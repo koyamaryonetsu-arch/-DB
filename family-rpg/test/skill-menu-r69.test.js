@@ -216,9 +216,11 @@ test('フィールドの 回復・回復以外: 回復は 弱い じゅん、回
 test('戦いの 技えらび: 種類は L・R（Q・E）、左右は 列の はしで 見えている ひとまとまり ずつ（おなじ 列・はしで とまる）', async () => {
   const inp = src('js/client/input.js');
   assert.match(inp, /KeyQ: 'l', KeyE: 'r'/);
-  assert.match(inp, /if \(edge\('r', b\(5\)\) && lr\) this\.emit\('r'\);/);
+  // 第106回: まどが 出て いる 間は いつも L・R（前は onLR の ある まど だけ）。コントローラーは タブ（onTab）が 先・
+  //   キーボードの Q・E は onLR が 先（今までどおり。戦いの 技えらびは onLR が タブ なので どちらも タブ）
+  assert.match(inp, /if \(edge\('r', b\(5\)\) && menuUp\) this\.emit\('r'\);/);
   const d = src('js/client/ui/dom.js');
-  assert.match(d, /this\.onLR\?\.\(a === 'l' \? -1 : 1\)/);
+  assert.match(d, /const f = pad \? this\.onTab \|\| this\.onLR : this\.onLR \|\| this\.onTab;/);
   const b = src('js/client/battle.js');
   assert.match(b, /pagerWrap\(m\)/);
   assert.match(b, /'aria-label': d < 0 \? 'まえの技' : 'つぎの技'/);

@@ -190,10 +190,12 @@ export function firstSentence(desc) {
 }
 
 // 戦いの 呪文・特技の 一覧: 長おし・Yキーで お気に入り（第27回）の ひとこと を そえる
-export function favHint(text, touch = false) {
+// 第106回: pad … コントローラーが つながって いる（L・R で 種類・左右で 1画面・右スティックで この せつめい）
+export function favHint(text, touch = false, pad = false) {
   if (!text) return text;
   if (touch) return text.replace('▶もう一度タップで使う', '▶もう一度タップで使う・長おしでお気に入り');
   // 第69回: 種類（タブ）は L・R（キーボードの Q・E）で かえる
+  if (pad) return `${text}\n（L・Rで種類・左右で1画面・右スティックでせつめい）\n（長おし・Yキーでお気に入り）`;
   return `${text}\n（L・R〈Q・E〉で種類を切りかえ）\n（長おし・Yキーでお気に入り）`;
 }
 

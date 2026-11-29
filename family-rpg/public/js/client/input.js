@@ -99,7 +99,10 @@ export class Input {
   get busy() { return this.stack.length > 0; }
 
   // hot: どの まどが 出ていても 先に うけとる（第35回: 戦いの SELECT・M。battle-pad.js）。true を かえすと そこで おわり
-  emit(action, repeat = false) {
+  // 第106回: via … どこから 来たか（'pad' コントローラー・'key' キーボード・'touch' 画面の ボタン）。
+  //   まどは this.via を 見て、コントローラーの 時だけ 新しい 操作に する（ListMenu の nav。docs/plan-r106-pad.md）
+  emit(action, repeat = false, via = this.padTick ? 'pad' : 'key') {
+    this.via = via;
     if (!repeat && this.hot?.(action)) return;
     const top = this.stack[this.stack.length - 1];
     if (top) {
@@ -221,7 +224,7 @@ export class Input {
         const now = performance.now();
         const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
         if (m > R * 0.6 && (this.stickNav !== dir || now - this.stickNavAt > 260)) {
-          this.emit(dir, this.stickNav === dir);
+          this.emit(dir, this.stickNav === dir, 'touch');
           this.stickNav = dir;
           this.stickNavAt = now;
         } else if (m < R * 0.3) this.stickNav = null;
@@ -260,12 +263,12 @@ export class Input {
       el.addEventListener('touchstart', (e) => {
         e.preventDefault();
         el.classList.add('on');
-        this.emit(action);
+        this.emit(action, false, 'touch');
       }, { passive: false });
       el.addEventListener('touchend', () => el.classList.remove('on'));
       el.addEventListener('mousedown', (e) => {
         e.preventDefault();
-        this.emit(action);
+        this.emit(action, false, 'touch');
       });
     };
     bindBtn(btnA, 'a');
@@ -314,13 +317,13 @@ export class Input {
       stop();
       const k = el.dataset.k;
       el.classList.add('on');
-      this.emit(k);
+      this.emit(k, false, 'touch');
       rep = { el, t: 0 };
       if (['up', 'down', 'left', 'right'].includes(k)) {
         const again = (ms) => {
           rep.t = setTimeout(() => {
             if (!rep || rep.el !== el) return;
-            this.emit(k, true);
+            this.emit(k, true, 'touch');
             again(110);
           }, ms);
         };
@@ -343,7 +346,17 @@ export class Input {
   }
 
   // まいフレーム よぶ（ゲームパッド）
+  // 第106回: この 間に 出す 物は コントローラー（emit の via が 'pad'）。まどは コントローラーの 時だけ 新しい 操作に する
   update() {
+    this.padTick = true;
+    try {
+      Input.prototype.padUpdate.call(this);
+    } finally {
+      this.padTick = false;
+    }
+  }
+
+  padUpdate() {
     const pads = navigator.getGamepads ? navigator.getGamepads() : [];
     const gp = [...pads].find((p) => p && p.connected);
     // 第79回: コントローラーが つながって いるか（メニューの ヒントを コントローラー向けに する）
@@ -367,6 +380,8 @@ export class Input {
       this.pad.prev[name] = pressed;
       return pressed && !was;
     };
+    // まど（メニュー・お店・戦いの コマンド など）が 出て いるか。テストの にせ物は busy を もたない ことが あるので stack で 見る
+    const menuUp = this.stack.length > 0;
     if (edge('a', b(0))) this.emit('a');
     if (edge('b', b(1))) this.emit('b');
     // Y（3）: 長おしの かわり（戦いの 技の お気に入り。ListMenu の yKey）。ほかでは 今までどおり B
@@ -387,11 +402,35 @@ export class Input {
     if (edge('map', b(8))) this.emit('map');
     // 第35回: L（4）… 大鳥・竜を 呼ぶ／空の 上では 別の地方へ（えらぶ まど）。降りるのは A（sky.js の padButton）
     // 第69回: 戦いの 技えらび（L・R を つかう まど。ListMenu の onLR）の 間は L・R で 種類（タブ）を かえる
-    const lr = !!this.stack[this.stack.length - 1]?.lr;
-    if (edge('ride', b(4))) this.emit(lr ? 'l' : 'ride');
-    if (edge('r', b(5)) && lr) this.emit('r');
+    // 第106回: まどが 出て いる 間は いつも L・R（タブ。まどの ない 物は 何も しない）。フィールド（まどが ない）では
+    //   今までどおり L は 大鳥・竜、R（5）は 走る（下の pad.run。メニューの 間は 歩かないので ぶつからない）
+    if (edge('ride', b(4))) this.emit(menuUp ? 'l' : 'ride');
+    if (edge('r', b(5)) && menuUp) this.emit('r');
+    // 第106回: L2（6）・R2（7）… くわしい まどを 横に（まどが 出て いる 間だけ。フィールドでは R2 は 走る）
+    const l2 = edge('l2', b(6));
+    const r2 = edge('r2', b(7));
+    if (menuUp && l2) this.emit('l2');
+    if (menuUp && r2) this.emit('r2');
     // 第50回 N3: 大事な物の すぐ使う ボタン（ZL・L3・R3 から えらぶ。メニューの「設定」）
-    if (edge('quick', this.quickPad >= 0 && b(this.quickPad))) this.emit('quick');
+    //   第106回: まどが 出て いる 間の ZL（6）は L2（上）。すぐ使う ボタンは フィールドの 物なので、まどの 間は 出さない
+    if (edge('quick', this.quickPad >= 0 && b(this.quickPad)) && !(menuUp && (this.quickPad === 6 || this.quickPad === 7))) this.emit('quick');
+    // 第106回: 右スティックの 上下（axes 3）… プレビューを スクロール（まどが 出て いる 間だけ）。
+    //   たおした 時に 1回・たおした ままなら すこしずつ くりかえす。R3（11）を おしこむ のとは べつ（すぐ使う ボタン）。
+    //   ブラウザの きまった ならび（mapping: 'standard'）で ない コントローラーは、はじめから たおれて いる 軸（トリガー など）を つかわない
+    const rs = this.pad.rs || (this.pad.rs = { dir: null, at: 0, bad: null });
+    if (rs.bad === null && gp.axes.length > 3) rs.bad = gp.mapping !== 'standard' && Math.abs(gp.axes[3] || 0) > 0.5;
+    const ry = !rs.bad && gp.axes.length > 3 ? gp.axes[3] || 0 : 0;
+    const rdir = menuUp && Math.abs(ry) > 0.5 ? (ry > 0 ? 'pdown' : 'pup') : null;
+    if (rdir) {
+      if (rs.dir !== rdir) {
+        rs.dir = rdir;
+        rs.at = now + 220;
+        this.emit(rdir);
+      } else if (now > rs.at) {
+        rs.at = now + 45;
+        this.emit(rdir, true);
+      }
+    } else rs.dir = null;
     if (this.busy) {
       const dir = Math.abs(x) > Math.abs(y) ? (x > 0.5 ? 'right' : x < -0.5 ? 'left' : null) : (y > 0.5 ? 'down' : y < -0.5 ? 'up' : null);
       if (dir) {

@@ -46,11 +46,24 @@ export class ListMenu {
   //   設定「タップ1回で決定：ON」（ListMenu.tapOnce）の 時は 今までどおり（tapConfirm の きまり）。
   //   はい・いいえ・コマンド・的を えらぶ まど などは list なし（1回で 決定）。
   //   どちらでも、スクロールが 動いて いる 時の タップ（指で 止める）と なぞった 時は、カーソルも 決定も しない
-  constructor(input, { items = [], cols = 1, onSelect, onCancel, onMove, onSide, sound, className = '', back, press = 0, start = -1, fit = false, tapConfirm = false, list = false, onLong = null, onY = null, onLR = null } = {}) {
+  // 第106回: コントローラーの 操作を ぜんぶの 画面で そろえた（docs/plan-r106-pad.md）。コントローラー（input.via === 'pad'）の 時だけ:
+  //   L・R … onTab（タブ）。なければ onLR。どちらも なければ まどの 中の タブ（role="tab"）を じゅんに おす
+  //   左右 … 一らんを 1画面 上・下へ（pageJump）。2れつ いじょうで 1画面に 入る 一らんは となりへ（読む じゅん）。
+  //          2れつ いじょうで スクロールする 一らんは 上下が 1つずつ（読む じゅん）
+  //          ただし 左右に 意味の ある 所（行の side・まどの sideKeys）は 今までどおり（onSide など）
+  //   右スティックの 上下（pup・pdown）… プレビュー（preview・onPreview。なければ 近くの せつめいの まど）を スクロール
+  //   L2・R2（l2・r2）… onWide（くわしい まどの ページ・らんを 横に）。なければ プレビューの 横の スクロール
+  //   キーボード・タッチは 今までどおり（Q・E は onLR が 先）
+  constructor(input, { items = [], cols = 1, onSelect, onCancel, onMove, onSide, sound, className = '', back, press = 0, start = -1, fit = false, tapConfirm = false, list = false, onLong = null, onY = null, onLR = null, onTab = null, onWide = null, preview = null, onPreview = null, sideKeys = false } = {}) {
     this.input = input;
     this.list = list;
     this.armed = -1;
     this.onLR = onLR;
+    this.onTab = onTab;
+    this.onWide = onWide;
+    this.preview = preview;
+    this.onPreview = onPreview;
+    this.sideKeys = sideKeys;
     this.onY = onY;
     this.tapConfirm = tapConfirm;
     this.onLong = onLong;
@@ -73,7 +86,8 @@ export class ListMenu {
     const self = this;
     // yKey: ゲームパッドの Y を「y」で とどける（長おしの かわり。onLong が ある ときだけ。input.js）
     // lr: ゲームパッドの L・R を「l」「r」で とどける（onLR が ある ときだけ。ほかでは L は 大鳥・竜、R は 走る。input.js）
-    this.handler = { onNav: (a, rep) => this.nav(a, rep), pad: true, el: this.root, onGone: () => { this.active = false; }, get yKey() { return !!(self.onLong || self.onY); }, get lr() { return !!self.onLR; } };
+    // 第106回: menu … この 一らん（テスト・ブラウザで たしかめる 時に 見る）
+    this.handler = { onNav: (a, rep) => this.nav(a, rep), pad: true, el: this.root, menu: this, onGone: () => { this.active = false; }, get yKey() { return !!(self.onLong || self.onY); }, get lr() { return !!self.onLR; } };
     this.active = false;
     this.render();
   }
@@ -363,7 +377,9 @@ export class ListMenu {
   //   スクロールが いる ときは まども その ぶん うごかす。もどりち: うごいたか
   pageTarget(d) {
     const n = this.items.length;
-    if (!n || this.items.some((it) => it.header)) return this.idx;
+    if (!n) return this.idx;
+    // 第106回: 見出しの ある 一らんも（行ごと）
+    if (this.items.some((it) => it.header)) return this.pageTargetRows(d);
     const cols = Math.max(1, this.visualCols());
     const rows = this.pageRows();
     const block = rows * cols;
@@ -384,8 +400,43 @@ export class ListMenu {
     const top = lis[0].offsetTop;
     const next = lis.find((li) => li.offsetTop - top > 3);
     const pitch = next ? next.offsetTop - top : lis[0].offsetHeight;
-    const h = this.root.clientHeight;
-    return Math.max(1, Math.floor((h + 2) / Math.max(1, pitch)));
+    return Math.max(1, Math.floor((this.viewH() + 2) / Math.max(1, pitch)));
+  }
+
+  // 第106回: 一らんが 見えて いる 高さ（一らんの ul が スクロールする 時は その 高さ。
+  //   メニューの 右の まど など、上の まどが スクロールする 時は その まどの 高さ）
+  viewH() {
+    const sc = this.scrollBox();
+    return sc === this.root ? this.root.clientHeight : Math.min(this.root.clientHeight, sc.clientHeight);
+  }
+
+  // 一らんを スクロールする まど（ul そのもの か、その 上の まど）
+  scrollBox() {
+    const r = this.root;
+    if (r.scrollHeight - r.clientHeight > 2) return r;
+    try { return scrollerOf(r) || r; } catch { return r; }
+  }
+
+  // 一らんが まどに 入りきらないか（スクロールが いる か）
+  listScrolls() {
+    const r = this.root;
+    if (!(r.clientHeight > 0)) return false;
+    if (r.scrollHeight - r.clientHeight > 2) return true;
+    const sc = this.scrollBox();
+    return sc !== r && r.offsetHeight > sc.clientHeight + 2;
+  }
+
+  // 第106回: 見出しの ある 一らん（お気に入り・かんたん表示 など）の 1画面ぶん 先・前（行ごと。おなじ 横の 場所の 物）
+  pageTargetRows(d) {
+    const rows = this.gridRows();
+    const r = rows.findIndex((row) => row.list.some((p) => p.i === this.idx));
+    if (r < 0) return this.idx;
+    // 1行の 高さ（見出しの ぶんは 入れない ので、となりどうしの いちばん 小さい ちがい）
+    const pitch = rows.slice(1).reduce((p, row, i) => Math.min(p, row.y - rows[i].y), Infinity);
+    const vis = Number.isFinite(pitch) ? Math.max(1, Math.floor((this.viewH() + 2) / Math.max(1, pitch))) : 1;
+    const t = Math.max(0, Math.min(rows.length - 1, r + d * vis));
+    const x = rows[r].list.find((p) => p.i === this.idx).x;
+    return rows[t].list.reduce((p, q) => (Math.abs(q.x - x) < Math.abs(p.x - x) ? q : p)).i;
   }
 
   // 前・つぎの まとまりが あるか（スマホの ◀ ▶ を 出す。scroll: まどが スクロールする ほど 長いか）
@@ -408,8 +459,9 @@ export class ListMenu {
     const li0 = box.children[this.idx];
     const li1 = box.children[to];
     // まどを おなじ 行の かず ぶん うごかす（えらんだ 技が まどの おなじ 高さに 来る）
+    // 第106回: 一らんの 上の まど（メニューの 右の まど など）が スクロールする 時は その まどを
     markProgScroll();
-    if (li0 && li1) box.scrollTop += li1.offsetTop - li0.offsetTop;
+    if (li0 && li1) (box.scrollHeight - box.clientHeight > 2 ? box : this.scrollBox()).scrollTop += li1.offsetTop - li0.offsetTop;
     this.disarm();
     this.idx = to;
     this.sound?.('cursor');
@@ -418,11 +470,43 @@ export class ListMenu {
     return true;
   }
 
-  nav(a) {
+  // 第106回: プレビュー（右スティックで スクロールする まど）
+  previewBox() {
+    const p = typeof this.preview === 'function' ? this.preview() : this.preview;
+    return p || findPreview(this.root);
+  }
+
+  // 第106回: まどの 中の タブ（role="tab"）を じゅんに おす（onTab・onLR の ない まど。はしから 反対の はしへ）
+  autoTab(d) {
+    return clickTab(this.root.closest?.('.panel') || this.root.parentElement, d);
+  }
+
+  nav(a, rep = false) {
     const n = this.items.length;
+    const pad = this.input?.via === 'pad';
     // 第69回: L・R（onLR が ない メニューでは なにも しない）
+    // 第106回: コントローラーは タブ（onTab）が 先。キーボード（Q・E）は onLR が 先（今までどおり）
     if (a === 'l' || a === 'r') {
-      this.onLR?.(a === 'l' ? -1 : 1);
+      const d = a === 'l' ? -1 : 1;
+      const f = pad ? this.onTab || this.onLR : this.onLR || this.onTab;
+      if (f) f(d);
+      else if (pad) this.autoTab(d);
+      return;
+    }
+    // 第106回: L2・R2 … くわしい まどを 横に（onWide。なければ プレビューの 横の スクロール）
+    if (a === 'l2' || a === 'r2') {
+      const d = a === 'l2' ? -1 : 1;
+      if (this.onWide) return this.onWide(d);
+      const box = wideOf(this.previewBox()) || wideOf(findPreview(this.root, true));
+      if (box) wideScroll(box, d);
+      return;
+    }
+    // 第106回: 右スティックの 上下 … プレビューを スクロール
+    if (a === 'pup' || a === 'pdown') {
+      const d = a === 'pup' ? -1 : 1;
+      if (this.onPreview) return this.onPreview(d, rep);
+      const box = this.previewBox();
+      if (box) previewScroll(box, d, rep);
       return;
     }
     if (!n && a !== 'b') return;
@@ -444,6 +528,23 @@ export class ListMenu {
       }
       go(i);
     };
+    // 第106回: コントローラーの 十字キー・左スティック（左右に 意味の ある 行・まどは 今までどおり）
+    if (pad && arrow && !this.sideKeys && !this.current?.side) {
+      const horiz = a === 'left' || a === 'right';
+      const multi = hdr ? this.gridRows().some((row) => row.list.length > 1) : cols > 1;
+      const scrolls = this.listScrolls();
+      if (horiz) {
+        // 1れつ・スクロールする 表: 1画面 上・下へ（カーソルも いっしょに）
+        if (!multi || scrolls) {
+          this.pageJump(a === 'left' ? -1 : 1);
+          return;
+        }
+        // 2れつ いじょうで 1画面に 入る（戦いの コマンド など）: となりへ（読む じゅん。タブの onSide は 使わない）
+        return step(a === 'left' ? -1 : 1);
+      }
+      // 2れつ いじょうで スクロールする 表: 上下は 1つずつ（読む じゅん）
+      if (multi && scrolls) return step(a === 'up' ? -1 : 1);
+    }
     // 見出しの ある 2列・3列の メニュー: 上下は となりの 行の いちばん ちかい 場所へ、左右は となりへ（見出しは とばす）
     if (hdr) {
       const rows = this.gridRows();
@@ -578,6 +679,17 @@ function hideTapHint(menu) {
 export function padScroll(menu, { ys = null, xs = null } = {}) {
   const nav = menu.nav.bind(menu);
   menu.nav = (a, rep) => {
+    // 第106回: 右スティックの 上下 … たての まど（ys）・L2・R2 … よこの まど（xs）。コントローラー
+    if (a === 'pup' || a === 'pdown' || a === 'l2' || a === 'r2') {
+      const tate = a === 'pup' || a === 'pdown';
+      const t = tate ? ys : xs;
+      const box = typeof t === 'function' ? t() : t;
+      if (box) {
+        if (tate) previewScroll(box, a === 'pup' ? -1 : 1, rep);
+        else wideScroll(box, a === 'l2' ? -1 : 1);
+      }
+      return undefined;
+    }
     const d = { up: -1, down: 1, left: -1, right: 1 }[a];
     const tate = a === 'up' || a === 'down';
     const t = tate ? ys : xs;
@@ -610,6 +722,67 @@ export function moreMark(box) {
   }
   f();
   if (typeof requestAnimationFrame === 'function') requestAnimationFrame(f);
+}
+
+// ───────────── 第106回: コントローラーの プレビュー・タブ ─────────────
+// プレビュー（右がわの せつめい・絵・くらべる まど など）に なる まど。data-preview を つけると 先に えらぶ
+const PREVIEW_SEL = '[data-preview], .detail, .item-detail, .eq-compare, .ct-info, .b-info, .fav-info, .pb-detail, .win.main';
+
+// node（一らん など）の 近くの プレビュー（一らんを ふくまない まど）。wide: 横に スクロールできる 物を さがす
+export function findPreview(node, wide = false) {
+  if (!node || typeof document === 'undefined') return null;
+  let a = node.parentElement;
+  for (let k = 0; a && k < 8 && a !== document.body; k++, a = a.parentElement) {
+    // #ui は 見ない（うしろに ある ほかの まど〈メニューの 右の まど など〉を うごかさない）
+    if (typeof a.querySelectorAll !== 'function' || a.id === 'ui') break;
+    const list = [...a.querySelectorAll(PREVIEW_SEL)].filter((e) => e !== node && !e.contains?.(node) && !node.contains?.(e) && e.offsetParent !== null);
+    list.sort((p, q) => (q.hasAttribute?.('data-preview') ? 1 : 0) - (p.hasAttribute?.('data-preview') ? 1 : 0));
+    const ok = list.find((e) => (wide ? !!wideOf(e) : e.scrollHeight - e.clientHeight > 1));
+    if (ok) return ok;
+    if (a.classList?.contains('panel')) break;
+  }
+  return null;
+}
+
+// box か その 中で 横に スクロールできる まど（なければ null）
+export function wideOf(box) {
+  if (!box || typeof getComputedStyle !== 'function') return null;
+  if (box.scrollWidth - box.clientWidth > 1 && /auto|scroll/.test(getComputedStyle(box).overflowX)) return box;
+  for (const e of box.querySelectorAll?.('*') || []) {
+    if (e.scrollWidth - e.clientWidth > 1 && e.offsetParent !== null && /auto|scroll/.test(getComputedStyle(e).overflowX)) return e;
+  }
+  return null;
+}
+
+// 右スティックで 1回ぶん（rep: たおした ままの くりかえし。少しずつ）。スクロールできる まど なら true
+export function previewScroll(box, d, rep = false) {
+  const max = box.scrollHeight - box.clientHeight;
+  if (!(max > 1)) return false;
+  markProgScroll();
+  const h = box.clientHeight;
+  const step = rep ? Math.max(14, h * 0.07) : Math.max(40, h * 0.3);
+  box.scrollTop = Math.max(0, Math.min(max, (box.scrollTop || 0) + d * step));
+  return true;
+}
+
+// L2・R2 で 横に 1回ぶん
+export function wideScroll(box, d) {
+  const max = box.scrollWidth - box.clientWidth;
+  if (!(max > 1)) return false;
+  markProgScroll();
+  box.scrollLeft = Math.max(0, Math.min(max, (box.scrollLeft || 0) + d * Math.max(60, box.clientWidth * 0.6)));
+  return true;
+}
+
+// scope の 中の タブ（role="tab"）の つぎ・前を おす（はしから 反対の はしへ）。おしたら true
+export function clickTab(scope, d) {
+  if (!scope?.querySelectorAll) return false;
+  const tabs = [...scope.querySelectorAll('[role="tab"]')].filter((e) => !e.disabled && e.offsetParent !== null);
+  if (tabs.length < 2) return false;
+  const i = tabs.findIndex((e) => e.classList.contains('sel') || e.classList.contains('on') || e.getAttribute('aria-selected') === 'true');
+  const to = tabs[((i < 0 ? (d > 0 ? -1 : 0) : i) + d + tabs.length) % tabs.length];
+  to.click();
+  return true;
 }
 
 // el を ふくむ いちばん ちかい たてに スクロールする まど（なければ null）

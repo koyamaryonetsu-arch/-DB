@@ -54,11 +54,12 @@ export function openSoundTest(g) {
       const items = [
         { label: playing ? `止める（${trackName(playing, h)}）` : '止める', value: 'stop', cls: 'st-ctl' },
         { label: `音：${au.engineMode === 'old' ? '前の音' : '新しい音'}`, right: '聞きくらべ', value: 'mode', cls: 'st-ctl' },
-        { label: `強さ：${bars(st.intensity)}`, right: '◀▶', value: 'int', cls: 'st-ctl' },
+        // 第106回: side … ◀▶ の 行は コントローラーの 左右も 値を かえる（ほかの 行の 左右は 1画面。dom.js の ListMenu）
+        { label: `強さ：${bars(st.intensity)}`, right: '◀▶', value: 'int', cls: 'st-ctl', side: true },
         { label: `ピンチ：${st.pinch ? 'ON' : 'OFF'}`, value: 'pinch', cls: 'st-ctl' },
-        { label: `だん：${st.phase + 1}`, right: '◀▶', value: 'phase', cls: 'st-ctl' },
+        { label: `だん：${st.phase + 1}`, right: '◀▶', value: 'phase', cls: 'st-ctl', side: true },
         { label: `昼と夜：${st.tod === 'night' ? '夜' : '昼'}`, value: 'tod', cls: 'st-ctl' },
-        { label: `まわりの音：${st.amb ? AMBIENCE_NAMES[st.amb] : 'なし'}`, right: '◀▶', value: 'amb', cls: 'st-ctl' },
+        { label: `まわりの音：${st.amb ? AMBIENCE_NAMES[st.amb] : 'なし'}`, right: '◀▶', value: 'amb', cls: 'st-ctl', side: true },
         { header: true, label: `曲（${list.length}/${TRACK_IDS.length}曲）` },
       ];
       if (!list.length) items.push({ label: 'まだ聞いた曲がない', value: 'none', disabled: true });
