@@ -7,12 +7,12 @@
 //   ・おなじ ときは MPの 少ない ほう → 覚えた じゅん
 // しきは shared/battle.js の calcPhys・calcMagic・healAmountOf と おなじ（会心・耐性・守りの バフは 入れない）
 // テスト: test/skill-menu-r69.test.js
-import { ABILITIES } from './data/abilities.js?v=025c6fccbe04';
-import { REGEN_BASE } from './buff-acts.js?v=025c6fccbe04';
+import { ABILITIES } from './data/abilities.js?v=9441ec75da25';
+import { REGEN_BASE } from './buff-acts.js?v=9441ec75da25';
 // 第72回: 元気玉（みんなの HPを 10%ずつ 集める。battle-genki.js）
-import { genkiTotal } from './battle-genki.js?v=025c6fccbe04';
+import { genkiTotal } from './battle-genki.js?v=9441ec75da25';
 // 第87回 A班: 呪文・回復の 魔力の 伸び（battle.js と おなじ 式。pow-scale.js）
-import { powScaleOf } from './pow-scale.js?v=025c6fccbe04';
+import { powScaleOf } from './pow-scale.js?v=9441ec75da25';
 
 // ふつうの キャラ（どの 技も この 強さで くらべる）
 //   atk: 攻撃力・foeDfn: 相手の 守備力・mag: 魔力・heal: 回復魔力・maxHp: 生き返る 人の 最大HP・mp: のこりの MP（マダンテ）・lv: レベル（銭投げ）
@@ -102,10 +102,22 @@ export function favSection(a) {
 
 // つかんだ 技を うごかす（左右: 1つ・上下: 1行〈cols こ〉。はしで とまる。となりと 入れかえる）
 //   もどりち: { ids, pos }（うごかない ときは null）
+//   第107回: 上下は いつも 上・下の 行と 入れかえる（いちばん 上の 行で 上・いちばん 下の 行で 下は とまる。
+//     前は 右の れつで 上を おすと 左の 技と 入れかわる〈よこに 動く〉ことが あった）。
+//     下の 行に 同じ れつが ない 時（数が 半ぱで さいごの 行が みじかい）は その 行の さいごの 技と
 export function moveInGrid(ids, pos, dir, cols = 2) {
   const d = { left: -1, right: 1, up: -cols, down: cols }[dir];
   if (!d || pos < 0 || pos >= ids.length) return null;
-  const to = Math.max(0, Math.min(ids.length - 1, pos + d));
+  let to = pos + d;
+  if (dir === 'up' || dir === 'down') {
+    const n = ids.length;
+    if (to < 0) return null;
+    if (to > n - 1) {
+      // 下の 行が ない（今が さいごの 行）時は とまる
+      if (Math.floor((n - 1) / cols) === Math.floor(pos / cols)) return null;
+      to = n - 1;
+    }
+  } else to = Math.max(0, Math.min(ids.length - 1, to));
   if (to === pos) return null;
   const out = ids.slice();
   [out[pos], out[to]] = [out[to], out[pos]];
