@@ -58,7 +58,7 @@ import { FIXED_ENCOUNTERS } from './data/encounters.js';
 // さくせん
 // 第96回 T班（家族の 声）: 作戦ごとに 技の えらび方（mode）を 分けた。キーと 名前は かえない（セーブに 入って いる）。
 //   mode … 'aggressive' いちばん 大きな ダメージ（MPは 見ない）／'balanced' よく きく 技 ＋ バフ・デバフ・回復／
-//          'heal' HP 8わり いかの 仲間が いたら 回復を 先に（ほかは balanced と 同じ）／'savemp' とって おく MP を 切らさない／
+//          'heal' HP 9わり いかの 仲間が いたら 回復を 先に（第106回 8わり → 9わり）（ほかは balanced と 同じ）／'savemp' とって おく MP を 切らさない／
 //          'legacy' 前の えらび方（mpWeight で MP を 重く 見る。じゅもんせつやく・敵の がわの うつし身）
 //   healAt … HP の わりあいが これ いか の 仲間を 回復する
 //   costK … ふつうの 戦いで ダメージ ÷ MP を 見る 強さ（MP は 最大MP との わりあい）
@@ -70,9 +70,9 @@ import { FIXED_ENCOUNTERS } from './data/encounters.js';
 export const TACTICS = {
   balanced: { name: 'バッチリがんばれ', desc: 'よく効く技を使いながら、強くする技・弱くする技・回復もする', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, buffs: true, debuffs: true },
   aggressive: { name: 'ガンガンいこうぜ', desc: '回復しない。いちばん大きなダメージの攻撃だけ（弱点もねらう）。MPは気にしない', mode: 'aggressive', healAt: 0, mpWeight: 0, buffs: false },
-  heal: { name: 'いのちだいじに', desc: 'HPが8わり以下の仲間がいたら回復を先にする。ほかはバッチリがんばれと同じ', mode: 'heal', healAt: 0.8, mpWeight: 0.04, costK: 3, hardMp: true, buffs: true, debuffs: true, healFirst: true },
+  heal: { name: 'いのちだいじに', desc: 'HPが9わり以下の仲間がいたら回復を先にする。ほかはバッチリがんばれと同じ', mode: 'heal', healAt: 0.9, mpWeight: 0.04, costK: 3, hardMp: true, buffs: true, debuffs: true, healFirst: true },
   // 第96回 T班: 新しい 作戦（MP を 切らさない）
-  savemp: { name: 'MPせつやく', desc: '回復の分のMPをのこして、少ないMPでよく効く技を使う。長い戦いでもMPを切らさない', mode: 'savemp', healAt: 0.5, mpWeight: 0.04, buffs: true, debuffs: true },
+  savemp: { name: 'MPせつやく', desc: 'よく効く技の中で、MPがいちばん少ない技を使う。回復の分のMPはのこす', mode: 'savemp', healAt: 0.5, mpWeight: 0.04, buffs: true, debuffs: true },
   nomp: { name: 'じゅもんせつやく', desc: 'MPをほとんど使わない', mode: 'legacy', healAt: 0.4, mpWeight: 0.5, buffs: false },
   // なかま だけ: じぶんで コマンドを えらぶ（オートの ときは バッチリがんばれ）
   manual: { name: 'めいれいさせろ', desc: '自分でコマンドを選ぶ（仲間だけ）', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, buffs: true, debuffs: true, manual: true },
@@ -87,8 +87,15 @@ export const LEGACY_TACTICS = {
 // 第96回 T班: MPせつやく の きまり
 //   reserveRate … とって おく MP は 最大MP の この わりあい か、いちばん だいじな 回復・生き返らせる 技の 分の 大きい 方（reserveCap まで）
 //   pace … ボスなど 長い 戦いでは、のこす MP を 敵の のこりの HP に 合わせて ふやす（はじめは 使える 分の この わりあいを のこす）
-//   costK … ダメージ ÷ MP を 見る 強さ（ほかの 作戦は TACTICS の costK）
-export const SAVEMP = { reserveRate: 0.25, reserveCap: 0.5, pace: 0.7, costK: 8, easyCostK: 14 };
+//   enough・easyEnough … 第106回（家族の 声「MPを節約にしても、使う技がMP消費量の高い技ばかり」）: こうげきは「十分 きく 技」の 中で いちばん MP の 少ない 物。
+//            十分 きく ＝ いちばん 強い 物（ふつうの こうげきも ふくめる）の この わりあい いじょう の 見こみ。同じ MP なら 強い 方。
+//            ＝ MP の 多い 技は、少ない 技の 1÷この わりあい 倍 より 強い 時だけ 使う。それで 敵を ぜんぶ たおしきれる 時も 使う（savempPick）
+//            enough … ボスなど 長い 戦い（fightWeight の hard）。8わり ＝ 1.25倍（のこす MP は saveFloor で ならす ので、こまかく けちらない。
+//                     7わり では 第3部の ボスで 自動の 仲間が MPせつやく の 時に 勝ちにくく なった … docs/plan-r106-tactics.md）
+//            easyEnough … ふつうの 戦い。5わり ＝ 2倍 より 強い 時だけ MP の 多い 技
+//            （前は ダメージ ÷（1 ＋ 8 × MP ÷ 最大MP）。最大MP が 300〜580 の 高い レベルでは 20〜46 の 技も 1.3〜1.6倍 くらいの 重さにしか ならず、
+//             2〜3わり 強い だけの MP の 多い 技を えらんで いた。docs/plan-r106-tactics.md）
+export const SAVEMP = { reserveRate: 0.25, reserveCap: 0.5, pace: 0.7, enough: 0.8, easyEnough: 0.5 };
 // 作戦を えらぶ 一覧の 1行（名前 ＋ 小さな せつめい。menu.js・battle.js の ListMenu の html）
 const escHtml = (t) => String(t ?? '').replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 export function tacticsItemHtml(x) {
@@ -270,7 +277,9 @@ export function decideAlly(b, c) {
   const oniSeal = only(r83bSeal(b, c, mine));
   if (oniSeal) return oniSeal;
   // 3) かいふく（地われ・のみこまれ の 人は 回復を 受けられない。battle-earth.js）
-  const healCmd = atkOnly ? null : chooseHeal(b, c, tac, allies.filter((x) => !x.status?.rift), mine);
+  //   （第106回: いのちだいじに は ここでは HP 8わり いかまで。8わり〜9わりは 下の 6.9）
+  const healable = allies.filter((x) => !x.status?.rift);
+  const healCmd = atkOnly ? null : chooseHeal(b, c, tac, healable, mine, tac.healFirst ? Math.min(tac.healAt, HEAL_SOON) : tac.healAt);
   if (healCmd) return healCmd;
   // 3.5) 地われ・のみこまれ の 仲間に「手をのばす」（第5章 Step 6・7。battle-earth.js）
   const rp = only(reachPlan(b, c));
@@ -392,6 +401,13 @@ export function decideAlly(b, c) {
     }
   }
 
+  // 6.9) 第106回: いのちだいじに … HP 9わり いかの 仲間（少し へった だけ）を こうげきの 前に 回復（3 の あとの 2だんめ）
+  //   いのちだいじに の 仲間が 何人も いる 時は、回復の 力が いちばん 強い 1人だけ（みんなで 少しの へりを 回復して こうげきが へらない ように）
+  if (tac.healFirst && tac.healAt > HEAL_SOON && lightHealer(b) === c) {
+    const late = chooseHeal(b, c, tac, healable, mine);
+    if (late) return late;
+  }
+
   // 7) こうげき
   return chooseAttack(b, c, tac, foes);
 }
@@ -449,16 +465,38 @@ function healAmount(c, x) {
   return base * powScaleFor(c, c.healPow, e);
 }
 
-function chooseHeal(b, c, tac, allies, mine) {
-  // 第96回 T班: 「いのちだいじに」は HP 8わり「いか」（前の えらび方は 今までどおり より 少ない 時）
-  const hurt = allies.filter((a) => (tac.mode === 'legacy' ? a.hp / a.maxHp < tac.healAt : a.hp / a.maxHp <= tac.healAt));
+// 第106回: いのちだいじに（HP 9わり いかで 回復）の 2だん
+//   HP が HEAL_SOON いか … 前と 同じ 番（生き返らせる の 次。前ぶれの 守り・強くする 技・しくみの 計画 より 先）
+//   HEAL_SOON より 上 〜 healAt（9わり） … 少し へった だけ。守り・強くする 技・しくみの 計画の あと、こうげきの 前に 回復する
+//     （先に 回復ばかり すると、前ぶれの 守り・スクルト などが へって、第3部の ボスで 仲間が たおれやすく なった。docs/plan-r106-tactics.md）
+//   少し へった だけの 仲間は 全体の 回復の 数に 入れない（1人ずつ 小さい 回復で。全体の 回復を むだに 使わない）
+export const HEAL_SOON = 0.8;
+// 少し へった 仲間を 回復する 人（いのちだいじに で 回復の 技を 持つ 仲間の 中で 回復の 力が いちばん 強い 人。1回の 番で 1回だけ 出す）
+function lightHealer(b) {
+  const key = `${b.allyActs || 0}:${b.combatants.length}`;
+  if (b._r106heal?.key === key) return b._r106heal.who;
+  let who = null, pow = -1;
+  for (const a of b.aliveAllies()) {
+    if (!tacticsOf(a, b).healFirst || a.status?.silence) continue;
+    if (!(a.abilities || []).some((id) => ABILITIES[id] && prim(ABILITIES[id]).type === 'heal' && ['ally', 'allies'].includes(ABILITIES[id].target) && autoOk(a, id))) continue;
+    const p = a.healPow || 0;
+    if (p > pow) { pow = p; who = a; }
+  }
+  b._r106heal = { key, who };
+  return who;
+}
+// at … この わりあい いかの 仲間を 回復する（ない 時は tac.healAt）
+function chooseHeal(b, c, tac, allies, mine, at = tac.healAt) {
+  // 第96回 T班: 「いのちだいじに」は HP 9わり「いか」（第106回 8わり → 9わり）（前の えらび方は 今までどおり より 少ない 時）
+  const hurt = allies.filter((a) => (tac.mode === 'legacy' ? a.hp / a.maxHp < at : a.hp / a.maxHp <= at));
   if (!hurt.length) return null;
   const heals = mine.filter(({ a }) => prim(a).type === 'heal');
   if (!heals.length) return null;
   const mpw = (x) => 1 + mpCost(c.penChar, x.id) * tac.mpWeight;
   const partyHeals = heals.filter(({ a }) => a.target === 'allies');
-  if (hurt.length >= 2 && partyHeals.length) {
-    const deficit = hurt.reduce((s, a) => s + (a.maxHp - a.hp), 0) / hurt.length;
+  const group = tac.healFirst ? hurt.filter((a) => a.hp / a.maxHp <= HEAL_SOON) : hurt;
+  if (group.length >= 2 && partyHeals.length) {
+    const deficit = group.reduce((s, a) => s + (a.maxHp - a.hp), 0) / group.length;
     // たりなさに ちかい ものを えらぶ（むだに おおきい わざは つかわない）
     const best = partyHeals.slice().sort((x, y) => Math.abs(healAmount(c, x) - deficit) * mpw(x) - Math.abs(healAmount(c, y) - deficit) * mpw(y))[0];
     return { type: 'ability', id: best.id };
@@ -474,7 +512,13 @@ function chooseHeal(b, c, tac, allies, mine) {
     return { type: 'ability', id: pick.id, target: t.id };
   }
   // いのちだいじに: 1人を 回復する 技が 無ければ、みんなを 回復する 技で（回復を 先に）
-  if (partyHeals.length && (t.hp / t.maxHp < 0.35 || tac.healFirst)) return { type: 'ability', id: partyHeals[0].id };
+  //   第106回: 9わりで 回復する ので、足りる（たりなさの 6わり いじょう）中で MP の いちばん 少ない 物（大きい 回復を むだに 使わない）
+  if (partyHeals.length && tac.healFirst) {
+    const enough = partyHeals.filter((x) => healAmount(c, x) >= deficit * 0.6);
+    const pick = enough.length ? enough.sort((x, y) => mpCost(c.penChar, x.id) - mpCost(c.penChar, y.id))[0] : partyHeals.slice().sort((x, y) => healAmount(c, y) - healAmount(c, x))[0];
+    return { type: 'ability', id: pick.id };
+  }
+  if (partyHeals.length && t.hp / t.maxHp < 0.35) return { type: 'ability', id: partyHeals[0].id };
   return null;
 }
 
@@ -522,6 +566,22 @@ function saveOk(b, c, id, extra = 0) {
   const cost = mpCost(c.penChar, id) + extra;
   if (!cost) return true;
   return c.mp - cost >= (c._r96floor ?? saveFloor(b, c)) - 1e-9;
+}
+
+// 第106回: MPせつやく の こうげきの えらび方（opts … chooseAttack の 見こみ。final は 弱点・耐性・ねらい・しかけの 見直しの あとの 数字）
+//   1) 十分 きく 物（final が いちばん 強い 物の SAVEMP.enough いじょう）の 中で、MP の いちばん 少ない 物（同じ MP なら final の 大きい 方）
+//   2) その 物で 敵を ぜんぶ たおしきれない 時、たおしきれる 物（反撃の構えに 当たらない）が あれば、その 中で MP の いちばん 少ない 物
+//   ふつうの こうげき（MP 0）も ふくめる。反撃の構えに 当たる 物は final が 小さい ので 1) には 入りにくい（ぜんぶ そうなら 防御。chooseAttack）
+export function savempPick(opts, nFoes, enough = SAVEMP.enough) {
+  if (!opts.length) return null;
+  const best = opts.reduce((m, o) => Math.max(m, o.final), 0);
+  if (!(best > 0)) return opts[0];
+  const cheap = (x, y) => x.mp - y.mp || y.final - x.final;
+  const pick = opts.filter((o) => o.final >= best * enough).sort(cheap)[0] || opts[0];
+  if ((pick.kill || 0) >= nFoes) return pick;
+  //   （しかけの 見直しで 小さく された 物〈光って いる 敵への 呪文 など〉は のぞく … final が 1) の 物より ずっと 小さい）
+  const fin = opts.filter((o) => !o.risky && (o.kill || 0) >= nFoes && o.final >= pick.final * 0.9).sort(cheap)[0];
+  return fin || pick;
 }
 
 // 第96回 T班: 敵を 弱く する 技（守り・攻撃・魔力・すばやさを 下げる）。まだ かかって いない・きく（耐性 0 で ない）敵に。ボス・HP の 多い 敵から
@@ -651,13 +711,14 @@ function chooseAttack(b, c, tac, foes) {
   // ふつうの こうげき（ムチは グループ、ブーメランは 全体に とどく。battle.js の attackPlan）
   for (const t of foes) {
     const plan = b.attackPlan ? b.attackPlan(c, t.id) : [{ t, mult: 1 }];
-    let kills = false;
+    let kill = 0;
     const score = plan.reduce((s, p) => {
       const r = b.calcPhys(c, p.t, { mult: p.mult }, 1, 'phys', true);
-      if (r.dmg * r.hit >= p.t.hp) kills = true;
+      if (r.dmg * r.hit >= p.t.hp) kill++;
       return s + value(p.t, r.dmg * r.hit);
     }, 0);
-    opts.push({ cmd: { type: 'attack', target: t.id }, score, mp: 0, risky: plan.some((p) => countering(p.t, b)), plain: true, kills });
+    // kill … この 一手で たおせる 敵の 数（見こみ。MPせつやく が「たおしきれる」かを 見る）
+    opts.push({ cmd: { type: 'attack', target: t.id }, score, mp: 0, risky: plan.some((p) => countering(p.t, b)), plain: true, kills: kill > 0, kill });
   }
   const save = tac.mode === 'savemp';
   for (const id of c.abilities) {
@@ -674,12 +735,13 @@ function chooseAttack(b, c, tac, foes) {
     if (eff.type === 'destroy') {
       if (a.target !== 'enemy') continue;
       for (const t of foes) {
-        let score;
+        let score, kill = 0;
         if (t.boss || t.metal) {
           const r = b.calcPhys(c, t, { mult: eff.bossMult || 2 }, pow, 'phys', true);
           score = value(t, r.dmg * r.hit);
+          kill = r.dmg * r.hit >= t.hp ? 1 : 0;
         } else score = value(t, t.hp) * (eff.chance ?? 0.7);
-        opts.push({ cmd: { type: 'ability', id, target: t.id }, score, mp, risky: (t.boss || t.metal) && countering(t, b) });
+        opts.push({ cmd: { type: 'ability', id, target: t.id }, score, mp, risky: (t.boss || t.metal) && countering(t, b), kill });
       }
       continue;
     }
@@ -713,23 +775,35 @@ function chooseAttack(b, c, tac, foes) {
     };
     const phys = eff.type === 'phys' || eff.type === 'drainHp';
     if (a.target === 'enemies') {
-      let total = 0;
+      let total = 0, kill = 0;
       if (eff.random) {
         // ランダムに あたる ので へいきん
         const per = foes.reduce((s, t) => s + est(t) / (eff.hits || 1), 0) / foes.length;
         total = per * (eff.hits || 1);
       } else {
-        for (const t of foes) total += value(t, est(t));
+        for (const t of foes) {
+          const d = est(t);
+          total += value(t, d);
+          if (d >= t.hp) kill++;
+        }
       }
-      opts.push({ cmd: { type: 'ability', id, target: foes[0].id }, score: total, mp, risky: phys && foes.some((t) => countering(t, b)) });
+      opts.push({ cmd: { type: 'ability', id, target: foes[0].id }, score: total, mp, risky: phys && foes.some((t) => countering(t, b)), kill });
     } else if (a.target === 'group') {
       for (const t of foes) {
         const grp = foes.filter((x) => x.species === t.species);
-        const total = grp.reduce((s, g) => s + value(g, est(g)), 0);
-        opts.push({ cmd: { type: 'ability', id, target: t.id }, score: total, mp, risky: phys && grp.some((g) => countering(g, b)) });
+        let total = 0, kill = 0;
+        for (const g of grp) {
+          const d = est(g);
+          total += value(g, d);
+          if (d >= g.hp) kill++;
+        }
+        opts.push({ cmd: { type: 'ability', id, target: t.id }, score: total, mp, risky: phys && grp.some((g) => countering(g, b)), kill });
       }
     } else if (a.target === 'enemy') {
-      for (const t of foes) opts.push({ cmd: { type: 'ability', id, target: t.id }, score: value(t, est(t)), mp, risky: phys && countering(t, b) });
+      for (const t of foes) {
+        const d = est(t);
+        opts.push({ cmd: { type: 'ability', id, target: t.id }, score: value(t, d), mp, risky: phys && countering(t, b), kill: d >= t.hp ? 1 : 0 });
+      }
     }
   }
   // 魔法剣
@@ -744,7 +818,8 @@ function chooseAttack(b, c, tac, foes) {
         for (const t of foes) {
           const r = b.calcPhys(c, t, { ...skA.effect, element: spA.effect.element }, skPow, spA.effect.element, true);
           const m = b.calcMagic(c, t, spA.effect, spPow, true);
-          opts.push({ cmd: { type: 'mahouken', spell: sp, skill: sk, target: t.id }, score: value(t, r.dmg * r.hit + m.dmg * 0.6), mp, risky: countering(t, b) });
+          const d = r.dmg * r.hit + m.dmg * 0.6;
+          opts.push({ cmd: { type: 'mahouken', spell: sp, skill: sk, target: t.id }, score: value(t, d), mp, risky: countering(t, b), kill: d >= t.hp ? 1 : 0 });
         }
       }
     }
@@ -765,11 +840,10 @@ function chooseAttack(b, c, tac, foes) {
     }
     // 第96回 T班: MP は 最大MP との わりあいで 見る（レベルが 上がっても 同じ 見方）
     const frac = c.maxMp ? o.mp / c.maxMp : 0;
-    if (tac.mode === 'aggressive') w = 0; // いちばん 大きな ダメージ（MP は 見ない）
-    else if (save) w = easy ? SAVEMP.easyCostK : SAVEMP.costK;
+    if (tac.mode === 'aggressive' || save) w = 0; // ガンガン: いちばん 大きな ダメージ（MP は 見ない）／MPせつやく: MP は 下の savempPick で 見る
     else w = (tac.costK ?? 3) * (mpRatio < 0.3 ? 3 : 1); // バッチリがんばれ・いのちだいじに: ダメージ ÷ MP も 少し 見る
-    // ガンガンいこうぜ は ゆらぎを 小さく（中くらいの 技を なんとなく えらばない）
-    const jit = tac.mode === 'aggressive' ? b.rng.float(0.98, 1.02) : b.rng.float(0.9, 1.1);
+    // ガンガンいこうぜ・MPせつやく は ゆらぎを 小さく（中くらいの 技を なんとなく えらばない／足りる 技の 中で MP の 少ない 物を いつも えらぶ）
+    const jit = tac.mode === 'aggressive' || save ? b.rng.float(0.98, 1.02) : b.rng.float(0.9, 1.1);
     o.final = o.score / (1 + frac * w) * jit * (o.risky ? 0.05 : 1) * (easyKill && o.plain && o.kills ? 3 : 1);
   }
   // 光っている 敵に 呪文を 使わない など（battle-temple.js）
@@ -778,6 +852,11 @@ function chooseAttack(b, c, tac, foes) {
   // 第84回 A班: ざこに れい丸を 使わない・ぜんぶ うつ 技は まんたんの 時（battle-r84a.js）
   r84aAdjust(b, c, opts, fightWeight(b));
   opts.sort((x, y) => y.final - x.final);
+  // 第106回: MPせつやく … 十分 きく 技の 中で いちばん MP の 少ない 物（たおしきれる 時は その 技）
+  if (save) {
+    const p = savempPick(opts, foes.length, easy ? SAVEMP.easyEnough : SAVEMP.enough);
+    if (p && p !== opts[0]) opts.unshift(...opts.splice(opts.indexOf(p), 1));
+  }
   // 物理しか ない ときに 反撃の構えの 敵しか いない: 防御して 構えが とけるのを まつ
   //   （ガンガンいこうぜ は 守らずに 攻撃。第96回 T班 第3便）
   if (opts[0]?.risky && tac.mode !== 'aggressive') return { type: 'defend' };

@@ -6,7 +6,7 @@ import { Battle } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { mpCost } from '../public/js/shared/stats.js';
-import { decideAlly, TACTICS, LEGACY_TACTICS, tacticsOf, mpReserve, saveFloor, prim, tacticsItemHtml, mechBoss, isAttackCmd } from '../public/js/shared/ai.js';
+import { decideAlly, TACTICS, LEGACY_TACTICS, tacticsOf, mpReserve, saveFloor, prim, tacticsItemHtml, mechBoss, isAttackCmd, SAVEMP } from '../public/js/shared/ai.js';
 import { exportCode, parseCode } from '../public/js/shared/world/transfer.js';
 import { checkText } from '../tools/kanji-check.mjs';
 import { jobChar } from '../tools/sim-jobs.mjs';
@@ -143,30 +143,44 @@ test('バッチリがんばれ: 弱点の 技・ボスでは バフ・デバフ�
   assert.ok(!pick({ tac: 'balanced', abilities: ['merazoma', 'behoimi'], prep: (b, c) => { c.hp = Math.floor(c.maxHp * 0.7); } }).behoimi);
 });
 
-test('いのちだいじに: HP 8わり いかで 回復を 先に・2人 いじょうは 全体の 回復・たおれた 仲間は 生き返らせる', () => {
+// 第106回（家族の 声「命大事に。の作戦はHPが9割以下になったら回復する」）: 8わり → 9わり
+test('いのちだいじに: HP 9わり いかで 回復を 先に・2人 いじょうは 全体の 回復・たおれた 仲間は 生き返らせる', () => {
+  assert.equal(TACTICS.heal.healAt, 0.9);
+  assert.ok(TACTICS.heal.desc.includes('9わり'), TACTICS.heal.desc);
   const ab = ['merazoma', 'behoimi', 'behomara', 'zaoraru_x'].filter((id) => ABILITIES[id]);
   const at = (r) => ({ prep: (b, c) => { c.hp = Math.floor(c.maxHp * r); } });
-  assert.equal(pick({ tac: 'heal', abilities: ab, ...at(0.79) }).behoimi, 20, '8わり いか');
-  assert.equal(pick({ tac: 'heal', abilities: ab, ...at(0.8) }).behoimi, 20, 'ちょうど 8わり');
+  assert.equal(pick({ tac: 'heal', abilities: ab, ...at(0.89) }).behoimi, 20, '9わり いか');
+  assert.equal(pick({ tac: 'heal', abilities: ab, ...at(0.9) }).behoimi, 20, 'ちょうど 9わり');
+  assert.equal(pick({ tac: 'heal', abilities: ab, ...at(0.85) }).behoimi, 20, '8わり5ぶ（前は 回復しなかった）');
   assert.ok(!pick({ tac: 'balanced', abilities: ab, ...at(0.79) }).behoimi, 'バッチリは まだ 回復しない');
+  // 全員 9わりより 上: 攻撃（回復しない）
+  for (const r of [0.92, 0.97, 1]) {
+    const up = pick({ tac: 'heal', abilities: ab, mates: ['god_hand'], prep: (b) => { for (const a of b.allies) a.hp = Math.ceil(a.maxHp * r); } });
+    assert.ok(!up.behoimi && !up.behomara, `${r}: ${JSON.stringify(up)}`);
+  }
+  // 小さい 回復で 足りる 時は 小さい 回復（ベホイミ と ベホマ … 9わりの へりなら ベホイミ）
+  const small = pick({ tac: 'heal', abilities: ['merazoma', 'behoimi', 'sg_behoma'], job: 'high_priest', prep: (b, c) => { c.hp = Math.floor(c.maxHp * 0.9); } });
+  assert.equal(small.behoimi, 20, JSON.stringify(small));
   // 2人 へって いる: 全体の 回復
   const two = pick({ tac: 'heal', abilities: ab, mates: ['god_hand'], prep: (b) => { for (const a of b.allies) a.hp = Math.floor(a.maxHp * 0.7); } });
   assert.equal(two.behomara, 20, JSON.stringify(two));
-  // 1人を 回復する 技が 無くても 全体の 回復で
+  // 1人を 回復する 技が 無くても 全体の 回復で（足りる 中で MP の 少ない 方。大きい 全体の 回復を むだに 使わない）
   assert.equal(pick({ tac: 'heal', abilities: ['merazoma', 'behomara'], ...at(0.75) }).behomara, 20);
+  const pz = pick({ tac: 'heal', abilities: ['merazoma', 'behomara', 'dz_behomazun'].filter((id) => ABILITIES[id]), job: 'daikenja', prep: (b, c) => { c.hp = Math.floor(c.maxHp * 0.88); } });
+  assert.equal(pz.behomara, 20, JSON.stringify(pz));
   // たおれた 仲間: 生き返らせるのが 先
   const rev = Object.keys(ABILITIES).find((id) => ABILITIES[id].effect?.type === 'revive' && ABILITIES[id].target === 'deadAlly' && !ABILITIES[id].hidden && (ABILITIES[id].mp || 0) <= 20);
   const dead = pick({ tac: 'heal', abilities: ['merazoma', 'behoimi', rev], mates: ['god_hand'], prep: (b, c) => { c.hp = Math.floor(c.maxHp * 0.5); const m = b.allies[1]; m.hp = 0; m.alive = false; } });
   assert.equal(dead[rev], 20, JSON.stringify(dead));
 });
 
-test('いのちだいじに: みんな 8わりより 多い 時は バッチリがんばれと 同じ 行動', () => {
+test('いのちだいじに: みんな 9わりより 多い 時は バッチリがんばれと 同じ 行動', () => {
   let same = 0, n = 0;
   for (let s = 1; s <= 60; s++) {
     const o = { abilities: ['merami', 'merazoma', 'iora', 'rukani', 'baikiruto', 'piorimu', 'behoimi'], boss: s % 2 === 0, mates: ['god_hand', 'high_priest'], enemies: ['rockman', 'rockman'], seed: s };
     const x = mk({ ...o, tac: 'heal' });
     const y = mk({ ...o, tac: 'balanced' });
-    for (const [b, c] of [[x.b, x.c], [y.b, y.c]]) for (const a of b.allies) a.hp = Math.ceil(a.maxHp * 0.85);
+    for (const [b, c] of [[x.b, x.c], [y.b, y.c]]) for (const a of b.allies) a.hp = Math.ceil(a.maxHp * 0.95);
     n++;
     if (JSON.stringify(decideAlly(x.b, x.c)) === JSON.stringify(decideAlly(y.b, y.c))) same++;
   }
@@ -189,6 +203,66 @@ test('MPせつやく: とって おく MP を 攻撃・バフで 切らない（
   // 知らない キーでも
   assert.equal(tacticsOf({ tactics: 'savemp' }), TACTICS.savemp);
 });
+
+// 第106回（家族の 声「MPを節約にしても、使う技がMP消費量の高い技ばかり」）: 十分 きく 技の 中で MP の いちばん 少ない 技
+//   ためしの 技（メラゾーマの 形で MP と 強さだけ ちがう。職業の ペナルティ なし）
+const T_LO = 't_r106_lo', T_HI = 't_r106_hi', T_BIG = 't_r106_big', T_SAME = 't_r106_same';
+function withTestSpells(fn) {
+  const base = ABILITIES.merazoma;
+  const mkSp = (mp, pow) => ({ ...base, job: undefined, mp, effect: { ...base.effect, base: [pow, pow] } });
+  Object.assign(ABILITIES, { [T_LO]: mkSp(12, 150), [T_HI]: mkSp(20, 178), [T_BIG]: mkSp(30, 400), [T_SAME]: mkSp(12, 120) });
+  try { return fn(); } finally { for (const id of [T_LO, T_HI, T_BIG, T_SAME]) delete ABILITIES[id]; }
+}
+const dmgOf = (o, id) => { const { b, c } = mk({ ...o, abilities: [id] }); return b.calcMagic(c, b.enemies[0], ABILITIES[id].effect, 1, true).dmg; };
+
+test('MPせつやく: 強さが 近い 時は MP の 少ない 技・はっきり 強い 時は MP の 多い 技', () => withTestSpells(() => {
+  const o = { tac: 'savemp', job: 'daikenja' };
+  // 強さが 近い（MP 20 の 技が 2わり くらい 強い だけ）: MP 12 の 技
+  const r1 = dmgOf(o, T_HI) / dmgOf(o, T_LO);
+  assert.ok(r1 > 1.05 && r1 < 1.22, `強さの 比 ${r1}`);
+  const near = pick({ ...o, abilities: [T_LO, T_HI] });
+  assert.equal(near[T_LO], 20, JSON.stringify(near));
+  // ふつうの 戦い（弱い 敵）でも
+  const field = pick({ ...o, abilities: [T_LO, T_HI], hp: 2000 });
+  assert.ok(!field[T_HI], JSON.stringify(field));
+  // 前の えらび方（ダメージ ÷（1 ＋ 8 × MP ÷ 最大MP））なら MP 20 の 技を えらんで いた（高い レベルは 最大MP が 多い ので MP の 重さが 小さい）
+  const { c } = mk(o);
+  assert.ok(r1 / (1 + 8 * 20 / c.maxMp) > 1 / (1 + 8 * 12 / c.maxMp), `前は MP の 多い 方（最大MP ${c.maxMp}・比 ${r1}）`);
+  // 同じ MP なら 強い 方
+  const same = pick({ ...o, abilities: [T_SAME, T_LO] });
+  assert.equal(same[T_LO], 20, JSON.stringify(same));
+  // はっきり 強い（2倍 くらい）: MP 30 の 技
+  const r2 = dmgOf(o, T_BIG) / dmgOf(o, T_LO);
+  assert.ok(r2 >= 1.6, `強さの 比 ${r2}`);
+  const big = pick({ ...o, abilities: [T_LO, T_BIG] });
+  assert.equal(big[T_BIG], 20, JSON.stringify(big));
+  // ガンガンいこうぜ は 強い 方（かわらない）
+  assert.equal(pick({ ...o, tac: 'aggressive', abilities: [T_LO, T_HI] })[T_HI], 20);
+  // ふつうの こうげきで 十分な 時は ふつうの こうげき（MP を 使わない）
+  const gh = pick({ tac: 'savemp', job: 'god_hand', abilities: [T_SAME] });
+  const gc = mk({ tac: 'savemp', job: 'god_hand', abilities: [T_SAME] });
+  const phys = gc.b.calcPhys(gc.c, gc.b.enemies[0], { mult: 1 }, 1, 'phys', true);
+  const spell = gc.b.calcMagic(gc.c, gc.b.enemies[0], ABILITIES[T_SAME].effect, 1, true).dmg;
+  if (phys.dmg * phys.hit >= spell * 0.75) assert.equal(gh.attack, 20, JSON.stringify(gh));
+}));
+
+test('MPせつやく: それで 敵を たおしきれる 時は MP の 多い 技・MP が 少ない 時は のこす', () => withTestSpells(() => {
+  const o = { tac: 'savemp', job: 'daikenja' };
+  const lo = dmgOf(o, T_LO), hi = dmgOf(o, T_HI);
+  // のこりの HP が 2つの 技の 間: MP 20 の 技で たおしきる
+  const fin = pick({ ...o, abilities: [T_LO, T_HI], prep: (b) => { const e = b.enemies[0]; e.hp = Math.floor((lo + hi) / 2); } });
+  assert.equal(fin[T_HI], 20, `${lo}〜${hi} ${JSON.stringify(fin)}`);
+  // MP 12 の 技でも たおせる 時は MP 12
+  const fin2 = pick({ ...o, abilities: [T_LO, T_HI], prep: (b) => { b.enemies[0].hp = Math.floor(lo * 0.5); } });
+  assert.ok(!fin2[T_HI], JSON.stringify(fin2));
+  // MP が 少ない（とって おく MP ＋ MP 30 に 足りない）: はっきり 強い 技でも 使わず、MP 12 の 技
+  const low = pick({ ...o, abilities: [T_LO, T_BIG], prep: (b, c) => { c.mp = Math.ceil(saveFloor(b, c)) + 15; } });
+  assert.equal(low[T_LO], 20, JSON.stringify(low));
+  // とって おく MP ぎりぎり: 攻撃の 技は 使わない
+  const none = pick({ ...o, abilities: [T_LO, T_BIG], prep: (b, c) => { c.mp = Math.ceil(saveFloor(b, c)) + 2; } });
+  assert.ok(!none[T_LO] && !none[T_BIG], JSON.stringify(none));
+  assert.ok(SAVEMP.enough >= 0.6 && SAVEMP.enough <= 0.8 && SAVEMP.easyEnough <= SAVEMP.enough);
+}));
 
 test('MPせつやく: 長い 戦い（ボス）でも はじめに 使い切らず、さいごまで 回復が できる', () => {
   const run = (tac) => {
