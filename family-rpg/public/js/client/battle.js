@@ -813,6 +813,8 @@ export class BattleScene {
       // 第96回: 呪文・特技・道具の 一覧は 一覧の まど（タップ 1回め … せつめい・同じ 行を もう1回 … 使う。設定で 1回にも できる）。
       //   いちばん 上の コマンド・的を えらぶ 所は 1回で 決定
       list: tapConfirm,
+      // 第106回: 右スティックの 上下で せつめいの まどを スクロール（コントローラー。dom.js の ListMenu）
+      preview: () => this.infoEl,
     });
     // スクロールの 場所を もどす 前に 入れる（あとで 入れかえると スクロールが 0に もどる）
     this.cmdEl.append(pager && this.touchUi() ? this.pagerWrap(m) : m.root);
@@ -1000,7 +1002,7 @@ export class BattleScene {
       // 第84回 A班: れい丸が 足りない わけを 先に（battle-r84a.js）
       const why = reiBlock(a, abilityFor(it.value, a));
       const txt = why ? `【${why}】${txt0}` : txt0;
-      this.info(compact ? txt : favHint(txt, this.touchUi()));
+      this.info(compact ? txt : favHint(txt, this.touchUi(), !!this.game.input.pad?.on));
       const on = this.favsOf(a).includes(it.value);
       this.infoEl.classList.add('hasfav');
       // 右上に うかべる（文は まわりを 回りこむ。css の .b-info .favwrap）

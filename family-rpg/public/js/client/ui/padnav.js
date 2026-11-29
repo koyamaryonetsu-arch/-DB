@@ -8,6 +8,7 @@
 //   h.refresh() … 中みを 作りなおした あと（カーソルの ボタンが なくなったら はじめの ボタンへ）
 //   h.focusEl(e) … カーソルを その ボタンへ
 import './r35-css.js';
+import { clickTab, findPreview, previewScroll, scrollerOf, wideOf, wideScroll } from './dom.js';
 
 const SEL = 'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [data-pad]';
 
@@ -40,7 +41,8 @@ export function nearest(from, list, d) {
 }
 
 // pad: スマホで 画面の 十字キー（#pad）を 出すか（ボタンを タップする 画面は ふつう 出さない）
-export function padNav(root, { onB = null, start = null, sound = null, onFocus = null, pad = false } = {}) {
+// 第106回: preview … 右スティックの 上下で スクロールする まど（el か 関数。なければ 近くの せつめいの まど）
+export function padNav(root, { onB = null, start = null, sound = null, onFocus = null, pad = false, preview = null } = {}) {
   let cur = null;
   const mark = (e) => {
     for (const x of root.querySelectorAll('.pad-focus')) x.classList.remove('pad-focus');
@@ -58,8 +60,26 @@ export function padNav(root, { onB = null, start = null, sound = null, onFocus =
   const h = {
     pad,
     el: root,
-    onNav: (a) => {
+    onNav: (a, rep) => {
       if (!root.isConnected) return;
+      // 第106回: L・R … 画面の タブ（role="tab"）を じゅんに・右スティックの 上下 … せつめいの まど（preview）を スクロール・
+      //   L2・R2 … 横に スクロールする まど。左右は となりの ボタンへ（見た まま。左右に 意味が ある ので 今までどおり）
+      if (a === 'l' || a === 'r') {
+        if (clickTab(root, a === 'l' ? -1 : 1)) sound?.('cursor');
+        return;
+      }
+      if (a === 'pup' || a === 'pdown') {
+        const box = (typeof preview === 'function' ? preview() : preview) || findPreview(cur || root.firstElementChild || root) || scrollerOf(cur || root);
+        if (box) previewScroll(box, a === 'pup' ? -1 : 1, rep);
+        return;
+      }
+      if (a === 'l2' || a === 'r2') {
+        const box = wideOf(root);
+        if (box) wideScroll(box, a === 'l2' ? -1 : 1);
+        return;
+      }
+      // そのほかの ボタン（Y・すぐ使う など）は この 画面では 何も しない
+      if (!['up', 'down', 'left', 'right', 'a', 'b'].includes(a)) return;
       const list = targets(root);
       if (!cur || !list.includes(cur)) {
         if (a === 'b') return onB?.();

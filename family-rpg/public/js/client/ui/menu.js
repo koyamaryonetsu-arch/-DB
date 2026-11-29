@@ -8,6 +8,8 @@ import { r88Short } from '../../shared/gear-r88-view.js';
 import { shapeSource, shapeForms, shapeTarget } from '../../shared/gear-r88.js';
 import { el, ListMenu, toast, confirmBox, bar, esc, padScroll, scrollerOf, scrollStep, moreMark, tapOncePref, setTapOncePref } from './dom.js';
 import { ITEMS, SLOTS, SLOT_NAMES, ITEM_SORTS, sortItemIds, WEAPON_CAT_NAMES } from '../../shared/data/items.js';
+// 第106回: コントローラーの 操作を そろえた 時の CSS（道具の 場所の タブ など）
+import './r106-css.js';
 import { ABILITIES, ELEMENT_NAMES, ELEMENT_ORDER, abilityRole } from '../../shared/data/abilities.js';
 // 第33回: 技の 名前は 見ている キャラ むけ（男の子の 美少女戦士・セーラームーンは タキシード仮面ふう）
 import { abilityFor, dualForView } from '../../shared/ability-label.js';
@@ -60,7 +62,7 @@ import { treasureRows, treasureDetail, openTreasureMap } from './treasure.js';
 import { rareNameHtml } from './rarity.js';
 // 第76回: もとの 強さ（きたえる 前）と 大きな くらべる まど
 import { gearOwnBase, hasBoost, baseStronger } from '../../shared/gear-base.js';
-import { equipCompareHtml } from './equip-compare.js';
+import { equipCompareHtml, EQC_VIEWS } from './equip-compare.js';
 import { themeHex } from '../render/themes.js';
 import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js';
 import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js';
@@ -156,6 +158,15 @@ function setItemSortPref(k) {
   try { localStorage.setItem('kizuna_isort', k); } catch { /* */ }
 }
 
+// 第106回: 装備品を 装備する 場所でも 分ける（道具の タブ。装備品の うしろに 場所の タブ「eq:weapon」など）。
+//   場所の 名前は 装備の 画面と おなじ（shared/data/items.js の SLOT_NAMES）。持っていない 場所の タブは 出さない。
+//   場所が 1つしか ない 時は「装備品」と おなじ 中みに なるので 出さない
+export function itemSlotTabs(rows) {
+  const gear = rows.filter((x) => itemTabOf(x) === 'equip');
+  const tabs = SLOTS.map((sl) => ({ k: `eq:${sl}`, label: SLOT_NAMES[sl], slot: true, list: gear.filter((x) => ITEMS[x.value]?.type === sl) })).filter((t) => t.list.length);
+  return tabs.length > 1 ? tabs : [];
+}
+
 // 敵の 強さの 名前（「ハード（1.2倍）」。ふつうは「ふつう」だけ）
 function foeName(r) {
   return r > 1 && ENEMY_RATE_NAMES[r] ? `${ENEMY_RATE_NAMES[r]}（${r}倍）` : ENEMY_RATE_NAMES[1];
@@ -206,6 +217,8 @@ export class FieldMenu {
       onMove: (it) => this.preview(it.value),
       onSelect: (it) => this.select(it.value),
       onCancel: () => this.close(),
+      // 第106回: 右スティックの 上下で 右の 見本を スクロール
+      preview: () => this.main,
     });
     this.side.append(this.menu.root);
     this.menu.focus();
@@ -556,10 +569,15 @@ export class FieldMenu {
     }
     // 第35回: 道具の 分類の タブ（消もう品・装備品・大事な物・素材・宝の地図。空の タブは 出さない）。
     // スマホは タブを タップ、十字キー・キーボードは 左右（ListMenu の onSide）
-    const kinds = ITEM_TABS.map(([k, label]) => ({ k, label, list: items.filter((x) => itemTabOf(x) === k) })).filter((t) => t.list.length);
+    // 第106回: 装備品の うしろに 場所の タブ（武器・よろい・たて・頭・アクセ。itemSlotTabs）。L・R・左右の キー・タップで じゅんに 回る
+    const kinds0 = ITEM_TABS.map(([k, label]) => ({ k, label, list: items.filter((x) => itemTabOf(x) === k) })).filter((t) => t.list.length);
+    const slotTabs = itemSlotTabs(items);
+    const kinds = kinds0.flatMap((t) => (t.k === 'equip' ? [t, ...slotTabs] : [t]));
     const fRow = focus && items.find((x) => x.value === focus.id);
     const want = fRow ? itemTabOf(fRow) : this.itemTab;
-    const cur = kinds.find((t) => t.k === want) || kinds.find((t) => t.k === this.itemTab) || kinds[0];
+    // 場所の タブで 使った・装備した 時は その 場所の タブの まま
+    const keepSlot = fRow && this.itemTab === `eq:${ITEMS[fRow.value]?.type}` ? this.itemTab : null;
+    const cur = kinds.find((t) => t.k === (keepSlot || want)) || kinds.find((t) => t.k === this.itemTab) || kinds[0];
     this.itemTab = cur.k;
     const goTab = (k) => {
       this.itemTab = k;
@@ -567,7 +585,8 @@ export class FieldMenu {
       this.focusSub(this.itemsList(true));
     };
     const kindTabs = kinds.length > 1 ? el('div', { class: 'item-tabs', role: 'tablist' }, ...kinds.map((t) => el('button', {
-      class: `btn ${t.k === cur.k ? 'sel' : ''}`,
+      class: `btn ${t.k === cur.k ? 'sel' : ''}${t.slot ? ' slot' : ''}`,
+      title: t.slot ? `装備品の${t.label}` : null,
       role: 'tab',
       text: t.label,
       onclick: (e) => { e.stopPropagation(); goTab(t.k); },
@@ -602,7 +621,8 @@ export class FieldMenu {
         // 第96回: 装備品は いちばん 上に 強さと 効果（info.js の gearDetailHtml）。せつめいの らんは 高さが きまって いて、中だけ スクロール
         const gear = it && !it.tmap && !it.key && GEAR_TYPES.has(ITEMS[it.value]?.type);
         // キー・コントローラーの 人には、せつめいを 動かす キー（タッチは 指で なぞる）
-        const keyNote = !touch || g.input.pad?.on ? 'Q・Eキー（コントローラーのL・R）で、この文を上下に動かせる' : '';
+        // 第106回: コントローラーは 右スティックの 上下（L・R は タブ）。キーボードは 今までどおり Q・E
+        const keyNote = g.input.pad?.on ? '右スティックの上下で、この文を動かせる' : !touch ? 'Q・Eキーで、この文を上下に動かせる' : '';
         if (gear) {
           const team = compareTeam(g, it.value).map((r) => ({ name: r.name, can: r.can }));
           detail.innerHTML = gearDetailHtml(it.value, { char: c, mons, who: c, can: team.length > 1 ? team : null, tail: [touch ? '▶もう一度タップで「装備する」など' : '', keyNote].filter(Boolean).join('\n') });
@@ -613,9 +633,12 @@ export class FieldMenu {
         requestAnimationFrame(() => { if (m.root.isConnected) m.scrollToSel(); });
       },
       // 第96回: L・R（キーボードの Q・E／PageUp・PageDown、コントローラーの L・R）で せつめいを スクロール
+      // 第106回: コントローラーの L・R は タブ（onTab）。せつめいは 右スティックの 上下（preview）。キーボードの Q・E は 今までどおり
       onLR: (d) => { if (scrollStep(detail, true, d)) moreMark(detail); },
+      preview: detail,
       onSelect: (it) => this.itemAction(it),
       onSide: kinds.length > 1 ? (d) => goTab(kinds[(kinds.indexOf(cur) + d + kinds.length) % kinds.length].k) : null,
+      onTab: kinds.length > 1 ? (d) => goTab(kinds[(kinds.indexOf(cur) + d + kinds.length) % kinds.length].k) : null,
       // 第35回: Y で ならべかえ（コントローラー・キーボード。タップは 上の ボタン）
       onY: () => {
         const keys = Object.keys(ITEM_SORTS);
@@ -624,7 +647,11 @@ export class FieldMenu {
         this.focusSub(this.itemsList(true));
       },
     });
-    box.append(...(kindTabs ? [kindTabs] : []), tabs, m.root, detail);
+    // 第106回: コントローラーの 時だけ 操作の ヒント
+    const padHint = g.input.pad?.on ? el('div', { class: 'tab-hint pad-hint', text: `コントローラー：${kinds.length > 1 ? 'L・Rでタブ・' : ''}左右で1画面・右スティックでせつめい` }) : null;
+    box.append(...(kindTabs ? [kindTabs] : []), tabs, ...(padHint ? [padHint] : []), m.root, detail);
+    // えらんでいる タブが 見える ように（2行に なった 時・よこに ながい 時）
+    if (kindTabs) requestAnimationFrame(() => kindTabs.querySelector('.btn.sel')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
     return box;
   }
 
@@ -849,7 +876,8 @@ export class FieldMenu {
   // big … 第76回: 画面を 大きく 使う まど（はばと 高さは CSS の .big-pick。装備を えらぶ まど）
   // tapConfirm … タップで ほかの 行を えらぶと カーソルと せつめい だけ うごく（もう一度 おすと 決まる。dom.js の ListMenu）
   // list … 第96回 一覧の まど（タップ 1回め … カーソル・同じ 行を もう1回 … 決定。dom.js の ListMenu）。はい・いいえ・どうする？ などは なし（1回で 決定）
-  pick(title, items, { wide = false, big = false, tapConfirm = false, list = false, cls = '', body = null, note = null, start, head = null, onSide = null, onMove = null, foot = null } = {}) {
+  // 第106回: onTab（L・R）・onWide（L2・R2）・preview（右スティック）・sideKeys（左右に 意味が ある）は ListMenu へ（dom.js）
+  pick(title, items, { wide = false, big = false, tapConfirm = false, list = false, cls = '', body = null, note = null, start, head = null, onSide = null, onMove = null, foot = null, onTab = null, onWide = null, preview = null, sideKeys = false } = {}) {
     const g = this.game;
     return new Promise((resolve) => {
       const hasCancel = items.some((i) => i.value === null || i.value === 'cancel');
@@ -866,6 +894,10 @@ export class FieldMenu {
         tapConfirm,
         list,
         onSide: onSide ? (d) => onSide(d, m) : null,
+        onTab: onTab ? (d) => onTab(d, m) : null,
+        onWide: onWide ? (d) => onWide(d, m) : null,
+        preview: preview || body || foot || null,
+        sideKeys,
         onMove: onMove || undefined,
         onSelect: (it) => done(it.value),
         onCancel: () => done(null),
@@ -942,7 +974,8 @@ export class FieldMenu {
     // タブは スクロールしても 上に のこる
     const head = el('div', { class: 'sk-head' },
       el('div', { class: 'tabs' }, ...SKILL_TABS.map(([id, label]) => el('button', { class: `btn ${mode === id ? 'sel' : ''}`, text: label, onclick: () => go(id) }))),
-      active ? el('div', { class: 'tab-hint', text: '◀ ▶（左右）でタブを切りかえ' }) : null);
+      // 第106回: コントローラーは L・R（左右は 1画面）
+      active ? el('div', { class: 'tab-hint', text: g.input.pad?.on ? 'コントローラー：L・Rでタブ・左右で1画面' : '◀ ▶（左右）でタブを切りかえ' }) : null);
     box.append(head);
     // 第78回 3-6: かんたん表示（設定。キャラごと〈自分の キャラの 設定。仲間の 画面も おなじ〉。shared/menu-view.js）。
     //   かくす だけ: 覚えた技の 見方・タブ／お気に入りの 動かす／えらぶ まどの「命令の一覧に出さない」。データは そのまま 効く
@@ -964,8 +997,9 @@ export class FieldMenu {
       const f = this.skFocus;
       const at = f && f.who === who && f.mode === mode ? items.findIndex((it) => !it.header && it.value === f.id) : -1;
       const mv = opts.onMove;
+      // 第106回: コントローラーの L・R は 上の タブ（onTab。左右は 1画面。キーボードの 左右は 今までどおり onSide）
       const m = this.mkSub({
-        items, onSide: side, ...(at >= 0 ? { start: at } : {}), ...opts,
+        items, onSide: side, onTab: side, ...(at >= 0 ? { start: at } : {}), ...opts,
         onMove: (it, i) => {
           if (it && !it.header && it.value !== undefined && it.value !== 'back') this.skFocus = { who, mode, id: it.value };
           mv?.(it, i);
@@ -1164,6 +1198,7 @@ export class FieldMenu {
         const m = list(items, grab ? {
           start: at,
           onSide: null,
+          onTab: null,
           // タップ: おなじ 見出しの 技 → そこと 入れかえ・つかんでいる 技 → おく
           onSelect: (it) => {
             const gg = this.favGrab;
@@ -1319,11 +1354,13 @@ export class FieldMenu {
       // スマホは タップで えらぶ ので 書かない（見出しを ひくく して、技の わくを 広く）
       // 第79回: コントローラーが つながって いる 時は コントローラーの ボタンで 書く（スマホに つないだ 時も 出す）。
       //   Y は 左（Switch など）・上（Xbox など）の どちらの Y でも 効く（input.js）
-      if (g.input.pad?.on) head.append(el('div', { class: 'tab-hint pad-hint', text: 'コントローラー：L・Rで種類・Yで見方・◀ ▶（左右のはし）で上のタブ' }));
+      // 第106回: コントローラーは L・R で 上の タブ・L2・R2 で 種類（職業）・左右で 1画面
+      if (g.input.pad?.on) head.append(el('div', { class: 'tab-hint pad-hint', text: 'コントローラー：L・Rで上のタブ・L2・R2で種類・Yで見方・左右で1画面' }));
       else if (!touch) head.append(el('div', { class: 'tab-hint', text: 'L・R（Q・E）で種類・Yで見方・◀ ▶（左右のはし）で上のタブを切りかえ' }));
       // 選んでいる 種類（職業）の タブが 見えるように（横に ながい とき）
       requestAnimationFrame(() => subBar.querySelector('.btn.sel')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
-    } else if (!touch) head.append(el('div', { class: 'tab-hint', text: '今の職業の技が先（強い技が上）・◀ ▶（左右のはし）で上のタブを切りかえ' }));
+    } else if (g.input.pad?.on) head.append(el('div', { class: 'tab-hint pad-hint', text: '今の職業の技が先（強い技が上）・L・Rで上のタブ・左右で1画面' }));
+    else if (!touch) head.append(el('div', { class: 'tab-hint', text: '今の職業の技が先（強い技が上）・◀ ▶（左右のはし）で上のタブを切りかえ' }));
     // 技の わく: ★ … お気に入り / かくす … 命令の 一覧に 出さない（わくも 点線）/ 他 … 今の 職業 いがいの 技
     const favSet = new Set(c.favorites || []);
     const row = (id) => {
@@ -1374,6 +1411,8 @@ export class FieldMenu {
       ...(simple ? {} : {
         onLR: (d) => goTab(nextLearnTab(tabs, cur.key, d)),
         onY: () => setView(view === 'job' ? 'kind' : 'job'),
+        // 第106回: コントローラーの L2・R2 … 種類（職業）の タブ（くわしい らんを 横に）
+        onWide: (d) => goTab(nextLearnTab(tabs, cur.key, d)),
       }),
       onSelect: async (it) => {
         const a = abilityFor(it.value, c);
@@ -1672,25 +1711,40 @@ export class FieldMenu {
       for (const b of chips?.querySelectorAll('.btn') || []) b.classList.toggle('on', b.dataset.k === mode);
       m.setItems(rows(), false);
       m.root.scrollTop = 0;
+      // 第106回: くらべる まども カーソルの 物に（前は 切りかえる 前の 物の まま だった）
+      onMove(m.current);
     };
     const head = choices.length > 1 ? (m) => (chips = el('div', { class: 'tabs sort-tabs gear-sort' },
       el('span', { class: 'small muted', text: 'ならび' }),
       ...keys.map((k) => el('button', { class: `btn ${k === mode ? 'on' : ''}`, 'data-k': k, text: GEAR_SORTS[k], onclick: (e) => { e.stopPropagation(); setMode(k, m); } })),
       // 左右の キー（スマホは ウインドウの 十字キー）でも 切りかえられる
-      !g.input.touch || g.input.padOn ? el('span', { class: 'tab-hint', text: '◀▶で切りかえ' }) : null)) : null;
+      // 第106回: コントローラーは L・R（左右は 1画面）
+      g.input.pad?.on ? el('span', { class: 'tab-hint', text: 'L・Rで切りかえ' }) : !g.input.touch || g.input.padOn ? el('span', { class: 'tab-hint', text: '◀▶で切りかえ' }) : null)) : null;
     const onSide = head ? (d, m) => setMode(keys[(keys.indexOf(mode) + d + keys.length) % keys.length], m) : null;
     // 第64回: くらべる まど（今の 装備 → えらんでいる 物。どちらも 装備 そのものの 強さ）
     // 第76回: 大きな まどに（よこ画面は 右・たて画面は 下）。今の 強さと もとの 強さ・同じだけ きたえると（client/ui/equip-compare.js）
-    const foot = el('div', { class: 'eq-compare' });
+    // 第106回: コントローラーの 時は 右スティックの 上下で スクロール（preview）・L2・R2 で らん（両方・今だけ・もとだけ。EQC_VIEWS）
+    const foot = el('div', { class: 'eq-compare', 'data-preview': '' });
+    let eqcView = 0;
+    let lastIt = null;
     const onMove = (it) => {
+      lastIt = it;
       const v = it?.value;
       const id = typeof v === 'string' && v.startsWith('swap:') ? others.find((x) => `swap:${x.key}` === v)?.char.equip?.[slot] : v === '__off' ? null : v;
-      foot.innerHTML = equipCompareHtml(c, slot, cur, v === null || v === undefined ? undefined : v === '__off' ? null : id && ITEMS[id] ? id : undefined);
+      const top = foot.scrollTop;
+      foot.innerHTML = equipCompareHtml(c, slot, cur, v === null || v === undefined ? undefined : v === '__off' ? null : id && ITEMS[id] ? id : undefined, EQC_VIEWS[eqcView][0]);
+      if (g.input.pad?.on) foot.insertAdjacentHTML('beforeend', `<div class="eqc-view">L2・R2：らん（${EQC_VIEWS.map(([, n], i) => (i === eqcView ? `<b>${n}</b>` : n)).join('・')}）／右スティック：上下</div>`);
+      foot.scrollTop = top;
+    };
+    const onWide = (d) => {
+      eqcView = (eqcView + d + EQC_VIEWS.length) % EQC_VIEWS.length;
+      this.sfx('cursor');
+      onMove(lastIt);
     };
     // スマホ（タッチ）は 1回目の タップで くらべる まどに 出して、もう一度で 装備（くらべてから 決められる）
     const touch = !!g.input.touch;
     const title = `${c.companion ? c.name + 'の' : ''}${SLOT_NAMES[slot]}を選ぶ（今：${cur ? ITEMS[cur].name : 'なし'}）`;
-    const pick = await this.pick(title, rows(), { wide: true, big: true, tapConfirm: touch, list: true, note: touch ? { text: 'タップでくらべる・もう一度タップで装備', cls: 'info' } : null, cls: 'eq-pick', head, onSide, onMove, foot });
+    const pick = await this.pick(title, rows(), { wide: true, big: true, tapConfirm: touch, list: true, note: touch ? { text: 'タップでくらべる・もう一度タップで装備', cls: 'info' } : null, cls: 'eq-pick', head, onSide, onTab: onSide, onWide, preview: foot, onMove, foot });
     if (!pick) return false;
     if (pick === '__off') {
       g.net.send({ t: 'menu', action: 'unequip', slot, who });

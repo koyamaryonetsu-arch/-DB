@@ -215,7 +215,8 @@ test('コントローラー: 転職の だれ・戦いの メニュー・大鳥�
   const inp = src('js/client/input.js');
   assert.match(inp, /if \(!repeat && this\.hot\?\.\(action\)\) return;/);
   // 第69回: 戦いの 技えらび（onLR の ある まど）の 間だけ L は 種類（タブ）の 切りかえ
-  assert.match(inp, /if \(edge\('ride', b\(4\)\)\) this\.emit\(lr \? 'l' : 'ride'\);/, 'ゲームパッドの L で 大鳥');
+  // 第106回: まどが 出て いる 間は いつも L（タブ）。フィールド（まどが ない）では 今までどおり 大鳥（test/pad-r106.test.js）
+  assert.match(inp, /if \(edge\('ride', b\(4\)\)\) this\.emit\(menuUp \? 'l' : 'ride'\);/, 'ゲームパッドの L で 大鳥');
   assert.match(src('js/client/game.js'), /else if \(a === 'ride'\) this\.sky\.padButton\(\);/);
   assert.match(src('js/client/sky.js'), /if \(this\.flying && !this\.btn2\.hidden\) return this\.regionButton\(\);/);
   assert.match(src('js/client/ui/menu.js'), /onY: \(\) => \{\n\s+const keys = Object\.keys\(ITEM_SORTS\);/, '道具: Y で ならべかえ');

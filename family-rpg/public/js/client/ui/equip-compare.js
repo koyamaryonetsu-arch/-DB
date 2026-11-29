@@ -43,21 +43,31 @@ function sameLine(cmp) {
   return `<div class="eqc-same"><div class="eqc-same-h">${cap}きたえると</div><div class="eqc-same-v">${vals}</div></div>`;
 }
 
+// 第106回: らんの 見え方（コントローラーの L2・R2 で 切りかえ。menu.js の pickGear）
+//   all … 今・もと の 両方（今までどおり）・now … 今の 強さだけ・base … もとの 強さだけ（せまい 画面で 横に 入りきらない 時）
+export const EQC_VIEWS = [['all', '両方'], ['now', '今だけ'], ['base', 'もとだけ']];
+
 // c … 装備する 人・slot … 部位・cur … 今の 装備・cand … えらんでいる 物（null: 外す・undefined: やめる など）
-export function equipCompareHtml(c, slot, cur, cand) {
+// view … らんの 見え方（EQC_VIEWS。はじめは all）
+export function equipCompareHtml(c, slot, cur, cand, view = 'all') {
+  const showNow = view !== 'base';
+  const showBase = view !== 'now';
+  const span = showNow && showBase ? 2 : 1;
   const off = cand === null;
   const pick = cand === undefined ? undefined : cand;
   const cmp = gearCompare(c, slot, cur || null, pick || null);
   const head = `<div class="eqc-head">${card(c, '今の装備', cur, 'cur')}<div class="eqc-to">→</div>${pick === undefined ? '<div class="eqc-card new empty"><div class="eqc-cap">選んだ物</div><div class="eqc-name muted">－</div></div>' : card(c, off ? '外すと' : 'これにすると', pick, 'new', '外す')}</div>`;
   if (pick === undefined) {
-    const rows = cmp.rows.map((r) => `<tr><th>${esc(r.n)}</th><td>${signed(r.curNow)}</td><td class="eqc-b">${signed(r.curBase)}</td></tr>`).join('');
-    return `${head}${rows ? `<table class="eqc-tbl one"><thead><tr><th></th><th>今</th><th class="eqc-b">もと</th></tr></thead><tbody>${rows}</tbody></table>` : ''}${legend()}`;
+    const rows = cmp.rows.map((r) => `<tr><th>${esc(r.n)}</th>${showNow ? `<td>${signed(r.curNow)}</td>` : ''}${showBase ? `<td class="eqc-b">${signed(r.curBase)}</td>` : ''}</tr>`).join('');
+    return `${head}${rows ? `<table class="eqc-tbl one"><thead><tr><th></th>${showNow ? '<th>今</th>' : ''}${showBase ? '<th class="eqc-b">もと</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>` : ''}${legend()}`;
   }
   if (!cmp.rows.length) return `${head}<div class="eqc-none muted">強さは変わらない</div>${legend()}`;
-  const rows = cmp.rows.map((r) => `<tr><th>${esc(r.n)}</th><td>${signed(r.curNow)}</td><td class="eqc-b">${signed(r.curBase)}</td>`
-    + `<td class="eqc-new">${signed(r.candNow)}${arrow(r.dNow)}</td><td class="eqc-b eqc-new">${signed(r.candBase)}${arrow(r.dBase)}</td></tr>`).join('');
-  const table = `<table class="eqc-tbl"><thead><tr><th></th><th colspan="2">今の装備</th><th colspan="2" class="eqc-new">${off ? '外すと' : 'これ'}</th></tr>`
-    + '<tr class="eqc-sub-h"><th></th><th>今</th><th class="eqc-b">もと</th><th class="eqc-new">今</th><th class="eqc-b eqc-new">もと</th></tr></thead>'
+  const rows = cmp.rows.map((r) => `<tr><th>${esc(r.n)}</th>${showNow ? `<td>${signed(r.curNow)}</td>` : ''}${showBase ? `<td class="eqc-b">${signed(r.curBase)}</td>` : ''}`
+    + `${showNow ? `<td class="eqc-new">${signed(r.candNow)}${arrow(r.dNow)}</td>` : ''}${showBase ? `<td class="eqc-b eqc-new">${signed(r.candBase)}${arrow(r.dBase)}</td>` : ''}</tr>`).join('');
+  const sub = (cls) => `${showNow ? `<th${cls ? ` class="${cls}"` : ''}>今</th>` : ''}${showBase ? `<th class="eqc-b${cls ? ` ${cls}` : ''}">もと</th>` : ''}`;
+  const cs = span > 1 ? ' colspan="2"' : '';
+  const table = `<table class="eqc-tbl"><thead><tr><th></th><th${cs}>今の装備</th><th${cs} class="eqc-new">${off ? '外すと' : 'これ'}</th></tr>`
+    + `<tr class="eqc-sub-h"><th></th>${sub('')}${sub('eqc-new')}</tr></thead>`
     + `<tbody>${rows}</tbody></table>`;
   return `${head}${table}${sameLine(cmp)}${legend()}`;
 }
