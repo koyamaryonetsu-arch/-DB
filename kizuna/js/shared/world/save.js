@@ -5,29 +5,29 @@
 // ・知らない 項目や 知らない 品物・職業・モンスターは けさずに とっておく（stash）。
 //   あとで その ゲームが 知っている ものに なったら もとに もどす
 // ・品物・職業・モンスター・マップの ID は けさない・なまえを かえない
-import { repairGearFx } from '../data/gear-fx.js?v=71ec2a6ff6b8';
-import { ITEMS, SLOTS } from '../data/items.js?v=71ec2a6ff6b8';
-import { JOBS } from '../data/jobs.js?v=71ec2a6ff6b8';
-import { MONSTERS } from '../data/monsters.js?v=71ec2a6ff6b8';
-import { migrateJobs, oldComboUnlocks, addItem, fixBodyJob } from '../stats.js?v=71ec2a6ff6b8';
-import { repairTreasureMaps } from '../data/treasure.js?v=71ec2a6ff6b8';
-import { ensureTmClears } from '../data/casino-tier.js?v=71ec2a6ff6b8';
-import { repairSecret } from '../data/secret.js?v=71ec2a6ff6b8';
-import { repairAlchemy } from './alchemy.js?v=71ec2a6ff6b8';
-import { normBank } from './bank.js?v=71ec2a6ff6b8';
-import { cleanWagon } from '../data/wagon.js?v=71ec2a6ff6b8';
-import { cleanLookEquip } from '../look-equip.js?v=71ec2a6ff6b8';
-import { cleanVehicles } from '../data/vehicles.js?v=71ec2a6ff6b8';
-import { repairTrialInfo } from '../data/job-trials.js?v=71ec2a6ff6b8';
-import { cleanQuick } from '../data/quick-item.js?v=71ec2a6ff6b8';
-import { repairSubAsk } from '../data/subquest-hints.js?v=71ec2a6ff6b8';
-import { cleanStamps } from '../data/stamps.js?v=71ec2a6ff6b8';
-import { cleanFamilyBoard, cleanBoardSeen } from './family-board.js?v=71ec2a6ff6b8';
-import { repairFeats } from './phantom.js?v=71ec2a6ff6b8';
+import { repairGearFx } from '../data/gear-fx.js?v=8b9a9a869808';
+import { ITEMS, SLOTS } from '../data/items.js?v=8b9a9a869808';
+import { JOBS } from '../data/jobs.js?v=8b9a9a869808';
+import { MONSTERS } from '../data/monsters.js?v=8b9a9a869808';
+import { migrateJobs, oldComboUnlocks, addItem, fixBodyJob } from '../stats.js?v=8b9a9a869808';
+import { repairTreasureMaps } from '../data/treasure.js?v=8b9a9a869808';
+import { ensureTmClears } from '../data/casino-tier.js?v=8b9a9a869808';
+import { repairSecret } from '../data/secret.js?v=8b9a9a869808';
+import { repairAlchemy } from './alchemy.js?v=8b9a9a869808';
+import { normBank } from './bank.js?v=8b9a9a869808';
+import { cleanWagon } from '../data/wagon.js?v=8b9a9a869808';
+import { cleanLookEquip } from '../look-equip.js?v=8b9a9a869808';
+import { cleanVehicles } from '../data/vehicles.js?v=8b9a9a869808';
+import { repairTrialInfo } from '../data/job-trials.js?v=8b9a9a869808';
+import { cleanQuick } from '../data/quick-item.js?v=8b9a9a869808';
+import { repairSubAsk } from '../data/subquest-hints.js?v=8b9a9a869808';
+import { cleanStamps } from '../data/stamps.js?v=8b9a9a869808';
+import { cleanFamilyBoard, cleanBoardSeen } from './family-board.js?v=8b9a9a869808';
+import { repairFeats } from './phantom.js?v=8b9a9a869808';
 // 第67回 B: モンスター闘技場の 記録
-import { repairMonArena } from '../data/monarena.js?v=71ec2a6ff6b8';
+import { repairMonArena } from '../data/monarena.js?v=8b9a9a869808';
 // 第88回 G3班: まぼろしの回廊の 勝った 記録（data/rivals-r88.js）
-import { repairRivals } from '../data/rivals-r88.js?v=71ec2a6ff6b8';
+import { repairRivals } from '../data/rivals-r88.js?v=8b9a9a869808';
 
 export const SAVE_VERSION = 4;
 

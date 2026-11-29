@@ -1,9 +1,9 @@
 // 第51回 F: メニューの「幻の書」（12の 幻の職業の 条件と すすみぐあい。shared/data/phantom.js の phantomBook）
 //   はじめは ？？？。きわめておく 職業の どちらかを きわめると、名前・きわめておく 職業（✔）・条件の メーターが 見える
 //   一覧（上）と えらんだ 物の 中み（下）。十字キーの 上下で えらぶ・左右で 中みを スクロール。タッチでも おなじ
-import { el } from './dom.js?v=71ec2a6ff6b8';
-import { phantomBook, bigNum, PHANTOM_JOBS } from '../../shared/data/phantom.js?v=71ec2a6ff6b8';
-import { JOB_HINTS } from '../../shared/data/jobs.js?v=71ec2a6ff6b8';
+import { el } from './dom.js?v=8b9a9a869808';
+import { phantomBook, bigNum, PHANTOM_JOBS } from '../../shared/data/phantom.js?v=8b9a9a869808';
+import { JOB_HINTS } from '../../shared/data/jobs.js?v=8b9a9a869808';
 
 const CSS = `
 .pb-view .pb-row .l { white-space: normal; }
@@ -134,13 +134,17 @@ export function phantomBookView(menu, active, state = null) {
     rightCls: r.got || r.ready ? 'gold' : '',
     cls: `pb-row ${r.known ? '' : 'unknown'}`,
   }));
-  if (people.length > 1) items.unshift({ label: `◀ ${who.name}の幻の書 ▶`, value: WHO, right: `${pi + 1}/${people.length}`, cls: 'pb-row pb-who' });
+  // 第106回: side … この 行では コントローラーの 左右も 人を かえる（ほかの 行の 左右は 1画面。dom.js の ListMenu）
+  if (people.length > 1) items.unshift({ label: `◀ ${who.name}の幻の書 ▶`, value: WHO, right: `${pi + 1}/${people.length}`, cls: 'pb-row pb-who', side: true });
   const m = menu.mkSub({
     items,
     onMove: (it) => show(it),
     onSelect: (it) => (it?.value === WHO ? swap(1) : show(it)),
     // 左右で 中みを スクロール（コントローラーだけで 下まで 読める）。いちばん上の 行では 見る 人を かえる
     onSide: (d) => (items[m.idx]?.value === WHO ? swap(d > 0 ? 1 : -1) : detail.scrollBy({ top: d * detail.clientHeight * 0.7, behavior: 'smooth' })),
+    // 第106回: コントローラーは 右スティックの 上下で 中み・L・R で 見る 人
+    preview: detail,
+    onTab: people.length > 1 ? (d) => swap(d > 0 ? 1 : -1) : null,
   });
   box.append(m.root, detail);
   show(items[m.idx]);
