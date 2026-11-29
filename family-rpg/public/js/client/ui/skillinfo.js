@@ -195,7 +195,8 @@ export function favHint(text, touch = false, pad = false) {
   if (!text) return text;
   if (touch) return text.replace('▶もう一度タップで使う', '▶もう一度タップで使う・長おしでお気に入り');
   // 第69回: 種類（タブ）は L・R（キーボードの Q・E）で かえる
-  if (pad) return `${text}\n（L・Rで種類・左右で1画面・右スティックでせつめい）\n（長おし・Yキーでお気に入り）`;
+  // 第107回: 技の 一らんは 2れつ（上下 … 同じ れつ・左右 … となり・はしで 1画面。docs/plan-r107-grid.md）
+  if (pad) return `${text}\n（L・Rで種類・左右でとなり（はしで1画面）・右スティックでせつめい）\n（長おし・Yキーでお気に入り）`;
   return `${text}\n（L・R〈Q・E〉で種類を切りかえ）\n（長おし・Yキーでお気に入り）`;
 }
 

@@ -49,7 +49,9 @@ export class ListMenu {
   // 第106回: コントローラーの 操作を ぜんぶの 画面で そろえた（docs/plan-r106-pad.md）。コントローラー（input.via === 'pad'）の 時だけ:
   //   L・R … onTab（タブ）。なければ onLR。どちらも なければ まどの 中の タブ（role="tab"）を じゅんに おす
   //   左右 … 一らんを 1画面 上・下へ（pageJump）。2れつ いじょうで 1画面に 入る 一らんは となりへ（読む じゅん）。
-  //          2れつ いじょうで スクロールする 一らんは 上下が 1つずつ（読む じゅん）
+  //   第107回: 2れつ いじょうで スクロールする 一らん（覚えた技・お気に入り・戦いの 技えらび など）は gridMove:
+  //          上下 … 同じ れつの 上・下の 行（はしでは 反対の はしへ）／左右 … 同じ 行の となり。
+  //          左はしで 左 … 1画面 上（同じ れつ）・右はしで 右 … 1画面 下（同じ れつ）。docs/plan-r107-grid.md
   //          ただし 左右に 意味の ある 所（行の side・まどの sideKeys）は 今までどおり（onSide など）
   //   右スティックの 上下（pup・pdown）… プレビュー（preview・onPreview。なければ 近くの せつめいの まど）を スクロール
   //   L2・R2（l2・r2）… onWide（くわしい まどの ページ・らんを 横に）。なければ プレビューの 横の スクロール
@@ -407,7 +409,15 @@ export class ListMenu {
   //   メニューの 右の まど など、上の まどが スクロールする 時は その まどの 高さ）
   viewH() {
     const sc = this.scrollBox();
-    return sc === this.root ? this.root.clientHeight : Math.min(this.root.clientHeight, sc.clientHeight);
+    if (sc === this.root) return this.root.clientHeight;
+    let h = Math.min(this.root.clientHeight, sc.clientHeight);
+    // 第107回: 上・下に はりつく 見出し・せつめい（行の scroll-margin。呪文・技の 画面）の ぶん 見える 所は せまい
+    const li = [...this.root.children].find((e) => e.classList?.contains('item'));
+    if (li && typeof getComputedStyle === 'function') {
+      const cs = getComputedStyle(li);
+      h = Math.min(h, sc.clientHeight - (parseFloat(cs.scrollMarginTop) || 0) - (parseFloat(cs.scrollMarginBottom) || 0));
+    }
+    return Math.max(1, h);
   }
 
   // 一らんを スクロールする まど（ul そのもの か、その 上の まど）
@@ -423,7 +433,10 @@ export class ListMenu {
     if (!(r.clientHeight > 0)) return false;
     if (r.scrollHeight - r.clientHeight > 2) return true;
     const sc = this.scrollBox();
-    return sc !== r && r.offsetHeight > sc.clientHeight + 2;
+    if (sc === r) return false;
+    if (r.offsetHeight > sc.clientHeight + 2) return true;
+    // 第107回: はりつく 見出し・せつめいの 下に かくれる 行が ある（スマホの 覚えた技 など。前は 入りきると 見て いた）
+    return sc.scrollHeight - sc.clientHeight > 2 && r.offsetHeight > this.viewH() + 2;
   }
 
   // 第106回: 見出しの ある 一らん（お気に入り・かんたん表示 など）の 1画面ぶん 先・前（行ごと。おなじ 横の 場所の 物）
@@ -439,6 +452,42 @@ export class ListMenu {
     return rows[t].list.reduce((p, q) => (Math.abs(q.x - x) < Math.abs(p.x - x) ? q : p)).i;
   }
 
+  // 第107回: 2れつ いじょうで スクロールする 表の 1画面 先・前（同じ れつ。はしの 行で とまる。
+  //   その れつが ない 行〈数が 半ぱで さいごの 行が 1つ など〉は とばして 手前の 行）
+  //   rows … gridRows()・r … 今の 行・k … 今の れつ・d … -1 か 1
+  gridPageTarget(rows, r, k, d) {
+    const pitch = rows.slice(1).reduce((p, row, i) => Math.min(p, row.y - rows[i].y), Infinity);
+    const vis = Number.isFinite(pitch) ? Math.max(1, Math.floor((this.viewH() + 2) / Math.max(1, pitch))) : 1;
+    let t = Math.max(0, Math.min(rows.length - 1, r + d * vis));
+    while (t !== r && rows[t].list.length <= k) t -= d;
+    return rows[t].list[k]?.i ?? this.idx;
+  }
+
+  // 第107回: 2れつ いじょうで スクロールする 表の 十字キー（コントローラー）。a … up・down・left・right。
+  //   go … カーソルを 動かす。もどりち: 動かしかたが 決まったか（画面に ならんで いない 時は false）
+  gridMove(a, go) {
+    const rows = this.gridRows();
+    const r = rows.findIndex((row) => row.list.some((p) => p.i === this.idx));
+    if (r < 0) return false;
+    const k = rows[r].list.findIndex((p) => p.i === this.idx);
+    if (a === 'up' || a === 'down') {
+      // 同じ れつの 上・下の 行（いちばん 上・下では 反対の はしへ。今までの 上下と おなじ）。
+      //   その 行に 同じ れつが ない 時は いちばん ちかい 物（右の れつが ない さいごの 行 → 左の れつ）
+      const t = (r + (a === 'up' ? -1 : 1) + rows.length) % rows.length;
+      const x = rows[r].list[k].x;
+      const best = rows[t].list.reduce((p, q) => (Math.abs(q.x - x) < Math.abs(p.x - x) ? q : p));
+      if (best.i !== this.idx) go(best.i);
+      return true;
+    }
+    const d = a === 'left' ? -1 : 1;
+    const nb = rows[r].list[k + d];
+    // 同じ 行の となり
+    if (nb) { go(nb.i); return true; }
+    // 左はしで 左 … 1画面 上・右はしで 右 … 1画面 下（同じ れつ。はしの 行で とまる）
+    this.pageJump(d, this.gridPageTarget(rows, r, k, d));
+    return true;
+  }
+
   // 前・つぎの まとまりが あるか（スマホの ◀ ▶ を 出す。scroll: まどが スクロールする ほど 長いか）
   pageInfo() {
     const box = this.root;
@@ -449,8 +498,8 @@ export class ListMenu {
     };
   }
 
-  pageJump(d) {
-    const to = this.pageTarget(d);
+  // to: 動く 先（第107回: 2れつの 表は gridPageTarget）
+  pageJump(d, to = this.pageTarget(d)) {
     if (to === this.idx) {
       this.sound?.('buzz');
       return false;
@@ -533,17 +582,18 @@ export class ListMenu {
       const horiz = a === 'left' || a === 'right';
       const multi = hdr ? this.gridRows().some((row) => row.list.length > 1) : cols > 1;
       const scrolls = this.listScrolls();
-      if (horiz) {
-        // 1れつ・スクロールする 表: 1画面 上・下へ（カーソルも いっしょに）
-        if (!multi || scrolls) {
+      if (horiz && !(multi && scrolls)) {
+        // 1れつの 一らん: 1画面 上・下へ（カーソルも いっしょに）
+        if (!multi) {
           this.pageJump(a === 'left' ? -1 : 1);
           return;
         }
         // 2れつ いじょうで 1画面に 入る（戦いの コマンド など）: となりへ（読む じゅん。タブの onSide は 使わない）
         return step(a === 'left' ? -1 : 1);
       }
-      // 2れつ いじょうで スクロールする 表: 上下は 1つずつ（読む じゅん）
-      if (multi && scrolls) return step(a === 'up' ? -1 : 1);
+      // 第107回: 2れつ いじょうの 表の 上下は 同じ れつ（右の れつが ない さいごの 行へは 左の れつ）。
+      //   スクロールする 表は 左右も gridMove（となり・はしで 1画面）
+      if (multi && (scrolls || !horiz) && this.gridMove(a, go)) return;
     }
     // 見出しの ある 2列・3列の メニュー: 上下は となりの 行の いちばん ちかい 場所へ、左右は となりへ（見出しは とばす）
     if (hdr) {

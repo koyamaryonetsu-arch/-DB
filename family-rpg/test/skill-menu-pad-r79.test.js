@@ -98,7 +98,9 @@ test('コントローラーが ない 時は pad.on が false', () => {
 test('ヒント: コントローラーの 時は コントローラーの ボタンで 書く（キーボード・スマホは 今までどおり）', () => {
   const m = src('js/client/ui/menu.js');
   // 第106回: コントローラーは L・R で 上の タブ・L2・R2 で 種類（左右は 1画面）。ヒントも それに 合わせた（docs/plan-r106-pad.md）
-  assert.match(m, /if \(g\.input\.pad\?\.on\) head\.append\(el\('div', \{ class: 'tab-hint pad-hint', text: 'コントローラー：L・Rで上のタブ・L2・R2で種類・Yで見方・左右で1画面' \}\)\);/);
+  // 第107回: L・R の 上の タブに 見方（種類で見る・職業で見る）も 入った・2れつの 表の 左右は となり（はしで 1画面）（docs/plan-r107-grid.md）
+  assert.match(m, /if \(g\.input\.pad\?\.on\) head\.append\(el\('div', \{ class: 'tab-hint pad-hint', text: `コントローラー：L・Rで上のタブと見方・L2・R2で種類・Yで見方・\$\{PAD_GRID_HINT\}` \}\)\);/);
+  assert.match(m, /const PAD_GRID_HINT = '左右でとなり（はしで1画面）';/);
   assert.match(m, /else if \(!touch\) head\.append\(el\('div', \{ class: 'tab-hint', text: 'L・R（Q・E）で種類・Yで見方/);
   // 見方の 切りかえ（Y・L・R）は かんたん表示では 出さない（今までどおり）
   assert.match(m, /\.\.\.\(simple \? \{\} : \{\s*onLR: \(d\) => goTab\(nextLearnTab\(tabs, cur\.key, d\)\),\s*onY: \(\) => setView\(view === 'job' \? 'kind' : 'job'\),/);

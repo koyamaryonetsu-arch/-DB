@@ -254,22 +254,26 @@ test('左右に 意味の ある 所: 行の side・まどの sideKeys は コ�
   });
 });
 
-test('2れつの 表: スクロールする 時は 上下が 1つずつ（読む じゅん）・左右は 1画面。1画面に 入る 時は 左右で となり', async () => {
+// 第107回: 2れつで スクロールする 表は「上下 … 同じ れつ・左右 … となり（はしで 1画面）」に かえた
+//   （家族の 声「上下を おすと 左右に 動く」。docs/plan-r107-grid.md）。くわしくは test/pad-r107.test.js
+test('2れつの 表: スクロールする 時は 上下が 同じ れつ・左右は となり（はしで 1画面）。1画面に 入る 時は 左右で となり', async () => {
   await withDom(() => {
     const inp = inputVia('pad');
     const m = new ListMenu(inp, { items: rows(20), cols: 2, back: null, onSide: () => assert.fail('タブの onSide は よばない') });
     layout(m, { view: 3, cols: 2 });
     m.nav('down');
-    assert.equal(m.idx, 1, '下 … つぎの 1つ（読む じゅん）');
+    assert.equal(m.idx, 2, '下 … 同じ れつの 下の 行');
     m.nav('down');
-    assert.equal(m.idx, 2);
+    assert.equal(m.idx, 4);
     m.nav('up');
-    assert.equal(m.idx, 1);
+    assert.equal(m.idx, 2);
     m.nav('right');
-    assert.equal(m.idx, 7, '右 … 1画面（3行×2列）先の おなじ 列');
+    assert.equal(m.idx, 3, '右 … となり');
+    m.nav('right');
+    assert.equal(m.idx, 9, '右の れつで 右 … 1画面（3行）下の 同じ れつ');
     inp.via = 'key';
     m.nav('down');
-    assert.equal(m.idx, 9, 'キーボードの 下は 今までどおり 1行（2つ）');
+    assert.equal(m.idx, 11, 'キーボードの 下は 今までどおり 1行（2つ）');
     // 1画面に 入る 2れつ（戦いの コマンド など）
     inp.via = 'pad';
     const c = new ListMenu(inp, { items: rows(6), cols: 2, back: null });
@@ -281,7 +285,7 @@ test('2れつの 表: スクロールする 時は 上下が 1つずつ（読む
   });
 });
 
-test('見出しの ある 一らん（お気に入り など）も 左右で 1画面', async () => {
+test('見出しの ある 一らん（お気に入り など）も はしで 左右を おすと 1画面（第107回: はしで ない 時は となり）', async () => {
   await withDom(() => {
     const inp = inputVia('pad');
     const items = [{ header: true, label: '呪文' }, ...rows(6), { header: true, label: '特技' }, ...rows(6).map((r) => ({ ...r, value: r.value + 10 }))];
@@ -289,7 +293,12 @@ test('見出しの ある 一らん（お気に入り など）も 左右で 1�
     layout(m, { view: 3, cols: 2 });
     assert.equal(m.idx, 1);
     m.nav('right');
-    assert.equal(m.items[m.idx].value, 10, '3行 下の 行（見出しは とばす）');
+    assert.equal(m.items[m.idx].value, 1, '右 … となり');
+    m.nav('right');
+    assert.equal(m.items[m.idx].value, 11, '右の れつで 右 … 3行 下の 行の 右（見出しは とばす）');
+    m.nav('left');
+    m.nav('left');
+    assert.equal(m.items[m.idx].value, 0, '左の れつで 左 … 3行 上の 行の 左');
   });
 });
 
