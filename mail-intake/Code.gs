@@ -610,7 +610,7 @@ function handleCaseItem_(p, ctx) {
     return { kind: 'dup', caseId: decision.row.id };
   }
   if (decision.decision === 'review') {
-    // 新規か更新か決められない → 登録せず「登録確認」へ（LINEで問い合わせ。人がアプリで選ぶ）
+    // 新規か更新か決められない → 登録せず「登録確認」へ（人がアプリで選ぶ。LINE には送らない）
     return { kind: 'conf', pendingId: queueIntakeConfirm_(p, received, ctx.m, ctx.th, decision.reason || '新規か更新か判断できませんでした') };
   }
   // 近い日程（既定7日）に同じ劇場の進行中案件があれば、AIが「新規」と言っても人に確かめる
@@ -1061,8 +1061,8 @@ function findNearbyActiveCases_(p, received) {
   return out;
 }
 
-// 確認待ちとして case_intake_pending に積み、LINEで「新規か更新か」を問い合わせる。
-// 案件は登録しない（人がアプリでボタンを押した時に登録/更新される）。
+// 確認待ちとして case_intake_pending に積む（アプリの「🆕 登録確認」で人が決める）。
+// 案件は登録しない（人がアプリでボタンを押した時に登録/更新される）。LINE には送らない（2026-11-30 から。LINE の送信数の上限のため）
 // srcUrl（任意）: メール以外（LINE・Plaud）の時の、元の記録へのリンク
 function queueIntakeConfirm_(p, received, m, th, reason, candidates, srcUrl) {
   var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
@@ -1109,23 +1109,7 @@ function queueIntakeConfirm_(p, received, m, th, reason, candidates, srcUrl) {
   var rows;
   try { rows = JSON.parse(res.getContentText()); } catch (e) { rows = null; }
   var id = (rows && rows[0] && rows[0].id) ? rows[0].id : '';
-  if (id) notifyIntakeConfirm_(id);
   return id;
-}
-
-// 確認待ちができたことをLINEへ通知（Vercelの /api/notify-intake が送信する）
-function notifyIntakeConfirm_(id) {
-  var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
-  var base = cfg_('APP_API_BASE', 'https://cinema-cases.vercel.app');
-  if (!key) return;
-  try {
-    var res = UrlFetchApp.fetch(base + '/api/notify-intake', {
-      method: 'post', contentType: 'application/json',
-      headers: { 'x-flush-key': key },
-      payload: JSON.stringify({ id: String(id) }), muteHttpExceptions: true
-    });
-    if (res.getResponseCode() >= 300) Logger.log('確認待ちLINE通知に失敗: ' + res.getContentText());
-  } catch (e) { Logger.log('確認待ちLINE通知エラー: ' + e); }
 }
 
 // ===== 二重登録の疑い検出 =====
