@@ -3,13 +3,29 @@
 // case-created.mjs の UPDATE は即送信せず pending_notifications に貯める。
 // このエンドポイントを1分毎に叩くと、最初の更新から5分以上経った案件を1通にまとめて送る。
 // 呼び出しは GAS の flushLineNotifications()（毎分トリガー）。認証は x-flush-key = SUPABASE_SERVICE_ROLE_KEY。
+// 決まった時刻の通知（平日 8時半＝今日が期日の件数・11時/17時＝TOHO の初動報告まだ）もここから送る（lib/line-schedule.mjs）。
 //
 // 必須 ENV: SUPABASE_SERVICE_ROLE_KEY / LINE_CHANNEL_ACCESS_TOKEN / LINE_TARGET_GROUP_ID / (任意)ANTHROPIC_API_KEY / SUPABASE_URL
 
 import {
   buildUpdateMessage, summarizeCaseOneLine,
-  isDuplicateNotification, notifySignature, pushLineMessage, sbDeleteReturning
+  isDuplicateNotification, notifySignature, pushLineMessage, sbDeleteReturning, sbGet
 } from './case-created.mjs';
+import { runScheduledLine } from '../lib/line-schedule.mjs';
+
+// 決まった時刻の通知で使う案件の列（社内メモなど長い列は読まない）
+const SCHEDULE_COLS = 'id,company,theater,title,category,content,memo,estimate_name,estimate_amount,r_person,received_date,survey_date,quote_date,work_start_date,work_end_date,invoice_date,payment_date,payment_confirmed,status_override,schedule_adjusting,schedule_adjusting_at,survey_adjusting,due_exempt,origin,initial_report_at';
+export async function runSchedule(now) {
+  return runScheduledLine(now, {
+    seen: async (sig) => { try { const r = await sbGet(`line_notify_log?signature=eq.${encodeURIComponent(sig)}&select=signature`); return Array.isArray(r) && r.length > 0; } catch (e) { return false; } },
+    fetchCases: async () => {
+      try { return await sbGet(`cases?select=${SCHEDULE_COLS}`); }
+      catch (e) { console.error('決まった時刻の通知: 列が足りない（SETUP_LINE_SCHEDULE.sql の前）→ 全部の列で読む', e.message); return await sbGet('cases?select=*'); }
+    },
+    claim: async (sig) => !(await isDuplicateNotification(sig)),
+    push: (text) => pushLineMessage(process.env.LINE_TARGET_GROUP_ID, text)
+  });
+}
 
 const DEBOUNCE_MS = 5 * 60 * 1000; // 最初の更新から5分待ってまとめる
 
@@ -44,5 +60,8 @@ export default async function handler(req, res) {
       console.error('まとめ通知の送信失敗 case=' + (c.id || '?'), e);
     }
   }
-  return res.status(200).json({ ok: true, claimed: (claimed || []).length, sent });
+  let schedule = null;
+  try { schedule = await runSchedule(new Date()); }
+  catch (e) { console.error('決まった時刻の通知の失敗', e); schedule = { error: e.message }; }
+  return res.status(200).json({ ok: true, claimed: (claimed || []).length, sent, schedule });
 }

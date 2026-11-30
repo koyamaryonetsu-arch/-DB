@@ -6667,6 +6667,7 @@
         </div>
         <div class="ik-title">${escapeHtml(it.title || '(件名なし)')}${it.thread_url ? ` <a class="ik-src" href="${escapeHtml(it.thread_url)}" target="_blank" rel="noopener">${/^【LINE】/.test(it.title || '') ? '元のLINEを開く' : /^【Plaud】/.test(it.title || '') ? '元の会議・電話の記録を開く' : '元のメールを開く'}</a>` : ''}</div>
         <div class="ik-content">${escapeHtml(String(it.content || '').slice(0, 500))}</div>
+        ${/^【(LINE|Plaud)】/.test(it.title || '') ? '<div class="ik-conv-note">🔒 LINE・会議の話は「社内アドバイス」だけに入ります（客先も見る「内容」と日付には入りません。客先とやり取りしてから入れてください）</div>' : ''}
         <div class="ik-owner">👤 確認する人: <b>${escapeHtml(ow.names.join('・'))}</b>（${escapeHtml(ow.why)}）
           <select class="ik-assign" data-ikassign="${escapeHtml(String(it.id))}" title="この登録確認を別の人に回します（その人がログインした時に出ます）">
             <option value="">↪ 別の人に回す…</option>
@@ -6717,6 +6718,9 @@
   // 「新規として登録」: 確認待ちの内容で案件を作る（メール由来なのでLINEは「自動登録」）
   async function intakeRegisterNew(it) {
     const today = todayStr();
+    // LINE・Plaud の話から: 客先と共有していない話（不満・原価・パートナー）が混ざるので、内容・社内メモ・日付には入れない。
+    //   話は全部「社内アドバイス」へ。内容と日付は、客先とやり取りしてから人が入れる（2026-11-30）
+    const conv = /^【(LINE|Plaud)】/.test(it.title || '');
     const c = {
       id: genId(),
       company: it.company || '', theater: it.theater || '',
@@ -6725,18 +6729,19 @@
       tcPerson: it.tc_person || '', rPerson: ikState(it).r || it.r_person || '',
       category: it.category || '',
       content: '',
-      memo: '【AI自動登録 ' + today + '】（登録確認で「新規」を選択）\n' + String(it.content || ''),
-      surveyDate: it.survey_date || '', quoteDate: it.quote_date || '',
-      workStartDate: it.work_start_date || '', workEndDate: it.work_end_date || '',
+      memo: conv ? '' : '【AI自動登録 ' + today + '】（登録確認で「新規」を選択）\n' + String(it.content || ''),
+      surveyDate: conv ? '' : (it.survey_date || ''), quoteDate: conv ? '' : (it.quote_date || ''),
+      workStartDate: conv ? '' : (it.work_start_date || ''), workEndDate: conv ? '' : (it.work_end_date || ''),
       estimateName: '', estimateAmount: '', certNumber: '',
       invoiceDate: '', paymentDate: '',
       marginRate: DEFAULT_MARGIN_RATE, allocations: {}, tasks: [],
       customerMemo: '', adviceNote: '', purchases: [],
       updatedAt: new Date().toISOString()
     };
-    // LINE・Plaud の話（進み具合）は社内アドバイスへ（AI の要約はしない・LINE 通知もしない。2026-11-19）
-    if (/^【(LINE|Plaud)】/.test(it.title || '') && String(it.progress_note || '').trim()) {
-      c.adviceNote = '【' + (/^【Plaud】/.test(it.title) ? 'Plaud' : 'LINE') + '自動登録 ' + today + '】\n' + String(it.progress_note).trim();
+    // LINE・Plaud の話は全部 社内アドバイスへ（AI の要約はしない・LINE 通知もしない）
+    if (conv) {
+      const body = [String(it.content || '').trim(), String(it.progress_note || '').trim()].filter((x, i, arr) => x && arr.indexOf(x) === i).join('\n');
+      if (body) c.adviceNote = '【' + (/^【Plaud】/.test(it.title) ? 'Plaud' : 'LINE') + '自動登録 ' + today + '】（登録確認で「新規」を選択）\n' + body;
     }
     cases.push(c);
     await persistCase(c, 'auto');   // 社内メモ→内容のAI要約はサーバ側(webhook)が行う
@@ -6755,11 +6760,13 @@
     // LINE・Plaud の話は社内アドバイスへ（要約しない・LINE 通知しない）。メールは今までどおり社内メモへ
     if (conv) c.adviceNote = c.adviceNote ? (c.adviceNote + '\n\n' + block) : block;
     else c.memo = c.memo ? (c.memo + '\n\n' + block) : block;
-    // 空いている日程だけ、メールから拾った日付で埋める（既存の手入力は上書きしない）
-    if (it.survey_date && !c.surveyDate) c.surveyDate = it.survey_date;
-    if (it.quote_date && !c.quoteDate) c.quoteDate = it.quote_date;
-    if (it.work_start_date && !c.workStartDate) c.workStartDate = it.work_start_date;
-    if (it.work_end_date && !c.workEndDate) c.workEndDate = it.work_end_date;
+    // 空いている日程だけ、メールから拾った日付で埋める（既存の手入力は上書きしない）。LINE・Plaud の話からは入れない（2026-11-30）
+    if (!conv) {
+      if (it.survey_date && !c.surveyDate) c.surveyDate = it.survey_date;
+      if (it.quote_date && !c.quoteDate) c.quoteDate = it.quote_date;
+      if (it.work_start_date && !c.workStartDate) c.workStartDate = it.work_start_date;
+      if (it.work_end_date && !c.workEndDate) c.workEndDate = it.work_end_date;
+    }
     if (ikState(it).r) c.rPerson = ikState(it).r;   // 登録確認で選び直したR担当者（2026-11-24）
     c.updatedAt = new Date().toISOString();
     await persistCase(c, 'auto');

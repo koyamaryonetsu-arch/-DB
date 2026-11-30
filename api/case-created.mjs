@@ -101,6 +101,22 @@ async function sbDeleteReturning(pathAndQuery) {
 
 // 更新を即送らず pending_notifications に貯める（5分後に flush がまとめて1通送る）。
 // 同じ案件への複数更新は1行にマージ（内容/社内用メモは改行連結、日付等は最新で上書き）。
+// 「新規登録」の通知を1回だけ送る（同じ案件は二度送らない）。送ったら new_notified_at に印
+async function sendNewCaseNotice(c) {
+  if (await isDuplicateNotification(`NEW:${c.id}`)) return { skipped: 'duplicate' };
+  let aiAdvice = '';
+  if (isRepairCase(c)) {
+    try { aiAdvice = await getInitialResponseAdvice(c); }
+    catch (e) { console.error('AI判断エラー', e); aiAdvice = `(AI判断エラー: ${e.message})`; }
+  }
+  await pushLineMessage(process.env.LINE_TARGET_GROUP_ID, buildLineMessage(c, aiAdvice));
+  if (Object.prototype.hasOwnProperty.call(c, 'new_notified_at')) {
+    try { await sbPatch(`cases?id=eq.${encodeURIComponent(String(c.id))}`, { new_notified_at: new Date().toISOString() }); }
+    catch (e) { console.error('new_notified_at の記録に失敗', e); }
+  }
+  return { ok: true, notice: 'new' };
+}
+
 async function accumulatePendingUpdate(c, changes) {
   const id = String(c.id);
   const existing = await sbGet(`pending_notifications?case_id=eq.${encodeURIComponent(id)}&select=*`);
@@ -131,7 +147,7 @@ async function accumulatePendingUpdate(c, changes) {
 // flush 側（api/flush-notifications.mjs）から使う共有関数をエクスポート
 export {
   detectChanges, buildUpdateMessage, summarizeCaseOneLine,
-  isDuplicateNotification, notifySignature, pushLineMessage, pushLineMessages, sbDeleteReturning,
+  isDuplicateNotification, notifySignature, pushLineMessage, pushLineMessages, sbDeleteReturning, sbGet,
   summarizeMemoForCustomer   // 試験用
 };
 
@@ -158,27 +174,24 @@ export default async function handler(req, res) {
   const c = payload.record;
 
   // ── 新規登録（INSERT）: 修理案件のみAI診断（依頼先パートナー）つきで通知 ──
+  // 「内容」がまだ空なら送らない（ほぼ白紙の「新規登録」通知を出さない。2026-11-30）。
+  //   内容が入った時（UPDATE）に「新規登録」として1回だけ送る（sendNewCaseNotice）。
+  //   メールから「登録確認」で登録した案件は内容が空・社内メモにメールがあるので、ここで内容を作る（→ UPDATE で通知）
   if (payload.type === 'INSERT') {
-    let aiAdvice = '';
-    if (isRepairCase(c)) {
-      try {
-        aiAdvice = await getInitialResponseAdvice(c);
-      } catch (e) {
-        console.error('AI判断エラー', e);
-        aiAdvice = `(AI判断エラー: ${e.message})`;
+    if (!norm(c.content)) {
+      let summarized = false;
+      if (norm(c.memo) && !/^【(LINE|Plaud)】/.test(String(c.title || ''))) {
+        try { summarized = await summarizeMemoIntoContent({ memo: '' }, c); } catch (e) { console.error('新規の社内メモ→内容 要約エラー', e); }
       }
+      return res.status(200).json({ skipped: 'no content yet', summarized });
     }
-    if (await isDuplicateNotification(notifySignature('INSERT', c, []))) {
-      return res.status(200).json({ skipped: 'duplicate' });
-    }
-    const text = buildLineMessage(c, aiAdvice);
     try {
-      await pushLineMessage(process.env.LINE_TARGET_GROUP_ID, text);
+      const r = await sendNewCaseNotice(c);
+      return res.status(200).json(r);
     } catch (e) {
       console.error('LINE push エラー', e);
       return res.status(500).json({ ok: false, error: 'LINE push failed', detail: e.message });
     }
-    return res.status(200).json({ ok: true });
   }
 
   // ── 更新（UPDATE）: 内容 / 社内用メモ / 見積り提出日 / 作業開始日 / 作業完了日 が記入・変更された時だけ通知 ──
@@ -193,6 +206,12 @@ export default async function handler(req, res) {
       summarized = await summarizeMemoIntoContent(before, c);
     } catch (e) {
       console.error('社内メモ→内容 要約エラー', e);
+    }
+    // まだ「新規登録」を送っていない案件に、内容が入った → 更新ではなく「新規登録」として送る（2026-11-30）
+    //   new_notified_at の列がある時だけ（SETUP_LINE_SCHEDULE.sql。前からある案件は送った扱いにしてある）
+    if (Object.prototype.hasOwnProperty.call(c, 'new_notified_at') && !c.new_notified_at && norm(c.content)) {
+      try { return res.status(200).json(await sendNewCaseNotice(c)); }
+      catch (e) { console.error('LINE push エラー', e); return res.status(500).json({ ok: false, error: 'LINE push failed', detail: e.message }); }
     }
     const changes = detectChanges(before, c);
     if (changes.length === 0) {
