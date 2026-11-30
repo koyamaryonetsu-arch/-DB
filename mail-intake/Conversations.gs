@@ -263,7 +263,8 @@ function cvCases_(apiKey, text, source, srcUrl, date, st) {
     p.company = normalizeCompany_(p.company);
     p.progress = p.progress || {};
     var d = decideCaseWithRecheck_(p, date, '', text.slice(0, 4000), false);
-    var prog = p.progress, hasNew = !!(String(prog.note || '').trim() || hasProgressDates_(prog));
+    // LINE・Plaud の話は社内アドバイスに書くだけ（日付は入れない＝話の中身が無ければ何もしない。2026-11-30）
+    var prog = p.progress, hasNew = !!String(prog.note || '').trim();
     if (d.decision === 'update' && d.row) {
       if (!hasNew) return;
       if (CV_DRY) { Logger.log('[確認だけ] 案件の更新: id=' + d.row.id + ' ' + d.row.theater + ' ← ' + String(prog.note || '').slice(0, 60)); st.upd++; return; }

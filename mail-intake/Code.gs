@@ -1222,12 +1222,16 @@ function updateCase_(matched, prog, summary, quote, tag, opts) {
   if (opts.urgent && !matched.urgent) patch.urgent = true;   // 件名に【緊急】
   // LINE・Plaud の記録は「社内アドバイス(advice_note)」へ（AI の要約はしない＝「内容」に入らない・LINE 通知もしない。2026-11-19）
   //   メールは今までどおり「社内メモ(memo)」へ（サーバーが要約して「内容」へ）
-  var noteField = /^(LINE|Plaud)/.test(String(tag || '')) ? 'advice_note' : 'memo';
+  var conv = /^(LINE|Plaud)/.test(String(tag || ''));
+  var noteField = conv ? 'advice_note' : 'memo';
   // 日付は「まだ空」の項目に記入（既存値は上書きしない＝手動入力を尊重）
-  if (prog.survey_date && !matched.survey_date) patch.survey_date = prog.survey_date;
-  if (prog.quote_date && !matched.quote_date) patch.quote_date = prog.quote_date;
-  if (prog.work_start_date && !matched.work_start_date) patch.work_start_date = prog.work_start_date;
-  if (prog.work_end_date && !matched.work_end_date) patch.work_end_date = prog.work_end_date;
+  // LINE・Plaud の話からは日付を入れない（客先にメールで伝えた日付だけを入れる。勘違いの日程が客先への案内や作業申請書に進まないように。2026-11-30）
+  if (!conv) {
+    if (prog.survey_date && !matched.survey_date) patch.survey_date = prog.survey_date;
+    if (prog.quote_date && !matched.quote_date) patch.quote_date = prog.quote_date;
+    if (prog.work_start_date && !matched.work_start_date) patch.work_start_date = prog.work_start_date;
+    if (prog.work_end_date && !matched.work_end_date) patch.work_end_date = prog.work_end_date;
+  }
   // 添付の見積書（菱熱工業が出したもの・税抜）は、最新の見積書で上書きする。前の金額は社内メモに残す
   var quoteNote = '';
   if (quote) {
