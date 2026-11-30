@@ -43,3 +43,11 @@ function testFlushOnce() {
   var res = UrlFetchApp.fetch(FLUSH_URL, { method: 'post', headers: { 'x-flush-key': key }, muteHttpExceptions: true });
   Logger.log('flush結果: ' + res.getResponseCode() + ' ' + res.getContentText());
 }
+
+// 決まった時刻の LINE 通知（平日 8時半＝今日が期日の件数・11時/17時＝TOHO の初動報告まだ）を、今すぐテスト送信する（2026-11-30）
+//   時刻・平日に関係なく、今日の分を「🧪 テスト送信」の印付きで LINE グループに2通送る。本番の決まった時刻の送信には影響しない
+function testScheduledLine() {
+  var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
+  var res = UrlFetchApp.fetch(FLUSH_URL + '?test=all', { method: 'post', headers: { 'x-flush-key': key }, muteHttpExceptions: true });
+  Logger.log('テスト送信の結果: ' + res.getResponseCode() + ' ' + res.getContentText());
+}
