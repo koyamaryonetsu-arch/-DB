@@ -11,12 +11,12 @@ import {
   buildUpdateMessage, summarizeCaseOneLine,
   isDuplicateNotification, notifySignature, pushLineMessage, sbDeleteReturning, sbGet
 } from './case-created.mjs';
-import { runScheduledLine } from '../lib/line-schedule.mjs';
+import { runScheduledLine, runTestLine } from '../lib/line-schedule.mjs';
 
 // 決まった時刻の通知で使う案件の列（社内メモなど長い列は読まない）
 const SCHEDULE_COLS = 'id,company,theater,title,category,content,memo,estimate_name,estimate_amount,r_person,received_date,survey_date,quote_date,work_start_date,work_end_date,invoice_date,payment_date,payment_confirmed,status_override,schedule_adjusting,schedule_adjusting_at,survey_adjusting,due_exempt,origin,initial_report_at';
-export async function runSchedule(now) {
-  return runScheduledLine(now, {
+function scheduleDeps() {
+  return {
     seen: async (sig) => { try { const r = await sbGet(`line_notify_log?signature=eq.${encodeURIComponent(sig)}&select=signature`); return Array.isArray(r) && r.length > 0; } catch (e) { return false; } },
     fetchCases: async () => {
       try { return await sbGet(`cases?select=${SCHEDULE_COLS}`); }
@@ -24,7 +24,14 @@ export async function runSchedule(now) {
     },
     claim: async (sig) => !(await isDuplicateNotification(sig)),
     push: (text) => pushLineMessage(process.env.LINE_TARGET_GROUP_ID, text)
-  });
+  };
+}
+export async function runSchedule(now) { return runScheduledLine(now, scheduleDeps()); }
+// テスト送信（?test=due / ir / all）。GAS の testScheduledLine() から呼ぶ
+export async function runScheduleTest(now, test) {
+  const kinds = test === 'all' ? ['due', 'ir'] : (['due', 'ir'].includes(test) ? [test] : []);
+  if (!kinds.length) return { error: 'test は due / ir / all' };
+  return runTestLine(now, kinds, scheduleDeps());
 }
 
 const DEBOUNCE_MS = 5 * 60 * 1000; // 最初の更新から5分待ってまとめる
@@ -34,6 +41,12 @@ export default async function handler(req, res) {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key || req.headers['x-flush-key'] !== key) {
     return res.status(401).json({ error: 'Unauthorized' });
+  }
+  // 決まった時刻の通知のテスト送信（いつでも・今日の分を今すぐ。まとめ通知の送信はしない）
+  const test = (req.query && req.query.test) || new URL(req.url || '/', 'http://x').searchParams.get('test');
+  if (test) {
+    try { return res.status(200).json(await runScheduleTest(new Date(), String(test))); }
+    catch (e) { console.error('テスト送信の失敗', e); return res.status(500).json({ ok: false, error: e.message }); }
   }
 
   const cutoff = new Date(Date.now() - DEBOUNCE_MS).toISOString();
