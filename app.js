@@ -3024,11 +3024,11 @@
   function bellLocked(c) {
     return !!(myAccount && ((myAccount.theater && myAccount.theater === c.theater) || (myAccount.person && (!myAccount.company || myAccount.company === c.company) && cmPersonMatch(c.tcPerson, myAccount.person))));
   }
-  // 🚩 緊急案件（メールの件名の【緊急】で自動。菱熱は押して付け外し・TOHO は見るだけ）
+  // 🚩 コードレッド（旧「緊急案件」。メールの件名の【緊急】で自動。菱熱は押して付け外し・TOHO は見るだけ）
   function urgentHtml(c) {
     if (!tohoV2Supported) return '';
-    if (isPrivileged(currentUser)) return `<button type="button" class="urgent-btn${c.urgent ? ' on' : ''}" data-urgent="${escapeHtml(c.id)}" title="${c.urgent ? '緊急案件（押すと外します）' : '押すと緊急案件にします'}" aria-pressed="${!!c.urgent}">🚩</button>`;
-    return c.urgent ? '<span class="urgent-flag" title="緊急案件">🚩</span>' : '';
+    if (isPrivileged(currentUser)) return `<button type="button" class="urgent-btn${c.urgent ? ' on' : ''}" data-urgent="${escapeHtml(c.id)}" title="${c.urgent ? 'コードレッド（押すと外します）' : '押すとコードレッドにします'}" aria-pressed="${!!c.urgent}">🚩</button>`;
+    return c.urgent ? '<span class="urgent-flag" title="コードレッド">🚩</span>' : '';
   }
   // 他社案件: 利率は手で入れた値、無ければ他社の金額の段階（マスター）で決まる。菱熱への支払額＝金額×利率
   let otherRates = [{ under: 30000, rate: 10 }, { under: 100000, rate: 7 }, { under: 1000000, rate: 5 }, { under: null, rate: 3 }];
@@ -4324,7 +4324,7 @@
     if (!isPrivileged(currentUser)) return;
     const c = cases.find((x) => String(x.id) === b.dataset.urgent); if (!c) return;
     const to = !c.urgent;
-    if (!(await window.KARTE.ask(to ? `「${shortTheaterName(c.theater)} ${c.title || c.category || ''}」を緊急案件（🚩）にしますか？` : `「${shortTheaterName(c.theater)} ${c.title || c.category || ''}」の 🚩 を外しますか？`, { ok: to ? '🚩 緊急にする' : '外す' }))) return;
+    if (!(await window.KARTE.ask(to ? `「${shortTheaterName(c.theater)} ${c.title || c.category || ''}」をコードレッド（🚩）にしますか？` : `「${shortTheaterName(c.theater)} ${c.title || c.category || ''}」の 🚩 を外しますか？`, { ok: to ? '🚩 コードレッドにする' : '外す' }))) return;
     c.urgent = to; c.updatedAt = new Date().toISOString(); persistCase(c); render();
   }, true);
   // 📝 作業申請書（一覧の「申請書」列・編集パネル）。行を押した時の動き（編集を開く）より先に受け取る
@@ -5831,7 +5831,7 @@
           <div class="m-l3"><span>${nextPlanHtml(c)}</span>${amt}${nTask ? `<span>タスク <b>${nTask}</b></span>` : ''}</div>`;
       }
       return `<div class="m-card ${cls}" role="button" tabindex="0" data-mcase="${escapeHtml(c.id)}">
-        <span class="m-l1">${c.urgent ? '<span class="urgent-flag" title="緊急案件">🚩</span>' : ''}${coTag}<span class="m-th">${escapeHtml(shortTheaterName(c.theater) || '（劇場名なし）')}</span><span class="status-badge status-${escapeHtml(st)}">${escapeHtml(statusDisplayLabel(st))}</span><span class="m-rp">${escapeHtml(c.rPerson || '')}</span></span>
+        <span class="m-l1">${c.urgent ? '<span class="urgent-flag" title="コードレッド">🚩</span>' : ''}${coTag}<span class="m-th">${escapeHtml(shortTheaterName(c.theater) || '（劇場名なし）')}</span><span class="status-badge status-${escapeHtml(st)}">${escapeHtml(statusDisplayLabel(st))}</span><span class="m-rp">${escapeHtml(c.rPerson || '')}</span></span>
         ${taskMode ? '' : ''}${body.replace('<div class="m-l3">', `<div class="m-l3">${needsApprovalNo(c) ? `<span class="cat-approval" title="見積り金額（税抜）が3万円以上：決裁番号が必要">${escapeHtml(c.category || '要決裁番号')}</span>` : ''}${lateDaysHtml(c)}${dup}`)}
       </div>`;
     }).join('');
