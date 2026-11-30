@@ -255,8 +255,63 @@ function suggestTasksFromMail_(th, m) {
       (m.getCc() ? '\nCC: ' + m.getCc() : '') +
       '\n日時: ' + Utilities.formatDate(m.getDate(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm') + '\n\n' +
       String(m.getPlainBody() || '').slice(0, 3500);
-    return suggestTasksFromText_(apiKey, text, 'mail', 'mail:' + m.getId(), th ? threadUrl_(th) : '');
+    // CC に入っているだけのメンバー（宛先に入っていない）の作業は登録しない（2026-11-30 小山さん）
+    var ccOnly = mailCcOnlyMembers_(m.getTo(), m.getCc(), m.getFrom());
+    return suggestTasksFromText_(apiKey, text, 'mail', 'mail:' + m.getId(), th ? threadUrl_(th) : '', null, { ccOnly: ccOnly });
   } catch (e) { Logger.log('タスク提案(メール)エラー: ' + e); return 0; }
+}
+// メールの宛先・CC から、CC に入っているだけのメンバー（宛先・差出人に入っていない）の苗字を出す
+function mailAddrs_(s) { return (String(s || '').match(/[^\s<>,;"']+@[^\s<>,;"']+/g) || []).map(function (a) { return a.toLowerCase(); }); }
+function mailCcOnlyMembers_(to, cc, from) {
+  var toSet = {}; mailAddrs_(to).concat(mailAddrs_(from)).forEach(function (a) { toSet[a] = 1; });
+  var out = [];
+  mailAddrs_(cc).forEach(function (a) { var nm = MEMBER_EMAILS[a]; if (nm && !toSet[a] && out.indexOf(nm) === -1) out.push(nm); });
+  // 宛先に同じ人の別のアドレスがある時は「CC だけ」にしない
+  return out.filter(function (nm) { return !Object.keys(toSet).some(function (a) { return MEMBER_EMAILS[a] === nm; }); });
+}
+// 登録済みのタスク（個人タスクのまだ終わっていないもの・提案中のもの）を読む（2026-11-30）
+function loadKnownTasks_() {
+  var key = cfg_('SUPABASE_SERVICE_ROLE_KEY'); if (!key) return null;
+  var h = { apikey: key, Authorization: 'Bearer ' + key };
+  var get = function (path) { var r = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/' + path, { headers: h, muteHttpExceptions: true }); if (r.getResponseCode() >= 300) return null; try { return JSON.parse(r.getContentText()) || []; } catch (e) { return null; } };
+  var K = { list: [], pt: {} };
+  var pt = get('personal_tasks?select=person,tasks') || [];
+  pt.forEach(function (row) {
+    var tasks = Array.isArray(row.tasks) ? row.tasks : []; K.pt[row.person] = tasks;
+    tasks.forEach(function (t, i) { if (t && t.text) K.list.push({ id: 'p' + K.list.length, kind: 'p', person: row.person, text: String(t.text), idx: i, done: !!t.done }); });
+  });
+  var sg = get('task_suggestions?status=eq.pending&select=id,person,text,due,priority,dedupe_key') || [];
+  sg.forEach(function (r) { if (r && r.text) K.list.push({ id: 'p' + K.list.length, kind: 's', person: r.person, text: String(r.text), row: r, done: false }); });
+  return K;
+}
+// 同じ人の登録済みのタスクと同じか・ほぼ同じか
+function isKnownTask_(K, person, text) {
+  if (!K) return false;
+  return K.list.some(function (k) { return k.person === person && (isDuplicateNote_(k.text, text) || isDuplicateNote_(text, k.text)); });
+}
+// 「もう終わった」と分かった登録済みのタスクを完了にする（個人タスク→done・提案中→完了として個人タスクに登録）
+function markKnownTasksDone_(K, ids) {
+  if (!K || !ids || !ids.length) return [];
+  var key = cfg_('SUPABASE_SERVICE_ROLE_KEY'); if (!key) return [];
+  var h = { apikey: key, Authorization: 'Bearer ' + key };
+  var changed = {}, names = [];
+  ids.forEach(function (id) {
+    var k = K.list.filter(function (x) { return x.id === id && !x.done; })[0]; if (!k) return;
+    if (k.kind === 'p') { var t = (K.pt[k.person] || [])[k.idx]; if (t && !t.done) { t.done = true; k.done = true; changed[k.person] = 1; names.push(k.person + '「' + k.text + '」'); } }
+    else if (k.kind === 's') {
+      K.pt[k.person] = K.pt[k.person] || [];
+      K.pt[k.person].push({ text: k.text, done: true, priority: k.row.priority || 'mid', due: k.row.due || '' }); changed[k.person] = 1; k.done = true;
+      if (!(typeof CV_DRY !== 'undefined' && CV_DRY)) UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/task_suggestions?id=eq.' + encodeURIComponent(k.row.id), { method: 'patch', contentType: 'application/json', headers: Object.assign({ Prefer: 'return=minimal' }, h), payload: JSON.stringify({ status: 'accepted', decided_at: new Date().toISOString() }), muteHttpExceptions: true });
+      names.push(k.person + '「' + k.text + '」（提案）');
+    }
+  });
+  if (typeof CV_DRY !== 'undefined' && CV_DRY) { if (names.length) Logger.log('[確認だけ] 完了にする: ' + names.join(' / ')); return names; }
+  Object.keys(changed).forEach(function (person) {
+    UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/personal_tasks?on_conflict=person', { method: 'post', contentType: 'application/json',
+      headers: Object.assign({ Prefer: 'resolution=merge-duplicates,return=minimal' }, h), payload: JSON.stringify({ person: person, tasks: K.pt[person], updated_at: new Date().toISOString() }), muteHttpExceptions: true });
+  });
+  if (names.length) Logger.log('終わったタスクを完了に: ' + names.join(' / '));
+  return names;
 }
 // 連絡するだけのタスクか（メールする・電話する・返信する・連絡する・伝える…）。見積り・書類など作る物があれば残す
 // ※ アプリ（app.js の isContactOnlyTask）と同じ決まり
@@ -268,8 +323,13 @@ function isContactOnlyTask_(text) {
 }
 // 文章からやることを拾って task_suggestions に入れる。入れた件数を返す
 // aiOpts（任意）: { model, effort } … LINE・Plaud は Sonnet 5.5 で読む（Conversations.gs）。CV_DRY の時は書き込まない
-function suggestTasksFromText_(apiKey, text, source, keyPrefix, sourceUrl, aiOpts) {
+function suggestTasksFromText_(apiKey, text, source, keyPrefix, sourceUrl, aiOpts, opt) {
+  opt = opt || {};
   var today = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');
+  // 登録済みのタスク（2026-11-30）: 先に「もう終わったもの」を完了にし、同じもの・ほぼ同じものは登録しない
+  var K = loadKnownTasks_();
+  var open = K ? K.list.filter(function (k) { return !k.done && RYONETSU_MEMBERS.indexOf(k.person) !== -1; }).slice(-120) : [];
+  var ccOnly = (opt.ccOnly || []).filter(function (n) { return RYONETSU_MEMBERS.indexOf(n) !== -1; });
   var sys = [
     'あなたは菱熱工業（シネコン設備の保守・工事会社）の業務アシスタントです。',
     'メールやLINEのやり取り、会議・電話の記録（Plaud の要約）から、菱熱工業のメンバーがこれからやるべき具体的な作業（個人タスク）を拾い出します。JSONのみ出力（前後に文章なし）。',
@@ -285,9 +345,15 @@ function suggestTasksFromText_(apiKey, text, source, keyPrefix, sourceUrl, aiOpt
     'due: 期限が書いてあれば YYYY-MM-DD。今日は ' + today + '。「明日」「今週中」「来週月曜」などは日付に直す。無ければ空文字。',
     'reason: 根拠を40字以内（誰が何と言ったか）。',
     'confidence: 0〜1。確信が持てないものは出さない。最大' + (source === 'plaud' ? 10 : 5) + '件。無ければ空配列。',
-    'スキーマ: {"tasks":[{"person":string,"text":string,"due":string,"reason":string,"confidence":number}]}'
-  ].join('\n');
+    'done: 下の「登録済みのタスク」のうち、この文章で「もう終わった・済んだ・送った・手配した」とはっきり分かるものの id。はっきりしなければ入れない。',
+    'tasks には、登録済みのタスクと同じもの・ほぼ同じものは出さない（言い方が違っても同じ作業なら出さない）。',
+    (ccOnly.length ? 'CC に入っているだけのメンバー（' + ccOnly.join('・') + '）の作業は出さない（宛先の人の作業だけ）。' : ''),
+    '登録済みのタスク（まだ終わっていない）: ' + JSON.stringify(open.map(function (k) { return { id: k.id, person: k.person, text: k.text }; })),
+    'スキーマ: {"done":[string],"tasks":[{"person":string,"text":string,"due":string,"reason":string,"confidence":number}]}'
+  ].filter(function (x) { return x; }).join('\n');
   var j = safeJson_(anthropicText_(apiKey, sys, text, source === 'plaud' ? 1500 : 800, aiOpts));
+  // 先に、もう終わったものを完了にする（登録するかを決める前に）
+  if (j && Array.isArray(j.done) && j.done.length) markKnownTasksDone_(K, j.done.map(String));
   var list = (j && Array.isArray(j.tasks)) ? j.tasks : [];
   var rows = [];
   list.forEach(function (t) {
@@ -297,6 +363,9 @@ function suggestTasksFromText_(apiKey, text, source, keyPrefix, sourceUrl, aiOpt
     var conf = (typeof t.confidence === 'number') ? t.confidence : 0;
     if (!person || !body || conf < SUGG_MIN_CONF) return;
     if (isContactOnlyTask_(body)) return;   // メール・電話・返信など連絡だけのものは入れない（2026-11-20）
+    if (ccOnly.indexOf(person) !== -1) return;   // CC に入っているだけの人の作業は入れない（2026-11-30）
+    if (isKnownTask_(K, person, body)) return;   // もう登録してあるもの（個人タスク・提案中・今完了にしたもの）は入れない
+    if (rows.some(function (r) { return r.person === person && (isDuplicateNote_(r.text, body) || isDuplicateNote_(body, r.text)); })) return;
     var due = /^\d{4}-\d{2}-\d{2}$/.test(String(t.due || '')) ? t.due : null;
     rows.push({
       person: person, text: body, due: due, priority: 'mid', source: source,
