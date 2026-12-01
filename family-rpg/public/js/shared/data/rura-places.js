@@ -31,11 +31,11 @@ export function ruraShown(id, been, flags) {
 export function ruraPlaceIds(been, flags) {
   return Object.keys(ruraPlaceTable()).filter((id) => ruraShown(id, been, flags));
 }
-// ルーラを 唱えられる 所か（mapId の x, y）
-export function ruraCastOk(mapId, x, y) {
+// ルーラを 唱えられる 所か（mapId の x, y）。flags … その 人の フラグ（ある 時は、cast の 場所は need の あとだけ）
+export function ruraCastOk(mapId, x, y, flags = null) {
   const m = MAPS[mapId];
   if (!m) return false;
   if (m.kind === 'field') return true;
   const tx = Math.floor(x), ty = Math.floor(y);
-  return Object.values(SEA_PLACES).some((p) => p.map === mapId && p.rect && (m.kind === 'town' || p.cast) && inRect(tx, ty, p.rect));
+  return Object.values(SEA_PLACES).some((p) => p.map === mapId && p.rect && (m.kind === 'town' || (p.cast && (!flags || !p.need || flags[p.need]))) && inRect(tx, ty, p.rect));
 }

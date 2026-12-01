@@ -1058,7 +1058,7 @@ export class FieldMenu {
       // ルーラ: 行き先を えらぶ（洞窟や 塔の 中では そのまま 唱えて 天井に ぶつかる）
       if (a.effect?.type === 'warp') {
         // 第108回: 町の 中（とまり木の島・月の都）・ダンジョンの 中の 里（ヒカリゴケの里 など）でも 唱えられる（data/rura-places.js）
-        const inField = ruraCastOk(g.field.mapId, g.field.me.x, g.field.me.y);
+        const inField = ruraCastOk(g.field.mapId, g.field.me.x, g.field.me.y, g.me?.flags);
         const place = inField ? await this.pick(`${a.name}：どこへ飛ぶ？`, [...this.warpChoices(), { label: 'やめる', value: null }], { list: true }) : '';
         if (place !== null) {
           g.net.send({ t: 'menu', action: 'cast', id, place, who });
@@ -2781,7 +2781,11 @@ function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full) {
     let px = (m.x + 0.5 - x0) * pxPer, py = (m.y + 0.5 - y0) * pxPer;
     const r = full ? Math.max(5, pxPer * 1.6) : 4;
     const out = px < r || py < r || px > canvas.width - r || py > canvas.height - r;
-    if (out) {
+    // 第108回: 大きな 地図では、はしの 出入り口（地図の いちばん はしの マス）の しるしも 絵の 中に 入れて かく（前は かかなかった）
+    if (out && full && px >= -pxPer && py >= -pxPer && px <= canvas.width + pxPer && py <= canvas.height + pxPer) {
+      px = Math.max(r + 1, Math.min(canvas.width - r - 1, px));
+      py = Math.max(r + 1, Math.min(canvas.height - r - 1, py));
+    } else if (out) {
       if (full) continue;
       // ふちの 矢じるし（中心から その 向きへ）
       const cx = canvas.width / 2, cy = canvas.height / 2;
@@ -2826,12 +2830,14 @@ function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full) {
     }
     ctx.restore();
     if (full) {
-      const label = m.via ? `${m.label}（この先）` : m.label;
+      let label = m.via ? `${m.label}（この先）` : m.label;
       ctx.font = canvasFont(Math.max(10, pxPer * 3.4), label);
+      // 第108回: 小さな 地図で 字が 入りきらない 時は「（この先）」を はぶく（「赤の」「緑の」が 切れない ように 左から かく）
+      if (ctx.measureText(label).width > canvas.width - 4) label = m.label;
       ctx.lineWidth = 3;
       ctx.strokeStyle = '#000';
       ctx.fillStyle = col;
-      const tx = Math.min(canvas.width - ctx.measureText(label).width - 2, Math.max(2, px + r + 3));
+      const tx = Math.max(2, Math.min(canvas.width - ctx.measureText(label).width - 2, px + r + 3));
       const ty = Math.max(12, py - r - 2);
       ctx.strokeText(label, tx, ty);
       ctx.fillText(label, tx, ty);

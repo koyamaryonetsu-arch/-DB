@@ -551,7 +551,7 @@ export function menuAction(world, s, msg) {
         if (!dest) return reply(false, 'どこへ行く？');
         // 第108回: 町の 地図（とまり木の島・月の都）の 町の 中でも 使える（前は だまって 何も おきなかった。data/rura-places.js）
         const kind = world.mapKind(s.map);
-        if (kind !== 'field' && kind !== 'dungeon' && !ruraCastOk(s.map, s.x, s.y)) return reply(false, '');
+        if (kind !== 'field' && kind !== 'dungeon' && !ruraCastOk(s.map, s.x, s.y, warpOwner(world, s)?.flags)) return reply(false, '');
         const to = dest === PRAY_PLACE ? world.prayDest(s) : PAST_PLACES[dest] ? pastLanding(dest) : warpDest(dest);
         if (!to) return reply(false, 'どこへ行く？');
         removeItem(c, msg.id, 1);

@@ -217,6 +217,11 @@ test('第108回 ルーラ: ヒカリゴケの里・ながれ星のくぼ地が �
   assert.equal(ruraCastOk('c9b_under', UNDER_POS.arrive.x + 0.5, UNDER_POS.arrive.y + 0.5), false);
   assert.equal(ruraCastOk('mine1', 19.5, 25.5), false);
   assert.equal(ruraCastOk('c11b_back', 17.5, 40.5), false, '月の都の うらの 町は 今の まま');
+  // くぼ地・里の 中で 唱えられるのは、出す じょうけんの あとだけ（第1幕の とちゅうの くぼ地では 今までどおり）
+  assert.equal(ruraCastOk(RURA_CRATER9A, 12.5, 15.5, { c9_starfall: true }), false);
+  assert.equal(ruraCastOk(RURA_CRATER9A, 12.5, 15.5, { c9_act1: true }), true);
+  assert.equal(ruraCastOk('c9b_under', 42.5, 34.5, { c9_under: true }), false);
+  assert.equal(ruraCastOk('c9b_under', 42.5, 34.5, { c9_village: true }), true);
 });
 
 async function solo(seed) {
