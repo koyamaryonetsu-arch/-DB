@@ -14,11 +14,11 @@
 import {
   C11C, C11C_ACT0, C11C_MAP, C11C_BATTLE, C11C_BOSS_MON, C11C_TRACKS, C11C_MECHA_NAME, C11C_ACE_NAME, C11C_ACE_SHORT,
   C11C_ALGOL_NAME, C11C_ALGOL_SPRITE, C11C_TRIO, C11C_TRIO_SPRITES, C11C_BACK, C11C_FRONT,
-} from '../maps/c11c-flags.js?v=9441ec75da25';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9441ec75da25';
-import { HALL_POS11C, REST_POS11C, DOOR_POS11C, CITY_POS11C } from '../maps/c11c-rows.js?v=9441ec75da25';
-import { MONSTERS } from './monsters.js?v=9441ec75da25';
-import { mergeBossHints } from './boss-hints.js?v=9441ec75da25';
+} from '../maps/c11c-flags.js?v=d44b3eb16a65';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=d44b3eb16a65';
+import { HALL_POS11C, REST_POS11C, DOOR_POS11C, CITY_POS11C } from '../maps/c11c-rows.js?v=d44b3eb16a65';
+import { MONSTERS } from './monsters.js?v=d44b3eb16a65';
+import { mergeBossHints } from './boss-hints.js?v=d44b3eb16a65';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -35,10 +35,10 @@ const D = DOOR_POS11C;
 
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ）─────
 export const C11C_OBJ = {
-  start: '月の都の、名前の塔の前へ。かげの少年が、待っている',
+  start: 'ルーラで月の都へ。広場の北（上）の、名前の塔の前へ行こう（かげの少年が、待っている）',
   mecha: '名前の塔の前で、3人組のメカを、止めよう',
   talk: '名前の塔の前で、アルゴルと、話そう',
-  hall: 'うらの町のおくの、古い戸から、はかりの回ろうへ',
+  hall: '月の都のうらの町の、南東（右下）のおくの古い戸から、はかりの回ろうへ',
   bridge: '回ろうの2階。スピカの光の橋を、わたろう',
   rest: '回ろうの、ひと休みの部屋で、休もう',
   card: '回ろうの3階。見はりのカードに、気をつけて',

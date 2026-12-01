@@ -12,18 +12,18 @@
 import {
   C9A, C9A_PREP, C9A_LAMPS, C9A_FLOWERS, C9A_KIDS, C9A_PREP_ASK, C9A_SHARD_N, c9aShard, C9A_FOREST_IN, c9aSeen, C9A_ROPE, C9A_FORK_RING,
   C9A_MAP, C9A_BATTLE, C9A_BOSS_MON, SPICA_NAME, STAR_FORK, C9A_TRACKS, C9A_SECRETS, C9A_SECRET_ROOTS, c9aCaveId,
-} from '../maps/c9a-flags.js?v=9441ec75da25';
-import { CRATER_POS } from '../maps/c9a-rows.js?v=9441ec75da25';
-import { FOREST_POS9A } from '../maps/c9a-forest.js?v=9441ec75da25';
-import { cavePos, caveEntry, STAIRS9A } from '../maps/c9a-cave.js?v=9441ec75da25';
-import { LAMPS9A, KIDS9A } from '../maps/c9a-field.js?v=9441ec75da25';
-import { PLACES } from '../maps/overworld.js?v=9441ec75da25';
-import { SUITORU_NAME, HOSHIMORI_NAME } from './monsters-c9a.js?v=9441ec75da25';
-import { SHOPS } from './shops.js?v=9441ec75da25';
-import { C7_SHOP_TOOLS } from './items-c7.js?v=9441ec75da25';
-import { innSteps } from './inn.js?v=9441ec75da25';
-import { lineMember, jobLineNames } from './fq-common.js?v=9441ec75da25';
-import { mergeBossHints } from './boss-hints.js?v=9441ec75da25';
+} from '../maps/c9a-flags.js?v=d44b3eb16a65';
+import { CRATER_POS } from '../maps/c9a-rows.js?v=d44b3eb16a65';
+import { FOREST_POS9A } from '../maps/c9a-forest.js?v=d44b3eb16a65';
+import { cavePos, caveEntry, STAIRS9A } from '../maps/c9a-cave.js?v=d44b3eb16a65';
+import { LAMPS9A, KIDS9A } from '../maps/c9a-field.js?v=d44b3eb16a65';
+import { PLACES } from '../maps/overworld.js?v=d44b3eb16a65';
+import { SUITORU_NAME, HOSHIMORI_NAME } from './monsters-c9a.js?v=d44b3eb16a65';
+import { SHOPS } from './shops.js?v=d44b3eb16a65';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=d44b3eb16a65';
+import { innSteps } from './inn.js?v=d44b3eb16a65';
+import { lineMember, jobLineNames } from './fq-common.js?v=d44b3eb16a65';
+import { mergeBossHints } from './boss-hints.js?v=d44b3eb16a65';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -39,12 +39,12 @@ export const C9A_OBJ = {
   ask: '祭りのじゅんび：星見の丘の星の花3本・村のちょうちん4つ・子どもたちに勇者の話（どれからでも）',
   ready: '祭りのじゅんびができた！ホシミばあちゃんに知らせよう',
   night: 'ホシミばあちゃんと話して、星祭りの夜の続きを見よう',
-  starfall: 'ささやきの森の入口の「光る道しるべ」へ行こう（光は、北東の森へ落ちた）',
-  forest: '星ふるえの森。光るかけらをたどって、森のおくのくぼ地へ',
+  starfall: 'ルミナの町の東の、ささやきの森の入口へ。「光る道しるべ」を調べよう（光は、北東の森へ落ちた）',
+  forest: '星ふるえの森。光るかけらをたどって、北東（右上）のおくの、くぼ地へ進もう',
   child: `ながれ星のくぼ地のまん中へ。${SP}を、3人組から守ろう`,
   trio: `ホシフル村の守り星の石へ行こう（${SP}が、南を気にしている）`,
   stairs: '守り星の石の南の階段から、星の石の地下道へ',
-  cave1: '光るこけをふんで、光の水しょうから、とびらの水しょうまで、光をつなごう',
+  cave1: '地下1階。光るこけをふんで、光の水しょうから、とびらの水しょうまで、光をつなごう',
   [C9A.b1]: '地下1階のとびらが開いた！おくの階段から、地下2階へ',
   cave2: '地下2階。こけの道を、光の水しょうまでつなごう（見えない穴に気をつけて）',
   [C9A.b2]: '地下2階のとびらが開いた！階段から、地下3階へ',
@@ -52,7 +52,7 @@ export const C9A_OBJ = {
   [C9A.b3]: '地下3階のとびらが開いた！階段から、地下4階へ',
   cave4: '地下4階。いずみで休んでから、おくの「ためしのとびら」へ',
   trial: '地下4階のいちばんおくで、続きを見よう',
-  fork: 'ながれ星のくぼ地へ行こう（星の音さを持って）',
+  fork: 'ささやきの森の入口の道しるべから、北（上）のおくの、ながれ星のくぼ地へ行こう（星の音さを持って）',
   act1: '第3部　第1章　第2幕へ（続きはアップデートで！）',
 };
 

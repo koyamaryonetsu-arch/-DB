@@ -13,18 +13,19 @@
 // ・パーティーの リーダーが よぶと、なかまに「いっしょに 乗る？」と きく（askRiders）。乗る なかまは リーダーの そばへ、
 //   「ついていく」に なって いっしょに とび、いっしょに おりる・となりの 地方へ いく。乗らない なかまは 地上に のこる
 // ・サーバーは とんでいない 人が 歩けない ところへ 入るのを みとめない（world.js の onMove）
-import { MAPS, isBlocked, onWater, condOk } from '../maps/index.js?v=9441ec75da25';
-import { PLACES } from '../maps/overworld.js?v=9441ec75da25';
-import { SEA_PLACES } from '../maps/ch2.js?v=9441ec75da25';
-import { ABILITIES } from '../data/abilities.js?v=9441ec75da25';
-import { ITEMS } from '../data/items.js?v=9441ec75da25';
-import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js?v=9441ec75da25';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountOf, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js?v=9441ec75da25';
-import { runScript } from './scripts.js?v=9441ec75da25';
-import { partyOf } from './party.js?v=9441ec75da25';
-import { warpDest } from './services.js?v=9441ec75da25';
-import { advanceClock, clockOwner } from './clock.js?v=9441ec75da25';
-import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js?v=9441ec75da25';
+import { MAPS, isBlocked, onWater, condOk } from '../maps/index.js?v=d44b3eb16a65';
+import { PLACES } from '../maps/overworld.js?v=d44b3eb16a65';
+import { SEA_PLACES } from '../maps/ch2.js?v=d44b3eb16a65';
+import { ABILITIES } from '../data/abilities.js?v=d44b3eb16a65';
+import { ITEMS } from '../data/items.js?v=d44b3eb16a65';
+import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js?v=d44b3eb16a65';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountOf, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js?v=d44b3eb16a65';
+import { runScript } from './scripts.js?v=d44b3eb16a65';
+import { partyOf } from './party.js?v=d44b3eb16a65';
+import { warpDest } from './services.js?v=d44b3eb16a65';
+import { advanceClock, clockOwner } from './clock.js?v=d44b3eb16a65';
+import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js?v=d44b3eb16a65';
+import { ruraPlaceIds, ruraCastOk } from '../data/rura-places.js?v=d44b3eb16a65';
 
 const FOLLOW_RANGE = 12;
 
@@ -36,7 +37,8 @@ export const PRAY_NAME = '最後にいのった場所';
 const hasPray = (c) => !!c?.spawn && typeof c.spawn.map === 'string' && !!MAPS[c.spawn.map] && !/^(tm_|sd_)/.test(c.spawn.map);
 // 第67回: 千年前に いる 時（past）は 千年前の 町だけ（data/past-places.js）
 export function warpPlaces(c, past = false) {
-  const towns = past ? pastWarpTowns(c) : Object.keys({ ...PLACES, ...SEA_PLACES }).filter((id) => id !== 'shrine' && c?.visited?.[id]);
+  // 第108回: 今の 時代の 行き先は data/rura-places.js（行った 所・出す じょうけん。ヒカリゴケの里・ながれ星のくぼ地 など）
+  const towns = past ? pastWarpTowns(c) : ruraPlaceIds(c?.visited, c?.flags);
   return hasPray(c) ? [PRAY_PLACE, ...towns] : towns;
 }
 export const isPastMap = (mapId) => !!MAPS[mapId]?.past;
@@ -97,7 +99,8 @@ export function castRura(world, s, caster, id, msg, reply) {
   const past = isPastMap(s.map);
   if (past && place !== PRAY_PLACE && !PAST_PLACES[place]) return reply(false, PAST_WARP_TEXT(`${caster.name}は${a.name}を唱えた！`));
   // 洞窟や 塔の 中では 天井に 頭を ぶつける（MPは へらない）
-  if (world.mapKind(s.map) !== 'field') return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし天井に頭をぶつけた！\n（洞窟や塔の中では使えない）`);
+  // 第108回: 町の 地図（とまり木の島・月の都）の 町の 中・ダンジョンの 中の 里（ヒカリゴケの里・ながれ星のくぼ地）でも 唱えられる（data/rura-places.js）
+  if (!ruraCastOk(s.map, s.x, s.y, warpOwner(world, s)?.flags)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし天井に頭をぶつけた！\n（洞窟や塔の中では使えない）`);
   if (!warpPlaces(warpOwner(world, s), past).includes(place)) return reply(false, 'どこへ行く？');
   const to = place === PRAY_PLACE ? world.prayDest(s) : PAST_PLACES[place] ? pastLanding(place) : warpDest(place);
   if (!to) return reply(false, 'どこへ行く？');

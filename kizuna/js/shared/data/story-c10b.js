@@ -14,24 +14,24 @@
 import {
   C10B, C10B_ACT1, C10B_BLUE, C10B_WHITE, C10B_BONUS, C10B_PED, C10B_MAP, C10B_BATTLE, C10B_BOSS_MON, C10B_BLUE_BOSS_NAME,
   C10B_WHITE_BOSS_NAME, C10B_WHITE_SHORT, C10B_TRACKS, C10B_WATER_NAMES, NOTE_SO, NOTE_LA,
-} from '../maps/c10b-flags.js?v=9441ec75da25';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9441ec75da25';
-import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=9441ec75da25';
-import { C9D_TRACKS } from '../maps/c9d-flags.js?v=9441ec75da25';
-import { RIVER_POS } from '../maps/c9c-rows.js?v=9441ec75da25';
-import { C9C_MAP } from '../maps/c9c-flags.js?v=9441ec75da25';
+} from '../maps/c10b-flags.js?v=d44b3eb16a65';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=d44b3eb16a65';
+import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=d44b3eb16a65';
+import { C9D_TRACKS } from '../maps/c9d-flags.js?v=d44b3eb16a65';
+import { RIVER_POS } from '../maps/c9c-rows.js?v=d44b3eb16a65';
+import { C9C_MAP } from '../maps/c9c-flags.js?v=d44b3eb16a65';
 import {
   BLUE1_POS, BLUE2_POS, WHITE1_POS, WHITE3_POS, HALL_ARRIVE10B, LAKE_STAIRS10B, SHORE_STAIRS10B, PED_SO10B, PED_LA10B,
-} from '../maps/c10b-rows.js?v=9441ec75da25';
-import { PEDESTALS9C } from '../maps/c9c.js?v=9441ec75da25';
+} from '../maps/c10b-rows.js?v=d44b3eb16a65';
+import { PEDESTALS9C } from '../maps/c9c.js?v=d44b3eb16a65';
 // 水の 高さ・見はりの しくみは world.c10b（world/c10b-steps.js の C10B_API。data から world を 読まない）
 const waterOf10b = (world, s) => world.c10b.waterOf(world, s);
 const setWater10b = (world, s, L) => world.c10b.setWater(world, s, L);
 const sleepOwls10b = (world, s) => world.c10b.sleepOwls(world, s);
-import { MONSTERS } from './monsters.js?v=9441ec75da25';
-import { mergeBossHints } from './boss-hints.js?v=9441ec75da25';
-import { SHOPS } from './shops.js?v=9441ec75da25';
-import { C10B_SHOP_ADD } from './items-c10b.js?v=9441ec75da25';
+import { MONSTERS } from './monsters.js?v=d44b3eb16a65';
+import { mergeBossHints } from './boss-hints.js?v=d44b3eb16a65';
+import { SHOPS } from './shops.js?v=d44b3eb16a65';
+import { C10B_SHOP_ADD } from './items-c10b.js?v=d44b3eb16a65';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -44,11 +44,11 @@ const showMon = (id) => (MONSTERS[id] ? [['showMon', id]] : []);
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ。すきな じゅんなので 2行）─────
 export const C10B_OBJ = {
   start: 'ながれ星のくぼ地で、星の音さを鳴らそう',
-  blue0: '青：ピラミッドの岸のいかだ乗り場から、「青い流れ」へ',
+  blue0: '青：ヒカリゴケの里から、いかだで東（右）のピラミッドの岸へ。岸のいかだ乗り場で「青い流れ」をえらぼう',
   blue1: '青：かねで水の高さをかえて、湖の底と、高い岸のとびらへ',
   blueKey: '青：水を上げて、高い岸のおくのとびらへ',
   blueOrb: '青：かれた間の、青い光の玉へ',
-  white0: '白：シロガネ地方の白銀の湖へ。夜に、まん中の小島へ（宿で夜まで休める）',
+  white0: '白：竜守りの村の西（左）の、白銀の湖へ。夜に、まん中の小島の光る階段へ（宿で夜まで休める）',
   white1: '白：見はりに見つからないように、氷の下の道のおくへ',
   white2: '白：氷の下の道の、いちばんおくの、月の間へ',
   whiteOrb: '白：月の間の、白い光の玉へ',

@@ -5,17 +5,17 @@
 // ・今の マップに 足す 物: 第4章の ピラミッドの 地下（pyramid_b1）の すみの 上り 階段（c9_note1 から。第4章を 遊んで いる 人には 見えない）・
 //   ながれ星のくぼ地の 7つの 音の 台（c9_note1 から）・くぼ地の 場面（c9_act3）
 // ・「行った 所」の 記録は 5まいとも 取らない（map.noExplore。引っこしコードを のばさない）
-import { T } from '../tiles.js?v=9441ec75da25';
-import { npc } from './npc.js?v=9441ec75da25';
-import { parseRows16 } from './past.js?v=9441ec75da25';
-import { RIVER_ROWS, RIVER_POS, RIVER_LIGHTS, RIVER_DECOR, PYR_C1, PYR_C2, PYR_C3, PYR_C4, PYR_C_POS } from './c9c-rows.js?v=9441ec75da25';
-import { FLIP_FLAG } from './c9c-flip.js?v=9441ec75da25';
-import { UNDER_POS } from './c9b-rows.js?v=9441ec75da25';
-import { CRATER_POS } from './c9a-rows.js?v=9441ec75da25';
-import { c9cChest } from '../data/items-c9c.js?v=9441ec75da25';
+import { T } from '../tiles.js?v=d44b3eb16a65';
+import { npc } from './npc.js?v=d44b3eb16a65';
+import { parseRows16 } from './past.js?v=d44b3eb16a65';
+import { RIVER_ROWS, RIVER_POS, RIVER_LIGHTS, RIVER_DECOR, PYR_C1, PYR_C2, PYR_C3, PYR_C4, PYR_C_POS } from './c9c-rows.js?v=d44b3eb16a65';
+import { FLIP_FLAG } from './c9c-flip.js?v=d44b3eb16a65';
+import { UNDER_POS } from './c9b-rows.js?v=d44b3eb16a65';
+import { CRATER_POS } from './c9a-rows.js?v=d44b3eb16a65';
+import { c9cChest } from '../data/items-c9c.js?v=d44b3eb16a65';
 import {
-  C9C, C9C_MAP, C9C_MAP_IDS, C9C_CHEST_IDS, C9C_TABLE, C9C_TRACKS, C9C_SPICA_LIGHT, C9C_SONG, ALGOL,
-} from './c9c-flags.js?v=9441ec75da25';
+  C9C, C9C_MAP, C9C_MAP_IDS, C9C_CHEST_IDS, C9C_TABLE, C9C_TRACKS, C9C_SPICA_LIGHT, C9C_SONG, ALGOL, C9C_ACT2,
+} from './c9c-flags.js?v=d44b3eb16a65';
 
 // 第3部 第1章 第3幕の マップの ID（セーブに のこるので かえない）
 export const CH9C_MAPS = [...C9C_MAP_IDS];
@@ -227,5 +227,26 @@ export function attachC9c(maps) {
   maps[C9C_MAP.p4] = p4;
   attachPyramidB1(maps);
   attachCrater(maps);
+  // 第108回: 目標の 矢印の つながり（data/quest-targets.js。land … 着く 所）
+  //   さかさの ふきぬけ: さかさに なって ふきぬけに 入ると 1つ 上の 階へ（world/c9c-steps.js）。しるしは 階の「下へ 落ちた 所」に いちばん 近い ふきぬけ
+  const floors = [C9C_MAP.p1, C9C_MAP.p2, C9C_MAP.p3, C9C_MAP.p4];
+  for (let i = 0; i < 3; i++) {
+    const m = maps[floors[i]];
+    const near = PYR_C_POS[floors[i]].down || PYR_C_POS[floors[i]].enter;
+    const isShaft = (t) => t === T.C9C_SHAFT || t === T.C9C_SHAFT_UP;
+    let best = null;
+    for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+      const g = m.gateAt?.get(y * m.w + x) || m.gates.find((k) => k.x === x && k.y === y);
+      if (!isShaft(m.tiles[y * m.w + x]) && !(g && (isShaft(g.open) || isShaft(g.closed)))) continue;
+      const d = Math.abs(x - near.x) + Math.abs(y - near.y);
+      if (!best || d < best.d) best = { x, y, d };
+    }
+    const up = PYR_C_POS[floors[i + 1]].up;
+    if (best) m.links.push({ x: best.x, y: best.y, to: floors[i + 1], land: { x: up.x, y: up.y } });
+  }
+  // 船着き場の 番人に 話すと いかだで 川の はじめへ（第2幕の あと）
+  const under = maps.c9b_under;
+  const ferry = under?.npcs.find((n) => n.id === 'c9b_folk6');
+  if (ferry) (under.links = under.links || []).push({ x: Math.floor(ferry.x), y: Math.floor(ferry.y), to: C9C_MAP.river, show: { all: [C9C_ACT2] }, land: { ...RIVER_POS.start } });
 }
 export { C9C_MAP, C9C_SONG, ALGOL, CRATER_POS };

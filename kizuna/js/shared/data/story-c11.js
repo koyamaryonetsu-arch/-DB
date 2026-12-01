@@ -11,17 +11,17 @@
 //   ・PART3_C11C_OPEN … 第3幕「はかりの回ろうと、ふたつの光」を 開ける 切りかえ（第103回 A班）・第2幕 クリアの 目標の 文（act2ClearObjective）・題の 画面（c11cTitleSteps）
 //   ・PART3_C11D_OPEN … 第4幕「かがやきの女王と、八つめの音」を 開ける 切りかえ（第104回 A班）・第3幕 クリアの 目標の 文（act3ClearObjective）・題の 画面（c11dTitleSteps）
 // story-c10.js から 読まれるので、story.js・story-c9*.js・story-c10*.js を import しない こと
-import { C11A_LINE } from '../maps/c11a-flags.js?v=9441ec75da25';
-import { applyCh11a, CH11A_PROGRESS, CH11A_OBJECTIVE_TARGETS, CH11A_OBJECTIVE_TALK, C11A_OBJ } from './story-c11a.js?v=9441ec75da25';
+import { C11A_LINE } from '../maps/c11a-flags.js?v=d44b3eb16a65';
+import { applyCh11a, CH11A_PROGRESS, CH11A_OBJECTIVE_TARGETS, CH11A_OBJECTIVE_TALK, C11A_OBJ } from './story-c11a.js?v=d44b3eb16a65';
 // 第102回 A班: 第2幕「月の都と、名前のランプ」（story-c11b.js）
-import { C11B_LINE } from '../maps/c11b-flags.js?v=9441ec75da25';
-import { applyCh11b, CH11B_PROGRESS, CH11B_OBJECTIVE_TARGETS, CH11B_OBJECTIVE_TALK, C11B_OBJ } from './story-c11b.js?v=9441ec75da25';
+import { C11B_LINE } from '../maps/c11b-flags.js?v=d44b3eb16a65';
+import { applyCh11b, CH11B_PROGRESS, CH11B_OBJECTIVE_TARGETS, CH11B_OBJECTIVE_TALK, C11B_OBJ } from './story-c11b.js?v=d44b3eb16a65';
 // 第103回 A班: 第3幕「はかりの回ろうと、ふたつの光」（story-c11c.js）
-import { C11C_LINE } from '../maps/c11c-flags.js?v=9441ec75da25';
-import { applyCh11c, CH11C_PROGRESS, CH11C_OBJECTIVE_TARGETS, CH11C_OBJECTIVE_TALK, C11C_OBJ } from './story-c11c.js?v=9441ec75da25';
+import { C11C_LINE } from '../maps/c11c-flags.js?v=d44b3eb16a65';
+import { applyCh11c, CH11C_PROGRESS, CH11C_OBJECTIVE_TARGETS, CH11C_OBJECTIVE_TALK, C11C_OBJ } from './story-c11c.js?v=d44b3eb16a65';
 // 第104回 A班: 第4幕「かがやきの女王と、八つめの音」（story-c11d.js。第3部の さいごの 幕）
-import { C11D_LINE } from '../maps/c11d-flags.js?v=9441ec75da25';
-import { applyCh11d, CH11D_PROGRESS, CH11D_OBJECTIVE_TARGETS, CH11D_OBJECTIVE_TALK, C11D_OBJ } from './story-c11d.js?v=9441ec75da25';
+import { C11D_LINE } from '../maps/c11d-flags.js?v=d44b3eb16a65';
+import { applyCh11d, CH11D_PROGRESS, CH11D_OBJECTIVE_TARGETS, CH11D_OBJECTIVE_TALK, C11D_OBJ } from './story-c11d.js?v=d44b3eb16a65';
 
 // ───── 第1幕「星の船と、星座の島」を 開ける 切りかえ（17-5・17-6。第100回 A班）─────
 // ★ B班（戦い）を 取りこんで つなぐ 時に true に する（false … 今の まま。第2章 クリアの 目標は「第3部　第3章へ（続きはアップデートで！）」・
@@ -31,13 +31,13 @@ export const PART3_C11A_OPEN = true;
 
 // ───── 第2幕「月の都と、名前のランプ」を 開ける 切りかえ（18-5・18-6。第102回 A班）─────
 // ★ B班（戦い）を 取りこんで つなぐ 時に true に する（false … 今の まま。第1幕 クリアの 目標は「第3部　第3章　第2幕へ（続きはアップデートで！）」・
-//   星座の門の むこうの きりは 晴れない / true … 目標が「星の船で、星座の門のむこうへ。月の都をめざそう」に かわる）
+//   星座の門の むこうの きりは 晴れない / true … 目標が「星の船で、星座の門をくぐって北（上）へ。月の都をめざそう」に かわる）
 // 第102回: 開けた（もう 第1幕を クリアした 人の 前の 文は 表から ぬいたので、ログインの 時に progress.js の repairObjective が なおす）
 export const PART3_C11B_OPEN = true;
 
 // ───── 第3幕「はかりの回ろうと、ふたつの光」を 開ける 切りかえ（19-5・19-6。第103回 A班）─────
 // ★ B班（戦い）・F班（曲）を 取りこんで つなぐ 時に true に する（false … 今の まま。第2幕 クリアの 目標は「第3部　第3章　第3幕へ（続きはアップデートで！）」・
-//   月の都の 名前の 塔の 前に アルゴルは 来ない / true … 目標が「月の都の、名前の塔の前へ。かげの少年が、待っている」に かわる）
+//   月の都の 名前の 塔の 前に アルゴルは 来ない / true … 目標が「ルーラで月の都へ。広場の北（上）の、名前の塔の前へ行こう（かげの少年が、待っている）」に かわる）
 // 第103回: 開けた（もう 第2幕を クリアした 人の 前の 文は 表から ぬいたので、ログインの 時に progress.js の repairObjective が なおす）
 export const PART3_C11C_OPEN = true;
 
@@ -72,11 +72,11 @@ export const c11dTitleSteps = () => [['chapter', C11D_TITLE.chapter, C11D_TITLE.
 
 // ───── 第2章 クリア（c10_act4）の 目標の 文（story-c10.js が 使う。開いた あとは「ながれ星のくぼ地で、ガンツと話そう」）─────
 export const C11A_START_OBJ = C11A_OBJ.start;
-// 第1幕 クリア（c11_act1）の 目標の 文（第2幕が 開いた あとは「星の船で、星座の門のむこうへ。月の都をめざそう」）。
+// 第1幕 クリア（c11_act1）の 目標の 文（第2幕が 開いた あとは「星の船で、星座の門をくぐって北（上）へ。月の都をめざそう」）。
 //   開いた あとは 前の 文「第3部　第3章　第2幕へ（続きはアップデートで！）」を 表から ぬく（ログインの 時に repairObjective が なおす。第102回 A班）
 export const act1ClearObjective = (open = PART3_C11B_OPEN) => (open ? C11B_OBJ.start : C11A_OBJ.act1);
 const dropOld1 = (open) => (t) => !(open && t === C11A_OBJ.act1);
-// 第2幕 クリア（c11_act2）の 目標の 文（第3幕が 開いた あとは「月の都の、名前の塔の前へ。かげの少年が、待っている」）。
+// 第2幕 クリア（c11_act2）の 目標の 文（第3幕が 開いた あとは「ルーラで月の都へ。広場の北（上）の、名前の塔の前へ行こう（かげの少年が、待っている）」）。
 //   開いた あとは 前の 文「第3部　第3章　第3幕へ（続きはアップデートで！）」を 表から ぬく（ログインの 時に repairObjective が なおす。第103回 A班）
 export const act2ClearObjective = (open = PART3_C11C_OPEN) => (open ? C11C_OBJ.start : C11B_OBJ.act2);
 const dropOld2 = (open) => (t) => !(open && t === C11B_OBJ.act2);

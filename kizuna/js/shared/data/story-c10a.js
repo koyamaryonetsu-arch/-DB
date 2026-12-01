@@ -13,16 +13,16 @@
 import {
   C10A, C10A_ACT4, C10A_RED, C10A_GREEN, C10A_BUDS, C10A_LEVERS, C10A_BONUS, C10A_PED, C10A_MAP, C10A_BATTLE, C10A_BOSS_MON,
   C10A_RED_BOSS_NAME, C10A_RED_MECHA_NAME, C10A_GREEN_BOSS_NAME, C10A_GREEN_SHORT, C10A_GREEN_MECHA_NAME, C10A_TRACKS, NOTE_RE, NOTE_FA,
-} from '../maps/c10a-flags.js?v=9441ec75da25';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9441ec75da25';
-import { ALGOL_NAME } from '../maps/c9c-flags.js?v=9441ec75da25';
-import { C9D_TRACKS } from '../maps/c9d-flags.js?v=9441ec75da25';
-import { C10A_POS, CRATER_STAIRS10A, UNDER_ROOT10A, STUMP10A, PED_RE10A, PED_FA10A } from '../maps/c10a-rows.js?v=9441ec75da25';
-import { PEDESTALS9C } from '../maps/c9c.js?v=9441ec75da25';
-import { MONSTERS } from './monsters.js?v=9441ec75da25';
-import { mergeBossHints } from './boss-hints.js?v=9441ec75da25';
-import { SHOPS } from './shops.js?v=9441ec75da25';
-import { C10A_SHOP_ADD } from './items-c10a.js?v=9441ec75da25';
+} from '../maps/c10a-flags.js?v=d44b3eb16a65';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=d44b3eb16a65';
+import { ALGOL_NAME } from '../maps/c9c-flags.js?v=d44b3eb16a65';
+import { C9D_TRACKS } from '../maps/c9d-flags.js?v=d44b3eb16a65';
+import { C10A_POS, CRATER_STAIRS10A, UNDER_ROOT10A, STUMP10A, PED_RE10A, PED_FA10A } from '../maps/c10a-rows.js?v=d44b3eb16a65';
+import { PEDESTALS9C } from '../maps/c9c.js?v=d44b3eb16a65';
+import { MONSTERS } from './monsters.js?v=d44b3eb16a65';
+import { mergeBossHints } from './boss-hints.js?v=d44b3eb16a65';
+import { SHOPS } from './shops.js?v=d44b3eb16a65';
+import { C10A_SHOP_ADD } from './items-c10a.js?v=d44b3eb16a65';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -36,13 +36,13 @@ const showMon = (id) => (MONSTERS[id] ? [['showMon', id]] : []);
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ。すきな じゅんなので 2行）─────
 export const C10A_OBJ = {
   start: 'ながれ星のくぼ地で、星の音さを鳴らそう',
-  red0: '赤：シロガネ地方の炎の山へ。火口のまん中を見に行こう',
+  red0: '赤：温泉の里ユノハの南東の、炎の山へ。いちばん上の火口のまん中を見に行こう',
   red1: '赤：火口の階段を下りて、古い道のいちばんおくへ',
   redRun: '赤：ようがんが来る！上へ、火口までにげよう',
   redOrb: '赤：熱の間のおくの、赤い光の玉へ',
-  green0: '緑：大地の下の、西のがけの大きな根へ',
-  green1: '緑：根の国のおくの、大きな木へ（音のつぼみで道を作ろう）',
-  greenHollow: '緑：大きな木の、うろの中へ',
+  green0: '緑：カナトコ鉱山のおくから大地の下へ。ヒカリゴケの里から西（左）のかべの、大きな根を調べよう',
+  green1: '緑：根の国を北（上）へ。音のつぼみに音さを鳴らして道を作り、おくの大きな木へ',
+  greenHollow: '緑：根の国のおくの、大きな木の根もとの、うろの中へ入ろう',
   place: 'ながれ星のくぼ地の、赤と緑の台に、星の音を置こう',
   act1: '第3部　第2章　第2幕へ（続きはアップデートで！）',
 };
@@ -494,16 +494,17 @@ CH10A_OBJECTIVE_TARGETS[C10A_OBJ.start] = PEDS;
 // ───── 仲間会話（party-talk.js。「はなす」の ヒント。どれも 9字 いじょう）─────
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 const LINE_TALK = {
-  [C10A_OBJ.red0]: T4('赤の光は、北の炎の山へ。火口のまん中を見に行こう。', '炎の山か！なつかしいな、行ってみようぜ！',
-    'シロガネ地方の、炎の山の火口ですね。', 'ほのおのやまへ、いこう！'),
+  [C10A_OBJ.red0]: T4('赤の光は、炎の山へ。温泉の里ユノハの南東だ。火口のまん中を見に行こう。', '炎の山か！なつかしいな、行ってみようぜ！',
+    'シロガネ地方の、炎の山のいちばん上、火口ですね。', 'ほのおのやまへ、いこう！'),
   [C10A_OBJ.red1]: T4('火口の階段の下、古い道のおくへ。レバーは引いておこう。', 'レバーは、ぜんぶ引いていこうぜ！',
     'レバーを引くと、帰り道が近くなりますよ。', 'ふるいみちの、おくへ、いこう！'),
   [C10A_OBJ.redOrb]: T4('熱の間のおくの、赤い光の玉へ行こう。', '赤い玉だ！取りに行こうぜ！',
     '熱の間のおくに、赤い光が見えます。', 'あかいひかりの、たまだ！'),
   [C10A_OBJ.redRun]: T4('ようがんが来る。とにかく上へ、走ろう。', 'にげろー！上だ、上へ走れ！',
     'おちついて、上の階段を目指しましょう。', 'うえへ、にげよう！はやく！'),
-  [C10A_OBJ.green0]: T4('大地の下の、西のがけへ。大きな根があるはずだ。', '大地の下だ！西のがけまで行こうぜ！',
-    'たてあなを下りて、大地の下の西のがけですね。', 'おおきな、ねっこへ、いこう！'),
+  // 第108回: どこから・どっちへ・何を するかが 分かる ように（ヒカリゴケの里から 西の かべの 根を しらべる）
+  [C10A_OBJ.green0]: T4('ヒカリゴケの里から、西（左）のかべへ。たれ下がる大きな根を、調べよう。', '里から左へ、まっすぐだ！根っこを、調べようぜ！',
+    'カナトコ鉱山のおくのたてあなを下りると、大地の下です。里から、西のかべですね。', 'さとから、ひだりの、ねっこを、しらべよう！'),
   [C10A_OBJ.green1]: T4('つぼみに音さを鳴らして、道を作ろう。おくの大きな木へ。', 'つぼみを、ぜんぶさかせてやろうぜ！',
     '道にまよったら、見はらし台から見わたしましょう。', 'つぼみに、おとを、きかせよう！'),
   [C10A_OBJ.greenHollow]: T4('大きな木の、うろの中へ行こう。', 'うろの中だ！のぞいてみようぜ！',

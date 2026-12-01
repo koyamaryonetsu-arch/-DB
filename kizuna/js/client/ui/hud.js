@@ -1,21 +1,21 @@
 // フィールドの がめんの かざり（HP・ばしょ・もくひょう・ちず・チャット）
-import { el, bar, askText, ListMenu } from './dom.js?v=9441ec75da25';
-import { computeStats } from '../../shared/stats.js?v=9441ec75da25';
-import { JOBS } from '../../shared/data/jobs.js?v=9441ec75da25';
-import { jobShort } from '../../shared/job-label.js?v=9441ec75da25';
-import { hasUnreadNews } from '../../shared/data/news.js?v=9441ec75da25';
-import { hasPot } from '../../shared/data/alchemy.js?v=9441ec75da25';
-import { alchemyUI } from './alchemy.js?v=9441ec75da25';
-import { renderMiniMap, openWorldMap } from './menu.js?v=9441ec75da25';
-import { makeCanvas } from '../render/pixel.js?v=9441ec75da25';
-import { ClockBadge } from './clock.js?v=9441ec75da25';
+import { el, bar, askText, ListMenu } from './dom.js?v=d44b3eb16a65';
+import { computeStats } from '../../shared/stats.js?v=d44b3eb16a65';
+import { JOBS } from '../../shared/data/jobs.js?v=d44b3eb16a65';
+import { jobShort } from '../../shared/job-label.js?v=d44b3eb16a65';
+import { hasUnreadNews } from '../../shared/data/news.js?v=d44b3eb16a65';
+import { hasPot } from '../../shared/data/alchemy.js?v=d44b3eb16a65';
+import { alchemyUI } from './alchemy.js?v=d44b3eb16a65';
+import { renderMiniMap, openWorldMap } from './menu.js?v=d44b3eb16a65';
+import { makeCanvas } from '../render/pixel.js?v=d44b3eb16a65';
+import { ClockBadge } from './clock.js?v=d44b3eb16a65';
 // 第50回 N4: 困っている人の 知らせ・●（ui/subquest-hints.js）
-import { AskWatcher } from './subquest-hints.js?v=9441ec75da25';
-import { hasNewAsk } from '../../shared/data/subquest-hints.js?v=9441ec75da25';
-import { powderLabel } from '../../shared/data/friend-powder.js?v=9441ec75da25';
-import { auraLabel } from '../../shared/data/abilities-field27.js?v=9441ec75da25';
-import { DEFAULT_STAMPS, STAMP_EDIT, stampMenuItems } from '../../shared/data/stamps.js?v=9441ec75da25';
-import { openStampEditor } from './stamps.js?v=9441ec75da25';
+import { AskWatcher } from './subquest-hints.js?v=d44b3eb16a65';
+import { hasNewAsk } from '../../shared/data/subquest-hints.js?v=d44b3eb16a65';
+import { powderLabel } from '../../shared/data/friend-powder.js?v=d44b3eb16a65';
+import { auraLabel } from '../../shared/data/abilities-field27.js?v=d44b3eb16a65';
+import { DEFAULT_STAMPS, STAMP_EDIT, stampMenuItems } from '../../shared/data/stamps.js?v=d44b3eb16a65';
+import { openStampEditor } from './stamps.js?v=d44b3eb16a65';
 
 // 第50回 N7: スタンプは キャラごとに 変えられる（shared/data/stamps.js。STAMPS は はじめの スタンプ）
 export const STAMPS = DEFAULT_STAMPS;

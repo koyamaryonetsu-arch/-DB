@@ -14,18 +14,18 @@
 // ※ 第1部・第2部の ひみつに ふれる せりふは 書かない。カイは 出さない。少年の わけは まだ 書かない。もとの 作品の 名前・せりふは 使わない
 import {
   C9C, C9C_ACT2, C9C_MAP, C9C_BATTLE, C9C_BOSS_MON, C9C_RIDDLE_NAME, C9C_MECHA_NAME, C9C_TRACKS, NOTE_MI, ALGOL_NAME, C9C_SONG_REVERSED,
-} from '../maps/c9c-flags.js?v=9441ec75da25';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9441ec75da25';
-import { UNDER_RAFT } from '../maps/c9b-flags.js?v=9441ec75da25';
-import { UNDER_POS } from '../maps/c9b-rows.js?v=9441ec75da25';
-import { RIVER_POS, PYR_C_POS } from '../maps/c9c-rows.js?v=9441ec75da25';
-import { C9C_SEEN, C9C_BUTTONS, C9C_BUTTON_FLAGS, PEDESTALS9C, PED_MI, PYR_B1_STAIRS9C } from '../maps/c9c.js?v=9441ec75da25';
-import { TRIO9A } from './story-c9a.js?v=9441ec75da25';
-import { MONSTERS } from './monsters.js?v=9441ec75da25';
-import { SHOPS } from './shops.js?v=9441ec75da25';
-import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=9441ec75da25';
-import { C9C_SHOP_ADD } from './items-c9c.js?v=9441ec75da25';
-import { mergeBossHints } from './boss-hints.js?v=9441ec75da25';
+} from '../maps/c9c-flags.js?v=d44b3eb16a65';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=d44b3eb16a65';
+import { UNDER_RAFT } from '../maps/c9b-flags.js?v=d44b3eb16a65';
+import { UNDER_POS } from '../maps/c9b-rows.js?v=d44b3eb16a65';
+import { RIVER_POS, PYR_C_POS } from '../maps/c9c-rows.js?v=d44b3eb16a65';
+import { C9C_SEEN, C9C_BUTTONS, C9C_BUTTON_FLAGS, PEDESTALS9C, PED_MI, PYR_B1_STAIRS9C } from '../maps/c9c.js?v=d44b3eb16a65';
+import { TRIO9A } from './story-c9a.js?v=d44b3eb16a65';
+import { MONSTERS } from './monsters.js?v=d44b3eb16a65';
+import { SHOPS } from './shops.js?v=d44b3eb16a65';
+import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=d44b3eb16a65';
+import { C9C_SHOP_ADD } from './items-c9c.js?v=d44b3eb16a65';
+import { mergeBossHints } from './boss-hints.js?v=d44b3eb16a65';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -40,9 +40,9 @@ const SONG_LINE = { sun: '♪お日さまのぼって', sand: '♪砂がまう',
 
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ）─────
 export const C9C_OBJ = {
-  start: 'ヒカリゴケの里の船着き場から、いかだで川を下ろう',
-  raftGo: 'いかだで、地下の川を下ろう（広い所で止まったら、行き先を選べる）',
-  river: 'さかさのピラミッドへ。さかさの台で、上の階へ「落ちて」いこう',
+  start: 'ヒカリゴケの里の南（下）の船着き場へ。番人に話して、いかだで川を下ろう',
+  raftGo: 'いかだで、地下の川を東（右）へ下ろう（広い所で止まったら、行き先を選べる）',
+  river: '川の東のはしの、さかさのピラミッドへ。さかさの台で、上の階へ「落ちて」いこう',
   p2: '2階のおくの、なぞの番人のところへ行こう',
   riddle: 'さかさになって、2階のふきぬけから、上の階へ上ろう',
   p3: '3階のふきぬけから、いちばん上の階へ上ろう',

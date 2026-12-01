@@ -13,21 +13,21 @@
 //   ・家族の 対戦 … 両方 満タン。経験値・お金は なし（記録だけ）
 //   ・負けても お金は へらない・ゲームオーバーに ならない（もとの 仲間の HP は へらない）
 //   ・おわりは battles.js の battleTick が ctx.finish（finishMon）を よぶ
-import { MonArenaBattle, monFighterChar, monAllyInit, monSnapshot, snapChar, monStatRow, monRankFight, MON_EVEN_LV } from '../battle-monarena.js?v=9441ec75da25';
-import { normBattleSettings } from '../battle.js?v=9441ec75da25';
+import { MonArenaBattle, monFighterChar, monAllyInit, monSnapshot, snapChar, monStatRow, monRankFight, MON_EVEN_LV } from '../battle-monarena.js?v=d44b3eb16a65';
+import { normBattleSettings } from '../battle.js?v=d44b3eb16a65';
 import {
   MONARENA_RANKS, MONARENA_TEAM_MAX, MONARENA_OPEN_FLAG, MON_EXP_RATE, monRankInfo, monRankLabel, monRankOpen, monRankCleared, monChampOf, monChampName,
   monArenaRecord, setMonArena, noteMonClear, noteFamResult, monFirstMedalId, monFamMedalId, nextMonRepeatMedal,
-} from '../data/monarena.js?v=9441ec75da25';
-import { scaledRewardBonus } from '../data/treasure.js?v=9441ec75da25';
-import { MONSTERS } from '../data/monsters.js?v=9441ec75da25';
-import { ITEMS } from '../data/items.js?v=9441ec75da25';
-import { addItem, itemCount, removeItem } from '../stats.js?v=9441ec75da25';
-import { rewardExp, scaleExp, difficultyOf } from '../data/difficulty.js?v=9441ec75da25';
-import { ensureCompanions, ensureStorage, growCompanion, noteSeen } from './party.js?v=9441ec75da25';
-import { growthSummary } from './growth.js?v=9441ec75da25';
-import { mineOf, RESULT_MAX_MS } from './battles.js?v=9441ec75da25';
-import { runSteps } from './scripts.js?v=9441ec75da25';
+} from '../data/monarena.js?v=d44b3eb16a65';
+import { scaledRewardBonus } from '../data/treasure.js?v=d44b3eb16a65';
+import { MONSTERS } from '../data/monsters.js?v=d44b3eb16a65';
+import { ITEMS } from '../data/items.js?v=d44b3eb16a65';
+import { addItem, itemCount, removeItem } from '../stats.js?v=d44b3eb16a65';
+import { rewardExp, scaleExp, difficultyOf } from '../data/difficulty.js?v=d44b3eb16a65';
+import { ensureCompanions, ensureStorage, growCompanion, noteSeen } from './party.js?v=d44b3eb16a65';
+import { growthSummary } from './growth.js?v=d44b3eb16a65';
+import { mineOf, RESULT_MAX_MS } from './battles.js?v=d44b3eb16a65';
+import { runSteps } from './scripts.js?v=d44b3eb16a65';
 
 const say = (who, text) => ['say', who, text];
 export const MONARENA_CALLER = '闘技場の司会';

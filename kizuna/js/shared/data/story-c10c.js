@@ -12,22 +12,22 @@
 import {
   C10C, C10C_ACT2, C10C_LEVER, C10C_PED, C10C_MAP, C10C_BATTLE, C10C_BOSS_MON, C10C_COLONEL_NAME, C10C_COLONEL_SHORT,
   C10C_TRACKS, C10C_BRIDGE_NOTES, C10C_BRIDGE_COLOR_NAMES, NOTE_SI,
-} from '../maps/c10c-flags.js?v=9441ec75da25';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9441ec75da25';
-import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=9441ec75da25';
-import { C9D_TRACKS } from '../maps/c9d-flags.js?v=9441ec75da25';
+} from '../maps/c10c-flags.js?v=d44b3eb16a65';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=d44b3eb16a65';
+import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=d44b3eb16a65';
+import { C9D_TRACKS } from '../maps/c9d-flags.js?v=d44b3eb16a65';
 import {
   ISLES1_POS, ISLES1_SPANS, ISLES2_POS, ISLES2_SPANS, ISLES3_POS, FORT1_POS, FORT2_POS, FORT3_POS,
   KUMOI_VORTEX10C, KUMOI_BACK10C, UNDER_BACKDOOR10C, UNDER_LAND10C, PED_SI10C,
-} from '../maps/c10c-rows.js?v=9441ec75da25';
-import { PEDESTALS9C } from '../maps/c9c.js?v=9441ec75da25';
-import { spanStones10c, stoneScript10c } from '../maps/c10c.js?v=9441ec75da25';
-import { TRIO9A } from './story-c9a.js?v=9441ec75da25';
-import { MONSTERS } from './monsters.js?v=9441ec75da25';
-import { mergeBossHints } from './boss-hints.js?v=9441ec75da25';
-import { SHOPS } from './shops.js?v=9441ec75da25';
-import { C10C_SHOP_ADD } from './items-c10c.js?v=9441ec75da25';
-import { SHOP10B_CRATER } from './story-c10b.js?v=9441ec75da25';
+} from '../maps/c10c-rows.js?v=d44b3eb16a65';
+import { PEDESTALS9C } from '../maps/c9c.js?v=d44b3eb16a65';
+import { spanStones10c, stoneScript10c } from '../maps/c10c.js?v=d44b3eb16a65';
+import { TRIO9A } from './story-c9a.js?v=d44b3eb16a65';
+import { MONSTERS } from './monsters.js?v=d44b3eb16a65';
+import { mergeBossHints } from './boss-hints.js?v=d44b3eb16a65';
+import { SHOPS } from './shops.js?v=d44b3eb16a65';
+import { C10C_SHOP_ADD } from './items-c10c.js?v=d44b3eb16a65';
+import { SHOP10B_CRATER } from './story-c10b.js?v=d44b3eb16a65';
 // 音の 橋の しくみは world.c10c（world/c10c-steps.js の C10C_API。data から world を 読まない）
 const setBridge10c = (world, s, i, c) => world.c10c.setBridge(world, s, i, c);
 const bridgesOf10c = (world, s) => world.c10c.bridgesOf(world, s);
@@ -44,9 +44,9 @@ const showMon = (id) => (MONSTERS[id] ? [['showMon', id]] : []);
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ）─────
 export const C10C_OBJ = {
   start: 'ながれ星のくぼ地で、星の音さを鳴らそう',
-  sky: 'クモイ地方の、影の城の北の光のうずから、空の小島のおくへ',
+  sky: 'クモイ地方のハネノの島から西（左）の、影の城の前の小島へ。北のはしの光のうずを調べよう',
   isles: '空の小島のおくの、うかぶいせきへ。橋の石で、光の橋をかけよう',
-  trio: '大地の下の、東のはしの、とりでのうら口へ',
+  trio: 'ヒカリゴケの里から東（右）へ、大地の下の東のはしまで。とりでのうら口から入ろう',
   fort: '少年のとりで：レバーでベルトの向きをかえて、おくへ',
   fort2: '少年のとりでの、いちばんおくの間へ',
   place: 'ながれ星のくぼ地の、むらさきの台に、星の音を置こう',

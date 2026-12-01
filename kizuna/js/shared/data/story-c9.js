@@ -13,20 +13,20 @@
 //     （今は 知らない 文に なるので、progress.js の repairObjective が すすみぐあいから 新しい 文に なおす）
 //   → 仲間の ひとこと（C9_START_TALK）・行き先（C9_START_TARGETS）も 新しい 文の 物に かわる
 // ほかの ファイルは 読まない（maps/c9a-flags.js だけ）。story-c8r.js から 読まれるので、story.js や story-c8*.js を import しない こと
-import { C9A_LINE } from '../maps/c9a-flags.js?v=9441ec75da25';
+import { C9A_LINE } from '../maps/c9a-flags.js?v=d44b3eb16a65';
 // 第1幕「星ふるえの夜」（第90回 A班。data/story-c9a.js。story-c9a.js は ここを import しない）
-import { applyCh9a, CH9A_PROGRESS, CH9A_OBJECTIVE_TARGETS, CH9A_OBJECTIVE_TALK, C9A_OBJ } from './story-c9a.js?v=9441ec75da25';
+import { applyCh9a, CH9A_PROGRESS, CH9A_OBJECTIVE_TARGETS, CH9A_OBJECTIVE_TALK, C9A_OBJ } from './story-c9a.js?v=d44b3eb16a65';
 // 第2幕「鉱山の底の先」（第91回 A班。data/story-c9b.js。story-c9b.js は ここを import しない）
-import { C9B_LINE } from '../maps/c9b-flags.js?v=9441ec75da25';
-import { applyCh9b, CH9B_PROGRESS, CH9B_OBJECTIVE_TARGETS, CH9B_OBJECTIVE_TALK, C9B_OBJ } from './story-c9b.js?v=9441ec75da25';
+import { C9B_LINE } from '../maps/c9b-flags.js?v=d44b3eb16a65';
+import { applyCh9b, CH9B_PROGRESS, CH9B_OBJECTIVE_TARGETS, CH9B_OBJECTIVE_TALK, C9B_OBJ } from './story-c9b.js?v=d44b3eb16a65';
 // 第3幕「さかさのピラミッド」（第92回 A班。data/story-c9c.js。story-c9c.js は ここを import しない）
-import { C9C_LINE } from '../maps/c9c-flags.js?v=9441ec75da25';
-import { applyCh9c, CH9C_PROGRESS, CH9C_OBJECTIVE_TARGETS, CH9C_OBJECTIVE_TALK, C9C_OBJ } from './story-c9c.js?v=9441ec75da25';
+import { C9C_LINE } from '../maps/c9c-flags.js?v=d44b3eb16a65';
+import { applyCh9c, CH9C_PROGRESS, CH9C_OBJECTIVE_TARGETS, CH9C_OBJECTIVE_TALK, C9C_OBJ } from './story-c9c.js?v=d44b3eb16a65';
 // 第4幕「星のはかば」（第93回 A班。data/story-c9d.js。story-c9d.js は ここを import しない）
-import { C9D_LINE } from '../maps/c9d-flags.js?v=9441ec75da25';
-import { applyCh9d, CH9D_PROGRESS, CH9D_OBJECTIVE_TARGETS, CH9D_OBJECTIVE_TALK, C9D_OBJ } from './story-c9d.js?v=9441ec75da25';
+import { C9D_LINE } from '../maps/c9d-flags.js?v=d44b3eb16a65';
+import { applyCh9d, CH9D_PROGRESS, CH9D_OBJECTIVE_TARGETS, CH9D_OBJECTIVE_TALK, C9D_OBJ } from './story-c9d.js?v=d44b3eb16a65';
 // 第3部 第2章 第1幕「赤と緑」（第94回 A班。data/story-c10.js。story-c10.js は ここを import しない）
-import { PART3_C10A_OPEN, C10A_START_OBJ } from './story-c10.js?v=9441ec75da25';
+import { PART3_C10A_OPEN, C10A_START_OBJ } from './story-c10.js?v=d44b3eb16a65';
 
 // ───── 第3部の 章の すすみかた（STORY_STEPS の c8_solitus の うしろ。plan-part3.md の 9-4 の 名前の 約束）─────
 // 第1幕: c9_festival → c9_night → c9_starfall → c9_child → c9_trio → c9_stairs → c9_b1 → c9_b2 → c9_b3 → c9_trial → c9_fork → c9_act1
@@ -90,9 +90,9 @@ const swapAct1 = (k) => (k === C9A_OBJ.act1 ? ACT1_END : k);
 
 // ───── 第3幕「さかさのピラミッド」を 開ける 切りかえ（plan-part3.md の 11-5・11-6。第92回 A班）─────
 // ★ B班（戦い）・D班を 取りこんで つなぐ 時に かえるのは ここだけ（false … 今の まま。第2幕 クリアの 目標は「第3幕へ（続きはアップデートで！）」・
-//   船着き場の 番人に 話しても 幕は 始まらない / true … 目標が「ヒカリゴケの里の船着き場から、いかだで川を下ろう」に かわる）
+//   船着き場の 番人に 話しても 幕は 始まらない / true … 目標が「ヒカリゴケの里の南（下）の船着き場へ。番人に話して、いかだで川を下ろう」に かわる）
 export const PART3_ACT3_OPEN = true;
-// 第2幕 クリア（c9_act2）の 目標の 文（開いた あとは「ヒカリゴケの里の船着き場から、いかだで川を下ろう」。前の 文は 古い 文 ACT2_END_OLD）
+// 第2幕 クリア（c9_act2）の 目標の 文（開いた あとは「ヒカリゴケの里の南（下）の船着き場へ。番人に話して、いかだで川を下ろう」。前の 文は 古い 文 ACT2_END_OLD）
 export const act2ClearObjective = (open = PART3_ACT3_OPEN) => (open ? C9C_OBJ.start : C9B_OBJ.act2);
 export const ACT2_END_OLD = C9B_OBJ.act2;
 const ACT2_END = act2ClearObjective();

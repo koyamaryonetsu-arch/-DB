@@ -9,22 +9,22 @@
 //   ながれ星のくぼ地 … 場面 0 の マス（c10_act1 から。幕が 開いて いる 時だけ 動く）・青と 白の 音の 台
 // ・水の 高さ（0 下・1 中・2 上）は とびらの しるし '@w0'・'@w1'・'@w2'（world.js の hasFlagFn・client/field.js の hasFlag）
 // ・「行った 所」の 記録は 5まいとも 取らない（map.noExplore）
-import { T } from '../tiles.js?v=9441ec75da25';
-import { npc } from './npc.js?v=9441ec75da25';
-import { parseRows16 } from './past.js?v=9441ec75da25';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=9441ec75da25';
+import { T } from '../tiles.js?v=d44b3eb16a65';
+import { npc } from './npc.js?v=d44b3eb16a65';
+import { parseRows16 } from './past.js?v=d44b3eb16a65';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d44b3eb16a65';
 import {
   BLUE1_ROWS, BLUE1_POS, BLUE2_ROWS, BLUE2_POS, WHITE1_ROWS, WHITE2_ROWS, WHITE3_ROWS, WHITE1_POS, WHITE2_POS, WHITE3_POS,
   WHITE1_OWLS, WHITE2_OWLS, WHITE1_ROOMS, WHITE2_ROOMS, cells10b, heightAt10b, HALL_ARRIVE10B, LAKE_STAIRS10B, LAKE_SIGN10B, LAKE_LAND10B,
   LAKE_SCENE10B, SHORE_STAIRS10B, PED_SO10B, PED_LA10B,
-} from './c10b-rows.js?v=9441ec75da25';
+} from './c10b-rows.js?v=d44b3eb16a65';
 import {
   C10B, C10B_ACT1, C10B_BLUE, C10B_WHITE, C10B_BONUS, C10B_PED, C10B_MAP, C10B_MAP_IDS, C10B_TABLE, C10B_CHEST_IDS, C10B_TRACKS,
   C10B_BLUE_BOSS_NAME, C10B_WHITE_BOSS_NAME,
-} from './c10b-flags.js?v=9441ec75da25';
-import { PEDESTALS9C } from './c9c.js?v=9441ec75da25';
-import { CRATER_FORK10A } from './c10a-rows.js?v=9441ec75da25';
-import { c10bChest } from '../data/items-c10b.js?v=9441ec75da25';
+} from './c10b-flags.js?v=d44b3eb16a65';
+import { PEDESTALS9C } from './c9c.js?v=d44b3eb16a65';
+import { CRATER_FORK10A } from './c10a-rows.js?v=d44b3eb16a65';
+import { c10bChest } from '../data/items-c10b.js?v=d44b3eb16a65';
 
 export const CH10B_MAPS = [...C10B_MAP_IDS];
 
@@ -284,5 +284,14 @@ export function attachC10b(maps) {
   }
   attachLake(maps);
   attachCraterPeds(maps);
+  // 第108回: 目標の 矢印の つながり（data/quest-targets.js。land … 着く 所）
+  //   ピラミッドの 岸の いかだ乗り場 → 青い 流れ（c10b_start から）・水鏡の うらの いかだ乗り場 → ピラミッドの 岸
+  const river = maps[C9C_RIVER10B];
+  const post = river?.npcs.find((n) => n.id === 'c9c_post2');
+  if (post) river.links.push({ x: Math.floor(post.x), y: Math.floor(post.y), to: C10B_MAP.blue1, show: { all: [C10B.start] }, land: { ...BLUE1_POS.entry } });
+  const b1 = maps[C10B_MAP.blue1];
+  const P = BLUE1_POS.post;
+  if (b1 && river) b1.links.push({ x: P.x, y: P.y, to: C9C_RIVER10B, land: { x: post ? Math.floor(post.x) : 85, y: post ? Math.floor(post.y) + 1 : 13 } });
 }
+const C9C_RIVER10B = 'c9c_river';
 export { C10B_MAP };

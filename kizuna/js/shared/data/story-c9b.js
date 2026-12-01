@@ -14,17 +14,17 @@
 // ※ 第1部・第2部の ひみつに ふれる せりふは 書かない。もとの 作品（星のカービィ）の 名前・せりふは 使わない（大王は 大きな もぐらの 王さま）
 import {
   C9B, C9B_PILLARS, c9bPillar, C9B_BOXES, C9B_MAP, C9B_BATTLE, C9B_GUARDS, C9B_BOSS_MON, C9B_KING_NAME, UNDER_RAFT, C9B_TRACKS,
-} from '../maps/c9b-flags.js?v=9441ec75da25';
-import { SPICA_NAME, STAR_FORK, C9A } from '../maps/c9a-flags.js?v=9441ec75da25';
-import { UNDER_POS, HALL_POS, SHAFT_POS } from '../maps/c9b-rows.js?v=9441ec75da25';
-import { FOLK9B } from '../maps/c9b-under.js?v=9441ec75da25';
-import { MINE_STAIRS9B, MINER9B, c9bGuardFlag, C9B_SHAFT_SEEN } from '../maps/c9b.js?v=9441ec75da25';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=9441ec75da25';
-import { SHOPS } from './shops.js?v=9441ec75da25';
-import { C7_SHOP_TOOLS } from './items-c7.js?v=9441ec75da25';
-import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=9441ec75da25';
-import { innSteps } from './inn.js?v=9441ec75da25';
-import { mergeBossHints } from './boss-hints.js?v=9441ec75da25';
+} from '../maps/c9b-flags.js?v=d44b3eb16a65';
+import { SPICA_NAME, STAR_FORK, C9A } from '../maps/c9a-flags.js?v=d44b3eb16a65';
+import { UNDER_POS, HALL_POS, SHAFT_POS } from '../maps/c9b-rows.js?v=d44b3eb16a65';
+import { FOLK9B } from '../maps/c9b-under.js?v=d44b3eb16a65';
+import { MINE_STAIRS9B, MINER9B, c9bGuardFlag, C9B_SHAFT_SEEN } from '../maps/c9b.js?v=d44b3eb16a65';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=d44b3eb16a65';
+import { SHOPS } from './shops.js?v=d44b3eb16a65';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=d44b3eb16a65';
+import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=d44b3eb16a65';
+import { innSteps } from './inn.js?v=d44b3eb16a65';
+import { mergeBossHints } from './boss-hints.js?v=d44b3eb16a65';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -39,11 +39,11 @@ const monOf = (id) => (id === C9B_BATTLE.king ? C9B_BOSS_MON : FIXED_ENCOUNTERS[
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ）─────
 export const C9B_OBJ = {
   start: 'ながれ星のくぼ地で、星の音さを鳴らしてみよう',
-  ring2: 'シロガネ地方のカナトコ鉱山の、いちばん下（さいおく）へ行こう',
-  mine: '鉱山のさいおくの、新しい階段を下りよう',
-  under: '水しょうの柱に、星の音さを鳴らして、明かりをともそう（地下の村をさがそう）',
-  village: '東の2本の水しょうの柱をともして、大王のやしきの門を開けよう',
-  gate: '東の大王のやしきへ。村のごちそうと明かりを、取り返そう',
+  ring2: '鉱山の町カナトコの北（上）の、カナトコ鉱山へ。トロッコで、いちばん下（さいおく）まで行こう',
+  mine: '鉱山のさいおくの広間の、北（上）にできた、新しい階段を下りよう',
+  under: '大地の下。水しょうの柱に星の音さを鳴らして、明かりをともそう（地下の村は、南東のほう）',
+  village: 'ヒカリゴケの里から東（右）へ。2本の水しょうの柱をともして、大王のやしきの門を開けよう',
+  gate: 'ヒカリゴケの里の北東（右上）の、大王のやしきの門へ。ごちそうと明かりを、取り返そう',
   king: 'ヒカリゴケの里の村長と、話そう',
   raft: 'ヒカリゴケの里の、南の船着き場へ行こう',
   act2: '第3部　第1章　第3幕へ（続きはアップデートで！）',

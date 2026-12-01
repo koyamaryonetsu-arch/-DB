@@ -10,13 +10,13 @@
 //   （その 前に ゆか・ランプが あれば それ）を 光らせる（snap の c11b.h）。人ごと・セーブしない
 // ■ 回線が 切れて もどった 時: 立てない 所（消えた 橋の 上 など）なら 近くの 立てる マス
 // ■ 道さがし（solve11b）: 区切りの 入口から 出口まで（テスト・助け）。人は 1人と して さがす（戸・ゆか・ランプを 使う）
-import { MAPS, isBlocked } from '../maps/index.js?v=9441ec75da25';
-import { T } from '../tiles.js?v=9441ec75da25';
-import { C11B_PAIRS, C11B_HELP_STEPS, C11B } from '../maps/c11b-flags.js?v=9441ec75da25';
-import { C11B_SECTIONS } from '../maps/c11b-rows.js?v=9441ec75da25';
-import { partyOf } from './party.js?v=9441ec75da25';
-import { unstickAll, nearestFree } from './hazards.js?v=9441ec75da25';
-import { runSteps } from './scripts.js?v=9441ec75da25';
+import { MAPS, isBlocked } from '../maps/index.js?v=d44b3eb16a65';
+import { T } from '../tiles.js?v=d44b3eb16a65';
+import { C11B_PAIRS, C11B_HELP_STEPS, C11B } from '../maps/c11b-flags.js?v=d44b3eb16a65';
+import { C11B_SECTIONS } from '../maps/c11b-rows.js?v=d44b3eb16a65';
+import { partyOf } from './party.js?v=d44b3eb16a65';
+import { unstickAll, nearestFree } from './hazards.js?v=d44b3eb16a65';
+import { runSteps } from './scripts.js?v=d44b3eb16a65';
 
 const SIDE_NAME = ['おもて', 'うら'];
 const tileOf = (s) => [Math.floor(s.x), Math.floor(s.y)];

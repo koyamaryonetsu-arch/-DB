@@ -11,14 +11,14 @@
 // ※ 大きな くぼみに おちた 星の 名前は 出さない・だれの くぼみかも 書かない。「ながされた」は スピカの 問いと 石の 文字だけ（だれが・なぜは 書かない）。
 //   第1部・第2部の ひみつに ふれる せりふは 書かない。カイは 出さない。少年の わけは 書かない。もとの 作品の 名前・せりふは 使わない
 // ※ しずかな 山: はかばの 場面は せりふを 少なく、間を 取る（['wait', …]）。こわがりすぎない・かなしすぎない
-import { C9D, C9D_ACT3, C9D_MAP, C9D_BATTLE, C9D_BOSS_MON, C9D_MU_NAME, C9D_MUMU_NAME, C9D_TRACKS } from '../maps/c9d-flags.js?v=9441ec75da25';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9441ec75da25';
-import { ALGOL_NAME, C9C_MAP } from '../maps/c9c-flags.js?v=9441ec75da25';
-import { C9D_POS, SHORE_DOOR9D } from '../maps/c9d-rows.js?v=9441ec75da25';
-import { C9D_SEEN } from '../maps/c9d.js?v=9441ec75da25';
-import { PEDESTALS9C, PED_MI } from '../maps/c9c.js?v=9441ec75da25';
-import { MONSTERS } from './monsters.js?v=9441ec75da25';
-import { mergeBossHints } from './boss-hints.js?v=9441ec75da25';
+import { C9D, C9D_ACT3, C9D_MAP, C9D_BATTLE, C9D_BOSS_MON, C9D_MU_NAME, C9D_MUMU_NAME, C9D_TRACKS } from '../maps/c9d-flags.js?v=d44b3eb16a65';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=d44b3eb16a65';
+import { ALGOL_NAME, C9C_MAP } from '../maps/c9c-flags.js?v=d44b3eb16a65';
+import { C9D_POS, SHORE_DOOR9D } from '../maps/c9d-rows.js?v=d44b3eb16a65';
+import { C9D_SEEN } from '../maps/c9d.js?v=d44b3eb16a65';
+import { PEDESTALS9C, PED_MI } from '../maps/c9c.js?v=d44b3eb16a65';
+import { MONSTERS } from './monsters.js?v=d44b3eb16a65';
+import { mergeBossHints } from './boss-hints.js?v=d44b3eb16a65';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -32,7 +32,7 @@ const GP = C9D_POS.c9d_grave;
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ）─────
 export const C9D_OBJ = {
   start: 'ながれ星のくぼ地の、黄色い音の台を見に行こう',
-  song1: 'ピラミッドの岸の、ひびきのとびらへ行こう（いかだ乗り場から行ける）',
+  song1: 'ヒカリゴケの里の船着き場から、いかだでピラミッドの岸へ。岸の北（上）の、ひびきのとびらを調べよう',
   door: 'ふたごの道：ひびきの石を2つ同時に鳴らして、橋をかけよう',
   g2: 'ふたごの道2階：石を鳴らして橋をかけ、北の出口へ行こう',
   grave: '星のはかばの、まん中へ行ってみよう',
@@ -330,7 +330,8 @@ export const CH9D_OBJECTIVE_TARGETS = {
   [C9D_OBJ.door]: [at(C9D_MAP.g1, C9D_POS.c9d_g1.stairs)],
   [C9D_OBJ.g2]: [at(C9D_MAP.g2, C9D_POS.c9d_g2.exit)],
   [C9D_OBJ.grave]: [at(C9D_MAP.grave, GP.mu)],
-  [C9D_OBJ.mu]: [at(C9D_MAP.grave, GP.hollow)],
+  // 第108回: しるしは 大きな くぼみの 前（くぼみは 岩の 中で、となりに 立てない。場面が 始まる マスの まん中）
+  [C9D_OBJ.mu]: [at(C9D_MAP.grave, { x: GP.hollowScene.x + Math.floor(GP.hollowScene.w / 2), y: GP.hollowScene.y })],
   [C9D_OBJ.act4]: [at('c9a_crater', PEDESTALS9C[PED_MI])],
 };
 

@@ -5,12 +5,13 @@
 // ・大王のやしき c9b_hall … 食料庫（はこ 3つ・手下の もぐら兵 3組）→ ごちそうの 間（デデドン大王）
 // ・今の マップに 足す 物: カナトコ鉱山 さいおく（mine3）の 下り 階段と 鉱山の 人（c9_ring2 から。第3章を 遊んで いる 人には 見えない）・
 //   ながれ星のくぼ地の 4つめの テントと 武具屋（c9_ring2 から）
-import { T } from '../tiles.js?v=9441ec75da25';
-import { npc } from './npc.js?v=9441ec75da25';
-import { parseRows16 } from './past.js?v=9441ec75da25';
-import { SHAFT, SHAFT_POS, HALL, HALL_POS, UNDER_POS, SHAFT_DECOR } from './c9b-rows.js?v=9441ec75da25';
-import { buildC9bUnder, chestOf9b } from './c9b-under.js?v=9441ec75da25';
-import { C9B, C9B_MAP, C9B_MAP_IDS, C9B_BOXES, C9B_CHEST_IDS, C9B_TABLE, C9B_TRACKS } from './c9b-flags.js?v=9441ec75da25';
+import { T } from '../tiles.js?v=d44b3eb16a65';
+import { npc } from './npc.js?v=d44b3eb16a65';
+import { parseRows16 } from './past.js?v=d44b3eb16a65';
+import { SHAFT, SHAFT_POS, HALL, HALL_POS, UNDER_POS, SHAFT_DECOR } from './c9b-rows.js?v=d44b3eb16a65';
+import { buildC9bUnder, chestOf9b } from './c9b-under.js?v=d44b3eb16a65';
+import { C9B, C9B_MAP, C9B_MAP_IDS, C9B_BOXES, C9B_CHEST_IDS, C9B_TABLE, C9B_TRACKS } from './c9b-flags.js?v=d44b3eb16a65';
+import { SEA_PLACES } from './ch2.js?v=d44b3eb16a65';
 
 // 第3部 第1章 第2幕の マップの ID（セーブに のこるので かえない）
 export const CH9B_MAPS = [...C9B_MAP_IDS];
@@ -120,11 +121,17 @@ function attachCrater(maps) {
   m.gateAt = new Map(m.gates.map((g) => [g.y * m.w + g.x, g]));
 }
 
+// ルーラの 行き先の id と 着く マス（セーブの visited に のこるので かえない）
+export const RURA_VILLAGE9B = { id: 'c9b_village', x: 42, y: 34 };
 export function attachC9b(maps) {
   maps[C9B_MAP.shaft] = buildShaft();
   maps[C9B_MAP.under] = buildC9bUnder();
   maps[C9B_MAP.hall] = buildHall();
   attachMine(maps);
   attachCrater(maps);
+  // 第108回: ルーラ（行った 所）… ヒカリゴケの里（大地の下の まん中。里の わくに 入ると おぼえる。里の 中では ルーラを 唱えられる）
+  //   出すのは 里に 着いた（c9_village）あと。着く 所は 村長の 家の 前の 広場（data/rura-places.js）
+  const V = UNDER_POS.village;
+  SEA_PLACES[RURA_VILLAGE9B.id] = { name: 'ヒカリゴケの里', map: C9B_MAP.under, x: RURA_VILLAGE9B.x, y: RURA_VILLAGE9B.y, rect: [V.x, V.y, V.w, V.h], cast: true, need: C9B.village };
 }
 export { C9B_MAP };
