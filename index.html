@@ -892,6 +892,7 @@
 
       </div>
       <div class="modal-footer">
+        <button type="button" id="modalInvoiceBtn" class="col-ryo hidden" title="この案件の請求書・完了届を出します（Excel）。発行すると請求書発行日を入れます">🧾 請求書 未発行</button>
         <button type="button" id="modalPhotoBtn" class="col-ryo hidden" title="この案件の工事写真台帳を作ります（劇場名・案件名が入ります）">📷 写真台帳</button>
         <button type="button" id="modalSafetyBtn" class="col-ryo hidden" title="この案件の安全書類（菱熱分・入る会社ごとの業者分）を、書類棚のひな形から作ります">🦺 安全書類</button>
         <button type="button" id="modalBudgetBtn" class="col-ryo hidden" title="この案件の大口工事予算書を、書類棚のひな形から作ります（大口の案件だけ）">💰 予算書</button>
@@ -911,10 +912,15 @@
       <button id="closeInvoiceModal" class="close-btn" aria-label="閉じる" tabindex="-1">×</button>
     </div>
     <div class="invoice-body">
-      <div class="form-row">
+      <div class="form-row inv-range">
         <label for="invoiceMonth">発行月（作業完了日がこの月の案件を対象）</label>
         <input type="month" id="invoiceMonth">
       </div>
+      <div class="form-row inv-range">
+        <label for="invoiceCompany">顧客（会社）</label>
+        <select id="invoiceCompany"><option value="">全部の顧客</option></select>
+      </div>
+      <p id="invoiceSingleHead" class="inv-single hidden"></p>
       <div class="form-row">
         <label for="invoiceIssueDate">発行日（請求書発行日として記録）</label>
         <input type="text" id="invoiceIssueDate" class="smart-date" inputmode="numeric" placeholder="例 2026/1/9">
@@ -925,7 +931,7 @@
         </div>
         <ul id="invoicePreviewList"></ul>
         <p id="invoicePreviewEmpty" class="empty-msg hidden">該当する案件がありません。</p>
-        <p class="invoice-note">⚠️ 見積り名・見積り金額・作業完了日が未入力の案件は除外されます。</p>
+        <p class="invoice-note">✅ を付けた案件を発行します。未発行の案件は最初から ✅、発行済みの案件は外してあります（発行し直す時だけ ✅）。<br>見積り金額が無い案件は発行できません（「開く」で入れてください）。一覧の絞り込み（状態・担当者など）に関係なく、全部の案件から探します。</p>
       </div>
     </div>
     <div class="modal-footer">

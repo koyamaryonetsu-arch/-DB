@@ -4020,6 +4020,8 @@
     $('modalDuplicateBtn').classList.toggle('hidden', !caseObj || isCalEdit);
     $('modalDeleteBtn').classList.toggle('hidden', !caseObj || isCalEdit);
     $('modalPhotoBtn').classList.toggle('hidden', !caseObj || isCalEdit || !isPrivileged(currentUser));
+    // 🧾 請求書（この案件だけ発行・発行済み／未発行が分かる）菱熱だけ・打合せモードでは出さない（2026-12-01）
+    if ($('modalInvoiceBtn')) { $('modalInvoiceBtn').classList.toggle('hidden', !caseObj || isCalEdit || !isPrivileged(currentUser)); refreshInvoiceBtn(); }
     // 🦺 安全書類（どの案件でも）・💰 大口予算書（大口の案件だけ）（2026-11-20）
     if ($('modalSafetyBtn')) $('modalSafetyBtn').classList.toggle('hidden', !caseObj || isCalEdit || !realPrivileged(currentUser) || !window.DOCGEN);
     if ($('modalBudgetBtn')) $('modalBudgetBtn').classList.toggle('hidden', !caseObj || isCalEdit || !realPrivileged(currentUser) || !window.DOCGEN || !window.DOCGEN.isLarge(caseObj));
@@ -4067,6 +4069,7 @@
       setDateField('workEndDate', caseObj.workEndDate);
       $('workEndTime').value = caseObj.workEndTime || '';
       setDateField('invoiceDate', caseObj.invoiceDate);
+      refreshInvoiceBtn();
       setDateField('paymentDate', caseObj.paymentDate);
       $('memo').value = caseObj.memo || '';
       if ($('customerMemo')) $('customerMemo').value = caseObj.customerMemo || '';
@@ -4628,7 +4631,8 @@
     const a = document.createElement('a');
     a.href = url; a.download = filename;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    // すぐ消すと、ブラウザによってはファイル名が付かない（「download」になる）ので、少し待ってから消す
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
   function exportFiltered() {
     const filtered = getFilteredCases();
@@ -4739,50 +4743,79 @@
     zip.file('xl/styles.xml', styles);
     return await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } });
   }
-  function casesMatchingMonth(yearMonth) {
-    if (!yearMonth) return [];
-    return getFilteredCases().filter((c) => {
-      if (!c.workEndDate) return false;
-      if (!c.estimateName || c.estimateAmount === '' || c.estimateAmount == null) return false;
-      return c.workEndDate.slice(0, 7) === yearMonth;
-    });
+  // ===== 請求書・完了届の発行（2026-12-01 作り直し） =====
+  //  ・一覧の絞り込み（状態・担当者など）に関係なく、全部の案件から探す（「対応済み」は一覧で既定で隠れているため、前は出てこなかった）
+  //  ・顧客（会社）ごとに出せる。発行済み／未発行が分かる（発行済みは最初は外す＝発行し直す時だけ ✅）
+  //  ・案件の編集パネルの「🧾 請求書」から、その案件だけでも出せる（INV.single）
+  const INV = { single: '', sel: {} };
+  function invName(c) { return String(c.estimateName || c.title || '').trim(); }
+  function invProblem(c) {
+    if (!c.workEndDate) return '作業完了日が無い';
+    if (c.estimateAmount === '' || c.estimateAmount == null || isNaN(Number(c.estimateAmount))) return '見積り金額が無い';
+    if (!invName(c)) return '見積り名・案件名が無い';
+    return '';
+  }
+  function invTargets() {
+    if (INV.single) return cases.filter((c) => String(c.id) === String(INV.single));
+    const month = $('invoiceMonth').value, co = $('invoiceCompany').value;
+    if (!month) return [];
+    return cases.filter((c) => c.workEndDate && c.workEndDate.slice(0, 7) === month && (!co || c.company === co) &&
+      ['取り下げ', '失注'].indexOf(statusOf(c)) === -1)
+      .sort((a, b) => String(a.company).localeCompare(String(b.company), 'ja') || String(a.theater).localeCompare(String(b.theater), 'ja') || String(a.workEndDate).localeCompare(String(b.workEndDate)));
+  }
+  function invChecked(c) { const k = String(c.id); return Object.prototype.hasOwnProperty.call(INV.sel, k) ? INV.sel[k] : (!c.invoiceDate && !invProblem(c)); }
+  function fillInvoiceCompanies() {
+    const sel = $('invoiceCompany'), cur = sel.value, month = $('invoiceMonth').value;
+    const cos = Array.from(new Set(cases.filter((c) => c.workEndDate && c.workEndDate.slice(0, 7) === month).map((c) => c.company).filter(Boolean))).sort((a, b) => (a === 'TOHOシネマズ' ? -1 : b === 'TOHOシネマズ' ? 1 : a.localeCompare(b, 'ja')));
+    if (cur && cos.indexOf(cur) === -1) cos.unshift(cur);
+    sel.innerHTML = '<option value="">全部の顧客</option>' + cos.map((co) => `<option value="${escapeHtml(co)}"${co === cur ? ' selected' : ''}>${escapeHtml(co)}</option>`).join('');
   }
   function updateInvoicePreview() {
-    const month = $('invoiceMonth').value;
-    const list = $('invoicePreviewList');
-    const empty = $('invoicePreviewEmpty');
-    const count = $('invoicePreviewCount');
-    list.innerHTML = '';
-    const matches = casesMatchingMonth(month);
-    count.textContent = `(${matches.length} 件)`;
-    if (matches.length === 0) {
-      empty.classList.remove('hidden');
-      $('invoiceGenerateBtn').disabled = true;
-    } else {
-      empty.classList.add('hidden');
-      $('invoiceGenerateBtn').disabled = false;
-      matches.forEach((c) => {
-        const li = document.createElement('li');
-        li.innerHTML = `${escapeHtml(shortTheaterName(c.theater))} ／ ${escapeHtml(c.estimateName)} <span class="case-amount">${fmtAmount(c.estimateAmount)}</span>`;
-        list.appendChild(li);
-      });
-    }
+    const list = $('invoicePreviewList'), empty = $('invoicePreviewEmpty');
+    const ts = invTargets();
+    const ok = ts.filter((c) => !invProblem(c) && invChecked(c));
+    const nIssued = ts.filter((c) => c.invoiceDate).length;
+    $('invoicePreviewCount').textContent = `(${ts.length} 件：未発行 ${ts.length - nIssued}・発行済み ${nIssued}／発行する ${ok.length} 件)`;
+    empty.classList.toggle('hidden', ts.length > 0);
+    list.innerHTML = ts.map((c) => {
+      const pb = invProblem(c), on = !pb && invChecked(c);
+      const st = c.invoiceDate ? `<span class="inv-st done">発行済み ${escapeHtml(fmtDateShort(c.invoiceDate))}</span>` : '<span class="inv-st todo">未発行</span>';
+      return `<li class="inv-li${pb ? ' ng' : ''}"><label><input type="checkbox" data-invsel="${escapeHtml(String(c.id))}"${on ? ' checked' : ''}${pb ? ' disabled' : ''}>
+        ${st}<span class="inv-co">${escapeHtml(companyAbbr(c.company) || c.company || '')}</span> ${escapeHtml(shortTheaterName(c.theater))} ／ ${escapeHtml(invName(c) || '（名前なし）')}
+        <span class="case-amount">${pb ? '' : fmtAmount(c.estimateAmount)}</span><span class="inv-end">完了 ${escapeHtml(fmtDateShort(c.workEndDate || ''))}</span></label>
+        ${pb ? `<span class="inv-ng">⚠ ${escapeHtml(pb)}</span> <button type="button" class="inv-open" data-invopen="${escapeHtml(String(c.id))}">開く</button>` : ''}</li>`;
+    }).join('');
+    $('invoiceGenerateBtn').disabled = ok.length === 0;
   }
-  function openInvoiceModal() {
-    const month = currentMonth();
+  function defaultInvoiceMonth() {
+    // 月の前半（15日まで）は前の月（月末にまとめて出すため）。後半はその月
+    const d = new Date(); if (d.getDate() <= 15) d.setDate(0);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+  function openInvoiceModal(caseId) {
+    INV.single = (typeof caseId === 'string' || typeof caseId === 'number') ? String(caseId) : '';
+    INV.sel = {};
+    const c = INV.single ? cases.find((x) => String(x.id) === INV.single) : null;
+    const month = c ? String(c.workEndDate || '').slice(0, 7) || currentMonth() : defaultInvoiceMonth();
     $('invoiceMonth').value = month;
-    $('invoiceIssueDate').value = fmtDateIn(lastDayOfMonth(month));
+    $('invoiceIssueDate').value = fmtDateIn(c && c.invoiceDate ? c.invoiceDate : lastDayOfMonth(month));
+    document.querySelectorAll('#invoiceModal .inv-range').forEach((el) => el.classList.toggle('hidden', !!c));
+    $('invoiceSingleHead').classList.toggle('hidden', !c);
+    if (c) {
+      INV.sel[String(c.id)] = true;   // この案件だけ（発行済みでも、ここから押した時は発行し直す）
+      $('invoiceSingleHead').textContent = `この案件だけ発行します: ${shortTheaterName(c.theater)} ／ ${invName(c) || '（名前なし）'}（${c.invoiceDate ? '発行済み ' + fmtDateFull(c.invoiceDate) + '。もう一度発行すると、発行日を下の日付にします' : '未発行'}）`;
+    } else fillInvoiceCompanies();
     updateInvoicePreview();
     $('invoiceModal').classList.remove('hidden');
   }
-  function closeInvoiceModal() { $('invoiceModal').classList.add('hidden'); }
+  function closeInvoiceModal() { $('invoiceModal').classList.add('hidden'); INV.single = ''; }
   function safeFilename(s) { return String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, '_'); }
   async function generateInvoices() {
     const month = $('invoiceMonth').value;
     const issueIso = parseSmartDate($('invoiceIssueDate').value);
-    if (!month || !issueIso) { alert('発行月と発行日を指定してください。'); return; }
-    const matches = casesMatchingMonth(month);
-    if (matches.length === 0) { alert('対象の案件がありません。'); return; }
+    if (!issueIso) { alert('発行日を指定してください。'); return; }
+    const matches = invTargets().filter((c) => !invProblem(c) && invChecked(c));
+    if (matches.length === 0) { alert('発行する案件がありません（✅ を付けてください）。'); return; }
     if (typeof JSZip === 'undefined') { alert('JSZipライブラリの読み込みに失敗しました。'); return; }
     $('invoiceGenerateBtn').disabled = true;
     $('invoiceGenerateBtn').textContent = '生成中...';
@@ -4790,9 +4823,10 @@
       // 1) まずZIPを完全に生成（途中で失敗してもデータには触れない）
       const zip = new JSZip();
       for (const c of matches) {
-        const invBlob = await buildInvoiceXlsx(c);
-        const comBlob = await buildCompletionXlsx(c);
-        const tag = `${safeFilename(c.theater)}_${safeFilename(c.estimateName)}`;
+        const cc = Object.assign({}, c, { estimateName: invName(c) });   // 見積り名が無い時は案件名で出す
+        const invBlob = await buildInvoiceXlsx(cc);
+        const comBlob = await buildCompletionXlsx(cc);
+        const tag = `${safeFilename(c.theater)}_${safeFilename(cc.estimateName)}`;
         zip.file(`請求書_${tag}.xlsx`, invBlob);
         zip.file(`完了届_${tag}.xlsx`, comBlob);
       }
@@ -4801,8 +4835,13 @@
       const nowIso = new Date().toISOString();
       matches.forEach((c) => { c.invoiceDate = issueIso; c.updatedAt = nowIso; });
       await persistCases(matches);
+      // 編集パネルを開いている案件なら、パネルの「請求書発行日」もそろえる（パネルを保存しても消えないように）
+      const openId = !$('modal').classList.contains('hidden') ? String($('caseId').value || '') : '';
+      if (openId && matches.some((c) => String(c.id) === openId) && $('invoiceDate')) { setDateField('invoiceDate', issueIso); refreshInvoiceBtn(); }
       // 3) ダウンロード
-      triggerDownload(blob, `請求書セット_${month}.zip`);
+      const co = INV.single ? '' : $('invoiceCompany').value;
+      const fname = INV.single ? `請求書セット_${safeFilename(shortTheaterName(matches[0].theater))}_${safeFilename(invName(matches[0]))}.zip` : `請求書セット_${month}${co ? '_' + safeFilename(co) : ''}.zip`;
+      triggerDownload(blob, fname);
       closeInvoiceModal();
       render();
       alert(`${matches.length} 件生成し、請求書発行日を ${fmtDateFull(issueIso)} に更新しました。`);
@@ -4813,6 +4852,14 @@
       $('invoiceGenerateBtn').disabled = false;
       $('invoiceGenerateBtn').textContent = '発行（ZIPダウンロード）';
     }
+  }
+  // 編集パネルの「🧾 請求書」ボタン（発行済み／未発行が分かる）
+  function refreshInvoiceBtn() {
+    const b = $('modalInvoiceBtn'); if (!b) return;
+    const v = parseSmartDate(($('invoiceDate') || {}).value || '');
+    b.textContent = v ? `🧾 請求書 済 ${fmtDateShort(v)}` : '🧾 請求書 未発行';
+    b.title = v ? `請求書は発行済み（${fmtDateFull(v)}）。押すと、この案件の請求書・完了届をもう一度出せます` : 'この案件の請求書・完了届を出します（Excel）。発行すると請求書発行日を入れます';
+    b.classList.toggle('inv-done', !!v);
   }
 
   // ---------- A集計 (粗利配分・メインテーブル切替) ----------
@@ -7545,9 +7592,24 @@
   $('invoiceCancelBtn').addEventListener('click', closeInvoiceModal);
   $('invoiceModal').addEventListener('click', (e) => { if (e.target === $('invoiceModal')) closeInvoiceModal(); });
   $('invoiceMonth').addEventListener('change', () => {
-    $('invoiceIssueDate').value = fmtDateFull(lastDayOfMonth($('invoiceMonth').value));
-    updateInvoicePreview();
+    $('invoiceIssueDate').value = fmtDateIn(lastDayOfMonth($('invoiceMonth').value));
+    INV.sel = {}; fillInvoiceCompanies(); updateInvoicePreview();
   });
+  $('invoiceCompany').addEventListener('change', updateInvoicePreview);
+  $('invoicePreviewList').addEventListener('change', (e) => { const cb = e.target.closest('[data-invsel]'); if (!cb) return; INV.sel[cb.dataset.invsel] = cb.checked; updateInvoicePreview(); });
+  $('invoicePreviewList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-invopen]'); if (!b) return;
+    const c = cases.find((x) => String(x.id) === String(b.dataset.invopen)); closeInvoiceModal(); if (c) openModalGuarded(c, 'full');
+  });
+  if ($('modalInvoiceBtn')) $('modalInvoiceBtn').addEventListener('click', () => {
+    const c = cases.find((x) => String(x.id) === String($('caseId').value)); if (!c) return;
+    // パネルで直したまま保存していない作業完了日・金額は使えないので、先に保存してもらう
+    const fv = (id) => (($(id) || {}).value || '').trim();
+    const formEnd = parseSmartDate(fv('workEndDate')) || '', formAmt = fv('estimateAmount').replace(/[,，円\s]/g, '');
+    if ((formEnd || '') !== (c.workEndDate || '') || String(formAmt) !== String(c.estimateAmount == null ? '' : c.estimateAmount)) { window.KARTE.say('作業完了日・見積り金額を直したまま保存していません。先に「保存」してから、もう一度押してください。'); return; }
+    openInvoiceModal(c.id);
+  });
+  if ($('invoiceDate')) { $('invoiceDate').addEventListener('input', refreshInvoiceBtn); $('invoiceDate').addEventListener('change', refreshInvoiceBtn); }
   $('invoiceGenerateBtn').addEventListener('click', generateInvoices);
 
   // 客先マスター モーダル
