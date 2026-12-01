@@ -4707,6 +4707,28 @@
     if (/株式会社|有限会社|合同会社/.test(name)) return name;
     return name + '株式会社';
   }
+  // 書式の数式セル（請求書の宛先 B6、完了届の H26・H29 など）に値を書くと、Excel の「計算の順番の表」（calcChain.xml）と合わなくなり、
+  // 開く時に「問題が見つかりました。回復しますか」と出て、自動計算もされなかった（2026-12-01）。
+  // → calcChain を外し（Excel が開く時に作り直す）、開いた時に全部計算し直す印（fullCalcOnLoad）を付ける
+  async function finalizeXlsx(zip) {
+    if (zip.file('xl/calcChain.xml')) zip.remove('xl/calcChain.xml');
+    const relP = 'xl/_rels/workbook.xml.rels';
+    if (zip.file(relP)) zip.file(relP, (await zip.file(relP).async('string')).replace(/<Relationship\b[^>]*Target="calcChain\.xml"[^>]*\/>/g, ''));
+    const ctP = '[Content_Types].xml';
+    if (zip.file(ctP)) zip.file(ctP, (await zip.file(ctP).async('string')).replace(/<Override\b[^>]*PartName="\/xl\/calcChain\.xml"[^>]*\/>/g, ''));
+    const wbP = 'xl/workbook.xml';
+    if (zip.file(wbP)) {
+      let wb = await zip.file(wbP).async('string');
+      if (/<calcPr\b/.test(wb)) wb = wb.replace(/<calcPr\b([^>]*?)\s*(\/?)>/, (m, at, sl) => `<calcPr${at.replace(/\s+fullCalcOnLoad="[^"]*"/, '')} fullCalcOnLoad="1"${sl ? '/' : ''}>`);
+      else wb = wb.replace('</workbook>', '<calcPr fullCalcOnLoad="1"/></workbook>');
+      zip.file(wbP, wb);
+    }
+  }
+  // 数式セルの「前に計算した値」を正しい値にしておく（スマホやメールのプレビューなど、開いても計算し直さない所でも合計が合うように）
+  function setFormulaCache(xml, ref, num) {
+    const re = new RegExp(`<c r="${ref}"([^>]*?)>(<f>[\\s\\S]*?</f>)(?:<v>[\\s\\S]*?</v>)?</c>`);
+    return xml.replace(re, (_, attrs, f) => `<c r="${ref}"${attrs.replace(/\s+t="[^"]*"/, '')}>${f}<v>${Number.isFinite(num) ? num : 0}</v></c>`);
+  }
   async function buildInvoiceXlsx(c) {
     const zip = await JSZip.loadAsync(base64ToArrayBuffer(window.TEMPLATE_INVOICE_B64));
     let sheet = await zip.file('xl/worksheets/sheet2.xml').async('string');
@@ -4715,12 +4737,16 @@
     // 現場名 = 劇場の正式名称(マスタ優先) + 見積り名
     sheet = setCellInline(sheet, 'D21', `${t.name} ${c.estimateName || ''}`.trim());
     sheet = setCellNumber(sheet, 'AK21', Number(c.estimateAmount) || 0);
+    // 合計・消費税の数式（AK34 合計・Y36 小計・AG36 消費税・AK36 税込・S17/AA17/AI17 上の欄）の前の計算値もそろえる
+    const amt = Number(c.estimateAmount) || 0, tax = Math.round(amt * 0.1 * 100) / 100;
+    [['AK34', amt], ['Y36', amt], ['S17', amt], ['AG36', tax], ['AA17', tax], ['AK36', amt + tax], ['AI17', amt + tax]].forEach(([r, v]) => { sheet = setFormulaCache(sheet, r, v); });
     // 宛先会社名（マスタの会社名）
     sheet = setCellInline(sheet, 'B6', formatCompanyName(t.company));
     zip.file('xl/worksheets/sheet2.xml', sheet);
     let styles = await zip.file('xl/styles.xml').async('string');
     styles = styles.replace(/FFFF0000/g, 'FF000000');
     zip.file('xl/styles.xml', styles);
+    await finalizeXlsx(zip);
     return await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } });
   }
   async function buildCompletionXlsx(c) {
@@ -4741,6 +4767,7 @@
     let styles = await zip.file('xl/styles.xml').async('string');
     styles = styles.replace(/FFFF0000/g, 'FF000000');
     zip.file('xl/styles.xml', styles);
+    await finalizeXlsx(zip);
     return await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } });
   }
   // ===== 請求書・完了届の発行（2026-12-01 作り直し） =====
