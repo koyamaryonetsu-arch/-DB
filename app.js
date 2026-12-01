@@ -4729,11 +4729,18 @@
     const re = new RegExp(`<c r="${ref}"([^>]*?)>(<f>[\\s\\S]*?</f>)(?:<v>[\\s\\S]*?</v>)?</c>`);
     return xml.replace(re, (_, attrs, f) => `<c r="${ref}"${attrs.replace(/\s+t="[^"]*"/, '')}>${f}<v>${Number.isFinite(num) ? num : 0}</v></c>`);
   }
+  // 日付は Excel の日付（数）で書く。文字で書くと、セルの書式（請求書 A21 の「m/d」など）が効かず、編集し直すまで長い表示のままだった（2026-12-01）
+  function setCellDate(xml, ref, iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    if (!m) return setCellInline(xml, ref, '');
+    const serial = Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(1899, 11, 30)) / 86400000);
+    return setCellNumber(xml, ref, serial);
+  }
   async function buildInvoiceXlsx(c) {
     const zip = await JSZip.loadAsync(base64ToArrayBuffer(window.TEMPLATE_INVOICE_B64));
     let sheet = await zip.file('xl/worksheets/sheet2.xml').async('string');
     const t = resolveTheaterInfo(c);
-    sheet = setCellInline(sheet, 'A21', fmtDateFull(c.workEndDate));
+    sheet = setCellDate(sheet, 'A21', c.workEndDate);
     // 現場名 = 劇場の正式名称(マスタ優先) + 見積り名
     sheet = setCellInline(sheet, 'D21', `${t.name} ${c.estimateName || ''}`.trim());
     sheet = setCellNumber(sheet, 'AK21', Number(c.estimateAmount) || 0);
@@ -4757,10 +4764,10 @@
     // 工事場所 = マスタの住所（無ければ劇場名のみ）
     sheet = setCellInline(sheet, 'H17', t.address || t.name || '');
     sheet = setCellNumber(sheet, 'H20', Number(c.estimateAmount) || 0);
-    sheet = setCellInline(sheet, 'H23', fmtDateFull(c.workStartDate));
-    sheet = setCellInline(sheet, 'S23', fmtDateFull(c.workEndDate));
-    sheet = setCellInline(sheet, 'H26', fmtDateFull(c.workStartDate));
-    sheet = setCellInline(sheet, 'H29', fmtDateFull(c.workEndDate));
+    sheet = setCellDate(sheet, 'H23', c.workStartDate);
+    sheet = setCellDate(sheet, 'S23', c.workEndDate);
+    sheet = setCellDate(sheet, 'H26', c.workStartDate);
+    sheet = setCellDate(sheet, 'H29', c.workEndDate);
     // 完了届B7は宛先「会社名 御中」。マスタの会社名から正規化して上書き
     sheet = setCellInline(sheet, 'B7', `${formatCompanyName(t.company)}　御中`);
     zip.file('xl/worksheets/sheet2.xml', sheet);
