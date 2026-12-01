@@ -261,7 +261,8 @@ test('目標: すすみぐあいから なおせる・行き先と ひとこと�
   assert.equal(o(C11C.h3), C11C_OBJ.ace);
   assert.equal(o(C11C.ace), C11C_OBJ.door);
   assert.equal(o(C11C.act3), C11C_OBJ.act3);
-  assert.equal(C11C_OBJ.start, '月の都の、名前の塔の前へ。かげの少年が、待っている');
+  // 第108回: どこから（ルーラで 月の都へ）・どっちへ（広場の 北）を 足した（docs/plan-r108-hint-rula.md）
+  assert.equal(C11C_OBJ.start, 'ルーラで月の都へ。広場の北（上）の、名前の塔の前へ行こう（かげの少年が、待っている）');
   assert.equal(C11C_OBJ.act3, '第3部　第3章　第4幕へ（続きはアップデートで！）');
   const prog = (flags) => { const c = { flags: flagsOf(...flags) }; for (let i = CH11C_PROGRESS.length - 1; i >= 0; i--) { const [k, t] = CH11C_PROGRESS[i]; if (c.flags[k]) return t; } return null; };
   for (const f of [C11C_ACT0, ...C11C_LINE]) {

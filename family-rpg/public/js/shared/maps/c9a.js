@@ -7,15 +7,23 @@
 import { buildC9aCaves, C9A_CAVE_IDS } from './c9a-cave.js';
 import { buildC9aForest, buildC9aCrater } from './c9a-forest.js';
 import { attachC9aField } from './c9a-field.js';
-import { C9A_MAP, C9A_MAP_IDS } from './c9a-flags.js';
+import { C9A, C9A_MAP, C9A_MAP_IDS } from './c9a-flags.js';
+import { CRATER, CRATER_POS } from './c9a-rows.js';
+import { SEA_PLACES } from './ch2.js';
 
 // 第3部 第1章 第1幕の マップの ID（セーブに のこるので かえない）
 export const CH9A_MAPS = [...C9A_MAP_IDS];
 export { C9A_CAVE_IDS };
 
+// ルーラの 行き先の id（セーブの visited に のこるので かえない）
+export const RURA_CRATER9A = 'c9a_crater';
 export function attachC9a(maps) {
   maps[C9A_MAP.forest] = buildC9aForest(maps.overworld);
   maps[C9A_MAP.crater] = buildC9aCrater();
   Object.assign(maps, buildC9aCaves());
   attachC9aField(maps);
+  // 第108回: ルーラ（行った 所）… ながれ星のくぼ地（第3部の 宿と 店の ある 所。くぼ地の 中では ルーラを 唱えられる）
+  //   出すのは 第1幕の あと（c9_act1。職人の テントが 立つ）。着く 所は 森から 着く 所（data/rura-places.js）
+  const E = CRATER_POS.enter;
+  SEA_PLACES[RURA_CRATER9A] = { name: 'ながれ星のくぼ地', map: C9A_MAP.crater, x: E.x, y: E.y, rect: [0, 0, CRATER[0].length, CRATER.length], cast: true, need: C9A.act1 };
 }

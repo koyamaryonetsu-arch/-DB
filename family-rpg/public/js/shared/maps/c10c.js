@@ -15,7 +15,7 @@ import { ENCOUNTER_TABLES } from '../data/encounters.js';
 import {
   ISLES1_ROWS, ISLES1_POS, ISLES1_SPANS, ISLES2_ROWS, ISLES2_POS, ISLES2_SPANS, ISLES3_ROWS, ISLES3_POS,
   FORT1_ROWS, FORT1_POS, FORT2_ROWS, FORT2_POS, FORT3_ROWS, FORT3_POS, cells10c,
-  KUMOI_VORTEX10C, KUMOI_LAND10C, UNDER_BACKDOOR10C, UNDER_LAND10C, PED_SI10C,
+  KUMOI_VORTEX10C, KUMOI_LAND10C, KUMOI_BACK10C, UNDER_BACKDOOR10C, UNDER_LAND10C, PED_SI10C,
 } from './c10c-rows.js';
 import {
   C10C, C10C_ACT2, C10C_LEVER, C10C_PED, C10C_MAP, C10C_MAP_IDS, C10C_TABLE, C10C_CHEST_IDS, C10C_TRACKS, C10C_BRIDGE_COLORS,
@@ -84,7 +84,10 @@ function skyMap(id, name, rows, spans, extra = {}) {
     }
   }
   // 光の うず（クモイ地方へ もどる）
+  // 第108回: 目標の 矢印の つながり（しらべると クモイ地方へ。data/quest-targets.js。1つだけ）
   for (const v of cells10c(rows, 'v')) m.actions.push({ x: v.x, y: v.y, script: 'c10c_vortex_back' });
+  const v0 = cells10c(rows, 'v')[0];
+  if (v0) m.links.push({ x: v0.x, y: v0.y, to: KUMOI_VORTEX10C.map, land: { ...KUMOI_BACK10C } });
   // 魔物: 小島の 上（入口・石の まわりは 出ない。橋・風の 道の 上も 出ない）
   const quiet = [...cells10c(rows, 'v'), ...cells10c(rows, 'U'), ...cells10c(rows, 'D'), ...(m.c10cStones || [])];
   const ground = new Set([T.C10C_ISLE, T.C10C_RUIN]);
@@ -229,7 +232,8 @@ function attachKumoi(maps) {
   const t0 = m.tiles[V.y * m.w + V.x];
   m.gates.push({ x: V.x, y: V.y, closed: t0, open: T.C10C_VORTEX, flag: C10C.start });
   m.actions.push({ x: V.x, y: V.y, script: 'c10c_vortex', show: { all: [C10C.start] } });
-  (m.links = m.links || []).push({ x: V.x, y: V.y, to: C10C_MAP.isles1 });
+  // 第108回: show・land … 目標の 矢印の つながり（data/quest-targets.js）
+  (m.links = m.links || []).push({ x: V.x, y: V.y, to: C10C_MAP.isles1, show: { all: [C10C.start] }, land: { x: ISLES1_POS.entry.x, y: ISLES1_POS.entry.y } });
   finishGates10c(m);
 }
 // 大地の下: 東の はしの うら口（c10c_trio から）

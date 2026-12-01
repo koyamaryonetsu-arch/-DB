@@ -284,5 +284,14 @@ export function attachC10b(maps) {
   }
   attachLake(maps);
   attachCraterPeds(maps);
+  // 第108回: 目標の 矢印の つながり（data/quest-targets.js。land … 着く 所）
+  //   ピラミッドの 岸の いかだ乗り場 → 青い 流れ（c10b_start から）・水鏡の うらの いかだ乗り場 → ピラミッドの 岸
+  const river = maps[C9C_RIVER10B];
+  const post = river?.npcs.find((n) => n.id === 'c9c_post2');
+  if (post) river.links.push({ x: Math.floor(post.x), y: Math.floor(post.y), to: C10B_MAP.blue1, show: { all: [C10B.start] }, land: { ...BLUE1_POS.entry } });
+  const b1 = maps[C10B_MAP.blue1];
+  const P = BLUE1_POS.post;
+  if (b1 && river) b1.links.push({ x: P.x, y: P.y, to: C9C_RIVER10B, land: { x: post ? Math.floor(post.x) : 85, y: post ? Math.floor(post.y) + 1 : 13 } });
 }
+const C9C_RIVER10B = 'c9c_river';
 export { C10B_MAP };

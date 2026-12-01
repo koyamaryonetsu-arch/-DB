@@ -32,7 +32,7 @@ const GP = C9D_POS.c9d_grave;
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ）─────
 export const C9D_OBJ = {
   start: 'ながれ星のくぼ地の、黄色い音の台を見に行こう',
-  song1: 'ピラミッドの岸の、ひびきのとびらへ行こう（いかだ乗り場から行ける）',
+  song1: 'ヒカリゴケの里の船着き場から、いかだでピラミッドの岸へ。岸の北（上）の、ひびきのとびらを調べよう',
   door: 'ふたごの道：ひびきの石を2つ同時に鳴らして、橋をかけよう',
   g2: 'ふたごの道2階：石を鳴らして橋をかけ、北の出口へ行こう',
   grave: '星のはかばの、まん中へ行ってみよう',
@@ -330,7 +330,8 @@ export const CH9D_OBJECTIVE_TARGETS = {
   [C9D_OBJ.door]: [at(C9D_MAP.g1, C9D_POS.c9d_g1.stairs)],
   [C9D_OBJ.g2]: [at(C9D_MAP.g2, C9D_POS.c9d_g2.exit)],
   [C9D_OBJ.grave]: [at(C9D_MAP.grave, GP.mu)],
-  [C9D_OBJ.mu]: [at(C9D_MAP.grave, GP.hollow)],
+  // 第108回: しるしは 大きな くぼみの 前（くぼみは 岩の 中で、となりに 立てない。場面が 始まる マスの まん中）
+  [C9D_OBJ.mu]: [at(C9D_MAP.grave, { x: GP.hollowScene.x + Math.floor(GP.hollowScene.w / 2), y: GP.hollowScene.y })],
   [C9D_OBJ.act4]: [at('c9a_crater', PEDESTALS9C[PED_MI])],
 };
 

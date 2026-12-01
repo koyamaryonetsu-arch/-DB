@@ -29,6 +29,7 @@ import { MONSTERS } from '../data/monsters.js';
 import { BATTLE_SPEEDS, TEXT_SPEEDS, normBattleSettings, spellSealed } from '../battle.js';
 import { PLACES } from '../maps/overworld.js';
 import { POS, SEA_PLACES, MAPS } from '../maps/index.js';
+import { ruraCastOk } from '../data/rura-places.js';
 import { castRura, warpParty, useTimeBell, warpPlaces, warpOwner, PAST_WARP_TEXT, PRAY_PLACE, isPastMap, pastLanding } from './travel.js';
 import { PAST_PLACES } from '../data/past-places.js';
 // 第6章: 時の砂時計（world/time-glass-use.js）
@@ -548,8 +549,9 @@ export function menuAction(world, s, msg) {
         // 行き先は リーダーと おなじ（パーティーで リーダーの 冒険に 来ている ときは リーダーの きろく。travel.js）
         const dest = msg.place && warpPlaces(warpOwner(world, s), past).includes(msg.place) ? msg.place : null;
         if (!dest) return reply(false, 'どこへ行く？');
+        // 第108回: 町の 地図（とまり木の島・月の都）の 町の 中でも 使える（前は だまって 何も おきなかった。data/rura-places.js）
         const kind = world.mapKind(s.map);
-        if (kind !== 'field' && kind !== 'dungeon') return reply(false, '');
+        if (kind !== 'field' && kind !== 'dungeon' && !ruraCastOk(s.map, s.x, s.y)) return reply(false, '');
         const to = dest === PRAY_PLACE ? world.prayDest(s) : PAST_PLACES[dest] ? pastLanding(dest) : warpDest(dest);
         if (!to) return reply(false, 'どこへ行く？');
         removeItem(c, msg.id, 1);

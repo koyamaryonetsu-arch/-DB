@@ -194,6 +194,8 @@ export function gameFiles() {
     'public/js/shared/world/tm-ask.js', 'public/js/shared/join-rule.js', 'public/js/client/ui/join-btn.js',
     // 昼と夜・ルーラ・空の旅
     'public/js/shared/world/clock.js', 'public/js/shared/world/travel.js', 'public/js/shared/data/night.js', 'public/js/shared/data/sky.js',
+    // 第108回: ルーラの 行き先
+    'public/js/shared/data/rura-places.js',
     'public/js/shared/maps/night-npcs.js', 'public/js/client/sky.js', 'public/js/client/ui/clock.js',
     'public/js/client/render/sky-art.js', 'public/js/client/render/night-art.js',
     // 預かり所・ふしぎなかじ屋

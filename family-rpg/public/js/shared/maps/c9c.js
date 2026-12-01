@@ -14,7 +14,7 @@ import { UNDER_POS } from './c9b-rows.js';
 import { CRATER_POS } from './c9a-rows.js';
 import { c9cChest } from '../data/items-c9c.js';
 import {
-  C9C, C9C_MAP, C9C_MAP_IDS, C9C_CHEST_IDS, C9C_TABLE, C9C_TRACKS, C9C_SPICA_LIGHT, C9C_SONG, ALGOL,
+  C9C, C9C_MAP, C9C_MAP_IDS, C9C_CHEST_IDS, C9C_TABLE, C9C_TRACKS, C9C_SPICA_LIGHT, C9C_SONG, ALGOL, C9C_ACT2,
 } from './c9c-flags.js';
 
 // 第3部 第1章 第3幕の マップの ID（セーブに のこるので かえない）
@@ -227,5 +227,26 @@ export function attachC9c(maps) {
   maps[C9C_MAP.p4] = p4;
   attachPyramidB1(maps);
   attachCrater(maps);
+  // 第108回: 目標の 矢印の つながり（data/quest-targets.js。land … 着く 所）
+  //   さかさの ふきぬけ: さかさに なって ふきぬけに 入ると 1つ 上の 階へ（world/c9c-steps.js）。しるしは 階の「下へ 落ちた 所」に いちばん 近い ふきぬけ
+  const floors = [C9C_MAP.p1, C9C_MAP.p2, C9C_MAP.p3, C9C_MAP.p4];
+  for (let i = 0; i < 3; i++) {
+    const m = maps[floors[i]];
+    const near = PYR_C_POS[floors[i]].down || PYR_C_POS[floors[i]].enter;
+    const isShaft = (t) => t === T.C9C_SHAFT || t === T.C9C_SHAFT_UP;
+    let best = null;
+    for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+      const g = m.gateAt?.get(y * m.w + x) || m.gates.find((k) => k.x === x && k.y === y);
+      if (!isShaft(m.tiles[y * m.w + x]) && !(g && (isShaft(g.open) || isShaft(g.closed)))) continue;
+      const d = Math.abs(x - near.x) + Math.abs(y - near.y);
+      if (!best || d < best.d) best = { x, y, d };
+    }
+    const up = PYR_C_POS[floors[i + 1]].up;
+    if (best) m.links.push({ x: best.x, y: best.y, to: floors[i + 1], land: { x: up.x, y: up.y } });
+  }
+  // 船着き場の 番人に 話すと いかだで 川の はじめへ（第2幕の あと）
+  const under = maps.c9b_under;
+  const ferry = under?.npcs.find((n) => n.id === 'c9b_folk6');
+  if (ferry) (under.links = under.links || []).push({ x: Math.floor(ferry.x), y: Math.floor(ferry.y), to: C9C_MAP.river, show: { all: [C9C_ACT2] }, land: { ...RIVER_POS.start } });
 }
 export { C9C_MAP, C9C_SONG, ALGOL, CRATER_POS };

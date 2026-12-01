@@ -4,8 +4,10 @@
 // 行き先の 書き方: { npc: 'NPCのID' }（その 人の いる 場所）か { map, x, y }
 //   unless: 'フラグ' … その フラグが もう ある 人には 出さない（もう 話を 聞いた 人など。ぜんぶ 消えたら そのまま 出す）
 // 新しい 目標を 作ったら、ここにも 行き先を 足す
-import { MAPS } from '../maps/index.js';
-import { SKY_OBJECTIVE_TARGETS, C3_LEAD_OBJECTIVE } from './sky.js';
+import { MAPS, condOk } from '../maps/index.js';
+import { T } from '../tiles.js';
+import { SKY_OBJECTIVE_TARGETS, C3_LEAD_OBJECTIVE, SKY_MAPS, SKY_FLAG, VEIL } from './sky.js';
+import { ruraPlaceTable, ruraPlaceIds } from './rura-places.js';
 import { CH3_OBJECTIVE_TARGETS, ch3SubQuests } from './story-ch3.js';
 import { CH4_OBJECTIVE_TARGETS } from './story-ch4.js';
 import { CH5_OBJECTIVE_TARGETS } from './story-ch5.js';
@@ -116,33 +118,96 @@ function resolve(spec) {
 }
 
 // マップの つながり（出入り口・船）
+// 第108回: つながりごとに 出る じょうけん（show）を もつ。まだ 出て いない 出入り口（物語の 先で ひらく 近道 など）を 道に しない
+//   （前は じょうけんを 見ずに いちばん 近い つながりを えらび、矢印が まだ ない 切りかぶを さして いた）
+//   link.show … その つながりの じょうけん（ない 時は 同じ マスの 出入り口の じょうけん）
 let links = null;
+let linksFrom = null;
 function mapLinks() {
   if (links) return links;
   links = [];
-  for (const m of Object.values(MAPS)) for (const w of m.warps || []) if (w.to?.map) links.push({ from: m.id, x: w.x, y: w.y, to: w.to.map });
+  for (const m of Object.values(MAPS)) for (const w of m.warps || []) if (w.to?.map) links.push({ from: m.id, x: w.x, y: w.y, to: w.to.map, show: w.show || null });
   // ほかの つながり（第4章の すなかぜ号: ドゥナの さんばしの 船 ⇔ 砂の海の さんばし。マップの links）
-  for (const m of Object.values(MAPS)) for (const l of m.links || []) links.push({ from: m.id, x: l.x, y: l.y, to: l.to });
+  for (const m of Object.values(MAPS)) {
+    for (const l of m.links || []) {
+      const w = (m.warps || []).find((k) => k.x === l.x && k.y === l.y && k.to?.map === l.to);
+      links.push({ from: m.id, x: l.x, y: l.y, to: l.to, show: l.show || w?.show || null });
+    }
+  }
   // 船: さんばしの しおかぜ号 ⇔ カモメ港の 船長
   const ship = npcPos('ship');
   const cap = npcPos('port_captain');
   if (ship && cap) {
-    links.push({ from: ship.map, x: ship.x, y: ship.y, to: cap.map });
-    links.push({ from: cap.map, x: cap.x, y: cap.y, to: ship.map });
+    links.push({ from: ship.map, x: ship.x, y: ship.y, to: cap.map, show: null });
+    links.push({ from: cap.map, x: cap.x, y: cap.y, to: ship.map, show: null });
+  }
+  // 第108回: おもてと うら（月の都・名前の 塔・月かげの 間。map.c11b.other）: 月かげの 戸で もう 片方へ。
+  //   しるしは その 地図の 入口（さいしょの 出入り口）に いちばん 近い 戸
+  for (const m of Object.values(MAPS)) {
+    const other = m.c11b?.other;
+    if (!other || !MAPS[other]) continue;
+    const w0 = (m.warps || [])[0] || { x: m.w >> 1, y: m.h - 1 };
+    let best = null;
+    for (let i = 0; i < m.tiles.length; i++) {
+      if (m.tiles[i] !== T.C11B_DOOR) continue;
+      const x = i % m.w, y = Math.floor(i / m.w);
+      const d = Math.abs(x - w0.x) + Math.abs(y - w0.y);
+      if (!best || d < best.d) best = { x, y, d };
+    }
+    if (best) links.push({ from: m.id, x: best.x, y: best.y, to: other, show: null, pair: true });
+  }
+  // 第108回: 空の 地方の はし（風の笛で とんで、となりの 地方へ。data/sky.js の SKY_MAPS の edges）。しるしは はしの まん中
+  for (const [id, r] of Object.entries(SKY_MAPS)) {
+    const m = MAPS[id];
+    if (!m) continue;
+    for (const [edge, to] of Object.entries(r.edges || {})) {
+      const need = [SKY_FLAG, ...(SKY_MAPS[to]?.need ? [SKY_MAPS[to].need] : [])];
+      // はしの 2マス 内がわ（はしの 近くだと 大きな 地図の 絵の 外に なって しるしが 見えない。menu.js の drawQuestMarks）
+      links.push({ from: id, x: Math.floor(m.w / 2), y: edge === 'north' ? 2 : m.h - 3, to, show: { all: need }, sky: edge });
+    }
+  }
+  linksFrom = new Map();
+  for (const l of links) {
+    if (!linksFrom.has(l.from)) linksFrom.set(l.from, []);
+    linksFrom.get(l.from).push(l);
   }
   return links;
 }
 
-// いまの マップから 行き先の マップへ 行く ための 最初の 出口
-function firstStep(fromMap, toMap) {
+// いまの マップから 行き先の マップへ 行く ための 最初の 出口（has … その 人の フラグ。まだ ない 出入り口は 通らない）
+// hops … 地図の 上に ない つながりも 使う（{ c, rura }。空を とんで 別の 地方へ・雲の上へ・rura の 時は ルーラも）。もどり値の how … 'fly' / 'rura'
+// 道の えらび方（stepOf）: 地図の つながり だけ → 空も → ルーラも の じゅん（地図の 上の 出口が ある 時は そこに しるしを 出す）
+function hopEdges(c, has, mapId, rura) {
+  const out = [];
+  const m = MAPS[mapId];
+  // 空を とんで 別の 地方へ（「別の地方へ飛ぶ」。とべる 地方 どうし）・雲の上へ（天のとばりが 開いた あと）
+  if (SKY_MAPS[mapId] && has(SKY_FLAG)) {
+    for (const [id, r] of Object.entries(SKY_MAPS)) {
+      if (id === mapId || (r.need && !has(r.need))) continue;
+      if (r.aboveVeil && !has(VEIL.open)) continue;
+      out.push({ to: id, how: 'fly', name: r.name });
+    }
+  }
+  // ルーラ（行った 町。唱えられる 地図から。rura … ルーラも 使う 時だけ）
+  if (rura && m && (m.kind === 'field' || m.kind === 'town' || Object.values(ruraPlaceTable()).some((p) => p.map === mapId && p.cast))) {
+    for (const id of ruraPlaceIds(c?.visited, c?.flags)) {
+      const p = ruraPlaceTable()[id];
+      out.push({ to: p.map || 'overworld', how: 'rura', name: p.name, place: id });
+    }
+  }
+  return out;
+}
+function firstStep(fromMap, toMap, has = () => true, hops = null) {
   if (fromMap === toMap) return null;
+  mapLinks();
   const prev = new Map([[fromMap, null]]);
   const q = [fromMap];
-  while (q.length) {
-    const cur = q.shift();
+  for (let h = 0; h < q.length; h++) {
+    const cur = q[h];
     if (cur === toMap) break;
-    for (const l of mapLinks()) {
-      if (l.from !== cur || prev.has(l.to)) continue;
+    const edges = [...(linksFrom.get(cur) || []), ...(hops ? hopEdges(hops.c, has, cur, hops.rura) : [])];
+    for (const l of edges) {
+      if (prev.has(l.to) || (l.show && !condOk(l.show, has))) continue;
       prev.set(l.to, { map: cur, link: l });
       q.push(l.to);
     }
@@ -154,13 +219,37 @@ function firstStep(fromMap, toMap) {
     step = prev.get(node).link;
     node = prev.get(node).map;
   }
-  return step ? { x: step.x, y: step.y } : null;
+  if (!step) return null;
+  return step.how ? { how: step.how, name: step.name, place: step.place || null, to: step.to } : { x: step.x, y: step.y, sky: step.sky || null };
+}
+
+// テスト・道具用: from から to へ 行ける 時の 最初の 一歩（hops … とんで・ルーラも 使う）
+export function questRoute(c, from, to, hops = false) {
+  return hops ? stepOf(c, from, to, routeHas(c)) : firstStep(from, to, routeHas(c));
+}
+function stepOf(c, from, to, has) {
+  return firstStep(from, to, has) || firstStep(from, to, has, { c, rura: false }) || firstStep(from, to, has, { c, rura: true });
+}
+
+// 2行の 目標（すきな じゅんの 赤と 緑 など）: 行ごとに 行き先が ある 時は、行ごとに しるしを 出す（label … 「緑の行き先」など）
+//   前は 上の 行の 行き先の マップへの 矢印 だけで、下の 行（緑）を すすめて いる 人には 炎の山への 矢印が 出て いた
+export function objectiveLines(objective) {
+  const text = objective || '';
+  const lines = text.split('\n');
+  if (lines.length < 2 || !lines.every((l) => OBJECTIVE_TARGETS[l])) return [{ specs: OBJECTIVE_TARGETS[text], label: '次の行き先' }];
+  return lines.map((l) => {
+    const head = l.split('：')[0];
+    return { specs: OBJECTIVE_TARGETS[l], label: head.length <= 2 && head !== l ? `${head}の行き先` : '次の行き先' };
+  });
 }
 
 // このマップに 出す しるし: kind は 'main'（次の 行き先）/ 'sub'（たのまれごと）/ 'subReady'（報告できる）
 // via … 別の マップに ある ときの 出口（とちゅうの 道しるべ）
+// 道を さがす 時の フラグ（'@' で 始まる もの … 夜・水の 高さ など その 場で かわる もの … は「いつか 通れる」と みる）
+const routeHas = (c) => (f) => (typeof f === 'string' && f[0] === '@') || !!c?.flags?.[f];
 export function questMarks(c, mapId, objective = c?.objective) {
   const out = [];
+  const has = routeHas(c);
   const add = (specs, kind, label) => {
     const spots = specs.map(resolve).filter(Boolean);
     if (!spots.length) return;
@@ -169,11 +258,16 @@ export function questMarks(c, mapId, objective = c?.objective) {
       for (const p of here) out.push({ x: p.x, y: p.y, kind, label, via: false });
       return;
     }
-    const step = firstStep(mapId, spots[0].map);
-    if (step) out.push({ x: step.x, y: step.y, kind, label, via: true });
+    // 第108回: 行ける 行き先の うち、さいしょの もの（行き先の じゅんが 先の もの）への 出口
+    //   地図の 上の つながりで 行けない 時は、とんで・ルーラで 行く 道の 出口（ダンジョンの 外へ。その 先は questHop の ことば）
+    for (const p of spots) {
+      const step = stepOf(c, mapId, p.map, has);
+      if (!step) continue;
+      if (!step.how) out.push({ x: step.x, y: step.y, kind, label, via: true, ...(step.sky ? { sky: step.sky } : {}) });
+      return;
+    }
   };
-  const main = OBJECTIVE_TARGETS[objective || ''];
-  if (main) add(liveTargets(c, main), 'main', '次の行き先');
+  for (const { specs, label } of objectiveLines(objective)) if (specs) add(liveTargets(c, specs), 'main', label);
   for (const q of subQuests(c || {})) {
     if (q.find) add([{ npc: q.find }], 'sub', q.name);
     add([{ npc: q.who }], q.ready ? 'subReady' : 'sub', q.name);
@@ -186,9 +280,30 @@ export function questMarks(c, mapId, objective = c?.objective) {
   const seen = new Map();
   for (const m of out) {
     const k = `${m.x},${m.y}`;
-    if (!seen.has(k) || rank[m.kind] < rank[seen.get(k).kind]) seen.set(k, m);
+    const was = seen.get(k);
+    // 第108回: 2行の 目標で 赤と 緑が 同じ 出口を 通る 時は「次の行き先」（片方の 色の 名前に しない）
+    if (was && was.kind === 'main' && m.kind === 'main' && was.label !== m.label) { seen.set(k, { ...was, label: '次の行き先' }); continue; }
+    if (!was || rank[m.kind] < rank[was.kind]) seen.set(k, m);
   }
   return [...seen.values()];
+}
+
+// 第108回: 地図の 上の 出入り口では 行けない 時の 行き方（空を とんで 別の 地方へ・ルーラ）。「はなす」の さいごの ことばに 使う
+//   もどり値: null（この 地図に しるしが ある・行き方が ない）/ { how: 'fly' | 'rura', name … 地方・町の 名前, label }
+export function questHop(c, mapId, objective = c?.objective) {
+  const has = routeHas(c);
+  const marks = questMarks(c, mapId, objective).filter((m) => m.kind === 'main');
+  if (marks.length) return null;
+  for (const { specs, label } of objectiveLines(objective)) {
+    if (!specs) continue;
+    for (const p of liveTargets(c, specs).map(resolve).filter(Boolean)) {
+      if (p.map === mapId) continue;
+      const step = stepOf(c, mapId, p.map, has);
+      if (!step) continue;
+      return step.how ? { ...step, label } : null;
+    }
+  }
+  return null;
 }
 
 // 目標の 場所の 名前（クエストの 画面に 出す）

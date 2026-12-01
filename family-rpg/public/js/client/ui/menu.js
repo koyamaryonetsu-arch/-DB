@@ -36,7 +36,7 @@ import { EVOLVE_FROM, evolveNote } from '../../shared/data/companions.js';
 import { TACTICS, tacticsItemHtml } from '../../shared/ai.js';
 import { PLACES } from '../../shared/maps/overworld.js';
 import { PAST_PLACES, pastVisited } from '../../shared/data/past-places.js';
-import { SEA_PLACES } from '../../shared/maps/ch2.js';
+import { ruraPlaceTable, ruraShown, ruraCastOk } from '../../shared/data/rura-places.js';
 import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js';
 import { T, TILE_INFO } from '../../shared/tiles.js';
 import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js';
@@ -57,7 +57,7 @@ import { medalItemRow, walletView } from './casino.js';
 import { compareTeam, whoItems } from './counter.js';
 import { faceURL } from '../field.js';
 import { partyRows } from './hud.js';
-import { questMarks, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js';
+import { questMarks, questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js';
 import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js';
 import { difficultyOf, visibleMarks, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js';
 import { memberTalk, talkFor } from '../../shared/data/party-talk.js';
@@ -821,7 +821,7 @@ export class FieldMenu {
     const past = !!MAPS[g.field?.mapId]?.past;
     const towns = past
       ? Object.entries(PAST_PLACES).filter(([id]) => (helper ? been.has(id) : pastVisited(g.me, id))).map(([id, p]) => ({ label: p.name, value: id }))
-      : Object.entries({ ...PLACES, ...SEA_PLACES }).filter(([id]) => been.has(id) && id !== 'shrine').map(([id, p]) => ({ label: p.name, value: id }));
+      : Object.entries(ruraPlaceTable()).filter(([id]) => ruraShown(id, been, g.me.flags)).map(([id, p]) => ({ label: p.name, value: id })); // 第108回: data/rura-places.js
     // 第59回: 最後にいのった場所（ダンジョンの 泉・教会。手伝っている ときは リーダーの いのりの場所。使えるかは サーバーが きめる）
     const pray = helper || (g.me.spawn && MAPS[g.me.spawn.map] && !/^(tm_|sd_)/.test(g.me.spawn.map));
     return pray ? [{ label: '最後にいのった場所', value: 'pray' }, ...towns] : towns;
@@ -1057,7 +1057,8 @@ export class FieldMenu {
       const a = abilityFor(id, c);
       // ルーラ: 行き先を えらぶ（洞窟や 塔の 中では そのまま 唱えて 天井に ぶつかる）
       if (a.effect?.type === 'warp') {
-        const inField = g.field.map?.kind === 'field';
+        // 第108回: 町の 中（とまり木の島・月の都）・ダンジョンの 中の 里（ヒカリゴケの里 など）でも 唱えられる（data/rura-places.js）
+        const inField = ruraCastOk(g.field.mapId, g.field.me.x, g.field.me.y);
         const place = inField ? await this.pick(`${a.name}：どこへ飛ぶ？`, [...this.warpChoices(), { label: 'やめる', value: null }], { list: true }) : '';
         if (place !== null) {
           g.net.send({ t: 'menu', action: 'cast', id, place, who });
@@ -2731,7 +2732,13 @@ const DIR8 = ['東', '南東', '南', '南西', '西', '北西', '北', '北東'
 export function questDirection(game) {
   const f = game.field;
   const m = visibleMarks(game.me, questMarks(game.me, f.mapId, currentObjective(game))).find((x) => x.kind === 'main');
-  if (!m) return '';
+  // 第108回: 地図の 出入り口では 行けない 時（別の 地方・雲の上・ルーラ）
+  if (!m) {
+    const hop = difficultyOf(game.me).mainMarks ? questHop(game.me, f.mapId, currentObjective(game)) : null;
+    if (!hop) return '';
+    return hop.how === 'rura' ? `次の行き先へは、ルーラ（帰り道の羽）で「${hop.name}」へ飛ぶと近い。` : `次の行き先へは、空をとんで「${hop.name}」へ行こう。`;
+  }
+  if (m.sky) return `次の行き先へは、この地方の${m.sky === 'north' ? '北' : '南'}のはしから、空をとんで行ける。`;
   const dx = m.x + 0.5 - f.me.x, dy = m.y + 0.5 - f.me.y;
   const dist = Math.hypot(dx, dy);
   if (dist < 3) return m.via ? '次の行き先へは、すぐそこの出入り口から行ける。' : '次の行き先は、すぐ近くだ。';

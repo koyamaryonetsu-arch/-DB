@@ -8,9 +8,9 @@
 import { T } from '../tiles.js';
 import { npc } from './npc.js';
 import { PLACES } from './overworld.js';
-import { C9A, C9A_PREP, C9A_LAMPS, C9A_FLOWERS, C9A_KIDS, C9A_ROPE, C9A_TRACKS } from './c9a-flags.js';
+import { C9A, C9A_MAP, C9A_PREP, C9A_LAMPS, C9A_FLOWERS, C9A_KIDS, C9A_ROPE, C9A_TRACKS } from './c9a-flags.js';
 import { STAIRS9A, WELL9A, caveEntry } from './c9a-cave.js';
-import { SIGNPOST9A } from './c9a-forest.js';
+import { SIGNPOST9A, FOREST_POS9A } from './c9a-forest.js';
 
 // 祭りの ちょうちん（村を ひと回り）
 export const LAMPS9A = [{ x: 15, y: 97 }, { x: 40, y: 97 }, { x: 40, y: 111 }, { x: 15, y: 111 }];
@@ -66,5 +66,7 @@ export function attachC9aField(maps) {
   // ささやきの森の 入口の 光る 道しるべ（星ふるえの あと）
   const G = SIGNPOST9A;
   s.npcs.push(npc('c9a_signpost', '光る道しるべ', [G.x, G.y], 'c9a_signpost', 'c9a_signpost', { show: { all: [C9A.starfall] }, solid: false }));
+  // 第108回: 目標の 矢印の つながり（話すと 星ふるえの森へ。data/quest-targets.js。land … 着く 所）
+  (s.links = s.links || []).push({ x: G.x, y: G.y, to: C9A_MAP.forest, show: { all: [C9A.starfall] }, land: { x: FOREST_POS9A.arrive.x, y: FOREST_POS9A.arrive.y } });
   s.gateAt = new Map((s.gates || []).map((g) => [g.y * s.w + g.x, g]));
 }

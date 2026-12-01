@@ -25,6 +25,7 @@ import { partyOf } from './party.js';
 import { warpDest } from './services.js';
 import { advanceClock, clockOwner } from './clock.js';
 import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js';
+import { ruraPlaceIds, ruraCastOk } from '../data/rura-places.js';
 
 const FOLLOW_RANGE = 12;
 
@@ -36,7 +37,8 @@ export const PRAY_NAME = '最後にいのった場所';
 const hasPray = (c) => !!c?.spawn && typeof c.spawn.map === 'string' && !!MAPS[c.spawn.map] && !/^(tm_|sd_)/.test(c.spawn.map);
 // 第67回: 千年前に いる 時（past）は 千年前の 町だけ（data/past-places.js）
 export function warpPlaces(c, past = false) {
-  const towns = past ? pastWarpTowns(c) : Object.keys({ ...PLACES, ...SEA_PLACES }).filter((id) => id !== 'shrine' && c?.visited?.[id]);
+  // 第108回: 今の 時代の 行き先は data/rura-places.js（行った 所・出す じょうけん。ヒカリゴケの里・ながれ星のくぼ地 など）
+  const towns = past ? pastWarpTowns(c) : ruraPlaceIds(c?.visited, c?.flags);
   return hasPray(c) ? [PRAY_PLACE, ...towns] : towns;
 }
 export const isPastMap = (mapId) => !!MAPS[mapId]?.past;
@@ -97,7 +99,8 @@ export function castRura(world, s, caster, id, msg, reply) {
   const past = isPastMap(s.map);
   if (past && place !== PRAY_PLACE && !PAST_PLACES[place]) return reply(false, PAST_WARP_TEXT(`${caster.name}は${a.name}を唱えた！`));
   // 洞窟や 塔の 中では 天井に 頭を ぶつける（MPは へらない）
-  if (world.mapKind(s.map) !== 'field') return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし天井に頭をぶつけた！\n（洞窟や塔の中では使えない）`);
+  // 第108回: 町の 地図（とまり木の島・月の都）の 町の 中・ダンジョンの 中の 里（ヒカリゴケの里・ながれ星のくぼ地）でも 唱えられる（data/rura-places.js）
+  if (!ruraCastOk(s.map, s.x, s.y)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし天井に頭をぶつけた！\n（洞窟や塔の中では使えない）`);
   if (!warpPlaces(warpOwner(world, s), past).includes(place)) return reply(false, 'どこへ行く？');
   const to = place === PRAY_PLACE ? world.prayDest(s) : PAST_PLACES[place] ? pastLanding(place) : warpDest(place);
   if (!to) return reply(false, 'どこへ行く？');
