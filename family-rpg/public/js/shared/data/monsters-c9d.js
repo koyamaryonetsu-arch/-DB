@@ -93,8 +93,10 @@ export const MONSTERS_C9D = {
     race: 'demon', size: 'xl', boss: true, turns: 1, speed: 0.6, hit: 'smash', artScale: 0.5,
     drops: { boss: ['c9db_star_brooch'], bonus: ['limit_stone'] },
     resist: { ...BOSS_STATUS, light: 1.0, dark: 0.9, fire: 1.0, ice: 1.0, wind: 1.1, bolt: 1.0 },
+    // 第110回 M班: しくみを へらした（docs/plan-r110-power.md の 4）… wakeOn false … たおれた 方を 起こさない（2体を そろえて たおさなくて よい）・
+    //   angry 1 … HPの 差で おこらない。おかしビーム（前ぶれ・防御で ふせぐ・星のうたで 治る）と いっしょに ドーンは のこす
     c9d: {
-      kind: 'mu', split: 0.75, part: 0.6, wake: 0.4, wakeUp: 0.2, apart: 0.25, angry: 1.5,
+      kind: 'mu', split: 0.75, part: 0.6, wake: 0.4, wakeUp: 0.2, wakeOn: false, apart: 0.25, angry: 1,
       beam: { every: 3, wait: 1, turns: 2, taken: 1.5 },
       doon: { every: 3, wait: 1, mult: 3.6, guardCut: 0.15 },
       // 人数（家族の キャラの 数）で 合わせる [1人, 2人, 3人, 4人, 5人]: hp・atk … ムウの HP・攻撃力の ばい

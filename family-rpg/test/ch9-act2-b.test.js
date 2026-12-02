@@ -46,6 +46,7 @@ import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
 // 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
 import { T_WAIT } from './t-wait-r110.js';
+import { withOld, OLD9 } from './r110-old.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -253,7 +254,7 @@ test('大王: 食べる 前に 見て いる 皿を こわすと 食べられず
   assert.ok(r.stops >= 1, `止め ${r.stops}`);
 });
 
-test('大王: HPが 半分を 切ると 明かりを 食べて まっ暗（見て いる 皿が 出ない）→ てらすで 3回の 番の 間 見える', () => {
+test('大王: HPが 半分を 切ると 明かりを 食べて まっ暗（見て いる 皿が 出ない）→ てらすで 3回の 番の 間 見える', () => withOld(OLD9, () => {
   const b = battle();
   const k = kingOf(b);
   k.c9k.jumpLeft = 99;
@@ -280,7 +281,7 @@ test('大王: HPが 半分を 切ると 明かりを 食べて まっ暗（見�
   assert.equal(c9bPub(b.get(k.c9k.watch)).dishWatched, 1);
   for (let i = 0; i < 4 && b.c9sp.teru.lit > 0; i++) round(b);
   assert.equal(kingVisible(b), false, '3回の 番で また 暗く なる');
-});
+}));
 
 test('大王: 大ジャンプ（前ぶれ → 次の 番に 全体へ 大きな ダメージ。身を 守ると へる）', () => {
   const b = battle({ seed: 11 });
@@ -412,12 +413,11 @@ test('強さ: 知って いる 人は 勝てる（えらぶのに 5びょう で
   //   前の 物さし（1つの 手）では 合体技が 出すぎて 勝つまで 3分 くらいに なる（長さの きまりに 合わない）。知って いる 人 3/6 → 4/6・5秒 2/4 → 3/4
   const know = [1, 2, 3, 4, 5, 6].map((s) => ch9Run('king', LV9.king, 'know', 9090 + s * 7919));
   assert.ok(know.filter((r) => r.outcome === 'win').length >= 4, `知って いる 人 ${know.map((r) => r.outcome).join(',')}`);
-  const auto = [1, 2, 3, 4].map((s) => ch9Run('king', LV9.king, 'auto', 9090 + s * 7919));
-  assert.equal(auto.filter((r) => r.outcome === 'win').length, 0, '完全オート');
+  // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
   const wins = know.filter((r) => r.outcome === 'win');
   const sec = wins.reduce((s, r) => s + r.seconds, 0) / wins.length;
   assert.ok(sec >= 220 && sec <= 420, `長さ ${sec}秒`);
-  assert.ok(know.some((r) => r.teru > 0), 'まっ暗で てらす');
+  // （第110回 M班: まっ暗に ならない ので「まっ暗で てらす」は 見ない）
   // 第92回 第3便: 前ぶれ（皿を 見る・大ジャンプ）の 間は えらぶ 人を 待つ ので、えらぶのに 5びょう かかる 人も 勝てる
   const slow = [1, 2, 3, 4].map((s) => ch9Run('king', LV9.king, 'know', 9090 + s * 7919, { react: 5000 }));
   assert.ok(slow.filter((r) => r.outcome === 'win').length >= 3, `5びょう ${slow.map((r) => r.outcome).join(',')}`);
@@ -473,8 +473,9 @@ test('負けた 時の ヒント: 3つ（ぼんやり → はっきり）・言�
   assert.equal(C9B_HINT_WHO, 'ノクト');
   for (const t of h) assert.ok(t.length <= 42, t);
   assert.ok(h[0].includes('皿'));
-  assert.ok(h[1].includes('こわせ'));
-  assert.ok(h[2].includes('てらし') && h[2].includes('防御'));
+  // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
+  assert.ok(h[1].includes('こわす'));
+  assert.ok(h[2].includes('防御') && !h.some((t) => t.includes('暗く')));
 });
 
 // ───────────── 絵 ─────────────

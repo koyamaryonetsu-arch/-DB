@@ -112,9 +112,11 @@ export const MONSTERS_C10B = {
     race: 'dragon', size: 'xl', boss: true, turns: 1, speed: 0.9, hit: 'smash', artScale: 0.5,
     drops: { boss: ['c10bb_hourglass'], bonus: ['limit_stone'] },
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 1.0, water: 1, wind: 1.0, bolt: 1.2, light: 1.0, dark: 1.0 },
+    // 第110回 M班: しくみを 外した（docs/plan-r110-power.md の 4）… water.on false … 水の めもりを 使わない（砂の体・砂あらし・大かんそう・
+    //   ぬれた 時の 1.3ばい が ない。「水の音を鳴らす」も 出さない）。ふつうの 技で ふつうに 戦う
     c10b: {
       kind: 'gecko',
-      water: { start: 2, max: 3, ring: 2, elem: 1 },
+      water: { on: false, start: 2, max: 3, ring: 2, elem: 1 },
       dry: { every: 3, skip: 3 },
       sand: 0.1,
       storm: { mult: 0.35 },
@@ -146,12 +148,15 @@ export const MONSTERS_C10B = {
   [C10B_OWL]: {
     ...OWL_BASE, hp: 14000, str: 6000, exp: 84000, gold: 29000,
     drops: { boss: ['c10bb_owl_plume'], bonus: ['limit_stone'] },
+    // 第110回 M班: しくみを 外した（docs/plan-r110-power.md の 4）… seeAll … 本物が いつも 光って 見える（見きわめなくて よい）・
+    //   aoe 1 … 全体攻撃も 本物に ふつうに 通る・tease 0 … まぼろしを ねらっても からかいの羽が ない（すりぬける だけ）。
+    //   まぼろし・シャッフル（その 番は 攻撃 しない … ボスの 手数を かえない）・「ぬすむ」（前ぶれ・防御で ふせぐ）は のこす
     c10b: {
-      kind: 'owl',
+      kind: 'owl', seeAll: true,
       n: 3, half: 4,
       shuffle: 2, halfShuffle: 1,
-      aoe: 0.5,
-      tease: { dmg: 0.3, delay: 100 },
+      aoe: 1,
+      tease: { dmg: 0, delay: 0 },
       steal: { every: 3 },
       // 人数で 合わせる（ゲッコーと おなじ 形）。solo … 仲間なしの ひとり
       //   第101回 R2班: 3人〜5人を 合わせ直し（人が 1人ずつ べつの 手で はかる 道具。4人は HPを 下げ 攻撃を 上げて、知らない 人が 長く 戦うと 負ける 形に）

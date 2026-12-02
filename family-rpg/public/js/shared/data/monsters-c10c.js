@@ -110,13 +110,16 @@ export const MONSTERS_C10C = {
     race: 'demon', size: 'xl', boss: true, turns: 1, speed: 1.32, hit: 'smash', artScale: 0.5,
     drops: { boss: ['c10cb_badge'], bonus: ['limit_stone'] },
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 0.5, light: 1.0, dark: 1.0 },
+    // 第110回 M班: しくみを 外した（docs/plan-r110-power.md の 4）… move false … 「うつる」を 出さない（光った 石の 雷は ふつうの 前ぶれの 技・
+    //   防御で へる。だれも いない 石なら 外れて たいさが 休む）・せまくても 弱く ならない（tight 99）・石を くずさない（crack.every 999）・
+    //   よけられない ので 大いなずまを 軽く（bolt.mult 0.7 → 0.35。軽く しないと 知って いる 人4人でも 6回 全部 負けた）
     c10c: {
-      kind: 'colonel',
+      kind: 'colonel', move: false,
       lit: { n: 1, half: 2 },
-      bolt: { mult: 0.7, guardCut: 0.3 },
-      tight: 3, tightK: 0.5,
+      bolt: { mult: 0.35, guardCut: 0.3 },
+      tight: 99, tightK: 0.5,
       miss: { taken: 1.5 },
-      crack: { every: 3, turns: 2 },
+      crack: { every: 999, turns: 2 },
       // 人数（家族の キャラの 数）で 合わせる [1人, 2人, 3人, 4人, 5人]: hp・atk … HP・与える ダメージの ばい・boltK … 大いなずまの 強さ・spd … はやさ
       //   solo … 仲間なしの ひとり。monK … 魔物の 仲間 1体ごとの HP・攻撃。tools/sim-ch10.mjs で 合わせた（docs/plan-part3-c10c.md の 実装メモ）
       //   第101回 R2班: 3人〜5人を 合わせ直し（人が 1人ずつ べつの 手で はかる 道具。4人・5人は HPを 下げ 攻撃を 上げて 短く）
@@ -142,10 +145,13 @@ export const MONSTERS_C10C = {
     race: 'demon', size: 'xl', boss: true, turns: 1, speed: 1.25, hit: 'magic', artScale: 0.5, flying: true,
     drops: { boss: ['c10cb_gray_star'], bonus: ['limit_stone'] },
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.1, dark: 0.5 },
+    // 第110回 M班: しくみは「星のうたで 星の音を 止める」 1つ だけ・使うと 有利 くらい（docs/plan-r110-power.md の 4）
+    //   光を 食べても 強く ならない（eat.heal 0・atkUp 0 … よい 効果を 消す だけ）・やみの とばりで 弱く ならない（veil.k 1）。
+    //   食べる・とばりの 番は のこす（その 番は 攻撃 しない … ボスの 手数を かえない）。星の音（前ぶれ・防御で へる）は のこす
     c10c: {
       kind: 'algol',
-      eat: { every: 3, heal: 0.04, atkUp: 0.08, atkMax: 1.8 },
-      veil: { every: 5, first: 2, turns: 3, k: 0.5 },
+      eat: { every: 3, heal: 0, atkUp: 0, atkMax: 1.8 },
+      veil: { every: 5, first: 2, turns: 3, k: 1 },
       ring: { every: 4, first: 3, mult: 0.65, guardCut: 0.3 },
       end: 0.3,
       // 人数で 合わせる（たいさと おなじ 形）。ringEvery … 星の音を かざす 回数（人が 少ない 時は 星のうたが 間に 合う ように 5回ごと）

@@ -6,11 +6,12 @@ import { mergeBossHints } from './boss-hints.js';
 import { C9D_BATTLE } from '../maps/c9d-flags.js';
 
 export const C9D_HINT_WHO = 'ノクト';
+// 第110回 M班: しくみを へらした 形に 合わせた（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
 export const C9D_BOSS_HINTS = {
   [C9D_BATTLE.mu]: [
-    '片方だけたおしても、起こされるぞ。',
-    '2体を、同じくらいに、けずれ。へとへとになるまでな。',
-    '2体とも、へとへとにしてから、全体攻撃でいっきにだ。おかしは、スピカの星のうただ。',
+    'ふたりに分かれたら、2体とも、たおすんだ。',
+    'おかしビームでねらわれたら「防御」だ。',
+    'おかしになったら、スピカの星のうただ。ドーンが来たら、みんなで防御しろ。',
   ],
 };
 

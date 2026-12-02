@@ -38,6 +38,7 @@ import { makeRng } from '../public/js/shared/rng.js';
 import { SKY_FLAG } from '../public/js/shared/data/sky.js';
 // 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
 import { T_WAIT } from './t-wait-r110.js';
+import { withOld, OLD11B } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const NOTES7 = ['note_re', 'note_mi', 'note_fa', 'note_so', 'note_la', 'note_si', 'note_do'];
@@ -320,7 +321,7 @@ test('幕が 開いた: もう 第1幕を クリアした 人の セーブ（古
   assert.ok(txt.includes('星座の門は、開いている') && !txt.includes('アップデート'));
 });
 
-test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の都（おもて → うら）→ うら道（魔物）→ 塔 → 番人（本当に）→ スピカの ランプ → オボロ（はじめ 完全オートで つれて いかれて 負け → ヒント → よびかける で 勝ち）→ c11_act2', async () => {
+test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の都（おもて → うら）→ うら道（魔物）→ 塔 → 番人（本当に）→ スピカの ランプ → オボロ（はじめ 完全オートで つれて いかれて 負け → ヒント → よびかける で 勝ち）→ c11_act2', async () => withOld(OLD11B, async () => {
   const world = fixedWorld(11201);
   const { bot, c } = await player(world, 'ソラ', ['ミナ', 'リン', 'ガル']);
   const fought = [], sent = new Map();
@@ -354,7 +355,7 @@ test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の�
   assert.deepEqual(SHOPS.c11b_arms.items, C11B_FRONT_ARMS);
   for (const id of C11B_CHEST_IDS) assert.ok(C11B_MAP && Object.values(C11B_MAP).some((m) => MAPS[m].chests.some((q) => q.id === id && q.item)), id);
   console.log(`  番人 ${resK.join('→')}・オボロ ${resO.join('→')}・よびかける ${sent.get(YOBIKAKE)}回・戦い ${fought.length}回`);
-});
+}));
 
 test('ひとり（仲間なし）: 番人・オボロとも 勝つまで（知って いる 動き。よびかける）', T_WAIT, async () => {
   const world = fixedWorld(11202);

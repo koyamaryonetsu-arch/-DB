@@ -44,6 +44,7 @@ import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
 // 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
 import { T_WAIT } from './t-wait-r110.js';
+import { withOld, OLD9 } from './r110-old.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -170,7 +171,7 @@ test('なぞの たね: さかさ言葉 20こ いじょう（ひらがな 3〜6�
 });
 
 // ───────────── ナゾカケ ─────────────
-test('ナゾカケ: 3回 動くと なぞ（画面の 上に 出つづける）・なぞの守り（3わり）・ゆっくり 動く・こたえる 正かいで 守りが 消えて 1回 休む', () => {
+test('ナゾカケ: 3回 動くと なぞ（画面の 上に 出つづける）・なぞの守り（3わり）・ゆっくり 動く・こたえる 正かいで 守りが 消えて 1回 休む', () => withOld(OLD9, () => {
   const b = battle(C9C_BATTLE.riddle);
   const n = nazoOf(b);
   assert.ok(b.c9sp, 'スピカは かならず 出る');
@@ -208,9 +209,9 @@ test('ナゾカケ: 3回 動くと なぞ（画面の 上に 出つづける）�
   assert.notEqual(bossAct(b, n).tg, RIDDLE);
   bossAct(b, n);
   assert.equal(bossAct(b, n).tg, RIDDLE);
-});
+}));
 
-test('ナゾカケ: はずれは 2回「さかさま」（こんらん）で なぞは のこる・2回 動いても 答えが ないと 時間切れ（全体に ダメージ ＋ つぎの なぞ）・HP 半分で むずかしい なぞ・同じ なぞは 出ない', () => {
+test('ナゾカケ: はずれは 2回「さかさま」（こんらん）で なぞは のこる・2回 動いても 答えが ないと 時間切れ（全体に ダメージ ＋ つぎの なぞ）・HP 半分で むずかしい なぞ・同じ なぞは 出ない', () => withOld(OLD9, () => {
   const b = battle(C9C_BATTLE.riddle, { seed: 7 });
   const n = nazoOf(b);
   n.c9z.left = 1;
@@ -246,7 +247,7 @@ test('ナゾカケ: はずれは 2回「さかさま」（こんらん）で な
     seen.add(r.id);
     assert.equal(r.choices[r.correct], r.answer);
   }
-});
+}));
 
 test('ナゾカケ: 自動の 仲間 … 酒場の 人は なぞ 3つに 1つ 正しく 答える・家族の キャラの オートと 魔物の 仲間は 答えない・知って いる 人は 答える', () => {
   const b = battle(C9C_BATTLE.riddle, { kinds: ['player', 'support', 'support', 'monster'] });
@@ -307,7 +308,7 @@ test('メカ: 砂の めもり 6つぶ・動く たびに 1つぶ・0 で「落�
   assert.equal(s.boomReady, false);
 });
 
-test('メカ: ひっくり返す … 2つぶ いかで 目が回る（1回 休み・1.5倍）・3つぶ いじょうは まだ早い（反げき・休まない）・落ちきっても まにあう・HP 半分で 砂を 足す（2つぶずつ）・ポチッとね', () => {
+test('メカ: ひっくり返す … 2つぶ いかで 目が回る（1回 休み・1.5倍）・3つぶ いじょうは まだ早い（反げき・休まない）・落ちきっても まにあう・HP 半分で 砂を 足す（2つぶずつ）・ポチッとね', () => withOld(OLD9, () => {
   const b = battle(C9C_BATTLE.trio2, { seed: 5 });
   const m = mechaOf9c(b);
   const s = m.c9s;
@@ -367,7 +368,7 @@ test('メカ: ひっくり返す … 2つぶ いかで 目が回る（1回 休�
   const k = act(b, a0, { type: 'attack', target: m.id });
   assert.ok(!m.alive);
   assert.ok(k.c9sDown && k.lines.some((l) => l.includes('ひっくり返って')) && k.lines.some((l) => l.includes('にげて')), k.lines.join('/'));
-});
+}));
 
 test('メカ: 自動の 仲間 … 酒場の 人は 砂が 2つぶ いかに なる 3回に 1回 ひっくり返す・家族の キャラの オートと 魔物の 仲間は しない・知って いる 人は ひっくり返す／ポチッとねは 身を 守る', () => {
   const b = battle(C9C_BATTLE.trio2, { kinds: ['player', 'support', 'support', 'monster'] });
@@ -404,7 +405,7 @@ test('メカ: 自動の 仲間 … 酒場の 人は 砂が 2つぶ いかに な
 });
 
 // ───────────── 人数で 合わせる ─────────────
-test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物の 仲間は 半人ぶん・仲間なしの ひとりは solo（ナゾカケは 時間切れ・メカは 大ばくはつが 強い）', () => {
+test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物の 仲間は 半人ぶん・仲間なしの ひとりは solo（ナゾカケは 時間切れ・メカは 大ばくはつが 強い）', () => withOld(OLD9, () => {
   const hp = (id, kinds) => { const b = battle(id, { kinds }); return (nazoOf(b) || mechaOf9c(b)).maxHp; };
   for (const id of Object.values(C9C_BATTLE)) {
     const base = MONSTERS[groupOf(id)[0]].hp;
@@ -433,7 +434,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物
   assert.ok(riddleConf(nazoOf(solo), solo).timeoutK > 1, 'ひとりの 時間切れは 強い（完全オートで 勝てない）');
   const solo2 = battle(C9C_BATTLE.trio2, { kinds: ['player'] });
   assert.ok(sandConf(mechaOf9c(solo2), solo2).boomK > 1);
-});
+}));
 
 // ───────────── 強さ ─────────────
 test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウザの 速さ）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）', { timeout: 2400000, ...T_WAIT }, () => {
@@ -444,8 +445,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウ�
   for (const boss of ['riddle', 'trio2']) {
     const know = [1, 2, 3, 4, 5].map((s) => ch9Run(boss, LV9[boss], 'know', 9090 + s * 7919, human));
     assert.ok(know.filter((r) => r.outcome === 'win').length >= 3, `${boss} 知って いる 人 ${know.map((r) => r.outcome).join(',')}`);
-    const auto = [1, 2, 3].map((s) => ch9Run(boss, LV9[boss], 'auto', 9090 + s * 7919, human));
-    assert.equal(auto.filter((r) => r.outcome === 'win').length, 0, `${boss} 完全オート`);
+    // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
     const wins = know.filter((r) => r.outcome === 'win');
     const sec = wins.reduce((s, r) => s + r.seconds, 0) / wins.length;
     assert.ok(sec >= 150 && sec <= 420, `${boss} 長さ ${sec}秒`);

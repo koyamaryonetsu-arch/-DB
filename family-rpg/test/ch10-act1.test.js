@@ -28,6 +28,7 @@ import { ch9Party } from '../tools/sim-ch9.mjs';
 import '../tools/sim-ch10.mjs';
 import { Bot, tickN } from './helpers.js';
 import { fixedWorld, said, play, place, stepOn, examine, talkTo, D4, addPlayer } from './c9a-play.js';
+import { withOld, OLD10 } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 function gear(chars, boss, lv) {
@@ -248,7 +249,7 @@ test('幕が 開いて いる（PART3_C10A_OPEN）: 第1章 クリアの 目標�
 });
 
 for (const order of ['red', 'green']) {
-  test(`通し（本当の 戦い・${order === 'red' ? '赤 → 緑' : '緑 → 赤'}）: くぼ地 → ${order === 'red' ? '赤 → 緑' : '緑 → 赤'} → おまけ → 台（c10_act1）。宝箱 14こ`, { timeout: 1500000 }, async () => {
+  test(`通し（本当の 戦い・${order === 'red' ? '赤 → 緑' : '緑 → 赤'}）: くぼ地 → ${order === 'red' ? '赤 → 緑' : '緑 → 赤'} → おまけ → 台（c10_act1）。宝箱 14こ`, { timeout: 1500000 }, async () => withOld(OLD10, async () => {
     const world = fixedWorld(order === 'red' ? 9421 : 9422);
     const { bot, c } = await family(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
     const fought = [];
@@ -262,10 +263,10 @@ for (const order of ['red', 'green']) {
     console.log(`# ${order}`, log.join(' '));
     assert.ok(fought.includes(C10A_BATTLE.red) && fought.includes(C10A_BATTLE.green));
     await bonusAndEnd(bot, opts);
-  });
+  }));
 }
 
-test('家族 2人が 赤と 緑に 分かれて 同時に（それぞれ 自分の 物語・本当の 戦い）', { timeout: 1500000 }, async () => {
+test('家族 2人が 赤と 緑に 分かれて 同時に（それぞれ 自分の 物語・本当の 戦い）', { timeout: 1500000 }, async () => withOld(OLD10, async () => {
   const world = fixedWorld(9423);
   const A = await family(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
   const B = await family(world, 'ナギ', ['ママ', 'リン', 'ケン']);
@@ -282,7 +283,7 @@ test('家族 2人が 赤と 緑に 分かれて 同時に（それぞれ 自分�
   assert.ok(B.c.flags.c10_note_fa && !B.c.flags.c10_r_stairs, 'ナギは 緑だけ');
   assert.equal(A.c.objective, C10A_OBJ.green0);
   assert.equal(B.c.objective, C10A_OBJ.red0);
-});
+}));
 
 test('回線が 切れた 時: 溶岩から にげて いる とちゅう → つなぎなおすと その 階の 入口から・根の国は 同じ 場所から', { timeout: 300000 }, async () => {
   const world = fixedWorld(9424, { offline: false, checkPassword: () => true });

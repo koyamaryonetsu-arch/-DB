@@ -49,12 +49,14 @@ export const C11C_BOSSES = [...C11C_PARTS, C11C_ACE, C11C_GUARD];
 //   few … 人数で 合わせる [1人, 2人, 3人, 4人, 5人]（hp・atk・fix）。bare … 仲間なしの 2人・3人。solo … 仲間なしの ひとり。monK … 魔物の 仲間 1体ごと
 //   （設計に ない 足し物: autoFix … だれも えらんで いない〈完全オート・人が みんな たおれた〉時の 直すまでの 数。autoHard … その 時の あたまの かたさ〈hard に かける〉・
 //     autoHeal … その 時 あたまが 番ごとに 自分を 直す わりあい）
+// 第110回 M班: しくみを 外した（docs/plan-r110-power.md の 4）… あたまは 直さない（fix 0）・かたく ない（hard 1）・完全オートの 足し物も なし
+//   （autoHard 1・autoHeal 0）。3つの 体と ふつうに 戦う（うでの ロケットパンチの 前ぶれ・あしの じだんだは のこす）。fix を 1 いじょうに すれば 直す しくみは もどる
 const MECHA = {
-  kind: 'mecha', hard: 0.5, autoHard: 0.5, autoHeal: 0.08, fix: 3, autoFix: 1, fixHp: 1,
+  kind: 'mecha', hard: 1, autoHard: 1, autoHeal: 0, fix: 0, autoFix: 0, fixHp: 1,
   rocket: { every: 3, first: 2, mult: 2.4, guardCut: 0.35 },
-  few: { hp: [0.8, 0.85, 0.9, 0.7, 0.85], atk: [0.75, 0.85, 0.9, 1.23, 1.25], fix: [3, 3, 3, 3, 3] },
+  few: { hp: [0.8, 0.85, 0.9, 0.7, 0.85], atk: [0.75, 0.85, 0.9, 1.23, 1.25] },
   bare: { hp: [0.55, 0.75], atk: [0.7, 0.85] },
-  solo: { hp: 0.5, atk: 0.51, spd: 0.7, fix: 5, rocketMult: 1.6 },
+  solo: { hp: 0.5, atk: 0.51, spd: 0.7, rocketMult: 1.6 },
   monK: { hp: 0.1, atk: 0.02 },
 };
 const PART_RES = { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.3, light: 1.0, dark: 1.0 };
@@ -130,7 +132,7 @@ export const MONSTERS_C11C = {
     drops: { boss: ['c11cb_gear_badge'], bonus: ['limit_stone'] }, resist: PART_RES,
     c11c: { ...MECHA, role: 'head' },
     actions: [{ w: 3, id: 'm11h_beam' }, { w: 1, id: 'm11h_horn', cond: 'notRecent:m11h_horn' }],
-    desc: 'バラバラン3号のあたま。とてもかたい。こわれた体を、ねじでなおしてしまう。',
+    desc: 'バラバラン3号のあたま。目から、ビームを出す。',
   },
   [C11C_ARM]: {
     ...PART, name: 'バラバランのうで', lv: 123, hp: 4300, str: 2350, exp: 12000, speed: 0.66,
@@ -165,15 +167,18 @@ export const MONSTERS_C11C = {
     drops: { boss: ['c11cb_ace_cape'], bonus: ['limit_stone'] },
     resist: { ...BOSS_STATUS, fire: 1.1, ice: 1.0, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.0 },
     c11c: {
-      kind: 'ace', cards: 3,
+      // 第110回 M班: しくみは「先に 見える カード ＋ アルゴルにたのむ」 1つ だけ・使うと 有利 くらい（docs/plan-r110-power.md の 4）
+      //   へいたいは ふつうの 敵（カードを ふやさない plus 0・もどらない back 0・全体の 技も ふつう aoeK 1）・月の カードは ダメージ だけ（sleep false）・
+      //   ほうき星は 2まい に ならない（two 0）・隊長も 全体の 技 ふつう（aoeBoss 1）・完全オートの 足し物 なし（autoK 1）
+      kind: 'ace', cards: 3, plus: 0,
       comet: { mult: 2.6, guardCut: 0.35 },
       star: { base: [760, 800], guardCut: 0.5 },
-      moon: { base: [260, 300], turns: 2, slow: 0.5 },
+      moon: { base: [260, 300], turns: 2, slow: 0.5, sleep: false },
       sun: { heal: 0.08 },
-      two: 0.5, back: 5, aoeK: 0.3, aoeBoss: 0.6, autoK: 0.3,
-      few: { hp: [0.72, 0.72, 0.95, 0.85, 1.0], atk: [0.7, 0.74, 0.95, 0.88, 0.92], back: [5, 5, 5, 5, 4] },
-      bare: { hp: [0.27, 0.6], atk: [0.42, 0.6], autoK: [0.18, 0.3] },
-      solo: { hp: 0.65, atk: 0.45, cards: 2, guards: 1, back: 8, comet: 3.2, open: 1, two: 0.15 },
+      two: 0, back: 0, aoeK: 1, aoeBoss: 1, autoK: 1,
+      few: { hp: [0.72, 0.72, 0.95, 0.85, 1.0], atk: [0.7, 0.74, 0.95, 0.88, 0.92] },
+      bare: { hp: [0.27, 0.6], atk: [0.42, 0.6] },
+      solo: { hp: 0.65, atk: 0.45, cards: 2, guards: 1, comet: 3.2, open: 1 },
       monK: { hp: 0.1, atk: 0 },
     },
     actions: [{ w: 1, id: 'm11a_lay' }],
@@ -188,7 +193,7 @@ export const MONSTERS_C11C = {
     resist: { ...BOSS_STATUS, fire: 1.3, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0 },
     c11c: { kind: 'guard' },
     actions: [{ w: 3, id: 'm11g_spear' }, { w: 1, id: 'm11g_salute', cond: 'notRecent:m11g_salute' }],
-    desc: '隊長のまわりをかためる、トランプのへいたい。へいたいがいる間、隊長はカードを1まい多くならべる。',
+    desc: '隊長のまわりをかためる、トランプのへいたい。やりで、つついてくる。',
   },
 };
 

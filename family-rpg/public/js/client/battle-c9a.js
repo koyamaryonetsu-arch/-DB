@@ -322,7 +322,7 @@ export function c9aCmdItems(scene, a) {
   const u = unlit(scene);
   if (!u.length) return { items, info };
   items.push({ html: '<span class="dual-cmd">明かりをわける</span>', value: 'c9ashare', cls: 'k-dual' });
-  info = `${u.map((x) => x.name).join('・')}のともしびが消えている！「明かりをわける」で、火をつけ直そう（全員の火が消えると、まっくらで負け）。`;
+  info = `${u.map((x) => x.name).join('・')}のともしびが消えている！「明かりをわける」で、火をつけ直そう（消えていると、力が弱くなる）。`;
   return { items, info };
 }
 export function c9aCmdPick(scene, a, value) {

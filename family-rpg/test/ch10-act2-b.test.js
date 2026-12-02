@@ -52,6 +52,7 @@ import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
 // 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
 import { T_WAIT } from './t-wait-r110.js';
+import { withOld, OLD10 } from './r110-old.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -164,7 +165,7 @@ test('ふつうの 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの
 });
 
 // ───────────── スピカの ごほうび ─────────────
-test('スピカの ごほうび: 青の 音（c10_note_so）で 星のうた 5回 → 4回・白の 音（c10_note_la）で はじめから てらすが たまって いる・第1幕の ごほうびと 合わせて きく', () => {
+test('スピカの ごほうび: 青の 音（c10_note_so）で 星のうた 5回 → 4回・白の 音（c10_note_la）で はじめから てらすが たまって いる・第1幕の ごほうびと 合わせて きく', () => withOld(OLD10, () => {
   const plain = battle({ enemies: ['c10b_crab'] });
   assert.equal(plain.c9sp.song.max, SONG_MAX);
   assert.equal(SONG_MAX, 5);
@@ -190,10 +191,10 @@ test('スピカの ごほうび: 青の 音（c10_note_so）で 星のうた 5�
   assert.ok(!plain.allies[0].abilities.includes(MIZUOTO));
   assert.ok(battle().allies.every((a) => a.abilities.includes(MIZUOTO)));
   assert.ok(!battle({ boss: 'owl' }).allies[0].abilities.includes(MIZUOTO));
-});
+}));
 
 // ───────────── ゲッコー ─────────────
-test('ゲッコー: 水の めもり（はじめ 2・3回に 2回 かわく）・0 で 砂の体（1わり）と 砂あらし・2 いじょうで ぬれた（1.3倍・雷は さらに）・水の音を鳴らす（＋2・さい大 3）・水や 氷の 技で ＋1', () => {
+test('ゲッコー: 水の めもり（はじめ 2・3回に 2回 かわく）・0 で 砂の体（1わり）と 砂あらし・2 いじょうで ぬれた（1.3倍・雷は さらに）・水の音を鳴らす（＋2・さい大 3）・水や 氷の 技で ＋1', () => withOld(OLD10, () => {
   const b = battle();
   const m = geckoOf(b);
   assert.equal(m.species, C10B_GECKO);
@@ -234,9 +235,9 @@ test('ゲッコー: 水の めもり（はじめ 2・3回に 2回 かわく）�
   assert.equal(c10bPub(m).water, 0);
   assert.equal(c10bPub(m).geckoStage, 2);
   assert.ok(ABILITIES[STORM] && ABILITIES[DRY]);
-});
+}));
 
-test('ゲッコー: めもり 3 で 大かんそうの 前ぶれ（b.tell）→ 次の 番に 水 0 ＋ 全体の 大ダメージ（防御で へる）・前ぶれの 間に 雷か 氷で 止まる（水は 2）・勝つと びしょぬれ（たおれない）', () => {
+test('ゲッコー: めもり 3 で 大かんそうの 前ぶれ（b.tell）→ 次の 番に 水 0 ＋ 全体の 大ダメージ（防御で へる）・前ぶれの 間に 雷か 氷で 止まる（水は 2）・勝つと びしょぬれ（たおれない）', () => withOld(OLD10, () => {
   const b = battle();
   const m = geckoOf(b);
   quiet(m);
@@ -280,10 +281,10 @@ test('ゲッコー: めもり 3 で 大かんそうの 前ぶれ（b.tell）→ 
   assert.ok(b.killed.includes(C10B_GECKO), '経験値・落とし物は ふつう');
   assert.equal(c10bPub(m).c10Down, 1);
   assert.ok(ew.postLines.some((l) => l.includes('びしょぬれ')));
-});
+}));
 
 // ───────────── シロフクロウ ─────────────
-test('シロフクロウ: はじめ 3人（左・まん中・右）・本物 1人だけが 動く・動くと 場所が わかる・まぼろしを ねらうと からかいの羽・全体攻撃は 本物に 半分（まぼろしの HPは へらない）・がめんでは 見分けられない', () => {
+test('シロフクロウ: はじめ 3人（左・まん中・右）・本物 1人だけが 動く・動くと 場所が わかる・まぼろしを ねらうと からかいの羽・全体攻撃は 本物に 半分（まぼろしの HPは へらない）・がめんでは 見分けられない', () => withOld(OLD10, () => {
   const b = battle({ boss: 'owl' });
   const owls = owlsOf(b);
   assert.equal(owls.length, 4);
@@ -335,9 +336,9 @@ test('シロフクロウ: はじめ 3人（左・まん中・右）・本物 1�
   assert.equal(aimedAt(b, a0, real), false);
   b.actCmd = { type: 'attack', target: real.id };
   assert.equal(aimedAt(b, a0, real), true);
-});
+}));
 
-test('シロフクロウ: 2回 動く ごとに シャッフル（前ぶれ → 入れかわる・見えない）・てらすで 本物が 光る（シャッフルしても）・HP 半分で 4人（毎回 シャッフル）・ぬすむ（防御で ふせげる）・勝つと 1人に もどって おじぎ', () => {
+test('シロフクロウ: 2回 動く ごとに シャッフル（前ぶれ → 入れかわる・見えない）・てらすで 本物が 光る（シャッフルしても）・HP 半分で 4人（毎回 シャッフル）・ぬすむ（防御で ふせげる）・勝つと 1人に もどって おじぎ', () => withOld(OLD10, () => {
   const b = battle({ boss: 'owl', seed: 7 });
   const st = b.c10b;
   const cf = c10bConf(C10B_OWL, b);
@@ -403,10 +404,10 @@ test('シロフクロウ: 2回 動く ごとに シャッフル（前ぶれ → 
   assert.ok(b.killed.includes(C10B_OWL), '経験値・落とし物は 本物の もの');
   assert.equal(r4.name, OWL_NAME);
   assert.ok(ew.postLines.some((l) => l.includes('おじぎ')));
-});
+}));
 
 // ───────────── 自動の 仲間 ─────────────
-test('自動の 仲間: ゲッコー … 水 1 いかの 番の 3回に 1回 鳴らす／シロフクロウ … 3回に 1回（魔物の 仲間は 毎回）本物を ねらう（どちらも 人が えらんで いる 時だけ。完全オートでは しない）', () => {
+test('自動の 仲間: ゲッコー … 水 1 いかの 番の 3回に 1回 鳴らす／シロフクロウ … 3回に 1回（魔物の 仲間は 毎回）本物を ねらう（どちらも 人が えらんで いる 時だけ。完全オートでは しない）', () => withOld(OLD10, () => {
   assert.equal(AUTO_EVERY, 3);
   assert.equal(AUTO_EVERY_MON, 1);
   const b = battle({ kinds: ['player', 'support', 'monster', 'support'] });
@@ -460,7 +461,7 @@ test('自動の 仲間: ゲッコー … 水 1 いかの 番の 3回に 1回 鳴
   o.c10b.seen = null;
   o.c9sp.teru.charge = o.c9sp.teru.max;
   assert.deepEqual(c10bPlan(o, op, decideAlly, bestHit), { type: 'ability', id: TERU });
-});
+}));
 
 test('人数で 合わせる: 家族の キャラの 数で HP・与える ダメージ・魔物の 仲間は 半人ぶん・仲間なしの ひとりは solo', () => {
   for (const boss of ['gecko', 'owl']) {
@@ -496,8 +497,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知�
       const sec = w.reduce((s, r) => s + r.seconds, 0) / w.length;
       assert.ok(sec <= 600, `${boss} ${react}: 長さ ${sec}秒`);
     }
-    const auto = [1, 2, 3, 4].map((s) => ch9Run(boss, LV9[boss], 'auto', 9090 + s * 7919, { flags: ORDER_FLAGS.blue[boss] }));
-    assert.equal(auto.filter((r) => r.outcome === 'win').length, 0, `${boss}: 完全オート`);
+    // 第110回 M班: 「完全オート・知らない 人は 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
     for (const [job, kit] of Object.entries(CH9_KIT[boss])) for (const id of kit) if (id) assert.ok(canEquip(job, id), `${job}: ${id}`);
   }
   assert.equal(LV9.gecko, 111);
@@ -547,8 +547,9 @@ test('品: 青 6こ・白 6こ・おまけ 2こ（★5 は 青 2つ k 2.30〜2.3
 // ───────────── ヒント ─────────────
 test('負けた 時の ヒント: 3つずつ（ぼんやり → はっきり）・言う 人は ノクト・14-3 の 文', () => {
   assert.equal(C10B_HINT_WHO, 'ノクト');
-  assert.deepEqual(C10B_BOSS_HINTS.c10b_gecko, ['あいつの体、砂だ。かわいていると、こうげきが通らないぞ。', '水の音を鳴らせ。ぬらせば、こうげきが通る。', '水は、2つぶんくらいが、ちょうどいい。入れすぎると、大かんそうが来る。雷か氷で止めろ。']);
-  assert.deepEqual(C10B_BOSS_HINTS.c10b_owl, ['3人いるが、本物は1人だ。にせものをなぐると、からかわれるぞ。', '動いたやつが、本物だ。どこが動いたか、よく見ろ。', 'まざったら、次に動くまで待て。スピカにてらしてもらえば、本物が光る。']);
+  // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
+  assert.deepEqual(C10B_BOSS_HINTS.c10b_gecko, ['砂のステッキと、しっぽに気をつけろ。', '回復をわすれずに、強いわざで、たたみかけろ。', '1人で行くな。仲間もつれて来い。']);
+  assert.deepEqual(C10B_BOSS_HINTS.c10b_owl, ['3人いるが、本物は1人だ。光っているのが、本物だ。', '光っているやつを、ねらえ。にせものは、すりぬけるぞ。', 'ぬすむの前ぶれで、ねらわれたら「防御」だ。']);
   for (const id of Object.keys(C10B_BOSS_HINTS)) {
     assert.deepEqual(BOSS_HINTS[id], C10B_BOSS_HINTS[id]);
     assert.equal(BOSS_HINT_WHO[id], 'ノクト');

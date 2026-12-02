@@ -164,7 +164,7 @@ function setupMecha(b, parts, lines) {
     `${TRIO.boss}「オーッホッホ！アルゴルさまを、かえしなさーい！」`,
     `${TRIO.mecha}「ばらばらメカ、${MECHA_NAME}でまんねん！」`,
     `${TRIO.power}「…あたまも、うでも、あしも…ぜんぶ、強い…ぜ！」`,
-    '（あたま・うで・あしは、べつべつにこわせる！こわした所のわざは、出なくなる。あたまは、こわれた所をなおしてしまう…！）',
+    cf.fix > 0 ? '（あたま・うで・あしは、べつべつにこわせる！こわした所のわざは、出なくなる。あたまは、こわれた所をなおしてしまう…！）' : '（あたま・うで・あしは、べつべつにこわせる！こわした所のわざは、出なくなる。うでがぐるぐる回ったら、ロケットパンチに気をつけよう！）',
   );
 }
 
@@ -238,7 +238,7 @@ export function c11cAfter(b, c, ev) {
     s.dead = true;
     s.left = c11cConf(C11C_ACE, b).back;
     st.tKills++;
-    post(ev).push(`${e.name}は、ひらりと、1まいのカードにもどった…。${guardsUp(b).length ? '' : '（へいたいがいない！カードが1まい少なくなる！）'}`);
+    post(ev).push(`${e.name}は、ひらりと、1まいのカードにもどった…。${guardsUp(b).length || !(c11cConf(C11C_ACE, b).plus > 0) ? '' : '（へいたいがいない！カードが1まい少なくなる！）'}`);
     ev.c11cOut = { id: e.id, left: guardsUp(b).length };
   }
 }
@@ -304,7 +304,8 @@ function mechaTurn(b, c, ev, stuck) {
       if (!stuck) c.telegraph = FIX;
       return;
     }
-    if (stuck) return;
+    // 第110回 M班: fix 0 … 直さない
+    if (stuck || !(cf.fix > 0)) return;
     st.fixLeft--;
     if (st.fixLeft > 0) return;
     // だれも えらんで いない（完全オート・人が みんな たおれた）時は、直すのが 早い（autoFix … 設計に ない 足し物）
@@ -364,7 +365,8 @@ function guardBack(b, ev) {
   const st = b.c11c;
   for (const e of guardsOf(b)) {
     const s = e.c11g;
-    if (s.gone || e.alive || !s.dead) continue;
+    // 第110回 M班: back 0 … もどらない
+    if (s.gone || e.alive || !s.dead || !(s.left > 0)) continue;
     s.left--;
     if (s.left === 1) {
       ev.lines.push('ちらばったカードが、また、へいたいの形にならびはじめた…。');
@@ -539,7 +541,8 @@ function card(b, c, eff, ev) {
     const alone = foesOfAlly(b).length <= 1 && b.allies.filter((a) => a.kind !== 'guest').length === 1;
     const slept = [];
     const kept = [];
-    for (const t of b.aliveAllies()) {
+    // 第110回 M班: sleep false … ねむらせない（ダメージ だけ）
+    for (const t of cf.moon.sleep === false ? [] : b.aliveAllies()) {
       if (t.kind === 'guest') continue;
       if (t.defending) { kept.push(t); continue; }
       if (alone) {
@@ -636,7 +639,7 @@ export function c11cDamage(b, c, t, dmg, info, ev) {
     let k = cf.hard;
     if (!someoneChooses(b)) k *= cf.autoHard;
     dmg = Math.max(1, Math.round(dmg * k));
-    if (ev && !ev.c11cHard) {
+    if (ev && k < 1 && !ev.c11cHard) {
       ev.c11cHard = true;
       post(ev).push('（あたまは、とてもかたい…！）');
     }
@@ -854,7 +857,8 @@ export function c11cPub(c, b = c?._b11c) {
     o.c11cKind = 'ace';
     o.cards11c = cardPub(b);
     o.eatOk11c = canEat(b) ? 1 : 0;
-    o.guards11c = guardsUp(b).length;
+    // 第110回 M班: へいたいで カードが ふえない（plus 0）時は 0（がめんの「カードが1まい多い」を 出さない）
+    o.guards11c = c11cConf(C11C_ACE, b).plus > 0 ? guardsUp(b).length : 0;
     o.c11cDown = st.won ? 1 : 0;
     const nx = nextCard(b);
     o.aceStage = st.won ? 4 : nx?.up && nx.suit === 'comet' ? 3 : cardsLeft(b).length ? 2 : 1;

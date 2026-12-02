@@ -38,6 +38,7 @@ import { ch9Party, MODES9 } from '../tools/sim-ch9.mjs';
 import '../tools/sim-ch10.mjs';
 import { Bot, tickN } from './helpers.js';
 import { fixedWorld, said, play, place, stepOn, examine, talkTo, D4, addPlayer, finish } from './c9a-play.js';
+import { withOld, OLD10 } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const ACT2 = ['c10_note_re', 'c10_note_fa', 'c10_note_so', 'c10_note_la', 'c9_river'];
@@ -397,7 +398,7 @@ test('幕が 開いて いる（PART3_C10C_OPEN）: 第2幕 クリアの 目標�
   assert.ok(CH10_PROGRESS.some(([, t]) => t === act3ClearObjective()));
 });
 
-test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 空 → たいさ（はじめは 完全オートで 負ける）→ うばわれる → 3人組 → とりで → 少年（同じ）→ 台（c10_act3）。宝箱 12こ', { timeout: 1700000 }, async () => {
+test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 空 → たいさ（はじめは 完全オートで 負ける）→ うばわれる → 3人組 → とりで → 少年（同じ）→ 台（c10_act3）。宝箱 12こ', { timeout: 1700000 }, async () => withOld(OLD10, async () => {
   const world = fixedWorld(9721);
   const { bot, c } = await player(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
   const fought = [];
@@ -430,7 +431,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 空 �
   assert.equal(storyPlace(c).label, '第3部 第2章 第3幕');
   assert.ok(storyPlace(c).cleared);
   assert.ok(C10C_SHOP_ADD.every((id) => SHOPS.c10c_crater.items.includes(id)), 'くぼ地の 武具屋に 品が ふえた');
-});
+}));
 
 test('ひとり（仲間なし）: 2つの ボスに 知って いる 動きで いどむ（何度でも やり直せる）・橋と ベルトは ひとりで とける', { timeout: 1700000 }, async () => {
   const world = fixedWorld(9722);

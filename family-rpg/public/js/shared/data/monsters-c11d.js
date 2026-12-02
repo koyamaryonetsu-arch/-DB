@@ -45,8 +45,10 @@ export const C11D_BOSSES = [C11D_MIRROR, C11D_MOON, C11D_QUEEN];
 //   max … スピカの 思い出の 数（ぜんぶ 消えると つれて いかれて 負け）
 //   few … 人数で 合わせる [1人, 2人, 3人, 4人, 5人]（hp・atk）。bare … 仲間なしの 2人・3人。solo … ひとり。monK … 魔物の 仲間 1体ごと
 //   （設計に ない 足し物: autoK … だれも えらんで いない〈完全オート・人が みんな たおれた〉時の 受ける ダメージ）
+// 第110回 M班: しくみを 外した（docs/plan-r110-power.md の 4）… mech false … 色の まく・わすれの 衣・「音を鳴らす」「よびかける」を 出さない。
+//   うしろの 方も ふつうに 通る（backK 1）・完全オートの 足し物 なし（autoK 1）。前と うしろの 入れかわりと、HP 1 で ひざを つくのは のこす
 const DUO = {
-  kind: 'duo', swap: 3, backK: 0.3, veilK: 0.2, forgetK: 0.25, max: 3, autoK: 0.4,
+  kind: 'duo', mech: false, swap: 3, backK: 1, veilK: 1, forgetK: 1, max: 3, autoK: 1,
   few: { hp: [0.8, 0.85, 0.9, 0.75, 0.95], atk: [0.75, 0.85, 0.92, 1.3, 1.3] },
   bare: { hp: [0.6, 0.85], atk: [0.9, 1.0] },
   solo: { hp: 0.55, atk: 0.62, spd: 0.66 },
@@ -61,14 +63,18 @@ const DUO = {
 //   glow … スピカの ほのかな光が 輪の 人数 ×（ring … 1人 あたりの 回復の わりあい）
 //   few・bare・solo・monK … 人数で 合わせる（solo の away・measure も）
 //   （設計に ない 足し物: autoK … だれも えらんで いない 時の 女王の 受ける ダメージ）
+// 第110回 M班: しくみは「手をつなぐ」 1つ だけ・使うと 有利 くらい（docs/plan-r110-power.md の 4）
+//   measure.sweep false … 光の はかりで ながされない（つないで いない 人に 小さな ダメージ mult）・
+//   eight … 八つめの 音の 場面の あとの ごほうびの 一撃（hit … 女王の 最大HPの わりあい・lock 0 … ほどけない 輪は なし）・autoK 1（完全オートの 足し物 なし）
+//   shine.loose 1.6 → 0.8（つないで いない 人への かがやきの 罰を 軽く … ふつうの 全体攻撃 くらい。つないで いる 人は held 0.35 の まま ＝ 有利）
 const QUEEN = {
   kind: 'queen', link: 3,
-  measure: { every: 4, first: 3, away: 2, back: 0.5 },
-  shine: { every: 3, first: 2, loose: 1.6, held: 0.35, guardCut: 0.5 },
+  measure: { every: 4, first: 3, away: 2, back: 0.5, sweep: false, mult: 0.5 },
+  shine: { every: 3, first: 2, loose: 0.8, held: 0.35, guardCut: 0.5 },
   late: { shineK: 1.2, names: 4, heal: 0.03 },
-  eight: { uses: 2, lock: 4, heal: 0.15 },
+  eight: { uses: 2, lock: 0, heal: 0.15, hit: 0.06 },
   glow: { ring: 0.03 },
-  autoK: 0.3,
+  autoK: 1,
   few: { hp: [0.8, 0.85, 0.9, 0.75, 0.95], atk: [0.75, 0.85, 0.92, 1.2, 1.25] },
   bare: { hp: [0.42, 0.75], atk: [0.86, 0.93], spd: [0.85, 1] },
   solo: { hp: 0.45, atk: 0.73, spd: 0.85 },

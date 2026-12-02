@@ -119,7 +119,7 @@ export function trialConf(m, b = null) {
   const dawn = c.dawn ?? 16;
   return {
     dawn: pick('dawn', dawn), every: pick('every', every),
-    big: c.big ?? 9000, half: c.half ?? 0.5, spicaEvery: c.spicaEvery ?? 3, two: pick('two', c.two ?? 0.5), breath: c.breath || [300, 330],
+    big: c.big ?? 9000, half: c.half ?? 0.5, lose: c.lose ?? true, spicaEvery: c.spicaEvery ?? 3, two: pick('two', c.two ?? 0.5), breath: c.breath || [300, 330],
     // 第92回 第2便: 息を すいこんでから いぶきまでに ふつうに 動く 回数（人が 読んで 身を 守る・わける 間）
     bwait: pick('bwait', c.bwait ?? 0),
   };
@@ -194,7 +194,7 @@ function setupTrio(b, m, lines) {
     'キラジョ「オーッホッホ！その子の光は、わたしたちホシドロ一味がいただくわ！」',
     'ボヤッチ「すいこみメカ、スイトール1号でございマス！」',
     'ズラッカ「ぜーんぶ、すいこむだっぺ！」',
-    '（すいこみ口が星の子をむいたら「防御」で前に立とう！すいこみ口をこわすと、止まるかも…！）',
+    tc.aim > 0 ? '（すいこみ口が星の子をむいたら「防御」で前に立とう！すいこみ口をこわすと、止まるかも…！）' : '（すいこみ口をこわすと、メカが止まるかも…！）',
   );
 }
 
@@ -210,7 +210,7 @@ function setupTrial(b, h, lines) {
   lines.push(
     'ホシモリ「…千年、待っていた。星の子をつれた者たちよ。」',
     'ホシモリ「その明かり、夜明けまで、消さずにいられるか。」',
-    '（みんなの「ともしび」を、夜明けまで守ろう！火が消えた仲間には「明かりをわける」！）',
+    hc.lose ? '（みんなの「ともしび」を、夜明けまで守ろう！火が消えた仲間には「明かりをわける」！）' : '（夜明けまで、たえよう！ともしびが消えた仲間には「明かりをわける」と、力がもどる！）',
   );
 }
 
@@ -361,6 +361,11 @@ function trioTurn(b, c, ev, stuck) {
       return;
     }
     if (!stuck) c.telegraph = SUCK;
+    ev.upd.push(c);
+    return;
+  }
+  // 第110回 M班: aim 0 … すいこみ口を 向けない（ふつうに 戦う）
+  if (!(tc.aim > 0)) {
     ev.upd.push(c);
     return;
   }
@@ -546,7 +551,18 @@ function darkCheck(b, ev, but = null) {
   const h = hoshimoriOf(b);
   if (!h?.c9h || h.c9h.won || b.pendingEnd || b.over) return;
   const alive = b.aliveAllies().filter((x) => x !== but);
-  if (!alive.length || litAllies(b, but).length) return;
+  if (!alive.length || litAllies(b, but).length) {
+    h.c9h.darkSaid = false;
+    return;
+  }
+  // 第110回 M班: lose false … まっくらでも 負けない（夜明けの めもりが 止まる だけ）
+  if (!trialConf(h, b).lose) {
+    if (ev && !h.c9h.darkSaid) {
+      h.c9h.darkSaid = true;
+      post(ev).push('あたりが、まっくらになってしまった…。（ともしびがつくまで、夜明けは近づかない。スピカの光を待とう）');
+    }
+    return;
+  }
   h.c9h.dark = true;
   if (ev) {
     post(ev).push('あたりが、まっくらになってしまった…。', 'ホシモリ「…明かりは、つながらなかったか。」');
@@ -705,8 +721,8 @@ function trioPlan(b, c, m, mode, decide) {
   const a = cmd?.type === 'ability' ? ABILITIES[cmd.id] : null;
   // だれかが とても あぶない ときの 回復・生き返りは そのまま
   if (a && ['heal', 'revive', 'reviveAll'].includes(prim(a).type) && b.allies.some((x) => !x.fled && (!x.alive || x.hp / x.maxHp < 0.4))) return cmd;
-  // すいこみ口が もうすぐ 向く・向いて いる 間は、すいこみ口を こわしに いく
-  if (n?.alive && (t.aim || t.aimLeft <= 1)) {
+  // すいこみ口が もうすぐ 向く・向いて いる 間は、すいこみ口を こわしに いく（第110回 M班: 向けない 形〈aim 0〉では しない）
+  if (n?.alive && trioConf(m, b).aim > 0 && (t.aim || t.aimLeft <= 1)) {
     if (hurtCmd(a) && a.target !== 'enemy') return cmd;
     const hit = bestHit(b, c, n);
     if (hit) return hit;

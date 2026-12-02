@@ -30,6 +30,7 @@ import { Bot, tickN } from './helpers.js';
 import { fixedWorld, said, play, place, stepOn, examine, talkTo, D4, addPlayer } from './c9a-play.js';
 // 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
 import { T_WAIT } from './t-wait-r110.js';
+import { withOld, OLD10 } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const ACT1 = ['c10_note_re', 'c10_note_fa', 'c10_r_stairs', 'c10_r_boss', 'c10_g_root', 'c10_g_boss', 'c9_river'];
@@ -346,7 +347,7 @@ test('幕が 開いて いる（PART3_C10B_OPEN）: 第1幕 クリアの 目標�
 });
 
 for (const order of ['blue', 'white']) {
-  test(`通し（本当の 戦い・${order === 'blue' ? '青 → 白' : '白 → 青'}）: くぼ地 → ${order === 'blue' ? '青 → 白' : '白 → 青'} → おまけ → 台（c10_act2）。宝箱 14こ`, { timeout: 1500000 }, async () => {
+  test(`通し（本当の 戦い・${order === 'blue' ? '青 → 白' : '白 → 青'}）: くぼ地 → ${order === 'blue' ? '青 → 白' : '白 → 青'} → おまけ → 台（c10_act2）。宝箱 14こ`, { timeout: 1500000 }, async () => withOld(OLD10, async () => {
     const world = fixedWorld(order === 'blue' ? 9521 : 9522);
     nightFor(world);
     const { bot, c } = await family(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
@@ -361,7 +362,7 @@ for (const order of ['blue', 'white']) {
     console.log(`# ${order}`, log.join(' '));
     assert.ok(fought.includes(C10B_BATTLE.blue) && fought.includes(C10B_BATTLE.white) && fought.includes(C10B_BATTLE.watch[0]));
     await bonusAndEnd(bot, opts);
-  });
+  }));
 }
 
 test('ひとり（仲間なし）: 青と 白の 中ボスに 知って いる 動きで いどむ（何度でも やり直せる）・こっそりは ひとりで とける', { timeout: 1500000, ...T_WAIT }, async () => {
@@ -383,7 +384,7 @@ test('ひとり（仲間なし）: 青と 白の 中ボスに 知って いる �
   console.log('# solo', log.join(' '));
 });
 
-test('家族 2人が 青と 白に 分かれて 同時に（それぞれ 自分の 物語・本当の 戦い）', { timeout: 1500000 }, async () => {
+test('家族 2人が 青と 白に 分かれて 同時に（それぞれ 自分の 物語・本当の 戦い）', { timeout: 1500000 }, async () => withOld(OLD10, async () => {
   const world = fixedWorld(9524);
   nightFor(world);
   const A = await family(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
@@ -398,7 +399,7 @@ test('家族 2人が 青と 白に 分かれて 同時に（それぞれ 自分�
   assert.ok(B.c.flags.c10_note_la && !B.c.flags.c10b_blue_in, 'ナギは 白だけ');
   assert.equal(A.c.objective, C10B_OBJ.white0);
   assert.equal(B.c.objective, C10B_OBJ.blue0);
-});
+}));
 
 test('家族 2人が 同じ 階で 水を かえ合う（パーティーで 同じ 水）・回線が 切れた 時（水鏡の うら → 階の 入口・水は 中／氷の 下 → 部屋の 入口）', { timeout: 300000 }, async () => {
   const world = fixedWorld(9525, { offline: false, checkPassword: () => true });

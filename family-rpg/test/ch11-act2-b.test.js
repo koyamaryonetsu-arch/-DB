@@ -63,6 +63,7 @@ import { forgetPinch } from '../public/js/client/audio-scene.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
 // 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
 import { T_WAIT } from './t-wait-r110.js';
+import { withOld, OLD11B } from './r110-old.js';
 
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
 const BASE_FLAGS = { c9_child: true, c9_act1: true, c9_song1: true };
@@ -157,7 +158,7 @@ test('うら道と 塔の 魔物 7しゅ: Lv120〜122・仲間に なる・今�
 });
 
 // ───────────── ランプの番人 ─────────────
-test('ランプの番人: 明るい 間は 物理が 3わり・暗い 間は 呪文が 3わり（今の 明かりを 見て、きく 方で 攻める）・人が えらぶ 間は 待つ', () => {
+test('ランプの番人: 明るい 間は 物理が 3わり・暗い 間は 呪文が 3わり（今の 明かりを 見て、きく 方で 攻める）・人が えらぶ 間は 待つ', () => withOld(OLD11B, () => {
   assert.equal(KEEPER_NAME, 'ランプの番人カンテラ');
   assert.equal(MONSTERS[C11B_KEEPER].lv, 121);
   const b = battle({ id: C11B_BATTLE.keeper });
@@ -202,7 +203,7 @@ test('ランプの番人: 明るい 間は 物理が 3わり・暗い 間は 呪
   const pl = phaseBest(b, sage, k);
   assert.ok(ABILITIES[pl.id]?.effect?.type === 'magic', JSON.stringify(pl));
   sage.abilities = keep;
-});
+}));
 
 test('ランプの番人: every 回 動く ごとに 前ぶれ（ランプが ちらちら・名前の 横に しるし）→ 次の 番で 明かりが かわる ＋ 全体攻撃（防御で へる）', () => {
   const b = battle({ id: C11B_BATTLE.keeper });
@@ -274,7 +275,7 @@ test('月のむかえ オボロ: わすれの衣（前ぶれ → 次の 番）�
   assert.ok(top.html.includes('mem hot'), 'あと 1 は 赤く ゆれる');
 });
 
-test('わすれが 3 で スピカが つれて いかれて 負け（全滅と 同じ あつかい。味方が 生きて いても）', () => {
+test('わすれが 3 で スピカが つれて いかれて 負け（全滅と 同じ あつかい。味方が 生きて いても）', () => withOld(OLD11B, () => {
   const b = battle();
   big(b);
   const o = oboroOf(b);
@@ -297,9 +298,9 @@ test('わすれが 3 で スピカが つれて いかれて 負け（全滅と 
   const L = c9Life(b);
   assert.ok(L && L.died instanceof Set);
   assert.equal(typeof partyNote(C11B_BATTLE.oboro, b.allies, b), 'string');
-});
+}));
 
-test('わすれの光（前ぶれ → 次の 番・全体）: 当たった 人は 呪文か 特技を 2回の 番の 間 えらべない・防御で ふせげる・ほかの 人の よびかけで すぐ 治る・星のうたで みんな 治る', () => {
+test('わすれの光（前ぶれ → 次の 番・全体）: 当たった 人は 呪文か 特技を 2回の 番の 間 えらべない・防御で ふせげる・ほかの 人の よびかけで すぐ 治る・星のうたで みんな 治る', () => withOld(OLD11B, () => {
   const b = battle();
   big(b);
   const o = oboroOf(b);
@@ -344,9 +345,9 @@ test('わすれの光（前ぶれ → 次の 番・全体）: 当たった 人�
   const sv = act(b, hero.c11f ? priest : hero, { type: 'ability', id: SONG });
   assert.ok(sv.c11bSong?.cured.length >= 1, JSON.stringify(sv.c11bSong));
   assert.ok(b.allies.every((a) => !a.c11f), 'みんな 治る');
-});
+}));
 
-test('天人: いる 間は オボロが かたい（受ける ダメージ 5わり）・たおしても オボロが back 回 動くと もどる（1回 前に 前ぶれ）・ひとりの 時は 天人 1体', () => {
+test('天人: いる 間は オボロが かたい（受ける ダメージ 5わり）・たおしても オボロが back 回 動くと もどる（1回 前に 前ぶれ）・ひとりの 時は 天人 1体', () => withOld(OLD11B, () => {
   const b = battle();
   big(b);
   const o = oboroOf(b);
@@ -384,9 +385,9 @@ test('天人: いる 間は オボロが かたい（受ける ダメージ 5わ
   const solo = battle({ kinds: ['player'] });
   assert.equal(tenninUp(solo).length, 1, 'ひとりの 時は 天人 1体');
   assert.equal(c11bConf(C11B_OBORO, solo).robe.every, 6, 'ひとりの 時は 衣が おそい');
-});
+}));
 
-test('見直し（2回め）: 天人は 全体の 技を 受けにくい（3わり）・オボロも 全体の 技は 少し・スピカの わすれが 1 いじょうの 間は オボロが かたい・はじめの 動きで 衣の 前ぶれ・知って いる 人は わすれ 1 で よびかける', () => {
+test('見直し（2回め）: 天人は 全体の 技を 受けにくい（3わり）・オボロも 全体の 技は 少し・スピカの わすれが 1 いじょうの 間は オボロが かたい・はじめの 動きで 衣の 前ぶれ・知って いる 人は わすれ 1 で よびかける', () => withOld(OLD11B, () => {
   const cf = c11bConf(C11B_OBORO, battle());
   assert.equal(cf.aoeK, 0.3);
   assert.ok(cf.aoeBoss < 1 && cf.forgetK === 0.5);
@@ -421,9 +422,9 @@ test('見直し（2回め）: 天人は 全体の 技を 受けにくい（3わ�
   k.allies[0].knows9 = 'know';
   k.c11b.forget = 1;
   assert.deepEqual(c11bPlan(k, k.allies[0], () => ({ type: 'attack' }), bestHit), { type: 'ability', id: YOBIKAKE, choice: SPICA });
-});
+}));
 
-test('オボロ: HPが 半分を 切ると、衣を かけた あと つづけて もう 1回（すぐ 次の 前ぶれ）・勝つと オボロは たおれず 引く（HP 1）', () => {
+test('オボロ: HPが 半分を 切ると、衣を かけた あと つづけて もう 1回（すぐ 次の 前ぶれ）・勝つと オボロは たおれず 引く（HP 1）', () => withOld(OLD11B, () => {
   let twice = 0;
   for (const seed of [1, 2, 3, 4, 5, 6]) {
     const b = battle({ seed });
@@ -448,7 +449,7 @@ test('オボロ: HPが 半分を 切ると、衣を かけた あと つづけ�
   assert.deepEqual(b.pendingEnd, { outcome: 'win' });
   assert.ok(b.killed.includes(C11B_OBORO), '経験値・落とし物は ふつう');
   assert.ok(allText(ev).includes('引いていった'));
-});
+}));
 
 test('自動の 仲間: 人が えらんで いる 時だけ、わすれが 2 いじょうで 3回に 1回 よびかける（完全オートは よびかけない）・知って いる 人は わすれ 2 で 必ず よびかける・光の 前ぶれで 防御', () => {
   assert.equal(AUTO_EVERY, 3);
@@ -516,7 +517,9 @@ test('人数で 合わせる: 家族の キャラの 数（few）・仲間なし
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同じ）・完全オートは 勝てない（よびかけない ので つれて いかれる）・人2人だけも 勝てる（少しの 回数）', { timeout: 2400000, ...T_WAIT }, () => {
+// 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）。
+//   スピカは つれて いかれない（lose false）。しくみを 使わない 人（tools/sim-easy.mjs の plain）も 勝てる ことを 見る
+test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同じ）・しくみを 使わない 人も 勝てる・完全オートでも スピカは つれて いかれない・人2人だけも 勝てる（少しの 回数）', { timeout: 2400000, ...T_WAIT }, () => {
   assert.deepEqual(CH11B_LV, { keeper: 121, oboro: 122 });
   assert.deepEqual(ORDER_FLAGS.c11b.oboro, [...CH10_NOTES, C11B.act1]);
   for (const key of ['keeper', 'oboro']) {
@@ -528,17 +531,17 @@ test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同�
       assert.ok(know.filter((r) => r.outcome === 'win').length >= 2, `${key} ${react}: 知って いる 人 ${outs[react]}`);
     }
     assert.equal(outs[2000], outs[5000], `${key}: 2秒と 5秒で 同じ`);
-    const auto = [1, 2, 3].map((s) => ch9Run(key, LV9[key], 'auto', 9090 + s * 7919, { flags: ORDER_FLAGS.c11b[key] }));
-    assert.equal(auto.filter((r) => r.outcome === 'win').length, 0, `${key}: 完全オート`);
+    const plain = [1, 2, 3, 4].map((s) => ch9Run(key, LV9[key], 'plain', 9090 + s * 7919, { flags: ORDER_FLAGS.c11b[key], party: 'k1fam' }));
+    assert.ok(plain.filter((r) => r.outcome === 'win').length >= 2, `${key}: しくみを 使わない 人 ${plain.map((r) => r.outcome)}`);
   }
   const taken = [1, 2].map((s) => ch9Run('oboro', LV9.oboro, 'auto', 9090 + s * 7919, { flags: ORDER_FLAGS.c11b.oboro, party: 'k1fam' }));
-  assert.ok(taken.every((r) => r.outcome === 'lose' && r.oLost === 1), '1人＋家族の 仲間3 の 完全オートも つれて いかれる');
+  assert.ok(taken.every((r) => !r.oLost), '完全オートでも スピカは つれて いかれない');
   const p2 = [1, 2, 3, 4].map((s) => ch9Run('oboro', LV9.oboro, 'know', 9090 + s * 7919, { flags: ORDER_FLAGS.c11b.oboro, party: 'p2' }));
   assert.ok(p2.filter((r) => r.outcome === 'win').length >= 1, `人2人だけ ${p2.map((r) => r.outcome)}`);
 });
 
 // ───────────── 見直し（3回め・ひとりだけ）─────────────
-test('見直し（3回め）: ひとりだけの 表（solo）… 番人は 合わない 方も 6わり・明かりが 早く かわる・前ぶれを 見ないと 波が 重い・ほかの 組の 数は かわらない・ひとりでも 勝てる', { timeout: 1200000, ...T_WAIT }, () => {
+test('見直し（3回め）: ひとりだけの 表（solo）… 番人は 合わない 方も 6わり・明かりが 早く かわる・前ぶれを 見ないと 波が 重い・ほかの 組の 数は かわらない・ひとりでも 勝てる', { timeout: 1200000, ...T_WAIT }, () => withOld(OLD11B, () => {
   const kp = MONSTERS[C11B_KEEPER].c11b;
   const ob = MONSTERS[C11B_OBORO].c11b;
   assert.deepEqual(kp.solo, { hp: 0.75, atk: 0.61, spd: 0.75, every: 4, cut: 0.6, wave: 2.1 });
@@ -584,9 +587,9 @@ test('見直し（3回め）: ひとりだけの 表（solo）… 番人は 合�
     const auto = [0, 1].map((s) => ch9Run(key, LV9[key], 'auto', 9090 + s * 7919, { party: 'solo', flags: ORDER_FLAGS.c11b[key] }));
     assert.equal(auto.filter((r) => r.outcome === 'win').length, 0, `${key} ひとり 完全オート`);
   }
-});
+}));
 
-test('本物の 流れ（tools/real-boss.mjs）: 番人・オボロも 回る・画面と 同じ 形の コマンド（よびかける … choice つき）が はねかえされない・スピカが つれて いかれて 負け → ヒント → もう一度 いどめる', { timeout: 600000 }, async () => {
+test('本物の 流れ（tools/real-boss.mjs）: 番人・オボロも 回る・画面と 同じ 形の コマンド（よびかける … choice つき）が はねかえされない・スピカが つれて いかれて 負け → ヒント → もう一度 いどめる', { timeout: 600000 }, async () => withOld(OLD11B, async () => {
   const { realRun, realSetup } = await import('../tools/real-boss.mjs');
   const prev = process.env.HUMAN;
   process.env.HUMAN = 'easy';
@@ -635,7 +638,7 @@ test('本物の 流れ（tools/real-boss.mjs）: 番人・オボロも 回る・
   assert.ok(b2?.c11b?.kind === 'oboro' && b2.c11b.forget === 0 && !b2.c11b.lost, 'やり直せる');
   void again;
   for (const h of humans) h.send({ t: 'quit' });
-});
+}));
 
 // ───────────── スピカの ごほうび ─────────────
 test('スピカの ごほうび: この 幕の クリア（c11_act2）で 技「名前をよぶ声」… 戦いで 1回だけ、たおれた 仲間の 名前を よんで 生き返らせる（前の ごほうび〈ながれ星 など〉と 合わせて きく）', () => {
@@ -711,13 +714,15 @@ test('品: 宝箱 8こ（★5 は 3つ k 2.46〜2.50・のこりは 素材か �
 });
 
 // ───────────── ヒント ─────────────
-test('負けた 時の ヒント: オボロは 3だん・番人は 2だん（オボロの 文は 18-4 の まま）・言う 人は ノクト', () => {
+test('負けた 時の ヒント: オボロは 3だん・番人は 2だん（第110回 M班: しくみを へらした 形の 文）・言う 人は ノクト', () => {
   assert.equal(C11B_HINT_WHO, 'ノクト');
   assert.deepEqual(C11B_BOSS_HINTS[C11B_BATTLE.oboro], [
     'オボロの衣で、スピカの思い出が、消えていくぞ。',
-    '「よびかける」で、スピカの名前をよべ。思い出がもどる。',
-    '天人をたおすと、オボロにこうげきが通る。思い出が「あと1」になる前に、だれかがよびかけろ。',
+    '「よびかける」で、スピカの名前をよべ。衣がはれて、こうげきがよく通る。',
+    '天人は、オボロを回復する。先にたおしておくと、楽になるぞ。',
   ]);
+  // 外した しくみの 話（明かりで 効く こうげきが かわる・思い出 あと1）は しない
+  for (const t of [...C11B_BOSS_HINTS[C11B_BATTLE.keeper], ...C11B_BOSS_HINTS[C11B_BATTLE.oboro]]) assert.ok(!/明るい時は呪文|あと1|効くこうげき/.test(t), t);
   assert.equal(C11B_BOSS_HINTS[C11B_BATTLE.keeper].length, 2);
   for (const id of Object.values(C11B_BATTLE)) {
     assert.deepEqual(BOSS_HINTS[id], C11B_BOSS_HINTS[id]);

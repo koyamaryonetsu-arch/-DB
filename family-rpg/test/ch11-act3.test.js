@@ -35,6 +35,7 @@ import { makeRng } from '../public/js/shared/rng.js';
 import { SKY_FLAG } from '../public/js/shared/data/sky.js';
 // 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
 import { T_WAIT } from './t-wait-r110.js';
+import { withOld, OLD11C } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const NOTES7 = ['note_re', 'note_mi', 'note_fa', 'note_so', 'note_la', 'note_si', 'note_do'];
@@ -299,7 +300,7 @@ test('幕が 開いた: もう 第2幕を クリアした 人の セーブ（古
   assert.equal(storyPlace(A.c).label, '第3部 第3章 第3幕');
 });
 
-test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の 前 → バラバラン3号（本当に）→ アルゴルが いっしょ → 回ろう（魔物）1〜3階・ひと休み → 隊長（はじめ 完全オートで 負け → ヒント → アルゴルにたのむ で 勝ち）→ c11_act3', async () => {
+test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の 前 → バラバラン3号（本当に）→ アルゴルが いっしょ → 回ろう（魔物）1〜3階・ひと休み → 隊長（はじめ 完全オートで 負け → ヒント → アルゴルにたのむ で 勝ち）→ c11_act3', async () => withOld(OLD11C, async () => {
   const world = fixedWorld(11301);
   const { bot, c } = await player(world, 'ソラ', ['ミナ', 'リン', 'ガル']);
   const fought = [], sent = new Map();
@@ -326,7 +327,7 @@ test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の �
   assert.ok(C11C_BACK_ADD.every((i) => shopItems(SHOPS.c11b_back_shop, (f) => !!c.flags[f]).includes(i)));
   for (const id of C11C_CHEST_IDS) assert.ok(C11C_MAP_IDS.some((m) => MAPS[m].chests.some((q) => q.id === id && q.item)), id);
   console.log(`  メカ ${resM.join('→')}・隊長 ${resA.join('→')}・たのむ ${sent.get(TANOMU)}回・戦い ${fought.length}回`);
-});
+}));
 
 test('ひとり（仲間なし）: メカ・隊長とも 勝つまで（知って いる 動き。アルゴルにたのむ）', T_WAIT, async () => {
   const world = fixedWorld(11302);
