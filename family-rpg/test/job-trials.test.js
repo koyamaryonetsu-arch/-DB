@@ -198,8 +198,8 @@ test('強さ: Lv11〜 は 技を 覚えない ので、レベルごとに 職業
   const skills10 = learnedAbilities(c).sort();
   c.jobs.hero = { lv: 20, b: 99999, tr: 2 };
   const s20 = computeStats(c);
-  // Lv11〜20 の 10こ の ボーナス（勇者の のびる 物: 力・会心・HP・状態異常に かからない を じゅんに）だけ ふえる
-  const add = (k) => jobGrants('hero').filter((g) => g.lv > 10 && g.lv <= 20 && g.key === k).length;
+  // Lv11〜20 の 10こ の ボーナス（勇者の のびる 物: 力・会心・HP・状態異常に かからない が ぜんぶ 1だんずつ）だけ ふえる
+  const add = (k) => jobGrants('hero').filter((g) => g.lv > 10 && g.lv <= 20 && g.keys.includes(k)).length;
   assert.ok(s20.str > s10.str && s20.atk - s10.atk === s20.str - s10.str, '力');
   assert.ok(s20.maxHp > s10.maxHp, 'HP');
   assert.ok(Math.abs(s20.jb.crit - s10.jb.crit - add('crit') * 0.005) < 1e-9, '会心');

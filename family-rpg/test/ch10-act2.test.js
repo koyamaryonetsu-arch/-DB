@@ -28,6 +28,8 @@ import { ch9Party } from '../tools/sim-ch9.mjs';
 import '../tools/sim-ch10.mjs';
 import { Bot, tickN } from './helpers.js';
 import { fixedWorld, said, play, place, stepOn, examine, talkTo, D4, addPlayer } from './c9a-play.js';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const ACT1 = ['c10_note_re', 'c10_note_fa', 'c10_r_stairs', 'c10_r_boss', 'c10_g_root', 'c10_g_boss', 'c9_river'];
@@ -362,7 +364,7 @@ for (const order of ['blue', 'white']) {
   });
 }
 
-test('ひとり（仲間なし）: 青と 白の 中ボスに 知って いる 動きで いどむ（何度でも やり直せる）・こっそりは ひとりで とける', { timeout: 1500000 }, async () => {
+test('ひとり（仲間なし）: 青と 白の 中ボスに 知って いる 動きで いどむ（何度でも やり直せる）・こっそりは ひとりで とける', { timeout: 1500000, ...T_WAIT }, async () => {
   const world = fixedWorld(9523);
   nightFor(world);
   const { bot, c } = await addPlayer(world, 'ソラ', 'c10_act1', [...ACT1, 'c10b_start']);

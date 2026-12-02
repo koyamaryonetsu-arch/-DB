@@ -238,6 +238,7 @@ test('鏡と月の使い: 3回の 番ごとに 入れかわる（前ぶれ）・
   assert.ok(r1.c11dRobe && b.c11d.forget === 1, 'スピカの 思い出 −1');
   // 思い出が 消えて いる 間は オボロが かたい
   const [hero] = b.allies;
+  hero.jb = null; // 第110回 P班: 職業レベルの ボーナスの 会心で 4回の 合計が ぶれない ように
   const hit = (t) => { const h0 = t.hp; act(b, hero, { type: 'attack', target: t.id }); return h0 - t.hp; };
   let dw = 0;
   for (let i = 0; i < 4; i++) dw += hit(mn);

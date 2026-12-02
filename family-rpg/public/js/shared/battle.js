@@ -209,6 +209,12 @@ export function jbHealMul(c, ev) {
   if (!a) return 1;
   return 1 + ((a.kind === 'spell' || a.spellLike ? c.jb.spellHeal : c.jb.skillHeal) || 0);
 }
+// 弱点を ついた 時の ダメージ（属性の 効きが 1.2 いじょう。ふつうの 攻撃・技・呪文の ダメージの 計算で。きずな技 など 決まった ダメージには かけない）
+export function jbWeak(c, t, element) {
+  const w = c?.jb?.weak || 0;
+  if (!w || !element || element === 'phys' || c.side === t?.side || (t?.resist?.[element] ?? 1) < 1.2) return 1;
+  return 1 + w;
+}
 // 行動ごとの MP回復（最大MPの わりあい。はしたは つぎの 行動に もちこす）
 export function jbMpRegen(c) {
   const r = c?.jb?.mpRegen || 0;
@@ -1852,7 +1858,7 @@ export class Battle {
     dmg *= r86aPhysMult(c);
     if (eff.vsRace?.[t.race]) dmg *= eff.vsRace[t.race];
     if (eff.vsElement) for (const [el, m] of Object.entries(eff.vsElement)) if ((t.resist[el] ?? 1) < 1) dmg *= m;
-    if (element && element !== 'phys') dmg *= t.resist[element] ?? 1;
+    if (element && element !== 'phys') dmg *= (t.resist[element] ?? 1) * jbWeak(c, t, element);
     if (t.defending) dmg *= 0.5;
     if (t.metal && !crit) dmg = estimate ? 0.5 : this.rng.int(0, 1);
     if (!estimate) dmg *= this.comboMult(c);
@@ -1873,7 +1879,7 @@ export class Battle {
     // 第83回 B班: 魔物の 種類に 強い 呪文（おふだ。battle-r83b.js）
     dmg *= r83bMagicMult(c, t, eff);
     const r = eff.element ? (t.resist[eff.element] ?? 1) : 1;
-    dmg *= r;
+    dmg *= r * jbWeak(c, t, eff.element);
     if (t.defending) dmg *= 0.75;
     if (eff.breath && t.buffs.breath) dmg *= 0.5;
     if (!estimate) dmg *= this.comboMult(c);
@@ -1948,8 +1954,7 @@ export class Battle {
     dmg = c10aTaken(this, c, t, dmg, info, ev);
     // 第38回 B: 与える ダメージの 倍率（職業の試練の 師しょうのまぼろし。プレイヤーの 技を 使う ので 弱める。battle-trial.js）
     if (c?.dmgRate > 0 && c.side !== t.side && dmg > 0) dmg = Math.max(1, Math.round(dmg * c.dmgRate));
-    // 第110回 P班: 職業レベルの ボーナス（job-bonus.js）… 弱点を ついた 時の ダメージ・受ける ダメージへり
-    if (c?.jb?.weak > 0 && c.side !== t.side && dmg > 0 && info.element && info.element !== 'phys' && (t.resist?.[info.element] ?? 1) >= 1.2) dmg = Math.round(dmg * (1 + c.jb.weak));
+    // 第110回 P班: 職業レベルの ボーナス（job-bonus.js）… 受ける ダメージへり（弱点の ダメージは calcPhys・calcMagic の jbWeak）
     if (t.jb?.guard > 0 && c?.side !== t.side && dmg > 0) dmg = Math.max(1, Math.round(dmg * (1 - t.jb.guard)));
     // 天才しせつ管理者の 予兆保全: 敵の 大技の ダメージが 小さく なる（jobs.js の passive.foresee）
     if (ev.big && c.side === 'enemy' && t.side === 'ally' && dmg > 0) dmg = this.foreseeCut(dmg, ev);

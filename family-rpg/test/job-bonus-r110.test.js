@@ -43,34 +43,36 @@ test('210の 職業 ぜんぶに のびる 物（3〜4つ: 得意な 強さ 1〜
   assert.deepEqual(growthOf('priest'), ['heal', 'spellHeal', 'mp', 'revive']);
 });
 
-test('技を 覚える レベルは 何も ふえない・覚えない レベルは のびる 物を じゅんに 回す', () => {
+test('技を 覚える レベルは 何も ふえない・覚えない レベルは のびる 物が ぜんぶ 1だんずつ', () => {
   for (const j of Object.keys(JOBS)) {
     const learn = new Set(JOBS[j].learn.map(([l]) => l));
     const gs = jobGrants(j);
     const g = growthOf(j);
-    gs.forEach((x, i) => {
+    gs.forEach((x) => {
       assert.ok(!learn.has(x.lv), `${j} Lv${x.lv}`);
       assert.ok(x.lv >= 2 && x.lv <= JOB_TOP_LEVEL);
-      assert.equal(x.key, g[i % g.length]);
+      assert.deepEqual(x.keys, g);
       assert.equal(x.scope, x.lv <= RANK_LV ? 'rank' : 'line');
     });
     const top = (JOBS[j].tier || 0) >= 2 ? JOB_TOP_LEVEL : JOB_MAX_LEVEL;
     for (let lv = 2; lv <= JOB_TOP_LEVEL; lv++) assert.equal(!!grantAt(j, lv), lv <= top && !learn.has(lv), `${j} Lv${lv}`);
   }
-  // 技を 覚える レベルに 上がっても 強さは かわらない（戦士は Lv1〜8・10 で 技。Lv9 だけ 力 +1%）
+  // 技を 覚える レベルに 上がっても 強さは かわらない（戦士は Lv1〜8・10 で 技。Lv9 だけ 力・身の守り +1%・会心・ガード +0.5%）
   const at = (lv) => computeStats(char('warrior', 50, { warrior: lv }));
   assert.deepEqual(at(8), at(2));
-  assert.ok(at(9).str > at(8).str);
+  assert.ok(at(9).str > at(8).str && at(9).def > at(8).def);
+  assert.equal(at(9).jb.crit, 0.005);
+  assert.equal(at(9).jb.guard, 0.005);
   assert.deepEqual(at(10), at(9));
-  assert.deepEqual(nextGrant(char('warrior', 50, { warrior: 8 }), 'warrior'), { lv: 9, key: 'str', scope: 'line', step: STAT_STEP, capped: false });
+  assert.deepEqual(nextGrant(char('warrior', 50, { warrior: 8 }), 'warrior'), { lv: 9, keys: ['str', 'crit', 'def', 'guard'], scope: 'line', steps: { str: STAT_STEP, crit: 0.005, def: STAT_STEP, guard: 0.005 }, capped: [] });
   assert.deepEqual(nextGrant(char('warrior', 50, { warrior: 9 }), 'warrior'), { lv: 10, skill: true });
   assert.equal(nextGrant(char('warrior', 50, { warrior: 10 }), 'warrior', JOB_MAX_LEVEL), null);
 });
 
 test('Lv2〜5 の 分は 同じ ランクの 職業の 時だけ・Lv6〜 の 分は 系統の 職業の 時だけ 効く', () => {
   // ランクの 分を もつ 基本職 と、同じ ランクで 系統で ない 職業・ちがう ランクの 職業
-  const src = ALL_JOBS.find((j) => tierOf(j) === 0 && jobGrants(j).some((g) => g.scope === 'rank' && GROW_STATS.includes(g.key)));
-  const rg = jobGrants(src).find((g) => g.scope === 'rank' && GROW_STATS.includes(g.key));
+  const src = ALL_JOBS.find((j) => tierOf(j) === 0 && jobGrants(j).some((g) => g.scope === 'rank'));
+  const rg = { key: jobGrants(src).find((g) => g.scope === 'rank').keys[0] };
   const same = ALL_JOBS.find((j) => j !== src && tierOf(j) === 0);
   const up = ALL_JOBS.find((j) => tierOf(j) === 1 && jobAncestry(j).has(src));
   const other = ALL_JOBS.find((j) => tierOf(j) === 1 && !jobAncestry(j).has(src));
@@ -112,7 +114,9 @@ test('前の しくみ（JOB_BOOST・perLv・試練の 足し算）は もう �
   assert.equal(g, 15, '勇者は Lv11〜25 で 技を 覚えない');
   const r10 = jobBonus(h10).raw, r25 = jobBonus(h25).raw;
   const add = Object.keys(r25).reduce((a, k) => a + (r25[k] - (r10[k] || 0)) / (HIDDEN[k]?.step ?? STAT_STEP), 0);
-  assert.ok(Math.abs(add - 15) < 1e-6, String(add));
+  // 15 レベル × のびる 物 4つ（力・会心・HP・かからない）
+  assert.ok(Math.abs(add - 15 * growthOf('hero').length) < 1e-6, String(add));
+  for (const k of growthOf('hero')) assert.ok(Math.abs((r25[k] - (r10[k] || 0)) - 15 * (HIDDEN[k]?.step ?? STAT_STEP)) < 1e-9, k);
 });
 
 test('1つの 値ごとの 上限', () => {
@@ -177,9 +181,8 @@ test('受ける ダメージへり・弱点の ダメージ', () => {
     const ev = { lines: [], upd: [] };
     if (el) {
       e.resist = { fire: 1.5 };
-      const hp = e.hp;
-      b.damage(a, e, 100, ev, { element: el });
-      return hp - e.hp;
+      e.hp = e.maxHp = 999999;
+      return b.calcMagic(a, e, { base: [100, 100], element: el, fixed: true }, 1, true).dmg;
     }
     a.hp = a.maxHp = 9999;
     b.damage(e, a, 100, ev, {});
@@ -187,8 +190,15 @@ test('受ける ダメージへり・弱点の ダメージ', () => {
   };
   assert.equal(hit({ guard: 0 }), 100);
   assert.equal(hit({ guard: 0.1 }), 90);
-  assert.equal(hit({ weak: 0 }, 'fire'), 100);
-  assert.equal(hit({ weak: 0.2 }, 'fire'), 120);
+  const w0 = hit({ weak: 0 }, 'fire');
+  assert.ok(w0 > 0);
+  assert.ok(Math.abs(hit({ weak: 0.2 }, 'fire') / w0 - 1.2) < 0.02);
+  // 弱点で ない 属性には 効かない
+  const { b: b2, a: a2, e: e2 } = battleOf('mage', { weak: 0.2 });
+  e2.resist = { ice: 1 };
+  const { b: b3, a: a3, e: e3 } = battleOf('mage', { weak: 0 });
+  e3.resist = { ice: 1 };
+  assert.equal(b2.calcMagic(a2, e2, { base: [100, 100], element: 'ice' }, 1, true).dmg, b3.calcMagic(a3, e3, { base: [100, 100], element: 'ice' }, 1, true).dmg);
 });
 
 test('呪文の 会心（魔力の暴走）', () => {

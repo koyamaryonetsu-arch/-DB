@@ -45,10 +45,15 @@ function bestGear(job, R, extra = []) {
     if (it.type === 'weapon') return (it.atk || 0) * m.str + extra;
     return (it.def || 0) + extra;
   };
+  // 第110回 P班: 魔法・回復の 職業（攻撃魔力か 回復魔力の 倍率が 力より 高い）は、ふだん 使う 武器 ＝ 魔力・回復魔力が のびる 武器
+  //   （つえ など）を えらぶ（前は 攻撃力の 高い やりを えらんで いた）。そう いう 武器が ない 時は 前と 同じ
+  const caster = Math.max(m.mag, m.heal) > m.str;
+  const magHeal = (it) => b(it, 'mag') * m.mag + b(it, 'heal') * m.heal;
+  const wScore = (it) => (caster && it.type === 'weapon' ? (magHeal(it) > 0 ? 1e6 : 0) + magHeal(it) * 10 + (it.atk || 0) * m.str * 0.1 : score(it));
   const eq = { weapon: null, armor: null, shield: null, head: null, acc: null };
   for (const slot of Object.keys(eq)) {
     const list = [...SHOP_GEAR, ...extra].filter((id) => ITEMS[id].type === slot && ITEMS[id].rank <= R && canEquip(job, id));
-    list.sort((x, y) => score(ITEMS[y]) - score(ITEMS[x]));
+    list.sort((x, y) => wScore(ITEMS[y]) - wScore(ITEMS[x]));
     eq[slot] = list[0] || null;
   }
   return eq;

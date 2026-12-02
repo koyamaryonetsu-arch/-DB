@@ -291,7 +291,8 @@ test('日の火影: 影分身（4人）→ 分身の 数だけ 当たる 回数�
 });
 
 test('天才しせつ管理者AI: 自分の 番の たびに 仲間全員を 自動で 最適化（攻撃力 → 守備力 → 素早さ → 魔力）・全力モードは HPと MPも', () => {
-  const { b, me, m } = setup('facility_ai', { seed: 11, n: 3, enemies: ['rockman'] });
+  // 第110回 P班: 仲間は 動かさない（職業レベルの ボーナスの ゲージの はやさで 動く じゅんが かわり、仲間が MP を 使って しまう）
+  const { b, me, m } = setup('facility_ai', { seed: 11, n: 3, enemies: ['rockman'], idle: true });
   const others = b.allies.slice(1);
   const act1 = use(b, me, 'fa_scan');
   assert.ok(act1.lines.includes('AIが、仲間全員の攻撃力を自動で最適化した！'), act1.lines.join('/'));

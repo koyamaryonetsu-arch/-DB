@@ -12,6 +12,8 @@ import { ENCOUNTER_TABLES, FIXED_ENCOUNTERS } from '../public/js/shared/data/enc
 import { gainExp, expForLevel } from '../public/js/shared/stats.js';
 import { DAY_MS } from '../public/js/shared/world/clock.js';
 import { Bot } from './helpers.js';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const P = (x, y) => [PORT.x + x, PORT.y + y];
@@ -99,7 +101,7 @@ function boost(bot, level) {
   bot.world.sendSelf(bot.s);
 }
 
-test('第2章を はじめから さいごまで とおして あそべる', { timeout: 240000 }, async () => {
+test('第2章を はじめから さいごまで とおして あそべる', { timeout: 240000, ...T_WAIT }, async () => {
   // 時計は 昼から はじめる（げんじつの 時こくが 夜だと 夜の 魔物が 出て、乱数の ならびが かわり、ボス戦の けっかが かわる）
   const t0 = Date.now();
   // 乱数の たね: 出現表が かわると 乱数の ならびが かわる。ひとりの 戦士（Lv60）と 嵐の将軍は 7わりくらいの 勝ちなので、

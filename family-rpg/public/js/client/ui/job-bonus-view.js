@@ -62,8 +62,8 @@ export function bonusBox(c, j, { title = '職業レベルのボーナス', name 
   }
   const nt = !ng ? '次の職業レベル: これ以上は上がらない（上限）'
     : ng.skill ? `次の職業Lv${ng.lv}${after}: 技を覚える（ボーナスはふえない）`
-      : `次の職業Lv${ng.lv}${after}: ${bonusName(ng.key)} ${fmtBonus(ng.key, ng.step)}（${ng.scope === 'rank' ? `${TIER_NAMES[JOBS[j].tier || 0]}の時に効く` : '系統の職業の時に効く'}${ng.capped ? '・もう上限' : ''}）`;
+      : `次の職業Lv${ng.lv}${after}: ${ng.keys.map((k) => `${bonusName(k)}${fmtBonus(k, ng.steps[k])}${ng.capped.includes(k) ? '（もう上限）' : ''}`).join('・')}（${ng.scope === 'rank' ? `${TIER_NAMES[JOBS[j].tier || 0]}の時に効く` : '系統の職業の時に効く'}）`;
   box.append(el('div', { class: 'jbv-next good', text: nt }));
-  box.append(el('div', { class: 'muted', text: '技を覚えない職業レベルアップで、のびる物の1つが+1%（見えない力は少しずつ）。Lv2〜5の分は同じランクの職業の時、Lv6からの分はその職業と、その職業の先の職業の時に効く。' }));
+  box.append(el('div', { class: 'muted', text: '技を覚えない職業レベルアップで、のびる物が全部+1%（見えない力は少しずつ）。Lv2〜5の分は同じランクの職業の時、Lv6からの分はその職業と、その職業の先の職業の時に効く。' }));
   return box;
 }

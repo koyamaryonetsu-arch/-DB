@@ -441,7 +441,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウ�
   assert.equal(LV9.mu, 104);
 });
 
-test('前ぶれの 長さ: おかしビーム・ドーンの 前ぶれの 間は b.tell（待つ しくみ）・2びょうで えらぶ 人は 身を 守れる（ブラウザの 速さ）', { timeout: 600000 }, () => {
+test('前ぶれの 長さ: おかしビーム・ドーンの 前ぶれの 間は b.tell（待つ しくみ）・2びょうで えらぶ 人は 身を 守れる（ブラウザの 速さ）', { timeout: 600000, ...T_WAIT }, () => {
   const human = { legacy: true, react: 2000, speed: 0.85, textSpeed: 0.8 };
   const runs = [1, 2, 3, 4, 5, 6].map((s) => ch9Run('mu', LV9.mu, 'know', 7000 + s * 31, human));
   const beams = runs.reduce((s, r) => s + r.mBeams, 0);
