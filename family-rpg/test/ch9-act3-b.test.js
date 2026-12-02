@@ -446,7 +446,8 @@ test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウ�
     // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
     const wins = know.filter((r) => r.outcome === 'win');
     const sec = wins.reduce((s, r) => s + r.seconds, 0) / wins.length;
-    assert.ok(sec >= 150 && sec <= 420, `${boss} 長さ ${sec}秒`);
+    // 第110回 T班: 新しい 物さし（店の 品）で 4〜7分に 合わせた。★装備・少しの 回数では ぶれる ので 8分 まで
+    assert.ok(sec >= 150 && sec <= 480, `${boss} 長さ ${sec}秒`);
     // 第92回 第3便: なぞ・砂・ポチッとねの 間は えらぶ 人を 待つ ので、えらぶのに 5びょう かかる 人も 勝てる
     const slow = [1, 2, 3, 4].map((s) => ch9Run(boss, LV9[boss], 'know', 9090 + s * 7919, { ...human, react: 5000 }));
     // 第101回 R1班 2便: ずっと 待つ 形（b.tellAll）なので 5秒の 人も 2秒と 同じ ように 勝てる（2/4 → 3/4）

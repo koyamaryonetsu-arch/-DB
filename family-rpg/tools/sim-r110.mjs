@@ -7,6 +7,7 @@
 //       単体 … 大賢者（いちばん HP の 少ない 人）への 平均 ÷ 大賢者の 最大HP（会心 なし・身を 守って いない 時）
 //       全体 … 1人ごとの 平均 ÷ その 人の 最大HP の いちばん 大きい 人
 //       死 … ボスの 1回の 行動で だれかが たおれた わりあい（ぜんぶの 行動の うち）
+//       DMGMODE=plain … しくみを 使わない 人で はかる（しくみを 使わない 時の 重い 一撃も 見る）
 //   HPK・ATKK・MAGK（sim-ch9.mjs の ch9Run）で 敵の 強さを かけて ためせる
 //   TUNE=ファイル … {"mon":{魔物の id:{…}},"ab":{技の id:{…}}} を 魔物と 技の 表に かさねて ためす（配列は おきかえ）
 //   単体の わりあい … 1人ごとの 平均 ÷ 4人の うち いちばん 少ない 最大HP（大賢者）の いちばん 大きい 人
@@ -88,7 +89,7 @@ export function dmgBatch(boss, N) {
       }
       alive = new Set(b.allies.filter((x) => x.alive).map((x) => x.id));
     };
-    ch9Run(boss, LV9[boss], 'know', seedOf(i), { party: 'p4', flags: flagsOf(boss), react: 2000, kit: 'shop', onTick });
+    ch9Run(boss, LV9[boss], process.env.DMGMODE || 'know', seedOf(i), { party: 'p4', flags: flagsOf(boss), react: 2000, kit: 'shop', onTick });
   }
   const rows = [];
   for (const A of acts.values()) {

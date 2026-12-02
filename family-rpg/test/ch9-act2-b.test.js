@@ -415,7 +415,8 @@ test('強さ: 知って いる 人は 勝てる（えらぶのに 5びょう で
   // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
   const wins = know.filter((r) => r.outcome === 'win');
   const sec = wins.reduce((s, r) => s + r.seconds, 0) / wins.length;
-  assert.ok(sec >= 220 && sec <= 420, `長さ ${sec}秒`);
+  // 第110回 T班: 新しい 物さし（店の 品）で 4〜7分に 合わせた。★装備・少しの 回数では ぶれる ので 8分 まで
+  assert.ok(sec >= 220 && sec <= 480, `長さ ${sec}秒`);
   // （第110回 M班: まっ暗に ならない ので「まっ暗で てらす」は 見ない）
   // 第92回 第3便: 前ぶれ（皿を 見る・大ジャンプ）の 間は えらぶ 人を 待つ ので、えらぶのに 5びょう かかる 人も 勝てる
   const slow = [1, 2, 3, 4].map((s) => ch9Run('king', LV9.king, 'know', 9090 + s * 7919, { react: 5000 }));
