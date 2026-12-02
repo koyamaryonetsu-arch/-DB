@@ -1,22 +1,22 @@
 // 宝の地図（せかいの しくみ）: 手に入れる・ほる・洞窟に 入る／出る・洞窟の 主・ごほうび
 // データと 洞窟の 形は data/treasure.js と maps/treasure-cave.js
-import { MAPS, isBlocked, tileAt, POS, PLACES } from '../maps/index.js?v=d44b3eb16a65';
-import { SEA_POS } from '../maps/sea.js?v=d44b3eb16a65';
-import { T, TILE_INFO } from '../tiles.js?v=d44b3eb16a65';
-import { makeRng } from '../rng.js?v=d44b3eb16a65';
-import { MONSTERS } from '../data/monsters.js?v=d44b3eb16a65';
-import { TM_HOOKS } from '../data/story-tm.js?v=d44b3eb16a65';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=d44b3eb16a65';
-import { ScriptRun } from './scripts.js?v=d44b3eb16a65';
-import { partyOf } from './party.js?v=d44b3eb16a65';
+import { MAPS, isBlocked, tileAt, POS, PLACES } from '../maps/index.js?v=86d9aacd3ce2';
+import { SEA_POS } from '../maps/sea.js?v=86d9aacd3ce2';
+import { T, TILE_INFO } from '../tiles.js?v=86d9aacd3ce2';
+import { makeRng } from '../rng.js?v=86d9aacd3ce2';
+import { MONSTERS } from '../data/monsters.js?v=86d9aacd3ce2';
+import { TM_HOOKS } from '../data/story-tm.js?v=86d9aacd3ce2';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=86d9aacd3ce2';
+import { ScriptRun } from './scripts.js?v=86d9aacd3ce2';
+import { partyOf } from './party.js?v=86d9aacd3ce2';
 import {
   TM_MAX, TM_PEND_MAX, TM_THEMES, caveInfo, tmTitle, floorMapId, parseFloorId, isTreasureMapId, clearedFlag, foundFlag, seed36, bossLvOf, tmBossPow,
   mapDropRate, dropMapLevel, nextMapLevel, repairTreasureMaps, tmLvCap,
-} from '../data/treasure.js?v=d44b3eb16a65';
+} from '../data/treasure.js?v=86d9aacd3ce2';
 
-import { ensureTmClears, addTmClear } from '../data/casino-tier.js?v=d44b3eb16a65';
+import { ensureTmClears, addTmClear } from '../data/casino-tier.js?v=86d9aacd3ce2';
 // 第89回: えらんで いる 人を サーバーが 知る（world/tm-ask.js）
-import { tmHold } from './tm-ask.js?v=d44b3eb16a65';
+import { tmHold } from './tm-ask.js?v=86d9aacd3ce2';
 
 const HUNTER = '宝探しのダイゴ';
 // 第89回（家族の 声:「もらったタイミングで捨てるものを選ばせて。あとでメニュー開かれて選択するのはおかしい。」）:

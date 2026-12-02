@@ -1,8 +1,8 @@
 // きずなの紋章 ― はじまり
-import { Net } from './client/net.js?v=d44b3eb16a65';
-import { Game } from './client/game.js?v=d44b3eb16a65';
-import { readLinkHash } from './client/links.js?v=d44b3eb16a65';
-import { syncOnSite, confirmAskedServer } from './client/ui/syncui.js?v=d44b3eb16a65';
+import { Net } from './client/net.js?v=86d9aacd3ce2';
+import { Game } from './client/game.js?v=86d9aacd3ce2';
+import { readLinkHash } from './client/links.js?v=86d9aacd3ce2';
+import { syncOnSite, confirmAskedServer } from './client/ui/syncui.js?v=86d9aacd3ce2';
 
 async function boot() {
   // 「連れていく」リンクで 開いた とき（#kizuna=…&server=…）
@@ -10,8 +10,9 @@ async function boot() {
   const net = await Net.create();
   const game = new Game(net);
   game.start();
-  // 「読みこみ中」を 消す（index.html）
+  // 「読みこみ中」を 消す（index.html）。始まった しるし（index.html の 小さな script が 見る。第109回）
   document.getElementById('boot')?.remove();
+  window.kizunaStarted = true;
   // ひとりで遊ぶサイト: 家族サーバーから とどいた データを 合わせる（#sync=…）
   if (net.mode !== 'server') {
     syncOnSite(game).catch((e) => console.error(e)).finally(() => confirmAskedServer(game));

@@ -3,14 +3,14 @@
 // 「どうする？」→ 魔物をあずける／魔物をひきとる／やめる
 //   あずける: 仲間の 魔物を えらぶ（パーティー・馬車に いても よい。装備は ふくろへ）→「〇〇をあずかるね。いい？」
 //   ひきとる: あずかり中の 魔物を えらぶ → 酒場へ（仲間が いっぱい〈40〉なら できない）
-import { el, esc } from './dom.js?v=d44b3eb16a65';
-import { Counter } from './counter.js?v=d44b3eb16a65';
-import { request } from './shop.js?v=d44b3eb16a65';
-import { faceURL } from '../field.js?v=d44b3eb16a65';
-import { boardIconURL } from '../render/boards.js?v=d44b3eb16a65';
-import { MONSTERS } from '../../shared/data/monsters.js?v=d44b3eb16a65';
+import { el, esc } from './dom.js?v=86d9aacd3ce2';
+import { Counter } from './counter.js?v=86d9aacd3ce2';
+import { request } from './shop.js?v=86d9aacd3ce2';
+import { faceURL } from '../field.js?v=86d9aacd3ce2';
+import { boardIconURL } from '../render/boards.js?v=86d9aacd3ce2';
+import { MONSTERS } from '../../shared/data/monsters.js?v=86d9aacd3ce2';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon } from '../../shared/data/variants.js?v=d44b3eb16a65';
+import { colorMon } from '../../shared/data/variants.js?v=86d9aacd3ce2';
 
 const AGAIN = 'ほかにもご用はある？';
 

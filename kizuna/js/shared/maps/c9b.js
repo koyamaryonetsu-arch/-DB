@@ -5,13 +5,13 @@
 // ・大王のやしき c9b_hall … 食料庫（はこ 3つ・手下の もぐら兵 3組）→ ごちそうの 間（デデドン大王）
 // ・今の マップに 足す 物: カナトコ鉱山 さいおく（mine3）の 下り 階段と 鉱山の 人（c9_ring2 から。第3章を 遊んで いる 人には 見えない）・
 //   ながれ星のくぼ地の 4つめの テントと 武具屋（c9_ring2 から）
-import { T } from '../tiles.js?v=d44b3eb16a65';
-import { npc } from './npc.js?v=d44b3eb16a65';
-import { parseRows16 } from './past.js?v=d44b3eb16a65';
-import { SHAFT, SHAFT_POS, HALL, HALL_POS, UNDER_POS, SHAFT_DECOR } from './c9b-rows.js?v=d44b3eb16a65';
-import { buildC9bUnder, chestOf9b } from './c9b-under.js?v=d44b3eb16a65';
-import { C9B, C9B_MAP, C9B_MAP_IDS, C9B_BOXES, C9B_CHEST_IDS, C9B_TABLE, C9B_TRACKS } from './c9b-flags.js?v=d44b3eb16a65';
-import { SEA_PLACES } from './ch2.js?v=d44b3eb16a65';
+import { T } from '../tiles.js?v=86d9aacd3ce2';
+import { npc } from './npc.js?v=86d9aacd3ce2';
+import { parseRows16 } from './past.js?v=86d9aacd3ce2';
+import { SHAFT, SHAFT_POS, HALL, HALL_POS, UNDER_POS, SHAFT_DECOR } from './c9b-rows.js?v=86d9aacd3ce2';
+import { buildC9bUnder, chestOf9b } from './c9b-under.js?v=86d9aacd3ce2';
+import { C9B, C9B_MAP, C9B_MAP_IDS, C9B_BOXES, C9B_CHEST_IDS, C9B_TABLE, C9B_TRACKS } from './c9b-flags.js?v=86d9aacd3ce2';
+import { SEA_PLACES } from './ch2.js?v=86d9aacd3ce2';
 
 // 第3部 第1章 第2幕の マップの ID（セーブに のこるので かえない）
 export const CH9B_MAPS = [...C9B_MAP_IDS];

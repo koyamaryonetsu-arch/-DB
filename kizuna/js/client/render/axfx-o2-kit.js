@@ -1,6 +1,6 @@
 // 第49回 O2: もとからの 技の え で つかう 小さな どうぐ（つぶ o2〜 を 足す・段の つぶの かず に あわせる）。この ファイルは O2 だけが さわる
-import { rnd } from './axkit.js?v=d44b3eb16a65';
-import { AX_BUDGET_ORIG, AX_DUAL_PARTS_ORIG } from '../../shared/ax-time.js?v=d44b3eb16a65';
+import { rnd } from './axkit.js?v=86d9aacd3ce2';
+import { AX_BUDGET_ORIG, AX_DUAL_PARTS_ORIG } from '../../shared/ax-time.js?v=86d9aacd3ce2';
 
 // つぶを 1つ 足す（kind は o2〜）
 export function add(c, kind, o) {

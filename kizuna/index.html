@@ -13,8 +13,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="css/fonts.css?v=d44b3eb16a65">
-<link rel="stylesheet" href="css/style.css?v=d44b3eb16a65">
+<link rel="stylesheet" href="css/fonts.css?v=86d9aacd3ce2">
+<link rel="stylesheet" href="css/style.css?v=86d9aacd3ce2">
 </head>
 <body>
 <div id="app">
@@ -37,8 +37,84 @@
 <div id="boot" style="position:fixed;left:0;right:0;bottom:22%;text-align:center;color:#ffd66b;font-size:18px;pointer-events:none;z-index:1;letter-spacing:0.1em">読みこみ中…</div>
 <noscript>このゲームはJavaScriptが必要です。</noscript>
 <script>
+// 第109回: 「読みこみ中…」で止まった時に、わけを出す（ES5だけで書く。ゲームが始まったら何もしない）
+(function () {
+  var w = window, d = document, errs = [], box = null, title = '', old = false;
+  var t0 = new Date().getTime(), lastText = '', lastAt = t0;
+  w.kizunaErrors = errs;
+  function now() { return new Date().getTime(); }
+  function add(t) {
+    t = String(t || '').replace(/\s+/g, ' ').slice(0, 200);
+    if (!t) return;
+    for (var i = 0; i < errs.length; i++) if (errs[i] === t) return;
+    if (errs.length < 20) errs.push(t);
+    if (box) draw();
+  }
+  function file(u) { return String(u || '').replace(/^[a-z]+:\/\/[^\/]+\//i, '').replace(/[?#].*$/, ''); }
+  function onError(e) {
+    var el = e && e.target;
+    if (el && el !== w && el.tagName) { add('読みこめないファイル: ' + file(el.src || el.href) + '（' + el.tagName.toLowerCase() + '）'); return; }
+    var m = (e && e.message) || 'エラー';
+    if (e && e.filename) m += '（' + file(e.filename) + ':' + (e.lineno || 0) + '）';
+    add(m);
+  }
+  function onReject(e) {
+    var r = e && e.reason;
+    add('Promise: ' + ((r && r.message) || r));
+  }
+  if (w.addEventListener) {
+    w.addEventListener('error', onError, true);
+    w.addEventListener('unhandledrejection', onReject, false);
+  } else {
+    w.onerror = function (msg, src, line) { add(msg + '（' + file(src) + ':' + line + '）'); };
+  }
+  function started() { return w.kizunaStarted === true || !d.getElementById('boot'); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function draw() {
+    var h = '<div style="font-size:1.25em;color:#ffd66b;margin-bottom:0.4em">' + esc(title) + '</div>';
+    for (var i = 0; i < errs.length && i < 3; i++) h += '<div style="color:#ffb3b3;font-size:0.85em;word-break:break-all">' + esc(errs[i]) + '</div>';
+    h += '<a href="check.html" style="display:inline-block;margin-top:0.6em;padding:0.3em 0.8em;color:#05071a;background:#ffd66b;border-radius:6px;text-decoration:none;font-weight:bold">たしかめのページ（check.html）を開く</a>';
+    box.innerHTML = h;
+  }
+  function report(t, isOld) {
+    if (old) return;
+    if (isOld) old = true;
+    else if (started()) return;
+    title = t;
+    var boot = d.getElementById('boot');
+    if (boot) boot.style.bottom = '62%';
+    if (boot && isOld) boot.style.display = 'none';
+    if (!box) {
+      box = d.createElement('div');
+      box.id = 'boot-why';
+      box.setAttribute('style', 'position:fixed;left:0;right:0;top:42%;max-height:56%;overflow:auto;padding:0 16px;text-align:center;color:#fff;font-size:16px;line-height:1.5;z-index:90');
+      d.body.appendChild(box);
+    }
+    draw();
+  }
+  w.kizunaBootReport = report;
+  function tick() {
+    if (started()) {
+      if (box && !old && box.parentNode) box.parentNode.removeChild(box);
+      return;
+    }
+    var boot = d.getElementById('boot');
+    var text = boot ? boot.textContent : '';
+    if (text !== lastText) { lastText = text; lastAt = now(); }
+    if (!box && now() - t0 >= 20000) {
+      if (errs.length || now() - lastAt > 8000 || now() - t0 > 90000) report('うまく読みこめませんでした');
+    }
+    setTimeout(tick, 1000);
+  }
+  setTimeout(tick, 1000);
+})();
+</script>
+<script nomodule>
+window.kizunaBootReport && window.kizunaBootReport('このブラウザは古いため、遊べません', true);
+</script>
+<script>
   // サイトの 版（タイトル画面に 出す）
-  window.KIZUNA_VERSION = {"v":"d44b3eb16a65","date":"2026-12-01T13:57:05Z"};
+  window.KIZUNA_VERSION = {"v":"86d9aacd3ce2","date":"2026-12-02T12:00:18Z"};
   // 新しい 版に なった 直後など、読みこみに しっぱいしたら 1回だけ 読みこみ直す
   function kizunaBootFail() {
     try { if (sessionStorage.getItem('kizuna_reload')) return; sessionStorage.setItem('kizuna_reload', '1'); } catch (e) {}
@@ -93,7 +169,7 @@
   } catch (e) {
     start();
   }
-})({"v":"d44b3eb16a65","sw":"sw.js?nav=off","pack":true});
+})({"v":"86d9aacd3ce2","sw":"sw.js?nav=off","pack":true});
 </script>
 </body>
 </html>
