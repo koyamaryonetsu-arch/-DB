@@ -2978,6 +2978,25 @@
     if (!caseMailSupported) { host.innerHTML = '<p class="empty-msg">通知メールの表がありません。SETUP_CASE_MAIL.sql を実行してください。</p>'; return; }
     const ov = host; ov.id = 'mailPane';
     const m = Object.assign({}, caseMailSettings);
+    // テストの宛先は、担当者マスター（staff）のアドレスに ✅ を付けて選ぶ＋ほかのアドレス（2026-12-02。10人くらいまで受信の確認をするため）
+    if (!staffList) { try { staffList = await store.fetchStaff(); } catch (e) { staffList = null; } }
+    const ttStaff = () => (staffList || []).filter((x) => x.active !== false && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(x.email || '').trim()))
+      .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0) || String(a.name).localeCompare(String(b.name), 'ja'));
+    const ttHtml = () => {
+      const cur = (m.test_to || []).map((x) => String(x).toLowerCase());
+      const st = ttStaff(), staffMails = st.map((x) => String(x.email).trim().toLowerCase());
+      const extra = cur.filter((x) => staffMails.indexOf(x) === -1);
+      return `<div class="ms-tt-list">${st.length ? st.map((x) => { const em = String(x.email).trim().toLowerCase();
+          return `<label class="ms-tt-item"><input type="checkbox" data-mstt="${escapeHtml(em)}"${cur.indexOf(em) !== -1 ? ' checked' : ''}> ${escapeHtml(x.name)} <span class="ms-tt-mail">${escapeHtml(em)}</span></label>`; }).join('')
+        : '<span class="ms-note">担当者マスターにメールアドレスのある人がいません（☰ → マスター編集 →「担当者」で入れると、ここで選べます）</span>'}</div>
+        <input type="text" id="msTestTo" class="tm-input" value="${escapeHtml(extra.join('、'))}" placeholder="ほかのアドレス（複数は「、」で区切る）">
+        <div class="ms-note">✅ を付けた人と、上の欄のアドレスに送ります（<b id="msTtCount">${cur.length}</b> 人）。10人くらいまでがおすすめです。小山さんの Gmail（送る側）は入れないでください（返信がまた取り込まれるため）。</div>`;
+    };
+    const ttCollect = () => {
+      const split = (v) => String(v || '').split(/[、,，\s\n]+/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+      const picked = Array.from(ov.querySelectorAll('[data-mstt]:checked')).map((el) => el.dataset.mstt);
+      return Array.from(new Set(picked.concat(split((ov.querySelector('#msTestTo') || {}).value))));
+    };
     const fmt = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); };
     const draw = () => {
       const st = caseMailStatus || {};
@@ -2992,18 +3011,20 @@
             <tr><th>今の送るアドレス</th><td><b class="ms-addr">${escapeHtml(snd.addr)}</b>（差出人の名前「菱熱工業」）${snd.note ? `<div class="ms-note">${escapeHtml(snd.note)}</div>` : ''}${st.checked_at ? `<div class="ms-note">GAS が確かめた時刻: ${escapeHtml(fmt(st.checked_at))}</div>` : ''}</td></tr>
             <tr><th>最後に送ったメール</th><td>${st.last_sent_at ? `${escapeHtml(fmt(st.last_sent_at))}　${escapeHtml(st.last_to || '')}<div class="ms-note">${escapeHtml(st.last_subject || '')}</div>` : 'まだありません'}</td></tr>
             <tr><th>モード</th><td>${[['test', '🧪 テスト（全部の案件をテストの宛先だけへ）'], ['live', '🟢 本番（全部の案件・客先へ）'], ['off', '⏸ 止める']].map(([v, l]) => `<label class="ms-radio"><input type="radio" name="msMode" value="${v}"${m.mode === v ? ' checked' : ''}> ${l}</label>`).join('')}</td></tr>
-            <tr><th>テストの宛先</th><td><input type="text" id="msTestTo" class="tm-input" value="${escapeHtml((m.test_to || []).join('、'))}" placeholder="テスト用のメールアドレス（複数は「、」で区切る）"><div class="ms-note">試しの間は、ここにだけ送ります。小山さんの Gmail（送る側）は入れないでください（返信がまた取り込まれるため）。</div></td></tr>
+            <tr><th>テストの宛先</th><td>${ttHtml()}</td></tr>
             <tr><th>テスト劇場</th><td><input type="text" id="msTestTheaters" class="tm-input" value="${escapeHtml((m.test_theaters || []).join('、'))}" placeholder="TOHOシネマズ テスト劇場"><div class="ms-note">テスト劇場の案件は、客先の画面に出しません（そのテスト劇場のアドレスで入った時だけ）。</div></td></tr>
             <tr><th>送り主にしたいアドレス</th><td><input type="text" id="msSender" class="tm-input" value="${escapeHtml(m.sender || '')}" placeholder="例: tc-hvac-desk@ryonetsu.com"><div class="ms-note">Gmail の「設定 → アカウント → 他のアドレスからメールを送信」に登録して確認が済むと、このアドレスで送ります。それまでは小山さんの Gmail から送ります。</div></td></tr>
           </table>
           <div class="ms-save-row"><span class="ms-note">切り替えは5分以内に GAS に伝わります</span><button type="button" class="primary" data-mssave>保存</button></div>`;
     };
     draw();
+    const ttCount = () => { const n = ov.querySelector('#msTtCount'); if (n) n.textContent = ttCollect().length; };
+    ov.addEventListener('change', (e) => { if (e.target.closest('[data-mstt]')) ttCount(); });
+    ov.addEventListener('input', (e) => { if (e.target.id === 'msTestTo') ttCount(); });
     ov.addEventListener('click', async (e) => {
       if (!e.target.closest('[data-mssave]')) return;
-      const split = (v) => String(v || '').split(/[、,，\s\n]+/).map((x) => x.trim()).filter(Boolean);
       const mode = (ov.querySelector('input[name="msMode"]:checked') || {}).value || 'test';
-      const testTo = split(ov.querySelector('#msTestTo').value).map((x) => x.toLowerCase());
+      const testTo = ttCollect();
       const bad = testTo.filter((x) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
       if (bad.length) { K.say('テストの宛先が正しくありません: ' + bad.join('、')); return; }
       const sender = ov.querySelector('#msSender').value.trim().toLowerCase();
