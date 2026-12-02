@@ -2829,7 +2829,7 @@
     if (form && !form.querySelector('.fs-legend')) {
       const lg = document.createElement('div'); lg.className = 'fs-legend col-ryo';
       lg.innerHTML = '<span class="fs-lg fs-lg-ai">🤖 AI が入れる</span><span class="fs-lg fs-lg-sum">📝 AI が要約して入れる</span><span class="fs-lg fs-lg-mail">📨 メールからも入る</span><span class="fs-lg fs-lg-hand">✋ 手で入れる</span><span class="fs-lg fs-lg-cust">🤝 客先が入れる</span>' +
-        '<span class="fs-lg-sep">｜</span><span class="fs-lg-box fs-lg-vis">白い枠＝客先にも見える</span><span class="fs-lg-box fs-lg-in">黄色い枠＝社内だけ</span>' +
+        '<span class="fs-lg-sep">｜</span><span class="fs-lg-box fs-lg-vis">👀＝客先にも見える</span><span class="fs-lg-box fs-lg-in">🔒＝社内だけ</span>' +
         '<span class="fs-lg-sep">｜</span><span class="fs-now fs-hand">✋ 直した</span><span class="fs-now fs-ai">🤖 AI のまま</span><span class="fs-lg-note">＝この案件で最後に入れた人</span>';
       const first = form.querySelector('.form-sec'); if (first) first.parentNode.insertBefore(lg, first);
     }
@@ -4088,7 +4088,7 @@
     const parsed = parseSmartDate(raw);
     if (parsed === null) {
       alert(`${label}の日付が認識できません: ${raw}\n例: 5/28 / 0528 / 2026/5/28（年を省くと今日以降の日。前の日は年まで）`);
-      $(id).focus();
+      openSecOf($(id)); $(id).focus();
       $(id).classList.add('invalid');
       return undefined;
     }
@@ -4204,6 +4204,7 @@
     });
     ['modalDeleteBtn', 'modalDuplicateBtn'].forEach((id) => { if ($(id)) $(id).classList.toggle('hidden', cust); });
     form.classList.toggle('cust-memo-only', cust);
+    applyPanelSections(caseObj, realMode);
     setTimeout(() => $('company').focus(), 50);
   }
   // ===== 案件の書類（見積書・作業申請書）と通知メールの記録（菱熱だけ・TOHO の要望④） =====
@@ -7325,6 +7326,145 @@
     if ($('signupPane')) $('signupPane').classList.add('hidden');
     setTimeout(() => $('loginEmail').focus(), 50);
   }
+  // ===== 人ごとの設定（2026-12-02）: 上のメニュー・☰ その他・会社ボタンの並び、編集パネルの大項目の開き方 =====
+  //  user_prefs の表（SETUP_USER_PREFS.sql）にアカウントごとに残す（どのパソコン・スマホでも同じ）。表が無い時はこのブラウザに残す
+  let userPrefs = {}, userPrefsSupported = false, prefsTimer = null;
+  const prefsLocalKey = () => 'userPrefsV1_' + String((currentUser && currentUser.email) || 'anon').toLowerCase();
+  async function loadUserPrefs() {
+    userPrefs = {}; userPrefsSupported = false;
+    try { userPrefs = JSON.parse(localStorage.getItem(prefsLocalKey()) || '{}') || {}; } catch (e) { userPrefs = {}; }
+    if (store.mode === 'supabase' && currentUser) {
+      try {
+        const { data, error } = await sb.from('user_prefs').select('prefs').eq('email', String(currentUser.email).toLowerCase()).limit(1);
+        if (!error) { userPrefsSupported = true; if (data && data[0] && data[0].prefs && typeof data[0].prefs === 'object') userPrefs = data[0].prefs; }
+      } catch (e) { /* 表が無い時はブラウザの覚えのまま */ }
+    }
+    applyMenuPrefs(); renderCompanyBar();
+  }
+  function saveUserPrefs(patch) {
+    Object.assign(userPrefs, patch);
+    try { localStorage.setItem(prefsLocalKey(), JSON.stringify(userPrefs)); } catch (e) {}
+    if (!userPrefsSupported || !currentUser) return;
+    clearTimeout(prefsTimer);
+    prefsTimer = setTimeout(async () => {
+      try { await sb.from('user_prefs').upsert({ email: String(currentUser.email).toLowerCase(), prefs: userPrefs, updated_at: new Date().toISOString() }, { onConflict: 'email' }); }
+      catch (e) { console.warn('設定を保存できませんでした', e); }
+    }, 500);
+  }
+  // --- 上のメニューと ☰ その他 ---
+  const MENU_TOP_IDS = ['quickCaseBtn', 'newCaseBtn', 'taskBtn', 'calBtn', 'intakeBtn', 'theaterPendingBtn', 'guideBtn', 'mailSetBtn', 'notifyPrefBtn'];
+  let menuHome = null;   // 最初の置き場所（元に戻す時に使う）
+  function menuItems() {
+    const top = MENU_TOP_IDS.map((id) => $(id)).filter(Boolean);
+    const more = Array.from(document.querySelectorAll('#moreMenu .pop-item[id]')).filter((el) => !el.classList.contains('m-proxy') && el.id !== 'menuPrefBtn');
+    return top.concat(more.filter((el) => top.indexOf(el) === -1));
+  }
+  function rememberMenuHome() {
+    if (menuHome) return;
+    menuHome = menuItems().map((el) => ({ id: el.id, parent: el.parentNode, next: el.nextSibling, top: el.classList.contains('hdr-btn') }));
+  }
+  function setMenuPlace(el, top) { el.classList.toggle('hdr-btn', top); el.classList.toggle('pop-item', !top); }
+  function applyMenuPrefs() {
+    rememberMenuHome();
+    // いったん最初の置き場所に戻す（後ろから戻すと、元の並びになる）
+    menuHome.slice().reverse().forEach((h) => { const el = $(h.id); if (!el) return; h.parent.insertBefore(el, h.next && h.next.parentNode === h.parent ? h.next : null); setMenuPlace(el, h.top); });
+    const p = userPrefs.menu;
+    let grp = $('morePrefGroup');
+    if (p && (Array.isArray(p.top) || Array.isArray(p.more))) {
+      const hdrBefore = $('modeCloseBtn');
+      (p.top || []).forEach((id) => { const el = $(id); if (!el || el.id === 'moreMenuBtn') return; hdrBefore.parentNode.insertBefore(el, hdrBefore); setMenuPlace(el, true); });
+      if (!grp) { grp = document.createElement('div'); grp.id = 'morePrefGroup'; grp.className = 'pop-group'; const mOnly = $('moreMenu').querySelector('.pop-group.m-only'); $('moreMenu').insertBefore(grp, mOnly ? mOnly.nextSibling : $('moreMenu').firstChild); }
+      (p.more || []).forEach((id) => { const el = $(id); if (!el) return; grp.appendChild(el); setMenuPlace(el, false); });
+    }
+    // 上から ☰ に移したボタンは、スマホ用の写し（m-proxy）を出さない（同じものが2つ出るため）
+    document.querySelectorAll('#moreMenu .m-proxy').forEach((px) => { const o = $(px.dataset.proxy); px.classList.toggle('pref-dup', !!(o && o.classList.contains('pop-item'))); });
+    hideEmptyToolbarGroups();
+  }
+  // --- 会社ボタン ---
+  function companyPlaces() {
+    const names = companyNames(), p = userPrefs.companies || {};
+    const order = Array.isArray(p.order) ? p.order : [], more = new Set(Array.isArray(p.more) ? p.more : []);
+    const idx = (n) => { const i = order.indexOf(n); return i === -1 ? 1000 + names.indexOf(n) : i; };
+    const sorted = names.slice().sort((a, b) => idx(a) - idx(b));
+    return { top: sorted.filter((n) => !more.has(n)), more: sorted.filter((n) => more.has(n)) };
+  }
+  // --- 並び替えの画面（☰ →「⚙ メニュー・会社の並び替え」） ---
+  function openMenuPrefs() {
+    const K = window.KARTE;
+    const label = (el) => { const c = el.cloneNode(true); c.querySelectorAll('.tp-badge, .ms-badge, [id$="Badge"]').forEach((x) => x.remove()); return (c.textContent || '').replace(/\s+/g, ' ').trim() || el.id; };
+    const usable = (el) => !(el.classList.contains('col-ryo') && !isPrivileged(currentUser));
+    const items = menuItems().filter(usable);
+    const L = { top: items.filter((el) => el.classList.contains('hdr-btn')).map((el) => ({ id: el.id, text: label(el), off: el.classList.contains('hidden') })),
+      more: items.filter((el) => el.classList.contains('pop-item')).map((el) => ({ id: el.id, text: label(el), off: false })) };
+    const cp = companyPlaces();
+    const C = { top: cp.top.map((n) => ({ id: n, text: companyAbbr(n) + (companyAbbr(n) !== n ? '（' + n + '）' : '') })), more: cp.more.map((n) => ({ id: n, text: companyAbbr(n) + (companyAbbr(n) !== n ? '（' + n + '）' : '') })) };
+    let ov = $('menuPrefOv'); if (ov) ov.remove();
+    ov = document.createElement('div'); ov.id = 'menuPrefOv'; ov.className = 'recat-ov';
+    const listHtml = (kind, key, arr, other) => `<ol class="mp-list" data-mpk="${kind}:${key}">${arr.map((x, i) => `<li data-mpid="${escapeHtml(x.id)}"><span class="mp-tx">${escapeHtml(x.text)}${x.off ? ' <i class="mp-off">（今は出ていない時）</i>' : ''}</span>
+        <span class="mp-btns"><button type="button" data-mp="up" ${i === 0 ? 'disabled' : ''} aria-label="上へ">↑</button><button type="button" data-mp="down" ${i === arr.length - 1 ? 'disabled' : ''} aria-label="下へ">↓</button><button type="button" data-mp="move" title="${other}へ移す">${other}へ</button></span></li>`).join('') || '<li class="mp-empty">（なし）</li>'}</ol>`;
+    const draw = () => {
+      ov.innerHTML = `<div class="recat-panel mp-panel" role="dialog" aria-modal="true" aria-labelledby="mpTitle">
+        <h2 id="mpTitle">⚙ メニュー・会社の並び替え</h2>
+        <p class="ms-note">↑↓ で並べ替え、「☰へ」「上へ」で置き場所を変えます。この設定は <b>${escapeHtml(currentUser.email)}</b> だけのもので、${userPrefsSupported ? 'どのパソコン・スマホでも同じ並びになります' : 'このブラウザに残します（SETUP_USER_PREFS.sql の後は、どの端末でも同じになります）'}。</p>
+        <div class="mp-cols">
+          <div><h3>上のメニュー</h3>${listHtml('m', 'top', L.top, '☰')}</div>
+          <div><h3>☰ その他の中</h3>${listHtml('m', 'more', L.more, '上')}</div>
+          <div><h3>会社ボタン（上に出す）</h3>${listHtml('c', 'top', C.top, 'ほか')}</div>
+          <div><h3>会社ボタン（「ほかの会社 ▾」の中）</h3>${listHtml('c', 'more', C.more, '上')}</div>
+        </div>
+        <div class="recat-foot"><button type="button" data-mp-reset>最初の並びに戻す</button><span style="flex:1"></span><button type="button" data-mp-cancel>やめる</button><button type="button" class="primary" data-mp-save>保存</button></div></div>`;
+    };
+    draw(); document.body.appendChild(ov);
+    ov.addEventListener('click', (e) => {
+      if (e.target === ov || e.target.closest('[data-mp-cancel]')) { ov.remove(); return; }
+      if (e.target.closest('[data-mp-reset]')) { saveUserPrefs({ menu: null, companies: null }); applyMenuPrefs(); renderCompanyBar(); ov.remove(); showToastLite('最初の並びに戻しました'); return; }
+      if (e.target.closest('[data-mp-save]')) {
+        saveUserPrefs({ menu: { top: L.top.map((x) => x.id), more: L.more.map((x) => x.id) }, companies: { order: C.top.concat(C.more).map((x) => x.id), more: C.more.map((x) => x.id) } });
+        applyMenuPrefs(); renderCompanyBar(); ov.remove(); showToastLite('並びを保存しました'); return;
+      }
+      const b = e.target.closest('[data-mp]'); if (!b) return;
+      const li = b.closest('li[data-mpid]'), [kind, key] = b.closest('[data-mpk]').dataset.mpk.split(':');
+      const S = kind === 'm' ? L : C, arr = S[key], i = arr.findIndex((x) => x.id === li.dataset.mpid);
+      if (b.dataset.mp === 'up' && i > 0) arr.splice(i - 1, 0, arr.splice(i, 1)[0]);
+      else if (b.dataset.mp === 'down' && i < arr.length - 1) arr.splice(i + 1, 0, arr.splice(i, 1)[0]);
+      else if (b.dataset.mp === 'move') S[key === 'top' ? 'more' : 'top'].push(arr.splice(i, 1)[0]);
+      draw();
+    });
+  }
+  // --- 編集パネルの大項目（折りたたみ・前回の開き方を覚える） ---
+  const SEC_DEFAULT_OPEN = { basic: true };
+  function applyPanelSections(caseObj, mode) {
+    const secs = document.querySelectorAll('#caseForm .form-sec[data-sec]');
+    const full = mode === 'full';
+    const po = userPrefs.panelOpen || {};
+    secs.forEach((sec) => {
+      const k = sec.dataset.sec;
+      let open = !full ? true : (Object.prototype.hasOwnProperty.call(po, k) ? !!po[k] : !!SEC_DEFAULT_OPEN[k]);
+      if (full && !caseObj && (k === 'basic' || k === 'content')) open = true;   // 新しく登録する時は、基本と内容は開いておく
+      sec.classList.toggle('sec-closed', !open);
+    });
+    const tools = $('secTools'); if (tools) tools.classList.toggle('hidden', !full);
+  }
+  function setSecOpen(sec, open, remember) {
+    sec.classList.toggle('sec-closed', !open);
+    if (remember && modalMode === 'full') saveUserPrefs({ panelOpen: Object.assign({}, userPrefs.panelOpen || {}, { [sec.dataset.sec]: open }) });
+  }
+  function openSecOf(el) { const sec = el && el.closest && el.closest('.form-sec.sec-closed'); if (sec) setSecOpen(sec, true, false); }
+  document.addEventListener('click', (e) => {
+    const h = e.target.closest('#caseForm .form-sec[data-sec] > .form-sec-h');
+    if (h) { const sec = h.parentNode; setSecOpen(sec, sec.classList.contains('sec-closed'), true); return; }
+    const all = e.target.closest('[data-secall]');
+    if (all) {
+      const open = all.dataset.secall === 'open', po = Object.assign({}, userPrefs.panelOpen || {});
+      document.querySelectorAll('#caseForm .form-sec[data-sec]').forEach((sec) => { sec.classList.toggle('sec-closed', !open); po[sec.dataset.sec] = open; });
+      if (modalMode === 'full') saveUserPrefs({ panelOpen: po });
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    const h = e.target.closest && e.target.closest('#caseForm .form-sec[data-sec] > .form-sec-h');
+    if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); h.click(); }
+  });
+
   function showApp() {
     document.body.classList.remove('booting');
     $('loginScreen').classList.add('hidden');
@@ -7342,6 +7482,7 @@
     requestAnimationFrame(fitTableHeight); // 表の高さを画面の残りに合わせる
     loadMyAccount();
     loadStaff();
+    loadUserPrefs();   // 人ごとのメニュー・会社の並び・パネルの開き方（2026-12-02）
     // 「タスク管理」ボタンの件数に個人タスクも入れるため、ログイン時に読み込んでおく
     if (isPrivileged(currentUser)) {
       store.fetchPersonalTasks().then((map) => { personalTasks = map || {}; updateTaskBadge(); }).catch(() => {});
@@ -7393,9 +7534,14 @@
     const bar = $('companyBar');
     if (!bar) return;
     let html = `<button type="button" class="rperson-btn co-btn${companyFilter.size === 0 ? ' active' : ''}" data-co="">全社</button>`;
-    html += companyNames().map((n) =>
-      `<button type="button" class="rperson-btn co-btn${companyFilter.has(n) ? ' active' : ''}" data-co="${escapeHtml(n)}">${escapeHtml(companyAbbr(n))}</button>`
-    ).join('');
+    // 並びと「ほかの会社 ▾」に入れる会社は、人ごとの設定（☰ →「⚙ メニュー・会社の並び替え」）
+    const cp = companyPlaces();
+    const chip = (n) => `<button type="button" class="rperson-btn co-btn${companyFilter.has(n) ? ' active' : ''}" data-co="${escapeHtml(n)}">${escapeHtml(companyAbbr(n))}</button>`;
+    html += cp.top.map(chip).join('');
+    if (cp.more.length) {
+      const on = cp.more.filter((n) => companyFilter.has(n));
+      html += `<span class="co-more-wrap"><button type="button" class="rperson-btn co-more-btn${on.length ? ' active' : ''}" data-comore aria-haspopup="true">${on.length ? escapeHtml(on.map(companyAbbr).join('・')) : 'ほかの会社'} ▾</button><span class="co-more-pop hidden">${cp.more.map(chip).join('')}</span></span>`;
+    }
     bar.innerHTML = html;
   }
   function renderRPersonBar() {
@@ -8183,7 +8329,7 @@
     newTheaterOk = '';
     if (isPrivileged(currentUser)) {
       const rerr = rPersonError($('rPerson').value.trim(), modalOrigRPerson);
-      if (rerr) { window.KARTE.say(rerr); $('rPerson').focus(); return; }
+      if (rerr) { window.KARTE.say(rerr); openSecOf($('rPerson')); $('rPerson').focus(); return; }
     }
     if (!isPrivileged(currentUser)) {
       // 客先は新しい案件を作れない。開いた案件の「自社のメモ」だけ保存する
@@ -8445,6 +8591,8 @@
     refresh();
   });
   $('companyBar').addEventListener('click', (e) => {
+    const mb = e.target.closest('[data-comore]');
+    if (mb) { e.stopPropagation(); const pop = mb.parentNode.querySelector('.co-more-pop'); if (pop) pop.classList.toggle('hidden'); return; }
     const b = e.target.closest('[data-co]');
     if (!b) return;
     const v = b.dataset.co;
@@ -8457,6 +8605,8 @@
     refresh();
   });
 
+  document.addEventListener('click', (e) => { if (!e.target.closest('.co-more-wrap')) document.querySelectorAll('.co-more-pop').forEach((p) => p.classList.add('hidden')); });
+  if ($('menuPrefBtn')) $('menuPrefBtn').addEventListener('click', () => { closePopovers(); openMenuPrefs(); });
   // ===== 表の表示倍率（PC/スマホ共通・localStorage記憶。ブラウザのズームとは別） =====
   const ZOOM_KEY = 'tableZoomV1';
   const ZOOM_MIN = 0.5, ZOOM_MAX = 1.5, ZOOM_STEP = 0.1;
