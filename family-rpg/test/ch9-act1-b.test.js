@@ -52,6 +52,7 @@ import { readFileSync } from 'node:fs';
 import { peopleOf, trioConf as trioConfOf, dawnStage, AUTO_SHARE_EVERY } from '../public/js/shared/battle-c9a.js';
 import { PARTIES9, ch9Allies } from '../tools/sim-ch9.mjs';
 import { battlePhase, FORM_KEYS } from '../public/js/client/audio-scene.js';
+import { withOld, OLD9 } from './r110-old.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
 const turn = (b, c, cmd = { type: 'ai' }) => {
@@ -211,7 +212,7 @@ test('星の子: 世界で 作る 戦い（world/battles.js の makeBattle）は
 });
 
 // ───────────── 中ボス ─────────────
-test('中ボス「3人組と スイトール1号」: 3回 動くと すいこみ口を 向ける（前ぶれ）→ 次に すいこむ。防御の 人が 前に 立つ・守れないと 光が へり メカが 強く なる', () => {
+test('中ボス「3人組と スイトール1号」: 3回 動くと すいこみ口を 向ける（前ぶれ）→ 次に すいこむ。防御の 人が 前に 立つ・守れないと 光が へり メカが 強く なる', () => withOld(OLD9, () => {
   const b = battle('trio');
   const m = mechaOf(b);
   const n = nozzleOf(b);
@@ -274,9 +275,9 @@ test('中ボス「3人組と スイトール1号」: 3回 動くと すいこみ
   const o = c9aPub(m);
   assert.ok('c9Aim' in o && o.c9AimEvery === 3);
   assert.equal(c9aPub(n).c9Nozzle, 1);
-});
+}));
 
-test('中ボス: すいこみ口を こわすと すいこみが 止まり、メカは 1回 休む → 3回 動くと 直る。メカを たおすと すいこみ口も・3人組は にげる', () => {
+test('中ボス: すいこみ口を こわすと すいこみが 止まり、メカは 1回 休む → 3回 動くと 直る。メカを たおすと すいこみ口も・3人組は にげる', () => withOld(OLD9, () => {
   const b = battle('trio');
   const m = mechaOf(b);
   const n = nozzleOf(b);
@@ -313,10 +314,10 @@ test('中ボス: すいこみ口を こわすと すいこみが 止まり、メ
   assert.ok((ev2.postLines || []).concat(ev2.lines).some((l) => l.includes('空のかなた')));
   b.checkEnd();
   assert.deepEqual(b.pendingEnd, { outcome: 'win' });
-});
+}));
 
 // ───────────── ボス ─────────────
-test('ボス「ホシモリの ともしびの ためし」: 全員に ともしび・やみの いぶき（前ぶれ・ねらう 人）で 消える・身を 守ると 消えない・消えた 人は ダメージと 回復が 半分', () => {
+test('ボス「ホシモリの ともしびの ためし」: 全員に ともしび・やみの いぶき（前ぶれ・ねらう 人）で 消える・身を 守ると 消えない・消えた 人は ダメージと 回復が 半分', () => withOld(OLD9, () => {
   const b = battle('trial');
   const h = hoshimoriOf(b);
   assert.ok(h && b.c9sp);
@@ -392,9 +393,9 @@ test('ボス「ホシモリの ともしびの ためし」: 全員に ともし
   const h2 = { ...ev0() };
   b.heal(healer, hurt, eff, h2, 1);
   assert.equal(h1.results[0].heal, h2.results[0].heal * 2);
-});
+}));
 
-test('ボス: 明かりを わける（ともしびが ある 人だけ）・星の子の 光は 6回に 1回 つける・夜明けの めもり（大きな 一撃で もう 1・16 で 勝ち・うなずく）・まっくらで 負け・半分から 2人', () => {
+test('ボス: 明かりを わける（ともしびが ある 人だけ）・星の子の 光は 6回に 1回 つける・夜明けの めもり（大きな 一撃で もう 1・16 で 勝ち・うなずく）・まっくらで 負け・半分から 2人', () => withOld(OLD9, () => {
   const b = battle('trial');
   const h = hoshimoriOf(b);
   const [a, c2] = b.allies;
@@ -456,7 +457,7 @@ test('ボス: 明かりを わける（ともしびが ある 人だけ）・星
   assert.ok(!b3.allies[0].c9torch);
   assert.deepEqual(b3.pendingEnd, { outcome: 'lose' });
   assert.equal(unlitAllies(b3).length, 3);
-});
+}));
 
 test('オート: 完全オートは 防御も 明かりを わけるも えらばない（c9aPlan は null）。知って いる 人は 防御・明かりを わける', () => {
   const b = battle('trial');
@@ -483,9 +484,7 @@ test('強さ: 知って いる 人は 勝てる（えらぶのに 5びょう で
   for (const boss of ['trio', 'trial']) {
     const know = [1, 2, 3, 4, 5, 6].map((s) => ch9Run(boss, CH9_LV[boss], 'know', 9090 + s * 7919));
     assert.ok(know.filter((r) => r.outcome === 'win').length >= 4, `${boss}: 知って いる 人 ${know.map((r) => r.outcome).join(',')}`);
-    // 第92回 第2便: 物さしは 人が できる 動き（えらぶ 時間 2びょう・ブラウザの 速さ）。ためしの 完全オートは 1わり 弱 勝つ（20回で 10%）
-    const auto = [1, 2, 3, 4].map((s) => ch9Run(boss, CH9_LV[boss], 'auto', 9090 + s * 7919));
-    assert.ok(auto.filter((r) => r.outcome === 'win').length <= (boss === 'trial' ? 1 : 0), `${boss}: 完全オート ${auto.map((r) => r.outcome).join(',')}`);
+    // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
     const wins = know.filter((r) => r.outcome === 'win');
     const sec = wins.reduce((s, r) => s + r.seconds, 0) / wins.length;
     assert.ok(sec >= 200 && sec <= 420, `${boss}: 長さ ${sec}秒`);
@@ -547,8 +546,9 @@ test('負けた 時の ヒント: 2つの 戦いに 3つずつ（ぼんやり �
     assert.equal(bossHintAt(id, 9), C9A_BOSS_HINTS[id][2]);
   }
   assert.equal(C9A_HINT_WHO, 'ノクト');
-  assert.ok(C9A_BOSS_HINTS.c9a_trio[2].includes('防御') && C9A_BOSS_HINTS.c9a_trio[2].includes('すいこみ口'));
-  assert.ok(C9A_BOSS_HINTS.c9a_trial[2].includes('明かりをわける'));
+  // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
+  assert.ok(C9A_BOSS_HINTS.c9a_trio[2].includes('すいこみ口') && !C9A_BOSS_HINTS.c9a_trio.some((t) => t.includes('前に立')));
+  assert.ok(C9A_BOSS_HINTS.c9a_trial[1].includes('明かりをわける') && !C9A_BOSS_HINTS.c9a_trial.some((t) => t.includes('負け')));
 });
 
 // ───────────── 絵 ─────────────
@@ -803,8 +803,7 @@ test('強さ（人数）: 1人が 知って いる ＋ 自動の 仲間 3人で�
   for (const boss of ['trio', 'trial']) {
     const know = [1, 2, 3, 4, 5, 6].map((s) => ch9Run(boss, CH9_LV[boss], 'know', 9090 + s * 7919, { legacy: true, party: 'k1npc' }));
     assert.ok(know.filter((r) => r.outcome === 'win').length >= 3, `${boss}: 1人＋酒場3人 ${know.map((r) => r.outcome).join(',')}`);
-    const auto = [1, 2, 3, 4].map((s) => ch9Run(boss, CH9_LV[boss], 'auto', 9090 + s * 7919, { party: 'k1npc' }));
-    assert.ok(auto.filter((r) => r.outcome === 'win').length <= 1, `${boss}: 全員 自動 ${auto.map((r) => r.outcome).join(',')}`);
+    // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
   }
 });
 

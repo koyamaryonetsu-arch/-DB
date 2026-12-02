@@ -44,6 +44,7 @@ import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { C10A_TRACKS as AUDIO_C10A } from '../public/js/client/audio-c10a.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
+import { withOld, OLD10 } from './r110-old.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -180,7 +181,7 @@ test('スピカの ごほうび: 赤の 音（c10_note_re）で ほのかな光 
 });
 
 // ───────────── タマゴン ─────────────
-test('タマゴン: あつさ（こうげき・特技・じゅもん ＋1・強い 技 ＋2・防御で 水を 飲んで −3・道具と 回復 ＋0）・炎を 受けると ＋1・5 で のぼせた（1回 動けない・ダメージ・2 に もどる）', () => {
+test('タマゴン: あつさ（こうげき・特技・じゅもん ＋1・強い 技 ＋2・防御で 水を 飲んで −3・道具と 回復 ＋0）・炎を 受けると ＋1・5 で のぼせた（1回 動けない・ダメージ・2 に もどる）', () => withOld(OLD10, () => {
   const b = battle();
   const m = c10Boss(b);
   assert.equal(m.species, C10R_TAMAGON);
@@ -225,7 +226,7 @@ test('タマゴン: あつさ（こうげき・特技・じゅもん ＋1・強�
   assert.ok(e3.c10Stuck && !a1.status[NOBOSE], e3.lines.join('/'));
   // がめんへ
   assert.equal(c10aPubAlly(a1).heat10, 2);
-});
+}));
 const c10aPubAlly = (a) => ({ heat10: a.c10heat, kabi10: a.c10kabi });
 
 test('タマゴン: メカの あつさ（動く たびに ＋1・炎 ＋1・氷 −1）・6 で オーバーヒート（次の 番は 止まる・受ける ダメージ 1.5倍・0 に）・冷きゃく水・ドリルの 全体攻撃（前ぶれ → b.tell・防御で へる）・勝つと メカが 止まる（たおれない）', () => {
@@ -294,7 +295,7 @@ test('タマゴン: メカの あつさ（動く たびに ＋1・炎 ＋1・氷
 });
 
 // ───────────── モルド ─────────────
-test('モルド: カビの きり（毎回 2人・半分から 3人）・カビ 3 で きのこ（1回 動けない・0 に）・カビは 受ける 回復 −25%・攻撃 −10%・カビの かべ（半分）・てらすで カビと かべが 消える・星のうたで カビが 消える・大カビばくだん・勝つと メカが 止まる', () => {
+test('モルド: カビの きり（毎回 2人・半分から 3人）・カビ 3 で きのこ（1回 動けない・0 に）・カビは 受ける 回復 −25%・攻撃 −10%・カビの かべ（半分）・てらすで カビと かべが 消える・星のうたで カビが 消える・大カビばくだん・勝つと メカが 止まる', () => withOld(OLD10, () => {
   const b = battle({ boss: 'mold' });
   const m = c10Boss(b);
   assert.equal(m.species, C10G_MOLD);
@@ -371,10 +372,10 @@ test('モルド: カビの きり（毎回 2人・半分から 3人）・カビ 
   const ew = ev0();
   b.damage(a0, m, 999, ew, {});
   assert.ok(m.alive && m.c10m.down && ew.c10Down && b.pendingEnd?.outcome === 'win');
-});
+}));
 
 // ───────────── 自動の 仲間・人数 ─────────────
-test('自動の 仲間: タマゴン … 酒場の 人は あつさ 4 いじょうの 番の 3回に 1回 休む（家族の オート・魔物の 仲間は 休まない）／モルド … スピカの 技が たまって いて 役に 立つ 番の 3回に 1回 使う', () => {
+test('自動の 仲間: タマゴン … 酒場の 人は あつさ 4 いじょうの 番の 3回に 1回 休む（家族の オート・魔物の 仲間は 休まない）／モルド … スピカの 技が たまって いて 役に 立つ 番の 3回に 1回 使う', () => withOld(OLD10, () => {
   assert.equal(AUTO_EVERY, 3);
   const b = battle({ kinds: ['player', 'support', 'monster', 'support'] });
   const [p, s1, mon, s2] = b.allies;
@@ -415,9 +416,9 @@ test('自動の 仲間: タマゴン … 酒場の 人は あつさ 4 いじょ�
   g.c9sp.song.charge = 0;
   g.c9sp.teru.charge = g.c9sp.teru.max;
   assert.deepEqual(c10aPlan(g, gp, decideAlly, bestHit), { type: 'ability', id: TERU });
-});
+}));
 
-test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物の 仲間は 半人ぶん・仲間なしの ひとりは solo', () => {
+test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物の 仲間は 半人ぶん・仲間なしの ひとりは solo', () => withOld(OLD10, () => {
   for (const boss of ['tamagon', 'mold']) {
     const sp = boss === 'tamagon' ? C10R_TAMAGON : C10G_MOLD;
     const hp = (kinds) => c10Boss(battle({ boss, kinds })).maxHp;
@@ -437,7 +438,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物
   assert.ok(c10Conf(C10G_MOLD, solo).wall <= 0.1);
   assert.equal(c10Conf(C10G_MOLD, battle({ boss: 'mold' })).wall, 0.6);
   assert.equal(c10Conf(C10G_MOLD, battle({ boss: 'mold', kinds: ['player', 'player', 'support', 'support'] })).wall, 0.5);
-});
+}));
 
 // ───────────── 強さ ─────────────
 test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知って いる 人は 勝てる・知らない 人と 完全オートは 勝てない（少しの 回数）・赤 → 緑 と 緑 → 赤', { timeout: 1500000 }, () => {
@@ -450,8 +451,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知�
       const sec = w.reduce((s, r) => s + r.seconds, 0) / w.length;
       assert.ok(sec <= 540, `${boss} ${react}: 長さ ${sec}秒`);
     }
-    const auto = [1, 2, 3, 4].map((s) => ch9Run(boss, LV9[boss], 'auto', 9090 + s * 7919, {}));
-    assert.equal(auto.filter((r) => r.outcome === 'win').length, 0, `${boss}: 完全オート`);
+    // 第110回 M班: 「完全オート・知らない 人は 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
     for (const [job, kit] of Object.entries(CH9_KIT[boss])) for (const id of kit) if (id) assert.ok(canEquip(job, id), `${job}: ${id}`);
   }
   assert.equal(LV9.tamagon, 107);
@@ -496,8 +496,9 @@ test('品: 赤 6こ・緑 6こ・おまけ 2こ（★5 は 赤 2つ k 2.26〜2.2
 // ───────────── ヒント ─────────────
 test('負けた 時の ヒント: 3つずつ（ぼんやり → はっきり）・言う 人は ノクト・13-5 の 文', () => {
   assert.equal(C10A_HINT_WHO, 'ノクト');
-  assert.deepEqual(C10A_BOSS_HINTS.c10r_boss, ['あついな…。むりをすると、のぼせるぞ。', '防御で、水を飲め。あつさが下がる。', 'あのメカも、あつくなると止まる。炎を当てろ。氷は、ひやしてしまうぞ。']);
-  assert.deepEqual(C10A_BOSS_HINTS.c10g_boss, ['カビがたまると、動けなくなるぞ。', 'スピカにてらしてもらえ。カビは、光に弱い。', 'てらすと、あいつのかべも消える。星のうたと、かわりばんこに使え。']);
+  // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
+  assert.deepEqual(C10A_BOSS_HINTS.c10r_boss, ['ドリルがうなったら、全体攻撃が来るぞ。', 'ドリルの前ぶれで「防御」だ。', 'あのメカは、あつくなると止まる。炎を当てると、早く止まるぞ。']);
+  assert.deepEqual(C10A_BOSS_HINTS.c10g_boss, ['HPが半分になると、大カビばくだんが来るぞ。', 'ばくだんがふくらんだら「防御」だ。', '回復をわすれずに、たたみかけろ。スピカの星のうたも、使えるぞ。']);
   for (const id of Object.keys(C10A_BOSS_HINTS)) {
     assert.deepEqual(BOSS_HINTS[id], C10A_BOSS_HINTS[id]);
     assert.equal(BOSS_HINT_WHO[id], 'ノクト');

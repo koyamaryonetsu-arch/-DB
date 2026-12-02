@@ -39,7 +39,9 @@ export const C10D_NEW_ART = [C10D_SHARD, C10D_SHARD_S];
 //   regen … まくが ある 間、動く たびに 最大HPの この わりあい 回復（鏡の ひびが なおる。鳴らさずに たたき続けても 勝ちにくい）
 //   few … 人数（家族の キャラの 数）で 合わせる [1人, 2人, 3人, 4人, 5人]（hp・atk）。solo … 仲間なしの ひとり。monK … 魔物の 仲間 1体ごと
 //   bare … 仲間なしの 家族 2人・3人だけ [2人, 3人]（few より 先に きく。battle-c10a.js の c10Pick）
-const GATE = (o) => ({ kind: 'gate', open: 3, veilK: 0.2, regen: 0.04, shift: 0, mark: 0, markK: 0.6, ...o });
+// 第110回 M班: 門の 番人の しくみを 外した（docs/plan-r110-power.md の 4）… veil false … 色の まくを まとわない（まくで かたく ならない・
+//   まくで 回復 しない・まとい直さない・色を うつさない。「音を鳴らす」も 出さない）。ふつうの 技で ふつうに 戦う
+const GATE = (o) => ({ kind: 'gate', open: 3, veilK: 0.2, regen: 0.04, shift: 0, mark: 0, markK: 0.6, ...o, veil: false });
 
 export const MONSTERS_C10D = {
   // ── 門 1: かがみの番兵（れんしゅう）──
@@ -91,10 +93,12 @@ export const MONSTERS_C10D = {
     drops: { boss: ['c10db_hand_mirror'], bonus: ['limit_stone'] },
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, light: 0.6, dark: 1.1 },
     c10d: {
+      // 第110回 M班: しくみは「音を鳴らす」 1つ だけ・使うと 有利 くらい（docs/plan-r110-power.md の 4）
+      //   veilK 0.2 → 0.5（まくが ある 間も 半分 通る ＝ 鳴らさなくても 勝てる。鳴らすと 有利）・うつし身を 出さない（copy.at 0）
       kind: 'mirror',
-      colors: 2, window: 2, open: 4, veilK: 0.2,
+      colors: 2, window: 2, open: 4, veilK: 0.5,
       measure: { every: 4, first: 3, mult: 1.9, guardCut: 0.35 },
-      copy: { at: 0.5, hp: 0.4, atk: 0.55 },
+      copy: { at: 0, hp: 0.4, atk: 0.55 },
       // 人数で 合わせる [1人, 2人, 3人, 4人, 5人]: hp・atk・colors（まくの 色の 数）・window（2色めまでの ミラーレの 動く 回数）・measureK（光を はかるの 強さ）
       //   1人 … まくが 1色。2人 … 2色だが もどるまで 4回
       //   第101回 R2班: 2人〜5人を 合わせ直し（人が 1人ずつ べつの 手で はかる 道具）。4人・5人は まくが われて いる 間（open）を のばして 短く

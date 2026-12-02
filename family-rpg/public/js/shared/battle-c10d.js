@@ -77,7 +77,7 @@ export function c10dConf(species, b = null) {
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;
   return {
     kind: c.kind,
-    veilK: c.veilK ?? 0.2, regen: pick('regen', c.regen || 0), open: pick('open', c.open ?? 3), shift: c.shift || 0, mark: pick('mark', c.mark || 0), markK: c.markK ?? 0.6,
+    veil: c.veil ?? true, veilK: c.veilK ?? 0.2, regen: pick('regen', c.regen || 0), open: pick('open', c.open ?? 3), shift: c.shift || 0, mark: pick('mark', c.mark || 0), markK: c.markK ?? 0.6,
     colors: pick('colors', c.colors ?? 1), window: pick('window', c.window ?? 2),
     measure: { every: 4, first: 3, mult: 2.6, guardCut: 0.35, ...(c.measure || {}), mult: (c.measure?.mult ?? 2.6) * pick('measureK', 1) },
     copy: { at: 0.5, hp: 0.4, atk: 0.55, ...(c.copy || {}) },
@@ -119,9 +119,11 @@ export function setupC10d(b, lines) {
   // 人が えらんで いる 間は、敵も 味方も 時間を 止める（battle.js の tick。前の 幕の ボスと おなじ）
   b.tellAll = true;
   b.mechBoss = true;
+  // 第110回 M班: まくを まとわない 門（veil false）だけの 戦いでは「音を鳴らす」を 出さない
+  const ring = !!mir || gates.some((e) => c10dConf(e.species, b).veil);
   for (const a of b.allies) {
     hide(a, '_b10d', b);
-    if (!a.abilities.includes(NARASU)) a.abilities = [NARASU, ...a.abilities];
+    if (ring && !a.abilities.includes(NARASU)) a.abilities = [NARASU, ...a.abilities];
   }
   if (mir) setupMirror(b, mir, lines);
   else setupGates(b, gates, lines);
@@ -161,13 +163,14 @@ function setupGates(b, gates, lines) {
     e.c10v = { base: e.name, colors: [], last: [], rung: [], open: 0, acts: 0, shiftLeft: cf.shift, markLeft: cf.mark, markAim: null, breaks: 0 };
   }
   for (const e of gates) {
-    e.c10v.colors = freshColors(b, e, 1);
+    if (c10dConf(e.species, b).veil) e.c10v.colors = freshColors(b, e, 1);
     rename(e);
   }
   const g = gates[0];
+  const veil = gates.some((e) => veiled(e));
   lines.push(
     `${g.c10v.base}「ここは、星の階段の門。光の音を持たぬ者は、通さぬ。」`,
-    `（${gates.map((e) => `${e.name}`).join('・')}…！体の色と同じ色の「音を鳴らす」で、まくがわれる！）`,
+    veil ? `（${gates.map((e) => `${e.name}`).join('・')}…！体の色と同じ色の「音を鳴らす」で、まくがわれる！）` : `（${gates.map((e) => `${e.name}`).join('・')}が、立ちはだかった！）`,
   );
 }
 function setupMirror(b, m, lines) {
@@ -334,7 +337,7 @@ function mirrorTurn(b, c, ev, stuck) {
     }
   }
   // うつし身（HPが 半分を 切ると 1回）
-  if (!v.copyDone && c.hp <= c.maxHp * cf.copy.at) {
+  if (!v.copyDone && cf.copy.at > 0 && c.hp <= c.maxHp * cf.copy.at) {
     v.copyDone = true;
     spawnCopy(b, c, ev, cf);
   }
@@ -684,6 +687,8 @@ export function c10dPub(c, b = c?._b10d) {
   if (!st || !v) return o;
   o.c10Kind = st.kind;
   o.veil10 = v.colors.slice();
+  // 第110回 M班: veilOn10 0 … まくを まとわない 門
+  o.veilOn10 = c10dConf(c.species, b).veil ? 1 : 0;
   o.open10 = v.open > 0 ? v.open : 0;
   o.base10 = v.base;
   if (st.kind === 'mirror') {

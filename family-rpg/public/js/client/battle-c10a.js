@@ -132,9 +132,15 @@ export function c10Html(c, allies = []) {
       tx = `${hot.map((a) => a.name).join('と')}があつい！「防御」で休もう`;
       cls += ' warn';
     } else if (on >= max - 2) tx = 'あと少しでオーバーヒート！炎を当てよう';
-    else tx = 'あつくなったら休もう。メカは、炎であつくしよう';
+    else tx = c.heatOn === 0 ? 'メカは、炎であつくすると止まる！' : 'あつくなったら休もう。メカは、炎であつくしよう';
   } else {
     cls += ' mold';
+    if (c.wallOn === 0) {
+      // 第110回 M班: かべ・カビが ない 形
+      row = c.half ? 'HPが半分：大カビばくだんに気をつけよう' : 'モルドとカビカビ号';
+      if (c.c10Down) { tx = 'メカが、止まった！'; cls += ' good'; } else if (c.bomb) { tx = '大カビばくだんが来る！「防御」で守ろう'; cls += ' warn'; } else tx = 'モルドに、こうげきしよう！';
+      return { html: `<div class="row">${row}</div><div class="tx">${esc(tx)}</div>`, cls };
+    }
     row = c.wall ? 'カビのかべ：あり（ダメージがへる）' : c.c10Down ? 'カビのかべ：なし' : `カビのかべ：消えている！（あと${c.wallLit || 0}）`;
     const k2 = allies.filter((a) => a.alive && a.kabi10 >= (a.kabiMax10 || 3) - 1);
     if (c.c10Down) { tx = 'メカが、止まった！'; cls += ' good'; } else if (c.bomb) { tx = '大カビばくだんが来る！「防御」で守ろう'; cls += ' warn'; } else if (k2.length) {

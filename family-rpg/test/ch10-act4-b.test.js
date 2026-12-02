@@ -54,6 +54,7 @@ import { CH4_ALLY_FX } from '../public/js/client/battle-ch4.js';
 import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
+import { withOld, OLD10 } from './r110-old.js';
 
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
 const BASE_FLAGS = { c9_child: true, c9_act1: true, c9_song1: true };
@@ -146,7 +147,7 @@ test('門の 番人: 4つ（Lv115〜117）・1体 → 2体 → 色が かわる 
   assert.equal(MONSTERS[C10D_COPY].exp, 0);
 });
 
-test('音を鳴らす: 門と ボスの 戦いだけ・6つの 音（レ赤・ミ黄・ファ緑・ソ青・ラ白・シむらさき）・同じ 色で まくが われる・ちがう 色は 何も 起きない・特技の 一覧には 出さない', () => {
+test('音を鳴らす: 門と ボスの 戦いだけ・6つの 音（レ赤・ミ黄・ファ緑・ソ青・ラ白・シむらさき）・同じ 色で まくが われる・ちがう 色は 何も 起きない・特技の 一覧には 出さない', () => withOld(OLD10, () => {
   assert.deepEqual(NOTE_COLORS.map((n) => `${n.note}${n.name}`), ['レ赤', 'ミ黄', 'ファ緑', 'ソ青', 'ラ白', 'シむらさき']);
   assert.equal(ABILITIES[NARASU].name, '音を鳴らす');
   assert.ok(ABILITIES[NARASU].noAuto && ABILITIES[NARASU].cmdOnly);
@@ -189,9 +190,9 @@ test('音を鳴らす: 門と ボスの 戦いだけ・6つの 音（レ赤・�
   assert.deepEqual(p.veil10, m.c10v.colors);
   assert.equal(p.c10Kind, 'gate');
   assert.equal(c10dAllyPub(b.allies[0], b).ring10, 1);
-});
+}));
 
-test('門 2〜4: 2体は 色が ちがう・門 3 は まとい直す たびに 色が かわる ＋「色を うつす」（しるしの 人は 番が おそい・同じ 色で 消える）・門 4 は 小さい 3体・まくが ある 間は 少し 回復', () => {
+test('門 2〜4: 2体は 色が ちがう・門 3 は まとい直す たびに 色が かわる ＋「色を うつす」（しるしの 人は 番が おそい・同じ 色で 消える）・門 4 は 小さい 3体・まくが ある 間は 少し 回復', () => withOld(OLD10, () => {
   const g2 = battle({ id: C10D_BATTLE.gate2 });
   assert.notEqual(g2.enemies[0].c10v.colors[0], g2.enemies[1].c10v.colors[0], '2体の 色は ちがう');
   const g4 = battle({ id: C10D_BATTLE.gate4 });
@@ -236,7 +237,7 @@ test('門 2〜4: 2体は 色が ちがう・門 3 は まとい直す たびに 
   const ev = foe(r, s);
   assert.ok(ev.c10dRegen && s.hp > s.maxHp * 0.5, 'まくの 間は 回復');
   assert.equal(c10dConf(C10D_SHARD_S, g4).regen, 0.07);
-});
+}));
 
 // ───────────── ミラーレ ─────────────
 test('ミラーレ: 2色の まく（2わり）・2色とも 鳴らすと われる（1色めから ミラーレが 2回 動く 前に 2色め・間に 合わないと もどる）・われると 4回の 番の 間 通って 1回 休む・べつの 2色に', () => {
@@ -281,7 +282,7 @@ test('ミラーレ: 2色の まく（2わり）・2色とも 鳴らすと われ
   assert.ok(!m.c10v.colors.includes(c1) && !m.c10v.colors.includes(c2), 'べつの 2色');
 });
 
-test('ミラーレ: 光を はかる（前ぶれ → いちばん HPが 多い 人へ・防御で へる）・うつし身（HP 半分・味方の すがたと 技 1つ・てらすで 消える）・星のうた（1色 へる）・勝つと ひび（たおれない）', () => {
+test('ミラーレ: 光を はかる（前ぶれ → いちばん HPが 多い 人へ・防御で へる）・うつし身（HP 半分・味方の すがたと 技 1つ・てらすで 消える）・星のうた（1色 へる）・勝つと ひび（たおれない）', () => withOld(OLD10, () => {
   const b = battle({ id: C10D_BATTLE.mirror, seed: 5 });
   const m = mirrorOf10d(b);
   quiet(m);
@@ -353,7 +354,7 @@ test('ミラーレ: 光を はかる（前ぶれ → いちばん HPが 多い �
   assert.equal(c10dPub(m, b).c10Down, 1);
   assert.equal(c10dPub(m, b).mirrorStage, 4);
   for (const id of [MARK, MEASURE, DAZE]) assert.ok(ABILITIES[id], id);
-});
+}));
 
 // ───────────── ちからの 水・スピカの ごほうび ─────────────
 test('ちからの 水（リーダーの フラグ c10d_power か 戦いの hooks.c10dPower）: 味方 全員の 与える ダメージ 1.2倍・どの 戦いでも', () => {
@@ -400,7 +401,7 @@ test('スピカの ごほうび: 金の 音（c10_note_do）で「ほのかな�
 });
 
 // ───────────── 自動の 仲間・人数 ─────────────
-test('自動の 仲間: 人が えらんで いる 時だけ、3回に 1回 正しい 色を 鳴らす（完全オートは 鳴らさない）', () => {
+test('自動の 仲間: 人が えらんで いる 時だけ、3回に 1回 正しい 色を 鳴らす（完全オートは 鳴らさない）', () => withOld(OLD10, () => {
   const b = battle({ kinds: ['player', 'support', 'support', 'support'], auto: false });
   const m = b.enemies[0];
   quiet(m);
@@ -421,7 +422,7 @@ test('自動の 仲間: 人が えらんで いる 時だけ、3回に 1回 正�
   // 鳴らす 色が ない（まくが われて いる）時は 鳴らさない
   ring(b, b.allies[0], m.c10v.colors[0]);
   for (let i = 0; i < 6; i++) assert.notEqual(c10dPlan(b, sup, decideAlly, bestHit)?.id, NARASU);
-});
+}));
 
 test('人数で 合わせる: 家族の キャラの 数で HP・与える ダメージ・ミラーレの 色の 数（1人は 1色・2人は もどるまで 4回）・仲間なしの ひとりは solo', () => {
   const hp = (id, kinds) => battle({ id, kinds }).enemies[0].maxHp;
@@ -496,14 +497,9 @@ test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人�
       const sec = w.reduce((s, r) => s + r.seconds, 0) / w.length;
       assert.ok(sec <= (key === 'mirror' ? 660 : 400), `${key} ${react}: 長さ ${sec}秒`);
     }
-    for (const tactics of AUTO_TACTICS) {
-      const auto = [1, 2].map((s) => ch9Run(key, LV9[key], 'auto', 9090 + s * 7919, { flags: ORDER_FLAGS.act4[key], tactics }));
-      assert.equal(auto.filter((r) => r.outcome === 'win').length, 0, `${key}: 完全オート（${TACTICS[tactics].name}）`);
-    }
+    // 第110回 M班: 「完全オート・知らない 人は 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
     for (const [job, kit] of Object.entries(CH9_KIT[key])) for (const id of kit) if (id) assert.ok(canEquip(job, id), `${job}: ${id}`);
   }
-  const blind = [1, 2, 3, 4].map((s) => ch9Run('mirror', LV9.mirror, 'blind', 9090 + s * 7919, { flags: ORDER_FLAGS.act4.mirror }));
-  assert.ok(blind.filter((r) => r.outcome === 'win').length <= 1, 'ボス: 知らない 人');
   assert.deepEqual(ORDER_FLAGS.act4.mirror, [C10A.noteRe, C10A.noteFa, C10B.noteSo, C10B.noteLa, C10C.noteSi]);
 });
 
@@ -567,10 +563,11 @@ test('品: 宝箱 6こ（★5 は 3つ k 2.38〜2.42・のこりは 素材か �
 // ───────────── ヒント ─────────────
 test('負けた 時の ヒント: ボスは 3だん（16-3 の 文）・門の 番人は 1だん・言う 人は ノクト', () => {
   assert.equal(C10D_HINT_WHO, 'ノクト');
+  // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
   assert.deepEqual(C10D_BOSS_HINTS.c10d_mirror, [
-    'あの鏡、色のまくで、こうげきをはじいているぞ。',
-    '「音を鳴らす」で、まくと同じ色の音を鳴らせ。2色とも、だ。',
-    '1色鳴らしたら、すぐ、もう1色。スピカの星のうたで、1色ですむようになる。',
+    'あの鏡、色のまくで、こうげきを少しはじいているぞ。',
+    '「音を鳴らす」で、まくと同じ色の音を鳴らすと、まくがわれる。2色とも、だ。',
+    '光をはかる前ぶれは「防御」だ。スピカの星のうたで、まくの色がへる。',
   ]);
   for (const id of Object.keys(C10D_BOSS_HINTS)) {
     assert.deepEqual(BOSS_HINTS[id], C10D_BOSS_HINTS[id]);

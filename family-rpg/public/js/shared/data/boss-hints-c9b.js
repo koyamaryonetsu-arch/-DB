@@ -6,11 +6,12 @@ import { mergeBossHints } from './boss-hints.js';
 import { C9B_BATTLE } from '../maps/c9b-flags.js';
 
 export const C9B_HINT_WHO = 'ノクト';
+// 第110回 M班: しくみを へらした 形に 合わせた（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
 export const C9B_BOSS_HINTS = {
   [C9B_BATTLE.king]: [
     'あいつ、食べる前に、皿をじっと見てるぞ。',
-    '見てる皿を、先にこわせ。食べさせるな。',
-    '暗くなったらスピカにてらしてもらえ。大ジャンプは防御だ。仲間もつれて来い。',
+    '見てる皿を、先にこわすと、食べられない。',
+    '大ジャンプは防御だ。回復をわすれるな。仲間もつれて来い。',
   ],
 };
 

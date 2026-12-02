@@ -77,7 +77,7 @@ export function kingConf(m, b = null) {
   return {
     watch: pick('watch', c.watch ?? 3), back: c.back ?? 3, late: c.late ?? 6, jump: pick('jump', c.jump ?? 5),
     jumpMult: c.jumpMult ?? 1.7, guardCut: c.guardCut ?? 0.6, meat: { up: 1.2, max: 3, ...(c.meat || {}) }, cake: c.cake ?? 0.1,
-    lit: c.lit ?? TERU_LIT, dish: pick('dish', 1), wait: pick('wait', 0), hp: pick('hp', 1) * (1 + (c.monK?.hp || 0) * mons), atk: pick('atk', 1) * (1 + (c.monK?.atk || 0) * mons),
+    dark: c.dark ?? true, lit: c.lit ?? TERU_LIT, dish: pick('dish', 1), wait: pick('wait', 0), hp: pick('hp', 1) * (1 + (c.monK?.hp || 0) * mons), atk: pick('atk', 1) * (1 + (c.monK?.atk || 0) * mons),
   };
 }
 export const kingOf = (b) => (b.c9king ? b.get(b.c9king.id) : null);
@@ -256,7 +256,8 @@ export function c9bTurnStart(b, c, ev, stuck) {
   ev.upd.push(c);
   if (stuck) return;
   // HPが 半分を 切った: 明かりを 食べて まっ暗
-  if (!k.dark && c.hp <= c.maxHp * 0.5) {
+  // 第110回 M班: dark false … まっ暗に しない
+  if (kc.dark && !k.dark && c.hp <= c.maxHp * 0.5) {
     c.telegraph = LIGHT;
     return;
   }

@@ -23,6 +23,7 @@ import { itemCount } from '../public/js/shared/stats.js';
 import { ch9Party } from '../tools/sim-ch9.mjs';
 import { Bot, tickN } from './helpers.js';
 import { fixedWorld, UPTO, said, play, place, stepOn, examine, touch, talkTo, walkTo, pathTo, D4, addPlayer } from './c9a-play.js';
+import { withOld, OLD9 } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 // 家族の キャラを 超級職 4人に（その ころの ★装備。boss … 'trio' | 'trial'）
@@ -71,7 +72,7 @@ async function openChest(bot, ch) {
 }
 const chestOf = (mapId, id) => MAPS[mapId].chests.find((x) => x.id === id);
 
-test('通し（本当の 戦い）: 第2部 クリア → 星祭り → 森 → 3人組（負けて ヒント → もう一度）→ 地下道 4階 → ためし → 星の音さ → 職人。宝箱 13こ', { timeout: 900000 }, async () => {
+test('通し（本当の 戦い）: 第2部 クリア → 星祭り → 森 → 3人組（負けて ヒント → もう一度）→ 地下道 4階 → ためし → 星の音さ → 職人。宝箱 13こ', { timeout: 900000 }, async () => withOld(OLD9, async () => {
   const { world, bot, c, fam } = await family(9001);
   assert.equal(c.objective, C9_OBJ.start, '第2部 クリアの 目標は 星祭り（PART3_OPEN）');
   const fought = [];
@@ -182,7 +183,7 @@ test('通し（本当の 戦い）: 第2部 クリア → 星祭り → 森 → 
   for (const [it, n] of Object.entries(want)) assert.ok(itemCount(c, it) >= n, `${it} × ${n}`);
   // 戦いの 数（3人組 2回・ためし 1回）
   assert.deepEqual(fought, ['c9a_trio', 'c9a_trio', 'c9a_trial']);
-});
+}));
 
 test('家族 2人: 同じ 光・ためしの とちゅうから 入れる（そばに 行く・「戦いに入る」ボタン）・いっしょに 勝つ', { timeout: 600000 }, async () => {
   const world = fixedWorld(9010);

@@ -38,6 +38,7 @@ import { isPart3Map } from '../public/js/client/audio-scene.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 import { tickN, Bot } from './helpers.js';
 import { UPTO, flagsOf, said, D4, addPlayer, play, place, stepOn, examine, talkTo, fixedWorld, pathTo } from './c9a-play.js';
+import { withOld, OLD10 } from './r110-old.js';
 
 const ctx = (flags, extra = {}) => ({ c: { name: 'ソラ' }, name: 'ソラ', night: false, flag: (f) => !!flags[f], has: () => true, count: () => 0, ...extra });
 const FILES10D = ['public/js/shared/maps/c10d-flags.js', 'public/js/shared/data/story-c10d.js', 'public/js/shared/maps/c10d.js', 'public/js/shared/maps/c10d-rows.js',
@@ -421,7 +422,7 @@ test('サーバー: 星の いずみ（リーダーが えらぶ・パーティ�
   assert.ok(!A.c.flags.c10d_well4);
 });
 
-test('サーバー: 門の 番人に 負けると その 門の 前の おどり場から・3回 負けると いずみが もう 一度 だけ わく・いただきは 入口から', async () => {
+test('サーバー: 門の 番人に 負けると その 門の 前の おどり場から・3回 負けると いずみが もう 一度 だけ わく・いただきは 入口から', async () => withOld(OLD10, async () => {
   const world = fixedWorld(9912);
   const { bot, c } = await act3Player(world, 'ソラ');
   Object.assign(c.flags, flagsOf('c10d_start', 'c10d_top', 'c10d_gate1', 'c10d_well2'));
@@ -433,7 +434,7 @@ test('サーバー: 門の 番人に 負けると その 門の 前の おどり
     bot.choice = 1; // 負けた あとの ヒントの「あとにする」（もう一度いどむ は 門の 手前へ … 下で ためす）
     await stepOn(bot, front(2).x, front(2).y, lose);
     bot.choice = 0;
-    assert.ok(said(bot, 'まくの色がちがう'), `${n}回め: ノクトの ヒント`);
+    assert.ok(said(bot, '1人ずつ、たおしていけ'), `${n}回め: ノクトの ヒント（第110回 M班: 新しい 文）`);
     assert.equal(bot.s.map, C10D_MAP.stair2);
     assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [G2.landing.x, G2.landing.y], `${n}回め: おどり場で 目を 覚ます`);
     assert.equal(c.hp, computeStats(c).maxHp, 'HP は 全滅の きまり（全部 回復）');
@@ -468,7 +469,7 @@ test('サーバー: 門の 番人に 負けると その 門の 前の おどり
   assert.equal(bot.s.map, C10D_MAP.summit);
   assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [SUMMIT_POS.entry.x, SUMMIT_POS.entry.y]);
   assert.ok(!c.flags.c10d_mirror);
-});
+}));
 
 test('サーバー: 回線が 切れて すぐ もどる（同じ セッションを ひきつぐ）→ 次の 門の 前の おどり場・開いた 門は 開いた まま', async () => {
   const world = fixedWorld(9913, { offline: false, checkPassword: () => true });

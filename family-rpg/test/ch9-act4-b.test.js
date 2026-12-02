@@ -44,6 +44,7 @@ import { FORM_KEYS0 } from '../public/js/client/audio-scene.js';
 import { C9D_TRACKS as AUDIO_C9D } from '../public/js/client/audio-c9d.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
+import { withOld, OLD9 } from './r110-old.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -228,7 +229,7 @@ test('ムウ: はじめは 1体（ムウムウは かくれて いる）・分�
   assert.equal(MONSTERS[C9D_MUMU].lv, 104);
 });
 
-test('ムウ: 片方を たおしても、もう 片方が へとへと（最大の 15% いか）で なければ すぐ「おきて、おきて！」（HP 4わり・2体とも 攻撃 2わり 上がる）・へとへとなら ばたんきゅうの まま・2体とも たおすと すわりこんで 勝ち', () => {
+test('ムウ: 片方を たおしても、もう 片方が へとへと（最大の 15% いか）で なければ すぐ「おきて、おきて！」（HP 4わり・2体とも 攻撃 2わり 上がる）・へとへとなら ばたんきゅうの まま・2体とも たおすと すわりこんで 勝ち', () => withOld(OLD9, () => {
   const b = splitBattle();
   const m = muOf(b);
   const mm = mumuOf(b);
@@ -266,7 +267,7 @@ test('ムウ: 片方を たおしても、もう 片方が へとへと（最大
   b.checkEnd();
   assert.equal(b.result?.outcome || b.pendingEnd?.outcome, 'win');
   assert.deepEqual(b.killed.filter((x) => x === C9D_MU || x === C9D_MUMU).sort(), [C9D_MU, C9D_MUMU].sort(), '経験値は 2体 1回ずつ');
-});
+}));
 
 test('ムウ: 仲間はずれは いやだ（HPの 差が 大きいと 多い 方が おこって 攻撃 アップ）', () => {
   const b = splitBattle();
@@ -340,7 +341,7 @@ test('ムウ: おかしビーム（前ぶれ → ねらいの 人 → 1回 あ�
   assert.ok(!okashiOf(t2));
 });
 
-test('ムウ: いっしょに ドーン（2体 そろって いる 時・前ぶれ → 全体に 大きな ダメージ・身を 守ると へる）・片方が たおれると やめる', () => {
+test('ムウ: いっしょに ドーン（2体 そろって いる 時・前ぶれ → 全体に 大きな ダメージ・身を 守ると へる）・片方が たおれると やめる', () => withOld(OLD9, () => {
   const b = splitBattle({ seed: 9 });
   const m = muOf(b);
   const mm = mumuOf(b);
@@ -369,7 +370,7 @@ test('ムウ: いっしょに ドーン（2体 そろって いる 時・前ぶ�
   assert.ok(wk.c9mWake?.now && mm.alive);
   assert.ok(!m.c9m.doon);
   assert.equal(b.c9mu.tele, null);
-});
+}));
 
 test('ムウ: 自動の 仲間 … 酒場の 人は 3回に 1回 HPの 多い 方を ねらう・家族の オートと 魔物の 仲間は しない・知って いる 人は ねらわれたら 防御・おかしの 仲間に 星のうた・HPの 多い 方を けずる', () => {
   const b = splitBattle({ kinds: ['player', 'support', 'support', 'monster'] });
@@ -429,8 +430,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウ�
   const human = { legacy: true, react: 2000, speed: 0.85, textSpeed: 0.8 };
   const know = [1, 2, 3, 4, 5, 6].map((s) => ch9Run('mu', LV9.mu, 'know', 9090 + s * 7919, human));
   assert.ok(know.filter((r) => r.outcome === 'win').length >= 3, `知って いる 人 ${know.map((r) => r.outcome).join(',')}`);
-  const auto = [1, 2, 3, 4].map((s) => ch9Run('mu', LV9.mu, 'auto', 9090 + s * 7919, human));
-  assert.ok(auto.filter((r) => r.outcome === 'win').length <= 1, `完全オート ${auto.map((r) => r.outcome).join(',')}`);
+  // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
   const wins = know.filter((r) => r.outcome === 'win');
   const sec = wins.reduce((s, r) => s + r.seconds, 0) / wins.length;
   assert.ok(sec >= 240 && sec <= 540, `長さ ${sec}秒`);
@@ -483,9 +483,10 @@ test('負けた 時の ヒント: 3つ（ぼんやり → はっきり）・言�
   assert.equal(BOSS_HINT_WHO.c9d_mu, C9D_HINT_WHO);
   assert.equal(C9D_HINT_WHO, 'ノクト');
   for (const t of h) assert.ok(t.length <= 46, t);
-  assert.ok(h[0].includes('起こされる'));
-  assert.ok(h[1].includes('同じくらい') && h[1].includes('へとへと'));
-  assert.ok(h[2].includes('へとへと') && h[2].includes('全体攻撃') && h[2].includes('星のうた'));
+  // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
+  assert.ok(h[0].includes('2体とも') && !h.some((t) => t.includes('起こされる') || t.includes('同じくらい')));
+  assert.ok(h[1].includes('防御'));
+  assert.ok(h[2].includes('星のうた'));
 });
 
 // ───────────── 絵・背景 ─────────────

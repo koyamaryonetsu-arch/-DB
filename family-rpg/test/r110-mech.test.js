@@ -6,7 +6,6 @@ import assert from 'node:assert/strict';
 import { Battle } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
-import { ch9Party } from '../tools/sim-ch9.mjs';
 import '../tools/sim-ch11.mjs';
 import { C11A_BATTLE_B as C11A_BATTLE } from '../public/js/shared/maps/c11a-flags.js';
 import { C11B_BATTLE_B as C11B_BATTLE, C11B_B as C11B } from '../public/js/shared/maps/c11b-flags.js';
@@ -30,6 +29,19 @@ import { C11A_BOSS_HINTS } from '../public/js/shared/data/boss-hints-c11a.js';
 import { C11B_BOSS_HINTS } from '../public/js/shared/data/boss-hints-c11b.js';
 import { C11C_BOSS_HINTS } from '../public/js/shared/data/boss-hints-c11c.js';
 import { C11D_BOSS_HINTS } from '../public/js/shared/data/boss-hints-c11d.js';
+import { CH9_IDS, LV9, ch9Run, ch9Party } from '../tools/sim-ch9.mjs';
+import { ORDER_FLAGS, ORDERS_OF } from '../tools/sim-ch10.mjs';
+import '../tools/sim-easy.mjs';
+import { trioConf, trialConf, mechaOf, hoshimoriOf } from '../public/js/shared/battle-c9a.js';
+import { kingConf, kingOf } from '../public/js/shared/battle-c9b.js';
+import { riddleConf, sandConf, c9cDamage } from '../public/js/shared/battle-c9c.js';
+import { muConf, c9dDamage, muOf, partnerOf } from '../public/js/shared/battle-c9d.js';
+import { c10Conf } from '../public/js/shared/battle-c10a.js';
+import { c10bConf, c10bPub, owlReal } from '../public/js/shared/battle-c10b.js';
+import { c10cConf } from '../public/js/shared/battle-c10c.js';
+import { c10dConf } from '../public/js/shared/battle-c10d.js';
+import { MIZUOTO } from '../public/js/shared/data/abilities-c10b.js';
+import { UTSURU } from '../public/js/shared/data/abilities-c10c.js';
 
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
 const FLAGS = {
@@ -273,4 +285,124 @@ test('ヒント（第3章）: しくみを へらした 形 … 外した しく
     for (const lines of Object.values(h)) for (const t of lines) assert.ok(!bad.test(t), t);
   }
   void startText;
+});
+
+// ───────────── 第3部 第1章・第2章 ─────────────
+const sp = (species) => ({ species });
+// 決まった 戦い（第1章・第2章。sim の 物さしの 4人・その ころの フラグ）
+function battle910(key, { kinds = ['player', 'player', 'player', 'player'], seed = 3 } = {}) {
+  const four = ch9Party(key, LV9[key]);
+  const ord = ORDERS_OF[key]?.[0];
+  const fl = ord ? ORDER_FLAGS[ord][key] : [];
+  const allies = kinds.map((k, i) => ({ char: structuredClone(four[i % 4]), kind: k, controller: k === 'player' ? `sim${i}` : null, auto: true, tactics: 'balanced' }));
+  return new Battle({ rng: makeRng(seed), boss: true, canFlee: false, allies, enemies: groupOf(CH9_IDS[key]), hooks: { leaderFlag: (f) => ['c9_child', 'c9_act1', 'c9_song1', ...fl].includes(f) } });
+}
+
+test('第1章: 中ボス（3人組・ナゾカケ）は しくみを 外した・幕の ボス（ためし・大王・ヒックリカエール2号・ムウ）は 1つ だけ ＋ 罰を 軽く', () => {
+  // 3人組: すいこみ口を 星の子に 向けない（光が へって 負け に ならない）
+  assert.equal(trioConf(sp('c9a_suitoru')).aim, 0);
+  const b = battle910('trio');
+  big(b);
+  const m = mechaOf(b);
+  quiet(m);
+  for (let i = 0; i < 10; i++) foe(b, m);
+  assert.ok(!m.c9t.aim && m.c9t.sucks === 0, 'すいこまない');
+  // ためし: みんなの ともしびが 消えても 負けない（夜明けが 止まる だけ）・消えた 人は 0.75ばい
+  const tc = trialConf(sp('c9a_hoshimori'));
+  assert.equal(tc.lose, false);
+  assert.equal(tc.half, 0.75);
+  const b2 = battle910('trial');
+  big(b2);
+  for (const a of b2.allies) a.c9torch = false;
+  const h = hoshimoriOf(b2);
+  quiet(h);
+  foe(b2, h);
+  assert.ok(!h.c9h.dark && b2.pendingEnd?.outcome !== 'lose', 'まっくらでも 負けない');
+  // 大王: まっ暗に ならない・食べた 時の 強さを 軽く
+  const kc = kingConf(sp('c9b_dededon'));
+  assert.equal(kc.dark, false);
+  assert.ok(kc.meat.up <= 1.2 && kc.meat.max <= 2 && kc.cake <= 0.15, JSON.stringify(kc.meat));
+  const b3 = battle910('king');
+  const k = kingOf(b3);
+  k.hp = Math.round(k.maxHp * 0.3);
+  quiet(k);
+  foe(b3, k);
+  assert.equal(k.c9k.dark, false);
+  // ナゾカケ: なぞの 守りが ない・時間切れの 石の雨が ない・まちがえても さかさまに ならない（なぞと 正かいの 休みは のこす）
+  const rc = riddleConf(sp('c9c_nazokake'));
+  assert.equal(rc.guard, 1);
+  assert.equal(rc.timeout.mult, 0);
+  assert.equal(rc.wrong, 0);
+  assert.equal(c9cDamage(b3, b3.allies[0], { c9z: { riddle: { text: 'x' } }, species: 'c9c_nazokake' }, 1000, {}, { lines: [] }), 1000);
+  // ヒックリカエール2号: 大ばくはつは ふつうの 全体攻撃 くらい・まだ早いでも 反げき しない
+  const sc = sandConf(sp('c9c_hikkuri'));
+  assert.equal(sc.counter.mult, 0);
+  // ムウ: たおれた 方を 起こさない・HPの 差で おこらない
+  const mc = muConf(null);
+  assert.equal(mc.wakeOn, false);
+  assert.equal(mc.angry, 1);
+});
+
+test('ムウ: 分かれた あと 片方を たおすと、もう 片方が 元気でも 起こされない（2体とも たおすと 勝ち）', () => {
+  const b = battle910('mu');
+  big(b);
+  const mu = muOf(b);
+  b.c9mu.split = true;
+  const p = partnerOf(b, mu);
+  if (p) Object.assign(p, { alive: true, hp: p.maxHp });
+  const dmg = c9dDamage(b, b.allies[0], mu, mu.hp + 10, {}, { lines: [], upd: [] });
+  assert.equal(dmg, mu.hp + 10, 'そのまま 通る（起こされない）');
+  assert.equal(b.c9mu.wakes, 0);
+});
+
+test('第2章: 中ボス（タマゴン・モルド・ゲッコー・シロフクロウ・たいさ・門の 番人）は しくみを 外した・幕の ボス（アルゴル・ミラーレ）は 1つ だけ', () => {
+  // タマゴン: 味方の あつさ（のぼせる）が ない
+  assert.equal(c10Conf('c10r_tamagon').heat.on, false);
+  const bt = battle910('tamagon');
+  assert.ok(bt.allies.every((a) => a.c10heat === undefined), 'あつさを 数えない');
+  // モルド: カビの きり・かべが ない
+  const mc = c10Conf('c10g_mold');
+  assert.equal(mc.mist.on, false);
+  assert.equal(mc.wall, 1);
+  const bm = battle910('mold');
+  assert.ok(bm.allies.every((a) => a.c10kabi === undefined), 'カビを 数えない');
+  // ゲッコー: 水の めもりを 使わない・「水の音を鳴らす」を 出さない
+  assert.equal(c10bConf('c10b_gecko').water.on, false);
+  const bg = battle910('gecko');
+  assert.ok(!hasCmd(bg, MIZUOTO));
+  // シロフクロウ: 本物が いつも 光る・からかいの羽が ない・全体攻撃も ふつう
+  const oc = c10bConf('c10b_owl');
+  assert.ok(oc.seeAll && oc.aoe === 1 && oc.tease.dmg === 0);
+  const bo = battle910('owl');
+  const real = owlReal(bo);
+  assert.equal(c10bPub(real, bo).owlLit, 1, '本物が 光る');
+  // たいさ: 「うつる」を 出さない・せまくても 弱く ならない・石を くずさない
+  const cc = c10cConf('c10c_muscari');
+  assert.equal(cc.move, false);
+  assert.ok(cc.tight >= 99 && cc.crack.every >= 999);
+  const bc = battle910('colonel');
+  assert.ok(!hasCmd(bc, UTSURU));
+  // アルゴル: 食べても 強く ならない・とばりで 弱く ならない（星の音と 星のうたは のこす）
+  const ac = c10cConf('c10c_algol');
+  assert.equal(ac.eat.heal, 0);
+  assert.equal(ac.eat.atkUp, 0);
+  assert.equal(ac.veil.k, 1);
+  // 門の 番人: まくを まとわない・「音を鳴らす」を 出さない
+  for (const g of ['c10d_shard', 'c10d_shard_w', 'c10d_shard_m', 'c10d_shard_s']) assert.equal(c10dConf(g).veil, false, g);
+  const bd = battle910('gate1');
+  assert.ok(!hasCmd(bd, NARASU) && bd.enemies.every((e) => !(e.c10v?.colors || []).length));
+  // ミラーレ: 音を鳴らす は のこす（まくが ある 間も 半分 通る ＝ 鳴らすと 有利）・うつし身を 出さない
+  const mr = c10dConf('c10d_mirare');
+  assert.equal(mr.veilK, 0.5);
+  assert.equal(mr.copy.at, 0);
+  assert.ok(hasCmd(battle910('mirror'), NARASU));
+});
+
+test('強さ（少しの 回数）: しくみを 使わない 人（plain）でも 第1章・第2章の 中ボスに 勝てる（1人＋家族の 仲間3）', { timeout: 1200000 }, () => {
+  for (const key of ['trio', 'riddle', 'tamagon', 'mold', 'gecko', 'owl', 'gate1']) {
+    const ord = ORDERS_OF[key]?.[0];
+    const flags = ord ? ORDER_FLAGS[ord][key] : [];
+    const runs = [0, 1, 2].map((i) => ch9Run(key, LV9[key], 'plain', 9090 + i * 7919, { party: 'k1fam', flags }));
+    assert.ok(runs.filter((r) => r.outcome === 'win').length >= 2, `${key}: ${runs.map((r) => r.outcome)}`);
+  }
 });

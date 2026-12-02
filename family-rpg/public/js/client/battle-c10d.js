@@ -109,6 +109,8 @@ export function c10dHtml(foes = [], allies = [], me = null) {
   } else {
     const gs = foes.filter(isGuard);
     if (!gs.length) return { html: '', cls };
+    // 第110回 M班: まくを まとわない 門
+    if (gs.every((g) => g.veilOn10 === 0)) return { html: `<div class="row">${gs.map((g) => esc(g.base10 || g.name)).join('・')}</div><div class="tx">${esc('番人に、こうげきしよう！')}</div>`, cls };
     rows = gs.map((g) => `<div class="row">${esc(g.base10 || g.name)}：${(g.veil10 || []).length ? g.veil10.map((i) => chipHtml(i)).join('') : '<b>われている！</b>'}</div>`).join('');
     if (gs.some((g) => !(g.veil10 || []).length)) { tx = 'まくがわれた番人を、こうげき！'; cls += ' good'; } else tx = '体と同じ色の「音を鳴らす」で、まくがわれる';
     if (marks.some((a) => a.id === me)) { tx = `あなたに${nameOf(marks.find((a) => a.id === me).mark10)}のしるし！同じ色の音で消える`; cls = cls.replace(' good', '') + ' warn'; }

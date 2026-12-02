@@ -57,3 +57,25 @@ export const OLD11D = [
   ['c11d_mirror', 'c11d', OLD_DUO], ['c11d_moon', 'c11d', OLD_DUO],
   ['c11d_queen', 'c11d', { measure: { sweep: true }, shine: { loose: 1.6 }, eight: { lock: 4, hit: 0 }, autoK: 0.3 }],
 ];
+// 第3部 第1章: 3人組（すいこむ）・ためし（まっくらで 負け・消えると 半分）・大王（まっ暗・食べると 強い）・ナゾカケ（なぞの 守り・時間切れ・さかさま）・
+//   ヒックリカエール2号（大ばくはつが 重い・まだ早いの 反げき）・ムウ（起こす・おこる）
+export const OLD9 = [
+  ['c9a_suitoru', 'c9a', { aim: 3, solo: { aim: 4 } }],
+  ['c9a_hoshimori', 'c9a', { half: 0.5, lose: true }],
+  ['c9b_dededon', 'c9b', { dark: true, meat: { up: 1.5, max: 4 }, cake: 0.35 }],
+  ['c9c_nazokake', 'c9c', { guard: 0.3, wrong: 2, timeout: { mult: 0.95 } }],
+  ['c9c_hikkuri', 'c9c', { counter: { mult: 1.5 }, few: { boom: [3.5, 3.5, 2, 2, 2] }, bare: { boom: [3, 2.5] }, solo: { boom: 4 } }],
+  ['c9d_mu', 'c9d', { wakeOn: true, angry: 1.5 }],
+];
+// 第3部 第2章: タマゴン（味方の あつさ）・モルド（カビの きり・かべ）・ゲッコー（水の めもり）・シロフクロウ（本物を 見きわめる・からかいの羽）・
+//   たいさ（うつる・せまい・石を くずす）・アルゴル（光を 食べて 強く なる・とばりで 半分）・門の 番人（色の まく）・ミラーレ（まく 2わり・うつし身）
+export const OLD10 = [
+  ['c10r_tamagon', 'c10', { heat: { on: true } }],
+  ['c10g_mold', 'c10', { mist: { on: true }, wall: 0.5, few: { wall: [0.5, 0.5, 0.5, 0.6, 0.6] }, solo: { wall: 0.05 } }],
+  ['c10b_gecko', 'c10b', { water: { on: true } }],
+  ['c10b_owl', 'c10b', { seeAll: false, aoe: 0.5, tease: { dmg: 0.3, delay: 100 } }],
+  ['c10c_muscari', 'c10c', { move: true, bolt: { mult: 0.7 }, tight: 3, crack: { every: 3 } }],
+  ['c10c_algol', 'c10c', { eat: { heal: 0.04, atkUp: 0.08 }, veil: { k: 0.5 } }],
+  ...['c10d_shard', 'c10d_shard_w', 'c10d_shard_m', 'c10d_shard_s'].map((sp) => [sp, 'c10d', { veil: true }]),
+  ['c10d_mirare', 'c10d', { veilK: 0.2, copy: { at: 0.5 } }],
+];

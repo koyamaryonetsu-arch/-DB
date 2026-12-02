@@ -53,6 +53,7 @@ import { CH4_ALLY_FX } from '../public/js/client/battle-ch4.js';
 import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
+import { withOld, OLD10 } from './r110-old.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -169,7 +170,7 @@ test('ふつうの 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの
 });
 
 // ───────────── スピカの ごほうび ─────────────
-test('スピカの ごほうび: 紫の 音（c10_note_si）で てらすの 明るい 間が 3回 → 4回・前の 4つの ごほうびと 合わせて きく（この 幕の ボスの 時は まだ ない）', () => {
+test('スピカの ごほうび: 紫の 音（c10_note_si）で てらすの 明るい 間が 3回 → 4回・前の 4つの ごほうびと 合わせて きく（この 幕の ボスの 時は まだ ない）', () => withOld(OLD10, () => {
   const plain = battle({ enemies: ['c10c_sheep'] });
   const t0 = act(plain, plain.allies[0], { type: 'defend' });
   void t0;
@@ -199,7 +200,7 @@ test('スピカの ごほうび: 紫の 音（c10_note_si）で てらすの 明
   assert.ok(!plain.allies[0].abilities.includes(UTSURU));
   assert.ok(col.allies.every((a) => a.abilities.includes(UTSURU)));
   assert.ok(!battle({ boss: 'algol' }).allies[0].abilities.includes(UTSURU));
-});
+}));
 
 // ───────────── たいさ ─────────────
 test('たいさ: 3つの うき石（はじめは 自動で 分かれる）・前ぶれで 石が 1つ（HP 半分から 2つ）光る・雷は 光った 石の 人だけ・うつる（行き先を えらぶ）・ずっと 待つ（tellAll）', () => {
@@ -251,7 +252,7 @@ test('たいさ: 3つの うき石（はじめは 自動で 分かれる）・�
   assert.ok(ABILITIES[BOLT] && ABILITIES[WHY]);
 });
 
-test('たいさ: 同じ 石に 3人 いじょうで「せまい！」（与える ダメージ 半分）・雷が 外れると「な、なぜだ」で 1回 休み 1.5倍・てらすで 次の 雷が 外れる・石を くずす（となりへ うつる）・勝つと しょんぼり（たおれない）', () => {
+test('たいさ: 同じ 石に 3人 いじょうで「せまい！」（与える ダメージ 半分）・雷が 外れると「な、なぜだ」で 1回 休み 1.5倍・てらすで 次の 雷が 外れる・石を くずす（となりへ うつる）・勝つと しょんぼり（たおれない）', () => withOld(OLD10, () => {
   const b = battle();
   const m = colonelOf(b);
   quiet(m);
@@ -318,10 +319,10 @@ test('たいさ: 同じ 石に 3人 いじょうで「せまい！」（与え�
   assert.equal(b.pendingEnd?.outcome, 'win');
   assert.equal(c10cPub(m).c10Down, 1);
   assert.equal(c10cTell(b), null);
-});
+}));
 
 // ───────────── アルゴル ─────────────
-test('アルゴル: 3回 動く ごとに 光を 食べる（よい 効果を ぜんぶ … 食べた 数 × 4% 回復・攻撃 上がる）・やみの とばり（半分・てらすで 消える）・星の音（前ぶれ → 全体・防御で へる）・星のうたで 止まる・HP 3わりで 終わる', () => {
+test('アルゴル: 3回 動く ごとに 光を 食べる（よい 効果を ぜんぶ … 食べた 数 × 4% 回復・攻撃 上がる）・やみの とばり（半分・てらすで 消える）・星の音（前ぶれ → 全体・防御で へる）・星のうたで 止まる・HP 3わりで 終わる', () => withOld(OLD10, () => {
   const b = battle({ boss: 'algol' });
   const m = algolOf(b);
   assert.equal(m.species, C10C_ALGOL);
@@ -399,10 +400,10 @@ test('アルゴル: 3回 動く ごとに 光を 食べる（よい 効果を �
   assert.equal(b.pendingEnd?.outcome, 'win');
   assert.equal(c10cPub(m).c10Down, 1);
   assert.equal(c10cPub(m).algolStage, 4);
-});
+}));
 
 // ───────────── 自動の 仲間 ─────────────
-test('自動の 仲間: たいさ … 光った 石に いると 3回に 1回 うつる／アルゴル … 強く する 技を ひかえる（どちらも 人が えらんで いる 時だけ。完全オートでは しない）', () => {
+test('自動の 仲間: たいさ … 光った 石に いると 3回に 1回 うつる／アルゴル … 強く する 技を ひかえる（どちらも 人が えらんで いる 時だけ。完全オートでは しない）', () => withOld(OLD10, () => {
   // たいさ: 人が えらんで いる（オートで ない 家族の キャラ）
   const b = battle({ kinds: ['player', 'support', 'support', 'support'], auto: false });
   const m = colonelOf(b);
@@ -441,7 +442,7 @@ test('自動の 仲間: たいさ … 光った 石に いると 3回に 1回 �
   // 完全オート（バッチリがんばれ）は ふだん どおり（ここでは null … ふつうの オート）
   const ga = battle({ boss: 'algol', kinds: ['player', 'support', 'support', 'support'], auto: true });
   assert.equal(c10cPlan(ga, ga.allies[3], decideAlly, bestHit), null);
-});
+}));
 
 test('人数で 合わせる: 家族の キャラの 数で HP・与える ダメージ・魔物の 仲間は 半人ぶん・仲間なしの ひとりは solo', () => {
   for (const boss of ['colonel', 'algol']) {
@@ -480,12 +481,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知�
       const sec = w.reduce((s, r) => s + r.seconds, 0) / w.length;
       assert.ok(sec <= 600, `${boss} ${react}: 長さ ${sec}秒`);
     }
-    const blind = [1, 2, 3, 4].map((s) => ch9Run(boss, LV9[boss], 'blind', 9090 + s * 7919, { flags: ORDER_FLAGS.act3[boss] }));
-    assert.ok(blind.filter((r) => r.outcome === 'win').length <= 1, `${boss}: 知らない 人`);
-    for (const tactics of AUTO_TACTICS) {
-      const auto = [1, 2, 3].map((s) => ch9Run(boss, LV9[boss], 'auto', 9090 + s * 7919, { flags: ORDER_FLAGS.act3[boss], tactics }));
-      assert.equal(auto.filter((r) => r.outcome === 'win').length, 0, `${boss}: 完全オート（${TACTICS[tactics].name}）`);
-    }
+    // 第110回 M班: 「完全オート・知らない 人は 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
     for (const [job, kit] of Object.entries(CH9_KIT[boss])) for (const id of kit) if (id) assert.ok(canEquip(job, id), `${job}: ${id}`);
   }
   assert.equal(LV9.colonel, 114);
@@ -537,8 +533,9 @@ test('品: 空 6こ・とりで 6こ（★5 は 空 2つ k 2.34〜2.36・とり�
 // ───────────── ヒント ─────────────
 test('負けた 時の ヒント: 3つずつ（ぼんやり → はっきり）・言う 人は ノクト・15-3 の 文', () => {
   assert.equal(C10C_HINT_WHO, 'ノクト');
-  assert.deepEqual(C10C_BOSS_HINTS.c10c_colonel, ['光った石に、雷が落ちるぞ。', '「うつる」で、光っていない石へ動け。', 'みんなで同じ石にかたまるな。雷が外れたら、たたみかけろ。']);
-  assert.deepEqual(C10C_BOSS_HINTS.c10c_algol, ['あいつ、こっちの強くなる技を、食っているぞ。', '強くなる技は、使うな。食われて、回復される。', '暗くなったら、てらせ。あいつが音をかざしたら、スピカの星のうただ。']);
+  // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
+  assert.deepEqual(C10C_BOSS_HINTS.c10c_colonel, ['光った石に、雷が落ちるぞ。', '光った石にいる者は「防御」でそなえろ。', 'だれもいない石に雷が落ちたら、あいつは休む。たたみかけろ。']);
+  assert.deepEqual(C10C_BOSS_HINTS.c10c_algol, ['あいつ、こっちの強くなる技を、消してくるぞ。', 'あいつが音をかざしたら、みんなで「防御」だ。', 'スピカの星のうたで、音を止められる。止めたら、たたみかけろ。']);
   for (const id of Object.keys(C10C_BOSS_HINTS)) {
     assert.deepEqual(BOSS_HINTS[id], C10C_BOSS_HINTS[id]);
     assert.equal(BOSS_HINT_WHO[id], 'ノクト');

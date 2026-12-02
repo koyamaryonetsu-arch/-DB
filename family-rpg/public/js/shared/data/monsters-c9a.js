@@ -102,8 +102,10 @@ export const MONSTERS_C9A = {
     race: 'material', size: 'xl', boss: true, turns: 1, speed: 1.0, hit: 'claw', artScale: 0.5,
     drops: { boss: ['c9b_trio_badge'], bonus: ['limit_stone'], rare: ['c9b_kirajo_fan', 1] },
     resist: { ...BOSS_STATUS, bolt: 1.2, fire: 1.0, ice: 1.0, wind: 0.9, light: 1.0, dark: 1.0 },
+    // 第110回 M班: しくみを 外した（docs/plan-r110-power.md の 4）… aim 0 … すいこみ口を 星の子に 向けない（すいこまない・光が へって 負け に ならない）。
+    //   すいこみ口（べつの 的）は のこす（こわすと メカが 1回 休む）。aim を 1 いじょうに すれば すいこむ しくみは もどる
     c9a: {
-      kind: 'trio', aim: 3, suck: { mult: 2.1 }, lost: { heal: 0.2, up: 1.4 }, fix: 3, light: 3,
+      kind: 'trio', aim: 0, suck: { mult: 2.1 }, lost: { heal: 0.2, up: 1.4 }, fix: 3, light: 3,
       // 人数（家族の キャラの 数）で 合わせる [1人, 2人, 3人, 4人, 5人]: guard … 家族の キャラが 受けとめる すいこみの ばい /
       //   nozzle … すいこみ口の HP の ばい / wait … すいこみ口を 向けてから すいこむまでに ふつうに 動く 回数
       //   第101回 R1班: 人 1人ずつ べつの 手の 物さし（docs/plan-sim-vs-real.md）で 2人め〜5人めを 合わせ直した（1人めは もとの まま）
@@ -113,7 +115,7 @@ export const MONSTERS_C9A = {
       few: { guard: [0.55, 0.6, 0.72, 0.85, 0.85], nozzle: [0.7, 0.75, 0.8, 0.85, 0.9], wait: [2, 2, 2, 1, 1], hp: [0.6, 0.6, 0.55, 0.4, 0.4], atk: [0.6, 0.85, 1.25, 1.4, 1.65] },
       //   第101回 R3班: かんたんな 人（docs/plan-sim-vs-real.md の 12）が めやすに とどく ように 仲間なしの 2人・3人を 弱く。前: bare hp [0.38, 0.45]・atk [0.72, 1]
       bare: { hp: [0.27, 0.38], atk: [0.58, 0.85], guard: [0.45, 0.6], nozzle: [0.5, 0.7], wait: [3, 3] },
-      solo: { hp: 0.1, atk: 0.3, guard: 0.4, nozzle: 0.3, wait: 0, aim: 4 },
+      solo: { hp: 0.1, atk: 0.3, guard: 0.4, nozzle: 0.3, wait: 0 },
       monK: { hp: 0.05, atk: 0.45 },
     },
     actions: [{ w: 3, id: 'm9t_punch' }, { w: 2, id: 'm9t_hose' }, { w: 2, id: 'm9t_bomb', cond: 'notRecent:m9t_bomb' }, { w: 1, id: 'm9t_pochi', cond: 'notRecent:m9t_pochi' }],
@@ -131,8 +133,10 @@ export const MONSTERS_C9A = {
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 0.55, hit: 'claw', artScale: 0.5,
     drops: { boss: ['c9b_dawn_feather'], bonus: ['limit_stone'], rare: ['c9b_owl_staff', 1] },
     resist: { ...BOSS_STATUS, light: 0.8, dark: 0.6, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0 },
+    // 第110回 M班: しくみは「明かりを わける」 1つ だけ・使うと 有利 くらい（docs/plan-r110-power.md の 4）
+    //   lose false … みんなの ともしびが 消えても 負けない（夜明けが 止まる だけ。スピカの 光で また つく）・消えた 人の 与える ダメージと 回復 half 0.5 → 0.75
     c9a: {
-      kind: 'trial', dawn: 16, every: 1, big: 9000, half: 0.5, spicaEvery: 6, two: 0.5, breath: [420, 450],
+      kind: 'trial', dawn: 16, every: 1, big: 9000, half: 0.75, lose: false, spicaEvery: 6, two: 0.5, breath: [420, 450],
       // 人数（家族の キャラの 数）で 合わせる [1人, 2人, 3人, 4人, 5人]: dawn … 夜明けまでの めもり / every … やみの いぶきまでの 行動 /
       //   two … いぶきが 2人に なる めもりの わりあい（5人は はじめから 2人）
       //   人が 少ない ときは めもりを みじかく・いぶきを 多く（いぶきの 番は ほかの 攻撃を しない ので、HP の けずりあいより しくみの 戦いに なる）

@@ -34,6 +34,7 @@ import { ch9Party, MODES9 } from '../tools/sim-ch9.mjs';
 import '../tools/sim-ch10.mjs';
 import { Bot, tickN } from './helpers.js';
 import { fixedWorld, said, play, D4, addPlayer } from './c9a-play.js';
+import { withOld, OLD10 } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const ACT3 = ['c10_note_re', 'c10_note_fa', 'c10_note_so', 'c10_note_la', 'c9_river'];
@@ -261,7 +262,7 @@ test('幕が 開いて いる（PART3_C10D_OPEN）: 第3幕 クリアの 目標�
   assert.deepEqual([...CH10_PROGRESS, ...CH11_PROGRESS].filter(([k]) => k === C10D.act4), [[C10D.act4, C11A_START_OBJ]], '第2章 クリアの 目標');
 });
 
-test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 星の塔 → 星の 階段（はじめは 完全オートで 門に 負ける・3回 負けて いずみが わく）→ 門 4つ → ミラーレ（同じ）→ 星の橋 → 金の 台（c10_act4）。宝箱 6こ・いずみ 3しゅ・帰って もどる', { timeout: 1700000 }, async () => {
+test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 星の塔 → 星の 階段（はじめは 完全オートで 門に 負ける・3回 負けて いずみが わく）→ 門 4つ → ミラーレ（同じ）→ 星の橋 → 金の 台（c10_act4）。宝箱 6こ・いずみ 3しゅ・帰って もどる', { timeout: 1700000 }, async () => withOld(OLD10, async () => {
   const world = fixedWorld(9921);
   const { bot, c } = await player(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
   const fought = [];
@@ -351,7 +352,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 星の
   assert.ok(C10D_SHOP_ADD.every((id) => SHOPS.c10d_crater.items.includes(id)), 'くぼ地の 武具屋に 品が ふえた');
   assert.deepEqual(fought.filter((f) => f !== 'field').filter((f, i, a) => a.indexOf(f) === i), [...C10D_GATES.map((_, i) => C10D_BATTLE[`gate${i + 1}`]), C10D_BATTLE.mirror]);
   console.log('# family', log.join(' '), [...sent].map(([k, v]) => `${k}:${v}`).join(' '));
-});
+}));
 
 test('ひとり（仲間なし）: 門 1 と ミラーレに 知って いる 動きで いどむ（何度でも やり直せる）', { timeout: 1700000 }, async () => {
   const world = fixedWorld(9922);
