@@ -153,7 +153,7 @@ export {
 
 // AI診断は「修理案件」のみ実施（依頼先＝社外パートナー企業の選定が目的）
 function isRepairCase(c) {
-  return String(c.category || '').trim() === '修理';
+  return /^(不具合|修理)$/.test(String(c.category || '').trim());   // 2026-12-02 修理→不具合（前の名前も）
 }
 
 export default async function handler(req, res) {

@@ -36,8 +36,8 @@
     if (!c) throw new Error('案件が見つかりません');
     return c;
   }
-  // 大口の案件（一覧の「大口のみ」と同じ: 見積り300万円以上（税抜）または 種別＝更新案件）
-  function isLarge(c) { const a = Number(c && c.estimateAmount); return !!c && ((!isNaN(a) && a >= 3000000) || c.category === '更新案件'); }
+  // 大口の案件（一覧の「大口のみ」と同じ: 見積り300万円以上（税抜）または 種別＝空調更新）
+  function isLarge(c) { const a = Number(c && c.estimateAmount); return !!c && ((!isNaN(a) && a >= 3000000) || c.category === '空調更新' || c.category === '更新案件' || c.category === '新規工事'); }
 
   /* ============================================================
      ひな形（書類棚）
@@ -694,7 +694,7 @@
   async function openBudget(caseId) {
     if (!sbc()) { K().say('ログインして使ってください'); return; }
     let c; try { c = caseOf(caseId); } catch (e) { K().say(e.message); return; }
-    if (!isLarge(c)) { K().say('大口予算書は、大口の案件（見積り300万円以上、または種別が更新案件）で作ります。'); return; }
+    if (!isLarge(c)) { K().say('大口予算書は、大口の案件（見積り300万円以上、または種別が空調更新）で作ります。'); return; }
     let tpls = [];
     try { tpls = (await loadTemplates('budget_tpl')).filter((r) => /\.xlsx$/i.test(r.data.file_name || r.name)); } catch (e) { K().say(e.message); return; }
     if (!tpls.length) { K().say('書類棚の「💰 大口予算書のひな形」に、ひな形（.xlsx）がありません。先にひな形を入れてください。'); return; }

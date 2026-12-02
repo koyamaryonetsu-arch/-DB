@@ -99,6 +99,7 @@
             <button id="invoiceBtn" class="pop-item">📄 請求書発行</button>
             <button id="masterBtn" class="pop-item col-ryo">🗂 マスター編集（担当者・客先アカウント・メール通知などの設定）</button>
             <button id="fillTitlesBtn" class="pop-item col-ryo">🏷 案件名をまとめて付ける（AI）</button>
+          <button id="recatBtn" class="pop-item col-ryo">🏷 種別の振り直し（「その他」を AI で）</button>
           </div>
           <div class="pop-group">
             <div class="pop-h">別機能</div>
@@ -184,7 +185,7 @@
           <p>選んだ内容は次に開いたときも残ります。</p>
         </div>
       </div>
-      <button id="toggleBigBtn" type="button" class="sw-btn col-ryo" role="switch" aria-checked="false" title="見積り金額300万円以上の大口案件（と更新案件）だけを表示します"><span class="sw-t"></span>大口のみ</button>
+      <button id="toggleBigBtn" type="button" class="sw-btn col-ryo" role="switch" aria-checked="false" title="見積り金額300万円以上の大口案件（と種別が空調更新の案件）だけを表示します"><span class="sw-t"></span>大口のみ</button>
       <button id="taxToggleBtn" type="button" class="sw-btn col-ryo" role="switch" aria-checked="false" title="「見積り金額（税込み）」の列を表示します"><span class="sw-t"></span>税込み</button>
       <button id="acctToggleBtn" type="button" class="sw-btn col-ryo" role="switch" aria-checked="true" title="「請求書発行日」「入金日」の列を出す（経理の話を分けたい時は外す）"><span class="sw-t"></span>請求・入金</button>
       <button id="taskDoneToggleBtn" type="button" class="sw-btn col-ryo hidden" role="switch" aria-checked="false" title="タスク管理画面で、チェック済み（完了）タスクも表示します"><span class="sw-t"></span>完了タスクも表示</button>
@@ -192,7 +193,7 @@
       <div class="fb-pop-wrap ryo-only">
         <button id="legendBtn" type="button" class="fb-help" aria-haspopup="true" aria-expanded="false" title="色の意味・操作のしかた">?</button>
         <div id="legendPop" class="fb-pop hidden">
-          <div class="fb-pop-h">行の色の意味（修理・メンテナンス・点検だけ。繰越は色なし）</div>
+          <div class="fb-pop-h">行の色の意味（不具合・保守・点検だけ。繰越は色なし）</div>
           <div class="legend-item"><span class="swatch cl-red"></span>見積り遅れ（現調の翌日から平日3日を過ぎても見積り未提出）</div>
           <div class="legend-item"><span class="swatch cl-yellow"></span>初動報告まだ（TOHO の自動登録の案件）</div>
           <div class="legend-item"><span class="swatch cl-orange"></span>調査日未定（受付・調査日調整中のまま平日3日を過ぎた）</div>
@@ -744,13 +745,12 @@
             <label for="category">種別</label>
             <select id="category">
               <option value="">選択してください</option>
-              <option value="新規工事">新規工事</option>
-              <option value="更新案件">更新案件</option>
-              <option value="修理">修理</option>
-              <option value="メンテナンス">メンテナンス</option>
-              <option value="点検">点検</option>
-              <option value="改修">改修</option>
-              <option value="タスク">タスク</option>
+              <option value="空調更新" title="空調機・室外機・熱源の入れ替え・新設">空調更新</option>
+              <option value="改修" title="空調更新以外の工事（換気の改善など）">改修</option>
+              <option value="不具合" title="故障・不具合の修理（症状がはっきりしている）">不具合</option>
+              <option value="保守" title="定期の保守・メンテナンス">保守</option>
+              <option value="点検" title="不具合の内容がはっきりせず、とりあえず見てほしい時だけ">点検</option>
+              <option value="メモ" title="社内のメモ（客先には見えません）">メモ</option>
               <option value="その他">その他</option>
             </select>
           </div>
