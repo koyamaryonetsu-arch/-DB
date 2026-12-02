@@ -1,0 +1,44 @@
+// 通知メールを会社のメールサーバー（SMTP）から送る（2026-12-02）
+// GAS（CaseMail.gs）が「送る方法＝会社のメールサーバー」の時に呼ぶ。認証は x-flush-key = SUPABASE_SERVICE_ROLE_KEY（flush-notifications と同じ）
+//   POST { to:[], cc:[], subject, text, fromName, attachments:[{ filename, contentType, content(base64) }] } → { ok, messageId, from, accepted, rejected }
+//   POST ?check=1 → ログインできるか確かめる（送らない）→ { ok, configured, from }
+// 必須 ENV（値は小山さんが Vercel に入れる）: SMTP_HOST / SMTP_USER / SMTP_PASS。任意: SMTP_PORT（既定 587）・SMTP_FROM（既定 SMTP_USER）
+// 設定が無い時は { ok:false, notConfigured:true } を返す（GAS は今まで通り Gmail で送る）
+import { buildMessage } from '../lib/mail-mime.mjs';
+import { smtpSend } from '../lib/smtp-client.mjs';
+import { nodeSmtpConn } from '../lib/smtp-node.mjs';
+
+export const config = { api: { bodyParser: { sizeLimit: '4mb' } } };
+
+export function smtpEnv(env) {
+  env = env || process.env;
+  const host = (env.SMTP_HOST || '').trim(), user = (env.SMTP_USER || '').trim(), pass = env.SMTP_PASS || '';
+  if (!host || !user || !pass) return null;
+  return { host, port: Number(env.SMTP_PORT || 587), user, pass, from: (env.SMTP_FROM || user).trim().toLowerCase() };
+}
+
+export default async function handler(req, res, deps) {
+  deps = deps || {};
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method Not Allowed' });
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!key || req.headers['x-flush-key'] !== key) return res.status(401).json({ error: 'Unauthorized' });
+  const cfg = smtpEnv();
+  if (!cfg) return res.status(200).json({ ok: false, notConfigured: true, error: '会社のメールサーバーの設定（SMTP_HOST・SMTP_USER・SMTP_PASS）が Vercel にありません' });
+  const connect = deps.connect || ((c) => nodeSmtpConn(c.host, c.port));
+  const check = (req.query && req.query.check) || new URL(req.url || '/', 'http://x').searchParams.get('check');
+  try {
+    if (check) {
+      await smtpSend(connect(cfg), { user: cfg.user, pass: cfg.pass }, null, true);
+      return res.status(200).json({ ok: true, configured: true, from: cfg.from });
+    }
+    const b = req.body || {};
+    const to = [].concat(b.to || []).map((x) => String(x).trim()).filter(Boolean);
+    if (!to.length) return res.status(400).json({ ok: false, error: '宛先がありません' });
+    const msg = buildMessage({ from: cfg.from, fromName: b.fromName || '菱熱工業', to, cc: b.cc || [], subject: b.subject || '', text: b.text || '', attachments: b.attachments || [] });
+    const r = await smtpSend(connect(cfg), { user: cfg.user, pass: cfg.pass }, { from: cfg.from, recipients: msg.recipients, raw: msg.raw });
+    return res.status(200).json({ ok: true, messageId: msg.messageId, from: cfg.from, accepted: r.accepted, rejected: r.rejected });
+  } catch (e) {
+    console.error('SMTP 送信エラー', e);
+    return res.status(200).json({ ok: false, error: String(e.message || e), from: cfg.from });
+  }
+}

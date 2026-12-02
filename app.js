@@ -2914,7 +2914,8 @@
   let caseMailSettings = { mode: 'test', test_theaters: [], test_to: [], sender: '' };
   let caseMailStatus = null;              // GAS が残す今の状態（実際の送り主・別名が使えるか・最後に送った時刻）
   const normMailSettings = (v) => ({ mode: String((v && v.mode) || 'test'), test_theaters: Array.isArray(v && v.test_theaters) ? v.test_theaters.map(String) : [],
-    test_to: Array.isArray(v && v.test_to) ? v.test_to.map(String) : [], sender: String((v && v.sender) || '') });
+    test_to: Array.isArray(v && v.test_to) ? v.test_to.map(String) : [], sender: String((v && v.sender) || ''),
+    transport: (v && v.transport) === 'smtp' ? 'smtp' : 'gmail' });   // 送る方法（2026-12-02）: gmail＝小山さんの Gmail / smtp＝会社のメールサーバー
   function cmPersonKey(s) {
     s = String(s || ''); try { s = s.normalize('NFKC'); } catch (e) {}
     return s.replace(/[\s　]/g, '').replace(/(さん|様|さま|殿|氏)$/g, '');
@@ -2966,6 +2967,11 @@
     const want = String(caseMailSettings.sender || '').toLowerCase();
     const addr = st.sender_used || '（まだ確認できていません。GAS が動くと出ます）';
     let note = '';
+    if (caseMailSettings.transport === 'smtp') {
+      if (st.transport === 'smtp' && st.smtp_ok) return { addr: st.smtp_from || addr, note: '会社のメールサーバーから送っています' };
+      if (st.transport === 'smtp' && st.smtp_error) return { addr, note: `会社のメールサーバーで送れないので、Gmail から送っています（${st.smtp_error}）` };
+      return { addr, note: '会社のメールサーバーに切り替え中です（5分以内に GAS が確かめます）' };
+    }
     if (want && st.sender_used && want !== String(st.sender_used).toLowerCase()) note = `「${want}」は Gmail にまだ登録されていないので、${st.sender_used} から送っています`;
     else if (want && st.alias_ok) note = '希望の送り主のアドレスで送っています';
     return { addr, note };
@@ -3011,6 +3017,8 @@
             <tr><th>今の送るアドレス</th><td><b class="ms-addr">${escapeHtml(snd.addr)}</b>（差出人の名前「菱熱工業」）${snd.note ? `<div class="ms-note">${escapeHtml(snd.note)}</div>` : ''}${st.checked_at ? `<div class="ms-note">GAS が確かめた時刻: ${escapeHtml(fmt(st.checked_at))}</div>` : ''}</td></tr>
             <tr><th>最後に送ったメール</th><td>${st.last_sent_at ? `${escapeHtml(fmt(st.last_sent_at))}　${escapeHtml(st.last_to || '')}<div class="ms-note">${escapeHtml(st.last_subject || '')}</div>` : 'まだありません'}</td></tr>
             <tr><th>モード</th><td>${[['test', '🧪 テスト（全部の案件をテストの宛先だけへ）'], ['live', '🟢 本番（全部の案件・客先へ）'], ['off', '⏸ 止める']].map(([v, l]) => `<label class="ms-radio"><input type="radio" name="msMode" value="${v}"${m.mode === v ? ' checked' : ''}> ${l}</label>`).join('')}</td></tr>
+            <tr><th>送る方法</th><td>${[['gmail', '小山さんの Gmail から'], ['smtp', '会社のメールサーバーから（tc-hvac-desk@ など）']].map(([v, l]) => `<label class="ms-radio"><input type="radio" name="msTransport" value="${v}"${(m.transport || 'gmail') === v ? ' checked' : ''}> ${l}</label>`).join('')}
+              <div class="ms-note">会社のメールサーバーから送るには、サーバーの設定（SMTP）を Vercel に入れておきます。入っていない・ログインできない・添付が大きい（3MB くらいより上）時は、その通知だけ Gmail から送ります（通知は落としません）。客先の返信は tc-hvac-desk@ に届くので、小山さんの Gmail へ自動転送してもらうと、案件の記録に入ります。</div></td></tr>
             <tr><th>テストの宛先</th><td>${ttHtml()}</td></tr>
             <tr><th>テスト劇場</th><td><input type="text" id="msTestTheaters" class="tm-input" value="${escapeHtml((m.test_theaters || []).join('、'))}" placeholder="TOHOシネマズ テスト劇場"><div class="ms-note">テスト劇場の案件は、客先の画面に出しません（そのテスト劇場のアドレスで入った時だけ）。</div></td></tr>
             <tr><th>送り主にしたいアドレス</th><td><input type="text" id="msSender" class="tm-input" value="${escapeHtml(m.sender || '')}" placeholder="例: tc-hvac-desk@ryonetsu.com"><div class="ms-note">Gmail の「設定 → アカウント → 他のアドレスからメールを送信」に登録して確認が済むと、このアドレスで送ります。それまでは小山さんの Gmail から送ります。</div></td></tr>
@@ -3033,7 +3041,8 @@
       if (mode === 'test' && !testTo.length && !(await K.ask('テストの宛先が空です。試しの間は、どこにも送りません。よろしいですか？', { ok: 'このまま保存' }))) return;
       if (mode === 'live' && m.mode !== 'live' && !(await K.ask('本番にすると、全部の案件で客先（劇場・担当者・決裁者）に通知メールが送られます。よろしいですか？', { ok: '本番にする', danger: true }))) return;
       try {
-        const v = { mode, test_theaters: tt, test_to: testTo, sender };
+        const transport = (ov.querySelector('input[name="msTransport"]:checked') || {}).value === 'smtp' ? 'smtp' : 'gmail';
+        const v = { mode, test_theaters: tt, test_to: testTo, sender, transport };
         await store.saveCaseMailSettings(v);
         caseMailSettings = normMailSettings(v); Object.assign(m, caseMailSettings);
         renderMailSetBtn(); draw();
