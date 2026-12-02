@@ -3042,3 +3042,8 @@ body.cal-full .cal-weekhead span{ font-size:14px; }
 #modalInvoiceBtn.inv-done { background: #f0fdf4; border-color: #86efac; color: #166534; }
 #modal .modal-footer { flex-wrap: wrap; row-gap: 6px; }
 #modal .modal-footer button { white-space: nowrap; }
+
+/* メール通知: テストの宛先を担当者から選ぶ（2026-12-02） */
+.ms-tt-list { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 6px; }
+.ms-tt-item { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.ms-tt-mail { font-size: 11px; color: #64748b; }
