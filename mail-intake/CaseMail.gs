@@ -64,10 +64,11 @@ function caseMailSettings_() {
       mode: String(v.mode || 'test'),
       testTheaters: Array.isArray(v.test_theaters) ? v.test_theaters.map(String) : [],
       testTo: (Array.isArray(v.test_to) ? v.test_to : []).map(function (x) { return String(x).trim().toLowerCase(); }).filter(cmValidEmail_),
-      sender: String(v.sender || '').trim().toLowerCase()
+      sender: String(v.sender || '').trim().toLowerCase(),
+      transport: v.transport === 'smtp' ? 'smtp' : 'gmail'   // 送る方法（2026-12-02）: gmail＝この Gmail から / smtp＝会社のメールサーバーから（アプリの /api/send-mail）
     };
   } catch (e) { Logger.log('通知メールの設定を読めない: ' + e); }
-  return { mode: 'test', testTheaters: ['TOHOシネマズ テスト劇場'], testTo: [], sender: '' };
+  return { mode: 'test', testTheaters: ['TOHOシネマズ テスト劇場'], testTo: [], sender: '', transport: 'gmail' };
 }
 
 // ===== 送り主（別名）と、画面に出す状態 =====
@@ -108,6 +109,14 @@ function cmRefreshStatus_(settings) {
     var stale = !v.checked_at || (Date.now() - new Date(v.checked_at).getTime()) > 60 * 60 * 1000;
     var mine = v.my_address || (stale ? cmMyAddressFromSent_() : '');
     var s = cmSender_(settings, mine);
+    // 会社のメールサーバーから送る時: ログインできるかを1時間ごと（送り方を変えた時はすぐ）に確かめて、画面に出す
+    if (settings.transport === 'smtp' && (stale || v.transport !== 'smtp')) {
+      var ck = cmSmtpCall_({}, true);
+      cmSaveStatus_({ transport: 'smtp', smtp_ok: !!(ck && ck.ok), smtp_from: (ck && ck.from) || '', smtp_error: ck && ck.ok ? '' : ((ck && (ck.error || (ck.notConfigured && '会社のメールサーバーの設定が Vercel にありません'))) || '確かめられませんでした'),
+        sender_used: ck && ck.ok ? ck.from : (s.used), mode: settings.mode, my_address: mine });
+      return;
+    }
+    if (settings.transport !== 'smtp' && v.transport === 'smtp') cmSaveStatus_({ transport: 'gmail' });
     if (stale || v.sender_used !== s.used || v.sender_want !== s.want || v.alias_ok !== s.aliasOk || v.mode !== settings.mode || (mine && v.my_address !== mine)) {
       cmSaveStatus_({ sender_used: s.used, sender_want: s.want, alias_ok: s.aliasOk, mode: settings.mode, my_address: mine });
     }
@@ -289,10 +298,47 @@ function caseMailBody_(c, events, files, ai) {
   return lines.join('\n');
 }
 
-// 送る（下書きを作って送る＝送ったメールとスレッドの id が分かる。返信がどの案件か、送ったスレッドで見分けるため。2026-11-24）
-function cmSend_(addrs, subject, body, opt) {
+// 会社のメールサーバー（SMTP）から送る: アプリの /api/send-mail を呼ぶ（2026-12-02）。check=true はログインだけ確かめる
+var CM_SMTP_MAX_B64_ = 3300000;   // Vercel が受け取れる大きさ（4.5MB）より小さく。添付がこれより大きい時は Gmail で送る
+function cmSmtpCall_(payload, check) {
+  var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
+  var base = cfg_('APP_API_BASE', 'https://cinema-cases.vercel.app');
+  var res = UrlFetchApp.fetch(base + '/api/send-mail' + (check ? '?check=1' : ''), {
+    method: 'post', contentType: 'application/json', headers: { 'x-flush-key': key },
+    payload: JSON.stringify(payload || {}), muteHttpExceptions: true
+  });
+  var j = null; try { j = JSON.parse(res.getContentText()); } catch (e) { j = null; }
+  if (res.getResponseCode() >= 300 || !j) return { ok: false, error: '送る API の返事がおかしい (' + res.getResponseCode() + ')' };
+  return j;
+}
+function cmSendSmtp_(addrs, subject, body, opt) {
+  var atts = [], size = 0;
+  (opt.attachments || []).forEach(function (b) {
+    var c = Utilities.base64Encode(b.getBytes()); size += c.length;
+    atts.push({ filename: b.getName(), contentType: b.getContentType() || 'application/octet-stream', content: c });
+  });
+  if (size > CM_SMTP_MAX_B64_) return { ok: false, error: '添付が大きいので会社のメールサーバーでは送れない（' + Math.round(size / 1048576 * 10) / 10 + 'MB）' };
+  return cmSmtpCall_({ to: String(addrs).split(',').map(function (x) { return x.trim(); }).filter(Boolean), subject: subject, text: body, fromName: opt.name || CASE_MAIL_SENDER_NAME, attachments: atts });
+}
+// 送る。settings.transport＝'smtp' の時は会社のメールサーバーから。できなかった時（設定なし・ログインできない・添付が大きい）は、この Gmail から送る（通知を落とさない）
+function cmSend_(addrs, subject, body, opt, settings) {
+  if (settings && settings.transport === 'smtp') {
+    var r1 = null;
+    try { r1 = cmSendSmtp_(addrs, subject, body, opt); } catch (e) { r1 = { ok: false, error: String(e) }; }
+    if (r1 && r1.ok) {
+      cmSaveStatus_({ transport: 'smtp', smtp_ok: true, smtp_from: r1.from || '', smtp_error: '' });
+      return { messageId: r1.messageId || '', threadId: '', from: r1.from || '', via: 'smtp' };
+    }
+    var why = (r1 && (r1.error || (r1.notConfigured && '会社のメールサーバーの設定が Vercel にありません'))) || '不明';
+    Logger.log('会社のメールサーバーで送れなかったので Gmail で送る: ' + why);
+    cmSaveStatus_({ transport: 'smtp', smtp_ok: false, smtp_error: why, smtp_fallback_at: new Date().toISOString() });
+  }
+  return cmSendGmail_(addrs, subject, body, opt);
+}
+// この Gmail から送る（下書きを作って送る＝送ったメールとスレッドの id が分かる。返信がどの案件か、送ったスレッドで見分けるため。2026-11-24）
+function cmSendGmail_(addrs, subject, body, opt) {
   var msg = GmailApp.createDraft(addrs, subject, body, opt).send();
-  var r = { messageId: '', threadId: '', from: '' };
+  var r = { messageId: '', threadId: '', from: '', via: 'gmail' };
   try { r.messageId = msg.getId(); r.threadId = msg.getThread().getId(); r.from = cmAddrOf_(msg.getFrom()); } catch (e) { Logger.log('送ったメールの id を読めない: ' + e); }
   return r;
 }
@@ -408,12 +454,12 @@ function sendInitialReport_(ev, settings) {
   var snd = cmSender_(settings, '');
   var opt = { name: CASE_MAIL_SENDER_NAME };
   if (snd.from) opt.from = snd.from;
-  var sent = cmSend_(addrs, subject, body, opt);
-  var mine = sent.from || cmMyAddressFromSent_();
+  var sent = cmSend_(addrs, subject, body, opt, settings);
+  var mine = sent.via === 'smtp' ? '' : (sent.from || cmMyAddressFromSent_());
   cmMarkEvents_([ev], '初動報告を送った: ' + addrs);
-  cmSaveStatus_({ sender_used: snd.from || mine || CASE_MAIL_MINE_UNKNOWN, sender_want: snd.want, alias_ok: snd.aliasOk, mode: settings.mode, my_address: mine,
+  cmSaveStatus_({ sender_used: sent.via === 'smtp' ? sent.from : (snd.from || mine || CASE_MAIL_MINE_UNKNOWN), sender_want: snd.want, alias_ok: snd.aliasOk, mode: settings.mode, my_address: mine || undefined,
     last_sent_at: new Date().toISOString(), last_to: addrs, last_subject: subject });
-  cmLogOut_({ case_id: String(c.id), direction: 'out', to_addrs: addrs, from_addr: CASE_MAIL_SENDER_NAME + ' <' + (snd.from || mine || '') + '>',
+  cmLogOut_({ case_id: String(c.id), direction: 'out', to_addrs: addrs, from_addr: CASE_MAIL_SENDER_NAME + ' <' + (sent.via === 'smtp' ? sent.from : (snd.from || mine || '')) + '>',
     subject: subject, body: body, attachments: '', test: isTrial, message_id: sent.messageId || null, thread_id: sent.threadId || null });
   return 'sent';
 }
@@ -481,14 +527,14 @@ function sendOneCaseMail_(caseId, evs, settings) {
   var snd = cmSender_(settings, '');
   var opt = { name: CASE_MAIL_SENDER_NAME, attachments: blobs };
   if (snd.from) opt.from = snd.from;
-  var sent = cmSend_(addrs, subject, body, opt);
-  var mine = sent.from || cmMyAddressFromSent_();   // 送ったばかりの通知メールから、この Gmail のアドレスを読む
-  snd.used = snd.from || mine || CASE_MAIL_MINE_UNKNOWN;
-  cmSaveStatus_({ sender_used: snd.used, sender_want: snd.want, alias_ok: snd.aliasOk, mode: settings.mode, my_address: mine,
+  var sent = cmSend_(addrs, subject, body, opt, settings);
+  var mine = sent.via === 'smtp' ? '' : (sent.from || cmMyAddressFromSent_());   // 送ったばかりの通知メールから、この Gmail のアドレスを読む
+  snd.used = sent.via === 'smtp' ? sent.from : (snd.from || mine || CASE_MAIL_MINE_UNKNOWN);
+  cmSaveStatus_({ sender_used: snd.used, sender_want: snd.want, alias_ok: snd.aliasOk, mode: settings.mode, my_address: mine || undefined,
     last_sent_at: new Date().toISOString(), last_to: addrs, last_subject: subject });
   cmMarkEvents_(evs, '送った: ' + to.map(function (x) { return x.email + '（' + x.why + '）'; }).join(' / '));
   cmLogOut_({
-    case_id: String(c.id), direction: 'out', to_addrs: addrs, from_addr: CASE_MAIL_SENDER_NAME + ' <' + (snd.from || mine || '') + '>',
+    case_id: String(c.id), direction: 'out', to_addrs: addrs, from_addr: CASE_MAIL_SENDER_NAME + ' <' + (sent.via === 'smtp' ? sent.from : (snd.from || mine || '')) + '>',
     subject: subject, body: body, attachments: files.filter(function (f) { return f.attached; }).map(function (f) { return f.name; }).join(' / '),
     test: settings.mode !== 'live', message_id: sent.messageId || null, thread_id: sent.threadId || null
   });
@@ -515,6 +561,21 @@ function caseMailCaseOfThread_(th) {
       if (lr.length) return String(lr[0].case_id);
     }
   } catch (e) { /* thread_id 列がまだ無い時は、前の印で探す */ }
+  // 会社のメールサーバーから送った通知メール（2026-12-02〜）は、この Gmail に送ったメールが無い。
+  //   返信（tc-hvac-desk@ から転送されてくる）の In-Reply-To・References に、送った時の Message-ID が入っているので、それで探す
+  try {
+    var ids = {};
+    th.getMessages().slice(-10).forEach(function (mm) {
+      [mm.getHeader('In-Reply-To'), mm.getHeader('References')].forEach(function (h) {
+        (String(h || '').match(/<[^<>\s]+>/g) || []).forEach(function (x) { if (/^<cm\./.test(x)) ids[x] = 1; });
+      });
+    });
+    var list = Object.keys(ids);
+    if (list.length) {
+      var hr = cmGet_('case_mail_log?message_id=in.(' + list.map(function (x) { return '"' + x + '"'; }).map(cmEnc_).join(',') + ')&direction=eq.out&select=case_id&limit=1');
+      if (hr.length) return String(hr[0].case_id);
+    }
+  } catch (e) { Logger.log('返信のヘッダーで案件を探せない: ' + e); }
   var m = String(th.getFirstMessageSubject() || '').match(CASE_MAIL_TAG_RE);
   if (!m) return null;
   var head = m[1].toLowerCase();
