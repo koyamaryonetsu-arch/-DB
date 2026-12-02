@@ -25,16 +25,16 @@
 //   HPが end（3わり）に なると 戦いが 終わる（ひざを つく。たおれない。経験値と 品は もらえる）
 //   自動の 仲間は、人が えらんで いる 時は 味方を 強く する 技を ひかえる（完全オートは ふだん どおり 使って 食べられる）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の c10Pick。魔物の 仲間は 半人ぶん・仲間なしの 2人／3人は bare）
-import { MONSTERS } from './data/monsters.js?v=ae7520b16c81';
-import { ABILITIES } from './data/abilities.js?v=ae7520b16c81';
-import { DUAL_TECHS } from './data/dual.js?v=ae7520b16c81';
-import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=ae7520b16c81';
-import { UTSURU } from './data/abilities-c10c.js?v=ae7520b16c81';
-import { C10C_B as C10C } from './maps/c10c-flags.js?v=ae7520b16c81';
-import { TERU } from './data/abilities-c9b.js?v=ae7520b16c81';
-import { SONG } from './data/abilities-c9d.js?v=ae7520b16c81';
-import { canUse } from './ai.js?v=ae7520b16c81';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=ae7520b16c81';
+import { MONSTERS } from './data/monsters.js?v=256cd431df5e';
+import { ABILITIES } from './data/abilities.js?v=256cd431df5e';
+import { DUAL_TECHS } from './data/dual.js?v=256cd431df5e';
+import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=256cd431df5e';
+import { UTSURU } from './data/abilities-c10c.js?v=256cd431df5e';
+import { C10C_B as C10C } from './maps/c10c-flags.js?v=256cd431df5e';
+import { TERU } from './data/abilities-c9b.js?v=256cd431df5e';
+import { SONG } from './data/abilities-c9d.js?v=256cd431df5e';
+import { canUse } from './ai.js?v=256cd431df5e';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=256cd431df5e';
 
 export { UTSURU };
 export const BOLT = 'm10k_bolt';
@@ -68,7 +68,7 @@ export function c10cConf(species, b = null) {
   const pick = c10Pick(c, b);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;
   return {
-    kind: c.kind,
+    kind: c.kind, move: c.move ?? true,
     lit: { n: pick('litN', c.lit?.n ?? 1), half: pick('litHalf', c.lit?.half ?? 2) },
     bolt: { mult: 2.2, guardCut: 0.5, ...(c.bolt || {}), mult: (c.bolt?.mult ?? 2.2) * pick('boltK', 1) },
     tight: pick('tight', c.tight ?? 3), tightK: c.tightK ?? 0.5,
@@ -164,12 +164,13 @@ function setupColonel(b, m, lines) {
   al.forEach((a, i) => {
     a.c10stone = al.length === 1 ? 1 : i % STONES;
     hide(a, '_b10c', b);
-    if (!a.abilities.includes(UTSURU)) a.abilities = [UTSURU, ...a.abilities];
+    // 第110回 M班: move false … 「うつる」を 出さない
+    if (cf.move && !a.abilities.includes(UTSURU)) a.abilities = [UTSURU, ...a.abilities];
   });
   lines.push(
     `${m.name}「ようこそ、空のいせきへ。むらさきの光の玉は、わが一族が、いただく。」`,
     `${m.name}「この雷の石ばんの力、とくと見たまえ。」`,
-    '（足もとには、3つのうき石…！光った石には、雷が落ちるらしい。「うつる」で、ほかの石へにげよう！）',
+    cf.move ? '（足もとには、3つのうき石…！光った石には、雷が落ちるらしい。「うつる」で、ほかの石へにげよう！）' : '（足もとには、3つのうき石…！光った石には、雷が落ちるらしい。「防御」でそなえよう！）',
   );
 }
 function setupAlgol(b, m, lines) {
@@ -184,7 +185,7 @@ function setupAlgol(b, m, lines) {
   lines.push(
     `${m.name}「…返さない。これは、ぼくに、いる物だ。」`,
     `${m.name}「きみたちの光も、ぜんぶ、もらう。」`,
-    '（アルゴルは、こちらの光を食べるらしい…！強くなる技を使うと、食べられてしまうかも…）',
+    cf.eat.heal > 0 || cf.eat.atkUp > 0 ? '（アルゴルは、こちらの光を食べるらしい…！強くなる技を使うと、食べられてしまうかも…）' : '（アルゴルが音をかざしたら、大きな音が来る！「防御」か、スピカの「星のうた」で止めよう）',
   );
 }
 
@@ -307,7 +308,7 @@ function lightUp(b, c, ev, cf) {
   }
   for (const i of picked) S[i].lit = true;
   const names = picked.sort((x, y) => x - y).map(stoneName).join('と');
-  ev.lines.push(`${c.name}の石ばんが、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, `（次に、${names}へ、雷が落ちる！「うつる」で、光っていない石へにげよう！）`);
+  ev.lines.push(`${c.name}の石ばんが、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, cf.move ? `（次に、${names}へ、雷が落ちる！「うつる」で、光っていない石へにげよう！）` : `（次に、${names}へ、雷が落ちる！そこにいる人は「防御」でそなえよう！）`);
   // 石を くずす 前ぶれ（光って いない 石。くずれて いる 石が ない 時）
   if (st.crackAim === null && c.c10k.warns % cf.crack.every === 0 && !S.some((s) => s.broken > 0)) {
     const cand = S.map((s, i) => (s.lit ? -1 : i)).filter((i) => i >= 0);
@@ -530,7 +531,7 @@ function eat(b, c, ev) {
   c.dmgRate = k.atk0 * k.power;
   (ev.results = ev.results || []).push({ id: c.id, heal });
   ev.lines.push(`${c.name}は、${who.map((x) => x.name).join('・')}の光を、すうっと、すいこんだ！（よい効果が、${n}こ消えた）`);
-  post(ev).push(`${c.name}のHPが${heal}回復した！${c.name}の力が、強くなった…！`);
+  if (heal > 0 || cf.eat.atkUp > 0) post(ev).push(`${c.name}のHPが${heal}回復した！${c.name}の力が、強くなった…！`);
   ev.c10yEat = { id: c.id, n, heal };
   ev.warn = true;
   ev.upd.push(c, ...who);
@@ -542,7 +543,7 @@ function veil(b, c, ev) {
   k.veil = cf.veil.turns;
   st.veils++;
   ev.fx = { type: 'ability', anim: 'c10y_veil', actor: c.id, targets: b.aliveAllies().map((x) => x.id), side: 'enemy' };
-  post(ev).push('（暗くて、こうげきが半分しか通らない…！スピカの「てらす」なら、はらえるかも…！）');
+  post(ev).push(cf.veil.k < 1 ? '（暗くて、こうげきが半分しか通らない…！スピカの「てらす」なら、はらえるかも…！）' : '（やみのとばりが、ゆらゆらしている…）');
   ev.c10yVeil = { id: c.id, turns: k.veil };
   ev.warn = true;
   ev.upd.push(c);
@@ -594,7 +595,7 @@ export function c10cDamage(b, c, t, dmg, info, ev) {
   // アルゴル: やみの とばり（与える ダメージ 半分）
   const m = algolOf(b);
   const cf = c10cConf(C10C_ALGOL, b);
-  if (m?.c10y?.veil > 0) {
+  if (m?.c10y?.veil > 0 && cf.veil.k < 1) {
     dmg = Math.max(1, Math.round(dmg * cf.veil.k));
     if (ev && !ev.c10yVeilHit) {
       ev.c10yVeilHit = true;
@@ -760,6 +761,8 @@ export function c10cPub(c, b = c?._b10c) {
   if (!st || c.id !== st.id) return o;
   if (st.kind === 'colonel' && c.c10k) {
     o.c10Kind = 'colonel';
+    // 第110回 M班: move10 0 … 「うつる」が ない 形
+    o.move10 = c10cConf(C10C_COLONEL, b).move ? 1 : 0;
     o.stones = st.stones.map((s) => ({ lit: s.lit ? 1 : 0, broken: s.broken > 0 ? 1 : 0, crack: s.crack ? 1 : 0 }));
     o.dazzle = st.dazzle ? 1 : 0;
     o.rest = c.c10k.weak ? 1 : 0;
@@ -774,7 +777,9 @@ export function c10cPub(c, b = c?._b10c) {
     o.c10Kind = 'algol';
     o.eatLeft = Math.max(0, k.eatLeft);
     o.eatEvery = cf.eat.every;
-    o.veil = k.veil > 0 ? k.veil : 0;
+    // 第110回 M班: eatOn 0 … 食べても 強く ならない 形・とばりは 弱く する 時だけ 出す
+    o.eatOn = cf.eat.heal > 0 || cf.eat.atkUp > 0 ? 1 : 0;
+    o.veil = k.veil > 0 && cf.veil.k < 1 ? k.veil : 0;
     o.ring = k.ringReady ? 1 : 0;
     o.still = k.stun || c.telegraph === STILL ? 1 : 0;
     o.power = Math.round(k.power * 100) / 100;

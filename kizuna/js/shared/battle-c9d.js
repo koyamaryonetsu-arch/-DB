@@ -16,15 +16,15 @@
 //   いっしょに ドーン: 2体が そろって いる 時、2体で doon.every 回 動く ごとに 前ぶれ（m9m_doonup）→ doon.wait 回 あとの その 体の 番に 全体へ（m9m_doon）
 // ・自動の 仲間（酒場の 人）は 3回に 1回、HPの 多い 方を ねらう（AUTO_EVERY。数は みんなで 1つ）。家族の キャラの「オート」と 魔物の 仲間は ねらい分けない
 // ・人数で 合わせる（few・solo・monK）は 第2幕・第3幕と おなじ 数え方（魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=ae7520b16c81';
-import { ABILITIES } from './data/abilities.js?v=ae7520b16c81';
-import { SONG } from './data/abilities-c9d.js?v=ae7520b16c81';
-import { C9D_MU, C9D_MUMU } from './data/monsters-c9d.js?v=ae7520b16c81';
-import { C9D } from './maps/c9d-flags.js?v=ae7520b16c81';
-import { canUse } from './ai.js?v=ae7520b16c81';
+import { MONSTERS } from './data/monsters.js?v=256cd431df5e';
+import { ABILITIES } from './data/abilities.js?v=256cd431df5e';
+import { SONG } from './data/abilities-c9d.js?v=256cd431df5e';
+import { C9D_MU, C9D_MUMU } from './data/monsters-c9d.js?v=256cd431df5e';
+import { C9D } from './maps/c9d-flags.js?v=256cd431df5e';
+import { canUse } from './ai.js?v=256cd431df5e';
 // 第101回 R1班: 人数で 合わせる 数の えらび方（solo → bare → few）は 第1章 みんなで 同じ
-import { pickPeople } from './battle-c9a.js?v=ae7520b16c81';
-import { someoneChooses } from './battle-c10a.js?v=ae7520b16c81';
+import { pickPeople } from './battle-c9a.js?v=256cd431df5e';
+import { someoneChooses } from './battle-c10a.js?v=256cd431df5e';
 
 export { SONG };
 export const SPLIT = 'm9m_split';
@@ -61,7 +61,7 @@ export function muConf(m, b = null) {
   return {
     tired: pick('tired', c.tired ?? 0.15),
     spd: pick('spd', 1),
-    split: c.split ?? 0.75, part: c.part ?? 0.6, wake: pick('wake', c.wake ?? 0.4), wakeUp: pick('wakeUp', c.wakeUp ?? 0.2), apart: c.apart ?? 0.25, angry: c.angry ?? 1.5,
+    wakeOn: c.wakeOn ?? true, split: c.split ?? 0.75, part: c.part ?? 0.6, wake: pick('wake', c.wake ?? 0.4), wakeUp: pick('wakeUp', c.wakeUp ?? 0.2), apart: c.apart ?? 0.25, angry: c.angry ?? 1.5,
     beam: { every: 4, wait: 1, turns: 2, taken: 1.5, ...(c.beam || {}), every: pick('beamEvery', c.beam?.every ?? 4), wait: pick('beamWait', c.beam?.wait ?? 1) },
     doon: { every: 4, wait: 1, mult: 1.3, guardCut: 0.45, ...(c.doon || {}), every: pick('doonEvery', c.doon?.every ?? 4), wait: pick('doonWait', c.doon?.wait ?? 1), mult: (c.doon?.mult ?? 1.3) * pick('doonK', 1) },
     hp: pick('hp', 1) * (1 + (c.monK?.hp || 0) * mons), atk: pick('atk', 1) * (1 + (c.monK?.atk || 0) * mons),
@@ -269,9 +269,9 @@ function split(b, c, ev) {
     ev.lines.push(`${mm.name}「やっほー！いっしょにあそぼ！」`, `${c.name}「わーい！ふたりなら、たのしいね！」`);
     ev.upd.push(mm);
   }
-  ev.lines.push('（片方だけたおしても、起こされてしまう…！2体を同じくらいにけずろう！）');
+  ev.lines.push(muConf(c, b).wakeOn ? '（片方だけたおしても、起こされてしまう…！2体を同じくらいにけずろう！）' : '（ムウが、ふたりになった！2体とも、たおそう！）');
   ev.fx = { type: 'ability', anim: 'c9m_split', actor: c.id, targets: [c.id, ...(mm ? [mm.id] : [])], side: 'enemy' };
-  ev.c9mSplit = { id: c.id, other: mm?.id || null };
+  ev.c9mSplit = { id: c.id, other: mm?.id || null, wake: !!muConf(c, b).wakeOn };
   ev.warn = true;
   ev.upd.push(c);
 }
@@ -446,7 +446,8 @@ export function c9dDamage(b, c, t, dmg, info, ev) {
   if (!(dmg > 0) || !t?.c9m || !b.c9mu) return dmg;
   const st = b.c9mu;
   if (!st.split && t.species === C9D_MU) return Math.max(0, Math.min(dmg, t.hp - 1));
-  if (st.split && !st.won && dmg >= t.hp) {
+  // 第110回 M班: wakeOn false … 起こさない
+  if (st.split && !st.won && dmg >= t.hp && muConf(t, b).wakeOn) {
     const p = partnerOf(b, t);
     if (p?.alive && !tiredOf(p, b)) {
       wakeNow(b, t, p, ev);
@@ -651,7 +652,9 @@ export function c9dPub(c, b = c?._b9) {
   o.muWakes = st.wakes;
   o.muPower = st.power;
   o.muTele = c9dTele(b);
-  o.muTired = tiredOf(c, b) ? 1 : 0;
+  // 第110回 M班: muWake 0 … 起こさない 形（へとへとの しるしも 出さない）
+  o.muWake = muConf(c, b).wakeOn ? 1 : 0;
+  o.muTired = o.muWake && tiredOf(c, b) ? 1 : 0;
   return o;
 }
 void C9D_MUMU;

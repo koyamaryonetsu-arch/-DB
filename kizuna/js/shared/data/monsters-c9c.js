@@ -100,8 +100,10 @@ export const MONSTERS_C9C = {
     race: 'material', size: 'xl', boss: true, turns: 1, speed: 1.0, hit: 'claw', artScale: 0.5,
     drops: { boss: ['c9cb_riddle_charm'], bonus: ['limit_stone'], rare: ['c9cb_riddle_boomerang', 1] },
     resist: { ...BOSS_STATUS, light: 1.1, dark: 0.8, fire: 0.9, ice: 1.0, wind: 1.0, bolt: 1.1 },
+    // 第110回 M班: しくみを 外した（docs/plan-r110-power.md の 4）… なぞは 出る（答えなくて よい）。guard 1 … なぞの 守りが ない・
+    //   timeout.mult 0 … 時間切れでも 石の雨が ふらない・wrong 0 … まちがえても さかさまに ならない。正かいすると ナゾカケが 1回 休む（ごほうび）
     c9c: {
-      kind: 'riddle', every: 3, limit: 2, guard: 0.3, wrong: 2, timeout: { mult: 0.95 }, hard: 0.5, slow: 0.5,
+      kind: 'riddle', every: 3, limit: 2, guard: 1, wrong: 0, timeout: { mult: 0 }, hard: 0.5, slow: 0.5,
       // 人数（家族の キャラの 数）で 合わせる [1人, 2人, 3人, 4人, 5人]: hp・atk … ナゾカケの HP・攻撃力の ばい
       //   limit … 時間切れまでの 行動（人が 少ない ときは 答える 人の 番が 来る まで 長く）
       //   solo … 仲間なしの ひとり（戦う 人が 1人だけ）の とき。few より 先に 見る
@@ -133,8 +135,10 @@ export const MONSTERS_C9C = {
     race: 'material', size: 'xl', boss: true, turns: 1, speed: 1.0, hit: 'claw', artScale: 0.5,
     drops: { boss: ['c9cb_trio_goggles'], bonus: ['limit_stone'], rare: ['c9cb_sand_dagger', 1] },
     resist: { ...BOSS_STATUS, bolt: 1.2, ice: 1.1, fire: 0.9, wind: 1.0, light: 1.0, dark: 1.0 },
+    // 第110回 M班: しくみは「ひっくり返す」 1つ だけ・使うと 有利 くらい（docs/plan-r110-power.md の 4）
+    //   大ばくはつを 軽く（人数の ばい boom 2〜4 → 1。ふつうの 全体攻撃 くらい）・早すぎても 反げき しない（counter.mult 0）
     c9c: {
-      kind: 'sand', sand: 6, dizzyAt: 2, dizzyMult: 1.5, boom: { mult: 1.25, guardCut: 0.5 }, counter: { mult: 1.5 }, addAt: 0.5,
+      kind: 'sand', sand: 6, dizzyAt: 2, dizzyMult: 1.5, boom: { mult: 1.25, guardCut: 0.5 }, counter: { mult: 0 }, addAt: 0.5,
       pochi: { every: 5, mult: 2.2 },
       // 人数で 合わせる [1人, 2人, 3人, 4人, 5人]: hp・atk … メカの HP・攻撃力の ばい / boom … 大ばくはつの ばい
       //   第101回 R1班: 人 1人ずつ べつの 手の 物さし（docs/plan-sim-vs-real.md）で 2人め〜5人めを 合わせ直した（1人めは もとの まま）
@@ -145,9 +149,9 @@ export const MONSTERS_C9C = {
       //   第101回 R1班 2便: ずっと 待つ 形（b.tellAll）で 100%・10分に なった ので HP を 下げ 攻撃を 上げた（2人めは 1便の まま）。
       //     前（1便）: hp [0.55, 0.4, 0.55, 0.6, 0.6]・atk [1.35, 1.3, 1.1, 1.15, 1.3]・bare hp [0.25, 0.45]・atk [0.55, 0.8]
       //   第101回 R3班: かんたんな 人（docs/plan-sim-vs-real.md の 12）が めやすに とどく ように 1人＋自動の 仲間3 の 攻撃を 下げた（すなすなほうしゃで 酒場の 仲間が 一度に たおれる）。前: atk[0] 1.35
-      few: { hp: [0.55, 0.4, 0.4, 0.3, 0.3], atk: [1.25, 1.3, 1.4, 1.55, 1.7], boom: [3.5, 3.5, 2, 2, 2] },
-      bare: { hp: [0.14, 0.3], atk: [1.1, 1.3], boom: [3, 2.5] },
-      solo: { hp: 0.077, atk: 0.42, boom: 4 },
+      few: { hp: [0.55, 0.4, 0.4, 0.3, 0.3], atk: [1.25, 1.3, 1.4, 1.55, 1.7], boom: [1, 1, 1, 1, 1] },
+      bare: { hp: [0.14, 0.3], atk: [1.1, 1.3], boom: [1, 1] },
+      solo: { hp: 0.077, atk: 0.42, boom: 1 },
       monK: { hp: 0.083334, atk: 0.051282 },
     },
     actions: [{ w: 3, id: 'm9s_punch' }, { w: 2, id: 'm9s_sandgun' }, { w: 1, id: 'm9s_drill', cond: 'notRecent:m9s_drill' }],

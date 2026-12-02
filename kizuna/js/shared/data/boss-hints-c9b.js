@@ -2,15 +2,16 @@
 // C9B_BOSS_HINTS[戦いの id] = [1回目（ぼんやり）, 2回目（もう 少し）, 3回目（はっきり）]。言う 人は ノクト
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ
 //   ここで mergeBossHints を よぶ（encounters-c9b.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=ae7520b16c81';
-import { C9B_BATTLE } from '../maps/c9b-flags.js?v=ae7520b16c81';
+import { mergeBossHints } from './boss-hints.js?v=256cd431df5e';
+import { C9B_BATTLE } from '../maps/c9b-flags.js?v=256cd431df5e';
 
 export const C9B_HINT_WHO = 'ノクト';
+// 第110回 M班: しくみを へらした 形に 合わせた（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
 export const C9B_BOSS_HINTS = {
   [C9B_BATTLE.king]: [
     'あいつ、食べる前に、皿をじっと見てるぞ。',
-    '見てる皿を、先にこわせ。食べさせるな。',
-    '暗くなったらスピカにてらしてもらえ。大ジャンプは防御だ。仲間もつれて来い。',
+    '見てる皿を、先にこわすと、食べられない。',
+    '大ジャンプは防御だ。回復をわすれるな。仲間もつれて来い。',
   ],
 };
 

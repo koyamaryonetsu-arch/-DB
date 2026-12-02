@@ -3,17 +3,18 @@
 // ・上限: ふつうは Lv10（JOB_MAX_LEVEL。マスター）。超級職（tier 2）・伝説の職業（tier 3）は、その職業の
 //   「〇〇の一の試練」で Lv15、「〇〇の二の試練」で Lv20。TRIALS に 1つ たすと 三の試練も 作れる（jobs.js の JOB_TOP_LEVEL も 上げる）
 //   第65回 D1: 「〇〇の三の試練」（Lv20 から・まぼろし Lv70）で Lv25。第6章を クリアした 人だけ 受けられる（flag。強い まぼろしなので）
-// ・Lv11〜 で 上がる 強さは、その 職業の 得意な 数値（jobUpKeys の 2つ）が +1〜2 だけ（jobUpStats。今の 職業で いる 間だけ）。
-//   新しい 技は ふえない。職業レベルの 威力（jobPower）・得意な 強さの のび（JOB_BOOST）・ずっと残る ボーナス（perLv）は Lv10 で 止まる（stats.js）
+// ・Lv11〜 は 新しい 技は ふえない。職業レベルの 威力（jobPower）は Lv10 で 止まる（stats.js）。
+//   第110回 P班: Lv11〜 は 技を 覚えない ので、レベルごとに 職業レベルの ボーナス（shared/job-bonus.js。系統の 職業の 時に 効く）。
+//   前の「得意な 数値が +1〜2」（jobUpStats）は 使わない（tools/power-table.mjs の 前の しくみの くらべ だけ）
 // ・Lv15・Lv20・Lv25 で しょうごう（jobTitle。メニューの「強さ」に 出る）
 // ・試練の 受け方: ルミナの町の 星の神殿の「試練の番人」（world/job-trials.js）。今の 職業で needLv に なっていると 受けられる
 //   1. 修行 … その 職業の 技を、勝った 戦いで 合計 uses 回 使う（とちゅうの 数は メニューの「強さ」の 職業と「クエスト」）
 //   2. 師しょうのまぼろし … その 職業の 技を 使う 相手（shared/battle-trial.js。鏡のうつし身の しくみ）。負けても お金は へらない
 // ・キャラの jobs[職業] に のこす: tr … クリアした 試練の 数 / tq … 受けている 試練（1・2）/ tn … 修行の 数
 //   （家族で 遊んでも 1人ずつ。world/merge.js は 多い ほう、world/save.js が 古い セーブを ととのえる）
-import { JOBS, JOB_MAX_LEVEL, JOB_TOP_LEVEL } from './jobs.js?v=ae7520b16c81';
-import { ABILITIES } from './abilities.js?v=ae7520b16c81';
-import { jobLabel } from '../job-label.js?v=ae7520b16c81';
+import { JOBS, JOB_MAX_LEVEL, JOB_TOP_LEVEL } from './jobs.js?v=256cd431df5e';
+import { ABILITIES } from './abilities.js?v=256cd431df5e';
+import { jobLabel } from '../job-label.js?v=256cd431df5e';
 
 export const TRIAL_MIN_TIER = 2;
 // n … 何番目 / name … 名前 / needLv … 受けられる 職業レベル / cap … クリアした あとの 上限 / uses … 修行の 回数 /
@@ -53,7 +54,7 @@ export function jobTopCap(id) {
   return trialJob(id) ? TRIALS[TRIALS.length - 1].cap : JOB_MAX_LEVEL;
 }
 
-// ───── Lv11〜 の 強さ ─────
+// ───── Lv11〜 の 強さ（前の しくみ。第110回 P班 から ゲームでは 使わない。tools/power-table.mjs の くらべ用）─────
 const UP_KEYS = ['str', 'def', 'agi', 'mag', 'heal'];
 // その 職業の 得意な 数値 2つ（mods の 大きい じゅん。同じなら UP_KEYS の じゅん）。JOBS[id].upStats が あれば そちら
 const upCache = new Map();
@@ -275,7 +276,7 @@ Object.assign(TRIAL_WORDS, {
   ryujin_kenshi: '雷と炎、どちらも大切にする者が竜にえらばれる。',
 });
 // 第98回: きずなの職業（data/jobs-r98-*.js の trial。一覧は kizuna.js。32字 以内）
-import { kizunaMap } from './kizuna.js?v=ae7520b16c81';
+import { kizunaMap } from './kizuna.js?v=256cd431df5e';
 Object.assign(TRIAL_WORDS, kizunaMap('trial'));
 export const TRIAL_WORDS_MASC = {
   sailor_moon: '月夜のしんしは、いつでも仲間を守るために現れるのだ。',

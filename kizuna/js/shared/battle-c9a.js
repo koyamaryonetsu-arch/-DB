@@ -20,32 +20,32 @@
 // ・ふつうの オート（家族が「オート」に した とき）: しくみを 使わない（防御も 明かりを わけるも えらばない ＝ 今の 自動の 動き）
 // ・知っている 人（シミュレーター tools/sim-ch9.mjs。b.knowsCh9 'know'）: 3人組 … 前ぶれで 1人が 防御・のこりは すいこみ口／
 //   ためし … ともしびが 消えた 仲間に 明かりを わける・いぶきで ねらわれた 人は 身を 守る。'blind'（知らない 人）は たまに 気づく だけ
-import { MONSTERS } from './data/monsters.js?v=ae7520b16c81';
-import { ABILITIES } from './data/abilities.js?v=ae7520b16c81';
-import { SHARE } from './data/abilities-c9a.js?v=ae7520b16c81';
-import { C9A_NOZZLE } from './data/monsters-c9a.js?v=ae7520b16c81';
-import { C9A } from './maps/c9a-flags.js?v=ae7520b16c81';
+import { MONSTERS } from './data/monsters.js?v=256cd431df5e';
+import { ABILITIES } from './data/abilities.js?v=256cd431df5e';
+import { SHARE } from './data/abilities-c9a.js?v=256cd431df5e';
+import { C9A_NOZZLE } from './data/monsters-c9a.js?v=256cd431df5e';
+import { C9A } from './maps/c9a-flags.js?v=256cd431df5e';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { pub, atbRate } from './battle.js?v=ae7520b16c81';
-import { canUse } from './ai.js?v=ae7520b16c81';
+import { pub, atbRate } from './battle.js?v=256cd431df5e';
+import { canUse } from './ai.js?v=256cd431df5e';
 // 第3部 第1章 第2幕: スピカの てらす・デデドン大王（battle-c9b.js）
-import { setupC9b, addTeru, teruPub, c9bGlow, c9bTurnStart, c9bEffect, c9bDamage, c9bKill, c9bPlan, c9bPub, c9bTell } from './battle-c9b.js?v=ae7520b16c81';
+import { setupC9b, addTeru, teruPub, c9bGlow, c9bTurnStart, c9bEffect, c9bDamage, c9bKill, c9bPlan, c9bPub, c9bTell } from './battle-c9b.js?v=256cd431df5e';
 // 第3部 第2章 第1幕: あつさ・カビ・スピカの ごほうび（battle-c10a.js）
-import { c10aAfter, c10GlowHeal, c10aAllyPub, someoneChooses } from './battle-c10a.js?v=ae7520b16c81';
+import { c10aAfter, c10GlowHeal, c10aAllyPub, someoneChooses } from './battle-c10a.js?v=256cd431df5e';
 // 第3部 第2章 第2幕: 水の めもり・本物が 動いた・てらす（battle-c10b.js）
-import { c10bAfter } from './battle-c10b.js?v=ae7520b16c81';
+import { c10bAfter } from './battle-c10b.js?v=256cd431df5e';
 // 第3部 第2章 第3幕: てらす（まぶしい・とばりが 消える）・星のうた（音が 止まる）・うき石（battle-c10c.js）
-import { c10cAfter, c10cAllyPub } from './battle-c10c.js?v=ae7520b16c81';
+import { c10cAfter, c10cAllyPub } from './battle-c10c.js?v=256cd431df5e';
 // 第3部 第2章 第4幕: てらす（うつし身が 消える）・星のうた（まくが 1色 へる）・まくを まとい直す・しるし・金の 音の ごほうび（battle-c10d.js）
-import { c10dAfter, c10dAllyPub, c10GlowStart } from './battle-c10d.js?v=ae7520b16c81';
+import { c10dAfter, c10dAllyPub, c10GlowStart } from './battle-c10d.js?v=256cd431df5e';
 // 第3部 第3章 第1幕: 時計の 数・サメ・星が よみがえる・スピカの ながれ星（battle-c11a.js）
-import { c11aAfter, c11aAllyPub, c11GlowStar } from './battle-c11a.js?v=ae7520b16c81';
+import { c11aAfter, c11aAllyPub, c11GlowStar } from './battle-c11a.js?v=256cd431df5e';
 // 第3部 第3章 第2幕: スピカの わすれ・天人・わすれの じょうたい・スピカの 名前をよぶ声（battle-c11b.js）
-import { c11bAfter, c11bAllyPub, c11bGlowCall } from './battle-c11b.js?v=ae7520b16c81';
+import { c11bAfter, c11bAllyPub, c11bGlowCall } from './battle-c11b.js?v=256cd431df5e';
 // 第3部 第3章 第3幕: メカの こわれた 体・てらした カード・へいたい・スピカの ふたりの光（battle-c11c.js）
-import { c11cAfter, c11cAllyPub, c11cGlowTwin } from './battle-c11c.js?v=ae7520b16c81';
+import { c11cAfter, c11cAllyPub, c11cGlowTwin } from './battle-c11c.js?v=256cd431df5e';
 // 第3部 第3章 第4幕: 輪・八つめの 音・スピカの 輪の 光・八つの音のうた（battle-c11d.js）
-import { c11dAfter, c11dAllyPub, c11dGlowRing, c11dGlowEight } from './battle-c11d.js?v=ae7520b16c81';
+import { c11dAfter, c11dAllyPub, c11dGlowRing, c11dGlowEight } from './battle-c11d.js?v=256cd431df5e';
 
 export { SHARE };
 export const AIM = 'm9t_aim';
@@ -119,7 +119,9 @@ export function trialConf(m, b = null) {
   const dawn = c.dawn ?? 16;
   return {
     dawn: pick('dawn', dawn), every: pick('every', every),
-    big: c.big ?? 9000, half: c.half ?? 0.5, spicaEvery: c.spicaEvery ?? 3, two: pick('two', c.two ?? 0.5), breath: c.breath || [300, 330],
+    big: c.big ?? 9000, half: c.half ?? 0.5, lose: c.lose ?? true,
+    // 第110回 T班: まっくら（ともしびが 1つも ない）でも darkEvery 回に 1回 夜明けが 進む（0 … 進まない。しくみを 使わない 人も 勝てる ように）
+    darkEvery: c.darkEvery ?? 0, spicaEvery: c.spicaEvery ?? 3, two: pick('two', c.two ?? 0.5), breath: c.breath || [300, 330],
     // 第92回 第2便: 息を すいこんでから いぶきまでに ふつうに 動く 回数（人が 読んで 身を 守る・わける 間）
     bwait: pick('bwait', c.bwait ?? 0),
   };
@@ -194,7 +196,7 @@ function setupTrio(b, m, lines) {
     'キラジョ「オーッホッホ！その子の光は、わたしたちホシドロ一味がいただくわ！」',
     'ボヤッチ「すいこみメカ、スイトール1号でございマス！」',
     'ズラッカ「ぜーんぶ、すいこむだっぺ！」',
-    '（すいこみ口が星の子をむいたら「防御」で前に立とう！すいこみ口をこわすと、止まるかも…！）',
+    tc.aim > 0 ? '（すいこみ口が星の子をむいたら「防御」で前に立とう！すいこみ口をこわすと、止まるかも…！）' : '（すいこみ口をこわすと、メカが止まるかも…！）',
   );
 }
 
@@ -210,7 +212,7 @@ function setupTrial(b, h, lines) {
   lines.push(
     'ホシモリ「…千年、待っていた。星の子をつれた者たちよ。」',
     'ホシモリ「その明かり、夜明けまで、消さずにいられるか。」',
-    '（みんなの「ともしび」を、夜明けまで守ろう！火が消えた仲間には「明かりをわける」！）',
+    hc.lose ? '（みんなの「ともしび」を、夜明けまで守ろう！火が消えた仲間には「明かりをわける」！）' : '（夜明けまで、たえよう！ともしびが消えた仲間には「明かりをわける」と、力がもどる！）',
   );
 }
 
@@ -364,6 +366,11 @@ function trioTurn(b, c, ev, stuck) {
     ev.upd.push(c);
     return;
   }
+  // 第110回 M班: aim 0 … すいこみ口を 向けない（ふつうに 戦う）
+  if (!(tc.aim > 0)) {
+    ev.upd.push(c);
+    return;
+  }
   t.aimLeft--;
   if (t.aimLeft <= 0 && !stuck) c.telegraph = AIM;
   ev.c9tAimLeft = { id: c.id, left: Math.max(0, t.aimLeft), every: tc.aim };
@@ -391,7 +398,12 @@ function trialTurn(b, c, ev, stuck) {
   if ((c.turns || 1) > 1 && !c.queued) return;
   h.acts++;
   // 夜明けの めもり（ともしびが 1つでも あれば）。大きな ダメージを 与えた 番は もう 1つ
-  const gain = (litAllies(b).length ? 1 : 0) + (h.dmg >= hc.big ? 1 : 0);
+  let lit = litAllies(b).length ? 1 : 0;
+  if (!lit && hc.darkEvery > 0) {
+    h.darkN = (h.darkN || 0) + 1;
+    if (h.darkN % hc.darkEvery === 0) lit = 1;
+  }
+  const gain = lit + (h.dmg >= hc.big ? 1 : 0);
   if (h.dmg >= hc.big) {
     h.bigs++;
     ev.lines.push('（大きな一撃で、夜明けが、ぐっと近づいた！）');
@@ -546,7 +558,18 @@ function darkCheck(b, ev, but = null) {
   const h = hoshimoriOf(b);
   if (!h?.c9h || h.c9h.won || b.pendingEnd || b.over) return;
   const alive = b.aliveAllies().filter((x) => x !== but);
-  if (!alive.length || litAllies(b, but).length) return;
+  if (!alive.length || litAllies(b, but).length) {
+    h.c9h.darkSaid = false;
+    return;
+  }
+  // 第110回 M班: lose false … まっくらでも 負けない（夜明けの めもりが 止まる だけ）
+  if (!trialConf(h, b).lose) {
+    if (ev && !h.c9h.darkSaid) {
+      h.c9h.darkSaid = true;
+      post(ev).push('あたりが、まっくらになってしまった…。（ともしびがつくまで、夜明けは近づかない。スピカの光を待とう）');
+    }
+    return;
+  }
   h.c9h.dark = true;
   if (ev) {
     post(ev).push('あたりが、まっくらになってしまった…。', 'ホシモリ「…明かりは、つながらなかったか。」');
@@ -705,8 +728,8 @@ function trioPlan(b, c, m, mode, decide) {
   const a = cmd?.type === 'ability' ? ABILITIES[cmd.id] : null;
   // だれかが とても あぶない ときの 回復・生き返りは そのまま
   if (a && ['heal', 'revive', 'reviveAll'].includes(prim(a).type) && b.allies.some((x) => !x.fled && (!x.alive || x.hp / x.maxHp < 0.4))) return cmd;
-  // すいこみ口が もうすぐ 向く・向いて いる 間は、すいこみ口を こわしに いく
-  if (n?.alive && (t.aim || t.aimLeft <= 1)) {
+  // すいこみ口が もうすぐ 向く・向いて いる 間は、すいこみ口を こわしに いく（第110回 M班: 向けない 形〈aim 0〉では しない）
+  if (n?.alive && trioConf(m, b).aim > 0 && (t.aim || t.aimLeft <= 1)) {
     if (hurtCmd(a) && a.target !== 'enemy') return cmd;
     const hit = bestHit(b, c, n);
     if (hit) return hit;

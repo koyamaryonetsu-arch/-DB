@@ -25,15 +25,15 @@
 //   勝つと 3人は 1人に もどり、ぼうしを 取って おじぎ（たおれない）
 //   自動の 仲間（酒場の 人・家族の 仲間）は、人が えらんで いる 時だけ、3回に 1回 本物を ねらう（魔物の 仲間は 毎回 … AUTO_EVERY_MON。のこりは でたらめ）。完全オートは みんな でたらめ（まぼろしを たたき続ける）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の c10Pick。魔物の 仲間は 半人ぶん・仲間なしの 2人／3人は bare）
-import { MONSTERS } from './data/monsters.js?v=ae7520b16c81';
-import { ABILITIES } from './data/abilities.js?v=ae7520b16c81';
-import { DUAL_TECHS } from './data/dual.js?v=ae7520b16c81';
-import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from './data/monsters-c10b.js?v=ae7520b16c81';
-import { MIZUOTO } from './data/abilities-c10b.js?v=ae7520b16c81';
-import { C10B_B as C10B } from './maps/c10b-flags.js?v=ae7520b16c81';
-import { TERU } from './data/abilities-c9b.js?v=ae7520b16c81';
-import { canUse } from './ai.js?v=ae7520b16c81';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=ae7520b16c81';
+import { MONSTERS } from './data/monsters.js?v=256cd431df5e';
+import { ABILITIES } from './data/abilities.js?v=256cd431df5e';
+import { DUAL_TECHS } from './data/dual.js?v=256cd431df5e';
+import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from './data/monsters-c10b.js?v=256cd431df5e';
+import { MIZUOTO } from './data/abilities-c10b.js?v=256cd431df5e';
+import { C10B_B as C10B } from './maps/c10b-flags.js?v=256cd431df5e';
+import { TERU } from './data/abilities-c9b.js?v=256cd431df5e';
+import { canUse } from './ai.js?v=256cd431df5e';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=256cd431df5e';
 
 export { MIZUOTO };
 export const STORM = 'm10x_storm';
@@ -65,13 +65,13 @@ export function c10bConf(species, b = null) {
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;
   return {
     kind: c.kind,
-    water: { start: 2, max: 3, ring: 2, elem: 1, ...(c.water || {}) },
+    water: { on: true, start: 2, max: 3, ring: 2, elem: 1, ...(c.water || {}) },
     dry: { every: 3, skip: 3, ...(c.dry || {}) },
     sand: pick('sand', c.sand ?? 0.1),
     storm: { mult: 0.35, ...(c.storm || {}), mult: (c.storm?.mult ?? 0.35) * pick('stormK', 1) },
     wet: c.wet ?? 1.3, bolt: c.bolt ?? 1.3,
     big: { mult: 2.3, guardCut: 0.35, ...(c.big || {}), mult: (c.big?.mult ?? 2.3) * pick('bigK', 1) },
-    n: c.n ?? 3, half: c.half ?? 4, shuffle: pick('shuffle', c.shuffle ?? 2), halfShuffle: pick('halfShuffle', c.halfShuffle ?? 1), aoe: pick('aoe', c.aoe ?? 0.5),
+    seeAll: !!c.seeAll, n: c.n ?? 3, half: c.half ?? 4, shuffle: pick('shuffle', c.shuffle ?? 2), halfShuffle: pick('halfShuffle', c.halfShuffle ?? 1), aoe: pick('aoe', c.aoe ?? 0.5),
     tease: { dmg: 0.06, delay: 40, ...(c.tease || {}) }, steal: { every: 5, ...(c.steal || {}), every: pick('stealEvery', c.steal?.every ?? 5) },
     hp: pick('hp', 1) * (1 + (c.monK?.hp || 0) * mons), atk: pick('atk', 1) * (1 + (c.monK?.atk || 0) * mons), spd: pick('spd', 1),
   };
@@ -118,11 +118,12 @@ function setupGecko(b, m, lines) {
   Object.defineProperty(m, '_b10b', { value: b, enumerable: false, configurable: true, writable: true });
   m.c10x = { water: cf.water.start, acts: 0, dryN: 0, bigReady: false, stun: false, down: false };
   b.c10b = { kind: 'gecko', id: m.id, won: false, rings: 0, elems: 0, ticks: 0, sandTurns: 0, storms: 0, bigs: 0, bigGuards: 0, stops: 0 };
-  for (const a of b.allies) if (!a.abilities.includes(MIZUOTO)) a.abilities = [MIZUOTO, ...a.abilities];
+  // 第110回 M班: water.on false … 「水の音を鳴らす」を 出さない
+  if (cf.water.on) for (const a of b.allies) if (!a.abilities.includes(MIZUOTO)) a.abilities = [MIZUOTO, ...a.abilities];
   lines.push(
     `${m.name}「おや、お客さまかな。ここの青い光の玉は、わが一族が、いただいた。」`,
     `${m.name}「水など、いらぬ。かわいた砂こそ、うつくしい。」`,
-    '（あいつの体は、かわいた砂…！「水の音を鳴らす」で、広間に水をよぼう！）',
+    cf.water.on ? '（あいつの体は、かわいた砂…！「水の音を鳴らす」で、広間に水をよぼう！）' : '（砂のステッキに、気をつけよう…！）',
   );
 }
 function setupOwl(b, owls, lines) {
@@ -149,7 +150,7 @@ function setupOwl(b, owls, lines) {
   lines.push(
     `${OWL_NAME}「ごきげんよう。月の夜に、ようこそ。」`,
     `${OWL_NAME}「白い光の玉は、わたしがいただきます。…さて、本物は、どれでしょう？」`,
-    '（3人のうち、本物は1人だけ…！動いたのが本物だ。よく見よう！）',
+    !cf.seeAll ? '（3人のうち、本物は1人だけ…！動いたのが本物だ。よく見よう！）' : '（光っているのが、本物だ！ぬすむ前ぶれで、ねらわれた人は「防御」で守ろう）',
   );
 }
 function setFake(e, fake) {
@@ -192,6 +193,8 @@ export function c10bAfter(b, c, ev) {
     if (ev.c10xDryUp || ev.c10xDry) return;
     const cf = c10bConf(C10B_GECKO, b);
     const k = m.c10x;
+    // 第110回 M班: water.on false … 水は へらない
+    if (!cf.water.on) return;
     k.dryN++;
     if (k.dryN % cf.dry.skip === 0 || k.water <= 0) return;
     k.water--;
@@ -251,7 +254,8 @@ function geckoTurn(b, c, ev, stuck) {
   if (k.down) return;
   k.acts++;
   ev.upd.push(c);
-  if (stuck) return;
+  // 第110回 M班: water.on false … 大かんそう・砂あらしを しない（ふつうに 動く）
+  if (stuck || !cf.water.on) return;
   if (k.stun) {
     k.stun = false;
     c.telegraph = STOP;
@@ -279,7 +283,8 @@ function owlTurn(b, c, ev, stuck) {
   // HPが 半分を 切った: まぼろしが 1人 ふえる
   if (!st.half && c.hp <= c.maxHp * 0.5) {
     st.half = true;
-    const extra = owlsOf(b).find((e) => !e.alive);
+    // 第110回 M班: half … HP 半分からの 人数（1 … ふやさない）
+    const extra = owlVisible(b).length < cf.half ? owlsOf(b).find((e) => !e.alive) : null;
     if (extra) {
       Object.assign(extra, { alive: true, hp: c.hp, maxHp: c.maxHp, atb: 0, ready: false, queued: false, status: {}, buffs: {}, debuffs: {}, telegraph: null });
       setFake(extra, true);
@@ -288,9 +293,11 @@ function owlTurn(b, c, ev, stuck) {
       ev.upd.push(...owlsOf(b));
     }
     st.shuffleLeft = Math.min(st.shuffleLeft, cf.halfShuffle);
-    ev.lines.push(`${OWL_NAME}「ふふ。では、ここからは、もうひとり。」`, '白い羽の中から、シロフクロウが、もう1人あらわれた！（4人になった…！）');
-    ev.c10oHalf = { n: st.n };
-    ev.warn = true;
+    if (extra) {
+      ev.lines.push(`${OWL_NAME}「ふふ。では、ここからは、もうひとり。」`, '白い羽の中から、シロフクロウが、もう1人あらわれた！（4人になった…！）');
+      ev.c10oHalf = { n: st.n };
+      ev.warn = true;
+    }
   }
   if (stuck) return;
   if (st.shuffleReady) {
@@ -305,7 +312,7 @@ function owlTurn(b, c, ev, stuck) {
   st.shuffleLeft--;
   st.stealLeft--;
   if (st.stealLeft <= 0) stealUp(b, c, ev);
-  else if (st.shuffleLeft <= 0) shuffleUp(b, c, ev);
+  else if (st.shuffleLeft <= 0 && owlVisible(b).length > 1) shuffleUp(b, c, ev);
 }
 
 // ───────────── 技の こうか（battle-c9b.js の c9bEffect の のこり）─────────────
@@ -519,7 +526,8 @@ export function owlFakeHit(b, c, t, ev) {
   ev.atbAfter = -cf.tease.delay;
   st.teases++;
   ev.lines.push(`すりぬけた！${t.name}は、まぼろしだった！`);
-  post(ev).push(`${OWL_NAME}「ふふっ、はずれです。」`, `からかいの羽が、${who.name}にまとわりつく！（${d}のダメージ・次の番が、おそくなる）`);
+  if (cf.tease.dmg > 0 || cf.tease.delay > 0) post(ev).push(`${OWL_NAME}「ふふっ、はずれです。」`, `からかいの羽が、${who.name}にまとわりつく！（${d}のダメージ・次の番が、おそくなる）`);
+  else post(ev).push(`${OWL_NAME}「ふふっ、はずれです。」（光っているのが、本物だ！）`);
   ev.c10oTease = { id: who.id, fake: t.id };
   ev.warn = true;
   ev.upd.push(who, t);
@@ -551,6 +559,14 @@ export function c10bDamage(b, c, t, dmg, info, ev) {
     const k = t.c10x;
     const el = info?.element;
     let stopped = false;
+    // 第110回 M班: water.on false … 水で かわらない（ふつうに 通る）
+    if (!cf.water.on) {
+      if (dmg >= t.hp) {
+        dmg = Math.max(0, t.hp - 1);
+        bossDown(b, t, ev);
+      }
+      return dmg;
+    }
     // 大かんそうの 前ぶれの 間に 雷か 氷 → 止まる
     if (k.bigReady && (el === 'bolt' || el === 'ice') && once(ev, 'xstop')) {
       stopBig(b, t, ev);
@@ -716,6 +732,8 @@ function owlPlan(b, c, mode, decide, bestHit) {
   const vis = owlVisible(b);
   const rand = () => vis[b.rng.int(0, vis.length - 1)];
   const know = mode === 'know';
+  // 第110回 M班: 本物が いつも 光る（seeAll）… だれでも 本物を ねらう
+  if (!know && c10bConf(C10B_OWL, b).seeAll) return retarget(b, c, base(b, c, decide), real);
   if (!know) {
     const cmd = base(b, c, decide);
     // 自動の 仲間（人が えらんで いる 時）: 3回に 1回 本物を ねらう（魔物の 仲間は AUTO_EVERY_MON 回に 1回 … 今は 毎回。数は それぞれ みんなで 1つ）
@@ -737,7 +755,8 @@ function owlPlan(b, c, mode, decide, bestHit) {
   const cmd = base(b, c, decide);
   const a = cmd?.type === 'ability' ? ABILITIES[cmd.id] : null;
   if (a && ['heal', 'revive', 'reviveAll'].includes(prim(a).type) && b.allies.some((x) => !x.fled && (!x.alive || x.hp / x.maxHp < 0.4))) return cmd;
-  const known = st.seen === real.id || litNow10b(b);
+  // 第110回 M班: 本物が いつも 光る（seeAll）・1人だけ なら いつも わかる
+  const known = st.seen === real.id || litNow10b(b) || vis.length <= 1 || c10bConf(C10B_OWL, b).seeAll;
   if (known) {
     if (cmd && wideCmd(c, cmd) && hurts(cmd)) return bestHit(b, c, real) || { type: 'attack', target: real.id };
     return retarget(b, c, cmd, real);
@@ -820,6 +839,8 @@ export function c10bPub(c, b = c?._b10b) {
     o.c10Kind = 'gecko';
     o.water = c.c10x.water;
     o.waterMax = cf.water.max;
+    // 第110回 M班: waterOn 0 … 水の しくみが ない 形（がめんに 水を 出さない）
+    o.waterOn = cf.water.on ? 1 : 0;
     o.big = c.c10x.bigReady ? 1 : 0;
     o.stun = c.c10x.stun || c.telegraph === STOP ? 1 : 0;
     o.c10Down = st.won ? 1 : 0;
@@ -835,7 +856,9 @@ export function c10bPub(c, b = c?._b10b) {
     o.maxHp = r?.maxHp ?? c.maxHp;
     o.owlPos = c.c10oPos ?? 0;
     o.owlN = owlVisible(b).length;
-    o.owlLit = !st.won && c.id === st.real && litNow10b(b) ? 1 : 0;
+    // 第110回 M班: owlSee … 本物が いつも 光る 形（がめんは「スピカの光」と 言わない）
+    o.owlSee = c10bConf(C10B_OWL, b).seeAll ? 1 : 0;
+    o.owlLit = !st.won && c.id === st.real && (litNow10b(b) || o.owlSee) ? 1 : 0;
     o.owlSteal = st.stealReady ? st.stealAim : null;
     o.owlShuffle = st.shuffleReady ? 1 : 0;
     o.owlHalf = st.half ? 1 : 0;

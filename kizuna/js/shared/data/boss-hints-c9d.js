@@ -2,15 +2,16 @@
 // C9D_BOSS_HINTS[戦いの id] = [1回目（ぼんやり）, 2回目（もう 少し）, 3回目（はっきり）]。言う 人は ノクト
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ
 //   ここで mergeBossHints を よぶ（encounters-c9d.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=ae7520b16c81';
-import { C9D_BATTLE } from '../maps/c9d-flags.js?v=ae7520b16c81';
+import { mergeBossHints } from './boss-hints.js?v=256cd431df5e';
+import { C9D_BATTLE } from '../maps/c9d-flags.js?v=256cd431df5e';
 
 export const C9D_HINT_WHO = 'ノクト';
+// 第110回 M班: しくみを へらした 形に 合わせた（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
 export const C9D_BOSS_HINTS = {
   [C9D_BATTLE.mu]: [
-    '片方だけたおしても、起こされるぞ。',
-    '2体を、同じくらいに、けずれ。へとへとになるまでな。',
-    '2体とも、へとへとにしてから、全体攻撃でいっきにだ。おかしは、スピカの星のうただ。',
+    'ふたりに分かれたら、2体とも、たおすんだ。',
+    'おかしビームでねらわれたら「防御」だ。',
+    'おかしになったら、スピカの星のうただ。ドーンが来たら、みんなで防御しろ。',
   ],
 };
 

@@ -21,13 +21,13 @@
 //   勝つと メカは 止まり、だんしゃくは たおれない（しょんぼり）
 //   自動の 仲間（酒場の 人）は、スピカの 技が たまって いて 役に 立つ 番の 3回に 1回 使う（星のうた … カビが ある・てらす … かべが ある）
 // ・人数で 合わせる（few・solo・monK）は 第1章 第4幕と おなじ 数え方（魔物の 仲間は 半人ぶん）。仲間なしの 2人／3人は bare（c10Pick）
-import { MONSTERS } from './data/monsters.js?v=ae7520b16c81';
-import { ABILITIES } from './data/abilities.js?v=ae7520b16c81';
-import { C10R_TAMAGON, C10G_MOLD, DRILL_NAME, KABI_NAME } from './data/monsters-c10a.js?v=ae7520b16c81';
-import { C10A_B as C10A } from './maps/c10a-flags.js?v=ae7520b16c81';
-import { TERU } from './data/abilities-c9b.js?v=ae7520b16c81';
-import { SONG } from './data/abilities-c9d.js?v=ae7520b16c81';
-import { canUse } from './ai.js?v=ae7520b16c81';
+import { MONSTERS } from './data/monsters.js?v=256cd431df5e';
+import { ABILITIES } from './data/abilities.js?v=256cd431df5e';
+import { C10R_TAMAGON, C10G_MOLD, DRILL_NAME, KABI_NAME } from './data/monsters-c10a.js?v=256cd431df5e';
+import { C10A_B as C10A } from './maps/c10a-flags.js?v=256cd431df5e';
+import { TERU } from './data/abilities-c9b.js?v=256cd431df5e';
+import { SONG } from './data/abilities-c9d.js?v=256cd431df5e';
+import { canUse } from './ai.js?v=256cd431df5e';
 
 export const DRILLUP = 'm10t_drillup';
 export const DRILL = 'm10t_drill';
@@ -91,7 +91,7 @@ export function c10Conf(species, b = null) {
     drill: { every: 5, half: 3, wait: 1, mult: 2, guardCut: 0.4, ...(c.drill || {}), mult: (c.drill?.mult ?? 2) * pick('drillK', 1) },
     coolAt: c.coolAt ?? 0.5,
     kabi: { max: 3, heal: 0.25, atk: 0.1, ...(c.kabi || {}), turns: pick('kinokoTurns', c.kabi?.turns ?? 1) },
-    mist: { n: pick('mistN', c.mist?.n ?? 2), half: pick('mistHalf', c.mist?.half ?? 3) },
+    mist: { on: c.mist?.on ?? true, n: pick('mistN', c.mist?.n ?? 2), half: pick('mistHalf', c.mist?.half ?? 3) },
     wall: pick('wall', c.wall ?? 0.5),
     bomb: { every: 4, wait: 1, mult: 2, guardCut: 0.4, ...(c.bomb || {}), mult: (c.bomb?.mult ?? 2) * pick('bombK', 1) },
     hp: pick('hp', 1) * (1 + (c.monK?.hp || 0) * mons), atk: pick('atk', 1) * (1 + (c.monK?.atk || 0) * mons), spd: pick('spd', 1),
@@ -109,7 +109,7 @@ export const litNow10 = (b) => (teruOf(b)?.lit || 0) > 0;
 const teruReady = (b) => { const t = teruOf(b); return !!t && t.charge >= t.max; };
 const songReady = (b) => { const s = songOf(b); return !!s && s.charge >= s.max; };
 // モルドの カビの かべ（てらして いる 間は ない）
-export const wallUp = (b) => !!moldOf(b) && !b.c10.won && !litNow10(b);
+export const wallUp = (b) => !!moldOf(b) && !b.c10.won && !litNow10(b) && c10Conf(C10G_MOLD, b).wall < 1;
 
 // ───────────── はじめ（battle-c9b.js の setupC9b から）─────────────
 // かえす 値: スピカを 出すか（中ボスの 戦いは かならず。星のうたも）
@@ -132,19 +132,21 @@ export function setupC10a(b, lines) {
   b.tellAll = true;
   if (cf.kind === 'tamagon') {
     boss.c10t = { heat: 0, over: false, acts: 0, drillLeft: cf.drill.every, drillReady: false, drillWait: 0, cooled: false, down: false };
-    for (const a of b.allies) a.c10heat = 0;
+    // 第110回 M班: heat.on false … 味方の あつさを 数えない（c10heat を 持たない ＝ のぼせない・がめんにも 出ない）
+    if (cf.heat.on !== false) for (const a of b.allies) a.c10heat = 0;
     lines.push(
       `${boss.name}「むむっ！だれじゃ、わしの${DRILL_NAME}のじゃまをするのは！」`,
       `${boss.name}「ここの赤い光の玉は、わしらがいただくのじゃ！」`,
-      '（熱の間は、とてもあつい…！あつくなったら「防御」で休もう。メカも、あつくなると止まるらしい…）',
+      cf.heat.on !== false ? '（熱の間は、とてもあつい…！あつくなったら「防御」で休もう。メカも、あつくなると止まるらしい…）' : '（メカは、あつくなると止まるらしい…！ドリルがうなったら「防御」でそなえよう）',
     );
   } else {
     boss.c10m = { acts: 0, bombLeft: cf.bomb.every, bombReady: false, bombWait: 0, down: false };
-    for (const a of b.allies) a.c10kabi = 0;
+    // 第110回 M班: mist.on false … カビを 数えない（c10kabi を 持たない）
+    if (cf.mist.on) for (const a of b.allies) a.c10kabi = 0;
     lines.push(
       `${boss.name}「ごきげんよう。この大木は、わがはいの${KABI_NAME}が、いただいた。」`,
       `${boss.name}「ふっふっふ。じめじめは、すばらしい。」`,
-      '（カビのきりに気をつけよう…！カビは、スピカの光に弱いかも…）',
+      cf.mist.on ? '（カビのきりに気をつけよう…！カビは、スピカの光に弱いかも…）' : '（HPが半分になると、大カビばくだんが来るぞ…！ふくらんだら「防御」でそなえよう）',
     );
   }
   // はじめから 人が えらぶのを 待つ（battle-tell.js）
@@ -329,13 +331,13 @@ function moldTurn(b, c, ev, stuck) {
   k.acts++;
   if (!st.half && c.hp <= c.maxHp * 0.5) {
     st.half = true;
-    ev.lines.push(`${c.name}「ぐぬぬ…。ならば、とっておきの、じめじめじゃ！」`, '（カビのきりが、ふえた…！大カビばくだんにも、気をつけよう！）');
+    ev.lines.push(`${c.name}「ぐぬぬ…。ならば、とっておきの、じめじめじゃ！」`, cf.mist.on ? '（カビのきりが、ふえた…！大カビばくだんにも、気をつけよう！）' : '（大カビばくだんに、気をつけよう！）');
     ev.c10Half = { id: c.id };
     ev.warn = true;
   }
   if (stuck) return;
-  // カビの きり（前ぶれ なし・毎回）
-  mist(b, c, ev, st.half ? cf.mist.half : cf.mist.n);
+  // カビの きり（前ぶれ なし・毎回）。第110回 M班: mist.on false … まかない
+  if (cf.mist.on) mist(b, c, ev, st.half ? cf.mist.half : cf.mist.n);
   if (!st.half) return;
   if (k.bombReady) {
     if (k.bombWait > 0) {
@@ -710,9 +712,13 @@ export function c10aPub(c, b = c?._b10) {
     o.drill = c.c10t.drillReady ? 1 : 0;
     o.drillLeft = Math.max(0, c.c10t.drillLeft);
     o.cooled = c.c10t.cooled ? 1 : 0;
+    // 第110回 M班: heatOn 0 … 味方の あつさが ない 形（がめんで「休もう」を 言わない）
+    o.heatOn = cf.heat.on !== false ? 1 : 0;
   }
   if (c.c10m) {
     o.wall = wallUp(b) ? 1 : 0;
+    // 第110回 M班: wallOn 0 … カビの かべ・きりが ない 形
+    o.wallOn = c10Conf(C10G_MOLD, b).wall < 1 ? 1 : 0;
     o.wallLit = st.won ? 0 : teruOf(b)?.lit || 0;
     o.bomb = c.c10m.bombReady ? 1 : 0;
     o.half = st.half ? 1 : 0;

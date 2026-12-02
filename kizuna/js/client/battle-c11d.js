@@ -7,19 +7,19 @@
 // ・コマンド: 女王 … いちばん 上に「手をつなぐ」→ だれと つなぐ？（スピカ・味方・ひとりの 時は アルゴル）／「八つの音」（八つめの 音の あと。のこりの 回数）
 //   中ボス … 今 ある「音を鳴らす」（第2章 第4幕の 6つの 音の まど）と「よびかける」（第2幕の まど）を そのまま 出す（前に いる 方の コマンドが 上）
 // ・えんしゅつ: 手を つなぐ 光の 線（味方の まどの 間）・八つめの 音の 場面（女王の 戦いの 中。サーバーの 文を じゅんに 出す。曲が かわる）
-import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from '../shared/data/monsters-c11d.js?v=ae7520b16c81';
-import { HOLD, EIGHT } from '../shared/data/abilities-c11d.js?v=ae7520b16c81';
-import { C11D_CMD_B, C11D_TRACKS_B } from '../shared/maps/c11d-flags.js?v=ae7520b16c81';
-import { C10D_MIRARE } from '../shared/data/monsters-c10d.js?v=ae7520b16c81';
-import { C11B_OBORO } from '../shared/data/monsters-c11b.js?v=ae7520b16c81';
-import { NOTE_COLORS } from '../shared/battle-c10d.js?v=ae7520b16c81';
-import { monsterCanvas } from './render/monsters.js?v=ae7520b16c81';
-import { c10dCmdItems, c10dNoteMenu } from './battle-c10d.js?v=ae7520b16c81';
-import { c11bCmdItems, c11bCmdPick } from './battle-c11b.js?v=ae7520b16c81';
-import { TRAP_LABEL } from './battle-earth.js?v=ae7520b16c81';
-import { EIGHT_CSS } from './render/battlefx-c11d.js?v=ae7520b16c81';
+import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from '../shared/data/monsters-c11d.js?v=256cd431df5e';
+import { HOLD, EIGHT } from '../shared/data/abilities-c11d.js?v=256cd431df5e';
+import { C11D_CMD_B, C11D_TRACKS_B } from '../shared/maps/c11d-flags.js?v=256cd431df5e';
+import { C10D_MIRARE } from '../shared/data/monsters-c10d.js?v=256cd431df5e';
+import { C11B_OBORO } from '../shared/data/monsters-c11b.js?v=256cd431df5e';
+import { NOTE_COLORS } from '../shared/battle-c10d.js?v=256cd431df5e';
+import { monsterCanvas } from './render/monsters.js?v=256cd431df5e';
+import { c10dCmdItems, c10dNoteMenu } from './battle-c10d.js?v=256cd431df5e';
+import { c11bCmdItems, c11bCmdPick } from './battle-c11b.js?v=256cd431df5e';
+import { TRAP_LABEL } from './battle-earth.js?v=256cd431df5e';
+import { EIGHT_CSS } from './render/battlefx-c11d.js?v=256cd431df5e';
 // 八つめの 音の 場面の 絵（A班の 小さな 光・8つめの 台。render/c11d-npc-art.js）
-import { paintC11dSpecial } from './render/c11d-npc-art.js?v=ae7520b16c81';
+import { paintC11dSpecial } from './render/c11d-npc-art.js?v=256cd431df5e';
 
 export const C11D_CMD = C11D_CMD_B;
 // ながされた 人の 名前の 下の しるし（client/battle-earth.js の 地われと おなじ data-trap）
@@ -137,11 +137,11 @@ export function c11dHtml(foes = [], allies = [], me = null) {
     const aimRing = aim ? rings.find((r) => r.m.includes(aim)) : null;
     if (aim && q.eight11d?.lock > 1) tx = `光のはかり → ${nm(aim)}。でも、八つの音の輪で、はかりはきかない！`;
     else if (aim && (!aimRing || aimRing.left <= 1)) {
-      tx = aim === me ? '光のはかりのねらいは、あなた！だれかと「手をつなぐ」！' : `光のはかり → ${nm(aim)}！${nm(aim)}と「手をつなぐ」で、ながされない！`;
+      tx = aim === me ? '光のはかりのねらいは、あなた！だれかと「手をつなぐ」！' : `光のはかり → ${nm(aim)}！${nm(aim)}と「手をつなぐ」で、こらえられる！`;
       cls += ' warn';
     } else if (aim) tx = `光のはかり → ${nm(aim)}。手をつないでいるから、だいじょうぶ！`;
     else if (q.shine11d && loose.length) {
-      tx = `かがやきが来る！ひとりの人（${loose.map(nm).join('・')}）は、とても大きなダメージ！「手をつなぐ」！`;
+      tx = `かがやきが来る！ひとりの人（${loose.map(nm).join('・')}）は、大きなダメージ！「手をつなぐ」！`;
       cls += ' warn';
     } else if (q.shine11d) tx = 'かがやきが来る！みんなつないでいるから、こらえられる！';
     else if (me && loose.includes(me)) {
@@ -150,8 +150,8 @@ export function c11dHtml(foes = [], allies = [], me = null) {
     } else if (rings.some((r) => !r.lock && r.left <= 1)) {
       tx = 'つないだ手が、はなれそう！もう一度「手をつなぐ」で、つなぎ直そう';
       cls += ' warn';
-    } else if (q.phase11d === 2 && q.eight11d?.left) tx = '「八つの音」は、苦しい時に。みんなが、ほどけない輪になる！';
-    else tx = 'みんなで1つの輪になろう。つないでいれば、ながされない！';
+    } else if (q.phase11d === 2 && q.eight11d?.left) tx = '「八つの音」を、みんなで鳴らそう。女王に大きくひびく！';
+    else tx = 'みんなで1つの輪になろう。つないでいれば、こらえやすい！';
     return { html: `${rows}<div class="tx">${esc(tx)}</div>`, cls };
   }
   const ms = foes.find(isMirror);
@@ -165,12 +165,17 @@ export function c11dHtml(foes = [], allies = [], me = null) {
   let rows = `<div class="big">前：${esc(front ? (isMirror(front) ? MIRROR_SHORT : MOON_SHORT) : '…')}</div>`;
   rows += `<div class="row">${chip(ms, MIRROR_SHORT)}${chip(mn, MOON_SHORT)}</div>`;
   const veil = ms?.veil10 || [];
-  if (ms && isMirror(front)) rows += `<div class="row">まく：${veil.length ? veil.map(colorChip).join('') : '<b>われている！</b>'}</div>`;
+  // 第110回 M班: しくみを 外した 形（mech11d 0）は まく・思い出を 出さない
+  const mech = d0.mech11d !== 0;
+  if (mech && ms && isMirror(front)) rows += `<div class="row">まく：${veil.length ? veil.map(colorChip).join('') : '<b>われている！</b>'}</div>`;
   const max = mn?.forgetMax11b || 3;
   const left = Math.max(0, max - (mn?.forget11b || 0));
-  if (mn) rows += `<div class="row">スピカの思い出：<b>${'●'.repeat(left)}${'○'.repeat(max - left)}</b>（あと${left}）</div>`;
+  if (mech && mn) rows += `<div class="row">スピカの思い出：<b>${'●'.repeat(left)}${'○'.repeat(max - left)}</b>（あと${left}）</div>`;
   let tx;
-  if (front?.swap11d) {
+  if (!mech) {
+    tx = front?.swap11d ? `もうすぐ入れかわる！次は${isMirror(front) ? MOON_SHORT : MIRROR_SHORT}が前に出る。` : '2人に、こうげきしよう！';
+    if (front?.swap11d) cls += ' warn';
+  } else if (front?.swap11d) {
     tx = `もうすぐ入れかわる！次は${isMirror(front) ? MOON_SHORT : MIRROR_SHORT}が前に出る。`;
     cls += ' warn';
   } else if (mn?.robe11b) {
@@ -375,9 +380,9 @@ export function c11dPresent(scene, ev) {
   const say = [
     ev.c11dDazzle && [warn, 'まぶしすぎる光！手が、ぜんぶほどけた…！'],
     ev.c11dEightAfter && [(t) => good(t, 'sparkle'), '八つめの音が、とどいた！みんなが1つの輪に！'],
-    ev.c11dEightUse?.ok && [(t) => good(t, 'sparkle'), `八つの音！ほどけない輪になった！（のこり${ev.c11dEightUse.left}回）`],
+    ev.c11dEightUse?.ok && [(t) => good(t, 'sparkle'), ev.c11dEightUse.lock ? `八つの音！ほどけない輪になった！（のこり${ev.c11dEightUse.left}回）` : `八つの音が、ひびいた！（のこり${ev.c11dEightUse.left}回）`],
     ev.c11dSweep && [warn, ev.c11dSweep.id === me ? 'あなたは、光の川にながされた…！' : `${nm(ev.c11dSweep.id)}が、光の川にながされた…！`],
-    ev.c11dMeasure?.held && [(t) => good(t, 'sparkle'), '手が、はなれない！ながされなかった！'],
+    ev.c11dMeasure?.held && [(t) => good(t, 'sparkle'), '手が、はなれない！へいきだった！'],
     ev.c11dHold?.ok && ev.c11dHold.ring.length >= 3 && ev.c11dHold.grew && [(t) => good(t, 'sparkle'), `${ev.c11dHold.ring.length}人の輪になった！`],
     ev.c11dHold?.ok && [(t) => good(t, 'sparkle'), `${nm(ev.c11dHold.id)}と${nm(ev.c11dHold.to)}が、手をつないだ！`],
     ev.c11dMeasureUp && [warn, ev.c11dMeasureUp.aim === me ? '！光のはかりのねらいは、あなた！「手をつなぐ」！' : `！光のはかり → ${nm(ev.c11dMeasureUp.aim)}`],
@@ -390,7 +395,7 @@ export function c11dPresent(scene, ev) {
     // 中ボス
     ev.c11dTaken && [warn, 'スピカが、つれていかれてしまった…'],
     ev.c11dKnee && [(t) => good(t, 'sparkle'), `もう入れかわらない！${ev.c11dKnee.front === 'mirror' ? MIRROR_SHORT : MOON_SHORT}だけが前に！`],
-    ev.c11dSwap && [warn, ev.c11dSwap.front === 'mirror' ? `${MIRROR_SHORT}が前に！まくの色を見て「音を鳴らす」！` : `${MOON_SHORT}が前に！「よびかける」で、思い出を守ろう！`],
+    ev.c11dSwap && [warn, !(ev.c11dSwap.veil || []).length && ev.c11dSwap.front === 'mirror' ? `${MIRROR_SHORT}が前に！` : ev.c11dSwap.front === 'mirror' ? `${MIRROR_SHORT}が前に！まくの色を見て「音を鳴らす」！` : ev.c11dSwap.mech === false ? `${MOON_SHORT}が前に！` : `${MOON_SHORT}が前に！「よびかける」で、思い出を守ろう！`],
     ev.c11dBreak && [(t) => good(t, 'sparkle'), `${MIRROR_SHORT}のまくが、われた！`],
     ev.c11dCall?.ok && [(t) => good(t, 'sparkle'), `スピカの思い出が、もどった！（あと${ev.c11dCall.left}）`],
     ev.c11dRobe && [warn, `わすれの衣が、スピカにかかった…（思い出、あと${ev.c11dRobe.left}）`],
@@ -429,7 +434,7 @@ export function c11dStatus(s, a) {
     b.className = 'c11d-badge aim';
     b.style.background = '';
     b.textContent = 'はかられる';
-    b.title = '光のはかりのねらい。だれかと手をつなぐと、ながされない';
+    b.title = '光のはかりのねらい。だれかと手をつなぐと、こらえられる';
   } else if (r) {
     // スマホの たてでも 名前が 切れない ように みじかく（のこりの 番は 上の まど。はなれそうな 時だけ「!」）
     const soon = !r.lock && r.left <= 1;
@@ -481,17 +486,19 @@ export function c11dCmdItems(scene, a) {
       const left = q.eight11d.left || 0;
       items.push({ html: `<span class="dual-cmd">八つの音</span><span class="tag">${left ? `のこり${left}回` : 'もうない'}</span>`, value: C11D_CMD.eight, cls: 'k-dual' });
     }
-    if (q.measure11d === a.id && !r) info = '光のはかりのねらいは、あなた！「手をつなぐ」で、ながされない！';
+    if (q.measure11d === a.id && !r) info = '光のはかりのねらいは、あなた！「手をつなぐ」で、こらえられる！';
     else if (!r) info = 'まだ、だれとも手をつないでいない。「手をつなぐ」で、輪に入ろう！';
     else if (!r.lock && r.left <= 1) info = 'つないだ手が、はなれそう！もう一度「手をつなぐ」で、つなぎ直そう。';
     else if (q.shine11d && (q.loose11d || []).length) info = 'かがやきが来る！ひとりの人と「手をつなぐ」で、守ろう。';
-    else if (q.phase11d === 2 && q.eight11d?.left && !q.eight11d.lock) info = '「八つの音」で、みんなが、ほどけない輪になる。苦しい時に！';
-    else info = 'みんなで1つの輪になろう。つないでいれば、光のはかりでながされない。';
+    else if (q.phase11d === 2 && q.eight11d?.left && !q.eight11d.lock) info = '「八つの音」を、みんなで鳴らそう。女王に大きくひびく！';
+    else info = 'みんなで1つの輪になろう。つないでいれば、光のはかりもかがやきも、こらえやすい。';
     scene.c11dShown = { id: a.id, key: cmdKey(scene) };
     return { items, info };
   }
   const duo = duoPubs(scene);
   if (!duo.length) return { items, info };
+  // 第110回 M班: しくみを 外した 形（mech11d 0）は「音を鳴らす」「よびかける」を 出さない
+  if (duo.every((e) => e.mech11d === 0)) return { items, info };
   const ds = duoScene(scene);
   const ring = c10dCmdItems(ds, a);
   const call = c11bCmdItems(ds, a);

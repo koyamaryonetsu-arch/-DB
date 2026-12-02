@@ -8,10 +8,10 @@
 // ・中ボスの しるし: 大かんそうの 前ぶれ・砂の体・ぬすむの ねらい・シャッフルの 前ぶれ
 // ・勝った あと: ゲッコーは びしょぬれで しょんぼり・シロフクロウは おじぎ（え の コマ 2・3。たおれても 消えない）
 // ・コマンド: ゲッコーの 戦いは いちばん 上に「水の音を鳴らす」（水が 0 の 時は「今だ！」）
-import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from '../shared/data/monsters-c10b.js?v=ae7520b16c81';
-import { MIZUOTO } from '../shared/data/abilities-c10b.js?v=ae7520b16c81';
-import { OWL_POS } from '../shared/battle-c10b.js?v=ae7520b16c81';
-import { monsterCanvas } from './render/monsters.js?v=ae7520b16c81';
+import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from '../shared/data/monsters-c10b.js?v=256cd431df5e';
+import { MIZUOTO } from '../shared/data/abilities-c10b.js?v=256cd431df5e';
+import { OWL_POS } from '../shared/battle-c10b.js?v=256cd431df5e';
+import { monsterCanvas } from './render/monsters.js?v=256cd431df5e';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C10B_OWN_TELE = [C10B_GECKO, C10B_OWL, C10B_OWL_FAKE];
@@ -84,7 +84,11 @@ export function c10bHtml(c, o = {}) {
   let cls = 'c10b-top';
   let row;
   let tx;
-  if (isGecko(c) && c.c10Kind === 'gecko') {
+  if (isGecko(c) && c.c10Kind === 'gecko' && c.waterOn === 0) {
+    // 第110回 M班: 水の しくみが ない 形
+    row = '';
+    if (c.c10Down) { tx = 'ゲッコーは、びしょぬれだ！'; cls += ' good'; } else tx = 'ゲッコーに、こうげきしよう！';
+  } else if (isGecko(c) && c.c10Kind === 'gecko') {
     const m = waterMeter(c.water, c.waterMax || 3);
     row = `水 <span class="dots">${'<b>●</b>'.repeat(m.on)}${'○'.repeat(m.max - m.on)}</span>（${m.word}）`;
     if (c.c10Down) { tx = 'ゲッコーは、びしょぬれだ！'; cls += ' good'; } else if (c.big) { tx = '大かんそうが来る！雷か氷で止めよう（防御でもそなえられる）'; cls += ' warn'; } else if (m.on <= 0) {
@@ -95,7 +99,7 @@ export function c10bHtml(c, o = {}) {
   } else if (isOwl(c) && c.c10Kind === 'owl') {
     cls += ' owl';
     const lit = o.lit;
-    row = lit ? `本物：<b>${esc(lit)}</b>（スピカの光）` : o.mixed ? '本物：？（入れかわった）' : o.moved ? `さいごに動いた：<b>${esc(o.moved)}</b>` : '本物：？';
+    row = lit ? `本物：<b>${esc(lit)}</b>${o.see ? '（光っている）' : '（スピカの光）'}` : o.mixed ? '本物：？（入れかわった）' : o.moved ? `さいごに動いた：<b>${esc(o.moved)}</b>` : '本物：？';
     const aim = c.owlSteal ? (o.allies || []).find((a) => a.id === c.owlSteal) : null;
     if (c.c10Down) { tx = 'シロフクロウが、おじぎをした！'; cls += ' good'; } else if (aim) { tx = `ぬすむが来る！ねらいは${aim.name}。「防御」でふせごう`; cls += ' warn'; } else if (c.owlShuffle) { tx = '次に入れかわる！今のうちに本物をたたこう'; cls += ' warn'; } else if (lit) { tx = '光っているのが本物だ！'; cls += ' good'; } else if (o.mixed || !o.moved) tx = '次に動くのを待とう。スピカのてらすで本物が光る';
     else tx = '動いたのが本物！にせものをなぐると、からかわれるぞ';
@@ -120,7 +124,7 @@ function showTop(scene, html, cls) {
 function owlInfo(scene) {
   const owls = (scene.enemies?.() || []).filter((e) => isOwl(e) && e.alive);
   const litOne = owls.find((e) => e.owlLit);
-  return { ...(scene.c10bOwl || {}), lit: litOne ? posName(litOne.owlPos, litOne.owlN) : null, allies: scene.allies?.() || [] };
+  return { ...(scene.c10bOwl || {}), lit: litOne ? posName(litOne.owlPos, litOne.owlN) : null, see: !!litOne?.owlSee, allies: scene.allies?.() || [] };
 }
 
 // ───────────── え（client/battle-c9b.js の c9bSprite から）: 勝った あと（コマ 2・3）─────────────
@@ -153,7 +157,7 @@ export function c10bDraw(scene, x, m, c, px, py, w, h, base) {
     const top = c10bHtml(c);
     showTop(scene, top.html, top.cls);
     refreshWaterInfo(scene, c);
-    if (c.c10Down) return;
+    if (c.c10Down || c.waterOn === 0) return;
     const ty = portrait() ? py + h * 0.55 : py + h + 4;
     if (c.big) {
       x.globalAlpha = base * (0.5 + Math.sin(T / 70) * 0.4);

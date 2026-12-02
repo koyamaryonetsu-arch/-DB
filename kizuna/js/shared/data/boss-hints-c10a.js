@@ -2,20 +2,21 @@
 // C10A_BOSS_HINTS[戦いの id] = [1回目（ぼんやり）, 2回目（もう 少し）, 3回目（はっきり）]。言う 人は ノクト
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ（「ぼうぎょ」は 漢字の きまりで「防御」と 書く）
 //   ここで mergeBossHints を よぶ（encounters-c10a.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=ae7520b16c81';
-import { C10A_BATTLE } from '../maps/c10a-flags.js?v=ae7520b16c81';
+import { mergeBossHints } from './boss-hints.js?v=256cd431df5e';
+import { C10A_BATTLE } from '../maps/c10a-flags.js?v=256cd431df5e';
 
 export const C10A_HINT_WHO = 'ノクト';
+// 第110回 M班: しくみを へらした 形に 合わせた（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
 export const C10A_BOSS_HINTS = {
   [C10A_BATTLE.red]: [
-    'あついな…。むりをすると、のぼせるぞ。',
-    '防御で、水を飲め。あつさが下がる。',
-    'あのメカも、あつくなると止まる。炎を当てろ。氷は、ひやしてしまうぞ。',
+    'ドリルがうなったら、全体攻撃が来るぞ。',
+    'ドリルの前ぶれで「防御」だ。',
+    'あのメカは、あつくなると止まる。炎を当てると、早く止まるぞ。',
   ],
   [C10A_BATTLE.green]: [
-    'カビがたまると、動けなくなるぞ。',
-    'スピカにてらしてもらえ。カビは、光に弱い。',
-    'てらすと、あいつのかべも消える。星のうたと、かわりばんこに使え。',
+    'HPが半分になると、大カビばくだんが来るぞ。',
+    'ばくだんがふくらんだら「防御」だ。',
+    '回復をわすれずに、たたみかけろ。スピカの星のうたも、使えるぞ。',
   ],
 };
 

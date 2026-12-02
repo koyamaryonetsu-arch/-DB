@@ -34,20 +34,20 @@
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数の 数え方は 第2章 第1幕と おなじ（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。bare … 味方が みんな 家族の キャラで 2人・3人
 // ※ 戦いの 文に カイ・ソリトゥスの 名前・第1部と 第2部の ひみつ・八つめの 光が だれの 物かの 説明を 書かない（20-1。テストで 見る）。女王を 悪者の ことばに しない
-import { MONSTERS } from './data/monsters.js?v=ae7520b16c81';
-import { ABILITIES } from './data/abilities.js?v=ae7520b16c81';
-import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from './data/monsters-c11d.js?v=ae7520b16c81';
-import { HOLD, EIGHT, ROBE, BACK_HIT, STRIKE, MEASURE, SHINE, NAMES, SCENE, EIGHT_AFTER, EIGHT_SONG_NAME } from './data/abilities-c11d.js?v=ae7520b16c81';
-import { C11D_B as C11D } from './maps/c11d-flags.js?v=ae7520b16c81';
+import { MONSTERS } from './data/monsters.js?v=256cd431df5e';
+import { ABILITIES } from './data/abilities.js?v=256cd431df5e';
+import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from './data/monsters-c11d.js?v=256cd431df5e';
+import { HOLD, EIGHT, ROBE, BACK_HIT, STRIKE, MEASURE, SHINE, NAMES, SCENE, EIGHT_AFTER, EIGHT_SONG_NAME } from './data/abilities-c11d.js?v=256cd431df5e';
+import { C11D_B as C11D } from './maps/c11d-flags.js?v=256cd431df5e';
 // 八つめの 音の 場面の 文と 絵（A班の 台本）
-import { C11D_EIGHT_SCENE } from './data/story-c11d.js?v=ae7520b16c81';
-import { NARASU } from './data/abilities-c10d.js?v=ae7520b16c81';
-import { YOBIKAKE } from './data/abilities-c11b.js?v=ae7520b16c81';
-import { TERU as TERU_ID } from './data/abilities-c9b.js?v=ae7520b16c81';
-import { COLOR_N, colorName, colorLabel, noteName } from './battle-c10d.js?v=ae7520b16c81';
-import { TRAP_KINDS } from './battle-earth.js?v=ae7520b16c81';
-import { canUse } from './ai.js?v=ae7520b16c81';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=ae7520b16c81';
+import { C11D_EIGHT_SCENE } from './data/story-c11d.js?v=256cd431df5e';
+import { NARASU } from './data/abilities-c10d.js?v=256cd431df5e';
+import { YOBIKAKE } from './data/abilities-c11b.js?v=256cd431df5e';
+import { TERU as TERU_ID } from './data/abilities-c9b.js?v=256cd431df5e';
+import { COLOR_N, colorName, colorLabel, noteName } from './battle-c10d.js?v=256cd431df5e';
+import { TRAP_KINDS } from './battle-earth.js?v=256cd431df5e';
+import { canUse } from './ai.js?v=256cd431df5e';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=256cd431df5e';
 
 export { HOLD, EIGHT, ROBE, STRIKE, MEASURE, SHINE, NAMES, SCENE, NARASU, YOBIKAKE };
 // 場面の 文（{ lines: ['名前「文」' か 地の 文], arts: [絵の 名前 か null], ms: 1行の 長さ }。だれの 画面でも 同じ じゅん）
@@ -111,7 +111,7 @@ export function c11dConf(species, b = null) {
   };
   if (c.kind === 'duo') {
     Object.assign(out, {
-      role: c.role, swap: pick('swap', c.swap ?? 3), backK: pick('backK', c.backK ?? 0.3), veilK: pick('veilK', c.veilK ?? 0.2), forgetK: pick('forgetK', c.forgetK ?? 0.25), max: c.max ?? 3,
+      role: c.role, mech: c.mech ?? true, swap: pick('swap', c.swap ?? 3), backK: pick('backK', c.backK ?? 0.3), veilK: pick('veilK', c.veilK ?? 0.2), forgetK: pick('forgetK', c.forgetK ?? 0.25), max: c.max ?? 3,
     });
   }
   if (c.kind === 'queen') {
@@ -179,17 +179,28 @@ function setupDuo(b, duo, lines) {
     swaps: 0, rings: 0, hits: 0, misses: 0, breaks: 0, robes: 0, calls: 0, wasted: 0, autoRings: 0, autoCalls: 0, peak: 0, frontHits: { mirror: 0, moon: 0 }, backHits: 0,
   };
   veilUp(b);
-  addCmd(b, YOBIKAKE);
-  addCmd(b, NARASU);
+  // 第110回 M班: しくみを 外した 形（mech false）は「音を鳴らす」「よびかける」を 出さない
+  if (cf.mech) {
+    addCmd(b, YOBIKAKE);
+    addCmd(b, NARASU);
+  }
   lines.push(
     `${MIRROR_SHORT}「ふわぁ…。また、光の弱い者たちが、のぼってきたか。」`,
     `${MOON_SHORT}「ひめさま。こんどこそ、おむかえにあがりました。」`,
-    `（前に出ているほうのしかけだけが、きく！今は${MIRROR_SHORT}が前。まくの色は${colorLabel(b.c11d.veil[0])}。同じ色の「音を鳴らす」で、まくがわれる！）`,
+    cf.mech
+      ? `（前に出ているほうのしかけだけが、きく！今は${MIRROR_SHORT}が前。まくの色は${colorLabel(b.c11d.veil[0])}。同じ色の「音を鳴らす」で、まくがわれる！）`
+      : `（2人は、前とうしろで、入れかわりながら戦う！前に出ているほうが、強いわざを使ってくる）`,
   );
 }
 // ミラーレの 色の まく（前の 色と かさならない 1色）
 function veilUp(b) {
   const st = b.c11d;
+  // 第110回 M班: mech false … まくを まとわない
+  if (!c11dConf(C11D_MIRROR, b).mech) {
+    st.veil = [];
+    st.open = false;
+    return;
+  }
   const pool = [...Array(COLOR_N).keys()].filter((i) => i !== st.lastVeil);
   st.veil = [pool[b.rng.int(0, pool.length - 1)]];
   st.lastVeil = st.veil[0];
@@ -216,8 +227,10 @@ function setupQueen(b, q, lines) {
   addCmd(b, HOLD);
   lines.push(
     `${QUEEN_SHORT}「きまりは、だれにも同じです。」`,
-    `${QUEEN_SHORT}「いちばん弱い光から、はかりましょう。…ひとりで立っている光は、ながされます。」`,
-    `（「手をつなぐ」で、仲間とつながろう！つないでいれば、光のはかりでながされない！${isSolo(b) ? 'スピカやアルゴルとも、つなげるよ。' : 'スピカとも、つなげるよ。'}）`,
+    cf.measure.sweep === false ? `${QUEEN_SHORT}「いちばん弱い光から、はかりましょう。」` : `${QUEEN_SHORT}「いちばん弱い光から、はかりましょう。…ひとりで立っている光は、ながされます。」`,
+    cf.measure.sweep === false
+      ? `（「手をつなぐ」で、仲間とつながろう！つないでいると、光のはかりも、かがやきも、こらえやすい！${isSolo(b) ? 'スピカやアルゴルとも、つなげるよ。' : 'スピカとも、つなげるよ。'}）`
+      : `（「手をつなぐ」で、仲間とつながろう！つないでいれば、光のはかりでながされない！${isSolo(b) ? 'スピカやアルゴルとも、つなげるよ。' : 'スピカとも、つなげるよ。'}）`,
   );
 }
 // ながされた 人（status.rift の kind 'c11dswept'）の 文と 番
@@ -396,7 +409,7 @@ function duoTurn(b, c, ev, stuck) {
   }
   st.swapReady = false;
   st.fronts++;
-  if (role === 'moon') {
+  if (role === 'moon' && cf.mech) {
     if (st.robeReady) {
       c.telegraph = ROBE;
       swapWarn(b, cf, other, otherUp, ev);
@@ -429,10 +442,10 @@ function swapFront(b, c, other, ev) {
   st.swaps++;
   if (st.front === 'mirror') veilUp(b);
   ev.lines.push(`${c.name}が、すっと、うしろへ下がった。${other.name}が、前に出てきた！`);
-  post(ev).push(st.front === 'mirror'
+  if (c11dConf(C11D_MIRROR, b).mech) post(ev).push(st.front === 'mirror'
     ? `（${MIRROR_SHORT}が前！まくの色は${colorLabel(st.veil[0])}。同じ色の「音を鳴らす」で、まくがわれる！）`
     : `（${MOON_SHORT}が前！わすれの衣が来る。スピカに「よびかける」で、思い出をとりもどそう！）`);
-  ev.c11dSwap = { front: st.front, veil: st.veil.slice() };
+  ev.c11dSwap = { front: st.front, veil: st.veil.slice(), mech: !!c11dConf(C11D_MIRROR, b).mech };
   ev.warn = true;
   ev.upd.push(other);
 }
@@ -486,7 +499,7 @@ function queenTurn(b, c, ev, stuck) {
     st.shineLeft = cf.shine.every;
     st.shineReady = true;
     const loose = looseAllies(b);
-    ev.lines.push(`${QUEEN_SHORT}のかんむりが、ゆっくりと、まぶしく光りはじめた…！`, `（次に「かがやき」が来る！手をつないでいない人には、とても大きなダメージ！${loose.length ? `今、つないでいないのは${loose.map((x) => x.name).join('・')}。` : ''}）`);
+    ev.lines.push(`${QUEEN_SHORT}のかんむりが、ゆっくりと、まぶしく光りはじめた…！`, `（次に「かがやき」が来る！手をつないでいない人には、大きなダメージ！${loose.length ? `今、つないでいないのは${loose.map((x) => x.name).join('・')}。` : ''}）`);
     ev.c11dShineUp = { id: c.id, loose: loose.map((x) => x.id) };
     ev.warn = true;
   }
@@ -529,7 +542,10 @@ function measureUp(b, c, ev) {
   st.measureAim = t.id;
   // 次の 女王の 番の はじめに 輪の のこりが 1 へる ので、のこり 1 の 輪は はかりの 前に ほどける
   const r = ringOf(b, t.id);
-  ev.lines.push(`${QUEEN_SHORT}が、光のはかりを、高くかかげた…！`, st.lock > 1
+  const soft = c11dConf(C11D_QUEEN, b).measure.sweep === false;
+  ev.lines.push(`${QUEEN_SHORT}が、光のはかりを、高くかかげた…！`, soft
+    ? (r && r.left > 1 ? `（はかられるのは${t.name}。手をつないでいるから、こらえられる！）` : `（はかられるのは${t.name}！だれかと「手をつなぐ」と、こらえられる！）`)
+    : st.lock > 1
     ? `（はかられるのは${t.name}。でも、八つの音の輪がある！はかりは、きかない）`
     : r && r.left > 1 ? `（はかられるのは${t.name}。手をつないでいるから、ながされない！そのまま、つないでいよう）`
       : r ? `（はかられるのは${t.name}！つないだ手が、はなれそう…！もう一度「手をつなぐ」で、つなぎ直そう！）` : `（はかられるのは${t.name}！だれかと「手をつなぐ」で、ながされない！）`);
@@ -713,8 +729,18 @@ function measure(b, c, ev) {
   if (linked(b, t.id)) {
     st.measureHeld++;
     const r = ringOf(b, t.id);
-    ev.lines.push(`光のはかりが、${t.name}をはかった…！`, `${t.name}「手が、はなれない！」`, `${r.m.filter((id) => id !== t.id).map((id) => ringName(b, id)).join('と')}が、しっかりと手をにぎっている！${t.name}は、ながされなかった！`);
+    ev.lines.push(`光のはかりが、${t.name}をはかった…！`, `${t.name}「手が、はなれない！」`, `${r.m.filter((id) => id !== t.id).map((id) => ringName(b, id)).join('と')}が、しっかりと手をにぎっている！${t.name}は、${cf.measure.sweep === false ? 'へいきだった' : 'ながされなかった'}！`);
     ev.c11dMeasure = { id: c.id, to: t.id, held: true };
+    ev.upd.push(t);
+    return;
+  }
+  // 第110回 M班: sweep false … ながされない。だれとも つないで いない 人に 小さな ダメージ だけ
+  if (cf.measure.sweep === false) {
+    ev.lines.push(`光のはかりが、${t.name}をはかった…！`);
+    b.physHit(c, t, { mult: cf.measure.mult ?? 0.5, acc: 9 }, ev, 'phys');
+    post(ev).push(`（${t.name}は、ひとりで光をあびた…。手をつないでいれば、こらえられた）`);
+    ev.c11dMeasure = { id: c.id, to: t.id, held: false, soft: true };
+    ev.warn = true;
     ev.upd.push(t);
     return;
   }
@@ -837,7 +863,7 @@ function eightAfter(b, c, ev) {
   st.ringMax = Math.max(st.ringMax, members.length);
   addCmd(b, EIGHT);
   ev.lines.push('八つめの音が、とどいた！', 'みんなのHPが、ぜんぶ回復した！みんなが、1つの輪になった！');
-  post(ev).push('（「八つの音」が、使えるようになった！苦しい時に、みんなで鳴らそう。戦いで2回まで）');
+  post(ev).push(cf.eight.hit > 0 ? '（「八つの音」が、使えるようになった！みんなで鳴らすと、女王に大きくひびく。戦いで2回まで）' : '（「八つの音」が、使えるようになった！苦しい時に、みんなで鳴らそう。戦いで2回まで）');
   ev.c11dEightAfter = { id: c.id, ring: members.slice() };
   ev.warn = true;
   ev.upd.push(c);
@@ -912,10 +938,20 @@ function eight(b, c, ev) {
     ev.upd.push(a);
   }
   ev.fx = { type: 'ability', anim: 'c11d_eight', actor: c.id, targets: inFight(b).map((a) => a.id), side: 'ally' };
-  ev.lines.push(`${c.name}は、8つの音を、いっしょに鳴らした！`, 'レ・ミ・ファ・ソ・ラ・シ・ド…そして、八つめの音！', 'みんなが、1つの、ほどけない輪になった！');
-  post(ev).push(`（${cf.eight.lock}回の番の間、光のはかりがきかない！みんなのHPが少し回復した。のこり${st.eightLeft}回）`);
-  ev.c11dEightUse = { id: c.id, ok: true, left: st.eightLeft, lock: cf.eight.lock };
+  // 第110回 M班: ごほうびの 一撃（hit … 女王の 最大HPの わりあい。たおれない … HP 1 で 手を 下ろす）
+  let hit = 0;
+  if (cf.eight.hit > 0 && q?.alive) {
+    hit = Math.max(1, Math.min(q.hp, Math.round(q.maxHp * cf.eight.hit)));
+    if (hit >= q.hp) hit = Math.max(0, q.hp - 1);
+    q.hp -= hit;
+    ev.results.push({ id: q.id, dmg: hit });
+  }
+  ev.lines.push(`${c.name}は、8つの音を、いっしょに鳴らした！`, 'レ・ミ・ファ・ソ・ラ・シ・ド…そして、八つめの音！', cf.eight.lock > 0 ? 'みんなが、1つの、ほどけない輪になった！' : 'みんなが、1つの輪になった！');
+  if (hit > 0) ev.lines.push(`8つの音が、${QUEEN_SHORT}に、大きくひびいた！${QUEEN_SHORT}に${hit}のダメージ！`);
+  post(ev).push(cf.eight.lock > 0 ? `（${cf.eight.lock}回の番の間、光のはかりがきかない！みんなのHPが少し回復した。のこり${st.eightLeft}回）` : `（みんなのHPが少し回復した。のこり${st.eightLeft}回）`);
+  ev.c11dEightUse = { id: c.id, ok: true, left: st.eightLeft, lock: cf.eight.lock, hit };
   ev.warn = true;
+  if (q && q.hp <= 1 && hit > 0) queenDown(b, q, ev);
 }
 
 // ───────────── ダメージ（battle-c9b.js の c9bDamage の さいご。味方 → 敵）─────────────
@@ -932,7 +968,7 @@ export function c11dDamage(b, c, t, dmg, info, ev) {
     if (role !== st.front) {
       k *= cf.backK;
       st.backHits++;
-      if (ev && !ev.c11dBackHit) {
+      if (ev && cf.backK < 1 && !ev.c11dBackHit) {
         ev.c11dBackHit = true;
         post(ev).push(`（${t.name}は、うしろで、まもられている…！前に出ているほうを、ねらおう）`);
       }
@@ -1253,6 +1289,8 @@ export function c11dPub(c, b = c?._b11d) {
     o.front11d = st.front === role ? 1 : 0;
     o.down11d = c.c11u.down ? 1 : 0;
     o.swap11d = st.swapReady && st.front === role ? 1 : 0;
+    // 第110回 M班: mech11d … しくみ（まく・わすれの 衣・音を鳴らす・よびかける）が ある 形か（0 … ふつうに 戦う）
+    o.mech11d = c11dConf(c.species, b).mech ? 1 : 0;
     if (role === 'mirror') {
       o.veil10 = st.front === 'mirror' && !c.c11u.down ? st.veil.slice() : [];
       o.open11d = st.open && st.front === 'mirror' ? 1 : 0;

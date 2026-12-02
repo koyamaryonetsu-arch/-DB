@@ -6,13 +6,13 @@
 //  3) かべの ふちを すこし けずって 洞窟らしく（ゆかを ふやす だけ なので つながりは こわれない）
 //  4) のぼり階段の へや → いちばん 遠い へやに くだり階段（さいごの 階は 主の 大広間）
 //  5) 宝箱・水たまり（ようがん）・水晶・がれき・たいまつ。置くたびに ぜんぶの ゆかへ 行けるか たしかめる
-import { T } from '../tiles.js?v=ae7520b16c81';
-import { makeRng, hash2 } from '../rng.js?v=ae7520b16c81';
-import { npc } from './npc.js?v=ae7520b16c81';
-import { MONSTERS } from '../data/monsters.js?v=ae7520b16c81';
+import { T } from '../tiles.js?v=256cd431df5e';
+import { makeRng, hash2 } from '../rng.js?v=256cd431df5e';
+import { npc } from './npc.js?v=256cd431df5e';
+import { MONSTERS } from '../data/monsters.js?v=256cd431df5e';
 import {
   parseFloorId, caveInfo, floorMapId, enemyLvOf, clearedFlag, chestPrefix, chestLoot, ensureEncounterTable, TM_THEMES, tmCavePow,
-} from '../data/treasure.js?v=ae7520b16c81';
+} from '../data/treasure.js?v=256cd431df5e';
 
 const WALK = new Set([T.CAVE_FLOOR, T.RUBBLE, T.BOSS_FLOOR, T.STAIRS_UP, T.STAIRS_DOWN]);
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];

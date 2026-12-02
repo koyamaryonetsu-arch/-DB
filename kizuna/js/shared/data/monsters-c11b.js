@@ -113,10 +113,12 @@ export const MONSTERS_C11B = {
     drops: { boss: ['c11bb_lamp_chain'], bonus: ['limit_stone'] },
     resist: { ...BOSS_STATUS, fire: 0.9, ice: 1.0, wind: 1.0, bolt: 1.0, light: 0.8, dark: 0.8 },
     c11b: {
-      kind: 'keeper', every: 4, cut: 0.3, cutAuto: 0.12, wave: { mult: 1.6, guardCut: 0.5 },
+      // 第110回 M班: しくみを 外した（docs/plan-r110-power.md の 4）… 明かりで 物理・呪文が 効きにくく ならない（cut 0.3 → 1・cutAuto 0.12 → 1）。
+      //   ランプの 明るい／暗いと、かわる 時の 光の 波（全体攻撃・前ぶれ・防御で へる）は のこす
+      kind: 'keeper', every: 4, cut: 1, cutAuto: 1, wave: { mult: 1.6, guardCut: 0.5 },
       few: { hp: [0.85, 0.95, 0.95, 1.1, 1.25], atk: [0.8, 0.9, 0.95, 1.05, 1.05], every: [5, 4, 4, 4, 4] },
       bare: { hp: [0.8, 0.9], atk: [0.85, 0.9] },
-      solo: { hp: 0.75, atk: 0.61, spd: 0.75, every: 4, cut: 0.6, wave: 2.1 },
+      solo: { hp: 0.75, atk: 0.61, spd: 0.75, every: 4, wave: 2.1 },
       monK: { hp: 0.15, atk: 0.03 },
     },
     actions: [{ w: 3, id: 'm11k_bash' }, { w: 2, id: 'm11k_beam' }, { w: 1, id: 'm11k_ring', cond: 'notRecent:m11k_ring' }],
@@ -139,13 +141,17 @@ export const MONSTERS_C11B = {
     drops: { boss: ['c11bb_oboro_sash'], bonus: ['limit_stone'] },
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 0.9, wind: 1.0, bolt: 1.0, light: 0.6, dark: 1.2 },
     c11b: {
-      kind: 'oboro', max: 3,
-      robe: { every: 3, first: 1, twice: 0.5, auto: 1 },
-      flash: { every: 6, first: 5, base: [520, 560], turns: 2 },
-      hard: 0.5, autoK: 0.5, aoeK: 0.3, aoeBoss: 0.6, forgetK: 0.5, back: 5,
-      few: { hp: [0.8, 0.97, 0.95, 1, 1.25], atk: [0.75, 0.92, 0.95, 1, 1.08], robe: [4, 3, 3, 3, 3], back: [5, 4, 5, 4, 3] },
+      // 第110回 M班: しくみは「よびかける」 1つ だけ・使うと 有利 くらい（docs/plan-r110-power.md の 4）
+      //   lose false … わすれが max でも 負けない（スピカは ぼんやり する だけ）・forgetK 0.5 → 0.7（わすれの 間 少し 通りにくい ＝ よびかけると 有利）
+      //   わすれの 光は ダメージ だけ（forget false … 技を わすれない）・衣を つづけて かけない（twice 0）・完全オートでも 衣は ふつう（auto 99）
+      //   天人は ふつうの 敵（オボロを かたく しない hard 1・全体の 技も ふつう aoeK 1・もどらない back 0）・オボロも 全体の 技 ふつう（aoeBoss 1）・autoK 1
+      kind: 'oboro', max: 3, lose: false,
+      robe: { every: 3, first: 1, twice: 0, auto: 99 },
+      flash: { every: 6, first: 5, base: [520, 560], turns: 2, forget: false },
+      hard: 1, autoK: 1, aoeK: 1, aoeBoss: 1, forgetK: 0.7, back: 0,
+      few: { hp: [0.8, 0.97, 0.95, 1, 1.25], atk: [0.75, 0.92, 0.95, 1, 1.08], robe: [4, 3, 3, 3, 3] },
       bare: { hp: [0.4, 0.68], atk: [0.53, 0.74], robe: [5, 4] },
-      solo: { hp: 0.65, atk: 0.48, robe: 6, back: 8, tennin: 1 },
+      solo: { hp: 0.65, atk: 0.48, robe: 6, tennin: 1 },
       monK: { hp: 0.1, atk: 0 },
     },
     actions: [{ w: 3, id: 'm11o_whip' }, { w: 4, id: 'm11o_moon', cond: 'notRecent:m11o_moon' }, { w: 1, id: 'm11o_bow', cond: 'notRecent:m11o_bow' }],
@@ -160,7 +166,7 @@ export const MONSTERS_C11B = {
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.1, bolt: 1.0, light: 0.6, dark: 1.2 },
     c11b: { kind: 'tennin' },
     actions: [{ w: 3, id: 'm11t_sleeve' }, { w: 1, id: 'm11t_drop', cond: 'notRecent:m11t_drop' }],
-    desc: 'オボロのまわりをまう、小さな天人。天人がいる間、オボロはこうげきが通りにくい。',
+    desc: 'オボロのまわりをまう、小さな天人。月のしずくで、オボロを回復する。',
   },
 };
 

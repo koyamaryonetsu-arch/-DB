@@ -49,11 +49,13 @@ export const C11A_BOSSES = [...C11A_STARS, C11A_CAPTAIN];
 //   linkAuto … だれも えらんで いない（完全オート・人が みんな たおれた）時の linkK … そろえて たおさないと 勝てない
 //   bare … 仲間なしの 少ない パーティー（味方が みんな 家族の キャラで 2人・3人）[2人, 3人]。ある キーは few より 先
 //   few … 人数（家族の キャラの 数）で 合わせる [1人, 2人, 3人, 4人, 5人]（hp・atk・revive）。solo … 仲間なしの ひとり。monK … 魔物の 仲間 1体ごと
+//   第110回 M班: しくみを 外した（docs/plan-r110-power.md の 4）… よみがえらない（revive 0）・光の 線で まもらない（linkK 1）・強く ならない（reviveUp 0）。
+//     3つの 星と ふつうに 戦う（あたまの かみつきの 前ぶれ・むねの 回復・しっぽの 全体攻撃は のこす）。よみがえりの しくみ（コード）は revive を 1 いじょうに すれば もどる
 const BEAST = (o) => ({
-  kind: 'beast', revive: 5, reviveBy: 'all', reviveHp: 0.5, reviveUp: 0.35, linkK: 0.55, linkAuto: 0.12, roar: { every: 3, first: 2, mult: 2.3, guardCut: 0.35 }, mend: 0.05,
-  few: { hp: [0.75, 0.8, 1, 0.7, 0.85], atk: [0.75, 0.85, 1, 1.05, 1.1], revive: [7, 6, 5, 4, 4], linkK: [0.55, 0.55, 0.55, 0.5, 0.4], reviveUp: [0.35, 0.35, 0.35, 0.8, 0.35] },
-  bare: { hp: [0.8, 1], atk: [0.85, 1], revive: [6, 5], linkK: [0.55, 0.55] },
-  solo: { hp: 0.32, atk: 0.42, revive: 8 },
+  kind: 'beast', revive: 0, reviveBy: 'all', reviveHp: 0.5, reviveUp: 0, linkK: 1, linkAuto: 1, roar: { every: 3, first: 2, mult: 2.3, guardCut: 0.35 }, mend: 0.05,
+  few: { hp: [0.75, 0.8, 1, 0.7, 0.85], atk: [0.75, 0.85, 1, 1.05, 1.1] },
+  bare: { hp: [0.8, 1], atk: [0.85, 1] },
+  solo: { hp: 0.32, atk: 0.42 },
   monK: { hp: 0.08, atk: 0.05 },
   ...o,
 });
@@ -168,9 +170,12 @@ export const MONSTERS_C11A = {
     resist: { ...BOSS_STATUS, fire: 0.8, ice: 1.0, wind: 1.0, bolt: 1.1, light: 1.0, dark: 1.0 },
     c11a: {
       kind: 'pirate',
-      clock: { plus: 2, two: 0.5, twoPlus: 2 },
-      bite: { ally: 0.9, guardCut: 0.5, cap: 0.08, dizzy: 2, dizzyK: 1.5 },
-      hard: 0.3,
+      // 第110回 M班: しくみは「時計を投げる」 1つ だけ・使うと 有利 くらい（docs/plan-r110-power.md の 4）
+      //   時計は 1つ だけ（two 0）・味方が かまれても 少し（ally 0.9 → 0.2）・ふだんの かたさを 外した（hard 0.3 → 1）。
+      //   船長が かまれると 大きな ダメージ ＋ 目を 回して 受ける ダメージ 1.5ばい（ここが 有利）
+      clock: { plus: 2, two: 0, twoPlus: 2 },
+      bite: { ally: 0.2, guardCut: 0.5, cap: 0.08, dizzy: 2, dizzyK: 1.5 },
+      hard: 1,
       anchor: { every: 3, first: 2, mult: 0.85, holder: 0.7, atb: 0 },
       song: 1,
       // 1人＋仲間3 の 攻撃 0.85 → 0.7（第101回 4回め: 本物の 流れで かんたんな 人〈技と 防御と 回復だけ〉が 1回で たおされて 2わりしか 勝てなかった）

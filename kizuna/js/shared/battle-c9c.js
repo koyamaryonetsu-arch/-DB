@@ -20,14 +20,14 @@
 // ・自動の 仲間（酒場の 人）は、なぞ 3つの うち 1つに 正しく 答える・砂が 少なく なる 3回の うち 1回 ひっくり返す（AUTO_EVERY。番ごとでは なく できごとごと）
 //   家族の キャラの「オート」と 魔物の 仲間は しない（完全オートは 勝てない まま）
 // ・人数で 合わせる（few・solo・monK）は 第2幕の 大王と おなじ 数え方（battle-c9b.js の kingPeople。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=ae7520b16c81';
-import { ABILITIES } from './data/abilities.js?v=ae7520b16c81';
-import { ANSWER, FLIP } from './data/abilities-c9c.js?v=ae7520b16c81';
-import { EASY, HARD, riddleText, answerText } from './data/riddles-c9c.js?v=ae7520b16c81';
-import { C9C_NAZOKAKE, C9C_HIKKURI } from './data/monsters-c9c.js?v=ae7520b16c81';
+import { MONSTERS } from './data/monsters.js?v=256cd431df5e';
+import { ABILITIES } from './data/abilities.js?v=256cd431df5e';
+import { ANSWER, FLIP } from './data/abilities-c9c.js?v=256cd431df5e';
+import { EASY, HARD, riddleText, answerText } from './data/riddles-c9c.js?v=256cd431df5e';
+import { C9C_NAZOKAKE, C9C_HIKKURI } from './data/monsters-c9c.js?v=256cd431df5e';
 // 第101回 R1班: 人数で 合わせる 数の えらび方（solo → bare → few）は 第1章 みんなで 同じ
-import { pickPeople } from './battle-c9a.js?v=ae7520b16c81';
-import { someoneChooses } from './battle-c10a.js?v=ae7520b16c81';
+import { pickPeople } from './battle-c9a.js?v=256cd431df5e';
+import { someoneChooses } from './battle-c10a.js?v=256cd431df5e';
 
 export { ANSWER, FLIP };
 export const RIDDLE = 'm9z_riddle';
@@ -65,7 +65,7 @@ export function riddleConf(m, b = null) {
   const pick = picker(c, b);
   const mm = monMul(c, b);
   return {
-    every: c.every ?? 3, limit: pick('limit', c.limit ?? 2), guard: c.guard ?? 0.3, wrong: c.wrong ?? 2, timeout: { mult: 0.95, ...(c.timeout || {}) }, timeoutK: pick('timeoutK', 1),
+    every: c.every ?? 3, limit: pick('limit', c.limit ?? 2), rest: pick('rest', c.rest ?? 1), guard: c.guard ?? 0.3, wrong: c.wrong ?? 2, timeout: { mult: 0.95, ...(c.timeout || {}) }, timeoutK: pick('timeoutK', 1),
     hard: c.hard ?? 0.5, slow: c.slow ?? 0.5, hp: pick('hp', 1) * mm.hp, atk: pick('atk', 1) * mm.atk,
   };
 }
@@ -119,7 +119,7 @@ function setupRiddle(b, m, lines) {
   lines.push(
     `${m.name}「…ここを通りたくば、わがなぞに答えよ。」`,
     `${m.name}「答えられぬ者は、通さぬ。」`,
-    '（なぞが出たら「こたえる」で答えよう！正かいすると、守りが消える…！）',
+    rc.guard < 1 ? '（なぞが出たら「こたえる」で答えよう！正かいすると、守りが消える…！）' : '（なぞが出たら「こたえる」で答えてみよう！正かいすると、ナゾカケが考えこむ…！）',
   );
 }
 
@@ -253,8 +253,11 @@ function timeout(b, c, ev) {
   const targets = b.aliveAllies();
   ev.fx = { type: 'ability', anim: 'c9z_timeout', actor: c.id, targets: targets.map((x) => x.id), side: 'enemy' };
   if (ans) ev.lines.push(`${c.name}「答えは『${ans}』だ。」`);
-  ev.lines.push('天じょうから、石の雨がふってきた！');
-  for (const t of targets) b.physHit(c, t, { mult: rc.timeout.mult * rc.timeoutK, acc: 9 }, ev, 'phys');
+  // 第110回 M班: timeout.mult 0 … 石の雨は ふらない（答えを 言って、次の なぞ）
+  if (rc.timeout.mult > 0) {
+    ev.lines.push('天じょうから、石の雨がふってきた！');
+    for (const t of targets) b.physHit(c, t, { mult: rc.timeout.mult * rc.timeoutK, acc: 9 }, ev, 'phys');
+  } else ev.fx = { type: 'ability', anim: 'c9z_timeout', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.c9zTimeout = { id: c.id, answer: ans };
   clearRiddle(c);
   // つぎの なぞ（すぐ）
@@ -278,21 +281,22 @@ function answer(b, c, ev) {
   const said = i >= 0 ? r.choices[i] : '…';
   z.answers++;
   ev.lines.push(`${c.name}「答えは…『${said}』！」`);
-  const fxOut = { by: c.id, choice: i, said, ok: i === r.correct };
+  const fxOut = { by: c.id, choice: i, said, ok: i === r.correct, soft: riddleConf(n, b).guard >= 1 && !(riddleConf(n, b).wrong > 0) };
   if (i === r.correct) {
     z.rights++;
     clearRiddle(n);
-    z.rest = 1;
+    // 第110回 T班: 休む 回数（rest。速い ボスは 多く 休む … 正かいの ごほうびの 長さを 前と そろえる）
+    z.rest = riddleConf(n, b).rest;
     z.left = riddleConf(n, b).every;
     if (n.telegraph === TIMEOUT) n.telegraph = null;
-    ev.lines.push(`${n.name}「…むむっ。」`, 'なぞの守りが、消えた！今のうちだ！');
+    ev.lines.push(`${n.name}「…むむっ。」`, riddleConf(n, b).guard < 1 ? 'なぞの守りが、消えた！今のうちだ！' : `${n.name}は、考えこんでいる…！今のうちだ！`);
     ev.fx = { type: 'ability', anim: 'c9c_answer', actor: c.id, targets: [c.id], side: 'ally' };
   } else {
     z.wrongs++;
     const rc = riddleConf(n, b);
-    // さかさま（こんらん。turns は 1つ 多め … 自分の 番の はじめに 1つ へる。battle.js の こんらん）
-    c.status.confuse = { turns: rc.wrong + 1 };
-    ev.lines.push(`${n.name}「…ちがう。」`, `${c.name}は、頭の中が、さかさまになった！`);
+    // さかさま（こんらん。turns は 1つ 多め … 自分の 番の はじめに 1つ へる。battle.js の こんらん）。第110回 M班: wrong 0 … ならない
+    if (rc.wrong > 0) c.status.confuse = { turns: rc.wrong + 1 };
+    ev.lines.push(`${n.name}「…ちがう。」`, rc.wrong > 0 ? `${c.name}は、頭の中が、さかさまになった！` : `${n.name}は、にやりとわらった。`);
     ev.fx = { type: 'ability', anim: 'c9z_wrong', actor: c.id, targets: [c.id], side: 'ally' };
     ev.upd.push(c);
   }
@@ -447,8 +451,11 @@ function flip(b, c, ev) {
     ev.c9sFlip = { by: c.id, was, dizzy: true };
   } else {
     s.early++;
-    ev.lines.push(`${TRIO9C.boss}「まだ早いわよっ！」`, `${TRIO9C.power}「おかえしだっぺ！」`);
-    b.physHit(m, c, { mult: sc.counter.mult, acc: 9 }, ev, 'phys');
+    // 第110回 M班: counter.mult 0 … 反げき しない（めもりが もどる だけ）
+    if (sc.counter.mult > 0) {
+      ev.lines.push(`${TRIO9C.boss}「まだ早いわよっ！」`, `${TRIO9C.power}「おかえしだっぺ！」`);
+      b.physHit(m, c, { mult: sc.counter.mult, acc: 9 }, ev, 'phys');
+    } else ev.lines.push(`${TRIO9C.boss}「まだ早いわよっ！」`, '（砂のめもりが、もどった。少なくなってから返すと、目を回すぞ！）');
     ev.c9sFlip = { by: c.id, was, dizzy: false };
   }
   ev.c9sSand = { id: m.id, grains: s.grains, max: s.max };
@@ -462,7 +469,7 @@ export function c9cDamage(b, c, t, dmg, info, ev) {
   if (t.c9z?.riddle) {
     const rc = riddleConf(t, b);
     dmg = Math.max(1, Math.round(dmg * rc.guard));
-    if (ev && !ev.c9zGuard) {
+    if (ev && rc.guard < 1 && !ev.c9zGuard) {
       ev.c9zGuard = true;
       post(ev).push('（なぞの守りで、ダメージがへってしまう…！「こたえる」で守りを消そう！）');
     }
@@ -605,7 +612,8 @@ export function c9cPub(c, b = c?._b9) {
     o.zLeft = Math.max(0, z.left);
     o.zEvery = rc.every;
     o.zRest = z.rest > 0 || c.telegraph === ZREST ? 1 : 0;
-    o.zGuard = z.riddle ? 1 : 0;
+    // 第110回 M班: なぞの 守りが ない 形（guard 1）は 0
+    o.zGuard = z.riddle && riddleConf(c, b).guard < 1 ? 1 : 0;
     // 曲の もりあがり（F班。1 ふつう・2 なぞ・3 むずかしい なぞ〈HP 半分 いか〉・4 さいご〈HP 2わり いか〉）
     o.riddleStage = !c.alive ? 4 : c.hp <= c.maxHp * 0.2 ? 4 : c.hp <= c.maxHp * rc.hard ? 3 : z.riddle ? 2 : 1;
   }

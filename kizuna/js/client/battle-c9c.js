@@ -5,9 +5,9 @@
 // ・コマンド: なぞが 出て いる 間は いちばん 上に「こたえる」（えらぶと 3つの 答え）・メカの 戦いでは「ひっくり返す」
 // ・ナゾカケ: なぞの守り（青い まく）・休み（うーむ）。メカ: 目が回る（え の コマ 2・3。ぐるぐる）・ポチッとねの ねらい
 // スマホの たて（390×844）でも 読める（文字は 2行まで おりかえす）
-import { C9C_NAZOKAKE, C9C_HIKKURI } from '../shared/data/monsters-c9c.js?v=ae7520b16c81';
-import { ANSWER, FLIP } from '../shared/data/abilities-c9c.js?v=ae7520b16c81';
-import { monsterCanvas } from './render/monsters.js?v=ae7520b16c81';
+import { C9C_NAZOKAKE, C9C_HIKKURI } from '../shared/data/monsters-c9c.js?v=256cd431df5e';
+import { ANSWER, FLIP } from '../shared/data/abilities-c9c.js?v=256cd431df5e';
+import { monsterCanvas } from './render/monsters.js?v=256cd431df5e';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C9C_OWN_TELE = [C9C_NAZOKAKE, C9C_HIKKURI];
@@ -200,8 +200,9 @@ export function c9cPresent(scene, ev) {
   // 第92回 A班: なぞの まどが 出て いる 間の バナーは 戦いの 絵の 下の ほうに 出す（CSS の .c9c-has-top。かさならない）
   if (ev.c9zRiddle) warn(ev.c9zRiddle.hard ? '！むずかしいなぞだ…「こたえる」で答えよう！' : '！なぞが出た！「こたえる」で答えよう！');
   if (ev.c9zAnswer) {
-    if (ev.c9zAnswer.ok) good('せいかい！なぞの守りが消えた！', 'sparkle');
-    else warn('ちがう…！頭がさかさまに…');
+    // 第110回 M班: soft … なぞの 守りも さかさまも ない 形
+    if (ev.c9zAnswer.ok) good(ev.c9zAnswer.soft ? 'せいかい！ナゾカケが考えこんだ！' : 'せいかい！なぞの守りが消えた！', 'sparkle');
+    else warn(ev.c9zAnswer.soft ? 'ちがう…！' : 'ちがう…！頭がさかさまに…');
   }
   if (ev.c9zTimeout) { scene.shake?.(700, 8); warn(`時間切れ！答えは『${ev.c9zTimeout.answer}』だった…`); }
   if (ev.c9zDown) { showTop(scene, '', 'c9c-top'); good('なぞの番人に、みとめられた！', 'sparkle'); }

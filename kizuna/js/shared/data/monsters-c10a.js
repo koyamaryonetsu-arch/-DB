@@ -113,9 +113,11 @@ export const MONSTERS_C10A = {
     race: 'material', size: 'xl', boss: true, turns: 1, speed: 1.0, hit: 'smash', artScale: 0.5,
     drops: { boss: ['c10rb_goggles'], bonus: ['limit_stone'] },
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.2, light: 1.0, dark: 1.0 },
+    // 第110回 M班: しくみを 外した（docs/plan-r110-power.md の 4）… heat.on false … 味方の あつさ（のぼせる）が ない。
+    //   メカの あつさ（オーバーヒート で 止まる）・ドリルの 全体攻撃の 前ぶれ・冷きゃく水は のこす
     c10: {
       kind: 'tamagon',
-      heat: { max: 5, back: 2, act: 1, strong: 2, fire: 1, cool: 3, nobose: 0.12 },
+      heat: { on: false, max: 5, back: 2, act: 1, strong: 2, fire: 1, cool: 3, nobose: 0.12 },
       mecha: { max: 6, fire: 1, ice: -1, over: 1.5 },
       drill: { every: 5, half: 3, wait: 1, mult: 2.4, guardCut: 0.3 },
       coolAt: 0.5,
@@ -146,19 +148,21 @@ export const MONSTERS_C10A = {
     race: 'demon', size: 'xl', boss: true, turns: 1, speed: 0.8, hit: 'smash', artScale: 0.5,
     drops: { boss: ['c10gb_monocle'], bonus: ['limit_stone'] },
     resist: { ...BOSS_STATUS, fire: 1.2, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.2, dark: 0.8 },
+    // 第110回 M班: しくみを 外した（docs/plan-r110-power.md の 4）… mist.on false … カビの きりを まかない（きのこに ならない）・
+    //   wall 1 … カビの かべが ない。HP 半分からの 大カビばくだん（前ぶれ・防御で へる）は のこす
     c10: {
       kind: 'mold',
       kabi: { max: 3, heal: 0.25, atk: 0.1 },
-      mist: { n: 2, half: 3 },
-      wall: 0.5,
+      mist: { on: false, n: 2, half: 3 },
+      wall: 1,
       bomb: { every: 4, wait: 1, mult: 2.2, guardCut: 0.35 },
       // 人数で 合わせる（タマゴンと おなじ 形。spd … はやさの ばい）。solo … mistN・mistHalf … きりは 1人・kinokoTurns … きのこの 番の 数・wall … カビの かべが とても かたい（てらさないと ほとんど 通らない … スピカの 技を 使わないと 勝てない）
       //   第101回 R2班: 3人〜5人を 合わせ直し（人が 1人ずつ べつの 手で はかる 道具）。4人・5人は HPを 下げ、かべを うすく（wall）、攻撃と 大カビばくだんを 強く して 短く
       //   第101回 R3班: かんたんな 人の 1人＋家族の 仲間3 が 5わりに とどく ように 1人めを 弱く。前: hp[0] 0.75・atk[0] 0.95
-      few: { hp: [0.68, 0.9, 0.75, 0.6, 0.5], atk: [0.88, 1.3, 0.85, 1.4, 2.5], bombK: [0.6, 0.8, 1, 1.3, 1.2], spd: [0.875, 0.875, 1, 1, 0.875], wall: [0.5, 0.5, 0.5, 0.6, 0.6] },
+      few: { hp: [0.68, 0.9, 0.75, 0.6, 0.5], atk: [0.88, 1.3, 0.85, 1.4, 2.5], bombK: [0.6, 0.8, 1, 1.3, 1.2], spd: [0.875, 0.875, 1, 1, 0.875] },
       //   bare … 仲間なしの 家族 [2人, 3人]（few より 先に きく）: カビの きりは 1人ずつ（HPが 半分を 切ると 2人は 1人・3人は 2人）
       bare: { hp: [0.32, 0.6], atk: [0.7, 0.82], mistN: [1, 1], mistHalf: [1, 2], bombK: [0.6, 0.8], spd: [0.875, 0.875] },
-      solo: { hp: 0.07, atk: 0.28, wall: 0.05, bombK: 0.6, mistN: 1, mistHalf: 1, kinokoTurns: 2, spd: 0.875 },
+      solo: { hp: 0.07, atk: 0.28, bombK: 0.6, mistN: 1, mistHalf: 1, kinokoTurns: 2, spd: 0.875 },
       monK: { hp: -0.17, atk: -0.09 },
     },
     actions: [{ w: 3, id: 'm10m_cane' }, { w: 2, id: 'm10m_prop', cond: 'notRecent:m10m_prop' }, { w: 2, id: 'm10m_damp' }],

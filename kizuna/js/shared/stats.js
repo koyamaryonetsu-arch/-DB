@@ -1,30 +1,32 @@
 // キャラクターの つよさ計算・レベルアップ・転職ペナルティ
-import { gearFxStats } from './data/gear-fx.js?v=ae7520b16c81';
-import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js?v=ae7520b16c81';
-import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=ae7520b16c81';
-import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=ae7520b16c81';
-import { MONSTERS } from './data/monsters.js?v=ae7520b16c81';
-import { MONSTER_FRIENDS, monsterNatural, gearOf, monsterLevelCap } from './data/companions.js?v=ae7520b16c81';
-import { ougiLearn } from './data/abilities-ougi.js?v=ae7520b16c81';
+import { gearFxStats } from './data/gear-fx.js?v=256cd431df5e';
+import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js?v=256cd431df5e';
+import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=256cd431df5e';
+import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=256cd431df5e';
+import { MONSTERS } from './data/monsters.js?v=256cd431df5e';
+import { MONSTER_FRIENDS, monsterNatural, gearOf, monsterLevelCap } from './data/companions.js?v=256cd431df5e';
+import { ougiLearn } from './data/abilities-ougi.js?v=256cd431df5e';
 // 第43回 A: 魔物の 育ち・ランクの 強さ（data/companions.js の rankIdx）
-import { rankIdx } from './data/companions.js?v=ae7520b16c81';
+import { rankIdx } from './data/companions.js?v=256cd431df5e';
 // 第44回（ポケモン P1）: レベルで 進化
-import { levelEvolveTo } from './data/companions.js?v=ae7520b16c81';
+import { levelEvolveTo } from './data/companions.js?v=256cd431df5e';
 // 第53回 D: 色ちがいの 仲間（char.color。data/variants.js・data/breed-mix.js）
-import { VARIANT_KINDS, kindOk, colorResist } from './data/variants.js?v=ae7520b16c81';
-import { COLOR_STAT_RATE } from './data/breed-mix.js?v=ae7520b16c81';
-import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=ae7520b16c81';
-import { cleanLook } from './data/looks.js?v=ae7520b16c81';
-import { SKILL_UPS } from './data/skill-ups.js?v=ae7520b16c81';
-import { jobLabel } from './job-label.js?v=ae7520b16c81';
+import { VARIANT_KINDS, kindOk, colorResist } from './data/variants.js?v=256cd431df5e';
+import { COLOR_STAT_RATE } from './data/breed-mix.js?v=256cd431df5e';
+import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=256cd431df5e';
+import { cleanLook } from './data/looks.js?v=256cd431df5e';
+import { SKILL_UPS } from './data/skill-ups.js?v=256cd431df5e';
+import { jobLabel } from './job-label.js?v=256cd431df5e';
 // 第50回 N3: 大事な物の すぐ使う ボタン（はじめて 手に 入れた ときに 自動で えらぶ）
-import { autoQuick } from './data/quick-item.js?v=ae7520b16c81';
+import { autoQuick } from './data/quick-item.js?v=256cd431df5e';
 // 第50回 D4: 上の 職業の 技ほど 消費MPが へる（skill-tier.js）
-import { tierMp } from './skill-tier.js?v=ae7520b16c81';
+import { tierMp } from './skill-tier.js?v=256cd431df5e';
 // 第38回 B: 超級職からの 職業レベルの 上限（職業の試練）と Lv11〜 の 強さ
-import { jobLevelCap, jobUpStats } from './data/job-trials.js?v=ae7520b16c81';
+import { jobLevelCap } from './data/job-trials.js?v=256cd431df5e';
+// 第110回 P班: 職業レベルの ボーナス（技を 覚えない レベルアップで のびる 物に +1%。ランク・系統で 効く。job-bonus.js）
+import { jobBonus, hiddenBonus, GROW_STATS } from './job-bonus.js?v=256cd431df5e';
 // 第51回 F: 幻の職業の やりこみの 条件（data/phantom.js）
-import { phantomCondsMet } from './data/phantom.js?v=ae7520b16c81';
+import { phantomCondsMet } from './data/phantom.js?v=256cd431df5e';
 
 // 長い 物語に なるので レベルは 150まで（第40回で 99 → 150。レベルで ふえる つよさは ひかえめ）
 export const MAX_LEVEL = 150;
@@ -65,12 +67,9 @@ export function baseStats(level) {
 // キャラの レベル 1つで ふえる わりあい。Lv21 で 上げ止まり（1.3倍）。そのあとは 基本の つよさと 装備で のびる
 export const LEVEL_AFFINITY = 0.015;
 export const LEVEL_AFFINITY_MAX = 0.3;
-// 職業レベル 1つで ふえる わりあい（Lv10 で 1.18倍。前は 0.05 で 1.45倍）
-export const JOB_BOOST = 0.02;
-// 職業の「ずっと残る ボーナス」（perLv）に かける 数
-export const PER_LV_MULT = 2;
-// ずっと残る ボーナスの 合計は、レベルの つよさの この わりあいまで（たくさんの 職業を きわめても 強く なりすぎない）
-export const PER_LV_CAP = 0.6;
+// 第110回 P班: 前の「職業レベル 1つで 得意な 強さ +2%（JOB_BOOST）」「全部の 職業の ずっと残る ボーナス（perLv × PER_LV_MULT）」
+//   「職業の試練の Lv11〜 の 足し算（jobUpStats）」は やめた。かわりに job-bonus.js の 職業レベルの ボーナス
+//   （技を 覚えない レベルアップで のびる 物に +1%。Lv2〜5 の 分は 同じ ランクの 職業・Lv6〜 の 分は 系統の 職業の 時に 効く）
 // 職業レベル 1つで ふえる、その 職業の 技の 威力
 export const JOB_POWER = 0.04;
 
@@ -126,26 +125,15 @@ export function computeStats(char) {
   if (char.species) return monsterCompanionStats(char);
   const job = JOBS[char.job];
   const b = baseStats(char.level);
-  // 第38回 B: 得意な 強さの のびは Lv10 まで（Lv11〜 は jobUpStats の +1〜2 だけ）
-  const jl = Math.min(JOB_MAX_LEVEL, jobLevel(char));
-  const boost = 1 + Math.min(LEVEL_AFFINITY_MAX, LEVEL_AFFINITY * (char.level - 1)) + JOB_BOOST * (jl - 1);
+  // 得意な 強さ（職業の 倍率が 1いじょう）は キャラの レベルで のびる（Lv21 で 1.3倍）
+  const aff = Math.min(LEVEL_AFFINITY_MAX, LEVEL_AFFINITY * (char.level - 1));
+  // 第110回 P班: 職業レベルの ボーナス（job-bonus.js。今の 職業で 効く 分。上限まで）。キャラの レベルの のびに 足す
+  const jb = jobBonus(char).total;
   const s = {};
   for (const k of STAT_KEYS) {
     const m = job.mods[k];
-    let v = b[k] * m;
-    if (m >= 1) v *= boost;
-    s[k] = v;
+    s[k] = b[k] * m * (1 + (m >= 1 ? aff : 0) + (jb[k] || 0));
   }
-  // すべての職業の レベルから もらえる ずっと残るボーナス（転職しても のこる）。合計は レベルの つよさの PER_LV_CAP まで
-  const perSum = {};
-  for (const [jid, info] of Object.entries(char.jobs || {})) {
-    const per = JOBS[jid]?.perLv;
-    if (!per) continue;
-    for (const [k, v] of Object.entries(per)) perSum[k] = (perSum[k] || 0) + v * PER_LV_MULT * (Math.min(JOB_MAX_LEVEL, info.lv || 1) - 1);
-  }
-  for (const [k, v] of Object.entries(perSum)) s[k] += Math.min(v, b[k] * PER_LV_CAP);
-  // 第38回 B: 職業の試練で Lv10 より 上に なった ぶん（今の 職業の 得意な 数値が 1レベル +1〜2。data/job-trials.js）
-  for (const [k, v] of Object.entries(jobUpStats(char.job, jobLevel(char)))) s[k] += v;
   // たねで ふえた ぶん
   for (const [k, v] of Object.entries(char.seeds || {})) s[k] = (s[k] || 0) + v;
   const eq = equipBonus(char);
@@ -163,6 +151,9 @@ export function computeStats(char) {
   r.onHit = eq.onHit;
   r.crit = eq.crit;
   r.mpRegen = eq.mpRegen;
+  // 第110回 P班: 見えない 値（会心・呪文の 会心・状態異常・回復量・消費MP・かわす・受ける ダメージ・ゲージ・MP回復・生き返り・弱点。
+  //   戦いでは battle.js の allyFromCharacter の jb）
+  r.jb = hiddenBonus(char);
   return r;
 }
 
@@ -436,7 +427,9 @@ export function mpCost(char, abilityId) {
   const a = ABILITIES[abilityId];
   if (!a) return 0;
   const p = penaltyFor(char, abilityId);
-  return Math.ceil(tierMp(char, abilityId) * p.mpMult);
+  // 第110回 P班: 職業レベルの ボーナスの 消費MPへり（呪文 … spellMp・特技 … skillMp。job-bonus.js）
+  const cut = char?.jobs && JOBS[char.job] ? jobBonus(char).total[a.kind === 'spell' || a.spellLike ? 'spellMp' : 'skillMp'] || 0 : 0;
+  return Math.max(0, Math.ceil(tierMp(char, abilityId) * p.mpMult * (1 - cut) - 1e-9));
 }
 
 // 魔法剣の くみあわせ（こうげき呪文 × 剣技）

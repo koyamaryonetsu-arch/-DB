@@ -27,16 +27,16 @@
 //   完全オートは よびかけない（スピカを つれて いかれて 勝てない）
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数の 数え方は 第2章 第1幕と おなじ（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。bare … 味方が みんな 家族の キャラで 2人・3人
-import { MONSTERS } from './data/monsters.js?v=ae7520b16c81';
-import { ABILITIES } from './data/abilities.js?v=ae7520b16c81';
-import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN, KEEPER_SHORT, OBORO_SHORT } from './data/monsters-c11b.js?v=ae7520b16c81';
-import { YOBIKAKE } from './data/abilities-c11b.js?v=ae7520b16c81';
-import { C11B_B as C11B } from './maps/c11b-flags.js?v=ae7520b16c81';
-import { SONG } from './data/abilities-c9d.js?v=ae7520b16c81';
-import { TERU as TERU_ID } from './data/abilities-c9b.js?v=ae7520b16c81';
-import { TOKEI_NAGE as TOKEI_ID } from './data/abilities-c11a.js?v=ae7520b16c81';
-import { canUse } from './ai.js?v=ae7520b16c81';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=ae7520b16c81';
+import { MONSTERS } from './data/monsters.js?v=256cd431df5e';
+import { ABILITIES } from './data/abilities.js?v=256cd431df5e';
+import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN, KEEPER_SHORT, OBORO_SHORT } from './data/monsters-c11b.js?v=256cd431df5e';
+import { YOBIKAKE } from './data/abilities-c11b.js?v=256cd431df5e';
+import { C11B_B as C11B } from './maps/c11b-flags.js?v=256cd431df5e';
+import { SONG } from './data/abilities-c9d.js?v=256cd431df5e';
+import { TERU as TERU_ID } from './data/abilities-c9b.js?v=256cd431df5e';
+import { TOKEI_NAGE as TOKEI_ID } from './data/abilities-c11a.js?v=256cd431df5e';
+import { canUse } from './ai.js?v=256cd431df5e';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=256cd431df5e';
 
 export { YOBIKAKE };
 export const SWITCH = 'm11k_switch';
@@ -84,7 +84,7 @@ export function c11bConf(species, b = null) {
   }
   if (c.kind === 'oboro') {
     Object.assign(out, {
-      max: c.max ?? 3,
+      max: c.max ?? 3, lose: c.lose ?? true,
       robe: { every: 4, first: 3, twice: 0.5, auto: 2, ...(c.robe || {}), every: pick('robe', c.robe?.every ?? 4) },
       flash: { every: 5, first: 5, base: [520, 560], turns: 2, ...(c.flash || {}), every: pick('flash', c.flash?.every ?? 5) },
       hard: pick('hard', c.hard ?? 0.4), autoK: c.autoK ?? 1, aoeK: c.aoeK ?? 1, aoeBoss: c.aoeBoss ?? 1, forgetK: pick('forgetK', c.forgetK ?? 1), back: pick('back', c.back ?? 8), tennin: pick('tennin', 2),
@@ -133,7 +133,8 @@ function setupKeeper(b, k, lines) {
   lines.push(
     `${KEEPER_SHORT}「ここは、名前の塔。消された名前に、さわってはならぬ。」`,
     `${KEEPER_SHORT}は、大きなランプを、高くかかげた！ランプが、まぶしく光っている…！`,
-    '（ランプが明るい間は、物理が効きにくい。暗い間は、呪文が効きにくい…！）',
+    // 第110回 M班: 効きにくさを 外した 形（cut 1）では、光の 波の 話だけ
+    cf.cut < 1 ? '（ランプが明るい間は、物理が効きにくい。暗い間は、呪文が効きにくい…！）' : '（ランプの明かりがかわる時に、光の波が来る！ちらちらしたら「防御」でそなえよう）',
   );
 }
 
@@ -161,7 +162,9 @@ function setupOboro(b, o, lines) {
   lines.push(
     `${OBORO_SHORT}「ひめさま。おむかえにあがりました。」`,
     `${OBORO_SHORT}「下の世界のことは、すべて、おわすれください。」`,
-    `（スピカの思い出が、すべて消えると、スピカがつれていかれてしまう…！「よびかける」で、スピカの名前をよぼう！）`,
+    cf.lose
+      ? `（スピカの思い出が、すべて消えると、スピカがつれていかれてしまう…！「よびかける」で、スピカの名前をよぼう！）`
+      : `（わすれの衣が、スピカの思い出をかくしてしまう…。「よびかける」で、スピカの名前をよぶと、衣がはれて、こうげきがよく通る！）`,
   );
 }
 
@@ -202,7 +205,8 @@ export function c11bAfter(b, c, ev) {
     s.dead = true;
     s.left = c11bConf(C11B_OBORO, b).back;
     st.tKills++;
-    post(ev).push(`${e.name}は、雲の中へ、すうっと消えた…。${tenninUp(b).length ? '' : `（今なら、${OBORO_SHORT}にこうげきが通る！）`}`);
+    const hard = c11bConf(C11B_OBORO, b).hard < 1;
+    post(ev).push(`${e.name}は、雲の中へ、すうっと消えた…。${tenninUp(b).length || !hard ? '' : `（今なら、${OBORO_SHORT}にこうげきが通る！）`}`);
     ev.c11bOut = { id: e.id, left: tenninUp(b).length };
   }
 }
@@ -211,7 +215,8 @@ function tenninBack(b, ev) {
   const st = b.c11b;
   for (const e of tenninOf(b)) {
     const s = e.c11t;
-    if (s.gone || e.alive || !s.dead) continue;
+    // 第110回 M班: back 0 … もどらない
+    if (s.gone || e.alive || !s.dead || !(s.left > 0)) continue;
     s.left--;
     if (s.left === 1) {
       ev.lines.push('雲の中に、天人のすがたが、また見えはじめた…。');
@@ -318,7 +323,7 @@ function oboroTurn(b, c, ev, stuck) {
   if (st.flashLeft <= 0) {
     st.flashLeft = cf.flash.every;
     st.flashReady = true;
-    ev.lines.push(`${OBORO_SHORT}の衣が、ぼうっと白く光りはじめた…！`, '（次に「わすれの光」が来る！当たると、呪文か特技をわすれてしまう。「防御」でふせげる！）');
+    ev.lines.push(`${OBORO_SHORT}の衣が、ぼうっと白く光りはじめた…！`, cf.flash.forget === false ? '（次に「わすれの光」が来る！みんなに光のダメージ。「防御」でそなえよう！）' : '（次に「わすれの光」が来る！当たると、呪文か特技をわすれてしまう。「防御」でふせげる！）');
     ev.c11bFlashUp = { id: c.id };
     ev.warn = true;
   }
@@ -327,9 +332,12 @@ function robeUp(b, c, ev, again = false) {
   const st = b.c11b;
   st.robeReady = true;
   const left = st.max - st.forget;
+  const cf = c11bConf(C11B_OBORO, b);
   ev.lines.push(
     again ? `${OBORO_SHORT}は、もう一度、わすれの衣を、ふわりとひろげた…！` : `${OBORO_SHORT}が、うすい衣を、ふわりとひろげた…！`,
-    `（次に、スピカに「わすれの衣」がかかる！思い出が、あと${left - 1}になる…。${left <= 2 ? '今すぐ「よびかける」で、スピカの名前をよぼう！' : '「よびかける」で、スピカの名前をよぼう！'}）`,
+    cf.lose
+      ? `（次に、スピカに「わすれの衣」がかかる！思い出が、あと${left - 1}になる…。${left <= 2 ? '今すぐ「よびかける」で、スピカの名前をよぼう！' : '「よびかける」で、スピカの名前をよぼう！'}）`
+      : '（次に、スピカに「わすれの衣」がかかる！「よびかける」で、スピカの名前をよぼう！）',
   );
   ev.c11bRobeUp = { id: c.id, forget: st.forget, again };
   ev.warn = true;
@@ -368,7 +376,7 @@ function lampSwitch(b, c, ev) {
     if (guard) st.waveGuards++;
     b.physHit(c, t, { mult: cf.wave.mult * (guard ? cf.wave.guardCut : 1), acc: 9 }, ev, 'phys');
   }
-  post(ev).push(st.phase === 'dark' ? '（暗い間は、呪文が効きにくい！物理でこうげきしよう！）' : '（明るい間は、物理が効きにくい！呪文でこうげきしよう！）');
+  if (cf.cut < 1) post(ev).push(st.phase === 'dark' ? '（暗い間は、呪文が効きにくい！物理でこうげきしよう！）' : '（明るい間は、物理が効きにくい！呪文でこうげきしよう！）');
   ev.c11bSwitch = { id: c.id, phase: st.phase };
   ev.warn = true;
   ev.upd.push(c);
@@ -388,6 +396,12 @@ function robe(b, c, ev) {
   ev.c11bRobe = { id: c.id, forget: st.forget, left };
   ev.warn = true;
   ev.upd.push(c);
+  // 第110回 M班: 負けない 形（lose false）… 思い出が ぜんぶ 消えても、スピカは ぼんやり する だけ（よびかけると もどる）
+  if (left <= 0 && !cf.lose) {
+    ev.lines.push('スピカ「……。」');
+    post(ev).push('スピカは、ぼんやりと、空を見上げている…。（「よびかける」で、思い出がもどる！）');
+    return;
+  }
   if (left <= 0) {
     st.lost = true;
     post(ev).push(
@@ -430,6 +444,8 @@ function flash(b, c, ev) {
       st.flashGuards++;
       continue;
     }
+    // 第110回 M班: forget false … 技を わすれない（光の ダメージ だけ）
+    if (cf.flash.forget === false) continue;
     const k = forget(b, t, cf.flash.turns);
     if (!k) continue;
     hit.push(t.id);
@@ -437,7 +453,7 @@ function flash(b, c, ev) {
     post(ev).push(`${t.name}は、${k === 'spell' ? '呪文' : '特技'}を、わすれてしまった！`);
     ev.upd.push(t);
   }
-  if (kept.length) post(ev).push(`${kept.map((id) => b.get(id)?.name).join('と')}は、身を守って、光をふせいだ！`);
+  if (kept.length && cf.flash.forget !== false) post(ev).push(`${kept.map((id) => b.get(id)?.name).join('と')}は、身を守って、光をふせいだ！`);
   if (hit.length) post(ev).push('（ほかの人が「よびかける」と、すぐ思い出す。スピカの「星のうた」でも治る！）');
   ev.c11bFlash = { id: c.id, hit, kept };
   ev.warn = true;
@@ -553,7 +569,7 @@ export function c11bDamage(b, c, t, dmg, info, ev) {
   const cf = c11bConf(C11B_OBORO, b);
   // だれも えらんで いない（完全オート・人が みんな たおれた）時は、衣に つつまれて もっと かたい（autoK。設計に ない 足し物）
   if (!someoneChooses(b)) dmg = Math.max(1, Math.round(dmg * cf.autoK));
-  if (tenninUp(b).length) {
+  if (tenninUp(b).length && cf.hard < 1) {
     dmg = Math.max(1, Math.round(dmg * cf.hard));
     if (ev && !ev.c11bHard) {
       ev.c11bHard = true;

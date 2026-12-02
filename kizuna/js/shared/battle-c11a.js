@@ -30,15 +30,15 @@
 //   完全オートは 投げない（かまれ つづけて 勝てない）
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数で 合わせる（few・solo・monK）は 第2章 第1幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=ae7520b16c81';
-import { ABILITIES } from './data/abilities.js?v=ae7520b16c81';
-import { C11A_STARS, C11A_HEAD, C11A_CHEST, C11A_TAIL, C11A_CAPTAIN, SHARK_NAME, CAPTAIN_SHORT } from './data/monsters-c11a.js?v=ae7520b16c81';
-import { TOKEI_NAGE } from './data/abilities-c11a.js?v=ae7520b16c81';
-import { C11A_B as C11A } from './maps/c11a-flags.js?v=ae7520b16c81';
-import { SONG } from './data/abilities-c9d.js?v=ae7520b16c81';
-import { canUse } from './ai.js?v=ae7520b16c81';
-import { atbRate } from './battle.js?v=ae7520b16c81';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=ae7520b16c81';
+import { MONSTERS } from './data/monsters.js?v=256cd431df5e';
+import { ABILITIES } from './data/abilities.js?v=256cd431df5e';
+import { C11A_STARS, C11A_HEAD, C11A_CHEST, C11A_TAIL, C11A_CAPTAIN, SHARK_NAME, CAPTAIN_SHORT } from './data/monsters-c11a.js?v=256cd431df5e';
+import { TOKEI_NAGE } from './data/abilities-c11a.js?v=256cd431df5e';
+import { C11A_B as C11A } from './maps/c11a-flags.js?v=256cd431df5e';
+import { SONG } from './data/abilities-c9d.js?v=256cd431df5e';
+import { canUse } from './ai.js?v=256cd431df5e';
+import { atbRate } from './battle.js?v=256cd431df5e';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=256cd431df5e';
 
 export { TOKEI_NAGE };
 export const FANG = 'm11b_fang';
@@ -141,9 +141,11 @@ function setupBeast(b, stars, lines) {
     hide(e, '_b11', b);
     e.c11s = { role: cf.role, dead: false, left: 0, roarLeft: cf.roar.first, roarReady: false, aim: null };
   }
+  // 第110回 M班: よみがえらない 形（revive 0）では「そろえて たおす」の 話を しない
+  const rv = c11aConf(C11A_HEAD, b).revive > 0;
   lines.push(
     '夜空の星座が、光の線でつながって…大きなけもののすがたになって、下りてきた！',
-    '（3つの星が、光の線でつながっている…。1つだけたおしても、だいじょうぶかな…？）',
+    rv ? '（3つの星が、光の線でつながっている…。1つだけたおしても、だいじょうぶかな…？）' : '（あたま・むね・しっぽの、3つの星だ！あたまが、うなったら、かみつきに気をつけよう）',
   );
 }
 
@@ -170,7 +172,9 @@ function setupPirate(b, cap, lines) {
     'チク、タク、チク、タク…。どこからか、時計の音が近づいてくる…。',
     `${CAPTAIN_SHORT}「ひっ…！こ、こんな時計、いらん！」`,
     `${CAPTAIN_SHORT}は、目ざまし時計を、${t.name}に投げつけた！（チク・タク　あと${k.n}）`,
-    `（時計が0になった時に持っていると、${SHARK_NAME}にかまれる…！）`,
+    cf.bite.ally >= 0.5
+      ? `（時計が0になった時に持っていると、${SHARK_NAME}にかまれる…！）`
+      : `（「時計を投げる」で、${CAPTAIN_SHORT}に投げ返そう！0になった時に${CAPTAIN_SHORT}が持っていると、${SHARK_NAME}にかまれて、目を回す！）`,
   );
 }
 // 数の はじまり（動く 人の 数 ＋ plus）
@@ -254,7 +258,7 @@ function beastAfter(b, c, ev) {
       st.won = true;
       continue;
     }
-    post(ev).push(`${e.name}の光が、すうっと消えた…。（でも、ほかの星と、光の線でつながったまま…）`);
+    post(ev).push(cf.revive > 0 ? `${e.name}の光が、すうっと消えた…。（でも、ほかの星と、光の線でつながったまま…）` : `${e.name}の光が、すうっと消えた…。`);
     ev.c11aOut = { id: e.id };
   }
   if (st.won) return;
@@ -714,7 +718,7 @@ export function c11aDamage(b, c, t, dmg, info, ev) {
   const cf = c11aConf(C11A_CAPTAIN, b);
   // ふだんは かたい（3わり）。目を 回して いる 間は よく 通る
   dmg = Math.max(1, Math.round(dmg * (st.dizzy > 0 ? cf.bite.dizzyK : cf.hard)));
-  if (ev && !(st.dizzy > 0) && !ev.c11aHard) {
+  if (ev && !(st.dizzy > 0) && cf.hard < 1 && !ev.c11aHard) {
     ev.c11aHard = true;
     post(ev).push(`（${CAPTAIN_SHORT}は、ぶあついコートで、こうげきをはじいた…！）`);
   }

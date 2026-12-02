@@ -99,8 +99,10 @@ export const MONSTERS_C9B = {
     drops: { boss: ['c9bb_king_bib'], bonus: ['limit_stone'], rare: ['c9bb_king_mallet', 1] },
     resist: { ...BOSS_STATUS, wind: 1.2, light: 1.1, dark: 0.8, fire: 0.9, ice: 1.0, bolt: 1.0 },
     c9b: {
-      kind: 'king', watch: 3, back: 3, late: 6, jump: 5, jumpMult: 1.7, guardCut: 0.5,
-      meat: { up: 1.5, max: 4 }, cake: 0.35, soup: [600, 640], lit: 3,
+      // 第110回 M班: しくみは「皿を こわす」 1つ だけ・使うと 有利 くらい（docs/plan-r110-power.md の 4）
+      //   dark false … HP 半分で 明かりを 食べない（まっ暗に ならない）・食べた 時の 強さを 軽く（にく 1.5ばい 4回まで → 1.2ばい 2回まで・ケーキ 35% → 15%）
+      kind: 'king', watch: 3, back: 3, late: 6, jump: 5, jumpMult: 1.7, guardCut: 0.5, dark: false,
+      meat: { up: 1.2, max: 2 }, cake: 0.15, soup: [600, 640], lit: 3,
       // 人数（家族の キャラの 数）で 合わせる [1人, 2人, 3人, 4人, 5人]: dish … 皿の HP の ばい / watch … 皿を 見るまでの 行動 /
       //   wait … 皿を 見てから 食べるまでに ふつうに 動く 回数（人が 少ない ときは こわす 間が 長い）/ jump … 大ジャンプまでの 行動 /
       //   hp・atk … 大王の HP・攻撃力の ばい（酒場・魔物の 仲間は しくみを あまり 使わない ので、人が 少ない ときは 弱く）

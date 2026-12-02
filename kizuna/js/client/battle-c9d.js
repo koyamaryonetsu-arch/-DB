@@ -6,9 +6,9 @@
 // ・ムウ: 画面の 上の まどに 2体の HPの 線（同じくらいに けずる ため）と 今 どう すると よいか。分かれる 前は 出さない
 //   ばたんきゅう（え の コマ 2・3。たおれても 消えない）・勝つと すわりこむ（コマ 4・5）・おかしビームの ねらい・いっしょに ドーン・ぷんぷん
 // ・おかし: 仲間の まどを ピンクに（c9dStatus。client/battle-c9a.js の c9aStatus から）
-import { C9D_MU, C9D_MUMU } from '../shared/data/monsters-c9d.js?v=ae7520b16c81';
-import { SONG } from '../shared/data/abilities-c9d.js?v=ae7520b16c81';
-import { monsterCanvas } from './render/monsters.js?v=ae7520b16c81';
+import { C9D_MU, C9D_MUMU } from '../shared/data/monsters-c9d.js?v=256cd431df5e';
+import { SONG } from '../shared/data/abilities-c9d.js?v=256cd431df5e';
+import { monsterCanvas } from './render/monsters.js?v=256cd431df5e';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C9D_OWN_TELE = [C9D_MU, C9D_MUMU];
@@ -119,6 +119,7 @@ export function muHtml(list) {
     cls += ' warn';
   } else if (up.some((c) => c.muTired)) tx = `${MU_LABEL[up.find((c) => c.muTired).species]}はへとへと。もう片方も、へとへとにしよう`;
   else if (mad) tx = `${MU_LABEL[mad.species]}がおこっている！HPの多い方をけずろう`;
+  else if (mus.every((c) => c.muWake === 0)) tx = '2体とも、たおそう！';
   else tx = '同じくらいにけずって、2体ともへとへとにしよう！';
   return { html: `<div class="rows">${rows}</div><div class="tx">${esc(tx)}</div>`, cls };
 }
@@ -223,7 +224,7 @@ export function c9dPresent(scene, ev) {
   }
   if (ev.c9Spica?.songReady) good(pt('スピカの歌がたまった！「星のうた」が使える！', '「星のうた」が使える！'), 'sparkle');
   if (ev.c9dSong) good(pt('スピカの星のうた！みんな元気になった！', '星のうた！みんな元気に！'), 'sparkle');
-  if (ev.c9mSplit) { scene.shake?.(400, 4); warn(pt('ムウが2体に分かれた！同じくらいにけずろう！', 'ムウが2体に分かれた！')); }
+  if (ev.c9mSplit) { scene.shake?.(400, 4); warn(pt(ev.c9mSplit.wake === false ? 'ムウが2体に分かれた！2体とも、たおそう！' : 'ムウが2体に分かれた！同じくらいにけずろう！', 'ムウが2体に分かれた！')); }
   if (ev.c9mKO) good(pt(`${nm(ev.c9mKO.id)}がばたんきゅう！${nm(ev.c9mKO.by)}はへとへとで起こせない！`, `${nm(ev.c9mKO.id)}がばたんきゅう！`));
   if (ev.c9mWake) warn(pt('すぐ起こされた…！2体とも、へとへとにしてから、たおそう！', 'すぐ起こされた…！'));
   if (ev.c9mAngry) warn(pt('仲間はずれは、いやだ！HPの多い方がおこった！', '仲間はずれは、いやだ！'));
