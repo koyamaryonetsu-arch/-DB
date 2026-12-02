@@ -20,9 +20,9 @@ export const BOSS_R110 = {
     c9b_dish_cake: { dmgK: { k: 0.1344, few: [0.892, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.767 }, hp: 1000 },
     c9b_dish_soup: { dmgK: { k: 0.1344, few: [0.892, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.767 }, hp: 1000 },
     // riddle
-    c9c_nazokake: { dmgK: { k: 0.1208, few: [0.842, 1, 1, 1, 1], bare: [0.449, 0.615], solo: 0.4 }, c9c: { few: { limit: [13, 13, 13, 13, 13], atk: [1.95, 1.8, 1.85, 1.95, 2.2], hp: [0.636, 0.42, 0.4, 0.33, 0.35] }, solo: { limit: 3, rest: 1, atk: 1.95, hp: 0.646 }, rest: 1, every: 4, bare: { atk: [1.95, 1.95] } }, hp: 42180, speed: 6.664, spdK: { solo: 0.225 } },
+    c9c_nazokake: { dmgK: { k: 0.1208, few: [0.842, 1, 1, 1, 1], bare: [0.449, 0.615], solo: 0.4 }, c9c: { few: { limit: [13, 13, 13, 13, 13], atk: [1.95, 1.8, 1.85, 1.95, 2.2], hp: [0.636, 0.42, 0.4, 0.33, 0.35] }, solo: { limit: 3, rest: 1, atk: 1.95, hp: 0.646 }, rest: 2, every: 5, bare: { atk: [1.95, 1.95] } }, hp: 42180, speed: 6.331, spdK: { solo: 0.237 } },
     // trio2
-    c9c_hikkuri: { c9c: { pochi: { mult: 1.495 }, boom: { mult: 1.063 }, few: { atk: [1.55, 1.3, 1.4, 1.55, 1.7] }, bare: { atk: [1.55, 1.55] }, solo: { atk: 1.55, hp: 0.259 } }, dmgK: { k: 0.1139, few: [0.944, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.558 }, hp: 60390, speed: 4.696, spdK: { solo: 0.319 } },
+    c9c_hikkuri: { c9c: { pochi: { mult: 1.495 }, boom: { mult: 1.063 }, few: { atk: [1.55, 1.3, 1.4, 1.55, 1.7] }, bare: { atk: [1.55, 1.55] }, solo: { atk: 1.55, hp: 0.259 } }, dmgK: { k: 0.1139, few: [0.944, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.558 }, hp: 60390, speed: 4.555, spdK: { solo: 0.329 } },
     // mu
     c9d_mu: { c9d: { doon: { mult: 0.834 }, few: { atk: [1.25, 0.8, 0.85, 1.25, 1.25] }, bare: { atk: [1.25, 1.25] }, solo: { atk: 1.25, hp: 0.37 } }, dmgK: { k: 0.1423, few: [1, 1, 1, 1, 1], bare: [0.632, 0.944], solo: 0.927 }, hp: 13680, speed: 2.19, spdK: { solo: 0.411 } },
     c9d_mumu: { dmgK: { k: 0.1423, few: [1, 1, 1, 1, 1], bare: [0.632, 0.944], solo: 0.927 }, hp: 8210, speed: 2.19, spdK: { solo: 0.411 } },
@@ -33,8 +33,8 @@ export const BOSS_R110 = {
     // gecko
     c10b_gecko: { dmgK: { k: 0.0881, few: [1, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 1 }, hp: 24250, speed: 5.254, spdK: { solo: 0.257 }, c10b: { few: { atk: [1.12, 0.62, 0.8, 1.12, 1.4], hp: [1.1, 0.75, 0.75, 0.65, 0.6] }, bare: { atk: [1.12, 1.12] }, solo: { atk: 1.12, hp: 0.404 } } },
     // owl
-    c10b_owl: { dmgK: { k: 0.0868, few: [1, 1, 1, 1, 1], bare: [0.632, 0.892], solo: 1 }, hp: 5220, speed: 10.035, spdK: { solo: 0.415 }, c10b: { few: { atk: [1.06, 1, 0.85, 1.06, 0.97], hp: [2.2, 0.8, 0.9, 0.71, 0.9] }, bare: { atk: [1.06, 1.06] }, solo: { atk: 1.06, hp: 0.3 } } },
-    c10b_owl_fake: { dmgK: { k: 0.0868, few: [1, 1, 1, 1, 1], bare: [0.632, 0.892], solo: 1 }, hp: 5220, speed: 10.035, spdK: { solo: 0.415 } },
+    c10b_owl: { dmgK: { k: 0.0868, few: [1, 1, 1, 1, 1], bare: [0.632, 0.892], solo: 1 }, hp: 5220, speed: 9.634, spdK: { solo: 0.432 }, c10b: { few: { atk: [1.06, 1, 0.85, 1.06, 0.97], hp: [2.2, 0.8, 0.9, 0.71, 0.9] }, bare: { atk: [1.06, 1.06] }, solo: { atk: 1.06, hp: 0.3 } } },
+    c10b_owl_fake: { dmgK: { k: 0.0868, few: [1, 1, 1, 1, 1], bare: [0.632, 0.892], solo: 1 }, hp: 5220, speed: 9.634, spdK: { solo: 0.432 } },
     // colonel
     c10c_muscari: { dmgK: { k: 0.0973, few: [1, 1, 1, 1, 1], bare: [0.632, 0.892], solo: 0.503 }, c10c: { bolt: { mult: 0.845 }, few: { atk: [1.05, 0.76, 0.85, 1.05, 1.1] }, bare: { atk: [1.05, 1.05] }, solo: { atk: 1.05, hp: 0.424 } }, hp: 20350, speed: 4.253, spdK: { solo: 0.466 } },
     // algol
