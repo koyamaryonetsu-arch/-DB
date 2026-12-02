@@ -25,9 +25,12 @@
     // 小さい取引先をまとめて入れる用。案件が増えたら個別の会社として登録し直す
     { name: 'その他',             abbr: 'その他', officialName: '',                             hqAddress: '' }
   ];
-  const CATEGORIES = ['新規工事', '更新案件', '修理', 'メンテナンス', '点検', '改修', 'タスク', 'その他'];
+  // 種別（2026-12-02 見直し）: 新規工事・更新案件→空調更新／修理→不具合／メンテナンス→保守／タスク→メモ（lib/categories.mjs・GAS と同じ）
+  const CATEGORIES = ['空調更新', '改修', '不具合', '保守', '点検', 'メモ', 'その他'];
+  const CATEGORY_RENAME = { '新規工事': '空調更新', '更新案件': '空調更新', '修理': '不具合', 'メンテナンス': '保守', 'タスク': 'メモ' };
+  const normCategory = (v) => CATEGORY_RENAME[String(v || '').trim()] || String(v || '').trim();
   // 色判定を除外するカテゴリ
-  const NO_COLOR_CATEGORIES = new Set(['更新案件', 'その他']);
+  const NO_COLOR_CATEGORIES = new Set(['空調更新', 'その他']);
   // 完了以降のステータス（黄/赤の遅延色を解除して通常表示に戻す）
   const NO_COLOR_STATUSES = new Set(['対応済み', '完了', '請求済', '入金済', '他社対応']);
   const DEFAULT_MARGIN_RATE = 20;
@@ -506,6 +509,7 @@
       else if (k === 'marginRate') v = (v == null ? DEFAULT_MARGIN_RATE : v);
       else if (k === 'estimateAmount') v = (v == null ? '' : v);
       else if (v == null) v = '';
+      if (k === 'category') v = normCategory(v);   // 前の種別の名前でも、今の名前で出す（SQL で付け直す前でも）
       c[k] = v;
     });
     // status_override は列が存在する時のみ取り込む（存在検出も兼ねる）
@@ -1556,7 +1560,7 @@
     if (isPrivileged(currentUser)) return cases;
     const co = customerCompany(currentUser);
     // 客先には自社案件のみ、かつ 種別=タスク の案件は見せない
-    let list = cases.filter((c) => c.company === co && c.category !== 'タスク' && !hiddenTestCase(c));
+    let list = cases.filter((c) => c.company === co && c.category !== 'メモ' && !hiddenTestCase(c));
     // 劇場のアドレスで入った人は、その劇場の案件だけ（上の「全部の劇場」を押すと会社の全部）
     if (myAccount && myAccount.theater && myTheaterOnly) list = list.filter((c) => c.theater === myAccount.theater);
     return list;
@@ -1936,8 +1940,8 @@
   //  オレンジ＝初動報告の翌日から平日3日を過ぎても調査日が決まっていない（報告の要らない案件は受付日から数える）
   //  赤＝現調の翌日から平日3日を過ぎても見積りが出ていない（期日免除の案件は赤にしない）
   //  青＝見積り提出済（発注待ち）。黄緑は廃止
-  //  遅れの色（黄・オレンジ・赤）は 修理・メンテナンス・点検 だけ。行全体を薄く塗る
-  const DELAY_CATEGORIES = new Set(['修理', 'メンテナンス', '点検']);
+  //  遅れの色（黄・オレンジ・赤）は 不具合・保守・点検 だけ（2026-12-02 まで 修理・メンテナンス・点検）。行全体を薄く塗る
+  const DELAY_CATEGORIES = new Set(['不具合', '保守', '点検']);
   const DUE_DAYS = 3;   // 平日3日（土日祝は数えない）
   // 手で選んだステータスは、日付が新しく入ったら自動に戻す（取り下げ・失注は戻さない。DB のしくみ cases_auto_status と同じ決まり）
   const AUTO_STATUS_DATES = ['surveyDate', 'quoteDate', 'workStartDate', 'workEndDate', 'invoiceDate', 'paymentDate'];
@@ -2373,7 +2377,7 @@
     const filtered = cases.filter((c) => {
       if (cf && c.company !== cf) return false;
       // 客先には 種別=タスク の案件を見せない
-      if (isCustomer && c.category === 'タスク') return false;
+      if (isCustomer && c.category === 'メモ') return false;
       // 客先には、テスト劇場（通知メールの試し）の案件を見せない
       if (isCustomer && hiddenTestCase(c)) return false;
       // 客先には 取り下げ の案件を見せない（社内で取り下げた案件）
@@ -2382,10 +2386,10 @@
       if (isCustomer && myAccount && myAccount.theater && myTheaterOnly && c.theater !== myAccount.theater) return false;
       // 客先(会社)ボタンによる絞り込み（OR）
       if (companyFilter.size && !companyFilter.has(c.company)) return false;
-      // 大口のみ（見積り金額300万円以上、または 種別=更新案件）
+      // 大口のみ（見積り金額300万円以上、または 種別=空調更新）
       if (showBigOnly) {
         const amt = Number(c.estimateAmount);
-        const isBig = (!isNaN(amt) && amt >= BIG_CASE_THRESHOLD) || c.category === '更新案件';
+        const isBig = (!isNaN(amt) && amt >= BIG_CASE_THRESHOLD) || c.category === '空調更新';
         if (!isBig) return false;
       }
       // 各列のタブ絞り込み
@@ -2507,7 +2511,7 @@
   // ===== 客先アカウント（劇場のアドレス） =====
   // ===== R担当者のマスター（2026-11-17）: 在籍の人だけ候補・異動・退職の人の案件は付け替える =====
   const DONE_STATUSES = ['完了', '請求済', '入金済', '取り下げ'];
-  const isOpenCase = (c) => DONE_STATUSES.indexOf(statusOf(c)) === -1 && c.category !== 'タスク';
+  const isOpenCase = (c) => DONE_STATUSES.indexOf(statusOf(c)) === -1 && c.category !== 'メモ';
   function leftStaff() { return staffList ? staffList.filter((x) => x.active === false).map((x) => x.name) : []; }
   function openCasesOf(name) { return cases.filter((c) => c.rPerson === name && isOpenCase(c)); }
   let accountsCache = [];   // 客先アカウント（客先担当者の候補に使う・菱熱だけ）
@@ -3396,6 +3400,68 @@
       Object.keys(j.titles || {}).forEach((id) => { const c = cases.find((x) => String(x.id) === String(id)); if (c && !c.title) { c.title = j.titles[id]; changed = true; } });
       if (changed) render();
     } catch (e) { console.warn('案件名を付けられませんでした', e); }
+  }
+  // ===== 種別の振り直し（AI）（2026-12-02 種別の見直し）=====
+  //  「その他」の案件を AI が読んで、はっきりしたもの（確からしさ 0.75 以上）はそのまま付け直す。迷ったものだけ一覧で確かめる
+  const RECAT_SURE = 0.75;
+  async function caseCategoryApi(items) {
+    let token = '';
+    try { const { data } = await sb.auth.getSession(); token = (data && data.session && data.session.access_token) || ''; } catch (e) {}
+    const r = await fetch('/api/case-category', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}), body: JSON.stringify({ items }) });
+    let j = null; try { j = await r.json(); } catch (e) { j = null; }
+    if (!r.ok || !j || j.error) throw new Error((j && j.error) || ('通信に失敗しました（' + r.status + '）'));
+    return j.results || [];
+  }
+  async function recategorizeOthers() {
+    const K = window.KARTE;
+    const targets = cases.filter((c) => c.category === 'その他' || !c.category);
+    if (!targets.length) { K.say('種別が「その他」（または空）の案件はありません。'); return; }
+    if (!(await K.ask(`種別が「その他」（または空）の案件 ${targets.length} 件を、AI が読んで新しい種別に振り直します。\nはっきりしたものはそのまま付け直し、迷ったものだけ最後に一覧で確かめます（数分かかることがあります）。始めますか？`, { ok: '始める' }))) return;
+    const done = [], unsure = [];
+    try {
+      for (let i = 0; i < targets.length; i += 25) {
+        showToastLite(`🏷 種別を振り直しています… ${Math.min(i + 25, targets.length)} / ${targets.length} 件`);
+        const batch = targets.slice(i, i + 25);
+        const res = await caseCategoryApi(batch.map((c) => ({ id: c.id, title: c.title, content: c.content, estimate_name: c.estimateName, theater: shortTheaterName(c.theater) })));
+        const byId = {}; res.forEach((r) => { byId[r.id] = r; });
+        const sure = [];
+        batch.forEach((c) => {
+          const r = byId[String(c.id)];
+          if (r && r.confidence >= RECAT_SURE && r.category !== 'その他') { c.category = r.category; c.updatedAt = new Date().toISOString(); sure.push(c); done.push({ c, r }); }
+          else if (r && r.confidence >= RECAT_SURE && r.category === 'その他') { /* AI もその他 → そのまま */ }
+          else unsure.push({ c, r: r || { category: 'その他', confidence: 0, reason: 'AI が答えなかった' } });
+        });
+        if (sure.length) await persistCases(sure);
+      }
+    } catch (e) { K.say('途中で止まりました: ' + (e.message || e) + `\n（ここまでに ${done.length} 件を付け直しました）`); render(); return; }
+    render();
+    if (!unsure.length) { K.say(`${done.length} 件の種別を付け直しました。迷ったものはありませんでした。`); return; }
+    openRecatReview(done.length, unsure);
+  }
+  function openRecatReview(nDone, unsure) {
+    let ov = $('recatOv'); if (ov) ov.remove();
+    ov = document.createElement('div'); ov.id = 'recatOv'; ov.className = 'recat-ov';
+    const opts = (sel) => CATEGORIES.map((x) => `<option value="${escapeHtml(x)}"${x === sel ? ' selected' : ''}>${escapeHtml(x)}</option>`).join('');
+    ov.innerHTML = `<div class="recat-panel" role="dialog" aria-modal="true" aria-labelledby="recatTitle">
+      <h2 id="recatTitle">🏷 種別の振り直し: 迷ったもの ${unsure.length} 件</h2>
+      <p class="ms-note">${nDone} 件は AI がそのまま付け直しました。下の ${unsure.length} 件は AI が迷ったものです。種別を選んで「決める」を押してください（「その他」のままでもよい）。</p>
+      <div class="recat-list">${unsure.map(({ c, r }) => `<div class="recat-row" data-recat="${escapeHtml(String(c.id))}">
+          <div class="recat-head"><b>${escapeHtml(shortTheaterName(c.theater) || '')}</b> ${escapeHtml(c.title || c.estimateName || '（案件名なし）')} <button type="button" class="recat-open" data-recatopen="${escapeHtml(String(c.id))}">開く</button></div>
+          <div class="recat-content">${escapeHtml(String(c.content || '').slice(0, 160))}</div>
+          <div class="recat-pick"><select data-recatsel="${escapeHtml(String(c.id))}">${opts(r.category)}</select> <span class="recat-why">AI: ${escapeHtml(r.category)}（${Math.round((r.confidence || 0) * 100)}%）${r.reason ? ' ' + escapeHtml(r.reason) : ''}</span></div></div>`).join('')}</div>
+      <div class="recat-foot"><button type="button" data-recat-cancel>あとで（このまま「その他」）</button><button type="button" class="primary" data-recat-ok>決める</button></div></div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener('click', async (e) => {
+      const op = e.target.closest('[data-recatopen]');
+      if (op) { const c = cases.find((x) => String(x.id) === op.dataset.recatopen); if (c) { ov.classList.add('hidden'); openModalGuarded(c, 'full'); const back = () => { if (!$('modal').classList.contains('hidden')) return setTimeout(back, 500); ov.classList.remove('hidden'); }; setTimeout(back, 800); } return; }
+      if (e.target.closest('[data-recat-cancel]')) { ov.remove(); return; }
+      if (!e.target.closest('[data-recat-ok]')) return;
+      const changed = [];
+      ov.querySelectorAll('[data-recatsel]').forEach((sel) => { const c = cases.find((x) => String(x.id) === sel.dataset.recatsel); if (c && sel.value && sel.value !== c.category) { c.category = sel.value; c.updatedAt = new Date().toISOString(); changed.push(c); } });
+      if (changed.length) await persistCases(changed);
+      ov.remove(); render();
+      showToastLite(`種別を ${changed.length} 件決めました`);
+    });
   }
   // 案件名が空の案件に、まとめて付ける（☰ の「🏷 案件名をまとめて付ける」）
   async function fillAllTitles() {
@@ -7521,7 +7587,7 @@
   function openMeetingModal() {
     const list = companyNames();
     $('meetingList').innerHTML = list.map((n) => {
-      const cnt = cases.filter((c) => c.company === n && c.category !== 'タスク').length;
+      const cnt = cases.filter((c) => c.company === n && c.category !== 'メモ').length;
       return `<button type="button" class="meeting-co" data-meeting-co="${escapeHtml(n)}"><b>${escapeHtml(n)}</b><span>${cnt} 件</span></button>`;
     }).join('') || '<p class="modal-hint">会社がありません。</p>';
     $('meetingModal').classList.remove('hidden');
@@ -7561,6 +7627,7 @@
   $('newCaseBtn').addEventListener('click', () => { if (isPrivileged(currentUser)) openModal(null, 'full'); });
   if ($('custAccountsBtn')) $('custAccountsBtn').addEventListener('click', () => openAccountsDialog());
   if ($('fillTitlesBtn')) $('fillTitlesBtn').addEventListener('click', () => fillAllTitles());
+  if ($('recatBtn')) $('recatBtn').addEventListener('click', () => recategorizeOthers());
   if ($('custTheaterBar')) $('custTheaterBar').addEventListener('click', (e) => { const b = e.target.closest('[data-mytheater]'); if (b) setMyTheaterOnly(b.dataset.mytheater === '1'); });
   if ($('caseTitleAiBtn')) $('caseTitleAiBtn').addEventListener('click', async () => {
     const txt = $('content').value.trim();
