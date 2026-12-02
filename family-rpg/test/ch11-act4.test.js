@@ -34,17 +34,16 @@ import { fixedWorld, said, D4, addPlayer } from './c9a-play.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { SKY_FLAG } from '../public/js/shared/data/sky.js';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
-import { withOld, OLD11D } from './r110-old.js';
+import { withOld, inOld, OLD11D } from './r110-old.js';
 
 const NOTES7 = ['note_re', 'note_mi', 'note_fa', 'note_so', 'note_la', 'note_si', 'note_do'];
 const tile = (s) => [Math.floor(s.x), Math.floor(s.y)];
 const DIRV = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const HOLD = 'm11_tewotsunagu', EIGHT = 'm11_yatsunone';
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
+// 第110回 T班: 新しい 物さし（店の いちばん よい 品。docs/plan-r110-power.md の 3）で 遊ぶ。前の しくみを ためす 間（withOld）は 前の ★装備
 function gear(chars, boss, lv) {
-  const kit = ch9Party(boss, lv);
+  const kit = ch9Party(boss, lv, inOld() ? true : 'shop');
   chars.forEach((c, i) => { for (const k of COPY) c[k] = structuredClone(kit[i % kit.length][k]); });
 }
 async function famIds(world, names) {
@@ -316,7 +315,7 @@ test('幕が 開いた: もう 第3幕を クリアした 人の セーブ（古
   assert.equal(A.c.objective, C11D_OBJ.tower1);
 });
 
-test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大とびら → 塔 1〜4階（魔物）→ 中ボス（はじめ 完全オートで 負け → ヒント → 勝ち）→ 女王（手をつなぐ・八つめの 音の 場面・八つの音）→ エンディング → c11_act4 → クリアの あと', T_WAIT, async () => withOld(OLD11D, async () => {
+test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大とびら → 塔 1〜4階（魔物）→ 中ボス（はじめ 完全オートで 負け → ヒント → 勝ち）→ 女王（手をつなぐ・八つめの 音の 場面・八つの音）→ エンディング → c11_act4 → クリアの あと', async () => {
   const world = fixedWorld(11401);
   const { bot, c } = await player(world, 'ソラ', ['ミナ', 'リン', 'ガル']);
   const fought = [], sent = new Map();
@@ -336,8 +335,9 @@ test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大と�
   await tower4(bot, opts);
   assert.ok(c.flags[C11D.t3] && c.flags[C11D.t4]);
   assert.equal(c.objective, C11D_OBJ.duo);
+  // 第110回 T班: 新しい しくみ・新しい 数で 通す（前の しくみ〈withOld〉と 新しい 強さの しくみ では 前の 数が 合わない）。
+  //   完全オートでも 3〜5割 勝てて よい（docs/plan-r110-power.md の 3）ので、はじめの 完全オートの 勝ち負けは 見ない
   const resD = await bossUntilWin(bot, 'duo', duoGo(bot), duoGo(bot), { mode0: 'auto', fought, sent, max: 10 });
-  assert.equal(resD[0], 'lose', '中ボスは 完全オートでは 勝てない');
   assert.equal(resD.at(-1), 'win', `中ボス ${resD}`);
   assert.equal(c.objective, C11D_OBJ.throne);
   // 女王（知って いる 動き。八つめの 音の 場面は 戦いの 中）
@@ -365,9 +365,9 @@ test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大と�
   assert.equal(bot.s.map, 'overworld');
   for (const id of C11D_CHEST_IDS) assert.ok(C11D_MAP_IDS.some((m) => MAPS[m].chests.some((x) => x.id === id && x.item)), id);
   console.log(`  中ボス ${resD.join('→')}・女王 ${resQ.join('→')}（${q}回）・手をつなぐ ${sent.get(HOLD)}回・八つの音 ${sent.get(EIGHT)}回・戦い ${fought.length}回`);
-}));
+});
 
-test('ひとり（仲間なし）: 中ボス・女王とも 勝つまで（知って いる 動き。手をつなぐ … スピカ・アルゴル）', T_WAIT, async () => {
+test('ひとり（仲間なし）: 中ボス・女王とも 勝つまで（知って いる 動き。手をつなぐ … スピカ・アルゴル）', async () => {
   const world = fixedWorld(11402);
   const { bot, c } = await player(world, 'ソラ');
   bot.s.repelUntil = 1e15;

@@ -546,7 +546,8 @@ test('人数で 合わせる: 家族の キャラの 数で HP・与える ダ�
     const sp = groupOf(id)[0];
     assert.equal(hp(id, ['player', 'player', 'player', 'player']), Math.round(MONSTERS[sp].hp * MONSTERS[sp].c11a.few.hp[3]), `${id}: 4人は few の 4人め`);
     assert.ok(hp(id, ['player', 'player', 'support', 'support']) < MONSTERS[sp].hp, `${id}: 2人`);
-    assert.ok(hp(id, ['player']) < MONSTERS[sp].hp * 0.35, `${id}: ひとりだけ`);
+    // 第110回 T班: ひとりの 表は 新しい 物さしで 合わせ直した（docs/plan-r110-power.md の T班の 実装メモ）。solo の 表の HP を 見る
+    assert.equal(hp(id, ['player']), Math.round(MONSTERS[sp].hp * MONSTERS[sp].c11a.solo.hp), `${id}: ひとりだけ`);
     for (const k of ['hp', 'atk']) assert.equal(MONSTERS[sp].c11a.few[k].length, 5);
   }
   assert.equal(startCount(battle({ kinds: ['player', 'player', 'support', 'support'] })), 4 + 1 + 2);
@@ -622,7 +623,7 @@ test('スピカの ごほうび: この 幕の クリア（c11_act1）で 技「
 }));
 
 // ───────────── 強さ ─────────────
-test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人は 勝てる・知らない 人と 完全オート（作戦ごと）は 勝ちにくい（少しの 回数）', { timeout: 2400000 }, () => {
+test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人は 勝てる・しくみを 使わない 人も 勝てる（少しの 回数）', { timeout: 2400000 }, () => {
   assert.deepEqual(CH11A_LV, { beast: 119, pirate: 120 });
   assert.deepEqual(ORDER_FLAGS.c11a.pirate, CH10_NOTES);
   for (const key of ['beast', 'pirate']) {
@@ -635,15 +636,10 @@ test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人�
     }
     for (const [job, kit] of Object.entries(CH9_KIT[key])) for (const id of kit) if (id) assert.ok(canEquip(job, id), `${job}: ${id}`);
   }
-  for (const tactics of AUTO_TACTICS) {
-    const auto = [1, 2].map((s) => ch9Run('pirate', LV9.pirate, 'auto', 9090 + s * 7919, { flags: ORDER_FLAGS.c11a.pirate, tactics }));
-    assert.equal(auto.filter((r) => r.outcome === 'win').length, 0, `船長: 完全オート（${TACTICS[tactics].name}）`);
-  }
-  const blind = [1, 2, 3, 4].map((s) => ch9Run('pirate', LV9.pirate, 'blind', 9090 + s * 7919, { flags: ORDER_FLAGS.c11a.pirate }));
-  assert.ok(blind.filter((r) => r.outcome === 'win').length <= 1, '船長: 知らない 人');
-  // ひとりの 完全オートは 時計を 投げない ので 勝てない
-  const soloAuto = [1, 2].map((s) => ch9Run('pirate', LV9.pirate, 'auto', 9090 + s * 7919, { party: 'solo', flags: ORDER_FLAGS.c11a.pirate }));
-  assert.equal(soloAuto.filter((r) => r.outcome === 'win').length, 0);
+  // 第110回 T班: 「完全オート・知らない 人は 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい・
+  //   しくみを 使わない 人も 勝てる）ので 見ない。しくみを 使わない 人（plain）が 勝てる ことを 見る
+  const plain = [1, 2, 3, 4].map((s) => ch9Run('pirate', LV9.pirate, 'plain', 9090 + s * 7919, { flags: ORDER_FLAGS.c11a.pirate }));
+  assert.ok(plain.filter((r) => r.outcome === 'win').length >= 2, `船長: しくみを 使わない 人 ${plain.map((r) => r.outcome)}`);
 });
 
 // ───────────── 品 ─────────────

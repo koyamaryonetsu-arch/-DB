@@ -28,14 +28,13 @@ import { ch9Party } from '../tools/sim-ch9.mjs';
 import '../tools/sim-ch10.mjs';
 import { Bot, tickN } from './helpers.js';
 import { fixedWorld, said, play, place, stepOn, examine, talkTo, D4, addPlayer } from './c9a-play.js';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
-import { withOld, OLD10 } from './r110-old.js';
+import { withOld, inOld, OLD10 } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const ACT1 = ['c10_note_re', 'c10_note_fa', 'c10_r_stairs', 'c10_r_boss', 'c10_g_root', 'c10_g_boss', 'c9_river'];
+// 第110回 T班: 新しい 物さし（店の いちばん よい 品。docs/plan-r110-power.md の 3）で 遊ぶ。前の しくみを ためす 間（withOld）は 前の ★装備
 function gear(chars, boss, lv) {
-  const kit = ch9Party(boss, lv);
+  const kit = ch9Party(boss, lv, inOld() ? true : 'shop');
   chars.forEach((c, i) => { for (const k of COPY) c[k] = structuredClone(kit[i % kit.length][k]); });
 }
 async function famIds(world, names) {
@@ -365,7 +364,7 @@ for (const order of ['blue', 'white']) {
   }));
 }
 
-test('ひとり（仲間なし）: 青と 白の 中ボスに 知って いる 動きで いどむ（何度でも やり直せる）・こっそりは ひとりで とける', { timeout: 1500000, ...T_WAIT }, async () => {
+test('ひとり（仲間なし）: 青と 白の 中ボスに 知って いる 動きで いどむ（何度でも やり直せる）・こっそりは ひとりで とける', { timeout: 1500000 }, async () => {
   const world = fixedWorld(9523);
   nightFor(world);
   const { bot, c } = await addPlayer(world, 'ソラ', 'c10_act1', [...ACT1, 'c10b_start']);

@@ -35,8 +35,6 @@ import { npcOpts } from '../public/js/client/render/chars.js';
 import { VEHICLE_ART } from '../public/js/client/render/vehicle-art.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
 import { setup, npcAnywhere, talkTo, said, battled } from './fq-helpers.js';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
 
 const q = (c, name) => subQuests(c).find((x) => x.name === name);
 const W = Object.fromEntries(WORK2_QUESTS.map((x) => [x.id, x]));
@@ -375,7 +373,7 @@ test('お仕事いらい板: 前の セーブで とちゅうの たのまれご
 });
 
 // ───── 戦いの 強さ ─────
-test('戦い: 新しい 3つ（敵Lv70）は お話の ころ（Lv68〜71）の 4人・2人・戦士ひとりでも 完全オートで 勝てる（ボスほど強くない）', T_WAIT, () => {
+test('戦い: 新しい 3つ（敵Lv70）は お話の ころ（Lv68〜71）の 4人・2人・戦士ひとりでも 完全オートで 勝てる（ボスほど強くない）', () => {
   for (const id of ['fq_cloud', 'fq_snowmen', 'fq_bug']) {
     const e = FIXED_ENCOUNTERS[id];
     assert.ok(e && !e.boss && e.canFlee === false && e.enemyLv === 70, id);

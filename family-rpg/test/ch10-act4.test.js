@@ -34,15 +34,14 @@ import { ch9Party, MODES9 } from '../tools/sim-ch9.mjs';
 import '../tools/sim-ch10.mjs';
 import { Bot, tickN } from './helpers.js';
 import { fixedWorld, said, play, D4, addPlayer } from './c9a-play.js';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
-import { withOld, OLD10 } from './r110-old.js';
+import { withOld, inOld, OLD10 } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const ACT3 = ['c10_note_re', 'c10_note_fa', 'c10_note_so', 'c10_note_la', 'c9_river'];
 const NOTES6 = ['note_re', 'note_mi', 'note_fa', 'note_so', 'note_la', 'note_si'];
+// 第110回 T班: 新しい 物さし（店の いちばん よい 品。docs/plan-r110-power.md の 3）で 遊ぶ。前の しくみを ためす 間（withOld）は 前の ★装備
 function gear(chars, boss, lv) {
-  const kit = ch9Party(boss, lv);
+  const kit = ch9Party(boss, lv, inOld() ? true : 'shop');
   chars.forEach((c, i) => { for (const k of COPY) c[k] = structuredClone(kit[i % kit.length][k]); });
 }
 async function famIds(world, names) {
@@ -264,7 +263,7 @@ test('幕が 開いて いる（PART3_C10D_OPEN）: 第3幕 クリアの 目標�
   assert.deepEqual([...CH10_PROGRESS, ...CH11_PROGRESS].filter(([k]) => k === C10D.act4), [[C10D.act4, C11A_START_OBJ]], '第2章 クリアの 目標');
 });
 
-test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 星の塔 → 星の 階段（はじめは 完全オートで 門に 負ける・3回 負けて いずみが わく）→ 門 4つ → ミラーレ（同じ）→ 星の橋 → 金の 台（c10_act4）。宝箱 6こ・いずみ 3しゅ・帰って もどる', { timeout: 1700000, ...T_WAIT }, async () => withOld(OLD10, async () => {
+test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 星の塔 → 星の 階段（はじめは 完全オートで 門に 負ける・3回 負けて いずみが わく）→ 門 4つ → ミラーレ（同じ）→ 星の橋 → 金の 台（c10_act4）。宝箱 6こ・いずみ 3しゅ・帰って もどる', { timeout: 1700000 }, async () => withOld(OLD10, async () => {
   const world = fixedWorld(9921);
   const { bot, c } = await player(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
   const fought = [];
@@ -371,7 +370,7 @@ test('ひとり（仲間なし）: 門 1 と ミラーレに 知って いる �
   console.log('# solo', `gate1:${r1.join(',')} mirror:${r2.join(',')}`, [...sent].map(([k, v]) => `${k}:${v}`).join(' '));
 });
 
-test('家族 2人（パーティー）: いずみは リーダーが えらんで 2人に きく・2人で 門と ミラーレ（どちらも 画面と 同じ 形の コマンド）・戦いの 中で 回線が 切れて もどる', { timeout: 1700000, ...T_WAIT }, async () => {
+test('家族 2人（パーティー）: いずみは リーダーが えらんで 2人に きく・2人で 門と ミラーレ（どちらも 画面と 同じ 形の コマンド）・戦いの 中で 回線が 切れて もどる', { timeout: 1700000 }, async () => {
   const world = fixedWorld(9923, { offline: false, checkPassword: () => true });
   // 第101回 R2班: 仲間を つれない 家族 2人だけ（人数合わせの bare … 2人だけでも 門 1 と ミラーレに 勝てる）
   const A = await player(world, 'ソラ');

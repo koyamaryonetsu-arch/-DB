@@ -581,12 +581,14 @@ test('よみがえりの呪文: 前ぶれ → つぎの 番に たおれた 王�
   const ev = chant(b, anku);
   assert.ok(ev.warn && ev.fx.type === 'telegraph' && ev.fx.chant, '前ぶれ');
   assert.ok(ev.lines.some((l) => l.includes('呪文を止められそうだ')), ev.lines.join('/'));
-  assert.ok(anku.chant && anku.chant.need === 650);
+  // 第110回 T班: HP は 時代ごとの 倍率（data/era-r110.js）の あと。止める ダメージは その HP の 1わり（前は 6500 の 1わり ＝ 650）
+  assert.ok(anku.chant && anku.chant.need === Math.round(anku.maxHp * 0.1));
   assert.equal(anku.telegraph, 'm_anku_revive');
   assert.ok(b.snapshot().combatants.find((x) => x.id === anku.id).chant === 0, 'がめんの ゲージ');
-  hit(b, anku, 600); // 1わりに たりない
-  assert.ok(anku.chant && anku.chant.dmg === 600);
-  assert.ok(Math.abs(b.snapshot().combatants.find((x) => x.id === anku.id).chant - 600 / 650) < 0.01);
+  const need = anku.chant.need;
+  hit(b, anku, need - 50); // 1わりに たりない
+  assert.ok(anku.chant && anku.chant.dmg === need - 50);
+  assert.ok(Math.abs(b.snapshot().combatants.find((x) => x.id === anku.id).chant - (need - 50) / need) < 0.01);
   b.queue.push({ id: anku.id, cmd: { type: 'ai' }, last: true });
   const evs = [];
   b.emit = (e) => evs.push(e);
@@ -598,7 +600,7 @@ test('よみがえりの呪文: 前ぶれ → つぎの 番に たおれた 王�
   c2.b.kill(c2.mummies[1]);
   chant(c2.b, c2.anku);
   hit(c2.b, c2.anku, 400);
-  const e2 = hit(c2.b, c2.anku, 260);
+  const e2 = hit(c2.b, c2.anku, c2.anku.chant.need - 400 + 10);
   assert.ok(e2.lines.includes('ミイラの王アンクの呪文がとぎれた！'), e2.lines.join('/'));
   assert.equal(e2.chantBreak, c2.anku.id);
   assert.equal(c2.anku.chant, null);

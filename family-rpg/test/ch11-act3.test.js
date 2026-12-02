@@ -33,15 +33,14 @@ import { fixedWorld, said, D4, addPlayer } from './c9a-play.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { SKY_FLAG } from '../public/js/shared/data/sky.js';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
-import { withOld, OLD11C } from './r110-old.js';
+import { withOld, inOld, OLD11C } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const NOTES7 = ['note_re', 'note_mi', 'note_fa', 'note_so', 'note_la', 'note_si', 'note_do'];
 const tile = (s) => [Math.floor(s.x), Math.floor(s.y)];
+// 第110回 T班: 新しい 物さし（店の いちばん よい 品。docs/plan-r110-power.md の 3）で 遊ぶ。前の しくみを ためす 間（withOld）は 前の ★装備
 function gear(chars, boss, lv) {
-  const kit = ch9Party(boss, lv);
+  const kit = ch9Party(boss, lv, inOld() ? true : 'shop');
   chars.forEach((c, i) => { for (const k of COPY) c[k] = structuredClone(kit[i % kit.length][k]); });
 }
 async function famIds(world, names) {
@@ -329,7 +328,7 @@ test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の �
   console.log(`  メカ ${resM.join('→')}・隊長 ${resA.join('→')}・たのむ ${sent.get(TANOMU)}回・戦い ${fought.length}回`);
 }));
 
-test('ひとり（仲間なし）: メカ・隊長とも 勝つまで（知って いる 動き。アルゴルにたのむ）', T_WAIT, async () => {
+test('ひとり（仲間なし）: メカ・隊長とも 勝つまで（知って いる 動き。アルゴルにたのむ）', async () => {
   const world = fixedWorld(11302);
   const { bot, c } = await player(world, 'ソラ');
   bot.s.repelUntil = 1e15;

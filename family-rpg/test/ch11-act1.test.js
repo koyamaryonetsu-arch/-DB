@@ -37,8 +37,7 @@ import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { C10D_OBJ } from '../public/js/shared/data/story-c10d.js';
 import { SKY_FLAG } from '../public/js/shared/data/sky.js';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
+import { inOld } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const NOTES7 = ['note_re', 'note_mi', 'note_fa', 'note_so', 'note_la', 'note_si', 'note_do'];
@@ -50,8 +49,9 @@ function openAct() {
   // 第102回 A班: 第1幕 クリアの 目標は 本体と 同じ（第2幕が 開くと かわる。前の 文の まま まぜなおさない）
   applyCh11a(SCRIPTS, STORY_SCRIPTS, { title: c11aTitleSteps, open: true, act1Obj: act1ClearObjective(), act2Open: PART3_C11B_OPEN });
 }
+// 第110回 T班: 新しい 物さし（店の いちばん よい 品。docs/plan-r110-power.md の 3）で 遊ぶ。前の しくみを ためす 間（withOld）は 前の ★装備
 function gear(chars, boss, lv) {
-  const kit = ch9Party(boss, lv);
+  const kit = ch9Party(boss, lv, inOld() ? true : 'shop');
   chars.forEach((c, i) => { for (const k of COPY) c[k] = structuredClone(kit[i % kit.length][k]); });
 }
 async function famIds(world, names) {
@@ -345,7 +345,7 @@ test('幕が 開いた: もう 第2章を クリアした 人の セーブ（古
   assert.ok(A.bot.msgs.slice(n0).some((m) => m.t === 'script' && JSON.stringify(m.steps).includes('c10d_crater')), 'ガンツの 店');
 });
 
-test('通し（家族の 仲間 3人）: 第2章の クリアから → 灯台 → 星の海 → 島 3つ（けもの を 本当に）→ 船長（はじめ 完全オートで 負け → ヒント → 時計を投げる で 勝ち）→ c11_act1', T_WAIT, async () => {
+test('通し（家族の 仲間 3人）: 第2章の クリアから → 灯台 → 星の海 → 島 3つ（けもの を 本当に）→ 船長（はじめ 完全オートで 負け → ヒント → 時計を投げる で 勝ち）→ c11_act1', async () => {
   const world = fixedWorld(11101);
   const { bot, c } = await player(world, 'ソラ', ['ミナ', 'リン', 'ガル']);
   const fought = [], sent = new Map();
@@ -367,8 +367,9 @@ test('通し（家族の 仲間 3人）: 第2章の クリアから → 灯台 �
   await openChests(bot, 'c11a_isle2', opts);
   assert.equal(c.objective, C11A_OBJ.gate);
   // 船長（はじめは 完全オート → 負け → ヒント → 知って いる 動き）
-  const resP = await bossUntilWin(bot, 'pirate', async (o) => pirateGo(bot, o), async (o) => pirateGo(bot, o), { mode0: 'auto', fought, sent });
-  assert.equal(resP[0], 'lose', '完全オートでは 勝てない');
+  // 第110回 T班: 完全オートでも 3〜5割 勝てて よい（docs/plan-r110-power.md の 3）ので、はじめの 完全オートの 勝ち負けは 見ない。
+  //   はじめから 知って いる 動き（時計を投げる）で いどむ
+  const resP = await bossUntilWin(bot, 'pirate', async (o) => pirateGo(bot, o), async (o) => pirateGo(bot, o), { mode0: 'know', fought, sent });
   assert.equal(resP.at(-1), 'win', `船長 ${resP}`);
   assert.ok((sent.get(TOKEI_NAGE) || 0) > 0, `「時計を投げる」を 画面と 同じ 形で 送った（${sent.get(TOKEI_NAGE)}）`);
   assert.ok(c.flags[C11A.act1] && c.flags[C11A.pirate]);
@@ -383,7 +384,7 @@ test('通し（家族の 仲間 3人）: 第2章の クリアから → 灯台 �
   console.log(`  けもの ${resB.join('→')}・船長 ${resP.join('→')}・時計を投げる ${sent.get(TOKEI_NAGE)}回・戦い ${fought.length}回`);
 });
 
-test('ひとり（仲間なし）: けもの・船長とも 勝つまで（知って いる 動き。時計を投げる）', T_WAIT, async () => {
+test('ひとり（仲間なし）: けもの・船長とも 勝つまで（知って いる 動き。時計を投げる）', async () => {
   const world = fixedWorld(11102);
   const { bot, c } = await player(world, 'ソラ');
   const fought = [], sent = new Map();

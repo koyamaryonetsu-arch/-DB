@@ -28,11 +28,12 @@ import { ch9Party } from '../tools/sim-ch9.mjs';
 import '../tools/sim-ch10.mjs';
 import { Bot, tickN } from './helpers.js';
 import { fixedWorld, said, play, place, stepOn, examine, talkTo, D4, addPlayer } from './c9a-play.js';
-import { withOld, OLD10 } from './r110-old.js';
+import { withOld, inOld, OLD10 } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
+// 第110回 T班: 新しい 物さし（店の いちばん よい 品。docs/plan-r110-power.md の 3）で 遊ぶ。前の しくみを ためす 間（withOld）は 前の ★装備
 function gear(chars, boss, lv) {
-  const kit = ch9Party(boss, lv);
+  const kit = ch9Party(boss, lv, inOld() ? true : 'shop');
   chars.forEach((c, i) => { for (const k of COPY) c[k] = structuredClone(kit[i % kit.length][k]); });
 }
 async function famIds(world, names) {

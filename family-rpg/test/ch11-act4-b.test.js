@@ -65,8 +65,6 @@ import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { TRAP_LABEL } from '../public/js/client/battle-earth.js';
 import { allyAnimFor } from '../public/js/client/render/battlefx-r27.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
 import { withOld, OLD11D } from './r110-old.js';
 import '../tools/sim-easy.mjs';
 
@@ -563,7 +561,7 @@ test('自動の 仲間: 人が えらんで いる 時だけ、つないで い�
 }));
 
 // ───────────── 人数合わせ・1回で たおされすぎない ─────────────
-test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。ゲストは 数えない・ふつうの 攻撃 1回は いちばん HPの 少ない 人の 最大HP を こえない', T_WAIT, () => {
+test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。ゲストは 数えない・ふつうの 攻撃 1回は いちばん HPの 少ない 人の 最大HP を こえない', () => {
   for (const [id, sp] of [[C11D_BATTLE.queen, C11D_QUEEN], [C11D_BATTLE.duo, C11D_MIRROR]]) {
     const conf = MONSTERS[sp].c11d;
     const four = battle({ id });
@@ -593,7 +591,7 @@ test('人数で 合わせる: 家族の キャラの 数（few）・仲間なし
           const eff = x.id === 'attack' ? { type: 'phys', mult: 1 } : a.effect;
           const mult = eff.type === 'c11dStrike' && !eff.aoe ? eff.mult : eff.type === 'phys' && a?.target !== 'enemies' ? eff.mult : null;
           if (mult == null) continue;
-          const worst = Math.max(...b.allies.map((t) => b.calcPhys(e, t, { mult }, 1, 'phys', true).dmg * (e.dmgRate > 0 ? e.dmgRate : 1)));
+          const worst = Math.max(...b.allies.map((t) => b.calcPhys(e, t, { mult }, 1, 'phys', true).dmg * (e.dmgRate > 0 ? e.dmgRate : 1) * (e.dmgK > 0 ? e.dmgK : 1)));
           assert.ok(worst <= minHp * 1.0, `${kinds.length}人 ${e.name} ${x.id}: ${Math.round(worst)} / ${minHp}`);
         }
       }
@@ -603,7 +601,7 @@ test('人数で 合わせる: 家族の キャラの 数（few）・仲間なし
 
 // ───────────── 強さ（短く。道具の 表は docs/plan-part3-c11d.md）─────────────
 // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3）。しくみを 使わない 人（plain）も 勝てて、八つめの 音の 場面が 出る ことを 見る
-test('強さ: 知って いる 人は 勝てる（手を つなぐ・八つめの 音・八つの音）・2秒と 5秒で 勝率が 同じ・しくみを 使わない 人も 勝てる（場面は 出る）', { timeout: 2400000, ...T_WAIT }, () => {
+test('強さ: 知って いる 人は 勝てる（手を つなぐ・八つめの 音・八つの音）・2秒と 5秒で 勝率が 同じ・しくみを 使わない 人も 勝てる（場面は 出る）', { timeout: 2400000 }, () => {
   assert.deepEqual(CH11D_LV, { duo: 125, queen: 126 });
   assert.deepEqual(ORDER_FLAGS.c11d.queen, [...CH10_NOTES, C11B.act1, C11C.act2, C11C.act3]);
   for (const key of ['duo', 'queen']) {

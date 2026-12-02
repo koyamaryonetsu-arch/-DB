@@ -2,6 +2,10 @@
 //   しくみの コード（よみがえる・時計が 2つ・わすれで 負け など）は のこして、魔物の 表の 数で 外して いる。
 //   前の しくみを ためす テストは、その 間だけ 表を もとの 数に もどして 動かす（withOld）。新しい 形は べつの テストで 見る
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
+import { ABILITIES } from '../public/js/shared/data/abilities.js';
+// 第110回 T班: 前の しくみを ためす 間は、T班が 新しい 物さしで 合わせた ボスの 数（data/boss-r110.js）も もとに もどす
+//   （前の しくみと 前の 数で、前の テストを そのまま 動かす）
+import { setBossR110 } from '../public/js/shared/data/boss-r110.js';
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 function merge(dst, src) {
@@ -11,7 +15,12 @@ function merge(dst, src) {
   }
 }
 // patches … [[魔物の id, 表の キー（'c11a' など）, もどす 数], …]。fn の 間だけ もどす（async も よい）
+// 第110回 T班: 前の しくみを ためして いる 間か（本当の 流れの テストの 装備を えらぶ … 前は ★装備・新しい 物さしは 店の 品）
+let depth = 0;
+export const inOld = () => depth > 0;
 export function withOld(patches, fn) {
+  depth++;
+  setBossR110(false, MONSTERS, ABILITIES);
   const saved = patches.map(([sp, key]) => [sp, key, structuredClone(MONSTERS[sp][key])]);
   for (const [sp, key, p] of patches) merge(MONSTERS[sp][key], p);
   const back = () => {
@@ -20,6 +29,8 @@ export function withOld(patches, fn) {
       for (const k of Object.keys(o)) delete o[k];
       Object.assign(o, old);
     }
+    setBossR110(true, MONSTERS, ABILITIES);
+    depth--;
   };
   let r;
   try {

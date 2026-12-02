@@ -44,8 +44,6 @@ import { FORM_KEYS0 } from '../public/js/client/audio-scene.js';
 import { C9D_TRACKS as AUDIO_C9D } from '../public/js/client/audio-c9d.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
 import { withOld, OLD9 } from './r110-old.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
@@ -319,7 +317,8 @@ test('ムウ: おかしビーム（前ぶれ → ねらいの 人 → 1回 あ�
   const hit = bossAct(b, m);
   assert.ok(!hit.c9mBeam.blocked && okashiOf(t2));
   assert.equal(t2.status.okashi.turns, mc.beam.turns);
-  // 受ける ダメージ 1.5倍
+  // 受ける ダメージ 1.5倍（第110回 T班: ボスの ダメージの 倍率 dmgK は 外して 見る）
+  m.dmgK = 0;
   const hp = t2.hp;
   b.damage(m, t2, 100, ev0());
   assert.equal(hp - t2.hp, Math.round(100 * mc.beam.taken));
@@ -417,7 +416,8 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・ドー
   assert.equal(hp(['player', 'player', 'player', 'player', 'player']), Math.round(base * few.hp[4]), '5人');
   // 1人＋魔物3（2人めの 表を 使う）の HP は もとの まま（monK で もどす。0.68 × 0.64）
   assert.equal(hp(['player', 'monster', 'monster', 'monster']), Math.round(base * 0.68 * (1 - 0.12 * 3)));
-  assert.ok(hp(['player']) < base * 0.3, 'ひとりだけ');
+  // 第110回 T班: ひとりの 表は 新しい 物さしで 合わせ直した（docs/plan-r110-power.md の T班の 実装メモ）。solo の 表の HP を 見る
+  assert.equal(hp(['player']), Math.round(base * MONSTERS[C9D_MU].c9d.solo.hp), 'ひとりだけ');
   const b = battle({ kinds: ['player', 'monster', 'monster', 'monster'] });
   assert.equal(peopleOf9d(b), 2, '魔物の 仲間は 半人ぶん');
   const solo = battle({ kinds: ['player'] });
@@ -428,7 +428,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・ドー
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウザの 速さ）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）', { timeout: 1200000, ...T_WAIT }, () => {
+test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウザの 速さ）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）', { timeout: 1200000 }, () => {
   const human = { legacy: true, react: 2000, speed: 0.85, textSpeed: 0.8 };
   const know = [1, 2, 3, 4, 5, 6].map((s) => ch9Run('mu', LV9.mu, 'know', 9090 + s * 7919, human));
   assert.ok(know.filter((r) => r.outcome === 'win').length >= 3, `知って いる 人 ${know.map((r) => r.outcome).join(',')}`);
@@ -441,7 +441,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウ�
   assert.equal(LV9.mu, 104);
 });
 
-test('前ぶれの 長さ: おかしビーム・ドーンの 前ぶれの 間は b.tell（待つ しくみ）・2びょうで えらぶ 人は 身を 守れる（ブラウザの 速さ）', { timeout: 600000, ...T_WAIT }, () => {
+test('前ぶれの 長さ: おかしビーム・ドーンの 前ぶれの 間は b.tell（待つ しくみ）・2びょうで えらぶ 人は 身を 守れる（ブラウザの 速さ）', { timeout: 600000 }, () => {
   const human = { legacy: true, react: 2000, speed: 0.85, textSpeed: 0.8 };
   const runs = [1, 2, 3, 4, 5, 6].map((s) => ch9Run('mu', LV9.mu, 'know', 7000 + s * 31, human));
   const beams = runs.reduce((s, r) => s + r.mBeams, 0);

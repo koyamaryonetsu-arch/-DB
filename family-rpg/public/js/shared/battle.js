@@ -345,7 +345,7 @@ export class Battle {
     // 設定の「敵の強さ」（1・1.2・1.5・2倍。data/difficulty.js）。とちゅうで 来る 魔物にも かける
     this.enemyRate = ENEMY_RATES.includes(opts.enemyRate) ? opts.enemyRate : 1;
     // 第110回 T班: 第1部・第2部の ボスと フィールドの 魔物の 倍率を かけるか（第3部の ボス戦・人の いない 戦いは かけない。data/era-r110.js）
-    this.eraOn = eraOn(this.allies, opts.enemies, MONSTERS);
+    this.eraOn = eraOn(this.allies, opts.enemies, MONSTERS, !!opts.boss);
     this.addEnemies(opts.enemies || []);
     // 第38回 C: バフが 3回行動に なった ぶん、強い ボスの ダメージを 少し へらす（data/boss-r38.js）
     this.bossDmg = bossDmgRate(opts.enemies);

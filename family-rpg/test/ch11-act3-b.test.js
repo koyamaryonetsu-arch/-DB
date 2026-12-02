@@ -58,8 +58,6 @@ import { CH4_ALLY_FX } from '../public/js/client/battle-ch4.js';
 import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { allyAnimFor } from '../public/js/client/render/battlefx-r27.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
 import { withOld, OLD11C } from './r110-old.js';
 import '../tools/sim-easy.mjs';
 
@@ -428,7 +426,7 @@ test('自動の 仲間: 人が えらんで いる 時だけ、まだ だれも 
 });
 
 // ───────────── 人数合わせ・1回で たおされすぎない ─────────────
-test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。ゲストは 数えない・ふつうの 攻撃 1回は いちばん HPの 少ない 人の 最大HP を こえない', T_WAIT, () => {
+test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。ゲストは 数えない・ふつうの 攻撃 1回は いちばん HPの 少ない 人の 最大HP を こえない', () => {
   for (const [id, sp] of [[C11C_BATTLE.ace, C11C_ACE], [C11C_BATTLE.mecha, C11C_HEAD]]) {
     const conf = MONSTERS[sp].c11c;
     const four = battle({ id });
@@ -458,7 +456,7 @@ test('人数で 合わせる: 家族の キャラの 数（few）・仲間なし
         for (const x of e.actions) {
           const eff = x.id === 'attack' ? { type: 'phys', mult: 1 } : ABILITIES[x.id].effect;
           if (eff.type !== 'phys' || ABILITIES[x.id]?.target === 'enemies') continue;
-          const worst = Math.max(...b.allies.map((t) => b.calcPhys(e, t, eff, 1, 'phys', true).dmg * (e.dmgRate > 0 ? e.dmgRate : 1)));
+          const worst = Math.max(...b.allies.map((t) => b.calcPhys(e, t, eff, 1, 'phys', true).dmg * (e.dmgRate > 0 ? e.dmgRate : 1) * (e.dmgK > 0 ? e.dmgK : 1)));
           assert.ok(worst <= minHp * 1.0, `${kinds.length}人 ${e.name} ${x.id}: ${Math.round(worst)} / ${minHp}`);
         }
       }
@@ -468,7 +466,7 @@ test('人数で 合わせる: 家族の キャラの 数（few）・仲間なし
 
 // ───────────── 強さ ─────────────
 // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3）。しくみを 使わない 人（plain）も 勝てる ことを 見る
-test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同じ）・しくみを 使わない 人も 勝てる・人2人だけ・ひとりも 勝てる・かんたんな 人も たのむ（少しの 回数）', { timeout: 2400000, ...T_WAIT }, () => {
+test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同じ）・しくみを 使わない 人も 勝てる・人2人だけ・ひとりも 勝てる・かんたんな 人も たのむ（少しの 回数）', { timeout: 2400000 }, () => {
   assert.deepEqual(CH11C_LV, { mecha: 123, ace: 124 });
   assert.deepEqual(ORDER_FLAGS.c11c.ace, [...CH10_NOTES, C11B.act1, C11C.act2]);
   for (const key of ['mecha', 'ace']) {

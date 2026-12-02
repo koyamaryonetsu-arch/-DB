@@ -36,15 +36,14 @@ import { fixedWorld, said, D4, addPlayer, UPTO } from './c9a-play.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { SKY_FLAG } from '../public/js/shared/data/sky.js';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
-import { withOld, OLD11B } from './r110-old.js';
+import { withOld, inOld, OLD11B } from './r110-old.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const NOTES7 = ['note_re', 'note_mi', 'note_fa', 'note_so', 'note_la', 'note_si', 'note_do'];
 const SEC = Object.fromEntries(C11B_SECTIONS.map((S) => [S.id, S]));
+// 第110回 T班: 新しい 物さし（店の いちばん よい 品。docs/plan-r110-power.md の 3）で 遊ぶ。前の しくみを ためす 間（withOld）は 前の ★装備
 function gear(chars, boss, lv) {
-  const kit = ch9Party(boss, lv);
+  const kit = ch9Party(boss, lv, inOld() ? true : 'shop');
   chars.forEach((c, i) => { for (const k of COPY) c[k] = structuredClone(kit[i % kit.length][k]); });
 }
 async function famIds(world, names) {
@@ -357,7 +356,7 @@ test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の�
   console.log(`  番人 ${resK.join('→')}・オボロ ${resO.join('→')}・よびかける ${sent.get(YOBIKAKE)}回・戦い ${fought.length}回`);
 }));
 
-test('ひとり（仲間なし）: 番人・オボロとも 勝つまで（知って いる 動き。よびかける）', T_WAIT, async () => {
+test('ひとり（仲間なし）: 番人・オボロとも 勝つまで（知って いる 動き。よびかける）', async () => {
   const world = fixedWorld(11202);
   const { bot, c } = await player(world, 'ソラ');
   bot.s.repelUntil = 1e15;
@@ -374,7 +373,7 @@ test('ひとり（仲間なし）: 番人・オボロとも 勝つまで（知�
   console.log(`  ひとり: 番人 ${resK.join('→')}・オボロ ${resO.join('→')}`);
 });
 
-test('家族 2人（＋仲間 2人）: 塔で おもてと うらに 分かれる（ゆか・ランプは リーダーの しるし）→ 2人で 番人 → 2人で オボロ（2人とも 画面の 形で よびかける）', T_WAIT, async () => {
+test('家族 2人（＋仲間 2人）: 塔で おもてと うらに 分かれる（ゆか・ランプは リーダーの しるし）→ 2人で 番人 → 2人で オボロ（2人とも 画面の 形で よびかける）', async () => {
   const world = fixedWorld(11203);
   const A = await player(world, 'ソラ', ['リン', 'ガル']);
   const B = await player(world, 'ミナ');

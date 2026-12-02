@@ -59,7 +59,8 @@ export function eraScale(m) {
   return m;
 }
 // この 戦いで 倍率を かけるか（allies … 味方〈戦いの 中の 形〉・enemies … はじめの 魔物の id）
-export function eraOn(allies, enemies, MONSTERS) {
+//   boss … ボス戦か（第3部の 魔物が いる ボス戦は、ボスの いない 門の 番人 なども かけない）
+export function eraOn(allies, enemies, MONSTERS, boss = false) {
   if (!allies.some((a) => a.kind !== 'monster' && !a.mon)) return false;
-  return !(enemies || []).some((sp) => isPart3(sp) && MONSTERS[sp]?.boss);
+  return !(enemies || []).some((sp) => isPart3(sp) && (boss || MONSTERS[sp]?.boss));
 }

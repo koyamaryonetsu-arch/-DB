@@ -61,8 +61,6 @@ import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { allyAnimFor } from '../public/js/client/render/battlefx-r27.js';
 import { forgetPinch } from '../public/js/client/audio-scene.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
 import { withOld, OLD11B } from './r110-old.js';
 
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -477,7 +475,7 @@ test('自動の 仲間: 人が えらんで いる 時だけ、わすれが 2 �
   assert.ok(ABILITIES[YOBIKAKE].noAuto && ABILITIES[YOBIKAKE].cmdOnly, 'ふつうの オートは えらばない・特技の 一覧に 出さない');
 });
 
-test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。番人と オボロ', T_WAIT, () => {
+test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。番人と オボロ', () => {
   const four = battle();
   const two = battle({ kinds: ['player', 'player'] });
   const three = battle({ kinds: ['player', 'player', 'player'] });
@@ -508,7 +506,7 @@ test('人数で 合わせる: 家族の キャラの 数（few）・仲間なし
         for (const x of e.actions) {
           const eff = x.id === 'attack' ? { type: 'phys', mult: 1 } : ABILITIES[x.id].effect;
           if (eff.type !== 'phys' || ABILITIES[x.id]?.target === 'enemies') continue;
-          const worst = Math.max(...b.allies.map((t) => b.calcPhys(e, t, eff, 1, 'phys', true).dmg * (e.dmgRate > 0 ? e.dmgRate : 1)));
+          const worst = Math.max(...b.allies.map((t) => b.calcPhys(e, t, eff, 1, 'phys', true).dmg * (e.dmgRate > 0 ? e.dmgRate : 1) * (e.dmgK > 0 ? e.dmgK : 1)));
           assert.ok(worst <= minHp * 1.02, `${label} ${e.name} ${x.id}: ${Math.round(worst)} / ${minHp}`);
         }
       }
@@ -519,7 +517,7 @@ test('人数で 合わせる: 家族の キャラの 数（few）・仲間なし
 // ───────────── 強さ ─────────────
 // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）。
 //   スピカは つれて いかれない（lose false）。しくみを 使わない 人（tools/sim-easy.mjs の plain）も 勝てる ことを 見る
-test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同じ）・しくみを 使わない 人も 勝てる・完全オートでも スピカは つれて いかれない・人2人だけも 勝てる（少しの 回数）', { timeout: 2400000, ...T_WAIT }, () => {
+test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同じ）・しくみを 使わない 人も 勝てる・完全オートでも スピカは つれて いかれない・人2人だけも 勝てる（少しの 回数）', { timeout: 2400000 }, () => {
   assert.deepEqual(CH11B_LV, { keeper: 121, oboro: 122 });
   assert.deepEqual(ORDER_FLAGS.c11b.oboro, [...CH10_NOTES, C11B.act1]);
   for (const key of ['keeper', 'oboro']) {
@@ -541,7 +539,7 @@ test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同�
 });
 
 // ───────────── 見直し（3回め・ひとりだけ）─────────────
-test('見直し（3回め）: ひとりだけの 表（solo）… 番人は 合わない 方も 6わり・明かりが 早く かわる・前ぶれを 見ないと 波が 重い・ほかの 組の 数は かわらない・ひとりでも 勝てる', { timeout: 1200000, ...T_WAIT }, () => withOld(OLD11B, () => {
+test('見直し（3回め）: ひとりだけの 表（solo）… 番人は 合わない 方も 6わり・明かりが 早く かわる・前ぶれを 見ないと 波が 重い・ほかの 組の 数は かわらない・ひとりでも 勝てる', { timeout: 1200000 }, () => withOld(OLD11B, () => {
   const kp = MONSTERS[C11B_KEEPER].c11b;
   const ob = MONSTERS[C11B_OBORO].c11b;
   assert.deepEqual(kp.solo, { hp: 0.75, atk: 0.61, spd: 0.75, every: 4, cut: 0.6, wave: 2.1 });
@@ -580,14 +578,15 @@ test('見直し（3回め）: ひとりだけの 表（solo）… 番人は 合�
   const cut0 = solo.c11b.cutHits;
   const d = hit({ type: 'attack', target: k.id });
   assert.ok(d > 0 && solo.c11b.cutHits > cut0, 'はじかれた');
-  // 強さ（少しの 回数）: ひとりの 知って いる 人は 番人にも オボロにも 勝てる・完全オートは 勝てない
+}));
+// 第110回 T班: ひとりの 強さは 新しい しくみ・新しい 数で 見る（前の しくみ〈withOld〉と 新しい 強さの しくみ では 前の ひとりの 表は 合わない）。
+//   「ひとりの 完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3）ので 見ない
+test('ひとりの 強さ（少しの 回数）: ひとりの 知って いる 人は 番人にも オボロにも 勝てる', { timeout: 1200000 }, () => {
   for (const key of ['keeper', 'oboro']) {
     const know = [0, 1, 2, 3].map((s) => ch9Run(key, LV9[key], 'know', 9090 + s * 7919, { party: 'solo', flags: ORDER_FLAGS.c11b[key] }));
     assert.ok(know.filter((r) => r.outcome === 'win').length >= 2, `${key} ひとり 知って いる ${know.map((r) => r.outcome)}`);
-    const auto = [0, 1].map((s) => ch9Run(key, LV9[key], 'auto', 9090 + s * 7919, { party: 'solo', flags: ORDER_FLAGS.c11b[key] }));
-    assert.equal(auto.filter((r) => r.outcome === 'win').length, 0, `${key} ひとり 完全オート`);
   }
-}));
+});
 
 test('本物の 流れ（tools/real-boss.mjs）: 番人・オボロも 回る・画面と 同じ 形の コマンド（よびかける … choice つき）が はねかえされない・スピカが つれて いかれて 負け → ヒント → もう一度 いどめる', { timeout: 600000 }, async () => withOld(OLD11B, async () => {
   const { realRun, realSetup } = await import('../tools/real-boss.mjs');

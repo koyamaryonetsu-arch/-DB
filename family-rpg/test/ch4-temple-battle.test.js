@@ -226,7 +226,8 @@ test('モルガナの 分身: 当たると 消えて、わらいの かわりに
   const ev = act(b, w, { type: 'attack', target: clones[0].id });
   assert.ok(!clones[0].alive, '消えた');
   const heal = Math.round(MONSTERS.morgana.maxHp ?? MONSTERS.morgana.hp * MONSTERS.morgana.mirage.heal);
-  assert.equal(real.hp, 3000 + Math.round(MONSTERS.morgana.hp * MONSTERS.morgana.mirage.heal), `回復 ${heal}`);
+  // 第110回 T班: HP は 時代ごとの 倍率（data/era-r110.js）の あと。回復は その 最大HP の わりあい
+  assert.equal(real.hp, 3000 + Math.round(real.maxHp * MONSTERS.morgana.mirage.heal), `回復 ${heal}`);
   assert.equal(w.mp, mp0, 'MPは へらない');
   assert.ok(has(ev, 'モルガナのキズが'));
   assert.ok(!(ev.postLines || []).some((l) => l.includes(real.name)), `${real.name} とは 言わない`);

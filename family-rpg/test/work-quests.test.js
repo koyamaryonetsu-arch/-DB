@@ -28,8 +28,6 @@ import { medalsFound } from '../public/js/shared/data/casino.js';
 import { makeChar, runBattle } from '../tools/sim.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { setup, npcAnywhere, talkTo, said, battled } from './fq-helpers.js';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
 
 const q = (c, name) => subQuests(c).find((x) => x.name === name);
 const NEED = /の人が、パーティーにいてくれたら/;
@@ -360,7 +358,7 @@ test('お仕事いらい板: 17まいの はり紙は 3ページ（ページ送�
 });
 
 // ───── 戦いの 強さ・絵 ─────
-test('戦い: 砂ガニ（2ひき）と つららコウモリ（3びき）は 第1部クリアのころの 4人・2人なら 完全オートで 勝てる。ひとり（戦士）でも 勝てる', T_WAIT, () => {
+test('戦い: 砂ガニ（2ひき）と つららコウモリ（3びき）は 第1部クリアのころの 4人・2人なら 完全オートで 勝てる。ひとり（戦士）でも 勝てる', () => {
   for (const id of ['fq_crab', 'fq_bat']) {
     const e = FIXED_ENCOUNTERS[id];
     assert.ok(e && !e.boss && e.canFlee === false, id);

@@ -42,8 +42,6 @@ import { CH4_ALLY_FX } from '../public/js/client/battle-ch4.js';
 import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
 import { withOld, OLD9 } from './r110-old.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
@@ -281,7 +279,7 @@ test('ナゾカケ: 自動の 仲間 … 酒場の 人は なぞ 3つに 1つ �
 });
 
 // ───────────── ヒックリカエール2号 ─────────────
-test('メカ: 砂の めもり 6つぶ・動く たびに 1つぶ・0 で「落ちきった」→ つぎの 番に 大ばくはつ（身を 守ると へる）→ 6 に もどる', T_WAIT, () => {
+test('メカ: 砂の めもり 6つぶ・動く たびに 1つぶ・0 で「落ちきった」→ つぎの 番に 大ばくはつ（身を 守ると へる）→ 6 に もどる', () => {
   const b = battle(C9C_BATTLE.trio2);
   const m = mechaOf9c(b);
   const s = m.c9s;
@@ -437,7 +435,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物
 }));
 
 // ───────────── 強さ ─────────────
-test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウザの 速さ）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）', { timeout: 2400000, ...T_WAIT }, () => {
+test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウザの 速さ）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）', { timeout: 2400000 }, () => {
   // 第101回 R1班: 人数の 表を 合わせ直した ので、新しい 物さし（人 1人ずつ べつの 手。legacy なし）で 見る（docs/plan-sim-vs-real.md の 10）
   //   知って いる 人は 3/5 いじょう（前は 2/5）・勝つまで 7分 いない（前は 520秒 まで）。
   //   長さの 下は 150秒（ナゾカケは 5秒の 人が 9分 いないに おさまる ように HP を 下げた ので、2秒の 人は 3分 くらいで 勝つ）

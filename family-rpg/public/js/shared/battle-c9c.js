@@ -65,7 +65,7 @@ export function riddleConf(m, b = null) {
   const pick = picker(c, b);
   const mm = monMul(c, b);
   return {
-    every: c.every ?? 3, limit: pick('limit', c.limit ?? 2), guard: c.guard ?? 0.3, wrong: c.wrong ?? 2, timeout: { mult: 0.95, ...(c.timeout || {}) }, timeoutK: pick('timeoutK', 1),
+    every: c.every ?? 3, limit: pick('limit', c.limit ?? 2), rest: pick('rest', c.rest ?? 1), guard: c.guard ?? 0.3, wrong: c.wrong ?? 2, timeout: { mult: 0.95, ...(c.timeout || {}) }, timeoutK: pick('timeoutK', 1),
     hard: c.hard ?? 0.5, slow: c.slow ?? 0.5, hp: pick('hp', 1) * mm.hp, atk: pick('atk', 1) * mm.atk,
   };
 }
@@ -285,7 +285,8 @@ function answer(b, c, ev) {
   if (i === r.correct) {
     z.rights++;
     clearRiddle(n);
-    z.rest = 1;
+    // 第110回 T班: 休む 回数（rest。速い ボスは 多く 休む … 正かいの ごほうびの 長さを 前と そろえる）
+    z.rest = riddleConf(n, b).rest;
     z.left = riddleConf(n, b).every;
     if (n.telegraph === TIMEOUT) n.telegraph = null;
     ev.lines.push(`${n.name}「…むむっ。」`, riddleConf(n, b).guard < 1 ? 'なぞの守りが、消えた！今のうちだ！' : `${n.name}は、考えこんでいる…！今のうちだ！`);

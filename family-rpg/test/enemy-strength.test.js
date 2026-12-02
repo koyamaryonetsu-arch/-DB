@@ -17,6 +17,9 @@ import { gainExp, expForLevel, computeStats } from '../public/js/shared/stats.js
 import { PLACES } from '../public/js/shared/maps/overworld.js';
 import { DAY_MS } from '../public/js/shared/world/clock.js';
 import { makeChar } from '../tools/sim.js';
+// 第110回 T班: 第1部・第2部の 魔物には 時代ごとの 倍率（data/era-r110.js）が 先に かかる（人の キャラが いる 戦い）。敵の強さは その 上に かける
+import { eraScale } from '../public/js/shared/data/era-r110.js';
+const eraBase = (sp) => eraScale(enemyFromSpecies(sp));
 import { Bot, tickN } from './helpers.js';
 
 const STATS = ['maxHp', 'hp', 'maxMp', 'mp', 'atk', 'dfn', 'agi', 'mag', 'healPow'];
@@ -60,10 +63,10 @@ test('敵の強さ: 1体の 強さを ぜんぶ かける（HP・MP・攻撃・�
 test('敵の強さ: たたかいの はじめの 魔物は みんな その 倍（ボスも）。画面にも 倍率が とどく', () => {
   for (const r of ENEMY_RATES) {
     const b = battleOf(['shadow_mage', 'wolf', 'goldoon'], { enemyRate: r });
-    for (const e of b.enemies) assertScaled(e, enemyFromSpecies(e.species), r, `${e.name} ${r}倍`);
+    for (const e of b.enemies) assertScaled(e, eraBase(e.species), r, `${e.name} ${r}倍`);
     assert.equal(b.snapshot().enemyRate, r);
     const snapE = b.snapshot().combatants.find((c) => c.species === 'goldoon');
-    assert.equal(snapE.maxHp, Math.round(MONSTERS.goldoon.hp * r), 'ボスの HP（画面）');
+    assert.equal(snapE.maxHp, Math.round(eraBase('goldoon').maxHp * r), 'ボスの HP（画面）');
   }
   const plain = new Battle({ rng: makeRng(1), allies: [], enemies: ['wolf'] });
   assert.equal(plain.enemyRate, 1, '何も いわなければ ふつう');
@@ -76,21 +79,21 @@ test('敵の強さ: とちゅうで 来た 魔物も おなじ 倍（仲間を�
   const ev = { lines: [], upd: [] };
   b.callHelp(b.enemies[0], { type: 'callHelp', species: 'wolf', count: 2 }, ev);
   assert.equal(b.enemies.length, 3);
-  for (const e of b.enemies) assertScaled(e, enemyFromSpecies('wolf'), 1.5, `${e.name}（仲間を呼ぶ）`);
+  for (const e of b.enemies) assertScaled(e, eraBase('wolf'), 1.5, `${e.name}（仲間を呼ぶ）`);
   // ボスの だんかい（嵐の将軍ストルムが HP 6わりで 嵐の兵を 呼ぶ）
   const b2 = battleOf(['storm_general'], { enemyRate: 2, boss: true });
   const boss = b2.enemies[0];
-  assertScaled(boss, enemyFromSpecies('storm_general'), 2, 'ストルム');
+  assertScaled(boss, eraBase('storm_general'), 2, 'ストルム');
   boss.hp = Math.floor(boss.maxHp * 0.5);
   const ev2 = { lines: [], upd: [] };
   b2.checkPhase(boss, ev2);
   const soldiers = b2.enemies.filter((e) => e.species === 'storm_soldier');
   assert.equal(soldiers.length, 2, ev2.postLines?.join('/'));
-  for (const s of soldiers) assertScaled(s, enemyFromSpecies('storm_soldier'), 2, `${s.name}（ボスが 呼んだ）`);
+  for (const s of soldiers) assertScaled(s, eraBase('storm_soldier'), 2, `${s.name}（ボスが 呼んだ）`);
   // ふつうの ときは 呼んだ 魔物も ふつう
   const b3 = battleOf(['wolf'], { enemyRate: 1 });
   b3.callHelp(b3.enemies[0], { type: 'callHelp', species: 'wolf', count: 1 }, { lines: [], upd: [] });
-  assertScaled(b3.enemies[1], enemyFromSpecies('wolf'), 1, 'ふつう');
+  assertScaled(b3.enemies[1], eraBase('wolf'), 1, 'ふつう');
 });
 
 test('敵の強さ: まぼろしの 分身も 本物と おなじ HP（ダメージの あとも・作りなおしても）。分身の 攻撃は 本物より 弱い まま', () => {
@@ -100,7 +103,7 @@ test('敵の強さ: まぼろしの 分身も 本物と おなじ HP（ダメー
     const real = b.enemies.find((e) => e.shade);
     const clones = b.enemies.filter((e) => e.clone);
     assert.equal(clones.length, 2);
-    const base = enemyFromSpecies('zaid_minister');
+    const base = eraBase('zaid_minister');
     assertScaled(real, base, r, `本物 ${r}倍`);
     for (const x of clones) {
       assert.equal(x.maxHp, real.maxHp, '分身の 最大HPも おなじ');
@@ -136,7 +139,7 @@ test('敵の強さ: まぼろしの 分身も 本物と おなじ HP（ダメー
 
 test('敵の強さ: 宝の洞窟の 強さ（地図の レベル）の 上に かける。レベルと ほうしゅうの 倍率（rewardK）は そのまま', () => {
   const mod = (m) => scaleEnemy(m, 20);
-  const base = scaleEnemy(enemyFromSpecies('skeleton'), 20);
+  const base = eraScale(scaleEnemy(enemyFromSpecies('skeleton'), 20));
   assert.ok(base.maxHp > MONSTERS.skeleton.hp, '地図の レベルで 強く なっている');
   // 強くした ぶんの ほうしゅう（宝の洞窟。たおした 魔物）
   const bonusOf = (r) => {
@@ -193,7 +196,7 @@ test('敵の強さ: フィールドの 戦いと 物語の 戦い（ボス）。
   const { world, bot, c } = await solo(22);
   bot.send({ t: 'menu', action: 'settings', difficulty: { enemy: 2 } });
   const ctx = startFieldBattle(world, bot.s, sym(['shadow_mage', 'shadow_mage']));
-  for (const e of ctx.battle.enemies) assertScaled(e, enemyFromSpecies('shadow_mage'), 2, 'フィールド');
+  for (const e of ctx.battle.enemies) assertScaled(e, eraBase('shadow_mage'), 2, 'フィールド');
   const start = bot.msgs.filter((m) => m.t === 'battleStart').pop();
   assert.equal(start.snap.enemyRate, 2, '画面の しるし');
   world.battles.clear();
@@ -203,14 +206,14 @@ test('敵の強さ: フィールドの 戦いと 物語の 戦い（ボス）。
   void startFixedBattle(world, bot.s, [bot.s], 'goldoon');
   const fx = [...world.battles.values()].pop();
   assert.equal(fx.opts.fixed, 'goldoon');
-  assertScaled(fx.battle.enemies[0], enemyFromSpecies('goldoon'), 1.2, 'ゴルドーン（物語の ボス）');
+  assertScaled(fx.battle.enemies[0], eraBase('goldoon'), 1.2, 'ゴルドーン（物語の ボス）');
   assert.equal(bot.msgs.filter((m) => m.t === 'battleStart').pop().snap.enemyRate, 1.2);
   // 前の セーブ（設定が ない）は ふつう
   world.battles.clear();
   bot.s.busy = null;
   delete c.difficulty;
   const ctx3 = startFieldBattle(world, bot.s, sym(['wolf']));
-  assertScaled(ctx3.battle.enemies[0], enemyFromSpecies('wolf'), 1, 'ふつう');
+  assertScaled(ctx3.battle.enemies[0], eraBase('wolf'), 1, 'ふつう');
   assert.equal(ctx3.battle.snapshot().enemyRate, 1);
 });
 
@@ -267,7 +270,7 @@ test('敵の強さ: パーティーでは リーダーの 設定（さそわれ�
   assert.equal(kid.party.enemyRate, 2, 'さそわれた 人の 画面にも リーダーの 設定が とどく');
   let ctx = fight(kid);
   assert.equal(ctx.battle.enemyRate, 2);
-  for (const e of ctx.battle.enemies) assertScaled(e, enemyFromSpecies('wolf'), 2, 'ユイが ふれた 戦い');
+  for (const e of ctx.battle.enemies) assertScaled(e, eraBase('wolf'), 2, 'ユイが ふれた 戦い');
   assert.deepEqual(ctx.sids.sort(), [papa.s.id, kid.s.id].sort(), '2人とも 戦う');
   for (const b of [papa, kid]) assert.equal(b.msgs.filter((m) => m.t === 'battleStart').pop().snap.enemyRate, 2, `${b.name}の 画面`);
   // リーダーが ふつう、ユイが ベリーハード → ふつう
@@ -287,5 +290,5 @@ test('敵の強さ: パーティーでは リーダーの 設定（さそわれ�
   place();
   ctx = startFieldBattle(world, kid.s, sym(['wolf']));
   assert.equal(ctx.battle.enemyRate, 1.5, 'ひとりに なったら 自分の 設定');
-  assertScaled(ctx.battle.enemies[0], enemyFromSpecies('wolf'), 1.5, 'ひとりの ユイ');
+  assertScaled(ctx.battle.enemies[0], eraBase('wolf'), 1.5, 'ひとりの ユイ');
 });

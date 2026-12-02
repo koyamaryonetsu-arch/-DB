@@ -54,8 +54,6 @@ import { CH4_ALLY_FX } from '../public/js/client/battle-ch4.js';
 import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
 import { withOld, OLD10 } from './r110-old.js';
 
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -433,7 +431,8 @@ test('人数で 合わせる: 家族の キャラの 数で HP・与える ダ�
     // 第101回 R2班: ミラーレは 4人も 合わせ直した（4人は few の 4人目。門は もとの まま）
     assert.equal(hp(id, ['player', 'player', 'player', 'player']), Math.round(MONSTERS[sp].hp * MONSTERS[sp].c10d.few.hp[3]), `${id}: 4人は few の 4人目`);
     assert.ok(hp(id, ['player', 'player', 'support', 'support']) < MONSTERS[sp].hp, `${id}: 2人`);
-    assert.ok(hp(id, ['player']) < MONSTERS[sp].hp * 0.25, `${id}: ひとりだけ`);
+    // 第110回 T班: ひとりの 表は 新しい 物さしで 合わせ直した（docs/plan-r110-power.md の T班の 実装メモ）。solo の 表の HP を 見る
+    assert.equal(hp(id, ['player']), Math.round(MONSTERS[sp].hp * MONSTERS[sp].c10d.solo.hp), `${id}: ひとりだけ`);
     for (const k of ['hp', 'atk']) assert.equal(MONSTERS[sp].c10d.few[k].length, 5);
   }
   const one = battle({ id: C10D_BATTLE.mirror, kinds: ['player', 'support', 'support', 'support'] });
@@ -488,7 +487,7 @@ test('人数で 合わせる: 仲間なしの 家族 2人・3人だけは bare�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人は 門も ボスも 勝てる・知らない 人と 完全オートは 勝ちにくい（作戦ごと。少しの 回数）', { timeout: 2400000, ...T_WAIT }, () => {
+test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人は 門も ボスも 勝てる・知らない 人と 完全オートは 勝ちにくい（作戦ごと。少しの 回数）', { timeout: 2400000 }, () => {
   assert.deepEqual(CH10D_LV, { gate1: 115, gate2: 116, gate3: 116, gate4: 117, mirror: 118 });
   for (const key of ['gate1', 'gate2', 'gate3', 'gate4', 'mirror']) {
     for (const react of [2000, 5000]) {

@@ -249,7 +249,8 @@ test('かがやきの女王（さいごの ボス）: しくみは「手をつ�
   assert.equal(cf.measure.sweep, false);
   assert.equal(cf.autoK, 1);
   assert.ok(cf.eight.hit > 0 && cf.eight.lock === 0);
-  assert.ok(cf.shine.held < cf.shine.loose && cf.shine.loose <= 1, 'つなぐと 有利・つながなくても 重すぎない');
+  // 第110回 T班: かがやきの 強さは ボスの ダメージの 倍率（dmgK）と 合わせて 上限の 中に した ので、つなぐ・つながないの くらべ（2.5ばい まで）で 見る
+  assert.ok(cf.shine.held < cf.shine.loose && cf.shine.loose <= cf.shine.held * 2.5, 'つなぐと 有利・つながなくても 重すぎない');
   const b = battle('queen', C11D_BATTLE.queen, 126);
   assert.ok(hasCmd(b, HOLD), '手をつなぐ');
   big(b);

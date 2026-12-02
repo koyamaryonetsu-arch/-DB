@@ -50,8 +50,6 @@ import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { C10B_TRACKS as AUDIO_C10B } from '../public/js/client/audio-c10b.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
 import { withOld, OLD10 } from './r110-old.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
@@ -471,7 +469,8 @@ test('人数で 合わせる: 家族の キャラの 数で HP・与える ダ�
     // 第101回 R2班: 4人も 合わせ直した（人が 1人ずつ べつの 手で はかる 道具で 長く なった ぶん。4人は few の 4人目）
     assert.equal(hp(['player', 'player', 'player', 'player']), Math.round(base * MONSTERS[sp].c10b.few.hp[3]), `${boss}: 4人は few の 4人目`);
     assert.ok(hp(['player', 'player', 'support', 'support']) < base, `${boss}: 2人`);
-    assert.ok(hp(['player']) < base * 0.2, `${boss}: ひとりだけ`);
+    // 第110回 T班: ひとりの 表は 新しい 物さしで 合わせ直した（docs/plan-r110-power.md の T班の 実装メモ）。solo の 表の HP を 見る
+    assert.equal(hp(['player']), Math.round(base * MONSTERS[sp].c10b.solo.hp), `${boss}: ひとりだけ`);
     const c = MONSTERS[sp].c10b;
     for (const k of ['hp', 'atk']) assert.equal(c.few[k].length, 5);
     assert.ok(c.few.hp[3] < 1, '4人は HPを 下げて 短く');
@@ -487,7 +486,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・与える ダ�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）・青 → 白 と 白 → 青', { timeout: 1500000, ...T_WAIT }, () => {
+test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）・青 → 白 と 白 → 青', { timeout: 1500000 }, () => {
   for (const boss of ['gecko', 'owl']) {
     for (const react of [2000, 5000]) {
       const order = react === 2000 ? 'blue' : 'white';

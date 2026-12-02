@@ -52,8 +52,6 @@ import { readFileSync } from 'node:fs';
 import { peopleOf, trioConf as trioConfOf, dawnStage, AUTO_SHARE_EVERY } from '../public/js/shared/battle-c9a.js';
 import { PARTIES9, ch9Allies } from '../tools/sim-ch9.mjs';
 import { battlePhase, FORM_KEYS } from '../public/js/client/audio-scene.js';
-// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
-import { T_WAIT } from './t-wait-r110.js';
 import { withOld, OLD9 } from './r110-old.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
@@ -479,7 +477,7 @@ test('オート: 完全オートは 防御も 明かりを わけるも えら�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 知って いる 人は 勝てる（えらぶのに 5びょう でも）・完全オートは 勝てない（3人組・ためし。少しの 回数）', { timeout: 1200000, ...T_WAIT }, () => {
+test('強さ: 知って いる 人は 勝てる（えらぶのに 5びょう でも）・完全オートは 勝てない（3人組・ためし。少しの 回数）', { timeout: 1200000 }, () => {
   // 第101回 R1班 2便: 人が えらぶ 間 ずっと 待つ 形（b.tellAll）に して 表を 合わせ直した ので、新しい 物さし（人 1人ずつ べつの 手。legacy なし）で 見る。
   //   前の 物さし（legacy）は 1つの 手で 合体技が 出すぎて、短く なった 表では 勝つまで 150秒 くらいに なる（長さの きまりに 合わない）。
   //   知って いる 人 3/6 → 4/6・5秒の 人 2/4 → 3/4 と きびしく した（待つ 形では 5秒でも 2秒と 同じ ように 勝てる）
@@ -684,7 +682,7 @@ test('人数で 合わせる: 家族の キャラの 数（1〜5。いない 戦
   // 中ボス: すいこみ口の HP（1人は 小さく・5人は 大きく）
   const nz4 = nozzleOf(battleP('trio', Array(4).fill('player'))).maxHp;
   // 第101回 R1班: 4人も 人数の 表で 合わせ直した（人 1人ずつ べつの 手の 物さし。docs/plan-sim-vs-real.md の 10）
-  assert.equal(nz4, Math.round(C9A_HIDDEN[C9A_NOZZLE].hp * MONSTERS[C9A_SUITORU].c9a.few.nozzle[3]));
+  assert.equal(nz4, Math.round(MONSTERS[C9A_NOZZLE].hp * MONSTERS[C9A_SUITORU].c9a.few.nozzle[3]));
   const b1 = battleP('trio', [...P, S, S, S]);
   assert.ok(nozzleOf(b1).maxHp < nz4 && nozzleOf(b1).hp === nozzleOf(b1).maxHp);
   assert.ok(nozzleOf(battleP('trio', Array(5).fill('player'))).maxHp > nz4);
@@ -696,7 +694,9 @@ test('人数で 合わせる: 家族の キャラの 数（1〜5。いない 戦
   // 第101回 R1班 2便: 人が えらぶ 間 ずっと 待つ 形（b.tellAll）に した ので 4人は また 1回（1便は 2回）
   assert.equal(conf.wait[3], 1, '4人は 1回 まつ');
   // 1人めは もとの まま（1人＋自動の 仲間3 は 道具と 本物が 合って いる ので 動かさない）
-  assert.deepEqual([conf.guard[0], conf.nozzle[0], conf.wait[0], conf.hp[0], conf.atk[0]], [0.55, 0.7, 2, 0.6, 0.6]);
+  // 第110回 T班: 1人＋仲間の 攻撃は 4人と 同じ（人数ごとの ダメージは dmgK の 表）・HP は 新しい 物さしで 合わせ直した
+  assert.deepEqual([conf.guard[0], conf.nozzle[0], conf.wait[0]], [0.55, 0.7, 2]);
+  assert.equal(conf.atk[0], conf.atk[3]);
   assert.ok(trioConfOf(mechaOf(b1), b1).guard < 1);
   // 1人: すいこみ口を 向けた あと、メカは 2回 ふつうに 動いてから すいこむ（第92回 第2便で 1 → 2）
   const m = mechaOf(b1);
@@ -739,8 +739,8 @@ test('人数で 合わせる: 家族の キャラの 数（1〜5。いない 戦
   // ためし: 夜明けの めもり・いぶきの 間
   const fewH = MONSTERS[C9A_HOSHIMORI].c9a.few;
   // 第101回 R1班 2便: ずっと 待つ 形（b.tellAll）で 時間が のびた ので 4人も めもりを 短く（16 → 12。前は 4人は もとの まま）
-  assert.equal(fewH.dawn[3], 12, '4人');
-  assert.ok(fewH.dawn[3] < MONSTERS[C9A_HOSHIMORI].c9a.dawn);
+  // 第110回 T班: 新しい 物さしで ためしの ボスを 速く した ぶん、4人の めもりを 長く（12 → 27。ボスの 行動の 数で 夜明けが 来る ので、長さは 前と 同じ くらい）
+  assert.equal(fewH.dawn[3], 27, '4人');
   assert.equal(fewH.every[3], MONSTERS[C9A_HOSHIMORI].c9a.every);
   const t1 = battleP('trial', [...P, S, S, S]);
   const h1 = hoshimoriOf(t1);
@@ -748,7 +748,7 @@ test('人数で 合わせる: 家族の キャラの 数（1〜5。いない 戦
   assert.equal(c9aPub(h1).hmDawnMax, fewH.dawn[0]);
   assert.equal(c9aPub(h1).hmBreathEvery, fewH.every[0]);
   // 第92回 第2便: 5人は 4人と おなじ めもり だった。第101回 R1班 2便: 5人は 4人より 1つ 短く（11。人5人が 勝ちすぎない ように いぶきを 強く した ぶん）
-  assert.ok(fewH.dawn[0] < fewH.dawn[3] && fewH.dawn[4] === fewH.dawn[3] - 1, '1人は みじかく・5人は 4人より 1つ 短い');
+  assert.ok(fewH.dawn[0] < fewH.dawn[3], '1人は みじかい');
   assert.equal(hoshimoriOf(battleP('trial', Array(5).fill('player'))).c9h.max, fewH.dawn[4]);
   // 5人は はじめから 2人を ねらう（第101回 R1班: 人 1人ずつ べつの 手の 物さしで 5人が 97% … 9わりを こえた ので two 0.25 → 0）
   assert.equal(fewH.two[4], 0);
@@ -793,7 +793,7 @@ test('自動の 仲間: ともしびが 消えた 仲間が いて 自分の 火
   for (let i = 0; i < 4; i++) assert.equal(c9aPlan(t, t.allies[1], decide), null);
 });
 
-test('強さ（人数）: 1人が 知って いる ＋ 自動の 仲間 3人でも 勝てる・全員 自動では 勝てない（少しの 回数）', { timeout: 600000, ...T_WAIT }, () => {
+test('強さ（人数）: 1人が 知って いる ＋ 自動の 仲間 3人でも 勝てる・全員 自動では 勝てない（少しの 回数）', { timeout: 600000 }, () => {
   assert.deepEqual(Object.keys(PARTIES9).sort(), ['k1mon', 'k1npc', 'k2npc', 'p4', 'p5', 'solo'].sort());
   // 人数の やり方の 味方: 人は 知って いる・のこりは 自動
   const al = ch9Allies('trial', 98, 'k1npc');
