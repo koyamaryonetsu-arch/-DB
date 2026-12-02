@@ -158,7 +158,7 @@ function kizunaFiles() {
 
 export function gameFiles() {
   const list = [
-    'public/index.html',
+    'public/index.html', 'public/check.html',
     'public/js/main.js', 'public/sw.js',
     'public/js/client/game.js', 'public/js/client/battle.js', 'public/js/client/field.js', 'public/js/client/offline.js', 'public/js/client/net.js', 'public/js/client/cloudsave.js', 'public/js/client/links.js',
     'public/js/client/ui/dom.js', 'public/js/client/ui/hud.js', 'public/js/client/ui/info.js', 'public/js/client/ui/menu.js',

@@ -10,8 +10,9 @@ async function boot() {
   const net = await Net.create();
   const game = new Game(net);
   game.start();
-  // 「読みこみ中」を 消す（index.html）
+  // 「読みこみ中」を 消す（index.html）。始まった しるし（index.html の 小さな script が 見る。第109回）
   document.getElementById('boot')?.remove();
+  window.kizunaStarted = true;
   // ひとりで遊ぶサイト: 家族サーバーから とどいた データを 合わせる（#sync=…）
   if (net.mode !== 'server') {
     syncOnSite(game).catch((e) => console.error(e)).finally(() => confirmAskedServer(game));
