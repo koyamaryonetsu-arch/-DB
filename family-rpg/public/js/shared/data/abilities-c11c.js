@@ -150,7 +150,7 @@ export const C11C_ABILITIES = {
   [CARD_IDS.moon]: {
     name: '月のカード', kind: 'monster', target: 'enemies',
     effect: { type: 'c11cCard', card: 'moon' }, cast: '{a}は、カードをめくった！', anim: 'c11e_moon',
-    desc: '月の光で、身を守っていない人をねむらせる。',
+    desc: 'しずかな月の光で、みんなに小さなダメージ。',
   },
   [CARD_IDS.sun]: {
     name: '太陽のカード', kind: 'monster', target: 'self',

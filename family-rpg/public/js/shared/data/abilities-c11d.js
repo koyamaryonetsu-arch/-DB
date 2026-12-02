@@ -153,7 +153,7 @@ export const C11D_ABILITIES = {
   [SHINE]: {
     name: 'かがやき', kind: 'monster', target: 'enemies',
     effect: { type: 'c11dShine' }, cast: '{a}が、まぶしく、かがやいた！', anim: 'c11q_shine',
-    desc: 'まぶしい光で、敵みんなにダメージ。手をつないでいない人には、とても大きなダメージ。',
+    desc: 'まぶしい光で、敵みんなにダメージ。手をつないでいない人には、大きなダメージ。',
   },
   [NAMES]: {
     name: '星の名前をよぶ', kind: 'monster', target: 'self',
@@ -177,12 +177,12 @@ export const C11D_ABILITIES = {
   [HOLD]: {
     name: '手をつなぐ', kind: 'skill', mp: 0, target: 'self', noAuto: true, cmdOnly: true,
     effect: { type: 'c11dHold' }, cast: '{a}は、手をのばした！', anim: 'c11d_hold',
-    desc: '仲間1人と、手をつなぐ。つないでいる間は、光のはかりでながされない。つながった人どうしで、1つの輪になる。',
+    desc: '仲間1人と、手をつなぐ。つないでいる間は、光のはかりやかがやきを、こらえやすい。つながった人どうしで、1つの輪になる。',
   },
   //   八つの音 … 八つめの 音が 来た あとに 出る。戦いで 2回 まで
   [EIGHT]: {
     name: '八つの音', kind: 'skill', mp: 0, target: 'self', noAuto: true, cmdOnly: true,
     effect: { type: 'c11dEight' }, cast: '{a}は、8つの音を、いっしょに鳴らした！', anim: 'c11d_eight',
-    desc: 'みんなが1つの、ほどけない輪になる。しばらくの間、光のはかりがきかない。戦いで2回まで。',
+    desc: '8つの音を、みんなで鳴らす。女王に大きくひびいて、みんなのHPも少し回復する。戦いで2回まで。',
   },
 };

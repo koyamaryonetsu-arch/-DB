@@ -100,3 +100,13 @@ function easyAct(revive) {
 for (const [k, revive, label] of [['easy', true, 'かんたんな人'], ['easy0', false, 'かんたん(蘇生なし)']]) {
   if (!MODES9[k]) Object.defineProperty(MODES9, k, { value: { label, know: true, act: easyAct(revive) }, enumerable: false });
 }
+// 第110回 M班: 「しくみを 使わない 人」（plain）… しくみの コマンドを 1つも 使わず、2)〜4) の ふだんの えらび方だけで 戦う
+//   （docs/plan-r110-power.md の 4。しくみを へらした ボスに「ふつうに 戦って 勝てるか」を はかる）
+function plainAct(b, a) {
+  const cmd = easyBase(b, a, { revive: true });
+  if (b.command(a.id, cmd, a.controller)?.ok) return true;
+  const top = b.aliveEnemies().slice().sort((x, y) => y.hp - x.hp)[0];
+  if (top && b.command(a.id, { type: 'attack', target: top.id }, a.controller)?.ok) return true;
+  return !!b.command(a.id, { type: 'defend' }, a.controller)?.ok;
+}
+if (!MODES9.plain) Object.defineProperty(MODES9, 'plain', { value: { label: 'しくみなし　', know: true, act: plainAct }, enumerable: false });

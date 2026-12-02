@@ -34,6 +34,7 @@ import { fixedWorld, said, D4, addPlayer } from './c9a-play.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { SKY_FLAG } from '../public/js/shared/data/sky.js';
+import { withOld, OLD11D } from './r110-old.js';
 
 const NOTES7 = ['note_re', 'note_mi', 'note_fa', 'note_so', 'note_la', 'note_si', 'note_do'];
 const tile = (s) => [Math.floor(s.x), Math.floor(s.y)];
@@ -313,7 +314,7 @@ test('幕が 開いた: もう 第3幕を クリアした 人の セーブ（古
   assert.equal(A.c.objective, C11D_OBJ.tower1);
 });
 
-test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大とびら → 塔 1〜4階（魔物）→ 中ボス（はじめ 完全オートで 負け → ヒント → 勝ち）→ 女王（手をつなぐ・八つめの 音の 場面・八つの音）→ エンディング → c11_act4 → クリアの あと', async () => {
+test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大とびら → 塔 1〜4階（魔物）→ 中ボス（はじめ 完全オートで 負け → ヒント → 勝ち）→ 女王（手をつなぐ・八つめの 音の 場面・八つの音）→ エンディング → c11_act4 → クリアの あと', async () => withOld(OLD11D, async () => {
   const world = fixedWorld(11401);
   const { bot, c } = await player(world, 'ソラ', ['ミナ', 'リン', 'ガル']);
   const fought = [], sent = new Map();
@@ -362,7 +363,7 @@ test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大と�
   assert.equal(bot.s.map, 'overworld');
   for (const id of C11D_CHEST_IDS) assert.ok(C11D_MAP_IDS.some((m) => MAPS[m].chests.some((x) => x.id === id && x.item)), id);
   console.log(`  中ボス ${resD.join('→')}・女王 ${resQ.join('→')}（${q}回）・手をつなぐ ${sent.get(HOLD)}回・八つの音 ${sent.get(EIGHT)}回・戦い ${fought.length}回`);
-});
+}));
 
 test('ひとり（仲間なし）: 中ボス・女王とも 勝つまで（知って いる 動き。手をつなぐ … スピカ・アルゴル）', async () => {
   const world = fixedWorld(11402);
