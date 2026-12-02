@@ -71,6 +71,8 @@ import { MONSTERS_DQM } from './monsters-dqm.js';
 import { MONSTERS_PRIZE } from './monsters-prize.js';
 // 第47回: 水の 属性（きまりで つける。data/water.js）
 import { applyWater } from './water.js';
+// 第110回 T班: 第3部の ボス 25戦の 数字（新しい 物さし。boss-r110.js）
+import { applyBossR110Monsters } from './boss-r110.js';
 
 export const MONSTERS = {
   pururin: {
@@ -370,3 +372,5 @@ Object.assign(MONSTERS, MONSTERS_DQM);
 Object.assign(MONSTERS, MONSTERS_PRIZE);
 // 第47回: 水の 効きぐあい（resist.water）を きまりで つける。いちばん さいごに（数えない 形の 魔物も ふくめる。色ちがいは もとを うけつぐ）
 applyWater(MONSTERS);
+// 第110回 T班: 第3部の ボス 25戦の 数字を かさねる（新しい 物さし。boss-r110.js）
+applyBossR110Monsters(MONSTERS);

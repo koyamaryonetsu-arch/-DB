@@ -19,7 +19,7 @@
 //     TAC=aggressive … 人が 動かす キャラの オートの 作戦（完全オートの 時の 作戦。知って いる 人が AI に まかせる 番も）
 //     SUPTAC=heal … 自動の 仲間（酒場・家族の 仲間・魔物）の 作戦を みんな これに（ない 時は その 仲間の 作戦）
 //     ch9Run(…, { tactics, supTac }) でも えらべる
-//   HPK・ATKK・MAGK・SPD … 敵の 強さを かけて ためす
+//   HPK・ATKK・MAGK・SPD … 敵の 強さを かけて ためす（第110回 T班: SPDALL=1 … SPD を ボス いがいにも・DMGK … ダメージの 倍率 dmgK に かける）
 import { Battle } from '../public/js/shared/battle.js';
 import { decideAlly } from '../public/js/shared/ai.js';
 import { makeRng } from '../public/js/shared/rng.js';
@@ -192,9 +192,10 @@ export const EXTRA_PARTIES9 = {
   p3: { label: '人3人だけ　　', humans: 3, npc: 0, mon: 0 },
 };
 const partyOf9 = (k) => PARTIES9[k] || EXTRA_PARTIES9[k];
-function npcChar(id, job, lv, boss = null) {
+function npcChar(id, job, lv, boss = null, kit = KIT9) {
   const d = NPC_SUPPORTS.find((n) => n.id === id);
-  const c = jobChar(job, lv, 10, d.name, shop9(boss));
+  // 第110回 T班: 物さし（KIT=shop）の 時は 酒場の 仲間も その 幕 までの 店の 品
+  const c = jobChar(job, lv, 10, d.name, kit === 'shop' ? shopUpTo9(boss) : shop9(boss));
   c.tactics = d.tactics;
   return c;
 }
@@ -212,7 +213,7 @@ export function ch9Allies(boss, lv, partyKey = 'p4', kit = KIT9) {
   // 第94回: 家族の 仲間（家族の キャラを 仲間に 入れた もの。超級職 ＋ ★装備。戦いでは 自動の 仲間 kind 'support'）
   if (P.fam) for (const c of four.filter((x) => !pick.includes(x.job)).slice(0, P.npc)) out.push({ char: c, know: false });
   else if (P.tavern) for (const [id] of NPC9.slice(0, P.npc)) out.push({ char: makeNpcSupportChar(NPC_SUPPORTS.find((n) => n.id === id), lv - 1), know: false });
-  else for (const [id, job] of NPC9.filter(([, j]) => !pick.includes(j)).slice(0, P.npc)) out.push({ char: npcChar(id, job, lv, boss), know: false });
+  else for (const [id, job] of NPC9.filter(([, j]) => !pick.includes(j)).slice(0, P.npc)) out.push({ char: npcChar(id, job, lv, boss, kit), know: false });
   for (const [sp, tac] of MON9.slice(0, P.mon)) {
     const c = monsterChar(sp, lv, 15, 10);
     c.tactics = tac;
@@ -353,7 +354,7 @@ const envNum = (k, d) => (process.env[k] !== undefined && process.env[k] !== '' 
 // flags … リーダーの フラグ（第94回: 先に 取った 音の スピカの ごほうび など。FLAGS=a,b でも）
 // tactics … 人が 動かす キャラの 作戦（第97回: 完全オートの 作戦を えらべる ように。ない ときは バッチリがんばれ）
 //   （第96回 T班: TAC=… でも。SUPTAC=… / supTac … 自動の 仲間 みんなの 作戦）
-export function ch9Run(boss, lv, mode, seed, { log = false, kit = KIT9, party = 'p4', react = envNum('REACT', REACT9), speed = envNum('BSPEED', SPEED9[0]), textSpeed = envNum('TSPEED', SPEED9[1]), flags = (process.env.FLAGS || '').split(',').filter(Boolean), tactics = process.env.TAC || 'balanced', supTac = process.env.SUPTAC || null, list: preList = null, moreHooks = null, onEnd = null, legacy = !!process.env.LEGACY, sameHand = legacy || !!process.env.SAMEHAND, pickLate = legacy || !!process.env.PICKLATE } = {}) {
+export function ch9Run(boss, lv, mode, seed, { log = false, kit = KIT9, party = 'p4', react = envNum('REACT', REACT9), speed = envNum('BSPEED', SPEED9[0]), textSpeed = envNum('TSPEED', SPEED9[1]), flags = (process.env.FLAGS || '').split(',').filter(Boolean), tactics = process.env.TAC || 'balanced', supTac = process.env.SUPTAC || null, list: preList = null, moreHooks = null, onEnd = null, onTick = null, legacy = !!process.env.LEGACY, sameHand = legacy || !!process.env.SAMEHAND, pickLate = legacy || !!process.env.PICKLATE } = {}) {
   // 第100回 V1班: legacy … 前の 物さし（1つの 手で 人 みんなを 動かす・動く 時に オートで 決める）。LEGACY=1 でも。前の 数字の テストが 使う
   const M = MODES9[mode];
   if (!M) throw new Error(`mode: ${mode}`);
@@ -377,7 +378,9 @@ export function ch9Run(boss, lv, mode, seed, { log = false, kit = KIT9, party = 
     e.maxHp = e.hp = Math.round(e.maxHp * k('HPK'));
     e.atk = Math.round(e.atk * k('ATKK'));
     e.mag = Math.round(e.mag * k('MAGK'));
-    if (e.boss) e.speed = (e.speed || 1) * k('SPD');
+    if (e.boss || process.env.SPDALL) e.speed = (e.speed || 1) * k('SPD');
+    // 第110回 T班: DMGK … ボスの ダメージの 倍率（dmgK）に かけて ためす
+    if (e.dmgK > 0) e.dmgK *= k('DMGK');
   }
   let real = 0;
   const n = { duals: 0, aims: 0, guards: 0, lost: 0, breaks: 0, breaths: 0, outs: 0, kept: 0, shares: 0, glows: 0, eats: 0, stops: 0, jumps: 0, teru: 0, asks: 0, rights: 0, wrongs: 0, timeouts: 0, booms: 0, flips: 0, dizzies: 0, early: 0, pochis: 0 };
@@ -389,6 +392,8 @@ export function ch9Run(boss, lv, mode, seed, { log = false, kit = KIT9, party = 
   while (!b.over && real < 30 * 60 * 1000) {
     const evs = b.tick(50);
     real += 50;
+    // 第110回 T班: 1回ごとの ようす（tools/sim-r110.mjs が ボスの 攻撃の 強さを はかる）
+    onTick?.(b, evs);
     for (const e of evs) {
       if (log && (e.t === 'act' || e.t === 'msg')) console.log('  ' + [...(e.lines || []), ...(e.postLines || [])].join(' / '));
       if (e.t !== 'act') continue;

@@ -119,7 +119,9 @@ export function trialConf(m, b = null) {
   const dawn = c.dawn ?? 16;
   return {
     dawn: pick('dawn', dawn), every: pick('every', every),
-    big: c.big ?? 9000, half: c.half ?? 0.5, lose: c.lose ?? true, spicaEvery: c.spicaEvery ?? 3, two: pick('two', c.two ?? 0.5), breath: c.breath || [300, 330],
+    big: c.big ?? 9000, half: c.half ?? 0.5, lose: c.lose ?? true,
+    // 第110回 T班: まっくら（ともしびが 1つも ない）でも darkEvery 回に 1回 夜明けが 進む（0 … 進まない。しくみを 使わない 人も 勝てる ように）
+    darkEvery: c.darkEvery ?? 0, spicaEvery: c.spicaEvery ?? 3, two: pick('two', c.two ?? 0.5), breath: c.breath || [300, 330],
     // 第92回 第2便: 息を すいこんでから いぶきまでに ふつうに 動く 回数（人が 読んで 身を 守る・わける 間）
     bwait: pick('bwait', c.bwait ?? 0),
   };
@@ -396,7 +398,12 @@ function trialTurn(b, c, ev, stuck) {
   if ((c.turns || 1) > 1 && !c.queued) return;
   h.acts++;
   // 夜明けの めもり（ともしびが 1つでも あれば）。大きな ダメージを 与えた 番は もう 1つ
-  const gain = (litAllies(b).length ? 1 : 0) + (h.dmg >= hc.big ? 1 : 0);
+  let lit = litAllies(b).length ? 1 : 0;
+  if (!lit && hc.darkEvery > 0) {
+    h.darkN = (h.darkN || 0) + 1;
+    if (h.darkN % hc.darkEvery === 0) lit = 1;
+  }
+  const gain = lit + (h.dmg >= hc.big ? 1 : 0);
   if (h.dmg >= hc.big) {
     h.bigs++;
     ev.lines.push('（大きな一撃で、夜明けが、ぐっと近づいた！）');

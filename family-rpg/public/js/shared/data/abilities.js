@@ -835,6 +835,9 @@ Object.assign(ABILITIES, R88_ABILITIES);
 // 第88回 G3班: まぼろしの回廊の ライバルの 大技と 前ぶれ（data/rivals-r88.js）
 import { rivalAbilities } from './rivals-r88.js';
 Object.assign(ABILITIES, rivalAbilities());
+// 第110回 T班: 第3部の ボスの 技の 数を かさねる（新しい 物さし。boss-r110.js）
+import { applyBossR110Abilities } from './boss-r110.js';
+applyBossR110Abilities(ABILITIES);
 
 // 攻撃呪文かどうか（魔法剣で使える）
 export function isAttackSpell(id) {

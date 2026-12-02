@@ -1,0 +1,145 @@
+// 第110回 T班: 第3部の ボス 25戦の 数字（新しい 物さし。docs/plan-r110-power.md の 3 と「T班の 実装メモ」）
+//   物さし … 超級職 4人（勇者・大神官・大賢者・ゴッドハンド）・職業Lv10・系統マスター・その ころの 店の いちばん よい 品・新しい 強さの しくみ
+//   （tools/sim-ch9.mjs の KIT=shop・tools/sim-r110.mjs）
+//   攻撃の 上限（物さしの 4人に。会心・弱点 なし の 平均）: 単体 … いちばん HP の 少ない 人の 最大HPの 45% まで・全体 … 1人 30% まで
+//   ここに ある 数は 魔物・技の 表（monsters-c9a.js 〜 monsters-c11d.js・abilities-c9a.js 〜 abilities-c11d.js）に かさねる（monsters.js・abilities.js の さいご）
+//     dmgK … その ボスの ダメージの 倍率（味方への ダメージ ぜんぶ。shared/battle.js の damage）
+//     hp・speed … HP と 行動ゲージの 速さ（もとの 数は 魔物の 表に のこす）
+//     c9a・c10 … など … しくみの 数（大技の 倍率・人数の 表 few・bare・solo）。配列は おきかえ
+//   ab … 技の 数（呪文の base・物理の mult など）
+export const BOSS_R110 = {
+  mon: {
+    // trio
+    c9a_suitoru: { dmgK: { k: 0.1761, few: [1, 1, 1, 1, 1], bare: [0.709, 0.892], solo: 0.879 }, hp: 32340, speed: 3.333, spdK: { solo: 0.45 }, c9a: { few: { atk: [1.4, 0.85, 1.25, 1.4, 1.65], hp: [0.848, 0.6, 0.55, 0.4, 0.4] }, bare: { atk: [1.4, 1.4] }, solo: { atk: 1.4, hp: 0.336 } } },
+    c9a_suikomi: { dmgK: { k: 0.1761, few: [1, 1, 1, 1, 1], bare: [0.709, 0.892], solo: 0.879 }, hp: 4730 },
+    // trial
+    c9a_hoshimori: { dmgK: { k: 0.1612, few: [1, 1, 1, 1, 1], bare: [1, 1], solo: 0.818 }, c9a: { breath: [752, 806], few: { dawn: [9, 11, 13, 25, 11], atk: [1.6, 1.1, 1.2, 1.6, 3.2] }, darkEvery: 2, solo: { dawn: 14, atk: 1.6 }, bare: { atk: [1.6, 1.6] } }, speed: 1.65, spdK: { solo: 0.5 } },
+    // king
+    c9b_dededon: { dmgK: { k: 0.1344, few: [0.892, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.767 }, c9b: { jumpMult: 0.995, few: { atk: [1.9, 1.2, 1.5, 1.9, 2.15] }, bare: { atk: [1.9, 1.9] }, solo: { atk: 1.9, hp: 0.404 } }, hp: 24410, speed: 4.388, spdK: { solo: 0.342 } },
+    c9b_dish_meat: { dmgK: { k: 0.1344, few: [0.892, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.767 }, hp: 1010 },
+    c9b_dish_cake: { dmgK: { k: 0.1344, few: [0.892, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.767 }, hp: 1010 },
+    c9b_dish_soup: { dmgK: { k: 0.1344, few: [0.892, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.767 }, hp: 1010 },
+    // riddle
+    c9c_nazokake: { dmgK: { k: 0.1208, few: [1, 1, 1, 1, 1], bare: [0.449, 0.773], solo: 1 }, hp: 42180, speed: 7.573, spdK: { solo: 0.198 }, c9c: { few: { atk: [1.95, 1.8, 1.85, 1.95, 2.2], hp: [0.636, 0.42, 0.4, 0.33, 0.35] }, bare: { atk: [1.95, 1.95] }, solo: { atk: 1.95, hp: 0.646 } } },
+    // trio2
+    c9c_hikkuri: { c9c: { pochi: { mult: 1.495 }, few: { atk: [1.55, 1.3, 1.4, 1.55, 1.7] }, bare: { atk: [1.55, 1.55] }, solo: { atk: 1.55, hp: 0.259 } }, dmgK: { k: 0.1139, few: [0.944, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.558 }, hp: 64960, speed: 4.43, spdK: { solo: 0.339 } },
+    // mu
+    c9d_mu: { c9d: { doon: { mult: 0.834 }, few: { atk: [1.25, 0.8, 0.85, 1.25, 1.25] }, bare: { atk: [1.25, 1.25] }, solo: { atk: 1.25, hp: 0.37 } }, dmgK: { k: 0.1423, few: [1, 1, 1, 1, 1], bare: [0.632, 0.944], solo: 0.927 }, hp: 13680, speed: 2.19, spdK: { solo: 0.411 } },
+    c9d_mumu: { dmgK: { k: 0.1423, few: [1, 1, 1, 1, 1], bare: [0.632, 0.944], solo: 0.927 }, hp: 8210, speed: 2.19, spdK: { solo: 0.411 } },
+    // tamagon
+    c10r_tamagon: { c10: { drill: { mult: 0.839 }, few: { atk: [1, 1.05, 0.9, 1, 1.25] }, bare: { atk: [1, 1] }, solo: { atk: 1, hp: 0.424 } }, dmgK: { k: 0.0981, few: [1, 1, 1, 1, 1], bare: [0.892, 1], solo: 0.632 }, hp: 35730, speed: 3.584, spdK: { solo: 0.419 } },
+    // mold
+    c10g_mold: { dmgK: { k: 0.1065, few: [1, 1, 1, 1, 1], bare: [1, 1], solo: 1 }, hp: 32400, speed: 3.008, spdK: { solo: 0.399 }, c10: { few: { atk: [1.4, 1.3, 0.85, 1.4, 2.5] }, bare: { atk: [1.4, 1.4], hp: [0.64, 2.018] }, solo: { atk: 1.4, hp: 0.268 } } },
+    // gecko
+    c10b_gecko: { dmgK: { k: 0.0881, few: [1, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 1 }, hp: 24250, speed: 5.254, spdK: { solo: 0.257 }, c10b: { few: { atk: [1.12, 0.62, 0.8, 1.12, 1.4], hp: [1.1, 0.75, 0.75, 0.65, 0.6] }, bare: { atk: [1.12, 1.12] }, solo: { atk: 1.12, hp: 0.404 } } },
+    // owl
+    c10b_owl: { dmgK: { k: 0.0868, few: [1, 1, 1, 1, 1], bare: [0.632, 0.892], solo: 1 }, hp: 7000, speed: 8.96, spdK: { solo: 0.464 }, c10b: { few: { atk: [1.06, 1, 0.85, 1.06, 0.97], hp: [2.2, 0.8, 0.9, 0.71, 0.9] }, bare: { atk: [1.06, 1.06] }, solo: { atk: 1.06, hp: 0.3 } } },
+    c10b_owl_fake: { dmgK: { k: 0.0868, few: [1, 1, 1, 1, 1], bare: [0.632, 0.892], solo: 1 }, hp: 7000, speed: 8.96, spdK: { solo: 0.464 } },
+    // colonel
+    c10c_muscari: { dmgK: { k: 0.0973, few: [1, 1, 1, 1, 1], bare: [0.632, 0.892], solo: 0.503 }, c10c: { bolt: { mult: 1.173 }, few: { atk: [1.05, 0.76, 0.85, 1.05, 1.1] }, bare: { atk: [1.05, 1.05] }, solo: { atk: 1.05, hp: 0.424 } }, hp: 22610, speed: 3.798, spdK: { solo: 0.521 } },
+    // algol
+    c10c_algol: { dmgK: { k: 0.0862, few: [1, 1, 1, 1, 1], bare: [0.67, 0.709], solo: 1 }, c10c: { ring: { mult: 0.807 }, few: { atk: [1.03, 0.77, 0.8, 1.03, 1.15], hp: [1.546, 0.73, 0.7, 0.65, 0.55] }, bare: { atk: [1.03, 1.03] }, solo: { atk: 1.03, hp: 0.375 } }, hp: 34160, speed: 7.578, spdK: { solo: 0.264 } },
+    // gate1
+    c10d_shard: { dmgK: { k: 0.2198, few: [1, 1, 1, 1, 1], bare: [0.597, 0.795], solo: 0.705 }, hp: 30000, speed: 5.2, spdK: { solo: 0.288 }, c10d: { few: { atk: [1, 0.9, 1, 1, 1], hp: [1.98, 0.8, 1, 1, 1.1] }, bare: { atk: [1, 1] }, solo: { atk: 1, hp: 0.509 } } },
+    // gate2
+    c10d_shard_w: { dmgK: { k: 0.282, few: [1, 1, 1, 1, 1], bare: [0.651, 0.795], solo: 0.597 }, hp: 15660, speed: 2.376, spdK: { solo: 0.505 }, c10d: { few: { atk: [1, 0.9, 1, 1, 1], hp: [0.99, 0.8, 1, 1, 1.1] }, bare: { atk: [1, 1] }, solo: { atk: 1, hp: 0.404 } } },
+    // gate3
+    c10d_shard_m: { dmgK: { k: 0.2981, few: [1, 1, 1, 1, 1], bare: [0.73, 0.795], solo: 0.503 }, hp: 20720, speed: 2.08, spdK: { solo: 0.577 }, c10d: { few: { atk: [1, 0.9, 1, 1, 1], hp: [2.568, 0.8, 1, 1, 1.1] }, bare: { atk: [1, 1] }, solo: { atk: 1, hp: 0.44 } } },
+    // gate4
+    c10d_shard_s: { dmgK: { k: 0.3813, few: [1, 1, 1, 1, 1], bare: [0.751, 0.795], solo: 0.503 }, hp: 12160, speed: 1.225, spdK: { solo: 0.857 }, c10d: { few: { atk: [1, 0.85, 1, 1, 1], hp: [1.4, 0.8, 1, 1, 1.1] }, bare: { atk: [1, 1] }, solo: { atk: 1, hp: 0.34 } } },
+    // mirror
+    c10d_mirare: { c10d: { measure: { mult: 1.221 }, few: { atk: [1, 0.66, 0.8, 1, 1.1], hp: [2.319, 0.62, 0.65, 0.6, 0.32] }, bare: { atk: [1, 1] }, solo: { atk: 1 } }, dmgK: { k: 0.0817, few: [1, 1, 1, 1, 1], bare: [0.632, 0.709], solo: 0.892 }, hp: 11200, speed: 4.32, spdK: { solo: 0.417 } },
+    c10d_copy: { dmgK: { k: 0.0817, few: [1, 1, 1, 1, 1], bare: [0.632, 0.709], solo: 0.892 }, hp: 1200 },
+    // beast
+    c11a_beast_head: { c11a: { roar: { mult: 1.097 }, few: { atk: [1.05, 0.85, 1, 1.05, 1.1], hp: [1.5, 0.8, 1, 0.7, 0.85] }, bare: { atk: [1.05, 1.05] }, solo: { atk: 1.05, hp: 0.905 } }, dmgK: { k: 0.3556, few: [1, 1, 1, 1, 1], bare: [0.67, 0.709], solo: 0.842 }, hp: 3140, speed: 1.496, spdK: { solo: 0.652 } },
+    c11a_beast_chest: { dmgK: { k: 0.3556, few: [1, 1, 1, 1, 1], bare: [0.67, 0.709], solo: 0.842 }, hp: 3140, speed: 1.427, spdK: { solo: 0.652 }, c11a: { few: { atk: [1.05, 0.85, 1, 1.05, 1.1], hp: [1.5, 0.8, 1, 0.7, 0.85] }, bare: { atk: [1.05, 1.05] }, solo: { atk: 1.05, hp: 0.905 } } },
+    c11a_beast_tail: { dmgK: { k: 0.3556, few: [1, 1, 1, 1, 1], bare: [0.67, 0.709], solo: 0.842 }, hp: 3140, speed: 1.496, spdK: { solo: 0.652 }, c11a: { few: { atk: [1.05, 0.85, 1, 1.05, 1.1], hp: [1.5, 0.8, 1, 0.7, 0.85] }, bare: { atk: [1.05, 1.05] }, solo: { atk: 1.05, hp: 0.905 } } },
+    // pirate
+    c11a_captain: { dmgK: { k: 0.0751, few: [1, 1, 1, 1, 1], bare: [0.098, 0.632], solo: 1 }, c11a: { anchor: { mult: 0.43 }, few: { atk: [1.12, 0.78, 1, 1.12, 1.15], hp: [1.202, 0.75, 1, 0.68, 0.65] }, bare: { atk: [1.12, 1.12] }, solo: { atk: 1.12 } }, hp: 26010, speed: 4.209, spdK: { solo: 0.435 } },
+    // keeper
+    c11b_keeper: { c11b: { wave: { mult: 1.085 }, few: { atk: [1.05, 0.9, 0.95, 1.05, 1.05], hp: [1.7, 0.95, 0.95, 1.1, 1.25] }, bare: { atk: [1.05, 1.05] }, solo: { atk: 1.05, hp: 1.5 } }, dmgK: { k: 0.2277, few: [1, 1, 1, 1, 1], bare: [0.651, 0.795], solo: 1 }, hp: 18750, speed: 3.968, spdK: { solo: 0.551 } },
+    // oboro
+    c11b_tennin: { dmgK: { k: 0.2261, few: [1, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.813 }, hp: 2100, speed: 2.427, spdK: { solo: 0.587 } },
+    c11b_oboro: { dmgK: { k: 0.2261, few: [1, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.813 }, hp: 15730, speed: 2.555, spdK: { solo: 0.587 }, c11b: { few: { atk: [1, 0.92, 0.95, 1, 1.08], hp: [1.6, 0.97, 0.95, 1, 1.25] }, bare: { atk: [1, 1] }, solo: { atk: 1 } } },
+    // mecha
+    c11c_marm: { c11c: { rocket: { mult: 0.957 }, few: { atk: [1.23, 0.85, 0.9, 1.23, 1.25] }, bare: { atk: [1.23, 1.23] }, solo: { atk: 1.23, hp: 1.682 } }, dmgK: { k: 0.2821, few: [1, 1, 1, 1, 1], bare: [0.632, 0.842], solo: 0.67 }, hp: 9070, speed: 1.515, spdK: { solo: 0.654 } },
+    c11c_mhead: { dmgK: { k: 0.2821, few: [1, 1, 1, 1, 1], bare: [0.632, 0.842], solo: 0.67 }, hp: 10970, speed: 1.423, spdK: { solo: 0.654 }, c11c: { few: { atk: [1.23, 0.85, 0.9, 1.23, 1.25] }, bare: { atk: [1.23, 1.23] }, solo: { atk: 1.23, hp: 1.682 } } },
+    c11c_mleg: { dmgK: { k: 0.2821, few: [1, 1, 1, 1, 1], bare: [0.632, 0.842], solo: 0.67 }, hp: 9070, speed: 1.377, spdK: { solo: 0.654 }, c11c: { few: { atk: [1.23, 0.85, 0.9, 1.23, 1.25] }, bare: { atk: [1.23, 1.23] }, solo: { atk: 1.23, hp: 1.682 } } },
+    // ace
+    c11c_guard: { dmgK: { k: 0.4269, few: [0.892, 1, 1, 1, 1], bare: [0.503, 0.67], solo: 0.162 }, hp: 2410, speed: 1.908, spdK: { solo: 0.708 } },
+    c11c_ace: { c11c: { star: { base: [446, 470] }, moon: { base: [407, 470] }, few: { atk: [0.88, 0.74, 0.95, 0.88, 0.92] }, bare: { atk: [0.88, 0.88] }, solo: { atk: 0.88, hp: 2.384 } }, dmgK: { k: 0.4269, few: [0.892, 1, 1, 1, 1], bare: [0.503, 0.67], solo: 0.162 }, hp: 19260, speed: 2.12, spdK: { solo: 0.708 } },
+    // duo
+    c11d_mirror: { dmgK: { k: 0.1856, few: [1, 1, 1, 1, 1], bare: [0.564, 0.773], solo: 0.632 }, hp: 9950, speed: 2.906, spdK: { solo: 0.568 }, c11d: { few: { atk: [1.3, 0.85, 0.92, 1.3, 1.3] }, bare: { atk: [1.3, 1.3] }, solo: { atk: 1.3, hp: 1.932 } } },
+    c11d_moon: { dmgK: { k: 0.1856, few: [1, 1, 1, 1, 1], bare: [0.564, 0.773], solo: 0.632 }, hp: 9950, speed: 2.906, spdK: { solo: 0.568 }, c11d: { few: { atk: [1.3, 0.85, 0.92, 1.3, 1.3] }, bare: { atk: [1.3, 1.3] }, solo: { atk: 1.3, hp: 1.932 } } },
+    // queen
+    c11d_queen: { dmgK: { k: 0.1865, few: [1, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 1 }, c11d: { shine: { loose: 2.013, held: 0.881 }, few: { atk: [1.2, 0.85, 0.92, 1.2, 1.25], hp: [1.6, 0.85, 0.9, 0.75, 0.95] }, bare: { atk: [1.2, 1.2] }, solo: { atk: 1.2 } }, hp: 28440, speed: 2.735, spdK: { solo: 0.713 } },
+  },
+  ab: {
+    m9t_pochi: { effect: { base: [984, 1060] } },
+    m9t_hose: { effect: { mult: 0.862 } },
+    m9t_bomb: { effect: { base: [660, 720] } },
+    m9h_hoot: { effect: { base: [754, 796] } },
+    m9k_spin: { effect: { mult: 0.831 } },
+    m9k_belly: { effect: { mult: 0.883 } },
+    m9z_tail: { effect: { mult: 0.866 } },
+    m9z_roar: { effect: { base: [1040, 1123] } },
+    m9s_punch: { effect: { mult: 1.566 } },
+    m9s_sandgun: { effect: { mult: 1.046 } },
+    m9m_pat: { effect: { mult: 1.149 } },
+    m9m_bounce: { effect: { mult: 0.8 } },
+    m9m_spin: { effect: { base: [872, 941] } },
+    m10t_flame: { effect: { base: [2049, 2220] } },
+    m10t_steam: { effect: { base: [1358, 1501] } },
+    m10m_cane: { effect: { mult: 1.237 } },
+    m10m_prop: { effect: { base: [1267, 1400] } },
+    m10x_cane: { effect: { mult: 1.281 } },
+    m10x_sand: { effect: { base: [1415, 1572] } },
+    m10o_moon: { effect: { base: [2384, 2531] } },
+    m10o_wing: { effect: { base: [1565, 1690] } },
+    m10k_flash: { effect: { base: [2132, 2279] } },
+    m10k_spark: { effect: { base: [1415, 1519] } },
+    m10y_cold: { effect: { base: [2505, 2666] } },
+    m10y_shard: { effect: { base: [1670, 1787] } },
+    m10d_sd_flash: { effect: { base: [975, 1067] } },
+    m10d_sw_cross: { effect: { mult: 0.84 } },
+    m10d_sd_slash: { effect: { mult: 1.131 } },
+    m10d_sm_wave: { effect: { base: [492, 542] } },
+    m10d_ss_rain: { effect: { base: [395, 427] } },
+    m10d_mr_glare: { effect: { base: [2793, 2953] } },
+    m10d_mr_hands: { effect: { base: [1888, 2011] } },
+    m11b_claw: { effect: { mult: 1.07 } },
+    m11b_pulse: { effect: { base: [604, 647] } },
+    m11b_dust: { effect: { base: [410, 442] } },
+    m11b_sweep: { effect: { mult: 0.81 } },
+    m11p_saber: { effect: { mult: 0.97 } },
+    m11p_cannon: { effect: { base: [1833, 1967] } },
+    m11k_beam: { effect: { base: [976, 1049] } },
+    m11k_bash: { effect: { mult: 1.342 } },
+    m11t_sleeve: { effect: { mult: 1.244 } },
+    m11o_whip: { effect: { mult: 1.41 } },
+    m11r_punch: { effect: { mult: 0.97 } },
+    m11r_grab: { effect: { mult: 1.037 } },
+    m11l_kick: { effect: { mult: 1.084 } },
+    m11h_horn: { effect: { base: [444, 486] } },
+    m11l_stomp: { effect: { mult: 0.753 } },
+    m11u_glare: { effect: { mult: 1.375 } },
+    m11u_whip: { effect: { mult: 1.459 } },
+    m11u_back_o: { effect: { mult: 1.401 } },
+    m11u_back_m: { effect: { mult: 1.45 } },
+    m11q_strike: { effect: { mult: 1.473 } },
+    m10x_tail: { effect: { mult: 1.166 } },
+  },
+};
+
+function merge(t, p) {
+  for (const [k, v] of Object.entries(p)) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && t[k] && typeof t[k] === 'object') merge(t[k], v);
+    else t[k] = v;
+  }
+}
+export function applyBossR110Monsters(MONSTERS) {
+  for (const [sp, v] of Object.entries(BOSS_R110.mon)) if (MONSTERS[sp]) merge(MONSTERS[sp], v);
+}
+export function applyBossR110Abilities(ABILITIES) {
+  for (const [id, v] of Object.entries(BOSS_R110.ab)) if (ABILITIES[id]) merge(ABILITIES[id], v);
+}

@@ -17,6 +17,8 @@ import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
 // 合体技（2人・3人・4人。battle-dual.js）
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
+// 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
+import { eraOn, eraScale } from './data/era-r110.js';
 import { ITEMS } from './data/items.js';
 import { JOBS } from './data/jobs.js';
 import { computeStats, learnedAbilities, penaltyFor, mpCost, weaponOk, comboAllowed, hiraAllowed, battleAbilityOk } from './stats.js';
@@ -342,6 +344,8 @@ export class Battle {
     this.enemyMod = opts.enemyMod || null; // 敵の 強さを かえる（宝の洞窟）
     // 設定の「敵の強さ」（1・1.2・1.5・2倍。data/difficulty.js）。とちゅうで 来る 魔物にも かける
     this.enemyRate = ENEMY_RATES.includes(opts.enemyRate) ? opts.enemyRate : 1;
+    // 第110回 T班: 第1部・第2部の ボスと フィールドの 魔物の 倍率を かけるか（第3部の ボス戦・人の いない 戦いは かけない。data/era-r110.js）
+    this.eraOn = eraOn(this.allies, opts.enemies, MONSTERS);
     this.addEnemies(opts.enemies || []);
     // 第38回 C: バフが 3回行動に なった ぶん、強い ボスの ダメージを 少し へらす（data/boss-r38.js）
     this.bossDmg = bossDmgRate(opts.enemies);
@@ -402,6 +406,11 @@ export class Battle {
     for (const sp of list) {
       const m = enemyFromSpecies(sp);
       if (this.enemyMod) this.enemyMod(m);
+      if (this.eraOn) eraScale(m);
+      // 第110回 T班: 第3部の ボスの ダメージの 倍率（dmgK）が 人数の 表の 時は、この 戦いの 人数で 1つに 決める（dmgKFor）
+      if (m.dmgK && typeof m.dmgK === 'object') m.dmgK = dmgKFor(m.dmgK, this.allies);
+      // 第110回 T班: 人数で かわる 速さの 倍率（data/boss-r110.js の spdK。ひとりの 時は ボスを おそく など）
+      if (m.spdK && typeof m.spdK === 'object') m.speed = (m.speed || 1) * dmgKFor(m.spdK, this.allies);
       // 敵の 強さ（ハードなど）: はじめの 魔物も、仲間を呼ぶ・ボスが 呼んだ 手下も おなじ 倍率
       if (this.enemyRate > 1) strengthenEnemy(m, this.enemyRate);
       const total = (counts[sp] || 0) + (used[sp] || 0);
@@ -1954,6 +1963,8 @@ export class Battle {
     dmg = c10aTaken(this, c, t, dmg, info, ev);
     // 第38回 B: 与える ダメージの 倍率（職業の試練の 師しょうのまぼろし。プレイヤーの 技を 使う ので 弱める。battle-trial.js）
     if (c?.dmgRate > 0 && c.side !== t.side && dmg > 0) dmg = Math.max(1, Math.round(dmg * c.dmgRate));
+    // 第110回 T班: 第3部の ボスの ダメージの 倍率（魔物の 表の dmgK。新しい 物さしで 合わせた。人数の 表〈few・bare・solo〉とは べつに かかる）
+    if (c?.dmgK > 0 && c.side === 'enemy' && t.side === 'ally' && dmg > 0) dmg = Math.max(1, Math.round(dmg * c.dmgK));
     // 第110回 P班: 職業レベルの ボーナス（job-bonus.js）… 受ける ダメージへり（弱点の ダメージは calcPhys・calcMagic の jbWeak）
     if (t.jb?.guard > 0 && c?.side !== t.side && dmg > 0) dmg = Math.max(1, Math.round(dmg * (1 - t.jb.guard)));
     // 天才しせつ管理者の 予兆保全: 敵の 大技の ダメージが 小さく なる（jobs.js の passive.foresee）
@@ -2735,6 +2746,18 @@ export function allyFromCharacter(char, init = {}) {
   };
 }
 
+// 第110回 T班: 人数で かわる ダメージの 倍率（data/boss-r110.js の dmgK: { k, few: [1人, 2人, 3人, 4人, 5人], bare: [2人, 3人], solo }）
+//   k × 人数の 倍率。人数の 数え方は battle-c9a.js の pickPeople と 同じ（solo … 仲間なしの ひとり → bare … 仲間なしの 人 2人・3人 → few … 家族の キャラの 数）
+export function dmgKFor(d, allies) {
+  const al = (allies || []).filter((a) => a.kind !== 'guest');
+  const players = al.filter((a) => a.kind === 'player').length;
+  let r = 1;
+  if (al.length === 1 && d.solo != null) r = d.solo;
+  else if (al.length >= 2 && al.length <= 3 && al.every((a) => a.kind === 'player') && Array.isArray(d.bare)) r = d.bare[al.length - 2] ?? 1;
+  else if (Array.isArray(d.few)) r = d.few[Math.max(1, Math.min(5, players || 4)) - 1] ?? 1;
+  return (d.k ?? 1) * r;
+}
+
 export function enemyFromSpecies(sp) {
   const m = MONSTERS[sp];
   if (!m) throw new Error('unknown monster ' + sp);
@@ -2743,6 +2766,7 @@ export function enemyFromSpecies(sp) {
     name: m.name, baseName: m.name, letter: '',
     lv: m.lv, maxHp: m.hp, hp: m.hp, maxMp: m.mp || 0, mp: m.mp || 0,
     atk: m.str, dfn: m.def, agi: m.agi, mag: m.mag || 0, healPow: m.mag || 0,
+    dmgK: m.dmgK || 0, spdK: m.spdK || null,
     resist: { ...(m.resist || {}) }, race: m.race, metal: !!m.metal, flying: !!m.flying, boss: !!m.boss,
     turns: m.turns || 1, size: m.size,
     // こうどうゲージの とくべつな 速さ（ボスは ATB.boss。monsters の speed が あれば そちら）
