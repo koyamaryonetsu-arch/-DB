@@ -72,7 +72,18 @@ var COMPANY_ALIASES_ = [
   [/イオンシネマ|イオンエンターテイメント/i, 'イオンシネマズ'],
   [/東急レクリエーション|東レク/, '東急レクリエーション']
 ];
-var CATEGORY_LIST = ['新規工事', '更新案件', '修理', 'メンテナンス', '点検', '改修', 'その他'];
+// 種別（2026-12-02 見直し。アプリの lib/categories.mjs と同じ）。メモ（社内のメモ）は AI は選ばない
+var CATEGORY_LIST = ['空調更新', '改修', '不具合', '保守', '点検', 'その他'];
+var CATEGORY_RENAME_ = { '新規工事': '空調更新', '更新案件': '空調更新', '修理': '不具合', 'メンテナンス': '保守', 'タスク': 'メモ' };
+var CATEGORY_RULES_TEXT = [
+  '種別の決まり:',
+  '・空調更新: 空調機・室外機・熱源（GHP・チラーなど）を入れ替える・新しく付ける工事（空調の更新）',
+  '・改修: 空調更新以外の工事。換気の改善・ダクトや制御の改修・設備の移設や増設など',
+  '・不具合: 故障・不具合の修理。冷えない・暖まらない・異音・水漏れ・停止・エラーなど、症状がはっきりしているもの',
+  '・保守: 決まった時期の保守・メンテナンス（定期点検・フィルター清掃・保守契約の作業など）',
+  '・点検: 不具合の内容がはっきりしておらず「とりあえず見てほしい」という依頼だけ',
+  '・その他: 上のどれにも当てはまらないもの（見積りだけ・書類だけ・相談など）'
+].join('\n');
 // 菱熱工業（受注側）メンバー。R担当者はこのリストの苗字のみ許可（客先担当者との取り違え防止）
 var RYONETSU_MEMBERS = ['小山', '細萱', '大和', '山口', '金子', '若山', '伊藤', '藤村', '山本'];
 // 菱熱工業メンバー（内部）の差出人ヒント。ここからのメールは進捗報告の可能性が高い
@@ -494,6 +505,8 @@ function normalizeCompany_(v) {
   return v;
 }
 function normalizeCategory_(v) {
+  v = String(v || '').trim();
+  if (CATEGORY_RENAME_[v]) v = CATEGORY_RENAME_[v];   // 前の名前（修理など）で答えた時も今の名前に
   for (var i = 0; i < CATEGORY_LIST.length; i++) if (CATEGORY_LIST[i] === v) return v;
   return 'その他';
 }
@@ -565,7 +578,7 @@ function parseEmailCases_(emailText, opts) {
     '各案件の項目:',
     '- theater: 劇場名（正式な書き方に寄せる。例「TOHOシネマズ 日比谷」「109シネマズ 川崎」）。company: 次のいずれか（なければ原文）' + JSON.stringify(COMPANY_LIST) + '。' + COMPANY_HINT,
     '- intent: "new"＝新しい依頼・新しい仕事 / "progress"＝すでにある仕事の進み具合（日程・見積り提出・完了報告など）',
-    '- title: 案件名＝「どこで・どうなった（何をする）」だけ。20字以内。劇場名・会社名・日付・人の名前・「〜の件」「対応」は入れない（例: シアター7空調機冷えない・SCR3 GHP更新工事・ロビートイレ天井水漏れ）。category: 次のいずれか ' + JSON.stringify(CATEGORY_LIST) + '。content: その案件の要点1〜3文（ほかの案件の話は入れない）',
+    '- title: 案件名＝「どこで・どうなった（何をする）」だけ。20字以内。劇場名・会社名・日付・人の名前・「〜の件」「対応」は入れない（例: シアター7空調機冷えない・SCR3 GHP更新工事・ロビートイレ天井水漏れ）。category: 次のいずれか ' + JSON.stringify(CATEGORY_LIST) + '（' + CATEGORY_RULES_TEXT.replace(/\n/g, ' ') + '）。content: その案件の要点1〜3文（ほかの案件の話は入れない）',
     '- received_date: その案件の依頼の日 YYYY-MM-DD（分からなければ空文字）',
     '- r_person: 菱熱工業の担当（次のリストの苗字と一致する時だけ。無ければ空文字）' + membersText_() + '。tc_person: 客先（劇場・運営会社）の担当の苗字（菱熱工業の人は入れない）。敬称は付けない',
     '- progress: survey_date=現地調査の日 / quote_date=見積書の提出日 / work_start_date=作業・工事の開始日 / work_end_date=作業・工事の完了日（YYYY-MM-DD。無ければ空文字）。',
@@ -854,9 +867,9 @@ function sharedKeywords_(mailKw, rowKw) {
   var all = mailKw.filter(function (w) { return rowKw.indexOf(w) !== -1; });
   return { all: all, specific: all.filter(function (w) { return !KW_GENERIC_[w]; }) };
 }
-// 工事の話か（新規工事・更新・改修・入替など）
+// 工事の話か（空調更新・改修・入替など）
 function isConstructionTalk_(p, emailText) {
-  if (/^(新規工事|更新案件|改修)$/.test(String(p.category || ''))) return true;
+  if (/^(空調更新|改修|新規工事|更新案件)$/.test(String(p.category || ''))) return true;
   return /工事|更新|改修|入替|入れ替え|リニューアル|施工|着工|竣工/.test(String(p.title || '') + String(p.content || ''));
 }
 
