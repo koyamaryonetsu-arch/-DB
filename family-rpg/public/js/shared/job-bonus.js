@@ -1,0 +1,277 @@
+// 第110回 P班: 職業レベルの ボーナス（docs/plan-r110-power.md の 2）
+//
+// ・職業の レベルアップで、その レベルで 技を 覚えない 時に、その 職業の「のびる 物」（GROWTH。3〜4つ）の 1つに 1だん。
+//   のびる 物は レベルの じゅんに 回して 割りあてる（技を 覚えない 1つめの レベル → 1つめの 物 …）。
+//   ふつうの 強さ（HP・力 など）は 1だんで 倍率 +1%（stats.js の computeStats）。見えない 値は HIDDEN の step。
+// ・効く 条件（その ボーナスを もらった 時の 職業Lv で 決まる）:
+//   Lv2〜5 で もらった 分（rank）… 今の 職業が その 職業と 同じ ランク（tier）の 時に 効く
+//   Lv6〜 で もらった 分（line）… 今の 職業が その 職業の 系統（その 職業 自身と、その 職業を もとに なれる 上の 職業 ぜんぶ。
+//     jobAncestry の 逆）の 時に 効く。同じ 職業に ついて いる 時は 両方 効く
+// ・1つの 値ごとの 上限（STAT_CAP・HIDDEN の cap）。
+// ・セーブの 形は かえない（char.jobs の lv から 計算）。前の JOB_BOOST・perLv・jobUpStats の かわり
+// ・見えない 値が 戦いで 効く 所: shared/battle.js（allyFromCharacter の jb・calcPhys・magicHit・heal・tryStatus・damage・
+//   speedMult・行動の おわりの MP回復・revive）と stats.js の mpCost（呪文・特技の 消費MP）
+import { JOBS, JOB_TOP_LEVEL, jobAncestry } from './data/jobs.js';
+import { jobTopCap } from './data/job-trials.js';
+import { ABILITIES } from './data/abilities.js';
+
+// ふつうの 強さ（1だん ＝ 倍率 +1%）
+export const STAT_STEP = 0.01;
+export const GROW_STATS = ['hp', 'mp', 'str', 'def', 'agi', 'mag', 'heal'];
+// 1つの 強さの 上限（倍率 +X）。はかって 決めた（docs/plan-r110-power.md の P班の 実装メモ）
+export const STAT_CAP = 0.3;
+export const STAT_LABEL = { hp: '最大HP', mp: '最大MP', str: '力', def: '身の守り', agi: '素早さ', mag: '攻撃魔力', heal: '回復魔力' };
+
+// 見えない 値（step … 1だん・cap … 上限。どちらも 0〜1 の わりあい）
+//   name … 画面の 名前 / pt … 画面で「％」の 前に つける 数（1だんの 見せ方）
+export const HIDDEN = {
+  crit: { name: '会心の出やすさ', step: 0.005, cap: 0.15 },
+  spellCrit: { name: '呪文の会心（魔力の暴走）', step: 0.005, cap: 0.15 },
+  inflict: { name: '状態異常をかける率', step: 0.01, cap: 0.3 },
+  ward: { name: '状態異常にかからない率', step: 0.01, cap: 0.4 },
+  spellHeal: { name: '呪文の回復量', step: 0.01, cap: 0.3 },
+  skillHeal: { name: '特技の回復量', step: 0.01, cap: 0.3 },
+  spellMp: { name: '呪文の消費MPへり', step: 0.01, cap: 0.25 },
+  skillMp: { name: '特技の消費MPへり', step: 0.01, cap: 0.25 },
+  evade: { name: '攻撃をかわす率', step: 0.005, cap: 0.1 },
+  guard: { name: '受けるダメージへり', step: 0.005, cap: 0.1 },
+  speed: { name: '行動ゲージのはやさ', step: 0.005, cap: 0.1 },
+  mpRegen: { name: '行動ごとのMP回復（最大MPの）', step: 0.002, cap: 0.03 },
+  revive: { name: '生き返らせた時のHP', step: 0.02, cap: 0.5 },
+  weak: { name: '弱点をついた時のダメージ', step: 0.01, cap: 0.2 },
+};
+export const HIDDEN_KEYS = Object.keys(HIDDEN);
+// 呪文の 会心（魔力の暴走）の ダメージの 倍率
+export const SPELL_CRIT_MULT = 1.5;
+// ランクの ボーナスに なる レベル（これ いかは rank、これより 上は line）
+export const RANK_LV = 5;
+
+// 値の 名前・1だん・上限
+export function bonusName(k) {
+  return STAT_LABEL[k] || HIDDEN[k]?.name || k;
+}
+export function stepOf(k) {
+  return HIDDEN[k]?.step ?? STAT_STEP;
+}
+export function capOf(k) {
+  return HIDDEN[k]?.cap ?? STAT_CAP;
+}
+// 画面に 出す 数（+1% / +0.5% / +0.2%）
+export function fmtBonus(k, v) {
+  const p = Math.round(v * 1000) / 10;
+  return `+${p}%`;
+}
+
+// ───── のびる 物（職業ごと。3〜4つ）─────
+// 目立つ 職業は 手で 決める（[得意な 強さ, 見えない 値, 得意な 強さ, 見えない 値] の じゅん。のこりは 自動）
+export const GROWTH_HAND = {
+  // 基本職
+  warrior: ['str', 'crit', 'def', 'guard'],
+  monk: ['agi', 'crit', 'str', 'speed'],
+  priest: ['heal', 'spellHeal', 'mp', 'revive'],
+  mage: ['mag', 'spellCrit', 'mp', 'spellMp'],
+  performer: ['agi', 'skillHeal', 'mp', 'evade'],
+  jester: ['agi', 'inflict', 'evade'],
+  // 上級職
+  battlemaster: ['str', 'crit', 'hp', 'skillMp'],
+  paladin: ['def', 'ward', 'hp', 'guard'],
+  magic_knight: ['str', 'weak', 'mag', 'skillMp'],
+  pirate: ['str', 'crit', 'hp', 'inflict'],
+  holyfist: ['str', 'skillHeal', 'heal', 'crit'],
+  ninja: ['agi', 'evade', 'str', 'speed'],
+  tamer: ['str', 'inflict', 'hp', 'crit'],
+  sage: ['mag', 'spellMp', 'heal', 'mpRegen'],
+  superstar: ['agi', 'skillHeal', 'heal', 'evade'],
+  fortune: ['mag', 'inflict', 'mp', 'weak'],
+  samurai: ['str', 'crit', 'agi', 'speed'],
+  // 超級職（物さしの 4人 ほか）
+  hero: ['str', 'crit', 'hp', 'ward'],
+  high_priest: ['heal', 'spellHeal', 'mp', 'mpRegen'],
+  daikenja: ['mag', 'spellMp', 'heal', 'weak'],
+  god_hand: ['str', 'crit', 'agi', 'skillMp'],
+  archmage: ['mag', 'spellCrit', 'mp', 'weak'],
+  dragon_knight: ['str', 'crit', 'hp', 'guard'],
+  guardian: ['def', 'guard', 'hp', 'ward'],
+  summoner: ['mag', 'weak', 'heal', 'mpRegen'],
+  magic_swordsman: ['str', 'weak', 'agi', 'crit'],
+  monster_master: ['str', 'inflict', 'hp', 'ward'],
+  star_diva: ['heal', 'skillHeal', 'agi', 'evade'],
+  sword_master: ['str', 'crit', 'agi', 'evade'],
+  shogun: ['str', 'crit', 'def', 'guard'],
+};
+
+// 職業の 型で 決める 見えない 値（得意な 強さ → [1つめ, 2つめ]）
+const TYPE_HIDDEN = {
+  str: ['crit', 'skillMp'],
+  def: ['guard', 'ward'],
+  agi: ['evade', 'speed'],
+  mag: ['spellCrit', 'weak'],
+  heal: ['spellHeal', 'mpRegen'],
+  hp: ['guard', 'crit'],
+  mp: ['spellMp', 'mpRegen'],
+};
+const TYPE_KEYS = ['str', 'def', 'agi', 'mag', 'heal'];
+
+// 技の 中みを ならべる（いくつかの こうかの 技は parts も）
+function effParts(e) {
+  if (!e) return [];
+  return [e, ...(e.parts || []).flatMap(effParts)];
+}
+// その 職業の 技の かたむき（状態異常・特技の 回復・生き返り・呪文の 数）
+function skillShape(j) {
+  const out = { n: 0, status: 0, skillHeal: 0, revive: 0, spells: 0, atkSpells: 0 };
+  for (const [, id] of j.learn || []) {
+    const a = ABILITIES[id];
+    if (!a) continue;
+    out.n++;
+    const spell = a.kind === 'spell' || a.spellLike;
+    if (spell) out.spells++;
+    for (const e of effParts(a.effect)) {
+      if (e.type === 'status' || e.status) out.status++;
+      if ((e.type === 'heal' || e.type === 'regen') && !spell) out.skillHeal++;
+      if (e.type === 'revive') out.revive++;
+      if (e.type === 'magic' && spell) out.atkSpells++;
+    }
+  }
+  return out;
+}
+
+// 得意な 強さ（1〜2つ）: perLv（前の ずっと残る ボーナス。職業ごとに 手で 決めた 得意な 物）の 大きい じゅん。ない 時は mods
+function favStats(j) {
+  const per = Object.entries(j.perLv || {}).filter(([k, v]) => GROW_STATS.includes(k) && v > 0).sort((a, b) => b[1] - a[1] || GROW_STATS.indexOf(a[0]) - GROW_STATS.indexOf(b[0]));
+  if (per.length) {
+    const out = [per[0][0]];
+    if (per[1] && per[1][1] >= per[0][1] * 0.5) out.push(per[1][0]);
+    return out;
+  }
+  const m = j.mods || {};
+  const s = [...GROW_STATS].sort((a, b) => (m[b] || 0) - (m[a] || 0) || GROW_STATS.indexOf(a) - GROW_STATS.indexOf(b));
+  return (m[s[1]] || 0) >= 1.15 ? s.slice(0, 2) : s.slice(0, 1);
+}
+
+// 自動で 決める（職業の 型 ＝ mods の いちばん 高い 強さ・技の かたむき）
+export function autoGrowth(id) {
+  const j = JOBS[id];
+  if (!j) return [];
+  const m = j.mods || {};
+  const fav = favStats(j);
+  const types = [...TYPE_KEYS].sort((a, b) => (m[b] || 0) - (m[a] || 0) || TYPE_KEYS.indexOf(a) - TYPE_KEYS.indexOf(b));
+  const top = types[0], second = types[1];
+  const h1 = TYPE_HIDDEN[top][0];
+  // 2つめ: 2ばんめに 高い 強さが 近ければ その 型の 1つめ。そう で なければ 同じ 型の 2つめ
+  let h2 = (m[second] || 0) >= (m[top] || 0) - 0.1 && (m[second] || 0) >= 1.1 ? TYPE_HIDDEN[second][0] : TYPE_HIDDEN[top][1];
+  // 技の かたむきで かえる
+  const sh = skillShape(j);
+  if (sh.revive && top === 'heal') h2 = 'revive';
+  else if (sh.status >= 3 || (sh.n && sh.status / sh.n >= 0.3)) h2 = 'inflict';
+  else if (sh.skillHeal >= 3 || (sh.skillHeal >= 2 && top !== 'agi' && top !== 'str')) h2 = 'skillHeal';
+  else if (top === 'mag' && sh.n && sh.spells / sh.n >= 0.6 && (m.mp || 0) >= 1.2) h2 = 'spellMp';
+  if (h2 === h1) h2 = TYPE_HIDDEN[top][1] === h1 ? TYPE_HIDDEN[top][0] : TYPE_HIDDEN[top][1];
+  const out = [fav[0], h1];
+  if (fav[1]) out.push(fav[1]);
+  out.push(h2);
+  return [...new Set(out)];
+}
+
+const growCache = new Map();
+// その 職業の のびる 物（3〜4つ。手で 決めた 物が あれば そちら）
+export function growthOf(id) {
+  if (growCache.has(id)) return growCache.get(id);
+  const g = (GROWTH_HAND[id] || autoGrowth(id)).filter((k) => GROW_STATS.includes(k) || HIDDEN[k]);
+  growCache.set(id, g);
+  return g;
+}
+
+// ───── もらえる レベル ─────
+const grantCache = new Map();
+// その 職業の ボーナスの 表: [{ lv, key, scope: 'rank'|'line' }]（Lv2〜その 職業の 上限（jobTopCap）の、技を 覚えない レベル）
+export function jobGrants(id) {
+  if (grantCache.has(id)) return grantCache.get(id);
+  const j = JOBS[id];
+  const out = [];
+  if (j) {
+    const learnLv = new Set((j.learn || []).map(([l]) => l));
+    const g = growthOf(id);
+    let k = 0;
+    // その 職業の いちばん 上の レベルまで（超級職から 上は 職業の試練で Lv25。ほかは Lv10）
+    for (let lv = 2; lv <= jobTopCap(id); lv++) {
+      if (learnLv.has(lv) || !g.length) continue;
+      out.push({ lv, key: g[k % g.length], scope: lv <= RANK_LV ? 'rank' : 'line' });
+      k++;
+    }
+  }
+  grantCache.set(id, out);
+  return out;
+}
+// その 職業レベルで もらう 物（技を 覚える レベルは null）
+export function grantAt(id, lv) {
+  return jobGrants(id).find((g) => g.lv === lv) || null;
+}
+
+// ボーナスが 効くか（src … もらった 職業 / cur … 今の 職業 / scope）
+export function grantApplies(src, cur, scope) {
+  const S = JOBS[src], C = JOBS[cur];
+  if (!S || !C) return false;
+  if (scope === 'rank') return (S.tier || 0) === (C.tier || 0);
+  return jobAncestry(cur).has(src);
+}
+
+const zero = () => ({});
+// 今 効いて いる ボーナス（char … { job, jobs }。cur … 今の 職業 ＝ ちがう 職業の プレビューにも 使う）
+//   { total: {key: 値（上限まで）}, rank: {key: 値}, line: {key: 値}, raw: {key: 上限の 前} }
+const bonusCache = new Map();
+export function jobBonus(char, cur = char?.job) {
+  const jobs = char?.jobs || {};
+  if (!JOBS[cur]) return { total: zero(), rank: zero(), line: zero(), raw: zero() };
+  let sig = cur;
+  for (const [jid, info] of Object.entries(jobs)) if ((info?.lv || 1) > 1) sig += `|${jid}:${info.lv}`;
+  const hit = bonusCache.get(sig);
+  if (hit) return hit;
+  const rank = {}, line = {}, raw = {};
+  for (const [jid, info] of Object.entries(jobs)) {
+    const lv = Math.min(JOB_TOP_LEVEL, Math.floor(info?.lv || 1));
+    if (lv < 2 || !JOBS[jid]) continue;
+    const okRank = grantApplies(jid, cur, 'rank');
+    const okLine = grantApplies(jid, cur, 'line');
+    if (!okRank && !okLine) continue;
+    for (const g of jobGrants(jid)) {
+      if (g.lv > lv) break;
+      const ok = g.scope === 'rank' ? okRank : okLine;
+      if (!ok) continue;
+      const box = g.scope === 'rank' ? rank : line;
+      const st = stepOf(g.key);
+      box[g.key] = (box[g.key] || 0) + st;
+      raw[g.key] = (raw[g.key] || 0) + st;
+    }
+  }
+  const total = {};
+  for (const [k, v] of Object.entries(raw)) total[k] = Math.min(capOf(k), round6(v));
+  const out = { total, rank: roundAll(rank), line: roundAll(line), raw: roundAll(raw) };
+  if (bonusCache.size > 4000) bonusCache.clear();
+  bonusCache.set(sig, out);
+  return out;
+}
+const round6 = (v) => Math.round(v * 1e6) / 1e6;
+function roundAll(o) {
+  for (const k of Object.keys(o)) o[k] = round6(o[k]);
+  return o;
+}
+
+// 見えない 値だけ（戦いの jb。0 の 物も 入れる）
+export function hiddenBonus(char, cur = char?.job) {
+  const t = jobBonus(char, cur).total;
+  const out = {};
+  for (const k of HIDDEN_KEYS) out[k] = t[k] || 0;
+  return out;
+}
+
+// 次の 職業Lv で ふえる 物（{ lv, key, scope, step, capped } / 技を 覚える 時は { lv, skill: true } / 上限の 時は null）
+export function nextGrant(char, id = char?.job, topLv = JOB_TOP_LEVEL) {
+  const lv = Math.max(1, Math.floor(char?.jobs?.[id]?.lv || 1));
+  const nl = lv + 1;
+  if (!JOBS[id] || nl > topLv) return null;
+  const g = grantAt(id, nl);
+  if (!g) return { lv: nl, skill: true };
+  const t = jobBonus(char, id).raw;
+  return { ...g, step: stepOf(g.key), capped: (t[g.key] || 0) >= capOf(g.key) - 1e-9 };
+}

@@ -55,7 +55,8 @@ test('r87c: 物理の 職業 19こは、めやすの レベルで いちばん M
     const { st, sk } = measure(id);
     const top = Math.max(...sk.map((s) => s.mp));
     const n = st.maxMp / top;
-    assert.ok(n >= 4 && n < 5, `${JOBS[id].name}: MP ${st.maxMp} ÷ ${top} = ${n.toFixed(2)}回`);
+    // 第110回 P班: 職業Lv の のび（JOB_BOOST）が なくなり、MP の 倍率が 1.0 の 職業（鉄道員・小学生・料理人）は 3.7回。3.5回 いじょう
+    assert.ok(n >= 3.5 && n < 5, `${JOBS[id].name}: MP ${st.maxMp} ÷ ${top} = ${n.toFixed(2)}回`);
   }
 });
 
@@ -80,7 +81,8 @@ test('r87c: 看板の 技は、1体が 相手でも その 職業の 攻撃の �
     for (const s of sk.slice(0, -1)) {
       if (!s.e) continue;
       assert.ok(sig.e >= s.e, `${JOBS[id].name}: 看板「${sig.name}」${sig.e} ＜「${s.name}」${s.e}`);
-      if ((s.target === 'enemy') === (sig.target === 'enemy')) assert.ok(sig.e >= s.e * 1.1, `${JOBS[id].name}: 看板「${sig.name}」${sig.e} は「${s.name}」${s.e} の 1.1倍 いじょう`);
+      // 第110回 P班: 職業Lv の のび（JOB_BOOST）が なくなり、力と 魔力の つりあいが かわった（れん金術師 36:32 → 32:30）。1.05倍 いじょう
+      if ((s.target === 'enemy') === (sig.target === 'enemy')) assert.ok(sig.e >= s.e * 1.05, `${JOBS[id].name}: 看板「${sig.name}」${sig.e} は「${s.name}」${s.e} の 1.05倍 いじょう`);
     }
   }
 });

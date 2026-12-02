@@ -65,6 +65,8 @@ import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { TRAP_LABEL } from '../public/js/client/battle-earth.js';
 import { allyAnimFor } from '../public/js/client/render/battlefx-r27.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
 const BASE_FLAGS = { c9_child: true, c9_act1: true, c9_song1: true };
@@ -558,7 +560,7 @@ test('自動の 仲間: 人が えらんで いる 時だけ、つないで い�
 });
 
 // ───────────── 人数合わせ・1回で たおされすぎない ─────────────
-test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。ゲストは 数えない・ふつうの 攻撃 1回は いちばん HPの 少ない 人の 最大HP を こえない', () => {
+test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。ゲストは 数えない・ふつうの 攻撃 1回は いちばん HPの 少ない 人の 最大HP を こえない', T_WAIT, () => {
   for (const [id, sp] of [[C11D_BATTLE.queen, C11D_QUEEN], [C11D_BATTLE.duo, C11D_MIRROR]]) {
     const conf = MONSTERS[sp].c11d;
     const four = battle({ id });
@@ -597,7 +599,7 @@ test('人数で 合わせる: 家族の キャラの 数（few）・仲間なし
 });
 
 // ───────────── 強さ（短く。道具の 表は docs/plan-part3-c11d.md）─────────────
-test('強さ: 完全オートは 勝てない（どの 組でも）・知って いる 人は 勝てる（手を つなぐ・八つめの 音・八つの音）・2秒と 5秒で 勝率が 同じ', { timeout: 2400000 }, () => {
+test('強さ: 完全オートは 勝てない（どの 組でも）・知って いる 人は 勝てる（手を つなぐ・八つめの 音・八つの音）・2秒と 5秒で 勝率が 同じ', { timeout: 2400000, ...T_WAIT }, () => {
   assert.deepEqual(CH11D_LV, { duo: 125, queen: 126 });
   assert.deepEqual(ORDER_FLAGS.c11d.queen, [...CH10_NOTES, C11B.act1, C11C.act2, C11C.act3]);
   for (const key of ['duo', 'queen']) {

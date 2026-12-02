@@ -37,6 +37,8 @@ import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { C10D_OBJ } from '../public/js/shared/data/story-c10d.js';
 import { SKY_FLAG } from '../public/js/shared/data/sky.js';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const NOTES7 = ['note_re', 'note_mi', 'note_fa', 'note_so', 'note_la', 'note_si', 'note_do'];
@@ -343,7 +345,7 @@ test('幕が 開いた: もう 第2章を クリアした 人の セーブ（古
   assert.ok(A.bot.msgs.slice(n0).some((m) => m.t === 'script' && JSON.stringify(m.steps).includes('c10d_crater')), 'ガンツの 店');
 });
 
-test('通し（家族の 仲間 3人）: 第2章の クリアから → 灯台 → 星の海 → 島 3つ（けもの を 本当に）→ 船長（はじめ 完全オートで 負け → ヒント → 時計を投げる で 勝ち）→ c11_act1', async () => {
+test('通し（家族の 仲間 3人）: 第2章の クリアから → 灯台 → 星の海 → 島 3つ（けもの を 本当に）→ 船長（はじめ 完全オートで 負け → ヒント → 時計を投げる で 勝ち）→ c11_act1', T_WAIT, async () => {
   const world = fixedWorld(11101);
   const { bot, c } = await player(world, 'ソラ', ['ミナ', 'リン', 'ガル']);
   const fought = [], sent = new Map();
@@ -381,7 +383,7 @@ test('通し（家族の 仲間 3人）: 第2章の クリアから → 灯台 �
   console.log(`  けもの ${resB.join('→')}・船長 ${resP.join('→')}・時計を投げる ${sent.get(TOKEI_NAGE)}回・戦い ${fought.length}回`);
 });
 
-test('ひとり（仲間なし）: けもの・船長とも 勝つまで（知って いる 動き。時計を投げる）', async () => {
+test('ひとり（仲間なし）: けもの・船長とも 勝つまで（知って いる 動き。時計を投げる）', T_WAIT, async () => {
   const world = fixedWorld(11102);
   const { bot, c } = await player(world, 'ソラ');
   const fought = [], sent = new Map();

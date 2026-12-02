@@ -610,6 +610,8 @@ test('第83回 A と B: 軍師（ほう神の大軍師）と じごく先生が 
     const b = new Battle({ rng: makeRng(seed), allies: [{ char: mk('p1', 'ヒナ', 'jigoku_sensei'), controller: 's1' }, { char: mk('p2', 'ソラ', 'hoshin_gunshi'), controller: 's2' }], enemies: ['rockman', 'skeleton'], canFlee: true });
     for (const e of b.enemies) { e.actions = [{ w: 1, id: 'm_nothing' }]; e.hp = e.maxHp = 50000; }
     for (const a of b.allies) a.mp = a.maxMp = 999;
+    // 第110回 P班: 作戦・かばう の しくみを 見る ので、職業レベルの ボーナスの 見えない 値（受ける ダメージへり など）は 0
+    for (const a of b.allies) a.jb = null;
     return { b, me: b.allies[0], gs: b.allies[1] };
   };
   const cmdOf = (b, a, cmd, who) => {

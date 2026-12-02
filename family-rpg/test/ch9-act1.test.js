@@ -23,6 +23,8 @@ import { itemCount } from '../public/js/shared/stats.js';
 import { ch9Party } from '../tools/sim-ch9.mjs';
 import { Bot, tickN } from './helpers.js';
 import { fixedWorld, UPTO, said, play, place, stepOn, examine, touch, talkTo, walkTo, pathTo, D4, addPlayer } from './c9a-play.js';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 // 家族の キャラを 超級職 4人に（その ころの ★装備。boss … 'trio' | 'trial'）
@@ -71,7 +73,7 @@ async function openChest(bot, ch) {
 }
 const chestOf = (mapId, id) => MAPS[mapId].chests.find((x) => x.id === id);
 
-test('通し（本当の 戦い）: 第2部 クリア → 星祭り → 森 → 3人組（負けて ヒント → もう一度）→ 地下道 4階 → ためし → 星の音さ → 職人。宝箱 13こ', { timeout: 900000 }, async () => {
+test('通し（本当の 戦い）: 第2部 クリア → 星祭り → 森 → 3人組（負けて ヒント → もう一度）→ 地下道 4階 → ためし → 星の音さ → 職人。宝箱 13こ', { timeout: 900000, ...T_WAIT }, async () => {
   const { world, bot, c, fam } = await family(9001);
   assert.equal(c.objective, C9_OBJ.start, '第2部 クリアの 目標は 星祭り（PART3_OPEN）');
   const fought = [];

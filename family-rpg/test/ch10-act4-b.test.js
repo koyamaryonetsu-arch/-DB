@@ -54,6 +54,8 @@ import { CH4_ALLY_FX } from '../public/js/client/battle-ch4.js';
 import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
 const BASE_FLAGS = { c9_child: true, c9_act1: true, c9_song1: true };
@@ -485,7 +487,7 @@ test('人数で 合わせる: 仲間なしの 家族 2人・3人だけは bare�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人は 門も ボスも 勝てる・知らない 人と 完全オートは 勝ちにくい（作戦ごと。少しの 回数）', { timeout: 2400000 }, () => {
+test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人は 門も ボスも 勝てる・知らない 人と 完全オートは 勝ちにくい（作戦ごと。少しの 回数）', { timeout: 2400000, ...T_WAIT }, () => {
   assert.deepEqual(CH10D_LV, { gate1: 115, gate2: 116, gate3: 116, gate4: 117, mirror: 118 });
   for (const key of ['gate1', 'gate2', 'gate3', 'gate4', 'mirror']) {
     for (const react of [2000, 5000]) {

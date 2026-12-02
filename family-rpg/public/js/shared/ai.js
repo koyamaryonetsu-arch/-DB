@@ -613,7 +613,9 @@ export const GUARD_BUFF_CHANCE = 0.6;
 //   hard … ボス・すぐには たおせない（rounds が FIGHT_HARD.rounds 以上）・こわい（threat が FIGHT_HARD.threat 以上）
 //   補助（バフ・じわじわ回復）と ねむり・こんらん などは hard の 時だけ（ねむり などは さらに rounds が FIGHT_STATUS_ROUNDS 以上）。
 //   めやす（同じ レベルの フィールド・ダンジョン）: threat は 0.05〜0.11。ボスでは いつも hard
-export const FIGHT_HARD = { rounds: 30, threat: 0.13 };
+//   第110回 P班: 職業レベルの ボーナスの 見直しで 味方の HP が 2〜3わり へった（JOB_BOOST・perLv を やめた）ので、threat の めやすを 0.13 → 0.165
+//   （同じ レベルの フィールドの 魔物の threat は 0.065〜0.14 に なった。前と 同じ 戦いを hard と 見る）
+export const FIGHT_HARD = { rounds: 30, threat: 0.165 };
 export const FIGHT_STATUS_ROUNDS = 6;
 export function fightWeight(b) {
   const key = `${b.allyActs || 0}:${b.combatants.length}`;

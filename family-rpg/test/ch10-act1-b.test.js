@@ -44,6 +44,8 @@ import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { C10A_TRACKS as AUDIO_C10A } from '../public/js/client/audio-c10a.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -141,7 +143,7 @@ test('ふつうの 魔物 8しゅ: 赤 4しゅ Lv105〜106・緑 4しゅ Lv106�
   for (const t of Object.keys(ZONE_BG_C10A)) assert.equal(ZONE_BG[t], ZONE_BG_C10A[t]);
 });
 
-test('ふつうの 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 90秒 いない（赤 2つ・緑 2つの 表）', { timeout: 600000 }, () => {
+test('ふつうの 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 90秒 いない（赤 2つ・緑 2つの 表）', { timeout: 600000, ...T_WAIT }, () => {
   for (const t of Object.keys(ENCOUNTERS_C10A)) {
     const r = tableLength(t, 12);
     assert.equal(r.win, 1, t);

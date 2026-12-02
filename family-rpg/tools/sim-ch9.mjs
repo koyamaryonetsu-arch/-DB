@@ -128,10 +128,32 @@ const SLOTS = ['weapon', 'armor', 'shield', 'head', 'acc'];
 export const CRATER_SHOP9 = { king: [...C9B_SHOP_WEAPONS, ...C9B_SHOP_ARMOR], riddle: [...C9B_SHOP_WEAPONS, ...C9B_SHOP_ARMOR], trio2: [...C9B_SHOP_WEAPONS, ...C9B_SHOP_ARMOR] };
 const shop9 = (boss) => CRATER_SHOP9[boss] || [];
 
-export function ch9Party(boss, lv, kit = true) {
+// 第110回 P班: ボスの 物さし（docs/plan-r110-power.md の 3。★装備 なし・その ころの 店の いちばん よい 品）
+//   KIT=shop … ch9Party・ch9Allies・ch9Run の kit の はじめの 値を 'shop' に（ない 時は 今まで どおり ★装備 ＝ true）
+//   kit: true … CH9_KIT の ★装備（ない 所は 店の 品）/ false … 店の 品（くぼ地の 武具屋 だけ。前の まま）/
+//        'shop' … その 幕 までに 買える 第3部の 店の 品 ぜんぶ（c9b〜c11d の 武具屋。その 幕の 店も 入る）
+export const KIT9 = process.env.KIT === 'shop' ? 'shop' : process.env.KIT === 'none' ? false : true;
+const ACTS9 = ['9a', '9b', '9c', '9d', '10a', '10b', '10c', '10d', '11a', '11b', '11c', '11d'];
+// その ボスの 幕（戦いの id の c11a_… から。第2章 第1幕の 2つは c10r・c10g）
+export function actOf9(boss) {
+  const m = /^c(\d+)([a-z])/.exec(CH9_IDS[boss] || '');
+  if (!m) return null;
+  return `${m[1]}${'abcd'.includes(m[2]) ? m[2] : 'a'}`;
+}
+// その 幕 までに 買える 第3部の 店の 品（c9bs_・c10as_ … の 武具屋の 品。★なし）
+export function shopUpTo9(boss) {
+  const i = ACTS9.indexOf(actOf9(boss));
+  if (i < 0) return [];
+  return Object.keys(ITEMS).filter((id) => {
+    const m = /^c(\d+)([a-d])s_/.exec(id);
+    return m && ACTS9.indexOf(`${m[1]}${m[2]}`) >= 0 && ACTS9.indexOf(`${m[1]}${m[2]}`) <= i && !ITEMS[id].star;
+  });
+}
+
+export function ch9Party(boss, lv, kit = KIT9) {
   return CH6_JOBS.map(([job, name]) => {
-    const c = jobChar(job, lv, 10, name, shop9(boss));
-    const k = kit ? CH9_KIT[boss]?.[job] || [] : [];
+    const c = jobChar(job, lv, 10, name, kit === 'shop' ? shopUpTo9(boss) : shop9(boss));
+    const k = kit === true ? CH9_KIT[boss]?.[job] || [] : [];
     SLOTS.forEach((sl, i) => {
       if (!k[i]) return;
       if (!ITEMS[k[i]]) throw new Error(k[i]);
@@ -177,7 +199,7 @@ function npcChar(id, job, lv, boss = null) {
   return c;
 }
 // 1回 ぶんの 味方（{ char, know }。know … その キャラを 人が 動かすか）
-export function ch9Allies(boss, lv, partyKey = 'p4', kit = true) {
+export function ch9Allies(boss, lv, partyKey = 'p4', kit = KIT9) {
   const P = partyOf9(partyKey);
   if (!P) throw new Error(`party: ${partyKey}`);
   const four = ch9Party(boss, lv, kit);
@@ -331,7 +353,7 @@ const envNum = (k, d) => (process.env[k] !== undefined && process.env[k] !== '' 
 // flags … リーダーの フラグ（第94回: 先に 取った 音の スピカの ごほうび など。FLAGS=a,b でも）
 // tactics … 人が 動かす キャラの 作戦（第97回: 完全オートの 作戦を えらべる ように。ない ときは バッチリがんばれ）
 //   （第96回 T班: TAC=… でも。SUPTAC=… / supTac … 自動の 仲間 みんなの 作戦）
-export function ch9Run(boss, lv, mode, seed, { log = false, kit = true, party = 'p4', react = envNum('REACT', REACT9), speed = envNum('BSPEED', SPEED9[0]), textSpeed = envNum('TSPEED', SPEED9[1]), flags = (process.env.FLAGS || '').split(',').filter(Boolean), tactics = process.env.TAC || 'balanced', supTac = process.env.SUPTAC || null, list: preList = null, moreHooks = null, onEnd = null, legacy = !!process.env.LEGACY, sameHand = legacy || !!process.env.SAMEHAND, pickLate = legacy || !!process.env.PICKLATE } = {}) {
+export function ch9Run(boss, lv, mode, seed, { log = false, kit = KIT9, party = 'p4', react = envNum('REACT', REACT9), speed = envNum('BSPEED', SPEED9[0]), textSpeed = envNum('TSPEED', SPEED9[1]), flags = (process.env.FLAGS || '').split(',').filter(Boolean), tactics = process.env.TAC || 'balanced', supTac = process.env.SUPTAC || null, list: preList = null, moreHooks = null, onEnd = null, legacy = !!process.env.LEGACY, sameHand = legacy || !!process.env.SAMEHAND, pickLate = legacy || !!process.env.PICKLATE } = {}) {
   // 第100回 V1班: legacy … 前の 物さし（1つの 手で 人 みんなを 動かす・動く 時に オートで 決める）。LEGACY=1 でも。前の 数字の テストが 使う
   const M = MODES9[mode];
   if (!M) throw new Error(`mode: ${mode}`);
@@ -470,7 +492,7 @@ if (process.argv[1]?.endsWith('sim-ch9.mjs')) {
       // 弱め（−5）・ふつう・強め（＋8）の 家族
       const lvs = process.argv[4] ? process.argv[4].split(',').map(Number) : [base - 5, base, base + 8];
       const mon = MONSTERS[FIXED_ENCOUNTERS[CH9_IDS[boss]].group[0][0]];
-      console.log(`■ ${boss}（${CH9_IDS[boss]}・${mon?.name || '?'}。超級職 4人・職業Lv10・${N}回）`);
+      console.log(`■ ${boss}（${CH9_IDS[boss]}・${mon?.name || '?'}。超級職 4人・職業Lv10・${KIT9 === 'shop' ? '店の 装備（★なし）' : KIT9 ? '★装備' : 'くぼ地の 店の 装備'}・${N}回）`);
       for (const c of ch9Party(boss, base)) {
         const s = computeStats(c);
         console.log(`  ${c.name.padEnd(8, '　')} HP${s.maxHp} MP${s.maxMp} 攻${s.atk} 守${s.dfn} 魔${s.mag} 速${s.agi}  ${SLOTS.map((k) => ITEMS[c.equip[k]]?.name || '-').join('・')}`);

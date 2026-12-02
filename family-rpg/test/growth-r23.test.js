@@ -1,7 +1,9 @@
 // 第23回: 強さの もとは キャラの レベル。職業レベルは 少しの 補正
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newCharacter, computeStats, expForLevel, JOB_BOOST, LEVEL_AFFINITY_MAX, PER_LV_CAP, baseStats } from '../public/js/shared/stats.js';
+import { newCharacter, computeStats, expForLevel, LEVEL_AFFINITY_MAX, baseStats } from '../public/js/shared/stats.js';
+// 第110回 P班: 職業レベルの ボーナス（JOB_BOOST・perLv の かわり）
+import { STAT_CAP } from '../public/js/shared/job-bonus.js';
 import { JOBS } from '../public/js/shared/data/jobs.js';
 
 function make(job, level, jl, extraJobs = []) {
@@ -14,7 +16,6 @@ function make(job, level, jl, extraJobs = []) {
 }
 
 test('職業レベル 1→10 で のびる 得意な つよさは ひかえめ（前は 4わり いじょう）', () => {
-  assert.equal(JOB_BOOST, 0.02);
   const a = make('warrior', 25, 1).str, b = make('warrior', 25, 10).str;
   assert.ok(b / a < 1.2, `戦士の 力 J1 ${a} → J10 ${b}`);
   const m1 = make('mage', 25, 1).mag, m10 = make('mage', 25, 10).mag;
@@ -29,11 +30,11 @@ test('キャラの レベルが 上がると 得意な つよさも のびる（
   assert.ok(make('warrior', 30, 1).str > make('warrior', 20, 10).str, 'Lv30・J1 の ほうが Lv20・J10 より 力が 強い');
 });
 
-test('ずっと残る ボーナスは、たくさんの 職業を きわめても レベルの つよさの 6わりまで', () => {
-  const magJobs = Object.keys(JOBS).filter((j) => JOBS[j].perLv?.mag);
+test('第110回: 前の ずっと残る ボーナス（perLv）は もう ない。たくさんの 職業を きわめても 系統で ない 職業は かわらない・ボーナスは 上限まで', () => {
+  const magJobs = Object.keys(JOBS).filter((j) => JOBS[j].perLv?.mag && !['warrior'].includes(j));
   assert.ok(magJobs.length >= 3);
   const lv = 20;
   const s = make('warrior', lv, 1, magJobs);
   const plain = make('warrior', lv, 1);
-  assert.ok(s.mag - plain.mag <= baseStats(lv).mag * PER_LV_CAP + 1, `魔力の ボーナス ${s.mag - plain.mag}`);
+  assert.ok(s.mag - plain.mag <= baseStats(lv).mag * STAT_CAP + 1, `魔力の ボーナス ${s.mag - plain.mag}`);
 });

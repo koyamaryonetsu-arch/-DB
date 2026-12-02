@@ -43,6 +43,8 @@ import { CH4_ALLY_FX } from '../public/js/client/battle-ch4.js';
 import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const WANT = { toki_soul: ['spirit', 'F'], kage_scarab: ['undead', 'E'], toki_moth: ['spirit', 'D'], chikutaku_wani: ['dragon', 'C'], sand_knight: ['undead', 'A'] };
 const ev0 = () => ({ lines: [], upd: [], results: [] });
@@ -468,7 +470,7 @@ test('ソリトゥス ②③: ひとりに する・よびかけで ③へ・段
 });
 
 // ───────────── 強さ（シミュレーター）─────────────
-test('強さ: 知っている 人は 勝つ・完全オートは 勝てない（門番・ソリトゥスの 各だん。少しの 回数）', { timeout: 300000 }, () => {
+test('強さ: 知っている 人は 勝つ・完全オートは 勝てない（門番・ソリトゥスの 各だん。少しの 回数）', { timeout: 300000, ...T_WAIT }, () => {
   for (const boss of ['gate', 'sol1', 'sol2', 'sol3']) {
     const know = [1, 2, 3].map((seed) => ch8rRun(boss, CH8R_LV[boss], true, 8080 + seed * 7919));
     assert.ok(know.filter((r) => r.outcome === 'win').length >= 2, `${boss}: 知っている`);

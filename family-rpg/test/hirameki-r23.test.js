@@ -249,6 +249,8 @@ test('第23回の 合体技は ぜんぶ たたかいで 出せる（2人の MP�
     const B = jobFor(t.need[1]);
     assert.ok(A && B, id);
     const { b, me, m } = setup(A.job, { mateJob: B.job, seed: n + 3 });
+    // 第110回 P班: 職業レベルの ボーナスの 行動ごとの MP回復は 数えない（MP の 使った 分を くらべる ため）
+    for (const a of b.allies) if (a.jb) a.jb.mpRegen = 0;
     readyUp(b, me);
     b.queue = b.queue.filter((q) => q.id !== m.id);
     m.queued = false;

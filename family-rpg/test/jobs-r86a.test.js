@@ -71,6 +71,8 @@ function setup(jobs, { seed = 1, enemies = ['rockman'], act = 'm_nothing', mp = 
     e.hp = e.maxHp = 50000;
   }
   for (const a of b.allies) { a.mp = a.maxMp = mp; a.hp = a.maxHp = 3000; }
+  // 第110回 P班: 職業の 技の しくみを 見る ので、職業レベルの ボーナスの 見えない 値（受ける ダメージへり など）は 0
+  for (const a of b.allies) a.jb = null;
   return { b, chars };
 }
 const readyUp = (b, a) => { for (let i = 0; i < 1200 && !a.ready; i++) b.tick(50); return a.ready; };
@@ -288,7 +290,8 @@ test('第86回 A かけ橋: かばって 受けた ダメージの 半分を た
     b2.allies[0].r86aTame = tame;
     return dmgOn(act(b2, b2.allies[0], { type: 'attack', target: b2.enemies[0].id }), b2.enemies[0].id);
   };
-  assert.ok(dm(400) >= dm(0) + 300, `${dm(400)} ${dm(0)}`);
+  // 第110回 P班: 職業レベルの ボーナスの 見直しで 攻撃力が 少し へり、のせる 上限（ふつうの 攻撃の HIT_CAP 倍）が 400 より 小さい（+220）
+  assert.ok(dm(400) >= dm(0) + 200, `${dm(400)} ${dm(0)}`);
   // ためた力の返し風: 当てた 敵 みんなに
   const { b: b3 } = setup(['yokai_bridge'], { enemies: ['rockman', 'rockman', 'rockman'] });
   b3.allies[0].r86aTame = 300;

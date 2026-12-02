@@ -242,7 +242,7 @@ test('休み所に 回復の泉は ない。10階ごとの 番人を たおす�
     assert.ok(m.sd.rest && !m.npcs.some((n) => n.id === 'sd_spring'), `${f}階`);
     assert.equal(!!m.npcs.find((n) => n.id === 'sd_guard'), isGuardFloor(f));
   }
-  const { bot, c } = await hero(15);
+  const { bot, c } = await hero(15, { level: 66 }); // 第110回 P班: 職業レベルの ボーナスの 見直しで HP が へった（番人に 1人で 勝つ ため Lv60 → 66）
   const seed = 4242;
   await onFloor(bot, 10, seed);
   c.mp = 0;

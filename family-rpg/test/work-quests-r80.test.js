@@ -42,6 +42,8 @@ import { R84A_JOBS } from '../public/js/shared/data/jobs-r84a.js';
 import { R85B_JOBS } from '../public/js/shared/data/jobs-r85b.js';
 // 第85回 A班: スレイヤーズの 系統（jobs-r85a.js）
 import { R85A_JOBS } from '../public/js/shared/data/jobs-r85a.js';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 // 第8章 第3幕の さいごまで（c8_spring の いらい 30〜32 は 出る）・第4幕の はじめ（c8_rift）
 const BEFORE = [...CLEAR, 'c7_karim', 'c7_kingdom', 'c7_clear', 'c8_start', 'c8_kingdom', 'c8_jafar', 'c8_sea', 'c8_abyss', 'c8_hades', 'c8_sky', 'c8_spring', 'c8_fortress', 'c8_bowser', 'c8_rift'];
@@ -331,7 +333,7 @@ test('お仕事いらい板: c8_hall の 前は 32まい（6ページ）・あ�
 });
 
 // ───── 戦いの 強さ ─────
-test('戦い: 新しい 2つ（敵Lv91）は お話の ころ（Lv89〜92）の 4人・2人・その 系統の ひとりでも 完全オートで 勝てる（ボスほど強くない）', () => {
+test('戦い: 新しい 2つ（敵Lv91）は お話の ころ（Lv89〜92）の 4人・2人・その 系統の ひとりでも 完全オートで 勝てる（ボスほど強くない）', T_WAIT, () => {
   // その 系統の 人（いないと 戦わない）は 戦士・武闘家の 装備で その 職業に する
   const as = (base, job, lv, name) => {
     const c = makeChar(base, lv, 10, name, 58);

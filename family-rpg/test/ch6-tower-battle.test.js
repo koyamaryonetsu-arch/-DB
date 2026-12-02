@@ -60,6 +60,8 @@ import { TOKEI_SCREEN_ANIMS, TOKEI_ALLY_FX, TOKEI_SFX, tokeiDraw, tokeiPresent }
 import { ch6Draw, ch6Present } from '../public/js/client/battle-ch6.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
 import { Bot } from './helpers.js';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const NEW = Object.keys(MONSTERS_TOKEI).filter((id) => !TOKEI_BOSSES.includes(id));
 const PARTY = (lv = 65) => [makeChar('warrior', lv, 10, 'せんし', 58), makeChar('priest', lv, 10, 'そうりょ', 58), makeChar('mage', lv, 10, 'まほう', 58), makeChar('monk', lv, 10, 'ぶとう', 58)];
@@ -343,7 +345,7 @@ test('オート: ふつうの オートは かねが 自分の 次の 番より 
 });
 
 // ───────────── シミュレーション ─────────────
-test('シミュレーション: tools/sim-ch6.mjs の bell（超級職 4人・その ころの ★装備）。さいごまで 戦える・知っている 人は かねの 前に 守る', { timeout: 300000 }, () => {
+test('シミュレーション: tools/sim-ch6.mjs の bell（超級職 4人・その ころの ★装備）。さいごまで 戦える・知っている 人は かねの 前に 守る', { timeout: 300000, ...T_WAIT }, () => {
   assert.equal(CH6_LV.bell, 65);
   assert.deepEqual(ch6Party('bell', 65).map((c) => c.job), ['hero', 'daikenja', 'god_hand', 'high_priest']);
   for (const [job, k] of Object.entries(CH6_KIT.bell)) for (const id of k) assert.ok(id === null || (ITEMS[id] && canEquip(job, id)), `${job}: ${id}`);

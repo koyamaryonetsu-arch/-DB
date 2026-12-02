@@ -6,11 +6,10 @@
 //   勝っても 上限が 上がるのは 試練を 受けた 人だけ。負けても お金は へらない（その場で 立ち上がる）
 import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js';
 import {
-  TRIALS, TRIAL_FLAG_TEXT, trialState, acceptTrial, clearTrial, trialName, masterName, trialWords, titleFor, jobUpKeys, jobTopCap,
+  TRIALS, TRIAL_FLAG_TEXT, trialState, acceptTrial, clearTrial, trialName, masterName, trialWords, titleFor, jobTopCap,
 } from '../data/job-trials.js';
 import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js';
 import { jobLabel } from '../job-label.js';
-import { STAT_NAMES } from '../stats.js';
 import { startFixedBattle, battleSessions } from './battles.js';
 import { partyOf } from './party.js';
 import { setupTrialPhantom } from '../battle-trial.js';
@@ -27,11 +26,6 @@ async function flushOk(run) {
     return false;
   }
   return true;
-}
-
-// 得意な 数値の 名前（「力と身の守り」）
-function upText(id) {
-  return jobUpKeys(id).map((k) => STAT_NAMES[k] || k).join('と');
 }
 
 // ───────────── 試練の番人 ─────────────
@@ -103,7 +97,7 @@ export async function keeperTalk(run) {
     say(`${c.name}よ。${trialName(id, T.n, c)}を受けるか？`),
     say(`一つ目は、修行。\n${J}の技を、戦いで合計${T.uses}回使って勝つのじゃ。`),
     say(`二つ目は、${masterName(id, c)}のまぼろしとの戦い。\n勝てば、${J}の職業レベルの上限がLv${T.cap}になる。`),
-    say(`上限をこえたぶんは、${upText(id)}が\nレベル1つで1〜2ずつのびるぞ。`),
+    say('上限をこえたぶんは技を覚えぬが、\nレベルが上がるたびに、職業レベルのボーナスがふえるぞ。'),
     ['choice', `${trialName(id, T.n, c)}を受ける？`, ['受ける', 'やめる'], [
       [['call', (r) => trialAccept(r, id)]],
       [say('いつでも待っておるぞ。')],

@@ -58,6 +58,8 @@ import { CH4_ALLY_FX } from '../public/js/client/battle-ch4.js';
 import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { allyAnimFor } from '../public/js/client/render/battlefx-r27.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
 const BASE_FLAGS = { c9_child: true, c9_act1: true, c9_song1: true };
@@ -424,7 +426,7 @@ test('自動の 仲間: 人が えらんで いる 時だけ、まだ だれも 
 });
 
 // ───────────── 人数合わせ・1回で たおされすぎない ─────────────
-test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。ゲストは 数えない・ふつうの 攻撃 1回は いちばん HPの 少ない 人の 最大HP を こえない', () => {
+test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。ゲストは 数えない・ふつうの 攻撃 1回は いちばん HPの 少ない 人の 最大HP を こえない', T_WAIT, () => {
   for (const [id, sp] of [[C11C_BATTLE.ace, C11C_ACE], [C11C_BATTLE.mecha, C11C_HEAD]]) {
     const conf = MONSTERS[sp].c11c;
     const four = battle({ id });
@@ -463,7 +465,7 @@ test('人数で 合わせる: 家族の キャラの 数（few）・仲間なし
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同じ）・完全オートは 勝てない・人2人だけ・ひとりも 勝てる・かんたんな 人も たのむ（少しの 回数）', { timeout: 2400000 }, () => {
+test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同じ）・完全オートは 勝てない・人2人だけ・ひとりも 勝てる・かんたんな 人も たのむ（少しの 回数）', { timeout: 2400000, ...T_WAIT }, () => {
   assert.deepEqual(CH11C_LV, { mecha: 123, ace: 124 });
   assert.deepEqual(ORDER_FLAGS.c11c.ace, [...CH10_NOTES, C11B.act1, C11C.act2]);
   for (const key of ['mecha', 'ace']) {

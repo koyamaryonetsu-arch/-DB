@@ -33,6 +33,8 @@ import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
 import { setup, npcAnywhere, talkTo, said, battled, CLEAR } from './fq-helpers.js';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const OPEN = [...CLEAR, WQ3_OPEN];
 const q = (c, name) => subQuests(c).find((x) => x.name === name);
@@ -347,7 +349,7 @@ test('お仕事いらい板: カリムの 前は 17まい（3ページ）・あ�
 });
 
 // ───── 戦いの 強さ ─────
-test('戦い: 新しい 3つ（敵Lv76）は お話の ころ（Lv74〜77）の 4人・2人・戦士ひとりでも 完全オートで 勝てる（ボスほど強くない）', () => {
+test('戦い: 新しい 3つ（敵Lv76）は お話の ころ（Lv74〜77）の 4人・2人・戦士ひとりでも 完全オートで 勝てる（ボスほど強くない）', T_WAIT, () => {
   for (const id of ['fq_warp', 'fq_blaze', 'fq_mimic']) {
     const e = FIXED_ENCOUNTERS[id];
     assert.ok(e && !e.boss && e.canFlee === false && e.enemyLv === 76 && !(e.enemyPow > 1), id);

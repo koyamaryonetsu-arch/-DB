@@ -226,8 +226,9 @@ test('MPせつやく: 強さが 近い 時は MP の 少ない 技・はっき�
   const field = pick({ ...o, abilities: [T_LO, T_HI], hp: 2000 });
   assert.ok(!field[T_HI], JSON.stringify(field));
   // 前の えらび方（ダメージ ÷（1 ＋ 8 × MP ÷ 最大MP））なら MP 20 の 技を えらんで いた（高い レベルは 最大MP が 多い ので MP の 重さが 小さい）
-  const { c } = mk(o);
-  assert.ok(r1 / (1 + 8 * 20 / c.maxMp) > 1 / (1 + 8 * 12 / c.maxMp), `前は MP の 多い 方（最大MP ${c.maxMp}・比 ${r1}）`);
+  // 第110回 P班: 職業レベルの ボーナスの 見直しで この 大賢者の 最大MP が へった（318 → 229）ので、前の 最大MP に 近い 300 で くらべる
+  const mx = 300;
+  assert.ok(r1 / (1 + 8 * 20 / mx) > 1 / (1 + 8 * 12 / mx), `前は MP の 多い 方（最大MP ${mx}・比 ${r1}）`);
   // 同じ MP なら 強い 方
   const same = pick({ ...o, abilities: [T_SAME, T_LO] });
   assert.equal(same[T_LO], 20, JSON.stringify(same));

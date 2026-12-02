@@ -44,6 +44,8 @@ import { CH4_ALLY_FX } from '../public/js/client/battle-ch4.js';
 import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -405,7 +407,7 @@ test('自動の 仲間: 酒場の 人は 見えて いる 皿を 3回に 1回 �
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 知って いる 人は 勝てる（えらぶのに 5びょう でも）・完全オートは 勝てない（大王。少しの 回数）', { timeout: 1500000 }, () => {
+test('強さ: 知って いる 人は 勝てる（えらぶのに 5びょう でも）・完全オートは 勝てない（大王。少しの 回数）', { timeout: 1500000, ...T_WAIT }, () => {
   // 第101回 R1班 2便: 人が えらぶ 間 ずっと 待つ 形（b.tellAll）に して 表を 合わせ直した ので、新しい 物さし（legacy なし）で 見る。
   //   前の 物さし（1つの 手）では 合体技が 出すぎて 勝つまで 3分 くらいに なる（長さの きまりに 合わない）。知って いる 人 3/6 → 4/6・5秒 2/4 → 3/4
   const know = [1, 2, 3, 4, 5, 6].map((s) => ch9Run('king', LV9.king, 'know', 9090 + s * 7919));

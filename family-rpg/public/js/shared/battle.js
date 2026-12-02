@@ -20,6 +20,8 @@ import { MONSTERS } from './data/monsters.js';
 import { ITEMS } from './data/items.js';
 import { JOBS } from './data/jobs.js';
 import { computeStats, learnedAbilities, penaltyFor, mpCost, weaponOk, comboAllowed, hiraAllowed, battleAbilityOk } from './stats.js';
+// 第110回 P班: 職業レベルの ボーナスの 見えない 値（job-bonus.js）
+import { SPELL_CRIT_MULT } from './job-bonus.js';
 import { decideMonster, decideAlly } from './ai.js';
 import { ENEMY_RATES, strengthenEnemy } from './data/difficulty.js';
 // 第4章の しかけ（まぼろしの分身・月の鏡・そうびしたまま 使う 道具）
@@ -200,6 +202,24 @@ export function enemyFixedScale(c) {
   return clamp(1 - 0.016 * ((c.lv || 1) - 4), 0.7, 1);
 }
 
+// ───────────── 第110回 P班: 職業レベルの ボーナスの 見えない 値（job-bonus.js。味方の jb）─────────────
+// 回復量: 自分の 呪文（spellHeal）・特技（skillHeal）で 回復した 時（道具は 入らない）
+export function jbHealMul(c, ev) {
+  const a = c?.jb && ev?.ability && ev.id === c.id ? ABILITIES[ev.ability] : null;
+  if (!a) return 1;
+  return 1 + ((a.kind === 'spell' || a.spellLike ? c.jb.spellHeal : c.jb.skillHeal) || 0);
+}
+// 行動ごとの MP回復（最大MPの わりあい。はしたは つぎの 行動に もちこす）
+export function jbMpRegen(c) {
+  const r = c?.jb?.mpRegen || 0;
+  if (!r || !c.alive || c.side !== 'ally' || c.mp >= c.maxMp) return;
+  c.jbMp = (c.jbMp || 0) + c.maxMp * r;
+  const n = Math.floor(c.jbMp);
+  if (n <= 0) return;
+  c.jbMp -= n;
+  c.mp = Math.min(c.maxMp, c.mp + n);
+}
+
 // ───────────── こうどうゲージの はやさ ─────────────
 // すばやさの 差は「すこしだけ」効く（すばやさ 15 と 45 で 約1.2倍。素早い 人ばかりが 動く ことに ならない）
 //   ゲージが たまる 時間 = base ÷（すばやさの 倍率 × ピオリムなどの 倍率）
@@ -224,6 +244,8 @@ export function speedMult(c) {
   m *= r83aSpeed(c);
   // 第84回 B班: 水の すがた（battle-r84b.js）
   m *= r84bSpeed(c);
+  // 第110回 P班: 職業レベルの ボーナスの 行動ゲージの はやさ（job-bonus.js）
+  m *= 1 + (c?.jb?.speed || 0);
   return m;
 }
 
@@ -841,6 +863,7 @@ export class Battle {
       c.atb = ev.atbAfter ?? 0;
     }
     if (c.mpRegen && c.alive && c.side === 'ally') c.mp = Math.min(c.maxMp, c.mp + c.mpRegen); // レア装備: 行動ごとの MP回復
+    jbMpRegen(c); // 第110回 P班: 職業レベルの ボーナスの 行動ごとの MP回復（最大MPの わりあい。job-bonus.js）
     gearRegen(this, c, ev); // 第64回 ⑥c: れん金の いやし
     r88ActEnd(this, c, ev); // 第88回 G13班: スーパースターの のこり
     r88pkActEnd(this, c, ev); // 第88回 G16班: オボンのみ・いのちのたま（battle-r88-pokemon.js）
@@ -1255,7 +1278,8 @@ export class Battle {
             continue;
           }
           t.alive = true;
-          t.hp = Math.max(1, Math.min(t.maxHp, Math.round(t.maxHp * (eff.hpRatio || 0.25) * (0.5 + powMult / 2) * evMods(c, ev).healMul)));
+          // 第110回 P班: 生き返らせた 時の HP（職業レベルの ボーナス。job-bonus.js）
+          t.hp = Math.max(1, Math.min(t.maxHp, Math.round(t.maxHp * (eff.hpRatio || 0.25) * (0.5 + powMult / 2) * evMods(c, ev).healMul * (1 + (c.jb?.revive || 0)))));
           t.atb = 0;
           t.status = {};
           ev.lines.push(`なんと${t.name}が生き返った！`);
@@ -1793,11 +1817,11 @@ export class Battle {
     const acc = (eff.acc ?? 1) * (c.status.blind ? 0.4 : 1);
     // 第84回 B班: 水の すがた・敵前だい逃亡（前ぶれの 大技は よけられない。battle-r84b.js）
     // 第85回 B班: るいの まぼろし（今の よけと 合わせて 上限まで。前ぶれの 大技は よけられない。battle-r85b.js）
-    const eva = (t.buffs.eva?.add || 0) + (t.gearEva || 0) + (t.flying ? 0.04 : 0) + clamp((effAgi(t) - effAgi(c)) / 500, 0, 0.1) + r84bEva(this, c, t) + r85bEva(this, c, t) + c9bEva(this, c, t);
+    const eva = (t.buffs.eva?.add || 0) + (t.gearEva || 0) + (t.flying ? 0.04 : 0) + clamp((effAgi(t) - effAgi(c)) / 500, 0, 0.1) + r84bEva(this, c, t) + r85bEva(this, c, t) + c9bEva(this, c, t) + (t.jb?.evade || 0);
     const hit = clamp(0.97 * acc - eva, 0.05, 0.99);
     if (r88DodgeTake(c, t, estimate)) return { miss: true, dmg: 0 }; // 第88回 G19班: 変装のマスク（次の 1回は かならず かわす。battle-r88-g19.js）
     if (!estimate && !this.rng.chance(hit)) return { miss: true, dmg: 0 };
-    let critChance = (c.side === 'enemy' ? 1 / 64 : (c.job === 'monk' ? 1 / 14 : 1 / 28)) + (eff.critBonus || 0) + (c.crit || 0) + kenkiCrit(c);
+    let critChance = (c.side === 'enemy' ? 1 / 64 : (c.job === 'monk' ? 1 / 14 : 1 / 28)) + (eff.critBonus || 0) + (c.crit || 0) + (c.jb?.crit || 0) + kenkiCrit(c);
     const crit = !estimate && (eff.forceCrit || this.rng.chance(critChance));
     // atkFrom: 'def' … 攻撃力と 守備力の まんなかで なぐる（ガーディアンの ようさいの一撃 など。守りが かたいほど 強い）
     const base0 = eff.atkFrom === 'def' ? (effAtk(c) + effDfn(c)) / 2 : effAtk(c);
@@ -1867,8 +1891,14 @@ export class Battle {
       ev.results.push({ id: t.id, miss: true, element: eff.element, aff: this.noteTried(t, eff.element) || undefined });
       return 0;
     }
-    this.damage(c, t, res.dmg, ev, { element: eff.element });
-    return res.dmg;
+    // 第110回 P班: 呪文の 会心（魔力の暴走。職業レベルの ボーナス。job-bonus.js）
+    let dmg = res.dmg;
+    if (c.jb?.spellCrit > 0 && this.rng.chance(c.jb.spellCrit)) {
+      dmg = Math.round(dmg * SPELL_CRIT_MULT);
+      ev.lines.push('魔力が暴走した！');
+    }
+    this.damage(c, t, dmg, ev, { element: eff.element, spellCrit: dmg !== res.dmg || undefined });
+    return dmg;
   }
 
   damage(c, t, dmg, ev, info = {}) {
@@ -1918,6 +1948,9 @@ export class Battle {
     dmg = c10aTaken(this, c, t, dmg, info, ev);
     // 第38回 B: 与える ダメージの 倍率（職業の試練の 師しょうのまぼろし。プレイヤーの 技を 使う ので 弱める。battle-trial.js）
     if (c?.dmgRate > 0 && c.side !== t.side && dmg > 0) dmg = Math.max(1, Math.round(dmg * c.dmgRate));
+    // 第110回 P班: 職業レベルの ボーナス（job-bonus.js）… 弱点を ついた 時の ダメージ・受ける ダメージへり
+    if (c?.jb?.weak > 0 && c.side !== t.side && dmg > 0 && info.element && info.element !== 'phys' && (t.resist?.[info.element] ?? 1) >= 1.2) dmg = Math.round(dmg * (1 + c.jb.weak));
+    if (t.jb?.guard > 0 && c?.side !== t.side && dmg > 0) dmg = Math.max(1, Math.round(dmg * (1 - t.jb.guard)));
     // 天才しせつ管理者の 予兆保全: 敵の 大技の ダメージが 小さく なる（jobs.js の passive.foresee）
     if (ev.big && c.side === 'enemy' && t.side === 'ally' && dmg > 0) dmg = this.foreseeCut(dmg, ev);
     // 第38回 C: バフが 3回行動に なった ぶんの ボスの 調整（data/boss-r38.js）
@@ -2095,7 +2128,7 @@ export class Battle {
     let amt = this.rng.int(mn, mx);
     if (!eff.fixed) amt *= powScaleFor(c, c.healPow, eff);
     // 第51回 C3: 雨の 天気は かけた 側の 回復が 強い（battle-weather.js）
-    amt = Math.round(amt * powMult * evMods(c, ev).healMul * enemyFixedScale(c) * weatherMult(this, c.side, 'heal') * c9aHealMul(this, c) * c10aHealTo(this, t));
+    amt = Math.round(amt * powMult * evMods(c, ev).healMul * enemyFixedScale(c) * weatherMult(this, c.side, 'heal') * c9aHealMul(this, c) * c10aHealTo(this, t) * jbHealMul(c, ev));
     const real = Math.min(t.maxHp - t.hp, amt);
     t.hp += real;
     // 第51回 F: 自分の 技・呪文で 回復した ぶん（道具は ev.ability が ない ので 入らない）
@@ -2192,7 +2225,9 @@ export class Battle {
     if (r88StatusBlock(this, c, t, eff, ev)) return false; // 第88回 G13班: スーパースターの 間・ボスに きかない 技（battle-r88.js）
     const st = eff.status;
     const r = t.resist[st] ?? 1;
-    const chance = (eff.chance ?? 0.5) * r * (0.6 + 0.4 * powMult);
+    // 第110回 P班: 状態異常を かける 率（かける 人）・かからない 率（かけられる 人。職業レベルの ボーナス。job-bonus.js）
+    const add = c?.side !== t.side ? c?.jb?.inflict || 0 : 0;
+    const chance = ((eff.chance ?? 0.5) + add) * r * (0.6 + 0.4 * powMult) * (1 - (c?.side !== t.side ? t.jb?.ward || 0 : 0));
     if (t.status[st] || !this.rng.chance(chance)) {
       if (!eff.quiet && ev.lines.length < 12) ev.lines.push(`しかし${t.name}には効かなかった！`);
       return false;
@@ -2670,6 +2705,8 @@ export function allyFromCharacter(char, init = {}) {
     acc: char.equip?.acc || null,
     onHit: st.onHit,
     crit: st.crit || 0, mpRegen: st.mpRegen || 0, // レア装備: 会心の 出やすさ・行動ごとの MP回復（第31回）
+    // 第110回 P班: 職業レベルの ボーナスの 見えない 値（会心・呪文の 会心・状態異常・回復量・かわす・受ける ダメージ・ゲージ・MP回復・生き返り・弱点。job-bonus.js）
+    jb: st.jb ? { ...st.jb } : null,
     // 第64回 ⑥c: れん金で つけた 装備の 効果（味方の 人・仲間。data/gear-fx.js）
     ...(char.species ? {} : gearFxActor(char)),
     resist: { ...st.resist },

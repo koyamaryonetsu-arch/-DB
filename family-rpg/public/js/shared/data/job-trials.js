@@ -3,8 +3,9 @@
 // ・上限: ふつうは Lv10（JOB_MAX_LEVEL。マスター）。超級職（tier 2）・伝説の職業（tier 3）は、その職業の
 //   「〇〇の一の試練」で Lv15、「〇〇の二の試練」で Lv20。TRIALS に 1つ たすと 三の試練も 作れる（jobs.js の JOB_TOP_LEVEL も 上げる）
 //   第65回 D1: 「〇〇の三の試練」（Lv20 から・まぼろし Lv70）で Lv25。第6章を クリアした 人だけ 受けられる（flag。強い まぼろしなので）
-// ・Lv11〜 で 上がる 強さは、その 職業の 得意な 数値（jobUpKeys の 2つ）が +1〜2 だけ（jobUpStats。今の 職業で いる 間だけ）。
-//   新しい 技は ふえない。職業レベルの 威力（jobPower）・得意な 強さの のび（JOB_BOOST）・ずっと残る ボーナス（perLv）は Lv10 で 止まる（stats.js）
+// ・Lv11〜 は 新しい 技は ふえない。職業レベルの 威力（jobPower）は Lv10 で 止まる（stats.js）。
+//   第110回 P班: Lv11〜 は 技を 覚えない ので、レベルごとに 職業レベルの ボーナス（shared/job-bonus.js。系統の 職業の 時に 効く）。
+//   前の「得意な 数値が +1〜2」（jobUpStats）は 使わない（tools/power-table.mjs の 前の しくみの くらべ だけ）
 // ・Lv15・Lv20・Lv25 で しょうごう（jobTitle。メニューの「強さ」に 出る）
 // ・試練の 受け方: ルミナの町の 星の神殿の「試練の番人」（world/job-trials.js）。今の 職業で needLv に なっていると 受けられる
 //   1. 修行 … その 職業の 技を、勝った 戦いで 合計 uses 回 使う（とちゅうの 数は メニューの「強さ」の 職業と「クエスト」）
@@ -53,7 +54,7 @@ export function jobTopCap(id) {
   return trialJob(id) ? TRIALS[TRIALS.length - 1].cap : JOB_MAX_LEVEL;
 }
 
-// ───── Lv11〜 の 強さ ─────
+// ───── Lv11〜 の 強さ（前の しくみ。第110回 P班 から ゲームでは 使わない。tools/power-table.mjs の くらべ用）─────
 const UP_KEYS = ['str', 'def', 'agi', 'mag', 'heal'];
 // その 職業の 得意な 数値 2つ（mods の 大きい じゅん。同じなら UP_KEYS の じゅん）。JOBS[id].upStats が あれば そちら
 const upCache = new Map();

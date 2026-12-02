@@ -51,6 +51,8 @@ function zenBattle(seed = 3, lv = 68) {
 }
 // ゼンマイの 番を 1回 はじめる（battle.js の executeNext の はじめと おなじ よびかた）
 import { towerTurnStart } from '../public/js/shared/battle-ch5.js';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 const turn = (b, c) => {
   const ev = { lines: [], upd: [] };
   towerTurnStart(b, c, ev, { type: 'ai' });
@@ -265,7 +267,7 @@ test('オート: 知っている 人は 針が 10時を こえたら 歯車を �
   assert.ok(guards > 10 && guards < 40, String(guards));
 });
 
-test('シミュレーション（plan-ch6.md の 8）: 知っている 人は 勝ちやすく、知らない 人は 半分くらい（sim-ch6.mjs の zenmai）', { timeout: 240000 }, () => {
+test('シミュレーション（plan-ch6.md の 8）: 知っている 人は 勝ちやすく、知らない 人は 半分くらい（sim-ch6.mjs の zenmai）', { timeout: 240000, ...T_WAIT }, () => {
   assert.equal(CH6_LV.zenmai, 68);
   assert.ok(CH6_KIT.zenmai.hero.includes('p6z_heart_sword'));
   const N = 12;

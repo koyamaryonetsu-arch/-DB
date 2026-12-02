@@ -455,6 +455,8 @@ test('どの 合体技も ほんとうの たたかいで 出せる（人数ぶ�
     const b = party(jobs, { seed: ++n, enemies: ['rockman', 'skeleton'] });
     const [me, ...ps] = b.allies;
     for (const a of b.allies) a.weaponCat = 'sword';
+    // 第110回 P班: 職業レベルの ボーナスの 行動ごとの MP回復は 数えない（MP の 使った 分を くらべる ため）
+    for (const a of b.allies) if (a.jb) a.jb.mpRegen = 0;
     readyUp(b, me);
     for (const p of ps) gauge(b, p, 100);
     // HPは へらしておく（回復の 技の ため）

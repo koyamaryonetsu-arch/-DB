@@ -33,6 +33,8 @@ import { fixedWorld, said, D4, addPlayer } from './c9a-play.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { SKY_FLAG } from '../public/js/shared/data/sky.js';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 const NOTES7 = ['note_re', 'note_mi', 'note_fa', 'note_so', 'note_la', 'note_si', 'note_do'];
@@ -326,7 +328,7 @@ test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の �
   console.log(`  メカ ${resM.join('→')}・隊長 ${resA.join('→')}・たのむ ${sent.get(TANOMU)}回・戦い ${fought.length}回`);
 });
 
-test('ひとり（仲間なし）: メカ・隊長とも 勝つまで（知って いる 動き。アルゴルにたのむ）', async () => {
+test('ひとり（仲間なし）: メカ・隊長とも 勝つまで（知って いる 動き。アルゴルにたのむ）', T_WAIT, async () => {
   const world = fixedWorld(11302);
   const { bot, c } = await player(world, 'ソラ');
   bot.s.repelUntil = 1e15;

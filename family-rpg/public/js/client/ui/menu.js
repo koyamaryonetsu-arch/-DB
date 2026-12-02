@@ -18,6 +18,8 @@ import { ABILITIES, ELEMENT_NAMES, ELEMENT_ORDER, abilityRole } from '../../shar
 import { abilityFor, dualForView } from '../../shared/ability-label.js';
 // 職業の 名前は その 人 むけ（男の子の 美少女戦士は「仮面のしんし」、セーラームーンは「タキシード仮面」。第33回）
 import { jobLabel } from '../../shared/job-label.js';
+// 第110回 P班: 職業レベルの ボーナスの 見せ方
+import { bonusBox } from './job-bonus-view.js';
 import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, turnSeconds } from '../../shared/battle.js';
 import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref } from '../prefs.js';
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js';
@@ -1961,6 +1963,9 @@ export class FieldMenu {
       const tb = trialStatusBox(c, !c.companion);
       if (tb) jobs.append(tb);
       box.append(jobs, el('div', { class: 'detail', text: '1回の攻撃で終わってしまう戦いでは、職業の修行は半分しか進まない。' }));
+      // 第110回 P班: 今の 職業で 効いて いる 職業レベルの ボーナス・次の 職業Lv で ふえる 物（client/ui/job-bonus-view.js）
+      const bb = bonusBox(c, c.job, { title: `職業レベルのボーナス（今の職業: ${jobLabel(c.job, c)}）`, name: (r) => jobLabel(r, c) });
+      if (bb) box.append(bb);
       // ひみつのダンジョンの 最高の 階（自分の キャラだけ。仲間には ない）
       const sd = sdRecordOf(c);
       if (sd.best > 0) box.append(el('div', { class: 'kv small' }, el('span', { class: 'k', text: 'ひみつのダンジョン' }), el('span', { class: 'gold', text: `最高は地下${sd.best}階` })));

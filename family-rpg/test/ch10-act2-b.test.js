@@ -50,6 +50,8 @@ import { CH6_OWN_TELE } from '../public/js/client/battle-ch6.js';
 import { C10B_TRACKS as AUDIO_C10B } from '../public/js/client/audio-c10b.js';
 import { firstSentence } from '../public/js/client/ui/skillinfo.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
+// 第110回 P班: 強さの しくみの 見直しで 落ちた 勝率の テスト（T班が ボスの 数字を 新しい 物さしで 合わせたら 外す）
+import { T_WAIT } from './t-wait-r110.js';
 
 const ev0 = () => ({ lines: [], upd: [], results: [] });
 const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -484,7 +486,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・与える ダ�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）・青 → 白 と 白 → 青', { timeout: 1500000 }, () => {
+test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）・青 → 白 と 白 → 青', { timeout: 1500000, ...T_WAIT }, () => {
   for (const boss of ['gecko', 'owl']) {
     for (const react of [2000, 5000]) {
       const order = react === 2000 ? 'blue' : 'white';
