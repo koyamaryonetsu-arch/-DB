@@ -112,6 +112,9 @@
             <button id="theaterInfoBtn" class="pop-item col-ryo">🏢 各劇場情報</button>
             <button id="exportBtn" class="pop-item col-ryo">⬇ Excelダウンロード</button>
           </div>
+          <div class="pop-group pop-group-pref">
+            <button type="button" id="menuPrefBtn" class="pop-item">⚙ メニュー・会社の並び替え</button>
+          </div>
         </div>
       </div>
       <span class="hdr-grow"></span>
@@ -707,9 +710,10 @@
           <button type="button" id="dupClearBtn" class="mini-btn">二重ではない（印を消す）</button>
         </span>
       </div>
+      <div class="sec-tools" id="secTools"><span class="sec-tools-hint">見出しを押すと開く・閉じる（開き方は次も同じ）</span><button type="button" data-secall="open">全部ひらく</button><button type="button" data-secall="close">全部とじる</button></div>
       <!-- ⑦ 編集パネル: 項目を5つのまとまりに（項目・ID・表示条件は今までと同じ） -->
       <section class="form-sec" data-sec="basic">
-        <h3 class="form-sec-h">基本</h3>
+        <h3 class="form-sec-h" tabindex="0" role="button">基本</h3>
         <div class="form-stack">
           <div class="form-row col-ryo status-row hidden" data-mode="full" id="statusRow">
             <label for="statusOverrideSel">ステータス <span class="field-hint">ふつうは日付から自動で決まります。手で選ぶと、その状態にします</span></label>
@@ -757,7 +761,7 @@
         </div>
       </section>
       <section class="form-sec" data-sec="content">
-        <h3 class="form-sec-h">内容</h3>
+        <h3 class="form-sec-h" tabindex="0" role="button">内容</h3>
         <div class="form-stack">
           <div class="form-row form-row-wide" data-mode="simple">
             <label for="caseTitle">案件名</label>
@@ -774,7 +778,7 @@
         </div>
       </section>
       <section class="form-sec" data-sec="sched">
-        <h3 class="form-sec-h">日程</h3>
+        <h3 class="form-sec-h" tabindex="0" role="button">日程</h3>
         <p class="form-sec-note">日付は 0912・9/12・2026/9/12 のどれでも入力できます</p>
         <div class="form-stack">
           <div class="form-row form-row-wide" data-mode="full" data-cal="1">
@@ -826,7 +830,7 @@
         </div>
       </section>
       <section class="form-sec" data-sec="money">
-        <h3 class="form-sec-h">金額・請求</h3>
+        <h3 class="form-sec-h" tabindex="0" role="button">金額・請求</h3>
         <div class="form-stack">
           <div class="form-row" data-mode="full">
             <label for="estimateName">見積り名</label>
@@ -851,7 +855,7 @@
         </div>
       </section>
       <section class="form-sec col-ryo hidden" data-sec="mail" id="caseMailSec">
-        <h3 class="form-sec-h">書類・通知メール <span class="lock-tag">🔒 菱熱だけ</span></h3>
+        <h3 class="form-sec-h" tabindex="0" role="button">書類・通知メール <span class="lock-tag">🔒 菱熱だけ</span></h3>
         <div class="form-row form-row-wide cm-row">
           <p class="form-sec-note" id="cmTo"></p>
           <div class="cm-files" id="cmFiles"></div>
@@ -864,7 +868,7 @@
         </div>
       </section>
       <section class="form-sec col-ryo hidden" data-sec="tasks" id="caseTaskSec">
-        <h3 class="form-sec-h">📋 タスク <span class="lock-tag">🔒 菱熱だけ</span></h3>
+        <h3 class="form-sec-h" tabindex="0" role="button">📋 タスク <span class="lock-tag">🔒 菱熱だけ</span></h3>
         <div class="form-row form-row-wide">
           <ul class="cp-task-list" id="cpTaskList"></ul>
           <div class="cp-task-add">
@@ -877,14 +881,14 @@
         </div>
       </section>
       <section class="form-sec form-sec-inner col-ryo" data-sec="inner">
-        <h3 class="form-sec-h">社内だけ <span class="lock-tag">🔒 顧客には見えません</span></h3>
+        <h3 class="form-sec-h" tabindex="0" role="button">社内だけ <span class="lock-tag">🔒 顧客には見えません</span></h3>
         <div class="form-stack">
           <div class="form-row form-row-wide col-memo" data-mode="full" data-cal="1">
-            <label for="memo">社内メモ <span class="field-hint">メールの自動取込もここに追記されます。「保留」と書くとステータスが保留に。AIが客先向けに要約して「内容」へ入れます（客先に見えます）</span></label>
+            <label for="memo">社内メモ <span class="hint-warn">⚠ AI が客先向けに要約して「内容」に入れます（客先に見えます）</span> <span class="field-hint">メールの自動取込もここに追記されます。「保留」と書くとステータスが保留に。</span></label>
             <textarea id="memo" rows="3" class="autogrow" placeholder="社内メモ／メール自動取込・「保留」と書くとステータス自動切替"></textarea>
           </div>
           <div class="form-row form-row-wide col-ryo" data-mode="full">
-            <label for="adviceNote">社内アドバイス <span class="field-hint">Plaud（会議・電話）と LINE の記録を AI がここに足します。AI の要約はしません（「内容」に入らない・客先に見えない）・LINE 通知もしません。この劇場の今後の AI 初期対応診断の参考になります</span></label>
+            <label for="adviceNote">社内アドバイス <span class="hint-safe">🔒 客先には見えません（「内容」に入りません）</span> <span class="field-hint">Plaud（会議・電話）と LINE の記録を AI がここに足します。AI の要約はしません・LINE 通知もしません。この劇場の今後の AI 初期対応診断の参考になります</span></label>
             <textarea id="adviceNote" rows="3" class="autogrow" placeholder="例：エアバランスはVD交換より潤滑剤調整を先に試す／担当は山口＋三機サービス"></textarea>
           </div>
         </div>
