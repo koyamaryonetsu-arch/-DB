@@ -26,13 +26,15 @@
     { name: 'その他',             abbr: 'その他', officialName: '',                             hqAddress: '' }
   ];
   // 種別（2026-12-02 見直し）: 新規工事・更新案件→空調更新／修理→不具合／メンテナンス→保守／タスク→メモ（lib/categories.mjs・GAS と同じ）
-  const CATEGORIES = ['空調更新', '改修', '不具合', '保守', '点検', 'メモ', 'その他'];
+  const CATEGORIES = ['空調更新', 'プロジェクト', '改修', '不具合', '保守', '点検', 'メモ', 'その他'];   // プロジェクト＝TOHO のシアター系統の空調更新（2026-12-03・TOHO だけ）
   const CATEGORY_RENAME = { '新規工事': '空調更新', '更新案件': '空調更新', '修理': '不具合', 'メンテナンス': '保守', 'タスク': 'メモ' };
   const normCategory = (v) => CATEGORY_RENAME[String(v || '').trim()] || String(v || '').trim();
   // 色判定を除外するカテゴリ
-  const NO_COLOR_CATEGORIES = new Set(['空調更新', 'その他']);
+  const NO_COLOR_CATEGORIES = new Set(['空調更新', 'プロジェクト', 'その他']);
+  // プロジェクトは TOHO の案件だけ。ほかの会社では空調更新にする
+  const fixProjectCategory = (cat, company) => (cat === 'プロジェクト' && company !== 'TOHOシネマズ' ? '空調更新' : cat);
   // 完了以降のステータス（黄/赤の遅延色を解除して通常表示に戻す）
-  const NO_COLOR_STATUSES = new Set(['対応済み', '完了', '請求済', '入金済', '他社対応']);
+  const NO_COLOR_STATUSES = new Set(['対応済み', '完了', '請求済', '入金済', '他社対応', '観察']);   // 観察＝経過観察（2026-12-03）
   const DEFAULT_MARGIN_RATE = 20;
   // 経営集計のデフォルトチームと配分ルール
   const DEFAULT_TEAM = ['小山', '細萱', '大和', '山口', '金子', '若山', '伊藤', '藤村', '山本'];
@@ -56,8 +58,8 @@
 
   // 役割別ラベル: 受注者(ryonetsu) ↔ 発注者(客先: TOHO/109/UC 共通)
   const ROLE_STATUS = {
-    ryo:  { '見積り提出済': '見積り提出済', '請求済': '請求済',          '入金済': '入金済' },
-    toho: { '見積り提出済': '見積り受領済', '請求済': '請求書受領済',    '入金済': '支払済', '失注': '他社依頼', '客先対応中': '協議中' }
+    ryo:  { '見積り提出済': '見積り提出済', '請求済': '請求済',          '入金済': '入金済', '観察': '観察（経過観察）' },
+    toho: { '見積り提出済': '見積り受領済', '請求済': '請求書受領済',    '入金済': '支払済', '失注': '他社依頼', '客先対応中': '協議中', '観察': '経過観察' }
   };
   // 客先ごとの「客先担当者」表示名（TC担当者 の置換）
   // 客先ログインでは略称を使わず、会社名をそのまま使う（TC→TOHOシネマズ 等の表記ゆれ防止）
@@ -77,7 +79,7 @@
   const STATUS_FILTER_OPTIONS_RYO  = ['', '受付','見積り中','見積り提出済','作業中','完了','請求済','入金済'];
   const STATUS_FILTER_OPTIONS_TOHO = ['', '受付','見積り中','見積り提出済','作業中','完了','請求済','入金済']; // values unchanged; labels swap
   // ステータス絞り込みの並び順（列フィルタで status を出す時の順序）
-  const STATUS_FILTER_ORDER = ['受付','調査日調整中','見積り中','見積り提出済','日程調整中','作業中','対応済み','客先対応中','他社対応','請求済','入金済','保留','取り下げ','完了','失注'];
+  const STATUS_FILTER_ORDER = ['受付','調査日調整中','見積り中','見積り提出済','日程調整中','作業中','対応済み','観察','客先対応中','他社対応','請求済','入金済','保留','取り下げ','完了','失注'];
   // ログイン時に既定で非表示にするステータス（ステータス列のチェックボックスから外れた状態にする）。
   // 「全件表示」ボタンで一時的に全部見せられる。
   // トップ画で最初は隠す状態（「表示する状態 ▾」で1つずつ表示/非表示を切り替えられる）
@@ -450,6 +452,7 @@
       else if (k === 'estimateAmount') v = (v === '' || v == null) ? null : Number(v);
       else if (k === 'allocations') v = (v && typeof v === 'object') ? v : {};
       else if (v === undefined) v = null;
+      if (k === 'category') v = fixProjectCategory(v, c.company);
       row[FIELD_MAP[k]] = v;
     });
     // status_override 列はDB未追加環境でも壊れないよう、対応が確認できた時のみ送信
@@ -2138,7 +2141,7 @@
   // ステータスの工程順（小さいほど早い段階）。保留は最後尾扱い
   const STATUS_SORT_ORDER = {
     '受付': 1, '調査日調整中': 1.5, '見積り中': 2, '見積り提出済': 3, '日程調整中': 3.2, '客先対応中': 3.5, '他社対応': 3.6, '作業中': 4,
-    '対応済み': 5, '完了': 6, '請求済': 7, '入金済': 8, '取り下げ': 9, '失注': 10, '保留': 99
+    '対応済み': 5, '観察': 5.5, '完了': 6, '請求済': 7, '入金済': 8, '取り下げ': 9, '失注': 10, '保留': 99
   };
   function getSortValue(c, field) {
     if (field === 'status') {
@@ -2389,7 +2392,7 @@
       // 大口のみ（見積り金額300万円以上、または 種別=空調更新）
       if (showBigOnly) {
         const amt = Number(c.estimateAmount);
-        const isBig = (!isNaN(amt) && amt >= BIG_CASE_THRESHOLD) || c.category === '空調更新';
+        const isBig = (!isNaN(amt) && amt >= BIG_CASE_THRESHOLD) || c.category === '空調更新' || c.category === 'プロジェクト';
         if (!isBig) return false;
       }
       // 各列のタブ絞り込み
@@ -2429,7 +2432,7 @@
   // ===== ⑤ 状態ごとの件数ボタン（押すとその状態だけ・もう一度押すと戻る）＋注意ボタン =====
   // 注意ボタンでの絞り込み: '' = なし / 'row-red' = 見積り遅れ / 'row-yellow' = 初動報告まだ / 'row-orange' = 調査日未定（行の色と同じ意味）
   let attentionFilter = '';
-  const CHIP_STATUS_ORDER = ['受付', '調査日調整中', '見積り中', '見積り提出済', '日程調整中', '客先対応中', '他社対応', '作業中', '対応済み', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
+  const CHIP_STATUS_ORDER = ['受付', '調査日調整中', '見積り中', '見積り提出済', '日程調整中', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
   // 色の凡例（トップ・菱熱だけ）: 行の色と、ステータスの色。「たたむ」で小さくできる（ブラウザごとに覚える）
   const LEGEND_KEY = 'colorLegendOpenV1';
   function renderColorLegend() {
@@ -2445,7 +2448,7 @@
     let open = true; try { const v = localStorage.getItem(LEGEND_KEY); open = v == null ? !isMobile() : v !== '0'; } catch (e) {}   // スマホは最初たたむ
     if (!open) { box.innerHTML = '<button type="button" class="cl-toggle" data-cltoggle="1" title="行の色・ステータスの色の意味を出します">🎨 色の凡例 ▸</button>'; return; }
     const rows = [['cl-red', '見積り遅れ'], ['cl-yellow', '初動報告まだ'], ['cl-orange', '調査日未定'], ['cl-blue', '見積り提出済']];
-    const sts = ['受付', '調査日調整中', '見積り中', '見積り提出済', '日程調整中', '客先対応中', '他社対応', '作業中', '対応済み', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
+    const sts = ['受付', '調査日調整中', '見積り中', '見積り提出済', '日程調整中', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
     box.innerHTML = `<span class="cl-h">行の色</span>${rows.map(([c, t]) => `<span class="cl-item"><span class="swatch ${c}"></span>${t}</span>`).join('')}
       <span class="cl-item"><span class="cl-blink">内容</span>見積り中（赤く点滅）</span>
       <span class="cl-sep"></span><span class="cl-h">ステータス</span>${sts.map((st) => `<span class="status-badge status-${escapeHtml(st)}">${escapeHtml(statusDisplayLabel(st))}</span>`).join('')}
@@ -3196,7 +3199,7 @@
     await loadTohoSettings();
     if (realPrivileged(currentUser)) { renderCustTheaterBar(); return; }
     try { myAccount = await store.fetchMyAccount(); } catch (e) { myAccount = null; }
-    try { const v = localStorage.getItem(userFilterKey('myTheaterOnlyV1')); myTheaterOnly = v !== '0'; } catch (e) { myTheaterOnly = true; }
+    myTheaterOnly = true;   // 劇場のアカウントは、その劇場の案件だけ（2026-12-03。本社＝劇場の無いアカウントは全部）
     renderCustTheaterBar();
     render();
   }
@@ -3206,12 +3209,10 @@
     bar.classList.toggle('hidden', !on);
     if (!on) return;
     const nm = shortTheaterName(myAccount.theater) || myAccount.theater;
-    bar.innerHTML = `<span class="hdr-lb">劇場</span><div class="rperson-bar">` +
-      `<button type="button" class="rperson-btn${myTheaterOnly ? ' active' : ''}" data-mytheater="1">🎬 ${escapeHtml(nm)}の案件</button>` +
-      `<button type="button" class="rperson-btn${myTheaterOnly ? '' : ' active'}" data-mytheater="0">🏢 全部の劇場</button></div>`;
+    bar.innerHTML = `<span class="hdr-lb">劇場</span><div class="rperson-bar"><span class="rperson-btn active">🎬 ${escapeHtml(nm)}の案件</span></div>`;
   }
   function setMyTheaterOnly(v) {
-    myTheaterOnly = !!v;
+    myTheaterOnly = true;   // 劇場のアカウントは切り替えられない（2026-12-03）
     try { localStorage.setItem(userFilterKey('myTheaterOnlyV1'), v ? '1' : '0'); } catch (e) {}
     renderCustTheaterBar(); render();
   }
@@ -3422,7 +3423,7 @@
       for (let i = 0; i < targets.length; i += 25) {
         showToastLite(`🏷 種別を振り直しています… ${Math.min(i + 25, targets.length)} / ${targets.length} 件`);
         const batch = targets.slice(i, i + 25);
-        const res = await caseCategoryApi(batch.map((c) => ({ id: c.id, title: c.title, content: c.content, estimate_name: c.estimateName, theater: shortTheaterName(c.theater) })));
+        const res = await caseCategoryApi(batch.map((c) => ({ id: c.id, title: c.title, content: c.content, estimate_name: c.estimateName, theater: shortTheaterName(c.theater), company: c.company })));
         const byId = {}; res.forEach((r) => { byId[r.id] = r; });
         const sure = [];
         batch.forEach((c) => {
@@ -4204,6 +4205,7 @@
     });
     ['modalDeleteBtn', 'modalDuplicateBtn'].forEach((id) => { if ($(id)) $(id).classList.toggle('hidden', cust); });
     form.classList.toggle('cust-memo-only', cust);
+    syncProjectOption();
     applyPanelSections(caseObj, realMode);
     setTimeout(() => $('company').focus(), 50);
   }
@@ -5828,7 +5830,7 @@
     visibleCases().forEach((c) => {
       const person = caseOwner(c); if (!person) return;
       const st = statusOf(c);
-      if (['取り下げ', '失注', '保留', '入金済', '請求済'].indexOf(st) !== -1) return;
+      if (['取り下げ', '失注', '保留', '入金済', '請求済', '観察'].indexOf(st) !== -1) return;
       const cls = rowColorClass(c);
       const add = (rule, text, reason, priority) => out.push({
         person, text: `${caseLabel(c)}：${text}`, reason, priority, due: '',
@@ -7867,6 +7869,14 @@
     cases = cases.filter((x) => x.id !== c.id); removeCaseRemote(c.id); closeModal(); render(); if (calMode) renderCalendar();
   });
   $('company').addEventListener('change', updateTohoVisibility);
+  // 種別「プロジェクト」は TOHO の案件だけ選べる（2026-12-03）
+  function syncProjectOption() {
+    const opt = $('category') && $('category').querySelector('option[value="プロジェクト"]'); if (!opt) return;
+    const toho = $('company').value === 'TOHOシネマズ';
+    opt.hidden = !toho; opt.disabled = !toho;
+    if (!toho && $('category').value === 'プロジェクト') $('category').value = '空調更新';
+  }
+  $('company').addEventListener('change', syncProjectOption);
   $('company').addEventListener('change', () => renderOtherRow());
   ['otherVendor', 'otherAmount', 'otherRate'].forEach((id) => { const el = $(id); if (el) el.addEventListener('input', () => { if (id === 'otherAmount') formatAmountFieldLive(el); renderOtherFee(); }); });
   // 会社を変えたら: 劇場の候補をその会社の劇場にする。入っている劇場がその会社の劇場でなければ、選び直してもらう

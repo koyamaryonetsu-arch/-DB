@@ -26,12 +26,13 @@ const SCHEMA = {
 
 export async function decideCategories(items, call) {
   if (!items.length) return [];
-  const content = items.map((x) => `- id=${x.id}　劇場: ${x.theater || ''}\n  案件名: ${String(x.title || '').slice(0, 80)}\n  見積り名: ${String(x.estimate_name || '').slice(0, 80)}\n  内容: ${String(x.content || '').replace(/\s+/g, ' ').slice(0, 500) || '（空）'}`).join('\n');
+  const content = items.map((x) => `- id=${x.id}　会社: ${x.company || ''}　劇場: ${x.theater || ''}\n  案件名: ${String(x.title || '').slice(0, 80)}\n  見積り名: ${String(x.estimate_name || '').slice(0, 80)}\n  内容: ${String(x.content || '').replace(/\s+/g, ' ').slice(0, 500) || '（空）'}`).join('\n');
   const out = await (call || claudeJson)({ model: AI_MODEL, prevModel: AI_MODEL_PREV, system: CATEGORY_SYSTEM, content: '次の案件の種別を決めてください。\n\n' + content, schema: SCHEMA, effort: 'low', maxTokens: 8000 });
   if (out.error) throw new Error(out.error);
   const ids = new Set(items.map((x) => String(x.id)));
+  const coOf = {}; items.forEach((x) => { coOf[String(x.id)] = x.company || ''; });
   return ((out.data && out.data.results) || []).filter((r) => r && ids.has(String(r.id)) && AI_CATS.indexOf(r.category) !== -1)
-    .map((r) => ({ id: String(r.id), category: r.category, confidence: Math.max(0, Math.min(1, Number(r.confidence) || 0)), reason: String(r.reason || '').slice(0, 120) }));
+    .map((r) => ({ id: String(r.id), category: r.category === 'プロジェクト' && coOf[String(r.id)] !== 'TOHOシネマズ' ? '空調更新' : r.category, confidence: Math.max(0, Math.min(1, Number(r.confidence) || 0)), reason: String(r.reason || '').slice(0, 120) }));
 }
 
 async function isRyonetsuUser(token) {
@@ -50,7 +51,7 @@ export default async function handler(req, res, deps) {
   if (!token || !(await (deps.isUser || isRyonetsuUser)(token))) return res.status(401).json({ error: 'Unauthorized' });
   if (!process.env.ANTHROPIC_API_KEY && !deps.call) return res.status(500).json({ error: 'ANTHROPIC_API_KEY 未設定' });
   const items = (Array.isArray((req.body || {}).items) ? req.body.items : []).slice(0, MAX_ITEMS)
-    .map((x) => ({ id: String(x.id || ''), title: x.title || '', content: x.content || '', estimate_name: x.estimate_name || '', theater: x.theater || '' })).filter((x) => x.id);
+    .map((x) => ({ id: String(x.id || ''), title: x.title || '', content: x.content || '', estimate_name: x.estimate_name || '', theater: x.theater || '', company: x.company || '' })).filter((x) => x.id);
   if (!items.length) return res.status(400).json({ error: 'items がありません' });
   try {
     const results = await decideCategories(items, deps.call);

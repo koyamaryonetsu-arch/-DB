@@ -155,12 +155,15 @@
         <select id="statusFilter">
           <option value="">全ステータス</option>
           <option value="受付">受付</option>
+          <option value="調査日調整中">調査日調整中</option>
           <option value="見積り中">見積り中</option>
           <option value="見積り提出済">見積り提出済</option>
           <option value="日程調整中">日程調整中</option>
           <option value="客先対応中">客先対応中</option>
+          <option value="他社対応">他社対応</option>
           <option value="作業中">作業中</option>
           <option value="対応済み">対応済み</option>
+          <option value="観察">観察</option>
           <option value="完了">完了</option>
           <option value="請求済">請求済</option>
           <option value="入金済">入金済</option>
@@ -749,7 +752,8 @@
             <label for="category">種別</label>
             <select id="category">
               <option value="">選択してください</option>
-              <option value="空調更新" title="空調機・室外機・熱源の入れ替え・新設">空調更新</option>
+              <option value="空調更新" title="空調機・室外機・熱源の入れ替え・新設（TOHO のシアター系統はプロジェクト）">空調更新</option>
+              <option value="プロジェクト" title="TOHO のシアター系統の空調更新工事（TOHO の案件だけ）">プロジェクト</option>
               <option value="改修" title="空調更新以外の工事（換気の改善など）">改修</option>
               <option value="不具合" title="故障・不具合の修理（症状がはっきりしている）">不具合</option>
               <option value="保守" title="定期の保守・メンテナンス">保守</option>
