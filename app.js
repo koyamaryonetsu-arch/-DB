@@ -4398,7 +4398,7 @@
     const ov = document.createElement('div'); ov.className = 'kt-overlay'; ov.id = 'cmUpDlg';
     ov.innerHTML = `<div class="kt-dialog kt-dialog-mid"><div class="kt-dlg-head">🆙 ${isQ ? '見積書' : '作業申請書'}をアップロード<button type="button" class="close-btn" data-x>×</button></div>
       <div class="kt-dlg-body">
-        <p class="ms-note">${isQ ? '付けると、5分後に客先へ通知メール（この見積書を添付）を送ります。送る前なら 🗑 で外せば送りません。' : '付けると「作成中」になります。客先にはまだ送りません。「✅ 完成」を押すと送ります。'}</p>
+        <p class="ms-note">${isQ ? '付けると、見積書から見積り名・見積り金額（税抜）を読み取って案件に入れ、5分後に客先へ通知メール（この見積書を添付）を送ります。送る前なら 🗑 で外せば送りません。' : '付けると「作成中」になります。客先にはまだ送りません。「✅ 完成」を押すと送ります。'}</p>
         <p class="ms-note">${escapeHtml($('cmTo') ? $('cmTo').textContent : '')}</p>
         <label class="up-drop" id="cmDrop"><input type="file" id="cmUpFile" accept=".pdf,.xlsx,.xls,.docx,.doc,image/*" hidden>
           <span class="up-drop-t">ここにファイルをドラッグして入れる<br>または <b>押してファイルを選ぶ</b>（PDF・Excel・Word・写真／20MB まで）</span>
@@ -4606,7 +4606,7 @@
     }
     refresh();
   }
-  // 編集パネルで見積書を付けた後: 読んで、入れるか聞く
+  // 編集パネルで見積書を付けた後: 読んで、そのまま入れる（聞かない。2026-12-03 小山さん）
   async function quoteAfterUpload(c, file) {
     const K = window.KARTE;
     showToastLite('📄 見積書を読んでいます…');
@@ -4614,11 +4614,8 @@
     try { d = await readQuoteFile(file); } catch (e) { K.say('見積書は付けましたが、見積り名・金額を読み取れませんでした（' + (e.message || e) + '）。必要なら手で入れてください。'); return; }
     const amt = (d.estimate_amount !== '' && d.estimate_amount != null) ? Number(d.estimate_amount) : null;
     if (!d.estimate_name && amt == null) { K.say('見積書は付けましたが、見積り名・金額を読み取れませんでした。必要なら手で入れてください。'); return; }
-    const now = `今: ${c.estimateName || '（見積り名なし）'}／${c.estimateAmount !== '' && c.estimateAmount != null ? Number(c.estimateAmount).toLocaleString() + '円' : '（金額なし）'}`;
-    const ok = await K.ask(`見積書を読みました。案件に入れますか？\n見積り名: ${d.estimate_name || '（読めず・今のまま）'}\n見積り金額（税抜）: ${amt != null ? amt.toLocaleString() + '円' : '（読めず・今のまま）'}${d.amount_note && d.amount_note !== '税抜' ? '（' + d.amount_note + '）' : ''}${c.quoteDate ? '' : '\n見積り提出日: ' + (d.quote_date || todayStr()) + '（空なので入れます）'}\n${now}`, { ok: '入れる' });
-    if (!ok) return;
     applyQuoteToCase(c, d);
-    showToastLite('見積り名・金額を入れました');
+    showToastLite(`見積書から入れました: ${c.estimateName || '（見積り名なし）'}／${amt != null ? amt.toLocaleString() + '円（税抜' + (d.amount_note && d.amount_note !== '税抜' ? '・' + d.amount_note : '') + '）' : '金額は読めず'}`);
   }
   // 指定ファイル（画像/PDF/Excel）をAI-OCRして、対象案件の 見積り名/金額/提出日 を更新（ファイルは保存しない）
   async function processQuoteFile(file) {
