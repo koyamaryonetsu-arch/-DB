@@ -3,8 +3,9 @@
 //
 // 必須 ENV: ANTHROPIC_API_KEY
 //
-// リクエスト(POST, JSON): { fileBase64: string, mediaType: string }
+// リクエスト(POST, JSON): { fileBase64: string, mediaType: string } または { text: string（Excel の見積書を文字にしたもの）, fileName }
 //   mediaType 例: image/jpeg / image/png / image/webp / application/pdf
+//   金額は税抜（アプリの見積り金額は税抜。GAS のメールの見積書の読み取りと同じ決まり。税込しか無ければ ÷1.1）2026-12-03
 //   Authorization: Bearer <Supabaseのユーザーaccess_token>（ログイン中ユーザーのみ許可）
 // レスポンス(JSON): { ok, estimate_name, estimate_amount, quote_date }
 
@@ -26,13 +27,15 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
 
-  const { fileBase64, mediaType } = req.body || {};
-  if (!fileBase64 || !mediaType) return res.status(400).json({ error: 'fileBase64 と mediaType が必要です' });
+  const { fileBase64, mediaType, text: sheetText, fileName } = req.body || {};
+  if (!(fileBase64 && mediaType) && !sheetText) return res.status(400).json({ error: 'fileBase64 と mediaType（または text）が必要です' });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: 'ANTHROPIC_API_KEY 未設定' });
 
   // 画像 or PDF のコンテンツブロックを組み立て
   let mediaBlock;
-  if (mediaType.indexOf('image/') === 0) {
+  if (sheetText) {
+    mediaBlock = { type: 'text', text: `【見積書（Excel）${fileName ? '「' + String(fileName).slice(0, 120) + '」' : ''} の中身】\n` + String(sheetText).slice(0, 60000) };
+  } else if (mediaType.indexOf('image/') === 0) {
     mediaBlock = { type: 'image', source: { type: 'base64', media_type: mediaType, data: fileBase64 } };
   } else if (mediaType === 'application/pdf') {
     mediaBlock = { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: fileBase64 } };
@@ -43,7 +46,8 @@ export default async function handler(req, res) {
   const prompt = [
     'これは設備工事の見積書です。内容を読み取り、JSONのみ出力してください（前後に文章を付けない）。',
     'スキーマ: {"estimate_name": string(見積書の件名/工事名), ' +
-      '"estimate_amount": number(合計金額。税込があれば税込。円の整数、カンマや通貨記号なし。読めなければ null), ' +
+      '"amount_excl_tax": number(税抜の合計金額。小計・税抜合計・本体価格の合計。円の整数、カンマや通貨記号なし。無ければ null), ' +
+      '"amount_incl_tax": number(税込の合計金額。無ければ null), ' +
       '"quote_date": string(見積日/提出日 YYYY-MM-DD。無ければ空文字)}',
     '金額は数値のみ。日付は西暦YYYY-MM-DD。'
   ].join('\n');
@@ -58,12 +62,7 @@ export default async function handler(req, res) {
     const text = out.text;
     const parsed = safeJson(text);
     if (!parsed) return res.status(502).json({ error: 'AI応答を解析できませんでした', raw: text });
-    return res.status(200).json({
-      ok: true,
-      estimate_name: parsed.estimate_name || '',
-      estimate_amount: (parsed.estimate_amount == null ? '' : parsed.estimate_amount),
-      quote_date: parsed.quote_date || ''
-    });
+    return res.status(200).json(Object.assign({ ok: true, estimate_name: parsed.estimate_name || '', quote_date: parsed.quote_date || '' }, quoteAmount(parsed)));
   } catch (e) {
     return res.status(500).json({ error: 'OCR失敗', detail: e.message });
   }
@@ -86,4 +85,14 @@ function safeJson(txt) {
   const s = txt.indexOf('{'), e = txt.lastIndexOf('}');
   if (s < 0 || e < 0) return null;
   try { return JSON.parse(txt.slice(s, e + 1)); } catch (err) { return null; }
+}
+
+// 見積り金額は税抜（アプリの決まり）。税抜が無く税込だけなら ÷1.1（四捨五入）。前の形（estimate_amount）で返ってきても使う
+export function quoteAmount(p) {
+  const num = (v) => { if (v == null || v === '') return null; const n = Number(String(v).replace(/[^\d.-]/g, '')); return isFinite(n) && n > 0 ? Math.round(n) : null; };
+  const ex = num(p.amount_excl_tax), inc = num(p.amount_incl_tax), old = num(p.estimate_amount);
+  if (ex) return { estimate_amount: ex, amount_note: '税抜' };
+  if (inc) return { estimate_amount: Math.round(inc / 1.1), amount_note: '税込 ' + inc.toLocaleString() + '円 から税抜にした' };
+  if (old) return { estimate_amount: old, amount_note: '' };
+  return { estimate_amount: '', amount_note: '金額が読めなかった' };
 }

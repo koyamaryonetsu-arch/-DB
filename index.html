@@ -1046,13 +1046,13 @@
       <p id="quoteOcrSubtitle" class="ocr-subtitle"></p>
       <div id="quoteOcrDrop" class="ocr-drop">
         <div class="ocr-drop-icon">📄</div>
-        <p>ここに見積書（画像 / PDF）を<br><strong>ドラッグ＆ドロップ</strong><br>または クリックしてファイルを選択</p>
-        <input type="file" id="quoteOcrFile" accept="image/*,application/pdf" style="display:none">
+        <p>ここに見積書（PDF・写真・Excel）を<br><strong>ドラッグ＆ドロップ</strong><br>または クリックしてファイルを選択</p>
+        <input type="file" id="quoteOcrFile" accept="image/*,application/pdf,.xlsx" style="display:none">
       </div>
       <p id="quoteOcrStatus" class="ocr-status"></p>
     </div>
     <div class="modal-footer">
-      <span class="modal-hint">読み取ると この案件の 見積り名 / 金額 / 提出日 が更新されます（要確認）</span>
+      <span class="modal-hint">読み取ると この案件の 見積り名 / 金額（税抜） / 提出日（空の時） が更新されます（要確認）</span>
       <button type="button" id="quoteOcrCancelBtn">閉じる</button>
     </div>
   </div>

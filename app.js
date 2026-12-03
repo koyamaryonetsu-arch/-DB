@@ -4374,6 +4374,7 @@
     if (kind === 'quote' && !confirmed && !(await K.ask(`見積書「${file.name}」を付けて、客先に通知メールで送ります（5分後にまとめて送ります）。よろしいですか？\n${$('cmTo').textContent}`, { ok: '付けて送る' }))) return;
     const ext = (file.name.match(/\.([A-Za-z0-9]{1,8})$/) || [, 'bin'])[1].toLowerCase();
     const path = `${id}/${Date.now()}_${kind}.${ext}`;
+    let uploaded = false;
     try {
       const up = await sb.storage.from('case-files').upload(path, file, { contentType: file.type || 'application/octet-stream', upsert: false });
       if (up.error) throw up.error;
@@ -4381,8 +4382,11 @@
         status: kind === 'workapp' ? 'draft' : 'final', created_by: currentUserName() });
       if (error) throw error;
       showToastLite(kind === 'quote' ? '見積書を付けました（5分後に客先へ送ります）' : '作業申請書を付けました（「完成」を押すと客先へ送ります）');
+      uploaded = true;
     } catch (e) { K.say('付けられませんでした: ' + (e.message || e)); }
     const c = cases.find((x) => String(x.id) === id); if (c && cmCaseId === id) renderCaseMailSec(c);
+    // 見積書: 中身を読んで、見積り名・金額（税抜）を入れるか聞く（2026-12-03。前は付けるだけで読んでいなかった）
+    if (kind === 'quote' && uploaded && c && isPrivileged(currentUser)) await quoteAfterUpload(c, file);
     if (kind === 'workapp') { await loadWorkappStates(); render(); }
   }
   function currentUserName() { try { return (currentUser && (currentUser.user_metadata && currentUser.user_metadata.name)) || String((currentUser && currentUser.email) || '').split('@')[0]; } catch (e) { return ''; } }
@@ -4576,43 +4580,61 @@
   }
   function closeQuoteOcrModal() { ocrTargetCase = null; $('quoteOcrModal').classList.add('hidden'); }
 
-  // 指定ファイル（画像/PDF）をAI-OCRして、対象案件の 見積り名/金額/提出日 を更新（ファイルは保存しない）
+  // 見積書を AI で読む（PDF・写真・Excel）。{ estimate_name, estimate_amount（税抜）, quote_date, amount_note } を返す（2026-12-03）
+  async function readQuoteFile(file) {
+    const isX = /\.xlsx$/i.test(file.name || '') || /spreadsheetml/.test(file.type || '');
+    if (!isX && !/^image\//.test(file.type) && file.type !== 'application/pdf') throw new Error('読める見積書は PDF・写真・Excel（.xlsx）です');
+    let token = '';
+    if (store.mode === 'supabase' && sb) { const { data } = await sb.auth.getSession(); token = (data && data.session && data.session.access_token) || ''; }
+    const body = isX ? { text: await window.KARTE.xlsxToText(file), fileName: file.name } : { fileBase64: await fileToBase64(file), mediaType: file.type || 'application/octet-stream' };
+    const res = await fetch('/api/quote-ocr', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(body) });
+    if (!res.ok) throw new Error('読み取りの API ' + res.status);
+    return res.json();
+  }
+  // 読んだ見積書を案件に入れる（見積り名・見積り金額＝税抜・見積り提出日は空の時だけ）。開いている編集パネルの欄もそろえる（保存しても消えない）
+  function applyQuoteToCase(c, d) {
+    if (d.estimate_name) c.estimateName = String(d.estimate_name).trim();
+    if (d.estimate_amount !== '' && d.estimate_amount != null && !isNaN(Number(d.estimate_amount))) c.estimateAmount = Number(d.estimate_amount);
+    if (!c.quoteDate) c.quoteDate = d.quote_date || todayStr();
+    c.updatedAt = new Date().toISOString();
+    if (store.mode === 'local') saveCases();
+    persistCase(c);
+    if (!$('modal').classList.contains('hidden') && String($('caseId').value) === String(c.id)) {
+      $('estimateName').value = c.estimateName || '';
+      $('estimateAmount').value = formatThousands(c.estimateAmount);
+      if (!$('quoteDate').value) setDateField('quoteDate', c.quoteDate);
+    }
+    refresh();
+  }
+  // 編集パネルで見積書を付けた後: 読んで、入れるか聞く
+  async function quoteAfterUpload(c, file) {
+    const K = window.KARTE;
+    showToastLite('📄 見積書を読んでいます…');
+    let d;
+    try { d = await readQuoteFile(file); } catch (e) { K.say('見積書は付けましたが、見積り名・金額を読み取れませんでした（' + (e.message || e) + '）。必要なら手で入れてください。'); return; }
+    const amt = (d.estimate_amount !== '' && d.estimate_amount != null) ? Number(d.estimate_amount) : null;
+    if (!d.estimate_name && amt == null) { K.say('見積書は付けましたが、見積り名・金額を読み取れませんでした。必要なら手で入れてください。'); return; }
+    const now = `今: ${c.estimateName || '（見積り名なし）'}／${c.estimateAmount !== '' && c.estimateAmount != null ? Number(c.estimateAmount).toLocaleString() + '円' : '（金額なし）'}`;
+    const ok = await K.ask(`見積書を読みました。案件に入れますか？\n見積り名: ${d.estimate_name || '（読めず・今のまま）'}\n見積り金額（税抜）: ${amt != null ? amt.toLocaleString() + '円' : '（読めず・今のまま）'}${d.amount_note && d.amount_note !== '税抜' ? '（' + d.amount_note + '）' : ''}${c.quoteDate ? '' : '\n見積り提出日: ' + (d.quote_date || todayStr()) + '（空なので入れます）'}\n${now}`, { ok: '入れる' });
+    if (!ok) return;
+    applyQuoteToCase(c, d);
+    showToastLite('見積り名・金額を入れました');
+  }
+  // 指定ファイル（画像/PDF/Excel）をAI-OCRして、対象案件の 見積り名/金額/提出日 を更新（ファイルは保存しない）
   async function processQuoteFile(file) {
     const statusEl = $('quoteOcrStatus');
     if (!file) return;
-    if (!/^image\//.test(file.type) && file.type !== 'application/pdf') {
-      statusEl.textContent = '対応形式は画像(JPEG/PNG/WebP)またはPDFです';
-      return;
-    }
     statusEl.textContent = '読み取り中…';
     try {
-      const base64 = await fileToBase64(file);
-      let token = '';
-      if (store.mode === 'supabase' && sb) {
-        const { data } = await sb.auth.getSession();
-        token = (data && data.session && data.session.access_token) || '';
-      }
-      const res = await fetch('/api/quote-ocr', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-        body: JSON.stringify({ fileBase64: base64, mediaType: file.type || 'application/octet-stream' })
-      });
-      if (!res.ok) throw new Error('読取API ' + res.status);
-      const d = await res.json();
+      const d = await readQuoteFile(file);
       const c = ocrTargetCase;
       if (c) {
-        if (d.estimate_name) c.estimateName = d.estimate_name;
-        if (d.estimate_amount !== '' && d.estimate_amount != null && !isNaN(Number(d.estimate_amount))) c.estimateAmount = Number(d.estimate_amount);
-        if (d.quote_date) c.quoteDate = d.quote_date;
-        c.updatedAt = new Date().toISOString();
-        if (store.mode === 'local') saveCases();
-        persistCase(c);
-        refresh();
-        statusEl.textContent = '読み取り完了。案件「' + (c.estimateName || '') + '」に反映しました。';
+        applyQuoteToCase(c, d);
+        statusEl.textContent = '読み取り完了。案件「' + (c.estimateName || '') + '」に反映しました（金額は税抜' + (d.amount_note && d.amount_note !== '税抜' ? '・' + d.amount_note : '') + '）。';
       } else {
         statusEl.textContent = '対象案件が特定できませんでした。';
       }
-      setTimeout(closeQuoteOcrModal, 900);
+      setTimeout(closeQuoteOcrModal, 1400);
     } catch (e) {
       statusEl.textContent = '読み取り失敗: ' + (e && e.message ? e.message : e);
     }
