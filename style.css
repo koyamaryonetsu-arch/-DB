@@ -3103,3 +3103,13 @@ html body #caseForm .form-sec.sec-closed { padding-bottom: 0; }
 .mp-empty { color: #94a3b8; justify-content: center; }
 .sec-tools button { white-space: nowrap; }
 @media (max-width: 600px) { .sec-tools-hint { display: none; } }
+
+/* 客先アカウント: ログインのアカウント（2026-12-03） */
+.acct-login-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.acct-ops { white-space: nowrap; }
+.acct-ops button { padding: 2px 6px; margin-left: 2px; }
+.acct-login { white-space: nowrap; font-size: 12px; }
+.acct-nolog { color: #94a3b8; }
+.acct-made { color: #b45309; }
+.acct-in { color: #15803d; }
+.kt-ask-in { display: block; width: 100%; box-sizing: border-box; margin: 8px 0 4px; padding: 8px 10px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 6px; }

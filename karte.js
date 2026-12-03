@@ -740,13 +740,15 @@
     return new Promise((resolve) => {
       const ov = document.createElement('div');
       ov.className = 'kt-ask-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-      ov.innerHTML = `<div class="kt-ask"><div class="kt-ask-msg">${esc(msg)}</div><div class="kt-ask-btns">${o.alertOnly ? '' : `<button type="button" class="kt-ask-no">${esc(o.cancel || 'やめる')}</button>`}<button type="button" class="kt-ask-yes ${o.danger ? 'danger' : 'primary'}">${esc(o.ok || 'OK')}</button></div></div>`;
+      // o.input: 文字を入れる欄を出す（「はい」で入れた文字を返す。2026-12-03 パスワードを入れるため）
+      ov.innerHTML = `<div class="kt-ask"><div class="kt-ask-msg">${esc(msg)}</div>${o.input ? `<input class="kt-ask-in" type="${esc(o.inputType || 'text')}" placeholder="${esc(o.placeholder || '')}" autocomplete="off" autocapitalize="off" spellcheck="false">` : ''}<div class="kt-ask-btns">${o.alertOnly ? '' : `<button type="button" class="kt-ask-no">${esc(o.cancel || 'やめる')}</button>`}<button type="button" class="kt-ask-yes ${o.danger ? 'danger' : 'primary'}">${esc(o.ok || 'OK')}</button></div></div>`;
       document.body.appendChild(ov);
-      const done = (v) => { document.removeEventListener('keydown', onKey, true); ov.remove(); resolve(v); };
+      const inp = ov.querySelector('.kt-ask-in');
+      const done = (v) => { document.removeEventListener('keydown', onKey, true); const val = inp ? inp.value : ''; ov.remove(); resolve(v && inp ? val : v); };
       const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); } else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); done(true); } };
       document.addEventListener('keydown', onKey, true);
       ov.addEventListener('click', (e) => { if (e.target.closest('.kt-ask-yes')) done(true); else if (e.target.closest('.kt-ask-no') || e.target === ov) done(false); });
-      const y = ov.querySelector('.kt-ask-yes'); if (y) y.focus();
+      const y = ov.querySelector('.kt-ask-yes'); if (inp) inp.focus(); else if (y) y.focus();
     });
   }
   function say(msg) { return ask(msg, { alertOnly: true, ok: 'OK' }); }
