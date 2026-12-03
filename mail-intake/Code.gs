@@ -73,11 +73,12 @@ var COMPANY_ALIASES_ = [
   [/東急レクリエーション|東レク/, '東急レクリエーション']
 ];
 // 種別（2026-12-02 見直し。アプリの lib/categories.mjs と同じ）。メモ（社内のメモ）は AI は選ばない
-var CATEGORY_LIST = ['空調更新', '改修', '不具合', '保守', '点検', 'その他'];
+var CATEGORY_LIST = ['空調更新', 'プロジェクト', '改修', '不具合', '保守', '点検', 'その他'];
 var CATEGORY_RENAME_ = { '新規工事': '空調更新', '更新案件': '空調更新', '修理': '不具合', 'メンテナンス': '保守', 'タスク': 'メモ' };
 var CATEGORY_RULES_TEXT = [
   '種別の決まり:',
-  '・空調更新: 空調機・室外機・熱源（GHP・チラーなど）を入れ替える・新しく付ける工事（空調の更新）',
+  '・空調更新: 空調機・室外機・熱源（GHP・チラーなど）を入れ替える・新しく付ける工事（空調の更新）。TOHOシネマズのシアター系統の更新はプロジェクト',
+  '・プロジェクト: TOHOシネマズの案件で、シアター系統（シアター・スクリーンの空調）の空調更新工事だけ。TOHO 以外の会社には使わない',
   '・改修: 空調更新以外の工事。換気の改善・ダクトや制御の改修・設備の移設や増設など',
   '・不具合: 故障・不具合の修理。冷えない・暖まらない・異音・水漏れ・停止・エラーなど、症状がはっきりしているもの',
   '・保守: 決まった時期の保守・メンテナンス（定期点検・フィルター清掃・保守契約の作業など）',
@@ -504,8 +505,9 @@ function normalizeCompany_(v) {
   for (var j = 0; j < COMPANY_ALIASES_.length; j++) if (COMPANY_ALIASES_[j][0].test(t)) return COMPANY_ALIASES_[j][1];
   return v;
 }
-function normalizeCategory_(v) {
+function normalizeCategory_(v, company) {
   v = String(v || '').trim();
+  if (v === 'プロジェクト' && company !== undefined && normalizeCompany_(company) !== 'TOHOシネマズ') v = '空調更新';   // プロジェクトは TOHO だけ（2026-12-03）
   if (CATEGORY_RENAME_[v]) v = CATEGORY_RENAME_[v];   // 前の名前（修理など）で答えた時も今の名前に
   for (var i = 0; i < CATEGORY_LIST.length; i++) if (CATEGORY_LIST[i] === v) return v;
   return 'その他';
@@ -634,7 +636,7 @@ function handleCaseItem_(p, ctx) {
     dup_suspect_id: findDupSuspect_(p, received),
     company: normalizeCompany_(p.company), theater: p.theater || '', received_date: received,
     tc_person: p.tc_person || '', r_person: p.r_person || '',
-    category: normalizeCategory_(p.category), content: p.content || '', title: p.title || '',
+    category: normalizeCategory_(p.category, p.company || ''), content: p.content || '', title: p.title || '',
     survey_date: prog.survey_date || '', work_start_date: prog.work_start_date || '', work_end_date: prog.work_end_date || '',
     estimate_name: quote ? quote.estimate_name : '', estimate_amount: quote ? quote.estimate_amount : '',
     quote_date: (quote && quote.quote_date) || prog.quote_date || '', quote_file: quote ? quote.file : ''
@@ -869,7 +871,7 @@ function sharedKeywords_(mailKw, rowKw) {
 }
 // 工事の話か（空調更新・改修・入替など）
 function isConstructionTalk_(p, emailText) {
-  if (/^(空調更新|改修|新規工事|更新案件)$/.test(String(p.category || ''))) return true;
+  if (/^(空調更新|プロジェクト|改修|新規工事|更新案件)$/.test(String(p.category || ''))) return true;
   return /工事|更新|改修|入替|入れ替え|リニューアル|施工|着工|竣工/.test(String(p.title || '') + String(p.content || ''));
 }
 
@@ -1087,7 +1089,7 @@ function queueIntakeConfirm_(p, received, m, th, reason, candidates, srcUrl) {
     company: normalizeCompany_(p.company) || '',
     theater: p.theater || '',
     received_date: received || null,
-    category: normalizeCategory_(p.category) || '',
+    category: normalizeCategory_(p.category, p.company || '') || '',
     tc_person: p.tc_person || '',
     r_person: p.r_person || '',
     title: (p.title || (m ? m.getSubject() : '') || '').slice(0, 300),
