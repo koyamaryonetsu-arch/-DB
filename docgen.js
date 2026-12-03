@@ -37,7 +37,7 @@
     return c;
   }
   // 大口の案件（一覧の「大口のみ」と同じ: 見積り300万円以上（税抜）または 種別＝空調更新）
-  function isLarge(c) { const a = Number(c && c.estimateAmount); return !!c && ((!isNaN(a) && a >= 3000000) || c.category === '空調更新' || c.category === '更新案件' || c.category === '新規工事'); }
+  function isLarge(c) { const a = Number(c && c.estimateAmount); return !!c && ((!isNaN(a) && a >= 3000000) || c.category === '空調更新' || c.category === 'プロジェクト' || c.category === '更新案件' || c.category === '新規工事'); }
 
   /* ============================================================
      ひな形（書類棚）

@@ -974,6 +974,7 @@ tr.agg-summary-row .agg-sec-label { text-align: left; }
 .status-取り下げ          { background: #e5e7eb; color: #4b5563; }
 .status-失注              { background: #fde2e2; color: #b91c1c; }
 .status-保留              { background: #fee2e2; color: #991b1b; }
+.status-観察              { background: #e0f2fe; color: #0369a1; }   /* 経過観察（2026-12-03） */
 
 .modal {
   position: fixed;
