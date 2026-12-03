@@ -637,7 +637,8 @@
     if (/rate limit/i.test(msg) || /Email rate limit exceeded/i.test(msg)) return '試行回数が多すぎます。しばらく待って再度お試しください。';
     if (/signups not allowed/i.test(msg) || /Signups not allowed/i.test(msg)) return 'Supabase側で新規作成が無効になっています。管理者にご相談ください。';
     if (/Sign-?up restricted/i.test(msg) || /allowed signup domains/i.test(msg)) return '登録できるのは @ryonetsu.com / @tohocinemas.co.jp / @tokyu-rec.co.jp / @unitedcinemas.co.jp のメールアドレスのみです。';
-    if (/Database error saving new user/i.test(msg)) return 'サインアップが拒否されました。許可ドメイン（@ryonetsu.com / @tohocinemas.co.jp / @tokyu-rec.co.jp / @unitedcinemas.co.jp）のメールアドレスをご使用ください。';
+    if (/Theater accounts are created by Ryonetsu/i.test(msg)) return '劇場のメールアドレスは、ご自分では登録できません。菱熱工業が用意したアカウントで、ログイン画面から入ってください（パスワードは菱熱工業の担当にお問い合わせください）。';
+    if (/Database error saving new user/i.test(msg)) return '登録できませんでした。劇場のメールアドレスは、菱熱工業が用意したアカウントでログイン画面から入ってください（パスワードは菱熱工業の担当にお問い合わせください）。それ以外は、許可されたアドレス（@ryonetsu.com / @tohocinemas.co.jp / @tokyu-rec.co.jp / @unitedcinemas.co.jp）をお使いください。';
     return msg;
   }
 
@@ -3264,6 +3265,7 @@
     let rows = [];
     try { rows = await store.fetchAccounts(); } catch (e) { host.innerHTML = '<p class="empty-msg">客先アカウントの表がありません。SETUP_TOHO_REQUESTS.sql を実行してください。（' + escapeHtml(e.message || e) + '）</p>'; return; }
     const ov = host; ov.id = 'acctPane'; ov.classList.add('acct-dlg');
+    let loginOf = {};   // ログインのアカウントの有無（/api/customer-account の status）
     const names = theaterMaster.filter((t) => t.name && !t.closed).map((t) => t.name);
     let mail = null;
     try { mail = await store.fetchCaseMailSettings(); } catch (e) { mail = null; }
@@ -3273,13 +3275,19 @@
     let acctCo = '', acctQ = '';
     const shownRows = () => rows.filter((r) => (!acctCo || r.company === acctCo) &&
       (!acctQ || [r.email, r.company, r.theater, shortTheaterName(r.theater), r.person, r.note].join(' ').toLowerCase().indexOf(acctQ) !== -1));
+    const loginCell = (r) => {
+      const u = loginOf[r.email];
+      if (!u) return '<span class="ms-note">…</span>';
+      if (!u.exists) return '<span class="acct-nolog">まだ</span>';
+      return u.last_sign_in_at ? `<span class="acct-in">✅ ${escapeHtml(fmtDateShort(String(u.last_sign_in_at).slice(0, 10)))}</span>` : '<span class="acct-made">作成済み（まだ入っていない）</span>';
+    };
     const bodyHtml = () => {
       const list = shownRows();
       const cos = companyNames();
       return list.length ? list.map((r) => `<tr class="${(r.theater || r.person) ? '' : 'acct-nomatch'}"><td><input type="email" class="tm-input acct-email" data-accem="${escapeHtml(r.email)}" value="${escapeHtml(r.email)}"></td>
         <td><select class="acct-co" data-accco="${escapeHtml(r.email)}"><option value="">（会社なし）</option>${cos.concat(r.company && cos.indexOf(r.company) === -1 ? [r.company] : []).map((co) => `<option${co === r.company ? ' selected' : ''}>${escapeHtml(co)}</option>`).join('')}</select></td>
-        <td title="${escapeHtml(r.theater)}"><input type="text" class="tm-input acct-th" data-accth="${escapeHtml(r.email)}" list="acctTheaterList" value="${escapeHtml(r.theater ? shortTheaterName(r.theater) : '')}" placeholder="（本社・会社全体）"></td><td><input type="text" class="tm-input acct-person" data-person="${escapeHtml(r.email)}" value="${escapeHtml(r.person || '')}" placeholder="—"></td><td>${escapeHtml(r.note || '')}</td><td><button type="button" class="danger" data-del="${escapeHtml(r.email)}">🗑</button></td></tr>`).join('')
-        : `<tr><td colspan="6" class="acct-empty">${rows.length ? '合うアドレスがありません。' : 'まだありません。Excel・CSV を読み込むか、上の欄から足してください。'}</td></tr>`;
+        <td title="${escapeHtml(r.theater)}"><input type="text" class="tm-input acct-th" data-accth="${escapeHtml(r.email)}" list="acctTheaterList" value="${escapeHtml(r.theater ? shortTheaterName(r.theater) : '')}" placeholder="（本社・会社全体）"></td><td><input type="text" class="tm-input acct-person" data-person="${escapeHtml(r.email)}" value="${escapeHtml(r.person || '')}" placeholder="—"></td><td>${escapeHtml(r.note || '')}</td><td class="acct-login">${loginCell(r)}</td><td class="acct-ops"><button type="button" data-accpw="${escapeHtml(r.email)}" title="この人のアカウントを作る（もうある劇場のアカウントはパスワードを入れ直す）">🔑</button><button type="button" data-accguide="${escapeHtml(r.email)}" title="ログインの案内メールを送る（パスワードは書きません）">✉</button><button type="button" class="danger" data-del="${escapeHtml(r.email)}">🗑</button></td></tr>`).join('')
+        : `<tr><td colspan="8" class="acct-empty">${rows.length ? '合うアドレスがありません。' : 'まだありません。Excel・CSV を読み込むか、上の欄から足してください。'}</td></tr>`;
     };
     const coBar = () => {
       const cos = Array.from(new Set(rows.map((r) => r.company || ''))).sort((a, b) => companyNames().indexOf(a) - companyNames().indexOf(b));
@@ -3295,16 +3303,52 @@
       ov.innerHTML = `<h3 class="mst-h">📧 客先アカウント（劇場・本社のメールアドレス）</h3>
           <p class="tm-hint">劇場のメールアドレスで入った人には、その劇場の案件だけが並びます（上の「全部の劇場」で会社の全部も見られます）。客先が直せるのは「自社のメモ」だけです。<br>Excel・CSV（メールアドレスと劇場名の列がある表）を読み込むと、まとめて入れます。同じアドレスは上書きします。見出しに「担当者」の列があれば担当者名も入れます。<br>担当者名は、案件の「TOHOシネマズ担当者」と同じ名前にします（その案件の通知メールが必ず届きます）。<br>メールアドレス・会社・劇場・担当者名は、表の中でそのまま直せます（劇場を空にすると「本社・会社全体」）。</p>
           ${mailBox()}
+          <div class="acct-login-bar"><button type="button" class="primary" data-accbulk>🔑 劇場のアカウントをまとめて作る（共通のパスワード）</button><span class="ms-note">劇場のアドレスは自分では登録できません（菱熱がここで作ります）。本社の人などは自分で新規登録もできます。パスワードは画面で入れ、どこにも残しません。</span></div>
           <div class="acct-bar"><label class="kt-upload primary-like">⬆ Excel・CSV を読み込む<input type="file" id="acctFile" accept=".xlsx,.csv" hidden></label>
             <span class="acct-add"><input type="email" id="acctEmail" class="tm-input" placeholder="メールアドレス"><input type="text" id="acctTheater" class="tm-input" list="acctTheaterList" placeholder="劇場（短い名前でも可）"><input type="text" id="acctPerson" class="tm-input acct-person-in" placeholder="担当者名（本社の人など）"><datalist id="acctTheaterList">${names.map((n) => `<option value="${escapeHtml(n)}">`).join('')}</datalist><button type="button" data-add>＋ 足す</button></span></div>
           <div class="acct-find"><span class="rperson-bar acct-cobar">${coBar()}</span><input type="search" id="acctSearch" class="tm-input" placeholder="🔍 アドレス・劇場・担当者名で探す" value="${escapeHtml(acctQ)}"></div>
-          <div class="acct-wrap"><table class="acct-table"><thead><tr><th>メールアドレス</th><th>会社</th><th>劇場</th><th>担当者名</th><th>メモ</th><th></th></tr></thead><tbody>
+          <div class="acct-wrap"><table class="acct-table"><thead><tr><th>メールアドレス</th><th>会社</th><th>劇場</th><th>担当者名</th><th>メモ</th><th>ログイン</th><th></th></tr></thead><tbody>
           ${bodyHtml()}
           </tbody></table></div>
           <div class="acct-count ms-note">${shownRows().length} 件 ／ 全部 ${rows.length} 件</div>`;
     };
     draw();
-    const reload = async () => { rows = await store.fetchAccounts(); draw(); };
+    // ログインのアカウントの有無・最後のログイン（2026-12-03）
+    async function acctApi(body) {
+      let token = ''; try { const { data } = await sb.auth.getSession(); token = (data && data.session && data.session.access_token) || ''; } catch (e) {}
+      const r = await fetch('/api/customer-account', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(body) });
+      let j = null; try { j = await r.json(); } catch (e) { j = null; }
+      if (!r.ok || !j || j.error) throw new Error((j && j.error) || ('通信に失敗しました（' + r.status + '）'));
+      return j;
+    }
+    async function loadLogins() {
+      if (store.mode !== 'supabase' || !rows.length) return;
+      try { loginOf = (await acctApi({ action: 'status', emails: rows.map((r) => r.email) })).users || {}; drawBody(); } catch (e) { console.warn('ログインの状態を読めない', e); }
+    }
+    loadLogins();
+    async function createAccounts(emails, label) {
+      const ok = await K.ask(`${label}\n共通のパスワードを入れてください（6文字以上）。もうある劇場のアカウントは、このパスワードに入れ直します。本社の人など（劇場なし）がもう登録している時は変えません。`, { ok: '作る', input: true, inputType: 'text', placeholder: 'パスワード' });
+      if (ok === false) return null;
+      const pw = String(ok || '');
+      if (String(pw).length < 6) { K.say('パスワードは6文字以上にしてください'); return null; }
+      showToastLite('🔑 アカウントを作っています…');
+      const res = [];
+      for (let i = 0; i < emails.length; i += 50) res.push(...((await acctApi({ action: 'create', emails: emails.slice(i, i + 50), password: pw })).results || []));
+      await loadLogins();
+      const c = (k) => res.filter((x) => x.done === k).length;
+      const sk = res.filter((x) => x.done === 'skipped');
+      await K.say(`作った ${c('created')} 件・パスワードを入れ直した ${c('reset')} 件・しなかった ${sk.length} 件` + (sk.length ? '\n' + sk.slice(0, 10).map((x) => x.email + '（' + x.why + '）').join('\n') : ''));
+      return res;
+    }
+    async function queueGuides(emails) {
+      const list = rows.filter((r) => emails.indexOf(r.email) !== -1).map((r) => ({ email: r.email, theater: r.theater || '', company: r.company || '', created_by: currentUserName() }));
+      if (!list.length) return 0;
+      const { error } = await sb.from('account_mail_queue').insert(list);
+      if (error) { K.say('案内メールの予定を入れられませんでした（SETUP_ACCOUNT_INVITE.sql の前かも）: ' + error.message); return 0; }
+      showToastLite(`ログインの案内メールを ${list.length} 件送ります（5分以内）`);
+      return list.length;
+    }
+    const reload = async () => { rows = await store.fetchAccounts(); draw(); loadLogins(); };
     ov.addEventListener('input', (e) => { if (e.target.id === 'acctSearch') { acctQ = e.target.value.trim().toLowerCase(); drawBody(); } });
     ov.addEventListener('click', async (e) => {
       const cb = e.target.closest('[data-acco]'); if (cb) { acctCo = cb.dataset.acco; drawBody(); return; }
@@ -3323,6 +3367,17 @@
         return;
       }
       if (e.target.closest('[data-openmailset]')) { if (goTab) goTab('mail'); return; }
+      if (e.target.closest('[data-accbulk]')) {
+        const th = shownRows().filter((r) => String(r.theater || '').trim()).map((r) => r.email);
+        if (!th.length) { K.say('劇場の入ったアドレスがありません（上の会社ボタン・探す欄で絞っている時は、その中から作ります）'); return; }
+        const res = await createAccounts(th, `劇場のアカウント ${th.length} 件を作ります。`);
+        if (res && await K.ask('続けて、作った劇場にログインの案内メール（URL とログインのアドレスだけ。パスワードは書きません）を送りますか？', { ok: '送る' })) await queueGuides(res.filter((x) => x.done !== 'skipped').map((x) => x.email));
+        return;
+      }
+      const pwb = e.target.closest('[data-accpw]');
+      if (pwb) { await createAccounts([pwb.dataset.accpw], `${pwb.dataset.accpw} のアカウントを作ります。`); return; }
+      const gb = e.target.closest('[data-accguide]');
+      if (gb) { if (await K.ask(`${gb.dataset.accguide} に、ログインの案内メール（URL とログインのアドレスだけ。パスワードは書きません）を送りますか？`, { ok: '送る' })) await queueGuides([gb.dataset.accguide]); return; }
       const del = e.target.closest('[data-del]');
       if (del) {
         if (K && !(await K.ask(`${del.dataset.del} を消しますか？`, { ok: '消す', danger: true }))) return;
