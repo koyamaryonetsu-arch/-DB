@@ -400,6 +400,7 @@ function sendCaseMails() {
   try {
     var settings = caseMailSettings_();
     cmRefreshStatus_(settings);
+    try { sendAccountGuides_(settings); } catch (eg) { Logger.log('ログインの案内メールでエラー: ' + eg); }
     var open;
     try { open = cmGet_('case_mail_events?sent_at=is.null&select=id,case_id,kind,detail,old_content,created_at&order=created_at.asc&limit=500'); }
     catch (e) { open = cmGet_('case_mail_events?sent_at=is.null&select=id,case_id,kind,detail,created_at&order=created_at.asc&limit=500'); }   // SETUP_CASE_MAIL_DIFF.sql の前
@@ -433,6 +434,42 @@ function sendCaseMails() {
 }
 
 // 初動対応・区分判定の報告メール（件名・本文はアプリで作った文。宛先・試しモードは通知メールと同じ決まり）
+// ===== 客先のログインの案内メール（2026-12-03）: アプリの客先アカウントで「✉」「まとめて作る」の後に入る予定を送る =====
+//  パスワードは書かない（菱熱工業の担当から伝える）。通知メールのテスト中でも、その本人に送る（テストの宛先では入れないため）
+function cmAccountGuideBody_(row) {
+  var th = String(row.theater || '').trim(), co = String(row.company || '').trim();
+  var place = th ? cmShortTheater_(th) : (co || '');
+  return [
+    (th ? (co || '') + ' ' + place : (co || '')) + ' ご担当者様',
+    '',
+    'いつもお世話になっております。菱熱工業株式会社です。',
+    '空調などの設備の案件の進み具合をご覧いただける「案件管理アプリ」のアカウントをご用意しました。',
+    '',
+    '■ アプリの URL',
+    CASE_MAIL_APP_URL + '/',
+    '■ ログインのメールアドレス',
+    String(row.email || ''),
+    '■ パスワード',
+    '菱熱工業の担当より、別にお知らせします。',
+    '',
+    th ? ('ログインすると、' + place + 'の案件だけが表示されます。') : 'ログインすると、貴社の案件が表示されます。',
+    '案件ごとの「メモ」にご記入いただくと、菱熱工業に届きます。',
+    'ご不明な点は、このメールにそのままご返信ください。',
+    '',
+    '菱熱工業株式会社'
+  ].join('\n');
+}
+function sendAccountGuides_(settings) {
+  var rows;
+  try { rows = cmGet_('account_mail_queue?sent_at=is.null&select=id,email,theater,company&order=created_at.asc&limit=30'); } catch (e) { return; }   // 表が無い（SETUP_ACCOUNT_INVITE.sql の前）
+  rows.forEach(function (r) {
+    if (!cmValidEmail_(r.email)) { cmReq_('patch', 'account_mail_queue?id=eq.' + cmEnc_(r.id), { sent_at: new Date().toISOString(), note: 'アドレスの形が違う' }, 'return=minimal'); return; }
+    var subject = '【菱熱工業】案件管理アプリのご案内';
+    var sent = cmSend_(String(r.email).toLowerCase(), subject, cmAccountGuideBody_(r), { name: CASE_MAIL_SENDER_NAME }, settings);
+    cmReq_('patch', 'account_mail_queue?id=eq.' + cmEnc_(r.id), { sent_at: new Date().toISOString(), note: '送った（' + (sent.via || 'gmail') + '）' }, 'return=minimal');
+    Logger.log('ログインの案内メールを送った: ' + r.email);
+  });
+}
 function sendInitialReport_(ev, settings) {
   var d = {}; try { d = JSON.parse(ev.detail || '{}'); } catch (e) { d = {}; }
   var rows = cmGet_('cases?id=eq.' + cmEnc_(ev.case_id) + '&select=id,company,theater,tc_person,estimate_amount');
