@@ -320,6 +320,31 @@ function cmSendSmtp_(addrs, subject, body, opt) {
   if (size > CM_SMTP_MAX_B64_) return { ok: false, error: '添付が大きいので会社のメールサーバーでは送れない（' + Math.round(size / 1048576 * 10) / 10 + 'MB）' };
   return cmSmtpCall_({ to: String(addrs).split(',').map(function (x) { return x.trim(); }).filter(Boolean), subject: subject, text: body, fromName: opt.name || CASE_MAIL_SENDER_NAME, attachments: atts });
 }
+// Gmail の「1日に送れる数」を超えた時のエラーか
+function cmIsQuotaError_(e) { return /too many times|Service invoked too many|1 日|limit exceeded|quota/i.test(String(e && e.message || e)); }
+function cmTodayJst_() { return Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd'); }
+// 今日はもう Gmail で送れない（上限に届いた）か。届いた日は送ろうとしない（下書きを作らない）。次の日に自動で再開
+function cmGmailQuotaHitToday_() {
+  try { var cur = cmGet_('app_settings?key=eq.case_mail_status&select=value'); return !!(cur.length && cur[0].value && cur[0].value.gmail_quota_hit === cmTodayJst_()); }
+  catch (e) { return false; }
+}
+// 前に送れずに残った通知メールの下書きを消す（通知メール・案内メールの文の目印があるものだけ。普段の下書きは消さない）
+var CM_DRAFT_MARKS_ = ['このメールにそのままご返信ください（案件の記録に残ります）', 'これは通知メールのテストの送信です', 'これは初動報告のテストの送信です', '案件管理アプリのアカウントをご用意しました'];
+function cmCleanupDrafts_() {
+  var n = 0;
+  try {
+    GmailApp.getDrafts().forEach(function (d) {
+      var m = d.getMessage(), subj = String(m.getSubject() || '');
+      if (!/【菱熱工業】/.test(subj)) return;
+      var body = String(m.getPlainBody() || '');
+      if (!CM_DRAFT_MARKS_.some(function (k) { return body.indexOf(k) !== -1; })) return;
+      d.deleteDraft(); n++;
+    });
+  } catch (e) { Logger.log('通知メールの下書きを片付けられない: ' + e); }
+  if (n) Logger.log('残っていた通知メールの下書きを ' + n + ' 件消しました');
+  return n;
+}
+
 // 送る。settings.transport＝'smtp' の時は会社のメールサーバーから。できなかった時（設定なし・ログインできない・添付が大きい）は、この Gmail から送る（通知を落とさない）
 function cmSend_(addrs, subject, body, opt, settings) {
   if (settings && settings.transport === 'smtp') {
@@ -333,11 +358,19 @@ function cmSend_(addrs, subject, body, opt, settings) {
     Logger.log('会社のメールサーバーで送れなかったので Gmail で送る: ' + why);
     cmSaveStatus_({ transport: 'smtp', smtp_ok: false, smtp_error: why, smtp_fallback_at: new Date().toISOString() });
   }
+  if (cmGmailQuotaHitToday_()) throw new Error('Gmail の1日に送れる数を超えたので、今日は送りません（明日また送ります）');
   return cmSendGmail_(addrs, subject, body, opt);
 }
 // この Gmail から送る（下書きを作って送る＝送ったメールとスレッドの id が分かる。返信がどの案件か、送ったスレッドで見分けるため。2026-11-24）
 function cmSendGmail_(addrs, subject, body, opt) {
-  var msg = GmailApp.createDraft(addrs, subject, body, opt).send();
+  // 送れなかった時（1日に送れる数を超えた など）は、作った下書きを消す（前は下書きだけ残って、5分ごとに増えていた。2026-12-04）
+  var draft = GmailApp.createDraft(addrs, subject, body, opt), msg;
+  try { msg = draft.send(); }
+  catch (e) {
+    try { draft.deleteDraft(); } catch (e2) { Logger.log('送れなかった下書きを消せない: ' + e2); }
+    if (cmIsQuotaError_(e)) cmSaveStatus_({ gmail_quota_hit: cmTodayJst_() });
+    throw e;
+  }
   var r = { messageId: '', threadId: '', from: '', via: 'gmail' };
   try { r.messageId = msg.getId(); r.threadId = msg.getThread().getId(); r.from = cmAddrOf_(msg.getFrom()); } catch (e) { Logger.log('送ったメールの id を読めない: ' + e); }
   return r;
@@ -400,6 +433,7 @@ function sendCaseMails() {
   try {
     var settings = caseMailSettings_();
     cmRefreshStatus_(settings);
+    cmCleanupDrafts_();
     try { sendAccountGuides_(settings); } catch (eg) { Logger.log('ログインの案内メールでエラー: ' + eg); }
     var open;
     try { open = cmGet_('case_mail_events?sent_at=is.null&select=id,case_id,kind,detail,old_content,created_at&order=created_at.asc&limit=500'); }
