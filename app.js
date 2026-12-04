@@ -2975,6 +2975,10 @@
     const want = String(caseMailSettings.sender || '').toLowerCase();
     const addr = st.sender_used || '（まだ確認できていません。GAS が動くと出ます）';
     let note = '';
+    // Gmail の1日に送れる数に届いた日（GAS が残す。2026-12-04）
+    const todayJ = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const quota = st.gmail_quota_hit === todayJ ? '⚠ 今日は Gmail の1日に送れる数を超えたので、送っていません（明日また自動で送ります。テストの宛先の人数が多いと上限に届きやすくなります）。' : '';
+    if (quota) return { addr, note: quota };
     if (caseMailSettings.transport === 'smtp') {
       if (st.transport === 'smtp' && st.smtp_ok) return { addr: st.smtp_from || addr, note: '会社のメールサーバーから送っています' };
       if (st.transport === 'smtp' && st.smtp_error) return { addr, note: `会社のメールサーバーで送れないので、Gmail から送っています（${st.smtp_error}）` };
