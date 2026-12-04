@@ -716,3 +716,21 @@ function setupCaseMailTrigger() {
   ScriptApp.newTrigger('sendCaseMails').timeBased().everyMinutes(5).create();
   Logger.log('sendCaseMails を5分ごとに動かすトリガーを作りました。');
 }
+
+// ===== テスト: 会社のメール（tc-hvac-desk@）から送れるか（2026-12-04・小山さんが頼んだ時だけ実行） =====
+//  メール通知設定の「テストの宛先」だけに1通送る。案件・客先には何もしない。Gmail には切り替えない（会社のメールで送れたかを見るため）
+function testCompanyMail() {
+  var settings = caseMailSettings_();
+  if (!settings.testTo.length) throw new Error('テストの宛先がありません（アプリの「📨 メール通知設定」で選んでください）');
+  var subject = '【テスト】【菱熱工業】会社のメールから送るテスト';
+  var body = '【テスト】これは通知メールのテストの送信です（客先には送っていません）。\n' +
+    '差出人が「菱熱工業 <tc-hvac-desk@ryonetsu.com>」になっているか、迷惑メールに入っていないかを確かめてください。\n\n' +
+    '送った時刻: ' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm');
+  var r = cmSendSmtp_(settings.testTo.join(','), subject, body, { name: CASE_MAIL_SENDER_NAME });
+  if (r && r.ok) {
+    cmSaveStatus_({ transport: 'smtp', smtp_ok: true, smtp_from: r.from || '', smtp_error: '' });
+    Logger.log('送れました。宛先: ' + settings.testTo.join('、') + ' ／ 差出人: ' + (r.from || '') + ' ／ 送る方法の設定: ' + settings.transport);
+  } else {
+    Logger.log('送れませんでした: ' + ((r && (r.error || (r.notConfigured && 'Vercel に設定がありません'))) || '不明'));
+  }
+}
