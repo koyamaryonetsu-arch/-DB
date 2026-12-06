@@ -3,13 +3,13 @@
 //     ダンジョンでしか 出ない ときは ダンジョンの 名前。図鑑で 見た 魔物は 名前、まだの 魔物は ？？？（場所は 出す）
 //   ・店で 売っている（data/shops.js）・宝箱（マップの chests）は そのまま 場所
 //   データから 自動で 作る（魔物や マップが ふえても 書きたさなくて よい）
-import { ITEMS } from './data/items.js?v=4ec84a208531';
-import { MONSTERS } from './data/monsters.js?v=4ec84a208531';
-import { MAT_DROPS, DROP_N } from './data/loot.js?v=4ec84a208531';
-import { ENCOUNTER_TABLES } from './data/encounters.js?v=4ec84a208531';
-import { NIGHT_ZONES } from './data/night.js?v=4ec84a208531';
-import { SHOPS } from './data/shops.js?v=4ec84a208531';
-import { MAPS } from './maps/index.js?v=4ec84a208531';
+import { ITEMS } from './data/items.js?v=05401ab724f7';
+import { MONSTERS } from './data/monsters.js?v=05401ab724f7';
+import { MAT_DROPS, DROP_N } from './data/loot.js?v=05401ab724f7';
+import { ENCOUNTER_TABLES } from './data/encounters.js?v=05401ab724f7';
+import { NIGHT_ZONES } from './data/night.js?v=05401ab724f7';
+import { SHOPS } from './data/shops.js?v=05401ab724f7';
+import { MAPS } from './maps/index.js?v=05401ab724f7';
 
 let cache = null;
 

@@ -1,21 +1,21 @@
 // だいほんの さいせい（メッセージ・えらぶ・えんしゅつ）
-import { el } from './dom.js?v=4ec84a208531';
-import { paintRare } from './rarity.js?v=4ec84a208531';
-import { ListMenu } from './dom.js?v=4ec84a208531';
-import { openServiceUI } from './services.js?v=4ec84a208531';
-import { monsterCanvas } from '../render/monsters.js?v=4ec84a208531';
-import { npcSprite } from '../field.js?v=4ec84a208531';
-import { reportError } from '../errlog.js?v=4ec84a208531';
+import { el } from './dom.js?v=05401ab724f7';
+import { paintRare } from './rarity.js?v=05401ab724f7';
+import { ListMenu } from './dom.js?v=05401ab724f7';
+import { openServiceUI } from './services.js?v=05401ab724f7';
+import { monsterCanvas } from '../render/monsters.js?v=05401ab724f7';
+import { npcSprite } from '../field.js?v=05401ab724f7';
+import { reportError } from '../errlog.js?v=05401ab724f7';
 // 第76回: お仕事いらい板の 大きな はり紙
-import { paperPop } from './paper-pop.js?v=4ec84a208531';
+import { paperPop } from './paper-pop.js?v=05401ab724f7';
 // 第88回 G3班: まぼろしの回廊の とびらの まど（rivals-r88.js）
-import { rivalPop } from './rivals-r88.js?v=4ec84a208531';
+import { rivalPop } from './rivals-r88.js?v=05401ab724f7';
 // 第6章: 時の砂時計の 砂の うず
-import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=4ec84a208531';
+import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=05401ab724f7';
 // 第89回: 宝の地図が いっぱいの 時に その 場で どれを 捨てるか 聞く
-import { askTreasureList } from './treasure.js?v=4ec84a208531';
+import { askTreasureList } from './treasure.js?v=05401ab724f7';
 // 第94回 A班: 見はらし台で 画面を 広く 引く（client/c10a-view.js）
-import { setWide10a } from '../c10a-view.js?v=4ec84a208531';
+import { setWide10a } from '../c10a-view.js?v=05401ab724f7';
 
 const TYPE_MS = 28;
 
