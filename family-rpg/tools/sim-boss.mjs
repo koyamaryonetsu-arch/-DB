@@ -13,6 +13,7 @@ import { runBattle, makeChar } from './sim.js';
 import { tierFor } from './sim-tm.mjs';
 import { kitParty } from './sim-rare.mjs';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
+import { MAX_LEVEL } from '../public/js/shared/stats.js';
 import { MONSTERS_TM } from '../public/js/shared/data/monsters-tm.js';
 import { caveInfo, bossLvOf, tmBossPow, TM_BOSS_ADJ } from '../public/js/shared/data/treasure.js';
 import { SD_GUARDS, sdGuardian } from '../public/js/shared/data/secret.js';
@@ -90,8 +91,8 @@ if (process.argv[1].endsWith('sim-boss.mjs')) {
     // 第40回・第65回の めやす: 主の レベル＋3・その ころの 店・完全オート で 勝率 7〜9わり。POW=… で 倍率を かえて ためす（6しゅ とも ADJ を かける）
     console.log('■ 宝の洞窟の 主（主の レベル＋3 の 4人・その ころの 店の 装備・職業Lv10・完全オート。6しゅ の 平均と 1しゅ ずつ）');
     for (const L of process.argv[4].split(',').map(Number)) {
-      // 第74回 C: 地図 Lv41〜45 は 主が Lv95〜104 なので、99 で 止めない（キャラの 上限 Lv150。stats.js の MAX_LEVEL）
-      const plv = Math.min(150, Math.round(tmBossLv(L)) + 3);
+      // 第74回 C: 地図 Lv41〜45 は 主が Lv95〜104 なので、99 で 止めない（キャラの 上限。第111回 L班から Lv180。stats.js の MAX_LEVEL）
+      const plv = Math.min(MAX_LEVEL, Math.round(tmBossLv(L)) + 3);
       let w = 0, t = 0;
       const per = [];
       for (const sp of Object.keys(MONSTERS_TM)) {

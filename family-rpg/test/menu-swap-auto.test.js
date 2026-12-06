@@ -150,12 +150,12 @@ test('オートで 使う 技: 仲間の 分も 決められる（覚えてい�
   assert.equal(mina.autoOff, undefined);
 });
 
-test('レベルは 150まで（第40回で 99 → 150。経験値が ふえても 150で とまる）', async () => {
+test('レベルは 180まで（第40回で 99 → 150・第111回 L班で 150 → 180。経験値が ふえても 180で とまる）', async () => {
   const { s } = await hero('warrior', 1);
-  assert.equal(MAX_LEVEL, 150);
+  assert.equal(MAX_LEVEL, 180);
   gainExp(s.char, expForLevel(MAX_LEVEL) + 1_000_000);
-  assert.equal(s.char.level, 150);
+  assert.equal(s.char.level, 180);
   const ups = gainExp(s.char, 50_000_000);
   assert.equal(ups.length, 0);
-  assert.equal(s.char.level, 150);
+  assert.equal(s.char.level, 180);
 });

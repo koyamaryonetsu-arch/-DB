@@ -1930,7 +1930,7 @@ export class FieldMenu {
     const c = this.charOf(who) || this.game.me;
     const st = computeStats(c);
     const box = el('div');
-    // レベルは 150まで（stats.js の MAX_LEVEL）
+    // レベルは 180まで（stats.js の MAX_LEVEL。第111回 L班で 150 → 180）
     const next = c.level >= MAX_LEVEL ? null : expForLevel(c.level + 1) - (c.exp || 0);
     const kind = c.species ? `${MONSTERS[c.species]?.name || ''}（モンスター）` : jobLabel(c.job, c);
     box.append(el('h3', { text: `${c.name}　${kind}` }));

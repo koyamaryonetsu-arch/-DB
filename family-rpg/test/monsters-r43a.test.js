@@ -128,7 +128,7 @@ test('ランク: ボス級は SS（MONSTER_FRIENDS の rank）。配合だけの
 });
 
 // ───────────── レベルの 上限 ─────────────
-test('レベルの 上限: F 70・ランク 1つで +10（S 130・SS 140）・＋1 ごとに +1・150 まで。今の レベルより 下げない', () => {
+test('レベルの 上限: F 70・ランク 1つで +10（S 130・SS 140）・＋1 ごとに +1・180 まで（第111回 L班で 150 → 180）。今の レベルより 下げない', () => {
   assert.equal(LV_CAP_BASE, 70);
   assert.equal(LV_CAP_RANK, 10);
   const m = (species, level = 1, plus = 0) => ({ ...newMonsterCompanion({ id: 'x', species, level }), plus });
@@ -136,7 +136,9 @@ test('レベルの 上限: F 70・ランク 1つで +10（S 130・SS 140）・�
   assert.equal(monsterLevelCap(m('kirakira'), MONSTERS), 130);
   assert.equal(monsterLevelCap(m('ss_gaia'), MONSTERS), 140);
   assert.equal(monsterLevelCap(m('ss_gaia', 1, 7), MONSTERS), 147);
+  assert.equal(monsterLevelCap(m('ss_gaia', 1, 10), MONSTERS), 150);
   assert.equal(monsterLevelCap(m('ss_gaia', 1, 40), MONSTERS), MAX_LEVEL);
+  assert.equal(monsterLevelCap(m('ss_gaia', 1, 60), MONSTERS), MAX_LEVEL);
   // 前の きまりで 上限より 上まで 育った 仲間（ランクが 下がった 時も）: 今の レベルが 上限
   const big = m('pururin', 95);
   assert.equal(monsterLevelCap(big, MONSTERS), 95);
@@ -248,7 +250,7 @@ test('むかしの セーブ: 今の 仲間の レベルは 下げない。前�
   const c = data.characters.c_old;
   const [m0, m1, m2] = c.companions.map((e) => e.char);
   assert.deepEqual(c.companions.map((e) => e.species), ['pururin', 'gaia_larva', 'ss_oldra']);
-  assert.equal(monsterLevelCap(m0, MONSTERS), MAX_LEVEL, 'ranked なしは 150 まで');
+  assert.equal(monsterLevelCap(m0, MONSTERS), MAX_LEVEL, 'ranked なしは 180 まで');
   assert.equal(m1.level, 80);
   assert.ok(monsterLevelCap(m1, MONSTERS) >= 80, '下げない');
   gainExp(m1, expForLevel(140) - m1.exp);

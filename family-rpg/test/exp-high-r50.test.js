@@ -9,12 +9,13 @@ test('第50回: 99までは 前の まま・100から 1レベルぶんが 約2.5
   assert.equal(HIGH_LEVEL, 99);
   assert.equal(HIGH_EXP_MULT, 2.5);
   for (const lv of [1, 2, 10, 50, 98, 99]) assert.equal(expForLevel(lv), old(lv));
-  for (const lv of [100, 101, 120, 150]) {
+  // 第111回 L班: 上限が 180 に なったので 180 まで 同じ 式で のびる
+  for (const lv of [100, 101, 120, 150, 151, 165, 180]) {
     const step = expForLevel(lv) - expForLevel(lv - 1);
     const was = old(lv) - old(lv - 1);
     assert.ok(Math.abs(step / was - 2.5) < 0.001, `Lv${lv}: ${step} / ${was}`);
   }
-  for (let lv = 2; lv <= 150; lv++) assert.ok(expForLevel(lv) > expForLevel(lv - 1));
+  for (let lv = 2; lv <= 180; lv++) assert.ok(expForLevel(lv) > expForLevel(lv - 1));
 });
 
 test('第50回: 前の きまりで 99より 上だった キャラは レベルが 下がらない', () => {

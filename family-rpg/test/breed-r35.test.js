@@ -130,24 +130,27 @@ test('配合前の めやす: 強いほうの 親の レベルまで 育てた �
   assert.equal(up.cap, Math.min(MAX_LEVEL, 70 + 10 * rankIdx('wolf', MONSTERS) + 10));
 });
 
-test('レベルの 上限: ランク F で 70・ランクごとに +10・＋で 上がる（第43回 A。前は 50・+5）。150（MAX_LEVEL）は こえない。むかしの 仲間は 150まで', () => {
+test('レベルの 上限: ランク F で 70・ランクごとに +10・＋で 上がる（第43回 A。前は 50・+5）。180（MAX_LEVEL。第111回 L班で 150 → 180）は こえない。むかしの 仲間は 180まで', () => {
   const m = newMonsterCompanion({ id: 'x', species: 'pururin', level: 1 });
   assert.equal(m.ranked, 1);
   assert.equal(monsterLevelCap(m, MONSTERS), 70);
   assert.equal(monsterLevelCap({ ...m, plus: 12 }, MONSTERS), 82);
   assert.equal(monsterLevelCap({ ...m, species: 'ss_oldra', plus: 5 }, MONSTERS), 145);
-  assert.equal(monsterLevelCap({ ...m, species: 'ss_oldra', plus: 30 }, MONSTERS), 150);
+  assert.equal(monsterLevelCap({ ...m, species: 'ss_oldra', plus: 30 }, MONSTERS), 170);
+  assert.equal(monsterLevelCap({ ...m, species: 'ss_oldra', plus: 40 }, MONSTERS), 180);
+  assert.equal(monsterLevelCap({ ...m, species: 'ss_oldra', plus: 60 }, MONSTERS), MAX_LEVEL);
   assert.equal(monsterLevelCap({ ...m, species: 'ss_oldra' }, MONSTERS), 140);
   // 上限で 止まる
   gainExp(m, expForLevel(90));
   assert.equal(m.level, 70);
-  // むかしの 仲間（ranked が ない）は 150まで
+  // むかしの 仲間（ranked が ない）は 180まで
   const old = { ...newMonsterCompanion({ id: 'o', species: 'pururin', level: 1 }) };
   delete old.ranked;
   gainExp(old, expForLevel(90));
   assert.equal(old.level, 90);
   // 人間は かわらない
-  assert.equal(monsterLevelCap({ level: 1 }, MONSTERS), 150);
+  assert.equal(monsterLevelCap({ level: 1 }, MONSTERS), MAX_LEVEL);
+  assert.equal(MAX_LEVEL, 180);
 });
 
 test('ボス級（SS）: このゲームの ボス 7体。仲間として 使える 形（え・技・装備・強さは 少し おさえる）。配合でしか 生まれない', () => {

@@ -4,6 +4,7 @@
 //   くらべる もの: 同じ レベルの ふつうの 場所の 魔物（tools/sim.js の 第3〜6章の 出現表）と だいたい 同じ（勝率 9わり 以上・HP残 6〜8わり）
 import { runBattle, makeChar } from './sim.js';
 import { makeRng } from '../public/js/shared/rng.js';
+import { MAX_LEVEL } from '../public/js/shared/stats.js';
 import { ENCOUNTER_TABLES } from '../public/js/shared/data/encounters.js';
 import { THEME_KEYS, ensureEncounterTable, enemyLvOf, TM_LV_MAX, tmCavePow } from '../public/js/shared/data/treasure.js';
 
@@ -21,8 +22,8 @@ if (process.argv[1].endsWith('sim-tm.mjs')) {
   for (const L of LVS) {
     const floor = 3;
     const eLv = enemyLvOf(L, floor);
-    // 第74回 C: 地図 Lv41〜45 は 魔物が Lv92〜102 なので、99 で 止めない（キャラの 上限 Lv150）
-    const plv = Math.min(150, Math.round(eLv) + Number(process.env.GAP ?? 3));
+    // 第74回 C: 地図 Lv41〜45 は 魔物が Lv92〜102 なので、99 で 止めない（キャラの 上限。第111回 L班から Lv180。stats.js の MAX_LEVEL）
+    const plv = Math.min(MAX_LEVEL, Math.round(eLv) + Number(process.env.GAP ?? 3));
     for (const curve of [false, true]) {
       const res = [];
       for (const th of THEME_KEYS) {

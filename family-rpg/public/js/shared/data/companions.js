@@ -486,12 +486,13 @@ export function rankIdx(sp, MONSTERS) {
 }
 export const rankOf = (sp, MONSTERS) => RANKS[rankIdx(sp, MONSTERS)];
 
-// レベルの 上限: ランク F で Lv70、ランクが 1つ上がるごとに +10（S で 130・SS で 140）、＋1 ごとに +1。max（stats.js の MAX_LEVEL。第40回から 150）は こえない
+// レベルの 上限: ランク F で Lv70、ランクが 1つ上がるごとに +10（S で 130・SS で 140）、＋1 ごとに +1。max（stats.js の MAX_LEVEL。第40回から 150・第111回 L班から 180）は こえない
 // 第35回より 前から いる 仲間（ranked が ない）は 今までどおり max まで（下がらない ように）
 // 第43回 A: 50＋5 → 70＋10。ランクが かわって 上限が 今の レベルより 下に なっても、今の レベルは 下げない（それより 上には 上がらない）
 export const LV_CAP_BASE = 70;
 export const LV_CAP_RANK = 10;
-export function monsterLevelCap(ch, MONSTERS, max = 150) {
+// 第111回 L班: max を わたさない 時（酒場の 画面 など）も stats.js の MAX_LEVEL（180）。stats.js は この ファイルを 読むので、ここでは 数で 書く（test/level-cap-r111.test.js で 同じかを 見る）
+export function monsterLevelCap(ch, MONSTERS, max = 180) {
   if (!ch?.species || !ch.ranked) return max;
   const cap = Math.max(1, Math.min(max, LV_CAP_BASE + LV_CAP_RANK * rankIdx(ch.species, MONSTERS) + Math.floor(ch.plus || 0)));
   return Math.max(cap, Math.min(max, Number.isFinite(ch.level) ? ch.level : 0));

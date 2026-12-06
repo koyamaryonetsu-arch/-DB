@@ -28,8 +28,9 @@ import { jobBonus, hiddenBonus, GROW_STATS } from './job-bonus.js';
 // 第51回 F: 幻の職業の やりこみの 条件（data/phantom.js）
 import { phantomCondsMet } from './data/phantom.js';
 
-// 長い 物語に なるので レベルは 150まで（第40回で 99 → 150。レベルで ふえる つよさは ひかえめ）
-export const MAX_LEVEL = 150;
+// 長い 物語に なるので レベルは 180まで（第40回で 99 → 150・第111回 L班で 150 → 180。レベルで ふえる つよさは ひかえめ）
+//   魔物の 仲間の 上限（data/companions.js の monsterLevelCap の max）も この 数に 合わせる
+export const MAX_LEVEL = 180;
 export const STAT_KEYS = ['hp', 'mp', 'str', 'def', 'agi', 'mag', 'heal'];
 export const STAT_NAMES = {
   hp: '最大HP', mp: '最大MP', str: '力', def: '身の守り', agi: '素早さ',
