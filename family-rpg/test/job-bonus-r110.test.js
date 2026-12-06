@@ -1,4 +1,5 @@
 // 第110回 P班: 職業レベルの ボーナス（docs/plan-r110-power.md の 2・shared/job-bonus.js）
+// 第112回 B班: ランク・系統の 効き方を やめて「マスター前は その 職業の 時だけ・マスター後は いつでも」に なおした（docs/plan-r112-passive.md）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Battle, atbRate, jbHealMul } from '../public/js/shared/battle.js';
@@ -6,7 +7,7 @@ import { newCharacter, computeStats, mpCost, fullHeal } from '../public/js/share
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobAncestry, jobBattlesForLevel } from '../public/js/shared/data/jobs.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import {
-  growthOf, jobGrants, grantAt, grantApplies, jobBonus, hiddenBonus, nextGrant, HIDDEN, HIDDEN_KEYS, GROW_STATS, STAT_CAP, STAT_STEP, RANK_LV, capOf, SPELL_CRIT_MULT,
+  growthOf, jobGrants, grantAt, bonusActive, jobBonus, hiddenBonus, nextGrant, HIDDEN, HIDDEN_KEYS, GROW_STATS, STAT_CAP, STAT_STEP, capOf, SPELL_CRIT_MULT,
 } from '../public/js/shared/job-bonus.js';
 import { makeRng } from '../public/js/shared/rng.js';
 
@@ -52,7 +53,7 @@ test('技を 覚える レベルは 何も ふえない・覚えない レベル
       assert.ok(!learn.has(x.lv), `${j} Lv${x.lv}`);
       assert.ok(x.lv >= 2 && x.lv <= JOB_TOP_LEVEL);
       assert.deepEqual(x.keys, g);
-      assert.equal(x.scope, x.lv <= RANK_LV ? 'rank' : 'line');
+      assert.equal(x.scope, undefined, 'ランク・系統の 分けは もう ない（第112回）');
     });
     const top = (JOBS[j].tier || 0) >= 2 ? JOB_TOP_LEVEL : JOB_MAX_LEVEL;
     for (let lv = 2; lv <= JOB_TOP_LEVEL; lv++) assert.equal(!!grantAt(j, lv), lv <= top && !learn.has(lv), `${j} Lv${lv}`);
@@ -64,51 +65,65 @@ test('技を 覚える レベルは 何も ふえない・覚えない レベル
   assert.equal(at(9).jb.crit, 0.005);
   assert.equal(at(9).jb.guard, 0.005);
   assert.deepEqual(at(10), at(9));
-  assert.deepEqual(nextGrant(char('warrior', 50, { warrior: 8 }), 'warrior'), { lv: 9, keys: ['str', 'crit', 'def', 'guard'], scope: 'line', steps: { str: STAT_STEP, crit: 0.005, def: STAT_STEP, guard: 0.005 }, capped: [] });
-  assert.deepEqual(nextGrant(char('warrior', 50, { warrior: 9 }), 'warrior'), { lv: 10, skill: true });
+  assert.deepEqual(nextGrant(char('warrior', 50, { warrior: 8 }), 'warrior'), { lv: 9, keys: ['str', 'crit', 'def', 'guard'], steps: { str: STAT_STEP, crit: 0.005, def: STAT_STEP, guard: 0.005 }, capped: [], master: false });
+  assert.deepEqual(nextGrant(char('warrior', 50, { warrior: 9 }), 'warrior'), { lv: 10, skill: true, master: true });
   assert.equal(nextGrant(char('warrior', 50, { warrior: 10 }), 'warrior', JOB_MAX_LEVEL), null);
 });
 
-test('Lv2〜5 の 分は 同じ ランクの 職業の 時だけ・Lv6〜 の 分は 系統の 職業の 時だけ 効く', () => {
-  // ランクの 分を もつ 基本職 と、同じ ランクで 系統で ない 職業・ちがう ランクの 職業
-  const src = ALL_JOBS.find((j) => tierOf(j) === 0 && jobGrants(j).some((g) => g.scope === 'rank'));
-  const rg = { key: jobGrants(src).find((g) => g.scope === 'rank').keys[0] };
-  const same = ALL_JOBS.find((j) => j !== src && tierOf(j) === 0);
+// 第112回 B班: 前の「Lv2〜5 は 同じ ランク・Lv6〜 は 系統」の テストを 新しい きまりに なおした
+test('マスター前の 分は その 職業の 時だけ・マスター後は どの 職業でも いつも 効く（ランク・系統は 見ない）', () => {
+  const sum = (o) => Object.values(o).reduce((x, y) => x + y, 0);
+  // Lv9 までに ボーナスの ある 基本職 と、その 先の 上級職（前の 系統）・ほかの 上級職・同じ ランク・上の ランク
+  const src = ALL_JOBS.find((j) => tierOf(j) === 0 && jobGrants(j).some((g) => g.lv < JOB_MAX_LEVEL) && ALL_JOBS.some((u) => tierOf(u) === 1 && jobAncestry(u).has(j)));
   const up = ALL_JOBS.find((j) => tierOf(j) === 1 && jobAncestry(j).has(src));
   const other = ALL_JOBS.find((j) => tierOf(j) === 1 && !jobAncestry(j).has(src));
-  assert.ok(src && same && up && other);
-  const c = (cur) => char(cur, 50, { [src]: RANK_LV });
-  assert.ok(grantApplies(src, same, 'rank') && !grantApplies(src, same, 'line'));
-  assert.ok(jobBonus(c(same)).rank[rg.key] > 0, '同じ ランク');
-  assert.equal(jobBonus(c(up)).rank[rg.key] || 0, 0, '上の ランクには ランクの 分は 効かない');
-  // 系統の 分（Lv6〜）
-  const lsrc = ALL_JOBS.find((j) => tierOf(j) === 0 && jobGrants(j).some((g) => g.scope === 'line') && ALL_JOBS.some((u) => tierOf(u) === 1 && jobAncestry(u).has(j)));
-  const lg = jobGrants(lsrc).filter((g) => g.scope === 'line');
-  const lup = ALL_JOBS.find((j) => tierOf(j) === 1 && jobAncestry(j).has(lsrc));
-  const lother = ALL_JOBS.find((j) => tierOf(j) === 1 && !jobAncestry(j).has(lsrc));
-  const lsame = ALL_JOBS.find((j) => j !== lsrc && tierOf(j) === 0);
-  const sum = (cur) => Object.values(jobBonus(char(cur, 50, { [lsrc]: JOB_MAX_LEVEL })).line).reduce((a, b) => a + b, 0);
-  assert.ok(sum(lup) > 0, `${lsrc} → ${lup}`);
-  assert.ok(sum(lsrc) > 0, '同じ 職業');
-  assert.equal(sum(lother), 0, '系統で ない 上級職');
-  assert.equal(sum(lsame), 0, '系統で ない 同じ ランク');
-  assert.ok(lg.length > 0);
-  // 同じ 職業は 両方 効く
-  const both = ALL_JOBS.find((j) => jobGrants(j).some((g) => g.scope === 'rank') && jobGrants(j).some((g) => g.scope === 'line'));
-  const b = jobBonus(char(both, 50, { [both]: JOB_MAX_LEVEL }));
-  assert.ok(Object.keys(b.rank).length && Object.keys(b.line).length, both);
-  // ちがう 職業の プレビュー（cur を わたす）
-  assert.deepEqual(jobBonus(char('warrior', 50, { [both]: JOB_MAX_LEVEL }), both), b);
+  const same = ALL_JOBS.find((j) => j !== src && tierOf(j) === 0);
+  const sup = ALL_JOBS.find((j) => tierOf(j) === 2);
+  assert.ok(src && up && other && same && sup);
+  // まだ マスターして いない（Lv9）: その 職業の 時だけ
+  const nine = (cur) => jobBonus(char(cur, 50, { [src]: JOB_MAX_LEVEL - 1 })).raw;
+  assert.ok(sum(nine(src)) > 0, 'その 職業の 時は 効く');
+  for (const cur of [up, other, same, sup]) assert.deepEqual(nine(cur), {}, `${src} Lv9 → ${cur} には 効かない`);
+  assert.ok(bonusActive(src, 9, src) && !bonusActive(src, 9, up) && !bonusActive(src, 9, same));
+  // マスター（Lv10）: どの 職業でも 同じ 分が いつも 効く
+  const ten = (cur) => jobBonus(char(cur, 50, { [src]: JOB_MAX_LEVEL })).raw;
+  const all = ten(src);
+  assert.ok(sum(all) > sum(nine(src)) - 1e-9);
+  for (const cur of [up, other, same, sup, 'loto_hero']) assert.deepEqual(ten(cur), all, `${src} マスター → ${cur}`);
+  assert.ok(bonusActive(src, 10, other) && bonusActive(src, 25, sup));
+  // マスターした 分は、もらった ぜんぶ（Lv2〜10）
+  const want = {};
+  for (const g of jobGrants(src)) for (const k of g.keys) want[k] = Math.round(((want[k] || 0) + (HIDDEN[k]?.step ?? STAT_STEP)) * 1e6) / 1e6;
+  assert.deepEqual(all, want);
+  // 試練の Lv11〜 の 分も マスターの 後 なので どの 職業でも
+  const h = (cur) => jobBonus(char(cur, 80, { hero: JOB_TOP_LEVEL })).raw;
+  assert.deepEqual(h('warrior'), h('hero'));
+  assert.ok(sum(h('warrior')) > sum(jobBonus(char('warrior', 80, { hero: JOB_MAX_LEVEL })).raw));
+  // ちがう 職業の プレビュー（cur を わたす）は その 職業に ついた 時と 同じ
+  const p = char('warrior', 50, { [src]: JOB_MAX_LEVEL - 1, [up]: 5 });
+  assert.deepEqual(jobBonus(p, src), jobBonus({ ...p, job: src }));
+  assert.deepEqual(jobBonus(p, up).raw, jobBonus(char(up, 50, { [up]: 5 })).raw);
+  // マスター前の 2つの 職業は まざらない・マスターした 物は たし算
+  const m2 = char(up, 50, { [src]: JOB_MAX_LEVEL, [up]: 5 });
+  const both = jobBonus(m2).raw;
+  const mine = jobBonus(char(up, 50, { [up]: 5 })).raw;
+  for (const k of new Set([...Object.keys(all), ...Object.keys(mine)])) assert.ok(Math.abs((both[k] || 0) - (all[k] || 0) - (mine[k] || 0)) < 1e-9, k);
 });
 
 test('前の しくみ（JOB_BOOST・perLv・試練の 足し算）は もう 効かない', () => {
-  // perLv の 大きい 職業を ぜんぶ マスターしても、系統で ない 職業の 強さは かわらない
+  // 第112回 B班: マスター前（Lv9）の 職業は、ほかの 職業の 時は 何も 足さない
   const plain = computeStats(char('mage', 80, { mage: 1 }));
   const many = char('mage', 80, { mage: 1 });
-  for (const j of ['warrior', 'monk', 'battlemaster', 'paladin', 'hero', 'dragon_knight']) many.jobs[j] = { lv: JOB_MAX_LEVEL, b: 999 };
+  for (const j of ['warrior', 'monk', 'battlemaster', 'paladin', 'hero', 'dragon_knight']) many.jobs[j] = { lv: JOB_MAX_LEVEL - 1, b: 999 };
   const s = computeStats(many);
-  for (const k of ['hp', 'str', 'def', 'agi']) assert.equal(s[k], plain[k], k);
-  // 試練の Lv11〜 は 系統の ボーナス（足し算では ない）
+  for (const k of ['maxHp', 'str', 'def', 'agi']) assert.equal(s[k], plain[k], k);
+  // マスターすると、のびる 物の % だけ のびる（前の perLv の 足し算 ほど 大きく ない。上限 +30%）
+  for (const j of ['warrior', 'monk', 'battlemaster', 'paladin', 'hero', 'dragon_knight']) many.jobs[j] = { lv: JOB_MAX_LEVEL, b: 999 };
+  const m = computeStats(many);
+  const t = jobBonus(many).total;
+  assert.ok(t.str > 0 && m.str > plain.str, 'マスターした 戦士 などの 力の 分');
+  assert.ok(m.str <= Math.ceil(plain.str * (1 + STAT_CAP)) + 2);
+  // 試練の Lv11〜 は ボーナス（足し算では ない）
   const h10 = char('hero', 100, { hero: 10 }), h25 = char('hero', 100, { hero: 25 });
   const g = jobGrants('hero').filter((x) => x.lv > 10).length;
   assert.equal(g, 15, '勇者は Lv11〜25 で 技を 覚えない');

@@ -110,10 +110,11 @@ test('レベルアップ・職業レベル・マスター・新しい 職業の 
   assert.equal(growthSummary('ヒナ', [], jups).lines[0], 'ヒナ　美少女戦士Lv1→3！', 'だれか わからない ときは もとの まま');
   const top = [{ job: 'sailor_soldier', lv: JOB_MAX_LEVEL, gains: {}, learned: [], unlocked: ['sailor_moon'], hinted: ['sailor_moon'] }];
   const nb = growthSummary('ユウ', [], top, { look: BOY }).notes, ng = growthSummary('ヒナ', [], top, { look: GIRL }).notes;
-  assert.ok(nb.includes('★ ユウは仮面のしんしをマスターした！'), nb.join('/'));
+  // 第112回 B班: マスターの 知らせの あとに「これからは、どの職業でも …」が つく
+  assert.ok(nb.some((l) => l.startsWith('★ ユウは仮面のしんしをマスターした！\nこれからは、どの職業でも')), nb.join('/'));
   assert.ok(nb.some((l) => l.startsWith('★ ユウはタキシード仮面になれるようになった！')), nb.join('/'));
   assert.ok(nb.includes('☆ 新しい職業「タキシード仮面」のヒントを見つけた！（神殿で見られる）'));
-  assert.ok(ng.includes('★ ヒナは美少女戦士をマスターした！'));
+  assert.ok(ng.some((l) => l.startsWith('★ ヒナは美少女戦士をマスターした！')));
   assert.ok(ng.some((l) => l.startsWith('★ ヒナはセーラームーンになれるようになった！')));
   // ほかの 職業は 男の子でも おなじ
   assert.equal(growthSummary('ユウ', [], [{ job: 'kaito', lv: 2, gains: {} }], { look: BOY }).lines[0], 'ユウ　かいとうLv1→2！');

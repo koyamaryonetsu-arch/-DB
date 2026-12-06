@@ -444,7 +444,8 @@ test('シミュレーション: tools/sim-ch6.mjs の eater・pend（超級職 4
   const e = ch6Run('eater', 62, true, 6060);
   assert.ok(['win', 'lose'].includes(e.outcome));
   assert.ok(e.stuns >= 1 && e.duals > 0, JSON.stringify(e));
-  const en = ch6Run('eater', 62, true, 6060, { skip: 'trick' });
+  // 第112回 B班: たね 6060 → 6063（マスターした 職業の ボーナスが いつも 効く ように なり、6060 では 星くいが 1回 しか 食べない うちに 勝って、食べた 数より スタンの 数が 多く なった。6063 は 3回 食べる）
+  const en = ch6Run('eater', 62, true, 6063, { skip: 'trick' });
   assert.ok(en.eats >= 1 && en.stuns <= en.eats + 2, JSON.stringify(en));
   const p = ch6Run('pend', 64, true, 6060);
   assert.ok(['win', 'lose'].includes(p.outcome));

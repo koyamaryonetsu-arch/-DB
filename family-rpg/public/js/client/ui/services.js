@@ -326,7 +326,7 @@ function jobUI(game) {
       }
       // 第38回 B: 超級職・伝説の職業は 職業の試練で 上限が 上がる（Lv11〜 は 得意な 数値が 少し のびる）
       if ((job.tier || 0) >= 2) main.append(el('div', { class: 'small muted', text: `職業の試練（この神殿の「試練の番人」）をこえると、上限が${TRIALS.map((T) => `Lv${T.cap}`).join('・')}に上がる。\nLv11からは技を覚えないので、レベルが上がるたびに職業レベルのボーナスがふえる。` }));
-      // 第110回 P班: 職業レベルの ボーナス（のびる 物・この 職業の 時に 効く 分・次の 職業Lv。client/ui/job-bonus-view.js）
+      // 第112回 B班: 職業の ボーナス（のびる 物・この 職業に なったら の 合計・次の 職業Lv・マスターしたら どの 職業でも。client/ui/job-bonus-view.js）
       if (!secretSkills) main.append(bonusBox(c, j, { name: (r) => jobLabel(r, c) }));
       // のびざかり（学校の 職業）
       if (job.passive?.train > 1) main.append(el('div', { class: 'small good', text: `のびざかり：戦いに1回勝つと、${job.passive.train}回分の修行になる` }));

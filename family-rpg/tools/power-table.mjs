@@ -1,6 +1,6 @@
 // 第110回 P班: 強さの 表（前の しくみ と 新しい しくみ。docs/plan-r110-power.md の P班の 実装メモ）
 // つかいかた: node tools/power-table.mjs [md]
-//   Lv 60・100・126 で、職業の ランクの 代表 × マスターの 数（その 職業だけ／系統 ぜんぶ／たくさん）の
+//   Lv 60・100・126 で、職業の ランクの 代表 × マスターの 数（その 職業だけ／系統 ぜんぶ／基本職・上級職 ぜんぶ〈第112回〉／たくさん）の
 //   HP・攻撃力・守備力・攻撃魔力・回復魔力・素早さ（前 → 後）と 見えない 値。
 //   さいごに ボスの 物さし（設計の 3: 超級職4人・職業Lv10・系統マスター・その ころの 店の いちばん よい 装備・★なし）
 //   装備: その レベルの 店の いちばん よい 品（tools/sim-jobs.mjs の jobChar。Lv100 は くぼ地の 武具屋・Lv126 は 第3章 第4幕までの 店）
@@ -73,11 +73,16 @@ export function oldStats(char) {
 const SCEN = {
   only: 'その職業だけLv10',
   line: '系統ぜんぶマスター',
+  // 第112回 B班: マスターした 職業は どの 職業でも 効く ので、ふつうに あそんだ 人（基本職・上級職を ひととおり）の 行
+  low: '系統＋はじめの基本職6・上級職11マスター',
   many: 'たくさん（全部Lv10・試練Lv25）',
 };
+// はじめから ある 基本職 6・上級職 11（ドラクエの 職業）
+export const CLASSIC = ['warrior', 'monk', 'priest', 'mage', 'performer', 'jester', 'battlemaster', 'paladin', 'magic_knight', 'pirate', 'holyfist', 'ninja', 'tamer', 'sage', 'superstar', 'fortune', 'samurai'];
 export function scenChar(job, lv, scen, extra = shopFor(lv)) {
   const c = jobChar(job, lv, 10, job, extra);
   if (scen === 'only') c.jobs = { [job]: { lv: JOB_MAX_LEVEL, b: 999 } };
+  if (scen === 'low') for (const j of CLASSIC) if ((c.jobs[j]?.lv || 1) < JOB_MAX_LEVEL) c.jobs[j] = { lv: JOB_MAX_LEVEL, b: 999 };
   if (scen === 'many') {
     c.jobs = {};
     for (const j of ALL_JOBS) c.jobs[j] = { lv: jobTopCap(j), b: 999 };

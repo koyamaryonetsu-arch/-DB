@@ -185,10 +185,10 @@ test('マスター: Lv10 より 上でも「マスター」の あつかい（�
 // ───────────── Lv11〜 の 強さ ─────────────
 test('強さ: Lv11〜 は 技を 覚えない ので、レベルごとに 職業レベルの ボーナス（第110回 P班。job-bonus.js）。ほかは かわらない', () => {
   for (const j of [...SUPER_ORDER, ...LEGEND_ORDER]) {
-    // Lv11〜25 は 技を 覚えない → 15こ ぜんぶ 系統の ボーナス
+    // Lv11〜25 は 技を 覚えない → 15こ ぜんぶ ボーナス（第112回: マスターの 後 なので どの 職業でも 効く）
     const up = jobGrants(j).filter((g) => g.lv > 10);
     assert.equal(up.length, 15, j);
-    assert.ok(up.every((g) => g.scope === 'line'), j);
+    assert.ok(up.every((g) => g.scope === undefined), j);
   }
   // キャラの 強さ: Lv10 と Lv20 の ちがいは 得意な 数値だけ（威力・ずっと残る ボーナスも Lv10 で 止まる）
   const c = heroChar(10);
@@ -206,13 +206,16 @@ test('強さ: Lv11〜 は 技を 覚えない ので、レベルごとに 職業
   for (const k of ['maxMp', 'def', 'agi', 'mag', 'heal']) assert.equal(s20[k], s10[k], k);
   assert.equal(jobPower(c, 'hr_gigadein'), p10, '技の 威力は ふえない');
   assert.deepEqual(learnedAbilities(c).sort(), skills10, '新しい 技は ない');
-  // ほかの 職業に かえると 得意な 数値の ぶんは なくなる（今の 職業の 間だけ）
+  // 第112回 B班: 勇者は マスターずみ なので、ほかの 職業に かえても Lv11〜20 の ぶんは のこる（どの 職業でも）
   c.jobs.warrior = c.jobs.warrior || { lv: 1, b: 0 };
   c.job = 'warrior';
   const w20 = computeStats(c);
   c.jobs.hero.lv = 10;
   delete c.jobs.hero.tr;
-  assert.deepEqual(computeStats(c), w20, '勇者 Lv20 の ボーナスは 戦士の 時は つかない（勇者は 戦士の 系統の 上。戦士の 時には 効かない）');
+  const w10 = computeStats(c);
+  assert.ok(w20.str > w10.str && w20.maxHp > w10.maxHp, '勇者 Lv20 の ボーナスは 戦士の 時も つく');
+  assert.ok(Math.abs(w20.jb.crit - w10.jb.crit - add('crit') * 0.005) < 1e-9, '会心も');
+  for (const k of ['maxMp', 'def', 'agi', 'mag', 'heal']) assert.equal(w20[k], w10[k], k);
 });
 
 test('しょうごう: Lv15「熟練の〇〇」・Lv20「伝説の〇〇」（伝説の職業は「真の〇〇」）。レベルアップの 知らせ', () => {
