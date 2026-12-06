@@ -667,12 +667,17 @@ export function menuAction(world, s, msg) {
       // autoOff を かえる 前に、まだの 人は 今の autoOff を cmdOff に うつす（第69回の 決めた ことを のこす）
       for (const t of targets) fixCmdOff(t);
       const cmd = msg.action === 'cmdSkill';
-      const list = toggleOffList(cmd ? cmdOffList(t0) : t0.autoOff, learnedAbilities(t0), msg.op, msg.id);
+      // 第111回 A班: op 'onMany'・'offMany' … msg.ids を まとめて（全部使う・全部使わない。今 見えて いる タブの 技）
+      const list = toggleOffList(cmd ? cmdOffList(t0) : t0.autoOff, learnedAbilities(t0), msg.op, msg.id, msg.ids);
       if (!list) return reply(false, '');
       for (const t of targets) {
         if (cmd) t.cmdOff = list;
         else if (list.length) t.autoOff = list;
         else delete t.autoOff;
+      }
+      if (msg.op === 'onMany' || msg.op === 'offMany') {
+        const on = msg.op === 'onMany';
+        return reply(true, cmd ? `${t0.name}に命令する時、この技を${on ? '全部出す' : '全部出さない'}。` : `${t0.name}は、オートでこの技を${on ? '全部使う' : '全部使わない'}。`);
       }
       if (msg.op !== 'all') return reply(true, '');
       return reply(true, cmd ? `${t0.name}は、どの技も命令の一覧に出す。` : `${t0.name}は、どの技も使う。`);

@@ -65,6 +65,9 @@ async function player(world, name, famNames = []) {
   c.objective = act1ClearObjective();
   const fam = ids.map((id) => world.data.characters[id]);
   gear([c, ...fam], 'keeper', 121);
+  // 第111回 A班: 人の ボット（知って いる 人の かわり）は 強くする 技も 自分で えらぶ 人 … いろいろやろうぜ（第110回 まで の バッチリと
+  //   同じ えらび方）。バッチリがんばれ（補助 少なめ）では ひとりの 人が オボロ・隊長に なかなか 勝てなく なった（docs/plan-r111-tactics.md）
+  c.tactics = 'variety';
   for (const id of ids) assert.ok(companionJoin(world, bot.s, `fam:${id}`).ok);
   bot.fam = fam;
   return { bot, c, fam };

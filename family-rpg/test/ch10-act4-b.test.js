@@ -496,7 +496,9 @@ test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人�
       const w = know.filter((r) => r.outcome === 'win');
       assert.ok(w.length >= (key === 'mirror' ? 2 : 3), `${key} ${react}: 知って いる 人 ${know.map((r) => r.outcome).join(',')}`);
       const sec = w.reduce((s, r) => s + r.seconds, 0) / w.length;
-      assert.ok(sec <= (key === 'mirror' ? 660 : 400), `${key} ${react}: 長さ ${sec}秒`);
+      // 第111回 A班: バッチリがんばれ（補助 少なめ）で 門 2 の 5秒が 少し 長く なった（4回の へいきん 339 → 469秒。8回では 328 → 371秒。
+      //   勝ちは かわらない）ので、門の めやすを 400 → 480秒（docs/plan-r111-tactics.md）
+      assert.ok(sec <= (key === 'mirror' ? 660 : 480), `${key} ${react}: 長さ ${sec}秒`);
     }
     // 第110回 M班: 「完全オート・知らない 人は 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
     for (const [job, kit] of Object.entries(CH9_KIT[key])) for (const id of kit) if (id) assert.ok(canEquip(job, id), `${job}: ${id}`);

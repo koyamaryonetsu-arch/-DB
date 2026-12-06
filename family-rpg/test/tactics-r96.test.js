@@ -40,7 +40,9 @@ const pick = (o, n = 20) => {
 };
 
 test('作戦の 一覧: キーと 名前は 前の まま・新しい MPせつやく・せつめいは 漢字の きまり', () => {
-  assert.deepEqual(Object.keys(TACTICS), ['balanced', 'aggressive', 'heal', 'savemp', 'nomp', 'manual']);
+  // 第111回 A班: いろいろやろうぜ（variety）を 足した（前の キーは そのまま）
+  assert.deepEqual(Object.keys(TACTICS), ['balanced', 'aggressive', 'heal', 'variety', 'savemp', 'nomp', 'manual']);
+  assert.equal(TACTICS.variety.name, 'いろいろやろうぜ');
   assert.equal(TACTICS.balanced.name, 'バッチリがんばれ');
   assert.equal(TACTICS.aggressive.name, 'ガンガンいこうぜ');
   assert.equal(TACTICS.heal.name, 'いのちだいじに');
@@ -101,13 +103,78 @@ test('ガンガンいこうぜ: MP が 足りなく なったら、使える 中
   assert.equal(r.merami, 20, JSON.stringify(r));
 });
 
-test('バッチリがんばれ: 弱点の 技・ボスでは バフ・デバフも・HP 5わりで 回復', () => {
+// 第111回 A班（家族の 声「バッチリは 補助の 技ばかりで 戦いに ならない」）: バッチリがんばれ の 補助は 少なめ
+//   （ボス戦で 大事な 物だけ、切れて いる 時に。ふつうの 敵には 使わない）。前の えらび方は いろいろやろうぜ（下の テスト）
+const kindOf = (cmd) => (cmd.type === 'ability' ? prim(ABILITIES[cmd.id]).type : cmd.type);
+test('バッチリがんばれ: 弱点の 技・HP 5わりで 回復・補助は ボス戦で 大事な 物だけ（切れて いる 時）・ふつうの 敵には 使わない', () => {
   const weak = pick({ tac: 'balanced', abilities: ['merami', 'hyadaruko'], resist: { fire: 0.5, ice: 2 } });
   assert.equal(weak.hyadaruko, 20, JSON.stringify(weak));
+  const AB = ['merazoma', 'rukani', 'baikiruto', 'piorimu'];
+  // 強い 敵（長い 戦い）でも ボスで なければ 補助は 使わない（前は 使って いた）
+  let fieldSup = 0;
+  for (let s = 1; s <= 160; s++) {
+    const { b, c } = mk({ tac: 'balanced', abilities: AB, mates: ['god_hand'], seed: s });
+    if (['buff', 'debuff'].includes(kindOf(decideAlly(b, c)))) fieldSup++;
+  }
+  assert.equal(fieldSup, 0, 'ふつうの 強い 敵');
+  // ボス戦: 切れて いる 時は 攻撃の 強化（いちばん 強い 攻め手）・ボスを 弱く する 技（守り）。すばやさの 強化（ピオリム）は 使わない
+  const got = { buff: 0, debuff: 0, piorimu: 0, all: 0 };
+  let pumpT = null;
+  for (let s = 1; s <= 160; s++) {
+    const { b, c } = mk({ tac: 'balanced', abilities: AB, boss: true, mates: ['god_hand'], seed: s });
+    const cmd = decideAlly(b, c);
+    got.all++;
+    const k = kindOf(cmd);
+    if (k === 'buff' || k === 'debuff') got[k]++;
+    if (cmd.id === 'piorimu') got.piorimu++;
+    if (cmd.id === 'baikiruto') pumpT = cmd.target;
+  }
+  assert.ok(got.buff >= 40 && got.debuff >= 10 && !got.piorimu, JSON.stringify(got));
+  assert.equal(pumpT, mk({ abilities: AB, boss: true, mates: ['god_hand'] }).b.allies.slice().sort((x, y) => y.atk - x.atk)[0].id, 'いちばん 強い 攻め手に');
+  // かけて ある 間は かけなおさない（攻撃の 強化が かかって いて、ボスに 弱く する 技が かかって いる）
+  let again = 0;
+  for (let s = 1; s <= 120; s++) {
+    const { b, c } = mk({ tac: 'balanced', abilities: AB, boss: true, mates: ['god_hand'], seed: s });
+    for (const a of b.allies) a.buffs.atk = { mult: 1.5, lv: 1, left: 3 };
+    b.enemies[0].debuffs.atk = { mult: 0.75, lv: 1, left: 3 };
+    if (['buff', 'debuff'].includes(kindOf(decideAlly(b, c)))) again++;
+  }
+  assert.equal(again, 0, 'かけて ある 間は かけなおさない');
+  // 弱く する 技が きかない ボス（耐性 0）には 使わない
+  let deb0 = 0;
+  for (let s = 1; s <= 80; s++) {
+    const { b, c } = mk({ tac: 'balanced', abilities: ['merazoma', 'rukani'], boss: true, seed: s, resist: { debuff: 0 } });
+    if (decideAlly(b, c).id === 'rukani') deb0++;
+  }
+  assert.equal(deb0, 0);
+  // みんなの 守り（スクルト）: 半分 いじょうが かかって いない 時だけ
+  const sk = Object.keys(ABILITIES).find((id) => ABILITIES[id].target === 'allies' && ABILITIES[id].effect?.type === 'buff' && ABILITIES[id].effect.stat === 'def' && !ABILITIES[id].hidden && !ABILITIES[id].weapon && (ABILITIES[id].mp || 0) <= 20);
+  assert.ok(sk, 'みんなの 守りの 技');
+  let g1 = 0, g2 = 0;
+  for (let s = 1; s <= 80; s++) {
+    const x = mk({ tac: 'balanced', abilities: ['merazoma', sk], boss: true, mates: ['god_hand'], seed: s });
+    if (decideAlly(x.b, x.c).id === sk) g1++;
+    const y = mk({ tac: 'balanced', abilities: ['merazoma', sk], boss: true, mates: ['god_hand'], seed: s });
+    for (const a of y.b.allies) a.buffs.def = { mult: 1.5, lv: 1, left: 1 };
+    if (decideAlly(y.b, y.c).id === sk) g2++;
+  }
+  assert.ok(g1 >= 25 && g2 === 0, `切れて いる ${g1}・かかって いる ${g2}`);
+  // 回復: 5わり いか（ボスでも ふつうでも 同じ）
+  for (const boss of [false, true]) {
+    assert.equal(pick({ tac: 'balanced', boss, abilities: ['merazoma', 'behoimi'], prep: (b, c) => { c.hp = Math.floor(c.maxHp * 0.45); } }).behoimi, 20);
+    assert.ok(!pick({ tac: 'balanced', boss, abilities: ['merazoma', 'behoimi'], prep: (b, c) => { c.hp = Math.floor(c.maxHp * 0.7); } }).behoimi);
+  }
+});
+
+// 第111回 A班: いろいろやろうぜ … 第110回 まで の バッチリがんばれ と 同じ えらび方（強くする・弱くする 技を 多く 使う）
+test('いろいろやろうぜ: 前の バッチリと 同じ（強い 敵には バフ・デバフ・ボスでは バフ・HP 5わりで 回復）', () => {
+  const v = TACTICS.variety;
+  assert.equal(v.mode, 'balanced');
+  assert.ok(v.buffs && v.debuffs && v.support === 'many' && v.healAt === 0.5 && v.hardMp && v.costK === 3);
   // 強い 敵（長い 戦い）: 攻撃の あいまに 強くする 技・弱くする 技
   let buff = 0, deb = 0, all = 0;
   for (let s = 1; s <= 160; s++) {
-    const { b, c } = mk({ tac: 'balanced', abilities: ['merazoma', 'rukani', 'baikiruto', 'piorimu'], mates: ['god_hand'], seed: s });
+    const { b, c } = mk({ tac: 'variety', abilities: ['merazoma', 'rukani', 'baikiruto', 'piorimu'], mates: ['god_hand'], seed: s });
     const cmd = decideAlly(b, c);
     all++;
     const t = cmd.type === 'ability' ? prim(ABILITIES[cmd.id]).type : '';
@@ -116,10 +183,10 @@ test('バッチリがんばれ: 弱点の 技・ボスでは バフ・デバフ�
   }
   assert.ok(buff >= 5 && deb >= 5, `バフ ${buff}・デバフ ${deb} / ${all}`);
   assert.ok(buff + deb < all * 0.6, '攻撃も する');
-  // ボス戦: バフは 使う・敵を 弱く する 技は 使わない（第3部の ボスの 完全オートの 勝ちやすさを かえない）
+  // ボス戦: バフは 使う・敵を 弱く する 技は 使わない（前の バッチリと 同じ）
   let bossBuff = 0, bossDeb = 0;
   for (let s = 1; s <= 120; s++) {
-    const { b, c } = mk({ tac: 'balanced', abilities: ['merazoma', 'rukani', 'baikiruto', 'piorimu'], boss: true, mates: ['god_hand'], seed: s });
+    const { b, c } = mk({ tac: 'variety', abilities: ['merazoma', 'rukani', 'baikiruto', 'piorimu'], boss: true, mates: ['god_hand'], seed: s });
     const t = ((cmd) => (cmd.type === 'ability' ? prim(ABILITIES[cmd.id]).type : ''))(decideAlly(b, c));
     if (t === 'buff') bossBuff++;
     if (t === 'debuff') bossDeb++;
@@ -128,19 +195,19 @@ test('バッチリがんばれ: 弱点の 技・ボスでは バフ・デバフ�
   // デバフが きかない 敵（耐性 0）・もう かかって いる 敵には 使わない
   let deb0 = 0;
   for (let s = 1; s <= 80; s++) {
-    const { b, c } = mk({ tac: 'balanced', abilities: ['merazoma', 'rukani'], seed: s, resist: { debuff: 0 } });
+    const { b, c } = mk({ tac: 'variety', abilities: ['merazoma', 'rukani'], seed: s, resist: { debuff: 0 } });
     if (decideAlly(b, c).id === 'rukani') deb0++;
-    const r2 = mk({ tac: 'balanced', abilities: ['merazoma', 'rukani'], seed: s });
+    const r2 = mk({ tac: 'variety', abilities: ['merazoma', 'rukani'], seed: s });
     r2.b.enemies[0].debuffs.def = { mult: 0.75, lv: 1, left: 3 };
     if (decideAlly(r2.b, r2.c).id === 'rukani') deb0++;
   }
   assert.equal(deb0, 0);
   // ふつうの 魔物には 使わない
-  const field = pick({ tac: 'balanced', abilities: ['merazoma', 'rukani', 'baikiruto'], hp: 300 }, 40);
+  const field = pick({ tac: 'variety', abilities: ['merazoma', 'rukani', 'baikiruto'], hp: 300 }, 40);
   assert.ok(!field.rukani && !field.baikiruto, JSON.stringify(field));
   // 回復: 5わり いか
-  assert.equal(pick({ tac: 'balanced', abilities: ['merazoma', 'behoimi'], prep: (b, c) => { c.hp = Math.floor(c.maxHp * 0.45); } }).behoimi, 20);
-  assert.ok(!pick({ tac: 'balanced', abilities: ['merazoma', 'behoimi'], prep: (b, c) => { c.hp = Math.floor(c.maxHp * 0.7); } }).behoimi);
+  assert.equal(pick({ tac: 'variety', abilities: ['merazoma', 'behoimi'], prep: (b, c) => { c.hp = Math.floor(c.maxHp * 0.45); } }).behoimi, 20);
+  assert.ok(!pick({ tac: 'variety', abilities: ['merazoma', 'behoimi'], prep: (b, c) => { c.hp = Math.floor(c.maxHp * 0.7); } }).behoimi);
 });
 
 // 第106回（家族の 声「命大事に。の作戦はHPが9割以下になったら回復する」）: 8わり → 9わり
@@ -345,7 +412,9 @@ test('1回の 行動を きめる 計算は 重くない（2ミリ秒 いない�
   }
 });
 
-test('しくみの ある ボスで みんな オート: どの 作戦でも 前の バッチリ（人が 1人でも えらんで いれば 新しい 作戦）', () => {
+// 第111回 A班（家族の 声「ふつうの 敵と ボスで ふるまいが ちがいすぎる」）: しくみの ある ボスで みんな オートでも 作戦は そのまま
+//   （第96回 T班 第2便の「どの 作戦でも 前の バッチリ」は やめた）
+test('しくみの ある ボスで みんな オートでも 作戦は かわらない（ボスでも ふつうの 敵でも 同じ）', () => {
   const me = { side: 'ally', tactics: 'aggressive' };
   const auto = { kind: 'player', alive: true, controller: 's1', auto: true };
   const human = { kind: 'player', alive: true, controller: 's1', auto: false };
@@ -353,14 +422,14 @@ test('しくみの ある ボスで みんな オート: どの 作戦でも 前
   // 第3部の ボスの しるし・前ぶれを 全員に 出す ボス・ヒントの ある ボス（第7章 c7_gate など）
   for (const b of [mk2({ c9king: {} }, [auto]), mk2({ tellAll: true }, [auto]), mk2({ c10b: {} }, [auto]), mk2({ mechBoss: true }, [auto]), mk2({}, [auto], [{ species: 'c7_gate', boss: true }]), mk2({}, [auto], [{ species: 'c9b_dededon', boss: true }])]) {
     assert.equal(mechBoss(b), true);
-    for (const t of Object.keys(TACTICS)) assert.equal(tacticsOf({ ...me, tactics: t }, b), LEGACY_TACTICS.balanced, t);
-    // 人が 自分で えらんで いる
+    for (const t of Object.keys(TACTICS)) assert.equal(tacticsOf({ ...me, tactics: t }, b), TACTICS[t], t);
     b.allies = [human, auto];
     assert.equal(tacticsOf(me, b), TACTICS.aggressive);
   }
-  // ふつうの 戦い・しくみの ない ボス: いつも 新しい 動き
   assert.equal(mechBoss({ boss: false, c9king: {}, allies: [], enemies: [] }), false);
   assert.equal(mechBoss(mk2({}, [auto], [{ species: 'rockman', boss: true }])), false);
   assert.equal(tacticsOf(me, mk2({}, [auto], [{ species: 'rockman', boss: true }])), TACTICS.aggressive);
+  // 敵の がわの うつし身は 前の えらび方（かわらない）
+  assert.equal(tacticsOf({ mirrorOf: 'x', tactics: 'variety' }, mk2({ mechBoss: true }, [auto])), LEGACY_TACTICS.balanced);
   assert.ok(isAttackCmd({ type: 'attack' }) && !isAttackCmd({ type: 'ability', id: 'behoimi' }) && isAttackCmd({ type: 'ability', id: 'merazoma' }));
 });

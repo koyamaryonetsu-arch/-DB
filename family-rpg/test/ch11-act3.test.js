@@ -62,6 +62,9 @@ async function player(world, name, famNames = []) {
   c.objective = act2ClearObjective();
   const fam = ids.map((id) => world.data.characters[id]);
   gear([c, ...fam], 'mecha', 123);
+  // 第111回 A班: 人の ボット（知って いる 人の かわり）は 強くする 技も 自分で えらぶ 人 … いろいろやろうぜ（第110回 まで の バッチリと
+  //   同じ えらび方）。バッチリがんばれ（補助 少なめ）では ひとりの 人が オボロ・隊長に なかなか 勝てなく なった（docs/plan-r111-tactics.md）
+  c.tactics = 'variety';
   for (const id of ids) assert.ok(companionJoin(world, bot.s, `fam:${id}`).ok);
   bot.fam = fam;
   return { bot, c, fam };
@@ -300,7 +303,9 @@ test('幕が 開いた: もう 第2幕を クリアした 人の セーブ（古
 });
 
 test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の 前 → バラバラン3号（本当に）→ アルゴルが いっしょ → 回ろう（魔物）1〜3階・ひと休み → 隊長（はじめ 完全オートで 負け → ヒント → アルゴルにたのむ で 勝ち）→ c11_act3', async () => withOld(OLD11C, async () => {
-  const world = fixedWorld(11301);
+  // 第111回 A班: 家族の 仲間（バッチリがんばれ）の 動きが かわって、前の たね（11301）では 人が「アルゴルにたのむ」を 送る 前に
+  //   自動の 仲間が たのんで 勝った ので、たねを かえた（docs/plan-r111-tactics.md）
+  const world = fixedWorld(11321);
   const { bot, c } = await player(world, 'ソラ', ['ミナ', 'リン', 'ガル']);
   const fought = [], sent = new Map();
   const opts = { fought, sent };

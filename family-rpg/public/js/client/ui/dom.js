@@ -56,8 +56,11 @@ export class ListMenu {
   //   右スティックの 上下（pup・pdown）… プレビュー（preview・onPreview。なければ 近くの せつめいの まど）を スクロール
   //   L2・R2（l2・r2）… onWide（くわしい まどの ページ・らんを 横に）。なければ プレビューの 横の スクロール
   //   キーボード・タッチは 今までどおり（Q・E は onLR が 先）
-  constructor(input, { items = [], cols = 1, onSelect, onCancel, onMove, onSide, sound, className = '', back, press = 0, start = -1, fit = false, tapConfirm = false, list = false, onLong = null, onY = null, onLR = null, onTab = null, onWide = null, preview = null, onPreview = null, sideKeys = false } = {}) {
+  // 第111回 A班: onToggle … キーボードの O（input.js の 'toggle'）。戦いの 技の 一覧で カーソルの 技の「オートで 使う／使わない」
+  //   （client/battle.js。コントローラーは L2・R2 ＝ onWide）
+  constructor(input, { items = [], cols = 1, onSelect, onCancel, onMove, onSide, sound, className = '', back, press = 0, start = -1, fit = false, tapConfirm = false, list = false, onLong = null, onY = null, onLR = null, onTab = null, onWide = null, preview = null, onPreview = null, sideKeys = false, onToggle = null } = {}) {
     this.input = input;
+    this.onToggle = onToggle;
     this.list = list;
     this.armed = -1;
     this.onLR = onLR;
@@ -548,6 +551,11 @@ export class ListMenu {
       if (this.onWide) return this.onWide(d);
       const box = wideOf(this.previewBox()) || wideOf(findPreview(this.root, true));
       if (box) wideScroll(box, d);
+      return;
+    }
+    // 第111回 A班: O キー … onToggle（戦いの 技の 一覧の「オートで 使う／使わない」。ない まどでは 何も しない）
+    if (a === 'toggle') {
+      if (this.onToggle && n && !this.current?.header) this.onToggle(this.current, this.idx);
       return;
     }
     // 第106回: 右スティックの 上下 … プレビューを スクロール

@@ -25,7 +25,7 @@ import { wagonShare, wagonBattleSwap } from './wagon.js';
 import { growthSummary } from './growth.js';
 import { topLevel, battleTeamChars, expHatMult, wipeGuard } from './perks.js';
 import { wipeShare } from '../data/items-r81.js';
-import { battleTactics } from './tactics.js';
+import { battleTactics, battleAutoOff } from './tactics.js';
 // 第6章 Step 3・4: 昼か 夜か（星座の 魔物。battle-road.js）
 import { isNightFor } from './clock.js';
 // 第45回: お金が ふえる 魔物の 仲間（ゴールドぷるりん。data/companions-dqm.js の passive.gold）
@@ -455,6 +455,8 @@ export function battleCommand(world, s, msg) {
   // なかまの さくせんを かえる（world/tactics.js）
   // 第67回 C: ctx.tactics … その場の 対戦（敵の がわの 魔物の 作戦も その もちぬしが かえる。world/monarena-live.js）
   if (msg.tactics !== undefined) return (ctx.tactics || battleTactics)(world, s, ctx, msg);
+  // 第111回 A班: 技の 一覧で「オートで 使う／使わない」（world/tactics.js）
+  if (msg.autoOff !== undefined) return battleAutoOff(world, s, ctx, msg);
   const r = b.command(msg.actor, msg.cmd, s.id);
   if (!r.ok) world.send(s, { t: 'battleRej', reason: r.reason || 'できません' });
 }

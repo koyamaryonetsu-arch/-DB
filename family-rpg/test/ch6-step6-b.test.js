@@ -268,7 +268,9 @@ test('オート: 知っている 人は 針が 10時を こえたら 歯車を �
 test('シミュレーション（plan-ch6.md の 8）: 知っている 人は 勝ちやすく、知らない 人は 半分くらい（sim-ch6.mjs の zenmai）', { timeout: 240000 }, () => {
   assert.equal(CH6_LV.zenmai, 68);
   assert.ok(CH6_KIT.zenmai.hero.includes('p6z_heart_sword'));
-  const N = 12;
+  // 第111回 A班: 作戦の 見直しで 12回では 知って いる 人と 知らない 人が 同じ 11/12 に なった（24回では 0.92 と 0.75。前は 0.92 と 0.63）。
+  //   12回では 差が 見えにくい ので 24回で はかる（docs/plan-r111-tactics.md）
+  const N = 24;
   const rate = (skip) => [...Array(N).keys()].filter((i) => ch6Run('zenmai', 68, true, 6060 + i * 7919, { skip }).outcome === 'win').length / N;
   const know = rate(null), naive = rate('trick');
   assert.ok(know >= 0.65, `知っている ${know}`);

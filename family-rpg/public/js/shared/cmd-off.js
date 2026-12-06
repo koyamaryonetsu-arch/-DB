@@ -47,19 +47,30 @@ export function sameNameOff(list, abilities) {
 }
 
 // メニューの 切りかえ（サーバーの autoSkill・cmdSkill）。cur: 今の 配列 / learned: 覚えている 技 / op: 'on'（使う・出す）・'off'・'all'（全部 もどす）
+//   第111回 A班: 'onMany'・'offMany' … list の 技を まとめて（作戦の 技の 画面の「全部使う・全部使わない」。今 見えて いる タブの 技）
 //   もどりち: あたらしい 配列（だめな ときは null）
-export function toggleOffList(cur, learned, op, id) {
+export const OFF_MANY_MAX = 600;
+export function toggleOffList(cur, learned, op, id, list = null) {
   const off = new Set(ids(cur));
+  // 同じ 名前の 技は いっしょに（第41回）
+  const flip = (k, on) => {
+    for (const x of learned.filter((y) => ABILITIES[y]?.name === ABILITIES[k].name)) {
+      if (on) off.delete(x);
+      else off.add(x);
+    }
+  };
   if (op === 'all') off.clear();
-  else {
+  else if (op === 'onMany' || op === 'offMany') {
+    if (!Array.isArray(list) || !list.length || list.length > OFF_MANY_MAX) return null;
+    const ks = [...new Set(list.map((x) => String(x || '')))].filter((k) => ABILITIES[k] && learned.includes(k));
+    if (!ks.length) return null;
+    for (const k of ks) flip(k, op === 'onMany');
+  } else {
     if (op !== 'on' && op !== 'off') return null;
     const k = String(id || '');
     if (!ABILITIES[k] || !learned.includes(k)) return null;
-    // 同じ 名前の 技は いっしょに（第41回）
-    for (const x of learned.filter((y) => ABILITIES[y]?.name === ABILITIES[k].name)) {
-      if (op === 'off') off.add(x);
-      else off.delete(x);
-    }
+    flip(k, op === 'on');
   }
-  return [...off].filter((x) => ABILITIES[x]).slice(0, 200);
+  // 第111回 A班: 全部使わない（全部出さない）でも 入る ように 200 → OFF_MANY_MAX
+  return [...off].filter((x) => ABILITIES[x]).slice(0, OFF_MANY_MAX);
 }

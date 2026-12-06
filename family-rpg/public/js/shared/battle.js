@@ -2836,6 +2836,8 @@ export function pub(c) {
     favs: c.side === 'ally' ? c.favs : undefined,
     // 第71回: 命令の 一覧に 出さない 技（client/battle.js の openCommand）。オートで 使わない 技（autoOff）は サーバーの AIだけ
     cmdOff: c.side === 'ally' && c.cmdOff?.length ? c.cmdOff : undefined,
+    // 第111回 A班: オートで 使わない 技（戦いの 技の 一覧の 印。client/battle.js の abilityMenu。切りかえは world/tactics.js の battleAutoOff）
+    autoOff: c.side === 'ally' && c.autoOff?.length ? c.autoOff : undefined,
     tactics: c.side === 'ally' ? (c.manualTac ? 'manual' : c.tactics) : undefined,
     tacBy: c.side === 'ally' ? c.tacBy || null : undefined,
     covering: c.cover ? c.cover.target : null,

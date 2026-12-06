@@ -498,7 +498,9 @@ test('橋のオノ: ぶきで axeHits 回 たたくと 橋が おちて ふつ�
 test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが おわる（しかけが 動く）。ゲストの リオン（rion8）と いっしょ', () => {
   const r = ch8Run('kamek', 88, true, 8080);
   assert.ok(['win', 'lose'].includes(r.outcome) && r.aims >= 1 && r.fizzles >= 1, JSON.stringify(r));
-  const h = ch8Run('bowser', 90, true, 8080);
+  // 第111回 A班: バッチリがんばれ の 補助が へって、この 種（8080）では はじめの 71秒で 負けて しかけを 見られなく なった
+  //   （知って いる 人は 12回中 11回 勝つ。tools/sim-ch8.mjs）ので 種を かえた
+  const h = ch8Run('bowser', 90, true, 8181);
   assert.ok(['win', 'lose'].includes(h.outcome) && h.pounds >= 1 && h.gigas >= 1 && h.falls >= 1 && h.axeHits >= 3, JSON.stringify(h));
   const a = ch8Run('kamek', 88, false, 8081);
   assert.ok(['win', 'lose', 'timeout'].includes(a.outcome) && a.grows >= 1, JSON.stringify(a));

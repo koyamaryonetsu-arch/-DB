@@ -97,12 +97,14 @@ import { enemyActKind, startEnemyAct, actPose, actColor, hitStyle, closeUp } fro
 import { targetTag } from './ui/info.js';
 // 第38回 C: バフ・デバフ・じわじわ回復の しるし（のこりの 行動の 回数）
 import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js';
-import { battleSkillText, battleItemText, favHint, favKeyHint } from './ui/skillinfo.js';
+import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js';
 // 第35回: 技えらびの タブ（効果ごと）
 import { skillTabs, startTab, abilityElements } from '../shared/skill-tabs.js';
 // 第69回: 技の ならび（弱い じゅん。職業の ほせい なし）
 import { sortByStdPower } from '../shared/skill-sort.js';
 import './ui/r69-css.js';
+// 第111回 A班: 技の オン／オフ（オート×の 印・せつめいの ボタン）の CSS
+import './ui/r111-css.js';
 import './ui/r35-css.js';
 import { bindBattlePad, battlePadMenu, TACTICS_CMD, tacticsToast } from './battle-pad.js';
 import { battleWagon, battleSwapMenu, applyBattleSwap, wagonSwapFx } from './ui/wagon.js';
@@ -941,6 +943,35 @@ export class BattleScene {
     return true;
   }
 
+  // 第111回 A班: オートで 使わない 技（この 戦いの 中で かえた 物は 手もとに おぼえる。サーバーの 知らせが あとから とどいても もどらない）
+  autoOffOf(a) {
+    return this.localAutoOff?.get(a.id) || a.autoOff || [];
+  }
+
+  // 第111回 A班: 技を「オートで 使う／使わない」に 切りかえる（サーバーに おぼえて もらう。world/tactics.js の battleAutoOff）。
+  //   同じ 名前の 技も いっしょ（サーバーと 同じ）。戦いの 後も のこる（キャラの autoOff。メニューの「オートで使う技を選ぶ」と 同じ）
+  toggleAutoOff(a, id) {
+    const ab = ABILITIES[id];
+    if (!a || !ab) return false;
+    const prev = this.autoOffOf(a).slice();
+    const off = prev.includes(id);
+    const same = (a.abilities || []).filter((x) => x === id || ABILITIES[x]?.name === ab.name);
+    const next = off ? prev.filter((x) => !same.includes(x)) : [...new Set([...prev, ...same])];
+    (this.localAutoOff || (this.localAutoOff = new Map())).set(a.id, next);
+    a.autoOff = next;
+    this.game.audio.sfx('cursor');
+    // 知らせは サーバーの 返事（menuRes）で 出る。ことわられた ときは 手もとも もとに もどす
+    this.game.menuWaiter = (m) => {
+      if (m && !m.ok && this.localAutoOff?.get(a.id) === next) {
+        this.localAutoOff.set(a.id, prev);
+        a.autoOff = prev;
+      }
+      return false;
+    };
+    this.game.net.send({ t: 'battle', actor: a.id, autoOff: { id, op: off ? 'on' : 'off' } });
+    return true;
+  }
+
   // keep: お気に入りを かえた ときなど、いまの カーソルと 見え方の まま 出しなおす（{ value, off, tab }）
   // 第35回: 効果ごとの タブ（★お気に入り・今の職業・こうげき1体・こうげき全体・回復・強くする・弱くする・そのほか。
   // 空の タブは 出さない。shared/skill-tabs.js）。スマホは タブを タップ
@@ -958,6 +989,7 @@ export class BattleScene {
     // わかっている 弱点（この 戦いの 敵で、図鑑・この 戦いで ためして わかった 物だけ）
     const foes = this.enemies().filter((e) => e.alive);
     const weak = (ab) => abilityElements(ab).some((elm) => foes.some((e) => this.knownAffinity(e, elm) === 'weak'));
+    const autoOff = new Set(this.autoOffOf(a));
     const row = (id, fav) => {
       const ab = abilityFor(id, a);
       const isMk = ab.effect.type === 'mahouken';
@@ -974,12 +1006,14 @@ export class BattleScene {
       const slv = a.slv?.[id] || 1;
       // 第85回 A班: 大砲の 呪文は となえて いないと うすく・「となえてから」（battle-r85a.js）
       const r85 = r85aRow(ab, a);
+      // 第111回 A班: オートで 使わない 技の 印（L2・R2・O キー・せつめいの ボタンで 切りかえ。toggleAutoOff）
+      const aoff = autoOff.has(id);
       return {
-        html: `${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${ab.name}${slv >= 2 ? `<span class="tag slv">Lv${slv}</span>` : ''}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${pen ? '<span class="tag warn">他</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}`,
+        html: `${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${ab.name}${slv >= 2 ? `<span class="tag slv">Lv${slv}</span>` : ''}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${pen ? '<span class="tag warn">他</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
         right: isMk ? '▶' : `${cost}`,
         rightCls: pen ? 'pen' : '',
         value: id,
-        cls: `k-${abilityRole(ab)}${fav ? ' fav' : ''}`,
+        cls: `k-${abilityRole(ab)}${fav ? ' fav' : ''}${aoff ? ' aoff' : ''}`,
         fav: !!fav,
         disabled: noMp || sil || noRei || r85.off,
       };
@@ -1017,7 +1051,24 @@ export class BattleScene {
           this.toggleFav(a, it.value);
           this.abilityMenu(ids, page, { value: it.value, off, tab: cur.id });
         },
-      }), el('div', { class: 'favkey', text: favKeyHint(this.touchUi(), on) })));
+      }), el('div', { class: 'favkey', text: favKeyHint(this.touchUi(), on) }),
+      // 第111回 A班: オートで 使う／使わない（タップ。コントローラーは L2・R2、キーボードは O キー）
+      el('button', {
+        class: `btn autobtn ${autoOff.has(it.value) ? 'off' : 'on'}`,
+        text: autoOff.has(it.value) ? AUTO_OFF_BTN : AUTO_ON_BTN,
+        title: autoOff.has(it.value) ? 'オートで使うにする' : 'オートで使わないにする',
+        onclick: (e) => {
+          e.stopPropagation();
+          toggleAuto(it);
+        },
+      }), el('div', { class: 'favkey autokey', text: autoKeyHint(this.touchUi(), !!this.game.input.pad?.on) })));
+    };
+    // 第111回 A班: カーソルの 技の「オートで 使う／使わない」を 切りかえて、同じ カーソル・見え方で 出しなおす
+    const toggleAuto = (it) => {
+      if (!it || it.header || !this.menu) return;
+      const off = this.selOffset();
+      if (!this.toggleAutoOff(a, it.value)) return;
+      this.abilityMenu(ids, page, { value: it.value, off, tab: cur.id });
     };
     this.showMenu(items, (it) => {
       const ab = abilityFor(it.value, a);
@@ -1082,6 +1133,10 @@ export class BattleScene {
       };
     }
     this.cmdEl.classList.toggle('has-tabs', tabs.length > 1);
+    // 第111回 A班: L2・R2（コントローラー）・O キー（キーボード）… カーソルの 技の「オートで 使う／使わない」
+    //   （戦いの 技えらびでは L2・R2 は ほかに 使って いない。docs/plan-r106-pad.md の 戦いの 表）
+    this.menu.onWide = () => toggleAuto(this.menu?.current);
+    this.menu.onToggle = (it) => toggleAuto(it);
     // 長おし・Y: お気に入りに 入れる／はずす を えらぶ 小さな まど（技は 使わない。第27回）
     this.menu.onLong = (it) => {
       if (!it || it.header) return;
@@ -1405,6 +1460,13 @@ export class BattleScene {
         case 'tactics':
           this.onTactics(ev);
           break;
+        // 第111回 A班: 技の「オートで 使う／使わない」が かわった（world/tactics.js の battleAutoOff）
+        case 'autoOff': {
+          const c = this.c.get(ev.id);
+          if (c) c.autoOff = ev.autoOff || [];
+          (this.localAutoOff || (this.localAutoOff = new Map())).set(ev.id, ev.autoOff || []);
+          break;
+        }
         case 'end':
           this.endPending = ev.outcome;
           break;

@@ -396,6 +396,8 @@ export function gameFiles() {
     'public/js/shared/skill-sort.js', 'public/js/shared/fieldskills.js', 'public/js/client/ui/r69-css.js', 'public/js/client/input.js',
     // 第71回: 命令の 一覧に 出さない 技（cmdOff）・覚えた技の 見方（種類で見る・職業で見る）
     'public/js/shared/cmd-off.js', 'public/js/shared/skill-view.js',
+    // 第111回 A班: 戦いの 中で 作戦・技の「オートで 使う／使わない」を かえる（返事の 文）
+    'public/js/shared/world/tactics.js',
     // 第78回 3-6: メニューの かんたん表示
     'public/js/shared/menu-view.js',
     // 第35回 B: かくし要素の ヒント（町の 人・本だな・宝箱の メモ・仲間の「はなす」）

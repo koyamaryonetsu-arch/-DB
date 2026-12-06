@@ -49,33 +49,38 @@ import { r86aPlan } from './battle-r86a.js';
 import { kizunaPlan } from './battle-kizuna.js';
 // 第88回 M1班: 魔王の 天地魔闘の構え（敵の 大技の 前ぶれが ある 時に ときどき。battle-r88m.js）
 import { r88mPlan } from './battle-r88m.js';
-// 第96回 T班 第2便: 人が 自分で えらんで いるか（第2章 第1幕と 同じ 見分け。battle-c10a.js）
-import { someoneChooses } from './battle-c10a.js';
 // 第96回 T班 第2便: ヒントの 3だんが ある ボス（第6〜8章 など。data/boss-hints.js の キー ＝ 決まった 戦いの id）
 import { BOSS_HINTS } from './data/boss-hints.js';
 import { FIXED_ENCOUNTERS } from './data/encounters.js';
 
 // さくせん
 // 第96回 T班（家族の 声）: 作戦ごとに 技の えらび方（mode）を 分けた。キーと 名前は かえない（セーブに 入って いる）。
-//   mode … 'aggressive' いちばん 大きな ダメージ（MPは 見ない）／'balanced' よく きく 技 ＋ バフ・デバフ・回復／
+// 第111回 A班（家族の 声「作戦の 説明と 中みが 合って いない」「ふつうの 敵と ボスで ちがいすぎる」）: 説明 ＝ 中み に した。
+//   ボスでも ふつうの 敵でも 同じ きまり（前の「しくみの ある ボスで みんな オートなら 前の バッチリ」は やめた）。
+//   補助（強くする・弱くする・ねむり など）を 多く 使うのは 新しい「いろいろやろうぜ」（第110回 まで の バッチリの えらび方）。
+//   docs/plan-r111-tactics.md
+//   mode … 'aggressive' いちばん 大きな ダメージ（MPは 見ない）／'balanced' よく きく 技 ＋ 回復／
 //          'heal' HP 9わり いかの 仲間が いたら 回復を 先に（第106回 8わり → 9わり）（ほかは balanced と 同じ）／'savemp' とって おく MP を 切らさない／
 //          'legacy' 前の えらび方（mpWeight で MP を 重く 見る。じゅもんせつやく・敵の がわの うつし身）
 //   healAt … HP の わりあいが これ いか の 仲間を 回復する
 //   costK … ふつうの 戦いで ダメージ ÷ MP を 見る 強さ（MP は 最大MP との わりあい）
-//   hardMp … ボスなど 長い 戦い（fightWeight の hard）では MP を 前と 同じ 重さ（mpWeight）で 見る。
-//            （第3部の ボスは「完全オートでは 勝てない」ように 作って ある。ボスでも MP を どんどん 使うと 完全オートの 勝ちやすさが
-//             大きく 上がった〈docs/plan-r96-tactics.md〉ので、長い 戦いでは MP を 切らさない 前の 重さに した）
-//   buffs … バフ・ねむり などを 使う／debuffs … 敵を 弱く する 技も 使う
+//   hardMp … ボスなど 長い 戦い（fightWeight の hard）では MP を 前と 同じ 重さ（mpWeight）で 見る（長い 戦いで MP を 切らさない。
+//            docs/plan-r96-tactics.md）。ガンガンいこうぜ は MP を 気に しない ので なし
+//   support … 補助の 使い方。'none' 使わない／'few' 少なめ（ボス戦で 大事な 物だけ、切れて いる 時に。chooseKeySupport）／
+//             'many' 多く（buffs・debuffs。第110回 まで の バッチリ ＝ いろいろやろうぜ）
+//   buffs … バフ・ねむり などを 使う／debuffs … 敵を 弱く する 技も 使う（どちらも support 'many' と 前の えらび方）
 //   desc … 作戦を えらぶ 画面の 1行の せつめい（menu.js・battle.js）
 export const TACTICS = {
-  balanced: { name: 'バッチリがんばれ', desc: 'よく効く技を使いながら、強くする技・弱くする技・回復もする', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, buffs: true, debuffs: true },
-  aggressive: { name: 'ガンガンいこうぜ', desc: '回復しない。いちばん大きなダメージの攻撃だけ（弱点もねらう）。MPは気にしない', mode: 'aggressive', healAt: 0, mpWeight: 0, buffs: false },
-  heal: { name: 'いのちだいじに', desc: 'HPが9わり以下の仲間がいたら回復を先にする。ほかはバッチリがんばれと同じ', mode: 'heal', healAt: 0.9, mpWeight: 0.04, costK: 3, hardMp: true, buffs: true, debuffs: true, healFirst: true },
+  balanced: { name: 'バッチリがんばれ', desc: 'よく効く技で戦う。HP5わり以下で回復。強くする技などはボス戦で大事な物が切れた時だけ', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, support: 'few' },
+  aggressive: { name: 'ガンガンいこうぜ', desc: '回復も強くする技も使わない。いちばん大きなダメージの攻撃だけ（弱点もねらう）', mode: 'aggressive', healAt: 0, mpWeight: 0, support: 'none' },
+  heal: { name: 'いのちだいじに', desc: 'HPが9わり以下の仲間がいたら回復を先にする。ほかはバッチリがんばれと同じ', mode: 'heal', healAt: 0.9, mpWeight: 0.04, costK: 3, hardMp: true, support: 'few', healFirst: true },
+  // 第111回 A班: 新しい 作戦（第110回 まで の バッチリがんばれ と 同じ えらび方。強くする・弱くする 技を 多く 使う）
+  variety: { name: 'いろいろやろうぜ', desc: '強くする技・弱くする技・ねむらせる技などもまぜて戦う。HP5わり以下で回復', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, support: 'many', buffs: true, debuffs: true },
   // 第96回 T班: 新しい 作戦（MP を 切らさない）
-  savemp: { name: 'MPせつやく', desc: 'よく効く技の中で、MPがいちばん少ない技を使う。回復の分のMPはのこす', mode: 'savemp', healAt: 0.5, mpWeight: 0.04, buffs: true, debuffs: true },
-  nomp: { name: 'じゅもんせつやく', desc: 'MPをほとんど使わない', mode: 'legacy', healAt: 0.4, mpWeight: 0.5, buffs: false },
+  savemp: { name: 'MPせつやく', desc: '十分に効く技の中で、MPが少ない技を使う。回復の分のMPはのこす。ほかはバッチリと同じ', mode: 'savemp', healAt: 0.5, mpWeight: 0.04, support: 'few' },
+  nomp: { name: 'じゅもんせつやく', desc: 'MPをほとんど使わない。強くする技などは使わない', mode: 'legacy', healAt: 0.4, mpWeight: 0.5, support: 'none' },
   // なかま だけ: じぶんで コマンドを えらぶ（オートの ときは バッチリがんばれ）
-  manual: { name: 'めいれいさせろ', desc: '自分でコマンドを選ぶ（仲間だけ）', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, buffs: true, debuffs: true, manual: true },
+  manual: { name: 'めいれいさせろ', desc: '自分でコマンドを選ぶ（仲間だけ。オートの時はバッチリがんばれ）', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, support: 'few', manual: true },
 };
 // 第96回 T班: 前の 作戦（敵の がわで 仲間の AI を 使う うつし身〈鏡のうつし身・ノクトの影・ライバル・職業の 試練〉は 前の まま。ボスの 強さを かえない）
 export const LEGACY_TACTICS = {
@@ -103,13 +108,14 @@ export function tacticsItemHtml(x) {
 }
 // 知らない キー（古い セーブ・新しい サーバーで 足した キー）は バッチリがんばれ
 export const isTactic = (k) => typeof k === 'string' && Object.hasOwn(TACTICS, k);
+// 第111回 A班: ボスでも ふつうの 敵でも 同じ 作戦（第96回 T班 第2便の「しくみの ある ボスで みんな オート なら どの 作戦でも 前の
+//   バッチリがんばれ」は やめた。家族の 声「ふつうの 敵と ボスで ふるまいが ちがいすぎる」）。b は 前の 呼び方の ため のこす
 export function tacticsOf(c, b = null) {
   if (c?.mirrorOf || c?.mimic) return (typeof c.tactics === 'string' && Object.hasOwn(LEGACY_TACTICS, c.tactics)) ? LEGACY_TACTICS[c.tactics] : LEGACY_TACTICS.balanced;
-  // 第96回 T班 第2便: しくみの ある ボスで みんな オート（人が 1人も 自分で えらんで いない）の 時は、どの 作戦でも 前の バッチリがんばれ
-  if (b && c?.side === 'ally' && mechBoss(b) && !someoneChooses(b)) return LEGACY_TACTICS.balanced;
   return isTactic(c?.tactics) ? TACTICS[c.tactics] : TACTICS.balanced;
 }
 // 第96回 T班 第2便: しくみの ある ボスの 戦いか（「しくみを 知らないと 勝てない」ように 強さを 合わせた ボス）
+//   第111回 A班: 作戦は かえなく なった（tacticsOf）。見分けだけ のこす（テスト・これからの しくみ）
 //   第3部の ボスの 状態（battle-c9a.js の c9aAfter が 見る しるしと 同じ）・前ぶれの しるしを 全員に 出す ボス（b.tellAll）・
 //   これから 作る ボスは b.mechBoss = true を 立てるか、MECH_BOSS_KEYS に その ボスの 状態の キーを 足す
 //   ヒントの 3だんが ある ボス（BOSS_HINTS。第6〜8章の ボスは その 戦いの はじめの 魔物の しゅるいで 見る）も 入れる
@@ -226,7 +232,27 @@ function pickFoe(b, foes) {
 }
 
 // ───────────── サポートなかま・オート ─────────────
+// 第111回 A班: ガンガンいこうぜ は 回復・生き返らせる・治す・補助（強くする・弱くする・ねむり など）を 一切 使わない。
+//   しくみの 計画（砂・大波・星の塔・章ごとの ボス など。decideAllyCore の はじめ）が そういう 技を かえした 時も、攻撃に かえる
+//   （身を 守る・しくみの 道具・しくみの 技〈そのほか の 技〉は そのまま。isSupportCmd）
 export function decideAlly(b, c) {
+  const cmd = decideAllyCore(b, c);
+  const tac = tacticsOf(c, b);
+  if (tac.mode !== 'aggressive' || !isSupportCmd(cmd)) return cmd;
+  const foes = b.aliveEnemies().filter((f) => !(b.knowsMirage && f.clone) && !f.burrow);
+  return foes.length ? chooseAttack(b, c, tac, foes) : { type: 'defend' };
+}
+// 回復・生き返らせる・治す・MP・補助（強くする・弱くする・ねむり・消す など）の 技か（ガンガンいこうぜ が 使わない 物。攻撃の 技は ちがう）
+const SUPPORT_TYPES = new Set(['heal', 'revive', 'reviveAll', 'cure', 'mpHeal', 'regen', 'buff', 'debuff', 'status', 'dispel', 'charge', 'cover', 'veil', 'veilCharge', 'reflect', 'stance', 'overtime', 'atbSet']);
+export function isSupportCmd(cmd) {
+  if (!cmd || cmd.type !== 'ability' || isAttackCmd(cmd)) return false;
+  const a = ABILITIES[cmd.id];
+  if (!a) return false;
+  const parts = a.effect?.type === 'multi' ? a.effect.parts || [] : [a.effect || {}];
+  return parts.some((p) => SUPPORT_TYPES.has(p?.type));
+}
+
+function decideAllyCore(b, c) {
   const tac = tacticsOf(c, b);
   const allies = b.aliveAllies();
   const dead = b.allies.filter((x) => !x.alive && !x.fled);
@@ -256,7 +282,8 @@ export function decideAlly(b, c) {
   const mine = paced ? usable(b, c).filter((x) => saveOk(b, c, x.id)) : usable(b, c);
   // 第96回 T班 第3便（家族の 声「ガンガンいこうぜは 回復しない。攻撃オンリー」）: ガンガンは 攻撃だけ
   //   回復・生き返らせる・治す・守る・MP を ためる・消す 技は えらばない。職業ごとの 計画（…Plan）も 攻撃の 答えだけ 通す（isAttackCmd）
-  //   （しくみの ある ボスで みんな オートの 時は tacticsOf が 前の バッチリを かえす ので、ここには 来ない）
+  //   第111回 A班: ボスでも 同じ（前は しくみの ある ボスで みんな オートの 時は 前の バッチリに なって いた）。
+  //   しくみの 計画（この 上の burrowPlan など）が かえした 補助も decideAlly が 攻撃に かえる
   const atkOnly = tac.mode === 'aggressive';
   const only = (cmd) => (atkOnly && cmd && !isAttackCmd(cmd) ? null : cmd);
 
@@ -349,8 +376,10 @@ export function decideAlly(b, c) {
   const telegraphing = b.aliveEnemies().some((f) => f.telegraph && !(b.ignoreBurrow && f.burrow) && !waveIgnored(b, f) && !labIgnored(b, f));
   if (telegraphing && !atkOnly && c.hp / c.maxHp < 0.6 && b.rng.chance(0.75)) return { type: 'defend' };
   // 第38回 C: バフは 3回行動の あいだだけ。大わざの 前に、みんなの 守備力を 上げる 技（切れている・あと1回 の 人が 半分 いじょう）
+  // 第111回 A班: 補助 少なめ（バッチリ など）も ボス戦の 大わざの 前は 同じ（ふつうの 敵には 使わない）
   const quiet = tokeiQuiet(b);
-  if (telegraphing && tac.buffs && !quiet) {
+  const few = tac.support === 'few' && !!b.boss;
+  if (telegraphing && (tac.buffs || few) && !quiet) {
     const guard = mine.find(({ a }) => a.target === 'allies' && prim(a).type === 'buff' && (prim(a).stats || [prim(a).stat]).includes('def'));
     const need = allies.filter((x) => !x.buffs.def || (Number.isFinite(x.buffs.def.left) && x.buffs.def.left <= 1));
     if (guard && need.length >= Math.ceil(allies.length / 2) && b.rng.chance(GUARD_BUFF_CHANCE)) return { type: 'ability', id: guard.id };
@@ -388,6 +417,12 @@ export function decideAlly(b, c) {
     //   b.noAutoDebuff … 計算の かかし（tools/sim-jobs.mjs。職業の 強さの 物さしを 前と そろえる）
     const deb = tac.debuffs && !quiet && !b.boss && !b.noAutoDebuff ? chooseDebuff(b, c, foes, mine) : null;
     if (deb) return deb;
+  }
+  // 6.1) 第111回 A班: 補助 少なめ（バッチリがんばれ・いのちだいじに・MPせつやく・めいれいさせろ の オート）… ボス戦で 大事な 物だけ、
+  //   切れて いる 時に（ふつうの 敵には 使わない。chooseKeySupport）
+  if (few && !quiet) {
+    const key = chooseKeySupport(b, c, allies, foes, mine);
+    if (key) return key;
   }
   // てきが おおい ときは ねむらせたり こんらんさせたり
   if (tac.buffs && !b.boss && foes.length >= 3 && fw.hard && fw.rounds >= FIGHT_STATUS_ROUNDS && b.rng.chance(0.2)) {
@@ -597,6 +632,50 @@ function chooseDebuff(b, c, foes, mine) {
     if (a.target === 'enemies' && pool.length < Math.ceil(foes.length / 2)) continue;
     const t = pool.slice().sort((x, y) => (y.boss - x.boss) || (y.hp - x.hp))[0];
     return b.rng.chance(DEBUFF_CHANCE) ? { type: 'ability', id, target: t.id } : null;
+  }
+  return null;
+}
+
+// 第111回 A班: 補助 少なめ の 作戦（support 'few'）の 大事な 補助。ボス戦だけ・切れて いる 時だけ（かけて ある 間は かけなおさない）。
+//   それぞれ 1つ まで: ① みんなの 守り（スクルト など。半分 いじょうが かかって いない）② いちばん 強い 攻め手の 攻撃（バイキルト など。
+//   仲間に かける 技が ない 人は 自分の 攻撃の 強化）
+//   ③ ボスを 弱く する 技（守り → 攻撃 → ほかの じゅん。ボスに こちらの 弱く する 技が 何も かかって いない 時）。
+//   1回の 番で ためす わりあいは KEY_SUPPORT_CHANCE（ねらい: 1つの ボス戦の 行動の うち 補助は 1〜2わり。docs/plan-r111-tactics.md）
+//   ねむり・こんらん・じわじわ回復・番を 早める・ためる・すばやさ・魔力 などは 使わない（いろいろやろうぜ が 使う）
+export const KEY_SUPPORT_CHANCE = 0.4;
+const KEY_DEBUFF_ORDER = ['def', 'atk', 'mag', 'agi'];
+function chooseKeySupport(b, c, allies, foes, mine) {
+  const rng = b.rng;
+  const stat = (a) => prim(a).stats || [prim(a).stat];
+  const buff = (a) => prim(a).type === 'buff';
+  // ① みんなの 守り（いちばん 強く 守る 技。みんなに かける 技が ない 人は 1人に かける 技を 守りの 弱い 人に）
+  const strong = (x, y) => (prim(y.a).mult || 1) - (prim(x.a).mult || 1);
+  const guard = mine.filter(({ a }) => buff(a) && a.target === 'allies' && stat(a).includes('def')).sort(strong)[0];
+  if (guard && allies.filter((x) => !x.buffs?.def).length >= Math.ceil(allies.length / 2) && rng.chance(KEY_SUPPORT_CHANCE)) return { type: 'ability', id: guard.id };
+  const guard1 = !guard && mine.filter(({ a }) => buff(a) && a.target === 'ally' && stat(a).includes('def')).sort(strong)[0];
+  if (guard1) {
+    const t = allies.filter((x) => !x.buffs?.def).sort((x, y) => x.dfn - y.dfn)[0];
+    if (t && rng.chance(KEY_SUPPORT_CHANCE)) return { type: 'ability', id: guard1.id, target: t.id };
+  }
+  // ② 攻撃の 強化（みんな か 1人）
+  const pumpAll = mine.find(({ a }) => buff(a) && a.target === 'allies' && stat(a).includes('atk'));
+  if (pumpAll && allies.filter((x) => !x.buffs?.atk).length >= Math.ceil(allies.length / 2) && rng.chance(KEY_SUPPORT_CHANCE)) return { type: 'ability', id: pumpAll.id };
+  const pump = mine.find(({ a }) => buff(a) && a.target === 'ally' && stat(a).includes('atk'));
+  if (pump) {
+    const t = allies.slice().sort((x, y) => y.atk - x.atk)[0];
+    if (t && !t.buffs?.atk && t.atk > 25 && rng.chance(KEY_SUPPORT_CHANCE)) return { type: 'ability', id: pump.id, target: t.id };
+  }
+  //   自分の 攻撃の 強化（ひとりで 戦う 人・攻め手の 職業。仲間に かける 技が ない 時）
+  const pumpSelf = !pumpAll && !pump && mine.find(({ a }) => buff(a) && a.target === 'self' && stat(a).includes('atk'));
+  if (pumpSelf && !c.buffs?.atk && c.atk > 25 && rng.chance(KEY_SUPPORT_CHANCE)) return { type: 'ability', id: pumpSelf.id };
+  // ③ ボスを 弱く する（b.noAutoDebuff … 計算の かかし。tools/sim-jobs.mjs）
+  if (b.noAutoDebuff) return null;
+  //   （ねらうのは いちばん 大きな 敵 1体だけ〈ボスの しるしの ある 敵が 先。strongestFoe〉。もう 何か かかって いれば かけない）
+  const boss = strongestFoe(foes);
+  if (!boss || boss.hp / boss.maxHp <= 0.25 || (boss.resist?.debuff ?? 1) <= 0 || Object.keys(boss.debuffs || {}).length) return null;
+  for (const st of KEY_DEBUFF_ORDER) {
+    const d = mine.find(({ a }) => prim(a).type === 'debuff' && prim(a).stat === st && ['enemy', 'group', 'enemies'].includes(a.target));
+    if (d) return rng.chance(KEY_SUPPORT_CHANCE) ? { type: 'ability', id: d.id, target: boss.id } : null;
   }
   return null;
 }

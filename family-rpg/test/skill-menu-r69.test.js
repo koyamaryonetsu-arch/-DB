@@ -164,7 +164,8 @@ test('使う技を選ぶ（第71回で 2つに）: 前の「使わない」は �
   assert.deepEqual(me.autoOff, ['mera'], 'オートで 使わない');
   assert.deepEqual(pub(me).cmdOff, ['mera'], '前からの 人（cmdOff が ない）は autoOff が 命令の 一覧にも きく');
   assert.ok(!pub(me).cmdOff.includes('hyado'));
-  assert.equal(pub(me).autoOff, undefined, 'autoOff は クライアントに おくらない（AIだけ）');
+  // 第111回 A班: 戦いの 技の 一覧に「オート×」の 印を 出す ので、autoOff も クライアントに おくる（えらぶのは 今も AIだけ）
+  assert.deepEqual(pub(me).autoOff, ['mera'], 'autoOff は 印の ために おくる');
   // 全部使う（戦いの あと）: つぎの 戦いでは みんな 出る
   for (const e of ctx.battle.enemies) { e.hp = 0; e.alive = false; }
   ctx.battle.checkEnd();

@@ -206,6 +206,17 @@ export function favKeyHint(touch = false, on = false) {
   return `${touch ? '長おし' : 'Y'}：${on ? 'はずす' : 'お気に入り'}`;
 }
 
+// 第111回 A班: 戦いの 技の 一覧の「オートで 使わない」の 印・せつめいの ボタンと、ボタンの 下の ひとこと（どう おせば 切りかわるか）
+//   スマホ: ボタンを タップ / コントローラー: L2・R2 / キーボード: O キー
+export const AUTO_OFF_TAG = 'オート×';
+export const AUTO_OFF_TITLE = 'オートで使わない';
+export const AUTO_OFF_BTN = 'オート×使わない';
+export const AUTO_ON_BTN = 'オート○使う';
+export function autoKeyHint(touch = false, pad = false) {
+  if (pad) return 'L2・R2：オート';
+  return touch ? 'タップ：オート' : 'Oキー：オート';
+}
+
 // 道具の せつめい（戦いの 中）
 export function battleItemText(id, { touch = false } = {}) {
   const it = ITEMS[id];

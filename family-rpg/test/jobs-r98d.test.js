@@ -352,8 +352,10 @@ test('第98回 K4: オート（その 職業の 技を 持つ 人だけ・ボス
   const or = count('otenki_shihan', 'balanced', (b, u) => { u.mp = 999; b.weather = { kind: 'rain', side: 'ally', left: 9 }; });
   assert.ok((or.ot_amatsubu || 0) > 30 && !or.otenki_shihan_sig, JSON.stringify(or));
   // 等価交かんの大魔道士: となえて いない 時に とうか交かん・ガンガンでは 補助なので えらばない（第96回の きまり）
-  const t = count('touka_madoushi', 'balanced', (b, u) => { u.mp = 999; u.hp = u.maxHp; delete u.r85aChant; });
-  assert.ok((t.tk_touka || 0) > 20, JSON.stringify(t));
+  // 第111回 A班: 1回の 番で 35% なので 回数を ふやして はかる（60回で 20回 より 多く は 運しだい だった。バッチリの 補助の
+  //   えらび方が かわって 乱数の ならびが かわり 15回に なった）。200回で 25% いじょう
+  const t = count('touka_madoushi', 'balanced', (b, u) => { u.mp = 999; u.hp = u.maxHp; delete u.r85aChant; }, 200);
+  assert.ok((t.tk_touka || 0) >= 50, JSON.stringify(t));
   const ta = count('touka_madoushi', 'aggressive', (b, u) => { u.mp = 999; u.hp = u.maxHp; delete u.r85aChant; });
   assert.equal(ta.tk_touka || 0, 0, JSON.stringify(ta));
   // となえて いれば 大砲（ドラまたと おなじ r85aPlan）
