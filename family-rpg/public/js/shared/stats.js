@@ -23,7 +23,7 @@ import { autoQuick } from './data/quick-item.js';
 import { tierMp } from './skill-tier.js';
 // 第38回 B: 超級職からの 職業レベルの 上限（職業の試練）と Lv11〜 の 強さ
 import { jobLevelCap } from './data/job-trials.js';
-// 第110回 P班: 職業レベルの ボーナス（技を 覚えない レベルアップで のびる 物に +1%。ランク・系統で 効く。job-bonus.js）
+// 第110回 P班: 職業レベルの ボーナス（技を 覚えない レベルアップで のびる 物に +1%。第112回: マスター前は その 職業の 時だけ・マスター後は いつでも。job-bonus.js）
 import { jobBonus, hiddenBonus, GROW_STATS } from './job-bonus.js';
 // 第51回 F: 幻の職業の やりこみの 条件（data/phantom.js）
 import { phantomCondsMet } from './data/phantom.js';

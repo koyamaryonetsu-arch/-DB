@@ -7,7 +7,7 @@
 import { ITEMS } from '../data/items.js';
 import { MONSTERS } from '../data/monsters.js';
 import { MONSTER_FRIENDS, ROSTER_MAX, monsterLevelCap } from '../data/companions.js';
-import { JOBS } from '../data/jobs.js';
+import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js';
 import { jobLevelCap } from '../data/job-trials.js';
 import { VEHICLES, cleanVehicles } from '../data/vehicles.js';
 import { PRIZES, MEDAL_REWARDS, prizesFor, medalRewardOpen } from '../data/casino.js';
@@ -18,6 +18,8 @@ import {
 } from '../stats.js';
 import { ensureCompanions, ensureStorage, companionOf, addMonsterCompanion, afterRosterChange, partyOf, STORAGE_MAX } from './party.js';
 import { jobLabel } from '../job-label.js';
+// 第112回 B班: 職業Lv で ふえた ボーナスの 文（修行の書）
+import { jobUpBonus } from './growth.js';
 
 // ───────────── NEW の しるし ─────────────
 const SEEN_MAX = 400;
@@ -155,7 +157,14 @@ export function usePrizeItem(world, s, id, target, reply) {
       removeItem(c, id, 1);
       const ups = gainJobBattles(target, eff.n);
       const lines = [`${used}`, `${target.name}の${jn}の修行が${eff.n}回分すすんだ！`];
-      if (ups.length) lines.push(`${jn}のレベルが${ups[ups.length - 1].lv}になった！`);
+      if (ups.length) {
+        const to = ups[ups.length - 1].lv;
+        lines.push(`${jn}のレベルが${to}になった！`);
+        // 第112回 B班: ふえた ボーナス・マスター
+        const bb = jobUpBonus(target.job, ups[0].lv - 1, to, jn);
+        if (bb.line) lines.push(bb.line);
+        if (ups.some((u) => u.lv === JOB_MAX_LEVEL)) lines.push(`★ ${target.name}は${jn}をマスターした！${bb.master ? `\n${bb.master}` : ''}`);
+      }
       if (ups.some((u) => u.learned?.length)) lines.push(`${target.name}は新しい技を覚えた！`);
       return reply(true, lines.join('\n'));
     }

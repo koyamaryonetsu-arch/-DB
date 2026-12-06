@@ -25,6 +25,8 @@ export function resultKind(line) {
   const g = growthParts(s);
   if (g) return g.level ? 'level' : 'job';
   if (/^覚えた：/.test(s)) return 'learn';
+  // 第112回 B班: 職業Lv で ふえた ボーナス（world/growth.js の jobUpBonus）
+  if (/^ボーナス：/.test(s)) return 'learn';
   // まえの 版の 行（1レベルずつ）
   if (/職業レベルが\d+に上がった/.test(s)) return 'job';
   if (/のレベルが\d+に上がった/.test(s)) return 'level';

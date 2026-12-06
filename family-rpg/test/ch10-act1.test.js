@@ -270,7 +270,8 @@ for (const order of ['red', 'green']) {
 }
 
 test('家族 2人が 赤と 緑に 分かれて 同時に（それぞれ 自分の 物語・本当の 戦い）', { timeout: 1500000 }, async () => withOld(OLD10, async () => {
-  const world = fixedWorld(9423);
+  // 第112回 B班: たね 9423 → 9424（マスターした 職業の ボーナスが どの 職業でも 効く ように なり、9423 では はじめの 完全オートで 科学者に 勝った。9424〜9429 の 6つで 負けは 9424・9428・9429）
+  const world = fixedWorld(9424);
   const A = await family(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
   const B = await family(world, 'ナギ', ['ママ', 'リン', 'ケン']);
   for (const P of [A, B]) P.c.flags.c10_start = true;

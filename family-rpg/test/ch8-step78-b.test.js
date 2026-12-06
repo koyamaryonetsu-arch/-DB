@@ -296,7 +296,9 @@ test('守りぬく: ともしび（動かない 味方）・やみの風は た�
   w2.c8w.acts = windConf(w2).winActs;
   turn(b, w2);
   assert.equal(w2.telegraph, 'm8t_dawn');
-  runTo(b, 10000);
+  // 第112回 B班: 10 → 20秒（マスターした 職業の ボーナスが いつも 効く ように なり、味方の 番が 先に たまって、
+  //   やみの風の 夜明けの 番が 6.5秒 → 11.2秒 に なった。きまりは 同じ）
+  runTo(b, 20000);
   assert.equal(b.result.outcome, 'win');
   // ともしびが 消えた
   b = battle('guard');
