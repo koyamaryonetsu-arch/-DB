@@ -7,15 +7,15 @@
 //
 // 洞窟の マップ ID: tm_<seed36>_<lv>_<o|s><x>x<y>_<階>（たとえば tm_k3f9a2_3_o120x45_2）
 //   ID だけで 洞窟が つくれる（サーバーと 画面で おなじ 形。とちゅうで ログインしなおしても おなじ 洞窟）
-import { MONSTERS } from './monsters.js?v=739a40ff9572';
-import { ITEMS, SLOTS } from './items.js?v=739a40ff9572';
-import { ENCOUNTER_TABLES, ZONE_BG } from './encounters.js?v=739a40ff9572';
-import { makeRng } from '../rng.js?v=739a40ff9572';
-import { REWARD_GOLD_RATE } from './difficulty.js?v=739a40ff9572';
-import { tmGearRank, pickTmGear, luckyShoesRate, LUCKY_SHOES, TM_RARE_LV_CAP } from './rare-loot.js?v=739a40ff9572';
-import { curveK } from './tm-curve.js?v=739a40ff9572';
+import { MONSTERS } from './monsters.js?v=4308a04cbc9e';
+import { ITEMS, SLOTS } from './items.js?v=4308a04cbc9e';
+import { ENCOUNTER_TABLES, ZONE_BG } from './encounters.js?v=4308a04cbc9e';
+import { makeRng } from '../rng.js?v=4308a04cbc9e';
+import { REWARD_GOLD_RATE } from './difficulty.js?v=4308a04cbc9e';
+import { tmGearRank, pickTmGear, luckyShoesRate, LUCKY_SHOES, TM_RARE_LV_CAP } from './rare-loot.js?v=4308a04cbc9e';
+import { curveK } from './tm-curve.js?v=4308a04cbc9e';
 // 第88回 G4班: 作品の 名品が まれに（data/gacha-r88.js）
-import { r88TmLoot } from './gacha-r88.js?v=739a40ff9572';
+import { r88TmLoot } from './gacha-r88.js?v=4308a04cbc9e';
 
 export const TM_MAX = 20; // 持てる 地図の 数
 // 第75回: 地図が いっぱいの ときに 手に入れた 地図は「あずかり」（c.tmPending）に 入れて、どれを 捨てるか 家族に 聞く。
