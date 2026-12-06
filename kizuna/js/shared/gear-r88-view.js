@@ -1,13 +1,13 @@
 // 第88回: 作品を 思い出す 装備の せつめいの 文（装備の まど・くらべる まど・道具の せつめい。client/ui/info.js・equip-compare.js・menu.js）
 //   「作品の力：風の力+5（…）」「使う：…（1つの戦いで1回）」「そろい：七つの玉 3/7」
-import { ITEMS, baseItemId } from './data/items.js?v=08ee4eaba657';
-import { ABILITIES } from './data/abilities.js?v=08ee4eaba657';
-import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=08ee4eaba657';
-import { WORKS } from './data/works.js?v=08ee4eaba657';
-import { GRADES } from './data/items-r88-kit.js?v=08ee4eaba657';
-import { REBIRTH } from './data/items-alchemy.js?v=08ee4eaba657';
-import { fxText, fxShort } from './data/gear-fx.js?v=08ee4eaba657';
-import { innateFx, ownedSetIds, wornSetIds, itemReach, rebirthNeedText } from './gear-r88.js?v=08ee4eaba657';
+import { ITEMS, baseItemId } from './data/items.js?v=e1624143e31a';
+import { ABILITIES } from './data/abilities.js?v=e1624143e31a';
+import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=e1624143e31a';
+import { WORKS } from './data/works.js?v=e1624143e31a';
+import { GRADES } from './data/items-r88-kit.js?v=e1624143e31a';
+import { REBIRTH } from './data/items-alchemy.js?v=e1624143e31a';
+import { fxText, fxShort } from './data/gear-fx.js?v=e1624143e31a';
+import { innateFx, ownedSetIds, wornSetIds, itemReach, rebirthNeedText } from './gear-r88.js?v=e1624143e31a';
 
 const EL = { fire: '炎', ice: '氷', bolt: '雷', wind: '風', light: '光', dark: '闇' };
 const workIt = (id) => {
