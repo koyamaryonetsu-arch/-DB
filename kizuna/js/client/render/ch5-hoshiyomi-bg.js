@@ -5,7 +5,7 @@
 //   ランプの あたたかい 光。ゆかは 古い 木の ゆか（ランプの 光の わと 長い 影）
 // ・memory_deep（deco 'memory_deep'）… 4〜6階・ノクトの影の 広間: くらい むらさきの 中に われた 思い出の かけら・大きな 影。
 //   ゆかは 黒い 水の ような ゆか（光の わが うつる）
-import { mix } from './pixel.js?v=4308a04cbc9e';
+import { mix } from './pixel.js?v=b126202bf286';
 
 const BW = 256, BH = 144;
 

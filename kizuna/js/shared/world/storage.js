@@ -5,11 +5,11 @@
 //   ・あずけた 魔物は 戦わない・育たない。酒場の 配合の 親には なれる（world/breed.js。「あずかり中」の しるし）
 //   ・戦いの あとに 仲間が いっぱいの 時の「あずかり所へ送る」（world/farewell.js・scripts.js の 'befriend'）
 //   ・酒場で 人間の 仲間を さそう 時に いっぱいの 時の「あずかり所へ送る」（world/services.js の 'recruit' の store）
-import { MONSTERS } from '../data/monsters.js?v=4308a04cbc9e';
-import { ROSTER_MAX } from '../data/companions.js?v=4308a04cbc9e';
-import { SLOTS } from '../data/items.js?v=4308a04cbc9e';
-import { addItem, fullHeal } from '../stats.js?v=4308a04cbc9e';
-import { ensureCompanions, ensureStorage, storedOf, companionOf, afterRosterChange, STORAGE_MAX } from './party.js?v=4308a04cbc9e';
+import { MONSTERS } from '../data/monsters.js?v=b126202bf286';
+import { ROSTER_MAX } from '../data/companions.js?v=b126202bf286';
+import { SLOTS } from '../data/items.js?v=b126202bf286';
+import { addItem, fullHeal } from '../stats.js?v=b126202bf286';
+import { ensureCompanions, ensureStorage, storedOf, companionOf, afterRosterChange, STORAGE_MAX } from './party.js?v=b126202bf286';
 
 export const STORAGE_KEEPER = '魔物あずかり所のモモ';
 

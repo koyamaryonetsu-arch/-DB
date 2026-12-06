@@ -3,8 +3,8 @@
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ（ボスの 正体・先の 場面は 書かない）
 //   3回目は「仲間もつれて来い」… ひとりだけ（仲間 なし）では どちらも 勝てない 強さ（tools/sim-ch9.mjs の PARTY=solo）
 //   ここで mergeBossHints を よぶ（encounters-c9a.js が import する）。もう一度 いどむ 行き先（retry）は A班の 台本の id を A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=4308a04cbc9e';
-import { C9A_BATTLE } from '../maps/c9a-flags.js?v=4308a04cbc9e';
+import { mergeBossHints } from './boss-hints.js?v=b126202bf286';
+import { C9A_BATTLE } from '../maps/c9a-flags.js?v=b126202bf286';
 
 export const C9A_HINT_WHO = 'ノクト';
 // 第110回 M班: しくみを へらした 形に 合わせた（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
