@@ -6,20 +6,20 @@
 //   そろえる お金は 品の 数 × 1回の ねだん。売った・分解した 品は また 出る
 // ・竜神の ほこら … 七つの玉を ぜんぶ 持って くると「引きかえますか？」→ 7つが きえて 竜神の玉
 // ・試練の ごほうび … works.js の trialGift。一の試練を こえた 時（world/job-trials.js）と、もう こえて いる 人が 番人に 話した 時
-import { ITEMS, SLOTS, baseItemId } from '../data/items.js?v=05401ab724f7';
-import { WORKS, workName } from '../data/works.js?v=05401ab724f7';
-import { addItem, removeItem, itemCount } from '../stats.js?v=05401ab724f7';
-import { trialsCleared } from '../data/job-trials.js?v=05401ab724f7';
+import { ITEMS, SLOTS, baseItemId } from '../data/items.js?v=08ee4eaba657';
+import { WORKS, workName } from '../data/works.js?v=08ee4eaba657';
+import { addItem, removeItem, itemCount } from '../stats.js?v=08ee4eaba657';
+import { trialsCleared } from '../data/job-trials.js?v=08ee4eaba657';
 import {
   GACHA_PRICE, GACHA_PITY, GACHA_MEI_RATE, gachaWorks, gachaPool, gachaLeft, gachaPity, gachaOwned, rollGacha,
   ORB_PLACES, orbChestId, SEVEN_ORBS, RYUJIN_ORB, trialGiftOf, trialGiftFlag,
-} from '../data/gacha-r88.js?v=05401ab724f7';
+} from '../data/gacha-r88.js?v=08ee4eaba657';
 // 第88回 G9班: ドラゴンボールの 宝箱と 神龍の さいだん（world/shenron-r88.js。この ファイルの だいほんと いっしょに まぜる）
-import { SHENRON_SCRIPTS } from './shenron-r88.js?v=05401ab724f7';
+import { SHENRON_SCRIPTS } from './shenron-r88.js?v=08ee4eaba657';
 // 第88回 G12班: 3つの タリスマンと 聖はいの 水しょうの台（world/grail-r88.js）
-import { GRAIL_SCRIPTS } from './grail-r88.js?v=05401ab724f7';
+import { GRAIL_SCRIPTS } from './grail-r88.js?v=08ee4eaba657';
 // 第88回 G14班: 第5のせいれいのドレスの 氷の石の台（world/frozen-r88.js）
-import { FROZEN_SCRIPTS } from './frozen-r88.js?v=05401ab724f7';
+import { FROZEN_SCRIPTS } from './frozen-r88.js?v=08ee4eaba657';
 
 const GOLD_MAX = 9999999;
 

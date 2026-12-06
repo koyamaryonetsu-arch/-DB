@@ -1,10 +1,10 @@
 // フィールドを うろうろする モンスター（シンボル）
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=05401ab724f7';
-import { MONSTERS } from '../data/monsters.js?v=05401ab724f7';
-import { MAPS, isBlocked } from '../maps/index.js?v=05401ab724f7';
-import { NIGHT_ZONES, NIGHT_MORE } from '../data/night.js?v=05401ab724f7';
-import { cursedOn, CURSE_SPAWN, CURSE_SPAWN_MS, CURSE_CHASE } from './pyramid.js?v=05401ab724f7';
-import { LURE } from '../data/abilities-field27.js?v=05401ab724f7';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=08ee4eaba657';
+import { MONSTERS } from '../data/monsters.js?v=08ee4eaba657';
+import { MAPS, isBlocked } from '../maps/index.js?v=08ee4eaba657';
+import { NIGHT_ZONES, NIGHT_MORE } from '../data/night.js?v=08ee4eaba657';
+import { cursedOn, CURSE_SPAWN, CURSE_SPAWN_MS, CURSE_CHASE } from './pyramid.js?v=08ee4eaba657';
+import { LURE } from '../data/abilities-field27.js?v=08ee4eaba657';
 
 // 魔物よせ（マモノヨセ・魔物よせの笛。world/field27.js の s.lureUntil）が 効いている 人か
 const lured = (world, p) => p?.lureUntil > world.now();
