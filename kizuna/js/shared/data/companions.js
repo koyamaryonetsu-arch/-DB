@@ -10,55 +10,55 @@
 // resist: たいせい（しゅぞくの たいせいを つかう。ここに かけば うわがき）
 // gear:   装備できる 物（しゅぞくの けいの RACE_GEAR を うわがき。下の RACE_GEAR を 見てね）
 
-import { FRIENDS_CH2 } from './companions-ch2.js?v=256cd431df5e';
-import { FRIENDS_RARE } from './monsters-rare.js?v=256cd431df5e';
-import { FRIENDS_CH3 } from './companions-ch3.js?v=256cd431df5e';
-import { FRIENDS_R23, RECIPES_R23 } from './monsters-r23.js?v=256cd431df5e';
-import { FRIENDS_CH4 } from './companions-ch4.js?v=256cd431df5e';
-import { FRIENDS_CH5 } from './companions-ch5.js?v=256cd431df5e';
-import { FRIENDS_KUMOI } from './companions-kumoi.js?v=256cd431df5e';
-import { FRIENDS_HOSHIYOMI } from './companions-hoshiyomi.js?v=256cd431df5e';
-import { FRIENDS_EARTH } from './companions-earth.js?v=256cd431df5e';
-import { FRIENDS_PHANTOM } from './companions-phantom.js?v=256cd431df5e';
-import { FRIENDS_PAST } from './companions-past.js?v=256cd431df5e';
-import { FRIENDS_ROAD } from './companions-road.js?v=256cd431df5e';
-import { FRIENDS_TOKEI } from './companions-tokei.js?v=256cd431df5e';
-import { FRIENDS_TOKEI6 } from './companions-tokei6.js?v=256cd431df5e';
-import { FRIENDS_C7 } from './companions-c7.js?v=256cd431df5e';
-import { FRIENDS_C7S } from './companions-c7s.js?v=256cd431df5e';
-import { FRIENDS_C7I } from './companions-c7i.js?v=256cd431df5e';
-import { FRIENDS_C8A } from './companions-c8a.js?v=256cd431df5e';
-import { FRIENDS_C8B } from './companions-c8b.js?v=256cd431df5e';
-import { FRIENDS_C8C } from './companions-c8c.js?v=256cd431df5e';
-import { FRIENDS_C8R } from './companions-c8r.js?v=256cd431df5e';
-import { FRIENDS_C9A } from './companions-c9a.js?v=256cd431df5e';
-import { FRIENDS_C9B } from './companions-c9b.js?v=256cd431df5e';
-import { FRIENDS_C9C } from './companions-c9c.js?v=256cd431df5e';
-import { FRIENDS_C9D } from './companions-c9d.js?v=256cd431df5e';
-import { FRIENDS_C10A } from './companions-c10a.js?v=256cd431df5e';
+import { FRIENDS_CH2 } from './companions-ch2.js?v=8aec37d62db4';
+import { FRIENDS_RARE } from './monsters-rare.js?v=8aec37d62db4';
+import { FRIENDS_CH3 } from './companions-ch3.js?v=8aec37d62db4';
+import { FRIENDS_R23, RECIPES_R23 } from './monsters-r23.js?v=8aec37d62db4';
+import { FRIENDS_CH4 } from './companions-ch4.js?v=8aec37d62db4';
+import { FRIENDS_CH5 } from './companions-ch5.js?v=8aec37d62db4';
+import { FRIENDS_KUMOI } from './companions-kumoi.js?v=8aec37d62db4';
+import { FRIENDS_HOSHIYOMI } from './companions-hoshiyomi.js?v=8aec37d62db4';
+import { FRIENDS_EARTH } from './companions-earth.js?v=8aec37d62db4';
+import { FRIENDS_PHANTOM } from './companions-phantom.js?v=8aec37d62db4';
+import { FRIENDS_PAST } from './companions-past.js?v=8aec37d62db4';
+import { FRIENDS_ROAD } from './companions-road.js?v=8aec37d62db4';
+import { FRIENDS_TOKEI } from './companions-tokei.js?v=8aec37d62db4';
+import { FRIENDS_TOKEI6 } from './companions-tokei6.js?v=8aec37d62db4';
+import { FRIENDS_C7 } from './companions-c7.js?v=8aec37d62db4';
+import { FRIENDS_C7S } from './companions-c7s.js?v=8aec37d62db4';
+import { FRIENDS_C7I } from './companions-c7i.js?v=8aec37d62db4';
+import { FRIENDS_C8A } from './companions-c8a.js?v=8aec37d62db4';
+import { FRIENDS_C8B } from './companions-c8b.js?v=8aec37d62db4';
+import { FRIENDS_C8C } from './companions-c8c.js?v=8aec37d62db4';
+import { FRIENDS_C8R } from './companions-c8r.js?v=8aec37d62db4';
+import { FRIENDS_C9A } from './companions-c9a.js?v=8aec37d62db4';
+import { FRIENDS_C9B } from './companions-c9b.js?v=8aec37d62db4';
+import { FRIENDS_C9C } from './companions-c9c.js?v=8aec37d62db4';
+import { FRIENDS_C9D } from './companions-c9d.js?v=8aec37d62db4';
+import { FRIENDS_C10A } from './companions-c10a.js?v=8aec37d62db4';
 // 第95回 B班: 第3部 第2章 第2幕（companions-c10b.js）
-import { FRIENDS_C10B } from './companions-c10b.js?v=256cd431df5e';
+import { FRIENDS_C10B } from './companions-c10b.js?v=8aec37d62db4';
 // 第97回 B班: 第3部 第2章 第3幕（companions-c10c.js）
-import { FRIENDS_C10C } from './companions-c10c.js?v=256cd431df5e';
+import { FRIENDS_C10C } from './companions-c10c.js?v=8aec37d62db4';
 // 第101回 B班: 第3部 第3章 第1幕（companions-c11a.js）
-import { FRIENDS_C11A } from './companions-c11a.js?v=256cd431df5e';
+import { FRIENDS_C11A } from './companions-c11a.js?v=8aec37d62db4';
 // 第102回 B班: 第3部 第3章 第2幕（companions-c11b.js）
-import { FRIENDS_C11B } from './companions-c11b.js?v=256cd431df5e';
+import { FRIENDS_C11B } from './companions-c11b.js?v=8aec37d62db4';
 // 第103回 B班: 第3部 第3章 第3幕（companions-c11c.js）
-import { FRIENDS_C11C } from './companions-c11c.js?v=256cd431df5e';
+import { FRIENDS_C11C } from './companions-c11c.js?v=8aec37d62db4';
 // 第104回 B班: 第3部 第3章 第4幕（companions-c11d.js）
-import { FRIENDS_C11D } from './companions-c11d.js?v=256cd431df5e';
-import { FRIENDS_BOSS, MATERIAL_RECIPES, FOUR_RECIPES } from './monsters-boss.js?v=256cd431df5e';
+import { FRIENDS_C11D } from './companions-c11d.js?v=8aec37d62db4';
+import { FRIENDS_BOSS, MATERIAL_RECIPES, FOUR_RECIPES } from './monsters-boss.js?v=8aec37d62db4';
 // 第43回 A: やせいの 魔物の ランク（めずらしさ）の 表（tools/gen-monster-ranks.mjs が 作る）
-import { MONSTER_RANKS } from './monster-ranks.js?v=256cd431df5e';
+import { MONSTER_RANKS } from './monster-ranks.js?v=8aec37d62db4';
 // 第44回（ポケモン P1）: ポケモンの 魔物 19しゅ（配合と 進化。companions-pokemon.js）
-import { FRIENDS_POKEMON, RECIPES_POKEMON, MATERIAL_RECIPES_POKEMON } from './companions-pokemon.js?v=256cd431df5e';
+import { FRIENDS_POKEMON, RECIPES_POKEMON, MATERIAL_RECIPES_POKEMON } from './companions-pokemon.js?v=8aec37d62db4';
 // 第45回（ドラクエふう D1）: ドラクエふうの 魔物 11しゅ（配合だけ。companions-dqm.js）
-import { FRIENDS_DQM, RECIPES_DQM, MATERIAL_RECIPES_DQM } from './companions-dqm.js?v=256cd431df5e';
+import { FRIENDS_DQM, RECIPES_DQM, MATERIAL_RECIPES_DQM } from './companions-dqm.js?v=8aec37d62db4';
 // 第50回 D3: 景品で しか 会えない 魔物（monsters-prize.js）
-import { FRIENDS_PRIZE } from './monsters-prize.js?v=256cd431df5e';
+import { FRIENDS_PRIZE } from './monsters-prize.js?v=8aec37d62db4';
 // 第53回 A: 系統まぜ配合の 表（breed-mix.js）
-import { MIX_TABLE, mixKey } from './breed-mix.js?v=256cd431df5e';
+import { MIX_TABLE, mixKey } from './breed-mix.js?v=8aec37d62db4';
 
 export const MONSTER_FRIENDS = {
   pururin: {
@@ -486,12 +486,13 @@ export function rankIdx(sp, MONSTERS) {
 }
 export const rankOf = (sp, MONSTERS) => RANKS[rankIdx(sp, MONSTERS)];
 
-// レベルの 上限: ランク F で Lv70、ランクが 1つ上がるごとに +10（S で 130・SS で 140）、＋1 ごとに +1。max（stats.js の MAX_LEVEL。第40回から 150）は こえない
+// レベルの 上限: ランク F で Lv70、ランクが 1つ上がるごとに +10（S で 130・SS で 140）、＋1 ごとに +1。max（stats.js の MAX_LEVEL。第40回から 150・第111回 L班から 180）は こえない
 // 第35回より 前から いる 仲間（ranked が ない）は 今までどおり max まで（下がらない ように）
 // 第43回 A: 50＋5 → 70＋10。ランクが かわって 上限が 今の レベルより 下に なっても、今の レベルは 下げない（それより 上には 上がらない）
 export const LV_CAP_BASE = 70;
 export const LV_CAP_RANK = 10;
-export function monsterLevelCap(ch, MONSTERS, max = 150) {
+// 第111回 L班: max を わたさない 時（酒場の 画面 など）も stats.js の MAX_LEVEL（180）。stats.js は この ファイルを 読むので、ここでは 数で 書く（test/level-cap-r111.test.js で 同じかを 見る）
+export function monsterLevelCap(ch, MONSTERS, max = 180) {
   if (!ch?.species || !ch.ranked) return max;
   const cap = Math.max(1, Math.min(max, LV_CAP_BASE + LV_CAP_RANK * rankIdx(ch.species, MONSTERS) + Math.floor(ch.plus || 0)));
   return Math.max(cap, Math.min(max, Number.isFinite(ch.level) ? ch.level : 0));

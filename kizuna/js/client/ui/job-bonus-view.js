@@ -3,10 +3,10 @@
 //   ・その 職業の 時に 今 効いて いる ボーナス（ランク分・系統分。上限）
 //   ・次の 職業Lv で ふえる 物（技を 覚える レベルは「技を覚える」）
 //   スマホの たてでも 切れない ように 1つずつ 行を 分けて、行の 中は おり返す
-import { el } from './dom.js?v=256cd431df5e';
-import { JOBS, TIER_NAMES } from '../../shared/data/jobs.js?v=256cd431df5e';
-import { jobLevelCap, jobTopCap } from '../../shared/data/job-trials.js?v=256cd431df5e';
-import { growthOf, jobBonus, nextGrant, bonusName, fmtBonus, capOf, HIDDEN, GROW_STATS, HIDDEN_KEYS } from '../../shared/job-bonus.js?v=256cd431df5e';
+import { el } from './dom.js?v=8aec37d62db4';
+import { JOBS, TIER_NAMES } from '../../shared/data/jobs.js?v=8aec37d62db4';
+import { jobLevelCap, jobTopCap } from '../../shared/data/job-trials.js?v=8aec37d62db4';
+import { growthOf, jobBonus, nextGrant, bonusName, fmtBonus, capOf, HIDDEN, GROW_STATS, HIDDEN_KEYS } from '../../shared/job-bonus.js?v=8aec37d62db4';
 
 const CSS = `
 .jbv { margin: 0.5em 0; padding: 0.35em 0.5em; border: 1px dashed var(--muted, #888); border-radius: 6px; }
