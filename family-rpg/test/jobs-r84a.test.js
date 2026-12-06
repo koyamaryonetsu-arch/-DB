@@ -441,6 +441,10 @@ test('第84回 A の オート: 強い 敵には れい丸・ざこには 使わ
   };
   // ボス: れい丸の 技を 使う
   const boss = setup('makai_prince', { boss: true });
+  // 第111回 A班: バッチリがんばれ は ボス戦で 大事な 補助（攻撃の 強化・ボスを 弱く する）が 切れて いる 時に かける。
+  //   ここは 1つの 番を 何回も きめる だけ（かからない）ので、もう かかって いる 形で はかる（ai.js の chooseKeySupport）
+  boss.me.buffs.atk = { mult: 1.3, lv: 1, left: Infinity };
+  boss.b.enemies[0].debuffs.atk = { mult: 0.75, lv: 1, left: Infinity };
   assert.ok(count(boss) >= 8, 'ボスには れい丸');
   // まんたん（6発）なら ぜんぶ うつ 超・れい丸 も えらぶ・へって いると えらばない
   const picks = new Set();

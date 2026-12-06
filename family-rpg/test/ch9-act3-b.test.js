@@ -447,7 +447,9 @@ test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウ�
     const wins = know.filter((r) => r.outcome === 'win');
     const sec = wins.reduce((s, r) => s + r.seconds, 0) / wins.length;
     // 第110回 T班: 新しい 物さし（店の 品）で 4〜7分に 合わせた。★装備・少しの 回数では ぶれる ので 8分 まで
-    assert.ok(sec >= 150 && sec <= 480, `${boss} 長さ ${sec}秒`);
+    // 第111回 A班: バッチリがんばれ（補助 少なめ）で 3人組（trio2）が 長く なった（10回の へいきん 403 → 505秒・はじめの 5回 441 → 580秒。勝ちの 数は
+    //   かわらない）ので、trio2 は 10分 まで（docs/plan-r111-tactics.md）
+    assert.ok(sec >= 150 && sec <= (boss === 'trio2' ? 600 : 480), `${boss} 長さ ${sec}秒`);
     // 第92回 第3便: なぞ・砂・ポチッとねの 間は えらぶ 人を 待つ ので、えらぶのに 5びょう かかる 人も 勝てる
     const slow = [1, 2, 3, 4].map((s) => ch9Run(boss, LV9[boss], 'know', 9090 + s * 7919, { ...human, react: 5000 }));
     // 第101回 R1班 2便: ずっと 待つ 形（b.tellAll）なので 5秒の 人も 2秒と 同じ ように 勝てる（2/4 → 3/4）

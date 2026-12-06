@@ -79,6 +79,8 @@ import { sortByStdPower, favSection, mergeSectionOrder, moveInGrid } from '../..
 import { LEARN_VIEWS, LEARN_SECS, learnedKindTabs, learnedJobTabs, pickLearnTab, nextLearnTab } from '../../shared/skill-view.js';
 import { MENU_VIEWS, SIMPLE_NOTE, menuSimple, menuViewOf, simpleLearnGroups } from '../../shared/menu-view.js';
 import './r69-css.js';
+// 第111回 A班: 作戦の 技の 画面の タブ・全部使う／全部使わない の CSS
+import './r111-css.js';
 import { alchemyRow, alchemyUI, bindAlchemy } from './alchemy.js';
 import './r35-css.js';
 import { newsView } from './news.js';
@@ -2317,10 +2319,17 @@ export class FieldMenu {
   }
 
   // 2つの 画面の なかみ（kind: 'auto' … autoOff / 'cmd' … cmdOff）。主人公も 仲間（どの 作戦でも）も えらべる。フィールドで 使う 一覧には どちらも 出る
+  // 第111回 A班（家族の 声「使う技・使わない技で 全部オン・全部オフ」「技の 種類ごとにも」）: 一覧の 上に 2つの 段の ボタン
+  //   ① 全部の技 … 「全部使う」「全部使わない」（出す・出さない）。覚えた 技 ぜんぶ
+  //   ② 種類ごと … 「種類を選んで切りかえる」（種類で見る の 分け方〈呪文・特技 × 攻撃1体・回復・強くする など。shared/skill-view.js の
+  //      learnedKindTabs〉の 一覧から えらぶ。職業で見る の 時も 使える）と、「このタブを全部使う」「このタブを全部使わない」
+  //      （今 見えて いる タブ。右に タブの 名前を 出す）
+  //   その 下に 技 1つずつ。見方は 覚えた技と 同じ「種類で見る」「職業で見る」（Y・上の ボタン）。タブは L・R（コントローラー）・
+  //   左右（キーボード。コントローラーは 1画面）・Q・E・タップ。行は A・Enter・タップ
   skillOffView(key, kind = 'auto') {
     const g = this.game;
     const c = this.charOf(key) || g.me;
-    const box = el('div');
+    const box = el('div', { class: 'off-view' });
     const cmd = kind === 'cmd';
     const off = new Set(cmd ? cmdOffList(c) : Array.isArray(c.autoOff) ? c.autoOff : []);
     // 戦いで 使える 技だけ（ルーラなど フィールドだけの 技・きずな技は のぞく）
@@ -2334,7 +2343,7 @@ export class FieldMenu {
     });
     // 同じ 名前の どれかが「使わない（出さない）」なら「使わない（出さない）」と 出す
     const offNames = new Set([...off].map((id) => abilityFor(id, c)?.name).filter(Boolean));
-    const W = cmd ? { yes: '出す', no: '出さない', all: '全部出す', action: 'cmdSkill', field: 'cmdOff' } : { yes: '使う', no: '使わない', all: '全部使う', action: 'autoSkill', field: 'autoOff' };
+    const W = cmd ? { yes: '出す', no: '出さない', all: '全部出す', none: '全部出さない', action: 'cmdSkill', field: 'cmdOff' } : { yes: '使う', no: '使わない', all: '全部使う', none: '全部使わない', action: 'autoSkill', field: 'autoOff' };
     box.append(el('div', { class: 'gold small', text: cmd ? `${c.name}に命令する時、技の一覧に出す技` : `${c.name}がオートで使う技` }));
     if (!ids.length) {
       box.append(el('div', { class: 'muted', text: 'まだ技を覚えていない。' }));
@@ -2342,12 +2351,80 @@ export class FieldMenu {
       box.append(this.sub.root);
       return box;
     }
+    const isOff = (id) => off.has(id) || offNames.has(abilityFor(id, c)?.name);
+    const abs = (id) => abilityFor(id, c);
+    // 種類の 分け方（覚えた技の 種類で見る と 同じ。名前は「呪文・回復」の ように）
+    const secName = Object.fromEntries(LEARN_SECS);
+    const kindTabs = learnedKindTabs(ids, { abs, job: c.job }).map((t) => ({ ...t, label: `${secName[t.sec]}・${t.label}` }));
+    // 見方（種類で見る・職業で見る）と タブ（いちばん 前は すべて）。画面ごとに おぼえる（this.offState）
+    this.offState = this.offState || {};
+    const stt = this.offState[kind] || (this.offState[kind] = { view: 'kind', tab: 'every' });
+    const every = { key: 'every', label: 'すべて', ids };
+    const tabs = [every, ...(stt.view === 'job' ? learnedJobTabs(c, ids) : kindTabs)];
+    const cur = tabs.find((t) => t.key === stt.tab) || every;
+    const shown = cur.ids;
+    const remake = () => {
+      this.sfx('cursor');
+      this.showView(this.view, -1, 0);
+    };
+    const goTab = (d) => {
+      const i = tabs.indexOf(cur);
+      stt.tab = tabs[(i + d + tabs.length) % tabs.length].key;
+      remake();
+    };
+    const setView = (v) => {
+      if (v === stt.view) return;
+      stt.view = v;
+      stt.tab = 'every';
+      remake();
+    };
+    const tabBar = el('div', { class: 'item-tabs', role: 'tablist' },
+      ...Object.entries(LEARN_VIEWS).map(([v, label]) => el('button', {
+        class: `btn off-viewbtn ${stt.view === v ? 'on' : ''}`,
+        text: label,
+        onclick: (e) => { e.stopPropagation(); setView(v); },
+      })),
+      ...tabs.map((t) => el('button', {
+        class: `btn ${t.key === cur.key ? 'sel' : ''}`,
+        role: 'tab',
+        text: t.label,
+        onclick: (e) => {
+          e.stopPropagation();
+          if (t.key === cur.key) return;
+          stt.tab = t.key;
+          remake();
+        },
+      })));
+    // まとめて 切りかえる（同じ 名前の 技も いっしょ。サーバーの onMany・offMany。すべて を 使う／出す は 前と 同じ 'all'）
+    const applyMany = (list, on) => {
+      if (on && list === ids) {
+        this.setOffLocal(key, W.field, []);
+        g.net.send({ t: 'menu', action: W.action, key, op: 'all' });
+      } else {
+        const names = new Set(list.map((x) => abs(x)?.name));
+        const same = learnedAbilities(c).filter((x) => names.has(abs(x)?.name));
+        const next = on ? [...off].filter((x) => !same.includes(x)) : [...new Set([...off, ...same])];
+        this.setOffLocal(key, W.field, next);
+        g.net.send({ t: 'menu', action: W.action, key, op: on ? 'onMany' : 'offMany', ids: list });
+      }
+    };
+    const offCount = (list) => list.filter(isOff).length;
+    const tally = (list) => `${W.no} ${offCount(list)}/${list.length}`;
     const st = powStats(c);
     const items = [
-      { label: W.all, value: '__all', disabled: !off.size },
-      ...ids.map((id) => {
-        const a = abilityFor(id, c);
-        const no = off.has(id) || offNames.has(a.name);
+      { header: true, label: '全部の技', cls: 'off-hdr' },
+      { label: W.all, value: '__allOn', right: 'すべて', cls: 'off-all', disabled: !offCount(ids) },
+      { label: W.none, value: '__allOff', right: 'すべて', cls: 'off-all', disabled: offCount(ids) === ids.length },
+      { header: true, label: '種類ごと', cls: 'off-hdr' },
+      { label: '種類を選んで切りかえる', value: '__kind', right: '▶', cls: 'off-all' },
+      ...(cur === every ? [] : [
+        { label: `このタブを${W.all}`, value: '__tabOn', right: cur.label, cls: 'off-all off-tab', disabled: !offCount(shown) },
+        { label: `このタブを${W.none}`, value: '__tabOff', right: cur.label, cls: 'off-all off-tab', disabled: offCount(shown) === shown.length },
+      ]),
+      { header: true, label: `1つずつ（${cur.label}）`, cls: 'off-hdr' },
+      ...shown.map((id) => {
+        const a = abs(id);
+        const no = isOff(id);
         // MPと 威力の 目安（今の 魔力で。強いか 弱いか わかる ように。第50回 N1）
         const mp = a.effect?.type === 'mahouken' ? '' : `MP${mpCost(c, id)}`;
         const pw = skillPowerLine(id, c, { st });
@@ -2363,24 +2440,45 @@ export class FieldMenu {
     ];
     const m = this.mkSub({
       items,
-      onSelect: (it) => {
-        if (it.value === '__all') {
-          this.setOffLocal(key, W.field, []);
-          g.net.send({ t: 'menu', action: W.action, key, op: 'all' });
+      onSide: goTab,
+      onTab: goTab,
+      // Y（コントローラー・キーボード）… 見方（種類で見る ⇔ 職業で見る）
+      onY: () => setView(stt.view === 'job' ? 'kind' : 'job'),
+      onSelect: async (it) => {
+        const v = it.value;
+        if (v === '__allOn' || v === '__allOff') applyMany(ids, v === '__allOn');
+        else if (v === '__tabOn' || v === '__tabOff') applyMany(shown, v === '__tabOn');
+        else if (v === '__kind') {
+          // 種類の 一覧から えらぶ → 全部使う／全部使わない（見方に よらない）
+          this.sub.blur();
+          const k = await this.pick(cmd ? '命令の一覧に出すか、種類を選ぶ' : 'オートで使うか、種類を選ぶ', [
+            ...kindTabs.map((t) => ({ label: t.label, value: t.key, right: tally(t.ids) })),
+            { label: 'やめる', value: null },
+          ]);
+          const t = kindTabs.find((x) => x.key === k);
+          const how = t && await this.pick(`${t.label}（${t.ids.length}こ）`, [
+            { label: `${t.label}を${W.all}`, value: 'on', disabled: !offCount(t.ids) },
+            { label: `${t.label}を${W.none}`, value: 'off', disabled: offCount(t.ids) === t.ids.length },
+            { label: 'やめる', value: null },
+          ]);
+          if (t && how) applyMany(t.ids, how === 'on');
         } else {
-          const nm = abilityFor(it.value, c)?.name;
-          const same = learnedAbilities(c).filter((x) => abilityFor(x, c)?.name === nm);
-          const no = off.has(it.value) || offNames.has(nm);
+          const nm = abs(v)?.name;
+          const same = learnedAbilities(c).filter((x) => abs(x)?.name === nm);
+          const no = off.has(v) || offNames.has(nm);
           const next = no ? [...off].filter((x) => !same.includes(x)) : [...new Set([...off, ...same])];
           this.setOffLocal(key, W.field, next);
-          g.net.send({ t: 'menu', action: W.action, key, id: it.value, op: no ? 'on' : 'off' });
+          g.net.send({ t: 'menu', action: W.action, key, id: v, op: no ? 'on' : 'off' });
         }
         this.redraw();
       },
     });
-    box.append(m.root, el('div', { class: 'detail', text: cmd
-      ? '選ぶたびに「出す／出さない」が切りかわる。\n「出さない」にした技は、自分で命令する時（主人公・「めいれいさせろ」の仲間）に、戦いの技の一覧に出ない。オートで使うかは「オートで使う技を選ぶ」で決める。フィールドで使う時は出る。\n呪文・技のメニューで技を選んでも切りかえられる。「全部出す」で元にもどる。'
-      : '選ぶたびに「使う／使わない」が切りかわる。\n「使わない」にした技は、オートや作戦で戦う時に使わない。自分で命令する時の技の一覧には出る（出さない技は「命令で出す技を選ぶ」で決める）。「全部使う」で元にもどる。' }));
+    // 操作の ヒント（コントローラー・キーボード・タッチ）
+    const hint = el('div', { class: 'tab-hint', text: g.input.pad?.on ? 'コントローラー：L・Rでタブ・Yで見方・左右で1画面' : g.input.touch ? 'タブ・見方のボタンをタップ' : '◀ ▶（左右）でタブ・Yキーで見方を切りかえ' });
+    box.append(tabBar, hint, m.root, el('div', { class: 'detail', text: cmd
+      ? `選ぶたびに「出す／出さない」が切りかわる。\n「出さない」にした技は、自分で命令する時（主人公・「めいれいさせろ」の仲間）に、戦いの技の一覧に出ない。オートで使うかは「オートで使う技を選ぶ」で決める。フィールドで使う時は出る。\n呪文・技のメニューで技を選んでも切りかえられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切りかえる」は選んだ種類の技、「このタブを…」は右に出ているタブの技。`
+      : `選ぶたびに「使う／使わない」が切りかわる。\n「使わない」にした技は、オートや作戦で戦う時に使わない。自分で命令する時の技の一覧には出る（出さない技は「命令で出す技を選ぶ」で決める）。戦いの技の一覧でも切りかえられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切りかえる」は選んだ種類の技、「このタブを…」は右に出ているタブの技。` }));
+    requestAnimationFrame(() => tabBar.querySelector('.btn.sel')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
     return box;
   }
 

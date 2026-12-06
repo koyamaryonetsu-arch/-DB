@@ -15,6 +15,8 @@ const KEYMAP = {
   KeyT: 'quick',
   // 第69回: L・R … 戦いの 技えらびで 種類（タブ）を かえる（Q・E と PageUp・PageDown。ListMenu の onLR）
   KeyQ: 'l', KeyE: 'r', PageUp: 'l', PageDown: 'r',
+  // 第111回 A班: O … 戦いの 技の 一覧で カーソルの 技の「オートで 使う／使わない」（ListMenu の onToggle。ほかの まど・フィールドでは 何も しない）
+  KeyO: 'toggle',
 };
 
 export class Input {

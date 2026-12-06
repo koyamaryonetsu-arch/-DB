@@ -251,7 +251,9 @@ test('幕が 開いて いる（PART3_C10A_OPEN）: 第1章 クリアの 目標�
 
 for (const order of ['red', 'green']) {
   test(`通し（本当の 戦い・${order === 'red' ? '赤 → 緑' : '緑 → 赤'}）: くぼ地 → ${order === 'red' ? '赤 → 緑' : '緑 → 赤'} → おまけ → 台（c10_act1）。宝箱 14こ`, { timeout: 1500000 }, async () => withOld(OLD10, async () => {
-    const world = fixedWorld(order === 'red' ? 9421 : 9422);
+    // 第111回 A班: 赤の たね 9421 → 9423（作戦の 見直しで 9421 では はじめの 完全オートが 科学者に 勝った。9423〜9429 は 負ける。
+    //   この テストは 負けた あとの ヒントと やり直しを 見る。docs/plan-r111-tactics.md）
+    const world = fixedWorld(order === 'red' ? 9423 : 9422);
     const { bot, c } = await family(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
     const fought = [];
     const log = [];
