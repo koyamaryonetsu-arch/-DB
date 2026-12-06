@@ -11,9 +11,9 @@
 // ・セーブの 形は かえない（char.jobs の lv から 計算）。前の JOB_BOOST・perLv・jobUpStats の かわり
 // ・見えない 値が 戦いで 効く 所: shared/battle.js（allyFromCharacter の jb・calcPhys・magicHit・heal・tryStatus・damage・
 //   speedMult・行動の おわりの MP回復・revive）と stats.js の mpCost（呪文・特技の 消費MP）
-import { JOBS, JOB_TOP_LEVEL, jobAncestry } from './data/jobs.js?v=8aec37d62db4';
-import { jobTopCap } from './data/job-trials.js?v=8aec37d62db4';
-import { ABILITIES } from './data/abilities.js?v=8aec37d62db4';
+import { JOBS, JOB_TOP_LEVEL, jobAncestry } from './data/jobs.js?v=068592c500cd';
+import { jobTopCap } from './data/job-trials.js?v=068592c500cd';
+import { ABILITIES } from './data/abilities.js?v=068592c500cd';
 
 // ふつうの 強さ（1だん ＝ 倍率 +1%）
 export const STAT_STEP = 0.01;

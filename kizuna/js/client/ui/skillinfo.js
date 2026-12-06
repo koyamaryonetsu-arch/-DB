@@ -3,21 +3,21 @@
 //   2行め: 威力・効果の 目安（ふつうの 攻撃の 何倍・ダメージ・回復の 量・何が 上がるか）
 //   3行め: せつめい（data の desc）。転職の ペナルティ・上位の 技なども
 // 相手を えらぶ 前（敵が 1体・自分に かける・全体の 技でも）に 見える。client/battle.js の abilityMenu・itemMenu
-import { ABILITIES, abilityTypeText, abilityRole } from '../../shared/data/abilities.js?v=8aec37d62db4';
-import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=8aec37d62db4';
-import { ITEMS } from '../../shared/data/items.js?v=8aec37d62db4';
-import { JOBS } from '../../shared/data/jobs.js?v=8aec37d62db4';
-import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=8aec37d62db4';
-import { mpCost, penaltyFor, comboAllowed } from '../../shared/stats.js?v=8aec37d62db4';
-import { targetText, itemDetail } from './info.js?v=8aec37d62db4';
+import { ABILITIES, abilityTypeText, abilityRole } from '../../shared/data/abilities.js?v=068592c500cd';
+import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=068592c500cd';
+import { ITEMS } from '../../shared/data/items.js?v=068592c500cd';
+import { JOBS } from '../../shared/data/jobs.js?v=068592c500cd';
+import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=068592c500cd';
+import { mpCost, penaltyFor, comboAllowed } from '../../shared/stats.js?v=068592c500cd';
+import { targetText, itemDetail } from './info.js?v=068592c500cd';
 // 第38回 C: バフ・デバフは 3回行動のあいだ・じわじわ回復の 回数は 技の レベルで（shared/buff-acts.js）
-import { REGEN_BASE, regenTimes, skillLevel } from '../../shared/buff-acts.js?v=8aec37d62db4';
+import { REGEN_BASE, regenTimes, skillLevel } from '../../shared/buff-acts.js?v=068592c500cd';
 // 第50回 N1: 今の 魔力・回復魔力での 威力の 目安（shared/skill-power.js）
-import { powStats, powMults, partPower, partPowerText } from '../../shared/skill-power.js?v=8aec37d62db4';
+import { powStats, powMults, partPower, partPowerText } from '../../shared/skill-power.js?v=068592c500cd';
 export { powStats };
 // 第50回 D4: 上の 職業の 技ほど 補助が 長く・2段階・回復が 多い（shared/skill-tier.js）。文は tierText だけで つくる
-import { skillMods, TIER_MODS } from '../../shared/skill-tier.js?v=8aec37d62db4';
-import { stackMult } from '../../shared/battle.js?v=8aec37d62db4';
+import { skillMods, TIER_MODS } from '../../shared/skill-tier.js?v=068592c500cd';
+import { stackMult } from '../../shared/battle.js?v=068592c500cd';
 
 const STAT = { atk: '攻撃力', def: '守備力', agi: '素早さ', mag: '魔力', heal: '回復魔力', eva: 'かわしやすさ', dfn: '守備力', hit: '命中' };
 const STATUS = { sleep: 'ねむり', paralyze: 'マヒ', confuse: '混乱', blind: 'まぼろし', silence: '呪文ふうじ', poison: '毒', stop: '動けない' };
@@ -204,6 +204,17 @@ export function favHint(text, touch = false, pad = false) {
 //   スマホ: 長おし / キーボード・ゲームパッド: Y（on: もう お気に入り → はずす）
 export function favKeyHint(touch = false, on = false) {
   return `${touch ? '長おし' : 'Y'}：${on ? 'はずす' : 'お気に入り'}`;
+}
+
+// 第111回 A班: 戦いの 技の 一覧の「オートで 使わない」の 印・せつめいの ボタンと、ボタンの 下の ひとこと（どう おせば 切りかわるか）
+//   スマホ: ボタンを タップ / コントローラー: L2・R2 / キーボード: O キー
+export const AUTO_OFF_TAG = 'オート×';
+export const AUTO_OFF_TITLE = 'オートで使わない';
+export const AUTO_OFF_BTN = 'オート×使わない';
+export const AUTO_ON_BTN = 'オート○使う';
+export function autoKeyHint(touch = false, pad = false) {
+  if (pad) return 'L2・R2：オート';
+  return touch ? 'タップ：オート' : 'Oキー：オート';
 }
 
 // 道具の せつめい（戦いの 中）

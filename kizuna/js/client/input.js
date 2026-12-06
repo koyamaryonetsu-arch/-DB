@@ -2,8 +2,8 @@
 // ・フィールドでは input.dir（いどう）と A/B を つかう
 // ・メニューでは スタックの いちばん うえの ハンドラーに up/down/left/right/a/b を とどける
 // ・スマホで ウインドウ（えらぶ リスト）が 出ている ときは、十字キーと A/B の パッド（#pad）でも うごかせる
-import { inStickZone as stickZone } from './ui/hand.js?v=8aec37d62db4';
-import { homeStickLayout, floatStickLayout, stickSideOf } from './ui/layout.js?v=8aec37d62db4';
+import { inStickZone as stickZone } from './ui/hand.js?v=068592c500cd';
+import { homeStickLayout, floatStickLayout, stickSideOf } from './ui/layout.js?v=068592c500cd';
 
 const KEYMAP = {
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
@@ -15,6 +15,8 @@ const KEYMAP = {
   KeyT: 'quick',
   // 第69回: L・R … 戦いの 技えらびで 種類（タブ）を かえる（Q・E と PageUp・PageDown。ListMenu の onLR）
   KeyQ: 'l', KeyE: 'r', PageUp: 'l', PageDown: 'r',
+  // 第111回 A班: O … 戦いの 技の 一覧で カーソルの 技の「オートで 使う／使わない」（ListMenu の onToggle。ほかの まど・フィールドでは 何も しない）
+  KeyO: 'toggle',
 };
 
 export class Input {
