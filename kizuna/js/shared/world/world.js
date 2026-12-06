@@ -2,100 +2,100 @@
 //
 // クライアントとは メッセージ（JSON）で やりとりする。
 // つなぎかたは なんでも よい（WebSocket でも ブラウザ内の ちょくせつ呼び出しでも）。
-import { vehicleSnap } from './vehicles.js?v=068592c500cd';
-import { makeRng } from '../rng.js?v=068592c500cd';
+import { vehicleSnap } from './vehicles.js?v=739a40ff9572';
+import { makeRng } from '../rng.js?v=739a40ff9572';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
-import { colorMon } from '../data/variants.js?v=068592c500cd';
-import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, standSpot } from '../maps/index.js?v=068592c500cd';
-import { PLACES } from '../maps/overworld.js?v=068592c500cd';
-import { pastPlaceAt } from '../data/past-places.js?v=068592c500cd';
-import { T, TILE_INFO } from '../tiles.js?v=068592c500cd';
-import { ITEMS } from '../data/items.js?v=068592c500cd';
-import { JOBS } from '../data/jobs.js?v=068592c500cd';
-import { newCharacter, computeStats, addItem, fullHeal, migrateJobs, fixBodyJob } from '../stats.js?v=068592c500cd';
-import { mapState, spawnSymbols, moveSymbols, symbolSnapshot, symbolVisible } from './monsters.js?v=068592c500cd';
-import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js?v=068592c500cd';
-import { chestVanishes } from '../data/fieldchests.js?v=068592c500cd';
-import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js?v=068592c500cd';
+import { colorMon } from '../data/variants.js?v=739a40ff9572';
+import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, standSpot } from '../maps/index.js?v=739a40ff9572';
+import { PLACES } from '../maps/overworld.js?v=739a40ff9572';
+import { pastPlaceAt } from '../data/past-places.js?v=739a40ff9572';
+import { T, TILE_INFO } from '../tiles.js?v=739a40ff9572';
+import { ITEMS } from '../data/items.js?v=739a40ff9572';
+import { JOBS } from '../data/jobs.js?v=739a40ff9572';
+import { newCharacter, computeStats, addItem, fullHeal, migrateJobs, fixBodyJob } from '../stats.js?v=739a40ff9572';
+import { mapState, spawnSymbols, moveSymbols, symbolSnapshot, symbolVisible } from './monsters.js?v=739a40ff9572';
+import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js?v=739a40ff9572';
+import { chestVanishes } from '../data/fieldchests.js?v=739a40ff9572';
+import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js?v=739a40ff9572';
 // 第89回: 宝の地図が いっぱいの 時に えらんで いる 人（world/tm-ask.js）・同じ ことわりの 文を 何回も 出さない 間
-import { tmAskBegin } from './tm-ask.js?v=068592c500cd';
-import { JOIN_COOLDOWN_MS } from '../join-rule.js?v=068592c500cd';
-import { runScript, runSteps } from './scripts.js?v=068592c500cd';
+import { tmAskBegin } from './tm-ask.js?v=739a40ff9572';
+import { JOIN_COOLDOWN_MS } from '../join-rule.js?v=739a40ff9572';
+import { runScript, runSteps } from './scripts.js?v=739a40ff9572';
 // 第44回（ポケモン P1）: 進化を まっている 仲間（world/evolve.js）
-import { checkEvolve } from './scripts.js?v=068592c500cd';
-import { serviceAction, menuAction } from './services.js?v=068592c500cd';
-import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js?v=068592c500cd';
-import { rosterIsFull, befriendFullSteps } from './farewell.js?v=068592c500cd';
-import { hasWagon, dropGoneFamily } from '../data/wagon.js?v=068592c500cd';
-import { takeTavernNews } from './recruit-share.js?v=068592c500cd';
+import { checkEvolve } from './scripts.js?v=739a40ff9572';
+import { serviceAction, menuAction } from './services.js?v=739a40ff9572';
+import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js?v=739a40ff9572';
+import { rosterIsFull, befriendFullSteps } from './farewell.js?v=739a40ff9572';
+import { hasWagon, dropGoneFamily } from '../data/wagon.js?v=739a40ff9572';
+import { takeTavernNews } from './recruit-share.js?v=739a40ff9572';
 // 第51回 B: 家族のけいじ板（world/family-board.js）
-import { boardPost, boardMessage } from './family-board.js?v=068592c500cd';
-import { MONSTERS } from '../data/monsters.js?v=068592c500cd';
-import { jobLabel } from '../job-label.js?v=068592c500cd';
-import { CH1_CLEAR_OBJECTIVE } from '../data/story.js?v=068592c500cd';
-import { upgradeSave, repairChar } from './save.js?v=068592c500cd';
-import { exportCode, parseCode, importChar } from './transfer.js?v=068592c500cd';
-import { memorySyncStore, buildSyncOut, applySyncIn, encodeSync, decodeSync, syncSummary } from './sync.js?v=068592c500cd';
-import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneTreasureStates } from './treasure.js?v=068592c500cd';
-import { isNightFor, timeFlag, fracFor } from './clock.js?v=068592c500cd';
-import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js?v=068592c500cd';
-import { walkSteps } from './perks.js?v=068592c500cd';
-import { warpLanding, guardStair, stairGuarded } from './stairs.js?v=068592c500cd';
-import { alchemySteps, alchemyShelf } from './alchemy.js?v=068592c500cd';
-import { shelfHint } from '../data/secret-hints.js?v=068592c500cd';
-import { migrateSky } from '../data/sky.js?v=068592c500cd';
-import { migrateCh4 } from '../data/story-ch4.js?v=068592c500cd';
-import { migrateCmdOffAll } from '../cmd-off.js?v=068592c500cd';
-import { repairObjective } from '../data/progress.js?v=068592c500cd';
-import { wagonLook } from './wagon.js?v=068592c500cd';
-import { medalSearchSteps, medalChestSteps } from './casino.js?v=068592c500cd';
-import { ensureTmClears } from '../data/casino-tier.js?v=068592c500cd';
-import { stepHazard } from './hazards.js?v=068592c500cd';
-import { stepTremor } from './tremor.js?v=068592c500cd';
-import { stepSand } from './time-glass.js?v=068592c500cd';
-import { stepStars } from './star-sight.js?v=068592c500cd';
-import { stepTokei } from './tokei.js?v=068592c500cd';
-import { noteDungeonEntry } from './escape.js?v=068592c500cd';
-import { notePyramidMove } from './pyramid.js?v=068592c500cd';
-import { noteSecretMove, fixSecretPos, secretRespawn, pruneSecretStates } from './secret.js?v=068592c500cd';
+import { boardPost, boardMessage } from './family-board.js?v=739a40ff9572';
+import { MONSTERS } from '../data/monsters.js?v=739a40ff9572';
+import { jobLabel } from '../job-label.js?v=739a40ff9572';
+import { CH1_CLEAR_OBJECTIVE } from '../data/story.js?v=739a40ff9572';
+import { upgradeSave, repairChar } from './save.js?v=739a40ff9572';
+import { exportCode, parseCode, importChar } from './transfer.js?v=739a40ff9572';
+import { memorySyncStore, buildSyncOut, applySyncIn, encodeSync, decodeSync, syncSummary } from './sync.js?v=739a40ff9572';
+import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneTreasureStates } from './treasure.js?v=739a40ff9572';
+import { isNightFor, timeFlag, fracFor } from './clock.js?v=739a40ff9572';
+import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js?v=739a40ff9572';
+import { walkSteps } from './perks.js?v=739a40ff9572';
+import { warpLanding, guardStair, stairGuarded } from './stairs.js?v=739a40ff9572';
+import { alchemySteps, alchemyShelf } from './alchemy.js?v=739a40ff9572';
+import { shelfHint } from '../data/secret-hints.js?v=739a40ff9572';
+import { migrateSky } from '../data/sky.js?v=739a40ff9572';
+import { migrateCh4 } from '../data/story-ch4.js?v=739a40ff9572';
+import { migrateCmdOffAll } from '../cmd-off.js?v=739a40ff9572';
+import { repairObjective } from '../data/progress.js?v=739a40ff9572';
+import { wagonLook } from './wagon.js?v=739a40ff9572';
+import { medalSearchSteps, medalChestSteps } from './casino.js?v=739a40ff9572';
+import { ensureTmClears } from '../data/casino-tier.js?v=739a40ff9572';
+import { stepHazard } from './hazards.js?v=739a40ff9572';
+import { stepTremor } from './tremor.js?v=739a40ff9572';
+import { stepSand } from './time-glass.js?v=739a40ff9572';
+import { stepStars } from './star-sight.js?v=739a40ff9572';
+import { stepTokei } from './tokei.js?v=739a40ff9572';
+import { noteDungeonEntry } from './escape.js?v=739a40ff9572';
+import { notePyramidMove } from './pyramid.js?v=739a40ff9572';
+import { noteSecretMove, fixSecretPos, secretRespawn, pruneSecretStates } from './secret.js?v=739a40ff9572';
 // 第37回 A: サファラ闘技場（だいほんの しょりを data/story-arena.js の ARENA_HOOKS に 入れる）
-import './arena.js?v=068592c500cd';
+import './arena.js?v=739a40ff9572';
 // 第38回 B: 職業の試練（だいほんの しょりを data/story-trials.js の TRIAL_HOOKS に 入れる）
-import './job-trials.js?v=068592c500cd';
+import './job-trials.js?v=739a40ff9572';
 // 第88回 G3班: まぼろしの回廊（とびら・ライバルの まぼろし。world/rivals-r88.js）
-import { rivalHallEnter } from './rivals-r88.js?v=068592c500cd';
-import { shownEquipKey } from '../look-equip.js?v=068592c500cd';
+import { rivalHallEnter } from './rivals-r88.js?v=739a40ff9572';
+import { shownEquipKey } from '../look-equip.js?v=739a40ff9572';
 // 第67回 C: モンスター闘技場の その場の 対戦
-import { tickMonLive } from './monarena-live.js?v=068592c500cd';
+import { tickMonLive } from './monarena-live.js?v=739a40ff9572';
 // 第78回 3-10: 家族ミッション（world/missions.js）
-import { missionMessage, missionChest, missionFloor, chatName } from './missions.js?v=068592c500cd';
+import { missionMessage, missionChest, missionFloor, chatName } from './missions.js?v=739a40ff9572';
 // 第8章 第4幕「時のはざま」: 青い 火が 歩くと 消える（world/c8r-steps.js）
-import { stepC8r } from './c8r-steps.js?v=068592c500cd';
+import { stepC8r } from './c8r-steps.js?v=739a40ff9572';
 // 第90回 A班: 第3部 第1章 第1幕の 光の輪・星の子の 連れ（world/c9a-steps.js）
-import { stepC9a, c9aSnap, spicaFollows, spicaLook } from './c9a-steps.js?v=068592c500cd';
+import { stepC9a, c9aSnap, spicaFollows, spicaLook } from './c9a-steps.js?v=739a40ff9572';
 // 第91回 A班: 第3部 第1章 第2幕の 大地の下（柱の 明かりと 魔物。world/c9b-steps.js）
-import './c9b-steps.js?v=068592c500cd';
+import './c9b-steps.js?v=739a40ff9572';
 // 第92回 A班: 第3部 第1章 第3幕の さかさの 台と ふきぬけ（world/c9c-steps.js）
-import { stepC9c, noteC9cMove, c9cOnPlay, c9cChestSteps, c9cFlipSnap } from './c9c-steps.js?v=068592c500cd';
+import { stepC9c, noteC9cMove, c9cOnPlay, c9cChestSteps, c9cFlipSnap } from './c9c-steps.js?v=739a40ff9572';
 // 第93回 A班: 第3部 第1章 第4幕の スピカと ふた手に（ひびきの石・スピカの 明かり。world/c9d-steps.js）
-import { c9dSnap, spicaWalks9d } from './c9d-steps.js?v=068592c500cd';
+import { c9dSnap, spicaWalks9d } from './c9d-steps.js?v=739a40ff9572';
 // 第94回 A班: 第3部 第2章 第1幕の 溶岩に 追われる（world/c10a-steps.js）
-import { tickC10a, noteC10aMove, c10aSnap, c10aHold } from './c10a-steps.js?v=068592c500cd';
+import { tickC10a, noteC10aMove, c10aSnap, c10aHold } from './c10a-steps.js?v=739a40ff9572';
 // 第95回 A班: 第3部 第2章 第2幕の 水の 高さ・こっそり（world/c10b-steps.js）
-import { c10bFlag, stepC10b, noteC10bMove, c10bOnPlay, tickC10b, c10bSnap, C10B_API } from './c10b-steps.js?v=068592c500cd';
+import { c10bFlag, stepC10b, noteC10bMove, c10bOnPlay, tickC10b, c10bSnap, C10B_API } from './c10b-steps.js?v=739a40ff9572';
 // 第97回 A班: 第3部 第2章 第3幕の 音の 橋・おし出される 箱（world/c10c-steps.js）
-import { c10cFlag, stepC10c, c10cOnPlay, tickC10c, c10cSnap, C10C_API } from './c10c-steps.js?v=068592c500cd';
+import { c10cFlag, stepC10c, c10cOnPlay, tickC10c, c10cSnap, C10C_API } from './c10c-steps.js?v=739a40ff9572';
 // 第99回 A班: 第3部 第2章 第4幕の 星の 階段（門・いずみ・おどり場で 目を 覚ます。world/c10d-steps.js）
-import { c10dRespawn, c10dOnPlay, C10D_API } from './c10d-steps.js?v=068592c500cd';
+import { c10dRespawn, c10dOnPlay, C10D_API } from './c10d-steps.js?v=739a40ff9572';
 // 第100回 A班: 第3部 第3章 第1幕の ひとふで書きの 星座（world/c11a-steps.js）
-import { c11aInteract, stepC11a, tickC11a, c11aOnPlay, c11aSnap, C11A_API } from './c11a-steps.js?v=068592c500cd';
+import { c11aInteract, stepC11a, tickC11a, c11aOnPlay, c11aSnap, C11A_API } from './c11a-steps.js?v=739a40ff9572';
 // 第102回 A班: 第3部 第3章 第2幕の おもてと うら（月かげの 戸・光の ゆか・ランプ・助け。world/c11b-steps.js）
-import { c11bInteract, stepC11b, c11bOnPlay, c11bSnap } from './c11b-steps.js?v=068592c500cd';
+import { c11bInteract, stepC11b, c11bOnPlay, c11bSnap } from './c11b-steps.js?v=739a40ff9572';
 // 第103回 A班: 第3部 第3章 第3幕の 相ぼうを 立たせる（かげの 台・光の さく・光の 橋・見はりの カード・助け。world/c11c-steps.js）
-import { c11cFlag, c11cInteract, stepC11c, tickC11c, c11cOnPlay, c11cSnap, c11cAlgolFollows } from './c11c-steps.js?v=068592c500cd';
+import { c11cFlag, c11cInteract, stepC11c, tickC11c, c11cOnPlay, c11cSnap, c11cAlgolFollows } from './c11c-steps.js?v=739a40ff9572';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（7色の 音の 台。1〜3階は 前の 幕の しくみの まま。world/c11d-steps.js）
-import { stepC11d, tickC11d, c11dSnap, C11D_API } from './c11d-steps.js?v=068592c500cd';
-import { bossHintCheck } from './boss-hints.js?v=068592c500cd';
+import { stepC11d, tickC11d, c11dSnap, C11D_API } from './c11d-steps.js?v=739a40ff9572';
+import { bossHintCheck } from './boss-hints.js?v=739a40ff9572';
 
 export const PROTOCOL_VERSION = 1;
 const SPARKLE_RESPAWN_MS = 20 * 60 * 1000;

@@ -1,19 +1,18 @@
 // 第110回 P班: 職業レベルの ボーナス（docs/plan-r110-power.md の 2）
+// 第112回 B班: 効き方を 2つ だけに した（docs/plan-r112-passive.md。ランク・系統の 効き方は やめた）
 //
 // ・職業の レベルアップで、その レベルで 技を 覚えない 時に、その 職業の「のびる 物」（GROWTH。3〜4つ）が ぜんぶ 1だんずつ。
-//   （メインの 決定。前の 版は 1つずつ 回して いたが、技を 覚えない レベルが 少なく、ボーナスが 小さすぎた）
 //   ふつうの 強さ（HP・力 など）は 1だんで 倍率 +1%（stats.js の computeStats）。見えない 値は HIDDEN の step。
-// ・効く 条件（その ボーナスを もらった 時の 職業Lv で 決まる）:
-//   Lv2〜5 で もらった 分（rank）… 今の 職業が その 職業と 同じ ランク（tier）の 時に 効く
-//   Lv6〜 で もらった 分（line）… 今の 職業が その 職業の 系統（その 職業 自身と、その 職業を もとに なれる 上の 職業 ぜんぶ。
-//     jobAncestry の 逆）の 時に 効く。同じ 職業に ついて いる 時は 両方 効く
+// ・効く 条件（第112回）:
+//   まだ マスターして いない 職業（職業Lv が JOB_MAX_LEVEL より 下）… その 職業に ついて いる 時 だけ
+//   マスターした 職業（職業Lv が JOB_MAX_LEVEL いじょう）… もらった 分 ぜんぶ（試練の Lv11〜 も）が、どの 職業の 時も いつも 効く
 // ・1つの 値ごとの 上限（STAT_CAP・HIDDEN の cap）。
-// ・セーブの 形は かえない（char.jobs の lv から 計算）。前の JOB_BOOST・perLv・jobUpStats の かわり
+// ・セーブの 形は かえない（char.jobs の lv から 計算）
 // ・見えない 値が 戦いで 効く 所: shared/battle.js（allyFromCharacter の jb・calcPhys・magicHit・heal・tryStatus・damage・
 //   speedMult・行動の おわりの MP回復・revive）と stats.js の mpCost（呪文・特技の 消費MP）
-import { JOBS, JOB_TOP_LEVEL, jobAncestry } from './data/jobs.js?v=068592c500cd';
-import { jobTopCap } from './data/job-trials.js?v=068592c500cd';
-import { ABILITIES } from './data/abilities.js?v=068592c500cd';
+import { JOBS, JOB_TOP_LEVEL, JOB_MAX_LEVEL } from './data/jobs.js?v=739a40ff9572';
+import { jobTopCap } from './data/job-trials.js?v=739a40ff9572';
+import { ABILITIES } from './data/abilities.js?v=739a40ff9572';
 
 // ふつうの 強さ（1だん ＝ 倍率 +1%）
 export const STAT_STEP = 0.01;
@@ -43,8 +42,6 @@ export const HIDDEN = {
 export const HIDDEN_KEYS = Object.keys(HIDDEN);
 // 呪文の 会心（魔力の暴走）の ダメージの 倍率
 export const SPELL_CRIT_MULT = 1.5;
-// ランクの ボーナスに なる レベル（これ いかは rank、これより 上は line）
-export const RANK_LV = 5;
 
 // 値の 名前・1だん・上限
 export function bonusName(k) {
@@ -60,6 +57,10 @@ export function capOf(k) {
 export function fmtBonus(k, v) {
   const p = Math.round(v * 1000) / 10;
   return `+${p}%`;
+}
+// {key: 値} を「力+1%・会心の出やすさ+0.5%」の 形に（ふつうの 強さ → 見えない 値 の じゅん。0 は 出さない）
+export function fmtBonusList(o, sep = '・') {
+  return [...GROW_STATS, ...HIDDEN_KEYS].filter((k) => (o?.[k] || 0) > 1e-9).map((k) => `${bonusName(k)}${fmtBonus(k, o[k])}`).join(sep);
 }
 
 // ───── のびる 物（職業ごと。3〜4つ）─────
@@ -184,7 +185,7 @@ export function growthOf(id) {
 
 // ───── もらえる レベル ─────
 const grantCache = new Map();
-// その 職業の ボーナスの 表: [{ lv, keys: [のびる 物 ぜんぶ], scope: 'rank'|'line' }]（Lv2〜その 職業の 上限（jobTopCap）の、技を 覚えない レベル）
+// その 職業の ボーナスの 表: [{ lv, keys: [のびる 物 ぜんぶ] }]（Lv2〜その 職業の 上限（jobTopCap）の、技を 覚えない レベル）
 export function jobGrants(id) {
   if (grantCache.has(id)) return grantCache.get(id);
   const j = JOBS[id];
@@ -195,7 +196,7 @@ export function jobGrants(id) {
     // その 職業の いちばん 上の レベルまで（超級職から 上は 職業の試練で Lv25。ほかは Lv10）
     for (let lv = 2; lv <= jobTopCap(id); lv++) {
       if (learnLv.has(lv) || !g.length) continue;
-      out.push({ lv, keys: g, scope: lv <= RANK_LV ? 'rank' : 'line' });
+      out.push({ lv, keys: g });
     }
   }
   grantCache.set(id, out);
@@ -205,57 +206,58 @@ export function jobGrants(id) {
 export function grantAt(id, lv) {
   return jobGrants(id).find((g) => g.lv === lv) || null;
 }
+// その 職業の Lv from より 上 〜 to までで もらう 物の 合計（{key: 値}。上限の 前）
+export function grantSum(id, from, to) {
+  const out = {};
+  for (const g of jobGrants(id)) {
+    if (g.lv <= from || g.lv > to) continue;
+    for (const k of g.keys) out[k] = round6((out[k] || 0) + stepOf(k));
+  }
+  return out;
+}
+// マスターした 職業が どの 職業でも いつも くれる 分（その 職業の Lv lv までの 合計。上限の 前）
+export function masterBonus(id, lv = JOB_MAX_LEVEL) {
+  return grantSum(id, 1, Math.min(JOB_TOP_LEVEL, Math.max(JOB_MAX_LEVEL, Math.floor(lv))));
+}
 
-// ボーナスが 効くか（src … もらった 職業 / cur … 今の 職業 / scope）
-export function grantApplies(src, cur, scope) {
-  const S = JOBS[src], C = JOBS[cur];
-  if (!S || !C) return false;
-  if (scope === 'rank') return (S.tier || 0) === (C.tier || 0);
-  return jobAncestry(cur).has(src);
+// ボーナスが 効くか（src … もらった 職業 / srcLv … その 職業の 今の レベル / cur … 今の 職業）
+//   マスター（JOB_MAX_LEVEL いじょう）なら いつも。まだ なら その 職業に ついて いる 時 だけ
+export function bonusActive(src, srcLv, cur) {
+  if (!JOBS[src]) return false;
+  return (srcLv || 1) >= JOB_MAX_LEVEL || src === cur;
 }
 
 const zero = () => ({});
 // 今 効いて いる ボーナス（char … { job, jobs }。cur … 今の 職業 ＝ ちがう 職業の プレビューにも 使う）
-//   { total: {key: 値（上限まで）}, rank: {key: 値}, line: {key: 値}, raw: {key: 上限の 前} }
+//   { total: {key: 値（上限まで）}, raw: {key: 上限の 前} }
 const bonusCache = new Map();
 export function jobBonus(char, cur = char?.job) {
   const jobs = char?.jobs || {};
-  if (!JOBS[cur]) return { total: zero(), rank: zero(), line: zero(), raw: zero() };
+  if (!JOBS[cur]) return { total: zero(), raw: zero() };
   let sig = cur;
   for (const [jid, info] of Object.entries(jobs)) if ((info?.lv || 1) > 1) sig += `|${jid}:${info.lv}`;
   const hit = bonusCache.get(sig);
   if (hit) return hit;
-  const rank = {}, line = {}, raw = {};
+  const raw = {};
   for (const [jid, info] of Object.entries(jobs)) {
     const lv = Math.min(JOB_TOP_LEVEL, Math.floor(info?.lv || 1));
-    if (lv < 2 || !JOBS[jid]) continue;
-    const okRank = grantApplies(jid, cur, 'rank');
-    const okLine = grantApplies(jid, cur, 'line');
-    if (!okRank && !okLine) continue;
+    if (lv < 2 || !bonusActive(jid, lv, cur)) continue;
     for (const g of jobGrants(jid)) {
       if (g.lv > lv) break;
-      const ok = g.scope === 'rank' ? okRank : okLine;
-      if (!ok) continue;
-      const box = g.scope === 'rank' ? rank : line;
-      for (const k of g.keys) {
-        const st = stepOf(k);
-        box[k] = (box[k] || 0) + st;
-        raw[k] = (raw[k] || 0) + st;
-      }
+      for (const k of g.keys) raw[k] = (raw[k] || 0) + stepOf(k);
     }
   }
   const total = {};
-  for (const [k, v] of Object.entries(raw)) total[k] = Math.min(capOf(k), round6(v));
-  const out = { total, rank: roundAll(rank), line: roundAll(line), raw: roundAll(raw) };
+  for (const k of Object.keys(raw)) {
+    raw[k] = round6(raw[k]);
+    total[k] = Math.min(capOf(k), raw[k]);
+  }
+  const out = { total, raw };
   if (bonusCache.size > 4000) bonusCache.clear();
   bonusCache.set(sig, out);
   return out;
 }
 const round6 = (v) => Math.round(v * 1e6) / 1e6;
-function roundAll(o) {
-  for (const k of Object.keys(o)) o[k] = round6(o[k]);
-  return o;
-}
 
 // 見えない 値だけ（戦いの jb。0 の 物も 入れる）
 export function hiddenBonus(char, cur = char?.job) {
@@ -265,13 +267,15 @@ export function hiddenBonus(char, cur = char?.job) {
   return out;
 }
 
-// 次の 職業Lv で ふえる 物（{ lv, keys, scope, steps: {key: 1だん}, capped: [上限の key] } / 技を 覚える 時は { lv, skill: true } / 上限の 時は null）
+// 次の 職業Lv で ふえる 物（{ lv, keys, steps: {key: 1だん}, capped: [上限の key], master } / 技を 覚える 時は { lv, skill: true, master } / 上限の 時は null）
+//   master … その レベルで マスター（JOB_MAX_LEVEL）に なる
 export function nextGrant(char, id = char?.job, topLv = JOB_TOP_LEVEL) {
   const lv = Math.max(1, Math.floor(char?.jobs?.[id]?.lv || 1));
   const nl = lv + 1;
   if (!JOBS[id] || nl > topLv) return null;
+  const master = nl === JOB_MAX_LEVEL;
   const g = grantAt(id, nl);
-  if (!g) return { lv: nl, skill: true };
+  if (!g) return { lv: nl, skill: true, master };
   const t = jobBonus(char, id).raw;
-  return { ...g, steps: Object.fromEntries(g.keys.map((k) => [k, stepOf(k)])), capped: g.keys.filter((k) => (t[k] || 0) >= capOf(k) - 1e-9) };
+  return { ...g, steps: Object.fromEntries(g.keys.map((k) => [k, stepOf(k)])), capped: g.keys.filter((k) => (t[k] || 0) >= capOf(k) - 1e-9), master };
 }

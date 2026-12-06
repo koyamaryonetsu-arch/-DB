@@ -1,56 +1,56 @@
 // お店・転職・酒場・でんごんばん・ほしのかけら・きょうかい の がめん
-import { el, ListMenu, toast, askText, confirmBox, esc } from './dom.js?v=068592c500cd';
+import { el, ListMenu, toast, askText, confirmBox, esc } from './dom.js?v=739a40ff9572';
 // 第106回: 転職の「だれが転職する？」の 帯の CSS
-import './r106-css.js?v=068592c500cd';
-import { ITEMS } from '../../shared/data/items.js?v=068592c500cd';
-import { SUPER_ORDER, LEGEND_ORDER, TIER_ORDERS, TIER_NAMES, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobReqText, jobReqSets, jobBodyOk, BODY_NAMES, superMasteredCount } from '../../shared/data/jobs.js?v=068592c500cd';
-import { ABILITIES } from '../../shared/data/abilities.js?v=068592c500cd';
-import { abilityFor } from '../../shared/ability-label.js?v=068592c500cd';
-import { jobFor, jobLabel, jobHint } from '../../shared/job-label.js?v=068592c500cd';
-import { salonUI } from './salon.js?v=068592c500cd';
-import { vehicleShopUI } from './vehicles.js?v=068592c500cd';
-import { itemCount, learnedAbilities, jobUnlocked, jobProgress, jobKnown, jobMastered, canEquip } from '../../shared/stats.js?v=068592c500cd';
-import { TRIALS } from '../../shared/data/job-trials.js?v=068592c500cd';
+import './r106-css.js?v=739a40ff9572';
+import { ITEMS } from '../../shared/data/items.js?v=739a40ff9572';
+import { SUPER_ORDER, LEGEND_ORDER, TIER_ORDERS, TIER_NAMES, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobReqText, jobReqSets, jobBodyOk, BODY_NAMES, superMasteredCount } from '../../shared/data/jobs.js?v=739a40ff9572';
+import { ABILITIES } from '../../shared/data/abilities.js?v=739a40ff9572';
+import { abilityFor } from '../../shared/ability-label.js?v=739a40ff9572';
+import { jobFor, jobLabel, jobHint } from '../../shared/job-label.js?v=739a40ff9572';
+import { salonUI } from './salon.js?v=739a40ff9572';
+import { vehicleShopUI } from './vehicles.js?v=739a40ff9572';
+import { itemCount, learnedAbilities, jobUnlocked, jobProgress, jobKnown, jobMastered, canEquip } from '../../shared/stats.js?v=739a40ff9572';
+import { TRIALS } from '../../shared/data/job-trials.js?v=739a40ff9572';
 // 第110回 P班: 職業レベルの ボーナスの 見せ方
-import { bonusBox } from './job-bonus-view.js?v=068592c500cd';
-import { MONSTERS } from '../../shared/data/monsters.js?v=068592c500cd';
+import { bonusBox } from './job-bonus-view.js?v=739a40ff9572';
+import { MONSTERS } from '../../shared/data/monsters.js?v=739a40ff9572';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=068592c500cd';
+import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=739a40ff9572';
 // 第53回 A・D: 系統まぜ配合の うわさ・色の石
-import { MIX_RUMOR } from '../../shared/data/breed-mix.js?v=068592c500cd';
-import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=068592c500cd';
-import { MONSTER_FRIENDS, BREED_MIN_LEVEL, RACE_NAMES, breedOutcome, breedRumors, rankOf, monsterLevelCap, SPECIAL_KINDS } from '../../shared/data/companions.js?v=068592c500cd';
-import { breedForecast, TREND_MARK } from '../../shared/breed-calc.js?v=068592c500cd';
-import { TACTICS } from '../../shared/ai.js?v=068592c500cd';
-import { itemDetail, gearText } from './info.js?v=068592c500cd';
-import { playerSprite, followerSprite, faceURL } from '../field.js?v=068592c500cd';
-import { shopUI, churchUI } from './shop.js?v=068592c500cd';
-import { bankUI } from './bank.js?v=068592c500cd';
-import { forgeUI } from './forge.js?v=068592c500cd';
-import { tavernWagonItems, tavernWagonOpts, tavernWagonAct, tavernPlace, arrangeUI } from './wagon.js?v=068592c500cd';
-import { casinoUI } from './casino.js?v=068592c500cd';
+import { MIX_RUMOR } from '../../shared/data/breed-mix.js?v=739a40ff9572';
+import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=739a40ff9572';
+import { MONSTER_FRIENDS, BREED_MIN_LEVEL, RACE_NAMES, breedOutcome, breedRumors, rankOf, monsterLevelCap, SPECIAL_KINDS } from '../../shared/data/companions.js?v=739a40ff9572';
+import { breedForecast, TREND_MARK } from '../../shared/breed-calc.js?v=739a40ff9572';
+import { TACTICS } from '../../shared/ai.js?v=739a40ff9572';
+import { itemDetail, gearText } from './info.js?v=739a40ff9572';
+import { playerSprite, followerSprite, faceURL } from '../field.js?v=739a40ff9572';
+import { shopUI, churchUI } from './shop.js?v=739a40ff9572';
+import { bankUI } from './bank.js?v=739a40ff9572';
+import { forgeUI } from './forge.js?v=739a40ff9572';
+import { tavernWagonItems, tavernWagonOpts, tavernWagonAct, tavernPlace, arrangeUI } from './wagon.js?v=739a40ff9572';
+import { casinoUI } from './casino.js?v=739a40ff9572';
 // 第50回 D3: 星のかけらの こうかんの 見せかた（なかまの 絵・NEW・こうかんの えんしゅつ）
-import { starTradeRows, prizeInfo, prizeFx, useHint } from './prizes.js?v=068592c500cd';
-import { sdBoardUI } from './secret.js?v=068592c500cd';
+import { starTradeRows, prizeInfo, prizeFx, useHint } from './prizes.js?v=739a40ff9572';
+import { sdBoardUI } from './secret.js?v=739a40ff9572';
 // 第37回 A: サファラ闘技場（かけ試合・王者のかべ）
-import { arenaCardUI, arenaBoutUI, arenaWallUI } from './arena.js?v=068592c500cd';
+import { arenaCardUI, arenaBoutUI, arenaWallUI } from './arena.js?v=739a40ff9572';
 // 第67回 A班: モンスター闘技場の 受付（ui/monarena.js）
-import { monArenaUI } from './monarena.js?v=068592c500cd';
+import { monArenaUI } from './monarena.js?v=739a40ff9572';
 // 第88回 G4班: 作品の ガチャガチャ（ui/gacha-r88.js）
-import { gachaUI } from './gacha-r88.js?v=068592c500cd';
-import { shownEquip } from '../../shared/look-equip.js?v=068592c500cd';
-import { jobAskText } from '../../shared/data/job-talk.js?v=068592c500cd';
-import { sortRoster, rosterSortName, nextRosterSort } from '../../shared/roster-sort.js?v=068592c500cd';
-import { rosterSortPref, setRosterSortPref } from '../prefs.js?v=068592c500cd';
+import { gachaUI } from './gacha-r88.js?v=739a40ff9572';
+import { shownEquip } from '../../shared/look-equip.js?v=739a40ff9572';
+import { jobAskText } from '../../shared/data/job-talk.js?v=739a40ff9572';
+import { sortRoster, rosterSortName, nextRosterSort } from '../../shared/roster-sort.js?v=739a40ff9572';
+import { rosterSortPref, setRosterSortPref } from '../prefs.js?v=739a40ff9572';
 // 第43回 C: 魔物あずかり所（ui/storage.js）と、仲間が いっぱいの 時の えらぶ文（shared/world/farewell.js）
-import { storageUI } from './storage.js?v=068592c500cd';
-import { canBreedRoom, canStore } from '../../shared/world/farewell.js?v=068592c500cd';
+import { storageUI } from './storage.js?v=739a40ff9572';
+import { canBreedRoom, canStore } from '../../shared/world/farewell.js?v=739a40ff9572';
 // 第51回 F: 幻の職業の 条件・うわさ（shared/data/phantom.js）
-import { PHANTOM_JOBS, condNow, bigNum, phantomRumors } from '../../shared/data/phantom.js?v=068592c500cd';
+import { PHANTOM_JOBS, condNow, bigNum, phantomRumors } from '../../shared/data/phantom.js?v=739a40ff9572';
 // 第70回: 作れる 魔物から 選ぶ（親の いる ところの 名前。ui/monarena-team.js と 同じ）
-import { WHERE_LABEL } from './monarena-team.js?v=068592c500cd';
+import { WHERE_LABEL } from './monarena-team.js?v=739a40ff9572';
 // 第71回: さがし表の 絵（子・親）
-import { kidArt, parentArt } from '../../shared/breed-finder.js?v=068592c500cd';
+import { kidArt, parentArt } from '../../shared/breed-finder.js?v=739a40ff9572';
 
 export function openServiceUI(game, kind, data) {
   switch (kind) {
@@ -326,7 +326,7 @@ function jobUI(game) {
       }
       // 第38回 B: 超級職・伝説の職業は 職業の試練で 上限が 上がる（Lv11〜 は 得意な 数値が 少し のびる）
       if ((job.tier || 0) >= 2) main.append(el('div', { class: 'small muted', text: `職業の試練（この神殿の「試練の番人」）をこえると、上限が${TRIALS.map((T) => `Lv${T.cap}`).join('・')}に上がる。\nLv11からは技を覚えないので、レベルが上がるたびに職業レベルのボーナスがふえる。` }));
-      // 第110回 P班: 職業レベルの ボーナス（のびる 物・この 職業の 時に 効く 分・次の 職業Lv。client/ui/job-bonus-view.js）
+      // 第112回 B班: 職業の ボーナス（のびる 物・この 職業に なったら の 合計・次の 職業Lv・マスターしたら どの 職業でも。client/ui/job-bonus-view.js）
       if (!secretSkills) main.append(bonusBox(c, j, { name: (r) => jobLabel(r, c) }));
       // のびざかり（学校の 職業）
       if (job.passive?.train > 1) main.append(el('div', { class: 'small good', text: `のびざかり：戦いに1回勝つと、${job.passive.train}回分の修行になる` }));
