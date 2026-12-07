@@ -168,7 +168,8 @@ export function battleSkillText(id, pc, { touch = false, who = pc, lv = null, co
   if (a.kind === 'combo' && pc?.job && JOBS[pc.job] && !comboAllowed(pc, id)) notes.push('⚠今の職業では使えない');
   if (compact) {
     const warn = notes.filter((n) => n.startsWith('⚠'));
-    lines.push([firstSentence(a.desc), warn.length ? `（${warn.join('・')}）` : ''].filter(Boolean).join(''));
+    // 第114回 A2班: 型・場面の ある 技（マスター技）は 説明の 1行（何で 強く なるか・とくいな 場面）を 出す（data/master-r114.js の idLine）
+    lines.push([a.idLine || firstSentence(a.desc), warn.length ? `（${warn.join('・')}）` : ''].filter(Boolean).join(''));
     return lines.filter(Boolean).join('\n');
   }
   lines.push([a.desc || '', notes.length ? `（${notes.join('・')}）` : ''].filter(Boolean).join(''));

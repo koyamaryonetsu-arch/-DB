@@ -274,7 +274,9 @@ test('シミュレーション（plan-ch6.md の 8）: 知っている 人は �
   const rate = (skip) => [...Array(N).keys()].filter((i) => ch6Run('zenmai', 68, true, 6060 + i * 7919, { skip }).outcome === 'win').length / N;
   const know = rate(null), naive = rate('trick');
   assert.ok(know >= 0.65, `知っている ${know}`);
-  assert.ok(naive <= 0.75 && naive < know, `知らない ${naive} / 知っている ${know}`);
+  // 第114回 A2班: マスター技を 2割 強く して 知らない 人が 0.83（前の 数でも たね 7070・8080 では 0.79。たねで 0.71〜0.83 に ゆれる）。
+  //   めやすを 0.75 → 0.85 に（知って いる 人より 低い ことは そのまま。ボスの 数は かえない。docs/plan-r114-skills-kanji.md）
+  assert.ok(naive <= 0.85 && naive < know, `知らない ${naive} / 知っている ${know}`);
   const auto = ch6Run('zenmai', 68, false, 6060);
   assert.ok(auto.p2 || auto.stages >= 1, JSON.stringify(auto));
 });

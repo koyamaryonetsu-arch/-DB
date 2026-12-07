@@ -12,6 +12,7 @@ import { makeRng } from '../public/js/shared/rng.js';
 import { computeStats } from '../public/js/shared/stats.js';
 import { CLONE_MAX } from '../public/js/shared/battle-phantom-a.js';
 import { jobChar } from '../tools/sim-jobs.mjs';
+import { masterOrig } from '../public/js/shared/data/master-r114.js';
 
 const LV = [20, 35, 55, 75, 90], RANK = [4, 6, 8, 10, 12];
 const parts = (e) => (e?.type === 'multi' ? e.parts || [] : e ? [e] : []);
@@ -29,7 +30,8 @@ function measure(id, dual = false) {
   const sk = j.learn.map(([lv, sid]) => {
     const a = ABILITIES[sid];
     let e = 0;
-    for (const p of parts(a.effect)) {
+    // 第114回 A2班: 合体技の 見つもり（dual）は マスター技の 前の 数（battle-dual.js の skillEstimate と 同じ。合体技の 強さは かえない）
+    for (const p of parts(dual ? masterOrig(sid) || a.effect : a.effect)) {
       if (p.type === 'phys') e += b.calcPhys(me, tg, { ...p, element: undefined }, 1, 'phys', true).dmg * ((p.hits || 1) + (p.make && p.dance ? p.dance * Math.min(CLONE_MAX, p.make) : 0));
       else if (p.type === 'magic' && Array.isArray(p.base)) e += b.calcMagic(me, tg, { ...p, element: undefined, ...est }, 1, true).dmg * (p.hits || p.r85aHits || 1);
       else if (p.type === 'weatherStrike' && Array.isArray(p.base)) e += b.calcMagic(me, tg, { ...p, type: 'magic', element: undefined, ...est }, 1, true).dmg;

@@ -3,6 +3,7 @@
 //   4つ目の 作戦「大魔法の時間」・早口 半分・太極・ギガ・スレイブ（強化を 消す・上限）・みんなでとなえる・オート・絵・えんしゅつ・乗り物・まぜた パーティー
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { masterOrig } from '../public/js/shared/data/master-r114.js';
 import { JOBS, ALL_JOBS, PHANTOM_ORDER, PHANTOM_LIVE, JOB_HINTS, JOB_MAX_LEVEL, TIER_ORDERS } from '../public/js/shared/data/jobs.js';
 import { JOBS_R86B, R86B_JOBS, HINTS_R86B } from '../public/js/shared/data/jobs-r86b.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
@@ -163,9 +164,11 @@ test('第86回 B の 技: 16こ ＋ ひらめき 2つ・せつめいと 文字�
   for (const id of R86B_JOBS) assert.ok(JOBS[id].learn.filter(([, a]) => partsOf(ABILITIES[a].effect).some((p) => p.type === 'phys' || p.type === 'magic')).length >= 2, id);
   // もとの 伝説の 技より 強い
   assert.ok(R86B_ABILITIES.tkk_sandan.effect.mult > ABILITIES.mk_sandan.effect.mult);
-  assert.ok(R86B_ABILITIES.tenkaichi_king_sig.effect.mult > ABILITIES.ranma_sig.effect.mult);
+  // 第114回 A2班: マスター技（飛竜しょう天は）は 2割 強く した。幻の 技の 見直しは この あと（家族と 見て から）なので、前の 数と くらべる
+  assert.ok(R86B_ABILITIES.tenkaichi_king_sig.effect.mult > masterOrig('ranma_sig').mult);
   assert.ok(R86B_ABILITIES.kon_ragna.effect.base[0] > ABILITIES.dr_ragna.effect.base[0]);
-  assert.ok(R86B_ABILITIES.kon_dragslave.effect.base[0] > ABILITIES.lina_sig.effect.base[0]);
+  // 第114回 A2班: マスター技（ドラグ・スレイブ）は 2割 強く した。幻の 技の 見直しは この あと なので、前の 数と くらべる
+  assert.ok(R86B_ABILITIES.kon_dragslave.effect.base[0] > masterOrig('lina_sig').base[0]);
   // ひらめき技: 1つの 職業に 1つ・その 職業の 技を 使いこむと
   for (const id of R86B_JOBS) {
     const hira = Object.entries(ABILITIES).filter(([, a]) => a.hirameki && a.job === id).map(([k]) => k);

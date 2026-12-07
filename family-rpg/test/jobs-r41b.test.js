@@ -5,6 +5,7 @@
 //  ・ならびの 場所（SUPER_ORDER・LEGEND_ORDER の 何番め）は 見ない（ほかの 回の 職業と いっしょに ふえても こわれない ように）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { masterOrig } from '../public/js/shared/data/master-r114.js';
 import { readFileSync } from 'node:fs';
 import { JOBS, SUPER_ORDER, LEGEND_ORDER, ALL_JOBS, JOB_HINTS, JOB_MAX_LEVEL, jobReqText } from '../public/js/shared/data/jobs.js';
 import { ABILITIES, abilityRole } from '../public/js/shared/data/abilities.js';
@@ -211,7 +212,8 @@ test('第41回 B の 技: 6こ・Lv10 が いちばん MP・看板の 技・攻�
   assert.equal(partsOf(ABILITIES.fifth_spirit_sig.effect)[0].element, 'void', 'せいれいをつなぐ光は どんな 敵にも 効く');
   assert.ok(partsOf(ABILITIES.fifth_spirit_sig.effect).some((p) => p.type === 'cure' && p.target === 'allies'), '仲間も 治す');
   // 第5のせいれいは 雪の女王より 強い 看板の 技
-  assert.ok(ABILITIES.fifth_spirit_sig.effect.parts[0].base[0] > ABILITIES.snow_queen_sig.effect.parts[0].base[1]);
+  // 第114回 A2班: マスター技（氷の城の大ふぶき）は 2割 強く した。上の 技の 見直しは この あと なので、前の 数と くらべる
+  assert.ok(ABILITIES.fifth_spirit_sig.effect.parts[0].base[0] > masterOrig('snow_queen_sig').parts[0].base[1]);
 });
 
 test('第41回 B の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {

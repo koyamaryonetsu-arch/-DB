@@ -11,6 +11,8 @@
 //   （この 敵に 当てた ときの 見つもり。守り・弱点・バフも 入る。属性は 合体技の 属性で かかる）
 // 第50回 D4: 合体技の 補助の だんかい・回数（skill-tier.js）
 import { tierMods, DUAL_TIER, SUPPORT_TYPES } from './skill-tier.js';
+// 第114回 A2班: マスター技の 前の 数（合体技の 見つもり）
+import { masterOrig } from './data/master-r114.js';
 import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js';
 import { DUAL_TECHS, dualOptions, partnerNow, dualOnceReason } from './data/dual.js';
 import { weaponOk, comboAllowed, penaltyFor } from './stats.js';
@@ -332,9 +334,10 @@ export function endInvite(b, inv, reason, by = null) {
 
 // ───── 強さ ─────
 // その 人が 技 id を この 敵に ふつうに 出した ときの ダメージ（見つもり。属性は のぞく）
+//   第114回 A2班: マスター技は 前の 数で 見つもる（合体技の 強さは かえない。data/master-r114.js）
 export function skillEstimate(b, m, id, tg, ignoreDef = 0) {
   const a = ABILITIES[id];
-  const e = a?.effect;
+  const e = masterOrig(id) || a?.effect;
   if (!e) return 0;
   const pen = m.penChar ? penaltyFor(m.penChar, id).powMult : 1;
   let best = 0;

@@ -171,7 +171,8 @@ test('第83回 B 技: 6つずつ（伝説は Lv1・3・5・7・8・10）・Lv10 
     const e = partsOf(ABILITIES[id].effect)[0];
     for (const r of ['spirit', 'undead', 'demon']) assert.equal(e.vsRace[r], 1.5, `${id} ${r}`);
   }
-  for (const r of ['spirit', 'undead', 'demon']) assert.ok(ABILITIES.nube_sig.effect.vsRace[r] > 1.5, '強制じょうぶつは もっと');
+  // 第114回 A2班: 強制じょうぶつは「種族に 強い」場面（×2.0・ボスへは ×1.5。data/master-r114.js の races）
+  for (const r of ['spirit', 'undead', 'demon']) assert.ok(ABILITIES.nube_sig.effect.idn.races.includes(r) && ABILITIES.nube_sig.effect.idn.scene === 'race', '強制じょうぶつは もっと');
   assert.deepEqual(GHOST, { spirit: 1.5, undead: 1.5, demon: 1.5 });
 });
 

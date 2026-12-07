@@ -44,6 +44,8 @@ import { bossHintAfter } from './boss-hints.js';
 import { JOIN_NEAR, JOIN_LAG } from '../join-rule.js';
 import { tmHold } from './tm-ask.js';
 import { c9aMossWin } from './c9a-steps.js';
+// 第114回 A2班: 弱点の しるしの きろく（その 人が その 技で その 敵の 種類に 当てた。shared/skill-identity.js）
+import { addWkHits } from '../skill-identity.js';
 // 第93回 A班: スピカと はなれて いる 間の 戦い（world/c9d-steps.js）
 import { spicaHelpHidden9d } from './c9d-steps.js';
 // 第99回 A班: 星の いずみの ちからの水（次の 戦い 1回だけ。world/c10d-steps.js。戦いの 側は battle-c10d.js の setupC10d が hooks.c10dPower を よむ）
@@ -488,6 +490,14 @@ function finishBattle(world, ctx) {
       ch.mp = a.mp;
     }
     ch.status = a.status.poison && a.alive ? { poison: true } : {};
+  }
+  // 第114回 A2班: 弱点の しるしの きろく（勝っても 負けても。その 人の キャラに。家族の キャラは 本人の きろくに）
+  for (const a of b.allies) {
+    if (!a.wkHit?.size) continue;
+    const who = ctx.actorMap[a.id];
+    if (!who?.char || who.type === 'guest' || who.char.species) continue;
+    const real = who.kind === 'family' && String(who.key || '').startsWith('fam:') ? world.data.characters?.[who.key.slice(4)] : who.char;
+    if (real && !real.species) addWkHits(real, a.wkHit);
   }
   // 技を 使った 回数と、ひらめいた 技を のこす（自分・自分の 仲間。家族の キャラと ゲストは のこさない）
   const hiraLines = [];
