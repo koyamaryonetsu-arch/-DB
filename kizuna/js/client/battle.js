@@ -1,180 +1,182 @@
 // たたかいの がめん（むかしの RPG ふう 1がめん）
-import { el, esc, ListMenu, toast } from './ui/dom.js?v=000846806017';
-import { FAV_FULL_TEXT, favFull } from '../shared/favorites.js?v=000846806017';
-import { ABILITIES, ELEMENT_NAMES, abilityRole } from '../shared/data/abilities.js?v=000846806017';
+import { el, esc, ListMenu, toast } from './ui/dom.js?v=d60d64b3ee65';
+import { FAV_FULL_TEXT, favFull } from '../shared/favorites.js?v=d60d64b3ee65';
+import { ABILITIES, ELEMENT_NAMES, abilityRole } from '../shared/data/abilities.js?v=d60d64b3ee65';
 // 第33回: 技の 名前は 使う 人 むけ（男の子の 美少女戦士・セーラームーンは タキシード仮面ふう）
-import { abilityFor, abilityLabel } from '../shared/ability-label.js?v=000846806017';
-import { ITEMS } from '../shared/data/items.js?v=000846806017';
-import { JOBS } from '../shared/data/jobs.js?v=000846806017';
-import { jobShort } from '../shared/job-label.js?v=000846806017';
-import { MONSTERS } from '../shared/data/monsters.js?v=000846806017';
+import { abilityFor, abilityLabel } from '../shared/ability-label.js?v=d60d64b3ee65';
+import { ITEMS } from '../shared/data/items.js?v=d60d64b3ee65';
+import { JOBS } from '../shared/data/jobs.js?v=d60d64b3ee65';
+import { jobShort } from '../shared/job-label.js?v=d60d64b3ee65';
+import { MONSTERS } from '../shared/data/monsters.js?v=d60d64b3ee65';
 // 第67回 B: モンスター闘技場で 家族の 色ちがいの 仲間が 敵の がわに 出る 時（まだ とうろく されていない 色ちがい）
-import { ensureVariantId } from '../shared/data/variants.js?v=000846806017';
-import { mpCost, penaltyFor, weaponOk, mahoukenOptions, comboAllowed, battleAbilityOk } from '../shared/stats.js?v=000846806017';
-import { affinityOf, attackReach, spellSealed, SEALED_REASON } from '../shared/battle.js?v=000846806017';
+import { ensureVariantId } from '../shared/data/variants.js?v=d60d64b3ee65';
+import { mpCost, penaltyFor, weaponOk, mahoukenOptions, comboAllowed, battleAbilityOk } from '../shared/stats.js?v=d60d64b3ee65';
+import { affinityOf, attackReach, spellSealed, SEALED_REASON } from '../shared/battle.js?v=d60d64b3ee65';
 // 合体技（2人・3人・4人）の コマンド・さそい・えんしゅつ（battle-dual.js）
-import { myDualOptions, dualMenu, showInvite, askingName, waitText, onDualWait, onDualWaitEnd, onDualHold, onDualAnswer, onDualBreak, dualPre, dualFx } from './battle-dual.js?v=000846806017';
-import { TACTICS, tacticsItemHtml } from '../shared/ai.js?v=000846806017';
-import { faceURL } from './field.js?v=000846806017';
-import { monsterCanvas, monsterFine } from './render/monsters.js?v=000846806017';
-import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js?v=000846806017';
-import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js?v=000846806017';
-import { PARTY_ANIMS, JOB2_SFX } from './render/battlefx-jobs2.js?v=000846806017';
-import { PARTY_ANIMS3, JOB3_SFX } from './render/battlefx-jobs3.js?v=000846806017';
-import { SIG4, JOB4_SFX, sigAnim } from './render/battlefx-jobs4.js?v=000846806017';
+import { myDualOptions, dualMenu, showInvite, askingName, waitText, onDualWait, onDualWaitEnd, onDualHold, onDualAnswer, onDualBreak, dualPre, dualFx } from './battle-dual.js?v=d60d64b3ee65';
+import { TACTICS, tacticsItemHtml } from '../shared/ai.js?v=d60d64b3ee65';
+import { faceURL } from './field.js?v=d60d64b3ee65';
+import { monsterCanvas, monsterFine } from './render/monsters.js?v=d60d64b3ee65';
+import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js?v=d60d64b3ee65';
+import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js?v=d60d64b3ee65';
+import { PARTY_ANIMS, JOB2_SFX } from './render/battlefx-jobs2.js?v=d60d64b3ee65';
+import { PARTY_ANIMS3, JOB3_SFX } from './render/battlefx-jobs3.js?v=d60d64b3ee65';
+import { SIG4, JOB4_SFX, sigAnim } from './render/battlefx-jobs4.js?v=d60d64b3ee65';
 // 第27回に 作り直した 古い 呪文・特技の エフェクト（段階・あたる じかん・音・味方への えんしゅつ）
-import { r27Anim, r27Hit, r27Sfx, playAllyR27 } from './render/battlefx-r27.js?v=000846806017';
-import { JOB5_SFX } from './render/battlefx-jobs5.js?v=000846806017';
-import { JOB6_SFX } from './render/battlefx-jobs6.js?v=000846806017';
+import { r27Anim, r27Hit, r27Sfx, playAllyR27 } from './render/battlefx-r27.js?v=d60d64b3ee65';
+import { JOB5_SFX } from './render/battlefx-jobs5.js?v=d60d64b3ee65';
+import { JOB6_SFX } from './render/battlefx-jobs6.js?v=d60d64b3ee65';
 // 第33回の 11この 職業の 技（音・あたる じかん・みかたに 出す えんしゅつ）
-import { JOB7_SFX, JOB7_HIT, PARTY_ANIMS7 } from './render/battlefx-jobs7.js?v=000846806017';
+import { JOB7_SFX, JOB7_HIT, PARTY_ANIMS7 } from './render/battlefx-jobs7.js?v=d60d64b3ee65';
 // 第40回の 伝説の 職業 2つの 技（音・あたる じかん・みかたに 出す えんしゅつ）
-import { JOB8_SFX, JOB8_HIT, PARTY_ANIMS8 } from './render/battlefx-jobs8.js?v=000846806017';
+import { JOB8_SFX, JOB8_HIT, PARTY_ANIMS8 } from './render/battlefx-jobs8.js?v=d60d64b3ee65';
 // 第41回 B の 雪の女王・第5のせいれいの 技（音・あたる じかん・みかたに 出す えんしゅつ）
-import { R41B_SFX, R41B_HIT, PARTY_ANIMS_R41B } from './render/battlefx-r41b.js?v=000846806017';
+import { R41B_SFX, R41B_HIT, PARTY_ANIMS_R41B } from './render/battlefx-r41b.js?v=d60d64b3ee65';
 // 第41回 A の 伝説の 職業 2つの 技（京急の社長・野球界の殿堂入り）
-import { R41A_SFX, R41A_HIT, PARTY_ANIMS_R41A } from './render/battlefx-r41a.js?v=000846806017';
+import { R41A_SFX, R41A_HIT, PARTY_ANIMS_R41A } from './render/battlefx-r41a.js?v=d60d64b3ee65';
 // 第43回の 配管工・ひげおやじ・マリオ（ももの姫・おてんば姫・ピーチ）の 技
-import { R43J_SFX, R43J_HIT, PARTY_ANIMS_R43J } from './render/battlefx-r43j.js?v=000846806017';
+import { R43J_SFX, R43J_HIT, PARTY_ANIMS_R43J } from './render/battlefx-r43j.js?v=d60d64b3ee65';
 // 第66回 B班の 伝説の 職業 4つ（ニューカワイイ・SMAP・大御所・五つ星シェフ）の 技
-import { R66B_SFX, R66B_HIT } from './render/battlefx-r66b.js?v=000846806017';
+import { R66B_SFX, R66B_HIT } from './render/battlefx-r66b.js?v=d60d64b3ee65';
 // 第66回 A: 4つの 伝説の 職業の 技（render/battlefx-r66a.js。みかたに かける 技は 前から ある えんしゅつ）
-import { R66A_SFX, R66A_HIT } from './render/battlefx-r66a.js?v=000846806017';
+import { R66A_SFX, R66A_HIT } from './render/battlefx-r66a.js?v=d60d64b3ee65';
 // 第66回 C班: 伝説の職業（総理大臣・会長・働き方改革の星・あの方）の 技の 音・あたる じかん・みかたの えんしゅつ
-import { R66C_SFX, R66C_HIT, PARTY_ANIMS_R66C } from './render/battlefx-r66c.js?v=000846806017';
+import { R66C_SFX, R66C_HIT, PARTY_ANIMS_R66C } from './render/battlefx-r66c.js?v=d60d64b3ee65';
 // 第66回 D班の 伝説の 職業 5つの 技（render/battlefx-r66d.js。どれも 敵に あたる 技なので みかたの えんしゅつの 表は ない）
-import { R66D_SFX, R66D_HIT } from './render/battlefx-r66d.js?v=000846806017';
+import { R66D_SFX, R66D_HIT } from './render/battlefx-r66d.js?v=d60d64b3ee65';
 // 第66回 E1班の 技の 音・あたる じかん（render/battlefx-r66e1.js。みかたに 出す 物は ない）
-import { R66E1_SFX, R66E1_HIT } from './render/battlefx-r66e1.js?v=000846806017';
+import { R66E1_SFX, R66E1_HIT } from './render/battlefx-r66e1.js?v=d60d64b3ee65';
 // 第66回 E2 の 6つの 職業の 技（render/battlefx-r66e2.js）
-import { R66E2_SFX, R66E2_HIT, PARTY_ANIMS_R66E2 } from './render/battlefx-r66e2.js?v=000846806017';
+import { R66E2_SFX, R66E2_HIT, PARTY_ANIMS_R66E2 } from './render/battlefx-r66e2.js?v=d60d64b3ee65';
 // 第82回 A: 犬夜叉の 系統の 技の 音・あたる じかん（render/battlefx-r82a.js）と、ようかい化・ばくりゅうはの 画面（battle-r82a.js）
-import { R82A_SFX, R82A_HIT } from './render/battlefx-r82a.js?v=000846806017';
-import { r82aPresent, youkaiWaitText } from './battle-r82a.js?v=000846806017';
+import { R82A_SFX, R82A_HIT } from './render/battlefx-r82a.js?v=d60d64b3ee65';
+import { r82aPresent, youkaiWaitText } from './battle-r82a.js?v=d60d64b3ee65';
 // 第82回 B班: YAIBA の 系統の 技（render/battlefx-r82b.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・玉がえの メニュー（battle-r82b.js）
-import { R82B_SFX, R82B_HIT } from './render/battlefx-r82b.js?v=000846806017';
-import { tamaMenu } from './battle-r82b.js?v=000846806017';
+import { R82B_SFX, R82B_HIT } from './render/battlefx-r82b.js?v=d60d64b3ee65';
+import { tamaMenu } from './battle-r82b.js?v=d60d64b3ee65';
 // 第83回 B班: ぬ〜べ〜の 系統の 技（render/battlefx-r83b.js）と、おにの手・生徒を 守る の 画面（battle-r83b.js）
-import { R83B_SFX, R83B_HIT } from './render/battlefx-r83b.js?v=000846806017';
-import { r83bPresent } from './battle-r83b.js?v=000846806017';
+import { R83B_SFX, R83B_HIT } from './render/battlefx-r83b.js?v=d60d64b3ee65';
+import { r83bPresent } from './battle-r83b.js?v=d60d64b3ee65';
 // 第83回 A班: 封神演義の 系統の 技（render/battlefx-r83a.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・作戦を立てる メニュー（battle-r83a.js）
-import { R83A_SFX, R83A_HIT } from './render/battlefx-r83a.js?v=000846806017';
-import { sakusenMenu } from './battle-r83a.js?v=000846806017';
+import { R83A_SFX, R83A_HIT } from './render/battlefx-r83a.js?v=d60d64b3ee65';
+import { sakusenMenu } from './battle-r83a.js?v=d60d64b3ee65';
 // 第84回 B班: らんま1/2 の 系統の 技（render/battlefx-r84b.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・水をかぶる／お湯をかぶる の メニュー（battle-r84b.js）
-import { R84B_SFX, R84B_HIT } from './render/battlefx-r84b.js?v=000846806017';
-import { formMenu, r84bPresent } from './battle-r84b.js?v=000846806017';
+import { R84B_SFX, R84B_HIT } from './render/battlefx-r84b.js?v=d60d64b3ee65';
+import { formMenu, r84bPresent } from './battle-r84b.js?v=d60d64b3ee65';
 // 第84回 A班: 幽☆遊☆白書の 系統の 技（render/battlefx-r84a.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・れい丸の しるしと えらべない わけ（battle-r84a.js）
-import { R84A_SFX, R84A_HIT, setReiShots } from './render/battlefx-r84a.js?v=000846806017';
-import { reiTag, reiBlock } from './battle-r84a.js?v=000846806017';
+import { R84A_SFX, R84A_HIT, setReiShots } from './render/battlefx-r84a.js?v=d60d64b3ee65';
+import { reiTag, reiBlock } from './battle-r84a.js?v=d60d64b3ee65';
 // 第85回 B班: 烈火の炎の 系統の 技（render/battlefx-r85b.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・火竜をよぶ メニュー（battle-r85b.js）
-import { R85B_SFX, R85B_HIT } from './render/battlefx-r85b.js?v=000846806017';
-import { ryuMenu, r85bPresent } from './battle-r85b.js?v=000846806017';
+import { R85B_SFX, R85B_HIT } from './render/battlefx-r85b.js?v=d60d64b3ee65';
+import { ryuMenu, r85bPresent } from './battle-r85b.js?v=d60d64b3ee65';
 // 第85回 A班: スレイヤーズの 系統の 技（render/battlefx-r85a.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・大砲の 呪文の うすい 行・となえた 札（battle-r85a.js）
 // （第86回 B班: メインの 取りこみ〈febc506da〉で この 2行が きえて いたので もどした）
-import { R85A_SFX, R85A_HIT } from './render/battlefx-r85a.js?v=000846806017';
-import { r85aRow, r85aPresent } from './battle-r85a.js?v=000846806017';
+import { R85A_SFX, R85A_HIT } from './render/battlefx-r85a.js?v=d60d64b3ee65';
+import { r85aRow, r85aPresent } from './battle-r85a.js?v=d60d64b3ee65';
 // 第86回 B班: 幻の職業 天下一の格闘王・混とんの大軍師の 技（render/battlefx-r86b.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・れい丸が もどる・太極・ギガ・スレイブ（battle-r86b.js）
-import { R86B_SFX, R86B_HIT } from './render/battlefx-r86b.js?v=000846806017';
-import { r86bPresent } from './battle-r86b.js?v=000846806017';
+import { R86B_SFX, R86B_HIT } from './render/battlefx-r86b.js?v=d60d64b3ee65';
+import { r86bPresent } from './battle-r86b.js?v=d60d64b3ee65';
 // 第86回 A班: 幻の職業 2つの 技（render/battlefx-r86a.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・ためた力の 風・かばう（battle-r86a.js）
-import { R86A_SFX, R86A_HIT } from './render/battlefx-r86a.js?v=000846806017';
+import { R86A_SFX, R86A_HIT } from './render/battlefx-r86a.js?v=d60d64b3ee65';
 // 第98回: きずなの職業の 技の 当たる 時間と 音（render/kizuna-art.js）
-import { KIZUNA_SFX, KIZUNA_HIT } from './render/kizuna-art.js?v=000846806017';
+import { KIZUNA_SFX, KIZUNA_HIT } from './render/kizuna-art.js?v=d60d64b3ee65';
 // 第88回: 作品の 品を「使う」えんしゅつ（render/battlefx-r88.js）
-import { R88_SFX, R88_HIT } from './render/battlefx-r88.js?v=000846806017';
-import { r86aPresent } from './battle-r86a.js?v=000846806017';
+import { R88_SFX, R88_HIT } from './render/battlefx-r88.js?v=d60d64b3ee65';
+import { r86aPresent } from './battle-r86a.js?v=d60d64b3ee65';
 // 第88回 M1班: 魔王の 天地魔闘の構え（render/battlefx-r88m.js。かまえの えんしゅつは PARTY_ANIMS に まぜて ある）・手刀の 反撃・火の 鳥（battle-r88m.js）
-import { R88M_SFX, R88M_HIT } from './render/battlefx-r88m.js?v=000846806017';
-import { r88mPresent } from './battle-r88m.js?v=000846806017';
+import { R88M_SFX, R88M_HIT } from './render/battlefx-r88m.js?v=d60d64b3ee65';
+import { r88mPresent } from './battle-r88m.js?v=d60d64b3ee65';
 // 第44回の ポケモンの 技（味方の ポケモンが 敵に・敵の ポケモンが みんなに）
-import { PK_ANIMS, PK_SFX, PK_HIT, PK_ALLY_FX } from './render/battlefx-pokemon.js?v=000846806017';
-import { DQ_ANIMS, DQ_SFX, DQ_HIT, DQ_ALLY_FX } from './render/battlefx-dqm.js?v=000846806017';
+import { PK_ANIMS, PK_SFX, PK_HIT, PK_ALLY_FX } from './render/battlefx-pokemon.js?v=d60d64b3ee65';
+import { DQ_ANIMS, DQ_SFX, DQ_HIT, DQ_ALLY_FX } from './render/battlefx-dqm.js?v=d60d64b3ee65';
 // 第48回の 大技エンジン（ためる → はなつ。render/axfx.js）: 時間は axTiming、ダメージの 数は はなって あたった ときに
-import { axTiming, axHoldMs, axAllyFx, axIsParty, axEventAnim, axEventOpts, axEnemyPose, axDef } from './render/axfx.js?v=000846806017';
+import { axTiming, axHoldMs, axAllyFx, axIsParty, axEventAnim, axEventOpts, axEnemyPose, axDef } from './render/axfx.js?v=d60d64b3ee65';
 // 大技の 前に 見せる ひらめきの 時間（サーバーの 待ち時間と おなじ 数。shared/ax-time.js）
-import { AX_HIRA_PRE_MS } from '../shared/ax-time.js?v=000846806017';
-import { enemyActKind, startEnemyAct, actPose, actColor, hitStyle, closeUp } from './render/enemyfx.js?v=000846806017';
-import { targetTag } from './ui/info.js?v=000846806017';
+import { AX_HIRA_PRE_MS } from '../shared/ax-time.js?v=d60d64b3ee65';
+import { enemyActKind, startEnemyAct, actPose, actColor, hitStyle, closeUp } from './render/enemyfx.js?v=d60d64b3ee65';
+import { targetTag } from './ui/info.js?v=d60d64b3ee65';
 // 第38回 C: バフ・デバフ・じわじわ回復の しるし（のこりの 行動の 回数）
-import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js?v=000846806017';
-import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js?v=000846806017';
+import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js?v=d60d64b3ee65';
+import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js?v=d60d64b3ee65';
 // 第35回: 技えらびの タブ（効果ごと）
-import { skillTabs, startTab, abilityElements } from '../shared/skill-tabs.js?v=000846806017';
+import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../shared/skill-tabs.js?v=d60d64b3ee65';
 // 第69回: 技の ならび（弱い じゅん。職業の ほせい なし）
-import { sortByStdPower } from '../shared/skill-sort.js?v=000846806017';
-import './ui/r69-css.js?v=000846806017';
+import { sortByStdPower } from '../shared/skill-sort.js?v=d60d64b3ee65';
+import './ui/r69-css.js?v=d60d64b3ee65';
 // 第111回 A班: 技の オン／オフ（オート×の 印・せつめいの ボタン）の CSS
-import './ui/r111-css.js?v=000846806017';
-import './ui/r35-css.js?v=000846806017';
-import { bindBattlePad, battlePadMenu, TACTICS_CMD, tacticsToast } from './battle-pad.js?v=000846806017';
-import { battleWagon, battleSwapMenu, applyBattleSwap, wagonSwapFx } from './ui/wagon.js?v=000846806017';
-import { ENEMY_RATE_NAMES } from '../shared/data/difficulty.js?v=000846806017';
-import { ResultSheet } from './ui/result.js?v=000846806017';
-import { paintRare } from './ui/rarity.js?v=000846806017';
+import './ui/r111-css.js?v=d60d64b3ee65';
+import './ui/r35-css.js?v=d60d64b3ee65';
+// 第114回 A1班: 戦いの 技えらびの「お気に入り」「ほかの技」の 札
+import './ui/r114-css.js?v=d60d64b3ee65';
+import { bindBattlePad, battlePadMenu, TACTICS_CMD, tacticsToast } from './battle-pad.js?v=d60d64b3ee65';
+import { battleWagon, battleSwapMenu, applyBattleSwap, wagonSwapFx } from './ui/wagon.js?v=d60d64b3ee65';
+import { ENEMY_RATE_NAMES } from '../shared/data/difficulty.js?v=d60d64b3ee65';
+import { ResultSheet } from './ui/result.js?v=d60d64b3ee65';
+import { paintRare } from './ui/rarity.js?v=d60d64b3ee65';
 // 第4章の しかけ（月の鏡・まぼろしの 分身・魔神のランプ・ボスの 大技）
-import { CH4_ALLY_FX, ch4ItemEntries, ch4ItemPick, ch4ItemInfo, ch4Present, vanishFx, drawShade, drawBurrow } from './battle-ch4.js?v=000846806017';
+import { CH4_ALLY_FX, ch4ItemEntries, ch4ItemPick, ch4ItemInfo, ch4Present, vanishFx, drawShade, drawBurrow } from './battle-ch4.js?v=d60d64b3ee65';
 // 第4章 Step 7 の 砂の底の神殿と モルガナ（鏡のうつし身・水のろうの 絵・水の衣・光・大波・水の守りの歌）
-import { templeSprite, templeDraw, templeStart, TEMPLE_SFX } from './battle-temple.js?v=000846806017';
+import { templeSprite, templeDraw, templeStart, TEMPLE_SFX } from './battle-temple.js?v=d60d64b3ee65';
 // 第5章 Step 2 の 星の番人アルゴス（見通しの目。battle-ch5.js）
-import { towerDraw, TOWER_SFX } from './battle-ch5.js?v=000846806017';
+import { towerDraw, TOWER_SFX } from './battle-ch5.js?v=d60d64b3ee65';
 // 第5章 Step 4 の ガイアイーター（部位の え・音。battle-gaia.js）
-import { gaiaSprite, GAIA_SFX } from './battle-gaia.js?v=000846806017';
+import { gaiaSprite, GAIA_SFX } from './battle-gaia.js?v=d60d64b3ee65';
 // 第5章 Step 5 の ノクトの影（まねた 人の 影を かさねた え。battle-nocto.js）
-import { noctoSprite, NOCTO_SFX } from './battle-nocto.js?v=000846806017';
+import { noctoSprite, NOCTO_SFX } from './battle-nocto.js?v=d60d64b3ee65';
 // 第5章 Step 6・7 の ノクト（1回目）と 大地の神殿の 魔物（音・コマンド「手をのばす」。battle-earth.js）
-import { EARTH_SFX, earthReachItem, earthReachPick, REACH_INFO } from './battle-earth.js?v=000846806017';
+import { EARTH_SFX, earthReachItem, earthReachPick, REACH_INFO } from './battle-earth.js?v=d60d64b3ee65';
 // 第5章 Step 9 の ノクト（本気）・魔王ソリトゥス（音・コマンド「よびかける」「家族のきずな技」。battle-final.js）
-import { FINAL_SFX, FINAL_HIT, FINAL_OWN_TELE, finalCmdItems, finalCmdPick } from './battle-final.js?v=000846806017';
+import { FINAL_SFX, FINAL_HIT, FINAL_OWN_TELE, finalCmdItems, finalCmdPick } from './battle-final.js?v=d60d64b3ee65';
 // 第2部 第8章 第4幕: よびかける・千年の約束・おうえん（battle-c8r.js）
-import { c8rCmdItems, c8rCmdPick, C8R_SFX } from './battle-c8r.js?v=000846806017';
+import { c8rCmdItems, c8rCmdPick, C8R_SFX } from './battle-c8r.js?v=d60d64b3ee65';
 // 第3部 第1章 第1幕: 星の子の光（左上）・ともしびの しるし（battle-c9a.js）
-import { c9aStart, c9aStatus, C9A_SFX } from './battle-c9a.js?v=000846806017';
+import { c9aStart, c9aStatus, C9A_SFX } from './battle-c9a.js?v=d60d64b3ee65';
 // 第3部 第1章 第2幕: てらす・デデドン大王の 音（battle-c9b.js）
-import { C9B_SFX } from './battle-c9b.js?v=000846806017';
+import { C9B_SFX } from './battle-c9b.js?v=d60d64b3ee65';
 // 第3部 第1章 第3幕: ナゾカケ・ヒックリカエール2号の 音（battle-c9c.js）
-import { C9C_SFX } from './battle-c9c.js?v=000846806017';
+import { C9C_SFX } from './battle-c9c.js?v=d60d64b3ee65';
 // 第3部 第1章 第4幕: ムウ・星のうたの 音（battle-c9d.js）
-import { C9D_SFX } from './battle-c9d.js?v=000846806017';
+import { C9D_SFX } from './battle-c9d.js?v=d60d64b3ee65';
 // 第3部 第2章 第1幕: タマゴン・モルドの 音（battle-c10a.js）
-import { C10A_SFX } from './battle-c10a.js?v=000846806017';
+import { C10A_SFX } from './battle-c10a.js?v=d60d64b3ee65';
 // 第3部 第2章 第2幕: ゲッコー・シロフクロウの 音（battle-c10b.js）
-import { C10B_SFX } from './battle-c10b.js?v=000846806017';
+import { C10B_SFX } from './battle-c10b.js?v=d60d64b3ee65';
 // 第3部 第2章 第3幕: たいさ・アルゴルの 音（battle-c10c.js）
-import { C10C_SFX } from './battle-c10c.js?v=000846806017';
+import { C10C_SFX } from './battle-c10c.js?v=d60d64b3ee65';
 // 第3部 第2章 第4幕: 門の 番人・ミラーレ・音を鳴らすの 音（battle-c10d.js）
-import { C10D_SFX } from './battle-c10d.js?v=000846806017';
+import { C10D_SFX } from './battle-c10d.js?v=d60d64b3ee65';
 // 第3部 第3章 第1幕: 星座のけもの・いかり船長・時計を投げるの 音（battle-c11a.js）
-import { C11A_SFX } from './battle-c11a.js?v=000846806017';
+import { C11A_SFX } from './battle-c11a.js?v=d60d64b3ee65';
 // 第3部 第3章 第2幕: ランプの番人・月のむかえ オボロ・よびかけるの 音（battle-c11b.js）
-import { C11B_SFX } from './battle-c11b.js?v=000846806017';
+import { C11B_SFX } from './battle-c11b.js?v=d60d64b3ee65';
 // 第3部 第3章 第3幕: バラバラン3号・近衛の隊長エース・アルゴルにたのむの 音（battle-c11c.js）
-import { C11C_SFX } from './battle-c11c.js?v=000846806017';
+import { C11C_SFX } from './battle-c11c.js?v=d60d64b3ee65';
 // 第3部 第3章 第4幕: 鏡と月の使い・かがやきの女王ポラリス・手をつなぐ・八つの音の 音（battle-c11d.js）
-import { C11D_SFX } from './battle-c11d.js?v=000846806017';
+import { C11D_SFX } from './battle-c11d.js?v=d60d64b3ee65';
 // 第5章 Step 8 の 影の城の 魔物と 3人の まぼろし（音。battle-phantom.js）
-import { PHANTOM_SFX } from './battle-phantom.js?v=000846806017';
+import { PHANTOM_SFX } from './battle-phantom.js?v=d60d64b3ee65';
 // 第2部 第6章 Step 1・2 の 魔物と サンドクロック・ギアドン（音・前ぶれの バナーは 自分で。battle-ch6.js）
-import { CH6_SFX, CH6_OWN_TELE } from './battle-ch6.js?v=000846806017';
+import { CH6_SFX, CH6_OWN_TELE } from './battle-ch6.js?v=d60d64b3ee65';
 // 第2部 第6章 Step 3・4 の 魔物と 星くいのよる鳥・ペンデュラの 音（battle-road.js。前ぶれの バナーは CH6_OWN_TELE に 入っている）
-import { ROAD_SFX } from './battle-road.js?v=000846806017';
+import { ROAD_SFX } from './battle-road.js?v=d60d64b3ee65';
 // 第2部 第6章 Step 5 の 時計塔の 魔物と カリヨンの 音（battle-tokei.js）
-import { TOKEI_SFX } from './battle-tokei.js?v=000846806017';
+import { TOKEI_SFX } from './battle-tokei.js?v=d60d64b3ee65';
 // 第2部 第6章 Step 6 の 魔物・ゼンマイ・リオンの けいこの 音と、リオンの 人の 絵（battle-tokei6.js）
-import { TOKEI6_SFX, tokei6Sprite } from './battle-tokei6.js?v=000846806017';
+import { TOKEI6_SFX, tokei6Sprite } from './battle-tokei6.js?v=d60d64b3ee65';
 // 第2部 第7章 第3幕: マレフィナが 黒い 竜に なった あとの え（battle-c7i.js）
-import { c7iSprite, C7I_SFX } from './battle-c7i.js?v=000846806017';
+import { c7iSprite, C7I_SFX } from './battle-c7i.js?v=d60d64b3ee65';
 // 第2部 第8章 第1幕: イアゴン・ジャハールの 技の 音（battle-c8a.js）
-import { C8A_SFX } from './battle-c8a.js?v=000846806017';
+import { C8A_SFX } from './battle-c8a.js?v=d60d64b3ee65';
 // 第2部 第8章 第2幕: ペイニックと パニクル・ハデロスの 技の 音（battle-c8b.js）
-import { C8B_SFX } from './battle-c8b.js?v=000846806017';
+import { C8B_SFX } from './battle-c8b.js?v=d60d64b3ee65';
 // 第2部 第8章 第3幕: マジカメック・クッパードの 技の 音（battle-c8c.js）
-import { C8C_SFX } from './battle-c8c.js?v=000846806017';
+import { C8C_SFX } from './battle-c8c.js?v=d60d64b3ee65';
 // 第2部 第7章 第1幕 の 魔物・ウツボきょうだい・オクタリア・カリムの 音（battle-c7.js）
-import { C7_SFX } from './battle-c7.js?v=000846806017';
+import { C7_SFX } from './battle-c7.js?v=d60d64b3ee65';
 // 第2部 第7章 第2幕 の 魔物・ジョリーホック号・ホック船長・カイの 音（battle-c7s.js）
-import { C7S_SFX } from './battle-c7s.js?v=000846806017';
+import { C7S_SFX } from './battle-c7s.js?v=d60d64b3ee65';
 // 第105回: 戦いの 中の 会話を 1行ずつ 読む（タップ・決定で 次へ）
-import { talkBind, talkUnbind, talkSnap, talkDoneEv, talkStart, talkUpdate, talkBusy } from './battle-talk.js?v=000846806017';
+import { talkBind, talkUnbind, talkSnap, talkDoneEv, talkStart, talkUpdate, talkBusy } from './battle-talk.js?v=d60d64b3ee65';
 
 // たたかいの え の こまかさ（おもい きかいで さげたら、その あいだは さげた まま）
 let battleRes = BRES;
@@ -978,6 +980,8 @@ export class BattleScene {
   // 第69回: タブ（種類）を かえるのは L・R（キーボードの Q・E。ListMenu の onLR）。十字キーの 左右は 列の はしで
   //   見えている ひとまとまり ずつ 前・つぎへ（おなじ タブの 中。ListMenu の onSide → pageJump）。スマホは 一覧の 左右の ◀ ▶。
   //   技の ならびは 弱い じゅん（openCommand。★お気に入りは その ならび）
+  // 第114回 A1班: 開くと まず「★お気に入り」（1まいめ）。ほかの 技は 2まいめ「ほかの技」（今までの タブ。お気に入りの 技も ★つき）。
+  //   L・R（Q・E）は ★お気に入り → ほかの技の タブ → … → ★お気に入り と 回る。スマホは 札を タップ（docs/plan-r114-skills-kanji.md）
   abilityMenu(ids, page = 'spell', keep = null) {
     const a = this.myActor;
     // look: 技の 名前・説明を 使う 人 むけに（男の子の 美少女戦士など。shared/ability-label.js）
@@ -990,6 +994,7 @@ export class BattleScene {
     const foes = this.enemies().filter((e) => e.alive);
     const weak = (ab) => abilityElements(ab).some((elm) => foes.some((e) => this.knownAffinity(e, elm) === 'weak'));
     const autoOff = new Set(this.autoOffOf(a));
+    const favSet = new Set(this.favsOf(a));
     const row = (id, fav) => {
       const ab = abilityFor(id, a);
       const isMk = ab.effect.type === 'mahouken';
@@ -1009,7 +1014,7 @@ export class BattleScene {
       // 第111回 A班: オートで 使わない 技の 印（L2・R2・O キー・せつめいの ボタンで 切りかえ。toggleAutoOff）
       const aoff = autoOff.has(id);
       return {
-        html: `${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${ab.name}${slv >= 2 ? `<span class="tag slv">Lv${slv}</span>` : ''}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${pen ? '<span class="tag warn">他</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
+        html: `${!fav && favSet.has(id) ? '<span class="favmk" title="お気に入り">★</span>' : ''}${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${ab.name}${slv >= 2 ? `<span class="tag slv">Lv${slv}</span>` : ''}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${pen ? '<span class="tag warn">他</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
         right: isMk ? '▶' : `${cost}`,
         rightCls: pen ? 'pen' : '',
         value: id,
@@ -1019,7 +1024,8 @@ export class BattleScene {
       };
     };
     const tabs = skillTabs(ids, { abs: (id) => abilityFor(id, a), job: pc.job, favs: this.favsOf(a) });
-    const tab = startTab(tabs, keep?.tab || this.lastTab(a, page));
+    // 第114回 A1班: はじめは お気に入り（ない 時は 前に 見た ほかの技の タブ）。出しなおし・相手を えらぶ 所から もどった 時は その タブ
+    const tab = keep?.tab && tabs.some((t) => t.id === keep.tab) ? keep.tab : battleStartTab(tabs, this.lastTab(a, page));
     const cur = tabs.find((t) => t.id === tab) || { id: 'all', ids: [] };
     const items = cur.ids.map((id) => row(id, cur.id === 'fav'));
     // まえに えらんだ 技から はじめる（タブごと。リストの 見え方も その ときの まま）
@@ -1077,7 +1083,7 @@ export class BattleScene {
       // 相手を えらぶ 間も おなじ せつめい（「もう一度タップ」は もう いらない）
       this.info(battleSkillText(it.value, pc, { lv: a.slv?.[it.value] || 1, compact: this.compactInfo() }));
       const t = ab.target;
-      const back = () => this.abilityMenu(ids, page);
+      const back = () => this.abilityMenu(ids, page, { value: it.value, tab: cur.id });
       // 第82回 B班: 玉がえは 玉を えらぶ（battle-r82b.js）
       if (ab.effect.type === 'tamagae') return tamaMenu(this, a, it.value, back);
       // 第83回 A班: 作戦を立てるは 作戦を えらぶ（battle-r83a.js）
@@ -1094,10 +1100,24 @@ export class BattleScene {
     this.menu.onSide = (d) => this.menu.pageJump(d);
     // タブの 札（タップで かえる）。L・R（Q・E）でも かえる（ListMenu の onLR）
     const go = (id) => {
-      if (id === cur.id) return;
-      this.rememberTab(a, page, id);
+      if (!id || id === cur.id) return;
+      // 第114回 A1班: おぼえるのは ほかの技の タブ だけ（開く 時は いつも お気に入り）
+      if (id !== 'fav') this.rememberTab(a, page, id);
       this.abilityMenu(ids, page, { tab: id });
     };
+    const tabBtn = (t) => el('button', {
+      class: `btn bt ${t.id === cur.id ? 'sel' : ''} bt-${t.id}`,
+      role: 'tab',
+      title: t.title,
+      // ほかの技の 時は「★」だけ（札が よこに 入りきる ように。前の ★の タブと 同じ）
+      text: t.id === 'fav' ? (cur.id === 'fav' ? '★お気に入り' : t.label) : t.label,
+      onclick: (e) => {
+        e.stopPropagation();
+        this.game.audio.sfx('cursor');
+        go(t.id);
+      },
+    });
+    const others = tabs.filter((t) => t.id !== 'fav');
     if (tabs.length > 1) {
       // 「← もどる」も 札の ならびの 左に（1行 ぶん 技が 多く 見える。css の .has-tabs）
       const bar = el('div', { class: 'b-tabs', role: 'tablist' }, el('button', {
@@ -1108,17 +1128,21 @@ export class BattleScene {
           e.stopPropagation();
           this.menu?.cancel();
         },
-      }), ...tabs.map((t) => el('button', {
-        class: `btn bt ${t.id === cur.id ? 'sel' : ''} bt-${t.id}`,
-        role: 'tab',
-        title: t.title,
-        text: t.label,
-        onclick: (e) => {
-          e.stopPropagation();
-          this.game.audio.sfx('cursor');
-          go(t.id);
-        },
-      })));
+      }), ...tabs.filter((t) => t.id === 'fav').map(tabBtn),
+      // 第114回 A1班: お気に入りの 時は「ほかの技 ▶」1つ。ほかの技の 時は 見出しと 種類の タブ
+      ...(cur.id === 'fav'
+        ? [el('button', {
+          class: 'btn bt bt-other',
+          role: 'tab',
+          title: `${OTHER_PAGE_LABEL}（種類ごと）`,
+          text: `${OTHER_PAGE_LABEL} ▶`,
+          onclick: (e) => {
+            e.stopPropagation();
+            this.game.audio.sfx('cursor');
+            go(otherStartTab(tabs, this.lastTab(a, page)));
+          },
+        })]
+        : [el('span', { class: 'bt-olabel', text: `${OTHER_PAGE_LABEL}：` }), ...others.map(tabBtn)]));
       this.cmdEl.insertBefore(bar, this.menu.pageWrap || this.menu.root);
       // えらんでいる 札が 見えるように（よこに スクロール）
       const sel = bar.querySelector('.sel');

@@ -4,22 +4,22 @@
 //   はじめて 開いた 人（まだ きろくが ない）は、この回に ふえた 品（r: 50）だけ NEW。あとは 前に 開いた ときに なかった 品が NEW
 //   引っこしの 合言葉（world/transfer.js）には 入れない（なくても こまらない。NEW が 少し 多く 出る だけ）
 // ・景品の 道具（data/items-prize-r50.js）: 乗り物券・よびぶえ・修行の書・経験の書（world/services.js の useItem から）
-import { ITEMS } from '../data/items.js?v=000846806017';
-import { MONSTERS } from '../data/monsters.js?v=000846806017';
-import { MONSTER_FRIENDS, ROSTER_MAX, monsterLevelCap } from '../data/companions.js?v=000846806017';
-import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=000846806017';
-import { jobLevelCap } from '../data/job-trials.js?v=000846806017';
-import { VEHICLES, cleanVehicles } from '../data/vehicles.js?v=000846806017';
-import { PRIZES, MEDAL_REWARDS, prizesFor, medalRewardOpen } from '../data/casino.js?v=000846806017';
-import { STAR_TRADES, starTradesFor } from '../data/shops.js?v=000846806017';
-import { prizeCatOf } from '../data/prizes-r50.js?v=000846806017';
+import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
+import { MONSTERS } from '../data/monsters.js?v=d60d64b3ee65';
+import { MONSTER_FRIENDS, ROSTER_MAX, monsterLevelCap } from '../data/companions.js?v=d60d64b3ee65';
+import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=d60d64b3ee65';
+import { jobLevelCap } from '../data/job-trials.js?v=d60d64b3ee65';
+import { VEHICLES, cleanVehicles } from '../data/vehicles.js?v=d60d64b3ee65';
+import { PRIZES, MEDAL_REWARDS, prizesFor, medalRewardOpen } from '../data/casino.js?v=d60d64b3ee65';
+import { STAR_TRADES, starTradesFor } from '../data/shops.js?v=d60d64b3ee65';
+import { prizeCatOf } from '../data/prizes-r50.js?v=d60d64b3ee65';
 import {
   addItem, removeItem, itemCount, gainExp, gainJobBattles, expForLevel, MAX_LEVEL, newMonsterCompanion, catchUpLevel, computeStats,
-} from '../stats.js?v=000846806017';
-import { ensureCompanions, ensureStorage, companionOf, addMonsterCompanion, afterRosterChange, partyOf, STORAGE_MAX } from './party.js?v=000846806017';
-import { jobLabel } from '../job-label.js?v=000846806017';
+} from '../stats.js?v=d60d64b3ee65';
+import { ensureCompanions, ensureStorage, companionOf, addMonsterCompanion, afterRosterChange, partyOf, STORAGE_MAX } from './party.js?v=d60d64b3ee65';
+import { jobLabel } from '../job-label.js?v=d60d64b3ee65';
 // 第112回 B班: 職業Lv で ふえた ボーナスの 文（修行の書）
-import { jobUpBonus } from './growth.js?v=000846806017';
+import { jobUpBonus } from './growth.js?v=d60d64b3ee65';
 
 // ───────────── NEW の しるし ─────────────
 const SEEN_MAX = 400;

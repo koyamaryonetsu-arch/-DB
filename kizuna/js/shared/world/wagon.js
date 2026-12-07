@@ -1,20 +1,22 @@
 // 馬車（サーバーの きまり）: もらう・乗りかえ・総入れかえ・経験値の おすそわけ・たたかいでの いれかえ
 //   きまりの せつめいは data/wagon.js
-import { MAPS } from '../maps/index.js?v=000846806017';
-import { scaleExp } from '../data/difficulty.js?v=000846806017';
-import { COMPANION_SLOTS } from '../data/companions.js?v=000846806017';
-import { JOBS } from '../data/jobs.js?v=000846806017';
-import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=000846806017';
-import { computeStats, fullHeal } from '../stats.js?v=000846806017';
-import { pub } from '../battle.js?v=000846806017';
+import { MAPS } from '../maps/index.js?v=d60d64b3ee65';
+import { scaleExp } from '../data/difficulty.js?v=d60d64b3ee65';
+import { COMPANION_SLOTS } from '../data/companions.js?v=d60d64b3ee65';
+import { JOBS } from '../data/jobs.js?v=d60d64b3ee65';
+import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=d60d64b3ee65';
+import { computeStats, fullHeal } from '../stats.js?v=d60d64b3ee65';
+import { pub } from '../battle.js?v=d60d64b3ee65';
 import {
   partyOf, companionOf, ensureCompanions, stowGear, afterRosterChange, syncParty, nameOfKey, supportInfo,
   famCopy, humanCharIds, dropMissingFam, creditSupportOwner, PARTY_MAX, BATTLE_FILL,
-} from './party.js?v=000846806017';
+} from './party.js?v=d60d64b3ee65';
 // 第51回 B: 家族のけいじ板（入れかえで ぬけた 人の ひらめき技）
-import { boardHirameki } from './family-board.js?v=000846806017';
+import { boardHirameki } from './family-board.js?v=d60d64b3ee65';
 // 第51回 F: 幻の職業の 記録（馬車に もどる 自分の キャラの ぶん）
-import { addFeats } from './phantom.js?v=000846806017';
+import { addFeats } from './phantom.js?v=d60d64b3ee65';
+// 第114回 A1班: お気に入りの 系れつの 入れかえ
+import { favLearned } from '../favorites.js?v=d60d64b3ee65';
 
 const fail = (reason, extra = {}) => ({ ok: false, reason, ...extra });
 const isFam = (k) => String(k || '').startsWith('fam:');
@@ -533,6 +535,8 @@ function writeBack(world, ctx, a) {
     ch.skillUse = { ...a.use };
     if (a.hiraNew?.length) {
       ch.hirameki = [...new Set([...(Array.isArray(ch.hirameki) ? ch.hirameki : []), ...a.hiraNew])];
+      // 第114回 A1班: ひらめいた 上の 技で お気に入りの 下の 技を 入れかえ（favorites.js）
+      favLearned(ch, a.hiraNew);
       boardHirameki(world, ch, a.hiraNew);
     }
   }
