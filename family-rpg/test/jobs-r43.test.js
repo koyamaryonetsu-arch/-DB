@@ -227,7 +227,10 @@ test('第43回の 技: 6こ・Lv10 が 一番 MP・看板の 技・プランの 
   assert.equal(A('mu_koura').target, 'enemies');
   assert.ok(partsOf(A('mr_star').effect).some((p) => p.type === 'buff' && p.stat === 'def' && p.mult >= 1.5), 'スター: とても 強い 守り');
   assert.ok(partsOf(A('mr_hip').effect).some((p) => p.type === 'atbSet'), 'ヒップドロップ: ときどき 気絶');
-  assert.ok(A('mario_sig').effect.hits >= 3 && !A('mario_sig').effect.random, 'スーパースターラッシュ: 敵全体に 連続ジャンプ');
+  // 第114回 A2班: スーパースターラッシュは ふみつけで 目を回す（atbSet）を 足した（data/master-r114.js）
+  const rush = partsOf(A('mario_sig').effect).find((p) => p.type === 'phys');
+  assert.ok(rush.hits >= 3 && !rush.random, 'スーパースターラッシュ: 敵全体に 連続ジャンプ');
+  assert.ok(partsOf(A('mario_sig').effect).some((p) => p.type === 'atbSet' && p.chance < 1), 'スーパースターラッシュ: ときどき 目を回す');
 });
 
 test('第43回の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・土管ワープで にげる・オートでも こわれない', () => {

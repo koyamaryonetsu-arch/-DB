@@ -1425,6 +1425,12 @@ body.talking .mon-pop { top: 26%; }
 .aff-line.a-null { color: var(--warn); }
 .aff-line.a-normal { color: var(--text); }
 .aff-line.a-stance { color: #ffa22a; font-weight: bold; }
+/* 第114回 A2班: 弱点の しるし（ねらう 相手を えらぶ 時。client/battle.js の weakMark） */
+.aff-line.wk-superWeak { color: #ff6a4a; font-weight: bold; }
+.aff-line.wk-weak { color: var(--accent); font-weight: bold; }
+.aff-line.wk-resist { color: #9ab8d8; }
+.aff-line.wk-superResist { color: #7a9ac8; font-weight: bold; }
+.aff-line.wk-immune { color: var(--warn); font-weight: bold; }
 .aff.weak { color: var(--accent); font-weight: bold; }
 .aff.resist { color: var(--muted); }
 .aff.null { color: var(--warn); }

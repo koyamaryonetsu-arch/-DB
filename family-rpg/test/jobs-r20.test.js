@@ -257,7 +257,8 @@ test('新しい こうか: マダンテ・ミナデイン・回復魔力の 光�
   use(b, me, 'dz_madante');
   const dmg = 99999 - b.enemies[0].hp;
   assert.equal(me.mp, 0, 'MPは 0に');
-  assert.ok(dmg >= (130 + 30) * 3 * 0.9 && dmg <= (130 + 30) * 3 * 1.1, `ダメージ ${dmg}`);
+  // 第114回 A2班: マスター技は 2割 強く（のこりの MP × 3 → × 3.6。data/master-r114.js）
+  assert.ok(dmg >= (130 + 30) * 3.6 * 0.9 && dmg <= (130 + 30) * 3.6 * 1.1, `ダメージ ${dmg}`);
   // テラデイン（第31回: もとの ミナデイン。仲間から MPを 集めない ロトの勇者 ひとりの 雷）
   {
     const r = setup('loto_hero', ['rockman'], { prep: (c) => master(c, 'hero') });

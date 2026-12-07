@@ -21,6 +21,8 @@ import { COMPANION_SLOTS } from '../data/companions.js';
 import { STORAGE_MAX } from './party.js';
 import { WAGON_SLOTS } from '../data/wagon.js';
 import { repairChar } from './save.js';
+// 第114回 A2班: 弱点の しるしの きろく（両方の しるしを 合わせる）
+import { mergeWk } from '../skill-identity.js';
 import { mergeTreasureMaps } from '../data/treasure.js';
 import { mergeSecret } from '../data/secret.js';
 import { mergeAlchemy } from './alchemy.js';
@@ -161,6 +163,8 @@ function mergeBody(b, a, t, tLater) {
       case 'kills': case 'seeds': case 'skillUse': out[k] = eachKey(vb, va, vt, (x, y, z) => add(x, y, z) || undefined); break;
       case 'feats': out.feats = mergeFeats(vb, va, vt); break;
       case 'hirameki': out.hirameki = [...new Set([...(Array.isArray(va) ? va : []), ...(Array.isArray(vt) ? vt : [])])]; break;
+      // 第114回 A2班: 弱点の しるしの きろく（両方の しるし。shared/skill-identity.js）
+      case 'wkHit': out.wkHit = mergeWk(va, vt); break;
       case 'jobs': out.jobs = mergeJobs(vb, va, vt); break;
       case 'bestiary': out.bestiary = mergeBestiary(vb, va, vt); break;
       case 'bank': out.bank = mergeBank(vb, va, vt); break;

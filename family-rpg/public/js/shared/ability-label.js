@@ -24,7 +24,8 @@ export { isMasc };
 const cache = new WeakMap();
 const merged = (base, over) => {
   let m = cache.get(base);
-  if (!m) {
+  // 第114回 A2班: 技の 数・説明を あとから かえた 時（master-r114.js の setMasterR114）は 作り直す
+  if (!m || m.effect !== base.effect || m.desc !== (over.desc ?? base.desc)) {
     m = { ...base, ...over };
     delete m.masc;
     cache.set(base, m);

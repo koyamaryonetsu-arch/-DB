@@ -9,6 +9,7 @@
 //       死 … ボスの 1回の 行動で だれかが たおれた わりあい（ぜんぶの 行動の うち）
 //       DMGMODE=plain … しくみを 使わない 人で はかる（しくみを 使わない 時の 重い 一撃も 見る）
 //   HPK・ATKK・MAGK（sim-ch9.mjs の ch9Run）で 敵の 強さを かけて ためせる
+//   R114=0 … マスター技を 前の 数（第114回 A2班の 前）で はかる
 //   TUNE=ファイル … {"mon":{魔物の id:{…}},"ab":{技の id:{…}}} を 魔物と 技の 表に かさねて ためす（配列は おきかえ）
 //   単体の わりあい … 1人ごとの 平均 ÷ 4人の うち いちばん 少ない 最大HP（大賢者）の いちばん 大きい 人
 process.env.KIT = 'shop';
@@ -36,6 +37,11 @@ function deepMerge(t, p) {
     if (v && typeof v === 'object' && !Array.isArray(v) && t[k] && typeof t[k] === 'object') deepMerge(t[k], v);
     else t[k] = v;
   }
+}
+// 第114回 A2班: R114=0 … マスター技を 前の 数に もどして はかる（前と 後の くらべ。data/master-r114.js）
+if (process.env.R114 === '0') {
+  const { setMasterR114 } = await import('../public/js/shared/data/master-r114.js');
+  setMasterR114(false);
 }
 if (process.env.TUNE) {
   const { readFileSync } = await import('node:fs');

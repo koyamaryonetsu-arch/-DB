@@ -134,6 +134,8 @@ import { r88pkActEnd } from './battle-r88-pokemon.js';
 import { r88DodgeTake } from './battle-r88-g19.js';
 // 第87回 A班: 呪文・回復の 魔力の 伸び（味方は 頭打ちの あとも 3分の 1 の 速さで のびる。pow-scale.js）
 import { powScaleFor } from './pow-scale.js';
+// 第114回 A2班: 技の 個性（型・場面）と 弱点の しるし（skill-identity.js・data/master-r114.js）
+import { typeMult, sceneMult, capScene, skillMark, wkToken } from './skill-identity.js';
 
 // 第31回: きずなゲージ・きずな技（ミナデイン）は なくなった（ミナデインは 合体技に。data/dual.js の dt_minadein）
 // 合体技の 2人の 強さの 合わせかた（dualProxy）: 強い ほうの 強さ ＋ 弱い ほうの この わりあい
@@ -1035,6 +1037,8 @@ export class Battle {
             break;
           }
         }
+        // 第114回 A2班: 弱点の しるしの きろく（この 技で 当てた 敵の 種類。noteWk。ひらめいた 時は つけない）
+        if (c.side === 'ally') ev.wk = cmd.id;
         ev.lines.push(cast(a.cast || `{a}は${a.name}を使った！`, firstTarget));
         this.pushCoverMsg(ev);
         if (isSpell && this.noSpells) {
@@ -1066,6 +1070,8 @@ export class Battle {
         if (r88MirrorSpell(this, c, a, cmd, ev, pen.powMult, targets)) break;
         const pow = pen.powMult * classmateMult(this, c);
         this.applyAbility(c, a, cmd, ev, pow, targets);
+        // 第114回 A2班: 反動（次の 番が おそい・うでが いたむ。自分は たおれない）
+        this.idnRecoil(c, a, ev);
         // 第51回: 天候をあやつる者の 技は 空も かえる（battle-weather.js）
         skillWeather(this, c, a, ev);
         // 大魔導王の 二重呪文（battle-r51b.js）
@@ -1075,6 +1081,75 @@ export class Battle {
       default:
         ev.lines.push(`${c.name}は様子を見ている。`);
     }
+    // 第114回 A2班: 使った 回数（同じ 戦いで 使う たびに・つづけて 使う たびに）・はじめの 番（skill-identity.js の 場面）
+    if (c.side === 'ally') this.idnAfterAct(c, cmd.type === 'ability' ? cmd.id : `@${cmd.type}`);
+  }
+
+  // ───────────── 第114回 A2班: 技の 個性（型・場面）と 弱点の しるし（skill-identity.js）─────────────
+  // 型・場面の ある 技の しるし（味方の 技だけ。idnOff … 道具で 前の 計算と くらべる 時）
+  idnOf(c, eff) {
+    return c?.side === 'ally' && eff?.idn && this.idnOff !== true ? eff.idn : null;
+  }
+  // 型の ための ようす（生きて いる 仲間の 数）
+  idnState(c) {
+    return { allyN: this.sideOf(c, true).filter((x) => x.alive && !x.fled).length };
+  }
+  // 場面の 倍（idnOff === 'scene' … 場面を 見ない。物さしの「ふつうの 時」を はかる）
+  idnScene(c, t, idn, opts = {}) {
+    if (this.idnOff === 'scene') return 1;
+    const mates = this.sideOf(c, true).filter((x) => x !== c && !x.fled);
+    const allyLow = mates.length ? Math.min(...mates.map((x) => (x.alive && x.maxHp > 0 ? x.hp / x.maxHp : 0))) : 1;
+    const k = this.combo;
+    const chainOn = !!(k?.actor && k.actor !== c.id && this.time - k.time <= COMBO_WINDOW);
+    const s = { enemies: this.sideOf(c, false).filter((x) => x.alive && !x.fled).length, allyLow };
+    return sceneMult(s, c, t, idn, {
+      ...opts,
+      uses: c.idnUse?.[idn.key] || 0,
+      chain: c.idnLast === idn.key ? c.idnChain || 0 : 0,
+      first: !c.idnActed,
+      chainOn,
+      weatherUp: weatherMult(this, c.side, opts.element) > 1,
+    });
+  }
+  // 行動の あと: 使った 回数・つづけて 使った 回数・はじめの 番が すんだ
+  idnAfterAct(c, key) {
+    c.idnActed = true;
+    if (key && !key.startsWith('@')) {
+      c.idnUse = c.idnUse || {};
+      c.idnUse[key] = (c.idnUse[key] || 0) + 1;
+    }
+    c.idnChain = c.idnLast === key ? (c.idnChain || 0) + 1 : 1;
+    c.idnLast = key;
+  }
+  // 反動: slow … 次の 番が おそい／hurt … 最大HPの 1わり（HP は 1 より へらない）
+  idnRecoil(c, a, ev) {
+    const parts = a.effect?.type === 'multi' ? a.effect.parts || [] : [a.effect];
+    const rc = parts.find((p) => p?.idn?.recoil)?.idn?.recoil;
+    if (!rc || c.side !== 'ally' || !c.alive || !(ev.dealt > 0)) return;
+    if (rc === 'slow') {
+      ev.atbAfter = Math.min(ev.atbAfter ?? 0, -40);
+      ev.lines.push(`${c.name}の体が、小さくなってしまった…（次の番がおそくなる）`);
+    } else if (rc === 'hurt') {
+      const d = Math.min(c.hp - 1, Math.max(1, Math.round(c.maxHp * 0.1)));
+      if (d <= 0) return;
+      c.hp -= d;
+      (ev.results = ev.results || []).push({ id: c.id, dmg: d });
+      ev.lines.push(`${c.name}のうでが痛む…${d}のダメージを受けた！`);
+      ev.upd.push(c);
+    }
+  }
+  // 弱点の しるしの きろく: この 技で この 敵の 種類に 当てた（しるしが 出る 組だけ。もどりち: はじめて なら 1）
+  noteWk(c, t, ev) {
+    if (!ev?.wk || c?.side !== 'ally' || c.id !== ev.id || t?.side !== 'enemy' || !t.species || t.clone) return 0;
+    const a = ABILITIES[ev.wk];
+    const m = MONSTERS[t.species];
+    if (!a || !m) return 0;
+    if (!skillMark(a.effect, { resist: m.resist || {}, race: m.race, flying: !!m.flying, boss: !!t.boss })) return 0;
+    const tok = wkToken(t.species, ev.wk);
+    c.wkHit = c.wkHit || new Set();
+    if (c.wkHit.has(tok)) return 0;
+    c.wkHit.add(tok);
+    return 1;
   }
 
   // ムチ・ブーメランの ふつうの 攻撃（何体にも あたる。じゅんに ダメージが へる）
@@ -1843,7 +1918,11 @@ export class Battle {
     // atkFrom: 'def' … 攻撃力と 守備力の まんなかで なぐる（ガーディアンの ようさいの一撃 など。守りが かたいほど 強い）
     const base0 = eff.atkFrom === 'def' ? (effAtk(c) + effDfn(c)) / 2 : effAtk(c);
     // HPが 少ないほど 強い（社ちく。gritMult）
-    const atk = base0 * (c.charge && c.charge > 1 ? c.charge : 1) * gritMult(c);
+    // 第114回 A2班: 型（何で 強く なるか）は 力の もとに かける（skill-identity.js）
+    const idn = this.idnOf(c, eff);
+    const grit = gritMult(c);
+    const tm = idn ? typeMult(c, idn, 'phys', grit, this.idnState(c)) : 1;
+    const atk = base0 * tm * (c.charge && c.charge > 1 ? c.charge : 1) * grit;
     if (!estimate && c.charge > 1) c.charge = 1;
     let dmg;
     if (crit) {
@@ -1867,6 +1946,8 @@ export class Battle {
     dmg *= r84aPhysMult(this, c, t, eff, estimate);
     // きずなの力（ようかい化・おにの手と 足さない。第86回 A。battle-r86a.js）
     dmg *= r86aPhysMult(c);
+    // 第114回 A2班: 場面（とくいな 場面。型 × 場面 は 2倍 まで）
+    if (idn) dmg *= capScene(tm, this.idnScene(c, t, idn, { crit, kind: 'phys', element }));
     if (eff.vsRace?.[t.race]) dmg *= eff.vsRace[t.race];
     if (eff.vsElement) for (const [el, m] of Object.entries(eff.vsElement)) if ((t.resist[el] ?? 1) < 1) dmg *= m;
     if (element && element !== 'phys') dmg *= (t.resist[element] ?? 1) * jbWeak(c, t, element);
@@ -1886,10 +1967,19 @@ export class Battle {
     // 魔力は バフ・デバフ（魔力が 上がる 技）も かかる
     const pow = eff.stat === 'heal' ? (c.healPow || 0) : effMag(c);
     const scale = powScaleFor(c, pow, eff);
-    let dmg = base * scale * powMult * enemyFixedScale(c) * gritMult(c);
+    const grit = gritMult(c);
+    let dmg = base * scale * powMult * enemyFixedScale(c) * grit;
+    // 第114回 A2班: 型と 場面（呪文は ダメージに かける。skill-identity.js）
+    const idn = this.idnOf(c, eff);
+    if (idn) {
+      const tm = typeMult(c, idn, 'magic', grit, this.idnState(c));
+      dmg *= tm * capScene(tm, this.idnScene(c, t, idn, { kind: 'magic', element: eff.element }));
+    }
     // 第83回 B班: 魔物の 種類に 強い 呪文（おふだ。battle-r83b.js）
     dmg *= r83bMagicMult(c, t, eff);
-    const r = eff.element ? (t.resist[eff.element] ?? 1) : 1;
+    let r = eff.element ? (t.resist[eff.element] ?? 1) : 1;
+    // 第114回 A2班: 呪文の「かたい 敵に 強い」は 属性の 耐性を 半分 むし
+    if (idn?.scene === 'pierce' && r < 1 && this.idnOff !== 'scene') r += (1 - r) / 2;
     dmg *= r * jbWeak(c, t, eff.element);
     if (t.defending) dmg *= 0.75;
     if (eff.breath && t.buffs.breath) dmg *= 0.5;
@@ -1905,7 +1995,7 @@ export class Battle {
     if (res.resisted || res.dmg === 0) {
       ev.lines.push(t.side === 'enemy' ? `しかし${t.name}には効かなかった！` : `${t.name}はダメージを受けない！`);
       ev.results = ev.results || [];
-      ev.results.push({ id: t.id, miss: true, element: eff.element, aff: this.noteTried(t, eff.element) || undefined });
+      ev.results.push({ id: t.id, miss: true, element: eff.element, aff: this.noteTried(t, eff.element) || undefined, wk: this.noteWk(c, t, ev) || undefined });
       return 0;
     }
     // 第110回 P班: 呪文の 会心（魔力の暴走。職業レベルの ボーナス。job-bonus.js）
@@ -2028,7 +2118,7 @@ export class Battle {
     const aff = this.noteTried(t, info.element);
     if (aff === 'weak') ev.lines.push('弱点をついた！');
     else if (aff === 'resist') ev.lines.push(`${t.name}には、あまり効いていない…`);
-    ev.results.push({ id: t.id, dmg, crit: !!info.crit, element: info.element, aff: aff || undefined });
+    ev.results.push({ id: t.id, dmg, crit: !!info.crit, element: info.element, aff: aff || undefined, wk: this.noteWk(c, t, ev) || undefined });
     ev.upd.push(t);
     ev.dealt = (ev.dealt || 0) + dmg;
     ev.lastTarget = t;

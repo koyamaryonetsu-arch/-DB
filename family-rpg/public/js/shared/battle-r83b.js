@@ -250,7 +250,8 @@ export function r83bPlan(b, c, foes, mine, allies, hard = false) {
   }
   // 6) ゆうれい・アンデッド・悪魔が いたら: おふだ・おにの手（その 種類に 強い 技の うち、いちばん 大きい ダメージ）
   const ghosts = foes.filter((f) => GHOST_RACES.includes(f.race));
-  const strong = ghosts.length ? mine.filter(({ a }) => ['enemy', 'enemies'].includes(a.target) && GHOST_RACES.some((r) => prim(a).vsRace?.[r] > 1)) : [];
+  // 第114回 A2班: マスター技の「種族に 強い」（idn.races。data/master-r114.js）も その 種類に 強い 技
+  const strong = ghosts.length ? mine.filter(({ a }) => ['enemy', 'enemies'].includes(a.target) && GHOST_RACES.some((r) => prim(a).vsRace?.[r] > 1 || (prim(a).idn?.scene === 'race' && prim(a).idn.races?.includes(r)))) : [];
   if (strong.length && b.rng.chance(0.75)) {
     const t = ghosts.slice().sort((x, y) => x.hp - y.hp)[0];
     const est = ({ a }) => {

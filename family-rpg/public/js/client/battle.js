@@ -102,6 +102,8 @@ import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO
 import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../shared/skill-tabs.js';
 // 第69回: 技の ならび（弱い じゅん。職業の ほせい なし）
 import { sortByStdPower } from '../shared/skill-sort.js';
+// 第114回 A2班: 弱点の しるし（ねらう 相手を えらぶ 時。shared/skill-identity.js）
+import { skillMark, wkSet, wkToken, wkKnown, MARK_NAMES } from '../shared/skill-identity.js';
 import './ui/r69-css.js';
 // 第111回 A班: 技の オン／オフ（オート×の 印・せつめいの ボタン）の CSS
 import './ui/r111-css.js';
@@ -404,6 +406,8 @@ export class BattleScene {
     for (const c of msg.snap.combatants) this.c.set(c.id, { ...c, flash: 0, dead: !c.alive ? 1 : 0, lunge: 0 });
     // この たたかいで ためした 属性（'まもの|属性'）。図鑑に のっている ぶんと あわせて ねらう ときに 見せる
     this.tried = new Set();
+    // 第114回 A2班: この 戦いで 当てた 技と 敵の 種類（仲間の id → しるしの あつまり。セーブには 戦いの あとで サーバーが 足す）
+    this.wkLocal = new Map();
     // 戦いの 速さ（エフェクト）と 文字の 速さ（サーバーと おなじ あたい）
     this.fxSpeed = msg.snap.speed || 1;
     this.textSpeed = msg.snap.textSpeed || 1;
@@ -1092,7 +1096,7 @@ export class BattleScene {
       if (ab.effect.type === 'r84bForm') return formMenu(this, a, it.value, back);
       // 第85回 B班: 火竜をよぶ は 火竜を えらぶ（つづけて あいて。battle-r85b.js）
       if (ab.effect.type === 'r85bRyu') return ryuMenu(this, a, it.value, back);
-      if (t === 'enemy' || t === 'group') return this.pickFoe(t, (tid) => this.send({ type: 'ability', id: it.value, target: tid }), ab.name, ab.effect?.element, back);
+      if (t === 'enemy' || t === 'group') return this.pickFoe(t, (tid) => this.send({ type: 'ability', id: it.value, target: tid }), ab.name, { skill: it.value }, back);
       if (t === 'ally' || t === 'deadAlly') return this.pickAlly((tid) => this.send({ type: 'ability', id: it.value, target: tid }), t === 'deadAlly', ab.name, back);
       return this.send({ type: 'ability', id: it.value });
     }, () => this.openCommand(), null, detail, start, view, true, true);
@@ -1282,11 +1286,31 @@ export class BattleScene {
     return affinityOf(MONSTERS[e.species]?.resist?.[element] ?? 1);
   }
 
+  // 第114回 A2班: 弱点の しるし（その 技で その 敵が どう なるか。超弱点・弱点・耐性・超耐性・無効）
+  //   出す 条件: その 敵の 種類を たおした ことが あり（char.kills・この 戦いで たおした 物も）、かつ その 技を その 種類に 当てた ことが ある
+  //   当てた きろくは 技を 使う 人（自分・自分の 仲間）ごと（char.wkHit ＋ この 戦いの wkLocal）。敵の 種族は 見せない
+  weakMark(e, skill) {
+    const a = this.myActor;
+    const me = this.game.me;
+    const ab = ABILITIES[skill];
+    const mon = MONSTERS[e?.species];
+    if (!a || !me || !ab || !mon) return null;
+    const ch = a.charId === me.id ? me : (me.companions || []).find((x) => x?.char?.id === a.charId)?.char;
+    const hits = wkSet(ch?.wkHit);
+    for (const tk of this.wkLocal.get(a.id) || []) hits.add(tk);
+    const killedNow = this.enemies().some((x) => x.species === e.species && !x.alive && !x.fled);
+    if (!wkKnown(me.kills, hits, e.species, skill, killedNow)) return null;
+    return skillMark(ab.effect, { resist: mon.resist || {}, race: mon.race, flying: !!mon.flying, boss: !!e.boss });
+  }
+
   // ねらう 敵を えらぶ（ドラクエ ふう）
   //   mode 'enemy' … 1体（おなじ 種類が いれば A・B…）/ 'group' …「ゴブリン（2ひき）」の グループ / 'enemies' … えらばない（敵全体）
   //   element: 属性の 技で ねらう とき、ためした ことの ある 敵には 効きぐあいを 出す
+  //     第114回 A2班: { skill } … 技で ねらう 時は 弱点の しるし（weakMark）だけ を 出す（属性の 効きぐあいは 出さない）
   //   back: もどる ボタン（えらぶ まえの メニューへ）
   pickFoe(mode, done, title = 'だれをねらう？', element = null, back = null) {
+    const skill = element && typeof element === 'object' ? element.skill : null;
+    if (skill) element = null;
     // 砂に もぐった 敵は ねらえない（battle-ch4.js。みんな もぐっていたら えらばずに おくる → サーバーが「もぐっている！」）
     const list = this.enemies().filter((e) => e.alive && !e.burrow);
     if (mode === 'enemies' || !list.length) return done(undefined);
@@ -1295,6 +1319,10 @@ export class BattleScene {
     // 効きぐあいは 名前の 下に 小さく（名前が 2行に ならないように）
     const AFF = { weak: '弱点！', resist: '効きにくい', null: '効かない', normal: 'ふつう' };
     const affTag = (e) => {
+      if (skill) {
+        const mk = this.weakMark(e, skill);
+        return mk ? `<span class="aff-line wk-${mk}">${MARK_NAMES[mk]}</span>` : '';
+      }
       const aff = element ? this.knownAffinity(e, element) : null;
       return aff ? `<span class="aff-line a-${aff}">${AFF[aff]}</span>` : element && ELEMENT_NAMES[element] ? '<span class="aff-line a-unknown">？</span>' : '';
     };
@@ -1744,6 +1772,11 @@ export class BattleScene {
         if (!t) continue;
         // まぼろしの 分身に 当たって 消えた（battle-ch4.js）
         if (r.vanish) { vanishFx(this, t); continue; }
+        // 第114回 A2班: 弱点の しるしの きろく（その 人が その 技で その 種類に 当てた）
+        if (r.wk && ev.wk && t.species) {
+          if (!this.wkLocal.has(ev.id)) this.wkLocal.set(ev.id, new Set());
+          this.wkLocal.get(ev.id).add(wkToken(t.species, ev.wk));
+        }
         if (r.aff && r.element && t.species) {
           this.tried.add(`${t.species}|${r.element}`);
           if (r.aff === 'weak' && r.dmg > 0) this.floatNum(t, '弱点！', 'weak');

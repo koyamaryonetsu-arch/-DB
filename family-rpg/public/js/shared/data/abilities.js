@@ -838,6 +838,9 @@ Object.assign(ABILITIES, rivalAbilities());
 // 第110回 T班: 第3部の ボスの 技の 数を かさねる（新しい 物さし。boss-r110.js）
 import { applyBossR110Abilities } from './boss-r110.js';
 applyBossR110Abilities(ABILITIES);
+// 第114回 A2班: 超級職の マスター技 52こ の 型・場面・数・説明を かさねる（master-r114.js）
+import { applyMasterR114 } from './master-r114.js';
+applyMasterR114(ABILITIES);
 
 // 攻撃呪文かどうか（魔法剣で使える）
 export function isAttackSpell(id) {

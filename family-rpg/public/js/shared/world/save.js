@@ -24,6 +24,8 @@ import { repairSubAsk } from '../data/subquest-hints.js';
 import { cleanStamps } from '../data/stamps.js';
 import { cleanFamilyBoard, cleanBoardSeen } from './family-board.js';
 import { repairFeats } from './phantom.js';
+// 第114回 A2班: 弱点の しるしの きろく
+import { wkSet, wkJoin } from '../skill-identity.js';
 // 第67回 B: モンスター闘技場の 記録
 import { repairMonArena } from '../data/monarena.js';
 // 第88回 G3班: まぼろしの回廊の 勝った 記録（data/rivals-r88.js）
@@ -109,6 +111,12 @@ export function repairChar(c, id) {
   // 技を 使った 回数・ひらめいた 技（知らない 技も けさずに のこす）
   c.skillUse = Object.fromEntries(Object.entries(obj(c.skillUse)).filter(([, v]) => Number.isFinite(v) && v > 0));
   c.hirameki = Array.isArray(c.hirameki) ? [...new Set(c.hirameki.filter((x) => typeof x === 'string'))] : [];
+  // 第114回 A2班: 弱点の しるしの きろく（5文字ずつの 文字列。前の セーブは 空から。こわれた 所は すてる。shared/skill-identity.js）
+  if (c.wkHit !== undefined) {
+    const wk = wkJoin(wkSet(typeof c.wkHit === 'string' ? c.wkHit : ''));
+    if (wk) c.wkHit = wk;
+    else delete c.wkHit;
+  }
   // 第51回 F: 幻の職業の 記録（ある 人だけ。引っこしの みじかい 形も もどす。world/phantom.js）
   repairFeats(c);
   if (!c.species && !Object.keys(c.visited).length) c.visited.village = true;

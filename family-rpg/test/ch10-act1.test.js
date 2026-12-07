@@ -253,7 +253,9 @@ for (const order of ['red', 'green']) {
   test(`通し（本当の 戦い・${order === 'red' ? '赤 → 緑' : '緑 → 赤'}）: 窪地 → ${order === 'red' ? '赤 → 緑' : '緑 → 赤'} → おまけ → 台（c10_act1）。宝箱 14こ`, { timeout: 1500000 }, async () => withOld(OLD10, async () => {
     // 第111回 A班: 赤の たね 9421 → 9423（作戦の 見直しで 9421 では はじめの 完全オートが 科学者に 勝った。9423〜9429 は 負ける。
     //   この テストは 負けた あとの ヒントと やり直しを 見る。docs/plan-r111-tactics.md）
-    const world = fixedWorld(order === 'red' ? 9423 : 9422);
+    // 第114回 A2班: 赤の たね 9423 → 9424（マスター技を 2割 強く して、9423 では はじめの 完全オートが 科学者に 勝った。9424〜9426 は 負ける。
+    //   ボスの 数は かえない。docs/plan-r114-skills-kanji.md の「A2班の 実装メモ」）
+    const world = fixedWorld(order === 'red' ? 9424 : 9422);
     const { bot, c } = await family(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
     const fought = [];
     const log = [];
