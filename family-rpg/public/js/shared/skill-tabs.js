@@ -89,3 +89,18 @@ export function startTab(tabs, last) {
   if (!tabs.length) return null;
   return (tabs.find((t) => t.id === last) || tabs.find((t) => t.id === 'fav') || tabs.find((t) => t.id === 'job') || tabs[0]).id;
 }
+
+// ───── 第114回 A1班: 戦いの 技えらびは「お気に入り」と「ほかの技」の 2まい（docs/plan-r114-skills-kanji.md の A1）─────
+//   1まいめ: お気に入り（その ならび）。2まいめ「ほかの技」: 今までの タブ（今の職業・攻撃1体 …。お気に入りの 技も ★を つけて 出す）
+//   開いた 時は いつも お気に入り。お気に入りが 空の 時は 前に 見た ほかの技の タブ（startTab）
+export const OTHER_PAGE_LABEL = 'ほかの技';
+export function battleStartTab(tabs, last) {
+  if (tabs.some((t) => t.id === 'fav')) return 'fav';
+  return startTab(tabs, last === 'fav' ? null : last);
+}
+
+// 「ほかの技」を 開いた 時の タブ（前に 見た ほかの技の タブ → いちばん はじめ）
+export function otherStartTab(tabs, last) {
+  const others = tabs.filter((t) => t.id !== 'fav');
+  return (others.find((t) => t.id === last) || others[0])?.id || null;
+}

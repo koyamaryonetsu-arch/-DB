@@ -4,6 +4,7 @@
 //      家族サーバーでは 200ミリ秒 まって 画面を つくりなおしていたので、その 間に 前の 自分（self）が とどくと ★が 消え、
 //      サーバーの 新しい 自分が とどいても つくりなおさなかった。
 //      → 60こ まで（shared/favorites.js）・いっぱいの ときは わけを 出す・サーバーの 返事を まってから つくりなおす
+//      第114回 A1班: 職業ごとの セットで 1セット 16こ（FAV_MAX）に かわった。テストは 16こで 同じ ことを 見る（docs/plan-r114-skills-kanji.md）
 //   2. 「覚えた技を一覧で見ているとき、上部の技カテゴリは見えるようにしていて」
 //      → 見方・呪文／特技・種類（職業）の タブも 上に はりつく 見出し（.sk-head）の 中へ。下の せつめいも はりつく
 import { test } from 'node:test';
@@ -58,9 +59,9 @@ function fakeMenu(bot, answer) {
 }
 
 // ───────────── 1. お気に入り ─────────────
-test('お気に入りの きまり: 60こ まで・かさならない・ない 技は だめ・いっぱいの ときは 覚えていない 技を さきに すてる', () => {
-  assert.equal(FAV_MAX, 60);
-  assert.match(FAV_FULL_TEXT, /60こまで/);
+test('お気に入りの きまり: 16こ まで（第114回。前は 60こ）・かさならない・ない 技は だめ・いっぱいの ときは 覚えていない 技を さきに すてる', () => {
+  assert.equal(FAV_MAX, 16);
+  assert.match(FAV_FULL_TEXT, /1つの職業で16個まで/);
   assert.doesNotMatch(FAV_FULL_TEXT, /\s/, '空白なし');
   assert.deepEqual(favClean(['mera', 'mera', 'no_such', 3, 'hoimi']), ['mera', 'hoimi']);
   assert.deepEqual(favApply(['mera'], 'hoimi', 'add'), { ok: true, list: ['mera', 'hoimi'] });
@@ -72,8 +73,8 @@ test('お気に入りの きまり: 60こ まで・かさならない・ない �
   assert.equal(favApply(['mera'], 'hoimi', 'xx').ok, false);
   const ids = Object.keys(ABILITIES);
   const full = ids.slice(0, FAV_MAX);
-  // まえ（30こ）は ここで だまって すてていた
-  assert.equal(favApply(ids.slice(0, 30), ids[100], 'add').ok, true, '30こ でも 入る');
+  // いっぱいの 1つ 前（15こ）なら 入る
+  assert.equal(favApply(ids.slice(0, FAV_MAX - 1), ids[100], 'add').ok, true, '15こ なら 入る');
   const r = favApply(full, ids[100], 'add');
   assert.equal(r.ok, false);
   assert.equal(r.full, true);
@@ -86,20 +87,20 @@ test('お気に入りの きまり: 60こ まで・かさならない・ない �
   const r2 = favApply(full, ids[100], 'add', learned);
   assert.equal(r2.ok, true);
   assert.deepEqual(r2.list, [...full.slice(10), ids[100]]);
-  // ならびの まとめ（op: order）も 60こ まで
+  // ならびの まとめ（op: order）も 16こ まで
   assert.deepEqual(favoriteOrder(full, full.slice().reverse()), full.slice().reverse());
   const over = ids.slice(0, FAV_MAX + 1);
   assert.equal(favoriteOrder(over, over.slice().reverse()), null);
-  // 戦いの 人の お気に入りも 60こ（shared/battle.js の allyFromCharacter）
+  // 戦いの 人の お気に入りも 16こ（shared/battle.js の allyFromCharacter）
   const a = allyFromCharacter({ name: 'x', job: 'mage', jobs: { mage: { lv: 1 } }, level: 1, hp: 10, mp: 10, equip: {}, favorites: over });
   assert.equal(a.favs.length, FAV_MAX);
 });
 
-test('覚えた技の まど → ★お気に入りに入れる: サーバーにも 画面の キャラにも 入る（30こ いっぱいでも）・はずせる・セーブに のこる', async () => {
+test('覚えた技の まど → ★お気に入りに入れる: サーバーにも 画面の キャラにも 入る（15こ あっても。第114回 前は 30こ）・はずせる・セーブに のこる', async () => {
   const saved = [];
   const { world, bot, c, cid, learned } = await veteran({ load: () => ({}), save: (d) => saved.push(JSON.parse(JSON.stringify(d))) });
-  // 家族の キャラ: お気に入りが 30こ（まえの いっぱい）
-  c.favorites = learned.slice(0, 30);
+  // 家族の キャラ: お気に入りが いっぱいの 1つ 前（15こ）
+  c.favorites = learned.slice(0, FAV_MAX - 1);
   world.sendSelf(bot.s);
   const id = learned[40];
   assert.ok(!bot.char.favorites.includes(id));
@@ -112,7 +113,7 @@ test('覚えた技の まど → ★お気に入りに入れる: サーバーに
   assert.equal(did, 'fav', 'サーバーの 返事まで まった');
   assert.equal(lastMenu(bot).ok, true);
   assert.match(lastMenu(bot).text, /お気に入りに入れた/);
-  assert.equal(c.favorites.length, 31);
+  assert.equal(c.favorites.length, FAV_MAX);
   assert.ok(c.favorites.includes(id), 'サーバー');
   assert.ok(m.game.me.favorites.includes(id), '画面の キャラ（つくりなおすと ★）');
   // もう一度 えらぶと「お気に入りからはずす」
@@ -135,7 +136,7 @@ test('覚えた技の まど → ★お気に入りに入れる: サーバーに
   assert.ok(b2.char.favorites.includes(id), '読み込んだ あとも');
 });
 
-test('お気に入りが いっぱい（60こ）: まどの「★ お気に入りに入れる」は うすく・わけを 出す。サーバーも ことわって わけを 返す', async () => {
+test('お気に入りが いっぱい（16こ。第114回 前は 60こ）: まどの「★ お気に入りに入れる」は うすく・わけを 出す。サーバーも ことわって わけを 返す', async () => {
   const { world, bot, c, learned } = await veteran();
   c.favorites = learned.slice(0, FAV_MAX);
   world.sendSelf(bot.s);
@@ -144,7 +145,7 @@ test('お気に入りが いっぱい（60こ）: まどの「★ お気に入�
   await m.skillAsk(m.game.me, id, { use: null });
   const add = asked[0].items.find((x) => x.value === 'add');
   assert.equal(add.disabled, true);
-  assert.equal(add.label, `★ お気に入りに入れる（${FAV_MAX}こでいっぱい）`);
+  assert.equal(add.label, `★ お気に入りに入れる（${FAV_MAX}個でいっぱい）`);
   assert.equal(asked[0].opts.note.text, FAV_FULL_TEXT);
   // はずす のは できる
   const fav = learned[0];

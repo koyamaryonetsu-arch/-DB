@@ -401,7 +401,7 @@ test('石で 進化: イーブイに 4つの 石（ブースター・シャワ�
     assert.equal(stoneEvolveTo('eevee', id), to);
     assert.equal(stoneEvolveTo('pikachu', id), null);
   }
-  assert.match(evolveNote('eevee'), /ほのおのいし・みずのいし・かみなりのいし・つきのいしで進化する/);
+  assert.ok(evolveNote('eevee').includes(['ほのおのいし', 'みずのいし', 'かみなりのいし', 'つきのいし'].join('・')) && evolveNote('eevee').includes('つきのいしで進化する'), evolveNote('eevee'));
   // ほかの 魔物・人には 使えない
   const pika = join(world, bot, 'pikachu', 10);
   addItem(c, 'fire_stone', 2);

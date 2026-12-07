@@ -99,13 +99,15 @@ import { targetTag } from './ui/info.js';
 import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js';
 import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js';
 // 第35回: 技えらびの タブ（効果ごと）
-import { skillTabs, startTab, abilityElements } from '../shared/skill-tabs.js';
+import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../shared/skill-tabs.js';
 // 第69回: 技の ならび（弱い じゅん。職業の ほせい なし）
 import { sortByStdPower } from '../shared/skill-sort.js';
 import './ui/r69-css.js';
 // 第111回 A班: 技の オン／オフ（オート×の 印・せつめいの ボタン）の CSS
 import './ui/r111-css.js';
 import './ui/r35-css.js';
+// 第114回 A1班: 戦いの 技えらびの「お気に入り」「ほかの技」の 札
+import './ui/r114-css.js';
 import { bindBattlePad, battlePadMenu, TACTICS_CMD, tacticsToast } from './battle-pad.js';
 import { battleWagon, battleSwapMenu, applyBattleSwap, wagonSwapFx } from './ui/wagon.js';
 import { ENEMY_RATE_NAMES } from '../shared/data/difficulty.js';
@@ -978,6 +980,8 @@ export class BattleScene {
   // 第69回: タブ（種類）を かえるのは L・R（キーボードの Q・E。ListMenu の onLR）。十字キーの 左右は 列の はしで
   //   見えている ひとまとまり ずつ 前・つぎへ（おなじ タブの 中。ListMenu の onSide → pageJump）。スマホは 一覧の 左右の ◀ ▶。
   //   技の ならびは 弱い じゅん（openCommand。★お気に入りは その ならび）
+  // 第114回 A1班: 開くと まず「★お気に入り」（1まいめ）。ほかの 技は 2まいめ「ほかの技」（今までの タブ。お気に入りの 技も ★つき）。
+  //   L・R（Q・E）は ★お気に入り → ほかの技の タブ → … → ★お気に入り と 回る。スマホは 札を タップ（docs/plan-r114-skills-kanji.md）
   abilityMenu(ids, page = 'spell', keep = null) {
     const a = this.myActor;
     // look: 技の 名前・説明を 使う 人 むけに（男の子の 美少女戦士など。shared/ability-label.js）
@@ -990,6 +994,7 @@ export class BattleScene {
     const foes = this.enemies().filter((e) => e.alive);
     const weak = (ab) => abilityElements(ab).some((elm) => foes.some((e) => this.knownAffinity(e, elm) === 'weak'));
     const autoOff = new Set(this.autoOffOf(a));
+    const favSet = new Set(this.favsOf(a));
     const row = (id, fav) => {
       const ab = abilityFor(id, a);
       const isMk = ab.effect.type === 'mahouken';
@@ -1009,7 +1014,7 @@ export class BattleScene {
       // 第111回 A班: オートで 使わない 技の 印（L2・R2・O キー・せつめいの ボタンで 切りかえ。toggleAutoOff）
       const aoff = autoOff.has(id);
       return {
-        html: `${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${ab.name}${slv >= 2 ? `<span class="tag slv">Lv${slv}</span>` : ''}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${pen ? '<span class="tag warn">他</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
+        html: `${!fav && favSet.has(id) ? '<span class="favmk" title="お気に入り">★</span>' : ''}${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${ab.name}${slv >= 2 ? `<span class="tag slv">Lv${slv}</span>` : ''}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${pen ? '<span class="tag warn">他</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
         right: isMk ? '▶' : `${cost}`,
         rightCls: pen ? 'pen' : '',
         value: id,
@@ -1019,7 +1024,8 @@ export class BattleScene {
       };
     };
     const tabs = skillTabs(ids, { abs: (id) => abilityFor(id, a), job: pc.job, favs: this.favsOf(a) });
-    const tab = startTab(tabs, keep?.tab || this.lastTab(a, page));
+    // 第114回 A1班: はじめは お気に入り（ない 時は 前に 見た ほかの技の タブ）。出しなおし・相手を えらぶ 所から もどった 時は その タブ
+    const tab = keep?.tab && tabs.some((t) => t.id === keep.tab) ? keep.tab : battleStartTab(tabs, this.lastTab(a, page));
     const cur = tabs.find((t) => t.id === tab) || { id: 'all', ids: [] };
     const items = cur.ids.map((id) => row(id, cur.id === 'fav'));
     // まえに えらんだ 技から はじめる（タブごと。リストの 見え方も その ときの まま）
@@ -1077,7 +1083,7 @@ export class BattleScene {
       // 相手を えらぶ 間も おなじ せつめい（「もう一度タップ」は もう いらない）
       this.info(battleSkillText(it.value, pc, { lv: a.slv?.[it.value] || 1, compact: this.compactInfo() }));
       const t = ab.target;
-      const back = () => this.abilityMenu(ids, page);
+      const back = () => this.abilityMenu(ids, page, { value: it.value, tab: cur.id });
       // 第82回 B班: 玉がえは 玉を えらぶ（battle-r82b.js）
       if (ab.effect.type === 'tamagae') return tamaMenu(this, a, it.value, back);
       // 第83回 A班: 作戦を立てるは 作戦を えらぶ（battle-r83a.js）
@@ -1094,10 +1100,24 @@ export class BattleScene {
     this.menu.onSide = (d) => this.menu.pageJump(d);
     // タブの 札（タップで かえる）。L・R（Q・E）でも かえる（ListMenu の onLR）
     const go = (id) => {
-      if (id === cur.id) return;
-      this.rememberTab(a, page, id);
+      if (!id || id === cur.id) return;
+      // 第114回 A1班: おぼえるのは ほかの技の タブ だけ（開く 時は いつも お気に入り）
+      if (id !== 'fav') this.rememberTab(a, page, id);
       this.abilityMenu(ids, page, { tab: id });
     };
+    const tabBtn = (t) => el('button', {
+      class: `btn bt ${t.id === cur.id ? 'sel' : ''} bt-${t.id}`,
+      role: 'tab',
+      title: t.title,
+      // ほかの技の 時は「★」だけ（札が よこに 入りきる ように。前の ★の タブと 同じ）
+      text: t.id === 'fav' ? (cur.id === 'fav' ? '★お気に入り' : t.label) : t.label,
+      onclick: (e) => {
+        e.stopPropagation();
+        this.game.audio.sfx('cursor');
+        go(t.id);
+      },
+    });
+    const others = tabs.filter((t) => t.id !== 'fav');
     if (tabs.length > 1) {
       // 「← もどる」も 札の ならびの 左に（1行 ぶん 技が 多く 見える。css の .has-tabs）
       const bar = el('div', { class: 'b-tabs', role: 'tablist' }, el('button', {
@@ -1108,17 +1128,21 @@ export class BattleScene {
           e.stopPropagation();
           this.menu?.cancel();
         },
-      }), ...tabs.map((t) => el('button', {
-        class: `btn bt ${t.id === cur.id ? 'sel' : ''} bt-${t.id}`,
-        role: 'tab',
-        title: t.title,
-        text: t.label,
-        onclick: (e) => {
-          e.stopPropagation();
-          this.game.audio.sfx('cursor');
-          go(t.id);
-        },
-      })));
+      }), ...tabs.filter((t) => t.id === 'fav').map(tabBtn),
+      // 第114回 A1班: お気に入りの 時は「ほかの技 ▶」1つ。ほかの技の 時は 見出しと 種類の タブ
+      ...(cur.id === 'fav'
+        ? [el('button', {
+          class: 'btn bt bt-other',
+          role: 'tab',
+          title: `${OTHER_PAGE_LABEL}（種類ごと）`,
+          text: `${OTHER_PAGE_LABEL} ▶`,
+          onclick: (e) => {
+            e.stopPropagation();
+            this.game.audio.sfx('cursor');
+            go(otherStartTab(tabs, this.lastTab(a, page)));
+          },
+        })]
+        : [el('span', { class: 'bt-olabel', text: `${OTHER_PAGE_LABEL}：` }), ...others.map(tabBtn)]));
       this.cmdEl.insertBefore(bar, this.menu.pageWrap || this.menu.root);
       // えらんでいる 札が 見えるように（よこに スクロール）
       const sel = bar.querySelector('.sel');
