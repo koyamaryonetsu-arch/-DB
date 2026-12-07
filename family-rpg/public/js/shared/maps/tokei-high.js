@@ -203,7 +203,7 @@ function thMap(n) {
     m.gates.push({ x: P.door.x, y: P.door.y, closed: T.TIME_DOOR, open: T.STOP_FLOOR, flag: C6D.clear });
     m.actions.push({ x: P.door.x, y: P.door.y, script: 'c6_ttimedoor', show: { not: [C6D.clear] } });
     const R = P.mirror;
-    m.npcs.push(npc('toki_mirror', '時のかがみ', [R.x, R.y], 'toki_mirror', 'c6_toki_mirror', { show: { all: [C6D.clear] } }));
+    m.npcs.push(npc('toki_mirror', '時の鏡', [R.x, R.y], 'toki_mirror', 'c6_toki_mirror', { show: { all: [C6D.clear] } }));
     m.triggers.push({ id: 'c6_ttimeroom', ...P.room, script: 'c6_ttimeroom', show: { all: [C6D.clear], not: [TROOM] } });
   }
   // 10階: かべ一面の 大時計（ゼンマイの あとは 星の 光の かべ）・大時計の 下の とびら・ゼンマイ

@@ -32,7 +32,7 @@ async function team(world, papa, yui) {
   assert.equal(papa.party.members.length, 2);
 }
 
-test('パーティー: さそわれた 人の ストーリーは かわらない（リーダーだけ すすむ）', async () => {
+test('パーティー: さそわれた 人の ストーリーは 変わらない（リーダーだけ 進む）', async () => {
   const { world, papa, yui } = await family();
   const P = sess(world, papa);
   setStoryFlag(P.char, 'c1_town');
@@ -51,7 +51,7 @@ test('パーティー: さそわれた 人の ストーリーは かわらない
   assert.equal(yui.party.objective, P.char.objective);
 });
 
-test('パーティー: 手伝った 人も ごほうび（ゴールド・ふつうの 道具）は もらえる。大事な物・目標・ゲスト・いのりの場所は リーダーだけ', async () => {
+test('パーティー: 手伝った 人も ごほうび（ゴールド・普通の 道具）は もらえる。大事な物・目標・ゲスト・いのりの場所は リーダーだけ', async () => {
   const { world, papa, yui } = await family();
   const P = sess(world, papa);
   await team(world, papa, yui);
@@ -96,7 +96,7 @@ test('パーティー: 手伝った 人も ごほうび（ゴールド・ふつ�
   assert.equal(self.char.objective, 'ホシミばあちゃんに話しかけると、第2章が始まるよ');
 });
 
-test('パーティー: なかまが 話しかけても、リーダーの ストーリーで すすむ（リーダーが いない ときは まつ）', async () => {
+test('パーティー: なかまが 話しかけても、リーダーの ストーリーで 進む（リーダーが いない ときは まつ）', async () => {
   const { world, papa, yui } = await family();
   const P = sess(world, papa);
   setStoryFlag(P.char, 'c1_town');
@@ -106,7 +106,7 @@ test('パーティー: なかまが 話しかけても、リーダーの スト�
   world.placeSession(P, 'cave_b1', 5.5, 5.5, 'down');
   assert.equal(runScript(world, Y, 'mayor'), false);
   assert.ok(!Y.char.flags.c1_mayor && !P.char.flags.c1_mayor);
-  assert.ok(yui.msgs.some((m) => m.t === 'toast' && m.text.includes('リーダーのパパといっしょに')));
+  assert.ok(yui.msgs.some((m) => m.t === 'toast' && m.text.includes('リーダーのパパと一緒に')));
   // リーダーが 近くに いる → リーダーの ストーリー（町長の イベント）を みんなで
   world.placeSession(P, Y.map, Y.x + 1, Y.y, 'down');
   assert.equal(runScript(world, Y, 'mayor'), true);
@@ -116,7 +116,7 @@ test('パーティー: なかまが 話しかけても、リーダーの スト�
   assert.ok(!Y.char.flags.c1_mayor, '話しかけた なかまの ストーリーは そのまま');
 });
 
-test('パーティー: さそいを うけると リーダーの ところへ 行く', async () => {
+test('パーティー: さそいを 受けると リーダーの ところへ 行く', async () => {
   const { world, papa, yui } = await family();
   const P = sess(world, papa);
   const Y = sess(world, yui);
@@ -138,7 +138,7 @@ test('パーティー: ぬけたら 自分の 冒険の 場所へ もどる（�
   world.placeSession(P, 'cave_b1', 5.5, 5.5, 'down');
   await team(world, papa, yui);
   assert.equal(Y.map, 'cave_b1', 'リーダーの ところへ');
-  assert.deepEqual({ map: Y.char.soloPos.map, x: Y.char.soloPos.x, y: Y.char.soloPos.y }, home, 'もとの 場所を おぼえている');
+  assert.deepEqual({ map: Y.char.soloPos.map, x: Y.char.soloPos.x, y: Y.char.soloPos.y }, home, 'もとの 場所を 覚えている');
   // リーダーは ぬけても そのまま（自分の 冒険）
   yui.send({ t: 'party', action: 'leave' });
   await yui.settle();
@@ -176,11 +176,11 @@ test('パーティー: ぬけたら 自分の 冒険の 場所へ もどる（�
   yui2.send({ t: 'play', id });
   await yui2.settle();
   assert.equal(yui2.map, home.map);
-  assert.ok(Math.hypot(yui2.x - home.x, yui2.y - home.y) < 0.01, '自分の 冒険の 場所から はじまる');
+  assert.ok(Math.hypot(yui2.x - home.x, yui2.y - home.y) < 0.01, '自分の 冒険の 場所から 始まる');
   assert.ok(!world.data.characters[id].soloPos);
 });
 
-test('パーティー: 手伝っている 人は 全滅したら リーダーと いっしょに 目を覚ます。いのりの場所・大事な物の 宝箱は 自分の 冒険で', async () => {
+test('パーティー: 手伝っている 人は 全滅したら リーダーと 一緒に 目を覚ます。いのりの場所・大事な物の 宝箱は 自分の 冒険で', async () => {
   const { world, papa, yui } = await family();
   const P = sess(world, papa);
   const Y = sess(world, yui);
@@ -217,7 +217,7 @@ test('パーティー: さそわれた 人は リーダーの 世界で 動く�
   await team(world, papa, yui);
   const Y = sess(world, yui);
   assert.ok(world.hasFlagFn(Y)('p_attack'), 'ユイの 世界も リーダーの ものがたり');
-  assert.ok(yui.party.worldFlags.includes('p_attack'), '画面にも リーダーの 世界が とどく');
+  assert.ok(yui.party.worldFlags.includes('p_attack'), '画面にも リーダーの 世界が 届く');
   // 道を ふさぐ 見張り（p_attack の まえ だけ いる）は、ユイの 世界にも いない
   const ow = MAPS.overworld;
   const block = ow.npcById.v_guard;
@@ -232,7 +232,7 @@ test('パーティー: さそわれた 人は リーダーの 世界で 動く�
   world.handle(Y, { t: 'interact', kind: 'npc', id: 'v_guard2' }, yui.conn);
   await yui.settle();
   const said = yui.msgs.filter((m) => m.t === 'script').flatMap((m) => m.steps).map((st) => st.join(' ')).join('\n');
-  assert.ok(said.includes('ルミナの町はこの道をまっすぐ北'), said);
+  assert.ok(said.includes('ルミナの町はこの道を真っ直ぐ北'), said);
   // 手伝っている あいだは 自分の 行った場所に しない（きかんのはねで 先へ 行けない）
   const town = Object.entries(PLACES).find(([id]) => id === 'town')[1];
   world.placeSession(Y, 'overworld', town.x + 1.5, town.y + 1.5, 'down');
@@ -245,7 +245,7 @@ test('パーティー: さそわれた 人は リーダーの 世界で 動く�
   assert.ok(!world.hasFlagFn(Y)('p_attack'), 'ぬけたら 自分の ものがたりの 世界');
 });
 
-test('パーティー: 手伝っている 人が 町の 人の たのまれごとを 受けると、リーダーの たのまれごとが すすむ', async () => {
+test('パーティー: 手伝っている 人が 町の 人の たのまれごとを 受けると、リーダーの たのまれごとが 進む', async () => {
   const { world, papa, yui } = await family();
   const P = sess(world, papa);
   for (const f of ['p_opening', 'p_start', 'p_flower', 'p_attack', 'c1_town']) setStoryFlag(P.char, f);

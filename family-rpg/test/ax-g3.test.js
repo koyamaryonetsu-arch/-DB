@@ -81,7 +81,7 @@ test('第48回 G3: 九頭竜閃は 9本の 白い すじ、真・九頭竜閃は
   const dr = kinds(shin, 'g3Dragon');
   assert.equal(dr.length, 9);
   assert.ok(dr.every((p) => p.style === 'gold'));
-  assert.equal(kinds(kz, 'g3Dragon').length, 0, 'ふつうの 九頭竜閃は 竜でなく すじ');
+  assert.equal(kinds(kz, 'g3Dragon').length, 0, '普通の 九頭竜閃は 竜でなく すじ');
 });
 
 test('第48回 G3: 呼吸の 色（水＝青、炎＝赤〜オレンジ、日＝赤＋金の 日輪の 円）', () => {
@@ -118,7 +118,7 @@ test('第48回 G3: 天翔龍閃は 斬撃が 2回（神速の 金白の 弧＋�
   const T = axDef('ax_amakakeru');
   const strikes = kinds(ps, 'g3Ribbon').filter((p) => p.w >= 8).map((p) => p.at + p.draw * 0.3).sort((a, b) => a - b);
   assert.ok(strikes.length >= 2);
-  assert.ok(strikes[strikes.length - 1] - strikes[0] > 500, '1撃目と 2撃目の あいだに 真空');
+  assert.ok(strikes[strikes.length - 1] - strikes[0] > 500, '1撃目と 2撃目の 間に 真空');
   assert.equal(kinds(ps, 'g3Dragon').length, 1, '竜は 1撃目の 先');
   assert.equal(kinds(ps, 'g3Bg')[0].v, 'night', '夜の 月');
   assert.ok(T.tier === 'legend');
@@ -157,7 +157,7 @@ test('第48回 G3: 暴れん坊将軍（金の 紋・白馬・お庭番・成敗
   for (const s of ['blade', 'gold', 'red']) assert.ok(sk.includes(s), `三剣士の ${s}`);
 });
 
-test('第48回 G3: どうぐ（道・時間の まもり）', () => {
+test('第48回 G3: どうぐ（道・時間の 守り）', () => {
   const p = makePath([[0, 0], [100, 0]]);
   assert.ok(Math.abs(p.L - 100) < 3);
   const fx = new Effects();

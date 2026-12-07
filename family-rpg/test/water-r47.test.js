@@ -49,7 +49,7 @@ const WATER_ANIM_NOT_WATER = ['ct_shoudoku'];
 const WATER_ANIMS = new Set(['water', 'water_shot', 'water_rain', 'water_breath', 'whirlpool', 'big_wave', 'pk_water', 'pk_hydro', 'mj_bubble', 'ss_tide', 'fsi_shot', 'pm_blade', 'pm_whirl', 'pm_splash', 'pm_wave']);
 const elemOf = (a) => a.effect?.element;
 
-test('水の 属性: 名前と ならび（氷の あと）。推理・とくせいの 文・技の 説明にも 出る', () => {
+test('水の 属性: 名前と 並び（氷の あと）。推理・とくせいの 文・技の 説明にも 出る', () => {
   assert.equal(ELEMENT_NAMES.water, '水');
   assert.ok(ELEMENT_ORDER.includes('water'));
   assert.equal(ELEMENT_ORDER.indexOf('water'), ELEMENT_ORDER.indexOf('ice') + 1, '氷の すぐ あと');
@@ -66,7 +66,7 @@ test('水の 属性: 名前と ならび（氷の あと）。推理・とくせ
   assert.match(traitText('mermaid_shield'), /氷・水に強い/);
 });
 
-test('画面: 水の しるしの 色（氷と ちがう 青）・戦いの 色・図鑑と 見える化は ELEMENT_ORDER で ならべる', () => {
+test('画面: 水の しるしの 色（氷と ちがう 青）・戦いの 色・図鑑と 見える化は ELEMENT_ORDER で 並べる', () => {
   const css = src('css/style.css');
   const bg = (cls) => (new RegExp(`\\.elem\\.e-${cls} \\{ background: (#[0-9a-f]{6}); \\}`).exec(css) || [])[1];
   assert.ok(bg('water'), '.elem.e-water');
@@ -75,8 +75,8 @@ test('画面: 水の しるしの 色（氷と ちがう 青）・戦いの 色�
   assert.ok(ELEMENT_FX.water && ELEMENT_FX.water.name === '水');
   const sig = Object.values(ELEMENT_FX).map((v) => v.colors[1].toLowerCase());
   assert.equal(new Set(sig).size, sig.length);
-  assert.match(src('js/client/battle.js'), /water: \['#[0-9a-f]{6}'/, '味方の まどの 色');
-  assert.match(src('js/client/battle.js'), /el === 'water'\) return 'ice'/, '味方の まどの 形（氷と おなじ 水しぶき）');
+  assert.match(src('js/client/battle.js'), /water: \['#[0-9a-f]{6}'/, '味方の 窓の 色');
+  assert.match(src('js/client/battle.js'), /el === 'water'\) return 'ice'/, '味方の 窓の 形（氷と おなじ 水しぶき）');
   assert.match(src('js/client/render/enemyfx.js'), /ELEM_COL = \{[^}]*water: '#/);
   assert.match(src('js/client/render/enemyfx.js'), /ELEM_HIT = \{[^}]*water: '/);
   assert.match(src('js/client/render/battlefx.js'), /\n {2}water: \['#/);
@@ -102,7 +102,7 @@ test('水の 技: element は water（ほかの 属性で 代わりに して �
     const els = ABILITIES[id].effect.type === 'multi' ? ABILITIES[id].effect.parts.map((p) => p.element).filter(Boolean) : [elemOf(ABILITIES[id])];
     assert.ok(els.includes('ice') && !els.includes('water'), `${id} は 氷の まま`);
   }
-  assert.equal(elemOf(ABILITIES.hi_aqua.effect.parts ? { effect: ABILITIES.hi_aqua.effect.parts.find((p) => p.element) } : ABILITIES.hi_aqua), 'ice', 'アクア・イリュージョンは こおらせる ので 氷');
+  assert.equal(elemOf(ABILITIES.hi_aqua.effect.parts ? { effect: ABILITIES.hi_aqua.effect.parts.find((p) => p.element) } : ABILITIES.hi_aqua), 'ice', 'アクア・イリュージョンは 凍らせる ので 氷');
   for (const id of WATER_HEALS) {
     assert.ok(ABILITIES[id], id);
     assert.notEqual(abilityRole(ABILITIES[id]), 'dmg', id);
@@ -122,14 +122,14 @@ test('水の 技: element は water（ほかの 属性で 代わりに して �
   for (const [id] of WATER_SKILLS) assert.deepEqual(checkText(ABILITIES[id].desc || ''), [], id);
 });
 
-test('魔物の 水の 効きぐあい: すべての 魔物に resist.water。きまりの 表の とおり', () => {
+test('魔物の 水の 効きぐあい: 全ての 魔物に resist.water。決まりの 表の とおり', () => {
   const vals = new Set(Object.values(WATER_VALUES));
   for (const id of ALL) {
     const m = MONSTERS[id];
     if (m.variant) continue;
     assert.equal(typeof m.resist?.water, 'number', `${id} に 水`);
     assert.ok(vals.has(m.resist.water) || m.boss, `${id}: ${m.resist.water}`);
-    assert.ok(WATER_RULE[id], `${id} の きまり`);
+    assert.ok(WATER_RULE[id], `${id} の 決まり`);
   }
   // 表に 書いた ID は みんな いる（書きまちがい なし）・2つの 表に 入って いない
   const seen = new Map();
@@ -143,7 +143,7 @@ test('魔物の 水の 効きぐあい: すべての 魔物に resist.water。�
   // きまりごと
   const want = (id, v, rule) => {
     assert.equal(MONSTERS[id].resist.water, v, `${id}（${MONSTERS[id].name}）`);
-    if (rule) assert.equal(WATER_RULE[id], rule, `${id} の きまり`);
+    if (rule) assert.equal(WATER_RULE[id], rule, `${id} の 決まり`);
   };
   for (const id of WATER_SEA) want(id, WATER_VALUES.resist, 'sea');
   for (const id of WATER_SAND) want(id, MONSTERS[id].boss ? WATER_BOSS_WEAK_MAX : WATER_VALUES.weak);
@@ -172,11 +172,11 @@ test('魔物の 水の 効きぐあい: すべての 魔物に resist.water。�
   assert.deepEqual(waterRuleOf('lamp', { resist: { fire: 0.3, ice: 1.5, water: 0.9 } }), { value: 0.9, rule: 'data' });
 });
 
-test('1体ずつ きめた もの: ポケモンは タイプの とおり・第6章の ボス・からからガエル', () => {
+test('1体ずつ 決めた もの: ポケモンは タイプの とおり・第6章の ボス・からからガエル', () => {
   for (const id of ['charmander', 'charmeleon', 'charizard', 'flareon']) assert.equal(MONSTERS[id].resist.water, 1.5, id);
   for (const id of ['squirtle', 'wartortle', 'blastoise', 'vaporeon', 'bulbasaur', 'ivysaur', 'venusaur']) assert.equal(MONSTERS[id].resist.water, 0.5, id);
   for (const id of ['pikachu', 'raichu', 'eevee', 'jolteon', 'umbreon', 'snorlax', 'gengar', 'mew']) assert.equal(MONSTERS[id].resist.water, 1, id);
-  for (const id of ['sand_clock', 'geardon', 'carillon']) assert.equal(MONSTERS[id].resist.water, 1, `${id}: しかけの ボスは ふつう`);
+  for (const id of ['sand_clock', 'geardon', 'carillon']) assert.equal(MONSTERS[id].resist.water, 1, `${id}: しかけの ボスは 普通`);
   assert.equal(MONSTERS.dry_frog.resist.water, 1, 'ひからびた カエル');
   for (const [id, v] of Object.entries(WATER_OVERRIDE)) {
     assert.equal(MONSTERS[id].resist.water, v, id);
@@ -217,13 +217,13 @@ const BOSS_CHANGED = {
   ar_leviathan: 0.5, ar_bubble_crab: 0.5, ar_glow_jelly: 0.5,
 };
 
-test('ボス: 水の 弱点は 1.25まで・もとからの 一番の 弱点を こえない・作戦の 属性は 水より 効く', () => {
+test('ボス: 水の 弱点は 1.25まで・もとからの 一番の 弱点を 越えない・作戦の 属性は 水より 効く', () => {
   const bosses = ALL.filter((id) => MONSTERS[id].boss && !MONSTERS[id].variant);
   for (const id of bosses) {
     const r = MONSTERS[id].resist;
     if (WATER_RULE[id] === 'override') continue;
     assert.ok(r.water <= WATER_BOSS_WEAK_MAX, `${id}: ${r.water}`);
-    if (r.water > 1) assert.ok(r.water <= Math.max(...ELEMS7.map((k) => r[k] ?? 1)), `${id}: 水が 一番の 弱点を こえない`);
+    if (r.water > 1) assert.ok(r.water <= Math.max(...ELEMS7.map((k) => r[k] ?? 1)), `${id}: 水が 一番の 弱点を 越えない`);
   }
   for (const [id, el] of Object.entries(BOSS_PLAN)) {
     const r = MONSTERS[id].resist;
@@ -267,7 +267,7 @@ test('戦い: 水の 技は 炎の 魔物に 弱点・水の 魔物には 効き
   assert.ok(ev2.lines.some((l) => l.includes('水')), ev2.lines.join(' / '));
 });
 
-test('古い セーブ・水の ない データは ふつう（1倍）', () => {
+test('古い セーブ・水の ない データは 普通（1倍）', () => {
   // 人: 装備に 水が なければ resist.water は ない → 1倍
   const c = newCharacter({ id: 'p', name: 'ヒナ', job: 'warrior' });
   assert.equal(computeStats(c).resist.water, undefined);

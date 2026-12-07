@@ -19,7 +19,7 @@ export function request(game, msg) {
     setTimeout(() => {
       if (game.svcWaiter === resolve) {
         game.svcWaiter = null;
-        resolve({ ok: false, text: '通信がおくれています' });
+        resolve({ ok: false, text: '通信が遅れています' });
       }
     }, 6000);
   });
@@ -278,7 +278,7 @@ export async function churchUI(game, data) {
 
 function churchHint(action) {
   const text = {
-    record: 'おいのりをすると、ここが「いのりの場所」になる。\n全員がたおれたときは、最後においのりした教会で目を覚ますよ。',
+    record: 'おいのりをすると、ここが「いのりの場所」になる。\n全員が倒れたときは、最後においのりした教会で目を覚ますよ。',
     revive: '死んでしまった仲間を、寄付と引き換えに生き返らせてもらえる。',
     cure: '毒にかかった仲間を、寄付と引き換えに治してもらえる。',
     exit: '',

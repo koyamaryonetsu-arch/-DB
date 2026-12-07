@@ -83,10 +83,10 @@ test('第92回 F: 6曲（約束の id）が 区切りで 書いて あり、ゲ�
   assert.equal(_TRACKS.c9c_note.once, true, '星の音の 曲は 繰り返さない');
   // ボスの 名前（ナゾカケ・ヒックリカエール）や 少年の 名前は 出さない
   for (const id of IDS) assert.ok(!/ナゾカケ|ヒックリ|アルゴル|ホシドロ/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
-  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
+  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が 重ならない');
 });
 
-test('第92回 F: 区切りの 長さ・ひとまわりの 秒・区切りごとに ちがう', () => {
+test('第92回 F: 区切りの 長さ・ひと周りの 秒・区切りごとに ちがう', () => {
   const range = { c9c_river: [60, 90], c9c_pyramid: [60, 90], c9c_riddle: [60, 90], c9c_trio2: [60, 90], c9c_algol: [30, 50] };
   for (const id of IDS) {
     const c = compileTrack(_TRACKS[id]);
@@ -104,7 +104,7 @@ test('第92回 F: 区切りの 長さ・ひとまわりの 秒・区切りごと
     }
     const sec = loopSec(c);
     const [lo, hi] = range[id];
-    assert.ok(sec >= lo && sec <= hi, `${id}: ひとまわり ${sec.toFixed(1)} 秒`);
+    assert.ok(sec >= lo && sec <= hi, `${id}: 一回り ${sec.toFixed(1)} 秒`);
     const loopNames = c.form.slice(c.loopFrom);
     const sig = (nm) => c.parts.map((p, i) => JSON.stringify(c.segs[nm].parts[i].slice(0, 24))).join('|');
     assert.equal(new Set(loopNames.map(sig)).size, new Set(loopNames).size, `${id}: 区切りが ちがう`);
@@ -182,7 +182,7 @@ test('第92回 F: 強拍で ぶつからない・にごらない（0こ）', () 
   }
 });
 
-test('第92回 F: ピラミッドの ふしは 第4章の ピラミッドの ふしを さかさ（上がり下がりを 逆）に した もの', () => {
+test('第92回 F: ピラミッドの ふしは 第4章の ピラミッドの ふしを 逆さ（上がり下がりを 逆）に した もの', () => {
   // もとの ふしは 第4章の 曲（audio.js の pyramid）と 同じ
   const orig = parseNotes(_TRACKS.pyramid.ch[0].n);
   const mine = parseNotes(C9C_PYRAMID_ORIG.join(' '));
@@ -207,14 +207,14 @@ test('第92回 F: ピラミッドの ふしは 第4章の ピラミッドの ふ
   assert.deepEqual(notesOf(c.segs.C.parts[mb]), notesOf(half(0)).map((m) => m + 12));
 });
 
-test('第92回 F: ピラミッドは flipStage（0 ふつう・1 さかさ）で 楽器が かわる', () => {
+test('第92回 F: ピラミッドは flipStage（0 普通・1 逆さ）で 楽器が 変わる', () => {
   const tr = _TRACKS.c9c_pyramid;
   const c = compileTrack(tr);
   assert.ok(FORM_KEYS.includes('flipStage'));
   assert.equal(C9C_PYRAMID_TRACK, 'c9c_pyramid');
-  assert.equal(formOfPhase(c, 0), c, 'だん 0 は ふつうの 形');
+  assert.equal(formOfPhase(c, 0), c, 'だん 0 は 普通の 形');
   assert.deepEqual(formOfPhase(c, 1).form, ['fi', 'fA', 'fB', 'fC']);
-  assert.equal(formOfPhase(c, 3).form[1], 'fA', 'だんが 大きくても さかさ');
+  assert.equal(formOfPhase(c, 3).form[1], 'fA', 'だんが 大きくても 逆さ');
   for (const ph of tr.phases) assert.deepEqual([ph.transpose, ph.tempo], [0, 1], 'テンポと 調は かえない');
   // さかさの 区切りは ふつうの 区切りと 同じ ふしを オルゴールが 鳴らす
   const mb = c.parts.findIndex((p) => p.inst === 'musicbox');
@@ -231,9 +231,9 @@ test('第92回 F: ピラミッドは flipStage（0 ふつう・1 さかさ）で
   };
   const a = run(0);
   const b = run(1);
-  assert.ok(a.some((x) => x.inst === 'lead') && a.some((x) => x.inst === 'pluck'), 'ふつうは 四角い 波と ハープ');
+  assert.ok(a.some((x) => x.inst === 'lead') && a.some((x) => x.inst === 'pluck'), '普通は 四角い 波と ハープ');
   assert.ok(a.some((x) => x.d === 'k') && !a.some((x) => x.d === 'o'), 'ふつうは キック');
-  assert.ok(!b.some((x) => x.inst === 'lead') && !b.some((x) => x.inst === 'pluck'), 'さかさは 四角い 波と ハープが 休み');
+  assert.ok(!b.some((x) => x.inst === 'lead') && !b.some((x) => x.inst === 'pluck'), '逆さは 四角い 波と ハープが 休み');
   assert.ok(b.filter((x) => x.inst === 'musicbox').length > a.filter((x) => x.inst === 'musicbox').length * 3, 'さかさは オルゴールが ふし');
   assert.ok(b.some((x) => x.d === 'o') && !b.some((x) => x.d === 'k'), 'さかさは リムと オープン');
   // 強さ（ピラミッドの 階）: 1階 0.4 でも ふし・ベース・のばしは 鳴る。ハープは 0.5・たいこは 0.7 から
@@ -320,7 +320,7 @@ test('第92回 F: 川は 6/8 で ゆれる・なぞなぞは 考える 間・少
   assert.ok(rid.segs.B.parts[bell].some((e) => e.f), 'ちーん');
   const restRate = (nm) => { const ev = rid.segs[nm].parts[0]; return ev.filter((e) => !e.f).reduce((a, e) => a + e.len, 0) / rid.segs[nm].steps; };
   assert.ok(restRate('B') >= 0.6, `考える 間 ${restRate('B')}`);
-  assert.ok(restRate('C') < 0.2, '答えが わかると 走る');
+  assert.ok(restRate('C') < 0.2, '答えが 分かると 走る');
   // 少年: 星の子の 7つの 音を 上から 下へ（シ・ラ・ソ・ファ・ミ・レ・ド）
   const alg = compileTrack(_TRACKS.c9c_algol);
   const down = notesOf(alg.segs.A.parts[0]).slice(0, 7);
@@ -336,12 +336,12 @@ test('第92回 F: 川は 6/8 で ゆれる・なぞなぞは 考える 間・少
   const { eng, log } = spyEngine();
   eng.start('c9c_note', _TRACKS.c9c_note, 0);
   eng.pump(30);
-  assert.ok(eng.player.done(30), 'おわる');
+  assert.ok(eng.player.done(30), '終わる');
   assert.ok(Math.abs(eng.player.endT - 10) < 1e-6, `4小節 = 10 秒 ${eng.player.endT}`);
   assert.ok(Math.max(...log.map((x) => x.t)) < 11, '最後の 音は 11 秒 より 前');
 });
 
-test('第92回 F: 前の音 用の ch・今まで の 曲は かわって いない', () => {
+test('第92回 F: 前の音 用の ch・今まで の 曲は 変わって いない', () => {
   for (const id of IDS) {
     const tr = _TRACKS[id];
     assert.equal(tr.ch.length, tr.parts.length, id);

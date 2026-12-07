@@ -83,7 +83,7 @@ test('メニューの 道具: スマホは タップで せつめい → もう�
 });
 
 // ───────────── 2. 戦いの せつめいの まど ─────────────
-test('戦いの せつめい: メッセージとは 別の まど（.b-info）。メッセージ（say）は せつめいを 消さない', () => {
+test('戦いの せつめい: メッセージとは 別の 窓（.b-info）。メッセージ（say）は せつめいを 消さない', () => {
   const bsrc = src('js/client/battle.js');
   assert.match(bsrc, /this\.infoEl = el\('div', \{ class: 'win b-info' \}\)/);
   assert.match(bsrc, /el\('div', \{ class: 'b-bottom' \}, this\.cmdEl, this\.infoEl, this\.msgEl\)/);
@@ -99,7 +99,7 @@ test('戦いの せつめい: メッセージとは 別の まど（.b-info）�
   assert.match(css, /#battle\.has-info \.b-info \{ display: block; \}/);
   // よこむき: 左の れつに え・せつめい・メッセージ
   assert.match(css, /"stage status" "stage bond" "stage cmd" "info cmd" "msg cmd"/);
-  assert.doesNotMatch(css, /\.b-msg\.info/, '前の（メッセージに 重ねる）書き方は のこさない');
+  assert.doesNotMatch(css, /\.b-msg\.info/, '前の（メッセージに 重ねる）書き方は 残さない');
 });
 
 // ───────────── 3. 長おしで お気に入り ─────────────
@@ -125,7 +125,7 @@ test('長おしの お気に入り: ListMenu の onLong（0.5秒・はなした 
   assert.match(favHint(battleSkillText('mera', null), false), /（長おし・Yキーでお気に入り）$/);
 });
 
-test('長おしの お気に入り: 戦いの 中でも サーバーの お気に入りに 入る・はずれる（戦いの 人の お気に入りも 同じ）', async () => {
+test('長おしの お気に入り: 戦いの 中でも サーバーの お気に入りに 入る・外れる（戦いの 人の お気に入りも 同じ）', async () => {
   const { world, bot, c } = await solo();
   const ctx = startFieldBattle(world, bot.s, { id: 'r27', sp: 'pururin', group: ['pururin'], zone: 'outskirts', table: 'outskirts', busy: false });
   assert.ok(ctx && bot.s.busy, '戦いの 中');
@@ -150,7 +150,7 @@ test('長おしの お気に入り: 戦いの 中でも サーバーの お気�
   for (const e of ctx.battle.enemies) { e.hp = 0; e.alive = false; }
   ctx.battle.checkEnd();
   for (let i = 0; i < 300 && world.battles.size; i++) await tickN(world, 1);
-  assert.deepEqual(world.data.characters[c.id].favorites, ['hyado'], '戦いの あとも のこる');
+  assert.deepEqual(world.data.characters[c.id].favorites, ['hyado'], '戦いの あとも 残る');
 });
 
 // ───────────── 4. 転職の せりふ ─────────────
@@ -175,7 +175,7 @@ test('転職の せりふ: 神官の あいさつは 1回（2行）・かくに�
   assert.match(svc, /MPが増えたり威力が下がる/);
 });
 
-test('転職の せりふ: サーバーの 返事は jobDoneText（はずした 装備は 2つまで）', async () => {
+test('転職の せりふ: サーバーの 返事は jobDoneText（外した 装備は 2つまで）', async () => {
   const { world, bot, c } = await solo(28);
   bot.s.busy = { kind: 'svc' };
   bot.send({ t: 'svc', kind: 'jobChange', job: 'warrior' });

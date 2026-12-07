@@ -161,7 +161,7 @@ test('status: 約束の 形（ランク・前回・登録・魔物の いる所�
   for (const k of ['species', 'name', 'level']) assert.ok(r2.family[0].reg[0][k] !== undefined);
 });
 
-test('チームの たしかめ: 1〜4ひき・自分の 魔物だけ・同じ 魔物は 1回・あずかり所からも 選べる', async () => {
+test('チームの 確かめ: 1〜4ひき・自分の 魔物だけ・同じ 魔物は 1回・預かり所からも 選べる', async () => {
   const { bot, c, keys, world } = await setup(4);
   assert.equal(svc(bot, { action: 'setTeam', team: [] }).ok, false);
   assert.equal(svc(bot, { action: 'setTeam', team: 'm1' }).ok, false);
@@ -196,7 +196,7 @@ test('チームの たしかめ: 1〜4ひき・自分の 魔物だけ・同じ �
 });
 
 // ───────────── ランク戦 ─────────────
-test('ランク戦: 魔物だけの 3連戦（人は 戦わない）・戦いの 間は 回復しない・はじめての ごほうび → 2回目から ゴールド', async () => {
+test('ランク戦: 魔物だけの 3連戦（人は 戦わない）・戦いの 間は 回復しない・初めての ごほうび → 2回目から ゴールド', async () => {
   const { bot, c, keys } = await setup(6);
   const team = [keys[0], keys[1], keys[4]];
   const realHp = c.companions[0].char.hp = 5; // もとの 仲間の HP（闘技場は 写しで 満タンに して 戦う）
@@ -214,10 +214,10 @@ test('ランク戦: 魔物だけの 3連戦（人は 戦わない）・戦いの
     assert.ok(f.ctx.opts.solo && f.ctx.opts.monarena === 'rank');
     assert.equal(f.ctx.battle.canFlee, false);
   }
-  assert.equal(fought[0].allies[0].hp, fought[0].allies[0].maxHp, 'はじめは 満タン');
+  assert.equal(fought[0].allies[0].hp, fought[0].allies[0].maxHp, '初めは 満タン');
   assert.ok(fought[1].allies[0].hp < fought[1].allies[0].maxHp, '2戦目は 回復しない');
   assert.ok(fought[2].enemies.some((e) => e.species === monChampOf(monRankInfo('F'))), '3戦目は 王者');
-  assert.equal(c.companions[0].char.hp, realHp, 'もとの 仲間の HPは かわらない');
+  assert.equal(c.companions[0].char.hp, realHp, 'もとの 仲間の HPは 変わらない');
   assert.ok(c.companions[0].char.exp > exp0, '魔物は 経験値を もらう');
   assert.ok(c.storage[0].char.exp > 0);
   const ends = bot.battles;
@@ -237,7 +237,7 @@ test('ランク戦: 魔物だけの 3連戦（人は 戦わない）・戦いの
   await play(bot);
   assert.equal(monArenaRecord(c).r.F.n, 2);
   assert.equal(c.gold, g + monRankInfo('F').repeatGold);
-  assert.equal(itemCount(c, 'seed_hp'), 1, 'はじめての 品は 1回だけ');
+  assert.equal(itemCount(c, 'seed_hp'), 1, '初めての 品は 1回だけ');
   assert.equal(Object.keys(c.medalSpots).length, medals);
   // ランク E が 開いた（物語が すすめば）
   c.flags.c1_clear = true;
@@ -256,7 +256,7 @@ test('ランク戦: 2回目からの 小さなメダル（ランク C から）'
   assert.ok(c.medalSpots.monarena_rep_1);
 });
 
-test('負けた: お金は へらない・ゲームオーバーに ならない・記録は のこらない・その場で 受付の 話', async () => {
+test('負けた: お金は へらない・ゲームオーバーに ならない・記録は 残らない・その場で 受付の 話', async () => {
   const { bot, c, keys } = await setup(8);
   const map = bot.s.map, x = bot.s.x;
   const g = c.gold;
@@ -274,7 +274,7 @@ test('負けた: お金は へらない・ゲームオーバーに ならない�
   assert.ok(c.companions[0].char.hp > 0);
 });
 
-test('命令させろの 魔物は 自分で コマンドを えらぶ（mine）・作戦は 戦いの 中で かえられる', async () => {
+test('命令させろの 魔物は 自分で コマンドを 選ぶ（mine）・作戦は 戦いの 中で かえられる', async () => {
   const { bot, c, keys, world } = await setup(9);
   c.companions[1].char.tactics = 'manual';
   assert.equal(svc(bot, { action: 'rank', rank: 'F', team: [keys[0], keys[1]] }).ok, true);
@@ -298,7 +298,7 @@ test('命令させろの 魔物は 自分で コマンドを えらぶ（mine）
   await play(bot);
 });
 
-test('A班の 受付の だいほん（monarena_desk）→ 画面を とじて だいほんが おわってから rank（A班の よびかた）', async () => {
+test('A班の 受付の だいほん（monarena_desk）→ 画面を 閉じて だいほんが 終わってから rank（A班の 呼びかた）', async () => {
   const { bot, c, keys, world } = await setup(17);
   assert.equal(runScript(world, bot.s, 'monarena_desk'), true);
   await tickN(world, 1);
@@ -314,7 +314,7 @@ test('A班の 受付の だいほん（monarena_desk）→ 画面を とじて �
   assert.equal(monArenaRecord(c).r.F.n, 1);
 });
 
-test('受付の だいほんが おわりかけ（まって いない）の 時に とどいても、おわるのを まって はじめる', async () => {
+test('受付の だいほんが 終わりかけ（まって いない）の 時に 届いても、終わるのを まって 始める', async () => {
   const { bot, c, keys, world } = await setup(18);
   let done;
   runSteps(world, bot.s, [['call', () => new Promise((ok) => { done = ok; })]]);
@@ -327,7 +327,7 @@ test('受付の だいほんが おわりかけ（まって いない）の 時�
   assert.equal(monArenaRecord(c).r.F.n, 1);
 });
 
-test('だいほんの 画面（ui）の 中から よんでも、とじた あとで 3連戦 → もとの だいほんへ', async () => {
+test('だいほんの 画面（ui）の 中から よんでも、閉じた 後で 3連戦 → もとの だいほんへ', async () => {
   const { bot, c, keys, world } = await setup(10);
   let after = false;
   runSteps(world, bot.s, [['call', async (run) => {
@@ -342,7 +342,7 @@ test('だいほんの 画面（ui）の 中から よんでも、とじた あ�
   // 画面が 開いている 間に 申しこむ（bot は まだ ack していない）
   const r = svc(bot, { action: 'rank', rank: 'F', team: [keys[0]] });
   assert.equal(r.ok, true);
-  assert.equal(world.battles.size, 0, '画面を とじるまで はじめない');
+  assert.equal(world.battles.size, 0, '画面を 閉じるまで はじめない');
   assert.equal(svc(bot, { action: 'rank', rank: 'F', team: [keys[0]] }).ok, false, '2回は 申し込めない');
   const fought = await play(bot);
   assert.equal(fought.length, 3);
@@ -361,7 +361,7 @@ test('本当に 戦う（オート）: おすすめの レベルの 魔物で �
 });
 
 // ───────────── 登録チームと 家族の 対戦 ─────────────
-test('登録: 写しを のこす（強さに いる もの）・登録しなおすと 写しも 新しく', async () => {
+test('登録: 写しを 残す（強さに いる もの）・登録しなおすと 写しも 新しく', async () => {
   const { bot, c, keys } = await setup(12);
   const e = c.companions[0];
   e.char.plus = 7;
@@ -397,7 +397,7 @@ test('登録: 写しを のこす（強さに いる もの）・登録しなお
   assert.deepEqual(svc(bot, { action: 'status' }).reg, [keys[0]]);
 });
 
-test('家族の 登録チームと 戦う（相手は 遊んで いなくても よい）: そのままの 強さ・勝ち負けの 記録・はじめて 勝った 時だけ メダル', async () => {
+test('家族の 登録チームと 戦う（相手は 遊んで いなくても よい）: そのままの 強さ・勝ち負けの 記録・初めて 勝った 時だけ メダル', async () => {
   const w = new GameWorld({ offline: true, rng: makeRng(13), rateLimit: false });
   const other = await setup(13, { world: w, name: 'ユウ', mons: ['king_pururin', 'crow', 'mandra'], lv: 20 });
   svc(other.bot, { action: 'register', team: other.keys.slice(0, 3) });
@@ -453,7 +453,7 @@ test('家族の 対戦: レベルを そろえる（両方 みんな MON_EVEN_LV
 });
 
 // ───────────── 敵の がわの 魔物の 仲間（C班も 使う）─────────────
-test('MonArenaBattle: 敵の がわの 魔物は 作戦の AI で 動く（回復・技）・強さの きまりは みかたと おなじ', () => {
+test('MonArenaBattle: 敵の がわの 魔物は 作戦の AI で 動く（回復・技）・強さの 決まりは みかたと おなじ', () => {
   const mk = (sp, lv, name) => monFighterChar({ species: sp, name, level: lv, plus: 0, equip: {}, tactics: 'heal', jobs: {}, status: {} });
   // みかたと 敵の がわに 同じ 魔物（名前が かさなる → A・B）
   const healer = mk('fuwari', 30, 'ふわり');
@@ -516,7 +516,7 @@ test('monSnapshot / snapChar: こわれた ものは 読まない', () => {
 });
 
 // ───────────── セーブ ─────────────
-test('セーブの 手直し: むかしの セーブ（ない）・こわれた 記録・知らない ランク', () => {
+test('セーブの 手直し: 昔の セーブ（ない）・こわれた 記録・知らない ランク', () => {
   const c = { id: 'p1', name: 'ソラ', level: 5, exp: 0, flags: {} };
   repairChar(c, 'p1');
   assert.equal(c.monArena, undefined);

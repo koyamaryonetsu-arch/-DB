@@ -18,9 +18,9 @@ export const C8A_ABILITIES = {
     desc: 'みんなでかかってきて、敵みんなにダメージ。',
   },
   m8n_pg_guard: {
-    name: '衛兵のかまえ', kind: 'monster', mp: 3, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.25 }, cast: '{a}は、刀をかまえて、守りをかためた！', anim: 'a8n_guard',
-    desc: '刀をかまえて、自分の守りを上げる。',
+    name: '衛兵の構え', kind: 'monster', mp: 3, target: 'self',
+    effect: { type: 'buff', stat: 'def', mult: 1.25 }, cast: '{a}は、刀を構えて、守りを固めた！', anim: 'a8n_guard',
+    desc: '刀を構えて、自分の守りを上げる。',
   },
   // ── サンボ ──
   m8n_sb_needle: {
@@ -31,13 +31,13 @@ export const C8A_ABILITIES = {
   },
   m8n_sb_roll: {
     name: 'ころころタックル', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}の体が、ばらばらになって、ころころところがってきた！', anim: 'a8n_roll',
-    desc: 'ころがってきて、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.6 }, cast: '{a}の体が、ばらばらになって、ころころと転がってきた！', anim: 'a8n_roll',
+    desc: '転がってきて、敵みんなにダメージ。',
   },
   m8n_sb_grow: {
     name: 'にょきにょき', kind: 'monster', mp: 3, target: 'self',
     effect: { type: 'buff', stat: 'atk', mult: 1.25 }, cast: '{a}の体が、にょきにょきと高くのびた！', anim: 'a8n_grow',
-    desc: '体をのばして、自分の攻撃力を上げる。',
+    desc: '体を伸ばして、自分の攻撃力を上げる。',
   },
   // ── コブラー ──
   m8n_cb_bite: {
@@ -76,7 +76,7 @@ export const C8A_ABILITIES = {
   m8n_ms_beam: {
     name: '月の光', kind: 'monster', mp: 3, target: 'enemy',
     effect: { type: 'magic', base: [134, 154], thr: 99, element: 'light' }, cast: '{a}の背中が、月の光を集めて、{t}にはなった！', anim: 'a8n_beam',
-    desc: '月の光をはなち、1人に光の大きなダメージ。',
+    desc: '月の光を放ち、1人に光の大きなダメージ。',
   },
   m8n_ms_split: {
     name: 'ふたつにわれる', kind: 'monster', mp: 4, target: 'enemies',
@@ -96,9 +96,9 @@ export const C8A_ABILITIES = {
     desc: 'くちばしで、1人に大きなダメージ。',
   },
   m8p_gust: {
-    name: 'はばたきの風', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.64, element: 'wind' }, cast: '{a}は、大きなつばさで、バッサバッサとはばたいた！', anim: 'a8p_gust',
-    desc: 'はばたきの風で、敵みんなに風のダメージ。',
+    name: '羽ばたきの風', kind: 'monster', target: 'enemies',
+    effect: { type: 'phys', mult: 0.64, element: 'wind' }, cast: '{a}は、大きなつばさで、バッサバッサと羽ばたいた！', anim: 'a8p_gust',
+    desc: '羽ばたきの風で、敵みんなに風のダメージ。',
   },
   m8p_jewel: {
     name: '宝石泥棒', kind: 'monster', target: 'enemy',
@@ -134,14 +134,14 @@ export const C8A_ABILITIES = {
     desc: 'すなあらしで、敵みんなに風のダメージ。',
   },
   m8j_laugh: {
-    name: '大臣のわらい', kind: 'monster', target: 'enemies',
+    name: '大臣の笑い', kind: 'monster', target: 'enemies',
     effect: { type: 'debuff', stat: 'def', mult: 0.8, chance: 0.5 }, cast: '{a}「フフフ…ハーッハッハ！王国は、わたしのものだ！」', anim: 'a8j_laugh',
     desc: '笑い声で、敵みんなの守りを下げることがある。',
   },
   m8j_hypno: {
     name: 'さいみんじゅつ', kind: 'monster', target: 'enemy',
     effect: { type: 'c8aHypno' }, cast: '{a}「わたしの目を見るのだ…おまえは、わたしの思うがまま…」\nへびのつえの目が、あやしく光った！', anim: 'a8j_hypno',
-    desc: '1人をあやつって、混乱させる。へびのつえをこわすと、とける。',
+    desc: '1人を操って、混乱させる。へびのつえをこわすと、とける。',
   },
   m8j_daze: {
     name: 'つえがない！', kind: 'monster', target: 'self',
@@ -151,7 +151,7 @@ export const C8A_ABILITIES = {
   m8j_cobra: {
     name: '大へびの姿', kind: 'monster', target: 'self',
     effect: { type: 'c8aCobra' }, cast: '{a}「へびのようにずるがしこいと言ったな…ならば、へびになってやろう！」', anim: 'a8j_cobra',
-    desc: '大きなコブラに姿をかえる。へびのつえは消える。',
+    desc: '大きなコブラに姿を変える。へびのつえは消える。',
   },
   m8j_staff_glow: {
     name: 'ルビーのかがやき', kind: 'monster', target: 'self',
@@ -184,12 +184,12 @@ export const C8A_ABILITIES = {
   m8c_strike: {
     name: '大へびのいちげき', kind: 'monster', target: 'enemies',
     effect: { type: 'c8aStrike' }, cast: '{a}は、とぐろをほどいて、いきおいよくとびかかった！', anim: 'a8c_strike',
-    desc: 'とびかかって、敵みんなに大ダメージ。とぐろの間にかみついた数だけ強い。',
+    desc: '飛びかかって、敵みんなに大ダメージ。とぐろの間にかみついた数だけ強い。',
   },
   m8c_genie: {
     name: 'ランプの魔人', kind: 'monster', target: 'self',
     effect: { type: 'c8aGenie' }, cast: '{a}「まだだ…！わたしは、世界一強いランプの魔人になるのだ！」', anim: 'a8j_genie',
-    desc: 'ランプの魔人に姿をかえる。黒いランプがあらわれる。',
+    desc: 'ランプの魔人に姿を変える。黒いランプが現れる。',
   },
 
   // ── ランプの 魔人（3だんめ）──
@@ -204,9 +204,9 @@ export const C8A_ABILITIES = {
     desc: '炎をうずまかせ、敵みんなに炎のダメージ。',
   },
   m8g_wish: {
-    name: 'ねがいの力', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'atk', mult: 1.2 }, cast: '{a}「わがねがいは…もっと、もっと強い力だ！」', anim: 'a8g_wish',
-    desc: 'ねがいの力で、自分の攻撃力を上げる。',
+    name: '願いの力', kind: 'monster', target: 'self',
+    effect: { type: 'buff', stat: 'atk', mult: 1.2 }, cast: '{a}「わが願いは…もっと、もっと強い力だ！」', anim: 'a8g_wish',
+    desc: '願いの力で、自分の攻撃力を上げる。',
   },
   m8g_blast: {
     name: 'むげんの魔力', kind: 'monster', target: 'enemies',
@@ -216,7 +216,7 @@ export const C8A_ABILITIES = {
   m8g_sealed: {
     name: 'ランプの中', kind: 'monster', target: 'self',
     effect: { type: 'c8aSealed' }, cast: '{a}は、ランプの中で、じたばたしている…', anim: 'a8g_sealed',
-    desc: 'ランプにすいこまれて、動けない。',
+    desc: 'ランプに吸い込まれて、動けない。',
   },
   m8g_lamp_glow: {
     name: 'ランプのゆらめき', kind: 'monster', target: 'self',

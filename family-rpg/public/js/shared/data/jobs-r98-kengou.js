@@ -13,7 +13,7 @@ const SWORD = ['sword']; // 条件の タグ（剣の 技。名前に 剣・斬�
 export const KIZUNA_KENGOU = {
   job: {
     id: 'tenka_kengou', name: '天下無双の剣豪', kana: 'てんかむそうのけんごう', short: '剣豪', tier: 4, req: ['ryujin_samurai', 'hiten'], family: 'phys', color: '#2a8ac8',
-    desc: '7つの玉を1本の刀にやどし、神のような速さでふるう剣豪。竜神けんのサムライと飛天御剣流継承者をきわめ、剣と雷の技をたくさん使った者だけがなれる。弱点をつくと、目にもとまらないもう一太刀が出る。',
+    desc: '7つの玉を1本の刀に宿し、神のような速さでふるう剣豪。竜神けんのサムライと飛天御剣流継承者を極め、剣と雷の技をたくさん使った者だけがなれる。弱点をつくと、目にも止まらないもう一太刀が出る。',
     mods: { hp: 2.05, mp: 1.55, str: 1.75, def: 1.75, agi: 1.7, mag: 0.9, heal: 1.15 },
     weapons: ['sword', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi', 'robe'], helm: false,
     perLv: { str: 1.5, agi: 1.5, hp: 0.5 },
@@ -23,7 +23,7 @@ export const KIZUNA_KENGOU = {
     name: '天下無双の剣豪', masters: ['ryujin_samurai', 'hiten'],
     conds: [{ use: ['sword'], goal: 1000, text: '剣の技を1000回使う' }, { use: ['bolt'], goal: 300, text: '雷の技を300回使う' }, { stat: 'crit', goal: 300, text: '会心の一撃を300回出す' }],
   },
-  hint: '7つの玉をそろえたサムライと、飛天御剣流の奥義を受け継いだ剣士。2人の道をきわめた者は、どんな敵の弱点も、目にもとまらない速さで切れるらしい…',
+  hint: '7つの玉をそろえたサムライと、飛天御剣流の奥義を受け継いだ剣士。2人の道を極めた者は、どんな敵の弱点も、目にも止まらない速さで切れるらしい…',
 
   // 技（MP は 幻の 技なので 0.65倍で 使う）
   abilities: {
@@ -31,7 +31,7 @@ export const KIZUNA_KENGOU = {
     kg_tamagae: {
       name: '神速の玉がえ', kana: 'しんそくのたまがえ', kind: 'skill', job: 'tenka_kengou', mp: 2, target: 'self', role: 'sup',
       effect: { type: 'tamagae' },
-      desc: '刀にはめる玉を選んで、目にもとまらない速さではめかえる。雷・火・水・氷・風・竜神の6つから選べる。剣の技が、その玉の属性になる。すぐに次の番が来る。', cast: '{a}「玉がえ！」', anim: 'r82b_tamagae',
+      desc: '刀にはめる玉を選んで、目にも止まらない速さではめかえる。雷・火・水・氷・風・竜神の6つから選べる。剣の技が、その玉の属性になる。すぐに次の番が来る。', cast: '{a}「玉がえ！」', anim: 'r82b_tamagae',
     },
     kg_futatachi: {
       name: '属性斬り・二の太刀', kana: 'ぞくせいぎりにのたち', kind: 'skill', job: 'tenka_kengou', mp: 8, target: 'enemy', phantomTags: SWORD,
@@ -62,7 +62,7 @@ export const KIZUNA_KENGOU = {
     kg_yomi: {
       name: '弱点を読む目', kana: 'じゃくてんをよむめ', kind: 'skill', job: 'tenka_kengou', mp: 10, target: 'enemies', role: 'sup',
       effect: { type: 'multi', parts: [{ type: 'scan' }, { type: 'debuff', stat: 'def', mult: 0.8, dur: 40, chance: 0.8 }] },
-      desc: '敵の動きと体を、すべて先読みする。敵全体の弱点と効かない属性がわかり（図鑑にものこる）、守備力も下がる。', cast: '{a}には、敵の弱点が見えている…', anim: 'debuff',
+      desc: '敵の動きと体を、全て先読みする。敵全体の弱点と効かない属性が分かり（図鑑にも残る）、守備力も下がる。', cast: '{a}には、敵の弱点が見えている…', anim: 'debuff',
     },
     kg_kuzuryu: {
       name: '九頭竜閃・玉', kana: 'くずりゅうせんたま', kind: 'skill', job: 'tenka_kengou', mp: 24, target: 'enemy', phantomTags: SWORD,
@@ -87,9 +87,9 @@ export const KIZUNA_KENGOU = {
     conds: { hi_kengou: { from: { kg_shinsoku: 10, kg_futatachi: 6 } } },
   },
   tags: ['sword', 'bolt', 'wind', 'master'], // 剣・雷神・竜巻閃・2つの 道を きわめた（剣の 組は 第98回の わりふりで K2班が この 1つだけ）
-  say: '「玉も剣も、目にもとまらないぞ！」',
+  say: '「玉も剣も、目にも止まらないぞ！」',
   trial: '弱いところを見抜く目こそ、一番の剣だ。',
-  vehicle: { id: 'tenkakeru_ryu', v: { name: '七つ玉の天かける竜', price: 28500, jobs: ['tenka_kengou'], phantom: true, desc: '白と青の長い体の竜。まわりを7つの玉がくるくる回り、さくらの花びらをまきあげて、空をかける。' } },
+  vehicle: { id: 'tenkakeru_ryu', v: { name: '七つ玉の天かける竜', price: 28500, jobs: ['tenka_kengou'], phantom: true, desc: '白と青の長い体の竜。周りを7つの玉がくるくる回り、さくらの花びらを巻き上げて、空をかける。' } },
   // 職業の試練の まぼろしの 強さ（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均）
   trialAdj: [0.98, 0.84, 1.11],
   work: 'yaiba',

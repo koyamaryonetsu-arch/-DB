@@ -35,13 +35,13 @@ const TREASURE = {
   p6t_hand_boomerang: { ...W('boomerang', 4, K[1]), ...TK, name: '時計の針のブーメラン', bonus: { agi: 10 }, desc: '大時計の長い針を2本くみあわせたブーメラン。敵全体に当たる。' },
   // 2階（止まった 部屋）
   p6t_spring_hat: { ...H(false, 4, K[2]), ...TK, name: 'ぜんまいのぼうし', bonus: { hp: 24, agi: 10, mag: 8 }, resist: { sleep: 0.6 }, desc: 'てっぺんに小さなぜんまいがついたぼうし。だれでも装備でき、ねむりにくい。' },
-  p6t_wind_dagger: { ...W('dagger', 4, K[2]), ...TK, name: 'ねじまきの短剣', bonus: { agi: 16 }, onHit: { status: 'paralyze', chance: 0.08 }, desc: 'ねじまきのかぎの形の短剣。ときどき敵の動きを止める。' },
+  p6t_wind_dagger: { ...W('dagger', 4, K[2]), ...TK, name: 'ねじまきの短剣', bonus: { agi: 16 }, onHit: { status: 'paralyze', chance: 0.08 }, desc: 'ねじまきのかぎの形の短剣。時々敵の動きを止める。' },
   // 3階（休み所）
   p6t_tower_robe: { ...A('robe', 4, K[3]), ...TK, name: '時計塔のローブ', bonus: { mag: 24, heal: 24 }, resist: { dark: 0.8, confuse: 0.6 }, desc: '時計塔の番人が着ていた、文字ばんの模様のローブ。魔力が上がり、混乱しにくい。' },
-  p6t_cog_fan: { ...W('fan', 4, K[3]), ...TK, name: 'からくりのおうぎ', bonus: { agi: 18, mag: 12 }, resist: { bolt: 0.85 }, desc: '歯車のほねのおうぎ。ひらくと、カシャカシャと歯車が回る。' },
+  p6t_cog_fan: { ...W('fan', 4, K[3]), ...TK, name: 'からくりのおうぎ', bonus: { agi: 18, mag: 12 }, resist: { bolt: 0.85 }, desc: '歯車の骨のおうぎ。開くと、カシャカシャと歯車が回る。' },
   // 4階
   p6t_dial_shield: { ...S(4, K[4]), ...TK, name: '文字ばんのたて', bonus: { hp: 32 }, resist: { bolt: 0.8, dark: 0.85 }, desc: '大時計の文字ばんでつくったたて。雷に強く、闇に少し強い。' },
-  p6t_spring_whip: { ...W('whip', 4, K[4]), ...TK, name: 'ばねのムチ', bonus: { agi: 12 }, onHit: { status: 'confuse', chance: 0.1 }, desc: 'びよーんとのびる、ばねのムチ。ときどき敵を混乱させる。' },
+  p6t_spring_whip: { ...W('whip', 4, K[4]), ...TK, name: 'ばねのムチ', bonus: { agi: 12 }, onHit: { status: 'confuse', chance: 0.1 }, desc: 'びよーんと伸びる、ばねのムチ。時々敵を混乱させる。' },
   // 5階（中ボスの 間の 前）
   p6t_tower_mail: { ...A('heavy', 4, K[5]), ...TK, name: '時計塔のよろい', bonus: { hp: 50, agi: -2 }, resist: { bolt: 0.8, blast: 0.85 }, desc: '時計塔の歯車の鉄をたたいてつくったよろい。雷に強く、爆発に少し強い。' },
   p6t_tower_sword: { ...W('sword', 4, K[5]), ...TK, name: '時計塔の剣', bonus: { str: 12, agi: 10 }, resist: { dark: 0.7, bolt: 0.85 }, desc: '止まった時計塔にねむっていた、長い針の形の剣。闇に強く、雷に少し強い。' },
@@ -53,7 +53,7 @@ const BOSS = {
   // カリヨン: 1人 1つの アクセサリー（drops.boss）と、かねつきの大オノ（drops.rare の 1回に 1回。今までで いちばん 強い オノ）
   p6t_bell_charm: {
     ...C(3), ...PB, boss: 'carillon', unique: true, name: '時のかねのお守り', bonus: { hp: 84, str: 20, def: 18, mag: 18, agi: 18, heal: 16 }, resist: { dark: 0.6, confuse: 0.5, sleep: 0.5, paralyze: 0.6 },
-    desc: 'カリヨンの小さなかねでつくったお守り。ふると、時のかねの音がする。だれでも装備でき、すべての力が大きく上がる。',
+    desc: 'カリヨンの小さなかねでつくったお守り。ふると、時のかねの音がする。だれでも装備でき、全ての力が大きく上がる。',
   },
   p6t_bell_axe: {
     ...W('axe', 5, 1.46), ...PB, boss: 'carillon', name: 'かねつきの大オノ', bonus: { str: 14, agi: -2 }, crit: 0.04, resist: { dark: 0.7, bolt: 0.8 },

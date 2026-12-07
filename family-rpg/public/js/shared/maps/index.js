@@ -130,7 +130,7 @@ const OVERWORLD_NPCS = [
   // 第37回: 乗り物屋（南の 広場の 下。data/vehicles.js）
   npc('vehicle_keeper', '乗り物屋のハヤテ', TW(29, 24), 'vehicle_keeper', 'vehicle_shop', { dir: 'down' }),
   // 第43回 C: 魔物あずかり所（町長の 家の 東の 小屋。world/storage.js）
-  npc('monster_keeper', '魔物あずかり所のモモ', TW(14, 4), 'girl', 'monster_storage', { dir: 'down' }),
+  npc('monster_keeper', '魔物預かり所のモモ', TW(14, 4), 'girl', 'monster_storage', { dir: 'down' }),
 
   // フィールド
   npc('bridge_worker', '橋の番人', [123, 61], 'carpenter', 'bridge_worker'),
@@ -183,7 +183,7 @@ export const BOARD_NAMES = {
   // 第37回
   vehicle: '乗り物屋',
   // 第43回 C
-  monster: '魔物あずかり所',
+  monster: '魔物預かり所',
   // 第4章 王都サファラ
   palace: '宮殿', arena: '闘技場', scholar: '学者の家',
 };

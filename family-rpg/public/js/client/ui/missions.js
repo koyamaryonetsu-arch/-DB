@@ -7,7 +7,7 @@ import { el, ListMenu, esc, toast } from './dom.js';
 import './r78-mission-css.js';
 import { request } from './syncui.js';
 
-const OFFLINE_TEXT = '家族サーバーでいっしょに遊ぶと進みます';
+const OFFLINE_TEXT = '家族サーバーで一緒に遊ぶと進みます';
 const HOW = '人間のキャラが2人以上、同じパーティーで遊んだ時だけ進む。一人の時は進まない。';
 
 // サーバーに 聞く（ひとりモードでも この ブラウザの 世界が { offline: true } と こたえる）
@@ -45,7 +45,7 @@ export function missionsPreview(menu) {
   const m = g.missionSum;
   if (m?.offline) box.append(el('div', { class: 'ms-pv-off', text: OFFLINE_TEXT }));
   else if (m?.week) {
-    box.append(el('div', { class: 'ms-pv-days', text: `今週のミッション（のこり${m.week.days}日）` }));
+    box.append(el('div', { class: 'ms-pv-days', text: `今週のミッション（残り${m.week.days}日）` }));
     for (const x of m.week.list) box.append(el('div', { class: 'ms-pv-row' }, el('span', { text: `${x.done ? '★' : '・'}${x.text}` }), el('span', { class: 'ms-pv-num', text: `${x.now}/${x.need}` })));
   }
   return box;
@@ -100,7 +100,7 @@ export function openMissions(menu) {
         busy = false;
         if (!box.isConnected) return;
         if (!r || r.timeout) {
-          toast('通信がおくれています');
+          toast('通信が遅れています');
           sfx('buzz');
           return;
         }
@@ -119,7 +119,7 @@ export function openMissions(menu) {
         return items;
       }
       if (data.timeout) {
-        items.push({ html: '<div class="ms-note">通信がおくれています。もう一度開いてみてね。</div>', value: { act: 'close' }, cls: 'ms-wide' });
+        items.push({ html: '<div class="ms-note">通信が遅れています。もう一度開いてみてね。</div>', value: { act: 'close' }, cls: 'ms-wide' });
         return items;
       }
       if (data.offline) {
@@ -127,21 +127,21 @@ export function openMissions(menu) {
         return items;
       }
       const w = data.week;
-      items.push({ header: true, label: `今週のミッション（のこり${w.days}日）` });
+      items.push({ header: true, label: `今週のミッション（残り${w.days}日）` });
       w.list.forEach((x, i) => items.push({ html: missionHtml(x), value: { act: 'info', i }, cls: `ms-card ${x.done ? 'done' : ''}` }));
       items.push({ header: true, label: 'ごほうび' });
       if (w.claim) items.push({ html: `<div class="ms-big">ごほうびを受け取る（${w.claim}こ）</div>`, value: { act: 'claim', which: 'cur' }, cls: 'ms-claim' });
-      else items.push({ html: `<div class="ms-note">${esc(w.joined ? 'ミッションを達成すると、ここで受け取れる。' : 'この週に、家族といっしょに遊ぶと受け取れる。')}</div>`, value: { act: 'info' }, cls: 'ms-info' });
+      else items.push({ html: `<div class="ms-note">${esc(w.joined ? 'ミッションを達成すると、ここで受け取れる。' : 'この週に、家族と一緒に遊ぶと受け取れる。')}</div>`, value: { act: 'info' }, cls: 'ms-info' });
       if (data.prev?.claim) items.push({ html: `<div class="ms-big">先週のごほうびを受け取る（${data.prev.claim}こ）</div><div class="ms-note">先週の分は、今週のうちに受けとろう。</div>`, value: { act: 'claim', which: 'prev' }, cls: 'ms-claim' });
       items.push({ header: true, label: 'しょうごう・スタンプ' });
       const me = data.me;
       const nx = me.next ? `つぎは、3つとも達成した週があと${me.next.left}週で「${me.next.title}」` : '称号を、全部集めた！';
       items.push({
-        html: `<div class="ms-big">${esc(me.title ? `しょうごう：${me.title}` : 'しょうごう：なし')}</div><div class="ms-note">3つとも達成した週：${me.full}週\n${esc(nx)}${me.titles.length ? '\n選ぶと、つけるしょうごうを変えられる。' : ''}</div>`,
+        html: `<div class="ms-big">${esc(me.title ? `称号：${me.title}` : 'しょうごう：なし')}</div><div class="ms-note">3つとも達成した週：${me.full}週\n${esc(nx)}${me.titles.length ? '\n選ぶと、つけるしょうごうを変えられる。' : ''}</div>`,
         value: me.titles.length ? { act: 'wear' } : { act: 'info' }, cls: 'ms-info',
       });
       items.push({ header: true, label: '家族の記録' });
-      items.push({ html: `<div class="ms-big">家族の記録を見る</div><div class="ms-note">いっしょにたおした魔物・勝った戦い・今週のがんばり・先週の結果</div>`, value: { act: 'record' }, cls: 'ms-info' });
+      items.push({ html: `<div class="ms-big">家族の記録を見る</div><div class="ms-note">一緒に倒した魔物・勝った戦い・今週のがんばり・先週の結果</div>`, value: { act: 'record' }, cls: 'ms-info' });
       return items;
     }
 
@@ -150,14 +150,14 @@ export function openMissions(menu) {
       const r = data.record;
       const items = [{ header: true, label: '家族の記録' }];
       const stat = (k, v) => ({ html: `<div class="ms-k">${esc(k)}</div><div class="ms-v">${esc(v)}</div>`, value: null, cls: 'ms-stat' });
-      items.push(stat('いっしょにたおした魔物', `${r.kills}ひき`));
-      items.push(stat('いっしょに勝った戦い', `${r.wins}回`));
+      items.push(stat('一緒に倒した魔物', `${r.kills}ひき`));
+      items.push(stat('一緒に勝った戦い', `${r.wins}回`));
       items.push(stat('3つとも達成した週', `${r.full}週`));
       items.push(stat('達成したミッション', `${r.done}こ`));
       items.push({ header: true, label: '今週のがんばり' });
       if (data.people.length) {
-        for (const p of data.people) items.push({ html: `<div class="ms-k">${esc(p.name)}${p.me ? '（自分）' : ''}</div><div class="ms-note">いっしょの戦い${p.b}回・魔物${p.k}ひき・ミッション${p.sum}</div>`, value: null, cls: `ms-stat ${p.me ? 'me' : ''}` });
-      } else items.push({ html: '<div class="ms-note">今週は、まだだれもいっしょに遊んでいない。</div>', value: null, cls: 'ms-stat ms-wide' });
+        for (const p of data.people) items.push({ html: `<div class="ms-k">${esc(p.name)}${p.me ? '（自分）' : ''}</div><div class="ms-note">一緒の戦い${p.b}回・魔物${p.k}ひき・ミッション${p.sum}</div>`, value: null, cls: `ms-stat ${p.me ? 'me' : ''}` });
+      } else items.push({ html: '<div class="ms-note">今週は、まだだれも一緒に遊んでいない。</div>', value: null, cls: 'ms-stat ms-wide' });
       items.push({ header: true, label: '先週の結果' });
       const pv = data.prev;
       if (pv) {
@@ -185,7 +185,7 @@ export function openMissions(menu) {
       page = p;
       closeBtn.textContent = p === 'main' ? '✕ 閉じる' : '← もどる';
       title.textContent = p === 'record' ? '家族の記録' : '家族ミッション';
-      sub.textContent = data?.week ? `のこり${data.week.days}日` : '';
+      sub.textContent = data?.week ? `残り${data.week.days}日` : '';
       if (p === 'record' && data?.record) {
         makeList(recordItems(), -1, (it) => { if (it.value?.act === 'back') show('main'); });
         body.scrollTop = 0;

@@ -159,7 +159,7 @@ test('第27回: 味方の 技は みんな エフェクトが ある（なにも
     }
   }
   assert.deepEqual(none, [], 'エフェクトの ない 技');
-  assert.deepEqual(noFx, [], 'エフェクトが きまらない 技');
+  assert.deepEqual(noFx, [], 'エフェクトが 決まらない 技');
   // データを かえずに 作り直した 技（ギラグレイド・ミナデイン・敬遠・つまみ食い）
   for (const [id, anim] of Object.entries(ANIM_OVERRIDE)) {
     assert.ok(ABILITIES[id], id);
@@ -228,7 +228,7 @@ test('第27回: 呪文の 段階が 上がるほど 大きく・派手に・長�
         const [a, b] = [stats[i - 1], stats[i]];
         // 味方全体の 回復は 人数が ちがうので、くらべるのは 同じ 形どうし
         assert.ok(b.n > a.n, `${name}: ${b.id} の つぶ ${b.n} が ${a.id} の ${a.n} より 多い`);
-        assert.ok(b.t >= a.t - 50, `${name}: ${b.id} の 長さ ${b.t} が ${a.id} の ${a.t} より みじかく ない`);
+        assert.ok(b.t >= a.t - 50, `${name}: ${b.id} の 長さ ${b.t} が ${a.id} の ${a.t} より 短く ない`);
       }
       const first = stats[0], last = stats[stats.length - 1];
       assert.ok(last.t > first.t, `${name}: 一番上（${last.id} ${last.t}ms）が 一番下（${first.id} ${first.t}ms）より 長い`);
@@ -272,7 +272,7 @@ test('第27回: 属性の 色が そろっている（炎は 炎の 色、氷は
   });
 });
 
-test('第27回: 作り直した エフェクトは 敵1体・敵全体・味方・味方全体の どれでも、2びょう いないに おわり、あたる じかんが あう', () => {
+test('第27回: 作り直した エフェクトは 敵1体・敵全体・味方・味方全体の どれでも、2びょう いないに 終わり、あたる じかんが あう', () => {
   withFakeDocument(() => {
     for (const anim of R27_ANIMS) {
       for (const tier of [1, 2, 3, 4]) {
@@ -289,13 +289,13 @@ test('第27回: 作り直した エフェクトは 敵1体・敵全体・味方�
           // つぶは がめんの 中か その すぐ そと
           for (const p of fx.parts) {
             if (typeof p.x !== 'number' || ['flash', 'shake', 'call', 'trail'].includes(p.kind)) continue; // trail の x,y は 円の 中心
-            assert.ok(p.x > -100 && p.x < BW + 100 && p.y > -100 && p.y < BH + 60, `${label} の ${p.kind} が とおい (${p.x},${p.y})`);
+            assert.ok(p.x > -100 && p.x < BW + 100 && p.y > -100 && p.y < BH + 60, `${label} の ${p.kind} が 遠い (${p.x},${p.y})`);
           }
           // 1ばんめの まとに つぶが 出る
           const h = fx.parts.filter((p) => typeof p.x === 'number' && Math.hypot(p.x - ts[0].x, p.y - ts[0].y) < 28 && p.kind !== 'call');
           assert.ok(h.length > 0, `${label}: まとに つぶが ない`);
           const { t, log } = runFx(fx);
-          assert.ok(t <= 2050, `${label} が ながい ${t}ms`);
+          assert.ok(t <= 2050, `${label} が 長い ${t}ms`);
           assert.ok(log.calls > 60, `${label} を かいた ${log.calls}`);
           assert.deepEqual(log.nan, [], `${label} の NaN`);
           assert.deepEqual(log.neg, [], `${label} の 半径が マイナス`);
@@ -331,7 +331,7 @@ test('第27回: 音（段階で 大きく・長く）と、battle.js・battlefx.
   const audio = src('../public/js/client/audio.js');
   for (const k of Object.keys(SFX_R27)) {
     assert.match(k, /^r7_[a-z]+[1-4]$/, k);
-    assert.ok(!audio.includes(`case '${k}':`) && !(k in SFX_R26), `${k} が ほかの 音と かさなる`);
+    assert.ok(!audio.includes(`case '${k}':`) && !(k in SFX_R26), `${k} が ほかの 音と 重なる`);
   }
   assert.match(audio, /SFX_R27\[id\]\(this, T\)/);
   // 作り直した 技の 音は みんな ある
@@ -370,13 +370,13 @@ test('第27回: 音（段階で 大きく・長く）と、battle.js・battlefx.
   assert.match(FX_SRC, /R27_FINE/);
 });
 
-test('第27回: つぶの なまえ・anim の なまえ（前の なまえを そのまま つかう）', () => {
+test('第27回: つぶの なまえ・anim の なまえ（前の なまえを そのまま 使う）', () => {
   const s0 = FX_SRC.indexOf('const FINE = {');
   const fine = FX_SRC.slice(s0, FX_SRC.indexOf('\n};', s0));
   for (const k of Object.keys(R27_FINE)) {
     assert.ok(k.startsWith('r7'), k);
     assert.ok(!(k in JOB_FINE) && !(k in JOB2_FINE) && !(k in JOB3_FINE) && !(k in JOB4_FINE), k);
-    assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と かさなる`);
+    assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と 重なる`);
   }
   // 作り直した anim は、前から データに ある なまえ（データの anim を かえない）
   const dataAnims = new Set(Object.values(ABILITIES).map((a) => a.anim).filter(Boolean));

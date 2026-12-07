@@ -81,7 +81,7 @@ const join = (world, bot, sp, level) => {
 const sayTexts = (bot, from = 0) => bot.msgs.slice(from).filter((m) => m.t === 'script').flatMap((m) => m.steps.filter((s) => s[0] === 'say').map((s) => s[2]));
 
 // ───────────── データ ─────────────
-test('ドラクエふう 11しゅ: 名前の 約束（しゅぞくID・名前・系統）。配合だけ（やせい・系統配合では 生まれない）・ランクは 手で きめる', () => {
+test('ドラクエふう 11しゅ: 名前の 約束（しゅぞくID・名前・系統）。配合だけ（やせい・系統配合では 生まれない）・ランクは 手で 決める', () => {
   assert.deepEqual(Object.keys(MONSTERS_DQM).sort(), IDS.slice().sort());
   assert.deepEqual(Object.keys(FRIENDS_DQM).sort(), IDS.slice().sort());
   const names = new Set(Object.entries(MONSTERS).filter(([sp]) => !DQM[sp]).map(([, m]) => m.name));
@@ -168,7 +168,7 @@ test('技: dq_〜（abilities-dqm.js）。看板の 技の えんしゅつは �
 });
 
 // ───────────── とくちょう ─────────────
-test('ひとくい箱: 会心が 出やすい（しゅぞくの crit。装備の 会心に たす）。ほかの 魔物は かわらない', () => {
+test('ひとくい箱: 会心が 出やすい（しゅぞくの crit。装備の 会心に たす）。ほかの 魔物は 変わらない', () => {
   const box = newMonsterCompanion({ id: 'x', species: 'hitokui_box', level: 20 });
   assert.equal(computeStats(box).crit, 0.08);
   box.equip.weapon = null;
@@ -176,7 +176,7 @@ test('ひとくい箱: 会心が 出やすい（しゅぞくの crit。装備の
   for (const sp of IDS) if (sp !== 'hitokui_box') assert.equal(computeStats(newMonsterCompanion({ id: 'z', species: sp, level: 20 })).crit, 0, sp);
 });
 
-test('ゴールドぷるりん: パーティーに いると 戦いの あとの お金が ふえる（1.3倍。職業の お金の 倍率と おなじ しくみ）', { timeout: 90000 }, async () => {
+test('ゴールドぷるりん: パーティーに いると 戦いの あとの お金が 増える（1.3倍。職業の お金の 倍率と おなじ しくみ）', { timeout: 90000 }, async () => {
   assert.deepEqual(MONSTER_FRIENDS.gold_pururin.passive, { gold: 1.3 });
   const goldOf = async (withGold) => {
     const { world, bot, c } = await solo(7, 40);
@@ -395,7 +395,7 @@ test('竜王のしるし: 闘技場の 伝説の部 ランク8 を 勝ち抜く�
   clearRewards(run, 7);
   assert.ok(!hasKeyItem(c, 'ryuou_seal'));
   let lines = clearRewards(run, 8);
-  assert.ok(hasKeyItem(c, 'ryuou_seal'), 'はじめて 勝ち抜いた');
+  assert.ok(hasKeyItem(c, 'ryuou_seal'), '初めて 勝ち抜いた');
   assert.ok(lines.some((st) => st[0] === 'say' && /竜王のしるしを手に入れた/.test(st[2])));
   assert.ok(c.items.some((e) => e.id === 'ar_legend_belt'), '前からの ごほうびも');
   // 持っている あいだは 2回目でも ふえない（文も 出ない）
@@ -424,7 +424,7 @@ test('竜王のしるし: 闘技場の 伝説の部 ランク8 を 勝ち抜く�
 });
 
 // ───────────── 図鑑・うわさ ─────────────
-test('図鑑: 近い 魔物の すぐ うしろ（キングぷるりん → ぷるりんクイーン・フシギバナ → 世界じゅの子 など）。ヒント・酒場の うわさ', () => {
+test('図鑑: 近い 魔物の すぐ 後ろ（キングぷるりん → ぷるりんクイーン・フシギバナ → 世界じゅの子 など）。ヒント・酒場の うわさ', () => {
   const order = bestiaryOrder(MONSTERS);
   assert.equal(order.length, Object.keys(MONSTERS).length);
   assert.equal(new Set(order).size, order.length);
@@ -437,7 +437,7 @@ test('図鑑: 近い 魔物の すぐ うしろ（キングぷるりん → ぷ�
   for (const line of LINES) for (let i = 1; i < line.length; i++) assert.equal(at(line[i]), at(line[0]) + i, line.join('→'));
   for (const sp of IDS) {
     const to = bestiaryAfter(sp);
-    assert.ok(to && MONSTERS[to]?.breedOnly, `${sp}: うしろに ならぶ 魔物（配合だけの 魔物）`);
+    assert.ok(to && MONSTERS[to]?.breedOnly, `${sp}: 後ろに 並ぶ 魔物（配合だけの 魔物）`);
   }
   // 進化の ならびは そのまま（フシギダネ → フシギソウ → フシギバナ → せかいじゅの子）
   assert.equal(at('ivysaur'), at('bulbasaur') + 1);
@@ -463,7 +463,7 @@ test('図鑑: 近い 魔物の すぐ うしろ（キングぷるりん → ぷ�
 });
 
 // ───────────── セーブ ─────────────
-test('セーブ: ドラクエふうの 仲間・大事な物が のこる（読みなおし・引っ越しコード）', { timeout: 60000 }, async () => {
+test('セーブ: ドラクエふうの 仲間・大事な物が 残る（読みなおし・引っ越しコード）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(9);
   const keys = [];
   for (const sp of ['gold_pururin', 'killer_karakuri', 'yggdra_child']) {
@@ -492,7 +492,7 @@ test('セーブ: ドラクエふうの 仲間・大事な物が のこる（読�
 });
 
 // ───────────── 漢字 ─────────────
-test('漢字の きまり: 新しい ファイルの ゲームの 文字（使えない 漢字・スペース なし）', () => {
+test('漢字の 決まり: 新しい ファイルの ゲームの 文字（使えない 漢字・スペース なし）', () => {
   const files = [
     'public/js/shared/data/monsters-dqm.js', 'public/js/shared/data/companions-dqm.js', 'public/js/shared/data/abilities-dqm.js',
     'public/js/shared/data/items-dqm.js',

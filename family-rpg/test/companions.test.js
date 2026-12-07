@@ -75,7 +75,7 @@ test('まえの バージョンの セーブ（ゲストの きろく なし）�
   assert.equal(b3.party.guests.length, 0);
 });
 
-test('酒場: なかまを さがして つれていく・いれかえ・ひらきなおしても いる', { timeout: 60000 }, async () => {
+test('酒場: なかまを 探して つれていく・入れ替え・開きなおしても いる', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(6), rateLimit: false });
   let bot = new Bot(world, 'ケン');
   await bot.login();
@@ -119,7 +119,7 @@ test('酒場: なかまを さがして つれていく・いれかえ・ひら�
   assert.equal(bot.party.supports.length, 2);
 });
 
-test('なかまは たたかいで それぞれ そだつ（酒場で まつ なかまは そだたない）', { timeout: 60000 }, async () => {
+test('なかまは 戦いで それぞれ 育つ（酒場で まつ なかまは そだたない）', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(7), rateLimit: false });
   const bot = new Bot(world, 'リオ');
   await bot.login();
@@ -188,7 +188,7 @@ test('モンスターの なかま: つよさ・わざ・MP', () => {
   assert.ok(learnedAbilities(p).includes('hoimi'), 'レベル3で ホイミ');
 });
 
-test('紋章の 力: たおした まものが なかまに なりたがる → 酒場へ いれかえ', { timeout: 60000 }, async () => {
+test('紋章の 力: 倒した まものが なかまに なりたがる → 酒場へ 入れ替え', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(11), rateLimit: false });
   const bot = new Bot(world, 'ハル');
   await bot.login();

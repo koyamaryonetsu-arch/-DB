@@ -62,13 +62,13 @@ function checkImg(img, job, what) {
   return r;
 }
 
-test('第26回の 職業: 20この 職業 すべてに 服・からだ・古い え が ある（データが なくても）', () => {
+test('第26回の 職業: 20この 職業 全てに 服・からだ・古い え が ある（データが なくても）', () => {
   assert.deepEqual(Object.keys(R26_OUTFIT), JOBS20);
   assert.deepEqual(SIG4_JOBS, JOBS20);
   for (const job of JOBS20) {
     assert.ok(R26_OLD_LOOK[job], `${job} の 古い え`);
     // ぼうしは 職業の ぼうし か からだの ぼうし の どちらか だけ
-    assert.ok(!(R26_HAT[job] && R26_BODY_HAT[job]), `${job} の ぼうしが ふたつ`);
+    assert.ok(!(R26_HAT[job] && R26_BODY_HAT[job]), `${job} の ぼうしが 二つ`);
   }
   for (const job of Object.keys(R26_BODY)) assert.ok(JOBS20.includes(job), job);
   // まだ JOBS に ない 職業でも、ある 職業でも かける（データの 人が あとで たす）
@@ -82,7 +82,7 @@ test('第26回の 職業: 20この 職業 すべてに 服・からだ・古い 
   assert.ok(inspect(a).n > 500);
 });
 
-test('第26回の 職業の 服: 男女・4方向・かみがた・2コマ・2つの 大きさで かけて、はみ出さない（パレットの きまり）', () => {
+test('第26回の 職業の 服: 男女・4方向・かみがた・2コマ・2つの 大きさで かけて、はみ出さない（パレットの 決まり）', () => {
   for (const job of JOBS20) {
     for (const body of [0, 1]) {
       for (const dir of DIRS) {
@@ -173,7 +173,7 @@ test('第26回の 職業の 服: 服の しゅるい・ぼうし・羽織・も�
   }
 });
 
-test('第26回の 職業の からだ: カッパの 緑の はだ・ロボットの ひげ・サングラス・もちものは よろいを きても のこる', () => {
+test('第26回の 職業の からだ: カッパの 緑の はだ・ロボットの ひげ・サングラス・もちものは よろいを きても 残る', () => {
   const look = { body: 0, style: 'short', hcol: 'black', tone: 'light' };
   const skinPx = (img) => {
     // かおの まんなか（はだ）の いろ
@@ -255,7 +255,7 @@ function runFx(fx, limit = 4000) {
   return { t, log };
 }
 
-test('第26回の 看板の技: 20この エフェクトが 単体・全体・みかた（がめんの した）で 出て、すぐ あたり、1.8びょうで おわる', () => {
+test('第26回の 看板の技: 20この エフェクトが 単体・全体・みかた（がめんの した）で 出て、すぐ 辺り、1.8びょうで 終わる', () => {
   assert.deepEqual([...SIG4], SIGS);
   withFakeDocument(() => {
     for (const anim of SIGS) {
@@ -277,10 +277,10 @@ test('第26回の 看板の技: 20この エフェクトが 単体・全体・�
         // つぶは がめんの 中か その すぐ そと
         for (const p of fx.parts) {
           if (typeof p.x !== 'number' || p.kind === 'flash' || p.kind === 'shake') continue;
-          assert.ok(p.x > -60 && p.x < BW + 60 && p.y > -60 && p.y < BH + 60, `${anim} の つぶ ${p.kind} が とおい (${p.x},${p.y})`);
+          assert.ok(p.x > -60 && p.x < BW + 60 && p.y > -60 && p.y < BH + 60, `${anim} の つぶ ${p.kind} が 遠い (${p.x},${p.y})`);
         }
         const { t, log } = runFx(fx);
-        assert.ok(t <= 1800, `${anim} ${ts.length} が ながい ${t}ms`);
+        assert.ok(t <= 1800, `${anim} ${ts.length} が 長い ${t}ms`);
         assert.ok(log.calls > 100, `${anim} を かいた`);
         assert.deepEqual(log.nan, [], `${anim} の NaN`);
         void foe;
@@ -289,7 +289,7 @@ test('第26回の 看板の技: 20この エフェクトが 単体・全体・�
   });
 });
 
-test('第26回の 看板の技: 技の id から エフェクトが きまる（データが まだ ない id・target の ない 技でも こわれない）', () => {
+test('第26回の 看板の技: 技の id から エフェクトが 決まる（データが まだ ない id・target の ない 技でも こわれない）', () => {
   for (const job of JOBS20) {
     const id = `${job}_sig`;
     assert.equal(sigAnim(id), id);
@@ -317,7 +317,7 @@ test('第26回の 看板の技: 音・battle.js と battlefx.js の つなぎ・
   // 音は audio.js に ある ものか、sfx-r26.js の 新しい 音
   const audio = readFileSync(new URL('../public/js/client/audio.js', import.meta.url), 'utf8');
   for (const [anim, s] of Object.entries(JOB4_SFX)) assert.ok(audio.includes(`case '${s}':`) || typeof SFX_R26[s] === 'function', `${anim} の 音 ${s}`);
-  for (const s of Object.keys(SFX_R26)) assert.ok(!audio.includes(`case '${s}':`), `新しい 音 ${s} が audio.js と かさなる`);
+  for (const s of Object.keys(SFX_R26)) assert.ok(!audio.includes(`case '${s}':`), `新しい 音 ${s} が audio.js と 重なる`);
   assert.match(audio, /SFX_R26\[id\]\(this, T\)/);
   // 新しい 音を ならしても こわれない（Web Audio の まね）
   const calls = [];
@@ -341,8 +341,8 @@ test('第26回の 看板の技: 音・battle.js と battlefx.js の つなぎ・
   for (const k of Object.keys(JOB4_FINE)) {
     assert.ok(k.startsWith('j4'), k);
     assert.ok(!(k in JOB_FINE) && !(k in JOB2_FINE) && !(k in JOB3_FINE), k);
-    assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と かさなる`);
-    assert.ok(!src.includes(`case '${k}':`), `${k} が battlefx.js の つぶと かさなる`);
+    assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と 重なる`);
+    assert.ok(!src.includes(`case '${k}':`), `${k} が battlefx.js の つぶと 重なる`);
   }
 });
 
@@ -354,7 +354,7 @@ const countPx = (img, f, y0 = 0, y1 = img.h) => {
 };
 const rgbAt = (img, x, y) => { const i = (y * img.w + x) * 4; return [img.rgba[i], img.rgba[i + 1], img.rgba[i + 2]]; };
 
-test('楽天カードマン: 黒い ふちの メガネの まえに 赤い カード（よろいを きても のこる。よこからも 見える）', () => {
+test('楽天カードマン: 黒い ふちの メガネの まえに 赤い カード（よろいを きても 残る。よこからも 見える）', () => {
   assert.ok(jobBody('rakuten_cardman').cardGlasses);
   // カードの 赤（#e8102e の あたり）
   const card = (r, g, b) => Math.abs(r - 232) < 16 && g < 40 && Math.abs(b - 46) < 18;
@@ -366,7 +366,7 @@ test('楽天カードマン: 黒い ふちの メガネの まえに 赤い カ�
       for (const x of [40, 88]) assert.ok(rgbAt(img, x, 64).every((v) => v < 80), `${eq} ${body} メガネの ふち x${x} ${rgbAt(img, x, 64)}`);
       for (const dir of ['left', 'right']) {
         const s = paintHero({ body, style: 'long', hcol: 'brown' }, 'rakuten_cardman', eq, dir, 0, 8);
-        assert.ok(countPx(s, card, 50, 80) > 40, `${eq} ${body} ${dir} よこの カード`);
+        assert.ok(countPx(s, card, 50, 80) > 40, `${eq} ${body} ${dir} 横の カード`);
       }
     }
   }

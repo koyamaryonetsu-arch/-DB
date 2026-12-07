@@ -113,7 +113,7 @@ test('ひらめける 職業: 職業の 技は その 職業から、掛け合�
   assert.equal(hiraAllowed(c, 'mahouken'), true, '魔法戦士なら 魔法剣');
 });
 
-test('技と ふつうの 攻撃の 回数を かぞえて、たりると 使った しゅんかんに ひらめく', () => {
+test('技と 普通の 攻撃の 回数を かぞえて、たりると 使った しゅんかんに ひらめく', () => {
   const w = mk('warrior', 'ガルド');
   w.equip.weapon = 'iron_sword';
   // 回数が たりない: ひらめかない。回数だけ ふえる
@@ -131,7 +131,7 @@ test('技と ふつうの 攻撃の 回数を かぞえて、たりると 使っ
   readyUp(b0, b0.allies[0]);
   b0.command(b0.allies[0].id, { type: 'attack', target: b0.enemies[0].id }, 's1');
   runUntilAct(b0, b0.allies[0].id);
-  assert.equal(b0.allies[0].use['@atk'], 1, 'ふつうの 攻撃も かぞえる');
+  assert.equal(b0.allies[0].use['@atk'], 1, '普通の 攻撃も かぞえる');
   // 回数が たりる: いつか ひらめく（はじめの 1回は MP いらず）
   w.skillUse = { daichi: 40, chikaratame: 12 };
   let got = null;
@@ -151,10 +151,10 @@ test('技と ふつうの 攻撃の 回数を かぞえて、たりると 使っ
   assert.ok(got.ev.lines.some((l) => l.includes('ひらめいた')));
   assert.ok(got.a.abilities.includes('hk_daichi_ikari'), 'すぐ 使えるように なる');
   assert.deepEqual(got.a.hiraNew, ['hk_daichi_ikari']);
-  assert.equal(got.a.mp, got.mp0, 'はじめの 1回は MP いらず');
+  assert.equal(got.a.mp, got.mp0, '初めの 1回は MP いらず');
 });
 
-test('ひらめいた 技は セーブに のこり、ずっと 使える', () => {
+test('ひらめいた 技は セーブに 残り、ずっと 使える', () => {
   const c = mk('mage', 'ポポロ');
   assert.ok(!learnedAbilities(c).includes('hk_triple_mera'));
   c.hirameki = ['hk_triple_mera', 'unknown_future_skill'];
@@ -164,7 +164,7 @@ test('ひらめいた 技は セーブに のこり、ずっと 使える', () =
   assert.deepEqual(up.hirameki, ['hk_triple_mera', 'unknown_future_skill']);
 });
 
-test('セーブの ひきつぎ: 今まで 覚えていた 掛け合わせ技は ひらめいた 技として のこる（仲間も）', () => {
+test('セーブの ひきつぎ: 今まで 覚えていた 掛け合わせ技は ひらめいた 技として 残る（仲間も）', () => {
   const c = mk('warrior', 'ヒナ');
   changeJob(c, 'mage');
   c.jobs.mage.lv = 5;
@@ -172,7 +172,7 @@ test('セーブの ひきつぎ: 今まで 覚えていた 掛け合わせ技は
   const comp = mk('monk', 'リン');
   changeJob(comp, 'priest');
   c.companions = [{ key: 'rin', kind: 'npc', char: comp }];
-  assert.ok(!learnedAbilities(c).includes('mahouken'), '新しい きまりでは まだ')
+  assert.ok(!learnedAbilities(c).includes('mahouken'), '新しい 決まりでは まだ')
   const up = upgradeSave({ version: 2, characters: { [c.id]: c } }).data.characters[c.id];
   assert.ok(up.hirameki.includes('mahouken'), '魔法剣');
   assert.ok(learnedAbilities(up).includes('mahouken'));
@@ -180,7 +180,7 @@ test('セーブの ひきつぎ: 今まで 覚えていた 掛け合わせ技は
   assert.deepEqual(oldComboUnlocks(newCharacter({ id: 'n', name: 'n', job: 'warrior' })), []);
 });
 
-test('家族の データを 合わせる: 使った 回数は ふえた ぶんを たし、ひらめいた 技は 両方', () => {
+test('家族の データを 合わせる: 使った 回数は 増えた ぶんを たし、ひらめいた 技は 両方', () => {
   const base = mk('warrior', 'ヒナ');
   base.skillUse = { daichi: 10 };
   base.hirameki = [];
@@ -252,7 +252,7 @@ test('合体技: AIの 仲間なら すぐ 出る（2人の MPと 番を 使う�
   assert.ok(!act.team && !act.fx?.team);
 });
 
-test('合体技: 家族には「参加する？」と 聞く（OK で 出る・ことわる・時間切れ）', () => {
+test('合体技: 家族には「参加する？」と 聞く（OK で 出る・断る・時間切れ）', () => {
   // OK
   let b = duo({ mateHuman: true });
   let [a, m] = b.allies;
@@ -264,7 +264,7 @@ test('合体技: 家族には「参加する？」と 聞く（OK で 出る・�
   const inv = evs.find((e) => e.t === 'dualInvite');
   assert.equal(inv.to, m.id);
   assert.equal(inv.fromName, 'ヒナ');
-  assert.equal(b.command(m.id, { type: 'dualAnswer', invite: inv.invite, ok: true }, 's1').ok, false, 'ほかの 人は こたえられない');
+  assert.equal(b.command(m.id, { type: 'dualAnswer', invite: inv.invite, ok: true }, 's1').ok, false, 'ほかの 人は 応えられない');
   assert.equal(b.command(m.id, { type: 'dualAnswer', invite: inv.invite, ok: true }, 's2').ok, true);
   const act = runUntilAct(b, a.id).find((e) => e.t === 'act' && e.id === a.id);
   assert.equal(act.dual?.id, 'dt_honoo_tatsumaki');
@@ -280,7 +280,7 @@ test('合体技: 家族には「参加する？」と 聞く（OK で 出る・�
   const ans = evs.find((e) => e.t === 'dualAnswer');
   assert.equal(ans.ok, false);
   assert.equal(ans.reason, 'ことわった');
-  assert.equal(a.ready, true, 'さそった 人は また コマンドを えらべる');
+  assert.equal(a.ready, true, 'さそった 人は また コマンドを 選べる');
   assert.equal(b.command(a.id, { type: 'attack', target: b.enemies[0].id }, 's1').ok, true);
   // 時間切れ
   b = duo({ mateHuman: true });

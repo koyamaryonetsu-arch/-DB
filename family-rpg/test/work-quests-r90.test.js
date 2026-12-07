@@ -123,13 +123,13 @@ test('しくみ: 3つの 新しい たのまれごと（新しい 流れの 職�
     assert.ok(!(MAPS[map].roofs || []).some((r) => n.x >= r.x && n.x < r.x + r.w && n.y >= r.y && n.y < r.y + r.h), `${id} は たてものの 中では ない`);
     if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${id} の 絵`);
     else assert.ok(npcOpts(n.sprite), `${id} の みため`);
-    assert.ok(!MAPS[map].npcs.some((o) => o !== n && !(pair.has(o.id) && pair.has(n.id)) && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と かさならない`);
+    assert.ok(!MAPS[map].npcs.some((o) => o !== n && !(pair.has(o.id) && pair.has(n.id)) && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と 重ならない`);
   }
   const lit = { flags: { [WQ8_OPEN]: true, [WQ8.glowLit]: true } };
   assert.ok(shows('fq_glow_lit', lit) && !shows('fq_glow_fire', lit), 'ともった あとは 1つだけ');
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 36 の 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ・入手先', () => {
+test('ごほうび: 第64回の 決まり（★5の アクセサリーは 36 の 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ・入手先', () => {
   const accs = WORK8_QUESTS.filter((x) => x.reward.item);
   assert.deepEqual(accs.map((x) => x.id), ['kids'], '★5は 36 の 1つだけ');
   const sum = (b) => Object.values(b).reduce((s, v) => s + v, 0);
@@ -189,7 +189,7 @@ test('ルミナの、星をこわがる子どもたち: 3人の話 → 目の高
 });
 
 // ───── 37. かがり火 ─────
-test('鏡の湖の、こおったかがり火: 3人の話 → 火の玉をばらまく → 雪の魔物と戦う（1回だけ）→ 炎のやいば・そっとうつす（やり直し）→ ともる → ごほうび。炎術士の流れがいないと とかせない', async () => {
+test('鏡の湖の、凍ったかがり火: 3人の話 → 火の玉をばらまく → 雪の魔物と戦う（1回だけ）→ 炎のやいば・そっとうつす（やり直し）→ ともる → ごほうび。炎術士の流れがいないと とかせない', async () => {
   const { bot, c } = await setup(902, { job: 'priest', flags: OPEN });
   const qd = W.glow;
   assert.ok(shows('fq_glow_fire', c) && !shows('fq_glow_lit', c));

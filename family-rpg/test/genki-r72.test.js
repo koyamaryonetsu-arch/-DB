@@ -62,7 +62,7 @@ test('データ: 元気玉は 光の genki（MP30・敵全体・オートでは 
   assert.ok(!Object.values(ABILITIES).some((a) => a?.effect?.type === 'gather'));
 });
 
-test('せつめい: 1文めは 30字くらいまで・子どもにも わかる 言葉', () => {
+test('せつめい: 1文めは 30字くらいまで・子どもにも 分かる 言葉', () => {
   const first = firstSentence(G.desc);
   assert.ok(first.length <= 32, first);
   assert.match(first, /HP/);
@@ -104,7 +104,7 @@ test('戦い: みんな（自分・仲間・魔物の 仲間）から 10% 集め
   assert.ok(!(ev.results || []).some((r) => b.allies.some((x) => x.id === r.id)));
 });
 
-test('戦い: 魔力・攻撃力では かわらない。職業レベル・ペナルティの 威力（powMult）は かける', () => {
+test('戦い: 魔力・攻撃力では 変わらない。職業レベル・ペナルティの 威力（powMult）は かける', () => {
   const lo = setup({ mag: 5 }), hi = setup({ mag: 999 });
   hi.me.atk = 9999;
   const d = (s, pow = 1) => { const h0 = s.b.enemies[0].hp; use(s.b, s.me, pow); return h0 - s.b.enemies[0].hp; };
@@ -140,7 +140,7 @@ test('戦い: HPが 1 の 人は 出さない。みんな 1 なら 元気が 集
   assert.ok(ev.lines.includes('しかし、元気が集まらなかった…'));
 });
 
-test('戦い: たおれた 仲間からは 集めない', () => {
+test('戦い: 倒れた 仲間からは 集めない', () => {
   const { b, me } = setup();
   const m = b.allies[1];
   m.hp = 0;
@@ -190,7 +190,7 @@ test('威力の 目安: 「集めたHP×倍率」。戦いの 中は 今の み�
   for (const t of [line, battleSkillText('s3_genki', pc), skillPowerLine('s3_genki', { ...pc, partyHp: [1] })]) assert.deepEqual(checkText(t), [], t);
 });
 
-test('技の ならび（ふつうの 強さ）: ふつうの 4人 HP満タンで 集めた HP × 倍率。かめはめ波・極より 強い', () => {
+test('技の 並び（普通の 強さ）: 普通の 4人 HP満タンで 集めた HP × 倍率。かめはめ波・極より 強い', () => {
   const v = skillStdPower('s3_genki');
   assert.equal(v, Math.round(STD.party * Math.floor(STD.partyHp * 0.1) * G.effect.mult * 10) / 10);
   assert.ok(v > skillStdPower('s3_kame') * 1.2, `${v}`);

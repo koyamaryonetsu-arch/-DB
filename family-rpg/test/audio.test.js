@@ -28,7 +28,7 @@ test('第3章の きょく: 契約の 7きょくが あって、くりかえし�
     assert.ok(lens.every((l) => l === lens[0]), `${id}: ${lens.join(',')}`);
     // 小節の きりの よい ながさ（4/4 は 16、ワルツは 12）で、ほかの きょくと おなじ くらいか ながい
     assert.ok(lens[0] % 16 === 0 || lens[0] % 12 === 0, `${id}: ${lens[0]}`);
-    assert.ok(lens[0] >= 128, `${id}: みじかい ${lens[0]}`);
+    assert.ok(lens[0] >= 128, `${id}: 短い ${lens[0]}`);
     // どの パートも 音が ある（やすみ だけの パートは ない）
     for (const c of tr.ch) assert.ok(_parse(c.n).some((n) => n.f > 0 || n.drum), `${id}: 音の ない パート`);
   }
@@ -52,7 +52,7 @@ test('第4章の きょく: 砂漠の 昼・夜・ハミル・地下水路・王
     assert.ok(lens.every((l) => l === lens[0]), `${id}: ${lens.join(',')}`);
     // 小節の きりの よい ながさで、第3章の きょくと おなじ くらいか ながい
     assert.ok(lens[0] % 16 === 0 || lens[0] % 12 === 0, `${id}: ${lens[0]}`);
-    assert.ok(lens[0] >= 128, `${id}: みじかい ${lens[0]}`);
+    assert.ok(lens[0] >= 128, `${id}: 短い ${lens[0]}`);
     for (const c of tr.ch) assert.ok(_parse(c.n).some((n) => n.f > 0 || n.drum), `${id}: 音の ない パート`);
     // たいこの パートの r は やすみに ならず「s」の 音が 出るので、つかわない
     for (const c of tr.ch) if (c.drums) assert.ok(_parse(c.n).every((n) => n.drum), `${id}: たいこに r が ある`);

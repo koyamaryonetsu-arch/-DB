@@ -12,7 +12,7 @@
 export const HIRA_JOB_ABILITIES = {
   // ───────────── 料理人（パティシエ・三ツ星シェフ） ─────────────
   hi_kakushi_bouchou: {
-    name: 'かくし包丁', kana: 'かくしぼうちょう', kind: 'skill', job: 'cook', mp: 4, target: 'enemy', hirameki: true,
+    name: '隠し包丁', kana: 'かくしぼうちょう', kind: 'skill', job: 'cook', mp: 4, target: 'enemy', hirameki: true,
     effect: { type: 'phys', mult: 1.7, ignoreDef: 0.4 },
     desc: '見えないところに包丁を入れる、料理人の秘密のわざ。固い敵1体にもよく効く。',
     cast: '{a}は、見えないところにすっと包丁を入れた！', anim: 'slash_fast',
@@ -46,7 +46,7 @@ export const HIRA_JOB_ABILITIES = {
     name: '社長賞', kana: 'しゃちょうしょう', kind: 'skill', job: 'seishain', mp: 9, target: 'allies', hirameki: true,
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def'], mult: 1.2, dur: 35 }, { type: 'mpHeal', base: [1, 2] }] },
     desc: 'チームの大活躍が社長に表彰された！仲間全員の攻撃力と守備力が上がり、MPも少し回復する。',
-    cast: '「このチームに、社長賞をおくります！」', anim: 'warcry',
+    cast: '「このチームに、社長賞を送ります！」', anim: 'warcry',
   },
   // ───────────── お笑い芸人（M-1王者） ─────────────
   hi_noritsukkomi: {
@@ -66,7 +66,7 @@ export const HIRA_JOB_ABILITIES = {
     name: 'ギラグレイド', kana: 'ぎらぐれいど', kind: 'spell', job: 'daikenja', mp: 20, target: 'enemies', hirameki: true,
     effect: { type: 'magic', element: 'fire', base: [120, 145], thr: 80 },
     desc: '大地をさくほどの、一番強い閃光の呪文。敵全体に炎のダメージ。',
-    cast: '{a}はギラグレイドをとなえた！大地に光の線が走る！', anim: 'fire3',
+    cast: '{a}はギラグレイドを唱えた！大地に光の線が走る！', anim: 'fire3',
   },
   hi_dorumadon: {
     name: 'ドルマドン', kana: 'どるまどん', kind: 'spell', job: 'daikenja', mp: 16, target: 'enemy', hirameki: true,
@@ -84,7 +84,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_hikari_tama: {
     name: '光の玉', kana: 'ひかりのたま', kind: 'skill', job: 'loto_hero', mp: 20, target: 'enemies', hirameki: true,
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'light', base: [120, 150], thr: 80 }, { type: 'dispel' }] },
-    desc: '伝説の光の玉をかかげて、闇をはらう。敵全体に光のダメージをあたえて、敵の強くなった力を消す。',
+    desc: '伝説の光の玉をかかげて、闇をはらう。敵全体に光のダメージを与えて、敵の強くなった力を消す。',
     cast: '{a}は光の玉を高くかかげた！', anim: 'holy',
   },
   // ───────────── ニート（中二病・ダ天使） ─────────────
@@ -103,7 +103,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_eternal_blizzard: {
     name: 'エターナルフォースブリザード', kana: 'えたーなるふぉーすぶりざーど', kind: 'spell', job: 'chuuni', mp: 12, target: 'enemies', hirameki: true,
     effect: { type: 'magic', element: 'ice', base: [66, 84], thr: 55, status: { status: 'paralyze', chance: 0.15, turns: [1, 2], quiet: true } },
-    desc: '一瞬で全てをこおらせる、さいきょうの技（と、本人は思っている）。敵全体に氷のダメージ。凍りついて動けなくなることがある。',
+    desc: '一瞬で全てを凍らせる、さいきょうの技（と、本人は思っている）。敵全体に氷のダメージ。凍りついて動けなくなることがある。',
     cast: '{a}「くらえ…エターナルフォースブリザード！」', anim: 'blizzard',
   },
   // ───────────── サイヤ人（スーパーサイヤ人・2・3） ─────────────
@@ -148,7 +148,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_gomu_muchi: {
     name: 'ゴムゴムのムチ', kana: 'ごむごむのむち', kind: 'skill', job: 'rubber', mp: 9, target: 'enemies', hirameki: true,
     effect: { type: 'phys', mult: 1.15 },
-    desc: '足をのばして、ムチのように横に振り回す。敵全体をまとめてけりとばす。',
+    desc: '足を伸ばして、ムチのように横に振り回す。敵全体をまとめてけりとばす。',
     cast: '{a}「ゴムゴムの…ムチ！」', anim: 'whip',
   },
   hi_gear4: {
@@ -187,20 +187,20 @@ export const HIRA_JOB_ABILITIES = {
   hi_ima_mera: {
     name: '今のはメラだ', kana: 'いまのはめらだ', kind: 'spell', job: 'maou', mp: 12, target: 'enemy', hirameki: true,
     effect: { type: 'magic', element: 'fire', base: [210, 250], thr: 90 },
-    desc: '魔王がとなえると、ただのメラが大きな火の鳥になる。敵1体に炎の大ダメージ。',
+    desc: '魔王が唱えると、ただのメラが大きな火の鳥になる。敵1体に炎の大ダメージ。',
     cast: '{a}「今のはメラゾーマではない…メラだ」', anim: 'fire3',
   },
   hi_yami_sekai: {
     name: '超魔爆炎は', kana: 'ちょうまばくえんは', kind: 'spell', job: 'maou', mp: 20, target: 'enemies', hirameki: true,
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'dark', base: [120, 150], thr: 80 }, { type: 'debuff', stat: 'def', mult: 0.8, dur: 30, chance: 0.7 }] },
-    desc: 'うでの剣に闇の炎をこめて、ふりぬく。大きな爆発が、敵全体をのみこむ。闇のダメージ。守備力が下がることがある。',
-    cast: '{a}のうでの剣が、闇の炎につつまれた！', anim: 'maou_dark',
+    desc: '腕の剣に闇の炎をこめて、ふりぬく。大きな爆発が、敵全体を飲み込む。闇のダメージ。守備力が下がることがある。',
+    cast: '{a}の腕の剣が、闇の炎に包まれた！', anim: 'maou_dark',
   },
   // ───────────── おかん（最強のおかん） ─────────────
   hi_idobata: {
     name: '井戸端会議', kana: 'いどばたかいぎ', kind: 'skill', job: 'okan', mp: 5, target: 'enemies', hirameki: true,
-    effect: { type: 'atbSet', sub: 35, chance: 0.55, msg: '{t}は、長話にまきこまれて動けない！', failMsg: '{t}は、そっと立ち去った。' },
-    desc: 'おかんたちの長い長い立ち話。敵全体が話にまきこまれて、動きがおそくなることがある。',
+    effect: { type: 'atbSet', sub: 35, chance: 0.55, msg: '{t}は、長話に巻き込まれて動けない！', failMsg: '{t}は、そっと立ち去った。' },
+    desc: 'おかんたちの長い長い立ち話。敵全体が話に巻き込まれて、動きがおそくなることがある。',
     cast: '{a}「ちょっと聞いて〜！」', anim: 'laugh',
   },
   hi_bargain: {
@@ -219,7 +219,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_reply_all: {
     name: '全員に返信', kana: 'ぜんいんにへんしん', kind: 'skill', job: 'shachiku', mp: 7, target: 'enemies', hirameki: true,
     effect: { type: 'magic', base: [40, 54], thr: 30 },
-    desc: 'うっかり全員に返信してしまった！メールが敵全体にとどいて、ダメージをあたえる。',
+    desc: 'うっかり全員に返信してしまった！メールが敵全体に届いて、ダメージを与える。',
     cast: '{a}は、うっかり「全員に返信」をおしてしまった！', anim: 'cards',
   },
   hi_drink3: {

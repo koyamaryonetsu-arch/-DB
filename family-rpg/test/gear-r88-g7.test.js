@@ -106,7 +106,7 @@ test('G7: 使う 品は 全部 戦いで 動く（1回・MPなし）', () => {
 });
 
 // ───────────── 生まれ変わり ─────────────
-test('G7: 鉄さいがの 7だん（さびついた刀 → 風のきず → ばくりゅうは → 赤 → 金剛そうは → 竜りん → 黒い鉄さいが〈てんせいが〉）', () => {
+test('G7: 鉄さいがの 7だん（さびついた刀 → 風の傷 → ばくりゅうは → 赤 → 金剛そうは → 竜りん → 黒い鉄さいが〈てんせいが〉）', () => {
   const line = ['r88_iy_sabi', 'r88_iy_kazenokizu', 'r88_iy_bakuryu', 'r88_iy_aka', 'r88_iy_kongou', 'r88_iy_ryurin', 'r88_iy_kuro'];
   assert.deepEqual(line.map((id) => ITEMS[id].grade), ['shop', 'mei', 'mei', 'mei', 'mei', 'den', 'den']);
   for (let i = 0; i < line.length - 1; i++) {
@@ -256,7 +256,7 @@ test('G7: とびらは 品を 3つで 開く。勝つと 品（七人隊は 2つ
 });
 
 // ───────────── 手に入れ方 ─────────────
-test('G7: ガチャに 2作品が ならぶ。ライバル・伝説・生まれ変わりの 先・店・試練の ごほうびは 出ない', () => {
+test('G7: ガチャに 2作品が 並ぶ。ライバル・伝説・生まれ変わりの 先・店・試練の ごほうびは 出ない', () => {
   assert.ok(gachaWorks().includes('inuyasha') && gachaWorks().includes('yuhaku'));
   const rival = new Set(RIVALS.flatMap((r) => r.reward));
   const p1 = gachaPool('inuyasha');
@@ -280,7 +280,7 @@ test('G7: ガチャに 2作品が ならぶ。ライバル・伝説・生まれ�
   assert.ok(r88MeiAll().includes('r88_iy_hiraikotsu'), '宝の 入れ物の 名品にも');
 });
 
-test('G7: 試練の ごほうび（犬夜叉 → 火ねずみの衣・幽助 → れいげきリング）・はじめの 品・宝の洞窟の 伝説', () => {
+test('G7: 試練の ごほうび（犬夜叉 → 火ねずみの衣・幽助 → れいげきリング）・初めの 品・宝の洞窟の 伝説', () => {
   assert.equal(trialGiftOf('inuyasha'), 'r88_iy_hinezumi');
   assert.equal(trialGiftOf('yusuke'), 'r88_yh_ring');
   assert.ok(shopItems(SHOPS.village).includes('r88_iy_sabi'), 'さびついた刀は ホシフル村の よろず屋');

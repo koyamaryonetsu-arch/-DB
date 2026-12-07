@@ -93,7 +93,7 @@ test('暴れん坊将軍: 将軍の 上の 伝説の職業（将軍＋ほかの 
   master(c, 'warrior', 'monk', 'samurai', 'ninja');
   assert.equal(jobKnown(c, 'abarenbo_shogun'), false, 'まだ ひみつ');
   master(c, 'shogun');
-  assert.equal(jobKnown(c, 'abarenbo_shogun'), true, '将軍を きわめると うわさ');
+  assert.equal(jobKnown(c, 'abarenbo_shogun'), true, '将軍を 極めると うわさ');
   assert.equal(jobUnlocked(c, 'abarenbo_shogun'), false, '将軍だけでは まだ');
   master(c, 'konoha');
   assert.equal(jobUnlocked(c, 'abarenbo_shogun'), true);
@@ -134,7 +134,7 @@ test('暴れん坊将軍: 強さは 今の 伝説の職業と 同じ くらい�
   }
 });
 
-test('暴れん坊将軍: 技は 全部 たたかいで 使える・峰打ちじゃ は たおさない・オートでも こわれない', () => {
+test('暴れん坊将軍: 技は 全部 戦いで 使える・峰打ちじゃ は 倒さない・オートでも こわれない', () => {
   let n = 0;
   for (const [, id] of JOBS.abarenbo_shogun.learn) {
     const { b, me, m } = setup('abarenbo_shogun', { seed: ++n });
@@ -204,7 +204,7 @@ function fakeCtx() {
   return { ctx, log };
 }
 
-test('看板の技「成敗！」の エフェクト: 単体・全体で 出て、すぐ あたり、1.8びょうで おわる・音', () => {
+test('看板の技「成敗！」の エフェクト: 単体・全体で 出て、すぐ 辺り、1.8びょうで 終わる・音', () => {
   assert.deepEqual([...SIG5], ['abarenbo_shogun_sig']);
   assert.equal(JOB5_SFX.abarenbo_shogun_sig, 'crit');
   assert.ok(Object.keys(JOB5_FINE).every((k) => k.startsWith('j5')));
@@ -225,7 +225,7 @@ test('看板の技「成敗！」の エフェクト: 単体・全体で 出て�
     const { ctx, log } = fakeCtx();
     let t = 0;
     while (fx.parts.length && t < 4000) { fx.update(16); t += 16; if (t % 48 === 0) fx.draw(ctx); }
-    assert.ok(t <= 1800, `ながい ${t}`);
+    assert.ok(t <= 1800, `長い ${t}`);
     assert.ok(log.calls > 100);
     assert.deepEqual(log.nan, []);
   }
@@ -298,7 +298,7 @@ test('第27回の ひらめき技: データ・文字・ねらい・前から �
   }
 });
 
-test('第27回の ひらめき技は 全部 たたかいで 使えて、元の 技を 使い込むと ひらめく', () => {
+test('第27回の ひらめき技は 全部 戦いで 使えて、元の 技を 使い込むと ひらめく', () => {
   let n = 0;
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
@@ -341,7 +341,7 @@ test('第27回の ひらめき技は 全部 たたかいで 使えて、元の �
   }
 });
 
-test('第27回の ひらめき技は、その 職業が パーティーに いると 一覧に 出る（第23回の きまりの まま）', () => {
+test('第27回の ひらめき技は、その 職業が パーティーに いると 一覧に 出る（第23回の 決まりの まま）', () => {
   const set = partyJobSet([{ job: 'abarenbo_shogun' }]);
   for (const id of ['hi_oniwaban_maire', 'hi_tenka_gomen', 'hi_tenka_touitsu', 'hi_shinkuu_giri']) assert.ok(hiraRelated(id, set), id);
   assert.ok(!hiraRelated('hi_kyuuri_shuriken', set), 'カッパの 技は 出ない');

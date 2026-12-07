@@ -22,7 +22,7 @@ function autoUpdateOn() {
 
 export async function rescue({ root = ROOT, dataDir = DATA_DIR, log = (t) => console.log(t), update = checkAndUpdate, enabled = autoUpdateOn() } = {}) {
   log('');
-  log('  サーバーが エラーで 止まりました。直った 新しい 版が ないか、しらべています…');
+  log('  サーバーがエラーで止まりました。直った新しい版がないか、調べています…');
   let up;
   try {
     fs.mkdirSync(dataDir, { recursive: true });
@@ -31,11 +31,11 @@ export async function rescue({ root = ROOT, dataDir = DATA_DIR, log = (t) => con
     up = { status: 'error' };
   }
   if (up?.status === 'updated') {
-    log('  ★ 新しい 版を 入れました。もう一度 起動します。');
+    log('  ★新しい版を入れました。もう一度起動します。');
     return 0;
   }
-  log('  新しい 版は ありませんでした（または しらべられませんでした）。');
-  log('  この 画面を 写真に とって、Claude に 見せてください。セーブは 消えていません。');
+  log('  新しい版はありませんでした（または調べられませんでした）。');
+  log('  この画面を写真にとって、Claudeに見せてください。セーブは消えていません。');
   return 1;
 }
 

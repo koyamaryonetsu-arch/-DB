@@ -28,7 +28,7 @@ export const SD_THEMES = [
   },
   {
     id: 'teatime', label: '魔物が休憩中の階', need: null, shape: 'cave', color: null,
-    signs: ['休憩中。戦いは、あとでね。'],
+    signs: ['休憩中。戦いは、後でね。'],
     craft: '魔物たちにも、休む所がいると思ってな。',
   },
   {
@@ -44,7 +44,7 @@ export const SD_THEMES = [
   },
   {
     id: 'puddle', bit: 1, label: '水たまりだらけの階', from: '海鳴りの洞窟', need: 'c2_kraken', shape: 'cave', color: 'sd_aqua',
-    signs: ['ここは海ではありません。', '水たまり、ふえすぎました。'],
+    signs: ['ここは海ではありません。', '水たまり、増えすぎました。'],
     craft: '海の洞窟をまねたら、水があふれてしもうた。',
   },
   {
@@ -59,7 +59,7 @@ export const SD_THEMES = [
   },
   {
     id: 'onsen', bit: 4, label: '温泉の階', from: '炎の山', need: 'c3_flare', shape: 'cave', color: 'lava',
-    signs: ['あつすぎて、温泉になりました。', 'ゆかげん、ちょうどいいよ。', '温泉は、冒険のあとでね。'],
+    signs: ['あつすぎて、温泉になりました。', 'ゆかげん、ちょうどいいよ。', '温泉は、冒険の後でね。'],
     craft: '火の山をまねたら、いい温泉がわいたんじゃ。',
   },
   {
@@ -74,12 +74,12 @@ export const SD_THEMES = [
   },
   {
     id: 'clock', bit: 7, label: '歯車の階', from: '止まった時計塔', need: 'c6_tower', shape: 'grid', color: 'tokei', dark: false,
-    signs: ['この時計、3分すすんでいます。', '歯車にのると、はこばれます。'],
+    signs: ['この時計、3分進んでいます。', '歯車にのると、運ばれます。'],
     craft: '時計塔をまねたが、時刻を合わせわすれたわい。',
   },
   {
-    id: 'canal', bit: 8, label: '流れるプールの階', from: 'みどりの水の神殿', need: 'c7_temple', shape: 'grid', color: 'c7_temple', dark: false,
-    signs: ['およがないでね。（流されます）', '流れるプール、ただいまオープン。'],
+    id: 'canal', bit: 8, label: '流れるプールの階', from: '緑の水の神殿', need: 'c7_temple', shape: 'grid', color: 'c7_temple', dark: false,
+    signs: ['泳がないでね。（流されます）', '流れるプール、ただいまオープン。'],
     craft: '水の神殿をまねたら、プールになってしもうた。',
   },
   {
@@ -89,7 +89,7 @@ export const SD_THEMES = [
   },
   {
     id: 'mirror', bit: 10, label: '左右がぎゃくの階', from: '月の王宮の地下迷宮', need: 'c8_moon', shape: 'mirror', color: 'c8a_moon', dark: false,
-    signs: ['かがみの向こうの自分に、手をふろう。', '左右がぎゃく。階段も、ぎゃく。'],
+    signs: ['鏡の向こうの自分に、手をふろう。', '左右がぎゃく。階段も、ぎゃく。'],
     craft: '月の鏡をまねたら、左右がぎゃくになってしもうた。',
   },
   {
@@ -182,8 +182,8 @@ export function sdCraftsmanHere(f, seed, theme) {
   if (theme === 'craft') return true;
   return makeRng((Math.imul(f + 17, 0x2c1b3c6d) ^ (seed | 0) ^ 0x51a7) >>> 0).chance(0.25);
 }
-export const SD_CRAFTSMAN = 'まよいの職人';
-export const SD_CRAFT_HELLO = 'わしは、まよいの職人。\nこのダンジョンの階を作っておるんじゃ。';
+export const SD_CRAFTSMAN = '迷いの職人';
+export const SD_CRAFT_HELLO = 'わしは、迷いの職人。\nこのダンジョンの階を作っておるんじゃ。';
 
 // ───────────── 宝箱だらけの 階・階段だらけの 階・魔物の 休けい ─────────────
 export const SD_FAKE_STAIRS = [
@@ -192,13 +192,13 @@ export const SD_FAKE_STAIRS = [
   '階段に「ハズレ」と書いてある。',
   '下りようとしたら、1だんしかなかった。',
 ];
-export const SD_BOX_EMPTY = ['宝箱を開けた！\n…からっぽだ。', '宝箱を開けた！\n「ハズレ」と書いた紙が入っていた。'];
-export const SD_BOX_JACK = '宝箱を開けた！\nビヨヨーン！\nばねのおもちゃが、とびだしてきた！';
+export const SD_BOX_EMPTY = ['宝箱を開けた！\n…空っぽだ。', '宝箱を開けた！\n「ハズレ」と書いた紙が入っていた。'];
+export const SD_BOX_JACK = '宝箱を開けた！\nビヨヨーン！\nばねのおもちゃが、飛びだしてきた！';
 export const SD_BOX_HIT = (dir) => `宝箱を開けた！\n「あたり！」と書いた紙が入っていた。\n「下り階段は、${dir}のほうだよ」`;
 export const SD_TEA_LINES = [
-  'いまは休憩中なんだ。\nお茶、のんでいく？',
+  '今は休憩中なんだ。\nお茶、のんでいく？',
   'ふう…この階、ひろくてつかれるよ。',
-  '戦うのは、休憩のあとでね。',
+  '戦うのは、休憩の後でね。',
 ];
 export const SD_CART_LINE = 'トロッコだ。\n…うごかない。お休み中みたいだ。';
 export const SD_KOTATSU_LINE = 'こたつに足を入れた。\nあったかい…。\n（ここには、魔物は来ないよ）';

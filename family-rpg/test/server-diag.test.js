@@ -28,7 +28,7 @@ test('エラーの きろく: ファイルに 書く。おなじ エラーは 1�
   assert.match(text, /ほかに同じエラーが2回/);
   assert.match(text, /\(2026-10-06\)/);
   assert.match(text, /家族サーバーが止まりました/);
-  assert.match(text, /at /, 'どこで おきたかも 書く');
+  assert.match(text, /at /, 'どこで 起きたかも 書く');
 });
 
 test('エラーの きろく: 大きく なったら error-log.old.txt に うつす。console.error も きろくする', () => {
@@ -51,7 +51,7 @@ test('エラーの きろく: 大きく なったら error-log.old.txt に う�
   assert.equal(bad.write(['x']), true);
 });
 
-test('Tailscale の 様子: ログインが 切れた・OFF・動いていない・期限が ちかい ときに 注意を 出す', async () => {
+test('Tailscale の 様子: ログインが 切れた・OFF・動いていない・期限が 近い ときに 注意を 出す', async () => {
   const now = Date.parse('2026-10-06T00:00:00Z');
   const json = (o) => async () => ({ out: JSON.stringify(o) });
   const st = (o) => tailscaleState({ runImpl: json(o), candidates: ['tailscale'] });
@@ -83,7 +83,7 @@ test('Tailscale の 様子: ログインが 切れた・OFF・動いていない
   assert.match(tailscaleWarning(down, now).join('\n'), /家のWi-Fiからは、いつも通り遊べます/);
 });
 
-test('だいほん: おわりの かたづけで エラーが 出ても、動けなく ならない（サーバーも 止まらない）', async () => {
+test('だいほん: 終わりの かたづけで エラーが 出ても、動けなく ならない（サーバーも 止まらない）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(5), rateLimit: false });
   const bot = new Bot(world, 'テスト');
   await bot.login();

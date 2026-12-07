@@ -137,7 +137,7 @@ async function greenRun(bot, opts) {
   await place(bot, UNDER_ROOT10A.map, UNDER_ROOT10A.x + 1, UNDER_ROOT10A.y, 'left', opts);
   bot.choice = 0;
   await examine(bot, UNDER_ROOT10A.x, UNDER_ROOT10A.y, opts);
-  assert.ok(c.flags[C10A_GREEN.root], '根を のぼった');
+  assert.ok(c.flags[C10A_GREEN.root], '根を 上った');
   assert.equal(bot.s.map, C10A_MAP.g1);
   const P1 = C10A_POS.c10g_1;
   for (const b of P1.buds) await goExamine(bot, b, 0, opts);
@@ -157,7 +157,7 @@ async function greenRun(bot, opts) {
 }
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束: マップ 5まい・タイル 491〜・宝箱の id・一本の 線（赤・緑は 入れない）・台本・やり直しの 行き先・字の きまり・かりは 本体から 読まない', () => {
+test('名前の 約束: マップ 5まい・タイル 491〜・宝箱の id・一本の 線（赤・緑は 入れない）・台本・やり直しの 行き先・字の 決まり・かりは 本体から 読まない', () => {
   assert.deepEqual(CH10A_MAPS, ['c10r_1', 'c10r_2', 'c10r_3', 'c10g_1', 'c10g_2']);
   for (const id of C10A_MAP_IDS) {
     const m = MAPS[id];
@@ -239,7 +239,7 @@ test('閉じた 幕（PART3_C10A_OPEN）: 窪地で 音さを 鳴らしても �
   assert.deepEqual(open.c10_fork_event(ctx({ ...a4, c10_start: true })), [], '1回だけ');
 });
 
-test('目標は 2行（赤・緑）: 片方 終えたら のこりの 1行・2つ そろったら 台へ・すすみぐあいから なおせる・行き先と 一言', () => {
+test('目標は 2行（赤・緑）: 片方 終えたら 残りの 1行・2つ そろったら 台へ・進みぐあいから なおせる・行き先と 一言', () => {
   const o = (...fl) => objective10a(hasOf(['c9_act4', ...fl]));
   assert.equal(o(), C10A_OBJ.start);
   assert.equal(o('c10_start'), `${C10A_OBJ.red0}\n${C10A_OBJ.green0}`);
@@ -254,7 +254,7 @@ test('目標は 2行（赤・緑）: 片方 終えたら のこりの 1行・2�
     assert.ok(CH10A_OBJECTIVE_TARGETS[t]?.length, `行き先 ${t}`);
     if (t.includes('\n')) assert.ok(CH10A_OBJECTIVE_TARGETS[t].length >= 2, `2行の 行き先 ${t}`);
     const talk = CH10A_OBJECTIVE_TALK[t];
-    assert.ok(talk && ['self', 'bold', 'kind', 'kid'].every((k) => talk[k]?.length > 8), `ひとこと ${t}`);
+    assert.ok(talk && ['self', 'bold', 'kind', 'kid'].every((k) => talk[k]?.length > 8), `一言 ${t}`);
   }
   // すすみぐあい（progress.js の 形。うしろから 見て さいしょに 当てはまる 文）
   const fromFlags = (fl) => {
@@ -304,7 +304,7 @@ test('前の 章を 遊んで いる 人を こわさない: 火口・大地の�
   // 炎の山 1・2階（ガチャの 玉・お仕事いらい・第3章の レバー）は さわらない
   for (const id of ['volcano1', 'volcano2']) {
     const m = MAPS[id];
-    assert.ok(!JSON.stringify([m.gates, m.warps, m.actions, m.triggers, m.npcs.map((n) => [n.id, n.show])]).includes('c10'), `${id} は かわらない`);
+    assert.ok(!JSON.stringify([m.gates, m.warps, m.actions, m.triggers, m.npcs.map((n) => [n.id, n.show])]).includes('c10'), `${id} は 変わらない`);
   }
   // 大地の下の 根・ささやきの森の 切りかぶ
   const R = UNDER_ROOT10A;
@@ -412,7 +412,7 @@ test('サーバー: 溶岩は 3びょうに 1だん・場面と メニューで 
   assert.equal(c.hp, hp);
   assert.equal(c.gold, gold);
   assert.equal(c10aSnap(world, bot.s).n, 1);
-  assert.ok(c10aSnap(world, bot.s).lava >= h - 1, '溶岩も 階の はじめに もどる');
+  assert.ok(c10aSnap(world, bot.s).lava >= h - 1, '溶岩も 階の 初めに もどる');
   // 3回で おそく なる
   await tickN(world, 2 * 4 * C10A_LAVA_MS / 50);
   assert.equal(c10aSnap(world, bot.s).n, 3);
@@ -438,7 +438,7 @@ test('サーバー: 溶岩は 3びょうに 1だん・場面と メニューで 
   assert.ok(!MAPS.c10r_2.noEscape);
 });
 
-test('根の国: つぼみを さかせないと 先へ 行けない・さかせると つる・葉・きのこで 道が できる・見晴らし台・おまけの こおった つぼみ', () => {
+test('根の国: つぼみを さかせないと 先へ 行けない・さかせると つる・葉・きのこで 道が できる・見晴らし台・おまけの 凍った つぼみ', () => {
   const g1 = MAPS.c10g_1, g2 = MAPS.c10g_2;
   const P1 = C10A_POS.c10g_1, P2 = C10A_POS.c10g_2;
   const s1 = { x: P1.south.x, y: P1.south.y - 1 };
@@ -462,7 +462,7 @@ test('根の国: つぼみを さかせないと 先へ 行けない・さかせ
       assert.ok(!m.warpAt.has(Math.floor(w.to.y) * m.w + Math.floor(w.to.x)) && !isBlocked(m, Math.floor(w.to.x), Math.floor(w.to.y), () => true));
       const top = reach(m, Math.floor(w.to.x), Math.floor(w.to.y), () => true);
       assert.ok(D4.some(([dx, dy]) => top.has((P.lookout.y + dy) * m.w + P.lookout.x + dx)), `${m.id} 見晴らし台に 行ける`);
-      assert.ok(top.has(s.back.y * m.w + s.back.x), `${m.id} とびおりる きのこ`);
+      assert.ok(top.has(s.back.y * m.w + s.back.x), `${m.id} 飛び降りる きのこ`);
     }
   }
   // おまけ（赤の 音で 火の 花）
@@ -490,7 +490,7 @@ test('根の国: つぼみを さかせないと 先へ 行けない・さかせ
   }
 });
 
-test('スピカの歌: 赤・緑の 音を 手に 入れると 1ふしずつ ふえる（C9D_NOTES_PLACED の 形）', () => {
+test('スピカの歌: 赤・緑の 音を 手に 入れると 1ふしずつ 増える（C9D_NOTES_PLACED の 形）', () => {
   assert.ok(C9D_NOTES_PLACED.includes('c10_note_re') && C9D_NOTES_PLACED.includes('c10_note_fa'));
   assert.equal(songStage9(hasOf(['c9_act3'])), 1);
   assert.equal(songStage9(hasOf(['c9_act3', 'c10_note_re'])), 2);
@@ -513,7 +513,7 @@ for (const order of ['red', 'green']) {
       assert.ok(fought.includes(C10A_BATTLE.red));
       assert.ok(said(bot, 'おぼえてろ'));
       await redUp(bot, opts);
-      assert.ok(said(bot, '歌が、ひとふし、ふえた'));
+      assert.ok(said(bot, '歌が、ひとふし、増えた'));
     };
     const green = async () => {
       await greenRun(bot, opts);
@@ -593,7 +593,7 @@ test('家族 2人: 赤と 緑に 分かれて 同時に（それぞれ 自分の
   assert.ok(A.c.flags.c10_note_re);
 });
 
-test('家族 2人（いっしょに）: 赤の 帰りは 1人ずつ にげる・先に 着いた 人は 待つ・2人とも 火口に 着くと 終わり', async () => {
+test('家族 2人（一緒に）: 赤の 帰りは 1人ずつ にげる・先に 着いた 人は 待つ・2人とも 火口に 着くと 終わり', async () => {
   const world = fixedWorld(9414);
   const A = await act4Player(world, 'ソラ');
   const B = await act4Player(world, 'ミナ', 'mage');

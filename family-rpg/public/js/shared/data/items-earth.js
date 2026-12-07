@@ -29,22 +29,22 @@ const C = (rank, rarity) => ({ type: 'acc', rank, rarity });
 // ───── ハネノの 店（ランク9。影の城が うかんだ あと・★1）─────
 const SHOP = {
   // 武器
-  akatsuki_sword: { ...W('sword', 9, 0), name: 'あかつきの剣', price: 10600, desc: '夜明けの空の色をした剣。最後の戦いにそなえて、ハネノの鍛冶屋が打った。' },
+  akatsuki_sword: { ...W('sword', 9, 0), name: 'あかつきの剣', price: 10600, desc: '夜明けの空の色をした剣。最後の戦いに備えて、ハネノの鍛冶屋が打った。' },
   daichi_axe: { ...W('axe', 9, 0), name: '大地わりのオノ', bonus: { agi: -3 }, price: 11200, desc: '大地もわれるという、とても重いオノ。一撃がとても強い。' },
-  hoshikaze_dagger: { ...W('dagger', 9, 0), name: '星風の短剣', bonus: { agi: 9 }, price: 7900, desc: '星の風のように軽い短剣。すばやく動ける。' },
-  hoshimori_spear: { ...W('spear', 9, 0), name: '星守りのやり', bonus: { agi: 2 }, price: 9800, desc: '守り星を守る人たちのやり。まっすぐで、よくとどく。' },
+  hoshikaze_dagger: { ...W('dagger', 9, 0), name: '星風の短剣', bonus: { agi: 9 }, price: 7900, desc: '星の風のように軽い短剣。素早く動ける。' },
+  hoshimori_spear: { ...W('spear', 9, 0), name: '星守りのやり', bonus: { agi: 2 }, price: 9800, desc: '守り星を守る人たちのやり。真っ直ぐで、よくとどく。' },
   hayabusa_claw: { ...W('claw', 9, 0), name: 'はやぶさのツメ', bonus: { agi: 5 }, price: 9600, desc: '空をかけるはやぶさのような、するどいツメ。' },
   kizuna_whip: { ...W('whip', 9, 0), name: 'きずなのムチ', price: 9500, desc: 'ハネビトたちが、思いをこめてあんだ長いムチ。' },
   shiraha_staff: { ...W('staff', 9, 0), name: '白羽のつえ', bonus: { mag: 38, heal: 22 }, price: 9500, desc: 'ハネビトの白い羽をかざったつえ。呪文の力が上がる。' },
   amanoha_fan: { ...W('fan', 9, 0), name: '天の羽のおうぎ', bonus: { agi: 13 }, price: 8700, desc: '空の上の羽でできた、軽いおうぎ。体が軽くなる。' },
   nagaregumo_boomerang: { ...W('boomerang', 9, 0), name: '流れ雲のブーメラン', price: 9500, desc: '流れる雲のように、空をすべって飛ぶブーメラン。敵全体に当たる。' },
-  akatsuki_bat: { ...W('bat', 9, 0), name: 'あかつきのバット', bonus: { agi: 2 }, price: 9500, desc: '夜明けの光でみがいた、重いバット。カキーンと、よくひびく。' },
+  akatsuki_bat: { ...W('bat', 9, 0), name: 'あかつきのバット', bonus: { agi: 2 }, price: 9500, desc: '夜明けの光で磨いた、重いバット。カキーンと、よくひびく。' },
   // 防具
   akatsuki_mail: { ...A('heavy', 9, 0), name: 'あかつきのよろい', bonus: { agi: -2 }, price: 11200, desc: '夜明けの空の色をした、重いよろい。' },
   shiraha_mantle: { ...A('cloth', 9, 0), name: '白羽のマント', bonus: { agi: 4 }, price: 9100, desc: 'ハネビトの白い羽をおりこんだマント。だれでも装備できる。' },
   hoshimori_robe: { ...A('robe', 9, 0), name: '星守りのローブ', bonus: { mag: 13, heal: 11 }, price: 9100, desc: '守り星を守る人たちのローブ。魔力が上がる。' },
   hayabusa_gi: { ...A('gi', 9, 0), name: 'はやぶさの道着', bonus: { agi: 13 }, price: 9100, desc: 'はやぶさのように動ける道着。とても動きやすい。' },
-  akatsuki_shield: { ...S(9, 0), name: 'あかつきのたて', price: 8300, desc: '夜明けの光をうつす、まるいたて。' },
+  akatsuki_shield: { ...S(9, 0), name: 'あかつきのたて', price: 8300, desc: '夜明けの光をうつす、丸いたて。' },
   akatsuki_helm: { ...H(9, 0, true), name: 'あかつきのかぶと', price: 6800, desc: '夜明けの色のかざりのついたかぶと。戦士などが装備できる。' },
   shiraha_hat: { ...H(9, 0), name: '白羽のぼうし', bonus: { agi: 3 }, price: 4300, desc: '白い羽のかざりのついたぼうし。だれでも装備できる。' },
 };
@@ -54,7 +54,7 @@ const SHOP = {
 //   2つめの 素材は earth_stone（大地の光石）
 const MATS = {
   earth_root: { name: '大地の根', type: 'mat', price: 0, sell: 50, desc: '大地の神殿の、大きな木の根の切れ端。根っこのこびとが、大事に持っている。' },
-  earth_stone: { name: '大地の光石', type: 'mat', price: 0, sell: 55, desc: '大地の神殿のおくでとれる、ぼんやり光る石。大地の力がこもっている。' },
+  earth_stone: { name: '大地の光石', type: 'mat', price: 0, sell: 55, desc: '大地の神殿の奥でとれる、ぼんやり光る石。大地の力がこもっている。' },
 };
 
 // ───── 大地の神殿の 宝箱（そこだけの 品）─────
@@ -65,7 +65,7 @@ const TREASURE = {
   et_root_bangle: { ...C(8, 2), ...EARTH, name: '根の腕輪', bonus: { hp: 24, def: 6, agi: 4 }, resist: { poison: 0.7 }, desc: '木の根をあんで作ったうでわ。だれでも装備でき、HPと守りが上がり、毒にかかりにくい。' },
   // 2階（根の道を 2本 つなぐ）
   et_moss_claw: { ...W('claw', 8, 2, 1.12), ...EARTH, name: 'こけむしたツメ', bonus: { agi: 5 }, resist: { poison: 0.8 }, desc: 'こけにおおわれた、古いけもののツメ。毒にかかりにくい。' },
-  et_root_whip: { ...W('whip', 8, 2, 1.12), ...EARTH, name: '根のムチ', bonus: { agi: 3 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: 'しなやかな木の根のムチ。からみついて、ときどき敵を動けなくする。' },
+  et_root_whip: { ...W('whip', 8, 2, 1.12), ...EARTH, name: '根のムチ', bonus: { agi: 3 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: 'しなやかな木の根のムチ。からみついて、時々敵を動けなくする。' },
   // 3階（土の守り手）
   et_keeper_shield: { ...S(8, 3, 1.14), ...EARTH, name: '守り手のたて', bonus: { hp: 20 }, resist: { blast: 0.8 }, desc: '土の守り手の、石の手のひらのようなたて。爆発に強い。' },
   et_spring_robe: { ...A('robe', 8, 3, 1.14), ...EARTH, name: '地下水のローブ', bonus: { mag: 14, heal: 14 }, resist: { fire: 0.85, ice: 0.85 }, desc: '地下水のように青くすきとおったローブ。炎と氷に少し強い。' },
@@ -73,14 +73,14 @@ const TREASURE = {
   et_keeper_axe: { ...W('axe', 9, 3, 1.06), ...EARTH, name: '守り手のオノ', bonus: { str: 6, agi: -2 }, resist: { blast: 0.85 }, desc: '土の守り手がかかえていた、石の大きなオノ。爆発に少し強い。' },
   et_tree_hat: { ...H(9, 3, false, 1.06), ...EARTH, name: '大樹のぼうし', bonus: { hp: 16, agi: 4 }, resist: { sleep: 0.6 }, desc: '大きな木の葉をあんだぼうし。だれでも装備でき、ねむりにくい。' },
   // 5階（大地のいずみ）
-  et_spring_staff: { ...W('staff', 9, 3, 1.08), ...EARTH, name: '大地のいずみのつえ', bonus: { mag: 44, heal: 26 }, mpRegen: 1, desc: '大地のいずみの水をすったつえ。行動するたびに、MPが少し回復する。' },
+  et_spring_staff: { ...W('staff', 9, 3, 1.08), ...EARTH, name: '大地のいずみのつえ', bonus: { mag: 44, heal: 26 }, mpRegen: 1, desc: '大地の泉の水をすったつえ。行動するたびに、MPが少し回復する。' },
   et_earth_gi: { ...A('gi', 9, 3, 1.08), ...EARTH, name: '大地の道着', bonus: { agi: 12, str: 4 }, resist: { paralyze: 0.6 }, desc: '大地をふみしめて戦う人の道着。マヒしにくい。' },
   // 6階（根の道 × ゴーレム）
   et_bedrock_mail: { ...A('heavy', 9, 4, 1.1), ...EARTH, name: '岩盤のよろい', bonus: { hp: 30, agi: -2 }, resist: { blast: 0.8, bolt: 0.85 }, desc: '大地の下の岩盤をけずって作った、とても重いよろい。爆発と雷に強い。' },
   et_pulse_bat: { ...W('bat', 9, 4, 1.1), ...EARTH, name: 'こどうのバット', bonus: { agi: 3 }, crit: 0.05, desc: '大地のこどうのように、どくんとひびくバット。会心が出やすい。' },
   // 7階（大地のこどう）
   et_heart_spear: { ...W('spear', 10, 4, 1.06), ...EARTH, name: '大地の心のやり', bonus: { agi: 6, str: 4 }, resist: { dark: 0.8 }, desc: '大地の心の、あかね色の光をこめたやり。闇に強い。' },
-  et_akane_fan: { ...W('fan', 10, 4, 1.06), ...EARTH, name: 'あかね色のおうぎ', bonus: { agi: 14, mag: 8 }, resist: { fire: 0.8 }, desc: '大地の心の色にそまったおうぎ。炎に強い。' },
+  et_akane_fan: { ...W('fan', 10, 4, 1.06), ...EARTH, name: 'あかね色のおうぎ', bonus: { agi: 14, mag: 8 }, resist: { fire: 0.8 }, desc: '大地の心の色に染まったおうぎ。炎に強い。' },
   // 8階（大地の守り星の 祭だん）
   et_earth_sword: { ...W('sword', 10, 4, 1.08), ...EARTH, name: '大地の剣', bonus: { str: 8, agi: 4 }, resist: { blast: 0.8, dark: 0.85 }, desc: '大地の守り星の祭壇にねむっていた剣。爆発と闇に強い。' },
   et_earth_crown: { ...H(10, 4, false, 1.08), ...EARTH, name: '大地のかんむり', bonus: { hp: 20, mag: 8, agi: 6 }, resist: { confuse: 0.5, sleep: 0.6 }, desc: '大地の神殿の、古い王のかんむり。だれでも装備でき、混乱とねむりに強い。' },
@@ -91,14 +91,14 @@ const BOSS = {
   // かならず 落とす（1人 1つの アクセサリー。loot.js の drops.boss。ランク9 なので ★5）。ボス級「天空のきょ兵」の 配合の 素材（data/monsters-boss.js）
   nocto_earth_charm: {
     name: '大地のかけらのお守り', type: 'acc', rank: 9, rarity: 3, unique: true, bonus: { hp: 36, mag: 10, agi: 8 }, resist: { dark: 0.6, blast: 0.8 }, price: 0, sell: 2800,
-    desc: 'ノクトとの戦いのあと、祭壇にのこっていた、大地のかけらのお守り。HP・魔力・素早さが上がり、闇と爆発に強い。',
+    desc: 'ノクトとの戦いのあと、祭壇に残っていた、大地のかけらのお守り。HP・魔力・素早さが上がり、闇と爆発に強い。',
   },
   // ちなんだ 品（第32回の ボスの 品: 店の いちばん よい 品と おなじ 強さ ＋ とくせい 1つ。レア度 2。ランク9 なので ★5）
   nocto_star_cloak: { ...A('cloth', 9, 2), src: 'boss', boss: 'nocto_1', name: '黒い星のマント', bonus: { agi: 6 }, resist: { dark: 0.7 }, desc: 'ノクトの影がしみこんだような、黒い星模様のマント。だれでも装備でき、闇に強い。' },
   // まれに 落とす（ボスの 品とは べつ。monsters-earth.js の drops.rare）。ランク10 の ★5・オレンジ
   nocto_crest: {
     ...C(10, 4), src: 'bossrare', name: 'ノクトの紋章', bonus: { str: 10, mag: 10, agi: 8, hp: 20 }, resist: { dark: 0.6, confuse: 0.6 }, crit: 0.03,
-    desc: 'ノクトの手の紋章と同じ形の、黒いブローチ。不思議と、あたたかい。力・魔力・素早さが上がり、闇と混乱に強い。',
+    desc: 'ノクトの手の紋章と同じ形の、黒いブローチ。不思議と、暖かい。力・魔力・素早さが上がり、闇と混乱に強い。',
   },
 };
 

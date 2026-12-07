@@ -68,20 +68,20 @@ test('ガンガンいこうぜ: ボス戦（しくみの ある ボス・みん�
   }
 });
 
-test('バッチリがんばれ: ボス戦の 補助は 行動の 1〜2わり ていど・ふつうの 敵には 0・いろいろやろうぜ は もっと 多く 使う', { timeout: 300000 }, () => {
+test('バッチリがんばれ: ボス戦の 補助は 行動の 1〜2わり ていど・普通の 敵には 0・いろいろやろうぜ は もっと 多く 使う', { timeout: 300000 }, () => {
   const bal = sum(PARTIES.map((p, i) => fight(p, 'balanced', { seed: 21 + i })));
   const rate = bal.sup / bal.all;
   assert.ok(rate >= 0.04 && rate <= 0.2, `バッチリ ボス: 補助 ${(rate * 100).toFixed(1)}%`);
   const v = sum(PARTIES.map((p, i) => fight(p, 'variety', { seed: 21 + i })));
   const vr = v.sup / v.all;
-  assert.ok(vr > rate * 1.4 && vr >= 0.15, `いろいろ ボス: 補助 ${(vr * 100).toFixed(1)}%（バッチリ ${(rate * 100).toFixed(1)}%）`);
+  assert.ok(vr > rate * 1.4 && vr >= 0.15, `色々 ボス: 補助 ${(vr * 100).toFixed(1)}%（バッチリ ${(rate * 100).toFixed(1)}%）`);
   // ふつうの 強い 敵: バッチリ・いのちだいじに・MPせつやく は 補助 0。いろいろやろうぜ は 使う
   for (const tac of ['balanced', 'heal', 'savemp']) {
     const f = sum(PARTIES.slice(0, 3).map((p, i) => fight(p, tac, { boss: false, seed: 31 + i })));
-    assert.equal(f.sup, 0, `${tac} ふつう: ${[...new Set(f.ids)].join(',')}`);
+    assert.equal(f.sup, 0, `${tac} 普通: ${[...new Set(f.ids)].join(',')}`);
   }
   const vf = sum(PARTIES.slice(0, 3).map((p, i) => fight(p, 'variety', { boss: false, seed: 31 + i })));
-  assert.ok(vf.sup / vf.all >= 0.08, `いろいろ ふつう: 補助 ${vf.sup}/${vf.all}`);
+  assert.ok(vf.sup / vf.all >= 0.08, `色々 普通: 補助 ${vf.sup}/${vf.all}`);
   // いのちだいじに・MPせつやく の ボス戦も 少なめ
   for (const tac of ['heal', 'savemp']) {
     const h = sum(PARTIES.slice(0, 3).map((p, i) => fight(p, tac, { seed: 41 + i })));
@@ -102,7 +102,7 @@ function one(tac, { boss, abilities, prep, seed }) {
   prep?.(b, c);
   return decideAlly(b, c);
 }
-test('ボスと ふつうの 敵で 同じ 作戦の ふるまいは 同じ きまり（ちがうのは バッチリなどの ボス戦の 大事な 補助だけ）', () => {
+test('ボスと 普通の 敵で 同じ 作戦の ふるまいは 同じ 決まり（ちがうのは バッチリなどの ボス戦の 大事な 補助だけ）', () => {
   const AB = ['merami', 'merazoma', 'iora', 'behoimi', 'behomara', 'baikiruto', 'rukani', 'piorimu', 'sukuruto'].filter((id) => ABILITIES[id]);
   const preps = [
     null,
@@ -183,7 +183,7 @@ async function hero(seed = 111) {
 }
 const lastRes = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 
-test('全部使う・全部使わない: 今 見えて いる タブの 技（同じ 名前の 技も）・命令の 一覧は べつ・サーバーの きまり', async () => {
+test('全部使う・全部使わない: 今 見えて いる タブの 技（同じ 名前の 技も）・命令の 一覧は べつ・サーバーの 決まり', async () => {
   const learned = ['behoimi', 'hoimi', 'merami', 'mera', 'baikiruto'].filter((id) => ABILITIES[id]);
   assert.deepEqual(toggleOffList([], learned, 'offMany', null, ['hoimi', 'behoimi']).sort(), ['behoimi', 'hoimi']);
   assert.deepEqual(toggleOffList(['hoimi', 'mera'], learned, 'onMany', null, ['hoimi']), ['mera']);
@@ -198,7 +198,7 @@ test('全部使う・全部使わない: 今 見えて いる タブの 技（�
   bot.send({ t: 'menu', action: 'autoSkill', key: 'self', op: 'offMany', ids });
   assert.equal(lastRes(bot).ok, true);
   for (const id of ids) assert.ok(c.autoOff.includes(id), id);
-  assert.ok(Array.isArray(c.cmdOff) && !cmdOffList(c).some((x) => ids.includes(x)), '命令の 一覧は かわらない');
+  assert.ok(Array.isArray(c.cmdOff) && !cmdOffList(c).some((x) => ids.includes(x)), '命令の 一覧は 変わらない');
   bot.send({ t: 'menu', action: 'autoSkill', key: 'self', op: 'onMany', ids: [ids[0]] });
   assert.ok(!c.autoOff.includes(ids[0]) && c.autoOff.includes(ids[1]));
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', op: 'offMany', ids });
@@ -224,7 +224,7 @@ test('全部使う・全部使わない: 今 見えて いる タブの 技（�
   assert.match(view, /role: 'tab'/);
 });
 
-test('戦いの 技の 一覧: オートで 使う／使わない を 切り替え（すぐ AI に・キャラに のこる・戦いの 後も）。ほかの 人の キャラは だめ', { timeout: 60000 }, async () => {
+test('戦いの 技の 一覧: オートで 使う／使わない を 切り替え（すぐ AI に・キャラに 残る・戦いの 後も）。ほかの 人の キャラは だめ', { timeout: 60000 }, async () => {
   const { world, bot, c } = await hero(112);
   bot.send({ t: 'svc', kind: 'tavern', action: 'recruit', key: 'npc_gard' });
   bot.s.map = 'overworld';
@@ -239,12 +239,12 @@ test('戦いの 技の 一覧: オートで 使う／使わない を 切り替�
   assert.ok(id);
   bot.send({ t: 'battle', actor: me.id, autoOff: { id, op: 'off' } });
   assert.equal(lastRes(bot).ok, true, lastRes(bot).text);
-  assert.ok(me.autoOff.includes(id), 'たたかいの 中の すがたに すぐ');
+  assert.ok(me.autoOff.includes(id), '戦いの 中の 姿に すぐ');
   assert.ok(c.autoOff.includes(id), 'キャラに のこる');
   assert.ok(pub(me).autoOff.includes(id), '画面の 印');
   assert.match(lastRes(bot).text, /オートで.+を使わない/);
   await tickN(world, 2);
-  assert.ok(bot.msgs.filter((m) => m.t === 'battleEv').flatMap((m) => m.evs).some((e) => e.t === 'autoOff' && e.id === me.id && e.autoOff.includes(id)), '画面にも しらせる');
+  assert.ok(bot.msgs.filter((m) => m.t === 'battleEv').flatMap((m) => m.evs).some((e) => e.t === 'autoOff' && e.id === me.id && e.autoOff.includes(id)), '画面にも 知らせる');
   // AI は 使わない（HP が へって 回復の 技しか ない 時も）
   me.hp = Math.floor(me.maxHp * 0.2);
   me.auto = true;
@@ -277,7 +277,7 @@ test('戦いの 技の 一覧: オートで 使う／使わない を 切り替�
     await tickN(world, 1);
     if (b.over) bot.send({ t: 'battle', cmd: { type: 'done' } });
   }
-  assert.ok(c.autoOff.includes(id), '戦いの 後も のこる');
+  assert.ok(c.autoOff.includes(id), '戦いの 後も 残る');
 });
 
 test('戦いの 技の 一覧の 画面: 印・せつめいの ボタン・L2・R2・O キー（ほかの ボタンと ぶつからない）', () => {
@@ -298,7 +298,7 @@ test('戦いの 技の 一覧の 画面: 印・せつめいの ボタン・L2・
   assert.match(src('js/client/ui/dom.js'), /if \(a === 'toggle'\) \{/);
   // L2・R2 は 戦いの 技えらびで ほかに 使って いない（第106回の 表）・Y は お気に入り・L・R は タブ
   const pad = fs.readFileSync(new URL('../docs/plan-r106-pad.md', import.meta.url), 'utf8');
-  assert.match(pad, /\| 呪文・特技（技えらび） \| 種類のタブ（今までどおり） \| 1 画面（スクロールする時。上下は 1 つずつ） \| 技の説明 \| ― \|/);
+  assert.match(pad, /\| 呪文・特技（技選び） \| 種類のタブ（今までどおり） \| 1 画面（スクロールする時。上下は 1 つずつ） \| 技の説明 \| ― \|/);
   // 文字の きまり
   for (const t of [AUTO_OFF_TAG, autoKeyHint(false, true), autoKeyHint(false, false), autoKeyHint(true, false), 'オート×使わない', 'オート○使う']) {
     assert.equal(checkText(t).filter((p) => p.kind !== 'kana').length, 0, t);

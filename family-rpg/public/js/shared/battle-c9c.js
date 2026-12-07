@@ -134,7 +134,7 @@ function setupSand(b, m, lines) {
   for (const a of b.allies) if (!a.abilities.includes(FLIP)) a.abilities = [FLIP, ...a.abilities];
   lines.push(
     `${TRIO9C.boss}「オーッホッホ！星の音は、あたしたちホシドロ一味がいただくわ！」`,
-    `${TRIO9C.mecha}「すなどけいメカ、${m.name}でございマス！」`,
+    `${TRIO9C.mecha}「砂時計メカ、${m.name}でございマス！」`,
     `${TRIO9C.power}「砂が落ちきったら、ドッカーンだっぺ！」`,
     '（砂が落ちきる前に「ひっくり返す」！砂が少なくなるまで待つと、目を回すかも…！）',
   );
@@ -199,10 +199,10 @@ function askRiddle(b, c, ev) {
   z.left = rc.every;
   // なぞが 出て いる 間は ゆっくり（小さい 子が 読んで 答える 間）
   c.tmul = rc.slow;
-  ev.lines.push(`${c.name}「${z.riddle.text}」`, `（「こたえる」で、答えをえらぼう！）`);
+  ev.lines.push(`${c.name}「${z.riddle.text}」`, `（「こたえる」で、答えを選ぼう！）`);
   if (z.riddle.hard && !z.hardSaid) {
     z.hardSaid = true;
-    ev.lines.push(`${c.name}「…ここからは、むずかしいぞ。」`);
+    ev.lines.push(`${c.name}「…ここからは、難しいぞ。」`);
   }
   ev.c9zRiddle = { id: c.id, text: z.riddle.text, choices: z.riddle.choices.slice(), hard: z.riddle.hard };
   ev.warn = true;
@@ -224,7 +224,7 @@ export function c9cEffect(b, c, a, eff, ev) {
     }
     case 'c9zTimeout': timeout(b, c, ev); return true;
     case 'c9zRest': {
-      ev.lines.push(`${c.name}は、天井で、目をとじて考え込んでいる…`);
+      ev.lines.push(`${c.name}は、天井で、目を閉じて考え込んでいる…`);
       ev.c9zRest = { id: c.id };
       return true;
     }
@@ -232,7 +232,7 @@ export function c9cEffect(b, c, a, eff, ev) {
     case 'c9sEmpty': empty(b, c, ev); return true;
     case 'c9sBoom': boom(b, c, ev); return true;
     case 'c9sDizzy': {
-      ev.lines.push(`${TRIO9C.mecha}「ぐ、ぐるぐるでございマス〜」`, `${TRIO9C.power}「あたまが、さかさだっぺ〜」`, `${c.name}は、目を回して動けない！`);
+      ev.lines.push(`${TRIO9C.mecha}「ぐ、ぐるぐるでございマス〜」`, `${TRIO9C.power}「頭が、逆さだっぺ〜」`, `${c.name}は、目を回して動けない！`);
       ev.c9sDizzy = { id: c.id };
       return true;
     }
@@ -296,7 +296,7 @@ function answer(b, c, ev) {
     const rc = riddleConf(n, b);
     // さかさま（こんらん。turns は 1つ 多め … 自分の 番の はじめに 1つ へる。battle.js の こんらん）。第110回 M班: wrong 0 … ならない
     if (rc.wrong > 0) c.status.confuse = { turns: rc.wrong + 1 };
-    ev.lines.push(`${n.name}「…ちがう。」`, rc.wrong > 0 ? `${c.name}は、頭の中が、さかさまになった！` : `${n.name}は、にやりとわらった。`);
+    ev.lines.push(`${n.name}「…ちがう。」`, rc.wrong > 0 ? `${c.name}は、頭の中が、逆さまになった！` : `${n.name}は、にやりと笑った。`);
     ev.fx = { type: 'ability', anim: 'c9z_wrong', actor: c.id, targets: [c.id], side: 'ally' };
     ev.upd.push(c);
   }
@@ -363,7 +363,7 @@ function empty(b, c, ev) {
   if (!s) return;
   s.boomReady = true;
   s.grains = 0;
-  ev.lines.push('砂が、落ちきった！', `${TRIO9C.boss}「うそっ！もう！？」`, '（次に、メカが大爆発する…！「ひっくり返す」か「防御」で、そなえよう！）');
+  ev.lines.push('砂が、落ちきった！', `${TRIO9C.boss}「うそっ！もう！？」`, '（次に、メカが大爆発する…！「ひっくり返す」か「防御」で、備えよう！）');
   ev.c9sEmpty = { id: c.id };
   ev.warn = true;
 }
@@ -394,7 +394,7 @@ function addSand(b, c, ev) {
   if (!s) return;
   s.added = true;
   s.drop = 2;
-  ev.lines.push(`${TRIO9C.mecha}「砂を足したでございマス！」`, '砂が、ザザーッと、いきおいよく落ちはじめた！', '（砂が、1回に2つぶずつ落ちるようになった！）');
+  ev.lines.push(`${TRIO9C.mecha}「砂を足したでございマス！」`, '砂が、ザザーッと、勢いよく落ちはじめた！', '（砂が、1回に2つぶずつ落ちるようになった！）');
   ev.c9sAdd = { id: c.id };
   ev.warn = true;
 }
@@ -487,7 +487,7 @@ export function c9cDamage(b, c, t, dmg, info, ev) {
 export function c9cKill(b, t, ev) {
   if (t?.c9z && ev) {
     clearRiddle(t);
-    post(ev).push(`${t.name}「…よくぞ。上へ行け。さかさの歌が、とびらを開く。」`, `${t.name}は、しずかに、天井の石にもどっていった…。`);
+    post(ev).push(`${t.name}「…よくぞ。上へ行け。逆さの歌が、とびらを開く。」`, `${t.name}は、静かに、天井の石にもどっていった…。`);
     ev.c9zDown = { id: t.id };
   }
   if (t?.c9s && ev) {
@@ -495,7 +495,7 @@ export function c9cKill(b, t, ev) {
       `${t.name}が、ぐらぐらゆれて…`,
       '自分で、ぐるんと、ひっくり返ってしまった！',
       `${TRIO9C.boss}「ちょっと${TRIO9C.mecha}！なんとかしなさいよ！」`,
-      `${TRIO9C.mecha}「もう、さかさまで、むりでございマ〜ス！」`,
+      `${TRIO9C.mecha}「もう、逆さまで、むりでございマ〜ス！」`,
       `${TRIO9C.power}「にげるだっぺ〜！」`,
       'ホシドロ一味は、メカから飛び出して、すたこらにげていった…',
     );

@@ -203,13 +203,13 @@ export function tickMonLive(world) {
     const gone = (s) => !s || s.monLive !== m.id || !inArena(world, s, { away: true }) || (s.away && now - s.awayAt > LIVE_AWAY_MS) || s.busy === 'battle';
     const ga = gone(sa), gb = gone(sb);
     if (ga || gb) {
-      const left = (r) => `${m.names[r]}は、闘技場をはなれたみたい…`;
+      const left = (r) => `${m.names[r]}は、闘技場を離れたみたい…`;
       endMatch(world, m, gb ? left('b') : '', ga ? left('a') : '');
       continue;
     }
     const age = now - m.stAt;
     if (m.state === 'ask' && age > LIVE_ASK_MS) {
-      endMatch(world, m, `${m.names.b}から、へんじがなかったみたい`, `${m.names.a}からの申し込みは、時間切れになったよ`);
+      endMatch(world, m, `${m.names.b}から、返事がなかったみたい`, `${m.names.a}からの申し込みは、時間切れになったよ`);
       continue;
     }
     if (m.state === 'pick' && age > LIVE_PICK_MS) {
@@ -463,7 +463,7 @@ export function finishLive(world, ctx) {
   if (ctx.forced) {
     for (const r of ['a', 'b']) {
       if (winner !== r) continue;
-      lines[r].push(`${m.names[other(r)]}の通信がとぎれてしまった…`, `この対戦は、${m.names[r]}の勝ち！`, '（この対戦は、記録にはのこらないよ）');
+      lines[r].push(`${m.names[other(r)]}の通信がとぎれてしまった…`, `この対戦は、${m.names[r]}の勝ち！`, '（この対戦は、記録には残らないよ）');
     }
   } else if (winner) {
     for (const r of ['a', 'b']) {

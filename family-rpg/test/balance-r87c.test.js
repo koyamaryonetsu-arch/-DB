@@ -62,7 +62,7 @@ test('r87c: 物理の 職業 19こは、目安の レベルで 一番 MP の 高
   }
 });
 
-test('r87c: MP を ふやした 分は 使わない 能力から（能力の 合計は かわらない・魔力と 回復は 0.4 以上）', () => {
+test('r87c: MP を 増やした 分は 使わない 能力から（能力の 合計は 変わらない・魔力と 回復は 0.4 以上）', () => {
   // 前の 合計（mp・mag・heal の 3つ）
   const SUM3 = {
     warrior: 1.4, monk: 1.7, railman: 2.4, ballplayer: 2.0, schoolkid: 2.85, cook: 3.1, saiyan: 1.8, rurouni: 1.95, hanyo_boy: 1.7, samurai_kid: 1.8,
@@ -99,7 +99,7 @@ test('r87c: 職業の 一番 強い 技（合体技の 強さの もと）は、
   }
 });
 
-test('r87c: 看板の 追い打ちは 敵に ランダム（敵が 多い 時の 強さは 前と 同じ）・看板の MP は かわらない', () => {
+test('r87c: 看板の 追い打ちは 敵に ランダム（敵が 多い 時の 強さは 前と 同じ）・看板の MP は 変わらない', () => {
   const MP = { sy_bigbang: 12, alchemist_sig: 12, jh_zenkoku: 14, dv_saikou: 15, sg_tenka: 18, kq_kaitoku: 20, go_gear3: 22, gold_cardman_sig: 30,
     keikyu_president_sig: 40, kenshin_sig: 42, kaichou_sig: 42, black_cardman_sig: 42, hiryu_master_sig: 28, rekka_sig: 38, pirate_king_sig: 42,
     super_hero_sig: 44, facility_ai_sig: 46, dream_stadium_sig: 46 };
@@ -117,7 +117,7 @@ test('r87c: 看板の 追い打ちは 敵に ランダム（敵が 多い 時の
   }
 });
 
-test('r87c: 追い打ちは 1体の 時 全部 その 敵に 当たる（戦いで たしかめる）', () => {
+test('r87c: 追い打ちは 1体の 時 全部 その 敵に 当たる（戦いで 確かめる）', () => {
   const c = jobChar('pirate_king', 90, 12);
   const b = new Battle({ rng: makeRng(7), allies: [{ char: c }], enemies: ['rockman'], canFlee: false });
   const e = b.enemies[0]; e.hp = e.maxHp = 9999999; e.resist = {};

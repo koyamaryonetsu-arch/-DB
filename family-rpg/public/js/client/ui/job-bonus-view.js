@@ -48,7 +48,7 @@ export function bonusBox(c, j, { title = '職業のボーナス', name = (id) =>
   const box = el('div', { class: 'jbv small' });
   box.append(el('div', { class: 'jbv-h', text: title }));
   // のびる 物
-  const tags = el('div', { class: 'jbv-tags' }, el('span', { class: 'muted', text: `${name(j)}でのびる物:` }));
+  const tags = el('div', { class: 'jbv-tags' }, el('span', { class: 'muted', text: `${name(j)}で伸びる物:` }));
   for (const k of growthOf(j)) tags.append(el('span', { class: `jbv-tag${HIDDEN[k] ? ' hid' : ''}`, text: bonusName(k) }));
   box.append(tags);
   // この 職業に なったら の 合計（今の 職業なら 今の 合計と 同じ）
@@ -62,7 +62,7 @@ export function bonusBox(c, j, { title = '職業のボーナス', name = (id) =>
   let after = '';
   if (!ng && jobTopCap(j) > jobLevelCap(c, j)) {
     ng = nextGrant(c, j, jobTopCap(j));
-    after = '（職業の試練をこえたら）';
+    after = '（職業の試練を越えたら）';
   }
   const where = ng && ng.lv > JOB_MAX_LEVEL ? 'どの職業でも' : `${name(j)}の時`;
   const nt = !ng ? '次の職業レベル: これ以上は上がらない'
@@ -77,7 +77,7 @@ export function bonusBox(c, j, { title = '職業のボーナス', name = (id) =>
     const m = fmtBonusList(masterBonus(j, lv));
     if (m) box.append(el('div', { class: 'good', text: `マスターしたので、どの職業でも：${m}` }));
   }
-  box.append(el('div', { class: 'muted', text: '技を覚えない職業レベルアップで、のびる物が+1%（見えない力は少しずつ）。マスターするまでは、その職業の時だけ効く。マスターすると、どの職業でも効く。' }));
+  box.append(el('div', { class: 'muted', text: '技を覚えない職業レベルアップで、伸びる物が+1%（見えない力は少しずつ）。マスターするまでは、その職業の時だけ効く。マスターすると、どの職業でも効く。' }));
   return box;
 }
 

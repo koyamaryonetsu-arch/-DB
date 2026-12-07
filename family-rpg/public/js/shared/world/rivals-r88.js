@@ -96,7 +96,7 @@ export function giveRivalRewards(chars, rv) {
     for (const id of rewardIds(rv)) {
       if (ownedIds(c).has(id)) {
         c.gold = (c.gold || 0) + gold;
-        lines.push(`${c.name}は${ITEMS[id].name}をもう持っている。\nかわりに${gold}ゴールドをもらった。`);
+        lines.push(`${c.name}は${ITEMS[id].name}をもう持っている。\n代わりに${gold}ゴールドをもらった。`);
       } else {
         addItem(c, id, 1);
         lines.push(`${c.name}は${ITEMS[id].name}を手に入れた！`);
@@ -119,7 +119,7 @@ export async function rivalBattle(run, id) {
   const front = doorFront(rv.work) || { x: 7.5, y: 3.6 };
   await run.runSteps([
     ['sfx', 'door'], ['fade', 'out'], ['teleport', roomId(rv.work), ROOM_START.x, ROOM_START.y, 'up'], ['fade', 'in'],
-    note(`とびらの中は、不思議な光につつまれた部屋だった。${others.length ? `\n${others.join('と')}も、いっしょに来てくれた！` : ''}`),
+    note(`とびらの中は、不思議な光に包まれた部屋だった。${others.length ? `\n${others.join('と')}も、一緒に来てくれた！` : ''}`),
     ['sfx', 'encounter'],
   ]);
   if (run.aborted || !(await flushOk(run))) return;
@@ -144,7 +144,7 @@ export async function rivalBattle(run, id) {
   if (res === 'lose') {
     return run.runSteps([
       ...back,
-      note(`気がつくと、${HALL_NAME}でたおれていた…。\n（お金はへっていない。HPとMPはもどった）`),
+      note(`気がつくと、${HALL_NAME}で倒れていた…。\n（お金はへっていない。HPとMPはもどった）`),
       note('まぼろしの大技は、前触れのあとに来る。\n身を守ると、たえられるかもしれない。'),
     ]);
   }
@@ -163,7 +163,7 @@ export async function keeperWithHall(run) {
   run.world.markDirty();
   return run.runSteps([
     keeper(`そうそう、となりの階段の下は「${HALL_NAME}」じゃ。\n物語の品にまつわる、ライバルのまぼろしが待っておる。`),
-    keeper(`ひとつの作品の品を${DOOR_NEED}つ集めると、\nその作品のとびらが光って開く。\n勝てば、その者の品がもらえるぞ。`),
+    keeper(`一つの作品の品を${DOOR_NEED}つ集めると、\nその作品のとびらが光って開く。\n勝てば、その者の品がもらえるぞ。`),
   ]);
 }
 

@@ -100,11 +100,11 @@ const dmgOn = (ev, id) => (ev?.results || []).filter((r) => r.id === id && r.dmg
 const evOf = (id = 'x') => ({ id, lines: [], upd: [], results: [] });
 
 // ───────────── 職業の データ ─────────────
-test('第86回 A: 2つの 幻の職業（tier 4・きわめる 職業 2つ・幻の はんいの 能力・技 8こ・ならびの おわり）', () => {
+test('第86回 A: 2つの 幻の職業（tier 4・極める 職業 2つ・幻の はんいの 能力・技 8こ・並びの 終わり）', () => {
   assert.deepEqual(Object.keys(JOBS_R86A), NEW);
   assert.deepEqual(R86A_PHANTOM, NEW);
   // 第98回: この あとに きずなの職業が 足された（data/kizuna.js）。B班の 2つの すぐ あと（15・16番め）の まま
-  assert.deepEqual(PHANTOM_ORDER.slice(14, 16), NEW, 'B班の 2つの あと（掲示板の しるしの 番号は かわらない）');
+  assert.deepEqual(PHANTOM_ORDER.slice(14, 16), NEW, 'B班の 2つの あと（掲示板の しるしの 番号は 変わらない）');
   for (const id of NEW) {
     const j = JOBS[id];
     assert.equal(j.tier, 4);
@@ -175,8 +175,8 @@ test('第86回 A: 技（16こ ＋ ひらめき 2こ）の 文字・名前が か
 });
 
 // ───────────── なり方・条件の 数え方 ─────────────
-test('第86回 A: 条件の タグ（かばう・守る／つめ・風・おにの手／雷／火竜）と 数え方', () => {
-  assert.deepEqual(PHANTOM_TAGS.slice(-4), ['kabau', 'yokai', 'bolt', 'karyu'], '前の タグの 番号（引っ越しコード）は かわらない');
+test('第86回 A: 条件の タグ（かばう・守る／つめ・風・鬼の手／雷／火竜）と 数え方', () => {
+  assert.deepEqual(PHANTOM_TAGS.slice(-4), ['kabau', 'yokai', 'bolt', 'karyu'], '前の タグの 番号（引っ越しコード）は 変わらない');
   const has = (id, t) => assert.ok(abilityTags(id).includes(t), `${id} は ${t}`);
   const not = (id, t) => assert.ok(!abilityTags(id).includes(t), `${id} は ${t} で ない`);
   for (const id of ['kabau', 'tsg_kabau', 'bry_chikai', 'elem_teacher_sig', 'rk_hime', 'sukara', 'kb_kabau', 'kb_chikai', 'yokai_bridge_sig']) has(id, 'kabau');
@@ -188,8 +188,8 @@ test('第86回 A: 条件の タグ（かばう・守る／つめ・風・おに�
   for (const id of ['ej_ryu', 'enjutsushi_sig', 'rk_ryu', 'rk_kiba', 'rekka_sig', 'hi_ryuken', 'rs_ryu', 'ryujin_kenshi_sig']) has(id, 'karyu');
   for (const id of ['rk_hime', 'rk_renpatsu', 'ry_tachi']) not(id, 'karyu');
   // 条件の 文
-  assert.equal(phantomCondText('yokai_bridge'), 'ばくりゅうはの大ようとおにの手の地獄先生をきわめる。かばう・守る技を500回使う。つめ・風・おにの手の技を500回使う');
-  assert.equal(phantomCondText('ryujin_kenshi'), '竜神けんのサムライと八竜の炎術士・烈火をきわめる。雷の技を300回使う。火竜の技を300回使う。あたえたダメージの合計30万');
+  assert.equal(phantomCondText('yokai_bridge'), 'ばくりゅうはの大ようと鬼の手の地獄先生を極める。かばう・守る技を500回使う。つめ・風・鬼の手の技を500回使う');
+  assert.equal(phantomCondText('ryujin_kenshi'), '竜神けんのサムライと八竜の炎術士・烈火を極める。雷の技を300回使う。火竜の技を300回使う。与えたダメージの合計30万');
   // 引っこしコードの みじかい 形に 入る（新しい タグも 番号で）
   const f = { use: { kabau: 500, yokai: 12, bolt: 300, karyu: 7 }, dmg: 300000 };
   const s = packFeats(f);
@@ -211,7 +211,7 @@ test('第86回 A: 戦いで 使うと 数える（家族の キャラだけ）',
   assert.ok(rs.feat.dmg > 0);
 });
 
-test('第86回 A: なり方（2つを きわめて 条件を みたす）・幻の書・うわさ・神殿', () => {
+test('第86回 A: なり方（2つを 極めて 条件を みたす）・幻の書・うわさ・神殿', () => {
   for (const id of NEW) {
     const c = newCharacter({ id: 'x', name: 'ユイ', job: 'warrior' });
     gainExp(c, expForLevel(60));
@@ -246,7 +246,7 @@ test('第86回 A: なり方（2つを きわめて 条件を みたす）・幻�
 });
 
 // ───────────── 人とようかいのかけ橋 ─────────────
-test('第86回 A 架け橋: かばって 受けた ダメージの 半分を ためる（上限）・次の 攻撃に のせる・うつと 0', () => {
+test('第86回 A 架け橋: かばって 受けた ダメージの 半分を ためる（上限）・次の 攻撃に 乗せる・うつと 0', () => {
   const { b } = setup(['yokai_bridge', 'warrior']);
   const [kb, w] = b.allies;
   const foe = b.enemies[0];
@@ -281,7 +281,7 @@ test('第86回 A 架け橋: かばって 受けた ダメージの 半分を た
   // 次の 攻撃の さいしょの 1回に のる → 0 に もどる
   kb.r86aTame = 500;
   const base = act(b, kb, { type: 'attack', target: foe.id });
-  assert.ok(base.lines.some((l) => l.includes('ためた力をのせた')), base.lines.join('/'));
+  assert.ok(base.lines.some((l) => l.includes('ためた力を乗せた')), base.lines.join('/'));
   assert.equal(kb.r86aTame, 0);
   assert.equal(pub(kb).r86aTame, 0);
   // のせた 時の ダメージは のせない 時より 大きい（同じ 乱数）
@@ -335,7 +335,7 @@ test('第86回 A 架け橋: 弱った 仲間を 自動で かばう（8わり）
   assert.equal(covers.length, 1, ev5.lines.join('/'));
 });
 
-test('第86回 A 架け橋: きずなの力（命令できる・HP は へらない・妖怪化や おにの手と 足し算に しない）', () => {
+test('第86回 A 架け橋: きずなの力（命令できる・HP は へらない・妖怪化や 鬼の手と 足し算に しない）', () => {
   const { b } = setup(['yokai_bridge']);
   const kb = b.allies[0];
   const foe = b.enemies[0];
@@ -479,7 +479,7 @@ test('第86回 A 竜神の剣士: 火竜は 4ひき（攻め 2・守り 1・生�
 });
 
 // ───────────── オート ─────────────
-test('第86回 A オート: 前触れに 人と妖怪のきずな・ボスで 自分の 技・ほかの 職業の オートは かわらない', () => {
+test('第86回 A オート: 前触れに 人と妖怪のきずな・ボスで 自分の 技・ほかの 職業の オートは 変わらない', () => {
   const { b } = setup(['yokai_bridge', 'ryujin_kenshi', 'warrior'], { enemies: ['rockman'] });
   const [kb, rs, w] = b.allies;
   const foe = b.enemies[0];

@@ -61,7 +61,7 @@ export function setupTemple(b, opts = {}) {
     const song = opts.song !== undefined ? !!opts.song : heardSongs(opts.allies);
     if (song) {
       b.song = { left: SONG.waves, cut: SONG.cut, now: false };
-      b.emit({ t: 'msg', lines: ['水の守りの歌が、みんなをつつんでいる…', '（大波のいきおいが、やわらぎそうだ）'], fx: { type: 'song' }, dur: 1800 });
+      b.emit({ t: 'msg', lines: ['水の守りの歌が、みんなを包んでいる…', '（大波の勢いが、和らぎそうだ）'], fx: { type: 'song' }, dur: 1800 });
     }
   }
 }
@@ -204,7 +204,7 @@ export function templeEffect(b, c, a, eff, ev, targets) {
       c.reflect = { kind: eff.kind || 'glow' };
       ev.fx = { type: 'reflect', actor: c.id, kind: c.reflect.kind };
       ev.warn = true;
-      ev.lines.push('（今、呪文をとなえると、跳ね返されそうだ…！）');
+      ev.lines.push('（今、呪文を唱えると、跳ね返されそうだ…！）');
       endTurn(b, c, ev);
       ev.upd.push(c);
       return true;
@@ -270,9 +270,9 @@ export function templeDamage(b, c, t, dmg, info, ev) {
   if (b.song?.now && c.side === 'enemy' && t.side === 'ally' && ev.ability === WAVE) {
     if (!ev.songLine) {
       ev.songLine = true;
-      ev.lines.push('水の守りの歌が、大波のいきおいをやわらげた！');
+      ev.lines.push('水の守りの歌が、大波の勢いを和らげた！');
       ev.song = true;
-      if (b.song.left <= 0) (ev.postLines = ev.postLines || []).push('（水の守りの歌は、しずかに消えていった…）');
+      if (b.song.left <= 0) (ev.postLines = ev.postLines || []).push('（水の守りの歌は、静かに消えていった…）');
     }
     return Math.max(1, Math.round(dmg * b.song.cut));
   }
@@ -372,7 +372,7 @@ function prisonStart(b, c, eff, ev, targets) {
     t.atb = 0;
   }
   ev.joined = (ev.joined || []).concat(pub(p));
-  ev.lines.push(`${t.name}は、水のろうにとじこめられた！`, '（ろうを攻撃してこわせば、早く助け出せそうだ…！）');
+  ev.lines.push(`${t.name}は、水のろうに閉じ込められた！`, '（ろうを攻撃してこわせば、早く助け出せそうだ…！）');
   ev.fx = { type: 'prison', actor: c.id, targets: [t.id], prison: p.id };
   ev.warn = true;
   ev.upd.push(t, p);

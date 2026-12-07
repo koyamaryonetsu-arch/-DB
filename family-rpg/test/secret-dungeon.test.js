@@ -231,7 +231,7 @@ test('階の 形: 同じ 階は いつも 同じ形（家族みんな）。ど�
 });
 
 // ───────────── 下りる・強さ ─────────────
-test('下りる: 階段を ふむと 次の 階へ。記録が のびる。上り階段は ふさがっている', async () => {
+test('下りる: 階段を ふむと 次の 階へ。記録が 伸びる。上り階段は ふさがっている', async () => {
   const { bot, c } = await hero(21);
   await onFloor(bot, 1);
   for (let f = 1; f < 4; f++) {
@@ -322,7 +322,7 @@ test('魔物は 仲間に ならない（秘密のダンジョンの 中だけ�
 });
 
 // ───────────── 糸・羽・ルーラ ─────────────
-test('帰り道の羽・ルーラは 使えない（道具も MPも へらない）。みちびきの糸は 入口の 広間へ（第79回）', async () => {
+test('帰り道の羽・ルーラは 使えない（道具も MPも へらない）。導きの糸は 入口の 広間へ（第79回）', async () => {
   const { bot, c } = await hero(41);
   addItem(c, ESCAPE_ITEM, 1);
   addItem(c, 'return_wing', 1);
@@ -340,7 +340,7 @@ test('帰り道の羽・ルーラは 使えない（道具も MPも へらない
     await bot.settle();
     assert.equal(bot.map, sdFloorId(f));
     assert.equal(itemCount(c, 'return_wing'), 1);
-    assert.ok(lastMenu(bot).text.includes('リレミトかみちびきの糸'), lastMenu(bot).text);
+    assert.ok(lastMenu(bot).text.includes('リレミトか導きの糸'), lastMenu(bot).text);
   }
   const rura = Object.keys(ABILITIES).find((id) => ABILITIES[id].effect?.type === 'warp' && ABILITIES[id].field);
   c.abilities = [...new Set([...(c.abilities || []), rura])];
@@ -377,7 +377,7 @@ test('5階ごとの ごほうび: 初めて 着いた 時は 大きな ごほう
   // もう一度 開けても からっぽ（同じ ちょうせん）
   from = bot.msgs.length;
   await talkTo(bot, 'sd_chest');
-  assert.ok(sayTexts(bot, from).some((t) => t.includes('からっぽ')));
+  assert.ok(sayTexts(bot, from).some((t) => t.includes('空っぽ')));
   assert.equal(c.gold, g0 + gold(5));
   // 次の ちょうせん: 小さな ごほうび（1つ）
   c.sd.run = { f: 5, took: [] };
@@ -399,7 +399,7 @@ test('5階ごとの ごほうび: 初めて 着いた 時は 大きな ごほう
   assert.ok(!MAPS[bot.map].npcs.some((n) => n.id === 'sd_spring'));
 });
 
-test('休み所: 「地上へもどる」で 入口の 広間へ（記録は のこる）。「先へ進む」で 次の 階。10階ごとの 番人を たおすと 下へ', async () => {
+test('休み所: 「地上へもどる」で 入口の 広間へ（記録は 残る）。「先へ進む」で 次の 階。10階ごとの 番人を 倒すと 下へ', async () => {
   const { bot, c } = await hero(61);
   c.sd = { best: 5, got: [], tries: 1 };
   await onFloor(bot, 5);
@@ -417,7 +417,7 @@ test('休み所: 「地上へもどる」で 入口の 広間へ（記録は の
   await talkTo(bot, 'sd_keeper');
   assert.equal(bot.map, SD_GATE);
   assert.equal(c.sd.run, undefined);
-  assert.equal(c.sd.best, 6, '記録は のこる');
+  assert.equal(c.sd.best, 6, '記録は 残る');
   // 10階の 番人（たおすと 11階へ）
   await onFloor(bot, 10);
   const from = bot.msgs.length;
@@ -429,7 +429,7 @@ test('休み所: 「地上へもどる」で 入口の 広間へ（記録は の
 });
 
 // ───────────── 全滅 ─────────────
-test('全滅: 入口の 広間で 目を覚ます。お金は へらない。記録は のこる', async () => {
+test('全滅: 入口の 広間で 目を覚ます。お金は へらない。記録は 残る', async () => {
   const { world, bot, c } = await hero(71, { level: 1 });
   c.gold = 1234;
   c.sd = { best: 19, got: [5, 10, 15], tries: 3 };
@@ -439,7 +439,7 @@ test('全滅: 入口の 広間で 目を覚ます。お金は へらない。記
   assert.equal(bot.map, SD_GATE);
   assert.equal(c.gold, 1234, 'お金は へらない');
   assert.ok(c.hp > 0);
-  assert.equal(c.sd.best, 19, '記録は のこる（全滅しても へらない）');
+  assert.equal(c.sd.best, 19, '記録は 残る（全滅しても へらない）');
   assert.equal(c.sd.run, undefined);
   assert.ok(bot.battles.at(-1).lines.some((l) => l.includes('お金はへらない')));
   assert.ok(toasts(bot).some((t) => t.includes('入口で目を覚ました')));
@@ -448,7 +448,7 @@ test('全滅: 入口の 広間で 目を覚ます。お金は へらない。記
 });
 
 // ───────────── 家族の パーティー ─────────────
-test('家族の パーティー: いっしょに 入って 下りると みんなに 記録（いっしょに いた 家族の 名前も）。途中から 来た 人は 記録に ならない', { timeout: 120000 }, async () => {
+test('家族の パーティー: 一緒に 入って 下りると みんなに 記録（一緒に いた 家族の 名前も）。途中から 来た 人は 記録に ならない', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(81), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');
@@ -480,7 +480,7 @@ test('家族の パーティー: いっしょに 入って 下りると みん�
   await stepOn(papa, GATE_DOWN.x, GATE_DOWN.y);
   await yui.settle();
   assert.equal(sdFloorOf(papa.map), 1);
-  assert.equal(yui.map, papa.map, 'はなれていても 同じ 広間なら いっしょ（おなじ seed の 階）');
+  assert.equal(yui.map, papa.map, '離れていても 同じ 広間なら 一緒（おなじ seed の 階）');
   // 2階・3階へ（ユイが 階段を ふんでも みんなで）
   await goDown(papa);
   await yui.settle();
@@ -538,7 +538,7 @@ test('記録の 板: 深い じゅん（同じ 階なら 先に 着いた 人）
   assert.deepEqual(rows.map((r) => [r.rank, r.name, r.best]), [[1, 'パパ', 30], [2, 'ユウ', 12], [3, 'ママ', 12]]);
   const many = Object.fromEntries(Array.from({ length: 15 }, (_, i) => [`x${i}`, { id: `x${i}`, name: `x${i}`, sd: { best: i + 1, at: i } }]));
   assert.equal(sdBoardRows(many).length, 10, '上位 10人');
-  assert.ok(sdRecordText({ best: 12, at: new Date(2026, 9, 9).getTime(), with: ['ユウ'] }).includes('地下12階（10月9日・ユウといっしょ）'));
+  assert.ok(sdRecordText({ best: 12, at: new Date(2026, 9, 9).getTime(), with: ['ユウ'] }).includes('地下12階（10月9日・ユウと一緒）'));
   assert.equal(sdRecordText({ best: 0 }), 'まだ記録がない');
   // 板を 見る（ひとりの サイト: 自分の キャラたち）
   const { world, bot, c } = await hero(91);
@@ -546,7 +546,7 @@ test('記録の 板: 深い じゅん（同じ 階なら 先に 着いた 人）
   await place(bot, SD_GATE, GATE_ARRIVE.x, GATE_ARRIVE.y);
   await talkTo(bot, 'sd_board');
   const ui = bot.msgs.filter((m) => m.t === 'script').flatMap((m) => m.steps).find((s) => s[0] === 'ui' && s[1] === 'sdBoard');
-  assert.ok(ui, '板の まど');
+  assert.ok(ui, '板の 窓');
   assert.equal(ui[2].offline, true);
   assert.deepEqual(ui[2].rows.map((r) => r.name), [c.name]);
   assert.equal(ui[2].me.best, 7);
@@ -559,7 +559,7 @@ test('記録の 板: 深い じゅん（同じ 階なら 先に 着いた 人）
 });
 
 // ───────────── セーブ ─────────────
-test('セーブ: 古い セーブも 読める・こわれた 記録は ととのえる・家族サーバーと 合わせる・ログインしなおし', async () => {
+test('セーブ: 古い セーブも 読める・こわれた 記録は 整える・家族サーバーと 合わせる・ログインしなおし', async () => {
   const old = { version: 3, characters: { a: { id: 'a', name: 'むかし', level: 3, flags: {}, items: [], equip: {} } } };
   const up = upgradeSave(old);
   assert.equal(up.data.characters.a.sd, undefined, '記録の ない セーブも 読める');
@@ -570,7 +570,7 @@ test('セーブ: 古い セーブも 読める・こわれた 記録は とと�
   assert.deepEqual(bad.sd, { best: 12, with: ['ママ'], got: [5, 10], tries: 0, save: 10, run: { f: 3, took: [5], mid: true } });
   const once = JSON.stringify(bad.sd);
   repairChar(bad);
-  assert.equal(JSON.stringify(bad.sd), once, '何回 ととのえても 同じ');
+  assert.equal(JSON.stringify(bad.sd), once, '何回 整えても 同じ');
   const broken = { id: 'c', name: 'x', flags: {}, items: [], equip: {}, sd: 'abc' };
   repairChar(broken);
   assert.equal(broken.sd, undefined);

@@ -46,13 +46,13 @@ async function altarTalk(run) {
   const c = run.init.char;
   const n = ballsHeld(c);
   if (n < DRAGON_BALLS.length) {
-    const steps = [note('石の祭壇だ。\n7つのくぼみのまわりに、長い竜がまきついた絵がきざまれている。')];
-    steps.push(note(n ? `${c.name}の持っているドラゴンボールが、${n}つ、かすかに光った。\n（ドラゴンボール ${n}/7）` : '「7つの玉をそろえし者の、ねがいを1つかなえる」と書いてある。'));
+    const steps = [note('石の祭壇だ。\n7つのくぼみの周りに、長い竜がまきついた絵が刻まれている。')];
+    steps.push(note(n ? `${c.name}の持っているドラゴンボールが、${n}つ、かすかに光った。\n（ドラゴンボール ${n}/7）` : '「7つの玉をそろえし者の、願いを1つかなえる」と書いてある。'));
     const left = wishWaitLeft(c, run.world.now());
     if (left > 0) steps.push(note(`ドラゴンボールは、石になってねむっている。\nまた集められるのは、${wishWaitDays(left)}日くらいあとだ。`));
     else if (hasRadar(c)) {
       const areas = radarAreas(c);
-      if (areas.length) steps.push(['sfx', 'cursor'], note(`ドラゴンレーダーが、ピコピコと鳴った！\nまだ見つけていない玉は…\n${areas.join('・')}のあたりだ。`));
+      if (areas.length) steps.push(['sfx', 'cursor'], note(`ドラゴンレーダーが、ピコピコと鳴った！\nまだ見つけていない玉は…\n${areas.join('・')}の辺りだ。`));
     }
     return run.runSteps(steps);
   }
@@ -60,7 +60,7 @@ async function altarTalk(run) {
     note('石の祭壇だ。\n7つのくぼみに、ドラゴンボールが、一斉に光り始めた！'),
     ['choice', 'シェンロンをよびますか？', ['よぶ', 'やめる'], [
       [['call', summon]],
-      [note('ドラゴンボールの光が、しずかに消えた。')],
+      [note('ドラゴンボールの光が、静かに消えた。')],
     ]],
   ]);
 }
@@ -70,11 +70,11 @@ async function summon(run) {
   const actor = { sprite: 'r88_shenron', x: SHENRON.x + 0.5, y: SHENRON.y - 1.6, dir: 'down' };
   await run.runSteps([
     ['bgm', null], ['night', true], ['sfx', 'rumble'], ['shake'],
-    note('「いでよ、シェンロン！そして、ねがいをかなえたまえ！」\n空が、みるみる暗くなっていく…！'),
+    note('「いでよ、シェンロン！そして、願いをかなえたまえ！」\n空が、みるみる暗くなっていく…！'),
     ['look', SHENRON.x + 0.5, SHENRON.y - 1.5], ['flash'], ['sfx', 'thunder'],
     ['actor', 'r88_shenron', actor],
     ['bgm', 'boss'],
-    ['say', SHENRON_NAME, 'さあ、ねがいを言え。\nどんなねがいも1つだけかなえてやろう…。'],
+    ['say', SHENRON_NAME, 'さあ、願いを言え。\nどんなねがいも1つだけかなえてやろう…。'],
   ]);
   return pickWork(run);
 }
@@ -99,9 +99,9 @@ async function pickWork(run) {
     return `${workName(w)}の名品 ${list.length}こ（持っている ${got}こ）`;
   });
   return run.runSteps([
-    ['choice', 'どの物語の品をねがう？', [...opts, 'やめる'], [
+    ['choice', 'どの物語の品を願う？', [...opts, 'やめる'], [
       ...works.map((w) => [['call', (r) => pickItem(r, w)]]),
-      [...farewell('ねがいはないのか…。では、さらばだ。'), note('ドラゴンボールは、祭壇の上にのこっている。')],
+      [...farewell('ねがいはないのか…。では、さらばだ。'), note('ドラゴンボールは、祭壇の上に残っている。')],
     ], [...info, 'ねがいをやめる（ドラゴンボールはなくならない）']],
   ]);
 }
@@ -114,10 +114,10 @@ async function pickItem(run, work) {
   const opts = list.map((id) => `${ITEMS[id].name}${own.has(id) ? '（持っている）' : ''}`);
   const info = list.map((id) => ITEMS[id].desc || '');
   return run.runSteps([
-    ['choice', `${workName(work)}の、どの品をねがう？`, [...opts, 'もどる'], [
+    ['choice', `${workName(work)}の、どの品を願う？`, [...opts, 'もどる'], [
       ...list.map((id) => [['call', (r) => wish(r, id)]]),
       [['call', pickWork]],
-    ], [...info, '物語をえらびなおす']],
+    ], [...info, '物語を選びなおす']],
   ]);
 }
 
@@ -135,7 +135,7 @@ async function wish(run, id) {
     ['sfx', 'key'], ['flash'],
     note(`${c.name}は、${ITEMS[id].name}を手に入れた！`),
     ...farewell('ねがいはかなえてやった。\nでは、さらばだ…。'),
-    note(`7つのドラゴンボールは、空高く舞い上がり、\n世界のあちこちへとびちっていった…。\n（${WISH_WAIT_DAYS}日たつと、また宝箱から見つかる）`),
+    note(`7つのドラゴンボールは、空高く舞い上がり、\n世界のあちこちへ飛び散っていった…。\n（${WISH_WAIT_DAYS}日たつと、また宝箱から見つかる）`),
   ]);
 }
 

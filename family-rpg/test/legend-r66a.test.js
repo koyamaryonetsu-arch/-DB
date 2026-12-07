@@ -93,7 +93,7 @@ const runUntilAct = (b, id) => {
 };
 
 // ───────────── 職業の 木 ─────────────
-test('第66回 A の 職業: 4つの 伝説の職業（tier 3）・ならび・うわさ・文字・乗り物', () => {
+test('第66回 A の 職業: 4つの 伝説の職業（tier 3）・並び・うわさ・文字・乗り物', () => {
   assert.deepEqual(LEGEND_R66A_ORDER, NEW);
   assert.deepEqual(Object.keys(LEGEND_R66A_JOBS).sort(), [...NEW].sort());
   for (const id of NEW) {
@@ -128,13 +128,13 @@ test('第66回 A の 職業: 4つの 伝説の職業（tier 3）・ならび・�
   for (const f of ['jobs-legend-r66a.js', 'abilities-r66a.js', 'hirameki-r66a.js', 'battle-r66a.js', 'battlefx-r66a.js']) assert.ok(files.some((p) => p.endsWith(f)), f);
 });
 
-test('第66回 A の 職業: なれる 順番（もとの 超級職を 1つ きわめると うわさ・全部〈と ほかの 超級職 1つ〉で なれる）', () => {
+test('第66回 A の 職業: なれる 順番（もとの 超級職を 1つ 極めると うわさ・全部〈と ほかの 超級職 1つ〉で なれる）', () => {
   for (const id of NEW) {
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
     const [, from, sup] = TREE[id];
-    assert.equal(jobKnown(c, id), false, `${id} は はじめ ひみつ`);
+    assert.equal(jobKnown(c, id), false, `${id} は はじめ 秘密`);
     master(c, from[0]);
-    assert.equal(jobKnown(c, id), true, `${from[0]} を きわめると うわさ`);
+    assert.equal(jobKnown(c, id), true, `${from[0]} を 極めると うわさ`);
     assert.equal(jobUnlocked(c, id), false);
     if (from.length > 1) {
       // 2つの 超級職: ほかの 超級職では かわりに ならない
@@ -244,7 +244,7 @@ test('第66回 A の 技: 7こ・Lv10 が 一番 MP・看板の 技・攻撃技�
   assert.ok(partsOf(ABILITIES.sennen_mage_sig.effect).some((p) => p.type === 'magic' && p.element === 'void'));
 });
 
-test('第66回 A の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第66回 A の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -274,7 +274,7 @@ test('第66回 A の 技は 全部 たたかいで 使えて、攻撃技は ダ�
   }
 });
 
-test('第66回 A: 仲間の 魔物と いっしょの 技（monPal）は 仲間の 魔物が 多いほど 強い（3体まで）', () => {
+test('第66回 A: 仲間の 魔物と 一緒の 技（monPal）は 仲間の 魔物が 多いほど 強い（3体まで）', () => {
   const dmgOf = (mons, id = 'pk_issho', seed = 3) => {
     const { b, me, m } = setup('poke_master', { seed, enemies: ['rockman'] });
     // もう1人の 仲間を 魔物に する（mons: 0 か 1）
@@ -289,9 +289,9 @@ test('第66回 A: 仲間の 魔物と いっしょの 技（monPal）は 仲間�
   for (let s = 1; s <= 6; s++) { w0 += dmgOf(0, 'pk_issho', s).dmg; w1 += dmgOf(1, 'pk_issho', s).dmg; }
   assert.ok(w1 > w0 * 1.12, `魔物 1体で 強く なる ${w0} → ${w1}`);
   const one = dmgOf(1);
-  assert.ok(one.act.lines.some((l) => l.includes('仲間の魔物1体も、いっしょに攻撃！')));
+  assert.ok(one.act.lines.some((l) => l.includes('仲間の魔物1体も、一緒に攻撃！')));
   for (const l of one.act.lines) textOk(l, 'monPal');
-  assert.ok(!dmgOf(0).act.lines.some((l) => l.includes('仲間の魔物')), '魔物が いない ときは ふつう');
+  assert.ok(!dmgOf(0).act.lines.some((l) => l.includes('仲間の魔物')), '魔物が いない ときは 普通');
   // 数の しき（自分は 数えない・たおれた 魔物は 数えない・3体まで）
   const { b, me, m } = setup('poke_master');
   m.mon = 'slime';
@@ -305,7 +305,7 @@ test('第66回 A: 仲間の 魔物と いっしょの 技（monPal）は 仲間�
   assert.equal(MONPAL_MAX, 3);
   assert.equal(monPalsOf(null, me), 0);
   // 看板の 技も 魔物と いっしょ
-  assert.ok(dmgOf(1, 'poke_master_sig').act.lines.some((l) => l.includes('いっしょに攻撃')));
+  assert.ok(dmgOf(1, 'poke_master_sig').act.lines.some((l) => l.includes('一緒に攻撃')));
   // battle.js の つなぎ（足すだけ）
   const src = readFileSync(new URL('../public/js/shared/battle.js', import.meta.url), 'utf8');
   assert.match(src, /if \(eff\.monPal\) \{ r66aMonPal\(this, c, a, cmd, ev, powMult, targets\); break; \}/);
@@ -380,7 +380,7 @@ test('第66回 A の 職業: タグで 合体技に 入れる（3つ 以上）�
     assert.ok(Array.isArray(adj) && adj.length === 3 && adj.every((v) => v >= 0.3 && v <= 4), `${j}: ${adj}`);
     assert.ok(phantomSkills(j).length >= 4, `${j}: まぼろしの 技`);
     textOk(TRIAL_WORDS[j], j);
-    assert.ok(TRIAL_WORDS[j].length <= 32, `${j}: みじかく`);
+    assert.ok(TRIAL_WORDS[j].length <= 32, `${j}: 短く`);
     textOk(masterName(j), j);
     assert.ok(!SCARY.test(TRIAL_WORDS[j]), j);
     // 転職の ひとこと（男の子 むけは ない）
@@ -425,7 +425,7 @@ test('第66回 A の 絵: 4つの 職業（男女・4方向・はみ出さない
         }
       }
     }
-    assert.equal(masc33(job, false), null, '男の子も おなじ すがた');
+    assert.equal(masc33(job, false), null, '男の子も おなじ 姿');
   }
   const Lk = { cloth: '#3f7fd0', skin: 0 };
   // 守りの神: 白金の よろい・白い マント・白い はね・金の きらきら・金の つばさの かぶと

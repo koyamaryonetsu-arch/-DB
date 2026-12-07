@@ -26,7 +26,7 @@ if (typeof document !== 'undefined' && !document.getElementById('r85b-ryu-css'))
 export function r85bMarks(a) {
   const out = [];
   if (!a?.alive) return out;
-  if (a.r85bMadoka) out.push({ text: `けっかい${a.r85bMadoka}`, cls: 'up' });
+  if (a.r85bMadoka) out.push({ text: `結界${a.r85bMadoka}`, cls: 'up' });
   if (a.r85bRui) out.push({ text: `かげろう${a.r85bRui}`, cls: 'up' });
   return out;
 }

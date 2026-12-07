@@ -48,7 +48,7 @@ test('さいきょう装備の 見こみ: 何が 何に 変わるか・強さの
   assert.deepEqual(bestEquipPlan([{ key: 'self', char: me }], me), []);
 });
 
-test('さいきょう装備の 見こみ: 1つしか ない 物は 先の 人。はずした 物は 次の 人が 使える', () => {
+test('さいきょう装備の 見こみ: 1つしか ない 物は 先の 人。外した 物は 次の 人が 使える', () => {
   const a = { name: 'A', job: 'warrior', level: 20, jobs: {}, equip: { weapon: 'bronze_sword' }, seeds: {} };
   const b = { name: 'B', job: 'warrior', level: 20, jobs: {}, equip: { weapon: 'wood_sword' }, seeds: {} };
   const bag = { items: [{ id: 'iron_sword', n: 1 }] };
@@ -57,7 +57,7 @@ test('さいきょう装備の 見こみ: 1つしか ない 物は 先の 人。
   assert.deepEqual(bag.items, [{ id: 'iron_sword', n: 1 }], 'ふくろは かわらない');
 });
 
-test('さいきょう装備: 見こみの とおりに 装備される（クライアントに とどく 情報で 計算しても おなじ）', async () => {
+test('さいきょう装備: 見こみの とおりに 装備される（クライアントに 届く 情報で 計算しても おなじ）', async () => {
   const { world, bot, s } = await hero('warrior');
   recruitNpc(world, s, 'npc_gard', { force: true });
   recruitNpc(world, s, 'npc_mina', { force: true });
@@ -105,7 +105,7 @@ test('みんなさいきょう装備: 馬車の 仲間も 装備する（戦う 
   const meC = bot.char;
   const asChar = (x) => ({ name: x.name, level: x.level, job: x.job, jobs: x.jobs || {}, equip: x.equip || {}, seeds: x.seeds || {}, species: x.species || undefined, plus: x.plus || 0, bonus: x.bonus || undefined });
   const mine = (list) => (list || []).filter((x) => x.owner === meC.id && x.kind !== 'family').map((x) => ({ key: x.key, char: asChar(x) }));
-  assert.equal(mine(bot.party.wagon).length, 2, 'クライアントにも 馬車の 仲間が とどいている');
+  assert.equal(mine(bot.party.wagon).length, 2, 'クライアントにも 馬車の 仲間が 届いている');
   const team = bestTeamOrder({ key: 'self', char: meC }, mine(bot.party.supports), mine(bot.party.wagon), meC.selfPos);
   assert.deepEqual(team.map((m) => m.key), ['self', 'npc_gard', 'npc_mina', 'npc_poporo', 'npc_rin', 'npc_tina']);
   const plan = bestEquipPlan(team, meC);
@@ -144,7 +144,7 @@ test('装備で 変わる 強さ: 上がる ものも 下がる ものも 色つ
 // ───── 装備を えらぶ まど（メニューの「装備」→ 部位）: 装備できる 物だけ・入手順／強さ順 ─────
 const mkChar = (job, extra = {}) => ({ name: job, job, level: 20, jobs: {}, equip: { weapon: null, armor: 'cloth', shield: null, head: null, acc: null }, seeds: {}, ...extra });
 
-test('装備を えらぶ まど: その 人が 装備できる 物だけ（職業の 武器・よろい・たて・かぶと、魔物の しゅぞく）', () => {
+test('装備を 選ぶ 窓: その 人が 装備できる 物だけ（職業の 武器・よろい・たて・かぶと、魔物の しゅぞく）', () => {
   const bag = { items: [
     { id: 'iron_sword', n: 1 }, { id: 'oak_staff', n: 2 }, { id: 'iron_axe', n: 1 }, { id: 'iron_claw', n: 1 }, { id: 'herb', n: 5 },
     { id: 'iron_armor', n: 1 }, { id: 'wizard_robe', n: 1 }, { id: 'martial_gi', n: 1 }, { id: 'travel_clothes', n: 1 },
@@ -176,7 +176,7 @@ test('装備を えらぶ まど: その 人が 装備できる 物だけ（職�
   assert.deepEqual(ids(slime, 'weapon', others), []);
 });
 
-test('装備を えらぶ まど: 入手順は 袋の じゅん、強さ順は みんなさいきょう装備と おなじ くらべかた（一番 上が さいきょう装備の 物）', () => {
+test('装備を 選ぶ 窓: 入手順は 袋の じゅん、強さ順は みんなさいきょう装備と おなじ 比べかた（一番 上が さいきょう装備の 物）', () => {
   assert.deepEqual(GEAR_SORTS, { got: '入手順', power: '強さ順' });
   // 戦士の 武器: 攻撃力の 高い じゅん
   const w = mkChar('warrior', { equip: { weapon: 'wood_sword', armor: 'cloth' } });

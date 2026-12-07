@@ -16,7 +16,7 @@ export const JOB8_ABILITIES = {
   rr_battou: {
     name: '抜刀術', kana: 'ばっとうじゅつ', kind: 'skill', job: 'rurouni', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.5, critBonus: 0.1 },
-    desc: 'さやから目にもとまらぬ速さで刀をぬき、敵1体を打つ。会心が少し出やすい。', cast: '{a}は、目にもとまらぬ速さで刀をぬいた！', anim: 'slash_fast',
+    desc: 'さやから目にも止まらぬ速さで刀をぬき、敵1体を打つ。会心が少し出やすい。', cast: '{a}は、目にも止まらぬ速さで刀をぬいた！', anim: 'slash_fast',
   },
   rr_oro: {
     name: 'おろ？', kana: 'おろ', kind: 'skill', job: 'rurouni', mp: 2, target: 'self', role: 'sup',
@@ -74,12 +74,12 @@ export const JOB8_ABILITIES = {
         { type: 'status', status: 'confuse', chance: 0.3, turns: [1, 2] },
       ],
     },
-    desc: 'さやに刀をはげしくおさめて、するどい音をひびかせる。敵全体の動きが止まったり、混乱したりする。', cast: '{a}は、刀をさやへはげしくおさめた！キイイン！', anim: 'warcry',
+    desc: 'さやに刀を激しくおさめて、するどい音をひびかせる。敵全体の動きが止まったり、混乱したりする。', cast: '{a}は、刀をさやへ激しくおさめた！キイイン！', anim: 'warcry',
   },
   hitokiri_sig: {
     name: '竜巣閃', kana: 'りゅうそうせん', kind: 'skill', job: 'hitokiri', mp: 14, target: 'enemies',
     effect: { type: 'phys', mult: 0.7, hits: 6, random: true },
-    desc: '目にもとまらぬ速さで、何度も切りつける。敵にランダムで6回当たる。', cast: '{a}の飛天御剣流！竜巣閃！', anim: 'hitokiri_sig',
+    desc: '目にも止まらぬ速さで、何度も切りつける。敵にランダムで6回当たる。', cast: '{a}の飛天御剣流！竜巣閃！', anim: 'hitokiri_sig',
   },
 
   // ───────────── ひ村ばっ刀さい（超級職。人斬りばっ刀さいを きわめる） ─────────────
@@ -91,7 +91,7 @@ export const JOB8_ABILITIES = {
   hm_fusatsu: {
     name: '不殺のちかい', kana: 'ふさつのちかい', kind: 'skill', job: 'himura', mp: 10, target: 'allies', role: 'sup',
     effect: { type: 'buff', stat: 'def', mult: 1.35, dur: 40 },
-    desc: '「もう、だれもきずつけさせない」と、心にちかう。仲間全員の守備力が上がる。', cast: '{a}「仲間は、せっしゃが守るでござる」', anim: 'guard',
+    desc: '「もう、だれも傷つけさせない」と、心にちかう。仲間全員の守備力が上がる。', cast: '{a}「仲間は、せっしゃが守るでござる」', anim: 'guard',
   },
   hm_arashi: {
     name: '竜巻閃・嵐', kana: 'りゅうかんせんあらし', kind: 'skill', job: 'himura', mp: 10, target: 'group',
@@ -111,7 +111,7 @@ export const JOB8_ABILITIES = {
   himura_sig: {
     name: '九頭竜閃', kana: 'くずりゅうせん', kind: 'skill', job: 'himura', mp: 28, target: 'enemy',
     effect: { type: 'phys', mult: 0.44, hits: 9 },
-    desc: '9つの方向から、同時に打ちこむ飛天御剣流の大技。敵1体を9回切る。', cast: '{a}の飛天御剣流！九頭竜閃！', anim: 'himura_sig',
+    desc: '9つの方向から、同時に打ち込む飛天御剣流の大技。敵1体を9回切る。', cast: '{a}の飛天御剣流！九頭竜閃！', anim: 'himura_sig',
   },
 
   // ───────────── 飛天御剣流けい承者（伝説の職業。ひ村ばっ刀さい＋ほかの 超級職 1つ） ─────────────
@@ -144,11 +144,11 @@ export const JOB8_ABILITIES = {
         { type: 'debuff', stat: 'agi', mult: 0.8, dur: 40, chance: 0.7 },
       ],
     },
-    desc: '敵の動きを、すべて先読みする。敵全体の守備力と素早さが下がる。', cast: '{a}には、敵の次の動きが見えている…', anim: 'debuff',
+    desc: '敵の動きを、全て先読みする。敵全体の守備力と素早さが下がる。', cast: '{a}には、敵の次の動きが見えている…', anim: 'debuff',
   },
   hiten_sig: {
     name: '天かける竜のひらめき', kana: 'あまかけるりゅうのひらめき', kind: 'skill', job: 'hiten', mp: 36, target: 'enemies',
     effect: { type: 'phys', mult: 1.6, hits: 2, critBonus: 0.2, ignoreDef: 0.2 },
-    desc: '飛天御剣流の奥義。神速をこえる抜刀で真空を生み、すいよせた敵全体を2回切る。守りの固い敵にも効き、会心も出やすい。', cast: '{a}の飛天御剣流、奥義！天かける竜のひらめき！', anim: 'hiten_sig',
+    desc: '飛天御剣流の奥義。神速を超える抜刀で真空を生み、すいよせた敵全体を2回切る。守りの固い敵にも効き、会心も出やすい。', cast: '{a}の飛天御剣流、奥義！天かける竜のひらめき！', anim: 'hiten_sig',
   },
 };

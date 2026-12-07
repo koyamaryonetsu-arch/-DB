@@ -36,7 +36,7 @@ export const reachFor = (c) => (c?.side === 'ally' && c.gearReach) || null;
 export const falloffCat = (c, reach) => (reachFor(c) ? (reach === 'group' ? 'whip' : 'boomerang') : c.weaponCat);
 // 何体にも あたる ふつうの 攻撃の ことば
 export function multiAttackLine(c, reach) {
-  if (reachFor(c)) return reach === 'enemies' ? `${c.name}の攻撃が、敵全体にとどいた！` : `${c.name}の攻撃が、遠くまでとどいた！`;
+  if (reachFor(c)) return reach === 'enemies' ? `${c.name}の攻撃が、敵全体に届いた！` : `${c.name}の攻撃が、遠くまで届いた！`;
   return reach === 'enemies' ? `${c.name}はブーメランを投げた！` : `${c.name}はムチをふるった！`;
 }
 
@@ -124,7 +124,7 @@ export function r88Endure(b, t, ev) {
   if (!fx && !sash) return false;
   t.r88Endured = true;
   t.hp = 1;
-  ev.lines.push(`${t.name}は、たおれそうになった…`, sash ? `${t.name}は、きあいのタスキでもちこたえた！` : `${t.name}は、ふんばった！`);
+  ev.lines.push(`${t.name}は、倒れそうになった…`, sash ? `${t.name}は、きあいのタスキでもちこたえた！` : `${t.name}は、ふんばった！`);
   (ev.results = ev.results || []).push({ id: t.id, heal: 0, endure: true });
   if (!ev.upd.includes(t)) ev.upd.push(t);
   ev.r88Endure = t.id;
@@ -174,7 +174,7 @@ export function r88StatusBlock(b, c, t, eff, ev) {
     return true;
   }
   if (eff?.noBoss && t?.boss) {
-    ev.lines.push(`しかし${t.name}には、のりうつれなかった！`);
+    ev.lines.push(`しかし${t.name}には、乗り移れなかった！`);
     return true;
   }
   return false;

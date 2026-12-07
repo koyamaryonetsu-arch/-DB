@@ -51,7 +51,7 @@ test('品の look（GEAR_LOOK）: ある 品で、その 武器種で 使える 
   }
 });
 
-test('すべての 武器と 盾が 正しい 形に なる（絵の がわも おなじ 形）・どの 形も 1つ以上の 品が 使う', () => {
+test('全ての 武器と 盾が 正しい 形に なる（絵の がわも おなじ 形）・どの 形も 1つ以上の 品が 使う', () => {
   const used = new Set();
   for (const id of weapons) {
     const it = ITEMS[id];
@@ -75,12 +75,12 @@ test('すべての 武器と 盾が 正しい 形に なる（絵の がわも �
   for (const lk of SHIELD_LOOKS) assert.ok(used.has(`shield:${lk}`), `shield:${lk} を 使う 品が ない`);
 });
 
-test('look の ない 品（これから ふえる 品）は 名前と ランクで 自動で きまる', () => {
+test('look の ない 品（これから 増える 品）は 名前と ランクで 自動で 決まる', () => {
   const W = (cat, name, rank) => lookOfWeapon({ type: 'weapon', cat, name, rank });
   assert.equal(W('sword', '炎の大剣', 7), 'flame');
   assert.equal(W('sword', '聖なる剣', 9), 'holy');
-  assert.equal(W('sword', 'ふつうの剣', 3), 'broad');
-  assert.equal(W('sword', 'ふつうの剣', 8), 'great');
+  assert.equal(W('sword', '普通の剣', 3), 'broad');
+  assert.equal(W('sword', '普通の剣', 8), 'great');
   assert.equal(W('axe', '雷のハンマー', 6), 'hammer');
   assert.equal(W('spear', '海のトライデント', 6), 'trident');
   assert.equal(W('staff', '星のロッド', 6), 'star');
@@ -180,7 +180,7 @@ test('★4・★5 の 品は かざり（宝石・光の すじ・きらめき�
   assert.ok(diff(paint({ weapon: five }, 'down', 0), paint({ weapon: five }, 'down', 1)) > 0);
 });
 
-test('見た目装備（第23回）で えらんだ 武器・盾も 同じ 形の 絵', () => {
+test('見た目装備（第23回）で 選んだ 武器・盾も 同じ 形の 絵', () => {
   const c = { equip: { weapon: 'iron_sword', armor: 'leather_armor', shield: 'leather_shield', head: null }, lookEquip: { weapon: 'lake_holy_sword', shield: 'yata_mirror' } };
   const eq = shownEquip(c);
   assert.equal(weaponOf(eq.weapon).look, 'holy');

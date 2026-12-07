@@ -19,7 +19,7 @@ function run(b, ms, step = 50) {
   return out;
 }
 
-test('すばやさが 高いほど ゲージが はやく たまる（でも 差は すこしだけ）', () => {
+test('素早さが 高いほど ゲージが はやく たまる（でも 差は 少しだけ）', () => {
   assert.ok(fillTime(60) < fillTime(20));
   assert.ok(fillTime(20) < fillTime(5));
   // 武闘家(はやい) と 戦士(おそい) の こうどう回数を くらべる（はやい ほうが すこし 多い。2倍には ならない）
@@ -60,7 +60,7 @@ test('プレイヤーは ゲージが たまると コマンドを えらべる'
   assert.ok(evs.some((e) => e.t === 'act' && e.id === ready.id));
 });
 
-test('ウェイトモードでは えらんでいる あいだ 時間が とまる', () => {
+test('ウェイトモードでは 選んでいる 間 時間が 止まる', () => {
   const me = char('warrior', 5, 3, 'me');
   const b = new Battle({ rng: makeRng(3), allies: [{ char: me, controller: 's1' }], enemies: ['pururin'], wait: true });
   for (let i = 0; i < 400 && !b.allies[0].ready; i++) b.tick(50);
@@ -70,11 +70,11 @@ test('ウェイトモードでは えらんでいる あいだ 時間が とま�
   assert.equal(b.time, t0);
 });
 
-test('転職すると まえの職業の 呪文は MPが ふえて いりょくが さがる', () => {
+test('転職すると まえの職業の 呪文は MPが 増えて いりょくが さがる', () => {
   const c = char('mage', 5, 3, 'm');
   assert.equal(mpCost(c, 'mera'), 2);
   changeJob(c, 'warrior');
-  assert.ok(learnedAbilities(c).includes('mera'), 'まえの呪文も つかえる');
+  assert.ok(learnedAbilities(c).includes('mera'), 'まえの呪文も 使える');
   const p = penaltyFor(c, 'mera');
   assert.equal(mpCost(c, 'mera'), 3);
   // 魔法使いLv3 の 威力（+8%）× 本職で ない ペナルティ
@@ -93,7 +93,7 @@ test('掛け合わせ技は 技を 覚えただけでは 覚えない（ひら�
   const c = char('monk', 5, 1, 'x');
   changeJob(c, 'priest');
   assert.ok(!learnedAbilities(c).includes('senka'), '覚えただけでは ひらめかない');
-  assert.ok(oldComboUnlocks(c).includes('senka'), 'むかしの きまりでは 閃華裂光拳');
+  assert.ok(oldComboUnlocks(c).includes('senka'), '昔の 決まりでは 閃華裂光拳');
   c.hirameki = ['senka'];
   assert.ok(learnedAbilities(c).includes('senka'), 'ひらめいた 技は 使える');
   const w = char('warrior', 5, 1, 'w');
@@ -104,7 +104,7 @@ test('掛け合わせ技は 技を 覚えただけでは 覚えない（ひら�
   assert.ok(opts.some((o) => o.name === 'メラ大地斬'));
 });
 
-test('魔法剣で 攻撃できる（魔法戦士 だけ。戦士の ままでは つかえない）', () => {
+test('魔法剣で 攻撃できる（魔法戦士 だけ。戦士の ままでは 使えない）', () => {
   const w = char('warrior', 8, 3, 'w');
   changeJob(w, 'mage');
   changeJob(w, 'warrior');
@@ -113,7 +113,7 @@ test('魔法剣で 攻撃できる（魔法戦士 だけ。戦士の ままで�
   fullHeal(w);
   const b0 = new Battle({ rng: makeRng(4), allies: [{ char: w, controller: 's1' }], enemies: ['kobushi'] });
   for (let i = 0; i < 400 && !b0.allies[0].ready; i++) b0.tick(50);
-  assert.equal(b0.command(b0.allies[0].id, { type: 'mahouken', spell: 'mera', skill: 'daichi', target: b0.enemies[0].id }, 's1').ok, false, '戦士の ままでは つかえない');
+  assert.equal(b0.command(b0.allies[0].id, { type: 'mahouken', spell: 'mera', skill: 'daichi', target: b0.enemies[0].id }, 's1').ok, false, '戦士の ままでは 使えない');
   // 戦士と 魔法使いを マスターして 魔法戦士に
   w.jobs.warrior = { lv: 10, b: 999 };
   w.jobs.mage = { lv: 10, b: 999 };
@@ -129,7 +129,7 @@ test('魔法剣で 攻撃できる（魔法戦士 だけ。戦士の ままで�
   assert.ok(act, 'メラ大地斬');
 });
 
-test('ボスの ためこみ（いきを すいこむ）の あとは すぐに 大技が こない', () => {
+test('ボスの ためこみ（いきを 吸い込む）の あとは すぐに 大技が こない', () => {
   const party = ['warrior', 'priest', 'mage', 'monk'].map((j) => char(j, 11, 8, j));
   const b = new Battle({ rng: makeRng(5), allies: party.map((c) => ({ char: c, auto: true, kind: 'support' })), enemies: ['goldoon'], boss: true, canFlee: false });
   const boss = b.enemies[0];
@@ -162,23 +162,23 @@ test('きずな技（前の 版の ミナデインの コマンド）は もう 
   assert.equal(b.command(b.allies[0].id, { type: 'bondJoin' }, 's1').ok, false);
   assert.equal(b.bond, undefined);
   assert.equal('bond' in b.snapshot(), false);
-  assert.equal(b.command(b.allies[0].id, { type: 'attack', target: b.enemies[0].id }, 's1').ok, true, 'ふつうに 続けられる');
+  assert.equal(b.command(b.allies[0].id, { type: 'attack', target: b.enemies[0].id }, 's1').ok, true, '普通に 続けられる');
 });
 
 test('しょうり・ぜんめつの けっか', () => {
-  const strong = char('warrior', 20, 10, 'つよい');
+  const strong = char('warrior', 20, 10, '強い');
   strong.equip.weapon = 'iron_sword';
   let b = new Battle({ rng: makeRng(7), allies: [{ char: strong, auto: true }], enemies: ['pururin'] });
   run(b, 20000);
   assert.equal(b.result.outcome, 'win');
   assert.deepEqual(b.result.killed, ['pururin']);
-  const weak = char('mage', 1, 1, 'よわい');
+  const weak = char('mage', 1, 1, '弱い');
   b = new Battle({ rng: makeRng(8), allies: [{ char: weak, auto: true }], enemies: ['goldoon'], canFlee: false });
   run(b, 60000);
   assert.equal(b.result.outcome, 'lose');
 });
 
-test('レベルアップで 呪文を おぼえる', () => {
+test('レベルアップで 呪文を 覚える', () => {
   const c = newCharacter({ id: 'p', name: 'p', look: {}, job: 'priest' });
   const ups = gainExp(c, 100000);
   assert.ok(c.level > 10);

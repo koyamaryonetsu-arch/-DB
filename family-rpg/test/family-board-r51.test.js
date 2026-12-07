@@ -29,7 +29,7 @@ async function player(world, name, job = 'warrior') {
 const charOf = (world, bot) => world.data.characters[bot.char.id];
 const textOk = (t) => assert.deepEqual(checkText(t), [], t);
 
-test('転職: はじめて なった 職業だけ のる（もどしても のらない）', async () => {
+test('転職: 初めて なった 職業だけ のる（もどしても のらない）', async () => {
   const world = newWorld();
   const papa = await player(world, 'パパ');
   const c = charOf(world, papa);
@@ -80,12 +80,12 @@ test('おなじ 知らせは 1回・200こまで（古い 物から けす）・
   for (let i = 0; i < BOARD_MAX + 10; i++) world.boardPost({ kind: 'job', by: 'ボク', charId: 'b1', job: `j${i}`, title: `ボク${i}`, at: 1000 + i });
   const list = world.data.familyBoard;
   assert.equal(list.length, BOARD_MAX);
-  assert.equal(list[list.length - 1].title, `ボク${BOARD_MAX + 9}`, '新しい 物が のこる');
+  assert.equal(list[list.length - 1].title, `ボク${BOARD_MAX + 9}`, '新しい 物が 残る');
   assert.ok(!list.some((e) => e.title === 'ボク0'), '古い 物から けす');
   assert.equal(new Set(list.map((e) => e.id)).size, list.length, 'id は かさならない');
 });
 
-test('セーブ・ロードで のこる。こわれた 物は 手直し', async () => {
+test('セーブ・ロードで 残る。こわれた 物は 手直し', async () => {
   const world = newWorld();
   const papa = await player(world, 'パパ');
   const c = charOf(world, papa);
@@ -103,7 +103,7 @@ test('セーブ・ロードで のこる。こわれた 物は 手直し', async
 
   // こわれた セーブ
   const bad = JSON.parse(JSON.stringify(saved));
-  bad.familyBoard = [null, 3, { kind: 'job' }, { kind: 'job', title: 'のこる', at: 'x', detail: 7 }, ...Array.from({ length: BOARD_MAX + 3 }, (_, i) => ({ kind: 'job', title: `t${i}`, at: 10 + i }))];
+  bad.familyBoard = [null, 3, { kind: 'job' }, { kind: 'job', title: '残る', at: 'x', detail: 7 }, ...Array.from({ length: BOARD_MAX + 3 }, (_, i) => ({ kind: 'job', title: `t${i}`, at: 10 + i }))];
   bad.characters[c.id].boardSeen = -5;
   const { data } = upgradeSave(bad);
   assert.equal(data.familyBoard.length, BOARD_MAX);
@@ -136,7 +136,7 @@ test('見出しだけ 出す。なりかたは「見る」を おした 物だ�
   assert.equal(rows[1].open, true);
 });
 
-test('のった 時は 遊んでいる 人に とどく。● と 見た 印', async () => {
+test('のった 時は 遊んでいる 人に 届く。● と 見た 印', async () => {
   const world = newWorld();
   const papa = await player(world, 'パパ');
   const mama = await player(world, 'ママ');
@@ -152,7 +152,7 @@ test('のった 時は 遊んでいる 人に とどく。● と 見た 印', a
   const got = mama.msgs.filter((m) => m.t === 'fboardNew');
   assert.equal(got.length, 1, 'ママに とどく');
   assert.equal(got[0].entry.title, 'パパがパラディンになった！');
-  assert.equal(papa.msgs.filter((m) => m.t === 'fboardNew').length, 1, 'パパにも とどく（画面は 自分の 知らせを 知らせない）');
+  assert.equal(papa.msgs.filter((m) => m.t === 'fboardNew').length, 1, 'パパにも 届く（画面は 自分の 知らせを 知らせない）');
 
   // ● : ママには ある・パパ（自分の 知らせ）には ない
   const at = world.data.familyBoard[0].at;
@@ -170,7 +170,7 @@ test('のった 時は 遊んでいる 人に とどく。● と 見た 印', a
   // 見た
   mama.send({ t: 'fboard', action: 'seen', at: at + 5 });
   assert.equal(mc.boardSeen, at + 5);
-  assert.equal(mama.char.boardSeen, at + 5, '自分の キャラも とどく');
+  assert.equal(mama.char.boardSeen, at + 5, '自分の キャラも 届く');
   assert.equal(boardUnread(boardLastFor(world, mc.id), mc), false);
   // 前に もどす・先の 時こくは うけつけない
   mama.send({ t: 'fboard', action: 'seen', at: 1 });
@@ -216,7 +216,7 @@ test('一人モードでも 動く（ブラウザの 中の 世界）', async ()
   assert.equal(res.last, 0, '自分の 知らせだけなら ● なし');
 });
 
-test('戦いの あとで ひらめいた 技・はじめて 使った 合体技が のる（world/battles.js）', { timeout: 60000 }, async () => {
+test('戦いの 後で ひらめいた 技・初めて 使った 合体技が のる（world/battles.js）', { timeout: 60000 }, async () => {
   const world = newWorld();
   const papa = await player(world, 'パパ');
   const c = charOf(world, papa);
@@ -241,7 +241,7 @@ test('戦いの あとで ひらめいた 技・はじめて 使った 合体技
     await tickN(world, 1);
     papa.flushQueue();
   }
-  assert.equal(world.battles.size, 0, '戦いが おわった');
+  assert.equal(world.battles.size, 0, '戦いが 終わった');
   const kinds = world.data.familyBoard.map((e) => `${e.kind}:${e.key}`);
   assert.ok(kinds.includes('dual:dt_minadein'), kinds.join(','));
   assert.ok(c.hirameki.includes('hk_triple_mera'));

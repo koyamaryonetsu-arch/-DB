@@ -67,7 +67,7 @@ import { C11C_SCREEN_ANIMS, C11C_ALLY_FX } from './battle-c11c.js';
 import { C11D_SCREEN_ANIMS, C11D_ALLY_FX } from './battle-c11d.js';
 
 export const MIRROR_ID = 'moon_mirror';
-const MIRROR_INFO = '月の光で、まぼろしの分身をすべて消す。本物は、まぶしくて1回動けなくなる。\n使うと、光がもどるまで少し時間がかかる。';
+const MIRROR_INFO = '月の光で、まぼろしの分身を全て消す。本物は、まぶしくて1回動けなくなる。\n使うと、光がもどるまで少し時間がかかる。';
 
 // 敵が 使うと、がめんの まん中に 大きく 出す 技
 const SCREEN_ANIMS = new Set(['sandstorm', 'sand_vortex', 'sand_spray', 'whale_jump', ...TEMPLE_SCREEN_ANIMS, ...TOWER_SCREEN_ANIMS, ...GAIA_SCREEN_ANIMS, ...NOCTO_SCREEN_ANIMS, ...EARTH_SCREEN_ANIMS, ...FINAL_SCREEN_ANIMS, ...PHANTOM_SCREEN_ANIMS, ...CH6_SCREEN_ANIMS, ...ROAD_SCREEN_ANIMS, ...TOKEI_SCREEN_ANIMS, ...TOKEI6_SCREEN_ANIMS, ...C7_SCREEN_ANIMS, ...C7S_SCREEN_ANIMS, ...C7I_SCREEN_ANIMS, ...C8A_SCREEN_ANIMS, ...C8B_SCREEN_ANIMS, ...C8C_SCREEN_ANIMS, ...C8R_SCREEN_ANIMS, ...C9A_SCREEN_ANIMS, ...C9B_SCREEN_ANIMS, ...C9C_SCREEN_ANIMS, ...C9D_SCREEN_ANIMS, ...C10A_SCREEN_ANIMS, ...C10B_SCREEN_ANIMS, ...C10C_SCREEN_ANIMS, ...C10D_SCREEN_ANIMS, ...C11A_SCREEN_ANIMS, ...C11B_SCREEN_ANIMS, ...C11C_SCREEN_ANIMS, ...C11D_SCREEN_ANIMS]);
@@ -104,7 +104,7 @@ export function ch4ItemEntries(scene, a) {
 function weatherUseInfo(u) {
   const nm = (id) => ABILITIES[id]?.name || '';
   const w = u.weather || {};
-  return [w.sun && `晴れ：${nm(w.sun)}`, w.rain && `雨：${nm(w.rain)}`, `かみなり・ふつうの空：${nm(w.thunder || u.ability)}`].filter(Boolean).join('／') + '\n今の天気で、使う技がかわる。';
+  return [w.sun && `晴れ：${nm(w.sun)}`, w.rain && `雨：${nm(w.rain)}`, `雷・普通の空：${nm(w.thunder || u.ability)}`].filter(Boolean).join('／') + '\n今の天気で、使う技が変わる。';
 }
 
 // えらんだ 道具が 第4章の とくべつな 道具なら、そのまま 使う（true）。だれも ねらわない
@@ -133,12 +133,12 @@ export function ch4Present(scene, ev, fx, anim, actor, lead) {
   }
   if (fx.mirage) {
     g.audio.sfx('warn');
-    scene.banner('！まぼろしの分身があらわれた！', 'danger');
+    scene.banner('！まぼろしの分身が現れた！', 'danger');
   }
   // 砂に もぐった（つぎの 番まで ねらえない）・砂が もり上がった（前ぶれ）・もぐっていて とどかない
   if (fx.burrow) {
     g.audio.sfx('rumble');
-    scene.banner('！砂の中にもぐった！攻撃がとどかない', 'danger');
+    scene.banner('！砂の中にもぐった！攻撃が届かない', 'danger');
   }
   if (fx.type === 'burrowRise') {
     const t = scene.c.get(fx.actor);

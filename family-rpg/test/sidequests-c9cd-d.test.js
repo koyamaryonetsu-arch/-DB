@@ -89,7 +89,7 @@ function walk(m, has, from) {
 const beside = (set, x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => set.has(`${x + dx},${y + dy}`));
 
 test('しくみ: 今の マップに 人と 物を 足すだけ・墓場には 足さない・1 は c9_act3・2 は c9_act4 の あとから（持たない 人には 見えない）・だいほん・絵・フラグは 少なく・秘密は 出さない', () => {
-  assert.deepEqual(C9CD_SIDE_QUESTS.map((x) => x.name), ['ながされた、おもちゃのいかだ', 'ムウとムウムウの、あそび道具']);
+  assert.deepEqual(C9CD_SIDE_QUESTS.map((x) => x.name), ['ながされた、おもちゃのいかだ', 'ムウとムウムウの、遊び道具']);
   assert.deepEqual([TOY9.open, BALL9.open], ['c9_act3', 'c9_act4']);
   // フラグ: 1 は 3こ（受けた・見つけた・返した）・2 は 5こ（受けた・星わた 2つ・ボール・わたした）
   const flags = [TOY9.start, TOY9.got, TOY9.done, BALL9.start, ...BALL9_WATA, BALL9.ball, BALL9.done];
@@ -109,7 +109,7 @@ test('しくみ: 今の マップに 人と 物を 足すだけ・墓場には �
     assert.ok(!isBlocked({ ...m, npcs: [] }, Math.floor(n.x), Math.floor(n.y), () => true), `${id} の 場所`);
     if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${id} の 絵`);
     else assert.ok(npcOpts(n.sprite) || CH6_SPECIALS.includes(n.sprite), `${id} の みため`);
-    assert.ok(!m.npcs.some((o) => o !== n && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と かさならない`);
+    assert.ok(!m.npcs.some((o) => o !== n && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と 重ならない`);
   }
   // はかばには 人も 物も 足さない
   assert.deepEqual(MAPS.c9d_grave.npcs.map((n) => n.id).sort(), ['c9d_mu_play', 'c9d_mu_sit', 'c9d_mumu_sit']);
@@ -120,14 +120,14 @@ test('しくみ: 今の マップに 人と 物を 足すだけ・墓場には �
     const m = MAPS.c9a_crater;
     const x = Math.floor(n.x), y = Math.floor(n.y);
     assert.notEqual(m.tiles[y * m.w + x], T.C9A_CRATER, `${id} は くぼみの 外`);
-    for (const p of PEDESTALS9C) assert.ok(Math.max(Math.abs(p.x - x), Math.abs(p.y - y)) >= 3, `${id} は 音の 台から はなれて いる`);
+    for (const p of PEDESTALS9C) assert.ok(Math.max(Math.abs(p.x - x), Math.abs(p.y - y)) >= 3, `${id} は 音の 台から 離れて いる`);
   }
   // 大地の下: 船着き場の まわり 3マスと その 番人・西の がけからは はなす
   const kid = npcAnywhere('c9cd_t_host').n;
   const D = UNDER_POS.dock;
   const keeper = MAPS.c9b_under.npcs.find((n) => n.id === 'c9b_folk6');
-  assert.ok(Math.max(Math.abs(kid.x - D.x), Math.abs(kid.y - D.y)) > 3 && Math.max(Math.abs(kid.x - keeper.x), Math.abs(kid.y - keeper.y)) > 2, '船着き場から はなれて いる');
-  assert.ok(kid.x > UNDER_POS.chasm.x1 + 10, '西の がけから はなれて いる');
+  assert.ok(Math.max(Math.abs(kid.x - D.x), Math.abs(kid.y - D.y)) > 3 && Math.max(Math.abs(kid.x - keeper.x), Math.abs(kid.y - keeper.y)) > 2, '船着き場から 離れて いる');
+  assert.ok(kid.x > UNDER_POS.chasm.x1 + 10, '西の がけから 離れて いる');
   assert.equal(MAPS.c9b_under.areaName(Math.floor(kid.x), Math.floor(kid.y)), 'ヒカリゴケの里');
   // 地下の川: わき道の 岸の 上（宝箱の マスでは ない）
   TOY9_BANKS.forEach((p, i) => {
@@ -144,10 +144,10 @@ test('しくみ: 今の マップに 人と 物を 足すだけ・墓場には �
   }
   assert.deepEqual(c9cdSubQuests({ flags: {} }, () => false), []);
   // 第1章より 先の 物語・ひみつ・カイ・ソリトゥス・大きな くぼみ・第2章は 書かない
-  assert.ok(!/ソリトゥス|カイ|くぼみ|アルゴル|少年|星の子|空から|c10_|炎の山|ささやき|ながされたの/.test(SRC), '物語の 先・秘密');
+  assert.ok(!/ソリトゥス|カイ|くぼみ|アルゴル|少年|星の子|空から|c10_|炎の山|ささやき|流されたの/.test(SRC), '物語の 先・秘密');
 });
 
-test('道を ふさがない: 川下りで 脇道の 岸 3つの 物の となりに 着ける（宝箱にも）・里の 子・窪地の 職人と 星わたに とどく・前から ある 人と 出口にも とどく', () => {
+test('道を ふさがない: 川下りで 脇道の 岸 3つの 物の となりに 着ける（宝箱にも）・里の 子・窪地の 職人と 星わたに 届く・前から ある 人と 出口にも 届く', () => {
   for (const flags of [OPEN3, [...OPEN3, TOY9.start], [...OPEN4, TOY9.start, TOY9.got, BALL9.start]]) {
     const has = (f) => flags.includes(f);
     // 地下の川: 川の はじめから 流されて・歩いて
@@ -173,7 +173,7 @@ test('道を ふさがない: 川下りで 脇道の 岸 3つの 物の とな�
   }
 });
 
-test('ながされた、おもちゃのいかだ: 受ける → いかだ番の 道筋 → ちがう 岸には ちがう 物 → 北の 脇道の 岸で 見つける → プカに 返す → ごほうび（1回だけ）', async () => {
+test('流された、おもちゃのいかだ: 受ける → いかだ番の 道筋 → ちがう 岸には ちがう 物 → 北の 脇道の 岸で 見つける → プカに 返す → ごほうび（1回だけ）', async () => {
   const { bot, c } = await setup(946, { job: 'mage', flags: OPEN3 });
   const qd = QD.c9cd_toy;
   for (const id of ['c9cd_t1', 'c9cd_t2', 'c9cd_t3']) assert.ok(!shows(id, c), '受ける 前は 岸に 何も ない');
@@ -194,7 +194,7 @@ test('ながされた、おもちゃのいかだ: 受ける → いかだ番の 
   assert.ok(said(await talkTo(bot, 'c9cd_t_host'), /ひもをつけて/));
 });
 
-test('ムウとムウムウの、あそび道具: 受ける → 星わた 2つ → どんな 物か・ムウムウの 色（2回 まちがえると また 今度）→ ボール → 墓場の 2人に わたす → ごほうび（1回だけ）。一人でも', async () => {
+test('ムウとムウムウの、遊び道具: 受ける → 星わた 2つ → どんな 物か・ムウムウの 色（2回 まちがえると また 今度）→ ボール → 墓場の 2人に 渡す → ごほうび（1回だけ）。一人でも', async () => {
   const { bot, c } = await setup(947, { job: 'warrior', flags: OPEN4 });
   const qd = QD.c9cd_ball;
   assert.ok(said(await talkTo(bot, 'c9d_mu_sit'), /ここの番をしてる/), '受ける 前の 2人は 今の まま');
@@ -208,11 +208,11 @@ test('ムウとムウムウの、あそび道具: 受ける → 星わた 2つ �
   assert.ok(q(c, qd.name).ready && !q(c, qd.name).find);
   const ans = BALL9_PLAN.map((x) => x.ans);
   let msgs = await talkTo(bot, 'c9cd_b_host', [0, 2]);
-  assert.ok(said(msgs, /つまらない/) && said(msgs, /おきてしまう/) && said(msgs, /また、教えておくれ/) && !c.flags[BALL9.ball], '2回 まちがえたら また 今度');
+  assert.ok(said(msgs, /つまらない/) && said(msgs, /起きてしまう/) && said(msgs, /また、教えておくれ/) && !c.flags[BALL9.ball], '2回 まちがえたら また 今度');
   msgs = await talkTo(bot, 'c9cd_b_host', [ans[0], 0, ans[1]]);
   assert.ok(said(msgs, /ピンク|ちがったかな/) && said(msgs, /ミント色だね/) && c.flags[BALL9.ball], '1回 まちがえても その場で やり直せる');
   assert.ok(q(c, qd.name).find === 'c9d_mu_sit' && questMarks(c, 'c9d_grave', '').some((m) => m.label === qd.name), '墓場の 2人に しるし');
-  assert.ok(said(await talkTo(bot, 'c9cd_b_host'), /とどけておくれ/));
+  assert.ok(said(await talkTo(bot, 'c9cd_b_host'), /届けておくれ/));
   msgs = await rewarded(c, qd, () => talkTo(bot, 'c9d_mumu_sit'), () => talkTo(bot, 'c9d_mu_sit'));
   assert.ok(said(msgs, /ぼくたちの色だ/) && said(msgs, /しーっ/) && !battled(msgs, ''));
   assert.ok(said(await talkTo(bot, 'c9d_mu_sit'), /なげっこしてる/));
@@ -257,7 +257,7 @@ test('ごほうびは 少し（装備なし）・クエストの 画面・地図
   assert.deepEqual(bad, []);
 });
 
-test('絵: フィールドの ムウムウ（すわる 2人の 分かれた 方）は 戦いの 絵と 同じ ミント色（うす紫では ない）・ムウは うす紫の まま', async () => {
+test('絵: フィールドの ムウムウ（座る 2人の 分かれた 方）は 戦いの 絵と 同じ ミント色（うす紫では ない）・ムウは うす紫の まま', async () => {
   const src = readFileSync(new URL('../public/js/client/render/c9d-art.js', import.meta.url), 'utf8');
   const mm = src.match(/const MM = \{\s*B: '(#[0-9a-f]{6})', BD: '(#[0-9a-f]{6})'/);
   assert.ok(mm, '戦いの 絵の ムウムウの 色');

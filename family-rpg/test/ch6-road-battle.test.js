@@ -74,7 +74,7 @@ function bossAct(b, m, cmd = { type: 'ability', id: 'm_pm_dazzled' }) {
 const AI = { type: 'ai' };
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（plan-ch6.md の 12-1）: 出現表・きまった 戦い・背景・曲・宝箱', () => {
+test('名前の 約束（plan-ch6.md の 12-1）: 出現表・決まった 戦い・背景・曲・宝箱', () => {
   for (const t of ['t6_road_up', 't6_road_low']) assert.equal(ENCOUNTER_TABLES[t], ENCOUNTERS_ROAD[t], t);
   assert.deepEqual(ZONE_BG_ROAD, { t6_road_up: 'hoshimichi', t6_road_low: 'hoshimichi_deep' });
   for (const [t, bg] of Object.entries(ZONE_BG_ROAD)) assert.equal(ZONE_BG[t], bg);
@@ -124,7 +124,7 @@ test('魔物: 新しい 8しゅ（古道 1〜4階 4・5〜8階 4）。レベル�
   for (const v of ROAD_VARIANTS) assert.ok(MONSTERS[v]?.variant && MONSTER_ART[MONSTERS[v].art], v);
 });
 
-test('昼と 夜: 星座の 魔物は その 時間なら たたかいの はじめに 力が 上がる（hooks.night）', () => {
+test('昼と 夜: 星座の 魔物は その 時間なら 戦いの 初めに 力が 上がる（hooks.night）', () => {
   const at = (night) => {
     const { b } = battle({ enemies: ['star_wolf', 'sun_ram', 'crab_star', 'toki_owl'], hooks: { night: () => night } });
     const msg = b.flush().filter((e) => e.t === 'msg').flatMap((e) => e.lines);
@@ -172,7 +172,7 @@ test('出現表: どの 表も 今の 魔物が いる・数は 0〜3。上と �
         assert.ok(MONSTERS[sp], sp);
         assert.ok(mn >= 0 && mx >= mn && mx <= 3);
       }
-      assert.ok(e.group.some(([, mn]) => mn >= 1), '1体は かならず 出る');
+      assert.ok(e.group.some(([, mn]) => mn >= 1), '1体は 必ず 出る');
     }
   }
   for (const id of UP) assert.ok(sps('t6_road_up').has(id), id);
@@ -181,7 +181,7 @@ test('出現表: どの 表も 今の 魔物が いる・数は 0〜3。上と �
 });
 
 // ───────────── 星くいのよる鳥 ─────────────
-test('星くいのよる鳥: every 回 動くと かならず 星を ねらう（前触れ）→ 星くい（星が へる・HPが もどる・力が 上がる）', () => {
+test('星くいのよる鳥: every 回 動くと 必ず 星を ねらう（前触れ）→ 星くい（星が へる・HPが もどる・力が 上がる）', () => {
   const { b, m } = battle({ seed: 21 });
   const conf = MONSTERS[STAR_EATER].ch6.stars;
   assert.deepEqual([m.stars.left, m.stars.max], [conf.n, conf.n]);
@@ -205,7 +205,7 @@ test('星くいのよる鳥: every 回 動くと かならず 星を ねらう�
   assert.equal(m.hp - hp0, Math.round(m.maxHp * conf.heal));
   assert.equal(m.atk, Math.round(atk0 * conf.pow));
   assert.equal(m.mag, Math.round(mag0 * conf.pow));
-  assert.ok(has(ev2, 'のこりの星2/3'));
+  assert.ok(has(ev2, '残りの星2/3'));
   assert.equal(m.telegraph, null);
   assert.equal(m.stars.count, 0, '数え直し');
 });
@@ -267,7 +267,7 @@ test('星くいのよる鳥: 星が 全部 なくなると 夜をまとう → �
 test('ペンデュラ: 時のふりこが 1回ごとに ゆれる。左の 間は 味方が 速く 魔女が おそい・右の 間は その 逆（ゲージの 速さ）', () => {
   const { b, m, a } = battle({ seed: 31, enemies: [PENDULA] });
   const conf = MONSTERS[PENDULA].ch6.pend;
-  assert.equal(m.pend.pos, -conf.reach, 'はじめは 左端');
+  assert.equal(m.pend.pos, -conf.reach, '初めは 左端');
   assert.equal(pub(m).pendPos, -conf.reach);
   assert.equal(a[0].tmul, conf.ally[0]);
   assert.equal(m.tmul, conf.boss[0]);
@@ -307,7 +307,7 @@ test('ペンデュラ: 真ん中で 時止めの 前触れ（一番 ゲージの
   assert.equal(ev.pdAim.target, a[2].id);
   assert.equal(pub(m).pendTarget, a[2].id);
   assert.ok(has(ev, `${a[2].name}は、身を守れば止まらない`));
-  assert.equal(a[0].tmul, 1, '真ん中は ふつうの 速さ');
+  assert.equal(a[0].tmul, 1, '真ん中は 普通の 速さ');
   // 時止め
   const ev2 = bossAct(b, m, AI);
   assert.equal(ev2.ability, STOP);
@@ -339,7 +339,7 @@ test('ペンデュラ: 時止めで ねらわれた 人が 身を 守ってい�
   const ev = bossAct(b, m, AI);
   assert.equal(ev.pdGuard, a[1].id);
   assert.ok(!ev.pdStop && !(a[1].tstop > 0) && atbRate(a[1]) > 0);
-  assert.ok(has(ev, '時止めを、はねかえした'));
+  assert.ok(has(ev, '時止めを、跳ね返した'));
 });
 
 test('ペンデュラ: 右端で 大ふりこの 前触れ → 大ふりこ（みんなに 物理。身を 守ると 半分）', () => {
@@ -378,7 +378,7 @@ test('ペンデュラ: 右端で 大ふりこの 前触れ → 大ふりこ（�
   assert.ok(dmg(found.a[0]) > 0 && dmg(found.a[1]) > 0 && dmg(found.a[1]) < dmg(found.a[0]), `${dmg(found.a[1])} < ${dmg(found.a[0])}`);
 });
 
-test('ペンデュラ: 時止めで 合体技の 予約も おわる・家族の 番（コマンドを えらんでいる）も とりやめ', () => {
+test('ペンデュラ: 時止めで 合体技の 予約も 終わる・家族の 番（コマンドを 選んでいる）も とりやめ', () => {
   const { b, m, a } = battle({ seed: 35, enemies: [PENDULA] });
   m.pend.pos = 0;
   m.pend.target = a[0].id;
@@ -391,7 +391,7 @@ test('ペンデュラ: 時止めで 合体技の 予約も おわる・家族の
 });
 
 // ───────────── オート ─────────────
-test('オート: ふつうの オートは 大ふりこ・よぞらのはばたきの 前に HPが へっていれば よく 身を 守る。知っている 人は 光・時止めで 守る', () => {
+test('オート: 普通の オートは 大ふりこ・よぞらのはばたきの 前に HPが へっていれば よく 身を 守る。知っている 人は 光・時止めで 守る', () => {
   assert.deepEqual(ROAD_BIG, [DARK, SWING]);
   const decide = () => ({ type: 'attack', target: 'e1' });
   for (const [sp, tele] of [[PENDULA, SWING], [STAR_EATER, DARK]]) {
@@ -418,7 +418,7 @@ test('オート: ふつうの オートは 大ふりこ・よぞらのはばた�
   assert.equal(l.type, 'ability');
   assert.equal(prim(l.id).element, 'light');
   k.b.c6NoLight = true;
-  assert.deepEqual(ch6Plan(k.b, k.a[0], decide), decide(), 'しかけを 知らない 人は ふつう');
+  assert.deepEqual(ch6Plan(k.b, k.a[0], decide), decide(), 'しかけを 知らない 人は 普通');
   // ペンデュラ: ねらわれた 人だけ 身を 守る・大ふりこは 先に 来るなら みんな 守る
   const p = battle({ seed: 9, enemies: [PENDULA] });
   p.b.knowsCh6 = true;
@@ -456,7 +456,7 @@ test('シミュレーション: tools/sim-ch6.mjs の eater・pend（超級職 4
   assert.ok(CH6_KIT.pend.hero.includes('p6r_road_sword') && CH6_KIT.pend.god_hand.includes('p6r_night_claw') && CH6_KIT.pend.hero.includes('p6r_eater_plume'));
 });
 
-test('きまった 戦い star_eater・pendula: 台本の ["showMon", id] → ["battle", id] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 180000 }, async () => {
+test('決まった 戦い star_eater・pendula: 台本の ["showMon", id] → ["battle", id] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 180000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(63), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -481,7 +481,7 @@ test('きまった 戦い star_eater・pendula: 台本の ["showMon", id] → ["
 });
 
 // ───────────── 品 ─────────────
-test('宝箱: 古道 1〜8階に 2つずつ・社の まわり 3つ。全部 ランク10の ★5（オレンジ）。深い 階ほど 強い・時の遺跡より 強い', () => {
+test('宝箱: 古道 1〜8階に 2つずつ・社の 回り 3つ。全部 ランク10の ★5（オレンジ）。深い 階ほど 強い・時の遺跡より 強い', () => {
   const all = [...Object.values(ROAD_TREASURE_FLOORS).flat(), ...ROAD_FIELD_TREASURE];
   assert.equal(new Set(all).size, 19);
   for (const id of all) {
@@ -507,14 +507,14 @@ test('宝箱: 古道 1〜8階に 2つずつ・社の まわり 3つ。全部 ラ
   assert.ok(ITEMS.p6r_road_sword.atk < ITEMS.p6_tick_sword.atk * 1.1, 'ほんの 少し');
 });
 
-test('ボスの 品: かならず 1人 1つの ★5（レア度3）と、一番 めずらしい 色の ★5の 武器。ギアドンの 品より 強い', () => {
+test('ボスの 品: 必ず 1人 1つの ★5（レア度3）と、一番 めずらしい 色の ★5の 武器。ギアドンの 品より 強い', () => {
   for (const [id, [acc, weapon]] of Object.entries(ROAD_DROPS)) {
     assert.deepEqual(MONSTERS[id].drops.boss, [acc], id);
     assert.deepEqual(MONSTERS[id].drops.rare, [weapon, 1], id);
     const rng = makeRng(4);
     for (let i = 0; i < 20; i++) {
       const got = rollDrops(id, rng);
-      assert.ok(got.includes(acc) && got.includes(weapon), `${id}: かならず ${got}`);
+      assert.ok(got.includes(acc) && got.includes(weapon), `${id}: 必ず ${got}`);
     }
     assert.ok(monsterDrops(id).some((d) => d.item === acc && d.rate === 1));
     const a = ITEMS[acc], w = ITEMS[weapon];
@@ -584,7 +584,7 @@ test('絵: 新しい 魔物 8しゅと ボス 2体（パレットの 中・は�
     d.draw(b.g, 1);
     assert.notDeepEqual(a.pts, b.pts, `${id}: コマで うごく`);
     const used = new Set([...a.colors, ...b.colors].map((c) => c.toLowerCase()));
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: つかわない いろ`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: 使わない いろ`);
   }
   for (const id of ROAD_BOSSES) {
     assert.ok(MONSTER_ART[id].size[0] >= 96 && MONSTER_ART[id].size[1] + 2 <= BASE_Y, id);
@@ -661,7 +661,7 @@ test('がめん: 道しるべの 星（ねらう 星は 赤い わ）・時の�
   assert.deepEqual(banners.map((y) => y[1]), ['danger', 'combo', 'danger', 'danger', 'danger', 'combo', 'danger', 'danger']);
   assert.ok(banners[0][0].includes('光') && banners[3][0].includes('ケンは身を守れ') && banners[4][0].includes('ケンの時が止まった') && banners[6][0].includes('大ふりこ'));
   assert.ok(banners[7][0].includes('ふりこが右へ'));
-  assert.ok(style.boxShadow.includes('122,240,255'), '止まった 人の まどが 光る');
+  assert.ok(style.boxShadow.includes('122,240,255'), '止まった 人の 窓が 光る');
 });
 
 // ───────────── 文字 ─────────────

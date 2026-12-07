@@ -11,7 +11,7 @@
 export const KIZUNA_HYAKKI = {
   job: {
     id: 'hyakki_taishou', name: '百きの大将', kana: 'ひゃっきのたいしょう', short: '百き', tier: 4, req: ['bakuryuha', 'kappa_king'], family: 'phys', color: '#3a8a4a',
-    desc: 'たくさんの妖怪をしたがえる、妖怪たちの大将。ばくりゅうはの大ようとかっぱの大王をきわめ、妖怪の技と補助の技をたくさん使った者だけがなれる。仲間の妖怪をよんで味方を強くし、敵の大技を返すと、その力が仲間にものる。',
+    desc: 'たくさんの妖怪を従える、妖怪たちの大将。ばくりゅうはの大ようとかっぱの大王を極め、妖怪の技と補助の技をたくさん使った者だけがなれる。仲間の妖怪をよんで味方を強くし、敵の大技を返すと、その力が仲間にものる。',
     mods: { hp: 2.1, mp: 1.9, str: 1.85, def: 1.8, agi: 1.5, mag: 0.85, heal: 1.4 },
     weapons: ['sword', 'claw', 'axe', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: false,
     perLv: { hp: 1.5, str: 1, def: 0.5 },
@@ -19,17 +19,17 @@ export const KIZUNA_HYAKKI = {
   },
   phantom: {
     name: '百きの大将', masters: ['bakuryuha', 'kappa_king'],
-    conds: [{ use: ['yokai'], goal: 500, text: 'つめ・風・おにの手の技を500回使う' }, { use: ['support'], goal: 800, text: '補助の技を800回使う' }, { stat: 'dmg', goal: 300000, text: 'あたえたダメージの合計30万' }],
+    conds: [{ use: ['yokai'], goal: 500, text: 'つめ・風・鬼の手の技を500回使う' }, { use: ['support'], goal: 800, text: '補助の技を800回使う' }, { stat: 'dmg', goal: 300000, text: '与えたダメージの合計30万' }],
   },
-  hint: '妖怪の力を自分のものにした半妖と、すべてのカッパの上に立つ大王。2人の道をきわめた者は、妖怪たちをしたがえる大将になれるらしい…',
+  hint: '妖怪の力を自分のものにした半妖と、全てのカッパの上に立つ大王。2人の道を極めた者は、妖怪たちを従える大将になれるらしい…',
 
   // 技（MP は 幻の 技なので 0.65倍で 使う）
   abilities: {
     // ── ばくりゅうはの大ようから（風・竜りん・大よう化・ばくりゅうは）──
     hyk_kaze: {
-      name: '百きの風のきず', kana: 'ひゃっきのかぜのきず', kind: 'skill', job: 'hyakki_taishou', mp: 14, target: 'enemies',
+      name: '百きの風の傷', kana: 'ひゃっきのかぜのきず', kind: 'skill', job: 'hyakki_taishou', mp: 14, target: 'enemies',
       effect: { type: 'phys', mult: 1.45, element: 'wind', vsBuff: 1.3 },
-      desc: '妖怪たちのおこす風といっしょに、大きな風のきずを切る。敵全体に風のダメージ。自分を強くしている敵には、もっと効く。', cast: '{a}「風のきず！おめえらも、ふけ！」', anim: 'r82a_wind',
+      desc: '妖怪たちの起こす風と一緒に、大きな風の傷を切る。敵全体に風のダメージ。自分を強くしている敵には、もっと効く。', cast: '{a}「風の傷！おめえらも、ふけ！」', anim: 'r82a_wind',
     },
     hyk_ryurin: {
       name: '竜りんの大きば', kana: 'りゅうりんのおおきば', kind: 'skill', job: 'hyakki_taishou', mp: 9, target: 'enemy',
@@ -44,7 +44,7 @@ export const KIZUNA_HYAKKI = {
     hyk_bakuryu: {
       name: '百きのばくりゅうは', kana: 'ひゃっきのばくりゅうは', kind: 'skill', job: 'hyakki_taishou', mp: 26, target: 'enemies', role: 'dmg',
       effect: { type: 'bakuryu', ret: 1.1, cap: 3.4, swing: 0.9, phys: true, share: 1.25 },
-      desc: 'かまえて、敵の大技を待つ。次の自分の番までに、敵の呪文・ブレス・ためた大技、物理の大技を受けると、風にまきこんで敵全体へ返し、その力が仲間全員にのって攻撃力が上がる。受けなかった時は、敵全体に風の一ふり。', cast: '{a}は、どっしりかまえた。「返して、みんなの力にしてやるぜ！」', anim: 'charge',
+      desc: '構えて、敵の大技を待つ。次の自分の番までに、敵の呪文・ブレス・ためた大技、物理の大技を受けると、風に巻き込んで敵全体へ返し、その力が仲間全員にのって攻撃力が上がる。受けなかった時は、敵全体に風の一ふり。', cast: '{a}は、どっしりかまえた。「返して、みんなの力にしてやるぜ！」', anim: 'charge',
     },
     // ── かっぱの大王から（はり手・お皿の水・ひまわり・よぶ〈運しだい〉）──
     hyk_harite: {
@@ -71,12 +71,12 @@ export const KIZUNA_HYAKKI = {
     hyk_y_kappa: {
       name: 'カッパの子分たち', kana: 'かっぱのこぶんたち', kind: 'skill', job: 'hyakki_taishou', mp: 0, target: 'allies', role: 'sup', hidden: true,
       effect: { type: 'multi', parts: [{ type: 'buff', stat: 'atk', mult: 1.3, dur: 40 }, { type: 'heal', base: [40, 55], thr: 30 }] },
-      desc: '仲間全員の攻撃力が上がり、HPも少し回復する。', cast: 'カッパの子分たちが、わらわら出てきた！「大将、力をかすぞ！」', anim: 'warcry',
+      desc: '仲間全員の攻撃力が上がり、HPも少し回復する。', cast: 'カッパの子分たちが、笑わら出てきた！「大将、力をかすぞ！」', anim: 'warcry',
     },
     hyk_y_inu: {
       name: '風の犬妖怪', kana: 'かぜのいぬようかい', kind: 'skill', job: 'hyakki_taishou', mp: 0, target: 'allies', role: 'sup', hidden: true,
       effect: { type: 'buff', stats: ['atk', 'agi'], mult: 1.25, dur: 40 },
-      desc: '仲間全員の攻撃力と素早さが上がる。', cast: '白い犬の妖怪が、風といっしょにかけてきた！みんなの体が軽くなる！', anim: 'warcry',
+      desc: '仲間全員の攻撃力と素早さが上がる。', cast: '白い犬の妖怪が、風と一緒にかけてきた！みんなの体が軽くなる！', anim: 'warcry',
     },
     hyk_y_ishi: {
       name: '石垣の妖怪', kana: 'いしがきのようかい', kind: 'skill', job: 'hyakki_taishou', mp: 0, target: 'allies', role: 'sup', hidden: true,
@@ -94,7 +94,7 @@ export const KIZUNA_HYAKKI = {
           { type: 'bakuryu', target: 'self', ret: 1.2, cap: 3.6, swing: 1.0, phys: true, share: 1.3 },
         ],
       },
-      desc: '妖怪たちの大行列が、敵にばらばらに6回、風になってかかる。仲間全員の攻撃力が上がり、そのまま、ばくりゅうはのかまえになる。次の自分の番までに敵の大技を受けると、風にまきこんで返し、その力が仲間全員にものる。', cast: '{a}「百鬼夜行だ！妖怪ども、ついてこい！」', anim: 'hyakki_taishou_sig',
+      desc: '妖怪たちの大行列が、敵にばらばらに6回、風になってかかる。仲間全員の攻撃力が上がり、そのまま、ばくりゅうはの構えになる。次の自分の番までに敵の大技を受けると、風に巻き込んで返し、その力が仲間全員にものる。', cast: '{a}「百鬼夜行だ！妖怪ども、ついてこい！」', anim: 'hyakki_taishou_sig',
     },
   },
   hira: {
@@ -102,7 +102,7 @@ export const KIZUNA_HYAKKI = {
       hi_hyakki: {
         name: '妖怪大行進', kana: 'ようかいだいこうしん', kind: 'skill', job: 'hyakki_taishou', hirameki: true, mp: 22, target: 'enemies',
         effect: { type: 'phys', mult: 1.75, element: 'wind', vsBuff: 1.3 },
-        desc: 'よんだようかいたちといっしょに、敵全体をふみこえて大行進する。風のダメージ。自分を強くしている敵には、もっと効く。', cast: '{a}と妖怪たちの、大行進！', anim: 'kizuna_hyakki',
+        desc: 'よんだようかいたちと一緒に、敵全体をふみこえて大行進する。風のダメージ。自分を強くしている敵には、もっと効く。', cast: '{a}と妖怪たちの、大行進！', anim: 'kizuna_hyakki',
       },
     },
     conds: { hi_hyakki: { from: { hyk_yobu: 8, hyk_kaze: 6 } } },
@@ -110,7 +110,7 @@ export const KIZUNA_HYAKKI = {
   tags: ['monster', 'dark', 'wind', 'guard'], // ようかいの 大将・夜の 百き夜行（闇）・風のきず・ばくりゅうはで 仲間を 守る（剣・こぶしの 組は いっぱい なので つけない〈第98回の わりふり〉。闇は 光の 仲間と 合体技「光と闇」）
   say: '「妖怪どもも仲間だ！行くぜ！」',
   trial: '大将は、仲間のぶんまで受け止める者だ。',
-  vehicle: { id: 'hyakki_mikoshi', v: { name: '百きの大みこし', price: 27500, jobs: ['hyakki_taishou'], phantom: true, desc: 'カッパや犬の妖怪たちが、わっしょいとかついで走る、赤い大きなみこし。まわりに、青白い鬼火がゆれる。' } },
+  vehicle: { id: 'hyakki_mikoshi', v: { name: '百きの大みこし', price: 27500, jobs: ['hyakki_taishou'], phantom: true, desc: 'カッパや犬の妖怪たちが、わっしょいとかついで走る、赤い大きなみこし。周りに、青白い鬼火がゆれる。' } },
   // 職業の試練の まぼろしの 強さ（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均）
   //   K5班: 一の試練は 1.05〜1.12 で 勝ちが 90% → 55% と 大きく かわる ので、sim-trial 20回で 6〜9わりに 入る 1.08 に した
   trialAdj: [1.08, 0.9, 1.05],

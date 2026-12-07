@@ -49,7 +49,7 @@ test('第79回: 幻の職業 12こ 全部に 衣装の 表が ある', () => {
   }
   // 体の 型が ある 職業（masc）は 男の子の すがたも ある
   for (const id of R79_JOBS.filter((j) => JOBS[j].masc)) {
-    assert.ok(R79_MASC[id], `${id} の 男の子の すがた`);
+    assert.ok(R79_MASC[id], `${id} の 男の子の 姿`);
     assert.equal(masc33(id, false), R79_MASC[id]);
     assert.equal(masc33(id, true), null);
   }

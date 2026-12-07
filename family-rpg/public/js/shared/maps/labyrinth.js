@@ -40,7 +40,7 @@ export const LAB_NAMES = [
 // 階の 見どころ（地図・テスト・README）
 export const LAB_SIGHTS = [
   '休み所・転送の門・地下への大階段', '石の大通りとかべ画（古代都市の話）', '2つの石のスイッチととびら', '休み所（1つ目）', '流れる砂の川',
-  'スフィンクスのなぞと宝物庫', '休み所（2つ目）と迷子の探検家', '暗闇の通路', '古代の番兵', '休み所（3つ目）と竜のほね', 'ねむれる古竜オルドラ',
+  'スフィンクスのなぞと宝物庫', '休み所（2つ目）と迷子の探検家', '暗闇の通路', '古代の番兵', '休み所（3つ目）と竜の骨', 'ねむれる古竜オルドラ',
 ];
 
 // ───────────── タイルの 文字 ─────────────
@@ -426,7 +426,7 @@ function buildLabMaps() {
       npc('lab_yusuf', '学者の弟子ユスフ', [CITY_POS.yusuf.x, CITY_POS.yusuf.y], 'desert_kid2', 'lab_yusuf', { dir: 'left' }),
     ],
     chests: LAB_CHESTS[0],
-    signs: [{ x: 21, y: 25, text: 'ここは古代都市カルナ。\n「大地のふかくに、古き竜ねむる。\nその目をさます者、力をしめせ」' }],
+    signs: [{ x: 21, y: 25, text: 'ここは古代都市カルナ。\n「大地の深くに、古き竜ねむる。\nその目をさます者、力をしめせ」' }],
     warps: CITY_POS.gate.map((p) => ({ x: p.x, y: p.y, to: { map: 'sand_sea', x: ISLE.gate.x + 0.5, y: ISLE.gate.y + 1.6, dir: 'down' } })),
     triggers: [{ id: 'lab_city_enter', x: 16, y: 24, w: 8, h: 5, script: 'lab_city_enter', show: { not: [LAB_FLAGS.city] } }],
     actions: [
@@ -464,7 +464,7 @@ function buildLabMaps() {
   b2.signs.push({ ...P2.sign, text: '石の文字ばんに、こう書いてある。\n「東と西の石を、同じ時にふめ。\n一人の者には、とびらは開かぬ」' });
   // 地下4階: 流れる 砂の 川・古代の 鉄木（たのまれごと）
   const b4 = maps.lab_b4, P4 = FLOOR_POS[4];
-  b4.signs.push({ ...P4.sign, text: '石の文字ばんに、こう書いてある。\n「砂の川は、東へ流れる。\n北へもどす流れと、南へわたす流れあり。\n流れの先を、よく見よ」' });
+  b4.signs.push({ ...P4.sign, text: '石の文字ばんに、こう書いてある。\n「砂の川は、東へ流れる。\n北へもどす流れと、南へ渡す流れあり。\n流れの先を、よく見よ」' });
   b4.npcs.push(npc('q_ironwood', '古代の鉄木', [P4.ironwood.x, P4.ironwood.y], 'mon:lab_ironwood', 'q_ironwood', { show: { all: ['q_wood_start'], not: ['q_wood_got'] } }));
   // 地下5階: スフィンクスの なぞ（宝物庫の とびら）
   const b5 = maps.lab_b5, P5 = FLOOR_POS[5];
@@ -477,7 +477,7 @@ function buildLabMaps() {
   // 地下6階: 王の 書庫・迷子の 探検家ダイゴ（たのまれごと）
   const b6 = maps.lab_b6, P6 = FLOOR_POS[6];
   b6.npcs.push(npc('q_daigo', '宝探しのダイゴ', [P6.daigo.x, P6.daigo.y], 'treasure_hunter', 'q_daigo', { dir: 'down' }));
-  b6.signs.push({ ...P6.sign, text: '古代の王の日記が、石にきざまれている。\n「竜は、われらの友。\n大きく息をすうときは、身を守れ。\nしっぽをかかげたら、なぐってはならぬ」' });
+  b6.signs.push({ ...P6.sign, text: '古代の王の日記が、石に刻まれている。\n「竜は、われらの友。\n大きく息をすうときは、身を守れ。\nしっぽをかかげたら、なぐってはならぬ」' });
   for (const [x, y] of [[15, 2], [16, 2], [17, 2], [24, 2], [25, 2], [26, 2]]) b6.actions.push({ x, y, script: 'lab_books' });
   // 地下7階: ダイゴの コンパス（たのまれごと）
   maps.lab_b7.npcs.push(npc('q_compass', 'ダイゴのコンパス', [FLOOR_POS[7].compass.x, FLOOR_POS[7].compass.y], 'mon:lab_glint', 'q_compass', { show: { all: ['q_daigo_start'], not: ['q_daigo_found'] }, solid: false }));

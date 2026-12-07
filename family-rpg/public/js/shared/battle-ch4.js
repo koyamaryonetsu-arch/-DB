@@ -95,7 +95,7 @@ function laugh(b, c, ev) {
   L[who.id] = (L[who.id] || 0) + d;
   const text = (id, n) => {
     const w = b.get(id);
-    return n > 0 ? `まぼろしのわらい！${w.name}のMPが${n}へった！` : `まぼろしのわらい！…しかし${w.name}のMPは、もうない。`;
+    return n > 0 ? `まぼろしの笑い！${w.name}のMPが${n}へった！` : `まぼろしの笑い！…しかし${w.name}のMPは、もうない。`;
   };
   ev.postLines = ev.postLines || [];
   if (!ev.laughAt) {
@@ -119,7 +119,7 @@ function mirageHeal(b, real, conf, ev) {
   ev.mirageHeal = (ev.mirageHeal || 0) + h;
   ev.postLines = ev.postLines || [];
   const name = MONSTERS[b.mirage.species].name;
-  const text = ev.mirageHeal > 0 ? `${name}のキズが、${ev.mirageHeal}回復した…！` : `${name}は、キズひとつない…。`;
+  const text = ev.mirageHeal > 0 ? `${name}のキズが、${ev.mirageHeal}回復した…！` : `${name}は、キズ一つない…。`;
   if (ev.healAt === undefined) {
     ev.postLines.push(`どこからか、${conf.laughBy || '笑い声'}がひびく…「ふふふ…」`);
     ev.healAt = ev.postLines.length;
@@ -163,7 +163,7 @@ export function mirageAction(b, m) {
   if (missing) M.count++;
   // つぎの 番に まぼろしが もどる: 前ぶれ（月の鏡を 使う じゅんびを する じかん）
   const hint = () => {
-    if (missing && M.count + 1 >= M.cycle && cur) cur.postLines = (cur.postLines || []).concat(`（${m.name}のまわりの空気が、ゆらゆらとゆれ始めた…）`);
+    if (missing && M.count + 1 >= M.cycle && cur) cur.postLines = (cur.postLines || []).concat(`（${m.name}の周りの空気が、ゆらゆらとゆれ始めた…）`);
   };
   // 月の鏡で まぶしい 番は、何も できない（まぼろしを 作りなおすのも つぎの 番）
   if (m.dazzled) {
@@ -200,7 +200,7 @@ export function mirageRemake(b, c, ev) {
     x.letter = LETTERS[i];
     x.name = x.baseName + x.letter;
   });
-  ev.lines.push(`${MONSTERS[M.species].name}は、まぼろしを作り出した！`, `${group.length}人の${MONSTERS[M.species].name}が、すばやく入れ替わった…！`);
+  ev.lines.push(`${MONSTERS[M.species].name}は、まぼろしを作り出した！`, `${group.length}人の${MONSTERS[M.species].name}が、素早く入れ替わった…！`);
   ev.fx = { type: 'ability', anim: 'mirage', actor: c.id, targets: group.map((x) => x.id), side: c.side, mirage: true };
   ev.warn = true;
   for (const x of group) ev.upd.push(x);
@@ -223,7 +223,7 @@ export function useMirror(b, c, ev) {
     ev.lines.push('しかし、鏡の光は、まだ弱い…。');
     return;
   }
-  ev.lines.push('月の光が、あたりをてらした…！');
+  ev.lines.push('月の光が、辺りを照らした…！');
   M.cd = M.mirror;
   ev.mirror = M.cd;
   const gone = cloneList(b).filter((x) => x.alive);
@@ -233,7 +233,7 @@ export function useMirror(b, c, ev) {
     ev.upd.push(x);
     ev.results.push({ id: x.id, vanish: true });
   }
-  if (gone.length) ev.lines.push(gone.length > 1 ? 'まぼろしの分身が、すべて消えた！' : 'まぼろしの分身が消えた！');
+  if (gone.length) ev.lines.push(gone.length > 1 ? 'まぼろしの分身が、全て消えた！' : 'まぼろしの分身が消えた！');
   else ev.lines.push('…まぼろしは、どこにもいない。');
   const real = b.get(M.real);
   if (real?.alive) {
@@ -333,7 +333,7 @@ export function burrowStart(b, c, eff, ev) {
   ev.atbAfter = eff.atbAfter ?? 0;
   ev.fx = { ...(ev.fx || {}), type: 'ability', actor: c.id, targets: [c.id], side: c.side, burrow: true };
   ev.warn = true;
-  ev.lines.push(`（${c.name}には、攻撃がとどかない…！）`);
+  ev.lines.push(`（${c.name}には、攻撃が届かない…！）`);
   ev.upd.push(c);
 }
 

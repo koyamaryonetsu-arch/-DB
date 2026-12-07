@@ -49,7 +49,7 @@ test('第64回: バランス: レシピで 作る・きたえる より 多く�
   }
 });
 
-test('第64回: サーバー: 分解すると 装備が なくなって 素材が ふえる', async () => {
+test('第64回: サーバー: 分解すると 装備が なくなって 素材が 増える', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(64), rateLimit: false });
   const bot = new Bot(world, 'モモ');
   await bot.login();

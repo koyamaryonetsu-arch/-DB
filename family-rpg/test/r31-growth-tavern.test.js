@@ -127,7 +127,7 @@ test('しあわせのぼうし: 経験値2倍。パーティー（馬車も）�
   // 馬車の 仲間が いちばん 高い（Lv30）→ 主人公の ぼうしも 効く
   setLevel(ch('npc_tina'), 30);
   d = await fight();
-  assert.equal(d.me, base.me * HAT_EXP_MULT, '馬車の 仲間も くらべる');
+  assert.equal(d.me, base.me * HAT_EXP_MULT, '馬車の 仲間も 比べる');
   assert.ok(lastEnd(bot).lines.some((l) => l.includes(`${base.me * HAT_EXP_MULT}ポイントの経験値をかくとく！（しあわせのぼうしで2倍）`)), lastEnd(bot).lines.join('/'));
   // 同じ レベルが 何人も（主人公と ティナが Lv30）→ どちらも 効かない
   setLevel(c, 30);
@@ -187,7 +187,7 @@ test('こうふくのくつ: 10歩 あるくごとに MPが 1 回復（つけた
   walkSteps(world, s, SHOE_STEPS);
   assert.equal(c.mp, 1);
   assert.equal(ch('npc_mina').mp, 1);
-  assert.equal(ch('npc_rin').mp, 0, '洞窟では 馬車は いっしょに 歩かない');
+  assert.equal(ch('npc_rin').mp, 0, '洞窟では 馬車は 一緒に 歩かない');
   // 戦い・会話の 間（busy）は 数えない
   s.map = 'overworld';
   drain();
@@ -244,14 +244,14 @@ test('しあわせのぼうし・こうふくのくつ: データ・景品・ご
   }
 });
 
-test('みんなさいきょう装備: 不思議な 力の ある ぼうし・くつは はずさない', () => {
+test('みんなさいきょう装備: 不思議な 力の ある ぼうし・くつは 外さない', () => {
   const ch = { name: 'ナナ', job: 'warrior', level: 20, exp: 0, jobs: { warrior: { lv: 1, b: 0 } }, equip: { weapon: null, armor: null, shield: null, head: 'shiawase_boushi', acc: null }, look: {} };
   const bag = { items: [{ id: 'iron_helm', n: 1 }, { id: 'leather_hat', n: 1 }] };
   const plan = bestEquipPlan([{ key: 'self', char: ch }], bag);
   assert.ok(!plan.some((p) => p.changes.some((x) => x.slot === 'head')), JSON.stringify(plan));
 });
 
-test('メダル王: あとから ふえた ごほうび（35枚）は、もう 35枚 わたしていれば メダルが なくても もらえる', { timeout: 60000 }, async () => {
+test('メダル王: あとから 増えた ごほうび（35枚）は、もう 35枚 わたしていれば メダルが なくても もらえる', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(36), rateLimit: false });
   const bot = new Bot(world, 'ソラ');
   await bot.login();

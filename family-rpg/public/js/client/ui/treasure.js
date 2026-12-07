@@ -81,8 +81,8 @@ function nearHint(game, tm) {
 
 function stateText(tm) {
   const cave = caveInfo(tm.seed, tm.lv);
-  if (tm.cleared) return `${cave.caveName}の主をたおした。\n（また入ることもできる）`;
-  if (tm.found) return `${cave.caveName}の入り口を見つけた。\n（地下${cave.floors}階まである。一番おくに主がいる）`;
+  if (tm.cleared) return `${cave.caveName}の主を倒した。\n（また入ることもできる）`;
+  if (tm.found) return `${cave.caveName}の入り口を見つけた。\n（地下${cave.floors}階まである。一番奥に主がいる）`;
   return 'まだ宝の場所を見つけていない。\n宝の場所は、地面が赤く光っている。';
 }
 

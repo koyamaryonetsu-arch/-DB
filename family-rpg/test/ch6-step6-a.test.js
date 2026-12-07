@@ -285,7 +285,7 @@ function thSolve(n, { start = [], from = null, shift = true, levers = true, weig
 }
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（plan-ch6.md の 17）: 物語の すすみ・マップの ID・出現表・きまった 戦い・宝箱・乗り物・タイル・酒場の ミナモ', () => {
+test('名前の 約束（plan-ch6.md の 17）: 物語の 進み・マップの ID・出現表・決まった 戦い・宝箱・乗り物・タイル・酒場の ミナモ', () => {
   assert.deepEqual(CH6D_STEPS, ['c6_zenmai', 'c6_clear']);
   const hi = CH6_STEPS.indexOf('c6_heart');
   assert.deepEqual(CH6_STEPS.slice(hi + 1), CH6D_STEPS, 'c6_heart の うしろ');
@@ -319,7 +319,7 @@ test('名前の 約束（plan-ch6.md の 17）: 物語の すすみ・マップ�
     assert.ok(list.slice(2).every((c) => c.item === 'star_shard'), `${n}階の 3つ目から`);
   }
   const top = MAPS[TOP_ID].chests;
-  assert.ok(top.length === 1 && top[0].id === TOP_CHEST && top[0].script === 'c6_top_chest', 'てっぺんの 宝箱は えらぶ だいほん');
+  assert.ok(top.length === 1 && top[0].id === TOP_CHEST && top[0].script === 'c6_top_chest', 'てっぺんの 宝箱は 選ぶ だいほん');
   assert.ok(C6_CLEAR_WEAPONS && (Array.isArray(C6_CLEAR_WEAPONS) ? C6_CLEAR_WEAPONS : Object.values(C6_CLEAR_WEAPONS).flat()).every((id) => ITEMS[id]));
   // 乗り物（B）
   // 乗り物（B の VEHICLES.zenmai_horse。絵が いるので stub では たさない）
@@ -366,7 +366,7 @@ test('目標: c6_heart の あとの 目標・フラグごとの 目標・前の
   ];
   for (const [fl, want] of table) {
     assert.equal(objectiveFromFlags(f(...fl)), want, fl.join(','));
-    const c = { ...f(...fl), objective: 'むかしの版の目標の文' };
+    const c = { ...f(...fl), objective: '昔の版の目標の文' };
     assert.ok(repairObjective(c) && c.objective === want, `なおる ${fl.join(',')}`);
   }
   for (const [k, t] of [...Object.entries(C6D_OBJ), ['heart', C6C_OBJ.heart]]) {
@@ -404,7 +404,7 @@ test('とびら: 5階の おく（c6_heart）・10階の 大時計の 下（c6_z
   assert.ok(!condOk(t9.npcById.toki_mirror.show, () => false) && condOk(t9.npcById.toki_mirror.show, (f) => f === C6D.clear));
   // 今の 星の塔 6階: 時計塔の 6階に 来た あと 時の すきまが 光る
   const s6 = MAPS[LINK6_TOWER];
-  assert.ok(s6.tiles instanceof Uint8Array, '星の塔の タイルの ならびは かえない（とびらで 見せる）');
+  assert.ok(s6.tiles instanceof Uint8Array, '星の塔の タイルの 並びは かえない（とびらで 見せる）');
   for (const g of TH_POS[6].gap) {
     assert.notEqual(effectiveTile(s6, g.x, g.y, () => false), T.TIME_GAP);
     assert.equal(effectiveTile(s6, g.x, g.y, (fl) => fl === TF(6)), T.TIME_GAP);
@@ -454,7 +454,7 @@ test('時計塔 6〜10階: どの 階も 一人で とける。しかけを 使�
   assert.equal(thSolve(6, { shift: false }).goals.length, 0, '6階: 時の すきま');
   assert.ok(thSolve(6).goals.some((s) => s.era === 'past'));
   const gB = TH_POS[6].gapB[0];
-  assert.ok(thSolve(6, { from: { era: 'now', x: gB.x, y: gB.y } }).goals.length, '今の 星の塔 6階の はなれから');
+  assert.ok(thSolve(6, { from: { era: 'now', x: gB.x, y: gB.y } }).goals.length, '今の 星の塔 6階の 離れから');
   // 6階: はなれ → 休み所に もどれる（下の 階へ）
   const up = TH_POS[6].up;
   assert.ok(thSolve(6, { from: { era: 'past', x: up.x, y: up.y + 1 }, goal: 'down' }).goals.length, '6階: 上から 来ても 下へ もどれる');
@@ -480,7 +480,7 @@ test('時計塔 6〜10階: どの 階も 一人で とける。しかけを 使�
   const chest9 = map9.chests.find((c) => TH_ROWS[9][c.y][c.x] === '$' && map9.stopRooms[0].cells.has((c.y) * map9.w + c.x + 1));
   assert.ok(chest9, '9階: 止まった 部屋の 中の 宝箱');
   const besideChest = (r) => [...r.cells].some((k) => D4.some(([dx, dy]) => k === `past:${chest9.x + dx},${chest9.y + dy}`));
-  assert.ok(besideChest(thSolve(9)), '止まった 水の 上なら とどく');
+  assert.ok(besideChest(thSolve(9)), '止まった 水の 上なら 届く');
   assert.ok(!besideChest(thSolve(9, { water: false })), '回り道では 止まりが 切れる');
   // 宝箱は どこかから 行ける（しかけを ぜんぶ 使って）
   for (const n of TH_FLOORS) {
@@ -502,7 +502,7 @@ test('時計塔 6〜10階: どの 階も 一人で とける。しかけを 使�
   assert.ok(MAPS.tokei_10f.zoneAt(20, 6).startsWith('safe'), 'ボスの 広間は 魔物が 出ない');
 });
 
-test('ふりこの やいば（7階）: p と q は となりあわない・待てる ゆかが ある・時間を 止めると ぬけられない（第42回の 炎の 柱の 直し と おなじ きまり）', () => {
+test('ふりこの やいば（7階）: p と q は となりあわない・待てる ゆかが ある・時間を 止めると ぬけられない（第42回の 炎の 柱の 直し と おなじ 決まり）', () => {
   const rows = TH_ROWS[7];
   const map = MAPS.tokei_7f;
   let any = 0;
@@ -546,12 +546,12 @@ test('ふりこの やいば（7階）: p と q は となりあわない・待�
 });
 
 // ───────────── サーバー: 6階 時の すきまの まわり道 ─────────────
-test('6階（一人で）: 島の 時の すきま → 今の 星の塔 6階 → はなれの 時の すきま → 千年前の はなれ → 上へ', { timeout: 200000 }, async () => {
+test('6階（一人で）: 島の 時の すきま → 今の 星の塔 6階 → 離れの 時の すきま → 千年前の 離れ → 上へ', { timeout: 200000 }, async () => {
   const { bot, c } = await setup(8601, 'c6_heart');
   const D = TK_POS[5].upper;
   await place(bot, 'tokei_5f', D.x, D.y + 1);
   await stepOn(bot, D.x, D.y);
-  assert.equal(bot.s.map, 'tokei_6f', '5階の おくの とびらから 6階へ');
+  assert.equal(bot.s.map, 'tokei_6f', '5階の 奥の とびらから 6階へ');
   const a = thArrive(6);
   await stepOn(bot, Math.floor(a.x), Math.floor(a.y) - 1);
   assert.ok(c.flags[TF(6)] && c.objective === C6D_OBJ.tf6, '6階に 来た');
@@ -568,7 +568,7 @@ test('6階（一人で）: 島の 時の すきま → 今の 星の塔 6階 →
   assert.equal(bot.s.map, LINK6_TOWER, '今の 星の塔 6階');
   await walkTo(bot, gB.x, gB.y);
   await useGlass(bot);
-  assert.equal(bot.s.map, 'tokei_6f', '千年前の はなれ');
+  assert.equal(bot.s.map, 'tokei_6f', '千年前の 離れ');
   const up = TH_POS[6].up;
   await walkTo(bot, up.x, up.y);
   assert.equal(bot.s.map, 'tokei_7f', '7階へ');
@@ -599,7 +599,7 @@ test('7階（一人で）: ふりこを 待って 通る → 針を 6時 → 真
 });
 
 // ───────────── サーバー: 8階 歯車の 大広間 ─────────────
-test('8階（一人で）: 歯車の ゆかは 南へ もどされる → おもりを 拾って ハンドルに のせる → 北へ わたる → レバーで 止める', { timeout: 200000 }, async () => {
+test('8階（一人で）: 歯車の ゆかは 南へ もどされる → おもりを 拾って ハンドルに 乗せる → 北へ 渡る → レバーで 止める', { timeout: 200000 }, async () => {
   const { bot, c } = await setup(8801, 'c6_heart', { extra: [TF(6), TF(7)] });
   const P = TH_POS[8];
   const a = thArrive(8);
@@ -641,7 +641,7 @@ test('8階（一人で）: 歯車の ゆかは 南へ もどされる → おも
   assert.equal(bot.s.map, 'tokei_9f', '9階へ');
 });
 
-test('8階（家族で）: ユイが ハンドルに 立つ 間だけ 北へ（リーダーの 世界）→ パパが わたる → ユイが おりると もどる', { timeout: 200000 }, async () => {
+test('8階（家族で）: ユイが ハンドルに 立つ 間だけ 北へ（リーダーの 世界）→ パパが 渡る → ユイが 降りると もどる', { timeout: 200000 }, async () => {
   const { world, papa, yui, Pa, Y } = await family(8802, 'c6_heart', [TF(6), TF(7), TF(8)]);
   const P = TH_POS[8];
   const south = P.band.reduce((m, p) => Math.max(m, p.y), 0) + 1, northY = P.band.reduce((m, p) => Math.min(m, p.y), 99) - 1;
@@ -662,7 +662,7 @@ test('8階（家族で）: ユイが ハンドルに 立つ 間だけ 北へ（�
 });
 
 // ───────────── サーバー: 9階 止まった 部屋 ─────────────
-test('9階: 休み所・止まった 部屋の おくの 宝（止まった 水の 上を まっすぐ）・止まった時の間の とびら', { timeout: 200000 }, async () => {
+test('9階: 休み所・止まった 部屋の 奥の 宝（止まった 水の 上を 真っ直ぐ）・止まった時の間の とびら', { timeout: 200000 }, async () => {
   const { bot, c } = await setup(8901, 'c6_heart', { extra: [TF(6), TF(7), TF(8), LOCK8] });
   const a = thArrive(9);
   await place(bot, 'tokei_9f', Math.floor(a.x), Math.floor(a.y));
@@ -743,7 +743,7 @@ test('通しで: 10階 ゼンマイ（c6_zenmai）→ 大時計が 星の 光に
   assert.ok(!c.guests.includes('rion'), 'リオンは 泉の里へ');
   assert.equal(c.objective, C6D_OBJ.clear);
   assert.equal(bot.s.map, PAST_ID, '塔の 外');
-  for (const w of ['ぜんまい馬', 'はじまりの星', 'ひとりじゃない', '未来のルミナの町の酒場で', 'ほかの地方の、千年前にも', '第2部　第7章へ　つづく', 'ミナモが、ルミナの町の酒場の仲間になった']) assert.ok(said(bot, w, from), w);
+  for (const w of ['ぜんまい馬', '始まりの星', 'ひとりじゃない', '未来のルミナの町の酒場で', 'ほかの地方の、千年前にも', '第2部　第7章へ　続く', 'ミナモが、ルミナの町の酒場の仲間になった']) assert.ok(said(bot, w, from), w);
   // 灰色の 森が 動き出した・ミナモは 酒場で 仲間に できる
   const g = MAPS[PAST_ID].gates.find((q) => q.levels?.some(([fl]) => fl === UNFREEZE));
   assert.equal(effectiveTile(MAPS[PAST_ID], g.x, g.y, (f) => !!c.flags[f]), g.closed);
@@ -761,7 +761,7 @@ test('ミナモは クリアの 前は 酒場で 仲間に できない', async 
   assert.ok(!recruitNpc(world, bot.s, 'npc_minamo').ok);
 });
 
-test('負けた とき・途中で 切れた とき: ゼンマイに 負けたら すすまない／ゼンマイの あとの 場面は 広間で 続き', { timeout: 300000 }, async () => {
+test('負けた とき・途中で 切れた とき: ゼンマイに 負けたら 進まない／ゼンマイの あとの 場面は 広間で 続き', { timeout: 300000 }, async () => {
   {
     const { bot, c } = await setup(9101, 'c6_heart', { extra: [TF(10)] });
     const T10 = TH_POS[10].trigger;
@@ -794,7 +794,7 @@ test('負けた とき・途中で 切れた とき: ゼンマイに 負けた�
   }
 });
 
-test('家族で: ゼンマイの 戦い・最後の 場面は いっしょに。ものがたりは リーダーだけ・ぜんまい馬は みんな', { timeout: 300000 }, async () => {
+test('家族で: ゼンマイの 戦い・最後の 場面は 一緒に。ものがたりは リーダーだけ・ぜんまい馬は みんな', { timeout: 300000 }, async () => {
   const { world, papa, yui, Pa, Y } = await family(9201, 'c6_heart', [TF(6), TF(7), TF(8), LOCK8, TF(9), TF(10)]);
   const yFlags = JSON.stringify(Y.char.flags);
   const T10 = TH_POS[10].trigger;
@@ -803,7 +803,7 @@ test('家族で: ゼンマイの 戦い・最後の 場面は いっしょに。
   await play(papa, { others: [yui] });
   const fought = [];
   await stepOn(papa, 20, T10.y, { others: [yui], fought });
-  assert.ok(fought.includes('zenmai') && yui.battles.length >= 1 && Pa.char.flags[C6D.zenmai], 'いっしょに 戦った');
+  assert.ok(fought.includes('zenmai') && yui.battles.length >= 1 && Pa.char.flags[C6D.zenmai], '一緒に 戦った');
   // てっぺん: ユイも 自分の 宝箱を 開けられる
   Pa.char.chests[TOP_CHEST] = true;
   const ch = TH_POS.top.chests[0], H = TH_POS.top.horse;
@@ -816,13 +816,13 @@ test('家族で: ゼンマイの 戦い・最後の 場面は いっしょに。
   await talk(papa, 'zenmai_horse_npc', { others: [yui] });
   assert.ok(Pa.char.flags[C6D.clear] && !Y.char.flags[C6D.clear], 'リーダーの ものがたり');
   assert.ok(Pa.char.vehicles.includes(HORSE) && Y.char.vehicles?.includes(HORSE), 'ぜんまい馬は みんな');
-  assert.ok(yui.msgs.some((m) => m.t === 'script' && JSON.stringify(m.steps).includes('はじまりの星')), 'ユイも 見た');
+  assert.ok(yui.msgs.some((m) => m.t === 'script' && JSON.stringify(m.steps).includes('始まりの星')), 'ユイも 見た');
   const yNow = JSON.parse(JSON.stringify(Y.char.flags));
   assert.deepEqual(Object.keys(yNow).filter((k) => !(k in JSON.parse(yFlags))), [], 'ユイの ものがたりは そのまま');
 });
 
 // ───────────── クリアの あと: 止まった時の間 ─────────────
-test('止まった時の間（クリアの あと）: 時の かがみで 時のまぼろしと 戦う（勝つと その日は もう 出ない）', { timeout: 200000 }, async () => {
+test('止まった時の間（クリアの あと）: 時の 鏡で 時のまぼろしと 戦う（勝つと その日は もう 出ない）', { timeout: 200000 }, async () => {
   const { bot, c, clock } = await setup(9301, 'c6_clear');
   const Dr = TH_POS[9].door;
   await place(bot, 'tokei_9f', Dr.x - 1, Dr.y);
@@ -868,7 +868,7 @@ test('寄り道「リオンの剣のけいこ」: クリアの あと 泉の里�
   // 負け
   bot.choice = 0;
   await talk(bot, 'rion_spar', { fought, allies, lose: () => true });
-  assert.ok(fought[0] === 'rion_spar1' && !c.flags[RS.win(1)], '負けても すすまない');
+  assert.ok(fought[0] === 'rion_spar1' && !c.flags[RS.win(1)], '負けても 進まない');
   assert.ok(c.hp > 0, 'HPは もどる');
   // 3回 勝つ
   const before = world.data.familyBoard?.length || 0;
@@ -908,7 +908,7 @@ test('星読みの しおり: 6〜10階と てっぺんで その 階の ヒン�
     await place(bot, tkMapId(n), Math.floor(a.x), Math.floor(a.y));
     const f1 = bot.msgs.length;
     await useBook(bot);
-    assert.ok(c.flags[BM(n)] && said(bot, TK6_HINTS[n].full[0].slice(0, 8), f1), `${n}階: はじめて`);
+    assert.ok(c.flags[BM(n)] && said(bot, TK6_HINTS[n].full[0].slice(0, 8), f1), `${n}階: 初めて`);
     const f2 = bot.msgs.length;
     await useBook(bot);
     assert.ok(said(bot, TK6_HINTS[n].short, f2), `${n}階: 2回目`);
@@ -933,7 +933,7 @@ test('文字: 第6章 Step 6 の ファイルは 文字の ルールの チェ�
   assert.ok(!/なかま/.test(all), 'なかま → 仲間');
 });
 
-test('絵: 6〜10階の タイル（2D は 16×16 を ぬる・歯車の ゆかは 動く・2.5D）・人の え（からくりの 馬・時の かがみ・ゼンマイ）', async () => {
+test('絵: 6〜10階の タイル（2D は 16×16 を ぬる・歯車の ゆかは 動く・2.5D）・人の え（からくりの 馬・時の 鏡・ゼンマイ）', async () => {
   const { paintTile, hasTileArt, isAnimated } = await import('../public/js/client/render/tiles.js');
   const { CH6_TILES, CH6_PROPS, ch6BlockSpec } = await import('../public/js/client/render/tiles-ch6.js');
   const { partOfTile } = await import('../public/js/client/render/themes.js');

@@ -67,7 +67,7 @@ export function rouletteUI(game, data) {
     const undoBtn = el('button', { class: 'btn rl-small', text: 'ひとつもどす', onclick: () => undoBet() });
     const clearBtn = el('button', { class: 'btn rl-small', text: '全部もどす', onclick: () => clearBets() });
     const againBtn = el('button', { class: 'btn rl-small', text: 'まえと同じ', onclick: () => sameAgain() });
-    const help = el('div', { class: 'detail rl-help', text: `数字は36倍・数と数の間は18倍・4つの数の角は9倍・赤／黒・きすう／ぐうすう・1〜18／19〜36は2倍・12ずつは3倍。\n0が出ると、0の数字いがいは、はずれ。1回に${fmt(maxTotal)}枚までかけられる。` + (game.input.touch ? '' : '\n十字キー: 選ぶ／Z: チップをおく・決定／X: 閉じる') });
+    const help = el('div', { class: 'detail rl-help', text: `数字は36倍・数と数の間は18倍・4つの数の角は9倍・赤／黒・きすう／ぐうすう・1〜18／19〜36は2倍・12ずつは3倍。\n0が出ると、0の数字いがいは、外れ。1回に${fmt(maxTotal)}枚までかけられる。` + (game.input.touch ? '' : '\n十字キー: 選ぶ／Z: チップをおく・決定／X: 閉じる') });
     // 「間・角にかける」は 表の あいている 所（よこ: 0 の 下・たて: 0 の 右）
     const midBtn = el('button', { class: 'rl-midbtn', 'aria-label': '間・角にかける', onclick: () => setMid(!midMode) }, el('span', { text: '間・角に' }), el('span', { text: 'かける' }));
     const wheelBox = el('div', { class: 'win rl-left' },
@@ -307,7 +307,7 @@ export function rouletteUI(game, data) {
         celebrate(game, { level, title, sub: `${res.n}（${col}）コイン${fmt(res.win)}枚！` });
         countUp(sh, coins, res.coins, () => game.audio.sfx('coin'));
       } else {
-        msg.textContent = `${res.n}（${col}）…\nざんねん、はずれ。`;
+        msg.textContent = `${res.n}（${col}）…\nざんねん、外れ。`;
         game.audio.sfx('buzz');
         sh.setCoins(res.coins);
       }

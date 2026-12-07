@@ -99,6 +99,6 @@ export function gaiaPresent(scene, ev, fx, anim, actor) {
   if (fx.type === 'telegraph' && CHARGE[actor?.species]) scene.fx.play(CHARGE[actor.species], at([fx.actor]));
   if (ev.gaiaPart) {
     g.audio.sfx('crit');
-    scene.banner(ev.gaiaPart.part === 'tail' ? 'しっぽをたおした！回復が止まった' : '体をたおした！守りがとけた', 'combo');
+    scene.banner(ev.gaiaPart.part === 'tail' ? 'しっぽを倒した！回復が止まった' : '体を倒した！守りがとけた', 'combo');
   }
 }

@@ -265,7 +265,7 @@ const startOf = (n) => (n >= 4 ? [C8C.kamek] : []);
 const PUZZLE = [1, 2, 3, 5, 6, 7];
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（plan-ch8.md の 8-2）: 物語の すすみ・マップの ID・出現表・きまった 戦い・宝箱・タイル・ゲスト', () => {
+test('名前の 約束（plan-ch8.md の 8-2）: 物語の 進み・マップの ID・出現表・決まった 戦い・宝箱・タイル・ゲスト', () => {
   assert.deepEqual(CH8C_STEPS, ['c8_sky', 'c8_spring', 'c8_fortress', 'c8_kamek', 'c8_engine', 'c8_bowser']);
   assert.deepEqual(CH8_STEPS.slice(12, 18), CH8C_STEPS, 'CH8_STEPS の c8_hades の うしろ');
   const hi = STORY_STEPS.indexOf('c8_hades');
@@ -323,7 +323,7 @@ test('名前の 約束（plan-ch8.md の 8-2）: 物語の すすみ・マップ
   assert.equal(PAST(7).zoneAt(25, 3), 'safe:rest');
   for (const n of PUZZLE) for (const p of [...C8C_POS[n].links, ...C8C_POS[n].devices, ...C8C_POS[n].roots]) for (const [dx, dy] of D4) {
     const z = PAST(n).zoneAt(p.x + dx, p.y + dy);
-    assert.ok(z.startsWith('safe'), `${n}階 しかけ・板・根の まわりは 魔物が 出ない`);
+    assert.ok(z.startsWith('safe'), `${n}階 しかけ・板・根の 周りは 魔物が 出ない`);
   }
   // きまった 戦い（B）
   for (const id of ['c8_kamek', 'c8_bowser']) {
@@ -384,7 +384,7 @@ test('目標: 第2幕クリアの セーブは トキネへの 目標に なお�
   ];
   for (const [fl, want] of table) {
     assert.equal(objectiveFromFlags(f(...fl)), want, fl.join(','));
-    const c = { ...f(...fl), objective: 'むかしの版の目標の文' };
+    const c = { ...f(...fl), objective: '昔の版の目標の文' };
     assert.ok(repairObjective(c) && c.objective === want, `なおる ${fl.join(',')}`);
   }
   for (const [k, t] of [...Object.entries(C8C_OBJ), ['hades', C8B_OBJ.hades]]) {
@@ -410,14 +410,14 @@ test('目標: 第2幕クリアの セーブは トキネへの 目標に なお�
 });
 
 // ───────────── ようさいの とき方 ─────────────
-test('くろがねの空中要塞: どの 階も 一人で 上へ 行ける・時の砂時計と しかけを 使わないと 行けない 階・とじこめられない・今の がわから 来ても とける', () => {
+test('くろがねの空中要塞: どの 階も 一人で 上へ 行ける・時の砂時計と しかけを 使わないと 行けない 階・閉じ込められない・今の が分から 来ても とける', () => {
   for (let n = 1; n <= C8C_FLOORS; n++) {
     const r = solve(n, { start: startOf(n) });
     assert.ok(r.goals.length, `${n}階: 一人で ${n === 8 ? '広間へ' : '上へ'} 行ける`);
     assert.deepEqual(r.stuck, [], `${n}階: どこに いても 下への 階段へ もどれる`);
     if (n <= C8C_NOW_FLOORS) {
       const fromNow = solve(n, { start: startOf(n), era0: 'now' });
-      assert.ok(fromNow.goals.length && !fromNow.stuck.length, `${n}階: 今の がわから 来ても とける`);
+      assert.ok(fromNow.goals.length && !fromNow.stuck.length, `${n}階: 今の が分から 来ても とける`);
     }
     if (PUZZLE.includes(n)) {
       assert.ok(!solve(n, { start: startOf(n), shift: false }).goals.length, `${n}階: 時の砂時計を 使わないと 行けない`);
@@ -449,7 +449,7 @@ test('くろがねの空中要塞: どの 階も 一人で 上へ 行ける・�
   // 6階: ゆげの 時間が かわるのを 待たないと 通れない（下の テストでも）
 });
 
-test('要塞の しかけと 今の 残骸: 千年前で 動かすと 今の 板・すべる むきが かわる・千年前は 空・木の 根と かべの すきま', () => {
+test('要塞の しかけと 今の 残骸: 千年前で 動かすと 今の 板・すべる むきが 変わる・千年前は 空・木の 根と かべの すきま', () => {
   for (const n of PUZZLE) {
     const P = C8C_POS[n];
     assert.ok(P.devices.length >= 1 && P.links.length >= 1, `${n}階の しかけと 板`);
@@ -463,7 +463,7 @@ test('要塞の しかけと 今の 残骸: 千年前で 動かすと 今の 板
       }
       assert.ok(PAST(n).actions.some((a) => a.x === d.x && a.y === d.y && a.script === `c8c_dev_${n}_${k}`));
       assert.ok(NOW(n).actions.some((a) => a.x === d.x && a.y === d.y && a.script === 'c8c_dev_now'));
-      assert.ok(linkedBy(n, k).length >= 1, `${n}階 しかけ${k} で かわる 今の マスが ある`);
+      assert.ok(linkedBy(n, k).length >= 1, `${n}階 しかけ${k} で 変わる 今の マスが ある`);
     });
     // 板（1〜6）・すべる ゆか（e）: 千年前は 空・今は しかけで かわる
     for (const c of P.links) {
@@ -538,7 +538,7 @@ test('要塞の しかけと 今の 残骸: 千年前で 動かすと 今の 板
   }
 });
 
-test('ゆげの 通路（6階）: a と b は となりあわない・あいだに どちらの 時間でも ふさがらない 待てる ゆか・待たないと 通れない', () => {
+test('ゆげの 通路（6階）: a と b は となりあわない・間に どちらの 時間でも ふさがらない 待てる ゆか・待たないと 通れない', () => {
   const P = C8C_POS[6];
   const m = PAST(6);
   assert.ok(P.waveA.length >= 3 && P.waveB.length >= 3);
@@ -601,7 +601,7 @@ test('階段（第71回）: 上ると 上の 階の 下への 階段の 真上�
   }
 });
 
-test('千年前の ミドリナ地方と 今: 泉の里・森の いかり・残骸・手紙の 場所に 歩いて 行ける（時の砂時計で 来られる）・リオンと ミナモは 第3幕の あいだ 里に いない', () => {
+test('千年前の ミドリナ地方と 今: 泉の里・森の いかり・残骸・手紙の 場所に 歩いて 行ける（時の砂時計で 来られる）・リオンと ミナモは 第3幕の 間 里に いない', () => {
   const F = MAPS[FIELD], O = MAPS[OW];
   const E = ENTRANCE8C;
   for (const m of [F, O]) assert.ok(timeArea(m)[(E.y + 1) * m.w + E.x], `${m.id}: 出入り口の 下に 歩いて 行ける`);
@@ -624,7 +624,7 @@ test('千年前の ミドリナ地方と 今: 泉の里・森の いかり・残
 });
 
 // ───────────── サーバーで ─────────────
-test('サーバー: 1階 千年前の プロペラを 止めて 今の 板を わたる・2階 今の 木の 根 → 千年前の すきま・7階 シャッターで すべる むき', { timeout: 300000 }, async () => {
+test('サーバー: 1階 千年前の プロペラを 止めて 今の 板を 渡る・2階 今の 木の 根 → 千年前の すきま・7階 シャッターで すべる むき', { timeout: 300000 }, async () => {
   const { bot, c } = await setup(8611, 'c8_fortress');
   const P1 = C8C_POS[1];
   await place(bot, c8cMapId(1), P1.arrive.x, P1.arrive.y);
@@ -763,7 +763,7 @@ test('通しで: c8_hades → トキネ → 千年前の 泉の里（ミナモ�
   const before = cnt();
   f0 = bot.msgs.length;
   await examine(bot, Bx.x, Bx.y);
-  assert.ok(c.flags[LETTER8C.found(LETTER8C_FORT)] && said(bot, '大魔王クッパードさま', f0), '千年前の 手紙が とどいた（合言葉）');
+  assert.ok(c.flags[LETTER8C.found(LETTER8C_FORT)] && said(bot, '大魔王クッパードさま', f0), '千年前の 手紙が 届いた（合言葉）');
   assert.equal(cnt(), before + rn, '手紙の ごほうび');
   assert.ok(!isBlocked(NOW(5), P5.gate.x, P5.gate.y, (f) => !!c.flags[f]), 'とびらが 開いた');
   await walkTo(bot, P5.up.x, P5.up.y);
@@ -785,7 +785,7 @@ test('通しで: c8_hades → トキネ → 千年前の 泉の里（ミナモ�
   assert.ok(c.flags[WIN8C] && c.flags[CAGE8C] && c.flags[CALM8C] && c.flags[C8C.bowser], 'c8_bowser');
   assert.equal(c.objective, C8C_OBJ.bowser);
   for (const t of ['大事な人を守りたい', 'ひとりじめの心', '黒い星のかけら', '封印の日は、明日。', 'かけらは、時のはざまへ', '約束だよ', '第8章　第3幕クリア！', '今のほしみの丘で、待っているわね']) assert.ok(said(bot, t), t);
-  assert.ok(!c.guests.includes('rion8'), 'リオンは 泉の里に のこる');
+  assert.ok(!c.guests.includes('rion8'), 'リオンは 泉の里に 残る');
   assert.equal(bot.s.map, FIELD, '最後は 泉の里');
   const has = (f) => !!c.flags[f];
   assert.ok(MAPS[FIELD].npcs.some((n) => n.id === 'c8c_minamo_back' && condOk(n.show, has)), 'ミナモが 里に もどった');
@@ -799,7 +799,7 @@ test('通しで: c8_hades → トキネ → 千年前の 泉の里（ミナモ�
   void world;
 });
 
-test('負けた 時・途中で 切れた 時: マジカメック・クッパードに 負けたら すすまない・最後の 場面は 広間・おりの ミナモ・泉の里の ミナモで 続き', { timeout: 200000 }, async () => {
+test('負けた 時・途中で 切れた 時: マジカメック・クッパードに 負けたら 進まない・最後の 場面は 広間・おりの ミナモ・泉の里の ミナモで 続き', { timeout: 200000 }, async () => {
   {
     const { bot, c } = await setup(8811, 'c8_fortress', { extra: [PF8C(4), POCO8C] });
     await place(bot, c8cMapId(4), 15, 10);
@@ -833,14 +833,14 @@ test('負けた 時・途中で 切れた 時: マジカメック・クッパー
 });
 
 // ───────────── 時をこえる手紙（より道）─────────────
-test('時をこえる手紙（千年前の ミドリナ地方）: 千年前で うめる 前は 今に 何も ない・うめると 今の おなじ 場所で 見つかる・ごほうびは 1回だけ・クエストの 画面と ヒント', { timeout: 300000 }, async () => {
+test('時を越える手紙（千年前の ミドリナ地方）: 千年前で 埋める 前は 今に 何も ない・埋めると 今の おなじ 場所で 見つかる・ごほうびは 1回だけ・クエストの 画面と ヒント', { timeout: 300000 }, async () => {
   const O = MAPS[OW], F = MAPS[FIELD];
   const allF = () => true;
   for (const k of LETTER8C_SIDE) {
     const p = LETTER8C_SPOTS[k];
     const dig = O.npcById[`c8c_dig_${k}`], bury = F.npcById[`c8c_bury_${k}`];
     assert.ok(dig && bury && dig.x === bury.x && dig.y === bury.y && dig.x === p.x, `${k}: おなじ 座標`);
-    assert.ok(!condOk(dig.show, (f) => f === LETTER8C.start(k)), 'うめる 前は 今に 何も ない');
+    assert.ok(!condOk(dig.show, (f) => f === LETTER8C.start(k)), '埋める 前は 今に 何も ない');
     assert.ok(F.npcById[LETTER8C_ASKERS[k]], 'たのむ 人');
     assert.ok(letterReward8c(k).length, `ごほうび ${k}`);
     const near = D4.map(([dx, dy]) => [p.x + dx, p.y + dy]).find(([x, y]) => canStand(O, x + 0.5, y + 0.5, allF) && canStand(F, x + 0.5, y + 0.5, allF));
@@ -861,18 +861,18 @@ test('時をこえる手紙（千年前の ミドリナ地方）: 千年前で �
     await talk(bot, LETTER8C_ASKERS[k]);
     assert.ok(c.flags[LETTER8C.start(k)], `${k}: たのまれた`);
     const q1 = subQuests(c).find((q) => q.name === letterName8c(k));
-    assert.ok(q1 && q1.find === `c8c_bury_${k}` && !q1.ready, 'クエストの 画面: うめる 場所');
+    assert.ok(q1 && q1.find === `c8c_bury_${k}` && !q1.ready, 'クエストの 画面: 埋める 場所');
     const p = LETTER8C_SPOTS[k];
     const near = D4.map(([dx, dy]) => [p.x + dx, p.y + dy]).find(([x, y]) => canStand(O, x + 0.5, y + 0.5, has) && canStand(F, x + 0.5, y + 0.5, has));
     await place(bot, OW, near[0], near[1]);
     await talk(bot, `c8c_dig_${k}`);
-    assert.ok(!c.flags[LETTER8C.found(k)], 'うめる 前は 何も ない');
+    assert.ok(!c.flags[LETTER8C.found(k)], '埋める 前は 何も ない');
     await place(bot, FIELD, near[0], near[1]);
     bot.choice = 0;
     await talk(bot, `c8c_bury_${k}`);
     assert.ok(c.flags[LETTER8C.bury(k)]);
     const q2 = subQuests(c).find((q) => q.name === letterName8c(k));
-    assert.ok(q2 && q2.who === `c8c_dig_${k}` && q2.ready, 'クエストの 画面: 今で さがす');
+    assert.ok(q2 && q2.who === `c8c_dig_${k}` && q2.ready, 'クエストの 画面: 今で 探す');
     const [rid, rn] = letterReward8c(k)[0];
     const cnt = () => (c.items || []).filter((e) => e.id === rid).reduce((s, e) => s + e.n, 0);
     const before = cnt();
@@ -920,7 +920,7 @@ test('文字: 第8章 第3幕の ファイルは 文字の ルールの チェ�
   assert.ok(tok.includes('ミドリナ地方'), '第2幕クリアの あとの トキネ');
 });
 
-test('絵と 音: 要塞の タイル（2D は 16×16 を ぬる・動く・2.5D）・テーマ・人の え・クッパードと マジカメックの 大きな すがた・曲', async () => {
+test('絵と 音: 要塞の タイル（2D は 16×16 を ぬる・動く・2.5D）・テーマ・人の え・クッパードと マジカメックの 大きな 姿・曲', async () => {
   const { paintTile, hasTileArt, isAnimated } = await import('../public/js/client/render/tiles.js');
   const { CH6_TILES, CH6_PROPS, CH6_THEMES } = await import('../public/js/client/render/tiles-ch6.js');
   const { partOfTile } = await import('../public/js/client/render/themes.js');

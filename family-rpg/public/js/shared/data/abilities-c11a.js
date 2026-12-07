@@ -26,7 +26,7 @@ export const C11A_ABILITIES = {
   },
   m11a_cm_trail: {
     name: '光のしっぽ', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [112, 126], thr: 99, element: 'light' }, cast: '{a}が、くるりとまわって、光のしっぽをふりまいた！', anim: 'c11a_trail',
+    effect: { type: 'magic', base: [112, 126], thr: 99, element: 'light' }, cast: '{a}が、くるりと回って、光のしっぽをふりまいた！', anim: 'c11a_trail',
     desc: '光のしっぽをふりまいて、敵みんなに光のダメージ。',
   },
   // ── あまのがわエイ ──
@@ -37,13 +37,13 @@ export const C11A_ABILITIES = {
   },
   m11a_ry_wave: {
     name: '星くずの波', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [108, 122], thr: 99, element: 'ice' }, cast: '{a}が大きなひれをふって、星くずの波をおこした！', anim: 'c11a_wave',
+    effect: { type: 'magic', base: [108, 122], thr: 99, element: 'ice' }, cast: '{a}が大きなひれをふって、星くずの波を起こした！', anim: 'c11a_wave',
     desc: '星くずの波で、敵みんなに氷のダメージ。',
   },
   // ── ながれぼしトビウオ ──
   m11a_tb_jump: {
     name: '流れ星ジャンプ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、船のへりから飛び上がって、{t}にとびかかった！', anim: 'c11a_jump',
+    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、船のへりから飛び上がって、{t}に飛びかかった！', anim: 'c11a_jump',
     desc: '飛び上がって、1人に大きなダメージ。',
   },
   m11a_tb_splash: {
@@ -59,8 +59,8 @@ export const C11A_ABILITIES = {
   },
   m11a_cr_shell: {
     name: 'こうらをとじる', kind: 'monster', mp: 3, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、星のこうらを、ぎゅっととじた！', anim: 'c11a_shell',
-    desc: 'こうらをとじて、自分の守りを上げる。',
+    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、星のこうらを、ぎゅっと閉じた！', anim: 'c11a_shell',
+    desc: 'こうらを閉じて、自分の守りを上げる。',
   },
   // ── ほしのこひつじ ──
   m11a_rm_horn: {
@@ -80,7 +80,7 @@ export const C11A_ABILITIES = {
     desc: '光の糸をはじいて、1人に光の大きなダメージ。',
   },
   m11a_ws_tie: {
-    name: '星むすび', kind: 'monster', mp: 4, target: 'enemy',
+    name: '星結び', kind: 'monster', mp: 4, target: 'enemy',
     effect: { type: 'debuff', stat: 'agi', mult: 0.75, chance: 0.6 }, cast: '{a}が、{t}の足に、光の糸をくるくるまきつけた！', anim: 'c11a_tie',
     desc: '光の糸をまきつけて、1人の素早さを下げる。',
   },
@@ -104,8 +104,8 @@ export const C11A_ABILITIES = {
   },
   m11b_fang: {
     name: '星座のかみつき', kind: 'monster', target: 'enemy',
-    effect: { type: 'c11aFang' }, cast: '{a}が、大きな口をあけて、とびかかった！', anim: 'c11b_fang',
-    desc: 'ねらった1人に、とても大きなダメージ。「防御」で、へらせる。',
+    effect: { type: 'c11aFang' }, cast: '{a}が、大きな口を開けて、飛びかかった！', anim: 'c11b_fang',
+    desc: 'ねらった1人に、とても大きなダメージ。「防御」で、減らせる。',
   },
   m11b_pulse: {
     name: '星のこどう', kind: 'monster', mp: 0, target: 'enemy',
@@ -114,7 +114,7 @@ export const C11A_ABILITIES = {
   },
   m11b_mend: {
     name: '星をつなぐ光', kind: 'monster', target: 'self',
-    effect: { type: 'c11aMend' }, cast: '{a}から、光の線がのびて、仲間の星をつないだ！', anim: 'c11b_mend',
+    effect: { type: 'c11aMend' }, cast: '{a}から、光の線が伸びて、仲間の星をつないだ！', anim: 'c11b_mend',
     desc: '光の線で、仲間の星のHPを回復する。',
   },
   m11b_sweep: {
@@ -142,7 +142,7 @@ export const C11A_ABILITIES = {
   m11p_brag: {
     name: 'いばる', kind: 'monster', target: 'self',
     effect: { type: 'c11aBrag' }, cast: '{a}「おれさまは、星の海一番の船長だぞ！」', anim: 'c11p_brag',
-    desc: 'むねをはって、いばっている。何もしない。',
+    desc: '胸をはって、いばっている。何もしない。',
   },
   m11p_throw: {
     name: '時計なげ', kind: 'monster', target: 'enemy',
@@ -152,7 +152,7 @@ export const C11A_ABILITIES = {
   m11p_anchor: {
     name: 'いかりなげ', kind: 'monster', target: 'enemy',
     effect: { type: 'c11aAnchor' }, cast: '{a}「いかりをくらえ！」', anim: 'c11p_anchor',
-    desc: 'いかりを投げて、1人にダメージ。番がおそくなる。「防御」で、ふせげる。',
+    desc: 'いかりを投げて、1人にダメージ。番がおそくなる。「防御」で、防げる。',
   },
   m11p_dizzy: {
     name: '目を回す', kind: 'monster', target: 'self',

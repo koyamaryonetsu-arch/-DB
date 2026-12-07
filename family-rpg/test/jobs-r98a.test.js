@@ -47,10 +47,10 @@ const master = (c, ...jobs) => { for (const j of jobs) c.jobs[j] = { lv: JOB_MAX
 const parts = (e) => (e?.type === 'multi' ? e.parts || [] : e ? [e] : []);
 
 // ───────────── データ ─────────────
-test('第98回 K1: 2つの きずなの職業（tier 4・req 2つ・幻の はんい・ならびの 最後・1つ 1ファイル）', () => {
-  assert.deepEqual(KIZUNA_IDS.slice(0, 2), NEW, 'K1班の 2つが さいしょ（あとの 組は うしろに 足す。jobs-r98b など）');
+test('第98回 K1: 2つの きずなの職業（tier 4・req 2つ・幻の はんい・並びの 最後・1つ 1ファイル）', () => {
+  assert.deepEqual(KIZUNA_IDS.slice(0, 2), NEW, 'K1班の 2つが 最初（あとの 組は 後ろに 足す。jobs-r98b など）');
   assert.deepEqual(PHANTOM_ORDER.slice(0, 16).includes('kuuchou_master'), false);
-  assert.deepEqual(PHANTOM_ORDER.slice(16, 18), NEW, '前の 16この あと（掲示板の しるしの 番号は かわらない）');
+  assert.deepEqual(PHANTOM_ORDER.slice(16, 18), NEW, '前の 16この あと（掲示板の しるしの 番号は 変わらない）');
   for (const id of NEW) {
     const j = JOBS[id];
     assert.equal(kizunaOf(id).job, j);
@@ -91,7 +91,7 @@ test('第98回 K1: 親は 新しい 系統の 伝説 ＋ もとからの 流れ�
   assert.ok(jobAncestry('hokage').has('konoha') && jobAncestry('hokage').has('ninja'));
 });
 
-test('第98回 K1: なり方の 条件（今 ある タグと 数だけ・2つ きわめて 条件を みたすと なれる）', () => {
+test('第98回 K1: なり方の 条件（今 ある タグと 数だけ・2つ 極めて 条件を みたすと なれる）', () => {
   assert.equal(PHANTOM_TAGS.length, 23, 'タグは 足して いない（引っ越しコードの 番号は そのまま）');
   // 今の 16この 条件の 数の はんい
   const old = PHANTOM_ORDER.slice(0, 16).flatMap((id) => PHANTOM_JOBS[id].conds);
@@ -181,7 +181,7 @@ function measure(id) {
   return { st, sk };
 }
 
-test('第98回 K1: 看板の きまり（一番 強い・同じ 形の 技の 1.1倍 以上・今の 幻の 一番 強い 技を こえない・MP は 4回 以上）', () => {
+test('第98回 K1: 看板の 決まり（一番 強い・同じ 形の 技の 1.1倍 以上・今の 幻の 一番 強い 技を 越えない・MP は 4回 以上）', () => {
   const oldTop = Math.max(...PHANTOM_ORDER.slice(0, 16).map((id) => Math.max(...measure(id).sk.map((s) => s.e))));
   for (const id of NEW) {
     const { st, sk } = measure(id);
@@ -207,7 +207,7 @@ function mk(job, lv = 80) {
   return c;
 }
 
-test('第98回 K1: 火の意志（たおれた 仲間 1人ごとに 強く なる）・八竜影分身の術は 分身を 6人 出して 消える', () => {
+test('第98回 K1: 火の意志（倒れた 仲間 1人ごとに 強く なる）・八竜影分身の術は 分身を 6人 出して 消える', () => {
   const run = (dead) => {
     const me = mk('hachiryu_hokage');
     const pals = [mk('kuuchou_master'), mk('kuuchou_master')];

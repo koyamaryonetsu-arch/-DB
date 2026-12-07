@@ -11,7 +11,7 @@ export const TOWER_ABILITIES = {
   },
   m_stone_skin: {
     name: '石の体', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.5, dur: 25 }, cast: '{a}の体が、ただの石像のようにかたまった！', anim: 'guard',
+    effect: { type: 'buff', stat: 'def', mult: 1.5, dur: 25 }, cast: '{a}の体が、ただの石像のように固まった！', anim: 'guard',
     desc: '体を石にして、守りを大きく上げる。',
   },
   // からくりの守り手
@@ -22,7 +22,7 @@ export const TOWER_ABILITIES = {
   },
   m_clock_stance: {
     name: '反撃の構え', kind: 'monster', target: 'self',
-    effect: { type: 'stance', stance: 'counter', mult: 1.3, ignoreDef: 0.1 }, cast: '{a}は、カチリと音を立てて、うでの歯車を止めた！', anim: 'guard',
+    effect: { type: 'stance', stance: 'counter', mult: 1.3, ignoreDef: 0.1 }, cast: '{a}は、カチリと音を立てて、腕の歯車を止めた！', anim: 'guard',
     desc: '反撃の構え。次の番まで、物理で攻撃してきた相手に反撃する。',
   },
   m_clock_wind: {
@@ -38,7 +38,7 @@ export const TOWER_ABILITIES = {
   },
   m_wind_cut: {
     name: '風のやいば', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'magic', element: 'wind', base: [66, 80], thr: 99 }, cast: '{a}は、{t}に、するどい風のやいばをとばした！', anim: 'wind2',
+    effect: { type: 'magic', element: 'wind', base: [66, 80], thr: 99 }, cast: '{a}は、{t}に、するどい風のやいばを飛ばした！', anim: 'wind2',
     desc: 'するどい風のやいばで、1人にダメージ。',
   },
 
@@ -62,8 +62,8 @@ export const TOWER_ABILITIES = {
   },
   m_comet_tail: {
     name: 'ほうき星のしっぽ', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [36, 46], thr: 99 }, cast: '{a}は、もえる星のしっぽを、ぐるりと振り回した！', anim: 'comet_tail',
-    desc: 'もえる星のしっぽで、敵みんなにダメージ。',
+    effect: { type: 'magic', element: 'fire', base: [36, 46], thr: 99 }, cast: '{a}は、燃える星のしっぽを、ぐるりと振り回した！', anim: 'comet_tail',
+    desc: '燃える星のしっぽで、敵みんなにダメージ。',
   },
   // 星見の目玉
   m_eye_beam: {
@@ -97,7 +97,7 @@ export const TOWER_ABILITIES = {
   // 第32回: HPが 25%より へると 使う（monsters-ch5.js の phases の addActions）
   m_argos_meteor: {
     name: '流星群', kind: 'monster', mp: 10, target: 'enemies',
-    effect: { type: 'magic', element: 'light', base: [60, 72], thr: 99 }, cast: '{a}は、3つの目で、夜空をにらみつけた！\n流れ星が、雨のようにふりそそぐ！', anim: 'star_light',
+    effect: { type: 'magic', element: 'light', base: [60, 72], thr: 99 }, cast: '{a}は、3つの目で、夜空をにらみつけた！\n流れ星が、雨のように降り注ぐ！', anim: 'star_light',
     desc: '夜空から流れ星をふらせて、敵みんなに大きなダメージ。',
   },
   m_argos_beam: {
@@ -113,7 +113,7 @@ export const TOWER_ABILITIES = {
   },
   m_argos_judge: {
     name: '星のさばき', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', element: 'light', mult: 1.45, ignoreDef: 0.5 }, cast: '{a}の、星のさばき！\n空から、星の光の柱がふりそそいだ！', anim: 'star_judge',
+    effect: { type: 'phys', element: 'light', mult: 1.45, ignoreDef: 0.5 }, cast: '{a}の、星のさばき！\n空から、星の光の柱が降り注いだ！', anim: 'star_judge',
     desc: '空から星の光の柱をふらせる。敵みんなに、とても大きなダメージ。身を守ると半分になる。',
   },
 };

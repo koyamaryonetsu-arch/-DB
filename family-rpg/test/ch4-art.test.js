@@ -55,7 +55,7 @@ test('第4章の 2D の 絵: 8しゅるいの タイルに 絵が あり、16×1
   assert.notEqual(a, b, '砂漠の ちがい');
 });
 
-test('第4章の マップで つかう タイルは 全部 絵が ある（まっくろに ならない。砂嵐の あとの タイルも）', () => {
+test('第4章の マップで 使う タイルは 全部 絵が ある（真っ黒に ならない。砂嵐の あとの タイルも）', () => {
   const ids = new Set();
   for (const id of ['south', 'north_well']) {
     const m = MAPS[id];
@@ -63,7 +63,7 @@ test('第4章の マップで つかう タイルは 全部 絵が ある（ま�
     for (const g of m.gates || []) { ids.add(g.open); ids.add(g.closed); }
   }
   for (const t of ids) assert.ok(hasTileArt(t), `タイル ${TILE_INFO[t]?.name ?? t}`);
-  for (const id of CH4_TILES) assert.ok(ids.has(id), `${TILE_INFO[id].name} は マップで つかわれている`);
+  for (const id of CH4_TILES) assert.ok(ids.has(id), `${TILE_INFO[id].name} は マップで 使われている`);
 });
 
 test('砂嵐: うごく（16コマ）・となりの マスと つながる・16コマで もとに もどる', () => {
@@ -171,7 +171,7 @@ test('2D の となりの 様子（prepareMap）: 日干試練がは かべの �
     }
   }
   assert.ok(storm > 400, '砂嵐の かべ');
-  assert.ok(duneGates > 0, 'ひらくと 砂丘に なる ところ');
+  assert.ok(duneGates > 0, '開くと 砂丘に なる ところ');
   // 村の 井戸・かんばんは 砂ばくの 中なら 砂の 上（草の 中なら 草の 上）
   const at = (x, y) => (x < 0 || y < 0 || x >= m.w || y >= m.h ? -1 : m.tiles[i(x, y)]);
   let onSand = 0;
@@ -234,8 +234,8 @@ test('2.5D の え: ヤシの 葉は すきまが とうめい、サボテンは
   for (const p of frames) {
     assert.equal(p.w, 128);
     for (let k = 0; k < 4; k++) {
-      assert.ok(p.get(k * 32 + 16, 18), `かたまり ${k} の まんなか`);
-      assert.equal(p.get(k * 32, 0), null, `かたまり ${k} の すみ`);
+      assert.ok(p.get(k * 32 + 16, 18), `塊 ${k} の まんなか`);
+      assert.equal(p.get(k * 32, 0), null, `塊 ${k} の すみ`);
       assert.ok(p.px.every((c) => !c || HEX.test(c)));
     }
   }
@@ -249,7 +249,7 @@ test('2.5D の え: ヤシの 葉は すきまが とうめい、サボテンは
   }
 });
 
-test('洞窟の 色（sand）: 北の古井戸は あたたかい 砂の 色・第4章の タイルは 色を かえない', () => {
+test('洞窟の 色（sand）: 北の古井戸は 暖かい 砂の 色・第4章の タイルは 色を かえない', () => {
   assert.equal(MAPS.north_well.theme, 'sand');
   for (const id of CH4_TILES) assert.equal(partOfTile(id), 'none', TILE_INFO[id].name);
   for (const name of CH4_EXTRAS) assert.equal(partOfExtra(name), 'none', name);
@@ -291,7 +291,7 @@ test('天気: 砂ぼこり（sand）と 砂嵐（sandstorm）。かすみの 色
   assert.equal(hazeOf('steam'), '232, 240, 255');
   for (const k of ['sand', 'sandstorm']) {
     const [r, g, b] = hazeOf(k).split(',').map(Number);
-    assert.ok(r > b + 50 && g > b, `${k} は あたたかい 色`);
+    assert.ok(r > b + 50 && g > b, `${k} は 暖かい 色`);
   }
   // かいてみる（ブラウザ なし）
   for (const kind of WEATHER_KINDS) {
@@ -312,7 +312,7 @@ test('天気: 砂ぼこり（sand）と 砂嵐（sandstorm）。かすみの 色
   const inner = Number(stops[0].split(',')[3].replace(')', '')), outer = Number(stops[1].split(',')[3].replace(')', ''));
   assert.ok(inner < outer && inner < 0.15 && outer >= 0.3, `かすみ ${inner} → ${outer}`);
   const grains = m2.log.fill.filter(([, , w, h, c]) => w > h && /^#/.test(c));
-  assert.ok(grains.length > 250 * 4 * 0.8, `よこに ながい すじ ${grains.length}`);
+  assert.ok(grains.length > 250 * 4 * 0.8, `横に 長い すじ ${grains.length}`);
   const sand = new Weather(), m3 = mockCtx();
   sand.draw(m3.ctx, 320, 180, 16, 'sand', 0, 0);
   assert.equal(m3.log.gradients, 0, '砂ぼこりは うすい かすみ だけ');
@@ -351,7 +351,7 @@ test('戦いの 背景: 砂漠（昼・夜）・砂の 洞窟・海辺・地下�
   assert.equal(ZONE_BG_CH4.s_canal2, 'canal');
   assert.equal(FIXED_CH4.armor_scorpion.bg, 'canal');
   for (const bg of Object.values(ZONE_BG_CH4)) assert.ok(battleBgSpec(bg), `出現表 ${bg}`);
-  for (const f of Object.values(FIXED_CH4)) assert.ok(battleBgSpec(f.bg), `きまった 戦い ${f.bg}`);
+  for (const f of Object.values(FIXED_CH4)) assert.ok(battleBgSpec(f.bg), `決まった 戦い ${f.bg}`);
   // 夜の 砂ばくは 昼の データから（night-art.js の nightBg）
   const day = battleBgSpec('desert'), night = battleBgSpec('desert_night');
   assert.equal(night.night, true);
@@ -396,7 +396,7 @@ const CANAL_VARIANTS = {
   [T.DAM]: [...Array(32).keys()],
 };
 
-test('地下水路の 2D の 絵: 8しゅるいの タイルに 絵が あり、16×16 を 全部 ぬる（ちがい・様子・コマ）。水は 16コマで ながれる', () => {
+test('地下水路の 2D の 絵: 8しゅるいの タイルに 絵が あり、16×16 を 全部 ぬる（ちがい・様子・コマ）。水は 16コマで 流れる', () => {
   for (const id of CANAL_TILES) {
     assert.ok(hasTileArt(id) && CH4_PAINTERS[id], `${TILE_INFO[id].name} の 絵`);
     const frames = id === T.CANAL_WATER ? [...Array(16).keys()] : [0];
@@ -410,7 +410,7 @@ test('地下水路の 2D の 絵: 8しゅるいの タイルに 絵が あり、
   const seen = new Set();
   for (let t = 0; t < 4000; t += 37) seen.add(frameOf(T.CANAL_WATER, t));
   assert.equal(seen.size, 16, 'コマが すすむ');
-  assert.notEqual(paintTile(T.CANAL_WATER, 0, 0).px.join(), paintTile(T.CANAL_WATER, 0, 3).px.join(), '水が ながれる');
+  assert.notEqual(paintTile(T.CANAL_WATER, 0, 0).px.join(), paintTile(T.CANAL_WATER, 0, 3).px.join(), '水が 流れる');
   // 水路の 底は ばしょで もようが ちがう・水門は しまった と 開いた で ちがう・こうしも ちがう
   assert.notEqual(paintTile(T.CANAL_BED, 0).px.join(), paintTile(T.CANAL_BED, 1).px.join(), '底の 模様');
   assert.notEqual(paintTile(T.SLUICE, 0).px.join(), paintTile(T.SLUICE_OPEN, 0).px.join(), '水門');
@@ -429,7 +429,7 @@ test('地下水路の 2D の 絵: 8しゅるいの タイルに 絵が あり、
   }
 });
 
-test('地下水路の まわりの ふつうの タイル（たいまつ・レバー・階段・柱・がれき・ボスの ゆか）は 水路の え で かく（mask の CANAL_CTX）', () => {
+test('地下水路の 周りの 普通の タイル（たいまつ・レバー・階段・柱・がれき・ボスの ゆか）は 水路の え で かく（mask の CANAL_CTX）', () => {
   for (const id of CANAL_CTX_TILES) {
     const m = id === T.TORCH ? 1 | CANAL_CTX : CANAL_CTX;
     const canal = paintTile(id, 1, 0, m), plain = paintTile(id, 1, 0, m & ~CANAL_CTX);
@@ -441,7 +441,7 @@ test('地下水路の まわりの ふつうの タイル（たいまつ・レ�
   assert.equal(paintTile(T.LEVER, 2, 0, 0).px.join(), paintTile(T.LEVER, 2, 0, 2).px.join());
 });
 
-test('地下水路の 水: 32×32 の 模様で となりの マスと つながる（東へ・南へ）・16コマで 32ドット ながれて もとに もどる・2.5D の 水も おなじ 模様', () => {
+test('地下水路の 水: 32×32 の 模様で となりの マスと つながる（東へ・南へ）・16コマで 32ドット 流れて もとに もどる・2.5D の 水も おなじ 模様', () => {
   const diff = (a, b) => a.px.filter((c, k) => c !== b.px[k]).length;
   for (const flow of [0, 1]) {
     for (const f of [0, 5, 11]) {
@@ -458,13 +458,13 @@ test('地下水路の 水: 32×32 の 模様で となりの マスと つなが
     const p0 = new Painter(32, 32), p16 = new Painter(32, 32);
     paintCanalWater(p0, 0, 0, 0, 32, 32, flow);
     paintCanalWater(p16, 0, 0, 16, 32, 32, flow);
-    assert.ok(diff(p0, p16) < 32 * 32 * 0.01, `16コマで ひとまわり: ${diff(p0, p16)}`);
+    assert.ok(diff(p0, p16) < 32 * 32 * 0.01, `16コマで 一回り: ${diff(p0, p16)}`);
   }
   // 東へ・南へ で もようが ちがう（さざなみは どちらも よこ）
   assert.notEqual(canalWaterPainter(0, 0).px.join(), canalWaterPainter(0, 1).px.join());
 });
 
-test('地下水路の 底: 64×64 の ひびわれ 模様で となりの マスと つながる（風紋は 流れの むきで かわる）', () => {
+test('地下水路の 底: 64×64 の ひびわれ 模様で となりの マスと つながる（風紋は 流れの むきで 変わる）', () => {
   for (const flow of [0, 1]) {
     const big = new Painter(64, 64);
     paintCanalBed(big, 0, 0, 64, 64, flow);
@@ -493,7 +493,7 @@ function canalTestMap(gates = []) {
   return { id: 'canal_test', kind: 'dungeon', theme: 'canal', w: t.w, h: t.h, tiles: t.tiles, gates };
 }
 
-test('地下水路の となりの 様子（prepareMap）: 水路の 岸・通路の ふちの 石・かべの かお・水路の かべの たいまつ と レバー。とびらで 底 ⇔ 水 ⇔ せき が かわっても おなじ', () => {
+test('地下水路の となりの 様子（prepareMap）: 水路の 岸・通路の ふちの 石・かべの かお・水路の かべの たいまつ と レバー。とびらで 底 ⇔ 水 ⇔ せき が 変わっても おなじ', () => {
   const m = canalTestMap();
   const r = prepareMap(m);
   const i = (x, y) => y * m.w + x;
@@ -538,7 +538,7 @@ test('地下水路の となりの 様子（prepareMap）: 水路の 岸・通�
   assert.notEqual(extraPainter('canal_wall_top_sun', 0).px.join(), extraPainter('canal_wall_top', 0).px.join(), '日の あたる うえ');
 });
 
-test('地下水路の 2.5D: かべは 洞窟の かべと おなじ 高さ・水門と こうしは かべの 中の とびら・水路の 底と 水は 通路より ひくい', () => {
+test('地下水路の 2.5D: かべは 洞窟の かべと おなじ 高さ・水門と こうしは かべの 中の とびら・水路の 底と 水は 通路より 低い', () => {
   const cw = blockSpec(T.CANAL_WALL, 3, 4);
   assert.equal(cw.h, blockSpec(T.CAVE_WALL, 3, 4).h, 'かべの 高さ');
   assert.equal(cw.south[0], 't');
@@ -571,7 +571,7 @@ test('地下水路の 2.5D: かべは 洞窟の かべと おなじ 高さ・水
   assertFull(rb, 'がれきの 石');
 });
 
-test('地下水路の 色（canal）: ふつうの ダンジョンの タイルは 黄土色の 石と 青緑の 水・地下水路の タイルは 色を かえない', () => {
+test('地下水路の 色（canal）: 普通の ダンジョンの タイルは 黄土色の 石と 青緑の 水・地下水路の タイルは 色を かえない', () => {
   for (const id of CANAL_TILES) assert.equal(partOfTile(id), 'none', TILE_INFO[id].name);
   for (const name of CANAL_EXTRAS) assert.equal(partOfExtra(name), 'none', name);
   // 水路の え で かいた たいまつ・かいだん などは 色を かえない（ふつうの ときは いままで どおり）

@@ -86,7 +86,7 @@ test('王宮の子どもと、迷子の子ラクダ: 2人の話 → 王家の森
   assert.ok(!c.flags[CAMEL8.found] && said(msgs, /ルルの話を、思い出して/) && !battled(msgs, ''));
   msgs = await talkTo(bot, 'c8d_camel', [CAMEL8_ANSWER]);
   assert.ok(c.flags[CAMEL8.found] && said(msgs, /ねんねん、ラクダの子/));
-  assert.equal(CAMEL8_WAYS[CAMEL8_ANSWER], 'ルルの子守歌を、やさしく歌う');
+  assert.equal(CAMEL8_WAYS[CAMEL8_ANSWER], 'ルルの子守歌を、優しく歌う');
   assert.ok(!shows('c8d_camel', c) && shows('c8d_camel_home', c), '子ラクダは 広場へ');
   assert.ok(q(c, qd.name).ready && q(c, qd.name).who === 'c8d_camel_host');
   await rewarded(c, qd, () => talkTo(bot, 'c8d_camel_host'));

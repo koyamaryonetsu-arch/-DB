@@ -95,7 +95,7 @@ const has = (ev, text) => [...ev.lines, ...(ev.postLines || [])].some((l) => l.i
 const isolate = (b, m, t) => act(b, m, { type: 'ability', id: ALONE_ID, target: t.id });
 
 // ───────────── データ ─────────────
-test('魔物: ノクト（本気。Lv55）と 魔王ソリトゥス（3つの 段階）。きまった 戦い・背景・曲（名前の 約束）', () => {
+test('魔物: ノクト（本気。Lv55）と 魔王ソリトゥス（3つの 段階）。決まった 戦い・背景・曲（名前の 約束）', () => {
   assert.deepEqual(Object.keys(MONSTERS_FINAL).sort(), [NOCTO2, SOLITUS].sort());
   for (const id of [NOCTO2, SOLITUS]) {
     const m = MONSTERS[id];
@@ -123,7 +123,7 @@ test('魔物: ノクト（本気。Lv55）と 魔王ソリトゥス（3つの �
   assert.equal(LETTER_FLAG, 'c5_letter_given');
 });
 
-test('品: ノクト（本気）は ふたつの紋章のお守り（1人 1つ）と ちなんだ ★5。ソリトゥスは きずなの星と、今までで 一番 強い ★5 の 剣（かならず）', () => {
+test('品: ノクト（本気）は 二つの紋章のお守り（1人 1つ）と ちなんだ ★5。ソリトゥスは きずなの星と、今までで 一番 強い ★5 の 剣（必ず）', () => {
   const nb = monsterDrops(NOCTO2).filter((d) => d.kind === 'boss').map((d) => d.item);
   assert.deepEqual(nb, ['nocto2_twin_charm']);
   assert.equal(bossRareOf(NOCTO2), 'nocto2_night_blade');
@@ -174,7 +174,7 @@ test('仲間の ノクト（NOCTO_COMPANION）: 魔剣士・前の 戦いに ち
 });
 
 // ───────────── ノクト（本気）─────────────
-test('ノクト（本気）: はじめに だれかを まねる・影 2体 → 合体技の 前触れ → 合体技は 合体技の 予約も くだく（組の だれかが 身を 守れば 守れる）', () => {
+test('ノクト（本気）: 初めに だれかを まねる・影 2体 → 合体技の 前触れ → 合体技は 合体技の 予約も くだく（組の だれかが 身を 守れば 守れる）', () => {
   for (const guard of [false, true]) {
     const { b, m, a } = battle(NOCTO2, { seed: 21 });
     assert.ok(m.mimic && a.some((x) => x.nsMimicked), 'はじめに まねる');
@@ -183,7 +183,7 @@ test('ノクト（本気）: はじめに だれかを まねる・影 2体 → 
     m.n1Acts = (m.n1CloneAt || 0) + 2;
     m.recent = [];
     const cmd = decideMonster(b, m);
-    assert.equal(cmd.id, COMBO_READY, '影が そろうと かならず 前触れ');
+    assert.equal(cmd.id, COMBO_READY, '影が そろうと 必ず 前触れ');
     act(b, m, cmd);
     assert.equal(m.telegraph, COMBO);
     for (const x of a) { x.ready = false; x.atb = 30; }
@@ -204,7 +204,7 @@ test('ノクト（本気）: はじめに だれかを まねる・影 2体 → 
   }
 });
 
-test('ノクト（本気）: HPが 半分でも 終わらない（たおすと 勝ち）。半分で 言葉が かわる（リーダーの フラグ: 思い出の かけら 6つ・ピピの 手紙を わたした）', () => {
+test('ノクト（本気）: HPが 半分でも 終わらない（倒すと 勝ち）。半分で 言葉が 変わる（リーダーの フラグ: 思い出の かけら 6つ・ピピの 手紙を わたした）', () => {
   const cases = [[{}, false, false], [Object.fromEntries(SHARD_FLAGS.map((f) => [f, true])), true, false], [{ [LETTER_FLAG]: true }, false, true],
     [Object.fromEntries([...SHARD_FLAGS, LETTER_FLAG].map((f) => [f, true])), true, true]];
   for (const [flags, shards, letter] of cases) {
@@ -236,24 +236,24 @@ test('ノクト（本気）: HPが 半分でも 終わらない（たおすと �
 });
 
 // ───────────── ソリトゥス: 第1段階 ─────────────
-test('一人にする: 動けない・仲間の 回復も 補助も とどかない・ソリトゥスの ダメージが 大きい。合体技の 予約の 組を ねらって 手を ひきはなす', () => {
+test('一人にする: 動けない・仲間の 回復も 補助も 届かない・ソリトゥスの ダメージが 大きい。合体技の 予約の 組を ねらって 手を ひきはなす', () => {
   const { b, m, a } = battle(SOLITUS, { seed: 31 });
   assert.equal(m.slPhase, 1);
   const ev = isolate(b, m, a[1]);
   assert.ok(ev.slAlone && a[1].status.rift?.kind === ALONE, JSON.stringify(a[1].status));
-  assert.ok(has(ev, 'おまえは、ひとりだ') && has(ev, 'よびかける'));
+  assert.ok(has(ev, 'おまえは、一人だ') && has(ev, 'よびかける'));
   assert.deepEqual(aloneAllies(b).map((x) => x.id), [a[1].id]);
   // 回復・補助が とどかない（自分の 補助は とどく）
   a[1].hp = 10;
   const h = evOf(a[3]);
   b.heal(a[3], a[1], { base: [100, 120] }, h, 1);
   assert.equal(a[1].hp, 10);
-  assert.ok(has(h, '回復がとどかない'));
+  assert.ok(has(h, '回復が届かない'));
   const bf = evOf(a[0]);
   b.applyBuff(a[0], a[1], { stat: 'def', mult: 1.3, dur: 20 }, bf);
-  assert.ok(!a[1].buffs.def && has(bf, 'とどかない'));
+  assert.ok(!a[1].buffs.def && has(bf, '届かない'));
   b.applyBuff(a[1], a[1], { stat: 'def', mult: 1.3, dur: 20 }, evOf(a[1]));
-  assert.ok(a[1].buffs.def, '自分の 補助は とどく');
+  assert.ok(a[1].buffs.def, '自分の 補助は 届く');
   // 番が 来ても 動けない
   b.onReady(a[1]);
   assert.equal(b.queue.find((q) => q.id === a[1].id)?.cmd.type, 'incapacitated');
@@ -278,11 +278,11 @@ test('一人にする: 動けない・仲間の 回復も 補助も とどかな
   assert.ok(MONSTERS[SOLITUS].actions.some((x) => x.id === ALONE_ID && x.cond.includes('c5:nsBond')), 'よやくが ある ときは よく ねらう');
 });
 
-test('新しい コマンド「よびかける」: 一人の 仲間を すぐ もどす。手をのばすでは もどせない。オートの 仲間も 回復の あとで よびかける。4回で 自分で もどる', () => {
+test('新しい コマンド「よびかける」: 一人の 仲間を すぐ もどす。手を伸ばすでは もどせない。オートの 仲間も 回復の 後で 呼びかける。4回で 自分で もどる', () => {
   const { b, m, a } = battle(SOLITUS, { seed: 33 });
   assert.equal(b.validate(a[0], { type: CALL }).ok, false, 'だれも ひとりで ない');
   isolate(b, m, a[2]);
-  assert.equal(b.validate(a[0], { type: 'reach', target: a[2].id }).ok, false, '手をのばすでは もどせない');
+  assert.equal(b.validate(a[0], { type: 'reach', target: a[2].id }).ok, false, '手を伸ばすでは もどせない');
   assert.equal(b.validate(a[2], { type: CALL, target: a[2].id }).ok, false, '自分には 使えない');
   assert.equal(b.validate(a[0], { type: CALL, target: a[2].id }).ok, true);
   // オート（ふつう）: 回復の あとで よびかける
@@ -308,7 +308,7 @@ test('段階: 1回の 攻撃で 2つ とばない・第2段階で 背景が ひ�
   const ev = evOf(a[0]);
   b.cur = ev;
   b.damage(a[0], m, m.maxHp * 5, ev, { element: 'phys' });
-  assert.ok(m.alive && m.slPhase === 2, '第1段階から 一気に たおれない');
+  assert.ok(m.alive && m.slPhase === 2, '第1段階から 一気に 倒れない');
   assert.ok(m.hp > m.maxHp * conf.p3, '第3段階も とばない');
   assert.ok(ev.slPhase?.phase === 2 && ev.bg === VOID_BG && b.bg === VOID_BG);
   assert.equal(b.snapshot().bg, VOID_BG, 'つなぎ直しても 闇の 背景');
@@ -330,7 +330,7 @@ test('段階: 1回の 攻撃で 2つ とばない・第2段階で 背景が ひ�
   assert.ok(!m.alive && b.killed.includes(SOLITUS));
 });
 
-test('きずなを食べる（第2段階から）: 前触れは かならず 来る。身を 守ると 予約も 強くなる 力も 守れて ダメージ 半分。守らないと 食べられて ソリトゥスが 回復', () => {
+test('きずなを食べる（第2段階から）: 前触れは 必ず 来る。身を 守ると 予約も 強くなる 力も 守れて ダメージ 半分。守らないと 食べられて ソリトゥスが 回復', () => {
   const { b, m, a } = battle(SOLITUS, { seed: 42 });
   const conf = MONSTERS[SOLITUS].solitus;
   hpTo(b, a[0], m, conf.p2 - 0.03);
@@ -412,7 +412,7 @@ test('家族の きずな技（第3段階）: だれでも（職業を 問わず
   assert.equal(b.validate(a[0], { type: BOND }).ok, true);
 });
 
-test('家族の きずな技を だれが おす: オートの 仲間は たまったら 使う。手で 戦っている 家族が いる ときは まつ（BOND_WAIT）。ゲストの ノクトは おさない', () => {
+test('家族の きずな技を だれが おす: オートの 仲間は たまったら 使う。手で 戦っている 家族が いる ときは まつ（BOND_WAIT）。ゲストの ノクトは 幼い', () => {
   for (const human of [false, true]) {
     const { b, m, a } = battle(SOLITUS, { seed: 52, human });
     const conf = MONSTERS[SOLITUS].solitus;
@@ -455,7 +455,7 @@ test('終わらない夜（第3段階）: night.every 回 動くと 前触れ �
   assert.ok(dmg(a[1]) > 200 && dmg(a[0]) < dmg(a[1]) * 0.7, `${dmg(a[0])} / ${dmg(a[1])}`);
 });
 
-test('知っている 人（knowsFinal）: よびかけるを 回復より 先に。ふつうの オートは 回復の あと', () => {
+test('知っている 人（knowsFinal）: 呼びかけるを 回復より 先に。普通の オートは 回復の あと', () => {
   const { b, m, a } = battle(SOLITUS, { seed: 54 });
   isolate(b, m, a[2]);
   a[0].hp = 10;
@@ -482,7 +482,7 @@ test('シミュレーション: tools/sim-final.mjs（超級職 4人・Lv55。�
   assert.ok(r.phase >= 2);
 });
 
-test('きまった 戦い nocto_2・solitus: 台本の ["battle", …] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 240000 }, async () => {
+test('決まった 戦い nocto_2・solitus: 台本の ["battle", …] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 240000 }, async () => {
   for (const [enc, sp] of [['nocto_2', NOCTO2], ['solitus', SOLITUS]]) {
     const world = new GameWorld({ offline: true, rng: makeRng(59), rateLimit: false });
     const ken = new Bot(world, 'ケン');
@@ -546,7 +546,7 @@ test('絵: ノクト（本気）と とても 大きな 魔王ソリトゥス（
     d.draw(b.g, 1);
     assert.notDeepEqual(a.pts, b.pts, `${id}: コマで うごく`);
     const used = new Set([...a.colors, ...b.colors].map((c) => c.toLowerCase()));
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: つかわない いろ`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: 使わない いろ`);
   }
   // ソリトゥスは 今までで いちばん 大きい ボス（見た目の 大きさ。第2部 第7章 第2幕からの 細かく 描いた ボスは size × artScale）
   assert.ok(MONSTER_ART.solitus.size[0] >= 170 && MONSTER_ART.solitus.size[0] > Math.max(...Object.keys(MONSTER_ART).filter((id) => id !== SOLITUS).map((id) => monsterSize(id)?.[0] || 0)));
@@ -554,7 +554,7 @@ test('絵: ノクト（本気）と とても 大きな 魔王ソリトゥス（
   assert.ok((MONSTER_ART.nocto_2.size[0] + 2 * MONSTER_ART.nocto_clone.size[0] + 18) * 0.7 <= BW - 12);
 });
 
-test('絵: 背景 2つ（星のない広間・ひとりぼっちの闇）と エフェクト（新しい 技 全部・よびかける・家族の きずな技）', () => {
+test('絵: 背景 2つ（星のない広間・ひとりぼっちの闇）と エフェクト（新しい 技 全部・呼びかける・家族の きずな技）', () => {
   assert.deepEqual(Object.keys(FINAL_BG).sort(), ['castle_top', 'solitus_void']);
   const calls = [];
   const ctx = new Proxy({}, {
@@ -583,7 +583,7 @@ test('絵: 背景 2つ（星のない広間・ひとりぼっちの闇）と エ
   assert.ok(FINAL_OWN_TELE.has(NOCTO2) && FINAL_OWN_TELE.has(SOLITUS));
 });
 
-test('がめん: ひとりぼっちの しるし・「よびかける」は 一番 上（手をのばすは 出ない）・家族の きずな技の ボタン・前触れの わ・バナー', () => {
+test('がめん: ひとりぼっちの しるし・「よびかける」は 一番 上（手を伸ばすは 出ない）・家族の きずな技の ボタン・前触れの わ・バナー', () => {
   const box = () => ({ box: { classList: { set: new Set(), add(k) { this.set.add(k); }, toggle(k, on) { if (on) this.set.add(k); else this.set.delete(k); } }, dataset: {} } });
   const boxes = new Map([['a0', box()], ['a1', box()], ['a4', box()]]);
   const allies = [{ id: 'a0', name: 'ケン', alive: true, side: 'ally' }, { id: 'a1', name: 'ミカ', alive: true, side: 'ally', trap: ALONE }, { id: 'a4', name: 'ノクト', alive: true, side: 'ally', n2Guest: true }];
@@ -595,7 +595,7 @@ test('がめん: ひとりぼっちの しるし・「よびかける」は 一�
   };
   earthMarks(sc);
   assert.ok(boxes.get('a1').box.classList.set.has('n1-alone') && boxes.get('a1').box.dataset.trap === 'ひとりぼっち');
-  assert.equal(earthReachItem(sc, allies[0]), null, '手をのばすは 出ない');
+  assert.equal(earthReachItem(sc, allies[0]), null, '手を伸ばすは 出ない');
   let f = finalCmdItems(sc, allies[0]);
   assert.deepEqual(f.items.map((x) => x.value), ['call']);
   assert.ok(f.info.includes('ひとりぼっち'));

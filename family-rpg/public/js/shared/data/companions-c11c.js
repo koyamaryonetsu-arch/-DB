@@ -20,7 +20,7 @@ export const FRIENDS_C11C = {
     growth: { hp: 1.05, mp: 0.5, str: 1.25, def: 1.15, agi: 0.95, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm11c_ts_spear'], [9, 'sukara'], [14, 'baikiruto'], [20, 'm11c_ts_star']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ほしのトランプへい。仲間になると、夜空の星の数を、いっしょにかぞえてくれる。',
+    note: 'ほしのトランプへい。仲間になると、夜空の星の数を、一緒にかぞえてくれる。',
   },
   c11c_bird: {
     rate: 1 / 13, mix: ['beast'], names: ['テンビン', 'ハカリン', 'ツリアイ', 'ピヨカリ'],
@@ -48,7 +48,7 @@ export const FRIENDS_C11C = {
     growth: { hp: 1.2, mp: 0.6, str: 1.15, def: 1.3, agi: 0.6, mag: 0.5, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm11c_tu_spear'], [9, 'hoimi'], [14, 'sukara'], [20, 'm11c_tu_sun']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'たいようのトランプへい。仲間になると、さむい日に、ぽかぽかとあたためてくれる。',
+    note: 'たいようのトランプへい。仲間になると、寒い日に、ぽかぽかと温めてくれる。',
   },
   c11c_moth: {
     rate: 1 / 24, mix: ['beast'], names: ['サクガ', 'ヒラヒラ', 'リンプン', 'ヒカリガ'],

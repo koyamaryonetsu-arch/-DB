@@ -56,7 +56,7 @@ const WORK7_NPCS = [
   // 34. 東の平原: 道場（いつも）・道場の 先生・道場やぶり（→ 入門した 弟子）・弟子の 男の子・羊かいの おばさん・となりの おじいさん
   ['fq_dojo_hall', '小さな剣術道場', 'mon:fq_dojo_hall', 'fq_dojo_hall', 'overworld', DOJO_SPOT.x, DOJO_SPOT.y, { show: SHOWN, fixed: true }],
   ['fq_dojo_host', '道場の若い先生ミヤコ', 'fq_dojo_master', 'fq_dojo_host', 'overworld', 147, 28, { show: SHOWN }],
-  ['fq_dojo_rival', '道場やぶりのゴンゾウ', 'fq_dojo_rival', 'fq_dojo_rival', 'overworld', 153, 29, { show: SHOWN }],
+  ['fq_dojo_rival', '道場破りのゴンゾウ', 'fq_dojo_rival', 'fq_dojo_rival', 'overworld', 153, 29, { show: SHOWN }],
   ['fq_dojo_v1', '弟子の男の子ヤヒコ', 'fq_dojo_kid', 'fq_dojo_v1', 'overworld', 146, 31, { show: SHOWN, wander: 1 }],
   ['fq_dojo_v2', '羊かいのおばさん', 'fq_shepherd', 'fq_dojo_v2', 'overworld', 156, 26, { show: SHOWN }],
   ['fq_dojo_v3', 'となりのおじいさん', 'oldman', 'fq_dojo_v3', 'overworld', 151, 32, { show: SHOWN }],
@@ -65,7 +65,7 @@ const WORK7_NPCS = [
   ['fq_pipe_host', 'ユノハの湯の番頭ゴロウ', 'fq_bath_master', 'fq_pipe_host', 'north', 117, 84, { show: SHOWN }],
   ['fq_pipe_v1', '湯の見習いのモモ', 'fq_bath_girl', 'fq_pipe_v1', 'north', 116, 87, { show: SHOWN }],
   ['fq_pipe_v2', '石工のおじさん', 'fq_mason', 'fq_pipe_v2', 'north', 122, 84, { show: SHOWN }],
-  ['fq_pipe_v3', '土管あそびの子ども', 'fq_pipe_kid', 'fq_pipe_v3', 'north', 125, 85, { show: SHOWN, wander: 1 }],
+  ['fq_pipe_v3', '土管遊びの子ども', 'fq_pipe_kid', 'fq_pipe_v3', 'north', 125, 85, { show: SHOWN, wander: 1 }],
   ['fq_pipe_plant', 'ひっこしたパックンフラワー', 'mon:pakkun', 'fq_pipe_plant', 'north', 121, 87, { show: after(WQ7.pipeDone) }],
 ];
 export const WORK7_NPC_IDS = WORK7_NPCS.map((r) => r[0]);

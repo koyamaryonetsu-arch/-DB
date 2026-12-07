@@ -10,7 +10,7 @@ export const FRIENDS_CH2 = {
     rate: 1 / 12, names: ['カモメン', 'ソラノ', 'ウミネ', 'かもたろう'],
     growth: { hp: 0.85, mp: 0.6, str: 1.05, def: 0.8, agi: 1.4, mag: 0.6, heal: 0.6 },
     learn: [[1, 'm_dive'], [4, 'm_gust'], [8, 'piorimu'], [12, 'kamaitachi'], [17, 'm_storm_wing']],
-    note: 'とてもすばやい。空から急降下して戦う。',
+    note: 'とても素早い。空から急降下して戦う。',
   },
   shell_knight: {
     rate: 1 / 14, names: ['シェルン', 'カイガラ', 'ヤドー', 'かたまる'],
@@ -52,7 +52,7 @@ export const FRIENDS_CH2 = {
     rate: 1 / 18, names: ['ストーム', 'アラシ', 'ハヤテ', 'ゲイル'],
     growth: { hp: 1.0, mp: 0.7, str: 1.2, def: 0.9, agi: 1.45, mag: 0.8, heal: 0.6 },
     learn: [[1, 'm_dive'], [5, 'm_storm_wing'], [10, 'kamaitachi'], [16, 'piorimu']],
-    note: '嵐の中をとぶ鳥。風の技で敵みんなを切りさく。',
+    note: '嵐の中を飛ぶ鳥。風の技で敵みんなを切りさく。',
   },
   coral_golem: {
     rate: 1 / 18, names: ['サンゴー', 'コーラル', 'ゴロン', 'ももいろ'],

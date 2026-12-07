@@ -52,7 +52,7 @@ test('第49回 O4: 放水は 水色の しぶき・ホースの 水が ある', 
   assert.equal(iss.filter((p) => p.kind === 'o4Car' && p.v === 'fire').length, 3);
 });
 
-test('第49回 O4: 新幹線は 横に ながい 電車が 画面の はしから はしへ', () => {
+test('第49回 O4: 新幹線は 横に 長い 電車が 画面の はしから はしへ', () => {
   const parts = firstParts('ox_shinkansen', ONE, { ability: 'rw_shinkansen' });
   const tr = parts.find((p) => p.kind === 'o4Car' && p.v === 'train');
   assert.ok(tr, '電車');
@@ -95,7 +95,7 @@ test('第49回 O4: 合体技は ため なし・人数の 長さ（2人 1.6s・3
   for (const id of ['dt_uukanpi', 'dt_hakkeyoi']) assert.equal(axPlan(AX_SKILLS_O4[id], { key: id, dual: true }).total, 1900, id);
 });
 
-test('第49回 O4: 敵が まねて 味方に つかっても 下向きに 出る（電車・ボール・ホース）', () => {
+test('第49回 O4: 敵が まねて 味方に 使っても 下向きに 出る（電車・ボール・ホース）', () => {
   for (const [anim, key] of [['ox_shuuden', 'rw_shuuden'], ['ox_homerun', 'bb_homerun'], ['ox_housui', 'ff_housui']]) {
     const r = playAx(anim, ALLY4, { fromAlly: false, toParty: true, ability: key, n: 4, hitWin: axPlan(anim, { key, n: 4 }).hit });
     assert.deepEqual(r.errors, [], anim);

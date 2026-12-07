@@ -41,7 +41,7 @@ export const FRIENDS_C11D = {
     growth: { hp: 1.0, mp: 0.5, str: 1.35, def: 1.0, agi: 1.35, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm11d_dw_slash'], [9, 'baikiruto'], [14, 'sukara'], [20, 'm11d_dw_sun']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'あかつきナイト。仲間になると、朝いちばんに、おはようと起こしてくれる。',
+    note: 'あかつきナイト。仲間になると、朝一番に、おはようと起こしてくれる。',
   },
   c11d_shard: {
     rate: 1 / 24, mix: ['spirit'], names: ['カケラ', 'ホシクズ', 'キラボシ', 'ツブツブ'],

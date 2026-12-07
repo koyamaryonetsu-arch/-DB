@@ -11,7 +11,7 @@ export const HIRA_R86A_ABILITIES = {
   hi_shiroinu: sk('yokai_bridge', {
     name: '白い犬のきば', kana: 'しろいいぬのきば', mp: 18, target: 'enemy',
     effect: { type: 'phys', mult: 3.0, element: 'wind', vsBuff: 1.3, oni: true },
-    desc: '大きな白い犬のきばのような風が、敵1体にかみつく。自分を強くしている敵には、もっとよく効く。', cast: '{a}のうしろに、白い犬のすがたがうかんだ！', anim: 'r86a_onizume',
+    desc: '大きな白い犬のきばのような風が、敵1体にかみつく。自分を強くしている敵には、もっとよく効く。', cast: '{a}の後ろに、白い犬の姿がうかんだ！', anim: 'r86a_onizume',
   }),
   // 竜神の剣士: 2ひきの 竜の きばで 敵全体を 2回
   hi_nihiki: sk('ryujin_kenshi', {

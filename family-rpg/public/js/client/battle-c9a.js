@@ -205,7 +205,7 @@ export function c9aDraw(scene, x, m, c, px, py, w, h, base) {
   // スイトール1号
   if (c.c9AimEvery) {
     if (c.c9Broken) {
-      tag(x, px + w / 2, Math.max(8, py + 6), `すいこみ口こわれた！なおるまで${c.c9FixLeft ?? 0}`, base, '#1a2a10', '#c8ff8a', 92);
+      tag(x, px + w / 2, Math.max(8, py + 6), `吸い込み口こわれた！なおるまで${c.c9FixLeft ?? 0}`, base, '#1a2a10', '#c8ff8a', 92);
     } else if (c.c9Aim) {
       x.globalAlpha = base * (0.5 + Math.sin(T / 70) * 0.4);
       x.strokeStyle = '#ff4a6a';
@@ -257,7 +257,7 @@ export function c9aDraw(scene, x, m, c, px, py, w, h, base) {
     if (!c.hmWin) {
       if ((c.hmBreathAim || []).length) {
         const names = c.hmBreathAim.map((id) => scene.c?.get?.(id)?.name).filter(Boolean).join('と');
-        tag(x, px + w / 2, py + h * 0.62, `やみのいぶき…！ねらい：${names}`, base, '#14142a', '#d8d8ff', Math.min(150, 50 + names.length * 7));
+        tag(x, px + w / 2, py + h * 0.62, `闇のいぶき…！ねらい：${names}`, base, '#14142a', '#d8d8ff', Math.min(150, 50 + names.length * 7));
       } else if (c.hmBreathEvery) dots(x, px + w / 2, by + 21, c.hmBreathLeft || 0, c.hmBreathEvery, base, T, ['#9a9ad0', '#ff4a6a', '#2a2040']);
     }
   }
@@ -282,9 +282,9 @@ export function c9aPresent(scene, ev, fx, anim, actor) {
   // 3人組
   if (ev.c9tAim) warn('！星の子がねらわれた！「防御」で守ろう！');
   if (ev.c9tSuck?.guard) { scene.glowStatus?.(ev.c9tSuck.guard, '#bff4ff'); good(`${nm(ev.c9tSuck.guard)}が、星の子を守った！`); }
-  if (ev.c9tSuck && !ev.c9tSuck.guard) { scene.shake?.(700, 8); warn(`星の子の光が、すわれた…！（${spicaStars(ev.c9tSuck.light, scene.c9spica?.max || 3)}）`); }
-  if (ev.c9tBreak) good(ev.c9tBreak.stop ? 'すいこみが止まった！' : 'すいこみ口をこわした！', 'sparkle');
-  if (ev.c9tFix) warn('すいこみ口が、なおってしまった…！');
+  if (ev.c9tSuck && !ev.c9tSuck.guard) { scene.shake?.(700, 8); warn(`星の子の光が、座れた…！（${spicaStars(ev.c9tSuck.light, scene.c9spica?.max || 3)}）`); }
+  if (ev.c9tBreak) good(ev.c9tBreak.stop ? '吸い込みが止まった！' : '吸い込み口をこわした！', 'sparkle');
+  if (ev.c9tFix) warn('吸い込み口が、なおってしまった…！');
   if (ev.c9tDown) {
     // メカが ばくはつして 3人組が 空の かなたへ（たのしい えんしゅつ。render/battlefx-c9a.js の c9t_boom）
     const m = scene.c?.get?.(ev.c9tDown.id);
@@ -294,11 +294,11 @@ export function c9aPresent(scene, ev, fx, anim, actor) {
     good('ホシドロ一味は、空のかなたへ！', 'sparkle');
   }
   // ホシモリ
-  if (ev.c9hWarn) warn(`！やみのいぶき…ねらいは${ev.c9hWarn.ids.map(nm).join('と')}！`);
+  if (ev.c9hWarn) warn(`！闇のいぶき…ねらいは${ev.c9hWarn.ids.map(nm).join('と')}！`);
   if (ev.c9hBreath) {
     for (const id of ev.c9hBreath.out) scene.glowStatus?.(id, '#3a3a6a');
     for (const id of ev.c9hBreath.kept) scene.glowStatus?.(id, '#ffb84a');
-    if (ev.c9hBreath.out.length) warn('火が消えた！「明かりをわける」を！');
+    if (ev.c9hBreath.out.length) warn('火が消えた！「明かりを分ける」を！');
     else if (ev.c9hBreath.kept.length) good('ともしびを、手でかこって守った！', 'sparkle');
   }
   if (ev.c9hShare) { scene.glowStatus?.(ev.c9hShare.to, '#ffb84a'); good(`${nm(ev.c9hShare.to)}のともしびが、ともった！`, 'sparkle'); }
@@ -321,8 +321,8 @@ export function c9aCmdItems(scene, a) {
   if (!a || a.torch9 !== 1 || !(a.abilities || []).includes(SHARE)) return { items, info };
   const u = unlit(scene);
   if (!u.length) return { items, info };
-  items.push({ html: '<span class="dual-cmd">明かりをわける</span>', value: 'c9ashare', cls: 'k-dual' });
-  info = `${u.map((x) => x.name).join('・')}のともしびが消えている！「明かりをわける」で、火をつけ直そう（消えていると、力が弱くなる）。`;
+  items.push({ html: '<span class="dual-cmd">明かりを分ける</span>', value: 'c9ashare', cls: 'k-dual' });
+  info = `${u.map((x) => x.name).join('・')}のともしびが消えている！「明かりを分ける」で、火をつけ直そう（消えていると、力が弱くなる）。`;
   return { items, info };
 }
 export function c9aCmdPick(scene, a, value) {
@@ -331,7 +331,7 @@ export function c9aCmdPick(scene, a, value) {
   if (value !== 'c9ashare') return false;
   const u = unlit(scene);
   if (!u.length) return scene.openCommand();
-  scene.showMenu(u.map((x) => ({ label: `${x.name}　HP${x.hp}`, value: x.id })), (it) => scene.send({ type: 'ability', id: SHARE, target: it.value }), () => scene.openCommand(), 'だれに明かりをわける？');
+  scene.showMenu(u.map((x) => ({ label: `${x.name}　HP${x.hp}`, value: x.id })), (it) => scene.send({ type: 'ability', id: SHARE, target: it.value }), () => scene.openCommand(), 'だれに明かりを分ける？');
   scene.targeting = { side: 'ally', done: (id) => scene.send({ type: 'ability', id: SHARE, target: id }), dead: false };
   return true;
 }

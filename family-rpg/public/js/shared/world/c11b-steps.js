@@ -213,7 +213,7 @@ export function c11bInteract(world, s, tx, ty) {
   }
   // 戸の となりで 戸を しらべた
   if (map.tiles[ty * map.w + tx] === T.C11B_DOOR) {
-    runSteps(world, s, [['say', null, '地面に、三日月のしるしがある。\n（上に乗って、しらべると、もう片方の町へ行ける）']]);
+    runSteps(world, s, [['say', null, '地面に、三日月のしるしがある。\n（上に乗って、調べると、もう片方の町へ行ける）']]);
     return true;
   }
   // ランプ（おもて）
@@ -226,7 +226,7 @@ export function c11bInteract(world, s, tx, ty) {
     }
     const off = [...new Set(map.c11b.lamps.map((q) => q.f))].filter((f) => f !== L.f);
     const color = L.c === 'b' ? '金' : '青';
-    setMarks(world, s, [L.f], off, `${color}いランプが、ともった！\nうらの、かげが、ゆらりと動いた…。`, `おもてで、${color}いランプを、ともした！\nかげの橋が、動いた…。`);
+    setMarks(world, s, [L.f], off, `${color}いランプが、ともった！\nうらの、影が、ゆらりと動いた…。`, `おもてで、${color}いランプを、ともした！\n影の橋が、動いた…。`);
     return true;
   }
   return false;
@@ -253,7 +253,7 @@ export function stepC11b(world, s, tx, ty) {
     const was = H.hint;
     H.hint = nextHint11b(S, { side: map.c11b.side, x: tx, y: ty }, has);
     // 第104回 A班: 第4幕の 月かげの 間は スピカの 声（map.c11b.helpText）
-    if (H.hint && !was) world.send(s, { t: 'toast', text: map.c11b.helpText || 'ホタル「…こっち、こっち！」\n（小さな光が、次の場所を、てらしている）' });
+    if (H.hint && !was) world.send(s, { t: 'toast', text: map.c11b.helpText || 'ホタル「…こっち、こっち！」\n（小さな光が、次の場所を、照らしている）' });
   }
   return false;
 }

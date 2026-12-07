@@ -346,7 +346,7 @@ function buildPastMap(maps) {
   // 泉の里に はじめて 入った（時が 止まっている）
   m.triggers.push({ id: 'c6_spring_arrive', x: SPRING.x + 1, y: SPRING.y + 1, w: SPRING.w - 2, h: SPRING.h - 2, script: 'c6_spring_arrive', show: { all: [C6.past], not: ['c6_spring_seen'] } });
   // 石の かんばん
-  m.signs.push({ x: HAMLET.x + HAMLET.w + 1, y: HAMLET.y + 6, text: '石に、星の形がきざまれている。\n「ホシフルの里」' });
+  m.signs.push({ x: HAMLET.x + HAMLET.w + 1, y: HAMLET.y + 6, text: '石に、星の形が刻まれている。\n「ホシフルの里」' });
   for (const s of m.signs) m.tiles[s.y * m.w + s.x] = T.SIGN;
   // 歩いて 行けない 草地は 森に（里から 歩いて 行ける ところ だけ）
   closeOff(m, [Math.floor(PAST_POS.hamletIn.x), Math.floor(PAST_POS.hamletIn.y)]);
@@ -399,9 +399,9 @@ function addPresent(maps) {
   ow.actions.push({ x: C.vine.x, y: C.vine.y, script: 'c6_vine' });
   // はじまりの勇者の像（ルミナの町の 広場。c6_start から c6_flow まで うすく 消えかける）
   const S = C.statue;
-  ow.npcs.push(npc('hero_statue', 'はじまりの勇者の像', [S.x, S.y], 'hero_statue', 'c6_statue', { show: { not: [C6.start] } }));
-  ow.npcs.push(npc('hero_statue_back', 'はじまりの勇者の像', [S.x, S.y], 'hero_statue', 'c6_statue', { show: { all: [C6.flow] } }));
-  ow.npcs.push(npc('hero_statue_faded', 'はじまりの勇者の像', [S.x, S.y], 'hero_statue_faded', 'c6_statue', { show: { all: [C6.start], not: [C6.flow] } }));
+  ow.npcs.push(npc('hero_statue', '始まりの勇者の像', [S.x, S.y], 'hero_statue', 'c6_statue', { show: { not: [C6.start] } }));
+  ow.npcs.push(npc('hero_statue_back', '始まりの勇者の像', [S.x, S.y], 'hero_statue', 'c6_statue', { show: { all: [C6.flow] } }));
+  ow.npcs.push(npc('hero_statue_faded', '始まりの勇者の像', [S.x, S.y], 'hero_statue_faded', 'c6_statue', { show: { all: [C6.start], not: [C6.flow] } }));
   // 時のいせき（今は 木の根と がれきに うもれた 遺跡）
   addRuinOutside(ow, 'toki_ruin_1f');
 }

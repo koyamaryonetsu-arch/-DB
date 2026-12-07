@@ -35,7 +35,7 @@ export const MONSTERS_C7S = {
     race: 'dragon', size: 's', flying: true, hit: 'bite', region: 6, art: 'tobiuo', artScale: 1.1, tint: { hueTo: 4, sat: 1.15, light: 1.0 },
     resist: { bolt: 1.35, fire: 0.85, ice: 1.0, poison: 0.5, sleep: 0.6, confuse: 0.6 }, drops: { common: ['jou_herb', 10], rare: ['c7s_island_dagger', 80] },
     actions: [{ w: 3, id: 'm7s_pk_jump' }, { w: 2, id: 'm7s_pk_splash', cond: 'notRecent:m7s_pk_splash' }, { w: 1, id: 'attack' }],
-    desc: '海からピョーンと飛び出す、赤くてまるい魚。むれで、次々にとびかかってくる。雷がよく効く。',
+    desc: '海からピョーンと飛び出す、赤くてまるい魚。むれで、次々に飛びかかってくる。雷がよく効く。',
   },
   // カロン: こうらを せおった ほねの カメ（マリオの 敵。がいこつ剣士の 絵の 色がえ）。たおれると バラバラに なるが、また 組み上がる
   karon: {
@@ -43,7 +43,7 @@ export const MONSTERS_C7S = {
     race: 'undead', size: 'm', hit: 'slash', region: 6, art: 'skeleton', artScale: 1.05, tint: { hueTo: 40, sat: 0.3, light: 1.3 },
     resist: { light: 1.4, dark: 0.3, fire: 1.1, poison: 0, sleep: 0.3, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['c7s_island_axe', 80] },
     actions: [{ w: 3, id: 'm7s_kr_bone' }, { w: 1, id: 'm7s_kr_crumble', cond: 'notRecent:m7s_kr_crumble' }, { w: 2, id: 'attack' }],
-    desc: 'こうらをせおった、ほねのカメ。ほねをブーメランのように投げてくる。バラバラになっても、また組み上がる。光がよく効く。',
+    desc: 'こうらをせおった、骨のカメ。骨をブーメランのように投げてくる。バラバラになっても、また組み上がる。光がよく効く。',
   },
   // ジュゲム: 雲に のって、上から トゲの たまを 落とす 子分（マリオの 敵）
   jugemu: {
@@ -83,10 +83,10 @@ export const MONSTERS_C7S = {
     c7s: { kind: 'tide', tide: { high: 4, low: 3, p2At: 0.5, p2High: 3, broadside: { mult: 1.2, ignoreDef: 0.3 }, aground: 1.5 } },
     actions: [{ w: 3, id: 'm7r_cannon' }, { w: 2, id: 'm7r_crew', cond: 'notRecent:m7r_crew' }, { w: 1, id: 'm7r_barrel', cond: 'notRecent:m7r_barrel' }, { w: 1, id: 'm7r_anchor', cond: 'notRecent:m7r_anchor' }],
     phases: [
-      { hpBelow: 0.5, msg: ['手下たち「ホック船長に、しかられるぞ！」', '海賊たちが、たいほうに、どんどん火薬をつめこんだ！', '（いっせいほうげきが、はやくなった…！）'], buff: { atk: 1.08 } },
+      { hpBelow: 0.5, msg: ['手下たち「ホック船長に、しかられるぞ！」', '海賊たちが、大砲に、どんどん火薬をつめこんだ！', '（いっせいほうげきが、はやくなった…！）'], buff: { atk: 1.08 } },
       { hpBelow: 0.2, msg: ['ジョリーホック号のマストが、ミシミシと音を立てた…！', '守りが弱くなった！'], debuff: { def: 0.85 } },
     ],
-    desc: 'ホック船長の手下たちがのる、黒い海賊船。しおが満ちるとたいほうをうちまくり、しおが引くと、サンゴしょうにのり上げて動けなくなる。',
+    desc: 'ホック船長の手下たちがのる、黒い海賊船。潮が満ちると大砲をうちまくり、潮が引くと、サンゴしょうにのり上げて動けなくなる。',
   },
 
   // ── Step 4 の さいご: ホック船長（灯台の ボス。Lv76。2だん）──
@@ -103,10 +103,10 @@ export const MONSTERS_C7S = {
       { w: 1, id: 'm7l_laugh', cond: 'notRecent:m7l_laugh' }, { w: 1, id: 'attack' },
     ],
     phases: [
-      { hpBelow: 0.5, msg: ['…チクタク…チクタク…', 'ホック船長「こ、この音は…！ワニのやつめ、ここまで来たのか！」', 'ホック船長は、あわててサーベルを振り回し始めた！', '（板わたりの号令が、はやくなった…！）'], buff: { atk: 1.1 }, addActions: [{ w: 2, id: 'm7l_frenzy', cond: 'notRecent:m7l_frenzy' }] },
+      { hpBelow: 0.5, msg: ['…チクタク…チクタク…', 'ホック船長「こ、この音は…！ワニのやつめ、ここまで来たのか！」', 'ホック船長は、あわててサーベルを振り回し始めた！', '（板渡りの号令が、はやくなった…！）'], buff: { atk: 1.1 }, addActions: [{ w: 2, id: 'm7l_frenzy', cond: 'notRecent:m7l_frenzy' }] },
       { hpBelow: 0.2, msg: ['灯台の下で、チクタクワニが、大きな口を開けて待っている…！', 'ホック船長の足が、ガクガクふるえている！守りが弱くなった！'], debuff: { def: 0.85 } },
     ],
-    desc: '千年前の海をあらす、海賊の船長。右手は金のかぎ。邪魔な者を「板わたり」で海へ落とし、大波をおこす。チクタクという時計の音が、大嫌い。',
+    desc: '千年前の海をあらす、海賊の船長。右手は金のかぎ。邪魔な者を「板渡り」で海へ落とし、大波を起こす。チクタクという時計の音が、大嫌い。',
   },
 };
 

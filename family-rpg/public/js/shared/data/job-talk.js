@@ -73,7 +73,7 @@ export const JOB_SAY = {
   hyper_rescue: '「助けをまつ人の所へ、すぐ行くぞ！」',
   top_streamer: '「登録者、1000万人突破！」',
   triple_face: '「ぼくには、顔が3つある」',
-  hikeshi_god: '「どんな火事も、まかせとけ！」',
+  hikeshi_god: '「どんな火事も、任せとけ！」',
   world_streamer: '「世界のみんな、見てるー？」',
   // 第66回 E2
   esports_king: '「世界一のコンボ、見せてあげる！」',
@@ -85,7 +85,7 @@ export const JOB_SAY = {
 };
 // 第66回 C班（伝説の職業。jobs-legend-r66c.js）
 Object.assign(JOB_SAY, {
-  souri: '「国の未来は、わたしにまかせて！」',
+  souri: '「国の未来は、わたしに任せて！」',
   kaichou: '「うむ。全部、買い取ろう」',
   hatarakikata: '「定時なので、帰ります！」',
   ano_kata: '「…すべては、ひみつだよ」',
@@ -107,13 +107,13 @@ Object.assign(JOB_SAY, {
 // 第83回 B班: ぬ〜べ〜の 系統（jobs-r83b.js）
 Object.assign(JOB_SAY, {
   elem_teacher: '「わたしの生徒は、わたしが守る！」',
-  nube: '「おにの手よ、生徒を守れ！」',
+  nube: '「鬼の手よ、生徒を守れ！」',
   jigoku_sensei: '「先生は、絶対負けない！」',
 });
 // 第83回 A班: 封神演義の 系統（jobs-r83a.js）
 Object.assign(JOB_SAY, {
   fishing_doshi: '「…まだ、つれんのう」',
-  sennin_doshi: '「作戦は、まかせておけ！」',
+  sennin_doshi: '「作戦は、任せておけ！」',
   taikobo: '「スープー、行くぞ！」',
   hoshin_gunshi: '「その手は、もう読んでおる！」',
 });
@@ -126,7 +126,7 @@ Object.assign(JOB_SAY, {
 // 第84回 A班: 幽☆遊☆白書の 系統（jobs-r84a.js）
 Object.assign(JOB_SAY, {
   furyo: '「けんかなら、負けねえぞ！」',
-  reikai_tantei: '「事件なら、まかせとけ！」',
+  reikai_tantei: '「事件なら、任せとけ！」',
   yusuke: '「まだ、終わってねえ！」',
   makai_prince: '「へへっ、楽しくなってきたぜ！」',
 });

@@ -320,7 +320,7 @@ export function attachShaPast(m) {
   m.npcs.push(npc('kotoha', '社の見習いコトハ', [SHA.kotoha.x, SHA.kotoha.y], 'kotoha', 'c6_kotoha', { wander: 1 }));
   m.triggers.push({ id: 'c6_orih_meet', ...SHA.trigger, script: 'c6_orih_meet', show: { all: [C6B.omen], not: [C6B.orih] } });
   m.chests.push(...ROAD_FIELD_TREASURE.slice(0, SHA.chests.length).map((item, i) => ({ id: `h6_ow${i}`, x: SHA.chests[i][0], y: SHA.chests[i][1], item })));
-  m.signs.push({ x: SHA.hall.x1 + 1, y: SHA.hall.y1 + 1, text: '木の札に、星の形がきざまれている。\n「星読みの社」' });
+  m.signs.push({ x: SHA.hall.x1 + 1, y: SHA.hall.y1 + 1, text: '木の札に、星の形が刻まれている。\n「星読みの社」' });
   for (const s of m.signs) if (m.tiles[s.y * m.w + s.x] !== T.SIGN) m.tiles[s.y * m.w + s.x] = T.SIGN;
 }
 // 今: 森のひろばの こけむした 石の 台（社が あった 所）・古道の 入口（c6_orih で 開く。木の根の 下の 古い かいだん）

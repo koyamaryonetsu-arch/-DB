@@ -27,7 +27,7 @@ export { c7tMapId, C7T_FLOORS, C7T_NOW_FLOORS, C7T_REST, C7T_BOSS_FLOOR };
 export const C7T_PAST_MAPS = Array.from({ length: C7T_FLOORS }, (_, i) => c7tMapId(i + 1));
 export const C7T_NOW_MAPS = Array.from({ length: C7T_NOW_FLOORS }, (_, i) => c7tMapId(i + 1, true));
 export const C7T_MAPS = [...C7T_PAST_MAPS, ...C7T_NOW_MAPS];
-export const c7tName = (n, now) => (now ? `かれた水の神殿　${n}階（今）` : `みどりの水の神殿　${n}階`);
+export const c7tName = (n, now) => (now ? `かれた水の神殿　${n}階（今）` : `緑の水の神殿　${n}階`);
 
 // ───────────── 文字 → タイル（時代で ちがう）─────────────
 // 千年前は 洞窟の かべ・ゆか・水（テーマ c7_temple の みどりの 石と 青みどりの 水に 色がえ）、今は 第4章の かれた地下水路の タイル（もとの 砂色）

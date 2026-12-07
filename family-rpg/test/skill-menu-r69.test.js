@@ -24,7 +24,7 @@ const src = (p) => fs.readFileSync(new URL(`../public/${p}`, import.meta.url), '
 const lastMenu = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 
 // ───────────── 1. ならび ─────────────
-test('技の ならび: 物理の 倍率・呪文の 数・回復が おなじ ものさしで 弱い じゅん（ダメージ・回復の ない 技は あとで MPの じゅん）', () => {
+test('技の 並び: 物理の 倍率・呪文の 数・回復が おなじ ものさしで 弱い じゅん（ダメージ・回復の ない 技は 後で MPの じゅん）', () => {
   const ids = ['merazoma', 'sukuruto', 'hoimi', 'kabau', 'daichi', 'mera', 'behoimi', 'lt_ken'];
   assert.deepEqual(sortByStdPower(ids), ['mera', 'hoimi', 'daichi', 'behoimi', 'lt_ken', 'merazoma', 'kabau', 'sukuruto']);
   // しき: 呪文は 数の まんなか × ふつうの 魔力の 伸び、物理は ふつうの 攻撃 × 倍率（守りを むしする 技は その ぶん 強い）
@@ -50,7 +50,7 @@ test('技の ならび: 物理の 倍率・呪文の 数・回復が おなじ �
   assert.deepEqual(src0, ['nothing_x', 'merazoma', 'mera']);
 });
 
-test('技の ならび: 職業の ほせい（転職の ペナルティ）も その 人の 強さも 入れない', () => {
+test('技の 並び: 職業の ほせい（転職の ペナルティ）も その 人の 強さも 入れない', () => {
   const mk = (job, lv) => {
     const c = newCharacter({ id: 'p', name: 'テスト', look: {}, job });
     gainExp(c, expForLevel(lv) - c.exp);
@@ -77,7 +77,7 @@ test('技の ならび: 職業の ほせい（転職の ペナルティ）も �
 });
 
 // ───────────── 2. お気に入りの ならびかえ ─────────────
-test('お気に入り: 呪文・特技の わけかた（戦いと おなじ）・つかんで 動かす・見出しの 中だけ ならびを かえる', () => {
+test('お気に入り: 呪文・特技の わけかた（戦いと おなじ）・つかんで 動かす・見出しの 中だけ 並びを かえる', () => {
   assert.equal(favSection(ABILITIES.mera), 'spell');
   assert.equal(favSection(ABILITIES.daichi), 'skill');
   assert.equal(favSection(null), null);
@@ -129,7 +129,7 @@ test('お気に入り: サーバーの op order（おなじ 技の くみ だけ
   await tickN(world, 1);
 });
 
-test('お気に入り: メニューは 戦いと おなじ 見え方で つかんで 動かす（動かす・はずす・やめる。スマホは ▲▼◀▶・おく・やめる）', () => {
+test('お気に入り: メニューは 戦いと おなじ 見え方で つかんで 動かす（動かす・外す・やめる。スマホは ▲▼◀▶・おく・やめる）', () => {
   const m = src('js/client/ui/menu.js');
   const fav = m.slice(m.indexOf("    if (mode === 'fav') {"), m.indexOf("    if (mode === 'dual') {"));
   assert.match(fav, /label: '動かす', value: 'move'/);
@@ -165,7 +165,7 @@ test('使う技を選ぶ（第71回で 2つに）: 前の「使わない」は �
   assert.deepEqual(pub(me).cmdOff, ['mera'], '前からの 人（cmdOff が ない）は autoOff が 命令の 一覧にも きく');
   assert.ok(!pub(me).cmdOff.includes('hyado'));
   // 第111回 A班: 戦いの 技の 一覧に「オート×」の 印を 出す ので、autoOff も クライアントに おくる（えらぶのは 今も AIだけ）
-  assert.deepEqual(pub(me).autoOff, ['mera'], 'autoOff は 印の ために おくる');
+  assert.deepEqual(pub(me).autoOff, ['mera'], 'autoOff は 印の ために 送る');
   // 全部使う（戦いの あと）: つぎの 戦いでは みんな 出る
   for (const e of ctx.battle.enemies) { e.hp = 0; e.alive = false; }
   ctx.battle.checkEnd();
@@ -214,7 +214,7 @@ test('フィールドの 回復・回復以外: 回復は 弱い じゅん、回
 });
 
 // ───────────── 5. L・R と ひとまとまり ─────────────
-test('戦いの 技えらび: 種類は L・R（Q・E）、左右は 列の はしで 見えている ひとまとまり ずつ（おなじ 列・はしで とまる）', async () => {
+test('戦いの 技選び: 種類は L・R（Q・E）、左右は 列の はしで 見えている ひとまとまり ずつ（おなじ 列・はしで 止まる）', async () => {
   const inp = src('js/client/input.js');
   assert.match(inp, /KeyQ: 'l', KeyE: 'r'/);
   // 第106回: まどが 出て いる 間は いつも L・R（前は onLR の ある まど だけ）。コントローラーは タブ（onTab）が 先・

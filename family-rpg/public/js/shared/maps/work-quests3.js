@@ -75,11 +75,11 @@ const WORK3_NPCS = [
   // 21. 竜守りの村: 竜の 世話係・もえる まきおき場（消えると なくなる）・かぜひきの 子竜・火の番の じいさん
   ['fq_fire_host', '竜の世話係タツジ', 'snow_m', 'fq_fire_host', 'north', 60, 60, { show: SHOWN }],
   ['fq_fire_pile', 'けむりの出るまきおき場', 'mon:fq_fire_pile', 'fq_fire_pile', 'north', FIRE_SPOT.x, FIRE_SPOT.y, { show: until(WQ3.fireOut), fixed: true }],
-  ['fq_fire_v1', 'かぜひきの子竜ポッポ', 'mon:chibi_dragon', 'fq_fire_v1', 'north', 66, 61, { show: SHOWN }],
+  ['fq_fire_v1', '風邪ひきの子竜ポッポ', 'mon:chibi_dragon', 'fq_fire_v1', 'north', 66, 61, { show: SHOWN }],
   ['fq_fire_v2', '火の番のじいさん', 'oldman', 'fq_fire_v2', 'north', 59, 63, { show: SHOWN }],
   // 22. ホシフル村: 花好きの おばあさん・古い 宝箱（ひとくい箱。たおすと なくなる）・孫の サクラ・むかし話の じいさん
   ['fq_flower_host', '花好きのおばあさんハナ', 'fq_granny', 'fq_flower_host', 'overworld', 14, 104, { show: SHOWN }],
-  ['fq_flower_box', '村はずれの古い宝箱', 'mon:hitokui_box', 'fq_flower_box', 'overworld', BOX_SPOT.x, BOX_SPOT.y, { show: until(WQ3.flowerBox), fixed: true }],
+  ['fq_flower_box', '村外れの古い宝箱', 'mon:hitokui_box', 'fq_flower_box', 'overworld', BOX_SPOT.x, BOX_SPOT.y, { show: until(WQ3.flowerBox), fixed: true }],
   ['fq_flower_v1', 'ハナの孫のサクラ', 'girl', 'fq_flower_v1', 'overworld', 18, 104, { show: SHOWN, wander: 1 }],
   ['fq_flower_v2', '昔話のじいさん', 'oldman', 'fq_flower_v2', 'overworld', 40, 104, { show: SHOWN }],
   // 23. 鏡の湖: カッパの 子・カッパの じいさま・湖の つり人・大カッパの ドン太

@@ -33,7 +33,7 @@ export const R43J_ABILITIES = {
   pl_dash: {
     name: 'Bダッシュ', kana: 'びーだっしゅ', kind: 'skill', job: 'plumber', mp: 3, target: 'self', role: 'sup',
     effect: { type: 'buff', stat: 'agi', mult: 1.3, dur: 30 },
-    desc: 'ボタンを長おしして、いきおいよく走り出す。自分の素早さが上がる。', cast: '{a}は、うでをふって走り出した！', anim: 'buff',
+    desc: 'ボタンを長おしして、勢いよく走り出す。自分の素早さが上がる。', cast: '{a}は、腕をふって走り出した！', anim: 'buff',
   },
   pl_hammer: {
     name: 'ハンマーなげ', kana: 'はんまーなげ', kind: 'skill', job: 'plumber', mp: 5, target: 'enemies',
@@ -76,12 +76,12 @@ export const R43J_ABILITIES = {
   mu_1up: {
     name: '1UPキノコ', kana: 'わんあっぷきのこ', kind: 'skill', job: 'mustache', mp: 12, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 0.5 },
-    desc: '緑のキノコで、たおれた仲間1人を生き返らせる。', cast: '{a}は、{t}に緑のキノコを食べさせた！', anim: 'revive',
+    desc: '緑のキノコで、倒れた仲間1人を生き返らせる。', cast: '{a}は、{t}に緑のキノコを食べさせた！', anim: 'revive',
   },
   mustache_sig: {
     name: 'ファイアフラワー', kana: 'ふぁいあふらわー', kind: 'skill', job: 'mustache', mp: 16, target: 'enemies',
     effect: { type: 'phys', element: 'fire', mult: 0.65, hits: 5, random: true },
-    desc: '大きな花の力をうけて、火の玉を次々に投げる。敵にランダムで5回、炎のダメージ。', cast: '{a}の服が、白と赤にかわった！', anim: 'mustache_sig',
+    desc: '大きな花の力を受けて、火の玉を次々に投げる。敵にランダムで5回、炎のダメージ。', cast: '{a}の服が、白と赤に変わった！', anim: 'mustache_sig',
   },
 
   // ───────────── マリオ／ピーチ（超級職。ひげおやじを きわめる） ─────────────
@@ -107,7 +107,7 @@ export const R43J_ABILITIES = {
     desc: '緑のきょうりゅうをよんで、模様のあるたまごを投げてもらう。敵全体にダメージ。', cast: '{a}「ヨッシー、おねがい！」', anim: 'r43j_egg',
   },
   mr_kinoko: {
-    name: 'キノコ王国のおくりもの', kana: 'きのこおうこくのおくりもの', kind: 'skill', job: 'mario', mp: 18, target: 'allies', role: 'heal',
+    name: 'キノコ王国の贈り物', kana: 'きのこおうこくのおくりもの', kind: 'skill', job: 'mario', mp: 18, target: 'allies', role: 'heal',
     effect: { type: 'heal', base: [85, 105], thr: 55 },
     desc: 'キノコの国のみんなが、おいしいキノコを持ってきてくれる。仲間全員のHPを回復する。', cast: 'キノコの国のみんなが、かけつけてくれた！', anim: 'heal2',
   },
@@ -119,6 +119,6 @@ export const R43J_ABILITIES = {
   mario_sig: {
     name: 'スーパースターラッシュ', kana: 'すーぱーすたーらっしゅ', kind: 'skill', job: 'mario', mp: 30, target: 'enemies',
     effect: { type: 'phys', mult: 0.78, hits: 3 },
-    desc: 'スターの力でにじ色に光りながら、敵の頭の上をつぎつぎにジャンプでふみつける。敵全体に3回ずつ当たる。', cast: '{a}「行くぞ…スーパースターラッシュ！」', anim: 'mario_sig',
+    desc: 'スターの力でにじ色に光りながら、敵の頭の上を次々にジャンプでふみつける。敵全体に3回ずつ当たる。', cast: '{a}「行くぞ…スーパースターラッシュ！」', anim: 'mario_sig',
   },
 };

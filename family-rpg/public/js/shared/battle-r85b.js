@@ -169,7 +169,7 @@ export function r85bTurnStart(b, c, ev) {
     s.left--;
     if (s.left <= 0) {
       delete c[k];
-      if (c.alive) ev.lines.push(k === 'r85bMadoka' ? `${c.name}をつつむ炎の結界が、きえた。` : `${c.name}のまわりのまぼろしが、きえた。`);
+      if (c.alive) ev.lines.push(k === 'r85bMadoka' ? `${c.name}を包む炎の結界が、きえた。` : `${c.name}の周りのまぼろしが、きえた。`);
     }
     ev.upd.push(c);
   }

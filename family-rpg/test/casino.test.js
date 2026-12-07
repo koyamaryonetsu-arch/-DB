@@ -48,10 +48,10 @@ async function gambler(seed = 5) {
   return p;
 }
 
-test('カジノ: コインは 1枚20ゴールドで 買える。変な 数・ゴールド不足・持てる 数を こえる は だめ', async () => {
+test('カジノ: コインは 1枚20ゴールドで 買える。変な 数・ゴールド不足・持てる 数を 越える は だめ', async () => {
   const { c, open, act } = await gambler();
   c.gold = 1000;
-  assert.equal(coinsOf(c), 0, 'はじめは 0枚（むかしの セーブも）');
+  assert.equal(coinsOf(c), 0, '初めは 0枚（昔の セーブも）');
   // まどを 開いていないと 買えない
   let r = act({ action: 'buyCoins', n: 10 });
   assert.equal(r.ok, false);
@@ -72,13 +72,13 @@ test('カジノ: コインは 1枚20ゴールドで 買える。変な 数・ゴ
   c.gold = 10 ** 7;
   c.coins = COIN_MAX - 5;
   r = act({ action: 'buyCoins', n: 6 });
-  assert.equal(r.ok, false, '持てる 数を こえる');
+  assert.equal(r.ok, false, '持てる 数を 越える');
   r = act({ action: 'buyCoins', n: 5 });
   assert.equal(r.ok, true);
   assert.equal(c.coins, COIN_MAX);
 });
 
-test('カジノ: まどを 閉じた あと（だいほんが おわった あと）は 遊べない', async () => {
+test('カジノ: 窓を 閉じた あと（だいほんが 終わった あと）は 遊べない', async () => {
   const { bot, c, open, act } = await gambler();
   c.coins = 100;
   open('slot1');
@@ -87,10 +87,10 @@ test('カジノ: まどを 閉じた あと（だいほんが おわった あ�
   assert.equal(act({ action: 'slot', bet: 1 }).ok, false, '歩いている ときは 回せない');
   assert.equal(act({ action: 'close' }).ok, true, '閉じる は いつでも');
   bot.s.busy = 'script';
-  assert.equal(act({ action: 'slot', bet: 1 }).ok, false, '閉じた まどでは 回せない');
+  assert.equal(act({ action: 'slot', bet: 1 }).ok, false, '閉じた 窓では 回せない');
 });
 
-test('カジノ: カジノの 外では 何も できない（サーバーが たしかめる）', async () => {
+test('カジノ: カジノの 外では 何も できない（サーバーが 確かめる）', async () => {
   const { world, bot, c, open, act } = await gambler();
   c.gold = 1000;
   open('coins');
@@ -98,7 +98,7 @@ test('カジノ: カジノの 外では 何も できない（サーバーが �
   const r = act({ action: 'buyCoins', n: 10 });
   assert.equal(r.ok, false);
   assert.equal(c.gold, 1000);
-  assert.equal(openService(world, bot.s, 'casino', 'slot1'), null, '外では まどが 開かない');
+  assert.equal(openService(world, bot.s, 'casino', 'slot1'), null, '外では 窓が 開かない');
 });
 
 test('スロット: 役と 倍率（真ん中の 列）。店の もうけは 少し', () => {
@@ -211,7 +211,7 @@ test('ポーカー: 配る → 取り替える → ダブルアップ（勝ち�
   assert.equal(r.hand.length, 5);
   assert.equal(c.coins, 990, '賭けた コインは 先に はらう');
   assert.equal(act({ action: 'pokerDeal', bet: 10 }).ok, false, '勝負の 途中は 配れない');
-  assert.equal(act({ action: 'pokerDraw', hold: [true] }).ok, false, 'のこす カードは 5枚ぶん');
+  assert.equal(act({ action: 'pokerDraw', hold: [true] }).ok, false, '残す カードは 5枚ぶん');
   // サーバーが 決めた 手を ためす: ツーペア → 取りかえない
   const s = bot.s;
   s.poker.hand = [C(0, 8), C(1, 8), C(2, 11), C(3, 11), C(0, 2)];
@@ -226,7 +226,7 @@ test('ポーカー: 配る → 取り替える → ダブルアップ（勝ち�
   assert.equal(c.coins, 990);
   assert.ok(r.shown !== JOKER, '表の カードは ジョーカーでは ない');
   assert.equal(act({ action: 'pokerPick', i: 7 }).ok, false, '4枚の 中から');
-  assert.equal(act({ action: 'pokerTake' }).ok, false, 'えらぶ 前は 受け取れない');
+  assert.equal(act({ action: 'pokerTake' }).ok, false, '選ぶ 前は 受け取れない');
   s.poker.shown = C(0, 5);
   s.poker.cards = [C(1, 9), C(2, 3), C(3, 5), C(0, 2)];
   r = act({ action: 'pokerPick', i: 0 });
@@ -286,13 +286,13 @@ test('ポーカー: ダブルアップは 5回まで', async () => {
   assert.equal(c.coins, 100 - 1 + 32);
 });
 
-test('景品: コインで こうかん。足りない・ない 品・まどが ちがう は だめ', async () => {
+test('景品: コインで こうかん。足りない・ない 品・窓が ちがう は だめ', async () => {
   const { c, open, act } = await gambler();
   c.coins = 100;
   open('slot1');
   assert.equal(act({ action: 'prize', id: 'magic_water' }).ok, false, 'スロットの 台では こうかん できない');
   const ui = open('prizes');
-  assert.deepEqual(ui.prizes, PRIZES.filter((p) => !p.need && !p.tier), 'はじめは 物語の 景品・宝の地図の 段の 景品は ならばない');
+  assert.deepEqual(ui.prizes, PRIZES.filter((p) => !p.need && !p.tier), '初めは 物語の 景品・宝の地図の 段の 景品は ならばない');
   assert.equal(ui.more, true);
   assert.equal(act({ action: 'prize', id: 'little_prince_cape' }).ok, false, 'まだ ならんでいない 景品');
   let r = act({ action: 'prize', id: 'magic_water' });
@@ -359,7 +359,7 @@ test('小さなメダル: 30か所。つぼなどは 調べられる マス、�
   assert.equal(MAPS.sea_cave.chests.find((c) => c.id === 'sc_boss').item, 'seed_str');
 });
 
-test('小さなメダル: 調べると 見つかる（1人 1回）。もう一度 調べると ふつうの つぼ', async () => {
+test('小さなメダル: 調べると 見つかる（1人 1回）。もう一度 調べると 普通の つぼ', async () => {
   const { world, bot, c } = await player(9);
   const spot = MEDAL_SPOT_BY_ID.v_home_pot;
   world.placeSession(bot.s, 'overworld', spot.x - 0.5, spot.y + 0.5, 'right', true);
@@ -392,14 +392,14 @@ test('小さなメダル: 光る 場所は 1回だけ。宝箱は 新しい 宝�
   const bag = JSON.stringify(c.items);
   await bot.examine(sh.x, sh.y);
   assert.equal(medalsFound(c), 1);
-  assert.equal(JSON.stringify(c.items), bag, 'ふつうの きらきらの 道具も 出ない');
+  assert.equal(JSON.stringify(c.items), bag, '普通の きらきらの 道具も 出ない');
   // 宝箱（なげきの洞窟の 新しい 宝箱）
   const ch = MEDAL_SPOT_BY_ID.cave1_corner;
   world.placeSession(bot.s, 'cave_b1', ch.x + 1.5, ch.y + 0.5, 'left', true);
   await bot.examine(ch.x, ch.y);
   assert.equal(medalsFound(c), 2);
   assert.ok(c.chests[medalChestId(ch.id)]);
-  assert.ok(!c.keyItems.includes('small_medal'), 'メダルは 袋に 入らない（数で おぼえる）');
+  assert.ok(!c.keyItems.includes('small_medal'), 'メダルは 袋に 入らない（数で 覚える）');
   await bot.examine(ch.x, ch.y);
   assert.equal(medalsFound(c), 2, '空っぽ');
   // 第2章: 港の 井戸は 船を 借りる 前は 取れない
@@ -487,7 +487,7 @@ test('メダル王: わたした 数で ごほうび（それぞれ 1回）。�
   assert.equal(medalsHeld(c), 5);
 });
 
-test('むかしの セーブ: 新しい 項目が なくても 読める。家族サーバーと スマホで 合わせる', () => {
+test('昔の セーブ: 新しい 項目が なくても 読める。家族サーバーと スマホで 合わせる', () => {
   const { data } = upgradeSave({ version: 4, characters: { a: { id: 'a', name: 'ソラ', job: 'warrior', level: 3, exp: 30, gold: 10, flags: {}, items: [] } } });
   const c = data.characters.a;
   assert.equal(coinsOf(c), 0);
@@ -531,7 +531,7 @@ test('カジノと メダル王の城: 港と 島から 入れて、人と 台�
   assert.deepEqual(SCRIPTS.casino_poker(), [['casino', 'poker']]);
 });
 
-test('カジノ: 台に 話しかけると スロットの まどが 開く（だいほん）', async () => {
+test('カジノ: 台に 話しかけると スロットの 窓が 開く（だいほん）', async () => {
   const { world, bot, c } = await player(21);
   c.flags.c2_ship = true;
   c.coins = 30;
@@ -539,14 +539,14 @@ test('カジノ: 台に 話しかけると スロットの まどが 開く（�
   world.placeSession(bot.s, 'casino', slot.x + 0.5, slot.y + 1.6, 'up', true);
   await bot.talk('slot_a0');
   const ui = bot.msgs.filter((m) => m.t === 'script').flatMap((m) => m.steps).find((st) => st[0] === 'ui');
-  assert.ok(ui, 'まどが 開く');
+  assert.ok(ui, '窓が 開く');
   assert.equal(ui[1], 'casino');
   assert.equal(ui[2].mode, 'slot');
   assert.equal(ui[2].bet, 1);
   assert.equal(ui[2].coins, 30);
 });
 
-test('景品（第31回）: 物語が 進むと ふえる（第2〜4章クリア・アルゴス）', async () => {
+test('景品（第31回）: 物語が 進むと 増える（第2〜4章クリア・アルゴス）', async () => {
   const { prizesFor } = await import('../public/js/shared/data/casino.js');
   const base = prizesFor({}).length;
   const c2 = prizesFor({ c2_clear: true }).length;

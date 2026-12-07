@@ -26,7 +26,7 @@ test('第64回: 装備 そのものの 強さ（外した 時との 差）と 1�
   assert.match(gearRowHtml([], [{ k: 'atk', n: '攻撃力', b: 20, a: 14, d: -6 }]), /攻撃力<\/span><span class="eq-d down">↓6/);
 });
 
-test('第64回: 一覧に おすすめ（上から 3つ）・下に くらべる まど・強さは 白', () => {
+test('第64回: 一覧に おすすめ（上から 3つ）・下に 比べる 窓・強さは 白', () => {
   const menu = readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
   assert.match(menu, /\.slice\(0, 3\)\.map\(\(x\) => x\.id\)\)/);
   assert.match(menu, /eq-rec">おすすめ/);

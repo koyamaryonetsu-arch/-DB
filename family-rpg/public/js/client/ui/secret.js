@@ -25,7 +25,7 @@ export function sdBoardUI(game, data) {
     const list = el('div', { class: 'sd-rows' });
     for (const r of rows) {
       const me = r.id === data.me?.id;
-      const withText = r.with?.length ? `${r.with.join('・')}といっしょ` : 'ひとりで';
+      const withText = r.with?.length ? `${r.with.join('・')}と一緒` : 'ひとりで';
       list.append(el('div', { class: `sd-row ${me ? 'me' : ''} rank${r.rank}` },
         el('span', { class: 'sd-rank', text: `${r.rank}位` }),
         el('span', { class: 'sd-name', text: r.name }),
@@ -34,7 +34,7 @@ export function sdBoardUI(game, data) {
     }
     main.append(list);
     main.append(el('div', { class: 'sd-me', text: `${data.me?.name || ''}の記録: ${data.me?.text || 'まだ記録がない'}${data.me?.tries ? `（挑戦${data.me.tries}回）` : ''}\n${sdStartText(data.me?.save)}` }));
-    main.append(el('div', { class: 'detail small', text: '5階ごとの休み所に初めて着くと、大きなごほうび。\n休み所のようせいに話して「この階を記録して地上へもどる」と、次は案内人から、その階で始められます。途中の階から始めても、一番深く行けた階が記録になります。\nパーティーで入ると、いっしょにいた家族みんなの記録になります（何階から始めるかはリーダーが選ぶ。みんなが記録した階まで）。\nリレミトかみちびきの糸を使うと、入口へもどれます（一番深く行けた階の記録は、のこります）。' }));
+    main.append(el('div', { class: 'detail small', text: '5階ごとの休み所に初めて着くと、大きなごほうび。\n休み所のようせいに話して「この階を記録して地上へもどる」と、次は案内人から、その階で始められます。途中の階から始めても、一番深く行けた階が記録になります。\nパーティーで入ると、一緒にいた家族みんなの記録になります（何階から始めるかはリーダーが選ぶ。みんなが記録した階まで）。\nリレミトか導きの糸を使うと、入口へもどれます（一番深く行けた階の記録は、残ります）。' }));
     const menu = new ListMenu(game.input, {
       items: [{ label: '閉じる', value: 'close' }],
       sound: (x) => game.audio?.sfx(x),

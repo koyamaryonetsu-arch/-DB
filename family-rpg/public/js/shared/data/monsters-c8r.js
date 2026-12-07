@@ -70,7 +70,7 @@ export const MONSTERS_C8R = {
     race: 'spirit', size: 'm', flying: true, hit: 'claw', region: 6, art: 'blue_soul', tint: { hueTo: 280, sat: 0.9, light: 1.05 },
     resist: { light: 1.35, dark: 0.4, fire: 0.8, ice: 1.0, wind: 1.0, bolt: 1.0, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_hat', 80] },
     actions: [{ w: 3, id: 'm8n_ts_flame' }, { w: 2, id: 'm8n_ts_slow', cond: 'notRecent:m8n_ts_slow' }, { w: 1, id: 'm8n_ts_drain' }, { w: 1, id: 'attack' }],
-    desc: '時のはざまをただよう、むらさきの魂。むかし見た青い火に、にている。光がよく効く。',
+    desc: '時のはざまをただよう、むらさきの魂。昔見た青い火に、にている。光がよく効く。',
   },
   // 時かげスカラベ: 時の すなを まとった スカラベの かげ（月の王宮の 月のスカラベの 時の かげ。色がえ）
   kage_scarab: {
@@ -78,7 +78,7 @@ export const MONSTERS_C8R = {
     race: 'undead', size: 'm', flying: true, hit: 'bite', region: 6, art: 'gold_beetle', artScale: 1.1, tint: { hueTo: 38, sat: 0.4, light: 0.82 },
     resist: { light: 1.35, fire: 1.1, dark: 0.6, ice: 1.0, wind: 1.0, bolt: 1.0, poison: 0, sleep: 0.4, confuse: 0.4 }, drops: { common: ['toku_herb', 10], rare: ['c7i_snow_boomerang', 80] },
     actions: [{ w: 3, id: 'm8n_ks_bite' }, { w: 2, id: 'm8n_ks_sand', cond: 'notRecent:m8n_ks_sand' }, { w: 1, id: 'm8n_ks_rewind', cond: 'notRecent:m8n_ks_rewind' }, { w: 1, id: 'attack' }],
-    desc: '時のすなをまとった、スカラベのかげ。すなをまいて、時間をまきもどそうとする。光がよく効く。',
+    desc: '時の砂をまとった、スカラベのかげ。砂をまいて、時間をまきもどそうとする。光がよく効く。',
   },
   // 時くいガ: とけいの 文字ばんの もようの はねの 大きな ガ。時間を かじる
   toki_moth: {
@@ -104,7 +104,7 @@ export const MONSTERS_C8R = {
     race: 'undead', size: 'l', hit: 'slash', region: 6,
     resist: { light: 1.35, blast: 1.2, dark: 0.6, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, poison: 0, sleep: 0, confuse: 0.3 }, drops: { common: ['elf_drink', 30], rare: ['c7i_snow_sword', 80] },
     actions: [{ w: 3, id: 'm8n_sk_slash' }, { w: 2, id: 'm8n_sk_sand', cond: 'notRecent:m8n_sk_sand' }, { w: 1, id: 'm8n_sk_turn', cond: 'notRecent:m8n_sk_turn' }, { w: 1, id: 'attack' }],
-    desc: '砂時計の体をした、中がからっぽのよろい。すなが落ちきるまで、たたかいをやめない。めったに姿を見せない。光がよく効く。',
+    desc: '砂時計の体をした、中が空っぽのよろい。砂が落ちきるまで、戦いをやめない。めったに姿を見せない。光がよく効く。',
   },
 
   // ── 追いかけて くる 時の門番フリーゾン（広間に 3回）──
@@ -119,7 +119,7 @@ export const MONSTERS_C8R = {
     resist: { ...BOSS_STATUS, light: 1.15, dark: 0.7, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0 },
     c8r: { kind: 'gate', form: 1, leaveAt: 0.6, leaveActs: 6 },
     actions: [{ w: 3, id: 'm8g_finger' }, { w: 2, id: 'm8g_tail' }, { w: 1, id: 'm8g_glare', cond: 'notRecent:m8g_glare' }, { w: 1, id: 'attack' }],
-    desc: '時のはざまの門番。丁寧な言葉で、人を見下す。小さな体で、空にうかぶ乗り物にすわっている。',
+    desc: '時のはざまの門番。丁寧な言葉で、人を見下す。小さな体で、空にうかぶ乗り物に座っている。',
   },
   [C8_GATE2]: {
     name: GATE_NAME, short: 'フリーゾン', lv: 91, hp: 72000, mp: 6000, str: 1330, def: 310, agi: 230, mag: 940, exp: 0, gold: 0,
@@ -128,7 +128,7 @@ export const MONSTERS_C8R = {
     resist: { ...BOSS_STATUS, light: 1.15, dark: 0.7, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0 },
     c8r: { kind: 'gate', form: 2, leaveAt: 0.5, stance: { cut: 0.3, need: 3, open: 2, weak: 1.4 } },
     actions: [{ w: 3, id: 'm8g_finger' }, { w: 2, id: 'm8g_horn' }, { w: 2, id: 'm8g_tail' }, { w: 1, id: 'attack' }],
-    desc: '時の門番フリーゾンの、2つ目のすがた。体が大きくなり、つのがのびた。ばらばらの攻撃は、指1本で受け流してしまう。',
+    desc: '時の門番フリーゾンの、2つ目の姿。体が大きくなり、つのが伸びた。ばらばらの攻撃は、指1本で受け流してしまう。',
   },
   [C8_GATEKEEPER]: {
     name: GATE_NAME, short: 'フリーゾン', lv: 92, hp: 120000, mp: 6000, str: 1600, def: 320, agi: 240, mag: 960, exp: 96000, gold: 32000,
@@ -144,7 +144,7 @@ export const MONSTERS_C8R = {
       help: { every: 2, who: ['karim', 'kai', 'minamo', 'rion'] },
     },
     actions: [{ w: 3, id: 'm8g_finger' }, { w: 2, id: 'm8g_horn' }, { w: 2, id: 'm8g_tail' }, { w: 1, id: 'm8g_glare', cond: 'notRecent:m8g_glare' }],
-    desc: '時の門番フリーゾンの、3つ目のすがた。頭がうしろに長くのびた。弱い者を見下す心が、一番強いすがた。',
+    desc: '時の門番フリーゾンの、3つ目の姿。頭が後ろに長くのびた。弱い者を見下す心が、一番強いすがた。',
   },
 
   // ── Step 8 の さいご: ソリトゥスの 本当の すがた（第8章 クリア・第2部 完。Lv95。3だん）──
@@ -179,12 +179,12 @@ export const MONSTERS_C8R = {
 export const C8R_HIDDEN = {
   // 月のつばさの 心の ためし: やみの風（たおせない。ふく 回数が ためしの のこり）
   [C8_WIND]: {
-    name: 'やみの風', lv: 90, hp: 99999, mp: 999, str: 800, def: 9999, agi: 200, mag: 800, exp: 20000, gold: 6000,
+    name: '闇の風', lv: 90, hp: 99999, mp: 999, str: 800, def: 9999, agi: 200, mag: 800, exp: 20000, gold: 6000,
     race: 'spirit', size: 'xl', boss: true, turns: 1, speed: 0.9, hit: 'claw', noBefriend: true,
     resist: { ...PART_RESIST, fire: 1.0, ice: 1.0, bolt: 1.0, wind: 1.0, light: 1.0, dark: 1.0 },
     c8r: { kind: 'wind', winActs: 8, gust: { every: 3 }, puffs: 2, respawn: 2, torch: { hp: 5000, def: 260 } },
     drops: {}, actions: [{ w: 1, id: 'm8t_breeze' }],
-    desc: 'ともしびを消そうとする、やみの風。たおすことはできない。',
+    desc: 'ともしびを消そうとする、闇の風。倒すことはできない。',
   },
   // ともしびを ねらう 小さな かげ（たおすと、また 来る）
   [C8_PUFF]: {

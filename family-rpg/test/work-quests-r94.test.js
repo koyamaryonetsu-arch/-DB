@@ -64,8 +64,8 @@ async function rewarded(c, qd, talk, again) {
   const goods1 = qd.reward.goods.map(([id]) => itemCount(c, id));
   await again();
   check('（1回だけ）');
-  assert.equal(c.gold, gold1, `${qd.id}: 2回目は ゴールドが ふえない`);
-  assert.deepEqual(qd.reward.goods.map(([id]) => itemCount(c, id)), goods1, `${qd.id}: 2回目は 品が ふえない`);
+  assert.equal(c.gold, gold1, `${qd.id}: 2回目は ゴールドが 増えない`);
+  assert.deepEqual(qd.reward.goods.map(([id]) => itemCount(c, id)), goods1, `${qd.id}: 2回目は 品が 増えない`);
   return msgs;
 }
 
@@ -105,7 +105,7 @@ test('しくみ: 2つの 新しい たのまれごと（最後の 2系統）・�
     const { map, n } = npcAnywhere(id);
     assert.equal(map, 'c9c_river', id);
     const x = Math.floor(n.x), y = Math.floor(n.y);
-    if (id.startsWith('fq_namazu_')) assert.ok(x <= 3 && y >= 16 && y <= 20, `${id} は 川の はじめの 岸`);
+    if (id.startsWith('fq_namazu_')) assert.ok(x <= 3 && y >= 16 && y <= 20, `${id} は 川の 初めの 岸`);
     else assert.equal(m.areaName(x, y), 'ピラミッドの岸', id);
   }
   for (const mm of Object.values(MAPS)) if (mm.id !== 'c9c_river') assert.ok(!mm.npcs.some((n) => WORK10_NPC_IDS.includes(n.id)), mm.id);
@@ -135,13 +135,13 @@ test('しくみ: 2つの 新しい たのまれごと（最後の 2系統）・�
     assert.ok(!MAPS[map].warpAt.has(Math.floor(n.y) * MAPS[map].w + Math.floor(n.x)), `${id} は ワープの 上に いない`);
     if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${id} の 絵`);
     else assert.ok(npcOpts(n.sprite) || CH6_SPECIALS.includes(n.sprite), `${id} の みため（地下の民の 絵）`);
-    assert.ok(!MAPS[map].npcs.some((o) => o !== n && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と かさならない`);
+    assert.ok(!MAPS[map].npcs.some((o) => o !== n && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と 重ならない`);
   }
   // 第1章より 先の 物語・ひみつ・カイ・ソリトゥス・大きな くぼみ・第2章は 書かない
   assert.ok(!/ソリトゥス|カイ|くぼみ|アルゴル|少年|星の子|空から|c10_|炎の山|ささやき/.test(SRC), '物語の 先・秘密');
 });
 
-test('ごほうび: 第64回の きまり（★5の 装備なし・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
+test('ごほうび: 第64回の 決まり（★5の 装備なし・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   for (const qd of WORK10_QUESTS) {
     const r = qd.reward;
     assert.ok(!r.item && !r.vehicle, `${qd.id}: ★5・乗り物なし`);
@@ -157,7 +157,7 @@ test('ごほうび: 第64回の きまり（★5の 装備なし・乗り物な�
 });
 
 // ───── 42. 大なまず ─────
-test('地下の川の、大なまず: 受ける → サムライ小僧の流れがいないと こらしめられない → むしゃぶるい・ハラへった・めん！（その場で やり直し・2回で はじめから）→ 大なまずと 戦う → ごほうび（1回だけ）', async () => {
+test('地下の川の、大なまず: 受ける → サムライ小僧の流れがいないと こらしめられない → むしゃぶるい・ハラへった・めん！（その場で やり直し・2回で 初めから）→ 大なまずと 戦う → ごほうび（1回だけ）', async () => {
   const { bot, c } = await setup(941, { job: 'priest', flags: OPEN3 });
   const qd = W.namazu;
   assert.ok(said(await talkTo(bot, 'fq_namazu_v1'), /何十年/), '受ける 前は ふだんの 言葉');
@@ -171,7 +171,7 @@ test('地下の川の、大なまず: 受ける → サムライ小僧の流れ�
   assert.ok(said(msgs, /サムライ小僧の人が、パーティーに/) && !said(msgs, /どうやって、こらしめる/) && !c.flags[qd.done]);
   c.job = 'ryujin_samurai'; // サムライ小ぞう → … → 竜神けんのサムライ
   msgs = await talkTo(bot, 'fq_namazu_spot', [wrong(ans[0]), wrong2(ans[0])]);
-  assert.ok(said(msgs, /もう一度、考えてみよう/) && said(msgs, /思い出してから/) && !said(msgs, /力が出ない/) && !battled(msgs, ''), '2回 まちがえたら はじめから');
+  assert.ok(said(msgs, /もう一度、考えてみよう/) && said(msgs, /思い出してから/) && !said(msgs, /力が出ない/) && !battled(msgs, ''), '2回 まちがえたら 初めから');
   c.job = 'yaiba';
   msgs = await talkTo(bot, 'fq_namazu_spot', [ans[0], wrong(ans[1]), ans[1], ans[2]]);
   assert.ok(said(msgs, /むしゃぶるいだ/) && said(msgs, /ハラへった/) && said(msgs, /めーーん/), '1回 まちがえても その場で やり直せる');
@@ -188,7 +188,7 @@ test('大なまずの ごほうび: 素材・道具・ゴールド・メダル�
 });
 
 // ───── 43. 夜なかの ゴーン ─────
-test('ピラミッドの岸の、夜なかのゴーン: 水をかぶる・かわしてける → つりばしヤギと戦う → どげざ（戦いの あとは まちがえても すすむ）→ ごほうび（1回だけ）。無差別格闘流の流れがいないと 追いつけない', async () => {
+test('ピラミッドの岸の、夜なかのゴーン: 水をかぶる・かわしてける → つりばしヤギと戦う → どげざ（戦いの あとは まちがえても 進む）→ ごほうび（1回だけ）。無差別格闘流の流れがいないと 追いつけない', async () => {
   const { bot, c } = await setup(943, { job: 'mage', flags: OPEN4 });
   const qd = W.gong;
   await talkTo(bot, 'fq_gong_host', [0]);
@@ -200,13 +200,13 @@ test('ピラミッドの岸の、夜なかのゴーン: 水をかぶる・かわ
   assert.ok(said(msgs, /無差別格闘流の門下生の人が、パーティーに/) && !battled(msgs, ''));
   c.job = 'hiryu_master'; // 無差別格闘流の門下生 → … → 飛竜しょう天はの達人
   msgs = await talkTo(bot, 'fq_gong_spot', [ans[0], 0, 2]);
-  assert.ok(said(msgs, /水のすがたなら/) && !battled(msgs, '') && !c.flags[qd.done], '頭つきを 2回 まちがえたら はじめから（まだ 戦わない）');
+  assert.ok(said(msgs, /水の姿なら/) && !battled(msgs, '') && !c.flags[qd.done], '頭つきを 2回 まちがえたら 初めから（まだ 戦わない）');
   c.job = 'ranma';
   msgs = await rewarded(c, qd, () => talkTo(bot, 'fq_gong_spot', [ans[0], ans[1], 0, 1]), async () => {
     const m = await talkTo(bot, 'fq_gong_spot');
     assert.ok(said(m, /古いなべが/) && !battled(m, ''), '1回だけ');
   });
-  assert.ok(battled(msgs, 'fq_goatgong') && said(msgs, /かわいそうだ/) && said(msgs, /ちゃんと、あやまろう/) && said(msgs, /ごめんなさーい/), '戦いの あとの なぞは、まちがえても すすむ');
+  assert.ok(battled(msgs, 'fq_goatgong') && said(msgs, /かわいそうだ/) && said(msgs, /ちゃんと、あやまろう/) && said(msgs, /ごめんなさーい/), '戦いの あとの なぞは、まちがえても 進む');
   assert.ok(said(msgs, /昼の間なら/));
   assert.ok(said(await talkTo(bot, 'fq_gong_host'), /ぐっすり/));
 });
@@ -219,7 +219,7 @@ test('夜なかのゴーンの ごほうび: 無差別格闘流の門下生 一�
 });
 
 // ───── 道を ふさがない ─────
-test('道を ふさがない: 川の はじめの 岸の 人・物を 置いても、さんばし・里への 出口・立て札に 行ける。ピラミッドの 岸の とびら・ひびきの石・ピラミッドの 入口にも 行ける', () => {
+test('道を ふさがない: 川の 初めの 岸の 人・物を 置いても、さんばし・里への 出口・立て札に 行ける。ピラミッドの 岸の とびら・ひびきの石・ピラミッドの 入口にも 行ける', () => {
   const m = MAPS.c9c_river;
   for (const flags of [OPEN3, OPEN4, [...OPEN4, ...Object.values(WQ10)]]) {
     const has = (f) => flags.includes(f);
@@ -245,7 +245,7 @@ test('道を ふさがない: 川の はじめの 岸の 人・物を 置いて�
     // 川の はじめ: 里への 出口（ワープ）・立てふだ・いらいの 人と 物
     const a = walk(RIVER_POS.startDock.x + 2, RIVER_POS.startDock.y);
     assert.ok(a.has(`${RIVER_POS.startDock.x},${RIVER_POS.startDock.y}`), '里への 出口');
-    assert.ok(a.has(`${RIVER_POS.start.x},${RIVER_POS.start.y}`), '川の はじめの ゆるい所');
+    assert.ok(a.has(`${RIVER_POS.start.x},${RIVER_POS.start.y}`), '川の 初めの ゆるい所');
     assert.ok(near(a, RIVER_POS.startPost.x, RIVER_POS.startPost.y), '立て札');
     // ピラミッドの 岸: 入口・立てふだ・とびらの 前・ひびきの石・石の 文字・いらいの 人と 物
     const b = walk(RIVER_POS.shore.x + 1, RIVER_POS.shore.y + 5);
@@ -254,7 +254,7 @@ test('道を ふさがない: 川の はじめの 岸の 人・物を 置いて�
     for (const id of WORK10_NPC_IDS) {
       const n = npcAnywhere(id).n;
       if (!condOk(n.show, has)) continue;
-      assert.ok(near(a, Math.floor(n.x), Math.floor(n.y)) || near(b, Math.floor(n.x), Math.floor(n.y)), `${id} に とどく`);
+      assert.ok(near(a, Math.floor(n.x), Math.floor(n.y)) || near(b, Math.floor(n.x), Math.floor(n.y)), `${id} に 届く`);
     }
   }
 });

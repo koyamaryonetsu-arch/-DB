@@ -141,10 +141,10 @@ const arrive = (n) => (n === 1 ? [13, 19] : [TOWER_POS[n].down.x, TOWER_POS[n].d
 const ALL_TOWER = [...Object.values(LIFTS).map((l) => l.flag), ...Object.values(VANES).map((v) => v.flag), DOOR6_FLAG, ...STAR_FLAGS, STARS_FLAG, C5.argos];
 
 // ───────────── すすみぐあい・目標・ヒント・しるし ─────────────
-test('すすみぐあい: c4_clear → c5_start … c5_sky。目標・仲間会話・地図の しるし・第4章クリアの 文の なおし', () => {
-  assert.deepEqual(CH5_STEPS.slice(0, 8), ['c5_start', 'c5_hood', 'c5_stones', 'c5_wings', 'c5_veil', 'c5_tower', 'c5_argos', 'c5_sky'], '名前の 約束（plan-ch5.md の 11。Step 3 から うしろに たす）');
+test('進みぐあい: c4_clear → c5_start … c5_sky。目標・仲間会話・地図の しるし・第4章クリアの 文の なおし', () => {
+  assert.deepEqual(CH5_STEPS.slice(0, 8), ['c5_start', 'c5_hood', 'c5_stones', 'c5_wings', 'c5_veil', 'c5_tower', 'c5_argos', 'c5_sky'], '名前の 約束（plan-ch5.md の 11。Step 3 から 後ろに たす）');
   const ci = STORY_STEPS.indexOf('c4_clear');
-  assert.deepEqual(STORY_STEPS.slice(ci + 1, ci + 1 + CH5_STEPS.length), CH5_STEPS, '第4章の あとに つづく');
+  assert.deepEqual(STORY_STEPS.slice(ci + 1, ci + 1 + CH5_STEPS.length), CH5_STEPS, '第4章の あとに 続く');
   const f = (...l) => ({ flags: flagsOf(...UPTO('c4_clear'), ...l) });
   // 第4章クリアの 目標は 第5章の はじまり（ホシミばあちゃん）へ。第5章の 前の 文は なおる
   assert.equal(objectiveFromFlags(f()), TEMPLE_OBJ.clear);
@@ -203,8 +203,8 @@ test('星祭りの 台本: ばあちゃん → 夜の 星祭り → フードの
   await place(bot, 'overworld', VIL.x + 24, VIL.y + 18);
   await talk(bot, 'elder');
   assert.ok(c.flags.c5_start && c.flags.c5_hood, '星祭り → フードの子');
-  assert.ok(isNightFor(world, bot.s), '祭りは 夜（時計が すすむ）');
-  assert.ok(said(bot, '…きみが、えらばれた子か。'));
+  assert.ok(isNightFor(world, bot.s), '祭りは 夜（時計が 進む）');
+  assert.ok(said(bot, '…きみが、選ばれた子か。'));
   assert.ok(said(bot, '"フードの子"'), '名前は「フードの子」');
   assert.ok(!bot.msgs.some((m) => m.t === 'script' && JSON.stringify(m.steps).includes('ノクト')), 'ノクトの 名前は まだ 出ない');
   assert.ok(said(bot, '"chapter","第5章","空にうかぶ大地"'));
@@ -230,7 +230,7 @@ test('星祭りの 台本: ばあちゃん → 夜の 星祭り → フードの
 });
 
 // ───────────── 竜の 天のとばり（data/sky.js）・古い 書物 ─────────────
-test('天のとばり: 星の羽の 竜で「雲の上へ」→ はじめは だいほん（c5_veil）・2回目からは はじかれる・とばりが 開くと 開いている。ばあちゃんと 古い 書物（c5_book）', { timeout: 60000 }, async () => {
+test('天のとばり: 星の羽の 竜で「雲の上へ」→ 初めは だいほん（c5_veil）・2回目からは はじかれる・とばりが 開くと 開いている。ばあちゃんと 古い 書物（c5_book）', { timeout: 60000 }, async () => {
   const has = (l) => (f) => l.includes(f);
   assert.equal(veilState(has([])), null, '星の羽が ないと 出ない');
   assert.equal(veilState(has(['c5_wings'])), 'first');
@@ -238,9 +238,9 @@ test('天のとばり: 星の羽の 竜で「雲の上へ」→ はじめは だ
   assert.equal(veilState(has(['c5_wings', 'c5_veil', 'c5_sky'])), 'open');
   assert.match(veilText(has(['c5_wings', 'c5_veil'])), /はじき返された[\s\S]*ホシミばあちゃん/);
   assert.match(veilText(has(['c5_wings', 'c5_veil', 'c5_book'])), /はじき返された[\s\S]*星の塔/);
-  assert.match(veilText(has(['c5_wings', 'c5_veil', 'c5_sky'])), /とばりをこえて[\s\S]*雲の上/, 'とばりが 開くと 雲の上の クモイ地方へ（Step 3）');
+  assert.match(veilText(has(['c5_wings', 'c5_veil', 'c5_sky'])), /とばりを越えて[\s\S]*雲の上/, 'とばりが 開くと 雲の上の クモイ地方へ（Step 3）');
   assert.equal(VEIL.id, 'veil');
-  assert.ok(!regionsFrom('overworld', () => true).includes('veil'), '地方の ならびは かえない（「雲の上」は べつの えらぶ ところ）');
+  assert.ok(!regionsFrom('overworld', () => true).includes('veil'), '地方の 並びは かえない（「雲の上」は べつの 選ぶ ところ）');
 
   const { world, bot, c } = await setup(5201, 'c5_wings');
   // 村の 外で 竜を 呼ぶ → 雲の上へ → 天のとばりに はじかれる（だいほん）
@@ -310,7 +310,7 @@ test('マップ: 星の塔 8階と てっぺん。階段の つながり・4階�
     assert.ok(r(P.up.x, P.up.y), `${n}階: 上りかいだん`);
     assert.ok(near(r, P.ev), `${n}階: エレベーター`);
     for (const ch of m.chests) assert.ok(near(r, ch), `${n}階: 宝箱 ${ch.id}`);
-    assert.equal(m.zoneAt(arrive(n)[0], arrive(n)[1]).startsWith('safe'), true, `${n}階: 階段の まわりは 魔物が 出ない`);
+    assert.equal(m.zoneAt(arrive(n)[0], arrive(n)[1]).startsWith('safe'), true, `${n}階: 階段の 周りは 魔物が 出ない`);
   }
   // 1階の 出口 → フィールドの 塔の 前・糸は 塔の 前へ
   const f1 = MAPS[towerMapId(1)];
@@ -341,7 +341,7 @@ test('マップ: 星の塔 8階と てっぺん。階段の つながり・4階�
   assert.equal(new Set(TOWER_SIGHTS.slice(1)).size, TOWER_FLOORS + 1);
 });
 
-test('近道: 星の エレベーターは 1度 来た 階だけ。えらんだ 階の エレベーターの となりへ', async () => {
+test('近道: 星の エレベーターは 1度 来た 階だけ。選んだ 階の エレベーターの となりへ', async () => {
   const { world, bot, c } = await setup(5301, 'c5_tower', [EV(1), EV(2), EV(4)]);
   await place(bot, towerMapId(1), TOWER_POS[1].evOut.x, TOWER_POS[1].evOut.y);
   const steps = SCRIPTS.c5_ev1(ctx(c.flags));
@@ -372,7 +372,7 @@ test('しかけ: 上り下りの ゆかは、重りの ゆかに だれかが �
     assert.ok(near(r0, L.lift) || r0(L.lift.x, L.lift.y), `${L.flag}: ゆかには 行ける`);
     if (L !== LIFTS.f7a && !L.optional) assert.ok(!r0(TOWER_POS[n].up.x, TOWER_POS[n].up.y), `${L.flag}: 上がる 前は 上の 階段へ 行けない`);
     // 重りの ゆかは、上り下りの ゆかから はなれている（1人では 同時に のれない）
-    assert.ok(Math.hypot(L.plate.x - L.lift.x, L.plate.y - L.lift.y) >= 8, `${L.flag}: はなれた 重りの ゆか`);
+    assert.ok(Math.hypot(L.plate.x - L.lift.x, L.plate.y - L.lift.y) >= 8, `${L.flag}: 離れた 重りの ゆか`);
     assert.equal(effectiveTile(m, L.shaft[0].x, L.shaft[0].y, () => false), T.LIFT_SHAFT);
     assert.equal(effectiveTile(m, L.shaft[0].x, L.shaft[0].y, (f) => f === L.flag), T.LIFT_UP);
   }
@@ -480,7 +480,7 @@ test('上り下りの ゆか（家族 2人）: 1人が 重りの ゆか・もう
   walk1(yui, L.plate.x, L.plate.y);
   await settleBoth(papa, yui);
   assert.ok(Pa.char.flags[L.flag], '上がった');
-  assert.ok(!Y.char.flags[L.flag], 'ユイの 世界は かわらない');
+  assert.ok(!Y.char.flags[L.flag], 'ユイの 世界は 変わらない');
   assert.deepEqual([Math.floor(Pa.x), Math.floor(Pa.y)], [L.top.x, L.top.y], 'パパが 上の だんへ');
   assert.deepEqual([Math.floor(Y.x), Math.floor(Y.y)], [L.plate.x, L.plate.y], 'ユイは 重りの ゆかの まま');
   // ユイも ゆかの 通り道から 上がれる
@@ -494,10 +494,10 @@ test('しかけ: 風の 窓（3階・6階）。風見の石を 回すまで 先�
   const up3 = TOWER_POS[3].up;
   const stops = (map, start, flags) => flowReach(map, start, (f) => flags.includes(f)).stops;
   const k = (p) => `${p.x},${p.y + 1}`;
-  assert.ok(!stops(m3, arrive(3), []).has(k(up3)), '風が ふいていると 北の へやへ 行けない');
+  assert.ok(!stops(m3, arrive(3), []).has(k(up3)), '風が ふいていると 北の 部屋へ 行けない');
   assert.ok(!stops(m3, arrive(3), [VANES.f3a.flag]).has(k(up3)), '下の 風だけ 止めても まだ');
-  assert.ok(stops(m3, arrive(3), [VANES.f3a.flag]).has(`${VANES.f3b.x + 1},${VANES.f3b.y}`), '下の 風を 止めると 真ん中の へやの 風見の石へ');
-  assert.ok(stops(m3, arrive(3), [VANES.f3a.flag, VANES.f3b.flag]).has(k(up3)), '2つ 止めると 北の へやへ');
+  assert.ok(stops(m3, arrive(3), [VANES.f3a.flag]).has(`${VANES.f3b.x + 1},${VANES.f3b.y}`), '下の 風を 止めると 真ん中の 部屋の 風見の石へ');
+  assert.ok(stops(m3, arrive(3), [VANES.f3a.flag, VANES.f3b.flag]).has(k(up3)), '2つ 止めると 北の 部屋へ');
   // 風の 窓は しまる・風の マスは ゆかに なる
   const win = m3.gates.find((g) => g.closed === T.WIND_WINDOW && g.flag === VANES.f3a.flag);
   assert.ok(win);
@@ -508,7 +508,7 @@ test('しかけ: 風の 窓（3階・6階）。風見の石を 回すまで 先�
   const m6 = MAPS[towerMapId(6)];
   const up6 = TOWER_POS[6].up, road = TOWER_POS[6].road;
   assert.ok(!stops(m6, arrive(6), []).has(k(up6)));
-  assert.ok(!stops(m6, arrive(6), [VANES.f6a.flag]).has(k(up6)), '風を 止めただけでは ふきぬけを わたれない');
+  assert.ok(!stops(m6, arrive(6), [VANES.f6a.flag]).has(k(up6)), '風を 止めただけでは ふきぬけを 渡れない');
   assert.equal(effectiveTile(m6, road[0][0], road[0][1], () => false), T.WIND_PIT, '風の 道は まだ ない');
   assert.equal(effectiveTile(m6, road[0][0], road[0][1], (f) => f === VANES.f6road.flag), T.WIND_E, '風の 道');
   const all6 = stops(m6, arrive(6), [VANES.f6a.flag, VANES.f6road.flag]);
@@ -521,10 +521,10 @@ test('しかけ: 風の 窓（3階・6階）。風見の石を 回すまで 先�
   const Q = TOWER_POS[6].door;
   await place(bot, towerMapId(6), Q.x - 1, Q.y);
   await examine(bot, Q.x, Q.y);
-  assert.ok(!c.flags[DOOR6_FLAG], '南の へやからは 開かない');
+  assert.ok(!c.flags[DOOR6_FLAG], '南の 部屋からは 開かない');
   await place(bot, towerMapId(6), Q.x + 1, Q.y);
   await examine(bot, Q.x, Q.y);
-  assert.ok(c.flags[DOOR6_FLAG], '島の がわから 開く');
+  assert.ok(c.flags[DOOR6_FLAG], '島の が分から 開く');
   // 風見の石を 回す（だいほん）
   await place(bot, towerMapId(6), VANES.f6a.x + 1, VANES.f6a.y);
   await examine(bot, VANES.f6a.x, VANES.f6a.y);
@@ -567,7 +567,7 @@ test('しかけ: 星座の ゆか（5階）。夜は 本物の 星だけ 光る�
   // 1つ目 → 3つ目（とばす）→ 消える
   await go(S[0]);
   await go(S[2]);
-  assert.ok(!c.flags[STAR_FLAGS[0]], 'とばすと やり直し');
+  assert.ok(!c.flags[STAR_FLAGS[0]], '飛ばすと やり直し');
   // 正しい じゅんばん
   for (const s of S) await go(s);
   assert.ok(c.flags[STARS_FLAG], 'とびらが 開いた');
@@ -581,7 +581,7 @@ test('しかけ: 星座の ゆか（5階）。夜は 本物の 星だけ 光る�
 // ───────────── アルゴス・てっぺん ─────────────
 test('アルゴスの 台本: showMon → battle。負けたら 台本は 止まり、やり直せる。勝つと c5_argos → 星の とびら → てっぺんで c5_sky', { timeout: 60000 }, async () => {
   const fx = FIXED_ENCOUNTERS.argos;
-  assert.ok(fx && fx.boss && !fx.canFlee && fx.bgm === 'argos', 'きまった 戦い argos（B。まだ ない 時は 仮の データ）');
+  assert.ok(fx && fx.boss && !fx.canFlee && fx.bgm === 'argos', '決まった 戦い argos（B。まだ ない 時は 仮の データ）');
   const steps = SCRIPTS.c5_argos_event(ctx(flagsOf(...UPTO('c5_tower'))));
   const iMon = steps.findIndex((s) => s[0] === 'showMon' && s[1] === 'argos');
   const iBat = steps.findIndex((s) => s[0] === 'battle' && s[1] === 'argos');
@@ -596,7 +596,7 @@ test('アルゴスの 台本: showMon → battle。負けたら 台本は 止ま
   await place(bot, towerMapId(8), 14, T8.y + 2);
   await stepOn(bot, 14, T8.y, { lose: (id) => id === 'argos', fought });
   assert.ok(fought.includes('argos'), 'アルゴスと 戦った');
-  assert.ok(!c.flags.c5_argos, '負けたら すすまない');
+  assert.ok(!c.flags.c5_argos, '負けたら 進まない');
   assert.ok(isBlocked(MAPS[towerMapId(8)], TOWER_POS[8].door[0][0], TOWER_POS[8].door[0][1], (f) => !!c.flags[f]), 'とびらは しまった まま');
   // もう 1度
   await place(bot, towerMapId(8), 14, T8.y + 2);
@@ -683,7 +683,7 @@ test('絵と 音: 塔の タイル（2D は 16×16 を ぬる・2.5D）・塔の
   assert.ok(inFace.length && !inFace.includes(skin), 'かおの はだが 見えない');
   // 塔の 外の え（雲の 上まで のびる。たかい）・祭りの かざり
   const tw = paintSpecial('star_tower', 'down', 0);
-  assert.ok(tw && tw.h > tw.w * 2.5, '星の塔は たかい');
+  assert.ok(tw && tw.h > tw.w * 2.5, '星の塔は 高い');
   for (const id of ['fest_lantern', 'fest_star']) assert.ok(paintSpecial(id, 'down', 0)?.px.filter(Boolean).length > 100, id);
   assert.notEqual(paintSpecial('fest_lantern', 'down', 0).px.join(), paintSpecial('fest_lantern', 'down', 1).px.join(), 'ちょうちんが ゆれる');
   for (const n of MAPS.overworld.npcs.filter((x) => x.id.startsWith('c5_') || x.id === 'star_tower')) assert.ok(npcOpts(n.sprite) || paintSpecial(n.sprite, 'down', 0), n.id);
@@ -700,7 +700,7 @@ test('絵と 音: 塔の タイル（2D は 16×16 を ぬる・2.5D）・塔の
 });
 
 // ───────────── 通しで ─────────────
-test('通しで あそべる: 第4章クリア → 星祭り → 星の羽 → 天のとばり → 古い 書物 → 星の塔 1〜8階（一人と 仲間）→ アルゴス → てっぺん（c5_sky）', { timeout: 240000 }, async () => {
+test('通しで 遊べる: 第4章クリア → 星祭り → 星の羽 → 天のとばり → 古い 書物 → 星の塔 1〜8階（一人と 仲間）→ アルゴス → てっぺん（c5_sky）', { timeout: 240000 }, async () => {
   const { world, bot, c } = await setup(5901, 'c4_clear');
   assert.ok(recruitNpc(world, bot.s, 'npc_gard', { force: true }).ok, '酒場の 仲間（上り下りの ゆか）');
   const fought = [];
@@ -796,7 +796,7 @@ test('通しで あそべる: 第4章クリア → 星祭り → 星の羽 → �
   for (const f of CH5_STEPS.slice(0, CH5_STEPS.indexOf('c5_sky') + 1)) got(f);
   for (let n = 1; n <= TOWER_FLOORS; n++) got(EV(n));
   assert.equal(c.objective, C5_OBJ.sky);
-  assert.deepEqual(fought.filter((id) => FIXED_ENCOUNTERS[id]), ['argos'], 'きまった 戦いは アルゴスだけ');
+  assert.deepEqual(fought.filter((id) => FIXED_ENCOUNTERS[id]), ['argos'], '決まった 戦いは アルゴスだけ');
   // 星の羽の 竜で「雲の上へ」は 開いている（Step 3: 雲の上の クモイ地方へ。続きは test/ch5-step34.test.js）
   await place(bot, 'overworld', 28, 84);
   bot.send({ t: 'fly', action: 'call' });

@@ -31,12 +31,12 @@ async function altarTalk(run) {
   const note = (t) => ['say', null, t];
   const st = grailState(c);
   if (st === 'have') {
-    return run.runSteps([note('すきとおった水晶の台だ。\n湖の水が、月の光のように、きらきらとうつっている。'), note(`${c.name}の${ITEMS[HOLY_GRAIL].name}が、やさしく光った。`)]);
+    return run.runSteps([note('透き通った水晶の台だ。\n湖の水が、月の光のように、きらきらとうつっている。'), note(`${c.name}の${ITEMS[HOLY_GRAIL].name}が、優しく光った。`)]);
   }
   if (st === 'lack') {
     const n = talismansOf(c).length;
     return run.runSteps([
-      note('すきとおった水晶の台だ。\n3つのくぼみがあって、剣・鏡・玉の形がきざまれている。'),
+      note('透き通った水晶の台だ。\n3つのくぼみがあって、剣・鏡・玉の形が刻まれている。'),
       note(n ? `${c.name}の持っているタリスマンが、${n}つ、かすかに光った。\n（タリスマン ${n}/3）` : '「3つのタリスマンが、ここでめぐりあう」と書いてある。'),
     ]);
   }
@@ -44,11 +44,11 @@ async function altarTalk(run) {
   run.world.sendSelf(s);
   run.world.markDirty();
   return run.runSteps([
-    note('すきとおった水晶の台だ。\n持っている3つのタリスマンが、一斉に光り始めた！'),
+    note('透き通った水晶の台だ。\n持っている3つのタリスマンが、一斉に光り始めた！'),
     ['sfx', 'sparkle'], ['flash'],
-    note('剣と鏡と玉の光が、台の上で1つになっていく…！\n光の中から、金色のさかずきがあらわれた！'),
+    note('剣と鏡と玉の光が、台の上で1つになっていく…！\n光の中から、金色のさかずきが現れた！'),
     ['sfx', 'key'],
-    note(`${c.name}は、${ITEMS[HOLY_GRAIL].name}を手に入れた！\n（タリスマンは、そのまま手元にのこった）`),
+    note(`${c.name}は、${ITEMS[HOLY_GRAIL].name}を手に入れた！\n（タリスマンは、そのまま手元に残った）`),
   ]);
 }
 

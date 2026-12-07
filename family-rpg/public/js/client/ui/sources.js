@@ -77,7 +77,7 @@ export class HuntButton {
     }
     const show = !!g.hunt && g.state === 'field';
     if (show) {
-      const label = `さがす：${nameOf(g.hunt.item)}（やめる）`;
+      const label = `探す：${nameOf(g.hunt.item)}（やめる）`;
       if (this.btn.textContent !== label) this.btn.textContent = label;
     }
     if (this.btn.hidden === show) this.btn.hidden = !show;

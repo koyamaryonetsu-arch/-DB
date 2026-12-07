@@ -123,7 +123,7 @@ test('上限: 基本職・上級職は Lv10 のまま。超級職・伝説の職
   }
 });
 
-test('上限: 必要な 戦いの 数は Lv10 までの つづき（少しずつ ふえる）。Lv10 までは 前と おなじ', () => {
+test('上限: 必要な 戦いの 数は Lv10 までの 続き（少しずつ 増える）。Lv10 までは 前と おなじ', () => {
   assert.equal(jobBattlesForLevel(10, 2), Math.round(98 * 1.8 * 1.4));
   const steps = [];
   for (let lv = 2; lv <= 25; lv++) steps.push(jobBattlesForLevel(lv, 0) - jobBattlesForLevel(lv - 1, 0));
@@ -137,7 +137,7 @@ test('上限: 必要な 戦いの 数は Lv10 までの つづき（少しずつ
   assert.ok(d > 55 && d < 70, `${d}`);
 });
 
-test('上限: 試練を こえないと Lv10 で 止まる・こえると つづきから 15 → 20 まで（1撃の 戦いは 半分のまま）', () => {
+test('上限: 試練を 越えないと Lv10 で 止まる・越えると 続きから 15 → 20 まで（1撃の 戦いは 半分のまま）', () => {
   const c = heroChar(10);
   assert.equal(jobLevelCap(c), 10);
   assert.deepEqual(gainJobBattles(c, 500), [], 'Lv10 で 止まる');
@@ -167,7 +167,7 @@ test('上限: 試練を こえないと Lv10 で 止まる・こえると つづ
   assert.deepEqual(gainJobBattles(w, 9999), []);
 });
 
-test('マスター: Lv10 より 上でも「マスター」の あつかい（なる じょうけん・軽い ペナルティ・ひらめき・家族に おくる 職業）', () => {
+test('マスター: Lv10 より 上でも「マスター」の あつかい（なる じょうけん・軽い ペナルティ・ひらめき・家族に 送る 職業）', () => {
   const c = heroChar(15, { tr: 1 });
   for (const r of JOBS.hero.req) c.jobs[r] = { lv: 10, b: 999 };
   assert.ok(jobMastered(c, 'hero'));
@@ -183,7 +183,7 @@ test('マスター: Lv10 より 上でも「マスター」の あつかい（�
 });
 
 // ───────────── Lv11〜 の 強さ ─────────────
-test('強さ: Lv11〜 は 技を 覚えない ので、レベルごとに 職業レベルの ボーナス（第110回 P班。job-bonus.js）。ほかは かわらない', () => {
+test('強さ: Lv11〜 は 技を 覚えない ので、レベルごとに 職業レベルの ボーナス（第110回 P班。job-bonus.js）。ほかは 変わらない', () => {
   for (const j of [...SUPER_ORDER, ...LEGEND_ORDER]) {
     // Lv11〜25 は 技を 覚えない → 15こ ぜんぶ ボーナス（第112回: マスターの 後 なので どの 職業でも 効く）
     const up = jobGrants(j).filter((g) => g.lv > 10);
@@ -204,7 +204,7 @@ test('強さ: Lv11〜 は 技を 覚えない ので、レベルごとに 職業
   assert.ok(s20.maxHp > s10.maxHp, 'HP');
   assert.ok(Math.abs(s20.jb.crit - s10.jb.crit - add('crit') * 0.005) < 1e-9, '会心');
   for (const k of ['maxMp', 'def', 'agi', 'mag', 'heal']) assert.equal(s20[k], s10[k], k);
-  assert.equal(jobPower(c, 'hr_gigadein'), p10, '技の 威力は ふえない');
+  assert.equal(jobPower(c, 'hr_gigadein'), p10, '技の 威力は 増えない');
   assert.deepEqual(learnedAbilities(c).sort(), skills10, '新しい 技は ない');
   // 第112回 B班: 勇者は マスターずみ なので、ほかの 職業に かえても Lv11〜20 の ぶんは のこる（どの 職業でも）
   c.jobs.warrior = c.jobs.warrior || { lv: 1, b: 0 };
@@ -248,12 +248,12 @@ test('称号: Lv15「熟練の〇〇」・Lv20「伝説の〇〇」（伝説の�
 });
 
 // ───────────── 試練の きまり ─────────────
-test('試練: 名前・言葉は 職業ごと（49の 職業に みじかい 言葉）・修行で 数える 技', () => {
+test('試練: 名前・言葉は 職業ごと（49の 職業に 短い 言葉）・修行で 数える 技', () => {
   assert.equal(trialName('hero', 1), '勇者の一の試練');
   assert.equal(trialName('daikenja', 2), '大賢者の二の試練');
   for (const j of [...SUPER_ORDER, ...LEGEND_ORDER]) {
-    assert.ok(TRIAL_WORDS[j], `${j}: ことば`);
-    assert.ok(TRIAL_WORDS[j].length <= 32, `${j}: みじかく`);
+    assert.ok(TRIAL_WORDS[j], `${j}: 言葉`);
+    assert.ok(TRIAL_WORDS[j].length <= 32, `${j}: 短く`);
     const set = trialSkills(j);
     assert.ok(set.size >= 4, `${j}: 技 ${[...set]}`);
     for (const [, a] of JOBS[j].learn) if (!ABILITIES[a].fieldOnly) assert.ok(set.has(a), `${j}: ${a}`);
@@ -281,11 +281,11 @@ test('試練: 受ける → 修行（今の 職業の 時だけ）→ 師匠の�
   c.job = 'hero';
   const r = addTrialUses(c, 'hero', 40);
   assert.deepEqual([r.to, r.need, r.done], [30, 30, true]);
-  assert.equal(addTrialUses(c, 'hero', 1), null, 'おわったら もう 数えない');
+  assert.equal(addTrialUses(c, 'hero', 1), null, '終わったら もう 数えない');
   st = trialState(c);
   assert.ok(st.ready && st.active.n === 1);
   assert.deepEqual(clearTrial(c, 'hero').cap, 15);
-  assert.deepEqual(c.jobs.hero, { lv: 10, b: jobBattlesForLevel(9, 2), tr: 1 }, '試練の 項目は tr だけ のこる');
+  assert.deepEqual(c.jobs.hero, { lv: 10, b: jobBattlesForLevel(9, 2), tr: 1 }, '試練の 項目は tr だけ 残る');
   st = trialState(c);
   assert.equal(st.why, 'lv', '二の試練は Lv15 から');
   c.jobs.hero.lv = 15;
@@ -343,7 +343,7 @@ test('師匠のまぼろし: その 職業の 技を 使う 相手（鏡のう�
     const m = setupTrialPhantom(b, { job: 'hero', n, who: c });
     assert.equal(m.name, PHANTOM_NAME);
     assert.equal(m.lv, lv);
-    assert.equal(m.mirrorOf, 'trial', 'うつし身と おなじく 仲間の AI で 技を えらぶ');
+    assert.equal(m.mirrorOf, 'trial', 'うつし身と おなじく 仲間の AI で 技を 選ぶ');
     assert.equal(m.job, 'hero');
     assert.ok(m.dmgRate > 0 && m.dmgRate < 1.5);
     assert.ok(m.abilities.every((id) => JOBS.hero.learn.some(([, a]) => a === id)));
@@ -405,7 +405,7 @@ test('番人: 基本職では 受けられない・Lv10 前は まだ・Lv10 で
   assert.ok(said(bot, '勇者の一の試練を受ける？', from));
   assert.ok(said(bot, '勇者の師匠', from));
   assert.equal(c.jobs.hero.tq, 1);
-  assert.equal(bot.char.jobs.hero.tq, 1, '画面にも とどく');
+  assert.equal(bot.char.jobs.hero.tq, 1, '画面にも 届く');
   from = bot.msgs.length;
   await talk(bot);
   assert.ok(said(bot, 'あと30回', from));
@@ -477,7 +477,7 @@ test('メニュー: 職業レベルの 字・試練の 途中（強さ と ク�
   c.flags = { ...(c.flags || {}), c6_clear: true };
   assert.equal(trialRows(c)[0].name, '勇者の三の試練');
   c.jobs.hero = { lv: 25, b: 0, tr: 3 };
-  assert.equal(jobLevelText(c, 'hero').text, 'Lv25 ★きわめた');
+  assert.equal(jobLevelText(c, 'hero').text, 'Lv25 ★極めた');
   assert.deepEqual(trialRows(c), []);
   const w = newCharacter({ id: 'w', name: 'w', job: 'warrior', look: {} });
   w.jobs.warrior = { lv: 7, b: jobBattlesForLevel(7, 0) };
@@ -524,7 +524,7 @@ test('師匠のまぼろし: 負けても お金は へらない・その場で 
   assert.equal(c.jobs.hero.tr, 1);
   assert.equal(c.jobs.hero.tq, undefined);
   assert.equal(jobLevelCap(c), 15);
-  assert.ok(said(bot, '勇者の一の試練をこえた', from));
+  assert.ok(said(bot, '勇者の一の試練を越えた', from));
   assert.ok(said(bot, '上限が、Lv15になった', from));
   assert.ok(!bot.s.busy);
   // その あとの 戦いで Lv11 へ
@@ -555,13 +555,13 @@ test('家族: 試練は 一人ずつ（自分の 職業）。師匠のまぼろ�
   papa.send({ t: 'interact', kind: 'npc', id: 'trial_keeper' });
   const fought = await play(papa, { others: [yui] });
   assert.equal(fought.length, 1);
-  assert.ok(fought[0].sids.includes(yui.s.id), 'ユイも いっしょに 戦う');
+  assert.ok(fought[0].sids.includes(yui.s.id), 'ユイも 一緒に 戦う');
   assert.equal(fought[0].enemies[0].job, 'hero', 'まぼろしは パパの 職業');
   assert.equal(P.jobs.hero.tr, 1);
-  assert.equal(Y.jobs.daikenja.tr, undefined, 'ユイの 上限は かわらない');
+  assert.equal(Y.jobs.daikenja.tr, undefined, 'ユイの 上限は 変わらない');
   assert.equal(Y.jobs.daikenja.tq, 1);
   assert.ok(Y.exp > yExp, 'ユイも 経験値は もらえる');
-  assert.ok(said(yui, 'いっしょに戦ってくれる', from) || said(papa, 'いっしょに戦ってくれる'));
+  assert.ok(said(yui, '一緒に戦ってくれる', from) || said(papa, '一緒に戦ってくれる'));
   assert.ok(!yui.s.busy && !papa.s.busy, '2人とも うごける');
   // ユイが 話すと ユイの 試練（大賢者）の 話
   const f2 = yui.msgs.length;
@@ -605,7 +605,7 @@ test('家族: 途中から かけつけた 家族も 入れる（戦いの あ�
 });
 
 // ───────────── セーブ・合わせる ─────────────
-test('古い セーブ: 試練の 項目が ない・へんな 数でも 読める（レベルは へらさない）', () => {
+test('古い セーブ: 試練の 項目が ない・へんな 数でも 読める（レベルは 減らさない）', () => {
   const c = heroChar(10);
   c.jobs.hero = { lv: 10, b: 247, tq: 1, tn: 999 };
   c.jobs.warrior = { lv: 12, b: 999, tr: 2, tq: 1 };
@@ -616,10 +616,10 @@ test('古い セーブ: 試練の 項目が ない・へんな 数でも 読め�
   repairChar(c, 'h1');
   assert.deepEqual(c.jobs.hero, { lv: 10, b: 247, tq: 1, tn: 30 });
   assert.deepEqual(c.jobs.warrior, { lv: 10, b: 999 }, '基本職は Lv10 まで・試練の 項目は ない');
-  assert.deepEqual(c.jobs.daikenja, { lv: 13, b: 999, tr: 1 }, 'Lv10 より 上なら 一の試練は こえた ことに');
+  assert.deepEqual(c.jobs.daikenja, { lv: 13, b: 999, tr: 1 }, 'Lv10 より 上なら 一の試練は 越えた ことに');
   assert.deepEqual(c.jobs.god_hand, { lv: 10, b: 99 }, '受けられない 試練は けす');
   assert.deepEqual(c.jobs.maou, { lv: 25, b: 1, tr: 3 }, 'Lv25 まで（第65回: 三の試練）');
-  assert.deepEqual(c.jobs.nika, { lv: 22, b: 1, tr: 3 }, 'Lv20 より 上なら 三の試練も こえた ことに');
+  assert.deepEqual(c.jobs.nika, { lv: 22, b: 1, tr: 3 }, 'Lv20 より 上なら 三の試練も 越えた ことに');
   // 何回 よんでも おなじ
   const snap = JSON.stringify(c.jobs);
   repairChar(c, 'h1');

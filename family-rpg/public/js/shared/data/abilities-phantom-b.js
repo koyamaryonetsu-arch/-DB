@@ -17,7 +17,7 @@ export const PHANTOM_ABILITIES_B = {
   tk_suiri: {
     name: '王の推理', kana: 'おうのすいり', kind: 'skill', job: 'detective_king', mp: 10, target: 'enemy',
     effect: { type: 'deduce', base: [140, 165], thr: 75 },
-    desc: 'どんな小さな手掛かりも見逃さない、王の推理。敵1体の弱点を見抜いて、その属性で大きなダメージ（弱点がなければ、ふつうの攻撃）。', cast: '{a}「…なるほど、そういうことか」', anim: 'ox_tk_suiri',
+    desc: 'どんな小さな手掛かりも見逃さない、王の推理。敵1体の弱点を見抜いて、その属性で大きなダメージ（弱点がなければ、普通の攻撃）。', cast: '{a}「…なるほど、そういうことか」', anim: 'ox_tk_suiri',
   },
   tk_yomi: {
     name: '先読みの推理', kana: 'さきよみのすいり', kind: 'skill', job: 'detective_king', mp: 14, target: 'enemy',
@@ -32,7 +32,7 @@ export const PHANTOM_ABILITIES_B = {
   tk_trick: {
     name: 'トリックを見破る', kana: 'とりっくをみやぶる', kind: 'skill', job: 'detective_king', mp: 16, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'light', base: [110, 130], thr: 70 }, { type: 'dispel' }] },
-    desc: '敵のしかけたトリックを、すべて見破る。敵全体に光のダメージ。強くなっていた力も消す。', cast: '{a}「そのトリック、見破ったよ！」', anim: 'ox_tk_trick',
+    desc: '敵のしかけたトリックを、全て見破る。敵全体に光のダメージ。強くなっていた力も消す。', cast: '{a}「そのトリック、見破ったよ！」', anim: 'ox_tk_trick',
   },
   tk_alibi: {
     name: 'アリバイくずし', kana: 'ありばいくずし', kind: 'skill', job: 'detective_king', mp: 22, target: 'enemies', role: 'sup',
@@ -45,54 +45,54 @@ export const PHANTOM_ABILITIES_B = {
     desc: '推理の力をこめたボールを、思い切りけりこむ。敵1体に大ダメージ。目を回して止まることもある。', cast: '{a}は、光るボールを高くけり上げた！', anim: 'ox_tk_shoot',
   },
   tk_show: {
-    name: '推理ショーのはじまり', kana: 'すいりしょーのはじまり', kind: 'skill', job: 'detective_king', mp: 22, target: 'allies', role: 'sup',
+    name: '推理ショーの始まり', kana: 'すいりしょーのはじまり', kind: 'skill', job: 'detective_king', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'mag', 'agi'], mult: 1.35, dur: 45 },
-    desc: 'さあ、推理ショーのはじまりだ。仲間全員の攻撃力と魔力と素早さが上がる。', cast: '{a}「みなさん、お集まりいただけましたね」', anim: 'ox_tk_show',
+    desc: 'さあ、推理ショーの始まりだ。仲間全員の攻撃力と魔力と素早さが上がる。', cast: '{a}「みなさん、お集まりいただけましたね」', anim: 'ox_tk_show',
   },
   detective_king_sig: {
     name: '真実を見抜く王の目', kana: 'しんじつをみぬくおうのめ', kind: 'skill', job: 'detective_king', mp: 46, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'deduce', base: [235, 270], thr: 95 }, { type: 'yomi', mult: 2.2, chance: 0.7 }] },
-    desc: 'すべてのなぞを見通す、名探偵王の最強の技。敵全体それぞれの弱点で大ダメージ。そのうえ次の行動まで読み、動こうとした敵をつぶして反撃する。', cast: '{a}「真実は、この目がすべて見抜いた！」', anim: 'ox_detective_king_sig',
+    desc: '全てのなぞを見通す、名探偵王の最強の技。敵全体それぞれの弱点で大ダメージ。そのうえ次の行動まで読み、動こうとした敵をつぶして反撃する。', cast: '{a}「真実は、この目が全て見抜いた！」', anim: 'ox_detective_king_sig',
   },
 
   // ───────────── 銀河の女王（ネオ・クイーン・セレニティ＋第5のせいれい。男の子は 銀河の王） ─────────────
   gq_hoshi: {
     name: '銀河の星くず', kana: 'ぎんがのほしくず', kind: 'spell', job: 'galaxy_queen', mp: 12, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [140, 165], thr: 70 },
-    desc: '銀河の星くずを1つにまとめて、まっすぐはなつ。敵1体に光の大ダメージ。', cast: '{a}の手のひらに、銀河の星くずが集まった！', anim: 'ox_gq_hoshi',
+    desc: '銀河の星くずを1つにまとめて、真っ直ぐはなつ。敵1体に光の大ダメージ。', cast: '{a}の手のひらに、銀河の星くずが集まった！', anim: 'ox_gq_hoshi',
   },
   gq_iyashi: {
     name: '銀河のいやし', kana: 'ぎんがのいやし', kind: 'spell', job: 'galaxy_queen', mp: 24, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [165, 195], thr: 70 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'やさしい銀河の光が、仲間みんなをつつむ。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}「星の光よ、みんなをいやして」', anim: 'ox_gq_iyashi',
+    desc: '優しい銀河の光が、仲間みんなを包む。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}「星の光よ、みんなをいやして」', anim: 'ox_gq_iyashi',
   },
   gq_barrier: {
     name: '星くずのバリア', kana: 'ほしくずのばりあ', kind: 'spell', job: 'galaxy_queen', mp: 20, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.3, dur: 45 }, { type: 'barrier', base: [80, 100], thr: 60 }] },
-    desc: '星くずのまくで、仲間全員をつつむ。守備力が上がり、バリアがダメージをすいとってくれる。', cast: '{a}のまわりに、星くずのバリアがひろがった！', anim: 'ox_gq_barrier',
+    desc: '星くずのまくで、仲間全員を包む。守備力が上がり、バリアがダメージを吸い取ってくれる。', cast: '{a}の周りに、星くずのバリアが広がった！', anim: 'ox_gq_barrier',
   },
   gq_nagare: {
     name: '流れ星のシャワー', kana: 'ながれぼしのしゃわー', kind: 'spell', job: 'galaxy_queen', mp: 22, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'light', base: [120, 140], thr: 75 }, { type: 'heal', target: 'allies', base: [50, 65], thr: 40 }] },
-    desc: 'たくさんの流れ星を、敵の上にふらせる。敵全体に光のダメージ。こぼれた光で、仲間全員のHPも少し回復する。', cast: '{a}が空を指さすと、流れ星がふりそそいだ！', anim: 'ox_gq_nagare',
+    desc: 'たくさんの流れ星を、敵の上にふらせる。敵全体に光のダメージ。こぼれた光で、仲間全員のHPも少し回復する。', cast: '{a}が空を指さすと、流れ星が降り注いだ！', anim: 'ox_gq_nagare',
   },
   gq_fukkatsu: {
     name: 'よみがえりの星', kana: 'よみがえりのほし', kind: 'spell', job: 'galaxy_queen', mp: 26, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 1 },
-    desc: '生まれたばかりの星の光を、一人にそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、小さな星を両手でつつんだ…', anim: 'ox_gq_fukkatsu',
+    desc: '生まれたばかりの星の光を、一人に注ぐ。倒れた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、小さな星を両手で包んだ…', anim: 'ox_gq_fukkatsu',
   },
   gq_amanogawa: {
     name: '天の川のゆりかご', kana: 'あまのがわのゆりかご', kind: 'spell', job: 'galaxy_queen', mp: 32, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [190, 225], thr: 75 }, { type: 'barrier', base: [90, 110], thr: 60 }] },
-    desc: '天の川が、ゆりかごのように仲間をだきしめる。仲間全員のHPを大きく回復して、ダメージをすいとるバリアではる。', cast: '{a}「天の川よ、みんなをやさしく守って」', anim: 'ox_gq_amanogawa',
+    desc: '天の川が、ゆりかごのように仲間をだきしめる。仲間全員のHPを大きく回復して、ダメージを吸い取るバリアではる。', cast: '{a}「天の川よ、みんなを優しく守って」', anim: 'ox_gq_amanogawa',
   },
   gq_kanmuri: {
     name: '銀河のかんむり', kana: 'ぎんがのかんむり', kind: 'skill', job: 'galaxy_queen', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['mag', 'def'], mult: 1.35, dur: 45 }, { type: 'regen', base: [24, 30], thr: 30, dur: 24 }] },
-    desc: '星をちりばめた銀河のかんむりが、光をわける。仲間全員の魔力と守備力が上がり、少しずつ回復していく。', cast: '{a}の銀河のかんむりが、やさしく光った！', anim: 'ox_gq_kanmuri',
+    desc: '星を散りばめた銀河のかんむりが、光を分ける。仲間全員の魔力と守備力が上がり、少しずつ回復していく。', cast: '{a}の銀河のかんむりが、優しく光った！', anim: 'ox_gq_kanmuri',
   },
   galaxy_queen_sig: {
-    name: '銀河をつつむ光', kana: 'ぎんがをつつむひかり', kind: 'spell', job: 'galaxy_queen', mp: 48, target: 'enemies',
+    name: '銀河を包む光', kana: 'ぎんがをつつむひかり', kind: 'spell', job: 'galaxy_queen', mp: 48, target: 'enemies',
     effect: {
       type: 'multi',
       parts: [
@@ -108,7 +108,7 @@ export const PHANTOM_ABILITIES_B = {
   gm_hyouka: {
     name: '炎と氷の二重呪文', kana: 'ほのおとこおりのにじゅうじゅもん', kind: 'spell', job: 'grand_magus', mp: 12, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'fire', base: [85, 100], thr: 65 }, { type: 'magic', element: 'ice', base: [85, 100], thr: 65 }] },
-    desc: '右手で炎、左手で氷の呪文を、同時にとなえる。敵1体に炎と氷のダメージ。', cast: '{a}は、右手に炎、左手に氷をうかべた！', anim: 'ox_gm_hyouka',
+    desc: '右手で炎、左手で氷の呪文を、同時に唱える。敵1体に炎と氷のダメージ。', cast: '{a}は、右手に炎、左手に氷をうかべた！', anim: 'ox_gm_hyouka',
   },
   gm_buki: {
     name: 'ぶきとばしの大呪文', kana: 'ぶきとばしのだいじゅもん', kind: 'spell', job: 'grand_magus', mp: 14, target: 'enemy',
@@ -123,7 +123,7 @@ export const PHANTOM_ABILITIES_B = {
     desc: '赤い光が、敵の武器をはじきとばす。敵1体に光のダメージ。攻撃力が下がり、強くなっていた力も消える。', cast: '{a}「エクスペリアームス！」', anim: 'ox_gm_buki',
   },
   gm_mana: {
-    name: '魔力の大いずみ', kana: 'まりょくのおおいずみ', kind: 'skill', job: 'grand_magus', mp: 2, target: 'self', role: 'sup',
+    name: '魔力の大泉', kana: 'まりょくのおおいずみ', kind: 'skill', job: 'grand_magus', mp: 2, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'mpHeal', base: [25, 35] }, { type: 'buff', stat: 'mag', mult: 1.3, dur: 40 }] },
     desc: '足元に、魔力の大きないずみが湧き出る。自分のMPを回復して、魔力も上がる。', cast: '{a}の足元から、青い魔力が湧き出した！', anim: 'ox_gm_mana',
   },
@@ -135,7 +135,7 @@ export const PHANTOM_ABILITIES_B = {
   gm_raifuu: {
     name: '稲妻と大風の二重呪文', kana: 'いなずまとおおかぜのにじゅうじゅもん', kind: 'spell', job: 'grand_magus', mp: 22, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'bolt', base: [95, 112], thr: 75 }, { type: 'magic', element: 'wind', base: [95, 112], thr: 75 }] },
-    desc: '稲妻の呪文と大風の呪文を、同時にとなえる。稲妻をまきこんだ大風が、敵全体をおそう。', cast: '{a}は、両手を空に向けた…稲妻と大風だ！', anim: 'ox_gm_raifuu',
+    desc: '稲妻の呪文と大風の呪文を、同時に唱える。稲妻を巻き込んだ大風が、敵全体をおそう。', cast: '{a}は、両手を空に向けた…稲妻と大風だ！', anim: 'ox_gm_raifuu',
   },
   gm_shugo: {
     name: '王の守護の呪文', kana: 'おうのしゅごのじゅもん', kind: 'spell', job: 'grand_magus', mp: 24, target: 'allies', role: 'sup',
@@ -157,29 +157,29 @@ export const PHANTOM_ABILITIES_B = {
         { type: 'dispel' },
       ],
     },
-    desc: '消滅の呪文と、武器をとばす呪文を、同時にはなつ大魔導王の最強の技。敵全体に大ダメージ。強くなっていた力も消す。', cast: '{a}「メドローア…そして、エクスペリアームス！」', anim: 'ox_grand_magus_sig',
+    desc: '消滅の呪文と、武器を飛ばす呪文を、同時に放つ大魔導王の最強の技。敵全体に大ダメージ。強くなっていた力も消す。', cast: '{a}「メドローア…そして、エクスペリアームス！」', anim: 'ox_grand_magus_sig',
   },
 
   // ───────────── 天下むそうの剣聖（飛天御剣流けい承者＋暴れんぼう将軍） ─────────────
   ks_issen: {
     name: '剣聖の一閃', kana: 'けんせいのいっせん', kind: 'skill', job: 'sword_saint', mp: 12, target: 'enemy', sword: true,
     effect: { type: 'phys', mult: 3.6, critBonus: 0.15 },
-    desc: '目にもとまらない、ひとふりの光。敵1体に大きなダメージ。会心も出やすい。', cast: '{a}の剣が、すっと光った…！', anim: 'ox_ks_issen',
+    desc: '目にも止まらない、ひとふりの光。敵1体に大きなダメージ。会心も出やすい。', cast: '{a}の剣が、すっと光った…！', anim: 'ox_ks_issen',
   },
   ks_kokoro: {
     name: '明鏡止水の心', kana: 'めいきょうしすいのこころ', kind: 'skill', job: 'sword_saint', mp: 12, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'agi'], mult: 1.55, dur: 45 }, { type: 'kenki', add: 1 }] },
-    desc: 'しずかな水のように、心をすみきらせる。自分の攻撃力と素早さがとても上がり、剣気も1だん高まる。', cast: '{a}は目をとじて、しずかに息をととのえた…', anim: 'ox_ks_kokoro',
+    desc: '静かな水のように、心をすみきらせる。自分の攻撃力と素早さがとても上がり、剣気も1だん高まる。', cast: '{a}は目を閉じて、静かに息を整えた…', anim: 'ox_ks_kokoro',
   },
   ks_tsubame: {
     name: '天の燕返し', kana: 'てんのつばめがえし', kind: 'skill', job: 'sword_saint', mp: 14, target: 'enemy', sword: true,
     effect: { type: 'phys', mult: 1.95, hits: 2, critBonus: 0.2 },
-    desc: 'とぶつばめも切りおとす、行って返す2回の太刀。敵1体を2回切る。会心も出やすい。', cast: '{a}の、天の燕返し！', anim: 'ox_ks_tsubame',
+    desc: '飛ぶつばめも切りおとす、行って返す2回の太刀。敵1体を2回切る。会心も出やすい。', cast: '{a}の、天の燕返し！', anim: 'ox_ks_tsubame',
   },
   ks_kenki: {
     name: '剣気の高まり', kana: 'けんきのたかまり', kind: 'skill', job: 'sword_saint', mp: 16, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'charge', mult: 1.6 }, { type: 'kenki', add: 3 }] },
-    desc: '体じゅうに剣気をみなぎらせる。次の攻撃がとても強くなり、剣気も3だん高まる。', cast: '{a}のまわりの空気が、ぴんとはりつめた…！', anim: 'ox_ks_kenki',
+    desc: '体じゅうに剣気をみなぎらせる。次の攻撃がとても強くなり、剣気も3だん高まる。', cast: '{a}の周りの空気が、ぴんとはりつめた…！', anim: 'ox_ks_kenki',
   },
   ks_hyakka: {
     name: '百花の太刀', kana: 'ひゃっかのたち', kind: 'skill', job: 'sword_saint', mp: 20, target: 'enemies', sword: true,
@@ -189,7 +189,7 @@ export const PHANTOM_ABILITIES_B = {
   ks_kiwami: {
     name: '会心の極み', kana: 'かいしんのきわみ', kind: 'skill', job: 'sword_saint', mp: 18, target: 'enemy', sword: true,
     effect: { type: 'phys', mult: 3.0, critBonus: 0.3, critScale: 0.15 },
-    desc: '会心の一撃をきわめた者の太刀。とても会心が出やすく、剣気が高いほど、さらに強くなる。敵1体に大きなダメージ。', cast: '{a}「…ここだ！」', anim: 'ox_ks_kiwami',
+    desc: '会心の一撃を極めた者の太刀。とても会心が出やすく、剣気が高いほど、さらに強くなる。敵1体に大きなダメージ。', cast: '{a}「…ここだ！」', anim: 'ox_ks_kiwami',
   },
   ks_seibai: {
     name: '天下の大成敗', kana: 'てんかのだいせいばい', kind: 'skill', job: 'sword_saint', mp: 26, target: 'enemies', sword: true,
@@ -199,6 +199,6 @@ export const PHANTOM_ABILITIES_B = {
   sword_saint_sig: {
     name: '天下むそう・剣聖の太刀', kana: 'てんかむそうけんせいのたち', kind: 'skill', job: 'sword_saint', mp: 42, target: 'enemies', sword: true,
     effect: { type: 'phys', mult: 1.85, hits: 2, critBonus: 0.25, critScale: 0.1, ignoreDef: 0.25 },
-    desc: '天下にならぶ者のない、剣聖の最強の太刀。敵全体を2回切る。会心が出やすく、剣気が高いほど、さらに強くなる。', cast: '{a}「天下むそう…剣聖の太刀！」', anim: 'ox_sword_saint_sig',
+    desc: '天下に並ぶ者のない、剣聖の最強の太刀。敵全体を2回切る。会心が出やすく、剣気が高いほど、さらに強くなる。', cast: '{a}「天下むそう…剣聖の太刀！」', anim: 'ox_sword_saint_sig',
   },
 };

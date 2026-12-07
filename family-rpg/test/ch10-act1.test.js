@@ -240,10 +240,10 @@ async function bonusAndEnd(bot, opts) {
   assert.equal(c.objective, act1ClearObjective());
   assert.equal(storyPlace(c).label, '第3部 第2章 第1幕');
   assert.ok(storyPlace(c).cleared);
-  assert.ok(C10A_SHOP_ADD.every((id) => SHOPS.c10a_crater.items.includes(id)), '窪地の 武具屋に 品が ふえた');
+  assert.ok(C10A_SHOP_ADD.every((id) => SHOPS.c10a_crater.items.includes(id)), '窪地の 武具屋に 品が 増えた');
 }
 
-test('幕が 開いて いる（PART3_C10A_OPEN）: 第1章 クリアの 目標は 第2章の はじまり', () => {
+test('幕が 開いて いる（PART3_C10A_OPEN）: 第1章 クリアの 目標は 第2章の 始まり', () => {
   assert.equal(PART3_ACT4_OPEN, true);
   assert.equal(PART3_C10A_OPEN, true);
   assert.equal(act4ClearObjective(), C10A_OBJ.start);
@@ -309,7 +309,7 @@ test('回線が 切れた 時: 溶岩から にげて いる 途中 → つな�
   assert.equal(A2.s.map, C10A_MAP.r2);
   assert.equal(Math.floor(A2.s.y), Math.floor(E.y), 'その 階の 入口から');
   const sn = c10aSnap(world, A2.s);
-  assert.ok(sn && sn.lava === MAPS.c10r_2.h, '溶岩も はじめから');
+  assert.ok(sn && sn.lava === MAPS.c10r_2.h, '溶岩も 初めから');
   // ゲームを 終えて 入りなおした（セーブの 場所が 古い 道）: 入口から
   A2.s.c10Arrive = null; A2.s.c10Lava = null; A2.s.y = E.y - 6;
   await tickN(world, 2);
@@ -326,5 +326,5 @@ test('回線が 切れた 時: 溶岩から にげて いる 途中 → つな�
   A3.send({ t: 'play', id: A.c.id });
   await A3.settle();
   assert.deepEqual([A3.s.map, Math.floor(A3.s.x), Math.floor(A3.s.y)], where, '同じ 場所');
-  assert.ok(!isBlocked(MAPS.c10g_1, 21, 23, A3.world.hasFlagFn(A3.s)), '葉の 橋は のびた まま');
+  assert.ok(!isBlocked(MAPS.c10g_1, 21, 23, A3.world.hasFlagFn(A3.s)), '葉の 橋は 伸びた まま');
 });

@@ -111,7 +111,7 @@ async function coinsUI(game, data) {
   let line = `いらっしゃいませ！\nコインは1枚${price}ゴールドです。何枚お求めですか？`;
   while (!ct.closed) {
     await ct.say(line);
-    ct.info(helpBox([`コイン1枚 = ${price}ゴールド`, 'コインはスロットとポーカーで使えます。', 'ふやしたコインは、景品コーナーで景品とこうかんできます。', 'コインはゴールドにはもどせません。']));
+    ct.info(helpBox([`コイン1枚 = ${price}ゴールド`, 'コインはスロットとポーカーで使えます。', '増やしたコインは、景品コーナーで景品とこうかんできます。', 'コインはゴールドにはもどせません。']));
     const gold = game.me.gold;
     const rows = (data.packs || COIN_PACKS).map((n) => ({ label: `${fmt(n)}枚`, right: `${fmt(n * price)}G`, value: n, rightCls: gold < n * price ? 'dis' : 'gold' }));
     rows.push({ label: '枚数を決める', value: 'custom' }, { label: 'やめる', value: 'exit' });

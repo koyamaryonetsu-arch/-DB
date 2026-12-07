@@ -103,7 +103,7 @@ test('名前の 約束（11-5）: 決まった 戦い c9c_riddle・c9c_trio2・�
 });
 
 // ───────────── ふつうの 魔物 6しゅ ─────────────
-test('ふつうの 魔物 6しゅ: 仲間に なる・今の 素材・出る 表・ランク・今 ある 系統・Lv（川 100・ピラミッド 100〜101）・川は 見えにくい・新しい 絵は 3しゅまで', () => {
+test('普通の 魔物 6しゅ: 仲間に なる・今の 素材・出る 表・ランク・今 ある 系統・Lv（川 100・ピラミッド 100〜101）・川は 見えにくい・新しい 絵は 3しゅまで', () => {
   assert.equal(C9C_MINIONS.length, 6);
   assert.equal(C9C_RIVER_MON.length, 2);
   assert.equal(C9C_PYR_MON.length, 4);
@@ -139,8 +139,8 @@ test('ふつうの 魔物 6しゅ: 仲間に なる・今の 素材・出る 表
 });
 
 // ───────────── なぞの たね ─────────────
-test('なぞの たね: さかさ言葉 20こ 以上（ひらがな 3〜6文字）・なぞなぞ 10こ 以上・はずれ 2つ・べつの 言葉に なる 物・物語の 秘密は 答えに しない', () => {
-  assert.ok(REVERSE.length >= 20, `さかさ言葉 ${REVERSE.length}`);
+test('なぞの たね: 逆さ言葉 20こ 以上（ひらがな 3〜6文字）・なぞなぞ 10こ 以上・外れ 2つ・べつの 言葉に なる 物・物語の 秘密は 答えに しない', () => {
+  assert.ok(REVERSE.length >= 20, `逆さ言葉 ${REVERSE.length}`);
   assert.ok(PUZZLE.length >= 10, `なぞなぞ ${PUZZLE.length}`);
   assert.ok(REVERSE.length + PUZZLE.length >= 30);
   const kana = /^[ぁ-ゖー]+$/;
@@ -149,10 +149,10 @@ test('なぞの たね: さかさ言葉 20こ 以上（ひらがな 3〜6文字�
     const n = [...r.a].length;
     assert.ok(n >= 3 && n <= 6, r.a);
     assert.ok(kana.test(r.a) && !small.test(r.a), `${r.a}: 小さい 字の ない ひらがな`);
-    assert.notEqual(reverseKana(r.a), r.a, `${r.a}: さかさに すると かわる`);
+    assert.notEqual(reverseKana(r.a), r.a, `${r.a}: 逆さに すると 変わる`);
     if (r.flip) assert.equal(reverseKana(r.a), r.flip);
   }
-  assert.ok(REVERSE.filter((r) => r.flip).length >= 2, 'さかさに 読むと べつの 言葉に なる 物');
+  assert.ok(REVERSE.filter((r) => r.flip).length >= 2, '逆さに 読むと べつの 言葉に なる 物');
   for (const r of [...REVERSE, ...PUZZLE]) {
     assert.equal(r.no.length, 2, r.a);
     assert.equal(new Set([r.a, ...r.no]).size, 3, `${r.a}: 3つの 答えは ちがう`);
@@ -165,14 +165,14 @@ test('なぞの たね: さかさ言葉 20こ 以上（ひらがな 3〜6文字�
   // やさしい（4文字 まで）と むずかしい（5文字 いじょう ＋ なぞなぞ）
   assert.ok(EASY.length >= 15 && EASY.every((r) => [...r.a].length <= 4));
   assert.ok(HARD.length >= 15 && HARD.every((r) => r.type === 'puzzle' || [...r.a].length >= 5));
-  assert.equal(riddleText({ type: 'reverse', a: 'かえる' }), '『るえか』…さかさに読むと、なんだ？');
+  assert.equal(riddleText({ type: 'reverse', a: 'かえる' }), '『るえか』…逆さに読むと、なんだ？');
 });
 
 // ───────────── ナゾカケ ─────────────
-test('ナゾカケ: 3回 動くと なぞ（画面の 上に 出つづける）・なぞの守り（3わり）・ゆっくり 動く・こたえる 正解で 守りが 消えて 1回 休む', () => withOld(OLD9, () => {
+test('ナゾカケ: 3回 動くと なぞ（画面の 上に 出続ける）・なぞの守り（3わり）・ゆっくり 動く・応える 正解で 守りが 消えて 1回 休む', () => withOld(OLD9, () => {
   const b = battle(C9C_BATTLE.riddle);
   const n = nazoOf(b);
-  assert.ok(b.c9sp, 'スピカは かならず 出る');
+  assert.ok(b.c9sp, 'スピカは 必ず 出る');
   for (const a of b.allies) assert.ok(a.abilities.includes(ANSWER), 'みんな こたえられる');
   assert.equal(ABILITIES[ANSWER].noAuto, true);
   assert.equal(bossAct(b, n).tg === RIDDLE, false);
@@ -209,7 +209,7 @@ test('ナゾカケ: 3回 動くと なぞ（画面の 上に 出つづける）�
   assert.equal(bossAct(b, n).tg, RIDDLE);
 }));
 
-test('ナゾカケ: はずれは 2回「さかさま」（混乱）で なぞは のこる・2回 動いても 答えが ないと 時間切れ（全体に ダメージ ＋ つぎの なぞ）・HP 半分で むずかしい なぞ・同じ なぞは 出ない', () => withOld(OLD9, () => {
+test('ナゾカケ: 外れは 2回「さかさま」（混乱）で なぞは 残る・2回 動いても 答えが ないと 時間切れ（全体に ダメージ ＋ つぎの なぞ）・HP 半分で 難しい なぞ・同じ なぞは 出ない', () => withOld(OLD9, () => {
   const b = battle(C9C_BATTLE.riddle, { seed: 7 });
   const n = nazoOf(b);
   n.c9z.left = 1;
@@ -306,7 +306,7 @@ test('メカ: 砂の めもり 6つぶ・動く たびに 1つぶ・0 で「落�
   assert.equal(s.boomReady, false);
 });
 
-test('メカ: ひっくり返す … 2つぶ いかで 目が回る（1回 休み・1.5倍）・3つぶ 以上は まだ早い（反撃・休まない）・落ちきっても まにあう・HP 半分で 砂を 足す（2つぶずつ）・ポチッとね', () => withOld(OLD9, () => {
+test('メカ: ひっくり返す … 2つぶ いかで 目が回る（1回 休み・1.5倍）・3つぶ 以上は まだ早い（反撃・休まない）・落ちきっても 間に合う・HP 半分で 砂を 足す（2つぶずつ）・ポチッとね', () => withOld(OLD9, () => {
   const b = battle(C9C_BATTLE.trio2, { seed: 5 });
   const m = mechaOf9c(b);
   const s = m.c9s;
@@ -435,7 +435,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物
 }));
 
 // ───────────── 強さ ─────────────
-test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウザの 速さ）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）', { timeout: 2400000 }, () => {
+test('強さ: 人が できる 動き（選ぶ 時間 2びょう・ブラウザの 速さ）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）', { timeout: 2400000 }, () => {
   // 第101回 R1班: 人数の 表を 合わせ直した ので、新しい 物さし（人 1人ずつ べつの 手。legacy なし）で 見る（docs/plan-sim-vs-real.md の 10）
   //   知って いる 人は 3/5 いじょう（前は 2/5）・勝つまで 7分 いない（前は 520秒 まで）。
   //   長さの 下は 150秒（ナゾカケは 5秒の 人が 9分 いないに おさまる ように HP を 下げた ので、2秒の 人は 3分 くらいで 勝つ）
@@ -470,7 +470,7 @@ test('時間切れまでの 本当の 時間: なぞが 出てから 時間切�
 });
 
 // ───────────── 品 ─────────────
-test('品: 宝箱 11こ（★5 は 4つ・k 2.18〜2.22。のこりは 素材か 道具）・ボスの 品・窪地の 武具屋に 足す 品 4つ（k 2.10〜2.12）・星の音・読みがな・前の 章の 店に まざらない', () => {
+test('品: 宝箱 11こ（★5 は 4つ・k 2.18〜2.22。残りは 素材か 道具）・ボスの 品・窪地の 武具屋に 足す 品 4つ（k 2.10〜2.12）・星の音・読みがな・前の 章の 店に まざらない', () => {
   assert.equal(Object.keys(C9C_TREASURE).length, 11);
   assert.equal(C9C_GEAR_CHESTS.length, 4);
   for (const [id, [item, n]] of Object.entries(C9C_TREASURE)) {
@@ -555,9 +555,9 @@ test('絵: 新しい 絵は 2つ（大なまず・砂時計ゴーレム）・4�
 });
 
 // ───────────── がめん ─────────────
-test('がめん: なぞの まど（文・3つの 答え・時間切れまで）・砂の めもり・コマンド「こたえる」「ひっくり返す」（一番 上）・しるし・バナー・えんしゅつ', () => {
+test('がめん: なぞの 窓（文・3つの 答え・時間切れまで）・砂の めもり・コマンド「こたえる」「ひっくり返す」（一番 上）・しるし・バナー・えんしゅつ', () => {
   for (const id of C9C_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
-  const nz = { species: C9C_NAZOKAKE, alive: true, zRiddle: { text: '『るえか』…さかさに読むと、なんだ？', choices: ['かえで', 'かえる', 'かえり'], hard: 0 }, zAge: 1, zLimit: 2, zGuard: 1, zEvery: 3, zLeft: 3 };
+  const nz = { species: C9C_NAZOKAKE, alive: true, zRiddle: { text: '『るえか』…逆さに読むと、なんだ？', choices: ['かえで', 'かえる', 'かえり'], hard: 0 }, zAge: 1, zLimit: 2, zGuard: 1, zEvery: 3, zLeft: 3 };
   const html = riddleHtml(nz);
   assert.ok(html.includes('るえか') && html.includes('1．かえで') && html.includes('3．かえり') && html.includes('時間切れまで ●○'), html);
   const mc = { species: C9C_HIKKURI, alive: true, sGrains: 2, sMax: 6, sDizzyAt: 2 };
@@ -596,7 +596,7 @@ test('がめん: なぞの まど（文・3つの 答え・時間切れまで）
   const anims = [...new Set([...Object.values(C9C_ABILITIES).map((a) => a.anim), 'c9z_wrong'])];
   for (const a of anims) {
     assert.equal(playC9cFx(fx, a, [{ x: 100, y: 60 }, { x: 140, y: 70 }], null, {}), true, a);
-    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から とどく`);
+    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から 届く`);
   }
   for (const a of [...C9C_SCREEN_ANIMS, ...Object.keys(C9C_ALLY_FX), ...Object.keys(C9C_SFX)]) assert.ok(anims.includes(a), a);
   for (const [k, v] of Object.entries(C9C_ALLY_FX)) assert.equal(CH4_ALLY_FX[k], v, k);

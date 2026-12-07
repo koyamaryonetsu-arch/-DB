@@ -39,7 +39,7 @@ test('レア度: どの 装備にも 0〜5。店の 品は 0・★の 品は 2�
   assert.equal(rankText('iron_sword'), '強さ ★（ランク3）');
 });
 
-test('第35回 ★（強さ）: 店の 品は ★1。店では 買えない 品は ランクで ★2〜★5。★と ランクが さかさまに ならない', () => {
+test('第35回 ★（強さ）: 店の 品は ★1。店では 買えない 品は ランクで ★2〜★5。★と ランクが 逆さまに ならない', () => {
   assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((rank) => starsFor({ type: 'weapon', rank, rarity: 3 })), [2, 2, 2, 2, 3, 3, 3, 4, 5, 5]);
   for (const [id, it] of EQUIPS) {
     const s = starsOf(id);
@@ -66,7 +66,7 @@ test('第35回 ★（強さ）: 店の 品は ★1。店では 買えない 品�
   assert.equal(rareWhereText('kagutsuchi'), '宝の洞窟でしか手に入らない');
   assert.equal(rareWhereText('flame_sword'), '不思議な鍛冶で作る');
   assert.equal(rareWhereText('stardust_sword'), '店では買えない');
-  assert.equal(rareWhereText('akagane_sword'), 'ふつうには手に入らない');
+  assert.equal(rareWhereText('akagane_sword'), '普通には手に入らない');
   const d = itemDetail('kusanagi');
   assert.match(d, /強さ ★★★★（ランク8）/);
   assert.match(d, /秘密のダンジョンでしか手に入らない/);
@@ -95,8 +95,8 @@ test('レア装備: 約100こ。名前は かぶらず、読みがな・説明�
     assert.ok(it.rarity >= 2 && it.rarity <= 5, id);
     assert.ok(it.desc && RARE_GEAR_KANA[id] && ITEM_KANA[id], id);
     assert.ok(!(it.price > 0) && it.sell > 0, id);
-    if (it.rarity === 5) assert.equal(it.src, 'sd', `${id}: ★5 は ひみつのダンジョンだけ`);
-    if (it.src === 'sd') assert.ok(it.rarity >= 4, `${id}: ひみつのダンジョンは ★4〜★5`);
+    if (it.rarity === 5) assert.equal(it.src, 'sd', `${id}: ★5 は 秘密のダンジョンだけ`);
+    if (it.src === 'sd') assert.ok(it.rarity >= 4, `${id}: 秘密のダンジョンは ★4〜★5`);
     if (it.type === 'weapon') assert.ok(Object.keys(MONSTERS).length && ['sword', 'axe', 'dagger', 'spear', 'claw', 'whip', 'staff', 'fan', 'boomerang', 'bat'].includes(it.cat), `${id}: 今 ある 武器の 種類`);
   }
   // ★5 は 今の いちばん 強い 装備（ランク8★）より 上
@@ -107,7 +107,7 @@ test('レア装備: 約100こ。名前は かぶらず、読みがな・説明�
   assert.ok(ITEMS.yata_mirror.def > best((it) => it.type === 'shield', 'def'));
 });
 
-test('レア度の 色: ★1 緑〜★5 金と にじ。くらい まどの 上で 読みやすい（コントラスト 7 以上）', () => {
+test('レア度の 色: ★1 緑〜★5 金と にじ。くらい 窓の 上で 読みやすい（コントラスト 7 以上）', () => {
   const css = readFileSync(new URL('../public/css/style.css', import.meta.url), 'utf8');
   const lum = (hex) => {
     const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -163,7 +163,7 @@ test('宝の洞窟: 地図の 名前に ちなんだ 装備が 出る（大地�
         n++;
         if (it.grp === grp) same++;
       }
-      assert.ok(same / n >= 0.8, `${word}: ことばの なかまが ${same}/${n}`);
+      assert.ok(same / n >= 0.8, `${word}: 言葉の なかまが ${same}/${n}`);
     }
   }
   // 宝箱の 中みにも（caveInfo の ことばで）
@@ -209,7 +209,7 @@ test('宝の洞窟: 地図の レベルが 高いほど 強い（ランクと �
   assert.equal(top.max, 8);
   assert.ok(top.rar > 3, `Lv12 の 主の 宝箱は ★3〜★4（${top.rar.toFixed(2)}）`);
   const normal = stat(12, 'normal');
-  assert.ok(normal.rar < top.rar, '主の 宝箱は ふつうの 宝箱より レア');
+  assert.ok(normal.rar < top.rar, '主の 宝箱は 普通の 宝箱より レア');
 });
 
 test('宝の洞窟: こうふくの靴は ある ときだけ・主の 宝箱で まれに（★4）', () => {
@@ -274,11 +274,11 @@ test('秘密のダンジョン: 専用の ★4〜★5 は ここだけ。深い�
     if (rollDrops('wolf', rng64, { map: 'sd_40' }).some((id) => SD.has(id))) mob++;
   }
   assert.ok(guard > 600 && guard < 900, `番人 ${guard}/3000`);
-  assert.ok(mob > 5 && mob < 50, `ふつうの 魔物 ${mob}/3000`);
+  assert.ok(mob > 5 && mob < 50, `普通の 魔物 ${mob}/3000`);
   for (let i = 0; i < 2000; i++) assert.ok(!rollDrops('wolf', rng, { map: 'sd_12' }).some((id) => SD.has(id)), '20階より 上では 出ない');
 });
 
-test('ボスの ドロップ: 物語の ボスに ちなんだ 装備を ときどき（図鑑にも「ときどき」）', () => {
+test('ボスの ドロップ: 物語の ボスに ちなんだ 装備を 時々（図鑑にも「ときどき」）', () => {
   const STORY = ['dark_treant', 'goldoon', 'giant_squid', 'storm_general', 'blizzard_mammoth', 'magma_golem', 'flame_knight', 'trial_guardian',
     'flame_witch', 'flame_witch_true', 'armor_scorpion', 'mummy_king', 'zaid_minister', 'zaid_demon', 'sand_whale', 'morgana', 'morgana_true', 'old_dragon', 'argos'];
   for (const sp of STORY) {
@@ -297,7 +297,7 @@ test('ボスの ドロップ: 物語の ボスに ちなんだ 装備を とき�
   assert.ok(Math.abs(got / N - 1 / BOSS_RARE_N) < 0.03, `${got}/${N}`);
 });
 
-test('ふつうの 魔物: その 地方の レア装備を まれに', () => {
+test('普通の 魔物: その 地方の レア装備を まれに', () => {
   assert.equal(regionOf('wolf'), 1);
   assert.equal(regionOf('ghost_pirate'), 2);
   assert.equal(regionOf('yeti'), 3);

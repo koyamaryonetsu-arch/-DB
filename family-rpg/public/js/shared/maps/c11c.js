@@ -216,7 +216,7 @@ function attachCity(maps) {
   // うらの 町の 小さな 店: 幕の クリア（c11_act3）で 品が 4つ ふえる（B班の C11C_BACK_ADD）
   const shop = SHOPS.c11b_back_shop;
   if (shop && !(shop.more || []).some((x) => x.show?.all?.[0] === C11C.act3)) {
-    shop.more = [...(shop.more || []), { show: { all: [C11C.act3] }, items: [...C11C_BACK_ADD], hello: 'いらっしゃい！\n王宮の下から、めずらしい品が、とどいたよ。' }];
+    shop.more = [...(shop.more || []), { show: { all: [C11C.act3] }, items: [...C11C_BACK_ADD], hello: 'いらっしゃい！\n王宮の下から、めずらしい品が、届いたよ。' }];
   }
 }
 

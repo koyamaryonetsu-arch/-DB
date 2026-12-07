@@ -78,7 +78,7 @@ const run = (id, { phase = 0, intensity = 1 } = {}, sec) => {
   return { log, eng };
 };
 
-test('第97回 F: 6曲（約束の id）が 区切りで 書いて あり、ゲームの 曲に 入って いる・名前・大きさの そろえ・漢字の しらべ', () => {
+test('第97回 F: 6曲（約束の id）が 区切りで 書いて あり、ゲームの 曲に 入って いる・名前・大きさの そろえ・漢字の 調べ', () => {
   assert.deepEqual(C10C_IDS, IDS);
   for (const id of IDS) {
     const tr = _TRACKS[id];
@@ -96,11 +96,11 @@ test('第97回 F: 6曲（約束の id）が 区切りで 書いて あり、ゲ�
   }
   for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
   for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: 繰り返さない`);
-  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
-  assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c10c.js')), '漢字の しらべに 入って いる');
+  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が 重ならない');
+  assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c10c.js')), '漢字の 調べに 入って いる');
 });
 
-test('第97回 F: 区切りの 長さ・ひとまわりの 秒・区切りごとに ちがう', () => {
+test('第97回 F: 区切りの 長さ・ひと周りの 秒・区切りごとに ちがう', () => {
   const range = { c10c_isles: [60, 90], c10c_colonel: [55, 90], c10c_fort: [55, 90], c10c_rival: [55, 90] };
   for (const id of IDS) {
     const c = compileTrack(_TRACKS[id]);
@@ -114,7 +114,7 @@ test('第97回 F: 区切りの 長さ・ひとまわりの 秒・区切りごと
     if (ONCE.includes(id)) continue;
     const [lo, hi] = range[id];
     const sec = formSec(c, c.form, c.loopFrom);
-    assert.ok(sec >= lo && sec <= hi, `${id}: ひとまわり ${sec.toFixed(1)} 秒`);
+    assert.ok(sec >= lo && sec <= hi, `${id}: 一回り ${sec.toFixed(1)} 秒`);
     const loopNames = c.form.slice(c.loopFrom);
     const sig = (nm) => c.parts.map((p, i) => JSON.stringify(c.segs[nm].parts[i].slice(0, 24))).join('|');
     assert.equal(new Set(loopNames.map(sig)).size, new Set(loopNames).size, `${id}: 区切りが ちがう`);
@@ -132,9 +132,9 @@ test('第97回 F: 区切りの 長さ・ひとまわりの 秒・区切りごと
     eng.pump(60);
     const c = compileTrack(_TRACKS[id]);
     const sec = formSec(c, c.form);
-    assert.ok(eng.player.done(60), `${id}: おわる`);
+    assert.ok(eng.player.done(60), `${id}: 終わる`);
     assert.ok(Math.abs(eng.player.endT - sec) < 1e-6, `${id}: ${sec.toFixed(1)} 秒`);
-    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: 最後の 音は おわりより 前`);
+    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: 最後の 音は 終わりより 前`);
   }
 });
 
@@ -213,7 +213,7 @@ test('第97回 F: 強拍で ぶつからない・にごらない（0こ）', () 
   }
 });
 
-test('第97回 F: 空にかかる音の橋は クモイ地方の ふし・橋の 数で 楽器が 1つずつ ふえる・5色の 音の 虹', () => {
+test('第97回 F: 空にかかる音の橋は クモイ地方の ふし・橋の 数で 楽器が 1つずつ 増える・5色の 音の 虹', () => {
   const tr = _TRACKS.c10c_isles;
   const c = compileTrack(tr);
   // クモイ地方の 曲の ふし 16小節と 同じ 音・同じ 長さ
@@ -258,7 +258,7 @@ test('第97回 F: 空にかかる音の橋は クモイ地方の ふし・橋の
   assert.ok(kinds[3].sh > 20 && kinds[3].kick === 0, '3: 風の シェイカー');
   assert.ok(kinds[4].kick > 0 && !kinds[4].insts.has('bell'), '4: たいこ');
   assert.ok(kinds[5].insts.has('bell'), '5: ベルの 虹');
-  for (let i = 1; i < 6; i++) assert.ok(kinds[i].n > kinds[i - 1].n, `${i}: 音が ふえる ${kinds[i - 1].n}→${kinds[i].n}`);
+  for (let i = 1; i < 6; i++) assert.ok(kinds[i].n > kinds[i - 1].n, `${i}: 音が 増える ${kinds[i - 1].n}→${kinds[i].n}`);
 });
 
 test('第97回 F: 画面の bridgeStage を 読む・その 曲の 時だけ 強さを 送る', () => {
@@ -339,7 +339,7 @@ test('第97回 F: いばりんぼ行進曲は いばった 行進 → あわて�
   assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'c10c_isles1', has: (x) => !!_TRACKS[x] }), 'battle3');
 });
 
-test('第97回 F: 三日月のかげは 少年の ふし・はっと する 音は 1つだけ・ラで しずかに おわる', () => {
+test('第97回 F: 三日月のかげは 少年の ふし・はっと する 音は 1つだけ・ラで 静かに 終わる', () => {
   const tr = _TRACKS.c10c_stolen;
   const c = compileTrack(tr);
   // c9c_algol の A の 1〜4小節と 同じ 音の ならび
@@ -363,14 +363,14 @@ test('第97回 F: 三日月のかげは 少年の ふし・はっと する 音�
   assert.equal(notesOf(c.segs.E.parts[1]).at(-1) % 12, 9);
 });
 
-test('第97回 F: ガッチャンベルト工場は 機械の きざみ・3人組の ふしが こっそり・ベルトが 逆回り', () => {
+test('第97回 F: ガッチャンベルト工場は 機械の 刻み・3人組の ふしが こっそり・ベルトが 逆回り', () => {
   const tr = _TRACKS.c10c_fort;
   const c = compileTrack(tr);
   assert.ok(!tr.phases, '画面の 状態は なし');
   const mar = c.parts.findIndex((p) => p.inst === 'marimba');
   const chip = c.parts.findIndex((p) => p.inst === 'chip_square');
   // 機械の きざみ: マリンバが 1小節に 8つ（A・B の 後半・C・A2）
-  for (const nm of ['A', 'C', 'A2']) assert.equal(notesOf(c.segs[nm].parts[mar]).length, 64, `${nm}: きざみ`);
+  for (const nm of ['A', 'C', 'A2']) assert.equal(notesOf(c.segs[nm].parts[mar]).length, 64, `${nm}: 刻み`);
   // B: はじめの 4小節は 工場の ふしが 休み、チップが 3人組の 曲（c9a_trio）の 1〜4小節（音は 同じ。みじかく こっそり）
   const trio = lineNotes(C9A_TRIO_THEME.A.slice(0, 4));
   assert.deepEqual(lineNotes(FORT_TRIO), trio);
@@ -392,7 +392,7 @@ test('第97回 F: ガッチャンベルト工場は 機械の きざみ・3人�
   assert.equal(notesOf(c.segs.A2.parts[chip]).length, 12);
 });
 
-test('第97回 F: ふたつの光は 少年の ふしの 戦い・C で スピカの歌の 1ふしめが 1回だけ 重なる', () => {
+test('第97回 F: 二つの光は 少年の ふしの 戦い・C で スピカの歌の 1ふしめが 1回だけ 重なる', () => {
   const tr = _TRACKS.c10c_rival;
   const c = compileTrack(tr);
   // A の 頭は 少年の ふし（シ・ラ・ソ・ファ・ミ・レ・ド）
@@ -414,7 +414,7 @@ test('第97回 F: ふたつの光は 少年の ふしの 戦い・C で スピ�
   const perBar = c.segs.A.parts[dr].filter((e) => e.drum).length / 8;
   assert.ok(perBar <= 8.5, `たいこ ${perBar}`);
   assert.equal(tr.pinch.n.split(' ')[0], 'A5:2', 'ピンチは 主音から');
-  assert.ok(!tr.phases, 'ふつうの ボスの だん（HP 半分で）');
+  assert.ok(!tr.phases, '普通の ボスの だん（HP 半分で）');
   assert.equal(battleBgm({ snapBgm: 'c10c_rival', mapId: 'c10c_fort3', has: (x) => !!_TRACKS[x] }), 'c10c_rival');
 });
 
@@ -423,7 +423,7 @@ test('第97回 F: 6つの 音は スピカの歌の 1〜6ふしめの 頭を じ
   const c = compileTrack(tr);
   const lead = notesOf(c.segs.S.parts[0]);
   const heads = C9D_SONG.phrases.slice(0, 6).map((ph) => notesOf(parseNotes(ph[0])));
-  assert.deepEqual(lead.slice(0, heads.flat().length), heads.flat(), '1〜6ふしめの はじめの 小節');
+  assert.deepEqual(lead.slice(0, heads.flat().length), heads.flat(), '1〜6ふしめの 初めの 小節');
   assert.deepEqual(C10C_LINES.sixHeads, C9D_SONG.phrases.slice(0, 6).map((ph) => ph[0]));
   // c10b_five と 同じ 作り（5ふしめまでは 同じ）
   const five = compileTrack(_TRACKS.c10b_five);
@@ -441,7 +441,7 @@ test('第97回 F: 6つの 音は スピカの歌の 1〜6ふしめの 頭を じ
   assert.equal(c.segs.S.steps / c.bar, 7, '7小節');
 });
 
-test('第97回 F: 前の音 用の ch・今まで の 曲は かわって いない', () => {
+test('第97回 F: 前の音 用の ch・今まで の 曲は 変わって いない', () => {
   for (const id of IDS) {
     const tr = _TRACKS[id];
     assert.equal(tr.ch.length, tr.parts.length, id);

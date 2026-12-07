@@ -136,17 +136,17 @@ test('魔物: 影の城の 新しい 魔物 9しゅ（風・炎・水の 階で 
   for (const w of words) assert.ok(!texts.includes(w), w);
 });
 
-test('落とす物: まぼろしは それぞれ ちなんだ ★5の 品を かならず 1つ。城の 魔物は 素材（黒い風の羽・影火の石・黒真珠）', () => {
+test('落とす物: まぼろしは それぞれ ちなんだ ★5の 品を 必ず 1つ。城の 魔物は 素材（黒い風の羽・影火の石・黒真珠）', () => {
   for (const [id, item] of Object.entries(PHANTOM_DROPS)) {
     assert.deepEqual(MONSTERS[id].drops.boss, [item], id);
-    assert.equal(bossRareOf(id), null, 'ふつうの ボスの 品（第32回の きまり）とは べつ');
+    assert.equal(bossRareOf(id), null, '普通の ボスの 品（第32回の 決まり）とは べつ');
     const it = ITEMS[item];
     assert.ok(it.src === 'phantom' && it.boss === id && it.rank === 10, item);
     assert.equal(rareWhereText(item), 'まぼろしからしか手に入らない');
     assert.equal(starsOf(item), 5, `${item}: ★5`);
     assert.equal(rarityOf(item), 3, `${item}: 1人 1つの 品は レア度3（ノクトの お守りと おなじ）`);
     const rng = makeRng(4);
-    for (let i = 0; i < 30; i++) assert.ok(rollDrops(id, rng).includes(item), `${id}: かならず`);
+    for (let i = 0; i < 30; i++) assert.ok(rollDrops(id, rng).includes(item), `${id}: 必ず`);
     assert.ok(monsterDrops(id).some((d) => d.item === item && d.rate === 1));
   }
   // あとの まぼろしの 品ほど 強い（ストルム → イグニア → モルガナ）。大地の神殿の 品より 強い
@@ -183,7 +183,7 @@ test('仲間: 新しい 魔物 9しゅは 仲間に なる（1/14〜1/24・系�
   for (const id of ['blackflame_knight', 'shade_serpent', 'mill_keeper']) assert.ok(MONSTER_FRIENDS[id].rate <= 1 / 20, id);
 });
 
-test('出現表と きまった 戦い: 名前の 約束（t5_castle_wind・fire・water／phantom_storm・ignia・morgana・背景 castle_wind・fire・water・曲 phantom）', () => {
+test('出現表と 決まった 戦い: 名前の 約束（t5_castle_wind・fire・water／phantom_storm・ignia・morgana・背景 castle_wind・fire・water・曲 phantom）', () => {
   assert.deepEqual(Object.keys(ENCOUNTERS_PHANTOM), ['t5_castle_wind', 't5_castle_fire', 't5_castle_water']);
   const sps = (t) => new Set(ENCOUNTERS_PHANTOM[t].flatMap((e) => e.group.map(([sp]) => sp)));
   for (const [t, list] of Object.entries(ENCOUNTERS_PHANTOM)) {
@@ -261,7 +261,7 @@ test('影の城の 宝箱（CASTLE_TREASURE）: 1〜12階に 1〜2こ。全部 �
   for (const id of Object.keys(ITEMS_CASTLE)) assert.ok(CASTLE_ITEM_KANA[id] && ITEM_KANA[id], `${id} の よみがな`);
 });
 
-test('★の きまり: 影の城の 品は 全部 ランク10（テストの きまりで 10まで）＝★5。「あとの 品ほど 強い」は 強さの かけ算で', () => {
+test('★の 決まり: 影の城の 品は 全部 ランク10（テストの 決まりで 10まで）＝★5。「あとの 品ほど 強い」は 強さの かけ算で', () => {
   for (const [id, it] of Object.entries(ITEMS_CASTLE)) {
     if (it.type === 'mat') continue;
     assert.ok(it.rank <= 10, `${id}: ランク10まで`);
@@ -328,7 +328,7 @@ test('風のかべ: まとうと 物理の 攻撃は はばまれて 少しだ�
   }
 });
 
-test('ストルムのまぼろし: 竜巻の 前触れ → 大竜巻（みんなに 物理の 大技・身を 守ると 半分）。嵐の兵を 2回 よぶ・たおれると 兵も 消える', () => {
+test('ストルムのまぼろし: 竜巻の 前触れ → 大竜巻（みんなに 物理の 大技・身を 守ると 半分）。嵐の兵を 2回 よぶ・倒れると 兵も 消える', () => {
   const { b, m, a } = battle({ seed: 12 });
   act(b, m, { type: 'ability', id: 'm_ps_tornado_charge' });
   assert.equal(m.telegraph, TORNADO);
@@ -355,7 +355,7 @@ test('ストルムのまぼろし: 竜巻の 前触れ → 大竜巻（みんな
 });
 
 // ───────────── イグニアのまぼろし ─────────────
-test('かげ火の力: かげ火を よぶ（4体まで）。大炎は のこっている かげ火を すいこんで、その 数だけ 強く なる（すいこまれた かげ火は 消える）', () => {
+test('かげ火の力: かげ火を よぶ（4体まで）。大炎は 残っている かげ火を 吸い込んで、その 数だけ 強く なる（吸い込まれた かげ火は 消える）', () => {
   const { b, m, a } = battle({ seed: 13, enemies: [PHANTOM_IGNIA] });
   const conf = MONSTERS[PHANTOM_IGNIA].castle;
   const e1 = act(b, m, { type: 'ability', id: 'm_pi_call' });
@@ -372,7 +372,7 @@ test('かげ火の力: かげ火を よぶ（4体まで）。大炎は のこっ
     if (n) bb.addEnemies(Array(n).fill(PHANTOM_FLAME));
     const ev = act(bb, mm, { type: 'ability', id: INFERNO });
     assert.equal(ev.piInferno.fuel, n);
-    assert.equal(flamesOf(bb).length, 0, 'すいこまれて 消える');
+    assert.equal(flamesOf(bb).length, 0, '吸い込まれて 消える');
     assert.equal(bb.killed.length, 0, 'たおした ことには ならない');
     return aa.reduce((s, x) => s + dmgTo(ev, x), 0);
   };
@@ -392,7 +392,7 @@ test('かげ火の力: かげ火を よぶ（4体まで）。大炎は のこっ
 });
 
 // ───────────── モルガナのまぼろし ─────────────
-test('水かさ: 本物が 動く たびに 上がる（分身は 上げない）。いっぱいで かならず 大波の 前触れ（2だん）→ 大波。水の衣を 雷で はじくと 下がる', () => {
+test('水かさ: 本物が 動く たびに 上がる（分身は 上げない）。いっぱいで 必ず 大波の 前触れ（2だん）→ 大波。水の衣を 雷で はじくと 下がる', () => {
   const { b, a } = battle({ seed: 15, enemies: [PHANTOM_MORGANA, PHANTOM_MORGANA, PHANTOM_MORGANA] });
   const real = b.get(b.mirage.real);
   const clone = b.enemies.find((e) => e.clone);
@@ -458,7 +458,7 @@ test('モルガナのまぼろし: 3人の うち 1人が 本物（分身に 当
 });
 
 // ───────────── オート ─────────────
-test('ふつうの オート: まぼろしの 大技が 自分の 番より 先に 来る ときは、HPが へっていれば よく 身を 守る。知っている 人は いつも 守る', () => {
+test('普通の オート: まぼろしの 大技が 自分の 番より 先に 来る ときは、HPが へっていれば よく 身を 守る。知っている 人は いつも 守る', () => {
   const run = (know) => {
     let guard = 0;
     for (let s = 0; s < 40; s++) {
@@ -485,7 +485,7 @@ test('ふつうの オート: まぼろしの 大技が 自分の 番より 先�
   assert.equal(phantomPlan(b2, a2[0], decideAlly), null);
 });
 
-test('知っている 人（knowsPhantom）: 風のかべの 間は 物理の かわりに 呪文など・かげ火を 先に ねらう', () => {
+test('知っている 人（knowsPhantom）: 風のかべの 間は 物理の 代わりに 呪文など・かげ火を 先に ねらう', () => {
   const { b, m, a } = battle({ seed: 21 });
   b.knowsPhantom = true;
   m.windWall = { left: 2 };
@@ -523,7 +523,7 @@ test('シミュレーション: tools/sim-phantom.mjs（超級職 4人・その 
   assert.ok(PHANTOM_KIT.ignia.high_priest.includes('ph_storm_bangle') && PHANTOM_KIT.morgana.daikenja.includes('ph_ignia_earring'));
 });
 
-test('きまった 戦い phantom_morgana: 台本の ["battle", "phantom_morgana"] と おなじ（背景・曲・ボス・3人）。最後まで 動く', { timeout: 120000 }, async () => {
+test('決まった 戦い phantom_morgana: 台本の ["battle", "phantom_morgana"] と おなじ（背景・曲・ボス・3人）。最後まで 動く', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(59), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -561,7 +561,7 @@ function stubG(w, h) {
 }
 const outside = (pts, w, h, extra = 0.6) => pts.filter(([x, y]) => x < -(1 + extra) / w || x > 1 + (1 + extra) / w || y < -(1 + extra) / h || y > 1 + (1 + extra) / h);
 
-test('絵: 新しい 魔物 9しゅ（パレットの 中・はみださない・2コマ・大きさ）と 3人の まぼろし（もとの ボスの え・ちがう 色・すきとおる）', () => {
+test('絵: 新しい 魔物 9しゅ（パレットの 中・はみださない・2コマ・大きさ）と 3人の まぼろし（もとの ボスの え・ちがう 色・透き通る）', () => {
   const BW = 256, BASE_Y = 124;
   for (const id of NEW) {
     const d = MONSTER_ART[id];
@@ -584,7 +584,7 @@ test('絵: 新しい 魔物 9しゅ（パレットの 中・はみださない�
     d.draw(b.g, 1);
     assert.notDeepEqual(a.pts, b.pts, `${id}: コマで うごく`);
     const used = new Set([...a.colors, ...b.colors].map((c) => c.toLowerCase()));
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: つかわない いろ`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: 使わない いろ`);
   }
   for (const v of PHANTOM_VARIANTS) assert.ok(MONSTER_ART[MONSTERS[v].art], v);
   // まぼろし: もとの ボスの え の 大きさ・パレット ＋ 影の もや。1つの 色あいに そろえる（tint）・下が すきとおる（fade）
@@ -594,7 +594,7 @@ test('絵: 新しい 魔物 9しゅ（パレットの 中・はみださない�
     assert.deepEqual(d.size, base.size);
     assert.ok(base.pal.every((c) => d.pal.includes(c)) && d.pal.length > base.pal.length, id);
     assert.equal(d.tint, PHANTOM_TINT[id]);
-    assert.ok(d.fade && d.fade.at(-1)[1] < 0.5, `${id}: 下が すきとおる`);
+    assert.ok(d.fade && d.fade.at(-1)[1] < 0.5, `${id}: 下が 透き通る`);
     const s = stubG(...d.size);
     d.draw(s.g, 0);
     const pal = new Set(d.pal.map((c) => c.toLowerCase()));

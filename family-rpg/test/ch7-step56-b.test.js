@@ -177,7 +177,7 @@ const palCheck = (id, frames) => {
   }
   return shots;
 };
-test('絵: 新しい 絵 3しゅ・のこり 2しゅは 今の 絵の 色がえ。ボスは 2倍の こまかさ（artScale 0.5）・マレフィナの 竜は コマ 2・3', () => {
+test('絵: 新しい 絵 3しゅ・残り 2しゅは 今の 絵の 色がえ。ボスは 2倍の こまかさ（artScale 0.5）・マレフィナの 竜は コマ 2・3', () => {
   let fresh = 0;
   for (const sp of C7I_MINIONS) {
     const m = MONSTERS[sp];
@@ -208,7 +208,7 @@ test('絵: 新しい 絵 3しゅ・のこり 2しゅは 今の 絵の 色がえ�
 });
 
 // ───────────── いばらの魔女マレフィナ ─────────────
-test('マレフィナ: 茨のかべが ある 間は ダメージが cut ばい → かべを こわすと 全部 とどく・regrow 回 動くと また はえる', () => {
+test('マレフィナ: 茨のかべが ある 間は ダメージが cut ばい → かべを こわすと 全部 届く・regrow 回 動くと また はえる', () => {
   const wc = witchConf({ species: C7_WITCH });
   const b = bossBattle('witch');
   const w = witchOf(b), th = thornOf(b);
@@ -264,7 +264,7 @@ test('マレフィナ: curse 回 動くと 百年ねむりの呪い … 身を �
   assert.equal(w.c7mal.left, wc.curse.every);
 });
 
-test('マレフィナ: HP が p2At より へると 次の 番に 黒い 竜へ（それまで HP は p2At より 下がらない）。かべは もえて もう はえない', () => {
+test('マレフィナ: HP が p2At より へると 次の 番に 黒い 竜へ（それまで HP は p2At より 下がらない）。かべは 燃えて もう はえない', () => {
   const wc = witchConf({ species: C7_WITCH });
   const b = bossBattle('witch');
   const w = witchOf(b), th = thornOf(b);
@@ -298,7 +298,7 @@ test('マレフィナ: HP が p2At より へると 次の 番に 黒い 竜へ�
   b.damage(hero, w, 1000, ev0(), { element: 'phys' });
   assert.equal(hp - w.hp, 1000);
   b.damage(hero, w, w.hp + 10, ev0(), { element: 'phys' });
-  assert.ok(!w.alive, '竜は たおせる');
+  assert.ok(!w.alive, '竜は 倒せる');
 });
 
 test('マレフィナ（黒い 竜）: every 回 動くと 黒いほのおのいき（身を 守ると 半分）。p3At より へると はやく なる', () => {
@@ -332,7 +332,7 @@ test('マレフィナ（黒い 竜）: every 回 動くと 黒いほのおのい
   assert.equal(pub(w).breathEvery, dc.p3Every);
 });
 
-test('マレフィナ: 知っている 人は 呪いの 前に 守り、かべが ある 間は かべを ねらう。ふつうの オートは HPが へっていれば よく 守る', () => {
+test('マレフィナ: 知っている 人は 呪いの 前に 守り、かべが ある 間は かべを ねらう。普通の オートは HPが へっていれば よく 守る', () => {
   const b = bossBattle('witch');
   const w = witchOf(b), th = thornOf(b);
   b.knowsCh6 = true;
@@ -383,7 +383,7 @@ test('カイの影: every 回めに 1人を ねらう → lead 回 あとに か
   for (let i = 0; i < sc.every - 1; i++) assert.ok(turn(b, s).c7iShade);
   assert.equal(s.c7shade.left, 1);
   const ev = turn(b, s);
-  assert.ok(ev.c7iMark && ev.c7iMark.who.length === 1 && !s.telegraph, 'ねらう 番は ふつうに 動く');
+  assert.ok(ev.c7iMark && ev.c7iMark.who.length === 1 && !s.telegraph, 'ねらう 番は 普通に 動く');
   const who = b.get(ev.c7iMark.who[0]);
   assert.deepEqual(aimed(b, s), [who]);
   assert.deepEqual(pub(s).aims, [who.id]);
@@ -432,7 +432,7 @@ test('カイの影: 守らないと ねらわれた 人に とても 大きな �
   assert.equal(pub(s2).p2, 1);
 });
 
-test('カイの影: 知っている 人は ねらわれたら 回復より 先に 身を 守る。ふつうの オートは HPが へっていれば よく 守る', () => {
+test('カイの影: 知っている 人は ねらわれたら 回復より 先に 身を 守る。普通の オートは HPが へっていれば よく 守る', () => {
   const b = bossBattle('shadow');
   const s = b.enemies[0];
   b.knowsCh6 = true;
@@ -461,7 +461,7 @@ test('カイの影: 知っている 人は ねらわれたら 回復より 先�
   assert.equal(monsterDrops(C7_SHADOW).filter((x) => x.kind === 'boss').length, 1);
 });
 
-test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが おわる（しかけが 動く）。第3幕は ゲストなし', () => {
+test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが 終わる（しかけが 動く）。第3幕は ゲストなし', () => {
   assert.ok(ACT3.has('witch') && ACT3.has('shadow'));
   const r = ch7Run('witch', 78, true, 7070);
   assert.ok(['win', 'lose'].includes(r.outcome) && r.thornBreaks >= 1 && r.curses >= 1, JSON.stringify(r));
@@ -500,7 +500,7 @@ test('宝箱: 氷の竜の城 1〜8階に ★5の 装備 1つ（レア度4・src
   assert.ok(ITEMS.c7it_north_staff.bonus.mag > ITEMS.c7st_lamp_staff.bonus.mag);
 });
 
-test('ボスの 品・時をこえる手紙の ごほうび・村の 店', () => {
+test('ボスの 品・時を越える手紙の ごほうび・村の 店', () => {
   for (const [boss, [acc, weapon]] of Object.entries(C7I_DROPS)) {
     const m = MONSTERS[boss];
     assert.deepEqual(m.drops.boss, [acc]);
@@ -517,7 +517,7 @@ test('ボスの 品・時をこえる手紙の ごほうび・村の 店', () =>
   for (const list of Object.values(C7I_LETTER_REWARDS)) {
     const [id] = list[0];
     assert.ok(ITEMS[id] && ITEMS[id].src === 'letter7' && starsOf(id) === 5, id);
-    assert.equal(rareWhereText(id), '時をこえる手紙でしか手に入らない');
+    assert.equal(rareWhereText(id), '時を越える手紙でしか手に入らない');
     for (const [mat] of list.slice(1)) assert.ok(['mat', 'use'].includes(ITEMS[mat]?.type), mat);
   }
   for (const id of [...C7I_SHOP_WEAPONS, ...C7I_SHOP_ARMOR]) assert.ok(ITEMS[id] && ITEMS[id].price > 0 && isShopItem(id) && starsOf(id) === 1, id);
@@ -531,7 +531,7 @@ test('ボスの 品・時をこえる手紙の ごほうび・村の 店', () =>
 });
 
 // ───────────── 技の せつめい・エフェクト・がめん ─────────────
-test('技の せつめい: 1文めだけで 何を するか わかる（スマホの たて持ちは 1文めだけ。30字くらいまで）', () => {
+test('技の せつめい: 1文めだけで 何を するか 分かる（スマホの たて持ちは 1文めだけ。30字くらいまで）', () => {
   for (const [id, a] of Object.entries(C7I_ABILITIES)) {
     assert.equal(ABILITIES[id], a, id);
     const s = firstSentence(a.desc);
@@ -562,7 +562,7 @@ test('エフェクト: 技の anim は 全部 ある・大技は がめんの �
   assert.equal(C7_FINE.c7iboom, C7I_FINE.c7iboom);
 });
 
-test('がめん: 呪い・いき・ねらいの しるし・かべの 間の ×0.25・ねらわれた 人の まど・バナー', () => {
+test('がめん: 呪い・いき・ねらいの しるし・かべの 間の ×0.25・ねらわれた 人の 窓・バナー', () => {
   for (const id of C7I_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
@@ -616,7 +616,7 @@ test('がめん: 呪い・いき・ねらいの しるし・かべの 間の ×0
 });
 
 // ───────────── 文字 ─────────────
-test('文字: 新しい ファイルは 小学校の 漢字（＋ ゆるした 字）・スペース なし', () => {
+test('文字: 新しい ファイルは 小学校の 漢字（＋ 許した 字）・スペース なし', () => {
   const files = ['monsters-c7i.js', 'abilities-c7i.js', 'items-c7i.js', 'encounters-c7i.js', 'companions-c7i.js'].map((f) => `public/js/shared/data/${f}`)
     .concat(['public/js/shared/battle-c7i.js', 'public/js/client/battle-c7i.js']);
   const all = gameFiles();

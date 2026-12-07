@@ -256,9 +256,9 @@ function solve(n, { start = [], shift = true, from = null, kai = true, family: f
 }
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（plan-ch7.md の 4-3）: 物語の すすみ・マップの ID・出現表・きまった 戦い・ゲスト・宝箱・タイル・酒場の カイ', () => {
+test('名前の 約束（plan-ch7.md の 4-3）: 物語の 進み・マップの ID・出現表・決まった 戦い・ゲスト・宝箱・タイル・酒場の カイ', () => {
   assert.deepEqual(CH7S_STEPS, ['c7_sea', 'c7_isle', 'c7_reef', 'c7_lamp', 'c7_kai']);
-  assert.deepEqual(CH7_STEPS.slice(0, 10), ['c7_start', 'c7_kingdom', 'c7_gate', 'c7_temple', 'c7_karim', ...CH7S_STEPS], 'c7_karim の うしろ（第3幕は test/ch7-step56-a.test.js）');
+  assert.deepEqual(CH7_STEPS.slice(0, 10), ['c7_start', 'c7_kingdom', 'c7_gate', 'c7_temple', 'c7_karim', ...CH7S_STEPS], 'c7_karim の 後ろ（第3幕は test/ch7-step56-a.test.js）');
   const ki = STORY_STEPS.indexOf('c7_karim');
   assert.deepEqual(STORY_STEPS.slice(ki + 1, ki + 6), CH7S_STEPS);
   // マップ（千年前の クモイの 海・灯台 1〜8階。今の がわ 1〜7階）
@@ -356,7 +356,7 @@ test('目標: 第1幕クリアの セーブは 新しい 目標に なおる・�
   ];
   for (const [fl, want] of table) {
     assert.equal(objectiveFromFlags(f(...fl)), want, fl.join(','));
-    const c = { ...f(...fl), objective: 'むかしの版の目標の文' };
+    const c = { ...f(...fl), objective: '昔の版の目標の文' };
     assert.ok(repairObjective(c) && c.objective === want, `なおる ${fl.join(',')}`);
   }
   for (const [k, t] of [...Object.entries(C7S_OBJ), ['karim', C7_OBJ.karim]]) {
@@ -425,7 +425,7 @@ test('時の砂時計: 今の クモイ地方 ⇔ 千年前の 海（c7_sea か�
   assert.equal(bot.s.map, C7S_SEA);
   assert.deepEqual(here(bot), [G.x, G.y], 'おなじ 座標');
   await stepOn(bot, G.x, G.y + 1);
-  assert.ok(c.flags[ARRIVE7S], 'はじめて 着いた 場面');
+  assert.ok(c.flags[ARRIVE7S], '初めて 着いた 場面');
   assert.ok(said(bot, '海の紋章'), '章の 字');
   await useGlass(bot);
   assert.equal(bot.s.map, PRESENT_SEA, '今へ もどる');
@@ -435,7 +435,7 @@ test('時の砂時計: 今の クモイ地方 ⇔ 千年前の 海（c7_sea か�
 });
 
 // ───────────── 灯台の とき方 ─────────────
-test('しずむ前の島の灯台: どの 階も 一人で 上へ 行ける・時の砂時計を 使わないと 行けない 階・今の がわから もどれる', () => {
+test('しずむ前の島の灯台: どの 階も 一人で 上へ 行ける・時の砂時計を 使わないと 行けない 階・今の が分から もどれる', () => {
   const start = (n) => (n >= 5 ? [LETTER7S.start(LETTER7S_LIGHT)] : []);
   for (let n = 1; n <= C7SL_FLOORS; n++) {
     const r = solve(n, { start: start(n) });
@@ -485,7 +485,7 @@ test('しずむ前の島の灯台: どの 階も 一人で 上へ 行ける・�
   assert.equal(out.map, C7S_SEA);
   const F = MAPS[C7S_SEA];
   assert.equal(F.warpAt.get(LIGHT_DOOR.y * F.w + LIGHT_DOOR.x).to.map, c7slMapId(1));
-  assert.ok(isBlocked(F, LIGHT_DOOR.x, LIGHT_DOOR.y, () => false) && !isBlocked(F, LIGHT_DOOR.x, LIGHT_DOOR.y, (fl) => fl === C7S.reef), '灯台の とびらは 中ボスを たおすと 開く');
+  assert.ok(isBlocked(F, LIGHT_DOOR.x, LIGHT_DOOR.y, () => false) && !isBlocked(F, LIGHT_DOOR.x, LIGHT_DOOR.y, (fl) => fl === C7S.reef), '灯台の とびらは 中ボスを 倒すと 開く');
   // 上の 階から 下りると、上への かいだんの となりに 着く（上り下りが つながる）
   for (let n = 2; n <= 8; n++) {
     const D = C7SL_POS[n].down;
@@ -495,10 +495,10 @@ test('しずむ前の島の灯台: どの 階も 一人で 上へ 行ける・�
     assert.ok(canStand(PAST(n - 1), to.x, to.y, () => false));
   }
   // 休み所（4階・7階の おく）の いずみ
-  for (const n of C7SL_REST) assert.ok(PAST(n).actions.some((a) => a.script === 'c7s_lfont'), `${n}階の いずみ`);
+  for (const n of C7SL_REST) assert.ok(PAST(n).actions.some((a) => a.script === 'c7s_lfont'), `${n}階の 泉`);
 });
 
-test('しおの 満ち引き: 時代を かえると 水の 高さが かわる（千年前 … 満ち潮・今 … 水が ない）・3階の しおの かね（引き潮 ⇔ 満ち潮）', async () => {
+test('しおの 満ち引き: 時代を かえると 水の 高さが 変わる（千年前 … 満ち潮・今 … 水が ない）・3階の しおの かね（引き潮 ⇔ 満ち潮）', async () => {
   const none = () => false;
   // 1階: 満ち潮の 水（千年前は 通れない・今は かわいた 海の そこ）と うき板（千年前は 歩ける・今は 雲の 海）
   const S1 = C7SL_POS[1].sea[0];
@@ -519,7 +519,7 @@ test('しおの 満ち引き: 時代を かえると 水の 高さが かわる�
   // 3階の とき方は 満ち潮・引き潮の 両方を 使う（うき板 → かね → ぬれた 砂）
   const r3 = solve(3);
   assert.ok(r3.goals.length && r3.goals.every((g) => g.flags.includes(EBB3)), '引き潮で 上へ');
-  assert.ok(!solve(3, { start: [EBB3], bell: false }).goals.length, 'はじめから 引き潮でも かねが ないと 行けない（うき板が しずむ）');
+  assert.ok(!solve(3, { start: [EBB3], bell: false }).goals.length, '初めから 引き潮でも かねが ないと 行けない（うき板が しずむ）');
   // サーバー: 千年前の かねを 鳴らすと 引く・もう 1回で 満ちる・今の かねは さびている
   const { bot, c } = await setup(7211, 'c7_lamp', { extra: [LF7(2), LF7(3)] });
   const B = P3.bell;
@@ -535,7 +535,7 @@ test('しおの 満ち引き: 時代を かえると 水の 高さが かわる�
   assert.ok(!c.flags[EBB3], 'もう 1回で 満ち潮');
 });
 
-test('大波（7階）: a と b は となりあわない・あいだに どちらの 時間でも ふさがらない 待てる ゆか・待たないと 通れない', () => {
+test('大波（7階）: a と b は となりあわない・間に どちらの 時間でも ふさがらない 待てる ゆか・待たないと 通れない', () => {
   const P = C7SL_POS[7];
   const m = PAST(7);
   assert.ok(P.waveA.length >= 4 && P.waveB.length >= 4);
@@ -549,7 +549,7 @@ test('大波（7階）: a と b は となりあわない・あいだに どち�
       return !isBlocked(m, x, y, (f) => f === '@fireA') && !isBlocked(m, x, y, (f) => f === '@fireB') && !A.has(`${x},${y}`) && !B.has(`${x},${y}`);
     });
     assert.ok(wait, `(${p.x},${p.y}) の となりに 待てる ゆか`);
-    assert.ok(isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), 'うちよせる 時は 通れない');
+    assert.ok(isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), '打ち寄せる 時は 通れない');
     assert.ok(!isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireB' : '@fireA')), 'ひいている 時は 通れる');
   }
   const noWait = (() => {
@@ -606,7 +606,7 @@ test('サーバー: 5階 灯台守の 手紙を 千年前の 戸棚に → 今�
   await useGlass(bot);
   f0 = bot.msgs.length;
   await examine(bot, Cb.x, Cb.y);
-  assert.ok(c.flags[LETTER7S.found(LETTER7S_LIGHT)] && said(bot, 'ひかれ、海の道しるべ', f0), '千年前の 手紙が とどいた');
+  assert.ok(c.flags[LETTER7S.found(LETTER7S_LIGHT)] && said(bot, '光れ、海の道しるべ', f0), '千年前の 手紙が 届いた');
   assert.ok(!isBlocked(NOW(5), Kd.x, Kd.y, (f) => !!c.flags[f]), 'からくりの とびらが 開いた');
   await walkTo(bot, 26, 9);
   await useGlass(bot);
@@ -687,7 +687,7 @@ test('通しで: c7_karim → トキネ → 千年前の クモイの 海 → �
     await walkTo(bot, fx, fy);
     await ride(bot, nx, ny, { fought });
   }
-  assert.deepEqual(here(bot), [18, 37], 'しおの流れで しずむ前の島の 北の はまへ');
+  assert.deepEqual(here(bot), [18, 37], '潮の流れで しずむ前の島の 北の はまへ');
   assert.deepEqual(fought, ['c7_reef']);
   assert.ok(c.flags[C7S.reef] && c.objective === C7S_OBJ.reef);
   // 灯台へ
@@ -722,7 +722,7 @@ test('通しで: c7_karim → トキネ → 千年前の クモイの 海 → �
   void world;
 });
 
-test('負けた 時・途中で 切れた 時: 海賊船・船長に 負けたら すすまない・最後の 場面は 大ランプか ゲンじい・村長で 続き', { timeout: 200000 }, async () => {
+test('負けた 時・途中で 切れた 時: 海賊船・船長に 負けたら 進まない・最後の 場面は 大ランプか ゲンじい・村長で 続き', { timeout: 200000 }, async () => {
   {
     const { bot, c } = await setup(7511, 'c7_isle');
     await place(bot, C7S_SEA, REEF_ZONE.x + 4, REEF_ZONE.y + 3);
@@ -756,14 +756,14 @@ test('負けた 時・途中で 切れた 時: 海賊船・船長に 負けた�
 });
 
 // ───────────── 時をこえる手紙（より道）─────────────
-test('時をこえる手紙（海の 地方）: 千年前で うめる 前は 今に 何も ない・うめると 今の おなじ 場所で 見つかる・ごほうびは 1回だけ・クエストの 画面と ヒント', { timeout: 300000 }, async () => {
+test('時を越える手紙（海の 地方）: 千年前で 埋める 前は 今に 何も ない・埋めると 今の おなじ 場所で 見つかる・ごほうびは 1回だけ・クエストの 画面と ヒント', { timeout: 300000 }, async () => {
   const K = MAPS[PRESENT_SEA], F = MAPS[C7S_SEA];
   for (const k of LETTER7S_SIDE) {
     const p = LETTER7S_SPOTS[k];
     const dig = K.npcById[`c7s_dig_${k}`], bury = F.npcById[`c7s_bury_${k}`];
     assert.ok(dig && bury && dig.x === bury.x && dig.y === bury.y && dig.x === p.x, `${k}: おなじ 座標`);
-    assert.ok(!condOk(dig.show, (f) => f === LETTER7S.start(k)), 'うめる 前は 今に 何も ない');
-    assert.ok(condOk(dig.show, (f) => f === LETTER7S.bury(k)) && !condOk(dig.show, (f) => f === LETTER7S.bury(k) || f === LETTER7S.found(k)), 'うめた あと・見つける まで');
+    assert.ok(!condOk(dig.show, (f) => f === LETTER7S.start(k)), '埋める 前は 今に 何も ない');
+    assert.ok(condOk(dig.show, (f) => f === LETTER7S.bury(k)) && !condOk(dig.show, (f) => f === LETTER7S.bury(k) || f === LETTER7S.found(k)), '埋めた あと・見つける まで');
     assert.ok(F.npcById[LETTER7S_ASKERS[k]], 'たのむ 人');
     assert.ok(letterReward7s(k).length, `ごほうび ${k}`);
   }
@@ -778,17 +778,17 @@ test('時をこえる手紙（海の 地方）: 千年前で うめる 前は �
   await talk(bot, 'c7s_fisher');
   assert.ok(c.flags[LETTER7S.start(2)]);
   const q1 = subQuests(c).find((q) => q.name === letterName7s(2));
-  assert.ok(q1 && q1.find === 'c7s_bury_2' && !q1.ready, 'クエストの 画面: うめる 場所');
+  assert.ok(q1 && q1.find === 'c7s_bury_2' && !q1.ready, 'クエストの 画面: 埋める 場所');
   const p = LETTER7S_SPOTS[2];
   await place(bot, PRESENT_SEA, p.x, p.y + 1);
   await talk(bot, 'c7s_dig_2');
-  assert.ok(!c.flags[LETTER7S.found(2)], 'うめる 前は 何も ない');
+  assert.ok(!c.flags[LETTER7S.found(2)], '埋める 前は 何も ない');
   await place(bot, C7S_SEA, p.x, p.y + 1);
   bot.choice = 0;
   await talk(bot, 'c7s_bury_2');
   assert.ok(c.flags[LETTER7S.bury(2)]);
   const q2 = subQuests(c).find((q) => q.name === letterName7s(2));
-  assert.ok(q2 && q2.who === 'c7s_dig_2' && q2.ready, 'クエストの 画面: 今で さがす');
+  assert.ok(q2 && q2.who === 'c7s_dig_2' && q2.ready, 'クエストの 画面: 今で 探す');
   const [rid, rn] = letterReward7s(2)[0];
   const cnt = () => (c.items || []).filter((e) => e.id === rid).reduce((s, e) => s + e.n, 0);
   const before = cnt();
@@ -815,7 +815,7 @@ test('文字: 第7章 Step 3・4 の ファイルは 文字の ルールの チ�
   assert.ok(!/ソリトゥス|かけら/.test(all), 'カイの 秘密（第3幕）は まだ 書かない');
 });
 
-test('絵と 音: 灯台の タイル（2D は 16×16 を ぬる・動く・2.5D）・テーマ・人の え・船長の 大きな すがた・曲', async () => {
+test('絵と 音: 灯台の タイル（2D は 16×16 を ぬる・動く・2.5D）・テーマ・人の え・船長の 大きな 姿・曲', async () => {
   const { paintTile, hasTileArt, isAnimated } = await import('../public/js/client/render/tiles.js');
   const { CH6_TILES, CH6_PROPS, ch6BlockSpec, CH6_THEMES } = await import('../public/js/client/render/tiles-ch6.js');
   const { partOfTile } = await import('../public/js/client/render/themes.js');

@@ -14,6 +14,6 @@ export const PRIZE_VEHICLES = {
   galaxy_pegasus: { name: '銀河の天馬', price: 18000, jobs: [], gift: true, desc: '夜空の色の体に、星の翼の天馬。' },
   rainbow_carpet: { name: 'にじ色のじゅうたん', price: 20000, jobs: [], gift: true, desc: 'にじの7色でおられた、空飛ぶじゅうたん。' },
   medal_carpet: { name: 'メダル王のじゅうたん', price: 10000, jobs: [], gift: true, desc: 'メダル王がくれた、むらさきと金の空飛ぶじゅうたん。' },
-  star_bicycle: { name: '星のかけらの自転車', price: 8000, jobs: [], gift: true, desc: '星のかけらをちりばめた、水色の自転車。' },
+  star_bicycle: { name: '星のかけらの自転車', price: 8000, jobs: [], gift: true, desc: '星のかけらを散りばめた、水色の自転車。' },
   comet_cloud: { name: 'ほうき星の雲', price: 16000, jobs: [], gift: true, desc: 'ほうき星のしっぽから生まれた、青白い雲。' },
 };

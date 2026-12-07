@@ -138,7 +138,7 @@ function buildGrave() {
   m.triggers.push({ id: 'c9d_hollow_event', x: Hs.x, y: Hs.y, w: Hs.w, h: Hs.h, script: 'c9d_hollow_event', show: { all: [C9D.mu], not: [C9D.act4] } });
   // 魔人（勝つ 前は おかしの 星で 遊んで いる・勝つと 2人で ならんで すわる。はかばの 番）
   const Mu = P.mu;
-  m.npcs.push(npc('c9d_mu_play', 'あそびたい魔人', [Mu.x, Mu.y], 'c9d_mu', 'c9d_mu_talk', { dir: 'down', show: { all: [C9D.grave], not: [C9D.mu] } }));
+  m.npcs.push(npc('c9d_mu_play', '遊びたい魔人', [Mu.x, Mu.y], 'c9d_mu', 'c9d_mu_talk', { dir: 'down', show: { all: [C9D.grave], not: [C9D.mu] } }));
   m.npcs.push(npc('c9d_mu_sit', 'ムウ', [Mu.x - 1, Mu.y], 'c9d_mu_sit', 'c9d_mu_talk', { dir: 'down', show: { all: [C9D.mu] } }));
   m.npcs.push(npc('c9d_mumu_sit', 'ムウムウ', [Mu.x + 1, Mu.y], 'c9d_mumu_sit', 'c9d_mu_talk', { dir: 'down', show: { all: [C9D.mu] } }));
   const ids = C9D_CHEST_IDS.slice(6);

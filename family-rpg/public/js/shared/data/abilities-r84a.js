@@ -17,7 +17,7 @@ export const R84A_ABILITIES = {
   fr_punch: {
     name: 'けんかパンチ', kana: 'けんかぱんち', kind: 'skill', job: 'furyo', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.5 },
-    desc: 'まっすぐ、力いっぱいのパンチ。敵1体に強めの一撃。', cast: '{a}のけんかパンチ！', anim: 'r84a_punch',
+    desc: '真っ直ぐ、力いっぱいのパンチ。敵1体に強めの一撃。', cast: '{a}のけんかパンチ！', anim: 'r84a_punch',
   },
   fr_gan: {
     name: 'ガンをとばす', kana: 'がんをとばす', kind: 'skill', job: 'furyo', mp: 3, target: 'enemy', role: 'sup',
@@ -27,7 +27,7 @@ export const R84A_ABILITIES = {
   fr_zutsuki: {
     name: 'ずつき', kana: 'ずつき', kind: 'skill', job: 'furyo', mp: 5, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.8 }, { type: 'atbSet', sub: 40, chance: 0.4, msg: '{t}は、目を回して動けない！', failMsg: '{t}は、なんとかふみとどまった！' }] },
-    desc: '思い切り頭からぶつかる。敵1体に強い一撃。ときどき敵が動けなくなる。', cast: '{a}のずつき！ゴツン！', anim: 'r84a_zutsuki',
+    desc: '思い切り頭からぶつかる。敵1体に強い一撃。時々敵が動けなくなる。', cast: '{a}のずつき！ゴツン！', anim: 'r84a_zutsuki',
   },
   fr_hirune: {
     name: '屋上でひるね', kana: 'おくじょうでひるね', kind: 'skill', job: 'furyo', mp: 2, target: 'self', role: 'heal',
@@ -37,12 +37,12 @@ export const R84A_ABILITIES = {
   fr_kabau: {
     name: '仲間をかばう', kana: 'なかまをかばう', kind: 'skill', job: 'furyo', mp: 3, target: 'ally', role: 'sup',
     effect: { type: 'cover' },
-    desc: '「こいつには、手を出させねえ！」仲間1人の前に立って、かわりに攻撃を受ける。', cast: '{a}「こいつには、手を出させねえ！」', anim: 'guard',
+    desc: '「こいつには、手を出させねえ！」仲間1人の前に立って、代わりに攻撃を受ける。', cast: '{a}「こいつには、手を出させねえ！」', anim: 'guard',
   },
   furyo_sig: {
     name: 'けんか百れつけん', kana: 'けんかひゃくれつけん', kind: 'skill', job: 'furyo', mp: 7, target: 'enemy',
     effect: { type: 'phys', mult: 0.5, hits: 6 },
-    desc: '両手のこぶしで、目にもとまらぬ連打。敵1体に6回攻撃する。', cast: '{a}「おりゃりゃりゃりゃーっ！」', anim: 'furyo_sig',
+    desc: '両手のこぶしで、目にも止まらぬ連打。敵1体に6回攻撃する。', cast: '{a}「おりゃりゃりゃりゃーっ！」', anim: 'furyo_sig',
   },
 
   // ───────────── れい界探てい（上級職。れい丸 2発） ─────────────
@@ -54,12 +54,12 @@ export const R84A_ABILITIES = {
   rt_tame: {
     name: '霊力をためる', kana: 'れいりょくをためる', kind: 'skill', job: 'reikai_tantei', mp: 8, target: 'self', role: 'sup',
     effect: { type: 'r84aCharge', add: 1 },
-    desc: '目をとじて、体の中の霊力を集める。霊丸が1発もどる。', cast: '{a}は、霊力をためている…！', anim: 'r84a_charge',
+    desc: '目を閉じて、体の中の霊力を集める。霊丸が1発もどる。', cast: '{a}は、霊力をためている…！', anim: 'r84a_charge',
   },
   rt_dougu: {
     name: '霊界の道具', kana: 'れいかいのどうぐ', kind: 'skill', job: 'reikai_tantei', mp: 3, target: 'enemies', role: 'sup',
     effect: { type: 'scan' },
-    desc: '霊界からあずかった、不思議な道具で、敵を調べる。敵全体の弱点がわかる。', cast: '{a}は、霊界の道具で敵を調べた！', anim: 'r84a_scan',
+    desc: '霊界からあずかった、不思議な道具で、敵を調べる。敵全体の弱点が分かる。', cast: '{a}は、霊界の道具で敵を調べた！', anim: 'r84a_scan',
   },
   rt_shotgun: {
     name: 'ショットガン', kana: 'しょっとがん', kind: 'skill', job: 'reikai_tantei', mp: 8, target: 'enemies', role: 'dmg',
@@ -74,7 +74,7 @@ export const R84A_ABILITIES = {
   reikai_tantei_sig: {
     name: '霊丸・フルパワー', kana: 'れいがんふるぱわー', kind: 'skill', job: 'reikai_tantei', mp: 15, target: 'enemy', role: 'dmg',
     effect: { type: 'phys', mult: 1, rei: { all: true, min: 1, upTo: 2, base: 2.0, per: 1.8 } },
-    desc: 'のこりの霊丸を全部（2発まで）、1発にこめてうつ。こめた霊丸が多いほど強い。敵1体に大きなダメージ。', cast: '{a}「ありったけだ！霊丸・フルパワー！」', anim: 'reikai_tantei_sig',
+    desc: '残りの霊丸を全部（2発まで）、1発にこめてうつ。こめた霊丸が多いほど強い。敵1体に大きなダメージ。', cast: '{a}「ありったけだ！霊丸・フルパワー！」', anim: 'reikai_tantei_sig',
   },
 
   // ───────────── うら飯ゆう助（超級職。れい丸 4発・1回だけ 立ち上がる） ─────────────
@@ -86,17 +86,17 @@ export const R84A_ABILITIES = {
   yu_shugyou: {
     name: 'れい光波動けんの修行', kana: 'れいこうはどうけんのしゅぎょう', kind: 'skill', job: 'yusuke', mp: 8, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'agi'], mult: 1.3, dur: 40 },
-    desc: 'きびしい修行を思い出して、力をみなぎらせる。自分の攻撃力と素早さが上がる。', cast: '{a}「あの修行に、くらべりゃあ！」', anim: 'r84a_aura',
+    desc: '厳しい修行を思い出して、力をみなぎらせる。自分の攻撃力と素早さが上がる。', cast: '{a}「あの修行に、比べりゃあ！」', anim: 'r84a_aura',
   },
   yu_niren: {
     name: '霊丸・二連', kana: 'れいがんにれん', kind: 'skill', job: 'yusuke', mp: 12, target: 'enemy', role: 'dmg',
     effect: { type: 'phys', mult: 3.0, hits: 2, rei: { use: 2 } },
-    desc: '霊丸を2発つづけてうつ。霊丸を2発使う。敵1体に2回、とても大きなダメージ。', cast: '{a}「霊丸！もう一発！」', anim: 'r84a_reigan',
+    desc: '霊丸を2発続けてうつ。霊丸を2発使う。敵1体に2回、とても大きなダメージ。', cast: '{a}「霊丸！もう一発！」', anim: 'r84a_reigan',
   },
   yu_nakama: {
     name: '仲間のために', kana: 'なかまのために', kind: 'skill', job: 'yusuke', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'r84aNakama', left: 3, base: 1.1, per: 0.2, cap: 1.7 },
-    desc: 'たおれた仲間を思って、力をふりしぼる。しばらく自分の力が上がる。たおれた仲間がいるほど、もっと上がる。', cast: '{a}「みんなのぶんまで、やってやる！」', anim: 'r84a_aura',
+    desc: '倒れた仲間を思って、力をふりしぼる。しばらく自分の力が上がる。倒れた仲間がいるほど、もっと上がる。', cast: '{a}「みんなのぶんまで、やってやる！」', anim: 'r84a_aura',
   },
   yu_bakuretsu: {
     name: 'ばくれつけん', kana: 'ばくれつけん', kind: 'skill', job: 'yusuke', mp: 14, target: 'enemies',
@@ -106,7 +106,7 @@ export const R84A_ABILITIES = {
   yusuke_sig: {
     name: '霊丸・最大出力', kana: 'れいがんさいだいしゅつりょく', kind: 'skill', job: 'yusuke', mp: 22, target: 'enemy', role: 'dmg',
     effect: { type: 'phys', mult: 8.6, ignoreDef: 0.3, rei: { use: 2 } },
-    desc: 'れい丸を2発使う。2発分の力を、ひとつにまとめた大きな光の玉。敵1体にとても大きなダメージ。守りが固い敵にも強い。', cast: '{a}「これが、おれの全部だ！霊丸・最大出力！」', anim: 'yusuke_sig',
+    desc: '霊丸を2発使う。2発分の力を、一つにまとめた大きな光の玉。敵1体にとても大きなダメージ。守りが固い敵にも強い。', cast: '{a}「これが、おれの全部だ！霊丸・最大出力！」', anim: 'yusuke_sig',
   },
 
   // ───────────── 魔界の王の子（伝説。れい丸 6発） ─────────────
@@ -128,7 +128,7 @@ export const R84A_ABILITIES = {
   mk_touki: {
     name: 'とう気をねる', kana: 'とうきをねる', kind: 'skill', job: 'makai_prince', mp: 18, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'r84aCharge', add: 2 }, { type: 'heal', base: [110, 140], thr: 60 }] },
-    desc: '体じゅうの気を、ゆっくりねり上げる。霊丸が2発もどって、HPも回復する。', cast: '{a}は、しずかにとう気をねっている…', anim: 'r84a_charge',
+    desc: '体じゅうの気を、ゆっくりねり上げる。霊丸が2発もどって、HPも回復する。', cast: '{a}は、静かにとう気をねっている…', anim: 'r84a_charge',
   },
   mk_tanoshii: {
     name: '楽しいけんか', kana: 'たのしいけんか', kind: 'skill', job: 'makai_prince', mp: 16, target: 'allies', role: 'sup',
@@ -138,6 +138,6 @@ export const R84A_ABILITIES = {
   makai_prince_sig: {
     name: '超・霊丸', kana: 'ちょうれいがん', kind: 'skill', job: 'makai_prince', mp: 30, target: 'enemy', role: 'dmg',
     effect: { type: 'phys', mult: 1.6, ignoreDef: 0.3, rei: { all: true, min: 2, hitsPer: 1 } },
-    desc: 'のこりの霊丸を、全部つづけてうつ（2発以上いる）。うった数だけ、敵1体に大きなダメージ。守りが固い敵にも強い。', cast: '{a}「全部、持っていけ！超・霊丸！」', anim: 'makai_prince_sig',
+    desc: '残りの霊丸を、全部続けてうつ（2発以上いる）。うった数だけ、敵1体に大きなダメージ。守りが固い敵にも強い。', cast: '{a}「全部、持っていけ！超・霊丸！」', anim: 'makai_prince_sig',
   },
 };

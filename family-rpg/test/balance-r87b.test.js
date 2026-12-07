@@ -56,18 +56,18 @@ const STR_WASTE = { ryonetsu: 1.25, facility_genius: 1.2, hakaishin: 1.6, smap: 
 const HEAL_WASTE = ['shacho', 'career', 'detective_king'];
 const PERLV_SUM = { highschooler: 2.5, fullmetal: 2, esports_king: 2, kenshin: 3.5, gekka: 3, truth_gate: 2.5 };
 
-test('第87回 B: 能力の 合計は 前と 同じ・0.05 きざみ・下げた 能力の 分は HP・守り・MP へ（力と 素早さは ふえない）', () => {
+test('第87回 B: 能力の 合計は 前と 同じ・0.05 刻み・下げた 能力の 分は HP・守り・MP へ（力と 素早さは 増えない）', () => {
   for (const [id, old] of Object.entries(BEFORE)) {
     const m = JOBS[id].mods;
     assert.ok(Math.abs(sum(m) - sum(old)) < 1e-9, `${id}: 合計 ${sum(old)} → ${sum(m)}`);
     for (const k of KEYS) assert.ok(Math.abs(m[k] * 20 - Math.round(m[k] * 20)) < 1e-9, `${id} ${k} ${m[k]}`);
-    assert.ok(m.str <= old.str && m.agi === old.agi, `${id}: 力と 素早さは ふやさない`);
+    assert.ok(m.str <= old.str && m.agi === old.agi, `${id}: 力と 素早さは 増やさない`);
     for (const k of ['hp', 'def', 'mp']) assert.ok(m[k] >= old[k], `${id} ${k}`);
-    assert.ok(m.hp + m.def + m.mp > old.hp + old.def + old.mp, `${id}: HP・守り・MP が ふえた`);
+    assert.ok(m.hp + m.def + m.mp > old.hp + old.def + old.mp, `${id}: HP・守り・MP が 増えた`);
   }
 });
 
-test('第87回 B: 呪文を 覚えない 職業の 魔力は 1.0 いか（魔剣士は 魔法剣で 魔力を 使うので のこす）', () => {
+test('第87回 B: 呪文を 覚えない 職業の 魔力は 1.0 いか（魔剣士は 魔法剣で 魔力を 使うので 残す）', () => {
   for (const id of NO_SPELL) {
     assert.ok(!learns(id).some(magicSkill), `${id}: 呪文が ない`);
     assert.ok(JOBS[id].mods.mag <= 1.0, `${id}: 魔力 ${JOBS[id].mods.mag}`);
@@ -80,7 +80,7 @@ test('第87回 B: 呪文を 覚えない 職業の 魔力は 1.0 いか（魔剣
   for (const [id, s] of Object.entries(PERLV_SUM)) assert.ok(Math.abs(Object.values(JOBS[id].perLv).reduce((a, b) => a + b, 0) - s) < 1e-9, id);
 });
 
-test('第87回 B: 力・回復が むだな 職業（1.2 を こえる 力の 半分・回復は 1.0）', () => {
+test('第87回 B: 力・回復が むだな 職業（1.2 を 越える 力の 半分・回復は 1.0）', () => {
   for (const [id, v] of Object.entries(STR_WASTE)) {
     assert.ok(!learns(id).some(physSkill), `${id}: 物理の 技が ない`);
     assert.equal(JOBS[id].mods.str, v, id);
@@ -113,7 +113,7 @@ function power(job, lv, rank) {
   return out;
 }
 
-test('第87回 B: 名探偵・のぶドラは 能力は そのまま、魔力で うつ 技が 2つ 以上（前より 弱く ならない・魔法の 職業を こえない）', () => {
+test('第87回 B: 名探偵・のぶドラは 能力は そのまま、魔力で うつ 技が 2つ 以上（前より 弱く ならない・魔法の 職業を 越えない）', () => {
   assert.deepEqual(JOBS.meitantei.mods, M(1.05, 1.25, 1.05, 0.95, 1.25, 1.35, 1.0));
   assert.deepEqual(JOBS.nobu_dora.mods, M(1.6, 1.6, 1.3, 1.5, 1.15, 1.5, 1.45));
   for (const id of ['meitantei', 'nobu_dora']) assert.ok(learns(id).filter(magicSkill).length >= 2, id);

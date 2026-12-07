@@ -38,7 +38,7 @@ async function step(world, bot, x, y) {
 const tile = (bot) => [bot.map, Math.floor(bot.s.x), Math.floor(bot.s.y)];
 const warpOf = (map, x, y) => MAPS[map].warps.find((w) => w.x === x && w.y === y);
 
-test('第71回: なげきの洞窟（第1章）: 下りると 下の 階の 上り階段の 上。1歩 おりて もどると 上の 階の 下り階段の 上', async () => {
+test('第71回: なげきの洞窟（第1章）: 下りると 下の 階の 上り階段の 上。1歩 降りて もどると 上の 階の 下り階段の 上', async () => {
   const { world, bot } = await solo();
   // マップの データ（to）は これまで どおり（となりの マス）
   assert.deepEqual(warpOf('cave_b1', 43, 3).to, { map: 'cave_b2', x: 43.5, y: 32.6, dir: 'down' });
@@ -46,14 +46,14 @@ test('第71回: なげきの洞窟（第1章）: 下りると 下の 階の 上�
   await put(world, bot, 'cave_b1', 43, 4);
   await step(world, bot, 43, 3);
   assert.deepEqual(tile(bot), ['cave_b2', 43, 31], '下の 階の 上り階段の 上');
-  assert.deepEqual([bot.x, bot.y], [43.5, 31.5], 'クライアントにも 階段の 上と おしえる（setPos）');
+  assert.deepEqual([bot.x, bot.y], [43.5, 31.5], 'クライアントにも 階段の 上と 教える（setPos）');
   // そのまま まっても・同じ マスの 中で うごいても もどらない
   bot.send({ t: 'move', x: 43.3, y: 31.7, dir: 'left', moving: true, seq: bot.seq });
   await tickN(world, 5); await bot.settle();
   assert.deepEqual(tile(bot), ['cave_b2', 43, 31]);
   // 1歩 おりる → もどる と 上の 階へ（上の 階の 下り階だんの 上）
   await step(world, bot, 43, 32);
-  assert.deepEqual(tile(bot), ['cave_b2', 43, 32], 'おりても まだ 地下2階');
+  assert.deepEqual(tile(bot), ['cave_b2', 43, 32], '降りても まだ 地下2階');
   await step(world, bot, 43, 31);
   assert.deepEqual(tile(bot), ['cave_b1', 43, 3], '上の 階の 下り階段の 上');
   // また 1歩 おりて もどると 下へ
@@ -63,7 +63,7 @@ test('第71回: なげきの洞窟（第1章）: 下りると 下の 階の 上�
   assert.deepEqual(tile(bot), ['cave_b2', 43, 31]);
 });
 
-test('第71回: 洞窟の 入口・フィールドへの 出口は これまで どおり（階段の 上に のらない）・みちびきの糸の 出口も 同じ', async () => {
+test('第71回: 洞窟の 入口・フィールドへの 出口は これまで どおり（階段の 上に のらない）・導きの糸の 出口も 同じ', async () => {
   const { world, bot } = await solo();
   // 洞窟の 外へ 出る ワープ（地下1階の 出口）は 階だんでは ない → to の まま
   const out = warpOf('cave_b1', 23, 34);
@@ -84,7 +84,7 @@ test('第71回: 洞窟の 入口・フィールドへの 出口は これまで 
   assert.ok(!MAPS[ex.map].warpAt.has(Math.floor(ex.y) * MAPS[ex.map].w + Math.floor(ex.x)), '出口の 上では ない');
 });
 
-test('第71回: 星の塔（第5章）: 階に 入った ときの 言葉は 1回だけ（ついた ときに 出る・おりても もう 出ない）', async () => {
+test('第71回: 星の塔（第5章）: 階に 入った ときの 言葉は 1回だけ（ついた ときに 出る・降りても もう 出ない）', async () => {
   const { world, bot, c } = await solo();
   const up = MAPS.star_tower_1f.warps.find((w) => w.to.map === 'star_tower_2f');
   const p = stairsPair('star_tower_1f', up);
@@ -116,10 +116,10 @@ test('第71回: 2マス はばの 階段（カナトコ鉱山 第3章）: 横の
   assert.deepEqual(tile(bot), ['mine3', 15, 21], 'となりの 階段の マスでも もどらない');
   await step(world, bot, 15, 20);
   await step(world, bot, 15, 21);
-  assert.deepEqual(tile(bot), ['mine2', 21, 2], 'おりてから ふむと 上へ（上の 階の 下り階段の 上）');
+  assert.deepEqual(tile(bot), ['mine2', 21, 2], '降りてから ふむと 上へ（上の 階の 下り階段の 上）');
 });
 
-test('第71回: 氷の竜の城（第7章）・時計塔（第6章）: とびらが とじている 時は これまで どおり、ひらくと 階段の 上', () => {
+test('第71回: 氷の竜の城（第7章）・時計塔（第6章）: とびらが 閉じている 時は これまで どおり、開くと 階段の 上', () => {
   // 第7章: 氷の竜の城 1階 → 2階（階だんが すこし はなれている）
   const up = warpOf('c7i_castle_1f', 15, 1);
   const L = warpLanding('c7i_castle_1f', up, () => false);
@@ -129,10 +129,10 @@ test('第71回: 氷の竜の城（第7章）・時計塔（第6章）: とびら
   // 第6章: 時計塔 6階 → 5階（5階の 上り階だんは 時計の とびらが ひらくまで ない）
   const w6 = warpOf('tokei_6f', 8, 22);
   assert.equal(warpLanding('tokei_6f', w6, () => false).stair, false, 'とびらが とじている → これまでの つく マス');
-  assert.equal(warpLanding('tokei_6f', w6, () => true).stair, true, 'ひらいた → 階段の 上');
+  assert.equal(warpLanding('tokei_6f', w6, () => true).stair, true, '開いた → 階段の 上');
   // 第5章: 影の城 5階 → 4階（4階の 上り階だんは 封印の とびらの おく。とじこめない）
   const w5 = warpOf('castle_5f', 6, 17);
-  assert.equal(warpLanding('castle_5f', w5, () => false).stair, false, '封印が とじている → これまでの つく マス');
+  assert.equal(warpLanding('castle_5f', w5, () => false).stair, false, '封印が 閉じている → これまでの つく マス');
   assert.equal(warpLanding('castle_5f', w5, () => true).stair, true);
 });
 
@@ -190,7 +190,7 @@ test('第71回: 宝の洞窟: 下りて 上ると 上の 階の 下り階段の 
   assert.deepEqual([back.tx, back.ty], [down.x, down.y], 'もどると 地下1階の 下り階段');
 });
 
-test('第71回: ついていく 家族は 階段の 上に おかれない・リーダーと いっしょに 来る', async () => {
+test('第71回: ついていく 家族は 階段の 上に おかれない・リーダーと 一緒に 来る', async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(71), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');

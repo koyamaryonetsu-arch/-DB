@@ -257,7 +257,7 @@ function foreseeHit(b, c, cmd, ev, by, kind) {
       else b.damage(c, c, dmg, ev, { element: e.element });
     } else ev.lines.push(`しかし呪文の力は、${A}の目にかき消された！`);
   } else if (kind === 'heal') {
-    ev.lines.push(`しかし${A}の目が光り、回復の光をすいこんでしまった！`);
+    ev.lines.push(`しかし${A}の目が光り、回復の光を吸い込んでしまった！`);
   } else {
     // 防御: 身を 守れず、守りが 下がる
     c.defending = false;

@@ -233,7 +233,7 @@ function canReachFrom(st, k0, ok) {
 const kumoiStops = (fl, start) => flowReach(MAPS.kumoi, start, (f) => fl.includes(f)).stops;
 
 // ───────────── すすみぐあい・目標・ヒント・しるし ─────────────
-test('すすみぐあい: c5_nocto → c5_root … c5_gather（名前の 約束）。目標・仲間会話・地図の しるし・Step 5 の 最後の 文の なおし', () => {
+test('進みぐあい: c5_nocto → c5_root … c5_gather（名前の 約束）。目標・仲間会話・地図の しるし・Step 5 の 最後の 文の なおし', () => {
   assert.deepEqual(EARTH_STEPS, ['c5_root', 'c5_etemple', 'c5_pipi_save', 'c5_nocto1', 'c5_castle', 'c5_gather'], '名前の 約束（plan-ch5.md の 16）');
   const si = CH5_STEPS.indexOf('c5_nocto');
   // Step 8・9 は c5_gather の うしろに たす（plan-ch5.md の 17）
@@ -280,7 +280,7 @@ test('すすみぐあい: c5_nocto → c5_root … c5_gather（名前の 約束�
   assert.ok(mark(EARTH_OBJ.root, 'kumoi').some((m) => m.x === EARTH_OUT.door.x && m.y === EARTH_OUT.door.y), '神殿の 入口');
   const S3 = EARTH_POS[3].slab;
   assert.ok(mark(EARTH_OBJ.e3, earthMapId(3)).some((m) => m.x === S3.x && m.y === S3.y), '石板');
-  assert.ok(!mark(EARTH_OBJ.e3, earthMapId(3), [PIT_FLAG]).some((m) => m.x === S3.x && m.y === S3.y), 'あなを うめたら 消える');
+  assert.ok(!mark(EARTH_OBJ.e3, earthMapId(3), [PIT_FLAG]).some((m) => m.x === S3.x && m.y === S3.y), 'あなを 埋めたら 消える');
   const A4 = EARTH_POS[4].switchA;
   assert.ok(mark(EARTH_OBJ.e4, earthMapId(4)).some((m) => m.x === A4.x && m.y === A4.y), 'ふむ石');
   assert.ok(!mark(EARTH_OBJ.e4, earthMapId(4), [DOOR4_FLAG]).some((m) => m.x === A4.x && m.y === A4.y), 'とびらが 開いたら 消える');
@@ -290,7 +290,7 @@ test('すすみぐあい: c5_nocto → c5_root … c5_gather（名前の 約束�
   assert.equal(mark(EARTH_OBJ.castle, 'hanono', [GATHER_FLAG('nefi')]).length, GATHER.length - 1, '話したら 消える');
   // パーティー全員で 見る だいほん（はなれた 家族も 同じ 階なら 動かせる しかけは sameMap）
   for (const id of EARTH_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id) && SCRIPTS[id], id);
-  for (const id of ['c5_ejar_2_1', 'c5_eslab_3', 'c5_eundo_3', 'c5_eswitch_a', 'c5_eswitch_b']) assert.ok(SCRIPTS[id].sameMap, `${id}: 同じ 階なら はなれていても`);
+  for (const id of ['c5_ejar_2_1', 'c5_eslab_3', 'c5_eundo_3', 'c5_eswitch_a', 'c5_eswitch_b']) assert.ok(SCRIPTS[id].sameMap, `${id}: 同じ 階なら 離れていても`);
 });
 
 // ───────────── クモイ地方: 根の島・風見の石4・影の城 ─────────────
@@ -300,7 +300,7 @@ test('クモイ地方: ハネノの 南の「根の島」。風見の石4で 南
   assert.ok(!TILE_INFO[m.tiles[(I.cy + 3) * m.w + I.cx]].solid, '根の島が ある');
   assert.equal(m.zoneAt(I.cx + 4, I.cy + 1), 't5_root', '根の島の 魔物（B の t5_root）');
   assert.ok(m.spawnCounts.t5_root > 0 && ENCOUNTER_TABLES.t5_root);
-  assert.ok(m.zoneAt(EARTH_OUT.door.x, EARTH_OUT.door.y + 1).startsWith('safe'), '神殿の 入口の まわりは 出ない');
+  assert.ok(m.zoneAt(EARTH_OUT.door.x, EARTH_OUT.door.y + 1).startsWith('safe'), '神殿の 入口の 周りは 出ない');
   // 入口: 根が からみついている（c5_root で ほどける）→ 1階
   const D = EARTH_OUT.door;
   assert.ok(isBlocked(m, D.x, D.y, () => false));
@@ -331,7 +331,7 @@ test('クモイ地方: ハネノの 南の「根の島」。風見の石4で 南
   assert.ok(c.flags[KUMOI_VANES.v4] && said(bot, '根の島'));
   assert.equal(effectiveTile(m, V4.x, V4.y, world.hasFlagFn(bot.s)), T.VANE_ON);
   await examine(bot, V4.x, V4.y);
-  assert.ok(!c.flags[KUMOI_VANES.v4], 'もう 1回で とじる');
+  assert.ok(!c.flags[KUMOI_VANES.v4], 'もう 1回で 閉じる');
   // 入口から 神殿の 1階へ（入ると c5_etemple）
   await place(bot, 'kumoi', D.x, D.y + 1);
   await stepOn(bot, D.x, D.y);
@@ -446,7 +446,7 @@ test('神殿の マップ: 8階。階段の つながり・5階の 休み所・1
   }
 });
 
-test('しかけ: どの じょうたいからも とじこめられない（一人＋仲間）。下りかいだん・上りかいだん（1階は 入口）・宝箱に 行ける。しかけを とかないと 下へ 行けない', () => {
+test('しかけ: どの じょうたいからも 閉じ込められない（一人＋仲間）。下りかいだん・上りかいだん（1階は 入口）・宝箱に 行ける。しかけを とかないと 下へ 行けない', () => {
   for (let n = 1; n <= EARTH_FLOORS; n++) {
     const m = MAPS[earthMapId(n)];
     const P = EARTH_POS[n];
@@ -466,7 +466,7 @@ test('しかけ: どの じょうたいからも とじこめられない（一�
   const st7 = earthStates(TREMOR_FLOOR, []);
   const P7 = EARTH_POS[TREMOR_FLOOR];
   for (const k of st7.nodes.keys()) {
-    assert.ok(!canReachFrom(st7, k, (s) => s.r(P7.down.x, P7.down.y)), '足場が ないと わたれない');
+    assert.ok(!canReachFrom(st7, k, (s) => s.r(P7.down.x, P7.down.y)), '足場が ないと 渡れない');
     assert.ok(canReachFrom(st7, k, (s) => s.r(P7.up.x, P7.up.y)));
   }
   // 6階: ゴーレムを 下の 階へ 落とせる じょうたいが ある
@@ -477,7 +477,7 @@ test('しかけ: どの じょうたいからも とじこめられない（一�
   assert.ok([...st5.nodes.values()].every((s) => s.fl.has(K7.pipi) || !s.r(EARTH_POS[5].down.x, EARTH_POS[5].down.y)), 'ピピを 助けると 根の かべが ほどける');
 });
 
-test('根の道: 水がめを しらべると 根が のびる（2階は 片方が のびると 片方が ちぢむ）。もう 1回で もどる', { timeout: 60000 }, async () => {
+test('根の道: 水がめを 調べると 根が 伸びる（2階は 片方が 伸びると 片方が 縮む）。もう 1回で もどる', { timeout: 60000 }, async () => {
   const m2 = MAPS[earthMapId(2)];
   const J = EARTH_POS[2].jars[1];
   assert.equal(J.cells.length, 3, '2階の 水がめ1は 3つの 島に');
@@ -490,7 +490,7 @@ test('根の道: 水がめを しらべると 根が のびる（2階は 片方�
   const from = bot.msgs.length;
   await examine(bot, p.x, p.y);
   const has = world.hasFlagFn(bot.s);
-  assert.ok(c.flags[J.flag] && said(bot, '橋がかかった', from) && said(bot, 'ちぢんでいった', from));
+  assert.ok(c.flags[J.flag] && said(bot, '橋がかかった', from) && said(bot, '縮んでいった', from));
   assert.equal(effectiveTile(m2, A.x, A.y, has), T.ROOT_GAP);
   assert.equal(effectiveTile(m2, a.x, a.y, has), T.ROOT_BRIDGE);
   assert.equal(effectiveTile(m2, p.x, p.y, has), T.WATER_JAR_ON);
@@ -503,7 +503,7 @@ test('根の道: 水がめを しらべると 根が のびる（2階は 片方�
   void world;
 });
 
-test('土の守り手: 石板で 1歩ずつ 歩く・根が ちぢむと 谷へ 落ちる → もとに もどす 石板・あなに 落ちて うめる（3階）・前に 人が いると 歩かない', { timeout: 60000 }, async () => {
+test('土の守り手: 石板で 1歩ずつ 歩く・根が 縮むと 谷へ 落ちる → もとに もどす 石板・あなに 落ちて 埋める（3階）・前に 人が いると 歩かない', { timeout: 60000 }, async () => {
   const G = EARTH_GOLEMS[3];
   const m = MAPS[G.map];
   const P = EARTH_POS[3];
@@ -530,19 +530,19 @@ test('土の守り手: 石板で 1歩ずつ 歩く・根が ちぢむと 谷へ 
   bot.choice = 0;
   await place(bot, m.id, P.undo.x + 1, P.undo.y);
   await examine(bot, P.undo.x, P.undo.y);
-  assert.ok(!c.flags[GOLEM_LOST(3)] && golemState(3, has()).i === 0, 'はじめの 場所へ');
+  assert.ok(!c.flags[GOLEM_LOST(3)] && golemState(3, has()).i === 0, '初めの 場所へ');
   assert.equal(effectiveTile(m, G.track[0].x, G.track[0].y, has()), T.GOLEM_S);
   // 4歩 → 5歩目で あなに 落ちて うめる
   await place(bot, m.id, P.slab.x - 1, P.slab.y);
   for (let i = 0; i < 4; i++) await press();
   assert.equal(golemState(3, has()).i, 4);
   await press();
-  assert.ok(c.flags[PIT_FLAG] && said(bot, 'あなをうめた'), 'あなを うめた');
+  assert.ok(c.flags[PIT_FLAG] && said(bot, 'あなを埋めた'), 'あなを 埋めた');
   assert.equal(effectiveTile(m, P.pit.x, P.pit.y, has()), T.GOLEM_FILL);
   assert.ok(golemState(3, has()).gone);
   assert.ok(reach(m.id, arriveCell(3), has())(P.down.x, P.down.y), '石の 道が つながった');
   await press();
-  assert.ok(said(bot, 'しずかにねむっている'));
+  assert.ok(said(bot, '静かにねむっている'));
   // 前に 人が 立っていると 歩かない（5階: 守り手の すぐ 前に 立って 石板を しらべる）
   const G5 = EARTH_GOLEMS[5], P5 = EARTH_POS[5];
   const { world: w5, bot: b5, c: c5 } = await setup(8403, 'c5_etemple', [EF(5)]);
@@ -551,7 +551,7 @@ test('土の守り手: 石板で 1歩ずつ 歩く・根が ちぢむと 谷へ 
   assert.ok(said(b5, '前に立っている') && golemState(5, w5.hasFlagFn(b5.s)).i === 0 && !c5.flags[LIFT_FLAG], '前に 人が いると 歩かない');
 });
 
-test('近道: 5階の 守り手を 重りの ゆかに のせると 上り下りの ゆかが 直る（1階 ⇔ 5階）。6階の 守り手を 根の すきまから 落とすと 7階の 足場', { timeout: 60000 }, async () => {
+test('近道: 5階の 守り手を 重りの ゆかに 乗せると 上り下りの ゆかが 直る（1階 ⇔ 5階）。6階の 守り手を 根の すきまから 落とすと 7階の 足場', { timeout: 60000 }, async () => {
   const P5 = EARTH_POS[5], P1 = EARTH_POS[1];
   const m1 = MAPS[earthMapId(1)], m5 = MAPS[earthMapId(5)];
   assert.ok(isBlocked(m1, P1.lift.x, P1.lift.y, () => false) && isBlocked(m5, P5.lift.x, P5.lift.y, () => false), 'こわれている 間は のれない');
@@ -596,7 +596,7 @@ test('近道: 5階の 守り手を 重りの ゆかに のせると 上り下り
 test('2つに 分かれる 道（4階）: 一人（仲間なし）は 開かない・一人＋仲間は「ここで待っていて」で 片方を おさえて もう 片方 ・家族 2人は 1人ずつ（リーダーの 世界）', { timeout: 120000 }, async () => {
   const P = EARTH_POS[4];
   const m = MAPS[earthMapId(4)];
-  assert.ok(Math.hypot(P.switchA.x - P.switchB.x, P.switchA.y - P.switchB.y) >= 18, 'はなれた ふむ石');
+  assert.ok(Math.hypot(P.switchA.x - P.switchB.x, P.switchA.y - P.switchB.y) >= 18, '離れた ふむ石');
   const r0 = reach(m.id, arriveCell(4), []);
   assert.ok(r0(P.switchA.x, P.switchA.y) && r0(P.switchB.x, P.switchB.y) && !r0(P.down.x, P.down.y), '左右の 道の おく・とびらの 先は まだ');
   assert.ok(reach(m.id, arriveCell(4), [DOOR4_FLAG])(P.down.x, P.down.y));
@@ -658,7 +658,7 @@ test('2つに 分かれる 道（4階）: 一人（仲間なし）は 開かな�
   walk1(papa, P.switchA);
   await both();
   assert.ok(Pa.char.flags[DOOR4_FLAG], '2人で 同時に → 開いた');
-  assert.ok(!Y.char.flags[DOOR4_FLAG], 'ユイの 世界は かわらない');
+  assert.ok(!Y.char.flags[DOOR4_FLAG], 'ユイの 世界は 変わらない');
 });
 
 test('5階: 根に はさまれた ピピを 助ける → ピピの 手紙（大事な物）→ 根の かべが ほどける（c5_pipi_save）', { timeout: 60000 }, async () => {
@@ -679,7 +679,7 @@ test('5階: 根に はさまれた ピピを 助ける → ピピの 手紙（�
   assert.ok(JSON.stringify(SCRIPTS.c5_pipi(ctx(c.flags))).includes('手紙'), 'ハネノの ピピ');
 });
 
-test('大地の こどう（7階）: 歩くと ときどき 地面が ふるえる → 数歩 歩くと 落石（HPが へる・1は のこる）・立ち止まると 当たらない・はじめの へやと 階段の まわりは ふるえない', { timeout: 60000 }, async () => {
+test('大地の こどう（7階）: 歩くと 時々 地面が ふるえる → 数歩 歩くと 落石（HPが へる・1は 残る）・立ち止まると 当たらない・初めの 部屋と 階段の 周りは ふるえない', { timeout: 60000 }, async () => {
   const m = MAPS[earthMapId(TREMOR_FLOOR)];
   const T7 = m.tremor;
   assert.ok(T7 && T7.every >= 6 && T7.grace >= 2 && T7.window > 1000);
@@ -721,9 +721,9 @@ test('大地の こどう（7階）: 歩くと ときどき 地面が ふるえ�
   assert.ok(!MAPS[earthMapId(6)].tremor && !MAPS.kumoi.tremor);
 });
 
-test('ノクト（1回目）の 台本: showMon → bgm → battle（nocto_1）。負けたら 止まる。勝つと c5_nocto1 → ピピの 手紙で 言葉が かわる → 影の城が うかぶ（c5_castle）→ 根の島へ', { timeout: 120000 }, async () => {
+test('ノクト（1回目）の 台本: showMon → bgm → battle（nocto_1）。負けたら 止まる。勝つと c5_nocto1 → ピピの 手紙で 言葉が 変わる → 影の城が うかぶ（c5_castle）→ 根の島へ', { timeout: 120000 }, async () => {
   const fx = FIXED_ENCOUNTERS.nocto_1;
-  assert.ok(fx && fx.boss && !fx.canFlee && fx.bgm === 'nocto_1', 'きまった 戦い nocto_1（B。まだ ない 時は 仮の データ）');
+  assert.ok(fx && fx.boss && !fx.canFlee && fx.bgm === 'nocto_1', '決まった 戦い nocto_1（B。まだ ない 時は 仮の データ）');
   const steps = SCRIPTS.c5_nocto1_event(ctx(flagsOf(...UPTO('c5_pipi_save'))));
   const iMon = steps.findIndex((s) => s[0] === 'showMon' && s[1] === 'nocto_1');
   const iBgm = steps.findIndex((s) => s[0] === 'bgm' && s[1] === 'nocto_1');
@@ -739,7 +739,7 @@ test('ノクト（1回目）の 台本: showMon → bgm → battle（nocto_1）�
     await place(bot, earthMapId(8), 13, T8.y + 1);
     if (!letter) {
       await stepOn(bot, 13, T8.y, { lose: (id) => id === 'nocto_1', fought });
-      assert.ok(fought.includes('nocto_1') && !c.flags.c5_nocto1, '負けたら すすまない');
+      assert.ok(fought.includes('nocto_1') && !c.flags.c5_nocto1, '負けたら 進まない');
       await place(bot, earthMapId(8), 13, T8.y + 1);
     }
     const from = bot.msgs.length;
@@ -815,7 +815,7 @@ test('みんなが 集まる（ハネノ）: 7人と 話すと 1人ずつ 力を
 });
 
 // ───────────── 通しで ─────────────
-test('通しで あそべる: c5_nocto → 長ソラネ → 風見の石4 → 根の島 → 大地の 神殿 1〜8階（水がめ・守り手・ふむ石・ピピ・足場）→ ノクト → 影の城 → ハネノで 7人 → c5_gather', { timeout: 300000 }, async () => {
+test('通しで 遊べる: c5_nocto → 長ソラネ → 風見の石4 → 根の島 → 大地の 神殿 1〜8階（水がめ・守り手・ふむ石・ピピ・足場）→ ノクト → 影の城 → ハネノで 7人 → c5_gather', { timeout: 300000 }, async () => {
   const { world, bot, c } = await setup(9101, 'c5_nocto');
   assert.ok(recruitNpc(world, bot.s, 'npc_gard', { force: true }).ok, '酒場の 仲間（4階の ふむ石）');
   const fought = [];
@@ -897,7 +897,7 @@ test('通しで あそべる: c5_nocto → 長ソラネ → 風見の石4 → �
   await stepOn(bot, eo(13, 0).x, T8.y, opts);
   for (const f of ['c5_nocto1', 'c5_castle', LETTER_FLAG]) got(f);
   assert.equal(bot.s.map, 'kumoi');
-  assert.deepEqual(fought.filter((id) => FIXED_ENCOUNTERS[id]), ['nocto_1'], 'きまった 戦いは ノクトだけ');
+  assert.deepEqual(fought.filter((id) => FIXED_ENCOUNTERS[id]), ['nocto_1'], '決まった 戦いは ノクトだけ');
   // ハネノで 7人
   for (const k of GATHER) {
     const p = GATHER_POS[k];
@@ -972,7 +972,7 @@ test('絵と 音: 神殿の タイル（2D は 16×16 を ぬる・2.5D）・階
   // 階ごとの 色（土の こげ茶 → 根の みどり → 地下水の 青 → あかね色）
   const fl = (n) => themeRgb(0x80, 0x80, 0x80, earthTheme(n), 'floor');
   assert.equal(new Set([1, 3, 5, 7].map((n) => fl(n).join())).size, 4, '4つの 色');
-  assert.ok(fl(3)[1] > fl(3)[2] && fl(5)[2] > fl(5)[0] && fl(7)[0] > fl(7)[2], 'みどり・青・あかね色');
+  assert.ok(fl(3)[1] > fl(3)[2] && fl(5)[2] > fl(5)[0] && fl(7)[0] > fl(7)[2], '緑・青・あかね色');
   // 影の城の 絵（とくべつな 絵。2コマ）
   const c0 = paintSpecial('shadow_castle', 'down', 0), c1 = paintSpecial('shadow_castle', 'down', 1);
   assert.ok(c0 && c1 && c0.w >= 64 && c0.h >= 64, '大きな 絵');

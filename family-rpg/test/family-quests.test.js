@@ -90,7 +90,7 @@ test('しくみ: 第1部クリア（c5_clear）の あとだけ、たのみた�
   assert.equal(effectiveTile(north, OLD_MINE_DOOR.x, OLD_MINE_DOOR.y, (f) => f === FQ.railStart), T.CAVE_ENTRANCE);
 });
 
-test('マップ: 劇場（ロビー・客席・機械室・屋上）・おみやげ屋・古い鉱山・小べやが つながり、どこも立てる所に着く。町の中にいる', () => {
+test('マップ: 劇場（ロビー・客席・機械室・屋上）・お土産屋・古い鉱山・小べやが つながり、どこも立てる所に着く。町の中にいる', () => {
   for (const id of ['fq_th_lobby', 'fq_th_hall', 'fq_th_machine', 'fq_th_roof', 'fq_shop', 'fq_old_mine', 'fq_mine_room']) {
     const m = MAPS[id];
     assert.ok(m, id);
@@ -131,7 +131,7 @@ test('劇場の空調をなおせ: 吹き出し口 → 空調機（フィルタ�
   const { world, bot, c } = await setup(391);
   let msgs = await talkTo(bot, 'fq_th_manager', [0]);
   assert.ok(c.flags[FQ.acStart]);
-  assert.ok(said(msgs, /空調のことにくわしい仲間/), '設備屋が いない 時の 言葉');
+  assert.ok(said(msgs, /空調のことに詳しい仲間/), '設備屋が いない 時の 言葉');
   assert.equal(q(c, '劇場の空調をなおせ').find, 'fq_th_vent_a', '地図の しるし: 吹き出し口');
   // ふき出し口は だれでも 調べられる
   msgs = await talkTo(bot, 'fq_th_vent_a');
@@ -162,7 +162,7 @@ test('劇場の空調をなおせ: 吹き出し口 → 空調機（フィルタ�
   // 自分が 天才しせつ管理者（系統の 先）でも よい
   c.job = 'facility_genius';
   msgs = await talkTo(bot, 'fq_th_unit', [1]);
-  assert.ok(c.flags[FQ.acDust], 'すなぼこりの魔物を たおした');
+  assert.ok(c.flags[FQ.acDust], 'すなぼこりの魔物を 倒した');
   assert.ok(!c.flags[FQ.acUnit] && said(msgs, /たたいたら/), 'ファンの 直し方を まちがえた → やり直し');
   msgs = await talkTo(bot, 'fq_th_unit', [0]);
   assert.ok(c.flags[FQ.acUnit] && !battled(msgs, 'fq_dust'), '2回目は 戦わない');
@@ -179,12 +179,12 @@ test('劇場の空調をなおせ: 吹き出し口 → 空調機（フィルタ�
   await talkTo(bot, 'fq_th_dmp1', [0]);
   await talkTo(bot, 'fq_th_dmp2', [0]);
   msgs = await talkTo(bot, 'fq_th_panel');
-  assert.ok(said(msgs, /前の席には、外の暑い空気が入りすぎている/) && said(msgs, /うしろの席の空気が、まだよごれている/));
+  assert.ok(said(msgs, /前の席には、外の暑い空気が入りすぎている/) && said(msgs, /後ろの席の空気が、まだよごれている/));
   assert.ok(!c.flags[FQ.acAir]);
   await talkTo(bot, 'fq_th_dmp1o', [0]);
   assert.ok(!c.flags.fq_dmp1, 'しめた');
   msgs = await talkTo(bot, 'fq_th_dmp3', [0]);
-  assert.ok(c.flags[FQ.acAir] && said(msgs, /かん気」のランプが、みどり/));
+  assert.ok(c.flags[FQ.acAir] && said(msgs, /かん気」のランプが、緑/));
   // 温度: 18度・22度・30度は やり直し → 26度
   for (const k of [0, 1, 3]) {
     await talkTo(bot, 'fq_th_panel', [k]);
@@ -259,7 +259,7 @@ test('さびれたおみやげ屋の立て直し: 会社員・アルバイトの
 });
 
 // ───── 3. 料理大会 ─────
-test('カナトコの料理大会: うわさ → 材料3つ（きらきら・魔物の落とし物・店）→ 料理をえらぶ（まちがえても材料はのこる）→ 優勝', async () => {
+test('カナトコの料理大会: うわさ → 材料3つ（きらきら・魔物の落とし物・店）→ 料理を選ぶ（まちがえても材料は残る）→ 優勝', async () => {
   const { bot, c } = await setup(394, { job: 'warrior' });
   await talkTo(bot, 'fq_cook_host', [0]);
   assert.ok(c.flags[FQ.cookStart]);
@@ -273,7 +273,7 @@ test('カナトコの料理大会: うわさ → 材料3つ（きらきら・魔
   assert.ok(c.keyItems.includes('fq_mushroom'));
   assert.equal(q(c, 'カナトコの料理大会').find, 'fq_cook_mole');
   await talkTo(bot, 'fq_cook_mole');
-  assert.ok(c.flags[FQ.cookMole] && c.keyItems.includes('fq_salt'), 'モグラを たおして 岩しお');
+  assert.ok(c.flags[FQ.cookMole] && c.keyItems.includes('fq_salt'), 'モグラを 倒して 岩しお');
   assert.equal(condOk(npcAnywhere('fq_cook_mole').n.show, (f) => !!c.flags[f]), false, 'モグラは いなくなる');
   // ミルクは 店で 買う（ゴールドが たりないと 買えない）
   c.gold = 50;
@@ -291,7 +291,7 @@ test('カナトコの料理大会: うわさ → 材料3つ（きらきら・魔
   for (const k of [0, 2]) {
     msgs = await talkTo(bot, 'fq_cook_host', [k]);
     assert.ok(said(msgs, /今回は2位/) && !c.flags[FQ.cookDone], DISHES[k]);
-    assert.ok(['fq_mushroom', 'fq_salt', 'fq_milk'].every((id) => c.keyItems.includes(id)), '材料は のこる');
+    assert.ok(['fq_mushroom', 'fq_salt', 'fq_milk'].every((id) => c.keyItems.includes(id)), '材料は 残る');
   }
   msgs = await talkTo(bot, 'fq_cook_host', [DISH_ANSWER]);
   assert.ok(c.flags[FQ.cookDone] && said(msgs, /優勝は…あんたたちだ/));

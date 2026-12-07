@@ -154,7 +154,7 @@ export function c7sPresent(scene, ev, fx, anim, actor) {
   const nameOf = (id) => scene.c?.get?.(id)?.name || '';
   if (ev.c7sTide?.phase === 'high' && ev.c7sTide.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！しおが満ちた！次に一斉ほうげき…身を守れ！', 'danger');
+    scene.banner('！潮が満ちた！次に一斉ほうげき…身を守れ！', 'danger');
   }
   if (ev.c7sBroadside) {
     scene.shake?.(800, 8);
@@ -162,18 +162,18 @@ export function c7sPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c7sGround) {
     g.audio.sfx('crit');
-    scene.banner(`しおが引いた！船がのり上げた！今がチャンス！（ダメージ${ev.c7sGround.k}倍）`, 'combo');
+    scene.banner(`潮が引いた！船がのり上げた！今がチャンス！（ダメージ${ev.c7sGround.k}倍）`, 'combo');
   }
-  if (ev.c7sTide?.float) scene.banner('しおが満ちて、船が浮き上がった…！', 'danger');
+  if (ev.c7sTide?.float) scene.banner('潮が満ちて、船が浮き上がった…！', 'danger');
   if (ev.c7sCap?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に船長が動くと、板わたりの号令…！', 'danger');
+    scene.banner('！次に船長が動くと、板渡りの号令…！', 'danger');
   }
   if (ev.c7sPlank) {
     g.audio.sfx('warn');
-    scene.banner(`！${nameOf(ev.c7sPlank.who)}が板の上へ！「手をのばす」で助けよう！`, 'danger');
+    scene.banner(`！${nameOf(ev.c7sPlank.who)}が板の上へ！「手を伸ばす」で助けよう！`, 'danger');
   }
-  if (ev.c7sStep) scene.banner(`！${nameOf(ev.c7sStep.who)}が板の先へ…！早く「手をのばす」！`, 'danger');
+  if (ev.c7sStep) scene.banner(`！${nameOf(ev.c7sStep.who)}が板の先へ…！早く「手を伸ばす」！`, 'danger');
   if (ev.c7sFall) {
     scene.shake?.(700, 7);
     scene.banner(`${nameOf(ev.c7sFall.who)}が海へドボン…！大波だ！`, 'danger');

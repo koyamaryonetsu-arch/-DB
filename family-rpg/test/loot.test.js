@@ -16,7 +16,7 @@ import { Bot } from './helpers.js';
 const EQUIPS = Object.entries(ITEMS).filter(([, it]) => SLOTS.includes(it.type));
 const defOf = (it) => (it.def || 0) + (it.bonus?.def || 0);
 
-test('装備: すべて ランクが あり、★は 店で 買えない', () => {
+test('装備: 全て ランクが あり、★は 店で 買えない', () => {
   assert.equal(EQUIP_RANKS.length, RANK_MAX);
   EQUIP_RANKS.forEach((r, i) => assert.equal(r.rank, i + 1));
   for (const [id, it] of EQUIPS) {
@@ -61,13 +61,13 @@ test('お店: 売るのは その章の ランク。★や ボスの 品は 売�
   assert.ok(ranks(all('village')).every((r) => r === 1), 'ホシフル村は ランク1');
   assert.ok(ranks(SHOPS.weapon.items).every((r) => r <= 2), 'ルミナの 武器屋は はじめ ランク2まで');
   assert.ok(ranks(SHOPS.armor.items).every((r) => r <= 2));
-  assert.ok(ranks(all('weapon')).some((r) => r === 3), '森の主の あとで ランク3');
+  assert.ok(ranks(all('weapon')).some((r) => r === 3), '森の主の 後で ランク3');
   assert.ok(ranks(all('port_arms')).every((r) => r === 4), 'カモメ港は ランク4');
   for (const id of Object.keys(SHOPS)) for (const it of all(id)) assert.ok(!ITEMS[it].star && !ITEMS[it].unique, `${id}: ${it}`);
   for (const t of STAR_TRADES) assert.ok(ITEMS[t.item], t.item);
 });
 
-test('落とす物: ふつうの 魔物は「よく」と「レア」、ボスは かならず 落とす', () => {
+test('落とす物: 普通の 魔物は「よく」と「レア」、ボスは 必ず 落とす', () => {
   for (const [sp, m] of Object.entries(MONSTERS)) {
     const list = monsterDrops(sp);
     for (const d of list) assert.ok(ITEMS[d.item], `${sp}: ${d.item}`);
@@ -92,7 +92,7 @@ test('落とす物: ふつうの 魔物は「よく」と「レア」、ボス�
   assert.equal(DROP_N.rare, 64);
 });
 
-test('落とす物: 1体から 1つまで・レアは まれ・ボスは かならず・ぬすむと レアが 出やすい', () => {
+test('落とす物: 1体から 1つまで・レアは まれ・ボスは 必ず・ぬすむと レアが 出やすい', () => {
   const rng = makeRng(11);
   let rare = 0, common = 0;
   const N = 64000;
@@ -153,20 +153,20 @@ test('落とす物: 手に入れると 図鑑に のる', { timeout: 60000 }, as
   assert.ok(JSON.stringify(bot.battles[0]).includes('鉄のツメを持っていた'), JSON.stringify(lines).slice(0, 200));
 });
 
-test('ボスの 品は 1人 1つ（2回 たおしても ふえない）', { timeout: 60000 }, async () => {
+test('ボスの 品は 1人 1つ（2回 倒しても 増えない）', { timeout: 60000 }, async () => {
   const { c } = await fightWith({ boss: ['rock_bangle'] }, 2);
   assert.equal(itemCount(c, 'rock_bangle'), 1);
   assert.ok(ownsItem(c, 'rock_bangle'));
 });
 
-test('セーブの ひきつぎ: もう たおした ボスの 品を わたす（もう 持っていれば わたさない）', () => {
+test('セーブの ひきつぎ: もう 倒した ボスの 品を 渡す（もう 持っていれば 渡さない）', () => {
   const c = newCharacter({ id: 'hina', name: 'ヒナ', job: 'warrior' });
   c.flags = { c1_treant: true, c1_boss: true, c2_kraken: true };
   c.equip.acc = 'rock_bangle';
   const up = upgradeSave({ version: 3, characters: { [c.id]: c } }).data.characters[c.id];
   assert.equal(itemCount(up, 'forest_necklace'), 1, '森の首飾り');
   assert.equal(itemCount(up, 'deep_ring'), 1, '深海の指輪');
-  assert.equal(itemCount(up, 'rock_bangle'), 0, '装備して いるので ふやさない');
+  assert.equal(itemCount(up, 'rock_bangle'), 0, '装備して いるので 増やさない');
   assert.equal(up.equip.acc, 'rock_bangle');
   assert.equal(itemCount(up, 'storm_bangle'), 0, 'まだ たおして いない');
   assert.equal(up.bestiary.dark_treant.drop_forest_necklace, 1);
@@ -187,8 +187,8 @@ test('家族の データを 合わせる: 両方で ボスの 品を もらっ�
   t.items.push({ id: 'rock_bangle', n: 1 }, { id: 'herb', n: 3 });
   t.lastPlayed = (a.lastPlayed || 0) + 1000;
   const m = mergeChars(base, a, t);
-  assert.equal(itemCount(m, 'rock_bangle'), 1, 'ボスの 品は ふえない');
-  assert.equal(itemCount(m, 'herb'), itemCount(base, 'herb') + 5, 'ふつうの 道具は たす');
+  assert.equal(itemCount(m, 'rock_bangle'), 1, 'ボスの 品は 増えない');
+  assert.equal(itemCount(m, 'herb'), itemCount(base, 'herb') + 5, '普通の 道具は たす');
   // 片方で 売ったら なくなる
   const b2 = JSON.parse(JSON.stringify(m));
   const a2 = JSON.parse(JSON.stringify(m));

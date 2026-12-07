@@ -33,10 +33,10 @@ test('技の タブ: 効果ごとに 分ける（1体・全体・回復・強く
   assert.equal(effectTab(ab('kabau')), 'buff');
   assert.equal(effectTab(ab('rukani')), 'debuff');
   assert.equal(effectTab(ab('rariho')), 'debuff');
-  assert.equal(effectTab(ab('id_wink')), 'debuff', '敵の 行動を おくらせる');
+  assert.equal(effectTab(ab('id_wink')), 'debuff', '敵の 行動を 遅らせる');
   assert.equal(effectTab(ab('ss_encore')), 'buff', '味方を はやく');
   assert.equal(effectTab(ab('rura')), 'other');
-  assert.equal(effectTab(ab('ft_fate')), 'other', 'なにが 出るか わからない 技');
+  assert.equal(effectTab(ab('ft_fate')), 'other', 'なにが 出るか 分からない 技');
   // いくつも 効果が ある 技: ダメージが あれば こうげき
   assert.equal(effectTab(ab('hi_noritsukkomi')), 'one');
   assert.equal(effectTab(ab('hi_yami_sekai')), 'all');
@@ -48,13 +48,13 @@ test('技の タブ: 効果ごとに 分ける（1体・全体・回復・強く
   for (const [id, a] of Object.entries(ABILITIES)) assert.ok(ids.has(effectTab(a)), id);
 });
 
-test('技の タブ: 空の タブは 出さない・技の ならびは かえない・今の職業と お気に入り', () => {
+test('技の タブ: 空の タブは 出さない・技の 並びは かえない・今の職業と お気に入り', () => {
   const ids = ['hoimi', 'mera', 'io', 'merami', 'sukuruto', 'zao', 'merazoma'];
   const tabs = skillTabs(ids, { abs: ab, job: 'mage', favs: ['zao', 'nothing_here', 'io'] });
   const by = Object.fromEntries(tabs.map((t) => [t.id, t.ids]));
   assert.deepEqual(tabs.map((t) => t.id), ['fav', 'job', 'one', 'all', 'heal', 'buff'], '弱くする・そのほかは 空なので 出ない');
-  assert.deepEqual(by.fav, ['zao', 'io'], 'お気に入りは その ならび（覚えていない 技は 出ない）');
-  assert.deepEqual(by.one, ['mera', 'merami', 'merazoma'], 'ならびは 今の じゅん。上の 技が あっても 下の 技も 出す');
+  assert.deepEqual(by.fav, ['zao', 'io'], 'お気に入りは その 並び（覚えていない 技は 出ない）');
+  assert.deepEqual(by.one, ['mera', 'merami', 'merazoma'], '並びは 今の じゅん。上の 技が あっても 下の 技も 出す');
   assert.deepEqual(by.heal, ['hoimi', 'zao']);
   assert.ok(by.job.includes('mera') && !by.job.includes('hoimi'), '今の職業の タブは その 職業の 技');
   assert.equal(tabs.find((t) => t.id === 'debuff'), undefined);
@@ -77,7 +77,7 @@ test('弱点の しるし: 技の 属性（いくつも ある 技も）・物�
   const menu = b.slice(b.indexOf('  abilityMenu('), b.indexOf('  lastTab('));
   assert.match(menu, /knownAffinity\(e, elm\) === 'weak'/);
   assert.match(menu, /tag weak">弱点</);
-  assert.doesNotMatch(menu, /\.sort\(/, '技を 勝手に ならびかえない');
+  assert.doesNotMatch(menu, /\.sort\(/, '技を 勝手に 並びかえない');
   // 第69回: タブは L・R（onLR）、十字キーの 左右は 列の はしで ひとまとまり ずつ（onSide → pageJump）
   assert.match(menu, /this\.menu\.onLR = /, 'L・R で タブ');
   assert.match(menu, /this\.menu\.onSide = \(d\) => this\.menu\.pageJump\(d\)/, '十字キーの 左右で ひとまとまり');
@@ -90,7 +90,7 @@ test('十字キー: 2列・3列の リストでも 列の はしで 左右 → o
 });
 
 // ───────────── 2. 職業の 表示 ─────────────
-test('職業の 表示: 戦いの まど・メニューの 札に 短い 職業名（男の子の セーラー系は jobShort）', () => {
+test('職業の 表示: 戦いの 窓・メニューの 札に 短い 職業名（男の子の セーラー系は jobShort）', () => {
   const b = src('js/client/battle.js');
   assert.match(b, /s\.jb\.textContent = a\.mon \|\| a\.kind === 'monster' \|\| !JOBS\[a\.job\] \? '' : jobShort\(a\.job, a\)/);
   const h = src('js/client/ui/hud.js');
@@ -149,7 +149,7 @@ test('お知らせ: サーバーに 読んだ 記録（menu → newsRead。返�
   bot.send({ t: 'menu', action: 'newsRead', ids: NEWS.map((n) => n.id) });
   assert.ok(!hasUnreadNews(c));
   assert.ok(!bot.msgs.slice(before).some((m) => m.t === 'menuRes'), '知らせ（menuRes）は 出さない');
-  assert.ok(bot.msgs.slice(before).some((m) => m.t === 'self' && m.char.newsRead.length === NEWS.length), '自分の 様子を おくる');
+  assert.ok(bot.msgs.slice(before).some((m) => m.t === 'self' && m.char.newsRead.length === NEWS.length), '自分の 様子を 送る');
   // メニュー・HUD の ●（ui/menu.js・ui/hud.js）
   assert.match(src('js/client/ui/menu.js'), /\{ label: 'お知らせ', value: 'news' \}/);
   assert.match(src('js/client/ui/hud.js'), /classList\.toggle\('has-new', hasUnreadNews\(this\.game\.me\)\)/);
@@ -164,7 +164,7 @@ test('道具の タブ: 消耗品・装備品・大事な物・素材・宝の�
   // 使った・装備した あとは その 道具の タブに もどる（なくなった ときは 今の タブ）
   assert.match(m, /const want = fRow \? itemTabOf\(fRow\) : this\.itemTab;/);
   // 分け方
-  const body = m.slice(m.indexOf('export function itemTabOf'), m.indexOf('// 道具の ならべかえ'));
+  const body = m.slice(m.indexOf('export function itemTabOf'), m.indexOf('// 道具の \u306aらべかえ'));
   const itemTabOf = new Function('ITEMS', 'GEAR_TYPES', `${body.replace('export ', '')}; return itemTabOf;`)(
     { herb: { type: 'use' }, iron_sword: { type: 'weapon' }, neko_suzu: { type: 'acc' }, beast_fang: { type: 'mat' }, star_flower: { type: 'key' } },
     new Set(['weapon', 'armor', 'shield', 'head', 'acc']));
@@ -203,9 +203,9 @@ test('十字キーで ボタンの 画面: 一番 近い ボタンへ（同じ �
   assert.equal(nearest(name, list, 'up'), null, 'その 向きに ない ときは うごかない');
 });
 
-test('コントローラー: 転職の だれ・戦いの メニュー・大鳥の L・道具の ならべかえ・ボタンの 画面', () => {
+test('コントローラー: 転職の だれ・戦いの メニュー・大鳥の L・道具の 並べかえ・ボタンの 画面', () => {
   const sv = src('js/client/ui/services.js');
-  assert.match(sv, /value: '__who'/, '転職: 一番上の 行で だれを えらぶ');
+  assert.match(sv, /value: '__who'/, '転職: 一番上の 行で だれを 選ぶ');
   assert.match(sv, /if \(menu\.current\?\.value === '__who'\) return nextWho\(d\);/, '左右で 人を かえる');
   assert.match(sv, /if \(it\.value === '__who'\) return nextWho\(1\);/, 'A でも かえる');
   const bp = src('js/client/battle-pad.js');
@@ -219,7 +219,7 @@ test('コントローラー: 転職の だれ・戦いの メニュー・大鳥�
   assert.match(inp, /if \(edge\('ride', b\(4\)\)\) this\.emit\(menuUp \? 'l' : 'ride'\);/, 'ゲームパッドの L で 大鳥');
   assert.match(src('js/client/game.js'), /else if \(a === 'ride'\) this\.sky\.padButton\(\);/);
   assert.match(src('js/client/sky.js'), /if \(this\.flying && !this\.btn2\.hidden\) return this\.regionButton\(\);/);
-  assert.match(src('js/client/ui/menu.js'), /onY: \(\) => \{\n\s+const keys = Object\.keys\(ITEM_SORTS\);/, '道具: Y で ならべかえ');
+  assert.match(src('js/client/ui/menu.js'), /onY: \(\) => \{\n\s+const keys = Object\.keys\(ITEM_SORTS\);/, '道具: Y で 並べかえ');
   assert.match(src('js/client/ui/dom.js'), /if \(a === 'y' && this\.onY\) return this\.onY\(this\.current, this\.idx\);/);
   // タップ しか できなかった 画面に padNav（タイトル・キャラえらび・キャラを 作る・引っこしコード・スマホに 持っていく キャラ）
   const t = src('js/client/ui/title.js');
@@ -244,7 +244,7 @@ test('仲間の 動き: 主人公が 歩くと 仲間も なめらかに（道�
   const max = Math.max(...steps);
   const min = Math.min(...steps.filter((_, i) => i < 25));
   assert.ok(max <= 0.0501, `1コマで とびすぎない（${max.toFixed(3)}）`);
-  assert.ok(min >= 0.049, `まっすぐ 歩く 間は 毎コマ 同じだけ 動く（${min.toFixed(3)}）`);
+  assert.ok(min >= 0.049, `真っ直ぐ 歩く 間は 毎コマ 同じだけ 動く（${min.toFixed(3)}）`);
   // 道の とちゅうも 道の 上（点と 点の 間）
   const o = { x: 2, y: 0, dir: 'right', trail: [{ x: 1, y: 0, dir: 'right' }, { x: 0, y: 0, dir: 'right' }] };
   assert.deepEqual(trailAt(o, 1.5), { x: 0.5, y: 0, dir: 'right' });

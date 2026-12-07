@@ -18,7 +18,7 @@ test('第50回: 99までは 前の まま・100から 1レベルぶんが 約2.5
   for (let lv = 2; lv <= 180; lv++) assert.ok(expForLevel(lv) > expForLevel(lv - 1));
 });
 
-test('第50回: 前の きまりで 99より 上だった キャラは レベルが 下がらない', () => {
+test('第50回: 前の 決まりで 99より 上だった キャラは レベルが 下がらない', () => {
   const c = newCharacter({ name: 'テスト', job: 'warrior' });
   c.level = 110;
   c.exp = old(110);

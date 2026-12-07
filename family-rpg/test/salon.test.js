@@ -28,7 +28,7 @@ async function visitor(gold = 100, name = 'ミオ', world = new GameWorld({ offl
   return { world, bot, c, act };
 }
 
-test('みため: かみがた・かみの色は 12 以上。ID は かさならない', () => {
+test('みため: かみがた・かみの色は 12 以上。ID は 重ならない', () => {
   assert.ok(HAIR_STYLES.length >= 12, `かみがた ${HAIR_STYLES.length}`);
   assert.ok(HAIR_COLORS.length >= 12, `かみの色 ${HAIR_COLORS.length}`);
   for (const list of [HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES]) {
@@ -39,7 +39,7 @@ test('みため: かみがた・かみの色は 12 以上。ID は かさなら�
   for (const x of [...HAIR_COLORS, ...SKIN_TONES]) assert.match(x.hex, /^#[0-9a-f]{6}$/, x.id);
 });
 
-test('みため: むかしの セーブの look は 同じ みために なり、むかしの 項目も のこる', () => {
+test('みため: 昔の セーブの look は 同じ みために なり、昔の 項目も 残る', () => {
   for (let body = 0; body < 2; body++) for (let hair = 0; hair < 4; hair++) for (let hairColor = 0; hairColor < 8; hairColor++) for (let skin = 0; skin < 3; skin++) {
     const old = { body, hair, hairColor, skin, color: (hair + hairColor) % CLOTH_COLORS.length };
     const ids = lookIds(old);
@@ -56,7 +56,7 @@ test('みため: むかしの セーブの look は 同じ みために なり�
   assert.deepEqual(lookIds(undefined), lookIds({ body: 0, hair: 0, hairColor: 0, skin: 0, color: 0 }));
 });
 
-test('みため: おかしな 値は つかわない', () => {
+test('みため: おかしな 値は 使わない', () => {
   const l = cleanLook({ body: 7, hair: 99, hairColor: -5, skin: 'x', color: 1e9, style: 'evil', hcol: '<b>', tone: {}, face: 3, extra: 'no' });
   assert.deepEqual(l, { body: 1, hair: 3, hairColor: 0, skin: 0, color: CLOTH_COLORS.length - 1 });
   // 新しい ID は むかしの 番号も ととのえる
@@ -75,7 +75,7 @@ test('みため: おかしな 値は つかわない', () => {
   assert.deepEqual(JSON.parse(JSON.stringify(c.look)), c.look, 'セーブしても かわらない');
 });
 
-test('美容室: えらべる ものだけ。変わらない ときは changed=false', () => {
+test('美容室: 選べる ものだけ。変わらない ときは changed=false', () => {
   const cur = { body: 0, hair: 2, hairColor: 3, skin: 1, color: 4 };
   assert.equal(salonLook(cur, { style: 'nope' }).ok, false);
   assert.equal(salonLook(cur, { hcol: 12 }).ok, false);
@@ -116,7 +116,7 @@ test('美容室: 代金を はらって かみがたを 変える。体・服の
   assert.equal(c.look.body, before.body, '体は 変わらない');
   assert.equal(c.look.color, before.color, '服の色は 変わらない');
   assert.deepEqual(r.look, c.look);
-  assert.deepEqual(bot.char.look, c.look, '自分にも とどく');
+  assert.deepEqual(bot.char.look, c.look, '自分にも 届く');
   // 同じ ままなら お金は いらない
   r = act({ style: 'afro', hcol: 'pink' });
   assert.equal(r.ok, false);
@@ -141,7 +141,7 @@ test('美容室: ゴールドが 足りないと 変えられない', async () =
   assert.equal(JSON.stringify(c.look), before);
 });
 
-test('美容室: 家族の サポート仲間の うつしも 新しい すがたに なる', async () => {
+test('美容室: 家族の サポート仲間の うつしも 新しい 姿に なる', async () => {
   const a = await visitor(100, 'ソラ');
   const b = await visitor(100, 'ミオ', a.world);
   const p = partyOf(b.world, b.bot.s);

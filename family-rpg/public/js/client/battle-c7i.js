@@ -202,12 +202,12 @@ export function c7iPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c7iBreak) {
     g.audio.sfx('crit');
-    scene.banner('茨のかべをこわした！今なら魔女にダメージがとどく！', 'combo');
+    scene.banner('茨のかべをこわした！今なら魔女にダメージが届く！', 'combo');
   }
   if (ev.c7iRegrow) scene.banner('また、いばらのかべがのびてきた…！', 'danger');
   if (ev.c7iDragon) {
     scene.shake?.(900, 9);
-    scene.banner('マレフィナが、黒い竜に姿をかえた…！', 'danger');
+    scene.banner('マレフィナが、黒い竜に姿を変えた…！', 'danger');
   }
   if (ev.c7iBreath?.left === 1) {
     g.audio.sfx('warn');

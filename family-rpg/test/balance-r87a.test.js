@@ -24,7 +24,7 @@ function setup() {
   return { b, me, foe };
 }
 
-test('式: 頭打ちの 前は 前と 同じ・こえた 分は 3分の 1・＋1.0 まで', () => {
+test('式: 頭打ちの 前は 前と 同じ・越えた 分は 3分の 1・＋1.0 まで', () => {
   const e = { thr: 90 };
   for (const pow of [0, 50, 90, 120, 180, 239, 240]) near(powScaleOf(pow, e, true), oldScale(pow, e), `魔力 ${pow}`);
   // 文書の 例: 魔力 255 → 2.03倍・349 → 2.24倍・437 → 2.44倍
@@ -51,7 +51,7 @@ test('scaleCap の 技・敵の 側は 今の まま', () => {
   near(powScaleFor({ side: 'ally' }, 437, { thr: 90 }), 2 + (437 - 240) / 450);
 });
 
-test('呪文（calcMagic）: 味方は のびる・敵は 前と 同じ 数字', () => {
+test('呪文（calcMagic）: 味方は 伸びる・敵は 前と 同じ 数字', () => {
   const { b, me, foe } = setup();
   const eff = { type: 'magic', base: [300, 300], thr: 90 };
   me.mag = 437; me.buffs = {};

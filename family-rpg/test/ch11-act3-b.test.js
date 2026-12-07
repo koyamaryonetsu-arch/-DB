@@ -151,12 +151,12 @@ test('回廊の 魔物 7しゅ: Lv122〜124・仲間に なる・今の 素材�
 });
 
 // ───────────── バラバラン3号 ─────────────
-test('バラバラン3号: 3つの 体（あたま・うで・あし）・人が えらぶ 間は 待つ・あたまは かたい・こわした 所の 技が 出ない・3つ とも こわすと 勝ち', () => withOld(OLD11C, () => {
+test('バラバラン3号: 3つの 体（頭・腕・あし）・人が 選ぶ 間は 待つ・頭は かたい・こわした 所の 技が 出ない・3つ とも こわすと 勝ち', () => withOld(OLD11C, () => {
   assert.equal(MECHA_NAME, 'バラバラン3号');
   for (const sp of C11C_PARTS) assert.equal(MONSTERS[sp].lv, 123);
   const b = battle({ id: C11C_BATTLE.mecha });
-  assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'しくみの ある ボス・人が えらぶ 間は 待つ');
-  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（てらす・星のうた）');
+  assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'しくみの ある ボス・人が 選ぶ 間は 待つ');
+  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星のうた）');
   assert.equal(partsOf(b).length, 3);
   assert.equal(c11cTell(b), 'mecha');
   big(b);
@@ -166,7 +166,7 @@ test('バラバラン3号: 3つの 体（あたま・うで・あし）・人が
   const hit = (t) => { const h0 = t.hp; act(b, hero, { type: 'attack', target: t.id }); return h0 - t.hp; };
   let dh = 0, da = 0;
   for (let i = 0; i < 6; i++) { dh += hit(head); da += hit(arm); }
-  assert.ok(dh < da * 0.7, `あたまは かたい ${dh} / ${da}`);
+  assert.ok(dh < da * 0.7, `頭は かたい ${dh} / ${da}`);
   assert.equal(c11cConf(C11C_HEAD, b).hard, 0.5);
   // うでを こわす → うでは 動かない（ロケットパンチが 出ない）・3人組の 声
   arm.hp = 1;
@@ -174,7 +174,7 @@ test('バラバラン3号: 3つの 体（あたま・うで・あし）・人が
   assert.ok(!arm.alive && ev.c11cBreak?.role === 'arm', JSON.stringify(ev.c11cBreak));
   assert.ok(allText(ev).includes('ロケットパンチが、出なくなった'), allText(ev));
   b.c11c.rocketReady = true;
-  assert.notEqual(c11cTell(b), 'rocket', 'こわれた うでの 前触れは ない');
+  assert.notEqual(c11cTell(b), 'rocket', 'こわれた 腕の 前触れは ない');
   // 3つ とも こわすと 勝ち（3人組が にげる）
   head.hp = 1; leg.hp = 1;
   act(b, hero, { type: 'attack', target: head.id });
@@ -185,7 +185,7 @@ test('バラバラン3号: 3つの 体（あたま・うで・あし）・人が
   assert.equal(b.result.outcome, 'win');
 }));
 
-test('バラバラン3号: うでは ロケットパンチの 前触れ（ねらいの 人）→ 次の うでの 番・防御で へる／あたまは 3回の 番ごとに こわれた 所を 直す（前触れ）・あたまを こわすと 直せない', () => withOld(OLD11C, () => {
+test('バラバラン3号: 腕は ロケットパンチの 前触れ（ねらいの 人）→ 次の 腕の 番・防御で へる／頭は 3回の 番ごとに こわれた 所を 直す（前触れ）・頭を こわすと 直せない', () => withOld(OLD11C, () => {
   const b = battle({ id: C11C_BATTLE.mecha });
   big(b);
   const [head, arm, leg] = ['head', 'arm', 'leg'].map((r) => partOf(b, r));
@@ -234,7 +234,7 @@ test('バラバラン3号: うでは ロケットパンチの 前触れ（ねら
 }));
 
 // ───────────── アルゴルにたのむ と 近衛の隊長エース ─────────────
-test('近衛の隊長エース: カードを ならべる（うら向き・兵隊が いると 1まい 多い）→ じゅんに めくって 使う・ほうき星の ねらいは ならべた 時に 決まる', () => withOld(OLD11C, () => {
+test('近衛の隊長エース: カードを 並べる（うら向き・兵隊が いると 1まい 多い）→ じゅんに めくって 使う・ほうき星の ねらいは 並べた 時に 決まる', () => withOld(OLD11C, () => {
   assert.equal(ACE_NAME, '近衛の隊長エース');
   assert.equal(MONSTERS[C11C_ACE].lv, 124);
   assert.equal(GUARD_NAME, 'トランプのへいたい');
@@ -273,7 +273,7 @@ test('近衛の隊長エース: カードを ならべる（うら向き・兵�
   assert.equal(b.c11c.cards.length, 3);
 }));
 
-test('はじめの 1回めの ならびだけ おもて（アルゴルが のぞく。しくみを はじめて 見る 所）→ 2回めからは うら向き・一人の 時は いつも おもて（文が ぶつからない）', () => {
+test('初めの 1回めの 並びだけ おもて（アルゴルが のぞく。しくみを 初めて 見る 所）→ 2回めからは うら向き・一人の 時は いつも おもて（文が ぶつからない）', () => {
   const b = battle();
   big(b);
   for (const g of guardsOf(b)) quiet(g);
@@ -283,7 +283,7 @@ test('はじめの 1回めの ならびだけ おもて（アルゴルが のぞ
   assert.ok(b.c11c.cards.every((k) => k.up), 'ぜんぶ おもて');
   assert.ok(c11cPub(ace).cards11c.every((k) => k.s), '画面にも マーク');
   const tx = allText(ev);
-  assert.ok(tx.includes('さいしょのカードは、のぞいてきた') && tx.includes('てらす'), tx);
+  assert.ok(tx.includes('最初のカードは、のぞいてきた') && tx.includes('てらす'), tx);
   // 知って いる 人: 見えて いる ほうき星を すぐ たのめる
   const hero = b.allies[0];
   hero.knows9 = 'know';
@@ -308,7 +308,7 @@ test('はじめの 1回めの ならびだけ おもて（アルゴルが のぞ
   assert.ok(foe(solo, aceOf(solo)).c11cLay.up, '一人は 2回めも おもて');
 });
 
-test('てらす で 全部 おもて・アルゴルにたのむ で えらんだ 1まいを 食べて もらう（その 技は 出ない）・ならびに つき 1まい・ほうき星は 防御で へる・月は 身を 守ると ねむらない・太陽は 回復', () => withOld(OLD11C, () => {
+test('照らす で 全部 おもて・アルゴルにたのむ で 選んだ 1まいを 食べて もらう（その 技は 出ない）・並びに つき 1まい・ほうき星は 防御で へる・月は 身を 守ると ねむらない・太陽は 回復', () => withOld(OLD11C, () => {
   const b = battle();
   big(b);
   for (const g of guardsOf(b)) quiet(g);
@@ -366,7 +366,7 @@ test('てらす で 全部 おもて・アルゴルにたのむ で えらんだ
   assert.ok(ace.hp > hp0);
 }));
 
-test('兵隊: 全体の 技は 受けにくい・たおしても 隊長が back 回 動くと もどる（1回 前に 前触れ）・一人の 時は 兵隊 1体・カード 2まい／勝つと 隊長は たおれず カードに もどって ちらばる', () => withOld(OLD11C, () => {
+test('兵隊: 全体の 技は 受けにくい・倒しても 隊長が back 回 動くと もどる（1回 前に 前触れ）・一人の 時は 兵隊 1体・カード 2まい／勝つと 隊長は 倒れず カードに もどって 散らばる', () => withOld(OLD11C, () => {
   const b = battle();
   big(b);
   for (const g of guardsOf(b)) quiet(g);
@@ -398,7 +398,7 @@ test('兵隊: 全体の 技は 受けにくい・たおしても 隊長が back 
   assert.equal(c11cPub(ace).c11cDown, 1);
 }));
 
-test('自動の 仲間: 人が えらんで いる 時だけ、まだ だれも たのんで いない ならびの 3回に 1回 たのむ（完全オートは たのまない）・知って いる 人は てらす → こわい カードを たのむ', () => {
+test('自動の 仲間: 人が 選んで いる 時だけ、まだ だれも たのんで いない 並びの 3回に 1回 たのむ（完全オートは たのまない）・知って いる 人は 照らす → こわい カードを たのむ', () => {
   const b = battle({ kinds: ['player', 'support', 'support', 'support'], auto: false });
   big(b);
   for (const g of guardsOf(b)) quiet(g);
@@ -426,7 +426,7 @@ test('自動の 仲間: 人が えらんで いる 時だけ、まだ だれも 
 });
 
 // ───────────── 人数合わせ・1回で たおされすぎない ─────────────
-test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・一人（solo）。ゲストは 数えない・ふつうの 攻撃 1回は 一番 HPの 少ない 人の 最大HP を こえない', () => {
+test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・一人（solo）。ゲストは 数えない・普通の 攻撃 1回は 一番 HPの 少ない 人の 最大HP を 越えない', () => {
   for (const [id, sp] of [[C11C_BATTLE.ace, C11C_ACE], [C11C_BATTLE.mecha, C11C_HEAD]]) {
     const conf = MONSTERS[sp].c11c;
     const four = battle({ id });
@@ -491,7 +491,7 @@ test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同�
   for (const r of easy) assert.ok(r.aEat >= 1, `たのむ ${r.aEat}`);
 });
 
-test('本物の 流れ（tools/real-boss.mjs）: メカ・隊長も 回る・画面と 同じ 形の コマンド（アルゴルにたのむ … choice つき）が はねかえされない・負けた 時の ヒント', { timeout: 600000 }, async () => {
+test('本物の 流れ（tools/real-boss.mjs）: メカ・隊長も 回る・画面と 同じ 形の コマンド（アルゴルにたのむ … choice つき）が 跳ね返されない・負けた 時の ヒント', { timeout: 600000 }, async () => {
   const { realRun, realSetup } = await import('../tools/real-boss.mjs');
   const prev = process.env.HUMAN;
   process.env.HUMAN = 'easy';
@@ -519,7 +519,7 @@ test('本物の 流れ（tools/real-boss.mjs）: メカ・隊長も 回る・画
   lead.send({ t: 'battle', actor: me.id, cmd: { type: 'ability', id: TANOMU, choice: k.no } });
   assert.ok(!lead.msgs.slice(n0).some((m) => m.t === 'battleRej'), 'はねかえされない');
   for (let i = 0; i < 400 && !k.eaten; i++) await tickN(world, 1);
-  assert.ok(k.eaten, 'えらんだ カードを 食べた');
+  assert.ok(k.eaten, '選んだ カードを 食べた');
   // 負け → ノクトの ヒント
   for (const a of b.allies) { a.hp = 0; a.alive = false; }
   b.checkEnd();
@@ -557,7 +557,7 @@ test('スピカの ごほうび: この 幕の クリア（c11_act3）で 技「
 });
 
 // ───────────── 品 ─────────────
-test('品: 宝箱 8こ（★5 は 3つ k 2.50〜2.54・のこりは 素材か 道具）・うらの 町の 店に 幕の クリアで 足す 4つ（k 2.40〜2.42）・ボスの 品・武器は 作らない', () => {
+test('品: 宝箱 8こ（★5 は 3つ k 2.50〜2.54・残りは 素材か 道具）・うらの 町の 店に 幕の クリアで 足す 4つ（k 2.40〜2.42）・ボスの 品・武器は 作らない', () => {
   const step = 0.04;
   assert.deepEqual(Object.values(C11C_K), [2.5, 2.52, 2.54]);
   assert.ok(Math.abs(Math.min(...Object.values(C11C_K)) - Math.max(...Object.values(C11B_K))) < 1e-9);
@@ -597,10 +597,10 @@ test('品: 宝箱 8こ（★5 は 3つ k 2.50〜2.54・のこりは 素材か �
 });
 
 // ───────────── ヒント ─────────────
-test('負けた 時の ヒント: 隊長は 3だん・メカは 2だん（第110回 M班: しくみを へらした 形の 文）・言う 人は ノクト', () => {
+test('負けた 時の ヒント: 隊長は 3だん・メカは 2だん（第110回 M班: しくみを 減らした 形の 文）・言う 人は ノクト', () => {
   assert.deepEqual(C11C_BOSS_HINTS[C11C_BATTLE.ace], [
-    '隊長は、次に使うわざのカードを、先にならべているぞ。',
-    'ほうき星のカードでねらわれた人は「防御」だ。スピカの『てらす』で、カードが見える。',
+    '隊長は、次に使うわざのカードを、先に並べているぞ。',
+    'ほうき星のカードでねらわれた人は「防御」だ。スピカの『照らす』で、カードが見える。',
     'こわいカードは、アルゴルに食べてもらえるぞ。3まいにつき1まいだ。',
   ]);
   for (const t of C11C_BOSS_HINTS[C11C_BATTLE.mecha]) assert.ok(!/なおして|かたくても/.test(t), t);
@@ -633,7 +633,7 @@ test('もとの お話（トランプの 兵隊の 本）の 言葉と マーク
 });
 
 // ───────────── 絵・背景・えんしゅつ ─────────────
-test('絵: トランプの 兵隊（マークちがい）・天秤どり・ボス（メカの 体 3つ・隊長〈コマ 2・3 … ちらばる〉・兵隊）は 2倍の こまかさ・背景 3つ・えんしゅつ', () => {
+test('絵: トランプの 兵隊（マークちがい）・天秤どり・ボス（メカの 体 3つ・隊長〈コマ 2・3 … 散らばる〉・兵隊）は 2倍の こまかさ・背景 3つ・えんしゅつ', () => {
   for (const sp of C11C_NEW_ART) {
     const d = MONSTER_ART[sp];
     assert.ok(d && !d.tint && d.size.every((v) => v >= 20 && v <= 72), sp);
@@ -646,7 +646,7 @@ test('絵: トランプの 兵隊（マークちがい）・天秤どり・ボ�
   assert.equal(c11cSprite({ species: C11C_ACE, alive: true }, 0), null, 'ふだんは ふつうの え');
   for (const bg of ['c11c_hall', 'c11c_tower', 'c11c_door']) {
     assert.ok(C11C_BG[bg], bg);
-    assert.ok(battleBgSpec(bg)?.deco === bg, `${bg}: battlefx から とどく`);
+    assert.ok(battleBgSpec(bg)?.deco === bg, `${bg}: battlefx から 届く`);
   }
   assert.equal(FIXED_C11C[C11C_BATTLE.mecha].bg, 'c11c_tower');
   assert.equal(FIXED_C11C[C11C_BATTLE.ace].bg, 'c11c_door');
@@ -655,7 +655,7 @@ test('絵: トランプの 兵隊（マークちがい）・天秤どり・ボ�
   for (const a of anims) {
     assert.equal(playC11cFx(fx, a, [{ x: 100, y: 60 }, { x: 140, y: 70 }], null, {}), true, a);
     assert.equal(playC11cFx(fx, a, [], null, {}), true, `${a}: 的が ない 時も`);
-    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から とどく`);
+    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から 届く`);
     assert.ok(C11C_SFX[a], `${a}: 音`);
   }
   for (const a of C11C_SCREEN_ANIMS) assert.ok(anims.includes(a), a);
@@ -681,7 +681,7 @@ test('絵: トランプの 兵隊（マークちがい）・天秤どり・ボ�
 });
 
 // ───────────── がめん ─────────────
-test('がめん: 上の まど（カード: うら向き・おもて・次・食べた・ほうき星の ねらい／メカの 体）・ねらわれの しるし・コマンド「アルゴルにたのむ」→ どのカード？（1回で 決定）・コマンドの 行き先', () => withOld(OLD11C, () => {
+test('がめん: 上の 窓（カード: うら向き・おもて・次・食べた・ほうき星の ねらい／メカの 体）・ねらわれの しるし・コマンド「アルゴルにたのむ」→ どのカード？（1回で 決定）・コマンドの 行き先', () => withOld(OLD11C, () => {
   const allies = [{ id: 'a0', name: 'ソラ', alive: true, abilities: [TANOMU] }, { id: 'a1', name: 'ミナ', alive: true }];
   const ace = {
     species: C11C_ACE, alive: true, eatOk11c: 1, guards11c: 2,
@@ -690,7 +690,7 @@ test('がめん: 上の まど（カード: うら向き・おもて・次・食
   const top = c11cHtml([ace, { species: C11C_GUARD, alive: true }, { species: C11C_GUARD, alive: false, back11c: 2 }], allies, 'a0');
   for (const w of ['隊長のカード', 'うら向き', 'ほうき星', '→ミナ', '食べた', 'class="c11c-card back next"', 'c11c-card used', 'もどるまで、あと2', 'アルゴル：食べられる']) assert.ok(top.html.includes(w), w);
   assert.ok(top.cls.includes('warn'), 'こわい カードが 見える');
-  assert.ok(c11cHtml([{ ...ace, c11cDown: 1 }], allies).html.includes('ちらばった'));
+  assert.ok(c11cHtml([{ ...ace, c11cDown: 1 }], allies).html.includes('散らばった'));
   // メカの まど
   const parts = [{ species: C11C_HEAD, role11c: 'head', alive: true, fix11c: 1 }, { species: C11C_ARM, role11c: 'arm', alive: false }, { species: C11C_LEG, role11c: 'leg', alive: true }];
   const mt = c11cHtml(parts, allies, 'a0');
@@ -701,7 +701,7 @@ test('がめん: 上の まど（カード: うら向き・おもて・次・食
   const banners = [];
   const sc2 = { banner: (t) => banners.push(t), _c11cBn: true, enemies: () => [ace], game: { audio: { sfx() {} } } };
   for (const e of [{ c11cEat: { ok: true, suit: 'comet', no: 2 } }, { c11cEat: { ok: false, why: 'full' } }, { c11cFlip: { suit: 'moon' } }, { c11cLay: { n: 4, up: false } }, { c11cBack: {} }, { c11cOut: { left: 0 } }, { c11cMechaDown: {} }, { c11cBreak: { role: 'head' } }, { c11cFix: {} }, { c11cFixUp: {} }, { c11cRocketUp: { aim: 'a1' } }, { c11cRocket: { guard: true } }, { c11cTwin: {} }, { c11cDown: {} }]) c11cPresent(sc2, e);
-  for (const w of ['ほうき星のカードを食べた', 'おなかいっぱい', '月のカード', 'ならんだ', 'もどってきた', 'へいたいを、ぜんぶたおした', 'ばらばら', 'あたまをこわした', 'なおってしまった', 'なおそうと', 'ぐるぐる', 'こらえた', '二人の光', 'ちらばった']) assert.ok(banners.some((t) => t.includes(w)), w);
+  for (const w of ['ほうき星のカードを食べた', 'おなかいっぱい', '月のカード', 'ならんだ', 'もどってきた', '兵隊を、全部倒した', 'ばらばら', '頭をこわした', 'なおってしまった', 'なおそうと', 'ぐるぐる', 'こらえた', '二人の光', '散らばった']) assert.ok(banners.some((t) => t.includes(w)), w);
   // ねらわれの しるし
   const kids = [];
   const parent = { querySelector: () => kids[0] || null };
@@ -728,7 +728,7 @@ test('がめん: 上の まど（カード: うら向き・おもて・次・食
   assert.equal(c11cCmdPick(sc, allies[0], 'c11ceat'), true);
   assert.ok(menu.title.includes('どのカード'));
   assert.ok(!menu.tapConfirm, '1回で 決定');
-  assert.deepEqual(menu.list.map((x) => x.value), [1, 2], 'のこって いる カードだけ（めくった・食べた カードは 出ない）');
+  assert.deepEqual(menu.list.map((x) => x.value), [1, 2], '残って いる カードだけ（めくった・食べた カードは 出ない）');
   assert.ok(menu.list[0].label.includes('次にめくる') && menu.list[0].label.includes('うら向き') && menu.list[1].label.includes('ほうき星'));
   menu.pick(menu.list[1]);
   assert.deepEqual(sent, [{ type: 'ability', id: TANOMU, choice: 2 }]);
@@ -736,7 +736,7 @@ test('がめん: 上の まど（カード: うら向き・おもて・次・食
   // コマンドの 行き先（battle.js → c8r → c9a → c9b → c11c）
   const route = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.ok(/case 'c11bcall': case 'c11ceat':[^\n]*return c8rCmdPick\(this, a, it\.value\)/.test(route), 'battle.js の 行き先（c11bcall の すぐ あと）');
-  assert.ok(route.includes("case 'c10bring': case 'c10cmove': return c8rCmdPick"), '前の 行の ならびは そのまま');
+  assert.ok(route.includes("case 'c10bring': case 'c10cmove': return c8rCmdPick"), '前の 行の 並びは そのまま');
   for (const f of ['battle-c8r.js', 'battle-c9a.js']) assert.ok(readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8').includes("value === 'c11ceat'"), f);
   assert.ok(readFileSync(new URL('../public/js/client/battle-c9b.js', import.meta.url), 'utf8').includes("if (value === 'c11ceat') return c11cCmdPick(scene, a, value);"));
   // 画面へ: うら向きの マークは 出さない

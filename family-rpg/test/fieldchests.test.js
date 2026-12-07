@@ -21,7 +21,7 @@ test('宝箱の 中みは ちいきごとに あって、全部 ある 品物', 
   }
   assert.equal(chestVanishes(MAPS.overworld), true);
   assert.equal(chestVanishes(MAPS.sea), true);
-  assert.equal(chestVanishes(MAPS.cave_b1), false, '洞窟の 宝箱は のこる');
+  assert.equal(chestVanishes(MAPS.cave_b1), false, '洞窟の 宝箱は 残る');
 });
 
 async function hero(seed = 4) {
@@ -34,7 +34,7 @@ async function hero(seed = 4) {
   return { world, bot, c: world.data.characters[bot.char.id] };
 }
 
-test('フィールドに ランダムな 宝箱が 出る（町の そと・はなれて・歩ける 地面）', async () => {
+test('フィールドに ランダムな 宝箱が 出る（町の そと・離れて・歩ける 地面）', async () => {
   const { world } = await hero();
   await tickN(world, 2);
   const ms = mapState(world, 'overworld');
@@ -72,7 +72,7 @@ test('ランダムな 宝箱を 開けると きえて、しばらくすると �
   assert.equal(ms.fchests.size, n + 1, 'また 出た');
 });
 
-test('地図に ある フィールドの 宝箱は 開けたら きえる（洞窟の 宝箱は 空っぽで のこる）', async () => {
+test('地図に ある フィールドの 宝箱は 開けたら きえる（洞窟の 宝箱は 空っぽで 残る）', async () => {
   const { world, bot, c } = await hero();
   const ow = MAPS.overworld.chests.find((x) => x.id === 'ow_hill');
   bot.s.x = ow.x + 0.5;
@@ -94,10 +94,10 @@ test('地図に ある フィールドの 宝箱は 開けたら きえる（洞
   const b2 = said().length;
   bot.send({ t: 'interact', kind: 'tile', x: 9.5, y: 13.5 });
   await bot.settle();
-  assert.ok(said().slice(b2).some((t) => /空っぽ/.test(t)), '洞窟の 宝箱は 空っぽで のこる');
+  assert.ok(said().slice(b2).some((t) => /空っぽ/.test(t)), '洞窟の 宝箱は 空っぽで 残る');
 });
 
-test('きらきらは 足元や ななめでも ひろえる（ひろった ものは 邪魔に ならない）', async () => {
+test('きらきらは 足元や ななめでも 拾える（拾った ものは 邪魔に ならない）', async () => {
   const { world, bot, c } = await hero();
   const sps = MAPS.overworld.sparkles.filter((x) => !x.medal);
   const sp = sps[0];
@@ -107,7 +107,7 @@ test('きらきらは 足元や ななめでも ひろえる（ひろった も�
   bot.s.y = sp.y + 0.5;
   bot.send({ t: 'interact', kind: 'tile', x: sp.x + 0.5, y: sp.y - 0.5 });
   await bot.settle();
-  assert.ok(c.sparkles?.[sp.id], '足元の きらきらを ひろった');
+  assert.ok(c.sparkles?.[sp.id], '足元の きらきらを 拾った');
   assert.equal(c.items.reduce((s, e) => s + e.n, 0), n0 + 1);
   // ななめ前
   const sp2 = sps[1];

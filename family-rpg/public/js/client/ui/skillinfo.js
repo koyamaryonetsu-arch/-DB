@@ -32,7 +32,7 @@ const pct = (x) => `${Math.round(x * 100)}%`;
 //   基本職 … 攻撃力1.3倍・3回行動のあいだ ／ 伝説 … 攻撃力1.8倍（2段階）・5回行動のあいだ
 function tierText(m, tm, acts = true) {
   const st = tm.stages >= 2 ? `${num(stackMult(m, tm.stages))}倍（${tm.stages}段階）` : `${num(m)}倍`;
-  return acts ? `${st}・${tm.acts}回行動のあいだ` : `${st}（${tm.acts}回行動）`;
+  return acts ? `${st}・${tm.acts}回行動の間` : `${st}（${tm.acts}回行動）`;
 }
 
 // 1つの 効果の 威力の 目安（pm: 職業レベル・転職の ペナルティを かけた 威力の 倍率。lv: 技の レベル〈じわじわ回復の 回数〉。道具は 0）
@@ -45,7 +45,7 @@ function partText(e, pm, lv = 0, st = null, tm = TIER_MODS[0]) {
       const m = (e.mult ?? 1) * pm;
       const hits = e.hits > 1 ? `×${e.hits}回${e.random ? '（ランダム）' : ''}` : '';
       const extra = [e.ignoreDef ? `守りを${pct(e.ignoreDef)}むし` : '', e.status ? `${STATUS[e.status.status] || ''}（${pct(e.status.chance ?? 1)}）` : '', e.debuff ? `${STAT[e.debuff.stat] || ''}${tierText(e.debuff.mult, tm, false)}` : ''].filter(Boolean).join('・');
-      return `ふつうの攻撃の約${num(m)}倍${hits}${extra ? `・${extra}` : ''}`;
+      return `普通の攻撃の約${num(m)}倍${hits}${extra ? `・${extra}` : ''}`;
     }
     case 'magic':
       if (st) return `${nowText(e, pm, st)}${e.status ? `・${STATUS[e.status.status] || ''}` : ''}`;
@@ -61,7 +61,7 @@ function partText(e, pm, lv = 0, st = null, tm = TIER_MODS[0]) {
     case 'buff': {
       const st = (e.stats || [e.stat]).map((s) => STAT[s] || s).join('・');
       const foe = e.target === 'enemy' || e.target === 'enemies' ? '敵の' : '';
-      if (e.add) return `${foe}${st}+${pct(Math.min(0.6, e.add * tm.stages))}${tm.stages >= 2 ? `（${tm.stages}段階）` : ''}・${tm.acts}回行動のあいだ`;
+      if (e.add) return `${foe}${st}+${pct(Math.min(0.6, e.add * tm.stages))}${tm.stages >= 2 ? `（${tm.stages}段階）` : ''}・${tm.acts}回行動の間`;
       return `${foe}${st}${tierText(e.mult, tm)}`;
     }
     case 'debuff': return `敵の${(e.stats || [e.stat]).map((s) => STAT[s] || s).join('・')}${tierText(e.mult, tm)}${e.chance ? `（${pct(e.chance)}）` : ''}`;
@@ -69,11 +69,11 @@ function partText(e, pm, lv = 0, st = null, tm = TIER_MODS[0]) {
     case 'atbSet': return `敵の動きを止める（${pct(e.chance ?? 1)}）`;
     case 'cure': return `${(e.statuses || []).map((s) => STATUS[s] || s).join('・')}を治す`;
     case 'revive': return `生き返らせる（HP${pct(Math.min(1, (e.hpRatio || 0.25) * tm.healMul))}）`;
-    case 'reviveAll': return 'たおれた味方みんなを生き返らせる';
+    case 'reviveAll': return '倒れた味方みんなを生き返らせる';
     case 'charge': return `次の攻撃が${num(e.mult)}倍`;
-    case 'drainHp': return `ふつうの攻撃の約${num((e.mult ?? 1) * pm)}倍・HPをすいとる`;
-    case 'drainMp': return `MPを${range(e.amount)}すいとる`;
-    case 'cover': return `味方をかばう・${TIER_MODS[0].acts}回行動のあいだ${e.defMult ? `（守備力${num(e.defMult)}倍）` : ''}`;
+    case 'drainHp': return `普通の攻撃の約${num((e.mult ?? 1) * pm)}倍・HPを吸い取る`;
+    case 'drainMp': return `MPを${range(e.amount)}吸い取る`;
+    case 'cover': return `味方をかばう・${TIER_MODS[0].acts}回行動の間${e.defMult ? `（守備力${num(e.defMult)}倍）` : ''}`;
     case 'steal': return `物をぬすむ（${pct(e.chance ?? 1)}）`;
     case 'dispel': return '敵の強化を消す';
     case 'escape': return '戦いからにげる';
@@ -205,7 +205,7 @@ export function favHint(text, touch = false, pad = false) {
 // 第71回: 戦いの 技の せつめいの ☆お気に入り ボタンの 下の ひとこと（どう おせば お気に入りに できるか）
 //   スマホ: 長おし / キーボード・ゲームパッド: Y（on: もう お気に入り → はずす）
 export function favKeyHint(touch = false, on = false) {
-  return `${touch ? '長おし' : 'Y'}：${on ? 'はずす' : 'お気に入り'}`;
+  return `${touch ? '長おし' : 'Y'}：${on ? '外す' : 'お気に入り'}`;
 }
 
 // 第111回 A班: 戦いの 技の 一覧の「オートで 使わない」の 印・せつめいの ボタンと、ボタンの 下の ひとこと（どう おせば 切りかわるか）

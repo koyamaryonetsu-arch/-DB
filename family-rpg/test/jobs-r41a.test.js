@@ -104,13 +104,13 @@ test('第41回 A の 職業: 京急の社長（京急の運転士の 上）・�
   assert.ok(readme.includes('京急の社長（京急の運転士＋ほかの超級職1つ）') && readme.includes('野球界の殿堂入り（二刀流スター＋ほかの超級職1つ）'), 'README');
 });
 
-test('第41回 A の 職業: なれる 順番（もとの 超級職を きわめると うわさ・ほかの 超級職も 1つ きわめると なれる）', () => {
+test('第41回 A の 職業: なれる 順番（もとの 超級職を 極めると うわさ・ほかの 超級職も 1つ 極めると なれる）', () => {
   for (const id of NEW) {
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
     const from = TREE[id][1];
-    assert.equal(jobKnown(c, id), false, `${id} は はじめ ひみつ`);
+    assert.equal(jobKnown(c, id), false, `${id} は はじめ 秘密`);
     master(c, from);
-    assert.equal(jobKnown(c, id), true, `${from} を きわめると うわさ`);
+    assert.equal(jobKnown(c, id), true, `${from} を 極めると うわさ`);
     assert.equal(jobUnlocked(c, id), false, 'ほかの 超級職も いる');
     master(c, 'archmage');
     assert.equal(jobUnlocked(c, id), true);
@@ -119,7 +119,7 @@ test('第41回 A の 職業: なれる 順番（もとの 超級職を きわめ
   }
 });
 
-test('第41回 A の 職業: 強さは 今の 伝説の職業の はんい（超級職より 上）・もとの 職業より 強い・社長は お金も ふえる', () => {
+test('第41回 A の 職業: 強さは 今の 伝説の職業の はんい（超級職より 上）・もとの 職業より 強い・社長は お金も 増える', () => {
   const sum = (j) => Object.values(JOBS[j].mods).reduce((a, b) => a + b, 0);
   const legends = LEGEND_ORDER.filter((j) => !NEW.includes(j)).map(sum);
   const sup = SUPER_ORDER.map(sum);
@@ -201,7 +201,7 @@ test('第41回 A の 技: 6こ・Lv10 が 一番 MP・看板の 技・攻撃技�
   assert.ok(ABILITIES.hall_of_fame_sig.effect.ignoreDef > 0 && ABILITIES.hall_of_fame_sig.effect.critBonus > 0);
 });
 
-test('第41回 A の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第41回 A の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -340,7 +340,7 @@ test('第41回 A の 絵: 2つの 職業（男女・4方向・はみ出さない
         assert.notEqual(key(paintHero({ body, style: 'short' }, job, undefined, dir, 0, 4)), key(paintHero({ body, style: 'short' }, from, undefined, dir, 0, 4)), `${job} は ${from} と ちがう え`);
       }
     }
-    assert.equal(masc33(job, false), null, '男の子も おなじ すがた');
+    assert.equal(masc33(job, false), null, '男の子も おなじ 姿');
   }
   const Lk = { cloth: '#3f7fd0', skin: 0 };
   // 京急の社長: こんの スーツ・赤い ベスト・赤い マント・白い 手ぶくろ・金の 時計の くさり・金の おびの ぼうし・赤い 電車の もけい

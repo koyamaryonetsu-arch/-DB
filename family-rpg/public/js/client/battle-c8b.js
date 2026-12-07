@@ -251,7 +251,7 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8bContract) {
     scene.c8bBound = ev.c8bContract.who;
-    scene.banner(`${nameOf(ev.c8bContract.who)}に、契約しょがはりついた…！炎でもやせ！`, 'danger');
+    scene.banner(`${nameOf(ev.c8bContract.who)}に、契約書がはりついた…！炎で燃やせ！`, 'danger');
   }
   if (ev.c8bDrain?.left === 0) {
     g.audio.sfx('warn');
@@ -265,7 +265,7 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   if (ev.c8bSoul) {
     scene.c8bBound = null;
     scene.shake?.(700, 7);
-    scene.banner(`${nameOf(ev.c8bSoul.who)}のたましいが、とられてしまった…！`, 'danger');
+    scene.banner(`${nameOf(ev.c8bSoul.who)}の魂が、とられてしまった…！`, 'danger');
   }
   if (ev.c8bFlicker) {
     g.audio.sfx('warn');
@@ -274,15 +274,15 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   if (ev.c8bAnger) {
     scene.c8bBound = null;
     scene.shake?.(1000, 10);
-    scene.banner('ハデロスがおこった！赤い炎…弱点がかわった！', 'danger');
+    scene.banner('ハデロスがおこった！赤い炎…弱点が変わった！', 'danger');
   }
   if (ev.c8bEruptLeft?.left === 2) {
     g.audio.sfx('warn');
-    scene.banner('！もうすぐ、よみの大噴火…今のうちに氷で頭をひやせ！', 'danger');
+    scene.banner('！もうすぐ、よみの大噴火…今のうちに氷で頭を冷やせ！', 'danger');
   }
   if (ev.c8bEruptLeft?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に、よみの大噴火…！氷で頭をひやせ！', 'danger');
+    scene.banner('！次に、よみの大噴火…！氷で頭を冷やせ！', 'danger');
   }
   if (ev.c8bErupt) {
     scene.shake?.(1000, 10);

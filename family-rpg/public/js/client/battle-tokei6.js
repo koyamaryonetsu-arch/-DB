@@ -231,10 +231,10 @@ export function tokei6Draw(scene, x, m, c, px, py, w, h, base) {
 
 // ───────────── イベントを 見せる とき（client/battle-ch6.js の ch6Present から）─────────────
 const STAGE_BANNER = {
-  sand: '砂時計があらわれた！大砂流の前触れに、氷を当てよう！',
+  sand: '砂時計が現れた！大砂流の前触れに、氷を当てよう！',
   gear: '大歯車が回り始めた！時を覚えたら、雷を2回！',
   pend: '大きなふりこがゆれ始めた！ねらわれたら、身を守れ！',
-  bell: '大きなかねがあらわれた！鳴る前に、身を守れ！',
+  bell: '大きなかねが現れた！鳴る前に、身を守れ！',
 };
 export function tokei6Present(scene, ev, fx, anim, actor) {
   const g = scene.game;
@@ -252,7 +252,7 @@ export function tokei6Present(scene, ev, fx, anim, actor) {
     if (hand === max - 1) {
       g.audio.sfx('warn');
       scene.banner('！針が11時！次に時の大ほうかい！歯車をこわすか、身を守れ！', 'danger');
-    } else if (hand === max - 2) scene.banner('！針が10時をこえた！歯車をこわせば、針がもどる！', 'danger');
+    } else if (hand === max - 2) scene.banner('！針が10時を越えた！歯車をこわせば、針がもどる！', 'danger');
   }
   if (ev.zenBack) {
     g.audio.sfx('crit');

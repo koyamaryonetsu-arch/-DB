@@ -52,7 +52,7 @@ const parts = (e) => (e?.type === 'multi' ? e.parts || [] : e ? [e] : []);
 // ───────────── データ ─────────────
 test('第98回 K3: 2つの きずなの職業（tier 4・req 2つ・幻の はんい・K1班の 2つの あと・1つ 1ファイル）', () => {
   assert.deepEqual(KIZUNA_IDS.slice(4, 6), NEW, 'K1班・K2班の 4つの あと');
-  assert.deepEqual(PHANTOM_ORDER.slice(20, 22), NEW, '前の 20この あと（K2班の 2つの うしろ）（掲示板の しるしの 番号は かわらない）');
+  assert.deepEqual(PHANTOM_ORDER.slice(20, 22), NEW, '前の 20この あと（K2班の 2つの 後ろ）（掲示板の しるしの 番号は 変わらない）');
   for (const id of NEW) {
     const j = JOBS[id];
     assert.equal(kizunaOf(id).job, j);
@@ -80,7 +80,7 @@ test('第98回 K3: 2つの きずなの職業（tier 4・req 2つ・幻の は�
   assert.equal(JOBS.pta_kaichou.name, '伝説のPTA会長');
 });
 
-test('第98回 K3: 親は 新しい 系統の 伝説 ＋ もとからの 流れの 一番 上（データで たしかめる）', () => {
+test('第98回 K3: 親は 新しい 系統の 伝説 ＋ もとからの 流れの 一番 上（データで 確かめる）', () => {
   const nextOf = (p) => ALL_JOBS.filter((x) => (JOBS[x].tier || 0) < 4 && (JOBS[x].req || []).includes(p));
   for (const id of NEW) {
     const [a, b] = REQ[id];
@@ -104,7 +104,7 @@ test('第98回 K3: 親は 新しい 系統の 伝説 ＋ もとからの 流れ�
   assert.ok(jobAncestry('jigoku_sensei').has('nube') && jobAncestry('hoshin_gunshi').has('taikobo'));
 });
 
-test('第98回 K3: なり方の 条件（今 ある タグと 数だけ・2つ きわめて 条件を みたすと なれる）', () => {
+test('第98回 K3: なり方の 条件（今 ある タグと 数だけ・2つ 極めて 条件を みたすと なれる）', () => {
   assert.ok(PHANTOM_TAGS.length >= 23);
   assert.deepEqual(PHANTOM_TAGS.slice(0, 23), ['gomu', 'thunderSpell', 'kame', 'hinokami', 'ninjutsu', 'support', 'deduce', 'healSpell', 'attackSpell',
     'sword', 'debuff', 'train', 'pitch', 'sun', 'rain', 'thunder', 'fist', 'counter', 'sakusen', 'kabau', 'yokai', 'bolt', 'karyu']);
@@ -194,7 +194,7 @@ function measure(id) {
   return { st, sk };
 }
 
-test('第98回 K3: 看板の きまり（一番 強い・同じ 形の 技の 1.1倍 以上・今の 幻の 一番 強い 技を こえない・MP は 4回 以上）', () => {
+test('第98回 K3: 看板の 決まり（一番 強い・同じ 形の 技の 1.1倍 以上・今の 幻の 一番 強い 技を 越えない・MP は 4回 以上）', () => {
   const oldTop = Math.max(...PHANTOM_ORDER.slice(0, 16).map((id) => Math.max(...measure(id).sk.map((s) => s.e))));
   for (const id of NEW) {
     const { st, sk } = measure(id);
@@ -227,7 +227,7 @@ const use = (b, u, id, extra = {}) => {
   return ev;
 };
 
-test('第98回 K3: 名さいしょうの 作戦（攻め・守り・速攻を 25%）・大会議（敵の 番が おくれる・封神計画が 5回・仲間が すぐ 動く）・ながーい会議', () => {
+test('第98回 K3: 名さいしょうの 作戦（攻め・守り・速攻を 25%）・大会議（敵の 番が 遅れる・封神計画が 5回・仲間が すぐ 動く）・ながーい会議', () => {
   const me = mk('kuni_saishou');
   const pals = [mk('pta_kaichou'), Object.assign(mk('pta_kaichou'), { id: 'p2' })];
   const b = new Battle({ rng: makeRng(4), allies: [{ char: me }, ...pals.map((char) => ({ char }))], enemies: ['rockman', 'rockman'], canFlee: false });
@@ -244,7 +244,7 @@ test('第98回 K3: 名さいしょうの 作戦（攻め・守り・速攻を 25
   assert.equal(planPct(p), 0.5);
   assert.ok(ev.results.filter((r) => b.enemies.some((e) => e.id === r.id) && r.dmg > 0).length >= 2, '敵全体に ダメージ');
   assert.ok(b.allies.slice(1).every((x) => x.atb === 100), '仲間が すぐ 動ける');
-  assert.ok(b.enemies.some((e) => e.atb < 90), '番が おくれる 敵が いる');
+  assert.ok(b.enemies.some((e) => e.atb < 90), '番が 遅れる 敵が いる');
   // 作戦を 立てる（メニューで えらんだ 作戦。速攻も）
   use(b, u, 'msj_sakusen', { sakusen: 'sokkou' });
   assert.equal(activePlan(b, 'ally').kind, 'sokkou');

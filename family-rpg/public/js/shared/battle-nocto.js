@@ -67,7 +67,7 @@ function mimic(b, m, lines) {
   m.tactics = 'aggressive';
   m.autoOff = [];
   t.nsMimicked = true;
-  lines.push(`${m.name}は、${t.name}のすがたと職業をまねた！`, `（${t.name}の攻撃は、見切られてしまいそうだ…！）`);
+  lines.push(`${m.name}は、${t.name}の姿と職業をまねた！`, `（${t.name}の攻撃は、見切られてしまいそうだ…！）`);
   return t;
 }
 
@@ -145,7 +145,7 @@ function bondBreak(b, c, ev) {
   ev.fx = { type: 'ability', anim: 'ns_bond_break', actor: c.id, targets: targets.map((t) => t.id), side: 'enemy' };
   for (const t of targets) b.physHit(c, t, { mult: conf.mult ?? 1.25, ignoreDef: conf.ignoreDef ?? 0.3 }, ev, 'phys');
   if (broke && c.alive) {
-    ev.lines.push(`${c.name}は、くだいたきずなの力をすいとった！`);
+    ev.lines.push(`${c.name}は、くだいたきずなの力を吸い取った！`);
     b.applyBuff(c, c, { stat: 'atk', mult: conf.buff ?? 1.2 }, ev);
   }
   ev.warn = true;

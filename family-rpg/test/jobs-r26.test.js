@@ -34,7 +34,7 @@ const TREE = [
   ['black_org', '黒の組織', 2, ['assassin']],
   ['esper', '超能力者', 1, ['mage', 'schoolkid']],
   ['shonen_tantei', '少年探偵団', 0],
-  ['oshiri_tantei', 'おしり探偵', 1, ['shonen_tantei']],
+  ['oshiri_tantei', 'おしりたんてい', 1, ['shonen_tantei']],
   ['meitantei', '名探偵', 2, ['oshiri_tantei']], // 第64回: 超級職に
   ['creator', 'クリエイター', 1, ['parttimer', 'priest']],
   ['neko_robot', 'ネコ型ロボット', 0],
@@ -82,9 +82,9 @@ test('第26回の 職業: 職業の 木（id・名前・ランク・なる じ�
     assert.equal(j.id, id);
     assert.equal(j.name, name, `${id} の 名前`);
     assert.equal(tierOf(id), tier, `${id} の ランク`);
-    assert.ok(ORDERS[tier].includes(id), `${id} は ${['基本職', '上級職', '超級職', '伝説の職業'][tier]}の ならびに いる`);
+    assert.ok(ORDERS[tier].includes(id), `${id} は ${['基本職', '上級職', '超級職', '伝説の職業'][tier]}の 並びに いる`);
     if (req) assert.deepEqual(j.req, req, `${id} の じょうけん`);
-    else assert.equal(j.req, undefined, `${id} は はじめから なれる`);
+    else assert.equal(j.req, undefined, `${id} は 初めから なれる`);
     assert.equal(j.reqSuper, reqSuper, `${id} の reqSuper`);
     assert.equal(ALL_JOBS.filter((x) => x === id).length, 1);
     if (tier >= 2) assert.ok(JOB_HINTS[id], `${id} の 神殿の うわさ`);
@@ -92,22 +92,22 @@ test('第26回の 職業: 職業の 木（id・名前・ランク・なる じ�
   assert.match(jobReqText('rakuten_cardman'), /会社員Lv10＋旅芸人Lv10/);
   assert.match(jobReqText('hinokami'), /炎柱Lv10＋ほかの超級職1つLv10/);
   assert.match(jobReqText('hokage'), /木の葉の忍びLv10＋ほかの超級職1つLv10/);
-  assert.match(jobReqText('meitantei'), /おしり探偵Lv10/);
+  assert.match(jobReqText('meitantei'), /おしりたんていLv10/);
 });
 
-test('第26回の 職業: なれる 順番（基本職は はじめから・上級職・超級職・伝説）', () => {
+test('第26回の 職業: なれる 順番（基本職は 初めから・上級職・超級職・伝説）', () => {
   // 基本職: はじめから えらべる
   for (const j of ['spy', 'shonen_tantei', 'neko_robot', 'kappa']) {
     const c = newCharacter({ id: j, name: 'テスト', job: j });
-    assert.equal(c.job, j, `${j} は はじめから`);
+    assert.equal(c.job, j, `${j} は 初めから`);
   }
   // 少年探てい団 → おしり探てい → 名探てい（第64回: 名探ていは 超級職）
   const t = newCharacter({ id: 't', name: 'コナ', job: 'shonen_tantei' });
   assert.equal(jobUnlocked(t, 'oshiri_tantei'), false);
   master(t, 'shonen_tantei');
   assert.equal(jobUnlocked(t, 'oshiri_tantei'), true);
-  assert.equal(jobUnlocked(t, 'meitantei'), false, 'おしり探偵を きわめないと なれない');
-  assert.equal(jobKnown(t, 'meitantei'), false, '超級職なので おしり探偵を きわめるまで 秘密');
+  assert.equal(jobUnlocked(t, 'meitantei'), false, 'おしりたんていを 極めないと なれない');
+  assert.equal(jobKnown(t, 'meitantei'), false, '超級職なので おしりたんていを 極めるまで 秘密');
   master(t, 'oshiri_tantei');
   assert.equal(jobKnown(t, 'meitantei'), true);
   assert.equal(jobUnlocked(t, 'meitantei'), true);
@@ -131,7 +131,7 @@ test('第26回の 職業: なれる 順番（基本職は はじめから・上�
   master(k, 'warrior', 'monk');
   assert.equal(jobUnlocked(k, 'kisatsu'), true);
   master(k, 'kisatsu', 'enbashira');
-  assert.equal(jobKnown(k, 'hinokami'), true, '炎柱を きわめると うわさ');
+  assert.equal(jobKnown(k, 'hinokami'), true, '炎柱を 極めると うわさ');
   assert.equal(jobUnlocked(k, 'hinokami'), false, '炎柱だけでは まだ');
   master(k, 'kinniku_kappa');
   assert.equal(jobUnlocked(k, 'hinokami'), true, 'ほかの 超級職 1つで なれる');
@@ -250,7 +250,7 @@ test('第26回の 職業: 補助の 強さは ランクの 上限まで・敵を
   }
 });
 
-test('ポイントバック（楽天カード！）: 当てた 敵の お金が、たおさなくても もらえる', () => {
+test('ポイントバック（楽天カード！）: 当てた 敵の お金が、倒さなくても もらえる', () => {
   const got = [];
   const hooks = { gainGold: (actor, species, mult) => { const g = Math.round((MONSTERS[species]?.gold || 0) * mult); got.push([actor.id, species, mult]); return g; } };
   const { b, me } = setup('rakuten_cardman', ['rockman', 'rockman'], { hooks });
@@ -273,7 +273,7 @@ test('ポイントバック（楽天カード！）: 当てた 敵の お金が�
   assert.equal(got.length, 0);
   // オートの 仲間も ふつうの 攻撃技として 使う
   assert.equal(prim(ABILITIES.rakuten_cardman_sig).type, 'phys');
-  assert.equal(JOBS.rakuten_cardman.passive.gold, 1.2, '戦いで 手に入る お金も ふえる');
+  assert.equal(JOBS.rakuten_cardman.passive.gold, 1.2, '戦いで 手に入る お金も 増える');
 });
 
 test('推理（deduce）: 敵の 一番の 弱点の 属性で 攻撃する（弱点が なければ 属性なし）', () => {
@@ -310,7 +310,7 @@ test('推理（deduce）: 敵の 一番の 弱点の 属性で 攻撃する（�
   assert.equal(abilityRole(ABILITIES.tn_suiri), 'dmg', '推理は 攻撃技');
 });
 
-test('オートの 仲間: 推理は 弱点の ある 敵に 使う・運しだいの 技（ひみつ道具・あたまの花）も 使う・一撃必殺', () => {
+test('オートの 仲間: 推理は 弱点の ある 敵に 使う・運しだいの 技（ひみつ道具・頭の花）も 使う・一撃必殺', () => {
   // 推理: 弱点を つける 敵には ふつうの 攻撃より 推理
   let used = 0;
   for (let seed = 1; seed <= 20; seed++) {
@@ -344,7 +344,7 @@ test('オートの 仲間: 推理は 弱点の ある 敵に 使う・運しだ�
     s.me.tactics = 'aggressive';
     if (decideAlly(s.b, s.me).id === 'hanakappa_sig') hana++;
   }
-  assert.ok(hana >= 10, `あたまの花 ${hana}/20`);
+  assert.ok(hana >= 10, `頭の花 ${hana}/20`);
   // 殺し屋の 一撃必殺（destroy）: かたい 敵には 使う
   let kill = 0;
   for (let seed = 1; seed <= 20; seed++) {
@@ -399,10 +399,10 @@ test('一撃必殺・運しだいの 技・APTX4869・地球破壊爆弾', () =>
   bomb.mate.hp = 5;
   use(bomb.b, bomb.me, 'dr_bakudan');
   assert.ok(bomb.b.enemies[0].hp < 99999);
-  assert.ok(bomb.mate.alive && bomb.mate.hp >= 1, '仲間は たおれない');
+  assert.ok(bomb.mate.alive && bomb.mate.hp >= 1, '仲間は 倒れない');
 });
 
-test('第26回の 職業の 技は 全部 たたかいで 使える', () => {
+test('第26回の 職業の 技は 全部 戦いで 使える', () => {
   let used = 0;
   for (const jid of NEW) {
     const prep = (c) => {
@@ -430,7 +430,7 @@ test('第26回の 職業の 技は 全部 たたかいで 使える', () => {
   assert.ok(used >= 110, `使った 技 ${used}`);
 });
 
-test('はじめの 装備（スパイ・少年探偵団・ネコ型ロボット・カッパ）と 新しい 道具', () => {
+test('初めの 装備（スパイ・少年探偵団・ネコ型ロボット・カッパ）と 新しい 道具', () => {
   const want = {
     spy: { weapon: 'bronze_knife', head: 'spy_glasses' },
     shonen_tantei: { weapon: 'mushimegane' },

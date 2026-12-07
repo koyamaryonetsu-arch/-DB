@@ -44,7 +44,7 @@ function fight(chars, enemies = ['pururin', 'pururin', 'rockman'], seed = 88, bo
   return b;
 }
 
-test('G18: 品の 数（はなかっぱ 11・おしり探偵 10・暴れん坊将軍 7・3年B組 7）。作品・読みがな・名前が かぶらない', () => {
+test('G18: 品の 数（はなかっぱ 11・おしりたんてい 10・暴れん坊将軍 7・3年B組 7）。作品・読みがな・名前が かぶらない', () => {
   const want = { hanakappa: 11, oshiri: 10, abarenbo: 7, class3b: 7 };
   for (const [w, n] of Object.entries(want)) assert.equal(ids(w).length, n, w);
   assert.equal(Object.keys(ITEMS_R88_KIDS).length, 21);
@@ -74,7 +74,7 @@ test('G18: 品の 数（はなかっぱ 11・おしり探偵 10・暴れん坊�
   }
   for (const n of ['にんにく', 'かいとうのマント', '出席ぼ', 'ひまわりの花', 'ミカン']) assert.ok(!names.includes(n), n);
   assert.ok(!names.some((x) => x.includes('ミカン')), 'くさったミカンは 作らない');
-  assert.ok(names.includes('ムキムキにんにく') && names.includes('かいとうUのマント') && names.includes('3年B組の出席ぼ'));
+  assert.ok(names.includes('ムキムキにんにく') && names.includes('怪盗Uのマント') && names.includes('3年B組の出席ぼ'));
 });
 
 test('G18: 今 ある 品（カッパのお皿・熱血先生のジャージ・指し棒）は 作品の 品として 数える。チョークは 鋼の錬金術師の まま', () => {
@@ -137,7 +137,7 @@ test('G18: 名探偵のスーツの「使う」… しつれい、こかせて�
   assert.equal(a.effect.status, 'sleep');
   assert.ok(a.hidden && a.mp === 0 && !a.job);
   assert.equal(a.anim, 'r88_oshiri');
-  assert.notEqual(a.name, ABILITIES.oshiri_tantei_sig.name, 'おしり探偵の 技とは べつの 名前');
+  assert.notEqual(a.name, ABILITIES.oshiri_tantei_sig.name, 'おしりたんていの 技とは べつの 名前');
   assert.ok(canEquipChar(hero('oshiri_tantei'), 'r88_os_suit'));
   const c = hero('oshiri_tantei');
   c.equip.armor = 'r88_os_suit';
@@ -152,14 +152,14 @@ test('G18: 名探偵のスーツの「使う」… しつれい、こかせて�
   assert.ok(u.used, '1回');
   assert.ok(ev.lines.some((l) => l.includes('「しつれい、こかせていただきます」')), ev.lines.join('/'));
   assert.ok(b.enemies.filter((e) => e.status?.sleep).length >= 1, 'ねむる');
-  assert.ok(!b.enemies[2].status?.sleep, 'ちがう 種類の 敵には とどかない');
+  assert.ok(!b.enemies[2].status?.sleep, 'ちがう 種類の 敵には 届かない');
   // ほかの 品の 使う では いつもの「の力が、はなたれた！」
   const k = hero('kaito_kid');
   k.equip.acc = 'r88_kt_spray';
   const b2 = fight([k]);
   const ev2 = { lines: [], upd: [] };
   b2.perform(b2.allies[0], { type: 'item', id: `gear:${b2.allies[0].gearUses[0].slot}` }, ev2);
-  assert.ok(ev2.lines.some((l) => l.endsWith('の力が、はなたれた！')));
+  assert.ok(ev2.lines.some((l) => l.endsWith('の力が、放たれた！')));
   // えんしゅつ
   const fake = new Proxy({}, { get: () => () => undefined });
   assert.ok(R88_ANIMS.has('r88_oshiri'));
@@ -168,7 +168,7 @@ test('G18: 名探偵のスーツの「使う」… しつれい、こかせて�
   assert.deepEqual(ALL().filter((id) => ITEMS[id].use), ['r88_os_suit']);
 });
 
-test('G18: 将軍の名刀は マヒの力（みねうち）・め組のまといは 1グループに とどく', () => {
+test('G18: 将軍の名刀は マヒの力（みねうち）・め組のまといは 1グループに 届く', () => {
   assert.ok(ITEMS.r88_ab_meito.fx.some((f) => f.k === 'paralyze'));
   assert.equal(ITEMS.r88_ab_matoi.reach, 'group');
   for (const id of ['r88_ab_meito', 'r88_ab_matoi', 'r88_ab_shinobi', 'r88_ab_kinagashi']) assert.ok(canEquipChar(hero('abarenbo_shogun'), id), id);
@@ -176,7 +176,7 @@ test('G18: 将軍の名刀は マヒの力（みねうち）・め組のまと�
   assert.ok(canEquipChar(hero('oshiri_tantei'), 'r88_os_stick'));
 });
 
-test('G18: とびら 2まい（はなかっぱ・おしり探偵／暴れん坊将軍・3年B組。2作品の 品の 合計で 開く）と ライバル', () => {
+test('G18: とびら 2まい（はなかっぱ・おしりたんてい／暴れん坊将軍・3年B組。2作品の 品の 合計で 開く）と ライバル', () => {
   const dk = RIVAL_DOORS.find((d) => d.work === 'hanakappa');
   const dj = RIVAL_DOORS.find((d) => d.work === 'abarenbo');
   assert.ok(dk && dj);
@@ -193,7 +193,7 @@ test('G18: とびら 2まい（はなかっぱ・おしり探偵／暴れん坊�
   }
   const L = hallLayout();
   assert.ok(L.doors.some((d) => d.work === 'hanakappa') && L.doors.some((d) => d.work === 'abarenbo'));
-  assert.ok(MAPS.rival_hall.boards.some((b) => b.name === 'はなかっぱ・おしり探偵のとびら'));
+  assert.ok(MAPS.rival_hall.boards.some((b) => b.name === 'はなかっぱ・おしりたんていのとびら'));
   assert.ok(MAPS.rival_hall.boards.some((b) => b.name === '暴れん坊将軍・3年B組のとびら'));
   // 2作品の 品の 合計で 開く（カッパのお皿〈今 ある 品〉＋ おはぎ ＋ スイートポテト ＝ 3）
   const c = hero();
@@ -202,8 +202,8 @@ test('G18: とびら 2まい（はなかっぱ・おしり探偵／暴れん坊�
   assert.equal(doorOpen(c, 'hanakappa'), false);
   c.items.push({ id: 'r88_os_potato', n: 1 });
   assert.equal(doorOpen(c, 'hanakappa'), true);
-  assert.equal(rivalPaper(c, 'hanakappa').workName, 'はなかっぱ・おしり探偵');
-  assert.ok(rivalTrack(c).items.some((x) => x.name === 'はなかっぱ・おしり探偵のとびら'));
+  assert.equal(rivalPaper(c, 'hanakappa').workName, 'はなかっぱ・おしりたんてい');
+  assert.ok(rivalTrack(c).items.some((x) => x.name === 'はなかっぱ・おしりたんていのとびら'));
   const j = hero();
   j.items = [{ id: 'pointer_stick', n: 1 }, { id: 'nekketsu_jersey', n: 1 }, { id: 'r88_ab_kura', n: 1 }];
   assert.equal(doorOpen(j, 'abarenbo'), true);
@@ -225,7 +225,7 @@ test('G18: とびら 2まい（はなかっぱ・おしり探偵／暴れん坊�
     for (let i = 1; i < list.length; i++) assert.ok(list[i].lv >= list[i - 1].lv);
     for (const rv of list) {
       assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-      assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+      assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
       assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
       assert.ok(ABILITIES[`r88r_${rv.id}`], rv.id);
       for (const m of rv.members || [rv]) assert.ok(JOBS[m.job], `${rv.id}: ${m.job}`);
@@ -238,7 +238,7 @@ test('G18: とびら 2まい（はなかっぱ・おしり探偵／暴れん坊�
   assert.equal(FIXED_ENCOUNTERS[rivalEnc('cb_kinpachi')].bg, 'grass');
 });
 
-test('G18: ガチャガチャ（4作品が ならぶ。ライバル・伝説・生まれ変わりの 先・店の 品・試練の ごほうびは 出ない）', () => {
+test('G18: ガチャガチャ（4作品が 並ぶ。ライバル・伝説・生まれ変わりの 先・店の 品・試練の ごほうびは 出ない）', () => {
   const want = { hanakappa: 6, oshiri: 7, abarenbo: 3, class3b: 4 };
   for (const [w, n] of Object.entries(want)) {
     assert.ok(gachaWorks().includes(w), w);
@@ -256,7 +256,7 @@ test('G18: ガチャガチャ（4作品が ならぶ。ライバル・伝説・�
   }
 });
 
-test('G18: 試練の ごほうび（はなかっぱ → 頭のつぼみ・おしり探偵 → 紳士のステッキ・暴れん坊将軍 → 白い着流し・3年B組の担任 → 3年B組の出席ぼ）と はじめの 品', () => {
+test('G18: 試練の ごほうび（はなかっぱ → 頭のつぼみ・おしりたんてい → 紳士のステッキ・暴れん坊将軍 → 白い着流し・3年B組の担任 → 3年B組の出席ぼ）と 初めの 品', () => {
   const want = { hanakappa: 'r88_hk_tsubomi', oshiri_tantei: 'r88_os_stick', abarenbo_shogun: 'r88_ab_kinagashi', homeroom_3b: 'r88_3b_shusseki' };
   for (const [job, id] of Object.entries(want)) {
     assert.ok(JOBS[job], job);

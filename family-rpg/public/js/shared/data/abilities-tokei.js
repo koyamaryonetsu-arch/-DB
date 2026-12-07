@@ -6,14 +6,14 @@
 export const TOKEI_ABILITIES = {
   // ── ころがり歯車 ──
   m6t_cg_roll: {
-    name: '歯車ころがし', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45 }, cast: '{a}は、ごろごろところがって、{t}に体当たり！', anim: 'a6t_roll',
-    desc: 'ころがってぶつかり、1人に大きなダメージ。',
+    name: '歯車転がし', kind: 'monster', mp: 2, target: 'enemy',
+    effect: { type: 'phys', mult: 1.45 }, cast: '{a}は、ごろごろと転がって、{t}に体当たり！', anim: 'a6t_roll',
+    desc: '転がってぶつかり、1人に大きなダメージ。',
   },
   m6t_cg_spin: {
     name: 'ギアスピン', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'phys', mult: 0.7 }, cast: '{a}は、その場で、ギュイーンと回り出した！\n歯車のはが、みんなをけずる！', anim: 'a6t_spin',
-    desc: 'はげしく回って、敵みんなにダメージ。',
+    desc: '激しく回って、敵みんなにダメージ。',
   },
   m6t_cg_lock: {
     name: '歯車がっちり', kind: 'monster', target: 'self',
@@ -41,13 +41,13 @@ export const TOKEI_ABILITIES = {
   // ── キラー ──
   m6t_kl_rush: {
     name: 'まっすぐとっしん', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.5, acc: 1.1 }, cast: '{a}は、ゴオオッと音を立てて、{t}にまっすぐつっこんだ！', anim: 'a6t_rush',
-    desc: 'まっすぐつっこんで、1人にとても大きなダメージ。',
+    effect: { type: 'phys', mult: 1.5, acc: 1.1 }, cast: '{a}は、ゴオオッと音を立てて、{t}に真っ直ぐつっこんだ！', anim: 'a6t_rush',
+    desc: '真っ直ぐつっこんで、1人にとても大きなダメージ。',
   },
   m6t_kl_call: {
     name: 'たいほうのあいず', kind: 'monster', target: 'self',
     effect: { type: 'callHelp', species: 'killer' }, cast: '{a}は、うしろのたいほうに、あいずをおくった！\nドーン！', anim: 'none',
-    desc: 'たいほうから、仲間のキラーをよぶ。',
+    desc: '大砲から、仲間のキラーをよぶ。',
   },
 
   // ── カリヨン（中ボス。shared/battle-tokei.js）──
@@ -83,6 +83,6 @@ export const TOKEI_ABILITIES = {
   rn6_crest: {
     name: '紋章の光の剣', kana: 'もんしょうのひかりのけん', kind: 'skill', mp: 10, target: 'enemy', sword: true,
     effect: { type: 'phys', mult: 1.8, element: 'light' }, cast: '{a}の手の紋章が、まぶしく光った！\n「いくぞ…！」光の剣が、{t}を切りさく！', anim: 'a6t_crest',
-    desc: '紋章の光をやどした剣で、敵1体に光の大ダメージ。',
+    desc: '紋章の光を宿した剣で、敵1体に光の大ダメージ。',
   },
 };

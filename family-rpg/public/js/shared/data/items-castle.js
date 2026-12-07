@@ -27,9 +27,9 @@ const K = CASTLE_K;
 
 // ───── 素材（影の城の 魔物が 落とす。れん金で 使う）─────
 const MATS = {
-  cs_wind_feather: { name: '黒い風の羽', type: 'mat', price: 0, sell: 60, desc: '影の城の風の階でとれる、黒い羽。ふくと、つむじ風がおきる。' },
+  cs_wind_feather: { name: '黒い風の羽', type: 'mat', price: 0, sell: 60, desc: '影の城の風の階でとれる、黒い羽。ふくと、つむじ風が起きる。' },
   cs_ember_stone: { name: '影火の石', type: 'mat', price: 0, sell: 60, desc: '影の城の炎の階でとれる、むらさきの火がゆれる石。さわってもあつくない。' },
-  cs_black_pearl: { name: '黒真珠', type: 'mat', price: 0, sell: 65, desc: '影の城の水の階でとれる、黒く光るしんじゅ。のぞくと、自分のすがたがうつる。' },
+  cs_black_pearl: { name: '黒真珠', type: 'mat', price: 0, sell: 65, desc: '影の城の水の階でとれる、黒く光るしんじゅ。のぞくと、自分の姿がうつる。' },
 };
 
 // ───── 影の城の 宝箱（そこだけの 品。ぜんぶ ランク10 ＝★5・オレンジ）─────
@@ -49,19 +49,19 @@ const TREASURE = {
   // 5階（炎の階の 入口）
   cs_flame_shield: { ...S(K[5]), ...CASTLE, name: '炎よけのたて', bonus: { hp: 20 }, resist: { fire: 0.7 }, desc: '炎をはじく、赤い金のたて。炎に強い。' },
   // 6階（炎の柱）
-  cs_blackfire_dagger: { ...W('dagger', K[6]), ...CASTLE, name: '黒炎の短剣', bonus: { agi: 10 }, resist: { fire: 0.85 }, onHit: { status: 'blind', chance: 0.12 }, desc: '黒い炎がゆらめく短剣。ときどき敵にまぼろしを見せる。炎に少し強い。' },
+  cs_blackfire_dagger: { ...W('dagger', K[6]), ...CASTLE, name: '黒炎の短剣', bonus: { agi: 10 }, resist: { fire: 0.85 }, onHit: { status: 'blind', chance: 0.12 }, desc: '黒い炎がゆらめく短剣。時々敵にまぼろしを見せる。炎に少し強い。' },
   cs_phoenix_fan: { ...W('fan', K[6]), ...CASTLE, name: '不死鳥のおうぎ', bonus: { agi: 14, mag: 10 }, resist: { fire: 0.8 }, desc: '不死鳥の羽でできたおうぎ。炎に強い。' },
   // 7階（氷の像）
   cs_ember_gi: { ...A('gi', K[7]), ...CASTLE, name: 'ほむらの道着', bonus: { agi: 14, str: 6 }, resist: { fire: 0.8, ice: 0.85 }, desc: '炎の模様の道着。とても動きやすく、炎と氷に強い。' },
-  cs_candle_staff: { ...W('staff', K[7]), ...CASTLE, name: 'ともしびのつえ', bonus: { mag: 50, heal: 30 }, mpRegen: 1, resist: { dark: 0.85 }, desc: '先にやさしい火がともるつえ。行動するたびに、MPが少し回復する。闇に少し強い。' },
+  cs_candle_staff: { ...W('staff', K[7]), ...CASTLE, name: 'ともしびのつえ', bonus: { mag: 50, heal: 30 }, mpRegen: 1, resist: { dark: 0.85 }, desc: '先に優しい火がともるつえ。行動するたびに、MPが少し回復する。闇に少し強い。' },
   // 8階（炎の ふういんの とびら）
-  cs_blackfire_mail: { ...A('heavy', K[8]), ...CASTLE, name: '黒炎のよろい', bonus: { hp: 36, agi: -2 }, resist: { fire: 0.7, dark: 0.85 }, desc: '黒い炎をとじこめた、重いよろい。炎に強く、闇に少し強い。' },
-  cs_phoenix_ring: { ...C(), ...CASTLE, name: '火の鳥の指輪', bonus: { hp: 40, mag: 10, str: 6 }, resist: { fire: 0.6, ice: 0.8 }, desc: '火の鳥の羽をとじこめた指輪。だれでも装備でき、HPが上がり、炎と氷に強い。' },
+  cs_blackfire_mail: { ...A('heavy', K[8]), ...CASTLE, name: '黒炎のよろい', bonus: { hp: 36, agi: -2 }, resist: { fire: 0.7, dark: 0.85 }, desc: '黒い炎を閉じ込めた、重いよろい。炎に強く、闇に少し強い。' },
+  cs_phoenix_ring: { ...C(), ...CASTLE, name: '火の鳥の指輪', bonus: { hp: 40, mag: 10, str: 6 }, resist: { fire: 0.6, ice: 0.8 }, desc: '火の鳥の羽を閉じ込めた指輪。だれでも装備でき、HPが上がり、炎と氷に強い。' },
   // 9階（水の階の 入口）
-  cs_mirror_shield: { ...S(K[9]), ...CASTLE, name: '水鏡のたて', bonus: { hp: 24, mag: 6 }, resist: { ice: 0.75, bolt: 0.85 }, desc: '水鏡のように、すがたをうつすたて。氷に強く、雷に少し強い。' },
+  cs_mirror_shield: { ...S(K[9]), ...CASTLE, name: '水鏡のたて', bonus: { hp: 24, mag: 6 }, resist: { ice: 0.75, bolt: 0.85 }, desc: '水鏡のように、姿をうつすたて。氷に強く、雷に少し強い。' },
   // 10階（水の高さ）
-  cs_tide_spear: { ...W('spear', K[10]), ...CASTLE, name: '水かげのやり', bonus: { agi: 8, str: 6 }, resist: { ice: 0.85 }, desc: '水の中の影のように、すっとのびるやり。氷に少し強い。' },
-  cs_ripple_whip: { ...W('whip', K[10]), ...CASTLE, name: 'さざなみのムチ', bonus: { agi: 6 }, onHit: { status: 'sleep', chance: 0.12 }, desc: 'さざなみのようにしなるムチ。ときどき敵をねむらせる。' },
+  cs_tide_spear: { ...W('spear', K[10]), ...CASTLE, name: '水かげのやり', bonus: { agi: 8, str: 6 }, resist: { ice: 0.85 }, desc: '水の中の影のように、すっと伸びるやり。氷に少し強い。' },
+  cs_ripple_whip: { ...W('whip', K[10]), ...CASTLE, name: 'さざなみのムチ', bonus: { agi: 6 }, onHit: { status: 'sleep', chance: 0.12 }, desc: 'さざなみのようにしなるムチ。時々敵をねむらせる。' },
   // 11階（流れる 床）
   cs_pearl_robe: { ...A('robe', K[11]), ...CASTLE, name: '黒真珠のローブ', bonus: { mag: 18, heal: 18 }, resist: { ice: 0.8, sleep: 0.6 }, desc: '黒真珠をぬいつけたローブ。魔力が上がり、氷に強く、ねむりにくい。' },
   cs_tide_crown: { ...H(false, K[11]), ...CASTLE, name: '水の王のかんむり', bonus: { hp: 24, mag: 10, agi: 6 }, resist: { confuse: 0.5, ice: 0.85, water: 0.85 }, desc: '水の国の王がかぶっていたかんむり。だれでも装備でき、混乱に強い。氷と水にも少し強い。' },
@@ -76,17 +76,17 @@ const BOSS = {
   // ストルムのまぼろし: 嵐の 将軍の うでわの まぼろし（1人 1つの アクセサリー）
   ph_storm_bangle: {
     ...C(), rarity: 3, src: 'phantom', boss: 'phantom_storm', unique: true, name: '嵐のまぼろしの腕輪', bonus: { agi: 14, hp: 36, str: 8, def: 6 }, resist: { wind: 0.6, bolt: 0.8 },
-    desc: 'ストルムのまぼろしが消えたあとにのこった、嵐の腕輪。だれでも装備でき、素早さとHPと力が上がり、風と雷に強い。',
+    desc: 'ストルムのまぼろしが消えたあとに残った、嵐の腕輪。だれでも装備でき、素早さとHPと力が上がり、風と雷に強い。',
   },
   // イグニアのまぼろし: 炎の 魔女の イヤリングの まぼろし
   ph_ignia_earring: {
     ...C(), rarity: 3, src: 'phantom', boss: 'phantom_ignia', unique: true, name: '炎のまぼろしのイヤリング', bonus: { mag: 18, hp: 36, agi: 8, heal: 8 }, mpRegen: 1, resist: { fire: 0.6 },
-    desc: 'イグニアのまぼろしが消えたあとにのこった、炎のイヤリング。だれでも装備でき、魔力とHPが上がり、炎に強い。行動するたびにMPが少し回復する。',
+    desc: 'イグニアのまぼろしが消えたあとに残った、炎のイヤリング。だれでも装備でき、魔力とHPが上がり、炎に強い。行動するたびにMPが少し回復する。',
   },
   // モルガナのまぼろし: 水鏡の 魔人の ペンダントの まぼろし
   ph_morgana_pendant: {
     ...C(), rarity: 3, src: 'phantom', boss: 'phantom_morgana', unique: true, name: '水鏡のまぼろしのペンダント', bonus: { hp: 46, mag: 14, def: 12, agi: 10 }, resist: { ice: 0.7, fire: 0.8, confuse: 0.6 },
-    desc: 'モルガナのまぼろしが消えたあとにのこった、水鏡のペンダント。だれでも装備でき、HP・魔力・守り・素早さが上がり、氷と炎に強く、混乱しにくい。',
+    desc: 'モルガナのまぼろしが消えたあとに残った、水鏡のペンダント。だれでも装備でき、HP・魔力・守り・素早さが上がり、氷と炎に強く、混乱しにくい。',
   },
 };
 
@@ -94,7 +94,7 @@ const BOSS = {
 const ALCH = {
   cs_alch_sword: { ...W('sword', 1.22), src: 'alchemy', name: 'あけぼのの大地の剣', bonus: { str: 10, agi: 6 }, resist: { wind: 0.8, fire: 0.8, blast: 0.85 }, desc: '大地の剣に、黒い風の羽と影火の石の力をこめた剣。風と炎に強く、爆発に少し強い。' },
   cs_alch_mail: { ...A('heavy', 1.2), src: 'alchemy', name: '影火の岩盤よろい', bonus: { hp: 40, agi: -2 }, resist: { fire: 0.7, blast: 0.8, bolt: 0.85 }, desc: '岩盤のよろいを、影火の石できたえなおしたよろい。炎と爆発に強く、雷に少し強い。' },
-  cs_alch_crown: { ...H(false, 1.2), src: 'alchemy', name: '黒真珠のかんむり', bonus: { hp: 26, mag: 12, agi: 6 }, resist: { confuse: 0.5, sleep: 0.5, ice: 0.85 }, desc: '大地のかんむりに、黒真珠をちりばめたかんむり。だれでも装備でき、混乱とねむりに強い。' },
+  cs_alch_crown: { ...H(false, 1.2), src: 'alchemy', name: '黒真珠のかんむり', bonus: { hp: 26, mag: 12, agi: 6 }, resist: { confuse: 0.5, sleep: 0.5, ice: 0.85 }, desc: '大地のかんむりに、黒真珠を散りばめたかんむり。だれでも装備でき、混乱とねむりに強い。' },
 };
 
 for (const it of [...Object.values(TREASURE), ...Object.values(BOSS), ...Object.values(ALCH)]) {

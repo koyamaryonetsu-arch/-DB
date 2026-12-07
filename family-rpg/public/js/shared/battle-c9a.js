@@ -194,9 +194,9 @@ function setupTrio(b, m, lines) {
   b.c9trio = { mecha: m.id, nozzle: nz?.id || null };
   lines.push(
     'キラジョ「オーッホッホ！その子の光は、わたしたちホシドロ一味がいただくわ！」',
-    'ボヤッチ「すいこみメカ、スイトール1号でございマス！」',
+    'ボヤッチ「吸い込みメカ、スイトール1号でございマス！」',
     'ズラッカ「ぜーんぶ、すいこむだっぺ！」',
-    tc.aim > 0 ? '（すいこみ口が星の子をむいたら「防御」で前に立とう！すいこみ口をこわすと、止まるかも…！）' : '（すいこみ口をこわすと、メカが止まるかも…！）',
+    tc.aim > 0 ? '（吸い込み口が星の子をむいたら「防御」で前に立とう！吸い込み口をこわすと、止まるかも…！）' : '（吸い込み口をこわすと、メカが止まるかも…！）',
   );
 }
 
@@ -212,7 +212,7 @@ function setupTrial(b, h, lines) {
   lines.push(
     'ホシモリ「…千年、待っていた。星の子をつれた者たちよ。」',
     'ホシモリ「その明かり、夜明けまで、消さずにいられるか。」',
-    hc.lose ? '（みんなの「ともしび」を、夜明けまで守ろう！火が消えた仲間には「明かりをわける」！）' : '（夜明けまで、たえよう！ともしびが消えた仲間には「明かりをわける」と、力がもどる！）',
+    hc.lose ? '（みんなの「ともしび」を、夜明けまで守ろう！火が消えた仲間には「明かりを分ける」！）' : '（夜明けまで、たえよう！ともしびが消えた仲間には「明かりを分ける」と、力がもどる！）',
   );
 }
 
@@ -291,7 +291,7 @@ function glow(b, ev) {
       lines.push(`${SPICA_SAY}のほのかな光！${t.name}のHPが${real}回復した！`);
       out.to = t.id;
       out.heal = real;
-    } else lines.push(`${SPICA_SAY}のほのかな光が、みんなをてらした。`);
+    } else lines.push(`${SPICA_SAY}のほのかな光が、みんなを照らした。`);
     ev.upd.push(t);
   }
   // ともしびの ためし: spicaEvery 回に 1回、消えた ともしびを 1つ つける
@@ -385,7 +385,7 @@ function fixNozzle(b, c, ev) {
     ev.upd.push(n);
   }
   c.c9t.fixes++;
-  ev.lines.push('ボヤッチ「すいこみ口、なおったでございマス！」', 'キラジョ「さあ、もう一度、ねらうのよ！」');
+  ev.lines.push('ボヤッチ「吸い込み口、なおったでございマス！」', 'キラジョ「さあ、もう一度、ねらうのよ！」');
   ev.c9tFix = { id: c.id, nozzle: n.id };
   return true;
 }
@@ -436,7 +436,7 @@ function trialTurn(b, c, ev, stuck) {
     if (aim.length) {
       h.aim = aim.map((x) => x.id);
       h.wait = hc.bwait;
-      ev.lines.push(`${c.name}が、大きく息をすいこんだ…！`, `（ねらいは${aim.map((x) => x.name).join('と')}のともしび…！身を守るか、消えたら「明かりをわける」！）`);
+      ev.lines.push(`${c.name}が、大きく息を吸い込んだ…！`, `（ねらいは${aim.map((x) => x.name).join('と')}のともしび…！身を守るか、消えたら「明かりを分ける」！）`);
       ev.c9hWarn = { id: c.id, ids: h.aim.slice() };
       ev.warn = true;
     } else h.left = hc.every;
@@ -468,9 +468,9 @@ function aim(b, c, ev) {
   if (!t) return;
   t.aim = true;
   t.wait = trioConf(c, b).wait;
-  ev.lines.push('すいこみ口が、星の子の方を向いた！', t.wait > 0
-    ? '（もうすこしで、すいこまれる…！だれかが「防御」で、星の子の前に立とう！）'
-    : '（次にメカが動くと、すいこまれる…！だれかが「防御」で、星の子の前に立とう！）');
+  ev.lines.push('吸い込み口が、星の子の方を向いた！', t.wait > 0
+    ? '（もうすこしで、吸い込まれる…！だれかが「防御」で、星の子の前に立とう！）'
+    : '（次にメカが動くと、吸い込まれる…！だれかが「防御」で、星の子の前に立とう！）');
   ev.c9tAim = { id: c.id };
   ev.warn = true;
   ev.upd.push(c);
@@ -490,7 +490,7 @@ function suck(b, c, ev) {
   const g = guardOf(b);
   if (g) {
     t.guards++;
-    ev.lines.push(`${g.name}が、星の子の前に立って、すいこみを受け止めた！`);
+    ev.lines.push(`${g.name}が、星の子の前に立って、吸い込みを受け止めた！`);
     ev.fx = { type: 'ability', anim: 'c9t_suck', actor: c.id, targets: [g.id], side: 'enemy' };
     // 人が 動かす キャラ（家族の キャラ）が 受けとめる ときは、人数で 合わせる（few.guard）
     b.physHit(c, g, { mult: tc.suck.mult * (g.kind === 'player' ? tc.guard : 1), acc: 9 }, ev, 'phys');
@@ -516,7 +516,7 @@ function suck(b, c, ev) {
   ev.warn = true;
   ev.upd.push(c);
   if (s.light <= 0) {
-    post(ev).push('星の子の光が、全部すいこまれてしまった…。');
+    post(ev).push('星の子の光が、全部吸い込まれてしまった…。');
     b.pendingEnd = { outcome: 'lose' };
     b.queue = [];
   }
@@ -566,7 +566,7 @@ function darkCheck(b, ev, but = null) {
   if (!trialConf(h, b).lose) {
     if (ev && !h.c9h.darkSaid) {
       h.c9h.darkSaid = true;
-      post(ev).push('あたりが、真っ暗になってしまった…。（ともしびがつくまで、夜明けは近づかない。スピカの光を待とう）');
+      post(ev).push('辺りが、真っ暗になってしまった…。（ともしびがつくまで、夜明けは近づかない。スピカの光を待とう）');
     }
     return;
   }
@@ -582,7 +582,7 @@ function darkCheck(b, ev, but = null) {
 function dawn(b, c, ev) {
   const h = c.c9h;
   h.won = true;
-  ev.lines.push('星の石の根に、夜明けの光が、とどいた…！', `${c.name}は、しずかに、うなずいた。`, `${c.name}「…よくぞ、明かりをつないだ。」`);
+  ev.lines.push('星の石の根に、夜明けの光が、届いた…！', `${c.name}は、静かに、うなずいた。`, `${c.name}「…よくぞ、明かりをつないだ。」`);
   ev.fx = { type: 'ability', anim: 'c9h_dawn', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.c9hWin = { id: c.id };
   b.killed.push(c.species);
@@ -604,7 +604,7 @@ function share(b, c, ev) {
     return;
   }
   if (!t?.alive) {
-    ev.lines.push('しかし、わける相手がいない！');
+    ev.lines.push('しかし、分ける相手がいない！');
     return;
   }
   if (t.c9torch) {
@@ -664,7 +664,7 @@ export function c9aKill(b, t, ev) {
     k.breaks++;
     if (m.telegraph === SUCK || m.telegraph === AIM) m.telegraph = null;
     if (ev) {
-      post(ev).push('すいこみ口が、ボカーンとこわれた！', 'ボヤッチ「あわわ、すいこみ口がーっ！」', wasAim ? '（すいこみが止まった！メカは、しばらく動けない…！）' : '（メカは、しばらく動けない…！）');
+      post(ev).push('吸い込み口が、ボカーンとこわれた！', 'ボヤッチ「あわわ、吸い込み口がーっ！」', wasAim ? '（吸い込みが止まった！メカは、しばらく動けない…！）' : '（メカは、しばらく動けない…！）');
       ev.c9tBreak = { id: m.id, nozzle: t.id, stop: wasAim };
       ev.upd.push(m);
     }

@@ -216,7 +216,7 @@ test('大迷宮のつながり: どの階も 上りかいだんから下りか�
   assert.ok(near(reach(m10, s10, none), m10, { x: 15, y: 10 }, 0));
 });
 
-test('馬車が入れる: 古代都市と大迷宮は wagonHere が「入れる」。上りから下りまで はば3の広い道がある。ふつうの洞窟は今までどおり入れない', async () => {
+test('馬車が入れる: 古代都市と大迷宮は wagonHere が「入れる」。上りから下りまで はば3の広い道がある。普通の洞窟は今までどおり入れない', async () => {
   for (const id of LAB_MAPS) {
     assert.ok(wagonHere(id), id);
     assert.ok(wagonMapOk(MAPS[id]), id);
@@ -248,7 +248,7 @@ test('馬車が入れる: 古代都市と大迷宮は wagonHere が「入れる�
   assert.equal(r2.ok, false, '洞窟の 中は 入り口で 待つ');
 });
 
-test('馬車と糸: 大迷宮は kind が dungeon のまま map.wagon で馬車が入れる。同じ階で、馬車がいて、みちびきの糸も使える', async () => {
+test('馬車と糸: 大迷宮は kind が dungeon のまま map.wagon で馬車が入れる。同じ階で、馬車がいて、導きの糸も使える', async () => {
   for (const id of LAB_MAPS) {
     assert.equal(MAPS[id].kind, 'dungeon', `${id}: 糸・帰る呪文は dungeon の マップ`);
     assert.equal(MAPS[id].wagon, true, `${id}: map.wagon`);
@@ -257,7 +257,7 @@ test('馬車と糸: 大迷宮は kind が dungeon のまま map.wagon で馬車�
   const { world, bot, c } = await setup(39);
   c.wagon = true;
   await place(bot, 'lab_b7', 37, 12);
-  assert.ok(wagonHere(bot.s.map), '馬車が いる（経験値も 馬車の きまりで）');
+  assert.ok(wagonHere(bot.s.map), '馬車が いる（経験値も 馬車の 決まりで）');
   c.items.push({ id: ESCAPE_ITEM, n: 1 });
   let res = null;
   useEscapeItem(world, bot.s, ESCAPE_ITEM, (ok, text) => { res = { ok, text }; });
@@ -352,7 +352,7 @@ test('見どころ: 地下2階は2つの石のスイッチでとびら、地下5
   assert.ok(STORY_SCRIPTS.has('lab_guards') && STORY_SCRIPTS.has('lab_dragon'), 'パーティー みんなで 見る');
 });
 
-test('ボス: ねむれる古竜オルドラ（前触れのある大技・反撃の構え）。かならずアクセサリーを落とす。たおすとうろこと宝箱', async () => {
+test('ボス: ねむれる古竜オルドラ（前触れのある大技・反撃の構え）。必ずアクセサリーを落とす。倒すとうろこと宝箱', async () => {
   const d = MONSTERS.old_dragon;
   assert.ok(d.boss && d.lv >= 45 && d.lv <= 50);
   const ids = d.actions.map((a) => a.id);
@@ -426,7 +426,7 @@ test('たのまれごと: 10こ。第1〜4章の町と大迷宮に人がいて�
   assert.equal(condOk(npcAnywhere('q_flower_girl').n.show, pre.flag), false);
 });
 
-test('たのまれごと: 迷子のラクダ・星読みの塔（星のかけら5つ→夜に星読み）・花の種のとどけ物・なぞなぞ', async () => {
+test('たのまれごと: 迷子のラクダ・星読みの塔（星のかけら5つ→夜に星読み）・花の種の届け物・なぞなぞ', async () => {
   const { bot, c, world } = await setup(36);
   // 迷子のラクダ
   bot.choice = 0;
@@ -454,7 +454,7 @@ test('たのまれごと: 迷子のラクダ・星読みの塔（星のかけら
   // 花の種: ルミナ → ユノハの おばば → ルミナ
   await talkTo(bot, 'q_flower_girl');
   assert.ok(c.keyItems.includes('lumina_seeds'));
-  assert.equal(subQuests(c).find((q) => q.name === '花の種のとどけ物').who, 'obaba');
+  assert.equal(subQuests(c).find((q) => q.name === '花の種の届け物').who, 'obaba');
   await talkTo(bot, 'obaba');
   assert.ok(c.flags.q_seed_given && c.keyItems.includes('onsen_manju') && !c.keyItems.includes('lumina_seeds'));
   await talkTo(bot, 'q_flower_girl');
@@ -475,7 +475,7 @@ test('たのまれごと: 強い魔物の退治（大王イカ・マグマゴー
     await talkTo(bot, giver);
     assert.ok(condOk(npcAnywhere(mon).n.show, (f) => !!c.flags[f]), `${mon} が 出る`);
     await talkTo(bot, mon);
-    assert.ok(c.flags[win], `${mon} を しずめた`);
+    assert.ok(c.flags[win], `${mon} を 鎮めた`);
     assert.ok(subQuests(c).some((q) => q.who === giver && q.ready));
     await talkTo(bot, giver);
     assert.ok(c.flags[done] && itemCount(c, reward) === 1, reward);

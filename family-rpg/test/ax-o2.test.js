@@ -24,7 +24,7 @@ test('第49回 O2: こぶしの なかまは 段が 上がるほど つぶが �
   assert.ok(axPlan('ox_shinsoku_ken', { key: 'gh_shinsoku' }).total > axPlan('ox_seiken_zuki', { key: 'seiken' }).total);
 });
 
-test('第49回 O2: 構えなしの すばやい 技（いっせんづき・神速の拳）と 魔王の 技は 伝説の 長さ', () => {
+test('第49回 O2: 構えなしの 素早い 技（いっせんづき・神速の拳）と 魔王の 技は 伝説の 長さ', () => {
   for (const [anim, key] of [['ox_issen_zuki', 'issen'], ['ox_shinsoku_ken', 'gh_shinsoku'], ['ox_maou_tsume', 'mo_tsume']]) assert.equal(axPlan(anim, { key }).charge, 0, anim);
   const sup = axPlan('ox_god_hand', { key: 'gh_godfist' }).total;
   for (const [anim, key] of [['ox_hametsu_hikari', 'mo_hametsu'], ['ox_yami_no_sekai', 'hi_yami_sekai']]) {
@@ -43,7 +43,7 @@ test('第49回 O2: ダ天使の 技（dt_〜）は 合体技で なく 構えが
   assert.ok(axPlan('ox_wild_rush', { key: 'dt_wild_rush', dual: true }).total > axPlan('ox_beast_cross', { key: 'dt_beast_cross', dual: true }).total, '3人 > 2人');
 });
 
-test('第49回 O2: 敵全体の 技は 敵5体でも 上限を こえない（c.all で へらす）', () => {
+test('第49回 O2: 敵全体の 技は 敵5体でも 上限を 越えない（c.all で 減らす）', () => {
   for (const [anim, key] of [['ox_mawashi_geri', 'mawashigeri'], ['ox_senpuu_kyaku', 'hk_senpuukyaku'], ['ox_bakuretsu_ken', 'bakuretsu']]) {
     const r = playAx(anim, FIVE, { ability: key, crit: true, n: 5 });
     assert.ok(r.maxParts <= 132, `${anim} ${r.maxParts}`);

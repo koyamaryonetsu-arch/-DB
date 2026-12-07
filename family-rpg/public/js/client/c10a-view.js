@@ -117,7 +117,7 @@ const CSS = `
 .hud-obj { white-space: pre-line; }
 @media (max-width: 600px) { .c10-lava { top: calc(env(safe-area-inset-top, 0px) + 96px); font-size: 15px; } .c10-lava b { font-size: 18px; } }
 `;
-export const lavaHudText10a = (gap) => `ようがんまで、あと${Math.max(0, gap)}だん`;
+export const lavaHudText10a = (gap) => `溶岩まで、あと${Math.max(0, gap)}だん`;
 export class C10aLavaHud {
   constructor(game) {
     this.game = game;
@@ -144,7 +144,7 @@ export class C10aLavaHud {
     if (!run) { if (!this.box.hidden) this.box.hidden = true; return; }
     const gap = lavaGapOf10a(f);
     const near = gap <= 3;
-    const html = `ようがんまで、あと<b>${Math.max(0, gap)}</b>だん`;
+    const html = `溶岩まで、あと<b>${Math.max(0, gap)}</b>だん`;
     if (this.box.innerHTML !== html) this.box.innerHTML = html;
     this.box.classList.toggle('near', near);
     if (this.box.hidden) this.box.hidden = false;

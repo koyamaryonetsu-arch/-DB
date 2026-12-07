@@ -127,7 +127,7 @@ const heroChar = () => ({
   skillUse: { daichi: 15, mera: 15, seiken: 10, hoimi: 3 }, hirameki: ['kaen_senpu'], favorites: [], equip: {}, seeds: {}, flags: {},
 });
 
-test('L・R（コントローラー）: 7つを じゅんに 回る（はしから 反対の はしへ）。見方は 覚えた技の タブの 中で かわる', async () => {
+test('L・R（コントローラー）: 7つを じゅんに 回る（はしから 反対の はしへ）。見方は 覚えた技の タブの 中で 変わる', async () => {
   await withDom(() => {
     const c = heroChar();
     const fm = fakeMenu(c);
@@ -150,14 +150,14 @@ test('L・R（コントローラー）: 7つを じゅんに 回る（はしか�
     const before = fm.views.length;
     fm.sub.nav('r2');
     assert.equal(fm.views.at(-1), 'list:kind');
-    assert.ok(fm.views.length > before, '種類の タブが かわって つくりなおし');
+    assert.ok(fm.views.length > before, '種類の タブが 変わって つくりなおし');
     // Y で 見方（今のまま）
     fm.sub.nav('y');
     assert.equal(fm.views.at(-1), 'list:job');
   });
 });
 
-test('上の タブ: 「覚えた技」の 中に 見方の 2つ（種類・職業）。タップ・クリックでも 7つを えらべる', async () => {
+test('上の タブ: 「覚えた技」の 中に 見方の 2つ（種類・職業）。タップ・クリックでも 7つを 選べる', async () => {
   await withDom(() => {
     const c = heroChar();
     const fm = fakeMenu(c, 'touch');
@@ -169,7 +169,7 @@ test('上の タブ: 「覚えた技」の 中に 見方の 2つ（種類・職�
     assert.equal(group.getAttribute('role'), 'group');
     const vs = group.querySelectorAll('.slt-v');
     assert.deepEqual(vs.map((b) => b.textContent), ['種類', '職業']);
-    assert.ok(!group.classList.contains('sel'), '回復の 時は 覚えた技は えらんで いない');
+    assert.ok(!group.classList.contains('sel'), '回復の 時は 覚えた技は 選んで いない');
     vs[1].click();
     assert.equal(fm.views.at(-1), 'list:job', '「職業」を おすと 覚えた技（職業で見る）');
     const g2 = head().querySelector('.sk-learn-tab');
@@ -216,7 +216,7 @@ test('簡単表示: 見方の タブは 出さない（6つ）', async () => {
 });
 
 // ───────────── 2. 2れつの 表 ─────────────
-test('2れつで スクロールする 表（覚えた技・お気に入り など）: 上下 … 同じ れつ・左右 … となり・はしで 1画面（同じ れつ・はしの 行で とまる）', async () => {
+test('2れつで スクロールする 表（覚えた技・お気に入り など）: 上下 … 同じ れつ・左右 … となり・はしで 1画面（同じ れつ・はしの 行で 止まる）', async () => {
   await withDom(() => {
     const inp = inputVia('pad');
     // 9こ（さいごの 行は 左だけ）・2行 見える
@@ -240,11 +240,11 @@ test('2れつで スクロールする 表（覚えた技・お気に入り な�
     m.root.scrollTop = 0;
     m.nav('right');
     assert.equal(m.idx, 5, '右の れつで 右 … 2行 下の 右');
-    assert.equal(m.root.scrollTop, 60, 'まども 1画面 下へ');
+    assert.equal(m.root.scrollTop, 60, '窓も 1画面 下へ');
     m.nav('right');
-    assert.equal(m.idx, 7, '最後の 行に 右が ない … 右の ある 一番 下の 行で とまる');
+    assert.equal(m.idx, 7, '最後の 行に 右が ない … 右の ある 一番 下の 行で 止まる');
     m.nav('right');
-    assert.equal(m.idx, 7, 'それ 以上 下へ 動けない … とまる');
+    assert.equal(m.idx, 7, 'それ 以上 下へ 動けない … 止まる');
     // 左はしで 左 … 1画面 上の 左
     m.nav('left');
     assert.equal(m.idx, 6, '左 … となり');
@@ -253,7 +253,7 @@ test('2れつで スクロールする 表（覚えた技・お気に入り な�
     m.nav('left');
     assert.equal(m.idx, 0);
     m.nav('left');
-    assert.equal(m.idx, 0, '一番 上で とまる');
+    assert.equal(m.idx, 0, '一番 上で 止まる');
   });
 });
 
@@ -269,11 +269,11 @@ test('3れつの 表（戦いの コマンドの 数 3）: 上下 … 同じ れ
     m.nav('right');
     assert.equal(m.idx, 11, '右端で 右 … 2行 下の 右');
     m.nav('down');
-    assert.equal(m.idx, 13, '右の れつが ない 最後の 行 … 一番 ちかい 物（真ん中）');
+    assert.equal(m.idx, 13, '右の れつが ない 最後の 行 … 一番 近い 物（真ん中）');
   });
 });
 
-test('戦いの 技えらび（cols 1 で CSS の 2れつ・お気に入り★の タブも）: 見えて いる ならびで 同じ 動き。キーボードは 今までどおり', async () => {
+test('戦いの 技選び（cols 1 で CSS の 2れつ・お気に入り★の タブも）: 見えて いる 並びで 同じ 動き。キーボードは 今までどおり', async () => {
   await withDom(() => {
     const inp = inputVia('pad');
     const side = [];
@@ -294,7 +294,7 @@ test('戦いの 技えらび（cols 1 で CSS の 2れつ・お気に入り★�
   });
 });
 
-test('見出しの ある 2れつ（お気に入り・簡単表示）: 上下は 同じ れつ（見出しを とばす）・左右は となり・はしで 1画面', async () => {
+test('見出しの ある 2れつ（お気に入り・簡単表示）: 上下は 同じ れつ（見出しを 飛ばす）・左右は となり・はしで 1画面', async () => {
   await withDom(() => {
     const items = [{ header: true, label: '呪文' }, ...rows(5), { header: true, label: '特技' }, ...rows(6).map((r) => ({ ...r, value: r.value + 10 }))];
     const m = new ListMenu(inputVia('pad'), { items, cols: 2, back: null });
@@ -307,7 +307,7 @@ test('見出しの ある 2れつ（お気に入り・簡単表示）: 上下は
     m.nav('down');
     assert.equal(v(), 4, '呪文の 最後の 行は 左だけ … 左へ');
     m.nav('down');
-    assert.equal(v(), 10, '見出しを とばして 特技の 行');
+    assert.equal(v(), 10, '見出しを 飛ばして 特技の 行');
     m.nav('right');
     m.nav('right');
     assert.equal(v(), 15, '右の れつで 右 … 3行 下（その 行の 右）');
@@ -350,7 +350,7 @@ test('1れつの 一らんの 左右は 今までどおり 1画面', async () =>
 });
 
 // ───────────── 3. お気に入りを つかんで 動かす ─────────────
-test('お気に入りを つかんで 動かす: 上下 … 上・下の 行と 入れ替え（よこに 動かない）・左右 … となりと 入れ替え', () => {
+test('お気に入りを つかんで 動かす: 上下 … 上・下の 行と 入れ替え（横に 動かない）・左右 … となりと 入れ替え', () => {
   const ids = ['a', 'b', 'c', 'd', 'e'];
   // 上の 行で 上 … とまる（前は 右の れつで 上を おすと 左の 技と 入れかわった）
   assert.equal(moveInGrid(ids, 1, 'up', 2), null);

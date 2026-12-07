@@ -51,7 +51,7 @@ const parts = (e) => (e?.type === 'multi' ? e.parts || [] : e ? [e] : []);
 // ───────────── データ ─────────────
 test('第98回 K2: 2つの きずなの職業（tier 4・req 2つ・幻の はんい・K1班の 2つの あと・1つ 1ファイル）', () => {
   assert.deepEqual(KIZUNA_IDS.slice(2, 4), NEW);
-  assert.deepEqual(PHANTOM_ORDER.slice(18, 20), NEW, '前の 18この あと（掲示板の しるしの 番号は かわらない）');
+  assert.deepEqual(PHANTOM_ORDER.slice(18, 20), NEW, '前の 18この あと（掲示板の しるしの 番号は 変わらない）');
   for (const id of NEW) {
     const j = JOBS[id];
     assert.equal(kizunaOf(id).job, j);
@@ -94,7 +94,7 @@ test('第98回 K2: 親は 新しい 系統の 伝説 ＋ もとからの 流れ�
   assert.ok(R82B_JOBS.includes('ryujin_samurai') && !R82B_JOBS.includes('hiten'));
 });
 
-test('第98回 K2: なり方の 条件（今 ある タグと 数だけ・2つ きわめて 条件を みたすと なれる）', () => {
+test('第98回 K2: なり方の 条件（今 ある タグと 数だけ・2つ 極めて 条件を みたすと なれる）', () => {
   assert.equal(PHANTOM_TAGS.length, 23, 'タグは 足して いない（引っ越しコードの 番号は そのまま）');
   const old = PHANTOM_ORDER.slice(0, 16).flatMap((id) => PHANTOM_JOBS[id].conds);
   for (const id of NEW) {
@@ -192,7 +192,7 @@ function measure(id) {
   return { st, sk };
 }
 
-test('第98回 K2: 看板の きまり（一番 強い・同じ 形の 技の 1.1倍 以上・今の 幻の 一番 強い 技を こえない・MP は 4回 以上）', () => {
+test('第98回 K2: 看板の 決まり（一番 強い・同じ 形の 技の 1.1倍 以上・今の 幻の 一番 強い 技を 越えない・MP は 4回 以上）', () => {
   const oldTop = Math.max(...PHANTOM_ORDER.slice(0, 16).map((id) => Math.max(...measure(id).sk.map((s) => s.e))));
   for (const id of NEW) {
     const { st, sk } = measure(id);

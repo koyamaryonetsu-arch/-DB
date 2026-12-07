@@ -98,9 +98,9 @@ test('第82回 A: 犬夜叉の 系統の 4つの 職業（基本職から 伝説
   assert.equal(jobReqText('bakuryuha'), '犬夜叉Lv10＋ほかの超級職1つLv10');
 });
 
-test('第82回 A: なれる 順番（さいしょから 半妖の少年 → きわめると 次・伝説は ほかの 超級職も）', () => {
+test('第82回 A: なれる 順番（最初から 半妖の少年 → 極めると 次・伝説は ほかの 超級職も）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'hanyo_boy' });
-  assert.equal(c.job, 'hanyo_boy', 'はじめに えらべる 基本職');
+  assert.equal(c.job, 'hanyo_boy', '初めに 選べる 基本職');
   assert.deepEqual(c.equip, { ...STARTER_EQUIP.hanyo_boy });
   assert.equal(c.equip.weapon, null, '素手（つめ）から');
   for (const [from, to] of [['hanyo_boy', 'tessaiga_user'], ['tessaiga_user', 'inuyasha']]) {
@@ -191,7 +191,7 @@ test('第82回 A: 技は 6こ（Lv1〜10・看板の 技）・つめの 技と �
   assert.equal(battleAbilityOk({ job: 'inuyasha', jobs: {} }, 'tessaiga_user_sig', 'claw'), false);
 });
 
-test('第82回 A: 技は 全部 たたかいで 使えて、攻撃技は ダメージ・文字・オートでも こわれない', () => {
+test('第82回 A: 技は 全部 戦いで 使えて、攻撃技は ダメージ・文字・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -223,7 +223,7 @@ test('第82回 A: 技は 全部 たたかいで 使えて、攻撃技は ダメ�
 });
 
 // ───────────── ようかい化 ─────────────
-test('第82回 A 妖怪化: つめで HP が 3わり いかに なると、命令を 聞かずに 力と 素早さが 上がって あばれる', () => {
+test('第82回 A 妖怪化: つめで HP が 3わり いかに なると、命令を 聞かずに 力と 素早さが 上がって 暴れる', () => {
   for (const j of NEW) {
     const { b, me, m } = setup(j, { seed: 11 });
     m.abilities = []; // 仲間に 回復されない ように
@@ -235,10 +235,10 @@ test('第82回 A 妖怪化: つめで HP が 3わり いかに なると、命�
     assert.ok(!evs.some((e) => e.t === 'ready' && e.id === me.id), `${j}: 「命令させろ」でも コマンドが 出ない`);
     const acts = evs.filter((e) => e.t === 'act' && e.id === me.id);
     assert.ok(acts.length >= 2, j);
-    assert.ok(acts[0].lines.some((l) => l.includes('妖怪の血があばれだした')), j);
+    assert.ok(acts[0].lines.some((l) => l.includes('妖怪の血が暴れだした')), j);
     assert.equal(acts[0].youkaiOn, me.id);
     for (const a of acts) {
-      assert.ok(a.lines.some((l) => l.includes('妖怪の血のままにあばれている')), j);
+      assert.ok(a.lines.some((l) => l.includes('妖怪の血のままに暴れている')), j);
       assert.ok(a.name === '攻撃' || ABILITIES[a.ability]?.weapon === 'fist', `${j}: つめで 攻撃 ${a.name}`);
       for (const l of a.lines) textOk(l, j);
     }
@@ -249,19 +249,19 @@ test('第82回 A 妖怪化: つめで HP が 3わり いかに なると、命�
     const p = pub(me);
     assert.equal(p.youkai, 1);
     assert.deepEqual(r82aMarks(p).map((x) => x.text), ['妖怪化']);
-    assert.match(youkaiWaitText(p), /命令がとどかない/);
+    assert.match(youkaiWaitText(p), /命令が届かない/);
     textOk(youkaiWaitText(p), 'wait');
     // HP が 半分より 上に もどると もとに もどる
     me.hp = me.maxHp;
     const back = runUntilAct(b, me.id);
-    assert.ok(back.lines.some((l) => l.includes('もとのすがたにもどった')), j);
+    assert.ok(back.lines.some((l) => l.includes('もとの姿にもどった')), j);
     assert.equal(!!me.youkai, false);
     assert.equal(me.atk, atk0);
-    assert.equal(pub(me).youkai, 0, 'もどった ことも 画面に とどく');
+    assert.equal(pub(me).youkai, 0, 'もどった ことも 画面に 届く');
   }
 });
 
-test('第82回 A 妖怪化: 刀を もって いる 間は ならない（命令できる まま）', () => {
+test('第82回 A 妖怪化: 刀を 持って いる 間は ならない（命令できる まま）', () => {
   for (const j of NEW.slice(1)) {
     const { b, me } = setup(j, { seed: 12, weapon: 'iron_sword' });
     assert.equal(me.weaponCat, 'sword');
@@ -380,17 +380,17 @@ test('第82回 A ばくりゅうは: 敵の 呪文を 受けると 半分に し
     assert.ok(d > 0, '敵全体に');
     assert.ok(d <= Math.ceil(caps[i] * (x.resist?.wind ?? 1)) + 1, `上限 ${d} <= ${caps[i]}`);
   });
-  assert.equal(me.stance, null, '返したら かまえは おわる');
+  assert.equal(me.stance, null, '返したら 構えは 終わる');
   // 返したので、次の 番の 風の 一ふりは ない
   const next = actNow(b, me, { type: 'attack', target: b.enemies[0].id });
   assert.ok(next && !next.bakuryuSwing);
 });
 
-test('第82回 A ばくりゅうは: ふつうの 攻撃は 返さない・受けなければ 次の 番に 風の 一ふり・物理の 技は 真・ばくりゅうはだけ', () => {
+test('第82回 A ばくりゅうは: 普通の 攻撃は 返さない・受けなければ 次の 番に 風の 一ふり・物理の 技は 真・ばくりゅうはだけ', () => {
   {
     const { b, me, e } = bakuryuSetup('inuyasha', 'inuyasha_sig', { type: 'attack' }, 22);
     const ev = runUntilAct(b, e.id);
-    assert.ok(!ev.bakuryuRet, 'ふつうの 攻撃は 返さない');
+    assert.ok(!ev.bakuryuRet, '普通の 攻撃は 返さない');
     assert.equal(me.stance?.kind, 'bakuryu');
     const hp1 = b.enemies.map((x) => x.hp);
     const mine = actNow(b, me, { type: 'attack', target: b.enemies[1].id });
@@ -426,7 +426,7 @@ test('第82回 A ばくりゅうは: 返す ダメージの 上限（どんな�
   assert.ok(bakuryuDamage(b, me, f, 10, st) <= 10);
 });
 
-test('第82回 A オート: 前触れに ばくりゅうはの かまえ・敵が 多いと 風の技・つめで HP が へると おすわり', () => {
+test('第82回 A オート: 前触れに ばくりゅうはの 構え・敵が 多いと 風の技・つめで HP が へると おすわり', () => {
   let bk = 0, wind = 0, osu = 0;
   for (let s = 1; s <= 20; s++) {
     const a = setup('inuyasha', { seed: s, weapon: 'iron_sword' });
@@ -439,7 +439,7 @@ test('第82回 A オート: 前触れに ばくりゅうはの かまえ・敵�
     const cmd = decideAlly(c.b, c.me);
     if ((cmd.id === 'hyb_osuwari' && cmd.target === c.me.id) || ABILITIES[cmd.id]?.effect?.parts?.some((p) => p.type === 'youkaiCalm')) osu++;
   }
-  assert.ok(bk >= 12, `かまえ ${bk}`);
+  assert.ok(bk >= 12, `構え ${bk}`);
   assert.ok(wind >= 8, `風の技 ${wind}`);
   assert.ok(osu >= 6, `おすわり ${osu}`);
 });
@@ -488,7 +488,7 @@ test('第82回 A: タグで 合体技に 入れる（3つ 以上）・職業の�
     assert.ok(Array.isArray(adj) && adj.length === 3 && adj.every((v) => v >= 0.3 && v <= 3), `${j}: ${adj}`);
     const sk = phantomSkills(j);
     assert.ok(sk.length >= 3, j);
-    assert.ok(!sk.some((id) => ['osuwari', 'youkaiCalm', 'daiyoukai', 'bakuryu'].includes(ABILITIES[id].effect.type)), 'まぼろしは かまえ などを 使わない');
+    assert.ok(!sk.some((id) => ['osuwari', 'youkaiCalm', 'daiyoukai', 'bakuryu'].includes(ABILITIES[id].effect.type)), 'まぼろしは 構え などを 使わない');
     textOk(TRIAL_WORDS[j], j);
     textOk(masterName(j), j);
   }
@@ -578,11 +578,11 @@ test('第82回 A えんしゅつ: 看板の 技・技の えんしゅつ・ば�
         for (const age of [0, 200, 600, 1200]) R82A_FINE[p.kind](ctx, { ...p, age }, Math.min(1, age / (p.life || 600)));
       }
       for (let i = 0; i < 60; i++) fx.update(40);
-      assert.equal(fx.parts.length, 0, `${anim} が おわらない`);
+      assert.equal(fx.parts.length, 0, `${anim} が 終わらない`);
     }
   }
   assert.equal(playR82aFx(new Effects(), 'fire1', [{ x: 1, y: 1 }]), false);
-  assert.deepEqual(r82aMarks({ side: 'ally', youkai: 0, osuwari: false, stance: 'bakuryu' }).map((x) => x.text), ['かまえ']);
+  assert.deepEqual(r82aMarks({ side: 'ally', youkai: 0, osuwari: false, stance: 'bakuryu' }).map((x) => x.text), ['構え']);
   assert.deepEqual(r82aMarks({ side: 'enemy', youkai: 1 }), []);
   for (const m of [{ youkai: 1 }, { youkai: 2 }, { osuwari: true }]) for (const x of r82aMarks({ side: 'ally', ...m })) textOk(x.text, 'mark');
   const files = gameFiles();
@@ -627,7 +627,7 @@ test('第82回 A と B: 犬夜叉の 系統と YAIBA の 系統が 同じ 戦い
     assert.equal(!!yb.youkai, false, 'ヤイバは 妖怪化しない');
     const sig = cmdOf(b, yb, { type: 'ability', id: 'yaiba_sig', target: b.enemies[0].id }, 's2');
     assert.ok(sig.results.filter((r) => r.dmg > 0).length >= 3, '四つ玉斬り');
-    assert.equal(yb.tama, 'fire', '玉は のこる');
+    assert.equal(yb.tama, 'fire', '玉は 残る');
     assert.equal(pub(yb).youkai, 0);
     assert.equal(pub(inu).youkai, 1);
   }

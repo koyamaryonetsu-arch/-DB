@@ -70,7 +70,7 @@ async function rewarded(c, qd, talk) {
 }
 
 // ───── しくみ ─────
-test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つながる 系統・1〜32 の どれとも かさならない）・今の 時代の まだ いらいの ない 場所・c8_hall の あとだけ', () => {
+test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つながる 系統・1〜32 の どれとも 重ならない）・今の 時代の まだ いらいの ない 場所・c8_hall の あとだけ', () => {
   assert.equal(WORK7_QUESTS.length, 3);
   assert.equal(FAMILY_QUESTS.length, 43); // 第90回: 36〜38・第92回: 39〜41・第94回: 42・43 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(32, 35), WORK7_QUESTS);
@@ -110,7 +110,7 @@ test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つ�
   // 第84回 A班: 幽☆遊☆白書の 系統も まだ たのまれごとが ない
   // 第85回 A班: スレイヤーズの 系統も まだ たのまれごとが ない（魔法使い・料理人から 枝分かれ）
   // 第85回 B班: 烈火の炎の 系統も まだ たのまれごとが ない（忍者から 枝分かれ）
-  assert.deepEqual(free.filter((id) => !R82B_JOBS.includes(id) && !R83A_JOBS.includes(id) && !R84B_JOBS.includes(id) && !R84A_JOBS.includes(id) && !R85A_JOBS.includes(id) && !R85B_JOBS.includes(id)), [], 'のこりの 系統');
+  assert.deepEqual(free.filter((id) => !R82B_JOBS.includes(id) && !R83A_JOBS.includes(id) && !R84B_JOBS.includes(id) && !R84A_JOBS.includes(id) && !R85A_JOBS.includes(id) && !R85B_JOBS.includes(id)), [], '残りの 系統');
   // 場所（今の 時代。まだ たのまれごとが ない 所）
   const maps = { oas: 'south', dojo: 'overworld', pipe: 'north' };
   const areas = { oas: '小さなオアシス', dojo: '東の平原', pipe: '炎の山のふもと' };
@@ -118,7 +118,7 @@ test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つ�
   for (const qd of WORK7_QUESTS) assert.equal(npcAnywhere(qd.npc).map, maps[qd.id], qd.id);
   for (const [k, a] of Object.entries(areas)) for (const id of WORK7_NPC_IDS.filter((x) => x.startsWith(`fq_${k}_`))) assert.equal(area(id), a, id);
   const olderAreas = older.map((x) => area(x.npc));
-  for (const qd of WORK7_QUESTS) assert.ok(!olderAreas.includes(area(qd.npc)), `${qd.id}: はじめての 場所`);
+  for (const qd of WORK7_QUESTS) assert.ok(!olderAreas.includes(area(qd.npc)), `${qd.id}: 初めての 場所`);
   // 時のはざま（c8r_*）・千年前・第7章と 第8章の マップには 置かない
   for (const m of Object.values(MAPS)) if (m.past || m.id.includes('past') || m.id.startsWith('c7') || m.id.startsWith('c8')) assert.ok(!m.npcs.some((n) => WORK7_NPC_IDS.includes(n.id)), m.id);
   // c8_hall の 前は 出ない・話しても 受けられない
@@ -140,11 +140,11 @@ test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つ�
     assert.ok(!isBlocked(MAPS[map], Math.floor(n.x), Math.floor(n.y), () => true) || n.solid, `${id} の 場所`);
     if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${id} の 絵`);
     else assert.ok(npcOpts(n.sprite), `${id} の みため`);
-    assert.ok(!MAPS[map].npcs.some((o) => o !== n && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と かさならない`);
+    assert.ok(!MAPS[map].npcs.some((o) => o !== n && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と 重ならない`);
   }
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
+test('ごほうび: 第64回の 決まり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK7_QUESTS.filter((x) => x.reward.item);
   assert.equal(accs.length, 1, '★5は 1つだけ');
   const sum = (b) => Object.values(b).reduce((s, v) => s + v, 0);
@@ -189,7 +189,7 @@ test('小さなオアシスの、いばりんぼうおだいかん: 3人の話 �
   msgs = await talkTo(bot, 'fq_oas_daikan', [ans[0], wrong(ans[1])]);
   assert.ok(c.flags[OAS_STEPS[0]] && !c.flags[OAS_STEPS[1]] && !battled(msgs, 'fq_oasguard'), '2つ目で まちがい（まだ 戦わない）');
   msgs = await talkTo(bot, 'fq_oas_daikan', [ans[1], wrong(ans[2])]);
-  assert.ok(c.flags[OAS_STEPS[1]] && battled(msgs, 'fq_oasguard') && c.flags[WQ7.oasFight] && !c.flags[OAS_STEPS[2]] && said(msgs, /見わすれたか/), '名乗って 用心棒と 戦った・3つ目で まちがい');
+  assert.ok(c.flags[OAS_STEPS[1]] && battled(msgs, 'fq_oasguard') && c.flags[WQ7.oasFight] && !c.flags[OAS_STEPS[2]] && said(msgs, /見忘れたか/), '名乗って 用心棒と 戦った・3つ目で まちがい');
   c.job = 'shogun';
   msgs = await talkTo(bot, 'fq_oas_daikan', [ans[2]]);
   assert.ok(!battled(msgs, 'fq_oasguard'), '2回目は 戦わない');

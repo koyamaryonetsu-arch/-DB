@@ -208,7 +208,7 @@ test('パーティーに 関係する 合体技だけ メニューに 出す（3
   assert.ok(shown2.length < DUAL_ORDER.length / 2, `出すのは 少し ${shown2.length}`);
 });
 
-test('3人技の 予約: 先に ゲージが たまった 仲間は まって、そろったら いっしょに 出る（別々には 動かない）', () => {
+test('3人技の 予約: 先に ゲージが たまった 仲間は まって、そろったら 一緒に 出る（別々には 動かない）', () => {
   const b = party(['warrior', 'monk', 'mage']);
   const [me, monk, mage] = b.allies;
   me.weaponCat = 'sword';
@@ -300,7 +300,7 @@ test('4人技: 自分が 動かす 仲間（命令させろ）も、そろって
   assert.ok(evs.some(isDual));
 });
 
-test('家族が 入る 3人技: 家族に 聞く（AIの 仲間は 返事を まつ）・参加・ことわる・時間切れ', () => {
+test('家族が 入る 3人技: 家族に 聞く（AIの 仲間は 返事を まつ）・参加・断る・時間切れ', () => {
   const setup = (seed) => {
     const b = party(['warrior', 'monk', 'mage'], { humans: { 1: 's2' }, seed });
     const [me, monk, mage] = b.allies;
@@ -320,7 +320,7 @@ test('家族が 入る 3人技: 家族に 聞く（AIの 仲間は 返事を ま
   assert.equal(inv.fromName, me.name);
   assert.equal(inv.partners.length, 2);
   assert.equal(mage.dualHold, true, 'AIの 仲間は まつ');
-  assert.equal(b.command(monk.id, { type: 'dualAnswer', invite: inv.invite, ok: true }, 's1').ok, false, 'ほかの 人は こたえられない');
+  assert.equal(b.command(monk.id, { type: 'dualAnswer', invite: inv.invite, ok: true }, 's1').ok, false, 'ほかの 人は 応えられない');
   assert.equal(b.command(monk.id, { type: 'dualAnswer', invite: inv.invite, ok: true }, 's2').ok, true);
   let evs = runUntil(b, isDual);
   assert.equal(evs.find(isDual).dual.id, 'dt_delta');
@@ -344,7 +344,7 @@ test('家族が 入る 3人技: 家族に 聞く（AIの 仲間は 返事を ま
   assert.ok(!evs.some(isDual));
 });
 
-test('家族が 2人: 2人とも 参加すると 出る（1人でも ことわれば 出ない）', () => {
+test('家族が 2人: 2人とも 参加すると 出る（1人でも 断れば 出ない）', () => {
   const setup = (seed) => {
     const b = party(['warrior', 'monk', 'mage'], { humans: { 1: 's2', 2: 's3' }, seed });
     const [me, monk, mage] = b.allies;
@@ -446,7 +446,7 @@ function jobFor(list) {
   return null;
 }
 
-test('どの 合体技も 本当の たたかいで 出せる（人数ぶんの MPと 番を 使う・言葉の 文字）', () => {
+test('どの 合体技も 本当の 戦いで 出せる（人数ぶんの MPと 番を 使う・言葉の 文字）', () => {
   let n = 0;
   for (const id of DUAL_ORDER) {
     const t = DUAL_TECHS[id];
@@ -483,7 +483,7 @@ test('どの 合体技も 本当の たたかいで 出せる（人数ぶんの 
   }
 });
 
-test('古い データ: けずった 合体技の 記録は のこり、まとめた 先の 技は 効果が わかる', async () => {
+test('古い データ: けずった 合体技の 記録は 残り、まとめた 先の 技は 効果が 分かる', async () => {
   const old = { dualSeen: { dt_blizzard: 1, dt_twin_fist: 1, dt_jikkyou: 1 } };
   assert.equal(dualKnown(old, 'dt_cross_break'), true, 'ツイン百裂拳 → クロスブレイク');
   assert.equal(dualKnown(old, 'dt_dai_collab'), true, 'ゲーム実きょう → 大コラボ配信');
@@ -527,7 +527,7 @@ test('古い データ: けずった 合体技の 記録は のこり、まと�
   for (let i = 0; i < 800 && !a.ready; i++) await tickN(world, 1);
   bot.send({ t: 'battle', actor: a.id, cmd: { type: 'dual', id: 'dt_honoo_tatsumaki', partner: mm.id, partners: [mm.id], target: wb.enemies[0].id } });
   for (let i = 0; i < 3000 && !dualKnown(c, 'dt_honoo_tatsumaki'); i++) await tickN(world, 1);
-  assert.equal(dualKnown(c, 'dt_honoo_tatsumaki'), true, '使った 技は わかる');
-  assert.equal(c.dualSeen.dt_blizzard, 1, 'けずった 技の 記録は のこる');
+  assert.equal(dualKnown(c, 'dt_honoo_tatsumaki'), true, '使った 技は 分かる');
+  assert.equal(c.dualSeen.dt_blizzard, 1, 'けずった 技の 記録は 残る');
   assert.equal(c.dualSeen.dt_twin_fist, 1);
 });

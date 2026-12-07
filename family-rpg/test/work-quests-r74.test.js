@@ -59,7 +59,7 @@ async function rewarded(c, qd, talk) {
 }
 
 // ───── しくみ ─────
-test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の 職業に つながる 系統・18〜26 と かさならない）・今の 時代の まだ いらいの ない 場所・c8_abyss の あとだけ', () => {
+test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の 職業に つながる 系統・18〜26 と 重ならない）・今の 時代の まだ いらいの ない 場所・c8_abyss の あとだけ', () => {
   assert.equal(WORK5_QUESTS.length, 3);
   assert.equal(FAMILY_QUESTS.length, 43); // 第75回: 30〜32・第80回: 33〜35・第90回: 36〜38・第92回: 39〜41・第94回: 42・43 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(26, 29), WORK5_QUESTS);
@@ -91,7 +91,7 @@ test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の �
   for (const id of WORK5_NPC_IDS.filter((x) => x.startsWith('fq_gang'))) assert.equal(area(id), '北の海辺', id);
   for (const id of WORK5_NPC_IDS.filter((x) => x.startsWith('fq_ice'))) assert.equal(area(id), '白銀の湖', id);
   const olderAreas = FAMILY_QUESTS.slice(0, 26).map((x) => area(x.npc));
-  for (const qd of WORK5_QUESTS) assert.ok(!olderAreas.includes(area(qd.npc)), `${qd.id}: はじめての 場所`);
+  for (const qd of WORK5_QUESTS) assert.ok(!olderAreas.includes(area(qd.npc)), `${qd.id}: 初めての 場所`);
   for (const m of Object.values(MAPS)) if (m.past || m.id.includes('past') || m.id.startsWith('c7') || m.id.startsWith('c8')) assert.ok(!m.npcs.some((n) => WORK5_NPC_IDS.includes(n.id)), m.id);
   // 海鳴りの小島の 洞窟の 入り口は ふさがない
   assert.ok(!MAPS.sea.npcs.some((n) => n.solid && Math.floor(n.x) === 18 && Math.floor(n.y) === 62));
@@ -117,7 +117,7 @@ test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の �
   }
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
+test('ごほうび: 第64回の 決まり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK5_QUESTS.filter((x) => x.reward.item);
   assert.equal(accs.length, 1, '★5は 1つだけ');
   for (const qd of accs) {
@@ -141,7 +141,7 @@ test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つ�
 });
 
 // ───── 27. かげぼうしどろぼう ─────
-test('海鳴りの小島の、かげぼうしどろぼう: 3人の話 → 岩かげで月の夜（やり直し）→ かげの魔物と戦う → かげがもどる → ごほうび。ソードマスターか魔剣士がいないと戦えない', async () => {
+test('海鳴りの小島の、かげぼうしどろぼう: 3人の話 → 岩かげで月の夜（やり直し）→ 影の魔物と戦う → 影がもどる → ごほうび。ソードマスターか魔剣士がいないと戦えない', async () => {
   const { bot, c } = await setup(741, { job: 'warrior', flags: OPEN });
   const qd = W.shd;
   await talkTo(bot, 'fq_shd_host', [0]);
@@ -161,7 +161,7 @@ test('海鳴りの小島の、かげぼうしどろぼう: 3人の話 → 岩か
   assert.ok(c.flags[SHD_STEPS[1]] && !c.flags[SHD_STEPS[2]] && !battled(msgs, 'fq_shadownight'), '3つ目で まちがい（戦わない）');
   c.job = 'magic_swordsman'; // 魔剣士でも つづきから
   msgs = await talkTo(bot, 'fq_shd_cave', [ans[2]]);
-  assert.ok(battled(msgs, 'fq_shadownight') && c.flags[WQ5.shdGuard], '月の 夜に かげの 魔物と 戦った');
+  assert.ok(battled(msgs, 'fq_shadownight') && c.flags[WQ5.shdGuard], '月の 夜に 影の 魔物と 戦った');
   assert.ok(q(c, qd.name).ready && q(c, qd.name).who === 'fq_shd_host');
   c.job = 'warrior'; // 報告は だれでも
   await rewarded(c, qd, () => talkTo(bot, 'fq_shd_host'));

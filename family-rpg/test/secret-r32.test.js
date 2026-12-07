@@ -110,7 +110,7 @@ function reachFrom(m, sx, sy) {
 }
 
 // ───────────── 入るたびに 変わる 階 ─────────────
-test('階の 形: 挑戦ごとの seed で かわる。ID に seed が 入る（おなじ ID なら いつも おなじ 形）。前の 版の ID も 読める', async () => {
+test('階の 形: 挑戦ごとの seed で 変わる。ID に seed が 入る（おなじ ID なら いつも おなじ 形）。前の 版の ID も 読める', async () => {
   const seed = 123456789;
   const id = sdFloorId(7, seed);
   assert.match(id, /^sd_7_[0-9a-z]+$/);
@@ -154,7 +154,7 @@ test('階の 形: 挑戦ごとの seed で かわる。ID に seed が 入る（
   }
 });
 
-test('挑戦の seed: 入るたびに 新しい・いっしょに 下りても 同じ・ログインしなおしても 同じ 形・セーブで のこる', async () => {
+test('挑戦の seed: 入るたびに 新しい・一緒に 下りても 同じ・ログインしなおしても 同じ 形・セーブで 残る', async () => {
   const { world, bot, c } = await hero(5);
   const enter = async () => {
     await place(bot, SD_GATE, GATE_DOWN.x + 0.5, GATE_DOWN.y + 1.5);
@@ -182,7 +182,7 @@ test('挑戦の seed: 入るたびに 新しい・いっしょに 下りても �
   assert.equal([...MAPS[bot.map].tiles].join(''), tiles);
   assert.equal(c.sd.run.seed, s1);
   await goDown(bot);
-  assert.equal(c.sd.best, 3, 'ログインしなおしても 記録が のびる');
+  assert.equal(c.sd.best, 3, 'ログインしなおしても 記録が 伸びる');
   // 地上へ 出て また 入ると 新しい seed（ちがう 形）
   await place(bot, SD_GATE, 4.5, 3.5);
   assert.equal(c.sd.run, undefined);
@@ -212,7 +212,7 @@ test('挑戦の seed: 入るたびに 新しい・いっしょに 下りても �
   assert.equal(c.sd.best, 5, '記録の 数えかたは そのまま');
 });
 
-test('家族: いっしょに 入った パーティーは おなじ seed（おなじ 形の 階）', { timeout: 60000 }, async () => {
+test('家族: 一緒に 入った パーティーは おなじ seed（おなじ 形の 階）', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(9), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const mama = new Bot(world, 'ママ');
@@ -236,7 +236,7 @@ test('家族: いっしょに 入った パーティーは おなじ seed（お�
 });
 
 // ───────────── 回復の泉なし・番人で 全回復 ─────────────
-test('休み所に 回復の泉は ない。10階ごとの 番人を たおすと、みんなの HPと MPが 全回復', async () => {
+test('休み所に 回復の泉は ない。10階ごとの 番人を 倒すと、みんなの HPと MPが 全回復', async () => {
   for (let f = 5; f <= 200; f += 5) {
     const m = MAPS[sdFloorId(f, 31337)];
     assert.ok(m.sd.rest && !m.npcs.some((n) => n.id === 'sd_spring'), `${f}階`);
@@ -253,7 +253,7 @@ test('休み所に 回復の泉は ない。10階ごとの 番人を たおす�
   assert.equal(c.hp, st.maxHp);
   assert.equal(c.mp, st.maxMp, 'MPも 全回復');
   const said = sayTexts(bot, from).join('\n');
-  assert.match(said, /番人の.+をたおした/);
+  assert.match(said, /番人の.+を倒した/);
   assert.match(said, /HPとMPがすっかり回復した/);
   const steps = bot.msgs.slice(from).filter((m) => m.t === 'script').flatMap((m) => m.steps.map((s) => s[0]));
   assert.ok(steps.includes('flash'), '光る 演出');
@@ -304,7 +304,7 @@ test('宿屋・お店の 階: 6階から 運で（4階に 1つまで・5の 倍�
   assert.ok(sdInnPrice(7) <= 60 && sdInnPrice(60) <= 400 && sdInnPrice(7) < sdInnPrice(60), 'すこしの ゴールド');
 });
 
-test('宿屋の 階: すこしの ゴールドで HPと MPが 全回復（足りなければ 休めない）。着いた 時は 一言だけ', async () => {
+test('宿屋の 階: 少しの ゴールドで HPと MPが 全回復（足りなければ 休めない）。着いた 時は 一言だけ', async () => {
   const { seed, f } = findSpecial('inn', 11);
   const { bot, c } = await hero(25);
   // ひとつ 上の 階から 下りて 着く（知らせは ひとこと）
@@ -313,7 +313,7 @@ test('宿屋の 階: すこしの ゴールドで HPと MPが 全回復（足り
   await goDown(bot);
   assert.equal(bot.map, sdFloorId(f, seed));
   assert.ok(toasts(bot, from).some((t) => t.includes('不思議な宿屋がある')));
-  assert.equal(sayTexts(bot, from).length, 0, '会話の まどは 出ない');
+  assert.equal(sayTexts(bot, from).length, 0, '会話の 窓は 出ない');
   const st = computeStats(c);
   c.hp = 1;
   c.mp = 0;
@@ -370,7 +370,7 @@ test('お店の 階: ★2〜★3 の レア装備（深いほど 強い。秘密
   }
   assert.ok(rank40 / n40 > rank6 / n6 + 3, `深いほど ランクが 高い ${rank6 / n6} → ${rank40 / n40}`);
   assert.ok(r3high / n40 > r3low / n6 + 0.3, `深いほど ★3 ${r3low / n6} → ${r3high / n40}`);
-  for (const id of pots) assert.ok(counts[id] > 200, `運しだいで ならぶ ${id} ${counts[id]}`);
+  for (const id of pots) assert.ok(counts[id] > 200, `運しだいで 並ぶ ${id} ${counts[id]}`);
   // 買う（店の 画面は ふつうの お店。レア装備の ねだんは その 店だけ）
   const { seed, f } = findSpecial('shop', 30);
   const { bot, c } = await hero(35);
@@ -379,7 +379,7 @@ test('お店の 階: ★2〜★3 の レア装備（深いほど 強い。秘密
   const from = bot.msgs.length;
   await talkTo(bot, 'sd_shop');
   const ui = bot.msgs.slice(from).filter((m) => m.t === 'script').flatMap((m) => m.steps).find((s) => s[0] === 'ui' && s[1] === 'shop');
-  assert.ok(ui, '店の まど');
+  assert.ok(ui, '店の 窓');
   const data = ui[2];
   assert.equal(data.shop, ensureSdShop(f, seed));
   assert.equal(data.items.length, sdShopStock(f, seed).gear.length + sdShopStock(f, seed).potions.length);
@@ -563,7 +563,7 @@ test('色違い: 40階から まざる（深いほど 多い・強い しゅる�
 });
 
 // ───────────── 文字 ─────────────
-test('文字: 新しい ファイルも 漢字の きまり（使えない 漢字・スペース なし）', () => {
+test('文字: 新しい ファイルも 漢字の 決まり（使えない 漢字・スペース なし）', () => {
   const files = gameFiles();
   for (const f of ['data/secret-shop.js', 'data/items-secret.js', 'data/variants.js', 'data/secret.js', 'world/secret.js', 'maps/secret-dungeon.js']) {
     const file = files.find((x) => x.endsWith(f));

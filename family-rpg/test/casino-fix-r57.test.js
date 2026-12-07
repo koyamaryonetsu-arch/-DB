@@ -8,7 +8,7 @@ import { Bot, tickN } from './helpers.js';
 import { SUGOROKU_STAIRS, SUGOROKU_HALL_STAIRS } from '../public/js/shared/maps/casino.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
 
-test('第57回: スロットの 当たりは 役の 表から 形を さがす（サーバーの 当たりに line が ない）', () => {
+test('第57回: スロットの 当たりは 役の 表から 形を 探す（サーバーの 当たりに line が ない）', () => {
   const js = readFileSync(new URL('../public/js/client/ui/casino.js', import.meta.url), 'utf8');
   assert.ok(!/fx\.pay\.line\.map/.test(js), 'fx.pay.line を そのまま 使わない');
   assert.match(js, /SLOT_PAYS\.find\(\(x\) => x\.id === fx\.pay\.id\)/);

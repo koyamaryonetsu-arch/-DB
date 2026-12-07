@@ -27,7 +27,7 @@ test('一言 ①: 第3部の ボスで、味方が 3人 いかで 自動の 仲�
   assert.equal(partyNote('', [P()]), '');
 });
 
-test('一言 ②: 自動の 仲間（酒場・家族の 仲間）に Lv95 以上で はじめの 職業の 人が いる', () => {
+test('一言 ②: 自動の 仲間（酒場・家族の 仲間）に Lv95 以上で 初めの 職業の 人が いる', () => {
   assert.equal(BASIC_JOB_LV, 95);
   const al = [P(), S('ポポロ', 'mage', 103), S('リン', 'monk', 103), S('ミーナ', 'sage', 103)];
   assert.equal(partyNote('c9c_trio2', al), PARTY_NOTE.basic(['ポポロ', 'リン']));
@@ -58,7 +58,7 @@ test('負けた 時: ヒントの あとに 一言を 1行（あてはまらな�
   assert.equal(bossHintSteps(h4, null).length, 2, 'ヒントだけ');
 });
 
-test('一言の 文: 子どもが 読める（漢字の きまり・40文字 くらい）', () => {
+test('一言の 文: 子どもが 読める（漢字の 決まり・40文字 くらい）', () => {
   for (const s of [PARTY_NOTE.few, PARTY_NOTE.basic(['ポポロ'])]) {
     assert.ok(s.length <= 45, s);
     assert.ok(!/[ 　]/.test(s), s);

@@ -59,7 +59,7 @@ export function openSoundTest(g) {
         { label: `ピンチ：${st.pinch ? 'ON' : 'OFF'}`, value: 'pinch', cls: 'st-ctl' },
         { label: `だん：${st.phase + 1}`, right: '◀▶', value: 'phase', cls: 'st-ctl', side: true },
         { label: `昼と夜：${st.tod === 'night' ? '夜' : '昼'}`, value: 'tod', cls: 'st-ctl' },
-        { label: `まわりの音：${st.amb ? AMBIENCE_NAMES[st.amb] : 'なし'}`, right: '◀▶', value: 'amb', cls: 'st-ctl', side: true },
+        { label: `周りの音：${st.amb ? AMBIENCE_NAMES[st.amb] : 'なし'}`, right: '◀▶', value: 'amb', cls: 'st-ctl', side: true },
         { header: true, label: `曲（${list.length}/${TRACK_IDS.length}曲）` },
       ];
       if (!list.length) items.push({ label: 'まだ聞いた曲がない', value: 'none', disabled: true });
@@ -108,7 +108,7 @@ export function openSoundTest(g) {
         }
       },
     });
-    const note = el('div', { class: 'detail small st-note', text: '曲を選ぶと鳴る（聞いたことのある曲だけ）。「音」で新しい音と前の音を聞きくらべられる。\n強さ・ピンチ・だん・昼と夜・まわりの音は、新しい音で次の小節から変わる（ゲームの場面で変わる音楽のためし）。' });
+    const note = el('div', { class: 'detail small st-note', text: '曲を選ぶと鳴る（聞いたことのある曲だけ）。「音」で新しい音と前の音を聞きくらべられる。\n強さ・ピンチ・だん・昼と夜・周りの音は、新しい音で次の小節から変わる（ゲームの場面で変わる音楽のためし）。' });
     box.append(m.root, note);
     document.getElementById('ui').append(back, box);
     m.focus();

@@ -46,7 +46,7 @@ export const C9B_SFX = {
 };
 const DISH_LABEL = { meat: 'にく', cake: 'ケーキ', soup: 'からいスープ' };
 
-export const teruText = (t) => (!t ? '' : t.charge >= t.max ? 'てらす OK' : `てらす ${'◆'.repeat(t.charge)}${'◇'.repeat(Math.max(0, t.max - t.charge))}`);
+export const teruText = (t) => (!t ? '' : t.charge >= t.max ? 'てらす OK' : `照らす ${'◆'.repeat(t.charge)}${'◇'.repeat(Math.max(0, t.max - t.charge))}`);
 
 const CSS = `
 .c9a-hud .c9b-teru { margin-left: 6px; color: #bff4ff; letter-spacing: 1px; }
@@ -205,7 +205,7 @@ export function c9bDraw(scene, x, m, c, px, py, w, h, base) {
     } else if (c.kRest) {
       tag(x, px + w / 2, Math.max(8, py + 6), 'しょんぼり…', base, '#1a2a40', '#bff4ff', 50);
     } else if (c.kWatch === '?') {
-      tag(x, px + w / 2, Math.max(8, py + 6), '何かを見ている…てらそう！', base, '#14142a', '#d8d8ff', 96);
+      tag(x, px + w / 2, Math.max(8, py + 6), '何かを見ている…照らそう！', base, '#14142a', '#d8d8ff', 96);
     } else if (!c.kWatch && c.kWatchEvery) {
       dots(x, px + w / 2, Math.max(6, py + 4), c.kWatchLeft || 0, c.kWatchEvery, base, T);
     }
@@ -257,15 +257,15 @@ export function c9bPresent(scene, ev) {
   if (ev.c9Spica?.teruReady) good('スピカの光がたまった！「てらす」が使える！', 'sparkle');
   if (ev.c9kWatch) {
     if (ev.c9kWatch.kind) warn(`！大王が${DISH_LABEL[ev.c9kWatch.kind]}を見ている！先にこわせ！`);
-    else warn('！大王が何かを見ている…スピカにてらしてもらおう！');
+    else warn('！大王が何かを見ている…スピカに照らしてもらおう！');
   }
   if (ev.c9kBreak?.stop) good('ごちそうを取り上げた！大王はしょんぼり。', 'sparkle');
   if (ev.c9kEat) { scene.shake?.(400, 4); warn(`${DISH_LABEL[ev.c9kEat.kind]}を食べられた…！`); }
   if (ev.c9kDark) { scene.shake?.(600, 4); scene.banner('広間が、真っ暗に…！', 'danger'); }
-  if (ev.c9bTeru) good('スピカの光で、あたりが明るくなった！', 'sparkle');
+  if (ev.c9bTeru) good('スピカの光で、辺りが明るくなった！', 'sparkle');
   if (ev.c9kJumpUp) warn('！大ジャンプが来る！「防御」で身を守ろう！');
   if (ev.c9kJump) scene.shake?.(900, 10);
-  if (ev.c9kDown) { scene.shake?.(500, 3); good('大王は、おなかを鳴らして、すわりこんだ！', 'sparkle'); }
+  if (ev.c9kDown) { scene.shake?.(500, 3); good('大王は、おなかを鳴らして、座りこんだ！', 'sparkle'); }
   // 第3部 第1章 第3幕（battle-c9c.js）
   c9cPresent(scene, ev);
   // 第3部 第1章 第4幕（battle-c9d.js）
@@ -322,7 +322,7 @@ export function c9bCmdItems(scene, a) {
   const t = scene.c9spica?.teru;
   if (!a || !t || t.charge < t.max || !(a.abilities || []).includes(TERU) || !teruUseful(scene)) return { items, info };
   items.push({ html: '<span class="dual-cmd">スピカ：てらす</span>', value: 'c9bteru', cls: 'k-dual' });
-  info = info || 'スピカの光がたまっている！「スピカ：てらす」で、暗闇をはらおう（しばらく明るい）。';
+  info = info || 'スピカの光がたまっている！「スピカ：照らす」で、暗闇をはらおう（しばらく明るい）。';
   return { items, info };
 }
 export function c9bCmdPick(scene, a, value) {

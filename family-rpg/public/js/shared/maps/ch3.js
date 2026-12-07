@@ -182,7 +182,7 @@ const NORTH_SIGNS = [
   { x: 62, y: 38, text: '↑ 竜の門（星竜山）\n← 竜の試練の神殿' },
   { x: 82, y: 56, text: '→ 鉱山の町カナトコ' },
   { x: 110, y: 62, text: '↓ 温泉の里ユノハ\n（トンネルをぬけた先）' },
-  { x: 28, y: 85, text: 'しずか雪の森\n（雪の上に、小さな足跡がつづいている…）' },
+  { x: 28, y: 85, text: '静か雪の森\n（雪の上に、小さな足跡が続いている…）' },
   { x: 112, y: 33, text: 'カナトコ鉱山\n（関係者以外立ち入り禁止）' },
 ];
 
@@ -214,7 +214,7 @@ const NORTH_LABELS = [
   { name: '白銀の湖', x: LAKE3.x - LAKE3.rx, y: LAKE3.y - LAKE3.ry, w: LAKE3.rx * 2, h: LAKE3.ry * 2 },
   { name: '星竜山', x: 50, y: 2, w: 28, h: 8 },
   { name: '炎の山', x: 114, y: 92, w: 16, h: 12 },
-  { name: 'しずか雪の森', x: 8, y: 76, w: 32, h: 26 },
+  { name: '静か雪の森', x: 8, y: 76, w: 32, h: 26 },
   { name: LANDING_FIELD.name, x: LANDING_FIELD.x, y: LANDING_FIELD.y + 2, w: LANDING_FIELD.w, h: LANDING_FIELD.h - 4 },
 ];
 

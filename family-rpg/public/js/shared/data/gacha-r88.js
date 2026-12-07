@@ -43,10 +43,10 @@ export const R88_SET_GIFTS = new Set(['r88_ryujin_orb']);
 //   hint … ガチャガチャの 店の 人の うわさ（こたえの 地名は 言わない）
 export const ORB_PLACES = [
   { id: 'fire', item: 'r88_orb_fire', map: 'volcano2', x: 34, y: 33, hint: 'ある旅人が言うには、火をふく山の中の、あつい広間で、\n赤くもえる玉を見たそうだよ。' },
-  { id: 'water', item: 'r88_orb_water', map: 'overworld', x: 90, y: 81, hint: '鏡みたいにしずかな湖があるだろう？\nその水の中の道の先で、青い玉が光っていたって話さ。' },
-  { id: 'ice', item: 'r88_orb_ice', map: 'ice_cave2', x: 12, y: 30, hint: '北の雪の国の、何もかも凍りついたほらあな。\nそのおくで、つめたい玉がねむっているらしい。' },
-  { id: 'dark', item: 'r88_orb_dark', map: 'sea_cave', x: 12, y: 21, hint: '波の音がひびく、暗い暗いほらあながあるそうだ。\nそこには、光をすいこむ黒い玉があるとか…。' },
-  { id: 'gold', item: 'r88_orb_gold', map: 'overworld', x: 116, y: 17, hint: 'たぬきが化けてすむという、木のしげった森。\nその森の東のおくに、金色の玉がころがっていたそうな。' },
+  { id: 'water', item: 'r88_orb_water', map: 'overworld', x: 90, y: 81, hint: '鏡みたいに静かな湖があるだろう？\nその水の中の道の先で、青い玉が光っていたって話さ。' },
+  { id: 'ice', item: 'r88_orb_ice', map: 'ice_cave2', x: 12, y: 30, hint: '北の雪の国の、何もかも凍りついたほらあな。\nその奥で、冷たい玉がねむっているらしい。' },
+  { id: 'dark', item: 'r88_orb_dark', map: 'sea_cave', x: 12, y: 21, hint: '波の音がひびく、暗い暗いほらあながあるそうだ。\nそこには、光を吸い込む黒い玉があるとか…。' },
+  { id: 'gold', item: 'r88_orb_gold', map: 'overworld', x: 116, y: 17, hint: 'たぬきが化けてすむという、木のしげった森。\nその森の東の奥に、金色の玉が転がっていたそうな。' },
   { id: 'big', item: 'r88_orb_big', map: 'lab_b5', x: 20, y: 14, hint: '砂の国の、地下ふかくの大きな石の像。\nその足元に、とても大きな玉があるといううわさだよ。' },
   { id: 'tou', item: 'r88_orb_tou', map: 'casino', x: 26, y: 4, hint: '「大当たり！」の声がひびく、にぎやかな所で、\nしゃべる玉を見たって人がいたよ。' },
 ];

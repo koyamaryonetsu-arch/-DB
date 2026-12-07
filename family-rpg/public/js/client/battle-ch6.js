@@ -130,11 +130,11 @@ export function ch6Present(scene, ev, fx, anim, actor) {
     scene.banner('！大砂流の前触れ！氷を当てるか、身を守れ！', 'danger');
   } else if (ev.scSand?.lv === 1) {
     g.audio.sfx('warn');
-    scene.banner('！砂があと1つ！氷でこおらせて、もどそう', 'danger');
+    scene.banner('！砂があと1つ！氷で凍らせて、もどそう', 'danger');
   }
   if (ev.scStop) {
     g.audio.sfx('ice');
-    scene.banner('砂がこおって、大砂流を止めた！', 'combo');
+    scene.banner('砂が凍って、大砂流を止めた！', 'combo');
   } else if (ev.scBack) {
     g.audio.sfx('ice');
     scene.banner('氷で砂がもどった！', 'combo');

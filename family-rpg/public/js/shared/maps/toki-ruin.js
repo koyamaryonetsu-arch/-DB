@@ -22,7 +22,7 @@ export const RUIN_BOSS_ID = 'toki_ruin_boss';
 export const RUIN_MAPS = [...Array.from({ length: RUIN_FLOORS }, (_, i) => ruinMapId(i + 1)), ...Array.from({ length: RUIN_FLOORS }, (_, i) => ruinMapId(i + 1, true)), RUIN_BOSS_ID];
 export const ruinName = (n, past) => `${past ? '時の神殿' : '時の遺跡'}　${n}階${past ? '（千年前）' : ''}`;
 export const RUIN_BOSS_NAME = '時の神殿　番人の間（千年前）';
-export const RUIN_SIGHTS = ['', '切り替えの練習（とびらと、ゆかのあな）', '木の根の道と、根のかべ', '石像をおす', '休み所（時のいずみ）', '千年前のレバーと、今の根の道', '2つのレバーと根の道', '2つの時代で同時に'];
+export const RUIN_SIGHTS = ['', '切り替えの練習（とびらと、ゆかのあな）', '木の根の道と、根のかべ', '石像をおす', '休み所（時の泉）', '千年前のレバーと、今の根の道', '2つのレバーと根の道', '2つの時代で同時に'];
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const RF = (n) => `c6_rf${n}`; // その 階に 来た（目標が かわる。1階は c6_ruin と 同時）

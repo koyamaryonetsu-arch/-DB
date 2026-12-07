@@ -121,7 +121,7 @@ test('第21回の 職業の 服: 服の しゅるいと ぼうし（布の服の
   }
 });
 
-test('第21回の 職業の からだ: かみがた・かみの色・目・オーラは 職業で きまり、よろいを きても のこる', () => {
+test('第21回の 職業の からだ: かみがた・かみの色・目・オーラは 職業で 決まり、よろいを きても 残る', () => {
   assert.deepEqual(['super_saiyan', 'ss2', 'ss3', 'nika'].map((j) => jobBody(j).hair), ['ssj', 'ssj2', 'ssj3', 'nika']);
   assert.equal(jobBody('super_saiyan').aura, 'gold');
   assert.equal(jobBody('nika').aura, 'cloud');
@@ -136,7 +136,7 @@ test('第21回の 職業の からだ: かみがた・かみの色・目・オ�
       for (const dir of DIRS) {
         const a = paintHero({ body: 1, style: 'short', hcol: 'black' }, job, eq, dir, 0, 4);
         const b = paintHero({ body: 1, style: 'twin', hcol: 'pink' }, job, eq, dir, 0, 4);
-        assert.equal(key(a), key(b), `${job} ${eq} ${dir}: じぶんの かみがた・いろに かかわらず おなじ`);
+        assert.equal(key(a), key(b), `${job} ${eq} ${dir}: じぶんの かみがた・いろに か変わらず おなじ`);
       }
     }
   }
@@ -192,7 +192,7 @@ test('第21回の ぶき: それぞれ ちがう かたちで、4方向とも �
   }
 });
 
-test('第21回の ぶき: 名前で わかる 道具は その かたち。いまの ぶきの えは かわらない', () => {
+test('第21回の ぶき: 名前で 分かる 道具は その かたち。今の ぶきの えは 変わらない', () => {
   const T = {
     t_pillow: [{ name: 'ふかふかのまくら', type: 'weapon', cat: 'fan', rank: 2 }, 'pillow'],
     t_selfie: [{ name: '自撮り棒', type: 'weapon', cat: 'staff', rank: 2 }, 'selfie'],
@@ -211,7 +211,7 @@ test('第21回の ぶき: 名前で わかる 道具は その かたち。い�
   for (const id of OLD_IDS) {
     // 新しい ぶき と、それを きたえた もの（'pillow+1' など）は のぞく。第31回の レア装備（src。バクのまくら など）も のぞく
     if (ITEMS[id].type !== 'weapon' || ITEMS[id].src || STUB[id.replace(/\+\d+$/, '')]) continue;
-    assert.ok(!NEW.has(weaponOf(id).shape), `${id}（${ITEMS[id].name}）の えが かわった`);
+    assert.ok(!NEW.has(weaponOf(id).shape), `${id}（${ITEMS[id].name}）の えが 変わった`);
   }
 });
 
@@ -292,14 +292,14 @@ test('第21回の ぶきの 攻撃: まくら・レンチ・キーボード・�
         assert.ok(hit >= 0 && hit < 600, `${id} の あたる じかん ${hit}`);
         assert.ok(fx.parts.length > 3, `${id} の エフェクト`);
         const { t, log } = runFx(fx);
-        assert.ok(t < 2500, `${id} が ながい ${t}ms`);
+        assert.ok(t < 2500, `${id} が 長い ${t}ms`);
         assert.deepEqual(log.nan, [], `${id} の NaN`);
       }
     }
   });
 });
 
-test('第21回の 技の エフェクト: 13の 技が でて、すぐ あたり、1.8びょうで おわる', () => {
+test('第21回の 技の エフェクト: 13の 技が でて、すぐ 辺り、1.8びょうで 終わる', () => {
   withFakeDocument(() => {
     assert.deepEqual([...PARTY_ANIMS].filter((a) => !a.startsWith('r66') && !a.startsWith('r82') && !a.startsWith('r83') && a !== 'hoshin_gunshi_sig' && !a.startsWith('r84') && a !== 'ranma_sig' && !a.startsWith('r85') && a !== 'enjutsushi_sig' && !a.startsWith('r86') && a !== 'tenkaichi_king_sig' && a !== 'yokai_bridge_sig' && !a.startsWith('r88')).sort(), ['aircon', 'nika_drum', 'super_aura'], '第66回の 技（r66…）は のぞく');
     for (const anim of ANIMS13) {
@@ -317,7 +317,7 @@ test('第21回の 技の エフェクト: 13の 技が でて、すぐ あたり
           assert.ok(hit <= 120, `${anim} が あたるのが おそい ${hit}`);
         }
         const { t, log } = runFx(fx);
-        assert.ok(t <= 1800, `${anim} が ながい ${t}ms`);
+        assert.ok(t <= 1800, `${anim} が 長い ${t}ms`);
         assert.ok(log.calls > 100, `${anim} を かいた`);
         assert.deepEqual(log.nan, [], `${anim} の NaN`);
       }
@@ -334,8 +334,8 @@ test('第21回の 技の エフェクト: ほかの 技・つぶの かきかた
   const s0 = src.indexOf('const FINE = {');
   const fine = src.slice(s0, src.indexOf('\n};', s0));
   for (const k of Object.keys(JOB2_FINE)) {
-    assert.ok(!(k in JOB_FINE), `${k} が battlefx-jobs.js と かさなる`);
-    assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と かさなる`);
-    assert.ok(!src.includes(`case '${k}':`), `${k} が battlefx.js の つぶと かさなる`);
+    assert.ok(!(k in JOB_FINE), `${k} が battlefx-jobs.js と 重なる`);
+    assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と 重なる`);
+    assert.ok(!src.includes(`case '${k}':`), `${k} が battlefx.js の つぶと 重なる`);
   }
 });

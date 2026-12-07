@@ -65,7 +65,7 @@ test('戦いの 曲: battle2・battle_strong が まだ ない 時は battle に
   assert.equal(sa2.battleTrack({ snap: { bgm: 'battle', combatants: [{ side: 'enemy', species: 'tm_golem' }] }, mapId: 'overworld' }), 'battle_strong');
 });
 
-test('第2部の 場所: 千年前の マップと 第6〜8章の ダンジョン（今の すがたも）。第1部は ちがう', () => {
+test('第2部の 場所: 千年前の マップと 第6〜8章の ダンジョン（今の 姿も）。第1部は ちがう', () => {
   const part2 = Object.values(MAPS).filter((m) => isPart2Map(m.id, m)).map((m) => m.id);
   for (const id of ['overworld_past', 'c7_field', 'c7s_sea', 'c7i_snow', 'toki_shrine_1f', 'toki_ruin_3f', 'toki_ruin_boss', 'hoshimichi_8f', 'tokei_top', 'c7_temple_2f_now', 'c8c_fort_8f']) {
     assert.ok(part2.includes(id), id);
@@ -122,7 +122,7 @@ test('ボスの だん: 段階の ある ボス（hpBelow）・形態の しる�
   assert.equal(bossStage(e(plain, 1, { slPhase: 2 }), MONSTERS), 1);
   assert.equal(bossStage(e(plain, 1, { zen: 2 }), MONSTERS), 1);
   assert.equal(bossStage(e(plain, 1, { p2: 1 }), MONSTERS), 1);
-  assert.equal(bossStage(e(plain, 0.3, { c7form: 1 }), MONSTERS), 0, '形態の しるしが ある ボスは HP 半分の きまりを 使わない');
+  assert.equal(bossStage(e(plain, 0.3, { c7form: 1 }), MONSTERS), 0, '形態の しるしが ある ボスは HP 半分の 決まりを 使わない');
   // 戦い ぜんたい: ボス戦だけ・下げない
   const enemies = [e('goldoon', 0.5), { side: 'enemy', alive: true, species: 'pururin', hp: 1, maxHp: 10 }];
   assert.equal(battlePhase({ boss: false, enemies, monsters: MONSTERS }), 0);
@@ -142,7 +142,7 @@ test('階の 見分け方（id）', () => {
   for (const id of ['overworld', 'casino', 'sd_gate', 'palace_canal', 'trial_courage']) assert.equal(floorKey(id), null, id);
 });
 
-test('階 → 強さ（最初 0.4 → 最後 1.0。1〜2階・わからない 所は 1）', () => {
+test('階 → 強さ（最初 0.4 → 最後 1.0。1〜2階・分からない 所は 1）', () => {
   assert.equal(depthIntensity(1, 8), 0.4);
   assert.equal(depthIntensity(8, 8), 1);
   assert.equal(depthIntensity(3, 3), 1);
@@ -196,7 +196,7 @@ test('昼と 夜: 屋外の フィールドだけ。夜専用の 曲の ある �
 });
 
 // ───── まわりの音 ─────
-test('まわりの音の わりあて', () => {
+test('周りの音の わりあて', () => {
   const rows = [
     [{ mapId: 'sea', area: 'カモメ港' }, 'waves'],
     [{ mapId: 'overworld', area: 'ルミナの町' }, 'market'],
@@ -292,7 +292,7 @@ test('つなぎこみ: ダンジョンの 階 → 強さ（play の あと）・
   assert.deepEqual(au.log, [['play', 'chapter'], ['tod', 'day']]);
 });
 
-test('つなぎこみ: フィールドの 昼夜を 追いかける・町の まわりの音', () => {
+test('つなぎこみ: フィールドの 昼夜を 追いかける・町の 周りの音', () => {
   const au = fakeAudio();
   const sa = new SceneAudio(au, { tracks: _TRACKS, maps: MAPS, monsters: MONSTERS });
   // ルミナの町の まん中
@@ -330,7 +330,7 @@ test('つなぎこみ: フィールドの 昼夜を 追いかける・町の ま
   assert.ok(au2.log.some((r) => r[0] === 'tod' && r[1] === 'day'));
 });
 
-test('つなぎこみ: 戦いの ピンチ・ボスの だん・おわり', () => {
+test('つなぎこみ: 戦いの ピンチ・ボスの だん・終わり', () => {
   const au = fakeAudio();
   const sa = new SceneAudio(au, { monsters: MONSTERS });
   au.play('boss');
@@ -361,7 +361,7 @@ test('つなぎこみ: 戦いの ピンチ・ボスの だん・おわり', () =
   assert.deepEqual(au.log, [['pinch', true]]);
 });
 
-test('GameAudio: まわりの音 あり／なし（kizuna_audio の amb）・前の音では 鳴らさない', () => {
+test('GameAudio: 周りの音 あり／なし（kizuna_audio の amb）・前の音では 鳴らさない', () => {
   const ga = new GameAudio();
   assert.equal(ga.ambOn, true);
   const calls = [];
@@ -393,8 +393,8 @@ test('ゲームの 各所に つないで いる', () => {
   const script = src('ui/script.js');
   assert.match(script, /g\.audio\.blip\(speaker\)/);
   assert.match(src('ui/counter.js'), /sfx\('talk'\)/);
-  assert.match(src('ui/menu.js'), /まわりの音：/);
+  assert.match(src('ui/menu.js'), /周りの音：/);
   assert.ok(gameFiles().some((f) => f.endsWith('client/audio-scene.js')));
   // 画面に 出る 文字の きまり
-  for (const t of ['まわりの音：あり', 'まわりの音：なし', 'まわりの音は、町のざわめきや波・風の音（新しい音の時だけ）']) assert.deepEqual(checkText(t).filter((p) => p.kind !== 'kana'), [], t);
+  for (const t of ['周りの音：あり', '周りの音：なし', '周りの音は、町のざわめきや波・風の音（新しい音の時だけ）']) assert.deepEqual(checkText(t).filter((p) => p.kind !== 'kana'), [], t);
 });

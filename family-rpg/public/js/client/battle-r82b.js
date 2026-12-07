@@ -24,7 +24,7 @@ export function r82bMarks(a) {
   if (!a?.alive) return out;
   const el = a.tama;
   if (el && TAMA[el]) out.push({ text: `${TAMA[el].mark}玉`, cls: 'tm', color: TAMA[el].color });
-  if (a.kyodai) out.push({ text: `きょだい${a.kyodai}`, cls: 'ky' });
+  if (a.kyodai) out.push({ text: `巨大${a.kyodai}`, cls: 'ky' });
   if (a.raiGuard) out.push({ text: `雷守${a.raiGuard}`, cls: 'up' });
   return out;
 }

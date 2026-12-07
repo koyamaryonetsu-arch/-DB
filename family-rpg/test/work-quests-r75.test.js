@@ -60,7 +60,7 @@ async function rewarded(c, qd, talk) {
 }
 
 // ───── しくみ ─────
-test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つながる 系統・1〜29 の どれとも かさならない）・今の 時代の まだ いらいの ない 場所・c8_spring の あとだけ', () => {
+test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つながる 系統・1〜29 の どれとも 重ならない）・今の 時代の まだ いらいの ない 場所・c8_spring の あとだけ', () => {
   assert.equal(WORK6_QUESTS.length, 3);
   assert.equal(FAMILY_QUESTS.length, 43); // 第80回: 33〜35・第90回: 36〜38・第92回: 39〜41・第94回: 42・43 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(29, 32), WORK6_QUESTS);
@@ -92,7 +92,7 @@ test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つ�
   for (const qd of WORK6_QUESTS) assert.equal(npcAnywhere(qd.npc).map, maps[qd.id], qd.id);
   for (const [k, a] of Object.entries(areas)) for (const id of WORK6_NPC_IDS.filter((x) => x.startsWith(`fq_${k}`))) assert.equal(area(id), a, id);
   const olderAreas = older.map((x) => area(x.npc));
-  for (const qd of WORK6_QUESTS) assert.ok(!olderAreas.includes(area(qd.npc)), `${qd.id}: はじめての 場所`);
+  for (const qd of WORK6_QUESTS) assert.ok(!olderAreas.includes(area(qd.npc)), `${qd.id}: 初めての 場所`);
   for (const m of Object.values(MAPS)) if (m.past || m.id.includes('past') || m.id.startsWith('c7') || m.id.startsWith('c8')) assert.ok(!m.npcs.some((n) => WORK6_NPC_IDS.includes(n.id)), m.id);
   // 嵐の塔の 入り口〈76,47〉の 前は ふさがない
   assert.ok(!MAPS.sea.npcs.some((n) => n.solid && Math.floor(n.x) === 76 && [47, 48].includes(Math.floor(n.y))));
@@ -118,7 +118,7 @@ test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つ�
   }
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
+test('ごほうび: 第64回の 決まり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK6_QUESTS.filter((x) => x.reward.item);
   assert.equal(accs.length, 1, '★5は 1つだけ');
   for (const qd of accs) {
@@ -142,7 +142,7 @@ test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つ�
 });
 
 // ───── 30. かみなり雲 ─────
-test('嵐の島の、ゴロゴロかみなり雲: 3人の話 → 雲に近づく・つかまえる・いっしょに笑う（やり直し）→ 子分と戦う → にじ → ごほうび。ゴム人間がいないと近づけない', async () => {
+test('嵐の島の、ゴロゴロ雷雲: 3人の話 → 雲に近づく・つかまえる・一緒に笑う（やり直し）→ 子分と戦う → にじ → ごほうび。ゴム人間がいないと近づけない', async () => {
   const { bot, c } = await setup(751, { job: 'warrior', flags: OPEN });
   const qd = W.thd;
   assert.ok(shows('fq_thd_cloud', c) && !shows('fq_thd_smile', c));
@@ -223,7 +223,7 @@ test('雪原の広場の、てんてこまいラーメン: 3人の話 → 影分
   assert.ok(q(c, qd.name).ready && q(c, qd.name).who === 'fq_rmn_host');
   c.job = 'warrior';
   await rewarded(c, qd, () => talkTo(bot, 'fq_rmn_host'));
-  assert.ok(shows('fq_rmn_guest', c), 'お客さんが ならぶ');
+  assert.ok(shows('fq_rmn_guest', c), 'お客さんが 並ぶ');
 });
 
 // ───── 地図の しるし・ヒント・困っている人 ─────

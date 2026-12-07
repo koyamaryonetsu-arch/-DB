@@ -110,7 +110,7 @@ test('しくみ: 6つの 新しい たのまれごと（まだ 使っていな�
   for (const n of [...MAPS.hoshiyomi.npcs, ...MAPS.hanono.npcs]) if (WORK2_NPC_IDS.includes(n.id)) assert.ok(npcOpts(n.sprite), n.id);
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 2つだけ・乗り物は 2つ）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
+test('ごほうび: 第64回の 決まり（★5の アクセサリーは 2つだけ・乗り物は 2つ）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK2_QUESTS.filter((x) => x.reward.item);
   assert.ok(accs.length <= 2, '★5は 2つまで');
   for (const qd of accs) {
@@ -314,7 +314,7 @@ test('お仕事いらい板: カーソルを合わせると 必要な職業（�
   assert.ok(fs.readFileSync(new URL('../public/css/style.css', import.meta.url), 'utf8').includes('.choice-info'), 'style.css');
 });
 
-test('お仕事いらい板: 「このいらいを、うける？」→ はい で 受けた しるし → 受けた ものだけ 地図に しるし → 会うと 続き・やめると しるしが 消える', async () => {
+test('お仕事いらい板: 「このいらいを、受ける？」→ はい で 受けた しるし → 受けた ものだけ 地図に しるし → 会うと 続き・やめると しるしが 消える', async () => {
   const { bot, c } = await setup(658);
   const qd = W.weather;
   const map = npcAnywhere(qd.npc).map;

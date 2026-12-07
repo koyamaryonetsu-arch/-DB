@@ -114,18 +114,18 @@ const lastRes = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 const ctxOf = (world, bot) => [...world.battles.values()].find((b) => b.sids.includes(bot.s.id));
 
 // ───────────── 宝の地図: もらった その 場で えらぶ ─────────────
-test('第89回: 戦いで 拾った 地図が いっぱい → 結果の 中で えらぶ（サーバーは「えらんで いる」と 知って いる）', { timeout: 60000 }, async () => {
+test('第89回: 戦いで 拾った 地図が いっぱい → 結果の 中で 選ぶ（サーバーは「選んで いる」と 知って いる）', { timeout: 60000 }, async () => {
   const { world, kid, ck } = await family(21);
   fill(world, ck);
   const ids0 = ck.treasureMaps.map((t) => t.id);
   kid.keepResult = true;
   const end = await winWithMap(world, kid, FIELD.x + 20, FIELD.y);
-  assert.equal(ck.tmPending?.length, 1, 'あずかりに 入る');
+  assert.equal(ck.tmPending?.length, 1, '預かりに 入る');
   const pid = ck.tmPending[0].id;
   assert.ok(end.lines.some((l) => /宝の地図を拾った/.test(l)), '「宝の地図を拾った！」の 行');
   assert.ok(!end.lines.some((l) => /あとで/.test(l)), '「あとで」は ない');
   assert.deepEqual((end.tmAsk || []).map((t) => t.id), [pid], '結果の 中で 聞く 地図');
-  assert.equal(kid.s.busy, 'tmfull', 'えらんで いる 間は サーバーが 知って いる');
+  assert.equal(kid.s.busy, 'tmfull', '選んで いる 間は サーバーが 知って いる');
   // けっかを 閉じても、えらぶまでは「えらんで いる」
   kid.send({ t: 'resultDone' });
   assert.equal(kid.s.busy, 'tmfull');
@@ -138,7 +138,7 @@ test('第89回: 戦いで 拾った 地図が いっぱい → 結果の 中で 
   assert.ok(!ck.treasureMaps.some((t) => t.id === ids0[2]), '捨てた 地図は 消える');
   assert.ok(ck.treasureMaps.some((t) => t.id === pid), '新しい 地図が 入る');
   assert.equal(ck.tmPending, undefined);
-  assert.equal(kid.s.busy, null, 'えらぶと すぐ 動ける');
+  assert.equal(kid.s.busy, null, '選ぶと すぐ 動ける');
 });
 
 test('第89回: あきらめる → 新しい 地図が 消える・すぐ 動ける', { timeout: 60000 }, async () => {
@@ -155,7 +155,7 @@ test('第89回: あきらめる → 新しい 地図が 消える・すぐ 動�
   assert.equal(kid.s.busy, null);
 });
 
-test('第89回: 家族と いっしょの 戦い → えらぶ 人は リーダーの「閉じる」に ついて いかない', { timeout: 60000 }, async () => {
+test('第89回: 家族と 一緒の 戦い → 選ぶ 人は リーダーの「閉じる」に ついて いかない', { timeout: 60000 }, async () => {
   const { world, papa, kid, ck, cp } = await family(23);
   fill(world, ck);
   delete cp.flags.c1_clear; // パパは 地図を 拾わない（ユイだけ 拾う）
@@ -164,22 +164,22 @@ test('第89回: 家族と いっしょの 戦い → えらぶ 人は リーダ�
   kid.keepResult = true;
   const rng = world.rng;
   fightAt(world, papa, FIELD.x, FIELD.y);
-  assert.ok(papa.inBattle && kid.inBattle, 'いっしょに 戦う');
+  assert.ok(papa.inBattle && kid.inBattle, '一緒に 戦う');
   for (const e of ctxOf(world, papa).battle.enemies) e.hp = 1;
   const chance = rng.chance.bind(rng);
   rng.chance = (p) => (p > 0 && p < 0.5 ? true : chance(p));
   try { await until(world, [papa, kid], () => !papa.inBattle && !kid.inBattle, 4000); } finally { rng.chance = chance; }
   const kend = kid.battles.pop();
-  assert.equal(ck.tmPending?.length, 1, 'ユイは あずかりに 入る');
+  assert.equal(ck.tmPending?.length, 1, 'ユイは 預かりに 入る');
   assert.ok(papa.battles.pop().lines.length > 0, 'パパにも 読む 行が ある（ふだんは 仲間が パパに ついて 閉じる）');
-  assert.ok(kend.tmAsk?.length, 'ユイは 結果の 中で えらぶ');
-  assert.ok(!kend.followLeader, 'リーダーが 閉じても ユイの まどは 閉じない');
+  assert.ok(kend.tmAsk?.length, 'ユイは 結果の 中で 選ぶ');
+  assert.ok(!kend.followLeader, 'リーダーが 閉じても ユイの 窓は 閉じない');
   papa.send({ t: 'resultDone' });
-  assert.ok(!kid.msgs.some((m) => m.t === 'resultClose'), 'ユイには「閉じる」が とどかない');
+  assert.ok(!kid.msgs.some((m) => m.t === 'resultClose'), 'ユイには「閉じる」が 届かない');
   assert.equal(kid.s.busy, 'tmfull');
 });
 
-test('第89回: 洞窟の 主の あと・ダイゴの 会話の 中で すぐ えらぶ（「あとで」は ない）', { timeout: 120000 }, async () => {
+test('第89回: 洞窟の 主の あと・ダイゴの 会話の 中で すぐ 選ぶ（「あとで」は ない）', { timeout: 120000 }, async () => {
   const { world, papa: kid, cp: ck } = await family(24); // 物語・洞窟は リーダー（パパ）の もの
   // 洞窟の 主
   const tm = grantTreasureMap(world, ck, { lv: 2 });
@@ -198,10 +198,10 @@ test('第89回: 洞窟の 主の あと・ダイゴの 会話の 中で すぐ �
   const steps = kid.msgs.filter((m) => m.t === 'script').flatMap((m) => m.steps);
   const at = steps.findIndex((s) => s[0] === 'say' && /宝の地図を見つけた！/.test(s[2] || ''));
   assert.ok(at >= 0);
-  assert.equal(steps[at + 1]?.[0], 'tmAsk', '「宝の地図を見つけた！」の すぐ あとで えらぶ');
+  assert.equal(steps[at + 1]?.[0], 'tmAsk', '「宝の地図を見つけた！」の すぐ 後で 選ぶ');
   assert.equal(steps[at + 1][1], kid.s.id);
-  assert.ok(!steps.some((s) => s[0] === 'say' && /あとで|このあと|メニューの「道具」/.test(s[2] || '')), '「あとで」の 文は ない');
-  assert.equal(kid.s.busy, 'tmfull', '会話が 終わっても えらぶまでは「えらんで いる」');
+  assert.ok(!steps.some((s) => s[0] === 'say' && /後で|このあと|メニューの「道具」/.test(s[2] || '')), '「あとで」の 文は ない');
+  assert.equal(kid.s.busy, 'tmfull', '会話が 終わっても 選ぶまでは「選んで いる」');
   kid.send({ t: 'menu', action: 'tmap', op: 'pendGive', pid: ck.tmPending[0].id });
   assert.equal(kid.s.busy, null);
   // ダイゴ
@@ -216,11 +216,11 @@ test('第89回: 洞窟の 主の あと・ダイゴの 会話の 中で すぐ �
   const st2 = kid.msgs.slice(m0).filter((m) => m.t === 'script').flatMap((m) => m.steps);
   const at2 = st2.findIndex((s) => s[0] === 'say' && /を手に入れた！/.test(s[2] || ''));
   assert.ok(at2 >= 0, 'ダイゴが くれる');
-  assert.equal(st2[at2 + 1]?.[0], 'tmAsk', '「手に入れた！」の すぐ あとで えらぶ');
+  assert.equal(st2[at2 + 1]?.[0], 'tmAsk', '「手に入れた！」の すぐ 後で 選ぶ');
   assert.ok(!st2.some((s) => s[0] === 'say' && /このあと|あとで/.test(s[2] || '')));
 });
 
-test('第89回: 通信が 切れて のこった あずかりは、次に 世界に 入った すぐに 聞く', { timeout: 60000 }, async () => {
+test('第89回: 通信が 切れて 残った 預かりは、次に 世界に 入った すぐに 聞く', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(25), rateLimit: false });
   const bot = new Bot(world, 'ソラ');
   await bot.login();
@@ -240,7 +240,7 @@ test('第89回: 通信が 切れて のこった あずかりは、次に 世界
   assert.equal(b2.s.busy, null);
 });
 
-test('第89回: えらんで いる 間に 通信が 切れて つなぎなおす → もう一度 聞く', { timeout: 60000 }, async () => {
+test('第89回: 選んで いる 間に 通信が 切れて つなぎなおす → もう一度 聞く', { timeout: 60000 }, async () => {
   const { world, kid, ck } = await family(26);
   fill(world, ck);
   await winWithMap(world, kid, FIELD.x + 20, FIELD.y);
@@ -254,7 +254,7 @@ test('第89回: えらんで いる 間に 通信が 切れて つなぎなお�
 });
 
 // ───────────── H1〜H5 と ほかの 原因 ─────────────
-test('H1: 地図を えらんで いる 間に リーダーが ボスを 始めても まきこまれない。えらんだ あと「戦いに入る」で 入れる', { timeout: 60000 }, async () => {
+test('H1: 地図を 選んで いる 間に リーダーが ボスを 始めても 巻き込まれない。選んだ あと「戦いに入る」で 入れる', { timeout: 60000 }, async () => {
   const { world, papa, kid, ck } = await family(31);
   fill(world, ck);
   await winWithMap(world, kid, FIELD.x + 2, FIELD.y);
@@ -265,7 +265,7 @@ test('H1: 地図を えらんで いる 間に リーダーが ボスを 始め�
   await until(world, [papa, kid], () => papa.inBattle);
   assert.ok(papa.inBattle);
   assert.notEqual(kid.s.busy, 'script', 'えらんで いる ユイは だいほんに まきこまれない');
-  assert.ok(!kid.inBattle, 'ボスの 戦いにも まきこまれない');
+  assert.ok(!kid.inBattle, 'ボスの 戦いにも 巻き込まれない');
   assert.equal(kid.s.busy, 'tmfull');
   // 「戦いに入る」ボタンが 出る（パーティーの 知らせ）
   const fights = kid.party.fights || [];
@@ -318,7 +318,7 @@ test('H2: リーダーが だいほんで べつの 場所へ 運ばれた ボ�
   assert.equal((kid.party.fights || []).length, 0, '戦いが 終わったら ボタンは 消える');
 });
 
-test('H3: 近づいたのに ことわる 時は かならず わけを 出す', { timeout: 60000 }, async () => {
+test('H3: 近づいたのに 断る 時は 必ず わけを 出す', { timeout: 60000 }, async () => {
   const { world, papa, kid } = await family(33);
   kid.s.busy = 'shop'; // 会話の 時は ほかの ことを して いた（同じ マップの 家族は だいほんに 入る ため）
   runScript(world, papa.s, storyScript([['battle', 'argos']]), { story: true });
@@ -371,7 +371,7 @@ test('H4: 追跡で 止まる 所（リーダーから 1.4）＋ 通信の ず�
   assert.ok(kid.inBattle);
 });
 
-test('H5: 前の 戦いの 結果を 読んで いる 間に ボスが 始まっても、だいほんに 入って いっしょに 戦う', { timeout: 60000 }, async () => {
+test('H5: 前の 戦いの 結果を 読んで いる 間に ボスが 始まっても、だいほんに 入って 一緒に 戦う', { timeout: 60000 }, async () => {
   const { world, papa, kid } = await family(35);
   kid.keepResult = true;
   await winWithMap(world, kid, FIELD.x + 2, FIELD.y); // 地図は いっぱいで ない（あずかりは ない）
@@ -379,7 +379,7 @@ test('H5: 前の 戦いの 結果を 読んで いる 間に ボスが 始まっ
   place(papa, FIELD.x, FIELD.y);
   runScript(world, papa.s, storyScript([['battle', 'argos']]), { story: true });
   await until(world, [papa, kid], () => papa.inBattle);
-  assert.ok(kid.inBattle, '読んで いた ユイも いっしょに 戦う');
+  assert.ok(kid.inBattle, '読んで いた ユイも 一緒に 戦う');
 });
 
 test('ほかの 原因: 途中から 入った 物語の 戦いの あと、サーバーで「だいほん中」の まま 動けなく ならない（2つめの 戦いにも 入れる）', { timeout: 60000 }, async () => {

@@ -41,7 +41,7 @@ const TOP = 'star_tower_top';
 export const C10D_OBJ = {
   start: '流れ星の窪地で、星の音さを鳴らそう',
   tower: 'ホシフル村の北（上）の、星の塔へ。1階の金色に光るゆかに乗って、てっぺんへ',
-  stairs: '星の階段：門の番人に勝って、上へ。星のいずみは、ひとつだけ',
+  stairs: '星の階段：門の番人に勝って、上へ。星の泉は、一つだけ',
   summit: '星の階段の、いただきへ',
   hill: 'ホシフル村の東門の先の、星見の丘へ行こう',
   place: '流れ星の窪地の、金の台に、星の音を置こう',
@@ -72,15 +72,15 @@ function forkScene(title) {
     ['look', cx, cy - 0.6],
     ['guestHide', true],
     ['actor', 'spica_f', { sprite: 'c9a_spica', x: cx, y: cy + 0.6, dir: 'up' }],
-    ...S(SP, '…星の音さ、また、ふるえてる。\nさいごの、ひとつ…。'),
+    ...S(SP, '…星の音さ、また、ふるえてる。\n最後の、一つ…。'),
     ['sfx', 'spell'], ['flash'],
     ...N('――キイィン…！\n星の音さが、高く、すんだ音で、ふるえた。'),
     ['wait', 700],
     ['sfx', 'sparkle'],
     ...N('6つの台の光が、すうっと、より合わさって…\n1本の、金色の光のすじになった。'),
     ['wait', 600],
-    ...N('金色のすじは、森のむこう…\n星の塔の、てっぺんを、まっすぐ、指している。'),
-    ...S(SP, '…金色。さいごの音…ド。'),
+    ...N('金色のすじは、森の向こう…\n星の塔の、てっぺんを、真っ直ぐ、指している。'),
+    ...S(SP, '…金色。最後の音…ド。'),
     ['remove', 'spica_f'], ['guestHide', false],
     ['look'],
     ...title(),
@@ -104,13 +104,13 @@ function topScene() {
     ['actor', 'spica_t', { sprite: 'c9a_spica', x: A.x + 0.5, y: A.y + 1.7, dir: 'up' }],
     ...S(SP, '…ここ。\n音さを、鳴らして。'),
     ['sfx', 'spell'], ['flash'],
-    ...N('――キイィン…！\n音さの音が、夜空へ、すいこまれていく。'),
+    ...N('――キイィン…！\n音さの音が、夜空へ、吸い込まれていく。'),
     ['wait', 700],
     ['sfx', 'sparkle'],
-    ...N('さいだんの上の、夜空から…\n光のつぶが、ひとつずつ、ならんで、おりてきた。'),
+    ...N('祭壇の上の、夜空から…\n光のつぶが、一つずつ、ならんで、降りてきた。'),
     ['flag', C10D.top], ['sync'],
     ['look', TOP_SKYSTAIR10D.x + 0.5, TOP_SKYSTAIR10D.y + 0.5],
-    ...N('光の、階段だ。\n空の、ずっと上へ、つづいている…。'),
+    ...N('光の、階段だ。\n空の、ずっと上へ、続いている…。'),
     ['wait', 600],
     ...S(NO, '…のぼるしか、ないな。'),
     ['remove', 'spica_t'], ['guestHide', false],
@@ -119,13 +119,13 @@ function topScene() {
     ['fade', 'in'],
     ['bgm', C10D_TRACKS.stairs],
     ['look', E.x + 0.5, E.y - 4],
-    ...N('一歩、一歩、光の段を、のぼっていく…。\nふと、下を見ると――'),
+    ...N('一歩、一歩、光の段を、上っていく…。\nふと、下を見ると――'),
     ['wait', 600],
     ...N('雲のすき間に、ミドリナ、シロガネ、コガネ、クモイ…\n世界が、小さく、見えた。'),
     ...S(SP, '…きれい。'),
     ['wait', 500],
     ...S(NO, '上に、門が見える。\nだれかが、立っているな…。'),
-    ...S(NO, 'そばに、星のいずみがある。\nめぐみは3つ。もらえるのは、ひとつだけ、か。'),
+    ...S(NO, 'そばに、星の泉がある。\nめぐみは3つ。もらえるのは、一つだけ、か。'),
     ['look'],
     objStep(),
   ];
@@ -136,9 +136,9 @@ const GATE_TEXT = {
   1: [...N('門の前に、鏡のかけらでできた兵が、立ちふさがった！\n体が、ほんのり、色に光っている…。'),
     ...S(SP, '…あの色。星の音と、同じ色…。'),
     ...S(NO, '色のまくか。\n同じ色の音を、鳴らしてみろ。')],
-  2: N('鏡のかけらの兵が、ふたつ。\nどちらも、ちがう色に、光っている…！'),
-  3: N('ふたつの番人が、ゆらゆらと、色をかえている…。\nこっちにも、色を、うつしてきそうだ！'),
-  4: N('小さな鏡の兵が、みっつ…！\nいっせいに、こっちを、ねらっている。'),
+  2: N('鏡のかけらの兵が、二つ。\nどちらも、ちがう色に、光っている…！'),
+  3: N('二つの番人が、ゆらゆらと、色を変えている…。\nこっちにも、色を、うつしてきそうだ！'),
+  4: N('小さな鏡の兵が、三つ…！\n一斉に、こっちを、ねらっている。'),
 };
 function gateScene(g) {
   const flag = C10D_GATES[g - 1];
@@ -164,20 +164,20 @@ const gateOk = (x, g) => x.flag(C10D.top) && !x.flag(C10D_GATES[g - 1]) && (g ==
 // ───── 星の いずみ（3つの めぐみから 1つ。リーダーが えらぶ）─────
 const BLESS_ORDER = [C10D_BLESS.heal, C10D_BLESS.mind, C10D_BLESS.power];
 const BLESS_SAY = {
-  [C10D_BLESS.heal]: 'みんなの、きずが、すうっと、いえていく…！\n（全員のHPが、全部、回復した）',
+  [C10D_BLESS.heal]: 'みんなの、傷が、すうっと、いえていく…！\n（全員のHPが、全部、回復した）',
   [C10D_BLESS.mind]: '頭の中が、すみわたっていく…！\n（全員のMPが、全部、回復した）',
-  [C10D_BLESS.power]: '体のおくから、力が、わいてくる…！\n（次の戦いの間、全員のあたえるダメージが、1.2倍）',
+  [C10D_BLESS.power]: '体のおくから、力が、わいてくる…！\n（次の戦いの間、全員の与えるダメージが、1.2倍）',
 };
-export const WELL_HELP10D = 'いやしの水…全員のHPを、全部回復。たおれた仲間も、起きる\nちえの水…全員のMPを、全部回復\nちからの水…次の戦いの間、全員のあたえるダメージが1.2倍';
+export const WELL_HELP10D = 'いやしの水…全員のHPを、全部回復。倒れた仲間も、起きる\nちえの水…全員のMPを、全部回復\n力の水…次の戦いの間、全員の与えるダメージが1.2倍';
 function wellSteps(i) {
   return () => [['call', async (run) => {
     const w = run.world;
     if (w.hostOf?.(run.init)) {
-      await run.runSteps(N('星のいずみだ。\nめぐみは、パーティーで、ひとつだけ。リーダーが、えらぼう。'));
+      await run.runSteps(N('星の泉だ。\nめぐみは、パーティーで、一つだけ。リーダーが、選ぼう。'));
       return;
     }
     if (w.c10d.wellUsed(w, run.init, i)) {
-      await run.runSteps(N('星のいずみは、しずかだ。\n（ここの水は、もう、もらった）'));
+      await run.runSteps(N('星の泉は、静かだ。\n（ここの水は、もう、もらった）'));
       return;
     }
     const pick = (kind) => [['call', async (r2) => {
@@ -186,7 +186,7 @@ function wellSteps(i) {
       await r2.runSteps([['sfx', 'heal'], ['flash'], ['say', null, `――「${C10D_BLESS_NAMES[kind]}」を、のんだ。\n${BLESS_SAY[kind]}`]]);
     }]];
     await run.runSteps([
-      ...N('星のいずみだ。\n3つの水が、しずかに、光っている。', '（ひとつだけ、えらべる。えらぶと、ここの水は、なくなる）'),
+      ...N('星の泉だ。\n3つの水が、静かに、光っている。', '（一つだけ、選べる。選ぶと、ここの水は、なくなる）'),
       ['choice', 'どの水を、のむ？', [...BLESS_ORDER.map((k) => C10D_BLESS_NAMES[k]), 'やめる'], [...BLESS_ORDER.map(pick), []],
         [...WELL_HELP10D.split('\n'), 'あとで、えらぶ']],
     ]);
@@ -199,13 +199,13 @@ function mirrorScene() {
   return [
     ['bgm', null],
     ['look', O.x + 0.5, O.y + 2],
-    ...N('空の、いちばん上…。\n金色の光の玉が、しずかに、うかんでいる。'),
-    ...N('その前に…少年が、ひとりで、立っていた。'),
+    ...N('空の、一番上…。\n金色の光の玉が、静かに、うかんでいる。'),
+    ...N('その前に…少年が、一人で、立っていた。'),
     ...S(SP, '…アルゴル。'),
     ['wait', 800],
     ['hideNpc', 'c10d_boy'],
     ['actor', 'boy_m', { sprite: ALGOL, x: B.x + 0.5, y: B.y + 0.5, dir: 'up' }],
-    ...N('少年は、金色の光へ、そっと、手をのばした――'),
+    ...N('少年は、金色の光へ、そっと、手を伸ばした――'),
     ['wait', 600],
     ['sfx', 'dark'], ['shake'], ['flash'],
     ...N('――ピシッ。\n空に、白い、ひびが、走った。'),
@@ -235,11 +235,11 @@ function mirrorScene() {
     ...S(MI, '…女王様に、お知らせせねば。'),
     ['move', 'mirror_m', [[O.x + 0.5, O.y - 7]]],
     ['remove', 'mirror_m'],
-    ...N('鏡は、ふらふらと、空のさけめへ、帰っていった。\nさけめは、すうっと、とじた。'),
+    ...N('鏡は、ふらふらと、空のさけめへ、帰っていった。\nさけめは、すうっと、閉じた。'),
     ['flag', C10D.mirror], ['sync'],
     ['wait', 800],
     ['remove', 'boy_m'],
-    ...N('…ふと見ると、少年のすがたは、もう、どこにもなかった。'),
+    ...N('…ふと見ると、少年の姿は、もう、どこにもなかった。'),
     ['wait', 900],
     ...noteDoSteps(),
   ];
@@ -252,9 +252,9 @@ function noteDoSteps() {
     ['look', O.x + 0.5, O.y + 1.5],
     ['guestHide', true],
     ['actor', 'spica_d', { sprite: 'c9a_spica', x: O.x + 0.5, y: O.y + 2.4, dir: 'up' }],
-    ...N(`${SP}が、そっと、手をのばすと…`),
+    ...N(`${SP}が、そっと、手を伸ばすと…`),
     ['sfx', 'sparkle'], ['flash'],
-    ...N('金色の光は、ふわりと、\nスピカの手の中へ、おりてきた。'),
+    ...N('金色の光は、ふわりと、\nスピカの手の中へ、降りてきた。'),
     ['item', NOTE_DO, 1],
     ['flag', C10D.note], ['sync'],
     ['wait', 1000],
@@ -262,27 +262,27 @@ function noteDoSteps() {
     ['wait', 1200],
     ...N('♪――'),
     ['wait', 2200],
-    ...N('ド、レ、ミ、ファ、ソ、ラ、シ…\nスピカの歌が、さいごの、ひとふしまで、ひびいていく。'),
+    ...N('ド、レ、ミ、ファ、ソ、ラ、シ…\nスピカの歌が、最後の、ひとふしまで、ひびいていく。'),
     ['wait', 2600],
     ...S(SP, '……。'),
     ['wait', 1400],
-    ...S(SP, '…歌えた。\nさいごまで。'),
+    ...S(SP, '…歌えた。\n最後まで。'),
     ['wait', 1000],
     ['sfx', 'sparkle'],
-    ...N('7つの音が、スピカの手から、空へ、浮かび上がった。\n光は、遠くの、ミドリナ地方のほうへ、ながれていく…。'),
+    ...N('7つの音が、スピカの手から、空へ、浮かび上がった。\n光は、遠くの、ミドリナ地方のほうへ、流れていく…。'),
     ...S(NO, '…あっちは、星見の丘か。\n行ってみよう。'),
     ['remove', 'spica_d'], ['guestHide', false],
     ['look', SUMMIT_POS.portal.x + 0.5, SUMMIT_POS.portal.y + 0.5],
-    ...N('ゆかに、光の出口が、ひらいた。\n（星の塔の、てっぺんへ、もどれる）'),
+    ...N('ゆかに、光の出口が、開いた。\n（星の塔の、てっぺんへ、もどれる）'),
     ['look'],
     objStep(),
     ['bgm', 'resume'],
   ];
 }
 const orbSteps = (x) => {
-  if (x.flag(C10D.note)) return N('金色の光が、あった所だ。\n…今は、しずかな、星の石。');
+  if (x.flag(C10D.note)) return N('金色の光が、あった所だ。\n…今は、静かな、星の石。');
   if (x.flag(C10D.mirror)) return noteDoSteps();
-  return N('金色の光の玉だ。\nあたたかい光が、ゆれている…。');
+  return N('金色の光の玉だ。\n暖かい光が、ゆれている…。');
 };
 
 // ───── B1 星見の丘の 星の橋（しずかに。せりふを 少なく）─────
@@ -302,15 +302,15 @@ function bridgeScene() {
     //   ここから スピカの ひとことまでの 間（wait）を 合わせて 52 秒 いじょうに して、ふしが 止まった あとに 言う（読む 時間の ぶん さらに おそく なる）
     ['bgm', C10D_TRACKS.bridge],
     ['wait', 3000],
-    ...N('7つの光が、ひとつずつ、空へ、のぼっていく…。'),
+    ...N('7つの光が、一つずつ、空へ、上っていく…。'),
     ['wait', 5000],
     ...HILL_STATUES10D.map((p, i) => ['actor', `glow_b${i}`, { sprite: 'c10d_glow', x: p.x + 0.5, y: p.y + 0.55, dir: 'down' }]),
-    ...N('丘の、4つの像が、しずかに、光った。'),
+    ...N('丘の、4つの像が、静かに、光った。'),
     ['wait', 5000],
     ['flash'],
     ['actor', 'bridge_b', { sprite: 'c10d_bridge1', x: Q.x + 0.5, y: Q.y + 0.5, dir: 'down' }],
     ['look', Q.x + 0.5, Q.y - 2],
-    ...N('丘から、光の橋が、のびていく。'),
+    ...N('丘から、光の橋が、伸びていく。'),
     ['wait', 7000],
     ['remove', 'bridge_b'],
     ['actor', 'bridge_b', { sprite: 'c10d_bridge2', x: Q.x + 0.5, y: Q.y + 0.5, dir: 'down' }],
@@ -321,7 +321,7 @@ function bridgeScene() {
     ['wait', 8000],
     ...N('……。'),
     ['wait', 6000],
-    ...N('橋は、空の、とちゅうで、止まった。'),
+    ...N('橋は、空の、途中で、止まった。'),
     ['wait', 11000],
     ['look', P.x + 0.5, P.y - 1.5],
     ...S(SP, '…足りない。\nもうひとつ、音が、ある。'),
@@ -363,7 +363,7 @@ function endScene(act4Obj = C10D_OBJ.act4) {
     ['look', PED8_10D.x + 0.5, PED8_10D.y + 1],
     ['actor', 'ped8_e', { sprite: 'c10d_ped8', x: PED8_10D.x + 0.5, y: PED8_10D.y + 0.5, dir: 'down' }],
     ['wait', 900],
-    ...N('台のならびの、いちばん、はしに…\n8つめの、何も、のっていない台が、ふえていた。'),
+    ...N('台の並びの、一番、はしに…\n8つめの、何も、のっていない台が、増えていた。'),
     ['wait', 1400],
     ...S(SP, '……。'),
     ['wait', 1000],
@@ -379,7 +379,7 @@ function endScene(act4Obj = C10D_OBJ.act4) {
 }
 function pedSteps(old, act4Obj) {
   return (x) => {
-    if (x.flag(C10D.act4)) return N('金の台が、やさしく光っている。');
+    if (x.flag(C10D.act4)) return N('金の台が、優しく光っている。');
     if (!x.flag(C10D.start) || !x.flag(C10D.note)) return old ? old(x) : [];
     if (!x.flag(C10D.bridge)) return [...N('金の台だ。'), ...S(SP, '…まだ。\n星見の丘が、呼んでる。')];
     return [['sfx', 'sparkle'], ['flag', C10D_PED.do], ['sync'], ...N('金の台に、星の音（ド）を、置いた。\n金の台が、ぽうっと、光った！'), ...endScene(act4Obj)];
@@ -396,7 +396,7 @@ export function c10dScripts(title, open, old = {}, act4Obj = C10D_OBJ.act4) {
     c10d_mirror_event: (x) => (x.flag(C10D.gate4) && !x.flag(C10D.mirror) ? mirrorScene() : []),
     c10d_orb: orbSteps,
     c10d_bridge_event: (x) => (x.flag(C10D.note) && !x.flag(C10D.bridge) ? bridgeScene() : []),
-    c10d_bridge_look: () => N('とちゅうで止まった、光の橋だ。\n空の、ずっと上へ、のびている…。'),
+    c10d_bridge_look: () => N('途中で止まった、光の橋だ。\n空の、ずっと上へ、伸びている…。'),
     c10_ped_do: pedSteps(old.ped, act4Obj),
     c10d_ped8: () => N('8つめの、石の台だ。\n…何も、のっていない。'),
   };
@@ -421,15 +421,15 @@ export const CH10D_OBJECTIVE_TARGETS = {
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH10D_OBJECTIVE_TALK = {
   [C10D_OBJ.start]: T4('窪地で、星の音さを鳴らしてみよう。', '窪地で、音さを鳴らそうぜ！',
-    'さいごの星の音の場所、音さが教えてくれるかもしれません。', 'おんさを、ならそう！'),
+    '最後の星の音の場所、音さが教えてくれるかもしれません。', 'おんさを、ならそう！'),
   [C10D_OBJ.tower]: T4('星の塔の1階で、金色に光るゆかに乗ろう。', '星の塔だ！てっぺんまで、ひとっとびだぜ！',
     '1階の、2つの像の間のゆかが、光っているそうですよ。', 'きんいろのゆかに、のろう！'),
-  [C10D_OBJ.stairs]: T4('いずみの水は、ひとつだけ。今、何が足りないかを見て、えらぼう。', '門の番人なんか、ぶっとばしてやろうぜ！',
+  [C10D_OBJ.stairs]: T4('泉の水は、一つだけ。今、何が足りないかを見て、選ぼう。', '門の番人なんか、ぶっとばしてやろうぜ！',
     '色のまくには、同じ色の音を、鳴らすといいみたいです。', 'もんを、あけよう！'),
   [C10D_OBJ.summit]: T4('いただきは、もうすぐだ。じゅんびを、ととのえよう。', 'あと少しだ！いただきまで、行こうぜ！',
     '金色の光が、上で、待っていますよ。', 'いただきへ、いこう！'),
   [C10D_OBJ.hill]: T4('ミドリナ地方の、星見の丘へ行こう。', '星見の丘まで、ひとっ走りだぜ！',
-    '7つの音の光が、星見の丘のほうへ、ながれていきましたね。', 'ほしみのおかへ、いこう！'),
+    '7つの音の光が、星見の丘のほうへ、流れていきましたね。', 'ほしみのおかへ、いこう！'),
   [C10D_OBJ.place]: T4('窪地の、金の台に、星の音を置こう。', '窪地へもどって、台に音を置こうぜ！',
     '流れ星の窪地の台が、待っていますよ。', 'だいに、おとを、おこう！'),
   [C10D_OBJ.act4]: T4('第2章は、ここまで。続きは、アップデートを待とう。', '8つめの台、気になるな！',
@@ -471,7 +471,7 @@ export const SHOP10D_CRATER = 'c10d_crater';
 function makeShop10d() {
   if (SHOPS[SHOP10D_CRATER] || !SHOPS[SHOP10C_CRATER]) return;
   const base10 = SHOPS[SHOP10C_CRATER];
-  SHOPS[SHOP10D_CRATER] = { ...base10, hello: 'いらっしゃい！\n金の星の音の、ふしぎな品が入ったぜ。', items: [...base10.items, ...C10D_SHOP_ADD.filter((id) => !base10.items.includes(id))] };
+  SHOPS[SHOP10D_CRATER] = { ...base10, hello: 'いらっしゃい！\n金の星の音の、不思議な品が入ったぜ。', items: [...base10.items, ...C10D_SHOP_ADD.filter((id) => !base10.items.includes(id))] };
 }
 makeShop10d();
 

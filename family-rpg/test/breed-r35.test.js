@@ -38,7 +38,7 @@ const lastRes = (bot) => bot.msgs.filter((m) => m.t === 'svcRes').pop();
 const companion = (c, key) => c.companions.find((e) => e.key === key);
 
 // 第43回 A: ランクは「めずらしさ」（data/monster-ranks.js）。くわしくは test/monsters-r43a.test.js
-test('ランク: すべての 仲間の 魔物に F〜SS。ボス級は SS・ほかは S まで（第43回 A から めずらしさで きまる）', () => {
+test('ランク: 全ての 仲間の 魔物に F〜SS。ボス級は SS・ほかは S まで（第43回 A から めずらしさで 決まる）', () => {
   assert.deepEqual(RANKS, ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SS', '★']);
   for (const sp of Object.keys(MONSTER_FRIENDS)) {
     const r = rankOf(sp, MONSTERS);
@@ -53,7 +53,7 @@ test('ランク: すべての 仲間の 魔物に F〜SS。ボス級は SS・ほ
   assert.ok(rankIdx('ikazuchi_tiger', MONSTERS) >= rankIdx('star_panther', MONSTERS));
 });
 
-test('弱く ならない: 子の ランクは 高いほうの 親と 同じか 1つ上（特定配合でも 下がる 子は 最後）。どちらの 親から えらんでも 同じ 候補・同じ ならび', () => {
+test('弱く ならない: 子の ランクは 高いほうの 親と 同じか 1つ上（特定配合でも 下がる 子は 最後）。どちらの 親から 選んでも 同じ 候補・同じ 並び', () => {
   const sps = Object.keys(MONSTER_FRIENDS);
   const rng = makeRng(3);
   for (let i = 0; i < 600; i++) {
@@ -112,7 +112,7 @@ test('能力の 受けつぎ: 子の Lv1 の 能力に 両親の 今の 能力�
   assert.ok(bareStats(p).str < plainSt.str * 2.55, `${bareStats(p).str} / ${plainSt.str}`);
 });
 
-test('配合前の 目安: 強いほうの 親の レベルまで 育てた 子と、強いほうの 親を くらべる（↑→↓）。弱く なる 時は down', () => {
+test('配合前の 目安: 強いほうの 親の レベルまで 育てた 子と、強いほうの 親を 比べる（↑→↓）。弱く なる 時は down', () => {
   // 同じ しゅぞくを 育てなおす → 受けつぎぶん 強く なる
   const up = breedForecast(lv('wolf', 30, 0), lv('wolf', 30, 0), 'wolf', 10);
   assert.equal(up.trend, 'up');
@@ -130,7 +130,7 @@ test('配合前の 目安: 強いほうの 親の レベルまで 育てた 子�
   assert.equal(up.cap, Math.min(MAX_LEVEL, 70 + 10 * rankIdx('wolf', MONSTERS) + 10));
 });
 
-test('レベルの 上限: ランク F で 70・ランクごとに +10・＋で 上がる（第43回 A。前は 50・+5）。180（MAX_LEVEL。第111回 L班で 150 → 180）は こえない。むかしの 仲間は 180まで', () => {
+test('レベルの 上限: ランク F で 70・ランクごとに +10・＋で 上がる（第43回 A。前は 50・+5）。180（MAX_LEVEL。第111回 L班で 150 → 180）は 越えない。昔の 仲間は 180まで', () => {
   const m = newMonsterCompanion({ id: 'x', species: 'pururin', level: 1 });
   assert.equal(m.ranked, 1);
   assert.equal(monsterLevelCap(m, MONSTERS), 70);
@@ -203,7 +203,7 @@ test('ランク配合は ない（第43回 A）: S どうし・Lv60 でも 品�
   const hi = breedCandidates(lv('shadow_mage', 60, 20), lv('clockwork_knight', 60, 20), MONSTERS);
   assert.ok(!hi.items.some((it) => it.kind === 'rank'));
   assert.ok(!hi.items.some((it) => MONSTER_FRIENDS[it.sp].rank === 'SS'));
-  assert.equal(RANK_BREED_LV, 30, '数だけ のこす');
+  assert.equal(RANK_BREED_LV, 30, '数だけ 残す');
 });
 
 test('4体配合: 両親と 祖父母が みんな つちくいムカデ → ガイアイーター（血統を 記録）。ぷるりん ×4 → きらきらぷるりん', () => {
@@ -221,7 +221,7 @@ test('4体配合: 両親と 祖父母が みんな つちくいムカデ → ガ
   assert.deepEqual(L, { p: ['gaia_larva', 'rock_mole'], g: [['gaia_larva', 'gaia_larva'], null] });
 });
 
-test('特定配合（ふえた 組み合わせ）: 第4章・第5章の 強い 魔物も 配合で。親より ランクが 低い 子は 一覧の 最後（第43回 A: やせいの 子の ランクは めずらしさ）', () => {
+test('特定配合（増えた 組み合わせ）: 第4章・第5章の 強い 魔物も 配合で。親より ランクが 低い 子は 一覧の 最後（第43回 A: やせいの 子の ランクは めずらしさ）', () => {
   const R35 = BREED_RECIPES.slice(-7);
   for (const r of R35) {
     assert.ok(MONSTER_FRIENDS[r.a] && MONSTER_FRIENDS[r.b] && MONSTER_FRIENDS[r.child], r.child);
@@ -235,7 +235,7 @@ test('特定配合（ふえた 組み合わせ）: 第4章・第5章の 強い �
   }
 });
 
-test('本当に 配合: 4体配合で ガイアイーター（新生配合で 血統を 作る）。受けつぎ・血統・ランクが セーブに のこる', { timeout: 60000 }, async () => {
+test('本当に 配合: 4体配合で ガイアイーター（新生配合で 血統を 作る）。受けつぎ・血統・ランクが セーブに 残る', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(35);
   const breed = (a, b, child) => {
     bot.send({ t: 'svc', kind: 'tavern', action: 'breed', a, b, child });
@@ -291,7 +291,7 @@ test('本当に 配合: 素材配合は 品が なくなる（品が ないと �
   assert.ok(!companion(c, a.key) && !companion(c, b.key));
 });
 
-test('画面の 文字（漢字の きまり・スペース）。monsters-boss.js・farewell.js は kanji-check の 対象', () => {
+test('画面の 文字（漢字の 決まり・スペース）。monsters-boss.js・farewell.js は kanji-check の 対象', () => {
   const files = gameFiles().map((f) => f.replace(/\\/g, '/'));
   for (const f of ['public/js/shared/data/monsters-boss.js', 'public/js/shared/world/farewell.js']) assert.ok(files.some((x) => x.endsWith(f)), f);
   for (const f of ['public/js/shared/data/monsters-boss.js', 'public/js/shared/data/companions.js', 'public/js/shared/world/breed.js', 'public/js/shared/world/farewell.js', 'public/js/client/ui/services.js']) {
@@ -305,7 +305,7 @@ const fill = (c, n) => { while (c.companions.length < n) assert.ok(addMonsterEnt
 const said = (bot, re, from = 0) => bot.msgs.slice(from).filter((m) => m.t === 'script').some((m) => m.steps.some((st) => st[0] === 'say' && re.test(st[2])));
 const choicesOf = (bot, from = 0) => bot.msgs.slice(from).filter((m) => m.t === 'script').flatMap((m) => m.steps.filter((st) => st[0] === 'choice'));
 
-test('さよなら: 人間の 仲間とも 別れられる。あとで 酒場で また さそえる（レベル1から・装備は 袋へ）', { timeout: 60000 }, async () => {
+test('さよなら: 人間の 仲間とも 別れられる。後で 酒場で また さそえる（レベル1から・装備は 袋へ）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(40);
   bot.send({ t: 'svc', kind: 'tavern', action: 'recruit', key: 'npc_gard' });
   assert.ok(lastRes(bot).ok);
@@ -345,7 +345,7 @@ test('さよなら: 酒場が いっぱいでも、だれかと さよならし�
   assert.equal(c.companions.length, before);
 });
 
-test('さよなら: 仲間が いっぱいでも 魔物は 仲間に なりたがる →「はい」→ だれと さよならするか えらぶ（やめるも できる）', { timeout: 60000 }, async () => {
+test('さよなら: 仲間が いっぱいでも 魔物は 仲間に なりたがる →「はい」→ だれと さよならするか 選ぶ（やめるも できる）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(42);
   fill(c, ROSTER_MAX);
   // 戦いの おわり: いっぱいでも なりたがる

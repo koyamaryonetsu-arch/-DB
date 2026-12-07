@@ -141,6 +141,6 @@ export function sourceText(s, maxPlaces = 2) {
   if (s.kind === 'note') return s.name;
   const where = s.places.length ? `（${s.places.slice(0, maxPlaces).join('・')}${s.places.length > maxPlaces ? 'など' : ''}）` : s.boss ? '（ボス）' : '';
   // 落とす 回数の 目安（何体に 1回）
-  const often = s.boss ? '' : s.n <= 5 ? 'よく' : s.n <= 12 ? 'ときどき' : 'たまに';
+  const often = s.boss ? '' : s.n <= 5 ? 'よく' : s.n <= 12 ? '時々' : 'たまに';
   return `${s.name}が${often}落とす${where}`;
 }

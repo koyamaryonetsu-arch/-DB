@@ -35,7 +35,7 @@ test('第51回 o8: 4つの 職業の 技 全部に 自分だけの えんしゅ�
   assert.ok(axDef('ox_tk_yomi_hit'));
 });
 
-test('第51回 o8: どれも 伝説の 予算（合計 1.6〜2.4びょう・構えは みじかく 気なし）。看板の 技は 一番 長い', () => {
+test('第51回 o8: どれも 伝説の 予算（合計 1.6〜2.4びょう・構えは 短く 気なし）。看板の 技は 一番 長い', () => {
   const B = AX_BUDGET_ORIG.legend;
   for (const [key, anim] of Object.entries(AX_SKILLS_O8)) {
     const P = axPlan(anim, { key });
@@ -49,7 +49,7 @@ test('第51回 o8: どれも 伝説の 予算（合計 1.6〜2.4びょう・構�
   }
 });
 
-test('第51回 o8: 看板の 技は 敵1体でも つぶが 多い・敵5体でも 上限を こえない', () => {
+test('第51回 o8: 看板の 技は 敵1体でも つぶが 多い・敵5体でも 上限を 越えない', () => {
   const hi = Math.round(AX_BUDGET_ORIG.legend.parts[1] * 1.1);
   for (const [anim, key] of [['ox_detective_king_sig', 'detective_king_sig'], ['ox_galaxy_queen_sig', 'galaxy_queen_sig'], ['ox_grand_magus_sig', 'grand_magus_sig'], ['ox_sword_saint_sig', 'sword_saint_sig']]) {
     const one = playAx(anim, ONE, { ability: key });
@@ -67,7 +67,7 @@ test('第51回 o8: 味方に かける 技（いやし・バリア・かんむ�
   }
 });
 
-test('第51回 o8: 画面の 文字は カタカナと 記号（カットイン・画面の くらさ なし）', () => {
+test('第51回 o8: 画面の 文字は カタカナと 記号（カットイン・画面の 暮らさ なし）', () => {
   for (const f of ['kit', 'tantei', 'ginga', 'madou', 'kensei']) {
     const src = readFileSync(new URL(`../public/js/client/render/axfx-o8-${f}.js`, import.meta.url), 'utf8').replace(/\/\/.*$/gm, '');
     assert.ok(!/\bcutIn\s*\(|\.dim\s*\(/.test(src), f);

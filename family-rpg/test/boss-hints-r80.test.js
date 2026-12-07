@@ -140,7 +140,7 @@ test('冒険のしおり: 物語の だんに 今までに 出た ヒント（�
   assert.deepEqual(bossHintsSeen({ bossLoss: { treant: 2 } }), []);
 });
 
-test('文字のきまり（使える 漢字・空白）と gameFiles', () => {
+test('文字の決まり（使える 漢字・空白）と gameFiles', () => {
   const files = gameFiles();
   for (const f of ['public/js/shared/data/boss-hints.js', 'public/js/shared/world/boss-hints.js']) {
     const full = files.find((y) => y.endsWith(f));
@@ -164,7 +164,7 @@ async function fight(world, bots, id, outcome) {
   runSteps(world, lead.s, [['battle', id]]);
   const ctx = await battleOf(world);
   assert.ok(ctx, '戦いが 始まった');
-  for (const b of bots.slice(1)) if (!ctx.sids.includes(b.s.id)) assert.fail('家族も いっしょ');
+  for (const b of bots.slice(1)) if (!ctx.sids.includes(b.s.id)) assert.fail('家族も 一緒');
   if (outcome === 'lose') for (const a of ctx.battle.allies) { a.hp = 0; a.alive = false; }
   else for (const e of ctx.battle.enemies) { e.hp = 0; e.alive = false; }
   ctx.battle.checkEnd();
@@ -177,7 +177,7 @@ function placeNearBoss(world, bot, id) {
   return sp;
 }
 
-test('一人: 負ける → ヒント1（トキネ）と「もう一度いどむ」→ ボスの 手前へ → 負ける → ヒント2 → 勝つ → 数が 消える。お金の 決まりは かわらない', { timeout: 120000 }, async () => {
+test('一人: 負ける → ヒント1（トキネ）と「もう一度いどむ」→ ボスの 手前へ → 負ける → ヒント2 → 勝つ → 数が 消える。お金の 決まりは 変わらない', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(80), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -218,7 +218,7 @@ test('一人: 負ける → ヒント1（トキネ）と「もう一度いどむ
   assert.ok(!sayTexts(ken, from).some((s) => BOSS_HINTS[id].includes(s[2])));
 });
 
-test('家族: いっしょに 負けると 2人とも 数える・2人とも ヒントが 出る・えらぶのは リーダー・もう一度は 2人とも', { timeout: 120000 }, async () => {
+test('家族: 一緒に 負けると 2人とも 数える・2人とも ヒントが 出る・選ぶのは リーダー・もう一度は 2人とも', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(81), rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');

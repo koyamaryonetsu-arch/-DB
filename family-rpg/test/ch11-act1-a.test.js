@@ -93,7 +93,7 @@ async function solveCon(bot, mapId, id, opts) {
   for (const m of sol.path) await goDir(bot, m.dir, opts);
 }
 
-test('名前の 約束: マップ 5まい・タイル 621〜660・宝箱の id・一本の 線・台本・やり直しの 行き先・曲・字の きまり・かりは 本体から 読まない', () => {
+test('名前の 約束: マップ 5まい・タイル 621〜660・宝箱の id・一本の 線・台本・やり直しの 行き先・曲・字の 決まり・かりは 本体から 読まない', () => {
   assert.deepEqual(CH11A_MAPS, ['c11_sea', 'c11a_perch', 'c11a_isle1', 'c11a_isle2', 'c11a_isle3']);
   for (const id of C11A_MAP_IDS) {
     const m = MAPS[id];
@@ -102,7 +102,7 @@ test('名前の 約束: マップ 5まい・タイル 621〜660・宝箱の id�
     assert.ok(m.noExplore, `${id} は「行った 所」の 地図を 取らない（セーブを 小さく）`);
     assert.ok(C11A_TRACK_IDS.includes(m.bgm), `${id} の 曲は この 幕の id`);
   }
-  assert.ok(MAPS.c11_sea.sailable && MAPS.c11_sea.ship === 'star_ship', '星の海は 星の船で すすむ');
+  assert.ok(MAPS.c11_sea.sailable && MAPS.c11_sea.ship === 'star_ship', '星の海は 星の船で 進む');
   assert.equal(MAPS.c11a_isle1.c11aIsle, 1);
   const ids = Object.entries(T).filter(([k]) => k.startsWith('C11A_')).map(([, v]) => v).sort((a, b) => a - b);
   assert.ok(ids.length && ids.every((v) => v >= C11A_TILE_FIRST && v <= C11A_TILE_LAST), 'タイル 621〜660');
@@ -155,7 +155,7 @@ test('名前の 約束: マップ 5まい・タイル 621〜660・宝箱の id�
   for (const n of [1, 2, 3]) assert.deepEqual(Object.keys(MAPS[`c11a_isle${n}`].spawnCounts), [`t11a_isle${n}`]);
 });
 
-test('台本の きまり: 明かす じゅん（女王・きまり・ながす を 出さない）・カイ・ソリトゥス・第1部と 第2部の 秘密・少年は ヨイの 一言 だけ・もとの お話の 名前を 書かない', () => {
+test('台本の 決まり: 明かす じゅん（女王・決まり・流す を 出さない）・カイ・ソリトゥス・第1部と 第2部の 秘密・少年は ヨイの 一言 だけ・もとの お話の 名前を 書かない', () => {
   const S = openScripts();
   const all = new Set([...C11A_LINE, ...C11A_LIGHTS, ...C11A_CON_IDS, 'c10_act4', C11A_LENS]);
   const fl = Object.fromEntries([...all].map((f) => [f, true]));
@@ -167,7 +167,7 @@ test('台本の きまり: 明かす じゅん（女王・きまり・ながす 
     ...Object.entries(S).map(([, fn]) => fn(ctx(fl))), ...Object.entries(S).map(([, fn]) => fn(ctx({}))),
   ];
   const text = JSON.stringify(scenes);
-  for (const w of ['カイ', 'ソリトゥス', 'ネフィ', 'カリム', 'ミナモ', 'リオン', '勇者', '女王', 'きまり', 'ながす', 'ながさ', 'おとさ', 'ミラーレ', '鏡',
+  for (const w of ['カイ', 'ソリトゥス', 'ネフィ', 'カリム', 'ミナモ', 'リオン', '勇者', '女王', 'きまり', 'ながす', 'ながさ', '落とさ', 'ミラーレ', '鏡',
     'アルゴル', '王女', 'むすめ', '姫', 'ピーター', 'フック', 'ワニ', 'ティンカー', 'ネバー', '妖精', 'かぎの手', 'ウェンディ']) {
     assert.ok(!text.includes(w), `台本に「${w}」を 書かない`);
   }
@@ -176,7 +176,7 @@ test('台本の きまり: 明かす じゅん（女王・きまり・ながす 
   assert.ok(perch.includes('明るい星と、暗い星') && perch.includes('3つの星座の明かり') && perch.includes('暗い三日月に乗った子'));
   const says = scenes.flat(2).filter((s) => Array.isArray(s) && s[0] === 'say');
   assert.ok(!says.some((s) => /少年|アルゴル/.test(String(s[1]))), '少年は 話さない');
-  assert.ok(!text.includes('c9c_algol') && !text.includes('"algol"'), '少年の すがたは 出さない');
+  assert.ok(!text.includes('c9c_algol') && !text.includes('"algol"'), '少年の 姿は 出さない');
   // ガンツ・ノクト・スピカの 大事な ことば
   assert.ok(JSON.stringify(scenes[0]).includes('橋が足りないなら、先は、船で行けばいい') && JSON.stringify(scenes[0]).includes('空の海の、地図がない'));
   assert.ok(JSON.stringify(scenes[0]).includes('第3章　星の海') && JSON.stringify(scenes[0]).includes('第1幕　星の船と、星座の島'), '題の 画面');
@@ -184,7 +184,7 @@ test('台本の きまり: 明かす じゅん（女王・きまり・ながす 
   const pir = JSON.stringify(scenes[5]);
   assert.ok(pir.includes('門を通る者からは、光をいただく') && pir.includes('チク、タク') && pir.includes('たのまれただけだ') && pir.includes('かがやきの使い'));
   assert.ok(pir.includes('帰ってきた、のかな') && pir.includes('第1幕　クリア！'));
-  assert.ok(pir.includes('にげていった'), '船長は たおれない（にげる）');
+  assert.ok(pir.includes('にげていった'), '船長は 倒れない（にげる）');
 });
 
 test('閉じた 幕（PART3_C11A_OPEN）: 窪地で ガンツと 話しても 始まらない・第2章 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
@@ -220,7 +220,7 @@ test('閉じた 幕（PART3_C11A_OPEN）: 窪地で ガンツと 話しても �
   assert.equal(storyPlace({ flags: flagsOf(...UPTO('c10_act4')) }).label, '第3部 第2章 第4幕', '始まる 前は 第2章 の まま');
 });
 
-test('目標: すすみぐあいから なおせる（明かりは すきな じゅん）・行き先と 一言', () => {
+test('目標: 進みぐあいから なおせる（明かりは すきな じゅん）・行き先と 一言', () => {
   const o = (...fl) => objective11a(hasOf(['c10_act4', ...fl]));
   assert.equal(o(), C11A_OBJ.start);
   assert.equal(o('c11a_start'), C11A_OBJ.lens);
@@ -245,7 +245,7 @@ test('目標: すすみぐあいから なおせる（明かりは すきな じ
     assert.ok(CH11A_OBJECTIVE_TARGETS[t]?.length, `行き先: ${t}`);
     for (const p of CH11A_OBJECTIVE_TARGETS[t]) assert.ok(MAPS[p.map], p.map);
     const talk = CH11A_OBJECTIVE_TALK[t];
-    assert.ok(talk, `ひとこと: ${t}`);
+    assert.ok(talk, `一言: ${t}`);
     for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k] && [...talk[k]].length >= 9, `${t} ${k} は 9字 以上`);
   }
 });
@@ -278,15 +278,15 @@ test('前の 章を 遊んで いる 人を こわさない: 灯台島・星見�
   assert.ok([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !isBlocked(sea, K.x + dx, K.y + dy, has)), '灯台守の となりに 立てる');
 });
 
-test('星の海: 流れで 行き止まりが ない（どこからでも 橋の先の はとばへ もどれる）・島の はとばに とどく・流れは ぐるっと まわらない・門の むこうへは 行けない', () => {
+test('星の海: 流れで 行き止まりが ない（どこからでも 橋の先の はとばへ もどれる）・島の はとばに 届く・流れは ぐるっと 回らない・門の 向こうへは 行けない', () => {
   const m = MAPS.c11_sea;
   const has = () => false;
   // 流れの マス: 運ばれた 先は しずかな 海（止まる 所）
   for (const [k, c] of Object.entries(CURRENTS11A)) {
     const [x, y] = c[0];
     const r = carry(m, x, y, has);
-    assert.ok(!r.loop, `${k} は まわらない`);
-    assert.equal(m.tiles[r.y * m.w + r.x], T.C11A_SEA, `${k} の 先は しずかな 海 (${r.x},${r.y})`);
+    assert.ok(!r.loop, `${k} は 回らない`);
+    assert.equal(m.tiles[r.y * m.w + r.x], T.C11A_SEA, `${k} の 先は 静かな 海 (${r.x},${r.y})`);
   }
   const dockKey = key(SEA_BRIDGE11A[0].x, SEA_BRIDGE11A[0].y); // 橋の先の はとばの 先の 光の 橋（ふむと 星見の丘へ）
   const start = flowReach(m, [SEA_ARRIVE11A.x, SEA_ARRIVE11A.y], has);
@@ -295,7 +295,7 @@ test('星の海: 流れで 行き止まりが ない（どこからでも 橋の
   assert.ok(start.pits.has(dockKey));
   // 門の 前に とどく・門の むこう（きりの 先）には とどかない
   assert.ok(start.stops.has(key(SEA_GATE11A.x + 1, SEA_GATE11A.y + 1)), '門の 前');
-  for (const k of start.stops) assert.ok(Number(k.split(',')[1]) > SEA_GATE11A.y, `門の むこうへは 行けない ${k}`);
+  for (const k of start.stops) assert.ok(Number(k.split(',')[1]) > SEA_GATE11A.y, `門の 向こうへは 行けない ${k}`);
   // どこで 止まっても、橋の先の はとばへ もどれる（はとばから 島に 入って 出た 所からも）
   const outs = Object.values(ISLES11A).map((I) => key(I.sea.x, I.sea.y));
   for (const k of new Set([...start.stops, ...outs])) {
@@ -317,7 +317,7 @@ test('星の海: 流れで 行き止まりが ない（どこからでも 橋の
   assert.ok(String(m.zoneAt(SEA_ARRIVE11A.x, SEA_ARRIVE11A.y)).startsWith('safe'));
 });
 
-test('ひとふで書きの 星座: 7つとも ひとふでで とける（島の きまり こみ）・入口の 星から 始められる・まちがった 入口も ある・とき方を 1つ 出す', () => {
+test('ひとふで書きの 星座: 7つとも ひとふでで とける（島の 決まり こみ）・入口の 星から 始められる・まちがった 入口も ある・とき方を 1つ 出す', () => {
   assert.deepEqual(CON_IDS11A.sort(), [...C11A_CON_IDS].sort());
   const placed = { [C11A_CON.con0]: conOn('sea', C11A_CON.con0) };
   for (const n of [1, 2, 3]) for (const C of MAPS[`c11a_isle${n}`].c11aCons) placed[C.id] = C;
@@ -366,7 +366,7 @@ test('サーバー: 星の 上で 線の 向き → うかんで 次の 星へ�
   const con = conOn('c11a_isle1', C11A_CON.con1a);
   assert.ok(con.entries.includes(0) && !goodStarts11a(con, [0]).length);
   await enterStar(bot, 'c11a_isle1', con, 0);
-  assert.equal(conState11a(world, bot.s, con).entry.get(bot.s.id), 0, 'はじめの 星');
+  assert.equal(conState11a(world, bot.s, con).entry.get(bot.s.id), 0, '初めの 星');
   await goDir(bot, 'right');
   assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], con.stars[1], '線の 上を 次の 星まで');
   assert.equal(conState11a(world, bot.s, con).used, 1);
@@ -379,7 +379,7 @@ test('サーバー: 星の 上で 線の 向き → うかんで 次の 星へ�
   for (const d of ['down', 'left', 'left', 'up']) await goDir(bot, d);
   assert.equal(conState11a(world, bot.s, con).used, 0, '線が 消えた');
   assert.equal(conState11a(world, bot.s, con).retries, 1);
-  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], con.stars[0], 'はじめの 星');
+  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], con.stars[0], '初めの 星');
   assert.ok(bot.msgs.some((m) => m.t === 'toast' && m.text.includes('行ける線が、なくなった')));
   // 「やり直す」（星を しらべる）
   await goDir(bot, 'right');
@@ -397,7 +397,7 @@ test('サーバー: 星の 上で 線の 向き → うかんで 次の 星へ�
   await stepOn(bot, con.stars[0][0], con.stars[0][1]);
   await stepOn(bot, g[0], g[1]);
   const st = conState11a(world, bot.s, con);
-  assert.equal(st.used, 0, '地面へ おりたら 線が 消えた');
+  assert.equal(st.used, 0, '地面へ 降りたら 線が 消えた');
   assert.equal(st.retries, C11A_HELP_START);
   await tickN(world, 3);
   const snap = [...bot.msgs].reverse().find((m) => m.t === 'snap' && m.c11a)?.c11a?.[con.id];

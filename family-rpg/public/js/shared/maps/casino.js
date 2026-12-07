@@ -172,7 +172,7 @@ export function buildCasinoMaps() {
       npc('c_croupier', 'ルーレットのディーラー', [7.5, 11], 'dealer', 'casino_roulette'),
     ],
     chests: [],
-    signs: [{ x: 19, y: 11, text: '↓ すごろく場\nすごろく券で、さいころのすごろく遊び！\n宝の地図をたくさんクリアすると、大きなすごろくがあらわれる。' }],
+    signs: [{ x: 19, y: 11, text: '↓ すごろく場\nすごろく券で、さいころのすごろく遊び！\n宝の地図をたくさんクリアすると、大きなすごろくが現れる。' }],
     warps: [
       { x: SUGOROKU_STAIRS.x, y: SUGOROKU_STAIRS.y, to: { map: 'sugoroku_hall', x: SUGOROKU_HALL_STAIRS.x + 0.5, y: SUGOROKU_HALL_STAIRS.y - 0.8, dir: 'up' } },
       { x: 13, y: 17, to: { map: 'sea', x: CASINO_DOOR.x + 0.5, y: CASINO_DOOR.y + 1.6, dir: 'down' } },
@@ -198,7 +198,7 @@ export function buildCasinoMaps() {
     chests: [],
     signs: [
       { x: 4, y: 6, text: 'すごろく場へようこそ！\n受付で、すごろく券を使ってあそべます。\nさいころをふれる回数がなくなるか、ゴールしたらおしまい。' },
-      { x: 11, y: 6, text: '宝の地図を3こ・6こ・10こ・15こクリアすると、\n新しいすごろくがあらわれます。\n（はじまり→砂漠→空→黄金→伝説）' },
+      { x: 11, y: 6, text: '宝の地図を3こ・6こ・10こ・15こクリアすると、\n新しいすごろくが現れます。\n（始まり→砂漠→空→黄金→伝説）' },
     ],
     warps: [{ x: SUGOROKU_HALL_STAIRS.x, y: SUGOROKU_HALL_STAIRS.y, to: { map: 'casino', x: SUGOROKU_STAIRS.x + 0.5, y: SUGOROKU_STAIRS.y + 1.5, dir: 'down' } }],
     triggers: [], sparkles: [],

@@ -31,7 +31,7 @@ test('第65回 限界突破: 装備が ある・名前に ★・1回 きたえ�
     assert.equal(it.atk, ITEMS[upgradeId(SWORD, lim + k)]?.atk ?? it.atk);
     assert.ok(it.atk > ITEMS[upgradeId(SWORD, lim)].atk);
   }
-  assert.ok(ITEMS[lbId(SWORD, lim + CAP_UP_MAX, LB_MAX)], '回数を ふやした あとも');
+  assert.ok(ITEMS[lbId(SWORD, lim + CAP_UP_MAX, LB_MAX)], '回数を 増やした あとも');
   assert.equal(ITEMS[lbId(SWORD, lim, LB_MAX + 1)], undefined);
   assert.equal(fxSlots({}, upgradeId(SWORD, lim)), 1);
   assert.equal(fxSlots({}, lbId(SWORD, lim, 1)), 2);
@@ -41,7 +41,7 @@ test('第65回 限界突破: 鍛冶屋（上限まで → 限界の石。★3 �
   const c = char();
   const lim = maxPlus(SWORD, c);
   assert.ok(lim > 0);
-  assert.ok(!upgradeCost(upgradeId(SWORD, lim - 1), c)?.limit, '上限より 下は ふつうに きたえる');
+  assert.ok(!upgradeCost(upgradeId(SWORD, lim - 1), c)?.limit, '上限より 下は 普通に きたえる');
   const top = upgradeId(SWORD, lim);
   assert.ok(canLimitBreak(top, c) && canUpgrade(top, c));
   const k1 = upgradeCost(top, c);
@@ -62,7 +62,7 @@ test('第65回 限界突破: 鍛冶屋（上限まで → 限界の石。★3 �
   assert.equal(canLimitBreak(shop, c), false);
 });
 
-test('第65回 限界突破: 錬金がま（回数を 全部 ふやした あと、上限まで きたえた 物 2つ）', () => {
+test('第65回 限界突破: 錬金がま（回数を 全部 増やした あと、上限まで きたえた 物 2つ）', () => {
   const lim = upgradeLimit(ITEMS[SWORD]);
   const top = lim + CAP_UP_MAX;
   // 回数を ふやす うちは 今まで どおり
@@ -97,7 +97,7 @@ test('第65回 限界の石: 入手先（宝の地図 Lv30〜・闘技場 9・10
   for (const s of src) assert.ok(sourceText(s).length > 0);
 });
 
-test('第65回 限界突破: 漢字の きまり', () => {
+test('第65回 限界突破: 漢字の 決まり', () => {
   for (const f of gameFiles().filter((x) => /forge|alchemy|gear-fx|item-sources|items-forge/.test(x))) {
     const bad = checkFile(f).filter((p) => p.kind !== 'kana');
     assert.deepEqual(bad, [], f);
@@ -134,7 +134,7 @@ test('第65回 限界突破: 鍛冶屋で 装備している 物を ★1 に（�
   const atk0 = computeStats(c).atk;
   const r = svc(bot, { kind: 'forge', action: 'upgrade', id: top, who: 'self' });
   assert.equal(r.ok, true, r.text);
-  assert.match(r.text, /限界をこえて/);
+  assert.match(r.text, /限界を越えて/);
   assert.equal(c.equip.weapon, lbId('flame_sword', lim, 1));
   assert.ok(computeStats(c).atk > atk0);
   assert.equal(itemCount(c, LIMIT_STONE), 0);

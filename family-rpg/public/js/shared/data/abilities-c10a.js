@@ -52,7 +52,7 @@ export const C10A_ABILITIES = {
   m10r_pt_bonk: {
     name: 'つぼごっつん', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.3 }, cast: '{a}が、ころがって、{t}にごっつんとぶつかった！', anim: 'c10r_bonk',
-    desc: 'ころがってぶつかり、1人にダメージ。',
+    desc: '転がってぶつかり、1人にダメージ。',
   },
   m10r_pt_fire: {
     name: 'つぼのほのお', kind: 'monster', mp: 4, target: 'enemies',
@@ -111,7 +111,7 @@ export const C10A_ABILITIES = {
   m10g_bt_guard: {
     name: 'かたいはね', kind: 'monster', mp: 3, target: 'self',
     effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、かたいはねを、ぴたっととじた！', anim: 'c10g_guard',
-    desc: 'はねをとじて、守りを上げる。',
+    desc: 'はねを閉じて、守りを上げる。',
   },
   // ── はっぱミノムシ ──
   m10g_bg_swing: {
@@ -121,7 +121,7 @@ export const C10A_ABILITIES = {
   },
   m10g_bg_leaf: {
     name: 'はっぱあらし', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'wind' }, cast: '{a}のまわりの葉が、ぐるぐると舞い上がった！', anim: 'c10g_leaf',
+    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'wind' }, cast: '{a}の周りの葉が、ぐるぐると舞い上がった！', anim: 'c10g_leaf',
     desc: '葉をまい上げて、敵みんなに風のダメージ。',
   },
   m10g_bg_hide: {
@@ -134,7 +134,7 @@ export const C10A_ABILITIES = {
   m10t_arm: {
     name: 'アームパンチ', kind: 'monster', mp: 0, target: 'enemy',
     effect: { type: 'phys', mult: 1.15 }, cast: '{a}「それっ、アームパンチ！」メカのうでが、{t}にのびてきた！', anim: 'c10t_arm',
-    desc: 'メカのうでで、1人に大きなダメージ。',
+    desc: 'メカの腕で、1人に大きなダメージ。',
   },
   m10t_steam: {
     name: 'ねっきのじょうき', kind: 'monster', mp: 0, target: 'enemies',
@@ -143,8 +143,8 @@ export const C10A_ABILITIES = {
   },
   m10t_flame: {
     name: 'ドリルのひばな', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'magic', base: [360, 390], thr: 99, element: 'fire' }, cast: '{a}のドリルが、岩をけずって、ひばなを{t}にとばした！', anim: 'c10t_flame',
-    desc: 'ひばなをとばして、1人に炎の大きなダメージ。',
+    effect: { type: 'magic', base: [360, 390], thr: 99, element: 'fire' }, cast: '{a}のドリルが、岩をけずって、ひばなを{t}に飛ばした！', anim: 'c10t_flame',
+    desc: 'ひばなを飛ばして、1人に炎の大きなダメージ。',
   },
   m10t_drillup: {
     name: 'ドリルのかまえ', kind: 'monster', target: 'self',
@@ -154,7 +154,7 @@ export const C10A_ABILITIES = {
   m10t_drill: {
     name: 'グルグルドリルアタック', kind: 'monster', target: 'enemies',
     effect: { type: 'c10tDrill' }, cast: '{a}「ゆけっ、グルグルドリルアタック！」', anim: 'c10t_drill',
-    desc: 'ドリルで、敵みんなに大ダメージ。防御で、へらせる。',
+    desc: 'ドリルで、敵みんなに大ダメージ。防御で、減らせる。',
   },
   m10t_over: {
     name: 'オーバーヒート', kind: 'monster', target: 'self',
@@ -191,6 +191,6 @@ export const C10A_ABILITIES = {
   m10m_bomb: {
     name: '大カビ爆弾', kind: 'monster', target: 'enemies',
     effect: { type: 'c10mBomb' }, cast: '{a}「それっ、大カビ爆弾！」', anim: 'c10m_bomb',
-    desc: '大きなカビの玉で、敵みんなに大ダメージ。防御で、へらせる。',
+    desc: '大きなカビの玉で、敵みんなに大ダメージ。防御で、減らせる。',
   },
 };

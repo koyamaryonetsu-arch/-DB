@@ -15,14 +15,14 @@ export const SHOPS_PAST = {
     name: '里の防具屋',
     kind: 'armor',
     keeper: '里のぬい子',
-    hello: 'いらっしゃい。\n森の草でそめて、つたの糸でぬった防具よ。\nあなたの時代のものより、じょうぶかもね。',
+    hello: 'いらっしゃい。\n森の草でそめて、つたの糸でぬった防具よ。\nあなたの時代のものより、丈夫かもね。',
     items: PAST_SHOP_ARMOR,
   },
   past_item: {
     name: '里の道具屋',
     kind: 'item',
     keeper: '里のおばあさん',
-    hello: 'いらっしゃい。\n森でとれた薬草と、はちみつがあるよ。\n旅のそなえを、していきな。',
+    hello: 'いらっしゃい。\n森でとれた薬草と、はちみつがあるよ。\n旅の備えを、していきな。',
     items: PAST_SHOP_TOOLS,
   },
 };

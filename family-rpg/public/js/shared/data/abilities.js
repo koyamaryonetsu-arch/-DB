@@ -546,7 +546,7 @@ export const ABILITIES = {
   m_horn: {
     name: 'つのでつく', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.5 }, cast: '{a}はするどいツノでつきさしてきた！', anim: 'hit',
-    desc: 'するどいツノでつきさす。ふつうの攻撃より強い。',
+    desc: 'するどいツノでつきさす。普通の攻撃より強い。',
   },
   m_sleep_powder: {
     name: 'ねむりの粉', kind: 'monster', mp: 3, target: 'enemy',
@@ -566,7 +566,7 @@ export const ABILITIES = {
   m_drain: {
     name: 'ちゅうちゅう', kind: 'monster', mp: 3, target: 'enemy',
     effect: { type: 'drainHp', mult: 0.9 }, cast: '{a}は{t}にかみついて血を吸った！', anim: 'hit',
-    desc: '敵にかみついて、あたえたダメージの分HPを回復する。',
+    desc: '敵にかみついて、与えたダメージの分HPを回復する。',
   },
   m_poison_lick: {
     name: '毒の舌で', kind: 'monster', mp: 2, target: 'enemy',

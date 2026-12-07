@@ -49,7 +49,7 @@ const fakeInput = () => {
   return { stack, push(h) { stack.push(h); return h; }, pop(h) { const i = stack.lastIndexOf(h); if (i >= 0) stack.splice(i, 1); }, emit(a, rep) { stack[stack.length - 1]?.onNav?.(a, rep); } };
 };
 
-test('C: 名前を 書く まど（askText）は コントローラーの A で 決まる（書いて いなければ はじめの 名前）', async () => {
+test('C: 名前を 書く 窓（askText）は コントローラーの A で 決まる（書いて いなければ 初めの 名前）', async () => {
   const input = fakeInput();
   const p = dom.askText(input, { title: '生まれるスライムの名前', max: 8, initial: 'スライム' });
   assert.equal(input.stack.length, 1);
@@ -95,10 +95,10 @@ test('C: 十字キーで スクロール（scrollStep）: たて・よこ。は�
   dom.scrollStep(box, true, 1, true);
   assert.equal(box.scrollTop, 130, 'おしっぱなしは すこし ずつ');
   for (let i = 0; i < 30; i++) dom.scrollStep(box, true, 1);
-  assert.equal(box.scrollTop, 800, '下の はしで とまる');
+  assert.equal(box.scrollTop, 800, '下の はしで 止まる');
   for (let i = 0; i < 30; i++) dom.scrollStep(box, true, -1);
-  assert.equal(box.scrollTop, 0, '上の はしで とまる');
-  assert.equal(dom.scrollStep(box, false, 1), false, 'よこに はみ出して いない');
+  assert.equal(box.scrollTop, 0, '上の はしで 止まる');
+  assert.equal(dom.scrollStep(box, false, 1), false, '横に はみ出して いない');
   box.scrollWidth = 700;
   assert.equal(dom.scrollStep(box, false, 1), true);
   assert.equal(box.scrollLeft, 120);
@@ -118,7 +118,7 @@ test('C: padScroll … 「もどる」だけの 画面で 上下（と 左右）
   input.emit('up');
   assert.equal(ys.scrollTop, 120);
   input.emit('right');
-  assert.equal(xs.scrollLeft, 120, '全員の 強さの 表は よこにも');
+  assert.equal(xs.scrollLeft, 120, '全員の 強さの 表は 横にも');
   input.emit('left');
   assert.equal(xs.scrollLeft, 0);
   input.emit('a');
@@ -127,7 +127,7 @@ test('C: padScroll … 「もどる」だけの 画面で 上下（と 左右）
   assert.equal(canceled, 1);
 });
 
-test('C: 強さ（くわしい 画面）・全員の 強さは padScroll を つかう', () => {
+test('C: 強さ（詳しい 画面）・全員の 強さは padScroll を 使う', () => {
   const s = src('js/client/ui/menu.js');
   const st = s.slice(s.indexOf('  statusView(who'), s.indexOf('  allStatusView('));
   assert.match(st, /padScroll\(this\.sub, \{ ys: /);
@@ -136,7 +136,7 @@ test('C: 強さ（くわしい 画面）・全員の 強さは padScroll を つ
   assert.match(all, /class: 'allstat-wrap'/);
 });
 
-test('C: 配合の ながれ（受け継ぐ 技 → 名前 → たしかめ）は ListMenu と askText（A で 決まる）', () => {
+test('C: 配合の 流れ（受け継ぐ 技 → 名前 → 確かめ）は ListMenu と askText（A で 決まる）', () => {
   const s = src('js/client/ui/services.js');
   const b = s.slice(s.indexOf('const breedWith = async'), s.indexOf('const breedPick = async'));
   assert.match(b, /pickSkills\(pv\)/);

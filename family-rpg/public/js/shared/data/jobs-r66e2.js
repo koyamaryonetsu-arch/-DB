@@ -13,7 +13,7 @@ export const JOBS_R66E2 = {
   // eスポーツ世界王者（プロゲーマー＋魔法戦士）: れんだ・魔法剣の コンボ・せめながら 守る
   esports_king: {
     id: 'esports_king', name: 'eスポーツ世界王者', kana: 'いーすぽーつせかいおうじゃ', short: '世界王者', tier: 2, req: ['pro_gamer', 'magic_knight'], family: 'tech', color: '#e0263a',
-    desc: 'ゲームの世界大会で、だれにも負けなかったチャンピオン。目にもとまらぬ連打と、魔法剣をつなぐコンボで戦い、せめながら守りもかためる。プロゲーマーと魔法戦士をきわめるとなれる。',
+    desc: 'ゲームの世界大会で、だれにも負けなかったチャンピオン。目にも止まらぬ連打と、魔法剣をつなぐコンボで戦い、せめながら守りも固める。プロゲーマーと魔法戦士を極めるとなれる。',
     mods: { hp: 1.35, mp: 1.15, str: 1.45, def: 1.2, agi: 1.6, mag: 1.0, heal: 0.8 },
     weapons: ['sword', 'boomerang', 'dagger', 'axe', 'staff', 'none'], shield: true, armor: ['cloth', 'robe', 'heavy'], helm: true,
     perLv: { agi: 1, str: 0.5, def: 0.5 },
@@ -22,7 +22,7 @@ export const JOBS_R66E2 = {
   // 楽天ゴールドカードマン（楽天カードマン＋部長）: カードで 戦うほど 楽天ポイントが たまって 強く なる・お金が ふえる
   gold_cardman: {
     id: 'gold_cardman', name: '楽天ゴールドカードマン', kana: 'らくてんごーるどかーどまん', short: 'ゴールド', tier: 2, req: ['rakuten_cardman', 'bucho'], family: 'tech', color: '#d6a02e',
-    desc: '金色の全身タイツのヒーロー。金のカードで戦うたびに楽天ポイントがたまり、ポイントが多いほど強くなる。戦いで手に入るお金もふえる。楽天カードマンと部長をきわめるとなれる。',
+    desc: '金色の全身タイツのヒーロー。金のカードで戦うたびに楽天ポイントがたまり、ポイントが多いほど強くなる。戦いで手に入るお金も増える。楽天カードマンと部長を極めるとなれる。',
     mods: { hp: 1.35, mp: 1.1, str: 1.35, def: 1.25, agi: 1.35, mag: 1.0, heal: 1.1 },
     weapons: ['fan', 'dagger', 'staff', 'none'], shield: true, armor: ['cloth', 'gi', 'robe', 'heavy'], helm: false,
     perLv: { hp: 1, agi: 0.5, str: 0.5 },
@@ -32,7 +32,7 @@ export const JOBS_R66E2 = {
   // サイキッカー（超能力者＋賢者）: 念力・心を 読む・テレポート・いやしの 念
   psychicer: {
     id: 'psychicer', name: 'サイキッカー', kana: 'さいきっかー', short: 'サイキ', tier: 2, req: ['esper', 'sage'], family: 'magic', color: '#6a3ad8',
-    desc: '超能力をきたえぬいた者。強い念力で敵をおしつぶし、心を読んで先回りし、テレポートで攻撃をよける。賢者の力で、仲間のいやしもできる。超能力者と賢者をきわめるとなれる。',
+    desc: '超能力をきたえぬいた者。強い念力で敵をおしつぶし、心を読んで先回りし、テレポートで攻撃をよける。賢者の力で、仲間のいやしもできる。超能力者と賢者を極めるとなれる。',
     mods: { hp: 1.05, mp: 1.55, str: 0.8, def: 1.0, agi: 1.35, mag: 1.6, heal: 1.25 },
     weapons: ['staff', 'dagger', 'spear', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, mp: 0.5, agi: 0.5 },
@@ -52,7 +52,7 @@ export const JOBS_R66E2 = {
   // 楽天ブラックカードマン（楽天ゴールドカードマン＋ほかの 超級職 1つ）: ポイントが もっと たまる・お金が もっと ふえる
   black_cardman: {
     id: 'black_cardman', name: '楽天ブラックカードマン', kana: 'らくてんぶらっくかーどまん', short: 'ブラック', tier: 3, req: ['gold_cardman'], reqSuper: 1, family: 'tech', color: '#26222e',
-    desc: '黒い全身タイツに金のマントの、カードマンの頂点。黒いカードで戦うたびに楽天ポイントがどんどんたまり、ポイントが多いほど強くなる。戦いで手に入るお金も、もっとふえる。楽天ゴールドカードマンと、ほかの超級職を1つきわめるとなれる。',
+    desc: '黒い全身タイツに金のマントの、カードマンの頂点。黒いカードで戦うたびに楽天ポイントがどんどんたまり、ポイントが多いほど強くなる。戦いで手に入るお金も、もっと増える。楽天ゴールドカードマンと、ほかの超級職を1つきわめるとなれる。',
     mods: { hp: 1.6, mp: 1.3, str: 1.65, def: 1.45, agi: 1.6, mag: 1.05, heal: 1.15 },
     weapons: ['fan', 'dagger', 'staff', 'none'], shield: true, armor: ['cloth', 'gi', 'robe', 'heavy'], helm: false,
     perLv: { hp: 1, str: 1, agi: 1 },
@@ -61,7 +61,7 @@ export const JOBS_R66E2 = {
   },
   // さいきくすお（サイキッカー＋ほかの 超級職 1つ）: 何でも できる 超能力。めだたない ように 力を おさえている
   saiki: {
-    id: 'saiki', name: 'さいきくすお', kana: 'さいきくすお', short: 'くすお', tier: 3, req: ['psychicer'], reqSuper: 1, family: 'magic', color: '#f07ab0',
+    id: 'saiki', name: '斉木楠雄', kana: 'さいきくすお', short: '楠雄', tier: 3, req: ['psychicer'], reqSuper: 1, family: 'magic', color: '#f07ab0',
     desc: 'ピンクのかみに緑のメガネの高校生。念力もテレポートも、心を読むことも、何でもできる。でも、めだたないように、頭の制御装置でいつも力をおさえている。サイキッカーと、ほかの超級職を1つきわめるとなれる。',
     mods: { hp: 1.35, mp: 1.65, str: 1.1, def: 1.3, agi: 1.5, mag: 1.75, heal: 1.2 },
     weapons: ['staff', 'dagger', 'spear', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
@@ -72,9 +72,9 @@ export const JOBS_R66E2 = {
 
 // 神殿の うわさ（まだ ひみつの 職業。名前を ださずに）
 export const HINTS_R66E2 = {
-  esports_king: 'ゲームの大会と魔法の剣、2つの道をきわめた者は、世界一のプレイヤーになれるらしい…',
-  gold_cardman: '赤い全身タイツのヒーローが、部長の道もきわめると、金色にかがやくらしい…',
-  psychicer: '不思議な力と賢者の呪文、両方をきわめた者は、もっと強い超能力に目覚めるらしい…',
+  esports_king: 'ゲームの大会と魔法の剣、2つの道を極めた者は、世界一のプレイヤーになれるらしい…',
+  gold_cardman: '赤い全身タイツのヒーローが、部長の道も極めると、金色にかがやくらしい…',
+  psychicer: '不思議な力と賢者の呪文、両方を極めた者は、もっと強い超能力に目覚めるらしい…',
   game_god: 'ゲームの世界チャンピオンと、ほかの超級職を1つきわめた者は、セーブとロードができる神様になれるらしい…',
   black_cardman: '金色のカードのヒーローと、ほかの超級職を1つきわめた者は、黒いカードを手にするらしい…',
   saiki: '強い超能力の持ち主と、ほかの超級職を1つきわめた者は、何でもできるのに目立たない高校生になれるらしい…',

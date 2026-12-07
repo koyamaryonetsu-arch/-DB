@@ -40,7 +40,7 @@ test('第77回 B1: 5曲が 区切り（parts・sections・form）で 書いて �
     for (const p of melodic) assert.ok(INSTRUMENTS[p.i], `${id}: 楽器 ${p.i}`);
     const c = compileTrack(tr);
     assert.equal(c.bar, 16, id);
-    assert.equal(c.parts[0].role, 'lead', `${id}: さいしょの パートが メロディ`);
+    assert.equal(c.parts[0].role, 'lead', `${id}: 最初の パートが メロディ`);
     assert.equal(c.parts.filter((p) => p.role === 'bass').length, 1, `${id}: ベースが 1つ`);
   }
   assert.equal(_TRACKS.victory.once, true);
@@ -53,7 +53,7 @@ test('第77回 B1: 5曲が 区切り（parts・sections・form）で 書いて �
   }
 });
 
-test('第77回 B1: 区切りごとに 全チャンネルが 同じ 長さで 小節の 倍数・ひとまわり 60〜90秒・テンポ', () => {
+test('第77回 B1: 区切りごとに 全チャンネルが 同じ 長さで 小節の 倍数・一回り 60〜90秒・テンポ', () => {
   for (const id of ALL) {
     const c = compileTrack(_TRACKS[id]);
     for (const nm of c.form) {
@@ -71,7 +71,7 @@ test('第77回 B1: 区切りごとに 全チャンネルが 同じ 長さで 小
     const c = compileTrack(_TRACKS[id]);
     const loop = c.form.slice(c.loopFrom).reduce((a, nm) => a + c.segs[nm].steps, 0);
     const sec = secs(loop, c.bpm);
-    assert.ok(sec >= 60 && sec <= 90, `${id}: ひとまわり ${sec.toFixed(1)}びょう`);
+    assert.ok(sec >= 60 && sec <= 90, `${id}: 一回り ${sec.toFixed(1)}びょう`);
     const [lo, hi] = BPM_RANGE[id];
     assert.ok(c.bpm >= lo && c.bpm <= hi, `${id}: bpm ${c.bpm}`);
   }
@@ -215,7 +215,7 @@ test('第77回 B1: ボスの だん（キー・テンポ）と ピンチの 重�
   }
 });
 
-test('第77回 B1: 名前（ネタバレ なし・ゲームの 字の きまり）', () => {
+test('第77回 B1: 名前（ネタバレ なし・ゲームの 字の 決まり）', () => {
   for (const id of ALL) {
     assert.ok(TRACK_NAMES[id], id);
     assert.deepEqual(checkText(TRACK_NAMES[id]).filter((p) => p.kind !== 'kana'), [], id);

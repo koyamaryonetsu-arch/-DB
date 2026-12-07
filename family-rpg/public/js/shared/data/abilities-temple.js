@@ -5,8 +5,8 @@ export const TEMPLE_ABILITIES = {
   // ── 水の精・水竜（地下1階の 水の 魔物）──
   m_spirit_mend: {
     name: 'いやしの水', kind: 'monster', mp: 6, target: 'ally',
-    effect: { type: 'heal', base: [120, 150], thr: 99 }, cast: '{a}は、すきとおった水で{t}をつつみこんだ！', anim: 'heal1',
-    desc: 'すきとおった水で、仲間のキズを回復する。',
+    effect: { type: 'heal', base: [120, 150], thr: 99 }, cast: '{a}は、透き通った水で{t}を包み込んだ！', anim: 'heal1',
+    desc: '透き通った水で、仲間のキズを回復する。',
   },
   m_water_shot: {
     name: '水のつぶて', kind: 'monster', mp: 4, target: 'enemy',
@@ -15,7 +15,7 @@ export const TEMPLE_ABILITIES = {
   },
   m_water_rain: {
     name: 'しずくの雨', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'water', base: [36, 44], thr: 99 }, cast: '{a}は、天井から、つめたいしずくの雨をふらせた！', anim: 'water_rain',
+    effect: { type: 'magic', element: 'water', base: [36, 44], thr: 99 }, cast: '{a}は、天井から、冷たいしずくの雨をふらせた！', anim: 'water_rain',
     desc: 'しずくの雨で、敵みんなにダメージ。',
   },
   m_dragon_bite: {
@@ -96,18 +96,18 @@ export const TEMPLE_ABILITIES = {
   // うずしお（グループの 呪文。魔物の グループの 技は みんなに 当たる）
   m_morgana_whirl: {
     name: 'うずしお', kind: 'monster', mp: 10, target: 'group',
-    effect: { type: 'magic', element: 'water', base: [40, 50], thr: 99 }, cast: '{a}は、広間の水をうずまかせた！\n渦潮が、みんなをのみこむ！', anim: 'whirlpool',
+    effect: { type: 'magic', element: 'water', base: [40, 50], thr: 99 }, cast: '{a}は、広間の水をうずまかせた！\n渦潮が、みんなを飲み込む！', anim: 'whirlpool',
     desc: '渦潮で、敵みんなにダメージ。',
   },
   m_morgana_song: {
     name: 'まどわしの歌', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'status', status: 'confuse', chance: 0.3, turns: [1, 2] }, cast: '{a}は、すきとおった声で歌い始めた…！', anim: 'siren_song',
+    effect: { type: 'status', status: 'confuse', chance: 0.3, turns: [1, 2] }, cast: '{a}は、透き通った声で歌い始めた…！', anim: 'siren_song',
     desc: '不思議な歌で、敵みんなを混乱させることがある。',
   },
   m_morgana_heal: {
     name: 'いやしの水', kind: 'monster', mp: 12, target: 'self',
-    effect: { type: 'heal', base: [300, 360], thr: 99 }, cast: '{a}は、広間の水を体にあびた！', anim: 'heal1',
-    desc: '水をあびて、自分のキズを回復する。',
+    effect: { type: 'heal', base: [300, 360], thr: 99 }, cast: '{a}は、広間の水を体に浴びた！', anim: 'heal1',
+    desc: '水を浴びて、自分のキズを回復する。',
   },
   // 水の衣の 前ぶれ（つぎの 番に また まとう）
   m_morgana_veil_charge: {
@@ -124,7 +124,7 @@ export const TEMPLE_ABILITIES = {
   m_morgana_mirage: {
     name: 'まぼろしを作る', kind: 'monster', target: 'self',
     effect: { type: 'mirage' }, cast: '{a}は、広間の水鏡に、そっと手をかざした…！', anim: 'none',
-    desc: 'まぼろしの分身を作り出す。3人が、すばやく入れ替わる。',
+    desc: 'まぼろしの分身を作り出す。3人が、素早く入れ替わる。',
   },
   // 月の鏡の 光で まぶしい（2回行動の のこりも とりやめ）
   m_morgana_dazzled: {
@@ -151,7 +151,7 @@ export const TEMPLE_ABILITIES = {
   },
   m_wave_build: {
     name: '大波の前触れ', kind: 'monster', target: 'self',
-    effect: { type: 'wave', stage: 2, next: 'm_big_wave' }, cast: '{a}のまわりで、水のうずが、どんどん大きくなっていく…！', anim: 'wave_charge',
+    effect: { type: 'wave', stage: 2, next: 'm_big_wave' }, cast: '{a}の周りで、水のうずが、どんどん大きくなっていく…！', anim: 'wave_charge',
     desc: '次の番に「大波」。身を守ろう。',
   },
   m_big_wave: {
@@ -162,8 +162,8 @@ export const TEMPLE_ABILITIES = {
   // 水のろう: 1人を とじこめる（2回の 番 動けない。ろうを こわすと 早く 出られる）
   m_water_prison: {
     name: '水のろう', kind: 'monster', mp: 8, target: 'enemy',
-    effect: { type: 'prison', turns: 2 }, cast: '{a}は、{t}にむかって、水のたまをはきだした！', anim: 'water_prison',
-    desc: '1人を水のろうにとじこめる。',
+    effect: { type: 'prison', turns: 2 }, cast: '{a}は、{t}に向かって、水のたまをはきだした！', anim: 'water_prison',
+    desc: '1人を水のろうに閉じ込める。',
   },
   // 鏡のうろこ: 光った つぎの 番だけ 呪文を はね返す
   m_scale_glow: {

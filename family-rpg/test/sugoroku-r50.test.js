@@ -80,14 +80,14 @@ test('すごろく r50: 種（seed_〜・星の木の実・黄金の木の実）
   for (const id of ['fire_stone', 'thunder_stone', 'star_iron', 'sugoroku_ticket', 'dragon_scale']) assert.ok(all.has(id), id);
 });
 
-test('すごろく r50: あたらしい マス（8しゅるい）を 5つの 盤に くばった。段ごとの しかけ', () => {
+test('すごろく r50: 新しい マス（8しゅるい）を 5つの 盤に 配った。段ごとの しかけ', () => {
   for (const t of NEW_TYPES) assert.ok(SQ_TYPES.includes(t), t);
   assert.equal(new Set(Object.keys(SQ)).size, SQ_TYPES.length, 'マスの 文字は 1つずつ');
   for (const t of ['hole', 'ladder']) assert.ok(MOVE_TYPES.includes(t));
   const has = (b, t) => b.sq.some((s) => s.t === t);
   for (const b of BOARDS) {
     const kinds = NEW_TYPES.filter((t) => has(b, t));
-    assert.ok(kinds.length >= 3, `${b.id}: あたらしい マス ${kinds}`);
+    assert.ok(kinds.length >= 3, `${b.id}: 新しい マス ${kinds}`);
     for (const s of b.sq) assert.ok(squareText(b, s), `${b.id} ${s.t} の 説明`);
   }
   // 段1から ルーレット・宝さがし、段2から すごろく商人、段3から 落とし穴と 地下の 道
@@ -118,7 +118,7 @@ test('すごろく r50: あたらしい マス（8しゅるい）を 5つの 盤
   for (const w of WHEEL) assert.ok(w.t && w.g && w.w > 0);
 });
 
-test('すごろく r50: どの 盤も さいころの 回数で ゴールに とどく（ふつうの 目で）', () => {
+test('すごろく r50: どの 盤も さいころの 回数で ゴールに 届く（普通の 目で）', () => {
   for (const b of BOARDS) {
     for (const sw of [0, 1]) {
       const dist = new Map([[b.start, 0]]);
@@ -174,7 +174,7 @@ test('すごろく r50: ボーナスチャンス → もう1回 ふれて、次�
   const run = runOf(p.c);
   let r = step(keyOf(b, 'bonus'));
   assert.equal(r.ok, true);
-  assert.equal(runOf(p.c).rolls, 5, 'さいころを 1回 使って、1回 ふえた');
+  assert.equal(runOf(p.c).rolls, 5, 'さいころを 1回 使って、1回 増えた');
   assert.equal(r.sg.bonus, 1, 'クライアントにも 見える');
   // 次は ゴールドの マス: 2倍
   const g0 = run.gold;
@@ -188,7 +188,7 @@ test('すごろく r50: ボーナスチャンス → もう1回 ふれて、次�
   assert.ok(run.gold - g1 <= b.gold[1], 'もう 2倍に ならない');
 });
 
-test('すごろく r50: 魔物のおみやげ・家族の応援', async () => {
+test('すごろく r50: 魔物のお土産・家族の応援', async () => {
   const p = await at(12);
   const step = starter(p, 'b0');
   const b = BOARD_BY_ID.b0;
@@ -212,7 +212,7 @@ test('すごろく r50: 魔物のおみやげ・家族の応援', async () => {
   assert.ok(![...names].includes(p.c.name), '自分の 名前は 出ない');
 });
 
-test('すごろく r50: ルーレット・宝さがし（中みは 開けるまで 秘密）', async () => {
+test('すごろく r50: ルーレット・宝探し（中みは 開けるまで 秘密）', async () => {
   const p = await at(13);
   const step = starter(p, 'b1');
   const b = BOARD_BY_ID.b1;
@@ -293,11 +293,11 @@ test('すごろく r50: 落とし穴 → 地下の 道 → はしごで 地上�
     run.pending = null;
     p.act({ action: 'sgRoll', die: 'normal' });
     const now = runOf(p.c);
-    if (now && !now.pending) assert.ok(!b.sq[now.pos].under, `${id}: 地下に とり のこされない`);
+    if (now && !now.pending) assert.ok(!b.sq[now.pos].under, `${id}: 地下に とり 残されない`);
   }
 });
 
-test('すごろく r50: ゴール！ はじめては 特別な おまけ。景品の ならび（reveal）', async () => {
+test('すごろく r50: ゴール！ 初めては 特別な おまけ。景品の 並び（reveal）', async () => {
   const p = await at(16);
   for (const b of BOARDS) {
     const step = starter(p, b.id);
@@ -359,7 +359,7 @@ test('すごろく r50: でたらめに たくさん 遊んでも 種は 手に�
         assert.ok(r.ops.length < 60);
         for (const o of r.ops) if (o.op === 'over') for (const [id] of o.got) got.add(id);
       }
-      assert.equal(runOf(p.c), null, `${b.id}: おわらない`);
+      assert.equal(runOf(p.c), null, `${b.id}: 終わらない`);
     }
   }
   for (const id of NO_SEED) assert.ok(!got.has(id), `${id} が 手に入った`);

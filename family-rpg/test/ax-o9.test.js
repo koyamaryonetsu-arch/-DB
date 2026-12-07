@@ -19,7 +19,7 @@ function firstParts(anim, pts, o = {}) {
   return fx.parts;
 }
 
-test('第51回 o9: 表と え が そろう（共通の しらべ）', () => {
+test('第51回 o9: 表と え が そろう（共通の 調べ）', () => {
   assert.ok(AX_GROUP_IDS.includes('o9'));
   const r = groupReport('o9');
   assert.deepEqual(r.problems, []);
@@ -42,7 +42,7 @@ test('第51回 o9: 幻の職業の 32技 全部が 自分だけの ox_ anim（le
   // 看板の 技（Lv10）は その 職業の 中で いちばん 長い
   for (const [sig, pre] of [['cosmic_okan_sig', 'co_'], ['chaos_creator_sig', 'cc_'], ['dream_stadium_sig', 'ds_'], ['weather_god_sig', 'wg_']]) {
     const T = axPlan(AX_SKILLS_O9[sig], { key: sig }).total;
-    for (const id of ids.filter((x) => x.startsWith(pre))) assert.ok(axPlan(AX_SKILLS_O9[id], { key: id }).total <= T, `${id} は ${sig} より みじかい`);
+    for (const id of ids.filter((x) => x.startsWith(pre))) assert.ok(axPlan(AX_SKILLS_O9[id], { key: id }).total <= T, `${id} は ${sig} より 短い`);
     assert.ok(T >= 2200, `${sig} ${T}`);
   }
 });
@@ -79,15 +79,15 @@ test('第51回 o9: 夢のスタジアム鉄道は 電車が はしから はし�
   const st = sig.find((p) => p.kind === 'o9Stadium');
   assert.ok(st && st.w >= 200, '球場まるごと');
   assert.ok(st.keys[0][1] < 0, '画面の そとから');
-  assert.ok(sig.some((p) => p.kind === 'o4Car' && p.v === 'train'), '電車も いっしょ');
+  assert.ok(sig.some((p) => p.kind === 'o4Car' && p.v === 'train'), '電車も 一緒');
   // ウェーブは 観客の 頭の 波
   assert.ok(firstParts('ox_o9_stand_wave', ALLY4, { ability: 'ds_wave', n: 4 }).some((p) => p.kind === 'o9Crowd' && p.wave > 0));
 });
 
-test('第51回 o9: 天候の神は 天気ごとの 空（晴れの 太陽・雨の すじ・かみなり雲）、看板は 3つの 天気が 入れ替わる', () => {
+test('第51回 o9: 天候の神は 天気ごとの 空（晴れの 太陽・雨の すじ・雷雲）、看板は 3つの 天気が 入れ替わる', () => {
   assert.ok(firstParts('ox_o9_nippon_bare', ALLY4, { ability: 'wg_hare', n: 4 }).some((p) => p.kind === 'o9Sun'), '太陽');
   assert.ok(firstParts('ox_o9_megumi_ame', ALLY4, { ability: 'wg_ame', n: 4 }).some((p) => p.kind === 'o9Rain'), '雨');
-  assert.ok(firstParts('ox_o9_ikazuchi_sora', THREE, { ability: 'wg_kaminari', n: 3 }).some((p) => p.kind === 'o9Cloud' && p.v === 'dark'), 'かみなり雲');
+  assert.ok(firstParts('ox_o9_ikazuchi_sora', THREE, { ability: 'wg_kaminari', n: 3 }).some((p) => p.kind === 'o9Cloud' && p.v === 'dark'), '雷雲');
   const h = firstParts('ox_o9_tenkou_hanten', THREE, { ability: 'weather_god_sig', n: 3 });
   const skies = new Set(h.filter((p) => p.kind === 'o9Sky').map((p) => p.v));
   for (const v of ['sun', 'rain', 'thunder']) assert.ok(skies.has(v), v);

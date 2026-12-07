@@ -415,7 +415,7 @@ export class ScriptRun {
           this.say(`（名前は酒場で変えられるよ）`);
           // 家族の パーティー: いっしょに 戦った 家族の 酒場にも 入る（world/recruit-share.js）
           const sh = shareBefriend(w, s, off.species, befriendLevel(), off.share);
-          if (sh.got.length) this.say(`いっしょに戦った${sh.got.join('と')}の酒場にも、\n${sh.spName}が仲間になってくれた！`);
+          if (sh.got.length) this.say(`一緒に戦った${sh.got.join('と')}の酒場にも、\n${sh.spName}が仲間になってくれた！`);
           if (sh.full.length) this.say(`${sh.full.join('と')}の酒場はいっぱいで、\n${sh.spName}は入れなかった…`);
           w.sendSelf(s);
           break;
@@ -450,7 +450,7 @@ export class ScriptRun {
             break;
           }
           // あずかり中の 2ひきで 配合した 時は、仲間は あかない
-          if (bred) this.say('あずかり中の魔物どうしの配合では、仲間はあかない…');
+          if (bred) this.say('預かり中の魔物どうしの配合では、仲間はあかない…');
           await this.runSteps(befriendFullSteps(s.char, off.id, name, true));
           break;
         }
@@ -555,7 +555,7 @@ export function runScript(world, s, scriptId, opts = {}) {
           s.storyHintAt = now;
           // リーダーが ボス・物語の たたかいの 中なら、そばへ 行けば とちゅうから 入れる（battles.js の joinBattle）
           const fighting = leader.busy === 'battle' && leader.map === s.map && world.battles.get(leader.battleId)?.opts.fixed;
-          world.send(s, { t: 'toast', text: fighting ? `${leader.char.name}が戦っている！そばへ行くと、戦いに入れるよ` : `ストーリーは、リーダーの${leader.char.name}といっしょに進めよう` });
+          world.send(s, { t: 'toast', text: fighting ? `${leader.char.name}が戦っている！そばへ行くと、戦いに入れるよ` : `ストーリーは、リーダーの${leader.char.name}と一緒に進めよう` });
         }
         return false;
       }

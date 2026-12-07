@@ -18,7 +18,7 @@ export const FRIENDS_PHANTOM = {
     growth: { hp: 1.2, mp: 0.5, str: 1.2, def: 1.35, agi: 0.5, mag: 0.75, heal: 0.5 },
     learn: [[1, 'm_swing'], [4, 'm_mk_brace'], [9, 'm_mk_blade'], [14, 'sukara'], [20, 'm_mk_gust']],
     gear: { weapons: [], armor: ['heavy'], shield: true, head: false },
-    note: '影の城の風車を守っていた、石と木の番人。今は仲間のために、うでを回す。',
+    note: '影の城の風車を守っていた、石と木の番人。今は仲間のために、腕を回す。',
   },
   wind_weasel: {
     rate: 1 / 14, names: ['カマタ', 'シュン', 'ヒュウ', 'つむじ'],
@@ -32,14 +32,14 @@ export const FRIENDS_PHANTOM = {
     growth: { hp: 1.05, mp: 0.6, str: 1.2, def: 0.95, agi: 1.15, mag: 0.85, heal: 0.55 },
     learn: [[1, 'm_tackle'], [4, 'm_ew_fang'], [9, 'm_ew_howl'], [14, 'gira'], [20, 'm_ew_breath']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'もえる毛並みのオオカミ。仲間になると、あたたかい。',
+    note: '燃える毛並みのオオカミ。仲間になると、暖かい。',
   },
   candle_ghost: {
     rate: 1 / 16, names: ['ロウソ', 'ポッ', 'ともしび', 'ゆらり'],
     growth: { hp: 0.9, mp: 1.3, str: 0.75, def: 0.9, agi: 1.0, mag: 1.4, heal: 0.75 },
     learn: [[1, 'mera'], [4, 'm_cg_flame'], [9, 'm_cg_wax'], [14, 'merami'], [20, 'begirama']],
     gear: { weapons: [], armor: ['cloth', 'robe'], shield: false, head: false },
-    note: 'ろうそくの火にやどった、小さなおばけ。仲間になると、くらい所をてらしてくれる。',
+    note: 'ろうそくの火に宿った、小さなおばけ。仲間になると、くらい所を照らしてくれる。',
   },
   blackflame_knight: {
     rate: 1 / 22, names: ['クロホノ', 'ナイト', 'ゴウエン', 'くろきし'],
@@ -53,21 +53,21 @@ export const FRIENDS_PHANTOM = {
     growth: { hp: 1.0, mp: 1.2, str: 0.8, def: 1.0, agi: 0.95, mag: 1.3, heal: 0.8 },
     learn: [[1, 'm_tackle'], [4, 'm_mj_sting'], [9, 'hoimi'], [14, 'm_mj_bubble'], [20, 'behoimi']],
     gear: { weapons: [], armor: ['cloth', 'robe'], shield: false, head: false },
-    note: '鏡のように光る、すきとおったくらげ。仲間になると、ぷかぷかついてくる。',
+    note: '鏡のように光る、透き通ったくらげ。仲間になると、ぷかぷかついてくる。',
   },
   shade_serpent: {
     rate: 1 / 22, names: ['ミズチ', 'ウネ', 'ニョロ', 'あおへび'],
     growth: { hp: 1.25, mp: 0.55, str: 1.2, def: 1.15, agi: 0.8, mag: 0.7, heal: 0.55 },
     learn: [[1, 'm_tackle'], [4, 'm_ss_bite'], [9, 'm_ss_coil'], [14, 'baikiruto'], [20, 'm_ss_tide']],
     gear: { weapons: [], armor: ['cloth', 'heavy'], shield: false, head: false },
-    note: '水路にひそんでいた大きなへび。仲間になると、背中にのせてくれる…かもしれない。めったに仲間にならない。',
+    note: '水路にひそんでいた大きなへび。仲間になると、背中に乗せてくれる…かもしれない。めったに仲間にならない。',
   },
   foam_siren: {
     rate: 1 / 18, names: ['アワミ', 'ウタ', 'シャボン', 'みなも'],
     growth: { hp: 0.9, mp: 1.3, str: 0.7, def: 0.85, agi: 1.05, mag: 1.3, heal: 1.1 },
     learn: [[1, 'hoimi'], [4, 'm_fsi_shot'], [9, 'm_fsi_lull'], [14, 'behoimi'], [20, 'm_fsi_mend']],
     gear: { weapons: ['staff', 'fan'], armor: ['cloth', 'robe'], shield: false, head: 'hat' },
-    note: '水のあわから生まれた歌姫。仲間になると、いやしの歌をうたってくれる。',
+    note: '水のあわから生まれた歌姫。仲間になると、いやしの歌を歌ってくれる。',
   },
 };
 

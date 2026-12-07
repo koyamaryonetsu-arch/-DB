@@ -82,7 +82,7 @@ test('大臣ザイード: 3体の うち 本物は 1体だけ（足元に 影）
   assert.ok(other.enemies.every((e) => !e.shade && !e.clone));
 });
 
-test('分身に 当てると「まぼろしだった！」と 消える（たおした ことに ならない）。当てた 人の MPが まぼろしの わらいで へる', () => {
+test('分身に 当てると「まぼろしだった！」と 消える（倒した ことに ならない）。当てた 人の MPが まぼろしの 笑いで へる', () => {
   const { b, real, clones } = zaidBattle(7);
   const [w, , mage] = b.allies;
   // こうげき
@@ -96,7 +96,7 @@ test('分身に 当てると「まぼろしだった！」と 消える（たお
   const [mn, mx] = MONSTERS.zaid_minister.mirage.laugh;
   assert.ok(lost >= Math.min(mn, mp0) && lost <= mx, `MPが へる ${lost}`);
   assert.ok(ev.postLines.some((l) => l.includes('フハハハ')));
-  assert.ok(ev.postLines.some((l) => l.includes('まぼろしのわらい') && l.includes(w.name)));
+  assert.ok(ev.postLines.some((l) => l.includes('まぼろしの笑い') && l.includes(w.name)));
   assert.equal(real.hp, real.maxHp, '本物は むきず');
   // 呪文でも おなじ（全体の 呪文は 本物には ダメージ・分身は 消える。わらいの ことばは 1回）
   const ev2 = evOf(mage);
@@ -106,7 +106,7 @@ test('分身に 当てると「まぼろしだった！」と 消える（たお
   const mpm = mage.mp;
   b.applyAbility(mage, ABILITIES[spell], { target: tgt }, ev2, 1);
   assert.ok(!clones[1].alive, '呪文でも 消える');
-  assert.equal(ev2.postLines.filter((l) => l.includes('フハハハ')).length, 1, 'わらいの 言葉は 1回');
+  assert.equal(ev2.postLines.filter((l) => l.includes('フハハハ')).length, 1, '笑いの 言葉は 1回');
   assert.ok(mage.mp < mpm);
   // 本物が たおれると、のこった 分身も 消えて 勝ち。たおした のは 本物 1体だけ（経験値は 1体ぶん）
   const { b: b2, real: r2, clones: c2 } = zaidBattle(8);
@@ -119,7 +119,7 @@ test('分身に 当てると「まぼろしだった！」と 消える（たお
   assert.deepEqual(b2.killed, ['zaid_minister']);
 });
 
-test('本物が ダメージを うけると、分身の HPも おなじに 見える（HPでは 見わけられない）', () => {
+test('本物が ダメージを 受けると、分身の HPも おなじに 見える（HPでは 見わけられない）', () => {
   const { b, real, clones } = zaidBattle(9);
   const ev = evOf(b.allies[0]);
   b.damage(b.allies[0], real, 700, ev, { element: 'phys' });
@@ -138,7 +138,7 @@ test('月の鏡（道具）: 分身が 全部 消え、本物は つぎの 番 �
   assert.ok(real.alive && real.dazzled);
   assert.equal(ev.mirror, 3);
   assert.equal(ev.fx.type, 'mirror');
-  assert.ok(ev.lines.includes('まぼろしの分身が、すべて消えた！'));
+  assert.ok(ev.lines.includes('まぼろしの分身が、全て消えた！'));
   assert.equal(b.snapshot().mirror.cd, 3);
   // わらいで MPは へらない（月の鏡は 分身に「当てた」ことに ならない）
   assert.equal(pr.mp, pr.maxMp);
@@ -157,7 +157,7 @@ test('月の鏡（道具）: 分身が 全部 消え、本物は つぎの 番 �
   assert.deepEqual(b.validate(pr, { type: 'item', id: 'moon_mirror' }), { ok: true }, '3回 動いたら また 使える');
 });
 
-test('まぼろしは 本物が 3回 動くと もどる（1つ前の 番に 前触れ）。もどると 3人の ならびが 入れ替わる', () => {
+test('まぼろしは 本物が 3回 動くと もどる（1つ前の 番に 前触れ）。もどると 3人の 並びが 入れ替わる', () => {
   const { b, real, clones } = zaidBattle(13);
   // 分身を 2体とも 消す（こうげきで）
   for (const x of clones) b.perform(b.allies[0], { type: 'attack', target: x.id }, evOf(b.allies[0]));
@@ -187,7 +187,7 @@ test('まぼろしは 本物が 3回 動くと もどる（1つ前の 番に 前
     for (let i = 0; i < 3; i++) realTurn(z.b, z.real);
     if (z.real.slot !== before) moved++;
   }
-  assert.ok(moved >= 5, `本物の 場所が かわる ${moved}/20`);
+  assert.ok(moved >= 5, `本物の 場所が 変わる ${moved}/20`);
 });
 
 test('月の鏡で まぶしい 番は、まぼろしを 作り直すのも おあずけ（つぎの 番）', () => {
@@ -300,13 +300,13 @@ test('中庭の とびら: 月の鏡が ないと カギが かかったまま�
   assert.ok(flag('c4_zaid') > b2 && flag('c4_letter') > flag('c4_zaid'));
   assert.ok(night.some((s) => s[0] === 'item' && s[1] === 'queen_letter'));
   assert.ok(night.some((s) => s[0] === 'objective' && s[1] === C4_OBJ.letter));
-  assert.ok(kinds.includes('showMon') && night.some((s) => s[0] === 'actor' && s[2]?.sprite === 'zaid_demon_true'), '鏡に うつる 魔神・真の すがた');
+  assert.ok(kinds.includes('showMon') && night.some((s) => s[0] === 'actor' && s[2]?.sprite === 'zaid_demon_true'), '鏡に うつる 魔神・真の 姿');
   assert.ok(stepsOf(night).includes('水鏡の魔人モルガナ'), 'モルガナの しもべ');
   // 物語の だいほん（リーダーの 世界で すすむ）
   assert.ok(STORY_SCRIPTS.has('c4_court_door') && STORY_SCRIPTS.has('c4_d_lookout') && STORY_SCRIPTS.has('c4_nefi'));
 });
 
-test('すすみぐあい: c4_mirror → c4_zaid → c4_letter（→ c4_duna_gate）。目標・仲間会話・地図の しるし。Step 4 の 最後の 文も なおる', () => {
+test('進みぐあい: c4_mirror → c4_zaid → c4_letter（→ c4_duna_gate）。目標・仲間会話・地図の しるし。Step 4 の 最後の 文も なおる', () => {
   // Step 6 で うしろに たした（c4_duna 〜。test/ch4-duna.test.js）
   const mi = CH4_STEPS.indexOf('c4_mirror');
   assert.deepEqual(CH4_STEPS.slice(mi, mi + 3), ['c4_mirror', 'c4_zaid', 'c4_letter']);
@@ -377,7 +377,7 @@ async function nightSetup(seed) {
   return { world, bot, c, clock };
 }
 
-test('夜の 王の間: 月の鏡で とびらを てらす → 大臣ザイード → 月の光 → 砂の魔神ザイード → 女王の手紙。中庭の とびらが 開き、南の 砂嵐の 切れ目も 開く', { timeout: 120000 }, async () => {
+test('夜の 王の間: 月の鏡で とびらを 照らす → 大臣ザイード → 月の光 → 砂の魔神ザイード → 女王の手紙。中庭の とびらが 開き、南の 砂嵐の 切れ目も 開く', { timeout: 120000 }, async () => {
   const { world, bot, c } = await nightSetup(5101);
   assert.ok(isNightFor(world, bot.s), '夜');
   assert.equal(c.objective, C4_OBJ.mirror);
@@ -429,7 +429,7 @@ test('夜の 王の間: 月の鏡で とびらを てらす → 大臣ザイー�
   assert.ok(said(bot, '南の砂嵐の切れ目', from));
 });
 
-test('南の 砂嵐: 大臣ザイードを たおすまで 通れない（道の ところ）。たおすと 切れ目が 開いて、南の 門から ドゥナへの 谷まで 歩ける', () => {
+test('南の 砂嵐: 大臣ザイードを 倒すまで 通れない（道の ところ）。倒すと 切れ目が 開いて、南の 門から ドゥナへの 谷まで 歩ける', () => {
   const m = MAPS.south;
   const flagsUpTo = (f) => new Set(UPTO(f));
   const reach = (flags, start) => {
@@ -473,7 +473,7 @@ test('南の 砂嵐: 大臣ザイードを たおすまで 通れない（道の
   assert.ok(arrive(P.southGate.x, P.southGate.y), '北の 海辺から 南の 門まで');
 });
 
-test('竜で とべる 所: 大臣ザイードの 前は 北の海辺だけ。あとは 王都・ドゥナの 近くまで（東の はしは モルガナまで 砂嵐）', () => {
+test('竜で 飛べる 所: 大臣ザイードの 前は 北の海辺だけ。あとは 王都・ドゥナの 近くまで（東の はしは モルガナまで 砂嵐）', () => {
   const has = (...fs) => (f) => fs.includes(f);
   const pre = skyBox('south', has('c4_start', 'c4_mirror'));
   assert.equal(pre.x, SOUTH_LANDING.x);
@@ -512,7 +512,7 @@ test('砂の港ドゥナへの 谷の 見張り: 手紙を 見せると かし�
   }
 });
 
-test('家族で: 夜は リーダーの 時計。手伝いの 人が とびらを しらべても、リーダーの 物語で ザイードの イベントが すすむ', { timeout: 120000 }, async () => {
+test('家族で: 夜は リーダーの 時計。手伝いの 人が とびらを 調べても、リーダーの 物語で ザイードの イベントが 進む', { timeout: 120000 }, async () => {
   const clock = { now: at(hour(9)) };
   const world = new GameWorld({ offline: false, rng: makeRng(5110), checkPassword: (pw) => pw === 'ほし', rateLimit: false, now: () => clock.now });
   const papa = new Bot(world, 'パパ');
@@ -568,7 +568,7 @@ test('家族で: 夜は リーダーの 時計。手伝いの 人が とびら�
     await papa.settle();
     await yui.settle();
   }
-  assert.ok(Pa.char.flags.c4_zaid && Pa.char.flags.c4_letter, 'パパの 物語が すすむ');
+  assert.ok(Pa.char.flags.c4_zaid && Pa.char.flags.c4_letter, 'パパの 物語が 進む');
   assert.ok(Pa.char.keyItems.includes('queen_letter'), '手紙は リーダー（物語の もちぬし）');
   assert.equal(Pa.char.objective, C4_OBJ.letter);
   assert.equal(JSON.stringify({ flags: Y.char.flags, objective: Y.char.objective, keyItems: Y.char.keyItems }), yuiBefore, 'ユイの 物語は そのまま');
@@ -623,14 +623,14 @@ function withFakeDocument(fn) {
   try { return fn(calls); } finally { if (had) globalThis.document = prev; else delete globalThis.document; }
 }
 
-test('絵: 大臣ザイードは 3人 ならんでも ちぢまない。砂の魔神ザイードは 大きく、がめんに はいる。王の間の 夜の 背景・ザイードの きょく', async () => {
+test('絵: 大臣ザイードは 3人 ならんでも 縮まない。砂の魔神ザイードは 大きく、がめんに はいる。王の間の 夜の 背景・ザイードの きょく', async () => {
   const { MONSTER_ART } = await import('../public/js/client/render/monsters.js');
   const { battleBgSpec, battleBackground } = await import('../public/js/client/render/battlefx.js');
   const { _TRACKS } = await import('../public/js/client/audio.js');
   const { paintSpecial, npcOpts } = await import('../public/js/client/render/chars.js');
   const [mw, mh] = MONSTER_ART.zaid_minister.size;
-  assert.ok(3 * (mw + 2 + 6) <= 256 - 12, `3人 ならぶ ${mw}`);
-  assert.ok(mh >= 80 && mh + 2 <= 124, `大臣の たかさ ${mh}`);
+  assert.ok(3 * (mw + 2 + 6) <= 256 - 12, `3人 並ぶ ${mw}`);
+  assert.ok(mh >= 80 && mh + 2 <= 124, `大臣の 高さ ${mh}`);
   const [dw, dh] = MONSTER_ART.zaid_demon.size;
   assert.ok(dw <= 140 && dh + 2 <= 124 && dw * dh > mw * mh * 2, `魔神 ${dw}×${dh}`);
   for (const id of ['sand_worm', 'sandstorm_spirit', 'dark_scorpion']) assert.ok(MONSTER_ART[id], id);
@@ -650,7 +650,7 @@ test('絵: 大臣ザイードは 3人 ならんでも ちぢまない。砂の�
   for (const id of ['sand_pirate', 'sand_pirate2']) assert.equal(npcOpts(id)?.hat, 'bandana', id);
 });
 
-test('がめん: 「道具」に 月の鏡（光が もどるまで えらべない）と、そうびしている 魔神のランプ（1回）', async () => {
+test('がめん: 「道具」に 月の鏡（光が もどるまで 選べない）と、そうびしている 魔神のランプ（1回）', async () => {
   const { ch4ItemEntries, ch4ItemPick, ch4ItemInfo, CH4_ALLY_FX } = await import('../public/js/client/battle-ch4.js');
   const sent = [];
   const scene = { mirror: { cd: 2, max: 3 }, send: (m) => sent.push(m) };
@@ -660,9 +660,9 @@ test('がめん: 「道具」に 月の鏡（光が もどるまで えらべな
   scene.mirror.cd = 0;
   assert.ok(!ch4ItemEntries(scene, null)[0].disabled);
   assert.deepEqual(ch4ItemEntries({ mirror: null }, { acc: 'majin_lamp', accUsed: true }).map((i) => [i.value, i.disabled]), [['majin_lamp', true]]);
-  assert.deepEqual(ch4ItemEntries({ mirror: null }, { acc: 'mirage_ring' }), [], 'ふつうの アクセサリーは 出ない');
+  assert.deepEqual(ch4ItemEntries({ mirror: null }, { acc: 'mirage_ring' }), [], '普通の アクセサリーは 出ない');
   assert.ok(ch4ItemPick(scene, 'moon_mirror'));
-  assert.ok(!ch4ItemPick(scene, 'herb'), 'ふつうの 道具は いつもの えらびかた');
+  assert.ok(!ch4ItemPick(scene, 'herb'), '普通の 道具は いつもの 選びかた');
   assert.deepEqual(sent, [{ type: 'item', id: 'moon_mirror' }]);
   assert.ok(ch4ItemInfo('moon_mirror').includes('まぼろしの分身'));
   assert.equal(CH4_ALLY_FX.sand_vortex, 'quake');

@@ -60,7 +60,7 @@ test('男の子 むけの 技は 強さが おなじ（効果・MP・ねらい�
       if (['name', 'kana', 'cast', 'desc', 'anim', 'masc'].includes(k)) continue;
       assert.deepEqual(m[k], a[k], `${id}.${k} は おなじ`);
     }
-    assert.equal(m.masc, undefined, `${id} の masc は のこさない`);
+    assert.equal(m.masc, undefined, `${id} の masc は 残さない`);
     assert.deepEqual(Object.keys(a.masc).filter((k) => !['name', 'kana', 'cast', 'desc', 'anim'].includes(k)), [], `${id}: かえて よいのは 名前・セリフ・説明・えんしゅつ だけ`);
     for (const s of [m.name, m.cast, m.desc]) assert.deepEqual(checkText(s), [], `${id}: ${s}`);
     assert.match(m.kana, /^[ぁ-んー]+$/, `${id} の かな`);
@@ -174,7 +174,7 @@ test('合体技 ムーンライト・ステージ: 美少女戦士の 組が 男
   assert.equal(dualForView('dt_moonlight', idolGirl, [{ job: 'sailor_soldier', look: BOY }]).name, '月夜のダンスパーティー');
 });
 
-test('合体技（戦い）: 男の子の 美少女戦士と アイドルで 出すと 名前・セリフが かわる', () => {
+test('合体技（戦い）: 男の子の 美少女戦士と アイドルで 出すと 名前・セリフが 変わる', () => {
   for (const [look, name] of [[BOY, '月夜のダンスパーティー'], [GIRL, 'ムーンライト・ステージ']]) {
     const b = sailorBattle('sailor_soldier', look, [['idol', GIRL]]);
     const [me, idol] = b.allies;

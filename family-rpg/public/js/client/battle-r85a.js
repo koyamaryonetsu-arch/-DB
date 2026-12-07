@@ -19,7 +19,7 @@ if (typeof document !== 'undefined' && !document.getElementById('r85a-chant-css'
 // 1人ぶんの 札（a … pub）。{ text, cls }
 export function r85aMarks(a) {
   if (!a?.alive || !(a.r85aChant > 0)) return [];
-  return [{ text: `となえ${a.r85aChant}`, cls: 'ch85' }];
+  return [{ text: `唱え${a.r85aChant}`, cls: 'ch85' }];
 }
 
 // 今 うてるか（a … 自分の pub。status は 名前の ならび）

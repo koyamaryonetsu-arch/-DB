@@ -9,8 +9,8 @@ export const C11B_ABILITIES = {
   // ── つきあかりガ ──
   m11m_mt_powder: {
     name: '月のりんぷん', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [176, 192], thr: 99, element: 'light' }, cast: '{a}が、はねをふって、光るこなを{t}にあびせた！', anim: 'c11m_powder',
-    desc: '光るこなをあびせて、1人に光の大きなダメージ。',
+    effect: { type: 'magic', base: [176, 192], thr: 99, element: 'light' }, cast: '{a}が、はねをふって、光るこなを{t}に浴びせた！', anim: 'c11m_powder',
+    desc: '光るこなを浴びせて、1人に光の大きなダメージ。',
   },
   m11m_mt_glow: {
     name: 'ランプまわり', kind: 'monster', mp: 4, target: 'enemies',
@@ -25,8 +25,8 @@ export const C11B_ABILITIES = {
   },
   m11m_kg_hide: {
     name: 'ろじうらかくれ', kind: 'monster', mp: 3, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、裏道のかげに、すうっととけこんだ！', anim: 'c11m_hide',
-    desc: 'かげにとけこんで、自分の守りを上げる。',
+    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、裏道のかげに、すうっと溶け込んだ！', anim: 'c11m_hide',
+    desc: 'かげに溶け込んで、自分の守りを上げる。',
   },
   // ── やねのつきみネコ ──
   m11m_ct_claw: {
@@ -42,7 +42,7 @@ export const C11B_ABILITIES = {
   // ── なふだランプ ──
   m11m_lp_flame: {
     name: 'なふだのほのお', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [180, 196], thr: 99, element: 'fire' }, cast: '{a}の火が、ぼうっと大きくなって、{t}をつつんだ！', anim: 'c11m_flame',
+    effect: { type: 'magic', base: [180, 196], thr: 99, element: 'fire' }, cast: '{a}の火が、ぼうっと大きくなって、{t}を包んだ！', anim: 'c11m_flame',
     desc: 'ランプの火で、1人に炎の大きなダメージ。',
   },
   m11m_lp_name: {
@@ -53,7 +53,7 @@ export const C11B_ABILITIES = {
   // ── はかりのへい ──
   m11m_gd_spear: {
     name: 'てんびんのやり', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4 }, cast: '{a}が、てんびんの形のやりで、{t}をついた！', anim: 'c11m_spear',
+    effect: { type: 'phys', mult: 1.4 }, cast: '{a}が、天秤の形のやりで、{t}をついた！', anim: 'c11m_spear',
     desc: 'てんびんのやりでついて、1人に大きなダメージ。',
   },
   m11m_gd_scale: {
@@ -92,18 +92,18 @@ export const C11B_ABILITIES = {
   },
   m11k_beam: {
     name: 'ランプの光線', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'magic', base: [800, 860], thr: 99, element: 'light' }, cast: '{a}のランプから、まっすぐな光が、{t}にのびた！', anim: 'c11k_beam',
-    desc: 'まっすぐな光で、1人に光のダメージ。',
+    effect: { type: 'magic', base: [800, 860], thr: 99, element: 'light' }, cast: '{a}のランプから、真っ直ぐな光が、{t}に伸びた！', anim: 'c11k_beam',
+    desc: '真っ直ぐな光で、1人に光のダメージ。',
   },
   m11k_ring: {
     name: 'ランプのわ', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [680, 720], thr: 99, element: 'light' }, cast: '{a}のランプから、光のわが、ひろがった！', anim: 'c11k_ring',
+    effect: { type: 'magic', base: [680, 720], thr: 99, element: 'light' }, cast: '{a}のランプから、光のわが、広がった！', anim: 'c11k_ring',
     desc: '光のわで、敵みんなに光のダメージ。',
   },
   m11k_switch: {
-    name: '明かりがかわる', kind: 'monster', target: 'enemies',
+    name: '明かりが変わる', kind: 'monster', target: 'enemies',
     effect: { type: 'c11bSwitch' }, cast: '{a}が、ランプを高くかかげた！', anim: 'c11k_switch',
-    desc: '明かりがかわる時に、敵みんなに大きなダメージ。「防御」で、へらせる。',
+    desc: '明かりが変わる時に、敵みんなに大きなダメージ。「防御」で、減らせる。',
   },
 
   // ── 幕の ボス: 月のむかえ オボロ ──
@@ -113,24 +113,24 @@ export const C11B_ABILITIES = {
     desc: '雲のむちで、1人にダメージ。',
   },
   m11o_moon: {
-    name: 'つめたい月光', kind: 'monster', mp: 0, target: 'enemies',
+    name: '冷たい月光', kind: 'monster', mp: 0, target: 'enemies',
     effect: { type: 'magic', base: [720, 760], thr: 99, element: 'ice' }, cast: '{a}「月の光は、つめとうございます」', anim: 'c11o_moon',
-    desc: 'つめたい月の光で、敵みんなに氷のダメージ。',
+    desc: '冷たい月の光で、敵みんなに氷のダメージ。',
   },
   m11o_bow: {
     name: 'ていねいなおじぎ', kind: 'monster', target: 'self',
     effect: { type: 'c11bBow' }, cast: '{a}は、ふかぶかと、おじぎをした。', anim: 'c11o_bow',
-    desc: 'ていねいに、おじぎをしている。何もしない。',
+    desc: '丁寧に、おじぎをしている。何もしない。',
   },
   m11o_robe: {
-    name: 'わすれの衣', kind: 'monster', target: 'self',
-    effect: { type: 'c11bRobe' }, cast: '{a}「ひめさま。下の世界のことは、すべて、おわすれください」', anim: 'c11o_robe',
+    name: '忘れの衣', kind: 'monster', target: 'self',
+    effect: { type: 'c11bRobe' }, cast: '{a}「ひめさま。下の世界のことは、全て、おわすれください」', anim: 'c11o_robe',
     desc: 'スピカに衣をかけて、思い出を1つ消す。',
   },
   m11o_flash: {
-    name: 'わすれの光', kind: 'monster', target: 'enemies',
+    name: '忘れの光', kind: 'monster', target: 'enemies',
     effect: { type: 'c11bFlash' }, cast: '{a}の衣が、白く光った！', anim: 'c11o_flash',
-    desc: '敵みんなに光のダメージ。当たると、呪文か特技をわすれる。「防御」で、ふせげる。',
+    desc: '敵みんなに光のダメージ。当たると、呪文か特技を忘れる。「防御」で、防げる。',
   },
   // ── 天人 ──
   m11t_sleeve: {
@@ -140,7 +140,7 @@ export const C11B_ABILITIES = {
   },
   m11t_drop: {
     name: '月のしずく', kind: 'monster', target: 'self',
-    effect: { type: 'c11bDrop' }, cast: '{a}が、月のしずくを、オボロにそそいだ。', anim: 'c11t_drop',
+    effect: { type: 'c11bDrop' }, cast: '{a}が、月のしずくを、オボロに注いだ。', anim: 'c11t_drop',
     desc: 'オボロのHPを、少し回復する。',
   },
 
@@ -148,7 +148,7 @@ export const C11B_ABILITIES = {
   //   cmdOnly … 特技の 一覧には 出さない（コマンドの いちばん 上の「よびかける」から。client/battle.js）
   [YOBIKAKE]: {
     name: 'よびかける', kind: 'skill', mp: 0, target: 'self', noAuto: true, cmdOnly: true,
-    effect: { type: 'c11bCall' }, cast: '{a}は、大きな声でよびかけた！', anim: 'c11b_call',
-    desc: 'スピカか仲間の名前を、大きな声でよぶ。スピカの思い出がもどる。わすれた仲間は、すぐ思い出す。',
+    effect: { type: 'c11bCall' }, cast: '{a}は、大きな声で呼びかけた！', anim: 'c11b_call',
+    desc: 'スピカか仲間の名前を、大きな声でよぶ。スピカの思い出がもどる。忘れた仲間は、すぐ思い出す。',
   },
 };

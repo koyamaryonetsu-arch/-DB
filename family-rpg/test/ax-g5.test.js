@@ -66,13 +66,13 @@ test('第48回 G5: 男の子（タキシード仮面ふう）の 版には 赤�
   }
 });
 
-test('第48回 G5: ムーン・ティアラ・アクションは ひたいの ティアラが 光の 輪に なって 的へ とぶ・ムーンスティックは 三日月の 杖', () => {
+test('第48回 G5: ムーン・ティアラ・アクションは 額の ティアラが 光の 輪に なって 的へ 飛ぶ・ムーンスティックは 三日月の 杖', () => {
   const ps = partsOf('ax_moon_tiara', ONE, { ability: 'sailor_soldier_sig' });
   const t = ps.find((p) => p.kind === 'g5Tiara');
   assert.ok(t && t.start > 0 && t.travel > 0, 'ティアラが ひかって から とぶ');
   assert.equal(t.x1, ONE[0].x);
   assert.equal(t.y1, ONE[0].y);
-  assert.ok(t.y0 > ONE[0].y, '味方の ひたい（画面の 下）から');
+  assert.ok(t.y0 > ONE[0].y, '味方の 額（画面の 下）から');
   const st = partsOf('ax_moon_stick', ONE, { ability: 'mn_stick' });
   assert.ok(st.some((p) => p.kind === 'g5Wand' && p.variant === 'moon'));
   assert.ok(st.filter((p) => p.kind === 'g5MoonWave').length >= 3, '三日月の 光の 波');
@@ -102,7 +102,7 @@ test('第48回 G5: 氷の 城が 下から 立つ・精霊を つなぐ 光は 4
   const ps = partsOf('ax_koori_no_shiro', THREE, { ability: 'snow_queen_sig' });
   const castle = ps.find((p) => p.kind === 'g5Palace' && p.style === 'ice');
   assert.ok(castle && castle.grow > 0, '氷の 城が たちあがる');
-  assert.ok(castle.y >= Math.min(...THREE.map((t) => t.y)) - 16 && castle.h >= 50, 'じめん（敵の うしろ）から 大きな 城');
+  assert.ok(castle.y >= Math.min(...THREE.map((t) => t.y)) - 16 && castle.h >= 50, 'じめん（敵の 後ろ）から 大きな 城');
   const ts = partsOf('ax_seirei_tsunagu', THREE, { ability: 'fifth_spirit_sig' });
   const sig = ts.filter((p) => p.kind === 'g5Sigil').map((p) => p.sigil).sort();
   assert.deepEqual(sig, ['earth', 'fire', 'five', 'water', 'wind']);

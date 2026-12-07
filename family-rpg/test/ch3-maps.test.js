@@ -44,7 +44,7 @@ test('第3章: マップが 全部 ある', () => {
   for (const id of CH3_MAPS.slice(1)) assert.equal(MAPS[id].kind, 'dungeon', id);
 });
 
-test('シロガネ地方: 物語の じゅんに 道が ひらく（なだれ → トンネル → さく → 炎 → 竜の門）', () => {
+test('シロガネ地方: 物語の じゅんに 道が 開く（なだれ → トンネル → さく → 炎 → 竜の門）', () => {
   const m = MAPS.north;
   const s0 = start(NORTH_ARRIVE);
   const P = NORTH_POS;
@@ -66,17 +66,17 @@ test('シロガネ地方: 物語の じゅんに 道が ひらく（なだれ �
   for (let x = DRAGON_GATE_X[0]; x <= DRAGON_GATE_X[1]; x++) assert.equal(effectiveTile(m, x, DRAGON_GATE_Y, () => false), T.DRAGON_GATE);
 });
 
-test('シロガネ地方: 白銀の湖は すべって 小島の 宝箱へ 行けて、とじこめられない', () => {
+test('シロガネ地方: 白銀の湖は すべって 小島の 宝箱へ 行けて、閉じ込められない', () => {
   const m = MAPS.north;
   const s0 = [LAKE3.x + 15, LAKE3.y - 4];
-  assert.ok(!isBlocked(m, ...s0, () => false), '岸から はじめる');
+  assert.ok(!isBlocked(m, ...s0, () => false), '岸から 始める');
   const has = hasOf(['c3_mammoth', 'c3_mine', 'c3_onsen', 'c3_flare', 'c3_gate']);
   assert.ok(slideSteps(m, s0, [LAKE3.x, LAKE3.y - 1], has) > 0, '小島の 上（宝箱の 前）へ すべって 行ける');
   // 湖の まわりは 広いので、湖と その まわりだけ しらべる
   const box = (x, y) => x >= LAKE3.x - LAKE3.rx - 4 && x <= LAKE3.x + LAKE3.rx + 4 && y >= LAKE3.y - LAKE3.ry - 4 && y <= LAKE3.y + LAKE3.ry + 4;
   const base = slideSolid(m, has);
   const solid = (x, y) => !box(x, y) || base(x, y);
-  assert.deepEqual(slideTraps(m, s0, has, solid), [], '湖の 上で とじこめられる 場所が ない');
+  assert.deepEqual(slideTraps(m, s0, has, solid), [], '湖の 上で 閉じ込められる 場所が ない');
   // 岸から まっすぐ 1回 すべる だけでは 小島に 着かない（氷の岩で とまる なぞとき）
   const island = (x, y) => Math.abs(x - LAKE3.x) <= 1 && Math.abs(y - LAKE3.y) <= 1;
   let shores = 0;
@@ -89,10 +89,10 @@ test('シロガネ地方: 白銀の湖は すべって 小島の 宝箱へ 行�
     }
   }
   assert.ok(shores > 40, '岸から すべりだせる');
-  assert.ok(slideSteps(m, [LAKE3.x + 5, LAKE3.y - 8], [LAKE3.x + 1, LAKE3.y], has) > 0, '北の 岸から 岩で とまって 左へ');
+  assert.ok(slideSteps(m, [LAKE3.x + 5, LAKE3.y - 8], [LAKE3.x + 1, LAKE3.y], has) > 0, '北の 岸から 岩で 止まって 左へ');
 });
 
-test('第3章のダンジョン: 氷の しかけは かならず とけて、とじこめられない', () => {
+test('第3章のダンジョン: 氷の しかけは 必ず とけて、閉じ込められない', () => {
   // [マップ, 入り口, ゴール]
   const puzzles = [
     ['ice_cave1', [17, 15], [17, 3]], // A: 1階の 階段へ
@@ -105,7 +105,7 @@ test('第3章のダンジョン: 氷の しかけは かならず とけて、�
     const m = MAPS[id];
     const n = slideSteps(m, s0, goal, () => false);
     assert.ok(n > 0, `${id}: ${goal} へ 行ける`);
-    assert.deepEqual(slideTraps(m, s0, () => false), [], `${id}: とじこめられない`);
+    assert.deepEqual(slideTraps(m, s0, () => false), [], `${id}: 閉じ込められない`);
     // ゴールからも 入り口へ もどれる
     assert.ok(slideSteps(m, goal, s0, () => false) > 0, `${id}: もどれる`);
   }
@@ -163,7 +163,7 @@ function stuckNodes(nodes, s0) {
   return [...nodes.keys()].filter((k) => !good.has(k));
 }
 
-test('炎の山: レバーで 溶岩の 流れが かわり、階段へ 行けて、どこからでも 入り口へ もどれる', () => {
+test('炎の山: レバーで 溶岩の 流れが 代わり、階段へ 行けて、どこからでも 入り口へ もどれる', () => {
   const v1 = MAPS.volcano1, v2 = MAPS.volcano2;
   const lever = (m, flag) => m.gates.filter((g) => g.flag === flag && g.closed === T.LEVER).map((g) => ({ x: g.x, y: g.y, flag }));
   const check = (m, s0, goal, flags) => {
@@ -172,7 +172,7 @@ test('炎の山: レバーで 溶岩の 流れが かわり、階段へ 行け�
     const all = leverStates(m, s0, levers);
     assert.ok(all.some((st) => st.pos[0] === goal[0] && st.pos[1] === goal[1]), `${m.id}: 階段へ 行ける`);
     // どの じょうたいからも 入り口へ もどれる（レバーを 動かして よい）
-    assert.deepEqual(stuckNodes(leverGraph(m, s0, levers), s0), [], `${m.id}: とじこめられない`);
+    assert.deepEqual(stuckNodes(leverGraph(m, s0, levers), s0), [], `${m.id}: 閉じ込められない`);
     return all;
   };
   const a1 = check(v1, [20, 29], [20, 3], [VOLCANO_LEVERS.v1]);
@@ -183,10 +183,10 @@ test('炎の山: レバーで 溶岩の 流れが かわり、階段へ 行け�
   const at = (st, x, y) => st.pos[0] === x && st.pos[1] === y;
   assert.ok(a2.filter((st) => at(st, 12, 4)).every((st) => st.flags.length === 2), '2階: 2つの レバーを 動かす');
   // 北東の 宝の へやは レバー2を 動かす 前に 行く
-  assert.ok(a2.some((st) => at(st, 36, 9) && !st.flags.includes(VOLCANO_LEVERS.v2b)), '2階: 北東の へや');
+  assert.ok(a2.some((st) => at(st, 36, 9) && !st.flags.includes(VOLCANO_LEVERS.v2b)), '2階: 北東の 部屋');
 });
 
-test('鉱山: トロッコと レバーで 島を わたり、一番下へ 行ける', () => {
+test('鉱山: トロッコと レバーで 島を 渡り、一番下へ 行ける', () => {
   const cartEdges = (mapId) => (x, y, flags) => {
     const out = [];
     for (const [id, r] of Object.entries(CART_RIDES)) {
@@ -204,9 +204,9 @@ test('鉱山: トロッコと レバーで 島を わたり、一番下へ 行�
   const s1 = leverStates(m1, [19, 29], lever(m1), cartEdges('mine1'));
   assert.ok(s1.some((st) => st.pos[0] === 35 && st.pos[1] === 3), '1階: 階段の 島へ 行ける');
   assert.ok(s1.some((st) => st.pos[0] === 5 && st.pos[1] === 3), '1階: 物置の 島へ 行ける');
-  assert.deepEqual(stuckNodes(leverGraph(m1, [19, 29], lever(m1), cartEdges('mine1')), [19, 29]), [], '1階: とじこめられない');
+  assert.deepEqual(stuckNodes(leverGraph(m1, [19, 29], lever(m1), cartEdges('mine1')), [19, 29]), [], '1階: 閉じ込められない');
   const s2 = leverStates(m2, [21, 32], lever(m2), cartEdges('mine2'));
-  assert.deepEqual(stuckNodes(leverGraph(m2, [21, 32], lever(m2), cartEdges('mine2')), [21, 32]), [], '地下2階: とじこめられない');
+  assert.deepEqual(stuckNodes(leverGraph(m2, [21, 32], lever(m2), cartEdges('mine2')), [21, 32]), [], '地下2階: 閉じ込められない');
   assert.ok(s2.some((st) => st.pos[0] === 21 && st.pos[1] === 3), '地下2階: 下への 階段へ 行ける');
   assert.ok(s2.some((st) => st.pos[0] === 36 && st.pos[1] === 18), '地下2階: つかまった 鉱夫の 島へ 行ける');
   // トロッコの おりる ところは 歩ける
@@ -215,7 +215,7 @@ test('鉱山: トロッコと レバーで 島を わたり、一番下へ 行�
   }
 });
 
-test('第3章: 人・宝箱・看板・しかけ・ワープが ただしく、全部 行ける', () => {
+test('第3章: 人・宝箱・看板・しかけ・ワープが 正しく、全部 行ける', () => {
   const ALL = ['c3_start', 'c3_elder', 'c3_mammoth', 'c3_miners', 'c3_mine', 'c3_onsen', 'c3_flare', 'c3_gate', 'c3_ignia', 'c3_dragon', 'c3_clear',
     'c3_courage', 'c3_wisdom', 'c3_bond', 'c3_m2_free', 'q_fox_start'];
   for (const id of CH3_MAPS) {
@@ -254,7 +254,7 @@ test('第3章: 人・宝箱・看板・しかけ・ワープが ただしく、�
     assert.ok(m.areaName(1, 1), `${id} の 名前`);
     for (const z of Object.keys(m.spawnCounts || {})) {
       assert.ok(ENCOUNTER_TABLES[z]?.length, `${id}: 出現表 ${z}`);
-      assert.ok(ZONE_BG[z], `${id}: たたかいの はいけい ${z}`);
+      assert.ok(ZONE_BG[z], `${id}: 戦いの はいけい ${z}`);
     }
   }
 });
@@ -283,7 +283,7 @@ test('第3章: 出現表・ボス・素材が そろっている', () => {
     assert.ok(m?.boss, sp);
     assert.equal(m.lv, lv, `${sp} の レベル`);
     assert.ok(m.speed > 0.6 && m.speed < 1, `${sp} の 速さ`);
-    assert.ok(FIXED_ENCOUNTERS[sp], `${sp} の たたかい`);
+    assert.ok(FIXED_ENCOUNTERS[sp], `${sp} の 戦い`);
   }
   // ボスの アクセサリー（さいごは 真の すがたが 落とす）
   for (const sp of ['blizzard_mammoth', 'magma_golem', 'flame_knight', 'trial_guardian', 'flame_witch_true']) {
@@ -313,7 +313,7 @@ test('第3章: たてものの 入り口は 内がわも 外がわも ふさが�
   }
 });
 
-test('第3章: みちびきの糸は どの 階からでも その ダンジョンの 入り口の 外へ もどれる', () => {
+test('第3章: 導きの糸は どの 階からでも その ダンジョンの 入り口の 外へ もどれる', () => {
   const door = (id) => (id.startsWith('ice_cave') ? NORTH_POS.icecave : id.startsWith('mine') ? NORTH_POS.mine
     : id.startsWith('volcano') ? NORTH_POS.volcano : id.startsWith('peak') ? NORTH_POS.peak : NORTH_POS.temple);
   for (const id of CH3_MAPS.slice(1)) {

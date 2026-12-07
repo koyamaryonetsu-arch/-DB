@@ -26,7 +26,7 @@ const use = (b, c, id, targets) => {
   return ev;
 };
 
-test('かさねがけ: 2回目で 効き目が 2倍、3回目は かさならない', () => {
+test('重ねがけ: 2回目で 効き目が 2倍、3回目は 重ならない', () => {
   assert.equal(BUFF_STACK, 2);
   assert.equal(stackMult(1.3, 1), 1.3);
   assert.ok(Math.abs(stackMult(1.3, 2) - 1.6) < 1e-9);
@@ -34,17 +34,17 @@ test('かさねがけ: 2回目で 効き目が 2倍、3回目は かさならな
   assert.ok(Math.abs(stackMult(2.6, 2) - 3.1) < 1e-9, '大防御は ひかえめ');
   const m = {};
   assert.deepEqual(stackBuff(m, 'atk', 1.3), { lv: 1, max: false });
-  assert.equal(m.atk.left, 3, '3回 行動の あいだ（第38回 C）');
+  assert.equal(m.atk.left, 3, '3回 行動の 間（第38回 C）');
   m.atk.left = 1;
   assert.deepEqual(stackBuff(m, 'atk', 1.3), { lv: 2, max: false });
   assert.equal(m.atk.left, 3, 'かけ直すと 3回に もどる');
   m.atk.left = 2;
   assert.deepEqual(stackBuff(m, 'atk', 1.3), { lv: 2, max: true });
-  assert.equal(m.atk.left, 3, 'もう かさならなくても 3回に もどる');
+  assert.equal(m.atk.left, 3, 'もう 重ならなくても 3回に もどる');
   assert.ok(Math.abs(m.atk.mult - 1.6) < 1e-9);
 });
 
-test('かさねがけ: たたかいで バイキルト（攻撃力アップ）を 2回・3回', () => {
+test('重ねがけ: 戦いで バイキルト（攻撃力アップ）を 2回・3回', () => {
   const b = setup();
   const [w, p] = b.allies;
   const id = Object.keys(ABILITIES).find((k) => ABILITIES[k].effect?.type === 'buff' && ABILITIES[k].effect.stat === 'atk' && ABILITIES[k].target === 'ally');
@@ -63,7 +63,7 @@ test('かさねがけ: たたかいで バイキルト（攻撃力アップ）�
   assert.ok(b.snapshot().combatants.find((x) => x.id === w.id).buffs.includes('+atk2'), 'クライアントに 2だんかいめを おくる');
 });
 
-test('かさねがけ: デバフも 2だんかいまで（守備力を 下げる）', () => {
+test('重ねがけ: デバフも 2だんかいまで（守備力を 下げる）', () => {
   const b = setup();
   const [w] = b.allies;
   const e = b.enemies[0];

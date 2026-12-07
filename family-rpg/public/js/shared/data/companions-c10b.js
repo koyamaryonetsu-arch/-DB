@@ -13,14 +13,14 @@ export const FRIENDS_C10B = {
     growth: { hp: 1.0, mp: 1.2, str: 0.8, def: 0.95, agi: 1.0, mag: 1.3, heal: 1.0 },
     learn: [[1, 'm_tackle'], [4, 'm10b_sp_shot'], [9, 'behoimi'], [14, 'hoimi'], [20, 'm10b_sp_rain']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'みかがみの精。仲間になると、のどがかわいた時に、つめたい水をくれる。',
+    note: 'みかがみの精。仲間になると、のどがかわいた時に、冷たい水をくれる。',
   },
   c10b_crab: {
     rate: 1 / 11, mix: ['material'], names: ['アオガニ', 'ヨコアルキ', 'ハサミン', 'カニタ'],
     growth: { hp: 1.2, mp: 0.5, str: 1.2, def: 1.35, agi: 0.75, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm10b_cr_pinch'], [9, 'sukara'], [14, 'm10b_cr_guard'], [20, 'm10b_cr_sand']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'うら砂ガニ。仲間になると、砂の中から、きれいな貝殻をさがしてくれる。',
+    note: 'うら砂ガニ。仲間になると、砂の中から、きれいな貝殻を探してくれる。',
   },
   c10b_fish: {
     rate: 1 / 14, mix: ['dragon'], names: ['シズクン', 'ピチャ', 'ウオスケ', 'プカリ'],
@@ -34,14 +34,14 @@ export const FRIENDS_C10B = {
     growth: { hp: 1.25, mp: 0.6, str: 1.25, def: 1.2, agi: 0.7, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm10b_sd_punch'], [9, 'sukara'], [14, 'm10b_sd_sink'], [20, 'm10b_sd_storm']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'すなぼうず。仲間になると、すなはまで、大きなお城を作ってくれる。',
+    note: 'すなぼうず。仲間になると、砂浜で、大きなお城を作ってくれる。',
   },
   c10b_iceowl: {
     rank: 'D', rate: 1 / 22, mix: ['spirit'], names: ['ツララ', 'ミハリ', 'ホウホウ', 'シロメ'],
     growth: { hp: 1.0, mp: 1.0, str: 1.15, def: 0.95, agi: 1.3, mag: 0.8, heal: 0.6 },
     learn: [[1, 'm_bite'], [4, 'm10b_ow_claw'], [9, 'baikiruto'], [14, 'm10b_ow_glare'], [20, 'm10b_ow_blow']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'つららフクロウ。仲間になると、夜のあいだ、ずっと見張りをしてくれる。',
+    note: 'つららフクロウ。仲間になると、夜の間、ずっと見張りをしてくれる。',
   },
   c10b_wolf: {
     rank: 'D', rate: 1 / 24, mix: ['dragon'], names: ['ユキアカリ', 'ツキゲ', 'シロガネ', 'ハヤテ'],

@@ -250,7 +250,7 @@ async function corridor(bot, opts, { fight = false } = {}) {
     await warpTo(bot, C11C_MAP.hall1, HALL_POS11C[1].arrive.x, HALL_POS11C[1].arrive.y, opts);
   }
   await walk(bot, HALL_POS11C[1].arrive.x + 1, HALL_POS11C[1].arrive.y, opts);
-  assert.ok(said(bot, 'かげの台に、立って、ぼくを、よべ'));
+  assert.ok(said(bot, '影の台に、立って、ぼくを、よべ'));
   await runHall(bot, 1, opts);
   assert.equal(bot.s.map, C11C_MAP.hall2);
   await walk(bot, HALL_POS11C[2].arrive.x, HALL_POS11C[2].arrive.y - 1, opts);
@@ -266,7 +266,7 @@ async function corridor(bot, opts, { fight = false } = {}) {
   assert.equal(bot.s.map, C11C_MAP.door);
 }
 
-test('幕が 開いた: もう 第2幕を クリアした 人の セーブ（古い 目標の 文）は ログインで「月の都の、名前の塔の前へ。…」に なおり、塔の 前で 始まる・前の 人は かわらない', async () => {
+test('幕が 開いた: もう 第2幕を クリアした 人の セーブ（古い 目標の 文）は ログインで「月の都の、名前の塔の前へ。…」に なおり、塔の 前で 始まる・前の 人は 変わらない', async () => {
   assert.equal(PART3_C11C_OPEN, true);
   assert.equal(act2ClearObjective(), C11C_OBJ.start);
   assert.equal(C11B_OBJ.act2, '第3部　第3章　第3幕へ（続きはアップデートで！）');
@@ -289,7 +289,7 @@ test('幕が 開いた: もう 第2幕を クリアした 人の セーブ（古
   assert.equal(A.c.objective, C11C_OBJ.start, '古い 文は なおる');
   for (const [P, want] of keep) {
     const B = await enter(P);
-    assert.equal(B.c.objective, want, `${P.c.name} は かわらない`);
+    assert.equal(B.c.objective, want, `${P.c.name} は 変わらない`);
   }
   assert.equal(storyPlace(A.c).label, '第3部 第3章 第2幕', '始まる 前は 第2幕 の まま');
   // 塔の 前（塔から 出て 来た 所）→ アルゴル・題の 画面 → メカ（ここでは 本当に 戦う）
@@ -297,12 +297,12 @@ test('幕が 開いた: もう 第2幕を クリアした 人の セーブ（古
   gear([A.c], 'mecha', 123);
   const fought = [];
   await towerGo(A.bot)({ fought, sent: new Map() });
-  assert.ok(A.c.flags[C11C.start] && said(A.bot, '第3幕　はかりの回廊と、ふたつの光'));
+  assert.ok(A.c.flags[C11C.start] && said(A.bot, '第3幕　はかりの回廊と、二つの光'));
   assert.ok(fought.includes(C11C_BATTLE.mecha), 'メカと 本当に 戦った');
   assert.equal(storyPlace(A.c).label, '第3部 第3章 第3幕');
 });
 
-test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の 前 → バラバラン3号（本当に）→ アルゴルが いっしょ → 回廊（魔物）1〜3階・一休み → 隊長（はじめ 完全オートで 負け → ヒント → アルゴルにたのむ で 勝ち）→ c11_act3', async () => withOld(OLD11C, async () => {
+test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の 前 → バラバラン3号（本当に）→ アルゴルが 一緒 → 回廊（魔物）1〜3階・一休み → 隊長（はじめ 完全オートで 負け → ヒント → アルゴルにたのむ で 勝ち）→ c11_act3', async () => withOld(OLD11C, async () => {
   // 第111回 A班: 家族の 仲間（バッチリがんばれ）の 動きが かわって、前の たね（11301）では 人が「アルゴルにたのむ」を 送る 前に
   //   自動の 仲間が たのんで 勝った ので、たねを かえた（docs/plan-r111-tactics.md）
   const world = fixedWorld(11321);
@@ -311,7 +311,7 @@ test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の �
   const opts = { fought, sent };
   const resM = await bossUntilWin(bot, 'mecha', towerGo(bot), towerGo(bot), { fought, sent, max: 10 });
   assert.equal(resM.at(-1), 'win', `メカ ${resM}`);
-  assert.ok(c.flags[C11C.join] && said(bot, 'いっしょに、来ることになった'));
+  assert.ok(c.flags[C11C.join] && said(bot, '一緒に、来ることになった'));
   assert.equal(bot.s.map, 'c11b_back', '古い 戸の 前へ');
   assert.equal(c.objective, C11C_OBJ.hall);
   await talkNpc(bot, 'c11b_back', 'c11c_trio1', opts);
@@ -325,7 +325,7 @@ test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の �
   assert.ok((sent.get(TANOMU) || 0) > 0, `「アルゴルにたのむ」を 画面と 同じ 形で 送った（${sent.get(TANOMU)}）`);
   assert.ok(c.flags[C11C.ace] && c.flags[C11C.act3]);
   assert.ok(said(bot, '……スピカ。') && said(bot, '第3幕　クリア！'));
-  assert.equal(c.objective, act3ClearObjective(), '第4幕が 開いて いれば 第4幕の はじめの 目標（第104回 A班）');
+  assert.equal(c.objective, act3ClearObjective(), '第4幕が 開いて いれば 第4幕の 初めの 目標（第104回 A班）');
   assert.ok(storyPlace(c).cleared);
   // うらの 町の 店に 4つ・宝箱の 中み
   assert.ok(C11C_BACK_ADD.every((i) => shopItems(SHOPS.c11b_back_shop, (f) => !!c.flags[f]).includes(i)));
@@ -364,7 +364,7 @@ test('家族 2人（＋仲間 2人）: 3階で 1人が 黄の 台で さくを �
   await warpTo(B.bot, 'c11b_front', T0.x + 1, T0.y + 2, oB);
   const resM = await bossUntilWin(A.bot, 'mecha', towerGo(A.bot), towerGo(A.bot), { fought, sent, bots: [B.bot], max: 10 });
   assert.equal(resM.at(-1), 'win', `メカ ${resM}`);
-  assert.ok(A.c.flags[C11C.join] && said(B.bot, 'いっしょに、来ることになった'), 'B も 場面を 見た');
+  assert.ok(A.c.flags[C11C.join] && said(B.bot, '一緒に、来ることになった'), 'B も 場面を 見た');
   // 3階まで（フラグは リーダー）
   for (const f of [C11C.h1, C11C.h2, C11C.rest]) A.c.flags[f] = true;
   const m3 = MAPS[C11C_MAP.hall3], C3 = m3.c11c;
@@ -390,6 +390,6 @@ test('家族 2人（＋仲間 2人）: 3階で 1人が 黄の 台で さくを �
   assert.equal(humans.size, 2, '2人とも 隊長戦に いる');
   assert.ok((sent.get(TANOMU) || 0) > 0);
   assert.ok(A.c.flags[C11C.act3]);
-  assert.ok(said(B.bot, '……スピカ。'), 'なかまも おわりの 場面を 見た');
+  assert.ok(said(B.bot, '……スピカ。'), 'なかまも 終わりの 場面を 見た');
   console.log(`  2人: メカ ${resM.join('→')}・隊長 ${resA.join('→')}`);
 });

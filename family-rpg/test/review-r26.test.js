@@ -101,11 +101,11 @@ test('仲間の かくりつ: 第4章・夜の 魔物（25しゅ）が 仲間に
   assert.ok(computeStats(m).maxHp > 30);
 });
 
-test('仲間の かくりつ: はじめての 仲間は 3倍・魔物使いや 仲間の粉で 倍・上限 0.5', () => {
+test('仲間の かくりつ: 初めての 仲間は 3倍・魔物使いや 仲間の粉で 倍・上限 0.5', () => {
   const none = { companions: [] }, some = { companions: [{ kind: 'monster' }] };
   assert.equal(befriendChance(some, 'pururin'), 1 / 10);
   const near = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-9, `${m}: ${a}`);
-  near(befriendChance(none, 'pururin'), 3 / 10, 'はじめては 3倍');
+  near(befriendChance(none, 'pururin'), 3 / 10, '初めては 3倍');
   near(befriendChance(some, 'pururin', POWDER.mult), 2 / 10, '仲間の粉は 2倍');
   assert.equal(befriendChance(none, 'pururin', 4), BEFRIEND_CAP);
   assert.equal(BEFRIEND_CAP, 0.5);
@@ -122,7 +122,7 @@ test('仲間の粉: 道具屋で 売る（魔物の心に 目覚めた あと）
     assert.ok(!shopItems(SHOPS[id], () => false).includes(POWDER_ID), `${id}: 目覚める 前は 売らない`);
     assert.ok(shopItems(SHOPS[id], (f) => f === 'monster_bond').includes(POWDER_ID), `${id}: 目覚めた あと`);
   }
-  assert.equal(powderLabel({ befriendBoost: 7 }), '仲間の粉\nのこり7回');
+  assert.equal(powderLabel({ befriendBoost: 7 }), '仲間の粉\n残り7回');
   assert.equal(powderLabel({}), '');
   assert.equal(powderLeft({ befriendBoost: 99 }), POWDER.max);
 });
@@ -151,7 +151,7 @@ test('仲間の粉: 使う → 2倍で 10回。秘密のダンジョン・目覚
   assert.match(r.text, /10回の戦い/);
   assert.equal(c.befriendBoost, 10);
   assert.equal(count(), 3);
-  assert.equal(bot.char.befriendBoost, 10, '画面の キャラにも とどく（フィールドの しるし）');
+  assert.equal(bot.char.befriendBoost, 10, '画面の キャラにも 届く（フィールドの しるし）');
   // つづけて 使うと ふえる（30 まで）
   use();
   use();
@@ -161,7 +161,7 @@ test('仲間の粉: 使う → 2倍で 10回。秘密のダンジョン・目覚
   assert.equal(count(), 1);
 });
 
-test('仲間の粉: 戦いの おわりで 2倍で ふる・1回 へる。ボス・秘密のダンジョンでは へらない', { timeout: 60000 }, async () => {
+test('仲間の粉: 戦いの 終わりで 2倍で ふる・1回 へる。ボス・秘密のダンジョンでは へらない', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(31);
   c.flags.monster_bond = true;
   c.companions = [];
@@ -174,7 +174,7 @@ test('仲間の粉: 戦いの おわりで 2倍で ふる・1回 へる。ボス
   assert.ok(seen.includes(0.5), `ふった かくりつ ${seen}`);
   assert.equal(c.befriendBoost, 1);
   const end = bot.msgs.filter((m) => m.t === 'battleEnd').pop();
-  assert.ok(end.lines.some((l) => /仲間の粉の力：のこり1回/.test(l)), end.lines.join('/'));
+  assert.ok(end.lines.some((l) => /仲間の粉の力：残り1回/.test(l)), end.lines.join('/'));
   // 仲間に なれる 魔物が いない 戦い（黄金虫 だけ）は 数えない
   await win(world, bot, startFieldBattle(world, bot.s, sym(['gold_beetle'])));
   assert.equal(c.befriendBoost, 1);
@@ -233,7 +233,7 @@ function dmg(c, id, enemy = 'mummy_soldier') {
   return b.calcPhys(me, t, e, pm, e.element || 'phys', true).dmg * (e.hits || 1);
 }
 
-test('かめはめ波: 同じ キャラで 超かめはめ波は 1.5倍 以上（スーパーサイヤ人に なった ばかりでも・きわめても）', () => {
+test('かめはめ波: 同じ キャラで 超かめはめ波は 1.5倍 以上（スーパーサイヤ人に なった ばかりでも・極めても）', () => {
   for (const ssLv of [1, 5, 10]) {
     const c = mk('super_saiyan', 32, { saiyan: 10, super_saiyan: ssLv });
     const k = dmg(c, 'sy_kamehameha'), s = dmg(c, 'sz_kame');
@@ -283,14 +283,14 @@ test('技の せつめい: 相手・MP・威力の 目安・属性・効果（�
   const pc = { job: 'super_saiyan', jobs: { saiyan: { lv: 10 }, super_saiyan: { lv: 1 } } };
   const k = battleSkillText('sz_kame', pc, { touch: true });
   assert.match(k, /MP14・敵1体/);
-  assert.match(k, /威力：ふつうの攻撃の約4\.6倍/);
+  assert.match(k, /威力：普通の攻撃の約4\.6倍/);
   assert.match(k, /かめはめ波の上位の技/);
   assert.match(k, /▶もう一度タップで使う/);
   assert.doesNotMatch(battleSkillText('sz_kame', pc), /タップ/, 'タッチで ない ときは 出さない');
   const aura = battleSkillText('sz_aura', pc);
   assert.match(aura, /自分/);
   // 第50回 D4: 上級職の 補助は 4回行動（shared/skill-tier.js）
-  assert.match(aura, /効果：攻撃力・素早さ1\.3倍・4回行動のあいだ/);
+  assert.match(aura, /効果：攻撃力・素早さ1\.3倍・4回行動の間/);
   assert.match(battleSkillText('sz_kikouha', pc), /敵全体/);
   const mage = { job: 'mage', jobs: { mage: { lv: 1 } } };
   const mera = battleSkillText('mera', mage);
@@ -343,7 +343,7 @@ test('経験値と お金: きほんの 倍率は 0.6・0.7。設定の 倍率�
   }
 });
 
-test('経験値と お金: 戦いで もらう 量（ふつう）。職業の 修行は 今まで どおり', { timeout: 60000 }, async () => {
+test('経験値と お金: 戦いで もらう 量（普通）。職業の 修行は 今まで どおり', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(51);
   const e0 = c.exp, g0 = c.gold, b0 = c.jobs.warrior.b || 0;
   await win(world, bot, startFieldBattle(world, bot.s, sym(['wolf', 'wolf', 'skeleton'])));
@@ -351,7 +351,7 @@ test('経験値と お金: 戦いで もらう 量（ふつう）。職業の �
   const gold = MONSTERS.wolf.gold * 2 + MONSTERS.skeleton.gold;
   assert.equal(c.exp - e0, rewardExp(base), `経験値 ${base} → ${rewardExp(base)}`);
   assert.equal(c.gold - g0, rewardGold(gold), `お金 ${gold} → ${rewardGold(gold)}`);
-  assert.ok((c.jobs.warrior.b || 0) > b0, '職業の 修行は すすむ');
+  assert.ok((c.jobs.warrior.b || 0) > b0, '職業の 修行は 進む');
   const end = bot.msgs.filter((m) => m.t === 'battleEnd').pop();
   assert.ok(end.lines.some((l) => l.includes(`${rewardExp(base)}ポイントの経験値`)));
 });

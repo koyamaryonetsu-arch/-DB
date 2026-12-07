@@ -82,7 +82,7 @@ const ORDERS = [JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER];
 // 家族と きめた 職業の 木（id・ゲームで 出る 名前・ランク・なる じょうけん）
 const TREE = [
   ['magician', '手品師', 0],
-  ['kaito', 'かいとう', 1, ['magician', 'spy']],
+  ['kaito', '怪盗', 1, ['magician', 'spy']],
   ['kaito_kid', '怪盗キッド', 2, ['kaito']],
   ['wizard_student', '魔法学校の生徒', 1, ['schoolkid', 'mage']],
   ['harry', 'ハリーポッター', 2, ['wizard_student']],
@@ -152,10 +152,10 @@ test('第33回の 職業: 職業の 木（id・名前・ランク・なる じ�
     assert.equal(j.id, id);
     assert.equal(j.name, name, `${id} の 名前`);
     assert.equal(tierOf(id), tier, `${id} の ランク`);
-    assert.ok(ORDERS[tier].includes(id), `${id} の ならび`);
+    assert.ok(ORDERS[tier].includes(id), `${id} の 並び`);
     assert.equal(ALL_JOBS.filter((x) => x === id).length, 1);
     if (req) assert.deepEqual(j.req, req, `${id} の じょうけん`);
-    else assert.equal(j.req, undefined, `${id} は はじめから なれる`);
+    else assert.equal(j.req, undefined, `${id} は 初めから なれる`);
     // 3年B組の担任は 魔王・はかい神と おなじ「2つの 職業」の 形（ほかの 超級職の 数は いらない）
     assert.equal(j.reqSuper, undefined, `${id} の reqSuper`);
     if (tier >= 2) assert.ok(JOB_HINTS[id], `${id} の 神殿の うわさ`);
@@ -175,10 +175,10 @@ test('第33回の 職業: 職業の 木（id・名前・ランク・なる じ�
   assert.ok(services.includes('${LEGEND_ORDER.length}こ'), '神殿の 伝説の 一覧（第66回から 数で 出す。LEGEND_ORDER に 入っていれば よい）');
 });
 
-test('第33回の 職業: なれる 順番（手品師・錬金術師は はじめから・上級職・超級職・3年B組の担任）', () => {
+test('第33回の 職業: なれる 順番（手品師・錬金術師は 初めから・上級職・超級職・3年B組の担任）', () => {
   for (const j of ['magician', 'alchemist']) {
     const c = newCharacter({ id: j, name: 'ケン', job: j });
-    assert.equal(c.job, j, `${j} は はじめから えらべる`);
+    assert.equal(c.job, j, `${j} は 初めから 選べる`);
     assert.equal(c.equip.weapon, STARTER_EQUIP[j].weapon);
   }
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'magician' });
@@ -192,7 +192,7 @@ test('第33回の 職業: なれる 順番（手品師・錬金術師は はじ�
   // 3年B組の担任: 高校生と 地方公務員の 両方
   master(c, 'schoolkid', 'middleschooler', 'highschooler');
   assert.equal(jobUnlocked(c, 'homeroom_3b'), false, '高校生だけでは まだ');
-  assert.equal(jobKnown(c, 'homeroom_3b'), true, '高校生を きわめると うわさ');
+  assert.equal(jobKnown(c, 'homeroom_3b'), true, '高校生を 極めると うわさ');
   master(c, 'civil_local');
   assert.equal(jobUnlocked(c, 'homeroom_3b'), true);
   assert.equal(changeJob(c, 'homeroom_3b').ok, true);
@@ -201,7 +201,7 @@ test('第33回の 職業: なれる 順番（手品師・錬金術師は はじ�
   // 魔法学校の生徒・美少女戦士・国家れん金術師
   master(c, 'mage', 'idol', 'alchemist');
   for (const j of ['wizard_student', 'sailor_soldier', 'state_alchemist']) assert.equal(jobUnlocked(c, j), true, j);
-  for (const j of ['harry', 'sailor_moon', 'fullmetal']) assert.equal(jobKnown(c, j), false, `${j} は まだ ひみつ`);
+  for (const j of ['harry', 'sailor_moon', 'fullmetal']) assert.equal(jobKnown(c, j), false, `${j} は まだ 秘密`);
 });
 
 test('第33回の 職業: 強さは 同じ ランクの 今の 職業の はんい（伝説は 超級職より 上）・学校の 職業は のびざかり', () => {
@@ -302,11 +302,11 @@ test('第33回の 技: 1つの 職業の 中で 効果が かぶらない（ね�
   assert.ok(has('kaito_kid', (p) => p.stat === 'eva') && has('kaito_kid', (p) => (p.status?.status || p.status) === 'blind'), 'キッド: かわす・目くらまし');
   assert.ok(has('harry', (p) => p.type === 'debuff' && p.stat === 'atk') && has('harry', (p) => p.element === 'bolt') && has('harry', (p) => p.stat === 'agi'), 'ハリー: 武器を うばう・稲妻・ほうき');
   assert.ok(has('homeroom_3b', (p) => p.type === 'atbSet') && has('homeroom_3b', (p) => p.type === 'buff'), '担任: 止める・仲間を 強く');
-  assert.ok(has('fullmetal', (p) => p.type === 'buff' && (p.stats || []).includes('def')) && has('fullmetal', (p) => p.ignoreDef > 0), '鋼: かべ・機械の うで');
+  assert.ok(has('fullmetal', (p) => p.type === 'buff' && (p.stats || []).includes('def')) && has('fullmetal', (p) => p.ignoreDef > 0), '鋼: かべ・機械の 腕');
   assert.ok(has('sailor_moon', (p) => p.type === 'revive') && has('sailor_moon', (p) => p.element === 'light'), 'セーラームーン: 仲間を 守る・月の 光');
 });
 
-test('第33回の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第33回の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -353,7 +353,7 @@ test('第33回の 技: すりかえトリック（ぬすむ＋強さを 消す�
   f.b.command(f.me.id, { type: 'ability', id: 'fm_koukan' }, 's1');
   const fa = runUntilAct(f.b, f.me.id);
   assert.ok(f.me.hp < hp0, 'HPを はらう');
-  assert.ok(f.m.mp > 10, '仲間の MPが ふえる');
+  assert.ok(f.m.mp > 10, '仲間の MPが 増える');
   assert.ok(fa.lines.some((l) => l.includes('代価')));
 });
 
@@ -399,7 +399,7 @@ test('第33回の ひらめき技: 上級職より 上の 9つに 1つずつ（�
   assert.ok(!hiraRelated('hi_spiral', partyJobSet([{ job: 'warrior' }])));
 });
 
-test('第33回の ひらめき技は たたかいで 使えて、元の 技を 使い込むと ひらめく', () => {
+test('第33回の ひらめき技は 戦いで 使えて、元の 技を 使い込むと ひらめく', () => {
   let n = 0;
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
@@ -512,7 +512,7 @@ test('第33回の 合体技: 出せて 強い（別々に 動くより 得）・
 });
 
 // ───────────── 3年B組の担任: 学校の 仲間 ─────────────
-test('3年B組の担任: 学校の 職業の 仲間 1人に つき 技が 1わり 強く なる（3人まで）・ほかの 職業は かわらない', () => {
+test('3年B組の担任: 学校の 職業の 仲間 1人に つき 技が 1わり 強く なる（3人まで）・ほかの 職業は 変わらない', () => {
   const fake = (job, others) => {
     const c = { side: 'ally', job, alive: true };
     return { b: { allies: [c, ...others.map((j) => ({ side: 'ally', job: j, alive: true }))] }, c };
@@ -527,9 +527,9 @@ test('3年B組の担任: 学校の 職業の 仲間 1人に つき 技が 1わ�
   f.b.allies[1].alive = false;
   assert.ok(Math.abs(classmateMult(f.b, f.c) - 1.3) < 1e-9);
   f.b.allies[2].alive = false;
-  assert.ok(Math.abs(classmateMult(f.b, f.c) - 1.2) < 1e-9, 'たおれた 仲間は 数えない');
+  assert.ok(Math.abs(classmateMult(f.b, f.c) - 1.2) < 1e-9, '倒れた 仲間は 数えない');
   f = fake('highschooler', ['schoolkid', 'harry']);
-  assert.equal(classmateMult(f.b, f.c), 1, '担任 いがいは かわらない');
+  assert.equal(classmateMult(f.b, f.c), 1, '担任 いがいは 変わらない');
   // たたかい: 学校の 仲間が いると 愛のお説教が 強い（同じ 乱数）
   const dmgWith = (mates) => {
     const { b, me } = setup('homeroom_3b', { seed: 11, enemies: ['rockman'], mates });
@@ -541,7 +541,7 @@ test('3年B組の担任: 学校の 職業の 仲間 1人に つき 技が 1わ�
   };
   const solo = dmgWith(['warrior']);
   const kids = dmgWith(['schoolkid', 'middleschooler', 'wizard_student']);
-  assert.ok(kids > solo * 1.2, `学校の 仲間 3人 ${kids}・ふつう ${solo}`);
+  assert.ok(kids > solo * 1.2, `学校の 仲間 3人 ${kids}・普通 ${solo}`);
 });
 
 // ───────────── れん金がま ─────────────
@@ -601,7 +601,7 @@ test('錬金がま: 錬金術師の 系統が パーティーに いると、で
 });
 
 // ───────────── 装備・転職の ひとこと ─────────────
-test('第33回の 装備: はじめの 装備・店の 品（レア度なし）・レア装備（★3〜★4・宝の洞窟と 秘密のダンジョン）・きたえられる', () => {
+test('第33回の 装備: 初めの 装備・店の 品（レア度なし）・レア装備（★3〜★4・宝の洞窟と 秘密のダンジョン）・きたえられる', () => {
   for (const [id, it] of Object.entries(ITEMS_R33)) {
     assert.ok(ITEMS[id] === it || ITEMS[id], id);
     assert.ok(it.desc && ITEM_KANA[id], id);
@@ -635,7 +635,7 @@ test('第33回の 装備: はじめの 装備・店の 品（レア度なし）�
   assert.ok(st.atk > 0);
 });
 
-test('転職の 一言: 新しい 職業は 2行目に 一言（はずした 物が ある ときは そちら。2行まで）', async () => {
+test('転職の 一言: 新しい 職業は 2行目に 一言（外した 物が ある ときは そちら。2行まで）', async () => {
   // 第40回の 2つの 伝説の 職業にも ひとこと（test/jobs-r40.test.js）
   // 第41回 B の 雪の女王・第5のせいれいにも ひとこと（test/jobs-r41b.test.js）
   // 第41回 A の 伝説の 職業にも ひとこと（test/jobs-r41a.test.js）

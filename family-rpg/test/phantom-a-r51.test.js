@@ -67,7 +67,7 @@ const dealt = (act) => (act.results || []).filter((r) => r.dmg > 0 && !r.id.star
 const hitsOn = (act, id) => (act.results || []).filter((r) => r.id === id && (r.dmg > 0 || r.miss)).length;
 
 // ───────────── 職業 ─────────────
-test('第51回 C1 の 幻の職業: id・名前・tier 4・req（2つとも きわめる）・文字・タグ・試練の 言葉・一言・乗り物', () => {
+test('第51回 C1 の 幻の職業: id・名前・tier 4・req（2つとも 極める）・文字・タグ・試練の 言葉・一言・乗り物', () => {
   assert.deepEqual(Object.keys(PHANTOM_JOBS_A), NEW);
   for (const id of NEW) {
     const j = JOBS[id];
@@ -94,7 +94,7 @@ test('第51回 C1 の 幻の職業: id・名前・tier 4・req（2つとも き�
   assert.equal(JOBS.creator.name, 'クリエイター');
 });
 
-test('第51回 C1 の 幻の職業: 強さは もとの 伝説の 職業より 上（どの 強さも 下まわらない・合計は 1わり 以上 上）', () => {
+test('第51回 C1 の 幻の職業: 強さは もとの 伝説の 職業より 上（どの 強さも 下回らない・合計は 1わり 以上 上）', () => {
   for (const id of NEW) {
     const j = JOBS[id];
     const legends = j.req.filter((r) => JOBS[r].tier === 3);
@@ -194,7 +194,7 @@ test('第51回 C1 の ひらめき技: 1つの 職業に 1つ・その 職業の
 });
 
 // ───────────── たたかい ─────────────
-test('第51回 C1 の 技は 全部 たたかいで 使えて、文字が 正しく、攻撃技は ダメージ・オートでも 技を 使う', () => {
+test('第51回 C1 の 技は 全部 戦いで 使えて、文字が 正しく、攻撃技は ダメージ・オートでも 技を 使う', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -268,18 +268,18 @@ test('伝説の超勇者: 気を ためる（3だんかいまで）→ かめは
   assert.ok(with3 / with0 > 1.9 && with3 / with0 < 2.7, `気3 ${with3} ÷ 気0 ${with0}`);
 });
 
-test('日の火影: 影分身（4人）→ 分身の 数だけ 当たる 回数が ふえる・3回で 消える・看板の 技は 分身を 出して まい 終わると 消える', () => {
+test('日の火影: 影分身（4人）→ 分身の 数だけ 当たる 回数が 増える・3回で 消える・看板の 技は 分身を 出して まい 終わると 消える', () => {
   const { b, me } = setup('sun_hokage', { seed: 9, enemies: ['rockman'] });
   const t = b.enemies[0];
   const solo = use(b, me, 'sk_kasha');
   assert.equal(hitsOn(solo, t.id), 3, '分身なし 3回');
   const bun = use(b, me, 'sk_bunshin', me.id);
   assert.deepEqual(me.clones, { n: 4, left: 3 });
-  assert.ok(bun.lines.includes(`${me.name}の影分身が、4人あらわれた！`));
+  assert.ok(bun.lines.includes(`${me.name}の影分身が、4人現れた！`));
   for (let i = 0; i < 3; i++) {
     const act = use(b, me, 'sk_kasha');
     assert.equal(hitsOn(act, t.id), 7, '本体 3回 ＋ 分身 4人');
-    assert.ok(act.lines.includes('影分身4人も、いっしょにまう！'));
+    assert.ok(act.lines.includes('影分身4人も、一緒にまう！'));
   }
   assert.equal(me.clones, null, '3回で 消える');
   // 看板の 技: 分身が いなくても 4人 出して、3 ＋ 2×4 ＝ 11回。まい終わると 消える

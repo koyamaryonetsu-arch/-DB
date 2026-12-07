@@ -270,7 +270,7 @@ export const DUNA_CHESTS = [
   { id: 'dn_east', x: 60, y: 16, gold: 2400 },
 ];
 export const DUNA_SIGNS = [
-  { ...DUNA_POS.townSign, text: 'ここは砂の港ドゥナ。\n砂の海賊の港。\n「砂の海をこえる者は、砂の海の主をうやまえ」' },
+  { ...DUNA_POS.townSign, text: 'ここは砂の港ドゥナ。\n砂の海賊の港。\n「砂の海を越える者は、砂の海の主をうやまえ」' },
   { ...DUNA_POS.castleSign, text: '↑ 砂の古城\n（魔物が住みついている。近づくべからず）' },
 ];
 const NB = (p, kind, name) => ({ x: p.x, y: p.y, kind, name });
@@ -350,7 +350,7 @@ function castle() {
       { id: 'sc1_e', x: 27, y: 10, gold: 2600 },
       { id: 'sc1_hall', x: 3, y: 17, item: 'moonherb', n: 3 },
     ],
-    signs: [{ ...C.sign1, text: '石のかべに、古い文字がきざまれている。\n「ふたつの石の板を、同時にふむべし。\n一人で開くこと、かなわず。友と心を合わせよ」' }],
+    signs: [{ ...C.sign1, text: '石のかべに、古い文字が刻まれている。\n「二つの石の板を、同時にふむべし。\n一人で開くこと、かなわず。友と心を合わせよ」' }],
     warps: [
       { x: C.exit1.x, y: C.exit1.y, to: { map: 'duna', x: DUNA_POS.castleDoor.x + 0.5, y: DUNA_POS.castleDoor.y + 1.6, dir: 'down' } },
       { x: C.up1.x, y: C.up1.y, to: { map: 'sand_castle2', x: C.down2.x + 0.5, y: C.down2.y - 0.6, dir: 'up' } },

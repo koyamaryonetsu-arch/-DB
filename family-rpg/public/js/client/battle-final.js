@@ -26,7 +26,7 @@ export const FINAL_SFX = {
 };
 // ダメージの 数字を 出す までの 時間（ミリびょう。client/battle.js の HIT_DELAY）
 export const FINAL_HIT = { family_bond: 1300, sl_eat: 380, sl_night: 600, sl_alone: 300 };
-export const CALL_INFO = 'ひとりぼっちの闇にとじこめられた仲間の名前をよんで、すぐにもどってきてもらう。\n一人の間は、動けず、仲間の回復も補助もとどかない。';
+export const CALL_INFO = 'ひとりぼっちの闇に閉じ込められた仲間の名前をよんで、すぐにもどってきてもらう。\n一人の間は、動けず、仲間の回復も補助も届かない。';
 
 // 6人（第3段階で ノクトが 加わる）の たてむき: 3人＋3人（CSS の さいご）
 const CSS = `
@@ -239,7 +239,7 @@ export function finalPresent(scene, ev, fx, anim, actor) {
   }
   if (fx.type === 'telegraph' && actor?.species === N2) {
     g.audio.sfx('warn');
-    if (actor.tele === 'm_n1_combo') scene.banner('！合体技のかまえ！影をたおすか、身を守れ！', 'danger');
+    if (actor.tele === 'm_n1_combo') scene.banner('！合体技の構え！影を倒すか、身を守れ！', 'danger');
     else if (actor.tele === 'm_ns_bond_break') scene.banner('！きずなくだきの前触れ！身を守れ！', 'danger');
   }
   if (fx.type === 'telegraph' && actor?.species === SL) {
@@ -248,7 +248,7 @@ export function finalPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.slAlone) {
     g.audio.sfx('warn');
-    scene.banner(`！${nameOf(ev.slAlone.who)}がひとりにされた！「よびかける」でよびもどそう`, 'danger');
+    scene.banner(`！${nameOf(ev.slAlone.who)}が一人にされた！「よびかける」でよびもどそう`, 'danger');
   }
   if (ev.slCall) {
     g.audio.sfx('heal');

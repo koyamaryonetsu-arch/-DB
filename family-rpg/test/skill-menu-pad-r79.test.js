@@ -33,7 +33,7 @@ function withPad(fn) {
 // ListMenu の handler と おなじ 形（yKey・lr）
 const menuTop = (out, { y = true, lr = true } = {}) => ({ yKey: y, lr, onNav: (a) => out.push(a) });
 
-test('覚えた技の まど（yKey・lr）: 左（2）でも 上（3）でも Y、L・R（4・5）で タブ', () => {
+test('覚えた技の 窓（yKey・lr）: 左（2）でも 上（3）でも Y、L・R（4・5）で タブ', () => {
   withPad((fake, press) => {
     fake.stack.push(menuTop(fake.out));
     press(3); press();
@@ -48,7 +48,7 @@ test('覚えた技の まど（yKey・lr）: 左（2）でも 上（3）でも Y
   });
 });
 
-test('Y で まどが かわっても、おした ままの 上（3）は B に ならない', () => {
+test('Y で 窓が 変わっても、おした ままの 上（3）は B に ならない', () => {
   withPad((fake, press) => {
     fake.stack.push(menuTop(fake.out));
     press(3);
@@ -63,7 +63,7 @@ test('Y で まどが かわっても、おした ままの 上（3）は B に 
   });
 });
 
-test('yKey の ない まど・フィールド: 上（3）・Start（9）は B、左（2）は 何も しない（走る）', () => {
+test('yKey の ない 窓・フィールド: 上（3）・Start（9）は B、左（2）は 何も しない（走る）', () => {
   withPad((fake, press) => {
     fake.stack.push(menuTop(fake.out, { y: false, lr: false }));
     press(2); press();

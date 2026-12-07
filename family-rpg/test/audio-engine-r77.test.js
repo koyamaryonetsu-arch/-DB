@@ -88,7 +88,7 @@ test('第77回: 新しい 読み方は 全部の 曲の 前の 書き方で 前�
   assert.equal(_parse, legacyParse);
 });
 
-test('第77回: 新しい 書き方（アクセント・ゴースト・タイ・スタッカート・和音・ふえた たいこ）', () => {
+test('第77回: 新しい 書き方（アクセント・ゴースト・タイ・スタッカート・和音・増えた たいこ）', () => {
   const ev = parseNotes('C5:4! D5:2? E5:2. F5:4~ F5:4 G5:2~ A5:2 [C4 E4 G4]:8 [D4 F4]:4! r:2 B4');
   assert.equal(ev[0].acc, 1.35);
   assert.equal(ev[1].acc, 0.5);
@@ -131,7 +131,7 @@ test('第77回: 楽器の プリセット（10しゅるい 以上・ファミコ
   }
 });
 
-test('第77回: 古い チャンネル（w だけ）を 役わりで 新しい 楽器に（さいしょの メロディ = リード・一番 低い = ベース）', () => {
+test('第77回: 古い チャンネル（w だけ）を 役わりで 新しい 楽器に（最初の メロディ = リード・一番 低い = ベース）', () => {
   assert.equal(defaultInstrument('pulse', 'lead'), 'lead');
   assert.equal(defaultInstrument('triangle', 'lead'), 'flute');
   assert.equal(defaultInstrument('sine', 'lead'), 'soft_lead');
@@ -155,7 +155,7 @@ test('第77回: 古い チャンネル（w だけ）を 役わりで 新しい �
   for (const [id, tr] of Object.entries(_TRACKS)) {
     const c = compileTrack(tr);
     assert.equal(c.parts.filter((p) => p.role === 'lead').length, 1, id);
-    assert.equal(c.parts[c.leadIdx], c.parts.find((p) => !p.drums), `${id}: さいしょの メロディが リード`);
+    assert.equal(c.parts[c.leadIdx], c.parts.find((p) => !p.drums), `${id}: 最初の メロディが リード`);
     for (const p of c.parts) if (!p.drums) assert.ok(INSTRUMENTS[p.inst], `${id}: ${p.inst}`);
     assert.ok(c.bar === 16 || c.bar === 12, id);
     assert.ok(c.tonic >= 0 && c.tonic < 12, id);
@@ -228,7 +228,7 @@ test('第77回: 区切りの 曲を 新しい音で 鳴らすと イントロ �
 });
 
 // ───────────── 自動アレンジ ─────────────
-test('第77回: 自動アレンジ: 短い 曲を 4回で ひとまわりに（2回目 重ね・3回目 うすく・4回目 フィル）。同じ 入力なら 同じ', () => {
+test('第77回: 自動アレンジ: 短い 曲を 4回で ひと周りに（2回目 重ね・3回目 うすく・4回目 フィル）。同じ 入力なら 同じ', () => {
   const tr = OLD_BATTLE;
   const c = compileTrack(tr);
   assert.equal(c.auto, true);
@@ -286,7 +286,7 @@ test('第77回: 強弱（拍の 頭を 少し 強く）・スイング', () => {
 });
 
 // ───────────── 場面で かわる 音楽 ─────────────
-test('第77回: 場面で かわる 音楽の じょうたい（次の 小節の 頭で 効く・強さは 曲ごとに おぼえる）', () => {
+test('第77回: 場面で 変わる 音楽の じょうたい（次の 小節の 頭で 効く・強さは 曲ごとに 覚える）', () => {
   const a = new AdaptiveState();
   a.onTrack('dungeon');
   a.setIntensity(0.3);
@@ -373,7 +373,7 @@ test('第77回: 強さ・だん・ピンチ・夜は 鳴らしている 曲の �
   assert.equal(eng.adaptive.cur.tod, 'night');
 });
 
-test('第77回: 予約が おくれた 小節は 鳴らさない（一度に たくさん 鳴らない）', () => {
+test('第77回: 予約が 遅れた 小節は 鳴らさない（一度に たくさん 鳴らない）', () => {
   const { ctx, eng, log } = spyEngine({ offline: false });
   eng.start('battle', _TRACKS.battle, 0);
   ctx.currentTime = 10; // 10びょう ぶん タイマーが 止まって いた
@@ -448,7 +448,7 @@ test('第77回: 前の音の 1音・たいこの 作り方は 第76回までと 
   assert.equal(eng.amb, null);
 });
 
-test('第77回: GameAudio は AudioContext が なくても こわれない（node）・音楽の 音と 重さを おぼえる', () => {
+test('第77回: GameAudio は AudioContext が なくても こわれない（node）・音楽の 音と 重さを 覚える', () => {
   const store = {};
   globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); } };
   try {
@@ -482,7 +482,7 @@ test('第77回: GameAudio は AudioContext が なくても こわれない（no
   }
 });
 
-test('第77回: 音を 本当に 落とした ときだけ 自動で「かるい」に（はじめの 10びょうは 見ない・設定は かえない）', () => {
+test('第77回: 音を 本当に 落とした ときだけ 自動で「かるい」に（初めの 10びょうは 見ない・設定は かえない）', () => {
   const g = new GameAudio();
   const eng = { lateBars: 0, dropped: 0, q: null, setQuality(q) { this.q = q; } };
   g.engine = eng;
@@ -503,7 +503,7 @@ test('第77回: 音を 本当に 落とした ときだけ 自動で「かるい
   assert.equal(g.quality, 'fine', '設定は かえない');
 });
 
-test('第77回: 本物に にた ctx で 新しい音を 鳴らしても こわれない（1音の オシレーターは 2つまで・かるい は 重ね なし）', () => {
+test('第77回: 本物に にた ctx で 新しい音を 鳴らしても こわれない（1音の オシレーターは 2つまで・軽い は 重ね なし）', () => {
   for (const quality of ['fine', 'light']) {
     const ctx = new FakeCtx();
     const eng = new MusicEngine(ctx, ctx.destination, { quality, offline: true });
@@ -521,7 +521,7 @@ test('第77回: 本物に にた ctx で 新しい音を 鳴らしても こわ�
     }
     eng.stopAmbience();
     const convs = ctx.made.filter((n) => n.kind === 'conv').length;
-    assert.equal(convs, quality === 'light' ? 0 : 1, '残今日は 1つだけ（かるい では なし）');
+    assert.equal(convs, quality === 'light' ? 0 : 1, '残今日は 1つだけ（軽い では なし）');
     // 1音: osc の 数（FM の ベルは 2つ、かるい の ユニゾンは 1つ）
     const v = new FakeCtx();
     const e2 = new MusicEngine(v, v.destination, { quality, offline: true });
@@ -537,7 +537,7 @@ test('第77回: 本物に にた ctx で 新しい音を 鳴らしても こわ�
   }
 });
 
-test('第77回: 会話の 文字の 音は 名前で 高さが きまる', () => {
+test('第77回: 会話の 文字の 音は 名前で 高さが 決まる', () => {
   assert.equal(blipFreq('タロウ'), blipFreq('タロウ'));
   const fs = new Set(['タロウ', 'ハナコ', 'おとうさん', 'おかあさん', 'ノクト', 'アステル'].map(blipFreq));
   assert.ok(fs.size >= 3);
@@ -545,14 +545,14 @@ test('第77回: 会話の 文字の 音は 名前で 高さが きまる', () =>
 });
 
 // ───────────── 音楽を聞く ─────────────
-test('第77回 D: 曲の 名前は 全部の 曲に あって、ゲームの 字の きまりに あう', () => {
+test('第77回 D: 曲の 名前は 全部の 曲に あって、ゲームの 字の 決まりに あう', () => {
   assert.equal(TRACK_IDS.length, Object.keys(_TRACKS).length);
   for (const id of TRACK_IDS) {
     assert.ok(TRACK_NAMES[id], `名前が ない: ${id}`);
     assert.deepEqual(checkText(TRACK_NAMES[id]).filter((p) => p.kind !== 'kana'), [], id);
   }
   for (const id of Object.keys(TRACK_NAMES)) assert.ok(_TRACKS[id], `曲が ない: ${id}`);
-  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
+  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が 重ならない');
   // 名前の ない 曲は 聞いた 場所の 名前
   assert.equal(trackName('new_song', { new_song: '星の塔' }), '星の塔');
   assert.equal(trackName('new_song'), 'new_song');
@@ -568,7 +568,7 @@ test('第77回 D: 設定に「音楽の音」「音の重さ」「音楽を聞�
   assert.match(m, /label: '音楽を聞く', value: 'soundtest'/);
   assert.match(m, /openSoundTest\(g\)/);
   const s = src('ui/soundtest.js');
-  for (const w of ['新しい音', '前の音', '強さ', 'ピンチ', 'だん', '昼と夜', 'まわりの音', '曲（', '/${TRACK_IDS.length}曲']) assert.ok(s.includes(w), w);
+  for (const w of ['新しい音', '前の音', '強さ', 'ピンチ', 'だん', '昼と夜', '周りの音', '曲（', '/${TRACK_IDS.length}曲']) assert.ok(s.includes(w), w);
   // 聞いた 曲だけ
   assert.match(s, /TRACK_IDS\.filter\(\(id\) => id in heard\(\)\)/);
   // とじると 場面の 音楽を もとに もどす

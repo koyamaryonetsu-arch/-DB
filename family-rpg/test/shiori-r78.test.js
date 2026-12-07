@@ -66,7 +66,7 @@ const T = (s, id) => s.tracks.find((t) => t.id === id);
 const ids = (s) => s.tracks.map((t) => t.id);
 
 // ───────────── 1. 3人の キャラ ─────────────
-test('はじめたばかり: 序章・物語の おすすめ 1つ・開いて いない しくみは 出ない', () => {
+test('始めたばかり: 序章・物語の おすすめ 1つ・開いて いない しくみは 出ない', () => {
   const c = begin();
   const s = shioriOf(c);
   assert.equal(s.story.label, '序章');
@@ -176,7 +176,7 @@ test('ネタバレ: 先の 章の 名前・しくみ・ボスの 名前が 出�
   assert.deepEqual(T(shioriOf(adv()), 'zukan').items, []);
 });
 
-test('ネタバレ: 幕の 名前は その 幕の はじまりを 見た あと・第7章の 名前は 千年前に 着いた あと', () => {
+test('ネタバレ: 幕の 名前は その 幕の 始まりを 見た あと・第7章の 名前は 千年前に 着いた あと', () => {
   // 第8章 第2幕クリアの 直後（まだ 千年前の ミドリナに 着いて いない）
   const c = mk('c8_sky');
   const p = storyPlace(c);
@@ -259,7 +259,7 @@ test('数え方: 数と 棒・キャラを かえない', () => {
 
 // ───────────── 4. メニューの 入口・文字 ─────────────
 const src = (p) => fs.readFileSync(new URL(`../public/js/${p}`, import.meta.url), 'utf8');
-test('メニュー: 入口は 1つ（MAIN・見本・えらぶ）。画面は ui/shiori.js・CSS は r78-shiori-css.js', () => {
+test('メニュー: 入口は 1つ（MAIN・見本・選ぶ）。画面は ui/shiori.js・CSS は r78-shiori-css.js', () => {
   const menu = src('client/ui/menu.js');
   assert.match(menu, /\{ label: '冒険のしおり', value: 'shiori' \}/);
   assert.match(menu, /case 'shiori': this\.main\.append\(shioriPreview\(this\)\)/);

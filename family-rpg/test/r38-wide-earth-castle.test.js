@@ -50,7 +50,7 @@ function area(m) {
 const OLD_EARTH = [144, 121, 124, 168, 169, 117, 126, 215];
 const OLD_CASTLE = [235, 161, 224, 200, 160, 140, 178, 228, 177, 200, 187, 182];
 
-test('広さ: どの 階も 歩ける 広さが もとの 1.5〜2倍くらい。紙の 大きさ・脇道の 宝箱は 今の 宝の 表の 品（★は ふやさない）', () => {
+test('広さ: どの 階も 歩ける 広さが もとの 1.5〜2倍くらい。紙の 大きさ・脇道の 宝箱は 今の 宝の 表の 品（★は 増やさない）', () => {
   for (let n = 1; n <= EARTH_FLOORS; n++) {
     const m = MAPS[earthMapId(n)];
     assert.equal(m.w, EARTH_W);
@@ -84,7 +84,7 @@ test('広さ: どの 階も 歩ける 広さが もとの 1.5〜2倍くらい。
   assert.deepEqual(MAPS.castle_8f.spawnCounts, {});
 });
 
-test('大地の神殿: ふえた しかけの 部屋（水がめの 根・4階の 守り手と あな）は しかけを とくと 宝箱へ。今の しかけを とばす 近道には ならない', async () => {
+test('大地の神殿: 増えた しかけの 部屋（水がめの 根・4階の 守り手と あな）は しかけを とくと 宝箱へ。今の しかけを 飛ばす 近道には ならない', async () => {
   const A = (n) => cell(earthArrive(n)).map(Math.floor);
   // 1階: 西の 小べやの 水がめ2 → 北西の 根の 物見（下りかいだんへは 行けない まま）
   {
@@ -136,12 +136,12 @@ test('大地の神殿: ふえた しかけの 部屋（水がめの 根・4階�
     bot.send({ t: 'interact', kind: 'tile', x: P.slab.x, y: P.slab.y });
     await bot.settle();
   }
-  assert.ok(c.flags[PIT4_FLAG] && !c.flags[PIT_FLAG], `${steps}歩で あなを うめた`);
+  assert.ok(c.flags[PIT4_FLAG] && !c.flags[PIT_FLAG], `${steps}歩で あなを 埋めた`);
   assert.ok(golemState(4, world.hasFlagFn(bot.s)).gone);
-  assert.ok(bot.msgs.some((m) => m.t === 'script' && JSON.stringify(m.steps).includes('あなをうめた')));
+  assert.ok(bot.msgs.some((m) => m.t === 'script' && JSON.stringify(m.steps).includes('あなを埋めた')));
 });
 
-test('影の城: ふえた 部屋（風の 流れの 小島・炎の 柱の 先・水の 高さ・流れる ゆかの 倉庫）の 宝箱。6階の 像の 息の 線は かわらない', () => {
+test('影の城: 増えた 部屋（風の 流れの 小島・炎の 柱の 先・水の 高さ・流れる ゆかの 倉庫）の 宝箱。6階の 像の 息の 線は 変わらない', () => {
   const st = (n, start, has) => flowReach(MAPS[castleMapId(n)], start, has);
   const A = (n) => cell(castleArrive(n)).map(Math.floor);
   // 2階: 南西の 足場から 風に のって 南の 小島・東の 雲の 小島（どちらも 風で 南東の 足場へ もどれる）
@@ -155,7 +155,7 @@ test('影の城: ふえた 部屋（風の 流れの 小島・炎の 柱の 先�
   {
     const nw = chest('castle_5f', 'c5c_5s0'), ea = chest('castle_5f', 'c5c_5s1');
     const fireA = (f) => f === '@fireA', fireB = (f) => f === '@fireB';
-    assert.ok(!nearStop(st(5, cell(co(1, 5)), fireA), nw) && nearStop(st(5, cell(co(1, 5)), fireB), nw), '北西の 炎の へや');
+    assert.ok(!nearStop(st(5, cell(co(1, 5)), fireA), nw) && nearStop(st(5, cell(co(1, 5)), fireB), nw), '北西の 炎の 部屋');
     assert.ok(!nearStop(st(5, cell(co(25, 12)), fireB), ea) && nearStop(st(5, cell(co(25, 12)), fireA), ea), '東の 炎の 見晴らし');
   }
   // 9階: しずんだ 庭は 水が「下」・東の 小島は「上」（うく 石の 板）
@@ -210,7 +210,7 @@ test('古い セーブ: 広げた 階の 中に いた 人・いのりの場所�
   assert.deepEqual([bot.map, bot.x, bot.y], ['castle_7f', a7.x, a7.y], '城 7階の 着く ところ');
   world.placeSession(bot.s, 'castle_7f', a7.x, a7.y - 1, 'up', true);
   world.leaveWorld(world.sessions.get(bot.sid));
-  assert.equal(c.pos.lv, CASTLE_LAYOUT_VER, 'のこした 場所に 版');
+  assert.equal(c.pos.lv, CASTLE_LAYOUT_VER, '残した 場所に 版');
   await relog();
   assert.deepEqual([bot.map, bot.x, bot.y], ['castle_7f', a7.x, a7.y - 1], '今の 版なら そのまま');
   world.leaveWorld(world.sessions.get(bot.sid));

@@ -69,7 +69,7 @@ test('第1章の ボス みんな: 人2人だけ・人3人だけ は bare・2人
       assert.equal(hpOf(battle(boss, PPP)), Math.round(base * c.bare.hp[1]), `${boss}: 3人だけ`);
     }
     assert.equal(hpOf(battle(boss, ['player', 'player', 'support', 'support'])), Math.round(base * c.few.hp[1]), `${boss}: 2人＋酒場2 は few`);
-    assert.equal(hpOf(battle(boss, ['player'])), Math.round(base * c.solo.hp), `${boss}: ひとりは solo`);
+    assert.equal(hpOf(battle(boss, ['player'])), Math.round(base * c.solo.hp), `${boss}: 一人は solo`);
   }
   // しくみの 数も bare（3人組の すいこむまでの 間・ためしの 夜明けの めもり・大王の 見る 間・ムウの ドーン）
   const t2 = battle('trio', PP);

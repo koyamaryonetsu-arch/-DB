@@ -42,7 +42,7 @@ const shopBest = (it) => Math.max(0, ...pool(it).filter((x) => x.price > 0 && !(
 const starBest = (it) => Math.max(0, ...pool(it).filter((x) => !(x.price > 0) && !x.forge && x.rarity >= 2).map((x) => x[mainKey(it)] || 0));
 
 // ───────────── かじ屋の「作る」 ─────────────
-test('鍛冶屋: ランク6〜10の レシピ。武器は いろいろな 種類・よろい・たて・頭。店では 売っていない', () => {
+test('鍛冶屋: ランク6〜10の レシピ。武器は 色々な 種類・よろい・たて・頭。店では 売っていない', () => {
   const shopAll = new Set(Object.values(SHOPS).flatMap((sh) => shopItems(sh, () => true)));
   const byRank = new Map();
   for (const r of FORGE_R65_RECIPES) {
@@ -85,7 +85,7 @@ test('鍛冶屋: 強さは その ころの 店の 品より 少し 上・★の
   assert.ok(ITEMS.f10k_river_sword.atk < ITEMS.c7t_temple_sword.atk, '神殿の 宝箱の 剣より 弱い');
 });
 
-test('鍛冶屋: 作って 売っても もうからない・分解は 素材の 半分まで・素材は 魔物が 落とす（入手先が わかる）', () => {
+test('鍛冶屋: 作って 売っても もうからない・分解は 素材の 半分まで・素材は 魔物が 落とす（入手先が 分かる）', () => {
   for (const r of FORGE_R65_RECIPES) {
     const cost = r.gold + r.mats.reduce((a, [m, n]) => a + sellPrice(m) * n, 0);
     assert.ok(sellPrice(r.id) < cost, `${r.id}: 売り値 ${sellPrice(r.id)} < ${cost}`);
@@ -140,7 +140,7 @@ const svc = (bot, msg) => {
   return lastSvc(bot);
 };
 
-test('鍛冶屋（サーバー）: 千年前の 里の あとで ランク10・カリムの あとで 第7章の 品が 作れる', async () => {
+test('鍛冶屋（サーバー）: 千年前の 里の 後で ランク10・カリムの 後で 第7章の 品が 作れる', async () => {
   const { bot, c } = await solo();
   c.gold = 60000;
   for (const [m, n] of [['p6_time_sand', 30], ['silver_shard', 20], ['iron_shard', 30], ['magic_water', 5], ['star_shard', 10]]) addItem(c, m, n);
@@ -210,12 +210,12 @@ test('錬金: ★装備・アクセサリーは その章の 宝箱より 少し
   }
 });
 
-test('錬金: 新しい 章の レシピは その章まで 進んだ 人だけ。本棚・メモ・親方で わかる（早い 章から）', () => {
+test('錬金: 新しい 章の レシピは その章まで 進んだ 人だけ。本棚・メモ・親方で 分かる（早い 章から）', () => {
   const c = newCharacter({ id: 'a1', name: 'ソラ', job: 'warrior', look: {} });
   c.keyItems = [ALCHEMY_POT];
   const flags = (c2) => (f) => !!c2.flags?.[f];
   c.flags = { c3_start: true, c4_start: true, c4_clear: true };
-  assert.ok(!learnableRecipes(c, flags(c)).some((r) => r.tier >= 6), '第6章の 前は わからない');
+  assert.ok(!learnableRecipes(c, flags(c)).some((r) => r.tier >= 6), '第6章の 前は 分からない');
   assert.ok(!tierOpen(6, flags(c)));
   c.flags.c6_start = true;
   assert.ok(tierOpen(6, flags(c)) && !tierOpen(7, flags(c)));
@@ -227,7 +227,7 @@ test('錬金: 新しい 章の レシピは その章まで 進んだ 人だけ�
   const world = { rng: makeRng(3), sendSelf() {}, markDirty() {} };
   const s = { char: c };
   const steps = alchemyShelf(world, s, 'c7:1:1');
-  assert.ok(steps, '本棚で わかる');
+  assert.ok(steps, '本棚で 分かる');
   const got = knownRecipes(c).at(-1);
   assert.equal(RECIPE_BY_ID[got].tier, 6, '早い 章（第6章）から');
   assert.equal(alchemyShelf(world, s, 'c7:1:1'), null, '同じ 本棚は 1回');
@@ -288,7 +288,7 @@ async function settleTalk(bot) {
 }
 const said = (bot, text, from) => bot.msgs.slice(from).some((m) => m.t === 'script' && JSON.stringify(m.steps).includes(text));
 
-test('三の試練（番人）: 第6章クリアの 前は 受けられない → クリアの あとで 受ける', async () => {
+test('三の試練（番人）: 第6章クリアの 前は 受けられない → クリアの 後で 受ける', async () => {
   const w = new GameWorld({ offline: true, rng: makeRng(65), rateLimit: false });
   const bot = new Bot(w, 'ソラ');
   await bot.login();

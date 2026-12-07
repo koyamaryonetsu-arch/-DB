@@ -78,10 +78,10 @@ test('第91回 F: 4曲（約束の id）が 区切りで 書いて あり、ゲ�
     assert.ok(Number.isFinite(TRACK_TRIM[id]) && Math.abs(TRACK_TRIM[id]) <= 3, `${id}: 大きさの そろえ ${TRACK_TRIM[id]}`);
   }
   assert.equal(TRACK_NAMES.c9b_king, 'デデドン大王');
-  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
+  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が 重ならない');
 });
 
-test('第91回 F: 区切りの 長さ・ひとまわり 60〜90秒・区切りごとに ちがう', () => {
+test('第91回 F: 区切りの 長さ・一回り 60〜90秒・区切りごとに ちがう', () => {
   for (const id of IDS) {
     const c = compileTrack(_TRACKS[id]);
     assert.equal(c.bar, 16, id);
@@ -92,7 +92,7 @@ test('第91回 F: 区切りの 長さ・ひとまわり 60〜90秒・区切り�
       assert.ok(s.parts.some((p) => p.some((e) => e.f > 0)), `${id} ${nm}: 音が ある`);
     }
     const sec = loopSec(c);
-    assert.ok(sec >= 60 && sec <= 90, `${id}: ひとまわり ${sec.toFixed(1)} 秒`);
+    assert.ok(sec >= 60 && sec <= 90, `${id}: 一回り ${sec.toFixed(1)} 秒`);
     const loopNames = c.form.slice(c.loopFrom);
     const sig = (nm) => c.parts.map((p, i) => JSON.stringify(c.segs[nm].parts[i].slice(0, 24))).join('|');
     assert.equal(new Set(loopNames.map(sig)).size, new Set(loopNames).size, `${id}: 区切りが ちがう`);
@@ -165,7 +165,7 @@ test('第91回 F: 強拍で ぶつからない・にごらない（0こ）', () 
   }
 });
 
-test('第91回 F: 大地の下は 水晶の 柱の 数（pillarStage 0〜6）で 楽器が 1つずつ ふえる', () => {
+test('第91回 F: 大地の下は 水晶の 柱の 数（pillarStage 0〜6）で 楽器が 1つずつ 増える', () => {
   const tr = _TRACKS.c9b_under;
   const c = compileTrack(tr);
   // 段 → 強さ（0 → 0.4 … 6 → 1.0）
@@ -209,7 +209,7 @@ test('第91回 F: 大地の下は 水晶の 柱の 数（pillarStage 0〜6）で
   assert.ok(b.some((x) => x.d === 'k') && b.some((x) => x.d === 'tl'));
 });
 
-test('第91回 F: 大地の下の 強さは 画面の pillarStage か、柱の フラグの 数（ほかの 曲・今の 場所は かわらない）', () => {
+test('第91回 F: 大地の下の 強さは 画面の pillarStage か、柱の フラグの 数（ほかの 曲・今の 場所は 変わらない）', () => {
   assert.equal(C9B_UNDER_TRACK, 'c9b_under');
   assert.deepEqual(C9B_PILLAR_FLAGS, ['c9_pillar1', 'c9_pillar2', 'c9_pillar3', 'c9_pillar4', 'c9_pillar5', 'c9_pillar6']);
   const flags = new Set(['c9_pillar1', 'c9_pillar4', 'c9_pillar5']);
@@ -241,7 +241,7 @@ test('第91回 F: 大地の下の 強さは 画面の pillarStage か、柱の �
   assert.deepEqual(r.log, [1]);
   r.g.field.pillarStage = 1;
   r.sa.syncField(r.g, 1000);
-  assert.deepEqual(r.log, [1, 0.5], '柱が ふえたり へったり すると 次の 小節から');
+  assert.deepEqual(r.log, [1, 0.5], '柱が 増えたり へったり すると 次の 小節から');
   // ほかの 曲（村・やしき・今の フィールド）は 強さ 1 の まま
   assert.deepEqual(mk('c9b_under', 'c9b_village').log, [1]);
   assert.deepEqual(mk('overworld', 'field').log, [1]);
@@ -279,7 +279,7 @@ test('第91回 F: 村・屋敷・大王の 曲の 形', () => {
   for (const nm of ['A', 'B', 'C', 'A2']) assert.ok(avg('D') > avg(nm), nm);
 });
 
-test('第91回 F: 前の音 用の ch・今まで の 曲は かわって いない', () => {
+test('第91回 F: 前の音 用の ch・今まで の 曲は 変わって いない', () => {
   for (const id of IDS) {
     const tr = _TRACKS[id];
     assert.equal(tr.ch.length, tr.parts.length, id);

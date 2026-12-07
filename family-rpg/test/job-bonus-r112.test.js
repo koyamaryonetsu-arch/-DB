@@ -33,7 +33,7 @@ function char(job, level = 50, jobs = {}) {
 const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
 
 // ───── きまり ─────
-test('きまり: ランク・系統の 効き方は もう ない（RANK_LV・grantApplies が ない・scope が ない）', () => {
+test('決まり: ランク・系統の 効き方は もう ない（RANK_LV・grantApplies が ない・scope が ない）', () => {
   assert.equal(JB.RANK_LV, undefined);
   assert.equal(JB.grantApplies, undefined);
   for (const j of ALL_JOBS) for (const g of jobGrants(j)) assert.deepEqual(Object.keys(g).sort(), ['keys', 'lv']);
@@ -41,7 +41,7 @@ test('きまり: ランク・系統の 効き方は もう ない（RANK_LV・gr
   assert.deepEqual(Object.keys(b).sort(), ['raw', 'total']);
 });
 
-test('きまり: マスター前は その 職業の 時だけ。マスター後は どの 職業でも（全部の 職業で たしかめる）', () => {
+test('決まり: マスター前は その 職業の 時だけ。マスター後は どの 職業でも（全部の 職業で 確かめる）', () => {
   for (const j of ALL_JOBS) {
     if (!jobGrants(j).length) continue;
     const other = j === 'warrior' ? 'mage' : 'warrior';
@@ -58,7 +58,7 @@ test('きまり: マスター前は その 職業の 時だけ。マスター後
   assert.ok(bonusActive('warrior', 10, 'mage') && bonusActive('hero', 25, 'priest'));
 });
 
-test('きまり: マスター前の 職業は 1つ だけ（今の 職業）・マスターした 物は 全部 たし算・上限で 止まる', () => {
+test('決まり: マスター前の 職業は 1つ だけ（今の 職業）・マスターした 物は 全部 たし算・上限で 止まる', () => {
   // マスター前の 職業を 2つ もっても、今の 職業の 分 だけ
   const c = char('battlemaster', 60, { battlemaster: 9, paladin: 9, sage: 9 });
   assert.deepEqual(jobBonus(c).raw, grantSum('battlemaster', 1, 9));
@@ -78,16 +78,16 @@ test('きまり: マスター前の 職業は 1つ だけ（今の 職業）・�
   assert.deepEqual(jobBonus(big, 'priest'), jobBonus(big, 'hero'));
 });
 
-test('きまり: 前の セーブ（職業の Lv だけ）から 計算する。セーブの 形は かわらない', () => {
+test('決まり: 前の セーブ（職業の Lv だけ）から 計算する。セーブの 形は 変わらない', () => {
   const c = char('priest', 40, { warrior: 10, priest: 4 });
   const before = JSON.stringify(c);
   const s = computeStats(c);
-  assert.equal(JSON.stringify(c), before, '計算しても セーブは かわらない');
+  assert.equal(JSON.stringify(c), before, '計算しても セーブは 変わらない');
   assert.ok(s.jb.crit >= 0.005, '戦士の マスターの 会心が 僧侶でも つく');
 });
 
 // ───── レベルアップの 知らせ ─────
-test('知らせ: 職業の レベルアップで ふえた ボーナス（その 職業の 時）', () => {
+test('知らせ: 職業の レベルアップで 増えた ボーナス（その 職業の 時）', () => {
   // 戦士は Lv9 だけ 技を 覚えない
   const g = growthSummary('ユウ', [], [{ job: 'warrior', lv: 9, gains: { str: 1 }, learned: [], unlocked: [], hinted: [] }]);
   assert.deepEqual(g.lines, ['ユウ　戦士Lv8→9！　力+1', 'ボーナス：力+1%・身の守り+1%・会心の出やすさ+0.5%・受けるダメージへり+0.5%（戦士の時）']);
@@ -223,7 +223,7 @@ test('画面: メニューの「強さ」は 今の ボーナスの 合計だけ
   for (const w of ['系統', 'ランクの', 'TIER_NAMES', '今の職業']) assert.ok(!src.replace(/^\s*\/\/.*$/gm, '').includes(w), w);
 });
 
-test('画面: 転職の プレビューは「この 職業に なったら」の 合計（新しい きまり）', async () => {
+test('画面: 転職の プレビューは「この 職業に なったら」の 合計（新しい 決まり）', async () => {
   const { bonusBox } = await import('../public/js/client/ui/job-bonus-view.js');
   // 戦士 Lv9（マスター前）の 人が 戦士の 画面を 見る / 勇者の 画面を 見る
   const c = char('mage', 60, { warrior: 9, hero: 10 });

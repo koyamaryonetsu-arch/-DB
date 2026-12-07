@@ -13,7 +13,7 @@ import { Effects } from '../public/js/client/render/battlefx.js';
 const WEATHER_JOBS = ['kishou', 'otenki_caster', 'tenkou_tsukai'];
 const TIER = ['basic', 'advanced', 'super'];
 
-test('第51回 W: o10 の 表と え が そろう（グループの しらべ）', () => {
+test('第51回 W: o10 の 表と え が そろう（グループの 調べ）', () => {
   assert.ok(AX_GROUP_IDS.includes('o10'));
   const r = groupReport('o10');
   assert.deepEqual(r.problems, []);
@@ -61,7 +61,7 @@ test('第51回 W: 天気の 形が 名前どおり（かさ・天気図・温度
   for (const a of ['ox_w_niwaka_ame', 'ox_w_ooame_keihou', 'ox_w_guerrilla', 'ox_w_megumi_ame']) assert.ok(kinds(a, a === 'ox_w_megumi_ame' ? ALLY4 : THREE).has('o10Rain'), a);
 });
 
-test('第51回 W: かみなりの なかまは 段が 上がるほど 稲妻が ふとく・多い（三れん発は 3回）', () => {
+test('第51回 W: 雷の なかまは 段が 上がるほど 稲妻が ふとく・多い（三れん発は 3回）', () => {
   const bolts = (anim, pts = ONE) => collect(anim, pts).filter((p) => p.kind === 'axBolt');
   const w = (anim) => Math.max(...bolts(anim).map((p) => p.w));
   assert.ok(w('ox_w_kaminari_chuuiho') < w('ox_w_kaminari_mark') && w('ox_w_kaminari_mark') < w('ox_w_ikazuchi'));
@@ -87,7 +87,7 @@ test('第51回 W: 画面の 文字は カタカナ・記号・数字・英字だ
   }
 });
 
-test('第51回 W: 敵が まねて 味方に つかう ときも 下むきに 出る（攻撃の 技）', () => {
+test('第51回 W: 敵が まねて 味方に 使う ときも 下むきに 出る（攻撃の 技）', () => {
   for (const anim of ['ox_w_raiu', 'ox_w_kaminari_mark', 'ox_w_taifuu', 'ox_w_sora_gourei', 'ox_w_guerrilla']) {
     const r = playAx(anim, ALLY4, { fromAlly: false, toParty: true, n: 4 });
     assert.deepEqual(r.errors, [], anim);

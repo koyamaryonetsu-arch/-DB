@@ -82,7 +82,7 @@ function step(bot, x, y) {
   bot.send({ t: 'move', x: bot.x, y: bot.y, dir: 'up', moving: true, seq: bot.seq });
 }
 
-test('第3章を はじめから 最後まで とおして あそべる', { timeout: 300000 }, async () => {
+test('第3章を 初めから 最後まで 通して 遊べる', { timeout: 300000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(303), rateLimit: false });
   const bot = new Bot(world, 'ソラ');
   await bot.login();
@@ -99,7 +99,7 @@ test('第3章を はじめから 最後まで とおして あそべる', { time
   // ホシミばあちゃん → 第3章
   await bot.walkTo(...OV(24, 18));
   await bot.talk('elder');
-  assert.ok(bot.flag('c3_start'), '第3章が はじまる');
+  assert.ok(bot.flag('c3_start'), '第3章が 始まる');
   assert.equal(c.objective, C3_OBJ.start);
   assert.deepEqual(regionsFrom('overworld', (f) => !!c.flags[f]), ['sea', 'north'], '北へ 飛べる');
 
@@ -217,7 +217,7 @@ test('第3章を はじめから 最後まで とおして あそべる', { time
   assert.equal(bot.map, 'trial_wisdom');
   await bot.walkTo(11, 5);
   await bot.examine(11, 4);
-  assert.ok(!bot.flag('c3_wz_n'), 'さいしょに 北は まちがい');
+  assert.ok(!bot.flag('c3_wz_n'), '最初に 北は まちがい');
   await bot.walkTo(17, 10);
   await bot.examine(17, 9);
   await bot.walkTo(11, 15);
@@ -237,7 +237,7 @@ test('第3章を はじめから 最後まで とおして あそべる', { time
   await bot.walkTo(11, 5);
   await bot.settle();
   assert.ok(bot.flag('c3_bond'), 'きずなの試練');
-  assert.ok(bot.flag('c3_gate'), '竜の門が ひらく');
+  assert.ok(bot.flag('c3_gate'), '竜の門が 開く');
   assert.equal(bot.map, 'north');
   assert.ok(c.guests.includes('yukina'), 'ユキナが また 仲間に');
 
@@ -271,7 +271,7 @@ test('第3章を はじめから 最後まで とおして あそべる', { time
   assert.ok(bot.flag('c3_clear'), '第3章 クリア！');
   // 第4章の 入り口（長老ハクゲンに もう一度 話す。story-ch4.js）
   assert.equal(c.objective, C4_LEAD_OBJECTIVE);
-  assert.deepEqual(c.guests, [], 'ユキナは 村に のこる');
+  assert.deepEqual(c.guests, [], 'ユキナは 村に 残る');
   assert.ok(!c.keyItems.includes('fire_star'), '炎の守り星は ほこらへ');
   assert.ok(c.items.some((i) => i.id === 'witch_ring'), 'イグニアの 指輪');
   assert.equal(bot.map, 'north');
@@ -295,7 +295,7 @@ test('第3章: 目標から 地図の しるしが 出る', () => {
   }
 });
 
-test('むかしの セーブ: 笛を もらって「続きはアップデートで！」の 人は 第3章の 入り口へ', () => {
+test('昔の セーブ: 笛を もらって「続きはアップデートで！」の 人は 第3章の 入り口へ', () => {
   const world = new GameWorld({ offline: true, rng: makeRng(5), rateLimit: false });
   const bot = new Bot(world, 'ミウ');
   bot.login();
@@ -317,7 +317,7 @@ test('むかしの セーブ: 笛を もらって「続きはアップデート�
   assert.equal(objectiveFromFlags({ flags: { c3_clear: true } }), C4_LEAD_OBJECTIVE);
 });
 
-test('きずなの間: 家族 3人で 3つの スイッチに 乗ると ひらく。レバーは リーダーの 世界を かえる', { timeout: 60000 }, async () => {
+test('きずなの間: 家族 3人で 3つの スイッチに 乗ると 開く。レバーは リーダーの 世界を かえる', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(31), checkPassword: () => true, rateLimit: false });
   const bots = [new Bot(world, 'パパ'), new Bot(world, 'ママ'), new Bot(world, 'ユイ')];
   for (const b of bots) {
@@ -341,11 +341,11 @@ test('きずなの間: 家族 3人で 3つの スイッチに 乗ると ひら�
   await settleAll(world, bots);
   step(kid, 16, 13);
   await settleAll(world, bots);
-  assert.ok(!pc.flags.c3_bond, '2人では ひらかない');
+  assert.ok(!pc.flags.c3_bond, '2人では 開かない');
   step(papa, 11, 5);
   await settleAll(world, bots);
-  assert.ok(pc.flags.c3_bond, '3人 そろうと ひらく');
-  assert.ok(!world.data.characters[kid.char.id].flags.c3_bond, '手伝った 人の 物語は かわらない');
+  assert.ok(pc.flags.c3_bond, '3人 そろうと 開く');
+  assert.ok(!world.data.characters[kid.char.id].flags.c3_bond, '手伝った 人の 物語は 変わらない');
 
   // 炎の山の レバー: 手伝いの ユイが 引くと、リーダーの 世界の 流れが かわる
   for (const f of ['c3_mammoth', 'c3_mine', 'c3_onsen']) pc.flags[f] = true;
@@ -358,7 +358,7 @@ test('きずなの間: 家族 3人で 3つの スイッチに 乗ると ひら�
   assert.ok(!world.data.characters[kid.char.id].flags.c3_v1);
 });
 
-test('炎の山: 赤い 地面は 氷のお守りが ないと やけどする（HPは 1 のこる）', async () => {
+test('炎の山: 赤い 地面は 氷のお守りが ないと やけどする（HPは 1 残る）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(41), rateLimit: false });
   const bot = new Bot(world, 'ソラ');
   await bot.login();

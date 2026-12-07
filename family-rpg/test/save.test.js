@@ -37,7 +37,7 @@ function oldSave() {
   };
 }
 
-test('セーブ: むかしの セーブを 読むと 新しい 形に なり、進み具合は そのまま', () => {
+test('セーブ: 昔の セーブを 読むと 新しい 形に なり、進み具合は そのまま', () => {
   const { data, from } = upgradeSave(oldSave());
   assert.equal(from, 1);
   assert.equal(data.version, SAVE_VERSION);
@@ -48,7 +48,7 @@ test('セーブ: むかしの セーブを 読むと 新しい 形に なり、�
   assert.equal(c.jobs.warrior.lv, 7, '14 → 7（半分）');
   assert.deepEqual(c.items.find((e) => e.id === 'herb'), { id: 'herb', n: 5 }, 'おなじ 品物は まとめる');
   assert.equal(c.equip.weapon, 'bronze_sword');
-  assert.equal(c.equip.head, null, '知らない そうびは はずす');
+  assert.equal(c.equip.head, null, '知らない そうびは 外す');
   assert.ok(c.stash.items.some((e) => e.id === 'mystery_hat_from_future'), '…が、けさずに しまう');
   assert.ok(c.stash.items.some((e) => e.id === 'future_potion' && e.n === 4));
   assert.ok(c.stash.keyItems.includes('future_key'));
@@ -78,10 +78,10 @@ test('セーブ: 新しい 版で 作った セーブを 読んでも、知ら�
   assert.deepEqual(data.newThing, { a: 1 });
   const j = upgradeSave({ version: 2, characters: { x: { id: 'x', name: 'ミナ', job: 'future_job', level: 3, jobs: {}, jobSys: 2 } } }).data.characters.x;
   assert.equal(j.job, 'warrior', '知らない 職業は いったん 戦士');
-  assert.equal(j.stash.job, 'future_job', 'もとの 職業は おぼえておく');
+  assert.equal(j.stash.job, 'future_job', 'もとの 職業は 覚えておく');
 });
 
-test('セーブ: むかしの セーブの まま 家族サーバーを 動かしても 遊べる', async () => {
+test('セーブ: 昔の セーブの まま 家族サーバーを 動かしても 遊べる', async () => {
   const saved = [];
   const storage = { load: () => oldSave(), save: (d) => saved.push(JSON.parse(JSON.stringify(d))) };
   const world = new GameWorld({ offline: true, rng: makeRng(3), rateLimit: false, storage });
@@ -100,7 +100,7 @@ test('セーブ: むかしの セーブの まま 家族サーバーを 動か�
   assert.ok(last.characters.c_old.stash.items.length, 'しまった ものも セーブに のこる');
 });
 
-test('セーブ: むかしの 形の ファイルは、新しい 形に する まえに バックアップ', () => {
+test('セーブ: 昔の 形の ファイルは、新しい 形に する まえに バックアップ', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-st-'));
   fs.writeFileSync(path.join(dir, 'save.json'), JSON.stringify(oldSave()));
   const st = new FileStorage(dir);
@@ -121,7 +121,7 @@ function makeApp(dir, save, config) {
   if (config) fs.writeFileSync(path.join(dir, 'data', 'config.json'), JSON.stringify(config));
 }
 
-test('セーブの場所: 新しい ZIP を べつの フォルダに ひらいても、前の セーブを ひっこす', () => {
+test('セーブの場所: 新しい ZIP を べつの フォルダに 開いても、前の セーブを ひっこす', () => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-home-'));
   const dl = path.join(home, 'Downloads');
   const oldApp = path.join(dl, '-DB-claude-elegant-bell-al2f1w', 'family-rpg');
@@ -172,7 +172,7 @@ test('セーブの場所: 新しい ZIP を べつの フォルダに ひらい�
   assert.equal(JSON.parse(fs.readFileSync(path.join(dataDir, 'save.json'), 'utf8')).characters.c_old, undefined);
 });
 
-test('セーブの場所: ZIP を うえから ひらいた（アプリの 中の data）ときも ひっこす。ホームは のぞかない', () => {
+test('セーブの場所: ZIP を うえから 開いた（アプリの 中の data）ときも ひっこす。ホームは のぞかない', () => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-home-'));
   const app = path.join(home, 'games', 'family-rpg');
   makeApp(app, oldSave());
@@ -186,7 +186,7 @@ test('セーブの場所: ZIP を うえから ひらいた（アプリの 中�
   assert.deepEqual(findOldSaves(app2, { home: home2 }), []);
 });
 
-test('セーブの場所: Windows の「すべて展開」（フォルダが 2重）や、べつの 場所に ひらいた ときも 見つける', () => {
+test('セーブの場所: Windows の「全て展開」（フォルダが 2重）や、べつの 場所に 開いた ときも 見つける', () => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-home-'));
   const X = '-DB-claude-elegant-bell-al2f1w';
   const oldApp = path.join(home, 'Downloads', X, X, 'family-rpg');
@@ -227,7 +227,7 @@ test('家族サーバー: セーブは ホームの kizuna-save に 作られる
 });
 
 // ───────────── 引っこしコード ─────────────
-test('引っ越しコード: ちぢめる しくみは どんな 文字でも もとに もどる', () => {
+test('引っ越しコード: 縮める しくみは どんな 文字でも もとに もどる', () => {
   const rng = makeRng(21);
   const samples = ['', 'a', 'aa', 'aaa', 'abababababab', 'ソラ', '🐉ドラゴン🐉', '{"a":1}'];
   for (let t = 0; t < 150; t++) {
@@ -294,7 +294,7 @@ for (const [make, prefix] of [[exportCode, 'KIZUNA-5-'], [exportCodeV4, 'KIZUNA-
   const code = make(c);
   assert.ok(code.startsWith(prefix));
   // どこで 切れても、1文字 まちがえても 読まない
-  for (const cut of [1, 2, 5, 13, Math.floor(code.length / 2)]) assert.equal(parseCode(code.slice(0, -cut)).ok, false, `うしろ ${cut}文字 切れ`);
+  for (const cut of [1, 2, 5, 13, Math.floor(code.length / 2)]) assert.equal(parseCode(code.slice(0, -cut)).ok, false, `後ろ ${cut}文字 切れ`);
   for (const at of [20, 40, code.length - 3]) {
     const ch = code[at] === 'A' ? 'B' : 'A';
     assert.equal(parseCode(code.slice(0, at) + ch + code.slice(at + 1)).ok, false, `${at}文字めが ちがう`);
@@ -355,10 +355,10 @@ test('引っ越しコード: おかしな コードでも こわれない', asyn
   bot.send({ t: 'play', id: 'c_odd' });
   await bot.settle();
   assert.equal(bot.map, 'overworld');
-  assert.ok(bot.x > 0 && bot.x < 9999 && bot.y > 0, 'マップの 外なら はじまりの 場所');
+  assert.ok(bot.x > 0 && bot.x < 9999 && bot.y > 0, 'マップの 外なら 始まりの 場所');
 });
 
-test('引っ越しコード: 一人モードで 遊んだ キャラを 家族サーバーに 連れてきて いっしょに 遊べる', async () => {
+test('引っ越しコード: 一人モードで 遊んだ キャラを 家族サーバーに 連れてきて 一緒に 遊べる', async () => {
   // ひとりモード（ブラウザ）
   const solo = new GameWorld({ offline: true, rng: makeRng(11), rateLimit: false });
   const kid = new Bot(solo, 'ユイ');

@@ -222,7 +222,7 @@ export function c8cPresent(scene, ev, fx, anim, actor) {
   // マジカメック
   if (ev.c8cAim) {
     g.audio.sfx('warn');
-    scene.banner(`！${nameOf(ev.c8cAim.who)}に魔法陣…先にたおせ！`, 'danger');
+    scene.banner(`！${nameOf(ev.c8cAim.who)}に魔法陣…先に倒せ！`, 'danger');
   }
   if (ev.c8cGrowLeft?.left === 1 && !ev.c8cAim) {
     g.audio.sfx('warn');
@@ -276,7 +276,7 @@ export function c8cPresent(scene, ev, fx, anim, actor) {
   if (ev.c8cFall) {
     g.audio.sfx('crit');
     scene.shake?.(1000, 10);
-    scene.banner('橋がおちた！クッパードが、もとの大きさにもどった！', 'combo');
+    scene.banner('橋が落ちた！クッパードが、もとの大きさにもどった！', 'combo');
   }
   if (ev.c8cRegrow?.left === 1) {
     g.audio.sfx('warn');

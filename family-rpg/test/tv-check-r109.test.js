@@ -242,7 +242,7 @@ test('第109回 家族サーバーの ファイルの 出し方で check.html �
   assert.equal(String(res.body), read('public/check.html'));
 });
 
-test('第109回 漢字の きまり: check.html も 調べる 対象に 入っていて、使えない 漢字・スペースが ない', () => {
+test('第109回 漢字の 決まり: check.html も 調べる 対象に 入っていて、使えない 漢字・スペースが ない', () => {
   assert.ok(gameFiles().some((f) => f.endsWith(path.join('public', 'check.html'))));
   for (const f of ['public/check.html', 'public/index.html']) {
     const bad = checkFile(path.join(ROOT, f)).filter((p) => p.kind !== 'kana');

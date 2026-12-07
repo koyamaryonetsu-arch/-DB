@@ -31,20 +31,20 @@ function assertScaled(e, base, rate, label) {
   for (const k of STATS) assert.equal(e[k], Math.round(base[k] * rate), `${label}: ${k} ${base[k]}×${rate}`);
 }
 
-test('敵の強さ: 4つの 強さ。前の セーブ（設定が ない・知らない 値）は ふつう', () => {
+test('敵の強さ: 4つの 強さ。前の セーブ（設定が ない・知らない 値）は 普通', () => {
   assert.deepEqual(ENEMY_RATES, [1, 1.2, 1.5, 2]);
-  assert.deepEqual(ENEMY_RATES.map((r) => ENEMY_RATE_NAMES[r]), ['ふつう', 'ハード', 'ベリーハード', 'スーパーハード']);
+  assert.deepEqual(ENEMY_RATES.map((r) => ENEMY_RATE_NAMES[r]), ['普通', 'ハード', 'ベリーハード', 'スーパーハード']);
   assert.equal(difficultyOf({}).enemy, 1, '設定が ない');
   assert.equal(difficultyOf({ difficulty: { exp: 0.5, mainMarks: false } }).enemy, 1, '前の 版の 設定（敵の強さが ない）');
   for (const bad of [3, 1.3, '2', -1, 0, null, true, NaN]) assert.equal(difficultyOf({ difficulty: { enemy: bad } }).enemy, 1, `知らない 値 ${bad}`);
   for (const r of ENEMY_RATES) assert.equal(difficultyOf({ difficulty: { enemy: r } }).enemy, r);
 });
 
-test('敵の強さ: 設定を ととのえる（知らない 値は かえない・全部 ふつうなら のこさない）', () => {
+test('敵の強さ: 設定を 整える（知らない 値は かえない・全部 普通なら 残さない）', () => {
   assert.deepEqual(normDifficulty(undefined, { enemy: 1.5 }), { mainMarks: true, subMarks: true, exp: 1, enemy: 1.5 });
   const d = normDifficulty(undefined, { enemy: 2, exp: 0.75 });
   for (const bad of [3, 1.25, '1.5', -2, { x: 1 }]) assert.deepEqual(normDifficulty(d, { enemy: bad }), d, `知らない 値 ${JSON.stringify(bad)}`);
-  assert.deepEqual(normDifficulty(d, { exp: 1 }), { mainMarks: true, subMarks: true, exp: 1, enemy: 2 }, '敵の強さだけ のこる');
+  assert.deepEqual(normDifficulty(d, { exp: 1 }), { mainMarks: true, subMarks: true, exp: 1, enemy: 2 }, '敵の強さだけ 残る');
   assert.equal(normDifficulty(normDifficulty(d, { exp: 1 }), { enemy: 1 }), undefined, 'ぜんぶ ふつう');
 });
 
@@ -60,7 +60,7 @@ test('敵の強さ: 1体の 強さを 全部 かける（HP・MP・攻撃・守�
   assert.deepEqual(strengthenEnemy(enemyFromSpecies('shadow_mage'), 3), base, '知らない 倍率は かけない');
 });
 
-test('敵の強さ: たたかいの はじめの 魔物は みんな その 倍（ボスも）。画面にも 倍率が とどく', () => {
+test('敵の強さ: 戦いの 初めの 魔物は みんな その 倍（ボスも）。画面にも 倍率が 届く', () => {
   for (const r of ENEMY_RATES) {
     const b = battleOf(['shadow_mage', 'wolf', 'goldoon'], { enemyRate: r });
     for (const e of b.enemies) assertScaled(e, eraBase(e.species), r, `${e.name} ${r}倍`);
@@ -69,8 +69,8 @@ test('敵の強さ: たたかいの はじめの 魔物は みんな その 倍�
     assert.equal(snapE.maxHp, Math.round(eraBase('goldoon').maxHp * r), 'ボスの HP（画面）');
   }
   const plain = new Battle({ rng: makeRng(1), allies: [], enemies: ['wolf'] });
-  assert.equal(plain.enemyRate, 1, '何も いわなければ ふつう');
-  assert.equal(new Battle({ rng: makeRng(1), allies: [], enemies: ['wolf'], enemyRate: 1.7 }).enemyRate, 1, '知らない 倍率は ふつう');
+  assert.equal(plain.enemyRate, 1, '何も いわなければ 普通');
+  assert.equal(new Battle({ rng: makeRng(1), allies: [], enemies: ['wolf'], enemyRate: 1.7 }).enemyRate, 1, '知らない 倍率は 普通');
 });
 
 test('敵の強さ: 途中で 来た 魔物も おなじ 倍（仲間を呼ぶ・ボスが 呼んだ 手下）', () => {
@@ -175,7 +175,7 @@ async function solo(seed = 21, job = 'warrior') {
 const lastMenu = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 const sym = (group) => ({ id: 'x' + Math.random(), sp: group[0], group, zone: 'outskirts', table: 'outskirts', busy: false });
 
-test('敵の強さ: メニューの 設定で のこり、サーバーが たしかめる（知らない 値は ことわる）', async () => {
+test('敵の強さ: メニューの 設定で 残り、サーバーが 確かめる（知らない 値は 断る）', async () => {
   const { bot, c } = await solo();
   bot.send({ t: 'menu', action: 'settings', difficulty: { enemy: 1.5 } });
   assert.equal(lastMenu(bot).ok, true);
@@ -183,7 +183,7 @@ test('敵の強さ: メニューの 設定で のこり、サーバーが たし
   assert.equal(bot.char.difficulty.enemy, 1.5, 'クライアントにも とどく');
   for (const bad of [3, '2', 1.1, -1, null]) {
     bot.send({ t: 'menu', action: 'settings', difficulty: { enemy: bad } });
-    assert.equal(c.difficulty.enemy, 1.5, `知らない 値 ${bad} では かわらない`);
+    assert.equal(c.difficulty.enemy, 1.5, `知らない 値 ${bad} では 変わらない`);
   }
   // ほかの 設定を かえても のこる
   bot.send({ t: 'menu', action: 'settings', difficulty: { exp: 0.5 } });
@@ -192,7 +192,7 @@ test('敵の強さ: メニューの 設定で のこり、サーバーが たし
   assert.equal(c.difficulty, undefined, 'ぜんぶ ふつうに もどすと のこさない');
 });
 
-test('敵の強さ: フィールドの 戦いと 物語の 戦い（ボス）。戦いの はじまりの 知らせにも 倍率', async () => {
+test('敵の強さ: フィールドの 戦いと 物語の 戦い（ボス）。戦いの 始まりの 知らせにも 倍率', async () => {
   const { world, bot, c } = await solo(22);
   bot.send({ t: 'menu', action: 'settings', difficulty: { enemy: 2 } });
   const ctx = startFieldBattle(world, bot.s, sym(['shadow_mage', 'shadow_mage']));
@@ -232,7 +232,7 @@ test('敵の強さ: もらえる 経験値・ゴールド・落とす 物は お
     return { exp: c.exp - exp0, gold: c.gold - gold0, bagChanged: JSON.stringify(c.items) !== bag0, items: JSON.stringify(c.items), lines: end.lines };
   };
   const normal = await run(1);
-  assert.equal(normal.exp, rewardExp(28 * 2 + 14 * 2), '経験値（ふつう。きほんの 倍率 0.6）');
+  assert.equal(normal.exp, rewardExp(28 * 2 + 14 * 2), '経験値（普通。きほんの 倍率 0.6）');
   for (const r of [1.2, 1.5, 2]) {
     const hard = await run(r);
     assert.equal(hard.exp, normal.exp, `${r}倍でも 経験値は おなじ`);
@@ -267,7 +267,7 @@ test('敵の強さ: パーティーでは リーダーの 設定（さそわれ�
   };
   // リーダー（パパ）が スーパーハード、ユイは ふつう → ユイが ふれても 2倍
   papa.send({ t: 'menu', action: 'settings', difficulty: { enemy: 2 } });
-  assert.equal(kid.party.enemyRate, 2, 'さそわれた 人の 画面にも リーダーの 設定が とどく');
+  assert.equal(kid.party.enemyRate, 2, 'さそわれた 人の 画面にも リーダーの 設定が 届く');
   let ctx = fight(kid);
   assert.equal(ctx.battle.enemyRate, 2);
   for (const e of ctx.battle.enemies) assertScaled(e, eraBase('wolf'), 2, 'ユイが ふれた 戦い');

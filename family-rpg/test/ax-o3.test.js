@@ -41,7 +41,7 @@ test('第49回 O3: どの 技も 自分の 大きな 絵（名刺・かばん・
   }
 });
 
-test('第49回 O3: カットインの 帯・画面の くらさ を 出さない（背景は 0.6s・0.35 まで）', () => {
+test('第49回 O3: カットインの 帯・画面の 暮らさ を 出さない（背景は 0.6s・0.35 まで）', () => {
   for (const anim of Object.keys(AX_TIME_O3)) {
     const party = axDef(anim).party;
     const { parts } = released(anim, party ? ALLY4 : THREE, { ability: keyOf(anim) });
@@ -81,7 +81,7 @@ test('第49回 O3: ランダムで なん回も 当たる 技は 回数ぶん �
   }
 });
 
-test('第49回 O3: 敵が まねて 味方に つかっても 下むきに 出る（トップダウン・終電ダッシュ）', () => {
+test('第49回 O3: 敵が まねて 味方に 使っても 下むきに 出る（トップダウン・終電ダッシュ）', () => {
   for (const anim of ['ox_top_down', 'ox_buatsui_hakusho']) {
     const { parts } = released(anim, ALLY4, { ability: keyOf(anim), fromAlly: false, toParty: true });
     const big = objs(parts).filter((p) => p.travel > 0);

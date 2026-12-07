@@ -17,7 +17,7 @@ test('第51回 o7: 表と え が そろう（groupReport）', () => {
   for (const fam of Object.values(AX_FAMILIES_O7)) for (const a of fam) assert.ok(a in AX_TIME_O7, a);
 });
 
-test('第51回 o7: 幻の職業の 32技と ひらめき技 4つが 全部 o7 に つながる・技ごとに 自分の anim・一番 上の 段（legend）・気は つかわない', () => {
+test('第51回 o7: 幻の職業の 32技と ひらめき技 4つが 全部 o7 に つながる・技ごとに 自分の anim・一番 上の 段（legend）・気は 使わない', () => {
   const ids = [...Object.keys(PHANTOM_ABILITIES_A), ...Object.keys(HIRA_PHANTOM_A_ABILITIES)];
   assert.deepEqual(Object.keys(AX_SKILLS_O7).sort(), ids.sort());
   const own = Object.keys(PHANTOM_ABILITIES_A).map((id) => AX_SKILLS_O7[id]);
@@ -59,7 +59,7 @@ test('第51回 o7: 海賊王の 大船団は 海賊船 3せき・大砲の た�
   assert.ok(shapes(collect('ox_pk_gatling', ONE)).filter((x) => x === 'fist').length >= 8);
 });
 
-test('第51回 o7: かめはめデインは 金色の 気の オーラ → 青い 気の たま → ビーム と 雷（ki の ため は つかわず え の 中で）', () => {
+test('第51回 o7: かめはめデインは 金色の 気の オーラ → 青い 気の たま → ビーム と 雷（ki の ため は 使わず え の 中で）', () => {
   const ps = collect('ox_sh_sig', ONE);
   assert.ok(ps.some((p) => p.kind === 'axAura' && p.style === 'flame' && p.color === '#ffd23a'), '金色の オーラ');
   assert.ok(ps.some((p) => p.kind === 'axOrb'), '気の たま');
@@ -105,7 +105,7 @@ test('第51回 o7: 画面の 文字は カタカナ・ひらがな・記号・�
   }
 });
 
-test('第51回 o7: 敵が まねて 味方に つかう ときも こわれない（攻撃の 技）', () => {
+test('第51回 o7: 敵が まねて 味方に 使う ときも こわれない（攻撃の 技）', () => {
   for (const anim of ['ox_pk_sig', 'ox_sh_sig', 'ox_sk_sig', 'ox_fa_sig', 'ox_sk_bijuu', 'ox_fa_drone']) {
     const r = playAx(anim, ALLY4, { fromAlly: false, toParty: true, n: 4 });
     assert.deepEqual(r.errors, [], anim);

@@ -95,7 +95,7 @@ export function setupC8a(b) {
     if (!conf) continue;
     if (conf.kind === 'parrot') {
       e.c8par = { left: echoEvery(e), words: [], dizzy: false, echoes: 0, empties: 0, heard: 0 };
-      lines.push(`${e.name}「ジャハールさまのじゃまは、させないぞー！」`, '（イアゴンは、聞いた呪文をまねするらしい…！耳をすませている間は、呪文をひかえよう…！）');
+      lines.push(`${e.name}「ジャハールさまの邪魔は、させないぞー！」`, '（イアゴンは、聞いた呪文をまねするらしい…！耳をすませている間は、呪文をひかえよう…！）');
     }
     if (conf.kind === 'vizier') {
       e.c8viz = { form: 1, left: vizierConf(e).staff.every, down: 0, daze: false, hypno: [], hypnos: 0, breaks: 0, coiled: false, counters: 0, open: 0, coils: 0, strikes: 0, whiffs: 0, seal: 0, seals: 0, blasts: 0 };
@@ -135,7 +135,7 @@ function parrotTurn(b, c, ev, stuck) {
   }
   p.left--;
   if (p.left === pc.listen) ev.lines.push(`${c.name}が、耳をすませ始めた…`, '（聞き耳だ！今、呪文を当てると、覚えられてしまう…！）');
-  if (p.left === 1) ev.lines.push(`${c.name}が、むねをふくらませた…！`, `（次に${c.name}が動くと、オウムがえし…！${p.words.length ? '身を守れ！' : '何も覚えていなければ、しっぱいするはずだ！'}）`);
+  if (p.left === 1) ev.lines.push(`${c.name}が、胸をふくらませた…！`, `（次に${c.name}が動くと、オウムがえし…！${p.words.length ? '身を守れ！' : '何も覚えていなければ、しっぱいするはずだ！'}）`);
   ev.c8aParrot = { id: c.id, left: p.left, every: echoEvery(c), listen: p.left <= pc.listen };
   ev.upd.push(c);
 }
@@ -226,7 +226,7 @@ function vizierTurn(b, c, ev, stuck) {
       revivePart(b, lamp);
       ev.upd.push(lamp);
     }
-    ev.lines.push(`${c.name}が、ランプの中から、けむりといっしょに飛び出してきた！`, '黒いランプに、また火がともった…！');
+    ev.lines.push(`${c.name}が、ランプの中から、けむりと一緒に飛び出してきた！`, '黒いランプに、また火がともった…！');
     ev.c8aOut = { id: c.id, lamp: lamp?.id || null };
     ev.warn = true;
   }
@@ -358,7 +358,7 @@ function hypno(b, c, ev) {
     else safe.push(t);
   }
   if (hit.length) {
-    ev.lines.push(`${hit.map((x) => x.name).join('と')}は、${c.name}にあやつられてしまった！`);
+    ev.lines.push(`${hit.map((x) => x.name).join('と')}は、${c.name}に操られてしまった！`);
     (ev.postLines = ev.postLines || []).push('（へびのつえをこわすと、さいみんじゅつがとける…！）');
   }
   if (safe.length) ev.lines.push(`${safe.map((x) => x.name).join('と')}は、ぐっとこらえて、目をそらした！`);
@@ -383,14 +383,14 @@ function toCobra(b, c, ev) {
   c.actions = COBRA_ACTIONS.map((x) => ({ ...x }));
   c.atk = Math.round(c.atk * (vc.cobra.atk ?? 1));
   ev.fx = { type: 'ability', anim: 'a8j_cobra', actor: c.id, targets: [c.id], side: 'enemy' };
-  ev.lines.push('ジャハールの体が、ぐんぐんのびて、うろこにおおわれていく…！', 'ジャハールは、大きなコブラに姿をかえた！');
+  ev.lines.push('ジャハールの体が、ぐんぐんのびて、うろこにおおわれていく…！', 'ジャハールは、大きなコブラに姿を変えた！');
   const st = staffOf(b);
   if (vanishPart(b, st)) {
-    ev.lines.push('へびのつえは、コブラの体にすいこまれて消えた！');
+    ev.lines.push('へびのつえは、コブラの体に吸い込まれて消えた！');
     ev.upd.push(st);
   }
   wake(b, v, ev);
-  (ev.postLines = ev.postLines || []).push('（コブラは、ときどきとぐろをまく…！とぐろの間は、攻撃するとかみつかれるぞ！）');
+  (ev.postLines = ev.postLines || []).push('（コブラは、時々とぐろをまく…！とぐろの間は、攻撃するとかみつかれるぞ！）');
   ev.c8aCobra = { id: c.id, staff: st?.id || null };
   ev.warn = true;
   ev.upd.push(c);
@@ -425,7 +425,7 @@ function strike(b, c, ev) {
       v.whiffs++;
     }
     ev.fx = { type: 'ability', anim: 'a8c_whiff', actor: c.id, targets: [c.id], side: 'enemy' };
-    ev.lines.push('だれも攻撃してこない…！コブラは、しびれをきらしてとびかかった！', 'しかし、いきおいあまって、柱に、どーんと頭を打った！');
+    ev.lines.push('だれも攻撃してこない…！コブラは、しびれをきらしてとびかかった！', 'しかし、勢いあまって、柱に、どーんと頭を打った！');
     (ev.postLines = ev.postLines || []).push(`${c.name}は、のびきってしまった！（今なら、ダメージが${cc.open.k}倍！）`);
     ev.c8aWhiff = { id: c.id, k: cc.open.k, turns: cc.open.turns };
     ev.upd.push(c);
@@ -456,7 +456,7 @@ function toGenie(b, c, ev) {
   c.actions = GENIE_ACTIONS.map((x) => ({ ...x }));
   c.atk = Math.round(c.atk * (vc.genie.atk ?? 1));
   ev.fx = { type: 'ability', anim: 'a8j_genie', actor: c.id, targets: [c.id], side: 'enemy' };
-  ev.lines.push('コブラの体が、赤いけむりにつつまれていく…！', 'ジャハールは、大きなランプの魔人に姿をかえた！');
+  ev.lines.push('コブラの体が、赤いけむりに包まれていく…！', 'ジャハールは、大きなランプの魔人に姿を変えた！');
   let lamp = lampOf(b);
   if (lamp) {
     revivePart(b, lamp);
@@ -587,7 +587,7 @@ export function c8aKill(b, t, ev) {
     }
     w.ready = false;
     w.atb = 0;
-    post.push('黒いランプが、ひびわれた…！', `${w.name}「な、なんだ…！？ランプに、すいこまれる…！」`, `${w.name}は、自分のランプの中に、すいこまれてしまった！（ダメージが${vc.genie.seal.k}倍！）`);
+    post.push('黒いランプが、ひびわれた…！', `${w.name}「な、なんだ…！？ランプに、吸い込まれる…！」`, `${w.name}は、自分のランプの中に、吸い込まれてしまった！（ダメージが${vc.genie.seal.k}倍！）`);
     if (ev) {
       ev.c8aSeal = { id: w.id, lamp: t.id, turns: vc.genie.seal.turns, k: vc.genie.seal.k };
       ev.upd.push(w);

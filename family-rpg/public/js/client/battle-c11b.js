@@ -89,27 +89,27 @@ export function c11bHtml(foes = [], allies = [], me = null) {
     const ts = foes.filter(isTennin).filter((t) => !t.gone11b);
     if (ts.length) {
       const chips = ts.map((t) => (t.alive !== false && !t.dead ? '<span class="c11b-chip">天人</span>' : `<span class="c11b-chip ${t.back11b === 1 ? 'warn' : 'down'}">${t.back11b ? `もどるまで、あと${t.back11b}` : '消えた'}</span>`)).join('');
-      rows += `<div class="row">${chips}${ob.tennin11b ? '（オボロをまもっている）' : '（今、こうげきが通る！）'}</div>`;
+      rows += `<div class="row">${chips}${ob.tennin11b ? '（オボロをまもっている）' : '（今、攻撃が通る！）'}</div>`;
     }
     let tx;
     if (ob.robe11b) {
-      tx = left <= 2 ? 'わすれの衣が来る！今すぐ「よびかける」で、スピカの名前をよぼう！' : 'わすれの衣が来る！「よびかける」で、スピカの名前をよぼう';
+      tx = left <= 2 ? '忘れの衣が来る！今すぐ「よびかける」で、スピカの名前をよぼう！' : '忘れの衣が来る！「よびかける」で、スピカの名前をよぼう';
       cls += ' warn';
     } else if (ob.flash11b) {
-      tx = 'わすれの光が来る！「防御」でふせごう';
+      tx = '忘れの光が来る！「防御」で防ごう';
       cls += ' warn';
     } else if (mine?.forgot11b) {
-      tx = `${KIND[mine.forgot11b]}をわすれている…。仲間に「よびかける」でよんでもらおう`;
+      tx = `${KIND[mine.forgot11b]}を忘れている…。仲間に「よびかける」でよんでもらおう`;
       cls += ' warn';
     } else if (left <= 1) {
       tx = '思い出が、あと1！だれかが「よびかける」で、スピカの名前をよぼう！';
       cls += ' warn';
     } else if (left < max) {
       // 第102回 見直し（2回め）: わすれが 1 いじょうの 間は オボロも かたい
-      tx = 'わすれの衣が、オボロもつつんでいる。「よびかける」で、スピカの名前をよぼう';
+      tx = '忘れの衣が、オボロも包んでいる。「よびかける」で、スピカの名前をよぼう';
       cls += ' warn';
-    } else if (ob.tennin11b) tx = '天人は、1体ずつねらってたおそう。たおすと、オボロにこうげきが通る';
-    else tx = '今だ！オボロにこうげき！';
+    } else if (ob.tennin11b) tx = '天人は、1体ずつねらってたおそう。倒すと、オボロに攻撃が通る';
+    else tx = '今だ！オボロに攻撃！';
     return { html: `${rows}<div class="tx">${esc(tx)}</div>`, cls };
   }
   if (kp) {
@@ -119,9 +119,9 @@ export function c11bHtml(foes = [], allies = [], me = null) {
     const rows = `<div class="row">ランプ：${chip}　${dark ? '物理が効く' : '呪文が効く'}</div>`;
     let tx;
     if (kp.lampWarn11b) {
-      tx = `ランプがちらちら…次に${dark ? '明るく' : '暗く'}なる！かわる時に光の波が来る。「防御」でそなえよう`;
+      tx = `ランプがちらちら…次に${dark ? '明るく' : '暗く'}なる！変わる時に光の波が来る。「防御」で備えよう`;
       cls += ' warn';
-    } else tx = dark ? '暗い間は、呪文が効きにくい。戦う・物理の技でこうげき！' : '明るい間は、物理が効きにくい。呪文でこうげき！';
+    } else tx = dark ? '暗い間は、呪文が効きにくい。戦う・物理の技で攻撃！' : '明るい間は、物理が効きにくい。呪文で攻撃！';
     return { html: `${rows}<div class="tx">${esc(tx)}</div>`, cls };
   }
   return { html: '', cls };
@@ -193,9 +193,9 @@ export function c11bDraw(scene, x, m, c, px, py, w, h, base) {
     tag(x, px + w / 2, Math.max(6, py - 2), dark ? '暗い：物理が効く' : '明るい：呪文が効く', base, dark ? '#2a2450' : '#fff2a0', dark ? '#d8d0ff' : '#4a3000', 84);
     if (c.lampWarn11b) tag(x, px + w / 2, ty, 'ランプがちらちら！防御', base, '#3a1a00', '#ffd060', 96);
   } else if (isOboro(c)) {
-    if (c.robe11b) tag(x, px + w / 2, ty, 'わすれの衣！よびかけよう', base, '#3a1a00', '#ffd060', 104);
-    else if (c.flash11b) tag(x, px + w / 2, ty, 'わすれの光！防御', base, '#3a1a00', '#ffd060', 80);
-    else if (c.tennin11b) tag(x, px + w / 2, ty, '天人がまもっている', base, '#20184a', '#e4e0ff', 84);
+    if (c.robe11b) tag(x, px + w / 2, ty, '忘れの衣！呼びかけよう', base, '#3a1a00', '#ffd060', 104);
+    else if (c.flash11b) tag(x, px + w / 2, ty, '忘れの光！防御', base, '#3a1a00', '#ffd060', 80);
+    else if (c.tennin11b) tag(x, px + w / 2, ty, '天人が守っている', base, '#20184a', '#e4e0ff', 84);
   }
   x.globalAlpha = base;
 }
@@ -242,16 +242,16 @@ export function c11bPresent(scene, ev) {
   const say = [
     ev.c11bTaken && [warn, 'スピカが、つれていかれてしまった…'],
     ev.c11bCall?.ok && ev.c11bCall.to === 'spica' && [(t) => good(t, 'sparkle'), `スピカの思い出が、もどった！（あと${ev.c11bCall.left}）`],
-    ev.c11bCall?.ok && ev.c11bCall.cured && [(t) => good(t, 'sparkle'), 'わすれていた技を、思い出した！'],
-    ev.c11bRobe && [warn, `わすれの衣が、スピカにかかった…（思い出、あと${ev.c11bRobe.left}）`],
-    ev.c11bRobeUp && [warn, ev.c11bRobeUp.again ? '！もう一度、わすれの衣が来る！すぐに「よびかける」！' : '！わすれの衣が来る！「よびかける」でスピカの名前をよぼう！'],
-    ev.c11bFlash && [warn, ev.c11bFlash.hit.includes(me) ? 'わすれの光！技をわすれてしまった…' : 'わすれの光！'],
-    ev.c11bFlashUp && [warn, '！わすれの光が来る！「防御」でふせごう！'],
+    ev.c11bCall?.ok && ev.c11bCall.cured && [(t) => good(t, 'sparkle'), '忘れていた技を、思い出した！'],
+    ev.c11bRobe && [warn, `忘れの衣が、スピカにかかった…（思い出、あと${ev.c11bRobe.left}）`],
+    ev.c11bRobeUp && [warn, ev.c11bRobeUp.again ? '！もう一度、忘れの衣が来る！すぐに「よびかける」！' : '！忘れの衣が来る！「よびかける」でスピカの名前をよぼう！'],
+    ev.c11bFlash && [warn, ev.c11bFlash.hit.includes(me) ? '忘れの光！技を忘れてしまった…' : '忘れの光！'],
+    ev.c11bFlashUp && [warn, '！忘れの光が来る！「防御」で防ごう！'],
     ev.c11bSong?.cured?.length && [(t) => good(t, 'sparkle'), 'スピカの歌で、みんな思い出した！'],
     ev.c11bBack && [warn, '天人が、もどってきた！'],
-    ev.c11bOut && !ev.c11bOut.left && [(t) => good(t, 'sparkle'), '天人が消えた！今だ、オボロにこうげき！'],
+    ev.c11bOut && !ev.c11bOut.left && [(t) => good(t, 'sparkle'), '天人が消えた！今だ、オボロに攻撃！'],
     ev.c11bWarn && [warn, ev.c11bWarn.next === 'dark' ? '！ランプがちらちら…暗くなる！「防御」！' : '！ランプがちらちら…明るくなる！「防御」！'],
-    ev.c11bSwitch && [warn, ev.c11bSwitch.phase === 'dark' ? 'ランプが暗くなった！物理でこうげき！' : 'ランプが明るくなった！呪文でこうげき！'],
+    ev.c11bSwitch && [warn, ev.c11bSwitch.phase === 'dark' ? 'ランプが暗くなった！物理で攻撃！' : 'ランプが明るくなった！呪文で攻撃！'],
     ev.c11bName && [(t) => good(t, 'sparkle'), 'スピカが名前をよんで、仲間が生き返った！'],
   ].find(Boolean);
   if (say && !ev.c11bDown) say[0](say[1]);
@@ -277,8 +277,8 @@ export function c11bStatus(s, a) {
     s.name.after(b);
   }
   if (!b) return;
-  b.textContent = `わすれ：${KIND[a.forgot11b] || ''}`;
-  b.title = `${KIND[a.forgot11b] || ''}をわすれている（あと${a.forgotLeft11b ?? '?'}回）`;
+  b.textContent = `忘れ：${KIND[a.forgot11b] || ''}`;
+  b.title = `${KIND[a.forgot11b] || ''}を忘れている（あと${a.forgotLeft11b ?? '?'}回）`;
 }
 
 // ───────────── コマンド（client/battle-c9b.js の c9bCmdItems・c9bCmdPick）─────────────
@@ -294,11 +294,11 @@ export function c11bCmdItems(scene, a) {
   // コマンドの まどを 出した 時の ようす（refreshCmd が 見る）
   scene.c11bShown = { id: a.id, left, forgot: me.forgot11b || null };
   const lost = (scene.allies?.() || []).filter((x) => x.alive && x.id !== a.id && x.forgot11b);
-  if (me.forgot11b) info = `${KIND[me.forgot11b]}をわすれている…（あと${me.forgotLeft11b ?? '?'}回）。ほかの人に「よびかける」でよんでもらうと、すぐ思い出す。`;
+  if (me.forgot11b) info = `${KIND[me.forgot11b]}を忘れている…（あと${me.forgotLeft11b ?? '?'}回）。ほかの人に「よびかける」でよんでもらうと、すぐ思い出す。`;
   else if (left !== null && left <= 1) info = `スピカの思い出が、あと${left}！「よびかける」で、スピカの名前をよぼう！`;
-  else if (ob?.robe11b) info = 'わすれの衣が来る！「よびかける」で、スピカの名前をよぼう。';
-  else if (lost.length) info = `${lost.map((x) => x.name).join('・')}が技をわすれている。「よびかける」でよぶと、すぐ思い出す。`;
-  else if (ob?.flash11b) info = 'わすれの光が来る！「防御」でふせごう。';
+  else if (ob?.robe11b) info = '忘れの衣が来る！「よびかける」で、スピカの名前をよぼう。';
+  else if (lost.length) info = `${lost.map((x) => x.name).join('・')}が技を忘れている。「よびかける」でよぶと、すぐ思い出す。`;
+  else if (ob?.flash11b) info = '忘れの光が来る！「防御」で防ごう。';
   return { items, info };
 }
 // コマンドの まどを 開いて いる 間に スピカの 思い出・自分の わすれが かわったら、いちばん 上の まどを 開き直す
@@ -326,7 +326,7 @@ export function c11bCmdPick(scene, a, value) {
   const list = [{ label: `スピカ（思い出・あと${left}）`, value: 'spica' }];
   for (const x of scene.allies?.() || []) {
     if (!x.alive || x.id === a.id) continue;
-    list.push({ label: `${x.name}${x.forgot11b ? `（${KIND[x.forgot11b]}をわすれている）` : ''}`, value: x.id });
+    list.push({ label: `${x.name}${x.forgot11b ? `（${KIND[x.forgot11b]}を忘れている）` : ''}`, value: x.id });
   }
   scene.showMenu(list, (it) => send(it.value), () => scene.openCommand(), 'だれによびかける？');
   scene.targeting = { side: 'ally', done: (id) => (id === a.id ? null : send(id)), dead: false };

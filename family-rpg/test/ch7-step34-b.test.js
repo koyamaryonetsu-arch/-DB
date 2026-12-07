@@ -139,7 +139,7 @@ test('配合: 5しゅ みんな 系統まぜ配合（mix）の 子・系統配�
 });
 
 // ───────────── 絵 ─────────────
-test('絵: 新しい 絵 2しゅ・のこり 3しゅは 今の 絵の 色がえ。ボスは 2倍の こまかさ（artScale 0.5）で 見た目は 今までの ボスと おなじ 大きさ', () => {
+test('絵: 新しい 絵 2しゅ・残り 3しゅは 今の 絵の 色がえ。ボスは 2倍の こまかさ（artScale 0.5）で 見た目は 今までの ボスと おなじ 大きさ', () => {
   let fresh = 0;
   for (const sp of C7S_MINIONS) {
     const m = MONSTERS[sp];
@@ -179,7 +179,7 @@ test('絵: 新しい 絵 2しゅ・のこり 3しゅは 今の 絵の 色がえ�
 });
 
 // ───────────── ジョリーホック号 ─────────────
-test('ジョリーホック号: 満ち潮の しるしが 1つずつ へり、のこり 1つで 次の 番に かならず 一斉砲げき（身を 守ると 半分）→ 引き潮で のり上げ', () => {
+test('ジョリーホック号: 満ち潮の しるしが 1つずつ へり、残り 1つで 次の 番に 必ず 一斉砲げき（身を 守ると 半分）→ 引き潮で のり上げ', () => {
   const tc = MONSTERS[C7_REEF].c7s.tide;
   const b = bossBattle('reef');
   const s = b.enemies[0];
@@ -212,7 +212,7 @@ test('ジョリーホック号: 満ち潮の しるしが 1つずつ へり、�
   assert.equal(pub(s).aground, tc.aground);
 });
 
-test('ジョリーホック号: のり上げて いる 間は 受ける ダメージが aground ばい・たるが ころがる だけ → low 回めで 浮き上がる。2だんめは 砲げきが はやい', () => {
+test('ジョリーホック号: のり上げて いる 間は 受ける ダメージが aground ばい・たるが 転がる だけ → low 回めで 浮き上がる。2だんめは 砲げきが はやい', () => {
   const tc = MONSTERS[C7_REEF].c7s.tide;
   const b = bossBattle('reef');
   const s = b.enemies[0];
@@ -227,7 +227,7 @@ test('ジョリーホック号: のり上げて いる 間は 受ける ダメ�
   assert.equal(hitShip(), Math.round(1000 * tc.aground));
   for (let i = 0; i < tc.low - 1; i++) {
     turn(b, s);
-    assert.equal(s.telegraph, STUCK, 'のり上げて いる 間は たるが ころがる だけ');
+    assert.equal(s.telegraph, STUCK, 'のり上げて いる 間は たるが 転がる だけ');
     s.telegraph = null;
   }
   const ev = turn(b, s);
@@ -240,7 +240,7 @@ test('ジョリーホック号: のり上げて いる 間は 受ける ダメ�
   assert.ok(s.c7tide.left <= tc.p2High - 1);
 });
 
-test('ジョリーホック号: 知っている 人は 砲げきの 前に 守り、のり上げの 間は 一番 大きい 攻撃。ふつうの オートは HPが へっていれば よく 守る', () => {
+test('ジョリーホック号: 知っている 人は 砲げきの 前に 守り、のり上げの 間は 一番 大きい 攻撃。普通の オートは HPが へっていれば よく 守る', () => {
   const b = bossBattle('reef');
   const s = b.enemies[0];
   b.knowsCh6 = true;
@@ -275,7 +275,7 @@ test('ジョリーホック号: 知っている 人は 砲げきの 前に 守�
 });
 
 // ───────────── ホック船長 ─────────────
-test('ホック船長: every 回めに 板わたりの号令（1人が 板の上 … 動けない）→「手をのばす」で もどる・号令の しるしは 板の 上に 人が いる 間 すすまない', () => {
+test('ホック船長: every 回めに 板渡りの号令（1人が 板の上 … 動けない）→「手を伸ばす」で もどる・号令の しるしは 板の 上に 人が いる 間 進まない', () => {
   const pc = MONSTERS[C7_LIGHT].c7s.plank;
   const b = bossBattle('light');
   const cap = b.enemies[0];
@@ -292,7 +292,7 @@ test('ホック船長: every 回めに 板わたりの号令（1人が 板の上
   assert.equal(who.status.rift?.kind, PLANK_KIND);
   assert.equal(plankWho(b, cap), who);
   assert.equal(pub(cap).plankWho, who.id);
-  assert.equal(pub(who).trap, PLANK_KIND, 'まどに「板の上」');
+  assert.equal(pub(who).trap, PLANK_KIND, '窓に「板の上」');
   // 動けない（地われと おなじ。自分の 番は 板の 上で すくむ だけ）
   b.queue = [];
   b.onReady(who);
@@ -355,7 +355,7 @@ test('ホック船長: 助けないと 次に 船長が 動いた ときに ド�
   assert.equal(pub(c4).p2, 1);
 });
 
-test('ホック船長: 知っている 人は 回復より 先に「手をのばす」。ふつうの オートも（回復の あとで）手をのばす', () => {
+test('ホック船長: 知っている 人は 回復より 先に「手を伸ばす」。普通の オートも（回復の 後で）手を伸ばす', () => {
   const b = bossBattle('light');
   const cap = b.enemies[0];
   const who = b.get(effect(b, cap, PLANK).c7sPlank.who);
@@ -376,7 +376,7 @@ test('ホック船長: 知っている 人は 回復より 先に「手をのば
   assert.equal(decideAlly(b, other)?.type, REACH);
 });
 
-test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが おわる（ボスの しかけが 動く）', () => {
+test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが 終わる（ボスの しかけが 動く）', () => {
   const r = ch7Run('reef', 74, true, 7070);
   assert.ok(['win', 'lose'].includes(r.outcome) && r.broadsides >= 1, JSON.stringify(r));
   const l = ch7Run('light', 76, true, 7070);
@@ -437,7 +437,7 @@ test('宝箱: 灯台 1〜8階に ★5の 装備 1つ（レア度4・src c7s）�
   assert.ok(ITEMS.c7st_beacon_sword.atk > ITEMS.c7t_temple_sword.atk);
 });
 
-test('ボスの 品・時をこえる手紙の ごほうび・島の 店', () => {
+test('ボスの 品・時を越える手紙の ごほうび・島の 店', () => {
   for (const [boss, [acc, weapon]] of Object.entries(C7S_DROPS)) {
     const m = MONSTERS[boss];
     assert.deepEqual(m.drops.boss, [acc]);
@@ -454,7 +454,7 @@ test('ボスの 品・時をこえる手紙の ごほうび・島の 店', () =>
   for (const list of Object.values(C7S_LETTER_REWARDS)) {
     const [id] = list[0];
     assert.ok(ITEMS[id] && ITEMS[id].src === 'letter7' && starsOf(id) === 5, id);
-    assert.equal(rareWhereText(id), '時をこえる手紙でしか手に入らない');
+    assert.equal(rareWhereText(id), '時を越える手紙でしか手に入らない');
     for (const [mat] of list.slice(1)) assert.ok(['mat', 'use'].includes(ITEMS[mat]?.type), mat);
   }
   for (const id of [...C7S_SHOP_WEAPONS, ...C7S_SHOP_ARMOR]) assert.ok(ITEMS[id] && ITEMS[id].price > 0 && isShopItem(id) && starsOf(id) === 1, id);
@@ -466,7 +466,7 @@ test('ボスの 品・時をこえる手紙の ごほうび・島の 店', () =>
 });
 
 // ───────────── 技の せつめい・エフェクト・がめん ─────────────
-test('技の せつめい: 1文めだけで 何を するか わかる（スマホの たて持ちは 1文めだけ。30字くらいまで）', () => {
+test('技の せつめい: 1文めだけで 何を するか 分かる（スマホの たて持ちは 1文めだけ。30字くらいまで）', () => {
   for (const [id, a] of Object.entries(C7S_ABILITIES)) {
     const s = firstSentence(a.desc);
     assert.ok(s.endsWith('。') && s.length <= 32, `${id}: ${s}（${s.length}字）`);
@@ -494,7 +494,7 @@ test('エフェクト: 技の anim は 全部 ある・大技は がめんの �
   assert.equal(C7_FINE.c7swave, C7S_FINE.c7swave);
 });
 
-test('がめん: しおの しるし・のり上げ・板わたりの しるし・板の 上の 人・バナー', () => {
+test('がめん: しおの しるし・のり上げ・板渡りの しるし・板の 上の 人・バナー', () => {
   for (const id of C7S_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   assert.equal(TRAP_LABEL.plank, '板の上');
   const drawn = [];
@@ -522,11 +522,11 @@ test('がめん: しおの しるし・のり上げ・板わたりの しるし�
   c7sPresent(sc, { c7sFall: { who: 'a1' } }, {}, null, null);
   assert.equal(banners.length, 7);
   assert.equal(banners[2][1], 'combo');
-  assert.ok(banners[5][0].includes('勇者') && banners[5][0].includes('手をのばす'));
+  assert.ok(banners[5][0].includes('勇者') && banners[5][0].includes('手を伸ばす'));
 });
 
 // ───────────── 文字 ─────────────
-test('文字: 新しい ファイルは 小学校の 漢字（＋ ゆるした 字）・スペース なし', () => {
+test('文字: 新しい ファイルは 小学校の 漢字（＋ 許した 字）・スペース なし', () => {
   const files = ['monsters-c7s.js', 'abilities-c7s.js', 'items-c7s.js', 'encounters-c7s.js', 'companions-c7s.js'].map((f) => `public/js/shared/data/${f}`)
     .concat(['public/js/shared/battle-c7s.js', 'public/js/client/battle-c7s.js']);
   const all = gameFiles();

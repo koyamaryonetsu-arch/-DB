@@ -64,7 +64,7 @@ async function parents({ shared = true } = {}) {
   return { ...env, A: companion(c, A.key), B: companion(c, B.key), child, ia, ib };
 }
 
-test('きまり: 親1ぴきあたり 4つ・あわせて 8つ', () => {
+test('決まり: 親1ぴきあたり 4つ・あわせて 8つ', () => {
   assert.equal(BREED_INHERIT_MAX, 4);
   assert.equal(BREED_INHERIT_TOTAL, 8);
 });
@@ -98,7 +98,7 @@ test('おまかせ: 親ごとに MPの 大きい 技から 4つずつ', { timeou
   assert.deepEqual(auto.a, top(sk.a));
   assert.deepEqual(auto.b, top(sk.b));
   assert.equal(auto.a.length, 4);
-  assert.equal(auto.b.length, 4, '同じ 技が あっても B から 4つ えらべる');
+  assert.equal(auto.b.length, 4, '同じ 技が あっても B から 4つ 選べる');
 });
 
 test('配合の まえの じょうほう: 2つの 列・おまかせ・親の 名前・4と 8', { timeout: 60000 }, async () => {
@@ -122,7 +122,7 @@ test('配合: { a, b } で 4＋4（8つ）受け継ぐ。多すぎる ぶんは 
   assert.deepEqual(r.inherit, [...want.a.slice(0, 4), ...want.b.slice(0, 4)]);
   const kid = companion(c, r.key);
   assert.equal(kid.char.inherit.length, 8);
-  assert.ok(Array.isArray(kid.char.inherit), 'セーブの 形は 前と 同じ 平らな ならび');
+  assert.ok(Array.isArray(kid.char.inherit), 'セーブの 形は 前と 同じ 平らな 並び');
   for (const id of kid.char.inherit) assert.ok(learnedAbilities(kid.char).includes(id), `${id} を 覚えた`);
   // 受けついだ 技は 次の 配合で また 受けつげる
   gainExp(kid.char, expForLevel(12) - kid.char.exp);
@@ -131,7 +131,7 @@ test('配合: { a, b } で 4＋4（8つ）受け継ぐ。多すぎる ぶんは 
   for (const id of kid.char.inherit) assert.ok(sk.a.includes(id), `${id} を また 受け継げる`);
 });
 
-test('配合: 前の 平らな ならびも 受ける（どちらの 親の 技かで わけて、親ごとに 4つまで）', { timeout: 60000 }, async () => {
+test('配合: 前の 平らな 並びも 受ける（どちらの 親の 技かで 分けて、親ごとに 4つまで）', { timeout: 60000 }, async () => {
   const { world, bot, c, A, B } = await parents();
   const pv = breedPreview(c, A.key, B.key);
   const flat = [...pv.skills.b.slice(0, 5), ...pv.skills.a.slice(0, 5), 'no_such_skill', pv.skills.a[0]];
@@ -149,7 +149,7 @@ test('配合: 前の 平らな ならびも 受ける（どちらの 親の 技�
   assert.deepEqual(pickInherit(pv.skills, { a: own, b: own }, pv.auto), { a: [], b: [] });
 });
 
-test('配合: inherit を わたさない ときは おまかせ（4＋4）', { timeout: 60000 }, async () => {
+test('配合: inherit を 渡さない ときは おまかせ（4＋4）', { timeout: 60000 }, async () => {
   const { world, bot, c, A, B } = await parents();
   const pv = breedPreview(c, A.key, B.key);
   const r = breedMonsters(world, bot.s, { a: A.key, b: B.key });
@@ -158,7 +158,7 @@ test('配合: inherit を わたさない ときは おまかせ（4＋4）', { 
   assert.ok(r.inherit.length <= BREED_INHERIT_TOTAL);
 });
 
-test('酒場の 通信: breed に { a, b } を おくれる', { timeout: 60000 }, async () => {
+test('酒場の 通信: breed に { a, b } を 遅れる', { timeout: 60000 }, async () => {
   const { bot, c, A, B } = await parents();
   bot.send({ t: 'svc', kind: 'tavern', action: 'breedPreview', a: A.key, b: B.key });
   const pr = lastRes(bot);
@@ -171,7 +171,7 @@ test('酒場の 通信: breed に { a, b } を おくれる', { timeout: 60000 }
   assert.deepEqual(kid.char.inherit, [...inherit.a, ...inherit.b]);
 });
 
-test('おうぎ: 8つの 系統に 3つずつ（Lv30・45・60）。abilities.js に まざる・名前は ほかと かさならない', () => {
+test('おうぎ: 8つの 系統に 3つずつ（Lv30・45・60）。abilities.js に まざる・名前は ほかと 重ならない', () => {
   assert.deepEqual(OUGI_LEVELS, [30, 45, 60]);
   assert.deepEqual(Object.keys(RACE_OUGI).sort(), [...RACES].sort());
   assert.equal(Object.keys(OUGI_ABILITIES).length, 24);
@@ -195,7 +195,7 @@ test('おうぎ: 8つの 系統に 3つずつ（Lv30・45・60）。abilities.js
   // 1つの 系統の 3つは ちがう はたらき（同じ 効果の 形ばかりに しない）
   for (const race of RACES) {
     const kinds = new Set(ougiLearn(race).map(([, id]) => `${ABILITIES[id].target}:${ABILITIES[id].effect.type}`));
-    assert.ok(kinds.size >= 2, `${race}: いろいろな 技`);
+    assert.ok(kinds.size >= 2, `${race}: 色々な 技`);
   }
   assert.deepEqual(ougiLearn('human'), []);
   assert.deepEqual(ougiLearn(undefined), []);
@@ -271,7 +271,7 @@ test('おうぎを 戦いで 使える（24の 技 全部。エラーが 出な�
   }
 });
 
-test('漢字の きまり: おうぎの ファイルは 漢字・スペース・かなの チェックに 入っていて 0件', () => {
+test('漢字の 決まり: おうぎの ファイルは 漢字・スペース・かなの チェックに 入っていて 0件', () => {
   const f = 'public/js/shared/data/abilities-ougi.js';
   assert.ok(gameFiles().some((x) => x.endsWith(f)), 'gameFiles に ある');
   const res = checkFile(gameFiles().find((x) => x.endsWith(f)));

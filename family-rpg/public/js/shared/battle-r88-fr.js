@@ -23,7 +23,7 @@ export function r88frEffect(b, c, a, eff, ev, targets) {
   for (const t of targets) {
     if (!t?.alive || t.fled) continue;
     if (t.boss) {
-      ev.lines.push(`しかし${t.name}は大きすぎて、天秤にのせられない！`);
+      ev.lines.push(`しかし${t.name}は大きすぎて、天秤に乗せられない！`);
       continue;
     }
     const mine = magNow(c), its = magNow(t);

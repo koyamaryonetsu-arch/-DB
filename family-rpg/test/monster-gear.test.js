@@ -45,7 +45,7 @@ test('装備: どの 仲間の 魔物も アクセサリー いがいに 1つは
   const noAcc = Object.values(ITEMS).filter((it) => SLOTS.includes(it.type) && it.type !== 'acc' && !it.base);
   for (const sp of Object.keys(MONSTER_FRIENDS)) {
     assert.ok(MONSTERS[sp], sp);
-    assert.ok(RACE_GEAR[MONSTERS[sp].race], `${sp}: ${MONSTERS[sp].race} の 装備の きまり`);
+    assert.ok(RACE_GEAR[MONSTERS[sp].race], `${sp}: ${MONSTERS[sp].race} の 装備の 決まり`);
     const slots = monsterSlots(sp);
     assert.ok(slots.includes('acc'), `${sp}: アクセサリー`);
     assert.ok(slots.some((s) => s !== 'acc'), `${sp}: アクセサリー いがいの 部位`);
@@ -61,7 +61,7 @@ test('装備: どの 仲間の 魔物も アクセサリー いがいに 1つは
   }
 });
 
-test('装備: しゅぞくの けいで きまり、しゅぞくごとに うわがき できる', () => {
+test('装備: しゅぞくの けいで 決まり、しゅぞくごとに うわがき できる', () => {
   // 騎士は 剣・たて・かぶと・重いよろい
   for (const sp of ['pururin_knight', 'clockwork_knight', 'demon_knight']) {
     for (const id of ['iron_sword', 'iron_shield', 'iron_helm', 'iron_armor', 'silver_sword', 'silver_shield', 'silver_helm', 'silver_mail']) {
@@ -98,7 +98,7 @@ test('装備: しゅぞくの けいで きまり、しゅぞくごとに うわ
   assert.ok(!canEquipMonster('future_mon', 'cloth'));
 });
 
-test('装備: 武器を もつと こぶしの 技が つかえなく なる ことは ない（つかえる 武器 だけ）', () => {
+test('装備: 武器を もつと こぶしの 技が 使えなく なる ことは ない（使える 武器 だけ）', () => {
   for (const [sp, f] of Object.entries(MONSTER_FRIENDS)) {
     const g = monsterGear(sp);
     for (const [, id] of f.learn) {
@@ -129,7 +129,7 @@ test('装備: 武器の 攻撃力・よろいの 守備力・武器の 種類・
   assert.ok(sh.resist.ice < (computeStats(mon('shell_knight')).resist.ice ?? 1));
 });
 
-test('たたかい: 剣を もった 魔物は 剣の 技（大地斬）を つかえる。素手では つかえない', () => {
+test('戦い: 剣を 持った 魔物は 剣の 技（大地斬）を 使える。素手では 使えない', () => {
   const play = (equip) => {
     const m = mon('pururin_knight', 10, equip);
     const b = new Battle({ rng: makeRng(3), allies: [{ char: m, controller: 's1' }], enemies: ['pururin'] });
@@ -149,7 +149,7 @@ test('たたかい: 剣を もった 魔物は 剣の 技（大地斬）を つ�
   assert.ok(w.validate(w.allies[0], { type: 'ability', id: 'mouko', target: w.enemies[0].id }).ok);
 });
 
-test('メニュー: 魔物に 装備・はずす・さいきょう装備（装備できない 物は えらばない）', { timeout: 60000 }, async () => {
+test('メニュー: 魔物に 装備・外す・さいきょう装備（装備できない 物は 選ばない）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(42);
   const k = addMonsterCompanion(world, bot.s, 'pururin_knight', 12);
   assert.ok(k.ok && k.joined);
@@ -187,7 +187,7 @@ test('メニュー: 魔物に 装備・はずす・さいきょう装備（装�
   assert.equal(itemCount(c, 'iron_sword'), 1);
 });
 
-test('お店: 魔物の なかまに 買って すぐ 装備できる（装備できない 物は ことわる）', { timeout: 60000 }, async () => {
+test('お店: 魔物の なかまに 買って すぐ 装備できる（装備できない 物は 断る）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(43);
   const k = addMonsterCompanion(world, bot.s, 'axe_rider', 14);
   const t = addMonsterCompanion(world, bot.s, 'pururin', 14);
@@ -209,7 +209,7 @@ test('お店: 魔物の なかまに 買って すぐ 装備できる（装備�
   assert.ok(r.ok && r.equipped, 'ぷるりんは ぼうしを かぶれる');
 });
 
-test('セーブ: むかしの 魔物の なかま（アクセサリー だけ）も そのまま 読めて、新しく 装備できる', { timeout: 60000 }, async () => {
+test('セーブ: 昔の 魔物の なかま（アクセサリー だけ）も そのまま 読めて、新しく 装備できる', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(44);
   // むかしの 形の なかま（acc だけ 装備）
   c.companions = [{
@@ -248,7 +248,7 @@ test('めずらしい 魔物: 図鑑・仲間・出現表・落とす物・技�
   for (const sp of NEW_MONSTERS) {
     const m = MONSTERS[sp];
     assert.ok(m && m.name && m.desc && m.race && m.lv >= 10 && m.exp > 0 && m.gold > 0, sp);
-    assert.ok(!m.boss && !m.breedOnly, `${sp}: 図鑑の ふつうの 魔物の ところに 出る`);
+    assert.ok(!m.boss && !m.breedOnly, `${sp}: 図鑑の 普通の 魔物の ところに 出る`);
     const f = MONSTER_FRIENDS[sp];
     assert.ok(f && f.rate > 0 && f.rate <= 1 / 24, `${sp}: なかなか 仲間に ならない（${f?.rate}）`);
     assert.ok(f.names.length >= 4 && f.note && f.growth, sp);
@@ -310,16 +310,16 @@ test('めずらしい 魔物: 配合でも 生まれる（ヒントも 出る）
   assert.equal(c.bestiary.great_dragon.bred, 1);
 });
 
-test('めずらしい 魔物: 仲間に なると 強いが、強すぎない（同じ レベルの ほかの 魔物と くらべる）', () => {
+test('めずらしい 魔物: 仲間に なると 強いが、強すぎない（同じ レベルの ほかの 魔物と 比べる）', () => {
   const lv = 20;
   const st = (sp) => computeStats(newMonsterCompanion({ id: 'x', species: sp, level: lv }));
   const others = Object.keys(MONSTER_FRIENDS).filter((sp) => !NEW_MONSTERS.includes(sp)).map(st);
   const maxOf = (k) => Math.max(...others.map((s) => s[k]));
   for (const sp of NEW_MONSTERS) {
     const s = st(sp);
-    for (const k of ['maxHp', 'atk', 'dfn', 'agi']) assert.ok(s[k] <= maxOf(k) * 1.12, `${sp}: ${k} ${s[k]}（ほかの いちばん ${maxOf(k)}）`);
+    for (const k of ['maxHp', 'atk', 'dfn', 'agi']) assert.ok(s[k] <= maxOf(k) * 1.12, `${sp}: ${k} ${s[k]}（ほかの 一番 ${maxOf(k)}）`);
     const sum = s.maxHp / 3 + s.atk + s.dfn + s.agi;
-    assert.ok(sum > others.map((o) => o.maxHp / 3 + o.atk + o.dfn + o.agi).sort((x, y) => x - y)[Math.floor(others.length / 2)], `${sp}: ふつうより 強い`);
+    assert.ok(sum > others.map((o) => o.maxHp / 3 + o.atk + o.dfn + o.agi).sort((x, y) => x - y)[Math.floor(others.length / 2)], `${sp}: 普通より 強い`);
   }
 });
 

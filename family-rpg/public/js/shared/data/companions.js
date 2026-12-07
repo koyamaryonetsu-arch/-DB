@@ -149,7 +149,7 @@ export const MONSTER_FRIENDS = {
     rate: 1 / 18, names: ['ホネゾウ', 'カラコロ', 'ボーン', 'しろほね'],
     growth: { hp: 1.1, mp: 0.6, str: 1.25, def: 1.1, agi: 0.9, mag: 0.5, heal: 0.5 },
     learn: [[1, 'm_swing'], [5, 'chikaratame'], [10, 'm_glare'], [15, 'mawashigeri'], [21, 'tamashii']],
-    note: '剣のうでが立つがいこつ。攻撃力が高い。',
+    note: '剣の腕が立つがいこつ。攻撃力が高い。',
   },
   dark_bat: {
     rate: 1 / 16, names: ['ヤミー', 'くらやみ', 'ノクト', 'バット'],
@@ -287,7 +287,7 @@ Object.assign(MONSTER_FRIENDS, {
     rate: 0, breedOnly: true, names: ['デモンナイト', 'くろきし', 'ゼクス', 'ヤミまる'],
     growth: { hp: 1.15, mp: 0.8, str: 1.35, def: 1.2, agi: 1.0, mag: 0.9, heal: 0.5 },
     learn: [[1, 'm_darkslash'], [4, 'chikaratame'], [8, 'm_glare'], [12, 'ms_soul'], [16, 'tamashii'], [24, 'sm_jigo']],
-    note: '闇のよろいをまとった騎士。剣のうでが立つ。',
+    note: '闇のよろいをまとった騎士。剣の腕が立つ。',
   },
   chibi_treant: {
     rate: 0, breedOnly: true, names: ['もりっこ', 'きのめ', 'トレン', 'みどり'],
@@ -381,7 +381,7 @@ for (const [sp, g] of Object.entries(GEAR)) if (MONSTER_FRIENDS[sp]) MONSTER_FRI
 // （はじめての 魔物の 仲間・魔物使いや モンスターマスターが いる ときは、ここより なりやすい。world/party.js の rollBefriend）
 export const JOIN_TIERS = [
   { min: 1 / 12, level: 4, text: '仲間になりやすい' },
-  { min: 1 / 18, level: 3, text: 'ときどき仲間になる' },
+  { min: 1 / 18, level: 3, text: '時々仲間になる' },
   { min: 1 / 28, level: 2, text: 'なかなか仲間にならない' },
   { min: 0, level: 1, text: '滅多に仲間にならない' },
 ];

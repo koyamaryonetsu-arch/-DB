@@ -139,7 +139,7 @@ export function rivalNeedText(c, rv) {
   if (!ns) return '';
   const n = ns.n || 0;
   const have = n - rivalNeedLack(c, rv);
-  return `${ns.text || `${GEAR_SETS[ns.set]?.name || ''}を${n}つそろえると、ちょうせんできる`}（今は${have}/${n}）`;
+  return `${ns.text || `${GEAR_SETS[ns.set]?.name || ''}を${n}つそろえると、挑戦できる`}（今は${have}/${n}）`;
 }
 // ちょうせん できるか（前の 人に 勝って いて、じょうけんも ある）
 export const rivalReady = (c, rv, now = Date.now()) => !!rv && rivalOpen(c, rv.id) && !rivalNeedLack(c, rv) && rivalToday(rv, now); // G16班: 曜日

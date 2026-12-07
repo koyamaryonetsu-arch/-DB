@@ -35,7 +35,7 @@ const sum = (id) => Object.values(ITEMS[id].bonus || {}).reduce((a, v) => a + v,
 
 // ───────────── 宝の地図 ─────────────
 // 第74回 C: 上限 40 → 45（Lv41 から 第8章の 魔物・主の 倍率の 合わせ直し・だん14。test/tiers-r74.test.js）。ここは Lv40 までの きまりを 見る
-test('宝の地図: 上限 Lv40（洞窟の 魔物は Lv89 から・主は Lv93.5 まで）。ID・セーブ・洞窟が Lv40 まで つかえる', () => {
+test('宝の地図: 上限 Lv40（洞窟の 魔物は Lv89 から・主は Lv93.5 まで）。ID・セーブ・洞窟が Lv40 まで 使える', () => {
   assert.equal(TM_LV_MAX, 50); // 第80回 C: 45 → 50
   assert.equal(TM_C7_FROM, 36);
   assert.equal(enemyLvOf(40, 1), 89);
@@ -57,7 +57,7 @@ test('宝の地図: 上限 Lv40（洞窟の 魔物は Lv89 から・主は Lv93.
   assert.ok(Math.min(...late) >= 35 && Math.max(...late) <= 37, `Lv80: ${Math.min(...late)}〜${Math.max(...late)}`);
 });
 
-test('洞窟の 魔物: Lv36〜40 は 第7章（第1幕・第2幕）の ふつうの 魔物だけ。それぞれの 洞窟に 5しゅ', () => {
+test('洞窟の 魔物: Lv36〜40 は 第7章（第1幕・第2幕）の 普通の 魔物だけ。それぞれの 洞窟に 5しゅ', () => {
   const c7 = new Set([...C7_MINIONS, ...C7S_MINIONS]);
   const used = new Set();
   for (const th of THEME_KEYS) {
@@ -194,7 +194,7 @@ test('闘技場 ランク11 の ごほうび: ★5 の アクセ 1つ・限界�
   for (const [m, n] of R.first.mats) assert.equal(itemCount(c, m), n, m);
   const stones = itemCount(c, 'limit_stone');
   clearRewards(run, 11);
-  assert.equal(itemCount(c, 'ar_silver_north_star'), 1, 'はじめての 品は 1回だけ');
+  assert.equal(itemCount(c, 'ar_silver_north_star'), 1, '初めての 品は 1回だけ');
   assert.equal(c.gold, R.repeatGold);
   assert.equal(itemCount(c, 'limit_stone'), stones + 1);
 });
@@ -213,7 +213,7 @@ test('闘技場 ランク11 は 第7章クリアと ランク10 で 開く（そ
   assert.ok(rankOpen(11, flag, c).ok);
 });
 
-test('白銀の大王者の しかけ: こおっている 間は 炎 いがい 効きにくい・炎で とける（大吹雪も 止まる）・雪の子が また こおらせる', () => {
+test('白銀の大王者の しかけ: 凍っている 間は 炎 いがい 効きにくい・炎で とける（大吹雪も 止まる）・雪の子が また 凍らせる', () => {
   const me = newCharacter({ id: 'p1', name: 'ヒナ', job: 'warrior' });
   gainExp(me, expForLevel(80));
   fullHeal(me);
@@ -230,7 +230,7 @@ test('白銀の大王者の しかけ: こおっている 間は 炎 いがい �
   // 炎 いがいは cut ばい
   const e1 = ev();
   assert.equal(arenaDamage(b, p, king, 1000, { element: 'phys' }, e1), Math.round(1000 * conf.cut));
-  assert.ok(e1.lines.some((l) => l.includes('こおった体')), e1.lines.join(' / '));
+  assert.ok(e1.lines.some((l) => l.includes('凍った体')), e1.lines.join(' / '));
   assert.equal(arenaDamage(b, p, king, 1000, { element: 'ice' }, ev()), Math.round(1000 * conf.cut));
   // 雪の子は ふつう（しかけは 王者だけ）
   assert.equal(arenaDamage(b, p, kid, 1000, { element: 'phys' }, ev()), 1000);
@@ -252,7 +252,7 @@ test('白銀の大王者の しかけ: こおっている 間は 炎 いがい �
   assert.equal(arenaCond(b, king, 'arFrozen'), false);
   // 雪の子: とけた 王者を こおらせる
   assert.equal(arenaCond(b, kid, 'arKingThawed'), true);
-  assert.equal(arenaCond(b, king, 'arThawWait'), false, 'すぐには 自分で こおらない');
+  assert.equal(arenaCond(b, king, 'arThawWait'), false, 'すぐには 自分で 凍らない');
   const e4 = ev();
   assert.ok(arenaEffect(b, kid, ABILITIES.m_ar11_snow_breath, ABILITIES.m_ar11_snow_breath.effect, e4));
   assert.equal(king.arFrozen, true);

@@ -110,7 +110,7 @@ test('名前の 約束（10-4）: 決まった 戦い c9b_king・c9b_guard1〜3�
 });
 
 // ───────────── ふつうの 魔物 6しゅ ─────────────
-test('ふつうの 魔物 6しゅ: 仲間に なる・今の 素材・出る 表・ランク・今 ある 系統・Lv（明るい 所 98〜99・暗い 所 100・屋敷 99）・大ミミズは darkOnly', () => {
+test('普通の 魔物 6しゅ: 仲間に なる・今の 素材・出る 表・ランク・今 ある 系統・Lv（明るい 所 98〜99・暗い 所 100・屋敷 99）・大ミミズは darkOnly', () => {
   assert.equal(C9B_MINIONS.length, 6);
   const races = new Set(Object.values(MONSTERS).filter((m) => !m.boss && !String(m.name).includes('皿')).map((m) => m.race));
   const names = Object.entries(MONSTERS).filter(([id]) => !MONSTERS_C9B[id]).map(([, m]) => m.name);
@@ -139,7 +139,7 @@ test('ふつうの 魔物 6しゅ: 仲間に なる・今の 素材・出る 表
 });
 
 // ───────────── スピカの てらす ─────────────
-test('てらす: リーダーが c9_act1 を 持つと 出る・ほのかな光 4回で たまる・使うと 3回の 番の 間 明るい・大ミミズの「見えにくい」が 消える・オートは 使わない', () => {
+test('照らす: リーダーが c9_act1 を 持つと 出る・ほのかな光 4回で たまる・使うと 3回の 番の 間 明るい・大ミミズの「見えにくい」が 消える・オートは 使わない', () => {
   const off = battle({ enemies: [C9B_MIMIZU], flags: { [C9A.child]: true } });
   assert.ok(off.c9sp && !off.c9sp.teru, 'c9_act1 が ない ときは てらすは ない');
   const b = battle({ enemies: [C9B_MIMIZU], flags: { [C9A.child]: true, [C9B_ACT1]: true } });
@@ -160,7 +160,7 @@ test('てらす: リーダーが c9_act1 を 持つと 出る・ほのかな光 
   assert.ok(ev.c9bTeru);
   assert.equal(t.charge, 0, 'その 人の 番を 使って、たまりは 0 に');
   assert.equal(t.lit, 3);
-  assert.equal(c9bEva(b, a0, mz), 0, 'てらすと 見えにくいが 消える');
+  assert.equal(c9bEva(b, a0, mz), 0, '照らすと 見えにくいが 消える');
   assert.equal(c9bPub(mz).hide9, 0);
   // 3回の 番で 暗く もどる（てらした 番を ふくめて）
   for (let i = 0; i < 4 && t.lit > 0; i++) round(b);
@@ -176,7 +176,7 @@ test('大王: 3回 動くと 皿を じっと 見る（前触れに 皿の 名�
   const b = battle();
   const k = kingOf(b);
   assert.equal(dishesOf(b).length, 3);
-  assert.ok(b.c9sp && b.c9sp.teru, '大王の 戦いは スピカと てらすが かならず 出る');
+  assert.ok(b.c9sp && b.c9sp.teru, '大王の 戦いは スピカと 照らすが 必ず 出る');
   assert.ok(b.snapshot().spica.teru);
   // watch 回目で 見る（第101回 R1班: 4人は 3 → 2。人 1人ずつ べつの 手の 物さしで 合わせ直した。monsters-c9b.js の few.watch[3]）
   assert.equal(kingConf(k, b).watch, 2);
@@ -192,7 +192,7 @@ test('大王: 3回 動くと 皿を じっと 見る（前触れに 皿の 名�
   // 第92回 第2便（人が できる 動き）: 見てから 食べるまでに ふつうに 動く 回数（4人は 3回）
   assert.equal(k.c9k.wait, kingConf(k, b).wait);
   assert.equal(kingConf(k, b).wait, 3);
-  for (let i = 0; i < 3; i++) assert.notEqual(kingAct(b).tg, EAT, `${i + 1}回目は ふつう`);
+  for (let i = 0; i < 3; i++) assert.notEqual(kingAct(b).tg, EAT, `${i + 1}回目は 普通`);
   // 次の 番で 食べる
   const atk0 = k.atk, hp0 = (k.hp = Math.round(k.maxHp * 0.6));
   const e = kingAct(b);
@@ -252,7 +252,7 @@ test('大王: 食べる 前に 見て いる 皿を こわすと 食べられず
   assert.ok(r.stops >= 1, `止め ${r.stops}`);
 });
 
-test('大王: HPが 半分を 切ると 明かりを 食べて 真っ暗（見て いる 皿が 出ない）→ てらすで 3回の 番の 間 見える', () => withOld(OLD9, () => {
+test('大王: HPが 半分を 切ると 明かりを 食べて 真っ暗（見て いる 皿が 出ない）→ 照らすで 3回の 番の 間 見える', () => withOld(OLD9, () => {
   const b = battle();
   const k = kingOf(b);
   k.c9k.jumpLeft = 99;
@@ -272,7 +272,7 @@ test('大王: HPが 半分を 切ると 明かりを 食べて 真っ暗（見�
   // てらす
   b.c9sp.teru.charge = TERU_MAX;
   const ev = act(b, b.allies[0], { type: 'ability', id: TERU });
-  assert.equal(ev.c9bTeru.watch, k.c9k.watch, 'てらすと 見て いる 皿が わかる');
+  assert.equal(ev.c9bTeru.watch, k.c9k.watch, '照らすと 見て いる 皿が 分かる');
   assert.equal(kingVisible(b), true);
   assert.equal(c9bPub(k).kWatch, k.c9k.watch);
   assert.equal(c9bPub(k).kLit, 1);
@@ -307,7 +307,7 @@ test('大王: 大ジャンプ（前触れ → 次の 番に 全体へ 大きな 
   void j;
 });
 
-test('大王: 食料庫の はこ 1つに つき はじめの 皿が 1つ へる（3つで 皿なし）・あとで もぐら兵が 持って くる', () => {
+test('大王: 食料庫の はこ 1つに つき 初めの 皿が 1つ へる（3つで 皿なし）・後で もぐら兵が 持って くる', () => {
   for (const n of [0, 1, 2, 3]) {
     const flags = Object.fromEntries(C9B_BOXES.slice(0, n).map((f) => [f, true]));
     const b = battle({ flags });
@@ -324,7 +324,7 @@ test('大王: 食料庫の はこ 1つに つき はじめの 皿が 1つ へる
   assert.equal(aliveDishes(b).length, 3);
 });
 
-test('大王: たおれずに、HP 1 で おなかを 鳴らして すわりこむ（勝ち。経験値・落とし物は ふつう）', () => {
+test('大王: 倒れずに、HP 1 で おなかを 鳴らして 座りこむ（勝ち。経験値・落とし物は 普通）', () => {
   const b = battle();
   const k = kingOf(b);
   const a = b.allies[0];
@@ -407,7 +407,7 @@ test('自動の 仲間: 酒場の 人は 見えて いる 皿を 3回に 1回 �
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 知って いる 人は 勝てる（えらぶのに 5びょう でも）・完全オートは 勝てない（大王。少しの 回数）', { timeout: 1500000 }, () => {
+test('強さ: 知って いる 人は 勝てる（選ぶのに 5びょう でも）・完全オートは 勝てない（大王。少しの 回数）', { timeout: 1500000 }, () => {
   // 第101回 R1班 2便: 人が えらぶ 間 ずっと 待つ 形（b.tellAll）に して 表を 合わせ直した ので、新しい 物さし（legacy なし）で 見る。
   //   前の 物さし（1つの 手）では 合体技が 出すぎて 勝つまで 3分 くらいに なる（長さの きまりに 合わない）。知って いる 人 3/6 → 4/6・5秒 2/4 → 3/4
   const know = [1, 2, 3, 4, 5, 6].map((s) => ch9Run('king', LV9.king, 'know', 9090 + s * 7919));
@@ -479,7 +479,7 @@ test('負けた 時の ヒント: 3つ（ぼんやり → はっきり）・言�
 });
 
 // ───────────── 絵 ─────────────
-test('絵: 新しい 絵は 2つの かき方（大ミミズ・もぐら兵）・3しゅは 色違い・大王は 2倍の こまかさ（すわる コマ）・皿 3つ・背景 2つ', () => {
+test('絵: 新しい 絵は 2つの かき方（大ミミズ・もぐら兵）・3しゅは 色違い・大王は 2倍の こまかさ（座る コマ）・皿 3つ・背景 2つ', () => {
   const fresh = C9B_MINIONS.filter((sp) => MONSTER_ART[sp] && !MONSTER_ART[sp].base && !MONSTER_ART[sp].tint);
   assert.deepEqual(fresh, [C9B_MIMIZU, ...C9B_HALL_MON], '新しい 絵は 3しゅまで');
   for (const [sp, base] of Object.entries(C9B_RECOLOR_BASE)) {
@@ -503,9 +503,9 @@ test('絵: 新しい 絵は 2つの かき方（大ミミズ・もぐら兵）�
 });
 
 // ───────────── がめん ─────────────
-test('がめん: てらすの たまりぐあい・コマンド「スピカ：てらす」（一番 上）・大王と 皿の しるし・真っ暗・バナー・えんしゅつ', () => {
+test('がめん: 照らすの たまりぐあい・コマンド「スピカ：照らす」（一番 上）・大王と 皿の しるし・真っ暗・バナー・えんしゅつ', () => {
   for (const id of C9B_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
-  assert.equal(teruText({ charge: 2, max: 4 }), 'てらす ◆◆◇◇');
+  assert.equal(teruText({ charge: 2, max: 4 }), '照らす ◆◆◇◇');
   assert.equal(teruText({ charge: 4, max: 4 }), 'てらす OK');
   // コマンド: たまって いて、役に 立つ（まっ暗・見えにくい）とき だけ
   const me = { id: 'a0', abilities: [TERU] };
@@ -539,16 +539,16 @@ test('がめん: てらすの たまりぐあい・コマンド「スピカ：�
   c9bPresent(scene, { c9kJumpUp: {} });
   c9bPresent(scene, { c9kDown: {} });
   assert.ok(banners.some((t) => t.includes('にく')));
-  assert.ok(banners.some((t) => t.includes('てらし')));
+  assert.ok(banners.some((t) => t.includes('照らし')));
   assert.ok(banners.some((t) => t.includes('しょんぼり')));
   assert.ok(banners.some((t) => t.includes('防御')));
-  assert.ok(banners.some((t) => t.includes('すわりこんだ')));
+  assert.ok(banners.some((t) => t.includes('座りこんだ')));
   // えんしゅつ: 技の anim は ぜんぶ ある（battlefx-c8c.js から とどく）・大きく 出す 技・味方の まど・音
   const fx = new Proxy({}, { get: () => () => {} });
   const anims = [...new Set(Object.values(C9B_ABILITIES).map((a) => a.anim))];
   for (const a of anims) {
     assert.equal(playC9bFx(fx, a, [{ x: 100, y: 60 }, { x: 140, y: 70 }], null, {}), true, a);
-    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から とどく`);
+    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から 届く`);
   }
   for (const a of [...C9B_SCREEN_ANIMS, ...Object.keys(C9B_ALLY_FX), ...Object.keys(C9B_SFX)]) assert.ok(anims.includes(a), a);
   for (const [k, v] of Object.entries(C9B_ALLY_FX)) assert.equal(CH4_ALLY_FX[k], v, k);

@@ -20,7 +20,7 @@ test('宝の地図の ヒント: 8つの 方角と 歩数', () => {
   assert.equal(stepsText(43), 'およそ45歩');
 });
 
-test('宝の地図の ヒント: 目印（村・町・洞窟・湖・島）から 方角と 歩数で 場所が わかる', () => {
+test('宝の地図の ヒント: 目印（村・町・洞窟・湖・島）から 方角と 歩数で 場所が 分かる', () => {
   const ow = landmarks('overworld').map((o) => o.name);
   for (const n of ['ホシフル村', 'ルミナの町', 'なげきの洞窟の入り口', '鏡の湖']) assert.ok(ow.includes(n), n);
   assert.ok(!ow.includes('ミドリナ平原'), '地方の ほとんどを しめる 場所は 目印に しない');
@@ -34,7 +34,7 @@ test('宝の地図の ヒント: 目印（村・町・洞窟・湖・島）か�
       assert.ok(lines.length >= 2, `${map} ${spot.x},${spot.y}`);
       const marks = nearMarks(map, spot.x, spot.y, 2);
       assert.ok(lines[0].includes(marks[0].name), lines[0]);
-      assert.match(lines.join(''), /(北|南|東|西)へおよそ\d+歩|真ん中あたり|すぐそば/);
+      assert.match(lines.join(''), /(北|南|東|西)へおよそ\d+歩|真ん中辺り|すぐそば/);
       assert.match(lines[lines.length - 1], /宝がねむっているようだ/);
       for (const l of lines) assert.deepEqual(checkText(l), [], l);
       // 目じるしは 遠すぎない（いちばん 近い ものは 70歩より 近い）

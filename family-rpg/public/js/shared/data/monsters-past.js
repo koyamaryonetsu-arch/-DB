@@ -34,7 +34,7 @@ export const MONSTERS_PAST = {
     race: 'beast', size: 'm', flying: true, region: 6,
     resist: { wind: 1.35, fire: 1.1, light: 0.7, poison: 0.5, sleep: 0, confuse: 0.5 }, drops: { common: ['magic_water', 10], rare: ['seed_mag', 108] },
     actions: [{ w: 3, id: 'm6_am_amber' }, { w: 2, id: 'm6_am_wing', cond: 'notRecent:m6_am_wing' }, { w: 2, id: 'm6_am_dust', cond: 'notRecent:m6_am_dust' }, { w: 1, id: 'attack' }],
-    desc: 'こはく色のはねのガ。こはくの光をあびると、時が止まったように体がかたまる。りんぷんでねむらせることも。風がよく効く。',
+    desc: 'こはく色のはねのガ。こはくの光を浴びると、時が止まったように体が固まる。りんぷんでねむらせることも。風がよく効く。',
   },
   // 古木の子ども: 千年前の 森の 古い 木から 生まれた 木の 子。木の実で 仲間を 回復する
   elder_sprout: {
@@ -50,7 +50,7 @@ export const MONSTERS_PAST = {
     race: 'beast', size: 's', hit: 'bash', region: 6,
     resist: { ice: 1.3, wind: 0.8, poison: 0.7, sleep: 0.7, confuse: 0.4 }, drops: { common: ['herb', 4], rare: ['seed_agi', 108] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm6_th_kick' }, { w: 1, id: 'm6_th_hurry', cond: 'notRecent:m6_th_hurry' }, { w: 2, id: 'm6_th_bell', cond: 'notRecent:m6_th_bell' }],
-    desc: '首から大きな時計をさげた、白いうさぎ。「いそげ、いそげ」と、いつもあわてている。とても素早い。氷がよく効く。',
+    desc: '首から大きな時計をさげた、白いうさぎ。「急げ、急げ」と、いつもあわてている。とても素早い。氷がよく効く。',
   },
 
   // ── 時のほこら（砂と 砂時計。Lv56〜57）。どれも 氷が よく 効く（砂が こおって かたまる）──
@@ -76,7 +76,7 @@ export const MONSTERS_PAST = {
     race: 'material', size: 'l', hit: 'bash', region: 6,
     resist: { ice: 1.35, bolt: 0.7, fire: 0.8, wind: 0.7, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 108] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm6_sgl_fist' }, { w: 2, id: 'm6_sgl_pit', cond: 'notRecent:m6_sgl_pit' }, { w: 2, id: 'm6_sgl_mend', cond: ['hpBelow:0.5', 'notRecent:m6_sgl_mend'], limit: 2 }],
-    desc: '時のほこらを守る、砂でできた大きな番兵。すなじごくで足をとる。キズは、まわりの砂を集めてなおしてしまう。氷がよく効く。',
+    desc: '時のほこらを守る、砂でできた大きな番兵。すなじごくで足をとる。キズは、周りの砂を集めてなおしてしまう。氷がよく効く。',
   },
 
   // ── 時のいせき 1〜4階（からくりと いにしえの 番人。Lv58〜59）──
@@ -94,7 +94,7 @@ export const MONSTERS_PAST = {
     race: 'material', size: 'l', hit: 'slash', region: 6,
     resist: { blast: 1.35, bolt: 1.1, fire: 0.8, ice: 0.8, dark: 0.7, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['seed_def', 108] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm6_rsn_spear' }, { w: 2, id: 'm6_rsn_beam', cond: 'notRecent:m6_rsn_beam' }, { w: 1, id: 'm6_rsn_guard', cond: 'notRecent:m6_rsn_guard' }],
-    desc: '時の神殿を守る、石の番兵。千年前は、まだ作られたばかり。石のやりでつき、目から光をはなつ。爆発がよく効く。',
+    desc: '時の神殿を守る、石の番兵。千年前は、まだ作られたばかり。石のやりでつき、目から光を放つ。爆発がよく効く。',
   },
   // ふりこコウモリ: 時計の ふりこの ように 体を ゆらして とぶ コウモリ
   pendulum_bat: {
@@ -120,7 +120,7 @@ export const MONSTERS_PAST = {
     race: 'undead', size: 'm', flying: true, region: 6,
     resist: { light: 1.5, dark: 0, ice: 0.8, poison: 0, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 108] },
     actions: [{ w: 3, id: 'm6_rg_hand' }, { w: 3, id: 'm6_rg_rewind', cond: ['allyHurt', 'notRecent:m6_rg_rewind'] }, { w: 2, id: 'm6_rg_song', cond: 'notRecent:m6_rg_song' }, { w: 1, id: 'attack' }],
-    desc: '時の流れにまよいこんだ、幽霊。仲間のキズを「もとにもどれ」で、まきもどしてなおしてしまう。先にたおそう。光がよく効く。',
+    desc: '時の流れに迷いこんだ、幽霊。仲間のキズを「もとにもどれ」で、まきもどしてなおしてしまう。先に倒そう。光がよく効く。',
   },
   // とけいグモ: 体が 時計の 文字ばんの クモ。秒針の 糸で 足を とめる
   clock_spider: {
@@ -148,7 +148,7 @@ export const MONSTERS_PAST = {
       { hpBelow: 0.5, msg: ['サンドクロックのガラスが、ぎらりと光った！', '攻撃力が上がった！'], buff: { atk: 1.12 } },
       { hpBelow: 0.2, msg: ['サンドクロックのガラスに、ひびが入った！', '守りが弱くなった！'], debuff: { def: 0.75 } },
     ],
-    desc: '影の時計師ゼンマイの家来。砂時計の体の魔物。動くたびに、中の砂が落ちていく。砂が落ちきると「大砂流」。そのときは身を守ろう。氷を当てると、砂がこおって上にもどる。前触れのときに氷を当てれば、大砂流を止められる。',
+    desc: '影の時計師ゼンマイの家来。砂時計の体の魔物。動くたびに、中の砂が落ちていく。砂が落ちきると「大砂流」。そのときは身を守ろう。氷を当てると、砂が凍って上にもどる。前触れのときに氷を当てれば、大砂流を止められる。',
   },
   // ── 時のいせきの 番人の間: ゼンマイの 番兵 ギアドン（Lv61）──
   // ch6.gear … まきもどし（every … 何回 動くと 時を おぼえるか・fastEvery … HPが fastAt より へった あと・wind … 覚えてから まきもどすまでの 回数・
@@ -167,9 +167,9 @@ export const MONSTERS_PAST = {
     phases: [
       { hpBelow: 0.6, msg: ['ギアドンの歯車が、はやく回り始めた！'], buff: { atk: 1.1 } },
       { hpBelow: 0.4, msg: ['ギアドン「…ジカン…モドス…！」', '（時を覚えるのが、はやくなった…！）'] },
-      { hpBelow: 0.2, msg: ['ギアドンの体から、ねじがはずれ始めた！', '守りが弱くなった！'], debuff: { def: 0.75 } },
+      { hpBelow: 0.2, msg: ['ギアドンの体から、ねじが外れ始めた！', '守りが弱くなった！'], debuff: { def: 0.75 } },
     ],
-    desc: '影の時計師ゼンマイの番兵。歯車とぜんまいの体。ときどき「時を覚える」と、しばらくして「まきもどし」で、キズがもとにもどってしまう。覚えている間に、雷の攻撃を2回当てると、むねの大歯車がこわれて止まる。大歯車をかかげたら、ギアプレスの前触れ。',
+    desc: '影の時計師ゼンマイの番兵。歯車とぜんまいの体。時々「時を覚える」と、しばらくして「まきもどし」で、キズがもとにもどってしまう。覚えている間に、雷の攻撃を2回当てると、胸の大歯車がこわれて止まる。大歯車をかかげたら、ギアプレスの前触れ。',
   },
 };
 

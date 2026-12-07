@@ -1044,7 +1044,7 @@ export class Battle {
         ev.lines.push(cast(a.cast || `{a}は${a.name}を使った！`, firstTarget));
         this.pushCoverMsg(ev);
         if (isSpell && this.noSpells) {
-          ev.lines.push('しかし呪文の力が、すいこまれてしまった！');
+          ev.lines.push('しかし呪文の力が、吸い込まれてしまった！');
           ev.fx = { type: 'fizzle', actor: c.id };
           break;
         }
@@ -1136,7 +1136,7 @@ export class Battle {
       if (d <= 0) return;
       c.hp -= d;
       (ev.results = ev.results || []).push({ id: c.id, dmg: d });
-      ev.lines.push(`${c.name}のうでが痛む…${d}のダメージを受けた！`);
+      ev.lines.push(`${c.name}の腕が痛む…${d}のダメージを受けた！`);
       ev.upd.push(c);
     }
   }
@@ -1486,7 +1486,7 @@ export class Battle {
           }
           const chance = (eff.chance ?? 0.7) * (t.resist?.destroy ?? 1) * Math.min(1, 0.6 + 0.4 * powMult);
           if (!this.rng.chance(chance)) {
-            ev.lines.push(fmtLine(eff.failMsg || 'しかし{t}は、破壊の力をはねかえした！', c, t));
+            ev.lines.push(fmtLine(eff.failMsg || 'しかし{t}は、破壊の力を跳ね返した！', c, t));
             continue;
           }
           const d = t.hp;
@@ -1616,7 +1616,7 @@ export class Battle {
           if (!t.alive) continue;
           const amt = this.healAmountOf(c, eff, powMult * evMods(c, ev).healMul);
           t.regen = { amt: Math.max(amt, t.regen?.amt || 0), left: Math.max(times, t.regen?.left || 0) };
-          ev.lines.push(`${t.name}は、少しずつ回復する力につつまれた！`);
+          ev.lines.push(`${t.name}は、少しずつ回復する力に包まれた！`);
           ev.upd.push(t);
         }
         break;
@@ -1679,7 +1679,7 @@ export class Battle {
           ev.lines.push('しかしMPが足りず、何も起こらなかった…');
           break;
         }
-        ev.lines.push(`${c.name}は、のこりのMPを全て解き放った！`);
+        ev.lines.push(`${c.name}は、残りのMPを全て解き放った！`);
         for (const t of targets) {
           if (!t.alive) continue;
           const d = Math.max(1, Math.round(used * (eff.mult || 3) * Math.min(1.2, powMult) * this.rng.float(0.95, 1.05) * (t.metal ? 0 : 1)));
@@ -1779,7 +1779,7 @@ export class Battle {
         if (eff.chant) {
           c.chant = { need: Math.max(1, Math.round(c.maxHp * eff.chant)), dmg: 0 };
           ev.fx.chant = true;
-          ev.lines.push(`（${c.name}に大きなダメージをあたえれば、呪文を止められそうだ…！）`);
+          ev.lines.push(`（${c.name}に大きなダメージを与えれば、呪文を止められそうだ…！）`);
           ev.upd.push(c);
         }
         // このターンの のこりの こうどうは とりやめ（みんなが そなえる じかんを つくる）。
@@ -2110,7 +2110,7 @@ export class Battle {
       }
     }
     if (dmg <= 0) {
-      ev.lines.push(t.side === 'enemy' ? `ミス！${t.name}にダメージをあたえられない！` : `ミス！${t.name}はダメージを受けない！`);
+      ev.lines.push(t.side === 'enemy' ? `ミス！${t.name}にダメージを与えられない！` : `ミス！${t.name}はダメージを受けない！`);
       ev.results.push({ id: t.id, dmg: 0 });
       return;
     }
@@ -2196,7 +2196,7 @@ export class Battle {
       t.status = {};
       return [`${t.name}を倒した…と思ったら、包帯をまき直して起き上がった！`];
     }
-    const blocked = rv && (rv.not || []).includes(element) ? [`${t.name}のほうたいが、${element === 'fire' ? 'もえつきた' : 'くずれさった'}！`] : [];
+    const blocked = rv && (rv.not || []).includes(element) ? [`${t.name}の包帯が、${element === 'fire' ? 'もえつきた' : 'くずれさった'}！`] : [];
     t.alive = false;
     t.hp = 0;
     t.ready = false;
@@ -2234,7 +2234,7 @@ export class Battle {
     if (!t.alive) return;
     // 地われ・のみこまれ の 間は 回復が とどかない（battle-earth.js）
     if (t.status.rift) {
-      ev.lines.push(`${t.name}には、回復がとどかない！`);
+      ev.lines.push(`${t.name}には、回復が届かない！`);
       return;
     }
     const [mn, mx] = eff.base;
@@ -2578,7 +2578,7 @@ export class Battle {
     ev.lines.push(`${c.name}は剣に${sp.name}を宿らせた！`);
     ev.lines.push(`${name}！`);
     if (this.noSpells) {
-      ev.lines.push('しかし呪文の力が、すいこまれてしまった！');
+      ev.lines.push('しかし呪文の力が、吸い込まれてしまった！');
       return;
     }
     if (c.status.silence) {

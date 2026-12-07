@@ -55,7 +55,7 @@ test('レベルアップの まとめ: 1回の 戦いで 上がった ぶんを 
   assert.equal(resultKind(g.lines[1]), 'learn');
 });
 
-test('結果の まど: 1画面に 全部。出て すぐの タップは むし。そのあと 1回の タップで とじる', () => {
+test('結果の 窓: 1画面に 全部。出て すぐの タップは むし。そのあと 1回の タップで 閉じる', () => {
   const lines = ['魔物たちをやっつけた！', 'パパは12ポイントの経験値をかくとく！', 'パパ　Lv4→6！　HP+9　力+4', '覚えた：ホイミ', 'ミーナ　Lv2→3！　回復+2', 'パパはやくそうを手に入れた！'];
   const now = 1000;
   const sh = new ResultSheet(lines, now);
@@ -66,11 +66,11 @@ test('結果の まど: 1画面に 全部。出て すぐの タップは むし
   assert.equal(sh.tap(now + 10), null);
   assert.equal(sh.tap(now + OPEN_GUARD_MS - 1), null);
   assert.ok(sh.waitLeft(now) > 0);
-  assert.deepEqual(sh.tap(now + OPEN_GUARD_MS), { close: true }, '1回で とじる');
+  assert.deepEqual(sh.tap(now + OPEN_GUARD_MS), { close: true }, '1回で 閉じる');
   assert.equal(sh.tap(now + OPEN_GUARD_MS + 10), null, 'もう とじた');
 });
 
-test('結果の まど: 行が ない ときは すぐ とじられる', () => {
+test('結果の 窓: 行が ない ときは すぐ とじられる', () => {
   const sh = new ResultSheet([], 0);
   assert.deepEqual(sh.tap(0), { close: true });
 });
@@ -109,7 +109,7 @@ async function family() {
   return { world, papa, kid };
 }
 
-test('サーバー: 結果を 読んでいる あいだは まきこまれない。読みおわると すこし だけ むてき', { timeout: 60000 }, async () => {
+test('サーバー: 結果を 読んでいる 間は 巻き込まれない。読みおわると 少し だけ むてき', { timeout: 60000 }, async () => {
   const { world, papa, kid } = await family();
   kid.keepResult = true;
   kid.s.x = FIELD.x + 1;
@@ -122,7 +122,7 @@ test('サーバー: 結果を 読んでいる あいだは まきこまれない
   assert.ok(end && end.lines.length > 0, '結果の 行が ある');
   // ユイは まだ まどを とじていない
   assert.ok(kid.s.reading && readingResult(kid.s));
-  assert.ok(kid.s.invuln > 3000, 'ふつうの 3秒より ながく まもられる');
+  assert.ok(kid.s.invuln > 3000, '普通の 3秒より 長く 守られる');
   // しばらく たっても まもられている（サーバーは まつ けど、パパは あそべる）
   await tickN(world, 100, 50);
   assert.ok(readingResult(kid.s));

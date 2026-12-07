@@ -53,7 +53,7 @@ test('職業データ: 上級職は 基本職 2つ（新しい 職業は 1つの
   assert.ok(JOBS.dragon_knight && JOBS.archmage && JOBS.hero, '竜の騎士・大魔道士・勇者');
 });
 
-test('職業レベルは かった たたかいの かずで あがる（さいだい 10）', () => {
+test('職業レベルは かった 戦いの かずで あがる（さいだい 10）', () => {
   const c = newCharacter({ id: 'a', name: 'a', job: 'warrior' });
   assert.equal(c.jobs.warrior.lv, 1);
   const ups = gainJobBattles(c, jobBattlesForLevel(2));
@@ -64,7 +64,7 @@ test('職業レベルは かった たたかいの かずで あがる（さい�
   assert.equal(gainJobBattles(c, 5).length, 0, 'マスターした あとは あがらない');
 });
 
-test('ワンパンチで おわった たたかいは しゅぎょうが 半分（ほかは まるごと 1回ぶん）', () => {
+test('ワンパンチで 終わった 戦いは しゅぎょうが 半分（ほかは まるごと 1回ぶん）', () => {
   assert.equal(jobTrainMult(true), 0.5, 'ワンパンチは 半分');
   assert.equal(jobTrainMult(false), 1, 'ほかは 1回ぶん');
   // 半分ずつでも たまって レベルが 上がる
@@ -102,7 +102,7 @@ test('掛け合わせ技は もとの 職業を あわせもつ 上級職以上 
   master(c, 'mage', 'priest', 'warrior');
   c.hirameki = ['medoro', 'kaen_senpu', 'mahouken'];
   assert.ok(learnedAbilities(c).includes('medoro'), 'ひらめいた メドロ');
-  assert.equal(comboAllowed(c, 'medoro'), false, '魔法使いの ままでは つかえない');
+  assert.equal(comboAllowed(c, 'medoro'), false, '魔法使いの ままでは 使えない');
   assert.equal(comboAllowed(c, 'kaen_senpu'), false);
   changeJob(c, 'sage');
   assert.equal(comboAllowed(c, 'medoro'), true, '賢者なら メドロ');
@@ -120,7 +120,7 @@ test('掛け合わせ技は もとの 職業を あわせもつ 上級職以上 
   assert.equal(b.command(b.allies[0].id, { type: 'ability', id: 'medoro', target: b.enemies[0].id }, 's1').ok, false);
 });
 
-test('上級職は もとの 基本職の わざを ペナルティなしで つかえる', () => {
+test('上級職は もとの 基本職の わざを ペナルティなしで 使える', () => {
   const c = newCharacter({ id: 'a', name: 'a', job: 'warrior' });
   master(c, 'warrior', 'monk');
   changeJob(c, 'battlemaster');
@@ -149,7 +149,7 @@ test('ワールド: ログインしていない 家族の キャラも よみこ
   assert.deepEqual(world.data.characters.fam1.jobs.mage, { lv: 8, b: jobBattlesForLevel(8) });
 });
 
-test('ワールド: かった たたかいで 職業レベルが すすむ。ワンパンチで おわると 半分（てきの レベルは 見ない）', { timeout: 60000 }, async () => {
+test('ワールド: かった 戦いで 職業レベルが 進む。ワンパンチで 終わると 半分（てきの レベルは 見ない）', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(21), rateLimit: false });
   const bot = new Bot(world, 'ソラ');
   await bot.login();
@@ -182,7 +182,7 @@ test('ワールド: かった たたかいで 職業レベルが すすむ。ワ
   let f = await fight(['pururin', 'pururin']);
   assert.equal(f.r.outcome, 'win');
   assert.equal(f.acts, 2);
-  assert.equal(c.jobs.warrior.b, b0 + 1, '2回 こうどうした たたかいは 1回ぶん');
+  assert.equal(c.jobs.warrior.b, b0 + 1, '2回 こうどうした 戦いは 1回ぶん');
   assert.ok(!f.r.lines.some((l) => l.includes('半分しか進まなかった')));
   // ワンパンチ（1回めの 攻撃で おわった）は 半分
   b0 = c.jobs.warrior.b;
@@ -193,7 +193,7 @@ test('ワールド: かった たたかいで 職業レベルが すすむ。ワ
   assert.ok(f.r.lines.some((l) => l.includes('一撃で終わったので、職業の修行は半分')));
 });
 
-test('上級職・超級職・新しい 基本職の わざは 全部 たたかいで つかえる（エラーが でない）', () => {
+test('上級職・超級職・新しい 基本職の わざは 全部 戦いで 使える（エラーが でない）', () => {
   const ids = [...JOB_ORDER.slice(5), ...ADVANCED_ORDER, ...SUPER_ORDER];
   let used = 0;
   for (const jid of ids) {
@@ -235,5 +235,5 @@ test('上級職・超級職・新しい 基本職の わざは 全部 たたか�
       used++;
     }
   }
-  assert.ok(used >= 150, `つかった わざ ${used}`);
+  assert.ok(used >= 150, `使った わざ ${used}`);
 });

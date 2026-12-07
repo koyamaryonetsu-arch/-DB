@@ -36,9 +36,9 @@ export const MONSTERS_ROAD = {
     name: 'ひなたの星ひつじ', lv: 61, hp: 1880, mp: 100, str: 262, def: 214, agi: 92, mag: 160, exp: 1800, gold: 780,
     race: 'beast', size: 'l', hit: 'bash', region: 6,
     resist: { dark: 1.3, light: 0.6, fire: 0.8, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 108] },
-    c6tod: { when: 'day', buff: { atk: 1.15, def: 1.25 }, msg: 'お日様の光をあびて、ひなたの星ひつじの金の毛が、ふわりとかがやいた！' },
+    c6tod: { when: 'day', buff: { atk: 1.15, def: 1.25 }, msg: 'お日様の光を浴びて、ひなたの星ひつじの金の毛が、ふわりとかがやいた！' },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm6_sr_horn' }, { w: 2, id: 'm6_sr_rush', cond: 'notRecent:m6_sr_rush' }, { w: 2, id: 'm6_sr_wool', cond: ['allyHurt', 'notRecent:m6_sr_wool'] }],
-    desc: '金色の毛の、大きなひつじ。昼はお日様の光で、毛がかたくなる。キズはひだまりの毛でなおす。闇がよく効く。',
+    desc: '金色の毛の、大きなひつじ。昼はお日様の光で、毛がかたくなる。キズはひだまりの毛で治す。闇がよく効く。',
   },
   // 星くずモグラ: 空から 落ちた 星くずを ほる モグラ
   dust_mole: {
@@ -54,7 +54,7 @@ export const MONSTERS_ROAD = {
     race: 'spirit', size: 's', flying: true, region: 6,
     resist: { blast: 1.35, ice: 0.7, dark: 0.7, poison: 0, sleep: 0.4, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 108] },
     actions: [{ w: 3, id: 'm6_ww_flash' }, { w: 2, id: 'm6_ww_warp', cond: 'notRecent:m6_ww_warp' }, { w: 2, id: 'm6_ww_haste', cond: 'notRecent:m6_ww_haste' }, { w: 1, id: 'attack' }],
-    desc: '時のゆがみから生まれた精。すがたが、ぐにゃりとゆらいで見える。みんなの動きをおそくする。爆発がよく効く。',
+    desc: '時のゆがみから生まれた精。姿が、ぐにゃりとゆらいで見える。みんなの動きをおそくする。爆発がよく効く。',
   },
 
   // ── 星めぐりの古道 5〜8階（星座と 時の ゆがみ。Lv63〜64）──
@@ -63,18 +63,18 @@ export const MONSTERS_ROAD = {
     name: '星座ガニ', lv: 63, hp: 2080, mp: 100, str: 284, def: 232, agi: 84, mag: 160, exp: 1880, gold: 800,
     race: 'beast', size: 'l', hit: 'claw', region: 6,
     resist: { bolt: 1.35, ice: 0.8, fire: 0.8, poison: 0.4, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 120] },
-    c6tod: { when: 'day', buff: { def: 1.25 }, msg: 'お日様の光をあびて、星座ガニのこうらが、ぎらりと光った！' },
+    c6tod: { when: 'day', buff: { def: 1.25 }, msg: 'お日様の光を浴びて、星座ガニのこうらが、ぎらりと光った！' },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm6_cb_pinch' }, { w: 2, id: 'm6_cb_foam', cond: 'notRecent:m6_cb_foam' }, { w: 1, id: 'm6_cb_shell', cond: 'notRecent:m6_cb_shell' }],
     desc: 'こうらに星座の模様がある、大きなカニ。昼は、こうらがとてもかたくなる。雷がよく効く。',
   },
   // 時わすれフクロウ: 夜の 古道の 見はり番。目を 見ると 時を わすれる
   toki_owl: {
-    name: '時わすれフクロウ', lv: 63, hp: 1560, mp: 160, str: 244, def: 176, agi: 150, mag: 240, exp: 1840, gold: 790,
+    name: '時忘れフクロウ', lv: 63, hp: 1560, mp: 160, str: 244, def: 176, agi: 150, mag: 240, exp: 1840, gold: 790,
     race: 'beast', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { fire: 1.3, wind: 0.7, dark: 0.7, poison: 0.5, sleep: 0, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 108] },
-    c6tod: { when: 'night', buff: { atk: 1.2, agi: 1.2 }, msg: '夜空の星座が光って、時わすれフクロウの目が、金色にかがやいた！' },
+    c6tod: { when: 'night', buff: { atk: 1.2, agi: 1.2 }, msg: '夜空の星座が光って、時忘れフクロウの目が、金色にかがやいた！' },
     actions: [{ w: 3, id: 'm6_no_talon' }, { w: 2, id: 'm6_no_eye', cond: 'notRecent:m6_no_eye' }, { w: 2, id: 'm6_no_song', cond: 'notRecent:m6_no_song' }, { w: 2, id: 'attack' }],
-    desc: '夜の古道を見張る、大きなフクロウ。その目を見ると、時をわすれてねむってしまう。夜は強い。炎がよく効く。',
+    desc: '夜の古道を見張る、大きなフクロウ。その目を見ると、時を忘れてねむってしまう。夜は強い。炎がよく効く。',
   },
   // ふたご星の精: 光の 顔と 闇の 顔を もつ、ふたごの 星の 精
   twin_star: {
@@ -82,7 +82,7 @@ export const MONSTERS_ROAD = {
     race: 'spirit', size: 'm', flying: true, region: 6,
     resist: { ice: 1.35, light: 0.7, dark: 0.7, poison: 0, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 108] },
     actions: [{ w: 3, id: 'm6_ts_twin' }, { w: 2, id: 'm6_ts_spark', cond: 'notRecent:m6_ts_spark' }, { w: 2, id: 'm6_ts_swap', cond: ['allyHurt', 'notRecent:m6_ts_swap'] }, { w: 1, id: 'attack' }],
-    desc: '光の顔と闇の顔をもつ、双子の星の精。2つの光をいっしょにうつ。仲間のキズもなおす。氷がよく効く。',
+    desc: '光の顔と闇の顔をもつ、双子の星の精。2つの光を一緒にうつ。仲間のキズも治す。氷がよく効く。',
   },
   // 星くずドラゴン: 星くずを 食べて 大きく なった 小さな 竜
   dust_drake: {
@@ -107,7 +107,7 @@ export const MONSTERS_ROAD = {
       { w: 2, id: 'm6_se_dust', cond: 'notRecent:m6_se_dust' }, { w: 2, id: 'm6_se_cry', cond: 'notRecent:m6_se_cry' },
     ],
     phases: [
-      { hpBelow: 0.5, msg: ['星くいのよる鳥のはねが、夜の色にそまった！', '攻撃力が上がった！'], buff: { atk: 1.1 } },
+      { hpBelow: 0.5, msg: ['星くいのよる鳥のはねが、夜の色に染まった！', '攻撃力が上がった！'], buff: { atk: 1.1 } },
       { hpBelow: 0.2, msg: ['星くいのよる鳥のはねが、ばらばらとぬけおちた！', '守りが弱くなった！'], debuff: { def: 0.75 } },
     ],
     desc: '影の時計師ゼンマイの家来。星の道しるべを食べてしまう、夜の大きな鳥。星をねらっている間に光を当てると、目がくらんで食べそこねる。星がなくなると、よぞらのはばたき。そのときは身を守ろう。',

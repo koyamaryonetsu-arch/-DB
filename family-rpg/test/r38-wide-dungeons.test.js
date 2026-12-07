@@ -58,7 +58,7 @@ function reach(id, start, flags) {
 const near = (r, p) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => r(p.x + dx, p.y + dy));
 const cell = (p) => [Math.floor(p.x), Math.floor(p.y)];
 
-test('広さ: どの 階も 歩ける マスが 前の 1.5倍 以上 2.2倍 いか。魔物の 数は 少し ふえた（休み所・ボスの 階の きまりは そのまま）', () => {
+test('広さ: どの 階も 歩ける マスが 前の 1.5倍 以上 2.2倍 いか。魔物の 数は 少し 増えた（休み所・ボスの 階の 決まりは そのまま）', () => {
   for (const [kind, n, id] of FLOORS) {
     const m = MAPS[id];
     const now = walkable(m), old = OLD_WALK[kind][n - 1];
@@ -72,12 +72,12 @@ test('広さ: どの 階も 歩ける マスが 前の 1.5倍 以上 2.2倍 い�
   }
 });
 
-test('脇道の 宝箱: 階ごとに 1〜3こ ふえた。id は かさならない・ゆかの 上・しかけを といた 世界で 手が とどく', () => {
+test('脇道の 宝箱: 階ごとに 1〜3こ 増えた。id は 重ならない・ゆかの 上・しかけを といた 世界で 手が 届く', () => {
   const ids = new Set();
   for (const [kind, n, id] of FLOORS) {
     const m = MAPS[id];
     for (const ch of m.chests) {
-      assert.ok(!ids.has(ch.id), `${ch.id} かさならない`);
+      assert.ok(!ids.has(ch.id), `${ch.id} 重ならない`);
       ids.add(ch.id);
       assert.ok(!isBlocked(m, ch.x, ch.y, () => false), `${ch.id}: ゆかの 上`);
       assert.ok(ch.gold > 0 || ch.item, ch.id);
@@ -143,7 +143,7 @@ test('古い セーブ（版 lv の ない 場所）: 広げた 階の 中なら
   }
 });
 
-test('古い セーブで ログイン: 神殿 5階・塔 3階・迷宮 4階の 中から はじまる 人は その 階の 着く 所から（家族サーバー・一人で遊ぶサイト どちらも）', async () => {
+test('古い セーブで ログイン: 神殿 5階・塔 3階・迷宮 4階の 中から 始まる 人は その 階の 着く 所から（家族サーバー・一人で遊ぶサイト どちらも）', async () => {
   for (const offline of [false, true]) {
     const world = new GameWorld({ offline, rng: makeRng(3801), rateLimit: false, checkPassword: () => true });
     const bot = new Bot(world, 'ソラ');
@@ -206,7 +206,7 @@ test('しなくても よい しかけ（神殿 4階）: 重さの 天秤で 宝
   assert.ok(c.flags[S.flag], 'つりあって 宝物庫の とびらが 開いた');
 });
 
-test('しなくても よい しかけ（迷宮 3階）: 2つ目の ランプ台で 南の 雪の 広場へ。光を うつしても いずみ・下りかいだん・かけらへ もどれる', () => {
+test('しなくても よい しかけ（迷宮 3階）: 2つ目の ランプ台で 南の 雪の 広場へ。光を うつしても 泉・下りかいだん・かけらへ もどれる', () => {
   const P = MEMORY_POS[MEMORY_REST], id = memoryMapId(MEMORY_REST), m = MAPS[id];
   const L2 = P.lamps[2];
   assert.ok(L2 && L2.path.length === 3 && !L2.keep);
@@ -215,14 +215,14 @@ test('しなくても よい しかけ（迷宮 3階）: 2つ目の ランプ台
   const start = cell(memoryArrive(MEMORY_REST));
   const r0 = reach(id, start, []);
   assert.ok(!near(r0, plaza), 'ランプ台2 が 光るまで 行けない');
-  assert.ok(near(r0, P.font) && r0(P.down.x, P.down.y), 'いずみと 下りかいだんは いつでも');
+  assert.ok(near(r0, P.font) && r0(P.down.x, P.down.y), '泉と 下りかいだんは いつでも');
   const r2 = reach(id, start, [LAMP(3, 2)]);
   assert.ok(near(r2, plaza), '影の 道で 雪の 広場へ');
   assert.ok(!near(r2, P.shard), 'ランプ台2 の 時は かけらの 道は ない');
   assert.ok(SCRIPTS.c5_mlamp_3_2);
 });
 
-test('脇道は しかけを こえない: 新しい へやを 通っても、しかけを とく 前に 先へ 行けない（塔・神殿・迷宮）', () => {
+test('脇道は しかけを 越えない: 新しい 部屋を 通っても、しかけを とく 前に 先へ 行けない（塔・神殿・迷宮）', () => {
   // 塔: しかけの ある 階は、しかけを といて いない 世界では 上りかいだんへ 行けない（2つ目の ゆかを 上げても かわらない）
   const optional = Object.values(LIFTS).filter((L) => L.optional).map((L) => L.flag);
   for (const n of [2, 5, 7, 8]) {

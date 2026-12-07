@@ -47,13 +47,13 @@ test('第65回: 効果の データ・ひく（部位ごと・レア度で 強�
     const a = rollFx(rng, ARMOR);
     assert.ok(GEAR_FX[a.k].slots.includes('armor'), a.k);
   }
-  assert.ok(seenK.size >= 10, 'いろいろな 効果が 出る');
+  assert.ok(seenK.size >= 10, '色々な 効果が 出る');
   // レア度が 高いほど 強い
   assert.ok(FX_RANGE[5][1] > FX_RANGE[2][1] && FX_RANGE[5][0] > FX_RANGE[2][0]);
   assert.ok(fxStars(SWORD) >= 2);
 });
 
-test('第65回: 同じ 効果は 値が 上がる・ちがう 効果は ふえる（限界突破で 2つ）・いっぱいなら えらぶ', () => {
+test('第65回: 同じ 効果は 値が 上がる・ちがう 効果は 増える（限界突破で 2つ）・いっぱいなら 選ぶ', () => {
   assert.deepEqual(mergeFx([{ k: 'chase', v: 3 }], { k: 'chase', v: 4 }, 1), { kind: 'up', list: [{ k: 'chase', v: 7 }] });
   assert.equal(mergeFx([{ k: 'chase', v: FX_VMAX }], { k: 'chase', v: 4 }, 1).list[0].v, FX_VMAX, '上限');
   assert.equal(mergeFx([{ k: 'chase', v: 3 }], { k: 'drain', v: 2 }, 1).kind, 'full');
@@ -65,7 +65,7 @@ test('第65回: 同じ 効果は 値が 上がる・ちがう 効果は ふえ�
   assert.equal(fxSlots({}, lim), 2, '★1 から 2つ');
 });
 
-test('第65回: 強さの まどに 足す 効果（攻撃力・HP・守り・会心・属性や 状態に 強い）', () => {
+test('第65回: 強さの 窓に 足す 効果（攻撃力・HP・守り・会心・属性や 状態に 強い）', () => {
   const c = newCharacter({ id: 'p2', name: 'ユイ', job: 'warrior' });
   c.equip = { ...c.equip, weapon: SWORD, armor: ARMOR };
   const before = computeStats(c);
@@ -116,7 +116,7 @@ test('第65回: 戦い: 属性の 力・キラー・追撃・吸収・毒の 刃
   assert.ok(fxPower('chase', 10).chance > fxPower('chase', 1).chance);
 });
 
-test('第65回: 第64回の 形は 値3で のこる・へんな ものは すてる', () => {
+test('第65回: 第64回の 形は 値3で 残る・へんな ものは すてる', () => {
   const c = { gearFx: { [SWORD]: 'chase', [ARMOR]: 'useHoimi', nai: 'chase' } };
   repairGearFx(c);
   assert.deepEqual(c.gearFx, { [SWORD]: [{ k: 'chase', v: 3 }], [ARMOR]: [{ k: 'regen', v: 3 }] });
@@ -151,7 +151,7 @@ test('第65回: サーバー: 同じ 素材で ランダムに つく・いっ�
     bot.send({ t: 'svc', kind: 'alchemy', action: 'enchant', who: 'self', slot: 'weapon' });
     if (res().fxChoose) chose = true;
   }
-  assert.ok(chose, 'ちがう 効果が 出て えらぶ');
+  assert.ok(chose, 'ちがう 効果が 出て 選ぶ');
   const before = JSON.stringify(c.gearFx[SWORD]);
   bot.send({ t: 'svc', kind: 'alchemy', action: 'enchantPick', replace: -1 });
   assert.equal(JSON.stringify(c.gearFx[SWORD]), before, '前の まま');

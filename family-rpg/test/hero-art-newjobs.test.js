@@ -128,7 +128,7 @@ test('新しい ぶき: それぞれ ちがう かたちで、4方向とも は�
   }
 });
 
-test('新しい ぶき: 知らない ぶきは これまでどおり 種類で きまり、名前で わかる 道具は その かたち', () => {
+test('新しい ぶき: 知らない ぶきは これまでどおり 種類で 決まり、名前で 分かる 道具は その かたち', () => {
   ITEMS.test_axe = { name: 'ためしのオノ', type: 'weapon', cat: 'axe', rank: 2 };
   ITEMS.test_staff = { name: 'ためしのつえ', type: 'weapon', cat: 'staff', rank: 3 };
   ITEMS.test_pan = { name: '銀のフライパン', type: 'weapon', cat: 'axe', rank: 3 };

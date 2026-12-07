@@ -12,7 +12,7 @@ export const HIRA_R82B_ABILITIES = {
   hi_raijin_tsuki: sk('raijin_sword', {
     name: '雷神づき', kana: 'らいじんづき', mp: 9, target: 'enemy',
     effect: { type: 'phys', mult: 2.6, element: 'bolt', yb: 'fix', ignoreDef: 0.15 },
-    desc: '雷をまとって、稲妻のように敵1体をまっすぐつく。雷のダメージ。守りの固い敵にも少し効く。', cast: '{a}の雷神づき！', anim: 'r82b_bolt',
+    desc: '雷をまとって、稲妻のように敵1体を真っ直ぐつく。雷のダメージ。守りの固い敵にも少し効く。', cast: '{a}の雷神づき！', anim: 'r82b_bolt',
   }),
   // ヤイバ: 雷光斬りと せんぷう剣を 1つに
   hi_raikou_senpu: sk('yaiba', {
@@ -24,13 +24,13 @@ export const HIRA_R82B_ABILITIES = {
   hi_ryujin_kourin: sk('ryujin_samurai', {
     name: '竜神こうりん', kana: 'りゅうじんこうりん', mp: 24, target: 'enemies',
     effect: { type: 'phys', mult: 1.9, element: 'light', yb: 'fix' },
-    desc: '空から竜神の光がおりてきて、敵全体を切る。光の大ダメージ。', cast: '{a}「竜神よ、おりてこい！」', anim: 'r82b_slash',
+    desc: '空から竜神の光が降りてきて、敵全体を切る。光の大ダメージ。', cast: '{a}「竜神よ、降りてこい！」', anim: 'r82b_slash',
   }),
   // 竜神けんのサムライ: 大きな トラに のって、小ぞうの ころの「めん！」
   hi_tora_men: sk('ryujin_samurai', {
     name: 'トラにのってめん！', kana: 'とらにのってめん', mp: 20, target: 'enemy',
     effect: { type: 'phys', mult: 3.6, critBonus: 0.1, yb: 'tama' },
-    desc: '大きなトラにとびのって、いきおいよく敵1体の頭を打つ。今の玉の属性の大ダメージ。会心も出やすい。', cast: '{a}は大きなトラにとびのった！「めーーん！」', anim: 'r82b_slash',
+    desc: '大きなトラにとびのって、勢いよく敵1体の頭を打つ。今の玉の属性の大ダメージ。会心も出やすい。', cast: '{a}は大きなトラにとびのった！「めーーん！」', anim: 'r82b_slash',
   }),
 };
 

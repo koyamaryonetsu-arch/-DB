@@ -104,7 +104,7 @@ test('名前の 約束（13-6）: フラグ・レバー・おまけ・マップ�
 });
 
 // ───────────── ふつうの 魔物 ─────────────
-test('ふつうの 魔物 8しゅ: 赤 4しゅ Lv105〜106・緑 4しゅ Lv106〜107・仲間に なる・今の 素材・今 ある 系統・ランク・出る 表', () => {
+test('普通の 魔物 8しゅ: 赤 4しゅ Lv105〜106・緑 4しゅ Lv106〜107・仲間に なる・今の 素材・今 ある 系統・ランク・出る 表', () => {
   assert.equal(C10R_MON.length, 4);
   assert.equal(C10G_MON.length, 4);
   const races = new Set(Object.entries(MONSTERS).filter(([id]) => !MONSTERS_C10A[id]).map(([, m]) => m.race));
@@ -142,7 +142,7 @@ test('ふつうの 魔物 8しゅ: 赤 4しゅ Lv105〜106・緑 4しゅ Lv106�
   for (const t of Object.keys(ZONE_BG_C10A)) assert.equal(ZONE_BG[t], ZONE_BG_C10A[t]);
 });
 
-test('ふつうの 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 90秒 いない（赤 2つ・緑 2つの 表）', { timeout: 600000 }, () => {
+test('普通の 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 90秒 いない（赤 2つ・緑 2つの 表）', { timeout: 600000 }, () => {
   for (const t of Object.keys(ENCOUNTERS_C10A)) {
     const r = tableLength(t, 12);
     assert.equal(r.win, 1, t);
@@ -151,7 +151,7 @@ test('ふつうの 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの
 });
 
 // ───────────── スピカの ごほうび ─────────────
-test('スピカの ごほうび: 赤の 音（c10_note_re）で ほのかな光 6% → 9%・緑の 音（c10_note_fa）で てらすが 4回 → 3回・新しい コマンドは ない', () => {
+test('スピカの ごほうび: 赤の 音（c10_note_re）で ほのかな光 6% → 9%・緑の 音（c10_note_fa）で 照らすが 4回 → 3回・新しい コマンドは ない', () => {
   const plain = battle({ enemies: ['c10r_lizard'] });
   assert.equal(teruOf(plain).max, TERU_MAX);
   const re = battle({ enemies: ['c10r_lizard'], flags: { c9_child: true, c9_act1: true, c9_song1: true, c10_note_re: true } });
@@ -229,7 +229,7 @@ test('タマゴン: あつさ（攻撃・特技・じゅもん ＋1・強い 技
 }));
 const c10aPubAlly = (a) => ({ heat10: a.c10heat, kabi10: a.c10kabi });
 
-test('タマゴン: メカの あつさ（動く たびに ＋1・炎 ＋1・氷 −1）・6 で オーバーヒート（次の 番は 止まる・受ける ダメージ 1.5倍・0 に）・冷却水・ドリルの 全体攻撃（前触れ → b.tell・防御で へる）・勝つと メカが 止まる（たおれない）', () => {
+test('タマゴン: メカの あつさ（動く たびに ＋1・炎 ＋1・氷 −1）・6 で オーバーヒート（次の 番は 止まる・受ける ダメージ 1.5倍・0 に）・冷却水・ドリルの 全体攻撃（前触れ → b.tell・防御で へる）・勝つと メカが 止まる（倒れない）', () => {
   const b = battle();
   const m = c10Boss(b);
   quiet(m);
@@ -275,7 +275,7 @@ test('タマゴン: メカの あつさ（動く たびに ＋1・炎 ＋1・氷
   assert.ok(ed.c10Drill, ed.lines.join('/'));
   const lost = b.allies.map((a) => a.maxHp - a.hp);
   assert.ok(lost[0] < Math.min(...lost.slice(1)), '身を 守ると へる');
-  assert.equal(c10aTell(b), 'heat', 'いつも 人が えらぶのを 待つ（時間に 追われない）');
+  assert.equal(c10aTell(b), 'heat', 'いつも 人が 選ぶのを 待つ（時間に 追われない）');
   assert.equal(b.tellAll, true);
   // HP 半分で 冷きゃく水（1回だけ）→ ドリルが ふえる
   for (const a of b.allies) a.hp = a.maxHp;
@@ -290,12 +290,12 @@ test('タマゴン: メカの あつさ（動く たびに ＋1・炎 ＋1・氷
   b.damage(a0, m, 999, ew, {});
   assert.ok(m.alive && m.hp === 1 && k.down, 'たおれない');
   assert.ok(ew.c10Down && b.pendingEnd?.outcome === 'win');
-  assert.ok(b.killed.includes(C10R_TAMAGON), '経験値・落とし物は ふつう');
+  assert.ok(b.killed.includes(C10R_TAMAGON), '経験値・落とし物は 普通');
   assert.equal(c10aPub(m).c10Down, 1);
 });
 
 // ───────────── モルド ─────────────
-test('モルド: カビの きり（毎回 2人・半分から 3人）・カビ 3 で きのこ（1回 動けない・0 に）・カビは 受ける 回復 −25%・攻撃 −10%・カビの かべ（半分）・てらすで カビと かべが 消える・星のうたで カビが 消える・大カビ爆弾・勝つと メカが 止まる', () => withOld(OLD10, () => {
+test('モルド: カビの きり（毎回 2人・半分から 3人）・カビ 3 で きのこ（1回 動けない・0 に）・カビは 受ける 回復 −25%・攻撃 −10%・カビの かべ（半分）・照らすで カビと かべが 消える・星の歌で カビが 消える・大カビ爆弾・勝つと メカが 止まる', () => withOld(OLD10, () => {
   const b = battle({ boss: 'mold' });
   const m = c10Boss(b);
   assert.equal(m.species, C10G_MOLD);
@@ -405,7 +405,7 @@ test('自動の 仲間: タマゴン … 酒場の 人は あつさ 4 以上の 
   g.c10auto = 0;
   const gp2 = [];
   for (let i = 0; i < 6; i++) gp2.push(c10aPlan(g, i % 2 ? g2 : g1, decideAlly, bestHit));
-  assert.equal(gp2.filter((x) => x?.id === SONG).length, 2, '6回で 2回 星のうた');
+  assert.equal(gp2.filter((x) => x?.id === SONG).length, 2, '6回で 2回 星の歌');
   assert.equal(c10aPlan(g, gp, decideAlly, bestHit), null, '家族の オートは スピカの 技を 使わない');
   assert.equal(c10aPlan(g, gm, decideAlly, bestHit), null);
   // 知って いる 人: カビ 2つで 星のうた・かべに てらす
@@ -426,7 +426,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物
     // 第101回 R2班: 4人も 合わせ直した（人が 1人ずつ べつの 手で はかる 道具で 長く なった ぶん。4人は few の 4人目）
     assert.equal(hp(['player', 'player', 'player', 'player']), Math.round(base * MONSTERS[sp].c10.few.hp[3]), `${boss}: 4人は few の 4人目`);
     assert.ok(hp(['player', 'player', 'support', 'support']) < base, `${boss}: 2人`);
-    assert.ok(hp(['player']) < base * 0.2, `${boss}: ひとりだけ`);
+    assert.ok(hp(['player']) < base * 0.2, `${boss}: 一人だけ`);
     const b = battle({ boss, kinds: ['player', 'monster', 'monster', 'monster'] });
     assert.equal(peopleOf10(b), 2, '魔物の 仲間は 半人ぶん');
     const c = MONSTERS[sp].c10;
@@ -441,7 +441,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物
 }));
 
 // ───────────── 強さ ─────────────
-test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知って いる 人は 勝てる・知らない 人と 完全オートは 勝てない（少しの 回数）・赤 → 緑 と 緑 → 赤', { timeout: 1500000 }, () => {
+test('強さ: 人が できる 動き（選ぶ 時間 2秒・5秒）で 知って いる 人は 勝てる・知らない 人と 完全オートは 勝てない（少しの 回数）・赤 → 緑 と 緑 → 赤', { timeout: 1500000 }, () => {
   for (const boss of ['tamagon', 'mold']) {
     for (const react of [2000, 5000]) {
       const order = react === 2000 ? 'red' : 'green';
@@ -459,7 +459,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知�
 });
 
 // ───────────── 品 ─────────────
-test('品: 赤 6こ・緑 6こ・おまけ 2こ（★5 は 赤 2つ k 2.26〜2.28・緑 2つ k 2.28〜2.30・おまけ 1つずつ・のこりは 素材か 道具）・中ボスの 品・大事な 物・窪地の 武具屋に 足す 品 4つ（k 2.16〜2.18）', () => {
+test('品: 赤 6こ・緑 6こ・おまけ 2こ（★5 は 赤 2つ k 2.26〜2.28・緑 2つ k 2.28〜2.30・おまけ 1つずつ・残りは 素材か 道具）・中ボスの 品・大事な 物・窪地の 武具屋に 足す 品 4つ（k 2.16〜2.18）', () => {
   const gear = [...C10A_GEAR_CHESTS.red, ...C10A_GEAR_CHESTS.green, ...C10A_GEAR_CHESTS.bonus];
   assert.equal(gear.length, 6);
   for (const [id, [item, n]] of Object.entries(C10A_TREASURE)) {
@@ -498,7 +498,7 @@ test('負けた 時の ヒント: 3つずつ（ぼんやり → はっきり）�
   assert.equal(C10A_HINT_WHO, 'ノクト');
   // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
   assert.deepEqual(C10A_BOSS_HINTS.c10r_boss, ['ドリルがうなったら、全体攻撃が来るぞ。', 'ドリルの前触れで「防御」だ。', 'あのメカは、あつくなると止まる。炎を当てると、早く止まるぞ。']);
-  assert.deepEqual(C10A_BOSS_HINTS.c10g_boss, ['HPが半分になると、大カビ爆弾が来るぞ。', '爆弾がふくらんだら「防御」だ。', '回復をわすれずに、たたみかけろ。スピカの星のうたも、使えるぞ。']);
+  assert.deepEqual(C10A_BOSS_HINTS.c10g_boss, ['HPが半分になると、大カビ爆弾が来るぞ。', '爆弾がふくらんだら「防御」だ。', '回復を忘れずに、たたみかけろ。スピカの星の歌も、使えるぞ。']);
   for (const id of Object.keys(C10A_BOSS_HINTS)) {
     assert.deepEqual(BOSS_HINTS[id], C10A_BOSS_HINTS[id]);
     assert.equal(BOSS_HINT_WHO[id], 'ノクト');
@@ -544,7 +544,7 @@ test('もとの 作品の 名前・決まり文句を 使わない（ゲーム�
 });
 
 // ───────────── がめん ─────────────
-test('がめん: 仲間の まどの あつさ・カビの めもり・画面の 上の まど・メカが 止まる え・しるし・バナー・えんしゅつ・コマンドの せつめい', () => {
+test('がめん: 仲間の 窓の あつさ・カビの めもり・画面の 上の 窓・メカが 止まる え・しるし・バナー・えんしゅつ・コマンドの せつめい', () => {
   for (const id of C10A_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   assert.deepEqual(heatMeter(4), { label: 'あつさ', on: 4, max: 5, hot: true });
   assert.deepEqual(kabiMeter(1), { label: 'カビ', on: 1, max: 3, hot: false });
@@ -572,7 +572,7 @@ test('がめん: 仲間の まどの あつさ・カビの めもり・画面の
   const banners = [];
   const sc2 = { game: { audio: { sfx() {} } }, banner: (t) => banners.push(t), shake() {}, enemies: () => [tm], c: { get: () => ({ name: 'タロウ' }) } };
   for (const e of [{ c10Nobose: ['a0'] }, { c10OverHeat: {} }, { c10Iced: {} }, { c10DrillUp: {} }, { c10Cool: {} }, { c10Mist: { ids: ['a0'], kinoko: ['a0'] } }, { c10Clean: { teru: true } }, { c10Half: {} }, { c10BombUp: {} }, { c10Down: { id: 'x' } }]) c10aPresent(sc2, e);
-  for (const w of ['のぼせた', 'オーバーヒート', 'ひえて', 'ドリル', '冷却水', 'きのこ', 'カビとかべ', 'ふえた', '大カビ爆弾', '止まった']) assert.ok(banners.some((t) => t.includes(w)), w);
+  for (const w of ['のぼせた', 'オーバーヒート', 'ひえて', 'ドリル', '冷却水', 'きのこ', 'カビとかべ', '増えた', '大カビ爆弾', '止まった']) assert.ok(banners.some((t) => t.includes(w)), w);
   // コマンドの せつめい（新しい コマンドは ない）
   assert.ok(c10aCmdInfo({ enemies: () => [tm], allies: () => [] }, { name: 'タロウ', heat10: 4, heatMax10: 5 }).includes('防御'));
   assert.equal(c10aCmdInfo({ enemies: () => [tm], allies: () => [] }, { name: 'タロウ', heat10: 1, heatMax10: 5 }), '');
@@ -581,7 +581,7 @@ test('がめん: 仲間の まどの あつさ・カビの めもり・画面の
   const anims = [...new Set(Object.values(C10A_ABILITIES).map((a) => a.anim))];
   for (const a of anims) {
     assert.equal(playC10aFx(fx, a, [{ x: 100, y: 60 }, { x: 140, y: 70 }], null, {}), true, a);
-    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から とどく`);
+    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から 届く`);
   }
   for (const a of [...C10A_SCREEN_ANIMS, ...Object.keys(C10A_ALLY_FX), ...Object.keys(C10A_SFX)]) assert.ok(anims.includes(a), a);
   for (const [kk, v] of Object.entries(C10A_ALLY_FX)) assert.equal(CH4_ALLY_FX[kk], v, kk);

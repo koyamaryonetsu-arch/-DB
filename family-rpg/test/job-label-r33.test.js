@@ -53,7 +53,7 @@ test('男の子の 美少女戦士は「仮面のしんし」、セーラーム�
   assert.equal(jobFor('sailor_moon', boy), jobFor('sailor_moon', { look: { body: 0 }, job: 'warrior' }));
 });
 
-test('男の子 むけの 職業は 名前・みじかい 名前・かな・説明・うわさ だけ ちがう（強さ・じょうけんは おなじ）・文字', () => {
+test('男の子 むけの 職業は 名前・短い 名前・かな・説明・うわさ だけ ちがう（強さ・じょうけんは おなじ）・文字', () => {
   for (const id of Object.keys(NAMES)) {
     const j = JOBS[id], m = jobFor(id, boy);
     assert.deepEqual(Object.keys(j.masc).filter((k) => !['name', 'short', 'kana', 'desc', 'hint'].includes(k)), [], `${id}: かえて よいのは 名前・かな・説明 だけ`);
@@ -117,7 +117,7 @@ test('レベルアップ・職業レベル・マスター・新しい 職業の 
   assert.ok(ng.some((l) => l.startsWith('★ ヒナは美少女戦士をマスターした！')));
   assert.ok(ng.some((l) => l.startsWith('★ ヒナはセーラームーンになれるようになった！')));
   // ほかの 職業は 男の子でも おなじ
-  assert.equal(growthSummary('ユウ', [], [{ job: 'kaito', lv: 2, gains: {} }], { look: BOY }).lines[0], 'ユウ　かいとうLv1→2！');
+  assert.equal(growthSummary('ユウ', [], [{ job: 'kaito', lv: 2, gains: {} }], { look: BOY }).lines[0], 'ユウ　怪盗Lv1→2！');
   for (const l of [...nb, growthSummary('ユウ', [], jups, { look: BOY }).lines[0]]) assert.deepEqual(checkText(l), [], l);
 });
 
@@ -138,14 +138,14 @@ test('転職（サーバーの 返事）: 男の子は「仮面のしんしに�
   assert.equal(c.look.body, 0);
   let r = svc({ kind: 'jobChange', job: 'sailor_moon' });
   assert.equal(r.ok, false);
-  assert.equal(r.text, 'まだタキシード仮面にはなれない…\n（仮面のしんしLv10が必要）');
+  assert.equal(r.text, 'まだタキシード仮面に離れない…\n（仮面のしんしLv10が必要）');
   r = svc({ kind: 'jobChange', job: 'sailor_soldier' });
   assert.equal(r.ok, true, r.text);
   assert.equal(r.text.split('\n')[0], 'ユウは仮面のしんしになった！');
   // 女の子は 今の まま
   c.look.body = 1;
   r = svc({ kind: 'jobChange', job: 'sailor_moon' });
-  assert.equal(r.text, 'まだセーラームーンにはなれない…\n（美少女戦士Lv10が必要）');
+  assert.equal(r.text, 'まだセーラームーンに離れない…\n（美少女戦士Lv10が必要）');
   r = svc({ kind: 'jobChange', job: 'warrior' });
   assert.equal(r.ok, true, r.text);
   r = svc({ kind: 'jobChange', job: 'sailor_soldier' });
@@ -155,7 +155,7 @@ test('転職（サーバーの 返事）: 男の子は「仮面のしんしに�
   assert.equal(jobReqText('sailor_moon'), '美少女戦士Lv10');
 });
 
-test('合体技の 必要な 職業（見ている 人で きめる）・技の 説明・転職ペナルティの 職業名', () => {
+test('合体技の 必要な 職業（見ている 人で 決める）・技の 説明・転職ペナルティの 職業名', () => {
   const t = DUAL_TECHS.dt_moonlight;
   const [sailor] = t.need;
   assert.equal(groupJobText(sailor, boy), '仮面のしんし・タキシード仮面');

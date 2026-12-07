@@ -23,7 +23,7 @@ test('目安: レベルが 上がるほど 強く（へらない）・とても 
   assert.equal(curveK('str', 20, 20), 1);
 });
 
-test('洞窟の 魔物は、その レベルの ふつうの 魔物と おなじ くらい（前は 高い レベルほど 弱かった）', () => {
+test('洞窟の 魔物は、その レベルの 普通の 魔物と おなじ くらい（前は 高い レベルほど 弱かった）', () => {
   for (const lv of [4, 8, 12, 16, 20, TM_LV_MAX]) {
     const L = enemyLvOf(lv, 1);
     for (const th of THEME_KEYS) {
@@ -49,7 +49,7 @@ test('洞窟の 魔物は、その レベルの ふつうの 魔物と おなじ
   assert.ok(now.maxHp > old.maxHp * 1.2 && now.atk >= old.atk);
 });
 
-test('ほうしゅう: その レベルの ふつうの 魔物と おなじ くらいの 経験値・ゴールド', () => {
+test('ほうしゅう: その レベルの 普通の 魔物と おなじ くらいの 経験値・ゴールド', () => {
   const L = 50;
   const m = scaleEnemy(enemyFromSpecies('goblin'), L, 1, { curve: true });
   m.side = 'enemy'; m.alive = false; m.species = 'goblin';

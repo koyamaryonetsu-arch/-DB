@@ -48,7 +48,7 @@ export const MONSTERS_C9A = {
     race: 'beast', size: 'm', hit: 'bite', region: 6,
     resist: { fire: 1.35, ice: 0.7, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_boomerang', 80] },
     actions: [{ w: 3, id: 'm9n_wf_fang' }, { w: 2, id: 'm9n_wf_dash', cond: 'notRecent:m9n_wf_dash' }, { w: 1, id: 'm9n_wf_howl', cond: 'notRecent:m9n_wf_howl' }, { w: 1, id: 'attack' }],
-    desc: '流れ星の光をあびた、はぐれウルフ。毛並みに、星くずがきらきら光る。炎がよく効く。',
+    desc: '流れ星の光を浴びた、はぐれウルフ。毛並みに、星くずがきらきら光る。炎がよく効く。',
   },
   // 星くずキノコ: 星の 光で 大きく なった ねむりキノコ
   c9a_star_kinoko: {
@@ -64,7 +64,7 @@ export const MONSTERS_C9A = {
     race: 'spirit', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { fire: 0.3, ice: 1.35, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_robe', 80] },
     actions: [{ w: 3, id: 'm9n_lp_fire' }, { w: 2, id: 'm9n_lp_flare', cond: 'notRecent:m9n_lp_flare' }, { w: 1, id: 'm9n_lp_dazzle', cond: 'notRecent:m9n_lp_dazzle' }, { w: 1, id: 'attack' }],
-    desc: '流れ星の光をすいこんだ、ランプの精。炎の中に、小さな星がまたたく。氷がよく効く。',
+    desc: '流れ星の光を吸い込んだ、ランプの精。炎の中に、小さな星がまたたく。氷がよく効く。',
   },
 
   // ── 星の石の地下道（Lv97〜98）──
@@ -82,7 +82,7 @@ export const MONSTERS_C9A = {
     race: 'plant', size: 'm', hit: 'claw', region: 6, mossGlow: true,
     resist: { fire: 1.4, ice: 0.8, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.3, sleep: 0.4, confuse: 0.4 }, drops: { common: ['toku_herb', 10], rare: ['c7i_snow_mail', 80] },
     actions: [{ w: 3, id: 'm9n_kd_roll' }, { w: 2, id: 'm9n_kd_moss', cond: 'notRecent:m9n_kd_moss' }, { w: 1, id: 'm9n_kd_glow', cond: 'allyHurt' }, { w: 1, id: 'attack' }],
-    desc: '光るこけが、まんまるにかたまった魔物。ころころ転がってくる。たおすと、まわりのこけが光る。炎がよく効く。',
+    desc: '光るこけが、まんまるに固まった魔物。ころころ転がってくる。倒すと、周りのこけが光る。炎がよく効く。',
   },
   // 石の子ども: 星の石の 根を 守る ホシモリの、小さい 石像。めったに 見ない
   c9a_ishinoko: {
@@ -119,7 +119,7 @@ export const MONSTERS_C9A = {
       monK: { hp: 0.05, atk: 0.45 },
     },
     actions: [{ w: 3, id: 'm9t_punch' }, { w: 2, id: 'm9t_hose' }, { w: 2, id: 'm9t_bomb', cond: 'notRecent:m9t_bomb' }, { w: 1, id: 'm9t_pochi', cond: 'notRecent:m9t_pochi' }],
-    desc: 'ホシドロ一味のキラジョ・ボヤッチ・ズラッカが乗る、掃除きの形の大きなメカ。星の光を、すいこもうとねらっている。',
+    desc: 'ホシドロ一味のキラジョ・ボヤッチ・ズラッカが乗る、掃除きの形の大きなメカ。星の光を、吸い込もうとねらっている。',
   },
 
   // ── 幕の ボス: ホシモリの ともしびの ためし（星の石の地下道 地下4階。Lv98）──
@@ -150,7 +150,7 @@ export const MONSTERS_C9A = {
       monK: { atk: 0.15 },
     },
     actions: [{ w: 3, id: 'm9h_wing' }, { w: 1, id: 'm9h_hoot' }, { w: 1, id: 'm9h_gaze', cond: 'notRecent:m9h_gaze' }, { w: 1, id: 'attack' }],
-    desc: '千年のあいだ、星の石の根を守ってきた、石の袋う。明かりを消さずに夜明けまでたえられるか、ためしてくる。',
+    desc: '千年の間、星の石の根を守ってきた、石の袋う。明かりを消さずに夜明けまでたえられるか、ためしてくる。',
   },
 };
 
@@ -158,11 +158,11 @@ export const MONSTERS_C9A = {
 export const C9A_HIDDEN = {
   // スイトール1号の すいこみ口（べつの 的。動かない。こわすと すいこみが 止まる）
   [C9A_NOZZLE]: {
-    name: 'すいこみ口', lv: 96, hp: 9000, mp: 0, str: 0, def: 280, agi: 1, mag: 0, exp: 0, gold: 0,
+    name: '吸い込み口', lv: 96, hp: 9000, mp: 0, str: 0, def: 280, agi: 1, mag: 0, exp: 0, gold: 0,
     race: 'material', size: 'm', speed: 0.00001, hit: 'claw', noBefriend: true,
     resist: { ...PART_RESIST, bolt: 1.2, fire: 1.0, ice: 1.0, wind: 1.0, light: 1.0, dark: 1.0 },
     drops: {}, actions: [{ w: 1, id: 'm9t_hum' }],
-    desc: 'スイトール1号の、大きなすいこみ口。こわすと、すいこみが止まる。',
+    desc: 'スイトール1号の、大きなすいこみ口。こわすと、吸い込みが止まる。',
   },
 };
 

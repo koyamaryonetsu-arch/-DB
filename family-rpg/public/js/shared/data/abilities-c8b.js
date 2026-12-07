@@ -30,8 +30,8 @@ export const C8B_ABILITIES = {
   },
   m8n_bf_dash: {
     name: 'まっすぐとっしん', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'phys', mult: 1.5 }, cast: '{a}の目が青く光り、{t}めがけて、まっすぐにつっこんできた！', anim: 'b8n_dash',
-    desc: 'まっすぐつっこんで、1人に大ダメージ。',
+    effect: { type: 'phys', mult: 1.5 }, cast: '{a}の目が青く光り、{t}めがけて、真っ直ぐにつっこんできた！', anim: 'b8n_dash',
+    desc: '真っ直ぐつっこんで、1人に大ダメージ。',
   },
   m8n_bf_rattle: {
     name: 'カタカタおどり', kind: 'monster', mp: 3, target: 'enemies',
@@ -52,14 +52,14 @@ export const C8B_ABILITIES = {
   },
   m8n_bj_glow: {
     name: 'ふわふわの光', kind: 'monster', mp: 3, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.25 }, cast: '{a}が、ふわふわと、やさしく光った…', anim: 'b8n_glow',
-    desc: '光につつまれて、自分の守りを上げる。',
+    effect: { type: 'buff', stat: 'def', mult: 1.25 }, cast: '{a}が、ふわふわと、優しく光った…', anim: 'b8n_glow',
+    desc: '光に包まれて、自分の守りを上げる。',
   },
   // ── 青火のたましい ──
   m8n_bs_flame: {
     name: '魂の青火', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [136, 156], thr: 99, element: 'fire' }, cast: '{a}が、青い火を、{t}にとばした！', anim: 'b8n_flame',
-    desc: '青い火をとばし、1人に炎の大きなダメージ。',
+    effect: { type: 'magic', base: [136, 156], thr: 99, element: 'fire' }, cast: '{a}が、青い火を、{t}に飛ばした！', anim: 'b8n_flame',
+    desc: '青い火を飛ばし、1人に炎の大きなダメージ。',
   },
   m8n_bs_wail: {
     name: 'さびしいなき声', kind: 'monster', mp: 4, target: 'enemies',
@@ -68,8 +68,8 @@ export const C8B_ABILITIES = {
   },
   m8n_bs_drain: {
     name: '元気すい', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'drainHp', mult: 1.0 }, cast: '{a}が、{t}にまとわりついて、元気をすいとった！', anim: 'b8n_drain',
-    desc: '1人にまとわりついて、元気をすいとる。',
+    effect: { type: 'drainHp', mult: 1.0 }, cast: '{a}が、{t}にまとわりついて、元気を吸い取った！', anim: 'b8n_drain',
+    desc: '1人にまとわりついて、元気を吸い取る。',
   },
   // ── ヒドラン ──
   m8n_hy_bite: {
@@ -92,7 +92,7 @@ export const C8B_ABILITIES = {
   m8i_pound: {
     name: 'ずんぐりパンチ', kind: 'monster', target: 'enemy',
     effect: { type: 'phys', mult: 1.35 }, cast: '{a}は、まるいこぶしで、{t}をなぐりつけた！', anim: 'b8i_pound',
-    desc: 'まるいこぶしで、1人に大きなダメージ。',
+    desc: '丸いこぶしで、1人に大きなダメージ。',
   },
   m8i_belly: {
     name: 'おなかボヨーン', kind: 'monster', target: 'enemies',
@@ -107,13 +107,13 @@ export const C8B_ABILITIES = {
   // ── パニクル ──
   m8i_scratch: {
     name: 'ひっかきまくり', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 0.42, hits: 3 }, cast: '{a}は、ほそい手で、{t}をひっかきまくった！', anim: 'b8i_scratch',
-    desc: 'ほそい手で、1人を3回ひっかく。',
+    effect: { type: 'phys', mult: 0.42, hits: 3 }, cast: '{a}は、細い手で、{t}をひっかきまくった！', anim: 'b8i_scratch',
+    desc: '細い手で、1人を3回ひっかく。',
   },
   m8i_bluefire: {
     name: '小おにの青い火', kind: 'monster', target: 'enemies',
     effect: { type: 'magic', base: [150, 172], thr: 99, element: 'fire' }, cast: '{a}の手のひらから、青い火が、ぽんぽん飛び出した！', anim: 'b8i_bluefire',
-    desc: '青い火をとばし、敵みんなに炎のダメージ。',
+    desc: '青い火を飛ばし、敵みんなに炎のダメージ。',
   },
   m8i_trip: {
     name: '足ひっかけ', kind: 'monster', target: 'enemy',
@@ -134,7 +134,7 @@ export const C8B_ABILITIES = {
   m8i_panic: {
     name: 'あたふた', kind: 'monster', target: 'self',
     effect: { type: 'c8bPanic' }, cast: '{a}「うわわわ！あいぼうが…！どうしよう、どうしよう！」', anim: 'b8i_panic',
-    desc: '相棒がたおれて、あわてている。何もできない。',
+    desc: '相棒が倒れて、あわてている。何もできない。',
   },
   m8i_rage: {
     name: 'カンカン', kind: 'monster', target: 'self',
@@ -150,7 +150,7 @@ export const C8B_ABILITIES = {
   // ── よみの王ハデロス（1だんめ: 青い 炎）──
   m8h_bluefire: {
     name: 'よみの青い炎', kind: 'monster', target: 'enemy',
-    effect: { type: 'magic', base: [220, 248], thr: 99, element: 'fire' }, cast: '{a}が指を鳴らすと、{t}のまわりに、青い炎がうずまいた！', anim: 'b8h_bluefire',
+    effect: { type: 'magic', base: [220, 248], thr: 99, element: 'fire' }, cast: '{a}が指を鳴らすと、{t}の周りに、青い炎がうずまいた！', anim: 'b8h_bluefire',
     desc: '青い炎で、1人に炎の大ダメージ。',
   },
   m8h_skull: {
@@ -160,38 +160,38 @@ export const C8B_ABILITIES = {
   },
   m8h_talk: {
     name: 'よみの王のおしゃべり', kind: 'monster', target: 'enemies',
-    effect: { type: 'debuff', stat: 'agi', mult: 0.8, chance: 0.5 }, cast: '{a}「いやー、まいったね。よみの王ってのは、いそがしくてさ…」', anim: 'b8h_talk',
+    effect: { type: 'debuff', stat: 'agi', mult: 0.8, chance: 0.5 }, cast: '{a}「いやー、まいったね。よみの王ってのは、忙しくてさ…」', anim: 'b8h_talk',
     desc: '長いおしゃべりで、敵みんなの素早さを下げることがある。',
   },
   m8h_contract: {
     name: 'たましいのけいやく', kind: 'monster', target: 'enemy',
     effect: { type: 'c8bContract' }, cast: '{a}「さあ、ここにサインを。だいじょうぶ、ちょっとした、けいやくさ…」', anim: 'b8h_contract',
-    desc: '1人に契約しょをつけ、HPをすいとる。炎で、契約しょがもえる。',
+    desc: '1人に契約書をつけ、HPを吸い取る。炎で、契約書が燃える。',
   },
   m8h_soul: {
     name: 'たましいをいただく', kind: 'monster', target: 'enemy',
     effect: { type: 'c8bSoul' }, cast: '{a}「契約の時間だ。魂を、いただくよ！」', anim: 'b8h_soul',
-    desc: '契約した人の魂をとって、たおす。',
+    desc: '契約した人の魂をとって、倒す。',
   },
   m8h_hot: {
     name: 'あちちっ', kind: 'monster', target: 'self',
     effect: { type: 'c8bHot' }, cast: '{a}「あちちちっ！けいやくしょが、もえちまった！」', anim: 'b8h_hot',
-    desc: '契約しょがもえて、あわてている。動けない。',
+    desc: '契約書が燃えて、あわてている。動けない。',
   },
   m8h_anger: {
     name: 'おこったハデロス', kind: 'monster', target: 'self',
     effect: { type: 'c8bAnger' }, cast: '{a}「…もう、がまんの、げんかいだーっ！！」', anim: 'b8h_anger',
-    desc: 'おこって、髪の毛が赤くもえる。炎と氷の弱点がかわる。',
+    desc: 'おこって、髪の毛が赤くもえる。炎と氷の弱点が変わる。',
   },
   // ── おこった ハデロス（2だんめ: 赤い 炎）──
   m8h_fist: {
     name: 'いかりのげんこつ', kind: 'monster', target: 'enemy',
     effect: { type: 'phys', mult: 1.45 }, cast: '{a}は、赤くもえるこぶしを、{t}にたたきつけた！', anim: 'b8h_fist',
-    desc: 'もえるこぶしで、1人に大ダメージ。',
+    desc: '燃えるこぶしで、1人に大ダメージ。',
   },
   m8h_flare: {
     name: '赤い炎のうず', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [156, 178], thr: 99, element: 'fire' }, cast: '{a}のまわりに、赤い炎が、ごうごうとうずまいた！', anim: 'b8h_flare',
+    effect: { type: 'magic', base: [156, 178], thr: 99, element: 'fire' }, cast: '{a}の周りに、赤い炎が、ごうごうとうずまいた！', anim: 'b8h_flare',
     desc: '炎をうずまかせ、敵みんなに炎のダメージ。',
   },
   m8h_shout: {

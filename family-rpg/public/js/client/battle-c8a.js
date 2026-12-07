@@ -268,7 +268,7 @@ export function c8aPresent(scene, ev, fx, anim, actor) {
   if (ev.c8aHypno) {
     scene.c8aHypno = scene.c8aHypno || new Set();
     for (const id of ev.c8aHypno.who || []) scene.c8aHypno.add(id);
-    scene.banner(ev.c8aHypno.who?.length ? `${names(ev.c8aHypno.who)}があやつられてしまった…！` : 'さいみんじゅつをこらえた！', ev.c8aHypno.who?.length ? 'danger' : 'combo');
+    scene.banner(ev.c8aHypno.who?.length ? `${names(ev.c8aHypno.who)}が操られてしまった…！` : 'さいみんじゅつをこらえた！', ev.c8aHypno.who?.length ? 'danger' : 'combo');
   }
   if (ev.c8aBreak) {
     g.audio.sfx('crit');
@@ -279,7 +279,7 @@ export function c8aPresent(scene, ev, fx, anim, actor) {
   if (ev.c8aCobra) {
     scene.c8aHypno?.clear();
     scene.shake?.(900, 9);
-    scene.banner('ジャハールが、大きなコブラに姿をかえた…！', 'danger');
+    scene.banner('ジャハールが、大きなコブラに姿を変えた…！', 'danger');
   }
   if (ev.c8aCoilLeft?.left === 1) {
     g.audio.sfx('warn');
@@ -297,7 +297,7 @@ export function c8aPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8aGenie) {
     scene.shake?.(1000, 10);
-    scene.banner('ジャハールが、ランプの魔人に姿をかえた…！', 'danger');
+    scene.banner('ジャハールが、ランプの魔人に姿を変えた…！', 'danger');
   }
   if (ev.c8aBlastLeft?.left === 1) {
     g.audio.sfx('warn');
@@ -309,7 +309,7 @@ export function c8aPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8aSeal) {
     g.audio.sfx('crit');
-    scene.banner(`ランプをこわした！魔人がランプにすいこまれた！（ダメージ${ev.c8aSeal.k}倍）`, 'combo');
+    scene.banner(`ランプをこわした！魔人がランプに吸い込まれた！（ダメージ${ev.c8aSeal.k}倍）`, 'combo');
   }
   if (ev.c8aOut) scene.banner('魔人がランプから出てきた…！また火がともった！', 'danger');
   c8aMarks(scene);

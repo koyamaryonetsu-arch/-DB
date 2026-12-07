@@ -69,7 +69,7 @@ test('A: 28通りの 系統の 組み合わせ みんなに まぜの 子（い�
   assert.ok(mixPool('plant', 'undead', MONSTERS).includes('mirage_flower'));
 });
 
-test('A: まぜの 子は ちがう 系統の 親 どうしの 時だけ。ランクは 高いほうの 親（育てると 1つ上・えらぶだけなら 1つ下）。SS は 生まれない', () => {
+test('A: まぜの 子は ちがう 系統の 親 どうしの 時だけ。ランクは 高いほうの 親（育てると 1つ上・選ぶだけなら 1つ下）。SS は 生まれない', () => {
   const sps = Object.keys(MONSTER_FRIENDS).filter((sp) => MONSTERS[sp]);
   const rng = makeRng(53);
   let mixSeen = 0;
@@ -128,7 +128,7 @@ test('B: 同じ ランクの 候補が いくつも ある 時は、図鑑で �
   assert.equal(o.child, top[1].sp);
   assert.equal(bestiaryKnow(c)(o.child), 0);
   assert.equal(rankIdx(o.child, MONSTERS), top[0].rank, 'ランクは 下げない');
-  assert.ok(o.list.includes(top[0].sp), '見た 子も えらべる');
+  assert.ok(o.list.includes(top[0].sp), '見た 子も 選べる');
   // 見たことが ある だけ（1）は 仲間に した（2）より 先
   const c2 = { bestiary: Object.fromEntries(top.map((it, i) => [it.sp, i === 0 ? { seen: 1 } : { friend: 1 }])), kills: {} };
   assert.equal(breedOutcome(A, B, MONSTERS, c2).child, top[0].sp);
@@ -142,7 +142,7 @@ test('B: 同じ ランクの 候補が いくつも ある 時は、図鑑で �
   assert.ok(tops.size >= 5, `フロストドレイクの 子 ${tops.size}しゅ`);
 });
 
-test('C: 1つ下の ランクも えらべる（おすすめには ならない・しるし・＋と 目安も 出る）', async () => {
+test('C: 1つ下の ランクも 選べる（おすすめには ならない・しるし・＋と 目安も 出る）', async () => {
   // はぐれウルフ（E）＋ 闇コウモリ（F）: Lv10 どうしは 1つ上に ならない
   const x = breedCandidates(lv('wolf', 10), lv('dark_bat', 10), MONSTERS);
   assert.equal(x.up, false);

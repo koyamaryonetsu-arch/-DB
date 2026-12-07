@@ -24,17 +24,17 @@ export const R84B_ABILITIES = {
   ms_amaguri: {
     name: 'あまぐりけん', kana: 'あまぐりけん', kind: 'skill', job: 'musabetsu_student', mp: 4, target: 'enemy',
     effect: { type: 'phys', mult: 0.4, hits: 5, r84b: 'te' },
-    desc: '火の中のくりを拾うほどの速さで、敵1体を5回なぐる。水のすがたなら、もっと手数がふえる。', cast: '{a}のあまぐりけん！', anim: 'r84b_amaguri',
+    desc: '火の中のくりを拾うほどの速さで、敵1体を5回なぐる。水の姿なら、もっと手数が増える。', cast: '{a}のあまぐりけん！', anim: 'r84b_amaguri',
   },
   ms_mizu: {
     name: '水をかぶる／お湯をかぶる', kana: 'みずをかぶるおゆをかぶる', kind: 'skill', job: 'musabetsu_student', mp: 2, target: 'self', role: 'sup',
     effect: { type: 'r84bForm' },
-    desc: '水をかぶると、素早くよけやすい水のすがたに。お湯をかぶると、力と守りの強いお湯のすがたになる。すぐに次の番が来る。', cast: '{a}は、頭からざぶんとかぶった！', anim: 'r84b_form',
+    desc: '水をかぶると、素早くよけやすい水の姿に。お湯をかぶると、力と守りの強いお湯の姿になる。すぐに次の番が来る。', cast: '{a}は、頭からざぶんとかぶった！', anim: 'r84b_form',
   },
   ms_dogeza: {
     name: 'どげざ', kana: 'どげざ', kind: 'skill', job: 'musabetsu_student', mp: 3, target: 'enemy', role: 'sup',
     effect: { type: 'atbSet', sub: 60, chance: 0.75, msg: '{t}は、あやまられて手が止まった！', failMsg: '{t}は、ゆるしてくれなかった…' },
-    desc: '「ごめんなさーい！」と、地面に頭をつけてあやまる。敵1体は、びっくりして番がおくれる。', cast: '{a}「ごめんなさーい！」いきおいよく、どげざした！', anim: 'r84b_dogeza',
+    desc: '「ごめんなさーい！」と、地面に頭をつけてあやまる。敵1体は、びっくりして番が遅れる。', cast: '{a}「ごめんなさーい！」いきおいよく、どげざした！', anim: 'r84b_dogeza',
   },
   ms_kawashi: {
     name: 'かわしてける', kana: 'かわしてける', kind: 'skill', job: 'musabetsu_student', mp: 4, target: 'self', role: 'sup',
@@ -49,14 +49,14 @@ export const R84B_ABILITIES = {
   musabetsu_student_sig: {
     name: '無差別格闘流・乱れ打ち', kana: 'むさべつかくとうりゅうみだれうち', kind: 'skill', job: 'musabetsu_student', mp: 12, target: 'enemy',
     effect: { type: 'phys', mult: 0.55, hits: 4, r84b: 'midare' },
-    desc: 'なんでもありの乱れ打ち。敵1体に、水のすがたなら8回、お湯のすがたなら重い1回、すがたがなければ4回。', cast: '{a}「無差別格闘流・乱れ打ち！」', anim: 'musabetsu_student_sig',
+    desc: 'なんでもありの乱れ打ち。敵1体に、水の姿なら8回、お湯の姿なら重い1回、姿がなければ4回。', cast: '{a}「無差別格闘流・乱れ打ち！」', anim: 'musabetsu_student_sig',
   },
 
   // ───────────── 早おとめ乱馬（超級職） ─────────────
   rm_kachuu: {
     name: '火中あまぐりけん', kana: 'かちゅうあまぐりけん', kind: 'skill', job: 'ranma', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 0.45, hits: 7, r84b: 'te' },
-    desc: 'もっと速いあまぐりけん。敵1体を7回なぐる。水のすがたなら、もっと手数がふえる。', cast: '{a}の火中あまぐりけん！', anim: 'r84b_amaguri',
+    desc: 'もっと速いあまぐりけん。敵1体を7回なぐる。水の姿なら、もっと手数が増える。', cast: '{a}の火中あまぐりけん！', anim: 'r84b_amaguri',
   },
   rm_kakehiki: {
     name: 'かけひき', kana: 'かけひき', kind: 'skill', job: 'ranma', mp: 5, target: 'enemy', role: 'sup',
@@ -81,7 +81,7 @@ export const R84B_ABILITIES = {
   ranma_sig: {
     name: '飛竜昇天破', kana: 'ひりゅうしょうてんは', kind: 'skill', job: 'ranma', mp: 18, target: 'enemies', role: 'dmg',
     effect: { type: 'r84bHiryu', mult: 2.0, vsBuff: 0.25, water: 1.4, swing: 0.8 },
-    desc: 'うずをまくようにかまえて、次の自分の番まで待つ。敵の攻撃を受けると、大きな竜巻で敵全体にやり返す。敵が強くなっているほど、水のすがたなら、もっと強い。', cast: '{a}は、うずをまくようにかまえた…！', anim: 'ranma_sig',
+    desc: 'うずをまくように構えて、次の自分の番まで待つ。敵の攻撃を受けると、大きな竜巻で敵全体にやり返す。敵が強くなっているほど、水の姿なら、もっと強い。', cast: '{a}は、うずをまくようにかまえた…！', anim: 'ranma_sig',
   },
 
   // ───────────── 飛竜しょう天はの達人（伝説） ─────────────
@@ -98,12 +98,12 @@ export const R84B_ABILITIES = {
   hr_kokoro: {
     name: '心の水', kana: 'こころのみず', kind: 'skill', job: 'hiryu_master', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'r84bKokoro', left: 3 },
-    desc: '心を、しずかな水のようにする。自分が3回動くまで、水のすがたとお湯のすがたの、両方のよい所を持つ。', cast: '{a}は、目をとじて、心をしずめた…', anim: 'r84b_kokoro',
+    desc: '心を、静かな水のようにする。自分が3回動くまで、水の姿とお湯の姿の、両方のよい所を持つ。', cast: '{a}は、目を閉じて、心を静めた…', anim: 'r84b_kokoro',
   },
   hr_senju: {
     name: 'あまぐりけん・千手', kana: 'あまぐりけんせんじゅ', kind: 'skill', job: 'hiryu_master', mp: 22, target: 'enemies',
     effect: { type: 'phys', mult: 0.37, hits: 12, random: true, r84b: 'te' },
-    desc: '手が千本あるような速さで、敵全体に、ばらばらに12回なぐる。水のすがたなら、もっと手数がふえる。', cast: '{a}のあまぐりけん・千手！', anim: 'r84b_amaguri',
+    desc: '手が千本あるような速さで、敵全体に、ばらばらに12回なぐる。水の姿なら、もっと手数が増える。', cast: '{a}のあまぐりけん・千手！', anim: 'r84b_amaguri',
   },
   hr_kakehiki: {
     name: 'かけひき・極', kana: 'かけひききわみ', kind: 'skill', job: 'hiryu_master', mp: 12, target: 'enemies', role: 'sup',
@@ -113,6 +113,6 @@ export const R84B_ABILITIES = {
   hiryu_master_sig: {
     name: '飛竜こうりんだん', kana: 'ひりゅうこうりんだん', kind: 'skill', job: 'hiryu_master', mp: 28, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.2, element: 'wind', vsBuff84: 0.2 }, { type: 'phys', mult: 0.75, hits: 4, random: true, element: 'wind' }] },
-    desc: 'かまえなくても、空から大きな竜巻を落とす。敵全体に風のダメージ。敵が強くなっているほど強い。さらに、敵にランダムで4回、竜巻で追い打ちをかける。', cast: '{a}「飛竜こうりんだん！」', anim: 'hiryu_master_sig',
+    desc: '構えなくても、空から大きな竜巻を落とす。敵全体に風のダメージ。敵が強くなっているほど強い。さらに、敵にランダムで4回、竜巻で追い打ちをかける。', cast: '{a}「飛竜こうりんだん！」', anim: 'hiryu_master_sig',
   },
 };

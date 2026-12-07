@@ -44,7 +44,7 @@ export const C7_ABILITIES = {
     desc: 'くちばしで、1人を2回つつく。',
   },
   m7_cw_hex: {
-    name: 'みどりの目', kind: 'monster', mp: 5, target: 'enemy',
+    name: '緑の目', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'magic', base: [130, 150], thr: 99, element: 'dark' }, cast: '{a}の目が、あやしい緑色に光った…！', anim: 'a7_hex',
     desc: 'あやしい目の光で、1人に闇のダメージ。',
   },
@@ -61,8 +61,8 @@ export const C7_ABILITIES = {
   },
   m7_ue_swirl: {
     name: '小さなうずしお', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'magic', base: [74, 88], thr: 99, element: 'water' }, cast: '{a}は、ぐるぐると回って、渦潮をおこした！', anim: 'whirlpool',
-    desc: '渦潮をおこして、敵みんなに水のダメージ。',
+    effect: { type: 'magic', base: [74, 88], thr: 99, element: 'water' }, cast: '{a}は、ぐるぐると回って、渦潮を起こした！', anim: 'whirlpool',
+    desc: '渦潮を起こして、敵みんなに水のダメージ。',
   },
   // ── 行進のほうき ──
   m7_mb_bucket: {
@@ -83,7 +83,7 @@ export const C7_ABILITIES = {
   // ── ゲッソー ──
   m7_gs_dash: {
     name: 'ふわふわ体当たり', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3 }, cast: '{a}は、ふわっと上がって、{t}にまっすぐおりてきた！', anim: 'tackle',
+    effect: { type: 'phys', mult: 1.3 }, cast: '{a}は、ふわっと上がって、{t}に真っ直ぐおりてきた！', anim: 'tackle',
     desc: '上からまっすぐおりてきて、1人に大きなダメージ。',
   },
   m7_gs_ink: {
@@ -95,13 +95,13 @@ export const C7_ABILITIES = {
   // ── テレサ ──
   m7_tr_boo: {
     name: 'うしろからおどかす', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45 }, cast: '{a}は、{t}のうしろから、そーっと近づいて…ばあっ！', anim: 'a7_boo',
-    desc: 'うしろからおどかして、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.45 }, cast: '{a}は、{t}の後ろから、そーっと近づいて…ばあっ！', anim: 'a7_boo',
+    desc: '後ろからおどかして、1人に大きなダメージ。',
   },
   m7_tr_shy: {
     name: 'はずかしがる', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'eva', add: 0.25, dur: 30 }, cast: '{a}は、両手で顔をかくして、すきとおってしまった！', anim: 'buff',
-    desc: '顔をかくしてすきとおり、攻撃を当たりにくくする。',
+    effect: { type: 'buff', stat: 'eva', add: 0.25, dur: 30 }, cast: '{a}は、両手で顔を隠して、透き通ってしまった！', anim: 'buff',
+    desc: '顔を隠してすきとおり、攻撃を当たりにくくする。',
   },
   m7_tr_tongue: {
     name: 'べろべろ', kind: 'monster', mp: 3, target: 'enemy',
@@ -115,9 +115,9 @@ export const C7_ABILITIES = {
     desc: '水のムチで、1人に水のダメージ。',
   },
   m7_wy_drain: {
-    name: '元気をすいとる', kind: 'monster', mp: 5, target: 'enemy',
-    effect: { type: 'drainHp', mult: 1.0 }, cast: '{a}は、{t}の元気を、すうっとすいとった！', anim: 'a7_drain',
-    desc: '1人の元気をすいとって、自分のHPを回復する。',
+    name: '元気を吸い取る', kind: 'monster', mp: 5, target: 'enemy',
+    effect: { type: 'drainHp', mult: 1.0 }, cast: '{a}は、{t}の元気を、すうっと吸い取った！', anim: 'a7_drain',
+    desc: '1人の元気を吸い取って、自分のHPを回復する。',
   },
   m7_wy_mist: {
     name: 'つめたいきり', kind: 'monster', mp: 4, target: 'enemies',
@@ -127,7 +127,7 @@ export const C7_ABILITIES = {
   // ── のろいだま ──
   m7_cl_hands: {
     name: 'たくさんの手', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 0.55, hits: 3 }, cast: '{a}の体から、たくさんの手がのびてきた！', anim: 'a7_hands',
+    effect: { type: 'phys', mult: 0.55, hits: 3 }, cast: '{a}の体から、たくさんの手が伸びてきた！', anim: 'a7_hands',
     desc: 'たくさんの手で、1人を3回たたく。',
   },
   m7_cl_eye: {
@@ -150,7 +150,7 @@ export const C7_ABILITIES = {
   m7g_tail: {
     name: 'しっぽの大波', kind: 'monster', target: 'enemies',
     effect: { type: 'phys', mult: 0.62, element: 'water' }, cast: '{a}は、しっぽで水面をたたいた！大波がおしよせる！', anim: 'big_wave',
-    desc: 'しっぽで大波をおこして、敵みんなに水のダメージ。',
+    desc: 'しっぽで大波を起こして、敵みんなに水のダメージ。',
   },
   m7g_spark: {
     name: 'でんきウツボ', kind: 'monster', target: 'enemy',
@@ -159,13 +159,13 @@ export const C7_ABILITIES = {
   },
   m7g_swirl: {
     name: '双子の大渦潮', kind: 'monster', target: 'enemies',
-    effect: { type: 'c7Swirl' }, cast: '2ひきのウツボが、ぐるぐるぐる…と、まわりを回り出した！\n「せーの…！双子の大渦潮！」', anim: 'a7g_swirl',
+    effect: { type: 'c7Swirl' }, cast: '2ひきのウツボが、ぐるぐるぐる…と、周りを回り出した！\n「せーの…！双子の大渦潮！」', anim: 'a7g_swirl',
     desc: '2ひきがそろっている時だけ。いきがたまると、敵みんなにとても大きなダメージ。身を守ると半分になる。',
   },
   m7g_call: {
     name: 'よびもどし', kind: 'monster', target: 'self',
-    effect: { type: 'c7Call' }, cast: '{a}は、水の底にむかって、大きな声でよんだ！', anim: 'a7g_call',
-    desc: 'たおれたきょうだいを、よびもどす。2ひきとも、少し強くなる。',
+    effect: { type: 'c7Call' }, cast: '{a}は、水の底に向かって、大きな声でよんだ！', anim: 'a7g_call',
+    desc: '倒れたきょうだいを、よびもどす。2ひきとも、少し強くなる。',
   },
 
   // ── うずの魔女オクタリア（神殿の ボス）──
@@ -197,11 +197,11 @@ export const C7_ABILITIES = {
   m7t_steal: {
     name: '声うばいの歌', kind: 'monster', target: 'enemy',
     effect: { type: 'c7Steal' }, cast: '{a}は、あまい声で歌い出した…♪\n「その声…あたしに、ちょうだい…」', anim: 'a7t_steal',
-    desc: '1人の声をうばって、声の貝にすいこむ。声をうばわれると、呪文が使えない。声の貝をこわすと、もどる。',
+    desc: '1人の声をうばって、声の貝に吸い込む。声をうばわれると、呪文が使えない。声の貝をこわすと、もどる。',
   },
   m7t_chorus: {
     name: 'うばった声の大合唱', kind: 'monster', target: 'enemies',
-    effect: { type: 'c7Chorus' }, cast: '声の貝が、ぱかっと開いた…！\nうばわれた声が、{a}といっしょに歌い出す！', anim: 'a7t_chorus',
+    effect: { type: 'c7Chorus' }, cast: '声の貝が、ぱかっと開いた…！\nうばわれた声が、{a}と一緒に歌い出す！', anim: 'a7t_chorus',
     desc: '声がたまると使う。敵みんなに、とても大きな呪文のダメージ。たまった声が多いほど強い。声の貝をこわすと止まる。',
   },
   // 声の貝（動かない）
@@ -214,7 +214,7 @@ export const C7_ABILITIES = {
   // ── ゲストの カリム（千年前の 若い 騎士。data/companions-c7.js の KARIM_GUEST）──
   kr7_shield: {
     name: '王家のたて', kana: 'おうけのたて', kind: 'skill', mp: 12, target: 'allies',
-    effect: { type: 'buff', stat: 'def', mult: 1.35, dur: 30 }, cast: '{a}は、王家の紋章のたてを、高くかかげた！\n「みんな、ぼくのうしろへ…！」', anim: 'a7k_shield',
+    effect: { type: 'buff', stat: 'def', mult: 1.35, dur: 30 }, cast: '{a}は、王家の紋章のたてを、高くかかげた！\n「みんな、ぼくの後ろへ…！」', anim: 'a7k_shield',
     desc: '王家のたてをかかげて、仲間みんなの守備力を大きく上げる。',
   },
 };

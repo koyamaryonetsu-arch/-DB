@@ -41,16 +41,16 @@ test('第48回 G4: アバンストラッシュは「A」の 光の 斬げき', (
   assert.ok(Math.hypot(a[0].x - ONE[0].x, a[0].y - ONE[0].y) < 10, 'A は 的の 上');
 });
 
-test('第48回 G4: ドルオーラは 両手の あいだの 球 → 竜の あたまが 先に ついた 光線', () => {
+test('第48回 G4: ドルオーラは 両手の 間の 球 → 竜の 頭が 先に ついた 光線', () => {
   const { parts } = released('ax_doruora', ONE, { ability: 'dk_doruora' });
   const orb = kinds(parts, 'axOrb')[0];
   const beams = kinds(parts, 'axBeam');
   const heads = kinds(parts, 'g4Dragon').filter((p) => p.travel > 0);
-  assert.ok(orb && !(orb.delay > 0), '球は はなつ しゅんかん から');
+  assert.ok(orb && !(orb.delay > 0), '球は 放つ しゅんかん から');
   assert.ok(beams.length >= 1 && beams.every((b) => b.delay >= 150), '光線は 球の あと');
   assert.ok(beams.some((b) => b.w >= 15), '極太');
   assert.equal(heads.length, 1);
-  assert.ok(Math.hypot(heads[0].x1 - ONE[0].x, heads[0].y1 - ONE[0].y) < 20, '竜の あたまが 的へ');
+  assert.ok(Math.hypot(heads[0].x1 - ONE[0].x, heads[0].y1 - ONE[0].y) < 20, '竜の 頭が 的へ');
   // 竜魔の大波動は もっと 太い
   const big = Math.max(...kinds(released('ax_ryuma_daihadou', ONE, { ability: 'ryumajin_sig' }).parts, 'axBeam').map((b) => b.w));
   assert.ok(big > Math.max(...beams.map((b) => b.w)));
@@ -92,7 +92,7 @@ test('第48回 G4: ギガデインは 空から 敵ごとに 稲妻、テラデ�
   assert.ok(kinds(tera, 'g4Cloud').length >= 1, '雷雲の うず');
 });
 
-test('第48回 G4: ミナデインは 4人の いちから 光が 空へ あつまって から 稲妻', () => {
+test('第48回 G4: ミナデインは 4人の いちから 光が 空へ 集まって から 稲妻', () => {
   const { parts, T } = released('ax_minadein', ONE, { ability: 'dt_minadein', dual: true });
   const up = kinds(parts, 'axDash').filter((p) => p.y0 > 120 && p.y1 < 30);
   assert.equal(up.length, 4);

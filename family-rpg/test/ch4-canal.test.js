@@ -77,7 +77,7 @@ test('反撃の構え: 前触れが 出て、物理で 攻撃すると 反撃さ
   assert.ok(!e3.counter);
 });
 
-test('反撃の構え: 何回 あてても 1回の こうどうに 反撃は 1回。たおしたら 反撃しない', () => {
+test('反撃の構え: 何回 あてても 1回の こうどうに 反撃は 1回。倒したら 反撃しない', () => {
   const { b, boss, k } = scorpionBattle(7);
   stance(b, boss);
   k.hp = k.maxHp;
@@ -95,7 +95,7 @@ test('反撃の構え: 何回 あてても 1回の こうどうに 反撃は 1�
   if (!s2.alive) assert.ok(!e2.lines.some((l) => l.endsWith('の反撃！')), e2.lines.join('/'));
 });
 
-test('反撃の構え: つぎの 自分の 番で とける。構えた ターンの のこりの こうどうは しない', () => {
+test('反撃の構え: つぎの 自分の 番で とける。構えた ターンの 残りの こうどうは しない', () => {
   const { b, boss, w } = scorpionBattle(9);
   // 2回こうどうの 1回目で 構える
   b.queue.push({ id: boss.id, cmd: { type: 'ai' }, last: false }, { id: boss.id, cmd: { type: 'ai' }, last: true });
@@ -138,7 +138,7 @@ test('よろい大サソリ: ボスの データ・技・落とす物・戦い�
   for (const a of [...s.actions, ...s.phases.flatMap((p) => p.addActions || [])]) assert.ok(a.id === 'attack' || ABILITIES[a.id], a.id);
   assert.deepEqual(s.phases.map((p) => p.hpBelow), [0.5, 0.25]);
   assert.deepEqual(s.phases[0].summon, ['scorpion_soldier', 'scorpion_soldier']);
-  assert.ok(ITEMS.scorpion_brooch && ITEMS.scorpion_brooch.resist.poison === 0, 'サソリのブローチ: 毒を ふせぐ');
+  assert.ok(ITEMS.scorpion_brooch && ITEMS.scorpion_brooch.resist.poison === 0, 'サソリのブローチ: 毒を 防ぐ');
   assert.deepEqual(s.drops.boss, ['scorpion_brooch']);
   const enc = FIXED_ENCOUNTERS.armor_scorpion;
   assert.ok(enc.boss && !enc.canFlee && enc.bg === 'canal');
@@ -211,7 +211,7 @@ test('地下水路 1階: レバーで たまり水が 入れ替わる。階段�
   assert.ok(all.some((st) => at(st, 5, 4)), '階段へ 行ける');
   assert.ok(all.filter((st) => at(st, 5, 4)).every((st) => st.flags.includes(CANAL_LEVERS.c1)), 'レバーが いる');
   // 右上の 宝箱は レバーを 動かす 前に 行ける
-  assert.ok(all.some((st) => at(st, 26, 3) && !st.flags.length), '右上の へや');
+  assert.ok(all.some((st) => at(st, 26, 3) && !st.flags.length), '右上の 部屋');
   assert.deepEqual(stuckNodes(nodes, s0), [], 'とじこめられない');
   // たまり水の 区画は 水 ⇄ かわいた 底
   assert.equal(effectiveTile(m, 5, 7, () => false), T.CANAL_WATER);
@@ -220,21 +220,21 @@ test('地下水路 1階: レバーで たまり水が 入れ替わる。階段�
   assert.equal(effectiveTile(m, 22, 7, hasOf([CANAL_LEVERS.c1])), T.CANAL_WATER);
 });
 
-test('地下水路 2階: 2つの レバーを 正しく 動かすと おくへの 階段へ。北東の 宝箱は レバー2の 前', () => {
+test('地下水路 2階: 2つの レバーを 正しく 動かすと 奥への 階段へ。北東の 宝箱は レバー2の 前', () => {
   const m = MAPS.canal2;
   const s0 = [21, 35];
   const lv = leversOf(m);
   assert.deepEqual(lv.map((l) => l.flag).sort(), [CANAL_LEVERS.c2a, CANAL_LEVERS.c2b].sort());
   const nodes = leverGraph(m, s0, lv);
   const all = statesOf(nodes);
-  assert.ok(all.some((st) => at(st, 12, 4)), 'おくへの 階段へ 行ける');
+  assert.ok(all.some((st) => at(st, 12, 4)), '奥への 階段へ 行ける');
   assert.ok(all.filter((st) => at(st, 12, 4)).every((st) => st.flags.length === 2), '2つの レバーが いる');
-  assert.ok(all.some((st) => at(st, 36, 9) && !st.flags.includes(CANAL_LEVERS.c2b)), '北東の へや');
+  assert.ok(all.some((st) => at(st, 36, 9) && !st.flags.includes(CANAL_LEVERS.c2b)), '北東の 部屋');
   for (const c of m.chests) assert.ok(all.some((st) => Math.abs(st.pos[0] - c.x) + Math.abs(st.pos[1] - c.y) === 1), `宝箱 ${c.id}`);
   assert.deepEqual(stuckNodes(nodes, s0), [], 'とじこめられない');
 });
 
-test('地下水路 おく: サソリの へやへ 行けて、たおすと せきが くずれて 水路に 水が もどる', () => {
+test('地下水路 おく: サソリの 部屋へ 行けて、倒すと せきが くずれて 水路に 水が もどる', () => {
   const m = MAPS.canal3;
   const boss = m.npcById.armor_scorpion;
   assert.ok(boss.big && boss.sprite === 'mon:armor_scorpion' && SCRIPTS[boss.script]);
@@ -251,10 +251,10 @@ test('地下水路 おく: サソリの へやへ 行けて、たおすと せ�
   assert.ok(r2.has(key(11, 18)));
 });
 
-test('フィールド: 地下水路の 入り口は 村長に たのまれると 開く。サソリを たおすと オアシスに 水が もどり、砂嵐の 切れ目が 開く', () => {
+test('フィールド: 地下水路の 入り口は 村長に たのまれると 開く。サソリを 倒すと オアシスに 水が もどり、砂嵐の 切れ目が 開く', () => {
   const m = MAPS.south;
   const { x: dx, y: dy } = CANAL_DOOR;
-  assert.equal(effectiveTile(m, dx, dy, () => false), T.GRATE, 'はじめは 鉄の こうし');
+  assert.equal(effectiveTile(m, dx, dy, () => false), T.GRATE, '初めは 鉄の こうし');
   assert.equal(effectiveTile(m, dx, dy, hasOf(['c4_canal'])), T.STAIRS_DOWN);
   assert.ok(m.warps.some((w) => w.x === dx && w.y === dy && w.to.map === 'canal1'));
   assert.ok(m.actions.some((a) => a.x === dx && a.y === dy && a.script === 'c4_canal_grate'));
@@ -297,7 +297,7 @@ function boost(bot, level) {
   bot.world.sendSelf(bot.s);
 }
 
-test('第4章 Step 2 を とおして あそべる: 村長 → 地下水路 → よろい大サソリ → オアシスに 水 → 王都への 道', { timeout: 300000 }, async () => {
+test('第4章 Step 2 を 通して 遊べる: 村長 → 地下水路 → よろい大サソリ → オアシスに 水 → 王都への 道', { timeout: 300000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(4402), rateLimit: false });
   const bot = new Bot(world, 'ソラ');
   await bot.login();
@@ -358,7 +358,7 @@ test('第4章 Step 2 を とおして あそべる: 村長 → 地下水路 → 
   await bot.settle();
   await bot.walkTo(12, 11);
   await bot.settle(20000);
-  assert.ok(bot.flag('c4_scorpion'), 'よろい大サソリを たおした');
+  assert.ok(bot.flag('c4_scorpion'), 'よろい大サソリを 倒した');
   assert.ok(c.items.some((i) => i.id === 'scorpion_brooch') || Object.values(c.equip).includes('scorpion_brooch'), 'サソリのブローチ');
   assert.equal(bot.map, 'south', '村へ もどった');
   assert.ok(bot.s.x >= HAM.x && bot.s.x < HAM.x + HAM.w && bot.s.y >= HAM.y && bot.s.y < HAM.y + HAM.h, 'ハミルの 中');
@@ -376,7 +376,7 @@ test('第4章 Step 2 を とおして あそべる: 村長 → 地下水路 → 
   assert.equal(c.objective, C4_OBJ.capital);
 });
 
-test('第4章 Step 2: 目標・仲間会話・地図の しるし。むかしの「続きはアップデートで！」は 村長の たのみに なおる', () => {
+test('第4章 Step 2: 目標・仲間会話・地図の しるし。昔の「続きはアップデートで！」は 村長の たのみに なおる', () => {
   for (const k of ['ami', 'canal', 'scorpion']) {
     const t = C4_OBJ[k];
     assert.ok(KNOWN_OBJECTIVES.has(t), k);
@@ -395,7 +395,7 @@ test('第4章 Step 2: 目標・仲間会話・地図の しるし。むかしの
   assert.deepEqual(CH4_STEPS.slice(6, 8), ['c4_canal', 'c4_scorpion']);
 });
 
-test('家族で: パパの 世界で いっしょに よろい大サソリを たおすと、2人とも ハミルへ。ユイの 物語は そのまま', { timeout: 300000 }, async () => {
+test('家族で: パパの 世界で 一緒に よろい大サソリを 倒すと、2人とも ハミルへ。ユイの 物語は そのまま', { timeout: 300000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(4403), checkPassword: (pw) => pw === 'ほし', rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');
@@ -432,7 +432,7 @@ test('家族で: パパの 世界で いっしょに よろい大サソリを �
     await papa.settle(2000);
     await yui.settle(2000);
   }
-  assert.ok(P.char.flags.c4_scorpion, 'パパの 物語が すすむ');
+  assert.ok(P.char.flags.c4_scorpion, 'パパの 物語が 進む');
   assert.equal(P.char.objective, C4_OBJ.scorpion);
   assert.equal(P.map, 'south');
   assert.equal(Y.map, 'south', 'ユイも いっしょに ハミルへ');

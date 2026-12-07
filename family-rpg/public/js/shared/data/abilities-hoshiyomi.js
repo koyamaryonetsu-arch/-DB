@@ -6,7 +6,7 @@ export const HOSHIYOMI_ABILITIES = {
   // 黒ずくめの追っ手
   m_agent_shot: {
     name: 'しのびうち', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4, critBonus: 0.08, acc: 0.95 }, cast: '{a}は、音もなく{t}のうしろに回り込んだ！', anim: 'agent_shot',
+    effect: { type: 'phys', mult: 1.4, critBonus: 0.08, acc: 0.95 }, cast: '{a}は、音もなく{t}の後ろに回り込んだ！', anim: 'agent_shot',
     desc: '音もなくうしろに回り込んで攻撃する。会心が出やすい。',
   },
   m_agent_smoke: {
@@ -21,9 +21,9 @@ export const HOSHIYOMI_ABILITIES = {
   },
   // 星読みフクロウ
   m_owl_wind: {
-    name: '夜風のはばたき', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [56, 68], thr: 99 }, cast: '{a}が大きくはばたくと、つめたい夜風がふきあれた！', anim: 'owl_wind',
-    desc: '夜風をおこして、敵みんなにダメージ。',
+    name: '夜風の羽ばたき', kind: 'monster', mp: 5, target: 'enemies',
+    effect: { type: 'magic', element: 'wind', base: [56, 68], thr: 99 }, cast: '{a}が大きくはばたくと、冷たい夜風がふきあれた！', anim: 'owl_wind',
+    desc: '夜風を起こして、敵みんなにダメージ。',
   },
   m_owl_gaze: {
     name: '星のまなざし', kind: 'monster', mp: 4, target: 'enemy',
@@ -38,8 +38,8 @@ export const HOSHIYOMI_ABILITIES = {
   // 星くずスライム
   m_stardust_hop: {
     name: '星くずアタック', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3, element: 'light' }, cast: '{a}は、きらきら光りながら{t}にとびついた！', anim: 'stardust_hop',
-    desc: '星くずの光をまとって、とびつく。',
+    effect: { type: 'phys', mult: 1.3, element: 'light' }, cast: '{a}は、きらきら光りながら{t}に飛びついた！', anim: 'stardust_hop',
+    desc: '星くずの光をまとって、飛びつく。',
   },
   m_stardust_shine: {
     name: 'きらきらスター', kind: 'monster', mp: 6, target: 'enemies',
@@ -51,8 +51,8 @@ export const HOSHIYOMI_ABILITIES = {
   // さびしさのゆうれい
   m_ghost_tear: {
     name: 'なみだのしずく', kind: 'monster', mp: 5, target: 'enemy',
-    effect: { type: 'magic', element: 'ice', base: [100, 118], thr: 99 }, cast: '{a}の目から、つめたいなみだがこぼれおちた…', anim: 'ghost_tear',
-    desc: '氷のようにつめたいなみだで、1人にダメージ。',
+    effect: { type: 'magic', element: 'ice', base: [100, 118], thr: 99 }, cast: '{a}の目から、冷たいなみだがこぼれおちた…', anim: 'ghost_tear',
+    desc: '氷のように冷たいなみだで、1人にダメージ。',
   },
   m_ghost_cling: {
     name: 'ひとりにしないで', kind: 'monster', mp: 3, target: 'enemy',
@@ -94,34 +94,34 @@ export const HOSHIYOMI_ABILITIES = {
   // たましいすい
   m_soul_kiss: {
     name: 'たましいのくちづけ', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'drainHp', mult: 1.3 }, cast: '{a}が、{t}に顔をよせてきた…！\n魂がすいとられる…！', anim: 'soul_kiss',
-    desc: '顔をよせて、HPをすいとる。',
+    effect: { type: 'drainHp', mult: 1.3 }, cast: '{a}が、{t}に顔をよせてきた…！\n魂が吸い取られる…！', anim: 'soul_kiss',
+    desc: '顔をよせて、HPを吸い取る。',
   },
   m_soul_chill: {
     name: 'こおりつくさむけ', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [48, 58], thr: 99, debuff: { stat: 'agi', mult: 0.8, dur: 20, chance: 0.5 } }, cast: '{a}が近づくと、あたりが凍りつくように、さむくなった…', anim: 'soul_chill',
+    effect: { type: 'magic', element: 'ice', base: [48, 58], thr: 99, debuff: { stat: 'agi', mult: 0.8, dur: 20, chance: 0.5 } }, cast: '{a}が近づくと、辺りが凍りつくように、寒くなった…', anim: 'soul_chill',
     desc: '凍りつくさむけで、敵みんなにダメージ。素早さが下がることがある。',
   },
   m_soul_joy: {
     name: 'しあわせをすう', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'multi', parts: [{ type: 'magic', element: 'dark', base: [30, 38], thr: 99 }, { type: 'dispel' }] }, cast: '{a}は、まわりのしあわせな気持ちを、すいとった…', anim: 'soul_joy',
-    desc: 'しあわせな気持ちをすいとって、敵みんなの強くなる力を消す。',
+    effect: { type: 'multi', parts: [{ type: 'magic', element: 'dark', base: [30, 38], thr: 99 }, { type: 'dispel' }] }, cast: '{a}は、周りのしあわせな気持ちを、吸い取った…', anim: 'soul_joy',
+    desc: 'しあわせな気持ちを吸い取って、敵みんなの強くなる力を消す。',
   },
   // ひとがたの影
   m_homun_claw: {
     name: 'するどいツメ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45, ignoreDef: 0.2 }, cast: '{a}の指が、するどいツメにかわった！', anim: 'homun_claw',
+    effect: { type: 'phys', mult: 1.45, ignoreDef: 0.2 }, cast: '{a}の指が、するどいツメに変わった！', anim: 'homun_claw',
     desc: 'するどいツメでさく。守りを少しつらぬく。',
   },
   m_homun_blades: {
     name: '影のやいば', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}の足元から、影のやいばが、一斉にのびてきた！', anim: 'homun_blades',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}の足元から、影のやいばが、一斉に伸びてきた！', anim: 'homun_blades',
     desc: '足元からのびる影のやいばで、敵みんなを攻撃する。',
   },
   m_homun_stone: {
     name: '赤い石の力', kind: 'monster', mp: 6, target: 'self',
-    effect: { type: 'regen', base: [70, 84], fixed: true, dur: 20 }, cast: '{a}のむねの赤い石が、どくんと光った！', anim: 'homun_stone',
-    desc: 'むねの赤い石の力で、少しずつHPが回復する。',
+    effect: { type: 'regen', base: [70, 84], fixed: true, dur: 20 }, cast: '{a}の胸の赤い石が、どくんと光った！', anim: 'homun_stone',
+    desc: '胸の赤い石の力で、少しずつHPが回復する。',
   },
 
   // ── ノクトの影（shared/battle-nocto.js）──
@@ -132,14 +132,14 @@ export const HOSHIYOMI_ABILITIES = {
   },
   m_ns_dark: {
     name: 'ひとりぼっちの闇', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'dark', base: [112, 132], thr: 99 }, cast: '{a}のまわりから、つめたい闇があふれだした…！', anim: 'ns_dark',
+    effect: { type: 'magic', element: 'dark', base: [112, 132], thr: 99 }, cast: '{a}の回りから、冷たい闇があふれだした…！', anim: 'ns_dark',
     desc: 'ひとりぼっちの闇で、敵みんなにダメージ。',
   },
   // 職業の まね（だれか 1人の すがたと 職業を まねる。battle-nocto.js の nsMimic）
   m_ns_mimic: {
     name: '影のまね', kind: 'monster', target: 'self',
     effect: { type: 'nsMimic' }, cast: '{a}のすがたが、ゆらりとゆらめいた…', anim: 'ns_mimic',
-    desc: 'だれか1人のすがたと職業をまねる。',
+    desc: 'だれか1人の姿と職業をまねる。',
   },
   // 前ぶれ「きずなを じっと にらんでいる」→ 次の 番に きずなくだき（合体技を 見ると かならず。windup -30 … 次の 番まで ふつうより 少し 早い）
   m_ns_bond_watch: {

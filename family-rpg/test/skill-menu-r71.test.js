@@ -62,7 +62,7 @@ test('cmdOff: まだ ない 人は autoOff を そのまま（第69回の 決め
   assert.deepEqual(fixCmdOff({ autoOff: ['mera'] }).cmdOff, ['mera']);
 });
 
-test('cmdOff: 切り替え（同じ 名前の 技も いっしょ・覚えていない 技は だめ）', () => {
+test('cmdOff: 切り替え（同じ 名前の 技も 一緒・覚えていない 技は だめ）', () => {
   const learned = ['hp_zaoriku', 'dz_zaoriku', 'hoimi'];
   assert.equal(ABILITIES.hp_zaoriku.name, ABILITIES.dz_zaoriku.name);
   assert.deepEqual(toggleOffList([], learned, 'off', 'hp_zaoriku').sort(), ['dz_zaoriku', 'hp_zaoriku']);
@@ -84,11 +84,11 @@ test('サーバーの cmdSkill: on・off・all。autoOff とは 別。主人公�
   assert.equal(c.autoOff, undefined, 'オートの ほうは かわらない');
   bot.send({ t: 'menu', action: 'autoSkill', key: 'self', id: 'hyado', op: 'off' });
   assert.deepEqual(c.autoOff, ['hyado']);
-  assert.deepEqual(c.cmdOff, ['mera'], '命令の ほうは かわらない');
+  assert.deepEqual(c.cmdOff, ['mera'], '命令の ほうは 変わらない');
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', id: 'not_a_skill', op: 'off' });
   assert.equal(lastMenu(bot).ok, false);
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', id: 'mera', op: 'on' });
-  assert.deepEqual(c.cmdOff, [], '空でも 配列で のこす（うつしかえ ずみ）');
+  assert.deepEqual(c.cmdOff, [], '空でも 配列で 残す（うつしかえ ずみ）');
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', id: 'hyado', op: 'off' });
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', op: 'all' });
   assert.equal(lastMenu(bot).ok, true);
@@ -109,7 +109,7 @@ test('サーバーの cmdSkill: on・off・all。autoOff とは 別。主人公�
   assert.deepEqual(allyFromCharacter(mina).cmdOff, [id]);
 });
 
-test('うつしかえ: 第69回の セーブ（autoOff だけ）は ロードで cmdOff にも 入る（autoOff も のこる）', async () => {
+test('うつしかえ: 第69回の セーブ（autoOff だけ）は ロードで cmdOff にも 入る（autoOff も 残る）', async () => {
   const { world, bot, c } = await hero('mage', 12);
   c.autoOff = ['mera'];
   delete c.cmdOff;
@@ -181,7 +181,7 @@ test('作戦: 「オートで使う技を選ぶ」と「命令で出す技を選
 });
 
 // ───────────── B・C. 呪文・技の メニューの 小さな まど ─────────────
-test('呪文・技の メニュー: えらぶと「使う」→ お気に入り → 命令の一覧に出さない／出す → やめる（回復・回復以外・覚えた技・お気に入り）', () => {
+test('呪文・技の メニュー: 選ぶと「使う」→ お気に入り → 命令の一覧に出さない／出す → やめる（回復・回復以外・覚えた技・お気に入り）', () => {
   const m = src('js/client/ui/menu.js');
   const ask = m.slice(m.indexOf('  skillAsk(c, id'), m.indexOf('  doSkillAct('));
   const order = ["value: 'use'", 'items.push(...pre)', "value: fav ? 'remove' : 'add'", "value: 'cmd'", "label: 'やめる'"].map((w) => ask.indexOf(w));
@@ -207,7 +207,7 @@ test('呪文・技の メニュー: えらぶと「使う」→ お気に入り 
 test('戦い: ☆お気に入りの 下に「Y：お気に入り」「長おし：お気に入り」。せつめいは ★の とき「はずす」', () => {
   assert.equal(favKeyHint(false, false), 'Y：お気に入り');
   assert.equal(favKeyHint(true, false), '長おし：お気に入り');
-  assert.equal(favKeyHint(true, true), '長おし：はずす');
+  assert.equal(favKeyHint(true, true), '長おし：外す');
   const b = src('js/client/battle.js');
   assert.match(b, /el\('div', \{ class: 'favkey', text: favKeyHint\(this\.touchUi\(\), on\) \}\)/);
   assert.match(b, /tapConfirm/, 'タップ 1回め せつめい・2回め 使う は その まま');
@@ -215,7 +215,7 @@ test('戦い: ☆お気に入りの 下に「Y：お気に入り」「長おし�
 });
 
 // ───────────── A. お気に入りの せつめい ─────────────
-test('お気に入りの ならびかえ: えらんでいる 技（つかんでいる 技）の 種類・MP・相手・威力・せつめい', () => {
+test('お気に入りの 並びかえ: 選んでいる 技（つかんでいる 技）の 種類・MP・相手・威力・せつめい', () => {
   const c = newCharacter({ id: 'p', name: 'テスト', look: {}, job: 'mage' });
   gainExp(c, expForLevel(20) - c.exp);
   const x = skillCardInfo('mera', c);
@@ -234,7 +234,7 @@ test('お気に入りの ならびかえ: えらんでいる 技（つかんで�
 });
 
 // ───────────── D. 合体技 ─────────────
-test('メニューの 合体技: 名前は ふつうの 技の 行と おなじ 大きさ（戦いの コマンドは 大きい まま）', () => {
+test('メニューの 合体技: 名前は 普通の 技の 行と おなじ 大きさ（戦いの コマンドは 大きい まま）', () => {
   const fx = src('js/client/render/dualfx.js');
   assert.match(fx, /\.menu \.item\.sk-row\.dual-row \.dual-nm \{ flex-basis: 100%; color: inherit; \}/);
   assert.doesNotMatch(fx, /\.menu \.item\.sk-row\.dual-row[^{]*\{[^}]*font-size/);
@@ -296,7 +296,7 @@ test('覚えた技（職業で見る）: 今の 職業が 先・あとは 職業
   assert.deepEqual(mon.map((t) => t.id), ['other']);
 });
 
-test('覚えた技（画面）: 2列の わく・L・R で タブ・Y で 見方・えらんだ あとも カーソルは おなじ 技（つくりなおしは reSkills）', () => {
+test('覚えた技（画面）: 2列の わく・L・R で タブ・Y で 見方・選んだ あとも カーソルは おなじ 技（つくりなおしは reSkills）', () => {
   const m = src('js/client/ui/menu.js');
   const sk = m.slice(m.indexOf('  skillsView(active, who'), m.indexOf('  sendFavOrder('));
   assert.match(sk, /m\.root\.classList\.add\('fav-grid', 'learn-grid'\)/);

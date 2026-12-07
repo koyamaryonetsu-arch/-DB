@@ -41,7 +41,7 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'attack' }, { w: 3, id: 'm_ar1_punch' }, { w: 1, id: 'm_ar1_flex', cond: 'notRecent:m_ar1_flex' },
       { w: 2, id: 'm_ar1_charge', cond: ['notRecent:m_ar1_charge', 'notRecent:m_ar1_bomb'] },
     ],
-    phases: [{ hpBelow: 0.4, msg: ['力自慢の戦士は、むねをドンとたたいた！', '「まだまだ、これからだ！」…動きが速くなった！'], speed: 1.25 }],
+    phases: [{ hpBelow: 0.4, msg: ['力自慢の戦士は、胸をドンとたたいた！', '「まだまだ、これからだ！」…動きが速くなった！'], speed: 1.25 }],
     desc: 'サファラ闘技場のランク1の王者。自分の力が自慢。大きく息をすって力をためたら、次の番に「ばくれつかぶとわり」。身を守ろう。',
   },
 
@@ -54,7 +54,7 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'attack' }, { w: 3, id: 'm_ar2_slash' }, { w: 1, id: 'm_ar2_sand', cond: 'notRecent:m_ar2_sand' },
       { w: 4, id: 'm_ar2_signal', cond: ['c5:arTeam2', 'notRecent:m_ar2_signal', 'notRecent:m_ar2_combo'] },
     ],
-    desc: '砂嵐三兄弟の長男。口笛の合図で、3人の合体技「砂嵐トライアングル」。弟たちを先にたおすと、合体技が弱くなる。',
+    desc: '砂嵐三兄弟の長男。口笛の合図で、3人の合体技「砂嵐トライアングル」。弟たちを先に倒すと、合体技が弱くなる。',
   },
   ar_pirate2: {
     name: '真ん中のジュバ', lv: 40, hp: 1900, mp: 40, str: 140, def: 84, agi: 84, mag: 40, exp: 900, gold: 400,
@@ -80,7 +80,7 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'attack' }, { w: 3, id: 'm_ar3_fist' }, { w: 2, id: 'm_ar3_blaze', cond: 'notRecent:m_ar3_blaze' },
       { w: 3, id: 'm_ar3_glow', cond: 'notRecent:m_ar3_glow' },
     ],
-    phases: [{ hpBelow: 0.5, msg: ['ランプの大魔人は、ランプのけむりを大きく吹き上げた！', '「おもしろい！もっと本気を見せてやろう！」'], turns: 2, speed: 0.75 }],
+    phases: [{ hpBelow: 0.5, msg: ['ランプの大魔人は、ランプのけむりを大きく吹き上げた！', '「面白い！もっと本気を見せてやろう！」'], turns: 2, speed: 0.75 }],
     desc: 'サファラ闘技場のランク3の王者。金色のランプからあらわれる大魔人。体が金色に光ったら、次の番まで呪文を跳ね返す。光っている間は、武器や特技で戦おう。',
   },
   ar_lamp: {
@@ -100,7 +100,7 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'attack' }, { w: 3, id: 'm_ar4_sun_slash' }, { w: 1, id: 'm_ar4_twin', cond: 'notRecent:m_ar4_twin' },
       { w: 9, id: 'm_ar4_sun_dance', cond: ['deadFriend:ar_moon', 'notRecent:m_ar4_sun_dance'] },
     ],
-    desc: '双子の剣士の兄。炎の剣を使う。月の剣士ルナがたおれると、よみがえりのまいで生き返らせる。2人を同じころにたおそう。',
+    desc: '双子の剣士の兄。炎の剣を使う。月の剣士ルナが倒れると、よみがえりのまいで生き返らせる。2人を同じころに倒そう。',
   },
   ar_moon: {
     name: '月の剣士ルナ', lv: 46, hp: 2900, mp: 60, str: 156, def: 98, agi: 94, mag: 60, exp: 2400, gold: 1000,
@@ -110,7 +110,7 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'attack' }, { w: 3, id: 'm_ar4_moon_slash' }, { w: 1, id: 'm_ar4_twin', cond: 'notRecent:m_ar4_twin' },
       { w: 9, id: 'm_ar4_moon_dance', cond: ['deadFriend:ar_sun', 'notRecent:m_ar4_moon_dance'] },
     ],
-    desc: '双子の剣士の妹。すばやい2回切り。太陽の剣士ソルがたおれると、よみがえりのまいで生き返らせる。',
+    desc: '双子の剣士の妹。素早い2回切り。太陽の剣士ソルが倒れると、よみがえりのまいで生き返らせる。',
   },
 
   // ───── ランク5 ─────
@@ -140,17 +140,17 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'm_ar6_dive', cond: 'notRecent:m_ar6_dive' },
     ],
     phases: [
-      { hpBelow: 0.75, msg: ['砂ザメの王は、せびれで砂をはね上げた！', '闘技場の砂の下から、砂ザメたちがあらわれた！'], summon: ['ar_shark', 'ar_shark'] },
-      { hpBelow: 0.25, msg: ['砂ザメの王の目が、まっかに光った！', '動きが速くなった…！'], speed: 1.2 },
+      { hpBelow: 0.75, msg: ['砂ザメの王は、せびれで砂をはね上げた！', '闘技場の砂の下から、砂ザメたちが現れた！'], summon: ['ar_shark', 'ar_shark'] },
+      { hpBelow: 0.25, msg: ['砂ザメの王の目が、真っ赤に光った！', '動きが速くなった…！'], speed: 1.2 },
     ],
-    desc: '伝説の部、ランク6の王者。砂の海からやって来た、とても大きな砂ザメ。砂にもぐったら、次の番まで攻撃がとどかない。砂がもり上がったら大ジャンプ。身を守ろう。雷がよく効く。',
+    desc: '伝説の部、ランク6の王者。砂の海からやって来た、とても大きな砂ザメ。砂にもぐったら、次の番まで攻撃が届かない。砂がもり上がったら大ジャンプ。身を守ろう。雷がよく効く。',
   },
   ar_shark: {
     name: '王の砂ザメ', lv: 51, hp: 2000, mp: 0, str: 270, def: 120, agi: 90, mag: 20, exp: 900, gold: 300,
     race: 'beast', size: 'm', speed: 1, hit: 'bite', art: 'sand_shark', tint: { hueTo: 30, sat: 0.9, light: 0.9 },
     resist: { bolt: 1.4, ice: 1.2, fire: 0.8, wind: 0.8, poison: 0.5, sleep: 0.4, confuse: 0.6 },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_shark_double' }, { w: 2, id: 'm_shark_fin', cond: 'notRecent:m_shark_fin' }],
-    desc: '砂ザメの王の子分。2回つづけてかみついてくる。',
+    desc: '砂ザメの王の子分。2回続けてかみついてくる。',
   },
 
   // ───── ランク7（伝説の部）─────
@@ -167,7 +167,7 @@ export const ARENA_MONSTERS = {
       { w: 2, id: 'm_ar7_charge', cond: ['notRecent:m_ar7_charge', 'notRecent:m_ar7_rainbow'] },
     ],
     phases: [{ hpBelow: 0.3, msg: ['七色の魔導王のよろいが、にじ色にかがやいた！', '「わたしの光は、まだ消えぬ！」…魔力が上がった！'], buff: { atk: 1.15 } }],
-    desc: '伝説の部、ランク7の王者。炎・氷・雷・風のよろいをまとう。よろいと同じ属性の攻撃はすいこんで回復してしまう。弱点の属性でよろいをくだこう（炎⇔氷・雷⇔風）。七色の光が集まったら大技。',
+    desc: '伝説の部、ランク7の王者。炎・氷・雷・風のよろいをまとう。よろいと同じ属性の攻撃は吸い込んで回復してしまう。弱点の属性でよろいをくだこう（炎⇔氷・雷⇔風）。七色の光が集まったら大技。',
   },
 
   // ───── ランク8（伝説の部。合体技の 組 'legend'）─────
@@ -180,14 +180,14 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'm_ar8_signal', cond: ['c5:arTeam2', 'notRecent:m_ar8_signal', 'notRecent:m_ar8_combo'] },
     ],
     phases: [{ hpBelow: 0.4, msg: ['伝説のチャンピオンの体から、金色の気があふれ出した！', '「見事だ…！だが、伝説はここからだ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
-    desc: '伝説の部、ランク8の王者。むかし、この闘技場で1度も負けなかったという伝説のチャンピオン。剣を高くかかげたら、2人の弟子との合体技の合図。弟子を先にたおすと弱くなる。',
+    desc: '伝説の部、ランク8の王者。昔、この闘技場で1度も負けなかったという伝説のチャンピオン。剣を高くかかげたら、2人の弟子との合体技の合図。弟子を先に倒すと弱くなる。',
   },
   ar_disciple1: {
     name: '伝説の弟子ライ', lv: 56, hp: 6400, mp: 100, str: 268, def: 128, agi: 112, mag: 60, exp: 3000, gold: 1000,
     race: 'human', size: 'm', boss: true, turns: 1, speed: 1, hit: 'smash', art: 'arena_fighter_b', artScale: 0.92, arena: { team: 'legend' },
     resist: { ...BOSS_STATUS },
     actions: [{ w: 3, id: 'attack' }, { w: 4, id: 'm_ar8_fist' }],
-    desc: '伝説のチャンピオンの弟子。すばやいれんだが得意。',
+    desc: '伝説のチャンピオンの弟子。素早いれんだが得意。',
   },
   ar_disciple2: {
     name: '伝説の弟子カイ', lv: 56, hp: 7000, mp: 300, str: 222, def: 168, agi: 80, mag: 200, exp: 3000, gold: 1000,
@@ -208,8 +208,8 @@ export const ARENA_MONSTERS = {
       { w: 2, id: 'm_ar9_fire_inhale', cond: ['notRecent:m_ar9_fire_inhale', 'notRecent:m_ar9_fire_blast'] },
       { w: 9, id: 'm_ar9_fire_call', cond: ['deadFriend:ar_ice_drake', 'notRecent:m_ar9_fire_call'] },
     ],
-    phases: [{ hpBelow: 0.3, msg: ['炎の竜ヒートの体から、炎が吹き上がった！', '「まだまだ、もえたりないぞ！」…動きが速くなった！'], speed: 1.15 }],
-    desc: '伝説の部、ランク9の王者。炎と氷の竜兄弟の兄。大きく息をすったら、次の番に炎のブレス。氷がよく効く。氷の竜クールがたおれると、よびもどしの声で生き返らせる。',
+    phases: [{ hpBelow: 0.3, msg: ['炎の竜ヒートの体から、炎が吹き上がった！', '「まだまだ、燃えたりないぞ！」…動きが速くなった！'], speed: 1.15 }],
+    desc: '伝説の部、ランク9の王者。炎と氷の竜兄弟の兄。大きく息をすったら、次の番に炎のブレス。氷がよく効く。氷の竜クールが倒れると、よびもどしの声で生き返らせる。',
   },
   ar_ice_drake: {
     name: '氷の竜クール', lv: 68, hp: 16500, mp: 400, str: 550, def: 220, agi: 140, mag: 400, exp: 22000, gold: 6000,
@@ -221,8 +221,8 @@ export const ARENA_MONSTERS = {
       { w: 2, id: 'm_ar9_ice_inhale', cond: ['notRecent:m_ar9_ice_inhale', 'notRecent:m_ar9_ice_blast'] },
       { w: 9, id: 'm_ar9_ice_call', cond: ['deadFriend:ar_fire_drake', 'notRecent:m_ar9_ice_call'] },
     ],
-    phases: [{ hpBelow: 0.3, msg: ['氷の竜クールのまわりに、吹雪がうずをまいた！', '「お兄ちゃんには、負けないよ！」…動きが速くなった！'], speed: 1.15 }],
-    desc: '伝説の部、ランク9の王者。炎と氷の竜兄弟の妹。大きく息をすったら、次の番に氷のブレス。炎がよく効く。炎の竜ヒートがたおれると、よびもどしの声で生き返らせる。',
+    phases: [{ hpBelow: 0.3, msg: ['氷の竜クールの周りに、吹雪がうずをまいた！', '「お兄ちゃんには、負けないよ！」…動きが速くなった！'], speed: 1.15 }],
+    desc: '伝説の部、ランク9の王者。炎と氷の竜兄弟の妹。大きく息をすったら、次の番に氷のブレス。炎がよく効く。炎の竜ヒートが倒れると、よびもどしの声で生き返らせる。',
   },
 
   // ───── 第65回 C: ランク10（伝説の部。合体技の 組 'stars'・星の よろい）─────
@@ -241,7 +241,7 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'm_ar10_signal', cond: ['c5:arTeam2', 'notRecent:m_ar10_signal', 'notRecent:m_ar10_combo'] },
     ],
     phases: [{ hpBelow: 0.4, msg: ['星の大王者レグルスのたてがみが、まぶしい金色にもえ上がった！', '「見事だ…！だが、王者の星は、まだしずまぬ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
-    desc: '伝説の部、ランク10の王者。夜空のしし座からおりてきたという、金色の大王者。炎・氷・雷・風のよろいをまとい、同じ属性の攻撃はすいこんでしまう。弱点（炎⇔氷・雷⇔風）でくだこう。たてがみがかがやいたら、3人の合体技の合図。',
+    desc: '伝説の部、ランク10の王者。夜空のしし座からおりてきたという、金色の大王者。炎・氷・雷・風のよろいをまとい、同じ属性の攻撃は吸い込んでしまう。弱点（炎⇔氷・雷⇔風）でくだこう。たてがみがかがやいたら、3人の合体技の合図。',
   },
   ar_altair: {
     name: '彦星のアルタ', lv: 74, hp: 8400, mp: 300, str: 550, def: 200, agi: 170, mag: 300, exp: 6000, gold: 2000,
@@ -271,8 +271,8 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'attack' }, { w: 3, id: 'm_ar11_claw' }, { w: 2, id: 'm_ar11_icicle', cond: 'notRecent:m_ar11_icicle' },
       { w: 2, id: 'm_ar11_inhale', cond: ['c5:arFrozen', 'notRecent:m_ar11_inhale', 'notRecent:m_ar11_blizzard'] },
     ],
-    phases: [{ hpBelow: 0.35, msg: ['白銀の大王者ボレアスの毛が、ぎらぎらと銀色に光った！', '「おもしろい…！北の風は、まだやまぬ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
-    desc: '伝説の部、ランク11の王者。北のはての雪山から来た、白銀の毛の大王者。体がこおっている間は、炎いがいはほとんど効かない。炎で氷をとかすと、大チャンス。こおった体で大きく息をすったら、次の番に大吹雪。',
+    phases: [{ hpBelow: 0.35, msg: ['白銀の大王者ボレアスの毛が、ぎらぎらと銀色に光った！', '「面白い…！北の風は、まだやまぬ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
+    desc: '伝説の部、ランク11の王者。北のはての雪山から来た、白銀の毛の大王者。体が凍っている間は、炎いがいはほとんど効かない。炎で氷をとかすと、大チャンス。凍った体で大きく息をすったら、次の番に大吹雪。',
   },
   ar_snowman: {
     name: '雪だるまのコロン', lv: 82, hp: 9000, mp: 300, str: 600, def: 230, agi: 110, mag: 400, exp: 6000, gold: 2000,
@@ -305,7 +305,7 @@ export const ARENA_MONSTERS = {
       { w: 2, id: 'm_ar12_inhale', cond: ['c5:arBubbled', 'notRecent:m_ar12_inhale', 'notRecent:m_ar12_maelstrom'] },
     ],
     phases: [{ hpBelow: 0.35, msg: ['深海の大王者リヴァイアスのうろこが、青白く光りだした！', '「よくぞ、ここまで…！海の底の力を、見せてやろう！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
-    desc: '伝説の部、ランク12の王者。海の一番深い所から来た、青い大きな竜。体をあわのよろいでつつんでいる。あわは、どんな攻撃でも1回当たると1つはじける。全部はじけたら、大チャンス。あわの中で回り始めたら、次の番に大渦潮。あわが多いほど、うずは大きい。雷がよく効く。',
+    desc: '伝説の部、ランク12の王者。海の一番深い所から来た、青い大きな竜。体をあわのよろいで包んでいる。あわは、どんな攻撃でも1回当たると1つはじける。全部はじけたら、大チャンス。あわの中で回り始めたら、次の番に大渦潮。あわが多いほど、うずは大きい。雷がよく効く。',
   },
   ar_bubble_crab: {
     name: 'あわふきガニのブクブ', lv: 88, hp: 10000, mp: 300, str: 640, def: 300, agi: 100, mag: 420, exp: 6500, gold: 2200,
@@ -319,7 +319,7 @@ export const ARENA_MONSTERS = {
     race: 'spirit', size: 'm', flying: true, boss: true, turns: 1, speed: 1, hit: 'bash', art: 'glow_jelly', artScale: 1.3, tint: { hueTo: 300, sat: 1.0, light: 1.15 },
     resist: { ...BOSS_STATUS, bolt: 1.2, fire: 1.1 },
     actions: [{ w: 4, id: 'm_ar12_heal', cond: ['allyHurt', 'notRecent:m_ar12_heal'] }, { w: 3, id: 'attack' }, { w: 3, id: 'm_ar12_sting' }],
-    desc: '深海の大王者の家来。やさしく光る、むらさきのクラゲ。光で王者のきずを治し、しょくしゅでしびれさせる。雷がよく効く。',
+    desc: '深海の大王者の家来。優しく光る、むらさきのクラゲ。光で王者の傷を治し、しょくしゅでしびれさせる。雷がよく効く。',
   },
 
   // ───── 第80回 C: ランク13（伝説の部。時の まきもどし）─────
@@ -336,8 +336,8 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'm_ar13_flip', cond: ['c5:arCanFlip', 'notRecent:m_ar13_flip', 'notRecent:m_ar13_rewind'] },
       { w: 2, id: 'm_ar13_inhale', cond: ['c5:arNoFlip', 'notRecent:m_ar13_inhale', 'notRecent:m_ar13_storm'] },
     ],
-    phases: [{ hpBelow: 0.35, msg: ['時の大王者クロノガルドの歯車が、ぎりぎりと速く回りだした！', '「時をこえて来た者たちよ…！ここからが本番だ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
-    desc: '伝説の部、ランク13の王者。いくつもの時代をこえて来た、歯車の大きな竜。大きな砂時計をさかさまにすると、次の番までに受けたダメージを、まきもどしてしまう。その間にダメージを受けないと、時がゆがんで大チャンス。雷がよく効く。',
+    phases: [{ hpBelow: 0.35, msg: ['時の大王者クロノガルドの歯車が、ぎりぎりと速く回りだした！', '「時を越えて来た者たちよ…！ここからが本番だ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
+    desc: '伝説の部、ランク13の王者。いくつもの時代を越えて来た、歯車の大きな竜。大きな砂時計を逆さまにすると、次の番までに受けたダメージを、まきもどしてしまう。その間にダメージを受けないと、時がゆがんで大チャンス。雷がよく効く。',
   },
   ar_clock_knight: {
     name: '時計の騎士チクタク', lv: 96, hp: 11000, mp: 300, str: 700, def: 320, agi: 120, mag: 420, exp: 7500, gold: 2500,

@@ -11,7 +11,7 @@ export const KUMOI_ABILITIES = {
   },
   m_sleep_cloud: {
     name: 'ねむり雲', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'status', status: 'sleep', chance: 0.3, turns: [1, 2] }, cast: '{a}の毛から、ふわふわのねむり雲がひろがった…！', anim: 'sleep_cloud',
+    effect: { type: 'status', status: 'sleep', chance: 0.3, turns: [1, 2] }, cast: '{a}の毛から、ふわふわのねむり雲が広がった…！', anim: 'sleep_cloud',
     desc: 'ねむり雲で、敵みんなをねむらせることがある。',
   },
   m_wool_puff: {
@@ -22,7 +22,7 @@ export const KUMOI_ABILITIES = {
   // 空とびエイ
   m_ray_glide: {
     name: '急降下', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45, acc: 0.9 }, cast: '{a}は、雲の上から{t}に、まっすぐまいおりてきた！', anim: 'ray_glide',
+    effect: { type: 'phys', mult: 1.45, acc: 0.9 }, cast: '{a}は、雲の上から{t}に、真っ直ぐまいおりてきた！', anim: 'ray_glide',
     desc: '空の上から、1人にまいおりて攻撃する。',
   },
   m_ray_sting: {
@@ -33,17 +33,17 @@ export const KUMOI_ABILITIES = {
   m_ray_wave: {
     name: '雲の波', kind: 'monster', mp: 6, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [36, 46], thr: 99 }, cast: '{a}が大きなひれをふると、雲の波がおしよせた！', anim: 'cloud_wave',
-    desc: '雲の波をおこして、敵みんなにダメージ。',
+    desc: '雲の波を起こして、敵みんなにダメージ。',
   },
   // かみなりぐも
   m_puff_bolt: {
     name: 'いなずま', kind: 'monster', mp: 5, target: 'enemy',
-    effect: { type: 'magic', element: 'bolt', base: [72, 88], thr: 99 }, cast: '{a}がゴロゴロ鳴って、{t}に稲妻がおちた！', anim: 'puff_bolt',
-    desc: '1人に稲妻をおとす。',
+    effect: { type: 'magic', element: 'bolt', base: [72, 88], thr: 99 }, cast: '{a}がゴロゴロ鳴って、{t}に稲妻が落ちた！', anim: 'puff_bolt',
+    desc: '1人に稲妻を落とす。',
   },
   m_puff_rain: {
-    name: 'かみなりの雨', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'bolt', base: [40, 50], thr: 99 }, cast: '{a}が大きくふくらんで、稲妻の雨がふりそそいだ！', anim: 'thunder_rain',
+    name: '雷の雨', kind: 'monster', mp: 8, target: 'enemies',
+    effect: { type: 'magic', element: 'bolt', base: [40, 50], thr: 99 }, cast: '{a}が大きくふくらんで、稲妻の雨が降り注いだ！', anim: 'thunder_rain',
     desc: '稲妻の雨をふらせて、敵みんなにダメージ。',
   },
   m_puff_charge: {
@@ -59,8 +59,8 @@ export const KUMOI_ABILITIES = {
   },
   m_serpent_breath: {
     name: '雲のいき', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [42, 52], thr: 99, breath: true }, cast: '{a}は、つめたい雲のいきをはきだした！', anim: 'cloud_breath',
-    desc: 'つめたい雲のいきで、敵みんなにダメージ。',
+    effect: { type: 'magic', element: 'wind', base: [42, 52], thr: 99, breath: true }, cast: '{a}は、冷たい雲のいきをはきだした！', anim: 'cloud_breath',
+    desc: '冷たい雲のいきで、敵みんなにダメージ。',
   },
 
   // ── しずみゆく島の 古い神殿 ──
@@ -72,8 +72,8 @@ export const KUMOI_ABILITIES = {
   },
   m_keeper_wall: {
     name: '石のかべ', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.5, dur: 25 }, cast: '{a}の体が、石のかべのようにかたまった！', anim: 'guard',
-    desc: '石のかべのようにかたまって、守りを大きく上げる。',
+    effect: { type: 'buff', stat: 'def', mult: 1.5, dur: 25 }, cast: '{a}の体が、石のかべのように固まった！', anim: 'guard',
+    desc: '石のかべのように固まって、守りを大きく上げる。',
   },
   // 岩もぐら
   m_mole_drill: {
@@ -95,7 +95,7 @@ export const KUMOI_ABILITIES = {
   m_larva_curl: {
     name: 'まるまる', kind: 'monster', target: 'self',
     effect: { type: 'buff', stat: 'def', mult: 1.4, dur: 25 }, cast: '{a}は、くるりとまるまった！', anim: 'guard',
-    desc: 'まるまって、守りを上げる。',
+    desc: '丸まって、守りを上げる。',
   },
   // はにわ兵
   m_haniwa_spear: {
@@ -110,20 +110,20 @@ export const KUMOI_ABILITIES = {
   },
   // 雲間のゆうれい
   m_wraith_chill: {
-    name: 'つめたい手', kind: 'monster', mp: 5, target: 'enemy',
-    effect: { type: 'magic', element: 'ice', base: [96, 114], thr: 99 }, cast: '{a}は、つめたい手で{t}にふれた！', anim: 'wraith_chill',
-    desc: '氷のようにつめたい手で、1人にダメージ。',
+    name: '冷たい手', kind: 'monster', mp: 5, target: 'enemy',
+    effect: { type: 'magic', element: 'ice', base: [96, 114], thr: 99 }, cast: '{a}は、冷たい手で{t}にふれた！', anim: 'wraith_chill',
+    desc: '氷のように冷たい手で、1人にダメージ。',
   },
   m_wraith_mist: {
     name: '雲のきり', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'status', status: 'blind', chance: 0.35, turns: [2, 3] }, cast: '{a}のまわりから、こい雲のきりがわきだした…！', anim: 'mist',
+    effect: { type: 'status', status: 'blind', chance: 0.35, turns: [2, 3] }, cast: '{a}の回りから、こい雲のきりがわきだした…！', anim: 'mist',
     desc: 'こいきりで、敵みんなの目をくらませることがある。',
   },
   // 雷雲ワイバーン
   m_wyvern_dive: {
     name: '翼の急降下', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.5, acc: 0.9 }, cast: '{a}は、雷雲の上から{t}にとびかかった！', anim: 'wyvern_dive',
-    desc: '空の上から、1人にとびかかる。',
+    effect: { type: 'phys', mult: 1.5, acc: 0.9 }, cast: '{a}は、雷雲の上から{t}に飛びかかった！', anim: 'wyvern_dive',
+    desc: '空の上から、1人に飛びかかる。',
   },
   m_wyvern_thunder: {
     name: 'いかずちのいき', kind: 'monster', mp: 8, target: 'enemies',
@@ -150,14 +150,14 @@ export const KUMOI_ABILITIES = {
   },
   // 前ぶれ「大あごを 大きく 開けた」→ つぎの 番に 大地のみこみ（みんなに 物理。守りを 半分 むし。身を 守ると 半分）
   m_gaia_maw: {
-    name: '大地のみこみの前触れ', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_gaia_devour' }, cast: '{a}が、大あごを大きく開けた…！\n島の土が、すいこまれていく…！', anim: 'maw_charge',
-    desc: '次の番に「大地のみこみ」。身を守ろう。',
+    name: '大地飲み込みの前触れ', kind: 'monster', target: 'self',
+    effect: { type: 'telegraph', next: 'm_gaia_devour' }, cast: '{a}が、大あごを大きく開けた…！\n島の土が、吸い込まれていく…！', anim: 'maw_charge',
+    desc: '次の番に「大地飲み込み」。身を守ろう。',
   },
   m_gaia_devour: {
-    name: '大地のみこみ', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 1.45, ignoreDef: 0.5 }, cast: '{a}の、大地のみこみ！\n大地ごと、みんなをのみこもうとする！', anim: 'gaia_devour',
-    desc: '大地ごとのみこもうとする。敵みんなに、とても大きなダメージ。身を守ると半分になる。',
+    name: '大地飲み込み', kind: 'monster', target: 'enemies',
+    effect: { type: 'phys', mult: 1.45, ignoreDef: 0.5 }, cast: '{a}の、大地飲み込み！\n大地ごと、みんなを飲み込もうとする！', anim: 'gaia_devour',
+    desc: '大地ごと飲み込もうとする。敵みんなに、とても大きなダメージ。身を守ると半分になる。',
   },
   // 体
   m_gaia_coil: {
@@ -188,9 +188,9 @@ export const KUMOI_ABILITIES = {
     desc: '毒ばりでさす。毒にすることがある。',
   },
   m_gaia_feed: {
-    name: '土はこび', kind: 'monster', target: 'self',
-    effect: { type: 'gaiaFeed', pct: 0.05 }, cast: '{a}が、島の土をかき集めて、体にはこんだ！', anim: 'gaia_feed',
-    desc: '島の土を体にはこんで、体と頭のキズをふさぐ。',
+    name: '土運び', kind: 'monster', target: 'self',
+    effect: { type: 'gaiaFeed', pct: 0.05 }, cast: '{a}が、島の土をかき集めて、体に運んだ！', anim: 'gaia_feed',
+    desc: '島の土を体に運んで、体と頭のキズをふさぐ。',
   },
   // 前ぶれ「毒ばりが むらさきに 光った」→ つぎの 番に 毒ばりの雨（ばらばらに 6回）
   m_gaia_needle_charge: {
@@ -201,6 +201,6 @@ export const KUMOI_ABILITIES = {
   m_gaia_needles: {
     name: '毒ばりの雨', kind: 'monster', target: 'enemies',
     effect: { type: 'phys', mult: 1.0, hits: 6, random: true }, cast: '{a}の、毒ばりの雨！\n毒ばりが、雨のようにふってきた！', anim: 'needle_rain',
-    desc: '毒ばりを雨のようにふらせる。だれに当たるかは、わからない。身を守ると半分になる。',
+    desc: '毒ばりを雨のようにふらせる。だれに当たるかは、分からない。身を守ると半分になる。',
   },
 };

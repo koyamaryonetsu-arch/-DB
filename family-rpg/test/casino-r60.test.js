@@ -36,7 +36,7 @@ test('第60回: コインの 上限は 999万9999枚・1回に 99万9999枚ま�
   const ui = open('coins');
   assert.equal(ui.buyMax, COIN_BUY_MAX);
   assert.equal(ui.coinMax, COIN_MAX);
-  assert.equal(act({ action: 'buyCoins', n: COIN_BUY_MAX + 1 }).ok, false, '1回の 上限を こえる');
+  assert.equal(act({ action: 'buyCoins', n: COIN_BUY_MAX + 1 }).ok, false, '1回の 上限を 越える');
   const r = act({ action: 'buyCoins', n: COIN_BUY_MAX });
   assert.equal(r.ok, true, r.text);
   assert.equal(c.coins, COIN_BUY_MAX);
@@ -66,7 +66,7 @@ test('第60回: スロット・ポーカー・ルーレットで 1000枚 かけ�
   assert.equal(normBets([{ k: 'red', c: 20000 }, { k: 'num', v: 7, c: 10001 }]), null);
 });
 
-test('第60回: 買う 数の まどに ＋10・－10（10・20・30… に そろう）。お店は 持てる 99個まで', () => {
+test('第60回: 買う 数の 窓に ＋10・－10（10・20・30… に そろう）。お店は 持てる 99個まで', () => {
   const ct = readFileSync(new URL('../public/js/client/ui/counter.js', import.meta.url), 'utf8');
   assert.match(ct, /text: '－10'/);
   assert.match(ct, /text: '＋10'/);

@@ -89,7 +89,7 @@ function rowItem(r) {
   const head = `<span class="fb-tag fb-${esc(r.kind)}">${esc(r.tag)}</span><span class="fb-tt">${esc(r.title)}</span>`;
   const when = `<span class="ln fb-when">${esc(boardWhen(r.at))}${r.mine ? '　（自分）' : ''}</span>`;
   const body = r.open ? `<span class="ln fb-detail">${esc(r.detail)}</span>` : '';
-  return { html: head + when + body, value: r.id, right: r.open ? 'とじる' : '見る', rightCls: 'fb-see', cls: `fb-row ${r.unread ? 'unread' : ''} ${r.open ? 'open' : ''}` };
+  return { html: head + when + body, value: r.id, right: r.open ? '閉じる' : '見る', rightCls: 'fb-see', cls: `fb-row ${r.unread ? 'unread' : ''} ${r.open ? 'open' : ''}` };
 }
 
 // menu: FieldMenu（mkSub・back を 使う）。active: えらべる 画面か（false は 右の 見本）

@@ -86,7 +86,7 @@ test('通し（本当の 戦い）: 第1幕 クリア → 窪地 → 鉱山 → 
   // 第114回 A2班: 9204 → 9216（マスター技を 2割 強く して、完全オートが 大王に 勝ちやすく なった〈9204・9207・9208・9210〜9222 の 16で 負けは 9216 だけ〉。
   //   ボスの 数は かえない。負けた あとの ヒントと やり直しを 見る ため、はじめの 完全オートで 負ける たねを えらんだ。docs/plan-r114-skills-kanji.md）
   const { world, bot, c } = await family(9216);
-  assert.equal(c.objective, act1ClearObjective(), '第1幕 クリアの 目標は 第2幕の はじまり');
+  assert.equal(c.objective, act1ClearObjective(), '第1幕 クリアの 目標は 第2幕の 始まり');
   assert.equal(c.objective, C9B_OBJ.start);
   const fought = [];
   // 1 くぼ地で 音さ（武具屋の 品は B班の 品）
@@ -146,14 +146,14 @@ test('通し（本当の 戦い）: 第1幕 クリア → 窪地 → 鉱山 → 
   assert.equal(BOSS_RETRY.c9b_king, 'c9b_king_event');
   assert.equal(bot.s.map, C9B_MAP.hall);
   assert.ok(Math.floor(bot.s.y) > HALL_POS.door.y, 'とびらの 前へ');
-  assert.ok(C9B_BOXES.every((f) => c.flags[f]), '取り返した はこは のこる');
+  assert.ok(C9B_BOXES.every((f) => c.flags[f]), '取り返した はこは 残る');
   // もう一度（しくみを 知って 戦う）
   await walkTo(bot, HALL_POS.door.x, HALL_POS.door.y, { fought, real: REAL('know') });
   assert.equal(bot.battles.at(-1)?.outcome, 'win', '本当の 戦いで 大王に 勝つ');
   assert.ok(c.flags[C9B.king] && c.flags[C9B.raft]);
   assert.ok(c.keyItems.includes(UNDER_RAFT));
   assert.ok(!C9B_BOXES.some((f) => c.flags[f]), 'はこの フラグは 消える');
-  for (const t of ['すわりこんだ', 'こわかった', '同じテーブル']) assert.ok(said(bot, t), t);
+  for (const t of ['座りこんだ', 'こわかった', '同じテーブル']) assert.ok(said(bot, t), t);
   assert.equal(c.objective, C9B_OBJ.raft);
   // ごちそうの 間の 宝箱（大王の あと。手下も もう いない）
   await place(bot, C9B_MAP.hall, HALL_POS.door.x, HALL_POS.door.y + 1);
@@ -174,7 +174,7 @@ test('通し（本当の 戦い）: 第1幕 クリア → 窪地 → 鉱山 → 
   assert.ok(itemCount(c, 'c9bb_king_mallet') + itemCount(c, 'c9bb_king_bib') >= 1, '大王の 品');
 });
 
-test('家族 2人: 柱を 手分け・大地の下の ふつうの 戦い（大ミミズ）は ふつうの 長さで 終わる・つぎの 戦いに 前の 魔物が のこらない', { timeout: 600000 }, async () => {
+test('家族 2人: 柱を 手分け・大地の下の 普通の 戦い（大ミミズ）は 普通の 長さで 終わる・つぎの 戦いに 前の 魔物が 残らない', { timeout: 600000 }, async () => {
   const world = fixedWorld(9192);
   const A = await addPlayer(world, 'ソラ', 'c9_under', ['c9_shaft']);
   const B = await addPlayer(world, 'ミク', 'c9_under', ['c9_shaft']);
@@ -224,12 +224,12 @@ test('家族 2人: 柱を 手分け・大地の下の ふつうの 戦い（大�
   assert.equal(r1.outcome, 'win');
   assert.ok(r1.sec <= 150, `大ミミズの 戦いは ${r1.sec}秒（4人なら 40秒 くらい）`);
   const r2 = await fight(['c9b_crab', 'c9b_kinoko']);
-  assert.ok(!r2.species.includes(sp), `つぎの 戦いに 大ミミズは のこらない（${r2.species.join(',')}）`);
+  assert.ok(!r2.species.includes(sp), `つぎの 戦いに 大ミミズは 残らない（${r2.species.join(',')}）`);
   assert.equal(r2.outcome, 'win');
-  assert.ok(r2.sec <= 150, `ふつうの 戦いは ${r2.sec}秒（${r2.n}ひき）`);
+  assert.ok(r2.sec <= 150, `普通の 戦いは ${r2.sec}秒（${r2.n}ひき）`);
 });
 
-test('回線が 切れた 時の つづき: 大地の下で 切れて つなぎなおす → 同じ 場所・柱・こけの 光', { timeout: 300000 }, async () => {
+test('回線が 切れた 時の 続き: 大地の下で 切れて つなぎなおす → 同じ 場所・柱・こけの 光', { timeout: 300000 }, async () => {
   const world = fixedWorld(9193, { offline: false, checkPassword: () => true });
   const A = await addPlayer(world, 'ソラ', 'c9_under', ['c9_shaft']);
   const B = await addPlayer(world, 'ミク', 'c9_under', ['c9_shaft']);
@@ -253,8 +253,8 @@ test('回線が 切れた 時の つづき: 大地の下で 切れて つなぎ�
   await A2.settle();
   assert.ok(A2.resumed);
   assert.deepEqual([A2.s.map, Math.floor(A2.s.x), Math.floor(A2.s.y)], where);
-  assert.ok(A2.s.char.flags[C9B_PILLARS[0]], '柱は のこる');
-  assert.equal(lightFor(world, A2.s).lit.size, lit0, 'こけの 光は のこる');
+  assert.ok(A2.s.char.flags[C9B_PILLARS[0]], '柱は 残る');
+  assert.equal(lightFor(world, A2.s).lit.size, lit0, 'こけの 光は 残る');
   await lightPillar(A2, 1, { bots: [B.bot] });
   assert.ok(A2.s.char.flags[C9B_PILLARS[1]]);
 });

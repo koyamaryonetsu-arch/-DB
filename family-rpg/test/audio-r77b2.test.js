@@ -71,7 +71,7 @@ test('第77回 B2: 8曲が 区切り（parts・sections・form・loopFrom）で 
   }
 });
 
-test('第77回 B2: どの 区切りも 全部の チャンネルが 同じ 長さで 小節の 倍数・ひとまわり 60〜90秒', () => {
+test('第77回 B2: どの 区切りも 全部の チャンネルが 同じ 長さで 小節の 倍数・一回り 60〜90秒', () => {
   for (const id of IDS) {
     const c = compileTrack(_TRACKS[id]);
     assert.equal(c.bar, 16, id);
@@ -83,7 +83,7 @@ test('第77回 B2: どの 区切りも 全部の チャンネルが 同じ 長�
       assert.ok(s.parts.some((p) => p.some((e) => e.f > 0)), `${id} ${nm}`);
     }
     const sec = loopSec(c);
-    assert.ok(sec >= 60 && sec <= 90, `${id}: ひとまわり ${sec.toFixed(1)} 秒`);
+    assert.ok(sec >= 60 && sec <= 90, `${id}: 一回り ${sec.toFixed(1)} 秒`);
     // 区切りごとに メロディ・ベース・たいこが ちがう
     const sig = (nm) => c.parts.map((p, i) => JSON.stringify(c.segs[nm].parts[i].slice(0, 24))).join('|');
     assert.equal(new Set(['A', 'A2', 'B', 'br'].map(sig)).size, 4, `${id}: 区切りが ちがう`);
@@ -160,7 +160,7 @@ test('第77回 B2: 強拍（1拍目・3拍目）で メロディと ベースが
   }
 });
 
-test('第77回 B2: ダンジョン・洞窟の 曲は 強さで パートが ふえる（0 = きざみ／0.55 = たいこ／0.8 = 対旋律・和音）', () => {
+test('第77回 B2: ダンジョン・洞窟の 曲は 強さで パートが 増える（0 = 刻み／0.55 = たいこ／0.8 = 対旋律・和音）', () => {
   assert.deepEqual(R77B_DUNGEON_IDS, ['cave', 'c7_temple', 'c7i_castle', 'c8a_palace', 'c8b_temple']);
   const has = (c, i, pred) => Object.values(c.segs).some((s) => s.parts[i].some(pred));
   for (const id of R77B_DUNGEON_IDS) {
@@ -172,7 +172,7 @@ test('第77回 B2: ダンジョン・洞窟の 曲は 強さで パートが ふ
     assert.ok(light >= 0 && has(c, light, (e) => e.drum === 'h' || e.drum === 'R'), `${id}: 軽い たいこ`);
     assert.ok(!has(c, light, (e) => e.drum === 'k'), `${id}: 軽い たいこに キックは 入れない`);
     const kiz = c.parts.findIndex((p) => p.role === 'harmony' && p.minI === 0);
-    assert.ok(kiz >= 0 && c.parts[kiz].style === 'short', `${id}: きざみ`);
+    assert.ok(kiz >= 0 && c.parts[kiz].style === 'short', `${id}: 刻み`);
     // 0.55 で キック・スネア
     const heavy = c.parts.findIndex((p) => p.drums && p.minI === 0.55);
     assert.ok(heavy >= 0 && has(c, heavy, (e) => e.drum === 'k') && has(c, heavy, (e) => e.drum === 's' || e.drum === 'p'), `${id}: しっかりした たいこ`);
@@ -211,7 +211,7 @@ test('第77回 B2: 強さ 0.4 と 1.0 で 鳴る 音が ちがい、0.4 でも �
     assert.ok(hi.log.length > lo.log.length * 1.2, `${id}: 1.0 は 厚い ${lo.log.length} → ${hi.log.length}`);
     // 0.4 でも 小節ごとに 拍が ある（1小節に 4つ 以上の たいこ・きざみ）
     const kiz = lo.log.filter((x) => x.kind === 'd' || x.inst === c.parts.find((p) => p.role === 'harmony' && p.minI === 0).inst);
-    assert.ok(kiz.length >= 4 * 8, `${id}: きざみ ${kiz.length}`);
+    assert.ok(kiz.length >= 4 * 8, `${id}: 刻み ${kiz.length}`);
   }
 });
 
@@ -219,7 +219,7 @@ test('第77回 B2: フィールド・町・千年前の フィールドは い�
   for (const id of ['field', 'town', 'past_field']) {
     const tr = _TRACKS[id];
     const c = compileTrack(tr);
-    assert.ok(c.parts.every((p) => p.minI === 0), `${id}: 強さに かかわらず 鳴る`);
+    assert.ok(c.parts.every((p) => p.minI === 0), `${id}: 強さに か変わらず 鳴る`);
     assert.ok(tr.night && Object.keys(tr.night).length >= 2, id);
     for (const v of Object.values(tr.night)) assert.ok(INSTRUMENTS[v], `${id}: 夜の 楽器 ${v}`);
     // 夜に リードが かわる

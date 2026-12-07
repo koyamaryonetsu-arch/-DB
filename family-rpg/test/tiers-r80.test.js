@@ -41,7 +41,7 @@ const noBad = (s) => assert.deepEqual(checkText(s), [], s);
 const sum = (id) => Object.values(ITEMS[id].bonus || {}).reduce((a, v) => a + v, 0);
 
 // ───────────── 宝の地図 ─────────────
-test('宝の地図: 上限 Lv50（洞窟の 魔物は Lv109 から・主は Lv113.5 まで）。ID・セーブ・洞窟が Lv50 まで つかえる', () => {
+test('宝の地図: 上限 Lv50（洞窟の 魔物は Lv109 から・主は Lv113.5 まで）。ID・セーブ・洞窟が Lv50 まで 使える', () => {
   assert.deepEqual([TM_LV_MAX, TM_LV_STORY_CAP, TM_LV_OPEN_FLAG, TM_END8_FROM], [50, 45, 'c8_solitus', 46]);
   assert.equal(enemyLvOf(50, 1), 109);
   const deepest = (L) => [...Array(4000).keys()].find((x) => caveInfo(x, L).floors === 6);
@@ -204,7 +204,7 @@ test('闘技場 ランク13: 第8章クリアで 開く・おすすめ Lv96・3�
     const m = MONSTERS[sp];
     assert.ok(m.boss && m.noBefriend && !Object.keys(MONSTERS).includes(sp), `${sp}: 図鑑に 出ない 王者`);
     assert.ok(m.art && MONSTER_ART[m.art] && m.tint, `${sp}: 色がえの え`);
-    assert.equal(m.resist.water, 1, `${sp}: 水は ふつう`);
+    assert.equal(m.resist.water, 1, `${sp}: 水は 普通`);
     assert.ok(m.resist.bolt >= 1.2, `${sp}: 雷が よく 効く`);
     for (const s of [m.name, m.desc, ...(m.phases || []).flatMap((p) => p.msg || [])]) noBad(s);
   }
@@ -242,7 +242,7 @@ test('闘技場 ランク13 の ごほうび: ★5 の アクセ 1つ（ラン�
   for (const [m, n] of R.first.mats) assert.equal(itemCount(c, m), n, m);
   const stones = itemCount(c, 'limit_stone');
   clearRewards(run, 13);
-  assert.equal(itemCount(c, 'ar_time_hourglass'), 1, 'はじめての 品は 1回だけ');
+  assert.equal(itemCount(c, 'ar_time_hourglass'), 1, '初めての 品は 1回だけ');
   assert.equal(c.gold, R.repeatGold);
   assert.equal(itemCount(c, 'limit_stone'), stones + 1);
 });
@@ -261,7 +261,7 @@ test('闘技場 ランク13 は 第8章クリアと ランク12 で 開く（そ
   assert.ok(rankOpen(13, flag, c).ok);
 });
 
-test('時の大王者の しかけ: 砂時計を さかさまに すると、次の 番までの ダメージを まきもどす・ダメージを 受けないと 時が ゆがんで 大チャンス', () => {
+test('時の大王者の しかけ: 砂時計を 逆さまに すると、次の 番までの ダメージを まきもどす・ダメージを 受けないと 時が ゆがんで 大チャンス', () => {
   const me = newCharacter({ id: 'p1', name: 'ヒナ', job: 'warrior' });
   gainExp(me, expForLevel(94));
   fullHeal(me);
@@ -300,13 +300,13 @@ test('時の大王者の しかけ: 砂時計を さかさまに すると、次
   assert.equal(warped(king), false);
   // ダメージを 受けないで 待つ → 時が ゆがむ（openMult ばい・open 回 動く まで）
   arenaEffect(b, king, ABILITIES.m_ar13_flip, ABILITIES.m_ar13_flip.effect, ev());
-  assert.equal(arenaDamage(b, p, knight, 1000, { element: 'phys' }, ev()), 1000, 'おともへの 攻撃は ふつう');
+  assert.equal(arenaDamage(b, p, knight, 1000, { element: 'phys' }, ev()), 1000, 'おともへの 攻撃は 普通');
   act(king, conf.ripe);
   const e3 = ev();
   arenaEffect(b, king, ABILITIES.m_ar13_rewind, ABILITIES.m_ar13_rewind.effect, e3);
   assert.ok(e3.lines.some((l) => l.includes('今が大チャンス')), e3.lines.join(' / '));
   assert.equal(warped(king), true);
-  assert.equal(arenaCond(b, king, 'arCanFlip'), false, 'ゆがんで いる 間は さかさまに しない');
+  assert.equal(arenaCond(b, king, 'arCanFlip'), false, 'ゆがんで いる 間は 逆さまに しない');
   assert.equal(arenaDamage(b, p, king, 1000, { element: 'phys' }, ev()), Math.round(1000 * conf.openMult));
   act(king, conf.open);
   assert.equal(warped(king), false);
@@ -315,10 +315,10 @@ test('時の大王者の しかけ: 砂時計を さかさまに すると、次
   // 砂時計が さかさまで ない ときの まきもどしは 何も おこらない
   const e4 = ev();
   arenaEffect(b, king, ABILITIES.m_ar13_rewind, ABILITIES.m_ar13_rewind.effect, e4);
-  assert.ok(e4.lines.some((l) => l.includes('何もおこらなかった')));
+  assert.ok(e4.lines.some((l) => l.includes('何も起こらなかった')));
 });
 
-test('時の大王者: 知っている 人は 砂時計が さかさまの 間 王者を たたかない・王者だけ なら 身を 守る・ゆがんだら 王者を ねらう', () => {
+test('時の大王者: 知っている 人は 砂時計が 逆さまの 間 王者を たたかない・王者だけ なら 身を 守る・ゆがんだら 王者を ねらう', () => {
   const me = newCharacter({ id: 'p1', name: 'ヒナ', job: 'warrior' });
   gainExp(me, expForLevel(94));
   fullHeal(me);

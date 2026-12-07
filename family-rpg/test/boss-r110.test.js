@@ -19,7 +19,7 @@ function yardstick(boss) {
   return new Battle({ rng: makeRng(5), boss: true, canFlee: false, allies: four.map((c) => ({ char: c, kind: 'player', controller: 'sim', auto: true })), enemies: groupOf(boss) });
 }
 
-test('25戦: どの ボスにも 新しい 数（ダメージの 倍率 dmgK・HP・速さ）が かさなって いる', () => {
+test('25戦: どの ボスにも 新しい 数（ダメージの 倍率 dmgK・HP・速さ）が 重なって いる', () => {
   assert.equal(BOSSES25.length, 25);
   for (const boss of BOSSES25) {
     const sps = [...new Set(groupOf(boss))];
@@ -29,7 +29,7 @@ test('25戦: どの ボスにも 新しい 数（ダメージの 倍率 dmgK・H
   }
 });
 
-test('攻撃の 上限: 物さしの 4人に ふつうの 技 1回（会心・弱点 なし の 見こみ）は、単体 … 一番 HPの 少ない 人の 45% まで・全体 … 1人 30% まで', () => {
+test('攻撃の 上限: 物さしの 4人に 普通の 技 1回（会心・弱点 なし の 見こみ）は、単体 … 一番 HPの 少ない 人の 45% まで・全体 … 1人 30% まで', () => {
   const over = [];
   for (const boss of BOSSES25) {
     const b = yardstick(boss);
@@ -54,7 +54,7 @@ test('攻撃の 上限: 物さしの 4人に ふつうの 技 1回（会心・�
   assert.deepEqual(over, []);
 });
 
-test('人数で かわる ダメージの 倍率（dmgKFor）: 一人 → solo・仲間なしの 2人・3人 → bare・ほかは 家族の キャラの 数（few）。ゲストは 数えない', () => {
+test('人数で 変わる ダメージの 倍率（dmgKFor）: 一人 → solo・仲間なしの 2人・3人 → bare・ほかは 家族の キャラの 数（few）。ゲストは 数えない', () => {
   const d = { k: 0.5, few: [0.1, 0.2, 0.3, 0.4, 0.6], bare: [0.7, 0.8], solo: 0.9 };
   const al = (...kinds) => kinds.map((kind) => ({ kind }));
   assert.equal(dmgKFor(d, al('player')), 0.45);

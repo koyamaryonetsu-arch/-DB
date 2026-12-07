@@ -93,7 +93,7 @@ test('見張り役: 本体が エラーで 止まったら もう一度 動か�
   assert.equal(r.count(), 3, 'Ctrl + C の あとは 動かさない');
 });
 
-test('見張り役: ふつうに 終わった（0）・ポートの 取りあい（3）では もう一度 動かさない', { timeout: 30000 }, async () => {
+test('見張り役: 普通に 終わった（0）・ポートの 取りあい（3）では もう一度 動かさない', { timeout: 30000 }, async () => {
   const a = setup('exit0');
   assert.equal(await a.exited, 0);
   assert.equal(a.count(), 1);

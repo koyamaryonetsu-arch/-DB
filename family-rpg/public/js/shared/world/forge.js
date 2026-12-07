@@ -94,7 +94,7 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
       // 生まれ変わり（かくし要素）
       if (cost.reborn) return reply(true, `カン！カン！カン！\n…なんと！\n${ITEMS[msg.id].name}は、${ITEMS[cost.to].name}に生まれ変わった！`, { upgraded: cost.to, who: msg.who || null, reborn: true, from: msg.id });
       // 第65回: 限界とっぱ
-      if (cost.limit) return reply(true, `カン！カン！…キィィン！\n${ITEMS[msg.id].name}は、限界をこえて\n${ITEMS[cost.to].name}になった！${cost.lb === 1 ? '\n（錬金の効果を2つつけられるようになった）' : ''}`, { upgraded: cost.to, who: msg.who || null, limit: cost.lb });
+      if (cost.limit) return reply(true, `カン！カン！…キィィン！\n${ITEMS[msg.id].name}は、限界を越えて\n${ITEMS[cost.to].name}になった！${cost.lb === 1 ? '\n（錬金の効果を2つつけられるようになった）' : ''}`, { upgraded: cost.to, who: msg.who || null, limit: cost.lb });
       return reply(true, `カン！カン！カン！\n${ITEMS[msg.id].name}は、${ITEMS[cost.to].name}になった！`, { upgraded: cost.to, who: msg.who || null });
     }
     // 第64回 ⑥b: 分解（ふくろの 装備 1つ → 素材。data/salvage.js）

@@ -111,7 +111,7 @@ test('王都サファラ: 砂嵐の 切れ目を ぬけて、道ぞいに 歩い
   assert.ok(after(P.palaceDoor.x, P.palaceDoor.y), '宮殿の とびら');
   assert.ok(near(after, P.throne.x, P.throne.y), '王の間');
   assert.ok(after(P.throne.x, P.throne.y + 1), '玉座の 前（南）に 立てる');
-  assert.ok(!after(P.throne.x, P.throne.y - 1), '玉座の うしろは かべ');
+  assert.ok(!after(P.throne.x, P.throne.y - 1), '玉座の 後ろは かべ');
   assert.ok(near(after, P.pedestal.x, P.pedestal.y), '守り星の 台座');
   assert.ok(near(after, P.canal.x, P.canal.y), '宮殿の地下水路の 入り口');
   assert.ok(near(after, P.arenaGate.x, P.arenaGate.y), '闘技場の 門');
@@ -146,7 +146,7 @@ test('王都サファラ: 砂嵐の 切れ目を ぬけて、道ぞいに 歩い
   const d = warpDest('safara');
   assert.equal(d.map, 'south');
   assert.ok(!isBlocked(m, Math.floor(d.x), Math.floor(d.y), hasOf(AFTER_SCORPION)), 'ルーラで おりる ところ');
-  assert.ok(after(Math.floor(d.x), Math.floor(d.y)), 'おりた ところから 歩ける');
+  assert.ok(after(Math.floor(d.x), Math.floor(d.y)), '降りた ところから 歩ける');
   assert.ok(d.y < SAF.y, '北の 門の 外');
   assert.deepEqual(t.rect, [SAF.x, SAF.y, SAF.w, SAF.h], '町に 入ると 行ったことに なる');
 });
@@ -194,7 +194,7 @@ test('王都サファラ: おもな 建物と 人（宮殿・水の神殿・市�
   assert.ok(!condOk(arrive.show, hasOf(UPTO('c4_canal'))));
 });
 
-test('王都の 人の 言葉: 門番の 水の きまり・女王と 大臣・みこ見習い・闘技場の 受付', () => {
+test('王都の 人の 言葉: 門番の 水の 決まり・女王と 大臣・みこ見習い・闘技場の 受付', () => {
   const gate = allSays(SCRIPTS.c4_capital_arrive(ctx(AFTER_SCORPION)));
   assert.ok(gate.includes('水は1人1日、コップ1ぱいまでだ'), '門番');
   assert.ok(gate.includes('長い行列'), '井戸の 行列');
@@ -214,7 +214,7 @@ test('王都の 人の 言葉: 門番の 水の きまり・女王と 大臣・�
   assert.ok(sayOf(first).includes(ZAID_LINE));
   assert.ok(first.some((s) => s[0] === 'flag' && s[1] === 'c4_queen'));
   // 水の神殿: からっぽの 台座・みこ見習いの ミラの 話（海賊が うたがわれる わけ）
-  assert.ok(allSays(SCRIPTS.c4_s_pedestal(ctx())).includes('からっぽ'));
+  assert.ok(allSays(SCRIPTS.c4_s_pedestal(ctx())).includes('空っぽ'));
   const ap = allSays(SCRIPTS.c4_s_apprentice(ctx()));
   assert.ok(ap.includes('ミラさま') && ap.includes('海賊'), 'みこ見習い');
   assert.ok(MAPS.south.actions.some((a) => a.x === P.pedestal.x && a.y === P.pedestal.y && a.script === 'c4_s_pedestal'));
@@ -222,7 +222,7 @@ test('王都の 人の 言葉: 門番の 水の きまり・女王と 大臣・�
   assert.ok(allSays(SCRIPTS.c4_s_arena(ctx())).includes('水がもどるまで、大会はお休みだ'));
   assert.ok(!JSON.stringify(SCRIPTS.c4_s_arena(ctx())).includes('battle'));
   // うわさ: 宿屋の 客・市場の じゅうたん売り（女王に 会った あと）
-  assert.ok(allSays(SCRIPTS.c4_s_innguest(ctx(queen))).includes('大臣が来てから人がかわってしまった'));
+  assert.ok(allSays(SCRIPTS.c4_s_innguest(ctx(queen))).includes('大臣が来てから人が変わってしまった'));
   assert.ok(allSays(SCRIPTS.c4_s_rug(ctx(queen))).includes('砂の海賊'));
   const maid = SCRIPTS.c4_s_maid(ctx(queen));
   assert.ok(allSays(maid).includes('夜になると、宮殿の中庭の水がめに、泣いている女王様がうつるそうだ'), 'カギの うわさ');
@@ -296,7 +296,7 @@ test('中庭の 水がめ: 夜だけ 本当の 女王が うつる（昼は ヒ�
   assert.ok(night.some((s) => s[0] === 'sfx' && s[1] === 'steps'), '足音');
   assert.ok(night.some((s) => s[0] === 'actor' && s[2]?.sprite === 'zaid'), '大臣が 通り過ぎる');
   assert.ok(night.some((s) => s[0] === 'actor' && s[2]?.sprite === 'zaid_demon'), '大臣の 影が 魔神の 形に');
-  assert.ok(text.includes('サラとあそんだ日'), '絵日記');
+  assert.ok(text.includes('サラと遊んだ日'), '絵日記');
   assert.ok(text.includes('あんたたち、王国の味方？\\n…ちがうなら、邪魔しないで'), 'サラ');
   for (const f of ['c4_fountain', 'c4_diary', 'c4_sara_seen']) assert.ok(night.some((s) => s[0] === 'flag' && s[1] === f), f);
   assert.ok(night.some((s) => s[0] === 'objective' && s[1] === C4_OBJ.fountain));
@@ -305,7 +305,7 @@ test('中庭の 水がめ: 夜だけ 本当の 女王が うつる（昼は ヒ�
   // 見た あとは、思い出すだけ
   assert.ok(!SCRIPTS.c4_court_jar(ctx([...queen, 'c4_fountain'], true)).some((s) => s[0] === 'flag'));
   // ベンチの 絵日記は 昼でも 読める
-  assert.ok(allSays(SCRIPTS.c4_court_diary(ctx(queen))).includes('サラとあそんだ日'));
+  assert.ok(allSays(SCRIPTS.c4_court_diary(ctx(queen))).includes('サラと遊んだ日'));
   // パーティーの みんなで 見る イベント（リーダーの 世界・リーダーの 時計）
   for (const id of ['c4_capital_arrive', 'c4_nefi', 'c4_court_jar', 'c4_hassan', 'c4_pcanal_enter']) assert.ok(CH4_STORY_SCRIPTS.includes(id), id);
 });
@@ -317,7 +317,7 @@ test('学者ハサンと わらべ歌: なぞ（オベリスク）と 4人の �
   // 中庭の あと: 月の鏡・王のへや・オベリスクの なぞ
   const h = SCRIPTS.c4_hassan(ctx(base));
   const ht = allSays(h);
-  assert.ok(ht.includes('王のへや') && ht.includes(OBELISK_RIDDLE), 'なぞ');
+  assert.ok(ht.includes('王の部屋') && ht.includes(OBELISK_RIDDLE), 'なぞ');
   assert.equal(OBELISK_RIDDLE, '太陽が真上に来た時に、オベリスクの影がさす所じゃ');
   assert.ok(h.some((s) => s[0] === 'flag' && s[1] === 'c4_hassan'));
   assert.ok(h.some((s) => s[0] === 'objective' && s[1] === C4_OBJ.hassan));
@@ -356,7 +356,7 @@ test('学者ハサンと わらべ歌: なぞ（オベリスク）と 4人の �
   assert.ok(!SCRIPTS.c4_kid_sun(ctx([...base, 'c4_song_sun'])).some((s) => s[0] === 'flag'));
 });
 
-test('宿屋: 王都サファラだけ「昼まで休む」が えらべる。休むと お昼の 少し 前', async () => {
+test('宿屋: 王都サファラだけ「昼まで休む」が 選べる。休むと お昼の 少し 前', async () => {
   // だいほん: 昼は 4つ・夜は 3つ（ハミルの 宿屋には ない）
   const labels = (steps) => steps.find((s) => s[0] === 'choice')[2];
   assert.deepEqual(labels(SCRIPTS.c4_inn_safara(ctx([], false))), ['はい（朝まで）', 'いいえ', '夜まで休む', '昼まで休む']);
@@ -467,10 +467,10 @@ test('目標・仲間会話・地図の しるし（Step 3）。もう 聞いた
   for (const k of CH4_STEPS) assert.ok(STORY_STEPS.includes(k), k);
 });
 
-test('むかしの セーブ: Step 2 の 最後の「続きはアップデートで！」は 王都への 目標に なおる', async () => {
+test('昔の セーブ: Step 2 の 最後の「続きはアップデートで！」は 王都への 目標に なおる', async () => {
   // 文だけ
   const old = { flags: Object.fromEntries(AFTER_SCORPION.map((f) => [f, true])), objective: OLD_C4_OBJ.scorpion };
-  assert.ok(!KNOWN_OBJECTIVES.has(OLD_C4_OBJ.scorpion), 'むかしの 文は 今は ない');
+  assert.ok(!KNOWN_OBJECTIVES.has(OLD_C4_OBJ.scorpion), '昔の 文は 今は ない');
   assert.ok(repairObjective(old));
   assert.equal(old.objective, C4_OBJ.scorpion);
   assert.ok(!C4_OBJ.scorpion.includes('アップデート'));
@@ -494,7 +494,7 @@ test('むかしの セーブ: Step 2 の 最後の「続きはアップデート
   assert.equal(w2.data.characters[c.id].objective, C4_OBJ.scorpion);
 });
 
-test('第4章 Step 3 を とおして あそべる: 王都 → 女王 → うわさ → 夜の 中庭（宮殿の地下水路）→ サラ → ハサン → わらべ歌', { timeout: 300000 }, async () => {
+test('第4章 Step 3 を 通して 遊べる: 王都 → 女王 → うわさ → 夜の 中庭（宮殿の地下水路）→ サラ → ハサン → わらべ歌', { timeout: 300000 }, async () => {
   const { world, bot, c, clock } = await setup(5301, 'c4_scorpion', DAY);
   // 砂嵐の 切れ目の 南から、道ぞいに 歩いて 王都へ
   await place(bot, 'south', STORM_GAP_X[0] + 1, STORM_Y[1] + 3);
@@ -617,7 +617,7 @@ test('第4章 Step 3 を とおして あそべる: 王都 → 女王 → うわ
   for (const f of CH4_STEPS.slice(upto + 1)) assert.ok(!c.flags[f], f);
 });
 
-test('家族で: 夜の 中庭は リーダーの 世界と 時計。手伝いの 人が 水がめを 調べても、リーダーの 物語が すすむ', { timeout: 120000 }, async () => {
+test('家族で: 夜の 中庭は リーダーの 世界と 時計。手伝いの 人が 水がめを 調べても、リーダーの 物語が 進む', { timeout: 120000 }, async () => {
   const clock = { now: at(DAY) };
   const world = new GameWorld({ offline: false, rng: makeRng(5331), checkPassword: (pw) => pw === 'ほし', rateLimit: false, now: () => clock.now });
   const papa = new Bot(world, 'パパ');
@@ -649,7 +649,7 @@ test('家族で: 夜の 中庭は リーダーの 世界と 時計。手伝い�
     await yui.settle();
     await papa.settle();
   }
-  assert.ok(Pa.char.flags.c4_fountain, 'パパの 物語が すすむ');
+  assert.ok(Pa.char.flags.c4_fountain, 'パパの 物語が 進む');
   assert.ok(Pa.char.flags.c4_sara_seen, 'サラの 場面も');
   assert.equal(Pa.char.objective, C4_OBJ.fountain);
   assert.equal(JSON.stringify({ flags: Y.char.flags, objective: Y.char.objective }), yuiBefore, 'ユイの 物語は そのまま');

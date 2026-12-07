@@ -34,7 +34,7 @@ test('主人公の え: 大きさは res 4 で 64×84、res 8 で 128×168', () 
   assert.equal(b.h, 168);
 });
 
-test('主人公の え: すべての かみがたを 4方向で かけて、上や 横に はみ出さない', () => {
+test('主人公の え: 全ての かみがたを 4方向で かけて、上や 横に はみ出さない', () => {
   for (const res of [4, 8]) {
     for (const body of [0, 1]) {
       for (const s of HAIR_STYLES) {
@@ -52,7 +52,7 @@ test('主人公の え: すべての かみがたを 4方向で かけて、上�
   }
 });
 
-test('主人公の え: かみの色・はだの色・目元で えが かわる', () => {
+test('主人公の え: かみの色・はだの色・目元で えが 変わる', () => {
   const base = paintHero({ style: 'short', hcol: 'black', tone: 'light', face: 'std' }, 'warrior', '', 'down', 0, 4).rgba;
   const diff = (l) => {
     const o = paintHero({ style: 'short', hcol: 'black', tone: 'light', face: 'std', ...l }, 'warrior', '', 'down', 0, 4).rgba;
@@ -67,7 +67,7 @@ test('主人公の え: かみの色・はだの色・目元で えが かわる
   assert.equal(heroLookKey({ body: 1, hair: 3, hairColor: 2, skin: 1, color: 4 }), heroLookKey({ body: 1, style: 'pony', hcol: 'blonde', tone: 'tan', color: 4 }));
 });
 
-test('主人公の え: すべての そうびと 職業を かける（知らない そうびも かわりの えで）', () => {
+test('主人公の え: 全ての そうびと 職業を かける（知らない そうびも 代わりの えで）', () => {
   const kinds = { weapon: 'weapon', armor: 'armor', shield: 'shield', head: 'head' };
   let count = 0;
   for (const [id, it] of Object.entries(ITEMS)) {

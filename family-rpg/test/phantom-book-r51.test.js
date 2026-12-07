@@ -57,7 +57,7 @@ function fakeMenu(me) {
   return { menu, input };
 }
 
-test('幻の書: 幻の職業の 数だけ 行（第86回 B班で 14）。はじめは ？？？・きわめると 名前と メーター。コントローラーの 上下で 中みが かわる・B で もどる', () => {
+test('幻の書: 幻の職業の 数だけ 行（第86回 B班で 14）。初めは ？？？・極めると 名前と メーター。コントローラーの 上下で 中みが 変わる・B で もどる', () => {
   const me = { name: 'ユイ', look: { body: 1 }, job: 'warrior', jobs: { warrior: { lv: 3 }, creator: { lv: 10 } }, feats: { use: { support: 300 }, heal: 12000, big5000: 2 } };
   const { menu, input } = fakeMenu(me);
   // 右の 見本（えらぶ 前）
@@ -72,7 +72,7 @@ test('幻の書: 幻の職業の 数だけ 行（第86回 B班で 14）。はじ
   assert.equal(ai.right, '0/2');
   m.focus();
   const detail = box.children[1];
-  assert.ok(texts(detail).includes('？？？'), 'はじめの 行は ？？？');
+  assert.ok(texts(detail).includes('？？？'), '初めの 行は ？？？');
   // 下へ 3つ → 天才しせつ管理者AI
   for (let i = 0; i < 3; i++) input.emit('down');
   const t = texts(detail);
@@ -88,7 +88,7 @@ test('幻の書: 幻の職業の 数だけ 行（第86回 B班で 14）。はじ
   assert.equal(menu.backs, 1);
 });
 
-test('幻の書: メニューに 1行・スマホの せまい 画面の CSS・漢字の きまり', async () => {
+test('幻の書: メニューに 1行・スマホの せまい 画面の CSS・漢字の 決まり', async () => {
   const menuSrc = fs.readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
   assert.match(menuSrc, /\{ label: '幻の書', value: 'phantom' \}/);
   assert.match(menuSrc, /case 'phantom': return this\.openView\(\(\) => phantomBookView\(this, true\)\);/);

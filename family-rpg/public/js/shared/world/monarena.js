@@ -145,7 +145,7 @@ export function monArenaAction(world, s, msg, reply) {
       if (!t.ok) return no(t.reason);
       if (!canStart(world, s)) return no('今は戦えないよ');
       setMonArena(c, { team: t.keys });
-      reply(true, `${monRankLabel(R.rank)}にちょうせん！`, st());
+      reply(true, `${monRankLabel(R.rank)}に挑戦！`, st());
       startMonRun(world, s, (run) => rankRun(run, s, R, t.keys));
       return;
     }
@@ -281,9 +281,9 @@ export async function rankRun(run, s, R, keys) {
 
 // 勝ちぬいた ときの 受付の ことば（第68回 C: EX を 足した・第74回 C: EX2・第80回 C: EX3）
 function monClearText(rank) {
-  if (rank === 'EX3') return '時をこえる部まで、勝ち抜いてしまうとは…！\nあんたの魔物たちは、どの時代でも一番だ！';
-  if (rank === 'EX2') return '千年の月の王者まで、たおしてしまうとは…！\nあんたの魔物たちの名前は、千年先まで語り継がれるぞ！';
-  if (rank === 'EX') return '星のかなたの王者にまで勝つとは…！\nあんたの魔物たちは、もう伝説をこえているぞ！';
+  if (rank === 'EX3') return '時を越える部まで、勝ち抜いてしまうとは…！\nあんたの魔物たちは、どの時代でも一番だ！';
+  if (rank === 'EX2') return '千年の月の王者まで、倒してしまうとは…！\nあんたの魔物たちの名前は、千年先まで語り継がれるぞ！';
+  if (rank === 'EX') return '星のかなたの王者にまで勝つとは…！\nあんたの魔物たちは、もう伝説を越えているぞ！';
   if (rank === 'SSS') return 'なんと、王者の中の王者に勝つとは…！\nあんたの魔物たちこそ、本物の伝説だ！';
   return 'おめでとう！\n魔物たちも、ほこらしそうにしているぞ！';
 }

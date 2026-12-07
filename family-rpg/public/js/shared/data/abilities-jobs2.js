@@ -20,7 +20,7 @@ export const JOB2_ABILITIES = {
   es_recorder: {
     name: 'リコーダー', kana: 'りこーだー', kind: 'skill', job: 'schoolkid', mp: 3, target: 'group',
     effect: { type: 'status', status: 'sleep', chance: 0.45, turns: [1, 3] },
-    desc: 'ピーヒャラ〜♪ちょっぴり音のはずれたリコーダー。同じ種類の敵がねむくなる。', cast: '{a}はリコーダーをふいた！ピーヒャラ〜♪', anim: 'notes',
+    desc: 'ピーヒャラ〜♪ちょっぴり音の外れたリコーダー。同じ種類の敵がねむくなる。', cast: '{a}はリコーダーをふいた！ピーヒャラ〜♪', anim: 'notes',
   },
   es_kyushoku: {
     name: '給食パワー', kana: 'きゅうしょくぱわー', kind: 'skill', job: 'schoolkid', mp: 6, target: 'allies', field: true,
@@ -38,9 +38,9 @@ export const JOB2_ABILITIES = {
     desc: 'グーは敵1体に大ダメージ、チョキは敵に3回切りつけ、パーは仲間全員を回復。何が出るかは運しだい。', cast: '「じゃんけん…ぽん！」', anim: 'dance',
   },
   es_odama: {
-    name: '大玉ころがし', kana: 'おおだまころがし', kind: 'skill', job: 'schoolkid', mp: 7, target: 'enemies',
+    name: '大玉転がし', kana: 'おおだまころがし', kind: 'skill', job: 'schoolkid', mp: 7, target: 'enemies',
     effect: { type: 'phys', mult: 1.0 },
-    desc: '運動会の大玉を力いっぱいころがして、敵全体をまとめてふっとばす。', cast: '{a}は運動会の大玉をころがした！', anim: 'odama',
+    desc: '運動会の大玉を力いっぱいころがして、敵全体をまとめてふっとばす。', cast: '{a}は運動会の大玉を転がした！', anim: 'odama',
   },
   es_dodge: {
     name: 'ドッジボール', kana: 'どっじぼーる', kind: 'skill', job: 'schoolkid', mp: 4, target: 'enemy',
@@ -67,7 +67,7 @@ export const JOB2_ABILITIES = {
   },
   es_y_hero: {
     name: '夢は勇者', kana: 'ゆめはゆうしゃ', kind: 'skill', mp: 0, target: 'enemy', hidden: true,
-    effect: { type: 'phys', mult: 3.0, element: 'light', ignoreDef: 0.3 }, desc: '', cast: '「勇者になる！」{a}の手に光の剣があらわれた！', anim: 'strash',
+    effect: { type: 'phys', mult: 3.0, element: 'light', ignoreDef: 0.3 }, desc: '', cast: '「勇者になる！」{a}の手に光の剣が現れた！', anim: 'strash',
   },
   es_y_doctor: {
     name: '夢はお医者さん', kana: 'ゆめはおいしゃさん', kind: 'skill', mp: 0, target: 'allies', hidden: true,
@@ -75,7 +75,7 @@ export const JOB2_ABILITIES = {
   },
   es_y_space: {
     name: '夢は宇宙飛行士', kana: 'ゆめはうちゅうひこうし', kind: 'skill', mp: 0, target: 'enemies', hidden: true,
-    effect: { type: 'magic', element: 'light', base: [70, 95], thr: 30 }, desc: '', cast: '「宇宙飛行士になる！」星のシャワーがふりそそいだ！', anim: 'meteor',
+    effect: { type: 'magic', element: 'light', base: [70, 95], thr: 30 }, desc: '', cast: '「宇宙飛行士になる！」星のシャワーが降り注いだ！', anim: 'meteor',
   },
 
   // ───────────── 中学生（成長する アタッカーと チームプレー） ─────────────
@@ -87,17 +87,17 @@ export const JOB2_ABILITIES = {
   jh_test: {
     name: 'テスト勉強', kana: 'てすとべんきょう', kind: 'skill', job: 'middleschooler', mp: 4, target: 'enemy',
     effect: { type: 'debuff', stat: 'def', mult: 0.7, dur: 40, chance: 0.9 },
-    desc: 'テストに出るところをさがすように、敵1体をよく調べる。弱いところが分かって、守備力が下がる。', cast: '{a}は{t}のことを、テスト勉強のように調べあげた！', anim: 'debuff',
+    desc: 'テストに出るところを探すように、敵1体をよく調べる。弱いところが分かって、守備力が下がる。', cast: '{a}は{t}のことを、テスト勉強のように調べあげた！', anim: 'debuff',
   },
   jh_hankou: {
     name: '反こう期', kana: 'はんこうき', kind: 'skill', job: 'middleschooler', mp: 7, target: 'enemies',
     effect: { type: 'phys', mult: 0.7, hits: 4, random: true },
-    desc: '「うるさいなあ！」手当たりしだいにあばれる。4回、敵にランダムで当たる。', cast: '「うるさいなあ！」{a}は手当たりしだいにあばれ出した！', anim: 'punch_multi',
+    desc: '「うるさいなあ！」手当たりしだいに暴れる。4回、敵にランダムで当たる。', cast: '「うるさいなあ！」{a}は手当たりしだいに暴れ出した！', anim: 'punch_multi',
   },
   jh_gassho: {
     name: '合唱コンクール', kana: 'がっしょうこんくーる', kind: 'skill', job: 'middleschooler', mp: 10, target: 'allies', field: true,
     effect: { type: 'heal', base: [55, 70], thr: 40 },
-    desc: 'クラスみんなで声を合わせて歌う。仲間全員のHPを回復する。', cast: '{a}の指揮で、みんなの歌声がひとつになった！', anim: 'heal_dance',
+    desc: 'クラスみんなで声を合わせて歌う。仲間全員のHPを回復する。', cast: '{a}の指揮で、みんなの歌声が一つになった！', anim: 'heal_dance',
   },
   jh_zenkoku: {
     name: '全国大会', kana: 'ぜんこくたいかい', kind: 'skill', job: 'middleschooler', mp: 14, target: 'enemies',
@@ -109,7 +109,7 @@ export const JOB2_ABILITIES = {
   hs_seishun: {
     name: '青春アタック', kana: 'せいしゅんあたっく', kind: 'skill', job: 'highschooler', mp: 6, target: 'enemy',
     effect: { type: 'phys', mult: 2.0, critBonus: 0.15, element: 'light' },
-    desc: '夕日に向かって走るような、まっすぐな一撃。敵1体に光のダメージ。会心が出やすい。', cast: '「青春だー！」{a}の青春アタック！', anim: 'strash',
+    desc: '夕日に向かって走るような、真っ直ぐな一撃。敵1体に光のダメージ。会心が出やすい。', cast: '「青春だー！」{a}の青春アタック！', anim: 'strash',
   },
   hs_bunkasai: {
     name: '文化祭', kana: 'ぶんかさい', kind: 'skill', job: 'highschooler', mp: 9, target: 'allies',
@@ -129,19 +129,19 @@ export const JOB2_ABILITIES = {
   hs_mirai: {
     name: '未来へダッシュ', kana: 'みらいへだっしゅ', kind: 'skill', job: 'highschooler', mp: 20, target: 'enemies',
     effect: { type: 'phys', mult: 2.2, element: 'light' },
-    desc: '夢に向かって、全力で走りぬける。敵全体に光の大ダメージ。', cast: '{a}は未来に向かって走り出した！', anim: 'strash',
+    desc: '夢に向かって、全力で走り抜ける。敵全体に光の大ダメージ。', cast: '{a}は未来に向かって走り出した！', anim: 'strash',
   },
 
   // ───────────── 地方公務員（町を 守る ささえ役） ─────────────
   lc_madoguchi: {
     name: '窓口対応', kana: 'まどぐちたいおう', kind: 'skill', job: 'civil_local', mp: 2, target: 'enemy',
     effect: { type: 'atbSet', sub: 50, chance: 0.6, msg: '{t}は番号札を持って待っている…', failMsg: '{t}は順番を待たなかった！' },
-    desc: '「番号札をお取りください」敵1体を待たせて、行動ゲージをへらす（ボスには効きにくい）。', cast: '{a}は丁寧に窓口対応をした！', anim: 'cards',
+    desc: '「番号札をお取りください」敵1体を待たせて、行動ゲージを減らす（ボスには効きにくい）。', cast: '{a}は丁寧に窓口対応をした！', anim: 'cards',
   },
   lc_bousai: {
     name: '防災訓練', kana: 'ぼうさいくんれん', kind: 'skill', job: 'civil_local', mp: 5, target: 'allies',
     effect: { type: 'buff', stats: ['def', 'breath'], mult: 1.12, dur: 30 },
-    desc: '「おさない、かけない、しゃべらない！」仲間全員の守備力が少し上がり、炎や吹雪の息のダメージが半分になる。', cast: '{a}の防災訓練！「おさない、かけない、しゃべらない！」', anim: 'guard',
+    desc: '「幼い、かけない、しゃべらない！」仲間全員の守備力が少し上がり、炎や吹雪の息のダメージが半分になる。', cast: '{a}の防災訓練！「幼い、かけない、しゃべらない！」', anim: 'guard',
   },
   lc_josetsu: {
     name: '除雪作業', kana: 'じょせつさぎょう', kind: 'skill', job: 'civil_local', mp: 4, target: 'group',
@@ -174,9 +174,9 @@ export const JOB2_ABILITIES = {
     desc: '山積みの書類を、どさっと落とす。敵1体に大きなダメージ。', cast: '{a}は山積みの書類を{t}の上に落とした！', anim: 'cards',
   },
   lc_machiokoshi: {
-    name: '町おこし', kana: 'まちおこし', kind: 'skill', job: 'civil_local', mp: 12, target: 'allies',
+    name: '町起こし', kana: 'まちおこし', kind: 'skill', job: 'civil_local', mp: 12, target: 'allies',
     effect: { type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.12, dur: 30 },
-    desc: '町じゅうで大もり上がり！仲間全員の攻撃力・守備力・素早さが少し上がる。', cast: '{a}の町おこし！町じゅうがお祭り騒ぎだ！', anim: 'warcry',
+    desc: '町じゅうで大もり上がり！仲間全員の攻撃力・守備力・素早さが少し上がる。', cast: '{a}の町起こし！町じゅうがお祭り騒ぎだ！', anim: 'warcry',
   },
 
   // ───────────── 国家公務員（ルールと 予算で 戦いを ととのえる） ─────────────
@@ -198,7 +198,7 @@ export const JOB2_ABILITIES = {
   nc_hanko: {
     name: 'ハンコ連打', kana: 'はんこれんだ', kind: 'skill', job: 'civil_national', mp: 6, target: 'enemy',
     effect: { type: 'phys', mult: 0.65, hits: 4 },
-    desc: 'ポン、ポン、ポン、ポン！ハンコをすばやくおしまくる。敵1体に4回続けて攻撃。', cast: '{a}のハンコ連打！ポンポンポンポン！', anim: 'stamp',
+    desc: 'ポン、ポン、ポン、ポン！ハンコを素早くおしまくる。敵1体に4回続けて攻撃。', cast: '{a}のハンコ連打！ポンポンポンポン！', anim: 'stamp',
   },
   nc_project: {
     name: '国家プロジェクト', kana: 'こっかぷろじぇくと', kind: 'skill', job: 'civil_national', mp: 14, target: 'allies',
@@ -220,7 +220,7 @@ export const JOB2_ABILITIES = {
   cr_kiki: {
     name: '危機管理', kana: 'ききかんり', kind: 'skill', job: 'career', mp: 8, target: 'self',
     effect: { type: 'cover', dur: 25, all: true, defMult: 1.6 },
-    desc: 'もしもにそなえる。しばらく仲間全員への攻撃を代わりに受け、守備力も大きく上がる。', cast: '「責任は、わたしが取ります！」', anim: 'guard',
+    desc: 'もしもに備える。しばらく仲間全員への攻撃を代わりに受け、守備力も大きく上がる。', cast: '「責任は、わたしが取ります！」', anim: 'guard',
   },
   cr_houkaisei: {
     name: '法改正', kana: 'ほうかいせい', kind: 'skill', job: 'career', mp: 12, target: 'enemies',
@@ -230,7 +230,7 @@ export const JOB2_ABILITIES = {
   cr_daikaikaku: {
     name: '大改革', kana: 'だいかいかく', kind: 'skill', job: 'career', mp: 24, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [140, 170], thr: 80 },
-    desc: '古いものを全部ひっくり返す、国の大改革。敵全体を大爆発でふきとばす。', cast: '{a}の大改革！国じゅうがひっくり返る！', anim: 'blast2',
+    desc: '古いものを全部ひっくり返す、国の大改革。敵全体を大爆発で吹き飛ばす。', cast: '{a}の大改革！国じゅうがひっくり返る！', anim: 'blast2',
   },
 
   // ───────────── 警察官（町の 平和を 守る） ─────────────
@@ -242,7 +242,7 @@ export const JOB2_ABILITIES = {
   po_shokumu: {
     name: '職務質問', kana: 'しょくむしつもん', kind: 'skill', job: 'police', mp: 3, target: 'enemy',
     effect: { type: 'steal', chance: 0.7 },
-    desc: '「ちょっといいですか？」敵1体の持ち物を調べて、あずかる（ぬすむ）。1体から1回だけ。', cast: '「ちょっといいですか？」{a}は{t}に職務質問をした！', anim: 'cards',
+    desc: '「ちょっといいですか？」敵1体の持ち物を調べて、預かる（ぬすむ）。1体から1回だけ。', cast: '「ちょっといいですか？」{a}は{t}に職務質問をした！', anim: 'cards',
   },
   po_koutsuu: {
     name: '交通整理', kana: 'こうつうせいり', kind: 'skill', job: 'police', mp: 6, target: 'allies',
@@ -269,7 +269,7 @@ export const JOB2_ABILITIES = {
   ff_teate: {
     name: '救急手当', kana: 'きゅうきゅうてあて', kind: 'skill', job: 'firefighter', mp: 6, target: 'ally', field: true,
     effect: { type: 'heal', base: [110, 130], thr: 40 },
-    desc: 'すばやく手当てをする。仲間1人のHPを120ほど回復する。', cast: '{a}は{t}をすばやく手当てした！', anim: 'heal2',
+    desc: '素早く手当てをする。仲間1人のHPを120ほど回復する。', cast: '{a}は{t}を素早く手当てした！', anim: 'heal2',
   },
   ff_kyujo: {
     name: '救助', kana: 'きゅうじょ', kind: 'skill', job: 'firefighter', mp: 10, target: 'deadAlly', field: true,
@@ -328,7 +328,7 @@ export const JOB2_ABILITIES = {
   ar_harmony: {
     name: '5人のハーモニー', kana: 'ごにんのはーもにー', kind: 'skill', job: 'storm_idol', mp: 12, target: 'allies', field: true,
     effect: { type: 'heal', base: [80, 100], thr: 60 },
-    desc: '5つの声がひとつに重なる、やさしいハーモニー。仲間全員のHPを大きく回復する。', cast: '5つの声が重なって、やさしいハーモニーがひびいた！', anim: 'heal_dance',
+    desc: '5つの声が一つに重なる、優しいハーモニー。仲間全員のHPを大きく回復する。', cast: '5つの声が重なって、優しいハーモニーがひびいた！', anim: 'heal_dance',
   },
   ar_stage: {
     name: '嵐を呼ぶステージ', kana: 'あらしをよぶすてーじ', kind: 'skill', job: 'storm_idol', mp: 12, target: 'allies',
@@ -338,7 +338,7 @@ export const JOB2_ABILITIES = {
   ar_live: {
     name: '雷鳴ライブ', kana: 'らいめいらいぶ', kind: 'skill', job: 'storm_idol', mp: 26, target: 'enemies',
     effect: { type: 'magic', element: 'bolt', base: [150, 180], thr: 80 },
-    desc: '空が光り、雷鳴とともに最後のライブが始まる。敵全体に雷の大ダメージ。', cast: '空が光った！{a}の雷鳴ライブが始まる！', anim: 'bolt2',
+    desc: '空が光り、雷鳴と共に最後のライブが始まる。敵全体に雷の大ダメージ。', cast: '空が光った！{a}の雷鳴ライブが始まる！', anim: 'bolt2',
   },
 
   // ───────────── 運転士（鉄道員の 上級職） ─────────────
@@ -377,7 +377,7 @@ export const JOB2_ABILITIES = {
   kq_120: {
     name: '120キロ運転', kana: 'ひゃくにじっきろうんてん', kind: 'skill', job: 'keikyu_driver', mp: 9, target: 'enemy',
     effect: { type: 'phys', mult: 2.4, atbAfter: 80, critBonus: 0.1 },
-    desc: 'ものすごい速さで走り抜ける一撃。敵1体に大ダメージをあたえ、すぐに次の順番が回ってくる。', cast: 'びゅーん！{a}の120キロ運転！', anim: 'redtrain',
+    desc: 'ものすごい速さで走り抜ける一撃。敵1体に大ダメージを与え、すぐに次の順番が回ってくる。', cast: 'びゅーん！{a}の120キロ運転！', anim: 'redtrain',
   },
   kq_sentou: {
     name: 'がんじょうな先頭車', kana: 'がんじょうなせんとうしゃ', kind: 'skill', job: 'keikyu_driver', mp: 8, target: 'self',
@@ -386,12 +386,12 @@ export const JOB2_ABILITIES = {
   },
   kq_daiya: {
     name: 'ダイヤ回復', kana: 'だいやかいふく', kind: 'skill', job: 'keikyu_driver', mp: 12, target: 'allies',
-    effect: { type: 'atbSet', add: 60, msg: '{t}はおくれを取り戻した！' },
-    desc: 'みだれたダイヤを、すばやく立て直す。仲間全員の行動ゲージを大きくためる。', cast: '「おくれを取り戻すぞ！」{a}はダイヤを立て直した！', anim: 'buff',
+    effect: { type: 'atbSet', add: 60, msg: '{t}は遅れを取り戻した！' },
+    desc: '乱れたダイヤを、素早く立て直す。仲間全員の行動ゲージを大きくためる。', cast: '「遅れを取り戻すぞ！」{a}はダイヤを立て直した！', anim: 'buff',
   },
   kq_kaitoku: {
     name: '赤い快特', kana: 'あかいかいとく', kind: 'skill', job: 'keikyu_driver', mp: 20, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.4, ignoreDef: 0.3 }, { type: 'phys', mult: 0.35, hits: 4, random: true, ignoreDef: 0.3 }] },
-    desc: '赤い電車が、ものすごい速さで駅を通過する。敵全体に大ダメージ。守りの固い敵にもよく効く。さらに、敵にランダムで4回、追いうちをかける。', cast: '{a}の赤い快特が、ものすごい速さでかけぬけた！', anim: 'redtrain',
+    desc: '赤い電車が、ものすごい速さで駅を通過する。敵全体に大ダメージ。守りの固い敵にもよく効く。さらに、敵にランダムで4回、追い打ちをかける。', cast: '{a}の赤い快特が、ものすごい速さでかけぬけた！', anim: 'redtrain',
   },
 };

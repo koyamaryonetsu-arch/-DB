@@ -10,7 +10,7 @@
 export const KIZUNA_SAISHOU = {
   job: {
     id: 'kuni_saishou', name: '国を動かす名さいしょう', kana: 'くにをうごかすめいさいしょう', short: 'さいしょう', tier: 4, req: ['hoshin_gunshi', 'souri'], family: 'magic', color: '#2a3a8a',
-    desc: '作戦と会議で国を動かす、伝説の大臣。封神の大軍師と総理大臣をきわめ、作戦と補助の技をたくさん使った者だけがなれる。立てた作戦は仲間全員に長く効き、ながーい会議で敵の番をおくらせる。',
+    desc: '作戦と会議で国を動かす、伝説の大臣。封神の大軍師と総理大臣を極め、作戦と補助の技をたくさん使った者だけがなれる。立てた作戦は仲間全員に長く効き、ながーい会議で敵の番を遅らせる。',
     mods: { hp: 1.5, mp: 2.2, str: 0.95, def: 1.55, agi: 1.45, mag: 1.7, heal: 1.7 },
     weapons: ['staff', 'whip', 'fan', 'dagger', 'none'], shield: true, armor: ['cloth', 'robe', 'heavy'], helm: true,
     perLv: { mag: 1, mp: 1, agi: 0.5 },
@@ -21,9 +21,9 @@ export const KIZUNA_SAISHOU = {
   },
   phantom: {
     name: '国を動かす名さいしょう', masters: ['hoshin_gunshi', 'souri'],
-    conds: [{ use: ['sakusen'], goal: 500, text: '作戦の技を500回使う' }, { use: ['support'], goal: 800, text: '補助の技を800回使う' }, { stat: 'dmg', goal: 100000, text: 'あたえたダメージの合計10万' }],
+    conds: [{ use: ['sakusen'], goal: 500, text: '作戦の技を500回使う' }, { use: ['support'], goal: 800, text: '補助の技を800回使う' }, { stat: 'dmg', goal: 100000, text: '与えたダメージの合計10万' }],
   },
-  hint: '大きな戦いをみちびいた大軍師と、国の一番上に立つリーダー。2人の道をきわめて作戦を立てつづけた者は、国を動かせるらしい…',
+  hint: '大きな戦いを導いた大軍師と、国の一番上に立つリーダー。2人の道を極めて作戦を立てつづけた者は、国を動かせるらしい…',
 
   // 技（MP は 幻の 技なので 0.65倍で 使う）
   abilities: {
@@ -31,7 +31,7 @@ export const KIZUNA_SAISHOU = {
     msj_sakusen: {
       name: '国の作戦会議', kana: 'くにのさくせんかいぎ', kind: 'skill', job: 'kuni_saishou', mp: 6, target: 'self', role: 'sup',
       effect: { type: 'r83aSakusen' },
-      desc: '大臣たちと会議をして、「攻め」「守り」「速攻」から作戦を1つ決める。作戦は、自分がたおれるか、作戦をかえるまで、仲間全員にずっと効く。',
+      desc: '大臣たちと会議をして、「攻め」「守り」「速攻」から作戦を1つ決める。作戦は、自分が倒れるか、作戦を変えるまで、仲間全員にずっと効く。',
       cast: '{a}「本日の作戦は、これで決まりです！」', anim: 'r83a_plan',
     },
     msj_ten: {
@@ -51,9 +51,9 @@ export const KIZUNA_SAISHOU = {
     },
     // ── 総理大臣から（演説・会議・おくりもの・サミット）──
     msj_enzetsu: {
-      name: '国をひとつにする演説', kana: 'くにをひとつにするえんぜつ', kind: 'skill', job: 'kuni_saishou', mp: 12, target: 'allies', role: 'sup',
+      name: '国を一つにする演説', kana: 'くにをひとつにするえんぜつ', kind: 'skill', job: 'kuni_saishou', mp: 12, target: 'allies', role: 'sup',
       effect: { type: 'buff', stats: ['atk', 'mag'], mult: 1.35, dur: 45 },
-      desc: 'みんなの前で、国の進む道を力強く話す。仲間全員の攻撃力と魔力が上がる。', cast: '{a}「みなさん、心をひとつにしましょう！」', anim: 'r66c_speech',
+      desc: 'みんなの前で、国の進む道を力強く話す。仲間全員の攻撃力と魔力が上がる。', cast: '{a}「みなさん、心を一つにしましょう！」', anim: 'r66c_speech',
     },
     msj_kaigi: {
       name: 'ながーい会議', kana: 'ながーいかいぎ', kind: 'skill', job: 'kuni_saishou', mp: 18, target: 'enemies',
@@ -61,15 +61,15 @@ export const KIZUNA_SAISHOU = {
         type: 'multi',
         parts: [
           { type: 'magic', base: [90, 110], thr: 60 },
-          { type: 'atbSet', sub: 45, chance: 0.6, msg: '{t}は、会議が長すぎて、番がおくれた！', failMsg: '{t}は、会議をこっそり抜け出した！' },
+          { type: 'atbSet', sub: 45, chance: 0.6, msg: '{t}は、会議が長すぎて、番が遅れた！', failMsg: '{t}は、会議をこっそり抜け出した！' },
         ],
       },
-      desc: '敵を会議によんで、とても長い話をする。敵全体にダメージ。会議が長すぎて、番がおくれる敵もいる（ボスには効きにくい）。', cast: '{a}「えー、では、会議を始めます。まず一つ目の議題は…」', anim: 'debuff',
+      desc: '敵を会議によんで、とても長い話をする。敵全体にダメージ。会議が長すぎて、番が遅れる敵もいる（ボスには効きにくい）。', cast: '{a}「えー、では、会議を始めます。まず一つ目の議題は…」', anim: 'debuff',
     },
     msj_kyufu: {
-      name: '国からのおくりもの', kana: 'くにからのおくりもの', kind: 'skill', job: 'kuni_saishou', mp: 22, target: 'allies', role: 'heal',
+      name: '国からの贈り物', kana: 'くにからのおくりもの', kind: 'skill', job: 'kuni_saishou', mp: 22, target: 'allies', role: 'heal',
       effect: { type: 'multi', parts: [{ type: 'heal', base: [110, 135], thr: 55 }, { type: 'mpHeal', base: [6, 10] }] },
-      desc: '国から、仲間全員におくりものをとどける。仲間全員のHPとMPが回復する。', cast: '{a}「がんばるみなさんに、国からのおくりものです！」', anim: 'coins',
+      desc: '国から、仲間全員に贈り物を届ける。仲間全員のHPとMPが回復する。', cast: '{a}「がんばるみなさんに、国からの贈り物です！」', anim: 'coins',
     },
     msj_summit: {
       name: '大サミット', kana: 'だいさみっと', kind: 'skill', job: 'kuni_saishou', mp: 20, target: 'allies', role: 'sup',
@@ -89,11 +89,11 @@ export const KIZUNA_SAISHOU = {
         type: 'multi',
         parts: [
           { type: 'magic', element: 'light', base: [215, 250], thr: 100 },
-          { type: 'atbSet', sub: 50, chance: 0.7, msg: '{t}は、大会議にまきこまれて、番がおくれた！', failMsg: '{t}は、大会議を抜け出した！' },
+          { type: 'atbSet', sub: 50, chance: 0.7, msg: '{t}は、大会議に巻き込まれて、番が遅れた！', failMsg: '{t}は、大会議を抜け出した！' },
           { type: 'r83aKeikaku', target: 'allies', left: 5 },
         ],
       },
-      desc: '国じゅうの大臣と軍師を集めた、大会議をひらく。敵全体に光の大ダメージ。番がおくれる敵もいる。しばらくのあいだ作戦の効き目が2倍になり、仲間全員がすぐに動ける。作戦がないときは、攻めの作戦から始める。',
+      desc: '国じゅうの大臣と軍師を集めた、大会議を開く。敵全体に光の大ダメージ。番が遅れる敵もいる。しばらくの間作戦の効き目が2倍になり、仲間全員がすぐに動ける。作戦がないときは、攻めの作戦から始める。',
       cast: '{a}「これより、国を動かす大会議を始めます！」', anim: 'kuni_saishou_sig',
     },
   },
@@ -102,7 +102,7 @@ export const KIZUNA_SAISHOU = {
       hi_tenka_gorei: {
         name: '天下の大号令', kana: 'てんかのだいごうれい', kind: 'skill', job: 'kuni_saishou', hirameki: true, mp: 24, target: 'enemies',
         effect: { type: 'multi', parts: [{ type: 'magic', element: 'wind', base: [150, 175], thr: 85 }, { type: 'atbSet', target: 'allies', add: 25, msg: '{t}は、号令でやる気が出た！' }] },
-        desc: '国じゅうにとどく大号令で、大風を起こす。敵全体に風のダメージ。仲間全員の行動ゲージも少したまる。', cast: '{a}「全員、前へ！」号令が、大風になった！', anim: 'kizuna_gorei',
+        desc: '国じゅうに届く大号令で、大風を起こす。敵全体に風のダメージ。仲間全員の行動ゲージも少したまる。', cast: '{a}「全員、前へ！」号令が、大風になった！', anim: 'kizuna_gorei',
       },
     },
     conds: { hi_tenka_gorei: { from: { msj_ten: 10, msj_kaigi: 6 } } },

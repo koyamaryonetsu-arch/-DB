@@ -80,7 +80,7 @@ const quiet = (m) => { m.actions = [{ w: 1, id: 'm_nothing' }]; };
 const big = (b) => { for (const a of b.allies) { a.hp = a.maxHp = 99999; } };
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（14-4）: フラグ・おまけ・台・マップ・決まった 戦い・魔物の id・出る 表・宝箱・だいじな 物・曲・幕の 切り替え（かりの 置き場 c10b-names-b.js）', () => {
+test('名前の 約束（14-4）: フラグ・おまけ・台・マップ・決まった 戦い・魔物の id・出る 表・宝箱・大事な 物・曲・幕の 切り替え（かりの 置き場 c10b-names-b.js）', () => {
   assert.deepEqual(C10B, {
     start: 'c10b_start', blueIn: 'c10b_blue_in', blueKey: 'c10b_blue_key', blueBoss: 'c10b_blue_boss', noteSo: 'c10_note_so',
     whiteIn: 'c10b_white_in', white2: 'c10b_white2', whiteBoss: 'c10b_white_boss', noteLa: 'c10_note_la', act2: 'c10_act2',
@@ -110,7 +110,7 @@ test('名前の 約束（14-4）: フラグ・おまけ・台・マップ・決�
 });
 
 // ───────────── ふつうの 魔物 ─────────────
-test('ふつうの 魔物 7しゅ: 青 4しゅ Lv109〜110・白の 見張り 3しゅ Lv111〜112・仲間に なる・今の 素材・今 ある 系統・ランク・出る 表と 見張りの 戦い', () => {
+test('普通の 魔物 7しゅ: 青 4しゅ Lv109〜110・白の 見張り 3しゅ Lv111〜112・仲間に なる・今の 素材・今 ある 系統・ランク・出る 表と 見張りの 戦い', () => {
   assert.equal(C10B_BLUE_MON.length, 4);
   assert.equal(C10B_WHITE_MON.length, 3);
   const races = new Set(Object.entries(MONSTERS).filter(([id]) => !MONSTERS_C10B[id]).map(([, m]) => m.race));
@@ -138,7 +138,7 @@ test('ふつうの 魔物 7しゅ: 青 4しゅ Lv109〜110・白の 見張り 3�
   for (const sp of C10B_WHITE_MON) assert.ok(FRIENDS_C10B[sp].rank && !MONSTER_RANKS[sp], sp);
   for (const [t, rows] of Object.entries(ENCOUNTERS_C10B)) for (const r of rows) for (const [sp] of r.group) assert.ok(C10B_BLUE_MON.includes(sp), `${t}: ${sp}`);
   const seen = new Set(Object.values(ENCOUNTERS_C10B).flatMap((rows) => rows.flatMap((r) => r.group.map((g) => g[0]))));
-  assert.equal(seen.size, 4, '青の 4しゅ ぜんぶ 出る');
+  assert.equal(seen.size, 4, '青の 4しゅ 全部 出る');
   // 水が 多い 表は 水の 魔物が 多い・少ない 表は 砂の 魔物が 多い
   const share = (t, sp) => { const rows = ENCOUNTERS_C10B[t]; return rows.reduce((s, r) => s + r.w * r.group.filter((g) => g[0] === sp).length, 0); };
   assert.ok(share('t10b_blue_wet', 'c10b_spirit') + share('t10b_blue_wet', 'c10b_fish') > share('t10b_blue_wet', 'c10b_crab') + share('t10b_blue_wet', 'c10b_sand'));
@@ -149,7 +149,7 @@ test('ふつうの 魔物 7しゅ: 青 4しゅ Lv109〜110・白の 見張り 3�
   for (const t of Object.keys(ZONE_BG_C10B)) assert.equal(ZONE_BG[t], ZONE_BG_C10B[t]);
 });
 
-test('ふつうの 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 青の 表は 90秒 いない・見張りの 戦いは 120秒 いない', { timeout: 600000 }, () => {
+test('普通の 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 青の 表は 90秒 いない・見張りの 戦いは 120秒 いない', { timeout: 600000 }, () => {
   for (const t of Object.keys(ENCOUNTERS_C10B)) {
     const r = tableLength(t, 12);
     assert.equal(r.win, 1, t);
@@ -163,7 +163,7 @@ test('ふつうの 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの
 });
 
 // ───────────── スピカの ごほうび ─────────────
-test('スピカの ごほうび: 青の 音（c10_note_so）で 星のうた 5回 → 4回・白の 音（c10_note_la）で はじめから てらすが たまって いる・第1幕の ごほうびと 合わせて きく', () => withOld(OLD10, () => {
+test('スピカの ごほうび: 青の 音（c10_note_so）で 星のうた 5回 → 4回・白の 音（c10_note_la）で 初めから 照らすが たまって いる・第1幕の ごほうびと 合わせて きく', () => withOld(OLD10, () => {
   const plain = battle({ enemies: ['c10b_crab'] });
   assert.equal(plain.c9sp.song.max, SONG_MAX);
   assert.equal(SONG_MAX, 5);
@@ -173,12 +173,12 @@ test('スピカの ごほうび: 青の 音（c10_note_so）で 星のうた 5�
   assert.equal(so.c9sp.song.max, 4, '青の 音: 4回で たまる');
   assert.equal(teruOf(so).charge, 0);
   const la = battle({ enemies: ['c10b_crab'], flags: { ...BASE_FLAGS, c10_note_la: true } });
-  assert.equal(teruOf(la).charge, TERU_MAX, '白の 音: はじめから たまって いる');
+  assert.equal(teruOf(la).charge, TERU_MAX, '白の 音: 初めから たまって いる');
   assert.equal(la.c9sp.song.max, SONG_MAX);
   // 4つの 音 ぜんぶ（第1幕の ごほうび … ほのかな光 9%・てらす 3回 と いっしょ）
   const all = battle({ enemies: ['c10b_crab'], flags: { ...BASE_FLAGS, [C10A.noteRe]: true, [C10A.noteFa]: true, [C10B.noteSo]: true, [C10B.noteLa]: true } });
   assert.equal(teruOf(all).max, REWARD_TERU);
-  assert.equal(teruOf(all).charge, REWARD_TERU, 'てらすは 3回で たまり、はじめから たまって いる');
+  assert.equal(teruOf(all).charge, REWARD_TERU, '照らすは 3回で たまり、初めから たまって いる');
   assert.equal(all.c9sp.song.max, 4);
   assert.equal(all.c10rew.heal, REWARD_HEAL);
   // たまって いるので すぐ てらせる
@@ -192,7 +192,7 @@ test('スピカの ごほうび: 青の 音（c10_note_so）で 星のうた 5�
 }));
 
 // ───────────── ゲッコー ─────────────
-test('ゲッコー: 水の めもり（はじめ 2・3回に 2回 かわく）・0 で 砂の体（1わり）と 砂嵐・2 いじょうで ぬれた（1.3倍・雷は さらに）・水の音を鳴らす（＋2・さい大 3）・水や 氷の 技で ＋1', () => withOld(OLD10, () => {
+test('ゲッコー: 水の めもり（はじめ 2・3回に 2回 かわく）・0 で 砂の体（1わり）と 砂嵐・2 以上で ぬれた（1.3倍・雷は さらに）・水の音を鳴らす（＋2・さい大 3）・水や 氷の 技で ＋1', () => withOld(OLD10, () => {
   const b = battle();
   const m = geckoOf(b);
   assert.equal(m.species, C10B_GECKO);
@@ -235,13 +235,13 @@ test('ゲッコー: 水の めもり（はじめ 2・3回に 2回 かわく）�
   assert.ok(ABILITIES[STORM] && ABILITIES[DRY]);
 }));
 
-test('ゲッコー: めもり 3 で 大かんそうの 前触れ（b.tell）→ 次の 番に 水 0 ＋ 全体の 大ダメージ（防御で へる）・前触れの 間に 雷か 氷で 止まる（水は 2）・勝つと びしょぬれ（たおれない）', () => withOld(OLD10, () => {
+test('ゲッコー: めもり 3 で 大かんそうの 前触れ（b.tell）→ 次の 番に 水 0 ＋ 全体の 大ダメージ（防御で へる）・前触れの 間に 雷か 氷で 止まる（水は 2）・勝つと びしょぬれ（倒れない）', () => withOld(OLD10, () => {
   const b = battle();
   const m = geckoOf(b);
   quiet(m);
   big(b);
   assert.equal(b.tellAll, true);
-  assert.equal(c10bTell(b), 'gecko', 'いつも 人が えらぶのを 待つ');
+  assert.equal(c10bTell(b), 'gecko', 'いつも 人が 選ぶのを 待つ');
   m.c10x.water = 3;
   const eu = foe(b, m);
   assert.ok(eu.c10xDryUp && m.c10x.bigReady, eu.lines.join('/'));
@@ -276,13 +276,13 @@ test('ゲッコー: めもり 3 で 大かんそうの 前触れ（b.tell）→ 
   b.damage(b.allies[0], m, 999, ew, {});
   assert.ok(m.alive && m.hp === 1 && m.c10x.down, 'たおれない');
   assert.ok(ew.c10bDown && b.pendingEnd?.outcome === 'win');
-  assert.ok(b.killed.includes(C10B_GECKO), '経験値・落とし物は ふつう');
+  assert.ok(b.killed.includes(C10B_GECKO), '経験値・落とし物は 普通');
   assert.equal(c10bPub(m).c10Down, 1);
   assert.ok(ew.postLines.some((l) => l.includes('びしょぬれ')));
 }));
 
 // ───────────── シロフクロウ ─────────────
-test('シロフクロウ: はじめ 3人（左・真ん中・右）・本物 1人だけが 動く・動くと 場所が わかる・まぼろしを ねらうと からかいの羽・全体攻撃は 本物に 半分（まぼろしの HPは へらない）・がめんでは 見分けられない', () => withOld(OLD10, () => {
+test('シロフクロウ: はじめ 3人（左・真ん中・右）・本物 1人だけが 動く・動くと 場所が 分かる・まぼろしを ねらうと からかいの羽・全体攻撃は 本物に 半分（まぼろしの HPは へらない）・がめんでは 見分けられない', () => withOld(OLD10, () => {
   const b = battle({ boss: 'owl' });
   const owls = owlsOf(b);
   assert.equal(owls.length, 4);
@@ -315,7 +315,7 @@ test('シロフクロウ: はじめ 3人（左・真ん中・右）・本物 1�
   assert.ok(et.c10oTease, et.lines.join('/'));
   assert.equal(real.hp, hp0);
   assert.ok(a0.hp < ahp, 'からかいの羽の ダメージ');
-  assert.ok(a0.atb < 0, `次の 番が おくれる ${a0.atb}`);
+  assert.ok(a0.atb < 0, `次の 番が 遅れる ${a0.atb}`);
   // 本物を ねらった 攻撃: ふつうに ダメージ
   const er = act(b, a0, { type: 'attack', target: real.id });
   assert.ok(real.hp < hp0 && !er.c10oTease, er.lines.join('/'));
@@ -330,13 +330,13 @@ test('シロフクロウ: はじめ 3人（左・真ん中・右）・本物 1�
   const evf = ev0();
   b.damage(a0, fake, 1000, evf, {});
   assert.equal(fake.hp, fhp, 'まぼろしの HPは へらない');
-  assert.ok(evf.results.some((r) => r.id === fake.id && r.dmg === 500), 'ダメージの 数は 出る（どれが 本物か わからない）');
+  assert.ok(evf.results.some((r) => r.id === fake.id && r.dmg === 500), 'ダメージの 数は 出る（どれが 本物か 分からない）');
   assert.equal(aimedAt(b, a0, real), false);
   b.actCmd = { type: 'attack', target: real.id };
   assert.equal(aimedAt(b, a0, real), true);
 }));
 
-test('シロフクロウ: 2回 動く ごとに シャッフル（前触れ → 入れ替わる・見えない）・てらすで 本物が 光る（シャッフルしても）・HP 半分で 4人（毎回 シャッフル）・ぬすむ（防御で ふせげる）・勝つと 1人に もどって おじぎ', () => withOld(OLD10, () => {
+test('シロフクロウ: 2回 動く ごとに シャッフル（前触れ → 入れ替わる・見えない）・照らすで 本物が 光る（シャッフルしても）・HP 半分で 4人（毎回 シャッフル）・ぬすむ（防御で 防げる）・勝つと 1人に もどって おじぎ', () => withOld(OLD10, () => {
   const b = battle({ boss: 'owl', seed: 7 });
   const st = b.c10b;
   const cf = c10bConf(C10B_OWL, b);
@@ -351,7 +351,7 @@ test('シロフクロウ: 2回 動く ごとに シャッフル（前触れ → 
   assert.equal(c10bPub(r0).owlShuffle, 1);
   const es = foe(b, r0);
   assert.ok(es.c10oShuffle && !st.shuffleReady, es.lines.join('/'));
-  assert.equal(st.seen, null, '入れ替わると わからない');
+  assert.equal(st.seen, null, '入れ替わると 分からない');
   const r1 = owlReal(b);
   assert.ok(owlVisible(b).includes(r1) && !r1.c10oFake && r1.tmul === undefined);
   for (const e of owlVisible(b)) if (e !== r1) assert.ok(e.c10oFake && e.tmul === 0);
@@ -405,7 +405,7 @@ test('シロフクロウ: 2回 動く ごとに シャッフル（前触れ → 
 }));
 
 // ───────────── 自動の 仲間 ─────────────
-test('自動の 仲間: ゲッコー … 水 1 いかの 番の 3回に 1回 鳴らす／シロフクロウ … 3回に 1回（魔物の 仲間は 毎回）本物を ねらう（どちらも 人が えらんで いる 時だけ。完全オートでは しない）', () => withOld(OLD10, () => {
+test('自動の 仲間: ゲッコー … 水 1 いかの 番の 3回に 1回 鳴らす／シロフクロウ … 3回に 1回（魔物の 仲間は 毎回）本物を ねらう（どちらも 人が 選んで いる 時だけ。完全オートでは しない）', () => withOld(OLD10, () => {
   assert.equal(AUTO_EVERY, 3);
   assert.equal(AUTO_EVERY_MON, 1);
   const b = battle({ kinds: ['player', 'support', 'monster', 'support'] });
@@ -444,7 +444,7 @@ test('自動の 仲間: ゲッコー … 水 1 いかの 番の 3回に 1回 鳴
   op.auto = false;
   o.c10bAuto = 0;
   const helped = [...Array(30)].map(tgt).filter(Boolean);
-  assert.ok(helped.filter((t) => t === real.id).length >= 10, `人が えらんで いる 時は 3回に 1回 本物 ${helped.filter((t) => t === real.id).length}`);
+  assert.ok(helped.filter((t) => t === real.id).length >= 10, `人が 選んで いる 時は 3回に 1回 本物 ${helped.filter((t) => t === real.id).length}`);
   // 魔物の 仲間は 毎回
   const om = battle({ boss: 'owl', kinds: ['player', 'monster', 'monster', 'monster'] });
   om.allies[0].auto = false;
@@ -461,7 +461,7 @@ test('自動の 仲間: ゲッコー … 水 1 いかの 番の 3回に 1回 鳴
   assert.deepEqual(c10bPlan(o, op, decideAlly, bestHit), { type: 'ability', id: TERU });
 }));
 
-test('人数で 合わせる: 家族の キャラの 数で HP・与える ダメージ・魔物の 仲間は 半人ぶん・仲間なしの ひとりは solo', () => {
+test('人数で 合わせる: 家族の キャラの 数で HP・与える ダメージ・魔物の 仲間は 半人ぶん・仲間なしの 一人は solo', () => {
   for (const boss of ['gecko', 'owl']) {
     const sp = boss === 'gecko' ? C10B_GECKO : C10B_OWL;
     const hp = (kinds) => { const b = battle({ boss, kinds }); return (boss === 'gecko' ? geckoOf(b) : owlReal(b)).maxHp; };
@@ -470,7 +470,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・与える ダ�
     assert.equal(hp(['player', 'player', 'player', 'player']), Math.round(base * MONSTERS[sp].c10b.few.hp[3]), `${boss}: 4人は few の 4人目`);
     assert.ok(hp(['player', 'player', 'support', 'support']) < base, `${boss}: 2人`);
     // 第110回 T班: ひとりの 表は 新しい 物さしで 合わせ直した（docs/plan-r110-power.md の T班の 実装メモ）。solo の 表の HP を 見る
-    assert.equal(hp(['player']), Math.round(base * MONSTERS[sp].c10b.solo.hp), `${boss}: ひとりだけ`);
+    assert.equal(hp(['player']), Math.round(base * MONSTERS[sp].c10b.solo.hp), `${boss}: 一人だけ`);
     const c = MONSTERS[sp].c10b;
     for (const k of ['hp', 'atk']) assert.equal(c.few[k].length, 5);
     assert.ok(c.few.hp[3] < 1, '4人は HPを 下げて 短く');
@@ -486,7 +486,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・与える ダ�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）・青 → 白 と 白 → 青', { timeout: 1500000 }, () => {
+test('強さ: 人が できる 動き（選ぶ 時間 2秒・5秒）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）・青 → 白 と 白 → 青', { timeout: 1500000 }, () => {
   for (const boss of ['gecko', 'owl']) {
     for (const react of [2000, 5000]) {
       const order = react === 2000 ? 'blue' : 'white';
@@ -507,7 +507,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知�
 });
 
 // ───────────── 品 ─────────────
-test('品: 青 6こ・白 6こ・おまけ 2こ（★5 は 青 2つ k 2.30〜2.32・白 2つ k 2.32〜2.34・おまけ 1つずつ・のこりは 素材か 道具）・中ボスの 品・だいじな 物・窪地の 武具屋に 足す 品 4つ（k 2.20〜2.22）', () => {
+test('品: 青 6こ・白 6こ・おまけ 2こ（★5 は 青 2つ k 2.30〜2.32・白 2つ k 2.32〜2.34・おまけ 1つずつ・残りは 素材か 道具）・中ボスの 品・大事な 物・窪地の 武具屋に 足す 品 4つ（k 2.20〜2.22）', () => {
   const gear = [...C10B_GEAR_CHESTS.blue, ...C10B_GEAR_CHESTS.white, ...C10B_GEAR_CHESTS.bonus];
   assert.equal(gear.length, 6);
   for (const [id, [item, n]] of Object.entries(C10B_TREASURE)) {
@@ -547,7 +547,7 @@ test('品: 青 6こ・白 6こ・おまけ 2こ（★5 は 青 2つ k 2.30〜2.3
 test('負けた 時の ヒント: 3つずつ（ぼんやり → はっきり）・言う 人は ノクト・14-3 の 文', () => {
   assert.equal(C10B_HINT_WHO, 'ノクト');
   // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
-  assert.deepEqual(C10B_BOSS_HINTS.c10b_gecko, ['砂のステッキと、しっぽに気をつけろ。', '回復をわすれずに、強いわざで、たたみかけろ。', '1人で行くな。仲間もつれて来い。']);
+  assert.deepEqual(C10B_BOSS_HINTS.c10b_gecko, ['砂のステッキと、しっぽに気をつけろ。', '回復を忘れずに、強いわざで、たたみかけろ。', '1人で行くな。仲間もつれて来い。']);
   assert.deepEqual(C10B_BOSS_HINTS.c10b_owl, ['3人いるが、本物は1人だ。光っているのが、本物だ。', '光っているやつを、ねらえ。にせものは、すりぬけるぞ。', 'ぬすむの前触れで、ねらわれたら「防御」だ。']);
   for (const id of Object.keys(C10B_BOSS_HINTS)) {
     assert.deepEqual(BOSS_HINTS[id], C10B_BOSS_HINTS[id]);
@@ -589,18 +589,18 @@ test('絵: 新しい 絵は 4つまで・5しゅは 色違い・中ボスは 2�
 
 test('もとの 作品の 名前・しるし・決まり文句を 使わない（ゲームに 出る 文）', () => {
   const files = ['public/js/shared/data/monsters-c10b.js', 'public/js/shared/data/abilities-c10b.js', 'public/js/shared/data/items-c10b.js', 'public/js/shared/battle-c10b.js', 'public/js/client/battle-c10b.js', 'public/js/shared/data/boss-hints-c10b.js', 'public/js/shared/data/companions-c10b.js'];
-  const bad = ['クロコダイル', 'クロコ', 'ワニ', 'バロック', '葉巻', 'はまき', 'かぎ爪', 'かぎづめ', 'フック', 'キッド', 'コナン', '名探偵', '怪盗', '片めがね', 'かためがね', 'モノクル', 'シルクハット', 'グライダー', 'トランプ', 'ネクタイ（赤', '赤いネクタイ', 'ショーの', 'ショータイム', 'レディース', 'ジェントルメン'];
+  const bad = ['クロコダイル', 'クロコ', 'ワニ', 'バロック', '葉巻', 'はまき', 'かぎ爪', 'かぎづめ', 'フック', 'キッド', 'コナン', '名探偵', '怪盗キッド', '片めがね', 'かためがね', 'モノクル', 'シルクハット', 'グライダー', 'トランプ', 'ネクタイ（赤', '赤いネクタイ', 'ショーの', 'ショータイム', 'レディース', 'ジェントルメン'];
   for (const f of files) {
     const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
     for (const w of bad) assert.ok(!src.includes(w), `${f}: ${w}`);
   }
   assert.equal(MONSTERS[C10B_GECKO].name, 'サー・ゲッコー');
   assert.equal(GECKO_NAME, 'サー・ゲッコー');
-  assert.equal(MONSTERS[C10B_OWL].name, 'かいとうシロフクロウ');
+  assert.equal(MONSTERS[C10B_OWL].name, '怪盗シロフクロウ');
 });
 
 // ───────────── がめん ─────────────
-test('がめん: 画面の 上の まど（水の めもり・本物の 場所）・場所の 名前・びしょぬれ・おじぎの え・しるし・バナー・えんしゅつ・コマンド「水の音を鳴らす」', () => {
+test('がめん: 画面の 上の 窓（水の めもり・本物の 場所）・場所の 名前・びしょぬれ・おじぎの え・しるし・バナー・えんしゅつ・コマンド「水の音を鳴らす」', () => {
   for (const id of C10B_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   assert.deepEqual(waterMeter(0), { on: 0, max: 3, word: 'からから' });
   assert.equal(waterMeter(2).word, 'ちょうどいい');
@@ -609,7 +609,7 @@ test('がめん: 画面の 上の まど（水の めもり・本物の 場所�
   assert.ok(c10bHtml({ ...gk, water: 2 }).cls.includes('good'));
   assert.ok(c10bHtml({ ...gk, water: 3, big: 1 }).html.includes('大かんそう'));
   const ow = { species: C10B_OWL, alive: true, c10Kind: 'owl', owlPos: 0, owlN: 3 };
-  assert.ok(c10bHtml(ow, { moved: '左' }).html.includes('さいごに動いた'));
+  assert.ok(c10bHtml(ow, { moved: '左' }).html.includes('最後に動いた'));
   assert.ok(c10bHtml(ow, { mixed: true }).html.includes('入れ替わった'));
   assert.ok(c10bHtml(ow, { lit: '真ん中' }).html.includes('真ん中'));
   assert.ok(c10bHtml({ ...ow, owlSteal: 'a0' }, { allies: [{ id: 'a0', name: 'タロウ' }] }).html.includes('タロウ'));
@@ -630,7 +630,7 @@ test('がめん: 画面の 上の まど（水の めもり・本物の 場所�
   const banners = [];
   const sc2 = { game: { audio: { sfx() {} } }, banner: (t) => banners.push(t), shake() {}, enemies: () => [gk], c: { get: () => ({ name: 'タロウ' }) } };
   for (const e of [{ c10xDryUp: {} }, { c10xStop: {} }, { c10xSand: {} }, { c10xRing: { water: 2, before: 0 } }, { c10oStealUp: { aim: 'a0' } }, { c10oShuffleUp: { id: 'e1' } }, { c10oHalf: {} }, { c10oShuffle: {} }, { c10oLit: { id: 'e1' } }, { c10oTease: {} }, { c10oSteal: { blocked: true } }, { c10oMoved: { pos: 0, n: 3, name: '左のシロフクロウ' } }, { c10bDown: { id: 'x', kind: 'owl' } }]) c10bPresent(sc2, e);
-  for (const w of ['大かんそう', '止めた', '水がなくなった', 'ぬれた', 'ぬすむ', '入れ替わる', '4人', '入れ替わった', '光った', 'まぼろし', 'ふせいだ', '動いた', 'おじぎ']) assert.ok(banners.some((t) => t.includes(w)), w);
+  for (const w of ['大かんそう', '止めた', '水がなくなった', 'ぬれた', 'ぬすむ', '入れ替わる', '4人', '入れ替わった', '光った', 'まぼろし', '防いだ', '動いた', 'おじぎ']) assert.ok(banners.some((t) => t.includes(w)), w);
   // コマンド「水の音を鳴らす」（ゲッコーの 戦いだけ）
   const me = { id: 'a0', name: 'タロウ', abilities: [MIZUOTO] };
   const ci = c10bCmdItems({ enemies: () => [gk] }, me);
@@ -655,7 +655,7 @@ test('がめん: 画面の 上の まど（水の めもり・本物の 場所�
   const anims = [...new Set(Object.values(C10B_ABILITIES).map((a) => a.anim))];
   for (const a of anims) {
     assert.equal(playC10bFx(fx, a, [{ x: 100, y: 60 }, { x: 140, y: 70 }], null, {}), true, a);
-    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から とどく`);
+    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から 届く`);
   }
   for (const a of [...C10B_SCREEN_ANIMS, ...Object.keys(C10B_ALLY_FX), ...Object.keys(C10B_SFX)]) assert.ok(anims.includes(a), a);
   for (const [kk, v] of Object.entries(C10B_ALLY_FX)) assert.equal(CH4_ALLY_FX[kk], v, kk);

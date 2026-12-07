@@ -61,7 +61,7 @@ function act(b, c, cmd) {
 }
 const dive = (b, whale) => act(b, whale, { type: 'ability', id: 'm_whale_dive' });
 
-test('砂クジラ: 砂に もぐると ねらえない（攻撃・全体の 呪文・混乱の 相手）。もぐった 番の のこりの 行動は やめる', () => {
+test('砂クジラ: 砂に もぐると ねらえない（攻撃・全体の 呪文・混乱の 相手）。もぐった 番の 残りの 行動は やめる', () => {
   const { b, whale } = whaleBattle(3);
   const [w, , mage] = b.allies;
   // 2回行動の 1つめで もぐる → 2つめは とりやめ
@@ -71,14 +71,14 @@ test('砂クジラ: 砂に もぐると ねらえない（攻撃・全体の 呪
   const ev = dive(b, whale);
   assert.ok(whale.burrow && !whale.burrow.warned, 'もぐった');
   assert.equal(whale.telegraph, 'm_whale_jump', 'つぎの 番は 大ジャンプ');
-  assert.ok(ev.lines.some((l) => l.includes('砂の中にもぐった')) && ev.lines.some((l) => l.includes('攻撃がとどかない')));
+  assert.ok(ev.lines.some((l) => l.includes('砂の中にもぐった')) && ev.lines.some((l) => l.includes('攻撃が届かない')));
   assert.ok(ev.fx.burrow && ev.forceLast && ev.warn);
   assert.ok(!b.queue.some((q) => q.id === whale.id), '2つめの 行動は とりやめ');
   assert.equal(pub(whale).burrow, 1, 'がめんへ: もぐっている');
   // ねらえない
   assert.ok(hiddenFrom(w, whale) && !hiddenFrom(whale, whale));
   assert.ok(!b.sideOf(w, false).includes(whale));
-  assert.ok(b.sideOf(whale, true).includes(whale), '魔物の がわからは 見える');
+  assert.ok(b.sideOf(whale, true).includes(whale), '魔物の が分からは 見える');
   // こうげき: 「砂の中に もぐっている！」で 何も しない（ダメージなし）
   const hp0 = whale.hp;
   const e1 = act(b, w, { type: 'attack', target: whale.id });
@@ -169,7 +169,7 @@ test('砂クジラ: ゲージが たまると「砂がもり上がった…！�
   mage.defending = false;
   const big = b.calcPhys(whale, mage, jump, 1, 'phys', true).dmg;
   const normal = b.calcPhys(whale, mage, { mult: 1 }, 1, 'phys', true).dmg;
-  assert.ok(big > normal * 1.4, `大ジャンプ ${big} / ふつう ${normal}`);
+  assert.ok(big > normal * 1.4, `大ジャンプ ${big} / 普通 ${normal}`);
   assert.ok(big > mage.maxHp * 0.4, 'まほうつかいの HPの 4わり いじょう');
   mage.defending = true;
   const guarded = b.calcPhys(whale, mage, jump, 1, 'phys', true).dmg;
@@ -212,7 +212,7 @@ test('オートの 仲間: ねらえる 敵が いなければ 身を 守る。�
   const { b, whale } = whaleBattle(11);
   const [w] = b.allies;
   dive(b, whale);
-  assert.equal(decideAlly(b, w).type, 'defend', 'ふつうの オート: ねらう 敵が いない');
+  assert.equal(decideAlly(b, w).type, 'defend', '普通の オート: ねらう 敵が いない');
   b.ignoreBurrow = true;
   assert.equal(decideAlly(b, w).type, 'attack', '知らない 人は 攻撃しようと する');
   b.ignoreBurrow = false;
@@ -250,7 +250,7 @@ test('シミュレーション（tools/sim.js ch4whale）: サラを 入れた 5
 });
 
 // ───────────── すすみぐあい ─────────────
-test('すすみぐあい: c4_letter → c4_duna → c4_sara →（c4_castle_gate）→ c4_castle → c4_ship → c4_whale。目標・仲間会話・地図の しるし・むかしの 文の なおし', () => {
+test('進みぐあい: c4_letter → c4_duna → c4_sara →（c4_castle_gate）→ c4_castle → c4_ship → c4_whale。目標・仲間会話・地図の しるし・昔の 文の なおし', () => {
   const li = CH4_STEPS.indexOf('c4_letter');
   assert.deepEqual(CH4_STEPS.slice(li + 1, li + 6), ['c4_duna', 'c4_sara', 'c4_castle', 'c4_ship', 'c4_whale']);
   assert.deepEqual(DUNA_STEPS, ['c4_duna', 'c4_sara', 'c4_castle', 'c4_ship', 'c4_whale']);
@@ -297,14 +297,14 @@ test('すすみぐあい: c4_letter → c4_duna → c4_sara →（c4_castle_gate
   for (const id of ['c4_duna_arrive', 'c4_barga', 'c4_castle_plate', 'c4_rudder_event', 'c4_sand_ship', 'c4_whale_event', 'c4_d_lookout']) assert.ok(STORY_SCRIPTS.has(id), id);
 });
 
-test('かしらバルガ: 手紙を 読んでも「口だけなら、何とでも言える」→ サラ「母さんは、水の神殿にいたの」→ 試練。かじを とどけると すなかぜ号', () => {
+test('かしらバルガ: 手紙を 読んでも「口だけなら、何とでも言える」→ サラ「母さんは、水の神殿にいたの」→ 試練。かじを 届けると すなかぜ号', () => {
   const base = flagsOf(...UPTO('c4_letter'), 'c4_duna_gate', 'c4_duna');
   const first = SCRIPTS.c4_barga(ctx(base));
   const text = stepsOf(first);
   assert.ok(text.includes('口だけなら、何とでも言える'));
   assert.ok(text.includes('母さんは、水の神殿にいたの。きっと、まだ生きてる。'));
   assert.ok(text.includes('砂の古城') && text.includes('船のかじ'));
-  assert.ok(first.some((s) => s[0] === 'takeItem' && s[1] === 'queen_letter'), '手紙を わたす');
+  assert.ok(first.some((s) => s[0] === 'takeItem' && s[1] === 'queen_letter'), '手紙を 渡す');
   const gi = first.findIndex((s) => s[0] === 'guest' && s[1] === 'sara');
   assert.ok(gi > 0, 'サラが 仲間に');
   assert.ok(first.some((s) => s[0] === 'flag' && s[1] === 'c4_sara'));
@@ -412,7 +412,7 @@ test('マップ: 砂の古城（1階の 2つの 石の 板で 鉄の こうし�
     assert.ok(C1.triggers.some((tr) => tr.x === x && tr.y === y && tr.script === 'c4_castle_plate'));
   }
   const dist = Math.abs(CASTLE_PLATES[0][0] - CASTLE_PLATES[1][0]);
-  assert.ok(dist >= 20, `2つの 板は はなれている（1人では 同時に ふめない） ${dist}`);
+  assert.ok(dist >= 20, `2つの 板は 離れている（1人では 同時に ふめない） ${dist}`);
   assert.ok(!r0(CASTLE_POS.up1.x, CASTLE_POS.up1.y) && r1(CASTLE_POS.up1.x, CASTLE_POS.up1.y), 'こうしの 先の 階段');
   assert.ok(C1.signs.some((s) => s.text.includes('同時にふむ')), 'かべの 文字');
   // 2階: かいだんから たからべやの 船のかじ
@@ -424,13 +424,13 @@ test('マップ: 砂の古城（1階の 2つの 石の 板で 鉄の こうし�
   for (const z of ['s_castle', 's_castle2']) assert.ok(ENCOUNTER_TABLES[z]?.length && ZONE_BG[z] === 'sand_castle', z);
   // 砂の海: すなかぜ号で すすむ（砂の 上は 船で）。ねどこの うずは 砂クジラが 正気に もどるまで 入れない。東の はしは 砂嵐
   assert.ok(SEA.sailable && SEA.ship === 'sand_ship');
-  assert.ok(TILE_INFO[T.SAND_SEA].sail && TILE_INFO[T.SAND_SEA].solid, '船で だけ すすめる 砂');
+  assert.ok(TILE_INFO[T.SAND_SEA].sail && TILE_INFO[T.SAND_SEA].solid, '船で だけ 進める 砂');
   assert.ok(isBlocked(MAPS.duna, 5, 45, () => false), 'ドゥナの マップでは 砂の海は 歩けない');
   const arrive = [Math.floor(SANDSEA_POS.arrive.x), Math.floor(SANDSEA_POS.arrive.y)];
   const s0 = reach(SEA, arrive, ['c4_ship']), s1 = reach(SEA, arrive, ['c4_ship', 'c4_whale']);
   const N = SANDSEA_POS.nest;
   assert.ok(s0(N.x, N.y - Math.ceil(NEST_R) - 1), 'ねどこの そば');
-  assert.ok(!s0(N.x, N.y) && s1(N.x, N.y), 'うずは 砂クジラの あと しずまる');
+  assert.ok(!s0(N.x, N.y) && s1(N.x, N.y), 'うずは 砂クジラの あと 静まる');
   assert.ok(!s1(SANDSEA_STORM_X + 1, 20) && reach(SEA, arrive, ['c4_whale', 'c4_morgana'])(SANDSEA_STORM_X + 1, 20), '東の 砂嵐');
   for (const [x, y] of SANDSEA_ISLES) assert.ok(s0(x - 1, y), `小島の 宝箱 ${x},${y}`);
   assert.ok(SEA.triggers.some((tr) => tr.script === 'c4_whale_event' && tr.show.all.includes('c4_ship') && tr.show.not.includes('c4_whale')));
@@ -483,7 +483,7 @@ test('2つの 石の 板（一人）: サラが もう1つを ふんでくれる
     step(bot, px, py);
     await bot.settle();
     assert.ok(c.flags[CASTLE_GATE_FLAG], 'こうしが 開いた');
-    assert.ok(said(bot, 'もう1つの板は、あたしにまかせて', from), 'サラが 手伝う');
+    assert.ok(said(bot, 'もう1つの板は、あたしに任せて', from), 'サラが 手伝う');
     assert.equal(c.objective, C4_OBJ.castlegate);
     assert.ok(!isBlocked(MAPS.sand_castle1, CASTLE_POS.gate.x, CASTLE_POS.gate.y, world.hasFlagFn(bot.s)));
   }
@@ -556,7 +556,7 @@ test('家族で: 手伝いの ユイが バルガに 話しても、リーダー
   await settleBoth(papa, yui);
   yui.send({ t: 'interact', kind: 'npc', id: 'barga' });
   await settleBoth(papa, yui);
-  assert.ok(Pa.char.flags.c4_sara, 'パパの 物語が すすむ');
+  assert.ok(Pa.char.flags.c4_sara, 'パパの 物語が 進む');
   assert.deepEqual(Pa.char.guests, ['sara'], 'サラは リーダーの ゲスト');
   assert.ok(!Pa.char.keyItems.includes('queen_letter'), '手紙は バルガへ');
   assert.equal(Pa.char.objective, C4_OBJ.sara);
@@ -576,7 +576,7 @@ test('家族で: 手伝いの ユイが バルガに 話しても、リーダー
   step(yui, cx, cy);
   await settleBoth(papa, yui);
   assert.ok(Pa.char.flags[CASTLE_GATE_FLAG], '2人 そろうと 開く');
-  assert.ok(!Y.char.flags[CASTLE_GATE_FLAG], 'ユイの 世界は かわらない');
+  assert.ok(!Y.char.flags[CASTLE_GATE_FLAG], 'ユイの 世界は 変わらない');
 });
 
 // ───────────── 通しで（谷の 門 → ドゥナ → 古城 → すなかぜ号 → 砂クジラ）─────────────
@@ -596,7 +596,7 @@ function winBattle(ctx2) {
   b.checkEnd();
 }
 
-test('通しで あそべる: 谷の 見張り → ドゥナ → バルガ・サラ → 砂の古城（サラと 2つの 石の 板）→ 船のかじ → すなかぜ号 → 砂クジラ → サラは さんばしで 待つ', { timeout: 240000 }, async () => {
+test('通しで 遊べる: 谷の 見張り → ドゥナ → バルガ・サラ → 砂の古城（サラと 2つの 石の 板）→ 船のかじ → すなかぜ号 → 砂クジラ → サラは さんばしで 待つ', { timeout: 240000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(6301), rateLimit: false });
   const bot = new Bot(world, 'ソラ');
   await bot.login();
@@ -705,7 +705,7 @@ test('通しで あそべる: 谷の 見張り → ドゥナ → バルガ・サ
 });
 
 // ───────────── 絵と 音（ブラウザ なしで しらべられる ところ）─────────────
-test('絵と 音: 砂ザメ・古城のよろい・砂クジラの え（砂ザメ 2ひきと ならんでも ちぢまない）・NPC の みため・タイル・戦いの 背景・エフェクト・4きょく', async () => {
+test('絵と 音: 砂ザメ・古城のよろい・砂クジラの え（砂ザメ 2ひきと ならんでも 縮まない）・NPC の みため・タイル・戦いの 背景・エフェクト・4きょく', async () => {
   const { MONSTER_ART, bigNpcScale } = await import('../public/js/client/render/monsters.js');
   const { npcOpts, paintSpecial } = await import('../public/js/client/render/chars.js');
   const { paintTile, hasTileArt, isAnimated, prepareMap } = await import('../public/js/client/render/tiles.js');

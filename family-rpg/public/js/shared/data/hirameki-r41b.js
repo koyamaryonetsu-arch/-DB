@@ -21,12 +21,12 @@ export const HIRA_R41B_ABILITIES = {
   hi_koori_nami: sk('fifth_spirit', {
     name: '凍りつく大波', kana: 'こおりつくおおなみ', mp: 22, target: 'enemies',
     effect: { type: 'magic', element: 'ice', base: [118, 138], thr: 80 },
-    desc: 'おしよせる大波に手をかざして、そのまま氷にかえる。敵全体に氷のダメージ。', cast: '{a}は、大波に向かって両手をのばした！', anim: 'ice2',
+    desc: 'おしよせる大波に手をかざして、そのまま氷に変える。敵全体に氷のダメージ。', cast: '{a}は、大波に向かって両手を伸ばした！', anim: 'ice2',
   }),
   hi_seirei_wa: sk('fifth_spirit', {
     name: '精霊たちの輪', kana: 'せいれいたちのわ', mp: 26, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [120, 150], thr: 65 }, { type: 'mpHeal', base: [8, 12] }] },
-    desc: '4つの精霊が手をつないで、大きな輪になる。仲間全員のHPとMPを回復する。', cast: '{a}のまわりで、精霊たちが輪になった！', anim: 'heal2',
+    desc: '4つの精霊が手をつないで、大きな輪になる。仲間全員のHPとMPを回復する。', cast: '{a}の周りで、精霊たちが輪になった！', anim: 'heal2',
   }),
 };
 

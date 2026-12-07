@@ -28,8 +28,8 @@ export const C9C_ABILITIES = {
   // ── 川べのガマ ──
   m9c_gm_tongue: {
     name: 'のびーるした', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.38 }, cast: '{a}の長いしたが、{t}にびよーんとのびた！', anim: 'c9c_tongue',
-    desc: '長いしたをのばして、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.38 }, cast: '{a}の長いしたが、{t}にびよーんと伸びた！', anim: 'c9c_tongue',
+    desc: '長いしたを伸ばして、1人に大きなダメージ。',
   },
   m9c_gm_song: {
     name: 'ゲコゲコのうた', kind: 'monster', mp: 4, target: 'enemies',
@@ -38,13 +38,13 @@ export const C9C_ABILITIES = {
   },
   m9c_gm_splash: {
     name: '川べのみずでっぽう', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [150, 168], thr: 99, element: 'ice' }, cast: '{a}が、つめたい川の水を、ぴゅーっと吹き出した！', anim: 'c9c_splash',
-    desc: 'つめたい水を吹き出して、1人に氷の大きなダメージ。',
+    effect: { type: 'magic', base: [150, 168], thr: 99, element: 'ice' }, cast: '{a}が、冷たい川の水を、ぴゅーっと吹き出した！', anim: 'c9c_splash',
+    desc: '冷たい水を吹き出して、1人に氷の大きなダメージ。',
   },
   // ── さかさコウモリ ──
   m9c_bt_fang: {
     name: 'さかさがみ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、下から上へとびあがって、{t}にかみついた！', anim: 'c9c_fang',
+    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、下から上へ飛びあがって、{t}にかみついた！', anim: 'c9c_fang',
     desc: '下からとびあがってかみつき、1人に大きなダメージ。',
   },
   m9c_bt_flip: {
@@ -54,14 +54,14 @@ export const C9C_ABILITIES = {
   },
   m9c_bt_swoop: {
     name: 'さかさまダイブ', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、ゆかから天井へ、さかさまにとびぬけた！', anim: 'c9c_swoop',
+    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、ゆかから天井へ、逆さまにとびぬけた！', anim: 'c9c_swoop',
     desc: 'とびぬけて、敵みんなにダメージ。',
   },
   // ── 砂時計ゴーレム ──
   m9c_gl_punch: {
     name: 'すなどけいパンチ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45 }, cast: '{a}の、石のうでが、{t}にドスンと当たった！', anim: 'c9c_gpunch',
-    desc: '石のうででなぐって、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.45 }, cast: '{a}の、石の腕が、{t}にドスンと当たった！', anim: 'c9c_gpunch',
+    desc: '石の腕でなぐって、1人に大きなダメージ。',
   },
   m9c_gl_sand: {
     name: 'さらさらすなあらし', kind: 'monster', mp: 3, target: 'enemies',
@@ -82,7 +82,7 @@ export const C9C_ABILITIES = {
   m9c_sc_roll: {
     name: 'すなだまごろごろ', kind: 'monster', mp: 3, target: 'enemies',
     effect: { type: 'phys', mult: 0.56 }, cast: '{a}が、大きな砂の玉を、ごろごろころがしてきた！', anim: 'c9c_roll',
-    desc: '砂の玉をころがして、敵みんなにダメージ。',
+    desc: '砂の玉を転がして、敵みんなにダメージ。',
   },
   m9c_sc_shine: {
     name: 'こがねの光', kind: 'monster', mp: 3, target: 'enemies',
@@ -103,7 +103,7 @@ export const C9C_ABILITIES = {
   m9c_mm_upside: {
     name: 'さかさまうらみ', kind: 'monster', mp: 4, target: 'enemy',
     effect: { type: 'magic', base: [150, 168], thr: 99, element: 'dark' }, cast: '{a}が、さかさまにうかんで、{t}をにらんだ！', anim: 'c9c_glare',
-    desc: 'さかさまにうかんでにらみ、1人に闇の大きなダメージ。',
+    desc: '逆さまにうかんでにらみ、1人に闇の大きなダメージ。',
   },
 
   // ── 中ボス: なぞの番人 ナゾカケ ──
@@ -114,7 +114,7 @@ export const C9C_ABILITIES = {
   },
   m9z_tail: {
     name: '石のしっぽ', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、さかさのまま、石のしっぽをぶうんとふった！', anim: 'c9z_tail',
+    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、逆さのまま、石のしっぽをぶうんとふった！', anim: 'c9z_tail',
     desc: '石のしっぽをふって、敵みんなにダメージ。',
   },
   m9z_gaze: {
@@ -129,8 +129,8 @@ export const C9C_ABILITIES = {
   },
   m9z_riddle: {
     name: 'なぞかけ', kind: 'monster', target: 'self',
-    effect: { type: 'c9zRiddle' }, cast: '{a}「…なぞを、ひとつ。答えてみよ。」', anim: 'c9z_riddle',
-    desc: 'なぞを1つ出す。答えるまで、なぞの守りでダメージをへらす。',
+    effect: { type: 'c9zRiddle' }, cast: '{a}「…なぞを、一つ。答えてみよ。」', anim: 'c9z_riddle',
+    desc: 'なぞを1つ出す。答えるまで、なぞの守りでダメージを減らす。',
   },
   m9z_timeout: {
     name: '時間切れ', kind: 'monster', target: 'enemies',
@@ -147,7 +147,7 @@ export const C9C_ABILITIES = {
   m9s_punch: {
     name: '砂時計パンチ', kind: 'monster', mp: 0, target: 'enemy',
     effect: { type: 'phys', mult: 1.3 }, cast: 'ズラッカ「えいっ、だっぺ！」\nメカの大きなうでが、{t}にドーンと当たった！', anim: 'c9s_punch',
-    desc: 'メカのうでで、1人に大きなダメージ。',
+    desc: 'メカの腕で、1人に大きなダメージ。',
   },
   m9s_sandgun: {
     name: 'すなすなほうしゃ', kind: 'monster', mp: 0, target: 'enemies',
@@ -167,7 +167,7 @@ export const C9C_ABILITIES = {
   m9s_boom: {
     name: '大爆発', kind: 'monster', target: 'enemies',
     effect: { type: 'c9sBoom' }, cast: 'ドッカーーーン！！', anim: 'c9s_boom',
-    desc: 'メカが大爆発して、敵みんなに大ダメージ。身を守ると、へらせる。',
+    desc: 'メカが大爆発して、敵みんなに大ダメージ。身を守ると、減らせる。',
   },
   m9s_dizzy: {
     name: '目が回る〜', kind: 'monster', target: 'self',
@@ -182,7 +182,7 @@ export const C9C_ABILITIES = {
   m9s_pochiup: {
     name: 'ボタンにゆびを', kind: 'monster', target: 'self',
     effect: { type: 'c9sPochiUp' }, cast: 'キラジョ「ボヤッチ、あれを使うのよ！」', anim: 'c9s_pochiup',
-    desc: 'あやしいボタンに、ゆびをのばした。次に、1人に大きな一撃が来る。',
+    desc: 'あやしいボタンに、ゆびを伸ばした。次に、1人に大きな一撃が来る。',
   },
   m9s_pochi: {
     name: 'ポチッとね', kind: 'monster', target: 'enemy',
@@ -200,7 +200,7 @@ export const C9C_ABILITIES = {
   // ── ひっくり返す（だれでも。その 人の 番を 使う）──
   [FLIP]: {
     name: 'ひっくり返す', kind: 'skill', mp: 0, target: 'self', noAuto: true,
-    effect: { type: 'c9sFlip' }, cast: '{a}は、メカの砂時計に、とびついた！', anim: 'c9c_flip',
+    effect: { type: 'c9sFlip' }, cast: '{a}は、メカの砂時計に、飛びついた！', anim: 'c9c_flip',
     desc: 'メカの砂時計をひっくり返して、砂をもどす。砂が少ない時なら、中の3人の目が回る。',
   },
 };

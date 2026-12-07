@@ -15,7 +15,7 @@ const base = () => ({
   storage: [{ key: 'm2', kind: 'monster', species: 'b', char: { id: 'u1:m2', species: 'b', name: 'ビ', level: 2, joinedAt: 1700000000000 } }],
 });
 
-test('第60回 KIZUNA-4: たおした 数・日時が もとどおりに もどる', () => {
+test('第60回 KIZUNA-4: 倒した 数・日時が もとどおりに もどる', () => {
   const c = base();
   const s = JSON.parse(JSON.stringify(slimChar4(c)));
   assert.ok(Array.isArray(s.kills.ixr), '図鑑の 順の 数（第75回: 同じ 数が 続く 所は まとめる）');
@@ -32,12 +32,12 @@ test('第60回 KIZUNA-4: たおした 数・日時が もとどおりに もど�
   assert.equal(c.companions[0].char.joinedAt, 1793630032382, 'もとの キャラは かえない');
 });
 
-test('第60回 KIZUNA-4: 前の 形（kills が ならび）も 読める・図鑑が ない 時は 前の 形', () => {
+test('第60回 KIZUNA-4: 前の 形（kills が 並び）も 読める・図鑑が ない 時は 前の 形', () => {
   const old = { id: 'u1', name: 'ユイ', kills: [[99, 'a', 'b']], bestiary: [[{ friend: 1 }, 'a', 'b']], companions: [] };
   assert.deepEqual(unslimChar4(old).kills, { a: 99, b: 99 });
   const c = { ...base(), bestiary: undefined };
   const s = slimChar4(c);
-  assert.ok(Array.isArray(s.kills), '図鑑が ない 時は 同じ 数ごとの ならび');
+  assert.ok(Array.isArray(s.kills), '図鑑が ない 時は 同じ 数ごとの 並び');
 });
 
 test('第75回 KIZUNA-4: 前の 形（ix）の コードも 読める', async () => {

@@ -116,7 +116,7 @@ export function joinBattle(world, s, targetSid, { remote = false } = {}) {
   // 同じ だいほんの 中で 戦いに 入らなかった 人（宝の地図を えらんで いた）は、だいほんの 中のまま 入れる
   const sameRun = s.busy === 'script' && !!s.runId && s.runId === ctx.runId;
   if (s.busy && !sameRun) return { ok: false, reason: busyReason(s) };
-  if (s.flying) return { ok: false, reason: '空を飛んでいる間は入れない。\n地面におりてから入ろう' };
+  if (s.flying) return { ok: false, reason: '空を飛んでいる間は入れない。\n地面に降りてから入ろう' };
   if (remote) {
     if (!remoteJoinable(ctx)) return { ok: false, reason: 'この戦いには、そばへ行くと入れる' };
   } else {
@@ -649,7 +649,7 @@ function finishBattle(world, ctx) {
       for (const m of powdered) {
         m.char.befriendBoost = powderLeft(m.char) - 1;
         if (!m.char.befriendBoost) delete m.char.befriendBoost;
-        perSession[m.id]?.lines.push(m.char.befriendBoost ? `（仲間の粉の力：のこり${m.char.befriendBoost}回）` : '（仲間の粉の力が消えた）');
+        perSession[m.id]?.lines.push(m.char.befriendBoost ? `（仲間の粉の力：残り${m.char.befriendBoost}回）` : '（仲間の粉の力が消えた）');
       }
       // 仲間が いっぱいで 入れなかった（だまって 消えると「仲間に ならない」と 思うので 知らせる）
       if (info.full && perSession[target.id]) perSession[target.id].lines.push(`${MONSTERS[info.full].name}が仲間になりたそうにしていたが、仲間がいっぱいだ…`, '（酒場でだれかと別れると、また仲間になる）');

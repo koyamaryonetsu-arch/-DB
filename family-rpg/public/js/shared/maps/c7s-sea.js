@@ -28,7 +28,7 @@ const IS = KUMOI_ISLES;
 const inIsle = (I, x, y, k = 1) => ((x + 0.5 - I.cx) / I.rx) ** 2 + ((y + 0.5 - I.cy) / I.ry) ** 2 < k;
 // 千年前の 島の 名前（今の 名前の かわり。雲から 出てくる 島・影の城の 前の 小島は まだ 海の 中）
 export const ISLE_NAMES7S = {
-  hanono: 'ナギの島', vane1: '貝殻の小島', treasure: '小さな岩の島', vane2: 'かもめの小島', sink: 'しずむ前の島', far: 'はなれ小島', star: '星見の島', root: '大木の島',
+  hanono: 'ナギの島', vane1: '貝殻の小島', treasure: '小さな岩の島', vane2: 'かもめの小島', sink: 'しずむ前の島', far: '離れ小島', star: '星見の島', root: '大木の島',
 };
 const isleAt = (x, y) => Object.keys(ISLE_NAMES7S).find((k) => inIsle(IS[k], x, y)) || null;
 
@@ -209,9 +209,9 @@ function buildSea(maps) {
   // 海のほこらの 祭だん（記録）・井戸
   m.actions.push({ ...C7S_POS.altar, script: 'c7s_altar' }, { ...V(VILLAGE_SPOTS.well.x, VILLAGE_SPOTS.well.y), script: 'c7s_well' });
   // かんばん
-  m.signs.push({ x: VILLAGE.x + 12, y: VILLAGE.y - 1, text: '流木の札だ。\n「ナギの村　海とともに生きる村」' });
+  m.signs.push({ x: VILLAGE.x + 12, y: VILLAGE.y - 1, text: '流木の札だ。\n「ナギの村　海と共に生きる村」' });
   m.signs.push({ x: 20, y: 38, text: '古い石の札だ。\n「しずむ前の島　灯台の火は、海の道しるべ」' });
-  m.signs.push({ x: 46, y: 32, text: '流木の札だ。\n「← しおの流れにのると、貝殻の小島へ」' });
+  m.signs.push({ x: 46, y: 32, text: '流木の札だ。\n「← 潮の流れにのると、貝殻の小島へ」' });
   for (const s of m.signs) m.tiles[s.y * m.w + s.x] = T.SIGN;
   const NB = ([x, y], kind, name) => ({ x: VILLAGE.x + x, y: VILLAGE.y + y, kind, name });
   m.boards.push(NB([5, 5], 'inn', '宿屋'), NB([18, 5], 'general', '村の店'), NB([12, 4], 'temple', '海のほこら'));
@@ -220,7 +220,7 @@ function buildSea(maps) {
   // 時をこえる手紙: うめる 所（千年前。たのまれた あと・うめる まで）
   for (const k of LETTER7S_SIDE) {
     const p = LETTER7S_SPOTS[k];
-    m.npcs.push(npc(`c7s_bury_${k}`, '手紙をうめる場所', [p.x, p.y], 'capsule_hole', `c7s_letter_bury_${k}`, { solid: false, show: { all: [LETTER7S.start(k)], not: [LETTER7S.bury(k)] } }));
+    m.npcs.push(npc(`c7s_bury_${k}`, '手紙を埋める場所', [p.x, p.y], 'capsule_hole', `c7s_letter_bury_${k}`, { solid: false, show: { all: [LETTER7S.start(k)], not: [LETTER7S.bury(k)] } }));
   }
   // 宝箱・手紙の 場所・人の 立つ マスは 歩ける ままに
   for (const c of [...m.chests, ...Object.values(LETTER7S_SPOTS), ...m.npcs.filter((n) => !n.big)]) {
@@ -241,7 +241,7 @@ function addPresent(maps) {
   // 時をこえる手紙: 見つける 所（今。千年前で うめた あと・見つける まで）
   for (const k of LETTER7S_SIDE) {
     const p = LETTER7S_SPOTS[k];
-    s.npcs.push(npc(`c7s_dig_${k}`, '時をこえる手紙', [p.x, p.y], 'capsule_spot', `c7s_letter_dig_${k}`, { solid: false, show: { all: [LETTER7S.bury(k)], not: [LETTER7S.found(k)] } }));
+    s.npcs.push(npc(`c7s_dig_${k}`, '時を越える手紙', [p.x, p.y], 'capsule_spot', `c7s_letter_dig_${k}`, { solid: false, show: { all: [LETTER7S.bury(k)], not: [LETTER7S.found(k)] } }));
   }
 }
 

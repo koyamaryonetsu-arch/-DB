@@ -85,7 +85,7 @@ const startText = (b) => (b.startLines || b.log || []).join?.('\n') || '';
 const hasCmd = (b, id) => b.allies.some((a) => (a.abilities || []).includes(id));
 
 // ───────────── 第3章 第1幕 ─────────────
-test('星座のけもの（中ボス）: しくみを 外した … たおした 星は よみがえらない・のこりの 星も ふつうに 通る（光の 線で まもらない）', () => {
+test('星座のけもの（中ボス）: しくみを 外した … 倒した 星は よみがえらない・残りの 星も 普通に 通る（光の 線で 守らない）', () => {
   const cf = c11aConf(C11A_HEAD);
   assert.equal(cf.revive, 0);
   assert.equal(cf.linkK, 1);
@@ -130,7 +130,7 @@ test('いかり船長（幕の ボス）: しくみは「時計を投げる」 1
 });
 
 // ───────────── 第2幕 ─────────────
-test('ランプの番人（中ボス）: しくみを 外した … 明るい・暗いで 効きにくく ならない（光の 波と 前触れは のこす）', () => {
+test('ランプの番人（中ボス）: しくみを 外した … 明るい・暗いで 効きにくく ならない（光の 波と 前触れは 残す）', () => {
   const cf = c11bConf(C11B_KEEPER);
   assert.equal(cf.cut, 1);
   assert.equal(cf.cutAuto, 1);
@@ -143,13 +143,13 @@ test('ランプの番人（中ボス）: しくみを 外した … 明るい・
   }
 });
 
-test('月のむかえ オボロ（幕の ボス）: しくみは「よびかける」 1つ … わすれが 全部でも 負けない・わすれの 光で 技を わすれない・天人で かたく ならない・天人は もどらない', () => {
+test('月の迎え オボロ（幕の ボス）: しくみは「よびかける」 1つ … 忘れが 全部でも 負けない・忘れの 光で 技を 忘れない・天人で かたく ならない・天人は もどらない', () => {
   const cf = c11bConf(C11B_OBORO);
   assert.equal(cf.lose, false);
   assert.equal(cf.flash.forget, false);
   assert.equal(cf.hard, 1);
   assert.equal(cf.back, 0);
-  assert.ok(cf.forgetK < 1 && cf.forgetK >= 0.6, 'よびかけると 有利（わすれの 間は 少し 通りにくい）');
+  assert.ok(cf.forgetK < 1 && cf.forgetK >= 0.6, '呼びかけると 有利（忘れの 間は 少し 通りにくい）');
   const b = battle('oboro', C11B_BATTLE.oboro, 122);
   assert.ok(hasCmd(b, YOBIKAKE), 'よびかける');
   big(b);
@@ -180,7 +180,7 @@ test('月のむかえ オボロ（幕の ボス）: しくみは「よびかけ�
 });
 
 // ───────────── 第3幕 ─────────────
-test('バラバラン3号（中ボス）: しくみを 外した … あたまは 直さない・かたく ない（ロケットパンチの 前触れは のこす）', () => {
+test('バラバラン3号（中ボス）: しくみを 外した … 頭は 直さない・かたく ない（ロケットパンチの 前触れは 残す）', () => {
   const cf = c11cConf(C11C_HEAD);
   assert.equal(cf.fix, 0);
   assert.equal(cf.hard, 1);
@@ -199,7 +199,7 @@ test('バラバラン3号（中ボス）: しくみを 外した … あたま�
   assert.equal(b.c11c.fixes, 0);
 });
 
-test('近衛の隊長エース（幕の ボス）: しくみは「先に 見える カード ＋ アルゴルにたのむ」 1つ … 兵隊で カードが ふえない・もどらない・月で ねむらない', () => {
+test('近衛の隊長エース（幕の ボス）: しくみは「先に 見える カード ＋ アルゴルにたのむ」 1つ … 兵隊で カードが 増えない・もどらない・月で ねむらない', () => {
   const cf = c11cConf(C11C_ACE);
   assert.equal(cf.plus, 0);
   assert.equal(cf.back, 0);
@@ -225,7 +225,7 @@ test('近衛の隊長エース（幕の ボス）: しくみは「先に 見え�
 });
 
 // ───────────── 第4幕 ─────────────
-test('鏡と月の使い（中ボス）: しくみを 外した … 色の まく・わすれの 衣が ない・「音を鳴らす」「よびかける」を 出さない・うしろの 方も ふつうに 通る', () => {
+test('鏡と月の使い（中ボス）: しくみを 外した … 色の まく・忘れの 衣が ない・「音を鳴らす」「よびかける」を 出さない・後ろの 方も 普通に 通る', () => {
   const cf = c11dConf(C11D_MIRROR);
   assert.equal(cf.mech, false);
   assert.equal(cf.backK, 1);
@@ -241,10 +241,10 @@ test('鏡と月の使い（中ボス）: しくみを 外した … 色の ま�
   for (let i = 0; i < 14; i++) foe(b, b.c11d.front === 'mirror' ? m : o);
   assert.equal(b.c11d.forget, 0);
   assert.equal(b.c11d.robes, 0);
-  assert.ok(b.c11d.swaps >= 1, '入れ替わりは のこす');
+  assert.ok(b.c11d.swaps >= 1, '入れ替わりは 残す');
 });
 
-test('かがやきの女王（最後の ボス）: しくみは「手をつなぐ」だけ … 光の はかりで ながされない（つないで いない 人に 少し ダメージ）・八つめの 音の 場面は のこる・八つの音は ごほうびの 一撃', () => {
+test('かがやきの女王（最後の ボス）: しくみは「手をつなぐ」だけ … 光の はかりで 流されない（つないで いない 人に 少し ダメージ）・八つめの 音の 場面は 残る・八つの音は ごほうびの 一撃', () => {
   const cf = c11dConf(C11D_QUEEN);
   assert.equal(cf.measure.sweep, false);
   assert.equal(cf.autoK, 1);
@@ -280,8 +280,8 @@ test('かがやきの女王（最後の ボス）: しくみは「手をつな�
   void SHINE;
 });
 
-test('ヒント（第3章）: しくみを へらした 形 … 外した しくみ（よみがえる・明かりで 効く 攻撃・直す・ながされる・音を鳴らす など）を 言わない', () => {
-  const bad = /よみがえ|そろえて|明るい時は呪文|なおしてしまう|ながす|ながされ|音を鳴らす|つれていかれ/;
+test('ヒント（第3章）: しくみを 減らした 形 … 外した しくみ（よみがえる・明かりで 効く 攻撃・直す・流される・音を鳴らす など）を 言わない', () => {
+  const bad = /よみがえ|そろえて|明るい時は呪文|なおしてしまう|流す|流され|音を鳴らす|つれていかれ/;
   for (const h of [C11A_BOSS_HINTS, C11B_BOSS_HINTS, C11C_BOSS_HINTS, C11D_BOSS_HINTS]) {
     for (const lines of Object.values(h)) for (const t of lines) assert.ok(!bad.test(t), t);
   }
@@ -344,7 +344,7 @@ test('第1章: 中ボス（3人組・ナゾカケ）は しくみを 外した�
   assert.equal(mc.angry, 1);
 });
 
-test('ムウ: 分かれた あと 片方を たおすと、もう 片方が 元気でも 起こされない（2体とも たおすと 勝ち）', () => {
+test('ムウ: 分かれた あと 片方を 倒すと、もう 片方が 元気でも 起こされない（2体とも 倒すと 勝ち）', () => {
   const b = battle910('mu');
   big(b);
   const mu = muOf(b);

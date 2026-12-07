@@ -65,12 +65,12 @@ function sampleChar(c) {
   return keys;
 }
 
-test('第70回: さがし表は どの 組も breedCandidates と 同じ（子・しゅるい・ランク↓・品・＋・↑→↓）', async () => {
+test('第70回: 探し表は どの 組も breedCandidates と 同じ（子・しゅるい・ランク↓・品・＋・↑→↓）', async () => {
   const { c } = await solo();
   sampleChar(c);
   const ps = breedParents(c);
   const m = breedMatrix(ps, MONSTERS, c);
-  assert.equal(m.pairs, ps.length * (ps.length - 1) / 2, 'すべての 組');
+  assert.equal(m.pairs, ps.length * (ps.length - 1) / 2, '全ての 組');
   let n = 0;
   for (let i = 0; i < ps.length; i++) {
     for (let j = i + 1; j < ps.length; j++) {
@@ -121,7 +121,7 @@ test('第70回: 特別な 配合も 本当の レベル・血統・袋で（4体
   for (const sp of ups) assert.ok(has(sp, K.wolf, K.kira), `ランクが 上がる 子 ${sp}`);
 });
 
-test('第70回: 親に なれる 魔物（レベル10 以上・仲間と あずかり中・いる ところ）', async () => {
+test('第70回: 親に なれる 魔物（レベル10 以上・仲間と 預かり中・いる ところ）', async () => {
   const { world, bot, c } = await solo();
   const K = sampleChar(c);
   c.partyKeys = [K.wolf];
@@ -145,11 +145,11 @@ test('第70回: 親に なれる 魔物（レベル10 以上・仲間と あず�
   const room = breedMatrix(breedParents(c), MONSTERS, c, { room: true });
   for (const k of room.kids.values()) for (const p of k.pairs) assert.ok(!(p.a === K.sk && p.b === K.rock) && !(p.a === K.rock && p.b === K.sk));
   const all = breedMatrix(breedParents(c), MONSTERS, c);
-  assert.equal(all.pairs - room.pairs, 1, 'あずかり中 2ひきの 1組だけ へる');
+  assert.equal(all.pairs - room.pairs, 1, '預かり中 2ひきの 1組だけ へる');
   void world; void bot;
 });
 
-test('第70回: 子の 一覧（ランクの 高い じゅん → 図鑑に ない 子 → 名前）・ランクが 下がる 子は かくす', async () => {
+test('第70回: 子の 一覧（ランクの 高い じゅん → 図鑑に ない 子 → 名前）・ランクが 下がる 子は 隠す', async () => {
   const { c } = await solo();
   sampleChar(c);
   delete c.bestiary.kirakira;
@@ -170,10 +170,10 @@ test('第70回: 子の 一覧（ランクの 高い じゅん → 図鑑に な�
   for (const k of m.kids.values()) {
     for (let i = 1; i < k.pairs.length; i++) {
       const x = k.pairs[i - 1], y = k.pairs[i];
-      assert.ok(x.low < y.low || (x.low === y.low && (ORD[x.trend] < ORD[y.trend] || (ORD[x.trend] === ORD[y.trend] && x.plus >= y.plus))), `${k.sp} の 組の ならび`);
+      assert.ok(x.low < y.low || (x.low === y.low && (ORD[x.trend] < ORD[y.trend] || (ORD[x.trend] === ORD[y.trend] && x.plus >= y.plus))), `${k.sp} の 組の 並び`);
     }
     const shown = kidPairs(k, false);
-    if (k.pairs.some((p) => !p.low)) assert.ok(shown.every((p) => !p.low), 'ランクが 下がる 組は かくす');
+    if (k.pairs.some((p) => !p.low)) assert.ok(shown.every((p) => !p.low), 'ランクが 下がる 組は 隠す');
     else assert.equal(shown.length, k.pairs.length, 'ランクが 下がる 組しか ない 子は（見る ときに）みんな');
     assert.equal(kidPairs(k, true).length, k.pairs.length);
   }
@@ -196,7 +196,7 @@ test('第70回: breedTrend は breedForecast と 同じ ↑→↓（memo を 使
   }
 });
 
-test('第70回: 酒場の へんじ（breedFinder）→ 組を えらぶと、手で えらんだ 配合と 同じ 子が 生まれる', { timeout: 60000 }, async () => {
+test('第70回: 酒場の 返事（breedFinder）→ 組を 選ぶと、手で 選んだ 配合と 同じ 子が 生まれる', { timeout: 60000 }, async () => {
   const mk = async () => {
     const w = await solo(71);
     const K = sampleChar(w.c);
@@ -209,7 +209,7 @@ test('第70回: 酒場の へんじ（breedFinder）→ 組を えらぶと、�
   const f = r.finder;
   assert.equal(f.count, breedParents(one.c).length);
   assert.ok(f.kids.length > 0);
-  assert.ok(f.hidden > 0, 'かくした 子の 数');
+  assert.ok(f.hidden > 0, '隠した 子の 数');
   assert.equal(f.parents[one.K.sk].where, 'storage');
   // 4体配合の 子を えらぶ
   one.bot.send({ t: 'svc', kind: 'tavern', action: 'breedFinder', child: 'kirakira' });
@@ -231,8 +231,8 @@ test('第70回: 酒場の へんじ（breedFinder）→ 組を えらぶと、�
   one.bot.send({ t: 'svc', kind: 'tavern', action: 'breedPreview', a: p.a, b: p.b, child: 'kirakira' });
   const pv = lastRes(one.bot).preview;
   assert.equal(pv.child, 'kirakira');
-  assert.equal(pv.plus, p.plus, 'さがし表の ＋と 同じ');
-  assert.equal(pv.trend, p.trend, 'さがし表の 目安と 同じ');
+  assert.equal(pv.plus, p.plus, '探し表の ＋と 同じ');
+  assert.equal(pv.trend, p.trend, '探し表の 目安と 同じ');
   assert.equal(pv.kind, p.kind);
   one.bot.send({ t: 'svc', kind: 'tavern', action: 'breed', a: p.a, b: p.b, child: 'kirakira', name: '' });
   const b1 = lastRes(one.bot);
@@ -259,7 +259,7 @@ test('第70回: 酒場の へんじ（breedFinder）→ 組を えらぶと、�
   assert.equal(after.count, f.count - 2);
 });
 
-test('第70回: 酒場の へんじ: low（ランクが 下がる 子も）・room（あずかり中 どうしは のぞく）', async () => {
+test('第70回: 酒場の 返事: low（ランクが 下がる 子も）・room（預かり中 どうしは のぞく）', async () => {
   const { bot, c } = await solo(72);
   sampleChar(c);
   bot.send({ t: 'svc', kind: 'tavern', action: 'breedFinder' });
@@ -281,8 +281,8 @@ test('第70回: 酒場の 画面（作れる魔物から選ぶ・ランクが下
   assert.match(src, /★ 作れる魔物から選ぶ/);
   assert.match(src, /ランクが下がる子も見る/);
   assert.match(src, /action: 'breedFinder'/);
-  assert.match(src, /breedWith\(p\.a, p\.b, finderKid\.child\.sp\)/, '組を えらぶと いつもの 配合の 流れ');
-  assert.match(src, /if \(!want && pv\.choices\?\.length >= 2\)/, '子は もう きまっている（子を えらぶ まどは 出ない）');
+  assert.match(src, /breedWith\(p\.a, p\.b, finderKid\.child\.sp\)/, '組を 選ぶと いつもの 配合の 流れ');
+  assert.match(src, /if \(!want && pv\.choices\?\.length >= 2\)/, '子は もう 決まっている（子を 選ぶ 窓は 出ない）');
   // もどる: 組 → 一覧（えらんでいた 子へ）→ 配合の 画面（「作れる魔物から選ぶ」へ）
   assert.match(src, /view === 'findKid'[\s\S]{0,120}setView\('find'\)[\s\S]{0,80}kid:\$\{findAt\}/);
   assert.match(src, /view === 'find'\)[\s\S]{0,120}setView\('breed'\)[\s\S]{0,80}FIND_KEY/);
@@ -293,11 +293,11 @@ test('第70回: 酒場の 画面（作れる魔物から選ぶ・ランクが下
 });
 
 // 第71回: 作れる 魔物の 絵（家族の ねがい「名前だけじゃなく、イラストも 見せて」）
-test('第71回: さがし表の 絵: 子は 絵（見た ことが ない 子は かげ）・親は 色違いの 色も', async () => {
+test('第71回: 探し表の 絵: 子は 絵（見た ことが ない 子は かげ）・親は 色違いの 色も', async () => {
   assert.deepEqual(kidArt({ sp: 'wolf', unseen: false }), { mon: 'wolf', hidden: false });
-  assert.deepEqual(kidArt({ sp: 'wolf', unseen: true }), { mon: 'wolf', hidden: true }, '図鑑に ない 子は かげ（いつもの きまり）');
+  assert.deepEqual(kidArt({ sp: 'wolf', unseen: true }), { mon: 'wolf', hidden: true }, '図鑑に ない 子は かげ（いつもの 決まり）');
   assert.equal(kidArt(null), null);
-  assert.equal(parentArt({ name: '？' }), null, 'しゅぞくが わからない 親は 絵なし');
+  assert.equal(parentArt({ name: '？' }), null, 'しゅぞくが 分からない 親は 絵なし');
   assert.equal(parentArt({ species: 'wolf' }).mon, 'wolf');
   const col = parentArt({ species: 'wolf', color: 'gold' });
   assert.equal(col.mon, colorMon('wolf', 'gold'), '色違いの 親は その 色で');

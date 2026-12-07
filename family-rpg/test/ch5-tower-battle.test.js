@@ -95,7 +95,7 @@ test('アルゴスの データ: Lv44・2回行動・ボス。見通しの目・
   // 見通しの目の きまり
   const f = a.foresee;
   for (const k of ['two', 'counter', 'bounce', 'cap', 'daze']) assert.ok(f[k] > 0, k);
-  assert.ok(f.cap < 0.5, '1回で たおれない');
+  assert.ok(f.cap < 0.5, '1回で 倒れない');
   // 段階: HPが へると 2人を 読む・さいごは 攻撃力アップ
   assert.equal(a.phases.length, 2);
   assert.equal(a.phases[0].hpBelow, f.two, '2人を 読む 段階の 言葉と おなじ ところ');
@@ -105,7 +105,7 @@ test('アルゴスの データ: Lv44・2回行動・ボス。見通しの目・
   assert.ok(a.resist.bolt > 1.2 && a.resist.light < 0.5);
 });
 
-test('落とす物: アルゴスは 1人 1つの アクセサリー（星見のペンダント）。ふつうの 魔物は よく・レア・素材', () => {
+test('落とす物: アルゴスは 1人 1つの アクセサリー（星見のペンダント）。普通の 魔物は よく・レア・素材', () => {
   const boss = monsterDrops('argos').filter((d) => d.kind === 'boss').map((d) => d.item);
   assert.deepEqual(boss, ['argos_pendant']);
   for (const id of Object.keys(ITEMS_TOWER)) {
@@ -123,7 +123,7 @@ test('落とす物: アルゴスは 1人 1つの アクセサリー（星見の�
   }
 });
 
-test('仲間: 新しい 魔物 6しゅは 仲間に なる（第26回の きまり: 1/12〜1/24・系統配合の 子には ならない・覚える 技は 味方で うごく もの）', () => {
+test('仲間: 新しい 魔物 6しゅは 仲間に なる（第26回の 決まり: 1/12〜1/24・系統配合の 子には ならない・覚える 技は 味方で うごく もの）', () => {
   assert.deepEqual(Object.keys(FRIENDS_CH5).sort(), NEW.slice().sort());
   const bad = new Set(['callHelp', 'stance', 'telegraph', 'reflect', 'foresee', 'burrow', 'mirage', 'flee']);
   for (const [id, f] of Object.entries(FRIENDS_CH5)) {
@@ -144,7 +144,7 @@ test('仲間: 新しい 魔物 6しゅは 仲間に なる（第26回の きま�
   assert.equal(MONSTER_FRIENDS.argos, undefined, 'ボスは 仲間に ならない');
 });
 
-test('出現表と きまった 戦い: 名前の 約束（t5_tower_low・t5_tower_high／argos・背景 star_tower・star_tower_top・曲 argos）', () => {
+test('出現表と 決まった 戦い: 名前の 約束（t5_tower_low・t5_tower_high／argos・背景 star_tower・star_tower_top・曲 argos）', () => {
   assert.deepEqual(Object.keys(ENCOUNTERS_CH5).sort(), ['t5_tower_high', 't5_tower_low']);
   const species = (t) => new Set(ENCOUNTER_TABLES[t].flatMap((e) => e.group.map(([sp]) => sp)));
   for (const t of Object.keys(ENCOUNTERS_CH5)) {
@@ -178,7 +178,7 @@ test('出現表と きまった 戦い: 名前の 約束（t5_tower_low・t5_tow
 });
 
 // ───────────── 見通しの目 ─────────────
-test('行動の 種類: 攻撃（ふつうの 攻撃・特技・魔法剣）・呪文・回復（回復の 技と 道具）・防御。合体技・きずな技・にげるは 読まれない', () => {
+test('行動の 種類: 攻撃（普通の 攻撃・特技・魔法剣）・呪文・回復（回復の 技と 道具）・防御。合体技・きずな技・にげるは 読まれない', () => {
   assert.deepEqual(KINDS, ['phys', 'spell', 'heal', 'guard']);
   assert.deepEqual(KIND_NAMES, { phys: '攻撃', spell: '呪文', heal: '回復', guard: '防御' });
   const ab = (id) => actKind({ type: 'ability', id });
@@ -265,7 +265,7 @@ test('読まれた 種類の まま（攻撃）: アルゴスが かわして �
   assert.equal(argos.hp, hp0);
 });
 
-test('読まれた 種類の まま（呪文）: MPを はらって 跳ね返される（さいだいHPの きまった わりあいまで）。回復は かき消される。道具は へらない', () => {
+test('読まれた 種類の まま（呪文）: MPを はらって 跳ね返される（さいだいHPの 決まった わりあいまで）。回復は かき消される。道具は へらない', () => {
   const used = [];
   const { b, argos, m, p } = battle({ seed: 12, hooks: { consumeItem: (c, id) => { used.push(id); return true; }, hasItem: () => true } });
   gaze(b, argos, m);
@@ -283,7 +283,7 @@ test('読まれた 種類の まま（呪文）: MPを はらって 跳ね返さ
   assert.equal(p.foresee.kind, 'heal');
   const ev2 = act(b, p, { type: 'ability', id: 'behoimi', target: p.id });
   assert.equal(p.hp, php);
-  assert.ok(has(ev2, '回復の光をすいこんで'));
+  assert.ok(has(ev2, '回復の光を吸い込んで'));
   // 道具も 回復の なかま（へらない）
   gaze(b, argos, p);
   const ev3 = act(b, p, { type: 'item', id: 'herb', target: p.id });
@@ -304,14 +304,14 @@ test('読まれた 種類の まま（防御）: 守りを 見抜かれて 身�
   assert.ok(has(ev, '守りのすきを見抜いていた'));
 });
 
-test('行動を 変えれば 外れる: ふつうに 当たり、アルゴスの 目が くらむ（こうどうゲージが へる）', () => {
+test('行動を 変えれば 外れる: 普通に 当たり、アルゴスの 目が くらむ（こうどうゲージが へる）', () => {
   const { b, argos, m } = battle({ seed: 14 });
   gaze(b, argos, m);
   assert.equal(m.foresee.kind, 'spell');
   argos.atb = 50;
   const hp0 = argos.hp;
   const ev = act(b, m, { type: 'attack', target: argos.id });
-  assert.ok(argos.hp < hp0 || ev.results.some((r) => r.miss), '読みが 外れて ふつうの 攻撃');
+  assert.ok(argos.hp < hp0 || ev.results.some((r) => r.miss), '読みが 外れて 普通の 攻撃');
   assert.ok(has(ev, '読みが外れた'));
   assert.ok(!ev.foreseeHit);
   assert.deepEqual(ev.foreseeMiss, { by: argos.id, who: m.id });
@@ -325,7 +325,7 @@ test('行動を 変えれば 外れる: ふつうに 当たり、アルゴスの
   assert.ok(ev2.foreseeMiss);
 });
 
-test('読みが 消える: 動けない 番（ねむり）・アルゴスが たおれる・混乱した 行動・合体技など 読まれない 行動', () => {
+test('読みが 消える: 動けない 番（ねむり）・アルゴスが 倒れる・混乱した 行動・合体技など 読まれない 行動', () => {
   const { b, argos, m, w } = battle({ seed: 16 });
   gaze(b, argos, m);
   m.status.sleep = { turns: 2 };
@@ -351,7 +351,7 @@ test('読みが 消える: 動けない 番（ねむり）・アルゴスが た
   assert.ok(ev2.upd.includes(m));
 });
 
-test('人が えらぶ 防御: 読まれて いれば 順番に ならべて たしかめる（読まれて いなければ 今までどおり すぐ 守る）', () => {
+test('人が 選ぶ 防御: 読まれて いれば 順番に 並べて 確かめる（読まれて いなければ 今までどおり すぐ 守る）', () => {
   const { b, argos, w } = battle({ seed: 17 });
   w.controller = 'u1';
   w.auto = false;
@@ -387,7 +387,7 @@ test('前触れ: 目に 星の光が 集まる → 次の 番に 星のさばき
 });
 
 // ───────────── オート ─────────────
-test('オートの 仲間（ふつう）: 読まれた 種類を さけて 行動を 変える。シミュレーターの 知らない 人（argosNaive）は そのまま', () => {
+test('オートの 仲間（普通）: 読まれた 種類を さけて 行動を 変える。シミュレーターの 知らない 人（argosNaive）は そのまま', () => {
   const { b, argos, m, w } = battle({ seed: 19 });
   const free = decideAlly(b, m);
   assert.equal(actKind(free), 'spell', 'ふだんの まほうは 呪文');
@@ -438,7 +438,7 @@ test('シミュレーション: tools/sim.js の ch5tower（出現表・アル�
   }
 });
 
-test('きまった 戦い argos: 台本の ["battle", "argos"] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 60000 }, async () => {
+test('決まった 戦い argos: 台本の ["battle", "argos"] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(51), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -500,8 +500,8 @@ test('絵: 塔の 魔物 6しゅと アルゴス（パレットの 中・はみ�
     d.draw(b.g, 1);
     assert.notDeepEqual(a.pts, b.pts, `${id}: コマで うごく`);
     const used = new Set([...a.colors, ...b.colors].map((c) => c.toLowerCase()));
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: つかわない いろ`);
-    if (MONSTERS[id].flying) assert.ok(W > H, `${id}: とぶ 魔物は よこに ひろい`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: 使わない いろ`);
+    if (MONSTERS[id].flying) assert.ok(W > H, `${id}: 飛ぶ 魔物は 横に ひろい`);
   }
   const area = (id) => MONSTER_ART[id].size[0] * MONSTER_ART[id].size[1];
   assert.ok(area('gazer_eye') < area('clockwork_guard') && area('tower_wind') < area('comet_bird'), 's は m より 小さい');
@@ -541,7 +541,7 @@ test('絵: 戦いの 背景 2つ（石の 塔の 中・星空の てっぺん）
   const own = ['foresee', 'foresee_eyes', 'foresee_hit', 'foresee_miss', 'star_light', 'judge_charge', 'star_judge', 'gravity', 'eye_beam', 'eye_gaze',
     'garg_dive', 'gear_cut', 'tower_gust', 'comet_dive', 'comet_tail'];
   for (const a of own) assert.equal(playTowerFx(fx, a, [{ x: 100, y: 60 }], null, { from: { x: 120, y: 50 }, to: [{ x: 128, y: 120 }] }), true, a);
-  assert.equal(playTowerFx(fx, 'slash_fast', [{ x: 1, y: 1 }], null), false, 'ほかの 技は ふつうの エフェクト');
+  assert.equal(playTowerFx(fx, 'slash_fast', [{ x: 1, y: 1 }], null), false, 'ほかの 技は 普通の エフェクト');
   // 新しい 技の anim は どれも エフェクトか 今 ある anim
   const reuse = new Set(['guard', 'buff', 'heal1', 'bite', 'wind2']);
   for (const [id, a] of Object.entries(TOWER_ABILITIES)) assert.ok(own.includes(a.anim) || reuse.has(a.anim), `${id}: ${a.anim}`);
@@ -550,7 +550,7 @@ test('絵: 戦いの 背景 2つ（石の 塔の 中・星空の てっぺん）
   for (const a of Object.keys(TOWER_SFX)) assert.ok(own.includes(a), a);
 });
 
-test('がめん: 読まれた 人の まどに 目の しるしと 種類（名前の 上）。読んで いる 間は アルゴスの 目が 光る', () => {
+test('がめん: 読まれた 人の 窓に 目の しるしと 種類（名前の 上）。読んで いる 間は アルゴスの 目が 光る', () => {
   const box = () => {
     const cls = new Set();
     return { classList: { toggle: (k, on) => (on ? cls.add(k) : cls.delete(k)), has: (k) => cls.has(k) }, dataset: {} };

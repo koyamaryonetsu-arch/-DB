@@ -20,7 +20,7 @@ export const C10B_OWL = 'c10b_owl';
 export const C10B_OWL_FAKE = 'c10b_owl_fake';
 export const C10B_BOSSES = [C10B_GECKO, C10B_OWL];
 export const GECKO_NAME = 'サー・ゲッコー';
-export const OWL_NAME = 'かいとうシロフクロウ';
+export const OWL_NAME = '怪盗シロフクロウ';
 // ふつうの 魔物（仲間に なる 7しゅ）
 export const C10B_BLUE_MON = ['c10b_spirit', 'c10b_crab', 'c10b_fish', 'c10b_sand'];
 export const C10B_WHITE_MON = ['c10b_iceowl', 'c10b_wolf', 'c10b_armor'];
@@ -36,7 +36,7 @@ const OWL_BASE = {
   race: 'beast', size: 'xl', boss: true, turns: 1, speed: 1.6, hit: 'slash', artScale: 0.5, flying: true,
   resist: { ...BOSS_STATUS, poison: 0, fire: 1.1, ice: 1.0, wind: 0.8, bolt: 1.0, light: 1.0, dark: 1.0 },
   actions: [{ w: 3, id: 'm10o_feather' }, { w: 2, id: 'm10o_wing', cond: 'notRecent:m10o_wing' }, { w: 2, id: 'm10o_moon' }],
-  desc: '白い羽のマントに、フクロウの仮面。羽かざりのぼうしの、かいとう。いつも3人いて、本物は1人だけ。',
+  desc: '白い羽のマントに、フクロウの仮面。羽かざりのぼうしの、怪盗。いつも3人いて、本物は1人だけ。',
 };
 
 export const MONSTERS_C10B = {
@@ -47,7 +47,7 @@ export const MONSTERS_C10B = {
     race: 'spirit', size: 'm', flying: true, hit: 'magic', region: 6,
     resist: { fire: 0.5, ice: 0.6, wind: 1.0, bolt: 1.4, light: 1.0, dark: 1.0, poison: 0, sleep: 0.5, confuse: 0.6 }, drops: { common: ['magic_water', 14], rare: ['c7i_snow_staff', 80] },
     actions: [{ w: 3, id: 'm10b_sp_shot' }, { w: 2, id: 'm10b_sp_rain', cond: 'notRecent:m10b_sp_rain' }, { w: 2, id: 'behoimi', cond: 'allyHurt' }, { w: 1, id: 'attack' }],
-    desc: '水鏡のうらに住む、水の精。うらがえしの水の中を、さかさまにおよぐ。雷がよく効く。',
+    desc: '水鏡のうらに住む、水の精。裏返しの水の中を、逆さまに泳ぐ。雷がよく効く。',
   },
   // うら砂ガニ: 第4章の 砂ガニの 色ちがい（こい 青の こうら・白い はさみ）
   c10b_crab: {
@@ -81,7 +81,7 @@ export const MONSTERS_C10B = {
     race: 'beast', size: 'm', flying: true, hit: 'slash', region: 6,
     resist: { fire: 1.35, ice: 0.3, wind: 0.6, bolt: 1.0, light: 1.0, dark: 0.8, poison: 0.5, sleep: 0.3, confuse: 0.3 }, drops: { common: ['moon_drop', 14], rare: ['c7i_snow_fan', 80] },
     actions: [{ w: 3, id: 'm10b_ow_claw' }, { w: 2, id: 'm10b_ow_blow', cond: 'notRecent:m10b_ow_blow' }, { w: 1, id: 'm10b_ow_glare', cond: 'notRecent:m10b_ow_glare' }, { w: 1, id: 'attack' }],
-    desc: '氷の柱にとまって、氷の下の道を見張るフクロウ。目が合うと、仲間をよぶ。炎がよく効く。',
+    desc: '氷の柱に止まって、氷の下の道を見張るフクロウ。目が合うと、仲間をよぶ。炎がよく効く。',
   },
   // ゆきあかりオオカミ: こおりオオカミの 色ちがい（月の 光の 白い 毛）
   c10b_wolf: {
@@ -97,7 +97,7 @@ export const MONSTERS_C10B = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.3, ice: 0.3, wind: 1.0, bolt: 1.3, blast: 1.25, light: 1.0, dark: 1.0, poison: 0, sleep: 0, confuse: 0.3, blind: 0.5 }, drops: { common: ['silver_shard', 12], rare: ['c7i_snow_mail', 80] },
     actions: [{ w: 3, id: 'm10b_ar_slash' }, { w: 2, id: 'm10b_ar_sweep', cond: 'notRecent:m10b_ar_sweep' }, { w: 1, id: 'm10b_ar_guard', cond: 'notRecent:m10b_ar_guard' }, { w: 1, id: 'attack' }],
-    desc: '氷の下の道を守る、すきとおったよろい。中は、からっぽ。炎と雷がよく効く。',
+    desc: '氷の下の道を守る、透き通ったよろい。中は、空っぽ。炎と雷がよく効く。',
   },
 
   // ── 青の 中ボス: サー・ゲッコー（かれた 間。Lv111）──

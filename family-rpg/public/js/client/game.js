@@ -567,7 +567,7 @@ export class Game {
         for (let i = 0; i < 600 && (this.state !== 'field' || this.busy || this.menuOpen); i++) await wait(200);
         if (this.state !== 'field') break;
         this.audio.sfx('join');
-        const ok = await confirmBox(this.input, `${m.from}からパーティーのおさそいが来た！\nいっしょに冒険する？\n（${m.from}のストーリーを手伝うよ。自分のストーリーは進まないけど、レベルやお金はもらえる）`, '入る！', '今はいい', (x) => this.audio.sfx(x));
+        const ok = await confirmBox(this.input, `${m.from}からパーティーのおさそいが来た！\n一緒に冒険する？\n（${m.from}のストーリーを手伝うよ。自分のストーリーは進まないけど、レベルやお金はもらえる）`, '入る！', '今はいい', (x) => this.audio.sfx(x));
         this.net.send({ t: 'party', action: ok ? 'accept' : 'decline' });
         break;
       }

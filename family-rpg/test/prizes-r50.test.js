@@ -62,7 +62,7 @@ const use = (p, id, ref = 'self') => {
 };
 
 // ───────────── データ ─────────────
-test('景品: すべての 品が ある（ITEMS・読みがな・せつめい）。乗り物券の 乗り物・よびぶえの 魔物も ある', () => {
+test('景品: 全ての 品が ある（ITEMS・読みがな・せつめい）。乗り物券の 乗り物・よびぶえの 魔物も ある', () => {
   const ids = new Set([...PRIZES.map((p) => p.id), ...MEDAL_REWARDS.flatMap((r) => r.items.map(([i]) => i)), ...STAR_TRADES.map((t) => t.item)]);
   for (const id of ids) {
     const it = ITEMS[id];
@@ -87,7 +87,7 @@ test('景品: すべての 品が ある（ITEMS・読みがな・せつめい�
   assert.equal(new Set(STAR_TRADES.map((t) => t.item)).size, STAR_TRADES.length);
 });
 
-test('景品: お話の 段ごとに 3〜6こ ふえる（カジノ）。4つの なかま が そろう', () => {
+test('景品: お話の 段ごとに 3〜6こ 増える（カジノ）。4つの なかま が そろう', () => {
   const stages = ['', ...PRIZE_STAGES];
   for (const st of stages) {
     const n = PRIZES_R50.filter((p) => (p.need || '') === st && !p.tier).length;
@@ -109,7 +109,7 @@ test('景品: お話の 段ごとに 3〜6こ ふえる（カジノ）。4つの
   assert.equal(prizeCatOf(ITEMS.seed_str), 'tool');
 });
 
-test('景品: お話の フラグで ならぶ（カジノ・メダル王・星のかけら）', () => {
+test('景品: お話の フラグで 並ぶ（カジノ・メダル王・星のかけら）', () => {
   // はじめは お話の 品は ならばない
   assert.ok(!prizesFor({}).some((p) => p.need));
   assert.ok(prizesFor({}).some((p) => p.id === 'pz_call_coin_rabbit'));
@@ -142,7 +142,7 @@ test('景品: お話の フラグで ならぶ（カジノ・メダル王・星�
   assert.equal(medalRewardOpen({ c5_clear: true }, MEDAL_REWARDS_R50.find((r) => r.at === 85)), true);
 });
 
-test('種の ねあげ: ふつうの 種 800・不思議な木の実・いやしの種 1000・星の木の実 6000・黄金の木の実 20000（メダル王の 種は そのまま）', () => {
+test('種の ねあげ: 普通の 種 800・不思議な木の実・いやしの種 1000・星の木の実 6000・黄金の木の実 20000（メダル王の 種は そのまま）', () => {
   const price = (id) => PRIZES.find((p) => p.id === id)?.coins;
   for (const id of ['seed_str', 'seed_agi', 'seed_hp', 'seed_def', 'seed_mag']) assert.equal(price(id), 800, id);
   assert.equal(price('seed_mp'), 1000);
@@ -187,7 +187,7 @@ test('強い装備: その段の 一番 強い 装備と おなじ くらい（�
 });
 
 // ───────────── カジノで こうかん・NEW ─────────────
-test('景品コーナー: NEW の しるし（はじめは この回の 品だけ。2回目は ふえた 品だけ）。こうかん できる', async () => {
+test('景品コーナー: NEW の しるし（初めは この回の 品だけ。2回目は 増えた 品だけ）。こうかん できる', async () => {
   const p = await gambler(51);
   const { c, open, act } = p;
   let ui = open('prizes');
@@ -231,7 +231,7 @@ test('景品コーナー: NEW の しるし（はじめは この回の 品だ�
   assert.ok(ui.have.includes('pz_ride_gold_bike'));
 });
 
-test('NEW の しるし: きまり（きろくが ない 人は 前からの 品を 見た ことに。見た 品は のこる。合言葉には 入れない）', async () => {
+test('NEW の しるし: 決まり（きろくが ない 人は 前からの 品を 見た ことに。見た 品は 残る。合言葉には 入れない）', async () => {
   const c = { flags: {} };
   const old = PRIZES.filter((p) => !p.r).map((p) => p.id);
   assert.deepEqual(freshIds(c, 'casino', old), []);
@@ -259,7 +259,7 @@ test('NEW の しるし: きまり（きろくが ない 人は 前からの 品
 });
 
 // ───────────── メダル王 ─────────────
-test('メダル王: 55〜100枚の ごほうび。お話の 品は フラグが つくまで のこる（あとで もらえる）', async () => {
+test('メダル王: 55〜100枚の ごほうび。お話の 品は フラグが つくまで 残る（後で もらえる）', async () => {
   const p = await player(53);
   const { world, bot, c } = p;
   world.placeSession(bot.s, 'medal_castle', 8, 3.5, 'up', true);
@@ -296,7 +296,7 @@ test('メダル王: 55〜100枚の ごほうび。お話の 品は フラグが 
 });
 
 // ───────────── 星のかけら ─────────────
-test('星のかけら: お話で ふえる こうかん（品の ID で）。NEW。足りない・まだ ない 品は だめ', async () => {
+test('星のかけら: お話で 増える こうかん（品の ID で）。NEW。足りない・まだ ない 品は だめ', async () => {
   const p = await player(54);
   const { world, bot, c } = p;
   let ui = openService(world, bot.s, 'starTrade');
@@ -326,7 +326,7 @@ test('星のかけら: お話で ふえる こうかん（品の ID で）。NEW
 });
 
 // ───────────── 景品の 道具を 使う ─────────────
-test('よびぶえ: 仲間に なる（パーティー → 酒場）。仲間が いっぱい なら あずかり所。どちらも いっぱいなら 使えない（へらない）', async () => {
+test('よびぶえ: 仲間に なる（パーティー → 酒場）。仲間が いっぱい なら 預かり所。どちらも いっぱいなら 使えない（へらない）', async () => {
   const p = await player(55);
   const { c } = p;
   addItem(c, 'pz_call_gold_dragon', 4);
@@ -343,11 +343,11 @@ test('よびぶえ: 仲間に なる（パーティー → 酒場）。仲間が
   while (c.companions.length < ROSTER_MAX) assert.ok(addMonsterEntry(c, 'pururin', 1).ok);
   r = use(p, 'pz_call_gold_dragon');
   assert.equal(r.ok, true, r.text);
-  assert.match(r.text, /あずかり所/);
+  assert.match(r.text, /預かり所/);
   assert.equal(c.companions.length, ROSTER_MAX);
   assert.ok(c.storage.some((x) => x.species === 'gold_dragon'));
   const keys = [...c.companions, ...c.storage].map((x) => x.key);
-  assert.equal(new Set(keys).size, keys.length, '番号は かさならない');
+  assert.equal(new Set(keys).size, keys.length, '番号は 重ならない');
   // あずかり所も いっぱい → 使えない・へらない
   while (c.storage.length < STORAGE_MAX) c.storage.push({ key: `zz${c.storage.length}`, kind: 'monster', species: 'pururin', char: newMonsterCompanion({ id: 'x', species: 'pururin', level: 1 }) });
   const before = itemCount(c, 'pz_call_gold_dragon');
@@ -366,7 +366,7 @@ test('修行の書・経験の書: 職業の 修行・経験値（上限では �
   const b0 = c.jobs[c.job].b || 0;
   let r = use(p, 'pz_job_book2');
   assert.equal(r.ok, true, r.text);
-  assert.ok((c.jobs[c.job].b || 0) >= b0 + 15 || c.jobs[c.job].lv > 1, '修行が すすむ');
+  assert.ok((c.jobs[c.job].b || 0) >= b0 + 15 || c.jobs[c.job].lv > 1, '修行が 進む');
   // 経験の大書: 次の レベルまで
   const lv = c.level;
   r = use(p, 'pz_exp_book2');

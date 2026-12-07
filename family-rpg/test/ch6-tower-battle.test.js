@@ -83,7 +83,7 @@ const AI = { type: 'ai' };
 const dmgOf = (ev, t) => (ev.results || []).filter((r) => r.id === t.id).reduce((s, r) => s + (r.dmg || 0), 0);
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（plan-ch6.md の 15）: 出現表 t6_tower_low・きまった 戦い carillon（背景 tokei・曲 boss6）・宝箱・ゲスト', () => {
+test('名前の 約束（plan-ch6.md の 15）: 出現表 t6_tower_low・決まった 戦い carillon（背景 tokei・曲 boss6）・宝箱・ゲスト', () => {
   assert.deepEqual(Object.keys(ENCOUNTERS_TOKEI), ['t6_tower_low']);
   assert.equal(ENCOUNTER_TABLES.t6_tower_low, ENCOUNTERS_TOKEI.t6_tower_low);
   assert.deepEqual(ZONE_BG_TOKEI, { t6_tower_low: 'tokei' });
@@ -129,11 +129,11 @@ test('魔物: 新しい 絵の 魔物は 3しゅ ＋ カリヨン（4しゅ ま�
   assert.ok(c.boss && c.lv === 65 && c.turns === 1 && c.ch6?.kind === 'bell' && c.ch6.bell.every === 4, 'turns 1（しるしが 1つずつ へる）');
   assert.ok(!MONSTER_FRIENDS.carillon, '仲間に ならない');
   for (const a of c.actions) assert.ok(a.id === 'attack' || ABILITIES[a.id], a.id);
-  assert.ok(!c.actions.some((a) => a.id === BELL), '時のかねは しるしで かならず（ふだんの 行動には 入れない）');
+  assert.ok(!c.actions.some((a) => a.id === BELL), '時のかねは しるしで 必ず（ふだんの 行動には 入れない）');
   assert.equal(ABILITIES[BELL].effect.type, 'crBell');
 });
 
-test('色違い: 時の遺跡の からくりの 魔物の「ぜんまい」（新しい しゅるい clock）と ゴールドころがり歯車。仲間に ならない・絵が ある', () => {
+test('色違い: 時の遺跡の からくりの 魔物の「ぜんまい」（新しい しゅるい clock）と ゴールド転がり歯車。仲間に ならない・絵が ある', () => {
   assert.ok(VARIANT_KINDS.clock && VARIANT_KINDS.clock.prefix === 'ぜんまい' && VARIANT_KINDS.clock.exp > 1);
   const kinds = TOKEI_VARIANTS.map((v) => variantOf(v));
   assert.deepEqual(kinds.map((k) => k.base), ['chrono_knight', 'clock_spider', 'pendulum_bat', 'gear_beetle', 'cog_roller']);
@@ -170,7 +170,7 @@ test('仲間: 新しい 3しゅは 仲間に なる（1/14〜1/24・系統配合
   assert.ok(MONSTER_FRIENDS.killer.rate > 0);
 });
 
-test('出現表: 数は 0〜3・新しい 魔物と 色違いが 出る・カリヨンは 出ない・ならびが がめんに 入る', () => {
+test('出現表: 数は 0〜3・新しい 魔物と 色違いが 出る・カリヨンは 出ない・並びが がめんに 入る', () => {
   const sps = new Set(ENCOUNTERS_TOKEI.t6_tower_low.flatMap((e) => e.group.map(([sp]) => sp)));
   for (const e of ENCOUNTERS_TOKEI.t6_tower_low) {
     assert.ok(e.w > 0);
@@ -178,7 +178,7 @@ test('出現表: 数は 0〜3・新しい 魔物と 色違いが 出る・カリ
       assert.ok(MONSTERS[sp], sp);
       assert.ok(mn >= 0 && mx >= mn && mx <= 3);
     }
-    assert.ok(e.group.some(([, mn]) => mn >= 1), '1体は かならず 出る');
+    assert.ok(e.group.some(([, mn]) => mn >= 1), '1体は 必ず 出る');
     const wsum = e.group.reduce((s, [sp, , mx]) => s + mx * ((MONSTER_ART[MONSTERS[sp].art || sp]?.size[0] || 40) + 6), 0);
     assert.ok(wsum * 0.55 <= 256 - 12, JSON.stringify(e.group));
   }
@@ -187,7 +187,7 @@ test('出現表: 数は 0〜3・新しい 魔物と 色違いが 出る・カリ
 });
 
 // ───────────── カリヨン: 時のかね ─────────────
-test('時のかね: しるしは 4つ。カリヨンが 1回 動くと 1つ へる（のこり 1つで 知らせる）→ 4回目に かならず 時のかね → しるしは また 4つ', () => {
+test('時のかね: しるしは 4つ。カリヨンが 1回 動くと 1つ へる（残り 1つで 知らせる）→ 4回目に 必ず 時のかね → しるしは また 4つ', () => {
   const { b, m } = battle({ seed: 41 });
   for (const x of b.allies) x.hp = x.maxHp = 99999;
   assert.deepEqual([m.bell.left, m.bell.max], [4, 4]);
@@ -216,7 +216,7 @@ test('時のかね: しるしは 4つ。カリヨンが 1回 動くと 1つ へ�
   assert.equal(bossAct(b, m, AI).ability, BELL);
 });
 
-test('時のかね: 味方の バフと カリヨンの デバフが 消える（ずっと つづく 物は のこる）→ みんなに 強い 一撃（身を 守ると 半分）', () => {
+test('時のかね: 味方の バフと カリヨンの デバフが 消える（ずっと 続く 物は 残る）→ みんなに 強い 一撃（身を 守ると 半分）', () => {
   let found = null;
   for (let seed = 50; seed < 120 && !found; seed++) {
     const t = battle({ seed });
@@ -239,7 +239,7 @@ test('時のかね: 味方の バフと カリヨンの デバフが 消える�
   const { a, m, ev } = found;
   assert.equal(ev.ability, BELL);
   assert.ok(!a[0].buffs.atk && !a[1].buffs.def, 'バフが 消える');
-  assert.ok(a[2].buffs.agi, 'ずっと つづく 物は のこる');
+  assert.ok(a[2].buffs.agi, 'ずっと 続く 物は 残る');
   assert.ok(!m.debuffs.def && !m.debuffs.atk, 'カリヨンの デバフも 消える');
   assert.deepEqual([ev.tkRing.lost, ev.tkRing.fixed], [2, 2]);
   assert.ok(has(ev, '強くなっていた力が、消えてしまった') && has(ev, '弱くなっていた力も、もとにもどった'));
@@ -276,13 +276,13 @@ test('オート: かねが 近い（しるし 2つ いか）ときは 強くす�
     }
   }
   assert.equal(quietBuffs, 0, 'かねの 前は 使わない');
-  assert.ok(freeBuffs > 0, 'かねが 遠い ときは 今までどおり ときどき 使う');
+  assert.ok(freeBuffs > 0, 'かねが 遠い ときは 今までどおり 時々 使う');
   // カリヨンが いない 戦いでは かわらない
   const { b } = battle({ enemies: ['pendula'] });
   assert.equal(tokeiQuiet(b), false);
 });
 
-test('オート: ふつうの オートは かねが 自分の 次の 番より 先に 鳴る とき、HPが へっていれば よく 身を 守る。知っている 人は 守る・鳴った あとに 強くする', () => {
+test('オート: 普通の オートは かねが 自分の 次の 番より 先に 鳴る とき、HPが へっていれば よく 身を 守る。知っている 人は 守る・鳴った あとに 強くする', () => {
   const decide = () => ({ type: 'attack', target: 'e1' });
   let guards = 0, full = 0, far = 0;
   for (let s = 0; s < 40; s++) {
@@ -339,7 +339,7 @@ test('オート: ふつうの オートは かねが 自分の 次の 番より 
   assert.deepEqual(ch6Plan(k.b, k.a[0], decide), decide());
   k.b.c6NoBuff = true;
   k.m.bell.left = 4;
-  assert.deepEqual(ch6Plan(k.b, k.a[0], decide), decide(), 'しかけを 知らない 人は ふつう');
+  assert.deepEqual(ch6Plan(k.b, k.a[0], decide), decide(), 'しかけを 知らない 人は 普通');
 });
 
 // ───────────── シミュレーション ─────────────
@@ -358,7 +358,7 @@ test('シミュレーション: tools/sim-ch6.mjs の bell（超級職 4人・�
   assert.ok(auto.rings >= 1 && auto.duals === 0, JSON.stringify(auto));
 });
 
-test('きまった 戦い carillon: 台本の ["showMon", "carillon"] → ["battle", "carillon"] と おなじ（背景・曲・ボス・かねの しるし）。最後まで 動く', { timeout: 180000 }, async () => {
+test('決まった 戦い carillon: 台本の ["showMon", "carillon"] → ["battle", "carillon"] と おなじ（背景・曲・ボス・かねの しるし）。最後まで 動く', { timeout: 180000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(65), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -430,7 +430,7 @@ test('宝箱: 時計塔 1〜5階に 2つずつ。全部 ランク10の ★5（�
   }
 });
 
-test('ボスの 品: カリヨンは かならず 1人 1つの ★5（レア度3）と 一番 めずらしい 色の ★5の オノ。ペンデュラの 品より 強い', () => {
+test('ボスの 品: カリヨンは 必ず 1人 1つの ★5（レア度3）と 一番 めずらしい 色の ★5の オノ。ペンデュラの 品より 強い', () => {
   const [acc, weapon] = TOKEI_DROPS.carillon;
   assert.deepEqual(MONSTERS.carillon.drops.boss, [acc]);
   assert.deepEqual(MONSTERS.carillon.drops.rare, [weapon, 1]);
@@ -492,7 +492,7 @@ test('絵: 新しい 魔物 3しゅと カリヨン（パレットの 中・は�
     d.draw(b.g, 1);
     assert.notDeepEqual(a.pts, b.pts, `${id}: コマで うごく`);
     const used = new Set([...a.colors, ...b.colors].map((c) => c.toLowerCase()));
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: つかわない いろ`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: 使わない いろ`);
   }
   assert.ok(MONSTER_ART.carillon.size[0] >= 96 && MONSTER_ART.carillon.size[1] + 2 <= 124);
   assert.ok(MONSTER_ART.carillon.npc > 0, 'フィールドの 大きな NPC にも（台本の showMon）');
@@ -527,7 +527,7 @@ test('絵: 戦いの 背景 tokei と エフェクト（新しい 技 全部。b
   assert.ok(TOKEI_SCREEN_ANIMS.includes('a6t_bell'));
 });
 
-test('がめん: かねの しるし（のこりの 数・のこり 1つで 赤く ゆれる）・バナー（あと1つ・鳴った）', () => {
+test('がめん: かねの しるし（残りの 数・残り 1つで 赤く ゆれる）・バナー（あと1つ・鳴った）', () => {
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
   const scene = { time: 100 };
@@ -537,7 +537,7 @@ test('がめん: かねの しるし（のこりの 数・のこり 1つで 赤�
   const plain = draw(c);
   assert.ok(plain > 0);
   c.bell = 1;
-  assert.ok(draw(c) > plain, 'のこり 1つ: 音の わ');
+  assert.ok(draw(c) > plain, '残り 1つ: 音の わ');
   assert.ok(draw({ species: CARILLON, alive: true, bell: 2, bellMax: 4 }, ch6Draw) > 0, 'battle-ch6.js の ch6Draw から よぶ');
   assert.equal(draw({ species: CARILLON, alive: false, bell: 2, bellMax: 4 }), 0);
   const banners = [];

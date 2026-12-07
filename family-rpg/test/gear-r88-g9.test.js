@@ -153,7 +153,7 @@ test('G9: 天候棒は 4だんに 生まれ変わる（4だんめは ビッグ�
   for (const id of ['r88_op_tact2', 'r88_op_tact3', 'r88_op_kurokabuto']) assert.equal(gachaBlock(id), 'rebirth', id);
 });
 
-test('G9: 天候棒の 使うは、天候の 職業が 持つと 今の 天気で かわる（晴れ・雨・かみなり）。ほかの 職業は かわらない', () => {
+test('G9: 天候棒の 使うは、天候の 職業が 持つと 今の 天気で 変わる（晴れ・雨・雷）。ほかの 職業は 変わらない', () => {
   const run = (job, tact, weather) => {
     const c = hero(job);
     c.equip.weapon = tact;
@@ -170,8 +170,8 @@ test('G9: 天候棒の 使うは、天候の 職業が 持つと 今の 天気�
   // 天候の 職業（気象予報士〜天候の神）
   for (const job of ['kishou', 'otenki_caster', 'tenkou_tsukai', 'weather_god']) {
     assert.ok(run(job, 'r88_op_tact4', null).u.weather, job);
-    assert.equal(run(job, 'r88_op_tact4', null).ev.ability, 'r88u_op_zeus', `${job}: ふつうの 空`);
-    assert.equal(run(job, 'r88_op_tact4', 'thunder').ev.ability, 'r88u_op_zeus', `${job}: かみなり`);
+    assert.equal(run(job, 'r88_op_tact4', null).ev.ability, 'r88u_op_zeus', `${job}: 普通の 空`);
+    assert.equal(run(job, 'r88_op_tact4', 'thunder').ev.ability, 'r88u_op_zeus', `${job}: 雷`);
     const sun = run(job, 'r88_op_tact4', 'sun');
     assert.equal(sun.ev.ability, 'r88u_op_mirage', `${job}: 晴れ`);
     assert.ok(sun.me.buffs?.some?.((x) => x.stat === 'eva') || JSON.stringify(sun.me).includes('eva'), `${job}: みかわし`);
@@ -226,7 +226,7 @@ test('G9: ドラゴンボールの 宝箱は 7つの ダンジョン（YAIBA の
     assert.ok(!ORB_PLACES.some((o) => o.map === p.map), `${p.map}: 七つの玉と べつ`);
     const ch = m.chests.find((x) => x.id === dbChestId(p));
     assert.ok(ch && ch.x === p.x && ch.y === p.y && ch.script && SCRIPTS[ch.script], p.id);
-    assert.equal(m.chests.filter((x) => x.x === p.x && x.y === p.y).length, 1, `${p.id}: ほかの 宝箱と かさならない`);
+    assert.equal(m.chests.filter((x) => x.x === p.x && x.y === p.y).length, 1, `${p.id}: ほかの 宝箱と 重ならない`);
     assert.ok(!isBlocked(m, p.x, p.y, () => true) || true);
     assert.ok(p.area, p.id);
   }
@@ -262,7 +262,7 @@ function choices(bot, seq) {
   Object.defineProperty(bot, 'choice', { get: () => (q.length ? q.shift() : 0), set: () => {}, configurable: true });
 }
 
-test('G9: 玉を 7つ 集めて 神龍の ねがい → 品を 1つ。玉は なくなり、7日 たつと また 宝箱から 見つかる', async () => {
+test('G9: 玉を 7つ 集めて 神龍の 願い → 品を 1つ。玉は なくなり、7日 たつと また 宝箱から 見つかる', async () => {
   let now = 1800000000000;
   const world = new GameWorld({ offline: true, rng: makeRng(9), rateLimit: false, now: () => now });
   const { bot, c } = await player(world, 'ソラ');
@@ -282,7 +282,7 @@ test('G9: 玉を 7つ 集めて 神龍の ねがい → 品を 1つ。玉は な
   const works = wishWorks();
   choices(bot, [0, works.length]);
   await bot.talk('r88_shenron_altar');
-  assert.ok(ballsAll(c), 'やめると 玉は のこる');
+  assert.ok(ballsAll(c), 'やめると 玉は 残る');
   assert.ok(!c.flags[WISH_AT_FLAG]);
   // ワンピースの 品を ねがう（作品 → もどる → 作品 → 品）
   const wi = works.indexOf('onepiece');
@@ -312,10 +312,10 @@ test('G9: 玉を 7つ 集めて 神龍の ねがい → 品を 1つ。玉は な
   assert.equal(grantWish(c, want, now, { addItem, removeItem }), false);
 });
 
-test('G9: ドラゴンレーダー … まだの 玉の 地方が しおりと 祭壇で わかる', async () => {
+test('G9: ドラゴンレーダー … まだの 玉の 地方が しおりと 祭壇で 分かる', async () => {
   const c = hero('warrior');
   c.chests = {};
-  assert.ok(!shioriOf(c).tracks.some((t) => t.id === 'dballs'), 'はじめは 出ない');
+  assert.ok(!shioriOf(c).tracks.some((t) => t.id === 'dballs'), '初めは 出ない');
   addItem(c, 'r88_db_radar', 1);
   let t = shioriOf(c).tracks.find((x) => x.id === 'dballs');
   assert.ok(t);
@@ -367,7 +367,7 @@ test('G9: とびら 2まいと ライバル（5人ずつ・弱い 順・最後�
       const den = rv.reward.some((id) => ITEMS[id].grade === 'den');
       assert.equal(rivalTier(rv.lv), den ? (rv === list[list.length - 1] ? 100 : 80) : 60, `${rv.id}: Lv${rv.lv}`);
       assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-      assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+      assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
       assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
       assert.ok(ABILITIES[`r88r_${rv.id}`], rv.id);
       for (const id of rv.reward) assert.equal(ITEMS[id].work, rv.work, id);
@@ -381,7 +381,7 @@ test('G9: とびら 2まいと ライバル（5人ずつ・弱い 順・最後�
 });
 
 // ───────────── ガチャ・試練の ごほうび ─────────────
-test('G9: ガチャガチャ（2作品が ならぶ。ライバル・伝説・生まれ変わり・店・試練の ごほうび・ドラゴンボールは 出ない）', () => {
+test('G9: ガチャガチャ（2作品が 並ぶ。ライバル・伝説・生まれ変わり・店・試練の ごほうび・ドラゴンボールは 出ない）', () => {
   assert.ok(gachaWorks().includes('dragonball') && gachaWorks().includes('onepiece'));
   const pd = gachaPool('dragonball'), po = gachaPool('onepiece');
   assert.equal(pd.all.length, 18);
@@ -416,7 +416,7 @@ test('G9: 試練の ごほうび（スーパーサイヤ人3 → せん豆の袋
 });
 
 // ───────────── セーブと 引っこし ─────────────
-test('G9: セーブと 引っ越しコード（玉の 宝箱・ねがいの 記録・ライバル・品）', () => {
+test('G9: セーブと 引っ越しコード（玉の 宝箱・願いの 記録・ライバル・品）', () => {
   const c = hero('kishou');
   c.chests = { [dbChestId(DB_PLACES[0])]: true, [dbChestId(DB_PLACES[4])]: true };
   c.flags = { ...(c.flags || {}), [WISH_AT_FLAG]: 1800000000000, [WISH_N_FLAG]: 2 };
@@ -434,5 +434,5 @@ test('G9: セーブと 引っ越しコード（玉の 宝箱・ねがいの 記�
   assert.equal(itemCount(back, 'r88_op_tact4'), 1);
   assert.equal(back.equip.weapon, 'r88_op_tact3');
   assert.equal(wishWaitLeft(back, 1800000000000 + 1000), WISH_WAIT_MS - 1000);
-  assert.ok(splitCode(code).length <= 1, 'ふつうの セーブは 1通');
+  assert.ok(splitCode(code).length <= 1, '普通の セーブは 1通');
 });

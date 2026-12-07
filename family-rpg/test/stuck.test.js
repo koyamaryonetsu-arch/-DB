@@ -19,7 +19,7 @@ async function solo(seed = 5) {
 }
 const last = (bot, t) => bot.msgs.filter((m) => m.t === t).pop();
 
-test('立てなおし: もう ない だいほん・たたかいの「途中」の しるしを かたづけて、いまの 様子を おくりなおす', async () => {
+test('立てなおし: もう ない だいほん・戦いの「途中」の しるしを かたづけて、今の 様子を 送りなおす', async () => {
   const { world, bot } = await solo();
   const s = bot.s;
   // だいほんが おわって いるのに「だいほん中」の まま（うごけない）
@@ -44,7 +44,7 @@ test('立てなおし: もう ない だいほん・たたかいの「途中」�
   assert.equal(s.busy, null);
 });
 
-test('立てなおし: まっている だいほんは そこから もう一度 とどく（すすめると 最後まで いく）', async () => {
+test('立てなおし: まっている だいほんは そこから もう一度 届く（進めると 最後まで いく）', async () => {
   const { world, bot } = await solo(6);
   const s = bot.s;
   // へんじを かえさない（クライアントが とちゅうで とまった）
@@ -56,7 +56,7 @@ test('立てなおし: まっている だいほんは そこから もう一度
   const n = bot.msgs.length;
   bot.send({ t: 'resync' });
   const again = bot.msgs.slice(n).find((m) => m.t === 'script');
-  assert.ok(again && again.steps.some((st) => st[0] === 'say' && st[2] === 'まっている 会話'), 'まっている ところを もう一度 おくる');
+  assert.ok(again && again.steps.some((st) => st[0] === 'say' && st[2] === 'まっている 会話'), 'まっている ところを もう一度 送る');
   await bot.settle();
   assert.equal(s.busy, null, 'へんじを すれば さいごまで すすむ');
   assert.equal(s.char.flags.stuck_test_done, true);
@@ -74,7 +74,7 @@ test('不具合の 記録: さいきんの 30こ・長い 文は きる', async 
   assert.equal(last(bot, 'clientError'), undefined);
 });
 
-test('こわれた たたかい: まいフレーム エラーでも 世界は とまらず、しばらく すると にげた ことに して フィールドへ もどる', async () => {
+test('こわれた 戦い: まいフレーム エラーでも 世界は 止まらず、しばらく すると にげた ことに して フィールドへ もどる', async () => {
   const { world, bot } = await solo(8);
   const s = bot.s;
   bot.keepResult = true;
@@ -97,7 +97,7 @@ test('こわれた たたかい: まいフレーム エラーでも 世界は �
   assert.ok(end && end.outcome === 'flee' && end.id === ctx.id);
 });
 
-test('こわれた 物語の たたかい: だいほんは そこで おわり、うごける（もう一度 やりなおせる）', async () => {
+test('こわれた 物語の 戦い: だいほんは そこで 終わり、うごける（もう一度 やり直せる）', async () => {
   const { world, bot } = await solo(9);
   const s = bot.s;
   runSteps(world, s, [['battle', 'shadow_attack'], ['flag', 'stuck_battle_after']]);
@@ -106,7 +106,7 @@ test('こわれた 物語の たたかい: だいほんは そこで おわり�
     await new Promise((r) => setImmediate(r));
   }
   const ctx = [...world.battles.values()][0];
-  assert.ok(ctx, '物語の たたかいが はじまる');
+  assert.ok(ctx, '物語の 戦いが 始まる');
   ctx.battle.tick = () => { throw new Error('こわれた'); };
   const err = console.error;
   console.error = () => {};
@@ -118,7 +118,7 @@ test('こわれた 物語の たたかい: だいほんは そこで おわり�
   await bot.settle();
   assert.equal(s.busy, null);
   assert.equal(s.runId, null);
-  assert.equal(s.char.flags.stuck_battle_after, undefined, 'たたかいの あとの 物語には すすまない');
+  assert.equal(s.char.flags.stuck_battle_after, undefined, '戦いの あとの 物語には 進まない');
 });
 
 // ───────────── 全滅して 教会で 目を覚ます とき、教会の 人と 重ならない ─────────────
@@ -169,7 +169,7 @@ test('全滅: どの 教会でも、教会の 人の マスに 記録が あっ�
   }
 });
 
-test('立てる ところ: かべの 中なら 一番 ちかい 空いた マス、空いて いれば そのまま', () => {
+test('立てる ところ: かべの 中なら 一番 近い 空いた マス、空いて いれば そのまま', () => {
   const map = MAPS.south;
   const no = () => false;
   const pri = map.npcById.c4_h_priest;
@@ -199,7 +199,7 @@ test('物語の 場面移動・いのりの場所の 記録は、かべ・人・
       }
     }
   }
-  assert.ok(spots.size >= 10, `あつまった ばしょ ${spots.size}`);
+  assert.ok(spots.size >= 10, `集まった ばしょ ${spots.size}`);
   for (const [name, op, mapId, x, y] of spots.values()) {
     const map = MAPS[mapId];
     assert.ok(map, `${name}: ${mapId}`);

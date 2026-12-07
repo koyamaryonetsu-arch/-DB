@@ -30,5 +30,5 @@ export function powderLeft(c) {
 // フィールドの しるしの 文（ちずの 上に 2行で。のこり 0 なら 空）
 export function powderLabel(c) {
   const n = powderLeft(c);
-  return n ? `仲間の粉\nのこり${n}回` : '';
+  return n ? `仲間の粉\n残り${n}回` : '';
 }

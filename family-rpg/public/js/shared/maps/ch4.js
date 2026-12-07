@@ -632,7 +632,7 @@ function pyramid() {
       { id: 'py1_w', x: 2, y: 10, item: 'magic_water', n: 2 },
       { id: 'py1_e', x: 29, y: 15, item: 'elf_drink' },
     ],
-    signs: [{ x: 15, y: 10, text: '石の文字ばんに、こう書いてある。\n「王の歌を、王のじゅんに。\nまちがえし者は、ミイラのへやへ落ちる」' }],
+    signs: [{ x: 15, y: 10, text: '石の文字ばんに、こう書いてある。\n「王の歌を、王のじゅんに。\nまちがえし者は、ミイラの部屋へ落ちる」' }],
     warps: [
       { x: st.exit1.x, y: st.exit1.y, to: { map: 'south', x: PYRAMID_POS.door.x + 0.5, y: PYRAMID_POS.door.y + 1.6, dir: 'down' } },
       { x: st.up1.x, y: st.up1.y, to: toward(st.down2, 'pyramid2', -1, 'up') },
@@ -743,7 +743,7 @@ function pyramid() {
       ...[7, 8, 9, 17, 18, 19].map((x) => ({ x, y: 12, script: 'c4_pyr_glyph4' })),
     ],
     zoneAt: zoneRect([[5, 1, 21, 8, 'safe:boss'], [10, 9, 16, 11, 'safe:stairs'], [1, 13, 6, 17, 'safe:hidden'], [9, 17, 17, 18, 'safe:entry']], 's_pyr4'),
-    areaName: (x, y) => (y <= 8 ? '王のへや' : '王家のピラミッド　4階'),
+    areaName: (x, y) => (y <= 8 ? '王の部屋' : '王家のピラミッド　4階'),
     spawnCounts: { s_pyr4: 3 },
   });
   gateAt(p4, A4.crack.x, A4.crack.y, T.CAVE_FLOOR, PYR_CRACK_FLAG);

@@ -23,7 +23,7 @@ import { paintC11dSpecial } from './render/c11d-npc-art.js';
 
 export const C11D_CMD = C11D_CMD_B;
 // ながされた 人の 名前の 下の しるし（client/battle-earth.js の 地われと おなじ data-trap）
-TRAP_LABEL.c11dswept = 'ながされた';
+TRAP_LABEL.c11dswept = '流された';
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C11D_OWN_TELE = [C11D_MIRROR, C11D_MOON, C11D_QUEEN];
 export const C11D_SCREEN_ANIMS = ['c11w_prism', 'c11w_rain', 'c11q_rain', 'c11q_shine', 'c11q_eight'];
@@ -120,7 +120,7 @@ export function c11dHtml(foes = [], allies = [], me = null) {
   const nm = nameIn(allies);
   let cls = 'c11d-top';
   if (q) {
-    if (q.c11dDown) return { html: `<div class="row"><b>${esc(QUEEN_SHORT)}は、しずかに手を下ろした。</b></div>`, cls: cls + ' good' };
+    if (q.c11dDown) return { html: `<div class="row"><b>${esc(QUEEN_SHORT)}は、静かに手を下ろした。</b></div>`, cls: cls + ' good' };
     if (q.scene11d) return { html: '<div class="big">八つめの音が…</div>', cls: cls + ' warn' };
     const rings = q.rings11d || [];
     const loose = q.loose11d || [];
@@ -130,8 +130,8 @@ export function c11dHtml(foes = [], allies = [], me = null) {
     if (rings.length) {
       rows += `<div class="row">${rings.map((r) => `<span class="ring${r.lock ? ' lock' : r.left <= 1 ? ' soon' : ''}">${ringDot(r.color)}${esc(r.m.map(nm).join('・'))}${r.lock ? `（ほどけない・あと${r.lock}）` : `（あと${r.left}）`}</span>`).join('')}</div>`;
     }
-    if (loose.length) rows += `<div class="row">ひとり：${esc(loose.map(nm).join('・'))}</div>`;
-    if (q.phase11d === 2 && q.eight11d) rows += `<div class="row">八つの音：のこり<b>${q.eight11d.left}</b>回${q.eight11d.lock ? `（はかりがきかない・あと${q.eight11d.lock}）` : ''}</div>`;
+    if (loose.length) rows += `<div class="row">一人：${esc(loose.map(nm).join('・'))}</div>`;
+    if (q.phase11d === 2 && q.eight11d) rows += `<div class="row">八つの音：残り<b>${q.eight11d.left}</b>回${q.eight11d.lock ? `（はかりがきかない・あと${q.eight11d.lock}）` : ''}</div>`;
     let tx;
     const aim = q.measure11d;
     const aimRing = aim ? rings.find((r) => r.m.includes(aim)) : null;
@@ -139,16 +139,16 @@ export function c11dHtml(foes = [], allies = [], me = null) {
     else if (aim && (!aimRing || aimRing.left <= 1)) {
       tx = aim === me ? '光のはかりのねらいは、あなた！だれかと「手をつなぐ」！' : `光のはかり → ${nm(aim)}！${nm(aim)}と「手をつなぐ」で、こらえられる！`;
       cls += ' warn';
-    } else if (aim) tx = `光のはかり → ${nm(aim)}。手をつないでいるから、だいじょうぶ！`;
+    } else if (aim) tx = `光のはかり → ${nm(aim)}。手をつないでいるから、大丈夫！`;
     else if (q.shine11d && loose.length) {
-      tx = `かがやきが来る！ひとりの人（${loose.map(nm).join('・')}）は、大きなダメージ！「手をつなぐ」！`;
+      tx = `かがやきが来る！一人の人（${loose.map(nm).join('・')}）は、大きなダメージ！「手をつなぐ」！`;
       cls += ' warn';
     } else if (q.shine11d) tx = 'かがやきが来る！みんなつないでいるから、こらえられる！';
     else if (me && loose.includes(me)) {
       tx = 'あなたは、まだ、だれとも手をつないでいない。「手をつなぐ」で、輪に入ろう！';
       cls += ' warn';
     } else if (rings.some((r) => !r.lock && r.left <= 1)) {
-      tx = 'つないだ手が、はなれそう！もう一度「手をつなぐ」で、つなぎ直そう';
+      tx = 'つないだ手が、離れそう！もう一度「手をつなぐ」で、つなぎ直そう';
       cls += ' warn';
     } else if (q.phase11d === 2 && q.eight11d?.left) tx = '「八つの音」を、みんなで鳴らそう。女王に大きくひびく！';
     else tx = 'みんなで1つの輪になろう。つないでいれば、こらえやすい！';
@@ -173,22 +173,22 @@ export function c11dHtml(foes = [], allies = [], me = null) {
   if (mech && mn) rows += `<div class="row">スピカの思い出：<b>${'●'.repeat(left)}${'○'.repeat(max - left)}</b>（あと${left}）</div>`;
   let tx;
   if (!mech) {
-    tx = front?.swap11d ? `もうすぐ入れ替わる！次は${isMirror(front) ? MOON_SHORT : MIRROR_SHORT}が前に出る。` : '2人に、こうげきしよう！';
+    tx = front?.swap11d ? `もうすぐ入れ替わる！次は${isMirror(front) ? MOON_SHORT : MIRROR_SHORT}が前に出る。` : '2人に、攻撃しよう！';
     if (front?.swap11d) cls += ' warn';
   } else if (front?.swap11d) {
     tx = `もうすぐ入れ替わる！次は${isMirror(front) ? MOON_SHORT : MIRROR_SHORT}が前に出る。`;
     cls += ' warn';
   } else if (mn?.robe11b) {
-    tx = 'わすれの衣が来る！「よびかける」で、スピカの名前をよぼう！';
+    tx = '忘れの衣が来る！「よびかける」で、スピカの名前をよぼう！';
     cls += ' warn';
   } else if (isMirror(front) && veil.length) {
     tx = `${MIRROR_SHORT}が前！まくと同じ色の「音を鳴らす」で、まくがわれる。`;
     cls += ' warn';
   } else if (isMoon(front) && left < max) {
-    tx = `${MOON_SHORT}が前！わすれの衣につつまれている。スピカに「よびかける」！`;
+    tx = `${MOON_SHORT}が前！忘れの衣に包まれている。スピカに「よびかける」！`;
     cls += ' warn';
-  } else if (left < max) tx = `スピカの思い出が消えている。「よびかける」で、とりもどそう。`;
-  else tx = `今だ！前にいる${front ? (isMirror(front) ? MIRROR_SHORT : MOON_SHORT) : ''}にこうげき！（うしろのほうは、こうげきが通りにくい）`;
+  } else if (left < max) tx = `スピカの思い出が消えている。「よびかける」で、取り戻そう。`;
+  else tx = `今だ！前にいる${front ? (isMirror(front) ? MIRROR_SHORT : MOON_SHORT) : ''}に攻撃！（後ろのほうは、攻撃が通りにくい）`;
   return { html: `${rows}<div class="tx">${esc(tx)}</div>`, cls };
 }
 const portrait = () => typeof window !== 'undefined' && window.innerHeight > window.innerWidth;
@@ -261,9 +261,9 @@ export function c11dDraw(scene, x, m, c, px, py, w, h, base) {
   const ty = portrait() ? py + h * 0.6 : py + h + 4;
   if (isDuo(c)) {
     // 前・うしろの しるしは え の 下（PC の 右上の まどと かさならない）
-    tag(x, px + w / 2, ty, c.front11d ? (c.swap11d ? '前→入れ替わる！' : '前') : 'うしろ', base, c.front11d ? '#3a1a00' : '#20184a', c.front11d ? '#ffd060' : '#c8c0e8', 56);
+    tag(x, px + w / 2, ty, c.front11d ? (c.swap11d ? '前→入れ替わる！' : '前') : '後ろ', base, c.front11d ? '#3a1a00' : '#20184a', c.front11d ? '#ffd060' : '#c8c0e8', 56);
     if (isMirror(c) && c.front11d && (c.veil10 || []).length) tag(x, px + w / 2, ty + 11, `まく：${NOTE_COLORS[c.veil10[0]]?.name || ''}（${NOTE_COLORS[c.veil10[0]]?.note || ''}）`, base, NOTE_COLORS[c.veil10[0]]?.css || '#ccc', inkOf(c.veil10[0]), 64);
-    if (isMoon(c) && c.robe11b) tag(x, px + w / 2, ty + 11, 'わすれの衣！よびかけよう', base, '#3a1a00', '#ffd060', 104);
+    if (isMoon(c) && c.robe11b) tag(x, px + w / 2, ty + 11, '忘れの衣！呼びかけよう', base, '#3a1a00', '#ffd060', 104);
   } else if (isQueen(c)) {
     if (c.measure11d) tag(x, px + w / 2, ty, '光のはかり！', base, '#3a1a00', '#ffd060', 60);
     else if (c.shine11d) tag(x, px + w / 2, ty, 'かがやきが来る！', base, '#3a1a00', '#ffd060', 70);
@@ -378,33 +378,33 @@ export function c11dPresent(scene, ev) {
   if (ev.c11dShine || ev.c11dSweep) scene.shake?.(500, 5);
   if (ev.c11dDown || ev.c11dDuoDown) scene.shake?.(500, 4);
   const say = [
-    ev.c11dDazzle && [warn, 'まぶしすぎる光！手が、ぜんぶほどけた…！'],
-    ev.c11dEightAfter && [(t) => good(t, 'sparkle'), '八つめの音が、とどいた！みんなが1つの輪に！'],
-    ev.c11dEightUse?.ok && [(t) => good(t, 'sparkle'), ev.c11dEightUse.lock ? `八つの音！ほどけない輪になった！（のこり${ev.c11dEightUse.left}回）` : `八つの音が、ひびいた！（のこり${ev.c11dEightUse.left}回）`],
-    ev.c11dSweep && [warn, ev.c11dSweep.id === me ? 'あなたは、光の川にながされた…！' : `${nm(ev.c11dSweep.id)}が、光の川にながされた…！`],
-    ev.c11dMeasure?.held && [(t) => good(t, 'sparkle'), '手が、はなれない！へいきだった！'],
+    ev.c11dDazzle && [warn, 'まぶしすぎる光！手が、全部ほどけた…！'],
+    ev.c11dEightAfter && [(t) => good(t, 'sparkle'), '八つめの音が、届いた！みんなが1つの輪に！'],
+    ev.c11dEightUse?.ok && [(t) => good(t, 'sparkle'), ev.c11dEightUse.lock ? `八つの音！ほどけない輪になった！（残り${ev.c11dEightUse.left}回）` : `八つの音が、ひびいた！（残り${ev.c11dEightUse.left}回）`],
+    ev.c11dSweep && [warn, ev.c11dSweep.id === me ? 'あなたは、光の川に流された…！' : `${nm(ev.c11dSweep.id)}が、光の川に流された…！`],
+    ev.c11dMeasure?.held && [(t) => good(t, 'sparkle'), '手が、離れない！へいきだった！'],
     ev.c11dHold?.ok && ev.c11dHold.ring.length >= 3 && ev.c11dHold.grew && [(t) => good(t, 'sparkle'), `${ev.c11dHold.ring.length}人の輪になった！`],
     ev.c11dHold?.ok && [(t) => good(t, 'sparkle'), `${nm(ev.c11dHold.id)}と${nm(ev.c11dHold.to)}が、手をつないだ！`],
     ev.c11dMeasureUp && [warn, ev.c11dMeasureUp.aim === me ? '！光のはかりのねらいは、あなた！「手をつなぐ」！' : `！光のはかり → ${nm(ev.c11dMeasureUp.aim)}`],
-    ev.c11dShineUp && [warn, ev.c11dShineUp.loose.length ? '！かがやきが来る！ひとりの人は「手をつなぐ」！' : '！かがやきが来る！'],
-    ev.c11dShine && [warn, ev.c11dShine.loose.length ? 'かがやき！ひとりの人に、大きなダメージ…！' : 'かがやき！つないだ手で、こらえた！'],
-    ev.c11dRingOff && [warn, 'つないだ手が、はなれてしまった…'],
+    ev.c11dShineUp && [warn, ev.c11dShineUp.loose.length ? '！かがやきが来る！一人の人は「手をつなぐ」！' : '！かがやきが来る！'],
+    ev.c11dShine && [warn, ev.c11dShine.loose.length ? 'かがやき！一人の人に、大きなダメージ…！' : 'かがやき！つないだ手で、こらえた！'],
+    ev.c11dRingOff && [warn, 'つないだ手が、離れてしまった…'],
     ev.c11dReturn && [(t) => good(t, 'sparkle'), `${nm(ev.c11dReturn.id)}が、もどってきた！`],
-    ev.c11dGlow?.n >= 3 && [(t) => good(t, 'sparkle'), `スピカの光が、${ev.c11dGlow.n}人の輪にひろがった！`],
-    ev.c11dSong && [(t) => good(t, 'sparkle'), '八つの音のうた！みんな回復した！'],
+    ev.c11dGlow?.n >= 3 && [(t) => good(t, 'sparkle'), `スピカの光が、${ev.c11dGlow.n}人の輪に広がった！`],
+    ev.c11dSong && [(t) => good(t, 'sparkle'), '八つの音の歌！みんな回復した！'],
     // 中ボス
     ev.c11dTaken && [warn, 'スピカが、つれていかれてしまった…'],
     ev.c11dKnee && [(t) => good(t, 'sparkle'), `もう入れ替わらない！${ev.c11dKnee.front === 'mirror' ? MIRROR_SHORT : MOON_SHORT}だけが前に！`],
     ev.c11dSwap && [warn, !(ev.c11dSwap.veil || []).length && ev.c11dSwap.front === 'mirror' ? `${MIRROR_SHORT}が前に！` : ev.c11dSwap.front === 'mirror' ? `${MIRROR_SHORT}が前に！まくの色を見て「音を鳴らす」！` : ev.c11dSwap.mech === false ? `${MOON_SHORT}が前に！` : `${MOON_SHORT}が前に！「よびかける」で、思い出を守ろう！`],
     ev.c11dBreak && [(t) => good(t, 'sparkle'), `${MIRROR_SHORT}のまくが、われた！`],
     ev.c11dCall?.ok && [(t) => good(t, 'sparkle'), `スピカの思い出が、もどった！（あと${ev.c11dCall.left}）`],
-    ev.c11dRobe && [warn, `わすれの衣が、スピカにかかった…（思い出、あと${ev.c11dRobe.left}）`],
-    ev.c11dRobeUp && [warn, '！わすれの衣が来る！「よびかける」でスピカの名前をよぼう！'],
+    ev.c11dRobe && [warn, `忘れの衣が、スピカにかかった…（思い出、あと${ev.c11dRobe.left}）`],
+    ev.c11dRobeUp && [warn, '！忘れの衣が来る！「よびかける」でスピカの名前をよぼう！'],
     ev.c11dSwapUp && [warn, `！次は${ev.c11dSwapUp.next === 'mirror' ? MIRROR_SHORT : MOON_SHORT}が前に出てくる！`],
-    ev.c11dRing && !ev.c11dRing.ok && ev.c11dRing.why === 'back' && [warn, `${MIRROR_SHORT}は、うしろにいる…（今は${MOON_SHORT}が前）`],
+    ev.c11dRing && !ev.c11dRing.ok && ev.c11dRing.why === 'back' && [warn, `${MIRROR_SHORT}は、後ろにいる…（今は${MOON_SHORT}が前）`],
   ].find(Boolean);
   if (say && !ev.c11dDown && !ev.c11dDuoDown) say[0](say[1]);
-  if (ev.c11dDown) good(`${QUEEN_SHORT}は、しずかに手を下ろした。`, 'sparkle');
+  if (ev.c11dDown) good(`${QUEEN_SHORT}は、静かに手を下ろした。`, 'sparkle');
   if (ev.c11dDuoDown) good(`${MIRROR_SHORT}と${MOON_SHORT}は、引いていった！`, 'sparkle');
 }
 
@@ -429,7 +429,7 @@ export function c11dStatus(s, a) {
     b.className = 'c11d-badge swept';
     b.style.background = '';
     b.textContent = `もどるまで${a.swept11d}`;
-    b.title = '光の川にながされている（戦いの外）。もどると、HPは半分';
+    b.title = '光の川に流されている（戦いの外）。もどると、HPは半分';
   } else if (a.aim11d && !r) {
     b.className = 'c11d-badge aim';
     b.style.background = '';
@@ -445,7 +445,7 @@ export function c11dStatus(s, a) {
   } else {
     b.className = 'c11d-badge lone';
     b.style.background = '';
-    b.textContent = 'ひとり';
+    b.textContent = '一人';
     b.title = 'だれとも手をつないでいない';
   }
 }
@@ -480,16 +480,16 @@ export function c11dCmdItems(scene, a) {
   if (q && (a.abilities || []).includes(HOLD)) {
     const me = (scene.allies?.() || []).find((x) => x.id === a.id) || a;
     const r = me.ring11d;
-    const tagTx = r ? (r.lock ? '輪・ほどけない' : `輪${r.n}・あと${r.left}`) : 'ひとり';
+    const tagTx = r ? (r.lock ? '輪・ほどけない' : `輪${r.n}・あと${r.left}`) : '一人';
     items.push({ html: `<span class="dual-cmd">手をつなぐ</span><span class="tag">${esc(tagTx)}</span>`, value: C11D_CMD.hold, cls: 'k-dual' });
     if ((a.abilities || []).includes(EIGHT) && q.eight11d?.done) {
       const left = q.eight11d.left || 0;
-      items.push({ html: `<span class="dual-cmd">八つの音</span><span class="tag">${left ? `のこり${left}回` : 'もうない'}</span>`, value: C11D_CMD.eight, cls: 'k-dual' });
+      items.push({ html: `<span class="dual-cmd">八つの音</span><span class="tag">${left ? `残り${left}回` : 'もうない'}</span>`, value: C11D_CMD.eight, cls: 'k-dual' });
     }
     if (q.measure11d === a.id && !r) info = '光のはかりのねらいは、あなた！「手をつなぐ」で、こらえられる！';
     else if (!r) info = 'まだ、だれとも手をつないでいない。「手をつなぐ」で、輪に入ろう！';
-    else if (!r.lock && r.left <= 1) info = 'つないだ手が、はなれそう！もう一度「手をつなぐ」で、つなぎ直そう。';
-    else if (q.shine11d && (q.loose11d || []).length) info = 'かがやきが来る！ひとりの人と「手をつなぐ」で、守ろう。';
+    else if (!r.lock && r.left <= 1) info = 'つないだ手が、離れそう！もう一度「手をつなぐ」で、つなぎ直そう。';
+    else if (q.shine11d && (q.loose11d || []).length) info = 'かがやきが来る！一人の人と「手をつなぐ」で、守ろう。';
     else if (q.phase11d === 2 && q.eight11d?.left && !q.eight11d.lock) info = '「八つの音」を、みんなで鳴らそう。女王に大きくひびく！';
     else info = 'みんなで1つの輪になろう。つないでいれば、光のはかりもかがやきも、こらえやすい。';
     scene.c11dShown = { id: a.id, key: cmdKey(scene) };
@@ -508,9 +508,9 @@ export function c11dCmdItems(scene, a) {
   const ms = duo.find(isMirror);
   const left = mn ? Math.max(0, (mn.forgetMax11b || 3) - (mn.forget11b || 0)) : 3;
   if (mirrorFront && (ms?.veil10 || []).length) info = `${MIRROR_SHORT}が前！まくの色は${NOTE_COLORS[ms.veil10[0]]?.name}（${NOTE_COLORS[ms.veil10[0]]?.note}）。同じ色の「音を鳴らす」で、まくがわれる。`;
-  else if (mn?.robe11b) info = 'わすれの衣が来る！「よびかける」で、スピカの名前をよぼう。';
+  else if (mn?.robe11b) info = '忘れの衣が来る！「よびかける」で、スピカの名前をよぼう。';
   else if (left < (mn?.forgetMax11b || 3)) info = `スピカの思い出が、あと${left}。「よびかける」で、スピカの名前をよぼう。`;
-  else info = '前に出ているほうに、こうげきしよう（うしろのほうは、こうげきが通りにくい）。';
+  else info = '前に出ているほうに、攻撃しよう（後ろのほうは、攻撃が通りにくい）。';
   scene.c11dShown = { id: a.id, key: cmdKey(scene) };
   return { items, info };
 }

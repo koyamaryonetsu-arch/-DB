@@ -125,7 +125,7 @@ test('王家のピラミッド: マップが 全部 あり、ピラミッドの 
   for (const [name, id] of Object.entries(T)) if (id >= T.PYRAMID && id <= T.SEAL_RUNE) assert.ok(TILE_INFO[id]?.name && TILE_INFO[id].mapColor, name);
 });
 
-test('オベリスクの 影: 朝は 西・昼の 12時ごろ（11時〜13時）は 北へ のびて とびらを さす・昼すぎは 東・夜は ない', () => {
+test('オベリスクの 影: 朝は 西・昼の 12時ごろ（11時〜13時）は 北へ 伸びて とびらを さす・昼すぎは 東・夜は ない', () => {
   assert.equal(sunSide(hour(9)), 'am');
   assert.equal(sunSide(hour(10, 59)), 'am');
   for (const [h, m] of [[11, 0], [12, 0], [12, 59]]) {
@@ -168,7 +168,7 @@ test('日時計の とびら: 10時・13時・14時は 開かない。11時・12
       assert.ok(said(bot, 'とびらの太陽のしるしに、ぴたりと重なった', from), `${h}:${m} の えんしゅつ`);
       assert.equal(c.objective, C4_OBJ.pyramid);
     } else {
-      assert.ok(said(bot, h < 11 ? 'まだ西へのびている' : 'もう東へのびている', from), `${h}:${m} の ヒント`);
+      assert.ok(said(bot, h < 11 ? 'まだ西へ伸びている' : 'もう東へ伸びている', from), `${h}:${m} の ヒント`);
       assert.ok(said(bot, '「昼まで休む」', from), '宿屋の ヒント');
     }
   }
@@ -215,14 +215,14 @@ test('日時計の とびら: 王都の 宿屋で「昼まで休む」と、そ�
   clock.now += Math.round((hour(9) - REST_TO.morning) * DAY_MS);
   assert.equal(sunSide(fracFor(world, bot.s)), 'am', '朝の 9時ごろ');
   from = await tryDoor(bot);
-  assert.ok(!c.flags[PYRAMID_FLAG] && said(bot, 'まだ西へのびている', from));
+  assert.ok(!c.flags[PYRAMID_FLAG] && said(bot, 'まだ西へ伸びている', from));
   bot.send({ t: 'menu', action: 'useItem', id: 'dusk_bell' });
   await bot.settle();
   from = await tryDoor(bot);
   assert.ok(!c.flags[PYRAMID_FLAG] && said(bot, 'お日様が出ていないので', from), '夜も 影が ない');
   // ハサンの ヒントも そのまま
   const steps = SCRIPTS.c4_hassan({ c: { name: 'ソラ' }, name: 'ソラ', clock: hour(12), flag: (f) => ['c4_hassan', 'c4_song', 'c4_fountain'].includes(f), has: () => false, count: () => 0 });
-  assert.ok(JSON.stringify(steps).includes('昼の12時ごろに、オベリスクのまわりを調べてみなされ'));
+  assert.ok(JSON.stringify(steps).includes('昼の12時ごろに、オベリスクの周りを調べてみなされ'));
 });
 
 test('とびらを 開けて ピラミッドへ 入れる。入口の 階段で 外へ もどれる', async () => {
@@ -238,7 +238,7 @@ test('とびらを 開けて ピラミッドへ 入れる。入口の 階段で 
 });
 
 // ───────────── 1階: 歌の ボタン ─────────────
-test('1階の 歌の ボタン: まちがえると みんなの 光が 消えて 地下へ おちる。地下の 階段で 1階へ もどれる', async () => {
+test('1階の 歌の ボタン: まちがえると みんなの 光が 消えて 地下へ 落ちる。地下の 階段で 1階へ もどれる', async () => {
   const { bot, c } = await setup(4104, 'c4_pyramid');
   const btn = (k) => PYR_BUTTONS.find((b) => b.key === k);
   // ボタンの ならびは 歌の じゅんでは ない（左から 月・太陽・星・砂）
@@ -256,7 +256,7 @@ test('1階の 歌の ボタン: まちがえると みんなの 光が 消えて
   assert.ok(c.flags.c4_pb_sand);
   assert.equal(effectiveTile(MAPS.pyramid1, btn('sand').x, btn('sand').y, (f) => !!c.flags[f]), T.BTN_SAND_ON, '光った ボタン');
   await press('star');
-  assert.equal(bot.map, 'pyramid_b1', '地下へ おちた');
+  assert.equal(bot.map, 'pyramid_b1', '地下へ 落ちた');
   assert.ok(Math.abs(bot.x - PYR_FALL.x) < 0.01 && Math.abs(bot.y - PYR_FALL.y) < 0.01);
   for (const b of PYR_BUTTONS) assert.ok(!c.flags[b.flag], `${b.key} の 光は 消えた`);
   assert.ok(said(bot, 'ピラミッドの地下のようだ'), '地下の えんしゅつ');
@@ -280,18 +280,18 @@ test('1階の 歌の ボタン: まちがえると みんなの 光が 消えて
   assert.equal(bot.map, 'pyramid2');
 });
 
-test('1階の ボタン: だいほん（はじめから 星を おすと おちる。歌を 知らない ときの ヒント）', () => {
+test('1階の ボタン: だいほん（初めから 星を おすと 落ちる。歌を 知らない ときの ヒント）', () => {
   const x = (flags) => ({ c: { name: 'ソラ' }, name: 'ソラ', flag: (f) => flags.includes(f), has: () => false, count: () => 0 });
   const st = SCRIPTS.c4_pyr_btn_star(x(['c4_pyramid', 'c4_song']));
-  assert.ok(st.some((s) => s[0] === 'teleport' && s[1] === PYR_FALL.map), '星から おすと おちる');
+  assert.ok(st.some((s) => s[0] === 'teleport' && s[1] === PYR_FALL.map), '星から おすと 落ちる');
   assert.ok(JSON.stringify(st).includes('わらべ歌の順番'));
   const ok = SCRIPTS.c4_pyr_btn_sun(x(['c4_pyramid']));
   assert.ok(ok.some((s) => s[0] === 'flag' && s[1] === 'c4_pb_sun') && !ok.some((s) => s[0] === 'teleport'));
-  assert.ok(STORY_STEPS.indexOf('c4_pb_star') < 0, 'ボタンの フラグは 物語の すすみぐあいでは ない');
+  assert.ok(STORY_STEPS.indexOf('c4_pb_star') < 0, 'ボタンの フラグは 物語の 進みぐあいでは ない');
 });
 
 // ───────────── 2階: 呪文が ふうじられる ─────────────
-test('2階: 呪文は サーバーが ことわる（フィールドでも 戦いでも）。特技・道具は 使える。オートの 仲間も 呪文を えらばない', async () => {
+test('2階: 呪文は サーバーが 断る（フィールドでも 戦いでも）。特技・道具は 使える。オートの 仲間も 呪文を 選ばない', async () => {
   const { world, bot, c } = await setup(4105, 'c4_pyramid', hour(12), 'priest');
   c.flags[PYR_DOOR_FLAG] = true;
   c.level = 34;
@@ -330,7 +330,7 @@ test('2階: 呪文は サーバーが ことわる（フィールドでも 戦�
   const me = b.allies[0];
   me.ready = true;
   const spell = me.abilities.find((id) => spellSealed(ABILITIES[id]) && ABILITIES[id].effect?.type !== 'mahouken');
-  assert.ok(spell, '呪文を おぼえている');
+  assert.ok(spell, '呪文を 覚えている');
   assert.deepEqual(b.validate(me, { type: 'ability', id: spell, target: me.id }), { ok: false, reason: SEALED_REASON });
   assert.equal(b.validate(me, { type: 'attack', target: b.enemies[0].id }).ok, true);
   // オートの 仲間は 呪文を えらばない
@@ -348,7 +348,7 @@ test('2階: 呪文は サーバーが ことわる（フィールドでも 戦�
 });
 
 // ───────────── 3階: 流れる 砂と ありじごく ─────────────
-test('3階の 流れる 砂: 矢印の むきへ 流され、ありじごくに 入ると 2階の 小べやへ おちる', async () => {
+test('3階の 流れる 砂: 矢印の むきへ 流され、ありじごくに 入ると 2階の 小べやへ 落ちる', async () => {
   const m = MAPS.pyramid3;
   const none = () => false;
   // 流れる 砂は どれも 1マスの むき。ぐるっと まわる 流れは ない
@@ -385,7 +385,7 @@ test('3階の 流れる 砂: 矢印の むきへ 流され、ありじごくに 
   assert.ok(Math.abs(bot.x - PYR_LANDING.x) < 0.01 && Math.abs(bot.y - PYR_LANDING.y) < 0.01);
 });
 
-test('3階の 迷路: 流れに のって 4階への 階段まで 行ける。レバーで 近道が 開く（入口 → 真ん中の へや → 階段の へや）', () => {
+test('3階の 迷路: 流れに のって 4階への 階段まで 行ける。レバーで 近道が 開く（入口 → 真ん中の 部屋 → 階段の 部屋）', () => {
   const m = MAPS.pyramid3;
   const start = [PYR_STAIRS.down3.x, PYR_STAIRS.down3.y - 1];
   const goal = [PYR_STAIRS.up3.x, PYR_STAIRS.up3.y + 1];
@@ -426,7 +426,7 @@ test('3階の 迷路: 流れに のって 4階への 階段まで 行ける。�
 });
 
 // ───────────── 糸・羽・ルーラ ─────────────
-test('ピラミッドの 中: みちびきの糸・帰り道の羽・ルーラは 使えない（道具も MPも へらない）。外に 出れば 使える', async () => {
+test('ピラミッドの 中: 導きの糸・帰り道の羽・ルーラは 使えない（道具も MPも へらない）。外に 出れば 使える', async () => {
   const { bot, c } = await setup(4107, 'c4_pyramid', hour(12), 'mage');
   c.level = 34;
   addItem(c, ESCAPE_ITEM, 1);
@@ -471,7 +471,7 @@ function firstFloor(m) {
 }
 
 // ───────────── 4階: かくしべやの のろいの宝 ─────────────
-test('呪いの宝: ひびの 入った かべの おくの「王家の黄金の剣」。とると ピラミッドの 中だけ 魔物が ふえ、外に 出ると とける', async () => {
+test('呪いの宝: ひびの 入った かべの 奥の「王家の黄金の剣」。とると ピラミッドの 中だけ 魔物が ふえ、外に 出ると とける', async () => {
   const { world, bot, c } = await setup(4108, 'c4_pyramid');
   Object.assign(c.flags, { [PYR_DOOR_FLAG]: true });
   const p4 = MAPS.pyramid4;
@@ -513,7 +513,7 @@ test('呪いの宝: ひびの 入った かべの おくの「王家の黄金の
   await stepOn(bot, PYR_STAIRS.exit1.x, PYR_STAIRS.exit1.y);
   assert.equal(bot.map, 'south');
   assert.ok(!c.pyrCurse, 'のろいが とけた');
-  assert.ok(bot.msgs.slice(from).some((m) => m.t === 'toast' && m.text.includes('呪いがとけた')));
+  assert.ok(bot.msgs.slice(from).some((m) => m.t === 'toast' && m.text.includes('呪いが解けた')));
   // 剣は もう 台に ない（もう一度 のろわれない）
   const again = SCRIPTS.c4_gold_sword({ c: { name: 'ソラ' }, name: 'ソラ', flag: (f) => !!c.flags[f], has: () => false, count: () => 0 });
   assert.ok(!again.some((s) => s[0] === 'curse'));
@@ -541,7 +541,7 @@ function hit(b, t, dmg) {
   return ev;
 }
 
-test('ミイラの王アンク: データ（Lv33・HP6500・2回行動・炎と光が 弱点・闇と 毒に 強い）。王のミイラ兵 2体と はじまり、王家の腕輪を 落とす', () => {
+test('ミイラの王アンク: データ（Lv33・HP6500・2回行動・炎と光が 弱点・闇と 毒に 強い）。王のミイラ兵 2体と 始まり、王家の腕輪を 落とす', () => {
   const m = MONSTERS.mummy_king;
   assert.equal(m.lv, 33);
   assert.equal(m.hp, 6500);
@@ -564,7 +564,7 @@ test('ミイラの王アンク: データ（Lv33・HP6500・2回行動・炎と�
   assert.equal(ABILITIES.m_anku_curse.target, 'enemies');
   assert.equal(ABILITIES.m_anku_curse.effect.status, 'poison');
   assert.equal(ABILITIES.m_anku_curse.effect.also.status, 'blind', 'マヌーサ');
-  assert.equal(ABILITIES.m_anku_chant.cast, '{a}は、古い言葉をとなえ始めた…');
+  assert.equal(ABILITIES.m_anku_chant.cast, '{a}は、古い言葉を唱え始めた…');
   assert.equal(ABILITIES.m_anku_chant.effect.chant, 0.1, 'HPの 1わりで 止まる');
   // ボスの 4階: 王のへやに 入ると はじまる。たおすと 月の鏡が あらわれる
   const p4 = MAPS.pyramid4;
@@ -573,7 +573,7 @@ test('ミイラの王アンク: データ（Lv33・HP6500・2回行動・炎と�
   assert.deepEqual(p4.npcById.pyr_mirror.show, { all: ['c4_anku'], not: ['c4_mirror'] });
 });
 
-test('よみがえりの呪文: 前触れ → つぎの 番に たおれた 王のミイラ兵が 生き返る。となえて いる あいだに HPの 1わりの ダメージで 止まる', () => {
+test('よみがえりの呪文: 前触れ → つぎの 番に 倒れた 王のミイラ兵が 生き返る。唱えて いる 間に HPの 1わりの ダメージで 止まる', () => {
   // 止めない ばあい
   const { b, anku, mummies } = ankuBattle(11);
   b.kill(mummies[0]);
@@ -624,11 +624,11 @@ test('よみがえりの呪文: 前触れ → つぎの 番に たおれた 王�
   assert.ok(aimed >= 15, `アンクを ねらう ${aimed}/20`);
 });
 
-test('ミイラの王アンク: HP半分で 王のミイラ兵が 2体 ふえ、4分の1で「王のいかり」（攻撃力 アップ）。たおすと 王のミイラ兵も くずれおちる', () => {
+test('ミイラの王アンク: HP半分で 王のミイラ兵が 2体 ふえ、4分の1で「王のいかり」（攻撃力 アップ）。倒すと 王のミイラ兵も くずれおちる', () => {
   const { b, anku } = ankuBattle(21);
   const n0 = b.enemies.length;
   hit(b, anku, Math.ceil(anku.maxHp * 0.5) + 10);
-  assert.equal(b.enemies.filter((e) => e.species === 'royal_mummy').length, 4, 'HP半分で 2体 ふえる');
+  assert.equal(b.enemies.filter((e) => e.species === 'royal_mummy').length, 4, 'HP半分で 2体 増える');
   assert.equal(b.enemies.length, n0 + 2);
   const atk0 = anku.buffs?.atk?.mult || 1;
   hit(b, anku, Math.ceil(anku.maxHp * 0.3));
@@ -642,7 +642,7 @@ test('ミイラの王アンク: HP半分で 王のミイラ兵が 2体 ふえ、
   assert.equal(b.pendingEnd?.outcome, 'win');
 });
 
-test('ミイラ兵（フィールド）: たおしても 1回だけ 起き上がる。炎か 光で とどめを さすと 起き上がれない', () => {
+test('ミイラ兵（フィールド）: 倒しても 1回だけ 起き上がる。炎か 光で とどめを さすと 起き上がれない', () => {
   const party = [makeChar('warrior', 32, 10, 'せんし', 33)];
   const mk = () => new Battle({ rng: makeRng(31), allies: party.map((c) => ({ char: c, kind: 'support', auto: true })), enemies: ['mummy_soldier'], canFlee: true });
   const b = mk();
@@ -652,7 +652,7 @@ test('ミイラ兵（フィールド）: たおしても 1回だけ 起き上が
   assert.ok(m.alive && m.hp > 0 && m.revived, '起き上がった');
   assert.ok(ev.lines.some((l) => l.includes('起き上がった')));
   b.damage(b.allies[0], m, m.hp + 10, evOf(b.allies[0]), { element: 'phys' });
-  assert.ok(!m.alive, '2回目は たおれる');
+  assert.ok(!m.alive, '2回目は 倒れる');
   for (const el of ['fire', 'light']) {
     const b2 = mk();
     const m2 = b2.enemies[0];
@@ -667,7 +667,7 @@ test('ミイラ兵（フィールド）: たおしても 1回だけ 起き上が
   assert.equal(ABILITIES.m_golem_windup.effect.type, 'telegraph');
 });
 
-test('第4章の 新しい 魔物: 王都のまわり・ピラミッドの 魔物は Lv31〜34。出現表・落とす物・図鑑の せつめいが ある', () => {
+test('第4章の 新しい 魔物: 王都の回り・ピラミッドの 魔物は Lv31〜34。出現表・落とす物・図鑑の せつめいが ある', () => {
   for (const id of ['mummy_soldier', 'cursed_pot', 'sandstone_golem', 'lamp_genie', 'royal_mummy']) {
     const m = MONSTERS[id];
     assert.ok(m.lv >= 31 && m.lv <= 34, `${id} Lv${m.lv}`);
@@ -679,7 +679,7 @@ test('第4章の 新しい 魔物: 王都のまわり・ピラミッドの 魔�
 });
 
 // ───────────── 物語の すすみぐあい・目標 ─────────────
-test('すすみぐあい: c4_pyramid → c4_anku → c4_mirror。目標・仲間会話・地図の しるし。むかしの Step 3 の セーブも なおる', () => {
+test('進みぐあい: c4_pyramid → c4_anku → c4_mirror。目標・仲間会話・地図の しるし。昔の Step 3 の セーブも なおる', () => {
   const song = CH4_STEPS.indexOf('c4_song');
   assert.deepEqual(CH4_STEPS.slice(song, song + 4), ['c4_song', 'c4_pyramid', 'c4_anku', 'c4_mirror']);
   for (const f of ['c4_pyramid', 'c4_anku', 'c4_mirror']) assert.ok(STORY_STEPS.includes(f), f);
@@ -716,10 +716,10 @@ test('すすみぐあい: c4_pyramid → c4_anku → c4_mirror。目標・仲間
   assert.equal(old.objective, C4_OBJ.song);
   // 月の鏡は だいじなもの（せつめい つき）
   assert.equal(ITEMS.moon_mirror.type, 'key');
-  assert.ok(ITEMS.moon_mirror.desc.includes('本当のすがた'));
+  assert.ok(ITEMS.moon_mirror.desc.includes('本当の姿'));
 });
 
-test('ミイラの王アンクを たおして 月の鏡を 手に入れる（王のへやの 戦い → 鏡 → 目標）', async () => {
+test('ミイラの王アンクを 倒して 月の鏡を 手に入れる（王の部屋の 戦い → 鏡 → 目標）', async () => {
   const { world, bot, c } = await setup(4109, 'c4_pyramid');
   Object.assign(c.flags, { [PYR_DOOR_FLAG]: true, c4_pyr2_seen: true, c4_pyr3_seen: true, c4_pyr4_seen: true });
   c.objective = objectiveFromFlags(c);
@@ -730,7 +730,7 @@ test('ミイラの王アンクを たおして 月の鏡を 手に入れる（�
   bot.x = 13.5; bot.y = 8.5;
   bot.send({ t: 'move', x: bot.x, y: bot.y, dir: 'up', moving: true, seq: bot.seq });
   for (let i = 0; i < 400 && !world.battles.size; i++) { bot.flushQueue(); await tickN(world, 1); }
-  assert.equal(world.battles.size, 1, '戦いが はじまった');
+  assert.equal(world.battles.size, 1, '戦いが 始まった');
   const ctx = [...world.battles.values()][0];
   assert.equal(ctx.battle.snapshot().bg, 'pyramid_boss');
   assert.ok(!ctx.battle.noSpells, '4階は 呪文が 使える');
@@ -755,7 +755,7 @@ test('ミイラの王アンクを たおして 月の鏡を 手に入れる（�
 });
 
 // ───────────── 家族で ─────────────
-test('家族で: とびらは リーダーの 時計（昼）で 開く。手伝いの 人が しらべても、リーダーの 物語が すすむ', { timeout: 120000 }, async () => {
+test('家族で: とびらは リーダーの 時計（昼）で 開く。手伝いの 人が 調べても、リーダーの 物語が 進む', { timeout: 120000 }, async () => {
   const clock = { now: at(hour(9)) };
   const world = new GameWorld({ offline: false, rng: makeRng(4110), checkPassword: (pw) => pw === 'ほし', rateLimit: false, now: () => clock.now });
   const papa = new Bot(world, 'パパ');
@@ -787,7 +787,7 @@ test('家族で: とびらは リーダーの 時計（昼）で 開く。手伝
     await yui.settle();
     await papa.settle();
   }
-  assert.ok(Pa.char.flags[PYRAMID_FLAG], 'パパの 物語が すすむ');
+  assert.ok(Pa.char.flags[PYRAMID_FLAG], 'パパの 物語が 進む');
   assert.equal(Pa.char.objective, C4_OBJ.pyramid);
   assert.equal(JSON.stringify({ flags: Y.char.flags, objective: Y.char.objective }), yuiBefore, 'ユイの 物語は そのまま');
   assert.ok(said(yui, 'とびらの太陽のしるしに、ぴたりと重なった'), 'ユイも 見ている');
@@ -864,7 +864,7 @@ test('ピラミッドの 2.5D: だんだんの 山（真ん中ほど 高い）�
   assert.equal(door.h, h(PYRAMID.x, PYRAMID.y), 'とびらは 一番 下の だんと おなじ 高さ');
   assert.deepEqual(door.south.slice(0, 2), ['t', T.PYR_DOOR]);
   assert.equal(blockSpec(T.PYR_GATE, D.x, D.y), null, '開いた とびらは 入れる');
-  for (const id of [T.BTN_SUN, T.BTN_STAR_ON, T.SARCOPHAGUS, T.PYR_ALTAR]) assert.ok(blockSpec(id, 0, 0).h < 0.7, `${TILE_INFO[id].name} は ひくい`);
+  for (const id of [T.BTN_SUN, T.BTN_STAR_ON, T.SARCOPHAGUS, T.PYR_ALTAR]) assert.ok(blockSpec(id, 0, 0).h < 0.7, `${TILE_INFO[id].name} は 低い`);
   for (const id of [T.PYR_CRACK, T.PYR_SLAB, T.PYR_GLYPH]) assert.equal(blockSpec(id, 0, 0).h, 1.6, `${TILE_INFO[id].name} は かべ`);
   for (const id of [T.SUN_SHADOW, T.OBELISK_BASE, T.FLOW_E, T.SAND_PIT, T.SEAL_RUNE]) assert.equal(blockSpec(id, 0, 0), null, `${TILE_INFO[id].name} は ゆか`);
   for (const id of [T.PYRAMID, T.PYR_DOOR, T.BTN_SUN, T.SARCOPHAGUS]) {
@@ -872,7 +872,7 @@ test('ピラミッドの 2.5D: だんだんの 山（真ん中ほど 高い）�
       const key = blockSpec(id, 3, 4)[k];
       if (key[0] === 'x') {
         assert.ok(hasExtra(key[1]), key[1]);
-        assert.ok(extraPainter(key[1], 1).px.every(Boolean), `${key[1]} を ぜんぶ ぬる`);
+        assert.ok(extraPainter(key[1], 1).px.every(Boolean), `${key[1]} を 全部 ぬる`);
       }
     }
   }

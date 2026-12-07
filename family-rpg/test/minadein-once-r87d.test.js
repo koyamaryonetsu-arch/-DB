@@ -82,7 +82,7 @@ test('データ: 1度だけの しるし（oncePerBattle）は ミナデイン�
   assert.ok(!src.includes(MINA), 'battle-dual.js に dt_minadein と 書かない');
 });
 
-test('1度 出すと、その 戦いでは もう 出せない（サーバーが わけを つけて ことわる・一覧に 出ない・入りなおした 人にも 伝わる）', () => {
+test('1度 出すと、その 戦いでは もう 出せない（サーバーが わけを つけて 断る・一覧に 出ない・入りなおした 人にも 伝わる）', () => {
   const b = party();
   const act = fireMina(b);
   assert.equal(act.dual.id, MINA);
@@ -91,7 +91,7 @@ test('1度 出すと、その 戦いでは もう 出せない（サーバーが
   assert.deepEqual(b.snapshot().dualUsed, [MINA], '途中で 入りなおした 人の 画面にも');
   // 2度目（だれが 出しても）
   assert.ok(readyAll(b));
-  assert.equal(minaOpt(b), undefined, '一覧（サーバーの たしかめ）に 出ない');
+  assert.equal(minaOpt(b), undefined, '一覧（サーバーの 確かめ）に 出ない');
   const r = b.command(b.allies[0].id, { type: 'dual', id: MINA, partner: b.allies[1].id, partners: b.allies.slice(1).map((a) => a.id), target: b.enemies[0].id }, 's1');
   assert.deepEqual(r, { ok: false, reason: REASON });
   // ちがう 勇者の 系統の 人が 入っても だめ
@@ -103,7 +103,7 @@ test('1度 出すと、その 戦いでは もう 出せない（サーバーが
   for (const a of b2.allies) assert.ok(!('dualUsed' in a), 'キャラに しるしを 持たない');
 });
 
-test('出なかった 時は 数えない（参加できずに 失敗・MPが 足りない）', () => {
+test('出なかった 時は 数えない（参加で傷に 失敗・MPが 足りない）', () => {
   // 参加する 人が ねむって 失敗
   const b = party();
   assert.ok(readyAll(b));
@@ -115,7 +115,7 @@ test('出なかった 時は 数えない（参加できずに 失敗・MPが �
   assert.ok(ev.lines.some((l) => l.includes('参加できなかった')));
   assert.ok(!onceUsed(b, MINA), '数えない');
   delete b.allies[2].status.sleep;
-  assert.equal(fireMina(b).dual.id, MINA, 'あとで 出せる');
+  assert.equal(fireMina(b).dual.id, MINA, '後で 出せる');
   // MPが 足りない（出す 前に MPが へった）
   const b3 = party();
   assert.ok(readyAll(b3));
@@ -167,7 +167,7 @@ test('ほかの 合体技は 何度でも 出せる・次の 戦いでは また
   assert.equal(fireMina(next).dual.id, MINA, '次の 戦いでは また 出せる');
 });
 
-test('オート（シミュレーターの えらび方）: ミナデインは 2度 えらばない・ボスか 強い 敵に だけ', () => {
+test('オート（シミュレーターの 選び方）: ミナデインは 2度 選ばない・ボスか 強い 敵に だけ', () => {
   const b = party({ ctl: 'sim' });
   const boss = b.enemies[0];
   let mina = 0;
@@ -212,7 +212,7 @@ test('物語の 場面: しかけで 出す 合体技（scripted）は 1度だ�
   assert.deepEqual([...b.dualUsed], before);
 });
 
-test('物語で きまって いる ミナデインは 今は ない（台本・ボスの しかけに dt_minadein が 出て こない）', () => {
+test('物語で 決まって いる ミナデインは 今は ない（台本・ボスの しかけに dt_minadein が 出て こない）', () => {
   const dir = new URL('../public/js/shared/', import.meta.url).pathname;
   const files = [];
   const walk = (d) => {

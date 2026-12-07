@@ -67,7 +67,7 @@ function addPast(m) {
   m.npcs.push(npc('c8c_woodcutter', '森のきこり', [ASKER8C_POS[2].x, ASKER8C_POS[2].y], 'c8c_woodcutter', 'c8c_woodcutter', { dir: 'right', show: { all: [C8C.spring] } }));
   for (const k of LETTER8C_SIDE) {
     const p = LETTER8C_SPOTS[k];
-    m.npcs.push(npc(`c8c_bury_${k}`, '手紙をうめる場所', [p.x, p.y], 'capsule_hole', `c8c_letter_bury_${k}`, { solid: false, show: { all: [LETTER8C.start(k)], not: [LETTER8C.bury(k)] } }));
+    m.npcs.push(npc(`c8c_bury_${k}`, '手紙を埋める場所', [p.x, p.y], 'capsule_hole', `c8c_letter_bury_${k}`, { solid: false, show: { all: [LETTER8C.start(k)], not: [LETTER8C.bury(k)] } }));
   }
   // 手紙の 場所・たのむ 人の 立つ マスは 歩ける ままに
   for (const p of [...Object.values(LETTER8C_SPOTS), ...Object.values(ASKER8C_POS)]) if (TILE_INFO[m.tiles[p.y * m.w + p.x]]?.solid) m.tiles[p.y * m.w + p.x] = T.GRASS;
@@ -96,7 +96,7 @@ function addPresent(s) {
   // 時をこえる手紙: 見つける 所（今。千年前で うめた あと・見つける まで）
   for (const k of LETTER8C_SIDE) {
     const p = LETTER8C_SPOTS[k];
-    s.npcs.push(npc(`c8c_dig_${k}`, '時をこえる手紙', [p.x, p.y], 'capsule_spot', `c8c_letter_dig_${k}`, { solid: false, show: { all: [LETTER8C.bury(k)], not: [LETTER8C.found(k)] } }));
+    s.npcs.push(npc(`c8c_dig_${k}`, '時を越える手紙', [p.x, p.y], 'capsule_spot', `c8c_letter_dig_${k}`, { solid: false, show: { all: [LETTER8C.bury(k)], not: [LETTER8C.found(k)] } }));
   }
   // 残がいの まわりは 魔物が 出ない（名前は ささやきの森の まま）
   const zone0 = s.zoneAt;

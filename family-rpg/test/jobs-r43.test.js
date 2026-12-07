@@ -110,9 +110,9 @@ test('第43回の 職業: ももの姫（基本職）→ おてんば姫（上�
   assert.deepEqual(JOBS.highschooler.req, ['middleschooler']);
 });
 
-test('第43回の 職業: なれる 順番（はじめから えらべる → きわめて おてんば姫 → きわめて うわさ → ピーチ）', () => {
+test('第43回の 職業: なれる 順番（初めから 選べる → 極めて おてんば姫 → 極めて うわさ → ピーチ）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'plumber', look: GIRL });
-  assert.equal(c.job, 'plumber', 'はじめに えらべる 基本職');
+  assert.equal(c.job, 'plumber', '初めに 選べる 基本職');
   assert.deepEqual(c.equip, { ...STARTER_EQUIP.plumber });
   assert.ok(learnedAbilities(c).includes('pl_jump'));
   assert.equal(jobUnlocked(c, 'mustache'), false);
@@ -122,7 +122,7 @@ test('第43回の 職業: なれる 順番（はじめから えらべる → �
   assert.ok(learnedAbilities(c).includes('mu_fire'));
   assert.equal(jobKnown(c, 'mario'), false, 'ピーチは はじめ ひみつ');
   master(c, 'mustache');
-  assert.equal(jobKnown(c, 'mario'), true, 'おてんば姫を きわめると うわさ');
+  assert.equal(jobKnown(c, 'mario'), true, 'おてんば姫を 極めると うわさ');
   assert.equal(jobUnlocked(c, 'mario'), true);
   assert.equal(changeJob(c, 'mario').ok, true);
   assert.ok(learnedAbilities(c).includes('mr_hip'));
@@ -147,7 +147,7 @@ test('第43回の 職業: 強さは 今の 同じ ランクの はんい・力�
 });
 
 // ───────────── 名前（男の子は masc） ─────────────
-test('男の子は 配管工・ひげおやじ・マリオ（名前・みじかい 名前・説明・うわさ）、女の子は ももの姫・おてんば姫・ピーチ。強さ・技は おなじ', () => {
+test('男の子は 配管工・ひげおやじ・マリオ（名前・短い 名前・説明・うわさ）、女の子は ももの姫・おてんば姫・ピーチ。強さ・技は おなじ', () => {
   for (const id of NEW) {
     const [f, m] = TREE[id];
     assert.equal(jobLabel(id, boy(id)), m);
@@ -226,14 +226,14 @@ test('第43回の 技: 6こ・Lv10 が 一番 MP・看板の 技・プランの 
   assert.ok(partsOf(A('mu_kinoko').effect).some((p) => p.type === 'buff' && p.stat === 'atk') && partsOf(A('mu_kinoko').effect).some((p) => p.type === 'heal'));
   assert.equal(A('mu_koura').target, 'enemies');
   assert.ok(partsOf(A('mr_star').effect).some((p) => p.type === 'buff' && p.stat === 'def' && p.mult >= 1.5), 'スター: とても 強い 守り');
-  assert.ok(partsOf(A('mr_hip').effect).some((p) => p.type === 'atbSet'), 'ヒップドロップ: ときどき 気絶');
+  assert.ok(partsOf(A('mr_hip').effect).some((p) => p.type === 'atbSet'), 'ヒップドロップ: 時々 気絶');
   // 第114回 A2班: スーパースターラッシュは ふみつけで 目を回す（atbSet）を 足した（data/master-r114.js）
   const rush = partsOf(A('mario_sig').effect).find((p) => p.type === 'phys');
   assert.ok(rush.hits >= 3 && !rush.random, 'スーパースターラッシュ: 敵全体に 連続ジャンプ');
-  assert.ok(partsOf(A('mario_sig').effect).some((p) => p.type === 'atbSet' && p.chance < 1), 'スーパースターラッシュ: ときどき 目を回す');
+  assert.ok(partsOf(A('mario_sig').effect).some((p) => p.type === 'atbSet' && p.chance < 1), 'スーパースターラッシュ: 時々 目を回す');
 });
 
-test('第43回の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・土管ワープで にげる・オートでも こわれない', () => {
+test('第43回の 技は 全部 戦いで 使えて、攻撃技は ダメージ・土管ワープで にげる・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -465,7 +465,7 @@ test('第43回の えんしゅつ: 看板の 技・技の えんしゅつは 全
       }
       // 2.4びょう いないで おわる
       for (let i = 0; i < 60; i++) fx.update(40);
-      assert.equal(fx.parts.length, 0, `${anim} が おわらない`);
+      assert.equal(fx.parts.length, 0, `${anim} が 終わらない`);
     }
   }
   assert.equal(playR43jFx(new Effects(), 'fire1', [{ x: 1, y: 1 }]), false);

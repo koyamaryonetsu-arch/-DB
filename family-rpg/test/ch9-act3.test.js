@@ -191,7 +191,7 @@ test('通し（本当の 戦い）: 船着き場 → 川下り → ピラミッ�
     assert.ok(said(bot, BOSS_HINTS.c9c_riddle[0].slice(0, 8), v0), 'ノクトの ヒント');
   }
   assert.ok(c.flags[C9C.riddle]);
-  assert.ok(said(bot, 'さかさの歌が、とびらを開く'));
+  assert.ok(said(bot, '逆さの歌が、とびらを開く'));
   // さかさで ちか道 → さく → ふきぬけ
   if (!flipped(bot)) await go(bot, 7, 3, real);
   await go(bot, 11, 10, real);
@@ -203,7 +203,7 @@ test('通し（本当の 戦い）: 船着き場 → 川下り → ピラミッ�
   await ride(bot, 13, 8, real);
   await openChestNear(bot, chest3(17, 1), real);
   await examine(bot, 13, 1, real);
-  assert.ok(said(bot, '歌も、さかさに'));
+  assert.ok(said(bot, '歌も、逆さに'));
   await go(bot, 9, 1, real);
   assert.ok(flipped(bot));
   await go(bot, 13, 5, real);
@@ -252,7 +252,7 @@ test('通し（本当の 戦い）: 船着き場 → 川下り → ピラミッ�
   const r2 = await bossUntilWin(bot, C9C_BATTLE.trio2, enterRoom, { fought });
   assert.equal(r2.at(-1), 'win', `ヒックリカエール2号に 勝つ（${r2.join(',')}）`);
   console.log('# trio2 tries', r2.join(','));
-  for (const [f, t] of [[C9C.trio2, 'ア、アルゴルさま'], [C9C.note1, 'のこりの音は、ぼくがもらう']]) {
+  for (const [f, t] of [[C9C.trio2, 'ア、アルゴルさま'], [C9C.note1, '残りの音は、ぼくがもらう']]) {
     assert.ok(c.flags[f], f);
     assert.ok(said(bot, t), t);
   }
@@ -283,7 +283,7 @@ let SCRIPTS_ARMORER = () => [];
 const { SCRIPTS } = await import('../public/js/shared/data/story.js');
 SCRIPTS_ARMORER = (c) => SCRIPTS.c9b_armorer({ flag: (f) => !!c.flags[f], has: () => false });
 
-test('家族 2人: 向きは 人ごと（台を ふんだ 人だけ）・いっしょに ナゾカケと 戦って 勝つ・天井の 宝箱は さかさの 人が 取る', { timeout: 900000 }, async () => {
+test('家族 2人: 向きは 人ごと（台を ふんだ 人だけ）・一緒に ナゾカケと 戦って 勝つ・天井の 宝箱は 逆さの 人が 取る', { timeout: 900000 }, async () => {
   // ソラ（リーダー）・ミク（もう 1人の 家族）・パーティーに 入れた 家族の キャラ 2人
   const world = fixedWorld(9292);
   const ids = [];
@@ -311,10 +311,10 @@ test('家族 2人: 向きは 人ごと（台を ふんだ 人だけ）・いっ�
   assert.ok(flipped(B.bot) && !flipped(A.bot), '向きは 人ごと');
   const ceil = MAPS.c9c_p3.chests.find((x) => x.c9cSide === 'ceil');
   await examine(A.bot, ceil.x, ceil.y, o(B.bot));
-  assert.ok(said(A.bot, '手が、とどかない'));
+  assert.ok(said(A.bot, '手が、届かない'));
   await go(B.bot, ceil.x, ceil.y - 1, o(A.bot));
   await examine(B.bot, ceil.x, ceil.y, o(A.bot));
-  assert.ok(B.c.chests[ceil.id] || A.c.chests[ceil.id], 'さかさの ミクが 取った');
+  assert.ok(B.c.chests[ceil.id] || A.c.chests[ceil.id], '逆さの ミクが 取った');
   await tickN(world, 4);
   const snap = A.bot.msgs.filter((m) => m.t === 'snap' && m.map === C9C_MAP.p3).pop();
   assert.equal(snap.players.find((p) => p.sid === B.bot.s.id)?.fp, 1, 'ちがう 向きの 家族（画面で うすく）');
@@ -336,7 +336,7 @@ test('家族 2人: 向きは 人ごと（台を ふんだ 人だけ）・いっ�
   assert.ok(B.bot.battles.length >= 1, 'ミクも 戦った');
 });
 
-test('回線が 切れた 時: さかさの まま 切れて つなぎなおす → 同じ 場所・同じ 向き → そのまま ふきぬけで 上へ', { timeout: 300000 }, async () => {
+test('回線が 切れた 時: 逆さの まま 切れて つなぎなおす → 同じ 場所・同じ 向き → そのまま ふきぬけで 上へ', { timeout: 300000 }, async () => {
   const world = fixedWorld(9293, { offline: false, checkPassword: () => true });
   const A = await addPlayer(world, 'ソラ', 'c9_riddle');
   const B = await addPlayer(world, 'ミク', 'c9_riddle');

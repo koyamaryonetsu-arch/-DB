@@ -77,7 +77,7 @@ export const TACTICS = {
   // 第111回 A班: 新しい 作戦（第110回 まで の バッチリがんばれ と 同じ えらび方。強くする・弱くする 技を 多く 使う）
   variety: { name: 'いろいろやろうぜ', desc: '強くする技・弱くする技・ねむらせる技などもまぜて戦う。HP5わり以下で回復', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, support: 'many', buffs: true, debuffs: true },
   // 第96回 T班: 新しい 作戦（MP を 切らさない）
-  savemp: { name: 'MPせつやく', desc: '十分に効く技の中で、MPが少ない技を使う。回復の分のMPはのこす。ほかはバッチリと同じ', mode: 'savemp', healAt: 0.5, mpWeight: 0.04, support: 'few' },
+  savemp: { name: 'MPせつやく', desc: '十分に効く技の中で、MPが少ない技を使う。回復の分のMPは残す。ほかはバッチリと同じ', mode: 'savemp', healAt: 0.5, mpWeight: 0.04, support: 'few' },
   nomp: { name: 'じゅもんせつやく', desc: 'MPをほとんど使わない。強くする技などは使わない', mode: 'legacy', healAt: 0.4, mpWeight: 0.5, support: 'none' },
   // なかま だけ: じぶんで コマンドを えらぶ（オートの ときは バッチリがんばれ）
   manual: { name: 'めいれいさせろ', desc: '自分でコマンドを選ぶ（仲間だけ。オートの時はバッチリがんばれ）', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, support: 'few', manual: true },

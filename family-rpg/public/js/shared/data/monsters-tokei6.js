@@ -49,7 +49,7 @@ export const MONSTERS_TOKEI6 = {
     race: 'spirit', size: 's', flying: true, hit: 'bash', region: 6, art: 'warp_wisp', tint: { hueTo: 46, sat: 1.1, light: 1.05 },
     resist: { dark: 1.3, light: 0.7, bolt: 0.8, wind: 0.8, poison: 0.3, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['p6_kodai_dagger', 80] },
     actions: [{ w: 3, id: 'm6z_ss_tick' }, { w: 2, id: 'm6z_ss_rain', cond: 'notRecent:m6z_ss_rain' }, { w: 1, id: 'm6z_ss_haste', cond: 'notRecent:m6z_ss_haste' }, { w: 1, id: 'attack' }],
-    desc: '時計の秒針から生まれた精。チクタクと、目にもとまらぬ速さで、針でつついてくる。闇がよく効く。',
+    desc: '時計の秒針から生まれた精。チクタクと、目にも止まらぬ速さで、針でつついてくる。闇がよく効く。',
   },
   // 大時計の番人: むねに 大きな 文字ばんの ある、からくりの 大男。めったに 姿を 見せない
   clock_golem: {
@@ -57,7 +57,7 @@ export const MONSTERS_TOKEI6 = {
     race: 'material', size: 'l', hit: 'bash', region: 6,
     resist: { bolt: 1.3, fire: 0.7, ice: 0.8, wind: 0.7, dark: 0.8, poison: 0, sleep: 0.2, confuse: 0.2, paralyze: 0.3 }, drops: { common: ['jou_herb', 10], rare: ['p6_kodai_shield', 80] },
     actions: [{ w: 3, id: 'm6z_cg_pound' }, { w: 2, id: 'm6z_cg_alarm', cond: 'notRecent:m6z_cg_alarm' }, { w: 1, id: 'm6z_cg_guard', cond: 'notRecent:m6z_cg_guard' }, { w: 2, id: 'attack' }],
-    desc: 'むねに大きな文字ばんのある、からくりの大男。時計塔の心臓を、ずっと守ってきた。めったに姿を見せない。雷がよく効く。',
+    desc: '胸に大きな文字ばんのある、からくりの大男。時計塔の心臓を、ずっと守ってきた。めったに姿を見せない。雷がよく効く。',
   },
   // ぜんまい草: くるくる まいた わか葉（ぜんまい）の 草の 魔物。わか葉を ばねの ように のばす
   zenmai_fern: {
@@ -65,7 +65,7 @@ export const MONSTERS_TOKEI6 = {
     race: 'plant', size: 'm', hit: 'bash', region: 6,
     resist: { fire: 1.4, ice: 0.9, wind: 0.8, bolt: 0.8, poison: 0.3, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['p6_kodai_whip', 80] },
     actions: [{ w: 3, id: 'm6z_zf_whip' }, { w: 2, id: 'm6z_zf_spring', cond: 'notRecent:m6z_zf_spring' }, { w: 2, id: 'm6z_zf_spore', cond: 'notRecent:m6z_zf_spore' }, { w: 1, id: 'attack' }],
-    desc: 'くるくるまいた若葉の草。まいた若葉を、ばねのようにびよーんとのばしてたたく。ほうしでねむらせる。炎がよく効く。',
+    desc: 'くるくるまいた若葉の草。まいた若葉を、ばねのようにびよーんと伸ばしてたたく。ほうしでねむらせる。炎がよく効く。',
   },
   // ねじまき小あくま: せなかに ねじまきの かぎが ささった 小さな あくま（小あくまの 絵の 色がえ）
   wind_devil: {
@@ -82,7 +82,7 @@ export const MONSTERS_TOKEI6 = {
     revive: { hp: 0.3, not: ['fire', 'light'] },
     resist: { light: 1.35, fire: 1.2, dark: 0.4, bolt: 1.0, poison: 0, sleep: 0, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['p6_kodai_sword', 80] },
     actions: [{ w: 3, id: 'm6z_cb_slash' }, { w: 2, id: 'm6z_cb_rattle', cond: 'notRecent:m6z_cb_rattle' }, { w: 2, id: 'attack' }],
-    desc: '歯車とばねでうごく、ほねの兵。たおしても、1回だけカタカタとくみ上がって起き上がる。炎か光でとどめをさそう。',
+    desc: '歯車とばねでうごく、骨の兵。倒しても、1回だけカタカタとくみ上がって起き上がる。炎か光でとどめをさそう。',
   },
 
   // ── 10階: 影の時計師ゼンマイ（ボス。Lv68。2だん）──
@@ -118,7 +118,7 @@ export const MONSTERS_TOKEI6 = {
       { hpBelow: 0.5, msg: ['ゼンマイ「…よかろう。時計塔の心臓を、動かしてやる…！」', '文字ばんの針が、ギリ…ギリ…と動き出した！'], addActions: [{ w: 2, id: 'm6z_zm_twin', cond: 'notRecent:m6z_zm_twin' }] },
       { hpBelow: 0.2, msg: ['ゼンマイのぜんまいが、のびきり始めた…！', '守りが弱くなった！'], debuff: { def: 0.8 } },
     ],
-    desc: '影の時計師。止まった時計塔のあるじ。家来たちの力を、順番に使ってくる。本気になると、文字ばんの針が動くたびに進み、12時で「時の大ほうかい」。まわりの歯車を弱点でこわすと、針がもどる。',
+    desc: '影の時計師。止まった時計塔のあるじ。家来たちの力を、順番に使ってくる。本気になると、文字ばんの針が動くたびに進み、12時で「時の大ほうかい」。周りの歯車を弱点でこわすと、針がもどる。',
   },
 };
 
@@ -138,16 +138,16 @@ const SPAR = (lv, hp, str, def, agi, extra) => ({
 });
 export const TOKEI6_HIDDEN = {
   // ゼンマイの まわりの 歯車（2だんめ。弱点 ちがいの 3つ）
-  [ZEN_GEARS.ice]: { ...GEAR('炎の歯車', 'ice', 8, 1.05), desc: 'ゼンマイのまわりで回る、赤い歯車。氷でしかこわれにくい。' },
-  [ZEN_GEARS.bolt]: { ...GEAR('水の歯車', 'bolt', 205, 1.0), desc: 'ゼンマイのまわりで回る、青い歯車。雷でしかこわれにくい。' },
-  [ZEN_GEARS.light]: { ...GEAR('影の歯車', 'light', 285, 0.8), desc: 'ゼンマイのまわりで回る、むらさきの歯車。光でしかこわれにくい。' },
+  [ZEN_GEARS.ice]: { ...GEAR('炎の歯車', 'ice', 8, 1.05), desc: 'ゼンマイの周りで回る、赤い歯車。氷でしかこわれにくい。' },
+  [ZEN_GEARS.bolt]: { ...GEAR('水の歯車', 'bolt', 205, 1.0), desc: 'ゼンマイの周りで回る、青い歯車。雷でしかこわれにくい。' },
+  [ZEN_GEARS.light]: { ...GEAR('影の歯車', 'light', 285, 0.8), desc: 'ゼンマイの周りで回る、むらさきの歯車。光でしかこわれにくい。' },
   // リオンの けいこ（1人で 戦う。だんだん 強く なる）
   rion_spar1: SPAR(64, 3000, 320, 180, 140, {
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm6s_rn_slash' }, { w: 1, id: 'm6s_rn_guard', cond: 'notRecent:m6s_rn_guard' }],
   }),
   rion_spar2: SPAR(68, 4400, 390, 200, 158, {
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm6s_rn_slash' }, { w: 2, id: 'm6s_rn_crest', cond: 'notRecent:m6s_rn_crest' }, { w: 1, id: 'm6s_rn_guard', cond: 'notRecent:m6s_rn_guard' }],
-    phases: [{ hpBelow: 0.4, msg: ['リオン「まだまだ…！」', 'リオンの剣に、光がやどった！攻撃力が上がった！'], buff: { atk: 1.12 } }],
+    phases: [{ hpBelow: 0.4, msg: ['リオン「まだまだ…！」', 'リオンの剣に、光が宿った！攻撃力が上がった！'], buff: { atk: 1.12 } }],
   }),
   rion_spar3: SPAR(72, 5800, 425, 215, 172, {
     actions: [
@@ -188,7 +188,7 @@ export function addTokei6Hidden(table) {
       hp: Math.round(m.hp * K.hp), str: Math.round(m.str * K.str), mag: Math.round((m.mag || 0) * K.mag), def: Math.round(m.def * K.def),
       exp: Math.round(m.exp * K.exp), gold: 0, drops: {},
       art: m.art || base, tint: PH_TINT, base,
-      desc: `止まった時の間にあらわれる、${m.name}のまぼろし。もとのすがたより、ずっと強い。しかけは、もとのまま。`,
+      desc: `止まった時の間に現れる、${m.name}のまぼろし。もとの姿より、ずっと強い。しかけは、もとのまま。`,
     });
   }
 }

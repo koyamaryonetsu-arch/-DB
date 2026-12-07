@@ -52,7 +52,7 @@ export const STAR_RATE = 0.025;
 export const STAR_MAX = 1600;
 // となりの 星
 export const NEIGHBORS = { [C11A_HEAD]: [C11A_CHEST], [C11A_CHEST]: [C11A_HEAD, C11A_TAIL], [C11A_TAIL]: [C11A_CHEST] };
-export const ROLE_NAME = { head: 'あたま', chest: 'むね', tail: 'しっぽ' };
+export const ROLE_NAME = { head: '頭', chest: '胸', tail: 'しっぽ' };
 
 const post = (ev) => (ev.postLines = ev.postLines || []);
 const prim = (a) => (a?.effect?.type === 'multi' ? a.effect.parts?.[0] || {} : a?.effect || {});
@@ -144,8 +144,8 @@ function setupBeast(b, stars, lines) {
   // 第110回 M班: よみがえらない 形（revive 0）では「そろえて たおす」の 話を しない
   const rv = c11aConf(C11A_HEAD, b).revive > 0;
   lines.push(
-    '夜空の星座が、光の線でつながって…大きなけもののすがたになって、下りてきた！',
-    rv ? '（3つの星が、光の線でつながっている…。1つだけたおしても、大丈夫かな…？）' : '（あたま・むね・しっぽの、3つの星だ！あたまが、うなったら、かみつきに気をつけよう）',
+    '夜空の星座が、光の線でつながって…大きなけものの姿になって、下りてきた！',
+    rv ? '（3つの星が、光の線でつながっている…。1つだけたおしても、大丈夫かな…？）' : '（頭・胸・しっぽの、3つの星だ！頭が、うなったら、かみつきに気をつけよう）',
   );
 }
 
@@ -201,7 +201,7 @@ export function c11GlowStar(b, ev) {
   if (!(dmg > 0) || !t.alive) return null;
   t.hp = Math.max(0, t.hp - dmg);
   const lines = post(ev);
-  lines.push(`スピカの「流れ星」！小さな星が、${t.name}にふりそそいだ！${t.name}に${dmg}のダメージ！`);
+  lines.push(`スピカの「流れ星」！小さな星が、${t.name}に降り注いだ！${t.name}に${dmg}のダメージ！`);
   ev.results = ev.results || [];
   ev.results.push({ id: t.id, dmg, element: 'light' });
   ev.upd.push(t);
@@ -278,7 +278,7 @@ function beastAfter(b, c, ev) {
     if (s.left === 1) {
       if (nb.length) {
         st.warns++;
-        post(ev).push(`星が、また光りはじめた…。（${e.name}が、もうすぐよみがえる！のこりの星も、早くたおそう！）`);
+        post(ev).push(`星が、また光りはじめた…。（${e.name}が、もうすぐよみがえる！残りの星も、早くたおそう！）`);
         ev.c11aWarn = { id: e.id };
         ev.warn = true;
       }
@@ -287,7 +287,7 @@ function beastAfter(b, c, ev) {
     if (s.left > 0) continue;
     if (!nb.length) {
       st.stayDead++;
-      post(ev).push(`${e.name}は、となりの星の光がとどかず、もう光らない。`);
+      post(ev).push(`${e.name}は、となりの星の光が届かず、もう光らない。`);
       continue;
     }
     revive(b, e, ev);
@@ -311,7 +311,7 @@ function revive(b, e, ev) {
   // 経験値は 1回ぶんだけ（よみがえった 星を また たおしても ふえない）
   const i = b.killed.lastIndexOf(e.species);
   if (i >= 0) b.killed.splice(i, 1);
-  post(ev).push(`となりの星から光がながれこんで…${e.name}が、よみがえった！（3つの星を、そろえてたおそう！）`);
+  post(ev).push(`となりの星から光が流れ込んで…${e.name}が、よみがえった！（3つの星を、そろえてたおそう！）`);
   if (cf.reviveUp) post(ev).push('けものの光が、少し強くなった…！');
   ev.c11aRevive = { id: e.id, hp: e.hp };
   ev.warn = true;
@@ -495,7 +495,7 @@ function beastTurn(b, c, ev, stuck) {
   s.roarReady = true;
   s.aim = t.id;
   st.roars++;
-  ev.lines.push(`${c.name}が、ぐるるる…とうなって、${t.name}をにらんだ！`, `（次に、${t.name}へ大きなかみつきが来る！${t.name}は「防御」でそなえよう！）`);
+  ev.lines.push(`${c.name}が、ぐるるる…とうなって、${t.name}をにらんだ！`, `（次に、${t.name}へ大きなかみつきが来る！${t.name}は「防御」で備えよう！）`);
   ev.c11aRoar = { id: c.id, aim: t.id };
   ev.warn = true;
   ev.upd.push(c);
@@ -540,7 +540,7 @@ function pirateTurn(b, c, ev, stuck) {
   if (!t) return;
   st.anchorReady = true;
   st.anchorAim = t.id;
-  ev.lines.push(`${CAPTAIN_SHORT}が、片手のいかりを、ぐるぐるまわしはじめた…！ねらいは、${t.name}だ！`, `（次に「いかりなげ」が来る！${t.name}は「防御」でふせげる！）`);
+  ev.lines.push(`${CAPTAIN_SHORT}が、片手のいかりを、ぐるぐるまわしはじめた…！ねらいは、${t.name}だ！`, `（次に「いかりなげ」が来る！${t.name}は「防御」で防げる！）`);
   ev.c11aAnchorUp = { id: c.id, aim: t.id };
   ev.warn = true;
 }
@@ -570,7 +570,7 @@ export function c11aEffect(b, c, a, eff, ev) {
       return true;
     }
     case 'c11aBrag': {
-      ev.lines.push(`${CAPTAIN_SHORT}は、むねをはって、いばっている。`);
+      ev.lines.push(`${CAPTAIN_SHORT}は、胸をはって、いばっている。`);
       ev.c11aBrag = { id: c.id };
       return true;
     }
@@ -601,7 +601,7 @@ function mend(b, c, ev) {
   const cf = c11aConf(c.species, b);
   const mates = starsOf(b).filter((e) => e.alive && e.hp < e.maxHp);
   if (!mates.length) {
-    ev.lines.push('しかし、どの星も、きずついていなかった。');
+    ev.lines.push('しかし、どの星も、傷ついていなかった。');
     return;
   }
   st.mends++;
@@ -646,7 +646,7 @@ function throwClock(b, c, ev, inline = false) {
   const mine = st.clocks.filter((k) => k.holder === 'cap').sort((x, y) => (x.wound ? x.n : 99) - (y.wound ? y.n : 99));
   const k = mine[0];
   if (!k) {
-    ev.lines.push(`${CAPTAIN_SHORT}は、あたりをきょろきょろ見回した。`);
+    ev.lines.push(`${CAPTAIN_SHORT}は、辺りをきょろきょろ見回した。`);
     return;
   }
   const t0 = b.get(k.aim);
@@ -686,7 +686,7 @@ function anchor(b, c, ev) {
   b.physHit(c, t, { mult: cf.anchor.mult, acc: 9 }, ev, 'phys');
   if (t.alive && !t.ready && !t.queued) {
     t.atb = Math.min(t.atb || 0, cf.anchor.atb);
-    post(ev).push(`${t.name}は、いかりのくさりにからまって、動きがおくれた！`);
+    post(ev).push(`${t.name}は、いかりのくさりにからまって、動きが遅れた！`);
   }
   ev.c11aAnchor = { id: c.id, to: t.id, guard: false };
   ev.warn = true;
@@ -709,7 +709,7 @@ export function c11aDamage(b, c, t, dmg, info, ev) {
       dmg = Math.max(1, Math.round(dmg * k));
       if (ev && !ev.c11aLink) {
         ev.c11aLink = true;
-        post(ev).push(`（消えた星から、光の線がのびて、${t.name}をまもっている…！）`);
+        post(ev).push(`（消えた星から、光の線が伸びて、${t.name}を守っている…！）`);
       }
     }
     return dmg;
@@ -720,7 +720,7 @@ export function c11aDamage(b, c, t, dmg, info, ev) {
   dmg = Math.max(1, Math.round(dmg * (st.dizzy > 0 ? cf.bite.dizzyK : cf.hard)));
   if (ev && !(st.dizzy > 0) && cf.hard < 1 && !ev.c11aHard) {
     ev.c11aHard = true;
-    post(ev).push(`（${CAPTAIN_SHORT}は、ぶあついコートで、こうげきをはじいた…！）`);
+    post(ev).push(`（${CAPTAIN_SHORT}は、ぶあついコートで、攻撃をはじいた…！）`);
   }
   // 船長は たおれない（HP 1 で 止まる → サメに 追われて にげる）
   if (dmg >= t.hp) {
@@ -739,9 +739,9 @@ function bossDown(b, c, ev) {
   if (ev) {
     post(ev).push(
       `${CAPTAIN_SHORT}「ま、まいった…！もう、時計はこりごりだ…！」`,
-      `チク、タク、チク、タク…。${SHARK_NAME}が、大きな口をあけて、${CAPTAIN_SHORT}めがけておよいできた！`,
-      `${CAPTAIN_SHORT}「ひ、ひえぇぇ〜っ！おぼえてろーっ！」`,
-      `${CAPTAIN_SHORT}は、${SHARK_NAME}に追われて、星の海のむこうへ、にげていった…。`,
+      `チク、タク、チク、タク…。${SHARK_NAME}が、大きな口を開けて、${CAPTAIN_SHORT}めがけておよいできた！`,
+      `${CAPTAIN_SHORT}「ひ、ひえぇぇ〜っ！覚えてろーっ！」`,
+      `${CAPTAIN_SHORT}は、${SHARK_NAME}に追われて、星の海の向こうへ、にげていった…。`,
     );
     ev.c11aDown = { id: c.id };
     ev.upd.push(c);

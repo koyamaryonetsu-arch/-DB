@@ -212,7 +212,7 @@ export function insText(ins) {
 // レシピの 文（「薬草＋薬草 → 上薬草」）
 export function recipeText(id) {
   const r = RECIPE_BY_ID[id];
-  if (!r) return id === MERGE_RECIPE ? '同じ武具＋同じ武具 → きたえられる回数が1ふえる' : '';
+  if (!r) return id === MERGE_RECIPE ? '同じ武具＋同じ武具 → きたえられる回数が1増える' : '';
   return `${insText(r.ins)} → ${ITEMS[r.out]?.name || r.out}`;
 }
 

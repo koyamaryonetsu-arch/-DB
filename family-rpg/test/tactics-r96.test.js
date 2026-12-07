@@ -39,7 +39,7 @@ const pick = (o, n = 20) => {
   return cnt;
 };
 
-test('作戦の 一覧: キーと 名前は 前の まま・新しい MPせつやく・せつめいは 漢字の きまり', () => {
+test('作戦の 一覧: キーと 名前は 前の まま・新しい MPせつやく・せつめいは 漢字の 決まり', () => {
   // 第111回 A班: いろいろやろうぜ（variety）を 足した（前の キーは そのまま）
   assert.deepEqual(Object.keys(TACTICS), ['balanced', 'aggressive', 'heal', 'variety', 'savemp', 'nomp', 'manual']);
   assert.equal(TACTICS.variety.name, 'いろいろやろうぜ');
@@ -74,7 +74,7 @@ test('ガンガンいこうぜ: 一番 強い 技（中くらいの 技を 使�
   assert.equal(boss.merazoma, 40, JSON.stringify(boss));
 });
 
-test('ガンガンいこうぜ: 回復しない・攻撃だけ（HP が 少なくても）・すい取る 攻撃は えらべる', () => {
+test('ガンガンいこうぜ: 回復しない・攻撃だけ（HP が 少なくても）・すい取る 攻撃は 選べる', () => {
   const rev = Object.keys(ABILITIES).find((id) => ABILITIES[id].effect?.type === 'revive' && ABILITIES[id].target === 'deadAlly' && !ABILITIES[id].hidden && (ABILITIES[id].mp || 0) <= 20);
   for (const r of [0.4, 0.1, 0.02]) {
     const got = pick({ tac: 'aggressive', abilities: ['merazoma', 'behoimi', 'behomara', rev], mates: ['god_hand'], prep: (b, c) => { c.hp = Math.max(1, Math.floor(c.maxHp * r)); const m = b.allies[1]; m.hp = 0; m.alive = false; } });
@@ -106,7 +106,7 @@ test('ガンガンいこうぜ: MP が 足りなく なったら、使える 中
 // 第111回 A班（家族の 声「バッチリは 補助の 技ばかりで 戦いに ならない」）: バッチリがんばれ の 補助は 少なめ
 //   （ボス戦で 大事な 物だけ、切れて いる 時に。ふつうの 敵には 使わない）。前の えらび方は いろいろやろうぜ（下の テスト）
 const kindOf = (cmd) => (cmd.type === 'ability' ? prim(ABILITIES[cmd.id]).type : cmd.type);
-test('バッチリがんばれ: 弱点の 技・HP 5わりで 回復・補助は ボス戦で 大事な 物だけ（切れて いる 時）・ふつうの 敵には 使わない', () => {
+test('バッチリがんばれ: 弱点の 技・HP 5わりで 回復・補助は ボス戦で 大事な 物だけ（切れて いる 時）・普通の 敵には 使わない', () => {
   const weak = pick({ tac: 'balanced', abilities: ['merami', 'hyadaruko'], resist: { fire: 0.5, ice: 2 } });
   assert.equal(weak.hyadaruko, 20, JSON.stringify(weak));
   const AB = ['merazoma', 'rukani', 'baikiruto', 'piorimu'];
@@ -116,7 +116,7 @@ test('バッチリがんばれ: 弱点の 技・HP 5わりで 回復・補助は
     const { b, c } = mk({ tac: 'balanced', abilities: AB, mates: ['god_hand'], seed: s });
     if (['buff', 'debuff'].includes(kindOf(decideAlly(b, c)))) fieldSup++;
   }
-  assert.equal(fieldSup, 0, 'ふつうの 強い 敵');
+  assert.equal(fieldSup, 0, '普通の 強い 敵');
   // ボス戦: 切れて いる 時は 攻撃の 強化（いちばん 強い 攻め手）・ボスを 弱く する 技（守り）。すばやさの 強化（ピオリム）は 使わない
   const got = { buff: 0, debuff: 0, piorimu: 0, all: 0 };
   let pumpT = null;
@@ -211,7 +211,7 @@ test('いろいろやろうぜ: 前の バッチリと 同じ（強い 敵には
 });
 
 // 第106回（家族の 声「命大事に。の作戦はHPが9割以下になったら回復する」）: 8わり → 9わり
-test('命大事に: HP 9わり いかで 回復を 先に・2人 以上は 全体の 回復・たおれた 仲間は 生き返らせる', () => {
+test('命大事に: HP 9わり いかで 回復を 先に・2人 以上は 全体の 回復・倒れた 仲間は 生き返らせる', () => {
   assert.equal(TACTICS.heal.healAt, 0.9);
   assert.ok(TACTICS.heal.desc.includes('9わり'), TACTICS.heal.desc);
   const ab = ['merazoma', 'behoimi', 'behomara', 'zaoraru_x'].filter((id) => ABILITIES[id]);
@@ -314,7 +314,7 @@ test('MPせつやく: 強さが 近い 時は MP の 少ない 技・はっき�
   if (phys.dmg * phys.hit >= spell * 0.75) assert.equal(gh.attack, 20, JSON.stringify(gh));
 }));
 
-test('MPせつやく: それで 敵を たおしきれる 時は MP の 多い 技・MP が 少ない 時は のこす', () => withTestSpells(() => {
+test('MPせつやく: それで 敵を 倒しきれる 時は MP の 多い 技・MP が 少ない 時は 残す', () => withTestSpells(() => {
   const o = { tac: 'savemp', job: 'daikenja' };
   const lo = dmgOf(o, T_LO), hi = dmgOf(o, T_HI);
   // のこりの HP が 2つの 技の 間: MP 20 の 技で たおしきる
@@ -332,7 +332,7 @@ test('MPせつやく: それで 敵を たおしきれる 時は MP の 多い �
   assert.ok(SAVEMP.enough >= 0.6 && SAVEMP.enough <= 0.8 && SAVEMP.easyEnough <= SAVEMP.enough);
 }));
 
-test('MPせつやく: 長い 戦い（ボス）でも はじめに 使い切らず、最後まで 回復が できる', () => {
+test('MPせつやく: 長い 戦い（ボス）でも 初めに 使い切らず、最後まで 回復が できる', () => {
   const run = (tac) => {
     const lv = 60;
     const party = ['high_priest', 'daikenja', 'god_hand', 'hero'].map((j, i) => jobChar(j, lv, 7, `p${i}`));
@@ -362,14 +362,14 @@ test('MPせつやく: 長い 戦い（ボス）でも はじめに 使い切ら�
   assert.ok(s.mp >= s.heal, `最後まで 回復の MP（${s.mp}）`);
 });
 
-test('MPせつやく: ボスでは のこりの MP を 戦いの 長さに ならす（敵の HP が 多い 間は 多めに のこす）', () => {
+test('MPせつやく: ボスでは 残りの MP を 戦いの 長さに ならす（敵の HP が 多い 間は 多めに 残す）', () => {
   const { b, c } = mk({ job: 'daikenja', tac: 'savemp', boss: true });
   const full = saveFloor(b, c);
   b.enemies[0].hp = Math.round(b.enemies[0].maxHp * 0.2);
   b._fightW = null;
   const late = saveFloor(b, c);
   assert.ok(full > late && late >= mpReserve(c) - 1e-9, `${full.toFixed(0)} > ${late.toFixed(0)} ≧ ${mpReserve(c).toFixed(0)}`);
-  assert.ok(full < c.maxMp, 'はじめから 少しは 使える');
+  assert.ok(full < c.maxMp, '初めから 少しは 使える');
 });
 
 test('知らない 作戦の キー・古い セーブ: こわれずに バッチリがんばれ（引っ越しコードも そのまま）', () => {
@@ -396,7 +396,7 @@ test('知らない 作戦の キー・古い セーブ: こわれずに バッ�
   assert.equal(r.char.companions[0].char.tactics, 'savemp');
 });
 
-test('1回の 行動を きめる 計算は 重くない（2ミリ秒 いない）', () => {
+test('1回の 行動を 決める 計算は 重くない（2ミリ秒 いない）', () => {
   for (const tac of ['balanced', 'aggressive', 'heal', 'savemp']) {
     const { b, c } = mk({ tac, boss: true, mates: ['god_hand', 'high_priest', 'hero'], enemies: ['rockman', 'rockman', 'rockman', 'rockman'] });
     for (let i = 0; i < 50; i++) decideAlly(b, c);
@@ -414,7 +414,7 @@ test('1回の 行動を きめる 計算は 重くない（2ミリ秒 いない�
 
 // 第111回 A班（家族の 声「ふつうの 敵と ボスで ふるまいが ちがいすぎる」）: しくみの ある ボスで みんな オートでも 作戦は そのまま
 //   （第96回 T班 第2便の「どの 作戦でも 前の バッチリ」は やめた）
-test('しくみの ある ボスで みんな オートでも 作戦は かわらない（ボスでも ふつうの 敵でも 同じ）', () => {
+test('しくみの ある ボスで みんな オートでも 作戦は 変わらない（ボスでも 普通の 敵でも 同じ）', () => {
   const me = { side: 'ally', tactics: 'aggressive' };
   const auto = { kind: 'player', alive: true, controller: 's1', auto: true };
   const human = { kind: 'player', alive: true, controller: 's1', auto: false };

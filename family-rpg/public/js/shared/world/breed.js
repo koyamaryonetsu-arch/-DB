@@ -117,7 +117,7 @@ export function breedMonsters(world, s, { a, b, child, inherit, name, color } = 
   // 素材配合: ボスの 品が ふくろに ある か（配合すると なくなる）
   // 第44回: ふしぎないでんし（ミュウ）は 大事な物（c.keyItems）
   const keyItem = !!pv.item && ITEMS[pv.item]?.type === 'key';
-  if (pv.item && (keyItem ? !hasKeyItem(c, pv.item) : itemCount(c, pv.item) < 1)) return { ok: false, reason: `${pv.itemName}がふくろにない` };
+  if (pv.item && (keyItem ? !hasKeyItem(c, pv.item) : itemCount(c, pv.item) < 1)) return { ok: false, reason: `${pv.itemName}が袋にない` };
   const A = breedEntry(c, a), B = breedEntry(c, b);
   // あずかり中の 親から 生まれた 子は あずかり所に 入る（仲間の 親の ぶん 1つ あく。第43回 C）
   const fromStore = !!(storedOf(c, a) || storedOf(c, b));

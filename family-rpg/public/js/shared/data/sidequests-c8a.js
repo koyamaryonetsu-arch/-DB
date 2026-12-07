@@ -28,14 +28,14 @@ export function letterReward8(k) {
 const ASK = {
   1: {
     who: '騎士の見習い',
-    hello: ['あ、紋章の人！カリム先輩と、いっしょなんですね。', 'ぼく、いつか、先輩みたいな騎士になりたくて…。\n千年先の騎士に、手紙を書いたんです。', 'この訓練場に、うめておきたいんですけど…\nいっしょに、うめてくれませんか？'],
+    hello: ['あ、紋章の人！カリム先輩と、一緒なんですね。', 'ぼく、いつか、先輩みたいな騎士になりたくて…。\n千年先の騎士に、手紙を書いたんです。', 'この訓練場に、埋めておきたいんですけど…\n一緒に、埋めてくれませんか？'],
     thanks: '千年先の騎士も、たてのけいこ、してるかなあ。',
-    letter: ['「千年先の、この場所でけいこをする人へ。」', '「たてを持つ手が、ふるえる日もあると思う。\nでも、うしろに守りたい人がいれば、足は、ちゃんと前に出るよ。」', '「…って、カリム先輩が言ってた。――騎士の見習いより」'],
+    letter: ['「千年先の、この場所でけいこをする人へ。」', '「たてを持つ手が、ふるえる日もあると思う。\nでも、後ろに守りたい人がいれば、足は、ちゃんと前に出るよ。」', '「…って、カリム先輩が言ってた。――騎士の見習いより」'],
     now: '…ここは、今の王都サファラの闘技場の前。\n千年たった今も、強くなりたい人たちが、毎日、あせを流している。',
   },
   2: {
     who: '王家の森の番人',
-    hello: ['やあ、旅の人。', 'わしは、この王家の森の番人じゃ。\nこの森の木は、王国が生まれた日に、初めの王様が植えたものなのじゃよ。', '千年先も、この森は、ここにあるかのう。\n先の世の人へ、手紙をのこしたい。手伝ってくださるか？'],
+    hello: ['やあ、旅の人。', 'わしは、この王家の森の番人じゃ。\nこの森の木は、王国が生まれた日に、初めの王様が植えたものなのじゃよ。', '千年先も、この森は、ここにあるかのう。\n先の世の人へ、手紙を残したい。手伝ってくださるか？'],
     thanks: '千年先も、木陰で、だれかが休んでおるといいのう。',
     letter: ['「千年先の、この場所に来た人へ。」', '「ここには、王家の森があった。\n木の実が、たくさんなって、鳥が、いつも歌っていた。」', '「森がなくなっても、ここが、だれかの休む場所でありますように。\n――王家の森の番人より」'],
     now: '…ここは、今の王家のピラミッドの前の広場。\n森は、もうないけれど、旅の人たちが、オベリスクのかげで、一休みしている。',
@@ -47,10 +47,10 @@ function askSteps(x, k, base) {
   if (!x.flag(C8.kingdom)) return base ? base(x) : S(A.who, 'こんにちは！');
   if (x.flag(LETTER8.found(k))) return S(A.who, '…ふしぎだなあ。', 'ずっと先の人が、手紙を読んでくれた気がするんです。\n…ありがとう！');
   if (x.flag(LETTER8.bury(k))) return S(A.who, 'いっしょにうめてくれて、ありがとう！', A.thanks);
-  if (x.flag(LETTER8.start(k))) return S(A.who, `${LETTER8_PLACES[k]}の、うめる場所へ、いっしょに行こう！`, '（地図のしるしの所）');
+  if (x.flag(LETTER8.start(k))) return S(A.who, `${LETTER8_PLACES[k]}の、埋める場所へ、一緒に行こう！`, '（地図のしるしの所）');
   return [
     ...S(A.who, ...A.hello),
-    ['choice', 'いっしょに手紙をうめる？', ['いっしょに行く', 'あとで'], [
+    ['choice', '一緒に手紙を埋める？', ['一緒に行く', 'あとで'], [
       [...S(A.who, 'ほんとう！？\nありがとう！'), ...N('{name}も、手紙のすみに、一言書き添えた。\n「千年先の、この場所で、また会おう」'), ['flag', LETTER8.start(k)], ['sync']],
       [...S(A.who, 'そっか…。\n気がむいたら、声をかけてね。')],
     ]],
@@ -61,12 +61,12 @@ function burySteps(x, k) {
   if (!x.flag(LETTER8.start(k)) || x.flag(LETTER8.bury(k))) return [];
   return [
     ...N('やわらかい土だ。', 'ここなら、ずっと先まで、だれにも掘り返されなさそうだ。'),
-    ['choice', '時をこえる手紙をうめる？', ['うめる', 'やめる'], [
+    ['choice', '時を越える手紙を埋める？', ['うめる', 'やめる'], [
       [
         ['sfx', 'step'], ['fade', 'out'], ['wait', 500], ['fade', 'in'],
-        ...N(`{name}は、${A.who}といっしょに、手紙を石のつつに入れて、土の中にうめた…。`),
+        ...N(`{name}は、${A.who}と一緒に、手紙を石のつつに入れて、土の中に埋めた…。`),
         ['sfx', 'sparkle'],
-        ...S('トキネの声', '（手紙の中の言葉は、千年のあいだ、時の流れに守られるわ。\n…今の時代の、同じ場所で、探してみて）'),
+        ...S('トキネの声', '（手紙の中の言葉は、千年の間、時の流れに守られるわ。\n…今の時代の、同じ場所で、探してみて）'),
         ['flag', LETTER8.bury(k)], ['sync'],
       ],
       [],
@@ -84,14 +84,14 @@ function digSteps(x, k) {
     ['choice', 'ほってみる？', ['ほる', 'やめる'], [
       [
         ['sfx', 'step'], ['shake'],
-        ...N('ザクッ、ザクッ…。', '砂の中から、古い石のつつが出てきた！\n千年前に、いっしょにうめた、時をこえる手紙だ…！'),
+        ...N('ザクッ、ザクッ…。', '砂の中から、古い石のつつが出てきた！\n千年前に、一緒に埋めた、時を越える手紙だ…！'),
         ['sfx', 'sparkle'], ['flash'],
         ...N(...A.letter),
         ...N(A.now),
-        ...N('つつのそこに、千年分の時の光をすった品が、いっしょに入っていた！'),
+        ...N('つつのそこに、千年分の時の光をすった品が、一緒に入っていた！'),
         ...reward.map(([id, n]) => ['item', id, n]),
         ['flag', LETTER8.found(k)], ['sync'],
-        ...(left ? N(`（緑の王国のまわりの、寄り道の手紙は、あと${left}通）`) : N('（緑の王国のまわりの、寄り道の時をこえる手紙を、全部見つけた！）')),
+        ...(left ? N(`（緑の王国の周りの、寄り道の手紙は、あと${left}通）`) : N('（緑の王国の周りの、寄り道の時を越える手紙を、全部見つけた！）')),
       ],
       [],
     ]],
@@ -99,15 +99,15 @@ function digSteps(x, k) {
 }
 
 // ───── クエストの 画面・地図の しるし・「はなす」の ヒント（sidequests-c7.js の c7SubQuests から）─────
-export const letterName8 = (k) => `時をこえる手紙（${LETTER8_PLACES[k]}）`;
+export const letterName8 = (k) => `時を越える手紙（${LETTER8_PLACES[k]}）`;
 export const C8A_SIDE_QUESTS = LETTER8_SIDE.map((k) => ({ id: `c8al${k}`, name: letterName8(k), done: LETTER8.found(k) }));
 export function c8aSubQuests(c, f) {
   const out = [];
   if (!f(C8.kingdom)) return out;
   for (const k of LETTER8_SIDE) {
     if (!f(LETTER8.start(k)) || f(LETTER8.found(k))) continue;
-    if (!f(LETTER8.bury(k))) out.push({ name: letterName8(k), who: LETTER8_ASKERS[k], find: `c8a_bury_${k}`, ready: false, text: `千年前の${LETTER8_PLACES[k]}で、いっしょにうめよう`, hint: `千年前の${LETTER8_PLACES[k]}で、手紙をうめる場所は、地図のしるしの所。` });
-    else out.push({ name: letterName8(k), who: `c8a_dig_${k}`, ready: true, text: `今の時代の${LETTER8_NOW_PLACES[k]}で、手紙をさがそう`, hint: `千年前にうめた手紙。今の時代の、同じ場所（${LETTER8_NOW_PLACES[k]}）をほってみよう。` });
+    if (!f(LETTER8.bury(k))) out.push({ name: letterName8(k), who: LETTER8_ASKERS[k], find: `c8a_bury_${k}`, ready: false, text: `千年前の${LETTER8_PLACES[k]}で、一緒に埋めよう`, hint: `千年前の${LETTER8_PLACES[k]}で、手紙を埋める場所は、地図のしるしの所。` });
+    else out.push({ name: letterName8(k), who: `c8a_dig_${k}`, ready: true, text: `今の時代の${LETTER8_NOW_PLACES[k]}で、手紙を探そう`, hint: `千年前に埋めた手紙。今の時代の、同じ場所（${LETTER8_NOW_PLACES[k]}）をほってみよう。` });
   }
   return out;
 }

@@ -23,7 +23,7 @@ export function r66aMonPal(b, c, a, cmd, ev, powMult, targets) {
   const eff = { ...rest };
   if (n > 0) {
     eff.mult = (eff.mult || 1) * monPalMult(b, c, monPal);
-    ev.lines.push(`仲間の魔物${n}体も、いっしょに攻撃！`);
+    ev.lines.push(`仲間の魔物${n}体も、一緒に攻撃！`);
     ev.monPal = n;
   }
   b.applyAbility(c, { ...a, effect: eff }, cmd, ev, powMult, targets);

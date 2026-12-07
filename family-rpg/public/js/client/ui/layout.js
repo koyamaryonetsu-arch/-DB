@@ -184,7 +184,7 @@ export function layoutEditor(game) {
     };
     const bar = el('div', { class: 'lay-bar' },
       el('div', { class: 'lay-title', text: `ボタンの配置（${ORIENT_NAMES[orient]}）` }),
-      el('div', { class: 'lay-help', text: 'ボタンを指で動かす。えらんだボタンは大きさもかえられる。\nスティックは、ここが「いつもの場所」。さわった所に出るのは今のまま。' }),
+      el('div', { class: 'lay-help', text: 'ボタンを指で動かす。選んだボタンは大きさもかえられる。\nスティックは、ここが「いつもの場所」。さわった所に出るのは今のまま。' }),
       el('div', { class: 'lay-row' }, ...tabBtns),
       el('div', { class: 'lay-row' }, selName, ...sizeBtns),
       el('div', { class: 'lay-row' },
@@ -205,7 +205,7 @@ export function layoutEditor(game) {
     const drawAll = () => {
       for (const it of LAYOUT_ITEMS) draw(it.id);
       const it = LAYOUT_ITEMS.find((x) => x.id === sel);
-      selName.textContent = `えらんだ物：${it.name}`;
+      selName.textContent = `選んだ物：${it.name}`;
       sizeBtns.forEach((b, i) => b.classList.toggle('on', SIZES[i][1] === spots[sel].s));
       tabBtns.forEach((b, i) => b.classList.toggle('on', Object.keys(GROUP_NAMES)[i] === group));
     };

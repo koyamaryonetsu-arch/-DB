@@ -178,7 +178,7 @@ async function bridge(bot, i, c, opts) {
   const has = bot.world.hasFlagFn(bot.s);
   const sx = Math.floor(bot.s.x), sy = Math.floor(bot.s.y);
   const st = map.c10cSpans[i].stones.find((s) => D4.some(([dx, dy]) => (s.x + dx === sx && s.y + dy === sy) || (!isBlocked(map, s.x + dx, s.y + dy, has) && pathTo(map, sx, sy, s.x + dx, s.y + dy, has))));
-  assert.ok(st, `${map.id} すき間 ${i} の 石に とどく`);
+  assert.ok(st, `${map.id} すき間 ${i} の 石に 届く`);
   await goExamine(bot, st, C10C_BRIDGE_COLORS.indexOf(c), opts);
   assert.equal(bridgesOf10c(bot.world, bot.s)[c], i, `${map.id} すき間 ${i} に ${c} の 橋`);
 }
@@ -188,7 +188,7 @@ async function fortGo(bot, goal, opts) {
   const map = MAPS[bot.s.map];
   const has = bot.world.hasFlagFn(bot.s);
   const plan = fortSolve(map.id, { x: Math.floor(bot.s.x), y: Math.floor(bot.s.y) }, !!has(C10C_LEVER.red), !!has(C10C_LEVER.blue), goal);
-  assert.ok(plan, `${map.id}: レバーを 引けば とどく`);
+  assert.ok(plan, `${map.id}: レバーを 引けば 届く`);
   for (const a of plan) {
     if (a.path) { for (const [x, y] of a.path) await stepOn(bot, x, y, opts); continue; }
     const before = !!bot.world.hasFlagFn(bot.s)(C10C_LEVER[a.lever]);
@@ -206,7 +206,7 @@ async function forkScene(bot, opts) {
 const at = (p) => (x, y) => x === p.x && y === p.y;
 const adj = (p) => (x, y) => Math.abs(x - p.x) + Math.abs(y - p.y) === 1;
 
-test('名前の 約束: マップ 6まい・タイル 551〜590・宝箱の id・一本の 線・台本・やり直しの 行き先・曲・字の きまり・かりは 本体から 読まない', () => {
+test('名前の 約束: マップ 6まい・タイル 551〜590・宝箱の id・一本の 線・台本・やり直しの 行き先・曲・字の 決まり・かりは 本体から 読まない', () => {
   assert.deepEqual(CH10C_MAPS, ['c10c_isles1', 'c10c_isles2', 'c10c_isles3', 'c10c_fort1', 'c10c_fort2', 'c10c_fort3']);
   for (const id of C10C_MAP_IDS) {
     const m = MAPS[id];
@@ -282,7 +282,7 @@ test('名前の 約束: マップ 6まい・タイル 551〜590・宝箱の id�
   assert.equal(bridgeHudText10c({ red: 0, green: 2 }), '橋 ●○●○○');
 });
 
-test('台本の きまり: 第1部・第2部の 秘密・カイ・ソリトゥス・影の城の 中・少年の わけ・小さな 暗い 星・たいさの もとの 作品を 書かない', () => {
+test('台本の 決まり: 第1部・第2部の 秘密・カイ・ソリトゥス・影の城の 中・少年の わけ・小さな 暗い 星・たいさの もとの 作品を 書かない', () => {
   const src = ['public/js/shared/data/story-c10c.js', 'public/js/shared/maps/c10c.js', 'public/js/shared/maps/c10c-flags.js', 'public/js/shared/world/c10c-steps.js']
     .map((f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')).join('\n');
   const S = openScripts();
@@ -336,7 +336,7 @@ test('閉じた 幕（PART3_C10C_OPEN）: 窪地で 音さを 鳴らしても �
   assert.deepEqual(open.c10c_fork_event(ctx({ ...a2, c10c_start: true })), [], '1回だけ');
 });
 
-test('目標: 一本道の 目標・すすみぐあいから なおせる・行き先と 一言', () => {
+test('目標: 一本道の 目標・進みぐあいから なおせる・行き先と 一言', () => {
   const o = (...fl) => objective10c(hasOf(['c10_act2', ...fl]));
   assert.equal(o(), C10C_OBJ.start);
   assert.equal(o('c10c_start'), C10C_OBJ.sky);
@@ -356,7 +356,7 @@ test('目標: 一本道の 目標・すすみぐあいから なおせる・行�
     assert.ok(CH10C_OBJECTIVE_TARGETS[t]?.length, `行き先: ${t}`);
     for (const p of CH10C_OBJECTIVE_TARGETS[t]) assert.ok(MAPS[p.map], p.map);
     const talk = CH10C_OBJECTIVE_TALK[t];
-    assert.ok(talk, `ひとこと: ${t}`);
+    assert.ok(talk, `一言: ${t}`);
     for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k] && [...talk[k]].length >= 9, `${t} ${k} は 9字 以上`);
   }
 });
@@ -393,7 +393,7 @@ test('前の 章を 遊んで いる 人を こわさない: クモイ地方・�
   assert.ok(!condOk(fork.show, hasOf(UPTO('c10_act1'))) && condOk(fork.show, hasOf(UPTO('c10_act2'))));
 });
 
-test('音の 橋: 同じ 色は 1本・どの 小島・どの 橋の ならびからも 入口へ もどれる・1まいめは 5本で 足りる・2まいめは かけかえる・風の 小島', () => {
+test('音の 橋: 同じ 色は 1本・どの 小島・どの 橋の 並びからも 入口へ もどれる・1まいめは 5本で 足りる・2まいめは かけかえる・風の 小島', () => {
   for (const id of C10C_BRIDGE_MAPS) {
     const map = MAPS[id];
     const E = id === C10C_MAP.isles1 ? ISLES1_POS.entry : ISLES2_POS.entry;
@@ -491,7 +491,7 @@ test('ベルトと レバー: レバーの 4つの 向き × どの ベルトに
       assert.ok(fortSolve(id, { x: down.x, y: down.y + 1 }, red, blue, at(back)), `${id} 入口へ もどれる`);
     }
     // レバーを 引かないと 行けない（遊びに なって いる）
-    assert.ok(!reachFrom(map, LV(false, false), start).has(key(down.x, down.y + 1)), `${id} は レバーを 引かないと おくへ 行けない`);
+    assert.ok(!reachFrom(map, LV(false, false), start).has(key(down.x, down.y + 1)), `${id} は レバーを 引かないと 奥へ 行けない`);
   }
   // 少年の 間: 入口から 少年の 前へ 歩ける
   const m3 = MAPS[C10C_MAP.fort3];
@@ -526,7 +526,7 @@ test('サーバー: 音の 橋は パーティーで 同じ・ほかの パー�
   await place(A.bot, C10C_MAP.isles1, 15, 22, 'up', bots);
   const st1 = MAPS[C10C_MAP.isles1].c10cSpans[1].stones[1];
   await goExamine(A.bot, st1, 0, bots);
-  assert.ok(said(A.bot, 'だれかが、赤の橋を、わたっている'), 'だれかが わたって いる');
+  assert.ok(said(A.bot, 'だれかが、赤の橋を、渡っている'), 'だれかが わたって いる');
   assert.equal(bridgesOf10c(world, A.bot.s).red, 0, '赤は すき間 0 の まま');
   // 黄（ミ）なら かけられる → 2本
   await goExamine(A.bot, st1, 1, bots);
@@ -627,7 +627,7 @@ test('通し（一人）: 窪地 → クモイの 光の うず → 空の 小�
   assert.equal(bot.s.map, C10C_MAP.isles1, '星の竜が 空の 小島へ');
   assert.ok(said(bot, '星ふるえで、雲の上に'));
   await talkTo(bot, C10C_MAP.isles1, 'c10c_sign1', 0, opts);
-  assert.ok(said(bot, '同じ色の橋は、ひとつだけ'));
+  assert.ok(said(bot, '同じ色の橋は、一つだけ'));
   await place(bot, C10C_MAP.isles1, ISLES1_POS.entry.x, ISLES1_POS.entry.y, 'up', opts);
   // S2 1まいめ: 4本 かけて 出口へ
   for (const [i, col] of [[0, 'red'], [1, 'yellow'], [2, 'green'], [3, 'blue']]) {
@@ -697,7 +697,7 @@ test('通し（一人）: 窪地 → クモイの 光の うず → 空の 小�
   assert.ok(fought.includes(C10C_BATTLE.algol), '少年との 戦い');
   assert.ok(c.flags[C10C.algol] && c.flags[C10C.note] && (c.keyItems || []).includes('note_si'), 'むらさきの 音');
   assert.ok(said(bot, '…にてなど、いない。'));
-  assert.ok(said(bot, '歌が、ひとふし、ふえた'));
+  assert.ok(said(bot, '歌が、ひとふし、増えた'));
   assert.equal(c.objective, C10C_OBJ.place);
   // 光の 出口から 大地の下へ
   await goTo(bot, FORT3_POS.portal.x, FORT3_POS.portal.y, opts);
@@ -706,7 +706,7 @@ test('通し（一人）: 窪地 → クモイの 光の うず → 空の 小�
   await talkTo(bot, 'c9a_crater', 'c9c_ped7', 0, opts);
   assert.ok(c.flags[C10C.act3], '幕の クリア');
   assert.ok(!c.flags[C10C_PED.si], '小さな フラグは 消す');
-  assert.ok(said(bot, '6つの台が、いっしょに、光った'));
+  assert.ok(said(bot, '6つの台が、一緒に、光った'));
   assert.ok(said(bot, '小さな、暗い星'), 'スピカの 記憶');
   assert.equal(c.objective, C10C_OBJ.act3);
   assert.ok(MAPS.c9a_crater.npcs.find((n) => n.id === 'c10_ped_si_on2' && condOk(n.show, (f) => !!c.flags[f])), '光った 台');
@@ -719,7 +719,7 @@ test('通し（一人）: 窪地 → クモイの 光の うず → 空の 小�
   assert.equal(bot.s.map, 'kumoi', 'うずから もどれる');
 });
 
-test('家族 2人: 橋を 手分け（1人が 石の そばで かけ、もう 1人が わたる）・レバーを 手分け', async () => {
+test('家族 2人: 橋を 手分け（1人が 石の そばで かけ、もう 1人が 渡る）・レバーを 手分け', async () => {
   const world = fixedWorld(9715);
   const A = await act2Player(world, 'ソラ');
   const B = await act2Player(world, 'ミナ', 'mage');

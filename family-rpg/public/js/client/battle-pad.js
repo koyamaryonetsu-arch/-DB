@@ -12,7 +12,7 @@ import { el, ListMenu, toast } from './ui/dom.js';
 import { TACTICS } from '../shared/ai.js';
 
 // コマンドの まどの「作戦」（battle.js の openCommand が 一覧の さいごに 入れる）
-export const TACTICS_CMD = Object.freeze({ label: '作戦', value: 'tactics', cls: 'k-tac', title: '作戦をかえる（ターンは使わない）' });
+export const TACTICS_CMD = Object.freeze({ label: '作戦', value: 'tactics', cls: 'k-tac', title: '作戦を変える（ターンは使わない）' });
 
 // えらんだ あとの 知らせ（battle.js の tacticsMenu）。かえた 時は サーバーが「〇〇の作戦を「…」にした。」を 送る
 //   （world/tactics.js の menuRes）ので、ここは 同じ 作戦を えらんだ 時だけ（何も 出ないと 決まったか わからない）
@@ -87,7 +87,7 @@ export function battlePadMenu(scene) {
   const dualWait = [...scene.c.values()].find((x) => scene.mine.includes(x.id) && x.waitDual);
   if (dualWait) items.push({ label: '合体技の予約をやめる', value: { k: 'dual', id: dualWait.id } });
   if (!items.length) return false;
-  items.push({ label: 'とじる', value: null });
+  items.push({ label: '閉じる', value: null });
   const m = new ListMenu(scene.game.input, {
     items,
     sound: (x) => scene.game.audio.sfx(x),

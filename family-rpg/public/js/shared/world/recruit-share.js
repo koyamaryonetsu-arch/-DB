@@ -41,7 +41,7 @@ export function tavernNewsText(n) {
   const who = String(n?.who || '');
   if (n?.full) return `${sp}が${who}の仲間にもなりたそうだったが、\n酒場がいっぱいで入れなかった…\n（酒場でだれかと別れると入れるよ）`;
   const name = String(n?.name || sp);
-  return `${name}が、ルミナの町の酒場で待っている！\n（${n?.from ? `${n.from}といっしょに戦った` : ''}${sp}が、${who}の仲間にもなった）`;
+  return `${name}が、ルミナの町の酒場で待っている！\n（${n?.from ? `${n.from}と一緒に戦った` : ''}${sp}が、${who}の仲間にもなった）`;
 }
 
 // 「はい」で 仲間に なった あと: 家族の 酒場にも 入れる。もどりち: { got: [入った 人], full: [いっぱいだった 人], spName }

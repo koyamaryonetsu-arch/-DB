@@ -61,7 +61,7 @@ function turn(step, a, b, f, deg, steps = 75) {
   return (Math.floor(me.x) - 3) * b[0] + (Math.floor(me.y) - 3) * b[1] >= 1;
 }
 
-test('かど: 左右へ まがる 時も 上下へ まがる 時も、ななめ ±25° まで かどに 入れる（前の 歩き方では まがれない 時が あった）', () => {
+test('かど: 左右へ 曲がる 時も 上下へ 曲がる 時も、ななめ ±25° まで かどに 入れる（前の 歩き方では 曲がれない 時が あった）', () => {
   const fails = [], oldFails = { h: 0, v: 0 };
   for (const a of D4) for (const b of D4) {
     if (a[0] * b[0] + a[1] * b[1] !== 0) continue;
@@ -75,7 +75,7 @@ test('かど: 左右へ まがる 時も 上下へ まがる 時も、ななめ 
   assert.ok(oldFails.h + oldFails.v > 0, JSON.stringify(oldFails));
 });
 
-test('かど: 左右へ まっすぐ 押した 時の すりぬけが、同じ フレームの たての いどうで もとに もどらない（上下と 同じ）', () => {
+test('かど: 左右へ 真っ直ぐ 押した 時の すりぬけが、同じ フレームの たての いどうで もとに もどらない（上下と 同じ）', () => {
   // 上から 来て P(3,3) に 少し 入った 所で、右へ まっすぐ（たての 入力 0）
   const { boxFree } = grid(L([0, -1], [1, 0]));
   const me = { x: 3.7, y: 3.1 };
@@ -93,7 +93,7 @@ test('かど: 左右へ まっすぐ 押した 時の すりぬけが、同じ �
   assert.ok(Math.abs((me.y - 3.1) - (m2.x - 3.15)) < 1e-9, '左右と 上下で 同じ 大きさ');
 });
 
-test('すべりすぎない: 止まって いる・すりぬけの はば（0.35）より 遠い 道・まっすぐ かべ・ななめ 45° は 動かない', () => {
+test('すべりすぎない: 止まって いる・すりぬけの はば（0.35）より 遠い 道・真っ直ぐ かべ・ななめ 45° は 動かない', () => {
   const { boxFree } = grid(L([0, -1], [1, 0]));
   // 入力 0
   const me = { x: 3.5, y: 3.1 };
@@ -141,7 +141,7 @@ test('速さ・かべ: ひろい 所では 前と まったく 同じ・ラン�
   assert.ok(diff > 0);
 });
 
-test('nudgeStep: 左右 どちらにも ずれられる 時は スティックの 横の ずれの ほうが 先（まっすぐ なら 前と 同じ ＋ が 先）・0.35 より 遠い 口へは ずれない', () => {
+test('nudgeStep: 左右 どちらにも ずれられる 時は スティックの 横の ずれの ほうが 先（真っ直ぐ なら 前と 同じ ＋ が 先）・0.35 より 遠い 口へは ずれない', () => {
   // 下へ 進む。(2,3) の 口だけ あいて いる。口の 左はし（x 2.28）から 0.2 と 0.35 の 所に いる 時
   const g = grid(['#####', '#...#', '#...#', '##.##', '#####']);
   const left = { x: 2.28 - 0.3, y: 2.9 };
@@ -180,7 +180,7 @@ test('1マス はばの 口（戸・出入り口）: スティックが ±20° �
   assert.ok(oldFail.includes('0.016 20') && oldFail.includes('0.016 -20'), oldFail.join(','));
 });
 
-test('ゲームの マップ 全部: 1マス はばの 道の L の かどで、ななめ ±25° まで まがれる（入りぐあい 0.3・0.6・0.97）', () => {
+test('ゲームの マップ 全部: 1マス はばの 道の L の かどで、ななめ ±25° まで 曲がれる（入りぐあい 0.3・0.6・0.97）', () => {
   const fails = [];
   let n = 0;
   for (const id of Object.keys(MAPS)) {
@@ -222,7 +222,7 @@ test('field.js: 歩く 行は walk.js を 使う（大鳥は sky.js のまま）
   assert.match(src, /import \{ walkStep, nudgeStep \} from '\.\/walk\.js';/);
   assert.match(src, /moved = sky\.flyStep\(me, nx, ny, iy, dt\);/);
   assert.match(src, /else moved = walkStep\(\(x, y\) => this\.boxFree\(x, y\), me, ix, iy, sp\);/);
-  assert.doesNotMatch(src, /Math\.abs\(iy\) < 0\.3\) moved = this\.nudge/, '前の 行は のこって いない');
+  assert.doesNotMatch(src, /Math\.abs\(iy\) < 0\.3\) moved = this\.nudge/, '前の 行は 残って いない');
   for (const f of ['public/js/client/walk.js', 'public/js/client/field.js', 'public/js/client/c11b-view.js']) {
     const res = checkFile(new URL(`../${f}`, import.meta.url).pathname).filter((x) => x.kind !== 'kana');
     assert.deepEqual(res, [], `${f} の 漢字・スペース`);

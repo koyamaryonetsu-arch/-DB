@@ -150,13 +150,13 @@ export function roadPresent(scene, ev, fx, anim, actor) {
     g.audio.sfx('sparkle');
     scene.banner('光で目がくらんだ！星を守った！', 'combo');
   }
-  if (ev.seEat) scene.banner(ev.seEat.left > 0 ? `星が食べられた…！（のこり${ev.seEat.left}つ）` : '星が全部食べられた…！あたりが、真っ暗に…！', 'danger');
+  if (ev.seEat) scene.banner(ev.seEat.left > 0 ? `星が食べられた…！（残り${ev.seEat.left}つ）` : '星が全部食べられた…！辺りが、真っ暗に…！', 'danger');
   // ペンデュラ
   if (ev.pdSwing) {
     const side = ev.pdSwing.side;
     if (scene.roadSide !== undefined && side !== scene.roadSide && side >= 0) {
       if (side === 0) scene.banner('ふりこが左へ！みんなの動きがはやくなった！', 'combo');
-      else scene.banner('ふりこが右へ…！魔女が速い！守りをかためよう', 'danger');
+      else scene.banner('ふりこが右へ…！魔女が速い！守りを固めよう', 'danger');
     }
     scene.roadSide = side;
   }
@@ -171,7 +171,7 @@ export function roadPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.pdGuard) {
     g.audio.sfx('sparkle');
-    scene.banner('身を守って、時止めをはねかえした！', 'combo');
+    scene.banner('身を守って、時止めを跳ね返した！', 'combo');
   }
   if (ev.pdFree?.length) scene.banner(`${ev.pdFree.map(nameOf).filter(Boolean).join('と')}の時が、また動き出した！`, 'combo');
   if (ev.ability === 'm6_pd_big' || ev.ability === 'm6_se_dark') scene.shake?.(500, 6);

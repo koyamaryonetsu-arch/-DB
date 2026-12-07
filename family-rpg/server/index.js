@@ -48,5 +48,5 @@ supervise({
   justUpdated: up.status === 'updated' || fromOldUpdater,
   rollback: up.status === 'updated' ? () => rollback({ root: ROOT, dataDir: DATA_DIR }) : null,
   note: (t) => errlog.note(t),
-  logHint: `（くわしくは ${errlog.file}）`,
+  logHint: `（詳しくは ${errlog.file}）`,
 });

@@ -218,7 +218,7 @@ const palCheck = (id, frames) => {
   }
   return shots;
 };
-test('絵: 新しい 絵 3しゅ・のこり 2しゅは 今の 絵の 色がえ。ボスは 2倍の こまかさ（artScale 0.5）・ほうきと ギガは コマ 2・3', () => {
+test('絵: 新しい 絵 3しゅ・残り 2しゅは 今の 絵の 色がえ。ボスは 2倍の こまかさ（artScale 0.5）・ほうきと ギガは コマ 2・3', () => {
   let fresh = 0;
   for (const sp of C8C_MINIONS) {
     const m = MONSTERS[sp];
@@ -288,7 +288,7 @@ test('マジカメック: 動く たびに しるしが へる → 子分に 魔
   assert.equal(k.c8km.left, growEvery(k));
 });
 
-test('マジカメック: 魔法陣の 子分を 先に たおすと 空回り → ちびカメック（ダメージ ×tiny.k）→ 子分を よぶ', () => {
+test('マジカメック: 魔法陣の 子分を 先に 倒すと 空回り → ちびカメック（ダメージ ×tiny.k）→ 子分を よぶ', () => {
   const b = bossBattle('kamek');
   const k = kamekOfB(b);
   const kc = kamekConf(k);
@@ -393,7 +393,7 @@ test('クッパード: pound.every 回で ドッスンヒップドロップ（�
   assert.equal(c8cPlan(b3, x, decideAlly), null, `HPが ${AUTO_GUARD.hp} 以上は 守らない`);
 });
 
-test('クッパード: HP が へると かけらが 光る → gigaAt で 止まる → ギガクッパード（かたい・橋のオノが あらわれる）', () => {
+test('クッパード: HP が へると かけらが 光る → gigaAt で 止まる → ギガクッパード（かたい・橋のオノが 現れる）', () => {
   const bc = bowserConf({ species: C8_BOWSER });
   const b = bossBattle('bowser');
   const h = bowserOfB(b);
@@ -435,7 +435,7 @@ test('クッパード: HP が へると かけらが 光る → gigaAt で 止�
   assert.ok(open > 0 && guarded < open * 0.75, `${guarded} / ${open}`);
 });
 
-test('橋のオノ: ぶきで axeHits 回 たたくと 橋が おちて ふつうの 大きさに もどる（ダメージ・1回 動けない）。呪文では 動かない。regrow 回で また ギガ', () => {
+test('橋のオノ: ぶきで axeHits 回 たたくと 橋が 落ちて 普通の 大きさに もどる（ダメージ・1回 動けない）。呪文では 動かない。regrow 回で また ギガ', () => {
   const bc = bowserConf({ species: C8_BOWSER });
   const b = bossBattle('bowser');
   const h = bowserOfB(b);
@@ -455,7 +455,7 @@ test('橋のオノ: ぶきで axeHits 回 たたくと 橋が おちて ふつ�
   assert.equal(axe.hp, 1);
   const hp = h.hp;
   const ev = hit(b, hero, axe, 800);
-  assert.ok(!axe.alive && ev.c8cFall && h.c8bw.form === 1 && h.c8bw.fallen, '橋が おちた');
+  assert.ok(!axe.alive && ev.c8cFall && h.c8bw.form === 1 && h.c8bw.fallen, '橋が 落ちた');
   assert.equal(h.name, MONSTERS[C8_BOWSER].name);
   assert.deepEqual(h.actions.map((a) => a.id), BOWSER_ACTIONS.map((a) => a.id));
   assert.equal(hp - h.hp, Math.round(h.maxHp * bc.giga.fall));
@@ -495,7 +495,7 @@ test('橋のオノ: ぶきで axeHits 回 たたくと 橋が おちて ふつ�
   assert.equal(monsterDrops(C8_AXE).length, 0);
 });
 
-test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが おわる（しかけが 動く）。ゲストの リオン（rion8）と いっしょ', () => {
+test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが 終わる（しかけが 動く）。ゲストの リオン（rion8）と 一緒', () => {
   const r = ch8Run('kamek', 88, true, 8080);
   assert.ok(['win', 'lose'].includes(r.outcome) && r.aims >= 1 && r.fizzles >= 1, JSON.stringify(r));
   // 第111回 A班: バッチリがんばれ の 補助が へって、この 種（8080）では はじめの 71秒で 負けて しかけを 見られなく なった
@@ -538,7 +538,7 @@ test('宝箱: くろがねの 空中要塞 1〜8階に ★5の 装備 1つ（レ
   assert.ok(ITEMS.c8ct_propeller_fan.atk < ITEMS.c8p_parrot_fan.atk && ITEMS.c8ct_star_staff.atk < ITEMS.c8k_magic_staff.atk);
 });
 
-test('ボスの 品・時をこえる手紙の ごほうび: 一番 強い つえ・ツメ・オノ。名前は かぶらない', () => {
+test('ボスの 品・時を越える手紙の ごほうび: 一番 強い つえ・ツメ・オノ。名前は かぶらない', () => {
   for (const [boss, [acc, weapon]] of Object.entries(C8C_DROPS)) {
     const m = MONSTERS[boss];
     assert.deepEqual(m.drops.boss, [acc]);
@@ -555,7 +555,7 @@ test('ボスの 品・時をこえる手紙の ごほうび: 一番 強い つ�
   for (const list of Object.values(C8C_LETTER_REWARDS)) {
     const [id] = list[0];
     assert.ok(ITEMS[id] && ITEMS[id].src === 'letter7' && starsOf(id) === 5, id);
-    assert.equal(rareWhereText(id), '時をこえる手紙でしか手に入らない');
+    assert.equal(rareWhereText(id), '時を越える手紙でしか手に入らない');
     for (const [mat] of list.slice(1)) assert.ok(['mat', 'use'].includes(ITEMS[mat]?.type), mat);
   }
   const names = new Map();
@@ -565,7 +565,7 @@ test('ボスの 品・時をこえる手紙の ごほうび: 一番 強い つ�
 });
 
 // ───────────── 技の せつめい・エフェクト・がめん・背景・曲 ─────────────
-test('技の せつめい: 1文めだけで 何を するか わかる（スマホの たて持ちは 1文めだけ。30字くらいまで）', () => {
+test('技の せつめい: 1文めだけで 何を するか 分かる（スマホの たて持ちは 1文めだけ。30字くらいまで）', () => {
   for (const [id, a] of Object.entries(C8C_ABILITIES)) {
     assert.equal(ABILITIES[id], a, id);
     const s = firstSentence(a.desc);
@@ -628,7 +628,7 @@ test('がめん: でっかくなあれ・ヒップドロップ・ギガ炎・オ
   assert.deepEqual(sc.banners.map((b) => b[1]), ['danger', 'danger', 'combo', 'combo', 'danger', 'danger', 'danger', 'danger', 'danger', 'danger', 'danger', 'combo', 'combo', 'danger']);
 });
 
-test('背景・曲: 空中要塞の 甲板・歯車の 部屋・大橋。曲は パートの ながさが そろう', () => {
+test('背景・曲: 空中要塞の 甲板・歯車の 部屋・大橋。曲は パートの 長さが そろう', () => {
   for (const id of ['fort_deck', 'fort_engine', 'fort_bridge']) {
     const d = battleBgSpec(id);
     assert.ok(d && d.deco === id && d.sky.length >= 3 && d.ground.length === 2, id);
@@ -642,7 +642,7 @@ test('背景・曲: 空中要塞の 甲板・歯車の 部屋・大橋。曲は 
 });
 
 // ───────────── 文字 ─────────────
-test('文字: 新しい ファイルは 小学校の 漢字（＋ ゆるした 字）・スペース なし', () => {
+test('文字: 新しい ファイルは 小学校の 漢字（＋ 許した 字）・スペース なし', () => {
   const files = ['monsters-c8c.js', 'abilities-c8c.js', 'items-c8c.js', 'encounters-c8c.js', 'companions-c8c.js'].map((f) => `public/js/shared/data/${f}`)
     .concat(['public/js/shared/battle-c8c.js', 'public/js/client/battle-c8c.js']);
   const all = gameFiles();

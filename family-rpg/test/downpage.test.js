@@ -41,10 +41,10 @@ async function swNavigate({ host = 'kizuna.taile0000.ts.net', result, results })
   return { res, calls, text: plain || res === result ? null : await res.text() };
 }
 
-test('止まっている 時の ページ: 家の PC まで とどかない（通信エラー）と、PC には とどくが 家族サーバーが 止まっている（502）を 見分ける', async () => {
+test('止まっている 時の ページ: 家の PC まで 届かない（通信エラー）と、PC には 届くが 家族サーバーが 止まっている（502）を 見分ける', async () => {
   // 外出先の アドレス（Tailscale Funnel）で、PC まで とどかない
   const pc = await swNavigate({ result: new TypeError('Load failed') });
-  assert.match(pc.text, /家のPCまで、通信がとどいていません/);
+  assert.match(pc.text, /家のPCまで、通信が届いていません/);
   assert.match(pc.text, /スリープしていないか/);
   assert.match(pc.text, /login\.tailscale\.com\/admin\/machines/);
   // 開いている アドレス（PC の 名前を かえると アドレスも かわる）
@@ -66,7 +66,7 @@ test('止まっている 時の ページ: 家の PC まで とどかない（�
   assert.equal((await swNavigate({ result: nf })).res, nf);
 });
 
-test('ゲームの 中の「家族サーバーにつながりません」: api/info を ためして、どこで 止まっているかの 文を えらぶ', async () => {
+test('ゲームの 中の「家族サーバーにつながりません」: api/info を ためして、どこで 止まっているかの 文を 選ぶ', async () => {
   const funnel = { protocol: 'https:', hostname: 'kizuna.taile0000.ts.net' };
   const lan = { protocol: 'http:', hostname: '192.168.1.23' };
   const reject = () => Promise.reject(new TypeError('Load failed'));
@@ -143,5 +143,5 @@ test('止まっている 時の ページ: 1回 とぎれても、やり直し�
   // 3回 とも だめなら 案内
   const down = await swNavigate({ results: [new TypeError('a'), new TypeError('b'), new TypeError('c')] });
   assert.equal(down.calls, 3);
-  assert.match(down.text, /家のPCまで、通信がとどいていません/);
+  assert.match(down.text, /家のPCまで、通信が届いていません/);
 });

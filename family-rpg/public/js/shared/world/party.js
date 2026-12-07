@@ -588,7 +588,7 @@ export function selfPosOf(world, p) {
 export function setPartyOrder(world, s, order) {
   const c = ensureCompanions(s.char);
   const p = partyOf(world, s);
-  if (p && p.leader !== s.id) return { ok: false, reason: 'ならびはリーダーが決めます' };
+  if (p && p.leader !== s.id) return { ok: false, reason: '並びはリーダーが決めます' };
   if (!Array.isArray(order) || !order.includes('self')) return { ok: false, reason: '' };
   const keys = order.filter((k) => k !== 'self' && c.partyKeys.includes(k));
   if (new Set(keys).size !== keys.length) return { ok: false, reason: '' };

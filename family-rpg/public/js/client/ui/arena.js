@@ -179,7 +179,7 @@ export function arenaBoutUI(game, data) {
         setHp(ba, max[0], max[0]);
         setHp(bb, max[1], max[1]);
         field.append(ba, el('span', { class: 'arena-vs', text: 'VS' }), bb);
-        log.textContent = `${A.name} 対 ${B.name}\n戦いがはじまった！`;
+        log.textContent = `${A.name} 対 ${B.name}\n戦いが始まった！`;
         game.audio?.sfx('encounter');
         await wait(1100);
         for (const ln of bt.lines || []) {
@@ -206,13 +206,13 @@ export function arenaBoutUI(game, data) {
       if (C) field.append(el('span'), monBox({ ...C, odds: null }, data.champ, 'champ'), el('span'));
       const hit = data.champ === data.pick;
       result.className = `arena-result ${hit ? 'hit' : ''}`;
-      result.textContent = hit ? `${C?.name || ''}の優勝！\n大当たり！ ${Number(data.win || 0).toLocaleString('ja-JP')}ゴールド！` : `${C?.name || ''}の優勝！\nはずれ…（${Number(data.bet || 0).toLocaleString('ja-JP')}Gかけた）`;
+      result.textContent = hit ? `${C?.name || ''}の優勝！\n大当たり！ ${Number(data.win || 0).toLocaleString('ja-JP')}ゴールド！` : `${C?.name || ''}の優勝！\n外れ…（${Number(data.bet || 0).toLocaleString('ja-JP')}Gかけた）`;
       log.textContent = '';
       log.style.display = 'none';
       skipBtn.remove();
       game.audio?.sfx(hit ? 'win' : 'buzz');
       done = true;
-      menu = okMenu(game, 'とじる', close);
+      menu = okMenu(game, '閉じる', close);
       s.root.append(menu.root);
       menu.focus();
     })();
@@ -232,7 +232,7 @@ export function arenaWallUI(game, data) {
     const s = shell(game, title, close);
     const ranks = Array.isArray(data?.ranks) ? data.ranks : [];
     const rows = Array.isArray(data?.rows) ? data.rows : [];
-    s.main.append(el('div', { class: 'arena-lead small muted', text: 'サファラ闘技場のランクを勝ち抜いた者の名前が、ここにきざまれる。' }));
+    s.main.append(el('div', { class: 'arena-lead small muted', text: 'サファラ闘技場のランクを勝ち抜いた者の名前が、ここに刻まれる。' }));
     if (!rows.length) s.main.append(el('div', { class: 'muted', text: 'まだだれの名前もない。\n1番乗りをめざそう！' }));
     const list = el('div', { class: 'arena-wall-rows' });
     for (const r of rows) {
@@ -244,7 +244,7 @@ export function arenaWallUI(game, data) {
         st.append(el('span', { class: `${n > 0 ? 'on' : ''} ${R.legend ? 'lg' : ''}`, text: `${R.rank}${n > 0 ? '★' : ''}`, title: `${R.champ}${n > 1 ? `（${n}回）` : ''}` }));
       });
       const when = Number.isFinite(r.at) ? (() => { const d = new Date(r.at); return `${d.getMonth() + 1}月${d.getDate()}日`; })() : '';
-      const withText = r.with?.length ? `${r.with.join('・')}といっしょ` : '';
+      const withText = r.with?.length ? `${r.with.join('・')}と一緒` : '';
       list.append(el('div', { class: `arena-wall-row ${r.id === data?.me?.id ? 'me' : ''}` },
         el('span', { class: 'nm', text: r.name }),
         el('span', { class: 'best', text: label }),
@@ -252,7 +252,7 @@ export function arenaWallUI(game, data) {
         (when || withText) ? el('span', { class: 'muted small', style: { gridColumn: '1 / -1' }, text: [when, withText].filter(Boolean).join('　') }) : null));
     }
     s.main.append(list);
-    menu = okMenu(game, 'とじる', close);
+    menu = okMenu(game, '閉じる', close);
     s.root.append(menu.root);
     menu.focus();
   });

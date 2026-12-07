@@ -107,7 +107,7 @@ test('魔物: 根の島・神殿の 新しい 魔物 4しゅ（Lv48〜50・空�
   assert.ok(MONSTERS[NOCTO_CLONE] === EARTH_HIDDEN[NOCTO_CLONE] && !Object.keys(MONSTERS).includes(NOCTO_CLONE));
 });
 
-test('落とす物: ノクトは 大地のかけらのお守り（1人 1つ・★5）と 黒い星のマント（ボスの 品・★5）を かならず・まれに ノクトの紋章（★5）。素材（大地の根・大地の光石）', () => {
+test('落とす物: ノクトは 大地のかけらのお守り（1人 1つ・★5）と 黒い星のマント（ボスの 品・★5）を 必ず・まれに ノクトの紋章（★5）。素材（大地の根・大地の光石）', () => {
   const bd = monsterDrops(NOCTO1).filter((d) => d.kind === 'boss');
   assert.deepEqual(bd.map((d) => d.item), ['nocto_earth_charm']);
   assert.ok(ITEMS.nocto_earth_charm.unique && ITEMS.nocto_earth_charm.type === 'acc');
@@ -154,7 +154,7 @@ test('仲間: 新しい 魔物 4しゅは 仲間に なる（1/12〜1/24・系�
   assert.ok(MONSTER_FRIENDS.earth_pillbug.rate <= 1 / 20 && MONSTER_FRIENDS.faceless_shade.rate <= 1 / 20);
 });
 
-test('出現表と きまった 戦い: 名前の 約束（t5_root・t5_earth_up・t5_earth_low／nocto_1・背景 root_isle・earth_temple・earth_temple_deep・曲 nocto_1）', () => {
+test('出現表と 決まった 戦い: 名前の 約束（t5_root・t5_earth_up・t5_earth_low／nocto_1・背景 root_isle・earth_temple・earth_temple_deep・曲 nocto_1）', () => {
   assert.deepEqual(Object.keys(ENCOUNTERS_EARTH), ['t5_root', 't5_earth_up', 't5_earth_low']);
   for (const [t, list] of Object.entries(ENCOUNTERS_EARTH)) {
     assert.equal(ENCOUNTER_TABLES[t], list);
@@ -202,7 +202,7 @@ test('ハネノの ランク9の 店（★1・きたえられない）: 武器 1
   for (const id of Object.keys(ITEMS_EARTH)) assert.ok(EARTH_ITEM_KANA[id], `${id} の よみがな`);
 });
 
-test('★の きまり: 店の 品は ★1。ランク8 ★4・9〜10 ★5・10より 上も ★5（★は 5まで。家族の 答え）', () => {
+test('★の 決まり: 店の 品は ★1。ランク8 ★4・9〜10 ★5・10より 上も ★5（★は 5まで。家族の 答え）', () => {
   assert.equal(STARS_MAX, 5);
   for (const [rank, s] of [[8, 4], [9, 5], [10, 5], [11, 5], [12, 5], [20, 5]]) assert.equal(starsFor({ type: 'weapon', rank, rarity: 3 }), s, `ランク${rank}`);
   assert.equal(starsFor({ type: 'weapon', rank: 11, rarity: 0, price: 100 }), 1, '店の 品は ★1');
@@ -275,7 +275,7 @@ test('錬金: この 章の 素材（大地の根・大地の光石）の レシ
   }
 });
 
-test('天空のきょ兵: 天空のまもり兵 × 物質系の S ＋ 大地のかけらのお守り → ボス級（SS）。配合でしか 会えない・ランク配合では 生まれない', () => {
+test('天空のきょ兵: 天空の守り兵 × 物質系の S ＋ 大地のかけらのお守り → ボス級（SS）。配合でしか 会えない・ランク配合では 生まれない', () => {
   const sk = 'ss_sky_giant';
   assert.ok(MONSTERS[sk] && MONSTERS[sk] === MONSTERS_BOSS[sk] && MONSTERS[sk].breedOnly && !MONSTERS[sk].boss);
   assert.equal(MONSTERS[sk].name, '天空のきょ兵');
@@ -332,12 +332,12 @@ test('地割れ: 1人が 落ちる（動けない・回復を 受けられない
   const h = evOf(a[0]);
   b.heal(a[0], x, { base: [100, 100], fixed: true }, h, 1);
   assert.equal(x.hp, 10);
-  assert.ok(h.lines.some((l) => l.includes('回復がとどかない')));
+  assert.ok(h.lines.some((l) => l.includes('回復が届かない')));
   // もう だれかが 落ちて いる 時は、地われは えらばれない
   assert.equal(MONSTERS[NOCTO1].actions.filter((ac) => ac.id === RIFT_ID).every((ac) => ac.cond.includes('c5:n1Rift')), true);
 });
 
-test('手をのばす（新しい コマンド）: だれかが 落ちて いる 時だけ 使える。使うと すぐ もどる。ほうっておくと 3回 動けば 自分で もどる', () => {
+test('手を伸ばす（新しい コマンド）: だれかが 落ちて いる 時だけ 使える。使うと すぐ もどる。ほうっておくと 3回 動けば 自分で もどる', () => {
   const { b, m, a } = battle({ seed: 8 });
   // だれも 落ちて いない
   assert.equal(b.validate(a[0], { type: REACH }).ok, false);
@@ -348,7 +348,7 @@ test('手をのばす（新しい コマンド）: だれかが 落ちて いる
   assert.equal(b.validate(x, { type: REACH, target: x.id }).ok, false, '自分には 使えない');
   const ev = act(b, helper, { type: REACH, target: x.id });
   assert.ok(!x.status.rift && ev.n1Free?.who === x.id && ev.n1Free.by === helper.id);
-  assert.ok(has(ev, 'に手をのばした') && has(ev, 'はい上がった'));
+  assert.ok(has(ev, 'に手を伸ばした') && has(ev, 'はい上がった'));
   assert.ok(x.atb >= 50, '少し 早く 番が 来る');
   // コマンドで（家族が えらぶ）
   rift(b, m, a[3]);
@@ -365,12 +365,12 @@ test('手をのばす（新しい コマンド）: だれかが 落ちて いる
   for (let i = 0; i < 3; i++) {
     const e = evOf(y);
     b.doIncapacitated(y, e);
-    if (i < 2) assert.ok(y.status.rift && e.lines.some((l) => l.includes('手をのばしている')), `${i}`);
+    if (i < 2) assert.ok(y.status.rift && e.lines.some((l) => l.includes('手を伸ばしている')), `${i}`);
     else assert.ok(!y.status.rift && e.lines.some((l) => l.includes('自分の力で')));
   }
 });
 
-test('オートの 仲間: だれかが 落ちて いたら、回復の あとで「手をのばす」（簡単で あぶなくない ので。ほかは かわらない）', () => {
+test('オートの 仲間: だれかが 落ちて いたら、回復の 後で「手を伸ばす」（簡単で 危なくない ので。ほかは 変わらない）', () => {
   const { b, m, a } = battle({ seed: 9 });
   for (const x of a) x.hp = x.maxHp;
   assert.equal(reachPlan(b, a[0]), null);
@@ -390,7 +390,7 @@ test('オートの 仲間: だれかが 落ちて いたら、回復の あと�
   }
 });
 
-test('かおのない影の「のみこむ」: 地割れと おなじ（手をのばすで もどる）。のみこんだ 影が たおれると、中の 人は 出てくる', () => {
+test('かおのない影の「のみこむ」: 地割れと おなじ（手を伸ばすで もどる）。飲み込んだ 影が 倒れると、中の 人は 出てくる', () => {
   const { b, m, a } = battle({ seed: 12, enemies: ['faceless_shade', 'sky_guard'], boss: false });
   for (let i = 0; i < 20 && !trappedAllies(b).length; i++) act(b, m, { type: 'ability', id: SWALLOW, target: a[i % 4].id });
   const x = trappedAllies(b)[0];
@@ -409,14 +409,14 @@ test('かおのない影の「のみこむ」: 地割れと おなじ（手を�
 });
 
 // ───────────── たたかい: かげぶんしん・ひとりぼっちの合体技 ─────────────
-test('かげぶんしん: 影（ノクトの分身）が 2体。そろって ノクトが 1回 動くと かならず 前触れ → 次の 番に ひとりぼっちの合体技（大技）', () => {
+test('かげぶんしん: 影（ノクトの分身）が 2体。そろって ノクトが 1回 動くと 必ず 前触れ → 次の 番に ひとりぼっちの合体技（大技）', () => {
   const { b, m } = battle({ seed: 13 });
   m.n1Acts = 0;
   const ev = act(b, m, { type: 'ability', id: CLONES });
   const cl = clonesOf(b, m);
   assert.equal(cl.length, 2);
   assert.ok(cl.every((x) => x.species === NOCTO_CLONE && x.buffs.eva?.add > 0), 'かわしやすい');
-  assert.ok(ev.n1Clones?.length === 2 && ev.joined?.length === 2 && has(ev, '2体、あらわれた'));
+  assert.ok(ev.n1Clones?.length === 2 && ev.joined?.length === 2 && has(ev, '2体、現れた'));
   // もう そろって いるので かげぶんしんは しない
   assert.ok(!MONSTERS[NOCTO1].actions.filter((x) => x.id === CLONES).some(() => b.enemies.filter((e) => e.alive && e.species === NOCTO_CLONE).length < 2));
   // 1回目は まだ。2回目で かならず 前ぶれ
@@ -432,7 +432,7 @@ test('かげぶんしん: 影（ノクトの分身）が 2体。そろって ノ
   assert.ok(c3.big);
 });
 
-test('ひとりぼっちの合体技: みんなに 大きい（身を 守ると 半分）。影は のこる（たおすまで また ねらう）', () => {
+test('ひとりぼっちの合体技: みんなに 大きい（身を 守ると 半分）。影は 残る（倒すまで また ねらう）', () => {
   const sum = (def) => {
     let s = 0;
     for (let i = 0; i < 16; i++) {
@@ -450,14 +450,14 @@ test('ひとりぼっちの合体技: みんなに 大きい（身を 守ると 
   const ev = act(b, m, { type: 'ability', id: COMBO });
   assert.ok(ev.n1Combo && ev.results.filter((r) => r.dmg > 0).length >= 2);
   assert.ok(a.some((x) => (ev.results || []).some((r) => r.id === x.id)));
-  assert.equal(clonesOf(b, m).length, 2, '影は のこる');
+  assert.equal(clonesOf(b, m).length, 2, '影は 残る');
   // 影が そろって いなければ 出せない
   const { b: b2, m: m2 } = battle({ seed: 71 });
   const ev2 = act(b2, m2, { type: 'ability', id: COMBO });
   assert.ok(ev2.n1Break && has(ev2, '合体技は出背中った'));
 });
 
-test('前触れの 間に 影を 1体 たおすと、かまえが くずれる（合体技は 出ない・ノクトの ゲージは 0 から・守備力が 下がる）', () => {
+test('前触れの 間に 影を 1体 倒すと、構えが くずれる（合体技は 出ない・ノクトの ゲージは 0 から・守備力が 下がる）', () => {
   const { b, m, a } = battle({ seed: 14 });
   act(b, m, { type: 'ability', id: CLONES });
   m.n1CloneAt = -5;
@@ -473,7 +473,7 @@ test('前触れの 間に 影を 1体 たおすと、かまえが くずれる�
   assert.equal(m.telegraph, null);
   assert.equal(m.atb, 0);
   assert.equal(m.debuffs.def?.mult, BREAK_DEF);
-  assert.ok(ev.n1Break && has(ev, 'かまえが、くずれた'));
+  assert.ok(ev.n1Break && has(ev, '構えが、くずれた'));
   assert.notEqual(decideMonster(b, m).id, COMBO);
 });
 
@@ -492,7 +492,7 @@ test('地割れは 合体技の 予約の 組の 人を ねらい、組の み�
 });
 
 // ───────────── たたかい: HPが 半分で 終わる ─────────────
-test('HPが 半分: 戦いは 勝ちで 終わる（たおした ことに なる。影も 消える・落ちて いた 人も もどる）。ピピの 手紙を 持っていると 言葉が かわる', () => {
+test('HPが 半分: 戦いは 勝ちで 終わる（倒した ことに なる。影も 消える・落ちて いた 人も もどる）。ピピの 手紙を 持っていると 言葉が 変わる', () => {
   for (const letter of [false, true]) {
     const { b, m, a } = battle({ seed: 16 });
     // ピピの 手紙（A の 大事な物）を 持っている 人（hooks.hasItem。テストでは ここで かわりに 決める）
@@ -503,7 +503,7 @@ test('HPが 半分: 戦いは 勝ちで 終わる（たおした ことに な�
     const ev = act(b, a[1], { type: 'attack', target: m.id });
     // 1回で たおれる ほど 大きくても たおれない（HPは 1 のこる）
     assert.ok(!m.alive && ev.n1Stop && ev.n1Stop.letter === letter);
-    assert.ok(b.killed.includes(NOCTO1), 'たおした ことに なる（経験値・品）');
+    assert.ok(b.killed.includes(NOCTO1), '倒した ことに なる（経験値・品）');
     assert.equal(clonesOf(b, m).length, 0, '影も 消える');
     assert.equal(trappedAllies(b).length, 0, '落ちて いた 人も もどる');
     if (letter) {
@@ -524,7 +524,7 @@ test('HPが 半分: 戦いは 勝ちで 終わる（たおした ことに な�
 });
 
 // ───────────── たたかい: まもり兵・ダンゴムシ・根っこのこびと ─────────────
-test('天空のまもり兵: こわれかけると 1回だけ 仲間の 前に 立つ（次の 自分の 番まで、その 仲間への 攻撃を かわりに 受ける）', () => {
+test('天空の守り兵: こわれかけると 1回だけ 仲間の 前に 立つ（次の 自分の 番まで、その 仲間への 攻撃を 代わりに 受ける）', () => {
   const { b, a } = battle({ seed: 18, enemies: ['sky_guard', 'root_sprite'], boss: false });
   const [g, s] = b.enemies;
   const entry = MONSTERS.sky_guard.actions.find((x) => x.id === 'm_sg_guard');
@@ -599,7 +599,7 @@ test('大地のダンゴムシ: たたかれるほど おこる（目が 赤く�
   assert.equal(dmgTo(e5, s), 1000);
 });
 
-test('根っこのこびと: 1回 動いた あとは よく にげる（たおすと 大地の根）', () => {
+test('根っこのこびと: 1回 動いた あとは よく にげる（倒すと 大地の根）', () => {
   const { b } = battle({ seed: 24, enemies: ['root_sprite'], boss: false });
   const s = b.enemies[0];
   const flee = MONSTERS.root_sprite.actions.find((x) => x.id === 'm_flee');
@@ -619,7 +619,7 @@ test('根っこのこびと: 1回 動いた あとは よく にげる（たお�
 });
 
 // ───────────── 知っている 人・シミュレーション ─────────────
-test('知っている 人（knowsNocto1）: 前触れの 間は 一番 HPの 少ない 影を ねらう・間に 合わない 人は 身を 守る。ふつうの オートは かわらない', () => {
+test('知っている 人（knowsNocto1）: 前触れの 間は 一番 HPの 少ない 影を ねらう・間に 合わない 人は 身を 守る。普通の オートは 変わらない', () => {
   const { b, m, a } = battle({ seed: 25 });
   act(b, m, { type: 'ability', id: CLONES });
   m.telegraph = COMBO;
@@ -651,7 +651,7 @@ test('シミュレーション: tools/sim-nocto1.mjs（超級職 4人。完全�
   }
 });
 
-test('きまった 戦い nocto_1: 台本の ["battle", "nocto_1"] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 120000 }, async () => {
+test('決まった 戦い nocto_1: 台本の ["battle", "nocto_1"] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(58), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -714,7 +714,7 @@ test('絵: 新しい 魔物 4しゅと ノクト・ノクトの分身・天空�
     d.draw(b.g, 1);
     assert.notDeepEqual(a.pts, b.pts, `${id}: コマで うごく`);
     const used = new Set([...a.colors, ...b.colors].map((c) => c.toLowerCase()));
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: つかわない いろ`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: 使わない いろ`);
   }
   for (const v of EARTH_VARIANTS) assert.ok(MONSTER_ART[MONSTERS[v].art], v);
   // 出現表の 3体が ならんでも ちぢみすぎない
@@ -757,7 +757,7 @@ test('絵: 戦いの 背景 3つ（根の島・大地の神殿・深い 階）�
   for (const a of Object.keys(EARTH_SFX)) assert.ok(own.includes(a), a);
 });
 
-test('がめん: 合体技の 前触れの 間だけ ノクトと 影の まわりに わ・おこった ダンゴムシの 目・地割れの しるし・「手をのばす」の コマンド・バナー', () => {
+test('がめん: 合体技の 前触れの 間だけ ノクトと 影の 周りに わ・おこった ダンゴムシの 目・地割れの しるし・「手を伸ばす」の コマンド・バナー', () => {
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
   const nocto = { species: NOCTO1, alive: true, telegraph: false };
@@ -793,7 +793,7 @@ test('がめん: 合体技の 前触れの 間だけ ノクトと 影の まわ�
   earthPresent(sc, { lines: [], n1Free: { who: 'a1', by: 'a0' } }, { type: 'n1Reach', targets: ['a1'] }, null, null);
   earthPresent(sc, { lines: [], n1Stop: { letter: true } }, {}, null, null);
   assert.deepEqual(banners.map((y) => y[1]), ['danger', 'danger', 'combo', 'danger', 'combo', 'combo']);
-  assert.ok(banners[3][0].includes('ミカ') && banners[3][0].includes('手をのばす'));
+  assert.ok(banners[3][0].includes('ミカ') && banners[3][0].includes('手を伸ばす'));
 });
 
 // ───────────── 文字 ─────────────

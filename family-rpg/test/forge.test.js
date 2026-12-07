@@ -48,7 +48,7 @@ test('預かり所: お金を 預ける・引き出す（持っている 以上�
   assert.equal(svc(bot, { kind: 'bank', action: 'depositGold', amount: -50 }).ok, false);
   assert.equal(svc(bot, { kind: 'bank', action: 'depositGold', amount: 'abc' }).ok, false);
   assert.equal(c.gold, 1500);
-  assert.equal(c.bank, undefined, 'はじめて 預けるまで 預かり所は ない');
+  assert.equal(c.bank, undefined, '初めて 預けるまで 預かり所は ない');
   const r = svc(bot, { kind: 'bank', action: 'depositGold', amount: 1000 });
   assert.equal(r.ok, true, r.text);
   assert.match(r.text, /1000ゴールドを預けた/);
@@ -136,7 +136,7 @@ test('全滅: 持っている お金だけ 半分に（預けた お金は そ�
   assert.deepEqual(wipeGoldLoss({ gold: 7 }), { before: 7, after: 3, lost: 4 });
 });
 
-test('全滅: 物語の ボス戦で 負けても 半分に。負けて よい 戦い（loseOk）は へらずに 物語が つづく', { timeout: 60000 }, async () => {
+test('全滅: 物語の ボス戦で 負けても 半分に。負けて よい 戦い（loseOk）は へらずに 物語が 続く', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo();
   // ボス戦（勝つための 戦い）
   c.gold = 800;
@@ -144,7 +144,7 @@ test('全滅: 物語の ボス戦で 負けても 半分に。負けて よい �
   await bot.settle(20000);
   assert.equal(bot.battles.pop().outcome, 'lose');
   assert.equal(c.gold, 400);
-  assert.ok(!c.flags.test_after_boss, '負けたら 物語は とまる');
+  assert.ok(!c.flags.test_after_boss, '負けたら 物語は 止まる');
   // 負けイベント
   FIXED_ENCOUNTERS.test_lose = { group: [['storm_general', 2, 2]], bg: 'plains', bgm: 'boss', canFlee: false, loseOk: true };
   try {
@@ -156,7 +156,7 @@ test('全滅: 物語の ボス戦で 負けても 半分に。負けて よい �
     assert.equal(end.outcome, 'lose');
     assert.equal(c.gold, 800, '負けイベントでは お金は へらない');
     assert.ok(!end.lines.some((l) => l.includes('所持金')));
-    assert.ok(c.flags.test_after_lose, '物語が つづく');
+    assert.ok(c.flags.test_after_lose, '物語が 続く');
     assert.deepEqual({ map: bot.s.map, x: bot.s.x, y: bot.s.y }, before, '教会へ もどされない');
     assert.ok(c.hp > 0);
   } finally {
@@ -203,7 +203,7 @@ test('全滅: マルチプレイでは それぞれ 自分の 持っている �
 });
 
 // ───────────── 作る ─────────────
-test('不思議な鍛冶: レシピは ランク2〜10（第65回 D1: 6〜10）・店では 売っていない・物語で ふえる', () => {
+test('不思議な鍛冶: レシピは ランク2〜10（第65回 D1: 6〜10）・店では 売っていない・物語で 増える', () => {
   const ranks = new Set();
   const shopAll = new Set(Object.values(SHOPS).flatMap((sh) => shopItems(sh, () => true)));
   for (const r of RECIPES) {
@@ -311,7 +311,7 @@ test('きたえる: +1〜+3 で 攻撃力（守備力）が もとの 1わりず
   }
 });
 
-test('きたえる: きたえられる 回数は ランクで きまる（ランク1 +1・2 +2・3〜4 +3・5〜6 +4・7〜 +5）', () => {
+test('きたえる: きたえられる 回数は ランクで 決まる（ランク1 +1・2 +2・3〜4 +3・5〜6 +4・7〜 +5）', () => {
   assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((r) => upgradeLimit({ rank: r })), [1, 2, 3, 3, 4, 4, 5, 5, 5, 5]);
   assert.equal(UPGRADE_MAX, 5);
   assert.equal(upgradeLimit({}), 1, 'ランクが ない 物は ランク1');
@@ -330,19 +330,19 @@ test('きたえる: きたえられる 回数は ランクで きまる（ラン
   assert.equal(rankLimit(ITEMS.iron_sword), 3);
   assert.equal(ITEMS['wood_sword+3'].atk, 9);
   assert.ok(!canUpgrade('leather_hat+1') && !canUpgrade('iron_sword+2'));
-  assert.ok(ITEMS[upgradeId('steel_sword', 4 + CAP_UP_MAX)], '店の 品も むかしの 回数まで ある（セーブが こわれない）');
+  assert.ok(ITEMS[upgradeId('steel_sword', 4 + CAP_UP_MAX)], '店の 品も 昔の 回数まで ある（セーブが こわれない）');
   // 星くずの剣（ランク3）は +3、ランク5の ★の 品は +4
   assert.equal(maxPlus('stardust_sword'), 3);
   assert.equal(maxPlus('stardust_sword+2'), 3, 'きたえた 物は もとの ランクで');
   const r5 = Object.keys(ITEMS).find((id) => ITEMS[id].type === 'weapon' && ITEMS[id].rank === 5 && !ITEMS[id].base && !(ITEMS[id].price > 0));
   assert.equal(maxPlus(r5), 4);
   assert.ok(ITEMS[upgradeId(r5, 4)], `${r5}+4`);
-  assert.ok(ITEMS[upgradeId(r5, 4 + CAP_UP_MAX)], '錬金で ふやす ぶんも ある');
+  assert.ok(ITEMS[upgradeId(r5, 4 + CAP_UP_MAX)], '錬金で 増やす ぶんも ある');
   assert.equal(ITEMS[upgradeId(r5, 5 + CAP_UP_MAX)], undefined);
   const c4 = upgradeCost(upgradeId(r5, 3));
   assert.equal(c4.to, upgradeId(r5, 4));
   assert.ok(c4.gold > upgradeCost(upgradeId(r5, 2)).gold, '+4 は もっと 高い');
-  assert.deepEqual(c4.mats.find(([m]) => m === 'star_shard'), ['star_shard', 3], '+4 には 星のかけら 3個（ランク4から 1個 ふえる）');
+  assert.deepEqual(c4.mats.find(([m]) => m === 'star_shard'), ['star_shard', 3], '+4 には 星のかけら 3個（ランク4から 1個 増える）');
   assert.equal(upgradeCost(upgradeId(r5, 4)).limit, true, '+4 で おしまい（第65回: あとは 限界突破）');
   // ランク7の 物が あれば +5 まで
   const r7 = { name: 'テストの剣', type: 'weapon', rank: 7, cat: 'sword', atk: 61, price: 0, rarity: 3 };
@@ -351,7 +351,7 @@ test('きたえる: きたえられる 回数は ランクで きまる（ラン
   assert.equal(maxPlus('power_ring'), 0);
 });
 
-test('きたえる: 素材と ゴールドは 回数が すすむほど ふえる・+3 には 星のかけら・売っても もうからない', () => {
+test('きたえる: 素材と ゴールドは 回数が 進むほど 増える・+3 には 星のかけら・売っても もうからない', () => {
   const c1 = upgradeCost('flame_sword');
   const c2 = upgradeCost('flame_sword+1');
   const c3 = upgradeCost('flame_sword+2');
@@ -424,7 +424,7 @@ test('きたえる: 袋の 装備・装備している 装備を きたえる', 
     assert.equal(no.ok, false);
     assert.match(no.text, /店の品（★1）は、きたえられない/);
   }
-  assert.equal(itemCount(c, 'iron_sword+1'), 1, 'むかしの 品は そのまま');
+  assert.equal(itemCount(c, 'iron_sword+1'), 1, '昔の 品は そのまま');
 });
 
 function removeOne(c, id) {
@@ -452,7 +452,7 @@ test('きたえた 装備: もとの 装備の 項目を 全部 もつ（だれ�
   assert.equal(a - computeStats(mon).atk, 6);
 });
 
-test('きたえた 装備: 装備・はずす・売る・職業・セーブ・ならべかえ', async () => {
+test('きたえた 装備: 装備・外す・売る・職業・セーブ・並べかえ', async () => {
   const { bot, c } = await solo('warrior');
   c.items = [{ id: 'iron_sword+2', n: 1 }, { id: 'iron_armor+1', n: 1 }];
   const before = computeStats(c);
@@ -553,7 +553,7 @@ test('合わせる: 両方で 預けた お金と 道具が 足される', () =>
   assert.equal(itemCount(m3, 'iron_sword+2'), 1);
 });
 
-test('引っ越しコード・家族サーバーと スマホ: 預かり所も いっしょに', () => {
+test('引っ越しコード・家族サーバーと スマホ: 預かり所も 一緒に', () => {
   const c = newCharacter({ id: 'sora', name: 'ソラ', job: 'warrior' });
   c.bank = { gold: 1234, items: [{ id: 'iron_sword+3', n: 1 }, { id: 'unknown_future_item', n: 2 }] };
   c.equip.weapon = 'iron_sword+2';
@@ -585,7 +585,7 @@ test('引っ越しコード・家族サーバーと スマホ: 預かり所も �
 });
 
 // ───────────── 町と 港 ─────────────
-test('預かり所・鍛冶屋: ルミナの町と カモメ港に いて、話しかけると カウンターが ひらく', async () => {
+test('預かり所・鍛冶屋: ルミナの町と カモメ港に いて、話しかけると カウンターが 開く', async () => {
   const ids = MAPS.overworld.npcs.map((n) => n.id).concat(MAPS.sea.npcs.map((n) => n.id));
   for (const id of ['town_banker', 'town_smith', 'port_banker', 'port_smith']) assert.ok(ids.includes(id), id);
   for (const n of [...MAPS.overworld.npcs, ...MAPS.sea.npcs]) assert.ok(SCRIPTS[n.script], n.script);

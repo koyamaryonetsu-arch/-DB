@@ -526,7 +526,7 @@ export class BattleScene {
       ? el('div', { class: `b-foe r${String(this.enemyRate).replace('.', '')}`, text: ENEMY_RATE_NAMES[this.enemyRate], title: `敵の強さ：${this.enemyRate}倍` })
       : null;
     // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（サーバーの { t: 'hold' }。shared/battle-tell.js）
-    this.holdEl = el('div', { class: 'b-hold', text: 'えらぶまで、待っているよ' });
+    this.holdEl = el('div', { class: 'b-hold', text: '選ぶまで、待っているよ' });
     this.holdEl.hidden = true;
     this.tellHold = false;
     this.stage = el('div', { class: 'b-stage' }, this.canvas, this.floatEl, tools, foe, this.holdEl);
@@ -2435,7 +2435,7 @@ export class BattleScene {
       }
       const more = el('div', { class: 'res-more', text: '▼' });
       // 第61回: パーティーの 仲間は、リーダーが とじた 時に いっしょに とじる（自分では とじない。スクロールは できる）
-      const follow = msg.followLeader ? el('div', { class: 'res-follow', text: `${msg.followLeader}が閉じると、いっしょに閉じます` }) : null;
+      const follow = msg.followLeader ? el('div', { class: 'res-follow', text: `${msg.followLeader}が閉じると、一緒に閉じます` }) : null;
       const box = el('div', { class: 'win b-result scroll' }, list, ...(follow ? [follow] : []), more);
       this.root.append(box);
       this.resultBox = box;

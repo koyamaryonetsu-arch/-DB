@@ -61,14 +61,14 @@ test('第4章の 魔物の え: monsters-ch4.js の 魔物が 全部 ある（ad
     assert.equal(new Set(d.pal).size, d.pal.length, `${id}: pal に おなじ いろが ない`);
     assert.equal(typeof d.draw, 'function', `${id}: draw`);
     if (d.field !== undefined) assert.ok(d.field >= 20 && d.field <= 32, `${id}: field`);
-    assert.equal(d.npc, undefined, `${id}: ふつうの 大きさの NPC`);
+    assert.equal(d.npc, undefined, `${id}: 普通の 大きさの NPC`);
   }
   const art = {};
   addCh4Art(art);
   for (const id of CH4_MONSTERS) assert.equal(art[id]?.draw, MONSTER_ART[id].draw, `addCh4Art: ${id}`);
 });
 
-test('第4章の 魔物の え: 大きさの きまり（s は m より 小さい。とぶ 魔物は よこに ひろい）', () => {
+test('第4章の 魔物の え: 大きさの 決まり（s は m より 小さい。飛ぶ 魔物は 横に ひろい）', () => {
   const area = (id) => MONSTER_ART[id].size[0] * MONSTER_ART[id].size[1];
   const small = CH4_MONSTERS.filter((id) => MONSTERS_CH4[id].size === 's');
   const mid = CH4_MONSTERS.filter((id) => MONSTERS_CH4[id].size === 'm');
@@ -77,36 +77,36 @@ test('第4章の 魔物の え: 大きさの きまり（s は m より 小さ�
   for (const s of small) for (const m of mid) assert.ok(area(s) < area(m), `${s} < ${m}`);
   for (const id of CH4_MONSTERS.filter((x) => MONSTERS_CH4[x].flying)) {
     const [w, h] = MONSTER_ART[id].size;
-    assert.ok(w > h, `${id}: つばさを ひろげる`);
+    assert.ok(w > h, `${id}: 翼を 広げる`);
   }
 });
 
-test('よろい大サソリ: ボスの 大きさ（第3章の ボスと おなじ くらい）。よばれた サソリ兵 2体と ならんでも がめんに はいる', () => {
+test('よろい大サソリ: ボスの 大きさ（第3章の ボスと おなじ くらい）。呼ばれた サソリ兵 2体と ならんでも がめんに はいる', () => {
   const [w, h] = MONSTER_ART.armor_scorpion.size;
   assert.ok(w >= 80 && h >= 80, 'ボスの 大きさ');
-  assert.ok(w <= 140 && h + 2 <= 120, `たたかいの がめんに はいる ${w}×${h}`);
+  assert.ok(w <= 140 && h + 2 <= 120, `戦いの がめんに はいる ${w}×${h}`);
   assert.ok(w * h >= MONSTER_ART.flame_knight.size[0] * MONSTER_ART.flame_knight.size[1], '炎の騎士より 小さくない');
-  assert.ok(w > h, 'よこに ひろい（大きな はさみ）');
+  assert.ok(w > h, '横に ひろい（大きな はさみ）');
   for (const id of CH4_MONSTERS.filter((x) => !CH4_BOSSES.includes(x))) assert.ok(w * h > MONSTER_ART[id].size[0] * MONSTER_ART[id].size[1] * 3, `${id} より ずっと 大きい`);
   // HP が へると サソリ兵を 2体 よぶ（monsters-ch4.js の phases）。client/battle.js の ならべかたで ちぢめずに ならぶ
   const summon = MONSTERS_CH4.armor_scorpion.phases.flatMap((p) => p.summon || []);
   assert.deepEqual(summon, ['scorpion_soldier', 'scorpion_soldier']);
   const row = [w, ...summon.map((id) => MONSTER_ART[id].size[0])].reduce((s, v) => s + v + 2 + 6, 0);
   assert.ok(row <= BW - 12, `ならんだ はば ${row}`);
-  assert.ok(h + 2 <= BASE_Y, 'あたまが がめんの 上に はみださない');
+  assert.ok(h + 2 <= BASE_Y, '頭が がめんの 上に はみださない');
   // ボス戦は 地下水路の 背景
   assert.equal(FIXED_CH4.armor_scorpion.bg, 'canal');
   assert.equal(FIXED_CH4.armor_scorpion.group[0][0], 'armor_scorpion');
 });
 
-test('よろい大サソリ: フィールドの 大きな NPC（mon:armor_scorpion・big）は 第3章の ボスと おなじ きまりの 大きさ（4マス くらい）', () => {
+test('よろい大サソリ: フィールドの 大きな NPC（mon:armor_scorpion・big）は 第3章の ボスと おなじ 決まりの 大きさ（4マス くらい）', () => {
   assert.equal(bigNpcScale('mon:armor_scorpion'), null, 'field.js の きまり（0.5ばい）');
   assert.equal(bigNpcScale('mon:flame_knight'), null);
   const tiles = ((MONSTER_ART.armor_scorpion.size[0] + 2) * 0.5) / 16;
   assert.ok(tiles > 3 && tiles < 4.5, `よこ ${tiles} マス`);
 });
 
-test('第4章の 魔物の え: 2コマ とも、たたかいの 大きさ でも フィールドの 小さな え でも かける（いろは パレットの なか・はみださない）', () => {
+test('第4章の 魔物の え: 2コマ とも、戦いの 大きさ でも フィールドの 小さな え でも かける（いろは パレットの なか・はみださない）', () => {
   for (const id of CH4_MONSTERS) {
     const d = MONSTER_ART[id];
     const pal = lower(d.pal);
@@ -133,11 +133,11 @@ test('第4章の 魔物の え: 2コマ とも、たたかいの 大きさ で�
     assert.notDeepEqual(a.pts, b.pts, `${id}: コマで うごく`);
     // パレットの いろは ちゃんと つかう（よぶんな いろが ない）
     const used = lower([...a.colors, ...b.colors]);
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: つかわない いろ`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: 使わない いろ`);
   }
 });
 
-test('第4章の 魔物の え: すきとおるのは 月の幽霊 と まぼろしの花（下ほど うすい。2.5D でも きえない こさ）', () => {
+test('第4章の 魔物の え: 透き通るのは 月の幽霊 と まぼろしの花（下ほど うすい。2.5D でも きえない こさ）', () => {
   assert.ok(MONSTER_ART.moon_ghost.fade, '月の幽霊は すける');
   assert.ok(MONSTER_ART.mirage_flower.fade, 'まぼろしの花は すける');
   for (const id of CH4_MONSTERS) {
@@ -160,7 +160,7 @@ test('第4章の 魔物の え: すきとおるのは 月の幽霊 と まぼろ
   for (const id of ['pururin', 'ghost_pirate', 'snow_slime', 'shadow_flame']) assert.equal(MONSTER_ART[id].fade, undefined, id);
 });
 
-test('北の古井戸: サソリ兵・砂ぷるりんは ちいさい NPC の え（大きな NPC では ない）。第4章の NPC は みんな え が ある（大きな NPC は ボスの すがた だけ）', () => {
+test('北の古井戸: サソリ兵・砂ぷるりんは 小さい NPC の え（大きな NPC では ない）。第4章の NPC は みんな え が ある（大きな NPC は ボスの 姿 だけ）', () => {
   assert.equal(bigNpcScale('mon:scorpion_soldier'), null);
   assert.equal(bigNpcScale('mon:sand_slime'), null);
   const seen = new Set();
@@ -168,7 +168,7 @@ test('北の古井戸: サソリ兵・砂ぷるりんは ちいさい NPC の �
     for (const n of MAPS[id].npcs) {
       seen.add(n.sprite);
       // 大きな NPC は ボスの すがた（地下水路の おくの よろい大サソリ など。monsters.js の bigNpcCanvas）
-      if (n.big) assert.ok(n.sprite.startsWith('mon:') && MONSTERS_CH4[n.sprite.slice(4)]?.boss, `${n.id}: 大きな NPC は ボスの すがた`);
+      if (n.big) assert.ok(n.sprite.startsWith('mon:') && MONSTERS_CH4[n.sprite.slice(4)]?.boss, `${n.id}: 大きな NPC は ボスの 姿`);
       if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${n.id}: ${n.sprite} の え`);
       else assert.ok(npcOpts(n.sprite) || paintSpecial(n.sprite, 'down', 0), `${n.id}: ${n.sprite} の みため`);
     }
@@ -183,7 +183,7 @@ const NEW_HATS = ['turban', 'keffiyeh', 'shawl', 'circlet'];
 // え の ドット（Painter）を くらべる ための もじれつ
 const sig = (p) => p.px.map((c) => c || '.').join(',');
 
-test('砂の国の 人: みためが 全部 ある。男の人は ターバン か ずきん、女の人は スカーフ。アミは ちいさい ふたつむすびに 金の わ', () => {
+test('砂の国の 人: みためが 全部 ある。男の人は ターバン か ずきん、女の人は スカーフ。アミは 小さい 二つむすびに 金の わ', () => {
   for (const id of DESERT) assert.ok(npcOpts(id), id);
   for (const id of ['desert_elder', 'desert_m', 'desert_m2', 'desert_merchant', 'caravan', 'desert_kid']) {
     assert.ok(['turban', 'keffiyeh'].includes(npcOpts(id).hat), `${id}: ${npcOpts(id).hat}`);
@@ -191,7 +191,7 @@ test('砂の国の 人: みためが 全部 ある。男の人は ターバン �
   for (const id of ['desert_f', 'desert_f2']) assert.equal(npcOpts(id).hat, 'shawl', id);
   // 新しい ぼうしは どれも だれかが かぶる
   const used = new Set(DESERT.map((id) => npcOpts(id).hat));
-  for (const h of NEW_HATS) assert.ok(used.has(h), `${h} を つかう`);
+  for (const h of NEW_HATS) assert.ok(used.has(h), `${h} を 使う`);
   const ami = npcOpts('ami');
   assert.ok(ami.small && ami.female && ami.hairStyle === 'twin', 'アミ');
   assert.equal(ami.hat, 'circlet', 'アミは かみが みえる 金の わ');

@@ -2,8 +2,8 @@
 export const CH2_ABILITIES = {
   m_splash: {
     name: '水てっぽう', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', element: 'water', base: [16, 22], thr: 99 }, cast: '{a}は口から水てっぽうをとばした！', anim: 'ice1',
-    desc: 'いきおいのある水をとばす。',
+    effect: { type: 'magic', element: 'water', base: [16, 22], thr: 99 }, cast: '{a}は口から水てっぽうを飛ばした！', anim: 'ice1',
+    desc: '勢いのある水を飛ばす。',
   },
   m_dive: {
     name: '急降下', kind: 'monster', mp: 2, target: 'enemy',
@@ -22,13 +22,13 @@ export const CH2_ABILITIES = {
   },
   m_tidal: {
     name: '大波', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'water', base: [12, 18], thr: 99 }, cast: '{a}は大波をおこした！', anim: 'ice2',
+    effect: { type: 'magic', element: 'water', base: [12, 18], thr: 99 }, cast: '{a}は大波を起こした！', anim: 'ice2',
     desc: '大波で敵みんなをおしながす。',
   },
   m_coconut: {
     name: 'ヤシの実投げ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3 }, cast: '{a}は頭のヤシの実をなげつけてきた！', anim: 'hit',
-    desc: 'かたいヤシの実をなげつける。',
+    effect: { type: 'phys', mult: 1.3 }, cast: '{a}は頭のヤシの実を投げつけてきた！', anim: 'hit',
+    desc: 'かたいヤシの実を投げつける。',
   },
   m_cursed_blade: {
     name: '呪いの剣', kind: 'monster', mp: 3, target: 'enemy',
@@ -37,7 +37,7 @@ export const CH2_ABILITIES = {
   },
   m_ghost_laugh: {
     name: 'ぶきみにわらう', kind: 'monster', target: 'enemies',
-    effect: { type: 'debuff', stat: 'def', mult: 0.85, dur: 20 }, cast: '{a}はぶきみにわらった！体がふるえて守りが弱くなる！', anim: 'debuff',
+    effect: { type: 'debuff', stat: 'def', mult: 0.85, dur: 20 }, cast: '{a}はぶきみに笑った！体がふるえて守りが弱くなる！', anim: 'debuff',
     desc: 'ぶきみな笑い声で敵の守備力を下げる。',
   },
   m_thunder: {
@@ -47,8 +47,8 @@ export const CH2_ABILITIES = {
   },
   m_storm_wing: {
     name: '嵐の翼', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [14, 20], thr: 99 }, cast: '{a}は大きなつばさで嵐をおこした！', anim: 'wind2',
-    desc: '翼で嵐をおこし、敵みんなをきりさく。',
+    effect: { type: 'magic', element: 'wind', base: [14, 20], thr: 99 }, cast: '{a}は大きなつばさで嵐を起こした！', anim: 'wind2',
+    desc: '翼で嵐を起こし、敵みんなをきりさく。',
   },
   m_coral_punch: {
     name: 'サンゴのこぶし', kind: 'monster', mp: 2, target: 'enemy',
@@ -76,11 +76,11 @@ export const CH2_ABILITIES = {
   },
   m_whirl_charge: {
     name: 'うずをまく', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_maelstrom' }, cast: '{a}のまわりで、水が大きくうずをまき始めた！', anim: 'charge',
+    effect: { type: 'telegraph', next: 'm_maelstrom' }, cast: '{a}の周りで、水が大きくうずをまき始めた！', anim: 'charge',
   },
   m_maelstrom: {
     name: '大渦潮', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', element: 'water', mult: 1.2, ignoreDef: 0.3 }, cast: '{a}の大渦潮！はげしい水が敵をのみこむ！', anim: 'wind2',
+    effect: { type: 'phys', element: 'water', mult: 1.2, ignoreDef: 0.3 }, cast: '{a}の大渦潮！激しい水が敵を飲み込む！', anim: 'wind2',
     desc: '大きなうずしおで敵みんなに大ダメージ。',
   },
   // ── 嵐の将軍ストルム ──
@@ -90,7 +90,7 @@ export const CH2_ABILITIES = {
   },
   m_thunder_call: {
     name: '雷を呼ぶ', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'bolt', base: [18, 26], thr: 99 }, cast: '{a}は剣を空にかかげた！雷がふりそそぐ！', anim: 'bolt2',
+    effect: { type: 'magic', element: 'bolt', base: [18, 26], thr: 99 }, cast: '{a}は剣を空にかかげた！雷が降り注ぐ！', anim: 'bolt2',
     desc: '雷を呼んで敵みんなをうつ。',
   },
   m_tornado_charge: {
@@ -99,7 +99,7 @@ export const CH2_ABILITIES = {
   },
   m_tornado: {
     name: '大竜巻', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [32, 42], thr: 99 }, cast: '{a}の大竜巻！はげしい風がすべてをまきあげる！', anim: 'wind2',
+    effect: { type: 'magic', element: 'wind', base: [32, 42], thr: 99 }, cast: '{a}の大竜巻！激しい風が全てを巻き上げる！', anim: 'wind2',
     desc: '大きな竜巻で敵みんなに大ダメージ。',
   },
 };

@@ -61,7 +61,7 @@ function potBox(game, pot) {
   box.append(el('div', { class: 'al-slots' }, ...(pot.ins || []).map((id) => el('span', { class: 'al-slot', text: nameOf(id) }))));
   box.append(el('div', { html: `できる物: ${pot.known ? rareNameHtml(pot.out) : '？？？'}` }));
   if (pot.lb) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}が限界突破する（★${pot.lb}）` }));
-  else if (pot.merge) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}のきたえられる回数が1ふえる` }));
+  else if (pot.merge) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}のきたえられる回数が1増える` }));
   box.append(el('div', { class: 'al-steps', text: `あと${pot.left}歩ほど` }));
   box.append(el('div', { class: 'small muted', text: '歩いていると完成する。' }), el('div', { class: 'small muted', text: '（できたら知らせが出て、袋に入る）' }));
   return box;
@@ -132,7 +132,7 @@ async function potLoop(game, ct) {
     const st = await request(game, { kind: 'alchemy', action: 'status' });
     if (ct.closed) return;
     const pot = st.pot || null;
-    ct.info(pot ? potBox(game, pot) : el('div', { class: 'detail', text: '装備や道具を2〜3こ入れて歩くと、新しい物ができる。\n同じ武具を2つ入れると、きたえられる回数がふえる。' }));
+    ct.info(pot ? potBox(game, pot) : el('div', { class: 'detail', text: '装備や道具を2〜3こ入れて歩くと、新しい物ができる。\n同じ武具を2つ入れると、きたえられる回数が増える。' }));
     await ct.say(line || (pot ? `錬金がまの中で、${pot.known ? nameOf(pot.out) : '何か'}ができるのを待っている。\nあと${pot.left}歩ほど歩こう。` : '錬金がまに、何を入れる？'), { narr: true });
     const known = knownRecipes(game.me);
     const cmd = await ct.pick([
@@ -140,7 +140,7 @@ async function potLoop(game, ct) {
       { label: '自分で入れてみる', value: 'try', disabled: !!pot },
       { label: '装備に効果をつける', value: 'enchant' },
       { label: 'やめる', value: 'exit' },
-    ], { back: null, onMove: (x) => { if (x?.value === 'try') ct.info(el('div', { class: 'detail', text: '袋の物を2〜3こ入れてみる。\nうまくいけば、新しいレシピになる。\n（はずれは入れられない）' })); else if (x?.value === 'enchant') ct.info(el('div', { class: 'detail', text: ENCHANT_HELP })); else if (pot) ct.info(potBox(game, pot)); } });
+    ], { back: null, onMove: (x) => { if (x?.value === 'try') ct.info(el('div', { class: 'detail', text: '袋の物を2〜3こ入れてみる。\nうまくいけば、新しいレシピになる。\n（外れは入れられない）' })); else if (x?.value === 'enchant') ct.info(el('div', { class: 'detail', text: ENCHANT_HELP })); else if (pot) ct.info(potBox(game, pot)); } });
     if (ct.closed || !cmd || cmd.value === 'exit') return;
     if (cmd.value === 'enchant') {
       await enchantLoop(game, ct);
@@ -154,7 +154,7 @@ async function potLoop(game, ct) {
 }
 
 // ───── 第64回 ⑥c・第65回: 装備に 効果を つける（data/gear-fx.js。すぐ できる。効果は ランダム）─────
-const ENCHANT_HELP = '装備（★2から）に、素材で効果をつける。\n効果のしゅるいと強さは、入れてみるまでわからない。レア度が高いほど強い効果が出やすい。\n同じ効果が出ると強くなる。限界突破すると、効果を2つつけられる。';
+const ENCHANT_HELP = '装備（★2から）に、素材で効果をつける。\n効果のしゅるいと強さは、入れてみるまで分からない。レア度が高いほど強い効果が出やすい。\n同じ効果が出ると強くなる。限界突破すると、効果を2つつけられる。';
 const SLOT_ORDER = ['weapon', 'armor', 'shield', 'head'];
 async function enchantLoop(game, ct) {
   const team = myTeam(game);
@@ -252,7 +252,7 @@ async function recipeLoop(game, ct, busy) {
     const pick = await ct.pick(rows, {
       start: Math.min(idx, rows.length - 1),
       onMove: (x) => ct.info(!x ? null : x.value === MERGE_RECIPE
-        ? el('div', { class: 'detail', text: `同じ武具（武器・よろい・たて・頭）を2つ入れると、きたえられる回数が1ふえる。\n（1つの装備で${CAP_UP_MAX}回まで。レア度は変わらない。きたえた回数が多いほうが残る）\n${CAP_UP_MAX}回ふやしたあとは、上限まできたえた物を2つ入れると限界突破（★${LB_MAX}まで）。` })
+        ? el('div', { class: 'detail', text: `同じ武具（武器・よろい・たて・頭）を2つ入れると、きたえられる回数が1増える。\n（1つの装備で${CAP_UP_MAX}回まで。レア度は変わらない。きたえた回数が多いほうが残る）\n${CAP_UP_MAX}回増やしたあとは、上限まできたえた物を2つ入れると限界突破（★${LB_MAX}まで）。` })
         : recipeBox(game, x.value)),
     });
     if (ct.closed || !pick) return false;
@@ -299,7 +299,7 @@ async function mergeLoop(game, ct) {
   while (!ct.closed) {
     const list = mergeChoices(game);
     if (!list.length) {
-      await ct.say('同じ武具を2つ持っていない。\n（武器・よろい・たて・頭の装備。店の品〈★1〉はのぞく）', { narr: true });
+      await ct.say('同じ武具を2つ持っていない。\n（武器・よろい・たて・頭の装備。店の品〈★1〉は除く）', { narr: true });
       await ct.tap(2400);
       return false;
     }

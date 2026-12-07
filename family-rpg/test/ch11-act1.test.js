@@ -303,7 +303,7 @@ async function opening(bot, opts) {
 }
 
 // 第101回（幕を 開けた 時）: 本体の 台本の まま（openAct を よばない）で、もう 第2章を クリアして いる 人の セーブが なおる
-test('幕が 開いた: もう 第2章を クリアした 人の セーブ（古い 目標の 文）は ログインで「流れ星の窪地で、ガンツと話そう」に なおり、窪地の ガンツで 始まる・前の 人は かわらない', async () => {
+test('幕が 開いた: もう 第2章を クリアした 人の セーブ（古い 目標の 文）は ログインで「流れ星の窪地で、ガンツと話そう」に なおり、窪地の ガンツで 始まる・前の 人は 変わらない', async () => {
   assert.equal(PART3_C11A_OPEN, true);
   assert.equal(act4ClearObjective(), C11A_OBJ.start);
   assert.equal(C11A_OBJ.start, '流れ星の窪地で、ガンツと話そう');
@@ -330,7 +330,7 @@ test('幕が 開いた: もう 第2章を クリアした 人の セーブ（古
   assert.equal(A.c.objective, C11A_OBJ.start, '古い 文は なおる');
   for (const [P, want] of keep) {
     const B = await enter(P);
-    assert.equal(B.c.objective, want, `${P.c.name} は かわらない`);
+    assert.equal(B.c.objective, want, `${P.c.name} は 変わらない`);
   }
   assert.equal(storyPlace(A.c).label, '第3部 第2章 第4幕', '始まる 前は 第2章 の まま');
   // くぼ地で ガンツと 話す → 星の船の 場面・題の 画面 → 第3部 第3章 第1幕
@@ -438,7 +438,7 @@ test('家族 2人（＋仲間 2人）: べつべつの 島で 星座（明かり
   assert.equal(resP.at(-1), 'win', `船長 ${resP}`);
   assert.ok((sent.get(TOKEI_NAGE) || 0) > 0);
   assert.ok(A.c.flags[C11A.act1]);
-  assert.ok(said(B.bot, '帰ってきた、のかな'), 'なかまも おわりの 場面を 見た');
+  assert.ok(said(B.bot, '帰ってきた、のかな'), 'なかまも 終わりの 場面を 見た');
   console.log(`  2人: けもの ${resB.join('→')}・船長 ${resP.join('→')}`);
 });
 

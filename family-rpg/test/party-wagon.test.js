@@ -151,7 +151,7 @@ test('家族の キャラ: 本人が パーティーに 来たら うつしは �
   mama.send({ t: 'party', action: 'accept' });
   assert.equal(ken.party.members.length, 2);
   assert.deepEqual(ken.party.wagon.map((x) => x.key), [], '本人が いるので 馬車の うつしは 出ない');
-  assert.deepEqual(c.wagonKeys, [fam], 'しるしは のこる（本人が ぬけたら また 乗る）');
+  assert.deepEqual(c.wagonKeys, [fam], 'しるしは 残る（本人が ぬけたら また 乗る）');
   // たたかい: 馬車の うつしは 出せない
   for (const b of [ken, mama]) { b.s.map = 'overworld'; b.s.x = FIELD.x; b.s.y = FIELD.y; }
   const ctx = fieldBattle(world, ken, ['golem']);
@@ -172,7 +172,7 @@ test('家族の キャラ: 本人が パーティーに 来たら うつしは �
   assert.deepEqual(ken.party.wagon.map((x) => x.key), [fam]);
 });
 
-test('家族の キャラ: たたかいの いれかえ（家族が 馬車へ・馬車から）と 経験値の おすそわけ', { timeout: 60000 }, async () => {
+test('家族の キャラ: 戦いの 入れ替え（家族が 馬車へ・馬車から）と 経験値の おすそわけ', { timeout: 60000 }, async () => {
   const { world, ken, c, fam, mamaId } = await family(63);
   for (const k of ['npc_gard', 'npc_mina']) tavern(ken, { action: 'recruit', key: k });
   tavern(ken, { action: 'join', key: fam });
@@ -227,7 +227,7 @@ test('家族の キャラ: たたかいの いれかえ（家族が 馬車へ・
 });
 
 // ───────────── セーブ・引っこし・データ合わせ ─────────────
-test('家族の キャラの 馬車の しるしは セーブ・引っ越し・データ合わせで のこる（いない 人は はずす）', () => {
+test('家族の キャラの 馬車の しるしは セーブ・引っ越し・データ合わせで 残る（いない 人は 外す）', () => {
   const save = {
     version: 4,
     characters: {
@@ -247,8 +247,8 @@ test('家族の キャラの 馬車の しるしは セーブ・引っ越し・�
   assert.ok(parsed.ok);
   const data = { characters: { c3: JSON.parse(JSON.stringify(save.characters.c3)) } };
   assert.ok(importChar(data, parsed.char).ok);
-  assert.deepEqual(data.characters.c1.wagonKeys, ['fam:c3', 'm1'], 'いる 家族は のこる');
-  assert.deepEqual(data.characters.c1.partyKeys, [], 'いない 家族は はずす');
+  assert.deepEqual(data.characters.c1.wagonKeys, ['fam:c3', 'm1'], 'いる 家族は 残る');
+  assert.deepEqual(data.characters.c1.partyKeys, [], 'いない 家族は 外す');
   // データ合わせ: 家族の しるしも のこる
   const base = JSON.parse(JSON.stringify(up.data.characters.c1));
   base.lastPlayed = 1;
@@ -258,11 +258,11 @@ test('家族の キャラの 馬車の しるしは セーブ・引っ越し・�
   theirs.wagonKeys = ['m1', 'fam:c3'];
   theirs.lastPlayed = 9;
   const m = mergeChars(base, ours, theirs);
-  assert.deepEqual(m.wagonKeys, ['m1', 'fam:c3'], 'とどいた ほうの ならび（家族の しるしも）');
+  assert.deepEqual(m.wagonKeys, ['m1', 'fam:c3'], '届いた ほうの 並び（家族の しるしも）');
   assert.deepEqual(m.partyKeys, ['fam:c2']);
 });
 
-test('家族の キャラの 馬車の しるし: 家族サーバー ⇄ スマホで 合わせても のこる（いない 人は はずす）', async () => {
+test('家族の キャラの 馬車の しるし: 家族サーバー ⇄ スマホで 合わせても 残る（いない 人は 外す）', async () => {
   const server = new GameWorld({ offline: false, rng: makeRng(3), checkPassword: () => true, rateLimit: false, syncStore: memorySyncStore(12) });
   const site = new GameWorld({ offline: true, rng: makeRng(4), syncStore: memorySyncStore(5) });
   const conn = (world) => {
@@ -283,7 +283,7 @@ test('家族の キャラの 馬車の しるし: 家族サーバー ⇄ スマ�
   const out = sv.ask({ t: 'syncOut' }, 'syncPayload');
   const r = st.ask({ t: 'syncIn', text: out.text }, 'syncResult');
   assert.ok(r.ok);
-  assert.deepEqual(site.data.characters.c1.wagonKeys, ['fam:c2'], 'おなじ ときに とどいた 家族は のこる。いない 人は はずす');
+  assert.deepEqual(site.data.characters.c1.wagonKeys, ['fam:c2'], 'おなじ ときに 届いた 家族は 残る。いない 人は 外す');
 });
 
 // ───────────── 総入れかえ（メニュー）─────────────
@@ -297,7 +297,7 @@ async function eight(seed = 64) {
   return h;
 }
 
-test('総入れ替え（メニュー）: 1〜4番目が 戦う 仲間、5〜8番目が 馬車。自分は かならず 1〜4番目', { timeout: 60000 }, async () => {
+test('総入れ替え（メニュー）: 1〜4番目が 戦う 仲間、5〜8番目が 馬車。自分は 必ず 1〜4番目', { timeout: 60000 }, async () => {
   const { world, ken, c, fam } = await eight();
   assert.deepEqual(c.partyKeys, ['npc_gard', 'npc_mina', 'npc_poporo']);
   const mon = c.companions.find((e) => e.kind === 'monster').key;
@@ -379,7 +379,7 @@ test('総入れ替え（メニュー）: マルチでは リーダーだけ', { 
 });
 
 // ───────────── 総入れかえ（たたかい）─────────────
-test('総入れ替え（たたかい）: 戦う 仲間を まとめて えらびなおす（番は 1回・自分は そのまま）', { timeout: 60000 }, async () => {
+test('総入れ替え（戦い）: 戦う 仲間を まとめて 選びなおす（番は 1回・自分は そのまま）', { timeout: 60000 }, async () => {
   const { world, ken, c, fam } = await eight(66);
   const mon = c.companions.find((e) => e.kind === 'monster').key;
   const ctx = fieldBattle(world, ken, ['golem']);
@@ -439,7 +439,7 @@ test('総入れ替え（たたかい）: 戦う 仲間を まとめて えらび
   assert.deepEqual(ken.party.wagon.map((x) => x.key), ['npc_rin', 'npc_poporo', 'npc_gard', mon]);
 });
 
-test('総入れ替え（たたかい）: あいている 場所にも 入れる・自分が 馬車に いる ときは できない', { timeout: 60000 }, async () => {
+test('総入れ替え（戦い）: あいている 場所にも 入れる・自分が 馬車に いる ときは できない', { timeout: 60000 }, async () => {
   const { world, ken, c } = await family(67);
   for (const k of ['npc_gard', 'npc_mina', 'npc_rin']) tavern(ken, { action: 'recruit', key: k });
   menu(ken, { action: 'wagon', op: 'arrange', party: ['self', 'npc_gard'], wagon: ['npc_mina', 'npc_rin'] });
@@ -467,13 +467,13 @@ test('総入れ替え（たたかい）: あいている 場所にも 入れる�
   assert.ok(await readyUp(world, ctx, me2));
   n = rej();
   ken.send({ t: 'battle', actor: me2, cmd: { type: 'swap', all: ['npc_gard', 'npc_mina', 'npc_rin'] } });
-  assert.equal(rej(), n, 'ふえる 入れ替えも できる');
+  assert.equal(rej(), n, '増える 入れ替えも できる');
   assert.equal(b.allies.length, 4);
   assert.deepEqual(c.partyKeys, ['npc_gard', 'npc_mina', 'npc_rin']);
   assert.deepEqual(c.wagonKeys, []);
   await tickN(world, 1);
   const ev = ken.msgs.filter((m) => m.t === 'battleEv').flatMap((m) => m.evs).filter((e) => e.swap?.list).pop();
-  assert.deepEqual(ev.swap.list.map((x) => x.out), [null, null], '入れ替わる 人は いない（ふえる）');
+  assert.deepEqual(ev.swap.list.map((x) => x.out), [null, null], '入れ替わる 人は いない（増える）');
 });
 
 // ───────────── 酒場と 馬車 ─────────────
@@ -529,7 +529,7 @@ test('酒場: 新しい 仲間は パーティー → 馬車 → どちらも �
 });
 
 // ───────────── お店: 馬車の 仲間も その場で 装備 ─────────────
-test('お店・袋: 馬車の 仲間も その場で 装備できる（セーブにも のこる）', { timeout: 60000 }, async () => {
+test('お店・袋: 馬車の 仲間も その場で 装備できる（セーブにも 残る）', { timeout: 60000 }, async () => {
   const { world, ken, c } = await family(69);
   for (const k of ['npc_gard', 'npc_mina', 'npc_poporo', 'npc_rin']) tavern(ken, { action: 'recruit', key: k });
   assert.deepEqual(c.wagonKeys, ['npc_rin']);
@@ -541,7 +541,7 @@ test('お店・袋: 馬車の 仲間も その場で 装備できる（セーブ
   assert.ok(r.ok && r.equipped, r.text);
   const rin = c.companions.find((e) => e.key === 'npc_rin').char;
   assert.equal(rin.equip.weapon, 'iron_claw');
-  assert.equal(ken.party.wagon.find((x) => x.key === 'npc_rin').equip.weapon, 'iron_claw', '馬車の じょうほうも かわる');
+  assert.equal(ken.party.wagon.find((x) => x.key === 'npc_rin').equip.weapon, 'iron_claw', '馬車の じょうほうも 変わる');
   // ふくろの 道具 → 装備する（馬車の 仲間）
   c.items.push({ id: 'leather_hat', n: 1 });
   const m = menu(ken, { action: 'equip', id: 'leather_hat', who: 'npc_rin' });
@@ -556,7 +556,7 @@ test('お店・袋: 馬車の 仲間も その場で 装備できる（セーブ
 });
 
 // ───────────── 仲間に なる まもの ─────────────
-test('仲間に なる まものは 主人公の レベルに かかわらず レベル1（HP・MPは まんたん、ふつうに そだつ）', { timeout: 60000 }, async () => {
+test('仲間に なる まものは 主人公の レベルに か変わらず レベル1（HP・MPは まんたん、普通に 育つ）', { timeout: 60000 }, async () => {
   const { world, ken, c } = await family(70);
   level(world, ken, 30);
   assert.equal(befriendLevel(c, 'golem'), 1);
@@ -579,7 +579,7 @@ test('仲間に なる まものは 主人公の レベルに かかわらず �
   assert.equal(ups.length, 3, 'ふつうに そだつ');
 });
 
-test('仲間に なる まもの: パーティーが いっぱいなら 馬車へ。どちらも いっぱいの ときだけ だれが 酒場へ もどるか えらぶ', { timeout: 60000 }, async () => {
+test('仲間に なる まもの: パーティーが いっぱいなら 馬車へ。どちらも いっぱいの ときだけ だれが 酒場へ もどるか 選ぶ', { timeout: 60000 }, async () => {
   const { world, ken, c, fam } = await family(71);
   c.flags.monster_bond = true;
   for (const k of ['npc_gard', 'npc_mina', 'npc_poporo']) tavern(ken, { action: 'recruit', key: k });
@@ -632,9 +632,9 @@ test('仲間に なる まもの: パーティーが いっぱいなら 馬車�
 });
 
 // ───────────── みちびきの糸 ─────────────
-test('みちびきの糸: 道具屋で 売っている・読みがな・洞窟の 中だけ', () => {
+test('導きの糸: 道具屋で 売っている・読みがな・洞窟の 中だけ', () => {
   const it = ITEMS[ESCAPE_ITEM];
-  assert.equal(it.name, 'みちびきの糸');
+  assert.equal(it.name, '導きの糸');
   assert.ok(it.price >= 60 && it.price <= 80);
   assert.equal(it.type, 'use');
   assert.ok(it.field && !it.battle);
@@ -644,7 +644,7 @@ test('みちびきの糸: 道具屋で 売っている・読みがな・洞窟�
   assert.ok(!isDungeonMap(MAPS.overworld) && !isDungeonMap(MAPS.casino) && !isDungeonMap(MAPS.medal_castle), 'たてものの 中は のぞく');
 });
 
-test('みちびきの糸: なげきの洞窟 地下2階 → 洞窟の 入り口の 外（ついていく 家族も）・外では 使えない', { timeout: 60000 }, async () => {
+test('導きの糸: なげきの洞窟 地下2階 → 洞窟の 入り口の 外（ついていく 家族も）・外では 使えない', { timeout: 60000 }, async () => {
   const { world, mama, ken, c, mamaId } = await family(72);
   c.items.push({ id: ESCAPE_ITEM, n: 2 });
   // 外では 使えない（へらない）
@@ -664,19 +664,19 @@ test('みちびきの糸: なげきの洞窟 地下2階 → 洞窟の 入り口�
   ken.s.y = CAVE_ENTRANCE.y + 0.5;
   world.onEnterTile(ken.s, CAVE_ENTRANCE.x, CAVE_ENTRANCE.y);
   assert.equal(ken.s.map, 'cave_b1');
-  assert.equal(c.dungeonFrom?.map, 'overworld', '入った 場所を おぼえる');
+  assert.equal(c.dungeonFrom?.map, 'overworld', '入った 場所を 覚える');
   world.placeSession(ken.s, 'cave_b2', 20.5, 20.5, 'down', true);
   world.placeSession(mama.s, 'cave_b2', 21.5, 20.5, 'down', true);
   mama.s.follow = true;
-  assert.equal(c.dungeonFrom?.in, 'cave_b1', '階を おりても わすれない');
+  assert.equal(c.dungeonFrom?.in, 'cave_b1', '階を 降りても 忘れない');
   r = menu(ken, { action: 'useItem', id: ESCAPE_ITEM });
   assert.ok(r.ok, r.text);
   assert.match(r.text, /なげきの洞窟の外/);
   assert.equal(ken.s.map, 'overworld');
   assert.ok(Math.abs(ken.s.x - (CAVE_ENTRANCE.x + 0.5)) < 1.5 && ken.s.y > CAVE_ENTRANCE.y && ken.s.y < CAVE_ENTRANCE.y + 3, '入り口の すぐ 外');
-  assert.equal(mama.s.map, 'overworld', 'ついていく 家族も いっしょ');
+  assert.equal(mama.s.map, 'overworld', 'ついていく 家族も 一緒');
   assert.equal(itemCount(c, ESCAPE_ITEM), 1);
-  assert.equal(c.dungeonFrom, undefined, '外に 出たら わすれる');
+  assert.equal(c.dungeonFrom, undefined, '外に 出たら 忘れる');
   // カジノの 中では 使えない
   world.placeSession(ken.s, 'casino', 14, 15, 'up', true);
   r = menu(ken, { action: 'useItem', id: ESCAPE_ITEM });
@@ -684,7 +684,7 @@ test('みちびきの糸: なげきの洞窟 地下2階 → 洞窟の 入り口�
   assert.equal(itemCount(c, ESCAPE_ITEM), 1);
 });
 
-test('みちびきの糸: 嵐の塔の 屋上・宝の洞窟・読み込みなおし・新しい 何階もの 洞窟', { timeout: 60000 }, async () => {
+test('導きの糸: 嵐の塔の 屋上・宝の洞窟・読み込みなおし・新しい 何階もの 洞窟', { timeout: 60000 }, async () => {
   const { world, ken, c } = await family(73);
   c.items.push({ id: ESCAPE_ITEM, n: 9 });
   const use = () => menu(ken, { action: 'useItem', id: ESCAPE_ITEM });
@@ -736,24 +736,24 @@ test('みちびきの糸: 嵐の塔の 屋上・宝の洞窟・読み込みな�
     assert.deepEqual(dungeonExit(world, s), { map: 'overworld', x: 90.5, y: 30.5, dir: 'down' }, 'もう 1つの 入り口から 入った とき');
     s.char.dungeonFrom = null;
     s.map = 'zz_f3';
-    assert.equal(dungeonExit(world, s).x, 90.5, 'おぼえて いなければ 近い 出口');
+    assert.equal(dungeonExit(world, s).x, 90.5, '覚えて いなければ 近い 出口');
   } finally {
     for (const k of Object.keys(tmp)) delete MAPS[k];
   }
 });
 
-test('家族の キャラを 消すと、ほかの 人の パーティー・馬車からも はずれる（見えない 席が のこらない）', { timeout: 60000 }, async () => {
+test('家族の キャラを 消すと、ほかの 人の パーティー・馬車からも 外れる（見えない 席が 残らない）', { timeout: 60000 }, async () => {
   const { world, mama, ken, c, fam, mamaId } = await family(74);
   tavern(ken, { action: 'toWagon', key: fam });
   assert.deepEqual(ken.party.wagon.map((x) => x.key), [fam]);
   mama.send({ t: 'deleteChar', id: mamaId, confirm: 'ママ' });
   assert.ok(!world.data.characters[mamaId]);
-  assert.deepEqual(c.wagonKeys, [], '馬車の しるしも はずれる');
-  assert.deepEqual(ken.party.wagon, [], 'クライアントの 馬車も すぐ かわる');
+  assert.deepEqual(c.wagonKeys, [], '馬車の しるしも 外れる');
+  assert.deepEqual(ken.party.wagon, [], 'クライアントの 馬車も すぐ 変わる');
 });
 
 // ───────────── フィールドの 回復と 馬車 ─────────────
-test('フィールドの 回復: 馬車の 仲間にも 薬草・回復呪文・まんたんが とどく（洞窟の 中では 入り口で 待つ）', { timeout: 60000 }, async () => {
+test('フィールドの 回復: 馬車の 仲間にも 薬草・回復呪文・まんたんが 届く（洞窟の 中では 入り口で 待つ）', { timeout: 60000 }, async () => {
   const { world, ken, c } = await family(81);
   for (const k of ['npc_gard', 'npc_mina', 'npc_poporo', 'npc_rin']) tavern(ken, { action: 'recruit', key: k });
   assert.deepEqual(c.wagonKeys, ['npc_rin']);
@@ -765,7 +765,7 @@ test('フィールドの 回復: 馬車の 仲間にも 薬草・回復呪文・
   c.items.push({ id: 'herb', n: 5 });
   let r = menu(ken, { action: 'useItem', id: 'herb', ref: 'wagon:npc_rin' });
   assert.ok(r.ok, r.text);
-  assert.ok(rin.hp > 5, '馬車の 仲間の HPが ふえた');
+  assert.ok(rin.hp > 5, '馬車の 仲間の HPが 増えた');
   // 回復呪文（僧侶の ミーナが 馬車の リンに）
   rin.hp = 5;
   mina.mp = 99;

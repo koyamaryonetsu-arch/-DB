@@ -53,7 +53,7 @@ export function stepC11d(world, s, tx, ty) {
   const P = C11D_PADS[i];
   const has = world.hasFlagFn(s);
   if (has(C11D.t4)) {
-    world.send(s, { t: 'toast', text: `♪ ${P.note}――\n${P.c}の音の台が、やさしく、鳴った。` });
+    world.send(s, { t: 'toast', text: `♪ ${P.note}――\n${P.c}の音の台が、優しく、鳴った。` });
     return false;
   }
   const st = stateOf(world, s, true);
@@ -63,7 +63,7 @@ export function stepC11d(world, s, tx, ty) {
     st.last = i;
     if (st.n >= C11D_SONG_ORDER.length) {
       st.n = 0;
-      tell(world, s, `♪ ${P.note}――\n7つの音が、ひとつの、歌に、なった！`, 'spell');
+      tell(world, s, `♪ ${P.note}――\n7つの音が、一つの、歌に、なった！`, 'spell');
       if (!s.busy) finish(world, s);
       return true;
     }
@@ -77,7 +77,7 @@ export function stepC11d(world, s, tx, ty) {
   st.last = -1;
   st.miss++;
   const help = st.miss === C11D_PAD_HELP ? `\n${SP}「…ら、ら、ら…♪」\n（${SP}が、口ずさんでいる。台のじゅんが、光った！）` : '';
-  tell(world, s, `♪ ${P.note}…？\n${had ? '歌が、とぎれてしまった。はじめから、もう一度。' : '歌の、はじめの音では、ないみたい。'}${help}`, 'buzz');
+  tell(world, s, `♪ ${P.note}…？\n${had ? '歌が、とぎれてしまった。初めから、もう一度。' : '歌の、初めの音では、ないみたい。'}${help}`, 'buzz');
   return false;
 }
 

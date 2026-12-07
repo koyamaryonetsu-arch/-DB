@@ -174,7 +174,7 @@ test('G8: とびら 2まいと ライバル（5人ずつ・弱い 順・らん�
       const den = rv.reward.some((id) => ITEMS[id].grade === 'den');
       assert.equal(rivalTier(rv.lv), den ? 100 : last ? 80 : 60, `${rv.id}: Lv${rv.lv}`);
       assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-      assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+      assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
       assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
       assert.ok(ABILITIES[`r88r_${rv.id}`], rv.id);
     }
@@ -185,7 +185,7 @@ test('G8: とびら 2まいと ライバル（5人ずつ・弱い 順・らん�
   assert.equal(FIXED_ENCOUNTERS[rivalEnc('rm_kuno')].bg, 'grass');
 });
 
-test('G8: ガチャガチャ（2作品が ならぶ。ライバル・伝説・試練の ごほうび・店の 品は 出ない）', () => {
+test('G8: ガチャガチャ（2作品が 並ぶ。ライバル・伝説・試練の ごほうび・店の 品は 出ない）', () => {
   assert.ok(gachaWorks().includes('ranma') && gachaWorks().includes('nube'));
   const pr = gachaPool('ranma'), pn = gachaPool('nube');
   assert.equal(pr.all.length, 26);
@@ -202,7 +202,7 @@ test('G8: ガチャガチャ（2作品が ならぶ。ライバル・伝説・�
   for (const id of ['r88_rm_nyan', 'r88_rm_panda', 'r88_rm_buta', 'r88_rm_yakan', 'r88_rm_shisui', 'r88_rm_kaisui', 'r88_nb_suisho', 'r88_nb_nenju']) assert.ok(gachaPool(ITEMS[id].work).all.includes(id), id);
 });
 
-test('G8: 試練の ごほうび（乱馬 → 赤い中国服・ぬ〜べ〜 → 白衣観音経）と はじめの 品（竹のものさし）', () => {
+test('G8: 試練の ごほうび（乱馬 → 赤い中国服・ぬ〜べ〜 → 白衣観音経）と 初めの 品（竹のものさし）', () => {
   assert.equal(trialGiftOf('ranma'), 'r88_rm_china');
   assert.equal(trialGiftOf('nube'), 'r88_nb_kannon');
   assert.equal(gachaBlock('r88_rm_china'), 'trial');

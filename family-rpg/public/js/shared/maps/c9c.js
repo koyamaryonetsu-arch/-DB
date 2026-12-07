@@ -180,7 +180,7 @@ function buildPyramid() {
     p4.gates.push({ x: d.x, y: d.y, closed: T.PYR_SLAB, open: T.C9C_FLOOR, flag: C9C.song });
     p4.actions.push({ x: d.x, y: d.y, script: 'c9c_slab', show: { not: [C9C.song] } });
   }
-  p4.signs.push({ x: P4.sign.x, y: P4.sign.y, text: '石の文字ばんに、さかさの字で、こう書いてある。\n「王の歌を、さかさのじゅんに。\nまちがえし者は、下の階へ落ちる」' });
+  p4.signs.push({ x: P4.sign.x, y: P4.sign.y, text: '石の文字ばんに、逆さの字で、こう書いてある。\n「王の歌を、逆さのじゅんに。\nまちがえし者は、下の階へ落ちる」' });
   const D3 = P.c9c_p3.down;
   for (const o of cells(PYR_C4, 'O')) p4.warps.push({ x: o.x, y: o.y, to: { map: C9C_MAP.p3, x: D3.x + 0.5, y: D3.y + 0.5, dir: 'down' } });
   // 音の 間（3人組の 場面・星の音）

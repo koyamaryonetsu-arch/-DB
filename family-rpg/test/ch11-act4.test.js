@@ -285,7 +285,7 @@ async function bossUntilWin(bot, which, first, again, { mode0 = 'know', max = 8,
   return res;
 }
 
-test('幕が 開いた: もう 第3幕を クリアした 人の セーブ（古い 目標の 文）は ログインで「王宮の大とびらの中へ。…」に なおり、大とびらの 中で 始まる・前の 人は かわらない', async () => {
+test('幕が 開いた: もう 第3幕を クリアした 人の セーブ（古い 目標の 文）は ログインで「王宮の大とびらの中へ。…」に なおり、大とびらの 中で 始まる・前の 人は 変わらない', async () => {
   assert.equal(PART3_C11D_OPEN, true);
   assert.equal(act3ClearObjective(), C11D_OBJ.start);
   assert.equal(C11C_OBJ.act3, '第3部　第3章　第4幕へ（続きはアップデートで！）');
@@ -305,7 +305,7 @@ test('幕が 開いた: もう 第3幕を クリアした 人の セーブ（古
   };
   const A = await enter(done);
   assert.equal(A.c.objective, C11D_OBJ.start, '古い 文は なおる');
-  for (const [P, want] of keep) { const B = await enter(P); assert.equal(B.c.objective, want, `${P.c.name} は かわらない`); }
+  for (const [P, want] of keep) { const B = await enter(P); assert.equal(B.c.objective, want, `${P.c.name} は 変わらない`); }
   assert.equal(storyPlace(A.c).label, '第3部 第3章 第3幕', '始まる 前は 第3幕 の まま');
   A.bot.s.repelUntil = 1e15;
   await enterPalace(A.bot, { fought: [], sent: new Map() });
@@ -352,7 +352,7 @@ test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大と�
   assert.ok((sent.get(EIGHT) || 0) >= 1, `「八つの音」を 画面と 同じ 形で 送った（${sent.get(EIGHT)}）`);
   for (const f of [C11D.queen, C11D.lamp, C11D.bridge, C11D.act4]) assert.ok(c.flags[f], f);
   for (const w of ['……おかえりなさい。', '名前のランプを、ともす日', '千年後の空も、きっと、にぎやかね。', '橋の、番人に、なる', C11D_END_TITLE]) assert.ok(said(bot, w), w);
-  assert.ok(c.keyItems.includes('note_eight'), '八つめの 音（だいじな 物）');
+  assert.ok(c.keyItems.includes('note_eight'), '八つめの 音（大事な 物）');
   assert.equal(c.objective, C11D_OBJ.act4);
   assert.equal(bot.s.map, 'overworld');
   assert.ok(storyPlace(c).partClear);
@@ -367,7 +367,7 @@ test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大と�
   console.log(`  中ボス ${resD.join('→')}・女王 ${resQ.join('→')}（${q}回）・手をつなぐ ${sent.get(HOLD)}回・八つの音 ${sent.get(EIGHT)}回・戦い ${fought.length}回`);
 });
 
-test('ひとり（仲間なし）: 中ボス・女王とも 勝つまで（知って いる 動き。手をつなぐ … スピカ・アルゴル）', async () => {
+test('一人（仲間なし）: 中ボス・女王とも 勝つまで（知って いる 動き。手をつなぐ … スピカ・アルゴル）', async () => {
   const world = fixedWorld(11402);
   const { bot, c } = await player(world, 'ソラ');
   bot.s.repelUntil = 1e15;
@@ -379,7 +379,7 @@ test('ひとり（仲間なし）: 中ボス・女王とも 勝つまで（知�
   assert.equal(resQ.at(-1), 'win', `女王 ${resQ}`);
   assert.ok((sent.get(HOLD) || 0) >= 1);
   assert.ok(c.flags[C11D.act4]);
-  console.log(`  ひとり: 中ボス ${resD.join('→')}・女王 ${resQ.join('→')}・手をつなぐ ${sent.get(HOLD)}回・八つの音 ${sent.get(EIGHT) || 0}回`);
+  console.log(`  一人: 中ボス ${resD.join('→')}・女王 ${resQ.join('→')}・手をつなぐ ${sent.get(HOLD)}回・八つの音 ${sent.get(EIGHT) || 0}回`);
 });
 
 test('家族 2人（＋仲間 2人）: 音の 間を 2人で 分けて ふむ → 2人で 女王（2人とも 画面の 形で 手を つなぐ）→ 2人とも エンディングを 見る', async () => {

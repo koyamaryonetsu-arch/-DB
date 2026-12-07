@@ -39,7 +39,7 @@ test('フィールドの 宝箱・きらきら: 種は 出ない', () => {
   for (const z of zones) for (let r = 0; r < 1; r += 0.002) assert.ok(!SEED.has(sparkleLoot(z, r)), `${z} ${r}`);
 });
 
-test('宝の洞窟: 種は 出ない（ふつう・主の 宝箱 A・B）。進化の 石・めずらしい 回復の 道具は 出る', () => {
+test('宝の洞窟: 種は 出ない（普通・主の 宝箱 A・B）。進化の 石・めずらしい 回復の 道具は 出る', () => {
   const rng = makeRng(50);
   const got = new Map();
   for (let i = 0; i < 9000; i++) {
@@ -53,7 +53,7 @@ test('宝の洞窟: 種は 出ない（ふつう・主の 宝箱 A・B）。進�
 
 test('秘密のダンジョン: 休み所の ごほうびに 種は 出ない', () => {
   for (let f = 1; f <= 200; f++) for (const e of sdBigReward(f)) assert.ok(!SEED.has(e.item), `${f}階: ${e.item}`);
-  assert.ok(sdBigReward(10).some((e) => e.item === 'elf_drink' || e.item === 'revive_flower'), 'かわりの 道具');
+  assert.ok(sdBigReward(10).some((e) => e.item === 'elf_drink' || e.item === 'revive_flower'), '代わりの 道具');
   const rng = makeRng(7);
   for (let i = 0; i < 4000; i++) assert.ok(!SEED.has(sdSmallReward(1 + (i % 120), rng).item));
 });
@@ -63,7 +63,7 @@ test('錬金: 種は 作れない（材料には 使える）', () => {
   assert.ok(RECIPES.some((r) => r.ins.some((i) => SEED.has(i))), '材料には 使える');
 });
 
-test('魔物の ドロップ: 種は 前の 1/3（ふつうの 魔物は 1/96 より 出にくい）', () => {
+test('魔物の ドロップ: 種は 前の 1/3（普通の 魔物は 1/96 より 出にくい）', () => {
   let sum = 0;
   for (const sp of Object.keys(MONSTERS)) {
     for (const d of monsterDrops(sp)) {
@@ -78,7 +78,7 @@ test('魔物の ドロップ: 種は 前の 1/3（ふつうの 魔物は 1/96 �
   assert.ok(sum <= OLD_DROP_SUM / 3 + 1e-9, `${sum} <= ${OLD_DROP_SUM / 3}`);
 });
 
-test('ぬすむ: 種は 1/3 まで。ほかの 物の かわりにも ならない', () => {
+test('ぬすむ: 種は 1/3 まで。ほかの 物の 代わりにも ならない', () => {
   const seedy = [];
   for (const sp of Object.keys(MONSTERS)) if (monsterDrops(sp).some((d) => SEED.has(d.item))) seedy.push(sp);
   assert.ok(seedy.length > 20);

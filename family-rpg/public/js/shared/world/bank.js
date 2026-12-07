@@ -68,7 +68,7 @@ export function bankAction(world, s, msg, reply) {
       const b = bankOf(c);
       b.gold -= amt;
       c.gold += amt;
-      return reply(true, `${amt}ゴールドを引き出した。\n預けているお金は、のこり${b.gold}ゴールドになった。`);
+      return reply(true, `${amt}ゴールドを引き出した。\n預けているお金は、残り${b.gold}ゴールドになった。`);
     }
     case 'depositItem': {
       const it = ITEMS[msg.id];

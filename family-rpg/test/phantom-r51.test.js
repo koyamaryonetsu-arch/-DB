@@ -39,7 +39,7 @@ const { Bot, tickN } = await import('./helpers.js');
 const LIVE_AT_LOAD = PHANTOM_ORDER.filter((id) => JOBS[id]);
 
 // ───────────── 1. ランク・条件の 表 ─────────────
-test('幻の職業: 25この id・tier 4 の 名前・一覧（定義の ない 職業は 入れない。第86回 B班・A班で 2つずつ・第98回 きずなの職業で 2つ〈K1班〉＋2つ〈K2班〉＋2つ〈K3班〉＋3つ〈K4班〉ふえた）', () => {
+test('幻の職業: 25この id・tier 4 の 名前・一覧（定義の ない 職業は 入れない。第86回 B班・A班で 2つずつ・第98回 きずなの職業で 2つ〈K1班〉＋2つ〈K2班〉＋2つ〈K3班〉＋3つ〈K4班〉増えた）', () => {
   // 第86回 B班の 2つの あとに A班の 2つ（幻の書の しるしの じゅん。test/jobs-r86a.test.js）・その あとに 第98回の きずなの職業（data/kizuna.js の じゅん。test/jobs-r98a.test.js）
   assert.deepEqual(PHANTOM_ORDER, ['pirate_king', 'super_hero', 'sun_hokage', 'facility_ai', 'detective_king', 'galaxy_queen',
     'grand_magus', 'sword_saint', 'cosmic_okan', 'chaos_creator', 'dream_stadium', 'weather_god',
@@ -64,7 +64,7 @@ test('幻の職業: 25この id・tier 4 の 名前・一覧（定義の ない 
   assert.ok(jobBattlesForLevel(5, 4) > jobBattlesForLevel(5, 3));
 });
 
-test('きわめておく 職業の id は 今の 職業（天候をあやつる者は W 班）', () => {
+test('極めておく 職業の id は 今の 職業（天候を操る者は W 班）', () => {
   const want = {
     pirate_king: ['nika', 'pirate'], super_hero: ['loto_hero', 'ss3'], sun_hokage: ['hinokami', 'hokage'],
     facility_ai: ['facility_genius', 'creator'], detective_king: ['meitantei', 'oshiri_tantei'], galaxy_queen: ['neo_queen', 'fifth_spirit'],
@@ -82,10 +82,10 @@ test('きわめておく 職業の id は 今の 職業（天候をあやつる�
   }
   assert.equal(JOBS.archmage.name, '大魔道士');
   assert.equal(JOBS.summoner.name, '天地雷鳴士');
-  assert.equal(JOBS.oshiri_tantei.name, 'おしり探偵');
+  assert.equal(JOBS.oshiri_tantei.name, 'おしりたんてい');
 });
 
-test('条件の 表: 数は 家族が えらんだ まま', () => {
+test('条件の 表: 数は 家族が 選んだ まま', () => {
   const g = (id) => PHANTOM_JOBS[id].conds.map((x) => [x.use ? x.use.join('+') : x.stat, x.goal]);
   assert.deepEqual(g('pirate_king'), [['gomu', 500], ['dmg', 200000]]);
   assert.deepEqual(g('super_hero'), [['thunderSpell+kame', 300], ['dmg', 300000]]);
@@ -111,7 +111,7 @@ test('条件の 表: 数は 家族が えらんだ まま', () => {
   }
 });
 
-test('うわさ・文: 12こ ある・漢字の きまり（神殿の うわさは 数を 言わない）', () => {
+test('うわさ・文: 12こ ある・漢字の 決まり（神殿の うわさは 数を 言わない）', () => {
   for (const id of PHANTOM_ORDER) {
     assert.ok(JOB_HINTS[id], `${id} の うわさ`);
     assert.ok(!/[0-9０-９]{2,}|万/.test(JOB_HINTS[id]), `${id}: うわさに 条件の 数を 書かない`);
@@ -119,8 +119,8 @@ test('うわさ・文: 12こ ある・漢字の きまり（神殿の うわさ�
   for (const f of ['public/js/shared/data/phantom.js', 'public/js/shared/world/phantom.js', 'public/js/client/ui/phantom-book.js', 'public/js/shared/data/jobs.js']) {
     assert.deepEqual(checkFile(new URL(`../${f}`, import.meta.url).pathname).filter((p) => p.kind !== 'kana'), [], f);
   }
-  assert.equal(phantomCondText('pirate_king'), 'ニカと海賊をきわめる。ゴムゴムの技を500回使う。あたえたダメージの合計20万');
-  assert.match(phantomCondText('weather_god'), /^天候をあやつる者と天地雷鳴士をきわめる/);
+  assert.equal(phantomCondText('pirate_king'), 'ニカと海賊を極める。ゴムゴムの技を500回使う。与えたダメージの合計20万');
+  assert.match(phantomCondText('weather_god'), /^天候を操る者と天地雷鳴士を極める/);
   assert.equal(bigNum(9999), '9999');
   assert.equal(bigNum(200000), '20万');
   assert.equal(bigNum(123456), '12.3万');
@@ -130,7 +130,7 @@ test('技の ランク: 幻の職業は MP −35%・6回行動・2段階・回�
   assert.deepEqual(tierMods(4), { mpMul: 0.65, acts: BUFF_ACTS + 3, stages: 2, healMul: 1.25 });
   assert.equal(TIER_MODS.length, 5);
   assert.equal(tierMods(9), tierMods(4));
-  assert.deepEqual(tierMods(3), { mpMul: 0.7, acts: BUFF_ACTS + 2, stages: 2, healMul: 1.2 }, '伝説は かわらない');
+  assert.deepEqual(tierMods(3), { mpMul: 0.7, acts: BUFF_ACTS + 2, stages: 2, healMul: 1.2 }, '伝説は 変わらない');
 });
 
 // ───────────── 2. 技の タグ ─────────────
@@ -289,7 +289,7 @@ async function solo(seed = 51) {
   return { world, bot, c };
 }
 
-test('戦いの おわりで キャラの c.feats に 足す（自分と 人の 仲間。第66回）・幻の職業の 知らせ', async () => {
+test('戦いの 終わりで キャラの c.feats に 足す（自分と 人の 仲間。第66回）・幻の職業の 知らせ', async () => {
   const { world, bot, c } = await solo();
   const posts = [];
   world.boardPost = (m) => posts.push(m);
@@ -329,20 +329,20 @@ test('戦いの おわりで キャラの c.feats に 足す（自分と 人の 
   // 掲示板が ない・こわれていても 止まらない
   delete world.boardPost;
   c.jobs.hiten = { lv: JOB_MAX_LEVEL, b: 999 };
-  assert.equal(phantomAfterBattle(world, c).length, 2, '天下無双の剣聖・天下無双の剣豪（第98回 K2班: 飛天御剣流継承者を きわめると 2つ）');
+  assert.equal(phantomAfterBattle(world, c).length, 2, '天下無双の剣聖・天下無双の剣豪（第98回 K2班: 飛天御剣流継承者を 極めると 2つ）');
   world.boardPost = () => { throw new Error('x'); };
   c.jobs.creator = { lv: JOB_MAX_LEVEL, b: 999 };
   assert.equal(phantomAfterBattle(world, c).length, 2, '天才しせつ管理者AI・破壊と創造の神');
 });
 
-test('セーブ: c.feats を ととのえる（こわれた 数・みじかい 形・知らない タグも のこす）', () => {
+test('セーブ: c.feats を 整える（こわれた 数・短い 形・知らない タグも 残す）', () => {
   const c = hero('s1', 'warrior');
   c.feats = { use: { gomu: 12.7, sword: -3, bad: 'x', future_tag: 4, 'あ': 3 }, dmg: '9', heal: 300, crit: NaN, big5000: 2, rv: 3, junk: 1 };
   repairChar(c);
   assert.deepEqual(c.feats, { use: { gomu: 12, future_tag: 4 }, dmg: 0, dmgSpell: 0, dmgFire: 0, heal: 300, crit: 0, big5000: 2, rv: 3 });
   const again = JSON.parse(JSON.stringify(c));
   repairChar(again);
-  assert.deepEqual(again.feats, c.feats, '何回 ととのえても おなじ');
+  assert.deepEqual(again.feats, c.feats, '何回 整えても おなじ');
   // 記録の ない 人は そのまま（つくらない）
   const n = hero('s2', 'warrior');
   repairChar(n);
@@ -359,7 +359,7 @@ test('セーブ: c.feats を ととのえる（こわれた 数・みじかい �
   assert.equal(m.feats, undefined);
 });
 
-test('データ合わせ: 両方で ふえた ぶんを たす（どちらの 数より 下に しない）・見つけた しるしは 両方', () => {
+test('データ合わせ: 両方で 増えた ぶんを たす（どちらの 数より 下に しない）・見つけた しるしは 両方', () => {
   const base = { use: { gomu: 10 }, dmg: 1000, rv: 1 };
   const ours = { use: { gomu: 15, sword: 2 }, dmg: 1500, crit: 3, rv: 1 };
   const theirs = { use: { gomu: 30 }, dmg: 1200, heal: 50, rv: 4 };
@@ -395,12 +395,12 @@ const FULL = () => ({
   dmg: 987654321, dmgSpell: 87654321, dmgFire: 7654321, heal: 6543210, crit: 54321, big5000: 4321, rv: 4095, ok: 4095,
 });
 
-test('引っ越しコード: 記録が もとどおり（KIZUNA-2・KIZUNA-3 の みじかい 形）', () => {
+test('引っ越しコード: 記録が もとどおり（KIZUNA-2・KIZUNA-3 の 短い 形）', () => {
   const c = hero('t1', 'warrior');
   c.feats = toFeats(FULL());
   const s = packFeats(c.feats);
   // 第86回 B班: タグが 3つ（fist・counter・sakusen）・A班: 4つ（kabau・yokai・bolt・karyu）ふえた ので 170 → 230
-  assert.ok(s.length < 230, `みじかい 形 ${s.length}文字`);
+  assert.ok(s.length < 230, `短い 形 ${s.length}文字`);
   assert.deepEqual(unpackFeats(s), c.feats);
   const r = parseCode(exportCode(JSON.parse(JSON.stringify(c))));
   assert.ok(r.ok, r.reason);
@@ -455,12 +455,12 @@ if (FAKE) {
   JOBS.pirate_king = { ...JOBS.nika, id: 'pirate_king', name: '海賊王', kana: 'かいぞくおう', short: '海賊王', tier: 4, req: ['nika', 'pirate'], reqSuper: undefined, learn: [[1, 'go_pistol']] };
 }
 
-test('なれる しくみ: 2つを きわめて やりこみの 条件も（片方で 条件が 見える）', () => {
+test('なれる しくみ: 2つを 極めて やりこみの 条件も（片方で 条件が 見える）', () => {
   const c = hero('u1', 'warrior');
   assert.equal(jobKnown(c, 'pirate_king'), false);
   assert.equal(phantomSeen(c, 'pirate_king'), false);
   c.jobs.nika = { lv: JOB_MAX_LEVEL, b: 999 };
-  assert.equal(jobKnown(c, 'pirate_king'), true, '片方を きわめると 見える');
+  assert.equal(jobKnown(c, 'pirate_king'), true, '片方を 極めると 見える');
   assert.equal(phantomSeen(c, 'pirate_king'), true);
   assert.equal(jobUnlocked(c, 'pirate_king'), false);
   c.jobs.pirate = { lv: JOB_MAX_LEVEL, b: 999 };
@@ -485,7 +485,7 @@ test('なれる しくみ: 2つを きわめて やりこみの 条件も（片�
   assert.equal(condNow(e, PHANTOM_JOBS.super_hero.conds[0]), 300);
 });
 
-test('転職: 神殿で 幻の職業に なる・はじめての 時だけ 掲示板（phantom_get）・まだの 時は 条件も 出す', async () => {
+test('転職: 神殿で 幻の職業に なる・初めての 時だけ 掲示板（phantom_get）・まだの 時は 条件も 出す', async () => {
   const { world, bot, c } = await solo(52);
   const posts = [];
   world.boardPost = (m) => posts.push(m);
@@ -509,7 +509,7 @@ test('転職: 神殿で 幻の職業に なる・はじめての 時だけ 掲�
   assert.equal(posts[0].job, 'pirate_king');
   assert.equal(posts[0].charId, c.id);
   assert.equal(posts[0].text, `${c.name}が、幻の職業「海賊王」になった！`);
-  assert.match(posts[0].detail, /ニカと海賊をきわめる/);
+  assert.match(posts[0].detail, /ニカと海賊を極める/);
   // もう一度 なっても のせない
   svc({ kind: 'jobChange', job: 'warrior' });
   r = svc({ kind: 'jobChange', job: 'pirate_king' });
@@ -521,7 +521,7 @@ test('転職: 神殿で 幻の職業に なる・はじめての 時だけ 掲�
 });
 const checkTextOk = (s) => (/[ 　](?=[぀-ヿ一-鿿])/.test(s.replace(/\n/g, '')) ? ['space'] : []);
 
-test('なれるように なった 知らせ（戦いの おわり。1回だけ）', () => {
+test('なれるように なった 知らせ（戦いの 終わり。1回だけ）', () => {
   const c = hero('n1', 'warrior');
   c.jobs.nika = { lv: JOB_MAX_LEVEL, b: 999 };
   c.jobs.pirate = { lv: JOB_MAX_LEVEL, b: 999 };
@@ -531,7 +531,7 @@ test('なれるように なった 知らせ（戦いの おわり。1回だけ�
   assert.ok(!phantomAfterBattle(null, c).some((l) => l.includes('なれるように')), '2回めは 出さない');
 });
 
-test('幻の書: はじめは ？？？・片方を きわめると 名前と 条件（✔ と メーター）', () => {
+test('幻の書: 初めは ？？？・片方を 極めると 名前と 条件（✔ と メーター）', () => {
   const c = hero('b1', 'warrior');
   let rows = phantomBook(c);
   assert.equal(rows.length, PHANTOM_ORDER.length);
@@ -557,7 +557,7 @@ test('幻の書: はじめは ？？？・片方を きわめると 名前と �
   // 天候の神（天候をあやつる者が まだ ない とき）も 名前が 出る
   c.jobs.summoner = { lv: JOB_MAX_LEVEL, b: 999 };
   const wg = phantomBook(c).find((r) => r.id === 'weather_god');
-  assert.equal(wg.masters[0].name, JOBS.tenkou_tsukai ? JOBS.tenkou_tsukai.name : '天候をあやつる者');
+  assert.equal(wg.masters[0].name, JOBS.tenkou_tsukai ? JOBS.tenkou_tsukai.name : '天候を操る者');
 });
 
 test('記録の 入れもの: newFeat は 0 から', () => {

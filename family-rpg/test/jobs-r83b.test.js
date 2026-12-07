@@ -38,7 +38,7 @@ const NEW = ['elem_teacher', 'nube', 'jigoku_sensei'];
 const TREE = {
   elem_teacher: ['小学校の先生', 1, ['civil_local', 'schoolkid'], undefined],
   nube: ['霊能力教師ぬ〜べ〜', 2, ['elem_teacher'], undefined],
-  jigoku_sensei: ['おにの手の地獄先生', 3, ['nube'], 1],
+  jigoku_sensei: ['鬼の手の地獄先生', 3, ['nube'], 1],
 };
 const SUMS = { elem_teacher: 7.2, nube: 8.4, jigoku_sensei: 9.6 };
 const RANGE = [[6.05, 7.35], [6.65, 8.0], [7.75, 9.05], [9.3, 10.2]];
@@ -103,7 +103,7 @@ test('第83回 B: ぬ〜べ〜の 系統の 3つの 職業（上級職から 伝
   assert.equal(jobReqText('jigoku_sensei'), '霊能力教師ぬ〜べ〜Lv10＋ほかの超級職1つLv10');
 });
 
-test('第83回 B: なれる 順番（地方公務員と 小学生 → 先生 → ぬ〜べ〜 → ほかの 超級職も きわめて 地獄先生）', () => {
+test('第83回 B: なれる 順番（地方公務員と 小学生 → 先生 → ぬ〜べ〜 → ほかの 超級職も 極めて 地獄先生）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'civil_local' });
   assert.equal(jobUnlocked(c, 'elem_teacher'), false);
   master(c, 'civil_local');
@@ -125,7 +125,7 @@ test('第83回 B: なれる 順番（地方公務員と 小学生 → 先生 →
   assert.ok(learnedAbilities(c).includes('js_renda'));
 });
 
-test('第83回 B: 強さは 設計の 表の とおり・段の はんい・武器（素手・つえ・たて）・守る 確率・おにの手の 上限', () => {
+test('第83回 B: 強さは 設計の 表の とおり・段の はんい・武器（素手・つえ・たて）・守る 確率・鬼の手の 上限', () => {
   for (const j of NEW) {
     const t = JOBS[j].tier;
     assert.ok(Math.abs(sum(j) - SUMS[j]) < 1e-9, `${j} ${sum(j)}`);
@@ -150,7 +150,7 @@ test('第83回 B 技: 6つずつ（伝説は Lv1・3・5・7・8・10）・Lv10 
     const ids = learn.map(([, id]) => id);
     assert.equal(ids.at(-1), `${j}_sig`);
     const mps = ids.map((id) => ABILITIES[id].mp);
-    assert.equal(Math.max(...mps), mps.at(-1), `${j}: Lv10 が いちばん MP`);
+    assert.equal(Math.max(...mps), mps.at(-1), `${j}: Lv10 が 一番 MP`);
     const attacks = ids.filter((id) => ['enemy', 'enemies'].includes(ABILITIES[id].target) && ['phys', 'magic'].includes(partsOf(ABILITIES[id].effect)[0].type));
     assert.ok(attacks.length >= 2, `${j}: 攻撃技 ${attacks.length}`);
     for (const id of ids) {
@@ -176,7 +176,7 @@ test('第83回 B 技: 6つずつ（伝説は Lv1・3・5・7・8・10）・Lv10 
   assert.deepEqual(GHOST, { spirit: 1.5, undead: 1.5, demon: 1.5 });
 });
 
-test('第83回 B 幽霊に 強い: おふだ（呪文）・おにの手（物理）は アンデッドに ×1.5、ほかの 種類は そのまま', () => {
+test('第83回 B 幽霊に 強い: おふだ（呪文）・鬼の手（物理）は アンデッドに ×1.5、ほかの 種類は そのまま', () => {
   const { b, me } = setup('nube');
   const [rock, , skel] = b.enemies;
   const ofuda = ABILITIES.et_ofuda.effect;
@@ -185,7 +185,7 @@ test('第83回 B 幽霊に 強い: おふだ（呪文）・おにの手（物理
   assert.equal(b.calcMagic(me, rock, ofuda, 1, true).dmg, b.calcMagic(me, rock, { ...ofuda, vsRace: undefined }, 1, true).dmg);
   const oni = ABILITIES.nb_onite.effect;
   const p1 = b.calcPhys(me, skel, oni, 1, 'phys', true).dmg / b.calcPhys(me, skel, { ...oni, vsRace: undefined }, 1, 'phys', true).dmg;
-  assert.ok(Math.abs(p1 - 1.5) < 0.05, `おにの手 ${p1}`);
+  assert.ok(Math.abs(p1 - 1.5) < 0.05, `鬼の手 ${p1}`);
   // ほかの 職業の 呪文は 種類を 見ない（vsRace が ない）
   assert.equal(b.calcMagic(me, skel, { type: 'magic', base: [50, 50] }, 1, true).dmg, b.calcMagic(me, rock, { type: 'magic', base: [50, 50] }, 1, true).dmg * (skel.resist.light ? 1 : 1));
   // おふだを 使うと 光の 呪文の ダメージ
@@ -194,7 +194,7 @@ test('第83回 B 幽霊に 強い: おふだ（呪文）・おにの手（物理
 });
 
 // ───────────── おにの手 ─────────────
-test('第83回 B おにの手: 出すと +15%・自分の 番ごとに +15% と HP 6% へる・ぬ〜べ〜は 60% まで・もう一度で 封印', () => {
+test('第83回 B 鬼の手: 出すと +15%・自分の 番ごとに +15% と HP 6% へる・ぬ〜べ〜は 60% まで・もう一度で 封印', () => {
   const { b, me } = setup('nube', { seed: 3 });
   const f = b.enemies[0];
   const base = b.calcPhys(me, f, { mult: 1 }, 1, 'phys', true).dmg;
@@ -219,7 +219,7 @@ test('第83回 B おにの手: 出すと +15%・自分の 番ごとに +15% と 
   assert.equal(oniMaxOf(me), 0.6);
   const now = b.calcPhys(me, f, { mult: 1 }, 1, 'phys', true).dmg;
   assert.ok(Math.abs(now / base - 1.6) < 0.03, `ダメージ ${now}/${base}`);
-  assert.deepEqual(r83bMarks(pub(me)).map((m) => m.text), ['おにの手+60%']);
+  assert.deepEqual(r83bMarks(pub(me)).map((m) => m.text), ['鬼の手+60%']);
   // もう一度 使うと ふういん（HP は もう へらない）
   const off = actNow(b, me, { type: 'ability', id: 'nb_dasu' });
   assert.equal(off.oniOff, me.id);
@@ -231,7 +231,7 @@ test('第83回 B おにの手: 出すと +15%・自分の 番ごとに +15% と 
   assert.equal(r83bPhysMult(me), 1);
 });
 
-test('第83回 B おにの手: 地獄先生は 90% まで・HP で たおれない（あぶない 時は 自動で 封印）・かくせい・最大出力', () => {
+test('第83回 B 鬼の手: 地獄先生は 90% まで・HP で 倒れない（危ない 時は 自動で 封印）・覚醒・最大出力', () => {
   const { b, me } = setup('jigoku_sensei', { seed: 4 });
   actNow(b, me, { type: 'ability', id: 'nb_dasu' });
   for (let k = 0; k < 6; k++) actNow(b, me, { type: 'defend' });
@@ -258,7 +258,7 @@ test('第83回 B おにの手: 地獄先生は 90% まで・HP で たおれな�
   for (let k = 0; k < 3; k++) {
     const h = me.hp;
     actNow(b, me, { type: 'defend' });
-    assert.equal(me.hp, h, `かくせい ${k}`);
+    assert.equal(me.hp, h, `覚醒 ${k}`);
     assert.equal(Math.round(oniPct(me) * 100), 90);
   }
   assert.equal(pub(me).oniAwake, 0);
@@ -299,7 +299,7 @@ test('第83回 B 生徒を 守る: 弱った 仲間への 1人の 攻撃を 自�
   assert.ok(js > nb);
   assert.equal(count('elem_teacher', 0.25), 0, '上級職は 自動で かばわない');
   assert.equal(count('jigoku_sensei', 0.8), 0, '元気な 仲間は かばわない');
-  assert.equal(count('jigoku_sensei', 0.25, 0.15), 0, '先生が たおれそうな 時は かばわない');
+  assert.equal(count('jigoku_sensei', 0.25, 0.15), 0, '先生が 倒れそうな 時は かばわない');
 });
 
 test('第83回 B 生徒を 守る: 全体の 攻撃では 弱った 仲間 1人ぶんだけ かばう（先生が 2回 受ける）', () => {
@@ -324,7 +324,7 @@ test('第83回 B 生徒を 守る: 全体の 攻撃では 弱った 仲間 1人�
   assert.ok(covered >= 10, `全体 ${covered}/20`);
 });
 
-test('第83回 B 体をはって守る: 次の 番まで 仲間全員を かばい、受ける ダメージが へる・次の 番で おわる', () => {
+test('第83回 B 体をはって守る: 次の 番まで 仲間全員を かばい、受ける ダメージが へる・次の 番で 終わる', () => {
   const { b, me, m1 } = setup('elem_teacher', { seed: 7 });
   const ev = actNow(b, me, { type: 'ability', id: 'elem_teacher_sig' });
   for (const l of ev.lines) textOk(l, 'shield');
@@ -343,7 +343,7 @@ test('第83回 B 体をはって守る: 次の 番まで 仲間全員を かば�
   }
   actNow(b, me, { type: 'defend' });
   assert.equal(me.teShield, undefined);
-  assert.ok(!me.cover, '次の 番で おわる');
+  assert.ok(!me.cover, '次の 番で 終わる');
 });
 
 test('第83回 B 生徒たちの声: HP が 少ないほど 物理が 強い（この 戦いの 間）・じわじわ 回復', () => {
@@ -357,7 +357,7 @@ test('第83回 B 生徒たちの声: HP が 少ないほど 物理が 強い（�
 });
 
 // ───────────── オート ─────────────
-test('第83回 B オート: ボスで おにの手を 出す・HP 4わりで 封印しなおす・状態異常に かんのんきょう・幽霊に おふだ／おにの手', () => {
+test('第83回 B オート: ボスで 鬼の手を 出す・HP 4わりで 封印しなおす・状態異常に かんのんきょう・幽霊に おふだ／鬼の手', () => {
   let out = 0, seal = 0, kan = 0, ghost = 0, normal = 0;
   for (let s = 1; s <= 20; s++) {
     const a = setup('nube', { seed: s, boss: true });
@@ -396,7 +396,7 @@ test('第83回 B オート: ボスで おにの手を 出す・HP 4わりで 封
   assert.ok(nghost >= 5, `ぬ〜べ〜 ${nghost}`);
 });
 
-test('第83回 B オート: ほかの 職業（治す 技・光の 技を もつ 大神官 など）の オートは かわらない（運も 使わない）', async () => {
+test('第83回 B オート: ほかの 職業（治す 技・光の 技を もつ 大神官 など）の オートは 変わらない（運も 使わない）', async () => {
   const { r83bPlan, r83bSeal } = await import('../public/js/shared/battle-r83b.js');
   const { b, me } = setup('nube', { seed: 5, enemies: ['lamp', 'skeleton'], boss: true });
   me.job = 'high_priest';
@@ -412,7 +412,7 @@ test('第83回 B オート: ほかの 職業（治す 技・光の 技を もつ
   assert.equal(used, 0, '運を 使わない');
 });
 
-test('第83回 B オート: 完全オートの ボス戦でも こわれない（おにの手で たおれない・ほかの 仲間の オートは かわらない）', () => {
+test('第83回 B オート: 完全オートの ボス戦でも こわれない（鬼の手で 倒れない・ほかの 仲間の オートは 変わらない）', () => {
   for (const job of NEW) {
     const { b, me } = setup(job, { seed: 11, boss: true });
     for (const e of b.enemies) { e.actions = [{ w: 1, id: 'attack' }]; e.atk = 260; }
@@ -470,7 +470,7 @@ test('第83回 B: タグで 合体技に 入れる（3つ 以上）・職業の�
     assert.ok(Array.isArray(adj) && adj.length === 3 && adj.every((v) => v >= 0.3 && v <= 3), `${j}: ${adj}`);
     const sk = phantomSkills(j);
     assert.ok(sk.length >= 3, j);
-    assert.ok(!sk.some((id) => ['oniHand', 'oniAwake', 'teShield', 'teKoe'].includes(partsOf(ABILITIES[id].effect)[0].type)), 'まぼろしは おにの手を 出さない');
+    assert.ok(!sk.some((id) => ['oniHand', 'oniAwake', 'teShield', 'teKoe'].includes(partsOf(ABILITIES[id].effect)[0].type)), 'まぼろしは 鬼の手を 出さない');
     textOk(TRIAL_WORDS[j], j);
     assert.ok(TRIAL_WORDS[j].length <= 32);
     textOk(masterName(j), j);
@@ -539,7 +539,7 @@ test('第83回 B 絵: 3つの 職業（男女・4方向・はみ出さない・�
 });
 
 // ───────────── えんしゅつ・画面 ─────────────
-test('第83回 B えんしゅつ: 看板の 技・おにの手の えんしゅつ・音・つなぎ・こわれない・札', () => {
+test('第83回 B えんしゅつ: 看板の 技・鬼の手の えんしゅつ・音・つなぎ・こわれない・札', () => {
   const used = new Set([...Object.keys(R83B_ABILITIES), ...Object.keys(HIRA_R83B_ABILITIES)].map((id) => ABILITIES[id].anim));
   for (const anim of R83B_ANIMS) assert.ok(used.has(anim), `${anim} は どれかの 技で 使う`);
   for (const id of Object.keys(R83B_ABILITIES)) {
@@ -571,11 +571,11 @@ test('第83回 B えんしゅつ: 看板の 技・おにの手の えんしゅ�
         for (const age of [0, 200, 600, 1200]) R83B_FINE[p.kind](ctx, { ...p, age }, Math.min(1, age / (p.life || 600)));
       }
       for (let i = 0; i < 80; i++) fx.update(40);
-      assert.equal(fx.parts.length, 0, `${anim} が おわらない`);
+      assert.equal(fx.parts.length, 0, `${anim} が 終わらない`);
     }
   }
   assert.equal(playR83bFx(new Effects(), 'fire1', [{ x: 1, y: 1 }]), false);
-  assert.deepEqual(r83bMarks({ side: 'ally', alive: true, oni: 45, oniAwake: 2, teShield: true }).map((x) => x.text), ['おにの手+45%', 'かくせい2', '体をはる']);
+  assert.deepEqual(r83bMarks({ side: 'ally', alive: true, oni: 45, oniAwake: 2, teShield: true }).map((x) => x.text), ['鬼の手+45%', '覚醒2', '体をはる']);
   assert.deepEqual(r83bMarks({ side: 'enemy', oni: 30 }), []);
   assert.deepEqual(r83bMarks({ side: 'ally', alive: true, oni: 0 }), []);
   for (const x of r83bMarks({ side: 'ally', alive: true, oni: 90, oniAwake: 3, teShield: true })) textOk(x.text, 'mark');
@@ -584,7 +584,7 @@ test('第83回 B えんしゅつ: 看板の 技・おにの手の えんしゅ�
 });
 
 // ───────────── キャラに 項目を 足さない ─────────────
-test('第83回 B: おにの手・かばう は 戦いの 中だけ（キャラの 項目は かわらない）', () => {
+test('第83回 B: 鬼の手・かばう は 戦いの 中だけ（キャラの 項目は 変わらない）', () => {
   const { b, c, me } = setup('jigoku_sensei', { seed: 12 });
   const before = Object.keys(c).sort();
   actNow(b, me, { type: 'ability', id: 'nb_dasu' });
@@ -596,7 +596,7 @@ test('第83回 B: おにの手・かばう は 戦いの 中だけ（キャラ�
 });
 
 // ───────────── 2つの 系統が 同じ パーティー（第83回 A・B） ─────────────
-test('第83回 A と B: 軍師（封神の大軍師）と 地獄先生が 同じ 戦いに いても、作戦・おにの手・自動で かばう・体をはって守る が おたがいを こわさない', async () => {
+test('第83回 A と B: 軍師（封神の大軍師）と 地獄先生が 同じ 戦いに いても、作戦・鬼の手・自動で かばう・体をはって守る が おたがいを こわさない', async () => {
   const { activePlan, CUT_FLOOR } = await import('../public/js/shared/battle-r83a.js');
   const mk = (id, name, job) => {
     const c = newCharacter({ id, name, job: 'warrior' });
@@ -629,7 +629,7 @@ test('第83回 A と B: 軍師（封神の大軍師）と 地獄先生が 同じ
     assert.ok(me.oni);
     cmdOf(b, gs, { type: 'ability', id: 'sd_sakusen', sakusen: 'seme' }, 's2');
     assert.equal(activePlan(b)?.kind, 'seme', '作戦を かえても');
-    assert.ok(me.oni && oniPct(me) >= ONI_STEP, 'おにの手は そのまま');
+    assert.ok(me.oni && oniPct(me) >= ONI_STEP, '鬼の手は そのまま');
     let covered = 0;
     for (let k = 0; k < 6; k++) {
       gs.hp = Math.floor(gs.maxHp * 0.2);
@@ -638,7 +638,7 @@ test('第83回 A と B: 軍師（封神の大軍師）と 地獄先生が 同じ
       if (ev.r83bCover) covered++;
     }
     assert.ok(covered >= 3, `かばう ${covered}/6`);
-    assert.equal(activePlan(b)?.kind, 'seme', 'かばっても 作戦は のこる');
+    assert.equal(activePlan(b)?.kind, 'seme', 'かばっても 作戦は 残る');
     for (let i = 0; i < 6; i++) { assert.ok(decideAlly(b, me)?.type); assert.ok(decideAlly(b, gs)?.type); }
   }
   // 2) 守りの作戦 ＋ 先読みの策（大技）＋ 体をはって守る でも、受ける ダメージは CUT_FLOOR より 下がらない

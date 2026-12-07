@@ -94,7 +94,7 @@ export function sandHtml(c) {
   if (c?.sMax == null) return '';
   const on = Math.max(0, c.sGrains || 0);
   const gr = `<span class="on">${'●'.repeat(on)}</span><span class="off">${'○'.repeat(Math.max(0, c.sMax - on))}</span>`;
-  const tx = c.sDizzy ? '目が回っている！今だ！' : c.sBoom ? '落ちきった！爆発する！' : on <= (c.sDizzyAt ?? 2) ? '今だ！ひっくり返せ！' : `のこり${on}つぶ`;
+  const tx = c.sDizzy ? '目が回っている！今だ！' : c.sBoom ? '落ちきった！爆発する！' : on <= (c.sDizzyAt ?? 2) ? '今だ！ひっくり返せ！' : `残り${on}つぶ`;
   return `<span class="glass">砂時計</span><span class="gr">${gr}</span><span class="tx">${tx}</span>`;
 }
 function sandCls(c) {
@@ -155,7 +155,7 @@ export function c9cDraw(scene, x, m, c, px, py, w, h, base) {
       x.ellipse(px + w / 2, py + h / 2, w * 0.56, h * 0.56, 0, 0, Math.PI * 2);
       x.fill();
       x.globalAlpha = base;
-      tag(x, px + w / 2, py + h + 4, 'なぞの守り（こたえると消える）', base, '#10203a', '#bff4ff', 104);
+      tag(x, px + w / 2, py + h + 4, 'なぞの守り（応えると消える）', base, '#10203a', '#bff4ff', 104);
     } else if (c.zRest) {
       tag(x, px + w / 2, py + h + 4, 'うーむ…（守りがない！今だ！）', base, '#1a2a10', '#c8ff8a', 104);
     } else if (c.zEvery) {
@@ -198,14 +198,14 @@ export function c9cPresent(scene, ev) {
   const warn = (t) => { g.audio.sfx('warn'); scene.banner(t, 'danger'); };
   const good = (t, s = 'crit') => { g.audio.sfx(s); scene.banner(t, 'combo'); };
   // 第92回 A班: なぞの まどが 出て いる 間の バナーは 戦いの 絵の 下の ほうに 出す（CSS の .c9c-has-top。かさならない）
-  if (ev.c9zRiddle) warn(ev.c9zRiddle.hard ? '！むずかしいなぞだ…「こたえる」で答えよう！' : '！なぞが出た！「こたえる」で答えよう！');
+  if (ev.c9zRiddle) warn(ev.c9zRiddle.hard ? '！難しいなぞだ…「こたえる」で答えよう！' : '！なぞが出た！「こたえる」で答えよう！');
   if (ev.c9zAnswer) {
     // 第110回 M班: soft … なぞの 守りも さかさまも ない 形
     if (ev.c9zAnswer.ok) good(ev.c9zAnswer.soft ? 'せいかい！ナゾカケが考え込んだ！' : 'せいかい！なぞの守りが消えた！', 'sparkle');
-    else warn(ev.c9zAnswer.soft ? 'ちがう…！' : 'ちがう…！頭がさかさまに…');
+    else warn(ev.c9zAnswer.soft ? 'ちがう…！' : 'ちがう…！頭が逆さまに…');
   }
   if (ev.c9zTimeout) { scene.shake?.(700, 8); warn(`時間切れ！答えは『${ev.c9zTimeout.answer}』だった…`); }
-  if (ev.c9zDown) { showTop(scene, '', 'c9c-top'); good('なぞの番人に、みとめられた！', 'sparkle'); }
+  if (ev.c9zDown) { showTop(scene, '', 'c9c-top'); good('なぞの番人に、認められた！', 'sparkle'); }
   if (ev.c9sEmpty) { scene.shake?.(300, 3); warn('！砂が落ちきった！次は爆発！'); }
   if (ev.c9sBoom) scene.shake?.(1000, 12);
   if (ev.c9sFlip) {
@@ -234,9 +234,9 @@ export function c9cCmdItems(scene, a) {
   if (m && (a.abilities || []).includes(FLIP)) {
     const low = (m.sGrains ?? 9) <= (m.sDizzyAt ?? 2);
     items.push({ html: `<span class="dual-cmd">ひっくり返す</span>${low ? '<span class="tag">今だ！</span>' : ''}`, value: 'c9cflip', cls: 'k-dual' });
-    info = m.sBoom ? '砂が落ちきった！「ひっくり返す」か「防御」で、爆発にそなえよう。'
+    info = m.sBoom ? '砂が落ちきった！「ひっくり返す」か「防御」で、爆発に備えよう。'
       : low ? '砂が少ない！今「ひっくり返す」と、中の3人の目が回る！'
-        : `砂のこり ${m.sGrains}つぶ。砂が2つぶ以下になってから「ひっくり返す」と、目を回せる（早すぎると、はんげき）。`;
+        : `砂残り ${m.sGrains}つぶ。砂が2つぶ以下になってから「ひっくり返す」と、目を回せる（早すぎると、はんげき）。`;
   }
   return { items, info };
 }

@@ -91,10 +91,10 @@ test('第29回の 職業: 職業の 木（id・名前・ランク・なる じ�
     assert.equal(j.id, id);
     assert.equal(j.name, name, `${id} の 名前`);
     assert.equal(tierOf(id), tier, `${id} の ランク`);
-    assert.ok(ORDERS[tier].includes(id), `${id} の ならび`);
+    assert.ok(ORDERS[tier].includes(id), `${id} の 並び`);
     assert.equal(ALL_JOBS.filter((x) => x === id).length, 1);
     if (req) assert.deepEqual(j.req, req, `${id} の じょうけん`);
-    else assert.equal(j.req, undefined, `${id} は はじめから なれる`);
+    else assert.equal(j.req, undefined, `${id} は 初めから なれる`);
     assert.equal(j.reqSuper, reqSuper, `${id} の reqSuper`);
     if (tier >= 2) assert.ok(JOB_HINTS[id], `${id} の 神殿の うわさ`);
     for (const s of [j.name, j.desc, j.short, JOB_HINTS[id] || '']) assert.deepEqual(checkText(s), [], `${id}: ${s}`);
@@ -114,7 +114,7 @@ test('第29回の 職業: 職業の 木（id・名前・ランク・なる じ�
   assert.ok(services.includes('${LEGEND_ORDER.length}こ'), '神殿の 伝説の 一覧（第66回から 数で 出す。LEGEND_ORDER に 入っていれば よい）');
 });
 
-test('第29回の 職業: なれる 順番（るろうに剣士は はじめから → 人斬り → ひ村 → 飛天）', () => {
+test('第29回の 職業: なれる 順番（るろうに剣士は 初めから → 人斬り → ひ村 → 飛天）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'rurouni' });
   assert.equal(c.job, 'rurouni', 'はじめから えらべる');
   assert.equal(jobUnlocked(c, 'hitokiri'), false);
@@ -122,11 +122,11 @@ test('第29回の 職業: なれる 順番（るろうに剣士は はじめか�
   assert.equal(jobUnlocked(c, 'hitokiri'), true);
   assert.equal(jobKnown(c, 'himura'), false, 'ひ村抜刀さいは まだ 秘密');
   master(c, 'hitokiri');
-  assert.equal(jobKnown(c, 'himura'), true, '人斬りを きわめると うわさ');
+  assert.equal(jobKnown(c, 'himura'), true, '人斬りを 極めると うわさ');
   assert.equal(jobUnlocked(c, 'himura'), true);
   assert.equal(jobKnown(c, 'hiten'), false);
   master(c, 'himura');
-  assert.equal(jobKnown(c, 'hiten'), true, 'ひ村を きわめると うわさ');
+  assert.equal(jobKnown(c, 'hiten'), true, 'ひ村を 極めると うわさ');
   assert.equal(jobUnlocked(c, 'hiten'), false, 'ひ村だけでは まだ');
   master(c, 'abarenbo_shogun');
   assert.equal(jobUnlocked(c, 'hiten'), false, '伝説の 職業は 数えない');
@@ -217,7 +217,7 @@ test('第29回の 技: 5〜6こ・Lv10 が 一番 MP・看板の 技・攻撃技
   for (const n of ['おろ？', 'おせんたくでござる', 'お茶にするでござる', '白いマントをぬぐ']) assert.ok(Object.values(JOB8_ABILITIES).some((a) => a.name === n), n);
 });
 
-test('第29回の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第29回の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -286,7 +286,7 @@ test('第29回の ひらめき技: 上級職より 上の 3つに 1〜2こ・そ
   assert.ok(!hiraRelated('hi_shin_kuzu', partyJobSet([{ job: 'warrior' }])));
 });
 
-test('第29回の ひらめき技は たたかいで 使えて、元の 技を 使い込むと ひらめく', () => {
+test('第29回の ひらめき技は 戦いで 使えて、元の 技を 使い込むと ひらめく', () => {
   let n = 0;
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
@@ -465,7 +465,7 @@ function checkImg(img, what) {
 }
 const DIRS = ['down', 'left', 'up', 'right'];
 
-test('第29回の みため: 着物と はかま・こしの 刀・長い 赤毛・十字の きず・飛天は 白い マント', () => {
+test('第29回の みため: 着物と はかま・こしの 刀・長い 赤毛・十字の 傷・飛天は 白い マント', () => {
   assert.deepEqual(Object.keys(R29_OUTFIT).sort(), [...NEW].sort());
   assert.deepEqual(Object.keys(R29_OLD_LOOK).sort(), [...NEW].sort());
   const look = { body: 0, style: 'short', hcol: 'black', tone: 'light', color: 0 };
@@ -476,7 +476,7 @@ test('第29回の みため: 着物と はかま・こしの 刀・長い 赤毛
     const B = jobBody(j);
     assert.equal(B.hair, 'rurouni');
     assert.equal(B.hcol, 'rurouni');
-    assert.ok(B.cross, `${j}: 十字の きず`);
+    assert.ok(B.cross, `${j}: 十字の 傷`);
     assert.equal(lookToOpts(look, j, { weapon: null, armor: 'cloth', shield: null, head: null, acc: null }).outfit, 'hakama');
   }
   assert.ok(outfitOf({ ...look, cloth: '#888888' }, 'hiten', 'cloth', false).mantle29, '飛天の マント');
@@ -501,7 +501,7 @@ test('第29回の みため: 着物と はかま・こしの 刀・長い 赤毛
   assert.ok(jobBody('hiten').cross);
 });
 
-test('第29回の みため: 男女・4方向・2コマ・2つの 大きさ・そうびを かえても はみ出さない（パレットの きまり）', () => {
+test('第29回の みため: 男女・4方向・2コマ・2つの 大きさ・そうびを かえても はみ出さない（パレットの 決まり）', () => {
   const EQS = [undefined, 'iron_sword,cloth,,', 'iron_sword,iron_armor,iron_shield,iron_helm', ',chain_mail,,leather_hat', 'sakabatou,cloth,,'];
   for (const j of NEW) {
     for (const body of [0, 1]) {
@@ -532,7 +532,7 @@ function fakeCtx() {
   return { ctx, log };
 }
 
-test('第29回の 看板の技の エフェクト: 4つ・単体と 全体で 出て、すぐ あたり、1.8びょうで おわる・音', () => {
+test('第29回の 看板の技の エフェクト: 4つ・単体と 全体で 出て、すぐ 辺り、1.8びょうで 終わる・音', () => {
   assert.deepEqual([...SIG6].sort(), NEW.map((j) => `${j}_sig`).sort());
   const fake = new Proxy({}, { get: () => () => undefined });
   assert.equal(playJob6Fx(fake, 'fire1', [{ x: 1, y: 1 }], null, {}), false);
@@ -546,7 +546,7 @@ test('第29回の 看板の技の エフェクト: 4つ・単体と 全体で �
   for (const anim of SIG6) {
     const s = JOB6_SFX[anim];
     assert.ok(SFX_R29[s], `${anim} の 音`);
-    assert.ok(!audio.includes(`case '${s}':`), `${s} が ほかの 音と かさなる`);
+    assert.ok(!audio.includes(`case '${s}':`), `${s} が ほかの 音と 重なる`);
     // 音を ならしても こわれない
     const calls = [];
     const a = { tone: (...x) => calls.push(x), noise: (...x) => calls.push(x) };
@@ -566,7 +566,7 @@ test('第29回の 看板の技の エフェクト: 4つ・単体と 全体で �
       const { ctx, log } = fakeCtx();
       let t = 0;
       while (fx.parts.length && t < 4000) { fx.update(16); t += 16; if (t % 48 === 0) fx.draw(ctx); }
-      assert.ok(t <= 1800, `${anim}: ながい ${t}`);
+      assert.ok(t <= 1800, `${anim}: 長い ${t}`);
       assert.ok(log.calls > 100, anim);
       assert.deepEqual(log.nan, [], anim);
       assert.deepEqual(log.neg, [], anim);
@@ -575,7 +575,7 @@ test('第29回の 看板の技の エフェクト: 4つ・単体と 全体で �
 });
 
 // ───────────── はじめの 装備 ─────────────
-test('はじめの 装備: るろうに剣士は 逆ば刀（村で 買える・きたえられる・ランク1の 剣）', () => {
+test('初めの 装備: るろうに剣士は 逆ば刀（村で 買える・きたえられる・ランク1の 剣）', () => {
   assert.equal(STARTER_EQUIP.rurouni.weapon, 'sakabatou');
   const c = newCharacter({ id: 'r', name: 'ケン', job: 'rurouni' });
   assert.equal(c.equip.weapon, 'sakabatou');

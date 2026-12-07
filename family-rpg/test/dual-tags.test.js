@@ -17,7 +17,7 @@ import { checkText } from '../tools/kanji-check.mjs';
 
 test('タグ: どの 職業にも 2〜4こ・知っている タグだけ・同じ タグを 2回 つけない', () => {
   // 第51回: 幻の職業（班ごとの jobs-phantom-*.js）も ふくめ、JOBS の ぜんぶの 職業に タグ
-  assert.deepEqual(Object.keys(JOB_TAGS).sort(), Object.keys(JOBS).sort(), 'JOB_TAGS と 職業の 一覧が 同じ（職業を ふやしたら タグも）');
+  assert.deepEqual(Object.keys(JOB_TAGS).sort(), Object.keys(JOBS).sort(), 'JOB_TAGS と 職業の 一覧が 同じ（職業を 増やしたら タグも）');
   for (const j of ALL_JOBS) assert.ok(JOB_TAGS[j], j);
   for (const j of Object.keys(JOBS)) {
     const tags = JOBS[j].tags;
@@ -28,7 +28,7 @@ test('タグ: どの 職業にも 2〜4こ・知っている タグだけ・同�
   }
 });
 
-test('タグ: どの タグも 2つ 以上の 職業に ある・名前と 意味は ゲームの 文字の きまりどおり', () => {
+test('タグ: どの タグも 2つ 以上の 職業に ある・名前と 意味は ゲームの 文字の 決まりどおり', () => {
   assert.equal(TAG_ORDER.length, Object.keys(TAGS).length);
   for (const t of TAG_ORDER) {
     assert.ok(jobsWithTag(t).length >= 2, `${tagName(t)}: ${jobsWithTag(t).length}職業`);
@@ -50,12 +50,12 @@ const OPEN = (g) => ANY_GROUPS.has(g) || g === MONSTER_ALLY;
 // 前から ある 合体技（46こ）。id と 名前は そのまま（古い セーブ・お気に入り・dualSeen）
 const OLD = {
   dt_taishoumetsu: '対消滅', dt_honoo_tatsumaki: '炎の竜巻', dt_cross_mahouken: 'クロス魔法剣', dt_cross_break: 'クロスブレイク', dt_iyashi_wa: 'いやしの輪', dt_stage: 'ステージショー',
-  dt_tsukin_rush: '通勤ラッシュ', dt_jugyo_sankan: '授業参観', dt_manzai: 'まんざい', dt_gomu_kame: 'ゴムゴムのかめはめ波', dt_bentou: 'お弁当とどけに来たよ', dt_hataraki: '早く働きなさい！',
+  dt_tsukin_rush: '通勤ラッシュ', dt_jugyo_sankan: '授業参観', dt_manzai: 'まんざい', dt_gomu_kame: 'ゴムゴムのかめはめ波', dt_bentou: 'お弁当届けに来たよ', dt_hataraki: '早く働きなさい！',
   dt_gyouretsu: '行列のできる店', dt_zenkan: '全館リニューアル', dt_hametsu: 'カラミティ破壊玉', dt_hikari_yami: '光と闇', dt_delta: 'デルタストライク', dt_jump: 'せーのでジャンプ',
   dt_uukanpi: 'ウーウーカンカンピーポー', dt_oosouji: '大掃除大作戦', dt_ogori: '部長のおごりだ！', dt_dai_collab: '大コラボ配信', dt_zenin: '全員集合', dt_kazoku_kaigi: '家族会議',
   dt_finale: 'グランドフィナーレ', dt_minadein: 'ミナデイン', dt_hannin: 'おまえが犯人だ！', dt_nantoka: 'なんとかしてよ〜！', dt_kyuuri_zushi: 'キュウリずし', dt_point10: 'ポイント10倍デー',
-  dt_nichirin: '日輪の大炎', dt_nenriki_meteor: '念力メテオ', dt_okusuri: 'おくすり手帳', dt_megumi: 'め組の大立ち回り', dt_hakkeyoi: 'はっけよい、のこった！', dt_nazo: 'なぞはすべて解けた！',
-  dt_sentaku_biyori: 'せんたく日和でござる', dt_sanken: '天下無敵の三剣士', dt_beast_cross: 'ビーストクロス', dt_circus: '大サーカス', dt_wild_rush: 'ワイルドラッシュ', dt_tsukiyo: '月夜のかけひき',
+  dt_nichirin: '日輪の大炎', dt_nenriki_meteor: '念力メテオ', dt_okusuri: 'おくすり手帳', dt_megumi: 'め組の大立ち回り', dt_hakkeyoi: 'はっけよい、のこった！', dt_nazo: 'なぞは全て解けた！',
+  dt_sentaku_biyori: '洗濯日和でござる', dt_sanken: '天下無敵の三剣士', dt_beast_cross: 'ビーストクロス', dt_circus: '大サーカス', dt_wild_rush: 'ワイルドラッシュ', dt_tsukiyo: '月夜のかけひき',
   dt_reform: '一晩で大リフォーム', dt_moonlight: 'ムーンライト・ステージ', dt_hippogriff: 'ヒッポグリフの空の旅', dt_sotsugyou: '旅立ちの日に',
 };
 const NEW = DUAL_ORDER.filter((id) => !OLD[id]);
@@ -150,12 +150,12 @@ test('強さ: 新しい 技も 今の はんい（同じ 人数・同じ ねら�
     if (!k) continue;
     const same = Object.keys(OLD).filter((o) => o !== 'dt_minadein' && dualSize(o) === dualSize(id) && scope(DUAL_TECHS[o]) === scope(t)).map((o) => maxK(DUAL_TECHS[o]));
     assert.ok(k <= Math.max(...same), `${t.name}: k ${k} > ${Math.max(...same)}`);
-    assert.ok(!t.bossCap, `${t.name}: ボスへの 上限は 人数の きまりの まま`);
+    assert.ok(!t.bossCap, `${t.name}: ボスへの 上限は 人数の 決まりの まま`);
     assert.ok(k * DUAL_POWER[dualSize(id)] < DUAL_TECHS.dt_minadein.parts[0].k * DUAL_POWER[4]);
   }
 });
 
-test('必要な タグの 文: 「必要なタグ：剣＋空」（タグと 職業が まざる ときは タグを「」で）・文字の きまり', () => {
+test('必要な タグの 文: 「必要なタグ：剣＋空」（タグと 職業が まざる ときは タグを「」で）・文字の 決まり', () => {
   assert.equal(dualNeedLabel('dt_oozora'), '必要なタグ');
   assert.equal(dualNeedText('dt_oozora'), '空×2');
   assert.equal(dualNeedText('dt_ikazuchi_ken'), '剣＋雷');

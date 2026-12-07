@@ -112,7 +112,7 @@ export function r86aEffect(b, c, a, eff, ev, targets, powMult = 1) {
       if (c.side !== 'ally') return true;
       c.r86aKizuna = { mult: eff.mult || 1.5, left: eff.acts || 4 };
       const over = r86aOther(c) >= c.r86aKizuna.mult;
-      ev.lines.push(`妖怪の力と、おにの手の力が、きずなでひとつになった！（${c.r86aKizuna.left}回の行動の間、物理の攻撃がとても強くなる）`);
+      ev.lines.push(`妖怪の力と、鬼の手の力が、きずなで一つになった！（${c.r86aKizuna.left}回の行動の間、物理の攻撃がとても強くなる）`);
       if (over) ev.lines.push('（今の力の方が強いので、強い方がそのまま出る）');
       ev.r86aKizuna = c.id;
       ev.upd.push(c);
@@ -124,7 +124,7 @@ export function r86aEffect(b, c, a, eff, ev, targets, powMult = 1) {
       c.cover = { target: 'all', left: BUFF_ACTS };
       c.r86aGuard = { take: eff.take ?? 0.55, swing: eff.swing ?? 1.7, spread: eff.spread ?? 0.75, cap: eff.cap ?? 4, cover: c.cover, pow: Math.min(1, powMult || 1), name: a.name };
       ev.fx = { type: 'ability', anim: a.anim, actor: c.id, targets: [c.id], side: c.side };
-      ev.lines.push(`${c.name}は、仲間全員のまえに立ちはだかった！（次の番まで、みんなへの攻撃をかわりに受ける）`);
+      ev.lines.push(`${c.name}は、仲間全員のまえに立ちはだかった！（次の番まで、みんなへの攻撃を代わりに受ける）`);
       ev.r86aSigSet = c.id;
       ev.upd.push(c);
       return true;
@@ -148,7 +148,7 @@ export function r86aTurnStart(b, c, ev) {
     c.r86aKizuna.left--;
     if (c.r86aKizuna.left <= 0) {
       delete c.r86aKizuna;
-      if (c.alive) ev.lines.push(`${c.name}のきずなの力が、しずかにおさまった。`);
+      if (c.alive) ev.lines.push(`${c.name}のきずなの力が、静かにおさまった。`);
     }
     ev.upd.push(c);
   }
@@ -159,7 +159,7 @@ function burst(b, c, g, ev) {
   const foes = b.sideOf(c, false).filter((x) => x.alive);
   if (!foes.length) return;
   const tame = c.r86aTame || 0;
-  ev.lines.push(tame > 0 ? `${c.name}の${g.name}！受け止めた力を、大きな風にして返した！` : `${c.name}の${g.name}！きずなの風が、敵をつつみこむ！`);
+  ev.lines.push(tame > 0 ? `${c.name}の${g.name}！受け止めた力を、大きな風にして返した！` : `${c.name}の${g.name}！きずなの風が、敵を包み込む！`);
   ev.r86aBurst = { by: c.id, targets: foes.map((f) => f.id), tame };
   for (const f of foes) {
     const res = b.calcPhys(c, f, { mult: g.swing }, g.pow, 'wind');
@@ -249,7 +249,7 @@ export function r86aDamage(b, c, t, dmg, info, ev) {
       ev.r86aTameHit.push(t.id);
       if (add > 0) {
         ev.r86aTameUsed = c.id;
-        lineOnce(ev, 'r86aTameMsg', `${c.name}は、ためた力をのせた！`);
+        lineOnce(ev, 'r86aTameMsg', `${c.name}は、ためた力を乗せた！`);
         return dmg + add;
       }
     }

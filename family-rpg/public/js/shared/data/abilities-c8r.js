@@ -10,7 +10,7 @@ export const C8R_ABILITIES = {
   // ── 時のたましい ──
   m8n_ts_flame: {
     name: '時のむらさき火', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'magic', base: [132, 150], thr: 99, element: 'dark' }, cast: '{a}が、むらさきの火を、{t}にとばした！', anim: 'c8rn_flame',
+    effect: { type: 'magic', base: [132, 150], thr: 99, element: 'dark' }, cast: '{a}が、むらさきの火を、{t}に飛ばした！', anim: 'c8rn_flame',
     desc: 'むらさきの火で、1人に闇の大きなダメージ。',
   },
   m8n_ts_slow: {
@@ -20,7 +20,7 @@ export const C8R_ABILITIES = {
   },
   m8n_ts_drain: {
     name: 'たましいすい', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [104, 120], thr: 99, element: 'dark' }, cast: '{a}が、{t}の元気を、すうっとすいとった！', anim: 'c8rn_drain',
+    effect: { type: 'magic', base: [104, 120], thr: 99, element: 'dark' }, cast: '{a}が、{t}の元気を、すうっと吸い取った！', anim: 'c8rn_drain',
     desc: '1人に闇のダメージ。',
   },
   // ── 時かげスカラベ ──
@@ -32,7 +32,7 @@ export const C8R_ABILITIES = {
   m8n_ks_sand: {
     name: '時のすなあらし', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.5 }, { type: 'status', status: 'blind', chance: 0.25, turns: [2, 3] }] },
-    cast: '{a}が、時のすなを、はげしくまき上げた！', anim: 'c8rn_sand',
+    cast: '{a}が、時の砂を、激しくまき上げた！', anim: 'c8rn_sand',
     desc: '敵みんなにダメージ。目がくらむことがある。',
   },
   m8n_ks_rewind: {
@@ -52,8 +52,8 @@ export const C8R_ABILITIES = {
     desc: '1人に大きなダメージ。',
   },
   m8n_tm_flutter: {
-    name: 'はばたきの風', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [86, 100], thr: 99, element: 'wind' }, cast: '{a}が、大きなはねで、はげしくはばたいた！', anim: 'c8rn_flutter',
+    name: '羽ばたきの風', kind: 'monster', mp: 4, target: 'enemies',
+    effect: { type: 'magic', base: [86, 100], thr: 99, element: 'wind' }, cast: '{a}が、大きなはねで、激しくはばたいた！', anim: 'c8rn_flutter',
     desc: '大きなはばたきで、敵みんなに風のダメージ。',
   },
   // ── チクタクワニ ──
@@ -74,14 +74,14 @@ export const C8R_ABILITIES = {
   },
   // ── すなどけいの騎士 ──
   m8n_sk_slash: {
-    name: 'すなの剣', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45 }, cast: '{a}が、すなでできた剣で、{t}に切りかかった！', anim: 'c8rn_slash',
+    name: '砂の剣', kind: 'monster', mp: 2, target: 'enemy',
+    effect: { type: 'phys', mult: 1.45 }, cast: '{a}が、砂でできた剣で、{t}に切りかかった！', anim: 'c8rn_slash',
     desc: '1人に大ダメージ。',
   },
   m8n_sk_sand: {
     name: 'すなながし', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [90, 104], thr: 99, element: 'dark' }, cast: '{a}の体から、時のすなが、ざあっとながれ出した！', anim: 'c8rn_flow',
-    desc: '時のすなをながして、敵みんなに闇のダメージ。',
+    effect: { type: 'magic', base: [90, 104], thr: 99, element: 'dark' }, cast: '{a}の体から、時の砂が、ざあっと流れ出した！', anim: 'c8rn_flow',
+    desc: '時の砂を流して、敵みんなに闇のダメージ。',
   },
   m8n_sk_turn: {
     name: 'すなどけいがえし', kind: 'monster', mp: 4, target: 'self',
@@ -92,7 +92,7 @@ export const C8R_ABILITIES = {
   // ── 時の門番フリーゾン ──
   m8g_finger: {
     name: 'ゆびさきビーム', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'magic', base: [300, 330], thr: 99, element: 'light' }, cast: '{a}「おやおや。」\n{a}は、指先から、ほそい光をはなった！', anim: 'c8g_finger',
+    effect: { type: 'magic', base: [300, 330], thr: 99, element: 'light' }, cast: '{a}「おやおや。」\n{a}は、指先から、細い光をはなった！', anim: 'c8g_finger',
     desc: '指先から光を出して、1人に光の大ダメージ。',
   },
   m8g_tail: {
@@ -113,38 +113,38 @@ export const C8R_ABILITIES = {
   m8g_orb: {
     name: '時の大玉', kind: 'monster', target: 'enemies',
     effect: { type: 'c8gOrb' }, cast: '{a}「これで、おしまいです。」\n{a}は、指先の大きな光の玉を、ゆっくりと下ろした！', anim: 'c8g_orb',
-    desc: '大きな光の玉で、敵みんなに大ダメージ。かまえをくずすと消える。',
+    desc: '大きな光の玉で、敵みんなに大ダメージ。構えをくずすと消える。',
   },
   m8g_orbfail: {
     name: 'くずれた大玉', kind: 'monster', target: 'self',
     effect: { type: 'c8gOrbFail' }, cast: '{a}「な…なんですって…！？」', anim: 'c8g_orbfail',
-    desc: 'かまえがくずれて、大玉が消えてしまう。何もできない。',
+    desc: '構えがくずれて、大玉が消えてしまう。何もできない。',
   },
   m8g_final: {
     name: 'さいごのすがた', kind: 'monster', target: 'self',
-    effect: { type: 'c8gFinal' }, cast: '{a}「…いいでしょう。わたしの、本当のすがたを、お見せしましょう。」', anim: 'c8g_final',
-    desc: '最後のすがたにかわる。速く、強くなる。',
+    effect: { type: 'c8gFinal' }, cast: '{a}「…いいでしょう。わたしの、本当の姿を、お見せしましょう。」', anim: 'c8g_final',
+    desc: '最後の姿に変わる。速く、強くなる。',
   },
   m8g_leave: {
     name: '時の門', kind: 'monster', target: 'self',
-    effect: { type: 'c8gLeave' }, cast: '{a}は、時の門をひらいた…', anim: 'c8g_leave',
+    effect: { type: 'c8gLeave' }, cast: '{a}は、時の門を開いた…', anim: 'c8g_leave',
     desc: '時の門の中へ去っていく。',
   },
   // 最終形態
   m8g_beam: {
     name: 'デスゆびビーム', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'magic', base: [330, 360], thr: 99, element: 'light' }, cast: '{a}は、指先から、するどい光を、すばやくはなった！', anim: 'c8g_finger',
+    effect: { type: 'magic', base: [330, 360], thr: 99, element: 'light' }, cast: '{a}は、指先から、するどい光を、素早くはなった！', anim: 'c8g_finger',
     desc: 'するどい光で、1人に光の大ダメージ。',
   },
   m8g_fbarrage: {
-    name: 'ゆびさきの雨', kind: 'monster', mp: 0, target: 'enemies',
+    name: '指さきの雨', kind: 'monster', mp: 0, target: 'enemies',
     effect: { type: 'magic', base: [150, 170], thr: 99, element: 'light' }, cast: '{a}「ほら、ほら、ほら。」\n{a}の指先から、光が雨のようにふってきた！', anim: 'c8g_barrage',
     desc: '光の雨で、敵みんなに光のダメージ。',
   },
 
   // ── 心の ためし「守りぬく」（やみの風・ふきけし小おに）──
   m8t_breeze: {
-    name: 'やみのそよ風', kind: 'monster', target: 'enemy',
+    name: '闇のそよ風', kind: 'monster', target: 'enemy',
     effect: { type: 'phys', mult: 0.7 }, cast: '{a}が、ひゅうっと、つめたくふいた…', anim: 'c8t_breeze',
     desc: '1人にダメージ。',
   },
@@ -156,7 +156,7 @@ export const C8R_ABILITIES = {
   m8t_dawn: {
     name: '夜明け', kind: 'monster', target: 'self',
     effect: { type: 'c8tDawn' }, cast: '{a}の風が、だんだん弱くなってきた…', anim: 'c8t_dawn',
-    desc: '夜が明けて、やみの風が消える。',
+    desc: '夜が明けて、闇の風が消える。',
   },
   m8t_puff: {
     name: 'ふーっ', kind: 'monster', target: 'self',
@@ -166,8 +166,8 @@ export const C8R_ABILITIES = {
 
   // ── 心の ためし「一騎うち」（見くだす影）──
   m8d_slash: {
-    name: 'かげの剣', kind: 'monster', target: 'self',
-    effect: { type: 'c8dSlash' }, cast: '{a}が、かげの剣で切りかかった！', anim: 'c8d_slash',
+    name: '影の剣', kind: 'monster', target: 'self',
+    effect: { type: 'c8dSlash' }, cast: '{a}が、影の剣で切りかかった！', anim: 'c8d_slash',
     desc: 'リオンに切りかかる。',
   },
   m8d_mock: {
@@ -176,8 +176,8 @@ export const C8R_ABILITIES = {
     desc: 'リオンの攻撃力を下げる。応援があると、きかない。',
   },
   m8d_big: {
-    name: 'かげの大剣', kind: 'monster', target: 'self',
-    effect: { type: 'c8dBig' }, cast: '{a}は、かげの剣を、大きくふりかぶった！', anim: 'c8d_big',
+    name: '影の大剣', kind: 'monster', target: 'self',
+    effect: { type: 'c8dBig' }, cast: '{a}は、影の剣を、大きくふりかぶった！', anim: 'c8d_big',
     desc: 'リオンに大ダメージ。身を守ると半分になる。',
   },
   // おうえん（一騎うちの 間だけ、家族の キャラが 使える。オートは 使わない）
@@ -212,7 +212,7 @@ export const C8R_ABILITIES = {
   },
   m8s_hoard: {
     name: 'ひとりじめのドッスン', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6, ignoreDef: 0.2 }, cast: '{a}「全部、ひとりじめだ…！」\n{a}は、高く飛び上がって、おちてきた！', anim: 'c8s_hoard',
+    effect: { type: 'phys', mult: 0.6, ignoreDef: 0.2 }, cast: '{a}「全部、ひとりじめだ…！」\n{a}は、高く飛び上がって、落ちてきた！', anim: 'c8s_hoard',
     desc: '飛び上がっておち、敵みんなにダメージ。',
   },
   m8s_scorn: {
@@ -227,13 +227,13 @@ export const C8R_ABILITIES = {
   },
   m8s_big: {
     name: 'くらい心の嵐', kind: 'monster', target: 'enemies',
-    effect: { type: 'c8sBig' }, cast: '{a}のまわりで、4つのくらい心が、うずをまいた…！', anim: 'c8s_big',
+    effect: { type: 'c8sBig' }, cast: '{a}の周りで、4つのくらい心が、うずをまいた…！', anim: 'c8s_big',
     desc: 'くらい心の嵐で、敵みんなに大ダメージ。身を守ると半分になる。',
   },
   m8s_harden: {
-    name: 'かたまるくらい心', kind: 'monster', target: 'self',
+    name: '固まるくらい心', kind: 'monster', target: 'self',
     effect: { type: 'c8sHarden' }, cast: '{a}「…だれも、来ない。やっぱり、一人だ。」', anim: 'c8s_harden',
-    desc: 'ゆらいだ心がかたまって、HPがもどる。敵みんなに闇のダメージ。',
+    desc: 'ゆらいだ心が固まって、HPがもどる。敵みんなに闇のダメージ。',
   },
   m8s_shell: {
     name: 'こうらにはばまれて', kind: 'monster', target: 'self',
@@ -248,18 +248,18 @@ export const C8R_ABILITIES = {
   // 2だんめ: ひとりぼっちの 星
   m8s_tear: {
     name: '星のなみだ', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'c8sTear' }, cast: '{a}の目から、つめたい星のなみだが、こぼれおちた…', anim: 'c8s_tear',
+    effect: { type: 'c8sTear' }, cast: '{a}の目から、冷たい星のなみだが、こぼれおちた…', anim: 'c8s_tear',
     desc: '星のなみだで、敵みんなに大ダメージ。一人の人が多いほど強い。',
   },
   m8s_comet: {
     name: 'ながれぼし', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'magic', base: [430, 470], thr: 99, element: 'light' }, cast: '{a}の上から、ながれぼしが、{t}におちてきた！', anim: 'c8s_comet',
+    effect: { type: 'magic', base: [430, 470], thr: 99, element: 'light' }, cast: '{a}の上から、ながれぼしが、{t}に落ちてきた！', anim: 'c8s_comet',
     desc: 'ながれぼしで、1人に光の大ダメージ。',
   },
   m8s_alone: {
     name: 'ひとりにする', kind: 'monster', target: 'enemy',
     effect: { type: 'c8sAlone' }, cast: '{a}「…みんな、ひとりになればいい。」', anim: 'c8s_alone',
-    desc: '1人を闇にとじこめて、一人にする。仲間がよびかけるともどる。',
+    desc: '1人を闇に閉じ込めて、一人にする。仲間が呼びかけるともどる。',
   },
   // 3だんめ: くずれる 時のはざま
   m8s_crack: {
@@ -270,12 +270,12 @@ export const C8R_ABILITIES = {
   // よびかける・千年の約束（ソリトゥスの 戦いの 間だけ、みんなが 使える。オートは 使わない）
   m8s_call: {
     name: 'よびかける', kind: 'skill', mp: 0, target: 'enemy', noAuto: true,
-    effect: { type: 'c8sCall' }, cast: '{a}は、{t}にむかって、大きな声でよびかけた！', anim: 'c8s_call',
-    desc: '心がゆらいだ星に、よびかける。くらい心がはがれる。',
+    effect: { type: 'c8sCall' }, cast: '{a}は、{t}に向かって、大きな声で呼びかけた！', anim: 'c8s_call',
+    desc: '心がゆらいだ星に、呼びかける。くらい心がはがれる。',
   },
   m8s_promise: {
     name: '千年の約束', kind: 'skill', mp: 0, target: 'enemy', noAuto: true,
-    effect: { type: 'c8sPromise' }, cast: '千年前と今の、みんなの手がかさなった…！', anim: 'c8s_promise',
+    effect: { type: 'c8sPromise' }, cast: '千年前と今の、みんなの手が重なった…！', anim: 'c8s_promise',
     desc: 'みんなの力を1つにする合体技。光がたまると使える。',
   },
 };

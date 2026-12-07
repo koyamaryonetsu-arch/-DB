@@ -144,9 +144,9 @@ export function c10Html(c, allies = []) {
     row = c.wall ? 'カビのかべ：あり（ダメージがへる）' : c.c10Down ? 'カビのかべ：なし' : `カビのかべ：消えている！（あと${c.wallLit || 0}）`;
     const k2 = allies.filter((a) => a.alive && a.kabi10 >= (a.kabiMax10 || 3) - 1);
     if (c.c10Down) { tx = 'メカが、止まった！'; cls += ' good'; } else if (c.bomb) { tx = '大カビ爆弾が来る！「防御」で守ろう'; cls += ' warn'; } else if (k2.length) {
-      tx = `${k2.map((a) => a.name).join('と')}のカビが多い！スピカの星のうたか、てらすで消そう`;
+      tx = `${k2.map((a) => a.name).join('と')}のカビが多い！スピカの星のうたか、照らすで消そう`;
       cls += ' warn';
-    } else if (!c.wall) { tx = '今だ！かべが消えている間に、たたみかけろ！'; cls += ' good'; } else tx = 'スピカの「てらす」で、かべを消そう。「星のうた」と、かわりばんこに';
+    } else if (!c.wall) { tx = '今だ！かべが消えている間に、たたみかけろ！'; cls += ' good'; } else tx = 'スピカの「てらす」で、かべを消そう。「星の歌」と、代わりばんこに';
   }
   return { html: `<div class="row">${row}</div><div class="tx">${esc(tx)}</div>`, cls };
 }
@@ -221,7 +221,7 @@ export function c10aDraw(scene, x, m, c, px, py, w, h, base) {
   } else if (c.mOver) {
     tag(x, px + w / 2, ty, 'オーバーヒート！（今だ！）', base, '#3a1a0a', '#ffd040', 96);
   } else if (c.c10Kind === 'mold' && c.wall) {
-    tag(x, px + w / 2, ty, 'カビのかべ（てらすで消える）', base, '#14281a', '#d8f0a0', 104);
+    tag(x, px + w / 2, ty, 'カビのかべ（照らすで消える）', base, '#14281a', '#d8f0a0', 104);
   }
 }
 
@@ -237,8 +237,8 @@ export function c10aPresent(scene, ev) {
   const say = [
     !ev.c10Down && ev.c10DrillUp && [warn, '！ドリルが来る！「防御」で身を守ろう！'],
     !ev.c10Down && ev.c10BombUp && [warn, '！大カビ爆弾が来る！「防御」で守ろう！'],
-    ev.c10Cool && [warn, '冷却水！メカのあつさが0に…ドリルがふえる！'],
-    ev.c10Half && [warn, 'カビのきりが、ふえた！大カビ爆弾に気をつけよう！'],
+    ev.c10Cool && [warn, '冷却水！メカのあつさが0に…ドリルが増える！'],
+    ev.c10Half && [warn, 'カビのきりが、増えた！大カビ爆弾に気をつけよう！'],
     ev.c10Mist?.kinoko?.length && [warn, `${ev.c10Mist.kinoko.map(nm).join('と')}がきのこになった！カビは、スピカの技で消そう！`],
     ev.c10Nobose?.length && [warn, `${ev.c10Nobose.map(nm).join('と')}がのぼせた！あつくなったら「防御」で休もう！`],
     ev.c10OverHeat && [(t) => good(t, 'sparkle'), 'オーバーヒート！メカが止まった！今だ！'],
@@ -263,7 +263,7 @@ export function c10aCmdInfo(scene, a) {
   if (boss?.drill || boss?.bomb) return '大きな攻撃が来る！「防御」で身を守ろう。';
   if (boss?.c10Kind === 'mold') {
     const k2 = (scene.allies?.() || []).some((x) => x.alive && x.kabi10 >= (x.kabiMax10 || 3) - 1);
-    if (k2) return 'カビが多い仲間がいる！スピカの「星のうた」か「てらす」で消そう。';
+    if (k2) return 'カビが多い仲間がいる！スピカの「星の歌」か「てらす」で消そう。';
   }
   return '';
 }

@@ -47,13 +47,13 @@ function run(b, ms, step = 100) {
   return evs;
 }
 
-test('前触れの 間は 人の まどが 開いて いると 敵の ゲージが 止まる（味方の ゲージは 進む）・しるし { t: hold }', () => {
+test('前触れの 間は 人の 窓が 開いて いると 敵の ゲージが 止まる（味方の ゲージは 進む）・しるし { t: hold }', () => {
   const b = battle('trio');
   const m = mechaOf(b);
   const ev = { lines: [], upd: [], results: [], fx: null };
   c9aEffect(b, m, ABILITIES[AIM], ABILITIES[AIM].effect, ev);
   c9aAfter(b, m, ev);
-  assert.equal(b.tell, 'suck', 'すいこみ口が 向いた ＝ 前触れ');
+  assert.equal(b.tell, 'suck', '吸い込み口が 向いた ＝ 前触れ');
   lowFoes(b);
   openWindow(b);
   const helper = b.allies[1];
@@ -69,11 +69,11 @@ test('前触れの 間は 人の まどが 開いて いると 敵の ゲージ�
   // 人が えらぶと 時は 流れる
   b.allies[0].ready = false;
   const evs2 = run(b, 500);
-  assert.ok(foeAtb(b).some((v, i) => v > before[i]), 'えらんだ あとは 敵も 進む');
+  assert.ok(foeAtb(b).some((v, i) => v > before[i]), '選んだ あとは 敵も 進む');
   assert.ok(evs2.some((e) => e.t === 'hold' && e.on === false));
 });
 
-test('1つの まどに つき 待つのは 20びょうまで（席を はなれても 止まらない）', () => {
+test('1つの 窓に つき 待つのは 20びょうまで（席を 離れても 止まらない）', () => {
   assert.equal(TELL_HOLD_MAX, 20000);
   const b = battle('trio');
   b.tell = 'suck';
@@ -85,7 +85,7 @@ test('1つの まどに つき 待つのは 20びょうまで（席を はなれ
   // 進みすぎない ように もう一度 小さく
   lowFoes(b);
   const evs = run(b, 1000);
-  assert.ok(foeAtb(b).some((v) => v > 0), '20びょうを こえると 時は 流れる');
+  assert.ok(foeAtb(b).some((v) => v > 0), '20びょうを 越えると 時は 流れる');
   assert.ok(evs.some((e) => e.t === 'hold' && e.on === false));
   // 新しい まど（えらんで、また 番が 来た）は また 20びょう 待つ
   b.allies[0].ready = false;
@@ -93,10 +93,10 @@ test('1つの まどに つき 待つのは 20びょうまで（席を はなれ
   lowFoes(b);
   openWindow(b);
   run(b, 1000);
-  assert.ok(foeAtb(b).every((v) => v === 0), '新しい まどは また 待つ');
+  assert.ok(foeAtb(b).every((v) => v === 0), '新しい 窓は また 待つ');
 });
 
-test('ふつうの 戦い（前触れの しるしが ない）では 待たない', () => {
+test('普通の 戦い（前触れの しるしが ない）では 待たない', () => {
   const b = battle('trio', { enemies: ['c9a_star_wolf'] });
   assert.ok(!b.tell);
   lowFoes(b);
@@ -156,7 +156,7 @@ test('第3部 第1章の ボス 5体の 前触れの しるし（c9Tell）: 出�
   kg.c9k.watch = aliveDishes(k)[0].id;
   assert.equal(c9Tell(k), 'watch');
   kg.c9k.dark = true;
-  assert.equal(c9Tell(k), 'wait', '真っ暗で 見えない 皿は 前触れに ならない（答えが わからない。待つ のは ふだんと 同じ）');
+  assert.equal(c9Tell(k), 'wait', '真っ暗で 見えない 皿は 前触れに ならない（答えが 分からない。待つ のは ふだんと 同じ）');
   kg.c9k.jumpReady = true;
   assert.equal(c9Tell(k), 'jump');
   // ナゾカケ: なぞが 出て いる 間
@@ -189,12 +189,12 @@ test('戦いの 中で しるしが 立って 消える（行動の あとに �
 });
 
 // 第101回 R1班: 第1章の しくみの ある ボス 6つも、人が えらぶ 間 ずっと 待つ（b.tellAll。第2章・第3章と 同じ）
-test('第1章の ボス 6つ: 人が えらんで いる 間は 敵の ゲージも 味方の ゲージも 進まない（前触れが なくても）・完全オートは 待たない', () => {
+test('第1章の ボス 6つ: 人が 選んで いる 間は 敵の ゲージも 味方の ゲージも 進まない（前触れが なくても）・完全オートは 待たない', () => {
   for (const boss of ['trio', 'trial', 'king', 'riddle', 'trio2', 'mu']) {
     const b = battle(boss);
     assert.equal(b.tellAll, true, `${boss}: tellAll`);
     assert.equal(b.c9wait, true, boss);
-    assert.equal(b.tell, 'wait', `${boss}: はじめから 待つ しるし`);
+    assert.equal(b.tell, 'wait', `${boss}: 初めから 待つ しるし`);
     lowFoes(b);
     openWindow(b);
     const helper = b.allies[1];
@@ -202,11 +202,11 @@ test('第1章の ボス 6つ: 人が えらんで いる 間は 敵の ゲージ
     const evs = run(b, 3000);
     assert.ok(foeAtb(b).every((v) => v === 0), `${boss}: 敵の ゲージは 止まる`);
     assert.equal(helper.atb, 0, `${boss}: 味方の ゲージも 止まる`);
-    assert.ok(evs.some((e) => e.t === 'hold' && e.on === true), `${boss}: 「えらぶまで、待っているよ」`);
+    assert.ok(evs.some((e) => e.t === 'hold' && e.on === true), `${boss}: 「選ぶまで、待っているよ」`);
     // えらぶと 時は 流れる
     b.allies[0].ready = false;
     run(b, 500);
-    assert.ok(foeAtb(b).some((v) => v > 0) || helper.atb > 0, `${boss}: えらんだ あとは 進む`);
+    assert.ok(foeAtb(b).some((v) => v > 0) || helper.atb > 0, `${boss}: 選んだ あとは 進む`);
     // 完全オート（人の キャラが オート）は 待たない
     const a = battle(boss, { human: false });
     assert.equal(a.tellAll, true);

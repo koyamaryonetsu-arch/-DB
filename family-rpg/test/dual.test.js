@@ -44,7 +44,7 @@ function runUntil(b, pred, ms = 40000) {
   return evs;
 }
 
-test('合体技の 予約: 仲間の ゲージが まだでも えらべて、たまったら いっしょに 出る', () => {
+test('合体技の 予約: 仲間の ゲージが まだでも 選べて、たまったら 一緒に 出る', () => {
   const b = duo();
   const [a, m] = b.allies;
   readyUp(b, a);
@@ -103,7 +103,7 @@ test('合体技の 予約: 仲間が ほかの 行動を まっていても 予�
   assert.equal(mActs.length, 1, 'まっていた 行動を 1回');
   const dual = evs.find((e) => e.t === 'act' && e.dual);
   assert.ok(dual, '合体技が 出た');
-  assert.ok(evs.indexOf(mActs[0]) < evs.indexOf(dual), 'まっていた 行動の あとで 合体技');
+  assert.ok(evs.indexOf(mActs[0]) < evs.indexOf(dual), 'まっていた 行動の 後で 合体技');
 });
 
 test('合体技: 自分が うごかす 仲間の 番が 来ていれば すぐ 出る', () => {
@@ -122,7 +122,7 @@ test('合体技: 自分が うごかす 仲間の 番が 来ていれば すぐ 
   assert.equal(m.queued, true);
 });
 
-test('合体技の 予約: やめる・仲間が たおれたら 自分の 番に もどる', () => {
+test('合体技の 予約: やめる・仲間が 倒れたら 自分の 番に もどる', () => {
   let b = duo();
   let [a, m] = b.allies;
   readyUp(b, a);
@@ -151,7 +151,7 @@ test('合体技の 予約: やめる・仲間が たおれたら 自分の 番�
   assert.equal(a.ready, true);
 });
 
-test('オートで ねらう 合体技は もう ない（前の セーブに のこっていても 使わない）', () => {
+test('オートで ねらう 合体技は もう ない（前の セーブに 残っていても 使わない）', () => {
   const hero = mk('mage', 'ヒナ');
   hero.battleSettings = { autoDual: 'dt_honoo_tatsumaki' };
   const mate = mk('priest', 'ミーナ');
@@ -163,7 +163,7 @@ test('オートで ねらう 合体技は もう ない（前の セーブに �
   assert.equal(b.command(b.allies[0].id, { type: 'setAutoDual', id: 'dt_honoo_tatsumaki' }, 's1').ok, false, 'えらぶ コマンドも ない');
 });
 
-test('合体技の 強さ: 2人が ふつうに 技を 出した ときの 合計より ずっと 強い（人数で 上がる。第55回で 2.4・3・4倍に）', () => {
+test('合体技の 強さ: 2人が 普通に 技を 出した ときの 合計より ずっと 強い（人数で 上がる。第55回で 2.4・3・4倍に）', () => {
   assert.ok(DUAL_POWER[2] >= 1.6 && DUAL_POWER[2] <= 2.6, `2人技 ${DUAL_POWER[2]}倍`);
   assert.ok(DUAL_POWER[3] >= 2.1, `3人技 ${DUAL_POWER[3]}倍`);
   assert.ok(DUAL_POWER[4] >= 2.8, `4人技 ${DUAL_POWER[4]}倍`);
@@ -188,7 +188,7 @@ test('合体技の 強さ: 2人が ふつうに 技を 出した ときの 合�
 
 test('戦いの 速さと 文字の 速さは べつ（前の「ふつう」は 少し ゆっくりに）', () => {
   assert.deepEqual(normBattleSettings({}), { speed: DEFAULT_BATTLE_SPEED, textSpeed: DEFAULT_TEXT_SPEED });
-  assert.equal(normBattleSettings({ speed: 1 }).speed, DEFAULT_BATTLE_SPEED, '前の ふつう');
+  assert.equal(normBattleSettings({ speed: 1 }).speed, DEFAULT_BATTLE_SPEED, '前の 普通');
   assert.equal(normBattleSettings({ speed: 0.75 }).speed, 0.75);
   assert.equal(normBattleSettings({ sv: 2, speed: 1, textSpeed: 0.55 }).speed, 1);
   assert.equal(normBattleSettings({ sv: 2, speed: 1, textSpeed: 0.55 }).textSpeed, 0.55);
@@ -198,7 +198,7 @@ test('戦いの 速さと 文字の 速さは べつ（前の「ふつう」は 
   assert.ok(slow.pace(450, 380, 3) > fast.pace(450, 380, 3));
 });
 
-test('合体技は 一度 使うと 効果が わかる（出した 2人の もちぬしの キャラに のこる）', async () => {
+test('合体技は 一度 使うと 効果が 分かる（出した 2人の もちぬしの キャラに 残る）', async () => {
   const { GameWorld } = await import('../public/js/shared/world/world.js');
   const { recruitNpc, afterRosterChange, partyOf } = await import('../public/js/shared/world/party.js');
   const { startFieldBattle } = await import('../public/js/shared/world/battles.js');
@@ -231,8 +231,8 @@ test('合体技は 一度 使うと 効果が わかる（出した 2人の も�
   assert.ok(o, `${m.name}と 出せる 合体技が ある`);
   bot.send({ t: 'battle', actor: a.id, cmd: { type: 'dual', id: o.id, partner: m.id, target: b.enemies[0].id } });
   for (let i = 0; i < 3000 && !dualKnown(c, o.id); i++) await tickN(world, 1);
-  assert.equal(dualKnown(c, o.id), true, '使った あとは わかる');
-  assert.equal(dualKnown(c, DUAL_ORDER_OTHER(o.id)), false, 'ほかの 合体技は まだ わからない');
+  assert.equal(dualKnown(c, o.id), true, '使った あとは 分かる');
+  assert.equal(dualKnown(c, DUAL_ORDER_OTHER(o.id)), false, 'ほかの 合体技は まだ 分からない');
 });
 
 function DUAL_ORDER_OTHER(id) {

@@ -167,7 +167,7 @@ function b1() {
       { id: 'tb1_mid', x: P.midChest.x, y: P.midChest.y, item: 'magic_water', n: 2 },
       { id: 'tb1_low', x: P.lowChest.x, y: P.lowChest.y, gold: 4200 },
     ],
-    signs: [{ ...P.sign, text: '石の文字ばんに、こう書いてある。\n「赤は上の水門、青は中の水門、黄は下の水門。\n水の高さで、道はかわる」' }],
+    signs: [{ ...P.sign, text: '石の文字ばんに、こう書いてある。\n「赤は上の水門、青は中の水門、黄は下の水門。\n水の高さで、道は変わる」' }],
     warps: [
       { x: P.up.x, y: P.up.y, to: toward(DOME_POS.down, 'temple_dome', 1) },
       { x: P.down.x, y: P.down.y, to: toward(B2_POS.up, 'temple_b2', -1, 'up') },

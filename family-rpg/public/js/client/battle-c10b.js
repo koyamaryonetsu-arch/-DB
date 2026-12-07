@@ -91,17 +91,17 @@ export function c10bHtml(c, o = {}) {
   } else if (isGecko(c) && c.c10Kind === 'gecko') {
     const m = waterMeter(c.water, c.waterMax || 3);
     row = `水 <span class="dots">${'<b>●</b>'.repeat(m.on)}${'○'.repeat(m.max - m.on)}</span>（${m.word}）`;
-    if (c.c10Down) { tx = 'ゲッコーは、びしょぬれだ！'; cls += ' good'; } else if (c.big) { tx = '大かんそうが来る！雷か氷で止めよう（防御でもそなえられる）'; cls += ' warn'; } else if (m.on <= 0) {
-      tx = '砂の体！こうげきが通らない。「水の音を鳴らす」で水をよぼう';
+    if (c.c10Down) { tx = 'ゲッコーは、びしょぬれだ！'; cls += ' good'; } else if (c.big) { tx = '大かんそうが来る！雷か氷で止めよう（防御でも備えられる）'; cls += ' warn'; } else if (m.on <= 0) {
+      tx = '砂の体！攻撃が通らない。「水の音を鳴らす」で水をよぼう';
       cls += ' warn';
     } else if (m.on === 1) tx = '水が少ない。「水の音を鳴らす」か、水や氷の技でぬらそう';
     else if (m.on >= m.max) { tx = '水がいっぱい…大かんそうに気をつけて！'; cls += ' warn'; } else { tx = 'ぬれている！今だ、たたみかけろ（雷がよく効く）'; cls += ' good'; }
   } else if (isOwl(c) && c.c10Kind === 'owl') {
     cls += ' owl';
     const lit = o.lit;
-    row = lit ? `本物：<b>${esc(lit)}</b>${o.see ? '（光っている）' : '（スピカの光）'}` : o.mixed ? '本物：？（入れ替わった）' : o.moved ? `さいごに動いた：<b>${esc(o.moved)}</b>` : '本物：？';
+    row = lit ? `本物：<b>${esc(lit)}</b>${o.see ? '（光っている）' : '（スピカの光）'}` : o.mixed ? '本物：？（入れ替わった）' : o.moved ? `最後に動いた：<b>${esc(o.moved)}</b>` : '本物：？';
     const aim = c.owlSteal ? (o.allies || []).find((a) => a.id === c.owlSteal) : null;
-    if (c.c10Down) { tx = 'シロフクロウが、おじぎをした！'; cls += ' good'; } else if (aim) { tx = `ぬすむが来る！ねらいは${aim.name}。「防御」でふせごう`; cls += ' warn'; } else if (c.owlShuffle) { tx = '次に入れ替わる！今のうちに本物をたたこう'; cls += ' warn'; } else if (lit) { tx = '光っているのが本物だ！'; cls += ' good'; } else if (o.mixed || !o.moved) tx = '次に動くのを待とう。スピカのてらすで本物が光る';
+    if (c.c10Down) { tx = 'シロフクロウが、おじぎをした！'; cls += ' good'; } else if (aim) { tx = `ぬすむが来る！ねらいは${aim.name}。「防御」で防ごう`; cls += ' warn'; } else if (c.owlShuffle) { tx = '次に入れ替わる！今のうちに本物をたたこう'; cls += ' warn'; } else if (lit) { tx = '光っているのが本物だ！'; cls += ' good'; } else if (o.mixed || !o.moved) tx = '次に動くのを待とう。スピカの照らすで本物が光る';
     else tx = '動いたのが本物！にせものをなぐると、からかわれるぞ';
   } else return { html: '', cls };
   return { html: `<div class="row">${row}</div><div class="tx">${esc(tx)}</div>`, cls };
@@ -216,16 +216,16 @@ export function c10bPresent(scene, ev) {
     ev.c10xDryUp && [warn, '！大かんそうが来る！雷か氷を当てて止めよう！'],
     ev.c10xStop && [(t) => good(t, 'sparkle'), '大かんそうを止めた！水はちょうど2つ！'],
     ev.c10xSand && [warn, '水がなくなった！砂の体に…「水の音を鳴らす」で水をよぼう！'],
-    ev.c10xRing && ev.c10xRing.water >= 2 && ev.c10xRing.before < 2 && [(t) => good(t, 'sparkle'), 'ゲッコーがぬれた！こうげきが通る！'],
-    ev.c10xWet && ev.c10xWet.water === 2 && [(t) => good(t, 'sparkle'), 'ゲッコーがぬれた！こうげきが通る！'],
-    ev.c10oStealUp && [warn, `！ぬすむが来る…ねらいは${nm(ev.c10oStealUp.aim)}！「防御」でふせごう！`],
+    ev.c10xRing && ev.c10xRing.water >= 2 && ev.c10xRing.before < 2 && [(t) => good(t, 'sparkle'), 'ゲッコーがぬれた！攻撃が通る！'],
+    ev.c10xWet && ev.c10xWet.water === 2 && [(t) => good(t, 'sparkle'), 'ゲッコーがぬれた！攻撃が通る！'],
+    ev.c10oStealUp && [warn, `！ぬすむが来る…ねらいは${nm(ev.c10oStealUp.aim)}！「防御」で防ごう！`],
     ev.c10oShuffleUp && [warn, `！${nm(ev.c10oShuffleUp.id)}が本物！次に入れ替わる…！`],
     ev.c10oHalf && [warn, 'シロフクロウが4人になった！'],
     ev.c10oShuffle && [warn, '入れ替わった！次に動くのを待とう…'],
     ev.c10oLit && [(t) => good(t, 'sparkle'), `スピカの光で、${nm(ev.c10oLit.id)}が光った！あれが本物！`],
     ev.c10oTease && [warn, 'すりぬけた！それは、まぼろしだった…'],
     ev.c10oSteal && !ev.c10oSteal.blocked && ev.c10oSteal.got > 0 && [warn, 'よい効果を、ぬすまれた…！'],
-    ev.c10oSteal?.blocked && [(t) => good(t, 'sparkle'), '防御で、ぬすむをふせいだ！'],
+    ev.c10oSteal?.blocked && [(t) => good(t, 'sparkle'), '防御で、ぬすむを防いだ！'],
     ev.c10oMoved && [(t) => { g.audio.sfx('warn'); scene.banner(t, 'warn'); }, `${ev.c10oMoved.name}が動いた！あれが本物！`],
   ].find(Boolean);
   if (say && !ev.c10bDown) say[0](say[1]);
@@ -241,7 +241,7 @@ export function c10bPresent(scene, ev) {
 // コマンドの せつめい（今の 水の 数。テストからも 見る）
 export function waterInfo(m) {
   const w = m.water ?? 2;
-  return m.big ? '大かんそうが来る！雷か氷の技を当てると止まる（「防御」でもそなえられる）。'
+  return m.big ? '大かんそうが来る！雷か氷の技を当てると止まる（「防御」でも備えられる）。'
     : w <= 0 ? '水がない！「水の音を鳴らす」で水を2つよぼう。'
       : w === 1 ? `水 ${w}つ。もう少しで、かわいてしまう。水や氷の技でも、ぬらせる。`
         : w >= (m.waterMax || 3) ? '水がいっぱい。入れすぎると、大かんそうが来る。'
@@ -273,7 +273,7 @@ export function c10bCmdItems(scene, a) {
   const owl = (scene.enemies?.() || []).find((e) => isOwl(e) && e.alive && !e.c10Down);
   if (owl) {
     const aim = owl.owlSteal && owl.owlSteal === a.id;
-    info = aim ? 'ぬすむのねらいは、自分！「防御」でふせごう。' : '本物を1人えらんでこうげき。全体の技は、本物に半分だけ当たる。';
+    info = aim ? 'ぬすむのねらいは、自分！「防御」で防ごう。' : '本物を1人選んで攻撃。全体の技は、本物に半分だけ当たる。';
   }
   return { items, info };
 }

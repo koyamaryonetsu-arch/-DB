@@ -37,7 +37,7 @@ const freshChar = (gold = 1000000) => {
 };
 
 // ───────────── 1. 出る 品の 入れ物 ─────────────
-test('ガチャ: YAIBA は ふつう 4つ・名品 1つ。伝説・はじめの 品・生まれ変わりの 先・ライバルの 品・玉は 出ない', () => {
+test('ガチャ: YAIBA は 普通 4つ・名品 1つ。伝説・初めの 品・生まれ変わりの 先・ライバルの 品・玉は 出ない', () => {
   assert.ok(gachaWorks().includes('yaiba'));
   const p = gachaPool('yaiba');
   assert.deepEqual([...p.fu].sort(), ['r88_eyepatch', 'r88_kanabo', 'r88_oni_horn', 'r88_shinai']);
@@ -90,7 +90,7 @@ test('ガチャ: 品を 足すと 自動で 入る。gacha: false・rival: true�
 });
 
 // ───────────── 2. わりあい・10回の あとの 名品 ─────────────
-test('ガチャ: 名品は 2わり（ふつう 8わり）', () => {
+test('ガチャ: 名品は 2わり（普通 8わり）', () => {
   const rng = makeRng(88);
   let mei = 0;
   const N = 20000;
@@ -99,7 +99,7 @@ test('ガチャ: 名品は 2わり（ふつう 8わり）', () => {
   assert.equal(GACHA_MEI_RATE, 0.2);
 });
 
-test('ガチャ: 名品が 出ない まま 10回 回すと、次は かならず 名品（キャラごと・作品ごとの 数）', () => {
+test('ガチャ: 名品が 出ない まま 10回 回すと、次は 必ず 名品（キャラごと・作品ごとの 数）', () => {
   const c = freshChar();
   const miss = fixedRng(false, 0); // いつも ふつうの のこりの 1番め（同じ 品は 出ないので 毎回 ちがう 品）
   const ix = gachaWorks().indexOf('houshin');
@@ -114,7 +114,7 @@ test('ガチャ: 名品が 出ない まま 10回 回すと、次は かなら�
   }
   assert.equal(gachaView(c).works[ix].left, 0);
   const r = gachaSpin(c, 'houshin', miss);
-  assert.equal(r.got.tier, 'mei', '11回めは かならず 名品');
+  assert.equal(r.got.tier, 'mei', '11回めは 必ず 名品');
   assert.equal(r.got.id, gachaPool('houshin').mei[0]);
   assert.equal(c.gacha.houshin, 0, '名品で もどる');
   // ほかの キャラは べつの 数
@@ -123,7 +123,7 @@ test('ガチャ: 名品が 出ない まま 10回 回すと、次は かなら�
   assert.equal(gachaView(d).works[ix].left, GACHA_PITY);
 });
 
-test('ガチャ: のこりが ふつうだけ・名品だけ なら、のこって いる 方から。名品が ない 間は 10回の 数が すすまない', () => {
+test('ガチャ: 残りが 普通だけ・名品だけ なら、残って いる 方から。名品が ない 間は 10回の 数が 進まない', () => {
   const p = gachaPool('slayers');
   // 名品を 全部 持って いる → ふつうだけ（当たりの 目でも ふつう）。数は すすまない
   const c = freshChar();
@@ -131,7 +131,7 @@ test('ガチャ: のこりが ふつうだけ・名品だけ なら、のこっ�
   c.gacha = { slayers: 7 };
   const r1 = gachaSpin(c, 'slayers', fixedRng(true, 0));
   assert.equal(r1.got.tier, 'fu');
-  assert.equal(c.gacha.slayers, 7, '名品が のこって いない 間は 数えない');
+  assert.equal(c.gacha.slayers, 7, '名品が 残って いない 間は 数えない');
   assert.equal(gachaView(c).works.find((w) => w.id === 'slayers').left, null);
   // あとで 名品を 1つ 売ると、また 名品が 出る（数は こわれて いない）
   c.items = c.items.filter((e) => e.id !== p.mei[0]);
@@ -157,7 +157,7 @@ test('ガチャ: まだ 持って いない 品だけが 出る（同じ 品は 
   const id = r1.got.id;
   assert.equal(itemCount(c, id), 1);
   assert.equal(r1.got.rest, 4);
-  assert.match(r1.text, /のこり4こ/);
+  assert.match(r1.text, /残り4こ/);
   assert.equal(r1.got.dup, undefined, '「同じ 品」の しくみは ない');
   assert.equal(r1.got.refund, undefined);
   const r2 = gachaSpin(c, 'yaiba', fixedRng(false, 0));
@@ -171,7 +171,7 @@ test('ガチャ: まだ 持って いない 品だけが 出る（同じ 品は 
   for (let i = 0; i < 4; i++) assert.notEqual(gachaSpin(d, 'yaiba', makeRng(30 + i)).got.id, id);
 });
 
-test('ガチャ: のこりが なくなるまで 回すと 全部 そろう。どの 作品も 品の 数 × 20000G（YAIBA 10万G・スレイヤーズ 32万G・烈火の炎 62万G・封神演義 70万G）', () => {
+test('ガチャ: 残りが なくなるまで 回すと 全部 そろう。どの 作品も 品の 数 × 20000G（YAIBA 10万G・スレイヤーズ 32万G・烈火の炎 62万G・封神演義 70万G）', () => {
   const want = { yaiba: 100000, slayers: 320000, rekka: 620000, houshin: 700000, inuyasha: 380000, yuhaku: 360000, ranma: 520000, nube: 320000, naruto: 540000, kimetsu: 500000, dragonball: 360000, onepiece: 540000, kenshin: 380000, conan: 380000, kaito: 140000, doraemon: 480000, sailormoon: 460000, hagaren: 340000, frozen: 340000, dai: 260000, dq: 340000, harrypotter: 580000, mario: 520000, pokemon: 400000, spyfamily: 220000, original: 320000, hanakappa: 120000, oshiri: 140000, abarenbo: 60000, class3b: 80000, frieren: 240000, saiki: 160000 }; // G17班: フリーレン・さいきくすお // G18班: はなかっぱ・おしり探てい・暴れんぼう将軍・3年B組 / // G19班: SPY×FAMILY・オリジナル / G16班: ポケモン / // G13班: ハリー・ポッター・マリオ / // G15班: ダイの大冒険・ドラゴンクエスト // G11班: るろうに剣心・コナン・快と // G8班: らんま1/2・ぬ〜べ〜 / G10班: ナルト・きめつのやいば / G9班: ドラゴンボール・ワンピース / G12班: ドラえもん・セーラームーン
   for (const w of gachaWorks()) {
     const p = gachaPool(w);
@@ -197,7 +197,7 @@ test('ガチャ: のこりが なくなるまで 回すと 全部 そろう。�
       let miss = 0;
       for (const id of got) {
         miss = gachaTier(id) === 'mei' ? 0 : miss + 1;
-        assert.ok(miss <= GACHA_PITY || !got.slice(got.indexOf(id)).some((x) => gachaTier(x) === 'mei'), `${w}: 10回の きまり`);
+        assert.ok(miss <= GACHA_PITY || !got.slice(got.indexOf(id)).some((x) => gachaTier(x) === 'mei'), `${w}: 10回の 決まり`);
       }
     }
   }
@@ -271,7 +271,7 @@ test('ガチャ: お金が 足りないと 回せない・ない 作品は 回�
   assert.equal(d.gold, 1000000);
 });
 
-test('ガチャ: お金が ふえる 道は ない（売っても はらった 分より 少ない）', () => {
+test('ガチャ: お金が 増える 道は ない（売っても はらった 分より 少ない）', () => {
   for (const w of gachaWorks()) {
     for (const id of gachaPool(w).all) {
       const s = sellPrice(id);
@@ -311,7 +311,7 @@ test('ガチャ: 店の 人に 話して 画面を 開いてから 回す。家�
   const ui = a.bot.msgs.filter((m) => m.t === 'script').flatMap((m) => m.steps).find((st) => st[0] === 'ui' && st[1] === 'gacha');
   assert.ok(ui, '画面が 開く');
   assert.equal(ui[2].price, GACHA_PRICE);
-  assert.deepEqual(ui[2].works.map((w) => w.id).slice(0, 4), ['yaiba', 'houshin', 'slayers', 'rekka'], 'G5班: 3作品が ならぶ');
+  assert.deepEqual(ui[2].works.map((w) => w.id).slice(0, 4), ['yaiba', 'houshin', 'slayers', 'rekka'], 'G5班: 3作品が 並ぶ');
   assert.ok(a.c.flags.r88_gacha_seen);
   const r = spin(a);
   assert.equal(r.ok, true, r.text);
@@ -342,7 +342,7 @@ test('ガチャ: 台と 店の 人は ルミナの町（星の神殿の 外）�
 });
 
 // ───────────── 5. はじめの 品の 店 ─────────────
-test('はじめの 品: 木刀は ホシフル村の よろず屋に ならぶ（品から 自動で）', () => {
+test('初めの 品: 木刀は ホシフル村の よろず屋に 並ぶ（品から 自動で）', () => {
   assert.deepEqual(r88ShopItems(), { village: ['r88_bokuto', 'r88_tsurizao', 'r88_shortsword', 'r88_jewels', 'r88_iy_sabi', 'r88_nb_monosashi', 'r88_nr_shuriken', 'r88_db_seiryu', 'r88_ks_shinai', 'r88_hg_yari', 'r88_fz_boots', 'r88_da_papnica', 'r88_da_booster', 'r88_mr_overall', 'r88_3b_seifuku', 'r88_sk_uniform'] }); // G17班: PK学園の制服 // G18班: 桜中学の制服 // G13班: オーバーオール // G15班: パプニカのナイフ・マジカルブースター // G14班: れん成のやり・冬のブーツ // G11班: 神谷道場の竹刀 // G10班: 木の葉の手裏剣 / G9班: 青竜刀 / G2班の はじめの 品（つりざお・リナのショートソード・ジュエルズアミュレット）も
   assert.ok(shopItems(SHOPS.village).includes('r88_bokuto'));
   assert.equal(ITEMS.r88_bokuto.price, 50);
@@ -477,8 +477,8 @@ test('宝の 入れ物: 秘密のダンジョン 20階から・宝の洞窟 Lv26
   const gold = { gold: 500 };
   const shopEq = { item: 'iron_sword' };
   assert.deepEqual(r88TmLoot(fixedRng(true), 25, 'normal', shopEq), shopEq, 'Lv25 までは かわらない');
-  assert.deepEqual(r88TmLoot(fixedRng(true), 30, 'normal', shopEq), { item: 'r88_niten' }, '店の 装備の かわり');
-  assert.deepEqual(r88TmLoot(fixedRng(true), 30, 'normal', gold), gold, 'ふつうの 宝箱の お金は そのまま（装備の 出やすさを かえない）');
+  assert.deepEqual(r88TmLoot(fixedRng(true), 30, 'normal', shopEq), { item: 'r88_niten' }, '店の 装備の 変わり');
+  assert.deepEqual(r88TmLoot(fixedRng(true), 30, 'normal', gold), gold, '普通の 宝箱の お金は そのまま（装備の 出やすさを かえない）');
   assert.deepEqual(r88TmLoot(fixedRng(true), 30, 'bossB', gold), { item: 'r88_niten' });
   const rare = Object.keys(ITEMS).find((id) => ITEMS[id].src === 'tm' && ITEMS[id].rarity >= 3);
   assert.deepEqual(r88TmLoot(fixedRng(true), 30, 'bossA', { item: rare }), { item: rare }, 'レア装備は そのまま');
@@ -511,7 +511,7 @@ test('宝の 入れ物: 秘密のダンジョン 20階から・宝の洞窟 Lv26
   assert.ok(rareN / N > 0.1, `レア装備 ${(rareN / N).toFixed(3)}`);
 });
 
-test('G6: 斬よう剣（スレイヤーズの 伝説）は 宝の洞窟の 一番 おくの 伝説の 入れ物に（光界玉・ガルヴェイラ・ラグドメゼギスと いっしょ）', () => {
+test('G6: 斬よう剣（スレイヤーズの 伝説）は 宝の洞窟の 一番 奥の 伝説の 入れ物に（光界玉・ガルヴェイラ・ラグドメゼギスと 一緒）', () => {
   assert.equal(ITEMS.r88_zanyo.name, '斬よう剣');
   assert.equal(ITEMS.r88_zanyo.work, 'slayers');
   assert.equal(gachaBlock('r88_zanyo'), 'legend', 'ガチャには 出ない');
@@ -529,7 +529,7 @@ test('G6: 斬よう剣（スレイヤーズの 伝説）は 宝の洞窟の 一�
 });
 
 // ───────────── 8. 試練の ごほうび ─────────────
-test('試練の ごほうび: works.js の trialGift の 品を、一の試練を こえた 人が 1回 もらう（仮の データ）', () => {
+test('試練の ごほうび: works.js の trialGift の 品を、一の試練を 越えた 人が 1回 もらう（仮の データ）', () => {
   assert.deepEqual(WORKS.yaiba.trialGift || {}, {}, 'YAIBA は 木刀から 生まれ変わるので 今は 空');
   const before = WORKS.yaiba.trialGift;
   WORKS.yaiba.trialGift = { yaiba: 'r88_shinai' };
@@ -553,7 +553,7 @@ test('試練の ごほうび: works.js の trialGift の 品を、一の試練�
   }
 });
 
-test('試練の ごほうび: もう こえて いる 人は、試練の番人に 話すと もらえる', async () => {
+test('試練の ごほうび: もう 越えて いる 人は、試練の番人に 話すと もらえる', async () => {
   const before = WORKS.yaiba.trialGift;
   WORKS.yaiba.trialGift = { yaiba: 'r88_shinai' };
   clearGachaCache();

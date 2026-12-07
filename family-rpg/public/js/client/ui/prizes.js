@@ -87,7 +87,7 @@ export function prizeInfo(game, id) {
       el('div', { class: 'pz-mon-tx' },
         el('div', { class: 'gold', text: `${m.name}（${RACE_NAMES[m.race] || ''}・ランク${rankOf(eff.species, MONSTERS)}）` }),
         el('div', { class: 'detail', text: f?.note || m.desc || '' }),
-        el('div', { class: 'small', text: '配合の親にもなれる。仲間がいっぱいの時は、魔物あずかり所で待つ。' }))));
+        el('div', { class: 'small', text: '配合の親にもなれる。仲間がいっぱいの時は、魔物預かり所で待つ。' }))));
   } else if (eff?.type === 'prizeRide' && VEHICLES[eff.vehicle]) {
     const v = VEHICLES[eff.vehicle];
     const own = Array.isArray(game.me?.vehicles) && game.me.vehicles.includes(eff.vehicle);
@@ -142,7 +142,7 @@ export async function prizesUI(game, data) {
   const shelf = t && t.left > 0 ? `\n（宝の地図をあと${t.left}こクリアすると、新しい景品が入ります）` : '';
   const AGAIN = `ほかにも何かこうかんしますか？${shelf}`;
   const fresh = new Set(data.fresh || []);
-  const storyMore = data.story ?? data.more ? '\n（お話が進むと、景品がふえますよ）' : '';
+  const storyMore = data.story ?? data.more ? '\n（お話が進むと、景品が増えますよ）' : '';
   let line = fresh.size
     ? `いらっしゃいませ！\n新しい景品が${fresh.size}こ入りましたよ！${shelf || storyMore}`
     : `いらっしゃいませ！\nコインを、すてきな景品とこうかんいたします。${shelf || storyMore}`;
@@ -217,7 +217,7 @@ export async function medalKingUI(game, data) {
   const fresh = new Set((data.fresh || []).map(String));
   const held = () => medalsHeld(game.me);
   let line = held() ? `おお、小さなメダルを${held()}枚持っておるな！\nさあ、どうするかな？` : 'さあ、どうするかな？';
-  if (fresh.size) line += '\n（ごほうびの一覧に、新しいほうびがふえたぞ）';
+  if (fresh.size) line += '\n（ごほうびの一覧に、新しいほうびが増えたぞ）';
   while (!ct.closed) {
     await ct.say(line);
     ct.info(medalSummary(game, info));
@@ -259,7 +259,7 @@ export async function medalKingUI(game, data) {
     ct.info(medalSummary(game, info));
     if (r.gave) {
       game.audio.sfx('coin');
-      await ct.say(`${r.gave}枚のメダル、たしかにうけとったぞ！\nこれで、わしにわたしたメダルは全部で${r.total}枚じゃな。`);
+      await ct.say(`${r.gave}枚のメダル、確かに受け取ったぞ！\nこれで、わしにわたしたメダルは全部で${r.total}枚じゃな。`);
       await ct.tap(2400);
     } else {
       await ct.say('おお、そなたにはまだ、わたしていないほうびがあったのじゃ！');
@@ -305,7 +305,7 @@ function medalSummary(game, info) {
   box.append(el('div', { class: 'kv' }, el('span', { class: 'k', text: '持っているメダル' }), el('span', { class: 'gold', text: `${medalsHeld(game.me)}枚` })));
   box.append(el('div', { class: 'kv' }, el('span', { class: 'k', text: 'メダル王にわたした数' }), el('span', { text: `${given}枚` })));
   if (next) box.append(el('div', { class: 'detail', text: `次のごほうび: ${next.at}枚で「${itemsText(next.items)}」（${rewardLeft(game, given, next).text}）` }));
-  else if (info.rewards?.some((x) => !x.got)) box.append(el('div', { class: 'detail', text: '旅が進むと、もらえるごほうびがふえる。' }));
+  else if (info.rewards?.some((x) => !x.got)) box.append(el('div', { class: 'detail', text: '旅が進むと、もらえるごほうびが増える。' }));
   else box.append(el('div', { class: 'detail good', text: 'ごほうびは全部もらった！' }));
   box.append(el('div', { class: 'detail', text: '小さなメダルは、つぼ・たる・本棚・井戸などを調べると見つかることがある。光っている地面や、宝箱に入っていることもある。' }));
   return box;

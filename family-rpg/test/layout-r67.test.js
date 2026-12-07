@@ -19,7 +19,7 @@ test('第67回 ボタンの配置: 動かせる 物（歩く時 4つ・メニュ
   for (const id of ['stick', 'btn-a', 'btn-b', 'btn-run']) assert.ok(html.includes(`id="${id}"`), id);
 });
 
-test('第67回 ボタンの配置: たて・よこ 別々に おぼえる。こわれた 値は 使わない', () => {
+test('第67回 ボタンの配置: たて・よこ 別々に 覚える。こわれた 値は 使わない', () => {
   store.clear();
   assert.deepEqual(L.loadLayout(), { tate: null, yoko: null });
   L.saveLayout('tate', full(0.8));
@@ -50,7 +50,7 @@ test('第67回 ボタンの配置: スティックを さわって 出せる 側
   assert.equal(L.stickSideOf(844, 390), null, 'よこ持ちは 別');
 });
 
-test('第67回 ボタンの配置: 設定に 入口・漢字の きまり', async () => {
+test('第67回 ボタンの配置: 設定に 入口・漢字の 決まり', async () => {
   const menu = readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
   assert.match(menu, /ボタンの配置を自分で決める/);
   const { gameFiles, checkFile } = await import('../tools/kanji-check.mjs');

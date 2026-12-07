@@ -80,7 +80,7 @@ export function evolveAskSteps(e) {
   return [
     ['showMon', ch.species],
     ['sfx', 'sparkle'],
-    ['say', null, `…おや？\n${ch.name}のようすが…！`],
+    ['say', null, `…おや？\n${ch.name}の様子が…！`],
     ['choice', `${ch.name}をどうする？`, ['みまもる', 'とめる'], [
       [['evolve', e.key, ch.evolveTo]],
       [['evolveStop', e.key]],
@@ -121,7 +121,7 @@ export function evolveScriptStep(world, s, op, key, to) {
   }
   if (e.char.evolveTo !== to || levelEvolveTo(e.char) !== to) {
     delete e.char.evolveTo;
-    return [['say', null, `${name}のようすが、もとにもどった…。`]];
+    return [['say', null, `${name}の様子が、もとにもどった…。`]];
   }
   const r = evolveEntry(c, e, to);
   if (!r.ok) return [];
@@ -145,5 +145,5 @@ export function useEvoStone(world, s, itemId, target, reply) {
   removeItem(c, itemId, 1);
   const r = evolveEntry(c, e, to);
   tellParty(world, s, `${c.name}の${r.oldName}が${MONSTERS[to].name}に進化した！`);
-  return reply(true, `${c.name}は${r.oldName}に${it.name}を使った！\n${r.oldName}の体が光につつまれた…！\n${r.oldName}は${MONSTERS[to].name}に進化した！${stowText(r.stowed)}`);
+  return reply(true, `${c.name}は${r.oldName}に${it.name}を使った！\n${r.oldName}の体が光に包まれた…！\n${r.oldName}は${MONSTERS[to].name}に進化した！${stowText(r.stowed)}`);
 }

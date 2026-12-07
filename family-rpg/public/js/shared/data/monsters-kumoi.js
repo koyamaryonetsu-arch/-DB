@@ -30,7 +30,7 @@ export const MONSTERS_KUMOI = {
     race: 'beast', size: 'm', flying: true, hit: 'bite', region: 6,
     resist: { wind: 1.35, bolt: 1.15, ice: 0.7, poison: 0.5, sleep: 0.2, confuse: 0.6 }, drops: { common: ['moonherb', 8], rare: ['seed_hp', 120] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_wool_tackle' }, { w: 2, id: 'm_sleep_cloud', cond: 'notRecent:m_sleep_cloud' }, { w: 1, id: 'm_wool_puff', cond: 'notRecent:m_wool_puff' }],
-    desc: '雲の毛がもこもこの、空の島のひつじ。ねむり雲で旅人をねむらせる。風がよく効き、ふきとばされやすい。',
+    desc: '雲の毛がもこもこの、空の島のひつじ。ねむり雲で旅人をねむらせる。風がよく効き、吹き飛ばされやすい。',
   },
   // 空とびエイ: 雲の 中を およぐ 大きな エイ。雷の しっぽで しびれさせる
   sky_ray: {
@@ -46,7 +46,7 @@ export const MONSTERS_KUMOI = {
     race: 'spirit', size: 's', flying: true, region: 6,
     resist: { bolt: 0, wind: 1.4, ice: 1.1, fire: 0.8, poison: 0, sleep: 0.4, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 132] },
     actions: [{ w: 3, id: 'm_puff_bolt' }, { w: 2, id: 'm_puff_rain', cond: 'notRecent:m_puff_rain' }, { w: 1, id: 'm_puff_charge', cond: 'notRecent:m_puff_charge' }, { w: 1, id: 'attack' }],
-    desc: 'ゴロゴロと鳴る、小さな雷雲。稲妻をおとしてくる。風がよく効き、雷はまったく効かない。',
+    desc: 'ゴロゴロと鳴る、小さな雷雲。稲妻を落としてくる。風がよく効き、雷はまったく効かない。',
   },
   // 雲海へび: 雲の 海に すむ 長い へび。しめつけて 素早さを 下げる
   sky_serpent: {
@@ -54,7 +54,7 @@ export const MONSTERS_KUMOI = {
     race: 'dragon', size: 'm', flying: true, hit: 'bite', region: 6,
     resist: { wind: 0.5, ice: 1.3, blast: 1.1, poison: 0.5, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 12], rare: ['seed_str', 132] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_serpent_bind' }, { w: 2, id: 'm_serpent_breath', cond: 'notRecent:m_serpent_breath' }, { w: 2, id: 'm_bite' }],
-    desc: '雲の海の中を長い体でおよぐへび。体でしめつけて、動きをおそくする。氷がよく効く。',
+    desc: '雲の海の中を長い体で泳ぐへび。体でしめつけて、動きをおそくする。氷がよく効く。',
   },
 
   // ── しずみゆく島の 古い神殿（1〜3階）──
@@ -100,7 +100,7 @@ export const MONSTERS_KUMOI = {
     race: 'undead', size: 'm', flying: true, region: 6,
     resist: { light: 1.4, dark: 0.3, ice: 0.6, poison: 0, sleep: 0, confuse: 0.5 }, drops: { common: ['magic_water', 10], rare: ['seed_mag', 120] },
     actions: [{ w: 3, id: 'm_wraith_chill' }, { w: 2, id: 'm_wraith_mist', cond: 'notRecent:m_wraith_mist' }, { w: 1, id: 'mahoton', cond: 'notRecent:mahoton' }, { w: 2, id: 'attack' }],
-    desc: '神殿にしずみこんだ雲の中を、ふわふわただようゆうれい。きりで目をくらませ、つめたい手でふれてくる。光がよく効く。',
+    desc: '神殿にしずみこんだ雲の中を、ふわふわただようゆうれい。きりで目をくらませ、冷たい手でふれてくる。光がよく効く。',
   },
   // 雷雲ワイバーン: 雲の 中を とぶ つばさの 竜。いかずちの いき
   cloud_wyvern: {
@@ -108,7 +108,7 @@ export const MONSTERS_KUMOI = {
     race: 'dragon', size: 'm', flying: true, hit: 'bite', region: 6,
     resist: { bolt: 0.3, wind: 0.6, ice: 1.3, poison: 0.5, sleep: 0.3, confuse: 0.4 }, drops: { common: ['jou_herb', 8], rare: ['seed_str', 108] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_wyvern_dive' }, { w: 2, id: 'm_wyvern_thunder', cond: 'notRecent:m_wyvern_thunder' }, { w: 2, id: 'm_wyvern_tail' }],
-    desc: '雷雲の中をとぶ、翼の竜。いかずちのいきをはく。雲の中でしか会えない、強い竜。氷がよく効く。',
+    desc: '雷雲の中を飛ぶ、翼の竜。いかずちのいきをはく。雲の中でしか会えない、強い竜。氷がよく効く。',
   },
 
   // ── ボス（神殿の いちばん下）: ガイアイーターの 頭（この 戦いの 本体。図鑑・台本の showMon('gaia_eater') は 体ぜんぶの え）──
@@ -117,7 +117,7 @@ export const MONSTERS_KUMOI = {
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 0.62, hit: 'bite', drops: { boss: ['gaia_fang_charm'] },
     resist: { ...BOSS_STATUS, sleep: 0, confuse: 0, ice: 1.3, fire: 0.85, poison: 0 },
     // 頭を たおすと、のこりの 部位も くずれおちる（battle.js の minionsFall）
-    minionsFall: [GAIA_BODY, GAIA_TAIL], fallMsg: 'のこりの体も、ばらばらにくずれおちた！',
+    minionsFall: [GAIA_BODY, GAIA_TAIL], fallMsg: '残りの体も、ばらばらにくずれおちた！',
     // 多部位の 戦い（battle-gaia.js）: guard … 体が 生きている 間の 頭への ダメージの 倍率
     gaia: { part: 'head', guard: 0.8 },
     actions: [
@@ -127,7 +127,7 @@ export const MONSTERS_KUMOI = {
     phases: [
       { hpBelow: 0.4, msg: ['ガイアイーターの頭が、大きくあばれ始めた！', 'ガイアイーターの頭の攻撃力が上がった！'], buff: { atk: 1.2 } },
     ],
-    desc: 'しずみゆく島の土を食べて、島をむしばむ大ムカデ。体は、頭・体・しっぽに分かれて動く。しっぽは体に土をはこび、かたい体は頭を守っている。前触れのあとの大技は、身を守ろう。',
+    desc: 'しずみゆく島の土を食べて、島をむしばむ大ムカデ。体は、頭・体・しっぽに分かれて動く。しっぽは体に土を運び、かたい体は頭を守っている。前触れのあとの大技は、身を守ろう。',
   },
 };
 
@@ -155,7 +155,7 @@ export const GAIA_PARTS = {
       { w: 2, id: 'attack' }, { w: 3, id: 'm_gaia_sting' }, { w: 3, id: 'm_gaia_feed', cond: ['c5:gaiaFeed', 'notRecent:m_gaia_feed'] },
       { w: 2, id: 'm_gaia_needle_charge', cond: ['notRecent:m_gaia_needle_charge', 'notRecent:m_gaia_needles'] },
     ],
-    desc: 'ガイアイーターの、毒ばりのあるしっぽ。島の土をかき集めて、体にはこんでいる。',
+    desc: 'ガイアイーターの、毒ばりのあるしっぽ。島の土をかき集めて、体に運んでいる。',
   },
 };
 

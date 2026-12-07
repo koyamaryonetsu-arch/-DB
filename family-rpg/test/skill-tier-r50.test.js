@@ -142,22 +142,22 @@ test('バフ: 上級職は 4回行動・超級職は 1回で 2段階・伝説は
   assert.ok(Math.abs(hk.buffs.atk.mult - 2.0) < 1e-9, '1.5 の 2段階は 上限 +0.5 で 2.0');
   // 5回 行動の あいだ つづく（かけた 行動は かぞえない）
   for (let i = 0; i < 4; i++) act(b, hk, { type: 'defend' });
-  assert.ok(hk.buffs.atk, '4回 行動しても のこる');
+  assert.ok(hk.buffs.atk, '4回 行動しても 残る');
   act(b, hk, { type: 'defend' });
   assert.ok(!hk.buffs.atk, '5回めで 切れる');
 });
 
-test('かけ直し: 長い ほうの のこりを のこす（伝説の 5回の あと 基本職の 技を かけても へらない）', () => {
+test('かけ直し: 長い ほうの 残りを 残す（伝説の 5回の あと 基本職の 技を かけても へらない）', () => {
   const b = setup(['hakaishin', 'performer']);
   const [hk, pf] = b.allies;
   act(b, hk, { type: 'ability', id: 'hk_ikari' });
   assert.equal(hk.buffs.atk.left, 5);
   act(b, pf, { type: 'ability', id: 'baikiruto', target: hk.id });
   assert.equal(hk.buffs.atk.left, 5);
-  assert.ok(Math.abs(hk.buffs.atk.mult - 2.0) < 1e-9, '強い ほうを のこす');
+  assert.ok(Math.abs(hk.buffs.atk.mult - 2.0) < 1e-9, '強い ほうを 残す');
 });
 
-test('デバフ: 超級職以上は 2段階・回数も のびる（かかる 見こみは かわらない）', () => {
+test('デバフ: 超級職以上は 2段階・回数も 伸びる（かかる 見こみは 変わらない）', () => {
   const b = setup(['mage', 'magic_knight', 'hakaishin']);
   const [mg, mk] = b.allies;
   const e = b.enemies[0];
@@ -180,7 +180,7 @@ test('デバフ: 超級職以上は 2段階・回数も のびる（かかる �
   assert.equal(e.debuffs[st].left, 4);
 });
 
-test('回復: ランクで 回復の 量が ふえる（回復の 技・生き返り）', () => {
+test('回復: ランクで 回復の 量が 増える（回復の 技・生き返り）', () => {
   // 1回ぶんの 平均 ÷ 職業レベルの 威力（penaltyFor の powMult）
   const avg = (job, id, n = 40) => {
     let sum = 0, pm = 1;
@@ -215,7 +215,7 @@ test('回復: ランクで 回復の 量が ふえる（回復の 技・生き�
   assert.equal(w.hp, w.maxHp, 'ザオリク（全回復）は さいだいHPまで');
 });
 
-test('じわじわ回復も ランクで ふえる', () => {
+test('じわじわ回復も ランクで 増える', () => {
   const id = Object.keys(ABILITIES).find((x) => skillTier(x) >= 2 && ABILITIES[x].effect?.type === 'regen' && ['allies', 'self'].includes(ABILITIES[x].target));
   assert.ok(id, '超級職以上の じわじわ回復');
   const job = ABILITIES[id].job;
@@ -229,7 +229,7 @@ test('じわじわ回復も ランクで ふえる', () => {
   assert.ok(c.regen.amt >= Math.floor(eff.base[0] * k) - 1, `${id} ${c.regen.amt} >= ${lo}`);
 });
 
-test('敵・魔物の 仲間は かわらない', () => {
+test('敵・魔物の 仲間は 変わらない', () => {
   // 敵が 上の 職業の 技（竜闘気）を 使っても 1段階・3回
   const b = setup(['warrior']);
   const e = b.enemies[0];
@@ -264,18 +264,18 @@ test('せつめいの 文: 本当の MP・2段階・回数・回復の 量', () 
   const hk = { job: 'hakaishin', jobs: { hakaishin: { lv: 10 } } };
   const t = battleSkillText('hk_ikari', hk);
   assert.match(t, /MP8・/);
-  assert.match(t, /攻撃力・魔力2倍（2段階）・5回行動のあいだ/);
+  assert.match(t, /攻撃力・魔力2倍（2段階）・5回行動の間/);
   const pl = { job: 'paladin', jobs: { paladin: { lv: 10 } } };
-  assert.match(battleSkillText('pl_aegis', pl), /MP7・.*守備力1\.3倍・4回行動のあいだ|MP7・.*守備力1\.25倍・4回行動のあいだ/s);
+  assert.match(battleSkillText('pl_aegis', pl), /MP7・.*守備力1\.3倍・4回行動の間|MP7・.*守備力1\.25倍・4回行動の間/s);
   const lt = { job: 'loto_hero', jobs: { loto_hero: { lv: 10 } } };
   const pm = penaltyFor(lt, 'lt_inori').powMult;
   assert.ok(battleSkillText('lt_inori', lt).includes(`HPを約${Math.round(175 * (pm * 1.2))}〜${Math.round(215 * (pm * 1.2))}回復`));
   // 基本職は 前の まま
   const pr = { job: 'performer', jobs: { performer: { lv: 10 } } };
-  assert.match(battleSkillText('baikiruto', pr), /効果：攻撃力1\.3倍・3回行動のあいだ/);
+  assert.match(battleSkillText('baikiruto', pr), /効果：攻撃力1\.3倍・3回行動の間/);
 });
 
-test('オートの 仲間: 上の 職業の 回復・補助を ふつうに 使える', () => {
+test('オートの 仲間: 上の 職業の 回復・補助を 普通に 使える', () => {
   const b = setup(['high_priest', 'warrior', 'dragon_knight']);
   const [hp, w, dk] = b.allies;
   hp.auto = true;

@@ -38,7 +38,7 @@ export async function keeperTalk(run) {
   if (!c.flags?.trial_seen) {
     steps.push(
       say('わしは試練の番人。\n超級職より上の者に、職業の試練をさずけておる。'),
-      say(`試練をこえると、職業レベルを${JOB_MAX_LEVEL}より上に上げられる。\n${TRIALS.map((T) => `${T.name}でLv${T.cap}`).join('、')}までじゃ。`),
+      say(`試練を越えると、職業レベルを${JOB_MAX_LEVEL}より上に上げられる。\n${TRIALS.map((T) => `${T.name}でLv${T.cap}`).join('、')}までじゃ。`),
       say('ただし、新しい技は覚えぬ。\nレベルが上がるたびに、その職業の得意な強さが\n少しずつのびるだけじゃ。'),
     );
     c.flags.trial_seen = true;
@@ -47,12 +47,12 @@ export async function keeperTalk(run) {
   steps.push(...trialGiftSteps(c, TRIAL_KEEPER));
   if (st.why === 'tier') {
     const tier = JOBS[id]?.tier || 0;
-    steps.push(say(`${c.name}は今、${J}（${TIER_NAMES[tier]}）じゃな。\n試練は、超級職か伝説の職業でないと受けられぬ。`), say('上の職業をきわめたら、また来るがよい。'));
+    steps.push(say(`${c.name}は今、${J}（${TIER_NAMES[tier]}）じゃな。\n試練は、超級職か伝説の職業でないと受けられぬ。`), say('上の職業を極めたら、また来るがよい。'));
     return run.runSteps(steps);
   }
   if (st.all) {
     const t = titleFor(id, st.lv, c);
-    steps.push(say(`${J}の試練は、すべてこえたな。\n${t ? `「${t}」の名に、はじぬように。` : 'あとは、レベルを上げるだけじゃ。'}`));
+    steps.push(say(`${J}の試練は、全てこえたな。\n${t ? `「${t}」の名に、はじぬように。` : 'あとは、レベルを上げるだけじゃ。'}`));
     if (st.lv < st.cap) steps.push(say(`今はLv${st.lv}。Lv${st.cap}まで上げられるぞ。`));
     return run.runSteps(steps);
   }
@@ -72,7 +72,7 @@ export async function keeperTalk(run) {
     steps.push(
       say(`見事、${trialName(id, T.n, c)}の修行をやりとげたな。`),
       say(`いよいよ、${masterName(id, c)}のまぼろしとの戦いじゃ。\nまぼろしは、${J}の技を使ってくるぞ。`),
-      say(`強さは、Lv${T.lv}くらいの者と同じくらいじゃ。\n負けても、お金はへらぬ。${fam ? '\nそばにいる家族も、いっしょに戦えるぞ。' : ''}`),
+      say(`強さは、Lv${T.lv}くらいの者と同じくらいじゃ。\n負けても、お金はへらぬ。${fam ? '\nそばにいる家族も、一緒に戦えるぞ。' : ''}`),
       ['choice', '師匠のまぼろしと戦う？', ['戦う', 'やめる'], [
         [['call', (r) => trialBattle(r, id, T.n)]],
         [say('準備ができたら、また来るがよい。')],
@@ -97,7 +97,7 @@ export async function keeperTalk(run) {
     say(`${c.name}よ。${trialName(id, T.n, c)}を受けるか？`),
     say(`一つ目は、修行。\n${J}の技を、戦いで合計${T.uses}回使って勝つのじゃ。`),
     say(`二つ目は、${masterName(id, c)}のまぼろしとの戦い。\n勝てば、${J}の職業レベルの上限がLv${T.cap}になる。`),
-    say('上限をこえたぶんは技を覚えぬが、\nレベルが上がるたびに、職業レベルのボーナスがふえるぞ。'),
+    say('上限を超えたぶんは技を覚えぬが、\nレベルが上がるたびに、職業レベルのボーナスが増えるぞ。'),
     ['choice', `${trialName(id, T.n, c)}を受ける？`, ['受ける', 'やめる'], [
       [['call', (r) => trialAccept(r, id)]],
       [say('いつでも待っておるぞ。')],
@@ -151,7 +151,7 @@ export async function trialBattle(run, id, n) {
   gatherFamily(run);
   const others = run.everyone.filter((m) => m !== run.init).map((m) => m.char.name);
   run.batch.push(['sfx', 'encounter']);
-  if (others.length) run.batch.push(note(`${others.join('と')}も、いっしょに戦ってくれる！`));
+  if (others.length) run.batch.push(note(`${others.join('と')}も、一緒に戦ってくれる！`));
   if (!(await flushOk(run))) return;
   const res = await startFixedBattle(w, run.init, run.everyone, T.enc, { setup: (b) => setupTrialPhantom(b, { job: id, n, who: c }) });
   adopt(run);
@@ -159,19 +159,19 @@ export async function trialBattle(run, id, n) {
     const r = clearTrial(c, id);
     w.sendSelf(run.init);
     w.markDirty();
-    const lines = [['sfx', 'win'], note(`${c.name}は、${trialName(id, n, c)}をこえた！`)];
+    const lines = [['sfx', 'win'], note(`${c.name}は、${trialName(id, n, c)}を越えた！`)];
     if (r) lines.push(note(`${jobLabel(id, c)}の職業レベルの上限が、Lv${r.cap}になった！`));
     // 第88回 G4班: 一の試練の ごほうび（works.js の trialGift）
     lines.push(...trialGiftSteps(c, TRIAL_KEEPER));
-    lines.push(say(`見事じゃ。${masterName(id, c)}も、\nきっと、よろこんでおるじゃろう。`));
+    lines.push(say(`見事じゃ。${masterName(id, c)}も、\nきっと、喜んでおるじゃろう。`));
     if (r && r.cap < jobTopCap(id)) lines.push(say(`職業レベルが${r.cap}になったら、\n次の試練を受けに来るがよい。`));
-    else lines.push(say(`これで${jobLabel(id, c)}の試練は、すべてこえた。\nLv${r?.cap || jobTopCap(id)}をめざして、きたえるがよい。`));
+    else lines.push(say(`これで${jobLabel(id, c)}の試練は、全てこえた。\nLv${r?.cap || jobTopCap(id)}をめざして、きたえるがよい。`));
     w.saveNow?.({ urgent: true });
     return run.runSteps(lines);
   }
   if (res === 'lose') {
     return run.runSteps([
-      note('気がつくと、神殿でたおれていた…。\n（お金はへっていない。HPとMPはもどった）'),
+      note('気がつくと、神殿で倒れていた…。\n（お金はへっていない。HPとMPはもどった）'),
       say('まぼろしとはいえ、師匠の力は本物じゃ。\n強くなって、また来るがよい。'),
     ]);
   }

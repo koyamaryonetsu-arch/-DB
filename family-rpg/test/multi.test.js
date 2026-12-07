@@ -97,7 +97,7 @@ test('つうしんが きれても しばらくは パーティーに のこり�
   const kid2 = new Bot(world, 'ユイ');
   await kid2.login('ほし');
   kid2.send({ t: 'play', id: charId });
-  assert.ok(kid2.resumed, 'つづきから');
+  assert.ok(kid2.resumed, '続きから');
   assert.equal(kid2.sid, kidSid, 'おなじ セッションを ひきつぐ');
   assert.equal(world.parties.get(papa.s.partyId).members.length, 2);
   const resumeStart = kid2.msgs.find((m) => m.t === 'battleStart');
@@ -135,7 +135,7 @@ test('「ついていく」に している なかまは でいりぐちも い�
   assert.ok(kid.msgs.some((m) => m.t === 'setPos' && m.map === 'cave_b1'));
 });
 
-test('5人まで: 家族 5人で パーティーを くんで、いっしょに 歩いて いっしょに 戦える（6人目は 入れない）', { timeout: 60000 }, async () => {
+test('5人まで: 家族 5人で パーティーを くんで、一緒に 歩いて 一緒に 戦える（6人目は 入れない）', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(31), checkPassword: () => true, rateLimit: false });
   const names = ['パパ', 'ママ', 'ユイ', 'ソラ', 'ハル', 'ミオ'];
   const bots = [];
@@ -202,7 +202,7 @@ test('「だれで遊ぶ？」には いつ 遊んだか・今 遊んでいる�
   noStatus(papa.msgs.filter((m) => m.t === 'chars').pop().chars, 'キャラを 作った とき');
 });
 
-test('第34回: ボス・物語の たたかいにも、会話の 時に いなかった なかまが 途中から かけつけられる', { timeout: 60000 }, async () => {
+test('第34回: ボス・物語の 戦いにも、会話の 時に いなかった なかまが 途中から かけつけられる', { timeout: 60000 }, async () => {
   const { world, papa, kid } = await family();
   const { runSteps } = await import('../public/js/shared/world/scripts.js');
   papa.s.x = FIELD.x; papa.s.y = FIELD.y;
@@ -218,9 +218,9 @@ test('第34回: ボス・物語の たたかいにも、会話の 時に いな�
   assert.ok(!kid.inBattle);
   kid.s.x = FIELD.x + 1.2;
   kid.send({ t: 'joinBattle', sid: papa.s.id });
-  assert.ok(kid.inBattle, 'ボスの たたかいにも 途中から 入れる');
+  assert.ok(kid.inBattle, 'ボスの 戦いにも 途中から 入れる');
   const js = kid.msgs.filter((m) => m.t === 'battleStart').pop();
-  assert.ok(js.joined && js.boss && js.story, 'ボス・物語の たたかいとして 入る');
+  assert.ok(js.joined && js.boss && js.story, 'ボス・物語の 戦いとして 入る');
   const ctx = [...world.battles.values()][0];
   assert.equal(ctx.battle.allies.filter((a) => a.kind === 'player').length, 2);
   for (const e of ctx.battle.enemies) e.hp = 1;

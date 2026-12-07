@@ -44,7 +44,7 @@ function send(from, fromConn, to, toConn, msg = {}) {
   return toConn.ask({ t: 'syncIn', text: out.text }, 'syncResult');
 }
 
-test('合わせる: 家族サーバーで 遊んだ ぶんと スマホで 遊んだ ぶんが 両方 のこる', () => {
+test('合わせる: 家族サーバーで 遊んだ ぶんと スマホで 遊んだ ぶんが 両方 残る', () => {
   const { server, site, sv, st } = worlds();
   const c = hero();
   server.data.characters[c.id] = c;
@@ -80,7 +80,7 @@ test('合わせる: 家族サーバーで 遊んだ ぶんと スマホで 遊�
   assert.equal(m.kills.slime, 7);
   assert.equal(m.kills.wolf, 2);
   assert.equal(m.items.find((e) => e.id === 'herb').n, 1, '使った 道具は へる');
-  assert.equal(m.items.find((e) => e.id === 'antidote').n, 1, 'ふえた 道具は ふえる');
+  assert.equal(m.items.find((e) => e.id === 'antidote').n, 1, '増えた 道具は 増える');
   assert.ok(r.lines[0].includes('両方で遊んだデータを合わせました'));
 
   // もう一度 送っても かわらない
@@ -120,7 +120,7 @@ test('合わせる: 片方だけ 進んだ ときは そのまま 新しい ほ�
   assert.equal(server.data.characters[c.id].name, 'ユイ2');
 });
 
-test('合わせる: 送った データが とどかなかった ときも、つぎに 合わせれば なくならない', () => {
+test('合わせる: 送った データが 届かなかった ときも、つぎに 合わせれば なくならない', () => {
   const { server, site, sv, st } = worlds();
   const c = hero();
   server.data.characters[c.id] = c;
@@ -135,7 +135,7 @@ test('合わせる: 送った データが とどかなかった ときも、つ
   assert.equal(server.data.characters[c.id].exp, 190, '100 + 50 + 40');
 });
 
-test('合わせる: はじめて 合わせる キャラ（前の 版で 引っ越した など）は 多い ほうを とる', () => {
+test('合わせる: 初めて 合わせる キャラ（前の 版で 引っ越した など）は 多い ほうを とる', () => {
   const { server, site, sv, st } = worlds();
   const a = hero();
   gainExp(a, 300);
@@ -191,11 +191,11 @@ test('合わせる: 仲間・そうび・職業・ものがたり', () => {
   const m = mergeChars(base, a, t);
   const names = m.companions.map((e) => e.char.name).sort();
   assert.deepEqual(names, ['ウル', 'スラ', 'ドラ'], 'べつべつに 仲間に なった まものは 両方');
-  assert.equal(new Set(m.companions.map((e) => e.key)).size, 3, '番号は かさならない');
+  assert.equal(new Set(m.companions.map((e) => e.key)).size, 3, '番号は 重ならない');
   const wolf = m.companions.find((e) => e.char.name === 'ウル');
   assert.ok(m.partyKeys.includes(wolf.key), 'パーティーの ウルフも いっしょ');
   assert.ok(m.monsterSeq > 3);
-  assert.equal(m.companions.find((e) => e.key === 'm1').char.exp, base.companions[0].char.exp + 40, '仲間の そだちも');
+  assert.equal(m.companions.find((e) => e.key === 'm1').char.exp, base.companions[0].char.exp + 40, '仲間の 育ちも');
   assert.equal(m.equip.weapon, 'bronze_sword');
   const count = (id) => (m.items.find((e) => e.id === id)?.n || 0) + (m.equip.weapon === id ? 1 : 0);
   assert.equal(count('wood_sword'), 1, 'そうびは ふえたり へったり しない');
@@ -203,7 +203,7 @@ test('合わせる: 仲間・そうび・職業・ものがたり', () => {
   assert.deepEqual(m.keyItems, [], '使った カギは なくなる');
   assert.equal(m.jobs.warrior.b, 5 + 7 + 4, '職業の 勝った 数は 両方の ぶん');
   assert.ok(m.jobs.warrior.lv >= 3);
-  assert.equal(m.objective, 'スマホの目標', '物語が すすんだ ほうの 目標');
+  assert.equal(m.objective, 'スマホの目標', '物語が 進んだ ほうの 目標');
 });
 
 test('合わせる: 消した キャラは もどってこない（消した あとに 遊んでいたら もどる）', () => {
@@ -223,7 +223,7 @@ test('合わせる: 消した キャラは もどってこない（消した あ
   assert.equal(r.results[0].mode, 'new');
 });
 
-test('合わせる: 今 遊んでいる キャラは あとで', async () => {
+test('合わせる: 今 遊んでいる キャラは 後で', async () => {
   const { server, site, sv, st } = worlds();
   const c = hero();
   server.data.characters[c.id] = c;
@@ -246,7 +246,7 @@ test('合わせる: 同じ 名前の べつの キャラが いたら 名前に 
   assert.equal(server.data.characters[b.id].name, 'ユイ2');
 });
 
-test('合わせる: データの 形・切れた データ・おぼえる 数', () => {
+test('合わせる: データの 形・切れた データ・覚える 数', () => {
   const text = encodeSync({ v: 1, chars: [] });
   assert.ok(decodeSync(text).ok);
   assert.equal(decodeSync(text.slice(0, -3)).ok, false);

@@ -66,7 +66,7 @@ test('間・角の 名前・キー・数', () => {
   assert.deepEqual(betNums('red', null), []);
 });
 
-test('間・角の もどり: 当たりの 数だけ 当たる・0 は はずれ', () => {
+test('間・角の もどり: 当たりの 数だけ 当たる・0 は 外れ', () => {
   for (const v of SPLIT_VALS) {
     const ns = v.split('-').map(Number);
     for (let n = 0; n <= 36; n++) {
@@ -97,7 +97,7 @@ test('どの かけ方も もどりは 36/37', () => {
   }
 });
 
-test('normBets: 間・角の だめな かけと かぎり', () => {
+test('normBets: 間・角の だめな かけと 限り', () => {
   for (const bad of [
     [{ k: 'split', v: '3-4', c: 1 }], [{ k: 'split', v: '0-1', c: 1 }], [{ k: 'split', v: '20-17', c: 1 }], [{ k: 'split', v: 17, c: 1 }],
     [{ k: 'split', c: 1 }], [{ k: 'corner', v: '1-2-4', c: 1 }], [{ k: 'corner', v: '3-4-6-7', c: 1 }], [{ k: 'corner', v: 1, c: 1 }],

@@ -95,7 +95,7 @@ test('ランクの 点: 出やすさ（30%・20%・12%・6%）＋ 夜だけ +1 �
   }
 });
 
-test('ランクの ちらばり: どの 章にも F〜C が いて、B〜S は 少し（2わりまで）。第5章の 魔物は もう ほとんど S では ない', () => {
+test('ランクの 散らばり: どの 章にも F〜C が いて、B〜S は 少し（2わりまで）。第5章の 魔物は もう ほとんど S では ない', () => {
   const by = {};
   for (const sp of wildRecruits()) {
     const { band } = rankPoints(sp);
@@ -115,7 +115,7 @@ test('ランクの ちらばり: どの 章にも F〜C が いて、B〜S は �
   assert.ok(all.filter((r) => r === 6).length <= 10, 'S は 少し');
 });
 
-test('ランク: ボス級は SS（MONSTER_FRIENDS の rank）。配合だけの 魔物は 親の きまり（特定配合の 子は 親の 高いほうの 1つ上・S まで。第69回: 前は A まで）', () => {
+test('ランク: ボス級は SS（MONSTER_FRIENDS の rank）。配合だけの 魔物は 親の 決まり（特定配合の 子は 親の 高いほうの 1つ上・S まで。第69回: 前は A まで）', () => {
   for (const sp of Object.keys(MONSTER_FRIENDS)) if (MONSTER_FRIENDS[sp].rank === 'SS') assert.equal(rankOf(sp, MONSTERS), 'SS');
   for (const sp of Object.keys(MONSTER_FRIENDS)) {
     if (!MONSTER_FRIENDS[sp].breedOnly || MONSTER_FRIENDS[sp].rank) continue;
@@ -152,7 +152,7 @@ test('レベルの 上限: F 70・ランク 1つで +10（S 130・SS 140）・�
 });
 
 // ───────────── 追いつき ─────────────
-test('追いつき: 強いほうの 親の レベルの 3/4 までは 経験値 3倍。追いついたら ふつう（catchUp を 消す）', () => {
+test('追いつき: 強いほうの 親の レベルの 3/4 までは 経験値 3倍。追いついたら 普通（catchUp を 消す）', () => {
   assert.equal(CATCH_UP_MULT, 3);
   assert.equal(catchUpLevel({ level: 40 }, { level: 21 }), 30);
   assert.equal(catchUpLevel({ level: 10 }, { level: 11 }), 8);
@@ -228,7 +228,7 @@ test('1つ上の ランク: B→A は 両親の レベルの 合計 80・A→S �
 });
 
 // ───────────── むかしの セーブ ─────────────
-test('むかしの セーブ: 今の 仲間の レベルは 下げない。前から いる SS は そのまま。catchUp が なくても ふつうに 育つ', () => {
+test('昔の セーブ: 今の 仲間の レベルは 下げない。前から いる SS は そのまま。catchUp が なくても 普通に 育つ', () => {
   const mon = (key, species, level, extra = {}) => ({ key, kind: 'monster', species, char: { id: `c_old:${key}`, name: 'まもの', species, level, exp: expForLevel(level), hp: 10, mp: 0, equip: {}, ...extra } });
   const old = {
     characters: {

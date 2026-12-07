@@ -38,7 +38,7 @@ test('お店: 店の人・あいさつ・看板の しゅるいが ある', () =
   }
 });
 
-test('お店: 物語が すすむと 品ぞろえが ふえる（鉄の 武器は 森の主を 助けた あと）', async () => {
+test('お店: 物語が 進むと 品ぞろえが 増える（鉄の 武器は 森の主を 助けた あと）', async () => {
   const { world, bot, c, act } = await shopper('weapon', []);
   let open = openService(world, bot.s, 'shop', 'weapon');
   assert.ok(open.items.includes('bronze_sword'));
@@ -62,7 +62,7 @@ test('お店: 物語が すすむと 品ぞろえが ふえる（鉄の 武器�
 test('お店: 買って その場で 装備し、今までの 装備を 売れる', async () => {
   const { c, act } = await shopper();
   const old = c.equip.weapon;
-  assert.ok(old, 'はじめの 武器');
+  assert.ok(old, '初めの 武器');
   const r = act({ action: 'buy', id: 'iron_sword', who: 'self', sellOld: true });
   assert.equal(r.ok, true, r.text);
   assert.equal(c.equip.weapon, 'iron_sword');
@@ -129,14 +129,14 @@ test('お店: 道具は まとめて 買える。売ると 買った ねだん�
   assert.equal(r.ok, false, '持っている より 多くは 売れない');
 });
 
-test('お店: むかしの「買って 装備」も 使える', async () => {
+test('お店: 昔の「買って 装備」も 使える', async () => {
   const { c, act } = await shopper();
   const r = act({ action: 'buy', id: 'bronze_sword', equip: true });
   assert.equal(r.ok, true);
   assert.equal(c.equip.weapon, 'bronze_sword');
 });
 
-test('看板: お店の 入り口の よこの かべに ある', () => {
+test('看板: お店の 入り口の 横の かべに ある', () => {
   for (const m of Object.values(MAPS)) {
     for (const b of m.boards || []) {
       const t = tileAt(m, b.x, b.y);
@@ -163,7 +163,7 @@ test('宿屋・教会・お店の だいほん', () => {
   assert.deepEqual(SCRIPTS.port_arms(x), [['shop', 'port_arms']]);
 });
 
-test('宿屋: とまると ゴールドを はらって 全回復。「いいえ」なら 何も かわらない', async () => {
+test('宿屋: 止まると ゴールドを はらって 全回復。「いいえ」なら 何も 変わらない', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9), rateLimit: false });
   const bot = new Bot(world, 'ユイ');
   await bot.login();
@@ -188,5 +188,5 @@ test('宿屋: とまると ゴールドを はらって 全回復。「いいえ
   assert.ok(says.some((t) => t.includes('いってらっしゃいませ')));
   c.gold = 3;
   await bot.talk('innkeeper');
-  assert.equal(c.gold, 3, 'お金が 足りない ときは とまれない');
+  assert.equal(c.gold, 3, 'お金が 足りない ときは 止まれない');
 });

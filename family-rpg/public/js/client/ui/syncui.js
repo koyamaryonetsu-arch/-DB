@@ -44,7 +44,7 @@ export function request(game, msg, want, ms = 15000) {
     };
     const timer = setTimeout(() => {
       game.waiters.delete(w);
-      resolve({ t: want, ok: false, timeout: true, text: '通信がおくれています' });
+      resolve({ t: want, ok: false, timeout: true, text: '通信が遅れています' });
     }, ms);
     game.waiters.add(w);
     game.net.send(msg);
@@ -114,7 +114,7 @@ export function showServerDown(game, on) {
   const box = el('div', { class: 'win server-down col' },
     el('div', { class: 'gold', text: '家族サーバーにつながりません' }),
     why,
-    el('div', { class: 'small', text: 'PCが使えない時は、一人で遊ぶサイトで遊べます（あとで家族サーバーに合わせられます）。' }),
+    el('div', { class: 'small', text: 'PCが使えない時は、一人で遊ぶサイトで遊べます（後で家族サーバーに合わせられます）。' }),
     el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } },
       el('a', { class: 'btn primary', href: site, text: '📱 一人で遊ぶサイトへ' }),
       el('button', { class: 'btn', text: 'もう一度つなぐ', onclick: () => location.reload() })),

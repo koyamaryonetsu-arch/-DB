@@ -255,7 +255,7 @@ export function serviceAction(world, s, msg) {
       if (r.locked) {
         // 幻の職業は やりこみの 条件も（data/phantom.js）
         const more = PHANTOM_JOBS[msg.job] ? `\n${PHANTOM_JOBS[msg.job].conds.map((x) => `・${x.text}`).join('\n')}` : '';
-        return reply(false, `まだ${jn(msg.job)}にはなれない…\n（${jobReqText(msg.job, jn)}が必要）${more}`);
+        return reply(false, `まだ${jn(msg.job)}に離れない…\n（${jobReqText(msg.job, jn)}が必要）${more}`);
       }
       if (!r.ok) return reply(false, '');
       // 第51回 F: はじめて 幻の職業に なった（自分の キャラ。家族の 掲示板へ）
@@ -326,7 +326,7 @@ export function serviceAction(world, s, msg) {
         case 'breed':
           r = breedMonsters(world, s, { a: String(msg.a || ''), b: String(msg.b || ''), child: msg.child ? String(msg.child) : null, inherit: msg.inherit ?? null, name: msg.name, color: msg.color ? String(msg.color) : null });
           // 第53回 D: 色の石を 使うと 色ちがいの 子（colorName）
-          if (r.ok) text = `${r.itemName ? `${r.itemName}が光につつまれた…！\n` : ''}${r.color ? '色の石がにじ色に光った…！\n' : ''}${r.name}（${r.colorName || MONSTERS[r.species].name}＋${r.plus}・ランク${r.rank}）が生まれた！${r.newEntry ? `\n${MONSTERS[r.species].name}が図鑑にのった！` : ''}${r.joined ? '' : `\n${r.name}は酒場で待っている。`}`;
+          if (r.ok) text = `${r.itemName ? `${r.itemName}が光に包まれた…！\n` : ''}${r.color ? '色の石がにじ色に光った…！\n' : ''}${r.name}（${r.colorName || MONSTERS[r.species].name}＋${r.plus}・ランク${r.rank}）が生まれた！${r.newEntry ? `\n${MONSTERS[r.species].name}が図鑑にのった！` : ''}${r.joined ? '' : `\n${r.name}は酒場で待っている。`}`;
           break;
         default:
           // 馬車の 乗りかえ（world/wagon.js）
@@ -335,7 +335,7 @@ export function serviceAction(world, s, msg) {
           text = r.text;
       }
       // あずかり中の 親から 生まれた 子は あずかり所に いる（world/breed.js。第43回 C）
-      if (msg.action === 'breed' && r.ok && r.stored) text = `${text.replace(`\n${r.name}は酒場で待っている。`, '')}\n${r.name}はあずかり所にいる。`;
+      if (msg.action === 'breed' && r.ok && r.stored) text = `${text.replace(`\n${r.name}は酒場で待っている。`, '')}\n${r.name}は預かり所にいる。`;
       if (!r.ok) return reply(false, r.reason || 'できません', { full: !!r.full, tavern: tavernInfo(world, s) });
       // 第63回: 配合で 生まれた 子（クライアントが 姿を 見せてから「名前をつける？」と たずねる）
       const born = msg.action === 'breed' ? { key: r.key, name: r.name, species: r.species, color: r.color || null } : undefined;
@@ -614,7 +614,7 @@ export function menuAction(world, s, msg) {
       const a = abilityFor(msg.id, caster);
       if (!a || !a.field || !learnedAbilities(caster).includes(msg.id)) return reply(false, '今は使えない');
       // 呪文が ふうじられた 場所（王家のピラミッド 2階）: 呪文は 使えない（MPは へらない。特技は 使える）
-      if (MAPS[s.map]?.noSpells && spellSealed(a)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし呪文の力が、すいこまれてしまった…\n（ここでは呪文が使えない。特技や道具を使おう）`);
+      if (MAPS[s.map]?.noSpells && spellSealed(a)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし呪文の力が、吸い込まれてしまった…\n（ここでは呪文が使えない。特技や道具を使おう）`);
       // ルーラ（行った 町へ 仲間と 飛ぶ。travel.js）
       if (a.effect?.type === 'warp' && runningHere10a(world, s)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし、溶岩の熱で、うまく飛べない！\n（走って、上へ、にげよう）`);
       if (a.effect?.type === 'warp') return castRura(world, s, caster, msg.id, msg, reply);
@@ -710,7 +710,7 @@ export function menuAction(world, s, msg) {
     // パーティーの ならびかえ（先頭ほど 敵に ねらわれやすい）
     case 'order': {
       const r = setPartyOrder(world, s, msg.order);
-      return reply(r.ok, r.ok ? 'ならびを変えた。' : r.reason);
+      return reply(r.ok, r.ok ? '並びを変えた。' : r.reason);
     }
     // 技の お気に入り（ならびも おぼえる）。who: 'self' か 自分の 仲間
     case 'favorite': {
@@ -723,7 +723,7 @@ export function menuAction(world, s, msg) {
         if (!r) return reply(false, '');
         who.favorites = r;
         syncFavs(world, who);
-        return reply(true, 'ならびを変えた。');
+        return reply(true, '並びを変えた。');
       }
       if (!ABILITIES[id]) return reply(false, '');
       // 第72回: まえは 30こ いっぱいの とき だまって 入れなかった（返事は「入れた」）。
@@ -733,7 +733,7 @@ export function menuAction(world, s, msg) {
       who.favorites = r.list;
       // 戦いの 中（長おしで お気に入り。第27回）: 戦いの 人の お気に入りも（つぎの 知らせで 前に もどらない）
       syncFavs(world, who);
-      return reply(true, msg.op === 'add' ? `${abilityLabel(id, who)}をお気に入りに入れた。` : msg.op === 'remove' ? `${abilityLabel(id, who)}をお気に入りからはずした。` : 'ならびを変えた。');
+      return reply(true, msg.op === 'add' ? `${abilityLabel(id, who)}をお気に入りに入れた。` : msg.op === 'remove' ? `${abilityLabel(id, who)}をお気に入りからはずした。` : '並びを変えた。');
     }
     case 'settings': {
       const old = c.battleSettings || {};

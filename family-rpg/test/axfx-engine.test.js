@@ -102,7 +102,7 @@ test('第48回: とうろく（registerAx・useAxGroup・技ごとの 段階）'
   assert.equal(axResolve('ax_t_one', { ability: 't_kame_final' }).tier, 'legend');
   assert.equal(axResolve('ax_t_one', { ability: 't_kame_final', tier: 'basic' }).tier, 'basic', 'ためしに かえる tier が いちばん つよい');
   assert.equal(axResolve('ax_t_one', { ability: 'other' }).tier, 'advanced');
-  assert.equal(axResolve('ax_t_nocharge').charge.kind, 'generic', 'charge を 書かなければ ふつうの ため');
+  assert.equal(axResolve('ax_t_nocharge').charge.kind, 'generic', 'charge を 書かなければ 普通の ため');
   assert.equal(axResolve('ax_t_party').charge, null);
   // たたかいの 行動（ev）から anim: 技の id の とうろく → データの anim。ふつうの こうげきは ちがう
   assert.equal(axEventAnim({ t: 'act', ability: 't_kame', fx: { type: 'ability', anim: 'kamehameha' } }), 'ax_t_one');
@@ -112,12 +112,12 @@ test('第48回: とうろく（registerAx・useAxGroup・技ごとの 段階）'
   assert.equal(axEventAnim({ t: 'msg' }), null);
 });
 
-test('第48回: 時間の けいさん（ためる＋あたる。たたかいの 速さで ちぢむ）', () => {
+test('第48回: 時間の けいさん（ためる＋あたる。戦いの 速さで 縮む）', () => {
   assert.deepEqual(TIERS, ['basic', 'advanced', 'super', 'legend']);
   for (let i = 1; i < TIERS.length; i++) {
     assert.ok(KI_CHARGE_MS[TIERS[i]] > KI_CHARGE_MS[TIERS[i - 1]], '気は 段階が 上がるほど 長く ためる');
-    assert.ok(TIER_CHARGE_MS[TIERS[i]] >= TIER_CHARGE_MS[TIERS[i - 1]], '構えは 段階で みじかく ならない');
-    assert.ok(TIER_K[TIERS[i]] > TIER_K[TIERS[i - 1]], '段階が 上がるほど つよく');
+    assert.ok(TIER_CHARGE_MS[TIERS[i]] >= TIER_CHARGE_MS[TIERS[i - 1]], '構えは 段階で 短く ならない');
+    assert.ok(TIER_K[TIERS[i]] > TIER_K[TIERS[i - 1]], '段階が 上がるほど 強く');
   }
   // 第49回: 気（ドラゴンボール）は 伝説でも 0.9びょう、構えは 0.3びょう まで
   assert.ok(KI_CHARGE_MS.legend <= 900, '気は 伝説でも 0.9びょう まで');
@@ -179,7 +179,7 @@ test('第48回: 時間の けいさん（ためる＋あたる。たたかいの
   assert.equal(chargeMs({ kind: 'magic' }, 'nanika'), TIER_CHARGE_MS.advanced);
 });
 
-test('第48回: ためかた 14しゅるい × 段階 4つ（味方・敵）が こわれない。第49回: カットイン・画面の くらさ なし、気だけ ゆれる', () => {
+test('第48回: ためかた 14しゅるい × 段階 4つ（味方・敵）が こわれない。第49回: カットイン・画面の 暮らさ なし、気だけ ゆれる', () => {
   assert.deepEqual(CHARGE_KINDS, ['ki', 'chakra', 'gomu', 'breath', 'sword', 'dragon', 'holy', 'magic', 'alchemy', 'idol', 'tech', 'ice', 'star', 'generic']);
   for (const k of CHARGE_KINDS) {
     assert.ok(KIND_LOOK[k], k);
@@ -207,14 +207,14 @@ test('第48回: ためかた 14しゅるい × 段階 4つ（味方・敵）が 
         // その 人の まわりだけ（画面ぜんたいに ひろがる ものは ない）
         for (const p of fx.parts) {
           if (!Number.isFinite(p.x) || p.kind === 'shake' || p.kind === 'call') continue;
-          assert.ok(Math.abs(p.x - P.x) <= 70 && Math.abs(p.y - P.y) <= 70, `${kind}/${tier}: ${p.kind} が はなれて いる（${Math.round(p.x)},${Math.round(p.y)}）`);
+          assert.ok(Math.abs(p.x - P.x) <= 70 && Math.abs(p.y - P.y) <= 70, `${kind}/${tier}: ${p.kind} が 離れて いる（${Math.round(p.x)},${Math.round(p.y)}）`);
           if (p.r1 !== undefined) assert.ok(p.r1 <= 80, `${kind}/${tier}: ${p.kind} の わ が 大きい ${p.r1}`);
         }
         // ためる 時間を すぎて のこる ものは すくない（はなつ えんしゅつの じゃまを しない）
         const { t, log } = runFx(fx);
         assert.deepEqual([...new Set(log.nan)], [], `${kind}/${tier}: NaN`);
         assert.deepEqual(log.neg, [], `${kind}/${tier}: マイナスの 半径`);
-        assert.ok(t <= ms + 700, `${kind}/${tier}: ${t}ms で おわる`);
+        assert.ok(t <= ms + 700, `${kind}/${tier}: ${t}ms で 終わる`);
       }
     }
   }
@@ -227,7 +227,7 @@ test('第48回: ためかた 14しゅるい × 段階 4つ（味方・敵）が 
 test('第48回: どうぐばこ（axkit）は にせの キャンバスで こわれない・あたる 時間を かえす', () => {
   assert.ok(Object.keys(AX_FINE).every((k) => /^(ax|ox|[go]\d)/.test(k)), 'つぶの なまえは ax〜 か、グループの g1〜g6〜・o1〜o6〜');
   const fine = src('../public/js/client/render/battlefx.js');
-  for (const k of Object.keys(AX_FINE)) assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と かさなる`);
+  for (const k of Object.keys(AX_FINE)) assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と 重なる`);
   for (const el of ['fire', 'ice', 'water', 'wind', 'blast', 'bolt', 'light', 'dark', 'void', 'ki', 'holy', 'heal', 'earth']) {
     const P = pal(el);
     for (const k of ['main', 'glow', 'core', 'dark']) assert.match(P[k], /^#[0-9a-f]{6}$/i, `${el}.${k}`);
@@ -272,7 +272,7 @@ test('第48回: どうぐばこ（axkit）は にせの キャンバスで こ�
   assert.equal(KIT_FNS.wave(fx, 0, 0, 10, 10, { travel: 300 }), 300);
 });
 
-test('第48回: おためしの 技は 敵1体・敵全体・味方→敵・敵→味方で うごき、はなつのは ためた あと', () => {
+test('第48回: おためしの 技は 敵1体・敵全体・味方→敵・敵→味方で うごき、放つのは ためた あと', () => {
   for (const anim of axList('ax_demo_')) {
     for (const fromAlly of [true, false]) {
       for (const pts of fromAlly ? [ONE, THREE] : [ALLY1, ALLY4.slice(0, 3)]) {
@@ -292,15 +292,15 @@ test('第48回: おためしの 技は 敵1体・敵全体・味方→敵・敵�
         const tag = `${anim} ${fromAlly ? '味方→敵' : '敵→味方'} ${pts.length}`;
         assert.deepEqual([...new Set(log.nan)], [], `${tag}: NaN`);
         assert.deepEqual(log.neg, [], `${tag}: マイナスの 半径`);
-        assert.ok(firstRelease !== null && firstRelease >= T.charge, `${tag}: はなつのは ${T.charge}ms の あと（${firstRelease}）`);
-        assert.ok(t <= T.total + 1200, `${tag}: ${t}ms で おわる（total ${T.total}）`);
-        assert.ok(t >= T.hit, `${tag}: あたる まで つづく`);
+        assert.ok(firstRelease !== null && firstRelease >= T.charge, `${tag}: 放つのは ${T.charge}ms の あと（${firstRelease}）`);
+        assert.ok(t <= T.total + 1200, `${tag}: ${t}ms で 終わる（total ${T.total}）`);
+        assert.ok(t >= T.hit, `${tag}: あたる まで 続く`);
         // 音: ためはじめ → (legend の ゴゴゴ) → はなつ（ためおわりに）
         const ids = sounds.map(([, id]) => id);
         assert.equal(ids[0], `ax_c_${T.kind}`, tag);
         assert.equal(ids.includes('ax_c_legend'), T.tier === 'legend' && T.kind === 'ki', `${tag}: ゴゴゴは 伝説の 気だけ`);
         const rel = sounds.find(([, id]) => id === axDef(anim).sfx);
-        assert.ok(rel && rel[0] >= T.charge - 16 && rel[0] <= T.charge + 32, `${tag}: はなつ 音は ためおわりに（${rel?.[0]}）`);
+        assert.ok(rel && rel[0] >= T.charge - 16 && rel[0] <= T.charge + 32, `${tag}: 放つ 音は ためおわりに（${rel?.[0]}）`);
       }
     }
   }
@@ -332,7 +332,7 @@ test('第48回: おためしの 技は 敵1体・敵全体・味方→敵・敵�
   assert.equal(enemy.act.dur, TIER_CHARGE_MS.super + 120);
   const e2 = {};
   axEnemyPose(e2, 'ax_t_party');
-  assert.equal(e2.act, undefined, 'ためない 技は ふつうの うごき');
+  assert.equal(e2.act, undefined, 'ためない 技は 普通の うごき');
   // ctx の 中み
   let ctx = null;
   registerAx('ax_t_ctx', { tier: 'super', charge: false, hit: 222, len: 600, stagger: 90, pal: 'fire', play(f, c) { ctx = c; } });
@@ -353,13 +353,13 @@ test('第48回: おためしの 技は 敵1体・敵全体・味方→敵・敵�
   for (const name of Object.keys(KIT_FNS)) assert.equal(typeof ctx.k[name], 'function', `ctx.k.${name}`);
 });
 
-test('第48回: 音（ためかた ごと・legend・はなつ 音）', () => {
+test('第48回: 音（ためかた ごと・legend・放つ 音）', () => {
   const ids = [...CHARGE_KINDS.map((k) => `ax_c_${k}`), 'ax_c_legend', ...Object.values(AX_DEMO).map((d) => d.sfx)];
   for (const id of ids) assert.equal(typeof SFX_AX[id], 'function', id);
   const audio = src('../public/js/client/audio.js');
   for (const id of Object.keys(SFX_AX)) {
     assert.match(id, /^ax_/);
-    assert.ok(!audio.includes(`case '${id}':`), `${id} が audio.js の 音と かさなる`);
+    assert.ok(!audio.includes(`case '${id}':`), `${id} が audio.js の 音と 重なる`);
   }
   for (const [id, fn] of Object.entries(SFX_AX)) {
     const calls = [];
@@ -377,7 +377,7 @@ test('第48回: battle.js・battlefx.js の つなぎ（え だけ。ダメー�
   assert.match(fx, /Object\.assign\(FINE, AX_FINE\)/);
   // play() の いちばん はじめ
   const play = fx.slice(fx.indexOf('  play(anim, targets, element, opts = {}) {'));
-  assert.ok(play.indexOf('playAxFx(this, anim') < play.indexOf('playPokemonFx(this, anim'), 'play() の さいしょに 大技');
+  assert.ok(play.indexOf('playAxFx(this, anim') < play.indexOf('playPokemonFx(this, anim'), 'play() の 最初に 大技');
   assert.match(fx, /if \(p\.top\) \{ \(tops \|\| \(tops = \[\]\)\)\.push\(p\); continue; \}/, 'top の つぶは 一番 上に');
   const b = src('../public/js/client/battle.js');
   assert.match(b, /from '\.\/render\/axfx\.js'/);
@@ -396,7 +396,7 @@ test('第48回: battle.js・battlefx.js の つなぎ（え だけ。ダメー�
   assert.match(b, /case 'g':\n\s+for \(const \[id, v\] of Object\.entries\(ev\.g\)\) \{\n\s+const c = this\.c\.get\(id\);\n\s+if \(c\) c\.atb = v;/);
 });
 
-test('第48回: たたかいの 中み（shared/）は かわらない', () => {
+test('第48回: 戦いの 中み（shared/）は 変わらない', () => {
   const root = new URL('../public/js/shared/', import.meta.url).pathname;
   const walk = (d, out = []) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) walk(p, out); else if (n.endsWith('.js')) out.push(p); } return out; };
   for (const f of walk(root)) {

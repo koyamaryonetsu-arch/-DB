@@ -13,7 +13,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative } from 'node:path';
 import { KANJI_BY_GRADE } from './kanji-grades.mjs';
-import { MIX_WORDS, KANA_FIX, PENDING_TEXTS } from './kanji-mix.mjs';
+import { MIX_WORDS, KANA_FIX, KANA_FIX2, KANA_KEEP, PENDING_TEXTS } from './kanji-mix.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -60,16 +60,27 @@ export function fixMix(s) {
   return out;
 }
 // ひらがなの ことばの 表を 正規表現に（前が ひらがなの 時は 助詞の 時だけ）
-const KANA_B = '(?<!(?![のをがにはともへやでか「『（・、。！？…])[ぁ-ゖー])';
-export const KANA_RULES = KANA_FIX
-  .map(([w, k, o = {}]) => ({ w, k, re: new RegExp(`${KANA_B}${o.nb ? `(?<!${o.nb})` : ''}${w}${o.a ? `(?=${o.a})` : ''}${o.na ? `(?!${o.na})` : ''}`, 'g') }))
+// 第114回 続き: KANA_FIX2（うごきの ことば・形容詞・ドラクエ風の ことば）も。b は「前に この 文字が ある 時だけ」
+export const KANA_B = '(?<!(?![のをがにはともへやでか「『（・、。！？…])[ぁ-ゖー])';
+const ruleRe = (w, o = {}) => new RegExp(`${KANA_B}${o.b ? `(?<=${o.b})` : ''}${o.nb ? `(?<!${o.nb})` : ''}${w}${o.a ? `(?=${o.a})` : ''}${o.na ? `(?!${o.na})` : ''}`, 'g');
+// 長い ことばから 先（同じ 長さは 表の じゅん）
+export const KANA_RULES = [...KANA_FIX, ...KANA_FIX2]
+  .map(([w, k, o = {}]) => ({ w, k, re: ruleRe(w, o) }))
   .sort((a, b) => b.w.length - a.w.length);
+// かえない 所: 「」で かこんだ ひらがなだけの ことば（ボタン・技の 名前）と、KANA_KEEP の 名前
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const KEEP_RE = new RegExp(`「[ぁ-ゖー]{1,12}」|${KANA_KEEP.map(esc).join('|')}`, 'g');
+export function maskKeep(s, kept) {
+  return s.replace(KEEP_RE, (m) => { kept.push(m); return `\uE000${kept.length - 1}\uE001`; });
+}
+const unmask = (s, kept) => s.replace(/\uE000(\d+)\uE001/g, (_, i) => kept[i]);
 // ひらがなの ことばを 漢字に する（漢字を ふくむ 文字列だけ）
 export function fixKana(s, hasKanji = false) {
   if (!hasKanji && !/[一-鿿]/.test(s)) return s;
-  let out = s;
+  const kept = [];
+  let out = maskKeep(s, kept);
   for (const r of KANA_RULES) out = out.replace(r.re, r.k);
-  return out;
+  return unmask(out, kept);
 }
 
 // 4年生までの漢字で書けるのに、ひらがなのまま残りやすいことば（目安）
@@ -79,13 +90,13 @@ export const MUST_WORDS = [
   ['かいふく', '回復'], ['まほう', '魔法'], ['ゆうしゃ', '勇者'], ['まおう', '魔王'], ['でんせつ', '伝説'],
   ['せかい', '世界'], ['ぼうけん', '冒険'], ['たからばこ', '宝箱'], ['やくそう', '薬草'], ['もくひょう', '目標'],
   ['さくせん', '作戦'], ['つよさ', '強さ'], ['ずかん', '図鑑'], ['はいごう', '配合'], ['せってい', '設定'],
-  ['あいことば', '合言葉'], ['ぜんいん', '全員'], ['みかた', '味方'], ['たたか', '戦'], ['あたらし', '新し'],
+  ['あいことば', '合言葉'], ['ぜんいん', '全員'], ['みかた', '味方'], ['たたか(?=[わいうえおっ])', '戦'], ['あたらし', '新し'],
   ['なまえ', '名前'], ['じぶん', '自分'], ['かぞく', '家族'], ['ちから', '力'], ['すばやさ', '素早さ'],
   ['まりょく', '魔力'], ['しゅび', '守備'], ['まもの', '魔物'], ['しんでん', '神殿'], ['さかば', '酒場'],
-  ['やどや', '宿屋'], ['きょうかい', '教会'], ['ぶきや', '武器屋'], ['ぼうぐや', '防具屋'], ['つかう', '使う'],
-  ['つかえ', '使え'], ['つかっ', '使っ'], ['おぼえ', '覚え'], ['えらぶ', '選ぶ'], ['えらん', '選ん'],
+  ['やどや', '宿屋'], ['きょうかい', '教会'], ['ぶきや', '武器屋'], ['ぼうぐや', '防具屋'], ['(?<!見)つかう', '使う'],
+  ['(?<!見)つかえ', '使え'], ['(?<![見に])つかっ', '使っ'], ['(?<!と)おぼえ', '覚え'], ['えらぶ', '選ぶ'], ['えらん', '選ん'],
   ['えらべ', '選べ'], ['しらべ', '調べ'], ['あがった', '上がった'], ['さがった', '下がった'], ['うけた', '受けた'],
-  ['(?<![あ-ん])まって', '待って'], ['もって', '持って'], ['つづき', '続き'], ['はじめ', '始め／初め'], ['おわり', '終わり'],
+  ['(?<=^|[「、。！？…\\n])まって', '待って'], ['(?<!と)もって', '持って'], ['つづき', '続き'], ['はじめ', '始め／初め'], ['おわり', '終わり'],
   ['おわる', '終わる'], ['ひつよう', '必要'], ['さいご', '最後'], ['さいしょ(?!う)', '最初'], ['ぜんぶ', '全部'],
   ['すこし', '少し'], ['つよい', '強い'], ['つよく', '強く'], ['よわい', '弱い'], ['よわく', '弱く'],
   ['おおきい', '大きい'], ['おおきな', '大きな'], ['ちいさい', '小さい'], ['ちいさな', '小さな'], ['ひかり', '光'],
@@ -93,10 +104,10 @@ export const MUST_WORDS = [
   ['(?<!に[らぎ]?|ふ)みつけ', '見つけ'], ['はなし', '話'], ['たすけ', '助け'], ['まもる', '守る'], ['まもり', '守り'],
   ['あつめ', '集め'], ['さがし', '探し'], ['あるく', '歩く'], ['はしる', '走る'], ['ちず', '地図'],
   ['おかね', 'お金'], ['ねだん', '値段'], ['じかん', '時間'], ['こども', '子ども'], ['ともだち', '友達'],
-  ['いきかえ', '生き返'], ['しんで', '死んで'], ['(?<![あ-ん])まけ', '負け'], ['(?<![あ-んァ-ヶ一-龠])かった', '勝った／買った'],
+  ['いきかえ', '生き返'], ['しんで', '死んで'], ['(?<!と)まけ(?=[るたてずなまよ])', '負け'], ['(?<![あ-んァ-ヶ一-龠])かった', '勝った／買った'],
   ['むら[のにへでは]', '村'], ['まち[のにへでは]', '町'], ['(?<!つ)もり[のにへでは]', '森'], ['うみ[のにへをで]', '海'],
-  ['そら[のにへをで]', '空'], ['ほし[のをがに]', '星'], ['かぜ[のにをが]', '風'],
-].map(([w, k]) => [new RegExp(w), w, k]);
+  ['そら[のにへをで]', '空'], ['ほし[のをに]', '星'], ['かぜ[のにをが]', '風'],
+].map(([w, k]) => [new RegExp(KANA_B + w), w, k]);
 
 // JS の文字列（'…' "…" `…`）を取り出す。コメントと正規表現は読みとばす
 export function jsStrings(src) {
@@ -194,10 +205,12 @@ export function checkText(s, opts = {}) {
     if (r.re.test(m)) problems.push({ kind: 'mix', detail: `${r.mix}→${r.fix}` });
   }
   if (/[぀-ヿ一-鿿！？…、。」』）] +[぀-ヿ一-鿿「『（]/.test(s)) problems.push({ kind: 'space', detail: '' });
-  for (const [re, w, k] of MUST_WORDS) if (re.test(s)) problems.push({ kind: 'kana', detail: `${w}→${k}` });
-  if (opts.more && /[一-鿿]/.test(s)) for (const r of KANA_RULES) {
+  // 「」で かこんだ ひらがなだけの ことば・KANA_KEEP の 名前は、ひらがなの まま で よい
+  const k = maskKeep(s, []);
+  for (const [re, w, kj] of MUST_WORDS) if (re.test(k)) problems.push({ kind: 'kana', detail: `${w}→${kj}` });
+  if (opts.more && /[一-鿿]|\$\{…\}/.test(s)) for (const r of KANA_RULES) {
     r.re.lastIndex = 0;
-    if (r.re.test(s)) problems.push({ kind: 'kana', detail: `${r.w}→${r.k}` });
+    if (r.re.test(k)) problems.push({ kind: 'kana', detail: `${r.w}→${r.k}` });
   }
   return problems;
 }
@@ -239,6 +252,9 @@ export function gameFiles() {
     'server/guard.js', 'server/funnel.js', 'server/funnel-cli.js',
     'server/index.js', 'server/main.js', 'server/update.js', 'server/storage.js', 'server/savedir.js',
     'server/supervisor.js', 'server/errlog.js', 'server/reqpath.js', 'server/power.js', 'public/js/client/downreason.js',
+    // 第114回 漢字の 続き: PC の 画面に 出る 文・起動の 画面・弱点の しるし（第115回）
+    'server/rescue.js', 'server/connlog.js', 'server/boot-loader.js', 'public/js/client/battle-wk.js',
+    'public/js/shared/data/master-r114.js', 'public/js/shared/data/gear-looks.js', 'public/js/client/ui/job-bonus-view.js', 'public/js/client/ui/hira-view.js', 'public/js/shared/world/recruit-share.js',
     // 宝の地図
     'public/js/shared/data/treasure.js', 'public/js/shared/data/items-tm.js', 'public/js/shared/data/monsters-tm.js', 'public/js/shared/data/story-tm.js',
     'public/js/shared/maps/treasure-cave.js', 'public/js/shared/world/treasure.js', 'public/js/client/ui/treasure.js', 'public/js/client/render/themes.js',
@@ -788,7 +804,7 @@ export function checkFile(file, opts = {}) {
       for (const { s, line } of jsStrings(body)) if (JP.test(s)) for (const p of checkText(s, opts)) res.push({ line: line0 + line, text: s, ...p });
       return a + body.replace(/[^\n]/g, '') + c;
     });
-    blank.split('\n').forEach((l, k) => {
+    blank.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, '')).split('\n').forEach((l, k) => {
       const t = l.replace(/<[^>]*>/g, ' ');
       if (JP.test(t)) for (const p of checkText(t, opts)) res.push({ line: k + 1, text: t.trim(), ...p });
     });
@@ -809,7 +825,9 @@ export function checkFile(file, opts = {}) {
       continue;
     }
     const before = at.slice(0, Math.max(0, at.indexOf(s.slice(0, 8))));
-    const probs = checkText(s, opts).filter((p) => !(SKIP_BEFORE.test(before) && p.kind !== 'hard'));
+    // 第114回 続き: ひらがなだけの 文字列（名前・よみ・ボタン）は kana を 見ない（fixKana も かえない）
+    const kanaOk = !/[一-鿿]|\$\{…\}/.test(s);
+    const probs = checkText(s, opts).filter((p) => !(SKIP_BEFORE.test(before) && p.kind !== 'hard') && !(kanaOk && p.kind === 'kana'));
     for (const p of probs) res.push({ line, text: s.length > 70 ? s.slice(0, 70) + '…' : s, ...p });
   }
   return res;

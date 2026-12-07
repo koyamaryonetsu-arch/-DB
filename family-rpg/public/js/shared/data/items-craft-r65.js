@@ -27,32 +27,32 @@ const FORGE_GEAR = {
   // ───── ランク6（第3章クリア。炎の石・氷のかけら）─────
   f6_flame_spear: { ...FW(6, 'spear', 1.08), name: '火炎のやり', bonus: { str: 3 }, resist: { fire: 0.85 }, desc: '炎の石をとかして、やりの先にまぜた。炎に少し強い。' },
   f6_frost_claw: { ...FW(6, 'claw', K[6]), name: '氷河のツメ', bonus: { agi: 5 }, resist: { ice: 0.85 }, desc: '氷のかけらをきたえこんだツメ。ひんやり光る。氷に少し強い。' },
-  f6_magma_mail: { ...FA(6, 'heavy', K[6]), name: 'マグマのよろい', bonus: { agi: -1 }, resist: { fire: 0.8 }, desc: '炎の石と鉄をかさねた、赤黒いよろい。炎に強い。' },
-  f6_snow_shield: { ...FS(6, 1), name: '雪の花のたて', bonus: { hp: 8 }, resist: { ice: 0.8 }, desc: '氷のかけらで、雪の花の模様をえがいたたて。HPが少し上がる。氷に強い。' },
+  f6_magma_mail: { ...FA(6, 'heavy', K[6]), name: 'マグマのよろい', bonus: { agi: -1 }, resist: { fire: 0.8 }, desc: '炎の石と鉄を重ねた、赤黒いよろい。炎に強い。' },
+  f6_snow_shield: { ...FS(6, 1), name: '雪の花のたて', bonus: { hp: 8 }, resist: { ice: 0.8 }, desc: '氷のかけらで、雪の花の模様を描いたたて。HPが少し上がる。氷に強い。' },
   // ───── ランク7（水の都ドゥーナ。貝がら・竜のうろこ）─────
-  f7_pearl_fan: { ...FW(7, 'fan', K[7]), name: 'しんじゅのおうぎ', bonus: { agi: 4, mag: 4 }, desc: '白い貝殻をみがいて、ならべたおうぎ。' },
+  f7_pearl_fan: { ...FW(7, 'fan', K[7]), name: 'しんじゅのおうぎ', bonus: { agi: 4, mag: 4 }, desc: '白い貝殻を磨いて、並べたおうぎ。' },
   f7_coral_staff: { ...FW(7, 'staff', K[7]), name: 'さんごのつえ', bonus: { mag: 29, heal: 16 }, desc: 'きれいな貝殻と魔法の粉で作った、ピンク色のつえ。' },
   f7_scale_gi: { ...FA(7, 'gi', K[7]), name: '竜うろこの道着', bonus: { agi: 4 }, resist: { fire: 0.85 }, upMat: 'dragon_scale', desc: '竜のうろこを、えりとそでにぬいつけた道着。炎に少し強い。' },
   f7_tide_helm: { ...FH(7, true, 1.1), name: 'しおさいのかぶと', bonus: { hp: 10 }, resist: { ice: 0.85 }, desc: '貝殻でかざったかぶと。耳をすますと、波の音がする。' },
   // ───── ランク8（第4章クリア。雲のわた・大地のかけら・星の砂）─────
-  f8_cloud_sword: { ...FW(8, 'sword', K[8]), name: '雲切りの剣', bonus: { agi: 4 }, desc: '雲のわたでみがいた、うすくて軽い剣。' },
+  f8_cloud_sword: { ...FW(8, 'sword', K[8]), name: '雲切りの剣', bonus: { agi: 4 }, desc: '雲のわたで磨いた、うすくて軽い剣。' },
   f8_land_axe: { ...FW(8, 'axe', 1.11), name: '大地のかけらのオノ', bonus: { str: 4 }, desc: '大地のかけらをオノの先にした、ずっしり重いオノ。' },
   f8_cloud_robe: { ...FA(8, 'robe', K[8]), name: '雲のわたのローブ', bonus: { mag: 8, heal: 4 }, desc: '雲のわたをつむいだ、ふわふわのローブ。' },
-  f8_star_hat: { ...FH(8, false, 1.16), name: '星の砂のぼうし', bonus: { mag: 6, agi: 4 }, resist: { confuse: 0.8 }, desc: '星の砂をちりばめたぼうし。混乱しにくい。' },
+  f8_star_hat: { ...FH(8, false, 1.16), name: '星の砂のぼうし', bonus: { mag: 6, agi: 4 }, resist: { confuse: 0.8 }, desc: '星の砂を散りばめたぼうし。混乱しにくい。' },
   // ───── ランク9（影の城が うかんだ あと。大地の根・大地の光石・影のしずく）─────
   f9_root_spear: { ...FW(9, 'spear', K[9]), name: '大地の根のやり', bonus: { str: 4, hp: 10 }, desc: '大地の根を持つ所にまきつけた、しなやかなやり。' },
   f9_shade_whip: { ...FW(9, 'whip', K[9]), name: '影のしずくのムチ', bonus: { agi: 6 }, resist: { dark: 0.85 }, desc: '影のしずくをしみこませた、黒いムチ。闇に少し強い。' },
-  f9_stone_mail: { ...FA(9, 'heavy', K[9]), name: '大地の光石のよろい', bonus: { hp: 15, agi: -2 }, resist: { bolt: 0.85 }, desc: '大地の光石をうめこんだよろい。雷に少し強い。' },
+  f9_stone_mail: { ...FA(9, 'heavy', K[9]), name: '大地の光石のよろい', bonus: { hp: 15, agi: -2 }, resist: { bolt: 0.85 }, desc: '大地の光石を埋めこんだよろい。雷に少し強い。' },
   f9_root_shield: { ...FS(9, K[9]), name: '大地の根のたて', bonus: { hp: 10 }, desc: '大地の根をあんで、光石でとめたたて。' },
   // ───── ランク10（千年前の 里。時の砂・古い歯車）─────
   f10_sand_dagger: { ...FW(10, 'dagger', K[10]), name: '時の砂の短剣', bonus: { agi: 8 }, desc: '時の砂をまぜてきたえた短剣。ふると、砂がさらさら光る。' },
   f10_gear_boomerang: { ...FW(10, 'boomerang', K[10]), name: '歯車のブーメラン', bonus: { agi: 6, str: 4 }, desc: '古い歯車を組み合わせたブーメラン。くるくる回ってもどってくる。' },
   f10_sand_mantle: { ...FA(10, 'cloth', K[10]), name: '砂時計のマント', bonus: { agi: 8, hp: 15 }, desc: '時の砂の色にそめたマント。だれでも装備できる。' },
-  f10_gear_helm: { ...FH(10, true, K[10]), name: '歯車のかぶと', bonus: { hp: 15 }, desc: '古い歯車をならべて作ったかぶと。' },
+  f10_gear_helm: { ...FH(10, true, K[10]), name: '歯車のかぶと', bonus: { hp: 15 }, desc: '古い歯車を並べて作ったかぶと。' },
   // ───── ランク10・第7章（カリムが 仲間に なった あと。古い歯車・時の砂・竜のうろこ・魔法の聖水）─────
   f10k_river_sword: { ...FW(10, 'sword', K.c7), name: '川波の剣', bonus: { str: 8, agi: 6 }, resist: { ice: 0.85 }, desc: '緑の王国の川の水で冷やしてきたえた剣。剣に波の模様がうかぶ。氷に少し強い。' },
-  f10k_lake_staff: { ...FW(10, 'staff', K.c7), name: '湖のしずくのつえ', bonus: { mag: 28, heal: 18 }, resist: { ice: 0.85 }, desc: '魔法の聖水をとじこめた、青いつえ。氷に少し強い。' },
-  f10k_wind_gi: { ...FA(10, 'gi', K.c7), name: 'みどりの風の道着', bonus: { str: 6, agi: 8 }, desc: '森の風のように軽い道着。時の砂の糸でぬってある。' },
+  f10k_lake_staff: { ...FW(10, 'staff', K.c7), name: '湖のしずくのつえ', bonus: { mag: 28, heal: 18 }, resist: { ice: 0.85 }, desc: '魔法の聖水を閉じ込めた、青いつえ。氷に少し強い。' },
+  f10k_wind_gi: { ...FA(10, 'gi', K.c7), name: '緑の風の道着', bonus: { str: 6, agi: 8 }, desc: '森の風のように軽い道着。時の砂の糸でぬってある。' },
   f10k_river_mail: { ...FA(10, 'heavy', K.c7), name: '川の守りのよろい', bonus: { hp: 20, agi: -2 }, resist: { ice: 0.85 }, upMat: 'dragon_scale', desc: '竜のうろこと古い歯車で作った、王国の水門の守り手のよろい。氷に少し強い。' },
   f10k_river_shield: { ...FS(10, K.c7), name: '川石のたて', bonus: { hp: 20 }, resist: { ice: 0.85, bolt: 0.9 }, desc: '川の青い石と黒真珠をはめこんだたて。氷に少し強い。' },
 };
@@ -106,10 +106,10 @@ const AA = (armorType, k) => ({ type: 'armor', armorType, rank: R10, rarity: 4, 
 const AC = () => ({ type: 'acc', rank: R10, rarity: 4, src: 'alchemy' });
 const ALCH_GEAR = {
   // 第6章: 千年前の 里の 店の おうぎ ＋ 古い歯車 ＋ 時の砂（第6章の 宝箱の おうぎより 少し 弱い。風に 強い）
-  a6_wind_fan: { ...AW('fan', 1.44), name: '時の風のおうぎ', bonus: { agi: 12, mag: 10 }, resist: { wind: 0.8, sleep: 0.7 }, desc: '千年前のおうぎに、時の砂の風をとじこめた。あおぐと、時がゆっくり流れる気がする。風に強く、ねむりにくい。' },
+  a6_wind_fan: { ...AW('fan', 1.44), name: '時の風のおうぎ', bonus: { agi: 12, mag: 10 }, resist: { wind: 0.8, sleep: 0.7 }, desc: '千年前のおうぎに、時の砂の風を閉じ込めた。あおぐと、時がゆっくり流れる気がする。風に強く、ねむりにくい。' },
   a6_sand_charm: { ...AC(), name: '砂時計のお守り', bonus: { hp: 36, agi: 12, mag: 8 }, resist: { sleep: 0.6, paralyze: 0.7 }, desc: '小さな砂時計のお守り。だれでも装備できる。ねむり・マヒにかかりにくい。' },
   // 第7章: 緑の王国の 店の 品 ＋ 古い歯車 ＋ 魔法の聖水（第7章の 宝箱より 少し 弱い。とくせい つき）
-  a7_crest_dagger: { ...AW('dagger', 1.55), name: '水の紋章の短剣', bonus: { agi: 14, str: 6 }, onHit: { status: 'sleep', chance: 0.12 }, desc: '川石の短剣に、王国の水の紋章をきざんだ。ときどき敵をねむらせる。' },
+  a7_crest_dagger: { ...AW('dagger', 1.55), name: '水の紋章の短剣', bonus: { agi: 14, str: 6 }, onHit: { status: 'sleep', chance: 0.12 }, desc: '川石の短剣に、王国の水の紋章を刻んだ。時々敵をねむらせる。' },
   a7_gate_mail: { ...AA('heavy', 1.57), name: '水門の守りのよろい', bonus: { hp: 40, agi: -2 }, resist: { ice: 0.75, bolt: 0.8 }, desc: '王国の騎士のよろいを、古い歯車で強くした。水門を守る騎士の、一番のよろい。氷に強く、雷に少し強い。' },
   a7_lotus_brooch: { ...AC(), name: 'はすの花のブローチ', bonus: { hp: 40, mag: 12, heal: 12, agi: 6 }, resist: { silence: 0.6, ice: 0.85 }, desc: '湖にさく、はすの花の形のブローチ。だれでも装備できる。マホトーンにかかりにくい。' },
 };
@@ -135,7 +135,7 @@ const ALCH_USE = {
   a6_rewind_flower: {
     name: '時もどしの花', type: 'use', price: 0, sell: 420, target: 'deadAlly', battle: true, field: true,
     effect: { type: 'revive', hpRatio: 1 },
-    desc: '時の砂をあびた、よみがえりの花。死んでしまった仲間を、HPまんたんで生き返らせる。',
+    desc: '時の砂を浴びた、よみがえりの花。死んでしまった仲間を、HPまんたんで生き返らせる。',
   },
   a7_lake_drop: {
     name: '森と湖のしずく', type: 'use', price: 0, sell: 250, target: 'ally', battle: true, field: true,
@@ -145,7 +145,7 @@ const ALCH_USE = {
   a7_temple_bell: {
     name: '水の神殿のすず', type: 'use', price: 0, sell: 150, target: 'allies', battle: true, field: false,
     effect: { type: 'heal', base: [320, 350], fixed: true },
-    desc: '水の神殿でつかわれていた、すんだ音のすず。戦いの中で鳴らすと、全員のHPを320ほど回復する。',
+    desc: '水の神殿で使われていた、すんだ音のすず。戦いの中で鳴らすと、全員のHPを320ほど回復する。',
   },
 };
 

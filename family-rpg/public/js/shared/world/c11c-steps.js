@@ -210,7 +210,7 @@ function callTo(world, s, p) {
   st.a = p;
   const color = C11C_COLOR_NAME[P.c];
   const more = [P.bridges.length ? '\n（スピカの光の橋が、すうっと、消えた…）' : '', P.cards.length ? '\n（見張りのカードが、ぴたりと、止まった！）' : ''].join('');
-  world.send(s, { t: 'toast', sfx: 'dark', text: `${AL}が、${color}の、かげの台に、立った！\n${color}の光のさくを、食べている…${more}` });
+  world.send(s, { t: 'toast', sfx: 'dark', text: `${AL}が、${color}の、影の台に、立った！\n${color}の光のさくを、食べている…${more}` });
   tellMates(world, s, `${s.char.name}が、${AL}を、${color}の台に、よんだ！${more}`);
   unstick(world, s);
   world.markDirty?.();
@@ -250,7 +250,7 @@ export function c11cInteract(world, s, tx, ty) {
   if (st.a >= 0) {
     const P = map.c11c.peds[st.a];
     if (!freeIfRecalled(map, mx, my)) {
-      world.send(s, { t: 'toast', text: '光のさくの、すぐ上では、よびもどせない。\n（一歩、はなれよう）' });
+      world.send(s, { t: 'toast', text: '光のさくの、すぐ上では、よびもどせない。\n（一歩、離れよう）' });
       return true;
     }
     if (tx === P.x && ty === P.y) { recallNow(world, s); return true; }
@@ -260,7 +260,7 @@ export function c11cInteract(world, s, tx, ty) {
   // さく・みぞを しらべた
   if (map.c11c.fences.some((F) => F.cells.some((q) => q.x === tx && q.y === ty))) {
     const F = map.c11c.fences.find((G) => G.cells.some((q) => q.x === tx && q.y === ty));
-    runSteps(world, s, [['say', null, `${C11C_COLOR_NAME[F.c]}く光る、光のさく。\n（${C11C_COLOR_NAME[F.c]}の、かげの台に、${AL}を立たせると、食べてくれる）`]]);
+    runSteps(world, s, [['say', null, `${C11C_COLOR_NAME[F.c]}く光る、光のさく。\n（${C11C_COLOR_NAME[F.c]}の、影の台に、${AL}を立たせると、食べてくれる）`]]);
     return true;
   }
   return false;
@@ -316,7 +316,7 @@ function helpText(map, x, y, h) {
   const BO = C11C_TRIO.mecha;
   const say = h.kind === 'ped' ? `アルゴルさま〜！\n次は、${dir}の、${C11C_COLOR_NAME[map.c11c.peds[h.p].c]}の台で、まんねん〜！`
     : h.kind === 'recall' ? 'アルゴルさま〜！\nいっぺん、もどって来るのが、ええでまんねん〜！'
-      : `アルゴルさま〜！\nそのまま、${dir}の、階段へ、まっすぐでまんねん〜！`;
+      : `アルゴルさま〜！\nそのまま、${dir}の、階段へ、真っ直ぐでまんねん〜！`;
   return `${BO}の声「${say}」\n（遠くから、声が、聞こえる…）`;
 }
 

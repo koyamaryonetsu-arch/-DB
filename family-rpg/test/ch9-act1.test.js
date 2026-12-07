@@ -117,7 +117,7 @@ test('通し（本当の 戦い）: 第2部 クリア → 星祭り → 森 → 
   assert.deepEqual(fought, ['c9a_trio', 'c9a_trio']);
   assert.equal(bot.battles.at(-1)?.outcome, 'win', '本当の 戦いで 3人組に 勝つ');
   assert.ok(c.flags[C9A.trio] && !c.bossLoss?.c9a_trio);
-  assert.ok(!said(bot, '光る子ども', v1), 'もう一度の 時は 星の子の 場面を とばす');
+  assert.ok(!said(bot, '光る子ども', v1), 'もう一度の 時は 星の子の 場面を 飛ばす');
   assert.ok(itemCount(c, 'c9b_trio_badge') >= 1, 'B班の ボスの 品');
   // 7 守り星の石 → 階段 → 地下1階（ここからは ためしの ころの ★装備）
   gear([c, ...fam], 'trial', 98);
@@ -186,7 +186,7 @@ test('通し（本当の 戦い）: 第2部 クリア → 星祭り → 森 → 
   assert.deepEqual(fought, ['c9a_trio', 'c9a_trio', 'c9a_trial']);
 }));
 
-test('家族 2人: 同じ 光・ためしの 途中から 入れる（そばに 行く・「戦いに入る」ボタン）・いっしょに 勝つ', { timeout: 600000 }, async () => {
+test('家族 2人: 同じ 光・ためしの 途中から 入れる（そばに 行く・「戦いに入る」ボタン）・一緒に 勝つ', { timeout: 600000 }, async () => {
   const world = fixedWorld(9010);
   const A = await addPlayer(world, 'ソラ', 'c9_b3');
   const B = await addPlayer(world, 'ミク', 'c9_b3');
@@ -230,12 +230,12 @@ test('家族 2人: 同じ 光・ためしの 途中から 入れる（そばに 
   assert.ok(joined, 'ミクが 途中から 入った');
   assert.deepEqual(fought, ['c9a_trial']);
   assert.equal(A.bot.battles.at(-1)?.outcome, 'win');
-  assert.equal(B.bot.battles.at(-1)?.outcome, 'win', 'ミクも いっしょに 勝った');
+  assert.equal(B.bot.battles.at(-1)?.outcome, 'win', 'ミクも 一緒に 勝った');
   assert.ok(A.c.flags[C9A.trial]);
   assert.equal(B.bot.s.map, 'c9a_b1', 'ボタンで 入った 人は 戦いの あと もとの 所へ');
 });
 
-test('回線が 切れた 時の つづき: 地下2階の 途中で 切れて つなぎなおす → 同じ 場所・同じ フラグ・同じ 光・星の子も うしろに', { timeout: 300000 }, async () => {
+test('回線が 切れた 時の 続き: 地下2階の 途中で 切れて つなぎなおす → 同じ 場所・同じ フラグ・同じ 光・星の子も 後ろに', { timeout: 300000 }, async () => {
   // 切れても しばらく 待つ 世界（offline で ない。合言葉は なんでも よい）
   const world = fixedWorld(9020, { offline: false, checkPassword: () => true });
   const A = await addPlayer(world, 'ソラ', 'c9_b1', [c9aSeen(1)]);
@@ -256,11 +256,11 @@ test('回線が 切れた 時の つづき: 地下2階の 途中で 切れて �
   await A2.login();
   A2.send({ t: 'play', id: A.c.id });
   await A2.settle();
-  assert.ok(A2.resumed, 'つづきから');
+  assert.ok(A2.resumed, '続きから');
   assert.deepEqual([A2.s.map, Math.floor(A2.s.x), Math.floor(A2.s.y)], where);
-  assert.equal(lightFor(world, A2.s).lit.size, lit0, '光は のこる');
+  assert.equal(lightFor(world, A2.s).lit.size, lit0, '光は 残る');
   assert.ok(A2.s.char.flags[C9A.child] && A2.s.char.flags[C9A.b1]);
-  assert.ok(world.followerLooks(A2.s).some((f) => f.spica), '星の子も うしろに');
+  assert.ok(world.followerLooks(A2.s).some((f) => f.spica), '星の子も 後ろに');
   // そのまま 地下2階の とびらを 開ける
   for (const m of m2.slice(1)) await walkTo(A2, m.x, m.y, { bots: [B.bot] });
   assert.ok(A2.s.char.flags[C9A.b2]);

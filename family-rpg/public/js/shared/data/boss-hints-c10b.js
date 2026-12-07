@@ -10,7 +10,7 @@ export const C10B_HINT_WHO = 'ノクト';
 export const C10B_BOSS_HINTS = {
   [C10B_BATTLE.blue]: [
     '砂のステッキと、しっぽに気をつけろ。',
-    '回復をわすれずに、強いわざで、たたみかけろ。',
+    '回復を忘れずに、強いわざで、たたみかけろ。',
     '1人で行くな。仲間もつれて来い。',
   ],
   [C10B_BATTLE.white]: [

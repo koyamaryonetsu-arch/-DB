@@ -496,7 +496,7 @@ test('import した 名前が 相手で export されて いない 時も 見つ
   assert.ok(problems.some((p) => p.includes('「R85A_HIT_NAI」') && p.includes('export して いない')), problems.join(' / '));
 });
 
-test('字句の 読み取りが コメント・文字列・テンプレート・正規表現を とばす', () => {
+test('字句の 読み取りが コメント・文字列・テンプレート・正規表現を 飛ばす', () => {
   const src = [
     "import { a } from './x.js';",
     '// NAI1 は コメント',

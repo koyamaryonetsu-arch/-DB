@@ -122,7 +122,7 @@ function setupGecko(b, m, lines) {
   if (cf.water.on) for (const a of b.allies) if (!a.abilities.includes(MIZUOTO)) a.abilities = [MIZUOTO, ...a.abilities];
   lines.push(
     `${m.name}「おや、お客様かな。ここの青い光の玉は、わが一族が、いただいた。」`,
-    `${m.name}「水など、いらぬ。かわいた砂こそ、うつくしい。」`,
+    `${m.name}「水など、いらぬ。かわいた砂こそ、美しい。」`,
     cf.water.on ? '（あいつの体は、かわいた砂…！「水の音を鳴らす」で、広間に水をよぼう！）' : '（砂のステッキに、気をつけよう…！）',
   );
 }
@@ -202,10 +202,10 @@ export function c10bAfter(b, c, ev) {
     ev.upd.push(m);
     ev.c10xTick = { id: m.id, water: k.water };
     if (k.water <= 0) {
-      post(ev).push(`${m.name}のまわりの水が、すっかりかわいてしまった！`, `${m.name}の体が、かわいた砂になった…（こうげきが、ほとんど通らない！）`);
+      post(ev).push(`${m.name}の周りの水が、すっかりかわいてしまった！`, `${m.name}の体が、かわいた砂になった…（攻撃が、ほとんど通らない！）`);
       ev.c10xSand = { id: m.id };
       ev.warn = true;
-    } else post(ev).push(`${m.name}が、まわりの水を、すいこんだ…（水が、へった）`);
+    } else post(ev).push(`${m.name}が、周りの水を、吸い込んだ…（水が、へった）`);
     return;
   }
   // シロフクロウ: まぼろしの HPは 本物と おなじ（AIの ねらいも かたよらない）
@@ -294,7 +294,7 @@ function owlTurn(b, c, ev, stuck) {
     }
     st.shuffleLeft = Math.min(st.shuffleLeft, cf.halfShuffle);
     if (extra) {
-      ev.lines.push(`${OWL_NAME}「ふふ。では、ここからは、もうひとり。」`, '白い羽の中から、シロフクロウが、もう1人あらわれた！（4人になった…！）');
+      ev.lines.push(`${OWL_NAME}「ふふ。では、ここからは、もうひとり。」`, '白い羽の中から、シロフクロウが、もう1人現れた！（4人になった…！）');
       ev.c10oHalf = { n: st.n };
       ev.warn = true;
     }
@@ -347,7 +347,7 @@ function ring(b, c, ev) {
   ev.fx = { type: 'ability', anim: 'c10b_ring', actor: c.id, targets: [m.id], side: 'ally' };
   if (k.water === before) ev.lines.push('広間は、もう水でいっぱいだ…。');
   else ev.lines.push('チリーン…と、すんだ音がひびいた。', `広間のゆかから、水が湧き出てきた！（水 ${k.water}/${cf.water.max}）`);
-  if (k.water >= 2 && before < 2) ev.lines.push(`${m.name}は、びしょぬれになった！（こうげきが、よく通る！）`);
+  if (k.water >= 2 && before < 2) ev.lines.push(`${m.name}は、びしょぬれになった！（攻撃が、よく通る！）`);
   if (k.water >= cf.water.max && before < cf.water.max) ev.lines.push(`${m.name}「…水が、多すぎる。」（気をつけて！）`);
   ev.c10xRing = { by: c.id, water: k.water, before };
   ev.upd.push(m);
@@ -358,7 +358,7 @@ function storm(b, c, ev) {
   const targets = b.aliveAllies();
   ev.fx = { type: 'ability', anim: 'c10x_storm', actor: c.id, targets: targets.map((x) => x.id), side: 'enemy' };
   for (const t of targets) b.physHit(c, t, { mult: cf.storm.mult, acc: 9 }, ev, 'phys');
-  ev.lines.push('（水がない間は、砂嵐がつづく…！「水の音を鳴らす」で、水をよぼう！）');
+  ev.lines.push('（水がない間は、砂嵐が続く…！「水の音を鳴らす」で、水をよぼう！）');
   ev.c10xStorm = { id: c.id };
   ev.upd.push(c);
 }
@@ -366,7 +366,7 @@ function dryUp(b, c, ev) {
   const k = c.c10x;
   if (!k) return;
   k.bigReady = true;
-  ev.lines.push(`${c.name}「水が多すぎる。ぜんぶ、すい上げてしまおう。」ステッキの砂時計が、さかさになった…！`, '（もうすぐ、大かんそうが来る…！雷か氷を当てれば止まる！「防御」でもそなえられる！）');
+  ev.lines.push(`${c.name}「水が多すぎる。全部、すい上げてしまおう。」ステッキの砂時計が、逆さになった…！`, '（もうすぐ、大かんそうが来る…！雷か氷を当てれば止まる！「防御」でも備えられる！）');
   ev.c10xDryUp = { id: c.id };
   ev.warn = true;
   ev.upd.push(c);
@@ -387,7 +387,7 @@ function dry(b, c, ev) {
   }
   b.c10b.bigGuards += guarded;
   if (guarded) ev.lines.push(guarded === targets.length ? 'みんな、身を守って、こらえた！' : '身を守った人は、こらえた！');
-  ev.lines.push(`広間の水が、ぜんぶなくなった…！${c.name}の体が、かわいた砂にもどった！`);
+  ev.lines.push(`広間の水が、全部なくなった…！${c.name}の体が、かわいた砂にもどった！`);
   ev.c10xDry = { id: c.id, guarded };
   ev.warn = true;
   ev.upd.push(c);
@@ -427,7 +427,7 @@ function shuffle(b, c, ev) {
   ev.fx = { type: 'ability', anim: 'c10o_shuffle', actor: c.id, targets: vis.map((e) => e.id), side: 'enemy' };
   ev.lines.push(`${vis.length}人のシロフクロウが、白い羽の中で、くるくると入れ替わった！`);
   if (litNow10b(b)) ev.lines.push(`スピカの光で、${to.name}が、まだかがやいている！`);
-  else ev.lines.push('（どれが本物か、わからなくなった…！次に動くのを、待とう！）');
+  else ev.lines.push('（どれが本物か、分からなくなった…！次に動くのを、待とう！）');
   ev.c10oShuffle = { n: vis.length };
   ev.upd.push(...owlsOf(b));
 }
@@ -500,7 +500,7 @@ function steal(b, c, ev) {
     t.regen = null;
     keys.push('regen');
   }
-  if (keys.length) ev.lines.push(`${c.name}は、${t.name}のよい効果を、ぜんぶぬすんだ！`, `${c.name}「ふふ。いただきました。」`);
+  if (keys.length) ev.lines.push(`${c.name}は、${t.name}のよい効果を、全部ぬすんだ！`, `${c.name}「ふふ。いただきました。」`);
   else ev.lines.push(`${c.name}は、${t.name}から、ぬすもうとした…が、何もなかった。`);
   ev.c10oSteal = { id: c.id, aim: t.id, blocked: false, got: keys.length };
   ev.upd.push(t, c);
@@ -526,8 +526,8 @@ export function owlFakeHit(b, c, t, ev) {
   ev.atbAfter = -cf.tease.delay;
   st.teases++;
   ev.lines.push(`すりぬけた！${t.name}は、まぼろしだった！`);
-  if (cf.tease.dmg > 0 || cf.tease.delay > 0) post(ev).push(`${OWL_NAME}「ふふっ、はずれです。」`, `からかいの羽が、${who.name}にまとわりつく！（${d}のダメージ・次の番が、おそくなる）`);
-  else post(ev).push(`${OWL_NAME}「ふふっ、はずれです。」（光っているのが、本物だ！）`);
+  if (cf.tease.dmg > 0 || cf.tease.delay > 0) post(ev).push(`${OWL_NAME}「ふふっ、外れです。」`, `からかいの羽が、${who.name}にまとわりつく！（${d}のダメージ・次の番が、おそくなる）`);
+  else post(ev).push(`${OWL_NAME}「ふふっ、外れです。」（光っているのが、本物だ！）`);
   ev.c10oTease = { id: who.id, fake: t.id };
   ev.warn = true;
   ev.upd.push(who, t);
@@ -576,7 +576,7 @@ export function c10bDamage(b, c, t, dmg, info, ev) {
       dmg = Math.max(1, Math.round(dmg * cf.sand));
       if (ev && !ev.c10xSandHit) {
         ev.c10xSandHit = true;
-        post(ev).push('（かわいた砂の体で、こうげきが、ほとんど通らない…！）');
+        post(ev).push('（かわいた砂の体で、攻撃が、ほとんど通らない…！）');
       }
     } else if (k.water >= 2) dmg = Math.round(dmg * cf.wet * (el === 'bolt' ? cf.bolt : 1));
     // 水・氷の 技を 当てると 水が ふえる（1回の 行動に 1つ）
@@ -584,7 +584,7 @@ export function c10bDamage(b, c, t, dmg, info, ev) {
       k.water = Math.min(cf.water.max, k.water + cf.water.elem);
       st.elems++;
       if (ev) {
-        post(ev).push(`${el === 'ice' ? '氷がとけて' : '水しぶきで'}、${t.name}がぬれた！（水 ${k.water}/${cf.water.max}）`);
+        post(ev).push(`${el === 'ice' ? '氷が溶けて' : '水しぶきで'}、${t.name}がぬれた！（水 ${k.water}/${cf.water.max}）`);
         ev.c10xWet = { id: t.id, water: k.water };
         ev.upd?.push(t);
       }
@@ -648,7 +648,7 @@ function bossDown(b, c, ev) {
       post(ev).push(
         'まぼろしのシロフクロウが、白い羽になって、ふわりと消えていった…',
         `${OWL_NAME}「…負けました。おみごとです。」`,
-        `${OWL_NAME}は、羽かざりのぼうしを取って、ていねいにおじぎをした。`,
+        `${OWL_NAME}は、羽かざりのぼうしを取って、丁寧におじぎをした。`,
       );
       ev.upd.push(...owlsOf(b));
     }

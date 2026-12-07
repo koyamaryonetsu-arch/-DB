@@ -122,7 +122,7 @@ test('宝の洞窟: どの 階も 階段・宝箱・主まで つながってい
       const reach = reachFrom(m, ax, ay);
       // のぼり（1階は 出口）
       const up = f === 1 ? m.triggers.find((t) => t.script === 'tm_exit') : m.warps.find((w) => w.to.map === floorMapId(tm, f - 1));
-      assert.ok(up && reach(up.x, up.y), `${m.id} のぼり`);
+      assert.ok(up && reach(up.x, up.y), `${m.id} 上り`);
       assert.equal(tileAt(m, up.x, up.y), T.STAIRS_UP);
       // ワープ先は 歩ける
       for (const w of m.warps) {
@@ -153,7 +153,7 @@ test('宝の洞窟: どの 階も 階段・宝箱・主まで つながってい
         const gate = m.gates[0];
         assert.ok(gate && after(gate.x, gate.y), `${m.id} 主の あとの 出口`);
         assert.ok(m.triggers.some((t) => t.script === 'tm_exit' && t.x === gate.x && t.y === gate.y && t.show?.all?.includes(flag)));
-        assert.ok(m.zoneAt(boss.x, boss.y + 2).startsWith('safe'), '主の へやには 魔物が 出ない');
+        assert.ok(m.zoneAt(boss.x, boss.y + 2).startsWith('safe'), '主の 部屋には 魔物が 出ない');
       }
       // 魔物
       const zone = Object.keys(m.spawnCounts)[0];
@@ -208,7 +208,7 @@ test('宝の地図: 第1章クリアの あと、宝探しのダイゴが 地図
   assert.ok(reach(tm.x, tm.y), 'ほる 場所へ 行ける');
 });
 
-test('宝の地図: ほる → 洞窟へ → 出口 → また 入る → 主を たおす → 新しい 地図', { timeout: 120000 }, async () => {
+test('宝の地図: ほる → 洞窟へ → 出口 → また 入る → 主を 倒す → 新しい 地図', { timeout: 120000 }, async () => {
   const { world, bot, c } = await hero(11);
   strong(c);
   const tm = grantTreasureMap(world, c, { lv: 2 });
@@ -275,7 +275,7 @@ test('宝の地図: ほる → 洞窟へ → 出口 → また 入る → 主を
   for (const x of ctx.battle.enemies) x.hp = 1;
   await bot.settle();
   assert.equal(bot.battles.pop().outcome, 'win');
-  assert.ok(c.flags[clearedFlag(tm.seed)], '主を たおした');
+  assert.ok(c.flags[clearedFlag(tm.seed)], '主を 倒した');
   assert.ok(tm.cleared);
   assert.equal(c.treasureMaps.length, before + 1, '新しい 地図');
   const next = c.treasureMaps[c.treasureMaps.length - 1];
@@ -291,7 +291,7 @@ test('宝の地図: ほる → 洞窟へ → 出口 → また 入る → 主を
   Object.assign(bot, { map: last.id, x: gate.x + 0.5, y: gate.y + 1.5, seq: bot.s.posSeq });
   await bot.walkTo(gate.x, gate.y);
   await bot.settle();
-  assert.equal(bot.s.map, 'overworld', '主の へやの 出口から 地上へ');
+  assert.equal(bot.s.map, 'overworld', '主の 部屋の 出口から 地上へ');
   // 帰り道の羽も 使える（洞窟の 中から）
   world.placeSession(bot.s, f1.id, f1.tm.arrive.x, f1.tm.arrive.y, 'down');
   c.items.push({ id: 'return_wing', n: 1 });
@@ -300,7 +300,7 @@ test('宝の地図: ほる → 洞窟へ → 出口 → また 入る → 主を
   assert.equal(bot.s.map, 'overworld', '帰り道の羽');
 });
 
-test('宝の地図: 洞窟の 中で ログインしなおしても 洞窟から 続けられる（わからない ときは 地上へ）', async () => {
+test('宝の地図: 洞窟の 中で ログインしなおしても 洞窟から 続けられる（分からない ときは 地上へ）', async () => {
   const { world, bot, c } = await hero(5);
   const tm = grantTreasureMap(world, c, { lv: 3 });
   tm.found = true;
@@ -340,7 +340,7 @@ test('宝の地図: 洞窟の 中で ログインしなおしても 洞窟から
   assert.equal(bot2.map, 'overworld');
 });
 
-test('宝の地図: 洞窟の 魔物は 地図の レベルで 強くなり、経験値も ふえる', async () => {
+test('宝の地図: 洞窟の 魔物は 地図の レベルで 強くなり、経験値も 増える', async () => {
   const { world, bot, c } = await hero(13);
   strong(c, 30);
   const tm = grantTreasureMap(world, c, { lv: 6 });
@@ -373,7 +373,7 @@ test('宝の地図: 洞窟の 魔物は 地図の レベルで 強くなり、�
   assert.ok(m.maxHp > 44 && m.atk > 35);
 });
 
-test('宝の地図: 戦いの あとで ときどき 拾う（第1章クリアの あと・強い 魔物ほど）', async () => {
+test('宝の地図: 戦いの 後で 時々 拾う（第1章クリアの あと・強い 魔物ほど）', async () => {
   const { world, bot, c } = await hero(17);
   const s = bot.s;
   const fake = (fixed, enemyLv) => ({
@@ -385,7 +385,7 @@ test('宝の地図: 戦いの あとで ときどき 拾う（第1章クリア�
   treasureAfterBattle(world, fake(null, 14), [s], per);
   assert.equal(c.treasureMaps.length, 1);
   assert.ok(per[s.id].lines.some((l) => /宝の地図を拾った/.test(l)));
-  assert.equal(c.treasureMaps[0].lv, 3, '魔物の 強さで レベルが きまる');
+  assert.equal(c.treasureMaps[0].lv, 3, '魔物の 強さで レベルが 決まる');
   // 第1章を クリアしていないと 拾わない
   delete c.flags.c1_clear;
   treasureAfterBattle(world, fake(null, 14), [s], { [s.id]: { lines: [] } });
@@ -394,7 +394,7 @@ test('宝の地図: 戦いの あとで ときどき 拾う（第1章クリア�
   assert.ok(mapDropRate({ inCave: true }) > mapDropRate({ maxEnemyLv: 14, playerLv: 14 }));
   assert.ok(mapDropRate({ maxEnemyLv: 14, playerLv: 14 }) > mapDropRate({ maxEnemyLv: 5, playerLv: 20 }));
   assert.equal(mapDropRate({ fixed: true, boss: true }), 0.5);
-  assert.ok(mapDropRate({ maxEnemyLv: 5, playerLv: 20 }) <= 1 / 150, 'ふつうは めったに 出ない');
+  assert.ok(mapDropRate({ maxEnemyLv: 5, playerLv: 20 }) <= 1 / 150, '普通は めったに 出ない');
 });
 
 test('宝の地図: いっぱい（20まい）・捨てる・セーブの 手直し・家族サーバーと 合わせる', async () => {
@@ -404,7 +404,7 @@ test('宝の地図: いっぱい（20まい）・捨てる・セーブの 手直
   c.treasureMaps[0].cleared = true;
   const pend = grantTreasureMap(world, c, { lv: 2 });
   assert.ok(pend && c.tmPending?.[0] === pend, 'いっぱい → あずかり');
-  assert.ok(c.treasureMaps[0].cleared, '主を たおした 地図も そのまま');
+  assert.ok(c.treasureMaps[0].cleared, '主を 倒した 地図も そのまま');
   assert.equal(c.treasureMaps.length, TM_MAX);
   delete c.tmPending;
   // 捨てる（その 洞窟の 宝箱・フラグも わすれる）
@@ -435,7 +435,7 @@ test('宝の地図: いっぱい（20まい）・捨てる・セーブの 手直
   assert.deepEqual(r.treasureMaps.map((t) => t.id), ['a', 'c', 'd']);
 });
 
-test('宝の地図: 家族パーティーで いっしょに 洞窟へ 入り、主を たおすと みんなに 地図', { timeout: 120000 }, async () => {
+test('宝の地図: 家族パーティーで 一緒に 洞窟へ 入り、主を 倒すと みんなに 地図', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(23), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');
@@ -502,7 +502,7 @@ test('宝の地図: 宝箱の 中みは 地図の レベルに あわせる（�
   assert.ok(n > 0);
 });
 
-test('宝の地図（第33回）: 地図が いっぱいでも、主を たおした 洞窟の 地図は 入れ替えない（主が また あらわれない）', { timeout: 120000 }, async () => {
+test('宝の地図（第33回）: 地図が いっぱいでも、主を 倒した 洞窟の 地図は 入れ替えない（主が また 現れない）', { timeout: 120000 }, async () => {
   const { world, bot, c } = await hero(23);
   strong(c);
   const tm = grantTreasureMap(world, c, { lv: 2 });
@@ -526,8 +526,8 @@ test('宝の地図（第33回）: 地図が いっぱいでも、主を たお�
   for (const x of ctx.battle.enemies) x.hp = 1;
   await bot.settle();
   assert.equal(bot.battles.pop().outcome, 'win');
-  assert.ok(c.treasureMaps.some((t) => t.seed === tm.seed), 'たおした 洞窟の 地図は のこる');
-  assert.ok(c.flags[clearedFlag(tm.seed)], '主を たおした フラグが のこる');
+  assert.ok(c.treasureMaps.some((t) => t.seed === tm.seed), '倒した 洞窟の 地図は 残る');
+  assert.ok(c.flags[clearedFlag(tm.seed)], '主を 倒した フラグが 残る');
   assert.ok(!condOk(boss.show, (f) => !!c.flags[f]), '主は もう いない');
   assert.equal(c.treasureMaps.length, TM_MAX);
   // しばらく 待っても 主の 戦いは 始まらない

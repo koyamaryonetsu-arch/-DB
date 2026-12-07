@@ -49,7 +49,7 @@ if (!CUSTOM_DIR) {
   try {
     handOver = handOverOldSaves({ root: ROOT, dataDir: DATA_DIR });
   } catch (e) {
-    console.error('むかしのセーブの引っ越しに失敗しました:', e.message);
+    console.error('昔のセーブの引っ越しに失敗しました:', e.message);
   }
 }
 
@@ -333,7 +333,7 @@ setInterval(() => {
 server.on('error', (e) => {
   if (e.code === 'EADDRINUSE') {
     console.error(`\n  ポート${PORT}は、ほかのアプリが使っています。`);
-    console.error('  家族サーバーがもう動いていないか、たしかめてね（2つめの画面が開いていないか）。');
+    console.error('  家族サーバーがもう動いていないか、確かめてね（2つめの画面が開いていないか）。');
     console.error(`  ポートを変えるときは ${CONFIG_FILE} の port を編集してね。\n`);
     // 3 … 新しい 版の せいでは ない（前の 版に もどさない）
     process.exit(3);
@@ -374,7 +374,7 @@ server.listen(PORT, HOST, () => {
   }
   console.log(`  つながりの記録:  ${connlog.file}（スマホからつながらない時は、このファイルを見せてね）`);
   if (Number(process.env.KIZUNA_RESTARTS) > 0) {
-    console.log(`  （エラーで止まったので、自動でもう一度動かしました。くわしくは ${errlog.file}）`);
+    console.log(`  （エラーで止まったので、自動でもう一度動かしました。詳しくは ${errlog.file}）`);
   }
   console.log('');
   // 外出先から（スマホに アプリなしで）つながるか: Tailscale Funnel を しらべる
@@ -426,7 +426,7 @@ async function checkFunnel(print) {
             ? `外出先のアドレス（${funnel.url}）は、インターネットに出ています`
             : state === 'missing'
               ? `★ 外出先のアドレス（${funnel.url}）が、インターネットに出ていません（スマホから開けない状態。Tailscale ${ts?.state || '?'}）`
-              : '外出先のアドレスが出ているか、しらべられませんでした（このPCのインターネットが切れている？）');
+              : '外出先のアドレスが出ているか、調べられませんでした（このPCのインターネットが切れている？）');
           lastDnsState = state;
         }
         if (state === 'ok') funnelRepair.tries = 0;

@@ -215,9 +215,9 @@ test('第66回 B の 職業: 大御所・五つ星シェフは もとの 超級�
     for (const look of [BOY, GIRL]) {
       const c = person(look);
       const from = TREE[id][1];
-      assert.equal(jobKnown(c, id), false, `${id} は はじめ ひみつ`);
+      assert.equal(jobKnown(c, id), false, `${id} は はじめ 秘密`);
       master(c, from);
-      assert.equal(jobKnown(c, id), true, `${from} を きわめると うわさ`);
+      assert.equal(jobKnown(c, id), true, `${from} を 極めると うわさ`);
       assert.equal(jobUnlocked(c, id), false, 'ほかの 超級職も いる');
       master(c, 'archmage');
       assert.equal(jobUnlocked(c, id), true);
@@ -280,7 +280,7 @@ test('第66回 B の 技: 7こ・Lv10 が 一番 MP・看板の 技・攻撃技�
       for (const s of [a.name, a.desc, a.cast, ...lines(a.effect)]) textOk(s, id);
       assert.deepEqual(checkText(a.kana).filter((p) => p.kind !== 'kana'), [], `${id} kana`);
       assert.equal(names.get(a.name).length, 1, `${a.name} が かぶる`);
-      assert.ok(a.name.length <= 12, `${a.name}: 名前は みじかく`);
+      assert.ok(a.name.length <= 12, `${a.name}: 名前は 短く`);
       // 回復や 補助だけの multi は role を つける（multi は ダメージ あつかいに なるので）
       if (a.effect.type === 'multi' && !partsOf(a.effect).some((p) => ['phys', 'magic'].includes(p.type))) assert.ok(a.role, `${id}: role`);
       for (const p of partsOf(a.effect)) {
@@ -315,7 +315,7 @@ test('第66回 B の 技: 7こ・Lv10 が 一番 MP・看板の 技・攻撃技�
   assert.ok(partsOf(ABILITIES.five_star_chef_sig.effect).some((p) => p.type === 'heal' && p.target === 'allies'), 'フルコースで 仲間も 回復');
 });
 
-test('第66回 B の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第66回 B の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -404,7 +404,7 @@ test('第66回 B の ひらめき技: 4つの 職業に 2つずつ・データ�
 test('第66回 B の 職業: タグで 合体技に 入れる（3つ 以上）・職業の試練（三の試練まで）・転職の 一言', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 2 && JOBS[j].tags.length <= 4, j);
-    assert.ok(JOBS[j].tags.includes('master'), `${j}: その 道を きわめた`);
+    assert.ok(JOBS[j].tags.includes('master'), `${j}: その 道を 極めた`);
     // もとの 職業（req）の タグ（歌とおどりは 13職業の 上限〈test/dual-r31.test.js〉なので のぞく）
     for (const t of JOBS[TREE[j][1]].tags.filter((x) => !['work', 'guard', 'stage'].includes(x))) assert.ok(JOBS[j].tags.includes(t), `${j}: もとの 職業の タグ ${t}`);
     assert.ok(!JOBS[j].tags.includes('stage'));
@@ -458,7 +458,7 @@ test('第66回 B の 絵: 4つの 職業（男女・4方向・はみ出さない
         }
       }
     }
-    assert.equal(masc33(job, false), null, '男女 おなじ すがた');
+    assert.equal(masc33(job, false), null, '男女 おなじ 姿');
   }
   const Lk = { cloth: '#3f7fd0', skin: 0 };
   // ニューカワイイ: パステルの 3だんの フリルの ドレス・ハートの ブローチ・ピンクの リボン・ハートの マイク

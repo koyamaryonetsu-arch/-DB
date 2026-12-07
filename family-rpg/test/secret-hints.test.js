@@ -24,7 +24,7 @@ test('町の 人: 第1〜5章に 3つ以上ずつ。いる 人の だいほん�
   for (const h of TOWN_HINTS) {
     assert.ok(npcsWith(h.script).length, `${h.script}: 町に いる`);
     const steps = SCRIPTS[h.script](ctx());
-    assert.deepEqual(steps.at(-1).slice(2), [h.text], `${h.script}: さいごに ヒント`);
+    assert.deepEqual(steps.at(-1).slice(2), [h.text], `${h.script}: 最後に ヒント`);
     assert.equal(steps.filter((st) => st[2] === h.text).length, 1, '1回だけ');
     assert.ok(steps.every((st) => st[0] === 'say'), '話すだけ');
   }
@@ -59,7 +59,7 @@ test('ヒントの 中み: 職業・錬金・生まれ変わり・配合が 全�
   for (const t of allText()) assert.ok(!/ノクト|ソリトゥス/.test(t), t);
 });
 
-test('本棚: 本棚の ある マップだけ。同じ 本棚は いつも 同じ 本。物が 入っていない 本棚・調べた あとで 読める', async () => {
+test('本棚: 本棚の ある マップだけ。同じ 本棚は いつも 同じ 本。物が 入っていない 本棚・調べた 後で 読める', async () => {
   for (const [mid, list] of Object.entries(SHELF_HINTS)) {
     const m = MAPS[mid];
     assert.ok(m, mid);
@@ -93,7 +93,7 @@ test('本棚: 本棚の ある マップだけ。同じ 本棚は いつも 同�
   assert.equal(says().at(-1), shelfHint(bot.s.map, x, y));
 });
 
-test('宝箱の メモ: フィールドの マップごと。ときどき（1/8）', () => {
+test('宝箱の メモ: フィールドの マップごと。時々（1/8）', () => {
   for (const mid of Object.keys(MEMO_HINTS)) assert.ok(MAPS[mid], mid);
   const rng = makeRng(8);
   let n = 0;

@@ -50,10 +50,10 @@ test('すぐ使える 大事な物: menuUse・hourglass の ものだけ。サ�
   }
 });
 
-test('はじめて 手に 入れた 大事な物が 自動で ボタンに なる（2つめ からは かわらない・「なし」に したら そのまま）', () => {
+test('初めて 手に 入れた 大事な物が 自動で ボタンに なる（2つめ からは 変わらない・「なし」に したら そのまま）', () => {
   const c = { keyItems: [], items: [] };
   addItem(c, 'star_dew');
-  assert.equal(c.quickItem, undefined, 'すぐ使えない 物では かわらない');
+  assert.equal(c.quickItem, undefined, 'すぐ使えない 物では 変わらない');
   addItem(c, 'toki_glass');
   assert.equal(c.quickItem, 'toki_glass');
   addItem(c, 'c6s_bookmark');

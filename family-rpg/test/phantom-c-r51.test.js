@@ -57,7 +57,7 @@ function act(b, u, cmd) {
 }
 
 // ───────────── 職業の データ ─────────────
-test('第51回 C3: 4つの 幻の職業（tier 4・きわめる 職業 2つ・技 8つ）', () => {
+test('第51回 C3: 4つの 幻の職業（tier 4・極める 職業 2つ・技 8つ）', () => {
   assert.deepEqual(Object.keys(PHANTOM_JOBS_C), IDS);
   for (const id of IDS) {
     const j = JOBS[id];
@@ -68,7 +68,7 @@ test('第51回 C3: 4つの 幻の職業（tier 4・きわめる 職業 2つ・�
     assert.ok(!j.reqSuper && !j.reqAlt, `${id}: req だけ`);
     // きわめる 職業は ある（天候をあやつる者は W 班。ある ときだけ しらべる）
     for (const r of j.req) if (r !== 'tenkou_tsukai' || JOBS[r]) assert.ok(JOBS[r], `${id} req ${r}`);
-    if (JOBS.tenkou_tsukai) assert.equal(JOBS.tenkou_tsukai.tier, 2, '天候をあやつる者は 超級職');
+    if (JOBS.tenkou_tsukai) assert.equal(JOBS.tenkou_tsukai.tier, 2, '天候を操る者は 超級職');
     assert.equal(JOBS.summoner.name, '天地雷鳴士');
     assert.equal(j.learn.length, 8, id);
     assert.deepEqual(j.learn.map(([l]) => l), [1, 2, 3, 5, 6, 7, 8, 10], id);
@@ -139,7 +139,7 @@ test('第51回 C3: 職業ごとの 表（タグ・試練の 言葉・転職の �
     assert.ok(JOB_TAGS[id]?.length >= 2 && JOB_TAGS[id].length <= 4, `${id} タグ`);
     assert.equal(JOBS[id].tags, JOB_TAGS[id]);
     assert.ok(TRIAL_WORDS[id] && TRIAL_WORDS[id].length <= 32, `${id} 試練`);
-    assert.ok(JOB_SAY[id], `${id} ひとこと`);
+    assert.ok(JOB_SAY[id], `${id} 一言`);
     assert.ok(JOB_HINTS[id], `${id} うわさ`);
     assert.ok(Object.values(VEHICLES).some((v) => v.jobs?.includes(id)), `${id} 乗り物`);
     const hira = Object.entries(ABILITIES).filter(([k, a]) => a.hirameki && a.job === id).map(([k]) => k);
@@ -227,7 +227,7 @@ test('第51回 C3: 装備つくりかえ は 仲間 1人に 1つ、新しい 装
 });
 
 // ───────────── 観客（夢のスタジアム鉄道） ─────────────
-test('第51回 C3: 観客が ふえるほど 技が 強い・看板の 技で 使いきる', () => {
+test('第51回 C3: 観客が 増えるほど 技が 強い・看板の 技で 使いきる', () => {
   const b = setup(['dream_stadium']);
   const me = b.allies[0];
   act(b, me, { type: 'ability', id: 'ds_manin' });
@@ -289,7 +289,7 @@ test('第51回 C3: 天気の しくみ（setWeather・weatherMult・WEATHER_KIND
   assert.equal(nextWeather(b, { side: 'ally' }), 'sun');
 });
 
-test('第51回 C3: 戦いの 中の 天気（技で かわる・ダメージと 回復に きく・のこりが へる・画面に つたえる）', () => {
+test('第51回 C3: 戦いの 中の 天気（技で 変わる・ダメージと 回復に きく・残りが へる・画面に 伝える）', () => {
   const b = setup(['weather_god', 'priest']);
   const [me, mate] = b.allies;
   const foe = b.enemies[0];

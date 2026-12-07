@@ -84,8 +84,8 @@ async function deskUI(game, info) {
   const ct = new SgCounter(game, { title: 'すごろく場', keeper: 'すごろく場の受付', icon: boardIconURL('casino'), purse: 'coins' });
   const t = info.tier || { tier: 0, clears: 0, left: 3 };
   const next = (info.boards || []).find((b) => !b.open);
-  const note = next ? `\n（宝の地図をあと${next.left}こクリアすると「${next.name}」があらわれます）` : '';
-  let line = `いらっしゃいませ！すごろく場へようこそ。\nすごろく券で、さいころのすごろくがあそべます。${note}`;
+  const note = next ? `\n（宝の地図をあと${next.left}こクリアすると「${next.name}」が現れます）` : '';
+  let line = `いらっしゃいませ！すごろく場へようこそ。\nすごろく券で、さいころのすごろくが遊べます。${note}`;
   // 負けて おわった（戦いの あと）: さいごの けっか
   if (info.last && info.last.reason === 'lose') {
     for (const a of info.last.after || []) {
@@ -105,7 +105,7 @@ async function deskUI(game, info) {
     const cmd = await ct.pick([
       { label: 'すごろくであそぶ', value: 'play' },
       { label: 'すごろく券を買う', value: 'buy' },
-      { label: 'あそび方を聞く', value: 'help' },
+      { label: '遊び方を聞く', value: 'help' },
       { label: 'やめる', value: 'exit' },
     ], { back: null });
     if (ct.closed || !cmd || cmd.value === 'exit') break;
@@ -132,7 +132,7 @@ async function deskUI(game, info) {
     const b = pick.b;
     if (!b.open) {
       game.audio.sfx('buzz');
-      await ct.say(`「${b.name}」は、宝の地図をあと${b.left}こクリアすると、あそべるようになります。\n宝探しのダイゴさんのところへ行ってみては？`);
+      await ct.say(`「${b.name}」は、宝の地図をあと${b.left}こクリアすると、遊べるようになります。\n宝探しのダイゴさんのところへ行ってみては？`);
       await ct.tap(2600);
       line = 'ほかに何かご用はありますか？';
       continue;
@@ -174,7 +174,7 @@ async function deskUI(game, info) {
 
 function boardInfo(b) {
   const B = BOARD_BY_ID[b.id];
-  const lines = [b.desc, `さいころ: ${b.rolls}回 ／ すごろく券: ${b.tickets}まい`, b.open ? `ゴールした回数: ${b.clears}回` : `宝の地図をあと${b.left}こクリアすると、あそべる`];
+  const lines = [b.desc, `さいころ: ${b.rolls}回 ／ すごろく券: ${b.tickets}まい`, b.open ? `ゴールした回数: ${b.clears}回` : `宝の地図をあと${b.left}こクリアすると、遊べる`];
   if (B?.goal?.first && !b.clears && b.open) lines.push(`初めてゴールすると「${ITEMS[B.goal.first]?.name}」ももらえる！`);
   if (B?.bosses?.length) lines.push(`ボス: ${B.bosses.map((x) => x.name).join('・')}`);
   return helpBox(lines);
@@ -183,11 +183,11 @@ function boardInfo(b) {
 async function howTo(ct) {
   const lines = [
     'すごろくは、さいころをふって、自分のこまを進めるあそびです。\nゴールにつくと、大きな景品がもらえます！',
-    'さいころをふれる回数には、かぎりがあります。\nなくなると、そこでおしまい。それまでに手に入れた物は持って帰れます。',
+    'さいころをふれる回数には、限りがあります。\nなくなると、そこでおしまい。それまでに手に入れた物は持って帰れます。',
     'マスには、ゴールド・道具・宿屋・わな・前へ／後ろへ・？？？などがあります。\n？？？は、止まった時のおたのしみ！',
-    '宝の地図をたくさんクリアすると、大きなすごろくがあらわれます。\n分かれ道・戦い・ワープ・スイッチ・ボス・宝部屋・お店…\n上のすごろくほど、しかけもいっぱい！',
-    'ボーナスチャンス・ルーレット・宝探し・すごろく商人・\n魔物のおみやげ・家族の応援・落とし穴の下の地下の道…\nたのしいマスもたくさん！ゴールの景品もすごいですよ。',
-    'うごいているときに画面をタップするか、Aボタンをおすと、\nはやおくりできます。',
+    '宝の地図をたくさんクリアすると、大きなすごろくが現れます。\n分かれ道・戦い・ワープ・スイッチ・ボス・宝部屋・お店…\n上のすごろくほど、しかけもいっぱい！',
+    'ボーナスチャンス・ルーレット・宝探し・すごろく商人・\n魔物のお土産・家族の応援・落とし穴の下の地下の道…\n楽しいマスもたくさん！ゴールの景品もすごいですよ。',
+    'うごいているときに画面をタップするか、Aボタンをおすと、\nはや送りできます。',
     '戦いのマスでは、本当に魔物と戦います。\n負けるとすごろくは終わりですが、お金はへりません。',
   ];
   for (const l of lines) {
@@ -546,7 +546,7 @@ function boardScreen(game, info) {
       renderHud();
       renderControls();
       if (run?.pending) promptPending(true);
-      else if (run && !summary) setMsg(`のこり${run.rolls}回。\nさいころをふろう！`);
+      else if (run && !summary) setMsg(`残り${run.rolls}回。\nさいころをふろう！`);
     };
 
     // fresh … いま 止まった（戦いの ひかり）
@@ -561,7 +561,7 @@ function boardScreen(game, info) {
       else if (p.kind === 'vault') setMsg('宝部屋！\n3つの宝箱から、1つだけ選んで開けよう。');
       else if (p.kind === 'hunt') setMsg('宝探し！\nお宝が入っているのは、どの箱かな？');
       else if (p.kind === 'shop') setMsg(p.sale ? 'すごろく商人！\nどれでも半額。ゴールドで買える。' : 'お店のマス！\nすごろくの中だけの品。ゴールドで買える。');
-      else if (p.kind === 'battle') setMsg(p.name ? `${p.name}が立ちはだかる！` : `${(p.mons || []).map((sp) => MONSTERS[sp]?.name).filter(Boolean).join('と')}があらわれた！`);
+      else if (p.kind === 'battle') setMsg(p.name ? `${p.name}が立ちはだかる！` : `${(p.mons || []).map((sp) => MONSTERS[sp]?.name).filter(Boolean).join('と')}が現れた！`);
     };
 
     const roll = (die, n) => {
@@ -576,7 +576,7 @@ function boardScreen(game, info) {
       if (busy) return;
       controls.innerHTML = '';
       setMsg('すごろくをやめますか？\n（今までに手に入れた物は持って帰れる。すごろく券はもどらない）');
-      controls.append(btn('やめる', () => act({ action: 'sgQuit' }), 'sg-opt'), btn('つづける', () => { renderControls(); setMsg('さいころをふろう！'); }, 'primary'));
+      controls.append(btn('やめる', () => act({ action: 'sgQuit' }), 'sg-opt'), btn('続ける', () => { renderControls(); setMsg('さいころをふろう！'); }, 'primary'));
       refreshNav();
     };
     const fight = async () => {
@@ -594,7 +594,7 @@ function boardScreen(game, info) {
       extra.innerHTML = '';
       const L = [];
       const why = { goal: 'ゴール！', rolls: 'さいころがなくなった', lose: '力尽きた', quit: 'とちゅうでやめた' }[s.reason] || '';
-      L.push(el('div', { class: 'gold sg-sumhead', text: `けっか: ${why}` }));
+      L.push(el('div', { class: 'gold sg-sumhead', text: `結果: ${why}` }));
       L.push(el('div', { text: `ゴールド +${fmt(s.gold)}G${s.coins ? `／コイン +${fmt(s.coins)}枚` : ''}` }));
       for (const [id, n] of s.got || []) L.push(el('div', { class: s.prizes?.includes(id) ? 'gold' : '', text: `${ITEMS[id]?.name || id}${n > 1 ? ` ×${n}` : ''}` }));
       extra.append(el('div', { class: 'sg-sum scroll' }, ...L));
@@ -646,14 +646,14 @@ function boardScreen(game, info) {
       const startOps = info.startOps || [];
       info.startOps = null;
       if (startOps.length) await playOps(startOps);
-      else if (!after.length) await say(run.turn ? `${B.name}の続きから！\nのこり${run.rolls}回。` : `${B.name}、スタート！`, 1600);
+      else if (!after.length) await say(run.turn ? `${B.name}の続きから！\n残り${run.rolls}回。` : `${B.name}、スタート！`, 1600);
       for (const a of after) await say(a);
       busy = false;
       sh.lock(false);
       renderHud();
       renderControls();
       if (run?.pending) promptPending();
-      else setMsg(`のこり${run.rolls}回。\nさいころをふろう！`);
+      else setMsg(`残り${run.rolls}回。\nさいころをふろう！`);
     })();
   });
 }

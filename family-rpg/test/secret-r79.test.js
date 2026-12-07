@@ -96,7 +96,7 @@ function floorCheck(m) {
 }
 
 // ───────────── 1. リレミト・みちびきの糸 ─────────────
-test('リレミト: 秘密のダンジョンの 階から 入口の 広間へ。記録・お金は のこる。挑戦は おわり。MPは へる', async () => {
+test('リレミト: 秘密のダンジョンの 階から 入口の 広間へ。記録・お金は 残る。挑戦は 終わり。MPは へる', async () => {
   const { world, bot, c } = await hero(79);
   c.gold = 1234;
   await enter(bot);
@@ -123,7 +123,7 @@ test('リレミト: 秘密のダンジョンの 階から 入口の 広間へ。
   assert.equal(c.mp, 50 - cost);
   assert.equal(c.gold, 1234, 'お金は そのまま');
   assert.equal(c.sd.run, undefined, 'ちょうせんは おわり');
-  assert.deepEqual({ best: c.sd.best, got: c.sd.got, save: c.sd.save, tries: c.sd.tries, at: c.sd.at }, before, '記録は のこる');
+  assert.deepEqual({ best: c.sd.best, got: c.sd.got, save: c.sd.save, tries: c.sd.tries, at: c.sd.at }, before, '記録は 残る');
   assert.match(r.text, /今回は地下7階まで。最高は地下7階/);
   void from;
   // 入口から また 始められる（記録した 階も 選べる）
@@ -140,7 +140,7 @@ test('リレミト: 秘密のダンジョンの 階から 入口の 広間へ。
   void world;
 });
 
-test('みちびきの糸: リレミトと おなじ（入口の 広間へ。糸は 1つ へる）。帰り道の羽・ルーラは 使えない（へらない）', async () => {
+test('導きの糸: リレミトと おなじ（入口の 広間へ。糸は 1つ へる）。帰り道の羽・ルーラは 使えない（へらない）', async () => {
   const { bot, c } = await hero(80);
   await enter(bot);
   await goDown(bot);
@@ -154,7 +154,7 @@ test('みちびきの糸: リレミトと おなじ（入口の 広間へ。糸�
   assert.equal(r.ok, false);
   assert.equal(sdFloorOf(bot.map), 2);
   assert.equal(itemCount(c, 'return_wing'), 1);
-  assert.match(r.text, /リレミトかみちびきの糸/);
+  assert.match(r.text, /リレミトか導きの糸/);
   // ルーラ
   const rura = Object.keys(ABILITIES).find((id) => ABILITIES[id].effect?.type === 'warp' && ABILITIES[id].field);
   c.abilities = [...new Set([...(c.abilities || []), rura])];
@@ -188,7 +188,7 @@ test('みちびきの糸: リレミトと おなじ（入口の 広間へ。糸�
   bot.s.busy = null;
 });
 
-test('家族の パーティー: リレミトで おなじ 階に いる 家族も みんな 入口へ（全滅と おなじ あつかい。記録は みんな のこる）。戦い中の 家族は のこる', { timeout: 60000 }, async () => {
+test('家族の パーティー: リレミトで おなじ 階に いる 家族も みんな 入口へ（全滅と おなじ あつかい。記録は みんな 残る）。戦い中の 家族は 残る', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(81), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');
@@ -225,7 +225,7 @@ test('家族の パーティー: リレミトで おなじ 階に いる 家族�
   assert.ok(r.ok, r.text);
   assert.equal(Y.map, SD_GATE);
   assert.equal(P.map, SD_GATE, 'パパも いっしょ');
-  assert.equal(K.map, here, '戦い中の ケンは のこる');
+  assert.equal(K.map, here, '戦い中の ケンは 残る');
   assert.ok(toasts(papa, from).some((t) => t.includes('ユイのリレミトで')));
   for (const s of [P, Y]) {
     assert.equal(s.char.sd.best, 2);
@@ -235,7 +235,7 @@ test('家族の パーティー: リレミトで おなじ 階に いる 家族�
   K.busy = null;
 });
 
-test('説明の 文: 案内人・上り階段・リレミトと 糸の せつめいが 新しい きまり', async () => {
+test('説明の 文: 案内人・上り階段・リレミトと 糸の せつめいが 新しい 決まり', async () => {
   const { bot } = await hero(82);
   await place(bot, SD_GATE, 14.5, 4.5);
   answers(bot, [1]);
@@ -243,16 +243,16 @@ test('説明の 文: 案内人・上り階段・リレミトと 糸の せつめ
   bot.talk('sd_guide');
   await bot.settle();
   const said = sayTexts(bot, from).join('\n');
-  assert.match(said, /リレミトかみちびきの糸を使えば、この入口へもどってこられる/);
+  assert.match(said, /リレミトか導きの糸を使えば、この入口へもどってこられる/);
   assert.match(said, /帰り道の羽とルーラは使えん/);
   assert.ok(!said.includes('リレミトも使えん'));
   const up = SCRIPTS.sd_up()[0][2];
-  assert.match(up, /リレミトかみちびきの糸/);
+  assert.match(up, /リレミトか導きの糸/);
   assert.match(ABILITIES.riremito.desc, /秘密のダンジョンでは、入口へもどる/);
 });
 
 // ───────────── 2. 階の テーマ ─────────────
-test('テーマの 表: 12こ 以上。だれにでも 出る テーマと、行った ダンジョンの テーマ。ビットは かさならない', () => {
+test('テーマの 表: 12こ 以上。だれにでも 出る テーマと、行った ダンジョンの テーマ。ビットは 重ならない', () => {
   assert.ok(SD_THEMES.length >= 12, `${SD_THEMES.length}`);
   const gated = SD_THEMES.filter((t) => t.need);
   assert.ok(gated.length >= 12);
@@ -296,7 +296,7 @@ test('seed に テーマの しるし: 入れて 取り出せる。前の 版の
   assert.ok(hit < 60, `${hit}`);
 });
 
-test('階の テーマ: 階の 番号で きまる（挑戦が かわっても・家族で おなじ）。2階 続かない', async () => {
+test('階の テーマ: 階の 番号で 決まる（挑戦が 変わっても・家族で おなじ）。2階 続かない', async () => {
   const masks = [0, SD_THEME_ALL, 0b1, 0b1000000001, 0b1010101010101];
   for (const mask of masks) {
     const list = sdThemesFor(mask);
@@ -327,7 +327,7 @@ test('階の テーマ: 階の 番号で きまる（挑戦が かわっても�
     assert.equal(x.sd.theme, z.sd.theme, `${f}階: おなじ テーマ`);
     if ([...x.tiles].join() !== [...z.tiles].join()) differ++;
   }
-  assert.ok(differ >= 8, `形は 挑戦ごとに かわる（${differ}）`);
+  assert.ok(differ >= 8, `形は 挑戦ごとに 変わる（${differ}）`);
 });
 
 test('ネタバレを さける: 行った ことの ない ダンジョンの テーマは 出ない（一人・家族）', { timeout: 60000 }, async () => {
@@ -359,7 +359,7 @@ test('ネタバレを さける: 行った ことの ない ダンジョンの �
   void world;
 });
 
-test('ネタバレを さける（家族）: いっしょに 入る みんなが 行った ことの ある テーマだけ', { timeout: 60000 }, async () => {
+test('ネタバレを さける（家族）: 一緒に 入る みんなが 行った ことの ある テーマだけ', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(84), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');
@@ -419,7 +419,7 @@ test('どの 階も: 着いた 所から 下り階段へ 行ける（氷・流�
       for (const wp of m.warps) assert.equal(wp.to.map, m.id);
     }
   }
-  assert.equal(themes.size, SD_THEMES.length, `ぜんぶの テーマを たしかめた（${[...themes].join(',')}）`);
+  assert.equal(themes.size, SD_THEMES.length, `全部の テーマを 確かめた（${[...themes].join(',')}）`);
 });
 
 test('どの テーマも: 広さ 4つ × 30の 形で 行ける（形の 作り方 全部）', { timeout: 300000 }, () => {
@@ -442,7 +442,7 @@ test('どの テーマも: 広さ 4つ × 30の 形で 行ける（形の 作り
   }
 });
 
-test('しかけの きまり（sdReach）: 氷は すべる・流れる ゆかは 運ぶ・落とし穴は とぶ・止まって 出られない 所は だめ', () => {
+test('しかけの 決まり（sdReach）: 氷は すべる・流れる ゆかは 運ぶ・落とし穴は 飛ぶ・止まって 出られない 所は だめ', () => {
   const W = T.CAVE_WALL, F = T.CAVE_FLOOR, I = T.ICE, E = T.WIND_E;
   const grid = (rows) => {
     const h = rows.length, w = rows[0].length;
@@ -465,10 +465,10 @@ test('しかけの きまり（sdReach）: 氷は すべる・流れる ゆか�
   // 落とし穴: とび先へ
   g = grid(['#####', '#.O.#', '#####']);
   r = sdReach(g.w, g.h, g.t, { start: 1 * g.w + 1, goal: 1 * g.w + 3, warpTo: new Map([[1 * g.w + 2, 1 * g.w + 1]]) });
-  assert.equal(r.goal, false, '穴を こえられない');
+  assert.equal(r.goal, false, '穴を 越えられない');
 });
 
-test('テーマの しかけ: にせものの 階段・宝箱（当たりは 階段の むき・中みは なし）・休憩中の 魔物・まよいの職人', { timeout: 60000 }, async () => {
+test('テーマの しかけ: にせものの 階段・宝箱（当たりは 階段の むき・中みは なし）・休憩中の 魔物・迷いの職人', { timeout: 60000 }, async () => {
   const { bot, c } = await hero(85);
   // 階段だらけ・宝箱だらけ・休けい中・作りかけ の 階を さがす（mask 0）
   const find = (id) => {
@@ -513,8 +513,8 @@ test('テーマの しかけ: にせものの 階段・宝箱（当たりは 階
     assert.match(t, /宝箱を開けた/);
     if (n.script === 'sd_box_hit') assert.match(t, /下り階段は、(北|南|東|西|すぐ近く)/);
   }
-  assert.equal(c.gold, gold, 'お金は ふえない');
-  assert.equal(JSON.stringify(c.items || c.inventory || {}), items, '道具は ふえない');
+  assert.equal(c.gold, gold, 'お金は 増えない');
+  assert.equal(JSON.stringify(c.items || c.inventory || {}), items, '道具は 増えない');
   assert.equal(sdDirText(5, -5), '北東');
   assert.equal(sdDirText(-5, 0), '西');
   // 休けい中の 魔物（話しても 戦いに ならない）
@@ -522,7 +522,7 @@ test('テーマの しかけ: にせものの 階段・宝箱（当たりは 階
   assert.ok(tea);
   const mon = tea.npcs.find((n) => n.script === 'sd_tea');
   assert.ok(mon.sprite.startsWith('mon:'));
-  assert.equal(tea.zoneAt(mon.x, mon.y), 'safe:sd', '休憩の へやは 魔物が 出ない');
+  assert.equal(tea.zoneAt(mon.x, mon.y), 'safe:sd', '休憩の 部屋は 魔物が 出ない');
   await place(bot, tea.id, mon.x + 0.5, mon.y + 1.5);
   from = bot.msgs.length;
   bot.talk(mon.id);
@@ -557,7 +557,7 @@ test('着いた ときの 知らせに テーマの 名前', async () => {
 });
 
 // ───────────── 4. ごほうび・魔物は 前と おなじ ─────────────
-test('ごほうび・魔物・番人は かわらない（見た目と 形と せりふだけ）', () => {
+test('ごほうび・魔物・番人は 変わらない（見た目と 形と せりふだけ）', () => {
   for (let f = 1; f <= 120; f++) {
     const old = MAPS[sdFloorId(f)];
     for (const seed of [packSdSeed(5, SD_THEME_ALL), packSdSeed(77, 0)]) {
@@ -575,7 +575,7 @@ test('ごほうび・魔物・番人は かわらない（見た目と 形と �
       assert.deepEqual(Object.keys(m.spawnCounts), [sdZone(f)]);
       assert.ok(Object.values(m.spawnCounts)[0] >= 4);
       // しらべると 道具が 出る タイル（つぼ・たる など）は 置かない
-      for (const v of m.tiles) assert.ok(!TILE_INFO[v]?.search, `${f}階: しらべる タイル`);
+      for (const v of m.tiles) assert.ok(!TILE_INFO[v]?.search, `${f}階: 調べる タイル`);
       // 休けい中の 魔物は その 階に 出る 魔物
       const sps = new Set((ENCOUNTER_TABLES[ensureSdTable(f)] || []).flatMap((e) => e.group.map((g) => g[0])));
       for (const n of m.npcs) if (n.sprite.startsWith('mon:')) assert.ok(sps.has(n.sprite.slice(4)), `${f}階: ${n.sprite}`);
@@ -588,7 +588,7 @@ test('ごほうび・魔物・番人は かわらない（見た目と 形と �
 });
 
 // ───────────── 5. メニューから 糸を 使う（第79回の あと）─────────────
-test('メニューの 糸: もどれた 時は メニューを とじる（リレミトと おなじ）。もどれない 所では 開いた まま', async () => {
+test('メニューの 糸: もどれた 時は メニューを 閉じる（リレミトと おなじ）。もどれない 所では 開いた まま', async () => {
   const fs = await import('node:fs');
   const src = fs.readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
   const at = src.indexOf("it.effect.type === 'exit'");
@@ -596,7 +596,7 @@ test('メニューの 糸: もどれた 時は メニューを とじる（リ�
   const block = src.slice(at, src.indexOf('} else if', at + 10));
   assert.match(block, /const r = await this\.menuCall\(\{ t: 'menu', action: 'useItem', id: entry\.value \}\);/);
   assert.match(block, /if \(r\?\.ok\) return this\.close\(\);/);
-  assert.ok(!block.includes('!m.noEscape'),'秘密のダンジョン（noEscape）でも サーバーの 返事で きめる');
+  assert.ok(!block.includes('!m.noEscape'),'秘密のダンジョン（noEscape）でも サーバーの 返事で 決める');
   // サーバーの 返事: ひみつのダンジョン・ふつうの 洞窟は ok（とじる）、ピラミッド・フィールドは だめ（開いた まま。糸も へらない）
   const { world, bot, c } = await hero(87);
   addItem(c, ESCAPE_ITEM, 5);
@@ -607,7 +607,7 @@ test('メニューの 糸: もどれた 時は メニューを とじる（リ�
   assert.equal(bot.s.map, SD_GATE);
   world.placeSession(bot.s, 'cave_b1', 5.5, 5.5, 'down', true);
   r = use();
-  assert.equal(r.ok, true, 'ふつうの 洞窟');
+  assert.equal(r.ok, true, '普通の 洞窟');
   assert.notEqual(bot.s.map, 'cave_b1');
   for (const id of ['pyramid1', 'overworld']) {
     world.placeSession(bot.s, id, 5.5, 5.5, 'down', true);

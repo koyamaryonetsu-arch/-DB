@@ -26,7 +26,7 @@ function life(steps) {
   return b;
 }
 
-test('数える: たおれた 人・生き返った 回数（ゲストは 数えない）', () => {
+test('数える: 倒れた 人・生き返った 回数（ゲストは 数えない）', () => {
   const b = life([
     [['a', 'player'], ['b', 'player'], ['g', 'guest']],
     [['a', 'player', false], ['b', 'player'], ['g', 'guest', false]],
@@ -36,12 +36,12 @@ test('数える: たおれた 人・生き返った 回数（ゲストは 数え
   assert.equal(b.c9life.revives, 1);
 });
 
-test('一言 ③: 生き返らせた 回数 0・たおれた 人 2人 以上 の 時だけ（2つまで）', () => {
+test('一言 ③: 生き返らせた 回数 0・倒れた 人 2人 以上 の 時だけ（2つまで）', () => {
   const P4 = [A('a'), A('b'), A('c'), A('d')];
   const dead2 = life([[['a', 'player', false], ['b', 'player', false], ['c', 'player'], ['d', 'player']]]);
   assert.equal(partyNote('c9b_king', P4, dead2), PARTY_NOTE.revive, '4人・だれも 生き返らせて いない');
   const dead1 = life([[['a', 'player', false], ['b', 'player'], ['c', 'player'], ['d', 'player']]]);
-  assert.equal(partyNote('c9b_king', P4, dead1), '', 'たおれたのは 1人');
+  assert.equal(partyNote('c9b_king', P4, dead1), '', '倒れたのは 1人');
   const revived = life([[['a', 'player', false], ['b', 'player', false]], [['a', 'player'], ['b', 'player', false]]]);
   assert.equal(partyNote('c9b_king', P4, revived), '', '1回 生き返らせた');
   // 4人で いどもう と いっしょ（2つまで。行を わけて 1つの ことばに）
@@ -79,7 +79,7 @@ function kingBattle(auto) {
   const enemies = FIXED_ENCOUNTERS[CH9_IDS.king].group.flatMap(([sp, n]) => Array(n).fill(sp));
   return new Battle({ rng: makeRng(1), boss: true, canFlee: false, allies, enemies });
 }
-test('大王: 自動の 仲間が 皿を ねらうのは、人が えらんで いる 時だけ（完全オートでは 使わない）', () => {
+test('大王: 自動の 仲間が 皿を ねらうのは、人が 選んで いる 時だけ（完全オートでは 使わない）', () => {
   const dishHits = (auto) => {
     const b = kingBattle(auto);
     const king = kingOf(b);
@@ -94,6 +94,6 @@ test('大王: 自動の 仲間が 皿を ねらうのは、人が えらんで �
     }
     return n;
   };
-  assert.equal(dishHits(true), 0, '完全オート（人が えらんで いない）');
-  assert.ok(dishHits(false) > 0, '人が えらんで いる（3回に 1回）');
+  assert.equal(dishHits(true), 0, '完全オート（人が 選んで いない）');
+  assert.ok(dishHits(false) > 0, '人が 選んで いる（3回に 1回）');
 });

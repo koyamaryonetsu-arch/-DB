@@ -237,7 +237,7 @@ export const MONSTERS = {
     name: '悪魔の騎士', lv: 17, hp: 180, mp: 20, str: 72, def: 55, agi: 34, exp: 0, gold: 0, breedOnly: true,
     race: 'demon', size: 'm', resist: { dark: 0.5, light: 1.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_darkslash' }],
-    desc: '闇のよろいをまとった騎士。剣のうでが立つ。',
+    desc: '闇のよろいをまとった騎士。剣の腕が立つ。',
   },
   chibi_treant: {
     name: 'ちびトレント', lv: 14, hp: 170, mp: 40, str: 45, def: 50, agi: 16, mag: 30, exp: 0, gold: 0, breedOnly: true,

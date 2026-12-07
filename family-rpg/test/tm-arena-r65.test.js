@@ -36,7 +36,7 @@ const speciesOf = (zone) => [...new Set(ENCOUNTER_TABLES[zone].flatMap((e) => e.
 // ───────────── 宝の地図 ─────────────
 // 第68回 C: 上限 35 → 40・Lv36 から 第7章の 魔物・だん13（test/tiers-r68.test.js）。ここは Lv35 までの きまりを 見る
 // 第74回 C: 上限 40 → 45・Lv41 から 第8章の 魔物・だん14（test/tiers-r74.test.js）
-test('宝の地図: 上限 Lv35（洞窟の 魔物は Lv79 から）。セーブ・ID・洞窟が Lv35 まで つかえる', () => {
+test('宝の地図: 上限 Lv35（洞窟の 魔物は Lv79 から）。セーブ・ID・洞窟が Lv35 まで 使える', () => {
   assert.equal(TM_LV_MAX, 50); // 第80回 C: 45 → 50
   assert.equal(TM_DEEP_FROM, 26);
   assert.ok(enemyLvOf(35, 1) >= 79);
@@ -76,7 +76,7 @@ test('洞窟の 魔物: Lv26〜35 は その レベルに 合う 第5章〜第7�
     for (const sp of deep) {
       const m = MONSTERS[sp];
       assert.ok(m, `${th}: ${sp}`);
-      assert.ok(!m.boss && !m.tmBoss && !m.breedOnly && !m.rare && !sp.startsWith('tm_') && !sp.startsWith('ar_'), `${th}: ${sp} は ふつうの 魔物`);
+      assert.ok(!m.boss && !m.tmBoss && !m.breedOnly && !m.rare && !sp.startsWith('tm_') && !sp.startsWith('ar_'), `${th}: ${sp} は 普通の 魔物`);
       assert.ok(m.lv >= 40, `${th}: ${sp}（Lv${m.lv}）は 第5章から`);
       assert.ok(normal.has(sp), `${th}: ${sp} は 物語の 場所に 出る 魔物`);
       for (const a of m.actions || []) if (a.id !== 'attack') assert.ok(ABILITIES[a.id], `${sp}: ${a.id}`);
@@ -171,7 +171,7 @@ test('宝箱の 装備: Lv26 から ランク10の ★5（3だん）。強さは
   }
 });
 
-test('宝箱の レア装備の 出やすさは Lv25 の まま（第64回 ⑥d の へらしかたを まもる）', () => {
+test('宝箱の レア装備の 出やすさは Lv25 の まま（第64回 ⑥d の 減らしかたを 守る）', () => {
   assert.equal(TM_RARE_LV_CAP, 25);
   assert.equal(luckyShoesRate(35, 'bossA'), luckyShoesRate(25, 'bossA'));
   assert.equal(luckyShoesRate(35, 'normal'), luckyShoesRate(25, 'normal'));
@@ -216,7 +216,7 @@ test('闘技場: 伝説の部 ランク9（第6章クリア・Lv66）と ラン�
         const m = MONSTERS[sp];
         assert.ok(m, `${enc}: ${sp}`);
         for (const a of m.actions) if (a.id !== 'attack') assert.ok(ABILITIES[a.id], `${sp}: ${a.id}`);
-        if (i < 2) assert.ok(!m.boss && !m.breedOnly, `${enc}: ${sp} は ふつうの 魔物`);
+        if (i < 2) assert.ok(!m.boss && !m.breedOnly, `${enc}: ${sp} は 普通の 魔物`);
       }
       // 1・2戦目は 今 ある 魔物を ランクの レベルに（enemyLv）・3戦目は 王者
       if (i < 2) assert.ok(Math.abs(e.enemyLv - R.lv) <= 2, `${enc}: Lv${e.enemyLv}`);
@@ -277,7 +277,7 @@ test('闘技場の ごほうび: ランクごとに 強い アクセサリー 1�
   assert.ok(lines.includes('星のかけらを8個'), lines);
   assert.equal(Object.keys(c.medalSpots).length, rankInfo(10).first.medals);
   clearRewards(run, 10);
-  assert.equal(itemCount(c, 'ar_star_king_brooch'), 1, 'はじめての 品は 1回だけ');
+  assert.equal(itemCount(c, 'ar_star_king_brooch'), 1, '初めての 品は 1回だけ');
   assert.equal(c.gold, rankInfo(10).repeatGold);
 });
 

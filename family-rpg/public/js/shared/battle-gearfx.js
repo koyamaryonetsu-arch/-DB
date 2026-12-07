@@ -121,7 +121,7 @@ export function gearUseCheck(b, c, id) {
   const once = onceBlock(u); // 第88回: 1つの 戦いで その 品 1回
   if (once) return { ok: false, reason: once };
   const a = ABILITIES[useAbilityOf(b, c, u)]; // G9班: 天候棒は 天気で かわる
-  if (b.noSpells && (a.kind === 'spell' || a.spellLike)) return { ok: false, reason: '呪文の力がすいこまれる' };
+  if (b.noSpells && (a.kind === 'spell' || a.spellLike)) return { ok: false, reason: '呪文の力が吸い込まれる' };
   return { ok: true };
 }
 export function gearUse(b, c, cmd, ev) {
@@ -153,7 +153,7 @@ export function gearUse(b, c, cmd, ev) {
   const sub = { type: 'ability', id: abId, target };
   const targets = b.targetsFor(c, a, sub);
   // 第88回 G18班: 技に useSay（使った 時の ことば）が あれば、それを 出す（おしり探ていの スーツ）
-  ev.lines.push(...(a.useSay ? a.useSay.replace(/\{a\}/g, c.name).split('\n') : [`${a.name}の力が、はなたれた！`]));
+  ev.lines.push(...(a.useSay ? a.useSay.replace(/\{a\}/g, c.name).split('\n') : [`${a.name}の力が、放たれた！`]));
   b.applyAbility(c, a, sub, ev, 1, targets);
   useHpCost(c, u, ev); // 第88回 G2班: 使うと HPが 少し へる 品（雷神）
   r88AfterUse(b, c, a, ev); // 第88回 G13班: スーパースター

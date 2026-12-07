@@ -5,7 +5,7 @@ export const SD_POTIONS = {
   sd_deep_water: {
     name: '地底の泉の水', type: 'use', price: 1200, target: 'ally', battle: true, field: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [400, 450], fixed: true }, { type: 'mpHeal', base: [80, 90] }] },
-    desc: '秘密のダンジョンのおくでくんだ水。1人のHPを400ほど、MPを80ほど回復する。',
+    desc: '秘密のダンジョンの奥でくんだ水。1人のHPを400ほど、MPを80ほど回復する。',
   },
   sd_star_water: {
     name: '星くずの聖水', type: 'use', price: 1500, target: 'ally', battle: true, field: true,
@@ -20,7 +20,7 @@ export const SD_POTIONS = {
   sd_phoenix: {
     name: '不死鳥の羽', type: 'use', price: 2500, target: 'deadAlly', battle: true, field: true,
     effect: { type: 'revive', hpRatio: 1 },
-    desc: '不死鳥がのこした金色の羽。死んでしまった仲間を、HPまんたんで生き返らせる。',
+    desc: '不死鳥が残した金色の羽。死んでしまった仲間を、HPまんたんで生き返らせる。',
   },
 };
 export const SD_POTION_KANA = {

@@ -13,7 +13,7 @@ import { targetText } from './ui/info.js';
 import { playDualCutin, playDualFinale, cutMs, dualFxOf, addDualCss } from './render/dualfx.js';
 import { BW, BH } from './render/battlefx.js';
 
-const SECRET = '効果は？？？（一度使うとわかる）';
+const SECRET = '効果は？？？（一度使うと分かる）';
 // その くみあわせ（o.who … 出す 人の id）むけの 合体技
 const techOf = (v, o) => dualFor(o.id, (o.who || [o.partner]).map((id) => v.c.get(id)));
 const sizeLabel = (n) => `${n}人技`;
@@ -45,7 +45,7 @@ export function dualInfo(v, o, more = 0) {
   const desc = dualKnown(v.game.me, o.id) ? t.desc : SECRET;
   // 第87回 D班: 1度だけの 合体技（ミナデイン）を もう 出した: わけを 先に
   if (v.dualUsed?.has(o.id)) return `【${dualOnceReason(o.id)}】\n${dualNeedLabel(o.id)}：${dualNeedText(o.id, true, v.myActor)}　MP ${o.mp.join('＋')}\n${desc}`;
-  return `【${tags}】${o.partnerName}といっしょに${when}${others}\n${dualNeedLabel(o.id)}：${dualNeedText(o.id, true, v.myActor)}　MP ${o.mp.join('＋')}\n${desc}`;
+  return `【${tags}】${o.partnerName}と一緒に${when}${others}\n${dualNeedLabel(o.id)}：${dualNeedText(o.id, true, v.myActor)}　MP ${o.mp.join('＋')}\n${desc}`;
 }
 
 // 合体技の 一覧（コマンド → 合体技）。行は 技の 名前だけ（大きく）。おなじ 技を 出せる 仲間の くみあわせが いくつか ある ときは、
@@ -86,7 +86,7 @@ export function dualMenu(v, opts) {
     const t = techOf(v, list[0]);
     v.showMenu(list.map((o) => ({ label: `${o.partnerName}${o.now ? '' : '（よやく）'}`, value: o, right: `${o.mp[0]}` })),
       (x) => fire(x.value), () => dualMenu(v, myDualOptions(v, v.myActor)), `「${t.name}」をだれと出す？`, (x) => { if (x) v.info(dualInfo(v, x.value)); });
-  }, () => v.openCommand(), '合体技（いっしょに出す人の番を使う）', (it) => {
+  }, () => v.openCommand(), '合体技（一緒に出す人の番を使う）', (it) => {
     if (!it) return;
     v.info(dualInfo(v, it.value[0], it.value.length - 1));
   });
@@ -106,7 +106,7 @@ export function waitText(v, a) {
     const t = dualFor(a.waitDual.id, [a, ...(a.waitDual.partners || [a.waitDual.partner]).map((id) => v.c.get(id))]);
     const names = (a.waitDual.partners || [a.waitDual.partner]).map((id) => v.c.get(id)?.name || '仲間').join('・');
     // ダメージで 力あわせが みだれた（自分の ゲージを ためなおしている）
-    if ((a.atb ?? 100) < 99.9) return `力あわせがみだれた！自分と${names}のゲージがたまったら「${t?.name || '合体技'}」を出す…`;
+    if ((a.atb ?? 100) < 99.9) return `力あわせが乱れた！自分と${names}のゲージがたまったら「${t?.name || '合体技'}」を出す…`;
     return `${names}のゲージがたまったら「${t?.name || '合体技'}」を出す。力をためている…`;
   }
   if (a.dualHold) return `${v.c.get(a.dualTarget)?.name || '仲間'}の合体技に参加する。ほかの仲間を待っている…`;
@@ -139,7 +139,7 @@ export function onDualBreak(v, ev) {
     if (!c) continue;
     c.dualHold = false;
     c.atb = Math.min(c.atb ?? 50, 50);
-    v.banner(`${c.name}の力あわせがみだれた！`, 'danger');
+    v.banner(`${c.name}の力あわせが乱れた！`, 'danger');
     if (v.mine.includes(id) && !v.cur) v.renderCmdIdle();
   }
   v.renderStatus();
@@ -166,7 +166,7 @@ export function showInvite(v, ev) {
   const box = el('div', { class: 'win dual-invite' },
     el('div', { class: 'di-t', text: who }),
     el('div', { class: 'di-n', text: `「${t?.name || '合体技'}」` }),
-    n >= 3 && ev.names ? el('div', { class: 'di-d', text: `いっしょに出す人：${ev.names.join('・')}` }) : null,
+    n >= 3 && ev.names ? el('div', { class: 'di-d', text: `一緒に出す人：${ev.names.join('・')}` }) : null,
     el('div', { class: 'di-d', text: t && dualKnown(v.game.me, ev.tech) ? t.desc : SECRET }), bar);
   const answer = (ok) => {
     v.game.net.send({ t: 'battle', actor: ev.to, cmd: { type: 'dualAnswer', invite: ev.invite, ok } });

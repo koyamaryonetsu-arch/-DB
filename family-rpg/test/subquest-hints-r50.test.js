@@ -51,7 +51,7 @@ test('一らん: たのまれごと 全部に 場所・人・一言・地図の 
     assert.ok(q.npc && whereName({ npc: q.npc }), `${q.id}: 地図の 人 ${q.npc}`);
     assert.ok(Array.isArray(q.open) && q.open.length, `${q.id}: open`);
     assert.ok(q.done, `${q.id}: done`);
-    if (!q.auto) assert.ok(q.hint && q.hint.length <= 60, `${q.id}: ひとこと`);
+    if (!q.auto) assert.ok(q.hint && q.hint.length <= 60, `${q.id}: 一言`);
     assert.equal(subQuestHint(q.id), q);
   }
   // お仕事いらい板は 11まい ぜんぶ（職業の 系統つき）
@@ -66,7 +66,7 @@ test('一らん: 一言に ネタばれが ない（ボスの 名前・ごほう
 });
 
 // ───────────── 2. 出る・消える ─────────────
-test('出る: お話の すすみで 困っている人が ふえる', () => {
+test('出る: お話の 進みで 困っている人が 増える', () => {
   assert.deepEqual(availableSubQuests(ch()), []);
   assert.deepEqual(availableSubQuests(null), []);
   assert.deepEqual(ids(availableSubQuests(ch(on('c1_town')))), ['mike', 'jelly', 'wolf', 'ghost']);
@@ -119,7 +119,7 @@ test('文: 「〇〇の、〇〇が困っている」・お仕事いらい板の
 });
 
 // ───────────── 3. 印 ─────────────
-test('印: 知らせた（told）・見た（seen）。今 出ている id だけ のこす', () => {
+test('印: 知らせた（told）・見た（seen）。今 出ている id だけ 残す', () => {
   const c = ch(on('c1_town'));
   assert.ok(hasNewAsk(c));
   assert.deepEqual(ids(newAsks(c, 'told')), ['mike', 'jelly', 'wolf', 'ghost']);
@@ -142,7 +142,7 @@ test('印: 知らせた（told）・見た（seen）。今 出ている id だ�
   assert.deepEqual(c.subAsk.told, ['mike', 'jelly']);
 });
 
-test('セーブ: 古い セーブ（subAsk なし）は そのまま・へんな 形は ととのえる', () => {
+test('セーブ: 古い セーブ（subAsk なし）は そのまま・へんな 形は 整える', () => {
   const old = repairChar({ name: 'ソラ', job: 'warrior', flags: { c1_town: true } }, 'x1');
   assert.equal(old.subAsk, undefined, '古い セーブには 足さない');
   assert.ok(hasNewAsk(old));
@@ -155,7 +155,7 @@ test('セーブ: 古い セーブ（subAsk なし）は そのまま・へんな
   assert.ok(!src('shared/world/transfer.js').includes('subAsk'));
 });
 
-test('サーバー: menu → subAsk で 印が のこる（返事の 知らせは 出さない）', async () => {
+test('サーバー: menu → subAsk で 印が 残る（返事の 知らせは 出さない）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(50), rateLimit: false });
   const bot = new Bot(world, 'ミオ');
   await bot.login();
@@ -169,11 +169,11 @@ test('サーバー: menu → subAsk で 印が のこる（返事の 知らせ�
   bot.send({ t: 'menu', action: 'subAsk', kind: 'seen', ids: ['mike', 'jelly', 'wolf', 'ghost'] });
   assert.ok(!hasNewAsk(c));
   assert.ok(!bot.msgs.slice(before).some((m) => m.t === 'menuRes'), '知らせ（menuRes）は 出さない');
-  assert.ok(bot.msgs.slice(before).some((m) => m.t === 'self' && m.char.subAsk?.seen?.length === 4), '自分の 様子を おくる');
+  assert.ok(bot.msgs.slice(before).some((m) => m.t === 'self' && m.char.subAsk?.seen?.length === 4), '自分の 様子を 送る');
 });
 
 // ───────────── 4. 地図・画面・文字 ─────────────
-test('地図: クエストの 画面で えらんだ 人に 黄色の しるし（受けたら 消える・しるしを けす 設定でも 出る）', () => {
+test('地図: クエストの 画面で 選んだ 人に 黄色の しるし（受けたら 消える・しるしを けす 設定でも 出る）', () => {
   const c = ch(on('c1_town'), { difficulty: { subMarks: false } });
   setAskPin('mike');
   try {
@@ -183,7 +183,7 @@ test('地図: クエストの 画面で えらんだ 人に 黄色の しるし�
     const marks = questMarks(c, mapId);
     const ask = marks.find((m) => m.kind === 'ask');
     assert.ok(ask && !ask.via && ask.label === '女の子のリリ');
-    assert.ok(visibleMarks(c, marks).some((m) => m.kind === 'ask'), '自分で えらんだ しるしは いつも 出す');
+    assert.ok(visibleMarks(c, marks).some((m) => m.kind === 'ask'), '自分で 選んだ しるしは いつも 出す');
     c.flags.q_mike_start = true;
     assert.equal(askPinQuest(c), null);
     assert.ok(!questMarks(c, mapId).some((m) => m.kind === 'ask'));

@@ -53,7 +53,7 @@ const SCARY = /殺|死ね|ころす|ころし|血/;
 // 男女が 入れかわる 話には しない（画面では「水のすがた」「お湯のすがた」だけ）
 const SWAP = /女の子になる|男の子になる|女になる|男になる|女に変身|男に変身|せいべつ/;
 const KANJI = /[一-鿿]/;
-const SCOPE = { enemy: /敵1体/, enemies: /敵全体/, group: /同じ種類の敵/, allies: /仲間全員/, self: /自分|かまえ|すがた/ };
+const SCOPE = { enemy: /敵1体/, enemies: /敵全体/, group: /同じ種類の敵/, allies: /仲間全員/, self: /自分|構え|姿/ };
 const partsOf = (e) => (e.type === 'multi' ? e.parts : [e]);
 const textOk = (s, what) => assert.deepEqual(checkText(s), [], `${what}: ${s}`);
 const master = (c, ...jobs) => { for (const j of jobs) c.jobs[j] = { lv: JOB_MAX_LEVEL, b: 999 }; };
@@ -101,7 +101,7 @@ const foeAct = (b, foe) => {
 };
 
 // ───────────── 職業の 木 ─────────────
-test('第84回 B の 職業: 上級職・超級職・伝説の 3だん（武闘家 ＋ 遊び人から）・ならび・うわさ・文字', () => {
+test('第84回 B の 職業: 上級職・超級職・伝説の 3だん（武闘家 ＋ 遊び人から）・並び・うわさ・文字', () => {
   assert.deepEqual(R84B_JOBS, NEW);
   assert.deepEqual(Object.keys(JOBS_R84B), NEW);
   const orders = [null, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER];
@@ -210,7 +210,7 @@ test('第84回 B の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
   assert.ok(ABILITIES.rm_itadaki.effect.steal > 0);
 });
 
-test('第84回 B の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第84回 B の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -234,10 +234,10 @@ test('第84回 B の 技は 全部 たたかいで 使えて、攻撃技は ダ�
 });
 
 // ───────────── 水の すがた・お湯の すがた ─────────────
-test('第84回 B の すがた: 段で 上がる 量・ほかの 職業に かわった あと・はじめは お湯・キャラに 項目を 足さない', () => {
+test('第84回 B の 姿: 段で 上がる 量・ほかの 職業に 変わった あと・初めは お湯・キャラに 項目を 足さない', () => {
   assert.deepEqual(FORM_ORDER, ['mizu', 'oyu']);
   for (const k of FORM_ORDER) {
-    assert.equal(FORMS[k].name, k === 'mizu' ? '水のすがた' : 'お湯のすがた');
+    assert.equal(FORMS[k].name, k === 'mizu' ? '水の姿' : 'お湯の姿');
     for (const s of [FORMS[k].name, FORMS[k].pour, FORMS[k].desc]) textOk(s, k);
   }
   assert.deepEqual(NEW.map((j) => formPct({ job: j, abilities: [] })), [0.15, 0.2, 0.25]);
@@ -246,17 +246,17 @@ test('第84回 B の すがた: 段で 上がる 量・ほかの 職業に か�
   assert.equal(formPct({ job: 'warrior', abilities: ['ms_mizu'] }), OTHER_PCT);
   assert.equal(OTHER_PCT, 0.15);
   assert.equal(formPct({ job: 'warrior', abilities: ['ms_amaguri'] }), 0);
-  assert.equal(formPct({ job: 'ranma', side: 'enemy', abilities: [] }), 0, '敵は すがたを 持たない');
+  assert.equal(formPct({ job: 'ranma', side: 'enemy', abilities: [] }), 0, '敵は 姿を 持たない');
   const { b, c, me } = setup('ranma');
   assert.equal(START_FORM, 'oyu');
-  assert.equal(formOf(me), 'oyu', 'はじめは お湯の すがた');
+  assert.equal(formOf(me), 'oyu', '初めは お湯の 姿');
   assert.equal(pub(me).r84bForm, 'oyu');
-  assert.equal(formOf(setup('god_hand').me), null, 'すがたを 持たない 人');
+  assert.equal(formOf(setup('god_hand').me), null, '姿を 持たない 人');
   assert.equal(pub(setup('god_hand').me).r84bForm, undefined);
   const act = use(b, me, { type: 'ability', id: 'ms_mizu', form: 'mizu' });
   assert.equal(formOf(me), 'mizu');
   assert.equal(pub(me).r84bForm, 'mizu');
-  assert.ok(act.lines.some((l) => l.includes('水のすがたになった')));
+  assert.ok(act.lines.some((l) => l.includes('水の姿になった')));
   // すばやい（次の 番が すぐ 来る）
   assert.equal(me.atb, R84B_FORM_ATB);
   // キャラ（セーブ）には 項目を 足さない
@@ -270,7 +270,7 @@ test('第84回 B の すがた: 段で 上がる 量・ほかの 職業に か�
   assert.equal(formOf(s2.me), 'oyu');
 });
 
-test('第84回 B の すがた: 水 ＝ 速い・よけやすい（上限・前触れの 大技は よけられない）／お湯 ＝ 物理が 強い・受ける ダメージが へる', () => {
+test('第84回 B の 姿: 水 ＝ 速い・よけやすい（上限・前触れの 大技は よけられない）／お湯 ＝ 物理が 強い・受ける ダメージが へる', () => {
   const { b, me } = setup('hiryu_master');
   const foe = b.enemies[0];
   const sp0 = speedMult(me);
@@ -301,18 +301,18 @@ test('第84回 B の すがた: 水 ＝ 速い・よけやすい（上限・前�
   assert.ok(taken('oyu') < 90 && taken('oyu') >= 80, `${taken('oyu')}`);
 });
 
-test('第84回 B の すがた: 勝手に かわる（雨・水の 攻撃 → 水／晴れ・炎の 攻撃 → お湯）・一言・同じ 天気の 間は 1回だけ', () => {
+test('第84回 B の 姿: 勝手に 変わる（雨・水の 攻撃 → 水／晴れ・炎の 攻撃 → お湯）・一言・同じ 天気の 間は 1回だけ', () => {
   const { b, me } = setup('ranma');
   const foe = b.enemies[0];
   const ev = { lines: [], upd: [], results: [] };
   b.damage(foe, me, 10, ev, { element: 'water' });
   assert.equal(formOf(me), 'mizu');
-  assert.ok(ev.lines.some((l) => l.includes('水のすがたになった')));
+  assert.ok(ev.lines.some((l) => l.includes('水の姿になった')));
   b.damage(foe, me, 10, ev, { element: 'fire' });
   assert.equal(formOf(me), 'oyu');
-  assert.ok(ev.lines.some((l) => l.includes('お湯のすがたになった')));
+  assert.ok(ev.lines.some((l) => l.includes('お湯の姿になった')));
   b.damage(foe, me, 10, ev, { element: 'ice' });
-  assert.equal(formOf(me), 'oyu', 'ほかの 属性では かわらない');
+  assert.equal(formOf(me), 'oyu', 'ほかの 属性では 変わらない');
   // 水の 攻撃を 受ける 戦い（本物の 敵の 行動）
   const s = setup('ranma', { seed: 3, act: 'm_wave' });
   if (ABILITIES.m_wave?.effect?.element === 'water') {
@@ -339,7 +339,7 @@ test('第84回 B の すがた: 勝手に かわる（雨・水の 攻撃 → �
   assert.equal(w.me.r84bForm, undefined);
 });
 
-test('第84回 B の 乱れ打ち・手数の 技・心の水・自信の気だん: すがたで かわる', () => {
+test('第84回 B の 乱れ打ち・手数の 技・心の水・自信の気だん: 姿で 変わる', () => {
   const run = (form, id, job = 'ranma', kokoro = false) => {
     const { b, me } = setup(job, { seed: 5 });
     if (form) me.r84bForm = form;
@@ -349,7 +349,7 @@ test('第84回 B の 乱れ打ち・手数の 技・心の水・自信の気だ�
   };
   assert.equal(run('mizu', 'musabetsu_student_sig').n, 8);
   assert.equal(run('oyu', 'musabetsu_student_sig').n, 1);
-  assert.equal(run(null, 'musabetsu_student_sig').n, 1, 'はじめは お湯');
+  assert.equal(run(null, 'musabetsu_student_sig').n, 1, '初めは お湯');
   // すがたを 持たない 人（水をかぶる を 覚えて いない）は 4回
   const none = () => {
     const { b, me } = setup('god_hand', { seed: 5 });
@@ -377,12 +377,12 @@ test('第84回 B の 乱れ打ち・手数の 技・心の水・自信の気だ�
     assert.ok(strong > b.calcPhys(me, foe, { mult: 1 }, 1, 'phys', true).dmg);
     assert.equal(pub(me).r84bKokoro, 0);
     me.r84bKokoro = { left: 3 };
-    assert.equal(pub(me).r84bKokoro, 3, 'のこりの 回数');
+    assert.equal(pub(me).r84bKokoro, 3, '残りの 回数');
     me.r84bKokoro = { left: 3 };
     for (let i = 0; i < 3; i++) use(b, me, { type: 'ability', id: 'hr_kidan' });
     assert.ok(me.r84bKokoro, '3回 動く まで');
     use(b, me, { type: 'ability', id: 'hr_kidan' });
-    assert.ok(!me.r84bKokoro, '4回めの はじめに もどる');
+    assert.ok(!me.r84bKokoro, '4回めの 初めに もどる');
     assert.equal(pub(me).r84bKokoro, 0);
   }
   // 自信の気だん: HP が 多いほど 強い
@@ -395,7 +395,7 @@ test('第84回 B の 乱れ打ち・手数の 技・心の水・自信の気だ�
 });
 
 // ───────────── 飛竜しょう天は・かけひき ─────────────
-test('第84回 B の 強化の 数: ふつうの 強化・力ため・かけひき・ボスの ずっと 続く 強化は 1つだけ・上限', () => {
+test('第84回 B の 強化の 数: 普通の 強化・力ため・かけひき・ボスの ずっと 続く 強化は 1つだけ・上限', () => {
   assert.equal(boostCount({ buffs: {} }), 0);
   assert.equal(boostCount({ buffs: { atk: { mult: 1.3, left: 3 }, def: { mult: 1.3, left: 3 } } }), 2);
   assert.equal(boostCount({ buffs: { atk: { mult: 1.3, left: Infinity }, eva: { add: 0.2, left: Infinity } } }), 1, 'ボスの しかけ（ずっと 続く 強化）は 1つ だけ');
@@ -408,11 +408,11 @@ test('第84回 B の 強化の 数: ふつうの 強化・力ため・かけひ�
   const st = { mult: 1.5, vsBuff: 0.25, water: 1.2 };
   assert.equal(hiryuMult(st, {}, { buffs: {} }), 1.5);
   assert.ok(Math.abs(hiryuMult(st, {}, { buffs: {}, r84bIkari: { left: 1 } }) - 1.875) < 1e-9);
-  assert.ok(Math.abs(hiryuMult(st, { job: 'ranma', abilities: [], r84bForm: 'mizu' }, { buffs: {} }) - 1.8) < 1e-9, '水の すがたで さらに 強い');
+  assert.ok(Math.abs(hiryuMult(st, { job: 'ranma', abilities: [], r84bForm: 'mizu' }, { buffs: {} }) - 1.8) < 1e-9, '水の 姿で さらに 強い');
   assert.ok(hiryuMult(st, { job: 'ranma', abilities: [], r84bForm: 'mizu' }, { buffs: { a: { left: 1 }, b: { left: 1 }, c: { left: 1 }, d: { left: 1 }, e: { left: 1 } } }) <= 1.5 * 2 * 1.2 + 1e-9, '上限');
 });
 
-test('第84回 B の 飛竜昇天破: かまえ → 攻撃を 受けると 風で 敵全体へ・強化した 敵ほど 強い・水で さらに・来なければ 弱い 一ふり', () => {
+test('第84回 B の 飛竜昇天破: 構え → 攻撃を 受けると 風で 敵全体へ・強化した 敵ほど 強い・水で さらに・来なければ 弱い 一ふり', () => {
   const counter = ({ form = null, anger = false, seed = 11 } = {}) => {
     const { b, me } = setup('ranma', { seed, enemies: ['rockman', 'rockman'], act: 'm_attack' });
     if (form) me.r84bForm = form;
@@ -492,7 +492,7 @@ test('第84回 B の かけひき: 攻撃力 少し上・守り 大きく下（�
   assert.equal(ABILITIES.hiryu_master_sig.target, 'enemies');
 });
 
-test('第84回 B の どげざ・敵前だい逃亡: 敵の 番が おくれる（ボスは 効きにくい）・仲間全員が 1回 よけやすい・自分の 番が 早い・にげない', () => {
+test('第84回 B の どげざ・敵前だい逃亡: 敵の 番が 遅れる（ボスは 効きにくい）・仲間全員が 1回 よけやすい・自分の 番が 早い・にげない', () => {
   // どげざ
   let late = false;
   for (let seed = 1; seed < 8 && !late; seed++) {
@@ -525,7 +525,7 @@ test('第84回 B の どげざ・敵前だい逃亡: 敵の 番が おくれる�
   assert.ok(me);
 });
 
-test('第84回 B の オート: はじめに すがた（ボス ＝ お湯・ざこ ＝ 水）・前触れや 強化に 飛竜昇天破・敵が 多い 時は 手数', () => {
+test('第84回 B の オート: 初めに 姿（ボス ＝ お湯・ざこ ＝ 水）・前触れや 強化に 飛竜昇天破・敵が 多い 時は 手数', () => {
   const auto = (job, { boss = false, n = 3, tele = false, buffs = false, form = null, seed = 1 } = {}) => {
     const { b, c, me } = setup(job, { seed, enemies: Array(n).fill('rockman') });
     me.abilities = learnedAbilities(c);
@@ -619,7 +619,7 @@ test('第84回 B の 職業: タグで 合体技（3つ 以上）・職業の試
     const adj = PHANTOM_ADJ[j];
     assert.ok(Array.isArray(adj) && adj.length === 3 && adj.every((v) => v >= 0.3 && v <= 4), `${j}: ${adj}`);
     assert.ok(phantomSkills(j).length >= 3, `${j}: まぼろしの 技`);
-    for (const id of phantomSkills(j)) assert.ok(!/^r84b/.test(ABILITIES[id].effect.type), `${id}: まぼろしは すがた・かまえ・かけひきを 使わない`);
+    for (const id of phantomSkills(j)) assert.ok(!/^r84b/.test(ABILITIES[id].effect.type), `${id}: まぼろしは 姿・構え・かけひきを 使わない`);
     textOk(TRIAL_WORDS[j], j);
     assert.ok(TRIAL_WORDS[j].length <= 32);
     textOk(masterName(j), j);
@@ -689,7 +689,7 @@ test('第84回 B の 絵: 3つの 職業（男女・4方向・はみ出さない
 });
 
 // ───────────── えんしゅつ・札 ─────────────
-test('第84回 B の えんしゅつ: 看板の 技・大事な 技（竜巻・水しぶき・ゆげ・パンダ）・音・こわれない・すがたの 札', () => {
+test('第84回 B の えんしゅつ: 看板の 技・大事な 技（竜巻・水しぶき・ゆげ・パンダ）・音・こわれない・姿の 札', () => {
   const used = new Set([...Object.keys(R84B_ABILITIES), ...Object.keys(HIRA_R84B_ABILITIES)].map((id) => ABILITIES[id].anim));
   const shown = new Set(['r84b_hiryu', 'r84b_wind']); // client/battle-r84b.js の r84bPresent が 出す
   for (const anim of R84B_ANIMS) assert.ok(used.has(anim) || shown.has(anim), `${anim} は どれかの 技で 使う`);
@@ -729,8 +729,8 @@ test('第84回 B の えんしゅつ: 看板の 技・大事な 技（竜巻・�
   assert.equal(playR84bFx(new Effects(), 'fire1', [{ x: 1, y: 1 }]), false);
   assert.equal(playR84bFx(new Effects(), 'ranma_sig', []), false);
   // 仲間の まどの 札（家族 みんなに 見える）
-  assert.deepEqual(r84bMarks({ alive: true, r84bForm: 'mizu' }).map((m) => m.text), ['水のすがた']);
-  assert.deepEqual(r84bMarks({ alive: true, r84bForm: 'oyu', r84bKokoro: 2, stance: 'hiryu' }).map((m) => m.text), ['お湯のすがた', '心の水2', 'かまえ']);
+  assert.deepEqual(r84bMarks({ alive: true, r84bForm: 'mizu' }).map((m) => m.text), ['水の姿']);
+  assert.deepEqual(r84bMarks({ alive: true, r84bForm: 'oyu', r84bKokoro: 2, stance: 'hiryu' }).map((m) => m.text), ['お湯の姿', '心の水2', '構え']);
   assert.deepEqual(r84bMarks({ alive: true, r84bIkari: 2 }).map((m) => m.text), ['いかり2']);
   assert.deepEqual(r84bMarks({ alive: true, r84bForm: '' }), []);
   assert.deepEqual(r84bMarks({ alive: false, r84bForm: 'mizu' }), []);
@@ -738,7 +738,7 @@ test('第84回 B の えんしゅつ: 看板の 技・大事な 技（竜巻・�
 });
 
 // ───────────── 新しい 系統どうしが 同じ パーティー（第83回 A班 軍師・第83回 B班 先生・第84回 B班） ─────────────
-test('第84回 B の まぜた パーティー: 軍師の 作戦・先生の おにの手と、すがた・カウンター・かけひきが おたがいを こわさない', () => {
+test('第84回 B の まぜた パーティー: 軍師の 作戦・先生の 鬼の手と、姿・カウンター・かけひきが おたがいを こわさない', () => {
   const mk = (id, job) => {
     const c = newCharacter({ id, name: id, job: 'monk' });
     gainExp(c, expForLevel(60));
@@ -755,19 +755,19 @@ test('第84回 B の まぜた パーティー: 軍師の 作戦・先生の お
   for (const a of b.allies) { a.mp = a.maxMp = 999; a.maxHp = a.hp = 3000; }
   const [ra, gu, se] = b.allies;
   assert.equal(formOf(ra), 'oyu');
-  assert.equal(formOf(gu), null, '軍師は すがたを 持たない');
+  assert.equal(formOf(gu), null, '軍師は 姿を 持たない');
   // 軍師の 攻めの 作戦（みんなに ずっと）・先生の おにの手
   use(b, gu, { type: 'ability', id: 'sd_sakusen', sakusen: 'seme' });
   assert.equal(b.r83aPlan?.kind, 'seme');
   use(b, se, { type: 'ability', id: 'nb_dasu' });
-  assert.ok(se.oni, 'おにの手');
+  assert.ok(se.oni, '鬼の手');
   // 水を かぶっても 作戦は のこる・作戦の 札と すがたの 札が ならぶ
   use(b, ra, { type: 'ability', id: 'ms_mizu', form: 'mizu' });
   assert.equal(formOf(ra), 'mizu');
   assert.equal(b.r83aPlan?.kind, 'seme');
   const p = pub(ra);
   assert.ok(p.r83aPlan && p.r84bForm === 'mizu');
-  assert.deepEqual(r84bMarks(p).map((m) => m.text), ['水のすがた']);
+  assert.deepEqual(r84bMarks(p).map((m) => m.text), ['水の姿']);
   // 強化ふうじ（軍師）の あとも かけひきで おこらせられる（おこるのは 強化では ない）・おこった 数は 飛竜の 強化の 数に 入る
   const foe = b.enemies[0];
   foe.r83aSeal = { left: 9 };

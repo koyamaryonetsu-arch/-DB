@@ -68,8 +68,8 @@ function check(id, label, fam) {
   const top = Math.max(...fam.map((c) => c.level));
   assert.ok(p.level <= Math.max(min, Math.min(guestLevelCap(def), top)), `${tag}: レベル ${p.level} が 上限より 上`);
   if (!p.floor) {
-    assert.ok(p.power <= p.max + 0.5, `${tag}: 一番 強い 人 ${p.max.toFixed(0)} を こえた ${p.power.toFixed(0)}`);
-    assert.ok(p.raw <= Math.max(...fam.map(charPower)) + 0.5, `${tag}: 一番 強い 人（そのままの 力）を こえた`);
+    assert.ok(p.power <= p.max + 0.5, `${tag}: 一番 強い 人 ${p.max.toFixed(0)} を 越えた ${p.power.toFixed(0)}`);
+    assert.ok(p.raw <= Math.max(...fam.map(charPower)) + 0.5, `${tag}: 一番 強い 人（そのままの 力）を 越えた`);
   }
   // 戦いの 中の ゲストの 力（倍率を かけた 人）が plan と 合う
   const a = allyFromCharacter(guestBaseChar(def, p.level), { kind: 'guest' });
@@ -91,7 +91,7 @@ function check(id, label, fam) {
   return p;
 }
 
-test('物さし: HP÷3 ＋ 一番 大きい 攻撃・魔力・回復 ＋ 守り÷2 ＋ すばやさ÷2・全部 k 倍で 力も k 倍', () => {
+test('物さし: HP÷3 ＋ 一番 大きい 攻撃・魔力・回復 ＋ 守り÷2 ＋ 素早さ÷2・全部 k 倍で 力も k 倍', () => {
   assert.equal(fightPower({ maxHp: 300, atk: 200, mag: 50, heal: 10, dfn: 100, agi: 40 }), 100 + 200 + 50 + 20);
   assert.equal(fightPower({ maxHp: 300, atk: 20, mag: 250, heal: 10, dfn: 100, agi: 40 }), 100 + 250 + 50 + 20);
   // 戦いの 中の 人（healPow）でも
@@ -114,7 +114,7 @@ test('物さし: HP÷3 ＋ 一番 大きい 攻撃・魔力・回復 ＋ 守り�
   assert.ok(GUEST_LV_SPAN > 0);
 });
 
-test('全部の ゲスト × 家族（弱い・ふつう・強い・1人・2人・4人）: はば・床・てんじょう・同じ 結果', () => {
+test('全部の ゲスト × 家族（弱い・普通・強い・1人・2人・4人）: はば・床・てんじょう・同じ 結果', () => {
   const ids = Object.keys(GUESTS);
   assert.ok(ids.length >= 8, 'ゲストが ぜんぶ ある');
   let inBand = 0, n = 0;
@@ -126,7 +126,7 @@ test('全部の ゲスト × 家族（弱い・ふつう・強い・1人・2人�
     }
   }
   assert.ok(n >= ids.length * 6, `ためした 数 ${n}`);
-  assert.ok(inBand > 0, 'はばの 中に きまる 家族も ある');
+  assert.ok(inBand > 0, 'はばの 中に 決まる 家族も ある');
 });
 
 test('ゲストの 力は 家族に 合わせて 動く（家族が 弱いと 床・強いと てんじょうの 中で 強く なる）・はばに 入る ときは 0.94 くらい', () => {
@@ -162,7 +162,7 @@ test('魔物の 仲間が まざっても 人間だけで 数える・人間が 
   }
 });
 
-test('戦いの キャラ: 職業・技・装備（minLevel の もの）は かわらない・HP と MP の 割合を うつす', () => {
+test('戦いの キャラ: 職業・技・装備（minLevel の もの）は 変わらない・HP と MP の 割合を うつす', () => {
   const fam = ch8Party('hades', CH8_LV.hades + 8);
   const base = guestBaseChar(GUESTS.kai8, GUESTS.kai8.minLevel);
   const party = guestBaseChar(GUESTS.kai8, GUESTS.kai8.minLevel);
@@ -212,7 +212,7 @@ async function battleWithGuest(offline, level) {
   return { world, ken, c, g, ctx, joinLv };
 }
 
-test('サーバーと 一人モード: ゲストは きまりの 強さで 戦いに 入る（同じ 結果）・戦いの あと HP の 割合が もどる', { timeout: 60000 }, async () => {
+test('サーバーと 一人モード: ゲストは 決まりの 強さで 戦いに 入る（同じ 結果）・戦いの あと HP の 割合が もどる', { timeout: 60000 }, async () => {
   const out = [];
   for (const offline of [false, true]) {
     const { world, ken, c, g, ctx, joinLv } = await battleWithGuest(offline, 95);
@@ -233,7 +233,7 @@ test('サーバーと 一人モード: ゲストは きまりの 強さで 戦�
     for (let i = 0; i < 200 && !ctx.battle.over; i++) await tickN(world, 1);
     await tickN(world, 2);
     ken.flushQueue();
-    assert.ok(!world.battles.has(ctx.id), '戦いが おわった');
+    assert.ok(!world.battles.has(ctx.id), '戦いが 終わった');
     const st = computeStats(g.char);
     assert.ok(Math.abs(g.char.hp / st.maxHp - 0.25) < 0.01, `戦いの あとの HP ${g.char.hp}/${st.maxHp}`);
     assert.equal(g.char.level, joinLv, 'パーティーの ゲストの レベルは そのまま');

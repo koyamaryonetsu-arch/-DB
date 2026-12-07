@@ -48,7 +48,7 @@ const WORK5_NPCS = [
   // 27. 海鳴りの小島: キャンプの 先生・洞窟の 入り口の 岩かげ（いつも ある）・かげを とられた 男の子・キャンプの 女の子・つりに 来た 漁師
   ['fq_shd_cave', '洞窟の入り口の岩かげ', 'mon:fq_shade_rock', 'fq_shd_cave', 'sea', SHADE_SPOT.x, SHADE_SPOT.y, { show: SHOWN, fixed: true }],
   ['fq_shd_host', 'キャンプの先生ミサキ', 'fq_camp_teacher', 'fq_shd_host', 'sea', 13, 63, { show: SHOWN }],
-  ['fq_shd_v1', 'かげをとられた男の子ソウ', 'boy', 'fq_shd_v1', 'sea', 15, 65, { show: SHOWN }],
+  ['fq_shd_v1', '影をとられた男の子ソウ', 'boy', 'fq_shd_v1', 'sea', 15, 65, { show: SHOWN }],
   ['fq_shd_v2', 'キャンプの女の子ヒナ', 'girl', 'fq_shd_v2', 'sea', 20, 64, { show: SHOWN, wander: 1 }],
   ['fq_shd_v3', 'つりに来た漁師', 'fisher', 'fq_shd_v3', 'sea', 22, 62, { show: SHOWN }],
   // 28. 北の海辺: しお作りの じいさん・ハサミ団の かくれ岩（いつも ある）・手伝い・ちびガニ・海辺の 子ども・（すんだ あと）しお作り団の 団長
@@ -65,7 +65,7 @@ const WORK5_NPCS = [
   ['fq_ice_boss', '氷の像の親方ゴウ', 'fq_ice_master', 'fq_ice_boss', 'north', 8, 64, { show: SHOWN }],
   ['fq_ice_v1', '職人のトマ', 'snow_m', 'fq_ice_v1', 'north', 11, 65, { show: SHOWN }],
   ['fq_ice_v2', '親方の息子リク', 'snow_kid', 'fq_ice_v2', 'north', 6, 62, { show: SHOWN, wander: 1 }],
-  ['fq_ice_v3', 'むかし親方だったおじいさん', 'oldman', 'fq_ice_v3', 'north', 8, 57, { show: SHOWN }],
+  ['fq_ice_v3', '昔親方だったおじいさん', 'oldman', 'fq_ice_v3', 'north', 8, 57, { show: SHOWN }],
 ];
 export const WORK5_NPC_IDS = WORK5_NPCS.map((r) => r[0]);
 

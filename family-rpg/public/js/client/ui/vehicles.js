@@ -13,7 +13,7 @@ import { shownEquip } from '../../shared/look-equip.js';
 import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js';
 
 const DIRS = ['down', 'left', 'up', 'right'];
-const RIDE_NOTE = '走っている時だけ乗る（歩く時はいつもの絵）。速さは同じ。\n乗っている間は、仲間もいっしょに乗っている。';
+const RIDE_NOTE = '走っている時だけ乗る（歩く時はいつもの絵）。速さは同じ。\n乗っている間は、仲間も一緒に乗っている。';
 
 let styled = false;
 function styles() {

@@ -19,9 +19,9 @@ export const STAR_STEPS = 40;
 export const STAR_TEXT = {
   leader: '星読みをたのめるのは、パーティーのリーダーだけ。',
   busy: '今は使えない',
-  fly: '空の上では使えない。\n（おりてから使おう）',
+  fly: '空の上では使えない。\n（降りてから使おう）',
   none: 'ミナモがいないと、星の声は聞こえない…。',
-  lost: 'もやの中で、道にまよった…\n気がつくと、もやの入口にもどっていた。\n（夜空の星が見えれば、道が分かるかもしれない）',
+  lost: 'もやの中で、道に迷った…\n気がつくと、もやの入口にもどっていた。\n（夜空の星が見えれば、道が分かるかもしれない）',
   half: '夜空の星が、少しずつうすくなってきた…',
   end: '夜空の星が、見えなくなった…\n（ミナモの星読みで、また見られる）',
 };
@@ -45,11 +45,11 @@ export function useStarSight(world, s, reply) {
   const others = (p?.members || []).map((id) => world.sessions.get(id)).filter((m) => m && m !== s && m.inWorld && !m.away && !m.busy && m.map === s.map);
   const steps = [
     ['sfx', 'spell'],
-    ['say', 'ミナモ', 'まかせて。\n…星よ、わたしたちに、道を見せて。'],
+    ['say', 'ミナモ', '任せて。\n…星よ、わたしたちに、道を見せて。'],
     ['call', (run) => { startStarSight(run.world, s); }],
     ['sync'],
     ['flash'],
-    ['say', null, `ミナモが星を読んだ！\n昼の空のおくに、夜空の星が見えてきた…！\n（しばらく、${STAR_STEPS}歩くらいの間）`],
+    ['say', null, `ミナモが星を読んだ！\n昼の空の奥に、夜空の星が見えてきた…！\n（しばらく、${STAR_STEPS}歩くらいの間）`],
   ];
   const run = new ScriptRun(world, s, [s, ...others], steps, { scriptId: 'star_sight', owner: s });
   run.start();

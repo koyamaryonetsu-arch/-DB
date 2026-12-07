@@ -113,7 +113,7 @@ test('名前の 約束（12-4）: フラグ・ひびきの石・マップ・決�
 });
 
 // ───────────── ふつうの 魔物 5しゅ ─────────────
-test('ふつうの 魔物 5しゅ: 仲間に なる・今の 素材・出る 表・ランク・今 ある 系統・Lv102〜103・双子は 2ひき 1組・暗い 所の しるしの 魔物（darkOnly・見えにくい）・新しい 絵は 3しゅまで', () => {
+test('普通の 魔物 5しゅ: 仲間に なる・今の 素材・出る 表・ランク・今 ある 系統・Lv102〜103・双子は 2ひき 1組・暗い 所の しるしの 魔物（darkOnly・見えにくい）・新しい 絵は 3しゅまで', () => {
   assert.equal(C9D_MINIONS.length, 5);
   assert.equal(C9D_LANE_MON.length, 4);
   assert.deepEqual(C9D_DARK_MON, [C9D_KAGE]);
@@ -142,7 +142,7 @@ test('ふつうの 魔物 5しゅ: 仲間に なる・今の 素材・出る 表
   // 暗い 所の しるしの 魔物
   assert.equal(MONSTERS[C9D_KAGE].darkOnly, true);
   assert.equal(MONSTERS[C9D_KAGE].lv, 103);
-  assert.ok(MONSTERS[C9D_KAGE].c9b?.hide > 0, 'スピカの てらすで 消える 見えにくさ');
+  assert.ok(MONSTERS[C9D_KAGE].c9b?.hide > 0, 'スピカの 照らすで 消える 見えにくさ');
   // 系統配合の 子には ならない（はじめの ころの けものの 配合に まざらない。まぜ配合の 子には なる）
   assert.deepEqual(C9D_MINIONS.filter((sp) => !FRIENDS_C9D[sp].noFamily), []);
   // 経験値と お金は 第3幕より 多い（ふたごは 2ひきで）
@@ -152,7 +152,7 @@ test('ふつうの 魔物 5しゅ: 仲間に なる・今の 素材・出る 表
   }
 });
 
-test('ふつうの 戦いの 長さ: 勇者 Lv102 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 90秒 いない（双子の道 1階・2階）', { timeout: 600000 }, () => {
+test('普通の 戦いの 長さ: 勇者 Lv102 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 90秒 いない（双子の道 1階・2階）', { timeout: 600000 }, () => {
   for (const t of Object.keys(ENCOUNTERS_C9D)) {
     const r = tableLength(t, 16);
     assert.equal(r.win, 1, t);
@@ -161,7 +161,7 @@ test('ふつうの 戦いの 長さ: 勇者 Lv102 ＋ ゲームと おなじ 作
 });
 
 // ───────────── スピカの 星のうた ─────────────
-test('スピカの 星のうた: リーダーが c9_song1・5回の 番で たまる（てらすとは べつ）・悪い 状態を なおし 最大HPの 1わり 回復・オートは 使わない', () => {
+test('スピカの 星のうた: リーダーが c9_song1・5回の 番で たまる（照らすとは べつ）・悪い 状態を なおし 最大HPの 1わり 回復・オートは 使わない', () => {
   // c9_song1 が なければ 出ない（てらすは 出る）
   const no = battle({ enemies: ['c9d_moth'], flags: { c9_child: true, c9_act1: true } });
   assert.ok(no.c9sp?.teru && !songOf(no));
@@ -170,12 +170,12 @@ test('スピカの 星のうた: リーダーが c9_song1・5回の 番で た�
   assert.ok(s && s.max === SONG_MAX && s.charge === 0);
   for (const a of b.allies) assert.ok(a.abilities.includes(SONG) && a.abilities.includes(TERU), 'みんな えらべる');
   assert.equal(ABILITIES[SONG].noAuto, true);
-  assert.equal(ABILITIES[SONG].name, 'スピカ：星のうた');
+  assert.equal(ABILITIES[SONG].name, 'スピカ：星の歌');
   // 番（みんなが 1回ずつ 動いた）ごとに 1つ。てらすとは べつに たまる
   const t = b.c9sp.teru;
   for (let round = 0; round < SONG_MAX; round++) for (const a of b.allies) c9aAfter(b, a, ev0());
   assert.equal(s.charge, SONG_MAX);
-  assert.equal(t.charge, t.max, 'てらすは 4回で べつに たまる');
+  assert.equal(t.charge, t.max, '照らすは 4回で べつに たまる');
   t.charge = 0;
   // 悪い 状態を なおす・回復
   const [a0, a1, a2] = b.allies;
@@ -199,13 +199,13 @@ test('スピカの 星のうた: リーダーが c9_song1・5回の 番で た�
 });
 
 // ───────────── ムウ ─────────────
-test('ムウ: はじめは 1体（ムウムウは かくれて いる）・分かれる 前は たおれない・4分の3 を 切ると 2体に 分かれる（HP は もとの 6わり ずつ）・muStage', () => {
+test('ムウ: 初めは 1体（ムウムウは かくれて いる）・分かれる 前は 倒れない・4分の3 を 切ると 2体に 分かれる（HP は もとの 6わり ずつ）・muStage', () => {
   const b = battle();
   const m = muOf(b);
   const mm = mumuOf(b);
-  assert.ok(m.alive && !mm.alive, 'はじめは 1体');
+  assert.ok(m.alive && !mm.alive, '初めは 1体');
   assert.equal(b.c9mu.tele, null, '前触れ なし');
-  assert.ok(b.c9sp && songOf(b), 'スピカと 星のうたは かならず');
+  assert.ok(b.c9sp && songOf(b), 'スピカと 星の歌は 必ず');
   assert.equal(c9dPub(m, b).muStage, 0);
   assert.equal(c9dPub(mm, b).muHide, 1);
   // 分かれる 前は HP 1 より 下がらない
@@ -229,7 +229,7 @@ test('ムウ: はじめは 1体（ムウムウは かくれて いる）・分�
   assert.equal(MONSTERS[C9D_MUMU].lv, 104);
 });
 
-test('ムウ: 片方を たおしても、もう 片方が へとへと（最大の 15% いか）で なければ すぐ「おきて、おきて！」（HP 4わり・2体とも 攻撃 2わり 上がる）・へとへとなら ばたんきゅうの まま・2体とも たおすと すわりこんで 勝ち', () => withOld(OLD9, () => {
+test('ムウ: 片方を 倒しても、もう 片方が へとへと（最大の 15% いか）で なければ すぐ「起きて、起きて！」（HP 4わり・2体とも 攻撃 2わり 上がる）・へとへとなら ばたんきゅうの まま・2体とも 倒すと 座りこんで 勝ち', () => withOld(OLD9, () => {
   const b = splitBattle();
   const m = muOf(b);
   const mm = mumuOf(b);
@@ -241,7 +241,7 @@ test('ムウ: 片方を たおしても、もう 片方が へとへと（最大
   const w = act(b, a0, { type: 'attack', target: mm.id });
   assert.ok(mm.alive && w.c9mWake?.now, w.lines.join('/'));
   assert.equal(mm.hp, Math.round(mm.maxHp * muConf(mm, b).wake));
-  assert.ok(w.lines.some((l) => l.includes('おきて、おきて')));
+  assert.ok(w.lines.some((l) => l.includes('起きて、起きて')));
   assert.equal(b.c9mu.wakes, 1);
   assert.equal(b.c9mu.power, 1.2);
   assert.equal(m.atk, Math.round(atk0 * 1.2));
@@ -261,7 +261,7 @@ test('ムウ: 片方を たおしても、もう 片方が へとへと（最大
   m.hp = 3;
   const last = act(b, a0, { type: 'attack', target: m.id });
   assert.ok(last.c9mWin, last.lines.join('/'));
-  assert.ok(last.lines.some((l) => l.includes('すわりこんだ')));
+  assert.ok(last.lines.some((l) => l.includes('座りこんだ')));
   assert.equal(c9dPub(m, b).muSit, 1);
   assert.equal(c9dPub(mm, b).muSit, 1);
   b.checkEnd();
@@ -288,7 +288,7 @@ test('ムウ: 仲間外れは いやだ（HPの 差が 大きいと 多い 方�
   assert.equal(m.atk, base);
 });
 
-test('ムウ: おかしビーム（前触れ → ねらいの 人 → 1回 あとに うつ）・身を 守ると ふせげる・おかしは 2回 動けない ＋ 受ける ダメージ 1.5倍・星のうたで なおる', () => {
+test('ムウ: おかしビーム（前触れ → ねらいの 人 → 1回 あとに うつ）・身を 守ると 防げる・おかしは 2回 動けない ＋ 受ける ダメージ 1.5倍・星の歌で なおる', () => {
   const b = splitBattle({ seed: 5 });
   const m = muOf(b);
   const mc = muConf(m, b);
@@ -307,7 +307,7 @@ test('ムウ: おかしビーム（前触れ → ねらいの 人 → 1回 あ�
   t.defending = true;
   const blk = bossAct(b, m);
   assert.equal(blk.tg, BEAM);
-  assert.ok(blk.c9mBeam.blocked && !okashiOf(t), '身を 守ると ふせげる');
+  assert.ok(blk.c9mBeam.blocked && !okashiOf(t), '身を 守ると 防げる');
   // 当たると おかし
   m.c9m.beamLeft = 1;
   bossAct(b, m);
@@ -342,7 +342,7 @@ test('ムウ: おかしビーム（前触れ → ねらいの 人 → 1回 あ�
   assert.ok(!okashiOf(t2));
 });
 
-test('ムウ: いっしょに ドーン（2体 そろって いる 時・前触れ → 全体に 大きな ダメージ・身を 守ると へる）・片方が たおれると やめる', () => withOld(OLD9, () => {
+test('ムウ: 一緒に ドーン（2体 そろって いる 時・前触れ → 全体に 大きな ダメージ・身を 守ると へる）・片方が 倒れると やめる', () => withOld(OLD9, () => {
   const b = splitBattle({ seed: 9 });
   const m = muOf(b);
   const mm = mumuOf(b);
@@ -400,8 +400,8 @@ test('ムウ: 自動の 仲間 … 酒場の 人は 3回に 1回 HPの 多い �
   m.c9m.beamAim = null;
   setOkashi(b, s1, 2);
   songOf(b).charge = SONG_MAX;
-  assert.equal(c9aPlan(b, pl, decide).id, SONG, 'おかしの 仲間に 星のうた');
-  assert.equal(c9dPlan(b, s2, decide, bestHit) === null || c9dPlan(b, s2, decide, bestHit)?.id !== SONG, true, '自動の 仲間は 星のうたを 使わない');
+  assert.equal(c9aPlan(b, pl, decide).id, SONG, 'おかしの 仲間に 星の歌');
+  assert.equal(c9dPlan(b, s2, decide, bestHit) === null || c9dPlan(b, s2, decide, bestHit)?.id !== SONG, true, '自動の 仲間は 星の歌を 使わない');
 });
 
 // ───────────── 人数で 合わせる ─────────────
@@ -428,7 +428,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・ドー
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウザの 速さ）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）', { timeout: 1200000 }, () => {
+test('強さ: 人が できる 動き（選ぶ 時間 2びょう・ブラウザの 速さ）で 知って いる 人は 勝てる・完全オートは 勝てない（少しの 回数）', { timeout: 1200000 }, () => {
   const human = { legacy: true, react: 2000, speed: 0.85, textSpeed: 0.8 };
   const know = [1, 2, 3, 4, 5, 6].map((s) => ch9Run('mu', LV9.mu, 'know', 9090 + s * 7919, human));
   assert.ok(know.filter((r) => r.outcome === 'win').length >= 3, `知って いる 人 ${know.map((r) => r.outcome).join(',')}`);
@@ -436,12 +436,12 @@ test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウ�
   const wins = know.filter((r) => r.outcome === 'win');
   const sec = wins.reduce((s, r) => s + r.seconds, 0) / wins.length;
   assert.ok(sec >= 240 && sec <= 540, `長さ ${sec}秒`);
-  assert.ok(know.every((r) => r.mSplit === 1), 'かならず 分かれる');
+  assert.ok(know.every((r) => r.mSplit === 1), '必ず 分かれる');
   for (const [job, kit] of Object.entries(CH9_KIT.mu)) for (const id of kit) if (id) assert.ok(canEquip(job, id), `${job}: ${id}`);
   assert.equal(LV9.mu, 104);
 });
 
-test('前触れの 長さ: おかしビーム・ドーンの 前触れの 間は b.tell（待つ しくみ）・2びょうで えらぶ 人は 身を 守れる（ブラウザの 速さ）', { timeout: 600000 }, () => {
+test('前触れの 長さ: おかしビーム・ドーンの 前触れの 間は b.tell（待つ しくみ）・2びょうで 選ぶ 人は 身を 守れる（ブラウザの 速さ）', { timeout: 600000 }, () => {
   const human = { legacy: true, react: 2000, speed: 0.85, textSpeed: 0.8 };
   const runs = [1, 2, 3, 4, 5, 6].map((s) => ch9Run('mu', LV9.mu, 'know', 7000 + s * 31, human));
   const beams = runs.reduce((s, r) => s + r.mBeams, 0);
@@ -451,7 +451,7 @@ test('前触れの 長さ: おかしビーム・ドーンの 前触れの 間は
 });
 
 // ───────────── 品 ─────────────
-test('品: 宝箱 8こ（★5 は 4つ・k 2.22〜2.26。のこりは 素材か 道具）・ボスの 品（章の おわりの お守り 1つ）・読みがな・前の 章の 店に まざらない', () => {
+test('品: 宝箱 8こ（★5 は 4つ・k 2.22〜2.26。残りは 素材か 道具）・ボスの 品（章の 終わりの お守り 1つ）・読みがな・前の 章の 店に まざらない', () => {
   assert.equal(Object.keys(C9D_TREASURE).length, 8);
   assert.equal(C9D_GEAR_CHESTS.length, 4);
   for (const [id, [item, n]] of Object.entries(C9D_TREASURE)) {
@@ -488,11 +488,11 @@ test('負けた 時の ヒント: 3つ（ぼんやり → はっきり）・言�
   // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
   assert.ok(h[0].includes('2体とも') && !h.some((t) => t.includes('起こされる') || t.includes('同じくらい')));
   assert.ok(h[1].includes('防御'));
-  assert.ok(h[2].includes('星のうた'));
+  assert.ok(h[2].includes('星の歌'));
 });
 
 // ───────────── 絵・背景 ─────────────
-test('絵: 新しい 絵は 3つ（こだまの双子・つりばしヤギ・かげぼうしネコ）・2しゅは 色違い・ボスは 2倍の こまかさ（コマ 2・3 ばたんきゅう／4・5 すわりこむ）・背景 2つ', () => {
+test('絵: 新しい 絵は 3つ（こだまの双子・つりばしヤギ・かげぼうしネコ）・2しゅは 色違い・ボスは 2倍の こまかさ（コマ 2・3 ばたんきゅう／4・5 座りこむ）・背景 2つ', () => {
   const fresh = C9D_MINIONS.filter((sp) => MONSTER_ART[sp] && !MONSTER_ART[sp].base && !MONSTER_ART[sp].tint);
   assert.deepEqual(fresh, C9D_NEW_ART, '新しい 絵は 3しゅまで');
   assert.ok(fresh.length <= 3);
@@ -522,7 +522,7 @@ test('絵: 新しい 絵は 3つ（こだまの双子・つりばしヤギ・か
 });
 
 // ───────────── がめん ─────────────
-test('がめん: スピカの まどの 星のうた・コマンド「スピカ：星のうた」（一番 上）・2体の HPの まど・ばたんきゅうは 消えない・しるし・バナー・えんしゅつ', () => {
+test('がめん: スピカの 窓の 星のうた・コマンド「スピカ：星の歌」（一番 上）・2体の HPの 窓・ばたんきゅうは 消えない・しるし・バナー・えんしゅつ', () => {
   for (const id of C9D_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   assert.equal(songText({ charge: 2, max: 5 }), 'うた ♪♪・・・');
   assert.equal(songText({ charge: 5, max: 5 }), 'うた OK');
@@ -533,7 +533,7 @@ test('がめん: スピカの まどの 星のうた・コマンド「スピカ�
   const h = muHtml([mu, mumu]);
   assert.ok(h.html.includes('ムウ') && h.html.includes('ムウムウ') && h.html.includes('width:50%') && h.html.includes('ぷんぷん'), h.html);
   const ko = muHtml([{ ...mu, alive: false, muKO: 1 }, { ...mumu, muAngry: 0, muTired: 1 }]);
-  assert.ok(ko.html.includes('ばたんきゅう') && ko.html.includes('たおそう') && ko.cls.includes('warn'), ko.html);
+  assert.ok(ko.html.includes('ばたんきゅう') && ko.html.includes('倒そう') && ko.cls.includes('warn'), ko.html);
   const tired = muHtml([{ ...mu, muTired: 1 }, { ...mumu, muAngry: 0, muTired: 1 }]);
   assert.ok(tired.html.includes('へとへと') && tired.html.includes('一気に') && tired.cls.includes('warn'), tired.html);
   assert.ok(muHtml([{ ...mu, muTired: 1 }, { ...mumu, muAngry: 0 }]).html.includes('もう片方も'));
@@ -567,17 +567,17 @@ test('がめん: スピカの まどの 星のうた・コマンド「スピカ�
   const banners = [];
   const sc2 = { game: { audio: { sfx() {} } }, banner: (t) => banners.push(t), shake() {}, c: { get: () => ({ name: 'タロウ' }) } };
   for (const e of [{ c9mSplit: {} }, { c9mKO: { id: 'x', by: 'y' } }, { c9mWake: {} }, { c9mAngry: {} }, { c9mBeamUp: { aim: 'a0' } }, { c9mBeam: { blocked: true } }, { c9mBeam: { blocked: false, to: 'a0' } }, { c9mDoonUp: {} }, { c9mWin: {} }, { c9dSong: {} }, { c9Spica: { songReady: true } }]) c9dPresent(sc2, e);
-  for (const w of ['分かれた', 'ばたんきゅう', '起こされた', '仲間外れ', 'おかしビーム', '跳ね返した', 'おかしにされた', 'いっしょにドーン', 'すわりこんだ', '星のうた']) assert.ok(banners.some((t) => t.includes(w)), w);
+  for (const w of ['分かれた', 'ばたんきゅう', '起こされた', '仲間外れ', 'おかしビーム', '跳ね返した', 'おかしにされた', 'いっしょにドーン', 'すわりこんだ', '星の歌']) assert.ok(banners.some((t) => t.includes(w)), w);
   // えんしゅつ: 技の anim は ぜんぶ ある（battlefx-c8c.js から とどく）・大きく 出す 技・味方の まど・音
   const fx = new Proxy({}, { get: () => () => {} });
   const anims = [...new Set(Object.values(C9D_ABILITIES).map((a) => a.anim))];
   for (const a of anims) {
     assert.equal(playC9dFx(fx, a, [{ x: 100, y: 60 }, { x: 140, y: 70 }], null, {}), true, a);
-    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から とどく`);
+    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から 届く`);
   }
   for (const a of [...C9D_SCREEN_ANIMS, ...Object.keys(C9D_ALLY_FX), ...Object.keys(C9D_SFX)]) assert.ok(anims.includes(a), a);
   for (const [kk, v] of Object.entries(C9D_ALLY_FX)) assert.equal(CH4_ALLY_FX[kk], v, kk);
-  assert.ok(allyAnimFor(ABILITIES[SONG].anim, SONG), '星のうたの 味方がわの 光');
+  assert.ok(allyAnimFor(ABILITIES[SONG].anim, SONG), '星の歌の 味方がわの 光');
   for (const a of Object.values(C9D_ABILITIES)) assert.ok(firstSentence(a.desc).length >= 6 && firstSentence(a.desc).length <= 40, a.name);
 });
 

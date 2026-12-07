@@ -138,7 +138,7 @@ test('第22回の 職業の 服: 服の しゅるいと ぼうし（布の服の
   assert.notDeepEqual(lookToOpts({}, 'warrior', ',leopard_shirt,,'), warrior, '古い え の ヒョウがらの服');
 });
 
-test('第22回の 職業の からだ: パーマ・つかれた 目・もえる 目・オーラは 職業で きまり、よろいを きても のこる', () => {
+test('第22回の 職業の からだ: パーマ・つかれた 目・燃える 目・オーラは 職業で 決まり、よろいを きても 残る', () => {
   assert.equal(jobBody('okan').hair, 'perm');
   assert.equal(jobBody('saikyo_okan').hair, 'perm');
   assert.equal(jobBody('saikyo_okan').hcol, 'obapurple');
@@ -153,7 +153,7 @@ test('第22回の 職業の からだ: パーマ・つかれた 目・もえる 
     for (const dir of DIRS) {
       const a = paintHero({ body: 1, style: 'short', hcol: 'black' }, 'okan', eq, dir, 0, 4);
       const b = paintHero({ body: 1, style: 'twin', hcol: 'black' }, 'okan', eq, dir, 0, 4);
-      assert.equal(key(a), key(b), `おかん ${eq} ${dir}: じぶんの かみがたに かかわらず パーマ`);
+      assert.equal(key(a), key(b), `おかん ${eq} ${dir}: じぶんの かみがたに か変わらず パーマ`);
       const c = paintHero({ body: 1, style: 'short', hcol: 'black' }, 'saikyo_okan', eq, dir, 0, 4);
       const d = paintHero({ body: 1, style: 'twin', hcol: 'pink' }, 'saikyo_okan', eq, dir, 0, 4);
       assert.equal(key(c), key(d), `最強のおかん ${eq} ${dir}: むらさきの パーマ`);
@@ -212,13 +212,13 @@ test('第22回の ぶき: スリッパは じぶんの かたちで、きたえ�
   }
 });
 
-test('第22回の ぶき: いまの ぶきの えは かわらない（おたま・フライパンも そのまま）', () => {
+test('第22回の ぶき: いまの ぶきの えは 変わらない（おたま・フライパンも そのまま）', () => {
   assert.equal(weaponOf('ladle').shape, 'ladle');
   assert.equal(weaponOf('frying_pan').shape, 'pan');
   for (const id of OLD_IDS) {
     // 新しい ぶき と、それを きたえた もの（'slipper+1' など）は のぞく
     if (ITEMS[id].type !== 'weapon' || STUB[id.replace(/\+\d+$/, '')]) continue;
-    assert.notEqual(weaponOf(id).shape, 'slipper', `${id}（${ITEMS[id].name}）の えが かわった`);
+    assert.notEqual(weaponOf(id).shape, 'slipper', `${id}（${ITEMS[id].name}）の えが 変わった`);
   }
 });
 
@@ -234,7 +234,7 @@ test('第22回の よろい: ヒョウがらの服は どの 職業でも ヒョ
     for (const body of [0, 1]) {
       const a = key(paintHero({ body, style: 'short' }, job, { weapon: null, armor: 'cloth' }, 'down', 0, 4));
       const b = key(paintHero({ body, style: 'short' }, job, { weapon: null, armor: 'leopard_shirt' }, 'down', 0, 4));
-      assert.notEqual(a, b, `${job} ${body}: ヒョウがらの服で 服が かわる`);
+      assert.notEqual(a, b, `${job} ${body}: ヒョウがらの服で 服が 変わる`);
       for (const dir of DIRS) {
         for (const res of [4, 8]) {
           const img = paintHero({ body, style: 'twin' }, job, { weapon: 'iron_sword', armor: 'leopard_shirt+1', head: 'iron_helm' }, dir, 1, res);
@@ -294,14 +294,14 @@ test('第22回の ぶきの 攻撃: スリッパで パーン（きたえても 
       assert.ok(hit >= 0 && hit < 600, `スリッパの あたる じかん ${hit}`);
       assert.ok(fx.parts.some((p) => p.kind === 'slip3') && fx.parts.some((p) => p.kind === 'pow3'), 'スリッパと パーン');
       const { t, log } = runFx(fx);
-      assert.ok(t < 2500, `スリッパが ながい ${t}ms`);
+      assert.ok(t < 2500, `スリッパが 長い ${t}ms`);
       assert.ok(log.calls > 100, 'スリッパを かいた');
       assert.deepEqual(log.nan, [], 'スリッパの NaN');
     }
   });
 });
 
-test('第22回の 技の エフェクト: 15の 技が でて、すぐ あたり、1.8びょうで おわる', () => {
+test('第22回の 技の エフェクト: 15の 技が でて、すぐ 辺り、1.8びょうで 終わる', () => {
   withFakeDocument(() => {
     assert.deepEqual([...PARTY_ANIMS3].sort(), [...PARTY6].sort());
     for (const anim of ANIMS15) {
@@ -321,7 +321,7 @@ test('第22回の 技の エフェクト: 15の 技が でて、すぐ あたり
             assert.ok(hit <= 120, `${anim} が あたるのが おそい ${hit}`);
           }
           const { t, log } = runFx(fx);
-          assert.ok(t <= 1800, `${anim} ${ts.length} が ながい ${t}ms`);
+          assert.ok(t <= 1800, `${anim} ${ts.length} が 長い ${t}ms`);
           assert.ok(log.calls > 100, `${anim} を かいた`);
           assert.deepEqual(log.nan, [], `${anim} の NaN`);
         }
@@ -337,7 +337,7 @@ test('第22回の 技の エフェクト: 音・みかたの 技の リスト・
   for (const [anim, s] of Object.entries(JOB3_SFX)) assert.ok(audio.includes(`case '${s}':`), `${anim} の 音 ${s} が audio.js に ない`);
   // まえの 技と かさならない
   for (const anim of ANIMS15) {
-    assert.ok(!PARTY_ANIMS.has(anim) && !(anim in JOB2_SFX), `${anim} が battlefx-jobs2.js と かさなる`);
+    assert.ok(!PARTY_ANIMS.has(anim) && !(anim in JOB2_SFX), `${anim} が battlefx-jobs2.js と 重なる`);
   }
   // battle.js が みかたの 技を がめんの したに だし、音を ならす
   const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
@@ -360,9 +360,9 @@ test('第22回の 技の エフェクト: ほかの 技・つぶの かきかた
   const s0 = src.indexOf('const FINE = {');
   const fine = src.slice(s0, src.indexOf('\n};', s0));
   for (const k of Object.keys(JOB3_FINE)) {
-    assert.ok(!(k in JOB_FINE), `${k} が battlefx-jobs.js と かさなる`);
-    assert.ok(!(k in JOB2_FINE), `${k} が battlefx-jobs2.js と かさなる`);
-    assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と かさなる`);
-    assert.ok(!src.includes(`case '${k}':`), `${k} が battlefx.js の つぶと かさなる`);
+    assert.ok(!(k in JOB_FINE), `${k} が battlefx-jobs.js と 重なる`);
+    assert.ok(!(k in JOB2_FINE), `${k} が battlefx-jobs2.js と 重なる`);
+    assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と 重なる`);
+    assert.ok(!src.includes(`case '${k}':`), `${k} が battlefx.js の つぶと 重なる`);
   }
 });

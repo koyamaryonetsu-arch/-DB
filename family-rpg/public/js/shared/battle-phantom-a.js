@@ -34,7 +34,7 @@ export function phantomAPhys(b, c, a, cmd, ev, powMult, targets) {
     const n = fallenAllies(b, c);
     if (n) {
       eff.mult = (eff.mult || 1) * (1 + will * n);
-      ev.lines.push(`たおれた仲間${n}人の火の意志が、${c.name}にやどる！`);
+      ev.lines.push(`倒れた仲間${n}人の火の意志が、${c.name}に宿る！`);
     }
     ev.will = n;
   }
@@ -56,7 +56,7 @@ export function phantomAPhys(b, c, a, cmd, ev, powMult, targets) {
     if (make && (c.clones?.n || 0) < make) makeClones(c, make, 1, ev);
     const n = c.clones?.n || 0;
     eff.hits = (eff.hits || 1) + dance * n;
-    if (n) ev.lines.push(`影分身${n}人も、いっしょにまう！`);
+    if (n) ev.lines.push(`影分身${n}人も、一緒にまう！`);
     ev.clones = n;
     if (c.clones) {
       c.clones.left--;
@@ -73,7 +73,7 @@ export function phantomAPhys(b, c, a, cmd, ev, powMult, targets) {
 function makeClones(c, n, uses, ev) {
   const k = Math.max(1, Math.min(CLONE_MAX, n));
   c.clones = { n: Math.max(k, c.clones?.n || 0), left: Math.max(uses, c.clones?.left || 0) };
-  ev.lines.push(`${c.name}の影分身が、${c.clones.n}人あらわれた！`);
+  ev.lines.push(`${c.name}の影分身が、${c.clones.n}人現れた！`);
   ev.upd.push(c);
 }
 

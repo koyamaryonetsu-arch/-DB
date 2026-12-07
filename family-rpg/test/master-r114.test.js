@@ -39,7 +39,7 @@ const idnOf = (id) => {
   return (e.type === 'multi' ? e.parts.find((p) => p.idn) : e)?.idn || null;
 };
 
-test('マスター技: 超級職の Lv10 の ダメージの 技 52こ ぜんぶ に 型が ある（補助・回復の 4こ は 今の まま）', () => {
+test('マスター技: 超級職の Lv10 の ダメージの 技 52こ 全部 に 型が ある（補助・回復の 4こ は 今の まま）', () => {
   assert.equal(MASTER.length, 56);
   const dmg = MASTER.filter((id) => !NOT_DMG.includes(id));
   assert.equal(dmg.length, 52);
@@ -80,7 +80,7 @@ test('マスター技: 出発点は 今の 1.2倍（数）。もとに もどせ
   assert.equal(ABILITIES.hyper_rescue_sig.effect.parts[0].vsElement, undefined);
 });
 
-test('マスター技: 説明の 1行（何で 強く なるか・とくいな 場面）。遊ぶ 人の ことばは 10しゅるい・記号なし', () => {
+test('マスター技: 説明の 1行（何で 強く なるか・得意な 場面）。遊ぶ 人の 言葉は 10しゅるい・記号なし', () => {
   assert.equal(PLAYER_WORDS.length, 10);
   assert.deepEqual(PLAYER_WORDS.map((w) => w.replace('。', '')).sort(), ['仲間の力で強い', '使うほど強い', '会心が出やすい', '先手で強い', '固い敵に強い', '大きな敵・とどめに強い', '弱った敵に強い', '種族に強い', '群れに強い', 'ためて撃つ'].sort());
   for (const id of Object.keys(MASTER_R114)) {
@@ -88,14 +88,14 @@ test('マスター技: 説明の 1行（何で 強く なるか・とくいな �
     const line = masterLine(id);
     assert.ok(line.length > 0, id);
     assert.equal(a.idLine, line, id);
-    assert.ok(a.desc.endsWith(line), `${id}: 説明の さいごに 1行`);
+    assert.ok(a.desc.endsWith(line), `${id}: 説明の 最後に 1行`);
     assert.doesNotMatch(a.desc, / |　/, `${id}: スペースなし`);
     assert.doesNotMatch(line, /[★☆◎○△×]/, `${id}: 記号なし`);
     const m = MASTER_R114[id];
     const w = m.word === null ? null : m.word || m.scene;
     if (w && SCENE_WORDS[w]) assert.ok(PLAYER_WORDS.includes(SCENE_WORDS[w]), id);
     // まぜ書きを しない（おく義・ぼう御 など）
-    assert.doesNotMatch(a.desc, /おく義|ぼう御|ひっさつ|めいかい|じごく/, id);
+    assert.doesNotMatch(a.desc, /お[く]義|ぼ[う]御|ひっさつ|めいかい|じごく/, id);
   }
   // 男の子の 美少女戦士の 説明にも 1行
   assert.ok(ABILITIES.sailor_moon_sig.masc.desc.endsWith(masterLine('sailor_moon_sig')));
@@ -103,12 +103,12 @@ test('マスター技: 説明の 1行（何で 強く なるか・とくいな �
   assert.ok(Object.values(MASTER_R114).filter((m) => m.type === 'grit').length <= 3);
 });
 
-test('型: 物さしの 強さで 1.0・のばすと 上がる・0.8〜1.4 に おさまる', () => {
+test('型: 物さしの 強さで 1.0・伸ばすと 上がる・0.8〜1.4 に おさまる', () => {
   const c = { side: 'ally', atk: 600, agi: 240, mag: 200, dfn: 700, healPow: 200, maxHp: 1500, hp: 1500, maxMp: 300, mp: 300, buffs: {}, debuffs: {} };
   const ref = typeRaw(c, 'spd', 'phys');
   const idn = { type: 'spd', ref };
   assert.equal(typeMult(c, idn, 'phys'), 1);
-  assert.ok(typeMult({ ...c, agi: 360 }, idn, 'phys') > 1.1, '素早さを のばすと 強い');
+  assert.ok(typeMult({ ...c, agi: 360 }, idn, 'phys') > 1.1, '素早さを 伸ばすと 強い');
   assert.ok(typeMult({ ...c, buffs: { agi: { mult: 1.3, lv: 1 } } }, idn, 'phys') > 1.05, 'ピオリムでも 強い');
   assert.equal(typeMult({ ...c, agi: 5000 }, idn, 'phys'), 1.4, '1.4 まで');
   assert.equal(typeMult({ ...c, agi: 0 }, idn, 'phys'), 0.8, '0.8 まで');
@@ -129,7 +129,7 @@ test('型: 物さしの 強さで 1.0・のばすと 上がる・0.8〜1.4 に �
   assert.equal(typeMult({ ...c, side: 'enemy', agi: 900 }, idn, 'phys'), 1);
 });
 
-test('場面: とくいな 時だけ 上がる（ふつうの 時は 1.0。反動は いつも 1.3）・上限', () => {
+test('場面: 得意な 時だけ 上がる（普通の 時は 1.0。反動は いつも 1.3）・上限', () => {
   const c = { side: 'ally', atk: 600, agi: 300, buffs: {}, debuffs: {} };
   const t = { side: 'enemy', hp: 1000, maxHp: 1000, dfn: 450, agi: 200, status: {}, buffs: {}, debuffs: {}, race: 'beast' };
   const s = { enemies: 1, allyLow: 1 };
@@ -202,7 +202,7 @@ test('戦い: 型・場面が ダメージに かかる（弱った 敵・ボス
   assert.equal(s.calcPhys(sa, se, z, 1, 'phys', true).dmg, n0);
 });
 
-test('戦い: 使うほど 強い・はじめの 番・反動（次の 番が おそい・うでが 痛む。たおれない）', () => {
+test('戦い: 使うほど 強い・初めの 番・反動（次の 番が おそい・腕が 痛む。倒れない）', () => {
   const b = dummyBattle('star_diva');
   const a = b.allies[0];
   const e = b.enemies[0];
@@ -229,7 +229,7 @@ test('戦い: 使うほど 強い・はじめの 番・反動（次の 番が �
   const f0 = h.calcPhys(ha, he, ABILITIES.hs_mirai.effect, 1, 'light', true).dmg;
   ha.idnActed = true;
   const f1 = h.calcPhys(ha, he, ABILITIES.hs_mirai.effect, 1, 'light', true).dmg;
-  assert.ok(Math.abs(f0 / f1 - 1.5) < 0.01, `はじめの 番 ×1.5（${f1} → ${f0}）`);
+  assert.ok(Math.abs(f0 / f1 - 1.5) < 0.01, `初めの 番 ×1.5（${f1} → ${f0}）`);
   // ギア3: 次の 番が おそい
   const r = dummyBattle('rubber');
   const ra = r.allies[0];
@@ -282,7 +282,7 @@ test('弱点の しるし: 合計の 倍で 超弱点・弱点・耐性・超耐
   assert.ok(Math.abs(skillMult(ABILITIES.dk_doruora.effect, { resist: { void: 0 }, race: 'beast' }) - 0.5) < 1e-9);
 });
 
-test('弱点の しるし: 出す 条件（たおした ＋ その 技を 当てた）・きろくは 小さく・セーブに 足す', () => {
+test('弱点の しるし: 出す 条件（倒した ＋ その 技を 当てた）・きろくは 小さく・セーブに 足す', () => {
   const tk = wkToken('slime', 'mera');
   assert.match(tk, /^[0-9a-z]{5}$/);
   assert.equal(wkToken('slime', 'mera'), tk);
@@ -290,7 +290,7 @@ test('弱点の しるし: 出す 条件（たおした ＋ その 技を 当て
   const hits = new Set([tk]);
   assert.equal(wkKnown({ slime: 1 }, hits, 'slime', 'mera'), true);
   assert.equal(wkKnown({}, hits, 'slime', 'mera'), false, 'たおして いない');
-  assert.equal(wkKnown({}, hits, 'slime', 'mera', true), true, 'この 戦いで たおした');
+  assert.equal(wkKnown({}, hits, 'slime', 'mera', true), true, 'この 戦いで 倒した');
   assert.equal(wkKnown({ slime: 1 }, hits, 'slime', 'gira'), false, 'その 技は 当てて いない');
   // 1本の 文字列（5文字ずつ）。多すぎる 時は 古い 方から
   const c = {};
@@ -352,7 +352,7 @@ test('弱点の しるし: 戦いで 当てた 時の きろく（しるしが �
   assert.equal(s.noteWk(sa, se, { wk: 'swm_zenken', id: 'other' }), 0);
 });
 
-test('画面: ねらう 相手を えらぶ 時に しるし（技の 一覧には 出さない）', () => {
+test('画面: ねらう 相手を 選ぶ 時に しるし（技の 一覧には 出さない）', () => {
   const b = src('js/client/battle.js');
   assert.match(b, /this\.pickFoe\(t, \(tid\) => this\.send\(\{ type: 'ability', id: it\.value, target: tid \}\), ab\.name, \{ skill: it\.value \}, back\)/);
   const pick = b.slice(b.indexOf('  pickFoe('), b.indexOf('  // 1体を ねらう'));

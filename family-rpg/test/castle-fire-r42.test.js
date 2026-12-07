@@ -25,7 +25,7 @@ function pillars7() {
   return out;
 }
 
-test('7階: 炎が 吹き上がった 柱の 上に いても、となりの マスへ 出ていける（新しく 入る かべ・柱は とおれない）', () => {
+test('7階: 炎が 吹き上がった 柱の 上に いても、となりの マスへ 出ていける（新しく 入る かべ・柱は 通れない）', () => {
   const map = MAPS[castleMapId(7)];
   const a = pillars7().find((p) => p.ch === 'a');
   const fire = new Set(['@fireA']);
@@ -46,5 +46,5 @@ test('7階: 炎が 吹き上がった 柱の 上に いても、となりの マ
   // 柱の 外に 出たら、ふき上がっている 柱には もどれない
   const [[dx]] = exits;
   f.me = { x: a.x + 0.5 + dx, y: a.y + 0.5 };
-  assert.ok(!f.boxFree(a.x + 0.5 + dx * 0.3, a.y + 0.5), 'もえている 柱には 入れない');
+  assert.ok(!f.boxFree(a.x + 0.5 + dx * 0.3, a.y + 0.5), '燃えている 柱には 入れない');
 });

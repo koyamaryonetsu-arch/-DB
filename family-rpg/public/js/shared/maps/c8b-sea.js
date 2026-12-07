@@ -81,14 +81,14 @@ function addPast(m) {
   m.npcs.push(npc('c8b_diver', 'もぐり漁師', [ASKER8B_POS[2].x, ASKER8B_POS[2].y], 'c8b_diver', 'c8b_diver', { dir: 'left', show: { all: [C8B.abyss] } }));
   for (const k of LETTER8B_SIDE) {
     const p = LETTER8B_SPOTS[k];
-    m.npcs.push(npc(`c8b_bury_${k}`, '手紙をうめる場所', [p.x, p.y], 'capsule_hole', `c8b_letter_bury_${k}`, { solid: false, show: { all: [LETTER8B.start(k)], not: [LETTER8B.bury(k)] } }));
+    m.npcs.push(npc(`c8b_bury_${k}`, '手紙を埋める場所', [p.x, p.y], 'capsule_hole', `c8b_letter_bury_${k}`, { solid: false, show: { all: [LETTER8B.start(k)], not: [LETTER8B.bury(k)] } }));
   }
   // 手紙の 場所・たのむ 人の 立つ マスは 歩ける ままに
   for (const p of [...Object.values(LETTER8B_SPOTS), ...Object.values(ASKER8B_POS)]) if (TILE_INFO[m.tiles[p.y * m.w + p.x]]?.solid) m.tiles[p.y * m.w + p.x] = T.SAND;
   // かんばん（大木の島の 西の はし）
   const sg = { x: C8B_SEA_POS.rootWest.x + 1, y: C8B_SEA_POS.rootWest.y - 1 };
   if (!TILE_INFO[m.tiles[sg.y * m.w + sg.x]]?.solid) {
-    m.signs.push({ x: sg.x, y: sg.y, text: '流木の札だ。\n「← しおの流れにのると、渦潮の岩場へ」' });
+    m.signs.push({ x: sg.x, y: sg.y, text: '流木の札だ。\n「← 潮の流れにのると、渦潮の岩場へ」' });
     m.tiles[sg.y * m.w + sg.x] = T.SIGN;
   }
   // うずしおの岩場の 名前・魔物は 出ない
@@ -109,7 +109,7 @@ function addPresent(s) {
   // 時をこえる手紙: 見つける 所（今。千年前で うめた あと・見つける まで）
   for (const k of LETTER8B_SIDE) {
     const p = LETTER8B_SPOTS[k];
-    s.npcs.push(npc(`c8b_dig_${k}`, '時をこえる手紙', [p.x, p.y], 'capsule_spot', `c8b_letter_dig_${k}`, { solid: false, show: { all: [LETTER8B.bury(k)], not: [LETTER8B.found(k)] } }));
+    s.npcs.push(npc(`c8b_dig_${k}`, '時を越える手紙', [p.x, p.y], 'capsule_spot', `c8b_letter_dig_${k}`, { solid: false, show: { all: [LETTER8B.bury(k)], not: [LETTER8B.found(k)] } }));
   }
 }
 

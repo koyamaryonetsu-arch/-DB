@@ -94,7 +94,7 @@ const hitBy = (b, e, t) => {
 };
 
 // ───────────── 職業の データ ─────────────
-test('第86回 B の 幻の職業: 2つ（tier 4・きわめる 2つ・技 8こ・看板は Lv10 で 一番 MP・幻の はんいの 強さ）', () => {
+test('第86回 B の 幻の職業: 2つ（tier 4・極める 2つ・技 8こ・看板は Lv10 で 一番 MP・幻の はんいの 強さ）', () => {
   assert.deepEqual(R86B_JOBS, ['tenkaichi_king', 'chaos_gunshi']);
   for (const id of R86B_JOBS) {
     const j = JOBS[id];
@@ -185,7 +185,7 @@ test('第86回 B の 技: 16こ ＋ ひらめき 2つ・せつめいと 文字�
 });
 
 // ───────────── なり方・やりこみの 条件 ─────────────
-test('第86回 B の なり方: 2つを きわめて やりこみの 条件も（片方で 条件が 見える・幻の書）', () => {
+test('第86回 B の なり方: 2つを 極めて やりこみの 条件も（片方で 条件が 見える・幻の書）', () => {
   assert.deepEqual(PHANTOM_JOBS.tenkaichi_king.conds.map((x) => [x.use.join('+'), x.goal]), [['fist', 1000], ['counter', 200]]);
   assert.deepEqual(PHANTOM_JOBS.chaos_gunshi.conds.map((x) => [x.use ? x.use.join('+') : x.stat, x.goal]), [['attackSpell', 500], ['sakusen', 500], ['dmgSpell', 400000]]);
   for (const t of ['fist', 'counter', 'sakusen']) assert.ok(PHANTOM_TAGS.includes(t), t);
@@ -198,7 +198,7 @@ test('第86回 B の なり方: 2つを きわめて やりこみの 条件も�
     assert.equal(jobKnown(c, id), false);
     assert.equal(phantomSeen(c, id), false);
     master(c, a);
-    assert.equal(phantomSeen(c, id), true, '片方を きわめると 条件が 見える');
+    assert.equal(phantomSeen(c, id), true, '片方を 極めると 条件が 見える');
     const row = phantomBook(c).find((r) => r.id === id);
     assert.equal(row.known, true);
     assert.equal(row.conds.length, PHANTOM_JOBS[id].conds.length);
@@ -224,7 +224,7 @@ test('第86回 B の なり方: 2つを きわめて やりこみの 条件も�
   assert.deepEqual(unpackFeats(packFeats(f)), f);
 });
 
-test('第86回 B の 条件の 数え方: 素手の 技・カウンターの かまえ・作戦の 技・攻撃の 呪文と 呪文の ダメージ（技の タグ）', () => {
+test('第86回 B の 条件の 数え方: 素手の 技・カウンターの 構え・作戦の 技・攻撃の 呪文と 呪文の ダメージ（技の タグ）', () => {
   // タグ: 格闘王・もとの 伝説の 素手の 技は fist。かまえは counter。軍師の 作戦の 技は sakusen
   for (const id of ['tkk_reigan', 'tkk_amaguri', 'tkk_sandan', 'mk_youga', 'hr_kidan', 'hr_senju', 'monk_sig', 'ms_amaguri']) if (ABILITIES[id]) assert.ok(abilityTags(id).includes('fist'), id);
   for (const id of ['tkk_mikiri', 'tenkaichi_king_sig', 'ranma_sig', 'ms_kawashi']) assert.ok(abilityTags(id).includes('counter'), id);
@@ -280,7 +280,7 @@ test('第86回 B の 格闘王: 霊丸は 8発（札）・カウンターが 決
   assert.equal(reiLeft(M), 3);
 });
 
-test('第86回 B の 霊丸・昇天破: 攻撃を 受けると 霊丸を 2発 のせた 竜巻（ふつうより 強い）・たりなければ ふつうの 飛竜昇天破・来なければ 風の 一ふり', () => {
+test('第86回 B の 霊丸・昇天破: 攻撃を 受けると 霊丸を 2発 乗せた 竜巻（普通より 強い）・たりなければ 普通の 飛竜昇天破・来なければ 風の 一ふり', () => {
   const run = (rei, seed = 7) => {
     const { b } = setup(['tenkaichi_king'], { seed, enemies: ['rockman', 'rockman'] });
     const [K] = b.allies;
@@ -295,16 +295,16 @@ test('第86回 B の 霊丸・昇天破: 攻撃を 受けると 霊丸を 2発 �
     return { ev, K, dealt };
   };
   const full = run(8);
-  assert.ok(full.ev.r86bReiHiryu, '霊丸を のせた 竜巻');
+  assert.ok(full.ev.r86bReiHiryu, '霊丸を 乗せた 竜巻');
   assert.equal(full.ev.r86bReiHiryu.shots, 2);
   assert.equal(full.ev.r86bReiHiryu.targets.length, 2, '敵全体');
   assert.equal(reiLeft(full.K), 8 - 2 + 1, '2発 使って、カウンターで 1発 もどる');
   assert.equal(full.K.stance, null);
   const weak = run(1);
   assert.ok(!weak.ev.r86bReiHiryu, '霊丸が たりない');
-  assert.ok(weak.ev.r84bHiryuRet?.some((x) => x.by === weak.K.id), 'ふつうの 飛竜昇天破');
+  assert.ok(weak.ev.r84bHiryuRet?.some((x) => x.by === weak.K.id), '普通の 飛竜昇天破');
   assert.equal(reiLeft(weak.K), 2, '霊丸は 使わず、カウンターで 1発 もどる');
-  assert.ok(full.dealt > weak.dealt * 1.4, `のせた 方が 強い ${full.dealt} ${weak.dealt}`);
+  assert.ok(full.dealt > weak.dealt * 1.4, `乗せた 方が 強い ${full.dealt} ${weak.dealt}`);
   // 攻撃が 来なかった: 次の 自分の 番の はじめに 風の 一ふり ＋ MP 半分（もとと おなじ）
   const { b } = setup(['tenkaichi_king'], { seed: 2 });
   const [K] = b.allies;
@@ -316,11 +316,11 @@ test('第86回 B の 霊丸・昇天破: 攻撃を 受けると 霊丸を 2発 �
   assert.equal(reiLeft(K), 8, '来なければ 霊丸は へらない');
 });
 
-test('第86回 B の 格闘王: 水と お湯の すがた（伝説と おなじ 25%）・1回だけ 立ち上がる（2回めは ない）', () => {
+test('第86回 B の 格闘王: 水と お湯の 姿（伝説と おなじ 25%）・1回だけ 立ち上がる（2回めは ない）', () => {
   const { b } = setup(['tenkaichi_king'], { seed: 4 });
   const [K] = b.allies;
   assert.equal(formPct(K), 0.25);
-  assert.equal(formOf(K), 'oyu', 'はじめは お湯');
+  assert.equal(formOf(K), 'oyu', '初めは お湯');
   act(b, K, { type: 'ability', id: 'tkk_kaburu', form: 'mizu' });
   assert.equal(formOf(K), 'mizu');
   assert.equal(pub(K).r84bForm, 'mizu');
@@ -336,7 +336,7 @@ test('第86回 B の 格闘王: 水と お湯の すがた（伝説と おなじ
 });
 
 // ───────────── 混とんの大軍師 ─────────────
-test('第86回 B の 大魔法の時間: 4つ目の 作戦（25%）・となえて いる 仲間だけ 受ける ダメージが へる・となえた 力で うつ 呪文が 強い・作戦は 1つだけ', () => {
+test('第86回 B の 大魔法の時間: 4つ目の 作戦（25%）・唱えて いる 仲間だけ 受ける ダメージが へる・唱えた 力で うつ 呪文が 強い・作戦は 1つだけ', () => {
   const { b } = setup(['chaos_gunshi', 'hoshin_gunshi', 'doramata'], { seed: 5 });
   const [G, H, D] = b.allies;
   assert.deepEqual(sakusenSet(G), ['seme', 'mamori', 'sokkou', 'mahou']);
@@ -372,7 +372,7 @@ test('第86回 B の 大魔法の時間: 4つ目の 作戦（25%）・となえ�
   assert.equal(activePlan(b).kind, 'mamori');
 });
 
-test('第86回 B の 早口（半分）・みんなでとなえる（仲間全員が となえる）', () => {
+test('第86回 B の 早口（半分）・みんなで唱える（仲間全員が 唱える）', () => {
   // 早口: 運が よければ すぐ 動ける・悪ければ ふつう（わりあいは 0.5）
   for (const ok of [true, false]) {
     const { b } = setup(['chaos_gunshi'], { seed: 6 });
@@ -387,14 +387,14 @@ test('第86回 B の 早口（半分）・みんなでとなえる（仲間全�
   K.status.silence = { turns: 3 };
   const ev = act(b, G, { type: 'ability', id: 'kon_minna' });
   assert.ok(chanting(G) && chanting(D), 'みんな となえて いる');
-  assert.ok(!K.r85aChant, '呪文ふうじの 人は となえられない');
+  assert.ok(!K.r85aChant, '呪文ふうじの 人は 唱えられない');
   assert.deepEqual(ev.r86bChantAll.sort(), [G.id, D.id].sort());
   // となえて いる 仲間は 大砲が うてる
   assert.equal(r85aLocked(D, ABILITIES.lina_sig), false);
   assert.ok(dmgOf(act(b, D, { type: 'ability', id: 'lina_sig' })) > 0);
 });
 
-test('第86回 B の 太極・ギガ・スレイブ: となえて から・敵の ふつうの 強化を 消す（ボスの しかけは 消さない）・のこりの MP を 全部・上限（作戦が あっても）', () => {
+test('第86回 B の 太極・ギガ・スレイブ: 唱えて から・敵の 普通の 強化を 消す（ボスの しかけは 消さない）・残りの MP を 全部・上限（作戦が あっても）', () => {
   const { b } = setup(['chaos_gunshi'], { seed: 8, enemies: ['rockman', 'rockman'] });
   const [G] = b.allies;
   assert.equal(r85aLocked(G, ABILITIES.chaos_gunshi_sig), true, 'となえて いないと えらべない');
@@ -404,10 +404,10 @@ test('第86回 B の 太極・ギガ・スレイブ: となえて から・敵�
   G.r85aChant = { left: 3 };
   G.mp = 500;
   const ev = act(b, G, { type: 'ability', id: 'chaos_gunshi_sig' });
-  assert.ok(!e1.buffs.atk, 'ふつうの 強化は 消える');
+  assert.ok(!e1.buffs.atk, '普通の 強化は 消える');
   assert.ok(e2.buffs.def, 'ずっと つづく しかけは のこる');
   assert.equal(G.mp, 0, 'MP は 0');
-  assert.ok(!G.r85aChant, 'となえは 消える');
+  assert.ok(!G.r85aChant, '唱えは 消える');
   assert.ok(ev.r86bGiga.used >= 500 && ev.r86bGiga.gone === 1);
   for (const r of ev.results.filter((x) => x.dmg > 0)) assert.ok(r.dmg <= GIGA_CAP);
   // ボスは 最大HP の 3わりまで（MP 999・攻めの 作戦・大魔法の時間でも）
@@ -434,7 +434,7 @@ test('第86回 B の 太極・ギガ・スレイブ: となえて から・敵�
 });
 
 // ───────────── オート ─────────────
-test('第86回 B の オート: 格闘王は 前触れ・強化した 敵に 霊丸・昇天破／大軍師は ボスで 大魔法の時間・強化した 敵に 太極・ギガ・スレイブ／ほかの 職業は かわらない', () => {
+test('第86回 B の オート: 格闘王は 前触れ・強化した 敵に 霊丸・昇天破／大軍師は ボスで 大魔法の時間・強化した 敵に 太極・ギガ・スレイブ／ほかの 職業は 変わらない', () => {
   const pick = (job, fn = () => {}, o = {}) => {
     const s = setup([job], { seed: 11, boss: true, ...o });
     const [me] = s.b.allies;
@@ -446,7 +446,7 @@ test('第86回 B の オート: 格闘王は 前触れ・強化した 敵に 霊
     return out;
   };
   const tele = pick('tenkaichi_king', (s) => { s.b.enemies[0].telegraph = { name: '大技' }; });
-  assert.ok(tele.some((c) => c.id === 'tenkaichi_king_sig'), '前触れに かまえる');
+  assert.ok(tele.some((c) => c.id === 'tenkaichi_king_sig'), '前触れに 構える');
   const pumped = pick('tenkaichi_king', (s) => { s.b.enemies[0].buffs = { atk: { mult: 1.5, left: 3 }, def: { mult: 1.5, left: 3 } }; });
   assert.ok(pumped.some((c) => c.id === 'tenkaichi_king_sig'));
   const plan = pick('chaos_gunshi');
@@ -471,7 +471,7 @@ test('第86回 B の オート: 格闘王は 前触れ・強化した 敵に 霊
   }
 });
 
-test('第86回 B の 合体技・職業の試練: 霊丸の 技は 割り引いて 数える・まぼろしは かまえと みんなでとなえるを 使わない', () => {
+test('第86回 B の 合体技・職業の試練: 霊丸の 技は 割り引いて 数える・まぼろしは 構えと みんなで唱えるを 使わない', () => {
   const { b } = setup(['tenkaichi_king']);
   const [K] = b.allies;
   assert.equal(reiDualMult(K, ABILITIES.tkk_reigan), 1);
@@ -571,7 +571,7 @@ test('第86回 B の 文字: 新しい ファイルは 漢字チェックの 対
 });
 
 // ───────────── まぜた パーティー ─────────────
-test('第86回 B の まぜた パーティー: 格闘王・大軍師と もとの 4つの 伝説（霊丸・すがた・作戦・となえる）が おたがいを こわさない', () => {
+test('第86回 B の まぜた パーティー: 格闘王・大軍師と もとの 4つの 伝説（霊丸・姿・作戦・唱える）が おたがいを こわさない', () => {
   const { b, chars } = setup(['tenkaichi_king', 'chaos_gunshi', 'hoshin_gunshi', 'hiryu_master', 'doramata', 'makai_prince'], { seed: 86, enemies: ['rockman', 'rockman'] });
   const [K, G, H, R, D, M] = b.allies;
   for (const a of b.allies) { a.maxHp = a.hp = 4000; }
@@ -579,7 +579,7 @@ test('第86回 B の まぜた パーティー: 格闘王・大軍師と もと�
   act(b, G, { type: 'ability', id: 'kon_sakusen', sakusen: 'mahou' });
   act(b, D, { type: 'ability', id: 'ln_tonaeru' });
   act(b, H, { type: 'ability', id: 'hg_gorei', target: D.id });
-  assert.ok(D.r85aChant, '号令で 動いても となえは のこる');
+  assert.ok(D.r85aChant, '号令で 動いても 唱えは 残る');
   assert.ok(dmgOf(act(b, D, { type: 'ability', id: 'lina_sig' })) > 0);
   assert.equal(activePlan(b).kind, 'mahou');
   // 格闘王と 魔界の王の子の れい丸は べつ・らんまの すがたも べつ
@@ -596,7 +596,7 @@ test('第86回 B の まぜた パーティー: 格闘王・大軍師と もと�
   const ev = hitBy(b, b.enemies[0], K);
   assert.equal(ev.r86bReiHiryu?.by, K.id);
   assert.equal(reiLeft(K), 7 - 2 + 1);
-  assert.equal(R.stance?.kind, 'hiryu', '達人の かまえは のこる');
+  assert.equal(R.stance?.kind, 'hiryu', '達人の 構えは 残る');
   assert.ok(!R.stance.rei86);
   // オート: みんな こわれない（600 ちくたく）
   b.allies.forEach((x, i) => { x.abilities = learnedAbilities(chars[i]); });

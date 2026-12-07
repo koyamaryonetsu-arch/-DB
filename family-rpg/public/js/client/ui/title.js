@@ -101,7 +101,7 @@ export function showTitle(game) {
       home.textContent = up ? '家族サーバーで遊ぶ（動いています）' : '家族サーバー（今はお休み中）';
       home.classList.toggle('down', !up);
       if (!up) {
-        homeNote.textContent = '家族サーバーのPCが動いていないみたい。「▶ 始める」で一人で遊べます（あとで家族サーバーに合わせられます）';
+        homeNote.textContent = '家族サーバーのPCが動いていないみたい。「▶ 始める」で一人で遊べます（後で家族サーバーに合わせられます）';
         homeNote.className = 'small warn';
       }
     });
@@ -313,7 +313,7 @@ function request(game, msg, want) {
     setTimeout(() => {
       if (game.transferWaiter) {
         game.transferWaiter = null;
-        resolve({ ok: false, text: '通信がおくれています' });
+        resolve({ ok: false, text: '通信が遅れています' });
       }
     }, 8000);
   });
@@ -375,13 +375,13 @@ export function showTransfer(game, chars) {
     body.innerHTML = '';
     body.append(
       el('div', { class: 'small', text: `キャラクターを、べつの場所へ連れていけます。\n今いる場所: ${where}` }),
-      el('div', { class: 'detail', text: 'れい: 家族サーバーの電源がないときに、スマホの「一人で遊ぶモード」で進めたキャラを、あとで家族サーバーに連れてくる。\n書き出したあとは、連れていった先で続きを遊んでね（両方で遊ぶと、あとで進んだほうのデータになります）。' }),
+      el('div', { class: 'detail', text: 'れい: 家族サーバーの電源がないときに、スマホの「一人で遊ぶモード」で進めたキャラを、後で家族サーバーに連れてくる。\n書き出したあとは、連れていった先で続きを遊んでね（両方で遊ぶと、後で進んだほうのデータになります）。' }),
       el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } },
         el('button', { class: 'btn primary', text: '① キャラを書き出す', disabled: !chars.length, onclick: pickExport }),
         el('button', { class: 'btn primary', text: '② コードから連れてくる', onclick: importView })),
       game.net.mode === 'server'
         ? el('div', { class: 'col', style: { gap: '0.3em' } },
-          el('div', { class: 'small', text: 'PCがついていない時も、スマホだけで遊べる「一人で遊ぶサイト」があります。ここから開くと、この家族サーバーのアドレスを覚えるので、あとで1タップで連れてこられます。' }),
+          el('div', { class: 'small', text: 'PCがついていない時も、スマホだけで遊べる「一人で遊ぶサイト」があります。ここから開くと、この家族サーバーのアドレスを覚えるので、後で1タップで連れてこられます。' }),
           el('div', { class: 'row' }, el('button', { class: 'btn', text: '📱 一人で遊ぶサイトを開く', onclick: () => goTo(game, linkToSite(game.net.site || DEFAULT_SITE, { server: siteServerAddress(game.net) })) })))
         : null);
   };
@@ -443,7 +443,7 @@ export function showTransfer(game, chars) {
     } else {
       codeRows.push(el('div', { class: 'warn', text: `コードが長いので、${parts.length}つに分けました。LINEでは1つずつ送ってね（どの順番で、はりつけても大丈夫）。` }));
       parts.forEach((part, i) => {
-        const { ta, btn } = copyBox(part, `${i + 1}つめをコピー`, `${i + 1}つめをコピーしました！　送ったら、つぎのコードもコピーしてね。全部そろうと、むこうで読めます。`);
+        const { ta, btn } = copyBox(part, `${i + 1}つめをコピー`, `${i + 1}つめをコピーしました！　送ったら、つぎのコードもコピーしてね。全部そろうと、向こうで読めます。`);
         codeRows.push(el('div', { class: 'col', style: { gap: '0.3em' } }, el('div', { class: 'small gold', text: `${i + 1}つめ（${parts.length}つのうち）` }), ta, el('div', { class: 'row' }, btn)));
       });
       const all = copyBox(r.code, '全部まとめてコピー', `全部コピーしました！　メモ・メール・AirDropなら、このまま1回で送れます。${pasteHelp}`);
@@ -525,7 +525,7 @@ export function showTransfer(game, chars) {
         got = all;
         ta.value = '';
         showGot(p);
-        msg.textContent = `${p.reason}。のこりのコードを、わくにはりつけて「連れてくる」をおしてね。`;
+        msg.textContent = `${p.reason}。残りのコードを、わくにはりつけて「連れてくる」をおしてね。`;
         msg.className = 'small good';
         game.audio.sfx('confirm');
         return;
@@ -673,7 +673,7 @@ export function showCreate(game) {
       jester: '何が起こるかな？', salaryman: 'チームを支える', idol: 'みんなの人気者', railman: '時間に正確', ballplayer: 'かっとばせ！',
       schoolkid: 'のびざかり！', civil_local: '町を守る', cook: '食べて元気に', parttimer: '何でもこなす',
       neet: 'のびしろ無限大', saiyan: '戦闘民族', youtuber: '動画で人気者', gamer: 'ゲームの達人', okan: 'みんなのおかん',
-      spy: '秘密の任務', shonen_tantei: 'なぞを解く', neko_robot: '未来から来た', kappa: 'すもうが得意',
+      spy: '秘密の任務', shonen_tantei: 'なぞを解く', neko_robot: '未来から来た', kappa: '相撲が得意',
       rurouni: '旅の剣士でござる',
       magician: 'タネも仕掛けもない', alchemist: '形を作り替える',
       plumber: 'ジャンプが得意',

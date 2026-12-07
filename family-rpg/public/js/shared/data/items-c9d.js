@@ -31,11 +31,11 @@ const K = C9D_K;
 const TK = { src: 'c9d' };
 const TREASURE = {
   // ふたごの道 1階
-  c9dt_echo_hat: { ...H(false, 4, K.c2), ...TK, name: 'こだまのぼうし', bonus: { hp: 50, mag: 16, heal: 14 }, resist: { wind: 0.8 }, desc: '耳のところが、ラッパのようにひらいたぼうし。小さな声も、よく聞こえる。風に強い。' },
-  c9dt_twin_shield: { ...S(4, K.c4), ...TK, name: '双子星のたて', bonus: { hp: 52 }, resist: { light: 0.85, dark: 0.85 }, desc: 'ならんだ2つの星がかがやく、まるいたて。光と闇に少し強い。' },
+  c9dt_echo_hat: { ...H(false, 4, K.c2), ...TK, name: 'こだまのぼうし', bonus: { hp: 50, mag: 16, heal: 14 }, resist: { wind: 0.8 }, desc: '耳のところが、ラッパのように開いたぼうし。小さな声も、よく聞こえる。風に強い。' },
+  c9dt_twin_shield: { ...S(4, K.c4), ...TK, name: '双子星のたて', bonus: { hp: 52 }, resist: { light: 0.85, dark: 0.85 }, desc: 'ならんだ2つの星がかがやく、丸いたて。光と闇に少し強い。' },
   // ふたごの道 2階
-  c9dt_valley_gi: { ...A('gi', 4, K.c6), ...TK, name: '谷風の道着', bonus: { agi: 16, str: 12 }, resist: { wind: 0.85 }, desc: '深い谷をふきぬける風のように、かるい道着。素早さと力が上がる。風に少し強い。' },
-  c9dt_sleep_mail: { ...A('heavy', 4, K.c8), ...TK, name: 'ねむり星のよろい', bonus: { hp: 56, agi: -2 }, resist: { dark: 0.8, confuse: 0.8 }, desc: '灰色の石のように、しずかに光るよろい。闇に強く、混乱しにくい。' },
+  c9dt_valley_gi: { ...A('gi', 4, K.c6), ...TK, name: '谷風の道着', bonus: { agi: 16, str: 12 }, resist: { wind: 0.85 }, desc: '深い谷をふきぬける風のように、軽い道着。素早さと力が上がる。風に少し強い。' },
+  c9dt_sleep_mail: { ...A('heavy', 4, K.c8), ...TK, name: 'ねむり星のよろい', bonus: { hp: 56, agi: -2 }, resist: { dark: 0.8, confuse: 0.8 }, desc: '灰色の石のように、静かに光るよろい。闇に強く、混乱しにくい。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つ）─────
@@ -44,7 +44,7 @@ const BOSS = {
   // あそびたい魔人 ムウ: 1人 1つの アクセサリー（第1章の おわりの お守り）
   c9db_star_brooch: {
     ...C(3), ...PB, boss: 'c9d_mu', unique: true, name: 'ねむり星のブローチ', bonus: { hp: 130, str: 33, def: 33, mag: 33, agi: 30, heal: 28 }, resist: { sleep: 0.5, dark: 0.85 },
-    desc: 'ムウとムウムウが、おそろいでつけていた、星の形のブローチ。だれでも装備でき、すべての力が大きく上がる。ねむりにくい。',
+    desc: 'ムウとムウムウが、おそろいでつけていた、星の形のブローチ。だれでも装備でき、全ての力が大きく上がる。ねむりにくい。',
   },
 };
 

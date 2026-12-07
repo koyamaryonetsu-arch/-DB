@@ -33,19 +33,19 @@ const bondOpen = (pool) => pool.every((c) => has(c, 'monster_bond'));
 //   need … 目標の 数（2人で 1〜2時間 いっしょに 遊べば 3つとも とどく くらい）
 //   text … 画面の 文（n は need）/ open(pool) … 出して よいか（なければ いつでも）
 export const MISSIONS = {
-  kill: { need: 60, text: (n) => `いっしょに魔物を${n}ひきたおす` },
-  win: { need: 25, text: (n) => `いっしょに戦いに${n}回勝つ` },
-  kinds: { need: 12, text: (n) => `いっしょに${n}しゅるいの魔物をたおす` },
-  safe: { need: 15, text: (n) => `だれもたおれずに、いっしょに${n}回勝つ` },
-  big: { need: 6, text: (n) => `魔物4ひきいじょうのむれに、いっしょに${n}回勝つ` },
-  skill: { need: 80, text: (n) => `いっしょの戦いで、呪文や技を${n}回使う` },
-  chest: { need: 4, text: (n) => `いっしょに宝箱を${n}こ開ける` },
-  floor: { need: 6, text: (n) => `いっしょにダンジョンの${n}つの階へ行く` },
-  first: { need: 3, text: (n) => `先手をとった戦いに、いっしょに${n}回勝つ` },
-  dual: { need: 4, text: (n) => `いっしょの戦いで、合体技を${n}回出す`, open: dualOpen },
-  boss: { need: 1, text: (n) => `いっしょにボスを${n}体たおす`, open: tmOpen },
-  tmap: { need: 1, text: (n) => `いっしょに宝の地図の洞窟を${n}つクリアする`, open: tmOpen },
-  friend: { need: 2, text: (n) => `いっしょに勝った戦いで、魔物が${n}回仲間になりたがる`, open: bondOpen },
+  kill: { need: 60, text: (n) => `一緒に魔物を${n}ひきたおす` },
+  win: { need: 25, text: (n) => `一緒に戦いに${n}回勝つ` },
+  kinds: { need: 12, text: (n) => `一緒に${n}しゅるいの魔物を倒す` },
+  safe: { need: 15, text: (n) => `だれも倒れずに、一緒に${n}回勝つ` },
+  big: { need: 6, text: (n) => `魔物4ひきいじょうのむれに、一緒に${n}回勝つ` },
+  skill: { need: 80, text: (n) => `一緒の戦いで、呪文や技を${n}回使う` },
+  chest: { need: 4, text: (n) => `一緒に宝箱を${n}こ開ける` },
+  floor: { need: 6, text: (n) => `一緒にダンジョンの${n}つの階へ行く` },
+  first: { need: 3, text: (n) => `先手をとった戦いに、一緒に${n}回勝つ` },
+  dual: { need: 4, text: (n) => `一緒の戦いで、合体技を${n}回出す`, open: dualOpen },
+  boss: { need: 1, text: (n) => `一緒にボスを${n}体倒す`, open: tmOpen },
+  tmap: { need: 1, text: (n) => `一緒に宝の地図の洞窟を${n}つクリアする`, open: tmOpen },
+  friend: { need: 2, text: (n) => `一緒に勝った戦いで、魔物が${n}回仲間になりたがる`, open: bondOpen },
 };
 export const MISSION_KINDS = Object.keys(MISSIONS);
 // 何も 開いて いない 時でも 出せる しゅるい（3つ いじょう ある こと。テストで たしかめる）
@@ -87,7 +87,7 @@ export function weekReward(i, level) {
 // ───── 3つとも 達成した 週の 合計で もらえる、ここだけの しょうごうと スタンプ（強さには 関係 なし）─────
 //   「続けて」では なく「合計」で 数える（家族が 毎週 遊べるとは かぎらない。1週 とぎれても なくならない）
 export const MILESTONES = [
-  { n: 2, title: 'なかよしパーティー', stamp: 'いっしょだと楽しい！' },
+  { n: 2, title: 'なかよしパーティー', stamp: '一緒だと楽しい！' },
   { n: 4, title: 'きずなの仲間', stamp: 'チームワーク！' },
   { n: 8, title: '家族の星', stamp: '家族最高！' },
   { n: 12, title: 'きずなの勇者たち', stamp: 'ミッション達成！' },

@@ -93,5 +93,5 @@ export function giftNewsText(n, now = false) {
   const name = own(ITEMS, n?.item) ? ITEMS[n.item].name : '道具';
   const k = Math.max(1, Math.floor(Number(n?.n) || 1));
   const from = String(n?.from || '家族');
-  return now ? `${from}から${qtyText(name, k)}もらった！` : `${from}から${name}${k > 1 ? `が${k}こ` : 'が'}とどいていた！\n（袋に入っているよ）`;
+  return now ? `${from}から${qtyText(name, k)}もらった！` : `${from}から${name}${k > 1 ? `が${k}こ` : 'が'}届いていた！\n（袋に入っているよ）`;
 }

@@ -90,7 +90,7 @@ function bossAct(b, m, cmd = { type: 'ability', id: 'm_pm_dazzled' }) {
 }
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（plan-ch6.md の 9）: 出現表・きまった 戦い・背景・曲・店・宝箱・ゲスト', () => {
+test('名前の 約束（plan-ch6.md の 9）: 出現表・決まった 戦い・背景・曲・店・宝箱・ゲスト', () => {
   for (const t of ['t6_past_field', 't6_shrine', 't6_ruin_up', 't6_ruin_low']) assert.equal(ENCOUNTER_TABLES[t], ENCOUNTERS_PAST[t], t);
   assert.deepEqual(ZONE_BG_PAST, { t6_past_field: 'past_field', t6_shrine: 'toki_shrine', t6_ruin_up: 'toki_ruin', t6_ruin_low: 'toki_ruin' });
   for (const [t, bg] of Object.entries(ZONE_BG_PAST)) assert.equal(ZONE_BG[t], bg);
@@ -149,14 +149,14 @@ test('魔物: 新しい 13しゅ（フィールド 4・時のほこら 3・時�
   for (const v of PAST_VARIANTS) assert.ok(MONSTERS[v]?.variant && MONSTER_ART[MONSTERS[v].art], v);
 });
 
-test('落とす物: ボスは かならず 1人 1つの ★5（レア度3）と、一番 めずらしい 色の ★5の 武器。第1部の 最後の ★5より 少し 強い', () => {
+test('落とす物: ボスは 必ず 1人 1つの ★5（レア度3）と、一番 めずらしい 色の ★5の 武器。第1部の 最後の ★5より 少し 強い', () => {
   for (const [id, [acc, weapon]] of Object.entries(PAST_DROPS)) {
     assert.deepEqual(MONSTERS[id].drops.boss, [acc], id);
     assert.deepEqual(MONSTERS[id].drops.rare, [weapon, 1], id);
     const rng = makeRng(4);
     for (let i = 0; i < 20; i++) {
       const got = rollDrops(id, rng);
-      assert.ok(got.includes(acc) && got.includes(weapon), `${id}: かならず ${got}`);
+      assert.ok(got.includes(acc) && got.includes(weapon), `${id}: 必ず ${got}`);
     }
     assert.ok(monsterDrops(id).some((d) => d.item === acc && d.rate === 1));
     const a = ITEMS[acc], w = ITEMS[weapon];
@@ -213,17 +213,17 @@ test('出現表: どの 表も 今の 魔物が いる・数は 0〜3。階ご�
         assert.ok(MONSTERS[sp], sp);
         assert.ok(mn >= 0 && mx >= mn && mx <= 3);
       }
-      assert.ok(e.group.some(([, mn]) => mn >= 1), '1体は かならず 出る');
+      assert.ok(e.group.some(([, mn]) => mn >= 1), '1体は 必ず 出る');
     }
   }
   for (const [t, ids] of [['t6_past_field', FIELD], ['t6_shrine', SHRINE], ['t6_ruin_up', RUIN_UP], ['t6_ruin_low', RUIN_LOW]]) for (const id of ids) assert.ok(sps(t).has(id), `${t}: ${id}`);
   assert.ok(sps('t6_past_field').has('root_sprite'), '根っこのこびと');
-  assert.ok(sps('t6_ruin_up').has('clockwork_guard'), 'からくりの守り手（むかしの 勇者の 時代の からくり）');
+  assert.ok(sps('t6_ruin_up').has('clockwork_guard'), 'からくりの守り手（昔の 勇者の 時代の からくり）');
   for (const id of RUIN_LOW) assert.ok(!sps('t6_ruin_up').has(id), `${id} は 下の 階だけ`);
 });
 
 // ───────────── サンドクロック ─────────────
-test('サンドクロック: 動く たびに 砂が 落ちる → 落ちきると かならず 前触れ → 大砂流（身を 守ると 半分）。おわると 砂は いっぱい', () => {
+test('サンドクロック: 動く たびに 砂が 落ちる → 落ちきると 必ず 前触れ → 大砂流（身を 守ると 半分）。終わると 砂は いっぱい', () => {
   const { b, m, a } = battle({ seed: 21 });
   m.hp = m.maxHp = 999999;
   const conf = MONSTERS[SAND_CLOCK].ch6.sand;
@@ -256,7 +256,7 @@ test('サンドクロック: 動く たびに 砂が 落ちる → 落ちきる�
   assert.ok(dmg(a[1]) < dmg(a[0]), `${dmg(a[1])} < ${dmg(a[0])}`);
 });
 
-test('サンドクロック: 氷を 当てると 砂が こおって もどる（1回の 行動で 1回）。前触れの 間に 氷を 当てると 大砂流は 止まる', () => {
+test('サンドクロック: 氷を 当てると 砂が 凍って もどる（1回の 行動で 1回）。前触れの 間に 氷を 当てると 大砂流は 止まる', () => {
   const { b, m, a } = battle({ seed: 22 });
   m.hp = m.maxHp = 999999;
   const conf = MONSTERS[SAND_CLOCK].ch6.sand;
@@ -301,7 +301,7 @@ test('サンドクロック: HPが へると 砂の いっぱいが へる（は
 });
 
 // ───────────── ギアドン ─────────────
-test('ギアドン: gear.every 回 動くと かならず 時を覚える → wind 回で まきもどし（覚えた ときの HPまで もどる）', () => {
+test('ギアドン: gear.every 回 動くと 必ず 時を覚える → wind 回で まきもどし（覚えた ときの HPまで もどる）', () => {
   const { b, m, a } = battle({ seed: 31, enemies: [GEARDON] });
   const conf = MONSTERS[GEARDON].ch6.gear;
   for (let i = 1; i < conf.every; i++) {
@@ -389,7 +389,7 @@ test('ギアドン: ギアプレスの 前触れ（覚えて いる 間は 出�
 });
 
 // ───────────── オート ─────────────
-test('ふつうの オート: 大砂流・ギアプレスが 自分の 番より 先に 来る ときは、HPが へっていれば よく 身を 守る。知っている 人は 氷・雷を 使う', () => {
+test('普通の オート: 大砂流・ギアプレスが 自分の 番より 先に 来る ときは、HPが へっていれば よく 身を 守る。知っている 人は 氷・雷を 使う', () => {
   const decide = () => ({ type: 'attack', target: 'e1' });
   // ふつうの オート
   let guards = 0, full = 0;
@@ -458,7 +458,7 @@ test('シミュレーション: tools/sim-ch6.mjs（超級職 4人・その こ�
   assert.ok(CH6_KIT.gear.daikenja.includes('p6_sand_pendant') && CH6_KIT.gear.hero.includes('p6_ruin_sword'));
 });
 
-test('きまった 戦い sand_clock・geardon: 台本の ["showMon", id] → ["battle", id] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 180000 }, async () => {
+test('決まった 戦い sand_clock・geardon: 台本の ["showMon", id] → ["battle", id] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 180000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(61), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -546,7 +546,7 @@ test('宝箱（PAST_TREASURE）: 時のほこら 6・時の遺跡 14・千年前
   }
 });
 
-test('★の きまり・錬金・読みがな: ランク10は ★5（店の 品は ★1）。素材の レシピ 3つ', () => {
+test('★の 決まり・錬金・読みがな: ランク10は ★5（店の 品は ★1）。素材の レシピ 3つ', () => {
   for (const [id, it] of Object.entries(ITEMS_PAST)) {
     if (!['weapon', 'armor', 'shield', 'head', 'acc'].includes(it.type)) continue;
     assert.equal(starsOf(id), it.price > 0 ? 1 : 5, id);
@@ -613,7 +613,7 @@ test('仮の 台本: ["showMon", "sand_clock"] → ["battle", "sand_clock"] で 
   assert.ok(start, '戦いが 始まる');
   assert.equal(start.snap.bg, 'toki_shrine');
   assert.ok(start.snap.combatants.some((x) => x.species === 'sand_clock'));
-  assert.ok(ken.msgs.some((x) => x.t === 'battleEnd' || x.t === 'battleResult' || (x.t === 'battle' && x.end)) || !world.battles.size, 'さいごまで');
+  assert.ok(ken.msgs.some((x) => x.t === 'battleEnd' || x.t === 'battleResult' || (x.t === 'battle' && x.end)) || !world.battles.size, '最後まで');
 });
 
 // ───────────── 絵 ─────────────
@@ -657,7 +657,7 @@ test('絵: 新しい 魔物 13しゅと ボス 2体（パレットの 中・は�
     d.draw(b.g, 1);
     assert.notDeepEqual(a.pts, b.pts, `${id}: コマで うごく`);
     const used = new Set([...a.colors, ...b.colors].map((c) => c.toLowerCase()));
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: つかわない いろ`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: 使わない いろ`);
   }
   // ボスは 大きく（台本の showMon でも）・地面の 線に おさまる
   for (const id of PAST_BOSSES) {

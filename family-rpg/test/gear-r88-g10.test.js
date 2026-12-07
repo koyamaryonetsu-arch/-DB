@@ -40,13 +40,13 @@ function fight(chars) {
   return b;
 }
 
-test('G10: 品の 数（ナルト 37・きめつのやいば 33）。作品・読みがな・入れない 品', () => {
+test('G10: 品の 数（ナルト 37・鬼滅の刃 33）。作品・読みがな・入れない 品', () => {
   assert.equal(ids('naruto').length, 37);
   assert.equal(ids('kimetsu').length, 33);
   assert.equal(Object.keys(ITEMS_R88_NARUTO).length, 37);
   assert.equal(Object.keys(ITEMS_R88_KIMETSU).length, 33);
   assert.equal(WORKS.naruto.name, 'ナルト');
-  assert.equal(WORKS.kimetsu.name, 'きめつのやいば');
+  assert.equal(WORKS.kimetsu.name, '鬼滅の刃');
   for (const id of [...ids('naruto'), ...ids('kimetsu')]) {
     const it = ITEMS[id];
     assert.equal(it.src, 'r88', id);
@@ -85,7 +85,7 @@ test('G10: 今 ある 品（クナイ・草なぎの剣・日輪刀・炎の羽�
   c.items.push({ id: 'r88_nr_ramen', n: 1 });
   assert.equal(doorOpen(c, 'naruto'), true);
   // せつめいに 作品
-  assert.ok(r88DetailLines('nichirin', c).join('\n').includes('作品：きめつのやいば'));
+  assert.ok(r88DetailLines('nichirin', c).join('\n').includes('作品：鬼滅の刃'));
 });
 
 test('G10: 刀の 生まれ変わり（日輪刀 → 炎のつばの黒い日輪刀 → 赤く光る日輪刀）', () => {
@@ -198,7 +198,7 @@ test('G10: とびら 2まいと ライバル（5人ずつ・弱い 順・最後�
       const last = rv === list[list.length - 1];
       assert.equal(rivalTier(rv.lv), last ? 100 : den ? 80 : 60, `${rv.id}: Lv${rv.lv}`);
       assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-      assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+      assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
       assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
       assert.ok(ABILITIES[`r88r_${rv.id}`], rv.id);
       for (const id of rv.reward) assert.equal(ITEMS[id].work, rv.work, id);
@@ -210,7 +210,7 @@ test('G10: とびら 2まいと ライバル（5人ずつ・弱い 順・最後�
   assert.equal(FIXED_ENCOUNTERS[rivalEnc('nr_minato')].bg, 'forest');
 });
 
-test('G10: ガチャガチャ（2作品が ならぶ。ライバル・伝説・生まれ変わりの 先・店の 品・試練の ごほうびは 出ない）', () => {
+test('G10: ガチャガチャ（2作品が 並ぶ。ライバル・伝説・生まれ変わりの 先・店の 品・試練の ごほうびは 出ない）', () => {
   assert.ok(gachaWorks().includes('naruto') && gachaWorks().includes('kimetsu'));
   const pn = gachaPool('naruto'), pk = gachaPool('kimetsu');
   assert.equal(pn.all.length, 27);
@@ -230,7 +230,7 @@ test('G10: ガチャガチャ（2作品が ならぶ。ライバル・伝説・�
   assert.ok(TM_R88_DEN.includes('r88_nr_shakujo'));
 });
 
-test('G10: 試練の ごほうび（木の葉の忍び → 初代火影の首飾り・炎柱 → 日の耳飾り）と はじめの 品（木の葉の手裏剣）', () => {
+test('G10: 試練の ごほうび（木の葉の忍び → 初代火影の首飾り・炎柱 → 日の耳飾り）と 初めの 品（木の葉の手裏剣）', () => {
   assert.equal(trialGiftOf('konoha'), 'r88_nr_kubikazari');
   assert.equal(trialGiftOf('enbashira'), 'r88_km_mimikazari');
   assert.equal(gachaBlock('r88_nr_kubikazari'), 'trial');

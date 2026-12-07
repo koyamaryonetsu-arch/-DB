@@ -341,12 +341,12 @@ export function missionView(world, c) {
 
 // 受けとる（which … 'cur' 今週 / 'prev' 先週。先週の 分は 次の 週の 間だけ）。{ ok, text }
 export function missionClaim(world, c, which = 'cur') {
-  if (world.offline) return { ok: false, text: '家族サーバーでいっしょに遊ぶと進みます' };
+  if (world.offline) return { ok: false, text: '家族サーバーで一緒に遊ぶと進みます' };
   const w0 = ensureWeek(world);
   const st = missionState(world);
   const w = which === 'prev' ? (st.prev && st.prev.no === w0.no - 1 ? st.prev : null) : w0;
   if (!w) return { ok: false, text: '先週のごほうびは、もう受け取れない' };
-  if (!w.by[c.id]) return { ok: false, text: 'その週に、家族といっしょに遊ぶと受け取れる' };
+  if (!w.by[c.id]) return { ok: false, text: 'その週に、家族と一緒に遊ぶと受け取れる' };
   const got = w.got[c.id] || w.list.map(() => 0);
   const lines = [];
   let gold = 0;
@@ -374,7 +374,7 @@ export function missionWear(c, n) {
   const m = list.find((x) => x.n === n);
   if (n && !m) return { ok: false, text: 'そのしょうごうは、まだありません' };
   c.famm = n ? { t: c.famm.t, w: n } : { t: c.famm.t };
-  return { ok: true, text: m ? `しょうごう「${m.title}」をつけた` : 'しょうごうをはずした' };
+  return { ok: true, text: m ? `称号「${m.title}」をつけた` : 'しょうごうをはずした' };
 }
 
 // クライアントからの { t: 'mission', action }（world.js の handle）。返事は いつも { t: 'mission', ... }

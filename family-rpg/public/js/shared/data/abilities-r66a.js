@@ -23,27 +23,27 @@ export const R66A_ABILITIES = {
   gg_kabau: {
     name: '守りの神の構え', kana: 'まもりのかみのかまえ', kind: 'skill', job: 'guard_god', mp: 8, target: 'self',
     effect: { type: 'cover', dur: 30, all: true, defMult: 1.8 },
-    desc: '仲間全員の前に立ち、自分がかわりに攻撃を受ける。自分の守備力もとても上がる。', cast: '{a}「みんな、うしろへ！」', anim: 'guard',
+    desc: '仲間全員の前に立ち、自分が代わりに攻撃を受ける。自分の守備力もとても上がる。', cast: '{a}「みんな、うしろへ！」', anim: 'guard',
   },
   gg_megumi: {
     name: '神のめぐみ', kana: 'かみのめぐみ', kind: 'spell', job: 'guard_god', mp: 22, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [150, 180], thr: 70 }, { type: 'regen', base: [18, 24], thr: 40, dur: 24 }] },
-    desc: 'やさしい光が、空からふりそそぐ。仲間全員のHPを回復して、しばらく少しずつ回復もする。', cast: '{a}はいのった。空から、やさしい光がふりそそぐ！', anim: 'heal2',
+    desc: '優しい光が、空からふりそそぐ。仲間全員のHPを回復して、しばらく少しずつ回復もする。', cast: '{a}はいのった。空から、優しい光が降り注ぐ！', anim: 'heal2',
   },
   gg_hikari: {
     name: '光のとりで', kana: 'ひかりのとりで', kind: 'spell', job: 'guard_god', mp: 20, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.4, dur: 45 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: '光のかべで、仲間をすっぽりつつむ。仲間全員の守備力が上がり、悪いじょうたいも治す。', cast: '{a}のまわりに、光のとりでがそびえ立った！', anim: 'holy',
+    desc: '光のかべで、仲間をすっぽりつつむ。仲間全員の守備力が上がり、悪いじょうたいも治す。', cast: '{a}の周りに、光のとりでがそびえ立った！', anim: 'holy',
   },
   gg_inochi: {
     name: '命のいのり', kana: 'いのちのいのり', kind: 'spell', job: 'guard_god', mp: 30, target: 'deadAllies',
     effect: { type: 'revive', hpRatio: 0.6 },
-    desc: '守りの神のいのりで、たおれた仲間全員を生き返らせる。', cast: '{a}は、たおれた仲間のためにいのった！', anim: 'revive',
+    desc: '守りの神のいのりで、倒れた仲間全員を生き返らせる。', cast: '{a}は、倒れた仲間のためにいのった！', anim: 'revive',
   },
   gg_ten: {
     name: '天のさばきの光', kana: 'てんのさばきのひかり', kind: 'spell', job: 'guard_god', mp: 24, target: 'enemies',
     effect: { type: 'magic', element: 'light', base: [150, 180], thr: 85, stat: 'heal' },
-    desc: '空から、真っ白な光の柱がふりそそぐ。敵全体にダメージ。回復の力が強いほど強い。', cast: '{a}が手をかかげると、空から光がふりそそいだ！', anim: 'r66a_pillar',
+    desc: '空から、真っ白な光の柱が降り注ぐ。敵全体にダメージ。回復の力が強いほど強い。', cast: '{a}が手をかかげると、空から光が降り注いだ！', anim: 'r66a_pillar',
   },
   guard_god_sig: {
     name: '守りの神の大結界', kana: 'まもりのかみのだいけっかい', kind: 'skill', job: 'guard_god', mp: 44, target: 'enemies',
@@ -62,15 +62,15 @@ export const R66A_ABILITIES = {
   ks_hikari: {
     name: '光の剣', kana: 'ひかりのけん', kind: 'skill', job: 'kenshin', mp: 10, target: 'enemy',
     effect: { type: 'phys', mult: 2.8, element: 'light', vsRace: { undead: 1.5, demon: 1.3 } },
-    desc: '右手の光の剣で、まっすぐ切る。敵1体に大ダメージ。ゾンビや悪魔には、さらによく効く。', cast: '{a}の光の剣！', anim: 'r66a_light_blade',
+    desc: '右手の光の剣で、真っ直ぐ切る。敵1体に大ダメージ。ゾンビや悪魔には、さらによく効く。', cast: '{a}の光の剣！', anim: 'r66a_light_blade',
   },
   ks_yami: {
     name: '闇の魔剣', kana: 'やみのまけん', kind: 'skill', job: 'kenshin', mp: 12, target: 'enemy',
     effect: { type: 'drainHp', mult: 2.6 },
-    desc: '左手の闇の剣で切りつけて、敵の力をすいとる。敵1体に大ダメージ。あたえたダメージの半分だけ、自分のHPが回復する。', cast: '{a}の闇の魔剣！', anim: 'r66a_dark_blade',
+    desc: '左手の闇の剣で切りつけて、敵の力を吸い取る。敵1体に大ダメージ。与えたダメージの半分だけ、自分のHPが回復する。', cast: '{a}の闇の魔剣！', anim: 'r66a_dark_blade',
   },
   ks_nitou: {
-    name: '光と闇の二刀かまえ', kana: 'ひかりとやみのにとうかまえ', kind: 'skill', job: 'kenshin', mp: 10, target: 'self', role: 'sup',
+    name: '光と闇の二刀構え', kana: 'ひかりとやみのにとうかまえ', kind: 'skill', job: 'kenshin', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'agi'], mult: 1.5, dur: 45 },
     desc: '光の剣と闇の剣を、両手で構える。自分の攻撃力と素早さがとても上がる。', cast: '{a}は、光の剣と闇の剣を両手に構えた！', anim: 'charge',
   },
@@ -82,7 +82,7 @@ export const R66A_ABILITIES = {
   ks_yaminami: {
     name: '闇の大波', kana: 'やみのおおなみ', kind: 'skill', job: 'kenshin', mp: 20, target: 'enemies',
     effect: { type: 'phys', mult: 1.7, element: 'dark', debuff: { stat: 'def', mult: 0.75, dur: 40, chance: 0.7 } },
-    desc: '闇の剣をふって、黒い大波をおこす。敵全体にダメージ。守備力が下がる敵もいる。', cast: '{a}の闇の大波！', anim: 'r66a_dark_wave',
+    desc: '闇の剣をふって、黒い大波を起こす。敵全体にダメージ。守備力が下がる敵もいる。', cast: '{a}の闇の大波！', anim: 'r66a_dark_wave',
   },
   ks_juuji: {
     name: '光と闇の十字斬り', kana: 'ひかりとやみのじゅうじぎり', kind: 'skill', job: 'kenshin', mp: 18, target: 'enemy',
@@ -112,12 +112,12 @@ export const R66A_ABILITIES = {
         { type: 'atbSet', sub: 40, chance: 0.4, msg: '{t}は、ボールの中でじたばたしている！', failMsg: '{t}は、すぐにボールから出てきた！' },
       ],
     },
-    desc: '赤と白のボールを、思い切り投げる。敵1体に大ダメージ。ボールにすいこまれて、少しのあいだ止まる敵もいる。', cast: '{a}は、モンスターボールを投げた！', anim: 'r66a_ball',
+    desc: '赤と白のボールを、思い切り投げる。敵1体に大ダメージ。ボールに吸い込まれて、少しの間止まる敵もいる。', cast: '{a}は、モンスターボールを投げた！', anim: 'r66a_ball',
   },
   pk_kimeta: {
     name: 'きみにきめた！', kana: 'きみにきめた', kind: 'skill', job: 'poke_master', mp: 14, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'agi'], mult: 1.35, dur: 45 },
-    desc: '仲間を、まっすぐ見つめてはげます。仲間全員の攻撃力と素早さが上がる。', cast: '{a}「きみにきめた！」', anim: 'warcry',
+    desc: '仲間を、真っ直ぐ見つめてはげます。仲間全員の攻撃力と素早さが上がる。', cast: '{a}「きみにきめた！」', anim: 'warcry',
   },
   pk_10man: {
     name: 'たのんだぞ10まんボルト', kana: 'たのんだぞじゅうまんぼると', kind: 'skill', job: 'poke_master', mp: 18, target: 'enemies',
@@ -130,9 +130,9 @@ export const R66A_ABILITIES = {
     desc: '魔物の病院のように、みんなをしっかり休ませる。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: 'テレレレッテッテッテ～♪ みんな元気になった！', anim: 'heal_ring',
   },
   pk_issho: {
-    name: 'いっしょに戦おう', kana: 'いっしょにたたかおう', kind: 'skill', job: 'poke_master', mp: 20, target: 'enemies',
+    name: '一緒に戦おう', kana: 'いっしょにたたかおう', kind: 'skill', job: 'poke_master', mp: 20, target: 'enemies',
     effect: { type: 'phys', mult: 0.75, hits: 2, monPal: 0.25 },
-    desc: '仲間の魔物と、力を合わせて攻撃する。敵全体に2回ダメージ。いっしょに戦う仲間の魔物が多いほど強い。', cast: '{a}「みんな、いっしょにいくぞ！」', anim: 'r66a_team',
+    desc: '仲間の魔物と、力を合わせて攻撃する。敵全体に2回ダメージ。一緒に戦う仲間の魔物が多いほど強い。', cast: '{a}「みんな、いっしょにいくぞ！」', anim: 'r66a_team',
   },
   pk_masterball: {
     name: 'マスターボール', kana: 'ますたーぼーる', kind: 'skill', job: 'poke_master', mp: 22, target: 'enemy',
@@ -142,19 +142,19 @@ export const R66A_ABILITIES = {
   poke_master_sig: {
     name: 'めざせポケモンマスター', kana: 'めざせぽけもんますたー', kind: 'skill', job: 'poke_master', mp: 42, target: 'enemies',
     effect: { type: 'phys', mult: 2.5, ignoreDef: 0.25, monPal: 0.15 },
-    desc: 'いくつものボールが空をまい、出てきた魔物たちといっしょに大攻撃する、ポケモンマスターの最強の技。敵全体に大ダメージ。いっしょに戦う仲間の魔物が多いほど強い。', cast: '{a}「みんな、出てこい！」', anim: 'poke_master_sig',
+    desc: 'いくつものボールが空をまい、出てきた魔物たちと一緒に大攻撃する、ポケモンマスターの最強の技。敵全体に大ダメージ。一緒に戦う仲間の魔物が多いほど強い。', cast: '{a}「みんな、出てこい！」', anim: 'poke_master_sig',
   },
 
   // ───────────── 千年の大魔法使い（大賢者＋ほかの 超級職 1つ） ─────────────
   sm_hanabatake: {
     name: '花畑を出す魔法', kana: 'はなばたけをだすまほう', kind: 'spell', job: 'sennen_mage', mp: 16, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [100, 120], thr: 60 }, { type: 'regen', base: [16, 20], thr: 30, dur: 24 }] },
-    desc: 'あたり一面に、きれいな花畑を出す。一番大好きな魔法。仲間全員のHPを回復して、しばらく少しずつ回復もする。', cast: '{a}がつえをふると、あたり一面に花がさいた！', anim: 'heal_dance',
+    desc: '辺り一面に、きれいな花畑を出す。一番大好きな魔法。仲間全員のHPを回復して、しばらく少しずつ回復もする。', cast: '{a}がつえをふると、辺り一面に花がさいた！', anim: 'heal_dance',
   },
   sm_kougeki: {
-    name: 'ふつうの攻撃魔法', kana: 'ふつうのこうげきまほう', kind: 'spell', job: 'sennen_mage', mp: 14, target: 'enemy',
+    name: '普通の攻撃魔法', kana: 'ふつうのこうげきまほう', kind: 'spell', job: 'sennen_mage', mp: 14, target: 'enemy',
     effect: { type: 'magic', element: 'void', base: [170, 200], thr: 85 },
-    desc: 'むかしはだれも防げなかった光の魔法も、今ではふつうの攻撃魔法。敵1体にダメージ。どんな敵にも効く。', cast: '{a}は、ふつうの攻撃魔法をはなった！', anim: 'r66a_beam',
+    desc: '昔はだれも防げなかった光の魔法も、今では普通の攻撃魔法。敵1体にダメージ。どんな敵にも効く。', cast: '{a}は、普通の攻撃魔法をはなった！', anim: 'r66a_beam',
   },
   sm_bougyo: {
     name: '防御魔法', kana: 'ぼうぎょまほう', kind: 'spell', job: 'sennen_mage', mp: 16, target: 'allies', role: 'sup',
@@ -162,14 +162,14 @@ export const R66A_ABILITIES = {
     desc: '六角形の光のかべを、たくさんならべて守る。仲間全員の守備力が上がる。', cast: '{a}の前に、六角形の光のかべがならんだ！', anim: 'guard',
   },
   sm_kaminari: {
-    name: 'かみなりの大魔法', kana: 'かみなりのだいまほう', kind: 'spell', job: 'sennen_mage', mp: 24, target: 'enemies',
+    name: '雷の大魔法', kana: 'かみなりのだいまほう', kind: 'spell', job: 'sennen_mage', mp: 24, target: 'enemies',
     effect: { type: 'magic', element: 'bolt', base: [130, 155], thr: 80 },
-    desc: '空から、大きないなずまを何本もおとす。敵全体に雷のダメージ。', cast: '{a}がつえを空に向けると、稲妻が走った！', anim: 'r66a_thunder',
+    desc: '空から、大きないなずまを何本も落とす。敵全体に雷のダメージ。', cast: '{a}がつえを空に向けると、稲妻が走った！', anim: 'r66a_thunder',
   },
   sm_kakusu: {
-    name: '魔力をかくす', kana: 'まりょくをかくす', kind: 'spell', job: 'sennen_mage', mp: 10, target: 'self', role: 'sup',
+    name: '魔力を隠す', kana: 'まりょくをかくす', kind: 'spell', job: 'sennen_mage', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['mag', 'agi'], mult: 1.5, dur: 45 },
-    desc: '自分の魔力を小さく見せて、相手をゆだんさせる。千年かけてみがいたわざ。自分の魔力と素早さがとても上がる。', cast: '{a}は、魔力をすっとかくした…。', anim: 'charge',
+    desc: '自分の魔力を小さく見せて、相手をゆだんさせる。千年かけてみがいたわざ。自分の魔力と素早さがとても上がる。', cast: '{a}は、魔力をすっと隠した…。', anim: 'charge',
   },
   sm_koori: {
     name: '氷の大魔法', kana: 'こおりのだいまほう', kind: 'spell', job: 'sennen_mage', mp: 24, target: 'enemies',
@@ -180,7 +180,7 @@ export const R66A_ABILITIES = {
         { type: 'atbSet', sub: 35, chance: 0.4, msg: '{t}は、凍りついて動けない！', failMsg: '{t}は、氷をふりはらった！' },
       ],
     },
-    desc: '大きな氷の柱を、いくつも地面から出す。敵全体に氷のダメージ。凍りついて、少しのあいだ止まる敵もいる。', cast: '{a}の氷の大魔法！', anim: 'r66a_ice',
+    desc: '大きな氷の柱を、いくつも地面から出す。敵全体に氷のダメージ。凍りついて、少しの間止まる敵もいる。', cast: '{a}の氷の大魔法！', anim: 'r66a_ice',
   },
   sennen_mage_sig: {
     name: '千年の花の大魔法', kana: 'せんねんのはなのだいまほう', kind: 'spell', job: 'sennen_mage', mp: 46, target: 'enemies',
@@ -191,6 +191,6 @@ export const R66A_ABILITIES = {
         { type: 'heal', target: 'allies', base: [60, 80], thr: 50 },
       ],
     },
-    desc: '千年の旅で集めた魔法を、全部1つにしてはなつ、千年の大魔法使いの最強の魔法。敵全体に大ダメージ。どんな敵にも効く。あとに花畑がひろがって、仲間全員のHPも回復する。', cast: '{a}「千年分の魔法、見せてあげる」', anim: 'sennen_mage_sig',
+    desc: '千年の旅で集めた魔法を、全部1つにしてはなつ、千年の大魔法使いの最強の魔法。敵全体に大ダメージ。どんな敵にも効く。あとに花畑が広がって、仲間全員のHPも回復する。', cast: '{a}「千年分の魔法、見せてあげる」', anim: 'sennen_mage_sig',
   },
 };

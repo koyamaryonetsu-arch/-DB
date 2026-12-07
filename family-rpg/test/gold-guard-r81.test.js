@@ -90,7 +90,7 @@ test('効き目は 本当の 装備だけ・2つでも 足さない・見た目�
   assert.deepEqual(wipeGuard({ species: 'slime', equip: { acc: VAULT_ID } }), { div: 2, item: null });
 });
 
-test('みんなさいきょう装備で はずさない・つけない（アクセサリーは そのまま）', () => {
+test('みんなさいきょう装備で 外さない・つけない（アクセサリーは そのまま）', () => {
   const c = { name: 'テ', job: 'warrior', level: 30, exp: 0, equip: { acc: PURSE_ID }, items: [] };
   const plan = bestEquipPlan([{ key: 'self', char: c }], { items: [{ id: 'power_ring', n: 1 }, { id: VAULT_ID, n: 1 }] });
   for (const p of plan) for (const ch of p.changes) assert.notEqual(ch.slot, 'acc');
@@ -144,7 +144,7 @@ async function wipeField(world, bots) {
   return ctx;
 }
 
-test('一人: 店で 買って つける → ふつうの 全滅で 4分の1・文が 出る。はずすと 半分', { timeout: 60000 }, async () => {
+test('一人: 店で 買って つける → 普通の 全滅で 4分の1・文が 出る。外すと 半分', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(81), rateLimit: false });
   const ken = await hero(world, 'ケン');
   const c = ken.s.char;
@@ -219,7 +219,7 @@ test('ボスの 戦い: お守りで 10分の1・ヒントと「もう一度い�
   assert.equal(ken.s.map, sp.map, 'もう一度いどむ');
 });
 
-test('家族: いっしょに 全滅 → つけた 人だけ 少なく へる（ほかの 人は 半分）', { timeout: 120000 }, async () => {
+test('家族: 一緒に 全滅 → つけた 人だけ 少なく へる（ほかの 人は 半分）', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(83), rateLimit: false });
   const papa = await hero(world, 'パパ');
   const yui = await hero(world, 'ユイ', 'priest');
@@ -280,7 +280,7 @@ test('引っ越しコード: つけていても ただの 品（新しい 項目
   assert.equal(itemCount(ch, VAULT_ID), 1);
 });
 
-test('文字のきまり（使える 漢字・空白）と gameFiles', () => {
+test('文字の決まり（使える 漢字・空白）と gameFiles', () => {
   const files = gameFiles();
   for (const f of ['public/js/shared/data/items-r81.js', 'public/js/shared/world/battles.js', 'public/js/shared/world/bank.js', 'public/js/shared/world/perks.js']) {
     const full = files.find((y) => y.endsWith(f));

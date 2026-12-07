@@ -91,7 +91,7 @@ test('第88回 M1: 魔王の 技の 名前（ダイの大冒険）・id と 強�
   assert.match(JOBS.maou.desc, /カイザーフェニックス/);
 });
 
-test('第88回 M1: 古い 名前（魔王の 技）が ゲームにも テストにも のこって いない', () => {
+test('第88回 M1: 古い 名前（魔王の 技）が ゲームにも テストにも 残って いない', () => {
   const files = [];
   const walk = (d) => {
     for (const f of readdirSync(d)) {
@@ -264,7 +264,7 @@ test('第88回 M1: オートは 敵の 大技の 前触れが ある 時だけ�
   assert.ok(!ph.r88mTenchi);
 });
 
-test('第88回 M1: えんしゅつ（かまえ・手刀・火の 鳥）・音・こわれない・札', () => {
+test('第88回 M1: えんしゅつ（構え・手刀・火の 鳥）・音・こわれない・札', () => {
   assert.equal(ABILITIES.hi_tenchi_matou.anim, 'r88m_tenchi');
   assert.deepEqual(Object.keys(R88M_SFX).sort(), [...R88M_ANIMS].sort());
   assert.deepEqual(Object.keys(R88M_HIT).sort(), [...R88M_ANIMS].sort());

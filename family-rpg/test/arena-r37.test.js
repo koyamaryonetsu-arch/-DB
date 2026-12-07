@@ -109,7 +109,7 @@ const examine = (bot, x, y, opts) => { bot.send({ t: 'interact', kind: 'tile', x
 
 // ───────────── データ ─────────────
 // 第65回 C: ランク9・10 を 足した（test/tm-arena-r65.test.js）
-test('闘技場のデータ: 10ランク×3連戦・王者・技・品がそろっている（★の きまり・数えない 魔物）', () => {
+test('闘技場のデータ: 10ランク×3連戦・王者・技・品がそろっている（★の 決まり・数えない 魔物）', () => {
   assert.equal(ARENA_RANKS.length, 13); // 第68回 C: ランク11・第74回 C: ランク12・第80回 C: ランク13
   for (const R of ARENA_RANKS) {
     assert.equal(R.battles.length, 3, `ランク${R.rank}`);
@@ -173,7 +173,7 @@ test('闘技場は 第4章クリアの あとに 開く（受付・門・看板�
   // 門（砂の 闘技場への カギの とびら）
   const g = ARENA_POS;
   const gate = { x: 15 + 44, y: 84 + 33 };
-  assert.ok(isBlocked(m, gate.x, gate.y, before), 'クリア前は とざされている');
+  assert.ok(isBlocked(m, gate.x, gate.y, before), 'クリア前は 閉ざされている');
   assert.ok(!isBlocked(m, gate.x, gate.y, after), 'クリアの あとは 開く');
   assert.ok(!isBlocked(m, g.ring.x, g.ring.y, after));
   // ことば: クリア前は「お休み」、あとは 大会
@@ -181,9 +181,9 @@ test('闘技場は 第4章クリアの あとに 開く（受付・門・看板�
   const post = ctx(Object.fromEntries(UPTO('c4_clear').map((f) => [f, true])));
   assert.ok(allSays(SCRIPTS.c4_s_arena(pre)).includes('水がもどるまで、大会はお休みだ'));
   assert.ok(allSays(SCRIPTS.c4_s_fighter(pre)).includes('早く大会が開かれないかなあ'));
-  assert.ok(allSays(SCRIPTS.c4_s_fighter(post)).includes('ついに大会がはじまったぞ'));
+  assert.ok(allSays(SCRIPTS.c4_s_fighter(post)).includes('ついに大会が始まったぞ'));
   assert.ok(!allSays(SCRIPTS.c4_s_fighter(post)).includes('お休み'));
-  assert.ok(allSays(SCRIPTS.arena_sign(post)).includes('大会、はじまりました'));
+  assert.ok(allSays(SCRIPTS.arena_sign(post)).includes('大会、始まりました'));
   // かんばんの マスは クリアの あとは 新しい ことば（しかけの マスが 先）
   const act = m.actionAt.get(ARENA_POS.sign.y * m.w + ARENA_POS.sign.x);
   assert.equal(act?.script, 'arena_sign');
@@ -216,7 +216,7 @@ test('ランクの 開きかた: 1つ前を 勝ち抜くと 次へ・伝説の�
 });
 
 // ───────────── ランク戦 ─────────────
-test('ランク戦: 休みなしの 3連戦（回復しない・にげられない）→ 王者 → はじめての ごほうびは 1回だけ・2回目は ゴールドと メダル1まい', async () => {
+test('ランク戦: 休みなしの 3連戦（回復しない・にげられない）→ 王者 → 初めての ごほうびは 1回だけ・2回目は ゴールドと メダル1まい', async () => {
   const { world, bot, c } = await setup(3);
   const medals0 = medalsFound(c);
   choices(bot, [0, 0, 0]); // ランク戦に出る → ランク1 → ちょうせんする
@@ -241,7 +241,7 @@ test('ランク戦: 休みなしの 3連戦（回復しない・にげられな�
   const from = bot.msgs.length;
   choices(bot, [0, 0, 0]);
   await talk(bot, 'arena_desk');
-  assert.equal(itemCount(c, 'ar_power_bangle'), 1, 'はじめての 品は 2回 もらえない');
+  assert.equal(itemCount(c, 'ar_power_bangle'), 1, '初めての 品は 2回 もらえない');
   assert.equal(medalsFound(c), medals0 + 2, '2回目は メダル1まい');
   assert.ok(c.gold >= gold + ARENA_RANKS[0].repeatGold, '2回目は ゴールド');
   assert.ok(said(bot, '小さなメダルを1枚手に入れた', from));
@@ -258,7 +258,7 @@ test('ランク戦に 負けても お金は へらない。受付の 前で HP�
   const from = bot.msgs.length;
   choices(bot, [0, 0, 0]);
   const fought = await talk(bot, 'arena_desk', { plan: (ctx2, i) => (i === 1 ? 'lose' : 'win') });
-  assert.deepEqual(fought.map((f) => f.id), ['ar1_1', 'ar1_2'], '2戦目で 負けたら そこで おわり');
+  assert.deepEqual(fought.map((f) => f.id), ['ar1_1', 'ar1_2'], '2戦目で 負けたら そこで 終わり');
   assert.equal(c.gold - 777 >= 0, true, 'お金は へらない（1戦目の ゴールドは もらえる）');
   const goldAfter = c.gold;
   const st = computeStats(c);
@@ -288,7 +288,7 @@ test('闘技場は 第4章クリアの 前は 戦えない（受付は「お休�
   assert.equal(f2.length, 0);
 });
 
-test('家族の パーティー: そばに いる 家族も いっしょに 3連戦を 戦い、それぞれ ごほうびと 王者のかべに のる', async () => {
+test('家族の パーティー: そばに いる 家族も 一緒に 3連戦を 戦い、それぞれ ごほうびと 王者のかべに のる', async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(31), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');
@@ -316,7 +316,7 @@ test('家族の パーティー: そばに いる 家族も いっしょに 3連
   papa.send({ t: 'interact', kind: 'npc', id: 'arena_desk' });
   const fought = await play(papa, { others: [yui] });
   assert.deepEqual(fought.map((f) => f.id), ['ar1_1', 'ar1_2', 'ar1_3']);
-  for (const f of fought) assert.ok(f.sids.includes(yui.s.id), `${f.id}: ユイも いっしょ`);
+  for (const f of fought) assert.ok(f.sids.includes(yui.s.id), `${f.id}: ユイも 一緒`);
   assert.ok(rankCleared(P, 1) && rankCleared(Y, 1));
   assert.equal(itemCount(P, 'ar_power_bangle'), 1);
   assert.equal(itemCount(Y, 'ar_power_bangle'), 1);
@@ -448,7 +448,7 @@ function chainBattle(enc, seed = 1) {
   const e = FIXED_ENCOUNTERS[enc];
   return new Battle({ rng: makeRng(seed), allies: [], enemies: e.group.flatMap(([sp, n]) => Array(n).fill(sp)), canFlee: false, boss: true });
 }
-test('王者の しかけ: 合体技は 生きている 組の 数で 強さが かわり、1人では くずれる・よろいは 同じ 属性を すいこむ・弱点で くだける', async () => {
+test('王者の しかけ: 合体技は 生きている 組の 数で 強さが 代わり、1人では くずれる・よろいは 同じ 属性を 吸い込む・弱点で くだける', async () => {
   const { arenaCond, arenaEffect, arenaDamage, teamAlive } = await import('../public/js/shared/battle-arena.js');
   const b = chainBattle('ar2_3');
   const [p1, p2, p3] = b.enemies;

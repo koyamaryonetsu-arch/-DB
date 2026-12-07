@@ -15,14 +15,14 @@ export const SHOPS_EARTH = {
     name: 'ハネノの防具屋',
     kind: 'armor',
     keeper: '防具屋のハネビト',
-    hello: 'いらっしゃいませ。\nハネビトの長い羽を、雲の糸でおりこんだ防具です。\n最後の戦いのそなえに、どうぞ。',
+    hello: 'いらっしゃいませ。\nハネビトの長い羽を、雲の糸でおりこんだ防具です。\n最後の戦いの備えに、どうぞ。',
     items: HANONO9_SHOP_ARMOR,
   },
   hanono9_item: {
     name: 'ハネノの道具屋',
     kind: 'item',
     keeper: '道具屋のおじいさん',
-    hello: 'いらっしゃい。\n地上の人たちが、たくさん品物を持ってきてくれてのう。\n旅のそなえなら、ここでそろうよ。',
+    hello: 'いらっしゃい。\n地上の人たちが、たくさん品物を持ってきてくれてのう。\n旅の備えなら、ここでそろうよ。',
     items: HANONO9_SHOP_TOOLS,
   },
 };

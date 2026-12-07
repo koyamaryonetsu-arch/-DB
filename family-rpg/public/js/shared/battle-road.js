@@ -204,7 +204,7 @@ function starEat(b, c, ev) {
   const pow = sc.pow ?? 1.1;
   c.atk = Math.round(c.atk * pow);
   c.mag = Math.round(c.mag * pow);
-  ev.lines.push(heal > 0 ? `${c.name}のキズが${heal}なおった！` : `${c.name}は、星の光で体がかがやいた！`, `${c.name}の力が上がった！（のこりの星${st.left}/${st.max}）`);
+  ev.lines.push(heal > 0 ? `${c.name}のキズが${heal}なおった！` : `${c.name}は、星の光で体がかがやいた！`, `${c.name}の力が上がった！（残りの星${st.left}/${st.max}）`);
   if (st.left <= 0) ev.lines.push('道しるべの星が、全部食べられてしまった…！', '（あたりが、まっくらになった…！）');
   (ev.results = ev.results || []).push({ id: c.id, heal });
   ev.seEat = { id: c.id, left: st.left, heal };
@@ -239,7 +239,7 @@ function timeStop(b, c, ev) {
   }
   ev.fx = { type: 'ability', anim: 'a6r_stop', actor: c.id, targets: [t.id], side: 'enemy' };
   if (t.defending) {
-    ev.lines.push(`しかし、${t.name}は身を守っていた！`, '時止めを、はねかえした！');
+    ev.lines.push(`しかし、${t.name}は身を守っていた！`, '時止めを、跳ね返した！');
     ev.pdGuard = t.id;
     ev.upd.push(t, c);
     return;
@@ -271,7 +271,7 @@ export function roadDamage(b, c, t, dmg, info, ev) {
     // ボスの 段階の ずっと つづく 弱さは そのまま
     const cut = sc.cut && !(t.debuffs.def && !Number.isFinite(t.debuffs.def.left));
     if (cut) t.debuffs.def = { mult: sc.cut, lv: 1, left: BUFF_ACTS };
-    (ev.postLines = ev.postLines || []).push(`まぶしい光に、${t.name}は目がくらんだ！`, `星を食べそこねた！（のこりの星${t.stars.left}/${t.stars.max}${cut ? '・守りが下がった' : ''}）`);
+    (ev.postLines = ev.postLines || []).push(`まぶしい光に、${t.name}は目がくらんだ！`, `星を食べそこねた！（残りの星${t.stars.left}/${t.stars.max}${cut ? '・守りが下がった' : ''}）`);
     ev.seStun = t.id;
     ev.upd.push(t);
   }

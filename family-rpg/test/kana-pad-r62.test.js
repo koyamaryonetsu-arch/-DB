@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cycleChar, cycleLast, padKeys, padMove, PAD_PAGES } from '../public/js/client/ui/kana-pad.js';
 
-test('第62回: ゛゜小で 最後の 文字が かわる（ひとまわりで もどる）', () => {
+test('第62回: ゛゜小で 最後の 文字が 変わる（ひと周りで もどる）', () => {
   assert.equal(cycleChar('か'), 'が');
   assert.equal(cycleChar('が'), 'か');
   assert.equal(cycleChar('は'), 'ば');
@@ -14,7 +14,7 @@ test('第62回: ゛゜小で 最後の 文字が かわる（ひとまわりで 
   assert.equal(cycleChar('っ'), 'づ');
   assert.equal(cycleChar('ハ'), 'バ');
   assert.equal(cycleChar('ヤ'), 'ャ');
-  assert.equal(cycleChar('ン'), 'ン', 'かわらない 文字');
+  assert.equal(cycleChar('ン'), 'ン', '変わらない 文字');
   assert.equal(cycleLast('プルフ'), 'プルブ');
   assert.equal(cycleLast(''), '');
 });

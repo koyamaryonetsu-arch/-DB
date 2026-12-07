@@ -75,7 +75,7 @@ function reach(flags, from) {
   return (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has((y + dy) * m.w + x + dx));
 }
 
-test('しくみ: 大地の下に 人を 足すだけ・c9_act2 の あとから（持たない 人には 見えない）・だいほん・絵・船着き場の まわりには 置かない・フラグは 少なく・秘密は 出さない', () => {
+test('しくみ: 大地の下に 人を 足すだけ・c9_act2 の あとから（持たない 人には 見えない）・だいほん・絵・船着き場の 周りには 置かない・フラグは 少なく・秘密は 出さない', () => {
   assert.equal(C9BD_SIDE_QUESTS.length, 2);
   assert.deepEqual(C9BD_SIDE_QUESTS.map((x) => x.name), ['大王の、大きなランタン', '迷子の、もぐら兵']);
   assert.equal(C9BD_OPEN, 'c9_act2');
@@ -96,9 +96,9 @@ test('しくみ: 大地の下に 人を 足すだけ・c9_act2 の あとから�
     assert.ok(!isBlocked(m, Math.floor(n.x), Math.floor(n.y), () => true), `${id} の 場所`);
     if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${id} の 絵`);
     else assert.ok(npcOpts(n.sprite) || CH6_SPECIALS.includes(n.sprite), `${id} の みため`);
-    assert.ok(Math.max(Math.abs(n.x - D.x), Math.abs(n.y - D.y)) > 3, `${id} は 船着き場から はなれて いる`);
-    assert.ok(Math.max(Math.abs(n.x - keeper.x), Math.abs(n.y - keeper.y)) > 2, `${id} は 番人から はなれて いる`);
-    assert.ok(!m.npcs.some((o) => o !== n && !pairOk(o.id, n.id) && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と かさならない`);
+    assert.ok(Math.max(Math.abs(n.x - D.x), Math.abs(n.y - D.y)) > 3, `${id} は 船着き場から 離れて いる`);
+    assert.ok(Math.max(Math.abs(n.x - keeper.x), Math.abs(n.y - keeper.y)) > 2, `${id} は 番人から 離れて いる`);
+    assert.ok(!m.npcs.some((o) => o !== n && !pairOk(o.id, n.id) && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と 重ならない`);
   }
   assert.equal(m.areaName(npcAnywhere('c9bd_l_host').n.x, npcAnywhere('c9bd_l_host').n.y), 'ヒカリゴケの里');
   for (const mm of Object.values(MAPS)) if (mm.id !== 'c9b_under') assert.ok(!mm.npcs.some((n) => C9BD_NPC_IDS.includes(n.id)), mm.id);
@@ -107,10 +107,10 @@ test('しくみ: 大地の下に 人を 足すだけ・c9_act2 の あとから�
   for (const qd of C9BD_SIDE_QUESTS) assert.ok(!JSON.stringify(SCRIPTS[qd.npc](pre)).includes('"choice"'), `${qd.id} は 受けられない`);
   assert.deepEqual(c9bdSubQuests({ flags: {} }, () => false), []);
   // 第3幕より 先の 物語・ひみつ・カイ・3人組は 書かない
-  assert.ok(!/ピラミッド|ソリトゥス|カイ|3人組|さかさ|いかだ|川を下|川の先|星の子/.test(SRC), '物語の 先・秘密');
+  assert.ok(!/ピラミッド|ソリトゥス|カイ|3人組|逆さ|いかだ|川を下|川の先|星の子/.test(SRC), '物語の 先・秘密');
 });
 
-test('道を ふさがない: 柱が 1本も ともって いなくても、大地の下の 着いた 所から 寄り道と いらいの 人・物に とどく（こけ石が ともった あとも）', () => {
+test('道を ふさがない: 柱が 1本も ともって いなくても、大地の下の 着いた 所から 寄り道と いらいの 人・物に 届く（こけ石が ともった あとも）', () => {
   const A = UNDER_POS.arrive;
   const ids = [...C9BD_NPC_IDS, ...WORK9_NPC_IDS];
   for (const flags of [OPEN, [...OPEN, LAMP9.start, MOLE9.start], [...OPEN, MOLE9.start, ...MOLE9_LIT, MOLE9.done], [...OPEN, ...C9B_PILLARS]]) {
@@ -118,7 +118,7 @@ test('道を ふさがない: 柱が 1本も ともって いなくても、大�
     for (const id of ids) {
       const n = npcAnywhere(id).n;
       if (!condOk(n.show, (f) => flags.includes(f))) continue;
-      assert.ok(ok(Math.floor(n.x), Math.floor(n.y)), `${id} に とどく（${flags.length}）`);
+      assert.ok(ok(Math.floor(n.x), Math.floor(n.y)), `${id} に 届く（${flags.length}）`);
     }
     // 前から ある 人・宝箱・柱・やしきの 門・船着き場にも とどく
     for (const n of MAPS.c9b_under.npcs.filter((x) => x.id.startsWith('c9b_') && condOk(x.show, (f) => flags.includes(f)))) assert.ok(ok(Math.floor(n.x), Math.floor(n.y)), n.id);
@@ -126,7 +126,7 @@ test('道を ふさがない: 柱が 1本も ともって いなくても、大�
   }
 });
 
-test('大王の、大きなランタン: 受ける → 3つの ざいりょう（どの じゅんでも）→ コロンに とどける → みんなで 作って 大王に わたす → ごほうび（1回だけ）', async () => {
+test('大王の、大きなランタン: 受ける → 3つの ざいりょう（どの じゅんでも）→ コロンに 届ける → みんなで 作って 大王に 渡す → ごほうび（1回だけ）', async () => {
   const { bot, c } = await setup(926, { job: 'mage', flags: OPEN });
   const qd = QD.c9bd_lamp;
   for (const i of [0, 1, 2]) assert.ok(!shows(`c9bd_l${i + 1}`, c), '受ける 前は きらりは ない');
@@ -156,7 +156,7 @@ test('迷子の、もぐら兵: こけ石は ポコに 近い 方から 順番�
   let msgs = await talkTo(bot, 'c9bd_m_lost');
   assert.ok(said(msgs, /真っ暗/) && !c.flags[MOLE9.done], 'まだ 帰れない');
   msgs = await talkTo(bot, 'c9bd_st3');
-  assert.ok(said(msgs, /見えないみたい/) && !c.flags[MOLE9_LIT[2]], 'とおい 石から ともしても 消える');
+  assert.ok(said(msgs, /見えないみたい/) && !c.flags[MOLE9_LIT[2]], '遠い 石から ともしても 消える');
   await talkTo(bot, 'c9bd_st1');
   assert.ok(c.flags[MOLE9_LIT[0]] && shows('c9bd_sl1', c) && !shows('c9bd_st1', c));
   assert.ok(!c.flags[MOLE9_LIT[2]] && said(await talkTo(bot, 'c9bd_st3'), /見えないみたい/), 'まだ 2つめが ともって いない');

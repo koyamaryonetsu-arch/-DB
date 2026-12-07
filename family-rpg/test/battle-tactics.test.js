@@ -31,7 +31,7 @@ function fieldBattle(world, bot, group = ['golem']) {
 const lastRes = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 const tacEvents = (bot) => bot.msgs.filter((m) => m.t === 'battleEv').flatMap((m) => m.evs).filter((e) => e.t === 'tactics');
 
-test('たたかいの さくせん: 自分の 仲間は その場で かえられて、すぐ AIに つかわれ、仲間にも のこる', { timeout: 60000 }, async () => {
+test('戦いの さくせん: 自分の 仲間は その場で かえられて、すぐ AIに 使われ、仲間にも 残る', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(31), rateLimit: false });
   const bot = new Bot(world, 'アル');
   await bot.login();
@@ -59,11 +59,11 @@ test('たたかいの さくせん: 自分の 仲間は その場で かえら�
   // ガンガンいこうぜ
   bot.send({ t: 'battle', actor: gard.id, tactics: 'aggressive' });
   assert.equal(lastRes(bot).ok, true);
-  assert.equal(gard.tactics, 'aggressive', 'たたかいの 中の 仲間に すぐ');
-  assert.equal(c.companions.find((e) => e.key === 'npc_gard').char.tactics, 'aggressive', '仲間に のこる');
+  assert.equal(gard.tactics, 'aggressive', '戦いの 中の 仲間に すぐ');
+  assert.equal(c.companions.find((e) => e.key === 'npc_gard').char.tactics, 'aggressive', '仲間に 残る');
   assert.equal(bot.party.supports.find((x) => x.key === 'npc_gard').tactics, 'aggressive', 'パーティーの じょうほうも');
   await tickN(world, 2);
-  assert.ok(tacEvents(bot).some((e) => e.id === gard.id && e.tactics === 'aggressive'), '画面にも しらせる');
+  assert.ok(tacEvents(bot).some((e) => e.id === gard.id && e.tactics === 'aggressive'), '画面にも 知らせる');
 
   // めいれいさせろ: 自分が コマンドを えらぶ
   bot.send({ t: 'battle', actor: gard.id, tactics: 'manual' });
@@ -98,7 +98,7 @@ test('たたかいの さくせん: 自分の 仲間は その場で かえら�
   assert.equal(lastRes(bot).ok, false);
 });
 
-test('たたかいの さくせん: 家族の キャラと 家族の 仲間は かえられない', { timeout: 60000 }, async () => {
+test('戦いの さくせん: 家族の キャラと 家族の 仲間は かえられない', { timeout: 60000 }, async () => {
   const t0 = Date.now();
   const world = new GameWorld({ offline: false, rng: makeRng(26), checkPassword: () => true, rateLimit: false, now: () => 0.3 * DAY_MS + (Date.now() - t0) });
   const papa = new Bot(world, 'パパ');
@@ -150,11 +150,11 @@ test('たたかいの さくせん: 家族の キャラと 家族の 仲間は �
   assert.equal(gard.controller, papa.s.id);
   await tickN(world, 2);
   const ev = tacEvents(kid).pop();
-  assert.equal(ev.id, gard.id, 'ユイの 画面にも とどく（だれが うごかすか）');
+  assert.equal(ev.id, gard.id, 'ユイの 画面にも 届く（だれが うごかすか）');
   assert.equal(ev.controller, papa.s.id);
 });
 
-test('たたかいで 使える 技: 転職して ぶきや 職業が あわない 技・フィールドだけの 呪文は 使えない（サーバーも おなじ）', () => {
+test('戦いで 使える 技: 転職して ぶきや 職業が あわない 技・フィールドだけの 呪文は 使えない（サーバーも おなじ）', () => {
   const c = newCharacter({ id: 'x', name: 'x', job: 'warrior' });
   // 剣が いる 技
   assert.equal(battleAbilityOk(c, 'mahouken', 'sword'), false, '戦士では 掛け合わせ技は 使えない');
@@ -162,7 +162,7 @@ test('たたかいで 使える 技: 転職して ぶきや 職業が あわな�
   const blade = Object.keys(ABILITIES).find((id) => ABILITIES[id].weapon === 'blade' && ABILITIES[id].kind === 'skill');
   assert.ok(blade);
   assert.equal(battleAbilityOk(c, blade, 'sword'), true);
-  assert.equal(battleAbilityOk(c, blade, 'staff'), false, '剣を もっていないと 出さない');
+  assert.equal(battleAbilityOk(c, blade, 'staff'), false, '剣を 持っていないと 出さない');
   assert.equal(battleAbilityOk(c, 'rura', 'sword'), false, 'ルーラは フィールドだけ');
   assert.equal(battleAbilityOk(c, 'minadein', 'sword'), false, 'きずな技は コマンドの ミナデインから');
   assert.equal(battleAbilityOk(c, 'mera', 'staff'), true, '呪文は ぶきに かんけいない');

@@ -61,7 +61,7 @@ export function stepC9c(world, s, tx, ty) {
     setFlip(world, s, flip);
     s.char.c9cPad = [tx, ty];
     world.sendSelf(s);
-    world.send(s, { t: 'toast', text: flip ? 'くるりん！\n上と下が、ひっくり返った！（さかさ）' : 'くるりん！\nもとの向きにもどった！（ふつう）' });
+    world.send(s, { t: 'toast', text: flip ? 'くるりん！\n上と下が、ひっくり返った！（逆さ）' : 'くるりん！\nもとの向きにもどった！（普通）' });
     return false;
   }
   if (!isShaftTile(t)) return false;
@@ -73,7 +73,7 @@ export function stepC9c(world, s, tx, ty) {
   world.placeSession(s, land.map, land.x, land.y, land.dir, true);
   setFlip(world, s, false);
   world.sendSelf(s);
-  world.send(s, { t: 'toast', text: flip ? 'ザザーッ…！\n砂といっしょに、上の階へ「落ちた」！' : dest.map === C9C_MAP.river ? 'ザザーッ…！\n砂のたきを落ちて、ピラミッドの岸に出た。' : 'ザザーッ…！\n砂のたきを落ちて、下の階へ。' });
+  world.send(s, { t: 'toast', text: flip ? 'ザザーッ…！\n砂と一緒に、上の階へ「落ちた」！' : dest.map === C9C_MAP.river ? 'ザザーッ…！\n砂のたきを落ちて、ピラミッドの岸に出た。' : 'ザザーッ…！\n砂のたきを落ちて、下の階へ。' });
   // いっしょに 歩いて いる 家族
   const p = partyOf(world, s);
   if (p && p.leader === s.id) {
@@ -111,8 +111,8 @@ export function c9cOnPlay(world, s) {
 export function c9cChestSteps(world, s, chest) {
   if (!chest?.c9cSide) return null;
   const flip = flipOf(s.char);
-  if (chest.c9cSide === 'ceil' && !flip) return [['say', null, '天井に、さかさまの宝箱が、はりついている。\n手が、とどかない…。（さかさになれば、取れそうだ）']];
-  if (chest.c9cSide === 'floor' && flip) return [['say', null, 'ずっと下のゆかに、宝箱が見える。\n手が、とどかない…。（ふつうの向きにもどれば、取れそうだ）']];
+  if (chest.c9cSide === 'ceil' && !flip) return [['say', null, '天井に、逆さまの宝箱が、はりついている。\n手が、届かない…。（逆さになれば、取れそうだ）']];
+  if (chest.c9cSide === 'floor' && flip) return [['say', null, 'ずっと下のゆかに、宝箱が見える。\n手が、届かない…。（普通の向きにもどれば、取れそうだ）']];
   return null;
 }
 

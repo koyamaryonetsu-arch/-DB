@@ -67,8 +67,8 @@ test('第3章の 魔物の え: 契約の ID が 全部 ある（ボスと 星�
   for (const id of ALL) assert.ok(art[id]?.draw, `addCh3Art: ${id}`);
 });
 
-test('第3章の 魔物の え: 大きさの きまり（ふつう < ボス < 星の竜。たたかいの がめんに はいる）', () => {
-  for (const id of CH3_MONSTERS) assert.ok(Math.max(...MONSTER_ART[id].size) <= 70, `${id} は ふつうの 大きさ`);
+test('第3章の 魔物の え: 大きさの 決まり（普通 < ボス < 星の竜。戦いの がめんに はいる）', () => {
+  for (const id of CH3_MONSTERS) assert.ok(Math.max(...MONSTER_ART[id].size) <= 70, `${id} は 普通の 大きさ`);
   for (const id of CH3_BOSSES) {
     const [w, h] = MONSTER_ART[id].size;
     assert.ok(w >= 80 && h >= 80, `${id} は ボスの 大きさ`);
@@ -76,10 +76,10 @@ test('第3章の 魔物の え: 大きさの きまり（ふつう < ボス < �
     assert.ok(w <= 140 && h + 2 <= 120, `${id}: ${w}×${h}`);
   }
   for (const id of CH3_DRAGON) assert.ok(MONSTER_ART[id].size[0] >= 140, `${id} は とても 大きい`);
-  assert.ok(MONSTER_ART.flame_witch_true.size[0] > MONSTER_ART.flame_witch.size[0], '真の すがたは もっと 大きい');
+  assert.ok(MONSTER_ART.flame_witch_true.size[0] > MONSTER_ART.flame_witch.size[0], '真の 姿は もっと 大きい');
 });
 
-test('第3章の 魔物の え: 2コマ とも、たたかいの 大きさ でも フィールドの 小さな え でも かける（いろは パレットの なか・はみださない）', () => {
+test('第3章の 魔物の え: 2コマ とも、戦いの 大きさ でも フィールドの 小さな え でも かける（いろは パレットの なか・はみださない）', () => {
   for (const id of ALL) {
     const d = MONSTER_ART[id];
     const pal = lower(d.pal);
@@ -104,7 +104,7 @@ test('第3章の 魔物の え: 2コマ とも、たたかいの 大きさ で�
   }
 });
 
-test('大きな NPC: 星の竜は すこし 大きく かく（え の npc）。ほかは field.js の きまり', () => {
+test('大きな NPC: 星の竜は 少し 大きく かく（え の npc）。ほかは field.js の 決まり', () => {
   assert.ok(bigNpcScale('mon:star_dragon') > 0.5);
   assert.ok(bigNpcScale('mon:star_dragon_sleep') > 0.5);
   assert.equal(bigNpcScale('mon:flame_witch'), null);
@@ -112,7 +112,7 @@ test('大きな NPC: 星の竜は すこし 大きく かく（え の npc）。
   assert.equal(bigNpcScale('mon:no_such_monster'), null);
 });
 
-test('星の竜に のる すがた: 4方向・2コマ・うしろと まえの え（いろは パレットの なか・はみださない）', () => {
+test('星の竜に のる 姿: 4方向・2コマ・後ろと まえの え（いろは パレットの なか・はみださない）', () => {
   const pal = lower(DRAGON_PAL);
   for (const dir of ['left', 'right', 'up', 'down']) {
     for (const f of [0, 1]) {
@@ -122,7 +122,7 @@ test('星の竜に のる すがた: 4方向・2コマ・うしろと まえの 
       drawDragon(back.g, dir, f, 'back');
       const front = stubG(DRAGON_W, DRAGON_H);
       drawDragon(front.g, dir, f, 'front');
-      assert.ok(back.pts.length > 50 && front.pts.length > 10, `${dir} f${f}: うしろ と まえ`);
+      assert.ok(back.pts.length > 50 && front.pts.length > 10, `${dir} f${f}: 後ろ と まえ`);
       assert.equal(all.pts.length, back.pts.length + front.pts.length, `${dir} f${f}: all = back + front`);
       const bad = [...all.colors].filter((c) => !pal.has(String(c).toLowerCase()));
       assert.deepEqual(bad, [], `${dir} f${f}: パレットに ない いろ`);

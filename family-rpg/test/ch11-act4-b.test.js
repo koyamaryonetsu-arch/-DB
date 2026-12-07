@@ -107,7 +107,7 @@ const hold = (b, a, choice) => act(b, a, { type: 'ability', id: HOLD, choice });
 const allText = (ev) => [...(ev?.lines || []), ...(ev?.postLines || [])].join('\n');
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（20-6）: フラグ・マップ・決まった 戦い・魔物の id・宝箱・だいじな 物・コマンド・曲・幕の 切り替え（maps/c11d-flags.js。かりの c11d-names-b.js は 合わせた 時に 消した）', () => {
+test('名前の 約束（20-6）: フラグ・マップ・決まった 戦い・魔物の id・宝箱・大事な 物・コマンド・曲・幕の 切り替え（maps/c11d-flags.js。かりの c11d-names-b.js は 合わせた 時に 消した）', () => {
   assert.deepEqual(C11D, {
     act3: 'c11_act3', start: 'c11d_start', t1: 'c11d_t1', t2: 'c11d_t2', t3: 'c11d_t3', t4: 'c11d_t4', duo: 'c11d_duo', queen: 'c11d_queen', lamp: 'c11d_lamp', bridge: 'c11d_bridge', act4: 'c11_act4',
   });
@@ -166,10 +166,10 @@ test('塔の 魔物 7しゅ: Lv124〜126・仲間に なる・今の 素材・�
 });
 
 // ───────────── 鏡と月の使い ─────────────
-test('鏡と月の使い: 前に 出て いる 方の しくみだけ・ミラーレの 色の まくは 同じ 色の「音を鳴らす」（今 ある コマンド）で われる・うしろの 方は 小さな 攻撃だけ・かたい', () => withOld(OLD11D, () => {
+test('鏡と月の使い: 前に 出て いる 方の しくみだけ・ミラーレの 色の まくは 同じ 色の「音を鳴らす」（今 ある コマンド）で われる・後ろの 方は 小さな 攻撃だけ・かたい', () => withOld(OLD11D, () => {
   const b = battle({ id: C11D_BATTLE.duo });
-  assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'しくみの ある ボス・人が えらぶ 間は 待つ');
-  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（てらす・星のうた）');
+  assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'しくみの ある ボス・人が 選ぶ 間は 待つ');
+  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星のうた）');
   assert.ok(!b.c10d && !b.c11b, 'もとの 戦いの しくみは 動かない');
   for (const a of b.allies) assert.ok(a.abilities.includes(NARASU) && a.abilities.includes(YOBIKAKE), '今 ある コマンド 2つ');
   assert.equal(b.c11d.front, 'mirror');
@@ -196,10 +196,10 @@ test('鏡と月の使い: 前に 出て いる 方の しくみだけ・ミラ�
   // うしろの オボロは かたい（back）
   let dback = 0;
   for (let i = 0; i < 4; i++) dback += hit(mn);
-  assert.ok(dback < dopen * 0.5, `うしろは かたい ${dback} / ${dopen}`);
+  assert.ok(dback < dopen * 0.5, `後ろは かたい ${dback} / ${dopen}`);
   // うしろの 方は 小さな 攻撃だけ
   const ev = foe(b, mn);
-  assert.ok(ev.fx?.anim && ABILITIES['m11u_back_o'].effect.mult < 0.5, 'うしろから 小さな 攻撃');
+  assert.ok(ev.fx?.anim && ABILITIES['m11u_back_o'].effect.mult < 0.5, '後ろから 小さな 攻撃');
   // よびかけても オボロが うしろなら 思い出は 消えて いない（むだ）
   const c0 = act(b, hero2, { type: 'ability', id: YOBIKAKE, choice: SPICA });
   assert.ok(!c0.c11dCall.ok);
@@ -211,7 +211,7 @@ test('鏡と月の使い: 前に 出て いる 方の しくみだけ・ミラ�
   assert.equal(c11dPub(mn, b).front11d, 0);
 }));
 
-test('鏡と月の使い: 3回の 番ごとに 入れ替わる（前触れ）・オボロが 前の 時は わすれの衣（前触れ → 次の 番）・よびかける で もどる・思い出が ぜんぶ 消えると 負け・ミラーレが 前に もどると 新しい まく', () => withOld(OLD11D, () => {
+test('鏡と月の使い: 3回の 番ごとに 入れ替わる（前触れ）・オボロが 前の 時は 忘れの衣（前触れ → 次の 番）・呼びかける で もどる・思い出が 全部 消えると 負け・ミラーレが 前に もどると 新しい まく', () => withOld(OLD11D, () => {
   const b = battle({ id: C11D_BATTLE.duo });
   big(b);
   const ms = duoOf(b, 'mirror');
@@ -264,7 +264,7 @@ test('鏡と月の使い: 3回の 番ごとに 入れ替わる（前触れ）・
   assert.ok(ev.c11dTaken && lose.c11d.lost && lose.pendingEnd?.outcome === 'lose', 'つれていかれて 負け');
 }));
 
-test('鏡と月の使い: HPが 1に なった 方は ひざを つく（もう 入れ替わらない）・2人 とも ひざを つくと 勝ち（2人 とも 引く ＝ たおれない）・落とす 品', () => {
+test('鏡と月の使い: HPが 1に なった 方は ひざを つく（もう 入れ替わらない）・2人 とも ひざを つくと 勝ち（2人 とも 引く ＝ 倒れない）・落とす 品', () => {
   const b = battle({ id: C11D_BATTLE.duo });
   big(b);
   const ms = duoOf(b, 'mirror');
@@ -283,7 +283,7 @@ test('鏡と月の使い: HPが 1に なった 方は ひざを つく（もう 
   assert.ok(w.c11dDuoDown && b.c11d.won && b.pendingEnd?.outcome === 'win', '勝ち');
   assert.ok(ms.alive && mn.alive && mn.hp === 1, 'たおれない');
   assert.ok(allText(w).includes('引いていった'));
-  assert.ok(b.killed.includes(C11D_MIRROR) && b.killed.includes(C11D_MOON), '経験値・落とし物は ふつう');
+  assert.ok(b.killed.includes(C11D_MIRROR) && b.killed.includes(C11D_MOON), '経験値・落とし物は 普通');
   for (const sp of [C11D_MIRROR, C11D_MOON]) assert.ok(monsterDrops(sp).some((d) => d.kind === 'boss' && d.item === 'c11db_duo_ribbon'), sp);
   // 絵は 今 ある もの
   assert.deepEqual(C11D_DUO_ART, { [C11D_MIRROR]: 'c10d_mirare', [C11D_MOON]: 'c11b_oboro' });
@@ -291,7 +291,7 @@ test('鏡と月の使い: HPが 1に なった 方は ひざを つく（もう 
 });
 
 // ───────────── 女王・手をつなぐ ─────────────
-test('手をつなぐ: 自分と えらんだ 相手が つながる（女王の 3回の 番）・つながった 人と べつの 人が つなぐと 1つの 輪・スピカとも つなげる・ひとりの 時は アルゴルも・のこりが 1で「はなれそう」→ ほどける', () => {
+test('手をつなぐ: 自分と 選んだ 相手が つながる（女王の 3回の 番）・つながった 人と べつの 人が つなぐと 1つの 輪・スピカとも つなげる・一人の 時は アルゴルも・残りが 1で「はなれそう」→ ほどける', () => {
   const b = battle();
   assert.ok(b.tellAll && b.mechBoss && b.c11d.kind === 'queen');
   assert.ok(b.allies.every((a) => a.abilities.includes(HOLD)), 'だれでも');
@@ -320,8 +320,8 @@ test('手をつなぐ: 自分と えらんだ 相手が つながる（女王の
   calm(b);
   foe(b, q);
   const w = foe(b, q);
-  assert.ok(w.c11dRingWarn && ringOf(b, a0.id)?.left === 1, 'はなれそう');
-  assert.ok(allText(w).includes('はなれそう'));
+  assert.ok(w.c11dRingWarn && ringOf(b, a0.id)?.left === 1, '離れそう');
+  assert.ok(allText(w).includes('離れそう'));
   const off = foe(b, q);
   assert.ok(off.c11dRingOff && !linked(b, a0.id), 'ほどけた');
   // つなぎ直すと のこりが もどる
@@ -348,7 +348,7 @@ test('手をつなぐ: 自分と えらんだ 相手が つながる（女王の
   assert.equal(c11dAllyPub(b.allies[0], b).ring11d.c, c11dAllyPub(b.allies[1], b).ring11d.c, '同じ 輪は 同じ 色');
 });
 
-test('光の はかり: いちばん HPの わりあいが 低い 人を はかる（前触れ … だれが はかられるか）・つないで いれば ながされない・つないで いなければ ながされる（自分の 番 2回 戦いの 外 → もどると HP 半分）', () => withOld(OLD11D, () => {
+test('光の はかり: 一番 HPの わりあいが 低い 人を はかる（前触れ … だれが はかられるか）・つないで いれば 流されない・つないで いなければ 流される（自分の 番 2回 戦いの 外 → もどると HP 半分）', () => withOld(OLD11D, () => {
   const b = battle();
   big(b);
   const q = queenOf(b);
@@ -361,7 +361,7 @@ test('光の はかり: いちばん HPの わりあいが 低い 人を はか�
   let up = null;
   for (let i = 0; i < cf.measure.first && !up; i++) { const ev = foe(b, q); if (ev.c11dMeasureUp) up = ev; }
   assert.ok(up && b.c11d.measureReady, '前触れ');
-  assert.equal(up.c11dMeasureUp.aim, a2.id, 'いちばん 弱って いる 人');
+  assert.equal(up.c11dMeasureUp.aim, a2.id, '一番 弱って いる 人');
   assert.equal(c11dTell(b), 'measure');
   assert.equal(c11dPub(q, b).measure11d, a2.id);
   assert.equal(c11dAllyPub(a2, b).aim11d, 1);
@@ -397,7 +397,7 @@ test('光の はかり: いちばん HPの わりあいが 低い 人を はか�
   c.c11d.measureAim = b0.id;
   const held = foe(c, q2, MEASURE);
   assert.ok(held.c11dMeasure.held && !b0.status.rift, 'ながされない');
-  assert.ok(allText(held).includes('手が、はなれない'));
+  assert.ok(allText(held).includes('手が、離れない'));
 }));
 
 test('かがやき: 前触れ → つないで いない 人に 大きな ダメージ・つないで いる 人には 小さな ダメージ（防御で へる）', () => withOld(OLD11D, () => {
@@ -418,7 +418,7 @@ test('かがやき: 前触れ → つないで いない 人に 大きな ダメ
   assert.equal(ABILITIES[SHINE].target, 'enemies');
 }));
 
-test('八つめの 音: HPが 半分に なると 1度だけ … まぶしすぎる 光で 手が ぜんぶ ほどけ HP 1 → 場面（A班の 文）→ みんな 回復・1つの 輪・「八つの音」・後半（曲 c11d_queen2）／やり直した 戦いでも 出る／画面の 状態は つなぎ直しても わかる', () => {
+test('八つめの 音: HPが 半分に なると 1度だけ … まぶしすぎる 光で 手が 全部 ほどけ HP 1 → 場面（A班の 文）→ みんな 回復・1つの 輪・「八つの音」・後半（曲 c11d_queen2）／やり直した 戦いでも 出る／画面の 状態は つなぎ直しても 分かる', () => {
   for (const kinds of [['player', 'player', 'player', 'player'], ['player'], ['player', 'support', 'support', 'support']]) {
     const b = battle({ kinds, auto: false });
     for (const a of b.allies) { a.hp = a.maxHp = 50000; a.atk = 99999; }
@@ -429,9 +429,9 @@ test('八つめの 音: HPが 半分に なると 1度だけ … まぶしすぎ
     const ev = act(b, hero, { type: 'attack', target: q.id });
     assert.equal(q.hp, Math.ceil(q.maxHp * 0.5), '半分で 止まる');
     assert.ok(ev.c11dDazzle, 'まぶしすぎる 光');
-    assert.ok(b.allies.every((a) => !a.alive || a.hp < a.maxHp * 0.4), 'みんなの HP 1（スピカの ほのかな光・ふたりの光で 少し もどる ことも。負けには ならない）');
+    assert.ok(b.allies.every((a) => !a.alive || a.hp < a.maxHp * 0.4), 'みんなの HP 1（スピカの ほのかな光・二人の光で 少し もどる ことも。負けには ならない）');
     assert.ok(allText(ev).includes('みんなのHPが1になった'), 'HP 1');
-    assert.ok(!linked(b, hero.id), '手が ぜんぶ ほどけた');
+    assert.ok(!linked(b, hero.id), '手が 全部 ほどけた');
     assert.equal(c11dTell(b), 'eight');
     assert.equal(c11dPub(q, b).queenStage, 2, '場面の 曲');
     assert.ok(!b.pendingEnd, '負けには ならない');
@@ -447,12 +447,12 @@ test('八つめの 音: HPが 半分に なると 1度だけ … まぶしすぎ
     assert.ok(b.allies.every((a) => a.hp === a.maxHp), 'みんな 回復');
     const r = ringOf(b, hero.id);
     assert.ok(r && r.m.includes(SPICA) && b.allies.every((a) => r.m.includes(a.id)), 'みんなが 1つの 輪');
-    if (kinds.length === 1) assert.ok(r.m.includes(ALGOL), 'ひとりの 時は アルゴルも');
+    if (kinds.length === 1) assert.ok(r.m.includes(ALGOL), '一人の 時は アルゴルも');
     assert.ok(b.allies.every((a) => a.abilities.includes(EIGHT)), '八つの音');
     assert.equal(b.c11d.phase, 2);
     const p = c11dPub(q, b);
     assert.equal(p.queenStage, 3, '後半の 曲');
-    assert.equal(p.phase11d, 2, 'つなぎ直した 画面にも 後半と わかる');
+    assert.equal(p.phase11d, 2, 'つなぎ直した 画面にも 後半と 分かる');
     assert.equal(p.eight11d.left, 2);
     // 2度めは ない（HPが また 半分を 切っても）
     q.hp = Math.ceil(q.maxHp * 0.4);
@@ -467,7 +467,7 @@ test('八つめの 音: HPが 半分に なると 1度だけ … まぶしすぎ
   assert.ok(drain(again).some((e) => e.c11dEight));
 });
 
-test('八つの音: 八つめの 音の あとに 出る・みんなが 1つの ほどけない 輪（4回の 番の 間）・光の はかりが きかない・戦いで 2回 まで・勝つと 女王は 手を 下ろす（たおれない）', () => withOld(OLD11D, () => {
+test('八つの音: 八つめの 音の あとに 出る・みんなが 1つの ほどけない 輪（4回の 番の 間）・光の はかりが きかない・戦いで 2回 まで・勝つと 女王は 手を 下ろす（倒れない）', () => withOld(OLD11D, () => {
   const b = battle({ auto: false });
   for (const a of b.allies) { a.hp = a.maxHp = 50000; a.atk = 99999; }
   const q = queenOf(b);
@@ -512,7 +512,7 @@ test('八つの音: 八つめの 音の あとに 出る・みんなが 1つの 
   assert.ok(n.allies.every((a) => a.hp === a.maxHp), 'こうげきでは ない');
 }));
 
-test('スピカの 光: スピカと つないだ 輪の 人数が 多いほど 強い（ほのかな光・てらす）', () => {
+test('スピカの 光: スピカと つないだ 輪の 人数が 多いほど 強い（ほのかな光・照らす）', () => {
   const b = battle({ enemies: [C11D_QUEEN] });
   const q = queenOf(b);
   q.hp = q.maxHp = 1e7;
@@ -528,7 +528,7 @@ test('スピカの 光: スピカと つないだ 輪の 人数が 多いほど 
 });
 
 // ───────────── 自動の 仲間・知って いる 人 ─────────────
-test('自動の 仲間: 人が えらんで いる 時だけ、つないで いない 人が いる 時の 3回に 1回 つなぐ（完全オートは つながない）・知って いる 人は はかられる 人と つなぐ', () => withOld(OLD11D, () => {
+test('自動の 仲間: 人が 選んで いる 時だけ、つないで いない 人が いる 時の 3回に 1回 つなぐ（完全オートは つながない）・知って いる 人は はかられる 人と つなぐ', () => withOld(OLD11D, () => {
   const b = battle({ kinds: ['player', 'support', 'support', 'support'], auto: false });
   big(b);
   const sup = b.allies[1];
@@ -561,7 +561,7 @@ test('自動の 仲間: 人が えらんで いる 時だけ、つないで い�
 }));
 
 // ───────────── 人数合わせ・1回で たおされすぎない ─────────────
-test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。ゲストは 数えない・ふつうの 攻撃 1回は いちばん HPの 少ない 人の 最大HP を こえない', () => {
+test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・一人（solo）。ゲストは 数えない・普通の 攻撃 1回は 一番 HPの 少ない 人の 最大HP を 越えない', () => {
   for (const [id, sp] of [[C11D_BATTLE.queen, C11D_QUEEN], [C11D_BATTLE.duo, C11D_MIRROR]]) {
     const conf = MONSTERS[sp].c11d;
     const four = battle({ id });
@@ -627,7 +627,7 @@ test('強さ: 知って いる 人は 勝てる（手を つなぐ・八つめ�
   assert.ok(wins.some((r) => r.qEight >= 1), '八つの音');
 });
 
-test('本物の 流れ（tools/real-boss.mjs）: 女王・中ボスも 回る・画面と 同じ 形の コマンド（手をつなぐ … choice つき・八つの音・音を鳴らす・よびかける）が はねかえされない', { timeout: 900000 }, async () => withOld(OLD11D, async () => {
+test('本物の 流れ（tools/real-boss.mjs）: 女王・中ボスも 回る・画面と 同じ 形の コマンド（手をつなぐ … choice つき・八つの音・音を鳴らす・呼びかける）が 跳ね返されない', { timeout: 900000 }, async () => withOld(OLD11D, async () => {
   const { realRun } = await import('../tools/real-boss.mjs');
   const prev = process.env.HUMAN;
   process.env.HUMAN = 'easy';
@@ -645,7 +645,7 @@ test('本物の 流れ（tools/real-boss.mjs）: 女王・中ボスも 回る・
 }));
 
 // ───────────── スピカの さいごの ごほうび ─────────────
-test('スピカの さいごの ごほうび: 第3部の クリア（c11_act4）で 技「八つの音のうた」… 戦いで 1回だけ、8回めの ほのかな光で みんなの HP・MPが 回復（前の ごほうびと 合わせて きく）・ゲストの 上限 126', () => {
+test('スピカの 最後の ごほうび: 第3部の クリア（c11_act4）で 技「八つの音の歌」… 戦いで 1回だけ、8回めの ほのかな光で みんなの HP・MPが 回復（前の ごほうびと 合わせて きく）・ゲストの 上限 126', () => {
   const ALL10 = { ...ALL9, [C11D.act4]: true };
   const plain = battle({ enemies: ['c11d_knight', 'c11d_crown'], flags: ALL9 });
   const song = battle({ enemies: ['c11d_knight', 'c11d_crown'], flags: ALL10 });
@@ -656,7 +656,7 @@ test('スピカの さいごの ごほうび: 第3部の クリア（c11_act4）
   for (const a of song.allies) a.hp = Math.round(a.maxHp * 0.7);
   let got = null;
   for (let i = 0; i < 20 && !got; i++) for (const a of song.aliveAllies()) { const ev = act(song, a, { type: 'defend' }); if (ev?.c11dSong) { got = ev; break; } }
-  assert.ok(got, '八つの音のうた');
+  assert.ok(got, '八つの音の歌');
   assert.ok(song.c9sp.glows >= EIGHT_SONG_AT);
   assert.ok(allText(got).includes(EIGHT_SONG_NAME));
   assert.ok(EIGHT_SONG_HP >= 0.15);
@@ -665,10 +665,10 @@ test('スピカの さいごの ごほうび: 第3部の クリア（c11_act4）
 });
 
 // ───────────── 品 ─────────────
-test('品: 宝箱 8こ（★5 は 4つ k 2.54〜2.58・さいごの 1つは 第3部で いちばん 強い 品）・月の都の おもての 店に 足す 4つ（k 2.44〜2.46）・ボスの 品・だいじな 物・武器は 作らない', () => {
+test('品: 宝箱 8こ（★5 は 4つ k 2.54〜2.58・最後の 1つは 第3部で 一番 強い 品）・月の都の おもての 店に 足す 4つ（k 2.44〜2.46）・ボスの 品・大事な 物・武器は 作らない', () => {
   const step = 0.04;
   assert.deepEqual(Object.values(C11D_K), [2.54, 2.55, 2.56, 2.58]);
-  assert.ok(Math.abs(Math.min(...Object.values(C11D_K)) - Math.max(...Object.values(C11C_K))) < 1e-9, '前の 幕の いちばん 上から');
+  assert.ok(Math.abs(Math.min(...Object.values(C11D_K)) - Math.max(...Object.values(C11C_K))) < 1e-9, '前の 幕の 一番 上から');
   assert.ok(Math.abs(Math.max(...Object.values(C11D_K)) - Math.max(...Object.values(C11C_K)) - step) < 1e-9, '同じ はば');
   assert.ok(Math.abs(C11D_SHOP_K.lo - C11C_SHOP_K.lo - step) < 1e-9 && Math.abs(C11D_SHOP_K.hi - C11C_SHOP_K.hi - step) < 1e-9);
   assert.equal(C11D_GEAR_CHESTS.length, 4);
@@ -711,13 +711,13 @@ test('品: 宝箱 8こ（★5 は 4つ k 2.54〜2.58・さいごの 1つは 第3
 });
 
 // ───────────── ヒント ─────────────
-test('負けた 時の ヒント: 女王は 3だん・中ボスは 2だん（第110回 M班: しくみを へらした 形の 文）・言う 人は ノクト', () => {
+test('負けた 時の ヒント: 女王は 3だん・中ボスは 2だん（第110回 M班: しくみを 減らした 形の 文）・言う 人は ノクト', () => {
   assert.deepEqual(C11D_BOSS_HINTS[C11D_BATTLE.queen], [
-    '女王は、いちばん弱っているやつを、はかるぞ',
+    '女王は、一番弱っているやつを、はかるぞ',
     '「手をつなぐ」で、だれかとつないでおけ。光のはかりも、かがやきも、こらえやすい',
     'つなぎは3回の番で切れる。「八つの音」が使えるようになったら、みんなで鳴らせ',
   ]);
-  for (const t of [...C11D_BOSS_HINTS[C11D_BATTLE.duo], ...C11D_BOSS_HINTS[C11D_BATTLE.queen]]) assert.ok(!/ながす|ながされ|音を鳴らす|よびかける/.test(t), t);
+  for (const t of [...C11D_BOSS_HINTS[C11D_BATTLE.duo], ...C11D_BOSS_HINTS[C11D_BATTLE.queen]]) assert.ok(!/流す|流され|音を鳴らす|呼びかける/.test(t), t);
   assert.equal(C11D_BOSS_HINTS[C11D_BATTLE.duo].length, 2);
   for (const id of Object.values(C11D_BATTLE)) {
     assert.deepEqual(BOSS_HINTS[id], C11D_BOSS_HINTS[id]);
@@ -727,7 +727,7 @@ test('負けた 時の ヒント: 女王は 3だん・中ボスは 2だん（第
 });
 
 // ───────────── 物語の きまり ─────────────
-test('物語の きまり（20-1）: 戦いの 文に カイ・ソリトゥスの 名前・第1部と 第2部の ひみつ・八つめの 光が だれの 物かの 説明を 書かない・女王を 悪者の ことばに しない', () => {
+test('物語の 決まり（20-1）: 戦いの 文に カイ・ソリトゥスの 名前・第1部と 第2部の 秘密・八つめの 光が だれの 物かの 説明を 書かない・女王を 悪者の 言葉に しない', () => {
   const files = ['public/js/shared/data/monsters-c11d.js', 'public/js/shared/data/abilities-c11d.js', 'public/js/shared/data/items-c11d.js', 'public/js/shared/data/boss-hints-c11d.js',
     'public/js/shared/data/companions-c11d.js', 'public/js/shared/data/encounters-c11d.js', 'public/js/shared/battle-c11d.js', 'public/js/client/battle-c11d.js',
     'public/js/client/render/c11d-art.js', 'public/js/client/render/c11d-bg.js', 'public/js/client/render/battlefx-c11d.js'];
@@ -767,7 +767,7 @@ test('絵: 塔の 魔物（新しい 4つ・色違い 3つ）・女王（2倍の
   assert.equal(c11dSprite({ species: C11D_QUEEN, alive: true }, 0), null, 'ふだんは ふつうの え');
   for (const bg of ['c11d_tower', 'c11d_sound', 'c11d_throne']) {
     assert.ok(C11D_BG[bg], bg);
-    assert.ok(battleBgSpec(bg)?.deco === bg, `${bg}: battlefx から とどく`);
+    assert.ok(battleBgSpec(bg)?.deco === bg, `${bg}: battlefx から 届く`);
   }
   assert.equal(FIXED_C11D[C11D_BATTLE.duo].bg, 'c11d_sound');
   assert.equal(FIXED_C11D[C11D_BATTLE.queen].bg, 'c11d_throne');
@@ -776,14 +776,14 @@ test('絵: 塔の 魔物（新しい 4つ・色違い 3つ）・女王（2倍の
   for (const a of anims) {
     assert.equal(playC11dFx(fx, a, [{ x: 100, y: 60 }, { x: 140, y: 70 }], null, {}), true, a);
     assert.equal(playC11dFx(fx, a, [], null, {}), true, `${a}: 的が ない 時も`);
-    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から とどく`);
+    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から 届く`);
     assert.ok(C11D_SFX[a], `${a}: 音`);
   }
   for (const a of C11D_SCREEN_ANIMS) assert.ok(anims.includes(a), a);
   for (const [a, v] of Object.entries(C11D_ALLY_FX)) assert.equal(CH4_ALLY_FX[a], v, a);
   for (const sp of C11D_OWN_TELE) assert.ok(CH6_OWN_TELE.has(sp), `${sp}: 前触れの バナーを 自分で 出す`);
   assert.equal(allyAnimFor({ type: 'ability', types: ['c11dHold'] }) ?? 'buff', 'buff');
-  assert.equal(TRAP_LABEL.c11dswept, 'ながされた');
+  assert.equal(TRAP_LABEL.c11dswept, '流された');
   // 技の 名前（コマンド）
   assert.equal(ABILITIES[HOLD].name, '手をつなぐ');
   assert.equal(ABILITIES[EIGHT].name, '八つの音');
@@ -795,11 +795,11 @@ test('絵: 塔の 魔物（新しい 4つ・色違い 3つ）・女王（2倍の
 });
 
 // ───────────── がめん ─────────────
-test('がめん: 上の まど（女王 … 輪・ひとり・はかりの ねらい・八つの音／中ボス … 前に いる 方・まくの 色・思い出）・名前の 横の しるし・コマンド「手をつなぐ」→ だれと？・「八つの音」・中ボスは 今 ある コマンド・コマンドの 行き先', () => {
+test('がめん: 上の 窓（女王 … 輪・一人・はかりの ねらい・八つの音／中ボス … 前に いる 方・まくの 色・思い出）・名前の 横の しるし・コマンド「手をつなぐ」→ だれと？・「八つの音」・中ボスは 今 ある コマンド・コマンドの 行き先', () => {
   const allies = [{ id: 'a0', name: 'ソラ', alive: true, abilities: [HOLD, EIGHT], ring11d: null }, { id: 'a1', name: 'ミナ', alive: true, ring11d: { c: 1, n: 3, left: 2, lock: 0 } }, { id: 'a2', name: 'ケン', alive: true, swept11d: 2 }];
   const q = { species: C11D_QUEEN, alive: true, c11dKind: 'queen', rings11d: [{ m: ['a1', 'spica', 'a3'], left: 1, color: 1, lock: 0 }], loose11d: ['a0'], measure11d: 'a0', shine11d: 0, phase11d: 2, eight11d: { left: 2, lock: 0, done: 1 }, scene11d: 0, solo11d: 0 };
   const top = c11dHtml([q], allies, 'a0');
-  for (const w of ['手をつないだ輪', 'ミナ・スピカ', 'あと1', 'ひとり：ソラ', '八つの音：のこり', '光のはかりのねらいは、あなた']) assert.ok(top.html.includes(w), w);
+  for (const w of ['手をつないだ輪', 'ミナ・スピカ', 'あと1', '一人：ソラ', '八つの音：残り', '光のはかりのねらいは、あなた']) assert.ok(top.html.includes(w), w);
   assert.ok(top.cls.includes('warn'));
   assert.ok(c11dHtml([{ ...q, c11dDown: 1 }], allies).html.includes('手を下ろした'));
   assert.ok(c11dHtml([{ ...q, scene11d: 1 }], allies).html.includes('八つめの音'));
@@ -813,7 +813,7 @@ test('がめん: 上の まど（女王 … 輪・ひとり・はかりの ね�
   const banners = [];
   const sc2 = { banner: (t) => banners.push(t), _c11dBn: true, enemies: () => [q], allies: () => allies, myActor: allies[0], game: { audio: { sfx() {}, play() {} } } };
   for (const e of [{ c11dDazzle: {} }, { c11dEightUse: { ok: true, left: 1 } }, { c11dEightAfter: {} }, { c11dSweep: { id: 'a2' } }, { c11dMeasure: { held: true } }, { c11dHold: { ok: true, id: 'a0', to: 'spica', ring: ['a0', 'spica'], grew: true } }, { c11dMeasureUp: { aim: 'a0' } }, { c11dShine: { loose: ['a0'] } }, { c11dRingOff: {} }, { c11dSwap: { front: 'moon' } }, { c11dBreak: {} }, { c11dRobe: { left: 2 } }, { c11dDown: {} }, { c11dDuoDown: {} }]) c11dPresent(sc2, e);
-  for (const w of ['まぶしすぎる', '八つの音', 'ながされた', 'はなれない', '手をつないだ', 'あなた', 'かがやき', 'はなれてしまった', 'オボロが前に', 'まくが、われた', 'わすれの衣', '手を下ろした', '引いていった']) assert.ok(banners.some((t) => t.includes(w)), w);
+  for (const w of ['まぶしすぎる', '八つの音', '流された', '離れない', '手をつないだ', 'あなた', 'かがやき', '離れてしまった', 'オボロが前に', 'まくが、われた', '忘れの衣', '手を下ろした', '引いていった']) assert.ok(banners.some((t) => t.includes(w)), w);
   // 名前の 横の しるし
   const kids = [];
   const parent = { querySelector: () => kids[0] || null };
@@ -825,7 +825,7 @@ test('がめん: 上の まど（女王 … 輪・ひとり・はかりの ね�
     assert.equal(kids[0].textContent, '輪3');
     assert.ok(kids[0].title.includes('あと2'));
     c11dStatus({ name }, { alive: true, hold11d: 1, ring11d: { c: 2, n: 3, left: 1, lock: 0 } });
-    assert.equal(kids[0].textContent, '輪3!', 'はなれそう');
+    assert.equal(kids[0].textContent, '輪3!', '離れそう');
     c11dStatus({ name }, { alive: true, hold11d: 1, swept11d: 2 });
     assert.equal(kids[0].textContent, 'もどるまで2');
     c11dStatus({ name }, { alive: true, hold11d: 1, aim11d: 1 });
@@ -839,21 +839,21 @@ test('がめん: 上の まど（女王 … 輪・ひとり・はかりの ね�
   const scene = { enemies: () => [q], allies: () => allies };
   const ci = c11dCmdItems(scene, allies[0]);
   assert.deepEqual(ci.items.map((x) => x.value), [C11D_CMD_B.hold, C11D_CMD_B.eight]);
-  assert.ok(ci.items[0].html.includes('手をつなぐ') && ci.items[1].html.includes('のこり2回'));
+  assert.ok(ci.items[0].html.includes('手をつなぐ') && ci.items[1].html.includes('残り2回'));
   assert.ok(ci.info.includes('あなた'));
   const c9 = c9bCmdItems({ enemies: () => [q], allies: () => allies, c9spica: null }, allies[0]);
-  assert.equal(c9.items[0].value, 'c11dhold', 'いちばん 上');
+  assert.equal(c9.items[0].value, 'c11dhold', '一番 上');
   const list = holdChoices(scene, allies[0]);
-  assert.deepEqual(list.map((x) => x.value), ['spica', 'a1'], 'スピカ・味方（自分・ながされた 人 いがい）');
+  assert.deepEqual(list.map((x) => x.value), ['spica', 'a1'], 'スピカ・味方（自分・流された 人 いがい）');
   assert.ok(list[0].label.includes('の輪') && list[1].label.includes('の輪'));
-  assert.ok(holdChoices({ enemies: () => [{ ...q, solo11d: 1 }], allies: () => [allies[0]] }, allies[0]).some((x) => x.value === 'algol'), 'ひとりの 時は アルゴル');
+  assert.ok(holdChoices({ enemies: () => [{ ...q, solo11d: 1 }], allies: () => [allies[0]] }, allies[0]).some((x) => x.value === 'algol'), '一人の 時は アルゴル');
   const sent = [];
   let menu = null;
   const sc = { enemies: () => [q], allies: () => allies, send: (m) => sent.push(m), showMenu: (l, pick, cancel, title, detail, start, keep, tapConfirm) => { menu = { list: l, pick, title, tapConfirm }; }, openCommand() {} };
   assert.equal(c11dCmdPick(sc, allies[0], 'c11dhold'), true);
   assert.ok(menu.title.includes('手をつなぐ') && !menu.tapConfirm);
   menu.pick(menu.list[1]);
-  assert.equal(sc.targeting.side, 'ally', '味方の まどを タップしても えらべる');
+  assert.equal(sc.targeting.side, 'ally', '味方の 窓を タップしても 選べる');
   assert.equal(c11dCmdPick(sc, allies[0], 'c11deight'), true);
   assert.deepEqual(sent, [{ type: 'ability', id: HOLD, choice: 'a1' }, { type: 'ability', id: EIGHT }]);
   // 中ボス: 今 ある「音を鳴らす」「よびかける」と その まど（前に いる 方の コマンドが 上）
@@ -863,24 +863,24 @@ test('がめん: 上の まど（女王 … 輪・ひとり・はかりの ね�
   assert.deepEqual(di.items.map((x) => x.value), ['c10dring', 'c11bcall'], 'ミラーレが 前 … 音を鳴らす が 上');
   assert.ok(di.items[0].html.includes('今だ'));
   const di2 = c11dCmdItems({ ...dsc, enemies: () => [{ ...ms, front11d: 0, veil10: [] }, { ...mn, front11d: 1 }] }, dAllies[0]);
-  assert.deepEqual(di2.items.map((x) => x.value), ['c11bcall', 'c10dring'], 'オボロが 前 … よびかける が 上');
+  assert.deepEqual(di2.items.map((x) => x.value), ['c11bcall', 'c10dring'], 'オボロが 前 … 呼びかける が 上');
   sent.length = 0;
   assert.equal(c11dCmdPick(dsc, dAllies[0], 'c10dring'), true);
-  assert.ok(menu.title.includes('どの音'), '6つの 音の まど');
+  assert.ok(menu.title.includes('どの音'), '6つの 音の 窓');
   assert.ok(menu.list.find((x) => x.value === 3).html.includes('まくと同じ'), 'まくと 同じ 色に しるし');
   menu.pick(menu.list[3]);
   assert.equal(c11dCmdPick(dsc, dAllies[0], 'c11bcall'), true);
   assert.ok(menu.title.includes('よびかける'));
   menu.pick(menu.list[0]);
   assert.deepEqual(sent, [{ type: 'ability', id: NARASU, choice: 3 }, { type: 'ability', id: YOBIKAKE, choice: 'spica' }]);
-  assert.equal(c11dCmdPick({ enemies: () => [] }, dAllies[0], 'c10dring'), false, 'ほかの 戦いは もとの まど');
+  assert.equal(c11dCmdPick({ enemies: () => [] }, dAllies[0], 'c10dring'), false, 'ほかの 戦いは もとの 窓');
   const c9d = c9bCmdItems({ ...dsc, c9spica: null }, dAllies[0]).items.map((x) => x.value);
   assert.deepEqual(c9d.filter((v) => v === 'c11bcall').length, 1, '「よびかける」は 1つ');
   assert.deepEqual(c9d.slice(0, 2), ['c10dring', 'c11bcall']);
   // コマンドの 行き先（battle.js → c8r → c9a → c9b → c11d）
   const route = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.ok(/case 'c11ceat': case 'c11dhold': case 'c11deight':[^\n]*return c8rCmdPick\(this, a, it\.value\)/.test(route), 'battle.js の 行き先（c11ceat の すぐ あと）');
-  assert.ok(route.includes("case 'c10bring': case 'c10cmove': return c8rCmdPick"), '前の 行の ならびは そのまま');
+  assert.ok(route.includes("case 'c10bring': case 'c10cmove': return c8rCmdPick"), '前の 行の 並びは そのまま');
   for (const f of ['battle-c8r.js', 'battle-c9a.js']) assert.ok(readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8').includes("value === 'c11dhold' || value === 'c11deight'"), f);
   assert.ok(readFileSync(new URL('../public/js/client/battle-c9b.js', import.meta.url), 'utf8').includes('if (c11dCmdPick(scene, a, value)) return true;'));
 });

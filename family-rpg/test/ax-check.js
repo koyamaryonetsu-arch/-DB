@@ -197,9 +197,9 @@ function checkSkill(group, key, s, problems, opts = {}) {
     if (r.errors.length) problems.push(`${rt}: エラー ${r.errors[0].slice(0, 160)}`);
     if (r.log.nan.length) problems.push(`${rt}: NaN（${[...new Set(r.log.nan)].join(',')}）`);
     if (r.log.neg.length) problems.push(`${rt}: マイナスの 半径`);
-    if (r.far) problems.push(`${rt}: つぶが 画面から とおい ${r.far}`);
-    if (r.t > T.end + 300) problems.push(`${rt}: ${r.t}ms まで のこる（end ${T.end}ms ＋300 まで）`);
-    if (r.t < T.hit) problems.push(`${rt}: あたる（${T.hit}ms）前に おわる`);
+    if (r.far) problems.push(`${rt}: つぶが 画面から 遠い ${r.far}`);
+    if (r.t > T.end + 300) problems.push(`${rt}: ${r.t}ms まで 残る（end ${T.end}ms ＋300 まで）`);
+    if (r.t < T.hit) problems.push(`${rt}: あたる（${T.hit}ms）前に 終わる`);
     const cap = Math.round(partsRange[1] * 1.1);
     if (r.maxParts > cap) problems.push(`${rt}: 同時の つぶ ${r.maxParts}こ が ${bt} の 上限 ${partsRange[1]}（＋10%）より 多い`);
     if (main) {
@@ -209,7 +209,7 @@ function checkSkill(group, key, s, problems, opts = {}) {
     if (support && pts === ALLY1) mainParts = r.maxParts;
   }
   const lo = partsRange[0] * (support ? 0.5 : 1);
-  if (mainParts < lo) problems.push(`${tag}: 同時の つぶ ${mainParts}こ が ${bt} の 下限 ${lo}${support ? '（補助は 半分）' : ''} より 少ない（ふつうの 攻撃より 豪華に）`);
+  if (mainParts < lo) problems.push(`${tag}: 同時の つぶ ${mainParts}こ が ${bt} の 下限 ${lo}${support ? '（補助は 半分）' : ''} より 少ない（普通の 攻撃より 豪華に）`);
   return { ...P, maxParts: mainParts };
 }
 
@@ -254,7 +254,7 @@ export function groupReport(group, opts = {}) {
     const d = axDef(anim);
     if (!d) continue;
     const rel = typeof d.sfx === 'string' ? d.sfx : d.sfx?.release;
-    if (!rel) problems.push(`${group} ${anim}: はなつ 音（sfx）が ない`);
+    if (!rel) problems.push(`${group} ${anim}: 放つ 音（sfx）が ない`);
     else if (!sfxExists(rel)) problems.push(`${group} ${anim}: 音 ${rel} が ない（client/sfx-ax-${group}.js に 書く）`);
     if (d.charge?.sfx && !sfxExists(d.charge.sfx)) problems.push(`${group} ${anim}: ためる 音 ${d.charge.sfx} が ない`);
   }
@@ -287,7 +287,7 @@ export function groupReport(group, opts = {}) {
       const [a, b] = [ps[i - 1], ps[i]];
       if (!a || !b) continue;
       if (b.tier < a.tier) problems.push(`${group} なかま ${name}: ${b.anim} の 段が ${a.anim} より 下`);
-      if (b.total < a.total) problems.push(`${group} なかま ${name}: ${b.anim} の 長さ ${b.total} が ${a.anim} の ${a.total} より みじかい`);
+      if (b.total < a.total) problems.push(`${group} なかま ${name}: ${b.anim} の 長さ ${b.total} が ${a.anim} の ${a.total} より 短い`);
       if (b.parts < a.parts * 0.95) problems.push(`${group} なかま ${name}: ${b.anim} の つぶ ${b.parts} が ${a.anim} の ${a.parts} より 少ない`);
     }
   }
@@ -299,8 +299,8 @@ export function groupReport(group, opts = {}) {
     if (axIsOrigGroup(group)) {
       for (const [f, src] of files) {
         const code = src.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map((l) => l.replace(/(^|[^:'"`\\])\/\/.*$/, '$1')).join('\n');
-        if (/\bcutIn\s*\(/.test(code)) problems.push(`${f.replace('../public/js/', '')}: カットインの 帯（cutIn）は つかわない`);
-        if (/\.dim\s*\(/.test(code)) problems.push(`${f.replace('../public/js/', '')}: 画面を くらく する（dim）は つかわない`);
+        if (/\bcutIn\s*\(/.test(code)) problems.push(`${f.replace('../public/js/', '')}: カットインの 帯（cutIn）は 使わない`);
+        if (/\.dim\s*\(/.test(code)) problems.push(`${f.replace('../public/js/', '')}: 画面を くらく する（dim）は 使わない`);
       }
     }
   }

@@ -59,7 +59,7 @@ async function rewarded(c, qd, talk) {
 }
 
 // ───── しくみ ─────
-test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の 職業に つながる 系統・18〜23 と かさならない）・今の 時代の まだ いらいの ない 場所・c8_kingdom の あとだけ', () => {
+test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の 職業に つながる 系統・18〜23 と 重ならない）・今の 時代の まだ いらいの ない 場所・c8_kingdom の あとだけ', () => {
   assert.equal(WORK4_QUESTS.length, 3);
   assert.equal(FAMILY_QUESTS.length, 43); // 第74回: 27〜29・第75回: 30〜32・第80回: 33〜35・第90回: 36〜38・第92回: 39〜41・第94回: 42・43 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(23, 26), WORK4_QUESTS);
@@ -88,7 +88,7 @@ test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の �
   for (const id of WORK4_NPC_IDS.filter((x) => x.startsWith('fq_esp'))) assert.match(area(id), /ハネノの島/, id);
   for (const id of WORK4_NPC_IDS.filter((x) => x.startsWith('fq_dig'))) assert.match(area(id), /王家のピラミッド/, id);
   const older = FAMILY_QUESTS.slice(0, 23).map((x) => area(x.npc));
-  for (const qd of WORK4_QUESTS) assert.ok(!older.includes(area(qd.npc)), `${qd.id}: はじめての 場所`);
+  for (const qd of WORK4_QUESTS) assert.ok(!older.includes(area(qd.npc)), `${qd.id}: 初めての 場所`);
   for (const m of Object.values(MAPS)) if (m.past || m.id.includes('past') || m.id.startsWith('c7') || m.id.startsWith('c8')) assert.ok(!m.npcs.some((n) => WORK4_NPC_IDS.includes(n.id)), m.id);
   // c8_kingdom の 前は 出ない・話しても 受けられない
   for (const id of WORK4_NPC_IDS) {
@@ -112,7 +112,7 @@ test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の �
   }
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
+test('ごほうび: 第64回の 決まり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK4_QUESTS.filter((x) => x.reward.item);
   assert.equal(accs.length, 1, '★5は 1つだけ');
   for (const qd of accs) {
@@ -136,7 +136,7 @@ test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つ�
 });
 
 // ───── 24. われた湯船 ─────
-test('秘密の温泉の、われた湯船: 白い岩（岩もぐら）・3人の話 → 材料・形・しあげ（やり直し）→ 湯船 → ごほうび。錬金術師がいないと作り替えられない', async () => {
+test('秘密の温泉の、われた湯船: 白い岩（岩もぐら）・3人の話 → 材料・形・仕上げ（やり直し）→ 湯船 → ごほうび。錬金術師がいないと作り替えられない', async () => {
   const { bot, c } = await setup(731, { job: 'warrior', flags: OPEN });
   const qd = W.spa;
   await talkTo(bot, 'fq_spa_host', [0]);
@@ -163,7 +163,7 @@ test('秘密の温泉の、われた湯船: 白い岩（岩もぐら）・3人�
 });
 
 // ───── 25. 雲の下の おとしもの ─────
-test('ハネノの島の、雲の下のおとしもの: 島の3人の話 → さがし方・取り方・返し方（やり直し）→ 雲つりのおじいさんがつり上げる → ごほうび。超能力者がいないとさがせない', async () => {
+test('ハネノの島の、雲の下の落としもの: 島の3人の話 → 探し方・取り方・返し方（やり直し）→ 雲つりのおじいさんがつり上げる → ごほうび。超能力者がいないと探せない', async () => {
   const { bot, c } = await setup(732, { job: 'priest', flags: OPEN });
   const qd = W.esp;
   await talkTo(bot, 'fq_esp_host', [0]);

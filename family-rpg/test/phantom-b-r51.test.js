@@ -26,7 +26,7 @@ const textOk = (s, what) => assert.deepEqual(checkText(s), [], `${what}: ${s}`);
 const BOY = { body: 0 }, GIRL = { body: 1 };
 
 // ───────────── 職業 ─────────────
-test('第51回 C2: 4つの 幻の職業（tier 4・きわめる 職業 2つ・reqSuper なし・タグ・うわさ・試練の 言葉）', () => {
+test('第51回 C2: 4つの 幻の職業（tier 4・極める 職業 2つ・reqSuper なし・タグ・うわさ・試練の 言葉）', () => {
   assert.deepEqual(Object.keys(PHANTOM_JOBS_B).sort(), Object.keys(NEW).sort());
   for (const [id, req] of Object.entries(NEW)) {
     const j = JOBS[id];
@@ -152,7 +152,7 @@ const use = (b, me, id, target) => {
   return runUntil(b, me.id).find((e) => e.id === me.id);
 };
 
-test('第51回 C2: 先読み（名探偵王）: 読まれた 敵は 次の 行動を つぶされ、反撃を うける', () => {
+test('第51回 C2: 先読み（名探偵王）: 読まれた 敵は 次の 行動を つぶされ、反撃を 受ける', () => {
   const { b, me } = setup('detective_king');
   const e = b.enemies[0];
   const ev = use(b, me, 'tk_yomi', e.id);
@@ -193,7 +193,7 @@ test('第51回 C2: 先読み: ボスは つぶせない ことも ある（反�
   assert.ok(!act.yomiHit, 'ねむっていると 反撃しない');
 });
 
-test('第51回 C2: バリア（銀河の女王）: ダメージを すいとって、0 に なると われる', () => {
+test('第51回 C2: バリア（銀河の女王）: ダメージを 吸い取って、0 に なると われる', () => {
   const { b, me } = setup('galaxy_queen');
   const ev = use(b, me, 'gq_amanogawa');
   assert.ok(me.barrier > 50, `バリア ${me.barrier}`);
@@ -240,12 +240,12 @@ test('第51回 C2: 二重呪文（大魔導王）: 構えの あと 攻撃の �
   assert.ok(!sh.twin);
   assert.equal(me.twinCast.left, 1);
   use(b, me, 'gm_hyouka', e.id);
-  assert.equal(me.twinCast, undefined, '2回で おわり');
+  assert.equal(me.twinCast, undefined, '2回で 終わり');
   const last = use(b, me, 'gm_hyouka', e.id);
   assert.ok(!last.twin);
 });
 
-test('第51回 C2: 剣気（天下むそうの剣聖）: 会心が 出るたびに 強く なる（上限まで）。ほかの 職業は かわらない', () => {
+test('第51回 C2: 剣気（天下むそうの剣聖）: 会心が 出るたびに 強く なる（上限まで）。ほかの 職業は 変わらない', () => {
   const { b, me } = setup('sword_saint');
   const cs = critStackOf(me);
   assert.ok(cs && cs.per > 0 && cs.cap >= 5);
@@ -279,7 +279,7 @@ test('第51回 C2: 剣気（天下むそうの剣聖）: 会心が 出るたび�
   assert.equal(critStackOf(other), null);
 });
 
-test('第51回 C2: オートの 仲間も 新しい 技を つかえる（こわれない）', () => {
+test('第51回 C2: オートの 仲間も 新しい 技を 使える（こわれない）', () => {
   for (const job of Object.keys(NEW)) {
     const { b, me } = setup(job, { seed: 9 });
     me.auto = true;

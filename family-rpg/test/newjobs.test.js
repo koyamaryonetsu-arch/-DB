@@ -47,17 +47,17 @@ function act(b, cmd) {
   return ev;
 }
 
-test('職業レベルは はじめの 版の 1.4倍 たたかう ひつようが ある（上がりにくく した）', () => {
+test('職業レベルは 初めの 版の 1.4倍 戦う ひつようが ある（上がりにくく した）', () => {
   assert.equal(jobBattlesForLevel(10, 0), Math.round(98 * 1.4));
   assert.equal(jobBattlesForLevel(10, 1), Math.round(98 * 1.4 * 1.4));
   assert.equal(jobBattlesForLevel(10, 2), Math.round(98 * 1.8 * 1.4));
-  assert.equal(jobBattlesForLevel(2, 0), 4, 'Lv2 でも 4回は たたかう');
+  assert.equal(jobBattlesForLevel(2, 0), 4, 'Lv2 でも 4回は 戦う');
   assert.equal(jobBattlesForLevel(1, 0), 0);
 });
 
 test('神殿: 超級職は じょうけんの 職業を マスターすると ヒントが 出る（ほかは ？？？？）', () => {
   const c = newCharacter({ id: 'a', name: 'ユイ', job: 'warrior' });
-  assert.equal(jobKnown(c, 'battlemaster'), true, '上級職は はじめから 見える');
+  assert.equal(jobKnown(c, 'battlemaster'), true, '上級職は 初めから 見える');
   assert.equal(jobKnown(c, 'dragon_knight'), false, '超級職は 秘密');
   master(c, 'warrior', 'monk', 'battlemaster');
   assert.equal(jobKnown(c, 'dragon_knight'), true);
@@ -174,7 +174,7 @@ test('とうるい: 敵の 持ち物を ぬすむ（1体に 1回）', () => {
   assert.ok(ev2.lines.some((l) => l.includes('もう何も持っていない')), ev2.lines.join(' / '));
 });
 
-test('定時ダッシュ: かならず 逃げられる（逃げられない 戦いは だめ）', () => {
+test('定時ダッシュ: 必ず 逃げられる（逃げられない 戦いは だめ）', () => {
   const b = battle(hero('salaryman', 'ballpen'), ['rockman']);
   act(b, { type: 'ability', id: 'sm_teiji' });
   assert.equal(b.pendingEnd?.outcome || b.result?.outcome, 'flee');
@@ -183,7 +183,7 @@ test('定時ダッシュ: かならず 逃げられる（逃げられない 戦�
   assert.ok(ev.lines.includes('しかし逃げられない！'));
 });
 
-test('峰打ち: たおさずに HP を 1 のこす', () => {
+test('峰打ち: 倒さずに HP を 1 残す', () => {
   const b = battle(hero('samurai', 'katana', 40), ['pururin'], { lucky: true });
   const t = b.enemies[0];
   act(b, { type: 'ability', id: 'sa_mineuchi', target: t.id });
@@ -191,13 +191,13 @@ test('峰打ち: たおさずに HP を 1 のこす', () => {
   assert.equal(t.hp, 1);
 });
 
-test('遊び人は ときどき 勝手に 遊び出す', () => {
+test('遊び人は 時々 勝手に 遊び出す', () => {
   const b = battle(hero('jester', 'harisen'), ['rockman'], { lucky: true });
   const ev = act(b, { type: 'attack', target: b.enemies[0].id });
   assert.ok(ev.lines.includes('ヒナは遊んでいる！'), ev.lines.join(' / '));
 });
 
-test('弱点を つくと 知らせて、ためした 属性を おぼえる', () => {
+test('弱点を つくと 知らせて、ためした 属性を 覚える', () => {
   const c = hero('mage', 'oak_staff');
   const b = battle(c, ['kobushi', 'kobushi']);
   const ev = act(b, { type: 'ability', id: 'mera', target: b.enemies[0].id });

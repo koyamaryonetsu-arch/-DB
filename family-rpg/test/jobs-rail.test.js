@@ -56,7 +56,7 @@ test('鉄道の 職業: 鉄道員 → 運転士（上級職） → 京急の運�
 
   const c = newCharacter({ id: 'r', name: 'テツ', job: 'railman' });
   assert.equal(jobUnlocked(c, 'train_driver'), false);
-  assert.equal(jobKnown(c, 'keikyu_driver'), false, '京急の運転士は はじめは 秘密');
+  assert.equal(jobKnown(c, 'keikyu_driver'), false, '京急の運転士は 初めは 秘密');
   c.jobs.railman = { lv: 9, b: jobBattlesForLevel(10, 0) - 1 };
   const ups = gainJobBattles(c, 1);
   assert.ok(ups[0].unlocked.includes('train_driver'), '鉄道員を マスターすると 運転士');
@@ -98,7 +98,7 @@ test('鉄道の 職業: 技の 数・強さ・文字が ほかの 職業と そ�
   assert.ok(mp >= Math.min(...superMp) && mp <= Math.max(...superMp), `京急 Lv10 MP ${mp}`);
 });
 
-test('鉄道の 職業: たたかいでの 効き目（警笛・がんじょうな先頭車・ダイヤ回復・赤い快特）', () => {
+test('鉄道の 職業: 戦いでの 効き目（警笛・がんじょうな先頭車・ダイヤ回復・赤い快特）', () => {
   // 警笛: 敵全体の 素早さが 下がる
   let { b } = setup('train_driver', ['rockman', 'skeleton'], { seed: 3 });
   b.rng.chance = () => true;
@@ -114,7 +114,7 @@ test('鉄道の 職業: たたかいでの 効き目（警笛・がんじょう�
   b.allies[1].atb = 0;
   ev = act(b, { type: 'ability', id: 'kq_daiya' });
   assert.ok(b.allies[1].atb >= 50 || b.allies[1].ready, `なかまの ゲージ ${b.allies[1].atb}`);
-  assert.ok(ev.lines.some((l) => l.includes('おくれを取り戻した')));
+  assert.ok(ev.lines.some((l) => l.includes('遅れを取り戻した')));
   // 赤い快特: 敵全体に ダメージ
   ({ b } = setup('keikyu_driver', ['rockman', 'skeleton']));
   for (const e of b.enemies) e.hp = e.maxHp = 99999;

@@ -38,24 +38,24 @@ const K = C11B_K, SK = C11B_SHOP_K;
 const SHOP = {
   c11bs_mail: { ...A('heavy', 0, SK.lo), name: '月の都のよろい', price: 54800, bonus: { hp: 30 }, desc: '月の光のように、白くみがかれたよろい。HPが少し上がる。' },
   c11bs_robe: { ...A('robe', 0, SK.mid), name: '月の都のローブ', price: 53200, bonus: { mag: 11 }, desc: '三日月のししゅうが入った、ローブ。魔力が少し上がる。' },
-  c11bs_gi: { ...A('gi', 0, SK.mid), name: '月の都の道着', price: 52600, bonus: { agi: 12 }, desc: '月の夜風のように、かるい道着。素早さが少し上がる。' },
+  c11bs_gi: { ...A('gi', 0, SK.mid), name: '月の都の道着', price: 52600, bonus: { agi: 12 }, desc: '月の夜風のように、軽い道着。素早さが少し上がる。' },
   c11bs_shield: { ...S(0, SK.mid), name: '月の都のたて', price: 51400, desc: '三日月の形をした、銀のたて。' },
   c11bs_helm: { ...H(true, 0, SK.hi), name: '月の都のかぶと', price: 52000, desc: '月の形のかざりがついた、白いかぶと。' },
 };
 // ───── うらの 町の ほり出し物（おもての 品と 同じ 強さ。少し 安い）─────
 const FIND = {
-  c11bf_coat: { ...A('cloth', 0, SK.mid), name: 'ランプ守のコート', price: 36800, bonus: { hp: 24, heal: 8 }, desc: 'うらの町のランプ守が、むかし着ていたコート。HPと回復の力が少し上がる。' },
-  c11bf_hood: { ...H(false, 0, SK.mid), name: '裏町のずきん', price: 37200, bonus: { agi: 8 }, desc: 'うらの町で人気の、あたたかいずきん。素早さが少し上がる。' },
+  c11bf_coat: { ...A('cloth', 0, SK.mid), name: 'ランプ守のコート', price: 36800, bonus: { hp: 24, heal: 8 }, desc: 'うらの町のランプ守が、昔着ていたコート。HPと回復の力が少し上がる。' },
+  c11bf_hood: { ...H(false, 0, SK.mid), name: '裏町のずきん', price: 37200, bonus: { agi: 8 }, desc: 'うらの町で人気の、暖かいずきん。素早さが少し上がる。' },
 };
 
 const TD = { src: 'c11b' };
 const TREASURE = {
   // 塔への 道の うら
-  c11bt_back_robe: { ...A('robe', 4, K.c2), ...TD, name: '裏町のローブ', bonus: { mag: 24, heal: 15 }, resist: { dark: 0.85, ice: 0.9 }, desc: 'うらの町の、あたたかい明かりの色のローブ。魔力と回復の力が上がる。闇に少し強い。' },
+  c11bt_back_robe: { ...A('robe', 4, K.c2), ...TD, name: '裏町のローブ', bonus: { mag: 24, heal: 15 }, resist: { dark: 0.85, ice: 0.9 }, desc: 'うらの町の、暖かい明かりの色のローブ。魔力と回復の力が上がる。闇に少し強い。' },
   // 塔 2階の うら
   c11bt_tower_mail: { ...A('heavy', 4, K.c5), ...TD, name: '名前の塔のよろい', bonus: { hp: 64, def: 12 }, resist: { light: 0.85, ice: 0.9 }, desc: 'たくさんの名前がほられた、よろい。HPと守りが上がる。光に少し強い。' },
   // 塔の 上の テラスの 前
-  c11bt_moon_shield: { ...S(4, K.c8), ...TD, name: '月影のたて', bonus: { hp: 64, def: 10 }, resist: { dark: 0.85, light: 0.9 }, desc: '月の光と、かげの両方をうつす、ふしぎなたて。HPと守りが上がる。闇に少し強い。' },
+  c11bt_moon_shield: { ...S(4, K.c8), ...TD, name: '月影のたて', bonus: { hp: 64, def: 10 }, resist: { dark: 0.85, light: 0.9 }, desc: '月の光と、影の両方をうつす、不思議なたて。HPと守りが上がる。闇に少し強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────
@@ -64,12 +64,12 @@ const BOSS = {
   // ランプの番人: ランプの くさり
   c11bb_lamp_chain: {
     ...C(3), ...PB, boss: 'c11b_keeper', unique: true, name: 'ランプ守りのくさり', bonus: { hp: 128, str: 33, def: 32, mag: 32, agi: 32, heal: 30 }, resist: { light: 0.85, dark: 0.85 },
-    desc: '番人が、大きなランプをつるしていたくさり。だれでも装備でき、すべての力が大きく上がる。光と闇に強い。',
+    desc: '番人が、大きなランプをつるしていたくさり。だれでも装備でき、全ての力が大きく上がる。光と闇に強い。',
   },
   // 月のむかえ オボロ: 雲の おび
   c11bb_oboro_sash: {
     ...C(3), ...PB, boss: 'c11b_oboro', unique: true, name: 'おぼろ月のおび', bonus: { hp: 130, str: 33, def: 33, mag: 32, agi: 30, heal: 29 }, resist: { ice: 0.85, confuse: 0.6 },
-    desc: 'オボロが引いていくときに、のこしていった雲のおび。だれでも装備でき、すべての力が大きく上がる。氷に強い。',
+    desc: 'オボロが引いていくときに、残していった雲のおび。だれでも装備でき、全ての力が大きく上がる。氷に強い。',
   },
 };
 
@@ -78,7 +78,7 @@ export const NAME_LAMP = 'name_lamp';
 const KEY = {
   [NAME_LAMP]: {
     name: '名前のランプ', type: 'key',
-    desc: '名前の塔にしまわれていた、スピカの名前のランプ。小さな火が、あたたかくともっている。',
+    desc: '名前の塔にしまわれていた、スピカの名前のランプ。小さな火が、暖かくともっている。',
   },
 };
 

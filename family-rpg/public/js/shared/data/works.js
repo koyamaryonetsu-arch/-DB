@@ -27,7 +27,7 @@ Object.assign(WORKS, {
 //   試練の ごほうび: 木の葉の忍び → 初代火影の首かざり（ナルトの 名品）・炎柱 → 日の耳かざり（主人公の 名品）
 Object.assign(WORKS, {
   naruto: { name: 'ナルト', trialGift: { konoha: 'r88_nr_kubikazari' } },
-  kimetsu: { name: 'きめつのやいば', trialGift: { enbashira: 'r88_km_mimikazari' } },
+  kimetsu: { name: '鬼滅の刃', trialGift: { enbashira: 'r88_km_mimikazari' } },
 });
 
 // 第88回 G9班: ドラゴンボール・ワンピース（ファイルの さいごで まぜる）
@@ -99,7 +99,7 @@ Object.assign(WORKS, {
 //   まぼろしの回ろうの とびらは 2まい（「はなかっぱ・おしり探てい」・「暴れんぼう将軍・3年B組」。data/rivals-r88.js の g18Doors）
 Object.assign(WORKS, {
   hanakappa: { name: 'はなかっぱ', trialGift: { hanakappa: 'r88_hk_tsubomi' } },
-  oshiri: { name: 'おしり探偵', trialGift: { oshiri_tantei: 'r88_os_stick' } },
+  oshiri: { name: 'おしりたんてい', trialGift: { oshiri_tantei: 'r88_os_stick' } },
   abarenbo: { name: '暴れん坊将軍', trialGift: { abarenbo_shogun: 'r88_ab_kinagashi' } },
   class3b: { name: '3年B組', trialGift: { homeroom_3b: 'r88_3b_shusseki' } },
 });
@@ -109,5 +109,5 @@ Object.assign(WORKS, {
 //   試練の ごほうび: 千年の大魔法使い → 花畑を出す魔法の魔導書・さいきくすお → コーヒーゼリー
 Object.assign(WORKS, {
   frieren: { name: 'フリーレン', trialGift: { sennen_mage: 'r88_fr_hanabatake' } },
-  saiki: { name: 'さいきくすお', trialGift: { saiki: 'r88_sk_coffee' } },
+  saiki: { name: '斉木楠雄', trialGift: { saiki: 'r88_sk_coffee' } },
 });

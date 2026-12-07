@@ -50,6 +50,6 @@ export function sakusenMenu(view, a, id, back) {
   const start = Math.max(0, set.indexOf(cur));
   view.showMenu(items, (it) => view.send({ type: 'ability', id, sakusen: it.value }), back, 'どの作戦にする？', (it) => {
     if (!it) return;
-    view.info(`${SAKUSEN[it.value].name}：${SAKUSEN[it.value].desc}（${pct}%）。自分がたおれるか、作戦をかえるまで、ずっと効く。`);
+    view.info(`${SAKUSEN[it.value].name}：${SAKUSEN[it.value].desc}（${pct}%）。自分が倒れるか、作戦を変えるまで、ずっと効く。`);
   }, start);
 }

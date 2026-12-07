@@ -90,7 +90,7 @@ async function useStone(bot, id, label, opts) {
   const f = stoneFront9d(s);
   await go(bot, Math.floor(f.x), Math.floor(f.y), opts);
   const st = stoneSteps9d(bot.world, bot.s, id).find((x) => x[0] === 'choice');
-  assert.ok(st, `${id}: えらぶ 物が ある`);
+  assert.ok(st, `${id}: 選ぶ 物が ある`);
   const idx = st[2].findIndex((l) => l.includes(label));
   assert.ok(idx >= 0, `${id}: 「${label}」（${st[2].join('/')}）`);
   bot.choice = idx;
@@ -143,7 +143,7 @@ async function muUntilWin(bot, { mode0 = 'auto', max = 6, fought = [], bots = []
   return res;
 }
 
-test('通し（本当の 戦い）: 黄の 台 → ひびきの とびら → 双子の道（ふつうの 戦い・スピカと はなれた 戦い）→ 墓場 → 魔人（負ければ ヒント → もう一度）→ 大きな くぼみ → 窪地（c9_act4）。宝箱 8こ', { timeout: 1500000 }, async () => {
+test('通し（本当の 戦い）: 黄の 台 → ひびきの とびら → 双子の道（普通の 戦い・スピカと 離れた 戦い）→ 墓場 → 魔人（負ければ ヒント → もう一度）→ 大きな くぼみ → 窪地（c9_act4）。宝箱 8こ', { timeout: 1500000 }, async () => {
   assert.equal(PART3_ACT4_OPEN, true, '幕は 開いた');
   const { world, bot, c } = await family(9391);
   assert.equal(c.objective, C9D_OBJ.start);
@@ -168,13 +168,13 @@ test('通し（本当の 戦い）: 黄の 台 → ひびきの とびら → �
   await go(bot, 4, 24, opts);
   const f1 = await fieldFight(bot, opts);
   assert.ok(['t9d_lane'].includes(f1.table), `1階の 表 ${f1.table}`);
-  assert.ok(f1.sp, 'スピカと いっしょの 戦いには スピカが 出る');
+  assert.ok(f1.sp, 'スピカと 一緒の 戦いには スピカが 出る');
   // スピカを 左の 石に のこして 右の 道へ … はなれた 戦い（スピカは 出ない）
   await useStone(bot, 'g1a', 'ここで歌ってもらう', opts);
   await go(bot, 26, 27, opts);
   assert.ok(spicaAway9d(world, bot.s));
   const f2 = await fieldFight(bot, opts);
-  assert.ok(!f2.sp, 'スピカと はなれた 戦いには スピカ（ほのかな光・てらす・星のうた）が 出ない');
+  assert.ok(!f2.sp, 'スピカと 離れた 戦いには スピカ（ほのかな光・照らす・星のうた）が 出ない');
   assert.ok(spicaLeft9d(world, bot.s), '戦いの あとも スピカは 石で 歌って いる');
   await useStone(bot, 'g1b', '星の音さを鳴らす', opts);
   assert.ok(c.flags.c9_echo2);
@@ -225,7 +225,7 @@ test('通し（本当の 戦い）: 黄の 台 → ひびきの とびら → �
   assert.ok(fought.includes(C9D_BATTLE.mu));
 });
 
-test('家族 2人: 左右の 石を 2人で 鳴らす・いっしょに 魔人と 戦って 勝つ', { timeout: 900000 }, async () => {
+test('家族 2人: 左右の 石を 2人で 鳴らす・一緒に 魔人と 戦って 勝つ', { timeout: 900000 }, async () => {
   const world = fixedWorld(9392);
   const ids = await famIds(world, ['パパ', 'ユイ']);
   const A = await addPlayer(world, 'ソラ', 'c9_door');
@@ -251,7 +251,7 @@ test('家族 2人: 左右の 石を 2人で 鳴らす・いっしょに 魔人�
   assert.ok(B.bot.battles.length >= 1, 'ミクも 戦った');
 });
 
-test('回線が 切れた 時: スピカを 石に のこした まま 切れる → つなぎなおすと スピカは そば → 続きから 橋を かけられる', { timeout: 300000 }, async () => {
+test('回線が 切れた 時: スピカを 石に 残した まま 切れる → つなぎなおすと スピカは そば → 続きから 橋を かけられる', { timeout: 300000 }, async () => {
   const world = fixedWorld(9393, { offline: false, checkPassword: () => true });
   const A = await addPlayer(world, 'ソラ', 'c9_door');
   await place(A.bot, C9D_MAP.g1, 4, 23, 'up', {});

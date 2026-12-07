@@ -203,7 +203,7 @@ const palCheck = (id, frames) => {
   }
   return shots;
 };
-test('絵: 新しい 絵 3しゅ・のこり 2しゅは 今の 絵の 色がえ。ボスは 2倍の こまかさ（artScale 0.5）・ジャハールの コブラは コマ 2・3、魔人は 4・5', () => {
+test('絵: 新しい 絵 3しゅ・残り 2しゅは 今の 絵の 色がえ。ボスは 2倍の こまかさ（artScale 0.5）・ジャハールの コブラは コマ 2・3、魔人は 4・5', () => {
   let fresh = 0;
   for (const sp of C8A_MINIONS) {
     const m = MONSTERS[sp];
@@ -235,7 +235,7 @@ test('絵: 新しい 絵 3しゅ・のこり 2しゅは 今の 絵の 色がえ�
 });
 
 // ───────────── オウムのイアゴン ─────────────
-test('イアゴン: 聞き耳の 間に 当たった 呪文・合体技だけ おぼえる（物理・聞き耳の 外は おぼえない。max まで）', () => {
+test('イアゴン: 聞き耳の 間に 当たった 呪文・合体技だけ 覚える（物理・聞き耳の 外は 覚えない。max まで）', () => {
   const pc = parrotConf({ species: C8_PET });
   const b = bossBattle('pet');
   const p = b.enemies[0];
@@ -250,7 +250,7 @@ test('イアゴン: 聞き耳の 間に 当たった 呪文・合体技だけ �
   for (let i = 0; i < pc.every - pc.listen; i++) assert.ok(turn(b, p).c8aParrot);
   assert.ok(listening(p) && pub(p).listen === 1);
   physHitEv(b, hero, p);
-  assert.equal(p.c8par.words.length, 0, '物理は おぼえない');
+  assert.equal(p.c8par.words.length, 0, '物理は 覚えない');
   const ev = spellHit(b, hero, p, 500, 'merazoma', 'fire');
   assert.ok(ev.c8aLearn && p.c8par.words.length === 1 && p.c8par.words[0].el === 'fire');
   // 1回の 行動で 1つ（みんなへの 呪文でも）
@@ -265,7 +265,7 @@ test('イアゴン: 聞き耳の 間に 当たった 呪文・合体技だけ �
   assert.deepEqual(pub(p).words.length, pc.max);
 });
 
-test('イアゴン: オウムがえしは おぼえた 数だけ 強い（身を 守ると 半分）・何も ないと しっぱいして 目を まわす', () => {
+test('イアゴン: オウムがえしは 覚えた 数だけ 強い（身を 守ると 半分）・何も ないと しっぱいして 目を 回す', () => {
   const pc = parrotConf({ species: C8_PET });
   const echoDmg = (n, guard) => {
     const b = bossBattle('pet', 11);
@@ -275,7 +275,7 @@ test('イアゴン: オウムがえしは おぼえた 数だけ 強い（身を
     for (const x of b.allies) x.defending = guard;
     const ev = effect(b, p, ECHO);
     assert.equal(ev.c8aEcho.n, n);
-    assert.equal(p.c8par.words.length, 0, '跳ね返すと わすれる');
+    assert.equal(p.c8par.words.length, 0, '跳ね返すと 忘れる');
     assert.equal(p.c8par.left, pc.every);
     return dmgOf(ev);
   };
@@ -305,7 +305,7 @@ test('イアゴン: オウムがえしは おぼえた 数だけ 強い（身を
   assert.equal(pub(p2).echoEvery, pc.p2Every);
 });
 
-test('イアゴン: 知っている 人は 聞き耳の 間は 呪文を 当てない・オウムがえしの 前に 守る。ふつうの オートは HPが へっていれば よく 守る', () => {
+test('イアゴン: 知っている 人は 聞き耳の 間は 呪文を 当てない・オウムがえしの 前に 守る。普通の オートは HPが へっていれば よく 守る', () => {
   const b = bossBattle('pet');
   const p = b.enemies[0];
   b.knowsCh6 = true;
@@ -370,7 +370,7 @@ test('ジャハール（魔術師）: every 回で さいみんじゅつ（1人 
   const e2 = ev0();
   b.damage(hero, st, st.hp + 10, e2, { element: 'light' });
   assert.ok(!st.alive && e2.c8aBreak && !staffUp(b));
-  assert.ok(!who.status.confuse, 'あやつられた 人が 目を さます');
+  assert.ok(!who.status.confuse, '操られた 人が 目を さます');
   assert.ok(w.c8viz.daze && w.c8viz.down === vc.staff.regrow);
   turn(b, w);
   assert.equal(w.telegraph, DAZE, 'うろたえて 1回 動けない');
@@ -439,7 +439,7 @@ test('ジャハール（コブラ）: とぐろの 間に 攻撃すると かみ
     }
     assert.equal(w.c8viz.counters, bites);
     turn(b, w);
-    assert.equal(w.telegraph, STRIKE, 'とぐろの 次は かならず いちげき');
+    assert.equal(w.telegraph, STRIKE, 'とぐろの 次は 必ず いちげき');
     w.telegraph = null;
     for (const x of b.allies) Object.assign(x, { alive: true, hp: x.maxHp, defending: false });
     const ev = effect(b, w, STRIKE);
@@ -462,7 +462,7 @@ test('ジャハール（コブラ）: とぐろの 間に 攻撃すると かみ
   assert.ok(!e2.c8aBite);
 });
 
-test('ジャハール（コブラ）: 知っている 人は とぐろの 間は 攻撃しない。HP が p3At より へると ランプの 魔人（黒いランプが あらわれる）', () => {
+test('ジャハール（コブラ）: 知っている 人は とぐろの 間は 攻撃しない。HP が p3At より へると ランプの 魔人（黒いランプが 現れる）', () => {
   const vc = vizierConf({ species: C8_JAFAR });
   const b = bossBattle('jafar');
   const w = jafarOf(b);
@@ -501,7 +501,7 @@ test('ジャハール（コブラ）: 知っている 人は とぐろの 間は
   assert.equal(hp - w.hp, 1000);
 });
 
-test('ジャハール（魔人）: every 回で むげんの魔力（守ると 半分）。黒いランプを こわすと ランプに すいこまれる（動けない・×1.6）→ 出てくると ランプが また ともる', () => {
+test('ジャハール（魔人）: every 回で むげんの魔力（守ると 半分）。黒いランプを こわすと ランプに 吸い込まれる（動けない・×1.6）→ 出てくると ランプが また ともる', () => {
   const vc = vizierConf({ species: C8_JAFAR });
   const blastDmg = (guard) => {
     const b = bossBattle('jafar', 9);
@@ -530,7 +530,7 @@ test('ジャハール（魔人）: every 回で むげんの魔力（守ると �
   const ev = ev0();
   b.damage(b.allies[0], lamp, lamp.hp + 10, ev, { element: 'bolt' });
   assert.ok(!lamp.alive && ev.c8aSeal && w.c8viz.seal > 0);
-  assert.equal(w.telegraph, null, 'ならべて いた 大技は とりやめ');
+  assert.equal(w.telegraph, null, '並べて いた 大技は とりやめ');
   assert.ok(!vizierBigBefore(b, b.allies[0], w));
   assert.equal(pub(w).sealK, vc.genie.seal.k);
   const hp = w.hp;
@@ -557,7 +557,7 @@ test('ジャハール（魔人）: every 回で むげんの魔力（守ると �
   assert.equal(monsterDrops(C8_JAFAR).filter((x) => x.kind === 'boss').length, 1);
 });
 
-test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが おわる（しかけが 動く）。ゲストの カリムと いっしょ', () => {
+test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが 終わる（しかけが 動く）。ゲストの カリムと 一緒', () => {
   const r = ch8Run('pet', 81, true, 8080);
   assert.ok(['win', 'lose'].includes(r.outcome) && r.empties >= 1, JSON.stringify(r));
   const t = ch8Run('pet', 81, true, 8081, { skip: 'trick' });
@@ -598,7 +598,7 @@ test('宝箱: 月の王宮の 地下迷宮 1〜8階に ★5の 装備 1つ（レ
   assert.ok(ITEMS.c8at_moon_staff.bonus.mag > ITEMS.c7it_north_staff.bonus.mag);
 });
 
-test('ボスの 品・時をこえる手紙の ごほうび: 一番 強い おうぎ・つえ。名前は かぶらない', () => {
+test('ボスの 品・時を越える手紙の ごほうび: 一番 強い おうぎ・つえ。名前は かぶらない', () => {
   for (const [boss, [acc, weapon]] of Object.entries(C8A_DROPS)) {
     const m = MONSTERS[boss];
     assert.deepEqual(m.drops.boss, [acc]);
@@ -616,7 +616,7 @@ test('ボスの 品・時をこえる手紙の ごほうび: 一番 強い お�
   for (const list of Object.values(C8A_LETTER_REWARDS)) {
     const [id] = list[0];
     assert.ok(ITEMS[id] && ITEMS[id].src === 'letter7' && starsOf(id) === 5, id);
-    assert.equal(rareWhereText(id), '時をこえる手紙でしか手に入らない');
+    assert.equal(rareWhereText(id), '時を越える手紙でしか手に入らない');
     for (const [mat] of list.slice(1)) assert.ok(['mat', 'use'].includes(ITEMS[mat]?.type), mat);
   }
   const names = new Map();
@@ -625,7 +625,7 @@ test('ボスの 品・時をこえる手紙の ごほうび: 一番 強い お�
 });
 
 // ───────────── 技の せつめい・エフェクト・がめん ─────────────
-test('技の せつめい: 1文めだけで 何を するか わかる（スマホの たて持ちは 1文めだけ。30字くらいまで）', () => {
+test('技の せつめい: 1文めだけで 何を するか 分かる（スマホの たて持ちは 1文めだけ。30字くらいまで）', () => {
   for (const [id, a] of Object.entries(C8A_ABILITIES)) {
     assert.equal(ABILITIES[id], a, id);
     const s = firstSentence(a.desc);
@@ -655,7 +655,7 @@ test('エフェクト: 技の anim は 全部 ある・大技は がめんの �
   assert.equal(C7I_FINE.c8awave, C8A_FINE.c8awave);
 });
 
-test('がめん: オウムがえし・さいみんじゅつ・とぐろ・魔力の しるし・聞き耳・×1.5・ランプの中・あやつられた 人の まど・バナー', () => {
+test('がめん: オウムがえし・さいみんじゅつ・とぐろ・魔力の しるし・聞き耳・×1.5・ランプの中・操られた 人の 窓・バナー', () => {
   for (const id of C8A_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
@@ -712,7 +712,7 @@ test('がめん: オウムがえし・さいみんじゅつ・とぐろ・魔力
 });
 
 // ───────────── 文字 ─────────────
-test('文字: 新しい ファイルは 小学校の 漢字（＋ ゆるした 字）・スペース なし', () => {
+test('文字: 新しい ファイルは 小学校の 漢字（＋ 許した 字）・スペース なし', () => {
   const files = ['monsters-c8a.js', 'abilities-c8a.js', 'items-c8a.js', 'encounters-c8a.js', 'companions-c8a.js'].map((f) => `public/js/shared/data/${f}`)
     .concat(['public/js/shared/battle-c8a.js', 'public/js/client/battle-c8a.js']);
   const all = gameFiles();

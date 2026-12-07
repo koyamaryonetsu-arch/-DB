@@ -39,7 +39,7 @@ const flagsOf = (...l) => Object.fromEntries(l.map((k) => [k, true]));
 const P2_END = '第2部　完！第3部へ（続きはアップデートで！）';
 
 // ───────────── 名前の 約束（9-4）─────────────
-test('名前の 約束: 一本の 線の フラグの 順・STORY_STEPS の 最後（c8_solitus の うしろ）', () => {
+test('名前の 約束: 一本の 線の フラグの 順・STORY_STEPS の 最後（c8_solitus の 後ろ）', () => {
   const line = ['c9_festival', 'c9_night', 'c9_starfall', 'c9_child', 'c9_trio', 'c9_stairs', 'c9_b1', 'c9_b2', 'c9_b3', 'c9_trial', 'c9_fork', 'c9_act1'];
   assert.deepEqual(C9A_LINE, line);
   // 第91回 A班: 第2幕の 一本の 線（maps/c9b-flags.js の C9B_LINE）が 第1幕の うしろに
@@ -66,7 +66,7 @@ test('名前の 約束: 一本の 線の フラグの 順・STORY_STEPS の 最�
   const line11c = ['c11c_start', 'c11c_mecha', 'c11c_join', 'c11c_h1', 'c11c_h2', 'c11c_rest', 'c11c_h3', 'c11c_ace', 'c11_act3'];
   // 第104回 A班: 第3部 第3章 第4幕（maps/c11d-flags.js の C11D_LINE。階を 通った しるしも 線の 中。c11_act4 で 第3部の クリア）
   const line11d = ['c11d_start', 'c11d_t1', 'c11d_t2', 'c11d_t3', 'c11d_t4', 'c11d_duo', 'c11d_queen', 'c11d_lamp', 'c11d_bridge', 'c11_act4'];
-  assert.deepEqual(STORY_STEPS.slice(i + 1), [...line, ...line2, ...line3, ...line4, ...line10, ...line11, ...line11b, ...line11c, ...line11d], 'c8_solitus の すぐ うしろが 第3部で、それで おわり');
+  assert.deepEqual(STORY_STEPS.slice(i + 1), [...line, ...line2, ...line3, ...line4, ...line10, ...line11, ...line11b, ...line11c, ...line11d], 'c8_solitus の すぐ 後ろが 第3部で、それで 終わり');
   assert.equal(new Set(STORY_STEPS).size, STORY_STEPS.length, 'フラグは 1回ずつ');
 });
 
@@ -125,7 +125,7 @@ test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・
 });
 
 // ───────────── 第2部を クリアした セーブ ─────────────
-test('第2部を クリアした セーブ: 目標は 第3部の はじまりに（PART3_OPEN。第90回 A・B を 合わせた 時）・前の 文は なおる', () => {
+test('第2部を クリアした セーブ: 目標は 第3部の 始まりに（PART3_OPEN。第90回 A・B を 合わせた 時）・前の 文は なおる', () => {
   assert.equal(PART3_OPEN, true, '第1幕が できたので 入れ替えた');
   assert.equal(PART2_END_OBJ, P2_END);
   assert.equal(C8R_OBJ.solitus, C9_OBJ.start);
@@ -159,12 +159,12 @@ test('目標の 文の 入れ替えの しくみ（PART3_OPEN を true に し�
   assert.equal(part2ClearObjective(true), 'ホシフル村の星祭りに行こう（ホシミばあちゃんが呼んでいる）');
   assert.equal(C9_OBJ.start, 'ホシフル村の星祭りに行こう（ホシミばあちゃんが呼んでいる）');
   assert.ok(!/アップデート/.test(C9_OBJ.start));
-  for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(C9_START_TALK[k], `ひとこと ${k}`);
+  for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(C9_START_TALK[k], `一言 ${k}`);
   assert.deepEqual(C9_START_TARGETS, [{ npc: 'elder' }]);
   assert.ok(MAPS.overworld.npcs.some((n) => n.id === 'elder'), 'ホシミばあちゃん');
   // 題の 画面（9-1 の 1）
-  assert.deepEqual(C9_TITLE, { part: '第3部　ほしのね', chapter: '第1章　おちてきた星の子', act: '第1幕　星ふるえの夜' });
-  assert.deepEqual(c9TitleSteps(), [['chapter', '第3部　ほしのね', '第1章　おちてきた星の子'], ['chapter', '第1章　おちてきた星の子', '第1幕　星ふるえの夜']]);
+  assert.deepEqual(C9_TITLE, { part: '第3部　ほしのね', chapter: '第1章　落ちてきた星の子', act: '第1幕　星ふるえの夜' });
+  assert.deepEqual(c9TitleSteps(), [['chapter', '第3部　ほしのね', '第1章　落ちてきた星の子'], ['chapter', '第1章　落ちてきた星の子', '第1幕　星ふるえの夜']]);
   // applyCh9 は 第1幕の 台本（data/story-c9a.js の applyCh9a）を まぜる（第90回 A班）
   const sc = {};
   const ss = new Set();
@@ -177,10 +177,10 @@ test('目標の 文の 入れ替えの しくみ（PART3_OPEN を true に し�
 test('しおり: 第3部は「第3部 第1章」（中の 番号は 9）。かりに c9_festival を 立てた 時', () => {
   assert.deepEqual([0, 1, 5, 8, 9, 10, 11].map(chapterLabel), ['序章', '第1章', '第5章', '第8章', '第1章', '第2章', '第3章']);
   const ch9 = CHAPTERS.find((C) => C.n === 9);
-  assert.deepEqual({ part: ch9.part, start: ch9.start, title: ch9.title }, { part: 3, start: 'c9_festival', title: 'おちてきた星の子' });
+  assert.deepEqual({ part: ch9.part, start: ch9.start, title: ch9.title }, { part: 3, start: 'c9_festival', title: '落ちてきた星の子' });
   assert.deepEqual(ch9.acts[0], { n: 1, start: 'c9_festival', title: '星ふるえの夜', seen: 'c9_festival', clear: 'c9_act1' });
   const c = { flags: flagsOf(...UPTO('c9_festival')), objective: P2_END };
-  assert.deepEqual(storyPlace(c), { part: 3, chapter: 9, act: 1, label: '第3部 第1章 第1幕', title: 'おちてきた星の子', actTitle: '星ふるえの夜', cleared: false });
+  assert.deepEqual(storyPlace(c), { part: 3, chapter: 9, act: 1, label: '第3部 第1章 第1幕', title: '落ちてきた星の子', actTitle: '星ふるえの夜', cleared: false });
   const done = { flags: flagsOf(...UPTO('c9_act1')) };
   assert.equal(storyPlace(done).cleared, true);
   assert.equal(storyPlace(done).label, '第3部 第1章 第1幕');
@@ -189,7 +189,7 @@ test('しおり: 第3部は「第3部 第1章」（中の 番号は 9）。か�
   assert.equal(sh.story.label, '第3部 第1章 第1幕');
 });
 
-test('しおり: 第1・2部の 表示は かわらない（章の はじめ・幕の はじめ ごと）', () => {
+test('しおり: 第1・2部の 表示は 変わらない（章の はじめ・幕の はじめ ごと）', () => {
   const want = [
     [null, '序章'],
     ['p_attack', '第1部 第1章'], ['c2_start', '第1部 第2章'], ['c3_start', '第1部 第3章'], ['c4_start', '第1部 第4章'], ['c5_start', '第1部 第5章'],
@@ -205,12 +205,12 @@ test('しおり: 第1・2部の 表示は かわらない（章の はじめ・�
 });
 
 // ───────────── ゲスト ─────────────
-test('ゲストの レベルの 上限 99 → 110（第3部 第3章 第1幕で 120）: 今 いる ゲストの 強さは かわらない', () => {
+test('ゲストの レベルの 上限 99 → 110（第3部 第3章 第1幕で 120）: 今 いる ゲストの 強さは 変わらない', () => {
   assert.equal(GUEST_MAX_LEVEL, 126); // 第102回 B班: 第3部 第3章 第2幕で 120 → 122・第103回 B班: 第3幕で 122 → 124・第104回 B班: 第4幕で 124 → 126
   const old = (def) => Math.max(def.minLevel || 1, Math.min(99, def.maxLevel || (def.minLevel || 1) + GUEST_LV_SPAN));
   for (const [id, def] of Object.entries(GUESTS)) {
     assert.equal(guestLevelCap(def), old(def), `${id} の 上限`);
-    assert.ok(guestLevelCap(def) < 99, `${id} は 99 に とどかない`);
+    assert.ok(guestLevelCap(def) < 99, `${id} は 99 に 届かない`);
   }
   // とても 強い 家族（Lv150）でも、ゲストの レベルは その ゲストの 上限まで
   const fam = [{ name: 'a', job: 'warrior', level: 150, exp: 0, equip: {}, jobs: {}, seeds: {} }];
@@ -227,7 +227,7 @@ test('ゲストの レベルの 上限 99 → 110（第3部 第3章 第1幕で 1
 });
 
 // ───────────── 曲の わく ─────────────
-test('曲の わく: 第3部の マップ（c9〜c11）は battle3（ない 間は battle）。今の 場所の 曲は かわらない', () => {
+test('曲の わく: 第3部の マップ（c9〜c11）は battle3（ない 間は battle）。今の 場所の 曲は 変わらない', () => {
   assert.deepEqual(PART3_PREFIX, ['c9', 'c10', 'c11']);
   for (const id of C9A_MAP_IDS) {
     assert.ok(isPart3Map(id) && !isPart2Map(id), id);
@@ -262,7 +262,7 @@ function walk(dir, out = []) {
   return out;
 }
 
-test('かりの 置き場（data/c9a-stub.js）は 消した（A・B を 合わせた）・決まった 戦いは B班の 本物・字の きまりは 守る', () => {
+test('かりの 置き場（data/c9a-stub.js）は 消した（A・B を 合わせた）・決まった 戦いは B班の 本物・字の 決まりは 守る', () => {
   assert.ok(!existsSync(join(ROOT, 'public/js/shared/data/c9a-stub.js')), 'かりの 置き場は ない');
   const files = [...walk(join(ROOT, 'public')), ...walk(join(ROOT, 'server')), ...walk(join(ROOT, 'tools')), ...walk(join(ROOT, 'test'))];
   const users = files.filter((p) => /c9a-stub\.js'/.test(readFileSync(p, 'utf8')) && !p.endsWith('ch9-base.test.js')).map((p) => relative(ROOT, p));
@@ -295,7 +295,7 @@ test('かりの 置き場（data/c9a-stub.js）は 消した（A・B を 合わ�
 });
 
 
-test('しらべる 道具の わく（tools/sim-ch9.mjs）: 3つの やり方で、本物の 戦いが 動く（B班の 戦い）', async () => {
+test('調べる 道具の わく（tools/sim-ch9.mjs）: 3つの やり方で、本物の 戦いが 動く（B班の 戦い）', async () => {
   const sim = await import('../tools/sim-ch9.mjs');
   assert.deepEqual(Object.keys(sim.MODES9), ['auto', 'blind', 'know']);
   assert.deepEqual(sim.CH9_LV, { trio: 96, trial: 98 });

@@ -111,7 +111,7 @@ function sgGuard(b, c, ev) {
     return;
   }
   c.sgGuard = { target: f.id };
-  ev.lines.push(`${c.name}は、${f.name}の前に立った！`, `（${f.name}への攻撃を、かわりに受けるつもりだ…！）`);
+  ev.lines.push(`${c.name}は、${f.name}の前に立った！`, `（${f.name}への攻撃を、代わりに受けるつもりだ…！）`);
   ev.fx = { type: 'sgGuard', anim: 'sg_guard', actor: c.id, targets: [f.id], side: 'enemy' };
   ev.upd.push(c, f);
 }
@@ -127,7 +127,7 @@ function riftStart(b, c, a, eff, ev, targets) {
   if (team.length) t = b.rng.pick(team);
   if (!t || !t.alive || t.side === c.side || t.status?.rift) t = free.length ? b.rng.pick(free) : null;
   if (!t || free.length < 2) {
-    ev.lines.push(kind === 'swallow' ? 'しかし、だれものみこめなかった！' : 'しかし、地割れはすぐにとじた！');
+    ev.lines.push(kind === 'swallow' ? 'しかし、だれものみこめなかった！' : 'しかし、地割れはすぐに閉じた！');
     return;
   }
   ev.fx = { type: 'n1Rift', anim: a.anim, actor: c.id, targets: [t.id], side: 'enemy', kind };
@@ -153,9 +153,9 @@ export function trap(b, t, by, kind, ev, turns = n1Conf(by)?.rift ?? 3) {
   if (t.waitDual) b.endWait(t, null, false);
   for (const inv of [...b.invites.values()]) if (inv.from === t.id || inv.to === t.id || inv.partners?.includes(t.id)) b.endInvite(inv, '動けない');
   Object.assign(t, { ready: false, queued: false, defending: false, cover: null, atb: 0 });
-  if (kind === 'swallow') ev.lines.push(`${t.name}は、${by.name}にのみこまれてしまった！`, '（動けない！回復もとどかない…！仲間が「手をのばす」と助け出せる）');
-  else if (kind === 'alone') ev.lines.push(`${t.name}は、ひとりぼっちの闇にとじこめられてしまった！`, '（動けない！仲間の回復も補助もとどかない…！仲間が「よびかける」と、もどってこられる）');
-  else ev.lines.push(`${t.name}は、地割れに落ちてしまった！`, '（動けない！回復もとどかない…！仲間が「手をのばす」と助けられる）');
+  if (kind === 'swallow') ev.lines.push(`${t.name}は、${by.name}に飲み込まれてしまった！`, '（動けない！回復も届かない…！仲間が「手を伸ばす」と助け出せる）');
+  else if (kind === 'alone') ev.lines.push(`${t.name}は、ひとりぼっちの闇に閉じ込められてしまった！`, '（動けない！仲間の回復も補助も届かない…！仲間が「よびかける」と、もどってこられる）');
+  else ev.lines.push(`${t.name}は、地割れに落ちてしまった！`, '（動けない！回復も届かない…！仲間が「手を伸ばす」と助けられる）');
   ev.n1Trap = { who: t.id, kind };
   ev.warn = true;
   ev.upd.push(t);
@@ -177,7 +177,7 @@ export function riftTurn(b, c, ev) {
   s.turns--;
   const by = b.get(s.by);
   if (s.turns > 0) {
-    ev.lines.push(s.kind === 'swallow' ? `${c.name}は、${by?.name || '影'}の中で、もがいている…！` : s.kind === 'alone' ? `${c.name}は、ひとりぼっちの闇の中で、仲間の声を探している…` : `${c.name}は、地割れの中から、手をのばしている…！`);
+    ev.lines.push(s.kind === 'swallow' ? `${c.name}は、${by?.name || '影'}の中で、もがいている…！` : s.kind === 'alone' ? `${c.name}は、ひとりぼっちの闇の中で、仲間の声を探している…` : `${c.name}は、地割れの中から、手を伸ばしている…！`);
     return;
   }
   release(b, c, ev);
@@ -189,20 +189,20 @@ export function riftTurn(b, c, ev) {
 // ───────────── 新しい コマンド「手をのばす」（battle.js の validate・perform）─────────────
 export function reachOk(b, c, cmd) {
   const t = b.get(cmd.target);
-  if (t ? t.side !== 'ally' || !t.alive || !reachable(t) || t === c : !trappedAllies(b).some((x) => x !== c && reachable(x))) return { ok: false, reason: '手をのばす相手がいない' };
+  if (t ? t.side !== 'ally' || !t.alive || !reachable(t) || t === c : !trappedAllies(b).some((x) => x !== c && reachable(x))) return { ok: false, reason: '手を伸ばす相手がいない' };
   return { ok: true };
 }
 export function reach(b, c, cmd, ev) {
-  ev.name = '手をのばす';
+  ev.name = '手を伸ばす';
   let t = b.get(cmd.target);
   if (!t || !t.alive || !reachable(t) || t === c) t = trappedAllies(b).find((x) => x !== c && reachable(x)) || null;
   if (!t) {
-    ev.lines.push(`${c.name}は手をのばした。`, 'しかし、もうだれも落ちていない。');
+    ev.lines.push(`${c.name}は手を伸ばした。`, 'しかし、もうだれも落ちていない。');
     return;
   }
   const s = t.status.rift;
   const by = b.get(s.by);
-  ev.lines.push(`${c.name}は、${t.name}に手をのばした！`);
+  ev.lines.push(`${c.name}は、${t.name}に手を伸ばした！`);
   const tk = TRAP_KINDS[s.kind];
   if (tk?.reach) ev.lines.push(...tk.reach(t, c, by, ev));
   else ev.lines.push(s.kind === 'swallow' ? `${t.name}は、その手につかまって、${by?.name || '影'}の中から助け出された！` : `${t.name}は、その手をつかんで、地割れからはい上がった！`);
@@ -240,7 +240,7 @@ function summonClones(b, c, ev) {
   }
   c.n1CloneAt = c.n1Acts || 0;
   ev.joined = (ev.joined || []).concat(added.map(pub));
-  ev.lines.push(`${MONSTERS[NOCTO_CLONE].name}が${n}体、あらわれた！`, '（影が2体そろうと、ひとりぼっちの合体技をねらってくる…！影をたおせば止められる）');
+  ev.lines.push(`${MONSTERS[NOCTO_CLONE].name}が${n}体、現れた！`, '（影が2体そろうと、ひとりぼっちの合体技をねらってくる…！影を倒せば止められる）');
   ev.fx = { type: 'n1Clones', anim: 'n1_clones', actor: c.id, targets: added.map((m) => m.id), side: 'enemy' };
   ev.n1Clones = added.map((m) => m.id);
 }
@@ -326,7 +326,7 @@ function anger(b, t, dmg, ev, conf) {
   t.anger = lv;
   const k = conf.atk[lv - 1];
   t.buffs.atk = { mult: k, base: k, lv: 1, left: Infinity }; // おこった 攻撃力は ずっと
-  ev.postLines = (ev.postLines || []).concat(lv >= conf.atk.length ? [`${t.name}の目が、まっかにもえている！`, `（${t.name}は、とてもおこっている…！攻撃力がもっと上がった！）`] : [`${t.name}の目が、赤くなった！`, `（${t.name}は、おこっている…！攻撃力が上がった！）`]);
+  ev.postLines = (ev.postLines || []).concat(lv >= conf.atk.length ? [`${t.name}の目が、真っ赤に燃えている！`, `（${t.name}は、とてもおこっている…！攻撃力がもっと上がった！）`] : [`${t.name}の目が、赤くなった！`, `（${t.name}は、おこっている…！攻撃力が上がった！）`]);
   ev.pbAnger = { id: t.id, lv };
   ev.upd.push(t);
 }
@@ -369,7 +369,7 @@ export function earthKill(b, t, ev) {
     if (!x.alive || x.status?.rift?.by !== t.id) continue;
     const kind = x.status.rift.kind;
     release(b, x, ev);
-    out.push(TRAP_KINDS[kind]?.free ? TRAP_KINDS[kind].free(x) : kind === 'swallow' ? `のみこまれていた${x.name}が、外に出てきた！` : kind === 'alone' ? `${x.name}は、闇の中からもどってきた！` : `${x.name}は、地割れからはい上がった！`);
+    out.push(TRAP_KINDS[kind]?.free ? TRAP_KINDS[kind].free(x) : kind === 'swallow' ? `飲み込まれていた${x.name}が、外に出てきた！` : kind === 'alone' ? `${x.name}は、闇の中からもどってきた！` : `${x.name}は、地割れからはい上がった！`);
     if (ev) ev.n1Free = { who: x.id, by: null };
   }
   if (n1Conf(t)) {
@@ -381,7 +381,7 @@ export function earthKill(b, t, ev) {
       n.telegraph = null;
       if (!n.queued) n.atb = 0;
       n.debuffs.def = { mult: BREAK_DEF, base: BREAK_DEF, lv: 1, left: BREAK_ACTS };
-      out.push('影が一人消えて、ノクトの合体技のかまえが、くずれた！', '（ノクトに、すきができた！ノクトの守備力が下がった！）');
+      out.push('影が一人消えて、ノクトの合体技の構えが、くずれた！', '（ノクトに、すきができた！ノクトの守備力が下がった！）');
       if (ev) {
         ev.n1Break = true;
         ev.upd.push(n);

@@ -208,7 +208,7 @@ const pit = (s, p) => s.r.pits.has(`${p.x},${p.y}`);
 const nearStop = (r, p) => D4.some(([dx, dy]) => r.stops.has(`${p.x + dx},${p.y + dy}`));
 
 // ───────────── すすみぐあい・目標・ヒント・しるし ─────────────
-test('すすみぐあい: c5_gather → c5_croad・c5_cin・c5_seal1〜3（名前の 約束）。目標・仲間会話・地図の しるし・Step 7 の 最後の 文の なおし', () => {
+test('進みぐあい: c5_gather → c5_croad・c5_cin・c5_seal1〜3（名前の 約束）。目標・仲間会話・地図の しるし・Step 7 の 最後の 文の なおし', () => {
   assert.deepEqual(CASTLE_STEPS, ['c5_croad', 'c5_cin', 'c5_seal1', 'c5_seal2', 'c5_seal3'], '名前の 約束（plan-ch5.md の 17）');
   const gi = CH5_STEPS.indexOf('c5_gather');
   assert.equal(gi, CH5_STEPS.indexOf(EARTH_STEPS[EARTH_STEPS.length - 1]));
@@ -262,7 +262,7 @@ test('すすみぐあい: c5_gather → c5_croad・c5_cin・c5_seal1〜3（名�
   assert.ok(mark(CASTLE_OBJ.f12, castleMapId(12)).length, 'モルガナの まぼろし');
   // パーティー全員で 見る だいほん（はなれた 家族も 同じ 階なら 動かせる しかけは sameMap）
   for (const id of CASTLE_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id) && SCRIPTS[id], id);
-  for (const id of ['c5_cvane2', 'c5_cstatue', 'c5_cwater', 'c5_cbelt', ...PAIR_FLOORS.flatMap((n) => [`c5_cpair_${n}_a`, `c5_cpair_${n}_b`])]) assert.ok(SCRIPTS[id].sameMap, `${id}: 同じ 階なら はなれていても`);
+  for (const id of ['c5_cvane2', 'c5_cstatue', 'c5_cwater', 'c5_cbelt', ...PAIR_FLOORS.flatMap((n) => [`c5_cpair_${n}_a`, `c5_cpair_${n}_b`])]) assert.ok(SCRIPTS[id].sameMap, `${id}: 同じ 階なら 離れていても`);
 });
 
 // ───────────── クモイ地方: ハネビトの 風の道（c5_croad）─────────────
@@ -299,7 +299,7 @@ test('クモイ地方: 長ソラネの 話（c5_croad）で、ハネノの島の
   await talk(bot, 'sorane');
   assert.ok(c.flags.c5_croad && said(bot, '風の道', from) && said(bot, 'いのりの歌', from));
   assert.equal(c.objective, CASTLE_OBJ.croad);
-  assert.ok(JSON.stringify(SCRIPTS.c5_castle_view(ctx(c.flags))).includes('風の道がつづいている'), '城を 見る');
+  assert.ok(JSON.stringify(SCRIPTS.c5_castle_view(ctx(c.flags))).includes('風の道が続いている'), '城を 見る');
   assert.ok(JSON.stringify(SCRIPTS.c5_castle_view(ctx(flagsOf(...UPTO('c5_gather'))))).includes('長ソラネ'));
   // 城の 門 → 1階（c5_cin）
   await place(bot, 'kumoi', Math.floor(CASTLE_ROAD.outside.x), Math.floor(CASTLE_ROAD.outside.y));
@@ -377,7 +377,7 @@ test('城の マップ: 12階（1階が 下）。階段の つながり・風／
   }
 });
 
-test('しかけ: どの じょうたいからも とじこめられない（一人＋仲間）。上りかいだんと 下りかいだん（1階は 城の 門）・宝箱に 行ける。しかけを とかないと 上へ 行けない', { timeout: 120000 }, () => {
+test('しかけ: どの じょうたいからも 閉じ込められない（一人＋仲間）。上りかいだんと 下りかいだん（1階は 城の 門）・宝箱に 行ける。しかけを とかないと 上へ 行けない', { timeout: 120000 }, () => {
   for (let n = 1; n <= CASTLE_FLOORS; n++) {
     const m = MAPS[castleMapId(n)], P = CASTLE_POS[n];
     const st = castleStates(n);
@@ -416,7 +416,7 @@ test('しかけ: どの じょうたいからも とじこめられない（一�
   for (const t of [[], ['@fireA']]) assert.ok(!flowReach(MAPS[castleMapId(5)], arriveCell(5), hasOf(new Set(t))).pits.has(`${CASTLE_POS[5].up[0].x},${CASTLE_POS[5].up[0].y}`));
 });
 
-test('炎の 柱（5階・7階）: A と B が 時間で かわるがわる 吹き上がる（もえている 柱には 入れない）。6階の 氷の像の 息の 線', { timeout: 60000 }, async () => {
+test('炎の 柱（5階・7階）: A と B が 時間で 代わる代わる 吹き上がる（燃えている 柱には 入れない）。6階の 氷の像の 息の 線', { timeout: 60000 }, async () => {
   // 時間の しるし
   const fr = (ms) => (ms % DAY_MS) / DAY_MS;
   assert.equal(DAY_MS % FIRE_HALF, 0, '1日で きりかえが ずれない');
@@ -437,7 +437,7 @@ test('炎の 柱（5階・7階）: A と B が 時間で かわるがわる 吹�
   while (phaseNow() !== 0) clock.now += 500; // A が もえている
   await place(bot, m.id, a.x - 1, a.y);
   await stepOn(bot, a.x, a.y);
-  assert.equal(Math.floor(bot.s.x), a.x - 1, 'もえている 柱には 入れない');
+  assert.equal(Math.floor(bot.s.x), a.x - 1, '燃えている 柱には 入れない');
   clock.now += FIRE_HALF;
   assert.equal(phaseNow(), 1);
   await stepOn(bot, a.x, a.y);
@@ -445,8 +445,8 @@ test('炎の 柱（5階・7階）: A と B が 時間で かわるがわる 吹�
   void world;
   // 6階: 像の 息の 線（かべで 止まる・ふきぬけは こえる）
   const f6 = MAPS[castleMapId(6)];
-  for (const d of STATUE_DIRS) assert.ok(STATUE_RAYS[d].flames.length >= 1, `${d}: こおる 炎`);
-  assert.ok(STATUE_RAYS.N.cells.some((p) => effectiveTile(f6, p.x, p.y, () => false) === T.CLOUD_SEA) && STATUE_RAYS.N.flames.length === 2, '北の 息は ふきぬけを こえる');
+  for (const d of STATUE_DIRS) assert.ok(STATUE_RAYS[d].flames.length >= 1, `${d}: 凍る 炎`);
+  assert.ok(STATUE_RAYS.N.cells.some((p) => effectiveTile(f6, p.x, p.y, () => false) === T.CLOUD_SEA) && STATUE_RAYS.N.flames.length === 2, '北の 息は ふきぬけを 越える');
   for (const d of STATUE_DIRS) {
     const has = (f) => f === STATUE_FLAG[d];
     for (const e of STATUE_DIRS) for (const p of STATUE_RAYS[e].flames) assert.equal(effectiveTile(f6, p.x, p.y, has), e === d ? T.FIRE_VENT : T.FIRE_PILLAR, `${d}むき: ${p.x},${p.y}`);
@@ -485,7 +485,7 @@ test('1階: 封印の とびらは いのりの歌で 開く（歌が ないと 
   void g12;
 });
 
-test('近道: 封印を 開けるたびに 1階の 光の門が 光る（5階・9階・12階へ）。むこうの 門から 1階へ もどれる', { timeout: 60000 }, async () => {
+test('近道: 封印を 開けるたびに 1階の 光の門が 光る（5階・9階・12階へ）。向こうの 門から 1階へ もどれる', { timeout: 60000 }, async () => {
   const { world, bot, c } = await setup(9501, 'c5_seal3', [DOOR1_FLAG, ...Array.from({ length: 12 }, (_, i) => CF(i + 1))]);
   bot.choice = 0;
   const m1 = MAPS[castleMapId(1)];
@@ -523,7 +523,7 @@ test('風の階: 2階の 風見の石（曲がり角の 風）・3階の 風車�
   // 3階・7階・11階: 2人で ふむ 石
   for (const n of PAIR_FLOORS) {
     const P = CASTLE_POS[n], m = MAPS[castleMapId(n)], F = PAIR[n];
-    assert.ok(Math.hypot(P.plateA.x - P.plateB.x, P.plateA.y - P.plateB.y) >= 18, `${n}階: はなれた 石`);
+    assert.ok(Math.hypot(P.plateA.x - P.plateB.x, P.plateA.y - P.plateB.y) >= 18, `${n}階: 離れた 石`);
     {
       const { bot: b0, c: c0 } = await setup(9602 + n, 'c5_seal2', [DOOR1_FLAG, CF(n)]);
       await place(b0, m.id, P.plateA.x, P.plateA.y + 1);
@@ -575,7 +575,7 @@ test('風の階: 2階の 風見の石（曲がり角の 風）・3階の 風車�
   walk1(papa, P.plateA);
   await both();
   assert.ok(Pa.char.flags[PAIR[3].open], '2人で 同時に → 開いた');
-  assert.ok(!Y.char.flags[PAIR[3].open], 'ユイの 世界は かわらない');
+  assert.ok(!Y.char.flags[PAIR[3].open], 'ユイの 世界は 変わらない');
 });
 // 上の 階の かいだんへ 歩いて・流されて 行けるか（入った 所から。炎の 柱の 時間は どちらでも）
 function reachUp(n, has) {
@@ -586,7 +586,7 @@ function reachUp(n, has) {
   });
 }
 
-test('炎の階・水の階: 6階の 氷の像（しらべる・レバー。南 → 西 → 北 → 東）・9階の 水の 高さ（上 → 中 → 下）・10階の レバー', { timeout: 60000 }, async () => {
+test('炎の階・水の階: 6階の 氷の像（調べる・レバー。南 → 西 → 北 → 東）・9階の 水の 高さ（上 → 中 → 下）・10階の レバー', { timeout: 60000 }, async () => {
   const P6 = CASTLE_POS[6], m6 = MAPS[castleMapId(6)];
   const { world, bot, c } = await setup(9701, 'c5_seal1', [DOOR1_FLAG, CF(6)]);
   bot.choice = 0;
@@ -616,7 +616,7 @@ test('炎の階・水の階: 6階の 氷の像（しらべる・レバー。南 
     await examine(bot, h.x, h.y);
     assert.equal(waterLevel(has()), want, want);
   }
-  assert.ok(said(bot, '飛び石が、顔を出した') && said(bot, 'ふかい底が見えてきた') && said(bot, 'うく石の板が、浮かび上がった'));
+  assert.ok(said(bot, '飛び石が、顔を出した') && said(bot, '深い底が見えてきた') && said(bot, 'うく石の板が、浮かび上がった'));
   // 水の 高さで わたれる 所が かわる
   const cell = (ch) => { const rows = m9; void rows; return null; };
   void cell;
@@ -637,7 +637,7 @@ test('炎の階・水の階: 6階の 氷の像（しらべる・レバー。南 
 });
 
 test('まぼろしの 台本: showMon → bgm phantom → battle（phantom_storm・phantom_ignia・phantom_morgana）。負けたら 止まる。勝つと 封印の とびらが 開く（c5_seal1〜3）・もとの 戦いの 言葉を なぞる', { timeout: 120000 }, async () => {
-  const echo = { 4: ['嵐の将軍', '海のもくず'], 8: ['炎の魔女イグニア', '炎につつまれなさい'], 12: ['水鏡の魔人モルガナ', '紋章を'] };
+  const echo = { 4: ['嵐の将軍', '海のもくず'], 8: ['炎の魔女イグニア', '炎に包まれなさい'], 12: ['水鏡の魔人モルガナ', '紋章を'] };
   const before = { 4: 'c5_cin', 8: 'c5_seal1', 12: 'c5_seal2' };
   for (const [k, Ph] of Object.entries(PHANTOMS)) {
     const n = Number(k);
@@ -654,7 +654,7 @@ test('まぼろしの 台本: showMon → bgm phantom → battle（phantom_storm
     const fought = [];
     await place(bot, m.id, co(12, 0).x, Tr.y + 1);
     await stepOn(bot, co(12, 0).x, Tr.y, { lose: (id) => id === Ph.id, fought });
-    assert.ok(fought.includes(Ph.id) && !c.flags[Ph.flag], `${n}階: 負けたら すすまない`);
+    assert.ok(fought.includes(Ph.id) && !c.flags[Ph.flag], `${n}階: 負けたら 進まない`);
     await place(bot, m.id, co(12, 0).x, Tr.y + 1);
     const from = bot.msgs.length;
     await stepOn(bot, co(12, 0).x, Tr.y, { fought });
@@ -665,7 +665,7 @@ test('まぼろしの 台本: showMon → bgm phantom → battle（phantom_storm
 });
 
 // ───────────── 通しで ─────────────
-test('通しで あそべる: c5_gather → 長ソラネ → 風の道 → 城の 門 → 1〜12階（いのりの歌・風見の石・風車・ストルム・炎の 柱・氷の像・炎の 大門・イグニア・水の 高さ・流れる ゆか・水車・モルガナ）→ てっぺんへ', { timeout: 300000 }, async () => {
+test('通しで 遊べる: c5_gather → 長ソラネ → 風の道 → 城の 門 → 1〜12階（いのりの歌・風見の石・風車・ストルム・炎の 柱・氷の像・炎の 大門・イグニア・水の 高さ・流れる ゆか・水車・モルガナ）→ てっぺんへ', { timeout: 300000 }, async () => {
   const { world, bot, c, clock } = await setup(9901, 'c5_gather');
   assert.ok(recruitNpc(world, bot.s, 'npc_gard', { force: true }).ok, '酒場の 仲間（2人で ふむ 石）');
   const fought = [];
@@ -791,7 +791,7 @@ test('通しで あそべる: c5_gather → 長ソラネ → 風の道 → 城�
   got('c5_seal3');
   for (const f of CASTLE_STEPS) got(f);
   assert.equal(c.objective, CASTLE_OBJ.seal3);
-  assert.deepEqual(fought.filter((id) => FIXED_ENCOUNTERS[id]), ['phantom_storm', 'phantom_ignia', 'phantom_morgana'], 'きまった 戦いは 3人の まぼろし');
+  assert.deepEqual(fought.filter((id) => FIXED_ENCOUNTERS[id]), ['phantom_storm', 'phantom_ignia', 'phantom_morgana'], '決まった 戦いは 3人の まぼろし');
   await goUp(12);
   assert.equal(bot.s.map, CASTLE_TOP, 'てっぺん（A9）へ');
   // そのあとの ことば
@@ -862,7 +862,7 @@ test('絵と 音: 城の タイル（あきは 97・187・188 だけ。2D は 16
     assert.notEqual(a.px.join(), b.px.join(), `${d}: コマで うごく`);
     seen.add(a.px.join());
   }
-  assert.equal(seen.size, 4, '向きで かわる');
+  assert.equal(seen.size, 4, '向きで 変わる');
   // まぼろしの すがた（もとの 四ツ影の 絵）
   for (const n of [4, 8, 12]) assert.ok(MAPS[castleMapId(n)].npcs.find((x) => x.id === `c5_ph_${n}`).big);
   // 曲（風・炎・水の 階と まぼろし）

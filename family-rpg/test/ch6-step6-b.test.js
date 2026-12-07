@@ -136,7 +136,7 @@ test('ゼンマイ 1だんめ: 砂は 氷で もどらない（前触れの 間�
   assert.equal(z2.sand.lv, 2);
 });
 
-test('ゼンマイ: ふりこの しかけが おわると、止まっていた 人も 動き出し、ゲージの 速さも もとに もどる', () => {
+test('ゼンマイ: ふりこの しかけが 終わると、止まっていた 人も 動き出し、ゲージの 速さも もとに もどる', () => {
   const { b, z } = zenBattle(7);
   // ふりこの しかけへ
   z.zen.idx = 1;
@@ -184,7 +184,7 @@ test('ゼンマイ 2だんめ: HP 半分で 歯車 3つ（弱点 氷・雷・光
   assert.ok(p.zen === 2 && p.hand === hc.max && p.handMax === 12 && p.handWarn === 10);
 });
 
-test('時の大ほうかい: みんなに 大きな 一撃（身を 守ると 半分）・針は はじめの 時に もどる', () => {
+test('時の大ほうかい: みんなに 大きな 一撃（身を 守ると 半分）・針は 初めの 時に もどる', () => {
   const run = (guard) => {
     const { b, z } = zenBattle(9);
     toPhase2(b, z);
@@ -202,7 +202,7 @@ test('時の大ほうかい: みんなに 大きな 一撃（身を 守ると �
   assert.ok(guard < open * 0.7, `${guard} / ${open}`);
 });
 
-test('歯車: こわすと 針が 3時間 もどる（はじめの 時より 前には もどらない）・ゼンマイが 6回 動くと また 回り出す・ゼンマイが たおれると 消える', () => {
+test('歯車: こわすと 針が 3時間 もどる（初めの 時より 前には もどらない）・ゼンマイが 6回 動くと また 回り出す・ゼンマイが 倒れると 消える', () => {
   const { b, z } = zenBattle(10);
   toPhase2(b, z);
   z.zen.hand = 10;
@@ -228,7 +228,7 @@ test('歯車: こわすと 針が 3時間 もどる（はじめの 時より 前
   assert.ok(!Object.keys(MONSTERS).includes(ZEN_GEARS.ice), '数えない 形');
 });
 
-test('オート: 知っている 人は 針が 10時を こえたら 歯車を 弱点で ねらう・ふつうの オートは 大ほうかいの 前に よく 身を 守る', () => {
+test('オート: 知っている 人は 針が 10時を 越えたら 歯車を 弱点で ねらう・普通の オートは 大ほうかいの 前に よく 身を 守る', () => {
   const { b, z } = zenBattle(11);
   toPhase2(b, z);
   b.knowsCh6 = true;
@@ -333,7 +333,7 @@ test('宝箱: 時計塔 6〜10階に 2つずつ。ランク10の ★5（オレ�
   }
 });
 
-test('ゼンマイの 品: かならず 1人 1つの ★5（レア度3）と、一番 めずらしい 色の つえ。カリヨンの 品より 強い', () => {
+test('ゼンマイの 品: 必ず 1人 1つの ★5（レア度3）と、一番 めずらしい 色の つえ。カリヨンの 品より 強い', () => {
   const [acc, weapon] = TOKEI6_DROPS.zenmai;
   assert.deepEqual(MONSTERS.zenmai.drops.boss, [acc]);
   const got = rollDrops('zenmai', makeRng(2));
@@ -385,7 +385,7 @@ test('時のまぼろしの 素材と 錬金: まぼろしの時の砂 → ★5�
 });
 
 // ───────────── ぜんまい馬 ─────────────
-test('ぜんまい馬: 千年前でも 乗れる はじめての 乗り物（ほかの 乗り物は 千年前では 乗れない）・vehicleSteps で わたせる', async () => {
+test('ぜんまい馬: 千年前でも 乗れる 初めての 乗り物（ほかの 乗り物は 千年前では 乗れない）・vehicleSteps で 渡せる', async () => {
   const v = VEHICLES.zenmai_horse;
   assert.ok(v.past && v.gift && Array.isArray(v.jobs) && !v.jobs.length && v.price > 0 && v.desc);
   assert.ok(pastRide('zenmai_horse') && !pastRide('horse'));
@@ -405,7 +405,7 @@ test('ぜんまい馬: 千年前でも 乗れる はじめての 乗り物（ほ
 });
 
 // ───────────── リオンの けいこ ─────────────
-test('リオンの けいこ: 3回 だんだん 強く・リオンの すがた（人の 絵）・1人で 戦う（仲間・ゲストは 入らない）・負けても よい', { timeout: 180000 }, async () => {
+test('リオンの けいこ: 3回 だんだん 強く・リオンの 姿（人の 絵）・1人で 戦う（仲間・ゲストは 入らない）・負けても よい', { timeout: 180000 }, async () => {
   const [a, b, c] = RION_SPARS.map((id) => MONSTERS[id]);
   assert.ok(a.lv < b.lv && b.lv < c.lv && a.hp < b.hp && b.hp < c.hp && a.str < b.str && b.str < c.str);
   for (const m of [a, b, c]) assert.ok(m.person === 'rion' && m.noBefriend && m.name === 'リオン');
@@ -437,7 +437,7 @@ test('リオンの けいこ: 3回 だんだん 強く・リオンの すがた�
 });
 
 // ───────────── 時のまぼろし ─────────────
-test('時のまぼろし: 1日ごとに 第6章の ボスの どれか（もとの しかけ・強い）。勝つと 1日1回 素材・はじめての 勝ちは 掲示板', { timeout: 180000 }, async () => {
+test('時のまぼろし: 1日ごとに 第6章の ボスの どれか（もとの しかけ・強い）。勝つと 1日1回 素材・初めての 勝ちは 掲示板', { timeout: 180000 }, async () => {
   const days = new Set();
   for (let d = 0; d < 6; d++) days.add(tokiPhantomBase(d * 86400000 + 1000));
   assert.equal(days.size, TOKI_PHANTOM_BASES.length);
@@ -560,7 +560,7 @@ test('がめん: 1だんめの しかけの しるし・2だんめの 文字ば�
 });
 
 // ───────────── 文字 ─────────────
-test('文字: 新しい ファイルは 小学校の 漢字（＋ ゆるした 字）・スペース なし', () => {
+test('文字: 新しい ファイルは 小学校の 漢字（＋ 許した 字）・スペース なし', () => {
   const files = ['monsters-tokei6.js', 'abilities-tokei6.js', 'items-tokei6.js', 'encounters-tokei6.js', 'companions-tokei6.js', 'vehicles-tokei.js'].map((f) => `public/js/shared/data/${f}`)
     .concat(['public/js/shared/battle-tokei6.js', 'public/js/shared/world/tokei-phantom.js', 'public/js/client/battle-tokei6.js']);
   const all = gameFiles();

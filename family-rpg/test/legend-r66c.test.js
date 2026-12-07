@@ -126,9 +126,9 @@ test('第66回 C班の 職業: なれる 順番（会長は 社長と たたき�
   for (const id of ['souri', 'hatarakikata', 'ano_kata']) {
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
     const from = TREE[id][1];
-    assert.equal(jobKnown(c, id), false, `${id} は はじめ ひみつ`);
+    assert.equal(jobKnown(c, id), false, `${id} は はじめ 秘密`);
     master(c, from);
-    assert.equal(jobKnown(c, id), true, `${from} を きわめると うわさ`);
+    assert.equal(jobKnown(c, id), true, `${from} を 極めると うわさ`);
     assert.equal(jobUnlocked(c, id), false, 'ほかの 超級職も いる');
     master(c, 'archmage');
     assert.equal(jobUnlocked(c, id), true);
@@ -143,7 +143,7 @@ test('第66回 C班の 職業: なれる 順番（会長は 社長と たたき�
     assert.equal(jobKnown(c, 'kaichou'), true, `${a} で うわさ`);
     assert.equal(jobUnlocked(c, 'kaichou'), false, `${a} だけでは なれない`);
     master(c, b);
-    assert.equal(jobUnlocked(c, 'kaichou'), true, '両方 きわめると なれる');
+    assert.equal(jobUnlocked(c, 'kaichou'), true, '両方 極めると なれる');
     assert.equal(changeJob(c, 'kaichou').ok, true);
   }
 });
@@ -161,7 +161,7 @@ test('第66回 C班の 職業: 強さは 今の 伝説の職業の はんい・�
     }
     assert.ok(Object.values(JOBS[j].perLv).reduce((a, b) => a + b, 0) <= 3.5 + 1e-9);
   }
-  assert.ok(JOBS.kaichou.passive.gold > JOBS.shacho.passive.gold, '会長は 社長より お金が ふえる');
+  assert.ok(JOBS.kaichou.passive.gold > JOBS.shacho.passive.gold, '会長は 社長より お金が 増える');
   assert.match(JOBS.kaichou.desc, /お金/);
   assert.ok(JOBS.hatarakikata.passive.teiji > 0 && !JOBS.hatarakikata.passive.grit, 'HPが 少ないほど 強い（grit）は 卒業');
   assert.match(JOBS.hatarakikata.desc, /定時/);
@@ -198,7 +198,7 @@ test('第66回 C班の 技: 7こ・Lv10 が 一番 MP・看板の 技・攻撃�
       assert.match(a.desc, SCOPE[a.target], `${id}: ${a.desc}`);
       for (const s of [a.name, a.desc, a.cast, ...lines(a.effect)]) textOk(s, id);
       assert.deepEqual(checkText(a.kana).filter((p) => p.kind !== 'kana'), [], `${id} kana`);
-      assert.ok(!SCARY.test(a.name + a.desc + a.cast), `${id}: こわい ことば`);
+      assert.ok(!SCARY.test(a.name + a.desc + a.cast), `${id}: こわい 言葉`);
       assert.equal(names.get(a.name).length, 1, `${a.name} が かぶる`);
       for (const p of partsOf(a.effect)) {
         const q = p.type === 'goldGuard' ? p.then : p;
@@ -233,7 +233,7 @@ test('第66回 C班の 技: 7こ・Lv10 が 一番 MP・看板の 技・攻撃�
   assert.ok(weak.length >= 4, `あの方: 敵を 弱らせる 技 ${weak.length}`);
 });
 
-test('第66回 C班の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第66回 C班の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {

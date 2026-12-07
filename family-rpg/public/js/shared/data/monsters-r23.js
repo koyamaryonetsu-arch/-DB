@@ -22,7 +22,7 @@ export const MONSTERS_R23 = {
     name: 'はなぷるりん', lv: 4, hp: 21, mp: 14, str: 15, def: 8, agi: 9, mag: 10, exp: 7, gold: 8,
     race: 'slime', size: 's', resist: { fire: 1.4, wind: 0.8, sleep: 0.5 }, drops: { common: ['herb', 6], rare: ['seed_mag', 288] },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'hoimi', cond: 'allyHurt' }],
-    desc: '頭に花をさかせたぷるりん。花のかおりで仲間の傷をいやす。',
+    desc: '頭に花をさかせたぷるりん。花の香りで仲間の傷をいやす。',
   },
   karamizuta: {
     name: 'からみヅタ', lv: 6, hp: 34, str: 24, def: 13, agi: 9, exp: 13, gold: 10,
@@ -58,7 +58,7 @@ export const MONSTERS_R23 = {
     name: 'つららソウ', lv: 20, hp: 140, mp: 40, str: 56, def: 40, agi: 24, mag: 50, exp: 86, gold: 44,
     race: 'plant', size: 'm', resist: { ice: 0.3, fire: 1.6, wind: 0.8 }, drops: { common: ['moonherb', 10], rare: ['seed_mag', 144] },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'm_ice_bloom' }, { w: 1, id: 'hyado' }],
-    desc: '雪の下でさく、つららの花びらの植物。こおった花びらを、吹雪のようにまき散らす。',
+    desc: '雪の下でさく、つららの花びらの植物。凍った花びらを、吹雪のようにまき散らす。',
   },
   hoseki_game: {
     name: 'ほうせきガメ', lv: 23, hp: 230, mp: 20, str: 70, def: 76, agi: 16, mag: 36, exp: 128, gold: 90,
@@ -108,13 +108,13 @@ export const MONSTERS_R23 = {
     name: 'ようせいドラゴン', lv: 21, hp: 140, mp: 80, str: 50, def: 40, agi: 50, mag: 60, exp: 0, gold: 0, breedOnly: true,
     race: 'dragon', size: 's', flying: true, resist: { fire: 0.7, ice: 0.8, light: 0.6, dark: 1.3, sleep: 0.5 },
     actions: [{ w: 2, id: 'attack' }, { w: 1, id: 'm_fairy_breath' }, { w: 1, id: 'hoimi', cond: 'allyHurt' }],
-    desc: 'チョウのはねをもつ、小さなドラゴン。あまい花のかおりの息で、相手をねむらせる。',
+    desc: 'チョウのはねをもつ、小さなドラゴン。あまい花の香りの息で、相手をねむらせる。',
   },
   headless: {
     name: 'くびなし騎士', lv: 21, hp: 170, mp: 20, str: 70, def: 56, agi: 30, mag: 20, exp: 0, gold: 0, breedOnly: true,
     race: 'undead', size: 'm', hit: 'slash', resist: { dark: 0.5, light: 1.6, poison: 0, sleep: 0, confuse: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_headless_slash' }],
-    desc: 'かぶとの中がからっぽの、さまようよろいの騎士。自分の頭を探して、夜な夜な歩き回る。',
+    desc: 'かぶとの中が空っぽの、さまようよろいの騎士。自分の頭を探して、夜な夜な歩き回る。',
   },
   gargoyle: {
     name: 'ガーゴイル', lv: 24, hp: 210, mp: 30, str: 76, def: 60, agi: 44, mag: 40, exp: 0, gold: 0, breedOnly: true,
@@ -126,13 +126,13 @@ export const MONSTERS_R23 = {
     name: 'オーロラの精', lv: 27, hp: 200, mp: 120, str: 60, def: 50, agi: 60, mag: 90, exp: 0, gold: 0, breedOnly: true,
     race: 'spirit', size: 'm', flying: true, resist: { ice: 0.3, bolt: 0.6, fire: 1.3, dark: 1.3 },
     actions: [{ w: 2, id: 'm_aurora' }, { w: 1, id: 'attack' }],
-    desc: '北の夜空をまう、オーロラの精霊。七色の光のカーテンで、すべてをこおらせる。',
+    desc: '北の夜空をまう、オーロラの精霊。七色の光のカーテンで、全てを凍らせる。',
   },
   bone_dragon: {
     name: 'ほねドラゴン', lv: 30, hp: 300, mp: 40, str: 92, def: 64, agi: 34, mag: 50, exp: 0, gold: 0, breedOnly: true,
     race: 'undead', size: 'l', hit: 'bite', resist: { dark: 0.4, light: 1.8, fire: 1.3, ice: 0.7, poison: 0, sleep: 0 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_bone_breath' }],
-    desc: '大昔の竜のほねが、闇の力で動き出した。冷たい闇の息をはく。',
+    desc: '大昔の竜の骨が、闇の力で動き出した。冷たい闇の息をはく。',
   },
   pegasus: {
     name: 'ペガサス', lv: 30, hp: 260, mp: 60, str: 86, def: 56, agi: 76, mag: 56, exp: 0, gold: 0, breedOnly: true,
@@ -150,19 +150,19 @@ export const MONSTERS_R23 = {
     name: '長老トレント', lv: 32, hp: 360, mp: 80, str: 90, def: 80, agi: 20, mag: 70, exp: 0, gold: 0, breedOnly: true,
     race: 'plant', size: 'l', resist: { fire: 1.4, wind: 0.6, sleep: 0, poison: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_big_branch' }],
-    desc: '何百年も森を見守ってきた、大きな木の長老。体中にこけと花をまとい、森の命をあやつる。',
+    desc: '何百年も森を見守ってきた、大きな木の長老。体中にこけと花をまとい、森の命を操る。',
   },
   archmage: {
     name: '大魔道士', lv: 33, hp: 240, mp: 200, str: 60, def: 56, agi: 50, mag: 110, exp: 0, gold: 0, breedOnly: true,
     race: 'demon', size: 'm', resist: { dark: 0.4, light: 1.3, fire: 0.7, ice: 0.7, silence: 0.3, confuse: 0.5 },
     actions: [{ w: 2, id: 'm_arcane_burst' }, { w: 2, id: 'merami' }, { w: 1, id: 'attack' }],
-    desc: '闇の魔道をきわめた魔道士。ローブの中には、星空が広がっているという。',
+    desc: '闇の魔道を極めた魔道士。ローブの中には、星空が広がっているという。',
   },
   gold_golem: {
     name: '黄金ゴーレム', lv: 34, hp: 420, str: 110, def: 110, agi: 18, mag: 30, exp: 0, gold: 0, breedOnly: true,
     race: 'material', size: 'l', resist: { fire: 0.6, ice: 0.6, bolt: 0.8, blast: 1.2, sleep: 0, poison: 0, confuse: 0.2 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_gold_punch' }],
-    desc: '金のかたまりから作られた、かがやくきょじん。たおすと大金持ちになれるといううわさ。',
+    desc: '金の塊から作られた、かがやくきょじん。倒すと大金持ちになれるといううわさ。',
   },
   phoenix: {
     name: 'フェニックス', lv: 36, hp: 300, mp: 100, str: 90, def: 60, agi: 70, mag: 90, exp: 0, gold: 0, breedOnly: true,
@@ -314,7 +314,7 @@ export const FRIENDS_R23 = {
     growth: { hp: 1.35, mp: 0.75, str: 1.38, def: 1.2, agi: 0.85, mag: 0.85, heal: 0.45 },
     learn: [[1, 'm_bite'], [4, 'm_dragon_claw'], [8, 'm_glare'], [12, 'm_bone_breath'], [17, 'ms_soul'], [23, 'm_dragon_roar'], [29, 'dk_ikari']],
     gear: { weapons: ['claw'], armor: ['cloth', 'heavy'], shield: false, head: 'helm' },
-    note: '竜のほね。闇の息と、するどいツメで戦う。',
+    note: '竜の骨。闇の息と、するどいツメで戦う。',
   },
   pegasus: {
     rate: 0, breedOnly: true, recipeOnly: true, names: ['ペガ', 'ハヤテ', 'テンマ', 'ソラカケ'],
@@ -391,12 +391,12 @@ export const R23_ABILITIES = {
   },
   m_petal_heal: {
     name: '花びらのいやし', kana: 'はなびらのいやし', kind: 'monster', mp: 5, target: 'allies',
-    effect: { type: 'heal', base: [22, 30], thr: 20 }, cast: '{a}は花びらをまいた！やさしいかおりが広がる…', anim: 'heal1',
-    desc: '花びらのかおりで、味方みんなのHPを少し回復する。',
+    effect: { type: 'heal', base: [22, 30], thr: 20 }, cast: '{a}は花びらをまいた！優しいかおりが広がる…', anim: 'heal1',
+    desc: '花びらの香りで、味方みんなのHPを少し回復する。',
   },
   m_vine_bind: {
     name: 'つるでしばる', kana: 'つるでしばる', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 1.0, status: { status: 'paralyze', chance: 0.2, turns: [1, 2] } }, cast: '{a}は長いつるをのばした！', anim: 'hit',
+    effect: { type: 'phys', mult: 1.0, status: { status: 'paralyze', chance: 0.2, turns: [1, 2] } }, cast: '{a}は長いつるを伸ばした！', anim: 'hit',
     desc: 'つるでしばりつける。マヒさせることがある。',
   },
   m_imp_trick: {
@@ -421,8 +421,8 @@ export const R23_ABILITIES = {
   },
   m_ice_bloom: {
     name: 'つららの花', kana: 'つららのはな', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [24, 32], thr: 99 }, cast: '{a}はこおった花びらをまき散らした！', anim: 'blizzard',
-    desc: 'こおった花びらで、敵みんなに氷のダメージ。',
+    effect: { type: 'magic', element: 'ice', base: [24, 32], thr: 99 }, cast: '{a}は凍った花びらをまき散らした！', anim: 'blizzard',
+    desc: '凍った花びらで、敵みんなに氷のダメージ。',
   },
   m_gem_shine: {
     name: '宝石の光', kana: 'ほうせきのひかり', kind: 'monster', mp: 5, target: 'enemy',
@@ -456,7 +456,7 @@ export const R23_ABILITIES = {
   },
   m_forest_blessing: {
     name: '森のめぐみ', kana: 'もりのめぐみ', kind: 'monster', mp: 14, target: 'allies',
-    effect: { type: 'heal', base: [80, 100], thr: 60 }, cast: '{a}の枝から、やさしい光がふりそそいだ！', anim: 'heal2',
+    effect: { type: 'heal', base: [80, 100], thr: 60 }, cast: '{a}の枝から、優しい光が降り注いだ！', anim: 'heal2',
     desc: '森の力で、味方みんなのHPを回復する。',
   },
   m_aurora: {
@@ -476,7 +476,7 @@ export const R23_ABILITIES = {
   },
   m_arcane_burst: {
     name: '闇の大魔道', kana: 'やみのだいまどう', kind: 'monster', mp: 14, target: 'enemies',
-    effect: { type: 'magic', element: 'dark', base: [66, 82], thr: 99 }, cast: '{a}はローブを広げ、闇の大魔道をとなえた！', anim: 'dark1',
+    effect: { type: 'magic', element: 'dark', base: [66, 82], thr: 99 }, cast: '{a}はローブを広げ、闇の大魔道を唱えた！', anim: 'dark1',
     desc: '闇の力を集めて、敵みんなに闇のダメージ。',
   },
   m_bone_breath: {
@@ -501,7 +501,7 @@ export const R23_ABILITIES = {
   },
   m_fairy_breath: {
     name: 'あまい花の息', kana: 'あまいはなのいき', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'status', status: 'sleep', chance: 0.35, turns: [1, 2] }, cast: '{a}はあまい花のかおりの息をはいた！', anim: 'breath',
+    effect: { type: 'status', status: 'sleep', chance: 0.35, turns: [1, 2] }, cast: '{a}はあまい花の香りの息をはいた！', anim: 'breath',
     desc: 'あまい息で、敵みんなをねむらせることがある。',
   },
   m_thunder_breath: {
@@ -516,7 +516,7 @@ export const R23_ABILITIES = {
   },
   m_phoenix_fire: {
     name: '不死鳥の炎', kana: 'ふしちょうのほのお', kind: 'monster', mp: 14, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [74, 90], thr: 99 }, cast: '{a}は金色の炎をまとって、はばたいた！', anim: 'fire_wave',
+    effect: { type: 'magic', element: 'fire', base: [74, 90], thr: 99 }, cast: '{a}は金色の炎をまとって、羽ばたいた！', anim: 'fire_wave',
     desc: '金色の炎で、敵みんなに炎のダメージ。',
   },
 };

@@ -41,7 +41,7 @@ export const FRIENDS_C7I = {
     growth: { hp: 0.95, mp: 1.15, str: 0.75, def: 1.2, agi: 0.85, mag: 1.3, heal: 0.75 },
     learn: [[1, 'hyado'], [4, 'm7n_im_beam'], [9, 'sukara'], [14, 'm7n_im_frost'], [20, 'hyadaruko']],
     gear: { weapons: [], armor: [], shield: true, head: false },
-    note: '女王のといかけにこたえていた、魔法の鏡。仲間になると、「この世で一番がんばったのは、あなたです」と、毎晩ほめてくれる。',
+    note: '女王のといかけに応えていた、魔法の鏡。仲間になると、「この世で一番がんばったのは、あなたです」と、毎晩ほめてくれる。',
   },
   // せいれい A（なりにくい 1/26）
   blizzard: {

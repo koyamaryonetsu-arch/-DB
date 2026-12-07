@@ -133,9 +133,9 @@ function reset(world, s, con, why) {
   st.used = 0;
   st.done = false;
   st.retries++;
-  const text = why === 'stuck' ? '行ける線が、なくなった…。\n線が、すうっと消えて、はじめの星へ、もどった。'
-    : why === 'retry' ? '線が、すうっと、消えた。\nはじめから、やり直そう。' : '線が、すうっと、消えた…。';
-  const help = st.retries === C11A_HELP_START ? `\n${SP}「…光っている星から、はじめてみて」`
+  const text = why === 'stuck' ? '行ける線が、なくなった…。\n線が、すうっと消えて、初めの星へ、もどった。'
+    : why === 'retry' ? '線が、すうっと、消えた。\n初めから、やり直そう。' : '線が、すうっと、消えた…。';
+  const help = st.retries === C11A_HELP_START ? `\n${SP}「…光っている星から、始めてみて」`
     : st.retries === C11A_HELP_LINE ? `\n${SP}「…次に行く線を、光らせるね」` : '';
   const on = standers(world, s, con);
   for (const m of on) {
@@ -166,7 +166,7 @@ export function c11aInteract(world, s, tx, ty) {
 }
 function starMenu(world, s, con) {
   const has = world.hasFlagFn(s);
-  if (has(con.id)) return runSteps(world, s, [['say', null, `星座「${con.name}」の、星だ。\nやさしく、光っている。`]]);
+  if (has(con.id)) return runSteps(world, s, [['say', null, `星座「${con.name}」の、星だ。\n優しく、光っている。`]]);
   const st = peek(world, s, con);
   if (!st?.used) return runSteps(world, s, [['say', null, '星座の、星だ。\n星の上で、むきを入れると、線の上を、ふわりと進む。']]);
   runSteps(world, s, [

@@ -32,7 +32,7 @@ const isGuard = (c) => c?.species === C11C_GUARD;
 const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 export const SUIT_NAME = { comet: 'ほうき星', star: '星', moon: '月', sun: '太陽' };
 const SUIT_COL = { comet: '#e04a6a', star: '#4a8ae0', moon: '#d8a820', sun: '#f08a20' };
-const ROLE = { head: 'あたま', arm: 'うで', leg: 'あし' };
+const ROLE = { head: '頭', arm: '腕', leg: '足' };
 const ROLE_OF = { [C11C_HEAD]: 'head', [C11C_ARM]: 'arm', [C11C_LEG]: 'leg' };
 
 // マークの え（SVG。月・星・ほうき星・太陽）
@@ -133,10 +133,10 @@ export function c11cHtml(foes = [], allies = [], me = null) {
   const nameOf = (id) => allies.find((a) => a.id === id)?.name || '？';
   let cls = 'c11c-top';
   if (ace) {
-    if (ace.c11cDown) return { html: `<div class="row"><b>${esc(ACE_SHORT)}は、カードにもどって、ちらばった！</b></div>`, cls: cls + ' good' };
+    if (ace.c11cDown) return { html: `<div class="row"><b>${esc(ACE_SHORT)}は、カードにもどって、散らばった！</b></div>`, cls: cls + ' good' };
     const cards = ace.cards11c || [];
     const left = cards.filter((k) => !k.used && !k.eaten);
-    let rows = `<div class="row"><b>隊長のカード</b>${left.length ? `　のこり${left.length}まい` : '　（次は、新しくならべる）'}${ace.eatOk11c ? '　アルゴル：食べられる' : left.length ? '　アルゴル：おなかいっぱい' : ''}</div>`;
+    let rows = `<div class="row"><b>隊長のカード</b>${left.length ? `　残り${left.length}まい` : '　（次は、新しくならべる）'}${ace.eatOk11c ? '　アルゴル：食べられる' : left.length ? '　アルゴル：おなかいっぱい' : ''}</div>`;
     if (cards.length) rows += `<div class="c11c-cards">${cards.map((k) => cardHtml(k, nameOf)).join('')}</div>`;
     const gs = foes.filter(isGuard).filter((g) => !g.gone11c);
     if (gs.length) {
@@ -151,7 +151,7 @@ export function c11cHtml(foes = [], allies = [], me = null) {
     else if (ace.eatOk11c && left.some((k) => k.up && (k.s === 'comet' || k.s === 'moon'))) { tx = 'こわいカードが見える！「アルゴルにたのむ」で、食べてもらおう！'; cls += ' warn'; }
     else if (hidden && ace.eatOk11c) tx = 'うら向きのカードは、スピカの「てらす」で見える。';
     else if (nx?.up && nx.s === 'moon') tx = '次は、月のカード。みんなに小さなダメージ。';
-    else if (nx?.up && nx.s === 'star') tx = '次は、星のカード。みんなにダメージ。「防御」でへらせる。';
+    else if (nx?.up && nx.s === 'star') tx = '次は、星のカード。みんなにダメージ。「防御」で減らせる。';
     else if (ace.guards11c) tx = '兵隊は、1体ずつねらってたおそう。';
     else tx = '今だ！隊長に攻撃！';
     return { html: `${rows}<div class="tx">${esc(tx)}</div>`, cls };
@@ -172,12 +172,12 @@ export function c11cHtml(foes = [], allies = [], me = null) {
     }).join('');
     let tx;
     if (arm && arm.alive !== false && arm.rocket11c) {
-      tx = arm.rocket11c === me ? 'うでがぐるぐる…ロケットパンチのねらいは、あなた！「防御」！' : `うでがぐるぐる…ロケットパンチのねらいは${nameOf(arm.rocket11c)}！`;
+      tx = arm.rocket11c === me ? '腕がぐるぐる…ロケットパンチのねらいは、あなた！「防御」！' : `腕がぐるぐる…ロケットパンチのねらいは${nameOf(arm.rocket11c)}！`;
       cls += ' warn';
     } else if (head && head.alive !== false && head.fix11c) {
-      tx = 'あたまが、こわれた所をなおそうとしている！あたまをこわせば、なおせない！';
+      tx = '頭が、こわれた所をなおそうとしている！頭をこわせば、なおせない！';
       cls += ' warn';
-    } else if (head && head.alive !== false) tx = 'こわした所のわざは出なくなる。あたまは、こわれた所をなおしてしまう（かたい）。';
+    } else if (head && head.alive !== false) tx = 'こわした所のわざは出なくなる。頭は、こわれた所をなおしてしまう（かたい）。';
     else tx = 'あたまをこわした！もう、なおせない！のこりもこわそう！';
     return { html: `<div class="row"><b>${esc(MECHA_NAME)}</b>　${chips}</div><div class="tx">${esc(tx)}</div>`, cls };
   }
@@ -324,21 +324,21 @@ export function c11cPresent(scene, ev) {
   if (ev.c11cMechaDown || ev.c11cDown) scene.shake?.(500, 4);
   const say = [
     ev.c11cEat?.ok && [(t) => good(t, 'sparkle'), `アルゴルが、${SUIT_NAME[ev.c11cEat.suit]}のカードを食べた！`],
-    ev.c11cEat && !ev.c11cEat.ok && ev.c11cEat.why === 'full' && [warn, 'アルゴルは、おなかいっぱい…（次のならびまで、まって）'],
+    ev.c11cEat && !ev.c11cEat.ok && ev.c11cEat.why === 'full' && [warn, 'アルゴルは、おなかいっぱい…（次の並びまで、待って）'],
     ev.c11cFlip && [ev.c11cFlip.suit === 'sun' ? warn : warn, `${SUIT_NAME[ev.c11cFlip.suit]}のカード！${ev.c11cFlip.suit === 'comet' && ev.c11cFlip.to === me ? '（あなたに！）' : ''}`],
     ev.c11cLay && [warn, ev.c11cLay.up ? `カードが${ev.c11cLay.n}まい、ならんだ！（見えている）` : `カードが${ev.c11cLay.n}まい、ならんだ！（うら向き）`],
     ev.c11cBack && [warn, 'へいたいが、もどってきた！'],
-    ev.c11cOut && !ev.c11cOut.left && [(t) => good(t, 'sparkle'), 'へいたいを、ぜんぶたおした！'],
+    ev.c11cOut && !ev.c11cOut.left && [(t) => good(t, 'sparkle'), '兵隊を、全部倒した！'],
     ev.c11cMechaDown && [(t) => good(t, 'sparkle'), `${MECHA_NAME}は、ばらばらになった！`],
     ev.c11cBreak && [(t) => good(t, 'sparkle'), `${ROLE[ev.c11cBreak.role]}をこわした！`],
     ev.c11cFix && [warn, 'こわれた所が、なおってしまった！'],
-    ev.c11cFixUp && [warn, '！あたまが、こわれた所をなおそうとしている！'],
-    ev.c11cRocketUp && [warn, ev.c11cRocketUp.aim === me ? '！ロケットパンチのねらいは、あなた！「防御」！' : '！うでがぐるぐる回りはじめた！'],
+    ev.c11cFixUp && [warn, '！頭が、こわれた所をなおそうとしている！'],
+    ev.c11cRocketUp && [warn, ev.c11cRocketUp.aim === me ? '！ロケットパンチのねらいは、あなた！「防御」！' : '！腕がぐるぐる回りはじめた！'],
     ev.c11cRocket && [warn, ev.c11cRocket.guard ? 'ロケットパンチ！…身を守って、こらえた！' : 'ロケットパンチ！'],
     ev.c11cTwin && [(t) => good(t, 'sparkle'), '二人の光！みんなのHPが回復した！'],
   ].find(Boolean);
   if (say && !ev.c11cDown) say[0](say[1]);
-  if (ev.c11cDown) good(`${ACE_SHORT}は、カードにもどって、ちらばった！`, 'sparkle');
+  if (ev.c11cDown) good(`${ACE_SHORT}は、カードにもどって、散らばった！`, 'sparkle');
 }
 
 // ───────────── 仲間の まど（client/battle-c9a.js の c9aStatus から）: ねらわれて いる 人の 名前の 横に「ねらわれ」─────────────
@@ -375,7 +375,7 @@ export function c11cCmdItems(scene, a) {
   scene.c11cShown = { id: a.id, key: cardsKey(ace) };
   const nx = left[0];
   if (ace?.eatOk11c && left.some((k) => k.up && k.s === 'comet')) info = 'ほうき星のカードが見える！「アルゴルにたのむ」で、食べてもらおう。';
-  else if (ace?.eatOk11c && left.some((k) => k.up && k.s === 'moon')) info = '月のカードが見える。食べてもらうか、「防御」でふせごう。';
+  else if (ace?.eatOk11c && left.some((k) => k.up && k.s === 'moon')) info = '月のカードが見える。食べてもらうか、「防御」で防ごう。';
   else if (ace?.eatOk11c && left.some((k) => !k.up)) info = 'うら向きのカードは、スピカの「てらす」で見える。';
   else if (nx?.up && nx.s === 'comet' && nx.aim === a.id) info = '次は、あなたにほうき星！「防御」で身を守ろう。';
   return { items, info };

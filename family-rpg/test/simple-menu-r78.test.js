@@ -46,17 +46,17 @@ function fakeMenu(me) {
 }
 
 // ───────────── 保存（キャラごと・ふだんは くわしい） ─────────────
-test('ふだんは くわしい（新しい キャラ・今の キャラ・知らない 値）', () => {
+test('ふだんは 詳しい（新しい キャラ・今の キャラ・知らない 値）', () => {
   assert.equal(menuSimple(newCharacter({ id: 'x1', name: 'ユウ', job: 'warrior' })), false);
   assert.equal(menuViewOf({}), 'full');
   assert.equal(menuViewOf(null), 'full');
-  assert.equal(menuViewOf({ menuView: 'easy' }), 'full', '知らない 値は くわしい');
+  assert.equal(menuViewOf({ menuView: 'easy' }), 'full', '知らない 値は 詳しい');
   assert.equal(menuViewOf({ menuView: 'simple' }), 'simple');
-  assert.deepEqual(MENU_VIEWS, { full: 'くわしい', simple: 'かんたん' });
+  assert.deepEqual(MENU_VIEWS, { full: '詳しい', simple: '簡単' });
   assert.equal(SIMPLE_NOTE, '簡単表示（設定で変えられます）');
 });
 
-test('setMenuView: 簡単 の 時だけ 項目が のこる（くわしい・知らない 値は 消す）', () => {
+test('setMenuView: 簡単 の 時だけ 項目が 残る（詳しい・知らない 値は 消す）', () => {
   const c = {};
   assert.equal(setMenuView(c, 'simple'), true);
   assert.equal(c.menuView, 'simple');
@@ -68,9 +68,9 @@ test('setMenuView: 簡単 の 時だけ 項目が のこる（くわしい・知
   assert.equal('menuView' in c, false);
 });
 
-test('サーバーの settings: menuView を キャラに 入れる。ほかの 設定は かわらない。もう 1人の キャラは くわしい の まま', async () => {
+test('サーバーの settings: menuView を キャラに 入れる。ほかの 設定は 変わらない。もう 1人の キャラは 詳しい の まま', async () => {
   const { world, bot, c } = await hero('mage', 10);
-  assert.equal('menuView' in c, false, '新しい キャラは くわしい（項目なし）');
+  assert.equal('menuView' in c, false, '新しい キャラは 詳しい（項目なし）');
   c.battleSettings = { ...(c.battleSettings || {}), wait: true, auto: true, speed: 0.6 };
   c.difficulty = { exp: 0.5 };
   const sp = normBattleSettings(c.battleSettings).speed;
@@ -98,7 +98,7 @@ test('サーバーの settings: menuView を キャラに 入れる。ほかの 
   assert.equal('menuView' in c, false);
 });
 
-test('引っ越しコード: くわしい（ふだん）は コードに 入らない。簡単 は 入って もどる（transfer.js は そのまま）', () => {
+test('引っ越しコード: 詳しい（ふだん）は コードに 入らない。簡単 は 入って もどる（transfer.js は そのまま）', () => {
   const c = newCharacter({ id: 'abc123', name: 'ユウ', job: 'warrior' });
   const full = parseCode(exportCode(c, 1));
   assert.equal(full.ok, true);
@@ -109,12 +109,12 @@ test('引っ越しコード: くわしい（ふだん）は コードに 入ら�
   const back = parseCode(code);
   assert.equal(back.ok, true);
   assert.equal(back.char.menuView, 'simple');
-  assert.ok(code.length > len0, '簡単 の 時だけ すこし 長く なる');
-  assert.ok(code.length - len0 < 30, `ふえるのは 少し（${code.length - len0}文字）`);
+  assert.ok(code.length > len0, '簡単 の 時だけ 少し 長く なる');
+  assert.ok(code.length - len0 < 30, `増えるのは 少し（${code.length - len0}文字）`);
 });
 
 // ───────────── かくす だけ（データは かわらない） ─────────────
-test('簡単 に しても autoOff・cmdOff・お気に入りの ならびは かわらない。戦いの 人も おなじ。くわしい に もどすと 元通り', async () => {
+test('簡単 に しても autoOff・cmdOff・お気に入りの 並びは 変わらない。戦いの 人も おなじ。詳しい に もどすと 元通り', async () => {
   const { bot, c } = await hero('mage', 20);
   const learned = learnedAbilities(c).filter((id) => !ABILITIES[id].fieldOnly);
   assert.ok(learned.length >= 4);
@@ -148,7 +148,7 @@ test('戦い（client/battle.js・shared/battle.js・ai.js）は 簡単表示を
 });
 
 // ───────────── えらぶ まど（skillAsk） ─────────────
-test('えらぶ まど: 簡単 は「使う／お気に入り／やめる」だけ。くわしい は「命令の一覧に出さない」も', async () => {
+test('選ぶ 窓: 簡単 は「使う／お気に入り／やめる」だけ。詳しい は「命令の一覧に出さない」も', async () => {
   const me = { name: 'ミオ', job: 'mage', jobs: { mage: { lv: 10, b: 0 } }, favorites: [], level: 20 };
   const id = 'mera';
   assert.ok(ABILITIES[id]);
@@ -167,7 +167,7 @@ test('えらぶ まど: 簡単 は「使う／お気に入り／やめる」だ�
   t = fakeMenu(me);
   await t.m.skillAsk(me, id, {});
   assert.deepEqual(t.asked[0].items.map((x) => x.value), ['add', null]);
-  assert.match(t.asked[0].opts.note.text, /くわしい表示で変えられる/);
+  assert.match(t.asked[0].opts.note.text, /詳しい表示で変えられる/);
   assert.deepEqual(me.cmdOff, [id]);
   // くわしい に もどすと 元どおり
   delete me.menuView;
@@ -177,7 +177,7 @@ test('えらぶ まど: 簡単 は「使う／お気に入り／やめる」だ�
   assert.equal(t.asked[0].items[1].label, '命令の一覧に出す');
 });
 
-test('お気に入りの タブの まど: 簡単 は「動かす」を 出さない（はずす は のこる）。くわしい は 前の とおり', async () => {
+test('お気に入りの タブの 窓: 簡単 は「動かす」を 出さない（外す は 残る）。詳しい は 前の とおり', async () => {
   const me = { name: 'ミオ', job: 'mage', jobs: { mage: { lv: 10, b: 0 } }, favorites: ['mera'], level: 20 };
   const pre = [{ label: '動かす', value: 'move' }];
   let t = fakeMenu(me);
@@ -190,7 +190,7 @@ test('お気に入りの タブの まど: 簡単 は「動かす」を 出さ�
   assert.deepEqual(me.favorites, ['mera']);
 });
 
-test('仲間の 呪文・技の 画面は 自分（主人公）の 設定に したがう', async () => {
+test('仲間の 呪文・技の 画面は 自分（主人公）の 設定に 従う', async () => {
   const me = { name: 'ミオ', menuView: 'simple', favorites: [] };
   const mate = { name: 'ミナ', companion: true, favorites: [] };
   const t = fakeMenu(me);
@@ -199,11 +199,11 @@ test('仲間の 呪文・技の 画面は 自分（主人公）の 設定に し
 });
 
 // ───────────── 覚えた技: 強い じゅんの 1つの 一覧 ─────────────
-test('simpleLearnOrder: ダメージ・回復の ある 技が 強い じゅん → そのほか（MPの 多い じゅん）。くわしい（弱い じゅん）と おなじ 技', async () => {
+test('simpleLearnOrder: ダメージ・回復の ある 技が 強い じゅん → そのほか（MPの 多い じゅん）。詳しい（弱い じゅん）と おなじ 技', async () => {
   const { c } = await hero('mage', 40);
   const learned = learnedAbilities(c);
   const order = simpleLearnOrder(learned);
-  assert.deepEqual([...order].sort(), [...learned].sort(), '技は へらない・ふえない');
+  assert.deepEqual([...order].sort(), [...learned].sort(), '技は へらない・増えない');
   const pows = order.map(skillStdPower);
   const n = pows.filter((p) => p > 0).length;
   assert.ok(n >= 3);
@@ -230,7 +230,7 @@ test('simpleLearnGroups: 今の職業の技（強い じゅん）→ ほかの�
   assert.ok(now.ids.length >= 3 && other.ids.length > now.ids.length, `${now.ids.length} / ${other.ids.length}`);
   assert.ok(now.ids.every((id) => ABILITIES[id].job === 'sage'), '今の 職業の 技だけ');
   assert.ok(other.ids.every((id) => ABILITIES[id].job !== 'sage'));
-  assert.deepEqual([...now.ids, ...other.ids].sort(), [...learned].sort(), '技は へらない・ふえない');
+  assert.deepEqual([...now.ids, ...other.ids].sort(), [...learned].sort(), '技は へらない・増えない');
   // それぞれの 中は 強い じゅん（simpleLearnOrder と おなじ じゅん）
   const full = simpleLearnOrder(learned);
   for (const g of groups) assert.deepEqual(g.ids, full.filter((id) => g.ids.includes(id)));
@@ -241,7 +241,7 @@ test('simpleLearnGroups: 今の職業の技（強い じゅん）→ ほかの�
   assert.deepEqual(simpleLearnGroups(['mera', 'hoimi'], null).map((g) => [g.key, g.label]), [['all', '']]);
 });
 
-test('メニューの 画面（menu.js）: 簡単 で かくす 物・のこす 物', () => {
+test('メニューの 画面（menu.js）: 簡単 で 隠す 物・残す 物', () => {
   const mn = src('js/client/ui/menu.js');
   const sk = mn.slice(mn.indexOf('  skillsView(active, who'), mn.indexOf('  sendFavOrder('));
   // 自分の キャラの 設定（仲間の 画面も おなじ）

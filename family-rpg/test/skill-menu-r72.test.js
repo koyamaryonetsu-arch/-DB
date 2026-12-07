@@ -59,7 +59,7 @@ function fakeMenu(bot, answer) {
 }
 
 // ───────────── 1. お気に入り ─────────────
-test('お気に入りの きまり: 16こ まで（第114回。前は 60こ）・かさならない・ない 技は だめ・いっぱいの ときは 覚えていない 技を さきに すてる', () => {
+test('お気に入りの 決まり: 16こ まで（第114回。前は 60こ）・重ならない・ない 技は だめ・いっぱいの ときは 覚えていない 技を さきに すてる', () => {
   assert.equal(FAV_MAX, 16);
   assert.match(FAV_FULL_TEXT, /1つの職業で16個まで/);
   assert.doesNotMatch(FAV_FULL_TEXT, /\s/, '空白なし');
@@ -96,7 +96,7 @@ test('お気に入りの きまり: 16こ まで（第114回。前は 60こ）�
   assert.equal(a.favs.length, FAV_MAX);
 });
 
-test('覚えた技の まど → ★お気に入りに入れる: サーバーにも 画面の キャラにも 入る（15こ あっても。第114回 前は 30こ）・はずせる・セーブに のこる', async () => {
+test('覚えた技の 窓 → ★お気に入りに入れる: サーバーにも 画面の キャラにも 入る（15こ あっても。第114回 前は 30こ）・外せる・セーブに 残る', async () => {
   const saved = [];
   const { world, bot, c, cid, learned } = await veteran({ load: () => ({}), save: (d) => saved.push(JSON.parse(JSON.stringify(d))) });
   // 家族の キャラ: お気に入りが いっぱいの 1つ 前（15こ）
@@ -136,7 +136,7 @@ test('覚えた技の まど → ★お気に入りに入れる: サーバーに
   assert.ok(b2.char.favorites.includes(id), '読み込んだ あとも');
 });
 
-test('お気に入りが いっぱい（16こ。第114回 前は 60こ）: まどの「★ お気に入りに入れる」は うすく・わけを 出す。サーバーも ことわって わけを 返す', async () => {
+test('お気に入りが いっぱい（16こ。第114回 前は 60こ）: 窓の「★ お気に入りに入れる」は うすく・わけを 出す。サーバーも 断って わけを 返す', async () => {
   const { world, bot, c, learned } = await veteran();
   c.favorites = learned.slice(0, FAV_MAX);
   world.sendSelf(bot.s);
@@ -165,7 +165,7 @@ test('お気に入りが いっぱい（16こ。第114回 前は 60こ）: ま�
   assert.ok(c.favorites.every((x) => learned.includes(x)));
 });
 
-test('お気に入りを かえる 所（覚えた技・回復・回復以外・お気に入り・戦い）: どこも サーバーの 返事を まってから つくりなおす・いっぱいは ことわる', () => {
+test('お気に入りを かえる 所（覚えた技・回復・回復以外・お気に入り・戦い）: どこも サーバーの 返事を まってから つくりなおす・いっぱいは 断る', () => {
   const mn = src('js/client/ui/menu.js');
   const sk = mn.slice(mn.indexOf('  skillsView(active, who'), mn.indexOf('  sendFavOrder('));
   // まえは「おくって 200ミリ秒 あとに つくりなおす」（返事を またない）
@@ -194,7 +194,7 @@ test('覚えた技: 見方・呪文／特技・種類（職業）の タブは �
   assert.match(learnedPart, /head\.classList\.add\('lv-head'\)/);
   assert.match(learnedPart, /head\.append\(el\('div', \{ class: 'lv-bar' \}/);
   assert.match(learnedPart, /head\.append\(subBar\)/);
-  assert.doesNotMatch(learnedPart, /box\.append\(el\('div', \{ class: 'lv-bar' \}/, 'まえは わくと いっしょに スクロールして 見えなくなった');
+  assert.doesNotMatch(learnedPart, /box\.append\(el\('div', \{ class: 'lv-bar' \}/, 'まえは わくと 一緒に スクロールして 見えなくなった');
   assert.doesNotMatch(learnedPart, /box\.append\(subBar\)/);
   assert.match(learnedPart, /this\.stickInfo\(box, info\)/);
   // お気に入り（つかんでいない とき）も せつめいが 下に はりつく

@@ -74,7 +74,7 @@ const BREED_ONLY = NEW.filter((sp) => MONSTERS_R23[sp].breedOnly);
 // ボス級（第35回 monsters-boss.js）は べつ（test/breed-r35.test.js）
 const OLD_FRIENDS = Object.keys(MONSTER_FRIENDS).filter((sp) => !NEW.includes(sp) && MONSTER_FRIENDS[sp].rank !== 'SS');
 
-test('あたらしい 仲間モンスター: 27しゅ（やせい 11・配合だけ 16）。図鑑の 魔物は 109 → 136', () => {
+test('新しい 仲間モンスター: 27しゅ（やせい 11・配合だけ 16）。図鑑の 魔物は 109 → 136', () => {
   assert.equal(NEW.length, 27);
   assert.equal(WILD.length, 11);
   assert.equal(BREED_ONLY.length, 16);
@@ -93,7 +93,7 @@ test('あたらしい 仲間モンスター: 27しゅ（やせい 11・配合だ
   assert.ok(Math.min(...lvs) <= 3 && Math.max(...lvs) >= 36);
 });
 
-test('あたらしい 仲間モンスター: データ（強さ・技・属性・説明・仲間の 育ちかた・装備）', () => {
+test('新しい 仲間モンスター: データ（強さ・技・属性・説明・仲間の 育ちかた・装備）', () => {
   const ELEM = ['fire', 'ice', 'water', 'wind', 'blast', 'bolt', 'light', 'dark', 'void', 'sleep', 'poison', 'confuse', 'blind', 'silence', 'paralyze', 'debuff'];
   for (const sp of NEW) {
     const m = MONSTERS[sp];
@@ -124,7 +124,7 @@ test('あたらしい 仲間モンスター: データ（強さ・技・属性�
   }
 });
 
-test('あたらしい 仲間モンスター: 仲間の 強さは いままでの はんい（強すぎない）。配合だけの 上の 魔物は ふつうより 強い', () => {
+test('新しい 仲間モンスター: 仲間の 強さは いままでの はんい（強すぎない）。配合だけの 上の 魔物は 普通より 強い', () => {
   for (const lv of [20, 40]) {
     const st = (sp) => computeStats(newMonsterCompanion({ id: 'x', species: sp, level: lv }));
     const others = OLD_FRIENDS.map(st);
@@ -134,14 +134,14 @@ test('あたらしい 仲間モンスター: 仲間の 強さは いままでの
     for (const sp of NEW) {
       const s = st(sp);
       // 第43回 A: ランクの 強さ（RANK_MULT。F 1.00〜S 1.12）の ぶん ゆるめる
-      for (const k of ['maxHp', 'maxMp', 'atk', 'dfn', 'agi', 'mag', 'heal']) assert.ok(s[k] <= maxOf(k) * 1.06 * 1.12, `Lv${lv} ${sp}: ${k} ${s[k]}（いままでの いちばん ${maxOf(k)}）`);
+      for (const k of ['maxHp', 'maxMp', 'atk', 'dfn', 'agi', 'mag', 'heal']) assert.ok(s[k] <= maxOf(k) * 1.06 * 1.12, `Lv${lv} ${sp}: ${k} ${s[k]}（いままでの 一番 ${maxOf(k)}）`);
     }
     // きまった 組み合わせだけの 魔物（いちばん 上の ランク）は ふつうより 強い
     for (const sp of BREED_ONLY.filter((x) => MONSTER_FRIENDS[x].recipeOnly)) assert.ok(score(st(sp)) > median, `Lv${lv} ${sp}`);
   }
 });
 
-test('あたらしい 仲間モンスター: 技（monsters-r23.js）', () => {
+test('新しい 仲間モンスター: 技（monsters-r23.js）', () => {
   const anims = new Set(Object.entries(ABILITIES).filter(([id]) => !R23_ABILITIES[id]).map(([, a]) => a.anim));
   const used = new Set(NEW.flatMap((sp) => [...MONSTERS[sp].actions.map((a) => a.id), ...MONSTER_FRIENDS[sp].learn.map(([, id]) => id)]));
   for (const [id, a] of Object.entries(R23_ABILITIES)) {
@@ -153,7 +153,7 @@ test('あたらしい 仲間モンスター: 技（monsters-r23.js）', () => {
   }
 });
 
-test('あたらしい 仲間モンスター: 落とす物（loot.js の きまり）。配合だけの 魔物は 落とさない', () => {
+test('新しい 仲間モンスター: 落とす物（loot.js の 決まり）。配合だけの 魔物は 落とさない', () => {
   for (const sp of WILD) {
     const list = monsterDrops(sp);
     const common = list.find((d) => d.kind === 'common'), rare = list.find((d) => d.kind === 'rare'), mat = list.find((d) => d.kind === 'mat');
@@ -168,7 +168,7 @@ test('あたらしい 仲間モンスター: 落とす物（loot.js の きま�
   for (const sp of BREED_ONLY) assert.deepEqual(monsterDrops(sp), [], sp);
 });
 
-test('あたらしい 仲間モンスター: やせいの 魔物は 第1章〜第4章の 出現表に すこしだけ 出る（先頭なので フィールドで その すがた）', () => {
+test('新しい 仲間モンスター: やせいの 魔物は 第1章〜第4章の 出現表に 少しだけ 出る（先頭なので フィールドで その 姿）', () => {
   const where = (sp) => Object.entries(ENCOUNTER_TABLES).filter(([, list]) => list.some((e) => e.group.some(([x]) => x === sp)));
   for (const sp of WILD) {
     const zones = where(sp);
@@ -194,7 +194,7 @@ test('あたらしい 仲間モンスター: やせいの 魔物は 第1章〜�
   for (const night of Object.values(NIGHT_ZONES)) for (const e of ENCOUNTER_TABLES[night] || []) for (const [x] of e.group) assert.ok(!NEW.includes(x), `${night}: ${x}`);
 });
 
-test('あたらしい 仲間モンスター: 画面の 文字（漢字の きまり・スペース）。kanji-check の 対象に 入っている', () => {
+test('新しい 仲間モンスター: 画面の 文字（漢字の 決まり・スペース）。kanji-check の 対象に 入っている', () => {
   const files = gameFiles().map((f) => f.replace(/\\/g, '/'));
   for (const f of ['public/js/shared/data/monsters-r23.js', 'public/js/client/render/r23-art.js']) {
     assert.ok(files.some((x) => x.endsWith(f)), `${f} は gameFiles に ある`);
@@ -231,7 +231,7 @@ function outside(pts, w, h, extra = 0.6) {
 }
 const lower = (a) => new Set(a.map((c) => c.toLowerCase()));
 
-test('あたらしい 仲間モンスターの え: 27しゅ 全部 ある（addR23Art だけでも そろう）。大きさ・パレット', () => {
+test('新しい 仲間モンスターの え: 27しゅ 全部 ある（addR23Art だけでも そろう）。大きさ・パレット', () => {
   const art = {};
   addR23Art(art);
   assert.deepEqual(Object.keys(art).sort(), [...NEW].sort());
@@ -250,7 +250,7 @@ test('あたらしい 仲間モンスターの え: 27しゅ 全部 ある（add
   for (const s of S) for (const l of L) assert.ok(area(s) < area(l), `${s} < ${l}`);
 });
 
-test('あたらしい 仲間モンスターの え: 2コマ とも、たたかい・フィールド・ついてくる 仲間の 大きさで かける（いろは パレットの なか・はみださない・コマで うごく）', () => {
+test('新しい 仲間モンスターの え: 2コマ とも、戦い・フィールド・ついてくる 仲間の 大きさで かける（いろは パレットの なか・はみださない・コマで うごく）', () => {
   for (const sp of NEW) {
     const d = MONSTER_ART[sp];
     const pal = lower(d.pal);
@@ -274,14 +274,14 @@ test('あたらしい 仲間モンスターの え: 2コマ とも、たたか�
     d.draw(b.g, 1);
     assert.notDeepEqual(a.pts, b.pts, `${sp}: コマで うごく`);
     const used = lower([...a.colors, ...b.colors]);
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${sp}: つかわない いろ`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${sp}: 使わない いろ`);
   }
 });
 
 // ───── 配合 ─────
 const lv = (species, level = 20, plus = 0) => ({ species, level, plus });
 
-test('配合: いままでの 組み合わせは かわらない（図鑑を わたさない ときは みんな 見たことがない）', () => {
+test('配合: いままでの 組み合わせは 変わらない（図鑑を 渡さない ときは みんな 見たことがない）', () => {
   assert.equal(breedResult('pururin', 'skeleton', MONSTERS), 'pururin_knight');
   assert.equal(breedResult('rockman', 'armor_crab', MONSTERS), 'golem');
   assert.equal(breedResult('pururin', 'ice_pururin', MONSTERS), 'king_pururin');
@@ -293,7 +293,7 @@ test('配合: いままでの 組み合わせは かわらない（図鑑を わ
   assert.equal(breedResult('chibi_dragon', 'sea_serpent', MONSTERS), 'great_dragon');
 });
 
-test('配合: 特殊配合（きまった 組み合わせ）は どちらが 1ぴきめでも、図鑑に かかわらず おすすめ（一番 上）が その 子', () => {
+test('配合: 特殊配合（決まった 組み合わせ）は どちらが 1ぴきめでも、図鑑に か変わらず おすすめ（一番 上）が その 子', () => {
   const all = (sp) => 2;
   for (const r of RECIPES_R23) {
     const pick = (spec) => (typeof spec === 'string' ? spec : Object.keys(MONSTER_FRIENDS).find((sp) => MONSTERS[sp].race === spec.race && !MONSTER_FRIENDS[sp].breedOnly && sp !== r.a));
@@ -343,7 +343,7 @@ test('配合: 系統配合は 両方の 親の 系統。親を 育てるほど 1
   const low = breedCandidates(lv('wolf', 10), lv('frog', 10), MONSTERS);
   const high = breedCandidates(lv('wolf', 40), lv('frog', 40), MONSTERS);
   for (const sp of [...low.list, ...high.list]) assert.equal(MONSTERS[sp].race, 'beast', sp);
-  assert.ok(high.list.length > low.list.length, '強い 親ほど 候補が ふえる');
+  assert.ok(high.list.length > low.list.length, '強い 親ほど 候補が 増える');
   assert.ok(Math.max(...high.list.map((sp) => rankIdx(sp, MONSTERS))) > Math.max(...low.list.map((sp) => rankIdx(sp, MONSTERS))));
   assert.equal(rankUpNeed(1), 28);
   // 子の ランクは 高いほうの 親と 同じか 1つ上（第53回 C: 1つ下も えらべる。おすすめには ならない）
@@ -368,14 +368,14 @@ test('配合: 見たことが ない 子は 目印。おすすめは 一番 強�
   const c = { bestiary: { [list[0]]: { seen: 3 } }, kills: { [list[1]]: 2 } };
   const o = breedOutcome(A, B, MONSTERS, c);
   // 第53回 B: 同じ ランクの 中では まだ 見ていない 子が おすすめ（ランクは 下がらない）
-  assert.ok(o.unseen && o.child !== list[0] && o.child !== list[1], '見たことが ある 子は うしろへ');
+  assert.ok(o.unseen && o.child !== list[0] && o.child !== list[1], '見たことが ある 子は 後ろへ');
   assert.equal(rankIdx(o.child, MONSTERS), rankIdx(list[0], MONSTERS));
   assert.ok(o.firstFriend && o.unseenCount === list.length - 2);
   // 子を えらぶ（pick）
   const p = breedOutcome(A, B, MONSTERS, c, list[3]);
   assert.equal(p.child, list[3]);
   assert.ok(p.ok);
-  assert.ok(!breedOutcome(A, B, MONSTERS, c, 'kirakira').ok, '候補に ない 子は えらべない');
+  assert.ok(!breedOutcome(A, B, MONSTERS, c, 'kirakira').ok, '候補に ない 子は 選べない');
   // bestiaryKnow: 図鑑と おなじ 数えかた
   const k = bestiaryKnow({ bestiary: { a: { seen: 1 }, b: { friend: 1 }, c: { bred: 1 }, d: { el_fire: 1 } }, kills: { e: 1 } });
   assert.deepEqual(['a', 'b', 'c', 'd', 'e', 'f'].map(k), [1, 2, 2, 0, 1, 0]);
@@ -394,7 +394,7 @@ async function solo(seed = 77) {
 }
 const lastRes = (bot) => bot.msgs.filter((m) => m.t === 'svcRes').pop();
 
-test('配合: 酒場の みほん（クライアントで 計算）・サーバーの よこく・本当に 生まれる 子が いつも おなじ。えらんだ 子が 生まれる', { timeout: 60000 }, async () => {
+test('配合: 酒場の みほん（クライアントで 計算）・サーバーの よこく・本当に 生まれる 子が いつも おなじ。選んだ 子が 生まれる', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(77);
   const born = [];
   const pairs = [['wolf', 'frog', 0], ['wolf', 'frog', 2], ['frog', 'wolf', 2], ['pururin', 'ice_pururin', 0], ['pururin', 'ice_pururin', 1], ['skeleton', 'goblin', 0],
@@ -411,7 +411,7 @@ test('配合: 酒場の みほん（クライアントで 計算）・サーバ�
     const pick = o0.list[Math.min(n, o0.list.length - 1)];
     const o = breedOutcome(ea, eb, MONSTERS, bot.char, pick);
     // どちらを 1ぴきめに しても 同じ
-    assert.deepEqual(breedOutcome(eb, ea, MONSTERS, bot.char).list, o0.list, `${x}＋${y}: 順番で かわらない`);
+    assert.deepEqual(breedOutcome(eb, ea, MONSTERS, bot.char).list, o0.list, `${x}＋${y}: 順番で 変わらない`);
     // サーバーの よこく
     const pv = breedPreview(c, a.key, b.key, pick);
     assert.ok(pv.ok, pv.reason);
@@ -426,7 +426,7 @@ test('配合: 酒場の みほん（クライアントで 計算）・サーバ�
     assert.ok(r.ok, r.text);
     assert.equal(c.companions.length, before - 1);
     const kid = c.companions[c.companions.length - 1];
-    assert.equal(kid.species, pick, `${x}＋${y}: えらんだ 子`);
+    assert.equal(kid.species, pick, `${x}＋${y}: 選んだ 子`);
     assert.deepEqual(kid.char.lineage.p, [x, y]);
     if (o.unseen) assert.match(r.text, /図鑑にのった/);
     born.push(kid.species);
@@ -443,7 +443,7 @@ test('配合: 酒場の みほん（クライアントで 計算）・サーバ�
   assert.ok(!lastRes(bot).ok);
 });
 
-test('配合: 生まれた あたらしい 魔物は 技を 覚え、たたかえる（レベル1から）', () => {
+test('配合: 生まれた 新しい 魔物は 技を 覚え、戦える（レベル1から）', () => {
   for (const sp of NEW) {
     for (const L of [1, 15, 35]) {
       const m = newMonsterCompanion({ id: 'x', species: sp, level: L });
@@ -454,7 +454,7 @@ test('配合: 生まれた あたらしい 魔物は 技を 覚え、たたか�
   }
 });
 
-test('図鑑: あたらしい 魔物も のる（ふつうの 魔物は 強さじゅん → 配合だけの 魔物 → ボス）。酒場の うわさ', () => {
+test('図鑑: 新しい 魔物も のる（普通の 魔物は 強さじゅん → 配合だけの 魔物 → ボス）。酒場の うわさ', () => {
   const order = bestiaryOrder(MONSTERS);
   assert.equal(order.length, Object.keys(MONSTERS).length);
   assert.equal(new Set(order).size, order.length);
@@ -482,7 +482,7 @@ test('図鑑: あたらしい 魔物も のる（ふつうの 魔物は 強さ�
   assert.equal(recipeHint('donguri', MONSTERS), '植物系 ＋ 物質系');
 });
 
-test('セーブ: むかしの セーブも 読める。あたらしい 魔物の 仲間は セーブ・引っ越しコードで のこる。前の 版で しまわれた 仲間も もどる', async () => {
+test('セーブ: 昔の セーブも 読める。新しい 魔物の 仲間は セーブ・引っ越しコードで 残る。前の 版で しまわれた 仲間も もどる', async () => {
   // むかしの セーブ（あたらしい 魔物を 知らない）
   const old = {
     characters: {
@@ -514,7 +514,7 @@ test('セーブ: むかしの セーブも 読める。あたらしい 魔物の
   assert.ok(upgradeSave({ version: 4, characters: { [me.id]: r.char } }).data.characters[me.id].companions.length === 3);
 });
 
-test('仲間に なる: あたらしい やせいの 魔物を たおすと 仲間に なりたがる（配合だけの 魔物は ならない）', async () => {
+test('仲間に なる: 新しい やせいの 魔物を 倒すと 仲間に なりたがる（配合だけの 魔物は ならない）', async () => {
   const { rollBefriend } = await import('../public/js/shared/world/party.js');
   const { world, bot, c } = await solo(5);
   const got = new Set();

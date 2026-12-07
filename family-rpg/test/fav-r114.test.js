@@ -87,7 +87,7 @@ test('上の 技を 覚えた: お気に入りの 下の 技を 同じ 場所で
   assert.equal(favLearned(m, ['merami']), false);
 });
 
-test('職業レベルが 上がって 覚えた 時（gainJobBattles）: メラ → メラミ。下の 技は ほかの技の 一覧に のこる', () => {
+test('職業レベルが 上がって 覚えた 時（gainJobBattles）: メラ → メラミ。下の 技は ほかの技の 一覧に 残る', () => {
   const c = charWith('mage', { mage: 5 }, ['mera', 'hoimi']);
   assert.ok(!learnedAbilities(c).includes('merami'));
   const ups = gainJobBattles(c, jobBattlesForLevel(6, 0) - c.jobs.mage.b);
@@ -95,7 +95,7 @@ test('職業レベルが 上がって 覚えた 時（gainJobBattles）: メラ 
   assert.deepEqual(c.favorites, ['merami', 'hoimi']);
   assert.ok(learnedAbilities(c).includes('mera'), '覚えた 技からは 消えない');
   const tabs = skillTabs(learnedAbilities(c), { abs: (id) => ABILITIES[id], job: 'mage', favs: c.favorites });
-  assert.ok(tabs.find((t) => t.id === 'one').ids.includes('mera'), 'ほかの技の タブに のこる');
+  assert.ok(tabs.find((t) => t.id === 'one').ids.includes('mera'), 'ほかの技の タブに 残る');
 });
 
 test('ひらめいた 時も 入れ替える（world/battles.js・world/wagon.js）', () => {
@@ -106,7 +106,7 @@ test('ひらめいた 時も 入れ替える（world/battles.js・world/wagon.js
 });
 
 // ───────────── 4. 転職と おすすめ ─────────────
-test('転職: その 職業の セットに 切り替わる・はじめての 職業は おすすめ・もどると 前の セット', () => {
+test('転職: その 職業の セットに 切り替わる・初めての 職業は おすすめ・もどると 前の セット', () => {
   const c = charWith('mage', { mage: 10, priest: 10, warrior: 10, monk: 10 }, ['mera', 'hoimi', 'io']);
   assert.equal(changeJob(c, 'sage').ok, true);
   assert.deepEqual(c.favSets, { mage: ['mera', 'hoimi', 'io'] }, '前の 職業の セットは しまう');
@@ -211,7 +211,7 @@ function oldSave() {
   };
 }
 
-test('前の セーブ: お気に入りは 今の 職業の セット（16こを こえたら 前から 16こ）。何回 読んでも 同じ', () => {
+test('前の セーブ: お気に入りは 今の 職業の セット（16こを 越えたら 前から 16こ）。何回 読んでも 同じ', () => {
   const { data } = upgradeSave(oldSave());
   const c = data.characters.c_old;
   assert.deepEqual(c.favorites, OLD20.slice(0, 16), '知らない 技は のぞいて 前から 16こ');
@@ -225,7 +225,7 @@ test('前の セーブ: お気に入りは 今の 職業の セット（16こを
   const e = { job: 'mage', favSets: 'x' };
   favRepair(e);
   assert.equal(e.favSets, undefined);
-  assert.equal(e.favorites, undefined, 'ない 時は 足さない（引っ越しの 文字を ふやさない）');
+  assert.equal(e.favorites, undefined, 'ない 時は 足さない（引っ越しの 文字を 増やさない）');
 });
 
 test('前の セーブ（サーバー: server/storage.js の FileStorage）', async () => {
@@ -256,7 +256,7 @@ test('前の セーブ（一人モード: client/offline.js）', () => {
 });
 
 // ───────────── 6. 戦いの 技えらび ─────────────
-test('戦いの 技えらび: はじめは お気に入り・ほかの技は 2まいめ（前に 見た タブ）', () => {
+test('戦いの 技選び: 初めは お気に入り・ほかの技は 2まいめ（前に 見た タブ）', () => {
   const ids = ['hoimi', 'mera', 'io', 'merami', 'sukuruto', 'zao'];
   const tabs = skillTabs(ids, { abs: (id) => ABILITIES[id], job: 'mage', favs: ['io'] });
   assert.equal(battleStartTab(tabs, 'heal'), 'fav', '前に 見た タブが あっても まず お気に入り');
@@ -269,10 +269,10 @@ test('戦いの 技えらび: はじめは お気に入り・ほかの技は 2�
   assert.equal(OTHER_PAGE_LABEL, 'ほかの技');
 });
 
-test('戦いの 技えらびの 画面（client/battle.js）: 札・L・R・タップ・相手を えらぶ 所から もどる', () => {
+test('戦いの 技選びの 画面（client/battle.js）: 札・L・R・タップ・相手を 選ぶ 所から もどる', () => {
   const b = src('js/client/battle.js');
   const menu = b.slice(b.indexOf('  abilityMenu(ids, page'), b.indexOf('  // 第35回: まえに 見た タブ'));
-  assert.match(menu, /battleStartTab\(tabs, this\.lastTab\(a, page\)\)/, 'はじめは お気に入り');
+  assert.match(menu, /battleStartTab\(tabs, this\.lastTab\(a, page\)\)/, '初めは お気に入り');
   assert.match(menu, /text: t\.id === 'fav' \? \(cur\.id === 'fav' \? '★お気に入り' : t\.label\) : t\.label/);
   assert.match(menu, /text: `\$\{OTHER_PAGE_LABEL\} ▶`/, 'お気に入りの 時は「ほかの技 ▶」');
   assert.match(menu, /go\(otherStartTab\(tabs, this\.lastTab\(a, page\)\)\)/);
@@ -289,7 +289,7 @@ test('戦いの 技えらびの 画面（client/battle.js）: 札・L・R・タ�
   assert.match(menu, /const back = \(\) => this\.abilityMenu\(ids, page, \{ value: it\.value, tab: cur\.id \}\);/);
   // 第106回の ボタンの 表（戦いの 技えらびの 行）は かえて いない
   const pad = fs.readFileSync(new URL('../docs/plan-r106-pad.md', import.meta.url), 'utf8');
-  assert.match(pad, /\| 呪文・特技（技えらび） \| 種類のタブ（今までどおり） \|/);
+  assert.match(pad, /\| 呪文・特技（技選び） \| 種類のタブ（今までどおり） \|/);
 });
 
 test('メニューの お気に入り: 職業の 名前と 数（16個）・新しい 文', () => {
@@ -299,7 +299,7 @@ test('メニューの お気に入り: 職業の 名前と 数（16個）・新�
   assert.match(fav, /` \$\{favs\.length\}\/\$\{FAV_MAX\}個`/);
   assert.match(fav, /転職すると、その職業のお気に入りになる。/);
   assert.match(m, /★ お気に入りに入れる（\$\{FAV_MAX\}個でいっぱい）/);
-  for (const t of ['転職すると、その職業のお気に入りになる。', '戦いで呪文・特技を開くと、はじめにこの並びで出る（呪文と特技に分かれる）。', '戦いで呪文・特技を開くと、はじめにこの順で出る。', 'ほかの技', '★お気に入り']) {
+  for (const t of ['転職すると、その職業のお気に入りになる。', '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と特技に分かれる）。', '戦いで呪文・特技を開くと、初めにこの順で出る。', 'ほかの技', '★お気に入り']) {
     assert.deepEqual(checkText(t).filter((p) => p.kind !== 'kana'), [], t);
   }
 });

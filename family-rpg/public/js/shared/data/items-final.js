@@ -15,7 +15,7 @@ export const ITEMS_FINAL = {
   // ── ノクト（本気）──
   // かならず 落とす（1人 1つ。loot.js の drops.boss）。主人公と ノクト、2つの 紋章の 形
   nocto2_twin_charm: {
-    ...C(10, 3), unique: true, name: 'ふたつの紋章のお守り', bonus: { hp: 44, str: 12, mag: 12, agi: 10 }, resist: { dark: 0.6, confuse: 0.5 },
+    ...C(10, 3), unique: true, name: '二つの紋章のお守り', bonus: { hp: 44, str: 12, mag: 12, agi: 10 }, resist: { dark: 0.6, confuse: 0.5 },
     desc: '2つの紋章が、よりそうような形のお守り。本気のノクトとの戦いのあとに見つけた。だれでも装備でき、HP・力・魔力・素早さが上がり、闇と混乱に強い。',
   },
   // ちなんだ 品（src: 'boss'。bossRareOf で かならず。ボスの 品の きまり: レア度 2・とくせい 1つ〈闇に 強い〉）
@@ -27,11 +27,11 @@ export const ITEMS_FINAL = {
   // ── 魔王ソリトゥス（いちばん 強い ★5）──
   solitus_bond_star: {
     ...C(10, 3), unique: true, name: 'きずなの星', bonus: { hp: 70, str: 14, def: 14, mag: 14, agi: 12, heal: 10 }, resist: { dark: 0.5, light: 0.7, confuse: 0.5, sleep: 0.6 },
-    desc: '魔王ソリトゥスが光になって消えたあとに、のこっていた小さな星。つないだ手のように、あたたかい。だれでも装備でき、すべての力が大きく上がる。',
+    desc: '魔王ソリトゥスが光になって消えたあとに、残っていた小さな星。つないだ手のように、暖かい。だれでも装備でき、全ての力が大きく上がる。',
   },
   solitus_dawn_sword: {
     ...W('sword', 10, 5, 1.3), src: 'final', name: '夜明けの星の剣', bonus: { str: 14, agi: 8, mag: 8 }, crit: 0.05, resist: { dark: 0.6, light: 0.8 },
-    desc: '終わらない夜のあとに、一番最初にのぼった星の光でできた剣。会心が出やすく、闇と光に強い。',
+    desc: '終わらない夜のあとに、一番最初に登った星の光でできた剣。会心が出やすく、闇と光に強い。',
   },
 };
 for (const it of Object.values(ITEMS_FINAL)) {

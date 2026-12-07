@@ -52,7 +52,7 @@ const gearConf = (m) => confOf(m)?.gear || null;
 // ───────────── はじめ（battle.js の constructor）─────────────
 const INTRO = {
   sand: ['サンドクロックの体の中で、砂がさらさらと落ち始めた…！', '（砂が落ちきると、何かが起こりそうだ…！）'],
-  gear: ['ギアドンのむねの大歯車が、ギリギリと回っている…！', '（あの歯車、雷に弱そうだ…）'],
+  gear: ['ギアドンの胸の大歯車が、ギリギリと回っている…！', '（あの歯車、雷に弱そうだ…）'],
 };
 export function setupCh6(b) {
   const kinds = new Set();
@@ -98,7 +98,7 @@ export function ch6TurnStart(b, c, ev, cmd = null) {
       c.sand.lv--;
       const { lv, max } = c.sand;
       ev.lines.push(lv > 0 ? `${c.name}の砂が、さらさらと落ちていく…（砂${lv}/${max}）` : `${c.name}の砂が、落ちきった…！（砂0/${max}）`);
-      if (lv === 1) ev.lines.push('（あと1つで、砂が落ちきる…！氷でこおらせれば、もどせるかも…！）');
+      if (lv === 1) ev.lines.push('（あと1つで、砂が落ちきる…！氷で凍らせれば、もどせるかも…！）');
       ev.scSand = { id: c.id, lv, max };
     }
     // 砂が 落ちきった: この 番は かならず 前ぶれ（ai.js の decideMonster が telegraph を 出す。動けない 番は 次の 番に）
@@ -178,7 +178,7 @@ function rewind(b, c, ev) {
   const heal = Math.max(0, Math.min(c.maxHp, rec) - c.hp);
   c.hp += heal;
   c.debuffs = {};
-  ev.lines.push(heal > 0 ? `時がまきもどって、${c.name}のキズが${heal}もとにもどった！` : `時がまきもどった！…しかし、${c.name}のキズは、ふえていなかった。`);
+  ev.lines.push(heal > 0 ? `時がまきもどって、${c.name}のキズが${heal}もとにもどった！` : `時がまきもどった！…しかし、${c.name}のキズは、増えていなかった。`);
   (ev.results = ev.results || []).push({ id: c.id, heal });
   ev.gdRewind = { id: c.id, heal };
   ev.warn = true;
@@ -196,12 +196,12 @@ export function ch6Damage(b, c, t, dmg, info, ev) {
     if (t.telegraph === FALL) {
       t.telegraph = null;
       t.sand.lv = Math.max(t.sand.lv, Math.min(t.sand.max, sc.stopTo ?? 2));
-      post.push('こおった砂が、ガラスの首につまった！', `大砂流は、止まった！（砂${t.sand.lv}/${t.sand.max}）`);
+      post.push('凍った砂が、ガラスの首につまった！', `大砂流は、止まった！（砂${t.sand.lv}/${t.sand.max}）`);
       ev.scStop = t.id;
     } else if (t.sand.lv < t.sand.max && (sc.ice ?? 1) > 0) {
       // ice: 0 … 氷で もどらない（ゼンマイ。前ぶれの 間に 当てて 止める だけ）
       t.sand.lv = Math.min(t.sand.max, t.sand.lv + (sc.ice ?? 1));
-      post.push(`氷で砂がこおって、上にもどった！（砂${t.sand.lv}/${t.sand.max}）`);
+      post.push(`氷で砂が凍って、上にもどった！（砂${t.sand.lv}/${t.sand.max}）`);
       ev.scBack = { id: t.id, lv: t.sand.lv };
     }
     ev.upd.push(t);
@@ -222,7 +222,7 @@ export function ch6Damage(b, c, t, dmg, info, ev) {
       t.ready = false;
       t.atb = 0;
       t.debuffs.def = { mult: gc.cut ?? 0.75, lv: 1, left: BUFF_ACTS };
-      post.push('雷で、むねの大歯車がショートした！', '大歯車がくだけて、まきもどしは止まった！', `${t.name}は、ぐらりとよろめいた！（守りが下がった）`);
+      post.push('雷で、胸の大歯車がショートした！', '大歯車がくだけて、まきもどしは止まった！', `${t.name}は、ぐらりとよろめいた！（守りが下がった）`);
       ev.gdBreak = t.id;
     } else {
       post.push(`雷で、大歯車に火花がちった！（あと${need - t.gear.hits}回）`);

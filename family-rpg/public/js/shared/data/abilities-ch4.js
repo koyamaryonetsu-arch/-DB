@@ -43,13 +43,13 @@ export const CH4_ABILITIES = {
   },
   m_root_drain: {
     name: '根っこで吸う', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'drainHp', mult: 0.9 }, cast: '{a}は根っこをのばして、{t}の力を吸い取った！', anim: 'hit',
+    effect: { type: 'drainHp', mult: 0.9 }, cast: '{a}は根っこを伸ばして、{t}の力を吸い取った！', anim: 'hit',
     desc: '根っこで敵の力を吸い取って、自分のHPを回復する。',
   },
   // ── 夜の 砂ばく ──
   m_moon_beam: {
     name: '月の光線', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'dark', base: [40, 52], thr: 99 }, cast: '{a}は青白い月の光を、あびせてきた！', anim: 'dark1',
+    effect: { type: 'magic', element: 'dark', base: [40, 52], thr: 99 }, cast: '{a}は青白い月の光を、浴びせてきた！', anim: 'dark1',
     desc: '冷たい月の光で、敵みんなに闇のダメージ。',
   },
   m_soul_sip: {
@@ -71,7 +71,7 @@ export const CH4_ABILITIES = {
   m_claw_guard: {
     name: '反撃の構え', kind: 'monster', target: 'self',
     effect: { type: 'stance', stance: 'counter', mult: 1.1 }, cast: '{a}は、はさみをかまえた！', anim: 'guard',
-    desc: 'はさみをかまえて、反撃の構え。次の番まで、物理で攻撃してきた相手に反撃する。',
+    desc: 'はさみを構えて、反撃の構え。次の番まで、物理で攻撃してきた相手に反撃する。',
   },
   m_poison_tail: {
     name: '毒のしっぽ', kind: 'monster', mp: 3, target: 'enemies',
@@ -81,12 +81,12 @@ export const CH4_ABILITIES = {
   // ── かれた地下水路 ──
   m_tongue_sip: {
     name: '長い舌', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'drainMp', amount: [10, 16] }, cast: '{a}は長い舌をのばして、{t}をぺろりとなめた！', anim: 'hit',
+    effect: { type: 'drainMp', amount: [10, 16] }, cast: '{a}は長い舌を伸ばして、{t}をぺろりとなめた！', anim: 'hit',
     desc: '長い舌でなめて、MPを吸い取る。',
   },
   m_frog_jump: {
     name: 'とびかかる', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.35, acc: 0.9 }, cast: '{a}は高く飛び上がって、{t}にとびかかった！', anim: 'tackle',
+    effect: { type: 'phys', mult: 1.35, acc: 0.9 }, cast: '{a}は高く飛び上がって、{t}に飛びかかった！', anim: 'tackle',
     desc: '高く飛び上がって、体当たりする。',
   },
   m_dry_croak: {
@@ -107,7 +107,7 @@ export const CH4_ABILITIES = {
   },
   m_pot_suck: {
     name: 'MPをすいこむ', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'drainMp', amount: [16, 24] }, cast: '{a}は、つぼの口から、{t}の力をすいこんだ！', anim: 'dark1',
+    effect: { type: 'drainMp', amount: [16, 24] }, cast: '{a}は、つぼの口から、{t}の力を吸い込んだ！', anim: 'dark1',
     desc: 'つぼの口から、MPをすいこむ。',
   },
   m_pot_spin: {
@@ -122,18 +122,18 @@ export const CH4_ABILITIES = {
   },
   m_golem_windup: {
     name: 'ふりかぶる', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_golem_slam' }, cast: '{a}は、岩のうでを大きくふりかぶった！', anim: 'charge',
-    desc: '岩のうでを大きくふりかぶる。次の番に、大ぶりの一撃。',
+    effect: { type: 'telegraph', next: 'm_golem_slam' }, cast: '{a}は、岩の腕を大きくふりかぶった！', anim: 'charge',
+    desc: '岩の腕を大きくふりかぶる。次の番に、大ぶりの一撃。',
   },
   m_golem_slam: {
     name: '大ぶり', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 2.1, acc: 0.85 }, cast: '{a}は、岩のうでを{t}にふり下ろした！', anim: 'tackle',
-    desc: '岩のうでをふり下ろす、大ぶりの一撃。防御で受けよう。',
+    effect: { type: 'phys', mult: 2.1, acc: 0.85 }, cast: '{a}は、岩の腕を{t}にふり下ろした！', anim: 'tackle',
+    desc: '岩の腕をふり下ろす、大ぶりの一撃。防御で受けよう。',
   },
   m_golem_harden: {
     name: 'かたくなる', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3, dur: 25 }, cast: '{a}の体の砂岩が、ぎゅっとかたまった！', anim: 'buff',
-    desc: '体をかためて、守りを上げる。',
+    effect: { type: 'buff', stat: 'def', mult: 1.3, dur: 25 }, cast: '{a}の体の砂岩が、ぎゅっと固まった！', anim: 'buff',
+    desc: '体を固めて、守りを上げる。',
   },
   m_genie_flame: {
     name: '魔人の炎', kind: 'monster', mp: 8, target: 'enemies',
@@ -142,7 +142,7 @@ export const CH4_ABILITIES = {
   },
   m_genie_blaze: {
     name: '魔人の火の玉', kind: 'monster', mp: 6, target: 'enemy',
-    effect: { type: 'magic', element: 'fire', base: [70, 86], thr: 99 }, cast: '{a}は、大きな火の玉を{t}になげつけた！', anim: 'fire1',
+    effect: { type: 'magic', element: 'fire', base: [70, 86], thr: 99 }, cast: '{a}は、大きな火の玉を{t}に投げつけた！', anim: 'fire1',
     desc: '大きな火の玉で、1人に炎のダメージ。',
   },
   m_genie_smoke: {
@@ -163,26 +163,26 @@ export const CH4_ABILITIES = {
   },
   m_anku_curse_charge: {
     name: '王の呪いの前触れ', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_anku_curse' }, cast: '{a}の目が、あやしく光り始めた…！\nまわりに、黒いもやがうずをまいている…！', anim: 'charge',
-    desc: '次の番に「王の呪い」。毒消し草や、毒をふせぐ物で、そなえよう。',
+    effect: { type: 'telegraph', next: 'm_anku_curse' }, cast: '{a}の目が、あやしく光り始めた…！\n周りに、黒いもやがうずをまいている…！', anim: 'charge',
+    desc: '次の番に「王の呪い」。毒消し草や、毒を防ぐ物で、備えよう。',
   },
   m_anku_curse: {
     name: '王の呪い', kind: 'monster', target: 'enemies',
     effect: { type: 'status', status: 'poison', chance: 0.65, quiet: true, also: { status: 'blind', chance: 0.45, turns: [2, 3], quiet: true } },
-    cast: '{a}の「王の呪い」！\n黒いもやが、みんなをつつみこんだ！', anim: 'dark1',
+    cast: '{a}の「王の呪い」！\n黒いもやが、みんなを包み込んだ！', anim: 'dark1',
     desc: '黒いもやで、敵みんなを毒とマヌーサにすることがある。',
   },
   // よみがえりの呪文（前ぶれ。chant … となえて いる あいだに 最大HPの この わりあいの ダメージで とぎれる）
   m_anku_chant: {
     name: 'よみがえりの呪文', kind: 'monster', target: 'self',
     // chant … 最大HPの 1わりの ダメージで とぎれる。windup … つぎの 番まで ゲージ 65 ぶん ながい（止める じかん）
-    effect: { type: 'telegraph', next: 'm_anku_revive', chant: 0.1, windup: 65 }, cast: '{a}は、古い言葉をとなえ始めた…', anim: 'charge',
-    desc: '古い言葉をとなえて、たおれたミイラ兵を生き返らせる。となえている間に大きなダメージをあたえると、呪文がとぎれる。',
+    effect: { type: 'telegraph', next: 'm_anku_revive', chant: 0.1, windup: 65 }, cast: '{a}は、古い言葉を唱え始めた…', anim: 'charge',
+    desc: '古い言葉を唱えて、倒れたミイラ兵を生き返らせる。唱えている間に大きなダメージを与えると、呪文がとぎれる。',
   },
   m_anku_revive: {
     name: 'よみがえりの呪文', kind: 'monster', target: 'self',
     effect: { type: 'reviveAll', species: 'royal_mummy', hpRatio: 1 }, cast: '{a}の、よみがえりの呪文が、ひびきわたった！', anim: 'dark1',
-    desc: 'たおれた王のミイラ兵を、みんな生き返らせる。',
+    desc: '倒れた王のミイラ兵を、みんな生き返らせる。',
   },
 
   // ── 南の砂ばく（Step 5）──
@@ -209,7 +209,7 @@ export const CH4_ABILITIES = {
   },
   m_spirit_gust: {
     name: '砂つむじ', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [36, 46], thr: 99 }, cast: '{a}は、ぐるぐる回って、砂つむじをおこした！', anim: 'wind2',
+    effect: { type: 'magic', element: 'wind', base: [36, 46], thr: 99 }, cast: '{a}は、ぐるぐる回って、砂つむじを起こした！', anim: 'wind2',
     desc: '砂つむじで、敵みんなに風のダメージ。',
   },
   m_spirit_dust: {
@@ -219,11 +219,11 @@ export const CH4_ABILITIES = {
   },
   m_spirit_whirl: {
     name: 'まきこみ', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 0.75, hits: 2 }, cast: '{a}は、{t}をまきこんで、ぐるぐる回った！', anim: 'slash_fast',
-    desc: 'まきこんで、2回攻撃する。',
+    effect: { type: 'phys', mult: 0.75, hits: 2 }, cast: '{a}は、{t}を巻き込んで、ぐるぐる回った！', anim: 'slash_fast',
+    desc: '巻き込んで、2回攻撃する。',
   },
   m_dark_sting: {
-    name: 'やみの毒ばり', kind: 'monster', mp: 2, target: 'enemy',
+    name: '闇の毒ばり', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.2, status: { status: 'poison', chance: 0.55 } }, cast: '{a}は、黒く光る毒ばりを突き立てた！', anim: 'hit',
     desc: '黒い毒ばりでさす。毒にすることがある。',
   },
@@ -236,7 +236,7 @@ export const CH4_ABILITIES = {
   // ── 大臣ザイード（Step 5 の ボス。まぼろしの分身は battle-ch4.js）──
   m_zaid_sandfire: {
     name: '熱砂の呪文', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [42, 52], thr: 99 }, cast: '{a}は、あやしい呪文をとなえた！\n熱い砂が、うずをまいてふりそそぐ！', anim: 'fire_wave',
+    effect: { type: 'magic', element: 'fire', base: [42, 52], thr: 99 }, cast: '{a}は、あやしい呪文を唱えた！\n熱い砂が、うずをまいてふりそそぐ！', anim: 'fire_wave',
     desc: '熱い砂の呪文で、敵みんなに炎のダメージ。',
   },
   m_zaid_sandshot: {
@@ -252,8 +252,8 @@ export const CH4_ABILITIES = {
   // まぼろしを 作りなおす（分身が もどり、3人が 入れかわる。battle-ch4.js の mirageRemake）
   m_zaid_mirage: {
     name: 'まぼろしを作る', kind: 'monster', target: 'self',
-    effect: { type: 'mirage' }, cast: '{a}は、あやしい呪文をとなえた…！', anim: 'none',
-    desc: 'まぼろしの分身を作り出す。3人が、すばやく入れ替わる。',
+    effect: { type: 'mirage' }, cast: '{a}は、あやしい呪文を唱えた…！', anim: 'none',
+    desc: 'まぼろしの分身を作り出す。3人が、素早く入れ替わる。',
   },
   // 月の鏡の 光で まぶしい 番（battle-ch4.js の mirageAction）
   m_mirage_dazzled: {
@@ -273,12 +273,12 @@ export const CH4_ABILITIES = {
   },
   m_demon_hand: {
     name: '砂の手', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'status', status: 'paralyze', chance: 0.7, turns: [1, 2] }, cast: '{a}の足元から砂の手がのびて、{t}の足をつかんだ！', anim: 'quake',
+    effect: { type: 'status', status: 'paralyze', chance: 0.7, turns: [1, 2] }, cast: '{a}の足元から砂の手が伸びて、{t}の足をつかんだ！', anim: 'quake',
     desc: '砂の手で足をつかんで、動けなくする。',
   },
   m_demon_vortex_charge: {
     name: '砂の大うずの前触れ', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_demon_vortex' }, cast: '{a}の体のまわりで、砂がうずをまき始めた…！', anim: 'charge',
+    effect: { type: 'telegraph', next: 'm_demon_vortex' }, cast: '{a}の体の周りで、砂がうずをまき始めた…！', anim: 'charge',
     desc: '次の番に「砂の大うず」。身を守ろう。',
   },
   m_demon_vortex: {
@@ -322,14 +322,14 @@ export const CH4_ABILITIES = {
   m_whale_spray: {
     name: '砂しぶき', kind: 'monster', mp: 6, target: 'enemies',
     effect: { type: 'magic', base: [34, 44], thr: 99, status: { status: 'blind', chance: 0.3, turns: [2, 3] } },
-    cast: '{a}は、大きなおびれで、砂の海をたたいた！\n砂しぶきが、みんなにふりそそぐ！', anim: 'sand_spray',
+    cast: '{a}は、大きなおびれで、砂の海をたたいた！\n砂しぶきが、みんなに降り注ぐ！', anim: 'sand_spray',
     desc: '砂しぶきで、敵みんなにダメージ。目をくらませることがある。',
   },
   // 砂に もぐる（つぎの 番まで ねらえない。ゲージが たまると「砂がもり上がった…！」→ つぎの 番に 大ジャンプ）
   m_whale_dive: {
     name: '砂にもぐる', kind: 'monster', target: 'self',
     effect: { type: 'burrow', next: 'm_whale_jump' }, cast: '{a}は、砂の中にもぐった！', anim: 'burrow',
-    desc: '砂の中にもぐる。次の番まで、攻撃がとどかない。砂がもり上がったら、大ジャンプが来る。',
+    desc: '砂の中にもぐる。次の番まで、攻撃が届かない。砂がもり上がったら、大ジャンプが来る。',
   },
   m_whale_jump: {
     name: '大ジャンプ', kind: 'monster', target: 'enemies',

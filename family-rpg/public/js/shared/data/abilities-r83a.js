@@ -30,7 +30,7 @@ export const R83A_ABILITIES = {
   fd_ofuda: {
     name: '風のおふだ', kana: 'かぜのおふだ', kind: 'spell', job: 'fishing_doshi', mp: 4, target: 'enemy',
     effect: { type: 'magic', element: 'wind', base: [30, 40], thr: 26 },
-    desc: '風の力をこめたおふだをとばす。敵1体に風の呪文のダメージ。', cast: '{a}は、風のおふだをとばした！', anim: 'r83a_ofuda',
+    desc: '風の力をこめたおふだを飛ばす。敵1体に風の呪文のダメージ。', cast: '{a}は、風のおふだを飛ばした！', anim: 'r83a_ofuda',
   },
   fd_namake: {
     name: 'なまけるふり', kana: 'なまけるふり', kind: 'skill', job: 'fishing_doshi', mp: 3, target: 'self', role: 'sup',
@@ -40,7 +40,7 @@ export const R83A_ABILITIES = {
   fd_hattari: {
     name: 'はったり', kana: 'はったり', kind: 'skill', job: 'fishing_doshi', mp: 4, target: 'enemy', role: 'sup',
     effect: { type: 'debuff', stat: 'atk', mult: 0.75, dur: 30, chance: 0.8 },
-    desc: '「じつは強い道士だぞ！」と、むねをはって言う。敵1体の攻撃力が下がる。', cast: '{a}「じつは、ものすごく強い道士だぞ！」', anim: 'debuff',
+    desc: '「じつは強い道士だぞ！」と、胸をはって言う。敵1体の攻撃力が下がる。', cast: '{a}「じつは、ものすごく強い道士だぞ！」', anim: 'debuff',
   },
   fishing_doshi_sig: {
     name: '大物がつれた！', kana: 'おおものがつれた', kind: 'skill', job: 'fishing_doshi', mp: 10, target: 'enemies', role: 'dmg',
@@ -68,18 +68,18 @@ export const R83A_ABILITIES = {
   sd_dashin: {
     name: '打神べん', kana: 'だしんべん', kind: 'skill', job: 'sennin_doshi', mp: 6, target: 'group',
     effect: { type: 'magic', element: 'wind', base: [28, 36], thr: 36 },
-    desc: '風の力をやどしたむち「打神べん」をふると、するどい風が起きる。同じ種類の敵をまとめて、風のダメージ。', cast: '{a}は、打神べんをふった！', anim: 'r83a_whip',
+    desc: '風の力を宿したむち「打神べん」をふると、するどい風が起きる。同じ種類の敵をまとめて、風のダメージ。', cast: '{a}は、打神べんをふった！', anim: 'r83a_whip',
   },
   sd_sakusen: {
     name: '作戦を立てる', kana: 'さくせんをたてる', kind: 'skill', job: 'sennin_doshi', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'r83aSakusen' },
-    desc: '「攻め」か「守り」の作戦を立てる。作戦は、自分がたおれるか、作戦をかえるまで、仲間全員にずっと効く。攻めはあたえるダメージが上がり、守りは受けるダメージが下がる。',
+    desc: '「攻め」か「守り」の作戦を立てる。作戦は、自分が倒れるか、作戦を変えるまで、仲間全員にずっと効く。攻めは与えるダメージが上がり、守りは受けるダメージが下がる。',
     cast: '{a}「よし、作戦はこれでいこう！」', anim: 'r83a_plan',
   },
   sd_karyu: {
     name: '火竜ひょう', kana: 'かりゅうひょう', kind: 'skill', job: 'sennin_doshi', mp: 7, target: 'enemy',
     effect: { type: 'magic', element: 'fire', base: [72, 88], thr: 44 },
-    desc: '竜の形をした、もえるほのおをとばす。敵1体に炎の大ダメージ。', cast: '{a}の火竜ひょう！', anim: 'r83a_fire',
+    desc: '竜の形をした、燃えるほのおを飛ばす。敵1体に炎の大ダメージ。', cast: '{a}の火竜ひょう！', anim: 'r83a_fire',
   },
   sd_momo: {
     name: '仙人のもも', kana: 'せんにんのもも', kind: 'skill', job: 'sennin_doshi', mp: 8, target: 'ally', role: 'heal',
@@ -101,7 +101,7 @@ export const R83A_ABILITIES = {
   tk_yaiba: {
     name: '風のやいば・二れん', kana: 'かぜのやいばにれん', kind: 'skill', job: 'taikobo', mp: 10, target: 'enemy',
     effect: { type: 'magic', element: 'wind', base: [92, 112], thr: 56 },
-    desc: '2つの風のやいばを、十字にかさねてとばす。敵1体に風の大ダメージ。', cast: '{a}の風のやいば！もう一つ！', anim: 'r83a_wind2',
+    desc: '2つの風のやいばを、十字に重ねてとばす。敵1体に風の大ダメージ。', cast: '{a}の風のやいば！もう一つ！', anim: 'r83a_wind2',
   },
   tk_supu: {
     name: 'スープーに乗る', kana: 'すーぷーにのる', kind: 'skill', job: 'taikobo', mp: 8, target: 'self', role: 'sup',
@@ -116,7 +116,7 @@ export const R83A_ABILITIES = {
   tk_hakari: {
     name: 'はかりごと', kana: 'はかりごと', kind: 'skill', job: 'taikobo', mp: 14, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'wind', base: [40, 50], thr: 56 }, { type: 'debuff', stat: 'atk', mult: 0.8, dur: 40, chance: 0.75 }, { type: 'debuff', stat: 'def', mult: 0.8, dur: 40, chance: 0.75 }] },
-    desc: 'わなにかけて、敵をまよわせる。敵全体に風のダメージ。敵の攻撃力と守備力が下がる。', cast: '{a}「ふっふっふ…もう、わなにかかっておるぞ」', anim: 'r83a_wind2',
+    desc: 'わなにかけて、敵を迷わせる。敵全体に風のダメージ。敵の攻撃力と守備力が下がる。', cast: '{a}「ふっふっふ…もう、わなにかかっておるぞ」', anim: 'r83a_wind2',
   },
   tk_momo: {
     name: 'もものえん', kana: 'もものえん', kind: 'skill', job: 'taikobo', mp: 18, target: 'allies', role: 'heal',
@@ -126,14 +126,14 @@ export const R83A_ABILITIES = {
   taikobo_sig: {
     name: '太極図', kana: 'たいきょくず', kind: 'skill', job: 'taikobo', mp: 24, target: 'enemies', role: 'sup',
     effect: { type: 'r83aTaikyoku', turns: 3 },
-    desc: '白と黒の太極図を広げる。敵全体の強くなっていた力を消して、しばらく強化できなくする。仲間全員の弱くなっていた力と状態異常も、すべて元にもどす。', cast: '{a}「太極図よ、すべてを元にもどせ！」', anim: 'taikobo_sig',
+    desc: '白と黒の太極図を広げる。敵全体の強くなっていた力を消して、しばらく強化できなくする。仲間全員の弱くなっていた力と状態異常も、全て元にもどす。', cast: '{a}「太極図よ、全てを元にもどせ！」', anim: 'taikobo_sig',
   },
 
   // ───────────── ほう神の大軍師（伝説。太公望 ＋ ほかの 超級職 1つ） ─────────────
   hg_ten: {
     name: '打神べん・天', kana: 'だしんべんてん', kind: 'skill', job: 'hoshin_gunshi', mp: 14, target: 'enemy',
     effect: { type: 'magic', element: 'wind', base: [160, 188], thr: 86 },
-    desc: '天までとどく風のむちで、敵1体を打つ。風の大ダメージ。', cast: '{a}「打神べん・天！」', anim: 'r83a_whip',
+    desc: '天まで届く風のむちで、敵1体を打つ。風の大ダメージ。', cast: '{a}「打神べん・天！」', anim: 'r83a_whip',
   },
   hg_gorei: {
     name: '軍師の号令', kana: 'ぐんしのごうれい', kind: 'skill', job: 'hoshin_gunshi', mp: 10, target: 'ally', role: 'sup',
@@ -143,21 +143,21 @@ export const R83A_ABILITIES = {
   hg_sakiyomi: {
     name: '先読みの策', kana: 'さきよみのさく', kind: 'skill', job: 'hoshin_gunshi', mp: 12, target: 'self', role: 'sup',
     effect: { type: 'r83aSaki' },
-    desc: '敵の大技を先に読んで、よけ方を仲間につたえる。次の自分の番まで、前触れのある大技で、仲間全員が受けるダメージが半分になる。', cast: '{a}「その手は、もう読んでおる！」', anim: 'r83a_saki',
+    desc: '敵の大技を先に読んで、よけ方を仲間に伝える。次の自分の番まで、前触れのある大技で、仲間全員が受けるダメージが半分になる。', cast: '{a}「その手は、もう読んでおる！」', anim: 'r83a_saki',
   },
   hg_utage: {
     name: '仙人の大えん', kana: 'せんにんのだいえん', kind: 'skill', job: 'hoshin_gunshi', mp: 26, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [124, 150], thr: 60 }, { type: 'mpHeal', base: [8, 14] }] },
-    desc: '仙人界のごちそうを広げて、大きな宴会をひらく。仲間全員のHPが大きく回復して、MPも回復する。', cast: '{a}「今日は、大宴会じゃ！」', anim: 'heal2',
+    desc: '仙人界のごちそうを広げて、大きな宴会を開く。仲間全員のHPが大きく回復して、MPも回復する。', cast: '{a}「今日は、大宴会じゃ！」', anim: 'heal2',
   },
   hg_hoshin: {
     name: '封神', kana: 'ほうしん', kind: 'skill', job: 'hoshin_gunshi', mp: 20, target: 'enemy', role: 'dmg',
     effect: { type: 'magic', element: 'light', base: [110, 130], thr: 86, r83aHoshin: { low: 1.2, mpBack: [8, 14] } },
-    desc: '封神の光で、敵1体をつつむ。敵のHPが少ないほど大ダメージ。これでたおすと、仲間全員のMPが回復する。', cast: '{a}「封神！」', anim: 'r83a_hoshin',
+    desc: '封神の光で、敵1体を包む。敵のHPが少ないほど大ダメージ。これで倒すと、仲間全員のMPが回復する。', cast: '{a}「封神！」', anim: 'r83a_hoshin',
   },
   hoshin_gunshi_sig: {
     name: '封神計画', kana: 'ほうしんけいかく', kind: 'skill', job: 'hoshin_gunshi', mp: 36, target: 'allies', role: 'sup',
     effect: { type: 'r83aKeikaku', left: 3 },
-    desc: 'ずっとあたためてきた、大きな計画を始める。しばらくのあいだ作戦の効き目が2倍になり、仲間全員がすぐに動ける。作戦がないときは、攻めの作戦から始める。', cast: '{a}「封神計画、始動じゃ！」', anim: 'hoshin_gunshi_sig',
+    desc: 'ずっと温めてきた、大きな計画を始める。しばらくの間作戦の効き目が2倍になり、仲間全員がすぐに動ける。作戦がないときは、攻めの作戦から始める。', cast: '{a}「封神計画、始動じゃ！」', anim: 'hoshin_gunshi_sig',
   },
 };

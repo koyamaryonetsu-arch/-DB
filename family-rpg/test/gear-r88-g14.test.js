@@ -115,7 +115,7 @@ test('G14: 手に 入らない 品は ない（店・ガチャ・ライバル・
       assert.ok(how.length, `${id}: 手に入れ方が ない`);
     }
   }
-  assert.ok(shop.has('r88_hg_yari') && shop.has('r88_fz_boots'), 'はじめの 品は 店に');
+  assert.ok(shop.has('r88_hg_yari') && shop.has('r88_fz_boots'), '初めの 品は 店に');
 });
 
 test('G14: 使う 品は 全部 戦いで 動く（1回・MPなし）。顔の えんしゅつ 2つ', () => {
@@ -216,7 +216,7 @@ test('G14: 4つの 精霊の しるしは 1人が 4つ 持つと 称号「第5�
   assert.ok(setTitles(c).some((t) => t.title === '第5の精霊'));
 });
 
-test('G14: 第5の精霊のドレス … 4つの しるしを 持って 氷の石の台へ（しるしは のこる。1人 1回）', async () => {
+test('G14: 第5の精霊のドレス … 4つの しるしを 持って 氷の石の台へ（しるしは 残る。1人 1回）', async () => {
   const m = MAPS[FIFTH_ALTAR.map];
   assert.equal(m.name, 'シロガネ地方');
   const n = m.npcs.find((x) => x.id === 'r88_fifth_altar');
@@ -238,7 +238,7 @@ test('G14: 第5の精霊のドレス … 4つの しるしを 持って 氷の�
   const d = world.data.characters[bot.char.id];
   const spots = [[0, -1, 'down'], [0, 1, 'up'], [1, 0, 'left'], [-1, 0, 'right']];
   const s = spots.find(([dx, dy]) => !isBlocked(m, n.x + dx, n.y + dy, () => true));
-  assert.ok(s, '台の まわりに 立てる');
+  assert.ok(s, '台の 周りに 立てる');
   world.placeSession(bot.s, FIFTH_ALTAR.map, n.x + s[0] + 0.5, n.y + s[1] + 0.5, s[2], true);
   for (const id of SPIRIT_MARKS.slice(0, 3)) addItem(d, id, 1);
   await bot.talk('r88_fifth_altar');
@@ -246,7 +246,7 @@ test('G14: 第5の精霊のドレス … 4つの しるしを 持って 氷の�
   d.equip.acc = SPIRIT_MARKS[3]; // 装備して いても よい
   await bot.talk('r88_fifth_altar');
   assert.equal(itemCount(d, FIFTH_DRESS), 1, 'ドレスが もらえる');
-  for (const id of SPIRIT_MARKS.slice(0, 3)) assert.equal(itemCount(d, id), 1, `${id}: しるしは のこる`);
+  for (const id of SPIRIT_MARKS.slice(0, 3)) assert.equal(itemCount(d, id), 1, `${id}: しるしは 残る`);
   assert.equal(d.equip.acc, SPIRIT_MARKS[3]);
   assert.equal(d.flags[FIFTH_FLAG], true);
   // 売っても もう もらえない（1人 1回）
@@ -287,7 +287,7 @@ test('G14: とびら 2まいと ライバル（5人ずつ・弱い 順・最後�
       const last = rv === list[list.length - 1];
       assert.equal(rivalTier(rv.lv), last ? 100 : den ? 80 : 60, `${rv.id}: Lv${rv.lv}`);
       assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-      assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+      assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
       assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
       assert.ok(ABILITIES[`r88r_${rv.id}`], rv.id);
       for (const id of rv.reward) assert.equal(ITEMS[id].work, rv.work, id);
@@ -300,7 +300,7 @@ test('G14: とびら 2まいと ライバル（5人ずつ・弱い 順・最後�
 });
 
 // ───────────── ガチャ・試練の ごほうび ─────────────
-test('G14: ガチャガチャ（2作品が ならぶ。ライバル・伝説・店・試練の ごほうび・ドレスは 出ない。しるしは 出る）', () => {
+test('G14: ガチャガチャ（2作品が 並ぶ。ライバル・伝説・店・試練の ごほうび・ドレスは 出ない。しるしは 出る）', () => {
   assert.ok(gachaWorks().includes('hagaren') && gachaWorks().includes('frozen'));
   const ph = gachaPool('hagaren'), pf = gachaPool('frozen');
   assert.equal(ph.all.length, 17);
@@ -346,5 +346,5 @@ test('G14: セーブと 引っ越しコード（ライバル・品・ドレス�
   assert.equal(itemCount(back, 'r88_hg_hakka'), 1);
   assert.equal(back.flags[FIFTH_FLAG], true, 'ドレスを もらった 記録');
   assert.equal(dressState(back), 'done');
-  assert.ok(splitCode(code).length <= 1, 'ふつうの セーブは 1通');
+  assert.ok(splitCode(code).length <= 1, '普通の セーブは 1通');
 });

@@ -124,7 +124,7 @@ test('手下の 魔物 10しゅ: どれも 仲間に なる・ねらった 系�
   assert.equal(ranks.filter((r) => ['B', 'A', 'S'].includes(r)).length, 2);
 });
 
-test('配合: 10しゅ みんな 系統まぜ配合（mix）の 子・系統配合の 子は B・A だけ（はじめの ころの 親から Lv68 が 生まれない）', () => {
+test('配合: 10しゅ みんな 系統まぜ配合（mix）の 子・系統配合の 子は B・A だけ（初めの ころの 親から Lv68 が 生まれない）', () => {
   for (const sp of C7_MINIONS) {
     const f = FRIENDS_C7[sp], race = MONSTERS[sp].race;
     assert.ok(Array.isArray(f.mix) && f.mix.length >= 1, sp);
@@ -135,7 +135,7 @@ test('配合: 10しゅ みんな 系統まぜ配合（mix）の 子・系統配�
   }
 });
 
-test('絵: 新しい 絵 5しゅ・のこり 5しゅは 今の 絵の 色がえ・ボス（大きい）と 声の貝', () => {
+test('絵: 新しい 絵 5しゅ・残り 5しゅは 今の 絵の 色がえ・ボス（大きい）と 声の貝', () => {
   let fresh = 0;
   for (const sp of C7_MINIONS) {
     const m = MONSTERS[sp];
@@ -165,7 +165,7 @@ test('絵: 新しい 絵 5しゅ・のこり 5しゅは 今の 絵の 色がえ�
 });
 
 // ───────────── ウツボきょうだい ─────────────
-test('ウツボ兄弟: いきの しるしが 1つずつ へり、のこり 1つで 次の 番に かならず 大渦潮（身を 守ると 半分）→ また いっぱい', () => {
+test('ウツボ兄弟: いきの しるしが 1つずつ へり、残り 1つで 次の 番に 必ず 大渦潮（身を 守ると 半分）→ また いっぱい', () => {
   const b = bossBattle('gate');
   const [a, d] = b.enemies;
   assert.ok(a.twin && d.twin && b.c7twin);
@@ -203,7 +203,7 @@ test('ウツボ兄弟: いきの しるしが 1つずつ へり、のこり 1つ
   assert.ok(!e3.c7Swirl);
 });
 
-test('ウツボ兄弟: かたほうが たおれると、もう かたほうが call 回めの 行動で よびもどす（HP・攻撃力↑）。その 前に たおせば 勝ち', () => {
+test('ウツボ兄弟: かたほうが 倒れると、もう かたほうが call 回めの 行動で よびもどす（HP・攻撃力↑）。その 前に 倒せば 勝ち', () => {
   const tc = MONSTERS[C7_GATE].c7.twin;
   const b = bossBattle('gate');
   const [a, d] = b.enemies;
@@ -237,7 +237,7 @@ test('ウツボ兄弟: かたほうが たおれると、もう かたほうが 
   assert.equal(MONSTERS[C7_GATE_B].exp, 0);
 });
 
-test('ウツボ兄弟: 知っている 人は 大渦潮の 前に 守り、HP の 多い ほうを ねらう。ふつうの オートは HPが へっていれば よく 守る', () => {
+test('ウツボ兄弟: 知っている 人は 大渦潮の 前に 守り、HP の 多い ほうを ねらう。普通の オートは HPが へっていれば よく 守る', () => {
   const b = bossBattle('gate');
   const [a, d] = b.enemies;
   b.knowsCh6 = true;
@@ -354,7 +354,7 @@ test('オクタリア: 声の貝を こわすと 声が もどり、魔女は �
   assert.ok(!Object.keys(MONSTERS).includes(C7_SHELL) && MONSTERS[C7_SHELL].noBefriend);
 });
 
-test('オクタリア: 知っている 人は 声が 貝に 入ったら 貝を こわす・大合唱の 前に 守る。ふつうの オートは HPが へっていれば よく 守る', () => {
+test('オクタリア: 知っている 人は 声が 貝に 入ったら 貝を こわす・大合唱の 前に 守る。普通の オートは HPが へっていれば よく 守る', () => {
   const b = bossBattle('temple');
   const w = b.enemies.find((e) => e.witch);
   const shell = b.enemies.find((e) => e.species === C7_SHELL);
@@ -382,7 +382,7 @@ test('オクタリア: 知っている 人は 声が 貝に 入ったら 貝を 
   assert.ok(guards > 10 && guards < 40, `守った ${guards}/40`);
 });
 
-test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが おわる（ボスの しかけが 動く）', () => {
+test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが 終わる（ボスの しかけが 動く）', () => {
   const g = ch7Run('gate', 70, true, 7070);
   assert.ok(['win', 'lose'].includes(g.outcome) && g.swirls >= 1, JSON.stringify(g));
   const t = ch7Run('temple', 72, true, 7070);
@@ -428,13 +428,13 @@ test('宝箱: 神殿 1〜8階に 2つずつ ★5（レア度4・src c7）。上�
     const it = ITEMS[id];
     assert.ok(it === ITEMS_C7[id] && it.rank === 10 && it.rarity === 4 && it.src === 'c7', id);
     assert.equal(starsOf(id), 5, id);
-    assert.equal(rareWhereText(id), 'みどりの水の神殿の宝箱でしか手に入らない');
+    assert.equal(rareWhereText(id), '緑の水の神殿の宝箱でしか手に入らない');
     assert.ok(it.desc && C7_ITEM_KANA[id] && ITEM_KANA[id], id);
   }
   assert.ok(ITEMS.c7t_temple_sword.atk > ITEMS[TOKEI_TREASURE_HIGH[10][1]].atk);
 });
 
-test('ボスの 品・時をこえる手紙の ごほうび・緑の王国の 店', () => {
+test('ボスの 品・時を越える手紙の ごほうび・緑の王国の 店', () => {
   for (const [boss, [acc, weapon]] of Object.entries(C7_DROPS)) {
     const m = MONSTERS[boss];
     assert.deepEqual(m.drops.boss, [acc]);
@@ -449,7 +449,7 @@ test('ボスの 品・時をこえる手紙の ごほうび・緑の王国の �
   assert.equal(topSpear, 'c7t_trident');
   for (const id of C7_LETTER_REWARDS) {
     assert.ok(ITEMS[id] && ITEMS[id].src === 'letter7' && starsOf(id) === 5, id);
-    assert.equal(rareWhereText(id), '時をこえる手紙でしか手に入らない');
+    assert.equal(rareWhereText(id), '時を越える手紙でしか手に入らない');
   }
   for (const id of [...C7_SHOP_WEAPONS, ...C7_SHOP_ARMOR]) {
     assert.ok(ITEMS[id] && ITEMS[id].price > 0 && isShopItem(id) && starsOf(id) === 1, id);
@@ -508,7 +508,7 @@ test('がめん: いきの しるし・よびもどし・声うばいの しる�
 });
 
 // ───────────── 文字 ─────────────
-test('文字: 新しい ファイルは 小学校の 漢字（＋ ゆるした 字）・スペース なし・ひらがなの まま なし', () => {
+test('文字: 新しい ファイルは 小学校の 漢字（＋ 許した 字）・スペース なし・ひらがなの まま なし', () => {
   const files = ['monsters-c7.js', 'abilities-c7.js', 'items-c7.js', 'encounters-c7.js', 'companions-c7.js'].map((f) => `public/js/shared/data/${f}`)
     .concat(['public/js/shared/battle-c7.js', 'public/js/client/battle-c7.js']);
   const all = gameFiles();

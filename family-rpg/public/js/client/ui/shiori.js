@@ -45,7 +45,7 @@ const isFull = (t) => !!t.total && t.now >= t.total && t.id !== 'sd';
 export function shioriPreview(menu) {
   const s = shioriOf(menu.game.me, { missions: menu.game.missionSum });
   const box = el('div', { class: 'sh-pv' });
-  box.append(el('div', { class: 'muted', text: 'つぎに何をすればいいか、何がのこっているかを、1まいで見る。\n選ぶと、大きく開く。' }));
+  box.append(el('div', { class: 'muted', text: 'つぎに何をすればいいか、何が残っているかを、1まいで見る。\n選ぶと、大きく開く。' }));
   box.append(el('div', { class: 'sh-pv-story', text: [s.story.label, storyTitle(s.story)].filter(Boolean).join(' ') }));
   for (const r of s.recs) box.append(el('div', { class: 'sh-pv-rec', text: `・${r.text}` }));
   return box;
@@ -62,7 +62,7 @@ export function openShiori(menu) {
     const who = el('span', { class: 'sh-who', text: g.me?.name ? `${g.me.name}の冒険` : '' });
     const closeBtn = el('button', { class: 'btn sh-close', text: '✕ 閉じる', 'aria-label': 'しおりを閉じる', onclick: (e) => { e.stopPropagation(); sfx('cancel'); onBack(); } });
     const body = el('div', { class: 'sh-body' });
-    const foot = el('div', { class: 'sh-foot', text: '決定で、くわしく見る。もどるで、閉じる。' });
+    const foot = el('div', { class: 'sh-foot', text: '決定で、詳しく見る。もどるで、閉じる。' });
     const box = el('div', { class: 'win shiori-pop', role: 'dialog', 'aria-label': '冒険のしおり' }, el('div', { class: 'sh-head' }, title, who, closeBtn), body, foot);
     let list = null;
     let detailOpen = false;
@@ -87,7 +87,7 @@ export function openShiori(menu) {
       list?.blur();
       body.innerHTML = '';
       closeBtn.textContent = '✕ 閉じる';
-      foot.textContent = '決定で、くわしく見る。もどるで、閉じる。';
+      foot.textContent = '決定で、詳しく見る。もどるで、閉じる。';
       const st = data.story;
       const items = [
         { header: true, label: '物語' },

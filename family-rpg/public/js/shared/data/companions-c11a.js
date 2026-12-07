@@ -34,7 +34,7 @@ export const FRIENDS_C11A = {
     growth: { hp: 1.0, mp: 0.55, str: 1.25, def: 0.95, agi: 1.3, mag: 0.55, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm11a_tb_jump'], [9, 'baikiruto'], [14, 'sukara'], [20, 'm11a_tb_splash']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ながれぼしトビウオ。仲間になると、船のまわりを、ぴょんぴょんとんで、ついてくる。',
+    note: 'ながれぼしトビウオ。仲間になると、船の周りを、ぴょんぴょんとんで、ついてくる。',
   },
   c11a_crab: {
     rate: 1 / 14, mix: ['material'], names: ['ホシモリ', 'ハサミン', 'カタガニ', 'セイザン'],
@@ -62,7 +62,7 @@ export const FRIENDS_C11A = {
     growth: { hp: 1.0, mp: 1.2, str: 0.8, def: 0.95, agi: 1.1, mag: 1.35, heal: 0.6 },
     learn: [[1, 'm_bite'], [4, 'm11a_ow_swoop'], [9, 'hoimi'], [14, 'behoimi'], [20, 'm11a_ow_gaze']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'しまのよるフクロウ。仲間になると、夜のあいだ、ずっと見張りをしてくれる。',
+    note: 'しまのよるフクロウ。仲間になると、夜の間、ずっと見張りをしてくれる。',
   },
 };
 

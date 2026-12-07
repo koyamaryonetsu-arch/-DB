@@ -68,7 +68,7 @@ const morganaBattle = (seed = 3, opts = {}) => {
 };
 
 // ───────────── データ ─────────────
-test('神殿の 魔物: Lv36〜38 の 新しい 魔物（水の魔物・砂の魔物・鏡の魔物）と 番人・うつし身・水のろう・モルガナ 2つの すがた。技も 全部 ある', () => {
+test('神殿の 魔物: Lv36〜38 の 新しい 魔物（水の魔物・砂の魔物・鏡の魔物）と 番人・うつし身・水のろう・モルガナ 2つの 姿。技も 全部 ある', () => {
   assert.deepEqual(TEMPLE.sort(), ['mirror_knight', 'morgana', 'morgana_true', 'prison_guard', 'sand_crab', 'trick_mirror', 'utsushimi', 'water_dragon', 'water_prison', 'water_spirit']);
   for (const id of TEMPLE) {
     const m = MONSTERS[id];
@@ -92,7 +92,7 @@ test('神殿の 魔物: Lv36〜38 の 新しい 魔物（水の魔物・砂の�
   assert.ok(MONSTERS.mirror_knight.def > MONSTERS.castle_armor.def, '鏡の騎士は かたい');
 });
 
-test('落とす物: ボスは 1人 1つの アクセサリー（第1段階 しずくのイヤリング・真の姿 水鏡のかんむり）。ふつうの 魔物は よく・レア・素材', () => {
+test('落とす物: ボスは 1人 1つの アクセサリー（第1段階 しずくのイヤリング・真の姿 水鏡のかんむり）。普通の 魔物は よく・レア・素材', () => {
   const boss = (sp) => monsterDrops(sp).filter((d) => d.kind === 'boss').map((d) => d.item);
   assert.deepEqual(boss('morgana'), ['tide_earring']);
   assert.deepEqual(boss('morgana_true'), ['mizukagami_crown']);
@@ -112,7 +112,7 @@ test('落とす物: ボスは 1人 1つの アクセサリー（第1段階 し�
   assert.deepEqual(monsterDrops(PRISON), []);
 });
 
-test('出現表と きまった 戦い: 名前の 約束（t_b1_wet・t_b1_dry・t_b2・t_b3／mirror_knights・utsushimi・prison_guards・morgana・morgana_true）', () => {
+test('出現表と 決まった 戦い: 名前の 約束（t_b1_wet・t_b1_dry・t_b2・t_b3／mirror_knights・utsushimi・prison_guards・morgana・morgana_true）', () => {
   assert.deepEqual(Object.keys(ENCOUNTERS_TEMPLE).sort(), ['t_b1_dry', 't_b1_wet', 't_b2', 't_b3']);
   const species = (t) => new Set(ENCOUNTER_TABLES[t].flatMap((e) => e.group.map(([sp]) => sp)));
   for (const t of Object.keys(ENCOUNTERS_TEMPLE)) {
@@ -158,7 +158,7 @@ test('出現表と きまった 戦い: 名前の 約束（t_b1_wet・t_b1_dry�
 });
 
 // ───────────── 水の衣 ─────────────
-test('水の衣: はじめから まとう（分身も おなじ すがた）。ダメージ半分・炎は 効かない（かき消す）・オートの みつもりも おなじ', () => {
+test('水の衣: 初めから まとう（分身も おなじ 姿）。ダメージ半分・炎は 効かない（かき消す）・オートの みつもりも おなじ', () => {
   const { b, real, clones } = morganaBattle();
   const [w, , mage] = b.allies;
   assert.ok(real.veil && clones.every((x) => x.veil));
@@ -189,7 +189,7 @@ test('水の衣: 雷の ダメージで はじけとぶ（そのまま 当たる
   assert.ok(!real.veil && clones.every((x) => !x.veil), 'はじけた（分身も）');
   assert.equal(ev.veilBreak, real.id);
   assert.ok(has(ev, '水の衣が、はじけとんだ！'));
-  assert.ok(ev.upd.includes(clones[0]), 'がめんの 分身も かわる');
+  assert.ok(ev.upd.includes(clones[0]), 'がめんの 分身も 変わる');
   assert.equal(pub(real).veil, 0);
   hit(b, w, real, 100);
   assert.equal(real.hp, hp0 - 220, '衣が ない 間は そのまま');
@@ -204,7 +204,7 @@ test('水の衣: 雷の ダメージで はじけとぶ（そのまま 当たる
   assert.ok(e1.forceLast && e1.warn && e1.fx.type === 'veilCharge');
   assert.ok(!b.queue.some((q) => q.id === real.id));
   assert.ok(has(e1, '水をまとい始めた'));
-  assert.equal(pub(clones[1]).veilCharge, true, '分身も 前触れの すがた');
+  assert.equal(pub(clones[1]).veilCharge, true, '分身も 前触れの 姿');
   assert.equal(templeCond(b, real, 'noVeil'), false, '前触れの 間は もう 前触れしない');
   // つぎの 番: また まとう
   const cmd = decideMonster(b, real);
@@ -218,7 +218,7 @@ test('水の衣: 雷の ダメージで はじけとぶ（そのまま 当たる
 });
 
 // ───────────── まぼろしの分身（モルガナ）─────────────
-test('モルガナの 分身: 当たると 消えて、わらいの かわりに モルガナの HPが 少し 回復する（名前は 言わない）。月の鏡は Step 5 と おなじ', () => {
+test('モルガナの 分身: 当たると 消えて、笑いの 代わりに モルガナの HPが 少し 回復する（名前は 言わない）。月の鏡は Step 5 と おなじ', () => {
   const { b, real, clones } = morganaBattle(7);
   const w = b.allies[0];
   real.hp = 3000;
@@ -242,7 +242,7 @@ test('モルガナの 分身: 当たると 消えて、わらいの かわりに
   const cmd = decideMonster(b, real);
   assert.equal(cmd.id, 'm_morgana_dazzled');
   const e3 = act(b, real, cmd);
-  assert.ok(e3.forceLast && !b.queue.some((q) => q.id === real.id), 'まぶしい 番は 2回行動の のこりも とりやめ');
+  assert.ok(e3.forceLast && !b.queue.some((q) => q.id === real.id), 'まぶしい 番は 2回行動の 残りも とりやめ');
   // 本物が たおれると 分身は 水に なって 消える
   const { b: b2, real: r2 } = morganaBattle(9);
   const ev4 = hit(b2, b2.allies[0], r2, r2.hp * 3);
@@ -251,7 +251,7 @@ test('モルガナの 分身: 当たると 消えて、わらいの かわりに
 });
 
 // ───────────── 鏡写し ─────────────
-test('鏡写し: おなじ 呪文を 2回 つづけて モルガナに 使うと、2回目は 跳ね返される（となえた 人に 当たる。1回で たおれない 強さ）。ちがう 呪文なら 当たる', () => {
+test('鏡写し: おなじ 呪文を 2回 続けて モルガナに 使うと、2回目は 跳ね返される（唱えた 人に 当たる。1回で 倒れない 強さ）。ちがう 呪文なら 当たる', () => {
   const { b, real } = morganaBattle(11);
   const mage = b.allies[2];
   b.mirage.clones.forEach((id) => { b.get(id).alive = false; });
@@ -264,7 +264,7 @@ test('鏡写し: おなじ 呪文を 2回 つづけて モルガナに 使うと
   const e2 = act(b, mage, { type: 'ability', id: 'hyado', target: real.id });
   assert.ok(has(e2, '鏡写し！呪文は跳ね返された！'));
   assert.equal(real.hp, hp1, 'モルガナには 当たらない');
-  assert.ok(mage.hp < mhp, 'となえた 人に 当たる');
+  assert.ok(mage.hp < mhp, '唱えた 人に 当たる');
   assert.ok(mhp - mage.hp <= Math.round(mage.maxHp * REFLECT_CAP), 'さいだいHPの REFLECT_CAP まで');
   assert.ok(mage.mp < mmp, 'MPは つかう');
   assert.equal(e2.fx.reflect, real.id);
@@ -317,19 +317,19 @@ test('鏡の騎士: 体が 光ると、つぎの 自分の 番まで 呪文を �
   assert.ok(!k1.reflect && has(ev, '光が、おさまった'));
 });
 
-test('鏡の騎士: ふつうの オートの 仲間は 光っている 敵に 呪文を 使わない（物理か 身を 守る）。知らない 人（シミュレーター）は 使ってしまう', () => {
+test('鏡の騎士: 普通の オートの 仲間は 光っている 敵に 呪文を 使わない（物理か 身を 守る）。知らない 人（シミュレーター）は 使ってしまう', () => {
   const b = battle(['mirror_knight', 'mirror_knight'], { seed: 15 });
   const mage = b.allies[2];
   for (const k of b.enemies) k.reflect = { kind: 'glow' };
   const spellAt = (cmd) => cmd.type === 'ability' && (ABILITIES[cmd.id].kind === 'spell') && ['enemy', 'group', 'enemies'].includes(ABILITIES[cmd.id].target);
-  for (let i = 0; i < 12; i++) assert.ok(!spellAt(decideAlly(b, mage)), 'ふつうの オートは 呪文を 使わない');
+  for (let i = 0; i < 12; i++) assert.ok(!spellAt(decideAlly(b, mage)), '普通の オートは 呪文を 使わない');
   b.templeNaive = true;
   let used = 0;
   for (let i = 0; i < 12; i++) if (spellAt(decideAlly(b, mage))) used++;
   assert.ok(used > 0, '知らない 人は 呪文を 使う');
 });
 
-test('鏡のうろこ（真の姿）: うろこが 光った つぎの 番だけ 呪文を 跳ね返す。光った 番の のこりの 行動は とりやめ', () => {
+test('鏡のうろこ（真の姿）: うろこが 光った つぎの 番だけ 呪文を 跳ね返す。光った 番の 残りの 行動は とりやめ', () => {
   const b = battle(['morgana_true'], { boss: true, seed: 17 });
   const m = b.enemies[0];
   const mage = b.allies[2];
@@ -386,7 +386,7 @@ test('大波: 「水がうずをまいている…」→「うずが大きくな
   assert.ok(b.allies.filter((x, i) => x.hp < before[i]).length >= 3, 'みんなに 当たる');
 });
 
-test('大波: 知っている 人の オートは 大波の 前に 身を 守る。知らない 人は 守らない（ふつうの「大技に そなえる」も しない）', () => {
+test('大波: 知っている 人の オートは 大波の 前に 身を 守る。知らない 人は 守らない（普通の「大技に 備える」も しない）', () => {
   const b = battle(['morgana_true'], { boss: true, seed: 21 });
   const m = b.enemies[0];
   const c = b.allies[0];
@@ -417,7 +417,7 @@ test('水の守りの歌: 真の姿の 戦いを 始める 時、家族の だ�
   const b1 = mk(all);
   assert.deepEqual([b1.song.left, b1.song.cut], [SONG.waves, SONG.cut]);
   const evs = b1.flush();
-  assert.ok(evs.some((e) => e.t === 'msg' && e.lines[0] === '水の守りの歌が、みんなをつつんでいる…' && e.fx?.type === 'song'));
+  assert.ok(evs.some((e) => e.t === 'msg' && e.lines[0] === '水の守りの歌が、みんなを包んでいる…' && e.fx?.type === 'song'));
   assert.deepEqual(b1.snapshot().temple, { song: SONG.waves });
   const b2 = mk({});
   assert.equal(b2.song, undefined);
@@ -427,7 +427,7 @@ test('水の守りの歌: 真の姿の 戦いを 始める 時、家族の だ�
   assert.equal(mk(all, ['morgana', 'morgana', 'morgana']).song, undefined);
 });
 
-test('水の守りの歌: はじめの 大波が 軽く なる（つぎの 大波からは ふつう）', () => {
+test('水の守りの歌: 初めの 大波が 軽く なる（つぎの 大波からは 普通）', () => {
   const waveDmg = (song, times = 1) => {
     const b = battle(['morgana_true'], { boss: true, seed: 23, song });
     const m = b.enemies[0];
@@ -446,18 +446,18 @@ test('水の守りの歌: はじめの 大波が 軽く なる（つぎの 大�
   };
   const [plain] = waveDmg(false);
   const sung = waveDmg(true, 2);
-  assert.ok(has(sung[0].ev, '水の守りの歌が、大波のいきおいをやわらげた！'));
+  assert.ok(has(sung[0].ev, '水の守りの歌が、大波の勢いを和らげた！'));
   assert.ok(sung[0].ev.song);
   assert.ok(sung[0].dmg < plain.dmg * (SONG.cut + 0.1), `${sung[0].dmg} < ${plain.dmg}`);
   assert.equal(sung[0].b.song.left, SONG.waves - 1);
   if (SONG.waves === 1) {
-    assert.ok(has(sung[0].ev, '水の守りの歌は、しずかに消えていった'));
-    assert.ok(!has(sung[1].ev, 'やわらげた'), '2回目は ふつう');
+    assert.ok(has(sung[0].ev, '水の守りの歌は、静かに消えていった'));
+    assert.ok(!has(sung[1].ev, '和らげた'), '2回目は 普通');
   }
 });
 
 // ───────────── 水のろう ─────────────
-test('水のろう: 1人を とじこめる（敵の がわに ろうが 出る）。その 人の 番が 2回 くるまで 動けない → はじけて 出られる（経験値は ない）', () => {
+test('水のろう: 1人を 閉じ込める（敵の がわに ろうが 出る）。その 人の 番が 2回 くるまで 動けない → はじけて 出られる（経験値は ない）', () => {
   const b = battle(['morgana_true'], { boss: true, seed: 25 });
   const m = b.enemies[0];
   const t = b.allies[1];
@@ -469,7 +469,7 @@ test('水のろう: 1人を とじこめる（敵の がわに ろうが 出る�
   assert.equal(p.inside.name, t.name);
   assert.deepEqual(t.status.prison.turns, 2);
   assert.ok(e1.joined?.some((j) => j.id === p.id) && e1.fx.type === 'prison');
-  assert.ok(has(e1, `${t.name}は、水のろうにとじこめられた！`));
+  assert.ok(has(e1, `${t.name}は、水のろうに閉じ込められた！`));
   assert.ok(pub(t).status.includes('prison'));
   assert.equal(templeCond(b, m, 'noPrison'), false, 'ろうは 1つまで');
   // 番が 来ても 動けない
@@ -490,7 +490,7 @@ test('水のろう: 1人を とじこめる（敵の がわに ろうが 出る�
   assert.ok(!b.killed.includes(PRISON), '経験値は ない');
 });
 
-test('水のろう: ろうを 攻撃して こわすと 早く 出られる。モルガナが たおれると ろうも 消える。動ける 味方が 1人なら つかわない', () => {
+test('水のろう: ろうを 攻撃して こわすと 早く 出られる。モルガナが 倒れると ろうも 消える。動ける 味方が 1人なら 使わない', () => {
   const b = battle(['morgana_true'], { boss: true, seed: 27 });
   const m = b.enemies[0];
   const [w, t] = b.allies;
@@ -503,7 +503,7 @@ test('水のろう: ろうを 攻撃して こわすと 早く 出られる。�
   assert.ok(has(ev, '水のろうが、こわれた！') && has(ev, `${t.name}は、水のろうから助け出された！`));
   assert.ok(!t.status.prison);
   assert.ok(!b.killed.includes(PRISON));
-  assert.ok(m.alive && !b.pendingEnd, 'まだ 戦いは つづく');
+  assert.ok(m.alive && !b.pendingEnd, 'まだ 戦いは 続く');
   // モルガナが たおれる → ろうも 消えて 中の 人が 出る（戦いが おわる）
   act(b, m, { type: 'ability', id: 'm_water_prison', target: t.id });
   p = b.enemies.find((e) => e.species === PRISON && e.alive);
@@ -601,7 +601,7 @@ test('鏡のうつし身: パーティーの 人数ぶん（家族・仲間の �
   assert.equal(MONSTERS[UTSUSHIMI].exp, 1500);
 });
 
-test('鏡のうつし身: 技は 仲間の オートの AI で えらぶ（味方を ねらう・うつし身どうしで 回復）。最後まで 戦える（にげない・こわれない）', () => {
+test('鏡のうつし身: 技は 仲間の オートの AI で 選ぶ（味方を ねらう・うつし身どうしで 回復）。最後まで 戦える（にげない・こわれない）', () => {
   const { allies } = mirrorParty();
   const b = new Battle({ rng: makeRng(43), allies, enemies: [UTSUSHIMI], canFlee: false });
   const allyIds = new Set(b.allies.map((x) => x.id));
@@ -627,11 +627,11 @@ test('鏡のうつし身: 技は 仲間の オートの AI で えらぶ（味�
     b.tick(50);
     t += 50;
   }
-  assert.ok(['win', 'lose'].includes(b.result?.outcome), `おわる: ${b.result?.outcome}`);
+  assert.ok(['win', 'lose'].includes(b.result?.outcome), `終わる: ${b.result?.outcome}`);
   if (b.result.outcome === 'win') assert.deepEqual(b.result.killed, Array(4).fill(UTSUSHIMI));
 });
 
-test('鏡のうつし身: 家族の キャラ（家族を 仲間に つれている）で 遊んでいても、きまった 戦いが はじまって おわる', { timeout: 60000 }, async () => {
+test('鏡のうつし身: 家族の キャラ（家族を 仲間に つれている）で 遊んでいても、決まった 戦いが 始まって 終わる', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(45), rateLimit: false });
   const mama = new Bot(world, 'ママ');
   await mama.login();
@@ -665,7 +665,7 @@ test('鏡のうつし身: 家族の キャラ（家族を 仲間に つれてい
 });
 
 // ───────────── オートの 仲間・シミュレーション ─────────────
-test('オートの 仲間: どの きまった 戦いも しかけで 止まらず 最後まで 戦える（知っている・知らない）', () => {
+test('オートの 仲間: どの 決まった 戦いも しかけで 止まらず 最後まで 戦える（知っている・知らない）', () => {
   for (const enc of ['mirror_knights', 'utsushimi', 'prison_guards', 'morgana', 'morgana_true']) {
     for (const know of [true, false]) {
       const group = FIXED_ENCOUNTERS[enc].group.flatMap(([sp, n]) => Array(n).fill(sp));
@@ -703,7 +703,7 @@ function stubG(w, h) {
 }
 const outside = (pts, w, h, extra = 0.6) => pts.filter(([x, y]) => x < -(1 + extra) / w || x > 1 + (1 + extra) / w || y < -(1 + extra) / h || y > 1 + (1 + extra) / h);
 
-test('絵: 神殿の 魔物・番人・うつし身・水のろう・モルガナ 2つの すがた（パレットの 中・はみださない・2コマ・大きさ）', () => {
+test('絵: 神殿の 魔物・番人・うつし身・水のろう・モルガナ 2つの 姿（パレットの 中・はみださない・2コマ・大きさ）', () => {
   const BW = 256, BASE_Y = 124;
   for (const id of TEMPLE) {
     const d = MONSTER_ART[id];
@@ -727,8 +727,8 @@ test('絵: 神殿の 魔物・番人・うつし身・水のろう・モルガ�
     d.draw(b.g, 1);
     assert.notDeepEqual(a.pts, b.pts, `${id}: コマで うごく`);
     const used = new Set([...a.colors, ...b.colors].map((c) => c.toLowerCase()));
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: つかわない いろ`);
-    if (MONSTERS[id].flying) assert.ok(W > H, `${id}: とぶ 魔物は よこに ひろい`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: 使わない いろ`);
+    if (MONSTERS[id].flying) assert.ok(W > H, `${id}: 飛ぶ 魔物は 横に ひろい`);
   }
   const area = (id) => MONSTER_ART[id].size[0] * MONSTER_ART[id].size[1];
   assert.ok(area('trick_mirror') < area('mirror_knight'), 's は m より 小さい');
@@ -768,7 +768,7 @@ test('絵: 戦いの 背景 3つ（砂の底の神殿・鏡の間・水鏡の広
     assert.ok(anims.has(a), a);
     assert.equal(playTempleFx(fx, a, [{ x: 100, y: 60 }], null), true, a);
   }
-  assert.equal(playTempleFx(fx, 'slash_fast', [{ x: 1, y: 1 }], null), false, 'ほかの 技は ふつうの エフェクト');
+  assert.equal(playTempleFx(fx, 'slash_fast', [{ x: 1, y: 1 }], null), false, 'ほかの 技は 普通の エフェクト');
 });
 
 // ───────────── 文字 ─────────────

@@ -1010,7 +1010,7 @@ export class GameWorld {
       addItem(c, chest.item, n);
       steps.push(['say', null, `${c.name}は宝箱を開けた！\n${ITEMS[chest.item].name}${n > 1 ? `を${n}個` : 'を'}手に入れた！`]);
       if (chest.item === 'cave_key') {
-        c.objective = 'カギで、おくのとびらを開けよう';
+        c.objective = 'カギで、奥のとびらを開けよう';
         steps.push(['objective', c.objective]);
       }
     }
@@ -1065,7 +1065,7 @@ export class GameWorld {
     const loot = searchLoot(s.map, tx, ty);
     this.markDirty();
     if (!loot) {
-      if (tile === T.BOOKSHELF) return runSteps(this, s, [['say', null, hint || 'むずかしそうな本が並んでいる…\n「魔法剣の基本」「星の歌」…']]);
+      if (tile === T.BOOKSHELF) return runSteps(this, s, [['say', null, hint || '難しそうな本が並んでいる…\n「魔法剣の基本」「星の歌」…']]);
       return runSteps(this, s, [['say', null, `${nm}を調べた。\nしかし何も見つからなかった。`]]);
     }
     if (loot.gold) {
@@ -1132,7 +1132,7 @@ export class GameWorld {
         const inv = s.invitedBy;
         s.invitedBy = null;
         const inviter = inv && this.sessions.get(inv.sid);
-        if (inviter) this.send(inviter, { t: 'toast', text: `${s.char.name}は今はむずかしいようだ…` });
+        if (inviter) this.send(inviter, { t: 'toast', text: `${s.char.name}は今は難しいようだ…` });
         return;
       }
       case 'leave': {

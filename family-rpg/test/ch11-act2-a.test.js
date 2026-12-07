@@ -96,7 +96,7 @@ async function runPath(bot, S, opts) {
   return path;
 }
 
-test('名前の 約束: マップ 8まい・タイル 661〜700・宝箱の id・一本の 線・しるし 12こ まで・台本・やり直しの 行き先・曲・字の きまり・かりは 本体から 読まない', () => {
+test('名前の 約束: マップ 8まい・タイル 661〜700・宝箱の id・一本の 線・しるし 12こ まで・台本・やり直しの 行き先・曲・字の 決まり・かりは 本体から 読まない', () => {
   assert.deepEqual(CH11B_MAPS, ['c11b_front', 'c11b_back', 'c11b_tower1', 'c11b_tower2', 'c11b_tower3', 'c11b_towerb1', 'c11b_towerb2', 'c11b_towerb3']);
   for (const id of C11B_MAP_IDS) {
     const m = MAPS[id];
@@ -178,7 +178,7 @@ test('名前の 約束: マップ 8まい・タイル 661〜700・宝箱の id�
   assert.ok(SHOPS.c11b_arms.items.length && SHOPS.c11b_back_shop.items.length && SHOPS.c11b_back_shop.items.every((i) => ITEMS[i]));
 });
 
-test('台本の きまり: 明かすのは きまりと スピカが だれか まで・女王は 出ない・少年は ひとこと だけ・カイ・ソリトゥス・鏡・8つめの 音・もとの 昔話の 言葉を 書かない', () => {
+test('台本の 決まり: 明かすのは 決まりと スピカが だれか まで・女王は 出ない・少年は 一言 だけ・カイ・ソリトゥス・鏡・8つめの 音・もとの 昔話の 言葉を 書かない', () => {
   const S = openScripts();
   const all = Object.fromEntries([...C11B_LINE, ...C11B_MARKS, C11B_ACT0].map((f) => [f, true]));
   const story = [
@@ -196,12 +196,12 @@ test('台本の きまり: 明かすのは きまりと スピカが だれか �
   // 女王は 出ない（話さない・すがたも ない）。言葉は トモシビの「ひとりむすめ」だけ
   const says = [story, others].flat(2).filter((s) => Array.isArray(s) && s[0] === 'say');
   assert.ok(!says.some((s) => String(s[1] || '').includes('女王')), '女王は 話さない');
-  assert.ok(!text.includes('queen'), '女王の すがたは ない');
+  assert.ok(!text.includes('queen'), '女王の 姿は ない');
   const tell = says.filter((s) => s[2].includes('女王'));
-  assert.ok(tell.length && tell.every((s) => s[1] === 'トモシビ' && s[2].includes('ひとりむすめ')), '女王の ことは「ひとりむすめ」だけ');
+  assert.ok(tell.length && tell.every((s) => s[1] === 'トモシビ' && s[2].includes('一人むすめ')), '女王の ことは「ひとりむすめ」だけ');
   // きまり（光の はかり・ながされる）は うらの 町で トモシビ が 言う
   const back = JSON.stringify(story[3]);
-  assert.ok(back.includes('光のはかり') && back.includes('ながされる') && back.includes('下の世界へ、おとされる') && back.includes('わたしも？'));
+  assert.ok(back.includes('光のはかり') && back.includes('ながされる') && back.includes('下の世界へ、落とされる') && back.includes('わたしも？'));
   assert.ok(back.includes('消された名前のランプは、名前の塔に、しまってある'));
   // 少年は さいごの ひとこと だけ（名前も すがたも 出さない。かげ）
   const end = JSON.stringify(story[6]);
@@ -212,14 +212,14 @@ test('台本の きまり: 明かすのは きまりと スピカが だれか �
   // スピカは 自分で 決める・オボロは たおれない（引く）・題の 画面
   assert.ok(end.includes('わたし、お母様に、会いにいく') && end.includes('光のはかりの日に、また') && end.includes('第2幕　クリア！'));
   assert.ok(end.includes(C11B_OBORO_NAME) && C11B_OBORO_SHORT === 'オボロ', 'ボスの 名前は c11b-flags.js');
-  assert.ok(end.includes('下の世界のことは、すべて、おわすれください'));
-  assert.ok(JSON.stringify(story[5]).includes(C11B_KEEPER_NAME) && JSON.stringify(story[5]).includes('女王様の、ひとりむすめじゃ'));
+  assert.ok(end.includes('下の世界のことは、全て、おわすれください'));
+  assert.ok(JSON.stringify(story[5]).includes(C11B_KEEPER_NAME) && JSON.stringify(story[5]).includes('女王様の、一人むすめじゃ'));
   assert.ok(JSON.stringify(story[0]).includes(C11B_TITLE.act) && C11B_TITLE.act === '第2幕　月の都と、名前のランプ', '題の 画面');
   const city = JSON.stringify(story[1]);
   assert.ok(city.includes('下の世界の方は、光が、うすいですね') && city.includes('光のはかりの前です。\\nお通しできません') && city.includes('…ここ、知ってる') && city.includes('でも…ない'));
 });
 
-test('閉じた 幕（PART3_C11B_OPEN）: 第1幕 クリアの あとも 何も かわらない（目標・きりの 門・門の 文）・幕を 開けた 形も ためす', () => {
+test('閉じた 幕（PART3_C11B_OPEN）: 第1幕 クリアの あとも 何も 変わらない（目標・きりの 門・門の 文）・幕を 開けた 形も ためす', () => {
   const a1 = flagsOf(...UPTO(C11B_ACT0));
   const has1 = (f) => !!a1[f];
   const closed = c11bScripts(c11bTitleSteps, false);
@@ -231,15 +231,15 @@ test('閉じた 幕（PART3_C11B_OPEN）: 第1幕 クリアの あとも 何も 
     assert.ok(CH11_PROGRESS.some(([, t]) => t === C11A_OBJ.act1));
     assert.ok(!(C11B_OBJ.start in CH11_OBJECTIVE_TARGETS));
     assert.deepEqual(BODY.start(ctx(a1)), [], '本体の 台本も 始まらない');
-    assert.ok(JSON.stringify(BODY.gate(ctx(a1))).includes('アップデート'), '門を しらべた 文も 今の まま');
+    assert.ok(JSON.stringify(BODY.gate(ctx(a1))).includes('アップデート'), '門を 調べた 文も 今の まま');
     const pir = JSON.stringify(SCRIPTS.c11a_pirate_event(ctx(flagsOf(...UPTO('c11a_beast'), 'c11a_light1', 'c11a_light2', 'c11a_light3'))));
-    assert.ok(pir.includes(C11A_OBJ.act1), '第1幕の さいごの 場面の 目標も 今の まま');
+    assert.ok(pir.includes(C11A_OBJ.act1), '第1幕の 最後の 場面の 目標も 今の まま');
   }
   assert.equal(act1ClearObjective(true), C11B_OBJ.start);
   // 星座の門の むこうは きりの まま（c11b_start が ない）。船で 行けるのは 門まで
   for (const g of sea.gates.filter((q) => q.flag === C11B.start)) assert.equal(effectiveTile(sea, g.x, g.y, has1), T.C11A_MIST);
   const R = flowReach(sea, [SEA_ARRIVE11A.x, SEA_ARRIVE11A.y], has1);
-  for (const k of R.stops) assert.ok(Number(k.split(',')[1]) >= SEA_GATE11A.y, `門の むこうへは 行けない ${k}`);
+  for (const k of R.stops) assert.ok(Number(k.split(',')[1]) >= SEA_GATE11A.y, `門の 向こうへは 行けない ${k}`);
   assert.ok(!R.pits.has(`${SEA_MOON_PIER11B.x},${SEA_MOON_PIER11B.y}`));
   // 門の 前の 場面 0 の マスは、閉じて いる 間 何も しない（台本が から）
   const tr = sea.triggers.find((t) => t.script === 'c11b_start_event');
@@ -257,7 +257,7 @@ test('閉じた 幕（PART3_C11B_OPEN）: 第1幕 クリアの あとも 何も 
   assert.equal(sp.actTitle, '月の都と、名前のランプ');
 });
 
-test('目標: すすみぐあいから なおせる・行き先と ひとこと・第1幕 クリアの 目標の つなぎ', () => {
+test('目標: 進みぐあいから なおせる・行き先と 一言・第1幕 クリアの 目標の つなぎ', () => {
   const o = (...fl) => objective11b(hasOf([C11B_ACT0, ...fl]));
   assert.equal(o(), C11B_OBJ.start);
   assert.equal(o(C11B.start), C11B_OBJ.city);
@@ -278,22 +278,22 @@ test('目標: すすみぐあいから なおせる・行き先と ひとこと�
     assert.ok(CH11B_OBJECTIVE_TARGETS[t]?.length, `行き先: ${t}`);
     for (const p of CH11B_OBJECTIVE_TARGETS[t]) assert.ok(MAPS[p.map] && !isBlocked(MAPS[p.map], p.x, p.y, () => true) || MAPS[p.map].warpAt.has(p.y * MAPS[p.map].w + p.x) || MAPS[p.map].npcs.some((n) => n.x === p.x && n.y === p.y), `${t} ${p.map} ${p.x},${p.y}`);
     const talk = CH11B_OBJECTIVE_TALK[t];
-    assert.ok(talk, `ひとこと: ${t}`);
-    for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k] && [...talk[k]].length >= 9, `${t} ${k} は 9字 いじょう`);
+    assert.ok(talk, `一言: ${t}`);
+    for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k] && [...talk[k]].length >= 9, `${t} ${k} は 9字 以上`);
   }
   // 第1幕の さいごの 場面は act1ClearObjective（前の 幕の テストが まぜなおしても 同じ 文）
   const pir = JSON.stringify(SCRIPTS.c11a_pirate_event(ctx(flagsOf(...UPTO('c11a_beast'), 'c11a_light1', 'c11a_light2', 'c11a_light3'))));
   assert.ok(pir.includes(act1ClearObjective()));
 });
 
-test('前の 章を こわさない: 星の海に 足したのは 門の むこう（きりの 先）と 場面 0 の マスだけ', () => {
+test('前の 章を こわさない: 星の海に 足したのは 門の 向こう（きりの 先）と 場面 0 の マスだけ', () => {
   const sea = MAPS.c11_sea;
   for (let y = SEA_GATE11A.y; y < sea.h; y++) for (let x = 0; x < sea.w; x++) {
     const t = sea.tiles[y * sea.w + x];
     assert.ok(t < C11B_TILE_FIRST || t > C11B_TILE_LAST, `${x},${y} は 前の まま`);
   }
   for (const g of sea.gates.filter((q) => q.flag === C11B.start)) assert.ok(g.y < SEA_GATE11A.y);
-  for (const w of sea.warps.filter((q) => q.to.map.startsWith('c11b_'))) assert.ok(w.y < SEA_GATE11A.y, '都の はとばは 門の むこう');
+  for (const w of sea.warps.filter((q) => q.to.map.startsWith('c11b_'))) assert.ok(w.y < SEA_GATE11A.y, '都の はとばは 門の 向こう');
   const add = sea.triggers.filter((t) => /^c11b_/.test(t.script));
   assert.deepEqual(add.map((t) => [t.script, t.x, t.y, t.w, t.h]), [['c11b_start_event', SEA_SCENE0_11B.x, SEA_SCENE0_11B.y, SEA_SCENE0_11B.w, SEA_SCENE0_11B.h]]);
   for (const f of [() => false, hasOf(UPTO('c11a_pirate'))]) assert.ok(!condOk(add[0].show, f), '第1幕を クリアするまで 出ない');
@@ -302,7 +302,7 @@ test('前の 章を こわさない: 星の海に 足したのは 門の むこ�
   assert.ok(!condOk(pir.show, hasOf(UPTO(C11B_ACT0))));
 });
 
-test('おもてと うらの 形が 同じ: 同じ 大きさ・まわりの かべ・月影の 戸の 場所・もとの 形の かべ', () => {
+test('おもてと うらの 形が 同じ: 同じ 大きさ・周りの かべ・月影の 戸の 場所・もとの 形の かべ', () => {
   const ROWS = [CITY_ROWS11B, TOWER_ROWS11B[1], TOWER_ROWS11B[2], TOWER_ROWS11B[3]];
   C11B_PAIRS.forEach(([fid, bid], n) => {
     const F = MAPS[fid], B = MAPS[bid];
@@ -316,8 +316,8 @@ test('おもてと うらの 形が 同じ: 同じ 大きさ・まわりの か�
       const ch = ROWS[n][y][x];
       if (ch === '#') assert.ok(isBlocked(F, x, y, () => true) && isBlocked(B, x, y, () => true), `${fid} ${x},${y} かべ`);
       if (x === 0 || y === 0 || x === F.w - 1 || y === F.h - 1) {
-        if (!F.warpAt.has(y * F.w + x)) assert.ok(isBlocked(F, x, y, () => true), `${fid} ${x},${y} まわり`);
-        if (!B.warpAt.has(y * B.w + x)) assert.ok(isBlocked(B, x, y, () => true), `${bid} ${x},${y} まわり`);
+        if (!F.warpAt.has(y * F.w + x)) assert.ok(isBlocked(F, x, y, () => true), `${fid} ${x},${y} 回り`);
+        if (!B.warpAt.has(y * B.w + x)) assert.ok(isBlocked(B, x, y, () => true), `${bid} ${x},${y} 回り`);
       }
       // 戸の 両がわは 立てる
       if (ch === 'D') assert.ok(!isBlocked(F, x, y, () => false) && !isBlocked(B, x, y, () => false), `${fid} 戸 ${x},${y}`);
@@ -329,7 +329,7 @@ test('おもてと うらの 形が 同じ: 同じ 大きさ・まわりの か�
   });
 });
 
-test('どの 区切りも とける・行き止まりが ない（道さがし）・星の海の 北も 流れで 行き止まりが ない', () => {
+test('どの 区切りも とける・行き止まりが ない（道探し）・星の海の 北も 流れで 行き止まりが ない', () => {
   const base = hasOf([C11B.rule, C11B.start, C11B_ACT0]);
   const doorsUsed = {};
   for (const S of C11B_SECTIONS) {
@@ -370,7 +370,7 @@ test('どの 区切りも とける・行き止まりが ない（道さがし�
   assert.ok(MAPS.c11b_front.warps.some((w) => w.to.map === 'c11_sea' && Math.floor(w.to.x) === SEA_MOON_OUT11B.x && Math.floor(w.to.y) === SEA_MOON_OUT11B.y));
 });
 
-test('サーバー: 月影の 戸（乗って A で 同じ 場所の もう 片方・ついていく 仲間も）・光の ゆか・ランプと かげの 橋・橋が 消えたら よける', async () => {
+test('サーバー: 月影の 戸（乗って A で 同じ 場所の もう 片方・ついていく 仲間も）・光の ゆか・ランプと 影の 橋・橋が 消えたら よける', async () => {
   const world = fixedWorld(11201);
   const { bot, c } = await act0Player(world, 'ソラ', C11B.tower);
   const D = CITY_POS11B.door;
@@ -400,7 +400,7 @@ test('サーバー: 月影の 戸（乗って A で 同じ 場所の もう 片�
   const m2 = MAPS.c11b_tower2, b2 = MAPS.c11b_towerb2;
   const [blue, gold] = [m2.c11b.lamps.find((q) => q.c === 'a'), m2.c11b.lamps.find((q) => q.c === 'b')];
   const brBlue = b2.c11b.bridges.find((q) => q.f === blue.f), brGold = b2.c11b.bridges.find((q) => q.f === gold.f);
-  assert.ok(isBlocked(b2, brBlue.x, brBlue.y, has()) && isBlocked(b2, brGold.x, brGold.y, has()), 'はじめは 橋が ない');
+  assert.ok(isBlocked(b2, brBlue.x, brBlue.y, has()) && isBlocked(b2, brGold.x, brGold.y, has()), '初めは 橋が ない');
   await place(bot, C11B_MAP.tower2, blue.x + 1, blue.y);
   await examine(bot, blue.x, blue.y);
   assert.ok(c.flags[blue.f] && !isBlocked(b2, brBlue.x, brBlue.y, has()) && isBlocked(b2, brGold.x, brGold.y, has()));
@@ -420,7 +420,7 @@ test('サーバー: 月影の 戸（乗って A で 同じ 場所の もう 片�
   assert.ok(bot.msgs.some((m) => m.t === 'toast' && m.text.includes('青いランプが、ともった')));
 });
 
-test('助け（ホタル）: 同じ 区切りで 長く 歩いても すすまないと、次の 戸が 光る・すすむと 消える', async () => {
+test('助け（ホタル）: 同じ 区切りで 長く 歩いても 進まないと、次の 戸が 光る・進むと 消える', async () => {
   const world = fixedWorld(11202);
   const { bot } = await act0Player(world, 'ソラ', C11B.rule);
   const S = SEC.c1;
@@ -448,7 +448,7 @@ test('助け（ホタル）: 同じ 区切りで 長く 歩いても すすま�
   assert.equal(lastSnap(bot)?.h?.[2], 'floor', '1階は まず 光の ゆか');
 });
 
-test('家族 2人: おもてと うらに 分かれて、ゆか・ランプを 同時に 使える（もう 片方に 知らせる・しるしは リーダー）・ひとりでも とける', async () => {
+test('家族 2人: おもてと うらに 分かれて、ゆか・ランプを 同時に 使える（もう 片方に 知らせる・しるしは リーダー）・一人でも とける', async () => {
   const world = fixedWorld(11203);
   const { A, B, oA, oB } = await party2(world, C11B.tower);
   const F1 = MAPS.c11b_tower1.c11b.floors[0];
@@ -489,10 +489,10 @@ test('家族 2人: おもてと うらに 分かれて、ゆか・ランプを �
   for (const q of [...bridgeG].sort((a, b) => b.y - a.y)) await stepOn(A.bot, q.x, q.y, oA);
   assert.equal(A.bot.s.map, C11B_MAP.towerb2);
   assert.ok(tile(A.bot.s)[1] <= Math.min(...bridgeG.map((q) => q.y)), 'A は 戸を くぐらずに 上の 床へ');
-  assert.ok(one >= 5, `ひとりだと 戸を ${one}回`);
+  assert.ok(one >= 5, `一人だと 戸を ${one}回`);
 });
 
-test('サーバー: 回線が 切れて すぐ もどる（同じ セッションを ひきつぐ）→ 消えた 橋の 上なら 近くの 立てる マス・あけた とびらは そのまま', async () => {
+test('サーバー: 回線が 切れて すぐ もどる（同じ セッションを ひきつぐ）→ 消えた 橋の 上なら 近くの 立てる マス・開けた とびらは そのまま', async () => {
   const world = fixedWorld(11204, { offline: false, checkPassword: () => true });
   const A = await act0Player(world, 'ソラ', C11B.tower);
   const b2 = MAPS.c11b_towerb2;
@@ -516,7 +516,7 @@ test('サーバー: 回線が 切れて すぐ もどる（同じ セッショ�
   assert.ok(A.c.flags.c11b_d1, 'あけた とびらは そのまま（セーブ）');
 });
 
-test('通し（ひとり）: 星座の門の むこう → 月の都（おもて → うら）→ 裏道 → 名前の 塔 1〜3階 → 番人 → スピカの ランプ → オボロ → c11_act2', async () => {
+test('通し（一人）: 星座の門の 向こう → 月の都（おもて → うら）→ 裏道 → 名前の 塔 1〜3階 → 番人 → スピカの ランプ → オボロ → c11_act2', async () => {
   const world = fixedWorld(11205);
   const { bot, c } = await act0Player(world, 'ソラ', C11B_ACT0);
   const fought = [];
@@ -572,7 +572,7 @@ test('通し（ひとり）: 星座の門の むこう → 月の都（おもて
   await runPath(bot, SEC.t3, o);
   assert.deepEqual(fought.filter((f) => f === C11B_BATTLE.keeper), [C11B_BATTLE.keeper], '番人は 1回');
   assert.ok(c.flags[C11B.keeper] && c.flags[C11B.lamp] && c.keyItems?.includes(NAME_LAMP));
-  assert.ok(said(bot, 'ひとりむすめ'));
+  assert.ok(said(bot, '一人むすめ'));
   assert.equal(c.objective, C11B_OBJ.terrace);
   // T3 テラス
   await walkTo(bot, TOWER_POS11B[3].terrace.x, TOWER_POS11B[3].terrace.y + 1, o);
@@ -588,7 +588,7 @@ test('通し（ひとり）: 星座の門の むこう → 月の都（おもて
 });
 
 // ───────────── 第102回 C1班: 1マス はばの 道の 曲がりかど（スマホの スティック）─────────────
-test('かど: 裏道・塔への 道・塔の 中の 1マス はばの 曲がり角は 内がわを 広げた（同じ 形の きまりの まま）・かどで すべる（スティックが ななめでも まがれる。第102回 M1班から みんなの 歩き方）', async () => {
+test('かど: 裏道・塔への 道・塔の 中の 1マス はばの 曲がり角は 内がわを 広げた（同じ 形の 決まりの まま）・かどで すべる（スティックが ななめでも 曲がれる。第102回 M1班から みんなの 歩き方）', async () => {
   const { Field } = await import('../public/js/client/field.js');
   const { walkStep } = await import('../public/js/client/walk.js');
   const ALL = () => true;

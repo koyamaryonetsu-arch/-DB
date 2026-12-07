@@ -83,7 +83,7 @@ function buildStair1() {
   const m = stairMap(C10D_MAP.stair1, '星の階段', STAIR1_ROWS, P, 1, C10D_CHEST_IDS.slice(0, 1));
   warp(m, P.up, C10D_MAP.stair2, STAIR2_POS.entry, 'up');
   warp(m, P.down, TOWER_TOP10D, TOP_BACK10D, 'down');
-  m.areaName = (x, y) => (y >= 28 ? '星の階段　はじめの踊り場' : '星の階段');
+  m.areaName = (x, y) => (y >= 28 ? '星の階段　初めの踊り場' : '星の階段');
   return m;
 }
 function buildStair2() {

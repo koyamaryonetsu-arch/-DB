@@ -7,7 +7,7 @@ export const ADV_ABILITIES = {
   bm_moroba: {
     name: 'もろば斬り', kana: 'もろばぎり', kind: 'skill', job: 'battlemaster', mp: 0, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 2.0, recoil: 0.25 },
-    desc: '身を捨てた一撃。あたえたダメージの4分の1を自分も受ける。', cast: '{a}のもろば斬り！', anim: 'slash_heavy', sword: true,
+    desc: '身を捨てた一撃。与えたダメージの4分の1を自分も受ける。', cast: '{a}のもろば斬り！', anim: 'slash_heavy', sword: true,
   },
   bm_musou: {
     name: 'むそうぎり', kana: 'むそうぎり', kind: 'skill', job: 'battlemaster', mp: 4, target: 'enemy', weapon: 'blade',
@@ -113,7 +113,7 @@ export const ADV_ABILITIES = {
   pr_cannon: {
     name: 'たいほう', kana: 'たいほう', kind: 'skill', job: 'pirate', mp: 10, target: 'enemies', spellLike: true,
     effect: { type: 'magic', element: 'blast', base: [50, 65], thr: 40 },
-    desc: '船のたいほうを撃ち込む。敵全体に爆発のダメージ。', cast: '{a}の合図でたいほうが火をふいた！', anim: 'blast2',
+    desc: '船の大砲を撃ち込む。敵全体に爆発のダメージ。', cast: '{a}の合図で大砲が火をふいた！', anim: 'blast2',
   },
 
   // ───────────── 聖拳士 ─────────────
@@ -308,7 +308,7 @@ export const ADV_ABILITIES = {
   dk_crest: {
     name: '竜の紋章', kana: 'りゅうのもんしょう', kind: 'skill', job: 'dragon_knight', mp: 8, target: 'self',
     effect: { type: 'heal', base: [220, 260], thr: 50 },
-    desc: 'ひたいの竜の紋章がかがやき、自分のキズをいやす。', cast: '{a}のひたいに竜の紋章が浮かび上がった！', anim: 'heal2',
+    desc: '額の竜の紋章がかがやき、自分のキズをいやす。', cast: '{a}の額に竜の紋章が浮かび上がった！', anim: 'heal2',
   },
   dk_ikari: {
     name: '竜のいかり', kana: 'りゅうのいかり', kind: 'skill', job: 'dragon_knight', mp: 10, target: 'enemies',
@@ -438,7 +438,7 @@ export const ADV_ABILITIES = {
   ms_soul: {
     name: 'ソウルイーター', kana: 'そうるいーたー', kind: 'skill', job: 'magic_swordsman', mp: 6, target: 'enemy',
     effect: { type: 'drainHp', mult: 1.4 },
-    desc: '敵の命を吸い取る剣。あたえたダメージの半分HPが回復する。', cast: '{a}のソウルイーター！', anim: 'dark_slash',
+    desc: '敵の命を吸い取る剣。与えたダメージの半分HPが回復する。', cast: '{a}のソウルイーター！', anim: 'dark_slash',
   },
   ms_jubaku: {
     name: 'じゅばくのやいば', kana: 'じゅばくのやいば', kind: 'skill', job: 'magic_swordsman', mp: 6, target: 'enemy', weapon: 'blade',

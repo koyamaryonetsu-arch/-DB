@@ -63,7 +63,7 @@ test('第45回 ドラクエふうの え: 11しゅるい 全部 ある（id は 
     assert.equal(new Set(d.pal).size, d.pal.length, `${id}: pal に おなじ いろが ない`);
     assert.equal(typeof d.draw, 'function', `${id}: draw`);
     if (d.field !== undefined) assert.ok(d.field >= 20 && d.field <= 32, `${id}: field`);
-    assert.equal(d.npc, undefined, `${id}: ふつうの NPC の 大きさ`);
+    assert.equal(d.npc, undefined, `${id}: 普通の NPC の 大きさ`);
   }
 });
 
@@ -83,7 +83,7 @@ test('第45回 ドラクエふうの え: 2コマ とも かける（いろは �
       assert.deepEqual(out.slice(0, 3), [], `${id} コマ${f}: え から はみだす`);
       sig.push(JSON.stringify(s.pts));
     }
-    assert.notEqual(sig[0], sig[1], `${id}: コマ1 は こうげきの ポーズ`);
+    assert.notEqual(sig[0], sig[1], `${id}: コマ1 は 攻撃の ポーズ`);
     const sm = stubG(16, 16);
     assert.doesNotThrow(() => d.draw(sm.g, 1), `${id} 小さい え`);
   }
@@ -94,7 +94,7 @@ test('第45回 ドラクエふうの え: S ランクは 大きな 魔物の 大
   for (const id of BIG) {
     const [w, h] = MONSTER_ART[id].size;
     assert.ok(Math.max(w, h) >= 56, `${id}: 大きい（${w}×${h}）`);
-    assert.ok(MONSTER_ART[id].field >= 25, `${id}: フィールドでも すこし 大きく`);
+    assert.ok(MONSTER_ART[id].field >= 25, `${id}: フィールドでも 少し 大きく`);
     for (const s of SPECIES.filter((x) => !BIG.includes(x))) assert.ok(area(id) > area(s), `${id} は ${s} より 大きい`);
   }
   // ぷるりんクイーンは キングぷるりんと おなじ くらい、ゴールドは ふつうの ぷるりんより すこし 大きい くらい
@@ -103,7 +103,7 @@ test('第45回 ドラクエふうの え: S ランクは 大きな 魔物の 大
   assert.ok(Math.max(...MONSTER_ART.petit_devil.size) <= 30, 'プチデビは 小さい');
 });
 
-test('第45回 ドラクエふうの え: データに あれば その え が つかわれる（データが まだ なければ とばす）', (t) => {
+test('第45回 ドラクエふうの え: データに あれば その え が 使われる（データが まだ なければ 飛ばす）', (t) => {
   const have = SPECIES.filter((id) => MONSTERS[id]);
   if (!have.length) { t.skip('MONSTERS に まだ ドラクエふうの 魔物が ない'); return; }
   for (const id of have) {
@@ -155,15 +155,15 @@ const CASES = [
   ['味方 → みんな（回復）', ALLY4, { fromAlly: false, from: ALLY4[3] }],
 ];
 
-test('第45回 ドラクエふうの 技: 9この えんしゅつ・あたる じかん・音・みかたの まどの えんしゅつが そろう', () => {
+test('第45回 ドラクエふうの 技: 9この えんしゅつ・あたる じかん・音・みかたの 窓の えんしゅつが そろう', () => {
   assert.deepEqual([...DQ_ANIMS].sort(), [...ANIMS].sort());
   for (const a of ANIMS) {
     assert.ok(Number.isFinite(DQ_HIT[a]) && DQ_HIT[a] > 0 && DQ_HIT[a] <= 900, `${a}: あたる じかん`);
     assert.equal(typeof SFX_DQ[DQ_SFX[a]], 'function', `${a}: 音`);
-    assert.ok(['bolt', 'claw', 'fire', 'ice', 'wind', 'dark', 'quake', 'heal'].includes(DQ_ALLY_FX[a]), `${a}: みかたの まど`);
+    assert.ok(['bolt', 'claw', 'fire', 'ice', 'wind', 'dark', 'quake', 'heal'].includes(DQ_ALLY_FX[a]), `${a}: みかたの 窓`);
     assert.ok(!PK_ANIMS.has(a), `${a}: ポケモンの 技と かぶらない`);
   }
-  assert.equal(DQ_ALLY_FX.dq_world_tree, 'heal', '世界じゅは 回復の まど');
+  assert.equal(DQ_ALLY_FX.dq_world_tree, 'heal', '世界じゅは 回復の 窓');
   // つぶの 名前が ポケモンの つぶと かぶらない
   for (const k of Object.keys(DQ_FINE)) { assert.match(k, /^dq[A-Z]/); assert.ok(!(k in PK_FINE), k); }
   const calls = [];
@@ -173,7 +173,7 @@ test('第45回 ドラクエふうの 技: 9この えんしゅつ・あたる �
     SFX_DQ[id](a, (...x) => a.tone(...x));
     assert.ok(calls.length > n, `${id}: 音が なる`);
     // おそすぎない（2びょう いない）
-    for (const c of calls.slice(n)) assert.ok(((c[c.length - 1] && c[c.length - 1].delay) || 0) < 2, `${id}: 音の おくれ`);
+    for (const c of calls.slice(n)) assert.ok(((c[c.length - 1] && c[c.length - 1].delay) || 0) < 2, `${id}: 音の 遅れ`);
   }
   const fake = new Proxy({}, { get: () => () => undefined });
   assert.equal(playDqmFx(fake, 'fire1', ONE, null, {}), false);
@@ -181,7 +181,7 @@ test('第45回 ドラクエふうの 技: 9この えんしゅつ・あたる �
   assert.equal(playDqmFx(fake, 'dq_chomp', [], null, {}), false);
 });
 
-test('第45回 ドラクエふうの 技: 敵1体・敵ぜんたい・みんな（敵が つかう・回復）の どれでも こわれない・2びょう いないで おわる', () => {
+test('第45回 ドラクエふうの 技: 敵1体・敵ぜんたい・みんな（敵が 使う・回復）の どれでも こわれない・2びょう いないで 終わる', () => {
   const sprite = fakeCtx();
   const had = 'document' in globalThis, prev = globalThis.document;
   globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => sprite.ctx }) };
@@ -199,22 +199,22 @@ test('第45回 ドラクエふうの 技: 敵1体・敵ぜんたい・みんな�
         assert.deepEqual(log.nan, [], `${anim} ${name}: NaN`);
         assert.deepEqual(log.neg, [], `${anim} ${name}: マイナスの 半径`);
         assert.ok(t <= 2000, `${anim} ${name}: ${t}ms（2びょう まで）`);
-        assert.ok(t >= DQ_HIT[anim], `${anim} ${name}: あたる 前に おわらない`);
+        assert.ok(t >= DQ_HIT[anim], `${anim} ${name}: あたる 前に 終わらない`);
       }
     }
   } finally { if (had) globalThis.document = prev; else delete globalThis.document; }
 });
 
-test('第45回 ドラクエふうの 技: 竜王のまごの 竜は むきで 出る ところが かわる（味方 → がめんの 下・敵 → 敵の うしろ）', () => {
+test('第45回 ドラクエふうの 技: 竜王のまごの 竜は むきで 出る ところが 変わる（味方 → がめんの 下・敵 → 敵の 後ろ）', () => {
   const dragon = (ts, opts) => {
     const fx = new Effects();
     fx.play('dq_dragon_lord', ts, null, opts);
     return fx.parts.find((p) => p.kind === 'dqDragon');
   };
   const mine = dragon(THREE, { fromAlly: true, from: ALLY4[1] });
-  assert.ok(mine.back && mine.y > BH / 2, '味方が つかう: がめんの 下に うしろすがた');
+  assert.ok(mine.back && mine.y > BH / 2, '味方が 使う: がめんの 下に 後ろすがた');
   const foe = dragon(ALLY4, { fromAlly: false, from: { x: 128, y: 80 } });
-  assert.ok(!foe.back && foe.y < BH / 2, '敵が つかう: 敵の うしろに まえむき');
+  assert.ok(!foe.back && foe.y < BH / 2, '敵が 使う: 敵の 後ろに まえむき');
   // ほのおは 竜の 口から みんなへ
   const fx = new Effects();
   fx.play('dq_dragon_lord', ALLY4, null, { fromAlly: false, from: { x: 128, y: 80 } });

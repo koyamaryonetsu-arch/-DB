@@ -84,7 +84,7 @@ const run = (id, { phase = 0, intensity = 1, pinch = false } = {}, sec) => {
   return { log, eng };
 };
 
-test('第101回 F: 7曲（約束の id）が 区切りで 書いて あり、ゲームの 曲に 入って いる・名前・大きさの そろえ・漢字の しらべ', () => {
+test('第101回 F: 7曲（約束の id）が 区切りで 書いて あり、ゲームの 曲に 入って いる・名前・大きさの そろえ・漢字の 調べ', () => {
   assert.deepEqual(C11A_IDS, IDS);
   for (const id of IDS) {
     const tr = _TRACKS[id];
@@ -102,11 +102,11 @@ test('第101回 F: 7曲（約束の id）が 区切りで 書いて あり、ゲ
   }
   for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
   for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: 繰り返さない`);
-  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
-  assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c11a.js')), '漢字の しらべに 入って いる');
+  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が 重ならない');
+  assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c11a.js')), '漢字の 調べに 入って いる');
 });
 
-test('第101回 F: 区切りの 長さ・ひとまわりの 秒・区切りごとに ちがう・短い 2曲の 長さ', () => {
+test('第101回 F: 区切りの 長さ・ひと周りの 秒・区切りごとに ちがう・短い 2曲の 長さ', () => {
   const range = { c11a_sea: [55, 90], c11a_isle: [55, 90], c11a_perch: [40, 75], c11a_beast: [40, 70], c11a_pirate: [40, 70] };
   const barOf = { c11a_sea: 12, c11a_perch: 12 };
   for (const id of IDS) {
@@ -121,7 +121,7 @@ test('第101回 F: 区切りの 長さ・ひとまわりの 秒・区切りご�
     if (ONCE.includes(id)) continue;
     const [lo, hi] = range[id];
     const sec = formSec(c, c.form, c.loopFrom);
-    assert.ok(sec >= lo && sec <= hi, `${id}: ひとまわり ${sec.toFixed(1)} 秒`);
+    assert.ok(sec >= lo && sec <= hi, `${id}: 一回り ${sec.toFixed(1)} 秒`);
     const loopNames = c.form.slice(c.loopFrom);
     const sig = (nm) => c.parts.map((p, i) => JSON.stringify(c.segs[nm].parts[i].slice(0, 24))).join('|');
     assert.equal(new Set(loopNames.map(sig)).size, new Set(loopNames).size, `${id}: 区切りが ちがう`);
@@ -139,9 +139,9 @@ test('第101回 F: 区切りの 長さ・ひとまわりの 秒・区切りご�
     eng.pump(60);
     const c = compileTrack(_TRACKS[id]);
     const sec = formSec(c, c.form);
-    assert.ok(eng.player.done(60), `${id}: おわる`);
+    assert.ok(eng.player.done(60), `${id}: 終わる`);
     assert.ok(Math.abs(eng.player.endT - sec) < 1e-6, `${id}: ${sec.toFixed(1)} 秒`);
-    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: 最後の 音は おわりより 前`);
+    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: 最後の 音は 終わりより 前`);
   }
 });
 
@@ -235,7 +235,7 @@ test('第101回 F: 星の海の舟歌は 6/8 の 船の ゆれ・重さが な�
   // 重さが ない: キック・スネアは 使わない（シェイカーと 遠い タムだけ）
   const dr = c.parts.findIndex((p) => p.drums);
   for (const [nm, s] of Object.entries(c.segs)) {
-    assert.ok(s.parts[dr].every((e) => !e.drum || ['sh', 'tl', 't', 'th'].includes(e.drum)), `${nm}: かるい たいこ`);
+    assert.ok(s.parts[dr].every((e) => !e.drum || ['sh', 'tl', 't', 'th'].includes(e.drum)), `${nm}: 軽い たいこ`);
   }
   // 船の ゆれ: ハープが どの 小節も 8分 6つ
   const pl = c.parts.findIndex((p) => p.inst === 'pluck');
@@ -252,13 +252,13 @@ test('第101回 F: 星の海の舟歌は 6/8 の 船の ゆれ・重さが な�
   assert.deepEqual(c.form, ['intro', 'A', 'B', 'C', 'A2']);
 });
 
-test('第101回 F: ひとふでの星座は できた 星座の 数で 楽器が ふえる（形・調は かえない）', () => {
+test('第101回 F: ひとふでの星座は できた 星座の 数で 楽器が 増える（形・調は かえない）', () => {
   const tr = _TRACKS.c11a_isle;
   const c = compileTrack(tr);
   assert.deepEqual(CON_INTENSITY, [0, 0.5, 1]);
   assert.deepEqual(c.parts.map((p) => p.minI), [0, 0, 0, 0.5, 1, 1]);
   assert.ok(!tr.phases, 'だんは ない');
-  assert.equal(formOfPhase(c, 2), c, '形は かわらない');
+  assert.equal(formOfPhase(c, 2), c, '形は 変わらない');
   const sec = secOf(c, 'intro') + secOf(c, 'A');
   const kinds = CON_INTENSITY.map((x) => {
     const { log } = run('c11a_isle', { intensity: x }, sec);
@@ -274,8 +274,8 @@ test('第101回 F: ひとふでの星座は できた 星座の 数で 楽器が
   assert.ok(kinds[1].insts.has('musicbox') && !kinds[1].insts.has('strings') && kinds[1].drums === 0, '1: ＋ オルゴールの 星');
   assert.ok(kinds[2].insts.has('strings') && kinds[2].drums >= 16, '2: ＋ 弦と たいこ');
   for (let i = 1; i < 3; i++) {
-    assert.ok(kinds[i].n > kinds[i - 1].n, `${i}: 音が ふえる`);
-    assert.equal(kinds[i].first, kinds[0].first, `${i}: 調は かわらない`);
+    assert.ok(kinds[i].n > kinds[i - 1].n, `${i}: 音が 増える`);
+    assert.equal(kinds[i].first, kinds[0].first, `${i}: 調は 変わらない`);
   }
   // しずか: たいこは 弱い 音だけ
   const dr = c.parts.findIndex((p) => p.drums);
@@ -338,7 +338,7 @@ test('第101回 F: 画面の conStage を 読む・その 曲の 時だけ 強�
   assert.equal(boss({ conStage: 0 }), 0);
 });
 
-test('第101回 F: 止まり木のランプは 3拍子の 小さな ワルツ・長調・ランプの ベルは ときどき', () => {
+test('第101回 F: 止まり木のランプは 3拍子の 小さな ワルツ・長調・ランプの ベルは 時々', () => {
   const tr = _TRACKS.c11a_perch;
   const c = compileTrack(tr);
   assert.equal(c.bar, 12);
@@ -371,7 +371,7 @@ test('第101回 F: つながる星は 星が 1つずつ ともり、線で つ�
   // 2小節め: 笛と ハープが 16分で のぼって つなぐ
   const pl = c.parts.findIndex((p) => p.inst === 'pluck');
   const run2 = timeline(c.segs.S.parts[pl]).filter((e) => e.m !== null && e.t >= 16 && e.t < 32);
-  assert.ok(run2.length >= 8 && run2.every((e, i) => i === 0 || e.m > run2[i - 1].m), '線が のぼる');
+  assert.ok(run2.length >= 8 && run2.every((e, i) => i === 0 || e.m > run2[i - 1].m), '線が 上る');
   assert.ok(notesOf(c.segs.S.parts[0]).length >= 6);
   // 3小節め: 和音（ニ長調）と シンバル
   const str = c.parts.findIndex((p) => p.inst === 'strings');
@@ -381,7 +381,7 @@ test('第101回 F: つながる星は 星が 1つずつ ともり、線で つ�
   assert.ok(timeline(c.segs.S.parts[dr]).some((e) => e.drum === 'c' && e.t === 32));
 });
 
-test('第101回 F: 空へこぎ出せは 7つの 音で 動き出し、スピカの歌の 頭、星の海の舟歌の はじめの 和音で おわる', () => {
+test('第101回 F: 空へこぎ出せは 7つの 音で 動き出し、スピカの歌の 頭、星の海の舟歌の 初めの 和音で 終わる', () => {
   const tr = _TRACKS.c11a_launch;
   const c = compileTrack(tr);
   assert.deepEqual(c.form, ['intro', 'R', 'S', 'F']);
@@ -436,7 +436,7 @@ test('第101回 F: またたく三つの星は 3つの 音を 繰り返す（強
   assert.equal(battleBgm({ snapBgm: 'c11a_beast', mapId: 'c11a_isle3', has: (x) => !!_TRACKS[x] }), 'c11a_beast');
 });
 
-test('第101回 F: 大波どたばたマーチは チク・タクが ずっと 入り、ピンチで きざみが 速く 聞こえる', () => {
+test('第101回 F: 大波どたばたマーチは チク・タクが ずっと 入り、ピンチで 刻みが 速く 聞こえる', () => {
   const tr = _TRACKS.c11a_pirate;
   const c = compileTrack(tr);
   const mar = c.parts.findIndex((p) => p.inst === 'marimba');
@@ -466,7 +466,7 @@ test('第101回 F: 大波どたばたマーチは チク・タクが ずっと �
   const sec = secOf(c, 'intro') + secOf(c, 'A');
   const nPinch = run('c11a_pirate', { pinch: true }, sec).log.filter((e) => e.inst === 'marimba').length;
   const nCalm = run('c11a_pirate', { pinch: false }, sec).log.filter((e) => e.inst === 'marimba').length;
-  assert.ok(nPinch >= nCalm * 3, `ピンチで きざみが ふえる ${nCalm}→${nPinch}`);
+  assert.ok(nPinch >= nCalm * 3, `ピンチで 刻みが 増える ${nCalm}→${nPinch}`);
   // こっけい: B に 半音で すべり下りる 所
   const b7 = lineNotes([C11A_LINES.pirateB[6]]);
   assert.deepEqual(b7.slice(0, 4).map((m, i) => (i ? b7[i - 1] - m : 0)), [0, 1, 1, 1]);
@@ -476,7 +476,7 @@ test('第101回 F: 大波どたばたマーチは チク・タクが ずっと �
   assert.equal(battleBgm({ snapBgm: 'c11a_pirate', mapId: 'c11_sea', has: (x) => !!_TRACKS[x] }), 'c11a_pirate');
 });
 
-test('第101回 F: 前の音 用の ch・今まで の 曲は かわって いない', () => {
+test('第101回 F: 前の音 用の ch・今まで の 曲は 変わって いない', () => {
   for (const id of IDS) {
     const tr = _TRACKS[id];
     assert.equal(tr.ch.length, tr.parts.length, id);

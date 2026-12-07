@@ -274,7 +274,7 @@ function takeMedal(world, s, spotId) {
     for (const sid of p.members) if (sid !== s.id) world.send(world.sessions.get(sid), { t: 'toast', text: `${c.name}が小さなメダルを見つけた！` });
   }
   const lines = [];
-  if (first) lines.push('小さなメダルは、世界中にかくされている不思議なメダル。\nメダル王という王様が集めているらしい。');
+  if (first) lines.push('小さなメダルは、世界中に隠されている不思議なメダル。\nメダル王という王様が集めているらしい。');
   lines.push(`持っている小さなメダル: ${medalsHeld(c)}枚${medalsGiven(c) ? `（メダル王にわたした数: ${medalsGiven(c)}枚）` : ''}`);
   return lines.map((l) => ['say', null, l]);
 }

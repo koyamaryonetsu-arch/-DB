@@ -32,7 +32,7 @@ export const isShopItem = (id) => isShopGear(ITEMS[baseItemId(id)]);
 // めずらしさの 文（説明に 出す。店の 品は ''）。ネタバレに ならない ように「どこで」だけ
 const SRC_TEXT = {
   tm: '宝の洞窟でしか手に入らない', boss: 'ボスからしか手に入らない', region: '魔物がまれに落とす', sd: '秘密のダンジョンでしか手に入らない',
-  alchemy: '錬金でしか作れない', reborn: 'ふつうには手に入らない', ruin: '神殿の宝箱でしか手に入らない', memory: '迷宮の宝箱でしか手に入らない',
+  alchemy: '錬金でしか作れない', reborn: '普通には手に入らない', ruin: '神殿の宝箱でしか手に入らない', memory: '迷宮の宝箱でしか手に入らない',
   // 第5章 Step 6・7（items-earth.js）: 大地の神殿の 宝箱・ボスが まれに 落とす 品（ノクトの紋章）・みんなが くれる 品
   earth: '大地の神殿の宝箱でしか手に入らない', bossrare: 'ボスがまれに落とす', gift: 'たくされた品（ほかでは手に入らない）',
   // 第5章 Step 8（items-castle.js）: 影の城の 宝箱・3人の まぼろしが かならず 落とす 品
@@ -46,7 +46,7 @@ const SRC_TEXT = {
   // 第2部 第6章 Step 6（items-tokei6.js）: 第6章クリアの ★5の 武器（時計塔の てっぺん）
   clear6: '時計塔のてっぺんでしか手に入らない',
   // 第2部 第7章 第1幕（items-c7.js）: みどりの水の神殿の 宝箱・時をこえる手紙の ごほうび
-  c7: 'みどりの水の神殿の宝箱でしか手に入らない', letter7: '時をこえる手紙でしか手に入らない',
+  c7: '緑の水の神殿の宝箱でしか手に入らない', letter7: '時を越える手紙でしか手に入らない',
   // 第2部 第7章 第2幕（items-c7s.js）: しずむ前の島の灯台の 宝箱（手紙の ごほうびは letter7 の まま）
   c7s: 'しずむ前の島の灯台の宝箱でしか手に入らない',
   // 第2部 第7章 第3幕（items-c7i.js）: 氷の竜の城の 宝箱（手紙の ごほうびは letter7 の まま）
@@ -93,7 +93,7 @@ const SRC_TEXT = {
   // 第5章 Step 9（items-final.js）: 魔王ソリトゥスの いちばん 強い ★5
   final: '魔王ソリトゥスからしか手に入らない',
   // 第88回: 作品を 思い出す 装備（data/items-r88-*.js。手に入れ方は あとの 回）
-  r88: 'ふつうには手に入らない',
+  r88: '普通には手に入らない',
 };
 export function rareWhereText(id) {
   const it = ITEMS[baseItemId(id)];
@@ -117,7 +117,7 @@ export function traitText(id) {
   if (sts.length) out.push(`${sts.join('・')}にかかりにくい`);
   if (it.crit > 0) out.push(`会心が出やすい（+${Math.round(it.crit * 100)}%）`);
   if (it.mpRegen > 0) out.push(`行動するたびにMP+${it.mpRegen}`);
-  if (it.onHit && ST[it.onHit.status]) out.push(`ときどき敵を${ST[it.onHit.status]}に`);
+  if (it.onHit && ST[it.onHit.status]) out.push(`時々敵を${ST[it.onHit.status]}に`);
   return out.join('・');
 }
 

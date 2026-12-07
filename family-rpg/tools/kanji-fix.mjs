@@ -7,6 +7,7 @@
 //   node tools/kanji-fix.mjs --pairs x.txt … 表の かわりに「まぜ書き 正しい」の 行の ファイルを 使う
 //   node tools/kanji-fix.mjs --kana       … まぜ書きと いっしょに、ひらがなの ことば（KANA_FIX）も 漢字に
 //   node tools/kanji-fix.mjs --tests      … test/ の 文字列と 正規表現を なおす（ゲームの 文に 合わせる。text.test.js は のぞく）
+//   node tools/kanji-fix.mjs --skip-master … マスター技の 説明（desc）を かえない（第114回 B の 時の 形。続きからは マスター技の 説明も なおす）
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { relative, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -116,9 +117,13 @@ function skipRanges(src, ids) {
 export function fixSource(src, fix, skip = [], opts = {}) {
   // skip の 中の desc: の 文字列（マスター技の 説明）は かえない
   const inSkip = (s) => skip.some(([a, b]) => s >= a && s < b) && /\bdesc\s*:\s*$/.test(src.slice(Math.max(0, s - 12), s - 1));
-  const ranges = stringRanges(src, opts).filter(([s, e]) => e > s && !inSkip(s));
+  const all = stringRanges(src, opts);
+  const ranges = all.filter(([s, e]) => e > s && !inSkip(s));
   // テンプレート（`…${…}…`）は、どこかの 部分に 漢字が あれば 全部を「漢字を ふくむ 文字列」と みる
-  const kanjiTpl = new Set(ranges.filter(([s, e, t]) => t && /[一-鿿]/.test(src.slice(s, e))).map(([, , t]) => t));
+  // 第114回 続き: ${…} が 入って いて ひらがなが ある テンプレートも（`${名前}といっしょ` など。画面に 出る 文）
+  const parts = new Map();
+  for (const [, , t] of all) if (t) parts.set(t, (parts.get(t) || 0) + 1);
+  const kanjiTpl = new Set(ranges.filter(([s, e, t]) => t && (/[一-鿿]/.test(src.slice(s, e)) || (parts.get(t) > 1 && /[ぁ-ゖ]/.test(src.slice(s, e))))).map(([, , t]) => t));
   let out = '';
   let last = 0;
   let count = 0;
@@ -157,8 +162,8 @@ export function fixHtml(src, fix) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const args = process.argv.slice(2);
   const write = args.includes('--write');
-  // 第114回: 第10・11章の 一部（c10b・c10d・c11b・c11d）は、テストが もとの 作品の ことば（怪盗・一番 など）を 見はって いる ので --kana では かえない
-  const KANA_SKIP = /c10b|c10d|c11b|c11d|ch10-act[24]|ch11-act[24]/;
+  // 第114回: 第10・11章の 一部（c10b・c10d・c11b・c11d）は、はじめ --kana で かえなかった。続きで かえた（テストの 見はりの ことばも 合わせた）
+  const KANA_SKIP = /^$/;
   const kana = args.includes('--kana');
   let fix = fixMix;
   const fixFile = (f) => (kana && !KANA_SKIP.test(f) ? (s, o) => fixKana(fixMix(s), o?.hasKanji) : fixMix);
@@ -177,7 +182,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     : gameFiles();
   for (const f of files) {
     const src = readFileSync(f, 'utf8');
-    const r = f.endsWith('.html') ? fixHtml(src, pick(f)) : fixSource(src, pick(f), tests ? [] : skipRanges(src, ids), { regex: tests });
+    const r = f.endsWith('.html') ? fixHtml(src, pick(f)) : fixSource(src, pick(f), tests || !args.includes('--skip-master') ? [] : skipRanges(src, ids), { regex: tests });
     if (!r.count) continue;
     total += r.count;
     console.log(`${r.count}\t${relative(ROOT, f)}`);

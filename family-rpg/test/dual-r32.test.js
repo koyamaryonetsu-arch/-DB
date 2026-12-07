@@ -84,7 +84,7 @@ test('モンスターの 仲間の 組: 魔物の 仲間だけ（人は 入れ�
   assert.ok(dualRelated('dt_wild_rush', partyJobSet([{ job: 'monster_master' }, { job: 'monk' }])));
 });
 
-test('本当の たたかい: 魔物使い（自分）と 魔物の 仲間で ビーストクロス。2人の 番と MPを 使い、別々より 強い', () => {
+test('本当の 戦い: 魔物使い（自分）と 魔物の 仲間で ビーストクロス。2人の 番と MPを 使い、別々より 強い', () => {
   const allies = [{ char: mk('tamer', 'つかい'), controller: 's1' }, { char: mk('MON', 'スラ'), kind: 'support', auto: true }, { char: mk('monk', 'ぶとう'), kind: 'support', auto: true }];
   const b = new Battle({ rng: makeRng(5), allies, enemies: ['rockman'], canFlee: true });
   const t = b.enemies[0];
@@ -105,12 +105,12 @@ test('本当の たたかい: 魔物使い（自分）と 魔物の 仲間で �
   for (let i = 0; i < 400 && !act; i++) act = b.tick(50).find((e) => e.t === 'act' && e.dual);
   assert.equal(act?.dual?.id, 'dt_beast_cross');
   assert.equal(act.name, 'ビーストクロス');
-  assert.ok(act.lines.some((l) => l.includes('魔物の仲間がとびかかった')));
+  assert.ok(act.lines.some((l) => l.includes('魔物の仲間が飛びかかった')));
   assert.equal(sl.mp, 99 - 3, '魔物の MP');
   assert.equal(me.mp, 99 - 6);
   const dmg = act.results.filter((x) => x.id === t.id && x.dmg > 0).reduce((s, x) => s + x.dmg, 0);
   const solo = [me, sl].reduce((s, m) => s + b.calcPhys(m, t, { mult: 1 }, 1, 'phys', true).dmg, 0);
-  assert.ok(dmg >= solo * 1.5, `ビーストクロス ${dmg} は 別々の ふつうの 攻撃 ${solo} の ${(dmg / solo).toFixed(2)}倍`);
+  assert.ok(dmg >= solo * 1.5, `ビーストクロス ${dmg} は 別々の 普通の 攻撃 ${solo} の ${(dmg / solo).toFixed(2)}倍`);
   assert.ok(mo.alive);
 });
 
@@ -146,7 +146,7 @@ test('メニューの「ひらめき」: その 人が 今 ついている 職�
   const combo = src.slice(src.indexOf("if (mode === 'combo')"), src.indexOf("if (mode === 'fav')"));
   assert.ok(combo.includes('hiraOfJob(c)') && !combo.includes('hiraVisible'));
   assert.ok(combo.includes('今の職業') && !combo.includes('今のパーティー'));
-  for (const s of ['の今の職業（', '）でひらめく技だけ出している。ほかの職業の技は、その職業についた時に出る。', '書いてある回数をこえると、その技を使ったしゅんかんに、ひらめくことがある。神殿の「ひらめきの賢者」がヒントを教えてくれる。', 'でひらめく技はない。', '掛け合わせ技（']) {
+  for (const s of ['の今の職業（', '）でひらめく技だけ出している。ほかの職業の技は、その職業についた時に出る。', '書いてある回数を超えると、その技を使ったしゅんかんに、ひらめくことがある。神殿の「ひらめきの賢者」がヒントを教えてくれる。', 'でひらめく技はない。', '掛け合わせ技（']) {
     assert.ok(combo.includes(s), s);
     assert.deepEqual(checkText(s), [], s);
   }

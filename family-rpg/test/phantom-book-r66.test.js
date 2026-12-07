@@ -9,7 +9,7 @@ import { Bot } from './helpers.js';
 
 const lastSvc = (bot) => bot.msgs.filter((m) => m.t === 'svcRes').pop();
 
-test('第66回 幻の書: 自分・いっしょの 家族の ぶんを サーバーから もらえる（家族の 記録は その 人の もの）', async () => {
+test('第66回 幻の書: 自分・一緒の 家族の ぶんを サーバーから もらえる（家族の 記録は その 人の もの）', async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(66), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');
@@ -73,7 +73,7 @@ test('第66回 幻の書: 合体技も 技の 条件に 数える（参加した
   }
 });
 
-test('第66回 幻の書: 人の 仲間の 記録は 画面にも おくる（神殿・幻の書）。家族の うつしは おくらない', () => {
+test('第66回 幻の書: 人の 仲間の 記録は 画面にも 送る（神殿・幻の書）。家族の うつしは おくらない', () => {
   const npc = supportInfo({ key: 'npc_gard', kind: 'npc', owner: 'x', char: { name: 'ガルド', job: 'warrior', level: 30, jobs: {}, equip: {}, feats: { use: { gomu: 3 } } } });
   assert.deepEqual(npc.feats, { use: { gomu: 3 } });
   const fam = supportInfo({ key: 'fam:y', kind: 'family', owner: 'x', char: { name: 'ユイ', job: 'mage', level: 30, jobs: {}, equip: {}, feats: { use: { gomu: 3 } } } });

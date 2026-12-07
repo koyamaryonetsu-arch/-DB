@@ -139,7 +139,7 @@ function isolate(b, c, eff, ev, targets) {
     return;
   }
   ev.fx = { type: 'slAlone', anim: 'sl_alone', actor: c.id, targets: [t.id], side: 'enemy' };
-  ev.lines.push(`${c.name}「${t.name}。おまえは、ひとりだ」`);
+  ev.lines.push(`${c.name}「${t.name}。おまえは、一人だ」`);
   if (eff.mult) b.physHit(c, t, { mult: eff.mult, acc: 1.3 }, ev, 'phys');
   if (!t.alive) return;
   const torn = teams.filter((tm) => tm.members.includes(t));
@@ -223,7 +223,7 @@ function endlessNight(b, c, ev) {
 // true … とどかない（ことばは ここで）
 export function aloneBlock(c, t, ev) {
   if (t.status?.rift?.kind !== ALONE || !c || c === t || c.side !== t.side) return false;
-  ev.lines.push(`${t.name}には、仲間の力がとどかない…！`);
+  ev.lines.push(`${t.name}には、仲間の力が届かない…！`);
   return true;
 }
 
@@ -232,7 +232,7 @@ export function finalCmdOk(b, c, cmd) {
   if (cmd.type === CALL) {
     const t = b.get(cmd.target);
     const list = aloneAllies(b).filter((x) => x !== c);
-    if (t ? !list.includes(t) : !list.length) return { ok: false, reason: 'よびかける相手がいない' };
+    if (t ? !list.includes(t) : !list.length) return { ok: false, reason: '呼びかける相手がいない' };
     return { ok: true };
   }
   const s = solitusOf(b);
@@ -252,10 +252,10 @@ function callOut(b, c, cmd, ev) {
   const list = aloneAllies(b).filter((x) => x !== c);
   if (!list.includes(t)) t = list[0] || null;
   if (!t) {
-    ev.lines.push(`${c.name}はよびかけた。`, 'しかし、もうだれもひとりではない。');
+    ev.lines.push(`${c.name}は呼びかけた。`, 'しかし、もうだれもひとりではない。');
     return;
   }
-  ev.lines.push(`${c.name}は、${t.name}の名前を、大きな声でよんだ！`, `「${t.name}！ひとりじゃないよ！」`, `${t.name}は、その声にみちびかれて、闇の中からもどってきた！`);
+  ev.lines.push(`${c.name}は、${t.name}の名前を、大きな声でよんだ！`, `「${t.name}！ひとりじゃないよ！」`, `${t.name}は、その声に導かれて、闇の中からもどってきた！`);
   delete t.status.rift;
   t.atb = Math.max(t.atb || 0, 50);
   ev.fx = { type: 'slCall', anim: 'sl_call', actor: c.id, targets: [t.id], side: 'ally' };
@@ -308,7 +308,7 @@ function familyBond(b, c, ev) {
     x.debuffs = {};
     ev.upd.push(x);
   }
-  ev.lines.push((conf.mp ?? 0) > 0 ? 'みんなの体に、あたたかい光がしみこんだ！（HPとMPが回復した）' : 'みんなの体に、あたたかい光がしみこんだ！');
+  ev.lines.push((conf.mp ?? 0) > 0 ? 'みんなの体に、暖かい光がしみこんだ！（HPとMPが回復した）' : 'みんなの体に、暖かい光がしみこんだ！');
 }
 
 // ───────────── こうどうの はじめ（battle-ch5.js の towerTurnStart から）─────────────
@@ -378,9 +378,9 @@ function noctoHeart(b, t, ev) {
   t.n2Heart = true;
   const { shards, letter } = heartOf(b);
   const lines = ['ノクト「…どうして、そんなふうに、ならんで立っていられるんだ…」'];
-  if (shards) lines.push('みんなが集めた思い出のかけらが、ふわりと光った…！', 'ノクト「…それは、ぼくの…思い出…？」', 'ノクト「星祭りの夜…あたたかい手…わすれていた、はずなのに…」');
-  if (letter) lines.push('ノクトのむねのあたりで、ピピの手紙が、かすかに光った…', 'ノクト「…ピピ。ぼくは、まだ…」');
-  if (shards && letter) lines.push('ノクトの紋章の光が、ほんの少しだけ、やわらいだ…');
+  if (shards) lines.push('みんなが集めた思い出のかけらが、ふわりと光った…！', 'ノクト「…それは、ぼくの…思い出…？」', 'ノクト「星祭りの夜…暖かい手…忘れていた、はずなのに…」');
+  if (letter) lines.push('ノクトの胸の辺りで、ピピの手紙が、かすかに光った…', 'ノクト「…ピピ。ぼくは、まだ…」');
+  if (shards && letter) lines.push('ノクトの紋章の光が、ほんの少しだけ、和らいだ…');
   if (!shards && !letter) lines.push('ノクト「ひとりでいい。ずっと、ひとりだったんだ…！」');
   ev.postLines = (ev.postLines || []).concat(lines);
   ev.n2Heart = { id: t.id, shards, letter };
@@ -396,7 +396,7 @@ function phaseTwo(b, t, ev) {
   ev.slPhase = { id: t.id, phase: 2 };
   ev.extraLock = Math.max(ev.extraLock || 0, 1800);
   ev.postLines = (ev.postLines || []).concat([
-    `${t.name}の体が、闇にとけていく…！`, 'まわりの景色が、ひとりぼっちの闇にのみこまれた…！',
+    `${t.name}の体が、闇にとけていく…！`, '周りの景色が、ひとりぼっちの闇に飲み込まれた…！',
     `${t.name}「つながりなど、食べてしまえば、だれもが一人だ」`,
     '（第2段階：きずなを食べる。前触れのあとは、身を守ろう！）',
   ]);
@@ -408,7 +408,7 @@ function phaseThree(b, t, ev) {
   t.slPhase = 3;
   t.slActs = 0;
   t.slBond = { gauge: slConf(t)?.bond?.start ?? BOND_MAX, uses: 0 };
-  const lines = [`${t.name}「なぜだ…なぜ、ひとりにならない…！」`, 'そのとき、闇の向こうから、だれかが手をのばした…！'];
+  const lines = [`${t.name}「なぜだ…なぜ、一人にならない…！」`, 'そのとき、闇の向こうから、だれかが手を伸ばした…！'];
   for (const x of aloneAllies(b)) {
     delete x.status.rift;
     lines.push(`${x.name}は、その手につかまって、闇の中からもどってきた！`);
@@ -419,7 +419,7 @@ function phaseThree(b, t, ev) {
   g.atb = 60;
   g.n2Guest = true;
   ev.joined = (ev.joined || []).concat([pub(g)]);
-  lines.push('ノクト「…ひとりに、させるものか」', 'ノクトが仲間に加わった！', 'ノクトの手の紋章が、初めて、あたたかく光った…！', `（家族のきずな技「${BOND_NAME}」が使えるようになった！だれでも使える）`);
+  lines.push('ノクト「…ひとりに、させるものか」', 'ノクトが仲間に加わった！', 'ノクトの手の紋章が、初めて、暖かく光った…！', `（家族のきずな技「${BOND_NAME}」が使えるようになった！だれでも使える）`);
   ev.postLines = (ev.postLines || []).concat(lines);
   ev.slPhase = { id: t.id, phase: 3, nocto: g.id };
   ev.extraLock = Math.max(ev.extraLock || 0, 2200);

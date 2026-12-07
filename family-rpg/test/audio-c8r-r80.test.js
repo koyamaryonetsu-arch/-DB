@@ -83,10 +83,10 @@ test('第80回 F: 6曲が 区切りで 書いて あり、ゲームの 曲に �
   assert.equal(_TRACKS.solitus.ch, TOP_TRACKS.solitus.ch);
   assert.equal(_TRACKS.solitus.bpm, TOP_TRACKS.solitus.bpm);
   assert.ok(!_TRACKS.solitus.sections && !_TRACKS.solitus.phases);
-  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
+  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が 重ならない');
 });
 
-test('第80回 F: 区切りの 長さ・ひとまわり 60〜90秒（エンディングは 90秒 くらい）・区切りごとに ちがう', () => {
+test('第80回 F: 区切りの 長さ・一回り 60〜90秒（エンディングは 90秒 くらい）・区切りごとに ちがう', () => {
   for (const id of IDS) {
     const c = compileTrack(_TRACKS[id]);
     assert.equal(c.bar, 16, id);
@@ -98,7 +98,7 @@ test('第80回 F: 区切りの 長さ・ひとまわり 60〜90秒（エンデ�
     }
     const sec = loopSec(c);
     if (id === 'ending2') assert.ok(sec >= 85 && sec <= 95, `${id}: ${sec}`);
-    else assert.ok(sec >= 60 && sec <= 90, `${id}: ひとまわり ${sec.toFixed(1)} 秒`);
+    else assert.ok(sec >= 60 && sec <= 90, `${id}: 一回り ${sec.toFixed(1)} 秒`);
     // 区切りごとに メロディ・ベース・たいこが ちがう
     const loopNames = c.form.slice(c.loopFrom);
     const sig = (nm) => c.parts.map((p, i) => JSON.stringify(c.segs[nm].parts[i].slice(0, 24))).join('|');
@@ -161,7 +161,7 @@ test('第80回 F: 強拍で メロディと ベースが ぶつからない（0�
   }
 });
 
-test('第80回 F: 時の広間は 強さで パートが ふえる（0.4 ベルと きざみ → 1.0 全部）', () => {
+test('第80回 F: 時の広間は 強さで パートが 増える（0.4 ベルと 刻み → 1.0 全部）', () => {
   const tr = _TRACKS.c8r_hall;
   const c = compileTrack(tr);
   const on = (x) => c.parts.map((p, i) => i).filter((i) => x >= c.parts[i].minI - 1e-9);
@@ -176,7 +176,7 @@ test('第80回 F: 時の広間は 強さで パートが ふえる（0.4 ベル�
   const tick = c.parts.findIndex((p) => p.drums && p.minI === 0);
   for (const nm of c.form) {
     const s = c.segs[nm];
-    assert.ok(s.parts[tick].filter((e) => e.drum === 'R').length >= (s.steps / 16) * 2, `${nm}: きざみ`);
+    assert.ok(s.parts[tick].filter((e) => e.drum === 'R').length >= (s.steps / 16) * 2, `${nm}: 刻み`);
     assert.ok(!s.parts[tick].some((e) => e.drum === 'k'), nm);
   }
   // にせの エンジンで: 0.4 は ベルと たいこ だけ・1.0 は 厚い
@@ -246,7 +246,7 @@ test('第80回 F: 時の広間の 強さ ＝ クリアした 翼の 数（SceneA
   assert.equal(sa2.fieldState(g).intensity, 1);
 });
 
-test('第80回 F: 最後の 戦いの 3だん（だん 0 おそろしい・1 かなしい・2 みんなの 力）は 区切りの ならびが かわる', () => {
+test('第80回 F: 最後の 戦いの 3だん（だん 0 おそろしい・1 かなしい・2 みんなの 力）は 区切りの 並びが 変わる', () => {
   const tr = _TRACKS.c8r_solitus;
   const c = compileTrack(tr);
   // だん 0 は 曲の 形・だん 1・2 は それぞれの 形・だん 3 は だん 2 と 同じ

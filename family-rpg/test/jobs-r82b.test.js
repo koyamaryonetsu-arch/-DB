@@ -47,7 +47,7 @@ const TREE = {
   yaiba: ['ヤイバ', 2, ['raijin_sword']],
   ryujin_samurai: ['竜神けんのサムライ', 3, ['yaiba']],
 };
-const SIG_NAMES = { samurai_kid: '天下一の素ぶり', raijin_sword: 'かみなり斬り', yaiba: '四つ玉斬り', ryujin_samurai: '竜神けん・七つ玉' };
+const SIG_NAMES = { samurai_kid: '天下一の素ぶり', raijin_sword: '雷斬り', yaiba: '四つ玉斬り', ryujin_samurai: '竜神けん・七つ玉' };
 // 能力の 合計の はんい（段ごと）
 const SUM_RANGE = [[6.05, 7.35], [6.65, 8.0], [7.75, 9.05], [9.3, 10.2]];
 const BOY = { body: 0 };
@@ -95,7 +95,7 @@ const use = (b, me, cmd) => {
 const dmgOf = (act) => (act.results || []).filter((r) => r.dmg > 0).reduce((s, r) => s + r.dmg, 0);
 
 // ───────────── 職業の 木 ─────────────
-test('第82回 B の 職業: 4だん（基本職から 伝説まで）・ならび・うわさ・文字・はじめの 装備', () => {
+test('第82回 B の 職業: 4だん（基本職から 伝説まで）・並び・うわさ・文字・初めの 装備', () => {
   assert.deepEqual(R82B_JOBS, NEW);
   assert.deepEqual(Object.keys(JOBS_R82B), NEW);
   const orders = [JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER];
@@ -211,8 +211,8 @@ test('第82回 B の 技: 6こ（Lv1〜10）・Lv10 が 一番 MP の 看板の 
   assert.deepEqual([...mine].sort(), Object.keys(R82B_ABILITIES).sort(), 'abilities-r82b.js の 技は 全部 どれかの 職業で 覚える');
   // 設計の 技の 名前（8-2 の 表。かえた 名前は docs/plan-r82-jobs-b.md）
   assert.deepEqual(JOBS.samurai_kid.learn.map(([, id]) => ABILITIES[id].name), ['めん！', 'ハラへった', '風車', 'むしゃぶるい', '大かぶと割り', '天下一の素ぶり']);
-  assert.deepEqual(JOBS.raijin_sword.learn.map(([, id]) => ABILITIES[id].name), ['雷光斬り', '雷の力をためる', '稲妻風車', 'しびれ斬り', '雷神の守り', 'かみなり斬り']);
-  assert.deepEqual(JOBS.yaiba.learn.map(([, id]) => ABILITIES[id].name), ['玉がえ', '属性斬り', 'せんぷう剣', '十字斬り', 'かみなり雲よ来い', '四つ玉斬り']);
+  assert.deepEqual(JOBS.raijin_sword.learn.map(([, id]) => ABILITIES[id].name), ['雷光斬り', '雷の力をためる', '稲妻風車', 'しびれ斬り', '雷神の守り', '雷斬り']);
+  assert.deepEqual(JOBS.yaiba.learn.map(([, id]) => ABILITIES[id].name), ['玉がえ', '属性斬り', 'せんぷう剣', '十字斬り', '雷雲よ来い', '四つ玉斬り']);
   assert.deepEqual(JOBS.ryujin_samurai.learn.map(([, id]) => ABILITIES[id].name), ['竜神の太刀', '金色の玉・巨大化', '風の玉・たつまき斬り', 'サムライだましい', '雷神のいかり', '竜神けん・七つ玉']);
   // 伝説の Lv7 は サムライだましい（仲間の 武器に 属性を つける 技は 作らない。8-5）
   assert.equal(JOBS.ryujin_samurai.learn.find(([lv]) => lv === 7)[1], 'ry_tamashii');
@@ -226,7 +226,7 @@ test('第82回 B の 技: 6こ（Lv1〜10）・Lv10 が 一番 MP の 看板の 
   assert.equal(ABILITIES.ry_ikari.effect.thunderMult, 1.5);
 });
 
-test('第82回 B の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第82回 B の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -249,7 +249,7 @@ test('第82回 B の 技は 全部 たたかいで 使えて、攻撃技は ダ�
 });
 
 // ───────────── 玉がえの しくみ ─────────────
-test('第82回 B の 玉: 段で 持てる 玉・ほかの 職業に かわった あと・はじめは 雷', () => {
+test('第82回 B の 玉: 段で 持てる 玉・ほかの 職業に 変わった あと・初めは 雷', () => {
   assert.deepEqual(TAMA_ORDER, ['bolt', 'fire', 'water', 'ice', 'wind', 'light']);
   for (const el of [...TAMA_ORDER, 'blast']) {
     assert.ok(TAMA[el]?.name && TAMA[el].mark && /^#[0-9a-f]{6}$/.test(TAMA[el].color), el);
@@ -270,10 +270,10 @@ test('第82回 B の 玉: 段で 持てる 玉・ほかの 職業に かわっ�
   assert.equal(tamaOf({ job: 'samurai_kid', abilities: [] }), null);
 });
 
-test('第82回 B の 玉: 玉がえで 剣の 技の 属性が かわる・すばやい・戦いごとに 雷から・キャラに 項目を 足さない', () => {
+test('第82回 B の 玉: 玉がえで 剣の 技の 属性が 変わる・素早い・戦いごとに 雷から・キャラに 項目を 足さない', () => {
   // ほのおが 弱点の 敵
   const { b, c, me } = setup('yaiba', { resist: { fire: 1.5, bolt: 1, water: 1, ice: 1 } });
-  assert.equal(pub(me).tama, 'bolt', 'はじめは 雷の玉（画面にも 出る）');
+  assert.equal(pub(me).tama, 'bolt', '初めは 雷の玉（画面にも 出る）');
   let act = use(b, me, { type: 'ability', id: 'yb_zokusei' });
   assert.equal(act.fx.element, 'bolt');
   assert.ok(!act.lines.includes('弱点をついた！'));
@@ -282,7 +282,7 @@ test('第82回 B の 玉: 玉がえで 剣の 技の 属性が かわる・す�
   assert.equal(pub(me).tama, 'fire');
   assert.equal(act.fx.element, 'fire');
   assert.ok(act.lines.includes('ヒナは、刀に火の玉をはめた！'), act.lines.join('/'));
-  assert.equal(me.atb, YB_TAMAGAE_ATB, '玉がえは すばやい（すぐ 次の 番）');
+  assert.equal(me.atb, YB_TAMAGAE_ATB, '玉がえは 素早い（すぐ 次の 番）');
   act = use(b, me, { type: 'ability', id: 'yb_zokusei' });
   assert.equal(act.fx.element, 'fire');
   assert.ok(act.lines.includes('弱点をついた！'), act.lines.join('/'));
@@ -321,7 +321,7 @@ test('第82回 B の 玉: 段で ちがう（小僧は 属性なし・雷神剣�
   }
 });
 
-test('第82回 B の 天気: 雷の 技は 味方の 雷の 天気で ×1.3・雷神のいかりは ×1.5・かみなり雲よ来い', () => {
+test('第82回 B の 天気: 雷の 技は 味方の 雷の 天気で ×1.3・雷神のいかりは ×1.5・雷雲よ来い', () => {
   const ratio = (job, id) => {
     const out = [];
     for (const thunder of [false, true]) {
@@ -336,7 +336,7 @@ test('第82回 B の 天気: 雷の 技は 味方の 雷の 天気で ×1.3・�
     return out[1] / out[0];
   };
   const r1 = ratio('raijin_sword', 'raijin_sword_sig');
-  assert.ok(r1 > 1.24 && r1 < 1.36, `かみなり斬り ×${r1.toFixed(2)}`);
+  assert.ok(r1 > 1.24 && r1 < 1.36, `雷斬り ×${r1.toFixed(2)}`);
   const r2 = ratio('ryujin_samurai', 'ry_ikari');
   assert.ok(r2 > 1.43 && r2 < 1.57, `雷神のいかり ×${r2.toFixed(2)}`);
   // かみなり雲よ来い: 味方の 雷の 天気（天気の しくみは 天候の 職業と おなじ）
@@ -347,7 +347,7 @@ test('第82回 B の 天気: 雷の 技は 味方の 雷の 天気で ×1.3・�
   assert.ok(act.weather?.kind === 'thunder');
 });
 
-test('第82回 B の 四つ玉斬り・七つ玉: 玉ごとに 1回・弱点は 大きい・効かない 玉と すいこむ 玉は 使わない', () => {
+test('第82回 B の 四つ玉斬り・七つ玉: 玉ごとに 1回・弱点は 大きい・効かない 玉と 吸い込む 玉は 使わない', () => {
   // 弱点が 1つ（氷）の 敵
   const { b, me } = setup('yaiba', { resist: { ice: 1.5 } });
   let act = use(b, me, { type: 'ability', id: 'yaiba_sig' });
@@ -384,14 +384,14 @@ test('第82回 B の 四つ玉斬り・七つ玉: 玉ごとに 1回・弱点は 
   }
 });
 
-test('第82回 B の 巨大化・雷神の守り: 剣の 技が 敵全体に・のこりの 回数で もどる・雷を すいこむ', () => {
+test('第82回 B の 巨大化・雷神の守り: 剣の 技が 敵全体に・残りの 回数で もどる・雷を 吸い込む', () => {
   const { b, me } = setup('ryujin_samurai', { enemies: ['rockman', 'rockman', 'skeleton'], resist: {} });
   let act = use(b, me, { type: 'ability', id: 'ry_kyodai' });
   assert.ok(me.kyodai && me.buffs.atk && me.buffs.def);
   assert.equal(pub(me).kyodai, 4);
   act = use(b, me, { type: 'ability', id: 'yb_zokusei' });
   assert.equal(new Set(act.results.filter((r) => r.dmg > 0 || r.miss).map((r) => r.id)).size, 3, '1体の 技が 敵全体に');
-  assert.ok(act.lines.includes('巨大化した大きな刀が、敵全体にとどいた！'));
+  assert.ok(act.lines.includes('巨大化した大きな刀が、敵全体に届いた！'));
   assert.ok(KYODAI_SPREAD < 1);
   act = use(b, me, { type: 'ability', id: 'ryujin_samurai_sig' });
   assert.equal(act.results.filter((r) => r.dmg > 0 || r.miss).length, 21, '七つ玉も 敵全体（3体×7）');
@@ -409,7 +409,7 @@ test('第82回 B の 巨大化・雷神の守り: 剣の 技が 敵全体に・�
   s.b.damage(e, s.me, 80, ev, { element: 'bolt' });
   assert.equal(s.me.hp, 140, '雷の ダメージの 半分 回復');
   s.b.damage(e, s.me, 80, ev, { element: 'fire' });
-  assert.equal(s.me.hp, 60, 'ほかの 属性は ふつう');
+  assert.equal(s.me.hp, 60, 'ほかの 属性は 普通');
 });
 
 test('第82回 B の オート: 弱点が 分かって いれば その 玉・分からなければ 雷の まま・雷の 天気なら 雷', () => {
@@ -570,7 +570,7 @@ test('第82回 B の 絵: 4つの 職業（男女・4方向・はみ出さない
 });
 
 // ───────────── えんしゅつ・玉の 札 ─────────────
-test('第82回 B の えんしゅつ: 看板の 技・大事な 技・玉の 色で 剣の 光が かわる・音・つなぎ・こわれない', () => {
+test('第82回 B の えんしゅつ: 看板の 技・大事な 技・玉の 色で 剣の 光が 変わる・音・つなぎ・こわれない', () => {
   const used = new Set([...Object.keys(R82B_ABILITIES), ...Object.keys(HIRA_R82B_ABILITIES)].map((id) => ABILITIES[id].anim));
   for (const anim of R82B_ANIMS) assert.ok(used.has(anim), `${anim} は どれかの 技で 使う`);
   assert.deepEqual(R82B_SIGS, NEW.map((j) => `${j}_sig`));
@@ -615,7 +615,7 @@ test('第82回 B の えんしゅつ: 看板の 技・大事な 技・玉の 色
   assert.equal(playR82bFx(new Effects(), 'fire1', [{ x: 1, y: 1 }]), false);
   assert.equal(playR82bFx(new Effects(), 'yaiba_sig', []), false);
   // 仲間の まどの 札（家族 みんなに 見える）
-  assert.deepEqual(r82bMarks({ alive: true, tama: 'fire', kyodai: 3 }).map((m) => m.text), ['火玉', 'きょだい3']);
+  assert.deepEqual(r82bMarks({ alive: true, tama: 'fire', kyodai: 3 }).map((m) => m.text), ['火玉', '巨大3']);
   assert.deepEqual(r82bMarks({ alive: true }), []);
   assert.deepEqual(r82bMarks({ alive: false, tama: 'bolt' }), []);
   for (const el of [...TAMA_ORDER]) textOk(r82bMarks({ alive: true, tama: el })[0].text, el);

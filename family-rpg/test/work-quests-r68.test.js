@@ -118,7 +118,7 @@ test('しくみ: 6つの 新しい たのまれごと（第66回の 新しい �
   for (const n of MAPS.hoshiyomi.npcs) if (WORK3_NPC_IDS.includes(n.id)) assert.ok(npcOpts(n.sprite), n.id);
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 2つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
+test('ごほうび: 第64回の 決まり（★5の アクセサリーは 2つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK3_QUESTS.filter((x) => x.reward.item);
   assert.equal(accs.length, 2, '★5は 2つだけ');
   for (const qd of accs) {
@@ -142,7 +142,7 @@ test('ごほうび: 第64回の きまり（★5の アクセサリーは 2つ�
 });
 
 // ───── 18. 広場会議 ─────
-test('ルミナの町の、みんなの広場会議: 3人のねがい → 会議の始め方・広場の使いみち・知らせ方（やり直し）→ ごほうび。キャリア組がいないとまとめられない', async () => {
+test('ルミナの町の、みんなの広場会議: 3人の願い → 会議の始め方・広場の使いみち・知らせ方（やり直し）→ ごほうび。キャリア組がいないとまとめられない', async () => {
   const { bot, c } = await setup(681, { job: 'warrior', flags: OPEN });
   const qd = W.souri;
   await talkTo(bot, 'fq_vote_host', [0]);
@@ -157,7 +157,7 @@ test('ルミナの町の、みんなの広場会議: 3人のねがい → 会議
   assert.ok(said(msgs, /キャリア組の人が、パーティーに/) && !c.flags[VOTE_PLANS[0]]);
   c.job = 'souri'; // キャリア組 → 総理大臣
   msgs = await talkTo(bot, 'fq_vote_host', [wrong(ans[0])]);
-  assert.ok(!c.flags[VOTE_PLANS[0]] && said(msgs, /ぐう…/) && said(msgs, /もう一度、みんなのねがい/), '1つ目の まちがい');
+  assert.ok(!c.flags[VOTE_PLANS[0]] && said(msgs, /ぐう…/) && said(msgs, /もう一度、みんなの願い/), '1つ目の まちがい');
   msgs = await talkTo(bot, 'fq_vote_host', [ans[0], wrong(ans[1])]);
   assert.ok(c.flags[VOTE_PLANS[0]] && !c.flags[VOTE_PLANS[1]], '2つ目で まちがい（1つ目は 決まったまま）');
   await rewarded(c, qd, () => talkTo(bot, 'fq_vote_host', c.flags[qd.done] ? [] : ans.slice(1)));
@@ -233,7 +233,7 @@ test('竜守りの村の、くしゃみ火事: まきおき場（火こぞう・
 });
 
 // ───── 22. 思い出の花畑 ─────
-test('ホシフル村の、思い出の花畑: 古い宝箱（ひとくい箱）・むかしの話 → 魔法・花・場所（やり直し）→ 花畑 → ごほうび。大賢者がいないと出せない', async () => {
+test('ホシフル村の、思い出の花畑: 古い宝箱（ひとくい箱）・昔の話 → 魔法・花・場所（やり直し）→ 花畑 → ごほうび。大賢者がいないと出せない', async () => {
   const { bot, c } = await setup(685, { job: 'monk', flags: OPEN });
   const qd = W.flower;
   await talkTo(bot, 'fq_flower_host', [0]);
@@ -255,7 +255,7 @@ test('ホシフル村の、思い出の花畑: 古い宝箱（ひとくい箱）
 });
 
 // ───── 23. かっぱずもう ─────
-test('鏡の湖のかっぱずもう: すもうのこつ3つ → 食べ物・あいさつ・ふんばり（やり直し）→ 大一番 → ごほうび。カッパがいないと教えられない', async () => {
+test('鏡の湖のかっぱずもう: 相撲のこつ3つ → 食べ物・あいさつ・ふんばり（やり直し）→ 大一番 → ごほうび。カッパがいないと教えられない', async () => {
   const { bot, c } = await setup(686, { job: 'warrior', flags: OPEN });
   const qd = W.kappa;
   await talkTo(bot, 'fq_kappa_host', [0]);

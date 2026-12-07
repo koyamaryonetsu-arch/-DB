@@ -35,16 +35,16 @@ function ticks(b, ms, step = 50) {
 function firstTalk(b) {
   const evs = b.tick(50);
   const t = talks(evs);
-  assert.ok(t.length, 'はじめの 会話が ある');
+  assert.ok(t.length, '初めの 会話が ある');
   return t[t.length - 1];
 }
 
 test('見分け方: せりふ（名前「…」）の 知らせは 会話・攻撃の 結果が ある 物・1行の 掛け声の 行動は 攻撃', () => {
-  assert.ok(isSpeechLine('女王「きまりは、だれにも同じです。」'));
+  assert.ok(isSpeechLine('女王「決まりは、だれにも同じです。」'));
   assert.ok(isSpeechLine('「勇者だよ！もう、ひとりじゃないよ！」'));
   assert.ok(!isSpeechLine('（「手をつなぐ」で、仲間とつながろう！）'));
   assert.ok(!isSpeechLine('勇者は、スピカの名前を、大きな声でよんだ！「スピカ！」'));
-  assert.ok(isTalkEvent({ t: 'msg', lines: ['キラジョ「オーッホッホ！」', '（すいこみ口が…）'] }));
+  assert.ok(isTalkEvent({ t: 'msg', lines: ['キラジョ「オーッホッホ！」', '（吸い込み口が…）'] }));
   assert.ok(!isTalkEvent({ t: 'msg', lines: ['スライムがあらわれた！'] }));
   // 攻撃（ダメージの 結果）: せりふの あとに すぐ 攻撃
   assert.ok(!isTalkEvent({ t: 'act', lines: ['ボス「くらえ！」', '勇者は120のダメージを受けた！'], results: [{ id: 'a0', dmg: 120 }] }));
@@ -54,7 +54,7 @@ test('見分け方: せりふ（名前「…」）の 知らせは 会話・攻�
   // 攻撃の あとの ことば（2行 いじょう）は 会話
   assert.ok(isTalkEvent({ t: 'act', lines: ['勇者の攻撃！', 'エースに233のダメージ！', 'エース「……みごと。」', 'エース「はかりの日に…」'], results: [{ id: 'e1', dmg: 233 }] }));
   // ボスの ファイルが はっきり つけた 物
-  assert.ok(isTalkEvent({ t: 'act', lines: ['ふつうの 文'], talk: true }));
+  assert.ok(isTalkEvent({ t: 'act', lines: ['普通の 文'], talk: true }));
   assert.ok(!isTalkEvent({ t: 'msg', lines: ['女王「…」'], talk: false }));
   // 場面（八つめの 音）は 場面の 文を 読む
   const sc = { t: 'act', lines: ['……。'], c11dEight: { lines: ['A', 'B', 'C'], ms: 2000 } };
@@ -65,7 +65,7 @@ test('見分け方: せりふ（名前「…」）の 知らせは 会話・攻�
   assert.equal(talkAutoMs({ t: 'msg', lines: ['a「b」'] }, 0.8), Math.round(TALK_LINE_MS / 0.8));
 });
 
-test('会話で 止まり、ゲージ・time が すすまない。オートで ない 人の 読み終わりで 進む', () => {
+test('会話で 止まり、ゲージ・time が 進まない。オートで ない 人の 読み終わりで 進む', () => {
   const b = battle('trio');
   const t = firstTalk(b);
   assert.ok(t.lines.some((l) => l.startsWith('キラジョ「')), '第1章の ボスの せりふ');
@@ -176,7 +176,7 @@ test('攻撃の イベントは 止まらない（会話の しるしが ない�
   assert.ok(atk > 3, `攻撃 ${atk}`);
 });
 
-test('第3章 第4幕: 女王の はじめの 言葉・名前を よぶ 番・八つめの 音の 場面は 会話', () => {
+test('第3章 第4幕: 女王の 初めの 言葉・名前を よぶ 番・八つめの 音の 場面は 会話', () => {
   const b = battle('queen', { humans: 1 });
   const t = firstTalk(b);
   assert.ok(t.lines.some((l) => l.startsWith('女王「')), t.lines.join('/'));
@@ -227,7 +227,7 @@ test('第3章 第4幕: 女王の 戦いを 人が 読みながら 最後まで�
   assert.ok(b.over || b.time > 0);
 });
 
-test('第3章 第2幕: オボロの はじめの 言葉は 会話（第3部の ボス もう1体）', () => {
+test('第3章 第2幕: オボロの 初めの 言葉は 会話（第3部の ボス もう1体）', () => {
   const b = battle('oboro', { humans: 1 });
   const t = firstTalk(b);
   assert.ok(t.lines.some((l) => l.startsWith('オボロ「')), t.lines.join('/'));

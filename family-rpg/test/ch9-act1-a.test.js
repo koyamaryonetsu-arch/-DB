@@ -62,7 +62,7 @@ test('名前の 約束: マップ 6まい・タイル 407〜・宝箱の id・�
   assert.equal(ids[0], C9A_TILE_FIRST);
   assert.deepEqual(ids, Array.from({ length: ids.length }, (_, i) => C9A_TILE_FIRST + i));
   assert.ok(ids[ids.length - 1] <= C9A_TILE_LAST);
-  assert.equal(new Set(Object.values(T)).size, Object.values(T).length, 'タイルの 番号は かさならない');
+  assert.equal(new Set(Object.values(T)).size, Object.values(T).length, 'タイルの 番号は 重ならない');
   for (const v of ids) assert.ok(TILE_INFO[v], String(v));
   assert.ok(!TILE_INFO[T.C9A_MOSS].solid && TILE_INFO[T.C9A_DOOR].solid && TILE_INFO[T.C9A_SOURCE].solid && !TILE_INFO[T.C9A_ROPE].solid);
   // 宝箱（B班が 中みを 決める id）
@@ -85,7 +85,7 @@ test('名前の 約束: マップ 6まい・タイル 407〜・宝箱の id・�
     for (const a of [...m.actions, ...m.triggers, ...m.npcs]) if (/^c9a_/.test(a.script)) assert.ok(SCRIPTS[a.script], `${id} ${a.script}`);
   }
   for (const id of CH9A_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id), id);
-  for (const id of ['c9a_lamp1', 'c9a_flower1', 'c9a_kid1', 'c9a_secret1', 'c9a_board', 'c9a_shard1', 'c9a_well']) assert.ok(SCRIPTS[id] && !STORY_SCRIPTS.has(id), `${id} は ひとりでも`);
+  for (const id of ['c9a_lamp1', 'c9a_flower1', 'c9a_kid1', 'c9a_secret1', 'c9a_board', 'c9a_shard1', 'c9a_well']) assert.ok(SCRIPTS[id] && !STORY_SCRIPTS.has(id), `${id} は 一人でも`);
   // 魔物の 出る 表（B班の 名前。森 t9a_forest・地下道 t9a_b1〜t9a_b4。かりの 表は もう ない）
   assert.deepEqual(C9A_TABLE, { forest: 't9a_forest', b1: 't9a_b1', b2: 't9a_b2', b3: 't9a_b3', b4: 't9a_b4' });
   for (const z of Object.values(C9A_TABLE)) assert.ok(ENCOUNTER_TABLES[z]?.length, z);
@@ -116,7 +116,7 @@ test('名前の 約束: マップ 6まい・タイル 407〜・宝箱の id・�
 });
 
 // ───────────── 第1章を 遊んで いる 人の 世界地図 ─────────────
-test('第1章を 遊んで いる 人の 世界地図は かわらない（道しるべ・ちょうちん・階段・子ども・花が 見えない・森の 魔物が 同じ）', () => {
+test('第1章を 遊んで いる 人の 世界地図は 変わらない（道しるべ・ちょうちん・階段・子ども・花が 見えない・森の 魔物が 同じ）', () => {
   const ow = MAPS.overworld;
   const kid = (f) => !!flagsOf('p_opening', 'p_start', 'p_flower', 'p_attack', 'c1_town')[f];
   // 足した 人は どれも 第3部の フラグが ないと 出ない
@@ -211,7 +211,7 @@ test('星の石の地下道: どの 階も 一人で 入口から 出口へ（�
     const start = { x: Math.floor(e.x), y: Math.floor(e.y) };
     const goal = n === 4 ? rectGoal(B4_TRIAL) : downGoal(P);
     const r = solveCave({ mapId: `c9a_b${n}`, start, goal, strict: true });
-    assert.ok(!r.truncated, `地下${n}階 さがしきれた`);
+    assert.ok(!r.truncated, `地下${n}階 探しきれた`);
     assert.ok(r.goal, `地下${n}階: 一人で とける（つながらない こけが すぐ 消えても）`);
     if (n < 4) {
       assert.ok(r.opened, `地下${n}階: とびらを 開けて 通る`);
@@ -238,7 +238,7 @@ test('星の石の地下道: どの 階も 一人で 入口から 出口へ（�
   assert.ok(!run(10), '10歩で 消える なら つながらない（もどれば また 光る）');
 });
 
-test('星ふるえの森: 入口から 窪地への 出口まで 歩ける・たおれた 木で 前の 道は ふさがる・かけらと 宝箱に とどく', () => {
+test('星ふるえの森: 入口から 窪地への 出口まで 歩ける・倒れた 木で 前の 道は ふさがる・かけらと 宝箱に 届く', () => {
   const m = MAPS.c9a_forest;
   const P = FOREST_POS9A;
   const has = () => false;
@@ -249,7 +249,7 @@ test('星ふるえの森: 入口から 窪地への 出口まで 歩ける・た
   // たおれた 木を のぞくと もっと 近い（前の 道は ふさがって いる）
   const open = { ...m, gateAt: m.gateAt, tiles: m.tiles.map((t) => (t === T.C9A_LOG ? T.FOREST_FLOOR : t)) };
   const short = pathTo(open, P.arrive.x, P.arrive.y, P.north.x, P.north.y, has);
-  assert.ok(short.length < path.length, `たおれた 木で 道が かわる（${short.length} → ${path.length}）`);
+  assert.ok(short.length < path.length, `倒れた 木で 道が 変わる（${short.length} → ${path.length}）`);
   // かけらの ならびが 道しるべ（出口への 道の そば）
   const near = (s) => path.some(([x, y]) => Math.abs(x - s.x) + Math.abs(y - s.y) <= 2);
   assert.ok(P.shards.filter(near).length >= C9A_SHARD_N - 1, 'かけらは 道の そば');
@@ -421,7 +421,7 @@ test('通し: 第2部を クリアした セーブから 1年ぶりの 朝・し
   assert.deepEqual(fought, ['c9a_trio']);
   for (const t of [SPICA_NAME, TRIO9A.band, TRIO9A.boss, TRIO9A.mecha, TRIO9A.power, TRIO9A.catch, '空の上からの声']) assert.ok(said(bot, t), t);
   assert.ok(!c.flags[c9aShard(1)] && !c.flags.c9_forest_in, 'かけらの フラグは 消える');
-  assert.ok(world.followerLooks(bot.s).some((f) => f.spica), '星の子が うしろを 歩く');
+  assert.ok(world.followerLooks(bot.s).some((f) => f.spica), '星の子が 後ろを 歩く');
   assert.ok(!(c.guests || []).includes(SPICA), '戦いの わくには 入らない');
   // 7 守り星の石 → 階段
   await talkTo(bot, 'overworld', 'star_stone');
@@ -549,18 +549,18 @@ test('暗闇虫（darkOnly）: 光って いる マスには 入らない・出�
   {
     const m = MAPS.c9a_b3;
     const S = cavePos(3).sources[0];
-    assert.ok(c9aLitAt(world, 'c9a_b3', S.x, S.y - 1), 'みなもとの まわりは 光って いる');
+    assert.ok(c9aLitAt(world, 'c9a_b3', S.x, S.y - 1), 'みなもとの 周りは 光って いる');
     assert.ok(!c9aLitAt(world, 'c9a_b3', 2, 6));
     const sym = { sp, x: 2.5, y: 6.5 };
     assert.equal(m.symBlock(world, sym, 2.5, 6.5), false, '暗い 所は 歩ける');
     assert.equal(m.symBlock(world, sym, S.x + 0.5, S.y - 0.5), true, '光の 中には 入らない');
-    assert.equal(m.symBlock(world, { sp: Object.keys(MONSTERS).find((k) => !MONSTERS[k].darkOnly), x: 0, y: 0 }, S.x + 0.5, S.y - 0.5), false, 'ふつうの 魔物は かわらない');
+    assert.equal(m.symBlock(world, { sp: Object.keys(MONSTERS).find((k) => !MONSTERS[k].darkOnly), x: 0, y: 0 }, S.x + 0.5, S.y - 0.5), false, '普通の 魔物は 変わらない');
     // こけを 光らせると その まわりも 光る
     world.placeSession(bot.s, 'c9a_b3', 2.5, 13.5, 'up', true);
     await play(bot);
     await walkTo(bot, 11, 12);
     await walkTo(bot, 11, 9);
-    assert.ok(c9aLitAt(world, 'c9a_b3', 11, 7), '光る こけの まわりが 光る');
+    assert.ok(c9aLitAt(world, 'c9a_b3', 11, 7), '光る こけの 周りが 光る');
     // 光の 中に いた 虫は 消える・光の 中には 出ない
     const { mapState, moveSymbols } = await import('../public/js/shared/world/monsters.js');
     const ms = mapState(world, 'c9a_b3');
@@ -572,7 +572,7 @@ test('暗闇虫（darkOnly）: 光って いる マスには 入らない・出�
 });
 
 // ───────────── ひみつの 部屋 ─────────────
-test('秘密の 部屋: 先生の 流れ（地下2階の 黒板の とびら）・炎術士の 流れ（地下3階の こおった とびら）が いる 時だけ 開く', () => {
+test('秘密の 部屋: 先生の 流れ（地下2階の 黒板の とびら）・炎術士の 流れ（地下3階の 凍った とびら）が いる 時だけ 開く', () => {
   const fl = flagsOf(...UPTO('c9_b2'));
   const pc = (job) => ({ partyChars: () => [{ name: 'ソラ', job }] });
   // 黒板: 答えは わかるが、先生が いないと 開かない
@@ -625,7 +625,7 @@ test('負けた 時: 3人組は 窪地の 手前から・ためしは とびら�
   void world;
 });
 
-test('回線が 切れた 時の つづき: 夜の 途中・星の音さを 取った あと・3人組の あと（フラグから 続きが 見られる）', () => {
+test('回線が 切れた 時の 続き: 夜の 途中・星の音さを 取った あと・3人組の あと（フラグから 続きが 見られる）', () => {
   // 夜の とちゅうで 切れた（c9_night だけ）: ばあちゃんで 夜を もう一度
   const n1 = JSON.stringify(SCRIPTS.elder(ctx(flagsOf(...UPTO('c9_night'), C9A_PREP_ASK, ...Object.values(C9A_PREP)))));
   assert.ok(n1.includes('"flag","c9_starfall"'));
@@ -642,7 +642,7 @@ test('回線が 切れた 時の つづき: 夜の 途中・星の音さを 取�
   assert.deepEqual(SCRIPTS.c9a_crafts(ctx(flagsOf(...UPTO('c9_act1')))), []);
 });
 
-test('回線が 切れた 時: 光の 明かりは のこる（パーティーが ある 間）・もどると snap で また 見える', async () => {
+test('回線が 切れた 時: 光の 明かりは 残る（パーティーが ある 間）・もどると snap で また 見える', async () => {
   const { world, bot } = await setup(9505, 'c9_stairs');
   const mo = cavePos(1).moss.slice().sort((a, b) => a.x - b.x);
   await place(bot, 'c9a_b1', mo[0].x, mo[0].y + 1);
@@ -651,13 +651,13 @@ test('回線が 切れた 時: 光の 明かりは のこる（パーティー�
   // 切れた（とぎれた まま。セッションは のこる）
   world.goAway(bot.s);
   pruneC9a(world);
-  assert.equal(lightFor(world, bot.s).lit.size, 1, 'とぎれた 間も のこる');
+  assert.equal(lightFor(world, bot.s).lit.size, 1, 'とぎれた 間も 残る');
   const snap = c9aSnap(world, bot.s);
   assert.equal(snap.lit.length, 1);
 });
 
 // ───────────── 台本の きまり・絵 ─────────────
-test('台本の きまり: 字の ルール・こわい 言い方なし・第1部 第2部の 秘密に ふれない・3人組は もとの 作品の 名前を 使わない', () => {
+test('台本の 決まり: 字の ルール・こわい 言い方なし・第1部 第2部の 秘密に ふれない・3人組は もとの 作品の 名前を 使わない', () => {
   const files = ['public/js/shared/data/story-c9a.js', 'public/js/shared/maps/c9a.js', 'public/js/shared/maps/c9a-rows.js', 'public/js/shared/maps/c9a-cave.js',
     'public/js/shared/maps/c9a-forest.js', 'public/js/shared/maps/c9a-field.js', 'public/js/shared/maps/c9a-light.js', 'public/js/shared/world/c9a-steps.js',
     'public/js/client/c9a-light.js', 'public/js/client/render/tiles-c9a.js', 'public/js/client/render/c9a-npc-art.js'];

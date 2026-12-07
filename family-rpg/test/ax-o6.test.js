@@ -77,7 +77,7 @@ test('第49回 O6: 配信の 技は 配信の わくと コメントの 帯、�
   assert.ok(ks('ox_kougaku_superchat', ONE).has('o6Band'));
 });
 
-test('第49回 O6: げんまは 大きな すがた（炎の 魔神・竜）、竜神は 魔神より 長い', () => {
+test('第49回 O6: げんまは 大きな 姿（炎の 魔神・竜）、竜神は 魔神より 長い', () => {
   assert.ok(collect('ox_genma_ifrit', THREE).some((p) => p.kind === 'o6Figure' && p.fig === 'ifrit' && p.s >= 14));
   assert.ok(collect('ox_genma_ryuujin', THREE).some((p) => p.kind === 'o6Dragon'));
   assert.ok(axPlan('ox_genma_ryuujin', { n: 1 }).total > axPlan('ox_genma_ifrit', { n: 1 }).total);
@@ -92,7 +92,7 @@ test('第49回 O6: 画面の 文字は カタカナ・ひらがな・記号・�
   }
 });
 
-test('第49回 O6: 敵が まねて 味方に つかう ときも 下むきに 出る（攻撃の 技）', () => {
+test('第49回 O6: 敵が まねて 味方に 使う ときも 下むきに 出る（攻撃の 技）', () => {
   for (const anim of ['ox_densetsu_tsukkomi', 'ox_genma_ryuujin', 'ox_yuushou_no_toki', 'ox_hifuki_gei']) {
     const r = playAx(anim, ALLY4, { fromAlly: false, toParty: true, n: 4 });
     assert.deepEqual(r.errors, [], anim);

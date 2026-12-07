@@ -44,20 +44,20 @@ export const SKY_ITEMS = {
   // 第5章 Step 5: 星読みの里で カナタに もらう（data/story-hoshiyomi.js）。思い出の 迷宮の ランプ台に 光を うつす
   star_lamp: {
     name: '星読みのランプ', type: 'key',
-    desc: '星読みのじいさまカナタにもらった、小さなランプ。思い出の迷宮のランプ台に光をうつすと、柱の影がのびて、影の中にだけ見える道があらわれる。',
+    desc: '星読みのじいさまカナタにもらった、小さなランプ。思い出の迷宮のランプ台に光をうつすと、柱の影が伸びて、影の中にだけ見える道が現れる。',
   },
   // 第5章 Step 6・7（data/story-earth.js）: 大地の 神殿の 5階で ピピに あずかる・ハネノで ユキナと ばあちゃんに もらう
   pipi_letter: {
     name: 'ピピの手紙', type: 'key',
-    desc: 'ハネビトの子ピピが、ノクトにあてて書いた手紙。大きな字で、いっしょうけんめいに書いてある。ノクトに会ったら、わたしてあげよう。',
+    desc: 'ハネビトの子ピピが、ノクトにあてて書いた手紙。大きな字で、一生懸命に書いてある。ノクトに会ったら、わたしてあげよう。',
   },
   yukina_song: {
     name: 'いのりの歌', type: 'key',
-    desc: '竜のみこユキナに教わった、古いいのりの歌。やみにとざされたとびらも、この歌を聞けば、心を開くという。',
+    desc: '竜のみこユキナに教わった、古いいのりの歌。闇に閉ざされたとびらも、この歌を聞けば、心を開くという。',
   },
   hoshifuru_stone: {
     name: '星の石のかけら', type: 'key',
-    desc: 'ホシフル村の守り星の石の、小さなかけら。ホシミばあちゃんにあずかった。いつか、ある子にわたしてほしいと、たのまれた。',
+    desc: 'ホシフル村の守り星の石の、小さなかけら。ホシミばあちゃんに預かった。いつか、ある子にわたしてほしいと、たのまれた。',
   },
 };
 export const SKY_ITEM_KANA = {
@@ -98,7 +98,7 @@ export const SKY_MAPS = {
   },
   south: {
     name: 'コガネ地方', short: 'コガネ', edges: { north: 'sea' }, need: 'c4_start',
-    box: [{ ...SOUTH_LANDING, until: 'c4_zaid', hint: '北の海辺' }, { ...SOUTH_SKY_ZAID, until: 'c4_morgana', hint: '王都サファラや北の海辺のあたり' }],
+    box: [{ ...SOUTH_LANDING, until: 'c4_zaid', hint: '北の海辺' }, { ...SOUTH_SKY_ZAID, until: 'c4_morgana', hint: '王都サファラや北の海辺の辺り' }],
     storm: '砂嵐', boxHint: '北の海辺', lockedHint: { flag: 'c3_clear', text: '竜守りの村の長老ハクゲンに、話を聞いてみよう' },
   },
   // 第5章 Step 3: 雲の上の クモイ地方（天のとばりの 向こう。地上の 地方からは「雲の上」で 行く。world/travel.js の flyVeil）
@@ -124,7 +124,7 @@ export function veilState(hasFlag) {
   return okFlag(hasFlag, VEIL.open) ? 'open' : 'shut';
 }
 export function veilText(hasFlag) {
-  if (veilState(hasFlag) === 'open') return '天のとばりをこえて、雲の上へ…！';
+  if (veilState(hasFlag) === 'open') return '天のとばりを越えて、雲の上へ…！';
   const hint = okFlag(hasFlag, VEIL.hint) ? '星の塔のてっぺんで、紋章をかざそう' : 'ホシフル村のホシミばあちゃんに、話を聞いてみよう';
   return `雲の上をめざして、高く飛んだ…！\nしかし、天のとばりにはじき返された！\n（${hint}）`;
 }
@@ -195,13 +195,13 @@ export function edgeLockedText(mapId, edge, hasFlag) {
   const r = SKY_MAPS[SKY_MAPS[mapId]?.edges?.[edge]];
   const storm = r?.storm || 'ふぶき';
   const hint = r?.lockedHint && okFlag(hasFlag, r.lockedHint.flag) ? `\n（${r.lockedHint.text}）` : '';
-  return `この先の空は、はげしい${storm}で進めない…${hint}`;
+  return `この先の空は、激しい${storm}で進めない…${hint}`;
 }
 
 // とべる 場所の 外で 笛を ふいた ときの ことば（box … 今 とべる 場所。hint が あれば その 場所を 言う）
 export function boxLockedText(mapId, flute, mountName, box = null) {
   const r = SKY_MAPS[mapId];
-  return `${flute}をふいた！\nしかし、はげしい${r?.storm || 'ふぶき'}で${mountName}はここまでおりてこられない…\n（${box?.hint || r?.boxHint || '南の雪原の広場'}でふこう）`;
+  return `${flute}をふいた！\nしかし、激しい${r?.storm || 'ふぶき'}で${mountName}はここまで降りてこられない…\n（${box?.hint || r?.boxHint || '南の雪原の広場'}でふこう）`;
 }
 
 // ホシフル村の さんばし（x=27.5）と 風の海の さんばし（x=10.5）が そろうように よこの いちを かえる
@@ -248,7 +248,7 @@ export const TRAVEL_ABILITIES = {
   rura: {
     name: 'ルーラ', kana: 'るーら', kind: 'spell', job: 'mage', mp: 2, target: 'self', field: true, fieldOnly: true, hidden: true,
     effect: { type: 'warp' },
-    desc: '一度行った町や村へ、仲間といっしょに飛んでいける移動の呪文。洞窟や塔の中では使えない。',
+    desc: '一度行った町や村へ、仲間と一緒に飛んでいける移動の呪文。洞窟や塔の中では使えない。',
     cast: '{a}はルーラを唱えた！\nしかし、戦いの中では使えない！', anim: 'none',
   },
 };
@@ -273,8 +273,8 @@ export function skyScripts(base) {
 function fluteEvent() {
   const bx = PORT.x + 25.5, by = PORT.y + 0.5;
   return [
-    ...N('風の守り星が、やさしく光った…'),
-    ...S('風の守り星', '紋章の子らよ…嵐をしずめてくれて、ありがとう。',
+    ...N('風の守り星が、優しく光った…'),
+    ...S('風の守り星', '紋章の子らよ…嵐を鎮めてくれて、ありがとう。',
       'お礼に、わたしの風の力を、この笛にこめました。',
       '笛をふけば、風の大鳥フウラが、あなたたちを乗せて空をかけるでしょう。'),
     ['sfx', 'sparkle'], ['flash'],
@@ -282,8 +282,8 @@ function fluteEvent() {
     ['flag', SKY_FLAG],
     ['actor', 'fuura', { sprite: 'sky_bird', x: bx, y: by, dir: 'left' }],
     ['move', 'fuura', [[PORT.x + 19.5, PORT.y + 3.8]]],
-    ...S('風の守り星', 'この鳥がフウラ。風の島にすむ、やさしい大鳥です。',
-      '空からなら、山も海もこえていけます。\nミドリナ地方へも、この風の海へも…。'),
+    ...S('風の守り星', 'この鳥がフウラ。風の島にすむ、優しい大鳥です。',
+      '空からなら、山も海も越えていけます。\nミドリナ地方へも、この風の海へも…。'),
     ['move', 'fuura', [[PORT.x + 8.5, PORT.y + 1.5], [PORT.x - 6, PORT.y - 6]]],
     ['remove', 'fuura'],
     ...N('（道具の「風の笛」か、画面の「大鳥」ボタンで、フウラを呼べる。\n町の外で使おう。空の上ではAボタンか「降りる」で降りる）'),

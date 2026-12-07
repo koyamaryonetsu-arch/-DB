@@ -48,14 +48,14 @@ test('Windows の ふりを して index.js を 動かしても、起動の は�
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('たすけ（rescue.js）: 新しい 版を 入れたら 0（もう一度 起動）・なかったら 1・エラーでも 1', async () => {
+test('助け（rescue.js）: 新しい 版を 入れたら 0（もう一度 起動）・なかったら 1・エラーでも 1', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-rs-'));
   const lines = [];
   const log = (t) => lines.push(t);
   assert.equal(await rescue({ root: dir, dataDir: dir, log, update: async () => ({ status: 'updated' }) }), 0);
   assert.equal(await rescue({ root: dir, dataDir: dir, log, update: async () => ({ status: 'offline' }) }), 1);
   assert.equal(await rescue({ root: dir, dataDir: dir, log, update: async () => { throw new Error('x'); } }), 1);
-  assert.ok(lines.some((l) => /セーブは 消えていません/.test(l)));
+  assert.ok(lines.some((l) => /セーブは消えていません/.test(l)));
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

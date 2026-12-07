@@ -18,17 +18,17 @@ const AGAIN = 'ほかにもご用はある？';
 function summary(data, hint = '') {
   const box = el('div', { class: 'ct-item bank-sum' });
   box.append(
-    el('div', { class: 'hd' }, el('span', { class: 'gold', text: '魔物あずかり所' })),
+    el('div', { class: 'hd' }, el('span', { class: 'gold', text: '魔物預かり所' })),
     el('div', { class: 'bank-row' }, el('span', { text: 'あずけている魔物' }), el('span', { class: 'gold', text: `${data.stored.length}／${data.storageMax}ひき` })),
     el('div', { class: 'bank-row' }, el('span', { text: '仲間' }), el('span', { text: `${data.rosterCount}／${data.rosterMax}` })),
   );
-  box.append(el('div', { class: 'detail small', text: hint || 'あずけた魔物は戦わないし、育たない。\n酒場の配合では、親に選べる（「あずかり中」のしるし）。' }));
+  box.append(el('div', { class: 'detail small', text: hint || 'あずけた魔物は戦わないし、育たない。\n酒場の配合では、親に選べる（「預かり中」のしるし）。' }));
   return box;
 }
 
 const HINTS = {
   deposit: '仲間の魔物をあずける。\nパーティーや馬車にいても、あずけられる（装備は袋へ）。\n人間の仲間はあずけられない。',
-  withdraw: 'あずけた魔物をひきとる。\nひきとった魔物は、酒場で待っている。\n仲間がいっぱいの時は、ひきとれない。',
+  withdraw: 'あずけた魔物を引き取る。\n引き取った魔物は、酒場で待っている。\n仲間がいっぱいの時は、引き取れない。',
   exit: '',
 };
 
@@ -42,14 +42,14 @@ const row = (e) => ({
 
 export async function storageUI(game, data) {
   let info = data;
-  const ct = new Counter(game, { title: info.name || '魔物あずかり所', keeper: info.keeper || 'あずかり所の人', icon: boardIconURL('monster') });
-  let line = info.hello || 'ここは魔物あずかり所。\nどうする？';
+  const ct = new Counter(game, { title: info.name || '魔物預かり所', keeper: info.keeper || '預かり所の人', icon: boardIconURL('monster') });
+  let line = info.hello || 'ここは魔物預かり所。\nどうする？';
   while (!ct.closed) {
     await ct.say(line);
     ct.info(summary(info));
     const cmd = await ct.pick([
       { label: '魔物をあずける', value: 'deposit' },
-      { label: '魔物をひきとる', value: 'withdraw' },
+      { label: '魔物を引き取る', value: 'withdraw' },
       { label: 'やめる', value: 'exit' },
     ], { back: null, onMove: (x) => ct.info(summary(info, HINTS[x?.value])) });
     if (ct.closed) return;
@@ -67,19 +67,19 @@ export async function storageUI(game, data) {
 
 // あずける・ひきとる を くりかえす。もどりち: 新しい info
 async function loop(game, ct, info, deposit) {
-  let line = deposit ? 'どの魔物をあずける？' : 'どの魔物をひきとる？';
+  let line = deposit ? 'どの魔物をあずける？' : 'どの魔物を引き取る？';
   let idx = 0;
   while (!ct.closed) {
     const list = deposit ? info.roster : info.stored;
     if (!list.length) {
       ct.list(null);
       ct.info(summary(info));
-      await ct.say(deposit ? 'あずけられる魔物の仲間がいないみたい。' : '今は、だれもあずかっていないよ。');
+      await ct.say(deposit ? 'あずけられる魔物の仲間がいないみたい。' : '今は、だれも預かっていないよ。');
       await ct.tap(1800);
       return info;
     }
     if (deposit && info.stored.length >= info.storageMax) {
-      await ct.say(`ごめんね、あずかり所はいっぱいなんだ（${info.storageMax}ひきまで）。`);
+      await ct.say(`ごめんね、預かり所はいっぱいなんだ（${info.storageMax}ひきまで）。`);
       await ct.tap(1800);
       return info;
     }
@@ -94,10 +94,10 @@ async function loop(game, ct, info, deposit) {
     if (ct.closed || !it) return info;
     idx = rows.findIndex((r) => r.value === it.value);
     const e = list.find((x) => x.key === it.value);
-    const yes = await ct.ask(deposit ? `${e.name}をあずかるね。いい？${e.where === 'いっしょ' ? '\n（パーティーや馬車からはなれる）' : ''}` : `${e.name}を酒場へ送るね。いい？`);
+    const yes = await ct.ask(deposit ? `${e.name}を預かるね。いい？${e.where === '一緒' ? '\n（パーティーや馬車からはなれる）' : ''}` : `${e.name}を酒場へ送るね。いい？`);
     if (ct.closed) return info;
     if (yes !== 0) {
-      line = deposit ? 'ほかにあずける魔物はいる？' : 'ほかにひきとる魔物はいる？';
+      line = deposit ? 'ほかにあずける魔物はいる？' : 'ほかに引き取る魔物はいる？';
       continue;
     }
     const res = await request(game, { kind: 'storage', action: deposit ? 'deposit' : 'withdraw', key: e.key });
@@ -107,7 +107,7 @@ async function loop(game, ct, info, deposit) {
     ct.info(summary(info));
     await ct.say(res.text || 'あれ？何かおかしいみたい。', { narr: !!res.ok });
     await ct.tap(1600);
-    line = deposit ? 'ほかにあずける魔物はいる？' : 'ほかにひきとる魔物はいる？';
+    line = deposit ? 'ほかにあずける魔物はいる？' : 'ほかに引き取る魔物はいる？';
   }
   return info;
 }

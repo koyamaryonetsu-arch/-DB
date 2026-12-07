@@ -56,18 +56,18 @@ export function newFeat() {
 }
 
 // きわめておく 職業の 名前（まだ データが ない 職業。W 班の 天候をあやつる者）
-const MASTER_NAMES = { tenkou_tsukai: '天候をあやつる者' };
+const MASTER_NAMES = { tenkou_tsukai: '天候を操る者' };
 
 // 条件の 表（数は 家族が えらんだ まま。かえない）
 //   use: [タグ…] … その タグの 技を 使った 回数（2つ いじょうは 合わせて）/ stat … c.feats の 数 / goal … めざす 数 / text … 条件の 文
 export const PHANTOM_JOBS = {
   pirate_king: {
     name: '海賊王', masters: ['nika', 'pirate'],
-    conds: [{ use: ['gomu'], goal: 500, text: 'ゴムゴムの技を500回使う' }, { stat: 'dmg', goal: 200000, text: 'あたえたダメージの合計20万' }],
+    conds: [{ use: ['gomu'], goal: 500, text: 'ゴムゴムの技を500回使う' }, { stat: 'dmg', goal: 200000, text: '与えたダメージの合計20万' }],
   },
   super_hero: {
     name: '伝説の超勇者', masters: ['loto_hero', 'ss3'],
-    conds: [{ use: ['thunderSpell', 'kame'], goal: 300, text: '雷の呪文とかめはめ波の仲間を合わせて300回使う' }, { stat: 'dmg', goal: 300000, text: 'あたえたダメージの合計30万' }],
+    conds: [{ use: ['thunderSpell', 'kame'], goal: 300, text: '雷の呪文とかめはめ波の仲間を合わせて300回使う' }, { stat: 'dmg', goal: 300000, text: '与えたダメージの合計30万' }],
   },
   sun_hokage: {
     name: '日の火影', masters: ['hinokami', 'hokage'],
@@ -79,7 +79,7 @@ export const PHANTOM_JOBS = {
   },
   detective_king: {
     name: '名探偵王', masters: ['meitantei', 'oshiri_tantei'],
-    conds: [{ use: ['deduce'], goal: 500, text: '推理・調べる技を500回使う' }, { stat: 'dmg', goal: 100000, text: 'あたえたダメージの合計10万' }],
+    conds: [{ use: ['deduce'], goal: 500, text: '推理・調べる技を500回使う' }, { stat: 'dmg', goal: 100000, text: '与えたダメージの合計10万' }],
   },
   galaxy_queen: {
     name: '銀河の女王', masters: ['neo_queen', 'fifth_spirit'],
@@ -99,20 +99,20 @@ export const PHANTOM_JOBS = {
   },
   chaos_creator: {
     name: '破壊と創造の神', masters: ['hakaishin', 'creator'],
-    conds: [{ stat: 'big5000', goal: 50, text: '1回で5000以上のダメージを50回あたえる' }],
+    conds: [{ stat: 'big5000', goal: 50, text: '1回で5000以上のダメージを50回与える' }],
   },
   dream_stadium: {
     name: '夢のスタジアム鉄道', masters: ['keikyu_president', 'hall_of_fame'],
-    conds: [{ use: ['train'], goal: 300, text: '電車の技を300回使う' }, { use: ['pitch'], goal: 300, text: '速球の技を300回使う' }, { stat: 'dmg', goal: 200000, text: 'あたえたダメージの合計20万' }],
+    conds: [{ use: ['train'], goal: 300, text: '電車の技を300回使う' }, { use: ['pitch'], goal: 300, text: '速球の技を300回使う' }, { stat: 'dmg', goal: 200000, text: '与えたダメージの合計20万' }],
   },
   weather_god: {
     name: '天候の神', masters: ['tenkou_tsukai', 'summoner'],
-    conds: [{ use: ['sun'], goal: 200, text: '晴れの技を200回使う' }, { use: ['rain'], goal: 200, text: '雨の技を200回使う' }, { use: ['thunder'], goal: 200, text: 'かみなりの技を200回使う' }],
+    conds: [{ use: ['sun'], goal: 200, text: '晴れの技を200回使う' }, { use: ['rain'], goal: 200, text: '雨の技を200回使う' }, { use: ['thunder'], goal: 200, text: '雷の技を200回使う' }],
   },
   // 第86回 B班（jobs-r86b.js）
   tenkaichi_king: {
     name: '天下一の格闘王', masters: ['makai_prince', 'hiryu_master'],
-    conds: [{ use: ['fist'], goal: 1000, text: '素手の技を1000回使う' }, { use: ['counter'], goal: 200, text: 'カウンターのかまえの技を200回使う' }],
+    conds: [{ use: ['fist'], goal: 1000, text: '素手の技を1000回使う' }, { use: ['counter'], goal: 200, text: 'カウンターの構えの技を200回使う' }],
   },
   chaos_gunshi: {
     name: '混沌の大軍師', masters: ['doramata', 'hoshin_gunshi'],
@@ -121,11 +121,11 @@ export const PHANTOM_JOBS = {
   // 第86回 A班（docs/plan-r86-phantom-a.md。タグの きめ方は 下の tagsOf の さいご）
   yokai_bridge: {
     name: '人と妖怪の架け橋', masters: ['bakuryuha', 'jigoku_sensei'],
-    conds: [{ use: ['kabau'], goal: 500, text: 'かばう・守る技を500回使う' }, { use: ['yokai'], goal: 500, text: 'つめ・風・おにの手の技を500回使う' }],
+    conds: [{ use: ['kabau'], goal: 500, text: 'かばう・守る技を500回使う' }, { use: ['yokai'], goal: 500, text: 'つめ・風・鬼の手の技を500回使う' }],
   },
   ryujin_kenshi: {
     name: '竜神の剣士', masters: ['ryujin_samurai', 'rekka'],
-    conds: [{ use: ['bolt'], goal: 300, text: '雷の技を300回使う' }, { use: ['karyu'], goal: 300, text: '火竜の技を300回使う' }, { stat: 'dmg', goal: 300000, text: 'あたえたダメージの合計30万' }],
+    conds: [{ use: ['bolt'], goal: 300, text: '雷の技を300回使う' }, { use: ['karyu'], goal: 300, text: '火竜の技を300回使う' }, { stat: 'dmg', goal: 300000, text: '与えたダメージの合計30万' }],
   },
 };
 
@@ -267,7 +267,7 @@ export function masterName(id, who = null) {
 export function phantomCondText(id, who = null) {
   const p = PHANTOM_JOBS[id];
   if (!p) return '';
-  return [`${p.masters.map((r) => masterName(r, who)).join('と')}をきわめる`, ...p.conds.map((x) => x.text)].join('。');
+  return [`${p.masters.map((r) => masterName(r, who)).join('と')}を極める`, ...p.conds.map((x) => x.text)].join('。');
 }
 
 // 大きな 数の 出し方（12345 → 1.2万。1万より 下は そのまま）

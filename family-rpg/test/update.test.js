@@ -305,7 +305,7 @@ test('自動更新: 古い 見張り役からでも 新しい 版で 動き、�
     assert.ok(fs.readFileSync(path.join(home, 'kizuna-save', 'error-log.txt'), 'utf8').includes('もう一度動かします'));
   } finally {
     run.proc.kill('SIGINT');
-    assert.equal(await run.exited, 0, 'Ctrl + C で ふつうに 終わる');
+    assert.equal(await run.exited, 0, 'Ctrl + C で 普通に 終わる');
     await gh.close();
   }
   assert.ok(!descendants(run.proc.pid).length);

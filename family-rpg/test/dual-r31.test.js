@@ -170,7 +170,7 @@ test('グランドフィナーレ: 剣・こぶし・攻撃呪文・いやしの
   for (const g of DUAL_TECHS.dt_finale.need) for (const j of groupJobs(g)) assert.ok(JOBS[j].tier >= 1, `${JOBS[j].name}`);
 });
 
-test('家族会議・なぞは すべて 解けた！: 4人目も 職業しばり', () => {
+test('家族会議・なぞは 全て 解けた！: 4人目も 職業しばり', () => {
   const okan = p('母', 'okan'), papa = p('父', 'shachiku'), kid = p('子', 'schoolkid');
   assert.ok(find(dualOptions(okan, [papa, kid, p('兄', 'neet')], weaponOk), 'dt_kazoku_kaigi'), 'ニート');
   assert.ok(find(dualOptions(okan, [papa, kid, p('ネコ', 'doraemon')], weaponOk), 'dt_kazoku_kaigi'), 'ネコ型ロボット');
@@ -239,7 +239,7 @@ test('水の神殿: 水の衣は ミナデイン（合体技）でも 雷の 技
   const b = party(['hero', 'warrior', 'priest', 'mage'], { mine: [1, 2, 3], enemies: ['morgana', 'morgana', 'morgana'], boss: true, keep: true });
   for (const e of b.enemies) e.actions = [{ w: 1, id: 'm_nothing' }];
   const real = b.get(b.mirage.real);
-  assert.ok(real.veil, 'はじめは 水の衣');
+  assert.ok(real.veil, '初めは 水の衣');
   const [me] = b.allies;
   for (const a of b.allies) readyUp(b, a);
   const o = b.dualOptionsFor(me).find((x) => x.id === 'dt_minadein');
@@ -269,7 +269,7 @@ const hurt = (b, t, dmg = 5) => {
   return ev;
 };
 
-test('待ち中の ダメージ（2人技）: 予約した 人が ダメージを 受けると、ゲージは 半分から やり直し。予約は つづく', () => {
+test('待ち中の ダメージ（2人技）: 予約した 人が ダメージを 受けると、ゲージは 半分から やり直し。予約は 続く', () => {
   const b = party(['warrior', 'monk']);
   const [me, monk] = b.allies;
   readyUp(b, me);
@@ -280,28 +280,28 @@ test('待ち中の ダメージ（2人技）: 予約した 人が ダメージ�
   assert.equal(me.atb, DUAL_BREAK_ATB, 'ゲージは 半分');
   assert.equal(DUAL_BREAK_ATB, 50);
   assert.ok(me.waitDual && me.waitDual.slow, 'よやくは つづく');
-  assert.ok(ev.lines.includes(`${me.name}の力あわせがみだれた！`), ev.lines.join(' / '));
+  assert.ok(ev.lines.includes(`${me.name}の力あわせが乱れた！`), ev.lines.join(' / '));
   assert.deepEqual(ev.dualBreak, [me.id]);
   for (const l of ev.lines) assert.deepEqual(checkText(l), []);
   // もう 一度 ダメージを 受けても それ以上は へらない（ためなおし中）
   me.atb = 70;
   hurt(b, me);
-  assert.equal(me.atb, 70, 'ためなおし中は かわらない');
+  assert.equal(me.atb, 70, 'ためなおし中は 変わらない');
   me.atb = DUAL_BREAK_ATB;
   // 仲間が 先に たまっても、自分の ゲージが たまるまで 出さない（仲間は まつ）
   gauge(b, monk, 99.9);
   const evs = runUntil(b, (e) => e.t === 'dualHold', 3000);
   assert.ok(evs.some((e) => e.t === 'dualHold' && e.id === monk.id), '仲間は まつ');
   assert.ok(!evs.some(isDual), 'まだ 出ない');
-  assert.ok(me.atb < 100 && me.atb > DUAL_BREAK_ATB, '自分の ゲージは すすんでいる');
+  assert.ok(me.atb < 100 && me.atb > DUAL_BREAK_ATB, '自分の ゲージは 進んでいる');
   assert.ok(!evs.some((e) => e.t === 'ready' && e.id === me.id), '自分に コマンドは 出ない');
   const evs2 = runUntil(b, isDual, 30000);
   const act = evs2.find(isDual);
-  assert.equal(act?.dual?.id, 'dt_cross_break', 'ゲージが たまったら いっしょに 出る');
+  assert.equal(act?.dual?.id, 'dt_cross_break', 'ゲージが たまったら 一緒に 出る');
   assert.ok(!me.waitDual);
 });
 
-test('待ち中の ダメージ（3人技）: 先に たまって まっている 仲間は ゲージ半分から。まだ たまっていない 仲間・予約に 関係 ない 人は かわらない', () => {
+test('待ち中の ダメージ（3人技）: 先に たまって まっている 仲間は ゲージ半分から。まだ たまっていない 仲間・予約に 関係 ない 人は 変わらない', () => {
   const b = party(['warrior', 'monk', 'mage', 'priest'], { seed: 4 });
   const [me, monk, mage, priest] = b.allies;
   readyUp(b, me);
@@ -317,23 +317,23 @@ test('待ち中の ダメージ（3人技）: 先に たまって まってい�
   assert.equal(mage.atb, DUAL_BREAK_ATB);
   assert.equal(mage.dualHold, false);
   assert.equal(mage.dualTarget, me.id, '合体技には 入った まま');
-  assert.ok(ev.lines.some((l) => l === `${mage.name}の力あわせがみだれた！`));
+  assert.ok(ev.lines.some((l) => l === `${mage.name}の力あわせが乱れた！`));
   const ev2 = hurt(b, monk);
-  assert.equal(monk.atb, monkAtb, 'まだ たまっていない 人は かわらない');
+  assert.equal(monk.atb, monkAtb, 'まだ たまっていない 人は 変わらない');
   assert.ok(!ev2.dualBreak);
   hurt(b, priest);
-  assert.equal(priest.atb, priestAtb, '予約に 関係 ない 人も かわらない');
+  assert.equal(priest.atb, priestAtb, '予約に 関係 ない 人も 変わらない');
   const act = runUntil(b, isDual).find(isDual);
   assert.equal(act?.dual?.id, 'dt_delta', 'そろったら 出る');
   assert.deepEqual([...act.dual.m].sort(), [me.id, monk.id, mage.id].sort());
   // 画面: 名前の 札と 短い ことば（client/battle-dual.js の onDualBreak）
   const src = fs.readFileSync(new URL('../public/js/client/battle-dual.js', import.meta.url), 'utf8');
   assert.match(src, /export function onDualBreak/);
-  assert.match(src, /の力あわせがみだれた！/);
+  assert.match(src, /の力あわせが乱れた！/);
 });
 
 // ───────────── きずなゲージ・きずな技は なくなった ─────────────
-test('きずなゲージ・きずな技は なくなった（技の データ・たたかい・画面）', () => {
+test('きずなゲージ・きずな技は なくなった（技の データ・戦い・画面）', () => {
   assert.equal(ABILITIES.minadein, undefined, 'きずな技の ミナデイン');
   const types = (e) => (e?.type === 'multi' ? (e.parts || []).flatMap(types) : [e?.type]);
   for (const [id, a] of Object.entries(ABILITIES)) {
@@ -358,14 +358,14 @@ test('きずなゲージ・きずな技は なくなった（技の データ・
   for (const s of ['b-bond', '★ミナデイン', 'bondjoin', 'startBondPrompt', "type: 'bond'"]) assert.ok(!src.includes(s), s);
 });
 
-test('合体技の 名前を 大きく: コマンドの 行は 名前だけ。だれと・必要な 職業・予約は 説明の まどに', () => {
+test('合体技の 名前を 大きく: コマンドの 行は 名前だけ。だれと・必要な 職業・予約は 説明の 窓に', () => {
   const src = fs.readFileSync(new URL('../public/js/client/battle-dual.js', import.meta.url), 'utf8');
   const menu = src.slice(src.indexOf('export function dualMenu'), src.indexOf('export function askingName'));
   assert.match(menu, /html: `<span class="dual-nm">\$\{esc\(t\.name\)\}<\/span>`/);
   assert.ok(!menu.includes('with-line') && !menu.includes('といっしょに'), '名前の 行に 補足を 書かない');
   const info = src.slice(src.indexOf('export function dualInfo'), src.indexOf('export function dualMenu'));
   // 第35回: 「必要なタグ：剣＋空」（タグだけ・職業だけ・りょうほうで 見出しが かわる。dualNeedLabel）
-  for (const s of ['といっしょに', 'dualNeedLabel(o.id)', 'よやく']) assert.ok(info.includes(s), s);
+  for (const s of ['と一緒に', 'dualNeedLabel(o.id)', 'よやく']) assert.ok(info.includes(s), s);
   const fx = fs.readFileSync(new URL('../public/js/client/render/dualfx.js', import.meta.url), 'utf8');
   assert.match(fx, /\.dual-nm \{ font-size: 1\.3em/);
   const m = fs.readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
@@ -373,7 +373,7 @@ test('合体技の 名前を 大きく: コマンドの 行は 名前だけ。�
 });
 
 // ───────────── 古い セーブ ─────────────
-test('古い セーブ: きずなの 値・dualSeen（けした・かえた 合体技も）・お気に入り・作戦に 前の 技が のこっていても 読めて 遊べる', async () => {
+test('古い セーブ: きずなの 値・dualSeen（けした・かえた 合体技も）・お気に入り・作戦に 前の 技が 残っていても 読めて 遊べる', async () => {
   const { GameWorld } = await import('../public/js/shared/world/world.js');
   const { startFieldBattle } = await import('../public/js/shared/world/battles.js');
   const { Bot, tickN } = await import('./helpers.js');
@@ -403,8 +403,8 @@ test('古い セーブ: きずなの 値・dualSeen（けした・かえた 合�
   await bot.settle();
   const c = w2.data.characters[cid];
   assert.equal(c.name, 'ユウ');
-  assert.equal(dualKnown(c, 'dt_zenin'), true, '全員集合は のこした（条件が かわった だけ）');
-  assert.equal(dualKnown(c, 'dt_cross_mahouken'), true, 'まとめた 先の 技も わかる');
+  assert.equal(dualKnown(c, 'dt_zenin'), true, '全員集合は 残した（条件が 変わった だけ）');
+  assert.equal(dualKnown(c, 'dt_cross_mahouken'), true, 'まとめた 先の 技も 分かる');
   assert.equal(c.dualSeen.dt_blizzard, 1, 'けずった 技の 記録も 消さない');
   bot.s.map = 'overworld';
   const ctx = startFieldBattle(w2, bot.s, { id: 'dz', sp: 'kobushi', group: ['kobushi'], zone: 'outskirts', table: 'outskirts', busy: false });
@@ -417,7 +417,7 @@ test('古い セーブ: きずなの 値・dualSeen（けした・かえた 合�
     { type: 'dual', id: 'dt_zenin', partners: ['a', 'b', 'c'] }, { type: 'ability', id: 'minadein', target: wb.enemies[0].id }]) {
     assert.equal(wb.command(a.id, cmd, a.controller).ok, false, JSON.stringify(cmd));
   }
-  assert.equal(wb.command(a.id, { type: 'attack', target: wb.enemies[0].id }, a.controller).ok, true, 'ふつうに 続けられる');
+  assert.equal(wb.command(a.id, { type: 'attack', target: wb.enemies[0].id }, a.controller).ok, true, '普通に 続けられる');
   wb.setAuto(a.id, true);
   for (let i = 0; i < 4000 && !wb.over; i++) await tickN(w2, 1);
   assert.ok(wb.over, '戦いは 終わる');

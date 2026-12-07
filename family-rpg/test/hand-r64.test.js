@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { HANDS, HAND_NAMES, inStickZone } from '../public/js/client/ui/hand.js';
 
-test('第64回: ならびは 4つ・名前', () => {
+test('第64回: 並びは 4つ・名前', () => {
   assert.deepEqual(HANDS, ['right', 'left', 'oneR', 'oneL']);
   for (const h of HANDS) assert.ok(HAND_NAMES[h]);
 });
@@ -22,7 +22,7 @@ test('第64回: スティックが 出る 所（たて持ち）', () => {
   assert.ok(!inStickZone(370, 750, W, H, 'oneL'));
 });
 
-test('第64回: よこ持ちは 今のまま（どの ならびでも 左の 6わり）', () => {
+test('第64回: よこ持ちは 今のまま（どの 並びでも 左の 6わり）', () => {
   for (const h of HANDS) {
     assert.ok(inStickZone(100, 300, 844, 390, h), h);
     assert.ok(!inStickZone(700, 300, 844, 390, h), h);

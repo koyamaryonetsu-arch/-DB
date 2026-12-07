@@ -34,16 +34,16 @@ test('酒場で 待ってもらう 仲間の 装備は 袋に もどる', async 
   recruitNpc(world, s, 'npc_gard', { force: true });
   const gard = s.char.companions.find((e) => e.key === 'npc_gard').char;
   const gear = Object.values(gard.equip).filter(Boolean);
-  assert.ok(gear.length >= 1, 'ガルドは 装備を もっている');
+  assert.ok(gear.length >= 1, 'ガルドは 装備を 持っている');
   const before = gear.map((id) => itemCount(s.char, id));
   bot.send({ t: 'svc', kind: 'tavern', action: 'wait', key: 'npc_gard' });
-  assert.ok(Object.values(gard.equip).every((x) => !x), '装備を はずした');
-  gear.forEach((id, i) => assert.equal(itemCount(s.char, id), before[i] + 1, `${ITEMS[id].name}が ふくろに`));
+  assert.ok(Object.values(gard.equip).every((x) => !x), '装備を 外した');
+  gear.forEach((id, i) => assert.equal(itemCount(s.char, id), before[i] + 1, `${ITEMS[id].name}が 袋に`));
   const res = bot.msgs.filter((m) => m.t === 'svcRes').pop();
   assert.ok(/袋にしまった/.test(res?.text || ''), res?.text);
 });
 
-test('ならびかえ: 戦いの ならびが かわり、先頭ほど ねらわれやすい', async () => {
+test('並びかえ: 戦いの 並びが 代わり、先頭ほど ねらわれやすい', async () => {
   const { world, bot, s } = await hero('warrior');
   recruitNpc(world, s, 'npc_gard', { force: true });
   recruitNpc(world, s, 'npc_mina', { force: true });
@@ -67,7 +67,7 @@ test('ならびかえ: 戦いの ならびが かわり、先頭ほど ねらわ
     if (t && hits[t.name] !== undefined) hits[t.name]++;
   }
   assert.ok(hits.A > hits.B && hits.B > hits.D, JSON.stringify(hits));
-  assert.ok(hits.D > 400, `うしろも ねらわれる ${JSON.stringify(hits)}`);
+  assert.ok(hits.D > 400, `後ろも ねらわれる ${JSON.stringify(hits)}`);
   // リーダーでない 人は かえられない（なかまが いない ときも）
   bot.send({ t: 'menu', action: 'order', order: ['bad'] });
   assert.equal(lastMenu(bot).ok, false);
@@ -109,7 +109,7 @@ test('まんたん: 呪文で（MPの むだが 少ない じゅん）・道具�
   assert.equal(lastMenu(bot).ok, false);
 });
 
-test('道具の ならべかえ: あいうえお順・種類順・手に入れた順', () => {
+test('道具の 並べかえ: あいうえお順・種類順・手に入れた順', () => {
   const ids = ['iron_sword', 'herb', 'power_ring', 'antidote', 'cloth', 'seed_str'];
   assert.deepEqual(sortItemIds(ids, 'got'), ids);
   const kana = sortItemIds(ids, 'kana').map(itemKana);
@@ -124,12 +124,12 @@ test('目標の しるし: メインの 行き先と たのまれごとの 報�
   for (const [obj, specs] of Object.entries(OBJECTIVE_TARGETS)) for (const sp of specs) assert.ok(whereName(sp), `${obj} の 行き先`);
   const c = { flags: { q_mike_start: 1, q_mike_found: 1 }, items: [], kills: {} };
   // 洞窟の 外からは 入口、洞窟の 中では 次の 階への 出口
-  const out = questMarks(c, 'overworld', '洞窟のおくへ進もう（地下2階にカギがあるらしい）');
+  const out = questMarks(c, 'overworld', '洞窟の奥へ進もう（地下2階にカギがあるらしい）');
   assert.ok(out.some((m) => m.kind === 'main' && m.via && m.x === 153 && m.y === 50), JSON.stringify(out));
   assert.ok(out.some((m) => m.kind === 'subReady'), 'リリに 報告できる');
-  const b1 = questMarks(c, 'cave_b1', '洞窟のおくへ進もう（地下2階にカギがあるらしい）');
+  const b1 = questMarks(c, 'cave_b1', '洞窟の奥へ進もう（地下2階にカギがあるらしい）');
   assert.ok(b1.some((m) => m.kind === 'main' && m.x === 43 && m.y === 3));
-  const b2 = questMarks(c, 'cave_b2', '洞窟のおくへ進もう（地下2階にカギがあるらしい）');
+  const b2 = questMarks(c, 'cave_b2', '洞窟の奥へ進もう（地下2階にカギがあるらしい）');
   assert.ok(b2.some((m) => m.kind === 'main' && !m.via && m.x === 6 && m.y === 26));
   // 海へは 船で
   const sea = questMarks(c, 'overworld', '南の小島の「海鳴りの洞窟」で、光の玉を取り戻そう');
@@ -180,7 +180,7 @@ test('さいきょう装備: 袋の 中で 一番 強い ものを 装備（み�
   assert.equal(gard.equip.weapon, 'bronze_sword');
 });
 
-test('仲間会話: すべての 目標に 4つの 話し方の ヒントが ある', async () => {
+test('仲間会話: 全ての 目標に 4つの 話し方の ヒントが ある', async () => {
   const { OBJECTIVE_TALK, talkFor, memberTalk } = await import('../public/js/shared/data/party-talk.js');
   for (const obj of Object.keys(OBJECTIVE_TARGETS)) {
     const t = OBJECTIVE_TALK[obj];
@@ -188,11 +188,11 @@ test('仲間会話: すべての 目標に 4つの 話し方の ヒントが あ
     for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(t[k] && t[k].length > 8, `${obj} の ${k}`);
   }
   assert.ok(talkFor('しらない目標', 'bold').includes('しらない目標'), '表に ない 目標は そのまま 話す');
-  assert.equal(memberTalk({ key: 'npc_gard', name: 'ガルド' }, 'おくの部屋へ進もう（泉で回復してから行こう）').text, OBJECTIVE_TALK['おくの部屋へ進もう（泉で回復してから行こう）'].bold);
+  assert.equal(memberTalk({ key: 'npc_gard', name: 'ガルド' }, '奥の部屋へ進もう（泉で回復してから行こう）').text, OBJECTIVE_TALK['奥の部屋へ進もう（泉で回復してから行こう）'].bold);
   assert.ok(memberTalk({ key: 'm1', name: 'ぷるる', species: 'pururin' }, '').mon, 'モンスターは しぐさ');
 });
 
-test('道具を 続けて 使う: 返事（menuRes）より 先に 自分と パーティーの 新しい 様子（HP・道具の 数）が とどく', async () => {
+test('道具を 続けて 使う: 返事（menuRes）より 先に 自分と パーティーの 新しい 様子（HP・道具の 数）が 届く', async () => {
   const { world, bot, s } = await hero('warrior');
   recruitNpc(world, s, 'npc_gard', { force: true });
   const me = s.char;

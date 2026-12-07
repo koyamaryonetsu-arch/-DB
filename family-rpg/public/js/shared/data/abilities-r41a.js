@@ -19,12 +19,12 @@ export const R41A_ABILITIES = {
   kqp_gourei: {
     name: '出発進行の号令', kana: 'しゅっぱつしんこうのごうれい', kind: 'skill', job: 'keikyu_president', mp: 12, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'agi'], mult: 1.35, dur: 45 },
-    desc: '白い手袋で、まっすぐ前をゆびさす。仲間全員の攻撃力と素早さが上がる。', cast: '{a}「出発、進行！」', anim: 'r41a_signal',
+    desc: '白い手袋で、真っ直ぐ前を指さす。仲間全員の攻撃力と素早さが上がる。', cast: '{a}「出発、進行！」', anim: 'r41a_signal',
   },
   kqp_tokkyu: {
     name: 'ノンストップ特急', kana: 'のんすとっぷとっきゅう', kind: 'skill', job: 'keikyu_president', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.1, ignoreDef: 0.3 },
-    desc: 'どの駅にも止まらない赤い特急が、まっすぐ走り抜ける。敵1体に大ダメージ。守りの固い敵にもよく効く。', cast: '{a}の合図で、ノンストップ特急が走り抜けた！', anim: 'r41a_express',
+    desc: 'どの駅にも止まらない赤い特急が、真っ直ぐ走り抜ける。敵1体に大ダメージ。守りの固い敵にもよく効く。', cast: '{a}の合図で、ノンストップ特急が走り抜けた！', anim: 'r41a_express',
   },
   kqp_tenken: {
     name: '全線安全点検', kana: 'ぜんせんあんぜんてんけん', kind: 'skill', job: 'keikyu_president', mp: 20, target: 'allies', role: 'heal',
@@ -64,7 +64,7 @@ export const R41A_ABILITIES = {
   hof_yokoku: {
     name: '予告ホームラン', kana: 'よこくほーむらん', kind: 'skill', job: 'hall_of_fame', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'agi'], mult: 1.5, dur: 45 },
-    desc: 'バットでスタンドをゆびさして、ホームランを予告する。自分の攻撃力と素早さがとても上がる。', cast: '{a}は、バットでスタンドをゆびさした！', anim: 'r41a_callshot',
+    desc: 'バットでスタンドを指さして、ホームランを予告する。自分の攻撃力と素早さがとても上がる。', cast: '{a}は、バットでスタンドをゆびさした！', anim: 'r41a_callshot',
   },
   hof_makyu: {
     name: '消える魔球', kana: 'きえるまきゅう', kind: 'skill', job: 'hall_of_fame', mp: 14, target: 'enemy',
@@ -74,7 +74,7 @@ export const R41A_ABILITIES = {
   hof_enjin: {
     name: '声出し円陣', kana: 'こえだしえんじん', kind: 'skill', job: 'hall_of_fame', mp: 20, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [80, 100], thr: 50 }, { type: 'buff', stats: ['atk', 'def'], mult: 1.3, dur: 40 }] },
-    desc: '仲間とまるくなって、大きな声を出す。仲間全員のHPを回復して、攻撃力と守備力も上がる。', cast: '{a}「さあ、いこう！」みんなの声がひとつになった！', anim: 'r41a_huddle',
+    desc: '仲間と丸くなって、大きな声を出す。仲間全員のHPを回復して、攻撃力と守備力も上がる。', cast: '{a}「さあ、いこう！」みんなの声が一つになった！', anim: 'r41a_huddle',
   },
   hof_sanshin: {
     name: '三者三振', kana: 'さんしゃさんしん', kind: 'skill', job: 'hall_of_fame', mp: 18, target: 'enemies',
@@ -90,7 +90,7 @@ export const R41A_ABILITIES = {
   hof_allstar: {
     name: '夢のオールスター', kana: 'ゆめのおーるすたー', kind: 'skill', job: 'hall_of_fame', mp: 24, target: 'enemies',
     effect: { type: 'phys', mult: 0.65, hits: 3 },
-    desc: '野球の歴史にのこる名選手たちのまぼろしが、いっしょに戦う。敵全体に3回ダメージ。', cast: '{a}のまわりに、伝説の名選手たちのまぼろしが現れた！', anim: 'r41a_allstar',
+    desc: '野球の歴史に残る名選手たちのまぼろしが、一緒に戦う。敵全体に3回ダメージ。', cast: '{a}の周りに、伝説の名選手たちのまぼろしが現れた！', anim: 'r41a_allstar',
   },
   hall_of_fame_sig: {
     name: '黄金のサヨナラホームラン', kana: 'おうごんのさよならほーむらん', kind: 'skill', job: 'hall_of_fame', mp: 40, target: 'enemies',

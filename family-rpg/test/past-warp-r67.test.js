@@ -9,7 +9,7 @@ import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { Bot } from './helpers.js';
 
-test('第67回 千年前の 町: 5つ・おりる 所は 町の 中の 歩ける マス・名前', () => {
+test('第67回 千年前の 町: 5つ・降りる 所は 町の 中の 歩ける マス・名前', () => {
   assert.deepEqual(Object.keys(PAST_PLACES), ['p_hamlet', 'p_spring', 'p_kingdom', 'p_nagi', 'p_shirayuki']);
   for (const id of Object.keys(PAST_PLACES)) {
     const p = PAST_PLACES[id];
@@ -44,7 +44,7 @@ async function solo() {
   return { world, bot, c: world.data.characters[bot.char.id] };
 }
 
-test('第67回 千年前の 町: 帰り道の羽・ルーラで 千年前の 町へ とぶ。行った ことの ない 町・今の 町へは とばない', async () => {
+test('第67回 千年前の 町: 帰り道の羽・ルーラで 千年前の 町へ 飛ぶ。行った ことの ない 町・今の 町へは とばない', async () => {
   const { world, bot, c } = await solo();
   c.flags.c6_past = true;
   c.visited = { village: true };
@@ -75,7 +75,7 @@ test('第67回 千年前の 町: 帰り道の羽・ルーラで 千年前の 町
   bot.y = sp.rect[1] + sp.rect[3] - 2.5;
   bot.send({ t: 'move', x: bot.x, y: bot.y, dir: 'right', moving: true, seq: bot.seq });
   await bot.settle();
-  assert.equal(c.visited.p_spring, true, '入ると おぼえる');
+  assert.equal(c.visited.p_spring, true, '入ると 覚える');
   world.placeSession(bot.s, PAST_ID, to.x, to.y, 'down', true);
   await bot.settle();
   c.jobs.mage = { lv: 10, b: 999 };

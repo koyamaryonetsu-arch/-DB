@@ -13,13 +13,13 @@ export const C10D_ABILITIES = {
     desc: '鏡のつるぎで、1人に大きなダメージ。',
   },
   m10d_sd_flash: {
-    name: 'かがみの光', kind: 'monster', mp: 0, target: 'enemy',
+    name: '鏡の光', kind: 'monster', mp: 0, target: 'enemy',
     effect: { type: 'magic', base: [640, 700], thr: 99, element: 'light' }, cast: '{a}の体が光って、{t}に光が跳ね返った！', anim: 'c10d_flash',
     desc: '光を跳ね返して、1人に光の大きなダメージ。',
   },
   m10d_sw_cross: {
     name: '十字のきらめき', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'phys', mult: 0.5 }, cast: '{a}が、つるぎで十字をえがいた！きらめきが、みんなをおそう！', anim: 'c10d_cross',
+    effect: { type: 'phys', mult: 0.5 }, cast: '{a}が、つるぎで十字を描いた！きらめきが、みんなをおそう！', anim: 'c10d_cross',
     desc: '十字のきらめきで、敵みんなにダメージ。',
   },
   m10d_sm_wave: {
@@ -29,7 +29,7 @@ export const C10D_ABILITIES = {
   },
   m10d_ss_rain: {
     name: 'かけらの雨', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [250, 270], thr: 99, element: 'light' }, cast: '{a}から、小さな鏡のかけらが、ざあっとふりそそいだ！', anim: 'c10d_rain',
+    effect: { type: 'magic', base: [250, 270], thr: 99, element: 'light' }, cast: '{a}から、小さな鏡のかけらが、ざあっと降り注いだ！', anim: 'c10d_rain',
     desc: '鏡のかけらの雨で、敵みんなに光のダメージ。',
   },
   m10d_ss_poke: {
@@ -51,18 +51,18 @@ export const C10D_ABILITIES = {
   },
   m10d_mr_hands: {
     name: '手鏡のきらめき', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [920, 980], thr: 99, element: 'light' }, cast: '{a}のまわりの手鏡が、いっせいに光を跳ね返した！', anim: 'c10m_hands',
+    effect: { type: 'magic', base: [920, 980], thr: 99, element: 'light' }, cast: '{a}の周りの手鏡が、一斉に光を跳ね返した！', anim: 'c10m_hands',
     desc: '手鏡の光で、敵みんなに光のダメージ。',
   },
   m10d_mr_frame: {
     name: '金のふちでごつん', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 1.15 }, cast: '{a}「ふわぁ…じゃまだ。」金のふちで、{t}をごつんとたたいた！', anim: 'c10m_frame',
+    effect: { type: 'phys', mult: 1.15 }, cast: '{a}「ふわぁ…邪魔だ。」金のふちで、{t}をごつんとたたいた！', anim: 'c10m_frame',
     desc: '金のふちでたたいて、1人に大きなダメージ。',
   },
   m10d_measure: {
     name: '光をはかる', kind: 'monster', target: 'enemy',
-    effect: { type: 'c10dMeasure' }, cast: '{a}「いちばん光る者よ…光の強さ、はかってやろう。」まぶしい光が、ひとすじにのびた！', anim: 'c10m_measure',
-    desc: 'いちばんHPが多い人に、光の大ダメージ。「防御」で、へらせる。',
+    effect: { type: 'c10dMeasure' }, cast: '{a}「一番光る者よ…光の強さ、はかってやろう。」まぶしい光が、ひとすじに伸びた！', anim: 'c10m_measure',
+    desc: '一番HPが多い人に、光の大ダメージ。「防御」で、減らせる。',
   },
   m10d_daze: {
     name: 'ひびがしみる', kind: 'monster', target: 'self',

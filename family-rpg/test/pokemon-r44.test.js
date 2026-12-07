@@ -74,7 +74,7 @@ const said = (bot, re, from = 0) => scripts(bot, from).some((m) => m.steps.some(
 const lastMenu = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 
 // ───────────── データ ─────────────
-test('ポケモン 19しゅ: 名前の 約束（しゅぞくID・系統）。配合と 進化だけ（やせい・系統配合では 生まれない）・ランクは 手で きめる', () => {
+test('ポケモン 19しゅ: 名前の 約束（しゅぞくID・系統）。配合と 進化だけ（やせい・系統配合では 生まれない）・ランクは 手で 決める', () => {
   assert.deepEqual(Object.keys(MONSTERS_POKEMON).sort(), IDS.slice().sort());
   assert.deepEqual(Object.keys(FRIENDS_POKEMON).sort(), IDS.slice().sort());
   const names = new Set();
@@ -108,7 +108,7 @@ test('ポケモン 19しゅ: 名前の 約束（しゅぞくID・系統）。配
   assert.equal(monsterLevelCap({ species: 'mew', ranked: 1, level: 1, plus: 5 }, MONSTERS), 145);
 });
 
-test('強さ: 進化すると のびかたが 大きい（最後の すがたが 一番）・カビゴンは HP・ゲンガーは 魔力・ミュウは どれも 高い', () => {
+test('強さ: 進化すると のびかたが 大きい（最後の 姿が 一番）・カビゴンは HP・ゲンガーは 魔力・ミュウは どれも 高い', () => {
   for (const [a, b, c] of [['pikachu', 'raichu'], ['charmander', 'charmeleon', 'charizard'], ['squirtle', 'wartortle', 'blastoise'], ['bulbasaur', 'ivysaur', 'venusaur']]) {
     assert.ok(gsum(b) > gsum(a), `${a} → ${b}`);
     if (c) assert.ok(gsum(c) > gsum(b), `${b} → ${c}`);
@@ -129,7 +129,7 @@ test('強さ: 進化すると のびかたが 大きい（最後の すがたが
   }
 });
 
-test('技: pk_〜（abilities-pokemon.js）。えんしゅつは 名前の 約束（P2）。進化しても 前の すがたの 技を 覚えている', () => {
+test('技: pk_〜（abilities-pokemon.js）。えんしゅつは 名前の 約束（P2）。進化しても 前の 姿の 技を 覚えている', () => {
   for (const [id, a] of Object.entries(POKEMON_ABILITIES)) {
     assert.ok(id.startsWith('pk_'), id);
     assert.equal(ABILITIES[id], a, id);
@@ -203,7 +203,7 @@ test('配合: どちらを 1ぴきめに しても 同じ（ピカチュウ・�
   for (const sp of IDS) if (EVOLVE_FROM[sp] || sp === 'mew') assert.ok(!kids.has(sp), sp);
   for (const r of RECIPES_POKEMON) assert.ok(BREED_RECIPES.includes(r));
   // ヒント
-  assert.equal(recipeHint('pikachu', MONSTERS), 'けもの系 ＋ かみなりの魔物');
+  assert.equal(recipeHint('pikachu', MONSTERS), 'けもの系 ＋ 雷の魔物');
   assert.equal(recipeHint('charmander', MONSTERS), 'ドラゴン系 ＋ 炎の魔物');
   assert.equal(recipeHint('squirtle', MONSTERS), '物質系 ＋ 水の魔物');
   assert.equal(recipeHint('snorlax', MONSTERS), 'けもの系 ＋ キングぷるりん');
@@ -225,7 +225,7 @@ test('本当に 配合: ヒトカゲが 生まれる（Lv1・追いつき・図�
 });
 
 // ───────────── レベルで 進化 ─────────────
-test('レベルで 進化: 戦いで Lv25 → 結果の あとで「…おや？」→ みまもる → リザード（レベル・＋・受け継いだ 物は そのまま）', { timeout: 60000 }, async () => {
+test('レベルで 進化: 戦いで Lv25 → 結果の 後で「…おや？」→ みまもる → リザード（レベル・＋・受け継いだ 物は そのまま）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(2, 40);
   const e = join(world, bot, 'charmander', 24);
   const ch = e.char;
@@ -248,7 +248,7 @@ test('レベルで 進化: 戦いで Lv25 → 結果の あとで「…おや？
   const ask = choicesOf(bot, n).find((st) => st[2].includes('みまもる'));
   assert.ok(ask, '「みまもる」「とめる」');
   assert.deepEqual(ask[2], ['みまもる', 'とめる']);
-  assert.ok(said(bot, /…おや？\nヒトカゲのようすが…！/, n));
+  assert.ok(said(bot, /…おや？\nヒトカゲの様子が…！/, n));
   // けっかの あと（けっかの まどより あと）に たずねる
   const iEnd = bot.msgs.findIndex((m, i) => i >= n && m.t === 'battleEnd');
   const iAsk = bot.msgs.findIndex((m, i) => i >= n && m.t === 'script' && m.steps.some((st) => st[0] === 'choice' && st[2].includes('みまもる')));
@@ -281,7 +281,7 @@ test('レベルで 進化: 戦いで Lv25 → 結果の あとで「…おや？
   assert.ok(!bot.s.busy);
 });
 
-test('とめる: 進化しない → 次に レベルが 上がった ときに また たずねる。自分で つけた 名前は そのまま', { timeout: 60000 }, async () => {
+test('とめる: 進化しない → 次に レベルが 上がった ときに また 尋ねる。自分で つけた 名前は そのまま', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(3);
   const e = join(world, bot, 'pikachu', 24);
   e.char.name = 'ライライ';
@@ -313,13 +313,13 @@ test('とめる: 進化しない → 次に レベルが 上がった ときに 
   assert.equal(e.char.level, 26);
 });
 
-test('名前: もとの しゅぞくの 名前・はじめの 名前の 一覧の ときだけ かわる。2つ 進化を まとめて（Lv55 の ヒトカゲ → リザード → リザードン）', { timeout: 60000 }, async () => {
+test('名前: もとの しゅぞくの 名前・初めの 名前の 一覧の ときだけ 変わる。2つ 進化を まとめて（Lv55 の ヒトカゲ → リザード → リザードン）', { timeout: 60000 }, async () => {
   assert.equal(evolvedName('ヒトカゲ', 'charmander', 'charmeleon'), 'リザード');
   assert.equal(evolvedName(MONSTER_FRIENDS.charmander.names[1], 'charmander', 'charmeleon'), MONSTER_FRIENDS.charmeleon.names[1]);
   assert.equal(evolvedName('ポチ', 'charmander', 'charmeleon'), 'ポチ');
   const { world, bot, c } = await solo(4, 60);
   const e = join(world, bot, 'charmander', 54);
-  assert.equal(e.char.name, MONSTER_FRIENDS.charmander.names[0], 'はじめの 名前の 一覧');
+  assert.equal(e.char.name, MONSTER_FRIENDS.charmander.names[0], '初めの 名前の 一覧');
   toLevel(e.char, 55);
   assert.equal(e.char.evolveTo, 'charmeleon');
   const n = bot.msgs.length;
@@ -332,7 +332,7 @@ test('名前: もとの しゅぞくの 名前・はじめの 名前の 一覧�
   assert.equal(bestiaryKnow(c)('charizard'), 2);
 });
 
-test('装備: 新しい すがたで 装備できない 物は 袋へ（フシギソウの ぼうし → フシギバナは かぶれない）', { timeout: 60000 }, async () => {
+test('装備: 新しい 姿で 装備できない 物は 袋へ（フシギソウの ぼうし → フシギバナは かぶれない）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(5, 60);
   const e = join(world, bot, 'ivysaur', 49);
   assert.ok(canEquipChar(e.char, 'leather_hat'));
@@ -346,7 +346,7 @@ test('装備: 新しい すがたで 装備できない 物は 袋へ（フシ�
   assert.equal(e.species, 'venusaur');
   assert.equal(e.char.equip.head, null);
   assert.equal(e.char.equip.weapon, 'leather_whip', 'ムチは そのまま');
-  assert.equal(itemCount(c, 'leather_hat'), before + 1, 'ふくろへ');
+  assert.equal(itemCount(c, 'leather_hat'), before + 1, '袋へ');
   assert.ok(said(bot, /袋にしまった/, n));
   // evolveEntry の かえりち
   const d = newMonsterCompanion({ id: 'x', species: 'wartortle', level: 50 });
@@ -356,7 +356,7 @@ test('装備: 新しい すがたで 装備できない 物は 袋へ（フシ�
   assert.equal(d.species, 'blastoise');
 });
 
-test('かわらずのいし: 魔物だけ 装備できる。装備していると レベルで 進化しない（はずすと 次の レベルで）', { timeout: 60000 }, async () => {
+test('かわらずのいし: 魔物だけ 装備できる。装備していると レベルで 進化しない（外すと 次の レベルで）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(6);
   assert.ok(ITEMS.everstone.type === 'acc' && ITEMS.everstone.monsterOnly && ITEM_KANA.everstone);
   assert.equal(canEquip('warrior', 'everstone'), false, '人は 装備できない');
@@ -443,7 +443,7 @@ test('石・かわらずのいしの 手に入れかた: カジノの 景品（�
   for (const id of [...STONES, 'everstone']) {
     const p = PRIZES.find((x) => x.id === id);
     assert.ok(p && p.need === 'c2_clear' && p.coins >= 500 && p.coins <= 3000, id);
-    assert.ok(!prizesFor({}).some((x) => x.id === id), `${id}: はじめは ならばない`);
+    assert.ok(!prizesFor({}).some((x) => x.id === id), `${id}: 初めは ならばない`);
     assert.ok(prizesFor({ c2_clear: true }).some((x) => x.id === id), id);
     assert.ok(MEDAL_REWARDS.some((r) => r.items.some(([x]) => x === id)), `${id}: メダル王`);
   }
@@ -529,12 +529,12 @@ test('図鑑: 進化の 前と 後は となり（ヒトカゲ → リザード 
   assert.equal(know('charmeleon'), 0);
   // 酒場の うわさ: 配合で 生まれる ポケモンは 出る・進化した すがたは 出ない（ヒントが 進化なので）
   const rumors = breedRumors({ bestiary: {}, kills: {} }, MONSTERS, 99);
-  assert.ok(rumors.includes('けもの系 ＋ かみなりの魔物'));
+  assert.ok(rumors.includes('けもの系 ＋ 雷の魔物'));
   assert.ok(!rumors.some((t) => /で進化|を使う/.test(t)));
 });
 
 // ───────────── セーブ ─────────────
-test('セーブ: 進化の 用意（evolveTo）・進化した しゅぞく・不思議ないでんしが のこる（読みなおし・引っ越しコード）', { timeout: 60000 }, async () => {
+test('セーブ: 進化の 用意（evolveTo）・進化した しゅぞく・不思議ないでんしが 残る（読みなおし・引っ越しコード）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(9);
   const e = join(world, bot, 'bulbasaur', 24);
   toLevel(e.char, 25);
@@ -573,7 +573,7 @@ test('セーブ: 進化の 用意（evolveTo）・進化した しゅぞく・�
 });
 
 // ───────────── 家族 ─────────────
-test('家族で 遊ぶ: えらぶ 文は もちぬしだけ（ほかの 人には 出ない。進化したら お知らせ）', { timeout: 90000 }, async () => {
+test('家族で 遊ぶ: 選ぶ 文は もちぬしだけ（ほかの 人には 出ない。進化したら お知らせ）', { timeout: 90000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(12), checkPassword: () => true, rateLimit: false });
   const bots = [];
   for (const [i, name] of ['パパ', 'ユイ'].entries()) {
@@ -604,14 +604,14 @@ test('家族で 遊ぶ: えらぶ 文は もちぬしだけ（ほかの 人に�
     await tickN(world, 1);
   }
   assert.ok(choicesOf(bots[1], n1).some((st) => st[2].includes('みまもる')), 'ユイには 出る');
-  assert.ok(!bots[0].msgs.slice(n0).some((m) => m.t === 'script' && m.steps.some((st) => st[0] === 'choice')), 'パパには えらぶ 文が 出ない');
+  assert.ok(!bots[0].msgs.slice(n0).some((m) => m.t === 'script' && m.steps.some((st) => st[0] === 'choice')), 'パパには 選ぶ 文が 出ない');
   assert.equal(e.species, 'charmeleon');
   assert.ok(bots[0].msgs.slice(n0).some((m) => m.t === 'toast' && /ユイのヒトカゲがリザードに進化した！/.test(m.text)), 'パパには お知らせ');
   assert.ok(!bots[0].s.busy && !bots[1].s.busy);
 });
 
 // ───────────── 漢字 ─────────────
-test('漢字の きまり: 新しい ファイルの ゲームの 文字（使えない 漢字・スペース なし）', () => {
+test('漢字の 決まり: 新しい ファイルの ゲームの 文字（使えない 漢字・スペース なし）', () => {
   const files = [
     'public/js/shared/data/monsters-pokemon.js', 'public/js/shared/data/companions-pokemon.js', 'public/js/shared/data/abilities-pokemon.js',
     'public/js/shared/data/items-pokemon.js', 'public/js/shared/world/evolve.js',

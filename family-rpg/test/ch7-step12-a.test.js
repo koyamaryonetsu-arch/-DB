@@ -245,7 +245,7 @@ function solve(n, { start = [], shift = true, from = null, karim = true, family:
 }
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（plan-ch7.md の 3）: 物語の すすみ・マップの ID・出現表・きまった 戦い・ゲスト・宝箱・タイル・酒場の カリム', () => {
+test('名前の 約束（plan-ch7.md の 3）: 物語の 進み・マップの ID・出現表・決まった 戦い・ゲスト・宝箱・タイル・酒場の カリム', () => {
   // 第2幕（Step 3・4）の すすみは c7_karim の うしろ（test/ch7-step34-a.test.js）
   assert.deepEqual(CH7_STEPS.slice(0, 5), ['c7_start', 'c7_kingdom', 'c7_gate', 'c7_temple', 'c7_karim']);
   const ci = STORY_STEPS.indexOf('c6_clear');
@@ -341,7 +341,7 @@ test('目標: 第6章クリアの セーブは 新しい 目標に なおる・�
   ];
   for (const [fl, want] of table) {
     assert.equal(objectiveFromFlags(f(...fl)), want, fl.join(','));
-    const c = { ...f(...fl), objective: 'むかしの版の目標の文' };
+    const c = { ...f(...fl), objective: '昔の版の目標の文' };
     assert.ok(repairObjective(c) && c.objective === want, `なおる ${fl.join(',')}`);
   }
   for (const [k, t] of Object.entries(C7_OBJ)) {
@@ -394,7 +394,7 @@ test('時の砂時計: 今の コガネ地方 ⇔ 千年前（c7_start から）
   const f0 = bot.msgs.length;
   await useGlass(bot);
   assert.equal(bot.s.map, PRESENT_FIELD, 'トキネの 話の 前は 何も おこらない');
-  assert.ok(bot.msgs.slice(f0).some((m) => JSON.stringify(m).includes('時をこえる力が足りない')));
+  assert.ok(bot.msgs.slice(f0).some((m) => JSON.stringify(m).includes('時を越える力が足りない')));
   c.flags[C7.start] = true;
   world.sendSelf(bot.s);
   assert.ok(glassCheck(world, bot.s).ok);
@@ -402,7 +402,7 @@ test('時の砂時計: 今の コガネ地方 ⇔ 千年前（c7_start から）
   assert.equal(bot.s.map, C7_FIELD);
   assert.deepEqual(here(bot), [40, 80], 'おなじ 座標');
   await stepOn(bot, 40, 81);
-  assert.ok(c.flags[ARRIVE7], 'はじめて 着いた 場面');
+  assert.ok(c.flags[ARRIVE7], '初めて 着いた 場面');
   await useGlass(bot);
   assert.equal(bot.s.map, PRESENT_FIELD, '今へ もどる');
   // 町の 中では 使えない
@@ -411,7 +411,7 @@ test('時の砂時計: 今の コガネ地方 ⇔ 千年前（c7_start から）
 });
 
 // ───────────── 神殿の とき方 ─────────────
-test('みどりの水の神殿: どの 階も 一人で 下へ 行ける・時の砂時計を 使わないと 行けない 階・今の がわから もどれる', () => {
+test('緑の水の神殿: どの 階も 一人で 下へ 行ける・時の砂時計を 使わないと 行けない 階・今の が分から もどれる', () => {
   const start = (n) => (n >= 5 ? [LETTER.start(LETTER_TEMPLE)] : []);
   for (let n = 1; n <= C7T_FLOORS; n++) {
     const r = solve(n, { start: start(n) });
@@ -456,12 +456,12 @@ test('みどりの水の神殿: どの 階も 一人で 下へ 行ける・時�
   assert.equal(out.map, C7_FIELD);
   const F = MAPS[C7_FIELD];
   assert.equal(F.warpAt.get(TEMPLE_DOOR.y * F.w + TEMPLE_DOOR.x).to.map, c7tMapId(1));
-  assert.ok(isBlocked(F, TEMPLE_DOOR.x, TEMPLE_DOOR.y, () => false) && !isBlocked(F, TEMPLE_DOOR.x, TEMPLE_DOOR.y, (fl) => fl === C7.gate), '神殿の とびらは 門番を たおすと 開く');
+  assert.ok(isBlocked(F, TEMPLE_DOOR.x, TEMPLE_DOOR.y, () => false) && !isBlocked(F, TEMPLE_DOOR.x, TEMPLE_DOOR.y, (fl) => fl === C7.gate), '神殿の とびらは 門番を 倒すと 開く');
   // 休み所（4階・7階の おく）のいずみ
-  for (const n of C7T_REST) assert.ok(MAPS[c7tMapId(n)].actions.some((a) => a.script === 'c7_tfont'), `${n}階の いずみ`);
+  for (const n of C7T_REST) assert.ok(MAPS[c7tMapId(n)].actions.some((a) => a.script === 'c7_tfont'), `${n}階の 泉`);
 });
 
-test('吹き上げる 水（7階）: a と b は となりあわない・あいだに どちらの 時間でも ふさがらない 待てる ゆか・待たないと 通れない', () => {
+test('吹き上げる 水（7階）: a と b は となりあわない・間に どちらの 時間でも ふさがらない 待てる ゆか・待たないと 通れない', () => {
   const P = C7T_POS[7];
   const m = MAPS[c7tMapId(7)];
   assert.ok(P.spoutA.length >= 4 && P.spoutB.length >= 4);
@@ -503,7 +503,7 @@ test('吹き上げる 水（7階）: a と b は となりあわない・あい�
 });
 
 // ───────────── サーバーで: 3階・5階（時をこえる手紙）・6階 ─────────────
-test('サーバー: 3階の 水門の レバー（千年前だけ）・5階 みこの 手紙を 千年前の 番人に → 今の 番人が 道を あける', { timeout: 200000 }, async () => {
+test('サーバー: 3階の 水門の レバー（千年前だけ）・5階 みこの 手紙を 千年前の 番人に → 今の 番人が 道を 開ける', { timeout: 200000 }, async () => {
   const { bot, c } = await setup(7201, 'c7_temple', { extra: [TF7(2), TF7(3), TF7(4), TF7(5)] });
   // 3階
   const L = C7T_POS[3].lever;
@@ -544,8 +544,8 @@ test('サーバー: 3階の 水門の レバー（千年前だけ）・5階 み�
   await useGlass(bot);
   f0 = bot.msgs.length;
   await examine(bot, G.x, G.y);
-  assert.ok(c.flags[LETTER.found(LETTER_TEMPLE)] && said(bot, 'サラサ', f0), '千年前の 手紙が とどいた');
-  assert.ok(!isBlocked(MAPS[c7tMapId(5, true)], G.x, G.y, (f) => !!c.flags[f]), '番人が 道を あけた');
+  assert.ok(c.flags[LETTER.found(LETTER_TEMPLE)] && said(bot, 'サラサ', f0), '千年前の 手紙が 届いた');
+  assert.ok(!isBlocked(MAPS[c7tMapId(5, true)], G.x, G.y, (f) => !!c.flags[f]), '番人が 道を 開けた');
   await walkTo(bot, 27, 5);
   await useGlass(bot);
   assert.equal(bot.s.map, c7tMapId(5));
@@ -654,7 +654,7 @@ test('通しで: c6_clear → トキネ → 千年前の コガネ地方 → 緑
   void world;
 });
 
-test('負けた 時・途中で 切れた 時: 門番・オクタリアに 負けたら すすまない・最後の 場面は 台座か 王様で 続き', { timeout: 200000 }, async () => {
+test('負けた 時・途中で 切れた 時: 門番・オクタリアに 負けたら 進まない・最後の 場面は 台座か 王様で 続き', { timeout: 200000 }, async () => {
   {
     const { bot, c } = await setup(7501, 'c7_kingdom');
     await place(bot, C7_FIELD, GATE_BOSS.x, TEMPLE_YARD.y + TEMPLE_YARD.h + 1);
@@ -686,14 +686,14 @@ test('負けた 時・途中で 切れた 時: 門番・オクタリアに 負�
 });
 
 // ───────────── 時をこえる手紙（より道）─────────────
-test('時をこえる手紙: 千年前で うめる 前は 今に 何も ない・うめると 今の おなじ 場所で 見つかる・ごほうびは 1回だけ・クエストの 画面と ヒント', { timeout: 300000 }, async () => {
+test('時を越える手紙: 千年前で 埋める 前は 今に 何も ない・埋めると 今の おなじ 場所で 見つかる・ごほうびは 1回だけ・クエストの 画面と ヒント', { timeout: 300000 }, async () => {
   const S = MAPS[PRESENT_FIELD], F = MAPS[C7_FIELD];
   for (const k of LETTER_SIDE) {
     const p = LETTER_SPOTS[k];
     const dig = S.npcById[`c7_dig_${k}`], bury = F.npcById[`c7_bury_${k}`];
     assert.ok(dig && bury && dig.x === bury.x && dig.y === bury.y && dig.x === p.x, `${k}: おなじ 座標`);
-    assert.ok(!condOk(dig.show, (f) => f === LETTER.start(k)), 'うめる 前は 今に 何も ない');
-    assert.ok(condOk(dig.show, (f) => f === LETTER.bury(k)) && !condOk(dig.show, (f) => f === LETTER.bury(k) || f === LETTER.found(k)), 'うめた あと・見つける まで');
+    assert.ok(!condOk(dig.show, (f) => f === LETTER.start(k)), '埋める 前は 今に 何も ない');
+    assert.ok(condOk(dig.show, (f) => f === LETTER.bury(k)) && !condOk(dig.show, (f) => f === LETTER.bury(k) || f === LETTER.found(k)), '埋めた あと・見つける まで');
     assert.ok(F.npcById[LETTER_ASKERS[k]], 'たのむ 人');
     assert.ok(letterReward(k).length, `ごほうび ${k}`);
   }
@@ -709,7 +709,7 @@ test('時をこえる手紙: 千年前で うめる 前は 今に 何も ない�
   await talk(bot, 'c7_kid');
   assert.ok(c.flags[LETTER.start(1)]);
   const q1 = subQuests(c).find((q) => q.name === letterName(1));
-  assert.ok(q1 && q1.find === 'c7_bury_1' && !q1.ready, 'クエストの 画面: うめる 場所');
+  assert.ok(q1 && q1.find === 'c7_bury_1' && !q1.ready, 'クエストの 画面: 埋める 場所');
   // うめる 前に 今の 同じ 場所を しらべても 何も ない
   const p = LETTER_SPOTS[1];
   await place(bot, PRESENT_FIELD, p.x, p.y + 1);
@@ -721,7 +721,7 @@ test('時をこえる手紙: 千年前で うめる 前は 今に 何も ない�
   await talk(bot, 'c7_bury_1');
   assert.ok(c.flags[LETTER.bury(1)]);
   const q2 = subQuests(c).find((q) => q.name === letterName(1));
-  assert.ok(q2 && q2.who === 'c7_dig_1' && q2.ready, 'クエストの 画面: 今で さがす');
+  assert.ok(q2 && q2.who === 'c7_dig_1' && q2.ready, 'クエストの 画面: 今で 探す');
   // 今で 見つける（ごほうび）
   const [rid, rn] = letterReward(1)[0];
   const cnt = () => (c.items || []).filter((e) => e.id === rid).reduce((s, e) => s + e.n, 0);

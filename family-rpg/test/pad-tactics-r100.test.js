@@ -80,7 +80,7 @@ function fakeScene({ auto = false } = {}) {
   return sc;
 }
 
-test('コマンドの まどに「作戦」: 一覧の 最後・行き先は 戦いのメニュー（番は 使わない）', async () => {
+test('コマンドの 窓に「作戦」: 一覧の 最後・行き先は 戦いのメニュー（番は 使わない）', async () => {
   const b = src('js/client/battle.js');
   const open = b.slice(b.indexOf('  openCommand() {'), b.indexOf('  showMenu('));
   assert.match(open, /items\.push\(TACTICS_CMD\);/, '一覧に 足す');
@@ -96,7 +96,7 @@ test('コマンドの まどに「作戦」: 一覧の 最後・行き先は 戦
   assert.ok(!TACTICS_CMD.disabled);
 });
 
-test('戦いのメニュー: 作戦 → 仲間の 作戦（今の 作戦が 右に）・とじると コマンドの まどに もどる', async () => {
+test('戦いのメニュー: 作戦 → 仲間の 作戦（今の 作戦が 右に）・閉じると コマンドの 窓に もどる', async () => {
   const { battlePadMenu, TACTICS_CMD } = await import('../public/js/client/battle-pad.js');
   const { ListMenu } = await import('../public/js/client/ui/dom.js');
   withDom(() => {
@@ -108,7 +108,7 @@ test('戦いのメニュー: 作戦 → 仲間の 作戦（今の 作戦が 右�
     assert.equal(battlePadMenu(sc), true);
     assert.ok(sc.tac, '戦いのメニューが 開いた');
     const items = sc.tac.menu.items;
-    assert.deepEqual(items.map((x) => x.label), ['オートにする', 'ソラの作戦', 'ミーナの作戦', 'とじる']);
+    assert.deepEqual(items.map((x) => x.label), ['オートにする', 'ソラの作戦', 'ミーナの作戦', '閉じる']);
     assert.equal(items[2].right, 'ガンガンいこうぜ', '今の 作戦');
     assert.equal(sc.game.input.stack.at(-1), sc.tac.menu.handler, 'キーは 戦いのメニューへ');
     // A（十字キーで 下・下 → A）で ミーナの 作戦の まどへ
@@ -125,7 +125,7 @@ test('戦いのメニュー: 作戦 → 仲間の 作戦（今の 作戦が 右�
   });
 });
 
-test('START: 戦いの 中で まどが ない 時・コマンドの まどの 時は 戦いのメニュー。ほかの まど・作戦の まどでは 今までどおり', async () => {
+test('START: 戦いの 中で 窓が ない 時・コマンドの 窓の 時は 戦いのメニュー。ほかの 窓・作戦の 窓では 今までどおり', async () => {
   const { battleStart, bindBattlePad, TACTICS_CMD } = await import('../public/js/client/battle-pad.js');
   const { ListMenu } = await import('../public/js/client/ui/dom.js');
   withDom(() => {
@@ -167,7 +167,7 @@ test('START: 戦いの 中で まどが ない 時・コマンドの まどの �
   });
 });
 
-test('input.js: START は 先に hot（戦いの 中だけ）、うけとらなければ 今までどおり B', async () => {
+test('input.js: START は 先に hot（戦いの 中だけ）、受け取らなければ 今までどおり B', async () => {
   const inp = src('js/client/input.js');
   assert.match(inp, /if \(\(start && !this\.hot\?\.\('start'\)\) \|\| \(!yKey && top && !start\)\) this\.emit\('b'\);/);
   const keepNav = globalThis.navigator;
@@ -211,7 +211,7 @@ test('input.js: START は 先に hot（戦いの 中だけ）、うけとらな�
   }
 });
 
-test('知らせる: ヒント・作戦の 知らせ・あそびかたの 1行', async () => {
+test('知らせる: ヒント・作戦の 知らせ・遊びかたの 1行', async () => {
   const bp = src('js/client/battle-pad.js');
   assert.ok(bp.includes("text: 'SELECT／START：作戦'"));
   assert.match(bp, /hint\.hidden = !input\.pad\?\.on \|\| btn\.hidden \|\| !!scene\.ended;/, 'コントローラーが ない 時は 出さない');
@@ -220,7 +220,7 @@ test('知らせる: ヒント・作戦の 知らせ・あそびかたの 1行', 
   assert.match(src('js/client/battle.js'), /tacticsToast\(a, it\.value, now\);/);
   assert.match(src('js/shared/world/tactics.js'), /text: `\$\{a\.name\}の作戦を「\$\{TACTICS\[t\]\.name\}」にした。`/);
   const m = src('js/client/ui/menu.js');
-  assert.ok(m.includes('戦いの作戦は、コマンドの「作戦」か、味方のつよさのまどをタップで変えられる'));
+  assert.ok(m.includes('戦いの作戦は、コマンドの「作戦」か、味方の強さの窓をタップで変えられる'));
   assert.ok(m.includes('戦いの作戦: コマンドの「作戦」・Mキー（コントローラーはSELECT・START）'));
   // フィールドの 作戦の 一覧にも「今」
   assert.match(m, /right: k === v\.tac \? '今' : ''/);

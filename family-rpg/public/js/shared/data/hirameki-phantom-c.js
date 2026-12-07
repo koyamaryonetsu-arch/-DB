@@ -25,7 +25,7 @@ export const HIRA_PHANTOM_C_ABILITIES = {
   hi_ds_jougai: sk('dream_stadium', {
     name: 'スタジアム場外ホームラン', kana: 'すたじあむじょうがいほーむらん', mp: 22, target: 'enemy', crowd: 0.1,
     effect: { type: 'phys', mult: 1.45, hits: 3 },
-    desc: '打球がスタジアムの外まで、3本つづけてとんでいく。敵1体に3回ダメージ。観客が多いほど強い。', cast: '{a}の打球が、スタジアムの外へ！', anim: 'bat_swing',
+    desc: '打球がスタジアムの外まで、3本続けてとんでいく。敵1体に3回ダメージ。観客が多いほど強い。', cast: '{a}の打球が、スタジアムの外へ！', anim: 'bat_swing',
   }),
   // 天候の神: 空から ひょう
   hi_wg_hyou: sk('weather_god', {

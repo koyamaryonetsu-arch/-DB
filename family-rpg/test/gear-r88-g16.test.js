@@ -160,7 +160,7 @@ test('G16: ジムバッジ 8つ … 1つずつ 小さな 力・持って いる 
 });
 
 // ───────────── 経験値と お金 ─────────────
-test('G16: がくしゅうそうち（経験値 2わり）・おまもりこばん（お金 5わり）… つけた 人だけ・重ねても ふえない', () => {
+test('G16: がくしゅうそうち（経験値 2わり）・おまもりこばん（お金 5わり）… つけた 人だけ・重ねても 増えない', () => {
   const c = hero();
   assert.equal(pkExpMult(c), 1);
   assert.equal(pkGoldMult(c), 1);
@@ -183,7 +183,7 @@ async function winOnce(world, bot, group) {
   bot.flushQueue?.();
   return bot.msgs.filter((m) => m.t === 'battleEnd').pop();
 }
-test('G16: 戦いの ごほうび … つけた 人の 経験値・お金が ふえる（結果の 行にも 出る）', { timeout: 60000 }, async () => {
+test('G16: 戦いの ごほうび … つけた 人の 経験値・お金が 増える（結果の 行にも 出る）', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(16), rateLimit: false });
   const bot = new Bot(world, 'ナナ');
   await bot.login();
@@ -221,7 +221,7 @@ function runUntil(b, pred, ms = 20000) {
   }
   return false;
 }
-test('G16: オボンのみ … HPが 半分を 切ると、行動の おわりに 自分で 食べて 回復（1つの 戦いで 1回）', () => {
+test('G16: オボンのみ … HPが 半分を 切ると、行動の 終わりに 自分で 食べて 回復（1つの 戦いで 1回）', () => {
   const c = hero();
   c.equip.acc = 'r88_pk_oboni';
   const b = fight([c, hero()]);
@@ -276,7 +276,7 @@ test('G16: 命のたま … 力と 魔力が 上がり、敵に 攻撃する た
   assert.equal(me.hp, 100);
 });
 
-test('G16: きあいのタスキ … HPが 満タンの 時だけ、たおれる ダメージを 受けても HP1 で のこる（1つの 戦いで 1回。ふんばると 同じ 数え方）', () => {
+test('G16: きあいのタスキ … HPが 満タンの 時だけ、倒れる ダメージを 受けても HP1 で 残る（1つの 戦いで 1回。ふんばると 同じ 数え方）', () => {
   const c = hero();
   c.equip.acc = 'r88_pk_tasuki';
   const b = fight([c]);
@@ -394,7 +394,7 @@ test('G16: とびら（モンスターボールの しるし）と ライバル�
   assert.equal(rivalTier(list[list.length - 1].lv), 100);
   for (const rv of list) {
     assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-    assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+    assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
     assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
     assert.ok(ABILITIES[`r88r_${rv.id}`], rv.id);
     for (const id of rv.reward) assert.equal(ITEMS[id].work, W, id);
@@ -403,7 +403,7 @@ test('G16: とびら（モンスターボールの しるし）と ライバル�
   assert.deepEqual(list.slice(1, 8).map((r) => r.job), ['guardian', 'snow_queen', 'summoner', 'hanakappa', 'ninja', 'psychicer', 'enjutsushi']);
 });
 
-test('G16: ジムリーダー 7人は 曜日で かわる（日本の 日付）。その 日の 1人と 戦える。7人は べつべつに 勝った 記録', () => {
+test('G16: ジムリーダー 7人は 曜日で 変わる（日本の 日付）。その 日の 1人と 戦える。7人は べつべつに 勝った 記録', () => {
   // 曜日（月 タケシ・火 カスミ・水 マチス・木 エリカ・金 キョウ・土 ナツメ・日 カツラ）
   const want = { 1: 'タケシ', 2: 'カスミ', 3: 'マチス', 4: 'エリカ', 5: 'キョウ', 6: 'ナツメ', 0: 'カツラ' };
   for (let d = 1; d <= 7; d++) {
@@ -455,7 +455,7 @@ test('G16: ジムリーダー 7人は 曜日で かわる（日本の 日付）�
   assert.ok(rivalToday(RIVAL_BY_ID.pk_rocket, DAY(5)), '曜日の ない 人は いつでも');
 });
 
-test('G16: チャンピオン・ワタル … ジムバッジを 8つ 持って いる 人だけ（まどに じょうけん。バッジは なくならない）', () => {
+test('G16: チャンピオン・ワタル … ジムバッジを 8つ 持って いる 人だけ（窓に じょうけん。バッジは なくならない）', () => {
   const w = RIVAL_BY_ID.pk_wataru;
   assert.deepEqual({ set: w.needSet.set, n: w.needSet.n }, { set: 'gym_badge', n: 8 });
   const c = hero('poke_master', 90);
@@ -513,5 +513,5 @@ test('G16: セーブと 引っ越しコード（ライバル・バッジ・ボ�
   assert.deepEqual(back.rivals, { pk_rocket: 1, pk_takeshi: 1, pk_matis: 1, pk_wataru: 1 });
   assert.equal(back.equip.weapon, PK_MASTERBALL);
   assert.equal(itemCount(back, 'r88_pk_b_green'), 1);
-  assert.ok(splitCode(code).length <= 1, 'ふつうの セーブは 1通');
+  assert.ok(splitCode(code).length <= 1, '普通の セーブは 1通');
 });

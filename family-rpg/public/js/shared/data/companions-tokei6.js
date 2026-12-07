@@ -37,7 +37,7 @@ export const FRIENDS_TOKEI6 = {
     growth: { hp: 1.3, mp: 0.4, str: 1.3, def: 1.45, agi: 0.45, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_swing'], [4, 'm6z_cg_pound'], [9, 'kabau'], [14, 'm6z_cg_guard'], [20, 'm6z_cg_alarm']],
     gear: { weapons: ['axe'], armor: ['heavy'], shield: true, head: false },
-    note: 'むねに大きな文字ばんのある、からくりの大男。仲間になると、町の時計がおくれていないか、気になってしかたがない。',
+    note: '胸に大きな文字ばんのある、からくりの大男。仲間になると、町の時計が遅れていないか、気になってしかたがない。',
   },
   // 植物 B（1/22）
   zenmai_fern: {
@@ -45,7 +45,7 @@ export const FRIENDS_TOKEI6 = {
     growth: { hp: 1.1, mp: 0.8, str: 1.1, def: 1.05, agi: 0.85, mag: 0.95, heal: 0.95 },
     learn: [[1, 'hoimi'], [4, 'm6z_zf_whip'], [9, 'm6z_zf_spore'], [14, 'behoimi'], [20, 'm6z_zf_spring']],
     gear: { weapons: ['whip'], armor: ['cloth'], shield: false, head: 'hat' },
-    note: 'くるくるまいた若葉の草。仲間になると、雨の日は、若葉をのばして、かさのかわりになってくれる。',
+    note: 'くるくるまいた若葉の草。仲間になると、雨の日は、若葉を伸ばして、かさの代わりになってくれる。',
   },
   // 悪魔 B（1/24）
   wind_devil: {
@@ -61,6 +61,6 @@ export const FRIENDS_TOKEI6 = {
     growth: { hp: 1.05, mp: 0.4, str: 1.3, def: 1.15, agi: 0.95, mag: 0.5, heal: 0.5 },
     learn: [[1, 'm_swing'], [4, 'm6z_cb_slash'], [9, 'sukara'], [14, 'baikiruto'], [20, 'm6z_cb_rattle']],
     gear: { weapons: ['sword'], armor: ['heavy'], shield: true, head: 'helm' },
-    note: '歯車とばねでうごく、ほねの兵。仲間になると、歩くたびにカタカタ鳴るので、かくれんぼがにがて。',
+    note: '歯車とばねでうごく、骨の兵。仲間になると、歩くたびにカタカタ鳴るので、かくれんぼがにがて。',
   },
 };

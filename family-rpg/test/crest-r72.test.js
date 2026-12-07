@@ -35,21 +35,21 @@ test('竜の紋章: 真ん中の たての ひし形（下が 長い）・左右
   for (const pts of [P.gem, ...P.horns, ...P.wings, ...P.barbs]) assert.ok(all(pts));
   const g = box([P.gem]);
   assert.ok(g.y1 > -g.y0 * 1.4, 'ひし形は 下に 長く とがる');
-  assert.ok(g.x1 < 0.3, 'ひし形は ほそい');
+  assert.ok(g.x1 < 0.3, 'ひし形は 細い');
   // つのは 上へ（ひし形より 上）、つばさは よこへ いちばん 外まで
   const h = box(P.horns), w = box(P.wings);
   assert.ok(h.y0 < g.y0 - 0.3, 'つのは ひし形より 上まで そり上がる');
-  assert.ok(w.x1 >= 0.95 && w.x0 <= -0.95, '翼は 左右に のびる');
+  assert.ok(w.x1 >= 0.95 && w.x0 <= -0.95, '翼は 左右に 伸びる');
   // 左右 たいしょう
   for (const [r, l] of [P.horns, P.wings, P.barbs]) r.forEach(([a, b], i) => assert.deepEqual(l[i], [-a, b]));
 });
 
-test('ロトの紋章: 上に ひろげた 翼（4まいの はね）・てっぺんの あたま・3つの しっぽ・赤い 石', () => {
+test('ロトの紋章: 上に 広げた 翼（4まいの はね）・てっぺんの 頭・3つの しっぽ・赤い 石', () => {
   const P = ROTO_PARTS;
   for (const pts of [...P.wings, P.body, ...P.tail, P.plume]) assert.ok(all(pts));
   const w = box(P.wings);
   assert.ok(w.y0 < -0.9, '翼の 先は 上');
-  assert.ok(w.x1 > 1 && w.x0 < -1, '翼は 大きく ひろがる');
+  assert.ok(w.x1 > 1 && w.x0 < -1, '翼は 大きく 広がる');
   // 右の つばさの はねの 先（とがり）は 4つ（上に むく）
   const R = P.wings[0];
   const tips = R.filter((p, i) => i > 0 && i < R.length - 1 && p[1] < R[i - 1][1] && p[1] < R[i + 1][1]);
@@ -57,7 +57,7 @@ test('ロトの紋章: 上に ひろげた 翼（4まいの はね）・てっ�
   assert.equal(P.tail.length, 3, 'しっぽは 3まい');
   assert.ok(box(P.tail).y1 >= 0.99, 'しっぽは 下の 真ん中で とがる');
   assert.ok(all(ROTO_SIL) && ROTO_SIL.length > 30);
-  assert.match(src('crest-shapes.js'), /#e8303a/, 'むねの 赤い 石');
+  assert.match(src('crest-shapes.js'), /#e8303a/, '胸の 赤い 石');
 });
 
 test('かく: 大きい ときは こまかく・小さい ときは シルエット（ふちどり なし）', () => {
@@ -87,7 +87,7 @@ test('エフェクト: g4Crest・g4Loto・j8crest が 新しい かたちで か
   for (const f of ['axfx-g4-fine.js', 'battlefx-jobs8.js', 'axkit.js', 'hero-r40.js', 'hero-outfit.js']) assert.match(src(f), /crest-shapes\.js/, f);
 });
 
-test('ドット: ひたいと 手の こうの 竜の紋章は 左右 たいしょうで、真ん中に 赤', () => {
+test('ドット: 額と 手の こうの 竜の紋章は 左右 たいしょうで、真ん中に 赤', () => {
   for (const [k, rows] of Object.entries(DRAGON_STAMP)) {
     for (const r of rows) assert.equal(r, [...r].reverse().join(''), `${k}: ${r}`);
     assert.ok(rows.some((r) => /[Rr]/.test(r)), `${k} 赤`);

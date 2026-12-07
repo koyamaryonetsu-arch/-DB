@@ -46,16 +46,16 @@ const GATE = (o) => ({ kind: 'gate', open: 3, veilK: 0.2, regen: 0.04, shift: 0,
 export const MONSTERS_C10D = {
   // ── 門 1: かがみの番兵（れんしゅう）──
   [C10D_SHARD]: {
-    name: 'かがみの番兵', lv: 115, hp: 15000, mp: 999, str: 3500, def: 380, agi: 230, mag: 900, exp: 32000, gold: 9000,
+    name: '鏡の番兵', lv: 115, hp: 15000, mp: 999, str: 3500, def: 380, agi: 230, mag: 900, exp: 32000, gold: 9000,
     race: 'material', size: 'l', speed: 1.0, hit: 'slash', region: 6,
     resist: { ...GATE_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.2 }, drops: { common: ['magic_water', 8], rare: ['c7i_snow_mail', 64] },
     actions: [{ w: 3, id: 'm10d_sd_slash' }, { w: 2, id: 'm10d_sd_flash', cond: 'notRecent:m10d_sd_flash' }, { w: 1, id: 'attack' }],
     c10d: GATE({ few: { hp: [0.7, 0.8, 1, 1, 1.1], atk: [0.85, 0.9, 1, 1, 1] }, bare: { hp: [0.4, 0.8], atk: [0.55, 0.8] }, solo: { hp: 0.18, atk: 0.3, open: 6, regen: 0.1 }, monK: { hp: 0.03, atk: 0 } }),
-    desc: '鏡のかけらを、よろいのようにまとった兵。色のまくをまとって、こうげきをはじく。同じ色の音で、まくがわれる。',
+    desc: '鏡のかけらを、よろいのようにまとった兵。色のまくをまとって、攻撃をはじく。同じ色の音で、まくがわれる。',
   },
   // ── 門 2: かがみの門番（2体・色が ちがう）──
   [C10D_SHARD_W]: {
-    name: 'かがみの門番', lv: 116, hp: 6000, mp: 999, str: 2700, def: 390, agi: 240, mag: 920, exp: 22000, gold: 6400,
+    name: '鏡の門番', lv: 116, hp: 6000, mp: 999, str: 2700, def: 390, agi: 240, mag: 920, exp: 22000, gold: 6400,
     race: 'material', size: 'l', speed: 0.8, hit: 'slash', region: 6,
     resist: { ...GATE_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.2 }, drops: { common: ['elf_drink', 10], rare: ['c7i_snow_shield', 64] },
     actions: [{ w: 3, id: 'm10d_sd_slash' }, { w: 2, id: 'm10d_sw_cross', cond: 'notRecent:m10d_sw_cross' }, { w: 1, id: 'm10d_sd_flash', cond: 'notRecent:m10d_sd_flash' }],
@@ -78,7 +78,7 @@ export const MONSTERS_C10D = {
     resist: { ...GATE_STATUS, fire: 1.0, ice: 1.0, wind: 1.1, bolt: 1.0, light: 0.8, dark: 1.2 }, drops: { common: ['star_sand', 8], rare: ['c7i_snow_gi', 64] },
     actions: [{ w: 2, id: 'm10d_ss_rain' }, { w: 2, id: 'm10d_ss_poke' }, { w: 1, id: 'attack' }],
     c10d: GATE({ regen: 0.07, few: { hp: [0.7, 0.8, 1, 1, 1.1], atk: [0.8, 0.85, 1, 1, 1] }, bare: { hp: [0.5, 0.8], atk: [0.55, 0.8] }, solo: { hp: 0.17, atk: 0.3, open: 6, regen: 0.1 }, monK: { hp: 0.03, atk: 0 } }),
-    desc: '星の階段のいちばん上を守る、小さな鏡のかけら。3つで、光の雨をふらせる。早くわって、数をへらそう。',
+    desc: '星の階段の一番上を守る、小さな鏡のかけら。3つで、光の雨をふらせる。早くわって、数を減らそう。',
   },
 
   // ── 幕の ボス: ミラーレ（光をはかる鏡。いただき。Lv118）──
@@ -119,6 +119,6 @@ export const MONSTERS_C10D = {
     resist: { ...GATE_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.3, dark: 1.0 },
     drops: {},
     actions: [{ w: 1, id: 'attack' }],
-    desc: '鏡にうつった、だれかのすがた。スピカの光で、消えてしまう。',
+    desc: '鏡にうつった、だれかの姿。スピカの光で、消えてしまう。',
   },
 };

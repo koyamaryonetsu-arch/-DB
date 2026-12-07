@@ -123,7 +123,7 @@ function buildTower2(side) {
     bgm: C11D_TRACKS.tower, indoor: false, c11dTower: 2,
     bg2d: side ? '#0c060e' : '#141836', sky3d: side ? { bg: '#120a16', fog: 0x1a0e1e } : { bg: '#1e2450', fog: 0x3a4a88 },
     c11b: { pair: C11D_PAIR, side, other: side ? C11D_MAP.tower2 : C11D_MAP.tower2b, floors, lamps: [], bridges: [], sections: TOWER2_SECTIONS11D,
-      helpText: 'スピカ「…こっち。光が、教えてくれる」\n（小さな光が、次の場所を、てらしている）' },
+      helpText: 'スピカ「…こっち。光が、教えてくれる」\n（小さな光が、次の場所を、照らしている）' },
   });
   for (const c of TOWER2_CHESTS11D.filter((q) => q.side === side)) m.chests.push({ id: c.id, x: c.x, y: c.y, ...chestOf11d(c.id) });
   for (const F of floors) m.gates.push(side ? { x: F.x, y: F.y, closed: T.C11B_SHUTDOOR, open: T.C11B_OPENDOOR, flag: F.f } : { x: F.x, y: F.y, closed: T.C11B_LIGHTFLOOR, open: T.C11B_LIGHTFLOOR_ON, flag: F.f });
@@ -151,7 +151,7 @@ function buildTower3() {
   c11c.arrive = P.arrive;
   c11c.up = P.up;
   c11c.passFlag = C11D.t3; // 助けを 出さなく なる しるし（3階を 通った）
-  const m = base(C11D_MAP.tower3, 'かがやきの塔　3階　かげの間', 'dungeon', t, { bgm: C11D_TRACKS.tower, indoor: false, c11c, c11dTower: 3 });
+  const m = base(C11D_MAP.tower3, 'かがやきの塔　3階　影の間', 'dungeon', t, { bgm: C11D_TRACKS.tower, indoor: false, c11c, c11dTower: 3 });
   c11c.fences.forEach((F, g) => { for (const q of F.cells) m.gates.push({ x: q.x, y: q.y, closed: C11C_FENCE_TILES[F.c], open: T.C11C_FENCE_OFF, flag: fenceFlag11c(g) }); });
   putChests(m, CHESTS11D.tower3);
   warp(m, P.down, C11D_MAP.tower2, TOWER2_POS11D.back, 'down');
@@ -232,7 +232,7 @@ function attachCity(maps) {
   // おもての 武具屋: 第3部の クリア（c11_act4）で 品が 4つ ふえる（B班の C11D_FRONT_ADD）
   const shop = SHOPS.c11b_arms;
   if (shop && !(shop.more || []).some((x) => x.show?.all?.[0] === C11D.act4)) {
-    shop.more = [...(shop.more || []), { show: { all: [C11D.act4] }, items: [...C11D_FRONT_ADD], hello: 'いらっしゃいませ。\nランプの日の、とくべつな品で、ございます。' }];
+    shop.more = [...(shop.more || []), { show: { all: [C11D.act4] }, items: [...C11D_FRONT_ADD], hello: 'いらっしゃいませ。\nランプの日の、特別な品で、ございます。' }];
   }
 }
 // 星見の丘: とちゅうで 止まった 橋の 絵 → さいごまで かかった 星の橋（c11d_bridge）・月の都への 出入り口（c11_act4）

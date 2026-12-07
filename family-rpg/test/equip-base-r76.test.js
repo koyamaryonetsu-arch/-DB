@@ -21,7 +21,7 @@ function warrior(weapon) {
   return c;
 }
 
-test('第76回: もとの 装備の id・きたえた 回数（ふつう・きたえた・★・錬金・アクセサリー）', () => {
+test('第76回: もとの 装備の id・きたえた 回数（普通・きたえた・★・錬金・アクセサリー）', () => {
   assert.equal(gearBaseId('tenku_sword'), 'tenku_sword');
   assert.equal(gearBaseId('storm_sword+4'), 'storm_sword');
   assert.equal(gearBaseId('ancient_blade+5_lb2'), 'ancient_blade');
@@ -99,7 +99,7 @@ test('第76回: 同じだけ きたえると（かじの 表から 出す。上�
   assert.ok(!rb.id.includes('_lb') && rb.capped, rb.id);
 });
 
-test('第76回: くらべる まどの 数字（今・もと・差・同じだけ きたえると）と「もとが強い」', () => {
+test('第76回: 比べる 窓の 数字（今・もと・差・同じだけ きたえると）と「もとが強い」', () => {
   const c = warrior('ancient_blade+5_lb2');
   c.gearFx = { ancient_blade: [{ k: 'atk', v: 4 }] };
   const cmp = gearCompare(c, 'weapon', 'ancient_blade+5_lb2', 'tenku_sword');
@@ -115,13 +115,13 @@ test('第76回: くらべる まどの 数字（今・もと・差・同じだ�
   assert.equal(atk.candBase, atk.candNow, 'きたえていない 物は 今 = もと');
   assert.equal(atk.dNow, atk.candNow - atk.curNow);
   assert.equal(atk.dBase, atk.candBase - atk.curBase);
-  assert.ok(atk.dNow < 0 && atk.dBase > 0, '今は 弱いが もとは 強い（家族の ねがいの 場面）');
+  assert.ok(atk.dNow < 0 && atk.dBase > 0, '今は 弱いが もとは 強い（家族の 願いの 場面）');
   assert.equal(atk.candSame, gearOwn(c, 'weapon', 'tenku_sword+5_lb2').find((x) => x.k === 'atk').v);
   assert.equal(atk.dSame, atk.candSame - atk.curNow);
   assert.ok(atk.dSame > 0, '同じだけ きたえれば 強い');
   assert.equal(baseStronger(c, 'weapon', 'ancient_blade+5_lb2', 'tenku_sword'), true);
   assert.equal(baseStronger(c, 'weapon', 'ancient_blade+5_lb2', 'iron_sword'), false);
-  assert.equal(baseStronger(c, 'weapon', 'ancient_blade+5_lb2', 'ancient_blade'), false, '同じ もとの 装備は くらべない');
+  assert.equal(baseStronger(c, 'weapon', 'ancient_blade+5_lb2', 'ancient_blade'), false, '同じ もとの 装備は 比べない');
   // 店の 品: 同じだけ きたえる ことは できない
   assert.equal(gearCompare(c, 'weapon', 'ancient_blade+5_lb2', 'iron_sword').cand.same.none, true);
   // 今の 装備の ほうが きたえて いない ときは「同じだけ」は 出さない
@@ -132,7 +132,7 @@ test('第76回: くらべる まどの 数字（今・もと・差・同じだ�
   assert.ok(off.rows.every((r) => r.candNow === 0 && r.dNow === -r.curNow));
 });
 
-test('第76回: 一覧の 行に「もと+68」・せつめいに もとの 強さ・くらべる まど', () => {
+test('第76回: 一覧の 行に「もと+68」・せつめいに もとの 強さ・比べる 窓', () => {
   const c = warrior('ancient_blade+5_lb2');
   const own = gearOwnStats(c, 'weapon', 'storm_sword+4');
   const html = gearRowHtml(own, statChanges(computeStats(c), computeStats({ ...c, equip: { ...c.equip, weapon: 'storm_sword+4' } })), gearOwnBase(c, 'weapon', 'storm_sword+4'));
@@ -154,7 +154,7 @@ test('第76回: 一覧の 行に「もと+68」・せつめいに もとの 強�
   assert.match(css, /grid-template-areas: "t t" "n c" "h c" "m c";/);
 });
 
-test('第76回: お仕事いらい板の 張り紙は 大きな まど 1まい（中み・○いる／×いない・ごほうび・受ける／やめる）', () => {
+test('第76回: お仕事いらい板の 張り紙は 大きな 窓 1まい（中み・○いる／×いない・ごほうび・受ける／やめる）', () => {
   const x = (flags = {}, job = 'neet') => ({ flag: (k) => !!flags[k], c: { job }, party: [] });
   for (const q of FAMILY_QUESTS) {
     const p = boardPaper(x(), q);

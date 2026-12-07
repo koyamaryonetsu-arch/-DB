@@ -76,7 +76,7 @@ test('しくみ: 千年前の クモイの 海に 人を 足すだけ・c8_abyss
   }
 });
 
-test('赤ちゃんウミガメの、初めての海: 2人の話 → 砂山で あかりと カモメ（やり直し）→ 海へ → ごほうび（だれでも・戦いなし）', async () => {
+test('赤ちゃんウミガメの、初めての海: 2人の話 → 砂山で 明かりと カモメ（やり直し）→ 海へ → ごほうび（だれでも・戦いなし）', async () => {
   const { bot, c } = await setup(7411, { job: 'mage', flags: OPEN });
   const qd = Q.c8bd_turtle;
   assert.ok(!shows('c8bd_turtle_nest', c), '受ける 前は 砂山が ない');
@@ -85,7 +85,7 @@ test('赤ちゃんウミガメの、初めての海: 2人の話 → 砂山で �
   assert.equal(q(c, qd.name).find, 'c8bd_turtle_v1');
   // 話を 聞く 前は 決められない
   let msgs = await talkTo(bot, 'c8bd_turtle_nest');
-  assert.ok(said(msgs, /もう少し聞いてみよう/) && !said(msgs, /どうやって、みちびく/));
+  assert.ok(said(msgs, /もう少し聞いてみよう/) && !said(msgs, /どうやって、導く/));
   for (const id of ['c8bd_turtle_v1', 'c8bd_turtle_v2']) await talkTo(bot, id);
   assert.ok(TURTLE8_VOICES.every((k) => c.flags[k]) && q(c, qd.name).find === 'c8bd_turtle_nest');
   const ans = TURTLE8_PLAN.map((x) => x.ans);

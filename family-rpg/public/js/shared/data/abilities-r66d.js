@@ -20,22 +20,22 @@ export const R66D_ABILITIES = {
   gx_ace: {
     name: 'エースのトランプ', kana: 'えーすのとらんぷ', kind: 'skill', job: 'gekka', mp: 12, target: 'enemy',
     effect: { type: 'phys', mult: 3.0, critBonus: 0.15 },
-    desc: '光るエースのトランプを、まっすぐ投げる。敵1体に大ダメージ。会心も出やすい。', cast: '{a}「このエースで、決まりです」', anim: 'r66d_ace',
+    desc: '光るエースのトランプを、真っ直ぐ投げる。敵1体に大ダメージ。会心も出やすい。', cast: '{a}「このエースで、決まりです」', anim: 'r66d_ace',
   },
   gx_kieru: {
     name: '月夜の消えるマジック', kana: 'つきよのきえるまじっく', kind: 'skill', job: 'gekka', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'eva', add: 0.4, dur: 30 }, { type: 'buff', stat: 'agi', mult: 1.3, dur: 40 }] },
-    desc: 'ぱっとすがたを消して、どこかへ…。自分が攻撃をとてもかわしやすくなり、素早さも上がる。', cast: '{a}がマントをひるがえすと、すがたが消えた！', anim: 'r33_smoke_flash',
+    desc: 'ぱっと姿を消して、どこかへ…。自分が攻撃をとてもかわしやすくなり、素早さも上がる。', cast: '{a}がマントをひるがえすと、姿が消えた！', anim: 'r33_smoke_flash',
   },
   gx_hanafubuki: {
     name: 'トランプの花吹雪', kana: 'とらんぷのはなふぶき', kind: 'skill', job: 'gekka', mp: 16, target: 'enemies',
     effect: { type: 'phys', mult: 1.65, status: { status: 'blind', chance: 0.35, turns: [1, 2] } },
-    desc: 'たくさんのトランプが、花びらのようにまいおどる。敵全体にダメージ。目の前がまぼろしにつつまれる敵もいる。', cast: '{a}が指を鳴らすと、トランプが吹雪のようにまった！', anim: 'r66d_cards',
+    desc: 'たくさんのトランプが、花びらのようにまいおどる。敵全体にダメージ。目の前がまぼろしに包まれる敵もいる。', cast: '{a}が指を鳴らすと、トランプが吹雪のようにまった！', anim: 'r66d_cards',
   },
   gx_mirror: {
     name: '鏡のイリュージョン', kana: 'かがみのいりゅーじょん', kind: 'skill', job: 'gekka', mp: 20, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'eva', add: 0.25, dur: 30 }, { type: 'buff', stat: 'def', mult: 1.3, dur: 40 }] },
-    desc: '大きな鏡で、みんなのすがたをいくつにもうつす。仲間全員が攻撃をかわしやすくなり、守備力も上がる。', cast: '{a}「さあ、本物はどれでしょう？」', anim: 'buff',
+    desc: '大きな鏡で、みんなの姿をいくつにもうつす。仲間全員が攻撃をかわしやすくなり、守備力も上がる。', cast: '{a}「さあ、本物はどれでしょう？」', anim: 'buff',
   },
   gx_yokoku: {
     name: '月下の予告状', kana: 'げっかのよこくじょう', kind: 'skill', job: 'gekka', mp: 14, target: 'enemies', role: 'sup',
@@ -46,12 +46,12 @@ export const R66D_ABILITIES = {
         { type: 'debuff', stat: 'atk', mult: 0.85, dur: 35, chance: 0.6 },
       ],
     },
-    desc: '「今夜、あなたの守りをいただきます」予告状がとどくと、敵全体の守備力が下がる。攻撃力が下がる敵もいる。', cast: '{a}は、月の光の中で予告状を投げた！', anim: 'debuff',
+    desc: '「今夜、あなたの守りをいただきます」予告状が届くと、敵全体の守備力が下がる。攻撃力が下がる敵もいる。', cast: '{a}は、月の光の中で予告状を投げた！', anim: 'debuff',
   },
   gx_ushiro: {
     name: 'まぼろしの早変わり', kana: 'まぼろしのはやがわり', kind: 'skill', job: 'gekka', mp: 18, target: 'enemy',
     effect: { type: 'phys', mult: 1.6, hits: 2, ignoreDef: 0.25, atbAfter: 40 },
-    desc: '消えたと思ったら、もう敵のうしろに。敵1体に2回、大ダメージ。守りの固い敵にもよく効き、早めに次の番が来る。', cast: '{a}のすがたが消えた…と思ったら、うしろから！', anim: 'r66d_vanish',
+    desc: '消えたと思ったら、もう敵の後ろに。敵1体に2回、大ダメージ。守りの固い敵にもよく効き、早めに次の番が来る。', cast: '{a}の姿が消えた…と思ったら、後ろから！', anim: 'r66d_vanish',
   },
   gekka_sig: {
     name: '月下のロイヤルストレートフラッシュ', kana: 'げっかのろいやるすとれーとふらっしゅ', kind: 'skill', job: 'gekka', mp: 40, target: 'enemies',
@@ -130,7 +130,7 @@ export const R66D_ABILITIES = {
   kd_himawari: {
     name: 'ひまわりの花', kana: 'ひまわりのはな', kind: 'skill', job: 'kappa_king', mp: 22, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [95, 120], thr: 50 }, { type: 'buff', stat: 'atk', mult: 1.3, dur: 40 }] },
-    desc: '頭に大きなひまわりがさいて、みんなをてらす。仲間全員のHPを回復して、攻撃力も上がる。', cast: '{a}の頭に、ひまわりがさいた！', anim: 'heal_ring',
+    desc: '頭に大きなひまわりがさいて、みんなを照らす。仲間全員のHPを回復して、攻撃力も上がる。', cast: '{a}の頭に、ひまわりがさいた！', anim: 'heal_ring',
   },
   kd_shiko: {
     name: '大王のしこふみ', kana: 'だいおうのしこふみ', kind: 'skill', job: 'kappa_king', mp: 18, target: 'enemies',
@@ -138,10 +138,10 @@ export const R66D_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'phys', mult: 1.55 },
-        { type: 'atbSet', sub: 35, chance: 0.4, msg: '{t}は、地響きでころんだ！', failMsg: '{t}は、ぐっとふんばった！' },
+        { type: 'atbSet', sub: 35, chance: 0.4, msg: '{t}は、地響きで転んだ！', failMsg: '{t}は、ぐっとふんばった！' },
       ],
     },
-    desc: '大きな足で、ドシーンとしこをふむ。敵全体にダメージ。地響きでころんで止まる敵もいる。', cast: '{a}は、足を高く上げて…ドシーン！', anim: 'quake',
+    desc: '大きな足で、ドシーンとしこをふむ。敵全体にダメージ。地響きで転んで止まる敵もいる。', cast: '{a}は、足を高く上げて…ドシーン！', anim: 'quake',
   },
   kd_saboten: {
     name: 'サボテンの花', kana: 'さぼてんのはな', kind: 'skill', job: 'kappa_king', mp: 14, target: 'self', role: 'sup',
@@ -166,7 +166,7 @@ export const R66D_ABILITIES = {
   kd_s_sakura: {
     name: 'さくらの大王吹雪', kana: 'さくらのだいおうふぶき', kind: 'skill', job: 'kappa_king', mp: 0, target: 'enemies', hidden: true,
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.2 }, { type: 'heal', target: 'allies', base: [70, 90], thr: 40 }] },
-    desc: '敵全体に大ダメージ。仲間全員のHPも回復する。', cast: '頭に、さくらがまんかい！花びらの吹雪が、敵をつつむ！', anim: 'kappa_king_sig',
+    desc: '敵全体に大ダメージ。仲間全員のHPも回復する。', cast: '頭に、さくらがまんかい！花びらの吹雪が、敵を包む！', anim: 'kappa_king_sig',
   },
   kd_s_ninniku: {
     name: 'ニンニクの大王マッスル', kana: 'にんにくのだいおうまっする', kind: 'skill', job: 'kappa_king', mp: 0, target: 'enemies', hidden: true,
@@ -178,17 +178,17 @@ export const R66D_ABILITIES = {
   tg_ude: {
     name: '石の大うで', kana: 'いしのおおうで', kind: 'skill', job: 'truth_gate', mp: 9, target: 'enemy',
     effect: { type: 'phys', mult: 3.0, ignoreDef: 0.3 },
-    desc: '手を合わせて地面にふれると、大きな石のうでがのびて、敵をなぐる。敵1体に大ダメージ。守りの固い敵にもよく効く。', cast: '{a}が両手をパン！と合わせた。地面から、大きな石のうでが！', anim: 'r66d_stonefist',
+    desc: '手を合わせて地面にふれると、大きな石の腕が伸びて、敵をなぐる。敵1体に大ダメージ。守りの固い敵にもよく効く。', cast: '{a}が両手をパン！と合わせた。地面から、大きな石の腕が！', anim: 'r66d_stonefist',
   },
   tg_buki: {
     name: '武器の錬成', kana: 'ぶきのれんせい', kind: 'skill', job: 'truth_gate', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def'], mult: 1.45, dur: 45 },
-    desc: '手を合わせるだけで、持っている物を、もっと強い武器とよろいに作り替える。自分の攻撃力と守備力がとても上がる。', cast: '{a}の手の中で、武器が光って形をかえた！', anim: 'charge',
+    desc: '手を合わせるだけで、持っている物を、もっと強い武器とよろいに作り替える。自分の攻撃力と守備力がとても上がる。', cast: '{a}の手の中で、武器が光って形を変えた！', anim: 'charge',
   },
   tg_toride: {
     name: 'とりでの錬成', kana: 'とりでのれんせい', kind: 'skill', job: 'truth_gate', mp: 20, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.35, dur: 45 }, { type: 'barrier', base: [70, 90], thr: 60 }] },
-    desc: 'みんなのまわりに、石のとりでを一瞬で作る。仲間全員の守備力が上がり、光のかべがダメージをすいとる。', cast: '{a}「みんな、とりでの中へ！」', anim: 'r33_alchemy_wall',
+    desc: 'みんなの周りに、石のとりでを一瞬で作る。仲間全員の守備力が上がり、光のかべがダメージを吸い取る。', cast: '{a}「みんな、とりでの中へ！」', anim: 'r33_alchemy_wall',
   },
   tg_chikei: {
     name: '地形の錬成', kana: 'ちけいのれんせい', kind: 'skill', job: 'truth_gate', mp: 18, target: 'enemies',
@@ -199,12 +199,12 @@ export const R66D_ABILITIES = {
         { type: 'atbSet', sub: 35, chance: 0.4, msg: '{t}は、足元の地面にはまって動けない！', failMsg: '{t}は、地面から抜け出した！' },
       ],
     },
-    desc: 'あたり一面の地面を、山と谷に作り替える。敵全体にダメージ。地面にはまって止まる敵もいる。', cast: '{a}が地面に手をつくと、大地がぐらりと形をかえた！', anim: 'r66d_terrain',
+    desc: '辺り一面の地面を、山と谷に作り替える。敵全体にダメージ。地面にはまって止まる敵もいる。', cast: '{a}が地面に手をつくと、大地がぐらりと形を変えた！', anim: 'r66d_terrain',
   },
   tg_iyashi: {
     name: 'いやしの錬成', kana: 'いやしのれんせい', kind: 'skill', job: 'truth_gate', mp: 24, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [125, 150], thr: 60 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: '体の中の流れをととのえる錬成。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}の錬成の光が、みんなをやさしくつつむ…', anim: 'heal_ring',
+    desc: '体の中の流れを整える錬成。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}の錬成の光が、みんなを優しくつつむ…', anim: 'heal_ring',
   },
   tg_yari: {
     name: '千本やりの錬成', kana: 'せんぼんやりのれんせい', kind: 'skill', job: 'truth_gate', mp: 22, target: 'enemies',
@@ -220,14 +220,14 @@ export const R66D_ABILITIES = {
         { type: 'barrier', target: 'allies', base: [60, 80], thr: 60 },
       ],
     },
-    desc: '大きなとびらがひらき、あたり一面の大地が一瞬で作りかわる、真理のとびらをひらく者の最強の技。敵全体に大ダメージ。守りの固い敵にもよく効き、仲間全員を光のかべで守る。', cast: '{a}「これが…真理のとびらの向こうの力だ！」', anim: 'truth_gate_sig',
+    desc: '大きなとびらが開き、辺り一面の大地が一瞬で作りかわる、真理のとびらを開く者の最強の技。敵全体に大ダメージ。守りの固い敵にもよく効き、仲間全員を光のかべで守る。', cast: '{a}「これが…真理のとびらの向こうの力だ！」', anim: 'truth_gate_sig',
   },
 
   // ───────────── ロゼッタ／ギャラクシーマリオ（伝説の職業。ピーチ／マリオ＋ほかの 超級職 1つ） ─────────────
   rz_ryusei: {
     name: '流れ星', kana: 'ながれぼし', kind: 'skill', job: 'rosetta', mp: 12, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [130, 155], thr: 70 },
-    desc: '夜空から、光る流れ星をよびよせる。敵1体に光の大ダメージ。', cast: '{a}が空を指さすと、流れ星が落ちてきた！', anim: 'r66d_meteor',
+    desc: '夜空から、光る流れ星を呼びよせる。敵1体に光の大ダメージ。', cast: '{a}が空を指さすと、流れ星が落ちてきた！', anim: 'r66d_meteor',
   },
   rz_chiko: {
     name: 'チコのおうえん', kana: 'ちこのおうえん', kind: 'skill', job: 'rosetta', mp: 16, target: 'allies', role: 'sup',
@@ -242,7 +242,7 @@ export const R66D_ABILITIES = {
   rz_starbits: {
     name: 'スターピースのシャワー', kana: 'すたーぴーすのしゃわー', kind: 'skill', job: 'rosetta', mp: 22, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [115, 140], thr: 60 }, { type: 'mpHeal', base: [6, 9] }] },
-    desc: '色とりどりの星のかけらが、雨のようにふってくる。仲間全員のHPとMPを回復する。', cast: 'キラキラ…{a}のまわりに、星のかけらがふってきた！', anim: 'heal2',
+    desc: '色とりどりの星のかけらが、雨のようにふってくる。仲間全員のHPとMPを回復する。', cast: 'キラキラ…{a}の周りに、星のかけらがふってきた！', anim: 'heal2',
   },
   rz_tenmondai: {
     name: 'ほうき星の天文台', kana: 'ほうきぼしのてんもんだい', kind: 'skill', job: 'rosetta', mp: 20, target: 'allies', role: 'sup',
@@ -263,10 +263,10 @@ export const R66D_ABILITIES = {
         { type: 'buff', target: 'allies', stat: 'agi', mult: 1.25, dur: 30 },
       ],
     },
-    desc: '数え切れない流れ星と、たくさんのチコたちが空をかける、ロゼッタの最強の技。敵全体に光の大ダメージ。仲間全員の素早さも上がる。', cast: '{a}「チコたち、行きましょう！」空いっぱいに、流れ星がふりそそぐ！', anim: 'rosetta_sig',
+    desc: '数え切れない流れ星と、たくさんのチコたちが空をかける、ロゼッタの最強の技。敵全体に光の大ダメージ。仲間全員の素早さも上がる。', cast: '{a}「チコたち、行きましょう！」空いっぱいに、流れ星が降り注ぐ！', anim: 'rosetta_sig',
     masc: {
       name: 'ギャラクシースターラッシュ', kana: 'ぎゃらくしーすたーらっしゅ',
-      desc: '流れ星にのって、たくさんのチコたちと宇宙をかけぬける、ギャラクシーマリオの最強の技。敵全体に光の大ダメージ。仲間全員の素早さも上がる。', cast: '{a}「レッツ・ゴー、ギャラクシー！」空いっぱいに、流れ星がふりそそぐ！',
+      desc: '流れ星にのって、たくさんのチコたちと宇宙をかけぬける、ギャラクシーマリオの最強の技。敵全体に光の大ダメージ。仲間全員の素早さも上がる。', cast: '{a}「レッツ・ゴー、ギャラクシー！」空いっぱいに、流れ星が降り注ぐ！',
     },
   },
 };

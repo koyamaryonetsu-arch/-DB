@@ -96,7 +96,7 @@ test('名前の 約束: マップ 3まい・タイル 427〜446・宝箱の id�
     for (const a of [...MAPS[id].actions, ...MAPS[id].triggers, ...MAPS[id].npcs]) if (/^c9b_/.test(a.script)) assert.ok(SCRIPTS[a.script], `${id} ${a.script}`);
   }
   for (const id of CH9B_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id), id);
-  for (const id of ['c9b_pillar1', 'c9b_box1', 'c9b_inn', 'c9b_shop', 'c9b_armorer']) assert.ok(SCRIPTS[id] && !STORY_SCRIPTS.has(id), `${id} は ひとりでも`);
+  for (const id of ['c9b_pillar1', 'c9b_box1', 'c9b_inn', 'c9b_shop', 'c9b_armorer']) assert.ok(SCRIPTS[id] && !STORY_SCRIPTS.has(id), `${id} は 一人でも`);
   // 魔物の 出る 表（B班の 名前）
   assert.deepEqual(C9B_TABLE, { shaft: 't9b_shaft', light: 't9b_light', hall: 't9b_hall' });
   assert.ok(MAPS.c9b_under.spawnCounts.t9b_light > 0 && MAPS.c9b_shaft.spawnCounts.t9b_shaft > 0 && MAPS.c9b_hall.spawnCounts.t9b_hall > 0);
@@ -115,7 +115,7 @@ test('名前の 約束: マップ 3まい・タイル 427〜446・宝箱の id�
 });
 
 // ───────────── 第3章を 遊んで いる 人の 鉱山・第1幕の くぼ地 ─────────────
-test('第3章を 遊んで いる 人の カナトコ鉱山は かわらない（階段・鉱山の 人・場面が 見えない）・窪地の テントは 3つの まま', () => {
+test('第3章を 遊んで いる 人の カナトコ鉱山は 変わらない（階段・鉱山の 人・場面が 見えない）・窪地の テントは 3つの まま', () => {
   const m = MAPS.mine3;
   const ch3 = (f) => UPTO('c3_mine').includes(f);
   const S = MINE_STAIRS9B;
@@ -316,7 +316,7 @@ test('家族 2人で: 柱は リーダーの 世界に・明かりは みんな�
 });
 
 // ───────────── 魔物 ─────────────
-test('魔物: ふつうの 魔物は 柱の 明かりの 中だけ・大ミミズ（darkOnly）は 暗い 所だけ（柱・こけ・村の 明かりに 入らない）', async () => {
+test('魔物: 普通の 魔物は 柱の 明かりの 中だけ・大ミミズ（darkOnly）は 暗い 所だけ（柱・こけ・村の 明かりに 入らない）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9901), rateLimit: false });
   const { bot, c } = await act1Player(world, 'ソラ', 'c9_under', [C9B_SHAFT_SEEN, C9B_PILLARS[0]]);
   await place(bot, C9B_MAP.under, UNDER_POS.arrive.x, UNDER_POS.arrive.y);
@@ -327,8 +327,8 @@ test('魔物: ふつうの 魔物は 柱の 明かりの 中だけ・大ミミ�
   const inLight = [P1.x + 3, P1.y + 1], inDark = [P3.x + 2, P3.y + 2];
   assert.equal(underBlocked(world, { sp: dark }, ...inLight), true, '大ミミズは 柱の 明かりに 入らない');
   assert.equal(underBlocked(world, { sp: dark }, ...inDark), false, '暗い 所は 歩ける');
-  assert.equal(underBlocked(world, { sp: normal }, ...inLight), false, 'ふつうの 魔物は 明るい 所');
-  assert.equal(underBlocked(world, { sp: normal }, ...inDark), true, 'ふつうの 魔物は 暗い 所に 出ない');
+  assert.equal(underBlocked(world, { sp: normal }, ...inLight), false, '普通の 魔物は 明るい 所');
+  assert.equal(underBlocked(world, { sp: normal }, ...inDark), true, '普通の 魔物は 暗い 所に 出ない');
   // 柱を ともすと そこの 大ミミズは いなく なる
   c.flags[C9B_PILLARS[2]] = true;
   assert.equal(underBlocked(world, { sp: dark }, ...inDark), true);
@@ -464,7 +464,7 @@ test('目標・行き先・仲間の 一言・しおり（第3部 第1章 第2�
   for (const t of Object.values(C9B_OBJ)) {
     assert.ok(CH9B_OBJECTIVE_TARGETS[t]?.length, `行き先 ${t}`);
     const talk = CH9B_OBJECTIVE_TALK[t];
-    assert.ok(talk, `ひとこと ${t}`);
+    assert.ok(talk, `一言 ${t}`);
     for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k].length >= 9, `${t} ${k}`);
   }
   // すすみぐあい（一本の 線 → 目標）
@@ -496,13 +496,13 @@ test('負けた 時: 大王は ごちそうの 間の とびらの 前から や
   await stepOn(bot, HALL_POS.door.x, HALL_POS.door.y, { fought, lose: () => true });
   assert.deepEqual(fought, [C9B_BATTLE.king]);
   assert.ok(!c.flags[C9B.king], 'まだ 勝って いない');
-  assert.ok(c.flags[C9B_BOXES[0]], '取り返した はこは のこる');
+  assert.ok(c.flags[C9B_BOXES[0]], '取り返した はこは 残る');
   const d = retrySpot(C9B_BATTLE.king, C9B_MAP.hall, (f) => !!c.flags[f]);
   assert.ok(d && d.map === C9B_MAP.hall && d.y > HALL_POS.door.y, 'とびらの 前');
   assert.ok(canStand(MAPS.c9b_hall, d.x, d.y, () => false));
 });
 
-test('回線が 切れた 時の つづき: 大王に 勝って いかだの 前・村の 場面の 前・こけの 光は 切れても のこる', async () => {
+test('回線が 切れた 時の 続き: 大王に 勝って いかだの 前・村の 場面の 前・こけの 光は 切れても 残る', async () => {
   // 大王に 勝って いかだを もらう 前に 切れた: 目標は 村長・村長で いかだ
   const k = flagsOf(...UPTO('c9_king'));
   delete k[C9B.raft];
@@ -530,7 +530,7 @@ test('回線が 切れた 時の つづき: 大王に 勝って いかだの 前
 });
 
 // ───────────── 台本の きまり・絵 ─────────────
-test('台本の きまり: もとの 作品の 名前・せりふを 使わない・第1部 第2部の 秘密・カイ・3人組は 出ない・こわい 言い方なし', () => {
+test('台本の 決まり: もとの 作品の 名前・せりふを 使わない・第1部 第2部の 秘密・カイ・3人組は 出ない・こわい 言い方なし', () => {
   const sets = [UPTO('c9_act1'), UPTO('c9_ring2'), UPTO('c9_mine'), UPTO('c9_under'), UPTO('c9_village'), UPTO('c9_gate'), UPTO('c9_king'), UPTO('c9_raft'), UPTO('c9_act2')];
   const scripts = { ...c9bScripts(c9bTitleSteps, true) };
   const all = JSON.stringify(sets.flatMap((fs) => Object.values(scripts).map((fn) => { try { return fn(ctx(flagsOf(...fs), { has: () => true })); } catch { return []; } })));

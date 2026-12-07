@@ -126,11 +126,11 @@ test('G15: 手に 入らない 品は ない（店・ガチャ・ライバル・
   }
   // ロトのよろい・ロトのたては ライバルの 品に なったので 宝の 入れ物から 外れた
   for (const id of ['r88_dq_roto_armor', 'r88_dq_roto_shield']) assert.ok(!TM_R88_DEN.includes(id), id);
-  assert.ok(shop.has('r88_da_papnica') && shop.has('r88_da_booster'), 'はじめの 品は 店に');
+  assert.ok(shop.has('r88_da_papnica') && shop.has('r88_da_booster'), '初めの 品は 店に');
 });
 
 // ───────────── ダイの剣 ─────────────
-test('G15: ダイの剣 … は者の剣を、は者のかんむりを 持って いる 時に 上限の あと きたえると 生まれ変わる（かんむりは のこる）', () => {
+test('G15: ダイの剣 … は者の剣を、は者のかんむりを 持って いる 時に 上限の あと きたえると 生まれ変わる（かんむりは 残る）', () => {
   const rb = rebirthOf(HASHA_SWORD);
   assert.equal(rb.to, DAI_SWORD);
   assert.deepEqual(rb.need, { items: [HASHA_CROWN] });
@@ -246,7 +246,7 @@ test('G15: 使う 品は 全部 戦いで 動く（1回・MPなし）。顔の �
   assert.equal(ABILITIES[ITEMS.r88_da_namida.use.ability].anim, 'r88_namida');
 });
 
-test('G15: シャハルの鏡・天空のたて … 次に 受ける 呪文 1回を 跳ね返す（同じ 作り。2回めは とどく）', () => {
+test('G15: シャハルの鏡・天空のたて … 次に 受ける 呪文 1回を 跳ね返す（同じ 作り。2回めは 届く）', () => {
   for (const shieldId of ['r88_da_shahal', 'r88_dq_tenku_shield']) {
     assert.deepEqual(ABILITIES[ITEMS[shieldId].use.ability].effect, { type: 'r88dq', kind: 'mirror' });
     const c = hero('warrior');
@@ -262,14 +262,14 @@ test('G15: シャハルの鏡・天空のたて … 次に 受ける 呪文 1回
     const ev = { lines: [], upd: [] };
     b.perform(foe, { type: 'ability', id: 'merazoma', target: me.id }, ev);
     assert.equal(me.hp, hp, `${shieldId}: 跳ね返した 人は ダメージを 受けない`);
-    assert.ok(foe.hp < fhp, `${shieldId}: となえた 敵に 当たる`);
+    assert.ok(foe.hp < fhp, `${shieldId}: 唱えた 敵に 当たる`);
     assert.ok(ev.lines.join('').includes('跳ね返した'), ev.lines.join('/'));
     assert.equal(ev.fx.reflect, me.id);
     assert.ok(!me.r88Mirror, '1回で 消える');
     // 2回めは とどく
     const ev2 = { lines: [], upd: [] };
     b.perform(foe, { type: 'ability', id: 'merazoma', target: me.id }, ev2);
-    assert.ok(me.hp < hp, '2回めは とどく');
+    assert.ok(me.hp < hp, '2回めは 届く');
   }
   // 物理の 攻撃は はね返さない（光の かべは のこる）
   const c = hero('warrior');
@@ -291,7 +291,7 @@ test('G15: ゴールドフェザー・き眼の力 … 敵1体を 動けなく �
       useGear(b, b.allies[0], `use_${slot}`);
       ok = !!b.enemies[0].status.paralyze;
     }
-    assert.ok(ok, `${id}: ふつうの 敵は 動けなく なる`);
+    assert.ok(ok, `${id}: 普通の 敵は 動けなく なる`);
     // ボス
     const c = hero('warrior');
     c.equip[slot] = id;
@@ -318,7 +318,7 @@ test('G15: 光魔のつえ（MPが 多いほど 強い・攻撃で MPが へる�
   const ev = { lines: [], upd: [] };
   b.perform(me, { type: 'attack', target: b.enemies[0].id }, ev);
   assert.ok(me.mp < 300, '攻撃の たびに MPが へる');
-  assert.ok(ev.lines.join('').includes('すいとった'));
+  assert.ok(ev.lines.join('').includes('吸い取った'));
   // ブラックロッド: 攻撃魔力が 高いほど
   const p = hero('archmage', 90);
   p.equip.weapon = 'r88_da_blackrod';
@@ -340,7 +340,7 @@ test('G15: とびら 3まい（ダイの大冒険・大魔王の城・ドラゴ�
   assert.ok(dd && dm && dq);
   assert.equal(new Set(RIVAL_DOORS.map((d) => d.work)).size, RIVAL_DOORS.length, 'とびらは 2重に ならない');
   assert.deepEqual(doorWorks('dai_maou'), ['dai'], '大魔王の城は ダイの大冒険の 品');
-  assert.ok(!WORKS.dai_maou, '作品は ふえない');
+  assert.ok(!WORKS.dai_maou, '作品は 増えない');
   assert.equal(gachaWorks().filter((w) => w.startsWith('dai')).length, 1, 'ガチャの 作品は 1つ');
   assert.equal(doorGoods('dai_maou'), 'ダイの大冒険');
   for (const d of [dd, dm, dq]) {
@@ -365,7 +365,7 @@ test('G15: とびら 3まい（ダイの大冒険・大魔王の城・ドラゴ�
       const tier = rivalTier(rv.lv);
       assert.ok(tier === 100 || tier === (den ? 80 : 60) || (tier === 80 && rv.n > 1), `${rv.id}: Lv${rv.lv}`);
       assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-      assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+      assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
       assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
       assert.ok(ABILITIES[`r88r_${rv.id}`], rv.id);
       for (const id of rv.reward) assert.equal(ITEMS[id].work, w === 'dq' ? 'dq' : 'dai', id);
@@ -393,7 +393,7 @@ test('G15: ダイの大冒険の 品 3つで 2まいとも 開く（品は 2重�
   assert.equal(p.own, 3);
 });
 
-test('G15: 竜王のひ孫 … ロトの装備を 5つ 持って いる 人だけ 挑戦 できる（まどに じょうけんが 出る）', () => {
+test('G15: 竜王のひ孫 … ロトの装備を 5つ 持って いる 人だけ 挑戦 できる（窓に じょうけんが 出る）', () => {
   const hiko = RIVAL_BY_ID.dq_hiko;
   assert.deepEqual(hiko.needSet && { set: hiko.needSet.set, n: hiko.needSet.n }, { set: 'roto', n: 5 });
   const c = hero('loto_hero', 90);
@@ -426,7 +426,7 @@ test('G15: 竜王のひ孫 … ロトの装備を 5つ 持って いる 人だ�
 });
 
 // ───────────── ガチャ・試練の ごほうび ─────────────
-test('G15: ガチャガチャ（2作品が ならぶ。ライバル・伝説・店・生まれ変わりの 先・試練の ごほうびは 出ない）', () => {
+test('G15: ガチャガチャ（2作品が 並ぶ。ライバル・伝説・店・生まれ変わりの 先・試練の ごほうびは 出ない）', () => {
   assert.ok(gachaWorks().includes('dai') && gachaWorks().includes('dq'));
   const pd = gachaPool('dai'), pq = gachaPool('dq');
   assert.equal(pd.all.length, 13);
@@ -484,5 +484,5 @@ test('G15: セーブと 引っ越しコード（ライバル・品）', () => {
   assert.deepEqual(back.rivals, { da_vearn: 1, dq_hiko: 1 });
   assert.equal(back.equip.shield, 'r88_dq_tenku_shield');
   assert.equal(itemCount(back, 'r88_dq_ryuken'), 1);
-  assert.ok(splitCode(code).length <= 1, 'ふつうの セーブは 1通');
+  assert.ok(splitCode(code).length <= 1, '普通の セーブは 1通');
 });

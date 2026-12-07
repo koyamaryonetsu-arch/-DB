@@ -31,7 +31,7 @@ function nextTo(reach, x, y) {
   return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => reach(x + dx, y + dy));
 }
 
-test('フィールド: 村から 丘・町・森の おくへ いける', () => {
+test('フィールド: 村から 丘・町・森の 奥へ いける', () => {
   const ow = MAPS.overworld;
   const reach = bfs(ow, POS.heroHome);
   assert.ok(reach(...POS.villagePlaza), '村の ひろば');
@@ -62,7 +62,7 @@ test('フィールド: たからばこ・看板・人に ちかづける', () =>
   for (const sp of ow.sparkles) assert.ok(reach(sp.x, sp.y), `sparkle ${sp.id}`);
 });
 
-test('洞窟: 入口から 階段・たからばこ・ボスの へやへ いける', () => {
+test('洞窟: 入口から 階段・たからばこ・ボスの 部屋へ いける', () => {
   const b1 = MAPS.cave_b1;
   const r1 = bfs(b1, [24, 32]);
   assert.ok(nextTo(r1, 43, 3) || r1(43, 3), 'B1 stairs');
@@ -78,7 +78,7 @@ test('洞窟: 入口から 階段・たからばこ・ボスの へやへ いけ
   for (const n of b2.npcs) assert.ok(SCRIPTS[n.script], n.script);
 });
 
-test('ワープ先は とおれる マス', () => {
+test('ワープ先は 通れる マス', () => {
   for (const m of Object.values(MAPS)) {
     for (const w of m.warps) {
       const dest = MAPS[w.to.map];

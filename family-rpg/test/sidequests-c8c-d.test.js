@@ -83,7 +83,7 @@ test('しくみ: 千年前の ミドリナの 里に 人を 足すだけ・c8_sp
   }
 });
 
-test('ホシフルの里の、やきいも: 2人の話 → 灰の山で やき方と たしかめ方（やり直し）→ みんなで食べる → ごほうび（だれでも・戦いなし）', async () => {
+test('ホシフルの里の、やきいも: 2人の話 → 灰の山で やき方と 確かめ方（やり直し）→ みんなで食べる → ごほうび（だれでも・戦いなし）', async () => {
   const { bot, c } = await setup(7511, { job: 'mage', flags: OPEN });
   const qd = Q.c8cd_imo;
   assert.ok(!shows('c8cd_imo_fire', c), '受ける 前は 灰の山が ない');
@@ -105,7 +105,7 @@ test('ホシフルの里の、やきいも: 2人の話 → 灰の山で やき�
   await rewarded(c, qd, () => talkTo(bot, 'c8cd_imo_host'));
 });
 
-test('泉の里の、しゃぼん玉: むくろじの実・麦わら・せんたくの話（どの じゅんでも）→ しゃぼん液と ふき方（やり直し）→ 里の空へ → ごほうび（だれでも・戦いなし）', async () => {
+test('泉の里の、しゃぼん玉: むくろじの実・麦わら・洗濯の話（どの じゅんでも）→ しゃぼん液と ふき方（やり直し）→ 里の空へ → ごほうび（だれでも・戦いなし）', async () => {
   const { bot, c } = await setup(7512, { job: 'warrior', flags: OPEN });
   const qd = Q.c8cd_bub;
   assert.ok(!shows('c8cd_bub_tree', c), '受ける 前は 木に 用が ない');

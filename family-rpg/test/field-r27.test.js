@@ -145,7 +145,7 @@ test('仲間の 上限: 40ひき（酒場の 知らせ・家族の 酒場・配�
   assert.equal(m.companions.length, 41);
 });
 
-test('酒場の ならび: 仲間に なった順・種類順（人が 先・図鑑の 順・レベルの 高い 順）・レベル順', () => {
+test('酒場の 並び: 仲間に なった順・種類順（人が 先・図鑑の 順・レベルの 高い 順）・レベル順', () => {
   const list = [
     { key: 'a', species: 'wolf', level: 3 },
     { key: 'b', level: 10, job: 'priest' },
@@ -188,14 +188,14 @@ test('引っ越しコード: 仲間 40人（いっぱい）でも LINE で 1回�
   assert.equal(r.ok, true, r.reason);
   const want = repairChar(JSON.parse(JSON.stringify(c)));
   assert.deepEqual(r.char.companions, want.companions, '仲間は もとどおり');
-  assert.deepEqual(r.char.kills, want.kills, 'たおした 数も もとどおり（同じ 数ごとに まとめた 形から もどす）');
+  assert.deepEqual(r.char.kills, want.kills, '倒した 数も もとどおり（同じ 数ごとに まとめた 形から もどす）');
   // 少ない ときも KIZUNA-5（第78回。前の 版の KIZUNA-2 は 出さない）
   const few = { ...JSON.parse(JSON.stringify(c)), companions: c.companions.slice(0, 3) };
   assert.ok(exportCode(few).startsWith('KIZUNA-5-'));
 });
 
 // ───────────── 2. 馬車の 経験値 ─────────────
-test('馬車の 経験値: 馬車が いっしょの 所は 戦った 仲間と 同じ、入口で 待つ 所（洞窟・秘密のダンジョン）は 半分', async () => {
+test('馬車の 経験値: 馬車が 一緒の 所は 戦った 仲間と 同じ、入口で 待つ 所（洞窟・秘密のダンジョン）は 半分', async () => {
   assert.equal(WAGON_EXP_RATE_WITH, 1);
   assert.equal(WAGON_EXP_RATE, 0.5);
   assert.equal(wagonExpRate(true), 1);
@@ -327,7 +327,7 @@ test('リレミト: 洞窟の 中から 入り口の 外へ（MPが へる）。
   assert.ok(mina.mp < 30);
 });
 
-test('リレミト: 家族と いっしょ（ついていく 家族も 外へ）。だれが 唱えても 糸と 同じ', async () => {
+test('リレミト: 家族と 一緒（ついていく 家族も 外へ）。だれが 唱えても 糸と 同じ', async () => {
   const { world, bots: [papa, yui] } = await family(['パパ', 'ユイ'], 5);
   await join(papa, yui);
   const P = world.sessions.get(papa.sid), Y = world.sessions.get(yui.sid);
@@ -339,7 +339,7 @@ test('リレミト: 家族と いっしょ（ついていく 家族も 外へ）
   const r = menu(papa, { action: 'cast', id: 'riremito', who: 'self', ref: 'self' });
   assert.ok(r.ok, r.text);
   assert.equal(P.map, 'overworld');
-  assert.equal(Y.map, 'overworld', 'ついていく 家族も いっしょ');
+  assert.equal(Y.map, 'overworld', 'ついていく 家族も 一緒');
   // ユイ（ついていく 人）が 唱えると、ユイ だけ（糸と 同じ）
   Y.char.job = 'sage';
   Y.char.jobs.sage = { lv: 1, b: 0 };
@@ -350,7 +350,7 @@ test('リレミト: 家族と いっしょ（ついていく 家族も 外へ）
   assert.equal(Y.map, 'overworld');
 });
 
-test('トヘロス・聖水: 弱い 魔物が にげる。マモノヨセ・笛: 強い 魔物も 弱い 魔物も おいかけてくる。あとから 使った ほうが 勝つ', async () => {
+test('トヘロス・聖水: 弱い 魔物が にげる。マモノヨセ・笛: 強い 魔物も 弱い 魔物も 追いかけてくる。あとから 使った ほうが 勝つ', async () => {
   const { world, bot, c } = await solo(6, 'priest');
   c.jobs.priest = { lv: 5, b: 0 };
   c.mp = 50;
@@ -375,7 +375,7 @@ test('トヘロス・聖水: 弱い 魔物が にげる。マモノヨセ・笛:
   assert.equal(c.aura.kind, 'repel');
   assert.equal(mon(3), 'flee', '弱い 魔物は にげる');
   assert.equal(mon(c.level + 5), 'chase', '強い 魔物は 来る');
-  assert.match(auraLabel(c.aura, world.now()), /トヘロス\nのこり2分/);
+  assert.match(auraLabel(c.aura, world.now()), /トヘロス\n残り2分/);
   // マモノヨセ（僧侶は 覚えない → 笛で）
   addItem(c, LURE_ITEM, 2);
   r = menu(bot, { action: 'useItem', id: LURE_ITEM, ref: 'self' });
@@ -386,7 +386,7 @@ test('トヘロス・聖水: 弱い 魔物が にげる。マモノヨセ・笛:
   assert.equal(s.repelUntil, 0, 'トヘロスは 消える');
   assert.equal(c.aura.kind, 'lure');
   assert.equal(mon(3), 'chase', '弱い 魔物も 来る');
-  assert.equal(mon(1, false), 'chase', 'ふだん おいかけない 魔物も 来る');
+  assert.equal(mon(1, false), 'chase', 'ふだん 追いかけない 魔物も 来る');
   // 遠くからでも 気づく
   const far = () => {
     const x = s.x + LURE.chase - 0.5, y = s.y;
@@ -429,7 +429,7 @@ test('マモノヨセ: 魔物が 多く 出て、強い 組が 出やすい。�
   const base = Object.values(MAPS.overworld.spawnCounts).reduce((a, b) => a + b, 0);
   const n0 = count(false), n1 = count(true);
   assert.ok(n0 <= base + 2, `${n0} / ${base}`);
-  assert.ok(n1 > n0 * 1.3, `魔物よせ ${n1} / ふつう ${n0}`);
+  assert.ok(n1 > n0 * 1.3, `魔物よせ ${n1} / 普通 ${n0}`);
   // 強い 組（経験値の 合計が 多い ほう）
   const power = (g) => g.reduce((a, sp) => a + (MONSTERS[sp]?.exp || 0), 0);
   let more = 0;
@@ -445,8 +445,8 @@ test('マモノヨセ: 魔物が 多く 出て、強い 組が 出やすい。�
   const r = menu(bot, { action: 'cast', id: 'mamonoyose', who: 'self', ref: 'self' });
   assert.ok(r.ok, r.text);
   assert.equal(auraOf(s, world.now()), 'lure');
-  assert.match(auraLabel(c.aura, world.now()), /^マモノヨセ\nのこり2分$/);
-  assert.match(auraLabel({ ...c.aura, until: world.now() + 30000 }, world.now()), /のこり30秒/);
+  assert.match(auraLabel(c.aura, world.now()), /^マモノヨセ\n残り2分$/);
+  assert.match(auraLabel({ ...c.aura, until: world.now() + 30000 }, world.now()), /残り30秒/);
   // 戦いでは 強い ほうの 組
   const g = ['pururin'];
   const sy = sym(g);
@@ -460,7 +460,7 @@ test('マモノヨセ: 魔物が 多く 出て、強い 組が 出やすい。�
   assert.equal(cc.aura.kind, 'lure');
 });
 
-test('トヘロス・マモノヨセ: 家族と いっしょ（同じ 場所の パーティーの 家族にも 効く。はなれた 家族には 効かない）', async () => {
+test('トヘロス・マモノヨセ: 家族と 一緒（同じ 場所の パーティーの 家族にも 効く。離れた 家族には 効かない）', async () => {
   const { world, bots: [papa, yui, ken] } = await family(['パパ', 'ユイ', 'ケン'], 8);
   await join(papa, yui);
   await join(papa, ken);
@@ -475,7 +475,7 @@ test('トヘロス・マモノヨセ: 家族と いっしょ（同じ 場所の 
   assert.equal(auraOf(Y, world.now()), 'lure');
   assert.equal(auraOf(P, world.now()), 'lure', 'いっしょの パパにも');
   assert.equal(P.char.aura.kind, 'lure');
-  assert.equal(auraOf(K, world.now()), null, 'はなれた ケンには 効かない');
+  assert.equal(auraOf(K, world.now()), null, '離れた ケンには 効かない');
   assert.ok(papa.msgs.slice(from).some((m) => m.t === 'toast' && /ユイの魔物よせの笛/.test(m.text)));
   // パパの トヘロス（賢者）で 上書き
   P.char.job = 'sage';
@@ -607,7 +607,7 @@ test('秘密のダンジョン: 家族で 入る ときは リーダーが 選�
   assert.equal(sdFloorOf(P.map), 10);
   assert.equal(sdFloorOf(Y.map), 10, 'ユイも いっしょ');
   for (const x of [P, Y]) assert.deepEqual({ ...x.char.sd.run, seed: undefined }, { f: 10, took: [], seed: undefined });
-  assert.equal(P.char.sd.run.seed, Y.char.sd.run.seed, 'いっしょに 入った 家族は おなじ seed（第32回）');
+  assert.equal(P.char.sd.run.seed, Y.char.sd.run.seed, '一緒に 入った 家族は おなじ seed（第32回）');
   assert.equal(P.map, Y.map);
   // 番人を たおして 11階へ → 2人とも 記録（ユイは 12階が 最高なので かわらない）
   await talkTo(papa, 'sd_guard');
@@ -664,7 +664,7 @@ test('秘密のダンジョン: 古い セーブ（記録した 階が ない）
   assert.deepEqual(sdStartFloors(c.sd.save), [1, 5, 10, 15, 20]);
   const once = JSON.stringify(c.sd);
   repairChar(c);
-  assert.equal(JSON.stringify(c.sd), once, '何回 ととのえても 同じ');
+  assert.equal(JSON.stringify(c.sd), once, '何回 整えても 同じ');
   const low = { sd: { best: 3, got: [], tries: 1 } };
   repairSecret(low);
   assert.equal(low.sd.save, 0);

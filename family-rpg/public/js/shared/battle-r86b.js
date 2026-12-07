@@ -48,7 +48,7 @@ function reiBack(t, n, ev, why) {
   t.r84aRei = Math.min(max, before + n);
   const got = t.r84aRei - before;
   if (got > 0) {
-    ev.lines.push(`${why}霊丸が${got}発もどった！（のこり${t.r84aRei}発）`);
+    ev.lines.push(`${why}霊丸が${got}発もどった！（残り${t.r84aRei}発）`);
     (ev.r86bReiBack = ev.r86bReiBack || []).push(t.id);
     ev.upd.push(t);
   }
@@ -67,7 +67,7 @@ export function r86bEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
       };
       ev.fx = { type: 'ability', anim: a.anim, actor: c.id, targets: [c.id], side: c.side };
       const left = reiLeft(c);
-      ev.lines.push(left >= (eff.rei || 2) ? '（攻撃してきたら、霊丸をのせた竜巻でやり返すかまえだ…！）' : '（攻撃してきたら、竜巻でやり返すかまえだ…！霊丸は、たりない）');
+      ev.lines.push(left >= (eff.rei || 2) ? '（攻撃してきたら、霊丸を乗せた竜巻でやり返すかまえだ…！）' : '（攻撃してきたら、竜巻でやり返すかまえだ…！霊丸は、たりない）');
       ev.r84bHiryuSet = c.id;
       ev.upd.push(c);
       return true;
@@ -83,14 +83,14 @@ export function r86bEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
         ev.upd.push(t);
       }
       ev.r86bChantAll = ids;
-      ev.lines.push(ids.length ? '仲間全員が、声を合わせて呪文をとなえ始めた！' : 'しかし、だれもとなえられなかった…');
-      if (ids.length) ev.lines.push('（となえている：一番強い呪文がうてる。ふつうの呪文なら強くなる）');
+      ev.lines.push(ids.length ? '仲間全員が、声を合わせて呪文を唱え始めた！' : 'しかし、だれもとなえられなかった…');
+      if (ids.length) ev.lines.push('（唱えている：一番強い呪文がうてる。普通の呪文なら強くなる）');
       // 早口（自分が となえて いれば）
       const hk = JOBS[c.job]?.passive?.hayakuchi;
       if (hk && ids.includes(c.id) && b.rng.chance(hk)) {
         ev.atbAfter = HAYAKUCHI_ATB;
         ev.r85aHaya = c.id;
-        ev.lines.push('早口で、あっというまにとなえ終わった！すぐに動ける！');
+        ev.lines.push('早口で、あっという間に唱え終わった！すぐに動ける！');
       }
       return true;
     }
@@ -105,7 +105,7 @@ export function r86bMagic(b, c, a, cmd, ev, powMult, targets) {
   let pow = powMult;
   if (c.side !== 'enemy') {
     if (!c.r85aChant) {
-      ev.lines.push('しかし、となえていないので、呪文が形にならなかった…');
+      ev.lines.push('しかし、唱えていないので、呪文が形にならなかった…');
       return true;
     }
   } else pow *= ENEMY_BIG;
@@ -115,7 +115,7 @@ export function r86bMagic(b, c, a, cmd, ev, powMult, targets) {
     ev.upd.push(c);
   }
   // 1) 白と 黒の 光で 敵全体の ふつうの 強化を 消す（ボスの しかけは 消さない）
-  ev.lines.push('白と黒の光が、敵の強くなった力をのみこんでいく…！');
+  ev.lines.push('白と黒の光が、敵の強くなった力を飲み込んでいく…！');
   let gone = 0;
   for (const t of targets) if (t.alive && t.side !== c.side && r83aDispel(b, t, ev)) gone++;
   // 2) のこりの MP を 全部 使う
@@ -124,7 +124,7 @@ export function r86bMagic(b, c, a, cmd, ev, powMult, targets) {
   if (c.side === 'enemy') used = Math.min(used, ENEMY_GIGA_MP);
   c.mp = c.side === 'enemy' ? Math.max(0, c.mp - Math.max(0, used - paid)) : 0;
   ev.upd.push(c);
-  ev.lines.push(`${c.name}は、のこりのMPを全部ときはなった！（MP${used}）`);
+  ev.lines.push(`${c.name}は、残りのMPを全部解き放った！（MP${used}）`);
   const base = used * GIGA_PER;
   const { r85aBig, r85aGiga, r86bTaiGiga, ...rest } = eff;
   for (const t of targets) {
@@ -183,7 +183,7 @@ export function r86bResolve(b, ev) {
     const have = reiLeft(t);
     if (have < st.rei86) {
       // れい丸が たりない: ふつうの 飛竜しょう天は に まかせる
-      ev.lines.push('霊丸がたりない…ふつうの飛竜昇天破だ！');
+      ev.lines.push('霊丸がたりない…普通の飛竜昇天破だ！');
       delete st.rei86;
       rest.push(id);
       if (b.sideOf(t, false).some((x) => x.alive)) back();
@@ -196,7 +196,7 @@ export function r86bResolve(b, ev) {
     const shots = st.rei86;
     t.r84aRei = have - shots;
     const big = { ...st, mult: (st.mult ?? 2.4) + (st.reiAdd ?? 1) * shots };
-    ev.lines.push(`${t.name}の${st.name}！霊丸を${shots}発のせた竜巻が、敵全体をまき上げた！`);
+    ev.lines.push(`${t.name}の${st.name}！霊丸を${shots}発乗せた竜巻が、敵全体をまき上げた！`);
     let strong = false;
     for (const f of foes) {
       if (boostCount(f) > 0) strong = true;
@@ -205,7 +205,7 @@ export function r86bResolve(b, ev) {
     if (strong) ev.lines.push('強くなっていた敵ほど、竜巻が大きくなった！');
     (ev.r84bHiryuRet = ev.r84bHiryuRet || []).push({ by: t.id, targets: foes.map((f) => f.id), banner: '霊丸・昇天破！' });
     ev.r86bReiHiryu = { by: t.id, shots, targets: foes.map((f) => f.id) };
-    ev.lines.push(`（霊丸を${shots}発うった。のこり${t.r84aRei}発）`);
+    ev.lines.push(`（霊丸を${shots}発うった。残り${t.r84aRei}発）`);
     back();
   }
   if (rest.length) ev.r84bHiryu = rest;

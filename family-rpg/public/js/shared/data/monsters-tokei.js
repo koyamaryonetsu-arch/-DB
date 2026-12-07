@@ -21,7 +21,7 @@ export const MONSTERS_TOKEI = {
   // ── 時計塔 1〜5階（からくりと 大砲。Lv64〜65）──
   // ころがり歯車: 顔の ある 大きな 歯車。塔の 中を ごろごろ ころがる
   cog_roller: {
-    name: 'ころがり歯車', lv: 64, hp: 1960, mp: 80, str: 290, def: 246, agi: 112, mag: 150, exp: 1960, gold: 820,
+    name: '転がり歯車', lv: 64, hp: 1960, mp: 80, str: 290, def: 246, agi: 112, mag: 150, exp: 1960, gold: 820,
     race: 'material', size: 'm', hit: 'bash', region: 6,
     resist: { bolt: 1.35, fire: 0.8, ice: 0.9, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 120] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm6t_cg_roll' }, { w: 2, id: 'm6t_cg_spin', cond: 'notRecent:m6t_cg_spin' }, { w: 1, id: 'm6t_cg_lock', cond: 'notRecent:m6t_cg_lock' }],
@@ -41,7 +41,7 @@ export const MONSTERS_TOKEI = {
     race: 'material', size: 'm', flying: true, hit: 'bash', region: 6,
     resist: { ice: 1.3, fire: 0.6, blast: 0.7, wind: 0.9, poison: 0, sleep: 0, confuse: 0.3 }, drops: { common: ['jou_herb', 10], rare: ['seed_str', 108] },
     actions: [{ w: 3, id: 'm6t_kl_rush' }, { w: 2, id: 'attack' }, { w: 1, id: 'm6t_kl_call', cond: ['callHelp', 'notRecent:m6t_kl_call'] }],
-    desc: 'たいほうから、まっすぐとんでくる黒いたま。突進がとても強い。たいほうのあいずで、仲間のキラーをよぶ。氷がよく効く。',
+    desc: '大砲から、真っ直ぐとんでくる黒いたま。突進がとても強い。たいほうのあいずで、仲間のキラーをよぶ。氷がよく効く。',
   },
 
   // ── 時計塔 5階: カリヨン（中ボス。ゼンマイの 3番目の 家来。Lv65）──

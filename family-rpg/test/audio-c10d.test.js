@@ -80,7 +80,7 @@ const run = (id, { phase = 0, intensity = 1 } = {}, sec) => {
   return { log, eng };
 };
 
-test('第99回 F: 5曲（約束の id）が 区切りで 書いて あり、ゲームの 曲に 入って いる・名前・大きさの そろえ・漢字の しらべ', () => {
+test('第99回 F: 5曲（約束の id）が 区切りで 書いて あり、ゲームの 曲に 入って いる・名前・大きさの そろえ・漢字の 調べ', () => {
   assert.deepEqual(C10D_IDS, IDS);
   for (const id of IDS) {
     const tr = _TRACKS[id];
@@ -98,11 +98,11 @@ test('第99回 F: 5曲（約束の id）が 区切りで 書いて あり、ゲ�
   }
   for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
   for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: 繰り返さない`);
-  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
-  assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c10d.js')), '漢字の しらべに 入って いる');
+  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が 重ならない');
+  assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c10d.js')), '漢字の 調べに 入って いる');
 });
 
-test('第99回 F: 区切りの 長さ・ひとまわりの 秒・区切りごとに ちがう', () => {
+test('第99回 F: 区切りの 長さ・ひと周りの 秒・区切りごとに ちがう', () => {
   const range = { c10d_stairs: [60, 90], c10d_gate: [40, 70], c10d_mirror: [45, 90] };
   const barOf = { c10d_mirror: 12 };
   for (const id of IDS) {
@@ -117,7 +117,7 @@ test('第99回 F: 区切りの 長さ・ひとまわりの 秒・区切りごと
     if (ONCE.includes(id)) continue;
     const [lo, hi] = range[id];
     const sec = formSec(c, c.form, c.loopFrom);
-    assert.ok(sec >= lo && sec <= hi, `${id}: ひとまわり ${sec.toFixed(1)} 秒`);
+    assert.ok(sec >= lo && sec <= hi, `${id}: 一回り ${sec.toFixed(1)} 秒`);
     const loopNames = c.form.slice(c.loopFrom);
     const sig = (nm) => c.parts.map((p, i) => JSON.stringify(c.segs[nm].parts[i].slice(0, 24))).join('|');
     assert.equal(new Set(loopNames.map(sig)).size, new Set(loopNames).size, `${id}: 区切りが ちがう`);
@@ -135,9 +135,9 @@ test('第99回 F: 区切りの 長さ・ひとまわりの 秒・区切りごと
     eng.pump(90);
     const c = compileTrack(_TRACKS[id]);
     const sec = formSec(c, c.form);
-    assert.ok(eng.player.done(90), `${id}: おわる`);
+    assert.ok(eng.player.done(90), `${id}: 終わる`);
     assert.ok(Math.abs(eng.player.endT - sec) < 1e-6, `${id}: ${sec.toFixed(1)} 秒`);
-    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: さいごの 音は おわりより 前`);
+    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: 最後の 音は 終わりより 前`);
   }
 });
 
@@ -183,7 +183,7 @@ test('第99回 F: テンポ・パートは 5つまで・楽器・音の 高さ�
   // 星の 階段は だんで 調が 上がっても メロディは 93（ラ）を 少し こえる だけ
   const st = compileTrack(_TRACKS.c10d_stairs);
   const top = Math.max(...Object.values(st.segs).flatMap((s) => notesOf(s.parts[0])));
-  assert.ok(top + STAIRS_PHASES.at(-1).transpose <= 96, `いちばん 上 ${top}`);
+  assert.ok(top + STAIRS_PHASES.at(-1).transpose <= 96, `一番 上 ${top}`);
 });
 
 // 強拍（小節の 頭と まん中。3拍子は 1拍めと 2拍めの うら＝ まん中）: メロディと ベースが 短2度・増4度・長7度で ぶつからない。
@@ -233,10 +233,10 @@ test('第99回 F: 空への星の階段は 星の塔の ふし・門の 数で �
   assert.deepEqual(stairs, tower, '星の塔の ふし');
   assert.deepEqual(notesOf(c.segs.A.parts[0]), lineNotes(C10D_LINES.towerA));
   assert.deepEqual(notesOf(c.segs.B.parts[0]), lineNotes(C10D_LINES.towerB));
-  assert.ok(tr.bpm > _TRACKS.star_tower.bpm, '少し 速く（のぼる）');
+  assert.ok(tr.bpm > _TRACKS.star_tower.bpm, '少し 速く（上る）');
   // のぼる ふし: 1〜6小節の 頭が 上へ
   const heads = C10D_LINES.stairC.slice(0, 4).map((b) => lineNotes([b])[0]);
-  assert.ok(heads.every((m, i) => i === 0 || m > heads[i - 1]), `のぼる ${heads}`);
+  assert.ok(heads.every((m, i) => i === 0 || m > heads[i - 1]), `上る ${heads}`);
   // 強さの はしご: 笛・ベースは いつも、門 1〜4つめで 0.25 ずつ
   assert.deepEqual(GATE_INTENSITY, [0, 0.25, 0.5, 0.75, 1]);
   assert.deepEqual(c.parts.map((p) => p.minI), [0, 0, 0.25, 0.5, 0.75, 1]);
@@ -245,7 +245,7 @@ test('第99回 F: 空への星の階段は 星の塔の ふし・門の 数で �
   for (let i = 1; i < 5; i++) assert.ok(STAIRS_PHASES[i].tempo > STAIRS_PHASES[i - 1].tempo && STAIRS_PHASES[i].tempo <= 1.05);
   for (let i = 0; i < 5; i++) {
     assert.equal(phaseOf(c, i).transpose, i);
-    assert.equal(formOfPhase(c, i), c, '形は かわらない');
+    assert.equal(formOfPhase(c, i), c, '形は 変わらない');
   }
   // にせの エンジン: 門が ふえる ほど 楽器と 音が ふえ、音が 高く なる
   const sec = secOf(c, 'intro') + secOf(c, 'A');
@@ -265,7 +265,7 @@ test('第99回 F: 空への星の階段は 星の塔の ふし・門の 数で �
   assert.ok(kinds[3].kick >= 6 && !kinds[3].insts.has('bell'), '3: たいこ');
   assert.ok(kinds[4].insts.has('bell'), '4: ベルの 星');
   for (let i = 1; i < 5; i++) {
-    assert.ok(kinds[i].n > kinds[i - 1].n, `${i}: 音が ふえる ${kinds[i - 1].n}→${kinds[i].n}`);
+    assert.ok(kinds[i].n > kinds[i - 1].n, `${i}: 音が 増える ${kinds[i - 1].n}→${kinds[i].n}`);
     assert.ok(Math.abs(kinds[i].first / kinds[0].first - 2 ** (i / 12)) < 1e-6, `${i}: 半音 ${i} つ 上`);
   }
 });
@@ -363,7 +363,7 @@ test('第99回 F: 色ガラスの門は 短く きびきび・ガラスの き�
   assert.equal(battleBgm({ snapBgm: 'c10d_gate', mapId: 'c10d_stair1', has: (x) => !!_TRACKS[x] }), 'c10d_gate');
 });
 
-test('第99回 F: さかさまメヌエットは 3拍子・問いに 鏡の さかさの こたえ・A2 は オルゴールだけが こたえる', () => {
+test('第99回 F: 逆さまメヌエットは 3拍子・問いに 鏡の 逆さの 応え・A2 は オルゴールだけが 応える', () => {
   const tr = _TRACKS.c10d_mirror;
   const c = compileTrack(tr);
   assert.equal(c.bar, 12, '3拍子');
@@ -375,7 +375,7 @@ test('第99回 F: さかさまメヌエットは 3拍子・問いに 鏡の さ�
     assert.equal(qi.length, ai.length, k);
     const ax = scaleIndex(lineNotes([`${axis}:1`])[0]);
     qi.forEach((x, i) => assert.equal(x + ai[i], 2 * ax, `${k}: 鏡の 音 ${i}`));
-    for (let i = 1; i < qi.length; i++) assert.equal(qi[i] - qi[i - 1] + (ai[i] - ai[i - 1]), 0, `${k}: さかさ ${i}`);
+    for (let i = 1; i < qi.length; i++) assert.equal(qi[i] - qi[i - 1] + (ai[i] - ai[i - 1]), 0, `${k}: 逆さ ${i}`);
     // 長さは 同じ
     assert.deepEqual(parseNotes(a.join(' ')).map((e) => e.len), parseNotes(q.join(' ')).map((e) => e.len), `${k}: 長さ`);
   }
@@ -400,7 +400,7 @@ test('第99回 F: さかさまメヌエットは 3拍子・問いに 鏡の さ�
   assert.equal(battleBgm({ snapBgm: 'c10d_mirror', mapId: 'c10d_summit', has: (x) => !!_TRACKS[x] }), 'c10d_mirror');
 });
 
-test('第99回 F: のびてゆく星の橋は スピカの歌の 7ふし・大きく 広がって さいごの ドの 手前（シ）で 止まる', () => {
+test('第99回 F: 伸びてゆく星の橋は スピカの歌の 7ふし・大きく 広がって 最後の ドの 手前（シ）で 止まる', () => {
   const tr = _TRACKS.c10d_bridge;
   const c = compileTrack(tr);
   assert.deepEqual(c.form, ['intro', 'P', 'W', 'F']);
@@ -412,9 +412,9 @@ test('第99回 F: のびてゆく星の橋は スピカの歌の 7ふし・大�
   const fl = notesOf(c.segs.F.parts[0]);
   assert.deepEqual(fl, lineNotes(BRIDGE_LAST));
   assert.equal(fl.at(-1) % 12, 11, 'シで 止まる');
-  assert.equal(C9D_SONG.phrases[6][3], 'C6:16', 'のこった 1音は ド');
+  assert.equal(C9D_SONG.phrases[6][3], 'C6:16', '残った 1音は ド');
   const all = Object.values(c.segs).flatMap((s) => notesOf(s.parts[0]));
-  assert.equal(all.at(-1), 83, 'さいごの ふしの 音は シ（ドへ 帰らない）');
+  assert.equal(all.at(-1), 83, '最後の ふしの 音は シ（ドへ 帰らない）');
   // 止まりきらない: さいごの 小節は ふしが 休み、ソの 和音（ベース ソ）と ハープ・ベルが のこる
   const lastBar = (i) => {
     let t = 0;
@@ -430,7 +430,7 @@ test('第99回 F: のびてゆく星の橋は スピカの歌の 7ふし・大�
   // かなしく しない: 和音は 長調が 多い・おわりは ソの 長和音
   // 大きく 広がる: W の ふしが いちばん 高い・たいこの シンバル
   const top = (nm) => Math.max(...notesOf(c.segs[nm].parts[0]));
-  assert.ok(top('W') >= top('P') && top('W') >= top('F'), 'W が いちばん 高い');
+  assert.ok(top('W') >= top('P') && top('W') >= top('F'), 'W が 一番 高い');
   const dr = c.parts.findIndex((p) => p.drums);
   assert.ok(c.segs.W.parts[dr].some((e) => e.drum === 'c') && c.segs.F.parts[dr].some((e) => e.drum === 'c'));
   // だんだん 大きく: 弦は 3ふしめから・たいこは 5ふしめから
@@ -443,12 +443,12 @@ test('第99回 F: のびてゆく星の橋は スピカの歌の 7ふし・大�
   assert.deepEqual(notesOf(c.segs.intro.parts[bell]).map((m) => m % 12), [0, 2, 4, 5, 7, 9, 11]);
 });
 
-test('第99回 F: そろった七つの音は スピカの歌の 1〜7ふしめの 頭・ベルが レ〜ドを のぼり、上に 問いの 音を 1つ', () => {
+test('第99回 F: そろった七つの音は スピカの歌の 1〜7ふしめの 頭・ベルが レ〜ドを 上り、上に 問いの 音を 1つ', () => {
   const tr = _TRACKS.c10d_seven;
   const c = compileTrack(tr);
   const lead = notesOf(c.segs.S.parts[0]);
   const heads = C9D_SONG.phrases.map((ph) => notesOf(parseNotes(ph[0])));
-  assert.deepEqual(lead, heads.flat(), '1〜7ふしめの はじめの 小節');
+  assert.deepEqual(lead, heads.flat(), '1〜7ふしめの 初めの 小節');
   assert.deepEqual(C10D_LINES.sevenHeads, C9D_SONG.phrases.map((ph) => ph[0]));
   // c10c_six と 同じ 作り（6ふしめまでは 同じ・同じ 楽器）
   const six = compileTrack(_TRACKS.c10c_six);
@@ -472,7 +472,7 @@ test('第99回 F: そろった七つの音は スピカの歌の 1〜7ふしめ�
   assert.equal(notesOf(c.segs.E.parts[1]).at(-1) % 12, 0, 'ドの 和音');
   assert.equal(c.segs.S.steps / c.bar, 7, '7小節');
   assert.equal(c.segs.E.steps / c.bar, 1, '＋ 1小節');
-  assert.ok(c.segs.E.bpm < tr.bpm, 'さいごの 小節は 少し ゆっくり');
+  assert.ok(c.segs.E.bpm < tr.bpm, '最後の 小節は 少し ゆっくり');
   // 8つめの 音が おわりの 前に しっかり 鳴る（おわりまで 0.4 秒 いじょう）
   let t = 0;
   let tq = 0;
@@ -480,7 +480,7 @@ test('第99回 F: そろった七つの音は スピカの歌の 1〜7ふしめ�
   assert.ok(((16 - tq) * 60) / c.segs.E.bpm / 4 >= 0.4);
 });
 
-test('第99回 F: 前の音 用の ch・今まで の 曲は かわって いない', () => {
+test('第99回 F: 前の音 用の ch・今まで の 曲は 変わって いない', () => {
   for (const id of IDS) {
     const tr = _TRACKS[id];
     assert.equal(tr.ch.length, tr.parts.length, id);

@@ -16,7 +16,7 @@ test('第64回: 素材を 落とす 魔物と 出る 場所（弱い 魔物か�
   assert.deepEqual(lv, [...lv].sort((a, b) => a - b), '弱い 順');
   const wolf = list.find((s) => s.species === 'wolf');
   assert.ok(wolf && wolf.places.length, 'はぐれウルフの 出る 場所');
-  assert.match(sourceText(wolf), /^はぐれウルフが(よく|ときどき|たまに)落とす（/);
+  assert.match(sourceText(wolf), /^はぐれウルフが(よく|時々|たまに)落とす（/);
   // 図鑑で 見て いない 魔物は 名前を かくす（場所は 出す）
   const unseen = itemSources('beast_fang', () => false).find((s) => s.species === 'wolf');
   assert.equal(unseen.name, '？？？');
@@ -34,7 +34,7 @@ test('第64回: 店で 売っている 物・出る 場所の ない 魔物', ()
   assert.deepEqual(monsterPlaces('nai_mon'), []);
 });
 
-test('第64回: フィールドの 魔物に 群れの 魔物（gs）・さがす 魔物は 赤く', () => {
+test('第64回: フィールドの 魔物に 群れの 魔物（gs）・探す 魔物は 赤く', () => {
   const ms = { symbols: new Map([['a', { id: 'a', sp: 'tsunousagi', group: ['tsunousagi', 'pururin', 'pururin'], x: 1, y: 2, dir: 'down' }], ['b', { id: 'b', sp: 'kobushi', group: ['kobushi'], x: 3, y: 4 }]]) };
   const out = symbolSnapshot(ms, false);
   assert.deepEqual(out.find((s) => s.id === 'a').gs, ['pururin']);

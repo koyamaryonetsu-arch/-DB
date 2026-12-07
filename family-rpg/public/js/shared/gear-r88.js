@@ -194,7 +194,7 @@ export function shiftShape(who, bag, toBase, dep) {
     if (!dep.canEquip(who, nid)) return { ok: false, text: `${who.name}は、その形の武器を持てない` };
     who.equip.weapon = nid;
     moveShapeFx(who, from, toBase);
-    return { ok: true, text: `${to.name.split('・')[0]}は、${to.form}にかわった！`, id: nid };
+    return { ok: true, text: `${to.name.split('・')[0]}は、${to.form}に変わった！`, id: nid };
   }
   // ふくろの 品（同じ 形の 物が あれば それ）
   const list = (bag?.items || []).filter((e) => e?.n > 0 && shapeOf(e.id) === to.shape);

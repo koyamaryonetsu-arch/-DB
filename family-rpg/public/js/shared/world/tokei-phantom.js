@@ -53,12 +53,12 @@ export function tokiPhantomAfter(world, ctx, sessions, perSession, outcome) {
     st.wins++;
     c.tokiPhantom = st;
     if (first && familyChar(world, c)) {
-      const with_ = names.length > 1 ? `${names.join('と')}で` : `${c.name}ひとりで`;
+      const with_ = names.length > 1 ? `${names.join('と')}で` : `${c.name}一人で`;
       try {
         world.boardPost?.({
           kind: 'toki_phantom', by: c.name, charId: c.id,
           title: `${c.name}が時のまぼろしに勝った！`,
-          detail: `${with_}、${foe?.name || '時のまぼろし'}に勝った。（Lv${c.level}）\n時のまぼろしは、日ごとに、すがたがかわる。勝つと、1日1回、${ITEMS[id].name}がもらえる。`,
+          detail: `${with_}、${foe?.name || '時のまぼろし'}に勝った。（Lv${c.level}）\n時のまぼろしは、日ごとに、姿が変わる。勝つと、1日1回、${ITEMS[id].name}がもらえる。`,
         });
       } catch { /* けいじ板が なくても 戦いの おわりは とめない */ }
     }

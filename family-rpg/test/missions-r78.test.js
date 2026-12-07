@@ -27,25 +27,25 @@ const MON = Date.UTC(2026, 10, 15, 15, 0, 0);
 const FIELD = { x: PLACES.village.x + 40, y: PLACES.village.y + 12 };
 
 // ───────────── 1. 週の きまり ─────────────
-test('週: 日本時間の 月曜 0:00 で 入れ替わる・のこりの 日数', () => {
+test('週: 日本時間の 月曜 0:00 で 入れ替わる・残りの 日数', () => {
   const jst = new Date(MON + 9 * HOUR);
   assert.equal(jst.getUTCDay(), 1, '月よう日');
   assert.equal(jst.getUTCHours(), 0);
   const w = weekNo(MON);
   assert.equal(weekNo(MON - 1), w - 1, '日曜 23:59 は 先週');
-  assert.equal(weekNo(MON + 7 * DAY_MS - 1), w, 'つぎの 日曜の おわりまで 同じ 週');
+  assert.equal(weekNo(MON + 7 * DAY_MS - 1), w, 'つぎの 日曜の 終わりまで 同じ 週');
   assert.equal(weekNo(MON + 7 * DAY_MS), w + 1);
   assert.equal(weekStart(w), MON);
   // UTC の 月曜 0:00 は 日本では 月曜の 朝 9時（もう 入れかわって いる）
   assert.equal(weekNo(MON + 9 * HOUR), w);
   assert.equal(daysLeft(MON), 7);
-  assert.equal(daysLeft(MON + 6 * DAY_MS + 12 * HOUR), 1, '日曜の 昼は のこり1日');
+  assert.equal(daysLeft(MON + 6 * DAY_MS + 12 * HOUR), 1, '日曜の 昼は 残り1日');
   assert.equal(daysLeft(MON + 3 * DAY_MS), 4);
 });
 
-test('えらびかた: 10〜15しゅるい・同じ 週は 同じ 3つ・2週 続けて 同じ 物は 出ない', () => {
+test('選びかた: 10〜15しゅるい・同じ 週は 同じ 3つ・2週 続けて 同じ 物は 出ない', () => {
   assert.ok(MISSION_KINDS.length >= 10 && MISSION_KINDS.length <= 15, `${MISSION_KINDS.length}`);
-  assert.ok(ALWAYS_KINDS.length >= 6, 'いつでも 出せる 物だけでも 2週 続かない ように えらべる');
+  assert.ok(ALWAYS_KINDS.length >= 6, 'いつでも 出せる 物だけでも 2週 続かない ように 選べる');
   for (const k of MISSION_KINDS) assert.ok(MISSIONS[k].need >= 1 && missionText(k).length > 4, k);
   const w0 = weekNo(MON);
   for (const kinds of [MISSION_KINDS, ALWAYS_KINDS]) {
@@ -66,7 +66,7 @@ test('えらびかた: 10〜15しゅるい・同じ 週は 同じ 3つ・2週 �
   assert.ok(seen.size >= 10, `${seen.size}`);
 });
 
-test('えらびかた: まだ 開いて いない しくみの ミッションは 出さない（一番 進んで いない 人で きめる）', () => {
+test('選びかた: まだ 開いて いない しくみの ミッションは 出さない（一番 進んで いない 人で 決める）', () => {
   const fresh = { flags: {} };
   const adv = { flags: { c1_clear: true, monster_bond: true }, dualSeen: { dt_x: 1 }, treasureMaps: [{ seed: 1, lv: 3 }] };
   assert.deepEqual(openKinds([]), ALWAYS_KINDS);
@@ -131,7 +131,7 @@ test('数える: 2人が 同じ パーティーで 勝つと 進む・一人で�
   joinParty(papa, kid);
   place([papa, kid]);
   const ctx = winBattle(world, papa, ['pururin', 'pururin', 'koumorin']);
-  assert.equal(ctx.sids.length, 2, '2人 いっしょに 戦った');
+  assert.equal(ctx.sids.length, 2, '2人 一緒に 戦った');
   assert.equal(progOf(world, 'win'), 1);
   assert.equal(progOf(world, 'kill'), 3);
   assert.equal(progOf(world, 'kinds'), 2);
@@ -148,7 +148,7 @@ test('数える: 2人が 同じ パーティーで 勝つと 進む・一人で�
   place([papa]);
   kid.s.x = FIELD.x + 30;
   winBattle(world, papa);
-  assert.equal(progOf(world, 'win'), 2, 'はなれて いると 一人の 戦い');
+  assert.equal(progOf(world, 'win'), 2, '離れて いると 一人の 戦い');
   const st = missionState(world);
   assert.equal(st.total.wins, 2);
   assert.equal(st.total.kills, 4);
@@ -157,7 +157,7 @@ test('数える: 2人が 同じ パーティーで 勝つと 進む・一人で�
   assert.ok(!('missions' in pc));
 });
 
-test('達成: 家族 みんなに 知らせる・ごほうびは 1回だけ・いっしょに 遊んで いない 人は 受け取れない', { timeout: 60000 }, async () => {
+test('達成: 家族 みんなに 知らせる・ごほうびは 1回だけ・一緒に 遊んで いない 人は 受け取れない', { timeout: 60000 }, async () => {
   const clock = { t: MON + 10 * HOUR };
   const { world, bots: [papa, kid, sora] } = await family(clock, 3);
   const w = ensureWeek(world);
@@ -273,7 +273,7 @@ test('週を またぐ: 新しい 3つ・先週の ごほうびは 次の 週の
   assert.equal(v3.prev.no, w.no + 1, '先週は もう 次の 週');
   assert.equal(v3.prev.claim, 0);
   assert.equal(missionClaim(world, kc, 'prev').ok, false);
-  assert.equal(missionState(world).hist.find((h) => h.no === w.no).d, 1, '前の 前の 週の 結果も のこる');
+  assert.equal(missionState(world).hist.find((h) => h.no === w.no).d, 1, '前の 前の 週の 結果も 残る');
   // 何週も あいた ときは、先週と して 見せても 受けとれない
   clock.t = MON + 40 * DAY_MS;
   ensureWeek(world);
@@ -359,7 +359,7 @@ test('引っ越しコード: ふだんの キャラには 家族ミッション�
   assert.equal(ensureWeek(w2).by[pc.id].b, 1);
 });
 
-test('一人モード: 進まない・何も 書かない・画面は「家族サーバーでいっしょに遊ぶと進みます」', { timeout: 60000 }, async () => {
+test('一人モード: 進まない・何も 書かない・画面は「家族サーバーで一緒に遊ぶと進みます」', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(5), rateLimit: false, now: () => MON + HOUR });
   const bot = new Bot(world, 'ソロ');
   await bot.login();
@@ -379,7 +379,7 @@ test('一人モード: 進まない・何も 書かない・画面は「家族�
   assert.ok(!shioriOf(bot.s.char, { missions: res[0] }).tracks.some((t) => t.id === 'mission'));
   assert.ok(!shioriOf(bot.s.char).tracks.some((t) => t.id === 'mission'));
   const src = fs.readFileSync(new URL('../public/js/client/ui/missions.js', import.meta.url), 'utf8');
-  assert.ok(src.includes('家族サーバーでいっしょに遊ぶと進みます'));
+  assert.ok(src.includes('家族サーバーで一緒に遊ぶと進みます'));
 });
 
 test('冒険のしおり: 家族サーバーでは「家族ミッション」の 行が 出る', async () => {
@@ -395,10 +395,10 @@ test('冒険のしおり: 家族サーバーでは「家族ミッション」の
   assert.equal(t.total, 3);
   assert.equal(t.items.length, 3);
   assert.ok(TRACK_IDS.includes('mission'));
-  assert.ok(t.note.includes(`のこり${v.week.days}日`));
+  assert.ok(t.note.includes(`残り${v.week.days}日`));
 });
 
-test('ネタバレ: いっしょに たおした ボスは、見て いる キャラが たおした ボスだけ 名前を 出す', async () => {
+test('ネタバレ: 一緒に 倒した ボスは、見て いる キャラが 倒した ボスだけ 名前を 出す', async () => {
   const clock = { t: MON + 10 * HOUR };
   const { world, bots: [papa, kid] } = await family(clock);
   const st = missionState(world);
@@ -409,7 +409,7 @@ test('ネタバレ: いっしょに たおした ボスは、見て いる キ�
   pc.kills[a] = 1;
   const v = view(world, papa);
   assert.deepEqual(v.record.bosses.map((x) => x.name), [MONSTERS[a].name]);
-  assert.ok(!JSON.stringify(v).includes(MONSTERS[b].name), 'まだ たおして いない ボスの 名前は おくらない');
+  assert.ok(!JSON.stringify(v).includes(MONSTERS[b].name), 'まだ 倒して いない ボスの 名前は おくらない');
   const vk = view(world, kid);
   assert.equal(vk.record.bosses.length, 0);
   // ミッションの 文に ボスの 名前・物語の 先は ない
@@ -419,7 +419,7 @@ test('ネタバレ: いっしょに たおした ボスは、見て いる キ�
   }
 });
 
-test('画面: メニューの 入口・文字のきまり・しおりと おなじ 大きさの まど', () => {
+test('画面: メニューの 入口・文字の決まり・しおりと おなじ 大きさの 窓', () => {
   const menu = fs.readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
   assert.ok(menu.includes("{ label: '家族ミッション', value: 'mission' }"));
   assert.ok(menu.includes("case 'mission': this.main.append(missionsPreview(this))"));

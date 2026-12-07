@@ -24,22 +24,22 @@ const RUIN = { src: 'ruin' };
 // ───── ランク8「光」: ハネノの 店（★なし）─────
 const SHOP = {
   // 武器
-  light_sword: { name: '光の剣', type: 'weapon', rank: 8, cat: 'sword', atk: 72, price: 7800, desc: '雲の上の光をうちこんだ剣。まっすぐで、よく切れる。' },
+  light_sword: { name: '光の剣', type: 'weapon', rank: 8, cat: 'sword', atk: 72, price: 7800, desc: '雲の上の光を打ち込んだ剣。真っ直ぐで、よく切れる。' },
   cloudcut_axe: { name: '雲切りのオノ', type: 'weapon', rank: 8, cat: 'axe', atk: 81, bonus: { agi: -3 }, price: 8300, desc: '雲までまっぷたつにするという、大きなオノ。重いが、一撃がとても強い。' },
   feather_dagger: { name: '羽の短剣', type: 'weapon', rank: 8, cat: 'dagger', atk: 52, bonus: { agi: 7 }, price: 5800, desc: 'ハネビトの羽の形をした短剣。羽のように軽い。' },
   breeze_spear: { name: 'そよ風のやり', type: 'weapon', rank: 8, cat: 'spear', atk: 66, bonus: { agi: 2 }, price: 7200, desc: 'ふると、そよ風がふく白いやり。' },
-  light_claw: { name: '光のツメ', type: 'weapon', rank: 8, cat: 'claw', atk: 65, bonus: { agi: 4 }, price: 7100, desc: '光をあびてかがやく、するどいツメ。' },
+  light_claw: { name: '光のツメ', type: 'weapon', rank: 8, cat: 'claw', atk: 65, bonus: { agi: 4 }, price: 7100, desc: '光を浴びてかがやく、するどいツメ。' },
   rainbow_whip: { name: 'にじのムチ', type: 'weapon', rank: 8, cat: 'whip', atk: 61, price: 7000, desc: '雲の上にかかるにじの色をした、長いムチ。' },
   kumo_staff: { name: '雲のつえ', type: 'weapon', rank: 8, cat: 'staff', atk: 26, bonus: { mag: 32, heal: 18 }, price: 7000, desc: '先に小さな雲がうかぶつえ。呪文の力が上がる。' },
   wingbeat_fan: { name: '羽ばたきのおうぎ', type: 'weapon', rank: 8, cat: 'fan', atk: 47, bonus: { agi: 11 }, price: 6400, desc: 'ハネビトの羽でできたおうぎ。あおぐと体が軽くなる。' },
-  light_boomerang: { name: '光のブーメラン', type: 'weapon', rank: 8, cat: 'boomerang', atk: 46, price: 7000, desc: '光のすじをえがいて飛ぶブーメラン。敵全体に当たる。' },
+  light_boomerang: { name: '光のブーメラン', type: 'weapon', rank: 8, cat: 'boomerang', atk: 46, price: 7000, desc: '光のすじを描いて飛ぶブーメラン。敵全体に当たる。' },
   thunderhead_bat: { name: '雷雲のバット', type: 'weapon', rank: 8, cat: 'bat', atk: 68, bonus: { agi: 2 }, price: 7000, desc: '雷雲の色をした、重いバット。打つとゴロゴロ鳴る。' },
   // 防具
   light_mail: { name: '光のよろい', type: 'armor', rank: 8, armorType: 'heavy', def: 66, bonus: { agi: -2 }, price: 8300, desc: '雲の上の光をうつす、白銀のよろい。' },
   cloud_mantle: { name: '雲のマント', type: 'armor', rank: 8, armorType: 'cloth', def: 39, bonus: { agi: 4 }, price: 6800, desc: '雲のようにふわふわのマント。だれでも装備できる。' },
   hanebito_robe: { name: 'ハネビトのローブ', type: 'armor', rank: 8, armorType: 'robe', def: 43, bonus: { mag: 11, heal: 9 }, price: 6800, desc: 'ハネビトが着る、白い羽模様のローブ。魔力が上がる。' },
   windcut_gi: { name: '風切りの道着', type: 'armor', rank: 8, armorType: 'gi', def: 47, bonus: { agi: 11 }, price: 6800, desc: '風を切って動ける道着。とても動きやすい。' },
-  light_shield: { name: '光のたて', type: 'shield', rank: 8, def: 39, price: 6200, desc: '光を跳ね返す、まるいたて。' },
+  light_shield: { name: '光のたて', type: 'shield', rank: 8, def: 39, price: 6200, desc: '光を跳ね返す、丸いたて。' },
   light_helm: { name: '光のかぶと', type: 'head', rank: 8, helm: true, def: 24, price: 5000, desc: '光のかざりのついたかぶと。戦士などが装備できる。' },
   hanebito_hat: { name: 'ハネビトのぼうし', type: 'head', rank: 8, def: 16, bonus: { agi: 3 }, price: 3200, desc: '羽のかざりのついたぼうし。だれでも装備できる。' },
   // 道具
@@ -67,17 +67,17 @@ const RUIN_GEAR = {
   hanebito_plume: { ...H(8, 2), ...RUIN, name: 'ハネビトの羽かざり', bonus: { agi: 6, mag: 4 }, resist: { wind: 0.8 }, desc: '昔のハネビトの、白い羽の頭かざり。だれでも装備でき、風に強い。' },
   // 2階（★2）
   griffin_claw: { ...W('claw', 8, 2), ...RUIN, name: 'グリフォンのツメ', bonus: { agi: 5 }, crit: 0.03, desc: '空をかけるグリフォンの、大きなツメ。会心が出やすい。' },
-  vane_fan: { ...W('fan', 8, 2), ...RUIN, name: '風見鶏のおうぎ', bonus: { agi: 8, mag: 4 }, resist: { wind: 0.8 }, desc: '風見鶏の羽のおうぎ。風の向きがわかる。風に強い。' },
+  vane_fan: { ...W('fan', 8, 2), ...RUIN, name: '風見鶏のおうぎ', bonus: { agi: 8, mag: 4 }, resist: { wind: 0.8 }, desc: '風見鶏の羽のおうぎ。風の向きが分かる。風に強い。' },
   // 3階（★3）
   icarus_wings: { ...C(8, 3), ...RUIN, name: 'イカロスのつばさ', bonus: { agi: 16, hp: 10 }, resist: { fire: 1.2, wind: 0.7 }, desc: '太陽まで飛ぼうとした少年の翼。とても素早くなり風に強いが、炎に少し弱い。' },
   // 4階（★3）
-  atlas_shield: { ...S(8, 3), ...RUIN, name: 'アトラスのたて', bonus: { hp: 25 }, resist: { paralyze: 0.7 }, desc: '天をささえる大男の、大きな石のたて。HPが上がり、マヒしにくい。' },
+  atlas_shield: { ...S(8, 3), ...RUIN, name: 'アトラスのたて', bonus: { hp: 25 }, resist: { paralyze: 0.7 }, desc: '天を支える大男の、大きな石のたて。HPが上がり、マヒしにくい。' },
   // 5階（★3）
   garuda_spear: { ...W('spear', 8, 3), ...RUIN, name: 'ガルーダのやり', bonus: { agi: 6 }, resist: { fire: 0.85 }, desc: '炎の翼の神鳥ガルーダの、金のやり。炎に強い。' },
   gaia_robe: { ...A('robe', 8, 3), ...RUIN, name: '大地のローブ', bonus: { mag: 12, heal: 12, hp: 15 }, resist: { paralyze: 0.7 }, desc: '大地の女神の模様のローブ。魔力と回復の力が上がり、マヒしにくい。' },
   // 6階（★4）
   valkyrie_helm: { ...H(8, 4, true), ...RUIN, name: 'ワルキューレのかぶと', bonus: { str: 4, agi: 6 }, resist: { dark: 0.8 }, desc: '空をかける戦の女神のかぶと。力と素早さが上がり、闇に強い。' },
-  raiun_staff: { ...W('staff', 8, 4), ...RUIN, name: '雷雲のつえ', bonus: { mag: 36, heal: 12 }, resist: { bolt: 0.8 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: '雷雲をよぶつえ。呪文の力がとても上がり、たたくとときどき敵がしびれる。' },
+  raiun_staff: { ...W('staff', 8, 4), ...RUIN, name: '雷雲のつえ', bonus: { mag: 36, heal: 12 }, resist: { bolt: 0.8 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: '雷雲をよぶつえ。呪文の力がとても上がり、たたくと時々敵がしびれる。' },
   // 7階（★4。いちばん 下）
   tenku_sword: { ...W('sword', 8, 4), ...RUIN, name: '天空の剣', bonus: { str: 4, agi: 4 }, resist: { dark: 0.8 }, desc: '空の勇者が使ったという、天空の剣。闇に強い。' },
   tenku_mail: { ...A('heavy', 8, 4), ...RUIN, name: '天空のよろい', bonus: { hp: 20 }, resist: { fire: 0.85, ice: 0.85, bolt: 0.85 }, desc: '空の勇者のよろい。炎・氷・雷に強い。' },

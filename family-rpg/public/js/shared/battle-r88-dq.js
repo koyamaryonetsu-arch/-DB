@@ -113,6 +113,6 @@ export function r88dqAfterAttack(b, c, ev) {
   if (!w?.atkMp || !(c.mp > 0)) return;
   const cost = Math.min(c.mp, Math.max(KOUMA_MIN, Math.round((c.maxMp || 0) * KOUMA_COST)));
   c.mp -= cost;
-  ev.lines.push(`光魔のつえが、${c.name}のMPを${cost}すいとった！`);
+  ev.lines.push(`光魔のつえが、${c.name}のMPを${cost}吸い取った！`);
   if (!ev.upd.includes(c)) ev.upd.push(c);
 }

@@ -90,7 +90,7 @@ test('第79回: その 幻の職業に なった ことが ある 人の 店に 
   assert.ok(vehicleShelf({ job: 'warrior', jobs: { warrior: {} }, vehicles: ['rocket_mamachari'] }).includes('rocket_mamachari'));
 });
 
-test('第79回: 乗り物屋（サーバー）: なった 人の たなに 出て 買える・なって いない 人には 名前も とどかない', async () => {
+test('第79回: 乗り物屋（サーバー）: なった 人の たなに 出て 買える・なって いない 人には 名前も 届かない', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(79), rateLimit: false });
   const mk = async (name) => {
     const bot = new Bot(world, name);
@@ -111,7 +111,7 @@ test('第79回: 乗り物屋（サーバー）: なった 人の たなに 出�
   assert.ok(sb && !sb.includes('sky_galleon'));
   for (const id of IDS) assert.ok(!sb.includes(id), `ベニの たなに ${id}`);
   const raw = JSON.stringify(ib) + JSON.stringify(b.bot.msgs);
-  for (const id of IDS) assert.ok(!raw.includes(VEHICLES[id].name), `ベニに ${VEHICLES[id].name} の 名前が とどいた`);
+  for (const id of IDS) assert.ok(!raw.includes(VEHICLES[id].name), `ベニに ${VEHICLES[id].name} の 名前が 届いた`);
   serviceAction(world, b.bot.s, { kind: 'vehicles', action: 'buy', id: 'sky_galleon' });
   assert.equal(b.c.gold, 30000, '買えない');
   serviceAction(world, a.bot.s, { kind: 'vehicles', action: 'buy', id: 'sky_galleon', ride: true });
@@ -120,7 +120,7 @@ test('第79回: 乗り物屋（サーバー）: なった 人の たなに 出�
   assert.equal(a.c.vehicle, 'sky_galleon');
 });
 
-test('第79回: 絵: 12こ すべて 4方向 × 3コマ。動く・人が はみ出さない・伝説の 乗り物より こまかい', () => {
+test('第79回: 絵: 12こ 全て 4方向 × 3コマ。動く・人が はみ出さない・伝説の 乗り物より こまかい', () => {
   // こまかさの 物さし: 絵の 点の 数（層＋こうか。4方向の 1コマ目）
   const dots = (id) => {
     let n = 0;
@@ -144,7 +144,7 @@ test('第79回: 絵: 12こ すべて 4方向 × 3コマ。動く・人が はみ
         // 馬の かた（天馬・竜）は 人の 頭が 絵の 上に 出る（-11 まで。勇者の天馬と おなじ）
         assert.ok(R.y >= -12, `${id} ${view} ${f}: 人が 上に はみ出す ${R.y}`);
         assert.ok(R.y + Math.min(RIDER_H, R.crop ?? RIDER_H) <= h, `${id} ${view} ${f}: 人が 下に はみ出す`);
-        assert.ok(R.x + 16 > 4 && R.x + 16 < w - 4, `${id} ${view}: 人が よこに はみ出す`);
+        assert.ok(R.x + 16 > 4 && R.x + 16 < w - 4, `${id} ${view}: 人が 横に はみ出す`);
       }
       assert.equal(seen.size, 3, `${id} ${view}: 3コマ とも ちがう 絵`);
     }

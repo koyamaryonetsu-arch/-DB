@@ -467,7 +467,7 @@ export function sdDate(t) {
 // 記録の 1行（「地下12階（10月9日・ママといっしょ）」）
 export function sdRecordText(r) {
   if (!(r?.best > 0)) return 'まだ記録がない';
-  const parts = [sdDate(r.at), r.with?.length ? `${r.with.join('・')}といっしょ` : ''].filter(Boolean);
+  const parts = [sdDate(r.at), r.with?.length ? `${r.with.join('・')}と一緒` : ''].filter(Boolean);
   return `地下${r.best}階${parts.length ? `（${parts.join('・')}）` : ''}`;
 }
 

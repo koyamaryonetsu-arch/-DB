@@ -54,7 +54,7 @@ export async function arenaDesk(run) {
       ['flag', 'arena_seen'],
     );
   } else steps.push(say(CLERK, `ようこそ、サファラ闘技場へ！\n${bestText(c)}`));
-  steps.push(['choice', '何をする？', ['ランク戦に出る', '王者のかべを見る', '闘技場のきまりを聞く', 'やめる'], [
+  steps.push(['choice', '何をする？', ['ランク戦に出る', '王者のかべを見る', '闘技場の決まりを聞く', 'やめる'], [
     [['call', rankMenu]],
     [['call', wallOpen]],
     rulesSteps(),
@@ -80,7 +80,7 @@ function rulesSteps() {
     say(CLERK, 'ランク1〜5は、だれでも出られる。\n1つ前のランクを勝ち抜くと、次のランクに出られるぞ。'),
     say(CLERK, 'ランク5の上には「伝説の部」がある。\n世界のどこかで大きな戦いを乗り越えると、開くといううわさだ。'),
     say(CLERK, '初めて勝ち抜くと、特別なごほうび！\n2回目からは、ゴールドと小さなメダルを1まいだ。'),
-    say(CLERK, 'そばにいる家族も、いっしょに戦える。\n勝ち抜くと、入口の「王者のかべ」に名前がきざまれるぞ。'),
+    say(CLERK, 'そばにいる家族も、一緒に戦える。\n勝ち抜くと、入口の「王者のかべ」に名前が刻まれるぞ。'),
     say(CLERK, '砂の闘技場では、モンスターのかけ試合もやっている。\nかけ試合の係に、話しかけてみな。'),
   ];
 }
@@ -116,7 +116,7 @@ async function rankConfirm(run, n) {
   await run.runSteps([
     say(CLERK, `${rankLabel(n)}は、休みなしの3連戦。\n3戦目の王者は「${R.champ}」だ。`),
     say(CLERK, `（${who}で出る。戦いの間に回復はできないぞ）`),
-    ['choice', `${rankLabel(n)}にちょうせんする？`, ['ちょうせんする', 'やめる'], [
+    ['choice', `${rankLabel(n)}に挑戦する？`, ['ちょうせんする', 'やめる'], [
       [['call', (r) => runRank(r, n)]],
       [say(CLERK, '準備ができたら、また来な！')],
     ]],
@@ -186,12 +186,12 @@ export async function runRank(run, n) {
 
 // 勝ちぬいた ときの 受付の ことば（第65回 C: ランク8 は 伝説のチャンピオン・ランク10 は いちばん 上）
 function clearText(n) {
-  if (n >= 13) return 'あの時の大王者に、時をまきもどす間も、あたえないとは…！\nあんたたちの名前は、どの時代にも、とどろいているぞ！';
-  if (n >= 12) return 'あの深海の大王者のあわのよろいを、やぶってしまうとは…！\nあんたたちの名前は、海の底まで、とどろいているぞ！';
+  if (n >= 13) return 'あの時の大王者に、時をまきもどす間も、与えないとは…！\nあんたたちの名前は、どの時代にも、とどろいているぞ！';
+  if (n >= 12) return 'あの深海の大王者のあわのよろいを、破ってしまうとは…！\nあんたたちの名前は、海の底まで、とどろいているぞ！';
   if (n >= 11) return 'あの白銀の大王者の氷を、とかしてしまうとは…！\nあんたたちこそ、闘技場の伝説の中の伝説だ！';
   if (n >= 10) return 'なんと、星の大王者にまで勝つとは…！\nあんたたちこそ、闘技場の大王者だ！';
   if (n === ARENA_LEGEND_RANK) return 'まさか、伝説のチャンピオンに勝つとは…！\nあんたたちこそ、本物の伝説だ！';
-  return 'おめでとう！入口の「王者のかべ」にも、名前がきざまれたぞ！';
+  return 'おめでとう！入口の「王者のかべ」にも、名前が刻まれたぞ！';
 }
 
 // 王者の すがた（台本の showMon）: 3戦目の グループの リーダー（合体技の 組）か ボスの 魔物
@@ -353,7 +353,7 @@ export async function betDesk(run) {
   const c = run.init.char;
   await run.runSteps([
     say(BETMAN, 'ここは、モンスターのかけ試合！\n4ひきの魔物が戦って、最後まで勝ち残る1ぴきを当てるんだ。'),
-    ['choice', 'かけ試合をする？', ['かけ試合をする', 'きまりを聞く', 'やめる'], [
+    ['choice', 'かけ試合をする？', ['かけ試合をする', '決まりを聞く', 'やめる'], [
       [['call', betRound]],
       [
         say(BETMAN, '1回戦は「1ばん対2ばん」と「3ばん対4ばん」。\n勝った2ひきが、決勝で戦うぞ。'),
@@ -405,14 +405,14 @@ export async function betRound(run) {
   const rec = arenaRecord(c);
   c.arena = { ...(c.arena && typeof c.arena === 'object' ? c.arena : {}), r: rec.r, rep: rec.rep, bets: (c.arena?.bets || 0) + 1, betWins: (c.arena?.betWins || 0) + (hit ? 1 : 0) };
   w.markDirty();
-  await run.runSteps([say(BETMAN, `${card[pick].name}に${fmt(bet)}G！\nさあ、かけ試合のはじまりだ！`)]);
+  await run.runSteps([say(BETMAN, `${card[pick].name}に${fmt(bet)}G！\nさあ、かけ試合の始まりだ！`)]);
   if (!(await flushOk(run))) return;
   run.batch.push(['ui', 'arenaBout', { card, bouts: t.bouts, champ: t.champ, pick, bet, win }]);
   if (!(await flushOk(run))) return;
   w.sendSelf(run.init);
   await run.runSteps([
     hit ? ['sfx', 'coin'] : ['sfx', 'buzz'],
-    say(BETMAN, hit ? `大当たり！！\n${card[t.champ].name}の優勝だ！` : `${card[t.champ].name}の優勝！\nざんねん、はずれだ…。`),
+    say(BETMAN, hit ? `大当たり！！\n${card[t.champ].name}の優勝だ！` : `${card[t.champ].name}の優勝！\nざんねん、外れだ…。`),
     ...(hit ? [say(null, `${c.name}は${fmt(win)}ゴールドを手に入れた！`)] : []),
     ['choice', 'もう1回かける？', ['もう1回', 'やめる'], [[['call', betRound]], [say(BETMAN, 'また来てくれよな！')]]],
   ]);

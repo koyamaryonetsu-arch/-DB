@@ -202,15 +202,15 @@ async function waitAnswer(ctx, id, name) {
     const ms = c?.left ? Math.max(0, c.left - (Date.now() - live.at)) : 0;
     left.textContent = ms ? `あと${Math.ceil(ms / 1000)}びょう` : '';
   };
-  ct.info(el('div', { class: 'ct-item' }, el('div', { class: 'mona-h', text: `${name}のへんじを待っている…` }), el('div', { class: 'bank-row' }, el('span', { text: 'のこり' }), left),
-    el('div', { class: 'mona-note small', text: `${name}の画面に、申し込みのまどが出ているよ。\n「受ける」を選んでもらってね。` })));
+  ct.info(el('div', { class: 'ct-item' }, el('div', { class: 'mona-h', text: `${name}の返事を待っている…` }), el('div', { class: 'bank-row' }, el('span', { text: 'のこり' }), left),
+    el('div', { class: 'mona-note small', text: `${name}の画面に、申し込みの窓が出ているよ。\n「受ける」を選んでもらってね。` })));
   tick();
   const iv = setInterval(tick, 500);
   try {
     let first = true;
     for (;;) {
       const it = await guarded(ct, id, async () => {
-        if (first) await ct.say(`${name}に申し込んだよ！\nへんじを待っているね…`);
+        if (first) await ct.say(`${name}に申し込んだよ！\n返事を待っているね…`);
         first = false;
         return ct.pick([{ value: 'stop', label: '申し込みをやめる' }], { back: null });
       });
@@ -264,12 +264,12 @@ async function liveRun(ctx) {
       const people = r.people || [];
       if (!people.length) {
         ct.info(el('div', { class: 'ct-item' }, el('div', { class: 'mona-note small', text: HINT })));
-        const a = await ct.ask('今、闘技場には、ほかの家族がいないみたい。\n家族にも闘技場に来てもらってから、申し込んでね。', ['もう一度さがす', 'もどる']);
+        const a = await ct.ask('今、闘技場には、ほかの家族がいないみたい。\n家族にも闘技場に来てもらってから、申し込んでね。', ['もう一度探す', 'もどる']);
         if (a === 0) continue;
         return null;
       }
       const items = people.map((p, i) => ({ value: i, label: p.name, face: face(p), right: p.can ? `Lv${p.level}` : p.why, rightCls: p.can ? '' : 'locked', disabled: !p.can }));
-      items.push({ value: 'again', label: 'もう一度さがす' });
+      items.push({ value: 'again', label: 'もう一度探す' });
       start = Math.min(start, people.length - 1);
       if (!people[start]?.can) start = Math.max(0, people.findIndex((p) => p.can));
       ct.info(personInfo(people[start], r.rec));

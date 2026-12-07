@@ -50,7 +50,7 @@ async function rewarded(c, talk) {
 
 test('しくみ: 今の ホシフル村に 人を 足すだけ・c8_hall の あとから・だいほん・人の 絵・4人の 勇者と 時の 女の人は 出さない', () => {
   assert.equal(C8RD_SIDE_QUESTS.length, 1);
-  assert.equal(QD.name, '時をこえる手紙の、最後の1通');
+  assert.equal(QD.name, '時を越える手紙の、最後の1通');
   const m = MAPS.overworld;
   for (const id of C8RD_NPC_IDS) {
     const at = npcAnywhere(id);
@@ -63,7 +63,7 @@ test('しくみ: 今の ホシフル村に 人を 足すだけ・c8_hall の あ
     if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${id} の 絵`);
     else assert.ok(npcOpts(n.sprite), `${id} の みため`);
     assert.ok(!HEROES.test(n.name) && !HERO_SPRITES.some((s) => n.sprite.includes(s)), `${id} は 勇者・時の 女の人では ない`);
-    assert.ok(!m.npcs.some((o) => o !== n && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と かさならない`);
+    assert.ok(!m.npcs.some((o) => o !== n && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と 重ならない`);
   }
   // 時のはざま（c8r_*）・千年前には 出ない
   for (const mm of Object.values(MAPS)) if (mm.id !== 'overworld') assert.ok(!mm.npcs.some((n) => C8RD_NPC_IDS.includes(n.id)), mm.id);
@@ -76,7 +76,7 @@ test('しくみ: 今の ホシフル村に 人を 足すだけ・c8_hall の あ
   for (const [id, n] of QD.reward.goods) assert.ok(ITEMS[id] && !['weapon', 'armor', 'shield', 'head', 'acc', 'key'].includes(ITEMS[id].type) && n > 0 && n <= 3, id);
 });
 
-test('時をこえる手紙の、最後の1通: 3人の話 → 届け先を決める（やり直し）→ コタロウが読む → 返事をあずける（やり直し）→ ごほうび → 村でやきいも（だれでも・戦いなし）', async () => {
+test('時を越える手紙の、最後の1通: 3人の話 → 届け先を決める（やり直し）→ コタロウが読む → 返事をあずける（やり直し）→ ごほうび → 村でやきいも（だれでも・戦いなし）', async () => {
   const { bot, c } = await setup(8011, { job: 'mage', flags: OPEN });
   const all = [];
   const talk = async (id, ch) => { const m = await talkTo(bot, id, ch); all.push(...m); return m; };
@@ -86,7 +86,7 @@ test('時をこえる手紙の、最後の1通: 3人の話 → 届け先を決�
   assert.equal(q(c, QD.name).find, 'c8rd_last_k1');
   // 話を 聞く 前は とどけ先を 決められない・コタロウも まだ 手紙を 読まない
   msgs = await talk('c8rd_last_host');
-  assert.ok(said(msgs, /今0人/) && !said(msgs, /だれにとどける/));
+  assert.ok(said(msgs, /今0人/) && !said(msgs, /だれに届ける/));
   for (const id of ['c8rd_last_k1', 'c8rd_last_k2', 'c8rd_last_k3']) await talk(id);
   assert.ok(LAST9_KIDS.every((k) => c.flags[k]) && !q(c, QD.name).find && /届け先/.test(q(c, QD.name).text));
   const ans = LAST9_PLAN.map((x) => x.ans);
@@ -115,7 +115,7 @@ test('時をこえる手紙の、最後の1通: 3人の話 → 届け先を決�
 test('第3幕の 寄り道「やきいも」を やっていると、手紙の 主に 気がつく', async () => {
   const { bot, c } = await setup(8012, { job: 'warrior', flags: [...OPEN, 'c8cd_imo_done', LAST9.start, ...LAST9_KIDS, LAST9.pick] });
   const msgs = await talkTo(bot, 'c8rd_last_k3', [LAST9_PLAN[1].ans]);
-  assert.ok(said(msgs, /あの日、いっしょに焼いた/) && c.flags[LAST9.given]);
+  assert.ok(said(msgs, /あの日、一緒に焼いた/) && c.flags[LAST9.given]);
 });
 
 test('クエストの 画面・地図の しるし・困っている人（c8_hall の あとから）・冒険のしおり・漢字', () => {
@@ -137,7 +137,7 @@ test('クエストの 画面・地図の しるし・困っている人（c8_hal
   const T = (s, id) => s.tracks.find((t) => t.id === id);
   const sOpen = shioriOf({ ...none, level: 91, job: 'warrior', jobs: {} });
   const sBefore = shioriOf({ flags: Object.fromEntries(BEFORE.map((f) => [f, true])), items: [], keyItems: [], level: 91, job: 'warrior', jobs: {} });
-  assert.equal(T(sOpen, 'side').total, T(sBefore, 'side').total + 1, '寄り道が 1つ ふえる');
+  assert.equal(T(sOpen, 'side').total, T(sBefore, 'side').total + 1, '寄り道が 1つ 増える');
   assert.ok(T(sOpen, 'side').items.some((x) => x.name === QD.name) && !T(sBefore, 'side').items.some((x) => x.name === QD.name));
   assert.equal(T(sOpen, 'board').total, 35);
   assert.equal(T(sBefore, 'board').total, 32);

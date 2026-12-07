@@ -19,8 +19,8 @@ export const R88_SRC = 'r88';
 export const GRADES = {
   den: { rank: 10, rarity: 5, k: 1, name: '伝説' },
   mei: { rank: 8, rarity: 4, k: 0.95, name: '名品' },
-  fu3: { rank: 6, rarity: 3, k: 0.95, name: 'ふつう' },
-  fu2: { rank: 4, rarity: 2, k: 0.95, name: 'ふつう' },
+  fu3: { rank: 6, rarity: 3, k: 0.95, name: '普通' },
+  fu2: { rank: 4, rarity: 2, k: 0.95, name: '普通' },
   shop: { rank: 1, rarity: 0, k: 1, name: '初めの品' },
 };
 

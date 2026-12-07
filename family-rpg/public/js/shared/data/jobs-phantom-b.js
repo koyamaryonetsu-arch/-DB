@@ -13,7 +13,7 @@
 export const PHANTOM_JOBS_B = {
   detective_king: {
     id: 'detective_king', name: '名探偵王', kana: 'めいたんていおう', short: '探偵王', tier: 4, req: ['meitantei', 'oshiri_tantei'], family: 'magic', color: '#1a3a8a',
-    desc: 'どんななぞも解き明かす、探偵の王様。名探偵とおしり探偵をきわめ、たくさん推理した者だけがなれる。敵の次の行動を先に読み、動こうとしたしゅんかんに、ぴたりとつぶす。',
+    desc: 'どんななぞも解き明かす、探偵の王様。名探偵とおしりたんていを極め、たくさん推理した者だけがなれる。敵の次の行動を先に読み、動こうとしたしゅんかんに、ぴたりとつぶす。',
     mods: { hp: 1.85, mp: 1.95, str: 1.25, def: 1.4, agi: 1.85, mag: 1.9, heal: 1.0 },
     weapons: ['boomerang', 'staff', 'dagger', 'none'], shield: false, armor: ['cloth', 'robe', 'gi'], helm: true,
     perLv: { mag: 1, agi: 1, mp: 0.5 },
@@ -21,11 +21,11 @@ export const PHANTOM_JOBS_B = {
   },
   galaxy_queen: {
     id: 'galaxy_queen', name: '銀河の女王', kana: 'ぎんがのじょおう', short: '銀河女王', tier: 4, req: ['neo_queen', 'fifth_spirit'], family: 'magic', color: '#7a5ae0',
-    desc: '星の海をおさめる、やさしい銀河の女王。ネオ・クイーン・セレニティと第5の精霊をきわめ、たくさん回復した者だけがなれる。仲間みんなをいやし、星くずのバリアで守り抜く。',
+    desc: '星の海をおさめる、優しい銀河の女王。ネオ・クイーン・セレニティと第5の精霊を極め、たくさん回復した者だけがなれる。仲間みんなをいやし、星くずのバリアで守り抜く。',
     masc: {
       name: '銀河の王', short: '銀河王', kana: 'ぎんがのおう',
-      desc: '星の海をおさめる、たのもしい銀河の王。キング・エンディミオンと第5の精霊をきわめ、たくさん回復した者だけがなれる。仲間みんなをいやし、星くずのバリアで守り抜く。',
-      hint: '未来の都の王と第5の精霊をきわめ、仲間をたくさんいやした者は、星の海の王になれるらしい…',
+      desc: '星の海をおさめる、たのもしい銀河の王。キング・エンディミオンと第5の精霊を極め、たくさん回復した者だけがなれる。仲間みんなをいやし、星くずのバリアで守り抜く。',
+      hint: '未来の都の王と第5の精霊を極め、仲間をたくさんいやした者は、星の海の王になれるらしい…',
     },
     mods: { hp: 1.6, mp: 1.9, str: 1.05, def: 1.45, agi: 1.6, mag: 1.9, heal: 1.85 },
     weapons: ['staff', 'fan', 'boomerang', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
@@ -34,7 +34,7 @@ export const PHANTOM_JOBS_B = {
   },
   grand_magus: {
     id: 'grand_magus', name: '大魔導王', kana: 'だいまどうおう', short: '魔導王', tier: 4, req: ['archmage', 'harry'], family: 'magic', color: '#2a8a6a',
-    desc: 'すべての呪文をしたがえる、魔法の王。大魔道士とハリーポッターをきわめ、攻撃の呪文をたくさん使った者だけがなれる。2つの呪文を同時にはなつ「二重呪文」で、どんな敵も打ちやぶる。',
+    desc: '全ての呪文を従える、魔法の王。大魔道士とハリーポッターを極め、攻撃の呪文をたくさん使った者だけがなれる。2つの呪文を同時に放つ「二重呪文」で、どんな敵も打ちやぶる。',
     mods: { hp: 1.45, mp: 2.0, str: 0.95, def: 1.3, agi: 1.65, mag: 2.1, heal: 1.4 },
     weapons: ['staff', 'dagger', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1.5, mp: 1 },
@@ -42,7 +42,7 @@ export const PHANTOM_JOBS_B = {
   },
   sword_saint: {
     id: 'sword_saint', name: '天下むそうの剣聖', kana: 'てんかむそうのけんせい', short: '剣聖', tier: 4, req: ['hiten', 'abarenbo_shogun'], family: 'phys', color: '#c8d0e0',
-    desc: '天下にならぶ者のない、剣の道の頂点。飛天御剣流継承者と暴れん坊将軍をきわめ、剣の技と会心の一撃をたくさん出した者だけがなれる。会心の一撃が出るたびに、剣気がどんどん強くなる。',
+    desc: '天下に並ぶ者のない、剣の道の頂点。飛天御剣流継承者と暴れん坊将軍を極め、剣の技と会心の一撃をたくさん出した者だけがなれる。会心の一撃が出るたびに、剣気がどんどん強くなる。',
     mods: { hp: 1.85, mp: 1.2, str: 2.1, def: 1.65, agi: 2.0, mag: 1.0, heal: 1.1 },
     weapons: ['sword', 'spear', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: true,
     perLv: { str: 1.5, agi: 1.5, hp: 1 },
@@ -53,8 +53,8 @@ export const PHANTOM_JOBS_B = {
 
 // 神殿の うわさ（片方を きわめると 聞こえる。F 班の 幻の書・酒場の うわさで 使える）
 export const PHANTOM_HINTS_B = {
-  detective_king: '名探偵とおしり探偵、2人の探偵の道をきわめ、推理をつみかさねた者は、探偵の王になれるらしい…',
-  galaxy_queen: '未来の都の女王と第5の精霊をきわめ、仲間をたくさんいやした者は、星の海の女王になれるらしい…',
-  grand_magus: '大魔道士とハリーポッターをきわめ、攻撃の呪文をたくさんとなえた者は、魔法の王になれるらしい…',
-  sword_saint: '飛天御剣流と上様の剣をきわめ、会心の一撃をたくさん出した者は、天下にならぶ者のない剣聖になれるらしい…',
+  detective_king: '名探偵とおしりたんてい、2人の探偵の道を極め、推理を積み重ねた者は、探偵の王になれるらしい…',
+  galaxy_queen: '未来の都の女王と第5の精霊を極め、仲間をたくさんいやした者は、星の海の女王になれるらしい…',
+  grand_magus: '大魔道士とハリーポッターを極め、攻撃の呪文をたくさんとなえた者は、魔法の王になれるらしい…',
+  sword_saint: '飛天御剣流と上様の剣を極め、会心の一撃をたくさん出した者は、天下に並ぶ者のない剣聖になれるらしい…',
 };

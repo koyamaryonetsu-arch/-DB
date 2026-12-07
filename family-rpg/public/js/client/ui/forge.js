@@ -29,8 +29,8 @@ import { boardIconURL } from '../render/boards.js';
 const BONUS_NAMES = { str: '力', def: '身の守り', agi: '素早さ', mag: '攻撃魔力', heal: '回復魔力', hp: '最大HP', mp: '最大MP' };
 
 const HINTS = {
-  craft: '素材とゴールドで、店では売っていない装備を作る。\n物語が進むと、作れる物がふえる。',
-  upgrade: `店では買えない装備（★2から）をきたえる。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、きたえられない。\nきたえられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n錬金がまで同じ装備を2つ合わせると、回数がふえる。\n上限まできたえると、限界の石で限界突破（★3まで）。`,
+  craft: '素材とゴールドで、店では売っていない装備を作る。\n物語が進むと、作れる物が増える。',
+  upgrade: `店では買えない装備（★2から）をきたえる。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、きたえられない。\nきたえられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n錬金がまで同じ装備を2つ合わせると、回数が増える。\n上限まできたえると、限界の石で限界突破（★3まで）。`,
   salvage: 'いらない装備（★2から）を分解して、素材にもどす。\nきたえる時に使う素材が手に入る。\n店の品（★1）・ボスの品・装備している物は分解できない。',
   exit: '',
 };
@@ -161,7 +161,7 @@ async function craftLoop(game, ct, data) {
     if (data.locked) rows.push({ value: '__locked', html: `<span class="muted">？？？　×${data.locked}</span>`, right: 'ひみつ', disabled: true });
     const pick = await ct.pick(rows, {
       start: idx,
-      onMove: (x) => ct.info(x?.value === '__locked' ? hint('物語が進むと、作れる物がふえる。\n新しい素材を見つけたら、また来てくれ。') : x ? recipeBox(game, x.value) : null),
+      onMove: (x) => ct.info(x?.value === '__locked' ? hint('物語が進むと、作れる物が増える。\n新しい素材を見つけたら、また来てくれ。') : x ? recipeBox(game, x.value) : null),
     });
     if (ct.closed || !pick) return;
     idx = rows.findIndex((r) => r.value === pick.value);
@@ -270,7 +270,7 @@ function upgradeBox(game, cand) {
   box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: title }), el('span', { class: 'rk', text: rankText(cand.id) })));
   if (!cost) {
     if (cand.who) box.append(el('div', { class: 'small muted', text: `${cand.whoName}が装備している` }));
-    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上はきたえられない。\n（この装備は+${maxPlus(cand.id)}まで。ランクが高い装備ほど、たくさんきたえられる。錬金がまで同じ装備を2つ合わせると、ふやせる）` : 'これはきたえられない。' }));
+    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上はきたえられない。\n（この装備は+${maxPlus(cand.id)}まで。ランクが高い装備ほど、たくさんきたえられる。錬金がまで同じ装備を2つ合わせると、増やせる）` : 'これはきたえられない。' }));
     return box;
   }
   if (cost.reborn) {

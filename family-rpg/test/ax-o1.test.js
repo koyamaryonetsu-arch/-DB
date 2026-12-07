@@ -62,7 +62,7 @@ test('第49回 O1: 合体技は 人数が 多いほど 長い（2人 < 3人 < 4�
   assert.ok(two < three && three < four, `${two} ${three} ${four}`);
 });
 
-test('第49回 O1: 魔法剣・クロス魔法剣は 呪文の 属性で 色が かわる', () => {
+test('第49回 O1: 魔法剣・クロス魔法剣は 呪文の 属性で 色が 変わる', () => {
   const grab = (anim, key, element, dual) => {
     const fx = new Effects();
     fx.play(anim, ONE, element, { fromAlly: true, from: ALLY_FROM, ability: key, dual });

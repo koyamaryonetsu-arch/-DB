@@ -12,7 +12,7 @@ export function jobLevelText(c, j) {
   const lv = c.jobs?.[j]?.lv || 1;
   if (!pg.done) return { text: pg.cap > JOB_MAX_LEVEL ? `Lv${lv}/${pg.cap}（あと${pg.next}回）` : `Lv${lv}（あと${pg.next}回）`, cls: lv >= JOB_MAX_LEVEL ? 'gold' : '' };
   if (lv <= JOB_MAX_LEVEL) return { text: `Lv${lv} ★マスター`, cls: 'gold' };
-  return { text: lv >= jobTopCap(j) ? `Lv${lv} ★きわめた` : `Lv${lv} ★上限`, cls: 'gold' };
+  return { text: lv >= jobTopCap(j) ? `Lv${lv} ★極めた` : `Lv${lv} ★上限`, cls: 'gold' };
 }
 
 // 試練の 1行（受けている・受けられる。ない ときは null）

@@ -135,9 +135,9 @@ export function setupC10a(b, lines) {
     // 第110回 M班: heat.on false … 味方の あつさを 数えない（c10heat を 持たない ＝ のぼせない・がめんにも 出ない）
     if (cf.heat.on !== false) for (const a of b.allies) a.c10heat = 0;
     lines.push(
-      `${boss.name}「むむっ！だれじゃ、わしの${DRILL_NAME}のじゃまをするのは！」`,
+      `${boss.name}「むむっ！だれじゃ、わしの${DRILL_NAME}の邪魔をするのは！」`,
       `${boss.name}「ここの赤い光の玉は、わしらがいただくのじゃ！」`,
-      cf.heat.on !== false ? '（熱の間は、とてもあつい…！あつくなったら「防御」で休もう。メカも、あつくなると止まるらしい…）' : '（メカは、あつくなると止まるらしい…！ドリルがうなったら「防御」でそなえよう）',
+      cf.heat.on !== false ? '（熱の間は、とてもあつい…！あつくなったら「防御」で休もう。メカも、あつくなると止まるらしい…）' : '（メカは、あつくなると止まるらしい…！ドリルがうなったら「防御」で備えよう）',
     );
   } else {
     boss.c10m = { acts: 0, bombLeft: cf.bomb.every, bombReady: false, bombWait: 0, down: false };
@@ -145,8 +145,8 @@ export function setupC10a(b, lines) {
     if (cf.mist.on) for (const a of b.allies) a.c10kabi = 0;
     lines.push(
       `${boss.name}「ごきげんよう。この大木は、わがはいの${KABI_NAME}が、いただいた。」`,
-      `${boss.name}「ふっふっふ。じめじめは、すばらしい。」`,
-      cf.mist.on ? '（カビのきりに気をつけよう…！カビは、スピカの光に弱いかも…）' : '（HPが半分になると、大カビ爆弾が来るぞ…！ふくらんだら「防御」でそなえよう）',
+      `${boss.name}「ふっふっふ。じめじめは、素晴らしい。」`,
+      cf.mist.on ? '（カビのきりに気をつけよう…！カビは、スピカの光に弱いかも…）' : '（HPが半分になると、大カビ爆弾が来るぞ…！ふくらんだら「防御」で備えよう）',
     );
   }
   // はじめから 人が えらぶのを 待つ（battle-tell.js）
@@ -314,7 +314,7 @@ function tamagonTurn(b, c, ev, stuck) {
     if (k.drillWait > 0) {
       k.drillWait--;
       ev.c10DrillLeft = { id: c.id, left: k.drillWait };
-      ev.lines.push('（ドリルが、うなりを上げている…！「防御」でそなえよう！）');
+      ev.lines.push('（ドリルが、うなりを上げている…！「防御」で備えよう！）');
       return;
     }
     c.telegraph = DRILL;
@@ -331,7 +331,7 @@ function moldTurn(b, c, ev, stuck) {
   k.acts++;
   if (!st.half && c.hp <= c.maxHp * 0.5) {
     st.half = true;
-    ev.lines.push(`${c.name}「ぐぬぬ…。ならば、とっておきの、じめじめじゃ！」`, cf.mist.on ? '（カビのきりが、ふえた…！大カビ爆弾にも、気をつけよう！）' : '（大カビ爆弾に、気をつけよう！）');
+    ev.lines.push(`${c.name}「ぐぬぬ…。ならば、とっておきの、じめじめじゃ！」`, cf.mist.on ? '（カビのきりが、増えた…！大カビ爆弾にも、気をつけよう！）' : '（大カビ爆弾に、気をつけよう！）');
     ev.c10Half = { id: c.id };
     ev.warn = true;
   }
@@ -343,7 +343,7 @@ function moldTurn(b, c, ev, stuck) {
     if (k.bombWait > 0) {
       k.bombWait--;
       ev.c10BombLeft = { id: c.id, left: k.bombWait };
-      ev.lines.push('（大きなカビの玉が、ふくらんでいく…！「防御」でそなえよう！）');
+      ev.lines.push('（大きなカビの玉が、ふくらんでいく…！「防御」で備えよう！）');
       return;
     }
     c.telegraph = BOMB;
@@ -444,7 +444,7 @@ function cool(b, c, ev) {
   k.over = false;
   k.drillLeft = Math.min(k.drillLeft, c10Conf(C10R_TAMAGON, b).drill.half);
   b.c10.cools++;
-  ev.lines.push('メカのあつさが、0にもどってしまった！', `${c.name}「ここからが、本番じゃ！ドリル、最大回転！」（ドリルの攻撃が、ふえる…！）`);
+  ev.lines.push('メカのあつさが、0にもどってしまった！', `${c.name}「ここからが、本番じゃ！ドリル、最大回転！」（ドリルの攻撃が、増える…！）`);
   ev.fx = { type: 'ability', anim: 'c10t_cool', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.c10Cool = { id: c.id };
   ev.warn = true;
@@ -541,7 +541,7 @@ function bossDown(b, c, ev) {
     } else {
       post(ev).push(
         `${KABI_NAME}のプロペラが、ひゅるる…と、止まった。`,
-        `${c.name}「…なんと。わがはいのカビが、光にまけるとは…。」`,
+        `${c.name}「…なんと。わがはいのカビが、光に負けるとは…。」`,
         `${c.name}は、しょんぼりと、ぼうしをかぶりなおした。`,
       );
     }

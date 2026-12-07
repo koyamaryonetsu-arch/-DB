@@ -18,7 +18,7 @@ export const HIRA_R84A_ABILITIES = {
   hi_reiki_dan: sk('reikai_tantei', {
     name: '霊気だん', kana: 'れいきだん', mp: 7, target: 'enemy',
     effect: { type: 'phys', mult: 2.4, atbAfter: 30 },
-    desc: '指先から、小さな霊力のつぶをすばやくとばす。敵1体にダメージ。すぐに次の番が来る。', cast: '{a}は、指先から霊気だんをとばした！', anim: 'r84a_reigan',
+    desc: '指先から、小さな霊力のつぶを素早くとばす。敵1体にダメージ。すぐに次の番が来る。', cast: '{a}は、指先から霊気だんを飛ばした！', anim: 'r84a_reigan',
   }),
   // うら飯ゆう助: 足に れい力を こめた けり
   hi_rei_kick: sk('yusuke', {

@@ -24,7 +24,7 @@ export const OUGI_ABILITIES = {
   og_slime_drop: {
     name: 'いやしのしずく', kana: 'いやしのしずく', kind: 'monster', ougi: 'slime', mp: 20, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [85, 105], thr: 50 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: '体からすんだしずくをふりまく。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}の体から、きらきら光るしずくがふりそそいだ！', anim: 'heal_dance',
+    desc: '体からすんだしずくをふりまく。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}の体から、きらきら光るしずくが降り注いだ！', anim: 'heal_dance',
   },
   og_slime_king: {
     name: 'ぷるぷる大合体', kana: 'ぷるぷるだいがったい', kind: 'monster', ougi: 'slime', mp: 26, target: 'enemies',
@@ -52,7 +52,7 @@ export const OUGI_ABILITIES = {
   og_beast_king: {
     name: '王者のかぎづめ', kana: 'おうじゃのかぎづめ', kind: 'monster', ougi: 'beast', mp: 24, target: 'enemies',
     effect: { type: 'phys', mult: 0.7, hits: 6, random: true, critBonus: 0.05 },
-    desc: 'けものの王のように、目にもとまらぬ速さでかけまわる、けもの系のおうぎ。敵にランダムで6回、するどいツメで切りつける。', cast: '{a}の目が光った…！王者のかぎづめ！', anim: 'slash_multi',
+    desc: 'けものの王のように、目にも止まらぬ速さでかけまわる、けもの系のおうぎ。敵にランダムで6回、するどいツメで切りつける。', cast: '{a}の目が光った…！王者のかぎづめ！', anim: 'slash_multi',
   },
 
   // ───────────── 植物系: どくの ムチ・森の めぐみ・大樹の いかり ─────────────
@@ -64,7 +64,7 @@ export const OUGI_ABILITIES = {
   og_plant_grace: {
     name: '大森林のめぐみ', kana: 'だいしんりんのめぐみ', kind: 'monster', ougi: 'plant', mp: 18, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [60, 75], thr: 40 }, { type: 'regen', base: [10, 13], thr: 40, dur: 24 }] },
-    desc: '森の木々の力をわけてもらう。仲間全員のHPを回復して、しばらく少しずつ回復する。', cast: '{a}のまわりに、森のやさしい風がふいた！', anim: 'heal_dance',
+    desc: '森の木々の力を分けてもらう。仲間全員のHPを回復して、しばらく少しずつ回復する。', cast: '{a}の周りに、森の優しい風がふいた！', anim: 'heal_dance',
   },
   og_plant_wrath: {
     name: '大樹のいかり', kana: 'たいじゅのいかり', kind: 'monster', ougi: 'plant', mp: 26, target: 'enemies',
@@ -82,17 +82,17 @@ export const OUGI_ABILITIES = {
   og_spirit_gale: {
     name: '精霊のつむじ風', kana: 'せいれいのつむじかぜ', kind: 'monster', ougi: 'spirit', spellLike: true, mp: 12, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [70, 90], thr: 60 },
-    desc: '風の精霊を呼んで、大きなつむじ風をおこす。敵全体に風のダメージ。', cast: '{a}は、風の精霊を呼んだ！', anim: 'wind2',
+    desc: '風の精霊を呼んで、大きなつむじ風を起こす。敵全体に風のダメージ。', cast: '{a}は、風の精霊を呼んだ！', anim: 'wind2',
   },
   og_spirit_spring: {
     name: '魔力のいずみ', kana: 'まりょくのいずみ', kind: 'monster', ougi: 'spirit', spellLike: true, mp: 16, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'mpHeal', base: [5, 8] }, { type: 'buff', stat: 'mag', mult: 1.25, dur: 40 }] },
-    desc: '精霊の国の、魔力のいずみをよびおこす。仲間全員のMPが少し回復して、魔力も上がる。', cast: '{a}のまわりに、青く光るいずみが湧き出した！', anim: 'heal_dance',
+    desc: '精霊の国の、魔力のいずみをよびおこす。仲間全員のMPが少し回復して、魔力も上がる。', cast: '{a}の周りに、青く光るいずみが湧き出した！', anim: 'heal_dance',
   },
   og_spirit_four: {
     name: '四大精霊の力', kana: 'しだいせいれいのちから', kind: 'monster', ougi: 'spirit', spellLike: true, mp: 28, target: 'enemies',
     effect: { type: 'magic', element: 'void', base: [135, 160], thr: 80 },
-    desc: '火・水・風・土の四つの精霊の力を、ひとつに合わせてはなつ、精霊系のおうぎ。敵全体に大ダメージ。どんな敵にも効く。', cast: '火・水・風・土の光が、{a}の上でひとつになった…！', anim: 'blast2',
+    desc: '火・水・風・土の四つの精霊の力を、一つに合わせてはなつ、精霊系のおうぎ。敵全体に大ダメージ。どんな敵にも効く。', cast: '火・水・風・土の光が、{a}の上で一つになった…！', anim: 'blast2',
   },
 
   // ───────────── 悪魔系: 黒い ほのお・悪魔の ささやき・魔界の とびら ─────────────
@@ -120,9 +120,9 @@ export const OUGI_ABILITIES = {
 
   // ───────────── ゾンビ系: 命を すいとる・よみがえりの おどり・死者の 行進 ─────────────
   og_undead_drain: {
-    name: '命をすいとる手', kana: 'いのちをすいとるて', kind: 'monster', ougi: 'undead', mp: 10, target: 'enemy',
+    name: '命を吸い取る手', kana: 'いのちをすいとるて', kind: 'monster', ougi: 'undead', mp: 10, target: 'enemy',
     effect: { type: 'drainHp', mult: 2.2 },
-    desc: 'つめたい手で、敵の命の力をすいとる。敵1体に大きなダメージ。あたえたダメージの半分だけ、自分のHPが回復する。', cast: '{a}のつめたい手が、のびてきた…', anim: 'wraith_chill',
+    desc: '冷たい手で、敵の命の力を吸い取る。敵1体に大きなダメージ。与えたダメージの半分だけ、自分のHPが回復する。', cast: '{a}の冷たい手が、伸びてきた…', anim: 'wraith_chill',
   },
   og_undead_rise: {
     name: 'よみがえりのおどり', kana: 'よみがえりのおどり', kind: 'monster', ougi: 'undead', mp: 26, target: 'deadAllies', role: 'heal',
@@ -132,19 +132,19 @@ export const OUGI_ABILITIES = {
   og_undead_march: {
     name: '死者の大行進', kana: 'ししゃのだいこうしん', kind: 'monster', ougi: 'undead', mp: 26, target: 'enemies',
     effect: { type: 'phys', mult: 1.5, element: 'dark', status: { status: 'paralyze', chance: 0.25, turns: [1, 2] } },
-    desc: 'どこからともなく死者のむれがあらわれて、敵の上を歩いていく、ゾンビ系のおうぎ。敵全体に闇の大ダメージ。マヒすることもある。', cast: 'ザッ、ザッ…どこからか、死者のむれが歩いてくる…！', anim: 'dark_slash',
+    desc: 'どこからともなく死者のむれが現れて、敵の上を歩いていく、ゾンビ系のおうぎ。敵全体に闇の大ダメージ。マヒすることもある。', cast: 'ザッ、ザッ…どこからか、死者のむれが歩いてくる…！', anim: 'dark_slash',
   },
 
   // ───────────── 物質系: ようさいの 体当たり・鉄の とりで・ギガントプレス ─────────────
   og_material_ram: {
     name: '要塞の体当たり', kana: 'ようさいのたいあたり', kind: 'monster', ougi: 'material', mp: 10, target: 'enemy',
     effect: { type: 'phys', mult: 2.4, atkFrom: 'def' },
-    desc: '固い体ごと、まっすぐぶつかる。敵1体に大きなダメージ。体が固いほど強い（攻撃力と守備力の真ん中でなぐる）。', cast: '{a}は、ゴゴゴゴ…と動き出した！', anim: 'tackle',
+    desc: '固い体ごと、真っ直ぐぶつかる。敵1体に大きなダメージ。体が固いほど強い（攻撃力と守備力の真ん中でなぐる）。', cast: '{a}は、ゴゴゴゴ…と動き出した！', anim: 'tackle',
   },
   og_material_fort: {
     name: '鉄のとりで', kana: 'てつのとりで', kind: 'monster', ougi: 'material', mp: 16, target: 'allies', role: 'sup',
     effect: { type: 'buff', stat: 'def', mult: 1.35, dur: 45 },
-    desc: '鉄のかべを、仲間のまわりにずらりとならべる。仲間全員の守備力が上がる。', cast: '{a}のまわりに、鉄のかべが立ち上がった！', anim: 'guard',
+    desc: '鉄のかべを、仲間の周りにずらりと並べる。仲間全員の守備力が上がる。', cast: '{a}の周りに、鉄のかべが立ち上がった！', anim: 'guard',
   },
   og_material_press: {
     name: 'ギガントプレス', kana: 'ぎがんとぷれす', kind: 'monster', ougi: 'material', mp: 26, target: 'enemies',
@@ -156,7 +156,7 @@ export const OUGI_ABILITIES = {
   og_dragon_flame: {
     name: 'ドラゴンの火の息', kana: 'どらごんのひのいき', kind: 'monster', ougi: 'dragon', mp: 12, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [80, 100], thr: 50, breath: true },
-    desc: 'むねいっぱいに息をすって、ごうごうともえる火をはく。敵全体に炎のダメージ。', cast: '{a}は、ごうごうともえる火をはいた！', anim: 'breath',
+    desc: '胸いっぱいに息をすって、ごうごうと燃える火をはく。敵全体に炎のダメージ。', cast: '{a}は、ごうごうと燃える火をはいた！', anim: 'breath',
   },
   og_dragon_might: {
     name: '竜の力', kana: 'りゅうのちから', kind: 'monster', ougi: 'dragon', mp: 12, target: 'self', role: 'sup',

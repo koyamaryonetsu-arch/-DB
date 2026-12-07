@@ -224,7 +224,7 @@ test('G11: とびら 2まい（るろうに剣心・コナンと快と〈2作品
       const last = rv === list[list.length - 1];
       assert.equal(rivalTier(rv.lv), last ? 100 : den ? 80 : 60, `${rv.id}: Lv${rv.lv}`);
       assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-      assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+      assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
       assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
       assert.ok(ABILITIES[`r88r_${rv.id}`], rv.id);
       for (const id of rv.reward) assert.ok(doorWorks(rv.work).includes(ITEMS[id].work), id);
@@ -235,7 +235,7 @@ test('G11: とびら 2まい（るろうに剣心・コナンと快と〈2作品
   assert.equal(FIXED_ENCOUNTERS[rivalEnc('cn_kyogoku')].bg, 'village_night');
 });
 
-test('G11: ガチャガチャ（3作品が ならぶ。ライバル・伝説・生まれ変わりの 先・店の 品・試練の ごほうびは 出ない）', () => {
+test('G11: ガチャガチャ（3作品が 並ぶ。ライバル・伝説・生まれ変わりの 先・店の 品・試練の ごほうびは 出ない）', () => {
   for (const w of ['kenshin', 'conan', 'kaito']) assert.ok(gachaWorks().includes(w), w);
   const want = { kenshin: 19, conan: 19, kaito: 7 };
   for (const [w, n] of Object.entries(want)) {
@@ -256,7 +256,7 @@ test('G11: ガチャガチャ（3作品が ならぶ。ライバル・伝説・�
   assert.ok(gachaPool('conan').mei.includes('r88_cn_kuro'));
 });
 
-test('G11: 試練の ごほうび（ひ村抜刀さい → 赤い着物・名探偵 → 腕時計型ますいじゅう・怪盗キッド → モノクル）と はじめの 品（神谷道場の竹刀）', () => {
+test('G11: 試練の ごほうび（ひ村抜刀さい → 赤い着物・名探偵 → 腕時計型ますいじゅう・怪盗キッド → モノクル）と 初めの 品（神谷道場の竹刀）', () => {
   assert.equal(trialGiftOf('himura'), 'r88_ks_kimono');
   assert.equal(trialGiftOf('meitantei'), 'r88_cn_masui');
   assert.equal(trialGiftOf('kaito_kid'), 'r88_kt_monocle');

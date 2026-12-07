@@ -121,17 +121,17 @@ test('第66回 E1班の 職業: 3つの 超級職（上級職 2つ）と 3つの
   // 3つの 超級職は 伝説に つながる
   for (const id of SUPERS) assert.ok(LEGEND_ORDER.some((l) => JOBS[l].req.includes(id)), id);
   const services = readFileSync(new URL('../public/js/client/ui/services.js', import.meta.url), 'utf8');
-  assert.ok(services.includes('LEGEND_ORDER') && services.includes('SUPER_ORDER'), '神殿の 一覧は ならびから 作る');
+  assert.ok(services.includes('LEGEND_ORDER') && services.includes('SUPER_ORDER'), '神殿の 一覧は 並びから 作る');
 });
 
-test('第66回 E1班の 職業: なれる 順番（片方を きわめると うわさ → 両方で 超級職 → ほかの 超級職も 1つで 伝説）', () => {
+test('第66回 E1班の 職業: なれる 順番（片方を 極めると うわさ → 両方で 超級職 → ほかの 超級職も 1つで 伝説）', () => {
   for (const id of SUPERS) {
     const [a, b] = JOBS[id].req;
     for (const first of [a, b]) {
       const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
-      assert.equal(jobKnown(c, id), false, `${id} は はじめ ひみつ`);
+      assert.equal(jobKnown(c, id), false, `${id} は はじめ 秘密`);
       master(c, first);
-      assert.equal(jobKnown(c, id), true, `${first} を きわめると うわさ`);
+      assert.equal(jobKnown(c, id), true, `${first} を 極めると うわさ`);
       assert.equal(jobUnlocked(c, id), false, 'もう1つ いる');
       master(c, first === a ? b : a);
       assert.equal(jobUnlocked(c, id), true);
@@ -143,7 +143,7 @@ test('第66回 E1班の 職業: なれる 順番（片方を きわめると う
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
     assert.equal(jobKnown(c, id), false);
     master(c, JOBS[id].req[0]);
-    assert.equal(jobKnown(c, id), true, 'もとの 超級職を きわめると うわさ');
+    assert.equal(jobKnown(c, id), true, 'もとの 超級職を 極めると うわさ');
     assert.equal(jobUnlocked(c, id), false, 'ほかの 超級職も いる');
     master(c, 'archmage');
     assert.equal(jobUnlocked(c, id), true);
@@ -260,7 +260,7 @@ test('第66回 E1班の 技: 6〜7こ・Lv10 が 一番 MP・看板の 技・攻
   assert.ok(ABILITIES.world_streamer_sig.name.includes('嵐'));
 });
 
-test('第66回 E1班の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第66回 E1班の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -292,7 +292,7 @@ test('第66回 E1班の 技は 全部 たたかいで 使えて、攻撃技は �
     readyUp(b, me);
     b.command(me.id, { type: 'ability', id: 'kz_hensou', target: b.enemies[0].id }, 's1');
     const act = runUntilAct(b, me.id);
-    assert.ok(act.results?.some((x) => x.scan), '弱点が わかる');
+    assert.ok(act.results?.some((x) => x.scan), '弱点が 分かる');
   }
   // 天の川大放水: 仲間も 回復する
   {
@@ -466,7 +466,7 @@ test('第66回 E1班の えんしゅつ: 看板の 技・技の えんしゅつ�
       }
       // 2.2びょう いないで おわる
       for (let i = 0; i < 60; i++) fx.update(40);
-      assert.equal(fx.parts.length, 0, `${anim} が おわらない`);
+      assert.equal(fx.parts.length, 0, `${anim} が 終わらない`);
     }
   }
   assert.equal(playR66e1Fx(new Effects(), 'fire1', [{ x: 1, y: 1 }]), false);

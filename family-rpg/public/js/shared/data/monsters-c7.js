@@ -38,7 +38,7 @@ export const MONSTERS_C7 = {
     race: 'dragon', size: 's', hit: 'bash', region: 6,
     resist: { ice: 1.3, fire: 0.9, bolt: 1.0, poison: 0.5, sleep: 0.6, confuse: 0.6 }, drops: { common: ['jou_herb', 10], rare: ['c7_kingdom_shield', 80] },
     actions: [{ w: 3, id: 'm7_nk_shell' }, { w: 1, id: 'm7_nk_hide', cond: 'notRecent:m7_nk_hide' }, { w: 2, id: 'attack' }],
-    desc: 'みどりのこうらのカメ。こうらに頭と手足をしまい、くるくるころがって体当たりしてくる。氷がよく効く。',
+    desc: '緑のこうらのカメ。こうらに頭と手足をしまい、くるくるころがって体当たりしてくる。氷がよく効く。',
   },
   // パックンフラワー: 土管の かわりに 川べの 草から 生えた、大きな 口の 花（マリオの 敵）。火の玉を はく
   pakkun: {
@@ -62,7 +62,7 @@ export const MONSTERS_C7 = {
     race: 'demon', size: 's', flying: true, hit: 'claw', region: 6, art: 'crow', artScale: 1.15, tint: { hueTo: 150, sat: 0.55, light: 0.62 },
     resist: { light: 1.35, dark: 0.5, wind: 0.9, poison: 0.5, sleep: 0.5, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['c7_kingdom_fan', 80] },
     actions: [{ w: 3, id: 'm7_cw_peck' }, { w: 2, id: 'm7_cw_hex', cond: 'notRecent:m7_cw_hex' }, { w: 1, id: 'm7_cw_caw', cond: 'notRecent:m7_cw_caw' }, { w: 1, id: 'attack' }],
-    desc: '魔女のしらせをはこぶ、黒いカラス。目が、あやしい緑色に光る。光がよく効く。',
+    desc: '魔女の知らせを運ぶ、黒いカラス。目が、あやしい緑色に光る。光がよく効く。',
   },
 
   // ── みどりの水の神殿（Lv70〜72）──
@@ -80,7 +80,7 @@ export const MONSTERS_C7 = {
     race: 'spirit', size: 'm', hit: 'bash', region: 6,
     resist: { fire: 1.4, wind: 0.9, bolt: 1.0, poison: 0, sleep: 0.3, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['c7_river_robe', 80] },
     actions: [{ w: 3, id: 'm7_mb_bucket' }, { w: 2, id: 'm7_mb_sweep', cond: 'notRecent:m7_mb_sweep' }, { w: 1, id: 'm7_mb_more', cond: 'notRecent:m7_mb_more' }, { w: 1, id: 'attack' }],
-    desc: '魔法で動き出した、水くみのほうき。バケツを持って、ザッザッと行進する。わると、ふえることも。炎がよく効く。',
+    desc: '魔法で動き出した、水くみのほうき。バケツを持って、ザッザッと行進する。わると、増えることも。炎がよく効く。',
   },
   // ゲッソー: 水の 中を ふわふわ およぐ 白い イカ（マリオの 敵）。すみを はく
   gesso: {
@@ -88,7 +88,7 @@ export const MONSTERS_C7 = {
     race: 'slime', size: 's', flying: true, hit: 'bash', region: 6,
     resist: { bolt: 1.35, ice: 0.9, fire: 0.9, poison: 0.5, sleep: 0.5, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['c7_kingdom_hat', 80] },
     actions: [{ w: 3, id: 'm7_gs_dash' }, { w: 2, id: 'm7_gs_ink', cond: 'notRecent:m7_gs_ink' }, { w: 1, id: 'attack' }],
-    desc: '水の中を、ふわっ、ふわっとおよぐ白いイカ。上からまっすぐおりてきて、すみをはく。雷がよく効く。',
+    desc: '水の中を、ふわっ、ふわっと泳ぐ白いイカ。上からまっすぐおりてきて、すみをはく。雷がよく効く。',
   },
   // テレサ: まるい 白い おばけ（マリオの 敵。さびしさのゆうれいの 絵の 色がえ）。見られると はずかしがって 顔を かくす
   teresa: {
@@ -96,7 +96,7 @@ export const MONSTERS_C7 = {
     race: 'undead', size: 'm', flying: true, hit: 'claw', region: 6, art: 'lonely_ghost', artScale: 1.0, tint: { hueTo: 210, sat: 0.15, light: 1.35 },
     resist: { light: 1.4, dark: 0.3, ice: 0.9, poison: 0, sleep: 0.3, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['c7_kingdom_dagger', 80] },
     actions: [{ w: 3, id: 'm7_tr_boo' }, { w: 2, id: 'm7_tr_shy', cond: 'notRecent:m7_tr_shy' }, { w: 1, id: 'm7_tr_tongue', cond: 'notRecent:m7_tr_tongue' }, { w: 1, id: 'attack' }],
-    desc: 'まるい白いおばけ。見られるとはずかしがって顔をかくすが、目をはなすと、うしろからおどかしてくる。光がよく効く。',
+    desc: '丸い白いおばけ。見られるとはずかしがって顔を隠すが、目をはなすと、後ろからおどかしてくる。光がよく効く。',
   },
   // 水のようま: 神殿の 水に ひそむ ようま（アニメの 敵の 手下。水の精の 絵の 色がえ）。人の 元気を すいとる
   water_youma: {
@@ -104,7 +104,7 @@ export const MONSTERS_C7 = {
     race: 'spirit', size: 'm', flying: true, hit: 'claw', region: 6, art: 'water_spirit', artScale: 1.08, tint: { hueTo: 172, sat: 0.85, light: 0.7 },
     resist: { bolt: 1.3, light: 1.2, dark: 0.7, poison: 0.3, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['c7_kingdom_staff', 80] },
     actions: [{ w: 3, id: 'm7_wy_lash' }, { w: 2, id: 'm7_wy_drain', cond: 'notRecent:m7_wy_drain' }, { w: 1, id: 'm7_wy_mist', cond: 'notRecent:m7_wy_mist' }, { w: 1, id: 'attack' }],
-    desc: '神殿の水にひそむ、ようま。水のムチで打ち、人の元気をすいとる。雷がよく効く。',
+    desc: '神殿の水にひそむ、ようま。水のムチで打ち、人の元気を吸い取る。雷がよく効く。',
   },
   // のろいだま: 人の いやな 思いが かたまった のろいの かたまり（アニメの 敵の 手下〈じゅれい〉。たましいすいの 絵の 色がえ）。めったに 見ない
   curse_lump: {
@@ -112,7 +112,7 @@ export const MONSTERS_C7 = {
     race: 'undead', size: 'm', flying: true, hit: 'claw', region: 6, art: 'soul_eater', artScale: 1.12, tint: { hueTo: 290, sat: 1.1, light: 1.0 },
     resist: { light: 1.4, dark: 0.2, fire: 1.1, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['c7_kingdom_sword', 80] },
     actions: [{ w: 3, id: 'm7_cl_hands' }, { w: 2, id: 'm7_cl_eye', cond: 'notRecent:m7_cl_eye' }, { w: 2, id: 'm7_cl_storm', cond: 'notRecent:m7_cl_storm' }, { w: 1, id: 'attack' }],
-    desc: '人のいやな思いがかたまった、呪いのかたまり。たくさんの手と目がある。めったに姿を見せない。光がよく効く。',
+    desc: '人のいやな思いが固まった、呪いの塊。たくさんの手と目がある。めったに姿を見せない。光がよく効く。',
   },
 
   // ── Step 1 の さいご: 水門の ウツボきょうだい（中ボス。Lv70。2ひきで 1組）──
@@ -126,7 +126,7 @@ export const MONSTERS_C7 = {
     c7: { kind: 'twin', twin: { partner: C7_GATE_B, call: 4, callHp: 0.4, rage: 1.1, rageMax: 2, sync: 6, swirl: { mult: 1.0, ignoreDef: 0.35 } } },
     actions: [{ w: 3, id: 'm7g_bite' }, { w: 2, id: 'm7g_tail', cond: 'notRecent:m7g_tail' }, { w: 1, id: 'm7g_spark', cond: 'notRecent:m7g_spark' }, { w: 1, id: 'attack' }],
     phases: [{ hpBelow: 0.3, msg: ['ザブン「ドブン！負けるなよ…！」', 'ザブンの目が、ぎらりと光った！'], buff: { atk: 1.08 } }],
-    desc: '水門を守る、ウツボの兄弟の兄。かたほうがたおれても、もうかたほうが、すぐによびもどしてしまう。2ひきがそろうと、ぐるぐる回って、大渦潮をおこす。',
+    desc: '水門を守る、ウツボの兄弟の兄。かたほうが倒れても、もうかたほうが、すぐによびもどしてしまう。2ひきがそろうと、ぐるぐる回って、大渦潮を起こす。',
   },
   // 弟の 経験値・お金・落とす物は 兄に まとめる（2ひきで 1組。たおした ときの 数は 兄）
   [C7_GATE_B]: {
@@ -136,7 +136,7 @@ export const MONSTERS_C7 = {
     c7: { kind: 'twin', twin: { partner: C7_GATE, call: 4, callHp: 0.4, rage: 1.1, rageMax: 2, sync: 6, swirl: { mult: 1.0, ignoreDef: 0.35 } } },
     actions: [{ w: 3, id: 'm7g_bite' }, { w: 2, id: 'm7g_tail', cond: 'notRecent:m7g_tail' }, { w: 1, id: 'm7g_spark', cond: 'notRecent:m7g_spark' }, { w: 1, id: 'attack' }],
     phases: [{ hpBelow: 0.3, msg: ['ドブン「にいちゃん…まだまだ！」', 'ドブンの目が、ぎらりと光った！'], buff: { atk: 1.08 } }],
-    desc: '水門を守る、ウツボの兄弟の弟。兄とそっくりだが、しっぽの色が青い。2ひきは、いっしょにたおさないと、おたがいをよびもどす。',
+    desc: '水門を守る、ウツボの兄弟の弟。兄とそっくりだが、しっぽの色が青い。2ひきは、一緒に倒さないと、おたがいをよびもどす。',
   },
 
   // ── Step 2 の さいご: うずの魔女オクタリア（神殿の ボス。Lv72。2だん）──
@@ -161,7 +161,7 @@ export const MONSTERS_C7 = {
       { hpBelow: 0.5, msg: ['オクタリア「…よくも、あたしの神殿で！」', 'オクタリアの体が、ぐんぐん大きくなった！', '（声をうばうのが、はやくなった…！）'], buff: { atk: 1.1 }, addActions: [{ w: 2, id: 'm7t_trident', cond: 'notRecent:m7t_trident' }] },
       { hpBelow: 0.2, msg: ['オクタリアの足が、ぐらりとよろけた…！', '守りが弱くなった！'], debuff: { def: 0.85 } },
     ],
-    desc: 'みどりの水の神殿をのっとった、うずの魔女。人の声をうばって、首の「声の貝」にためこむ。声がたまると大合唱。貝をこわせば、声はもどる。',
+    desc: '緑の水の神殿をのっとった、うずの魔女。人の声をうばって、首の「声の貝」にためこむ。声がたまると大合唱。貝をこわせば、声はもどる。',
   },
 };
 

@@ -47,7 +47,7 @@ export const SHOPS = {
       show: { all: ['c1_treant'] },
       items: ['iron_sword', 'iron_axe', 'iron_spear', 'iron_claw', 'dancer_fan', 'wizard_staff', 'healing_staff', 'thorn_whip', 'metal_bat', 'katana', 'iron_boomerang',
         'deck_brush', 'whisk', 'center_mic', 'chuuni_bokken', 'monkey_wrench'],
-      hello: 'ここは武器屋だ。\n森が元にもどって、鉄の武器がとどくようになったぞ！\nどんな用だい？',
+      hello: 'ここは武器屋だ。\n森が元にもどって、鉄の武器が届くようになったぞ！\nどんな用だい？',
     }],
   },
   armor: {
@@ -156,7 +156,7 @@ export const NPC_SUPPORTS = [
   { id: 'npc_poporo', name: 'ポポロ', job: 'mage', look: { body: 0, hair: 0, hairColor: 5, skin: 0, color: 3 }, tactics: 'balanced', desc: '元気な魔法使いの子ども。メラが大好き。' },
   { id: 'npc_rin', name: 'リン', job: 'monk', look: { body: 1, hair: 3, hairColor: 0, skin: 1, color: 1 }, tactics: 'aggressive', desc: '素早い武闘家。真っ先に飛び込んでいく。' },
   { id: 'npc_tina', name: 'ティナ', job: 'performer', look: { body: 1, hair: 2, hairColor: 6, skin: 0, color: 2 }, tactics: 'balanced', desc: '旅の踊り子。ピオリムでみんなを速くする。' },
-  { id: 'npc_luca', name: 'ルカ', job: 'monk', look: { body: 0, hair: 2, hairColor: 2, skin: 1, color: 5 }, tactics: 'aggressive', desc: 'ホシフル村の幼なじみ。いっしょに旅をしたくてうずうずしている。', unlock: 'c1_clear' },
+  { id: 'npc_luca', name: 'ルカ', job: 'monk', look: { body: 0, hair: 2, hairColor: 2, skin: 1, color: 5 }, tactics: 'aggressive', desc: 'ホシフル村の幼なじみ。一緒に旅をしたくてうずうずしている。', unlock: 'c1_clear' },
 ];
 
 // ものがたりで いっしょに たたかう ゲスト

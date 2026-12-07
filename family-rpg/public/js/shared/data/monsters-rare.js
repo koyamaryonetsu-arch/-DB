@@ -45,7 +45,7 @@ export const MONSTERS_RARE = {
     resist: { bolt: 0.2, wind: 0.8, ice: 1.3, paralyze: 0.3 },
     drops: { common: ['herb', 6], rare: ['seed_agi', 96] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_thunder_fang' }, { w: 1, id: 'm_thunder' }, { w: 1, id: 'm_pounce' }],
-    desc: '稲妻の模様の、白く大きな虎。夜の島にあらわれ、雷のような速さで飛びかかる。',
+    desc: '稲妻の模様の、白く大きな虎。夜の島に現れ、雷のような速さで飛びかかる。',
   },
   great_dragon: {
     name: 'ヴァルドラゴン', lv: 19, hp: 320, mp: 60, str: 70, def: 52, agi: 26, mag: 44, exp: 190, gold: 150,
@@ -56,7 +56,7 @@ export const MONSTERS_RARE = {
       { w: 3, id: 'attack' }, { w: 2, id: 'm_blaze' }, { w: 1, id: 'm_dragon_claw' },
       { w: 1, id: 'm_dragon_roar', cond: 'notRecent:m_dragon_roar' },
     ],
-    desc: '空にとどくほど大きな、ひすい色の竜。固いうろこはどんな剣も通さず、はく炎は全てを焼きつくす。',
+    desc: '空に届くほど大きな、ひすい色の竜。固いうろこはどんな剣も通さず、はく炎は全てを焼きつくす。',
   },
 };
 
@@ -103,8 +103,8 @@ export const FRIENDS_RARE = {
 export const RARE_ABILITIES = {
   m_bounce_slash: {
     name: 'ぷるりん斬り', kana: 'ぷるりんぎり', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45 }, cast: '{a}はぷるりんといっしょにはずんで、いきおいよく切りかかった！', anim: 'slash_fast',
-    desc: 'ぷるりんの力ではずんで、いきおいよく切りつける。',
+    effect: { type: 'phys', mult: 1.45 }, cast: '{a}はぷるりんと一緒にはずんで、勢いよく切りかかった！', anim: 'slash_fast',
+    desc: 'ぷるりんの力ではずんで、勢いよく切りつける。',
   },
   m_jelly_spin: {
     name: 'ぷるりん大回転', kana: 'ぷるりんだいかいてん', kind: 'monster', mp: 6, target: 'enemies',
@@ -113,7 +113,7 @@ export const RARE_ABILITIES = {
   },
   m_twin_slash: {
     name: '二段斬り', kana: 'にだんぎり', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 0.8, hits: 2 }, cast: '{a}のからくりのうでがうなった！二段斬り！', anim: 'cross_slash',
+    effect: { type: 'phys', mult: 0.8, hits: 2 }, cast: '{a}のからくりの腕がうなった！二段斬り！', anim: 'cross_slash',
     desc: '目にも止まらぬ速さで、2回続けて切りつける。',
   },
   m_clock_beam: {

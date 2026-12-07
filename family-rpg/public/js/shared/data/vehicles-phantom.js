@@ -9,7 +9,7 @@
 // ・絵は client/render/vehicle-phantom.js（addPhantomVehicleArt。4方向・3コマ・2D と 2.5D は 同じ 絵）
 export const PHANTOM_VEHICLES = {
   sky_galleon: { name: '空飛ぶ王の海賊船', price: 28000, jobs: ['pirate_king'], phantom: true, desc: '雲の海を走る、王様の海賊船。大きなほに、風をいっぱいうけて進む。' },
-  thunder_dragon: { name: '雷をまとう金の竜', price: 30000, jobs: ['super_hero'], phantom: true, desc: '金色にかがやく竜。体のまわりに、稲妻がパチパチ走る。' },
+  thunder_dragon: { name: '雷をまとう金の竜', price: 30000, jobs: ['super_hero'], phantom: true, desc: '金色にかがやく竜。体の周りに、稲妻がパチパチ走る。' },
   sun_toad: { name: '日輪の大ガマ', price: 26000, jobs: ['sun_hokage'], phantom: true, desc: '背中に日輪をせおった、大きなガマ。ぴょーんとはねて進む。' },
   hover_pod: { name: '自動運転ホバーポッド', price: 24000, jobs: ['facility_ai'], phantom: true, desc: '行き先を言うだけで、勝手に進むポッド。足元から風が出る。' },
   detective_blimp: { name: '探偵の飛行船', price: 25000, jobs: ['detective_king'], phantom: true, desc: 'サーチライトで、なぞを照らす小さな飛行船。' },

@@ -123,7 +123,7 @@ export function boardJobChange(world, c, jobId, first) {
 export function hiraHowText(id, who = null) {
   const h = HIRAMEKI[id], a = ABILITIES[id];
   if (!h || !a) return '';
-  const uses = Object.entries(h.from).map(([k, n]) => `${k === '@atk' ? 'ふつうの攻撃' : `「${abilityLabel(k, who)}」`}を${n}回`).join('、');
+  const uses = Object.entries(h.from).map(([k, n]) => `${k === '@atk' ? '普通の攻撃' : `「${abilityLabel(k, who)}」`}を${n}回`).join('、');
   let where = '';
   if (a.kind === 'combo') where = `掛け合わせ技。${comboJobNames(id, who).join('・')}（その先の超級職も）で、`;
   else if (a.job && JOBS[a.job]) where = `${jobLabel(a.job, who)}（そこから進んだ職業も）で、`;
@@ -150,7 +150,7 @@ export function boardHirameki(world, c, ids) {
 export function dualHowText(id, who = null) {
   const t = DUAL_TECHS[id];
   if (!t) return '';
-  return `${dualSize(id)}人でいっしょに出す合体技。\n${dualNeedLabel(id)}：${dualNeedText(id, false, who)}\n出せるかは、今ついている職業で決まる。戦いで自分のゲージがたまった時に「合体技」から選ぶ。`;
+  return `${dualSize(id)}人で一緒に出す合体技。\n${dualNeedLabel(id)}：${dualNeedText(id, false, who)}\n出せるかは、今ついている職業で決まる。戦いで自分のゲージがたまった時に「合体技」から選ぶ。`;
 }
 
 // chars: その 合体技を はじめて 使った 家族の キャラ（1回の 合体技で 1こに まとめる）
@@ -210,7 +210,7 @@ export function boardRows(list, opened, me) {
     return {
       id: e.id, kind: e.kind, tag: BOARD_KINDS[e.kind] || 'お知らせ', title: e.title, at: e.at,
       mine: e.charId === me?.id, unread: e.charId !== me?.id && e.at > seen,
-      open, detail: open ? e.detail || 'くわしいことは書いていない。' : null,
+      open, detail: open ? e.detail || '詳しいことは書いていない。' : null,
     };
   });
 }

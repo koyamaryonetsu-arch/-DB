@@ -20,12 +20,12 @@ export const JOB_ABILITIES = {
   js_gag: {
     name: 'ギャグ', kana: 'ぎゃぐ', kind: 'skill', job: 'jester', mp: 3, target: 'group',
     effect: { type: 'atbSet', sub: 45, chance: 0.55, msg: '{t}は笑いころげている！', failMsg: '{t}には、うけなかった…' },
-    desc: 'とっておきのギャグ。同じ種類の敵が笑いころげて、行動がおくれる（ボスには効きにくい）。', cast: '{a}はとっておきのギャグを言った！', anim: 'laugh',
+    desc: 'とっておきのギャグ。同じ種類の敵が笑いころげて、行動が遅れる（ボスには効きにくい）。', cast: '{a}はとっておきのギャグを言った！', anim: 'laugh',
   },
   js_lucky: {
     name: '運だめし', kana: 'うんだめし', kind: 'skill', job: 'jester', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 3.0, acc: 0.5, critBonus: 0.15 },
-    desc: '一か八かの大ぶり。当たればとても大きいが、半分は外れる。', cast: '{a}は運にまかせて飛びかかった！', anim: 'slash_heavy',
+    desc: '一か八かの大ぶり。当たればとても大きいが、半分は外れる。', cast: '{a}は運に任せて飛びかかった！', anim: 'slash_heavy',
   },
   js_neru: {
     name: 'ねる', kana: 'ねる', kind: 'skill', job: 'jester', mp: 0, target: 'self',
@@ -123,7 +123,7 @@ export const JOB_ABILITIES = {
   sm_teiji: {
     name: '定時ダッシュ', kana: 'ていじだっしゅ', kind: 'skill', job: 'salaryman', mp: 3, target: 'self',
     effect: { type: 'escape' },
-    desc: '定時になった！かならず戦いから逃げられる（逃げられない戦いはだめ）。', cast: '「お先に失礼します！」{a}は定時ダッシュをきめた！', anim: 'none',
+    desc: '定時になった！必ず戦いから逃げられる（逃げられない戦いはだめ）。', cast: '「お先に失礼します！」{a}は定時ダッシュを決めた！', anim: 'none',
   },
   sm_present: {
     name: 'プレゼン', kana: 'ぷれぜん', kind: 'skill', job: 'salaryman', mp: 6, target: 'enemies',
@@ -160,7 +160,7 @@ export const JOB_ABILITIES = {
   id_wink: {
     name: 'ウインク', kana: 'ういんく', kind: 'skill', job: 'idol', mp: 2, target: 'enemy',
     effect: { type: 'atbSet', sub: 55, chance: 0.6, msg: '{t}はドキッとして動けなくなった！', failMsg: '{t}には、効かなかった…' },
-    desc: 'ドキッとさせて、敵1体の行動をおくらせる（ボスには効きにくい）。', cast: '{a}はパチッとウインクした！', anim: 'hearts',
+    desc: 'ドキッとさせて、敵1体の行動を遅らせる（ボスには効きにくい）。', cast: '{a}はパチッとウインクした！', anim: 'hearts',
   },
   id_hightouch: {
     name: 'ハイタッチ会', kana: 'はいたっちかい', kind: 'skill', job: 'idol', mp: 6, target: 'allies', field: true,
@@ -180,12 +180,12 @@ export const JOB_ABILITIES = {
   id_encore: {
     name: 'もう1曲', kana: 'もういっきょく', kind: 'skill', job: 'idol', mp: 8, target: 'allies',
     effect: { type: 'atbSet', add: 30, msg: '{t}はすぐに動けそうだ！' },
-    desc: 'アンコールにこたえて、もう1曲！仲間全員の行動ゲージを少しためる。', cast: '「アンコール！アンコール！」{a}はもう1曲歌った！', anim: 'dance',
+    desc: 'アンコールに応えて、もう1曲！仲間全員の行動ゲージを少しためる。', cast: '「アンコール！アンコール！」{a}はもう1曲歌った！', anim: 'dance',
   },
   id_kami: {
     name: '神対応', kana: 'かみたいおう', kind: 'skill', job: 'idol', mp: 10, target: 'ally', field: true,
     effect: { type: 'heal', base: [100, 125], thr: 40 },
-    desc: 'やさしさ100点満点。仲間1人のHPを大きく回復する。', cast: '{a}の神対応！{t}は感動した！', anim: 'heal2',
+    desc: '優しさ100点満点。仲間1人のHPを大きく回復する。', cast: '{a}の神対応！{t}は感動した！', anim: 'heal2',
   },
   id_senkyo: {
     name: '総選挙', kana: 'そうせんきょ', kind: 'skill', job: 'idol', mp: 16, target: 'self',
@@ -202,7 +202,7 @@ export const JOB_ABILITIES = {
   },
   id_s_star: {
     name: '1位：スターライト', kana: 'すたーらいと', kind: 'skill', mp: 0, target: 'enemies', hidden: true,
-    effect: { type: 'magic', element: 'light', base: [70, 95], thr: 30 }, desc: '', cast: '1位は「スターライト」！光のシャワーがふりそそいだ！', anim: 'meteor',
+    effect: { type: 'magic', element: 'light', base: [70, 95], thr: 30 }, desc: '', cast: '1位は「スターライト」！光のシャワーが降り注いだ！', anim: 'meteor',
   },
 
   // ───────────── 鉄道員 ─────────────
@@ -229,7 +229,7 @@ export const JOB_ABILITIES = {
   rw_brake: {
     name: '非常ブレーキ', kana: 'ひじょうぶれーき', kind: 'skill', job: 'railman', mp: 5, target: 'group',
     effect: { type: 'atbSet', sub: 50, chance: 0.55, msg: '{t}は急に止まった！', failMsg: '{t}は止まらなかった！' },
-    desc: 'キキーッ！同じ種類の敵の行動ゲージをへらす（ボスには効きにくい）。', cast: 'キキーッ！{a}は非常ブレーキをかけた！', anim: 'quake',
+    desc: 'キキーッ！同じ種類の敵の行動ゲージを減らす（ボスには効きにくい）。', cast: 'キキーッ！{a}は非常ブレーキをかけた！', anim: 'quake',
   },
   rw_teikoku: {
     name: '定刻運転', kana: 'ていこくうんてん', kind: 'skill', job: 'railman', mp: 3, target: 'enemy',
@@ -290,8 +290,8 @@ export const JOB_ABILITIES = {
   },
   bb_keien: {
     name: '敬遠', kana: 'けいえん', kind: 'skill', job: 'ballplayer', mp: 3, target: 'enemy',
-    effect: { type: 'atbSet', value: 0, chance: 0.65, msg: '{t}は勝負をさけられた！', failMsg: '{t}は、勝負にのってこなかった！' },
-    desc: '勝負をさける。敵1体の行動ゲージを0にもどす（ボスには効きにくく、もどすのも半分だけ）。', cast: '{a}は{t}を敬遠した！', anim: 'none',
+    effect: { type: 'atbSet', value: 0, chance: 0.65, msg: '{t}は勝負を避けられた！', failMsg: '{t}は、勝負にのってこなかった！' },
+    desc: '勝負を避ける。敵1体の行動ゲージを0にもどす（ボスには効きにくく、もどすのも半分だけ）。', cast: '{a}は{t}を敬遠した！', anim: 'none',
   },
   bb_sayonara: {
     name: 'サヨナラ打', kana: 'さよならだ', kind: 'skill', job: 'ballplayer', mp: 12, target: 'enemies', weapon: 'bat',
@@ -303,12 +303,12 @@ export const JOB_ABILITIES = {
   sa_iai: {
     name: '居合斬り', kana: 'いあいぎり', kind: 'skill', job: 'samurai', mp: 3, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 1.5, critBonus: 0.35 },
-    desc: '目にもとまらぬ一太刀。会心の一撃がとても出やすい。', cast: '{a}の居合斬り！', anim: 'slash_fast', sword: true,
+    desc: '目にも止まらぬ一太刀。会心の一撃がとても出やすい。', cast: '{a}の居合斬り！', anim: 'slash_fast', sword: true,
   },
   sa_mineuchi: {
     name: '峰打ち', kana: 'みねうち', kind: 'skill', job: 'samurai', mp: 2, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 1.6, nonLethal: true },
-    desc: '刀のみねで打つ。強いが、敵をたおさずにHPを1のこす。', cast: '{a}の峰打ち！', anim: 'slash_heavy', sword: true,
+    desc: '刀のみねで打つ。強いが、敵を倒さずにHPを1残す。', cast: '{a}の峰打ち！', anim: 'slash_heavy', sword: true,
   },
   sa_tsubame: {
     name: '燕返し', kana: 'つばめがえし', kind: 'skill', job: 'samurai', mp: 6, target: 'enemy', weapon: 'blade',
@@ -330,7 +330,7 @@ export const JOB_ABILITIES = {
   bc_kaigi: {
     name: '会議招集', kana: 'かいぎしょうしゅう', kind: 'skill', job: 'bucho', mp: 6, target: 'enemies',
     effect: { type: 'status', status: 'sleep', chance: 0.6, turns: [1, 3] },
-    desc: 'とても長い会議をひらく。敵全体がねむくなる。', cast: '{a}は会議を招集した！「ではまず前回のふりかえりから…」', anim: 'sleep',
+    desc: 'とても長い会議を開く。敵全体がねむくなる。', cast: '{a}は会議を招集した！「ではまず前回のふりかえりから…」', anim: 'sleep',
   },
   bc_kessai: {
     name: '決さい', kana: 'けっさい', kind: 'skill', job: 'bucho', mp: 7, target: 'allies',
@@ -367,7 +367,7 @@ export const JOB_ABILITIES = {
   ml_challenge: {
     name: 'チャレンジ', kana: 'ちゃれんじ', kind: 'skill', job: 'major_leaguer', mp: 10, target: 'deadAlly',
     effect: { type: 'revive', hpRatio: 0.5 },
-    desc: 'ビデオ判定をもとめる。判定がくつがえって、仲間1人が生き返る。', cast: '{a}はチャレンジをもとめた！判定がくつがえった！', anim: 'revive',
+    desc: 'ビデオ判定を求める。判定がくつがえって、仲間1人が生き返る。', cast: '{a}はチャレンジを求めた！判定がくつがえった！', anim: 'revive',
   },
   ml_grandslam: {
     name: 'グランドスラム', kana: 'ぐらんどすらむ', kind: 'skill', job: 'major_leaguer', mp: 12, target: 'enemies', weapon: 'bat',
@@ -394,7 +394,7 @@ export const JOB_ABILITIES = {
   swm_ankoku: {
     name: '暗黒剣・命吸い', kana: 'あんこくけん・いのちすい', kind: 'skill', job: 'sword_master', mp: 8, target: 'enemy', weapon: 'blade',
     effect: { type: 'drainHp', mult: 2.0 },
-    desc: '闇の剣で斬り、あたえたダメージの半分だけ自分のHPを回復する。', cast: '{a}の暗黒剣・命吸い！', anim: 'dark_slash', sword: true,
+    desc: '闇の剣で斬り、与えたダメージの半分だけ自分のHPを回復する。', cast: '{a}の暗黒剣・命吸い！', anim: 'dark_slash', sword: true,
   },
   swm_raijin: {
     name: '雷神一閃', kana: 'らいじんいっせん', kind: 'skill', job: 'sword_master', mp: 12, target: 'enemies', weapon: 'blade',
@@ -416,7 +416,7 @@ export const JOB_ABILITIES = {
   sg_kagemusha: {
     name: '影武者', kana: 'かげむしゃ', kind: 'skill', job: 'shogun', mp: 6, target: 'self',
     effect: { type: 'buff', stat: 'eva', add: 0.45, dur: 25 },
-    desc: 'そっくりの影武者があらわれる。しばらく攻撃をとてもかわしやすくなる。', cast: '{a}の影武者があらわれた！どっちが本物？', anim: 'buff',
+    desc: 'そっくりの影武者が現れる。しばらく攻撃をとてもかわしやすくなる。', cast: '{a}の影武者が現れた！どっちが本物？', anim: 'buff',
   },
   sg_oniwaban: {
     name: 'お庭番', kana: 'おにわばん', kind: 'skill', job: 'shogun', mp: 8, target: 'enemies',
@@ -431,7 +431,7 @@ export const JOB_ABILITIES = {
   sg_tenka: {
     name: '天下一の太刀', kana: 'てんかいちのたち', kind: 'skill', job: 'shogun', mp: 18, target: 'enemies', weapon: 'blade',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.5 }, { type: 'phys', mult: 0.35, hits: 4, random: true }] },
-    desc: '天下をおさめる者の一太刀。敵全体に大ダメージ。さらに、敵にランダムで4回、追いうちをかける。', cast: '{a}の天下一の太刀！', anim: 'gigabreak', sword: true,
+    desc: '天下をおさめる者の一太刀。敵全体に大ダメージ。さらに、敵にランダムで4回、追い打ちをかける。', cast: '{a}の天下一の太刀！', anim: 'gigabreak', sword: true,
   },
 
   // ───────────── 社長 ─────────────
@@ -452,7 +452,7 @@ export const JOB_ABILITIES = {
   },
   sh_baishu: {
     name: '大型買収', kana: 'おおがたばいしゅう', kind: 'skill', job: 'shacho', mp: 16, target: 'enemies',
-    effect: { type: 'banish', chance: 0.5, gold: 3, msg: '{t}は会社ごと買い取られた！', failMsg: '{t}は買収にこたえなかった！' },
+    effect: { type: 'banish', chance: 0.5, gold: 3, msg: '{t}は会社ごと買い取られた！', failMsg: '{t}は買収に応えなかった！' },
     desc: '敵を会社ごと買い取って、戦いからおいだす。おいだした敵のお金の3倍が手に入る（経験値はもらえない）。ボスには効かない。', cast: '{a}の大型買収！', anim: 'coins',
   },
   sh_topdown: {
@@ -480,12 +480,12 @@ export const JOB_ABILITIES = {
   nt_mvp: {
     name: '満票MVP', kana: 'まんぴょうえむぶいぴー', kind: 'skill', job: 'nitoryu', mp: 14, target: 'allies',
     effect: { type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.3, dur: 45 },
-    desc: 'みんなが1位に選ぶ。仲間全員の攻撃力・守備力・素早さが上がる。', cast: '{a}が満票でMVPにえらばれた！みんなの力がわいてくる！', anim: 'warcry',
+    desc: 'みんなが1位に選ぶ。仲間全員の攻撃力・守備力・素早さが上がる。', cast: '{a}が満票でMVPに選ばれた！みんなの力がわいてくる！', anim: 'warcry',
   },
   nt_real: {
     name: 'リアル二刀流', kana: 'りあるにとうりゅう', kind: 'skill', job: 'nitoryu', mp: 20, target: 'enemies',
     effect: { type: 'phys', mult: 2.2, atbAfter: 100 },
-    desc: '世界一の投げと打ち。敵全体に大ダメージをあたえ、すぐにもう一度動ける。', cast: '{a}のリアル二刀流！', anim: 'bat_swing',
+    desc: '世界一の投げと打ち。敵全体に大ダメージを与え、すぐにもう一度動ける。', cast: '{a}のリアル二刀流！', anim: 'bat_swing',
   },
 
   // ───────────── 海賊（ふやした 技） ─────────────

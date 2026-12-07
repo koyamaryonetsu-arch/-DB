@@ -62,7 +62,7 @@ test('第48回 G6: 大地のやりは 陣なし（両手 パン！）、ほか�
   for (const a of ['ax_ishi_toge', 'ax_ishi_hashira', 'ax_toge_mori', 'ax_rensei_daibakuhatsu']) assert.ok(collect(a).release.some((p) => p.kind === 'g6Circ'), `${a} は 陣`);
 });
 
-test('第48回 G6: 錬成の なかまは とげが ふえて 大きく なる', () => {
+test('第48回 G6: 錬成の なかまは とげが 増えて 大きく なる', () => {
   const sp = (a) => collect(a).release.filter((p) => p.kind === 'g6Spike');
   const toge = sp('ax_ishi_toge'), hashira = sp('ax_ishi_hashira'), mori = sp('ax_toge_mori'), yari = sp('ax_daichi_yari');
   assert.equal(toge.length, 3, '石のとげは 3本');
@@ -71,7 +71,7 @@ test('第48回 G6: 錬成の なかまは とげが ふえて 大きく なる',
   assert.ok(Math.max(...yari.map((p) => p.h)) > Math.max(...mori.map((p) => p.h)), '大地のやりは 一番 高い');
 });
 
-test('第48回 G6: 真実はいつもひとつは 黒い かげ（目が 白い）が 光で くだける', () => {
+test('第48回 G6: 真実はいつも一つは 黒い かげ（目が 白い）が 光で くだける', () => {
   const { release } = collect('ax_shinjitsu_hitotsu', THREE, { ability: 'meitantei_sig' });
   assert.equal(sprs(release, 'culprit').length, 3);
   assert.ok(release.some((p) => p.kind === 'axBolt'), 'ピキーン（白い 稲妻）');
@@ -82,7 +82,7 @@ test('第48回 G6: 呪文の 色（ステューピファイ＝赤・エクスペ
   assert.equal(beam('ax_stupefy', 'wizard_student_sig').color, '#ff2a2a');
   assert.equal(beam('ax_expelliarmus', 'hy_buki').color, '#ff4a1a');
   const ex = collect('ax_expelliarmus', ONE, { ability: 'hy_buki' }).release;
-  assert.ok(sprs(ex, 'wand').some((p) => p.x1 !== undefined && Math.abs(p.spin) > 10), 'はじかれた 杖が くるくる とぶ');
+  assert.ok(sprs(ex, 'wand').some((p) => p.x1 !== undefined && Math.abs(p.spin) > 10), 'はじかれた 杖が くるくる 飛ぶ');
   assert.ok(sprs(collect('ax_lumos').release, 'cross').length >= 1, 'ルーモスは 光の 十字');
 });
 

@@ -98,7 +98,7 @@ function openAct() {
 }
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束: マップ 5まい・タイル 447〜・宝箱の id・一本の 線・決まった 戦い・台本・やり直しの 行き先・字の きまり', () => {
+test('名前の 約束: マップ 5まい・タイル 447〜・宝箱の id・一本の 線・決まった 戦い・台本・やり直しの 行き先・字の 決まり', () => {
   assert.deepEqual(CH9C_MAPS, ['c9c_river', 'c9c_p1', 'c9c_p2', 'c9c_p3', 'c9c_p4']);
   for (const id of C9C_MAP_IDS) {
     const m = MAPS[id];
@@ -109,7 +109,7 @@ test('名前の 約束: マップ 5まい・タイル 447〜・宝箱の id・�
   assert.deepEqual([MAPS.c9c_river.w, MAPS.c9c_river.h], [RIVER_W, RIVER_H]);
   assert.deepEqual([RIVER_W, RIVER_H], [90, 36]);
   assert.deepEqual(C9C_PYR_MAPS.map((id) => [MAPS[id].w, MAPS[id].h]), [[17, 17], [23, 23], [27, 27], [31, 27]]);
-  for (const id of C9C_PYR_MAPS) assert.ok(MAPS[id].noEscape && !MAPS[id].pyramid, `${id}: 糸と 羽は 使えない・呪いの 宝の きまりは ない`);
+  for (const id of C9C_PYR_MAPS) assert.ok(MAPS[id].noEscape && !MAPS[id].pyramid, `${id}: 糸と 羽は 使えない・呪いの 宝の 決まりは ない`);
   // タイル（447 から。かさならない・470 まで）
   const ids = Object.entries(T).filter(([k]) => k.startsWith('C9C_')).map(([, v]) => v).sort((a, b) => a - b);
   assert.equal(ids[0], C9C_TILE_FIRST);
@@ -141,7 +141,7 @@ test('名前の 約束: マップ 5まい・タイル 447〜・宝箱の id・�
     for (const a of [...MAPS[id].actions, ...MAPS[id].triggers, ...MAPS[id].npcs]) if (/^c9c_/.test(a.script)) assert.ok(SCRIPTS[a.script], `${id} ${a.script}`);
   }
   for (const id of CH9C_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id), id);
-  for (const id of ['c9c_btn_star', 'c9c_tablet', 'c9c_fount', 'c9c_keeper']) assert.ok(SCRIPTS[id] && !STORY_SCRIPTS.has(id), `${id} は ひとりでも`);
+  for (const id of ['c9c_btn_star', 'c9c_tablet', 'c9c_fount', 'c9c_keeper']) assert.ok(SCRIPTS[id] && !STORY_SCRIPTS.has(id), `${id} は 一人でも`);
   // 魔物の 出る 表（B班の 名前）
   assert.deepEqual(C9C_TABLE, { river: 't9c_river', pyr: 't9c_pyr', pyr2: 't9c_pyr2' });
   assert.ok(MAPS.c9c_river.spawnCounts.t9c_river > 0 && MAPS.c9c_p1.spawnCounts.t9c_pyr > 0 && MAPS.c9c_p3.spawnCounts.t9c_pyr2 > 0);
@@ -166,13 +166,13 @@ test('名前の 約束: マップ 5まい・タイル 447〜・宝箱の id・�
 });
 
 // ───────────── 幕が 閉じて いる 間・第4章の ピラミッド ─────────────
-test('幕を 開けた（PART3_ACT3_OPEN）: 第2幕 クリアの 目標・前の 文の なおし・船着き場の 番人（閉じた 形も のこる）・第4章の ピラミッドの 地下・窪地', () => {
+test('幕を 開けた（PART3_ACT3_OPEN）: 第2幕 クリアの 目標・前の 文の なおし・船着き場の 番人（閉じた 形も 残る）・第4章の ピラミッドの 地下・窪地', () => {
   assert.equal(PART3_ACT3_OPEN, true);
   assert.equal(act2ClearObjective(false), C9B_OBJ.act2);
   assert.equal(act2ClearObjective(true), C9C_OBJ.start);
   assert.equal(ACT2_END_OLD, '第3部　第1章　第3幕へ（続きはアップデートで！）');
   const a2 = flagsOf(...UPTO('c9_act2'));
-  assert.equal(objectiveFromFlags({ flags: a2 }), C9C_OBJ.start, '第2幕 クリアの 目標は 第3幕の はじまり');
+  assert.equal(objectiveFromFlags({ flags: a2 }), C9C_OBJ.start, '第2幕 クリアの 目標は 第3幕の 始まり');
   const old = { flags: a2, objective: ACT2_END_OLD };
   repairObjective(old);
   assert.equal(old.objective, C9C_OBJ.start, '前の 文は なおる');
@@ -250,7 +250,7 @@ test('川下り: 流れに 乗って 川の 終わりへ・かじを 切る 所 
 });
 
 // ───────────── さかさの 台と ふきぬけ（ぜんぶの マス）─────────────
-test('さかさの 台と ふきぬけ: どの マスでも どちらの 向きでも 台か ふきぬけに 行ける・2階は 番人に 勝つまで 上へ 行けない・4階の ボタン', () => {
+test('逆さの 台と ふきぬけ: どの マスでも どちらの 向きでも 台か ふきぬけに 行ける・2階は 番人に 勝つまで 上へ 行けない・4階の ボタン', () => {
   for (const riddle of [false, true]) {
     const has = (f) => riddle && f === C9C.riddle;
     for (const id of C9C_PYR_MAPS.slice(0, 3)) {
@@ -263,7 +263,7 @@ test('さかさの 台と ふきぬけ: どの マスでも どちらの 向き�
         assert.ok(r.shafts.length || r.pads.length || r.pits.length, `${id} ${x},${y} ${f ? 'さかさ' : 'ふつう'}: 台か ふきぬけへ 行ける`);
         n++;
       }
-      assert.ok(n > 40, `${id} しらべた マス ${n}`);
+      assert.ok(n > 40, `${id} 調べた マス ${n}`);
       // 着いた 所から 上の 階へ 行ける（2階は 番人に 勝った あと）
       const P = PYR_C_POS[id];
       const st = P.up || P.enter;
@@ -283,11 +283,11 @@ test('さかさの 台と ふきぬけ: どの マスでも どちらの 向き�
   const p2 = MAPS.c9c_p2;
   const rd = PYR_C_POS.c9c_p2.riddle;
   const reach0 = flipReach(p2, PYR_C_POS.c9c_p2.up, false, () => false, isBlocked, effectiveTile);
-  assert.ok(reach0.stops.some(([x, y]) => x >= rd.x && y >= rd.y && x < rd.x + rd.w && y < rd.y + rd.h), '番人の へやに 行ける');
+  assert.ok(reach0.stops.some(([x, y]) => x >= rd.x && y >= rd.y && x < rd.x + rd.w && y < rd.y + rd.h), '番人の 部屋に 行ける');
   // ゆかの あな（ふつうは 通れない・さかさは 天じょう）・ぶら下がる 石（ふつうは 下を 通れる・さかさは かべ）
   assert.ok(isBlocked(p2, 11, 4, () => false) && !isBlocked(p2, 11, 4, (f) => f === FLIP_FLAG));
   assert.ok(!isBlocked(p2, 7, 15, () => false) && isBlocked(p2, 7, 15, (f) => f === FLIP_FLAG));
-  assert.equal(effectiveTile(p2, 11, 9, (f) => f === FLIP_FLAG), T.C9C_FENCE, 'さかさの 人には さく');
+  assert.equal(effectiveTile(p2, 11, 9, (f) => f === FLIP_FLAG), T.C9C_FENCE, '逆さの 人には さく');
   assert.equal(effectiveTile(p2, 11, 9, (f) => f === FLIP_FLAG || f === C9C.riddle), T.C9C_FLOOR, '番人に 勝つと さくが 開く');
   // 3階: 流れる 砂は さかさの 時 逆に 流れる
   const p3 = MAPS.c9c_p3;
@@ -305,7 +305,7 @@ test('さかさの 台と ふきぬけ: どの マスでも どちらの 向き�
 });
 
 // ───────────── サーバー: 向きは 人ごと・台・ふきぬけ・宝箱 ─────────────
-test('サーバー: 台で 向きが かわる（人ごと）・ふきぬけで 上へ 下へ・1階から 岸へ・天井の 宝箱・家族の 向き（snap）', async () => {
+test('サーバー: 台で 向きが 変わる（人ごと）・ふきぬけで 上へ 下へ・1階から 岸へ・天井の 宝箱・家族の 向き（snap）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9201), rateLimit: false });
   const { bot } = await act2Player(world, 'ソラ', 'c9_river');
   const { bot: b2 } = await act2Player(world, 'ミナ', 'c9_river');
@@ -314,9 +314,9 @@ test('サーバー: 台で 向きが かわる（人ごと）・ふきぬけで 
   await place(b2, C9C_MAP.p1, 9, 14);
   await go(bot, 2, 8);
   assert.ok(flipped(bot), 'さかさに なった');
-  assert.ok(!flipped(b2), '家族の 向きは かわらない');
+  assert.ok(!flipped(b2), '家族の 向きは 変わらない');
   assert.ok(world.hasFlagFn(bot.s)(FLIP_FLAG) && !world.hasFlagFn(b2.s)(FLIP_FLAG));
-  assert.ok(bot.char.c9cFlip, '画面に 向きが とどく');
+  assert.ok(bot.char.c9cFlip, '画面に 向きが 届く');
   // ふつうの 家族は あなに 入れない・さかさの 人は あなの 上を 歩ける
   const p1 = MAPS.c9c_p1;
   assert.ok(isBlocked(p1, 4, 8, world.hasFlagFn(b2.s)) && !isBlocked(p1, 4, 8, world.hasFlagFn(bot.s)));
@@ -345,10 +345,10 @@ test('サーバー: 台で 向きが かわる（人ごと）・ふきぬけで 
   const floorC = p2.chests.find((c) => c.c9cSide === 'floor' && c.x < 10);
   await place(bot, C9C_MAP.p2, ceil.x - 1, ceil.y);
   await examine(bot, ceil.x, ceil.y);
-  assert.ok(!bot.s.char.chests[ceil.id] && said(bot, '手が、とどかない'));
+  assert.ok(!bot.s.char.chests[ceil.id] && said(bot, '手が、届かない'));
   bot.s.char.c9cFlip = 1;
   await examine(bot, ceil.x, ceil.y);
-  assert.ok(bot.s.char.chests[ceil.id], 'さかさで 取れた');
+  assert.ok(bot.s.char.chests[ceil.id], '逆さで 取れた');
   await place(bot, C9C_MAP.p2, floorC.x + 1, floorC.y);
   bot.s.char.c9cFlip = 1;
   const before = bot.msgs.length;
@@ -362,7 +362,7 @@ test('サーバー: 台で 向きが かわる（人ごと）・ふきぬけで 
 });
 
 // ───────────── 回線が 切れた 時 ─────────────
-test('回線が 切れた 時: 場所と 向きを いっしょに おぼえる・食いちがったら その 階の 最後の 台（なければ 着いた 所）', async () => {
+test('回線が 切れた 時: 場所と 向きを 一緒に 覚える・食いちがったら その 階の 最後の 台（なければ 着いた 所）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9202), rateLimit: false });
   const { bot, c } = await act2Player(world, 'ソラ', 'c9_p2');
   // 2階で さかさの まま 切れた（あなの 上）→ つなぎなおすと 同じ 場所・同じ 向き
@@ -373,7 +373,7 @@ test('回線が 切れた 時: 場所と 向きを いっしょに おぼえる�
   assert.ok(isBlocked(MAPS.c9c_p2, 10, 19, () => false));
   world.leaveWorld(bot.s);
   assert.deepEqual([c.pos.map, Math.floor(c.pos.x), Math.floor(c.pos.y)], [C9C_MAP.p2, 10, 19]);
-  assert.ok(c.c9cFlip, '向きも のこる');
+  assert.ok(c.c9cFlip, '向きも 残る');
   const b2 = new Bot(world, 'ソラ');
   await b2.login();
   b2.send({ t: 'play', id: c.id });
@@ -432,7 +432,7 @@ test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（一人�
   const S = RIVER_POS.shoreScene;
   const path2 = pathTo(m, Math.floor(bot.s.x), Math.floor(bot.s.y), S.x, S.y + 2, () => false);
   for (const [x, y] of path2) await stepOn(bot, x, y, opts);
-  assert.ok(said(bot, '人が、住んでいるのか'), 'さかさの 町の 下');
+  assert.ok(said(bot, '人が、住んでいるのか'), '逆さの 町の 下');
   assert.ok(c.flags[C9C.river] && !c.flags[C9C_SEEN.town]);
   assert.equal(c.objective, C9C_OBJ.river);
   // いかだ乗り場（岸 ⇄ 里）
@@ -465,7 +465,7 @@ test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（一人�
   await go(bot, 12, 2, opts); // 番人の へや
   assert.ok(fought.includes(C9C_BATTLE.riddle), '番人と 戦った');
   assert.ok(c.flags[C9C.riddle]);
-  assert.ok(said(bot, 'さかさの歌が、とびらを開く'));
+  assert.ok(said(bot, '逆さの歌が、とびらを開く'));
   assert.equal(c.objective, C9C_OBJ.riddle);
   await go(bot, 11, 10, opts); // ちか道 → さく → ふきぬけ
   // 6 3階（流れる 砂: 北の へやへ → 台 → 逆の 流れで まん中へ → ふきぬけ）
@@ -473,15 +473,15 @@ test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（一人�
   assert.ok(said(bot, '星の音は、この下よ'), '上から 3人組の 声');
   await go(bot, 13, 9, opts);
   await ride(bot, 13, 8, opts);
-  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [13, 5], '北の へやへ 流された');
+  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [13, 5], '北の 部屋へ 流された');
   await go(bot, 12, 1, opts);
   await examine(bot, 13, 1, opts);
-  assert.ok(said(bot, 'さかさの国では、歌も、さかさに'), 'わらべ歌の 石の 板');
+  assert.ok(said(bot, '逆さの国では、歌も、逆さに'), 'わらべ歌の 石の 板');
   await go(bot, 9, 1, opts);
   assert.ok(flipped(bot));
   await go(bot, 13, 5, opts);
   await ride(bot, 13, 6, opts);
-  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [13, 9], 'さかさの 時は 逆に 流れる');
+  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [13, 9], '逆さの 時は 逆に 流れる');
   await go(bot, 13, 12, opts);
   // 7 4階: まちがえると 3階へ・さかさの じゅんで とびら
   assert.equal(bot.s.map, C9C_MAP.p4);
@@ -505,7 +505,7 @@ test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（一人�
   // 8〜11 音の 間
   await go(bot, 15, 20, opts);
   assert.ok(fought.includes(C9C_BATTLE.trio2), '3人組と 戦った');
-  for (const [f, text] of [[C9C.trio2, 'ア、アルゴルさま'], [C9C.note1, 'のこりの音は、ぼくがもらう']]) {
+  for (const [f, text] of [[C9C.trio2, 'ア、アルゴルさま'], [C9C.note1, '残りの音は、ぼくがもらう']]) {
     assert.ok(c.flags[f], f);
     assert.ok(said(bot, text), text);
   }
@@ -522,7 +522,7 @@ test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（一人�
   await stepOn(bot, 12, E.y + 1, opts);
   assert.ok(c.flags[C9C.act3]);
   assert.ok(said(bot, 'さかさのピラミッド'));
-  assert.equal(c.objective, act3ClearObjective(), '第3幕 クリアの 目標（第4幕が 開いて いれば 第4幕の はじまり）');
+  assert.equal(c.objective, act3ClearObjective(), '第3幕 クリアの 目標（第4幕が 開いて いれば 第4幕の 始まり）');
   assert.ok(!c.flags[C9C_SEEN.p1], '小さな フラグは 消える');
   const C = MAPS.c9a_crater;
   assert.ok(condOk(C.npcById.c9c_ped_mi.show, (f) => !!c.flags[f]) && !condOk(C.npcById.c9c_ped3.show, (f) => !!c.flags[f]), '黄の 台が 光る');
@@ -532,12 +532,12 @@ test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（一人�
 });
 
 // ───────────── 目標と しおり・台本の きまり ─────────────
-test('目標と 行き先・仲間の 一言・すすみぐあい・しおり', async () => {
+test('目標と 行き先・仲間の 一言・進みぐあい・しおり', async () => {
   for (const [f, t] of CH9C_PROGRESS) {
     assert.ok(C9C_LINE.includes(f), f);
     assert.ok(CH9C_OBJECTIVE_TARGETS[t]?.length, `行き先 ${t}`);
     const talk = CH9C_OBJECTIVE_TALK[t];
-    assert.ok(talk && ['self', 'bold', 'kind', 'kid'].every((k) => talk[k]?.length > 8), `ひとこと ${t}`);
+    assert.ok(talk && ['self', 'bold', 'kind', 'kid'].every((k) => talk[k]?.length > 8), `一言 ${t}`);
   }
   assert.ok(CH9C_OBJECTIVE_TARGETS[C9C_OBJ.start] && CH9C_OBJECTIVE_TALK[C9C_OBJ.start]);
   const { CHAPTERS } = await import('../public/js/shared/world/shiori.js').catch(() => ({}));
@@ -546,7 +546,7 @@ test('目標と 行き先・仲間の 一言・すすみぐあい・しおり', 
   void CHAPTERS;
 });
 
-test('台本の きまり: もとの 作品の 名前を 使わない・第1部 第2部の 秘密・カイ・ソリトゥス・少年の わけを 書かない', () => {
+test('台本の 決まり: もとの 作品の 名前を 使わない・第1部 第2部の 秘密・カイ・ソリトゥス・少年の わけを 書かない', () => {
   const sets = C9C_LINE.map((f) => UPTO(f)).concat([UPTO('c9_act2')]);
   const scripts = openScripts();
   const all = JSON.stringify(sets.flatMap((fs) => Object.values(scripts).map((fn) => { try { return fn(ctx(flagsOf(...fs), { has: () => true })); } catch { return []; } })));
@@ -556,10 +556,10 @@ test('台本の きまり: もとの 作品の 名前を 使わない・第1部 
   assert.ok(!/殺|ころす|死ね|しね/.test(all));
   // 少年は 名前と すがたと ひとことだけ（わけは 書かない）
   assert.ok(!/アルゴル[^"]*(ため|わけ|だから)/.test(all));
-  assert.ok(all.includes('空のにおいがする') && all.includes('のこりの音は、ぼくがもらう'));
+  assert.ok(all.includes('空のにおいがする') && all.includes('残りの音は、ぼくがもらう'));
 });
 
-test('絵: 新しい タイル（2D 16×16・動く・2.5D）・テーマ（ふつう・さかさ）・少年と 番人と 光の 玉と 音の 台・いかだ', async () => {
+test('絵: 新しい タイル（2D 16×16・動く・2.5D）・テーマ（普通・逆さ）・少年と 番人と 光の 玉と 音の 台・いかだ', async () => {
   const { C9A_PAINTERS, C9A_FRAMES, C9A_PROPS, C9A_THEMES, C9A_FLOOR_H, c9aBlockSpec } = await import('../public/js/client/render/tiles-c9a.js');
   const { Painter } = await import('../public/js/client/render/pixel.js');
   const ids = Object.entries(T).filter(([k]) => k.startsWith('C9C_')).map(([, v]) => v);

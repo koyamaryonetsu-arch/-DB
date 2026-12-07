@@ -42,7 +42,7 @@ const give = (bot, id, to, n = 1) => {
   return res(bot);
 };
 
-test('道具を 家族に あげる（数も。あげた 人は へり、もらった 人は ふえる。知らせ）', async () => {
+test('道具を 家族に あげる（数も。あげた 人は へり、もらった 人は 増える。知らせ）', async () => {
   const { bots, chars } = await family();
   const [papa, yui] = chars;
   addItem(papa, 'herb', 5);
@@ -136,7 +136,7 @@ test('相手が いない・自分・へんな 数・持っていない 数は �
   assert.deepEqual(snap(), start);
 });
 
-test('遊んでいない 家族にも あげられる（セーブに のこり、つぎに 入った 時に 知らせ）', async () => {
+test('遊んでいない 家族にも あげられる（セーブに 残り、つぎに 入った 時に 知らせ）', async () => {
   const { world, bots, chars, store } = await family(['パパ', 'ユイ', 'ケン']);
   const [papa, yui] = chars;
   bots[1].send({ t: 'quit' });
@@ -162,11 +162,11 @@ test('遊んでいない 家族にも あげられる（セーブに のこり�
   // ユイが 入ると 知らせ
   bots[1].send({ t: 'play', id: yui.id });
   const enter = bots[1].msgs.filter((m) => m.t === 'enter').pop();
-  assert.ok(enter.tavernNews.some((t) => /パパから薬草が4こ.*とどいていた！/.test(t)), enter.tavernNews.join('|'));
+  assert.ok(enter.tavernNews.some((t) => /パパから薬草が4こ.*届いていた！/.test(t)), enter.tavernNews.join('|'));
   assert.equal(yui.tavernNews, undefined);
 });
 
-test('スマホで 遊んだ ぶんと 合わせても もらった 物は のこる（merge.js）', async () => {
+test('スマホで 遊んだ ぶんと 合わせても もらった 物は 残る（merge.js）', async () => {
   const { bots, chars } = await family();
   const [papa, yui] = chars;
   const base = clone(yui);
@@ -192,7 +192,7 @@ test('一人で遊ぶ（offline）時は あげられない・一覧も 空', as
 
 test('知らせの 文・ゲームの 文字', () => {
   assert.equal(giftNewsText({ item: 'herb', n: 1, from: 'ママ' }, true), 'ママから薬草をもらった！');
-  assert.match(tavernNewsText({ gift: true, item: 'herb', n: 2, from: 'ママ' }), /^ママから薬草が2ことどいていた！/);
+  assert.match(tavernNewsText({ gift: true, item: 'herb', n: 2, from: 'ママ' }), /^ママから薬草が2こ届いていた！/);
   for (const f of ['public/js/shared/world/gift.js', 'public/js/client/ui/gift.js']) {
     const probs = checkFile(new URL(`../${f}`, import.meta.url).pathname);
     assert.deepEqual(probs, [], f);

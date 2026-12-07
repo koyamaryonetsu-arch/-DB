@@ -9,7 +9,7 @@ import { makeRng } from '../public/js/shared/rng.js';
 const EQ = ['weapon', 'armor', 'shield', 'head', 'acc'];
 const MATS = ['iron_shard', 'beast_fang', 'magic_powder', 'silver_shard', 'star_shard'];
 
-test('第64回: 宝の洞窟の ふつうの 宝箱: 装備は 少なく・素材が 出る', () => {
+test('第64回: 宝の洞窟の 普通の 宝箱: 装備は 少なく・素材が 出る', () => {
   for (const lv of [1, 5, 10]) {
     let eq = 0, mat = 0;
     const N = 4000;

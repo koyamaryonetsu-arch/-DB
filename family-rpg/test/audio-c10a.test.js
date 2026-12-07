@@ -104,10 +104,10 @@ test('第94回 F: 6曲（約束の id）が 区切りで 書いて あり、ゲ�
   }
   for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
   assert.equal(_TRACKS.c10_fork.once, true, '2つの 方向の 場面は 繰り返さない');
-  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
+  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が 重ならない');
 });
 
-test('第94回 F: 区切りの 長さ・ひとまわりの 秒・区切りごとに ちがう', () => {
+test('第94回 F: 区切りの 長さ・ひと周りの 秒・区切りごとに ちがう', () => {
   const range = { c10r_road: [60, 90], c10r_run: [50, 70], c10r_boss: [55, 90], c10g_roots: [60, 90], c10g_boss: [55, 90] };
   for (const id of IDS) {
     const c = compileTrack(_TRACKS[id]);
@@ -125,7 +125,7 @@ test('第94回 F: 区切りの 長さ・ひとまわりの 秒・区切りごと
     }
     const [lo, hi] = range[id];
     const sec = loopSec(c);
-    assert.ok(sec >= lo && sec <= hi, `${id}: ひとまわり ${sec.toFixed(1)} 秒`);
+    assert.ok(sec >= lo && sec <= hi, `${id}: 一回り ${sec.toFixed(1)} 秒`);
     const loopNames = c.form.slice(c.loopFrom);
     const sig = (nm) => c.parts.map((p, i) => JSON.stringify(c.segs[nm].parts[i].slice(0, 24))).join('|');
     assert.equal(new Set(loopNames.map(sig)).size, new Set(loopNames).size, `${id}: 区切りが ちがう`);
@@ -304,7 +304,7 @@ test('第94回 F: 画面の lavaStage を 読む・c10r_run の 時だけ 強さ
   assert.equal(boss({ lavaStage: 2 }), 2);
 });
 
-test('第94回 F: ふたつの道しるべは スピカの歌の 1ふしめ → 赤（炎の山の 頭）と 緑（森の 頭）→ 高い ミで おわる', () => {
+test('第94回 F: 二つの道しるべは スピカの歌の 1ふしめ → 赤（炎の山の 頭）と 緑（森の 頭）→ 高い ミで 終わる', () => {
   const c = compileTrack(_TRACKS.c10_fork);
   assert.equal(notesOf(c.segs.intro.parts[0]).length, 0, 'はじめは ハープだけ');
   assert.deepEqual(notesOf(c.segs.S.parts[0]), notesOf(parseNotes(C9D_SONG.phrases[0].join(' '))), 'スピカの歌の 1ふしめ');
@@ -315,14 +315,14 @@ test('第94回 F: ふたつの道しるべは スピカの歌の 1ふしめ → 
   const forest = notesOf(parseNotes(_TRACKS.forest.ch[0].n));
   assert.deepEqual(bars[1].slice(0, 2), forest.slice(0, 2), '森の 頭 ミ・ファ#');
   const last = notesOf(c.segs.E.parts[0]).pop();
-  assert.equal(last, 88, '高い ミで おわる');
+  assert.equal(last, 88, '高い ミで 終わる');
   const { eng, log } = spyEngine();
   eng.start('c10_fork', _TRACKS.c10_fork, 0);
   eng.pump(60);
-  assert.ok(eng.player.done(60), 'おわる');
+  assert.ok(eng.player.done(60), '終わる');
   const sec = (12 * 16 * 60) / c.bpm / 4;
   assert.ok(Math.abs(eng.player.endT - sec) < 1e-6, `12小節 = ${sec.toFixed(1)} 秒 ${eng.player.endT}`);
-  assert.ok(Math.max(...log.map((x) => x.t)) < sec, '最後の 音は おわりより 前');
+  assert.ok(Math.max(...log.map((x) => x.t)) < sec, '最後の 音は 終わりより 前');
 });
 
 test('第94回 F: 根の国は ささやきの森の 頭で 始まり、明るく 広い（長い 音・たいこ 少し）', () => {
@@ -363,12 +363,12 @@ test('第94回 F: 2つの ボスの 曲（機械の ガタゴト ／ はねる �
   // 戦いの 曲を ボスの bgm に するのは B班（snap.bgm を そのまま 使う）。ふつうの 戦いは battle3
   for (const id of ['c10r_boss', 'c10g_boss']) {
     assert.equal(battleBgm({ snapBgm: id, mapId: 'c10r_3', has: (x) => !!_TRACKS[x] }), id);
-    assert.ok(!_TRACKS[id].phases, `${id}: ふつうの ボスの だん（HP 半分で）`);
+    assert.ok(!_TRACKS[id].phases, `${id}: 普通の ボスの だん（HP 半分で）`);
   }
   assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'c10g_1', has: (x) => !!_TRACKS[x] }), 'battle3');
 });
 
-test('第94回 F: 前の音 用の ch・今まで の 曲は かわって いない', () => {
+test('第94回 F: 前の音 用の ch・今まで の 曲は 変わって いない', () => {
   for (const id of IDS) {
     const tr = _TRACKS[id];
     assert.equal(tr.ch.length, tr.parts.length, id);

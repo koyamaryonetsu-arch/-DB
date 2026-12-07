@@ -308,7 +308,7 @@ function stopPath(n, water = true) {
 }
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（plan-ch6.md の 15）: 物語の すすみ・マップの ID・出現表・きまった 戦い・曲・宝箱・ゲスト・大事な物・タイル', async () => {
+test('名前の 約束（plan-ch6.md の 15）: 物語の 進み・マップの ID・出現表・決まった 戦い・曲・宝箱・ゲスト・大事な物・タイル', async () => {
   assert.deepEqual(CH6C_STEPS, STEP5);
   const ki = CH6_STEPS.indexOf('c6_kanata');
   assert.deepEqual(CH6_STEPS.slice(ki + 1, ki + 5), STEP5, 'c6_kanata の うしろ（そのあとは Step 6）');
@@ -320,7 +320,7 @@ test('名前の 約束（plan-ch6.md の 15）: 物語の すすみ・マップ�
   for (const id of want) {
     const m = MAPS[id];
     assert.ok(m && m.kind === 'dungeon' && !m.indoor && m.past, `${id}: 千年前だけの 塔`);
-    assert.ok(m.tiles instanceof Uint16Array, `${id}: 256 いじょうの タイル`);
+    assert.ok(m.tiles instanceof Uint16Array, `${id}: 256 以上の タイル`);
     assert.ok(m.w >= 40 && m.h >= 22, `${id}: 広め`);
     assert.equal(m.theme, 'tokei');
   }
@@ -341,7 +341,7 @@ test('名前の 約束（plan-ch6.md の 15）: 物語の すすみ・マップ�
   // 休み所（3階）
   assert.equal(TK_REST, 3);
   const F = TK_POS[3].font;
-  assert.ok(F && MAPS.tokei_3f.actionAt.get(F.y * MAPS.tokei_3f.w + F.x)?.script === 'c6_tfont', '時の いずみ');
+  assert.ok(F && MAPS.tokei_3f.actionAt.get(F.y * MAPS.tokei_3f.w + F.x)?.script === 'c6_tfont', '時の 泉');
   assert.equal(MAPS.tokei_3f.zoneAt(F.x, F.y + 1), 'safe:rest');
   // 宝箱（B の TOWER_TREASURE_FLOORS を 1階ごとに 2つ）
   for (let n = 1; n <= TK_FLOORS; n++) {
@@ -396,7 +396,7 @@ test('目標: c6_kanata の あとの 目標・フラグごとの 目標・前�
   ];
   for (const [fl, want] of table) {
     assert.equal(objectiveFromFlags(f(...fl)), want, fl.join(','));
-    const c = { ...f(...fl), objective: 'むかしの版の目標の文' };
+    const c = { ...f(...fl), objective: '昔の版の目標の文' };
     assert.ok(repairObjective(c) && c.objective === want, `なおる ${fl.join(',')}`);
   }
   for (const [k, t] of Object.entries(C6C_OBJ)) {
@@ -430,7 +430,7 @@ test('千年前の 北の 山の 止まった時計塔（今の 星の塔と お
   assert.equal(effectiveTile(past, D.x, D.y, k), T.CLOCK_DOOR);
   assert.ok(isBlocked(past, D.x, D.y, k) && !isBlocked(past, D.x, D.y, open), 'c6_clock で 開く');
   assert.equal(past.warps.find((w) => w.x === D.x && w.y === D.y).to.map, 'tokei_1f');
-  assert.ok(!condOk(past.npcById.clock_tower.show, before) && condOk(past.npcById.clock_tower.show, k), '塔の すがた');
+  assert.ok(!condOk(past.npcById.clock_tower.show, before) && condOk(past.npcById.clock_tower.show, k), '塔の 姿');
   // 灰色の 森（c6_kanata から。UNFREEZE〈Step 6〉で 元に もどる）
   let gray = 0;
   for (const g of past.gates) {
@@ -439,7 +439,7 @@ test('千年前の 北の 山の 止まった時計塔（今の 星の塔と お
     assert.ok(frozenAt(g.x, g.y));
     assert.ok([T.FROZEN_TREE, T.FROZEN_GRASS].includes(effectiveTile(past, g.x, g.y, k)));
     assert.equal(effectiveTile(past, g.x, g.y, (f) => f === UNFREEZE || f === 'c6_kanata'), g.closed, '動き出すと 元の 木と 草');
-    assert.equal(isBlocked(past, g.x, g.y, k), isBlocked(past, g.x, g.y, () => false), '歩ける ところは かわらない');
+    assert.equal(isBlocked(past, g.x, g.y, k), isBlocked(past, g.x, g.y, () => false), '歩ける ところは 変わらない');
   }
   assert.ok(gray > 60, `灰色の 森 ${gray}`);
   // 千年前の ホシフルの里から 歩いて ふもとへ（リオンに 会う 所・とびらの 前）
@@ -477,7 +477,7 @@ test('千年前の 北の 山の 止まった時計塔（今の 星の塔と お
   assert.equal(effectiveTile(f1, M.x, M.y, () => false), T.CAVE_WALL);
   assert.equal(effectiveTile(f1, M.x, M.y, k), T.MURAL_NEW);
   assert.ok(f1.actionAt.get(M.y * f1.w + M.x)?.script === 'c6_mural_new');
-  assert.ok(f1.tiles instanceof Uint8Array && f1.tiles[M.y * f1.w + M.x] < 256, '星の塔の タイルの ならびは かえない（とびらで 見せる）');
+  assert.ok(f1.tiles instanceof Uint8Array && f1.tiles[M.y * f1.w + M.x] < 256, '星の塔の タイルの 並びは かえない（とびらで 見せる）');
   for (const g of TK_POS[TK_LINK].gap) {
     assert.equal(effectiveTile(f2, g.x, g.y, () => false), T.CAVE_FLOOR, 'はじめは ふつうの ゆか');
     assert.equal(effectiveTile(f2, g.x, g.y, (fl) => fl === TF(3)), T.TIME_GAP, '時計塔の 3階に 来たら 光る');
@@ -535,7 +535,7 @@ test('時計塔: どの 階も 一人で とける（針の 橋・ドッスン�
   }
 });
 
-test('ドッスン（落ちてくる 石）: a と b は となりあわない・待てる ゆかが ある・ドッスンの 時間を 待って 通れる（第42回の 炎の 柱の 直し と おなじ きまり）', () => {
+test('ドッスン（落ちてくる 石）: a と b は となりあわない・待てる ゆかが ある・ドッスンの 時間を 待って 通れる（第42回の 炎の 柱の 直し と おなじ 決まり）', () => {
   let any = 0;
   for (const [n, rows] of Object.entries(TK_ROWS)) {
     rows.forEach((r, y) => [...r].forEach((ch, x) => {
@@ -653,7 +653,7 @@ test('2階（一人で）: ドッスンを 待って 通る・止まった 部�
     await stepOn(bot, x, y);
     if (Math.floor(bot.s.y) === E.y && Math.floor(bot.s.x) === E.x) break;
   }
-  assert.ok(toasted(bot, '止まった部屋だ', f0), 'はじまりの 知らせ');
+  assert.ok(toasted(bot, '止まった部屋だ', f0), '始まりの 知らせ');
   assert.ok(toasted(bot, '部屋の入口にもどされて', f0), '回り道は 入口へ');
   assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [E.x, E.y]);
   // 止まった 水の 上を 通る 近道
@@ -668,13 +668,13 @@ test('2階（一人で）: ドッスンを 待って 通る・止まった 部�
   assert.equal(bot.s.map, 'tokei_3f', '3階へ');
 });
 
-test('4階（一人で）: 止まった 部屋の おくの スイッチで 6時（止まりが 切れて 入口へ）→ 6時の ふち → 真ん中の 台で 3時 → 上の 階へ', { timeout: 200000 }, async () => {
+test('4階（一人で）: 止まった 部屋の 奥の スイッチで 6時（止まりが 切れて 入口へ）→ 6時の ふち → 真ん中の 台で 3時 → 上の 階へ', { timeout: 200000 }, async () => {
   const { bot, c } = await setup(7401, 'c6_tower', { extra: [TF(2), TF(3), TURN3, TF(4)] });
   const a = tkArrive(4);
   await place(bot, 'tokei_4f', Math.floor(a.x), Math.floor(a.y));
   const [rx, ry] = CLOCKS[4].remote;
   await walkTo(bot, rx, ry + 1);
-  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [rx, ry + 1], 'おくの スイッチの 前');
+  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [rx, ry + 1], '奥の スイッチの 前');
   bot.choice = 1;
   await examine(bot, rx, ry);
   await examine(bot, rx, ry);
@@ -710,11 +710,11 @@ test('3階: 時の すきまの 上だけ 時の砂時計が 使える（今の 
   await place(b1, 'tokei_1f', 20, 22);
   const f1 = b1.msgs.length;
   await useGlass(b1);
-  assert.ok(b1.s.map === 'tokei_1f' && toasted(b1, 'この塔の中では、時をこえられない', f1));
+  assert.ok(b1.s.map === 'tokei_1f' && toasted(b1, 'この塔の中では、時を越えられない', f1));
   // 時の すきま → 今の 星の塔 2階
   const g = TK_POS[TK_LINK].gap[0];
   const G = TK_POS[TK_LINK].gear[1];
-  assert.ok(isBlocked(MAPS.tokei_3f, G.x, G.y, (f) => !!c.flags[f]), 'はじめは 歯車が ふさいでいる');
+  assert.ok(isBlocked(MAPS.tokei_3f, G.x, G.y, (f) => !!c.flags[f]), '初めは 歯車が ふさいでいる');
   await walkTo(bot, g.x, g.y);
   await useGlass(bot);
   assert.equal(bot.s.map, LINK_TOWER, '今の 星の塔 2階');
@@ -873,10 +873,10 @@ test('通しで: c6_kanata → ばあちゃん → 星の塔の かべ画 → �
   assert.ok(said(bot, '"guest","rion"', from) || c.guests.includes('rion'));
   // クリアの あと
   assert.ok(JSON.stringify(SCRIPTS.elder(ctx(c.flags))).includes('がんばっておる音'));
-  assert.ok(!condOk(MAPS[PAST_ID].npcById.rion.show, (f) => !!c.flags[f]), '泉の里の リオンは いない（いっしょ）');
+  assert.ok(!condOk(MAPS[PAST_ID].npcById.rion.show, (f) => !!c.flags[f]), '泉の里の リオンは いない（一緒）');
 });
 
-test('負けた とき: カリヨンに 負けたら すすまない（カリヨンは まだ いる）', { timeout: 120000 }, async () => {
+test('負けた とき: カリヨンに 負けたら 進まない（カリヨンは まだ いる）', { timeout: 120000 }, async () => {
   const { bot, c } = await setup(7702, 'c6_tower', { extra: [OPEN5] });
   const T5 = TK_POS[5].trigger;
   await place(bot, 'tokei_5f', 20, T5.y + 1);
@@ -946,7 +946,7 @@ test('途中で 切れても 大丈夫: カリヨンの あとの 場面（か�
   assert.deepEqual(endingFromBell(ctx(flagsOf(...UPTO('c6_heart')))), []);
 });
 
-test('家族で: ふもとの 場面・カリヨンの 戦いは いっしょに。ものがたりは リーダーだけ すすむ', { timeout: 200000 }, async () => {
+test('家族で: ふもとの 場面・カリヨンの 戦いは 一緒に。ものがたりは リーダーだけ 進む', { timeout: 200000 }, async () => {
   const { world, papa, yui, Pa, Y } = await family(7901, 'c6_kanata');
   const yFlags = JSON.stringify(Y.char.flags);
   const D = TK_OUT.door;
@@ -966,7 +966,7 @@ test('家族で: ふもとの 場面・カリヨンの 戦いは いっしょに
   await play(papa, { others: [yui] });
   const fought = [];
   await stepOn(papa, 20, T5.y, { others: [yui], fought });
-  assert.ok(fought.includes('carillon') && yui.battles.length >= 1 && Pa.char.flags.c6_bell && Pa.char.flags.c6_heart, 'いっしょに 戦った');
+  assert.ok(fought.includes('carillon') && yui.battles.length >= 1 && Pa.char.flags.c6_bell && Pa.char.flags.c6_heart, '一緒に 戦った');
   assert.equal(JSON.stringify(Y.char.flags), yFlags, 'ユイの ものがたりは そのまま');
 });
 
@@ -982,7 +982,7 @@ test('星読みの しおり: 時計塔の 中で その 階の ヒント（1回
     await place(bot, tkMapId(n), Math.floor(a.x), Math.floor(a.y));
     const f1 = bot.msgs.length;
     await useBook(bot);
-    assert.ok(c.flags[BM(n)] && said(bot, TK_HINTS[n].full[0].slice(0, 8), f1), `${n}階: はじめて`);
+    assert.ok(c.flags[BM(n)] && said(bot, TK_HINTS[n].full[0].slice(0, 8), f1), `${n}階: 初めて`);
     const f2 = bot.msgs.length;
     await useBook(bot);
     assert.ok(said(bot, TK_HINTS[n].short, f2) && !said(bot, TK_HINTS[n].full[0].slice(0, 8), f2), `${n}階: 2回目`);
@@ -1031,7 +1031,7 @@ test('寄り道「トキネの砂時計のかざり」: c6_kanata の あとか�
   assert.ok(sideQuestHint(half)?.includes('砂時計のかざり'));
 });
 
-test('寄り道は 家族でも: ユイが 拾っても リーダーの 世界で すすむ', { timeout: 120000 }, async () => {
+test('寄り道は 家族でも: ユイが 拾っても リーダーの 世界で 進む', { timeout: 120000 }, async () => {
   const { world, papa, yui, Pa, Y } = await family(7962, 'c6_kanata', [ORN.start]);
   const p = ORN_SPOTS[0];
   world.placeSession(Pa, p.map, p.x + 0.5, p.y + 1.5, 'up', true);
@@ -1079,7 +1079,7 @@ test('絵と 音: 時計塔の タイル（2D は 16×16 を ぬる・2.5D）・
   assert.notEqual(paintTile(T.TIME_GAP, 0, 0, 0).px.join(), paintTile(T.TIME_GAP, 0, 1, 0).px.join(), '時の すきまが 動く');
   for (const id of [T.HAND_SWITCH, T.THUD_STONE, T.BIG_BELL, T.FROZEN_TREE]) assert.ok(CH6_PROPS[id] && PROP_TILES.has(id), `2.5D の ${TILE_INFO[id].name}`);
   for (const id of [T.CLOCK_PAINT, T.CLOCK_DOOR, T.BIG_GEAR, T.MURAL_NEW, T.CLOCK_FACE]) assert.ok(ch6BlockSpec(id, 0)?.h > 0.5, `2.5D の ${TILE_INFO[id].name}`);
-  assert.ok(CH6_FLOOR_H[T.CLOCK_PIT] < -0.5, '文字ばんの あなは ふかい');
+  assert.ok(CH6_FLOOR_H[T.CLOCK_PIT] < -0.5, '文字ばんの あなは 深い');
   // マップの タイルは ぜんぶ 絵が ある
   for (const id of [...TK_MAPS, PAST_ID, 'overworld', 'star_tower_1f', LINK_TOWER]) {
     const m = MAPS[id];

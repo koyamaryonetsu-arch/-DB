@@ -54,7 +54,7 @@ const pctText = (c) => `${Math.round(oniPct(c) * 100)}%`;
 function seal(c, ev, line) {
   if (!c.oni) return false;
   delete c.oni;
-  ev.lines.push(line || `${c.name}は、おにの手を封印しなおした。`);
+  ev.lines.push(line || `${c.name}は、鬼の手を封印しなおした。`);
   ev.oniOff = c.id;
   ev.upd.push(c);
   return true;
@@ -73,22 +73,22 @@ export function r83bTurnStart(b, c, ev) {
   if (c.oni.awake > 0) {
     c.oni.awake--;
     c.oni.lv = maxSteps(c);
-    ev.lines.push(c.oni.awake > 0 ? `${c.name}のおにの手が、真っ赤にもえている！（のこり${c.oni.awake + 1}回）` : `${c.name}のおにの手が、真っ赤にもえている！（最後の1回）`);
+    ev.lines.push(c.oni.awake > 0 ? `${c.name}の鬼の手が、真っ赤に燃えている！（残り${c.oni.awake + 1}回）` : `${c.name}の鬼の手が、真っ赤に燃えている！（最後の1回）`);
     ev.oniUp = c.id;
     ev.upd.push(c);
     return;
   }
   // あぶない: HP を へらさず ふういんに もどす
   if (c.hp <= c.maxHp * ONI_SAFE) {
-    seal(c, ev, `${c.name}のおにの手が、封印にもどった！（HPがあぶない）`);
+    seal(c, ev, `${c.name}の鬼の手が、封印にもどった！（HPが危ない）`);
     return;
   }
   c.oni.lv = Math.min(maxSteps(c), c.oni.lv + 1);
   const d = Math.min(c.hp - 1, Math.max(1, Math.round(c.maxHp * ONI_DRAIN)));
-  ev.lines.push(`${c.name}のおにの手の力が上がった！（物理の攻撃+${pctText(c)}）`);
+  ev.lines.push(`${c.name}の鬼の手の力が上がった！（物理の攻撃+${pctText(c)}）`);
   if (d > 0) {
     c.hp -= d;
-    ev.lines.push(`${c.name}は、おにの手に力をすわれて、HPが${d}へった。`);
+    ev.lines.push(`${c.name}は、鬼の手に力を座れて、HPが${d}へった。`);
     (ev.results = ev.results || []).push({ id: c.id, dmg: d, oni: true });
   }
   ev.oniUp = c.id;
@@ -106,7 +106,7 @@ export function r83bEffect(b, c, a, eff, ev, targets) {
         return true;
       }
       c.oni = { lv: 1, awake: 0, max: eff.max || 0.6 };
-      ev.lines.push(`おにの手の封印がとけた！（物理の攻撃+${pctText(c)}。番ごとに強くなるが、HPがへっていく）`);
+      ev.lines.push(`鬼の手の封印がとけた！（物理の攻撃+${pctText(c)}。番ごとに強くなるが、HPがへっていく）`);
       ev.oniOn = c.id;
       ev.upd.push(c);
       return true;
@@ -116,13 +116,13 @@ export function r83bEffect(b, c, a, eff, ev, targets) {
       if (!c.oni) c.oni = { lv: 1, awake: 0, max: 0.6 };
       c.oni.awake = eff.turns || 3;
       c.oni.lv = maxSteps(c);
-      ev.lines.push(`おにの手が目覚めた！（${c.oni.awake}回の番の間、物理の攻撃+${pctText(c)}で、HPがへらない）`);
+      ev.lines.push(`鬼の手が目覚めた！（${c.oni.awake}回の番の間、物理の攻撃+${pctText(c)}で、HPがへらない）`);
       ev.oniOn = c.id;
       ev.upd.push(c);
       return true;
     }
     case 'oniSeal': {
-      if (c.side === 'ally') seal(c, ev, `${c.name}のおにの手は、力を出しきって、封印にもどった。`);
+      if (c.side === 'ally') seal(c, ev, `${c.name}の鬼の手は、力を出しきって、封印にもどった。`);
       return true;
     }
     case 'teShield': {

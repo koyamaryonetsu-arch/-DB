@@ -89,7 +89,7 @@ test('名前の 約束（9-4）: 決まった 戦い c9a_trio・c9a_trial・ボ�
   const trial = FIXED_ENCOUNTERS[C9A_BATTLE.trial];
   assert.equal(trio.group[0][0], C9A_BOSS_MON.trio);
   assert.equal(trial.group[0][0], C9A_BOSS_MON.trial);
-  assert.deepEqual(trio.group.map((g) => g[0]), [C9A_SUITORU, C9A_NOZZLE], 'すいこみ口は べつの 的');
+  assert.deepEqual(trio.group.map((g) => g[0]), [C9A_SUITORU, C9A_NOZZLE], '吸い込み口は べつの 的');
   for (const f of [trio, trial]) {
     assert.ok(f.boss && f.canFlee === false && !f.loseOk, '負けても よい 戦いでは ない');
     assert.ok(battleBgSpec(f.bg), f.bg);
@@ -116,7 +116,7 @@ test('名前の 約束（9-4）: 決まった 戦い c9a_trio・c9a_trial・ボ�
 });
 
 // ───────────── ふつうの 魔物 6しゅ ─────────────
-test('ふつうの 魔物 6しゅ: 仲間に なる・素材・出る 表・ランク（F〜C が いる・B〜S は 1しゅ）・系統・Lv・森は 第1章の 魔物の 星の すがた', () => {
+test('普通の 魔物 6しゅ: 仲間に なる・素材・出る 表・ランク（F〜C が いる・B〜S は 1しゅ）・系統・Lv・森は 第1章の 魔物の 星の 姿', () => {
   assert.equal(C9A_MINIONS.length, 6);
   const races = new Set(Object.values(MONSTERS).filter((m) => !m.boss).map((m) => m.race));
   const names = Object.entries(MONSTERS).filter(([id]) => !MONSTERS_C9A[id]).map(([, m]) => m.name);
@@ -212,13 +212,13 @@ test('星の子: 世界で 作る 戦い（world/battles.js の makeBattle）は
 });
 
 // ───────────── 中ボス ─────────────
-test('中ボス「3人組と スイトール1号」: 3回 動くと すいこみ口を 向ける（前触れ）→ 次に すいこむ。防御の 人が 前に 立つ・守れないと 光が へり メカが 強く なる', () => withOld(OLD9, () => {
+test('中ボス「3人組と スイトール1号」: 3回 動くと 吸い込み口を 向ける（前触れ）→ 次に 吸い込む。防御の 人が 前に 立つ・守れないと 光が へり メカが 強く なる', () => withOld(OLD9, () => {
   const b = battle('trio');
   const m = mechaOf(b);
   const n = nozzleOf(b);
-  assert.ok(m && n && b.c9sp, '星の子は かならず 出る');
+  assert.ok(m && n && b.c9sp, '星の子は 必ず 出る');
   assert.equal(b.c9sp.light, 3);
-  assert.equal(n.speed < 0.001, true, 'すいこみ口は 動かない');
+  assert.equal(n.speed < 0.001, true, '吸い込み口は 動かない');
   // 1・2回目は ふつう
   turn(b, m);
   assert.equal(m.telegraph, null);
@@ -230,7 +230,7 @@ test('中ボス「3人組と スイトール1号」: 3回 動くと すいこみ
   m.telegraph = null;
   const evA = effect(b, m, AIM);
   assert.ok(evA.c9tAim && m.c9t.aim);
-  assert.ok(evA.lines.some((l) => l.includes('すいこみ口が、星の子の方を向いた')));
+  assert.ok(evA.lines.some((l) => l.includes('吸い込み口が、星の子の方を向いた')));
   // 第92回 第2便（人が できる 動き）: 4人でも 1回 ふつうに 動いてから すいこむ
   //   第101回 R1班: 1便で 2回 → 2便で 1回に もどした（人が えらぶ 間 ずっと 待つ 形 … b.tellAll。monsters-c9a.js の few.wait[3]）
   assert.equal(m.c9t.wait, 1);
@@ -270,14 +270,14 @@ test('中ボス「3人組と スイトール1号」: 3回 動くと すいこみ
   const ev3 = effect(b, m, SUCK);
   assert.equal(b.c9sp.light, 0);
   assert.deepEqual(b.pendingEnd, { outcome: 'lose' });
-  assert.ok(ev3.postLines.some((l) => l.includes('全部すいこまれて')));
+  assert.ok(ev3.postLines.some((l) => l.includes('全部吸い込まれて')));
   // がめんへ
   const o = c9aPub(m);
   assert.ok('c9Aim' in o && o.c9AimEvery === 3);
   assert.equal(c9aPub(n).c9Nozzle, 1);
 }));
 
-test('中ボス: すいこみ口を こわすと すいこみが 止まり、メカは 1回 休む → 3回 動くと 直る。メカを たおすと すいこみ口も・3人組は にげる', () => withOld(OLD9, () => {
+test('中ボス: 吸い込み口を こわすと 吸い込みが 止まり、メカは 1回 休む → 3回 動くと 直る。メカを 倒すと 吸い込み口も・3人組は にげる', () => withOld(OLD9, () => {
   const b = battle('trio');
   const m = mechaOf(b);
   const n = nozzleOf(b);
@@ -291,7 +291,7 @@ test('中ボス: すいこみ口を こわすと すいこみが 止まり、メ
   const ev = { ...ev0(), id: b.allies[0].id };
   b.damage(b.allies[0], n, n.hp + 10, ev, { element: 'phys', phys: true });
   assert.ok(!n.alive);
-  assert.ok(ev.c9tBreak?.stop, 'すいこみが 止まった');
+  assert.ok(ev.c9tBreak?.stop, '吸い込みが 止まった');
   assert.ok(!m.c9t.aim && m.c9t.broken);
   // 1回 休む
   turn(b, m);
@@ -317,13 +317,13 @@ test('中ボス: すいこみ口を こわすと すいこみが 止まり、メ
 }));
 
 // ───────────── ボス ─────────────
-test('ボス「ホシモリの ともしびの ためし」: 全員に ともしび・やみの いぶき（前触れ・ねらう 人）で 消える・身を 守ると 消えない・消えた 人は ダメージと 回復が 半分', () => withOld(OLD9, () => {
+test('ボス「ホシモリの ともしびの ためし」: 全員に ともしび・闇の いぶき（前触れ・ねらう 人）で 消える・身を 守ると 消えない・消えた 人は ダメージと 回復が 半分', () => withOld(OLD9, () => {
   const b = battle('trial');
   const h = hoshimoriOf(b);
   assert.ok(h && b.c9sp);
   assert.equal(litAllies(b).length, 4);
   for (const a of b.allies) {
-    assert.ok(a.c9torch && a.abilities[0] === SHARE, '全員が ともしびと「明かりをわける」');
+    assert.ok(a.c9torch && a.abilities[0] === SHARE, '全員が ともしびと「明かりを分ける」');
     assert.equal(pub(a).torch9, 1);
   }
   assert.equal(h.turns, 2, '1つの 番に 2回 動く');
@@ -338,7 +338,7 @@ test('ボス「ホシモリの ともしびの ためし」: 全員に ともし
   // 第101回 R1班 2便: 4人も はじめから 2人を ねらう（two 0.25 → 0。ずっと 待つ 形 … b.tellAll で 身を 守りやすく なった ぶん）
   assert.equal(trialConf(h, b).two, 0);
   assert.equal(ev.c9hWarn.ids.length, 2, '前触れ・ねらう 人は 2人');
-  assert.ok(ev.lines.some((l) => l.includes('大きく息をすいこんだ')));
+  assert.ok(ev.lines.some((l) => l.includes('大きく息を吸い込んだ')));
   // ここから 先は 1人の いぶきで たしかめる
   h.c9h.aim = [ev.c9hWarn.ids[0]];
   const [tid] = ev.c9hWarn.ids;
@@ -395,7 +395,7 @@ test('ボス「ホシモリの ともしびの ためし」: 全員に ともし
   assert.equal(h1.results[0].heal, h2.results[0].heal * 2);
 }));
 
-test('ボス: 明かりを わける（ともしびが ある 人だけ）・星の子の 光は 6回に 1回 つける・夜明けの めもり（大きな 一撃で もう 1・16 で 勝ち・うなずく）・真っ暗で 負け・半分から 2人', () => withOld(OLD9, () => {
+test('ボス: 明かりを 分ける（ともしびが ある 人だけ）・星の子の 光は 6回に 1回 つける・夜明けの めもり（大きな 一撃で もう 1・16 で 勝ち・うなずく）・真っ暗で 負け・半分から 2人', () => withOld(OLD9, () => {
   const b = battle('trial');
   const h = hoshimoriOf(b);
   const [a, c2] = b.allies;
@@ -440,7 +440,7 @@ test('ボス: 明かりを わける（ともしびが ある 人だけ）・星
   ev = effect(b, h, DAWN);
   assert.ok(ev.c9hWin && h.alive && h.c9h.won);
   assert.deepEqual(b.pendingEnd, { outcome: 'win' });
-  assert.ok(b.killed.includes(C9A_HOSHIMORI), '経験値・落とし物は ふつう');
+  assert.ok(b.killed.includes(C9A_HOSHIMORI), '経験値・落とし物は 普通');
   assert.equal(c9aPub(h).hmWin, 1);
   // まっくら: 全員の ともしびが 消えると 負け
   const b2 = battle('trial', { seed: 5 });
@@ -459,7 +459,7 @@ test('ボス: 明かりを わける（ともしびが ある 人だけ）・星
   assert.equal(unlitAllies(b3).length, 3);
 }));
 
-test('オート: 完全オートは 防御も 明かりを わけるも えらばない（c9aPlan は null）。知って いる 人は 防御・明かりを わける', () => {
+test('オート: 完全オートは 防御も 明かりを 分けるも 選ばない（c9aPlan は null）。知って いる 人は 防御・明かりを 分ける', () => {
   const b = battle('trial');
   const decide = () => ({ type: 'attack' });
   const [a, c2] = b.allies;
@@ -477,7 +477,7 @@ test('オート: 完全オートは 防御も 明かりを わけるも えら�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 知って いる 人は 勝てる（えらぶのに 5びょう でも）・完全オートは 勝てない（3人組・ためし。少しの 回数）', { timeout: 1200000 }, () => {
+test('強さ: 知って いる 人は 勝てる（選ぶのに 5びょう でも）・完全オートは 勝てない（3人組・ためし。少しの 回数）', { timeout: 1200000 }, () => {
   // 第101回 R1班 2便: 人が えらぶ 間 ずっと 待つ 形（b.tellAll）に して 表を 合わせ直した ので、新しい 物さし（人 1人ずつ べつの 手。legacy なし）で 見る。
   //   前の 物さし（legacy）は 1つの 手で 合体技が 出すぎて、短く なった 表では 勝つまで 150秒 くらいに なる（長さの きまりに 合わない）。
   //   知って いる 人 3/6 → 4/6・5秒の 人 2/4 → 3/4 と きびしく した（待つ 形では 5秒でも 2秒と 同じ ように 勝てる）
@@ -547,12 +547,12 @@ test('負けた 時の ヒント: 2つの 戦いに 3つずつ（ぼんやり �
   }
   assert.equal(C9A_HINT_WHO, 'ノクト');
   // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
-  assert.ok(C9A_BOSS_HINTS.c9a_trio[2].includes('すいこみ口') && !C9A_BOSS_HINTS.c9a_trio.some((t) => t.includes('前に立')));
-  assert.ok(C9A_BOSS_HINTS.c9a_trial[1].includes('明かりをわける') && !C9A_BOSS_HINTS.c9a_trial.some((t) => t.includes('負け')));
+  assert.ok(C9A_BOSS_HINTS.c9a_trio[2].includes('吸い込み口') && !C9A_BOSS_HINTS.c9a_trio.some((t) => t.includes('前に立')));
+  assert.ok(C9A_BOSS_HINTS.c9a_trial[1].includes('明かりを分ける') && !C9A_BOSS_HINTS.c9a_trial.some((t) => t.includes('負け')));
 });
 
 // ───────────── 絵 ─────────────
-test('絵: 新しい 絵は 3しゅ（地下道）・森は 今の 絵の 色がえ ＋ 星の きらめき・ボス 2体は 2倍の こまかさ・ホシモリは うなずく コマ・すいこみ口', () => {
+test('絵: 新しい 絵は 3しゅ（地下道）・森は 今の 絵の 色がえ ＋ 星の きらめき・ボス 2体は 2倍の こまかさ・ホシモリは うなずく コマ・吸い込み口', () => {
   const fresh = C9A_MINIONS.filter((sp) => MONSTER_ART[sp] && !MONSTER_ART[sp].base);
   assert.deepEqual(fresh, C9A_CAVE_MON, '新しい 絵は 3しゅ');
   for (const sp of C9A_FOREST_MON) {
@@ -580,7 +580,7 @@ test('絵: 新しい 絵は 3しゅ（地下道）・森は 今の 絵の 色が
 });
 
 // ───────────── がめん ─────────────
-test('がめん: 星の子の光・すいこみ口の しるし・夜明けの めもり・バナー・コマンド「明かりをわける」（一番 上）・えんしゅつ', () => {
+test('がめん: 星の子の光・吸い込み口の しるし・夜明けの めもり・バナー・コマンド「明かりを分ける」（一番 上）・えんしゅつ', () => {
   for (const id of C9A_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   assert.equal(spicaStars(2, 3), '★★☆');
   const drawn = [];
@@ -631,7 +631,7 @@ test('がめん: 星の子の光・すいこみ口の しるし・夜明けの �
   anims.push('c9t_boom');
   for (const a of anims) {
     assert.equal(playC9aFx(fx, a, [{ x: 100, y: 60 }, { x: 140, y: 70 }], null, {}), true, a);
-    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から とどく`);
+    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から 届く`);
   }
   assert.equal(playC9aFx(fx, 'slash_fast', [{ x: 1, y: 1 }], null), false);
   for (const a of [...C9A_SCREEN_ANIMS, ...Object.keys(C9A_ALLY_FX), ...Object.keys(C9A_SFX)]) assert.ok(anims.includes(a), a);
@@ -671,7 +671,7 @@ function battleP(which, kinds, { seed = 3 } = {}) {
   return new Battle({ rng: makeRng(seed), boss: true, canFlee: false, allies, enemies: groupOf(C9A_BATTLE[which]) });
 }
 
-test('人数で 合わせる: 家族の キャラの 数（1〜5。いない 戦いは 4人）で すいこみ口の HP・受け止める ダメージ・すいこむまでの 間・夜明けの めもり・いぶきの 間', () => {
+test('人数で 合わせる: 家族の キャラの 数（1〜5。いない 戦いは 4人）で 吸い込み口の HP・受け止める ダメージ・吸い込むまでの 間・夜明けの めもり・いぶきの 間', () => {
   const P = ['player'];
   const S = 'support';
   // 数え方
@@ -704,11 +704,11 @@ test('人数で 合わせる: 家族の キャラの 数（1〜5。いない 戦
   assert.ok(m.c9t.aim && m.c9t.wait === 2 && ev.lines.some((l) => l.includes('もうすこしで')));
   m.queued = true;
   ev = turn(b1, m);
-  assert.ok(ev.c9tWait && !m.telegraph, '1回目は ふつうの 行動');
+  assert.ok(ev.c9tWait && !m.telegraph, '1回目は 普通の 行動');
   ev = turn(b1, m);
-  assert.ok(ev.c9tWait && !m.telegraph, '2回目も ふつうの 行動');
+  assert.ok(ev.c9tWait && !m.telegraph, '2回目も 普通の 行動');
   ev = turn(b1, m);
-  assert.equal(m.telegraph, SUCK, '2回目で すいこむ');
+  assert.equal(m.telegraph, SUCK, '2回目で 吸い込む');
   // 4人は 1回 まって すいこむ（第92回 第2便。第101回 R1班 1便で 2回 → 2便で 1回に もどした）
   const b4 = battleP('trio', Array(4).fill('player'));
   const m4 = mechaOf(b4);
@@ -748,7 +748,7 @@ test('人数で 合わせる: 家族の キャラの 数（1〜5。いない 戦
   assert.equal(c9aPub(h1).hmDawnMax, fewH.dawn[0]);
   assert.equal(c9aPub(h1).hmBreathEvery, fewH.every[0]);
   // 第92回 第2便: 5人は 4人と おなじ めもり だった。第101回 R1班 2便: 5人は 4人より 1つ 短く（11。人5人が 勝ちすぎない ように いぶきを 強く した ぶん）
-  assert.ok(fewH.dawn[0] < fewH.dawn[3], '1人は みじかい');
+  assert.ok(fewH.dawn[0] < fewH.dawn[3], '1人は 短い');
   assert.equal(hoshimoriOf(battleP('trial', Array(5).fill('player'))).c9h.max, fewH.dawn[4]);
   // 5人は はじめから 2人を ねらう（第101回 R1班: 人 1人ずつ べつの 手の 物さしで 5人が 97% … 9わりを こえた ので two 0.25 → 0）
   assert.equal(fewH.two[4], 0);
@@ -760,7 +760,7 @@ test('人数で 合わせる: 家族の キャラの 数（1〜5。いない 戦
   assert.equal(tv.c9hWarn.ids.length, 2);
 });
 
-test('自動の 仲間: ともしびが 消えた 仲間が いて 自分の 火が ある 時、3回に 1回「明かりをわける」（家族の キャラの オート・魔物の 仲間は わけない）', () => {
+test('自動の 仲間: ともしびが 消えた 仲間が いて 自分の 火が ある 時、3回に 1回「明かりを分ける」（家族の キャラの オート・魔物の 仲間は わけない）', () => {
   const decide = () => ({ type: 'attack' });
   assert.equal(AUTO_SHARE_EVERY, 3);
   const b = battleP('trial', ['player', 'support', 'support', 'monster']);
@@ -826,7 +826,7 @@ test('曲の もりあがり: ためしの 夜明けの めもりの 段 dawnSta
     prev = battlePhase({ boss: true, enemies: [{ ...pub(h), species: h.species, side: 'enemy' }], monsters: MONSTERS, prev });
     phases.push(prev);
   }
-  assert.equal(phases[0], 0, 'はじめは 曲の 形のまま');
+  assert.equal(phases[0], 0, '初めは 曲の 形のまま');
   assert.equal(phases.at(-1), 3, 'さいごは だん 3');
   assert.deepEqual([...new Set(phases)], [0, 1, 2, 3], '1つずつ 上がる');
   // HP が へっても めもりが 進まなければ 上がらない（めもりの 段が 先）
@@ -838,7 +838,7 @@ test('曲の もりあがり: ためしの 夜明けの めもりの 段 dawnSta
   assert.equal(c9aPub(mechaOf(t)).dawnStage, undefined);
 });
 
-test('名前: メカは「スイトール1号」・3人組は「ホシドロ一味」（キラジョ・ボヤッチ・ズラッカ）・ボスは「ホシモリ」（「すいとる号」「星守りの袋う」は 出ない）', () => {
+test('名前: メカは「スイトール1号」・3人組は「ホシドロ一味」（キラジョ・ボヤッチ・ズラッカ）・ボスは「ホシモリ」（「吸い取る号」「星守りの袋う」は 出ない）', () => {
   assert.equal(MONSTERS[C9A_SUITORU].name, 'スイトール1号');
   assert.equal(MONSTERS[C9A_HOSHIMORI].name, 'ホシモリ');
   assert.deepEqual(TRIO, { group: 'ホシドロ一味', leader: 'キラジョ', maker: 'ボヤッチ', strong: 'ズラッカ' });
@@ -846,7 +846,7 @@ test('名前: メカは「スイトール1号」・3人組は「ホシドロ一�
   assert.ok(gf.length >= 8);
   for (const f of gf) {
     const s = readFileSync(f, 'utf8');
-    assert.ok(!/すいとる号|星守りの袋う/.test(s), f);
+    assert.ok(!/吸い取る号|星守りの袋う/.test(s), f);
   }
   // メカを たおすと「ホシドロ一味は、空のかなたへ」
   const b = battle('trio');

@@ -46,5 +46,5 @@ export function reiBlock(a, ab) {
   const r = reiView(a);
   if (!r) return '霊丸をうてない';
   if (r.n >= need) return null;
-  return r.n <= 0 ? '霊丸がもうない（霊力をためると、もどる）' : `霊丸が${need}発いる（のこり${r.n}発）`;
+  return r.n <= 0 ? '霊丸がもうない（霊力をためると、もどる）' : `霊丸が${need}発いる（残り${r.n}発）`;
 }

@@ -161,10 +161,10 @@ function setupMecha(b, parts, lines) {
     breaks: 0, fixes: 0, fixWarns: 0, rockets: 0, rocketGuards: 0, headFirst: null, order: [], autoGuards: 0,
   };
   lines.push(
-    `${TRIO.boss}「オーッホッホ！アルゴルさまを、かえしなさーい！」`,
+    `${TRIO.boss}「オーッホッホ！アルゴルさまを、返しなさーい！」`,
     `${TRIO.mecha}「ばらばらメカ、${MECHA_NAME}でまんねん！」`,
-    `${TRIO.power}「…あたまも、うでも、あしも…全部、強い…ぜ！」`,
-    cf.fix > 0 ? '（あたま・うで・あしは、べつべつにこわせる！こわした所のわざは、出なくなる。あたまは、こわれた所をなおしてしまう…！）' : '（あたま・うで・あしは、べつべつにこわせる！こわした所のわざは、出なくなる。うでがぐるぐる回ったら、ロケットパンチに気をつけよう！）',
+    `${TRIO.power}「…頭も、腕も、あしも…全部、強い…ぜ！」`,
+    cf.fix > 0 ? '（頭・腕・あしは、べつべつにこわせる！こわした所のわざは、出なくなる。頭は、こわれた所をなおしてしまう…！）' : '（頭・腕・あしは、べつべつにこわせる！こわした所のわざは、出なくなる。腕がぐるぐる回ったら、ロケットパンチに気をつけよう！）',
   );
 }
 
@@ -194,7 +194,7 @@ function setupAce(b, ace, lines) {
     `${ACE_SHORT}「はかりの日に、はかられぬ者は、通さぬ。」`,
     `${ACE_SHORT}「わたしのカードは、先に見せておく。…よけられるものなら、よけてみよ。」`,
     'アルゴル「…あのカード、ぼくが食べてやる。どれにするか、決めて。」',
-    '（隊長は、先にならべたカードを、じゅんにめくって使う！スピカの「てらす」でカードが見える。こわいカードは「アルゴルにたのむ」で食べてもらおう！）',
+    '（隊長は、先に並べたカードを、じゅんにめくって使う！スピカの「てらす」でカードが見える。こわいカードは「アルゴルにたのむ」で食べてもらおう！）',
   );
 }
 
@@ -260,19 +260,19 @@ function mechaAfter(b, c, ev) {
       post(ev).push(
         `${MECHA_NAME}は、ガラガラガッシャーン！と、ばらばらになった！`,
         `${TRIO.boss}「ちょっとー！また、こわれちゃったじゃないのよー！」`,
-        `${TRIO.mecha}「4号は、もっとじょうぶに作りまっせ〜」`,
-        `${TRIO.power}「…おぼえてろ…ぜ〜！」`,
+        `${TRIO.mecha}「4号は、もっと丈夫に作りまっせ〜」`,
+        `${TRIO.power}「…覚えてろ…ぜ〜！」`,
       );
       ev.c11cMechaDown = { id: e.id };
       return;
     }
     const say = {
-      head: [`${TRIO.mecha}「あたまが、こわれたでまんねん〜！もう、なおせないでっせ！」`, '（もう、こわれた所はなおらない！）'],
-      arm: [`${TRIO.power}「…うでが…とれた…ぜ〜！」`, '（ロケットパンチが、出なくなった！）'],
+      head: [`${TRIO.mecha}「頭が、こわれたでまんねん〜！もう、なおせないでっせ！」`, '（もう、こわれた所はなおらない！）'],
+      arm: [`${TRIO.power}「…腕が…とれた…ぜ〜！」`, '（ロケットパンチが、出なくなった！）'],
       leg: [`${TRIO.boss}「あしが、ぽろっと…！もう、じだんだがふめないじゃないの！」`, '（じだんだが、出なくなった！）'],
     }[s.role];
     post(ev).push(...say);
-    if (s.role !== 'head' && partOf(b, 'head')?.alive) post(ev).push(`${TRIO.mecha}「でも、あたまがあれば、なおせまっせ〜！」`);
+    if (s.role !== 'head' && partOf(b, 'head')?.alive) post(ev).push(`${TRIO.mecha}「でも、頭があれば、なおせまっせ〜！」`);
     ev.c11cBreak = { id: e.id, role: s.role };
     ev.warn = true;
   }
@@ -314,7 +314,7 @@ function mechaTurn(b, c, ev, stuck) {
     if (!broken.length) return;
     st.fixReady = true;
     st.fixWarns++;
-    ev.lines.push(`${TRIO.mecha}「おっと、こわれた所を、なおしまっせ〜！」`, `${c.name}から、ねじとスパナが、にょきっと出てきた…！`, `（次に、こわれた${broken.map((e) => ROLE_NAME[e.c11m.role]).join('と')}がなおってしまう！あたまをこわせば、なおせない！）`);
+    ev.lines.push(`${TRIO.mecha}「おっと、こわれた所を、なおしまっせ〜！」`, `${c.name}から、ねじとスパナが、にょきっと出てきた…！`, `（次に、こわれた${broken.map((e) => ROLE_NAME[e.c11m.role]).join('と')}がなおってしまう！頭をこわせば、なおせない！）`);
     ev.c11cFixUp = { id: c.id, broken: broken.map((e) => e.c11m.role) };
     ev.warn = true;
     return;
@@ -338,7 +338,7 @@ function mechaTurn(b, c, ev, stuck) {
     ev.upd.push(t);
   }
 }
-const ROLE_NAME = { head: 'あたま', arm: 'うで', leg: 'あし' };
+const ROLE_NAME = { head: '頭', arm: '腕', leg: '足' };
 export { ROLE_NAME };
 function pickAim(b) {
   const al = foesOfAlly(b);
@@ -369,7 +369,7 @@ function guardBack(b, ev) {
     if (s.gone || e.alive || !s.dead || !(s.left > 0)) continue;
     s.left--;
     if (s.left === 1) {
-      ev.lines.push('ちらばったカードが、また、兵隊の形にならびはじめた…。');
+      ev.lines.push('散らばったカードが、また、兵隊の形に並びはじめた…。');
       ev.c11cBackSoon = { id: e.id };
       continue;
     }
@@ -476,8 +476,8 @@ function lay(b, c, ev) {
   st.eaten = 0;
   st.cards = suits.map((suit, i) => ({ no: i, suit, up, eaten: false, used: false, aim: suit === 'comet' ? pickAim(b)?.id ?? null : null }));
   ev.fx = { type: 'ability', anim: 'c11e_lay', actor: c.id, targets: [c.id], side: 'enemy' };
-  ev.lines.push(`${c.name}は、カードを${n}まい、しゅっしゅっと、ならべた。`);
-  if (first) post(ev).push(`アルゴル「…さいしょのカードは、のぞいてきた。${suits.map((s) => SUIT_NAME[s]).join('と')}だ。」`, '（次からのカードは、うら向き。スピカの「てらす」で見よう！）');
+  ev.lines.push(`${c.name}は、カードを${n}まい、しゅっしゅっと、並べた。`);
+  if (first) post(ev).push(`アルゴル「…最初のカードは、のぞいてきた。${suits.map((s) => SUIT_NAME[s]).join('と')}だ。」`, '（次からのカードは、うら向き。スピカの「てらす」で見よう！）');
   else if (up && !litNow(b)) post(ev).push(`アルゴル「…のぞいてきた。${suits.map((s) => SUIT_NAME[s]).join('と')}だ。」`);
   else if (up) post(ev).push(`スピカの光で、カードが見えている！（${suits.map((s) => SUIT_NAME[s]).join('・')}）`);
   else post(ev).push('（カードは、うら向き…。スピカの「てらす」で見える！）');
@@ -512,7 +512,7 @@ function card(b, c, eff, ev) {
     const guard = !!t.defending;
     if (guard) st.cometGuards++;
     ev.fx = { type: 'ability', anim: 'c11e_comet', actor: c.id, targets: [t.id], side: 'enemy' };
-    ev.lines.push(`大きなほうき星が、${t.name}にむかって、ふってきた！`);
+    ev.lines.push(`大きなほうき星が、${t.name}に向かって、ふってきた！`);
     const hp0 = t.hp;
     b.physHit(c, t, { mult: cf.comet.mult * (guard ? cf.comet.guardCut : 1), acc: 9 }, ev, 'phys');
     st.cometHits++;
@@ -524,7 +524,7 @@ function card(b, c, eff, ev) {
     st.stars++;
     const ts = b.aliveAllies();
     ev.fx = { type: 'ability', anim: 'c11e_star', actor: c.id, targets: ts.map((x) => x.id), side: 'enemy', element: 'light' };
-    ev.lines.push('星が、ざあっと、ふりそそいだ！');
+    ev.lines.push('星が、ざあっと、降り注いだ！');
     for (const t of ts) {
       const r = b.calcMagic(c, t, { base: cf.star.base, thr: 99, element: 'light' }, 1);
       if (r.dmg > 0 && !r.resisted) b.damage(c, t, Math.max(1, Math.round(r.dmg * (t.defending ? cf.star.guardCut : 1))), ev, { element: 'light' });
@@ -533,7 +533,7 @@ function card(b, c, eff, ev) {
     st.moons++;
     const ts = b.aliveAllies();
     ev.fx = { type: 'ability', anim: 'c11e_moon', actor: c.id, targets: ts.map((x) => x.id), side: 'enemy', element: 'dark' };
-    ev.lines.push('しずかな月の光が、あたりをつつんだ…。');
+    ev.lines.push('静かな月の光が、辺りを包んだ…。');
     for (const t of ts) {
       const r = b.calcMagic(c, t, { base: cf.moon.base, thr: 99, element: 'dark' }, 1);
       if (r.dmg > 0 && !r.resisted) b.damage(c, t, Math.round(r.dmg), ev, { element: 'dark' });
@@ -567,7 +567,7 @@ function card(b, c, eff, ev) {
     st.suns++;
     const us = [c, ...guardsUp(b)];
     ev.fx = { type: 'ability', anim: 'c11e_sun', actor: c.id, targets: us.map((x) => x.id), side: 'enemy' };
-    ev.lines.push('まぶしい太陽の光が、隊長と兵隊をてらした！');
+    ev.lines.push('まぶしい太陽の光が、隊長と兵隊を照らした！');
     ev.results = ev.results || [];
     for (const u of us) {
       const h = Math.min(u.maxHp - u.hp, u === c ? Math.round(u.maxHp * cf.sun.heal) : u.maxHp);
@@ -591,7 +591,7 @@ function eat(b, c, ev) {
   const ace = aceOf(b);
   if (ace) ev.upd.push(ace);
   ev.fx = { type: 'ability', anim: 'c11c_eat', actor: c.id, targets: [c.id], side: 'ally' };
-  ev.lines.push(`${c.name}「アルゴル、おねがい！」`);
+  ev.lines.push(`${c.name}「アルゴル、お願い！」`);
   if (!st || st.kind !== 'ace' || st.won) {
     ev.lines.push('しかし、何も起こらなかった。');
     ev.c11cEat = { id: c.id, ok: false };
@@ -605,7 +605,7 @@ function eat(b, c, ev) {
   }
   if (st.eaten >= st.eatMax) {
     st.wasted++;
-    ev.lines.push('アルゴル「…もう、おなかいっぱいだ。次のカードまで、まって。」');
+    ev.lines.push('アルゴル「…もう、おなかいっぱいだ。次のカードまで、待って。」');
     ev.c11cEat = { id: c.id, ok: false, why: 'full' };
     return;
   }
@@ -679,7 +679,7 @@ function aceDown(b, c, ev) {
     post(ev).push(
       `${ACE_SHORT}「……みごと。」`,
       `${ACE_SHORT}「はかりの日に…これほどの光を、見るとは。」`,
-      `${c.name}のよろいが、ぱらぱらと、たくさんのカードにもどって…風に、ちらばっていった。`,
+      `${c.name}のよろいが、ぱらぱらと、たくさんのカードにもどって…風に、散らばっていった。`,
     );
     ev.c11cDown = { id: c.id };
     ev.upd.push(c);
@@ -698,7 +698,7 @@ export function c11cGlowTwin(b, ev) {
   if (low.length < (solo ? 1 : TWIN_LOW)) return null;
   b.c9sp.twin = true;
   const lines = post(ev);
-  lines.push('スピカ「…いっしょに！」', 'スピカの光と、遠くの小さな光が、ひとつにかさなった！「二人の光」！');
+  lines.push('スピカ「…いっしょに！」', 'スピカの光と、遠くの小さな光が、一つに重なった！「二人の光」！');
   ev.results = ev.results || [];
   const healed = [];
   for (const a of al) {

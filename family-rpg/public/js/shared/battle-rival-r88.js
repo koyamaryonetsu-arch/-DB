@@ -104,6 +104,6 @@ export function setupRivalPhantom(b, rv) {
   });
   const names = mem.map((x) => x.name).join('と');
   const words = sameWayIn(b, rv) ? rv.same || SAME_WORDS : rv.words;
-  b.emit({ t: 'msg', lines: [`${k > 1 ? names : rv.name}のまぼろしが、すがたを現した！`, `「${words}」`], dur: 2200 });
+  b.emit({ t: 'msg', lines: [`${k > 1 ? names : rv.name}のまぼろしが、姿を現した！`, `「${words}」`], dur: 2200 });
   return out;
 }

@@ -12,7 +12,7 @@ export const HIRA_PHANTOM_B_ABILITIES = {
   hi_nazotoki: sk('detective_king', {
     name: 'なぞときの大推理', kana: 'なぞときのだいすいり', mp: 24, target: 'enemies',
     effect: { type: 'deduce', base: [130, 150], thr: 80 },
-    desc: 'ばらばらの手掛かりが、1本の線につながった。敵全体それぞれの弱点を見抜いて、その属性で攻撃する。', cast: '{a}「…すべての手掛かりが、つながった！」', anim: 'holy',
+    desc: 'ばらばらの手掛かりが、1本の線につながった。敵全体それぞれの弱点を見抜いて、その属性で攻撃する。', cast: '{a}「…全ての手掛かりが、つながった！」', anim: 'holy',
   }),
   // 銀河の女王: ほうき星が 仲間の 上を とおって いやす
   hi_houkiboshi: sk('galaxy_queen', {
@@ -31,13 +31,13 @@ export const HIRA_PHANTOM_B_ABILITIES = {
         { type: 'magic', element: 'bolt', base: [70, 84], thr: 75 },
       ],
     },
-    desc: '二重呪文のさらに上。炎と氷と稲妻の呪文を、1度にとなえる。敵全体に3つのダメージ。', cast: '{a}のまわりに、3つの魔法陣がうかんだ！', anim: 'fire3',
+    desc: '二重呪文のさらに上。炎と氷と稲妻の呪文を、1度に唱える。敵全体に3つのダメージ。', cast: '{a}の周りに、3つの魔法陣がうかんだ！', anim: 'fire3',
   }),
   // 天下むそうの剣聖: 目にも とまらない 4回の 太刀
   hi_senbon: sk('sword_saint', {
     name: '千本の太刀', kana: 'せんぼんのたち', mp: 22, target: 'enemy', sword: true,
     effect: { type: 'phys', mult: 1.3, hits: 4, critBonus: 0.2 },
-    desc: '千本の刀がいっぺんにふられたように見える、目にもとまらない太刀。敵1体を4回切る。会心も出やすい。', cast: '{a}の太刀が、千本に分かれて見えた…！', anim: 'slash_heavy',
+    desc: '千本の刀がいっぺんにふられたように見える、目にも止まらない太刀。敵1体を4回切る。会心も出やすい。', cast: '{a}の太刀が、千本に分かれて見えた…！', anim: 'slash_heavy',
   }),
 };
 

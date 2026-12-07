@@ -38,44 +38,44 @@ const SK = C7_SHOP_K, K = C7_K, LK = C7_LETTER_K;
 // ───── 緑の王国の 店（ランク10・★1）─────
 const SHOP = {
   c7_kingdom_sword: { ...W('sword', 0, SK), name: '王国の騎士の剣', price: 14600, desc: '緑の王国の騎士たちの剣。つかに、川と森の紋章がほってある。' },
-  c7_kingdom_spear: { ...W('spear', 0, SK), name: '王国の騎士のやり', price: 13800, desc: '緑の王国の騎士たちのやり。長くて、まっすぐ。' },
-  c7_kingdom_dagger: { ...W('dagger', 0, SK), name: '川石の短剣', price: 11200, desc: '川の青い石をみがいた短剣。水にぬれると、きらきら光る。' },
+  c7_kingdom_spear: { ...W('spear', 0, SK), name: '王国の騎士のやり', price: 13800, desc: '緑の王国の騎士たちのやり。長くて、真っ直ぐ。' },
+  c7_kingdom_dagger: { ...W('dagger', 0, SK), name: '川石の短剣', price: 11200, desc: '川の青い石を磨いた短剣。水にぬれると、きらきら光る。' },
   c7_kingdom_whip: { ...W('whip', 0, SK), name: 'つたあみのムチ', price: 11800, desc: '森のつたを、何本もあんだムチ。' },
   c7_kingdom_staff: { ...W('staff', 0, SK), name: '川やなぎのつえ', price: 12400, bonus: { mag: 8, heal: 6 }, desc: '川べのやなぎの木のつえ。魔力と回復の力が少し上がる。' },
   c7_kingdom_fan: { ...W('fan', 0, SK), name: 'はすの葉のおうぎ', price: 11600, desc: '大きなはすの葉でつくったおうぎ。あおぐと、すずしい風。' },
-  c7_kingdom_mail: { ...A('heavy', 0, SK), name: '王国の騎士のよろい', bonus: { agi: -2 }, price: 15200, desc: '緑の王国の騎士たちのよろい。むねに、川と森の紋章。' },
+  c7_kingdom_mail: { ...A('heavy', 0, SK), name: '王国の騎士のよろい', bonus: { agi: -2 }, price: 15200, desc: '緑の王国の騎士たちのよろい。胸に、川と森の紋章。' },
   c7_river_robe: { ...A('robe', 0, SK), name: '川べのローブ', bonus: { mag: 6 }, price: 13200, desc: '川の水の色にそめたローブ。魔力が少し上がる。' },
   c7_kingdom_shield: { ...S(0, SK), name: '王国の騎士のたて', price: 11400, desc: '緑の王国の騎士たちの、緑色のたて。' },
-  c7_kingdom_helm: { ...H(true, 0, SK), name: '王国の騎士のかぶと', price: 10800, desc: '緑の王国の騎士たちのかぶと。てっぺんに、みどりの羽かざり。' },
+  c7_kingdom_helm: { ...H(true, 0, SK), name: '王国の騎士のかぶと', price: 10800, desc: '緑の王国の騎士たちのかぶと。てっぺんに、緑の羽かざり。' },
   c7_kingdom_hat: { ...H(false, 0, SK), name: 'はすのぼうし', price: 9400, desc: 'はすの葉の形のぼうし。雨の日も、へいき。' },
 };
 
 const TK = { src: 'c7' };
 const TREASURE = {
   // 1階（今の かれた 水路と 重なる 入口）
-  c7t_ripple_ring: { ...C(), ...TK, name: '水の輪の指輪', bonus: { mag: 14, heal: 12, agi: 10, hp: 30 }, resist: { ice: 0.8, silence: 0.6 }, desc: '水面にひろがる輪の形の指輪。だれでも装備でき、魔力と回復の力が上がる。マホトーンにかかりにくい。' },
-  c7t_reed_boomerang: { ...W('boomerang', 4, K[1]), ...TK, name: 'アシのブーメラン', bonus: { agi: 10 }, resist: { ice: 0.85 }, desc: '川べのかたいアシをたばねたブーメラン。氷に少し強い。' },
+  c7t_ripple_ring: { ...C(), ...TK, name: '水の輪の指輪', bonus: { mag: 14, heal: 12, agi: 10, hp: 30 }, resist: { ice: 0.8, silence: 0.6 }, desc: '水面に広がる輪の形の指輪。だれでも装備でき、魔力と回復の力が上がる。マホトーンにかかりにくい。' },
+  c7t_reed_boomerang: { ...W('boomerang', 4, K[1]), ...TK, name: 'アシのブーメラン', bonus: { agi: 10 }, resist: { ice: 0.85 }, desc: '川べのかたいアシを束ねたブーメラン。氷に少し強い。' },
   // 2階
   c7t_lotus_hat: { ...H(false, 4, K[2]), ...TK, name: 'はすの花のぼうし', bonus: { mag: 12, hp: 24 }, resist: { ice: 0.8, confuse: 0.7 }, desc: 'ピンクのはすの花のぼうし。氷に強く、混乱しにくい。' },
-  c7t_fang_dagger: { ...W('dagger', 4, K[2]), ...TK, name: 'ウツボのキバの短剣', bonus: { agi: 12 }, onHit: { status: 'poison', chance: 0.15 }, desc: '大ウツボのキバの短剣。ときどき毒にする。' },
+  c7t_fang_dagger: { ...W('dagger', 4, K[2]), ...TK, name: 'ウツボのキバの短剣', bonus: { agi: 12 }, onHit: { status: 'poison', chance: 0.15 }, desc: '大ウツボのキバの短剣。時々毒にする。' },
   // 3階
   c7t_fall_robe: { ...A('robe', 4, K[3]), ...TK, name: '滝のローブ', bonus: { mag: 16, heal: 10 }, resist: { ice: 0.75, fire: 0.85 }, desc: '流れ落ちる滝のように、すそがゆれるローブ。氷に強く、炎に少し強い。' },
-  c7t_shell_fan: { ...W('fan', 4, K[3]), ...TK, name: '貝殻のおうぎ', bonus: { mag: 10, agi: 8 }, resist: { ice: 0.85 }, desc: 'にじ色の貝殻をならべたおうぎ。氷に少し強い。' },
+  c7t_shell_fan: { ...W('fan', 4, K[3]), ...TK, name: '貝殻のおうぎ', bonus: { mag: 10, agi: 8 }, resist: { ice: 0.85 }, desc: 'にじ色の貝殻を並べたおうぎ。氷に少し強い。' },
   // 4階
-  c7t_jade_shield: { ...S(4, K[4]), ...TK, name: 'ひすいのたて', bonus: { hp: 30 }, resist: { ice: 0.8, bolt: 0.85 }, desc: 'みどりのひすいをはめこんだたて。氷に強く、雷に少し強い。' },
+  c7t_jade_shield: { ...S(4, K[4]), ...TK, name: 'ひすいのたて', bonus: { hp: 30 }, resist: { ice: 0.8, bolt: 0.85 }, desc: '緑のひすいをはめこんだたて。氷に強く、雷に少し強い。' },
   c7t_current_whip: { ...W('whip', 4, K[4]), ...TK, name: '水流のムチ', bonus: { str: 8, agi: 8 }, resist: { ice: 0.85 }, desc: '水の流れのように、しなるムチ。氷に少し強い。' },
   // 5階（休み所）
   c7t_temple_gi: { ...A('gi', 4, K[5]), ...TK, name: '水の神殿の道着', bonus: { str: 12, agi: 14, hp: 30 }, resist: { ice: 0.8, sleep: 0.6 }, desc: '神殿の守り手が着ていた道着。力と素早さが上がる。ねむりにくい。' },
   c7t_whirl_axe: { ...W('axe', 4, K[5]), ...TK, name: '大うずのオノ', bonus: { str: 14 }, crit: 0.03, desc: 'オノの先に、うずまきの模様があるオノ。会心が出やすい。' },
   // 6階
   c7t_coral_helm: { ...H(true, 4, K[6]), ...TK, name: 'さんごのかぶと', bonus: { hp: 36, def: 6 }, resist: { ice: 0.8, dark: 0.85 }, desc: '赤いさんごでかざったかぶと。氷に強く、闇に少し強い。' },
-  c7t_tide_claw: { ...W('claw', 4, K[6]), ...TK, name: 'しおのツメ', bonus: { agi: 14, str: 6 }, resist: { ice: 0.85 }, desc: 'しおが満ちる時に、するどく光るツメ。氷に少し強い。' },
+  c7t_tide_claw: { ...W('claw', 4, K[6]), ...TK, name: 'しおのツメ', bonus: { agi: 14, str: 6 }, resist: { ice: 0.85 }, desc: '潮が満ちる時に、するどく光るツメ。氷に少し強い。' },
   // 7階（休み所）
-  c7t_jade_mail: { ...A('heavy', 4, K[7]), ...TK, name: 'ひすいのよろい', bonus: { hp: 40 }, resist: { ice: 0.75, bolt: 0.85 }, desc: 'みどりのひすいの板をつないだよろい。氷に強く、雷に少し強い。' },
+  c7t_jade_mail: { ...A('heavy', 4, K[7]), ...TK, name: 'ひすいのよろい', bonus: { hp: 40 }, resist: { ice: 0.75, bolt: 0.85 }, desc: '緑のひすいの板をつないだよろい。氷に強く、雷に少し強い。' },
   c7t_spring_staff: { ...W('staff', 4, K[7]), ...TK, name: 'いずみのつえ', bonus: { mag: 32, heal: 26 }, mpRegen: 1, resist: { ice: 0.8 }, desc: '先から、きれいな水が湧き出るつえ。魔力と回復の力が上がる。行動するたびにMPが1もどる。' },
   // 8階（ボスの 間の 前）
   c7t_star_mantle: { ...A('cloth', 4, K[8]), ...TK, name: '水の守り星のマント', bonus: { agi: 18, mag: 8, hp: 30 }, resist: { ice: 0.75, silence: 0.5 }, desc: '水の守り星の光をおった、青いマント。マホトーンにかかりにくい。' },
-  c7t_temple_sword: { ...W('sword', 4, K[8]), ...TK, name: 'みどりの神殿の剣', bonus: { str: 14, agi: 10 }, resist: { ice: 0.75, dark: 0.85 }, desc: '神殿の一番おくに、ねむっていた剣。千年の紋章の剣より、少し強い。氷に強い。' },
+  c7t_temple_sword: { ...W('sword', 4, K[8]), ...TK, name: '緑の神殿の剣', bonus: { str: 14, agi: 10 }, resist: { ice: 0.75, dark: 0.85 }, desc: '神殿の一番奥に、ねむっていた剣。千年の紋章の剣より、少し強い。氷に強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────
@@ -84,16 +84,16 @@ const BOSS = {
   // 水門の ウツボきょうだい: 1人 1つの アクセサリー（drops.boss）と、ウツボのムチ（drops.rare の 1回に 1回）
   c7g_twin_charm: {
     ...C(3), ...PB, boss: 'c7_gate', unique: true, name: '双子のお守り', bonus: { hp: 92, str: 22, def: 20, mag: 22, agi: 20, heal: 16 }, resist: { ice: 0.7, bolt: 0.8, confuse: 0.5 },
-    desc: 'ウツボの兄弟が、2ひきで守っていた、2つの玉のお守り。だれでも装備でき、すべての力が大きく上がる。',
+    desc: 'ウツボの兄弟が、2ひきで守っていた、2つの玉のお守り。だれでも装備でき、全ての力が大きく上がる。',
   },
   c7g_eel_whip: {
     ...W('whip', 5, 1.6), ...PB, boss: 'c7_gate', name: 'ウツボのムチ', bonus: { str: 12, agi: 12 }, onHit: { status: 'paralyze', chance: 0.1 }, resist: { bolt: 0.75 },
-    desc: 'ウツボの兄弟のしっぽのような、長いムチ。今までのどのムチよりも強い。ときどきビリッとしびれさせる。',
+    desc: 'ウツボの兄弟のしっぽのような、長いムチ。今までのどのムチよりも強い。時々ビリッとしびれさせる。',
   },
   // うずの魔女オクタリア: 1人 1つの アクセサリーと、三つまたのほこ（今までで いちばん 強い やり）
   c7t_witch_charm: {
     ...C(3), ...PB, boss: 'c7_temple', unique: true, name: '声の貝のお守り', bonus: { hp: 96, str: 24, def: 20, mag: 24, agi: 20, heal: 18 }, resist: { ice: 0.6, silence: 0.4, dark: 0.7, confuse: 0.5 },
-    desc: 'オクタリアの声の貝の、小さなかけら。もう、だれの声もうばわない。だれでも装備でき、すべての力が大きく上がる。マホトーンにかかりにくい。',
+    desc: 'オクタリアの声の貝の、小さなかけら。もう、だれの声もうばわない。だれでも装備でき、全ての力が大きく上がる。マホトーンにかかりにくい。',
   },
   c7t_trident: {
     ...W('spear', 5, 1.64), ...PB, boss: 'c7_temple', name: '三つまたのほこ', bonus: { str: 16, mag: 12, agi: 8 }, resist: { ice: 0.6, bolt: 0.8 },
@@ -104,10 +104,10 @@ const BOSS = {
 // ───── 時をこえる手紙の ごほうび（src: 'letter7'。千年前で うめた 物が、今の その 場所で 見つかる）─────
 const LT = { src: 'letter7' };
 const LETTER = {
-  c7l_letter_ring: { ...C(4), ...LT, name: '千年の手紙の指輪', bonus: { hp: 40, str: 12, mag: 12, agi: 12, heal: 10 }, resist: { dark: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった指輪。だれでも装備でき、すべての力が上がる。' },
-  c7l_oasis_staff: { ...W('staff', 4, LK), ...LT, name: 'オアシスの木のつえ', bonus: { mag: 30, heal: 30 }, mpRegen: 1, resist: { fire: 0.8 }, desc: '千年前にうめた木の実が、今のオアシスの木になった。その木のえだのつえ。行動するたびにMPが1もどる。' },
+  c7l_letter_ring: { ...C(4), ...LT, name: '千年の手紙の指輪', bonus: { hp: 40, str: 12, mag: 12, agi: 12, heal: 10 }, resist: { dark: 0.85 }, desc: '千年前の手紙と一緒に、埋めてあった指輪。だれでも装備でき、全ての力が上がる。' },
+  c7l_oasis_staff: { ...W('staff', 4, LK), ...LT, name: 'オアシスの木のつえ', bonus: { mag: 30, heal: 30 }, mpRegen: 1, resist: { fire: 0.8 }, desc: '千年前に埋めた木の実が、今のオアシスの木になった。その木のえだのつえ。行動するたびにMPが1もどる。' },
   c7l_river_boomerang: { ...W('boomerang', 4, LK), ...LT, name: '千年の川のブーメラン', bonus: { agi: 14, str: 6 }, resist: { ice: 0.8 }, desc: '千年前の川の石でつくったブーメラン。今は砂の中から出てきた。氷に強い。' },
-  c7l_kingdom_crown: { ...H(false, 4, LK), ...LT, name: '緑の王国のかんむり', bonus: { hp: 40, mag: 10, heal: 10 }, resist: { ice: 0.8, confuse: 0.6 }, desc: '千年前の王国の、小さなかんむり。いつか、だれかに見つけてほしくて、うめてあった。' },
+  c7l_kingdom_crown: { ...H(false, 4, LK), ...LT, name: '緑の王国のかんむり', bonus: { hp: 40, mag: 10, heal: 10 }, resist: { ice: 0.8, confuse: 0.6 }, desc: '千年前の王国の、小さなかんむり。いつか、だれかに見つけてほしくて、埋めてあった。' },
 };
 
 for (const it of [...Object.values(TREASURE), ...Object.values(BOSS), ...Object.values(LETTER)]) {

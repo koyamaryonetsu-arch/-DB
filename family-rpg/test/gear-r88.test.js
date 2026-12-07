@@ -62,7 +62,7 @@ test('第88回: 品の データ（YAIBA 26・スーパー宝貝 7・作品・�
     for (const x of it.fx || []) assert.ok(GEAR_FX[x.k] && x.v > 0, `${id}: ${x.k}`);
     if (it.use) {
       const a = ABILITIES[it.use.ability];
-      assert.ok(a && a.hidden && a.mp === 0 && !a.job, `${id}: かくし技 ${it.use.ability}`);
+      assert.ok(a && a.hidden && a.mp === 0 && !a.job, `${id}: 隠し技 ${it.use.ability}`);
     }
     if (it.set) assert.ok(GEAR_SETS[it.set].items.includes(id), `${id}: そろい`);
     if (it.reach) assert.ok(['group', 'all'].includes(it.reach), id);
@@ -127,7 +127,7 @@ test('第88回: 強さ（伝説 ＝ ★5・その 種類の 今 一番 強い �
 });
 
 // ───────────── 生まれつきの 効果 ─────────────
-test('第88回: 生まれつきの 効果（錬金と 同じ 計算・わくを へらさない・消えない・どの 部位でも）', () => {
+test('第88回: 生まれつきの 効果（錬金と 同じ 計算・わくを 減らさない・消えない・どの 部位でも）', () => {
   const c = hero();
   c.equip.weapon = 'r88_raijin_sword';
   assert.equal(gearFxTotals(c).el_bolt, 5);
@@ -164,7 +164,7 @@ test('第88回: 生まれつきの 効果（錬金と 同じ 計算・わくを 
 });
 
 // ───────────── とどく 広さ ─────────────
-test('第88回: とどく 広さ（物ほしざお ＝ 1グループ・禁べん ＝ 敵全体。2体めから 少し 弱い）', () => {
+test('第88回: 届く 広さ（物ほしざお ＝ 1グループ・禁べん ＝ 敵全体。2体めから 少し 弱い）', () => {
   const c = hero('warrior');
   c.equip.weapon = 'r88_monohoshi';
   let b = fight([c], ['rockman', 'rockman', 'rockman', 'pururin']);
@@ -176,7 +176,7 @@ test('第88回: とどく 広さ（物ほしざお ＝ 1グループ・禁べん
   let ev = ev0();
   b.perform(me, { type: 'attack', target: b.enemies[0].id }, ev);
   assert.equal(b.enemies.filter((e) => e.hp < e.maxHp).length, 3, ev.lines.join('/'));
-  assert.ok(ev.lines.some((l) => l.includes('遠くまでとどいた')));
+  assert.ok(ev.lines.some((l) => l.includes('遠くまで届いた')));
   // 禁べん（ムチは もともと グループ → 敵全体）
   const d = hero('taikobo');
   d.equip.weapon = 'r88_kinben';
@@ -240,7 +240,7 @@ test('第88回: 使う（雷公べん: 1つの 戦いで 1回・MPなし・道�
 });
 
 // ───────────── 玉 ─────────────
-test('第88回: 玉（つけた 人の 武器の ふつうの 攻撃に 属性。武器に 属性が あれば そちらが 先）', () => {
+test('第88回: 玉（つけた 人の 武器の 普通の 攻撃に 属性。武器に 属性が あれば そちらが 先）', () => {
   const c = hero();
   c.equip.weapon = 'r88_kikuichi';
   c.equip.acc = 'r88_orb_fire';
@@ -323,7 +323,7 @@ test('第88回: そろい party（パーティーで つけた 数。全員に�
     assert.equal(me.maxHp, st.maxHp + 50);
     assert.ok(me.resist.fire <= 0.5);
     assert.ok(me.gearFx.some((x) => x.kind === 'chase' && x.v >= 5));
-    assert.equal(computeStats(b1).atk, st.atk, '強さの まどは かわらない（戦いの 中だけ）');
+    assert.equal(computeStats(b1).atk, st.atk, '強さの 窓は 変わらない（戦いの 中だけ）');
   } finally {
     ITEMS.r88_orb_fire.set = keep.fire;
     ITEMS.r88_orb_ice.set = keep.ice;

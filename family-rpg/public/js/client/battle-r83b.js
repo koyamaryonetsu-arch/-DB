@@ -22,8 +22,8 @@ if (typeof document !== 'undefined' && !document.getElementById('r83b-css')) {
 export function r83bMarks(a) {
   const out = [];
   if (a?.side !== 'ally' || a.alive === false) return out;
-  if (a.oni > 0) out.push({ text: `おにの手+${a.oni}%`, cls: 'oni' });
-  if (a.oniAwake > 0) out.push({ text: `かくせい${a.oniAwake}`, cls: 'oak' });
+  if (a.oni > 0) out.push({ text: `鬼の手+${a.oni}%`, cls: 'oni' });
+  if (a.oniAwake > 0) out.push({ text: `覚醒${a.oniAwake}`, cls: 'oak' });
   if (a.teShield) out.push({ text: '体をはる', cls: 'up' });
   return out;
 }
@@ -33,7 +33,7 @@ export function r83bPresent(view, ev) {
   const g = view.game;
   if (ev.oniOn) {
     view.glowStatus(ev.oniOn, '#ff3a2a');
-    view.banner('おにの手！', 'danger');
+    view.banner('鬼の手！', 'danger');
     g.audio.sfx('warn');
   } else if (ev.oniUp) view.glowStatus(ev.oniUp, '#ff6a4a');
   if (ev.oniOff) view.glowStatus(ev.oniOff, '#ffffff');

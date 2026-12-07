@@ -26,7 +26,7 @@ test('第49回 O5: 6章の 93技を 全部 つないだ・1技 1anim', () => {
   assert.ok(AX_SKILLS_O5.dt_bentou === 'ox_bentou_todoke' && 'ox_bentou_todoke' in AX_TIME_O5);
 });
 
-test('第49回 O5: 構えは みじかい（basic 200・ほか 300 まで）・気なし・合体技は ため なし', () => {
+test('第49回 O5: 構えは 短い（basic 200・ほか 300 まで）・気なし・合体技は ため なし', () => {
   for (const [anim, e] of Object.entries(AX_TIME_O5)) {
     if (!e.charge) continue;
     assert.notEqual(e.charge.kind, 'ki', anim);
@@ -68,7 +68,7 @@ test('第49回 O5: 名前の 小物が 大きく（8px 以上）出る', () => {
   }
 });
 
-test('第49回 O5: なかまは 段が 上がるほど 大きく・長く（スリッパ → ビンタ の つぶが ふえる）', () => {
+test('第49回 O5: なかまは 段が 上がるほど 大きく・長く（スリッパ → ビンタ の つぶが 増える）', () => {
   const n = ['ox_saikyou_slipper', 'ox_okan_binta'].map((a) => r.plans[Object.keys(AX_SKILLS_O5).find((k) => AX_SKILLS_O5[k] === a)].maxParts);
   assert.ok(n[1] > n[0], `${n}`);
   for (const fam of Object.values(AX_FAMILIES_O5)) {
@@ -80,7 +80,7 @@ test('第49回 O5: なかまは 段が 上がるほど 大きく・長く（ス�
   assert.ok(tetsu >= 4, `${tetsu}`);
 });
 
-test('第49回 O5: 料理の 炎は 炎の 色・中華なべの 炎は 段で 竜巻が ふえる', () => {
+test('第49回 O5: 料理の 炎は 炎の 色・中華なべの 炎は 段で 竜巻が 増える', () => {
   const tw = (a) => snap(a).filter((p) => p.kind === 'o5Twister').length;
   assert.equal(tw('ox_tsuyobi'), 0);
   assert.ok(tw('ox_daikaryoku_itame') >= 2);

@@ -35,7 +35,7 @@ const K = C10A_K, SK = C10A_SHOP_K;
 const SHOP = {
   c10as_mail: { ...A('heavy', 0, SK.lo), name: 'ふた色のよろい', price: 43800, bonus: { hp: 20 }, desc: '赤と緑の、2つの星の音の色にそめた、よろい。HPが少し上がる。' },
   c10as_robe: { ...A('robe', 0, SK.mid), name: 'ふた色のローブ', price: 41600, bonus: { mag: 8 }, desc: '赤と緑の糸で、丁寧におったローブ。魔力が少し上がる。' },
-  c10as_shield: { ...S(0, SK.mid), name: 'ふた色のたて', price: 40800, desc: '赤と緑の、2つの星がならんだ、まるいたて。' },
+  c10as_shield: { ...S(0, SK.mid), name: 'ふた色のたて', price: 40800, desc: '赤と緑の、2つの星がならんだ、丸いたて。' },
   c10as_helm: { ...H(true, 0, SK.hi), name: 'ふた色のかぶと', price: 42200, bonus: { def: 6 }, desc: '赤と緑の、はねかざりのついたかぶと。守りが少し上がる。' },
 };
 
@@ -51,7 +51,7 @@ const TREASURE = {
   c10gt_root_robe: { ...A('robe', 4, K.g3), ...TG, name: '根の国のローブ', bonus: { mag: 18, heal: 16 }, resist: { poison: 0.7, sleep: 0.8 }, desc: '光るほうしの模様の、やわらかいローブ。魔力と回復の力が上がる。毒とねむりに強い。' },
   c10gt_tree_shield: { ...S(4, K.g6), ...TG, name: '大木のたて', bonus: { hp: 54 }, resist: { wind: 0.85, light: 0.9 }, desc: '根の国の大木の、かたい木の皮でできたたて。HPが上がる。風に少し強い。' },
   // おまけの 部屋（緑の 道。赤の 音で 火の 花が さく 所）
-  c10gt_flower_hat: { ...H(false, 4, K.gBonus), ...TG, name: '火の花のぼうし', bonus: { hp: 48, mag: 14, heal: 12 }, resist: { ice: 0.85 }, desc: 'こおったつぼみが、ぱっと開いた火の花のぼうし。HPと魔力が上がる。氷に少し強い。' },
+  c10gt_flower_hat: { ...H(false, 4, K.gBonus), ...TG, name: '火の花のぼうし', bonus: { hp: 48, mag: 14, heal: 12 }, resist: { ice: 0.85 }, desc: '凍ったつぼみが、ぱっと開いた火の花のぼうし。HPと魔力が上がる。氷に少し強い。' },
 };
 
 // ───── 中ボスの 品（src: 'pastboss'。かならず 1つずつ）─────
@@ -60,12 +60,12 @@ const BOSS = {
   // ドクター・タマゴン: はつめいの ゴーグル
   c10rb_goggles: {
     ...C(3), ...PB, boss: 'c10r_tamagon', unique: true, name: 'はつめいゴーグル', bonus: { hp: 128, str: 34, def: 32, mag: 33, agi: 32, heal: 28 }, resist: { fire: 0.8, blind: 0.6 },
-    desc: 'タマゴンが、おとしていった大きなゴーグル。だれでも装備でき、すべての力が大きく上がる。炎に強い。',
+    desc: 'タマゴンが、落としていった大きなゴーグル。だれでも装備でき、全ての力が大きく上がる。炎に強い。',
   },
   // カビだんしゃく モルド: かため めがね
   c10gb_monocle: {
     ...C(3), ...PB, boss: 'c10g_mold', unique: true, name: 'だんしゃくのかためがね', bonus: { hp: 126, str: 32, def: 34, mag: 35, agi: 30, heal: 30 }, resist: { poison: 0.6, dark: 0.85 },
-    desc: 'モルドが、おとしていった金のふちのかためがね。だれでも装備でき、すべての力が大きく上がる。毒に強い。',
+    desc: 'モルドが、落としていった金のふちの固めがね。だれでも装備でき、全ての力が大きく上がる。毒に強い。',
   },
 };
 

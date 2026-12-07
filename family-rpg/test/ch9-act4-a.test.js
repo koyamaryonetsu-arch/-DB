@@ -79,9 +79,9 @@ async function useStone(bot, id, label, opts) {
   await go(bot, Math.floor(f.x), Math.floor(f.y), opts);
   // えらぶ 物の 番号は その 時の ようすで かわる（サーバーの 台本で ラベルを 見つける）
   const st = stoneSteps9d(bot.world, bot.s, id).find((x) => x[0] === 'choice');
-  assert.ok(st, `${id}: えらぶ 物が ある`);
+  assert.ok(st, `${id}: 選ぶ 物が ある`);
   const idx = st[2].findIndex((l) => l.includes(label));
-  assert.ok(idx >= 0, `${id}: 「${label}」が えらべる（${st[2].join('/')}）`);
+  assert.ok(idx >= 0, `${id}: 「${label}」が 選べる（${st[2].join('/')}）`);
   bot.choice = idx;
   bot.send({ t: 'interact', kind: 'tile', x: s.x, y: s.y });
   await play(bot, opts);
@@ -89,7 +89,7 @@ async function useStone(bot, id, label, opts) {
 }
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束: マップ 3まい・タイル 471〜・宝箱の id・一本の 線・ひびきの石・台本・やり直しの 行き先・字の きまり', () => {
+test('名前の 約束: マップ 3まい・タイル 471〜・宝箱の id・一本の 線・ひびきの石・台本・やり直しの 行き先・字の 決まり', () => {
   assert.deepEqual(CH9D_MAPS, ['c9d_g1', 'c9d_g2', 'c9d_grave']);
   for (const id of C9D_MAP_IDS) {
     const m = MAPS[id];
@@ -149,13 +149,13 @@ test('名前の 約束: マップ 3まい・タイル 471〜・宝箱の id・�
   assert.ok(ENCOUNTER_TABLES.t9d_lane && ENCOUNTER_TABLES.t9d_lane2 && FIXED_ENCOUNTERS.c9d_mu);
 });
 
-test('幕を 開けた（PART3_ACT4_OPEN）: 第3幕 クリアの 目標・前の 文の なおし・黄の 台の 前で 始まる（閉じた 形も のこる）', () => {
+test('幕を 開けた（PART3_ACT4_OPEN）: 第3幕 クリアの 目標・前の 文の なおし・黄の 台の 前で 始まる（閉じた 形も 残る）', () => {
   assert.equal(PART3_ACT4_OPEN, true);
   assert.equal(act3ClearObjective(), C9D_OBJ.start);
   assert.equal(act3ClearObjective(false), C9C_OBJ.act3);
   assert.equal(ACT3_END_OLD, '第3部　第1章　第4幕へ（続きはアップデートで！）');
   const a3 = flagsOf(...UPTO('c9_act3'));
-  assert.equal(objectiveFromFlags({ flags: a3 }), C9D_OBJ.start, '第3幕 クリアの 目標は 第4幕の はじまり');
+  assert.equal(objectiveFromFlags({ flags: a3 }), C9D_OBJ.start, '第3幕 クリアの 目標は 第4幕の 始まり');
   const old = { flags: a3, objective: ACT3_END_OLD };
   repairObjective(old);
   assert.equal(old.objective, C9D_OBJ.start, '前の 文は なおる');
@@ -168,7 +168,7 @@ test('幕を 開けた（PART3_ACT4_OPEN）: 第3幕 クリアの 目標・前�
   assert.deepEqual(closed.c9d_song_event(ctx(a3)), []);
   assert.ok(SCRIPTS.c9d_song_event(ctx(a3)).length > 0);
   assert.ok(JSON.stringify(SCRIPTS.c9d_song_event(ctx(a3))).includes('第4幕　星の墓場'), '題の 画面');
-  assert.ok(JSON.stringify(SCRIPTS.c9c_ped(ctx(a3))).includes('c9_song1'), '黄の 台を しらべても 始まる');
+  assert.ok(JSON.stringify(SCRIPTS.c9c_ped(ctx(a3))).includes('c9_song1'), '黄の 台を 調べても 始まる');
   assert.deepEqual(SCRIPTS.c9d_song_event(ctx(flagsOf(...UPTO('c9_note1')))), [], '第3幕の 間は 始まらない');
   // 岸の とびら・石は c9_song1 から（閉じて いる 間は 出ない）
   const river = MAPS.c9c_river;
@@ -232,13 +232,13 @@ test('こだま（2階の 最後の 石 3つ）: 2つめから 3つめまで 一
   const p = pathFor(map, Math.floor(a.x), Math.floor(a.y), Math.floor(b.x), Math.floor(b.y), has);
   assert.ok(p);
   const sec = p.length / WALK;
-  assert.ok(sec < C9D_FORK_SECONDS / 3, `${p.length}マス ${sec.toFixed(1)}びょう（しらべる 時間を 入れても 間に 合う）`);
+  assert.ok(sec < C9D_FORK_SECONDS / 3, `${p.length}マス ${sec.toFixed(1)}びょう（調べる 時間を 入れても 間に 合う）`);
   // 1つめ（スピカ）は 左の 道の おく（echo4 の 橋の 先）
   assert.ok(!pathFor(map, Math.floor(a.x), Math.floor(a.y), Math.floor(stoneFront9d(s1).x), Math.floor(stoneFront9d(s1).y), () => false));
   assert.ok(pathFor(map, Math.floor(a.x), Math.floor(a.y), Math.floor(stoneFront9d(s1).x), Math.floor(stoneFront9d(s1).y), has));
 });
 
-test('明かりの 計算: スピカ 5マス・はなれた 人 1マス半・ランプ・鳴って いる 石・曲の apartStage・スピカの歌の songStage', () => {
+test('明かりの 計算: スピカ 5マス・離れた 人 1マス半・ランプ・鳴って いる 石・曲の apartStage・スピカの歌の songStage', () => {
   const map = MAPS.c9d_g1;
   assert.equal(C9D_SPICA_LIGHT, 5);
   assert.equal(C9D_APART_LIGHT, 1.5);
@@ -287,13 +287,13 @@ test('サーバー: スピカに 歌って もらう → ついて 来ない・�
   await place(bot, C9D_MAP.g1, 15, 35, 'up', opts);
   // 1 左の 石で スピカに 歌って もらう
   await useStone(bot, 'g1a', 'ここで歌ってもらう', opts);
-  assert.ok(spicaLeft9d(world, bot.s), 'スピカが 石に のこった');
+  assert.ok(spicaLeft9d(world, bot.s), 'スピカが 石に 残った');
   assert.ok(said(bot, 'はやく、もどってきてね'));
   assert.ok(!world.followerLooks(bot.s).some((f) => f.spica), 'ついて 来ない');
   const snap = c9dSnap(world, bot.s);
   assert.equal(snap.at, 'g1a');
   assert.ok(snap.lamps && snap.lamps[1] > 0, '向こう（右）の 道の ランプが 光る');
-  assert.ok(!spicaAway9d(world, bot.s), '石の そばでは いっしょ');
+  assert.ok(!spicaAway9d(world, bot.s), '石の そばでは 一緒');
   // 右の 道へ（暗い 中を 歩く）→ はなれると 戦いの 助けが ない
   await go(bot, 26, 30, opts);
   assert.ok(spicaAway9d(world, bot.s), 'はなれて いる');
@@ -339,7 +339,7 @@ test('回線が 切れた 時: スピカは リーダーの 所に もどる', a
   assert.ok(!spicaLeft9d(world, bot.s), '切れて いる 間に もどった');
 });
 
-test('家族 2人: 左右の 石を 音さで 鳴らせば 開く（スピカは リーダーと いっしょ）・スピカと いっしょの 人が 鳴らすと 向こうの ランプ', async () => {
+test('家族 2人: 左右の 石を 音さで 鳴らせば 開く（スピカは リーダーと 一緒）・スピカと 一緒の 人が 鳴らすと 向こうの ランプ', async () => {
   const world = fixedWorld(9303);
   const A = await act3Player(world, 'ソラ');
   const B = await addPlayer(world, 'ハル', 'c9_act3');
@@ -354,7 +354,7 @@ test('家族 2人: 左右の 石を 音さで 鳴らせば 開く（スピカは
   await place(leader.bot, C9D_MAP.g1, 4, 23, 'up', {});
   await place(other.bot, C9D_MAP.g1, 26, 23, 'up', {});
   await useStone(leader.bot, 'g1a', '星の音さを鳴らす', {});
-  assert.ok(c9dSnap(world, other.bot.s).lamps?.[1] > 0, 'スピカと いっしょの 人が 鳴らすと 右の ランプが 光る');
+  assert.ok(c9dSnap(world, other.bot.s).lamps?.[1] > 0, 'スピカと 一緒の 人が 鳴らすと 右の ランプが 光る');
   await useStone(other.bot, 'g1b', '星の音さを鳴らす', {});
   assert.ok(world.worldFlags(other.bot.s).c9_echo2, '2人で 開いた');
 });
@@ -369,7 +369,7 @@ test('通し（一人）: 黄の 台 → ひびきの とびら → 双子の道
   await stepOn(bot, 12, 8, opts);
   await stepOn(bot, 12, 7, opts);
   assert.ok(c.flags[C9D.song1], '黄の 台で 歌った');
-  assert.ok(said(bot, '星のうた'), '新しい 技');
+  assert.ok(said(bot, '星の歌'), '新しい 技');
   assert.equal(c.objective, C9D_OBJ.song1);
   // 2 ピラミッドの 岸: とびらの 場面 → 石 2つ
   await toShore(bot, opts);
@@ -434,9 +434,9 @@ test('通し（一人）: 黄の 台 → ひびきの とびら → 双子の道
   // 8・9 大きな くぼみ → くぼ地
   await go(bot, 15, 7, opts);
   assert.ok(c.flags[C9D.hollow] && c.flags[C9D.act4]);
-  assert.ok(said(bot, '空から、ながされたの'));
+  assert.ok(said(bot, '空から、流されたの'));
   assert.ok(said(bot, 'ここに、おれたちがいる'));
-  assert.ok(said(bot, 'おちてきた星の子'), '第1章 クリアの 題の 画面');
+  assert.ok(said(bot, '落ちてきた星の子'), '第1章 クリアの 題の 画面');
   assert.equal(bot.s.map, 'c9a_crater');
   assert.equal(c.objective, C9D_OBJ.act4);
   assert.ok(!c.flags[C9D_SEEN.g1], '小さな フラグは 消す');
@@ -444,12 +444,12 @@ test('通し（一人）: 黄の 台 → ひびきの とびら → 双子の道
   assert.ok(!C9D_MAP_IDS.some((id) => c.explored?.[id]));
 });
 
-test('目標と 行き先・仲間の 一言・すすみぐあい・しおり', () => {
+test('目標と 行き先・仲間の 一言・進みぐあい・しおり', () => {
   for (const [f, t] of CH9D_PROGRESS) {
     assert.ok(C9D_LINE.includes(f), f);
     assert.ok(CH9D_OBJECTIVE_TARGETS[t]?.length, `行き先 ${t}`);
     const talk = CH9D_OBJECTIVE_TALK[t];
-    assert.ok(talk && ['self', 'bold', 'kind', 'kid'].every((k) => talk[k]?.length > 8), `ひとこと ${t}`);
+    assert.ok(talk && ['self', 'bold', 'kind', 'kid'].every((k) => talk[k]?.length > 8), `一言 ${t}`);
   }
   assert.ok(CH9D_OBJECTIVE_TARGETS[C9D_OBJ.start] && CH9D_OBJECTIVE_TALK[C9D_OBJ.start]);
   for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(CH9D_OBJECTIVE_TALK[C9D_OBJ.start][k].length > 8);
@@ -457,7 +457,7 @@ test('目標と 行き先・仲間の 一言・すすみぐあい・しおり', 
   assert.ok(sh.includes("start: 'c9_song1', title: '星の墓場'"), 'しおりの 第4幕');
 });
 
-test('台本の きまり: くぼみの 星の 名前・だれの くぼみか・ながされた わけ・秘密・カイ・ソリトゥス・少年の わけを 書かない', () => {
+test('台本の 決まり: くぼみの 星の 名前・だれの くぼみか・流された わけ・秘密・カイ・ソリトゥス・少年の わけを 書かない', () => {
   const sets = C9D_LINE.map((f) => UPTO(f)).concat([UPTO('c9_act3')]);
   const scripts = openScripts();
   const all = JSON.stringify(sets.flatMap((fs) => Object.values(scripts).map((fn) => { try { return fn(ctx(flagsOf(...fs))); } catch { return []; } })));
@@ -468,11 +468,11 @@ test('台本の きまり: くぼみの 星の 名前・だれの くぼみか�
   // 「ながされた」は スピカの 問いと 石の 文字だけ（だれが・なぜは 書かない）
   const nag = all.match(/[^"]*ながされ[^"]*/g) || [];
   assert.ok(nag.length >= 2);
-  for (const l of nag) assert.ok(/空から、ながされたの|「空から、ながされた星」/.test(l), l);
-  assert.ok(!/ながした|ながす|だれが|なぜ/.test(all.replace(/だれか/g, '')), 'だれが・なぜは 書かない');
+  for (const l of nag) assert.ok(/空から、流されたの|「空から、流された星」/.test(l), l);
+  assert.ok(!/流した|流す|だれが|なぜ/.test(all.replace(/だれか/g, '')), 'だれが・なぜは 書かない');
   // 大きな くぼみの 場面に 星の 名前・人の 名前を 出さない（だれの くぼみか 書かない）
   const hollow = JSON.stringify(scripts.c9d_hollow_event(ctx(flagsOf(...UPTO('c9_mu')))));
-  assert.ok(!/の星」|星の名|くぼみは.*の|ノクトの昔|むかし/.test(hollow));
+  assert.ok(!/の星」|星の名|くぼみは.*の|ノクトの昔|昔/.test(hollow));
   // 少年は ひとことも 言わない（……だけ）
   const alg = hollow.match(/\["say","アルゴル","([^"]*)"\]/g) || [];
   for (const l of alg) assert.ok(l.includes('……'), l);

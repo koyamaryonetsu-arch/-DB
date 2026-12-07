@@ -36,14 +36,14 @@ export const GEAR_FX = {
   // ───── 武器 ─────
   atk: { name: '攻撃力アップ', short: '攻', slots: W, w: 10, desc: '攻撃力が上がる', text: (v) => `攻撃力+${v * 2}` },
   crit: { name: '会心', short: '会心', slots: W, w: 7, desc: '会心の一撃が出やすくなる', text: (v) => `会心+${(v * 0.8).toFixed(1)}%` },
-  ...Object.fromEntries(Object.entries(EL).map(([e, n]) => [`el_${e}`, { name: `${n}の力`, short: n, slots: W, w: 3, el: e, desc: `ふつうの攻撃が${n}の属性になる（${n}に弱い敵に強い）`, text: (v) => `${n}属性・ダメージ+${v * 2}%` }])),
+  ...Object.fromEntries(Object.entries(EL).map(([e, n]) => [`el_${e}`, { name: `${n}の力`, short: n, slots: W, w: 3, el: e, desc: `普通の攻撃が${n}の属性になる（${n}に弱い敵に強い）`, text: (v) => `${n}属性・ダメージ+${v * 2}%` }])),
   ...Object.fromEntries(Object.entries(RACE).map(([r, n]) => [`slay_${r}`, { name: `${n}キラー`, short: `${n}キラー`, slots: W, w: 2, race: r, desc: `${n}系の敵に大きなダメージ`, text: (v) => `${n}系に+${v * 4}%` }])),
-  chase: { name: '追撃', short: '追撃', slots: W, w: 6, desc: 'ふつうの攻撃のあと、ときどきもう1回攻撃する', text: (v) => `${pct(fxPower('chase', v).chance)}で追撃` },
-  drain: { name: 'HP吸収', short: '吸', slots: W, w: 6, desc: 'あたえたダメージの一部だけHPが回復する', text: (v) => `ダメージの${pct(fxPower('drain', v).rate)}回復` },
-  mana: { name: 'MP吸収', short: 'MP吸', slots: W, w: 5, desc: 'ふつうの攻撃が当たるとMPが回復する', text: (v) => `MP+${fxPower('mana', v).mp}` },
-  poison: { name: '毒の力', short: '毒', slots: W, w: 4, st: 'poison', desc: 'ときどき敵を毒にする', text: (v) => `${pct(fxPower('poison', v).chance)}で毒` },
-  sleep: { name: 'ねむりの力', short: 'ねむり', slots: W, w: 3, st: 'sleep', desc: 'ときどき敵をねむらせる', text: (v) => `${pct(fxPower('sleep', v).chance)}でねむり` },
-  paralyze: { name: 'マヒの力', short: 'マヒ', slots: W, w: 3, st: 'paralyze', desc: 'ときどき敵をマヒさせる', text: (v) => `${pct(fxPower('paralyze', v).chance)}でマヒ` },
+  chase: { name: '追撃', short: '追撃', slots: W, w: 6, desc: '普通の攻撃のあと、時々もう1回攻撃する', text: (v) => `${pct(fxPower('chase', v).chance)}で追撃` },
+  drain: { name: 'HP吸収', short: '吸', slots: W, w: 6, desc: '与えたダメージの一部だけHPが回復する', text: (v) => `ダメージの${pct(fxPower('drain', v).rate)}回復` },
+  mana: { name: 'MP吸収', short: 'MP吸', slots: W, w: 5, desc: '普通の攻撃が当たるとMPが回復する', text: (v) => `MP+${fxPower('mana', v).mp}` },
+  poison: { name: '毒の力', short: '毒', slots: W, w: 4, st: 'poison', desc: '時々敵を毒にする', text: (v) => `${pct(fxPower('poison', v).chance)}で毒` },
+  sleep: { name: 'ねむりの力', short: 'ねむり', slots: W, w: 3, st: 'sleep', desc: '時々敵をねむらせる', text: (v) => `${pct(fxPower('sleep', v).chance)}でねむり` },
+  paralyze: { name: 'マヒの力', short: 'マヒ', slots: W, w: 3, st: 'paralyze', desc: '時々敵をマヒさせる', text: (v) => `${pct(fxPower('paralyze', v).chance)}でマヒ` },
   useIo: { name: 'イオの力', short: 'イオ', slots: W, w: 3, use: 'io', useHi: 'iora', desc: '戦いの道具で使うと敵全体にイオ（何回でも）', text: (v) => (v >= USE_HI_V ? '道具でイオラ' : '道具でイオ') },
   // ───── 防具（よろい・たて・頭）─────
   hp: { name: 'HPアップ', short: 'HP', slots: A, w: 10, desc: '最大HPが上がる', text: (v) => `最大HP+${v * 6}` },
@@ -53,11 +53,11 @@ export const GEAR_FX = {
   ...Object.fromEntries([['sleep', 'ねむり'], ['poison', '毒'], ['paralyze', 'マヒ'], ['confuse', '混乱']].map(([s, n]) => [`guard_${s}`, { name: `${n}を防ぐ`, short: `${n}守`, slots: A, w: 3, guard: s, desc: `${n}にかかりにくくなる`, text: (v) => `${n}に${pct(1 - fxPower(`guard_${s}`, v).mult)}強い` }])),
   regen: { name: 'いやし', short: 'いやし', slots: A, w: 5, desc: '行動するたびにHPが少し回復する', text: (v) => `行動ごとに最大HPの${(fxPower('regen', v).rate * 100).toFixed(1)}%` },
   mpregen: { name: 'MPのいずみ', short: 'MP', slots: A, w: 4, desc: '行動するたびにMPが少し回復する', text: (v) => `行動ごとにMP+${fxPower('mpregen', v).mp}` },
-  counter: { name: '反撃', short: '反撃', slots: A, w: 4, desc: 'ふつうの攻撃をされるとときどきやりかえす', text: (v) => `${pct(fxPower('counter', v).chance)}で反撃` },
+  counter: { name: '反撃', short: '反撃', slots: A, w: 4, desc: '普通の攻撃をされると時々やりかえす', text: (v) => `${pct(fxPower('counter', v).chance)}で反撃` },
   evade: { name: 'みかわし', short: 'かわし', slots: A, w: 4, desc: '敵の攻撃をかわしやすくなる', text: (v) => `かわす+${(v * 0.8).toFixed(1)}%` },
   // 第88回 G13班: ふんばる（作品の 品の 生まれつきの 効果・そろいの 効果だけ。れん金では 出ない〈アクセには れん金が できない〉。
   //   1つの 戦いで 1回、たおれる ダメージを 受けても HP1 で のこる。値が いくつでも 1回。shared/battle-r88.js の r88Endure）
-  endure: { name: 'ふんばる', short: 'ふんばる', slots: ['acc'], w: 1, desc: '1つの戦いで1回、たおれるダメージを受けてもHP1でのこる', text: () => '1つの戦いで1回、HP1でのこる' },
+  endure: { name: 'ふんばる', short: 'ふんばる', slots: ['acc'], w: 1, desc: '1つの戦いで1回、倒れるダメージを受けてもHP1で残る', text: () => '1つの戦いで1回、HP1で残る' },
 };
 export const GEAR_FX_ORDER = Object.keys(GEAR_FX);
 

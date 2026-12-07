@@ -81,7 +81,7 @@ const monsters = (c) => (c.companions || []).filter((e) => e.kind === 'monster')
 const toasts = (bot, from = 0) => bot.msgs.slice(from).filter((m) => m.t === 'toast').map((m) => m.text);
 const said = (bot, re, from = 0) => bot.msgs.slice(from).filter((m) => m.t === 'script' && !m.spectator).some((m) => m.steps.some((st) => st[0] === 'say' && re.test(st[2])));
 
-test('家族3人: リーダーが 仲間に すると、いっしょに 戦った 2人の 酒場にも 同じ まものが 入る（図鑑・知らせ）', { timeout: 90000 }, async () => {
+test('家族3人: リーダーが 仲間に すると、一緒に 戦った 2人の 酒場にも 同じ まものが 入る（図鑑・知らせ）', { timeout: 90000 }, async () => {
   const { world, bots, chars } = await family();
   const [papa, yui, ken] = bots;
   const [pc, yc, kc] = chars;
@@ -105,7 +105,7 @@ test('家族3人: リーダーが 仲間に すると、いっしょに 戦っ�
   for (const [c, before] of [[yc, yuiParty], [kc, []]]) {
     const e = monsters(c).filter((x) => x.species === 'pururin').at(-1);
     assert.ok(e, `${c.name}の 酒場に 入った`);
-    assert.equal(e.char.level, 1, 'レベル1（ふつうに 仲間に なった 時と 同じ）');
+    assert.equal(e.char.level, 1, 'レベル1（普通に 仲間に なった 時と 同じ）');
     assert.equal(e.char.plus || 0, 0);
     assert.equal(e.char.hp, computeStats(e.char).maxHp);
     assert.ok(!c.partyKeys.includes(e.key) && !(c.wagonKeys || []).includes(e.key), '酒場で 待つ');
@@ -114,12 +114,12 @@ test('家族3人: リーダーが 仲間に すると、いっしょに 戦っ�
     assert.equal(e.char.id, `${c.id}:${e.key}`);
   }
   const yNew = monsters(yc).at(-1);
-  assert.notEqual(yNew.char.name, 'ぷるる', '名前は その人の 仲間と かさならない');
+  assert.notEqual(yNew.char.name, 'ぷるる', '名前は その人の 仲間と 重ならない');
   assert.notEqual(yNew.key, 'm1');
   assert.equal(yc.bestiary.pururin.friend, 1);
   // 知らせ
   assert.ok(toasts(yui).some((t) => /ルミナの町の酒場で待っている！/.test(t) && /ユイの仲間にもなった/.test(t)), 'ユイに 知らせ');
-  assert.ok(toasts(ken).some((t) => /酒場で待っている！/.test(t) && /パパといっしょに戦った/.test(t)), 'ケンに 知らせ');
+  assert.ok(toasts(ken).some((t) => /酒場で待っている！/.test(t) && /パパと一緒に戦った/.test(t)), 'ケンに 知らせ');
   assert.ok(said(papa, /ユイとケンの酒場にも/), 'リーダーにも');
   assert.ok(yui.msgs.some((m) => m.t === 'self' && m.char.companions.length === 2), 'ユイの 画面の データも 新しく');
   // 二重に ならない（もう一度 たしかめる）
@@ -127,7 +127,7 @@ test('家族3人: リーダーが 仲間に すると、いっしょに 戦っ�
   assert.equal(monsters(pc).length, 1);
 });
 
-test('招待された 人が 受け取る 時（リーダーが 戦いに 出ていない）: その人は 今の まま、いっしょに 戦った 家族は 酒場、戦っていない リーダーには 入らない', { timeout: 90000 }, async () => {
+test('招待された 人が 受け取る 時（リーダーが 戦いに 出ていない）: その人は 今の まま、一緒に 戦った 家族は 酒場、戦っていない リーダーには 入らない', { timeout: 90000 }, async () => {
   const { world, bots, chars } = await family();
   const [papa, yui, ken] = bots;
   const [pc, yc, kc] = chars;
@@ -144,7 +144,7 @@ test('招待された 人が 受け取る 時（リーダーが 戦いに 出て
   assert.equal(monsters(kc).length, 1, 'ケンの 酒場に');
   assert.ok(!kc.partyKeys.includes(monsters(kc)[0].key));
   assert.equal(monsters(pc).length, 0, '戦っていない リーダーには 入らない');
-  assert.ok(toasts(ken).some((t) => /ユイといっしょに戦った/.test(t)));
+  assert.ok(toasts(ken).some((t) => /ユイと一緒に戦った/.test(t)));
   assert.ok(!toasts(papa).some((t) => /酒場で待っている/.test(t)));
 });
 
@@ -159,7 +159,7 @@ test('「いいえ」の 時は だれにも 入らない', { timeout: 90000 }, 
   assert.equal(monsters(chars[1]).length, 0);
 });
 
-test('オフライン: パーティーを ぬけた 人・はなれて 戦っていない 人には 入らない。通信が とぎれて オートで 戦った 人には 入り、もどった 時に 知らせ', { timeout: 90000 }, async () => {
+test('オフライン: パーティーを ぬけた 人・離れて 戦っていない 人には 入らない。通信が とぎれて オートで 戦った 人には 入り、もどった 時に 知らせ', { timeout: 90000 }, async () => {
   const { world, bots, chars } = await family(['パパ', 'ユイ', 'ケン', 'ソラ']);
   const [papa, yui, ken, sora] = bots;
   const [, yc, kc, sc] = chars;
@@ -178,10 +178,10 @@ test('オフライン: パーティーを ぬけた 人・はなれて 戦って
   assert.ok(world.sessions.get(yuiSid).away);
   assert.ok(await settleAll(world, [papa, ken]));
   restore();
-  assert.equal(monsters(kc).length, 0, 'はなれていた ケンには 入らない');
+  assert.equal(monsters(kc).length, 0, '離れていた ケンには 入らない');
   assert.equal(monsters(sc).length, 0, 'オフラインの ソラには 入らない');
   assert.equal(monsters(yc).length, 1, 'オートで 戦った ユイには 入る');
-  assert.equal(yc.tavernNews.length, 1, 'もどった 時の 知らせを のこす');
+  assert.equal(yc.tavernNews.length, 1, 'もどった 時の 知らせを 残す');
   assert.ok(said(papa, /ユイの酒場にも/));
   // つなぎなおすと 知らせが 出て、けえる
   const yui2 = new Bot(world, 'ユイ');
@@ -216,7 +216,7 @@ test('酒場が いっぱいの 人には 入らない（こわれない・知�
   assert.equal(monsters(pc).length, 1);
   assert.equal(monsters(yc).length, 1);
   assert.deepEqual(kc.companions, before, 'ケンの 仲間は そのまま');
-  assert.ok(!kc.bestiary?.pururin?.friend, '入らなかった ので 図鑑の「仲間にした」も ふえない');
+  assert.ok(!kc.bestiary?.pururin?.friend, '入らなかった ので 図鑑の「仲間にした」も 増えない');
   assert.ok(toasts(ken).some((t) => /酒場がいっぱいで入れなかった/.test(t)));
   assert.ok(said(papa, /ケンの酒場はいっぱいで/));
   assert.ok(said(papa, /ユイの酒場にも/));
@@ -262,14 +262,14 @@ test('一人の 時は 今と まったく 同じ（家族の キャラを サ�
   }
 });
 
-test('befriendShare: 受け取る 人と 同じ キャラ・かさなりを のぞく', () => {
+test('befriendShare: 受け取る 人と 同じ キャラ・重なりを のぞく', () => {
   const a = { charId: 'a' }, b = { charId: 'b' }, b2 = { charId: 'b' }, n = { charId: null };
   assert.deepEqual(befriendShare([a, b, b2, n], a), ['b']);
   assert.deepEqual(befriendShare([a], a), []);
   assert.deepEqual(befriendShare(null, a), []);
 });
 
-test('知らせの 文と、のこった 知らせ（けしても こわれない）', () => {
+test('知らせの 文と、残った 知らせ（けしても こわれない）', () => {
   assert.match(tavernNewsText({ species: 'pururin', name: 'ぷるる', from: 'パパ', who: 'ユイ' }), /^ぷるるが、ルミナの町の酒場で待っている！/);
   assert.match(tavernNewsText({ species: 'pururin', who: 'ユイ', full: true }), /いっぱい/);
   assert.deepEqual(takeTavernNews({}), []);
@@ -279,7 +279,7 @@ test('知らせの 文と、のこった 知らせ（けしても こわれな�
   assert.equal(c.tavernNews, undefined);
 });
 
-test('データ合わせ（merge.js）: 酒場に 来た まものは きえない・二重に ならない（あとで 遊んだ ほう でも）', async () => {
+test('データ合わせ（merge.js）: 酒場に 来た まものは きえない・二重に ならない（後で 遊んだ ほう でも）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(5), rateLimit: false });
   const bot = new Bot(world, 'ユイ');
   await bot.login();
@@ -304,11 +304,11 @@ test('データ合わせ（merge.js）: 酒場に 来た まものは きえな�
   for (const [a, t] of [[server, phone], [phone, server]]) {
     const m = mergeChars(base, a, t);
     const sp = monsters(m).map((e) => e.species).sort();
-    assert.deepEqual(sp, ['goblin', 'pururin'], '両方 のこる・二重に ならない');
-    assert.equal(new Set(monsters(m).map((e) => e.key)).size, 2, '番号も かさならない');
+    assert.deepEqual(sp, ['goblin', 'pururin'], '両方 残る・二重に ならない');
+    assert.equal(new Set(monsters(m).map((e) => e.key)).size, 2, '番号も 重ならない');
     assert.equal(m.bestiary.pururin.friend, 1);
     assert.equal(m.bestiary.goblin.friend, 1);
-    assert.equal(m.tavernNews.length, 1, 'まだ 見ていない 知らせは のこる');
+    assert.equal(m.tavernNews.length, 1, 'まだ 見ていない 知らせは 残る');
     // もう一度 合わせても ふえない（合わせた ものを「わかれる まえ」に）
     const again = mergeChars(m, m, clone(m));
     assert.equal(monsters(again).length, 2);

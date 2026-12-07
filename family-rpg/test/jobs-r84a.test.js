@@ -106,7 +106,7 @@ const ev0 = () => ({ lines: [], upd: [] });
 const mineOf = (s) => learnedAbilities(s.c).map((id) => ({ id, a: ABILITIES[id] }));
 
 // ───────────── 職業の 木 ─────────────
-test('第84回 A の 職業: 4だん（基本職から 伝説まで）・ならび・うわさ・文字・武器・はじめの 装備', () => {
+test('第84回 A の 職業: 4だん（基本職から 伝説まで）・並び・うわさ・文字・武器・初めの 装備', () => {
   assert.deepEqual(R84A_JOBS, NEW);
   assert.deepEqual(Object.keys(JOBS_R84A), NEW);
   const orders = [JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER];
@@ -138,7 +138,7 @@ test('第84回 A の 職業: 4だん（基本職から 伝説まで）・なら�
   assert.equal(jobReqText('makai_prince'), '浦飯幽助Lv10＋ほかの超級職1つLv10');
   assert.ok(JOB_ORDER.includes('furyo'));
   assert.equal(newCharacter({ id: 'a', name: 'a', job: 'furyo' }).job, 'furyo');
-  assert.equal(STARTER_EQUIP.furyo.weapon, null, 'はじめは 素手');
+  assert.equal(STARTER_EQUIP.furyo.weapon, null, '初めは 素手');
   // ふりょうは 子ども向けに（けんかっ早いが 仲間思い）
   assert.match(JOBS.furyo.desc, /仲間/);
   const title = readFileSync(new URL('../public/js/client/ui/title.js', import.meta.url), 'utf8');
@@ -159,7 +159,7 @@ test('第84回 A の 職業: なれる 順番（1本道・伝説は ほかの �
   assert.equal(jobUnlocked(c, 'yusuke'), true);
   assert.equal(jobKnown(c, 'makai_prince'), false, '伝説は はじめ 秘密');
   master(c, 'yusuke');
-  assert.equal(jobKnown(c, 'makai_prince'), true, '幽助を きわめると うわさ');
+  assert.equal(jobKnown(c, 'makai_prince'), true, '幽助を 極めると うわさ');
   assert.equal(jobUnlocked(c, 'makai_prince'), false, 'ほかの 超級職も 1つ いる');
   master(c, 'ss2');
   assert.equal(jobUnlocked(c, 'makai_prince'), true);
@@ -234,7 +234,7 @@ test('第84回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 �
   assert.equal(reiNeed(ABILITIES.yu_reikou), 0);
 });
 
-test('第84回 A の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第84回 A の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -257,7 +257,7 @@ test('第84回 A の 技は 全部 たたかいで 使えて、攻撃技は ダ�
 });
 
 // ───────────── れい丸の 数 ─────────────
-test('第84回 A の 霊丸: 段で 2・4・6発（はじめは まんたん）・使うと へる・札・足りないと えらべない（わけ）・キャラに 項目を 足さない', () => {
+test('第84回 A の 霊丸: 段で 2・4・6発（初めは まんたん）・使うと へる・札・足りないと 選べない（わけ）・キャラに 項目を 足さない', () => {
   assert.deepEqual(REI_BY_TIER, [0, 2, 4, 6]);
   assert.equal(OTHER_REI, 2);
   const maxes = NEW.map((j) => reiMax(setup(j).me));
@@ -277,7 +277,7 @@ test('第84回 A の 霊丸: 段で 2・4・6発（はじめは まんたん）�
   assert.equal(pub(b.allies[1]).r84aRei, undefined, '霊丸を もたない 人は 札なし');
   const a1 = use(b, me, { type: 'ability', id: 'rt_reigan' });
   assert.ok(dmgOf(a1) > 0 || a1.results.some((r) => r.miss));
-  assert.ok(a1.lines.some((l) => l.includes('のこり3発')), a1.lines.join());
+  assert.ok(a1.lines.some((l) => l.includes('残り3発')), a1.lines.join());
   assert.equal(a1.fx.rei, 1);
   assert.equal(reiLeft(me), 3);
   const a2 = use(b, me, { type: 'ability', id: 'yu_niren' });
@@ -287,10 +287,10 @@ test('第84回 A の 霊丸: 段で 2・4・6発（はじめは まんたん）�
   // 2発 いる 技は えらべない（わけ）
   readyUp(b, me);
   const r = b.command(me.id, { type: 'ability', id: 'yusuke_sig', target: b.enemies[0].id }, 's1');
-  assert.deepEqual(r, { ok: false, reason: '霊丸が2発いる（のこり1発）' });
+  assert.deepEqual(r, { ok: false, reason: '霊丸が2発いる（残り1発）' });
   assert.equal(canUse(b, me, 'yusuke_sig'), false);
   assert.equal(canUse(b, me, 'rt_reigan'), true);
-  assert.equal(reiBlock(pub(me), ABILITIES.yusuke_sig), '霊丸が2発いる（のこり1発）');
+  assert.equal(reiBlock(pub(me), ABILITIES.yusuke_sig), '霊丸が2発いる（残り1発）');
   assert.equal(reiBlock(pub(me), ABILITIES.rt_reigan), null);
   assert.equal(reiBlock(pub(me), ABILITIES.yu_reikou), null, '霊丸を 使わない 技は いつでも');
   // 0発: れい丸の 技は ぜんぶ えらべない
@@ -319,7 +319,7 @@ test('第84回 A の 霊丸: 段で 2・4・6発（はじめは まんたん）�
   assert.equal(reiLeft(m.me), 6, '上限まで');
 });
 
-test('第84回 A の 霊丸: のこりを 全部 うつ 技（フルパワーは 2発まで・多いほど 強い／超・霊丸は 2発 以上・うった 数だけ 当てる）', () => {
+test('第84回 A の 霊丸: 残りを 全部 うつ 技（フルパワーは 2発まで・多いほど 強い／超・霊丸は 2発 以上・うった 数だけ 当てる）', () => {
   // フルパワー: 2発 こめた 方が 1発より 強い
   const avg = (shots) => {
     let sum = 0;
@@ -342,7 +342,7 @@ test('第84回 A の 霊丸: のこりを 全部 うつ 技（フルパワーは
   const s = setup('makai_prince');
   s.me.r84aRei = 1;
   assert.equal(canUse(s.b, s.me, 'makai_prince_sig'), false);
-  assert.equal(reiReason(s.me, ABILITIES.makai_prince_sig), '霊丸が2発いる（のこり1発）');
+  assert.equal(reiReason(s.me, ABILITIES.makai_prince_sig), '霊丸が2発いる（残り1発）');
   s.me.r84aRei = 5;
   const act = use(s.b, s.me, { type: 'ability', id: 'makai_prince_sig' });
   assert.equal(act.results.filter((r) => r.dmg > 0 || r.miss).length, 5, act.lines.join());
@@ -351,7 +351,7 @@ test('第84回 A の 霊丸: のこりを 全部 うつ 技（フルパワーは
 });
 
 // ───────────── 1回だけ 立ち上がる・仲間のために ─────────────
-test('第84回 A の 立ち上がる: 超級職から 1回だけ（HP 3わり）・伝説は 半分 ＋ 3回 力が 上がる・2回めは たおれる・札', () => {
+test('第84回 A の 立ち上がる: 超級職から 1回だけ（HP 3わり）・伝説は 半分 ＋ 3回 力が 上がる・2回めは 倒れる・札', () => {
   assert.equal(riseOf(setup('reikai_tantei').me), null, '上級職は 立ち上がらない');
   const { b, me } = setup('yusuke', { mates: ['warrior'] });
   const foe = b.enemies[0];
@@ -389,7 +389,7 @@ test('第84回 A の 立ち上がる: 超級職から 1回だけ（HP 3わり）
   assert.equal(L.me.r84aRise, undefined, '3回で もどる');
 });
 
-test('第84回 A の 立ち上がる: 毒・そくしの しかけでは 立たない・全めつの 判定（立ち上がった 人が いれば つづく）・敵は 立たない', () => {
+test('第84回 A の 立ち上がる: 毒・そくしの しかけでは 立たない・全めつの 判定（立ち上がった 人が いれば 続く）・敵は 立たない', () => {
   // 毒では 立ち上がらない
   const p = setup('yusuke', { mates: ['warrior'] });
   p.me.status.poison = { left: 99 };
@@ -416,7 +416,7 @@ test('第84回 A の 立ち上がる: 毒・そくしの しかけでは 立た�
   assert.equal(riseOf({ side: 'enemy', job: 'yusuke' }), null);
 });
 
-test('第84回 A の 仲間のために: たおれた 仲間が いるほど 力が 上がる（上限）・3回で もどる', () => {
+test('第84回 A の 仲間のために: 倒れた 仲間が いるほど 力が 上がる（上限）・3回で もどる', () => {
   const { b, me } = setup('yusuke', { mates: ['warrior', 'mage', 'priest'] });
   const act = use(b, me, { type: 'ability', id: 'yu_nakama' });
   assert.ok(act.lines.some((l) => l.includes('力が上がった')), act.lines.join());
@@ -674,7 +674,7 @@ test('第84回 A: 封神演義（作戦）・ぬ〜べ〜（鬼の手・自動�
   assert.ok(dmgOf(act) > 0 || act.results.some((r) => r.miss));
   assert.equal(reiLeft(me), 3);
   assert.deepEqual(r84aMarks(pub(me)).map((m) => m.text).filter((t) => t.startsWith('霊丸')), ['霊丸3']);
-  assert.ok(pub(me).r83aPlan, '作戦の 札も ならぶ');
+  assert.ok(pub(me).r83aPlan, '作戦の 札も 並ぶ');
   // 守りの 作戦で へらしても たおれる ダメージなら 立ち上がる（作戦は のこる）
   b.r83aPlan = { ...b.r83aPlan, kind: 'mamori' };
   const ev = ev0();
@@ -689,7 +689,7 @@ test('第84回 A: 封神演義（作戦）・ぬ〜べ〜（鬼の手・自動�
   assert.ok(!('r84aRei' in me) || Number.isFinite(me.r84aRei));
 });
 
-test('第84回 A: らんま1/2（水と お湯の すがた・飛竜昇天破）と 同じ パーティーでも、霊丸・立ち上がりと おたがいを こわさない', () => {
+test('第84回 A: らんま1/2（水と お湯の 姿・飛竜昇天破）と 同じ パーティーでも、霊丸・立ち上がりと おたがいを こわさない', () => {
   const { b, me } = setup('makai_prince', { mates: ['ranma', 'hoshin_gunshi'], boss: true });
   const ranma = b.allies[1];
   // 乱馬の すがたは 乱馬だけ（れい丸の 人には すがたが ない）・れい丸は 乱馬に ない

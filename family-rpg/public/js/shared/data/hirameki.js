@@ -74,14 +74,14 @@ export const HIRA_ABILITIES = {
   hk_daichi_ikari: {
     name: '大地のいかり', kana: 'だいちのいかり', kind: 'skill', job: 'warrior', mp: 6, target: 'group', weapon: 'blade', hirameki: true,
     effect: { type: 'phys', mult: 1.2, ignoreDef: 0.25 },
-    desc: '大地斬をきわめた先の一撃。地面ごと、同じ種類の敵をまとめて打ち上げる。',
+    desc: '大地斬を極めた先の一撃。地面ごと、同じ種類の敵をまとめて打ち上げる。',
     cast: '{a}は剣を大地にたたきつけた！', anim: 'rock_smash',
   },
   hk_midaregiri: {
-    name: 'みだれ斬り', kana: 'みだれぎり', kind: 'skill', job: 'warrior', mp: 5, target: 'enemies', weapon: 'blade', hirameki: true,
+    name: '乱れ斬り', kana: 'みだれぎり', kind: 'skill', job: 'warrior', mp: 5, target: 'enemies', weapon: 'blade', hirameki: true,
     effect: { type: 'phys', mult: 0.75, hits: 4, random: true },
-    desc: '目にもとまらぬ速さで、4回、敵にランダムに斬りかかる。',
-    cast: '{a}のみだれ斬り！', anim: 'slash_multi',
+    desc: '目にも止まらぬ速さで、4回、敵にランダムに斬りかかる。',
+    cast: '{a}の乱れ斬り！', anim: 'slash_multi',
   },
   // ───────────── 武闘家 ─────────────
   hk_sandan: {
@@ -100,13 +100,13 @@ export const HIRA_ABILITIES = {
   hk_iyashi_kaze: {
     name: 'いやしの風', kana: 'いやしのかぜ', kind: 'spell', job: 'priest', mp: 7, target: 'allies', field: true, hirameki: true,
     effect: { type: 'heal', base: [26, 36], thr: 20 },
-    desc: 'やさしい風に回復の力を乗せて、仲間全員のHPを回復する。',
-    cast: '{a}のまわりを、いやしの風がふきぬけた！', anim: 'heal_dance',
+    desc: '優しい風に回復の力を乗せて、仲間全員のHPを回復する。',
+    cast: '{a}の周りを、いやしの風がふきぬけた！', anim: 'heal_dance',
   },
   hk_holy_light: {
     name: '聖なる光', kana: 'せいなるひかり', kind: 'spell', job: 'priest', mp: 6, target: 'group', hirameki: true,
     effect: { type: 'magic', element: 'light', base: [20, 28], thr: 20 },
-    desc: '神の光で、同じ種類の敵をつつみこむ。光に弱い敵によく効く。',
+    desc: '神の光で、同じ種類の敵を包み込む。光に弱い敵によく効く。',
     cast: '{a}の手から、聖なる光があふれ出した！', anim: 'holy',
   },
   // ───────────── 魔法使い ─────────────
@@ -139,7 +139,7 @@ export const HIRA_ABILITIES = {
   hk_daibakushou: {
     name: '大ばくしょう', kana: 'だいばくしょう', kind: 'skill', job: 'jester', mp: 6, target: 'enemies', hirameki: true,
     effect: { type: 'atbSet', value: 0, msg: '{t}は笑いが止まらない！' },
-    desc: 'とっておきのギャグで、敵全体を大笑いさせる。敵全体の行動がおくれる。',
+    desc: 'とっておきのギャグで、敵全体を大笑いさせる。敵全体の行動が遅れる。',
     cast: '{a}の、とっておきのギャグ！', anim: 'laugh',
   },
   hk_darts_master: {
@@ -171,7 +171,7 @@ export const HIRA_ABILITIES = {
   hk_fan_cheer: {
     name: 'ファンの大声援', kana: 'ふぁんのだいせいえん', kind: 'skill', job: 'idol', mp: 7, target: 'allies', field: true, hirameki: true,
     effect: { type: 'heal', base: [22, 30], thr: 18 },
-    desc: 'ファンの声援がとどいた！仲間全員のHPを回復する。',
+    desc: 'ファンの声援が届いた！仲間全員のHPを回復する。',
     cast: 'どこからか、ファンの大声援が聞こえてきた！', anim: 'heal_dance',
   },
   // ───────────── 鉄道員 ─────────────
@@ -375,7 +375,7 @@ Object.assign(HIRA_ABILITIES, HIRA_R88M_ABILITIES);
 Object.assign(HIRAMEKI, HIRAMEKI_R88M);
 
 // 回数の 名前（'@atk' など、技 では ない もの）
-export const USE_NAMES = { '@atk': 'ふつうの攻撃' };
+export const USE_NAMES = { '@atk': '普通の攻撃' };
 
 // ひらめきやすさ: 回数を ちょうど こえた とき 20%、1.5倍で 60%（それ以上は 60%）
 export function hiraChance(ratio) {

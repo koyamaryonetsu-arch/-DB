@@ -33,7 +33,7 @@ export const ARENA_RANKS = [
   {
     rank: 2, lv: 39, champ: '砂嵐三兄弟', battles: ['ar2_1', 'ar2_2', 'ar2_3'],
     first: { items: ['ar_sand_bandana'], medals: 2 }, repeatGold: 900,
-    hint: '長男が口笛をふいたら、3人の合体技。弟たちを先にたおすと、合体技が弱くなる。',
+    hint: '長男が口笛をふいたら、3人の合体技。弟たちを先に倒すと、合体技が弱くなる。',
   },
   {
     rank: 3, lv: 42, champ: 'ランプの大魔人', battles: ['ar3_1', 'ar3_2', 'ar3_3'],
@@ -43,7 +43,7 @@ export const ARENA_RANKS = [
   {
     rank: 4, lv: 45, champ: '太陽と月の剣士', battles: ['ar4_1', 'ar4_2', 'ar4_3'],
     first: { items: ['ar_twin_shield'], medals: 3 }, repeatGold: 1600,
-    hint: '片方をたおすと、もう片方が「よみがえりのまい」。2人を同じころにたおそう。まいは大きなダメージで止められる。',
+    hint: '片方を倒すと、もう片方が「よみがえりのまい」。2人を同じころに倒そう。まいは大きなダメージで止められる。',
   },
   {
     rank: 5, lv: 48, champ: '闘技場の王者ガルム', battles: ['ar5_1', 'ar5_2', 'ar5_3'],
@@ -52,24 +52,24 @@ export const ARENA_RANKS = [
   },
   {
     rank: 6, lv: 50, champ: '砂ザメの王', battles: ['ar6_1', 'ar6_2', 'ar6_3'], legend: true, needFlag: 'c5_gaia',
-    lockText: '（空にうかぶ大地の、島をくらう大きな魔物をたおすと、開くらしい）',
+    lockText: '（空にうかぶ大地の、島をくらう大きな魔物を倒すと、開くらしい）',
     first: { items: ['ar_shark_charm'], medals: 3 }, repeatGold: 3500,
-    hint: '砂にもぐったら、次の番まで攻撃がとどかない。砂がもり上がったら大ジャンプ。身を守ろう。',
+    hint: '砂にもぐったら、次の番まで攻撃が届かない。砂がもり上がったら大ジャンプ。身を守ろう。',
   },
   {
     rank: 7, lv: 53, champ: '七色の魔導王', battles: ['ar7_1', 'ar7_2', 'ar7_3'], legend: true, needFlag: 'c5_nshadow',
-    lockText: '（星読みの里の、思い出の迷宮のおくの影をたおすと、開くらしい）',
+    lockText: '（星読みの里の、思い出の迷宮の奥の影を倒すと、開くらしい）',
     first: { items: ['ar_prism_crown'], medals: 4 }, repeatGold: 4500,
-    hint: 'よろいと同じ属性の攻撃は、すいこまれて回復してしまう。弱点（炎⇔氷・雷⇔風）でよろいをくだこう。',
+    hint: 'よろいと同じ属性の攻撃は、吸い込まれて回復してしまう。弱点（炎⇔氷・雷⇔風）でよろいをくだこう。',
   },
   {
     rank: 8, lv: 56, champ: '伝説のチャンピオン', battles: ['ar8_1', 'ar8_2', 'ar8_3'], legend: true, needFlag: 'c5_nocto1',
-    lockText: '（大地の神殿のおくで、ある少年と戦ったあとに、開くらしい）',
+    lockText: '（大地の神殿の奥で、ある少年と戦ったあとに、開くらしい）',
     first: { items: ['ar_legend_belt', 'ar_legend_mantle'], medals: 5 }, repeatGold: 6000,
     // 第45回（ドラクエふう D1）: 大事な物「竜王のしるし」（竜王のまごの 素材配合）。まだ 持っていない・竜王のまごを 生んだ ことが ない 人に、
     //   勝ちぬいた 時（はじめて でも 2回目からでも）1回（world/arena.js の clearRewards・companions-dqm.js の dqKeyDue）
     key: 'ryuou_seal',
-    hint: '剣を高くかかげたら、3人の合体技の合図。弟子を先にたおすと弱くなる。',
+    hint: '剣を高くかかげたら、3人の合体技の合図。弟子を先に倒すと弱くなる。',
   },
   // 第65回 C: 伝説の部 ランク9・10（第2部の 強さ）。ごほうびは アクセサリー 1つ（★5）と きたえる 素材（mats）と 小さなメダル
   //   （第64回: 装備が 手に入りすぎない ように。強い 品は ランクごとに 1つだけ）
@@ -77,34 +77,34 @@ export const ARENA_RANKS = [
     rank: 9, lv: 66, champ: '炎と氷の竜兄弟', battles: ['ar9_1', 'ar9_2', 'ar9_3'], legend: true, needFlag: 'c6_clear',
     lockText: '（千年前の、大きな時計の戦いを乗り越えると、開くらしい）',
     first: { items: ['ar_twin_dragon_charm'], mats: [['star_shard', 5], ['silver_shard', 5], ['limit_stone', 2]], medals: 6 }, repeatGold: 8000, repeatMats: [['limit_stone', 1]],
-    hint: '竜が大きく息をすったら、次はブレス。身を守ろう。炎の竜には氷、氷の竜には炎。2ひきを同じころにたおそう。',
+    hint: '竜が大きく息をすったら、次はブレス。身を守ろう。炎の竜には氷、氷の竜には炎。2ひきを同じころに倒そう。',
   },
   {
     rank: 10, lv: 74, champ: '星の大王者レグルス', battles: ['ar10_1', 'ar10_2', 'ar10_3'], legend: true, needFlag: 'c7_karim',
     lockText: '（緑の王国の、水の神殿の戦いを乗り越えると、開くらしい）',
     first: { items: ['ar_star_king_brooch'], mats: [['star_shard', 8], ['silver_shard', 6], ['limit_stone', 3]], medals: 8 }, repeatGold: 10000, repeatMats: [['limit_stone', 1]],
-    hint: 'よろいと同じ属性はすいこまれる。弱点でくだこう。たてがみがかがやいたら合体技の合図。アルタとベガを先にたおそう。',
+    hint: 'よろいと同じ属性は吸い込まれる。弱点でくだこう。たてがみがかがやいたら合体技の合図。アルタとベガを先に倒そう。',
   },
   // 第68回 C: 伝説の部 ランク11（第7章クリア〈c7_clear〉。Lv80 くらいの パーティー）。ごほうびは ランク9・10 と おなじ 形
   {
     rank: 11, lv: 82, champ: '白銀の大王者ボレアス', battles: ['ar11_1', 'ar11_2', 'ar11_3'], legend: true, needFlag: 'c7_clear',
     lockText: '（千年前の、雪と氷の山の戦いを乗り越えると、開くらしい）',
     first: { items: ['ar_silver_north_star'], mats: [['star_shard', 10], ['silver_shard', 8], ['limit_stone', 4]], medals: 10 }, repeatGold: 12000, repeatMats: [['limit_stone', 1]],
-    hint: 'こおった体には、炎いがいはほとんど効かない。炎でとかすと大チャンス！雪だるまと雪の子は、王者をまたこおらせる。先にたおそう。',
+    hint: '凍った体には、炎いがいはほとんど効かない。炎でとかすと大チャンス！雪だるまと雪の子は、王者をまたこおらせる。先に倒そう。',
   },
   // 第74回 C: 伝説の部 ランク12（第8章 第2幕クリア〈c8_hades〉。Lv86 くらいの パーティー）。ごほうびは ランク9〜11 と おなじ 形
   {
     rank: 12, lv: 88, champ: '深海の大王者リヴァイアス', battles: ['ar12_1', 'ar12_2', 'ar12_3'], legend: true, needFlag: 'c8_hades',
     lockText: '（千年前の、海の底の青い火の戦いを乗り越えると、開くらしい）',
     first: { items: ['ar_deep_sea_pearl'], mats: [['star_shard', 12], ['silver_shard', 10], ['limit_stone', 5]], medals: 12 }, repeatGold: 14000, repeatMats: [['limit_stone', 1]],
-    hint: 'あわのよろいは、どんな攻撃でも1回当たると1つはじける。ふつうの攻撃や、みんなをねらう技で、あわをわろう。あわがなくなったら大チャンス！あわが多いほど、大渦潮は強いぞ。',
+    hint: 'あわのよろいは、どんな攻撃でも1回当たると1つはじける。普通の攻撃や、みんなをねらう技で、あわをわろう。あわがなくなったら大チャンス！あわが多いほど、大渦潮は強いぞ。',
   },
   // 第80回 C: 伝説の部 ランク13（第8章クリア〈c8_solitus〉。Lv94 くらいの パーティー）。ごほうびは ランク9〜12 と おなじ 形
   {
     rank: 13, lv: 96, champ: '時の大王者クロノガルド', battles: ['ar13_1', 'ar13_2', 'ar13_3'], legend: true, needFlag: 'c8_solitus',
     lockText: '（第8章を、最後までクリアすると、開くらしい）',
     first: { items: ['ar_time_hourglass'], mats: [['star_shard', 14], ['silver_shard', 12], ['limit_stone', 6]], medals: 14 }, repeatGold: 16000, repeatMats: [['limit_stone', 1]],
-    hint: '砂時計をさかさまにしたら、次の番までに受けたダメージは、まきもどされてしまう。その間は、おともをねらうか、守りや回復をしよう。まきもどす時がないと、時がゆがんで大チャンス！',
+    hint: '砂時計を逆さまにしたら、次の番までに受けたダメージは、まきもどされてしまう。その間は、おともをねらうか、守りや回復をしよう。まきもどす時がないと、時がゆがんで大チャンス！',
   },
 ];
 // 伝説のチャンピオン（ランク8）。ことばの きりかえに 使う（ランク9・10 が ふえても 「伝説のチャンピオンに勝った」は ランク8）

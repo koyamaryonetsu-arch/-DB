@@ -96,7 +96,7 @@ function returnSpica(world, people, st, why) {
   for (const m of people) {
     if (!m?.inWorld) continue;
     world.sendSelf(m);
-    if (m.map === mapId && why !== 'quiet') world.send(m, { t: 'toast', text: why === 'lost' ? `キラキラ…\n${SP}が、リーダーのところに、もどった。` : `キラキラ…\n${SP}が、きらめきといっしょに、もどってきた！` });
+    if (m.map === mapId && why !== 'quiet') world.send(m, { t: 'toast', text: why === 'lost' ? `キラキラ…\n${SP}が、リーダーのところに、もどった。` : `キラキラ…\n${SP}が、きらめきと一緒に、もどってきた！` });
   }
   return true;
 }
@@ -119,8 +119,8 @@ function checkOpen(world, s, map, stone, run) {
   for (const m of people) if (m !== s && m.map === map.id) world.send(m, { t: 'toast', text: stone.echo === 1 ? 'ゴゴゴ…！\nひびきのとびらが、開いた！' : 'キイィン…ゴゴゴ…！\n光の橋が、かかった！' });
   const steps = [
     ['sfx', 'door'], ['shake'], ['flash'],
-    ...N(stone.echo === 1 ? '2つの石が、いっしょに、ひびいた――\nゴゴゴ…！石のとびらが、ゆっくりと、開いていく…！' : '石が、いっしょに、ひびいた――\nキイィン…！深い谷に、光の橋が、かかった！'),
-    ...(back ? [['sfx', 'sparkle'], ...N(`${SP}が、きらめきといっしょに、もどってきた！`)] : []),
+    ...N(stone.echo === 1 ? '2つの石が、一緒に、ひびいた――\nゴゴゴ…！石のとびらが、ゆっくりと、開いていく…！' : '石が、一緒に、ひびいた――\nキイィン…！深い谷に、光の橋が、かかった！'),
+    ...(back ? [['sfx', 'sparkle'], ...N(`${SP}が、きらめきと一緒に、もどってきた！`)] : []),
     ['sync'],
   ];
   // 場面の つづき（とびら・こだまの 出口。story-c9d.js の C9D_OPEN_STEPS）
@@ -145,7 +145,7 @@ export function stoneSteps9d(world, s, id, run = null) {
   // 星の音さ（第1幕で 手に 入れた 大事な物。フラグ c9_fork でも 見る）
   const fork = !!owner.char.flags?.[C9A.fork] || (owner.char.keyItems || []).includes(STAR_FORK) || (s.char.keyItems || []).includes(STAR_FORK);
   const head = here ? N(`${SP}が、石の前で、歌っている…。（石が、ひびきつづけている）`)
-    : ringing.has(id) ? N('ひびきの石が、キイィン…と、鳴っている。') : N('ひびきの石だ。\n大きな、すきとおった石。たたくと、よく、ひびきそうだ…。');
+    : ringing.has(id) ? N('ひびきの石が、キイィン…と、鳴っている。') : N('ひびきの石だ。\n大きな、透き通った石。たたくと、よく、ひびきそうだ…。');
   const call = (fn) => [['call', async (r) => { await r.runSteps(fn(r) || []); }]];
   const labels = [], branches = [];
   if (here) {
@@ -179,13 +179,13 @@ function singSteps(world, s, map, stone, run) {
   const steps = [
     ['sfx', 'sparkle'],
     ...N(`${SP}が、ひびきの石の前に立って、歌いはじめた…。\n♪――ラ、ラ、ラ…`),
-    ...N('キイィン…\nひびきの石が、歌にこたえて、鳴りはじめた！'),
+    ...N('キイィン…\nひびきの石が、歌に応えて、鳴りはじめた！'),
   ];
   if (opened) return [...steps, ...opened];
   return [
     ...steps,
     ...S(SP, '…わたし、ここで、歌ってる。\n…はやく、もどってきてね。'),
-    ...N('（もう片方の石を、星の音さで鳴らそう。まわりは、真っ暗だ。\n光るこけと、ランプを、目印に）'),
+    ...N('（もう片方の石を、星の音さで鳴らそう。周りは、真っ暗だ。\n光るこけと、ランプを、目印に）'),
   ];
 }
 function forkSteps(world, s, map, stone, run) {
@@ -199,13 +199,13 @@ function forkSteps(world, s, map, stone, run) {
   const steps = [['sfx', 'spell'], ...N('星の音さを、鳴らした。\n――キイィン…！ひびきの石が、鳴りはじめた！（20びょう、鳴りつづける）')];
   if (opened) return [...steps, ...opened];
   const g = groupOf9d(map, stone.echo);
-  return [...steps, ...N(g.length > 2 ? '（この組の石は、3つ。全部、いっしょに鳴らそう）' : '（もう片方の石も、いっしょに鳴らそう）')];
+  return [...steps, ...N(g.length > 2 ? '（この組の石は、3つ。全部、一緒に鳴らそう）' : '（もう片方の石も、一緒に鳴らそう）')];
 }
 function callSteps(world, s) {
   const st = laneState9d(world, s);
   if (!st.spica) return N(`${SP}は、もう、そばにいる。`);
   returnSpica(world, membersOf(world, s), st, 'quiet');
-  return [['sfx', 'sparkle'], ...N(`${SP}をよんだ。\nキラキラ…${SP}が、きらめきといっしょに、もどってきた！`)];
+  return [['sfx', 'sparkle'], ...N(`${SP}をよんだ。\nキラキラ…${SP}が、きらめきと一緒に、もどってきた！`)];
 }
 
 // メニュー（HUD の「スピカをよぶ」。services.js の menuAction c9dCall）
@@ -213,7 +213,7 @@ export function c9dCallMenu(world, s, reply) {
   const st = laneState9d(world, s, false);
   if (!st?.spica) return reply(false, `${SP}は、そばにいる。`);
   returnSpica(world, membersOf(world, s), st, 'quiet');
-  return reply(true, `${SP}をよんだ。\nキラキラ…${SP}が、きらめきといっしょに、もどってきた！`);
+  return reply(true, `${SP}をよんだ。\nキラキラ…${SP}が、きらめきと一緒に、もどってきた！`);
 }
 
 // snap に のせる パーティーの ようす（石の ある マップに いる 時だけ）。1びょうに 1回 かたづけ

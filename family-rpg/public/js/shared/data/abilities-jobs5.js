@@ -32,7 +32,7 @@ export const JOB5_ABILITIES = {
   ok_negiri: {
     name: '値切り', kana: 'ねぎり', kind: 'skill', job: 'okan', mp: 3, target: 'enemy',
     effect: { type: 'debuff', stat: 'def', mult: 0.85, dur: 30, chance: 0.8 },
-    desc: '「もうちょっとまけて！」敵1体の守備力を下げる。', cast: '{a}「なあ、もうちょっとまけてくれへん？」', anim: 'debuff',
+    desc: '「もうちょっと負けて！」敵1体の守備力を下げる。', cast: '{a}「なあ、もうちょっとまけてくれへん？」', anim: 'debuff',
   },
   ok_slipper: {
     name: 'スリッパではたく', kana: 'すりっぱではたく', kind: 'skill', job: 'okan', mp: 5, target: 'enemy',
@@ -79,17 +79,17 @@ export const JOB5_ABILITIES = {
   so_slipper: {
     name: '最強のスリッパ', kana: 'さいきょうのすりっぱ', kind: 'skill', job: 'saikyo_okan', mp: 12, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.6 }, { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、びっくりして動きが止まった！', failMsg: '{t}は、なんとかたえた！' }] },
-    desc: '目にもとまらぬスリッパで、敵1体をはたく。動きが止まることもある（ボスには効きにくい）。', cast: '{a}のスリッパがうなる！スパーン！！', anim: 'slipper_smack',
+    desc: '目にも止まらぬスリッパで、敵1体をはたく。動きが止まることもある（ボスには効きにくい）。', cast: '{a}のスリッパがうなる！スパーン！！', anim: 'slipper_smack',
   },
   so_ai: {
     name: 'おかんの愛', kana: 'おかんのあい', kind: 'skill', job: 'saikyo_okan', mp: 18, target: 'deadAlly', role: 'heal', field: true,
     effect: { type: 'revive', hpRatio: 0.5 },
-    desc: 'たおれた仲間1人を、おかんの愛で生き返らせる（HPは半分）。', cast: '{a}「こんな所でねてたらあかん！起きなさい！」', anim: 'revive',
+    desc: '倒れた仲間1人を、おかんの愛で生き返らせる（HPは半分）。', cast: '{a}「こんな所でねてたらあかん！起きなさい！」', anim: 'revive',
   },
   so_kaji: {
     name: '家事全力', kana: 'かじぜんりょく', kind: 'skill', job: 'saikyo_okan', mp: 14, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def'], mult: 1.2, dur: 40 },
-    desc: 'せんたく・掃除・料理を全力で。仲間全員の攻撃力と守備力が上がる。', cast: '{a}は家事を全力で終わらせた！みんなの体が軽い！', anim: 'buff',
+    desc: '洗濯・掃除・料理を全力で。仲間全員の攻撃力と守備力が上がる。', cast: '{a}は家事を全力で終わらせた！みんなの体が軽い！', anim: 'buff',
   },
   so_binta: {
     name: '最強のおかんビンタ', kana: 'さいきょうのおかんびんた', kind: 'skill', job: 'saikyo_okan', mp: 20, target: 'enemy',
@@ -101,7 +101,7 @@ export const JOB5_ABILITIES = {
   sk_tsukin: {
     name: '通勤ラッシュ', kana: 'つうきんらっしゅ', kind: 'skill', job: 'shachiku', mp: 6, target: 'enemies',
     effect: { type: 'phys', mult: 0.9 },
-    desc: '朝の通勤ラッシュのいきおいで、敵全体にぶつかる。', cast: '{a}は満員電車からおし出された！', anim: 'manin_densha',
+    desc: '朝の通勤ラッシュの勢いで、敵全体にぶつかる。', cast: '{a}は満員電車からおし出された！', anim: 'manin_densha',
   },
   sk_zangyou: {
     name: 'サービス残業', kana: 'さーびすざんぎょう', kind: 'skill', job: 'shachiku', mp: 2, target: 'self', role: 'sup', noAuto: true,
@@ -141,7 +141,7 @@ export const JOB5_ABILITIES = {
     desc: '休みの日も会社へ。自分のHPをけずって攻撃力を上げ、すぐにもう一度行動する（オートでは使わない）。', cast: '{a}「休みの日？なにそれ？」', anim: 'zangyou',
   },
   bk_tomari: {
-    name: '会社にとまりこみ', kana: 'かいしゃにとまりこみ', kind: 'skill', job: 'black_star', mp: 8, target: 'self', role: 'heal',
+    name: '会社に泊まり込み', kana: 'かいしゃにとまりこみ', kind: 'skill', job: 'black_star', mp: 8, target: 'self', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [140, 170], thr: 40 }, { type: 'cure', statuses: STATUS_ALL }] },
     desc: '会社のゆかでひとねむり。自分のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}は会社のゆかでねむった…。朝だ！', anim: 'heal2',
   },
@@ -163,19 +163,19 @@ export const JOB5_ABILITIES = {
   bk_star: {
     name: 'ブラックきぎょうの星', kana: 'ぶらっくきぎょうのほし', kind: 'skill', job: 'black_star', mp: 26, target: 'enemy',
     effect: { type: 'phys', mult: 4.0, ignoreDef: 0.3 },
-    desc: '会社のために、すべてをささげた一撃。敵1体にとても大きなダメージ。守りが固い敵にも強い。', cast: '{a}は、ブラックきぎょうの星になった！', anim: 'black_star',
+    desc: '会社のために、全てをささげた一撃。敵1体にとても大きなダメージ。守りが固い敵にも強い。', cast: '{a}は、ブラックきぎょうの星になった！', anim: 'black_star',
   },
 
   // ───────────── 天才しせつ管理者（伝説の職業。予兆保全で 大技を 先読みする） ─────────────
   fg_mieruka: {
     name: '見える化', kana: 'みえるか', kind: 'skill', job: 'facility_genius', mp: 3, target: 'enemies', role: 'sup',
     effect: { type: 'scan' },
-    desc: '敵全体をセンサーで見える化する。弱点と、効かない属性がすべてわかる（図鑑にものこる）。', cast: '{a}は、すべてを見える化した！', anim: 'mieruka',
+    desc: '敵全体をセンサーで見える化する。弱点と、効かない属性が全てわかる（図鑑にも残る）。', cast: '{a}は、全てを見える化した！', anim: 'mieruka',
   },
   fg_yochou: {
     name: '予兆保全・極', kana: 'よちょうほぜんきわみ', kind: 'skill', job: 'facility_genius', mp: 16, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.35, dur: 45 }, { type: 'regen', base: [14, 18], thr: 50, dur: 30 }] },
-    desc: 'こわれる前に、すべて手を打つ。仲間全員の守備力が上がり、HPがしばらく少しずつ回復する。', cast: '{a}は、予兆をひとつものがさない！', anim: 'yochou_shield',
+    desc: 'こわれる前に、全て手を打つ。仲間全員の守備力が上がり、HPがしばらく少しずつ回復する。', cast: '{a}は、予兆を一つものがさない！', anim: 'yochou_shield',
   },
   fg_kuuchou: {
     name: '全館空調', kana: 'ぜんかんくうちょう', kind: 'skill', job: 'facility_genius', mp: 22, target: 'allies', role: 'heal', field: true,
@@ -195,14 +195,14 @@ export const JOB5_ABILITIES = {
   fg_saiteki: {
     name: '最適制御', kana: 'さいてきせいぎょ', kind: 'skill', job: 'facility_genius', mp: 38, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'ice', base: [225, 265], thr: 95 }, { type: 'heal', target: 'allies', base: [110, 140], thr: 70 }, { type: 'mpHeal', target: 'allies', base: [8, 12] }] },
-    desc: '建物のすべてを天才的に最適化する。敵全体に冷たい風のダメージをあたえ、仲間全員のHPとMPも回復する。', cast: '{a}は建物のすべてを、天才的に最適化した！', anim: 'aircon',
+    desc: '建物の全てを天才的に最適化する。敵全体に冷たい風のダメージを与え、仲間全員のHPとMPも回復する。', cast: '{a}は建物の全てを、天才的に最適化した！', anim: 'aircon',
   },
 
   // ───────────── はかい神（伝説の職業） ─────────────
   hk_hakai: {
     name: 'はかい', kana: 'はかい', kind: 'skill', job: 'hakaishin', mp: 14, target: 'enemy',
     effect: { type: 'destroy', chance: 0.75, bossMult: 2.4 },
-    desc: '敵1体を、ちりにして消し去る（たおしたことになる）。ボスとメタルには効かず、かわりに大きなダメージ。', cast: '{a}「はかい！」', anim: 'hakai',
+    desc: '敵1体を、ちりにして消し去る（倒したことになる）。ボスとメタルには効かず、代わりに大きなダメージ。', cast: '{a}「はかい！」', anim: 'hakai',
   },
   hk_kimagure: {
     name: '気まぐれ', kana: 'きまぐれ', kind: 'skill', job: 'hakaishin', mp: 4, target: 'self',
@@ -232,7 +232,7 @@ export const JOB5_ABILITIES = {
   hk_kami: {
     name: '神の気', kana: 'かみのき', kind: 'skill', job: 'hakaishin', mp: 16, target: 'enemies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'dispel' }, { type: 'debuff', stat: 'atk', mult: 0.8, dur: 30, chance: 0.75 }] },
-    desc: '神の気をはなって、敵全体の強くなる効果を消し、攻撃力も下げる。', cast: '{a}の神の気が、あたりをおおった！', anim: 'maou_dark',
+    desc: '神の気をはなって、敵全体の強くなる効果を消し、攻撃力も下げる。', cast: '{a}の神の気が、辺りをおおった！', anim: 'maou_dark',
   },
   hk_ikari: {
     name: '破壊神のいかり', kana: 'はかいしんのいかり', kind: 'skill', job: 'hakaishin', mp: 12, target: 'self', role: 'sup',

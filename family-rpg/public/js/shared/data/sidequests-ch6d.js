@@ -47,7 +47,7 @@ export function sparHintGive(c, id) {
   }
   return keys;
 }
-const useName = (k, c) => (k === '@atk' ? 'ふつうの攻撃' : `「${abilityLabel(k, c)}」`);
+const useName = (k, c) => (k === '@atk' ? '普通の攻撃' : `「${abilityLabel(k, c)}」`);
 
 // ───── 1人で 戦う けいこ試合（仲間・ゲストは 入れない。world/battles.js の startFixedBattle は パーティーの 仲間を 入れるので、作る 間だけ 外す）─────
 async function soloBattle(run, enc) {

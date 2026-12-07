@@ -128,7 +128,7 @@ test('pickEncoding: br → gzip → なし（q=0 は 使わない）', () => {
   assert.equal(pickEncoding('identity'), '');
 });
 
-test('版: version.json の sha。開発中や ファイルが かわった 時は ファイルの 様子から 作る（かわれば 版も かわる）', () => {
+test('版: version.json の sha。開発中や ファイルが 変わった 時は ファイルの 様子から 作る（変われば 版も 変わる）', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-r78v-'));
   fs.mkdirSync(path.join(dir, 'js'));
   fs.writeFileSync(path.join(dir, 'index.html'), '<script type="module" src="js/main.js"></script>');
@@ -222,7 +222,7 @@ test('家族サーバー: 圧縮・ETag／304・版つきの キャッシュ・�
     assert.equal(pk.status, 200);
     assert.match(pk.headers['content-encoding'], /^(br|gzip)$/, 'br が まだ なら gzip');
     // 見はり: gzip の 時の 大きさ（br なら もっと 小さい）。第99回（第3部 第2章 第4幕）で 6.03MB に なったので 6MB → 7MB に 上げた（もとの 22.7MB）
-    assert.ok(pk.body.length < 7e6, `ちぢんだ パック ${pk.body.length}`);
+    assert.ok(pk.body.length < 7e6, `縮んだ パック ${pk.body.length}`);
     const p = JSON.parse(unzip(pk));
     assert.equal(p.v, v);
     assert.deepEqual(Object.keys(p.files), Object.keys(m.files));
@@ -361,7 +361,7 @@ test('sw.js: 版つきの 同じ オリジンの JS・CSS だけ あつかう（
   assert.equal(kv(['a', 'b'], 'b'), '["a","b"]');
 });
 
-test('sw.js: はじめは パック 1本 → 2回目は 通信なし → 更新の あとは かわった ファイルだけ 1つずつ → 古い ものを 掃除', async () => {
+test('sw.js: 初めは パック 1本 → 2回目は 通信なし → 更新の あとは 変わった ファイルだけ 1つずつ → 古い ものを 掃除', async () => {
   const s1 = fakeServer(PUB, 'v1');
   let cur = s1;
   const fetchImpl = (r) => cur.fetchImpl(r);
@@ -528,7 +528,7 @@ function runBoot({ secure = true, controller = null, search = '', nopackLS = fal
 }
 const tick = (ms) => new Promise((r) => setTimeout(r, ms));
 
-test('起動の しくみ: http・SW なし → すぐ ふつうに 読む。返事が ない → すぐ あきらめる', async () => {
+test('起動の しくみ: http・SW なし → すぐ 普通に 読む。返事が ない → すぐ あきらめる', async () => {
   const a = runBoot({ secure: false });
   assert.equal(a.appended.length, 1);
   assert.equal(a.appended[0].src, 'js/main.js?v=V1');
@@ -540,7 +540,7 @@ test('起動の しくみ: http・SW なし → すぐ ふつうに 読む。返
   assert.equal(posted[0].t, 'kz-prepare');
   assert.equal(posted[0].v, 'V1');
   await tick(80);
-  assert.equal(b.appended.length, 1, 'ack が 来ないので ふつうに 読んだ');
+  assert.equal(b.appended.length, 1, 'ack が 来ないので 普通に 読んだ');
   // パックを 使わない 設定
   assert.equal(runBoot({ cfg: { pack: false }, controller: { postMessage() {} } }).appended.length, 1);
 });
@@ -571,7 +571,7 @@ test('起動の しくみ: 進みぐあいを 出し、できたら 1回だけ �
   assert.equal(e.mark.how, 'fail');
 });
 
-test('起動の しくみ: ?nopack・localStorage.kizuna_nopack で 止める。はじめての 訪問は 登録して まつ', async () => {
+test('起動の しくみ: ?nopack・localStorage.kizuna_nopack で 止める。初めての 訪問は 登録して まつ', async () => {
   for (const opt of [{ search: '?nopack' }, { search: '?a=1&nopack' }, { nopackLS: true }]) {
     const posted = [];
     const n = runBoot({ ...opt, controller: { postMessage: (m) => posted.push(m) } });

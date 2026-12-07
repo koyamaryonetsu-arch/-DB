@@ -185,7 +185,7 @@ export function templePresent(scene, ev, fx, anim, actor) {
   if (fx.type === 'song') {
     scene.fx.play('song', [{ x: 128, y: 100 }]);
     g.audio.sfx('heal');
-    scene.banner('♪水の守りの歌が、みんなをつつんでいる', 'combo');
+    scene.banner('♪水の守りの歌が、みんなを包んでいる', 'combo');
   }
   if (fx.type === 'reflect' && fx.kind) {
     scene.fx.play('mirror_glow', at([fx.actor]));
@@ -234,7 +234,7 @@ export function templePresent(scene, ev, fx, anim, actor) {
   }
   if (ev.song) {
     scene.fx.play('song', [{ x: 128, y: 100 }]);
-    scene.banner('♪水の守りの歌が、大波をやわらげた！', 'combo');
+    scene.banner('♪水の守りの歌が、大波を和らげた！', 'combo');
     scene.songLeft = Math.max(0, (scene.songLeft || 0) - 1);
     if (scene.songLeft <= 0 && scene.songEl) {
       scene.songEl.remove();

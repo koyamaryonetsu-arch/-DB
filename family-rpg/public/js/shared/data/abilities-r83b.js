@@ -51,41 +51,41 @@ export const R83B_ABILITIES = {
 
   // ───────────── れい能力教師ぬ〜べ〜（超級職） ─────────────
   nb_onite: {
-    name: 'おにの手', kana: 'おにのて', kind: 'skill', job: 'nube', mp: 6, target: 'enemy',
+    name: '鬼の手', kana: 'おにのて', kind: 'skill', job: 'nube', mp: 6, target: 'enemy',
     effect: { type: 'phys', mult: 2.3, vsRace: GHOST, oni: true },
-    desc: '左手の手袋をとって、おにの手で強い一撃。敵1体にダメージ。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}「くらえ、おにの手！」', anim: 'r83b_oni',
+    desc: '左手の手袋をとって、鬼の手で強い一撃。敵1体にダメージ。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}「くらえ、鬼の手！」', anim: 'r83b_oni',
   },
   nb_kannon: {
     name: 'かんのんきょう', kana: 'かんのんきょう', kind: 'skill', job: 'nube', mp: 8, target: 'allies', role: 'sup',
     effect: { type: 'cure', statuses: STATUS_ALL },
-    desc: 'ありがたいおきょうをとなえる。仲間全員の、どく・ねむり・マヒ・混乱などの状態異常を治す。', cast: '{a}は、かんのんきょうをとなえた…', anim: 'holy',
+    desc: 'ありがたいおきょうを唱える。仲間全員の、どく・ねむり・マヒ・混乱などの状態異常を治す。', cast: '{a}は、かんのんきょうをとなえた…', anim: 'holy',
   },
   nb_dasu: {
-    name: 'おにの手を出す', kana: 'おにのてをだす', kind: 'skill', job: 'nube', mp: 3, target: 'self', role: 'sup',
+    name: '鬼の手を出す', kana: 'おにのてをだす', kind: 'skill', job: 'nube', mp: 3, target: 'self', role: 'sup',
     effect: { type: 'oniHand', max: 0.6 },
-    desc: 'おにの手の封印をとく。自分の番が来るたびに、物理の攻撃のダメージが15%ずつ上がるが、HPが少しずつへる。もう一度使うと、封印しなおす。', cast: '{a}は、左手の手袋をはずした…！', anim: 'charge',
+    desc: '鬼の手の封印をとく。自分の番が来るたびに、物理の攻撃のダメージが15%ずつ上がるが、HPが少しずつへる。もう一度使うと、封印しなおす。', cast: '{a}は、左手の手袋を外した…！', anim: 'charge',
   },
   nb_reisui: {
     name: '霊水晶', kana: 'れいすいしょう', kind: 'skill', job: 'nube', mp: 6, target: 'enemy', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'scan' }, { type: 'debuff', stat: 'def', mult: 0.75, dur: 40, chance: 0.9 }] },
-    desc: 'すきとおった水晶の玉で、敵の正体を見る。敵1体の弱点がわかり、守備力が下がる。', cast: '{a}は、霊水晶をのぞきこんだ…', anim: 'r83b_crystal',
+    desc: '透き通った水晶の玉で、敵の正体を見る。敵1体の弱点が分かり、守備力が下がる。', cast: '{a}は、霊水晶をのぞきこんだ…', anim: 'r83b_crystal',
   },
   nb_youki: {
     name: '妖気ふうじ', kana: 'ようきふうじ', kind: 'skill', job: 'nube', mp: 8, target: 'enemy', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'dispel' }, { type: 'status', status: 'silence', chance: 0.4, turns: [2, 3] }] },
-    desc: 'おふだで、敵のあやしい力をふうじる。敵1体の強くなる力を消し、ときどき呪文もふうじる。', cast: '{a}「妖気、ふうじ！」', anim: 'r83b_seal',
+    desc: 'おふだで、敵のあやしい力をふうじる。敵1体の強くなる力を消し、時々呪文もふうじる。', cast: '{a}「妖気、ふうじ！」', anim: 'r83b_seal',
   },
   nube_sig: {
-    name: 'おにの手・強制じょうぶつ', kana: 'おにのてきょうせいじょうぶつ', kind: 'skill', job: 'nube', mp: 22, target: 'enemy',
+    name: '鬼の手・強制じょうぶつ', kana: 'おにのてきょうせいじょうぶつ', kind: 'skill', job: 'nube', mp: 22, target: 'enemy',
     effect: { type: 'phys', mult: 3.4, vsRace: { spirit: 2, undead: 2, demon: 2 }, oni: true },
-    desc: 'おにの手で、悪い力をまるごとつかんで、天へ送り返す。敵1体に大ダメージ。ゆうれい・アンデッド・悪魔には、もっと大きい。', cast: '{a}「おにの手よ、悪い力を天へ送れ！」', anim: 'nube_sig',
+    desc: '鬼の手で、悪い力をまるごとつかんで、天へ送り返す。敵1体に大ダメージ。幽霊・アンデッド・悪魔には、もっと大きい。', cast: '{a}「鬼の手よ、悪い力を天へ送れ！」', anim: 'nube_sig',
   },
 
   // ───────────── おにの手のじごく先生（伝説の職業。ぬ〜べ〜 ＋ ほかの 超級職 1つ） ─────────────
   js_renda: {
-    name: 'おにの手・れんげき', kana: 'おにのてれんげき', kind: 'skill', job: 'jigoku_sensei', mp: 10, target: 'enemy',
+    name: '鬼の手・れんげき', kana: 'おにのてれんげき', kind: 'skill', job: 'jigoku_sensei', mp: 10, target: 'enemy',
     effect: { type: 'phys', mult: 1.3, hits: 2, vsRace: GHOST, oni: true },
-    desc: 'おにの手で、2回つづけて打つ。敵1体に2回ダメージ。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}の、おにの手・れんげき！', anim: 'r83b_renda',
+    desc: '鬼の手で、2回続けて打つ。敵1体に2回ダメージ。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}の、鬼の手・れんげき！', anim: 'r83b_renda',
   },
   js_fubuki: {
     name: '雪女の吹雪', kana: 'ゆきめのふぶき', kind: 'skill', job: 'jigoku_sensei', mp: 16, target: 'enemies',
@@ -95,21 +95,21 @@ export const R83B_ABILITIES = {
   js_koe: {
     name: '生徒たちの声', kana: 'せいとたちのこえ', kind: 'skill', job: 'jigoku_sensei', mp: 12, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'teKoe', grit: 0.6 }, { type: 'regen', base: [40, 50], thr: 50 }] },
-    desc: '「がんばれ、先生！」生徒たちの声がとどく。この戦いの間、自分のHPが少ないほど物理の攻撃が強くなり、少しずつ回復する。', cast: '「がんばれ、先生！」生徒たちの声がとどいた！', anim: 'warcry',
+    desc: '「がんばれ、先生！」生徒たちの声が届く。この戦いの間、自分のHPが少ないほど物理の攻撃が強くなり、少しずつ回復する。', cast: '「がんばれ、先生！」生徒たちの声が届いた！', anim: 'warcry',
   },
   js_kakusei: {
-    name: 'おにの手・かくせい', kana: 'おにのてかくせい', kind: 'skill', job: 'jigoku_sensei', mp: 18, target: 'self', role: 'sup',
+    name: '鬼の手・覚醒', kana: 'おにのてかくせい', kind: 'skill', job: 'jigoku_sensei', mp: 18, target: 'self', role: 'sup',
     effect: { type: 'oniAwake', turns: 3 },
-    desc: 'おにの手の力を、すべて目覚めさせる。自分の番が3回来る間、HPがへらずに、おにの手の一番強い力で戦える。', cast: '{a}のおにの手が、真っ赤にかがやいた！', anim: 'charge',
+    desc: '鬼の手の力を、全て目覚めさせる。自分の番が3回来る間、HPがへらずに、鬼の手の一番強い力で戦える。', cast: '{a}の鬼の手が、真っ赤にかがやいた！', anim: 'charge',
   },
   js_tsuiteru: {
     name: '先生がついてる', kana: 'せんせいがついてる', kind: 'skill', job: 'jigoku_sensei', mp: 20, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 0.5 },
-    desc: '「先生がついてるぞ！」たおれた仲間1人を生き返らせる（HPは半分）。', cast: '{a}「起きろ！先生がついてるぞ！」', anim: 'revive',
+    desc: '「先生がついてるぞ！」倒れた仲間1人を生き返らせる（HPは半分）。', cast: '{a}「起きろ！先生がついてるぞ！」', anim: 'revive',
   },
   jigoku_sensei_sig: {
-    name: 'おにの手・最大出力', kana: 'おにのてさいだいしゅつりょく', kind: 'skill', job: 'jigoku_sensei', mp: 34, target: 'enemies',
+    name: '鬼の手・最大出力', kana: 'おにのてさいだいしゅつりょく', kind: 'skill', job: 'jigoku_sensei', mp: 34, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.9, vsRace: GHOST, oni: true }, { type: 'oniSeal', target: 'self' }] },
-    desc: 'おにの手の力を、全部一度に出しきる。敵全体に大ダメージ。幽霊・アンデッド・悪魔には、とても強い。使うと、おにの手は封印にもどる。', cast: '{a}「おにの手、最大出力だ！」', anim: 'jigoku_sensei_sig',
+    desc: '鬼の手の力を、全部一度に出しきる。敵全体に大ダメージ。幽霊・アンデッド・悪魔には、とても強い。使うと、鬼の手は封印にもどる。', cast: '{a}「鬼の手、最大出力だ！」', anim: 'jigoku_sensei_sig',
   },
 };

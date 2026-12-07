@@ -156,7 +156,7 @@ export function c7Present(scene, ev, fx, anim, actor) {
   }
   if (ev.c7Down) {
     g.audio.sfx('warn');
-    scene.banner(`！かたほうをたおした！${ev.c7Down.call}回動かれる前に、もうかたほうもたおせ！`, 'danger');
+    scene.banner(`！かたほうを倒した！${ev.c7Down.call}回動かれる前に、もうかたほうも倒せ！`, 'danger');
   } else if (ev.c7CallLeft?.left === 1) {
     g.audio.sfx('warn');
     scene.banner('！次に動くと、兄弟をよびもどす…！', 'danger');

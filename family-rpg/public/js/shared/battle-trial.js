@@ -218,6 +218,6 @@ export function setupTrialPhantom(b, trial) {
     set() {}, enumerable: true, configurable: true,
   });
   const words = trialWords(job, trial.who);
-  b.emit({ t: 'msg', lines: [`${masterName(job, trial.who)}のまぼろしが、すがたを現した！`, `「${words}」`], dur: 2000 });
+  b.emit({ t: 'msg', lines: [`${masterName(job, trial.who)}のまぼろしが、姿を現した！`, `「${words}」`], dur: 2000 });
   return m;
 }

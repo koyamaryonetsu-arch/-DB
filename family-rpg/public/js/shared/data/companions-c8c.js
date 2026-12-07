@@ -17,7 +17,7 @@ export const FRIENDS_C8C = {
     growth: { hp: 0.9, mp: 1.15, str: 0.75, def: 0.85, agi: 1.3, mag: 1.35, heal: 0.6 },
     learn: [[1, 'mera'], [4, 'm8n_mb_hop'], [9, 'piorimu'], [14, 'm8n_mb_magma'], [20, 'merazoma']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'マグマからはねる火の玉。仲間になると、さむい日は、そばにいるだけで、ぽかぽか温かい。',
+    note: 'マグマからはねる火の玉。仲間になると、寒い日は、そばにいるだけで、ぽかぽか温かい。',
   },
   // ドラゴン E（1/11）
   tonkachi_bro: {
@@ -25,7 +25,7 @@ export const FRIENDS_C8C = {
     growth: { hp: 1.05, mp: 0.5, str: 1.3, def: 1.05, agi: 1.1, mag: 0.5, heal: 0.45 },
     learn: [[1, 'm_tackle'], [4, 'm8n_tb_jump'], [9, 'baikiruto'], [14, 'm8n_tb_throw'], [20, 'm8n_tb_rain']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: 'hat' },
-    note: 'トンカチをなげるカメの兄弟。仲間になると、こわれた物を、トンカチでトントンとなおしてくれる。',
+    note: 'トンカチを投げるカメの兄弟。仲間になると、こわれた物を、トンカチでトントンとなおしてくれる。',
   },
   // ドラゴン D（1/15）
   buriki_koopa: {
@@ -41,7 +41,7 @@ export const FRIENDS_C8C = {
     growth: { hp: 1.2, mp: 0.4, str: 1.25, def: 1.45, agi: 0.55, mag: 0.4, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm8n_ds_drop'], [9, 'sukara'], [14, 'm8n_ds_quake'], [20, 'kabau']],
     gear: { weapons: [], armor: ['heavy'], shield: false, head: false },
-    note: 'おこった顔の石のかたまり。仲間になると、本当はやさしくて、わらうと、ちょっとだけ顔がゆるむ。',
+    note: 'おこった顔の石の塊。仲間になると、本当は優しくて、笑うと、ちょっとだけ顔がゆるむ。',
   },
   // 物質 A（なりにくい 1/26）
   dodeka_killer: {
@@ -49,7 +49,7 @@ export const FRIENDS_C8C = {
     growth: { hp: 1.1, mp: 0.4, str: 1.35, def: 1.2, agi: 1.1, mag: 0.4, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm8n_dk_rush'], [9, 'baikiruto'], [14, 'm8n_dk_aim'], [20, 'm8n_dk_boom']],
     gear: { weapons: [], armor: ['heavy'], shield: false, head: false },
-    note: 'とても大きな黒いたま。仲間になると、まっすぐしか進めないので、だれかが向きをかえてあげないといけない。',
+    note: 'とても大きな黒いたま。仲間になると、真っ直ぐしか進めないので、だれかが向きを変えてあげないといけない。',
   },
 };
 

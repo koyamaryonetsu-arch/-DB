@@ -62,7 +62,7 @@ const has = (ev, text) => [...ev.lines, ...(ev.postLines || [])].some((l) => l.i
 const dmgTo = (ev, t) => (ev.results || []).filter((r) => r.id === t.id).reduce((s, r) => s + (r.dmg || 0), 0);
 
 // ───────────── データ ─────────────
-test('魔物: 里の まわり 3・迷宮 1〜3階 3・4〜6階 2 の 新しい 魔物 8しゅ（Lv45〜48・空の レアの 地方 6）と ノクトの影。技も 全部 ある', () => {
+test('魔物: 里の 回り 3・迷宮 1〜3階 3・4〜6階 2 の 新しい 魔物 8しゅ（Lv45〜48・空の レアの 地方 6）と ノクトの影。技も 全部 ある', () => {
   assert.deepEqual(NEW.sort(), [...VILLAGE, ...MEMORY, ...DEEP].sort());
   for (const id of NEW) {
     const m = MONSTERS[id];
@@ -89,7 +89,7 @@ test('魔物: 里の まわり 3・迷宮 1〜3階 3・4〜6階 2 の 新しい 
   for (const a of Object.values(HOSHIYOMI_ABILITIES)) assert.ok(a.name && a.desc && a.anim && a.cast, a.name);
 });
 
-test('落とす物: ノクトの影は 影星のペンダント（1人 1つ）と 影のマントを かならず。ふつうの 魔物は よく・レア・素材（星の砂・影のしずく）', () => {
+test('落とす物: ノクトの影は 影星のペンダント（1人 1つ）と 影のマントを 必ず。普通の 魔物は よく・レア・素材（星の砂・影のしずく）', () => {
   const bd = monsterDrops(NOCTO).filter((d) => d.kind === 'boss');
   assert.deepEqual(bd.map((d) => d.item), ['shade_pendant']);
   assert.ok(ITEMS.shade_pendant.unique && ITEMS.shade_pendant.type === 'acc');
@@ -118,7 +118,7 @@ test('仲間: 新しい 魔物 8しゅは 仲間に なる（1/12〜1/24・系�
   for (const id of DEEP) assert.ok(MONSTER_FRIENDS[id].rate <= 1 / 20);
 });
 
-test('出現表と きまった 戦い: 名前の 約束（t5_village・t5_memory・t5_memory_deep／nocto_shadow・背景 hoshiyomi・memory・memory_deep・曲 nocto_shadow）', () => {
+test('出現表と 決まった 戦い: 名前の 約束（t5_village・t5_memory・t5_memory_deep／nocto_shadow・背景 hoshiyomi・memory・memory_deep・曲 nocto_shadow）', () => {
   assert.deepEqual(Object.keys(ENCOUNTERS_HOSHIYOMI), ['t5_village', 't5_memory', 't5_memory_deep']);
   for (const [t, list] of Object.entries(ENCOUNTERS_HOSHIYOMI)) {
     assert.equal(ENCOUNTER_TABLES[t], list);
@@ -232,7 +232,7 @@ test('影の王: 魂すい × ひとがたの影（か 悪魔系の S ＋ S）�
 });
 
 // ───────────── たたかい: 職業の まね ─────────────
-test('はじめ: ノクトの影は だれか 1人（人を 先に）の すがたと 職業を まねる。まねた 人の 技（回復を のぞく）を おぼえる。がめんへ（mimic・nsMimicked）', () => {
+test('はじめ: ノクトの影は だれか 1人（人を 先に）の 姿と 職業を まねる。まねた 人の 技（回復を のぞく）を 覚える。がめんへ（mimic・nsMimicked）', () => {
   const { b, m, a } = battle();
   assert.ok(m.mimic, 'まねている');
   const t = b.get(m.mimic.of);
@@ -244,10 +244,10 @@ test('はじめ: ノクトの影は だれか 1人（人を 先に）の すが�
   assert.deepEqual(pub(m).mimic.name, t.name);
   assert.equal(pub(t).nsMimicked, true);
   const start = b.events.find((e) => e.t === 'msg' && e.fx?.type === 'nsMimic');
-  assert.ok(start && start.lines.some((l) => l.includes('すがたと職業をまねた')));
+  assert.ok(start && start.lines.some((l) => l.includes('姿と職業をまねた')));
 });
 
-test('まね: mimicEvery 回 動くと かならず「影のまね」（ちがう 人を まねる）。まねた 人の 技を 使う ことが ある', () => {
+test('まね: mimicEvery 回 動くと 必ず「影のまね」（ちがう 人を まねる）。まねた 人の 技を 使う ことが ある', () => {
   const { b, m } = battle({ seed: 5 });
   const conf = MONSTERS[NOCTO].nocto;
   const first = m.mimic.of;
@@ -256,7 +256,7 @@ test('まね: mimicEvery 回 動くと かならず「影のまね」（ちが�
   assert.equal(cmd.id, MIMIC);
   const ev = act(b, m, cmd);
   assert.notEqual(m.mimic.of, first, 'ちがう 人');
-  assert.ok(has(ev, 'すがたと職業をまねた'));
+  assert.ok(has(ev, '姿と職業をまねた'));
   assert.ok(ev.nsMimic && ev.nsMimic.who === m.mimic.of);
   assert.equal(b.allies.filter((x) => x.nsMimicked).length, 1);
   // まねた 人の 技（何回か えらぶと 出る）
@@ -272,7 +272,7 @@ test('まね: mimicEvery 回 動くと かならず「影のまね」（ちが�
   assert.ok(copied > 5 && copied < 35, `${copied}`);
 });
 
-test('見切り: まねられた 人の 攻撃は ダメージが 半分（言葉は さいしょの 数回）。ほかの 人・合体技は そのまま', () => {
+test('見切り: まねられた 人の 攻撃は ダメージが 半分（言葉は 最初の 数回）。ほかの 人・合体技は そのまま', () => {
   const { b, m, a } = battle({ seed: 9 });
   const who = b.get(m.mimic.of);
   const other = a.find((x) => x !== who && x.atk > 100) || a.find((x) => x !== who);
@@ -299,7 +299,7 @@ test('見切り: まねられた 人の 攻撃は ダメージが 半分（言�
 });
 
 // ───────────── たたかい: きずなくだき ─────────────
-test('前触れ: 合体技を 見た 影は、次に かならず「きずなくだき」の 前触れ。その 次の 番に きずなくだき（大技）', () => {
+test('前触れ: 合体技を 見た 影は、次に 必ず「きずなくだき」の 前触れ。その 次の 番に きずなくだき（大技）', () => {
   const { b, m, a } = battle({ seed: 11 });
   m.nsActs = 0;
   // 合体技（ミナデイン）を 出した
@@ -375,7 +375,7 @@ test('ならんで 出る のを まっている 合体技も くだかれる（
   assert.ok(a.every((x) => !x.queued && !x.dualWith && x.atb === 0));
 });
 
-test('オートの 仲間（ふつう）は 何も かわらない。知っている 人（knowsNocto）は 前触れで 身を 守り、まねられた 人は 攻撃の かわりに 回復・強くする 技・防御', () => {
+test('オートの 仲間（普通）は 何も 変わらない。知っている 人（knowsNocto）は 前触れで 身を 守り、まねられた 人は 攻撃の 代わりに 回復・強くする 技・防御', () => {
   const { b, m, a } = battle({ seed: 13 });
   const who = b.get(m.mimic.of);
   assert.equal(noctoPlan(b, who, () => ({ type: 'attack', target: m.id })), null, 'ふつうは かわらない');
@@ -408,7 +408,7 @@ test('シミュレーション: tools/sim-nocto.mjs（超級職 4人。完全オ
   }
 });
 
-test('きまった 戦い nocto_shadow: 台本の ["battle", "nocto_shadow"] と おなじ（背景・曲・ボス・まね）。最後まで 動く', { timeout: 120000 }, async () => {
+test('決まった 戦い nocto_shadow: 台本の ["battle", "nocto_shadow"] と おなじ（背景・曲・ボス・まね）。最後まで 動く', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(57), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -472,8 +472,8 @@ test('絵: 新しい 魔物 8しゅと ノクトの影・影の王（パレッ�
     d.draw(b.g, 1);
     assert.notDeepEqual(a.pts, b.pts, `${id}: コマで うごく`);
     const used = new Set([...a.colors, ...b.colors].map((c) => c.toLowerCase()));
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: つかわない いろ`);
-    if (MONSTERS[id]?.flying) assert.ok(W > H, `${id}: とぶ 魔物は よこに ひろい`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: 使わない いろ`);
+    if (MONSTERS[id]?.flying) assert.ok(W > H, `${id}: 飛ぶ 魔物は 横に ひろい`);
   }
   // 色ちがい（深い 階）も 絵が ある
   for (const v of HOSHIYOMI_VARIANTS) assert.ok(MONSTER_ART[MONSTERS[v].art], v);
@@ -515,7 +515,7 @@ test('絵: 戦いの 背景 3つ（星読みの里の 夜空・思い出の迷�
   for (const a of Object.keys(NOCTO_SFX)) assert.ok(own.includes(a), a);
 });
 
-test('がめん: きずなくだきの 前触れの 間だけ 影の まわりに わ。まねた・くだかれた・守り抜いた ときの バナー', () => {
+test('がめん: きずなくだきの 前触れの 間だけ 影の 周りに わ。まねた・くだかれた・守り抜いた ときの バナー', () => {
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
   const scene = { time: 100 };

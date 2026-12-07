@@ -18,7 +18,7 @@ import { mergeChars } from '../public/js/shared/world/merge.js';
 const STAT_OUT = ['maxHp', 'maxMp', 'str', 'def', 'agi', 'mag', 'heal', 'atk', 'dfn'];
 const old = (lv) => (lv <= 1 ? 0 : Math.round((6 * Math.pow(lv - 1, 2.5) + 6 * (lv - 1)) * EXP_RATE));
 
-test('第111回 L班: レベルの 上限は 180。ゲストの 上限（126）は かわらない', () => {
+test('第111回 L班: レベルの 上限は 180。ゲストの 上限（126）は 変わらない', () => {
   assert.equal(MAX_LEVEL, 180);
   assert.equal(GUEST_MAX_LEVEL, 126);
   // monsterLevelCap の max を わたさない 時（酒場の 画面）も MAX_LEVEL と 同じ
@@ -27,7 +27,7 @@ test('第111回 L班: レベルの 上限は 180。ゲストの 上限（126）�
   assert.equal(monsterLevelCap({ species: 'ss_gaia', ranked: 1, level: 1, plus: 99 }, MONSTERS), MAX_LEVEL, 'SS ＋99 でも 180 まで');
 });
 
-test('第111回 L班: 経験値は 同じ 式で 180 まで のびる（Lv150 = 7223955・Lv180 = 12546722）。数は あふれない', () => {
+test('第111回 L班: 経験値は 同じ 式で 180 まで 伸びる（Lv150 = 7223955・Lv180 = 12546722）。数は あふれない', () => {
   assert.equal(HIGH_LEVEL, 99);
   assert.equal(HIGH_EXP_MULT, 2.5);
   assert.equal(expForLevel(150), 7223955);
@@ -79,7 +79,7 @@ test('第111回 L班: 強さの のびは 今の 式の まま。Lv150〜180 で
   }
 });
 
-test('第111回 L班: 人は 経験値を たくさん もらっても 180 で とまる（1回で 149 → 180 も）', () => {
+test('第111回 L班: 人は 経験値を たくさん もらっても 180 で 止まる（1回で 149 → 180 も）', () => {
   const c = newCharacter({ name: 'テスト', job: 'mage' });
   c.level = 149;
   c.exp = expForLevel(149);
@@ -132,7 +132,7 @@ test('第111回 L班: 配合の 目安の 上限も 180（SS ＋40）。親が L
   assert.equal(breedForecast(A, B, 'ss_gaia', 10).grownLv, 150);
 });
 
-test('第111回 L班: セーブの 合わせ（merge）で 経験値から きめる レベルも 180 まで', () => {
+test('第111回 L班: セーブの 合わせ（merge）で 経験値から 決める レベルも 180 まで', () => {
   const base = { id: 'p', level: 150, exp: expForLevel(150) };
   const ours = { id: 'p', level: 170, exp: expForLevel(170), items: [] };
   const theirs = { id: 'p', level: 160, exp: expForLevel(160), items: [] };

@@ -17,7 +17,7 @@ export const JOB3_ABILITIES = {
   ck_houchou: {
     name: '包丁さばき', kana: 'ほうちょうさばき', kind: 'skill', job: 'cook', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 0.55, hits: 3 },
-    desc: 'トントントン！敵1体に、すばやく3回切りつける。', cast: '{a}の包丁さばき！', anim: 'slash_multi',
+    desc: 'トントントン！敵1体に、素早く3回切りつける。', cast: '{a}の包丁さばき！', anim: 'slash_multi',
   },
   ck_soup: {
     name: 'あったかスープ', kana: 'あったかすーぷ', kind: 'skill', job: 'cook', mp: 3, target: 'ally',
@@ -42,7 +42,7 @@ export const JOB3_ABILITIES = {
   ck_mijin: {
     name: 'みじん切り', kana: 'みじんぎり', kind: 'skill', job: 'cook', mp: 6, target: 'enemies',
     effect: { type: 'phys', mult: 0.45, hits: 5, random: true },
-    desc: '敵にランダムで5回、目にもとまらぬ包丁さばき。', cast: '{a}のみじん切り！', anim: 'slash_multi',
+    desc: '敵にランダムで5回、目にも止まらぬ包丁さばき。', cast: '{a}のみじん切り！', anim: 'slash_multi',
   },
   ck_tsumami: {
     name: 'つまみ食い', kana: 'つまみぐい', kind: 'skill', job: 'cook', mp: 3, target: 'enemy', role: 'sup',
@@ -89,7 +89,7 @@ export const JOB3_ABILITIES = {
   pa_sugar: {
     name: 'シュガーコート', kana: 'しゅがーこーと', kind: 'skill', job: 'patissier', mp: 12, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.2, dur: 35 }, { type: 'regen', base: [6, 8], thr: 30, dur: 20 }] },
-    desc: '仲間全員を、さとうのまくでつつむ。守備力が上がって、しばらくHPが少しずつ回復する。', cast: '{a}のシュガーコート！', anim: 'buff',
+    desc: '仲間全員を、さとうのまくで包む。守備力が上がって、しばらくHPが少しずつ回復する。', cast: '{a}のシュガーコート！', anim: 'buff',
   },
   pa_kaori: {
     name: 'あまいかおり', kana: 'あまいかおり', kind: 'skill', job: 'patissier', mp: 8, target: 'enemies',
@@ -106,7 +106,7 @@ export const JOB3_ABILITIES = {
   sc_tetsujin: {
     name: '鉄人の包丁', kana: 'てつじんのほうちょう', kind: 'skill', job: 'star_chef', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 0.7, hits: 4, critBonus: 0.1 },
-    desc: '敵1体に、鉄人の包丁さばき。4回すばやく切りつけ、会心が出やすい。', cast: '{a}の鉄人の包丁！', anim: 'slash_multi',
+    desc: '敵1体に、鉄人の包丁さばき。4回素早く切りつけ、会心が出やすい。', cast: '{a}の鉄人の包丁！', anim: 'slash_multi',
   },
   sc_ajimi: {
     name: '味見', kana: 'あじみ', kind: 'skill', job: 'star_chef', mp: 0, target: 'self',
@@ -131,7 +131,7 @@ export const JOB3_ABILITIES = {
   sc_kyuukyoku: {
     name: '究極の一皿', kana: 'きゅうきょくのひとさら', kind: 'skill', job: 'star_chef', mp: 28, target: 'enemy', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'fire', base: [280, 330], thr: 80 }, { type: 'heal', target: 'allies', base: [55, 70], thr: 50 }] },
-    desc: '敵1体に、究極の一皿をおみまいする。大きな炎のダメージをあたえ、そのかおりで仲間全員のHPも回復する。', cast: '{a}の究極の一皿！', anim: 'fire3',
+    desc: '敵1体に、究極の一皿をおみまいする。大きな炎のダメージを与え、その香りで仲間全員のHPも回復する。', cast: '{a}の究極の一皿！', anim: 'fire3',
   },
 
   // ───────────── アルバイト（基本職） ─────────────
@@ -148,7 +148,7 @@ export const JOB3_ABILITIES = {
   ab_reji: {
     name: 'レジうち', kana: 'れじうち', kind: 'skill', job: 'parttimer', mp: 3, target: 'enemy',
     effect: { type: 'phys', mult: 0.42, hits: 4 },
-    desc: 'ピッピッピッピッ！敵1体に、すばやく4回打ち込む。', cast: '{a}のレジうち！', anim: 'punch_multi',
+    desc: 'ピッピッピッピッ！敵1体に、素早く4回打ち込む。', cast: '{a}のレジうち！', anim: 'punch_multi',
   },
   ab_makanai: {
     name: 'まかない', kana: 'まかない', kind: 'skill', job: 'parttimer', mp: 3, target: 'ally', field: true,
@@ -205,7 +205,7 @@ export const JOB3_ABILITIES = {
   se_project: {
     name: 'プロジェクト始動', kana: 'ぷろじぇくとしどう', kind: 'skill', job: 'seishain', mp: 9, target: 'enemies',
     effect: { type: 'phys', mult: 1.15 },
-    desc: '大きなプロジェクトを動かし、敵全体をまきこむ。', cast: '{a}のプロジェクト始動！', anim: 'hit_all',
+    desc: '大きなプロジェクトを動かし、敵全体を巻き込む。', cast: '{a}のプロジェクト始動！', anim: 'hit_all',
   },
   se_fukuri: {
     name: '福利厚生', kana: 'ふくりこうせい', kind: 'skill', job: 'seishain', mp: 10, target: 'allies', role: 'heal',
@@ -252,7 +252,7 @@ export const JOB3_ABILITIES = {
   tk_tatakiage: {
     name: 'たたき上げの一撃', kana: 'たたきあげのいちげき', kind: 'skill', job: 'tatakiage', mp: 22, target: 'enemies',
     effect: { type: 'phys', mult: 1.9, ignoreDef: 0.3 },
-    desc: 'アルバイトから社長までのぼりつめた力で、敵全体に重い一撃。', cast: '{a}のたたき上げの一撃！', anim: 'quake',
+    desc: 'アルバイトから社長まで上りつめた力で、敵全体に重い一撃。', cast: '{a}のたたき上げの一撃！', anim: 'quake',
   },
 
   // ───────────── お笑い芸人（上級職） ─────────────
@@ -264,7 +264,7 @@ export const JOB3_ABILITIES = {
   cm_boke: {
     name: 'ボケ', kana: 'ぼけ', kind: 'skill', job: 'comedian', mp: 3, target: 'self',
     effect: { type: 'random', options: ['cm_b_ukeru', 'cm_b_suberu', 'cm_b_konran', 'cm_b_heal'] },
-    desc: 'とっておきのボケ。うけるか、すべるかは運しだい。', cast: '{a}はとっておきのボケをかました！', anim: 'laugh',
+    desc: 'とっておきのボケ。受けるか、すべるかは運しだい。', cast: '{a}はとっておきのボケをかました！', anim: 'laugh',
   },
   cm_gag: {
     name: '一発ギャグ', kana: 'いっぱつぎゃぐ', kind: 'skill', job: 'comedian', mp: 5, target: 'group',
@@ -284,12 +284,12 @@ export const JOB3_ABILITIES = {
   cm_monomane: {
     name: 'ものまね', kana: 'ものまね', kind: 'skill', job: 'comedian', mp: 6, target: 'self',
     effect: { type: 'random', options: ['cm_m_warrior', 'cm_m_mage', 'cm_m_priest'] },
-    desc: 'いろいろな職業のものまね。だれのまねが出るかは運しだい。', cast: '{a}のものまね！', anim: 'dance',
+    desc: '色々な職業のものまね。だれのまねが出るかは運しだい。', cast: '{a}のものまね！', anim: 'dance',
   },
   cm_bakushou: {
     name: '爆笑のうず', kana: 'ばくしょうのうず', kind: 'skill', job: 'comedian', mp: 18, target: 'enemies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'atbSet', sub: 55, chance: 0.65, msg: '{t}は笑いころげている！', failMsg: '{t}には、うけなかった…' }, { type: 'heal', target: 'allies', base: [40, 55], thr: 40 }] },
-    desc: '会場を爆笑のうずに。敵全体の動きを止めて（ボスには効きにくい）、仲間全員のHPも回復する。', cast: '{a}の話で、会場が爆笑のうずにつつまれた！', anim: 'laugh',
+    desc: '会場を爆笑のうずに。敵全体の動きを止めて（ボスには効きにくい）、仲間全員のHPも回復する。', cast: '{a}の話で、会場が爆笑のうずに包まれた！', anim: 'laugh',
   },
 
   // ───────────── M-1王者（超級職） ─────────────
@@ -301,7 +301,7 @@ export const JOB3_ABILITIES = {
   m1_densetsu: {
     name: '伝説のツッコミ', kana: 'でんせつのつっこみ', kind: 'skill', job: 'm1_champion', mp: 12, target: 'enemy', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.5, dispel: true }, { type: 'atbSet', sub: 40, chance: 0.7, msg: '{t}は、ツッコまれて動けない！', failMsg: '{t}は、こらえた！' }] },
-    desc: '敵1体に伝説のツッコミ。大きなダメージをあたえ、強くなっていた力を消して、動きも止める（ボスには効きにくい）。', cast: '{a}の伝説のツッコミ！', anim: 'slash_heavy',
+    desc: '敵1体に伝説のツッコミ。大きなダメージを与え、強くなっていた力を消して、動きも止める（ボスには効きにくい）。', cast: '{a}の伝説のツッコミ！', anim: 'slash_heavy',
   },
   m1_neta: {
     name: '決勝のネタ', kana: 'けっしょうのねた', kind: 'skill', job: 'm1_champion', mp: 14, target: 'self',
@@ -316,14 +316,14 @@ export const JOB3_ABILITIES = {
   m1_yuushou: {
     name: '優勝の時', kana: 'ゆうしょうのとき', kind: 'skill', job: 'm1_champion', mp: 28, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'light', base: [150, 180], thr: 80 }, { type: 'heal', target: 'allies', base: [75, 95], thr: 60 }] },
-    desc: '優勝のかがやき！敵全体に光のダメージをあたえ、仲間全員のHPも回復する。', cast: '{a}の優勝が決まった！金色の紙吹雪が会場をつつむ！', anim: 'meteor',
+    desc: '優勝のかがやき！敵全体に光のダメージを与え、仲間全員のHPも回復する。', cast: '{a}の優勝が決まった！金色の紙吹雪が会場を包む！', anim: 'meteor',
   },
 
   // ───────────── 大賢者（超級職） ─────────────
   dz_mahyadedos: {
     name: 'マヒャデドス', kana: 'まひゃでどす', kind: 'spell', job: 'daikenja', mp: 18, target: 'group',
     effect: { type: 'magic', element: 'ice', base: [120, 145], thr: 80 },
-    desc: '大きな氷の山をおとして、同じ種類の敵を凍りつかせる。', cast: '{a}はマヒャデドスを唱えた！', anim: 'ice2',
+    desc: '大きな氷の山を落として、同じ種類の敵を凍りつかせる。', cast: '{a}はマヒャデドスを唱えた！', anim: 'ice2',
   },
   dz_ishi: {
     name: '賢者の石', kana: 'けんじゃのいし', kind: 'skill', job: 'daikenja', mp: 4, target: 'allies', field: true,
@@ -338,7 +338,7 @@ export const JOB3_ABILITIES = {
   dz_iogurande: {
     name: 'イオグランデ', kana: 'いおぐらんで', kind: 'spell', job: 'daikenja', mp: 24, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [135, 165], thr: 85 },
-    desc: 'とても大きな爆発で、敵全体をふきとばす。', cast: '{a}はイオグランデを唱えた！', anim: 'blast2',
+    desc: 'とても大きな爆発で、敵全体を吹き飛ばす。', cast: '{a}はイオグランデを唱えた！', anim: 'blast2',
   },
   dz_behomazun: {
     name: 'ベホマズン', kana: 'べほまずん', kind: 'spell', job: 'daikenja', mp: 30, target: 'allies', field: true,
@@ -348,12 +348,12 @@ export const JOB3_ABILITIES = {
   dz_satori: {
     name: 'さとり', kana: 'さとり', kind: 'spell', job: 'daikenja', mp: 8, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'dispel' }, { type: 'cure', statuses: ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'] }] },
-    desc: '心をすませて、仲間全員の弱くなっていた力と、悪いじょうたいをすべて元にもどす。', cast: '{a}は目をとじて、さとりをひらいた…', anim: 'heal_dance',
+    desc: '心をすませて、仲間全員の弱くなっていた力と、悪いじょうたいを全て元にもどす。', cast: '{a}は目を閉じて、さとりを開いた…', anim: 'heal_dance',
   },
   dz_madante: {
     name: 'マダンテ', kana: 'まだんて', kind: 'spell', job: 'daikenja', mp: 30, target: 'enemies', noAuto: true, role: 'dmg',
     effect: { type: 'allMp', mult: 3, paid: 30, min: 31, element: 'void' },
-    desc: 'のこりのMPを全て解き放ち、敵全体に大きなダメージ（MPが多いほど強い。使うとMPが0になる。オートでは使わない）。', cast: '{a}はマダンテを唱えた！', anim: 'void',
+    desc: '残りのMPを全て解き放ち、敵全体に大きなダメージ（MPが多いほど強い。使うとMPが0になる。オートでは使わない）。', cast: '{a}はマダンテを唱えた！', anim: 'void',
   },
 
   // ───────────── ロトの勇者（伝説の職業） ─────────────
@@ -490,7 +490,7 @@ export const JOB3_ABILITIES = {
   pl_seiken: {
     name: '聖なるつるぎ', kana: 'せいなるつるぎ', kind: 'skill', job: 'paladin', mp: 4, target: 'enemy',
     effect: { type: 'phys', mult: 1.6, element: 'light', vsRace: { undead: 1.3 } },
-    desc: '聖なる光をやどしたつるぎで、敵1体を切る。光の属性。', cast: '{a}の聖なるつるぎ！', anim: 'slash_light',
+    desc: '聖なる光を宿したつるぎで、敵1体を切る。光の属性。', cast: '{a}の聖なるつるぎ！', anim: 'slash_light',
   },
   // 中学生
   jh_smash: {
@@ -502,13 +502,13 @@ export const JOB3_ABILITIES = {
   ff_hashigo: {
     name: 'はしご車アタック', kana: 'はしごしゃあたっく', kind: 'skill', job: 'firefighter', mp: 9, target: 'enemy',
     effect: { type: 'phys', mult: 2.1 },
-    desc: 'はしご車ののびるはしごで、敵1体を大きくなぎはらう。', cast: '{a}のはしご車アタック！', anim: 'slash_heavy',
+    desc: 'はしご車の伸びるはしごで、敵1体を大きくなぎはらう。', cast: '{a}のはしご車アタック！', anim: 'slash_heavy',
   },
   // 大神官（回復魔力で 強く なる 光の 技）
   hp_holy: {
     name: 'ホーリーライト', kana: 'ほーりーらいと', kind: 'spell', job: 'high_priest', mp: 12, target: 'group',
     effect: { type: 'magic', element: 'light', base: [65, 85], thr: 60, stat: 'heal' },
-    desc: '聖なる光で、同じ種類の敵をつつむ。回復魔力が高いほど強い。', cast: '{a}はホーリーライトを唱えた！', anim: 'holy',
+    desc: '聖なる光で、同じ種類の敵を包む。回復魔力が高いほど強い。', cast: '{a}はホーリーライトを唱えた！', anim: 'holy',
   },
   hp_sabaki: {
     name: '神のさばき', kana: 'かみのさばき', kind: 'spell', job: 'high_priest', mp: 22, target: 'enemies',
@@ -541,7 +541,7 @@ export const JOB3_ABILITIES = {
   cr_ronpa: {
     name: '論破', kana: 'ろんぱ', kind: 'skill', job: 'career', mp: 10, target: 'enemy',
     effect: { type: 'magic', base: [70, 90], thr: 60, status: { status: 'silence', chance: 0.5, turns: [2, 4] } },
-    desc: '敵1体を言い負かす。ダメージをあたえ、時々呪文もふうじる。', cast: '{a}は{t}を論破した！', anim: 'debuff',
+    desc: '敵1体を言い負かす。ダメージを与え、時々呪文もふうじる。', cast: '{a}は{t}を論破した！', anim: 'debuff',
   },
   cr_hakusho: {
     name: 'ぶあつい白書', kana: 'ぶあついはくしょ', kind: 'skill', job: 'career', mp: 14, target: 'enemy',
@@ -568,13 +568,13 @@ export const JOB3_ABILITIES = {
   ar_inazuma: {
     name: 'いなずまステップ', kana: 'いなずますてっぷ', kind: 'skill', job: 'storm_idol', mp: 12, target: 'group',
     effect: { type: 'magic', element: 'bolt', base: [60, 78], thr: 60 },
-    desc: '稲妻のようなステップで、同じ種類の敵に雷をおとす。', cast: '{a}のいなずまステップ！', anim: 'bolt2',
+    desc: '稲妻のようなステップで、同じ種類の敵に雷を落とす。', cast: '{a}のいなずまステップ！', anim: 'bolt2',
   },
   // 将軍
   sg_ikkiuchi: {
     name: '一騎打ち', kana: 'いっきうち', kind: 'skill', job: 'shogun', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 2.2, critBonus: 0.05 },
-    desc: '敵1体と一騎打ち。まっすぐな太刀で大きなダメージ。', cast: '{a}「いざ、一騎打ち！」', anim: 'strash',
+    desc: '敵1体と一騎打ち。真っ直ぐな太刀で大きなダメージ。', cast: '{a}「いざ、一騎打ち！」', anim: 'strash',
   },
   // 京急の運転士
   kq_renketsu: {
@@ -614,7 +614,7 @@ export const JOB3_ABILITIES = {
   },
   ab_t_angry: {
     name: '店長のげんこつ', kana: 'てんちょうのげんこつ', kind: 'skill', job: 'parttimer', mp: 0, target: 'enemies', hidden: true,
-    effect: { type: 'phys', mult: 1.3 }, desc: '', cast: '店長「店であばれるな！」店長のげんこつが敵におちた！', anim: 'hit_all',
+    effect: { type: 'phys', mult: 1.3 }, desc: '', cast: '店長「店で暴れるな！」店長のげんこつが敵に落ちた！', anim: 'hit_all',
   },
   ab_t_away: {
     name: '店長はお休み', kana: 'てんちょうはおやすみ', kind: 'skill', job: 'parttimer', mp: 0, target: 'self', hidden: true,
@@ -653,7 +653,7 @@ export const JOB3_ABILITIES = {
   // M-1王者「決勝のネタ」
   m1_n_bakushou: {
     name: '会場が爆笑', kana: 'かいじょうがばくしょう', kind: 'skill', job: 'm1_champion', mp: 0, target: 'enemies', hidden: true,
-    effect: { type: 'atbSet', sub: 70, chance: 0.75, msg: '{t}は笑いがとまらない！', failMsg: '{t}は、ぎりぎりこらえた！' }, desc: '', cast: 'ネタが大うけ！会場がゆれるほどの大爆笑！', anim: 'laugh',
+    effect: { type: 'atbSet', sub: 70, chance: 0.75, msg: '{t}は笑いが止まらない！', failMsg: '{t}は、ぎりぎりこらえた！' }, desc: '', cast: 'ネタが大うけ！会場がゆれるほどの大爆笑！', anim: 'laugh',
   },
   m1_n_ichigan: {
     name: '会場が一つに', kana: 'かいじょうがひとつに', kind: 'skill', job: 'm1_champion', mp: 0, target: 'allies', hidden: true,
@@ -661,7 +661,7 @@ export const JOB3_ABILITIES = {
   },
   m1_n_manten: {
     name: 'しんさ員の満点', kana: 'しんさいんのまんてん', kind: 'skill', job: 'm1_champion', mp: 0, target: 'enemies', hidden: true,
-    effect: { type: 'magic', element: 'light', base: [140, 170], thr: 70 }, desc: '', cast: 'しんさ員が全員満点！まばゆい光が敵をつつむ！', anim: 'meteor',
+    effect: { type: 'magic', element: 'light', base: [140, 170], thr: 70 }, desc: '', cast: 'しんさ員が全員満点！まばゆい光が敵を包む！', anim: 'meteor',
   },
   m1_n_suberi: {
     name: '大すべり', kana: 'おおすべり', kind: 'skill', job: 'm1_champion', mp: 0, target: 'self', hidden: true,

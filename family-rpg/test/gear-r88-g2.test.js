@@ -65,7 +65,7 @@ test('第88回 G2: 品の 数（封神演義 7＋38・スレイヤーズ 28・�
   for (const id of GEAR_SETS.jutenkun.items) assert.ok(ITEMS[id].type === 'acc' && ITEMS[id].use, id);
 });
 
-test('第88回 G2: 今の 入れ物（宝の洞窟・秘密のダンジョン・ボス・魔物・店）に まざらない（はじめの 品だけ 店に）', () => {
+test('第88回 G2: 今の 入れ物（宝の洞窟・秘密のダンジョン・ボス・魔物・店）に まざらない（初めの 品だけ 店に）', () => {
   const mine = new Set([...ids('houshin'), ...ids('slayers'), ...ids('rekka')].filter((id) => ITEMS[id].set !== 'super_paopei'));
   for (const src of ['tm', 'boss', 'region', 'sd']) for (const id of rareIds(src)) assert.ok(!mine.has(ITEMS[id]?.base || id), `${src}: ${id}`);
   // 店には はじめの 品（格 shop。G4班の きまり）だけ
@@ -130,7 +130,7 @@ test('第88回 G2: 雷神（使うと 敵全体に 雷・HPが 少し へる。H
 });
 
 // ───────────── 形を かえる 武器 ─────────────
-test('第88回 G2: 鋼金暗器の 形がえ（種類が かわる・きたえた 回数と 錬金が のこる・持てない 形は えらべない）', () => {
+test('第88回 G2: 鋼金暗器の 形がえ（種類が 変わる・きたえた 回数と 錬金が 残る・持てない 形は 選べない）', () => {
   const forms = shapeForms('r88_kougon_kiba');
   assert.deepEqual(forms, KOUGON_FORMS.map((f) => f.id));
   assert.deepEqual(forms.map((id) => ITEMS[id].cat), ['spear', 'whip', 'dagger', 'boomerang', 'boomerang']);
@@ -152,7 +152,7 @@ test('第88回 G2: 鋼金暗器の 形がえ（種類が かわる・きたえ�
   assert.ok(r.ok, r.text);
   assert.equal(c.equip.weapon, 'r88_kougon_mika+5');
   assert.equal(ITEMS[c.equip.weapon].cat, 'boomerang');
-  assert.deepEqual(fxListOf(c, c.equip.weapon), [{ k: 'crit', v: 4 }], '錬金の 効果が のこる');
+  assert.deepEqual(fxListOf(c, c.equip.weapon), [{ k: 'crit', v: 4 }], '錬金の 効果が 残る');
   assert.equal(c.gearFx.r88_kougon_kiwami, undefined);
   assert.equal(gearFxTotals(c).chase, 7 + 1, '生まれつきの 追撃（きたえた 分 +1）');
   // 戦いでも ブーメラン（敵全体に とどく）
@@ -331,7 +331,7 @@ test('第88回 G2: 鍛冶屋で オリハルコンの像 → 賢者の石', asyn
 });
 
 // ───────────── G5班: 手に入れ方（ライバル・ガチャ・試練の ごほうび・宝の洞窟）─────────────
-test('第88回 G5: 3作品が ガチャに ならぶ。ライバルの 品・試練の ごほうび・伝説・生まれ変わりの 先・店の 品は 出ない', () => {
+test('第88回 G5: 3作品が ガチャに 並ぶ。ライバルの 品・試練の ごほうび・伝説・生まれ変わりの 先・店の 品は 出ない', () => {
   const rivalGift = new Set(RIVALS.flatMap((r) => r.reward));
   const trial = new Set(['r88_dashin', 'r88_lina_mantle']);
   for (const w of ['houshin', 'slayers', 'rekka']) {
@@ -383,8 +383,8 @@ test('第88回 G5: 宝の洞窟の 一番 おく（Lv46 から）の 2つめの 
   assert.deepEqual(r88TmLoot(yes, 46, 'bossB', gold), { item: 'r88_kokai' });
   assert.notEqual(r88TmLoot(yes, 45, 'bossB', gold).item, 'r88_kokai', 'Lv45 までは 出ない');
   assert.notEqual(r88TmLoot(yes, 50, 'bossA', { item: 'limit_stone', n: 1 }).item, 'r88_kokai', '主の 宝箱は かえない');
-  assert.notEqual(r88TmLoot(yes, 50, 'normal', gold).item, 'r88_kokai', 'ふつうの 宝箱は かえない');
-  assert.deepEqual(TM_R88_DEN.slice(0, 4), ['r88_kokai', 'r88_galvaira', 'r88_ragud', 'r88_zanyo'], 'G6班: 斬よう剣も（G7班から あとの 伝説は うしろに 足す）');
+  assert.notEqual(r88TmLoot(yes, 50, 'normal', gold).item, 'r88_kokai', '普通の 宝箱は かえない');
+  assert.deepEqual(TM_R88_DEN.slice(0, 4), ['r88_kokai', 'r88_galvaira', 'r88_ragud', 'r88_zanyo'], 'G6班: 斬よう剣も（G7班から あとの 伝説は 後ろに 足す）');
   for (const id of TM_R88_DEN) assert.equal(ITEMS[id].grade, 'den', id);
   // 本当の 宝箱: Lv48 の 2つめの 主の 宝箱で 伝説は 2〜6%
   let den = 0;

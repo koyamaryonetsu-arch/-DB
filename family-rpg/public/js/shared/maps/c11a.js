@@ -32,7 +32,7 @@ export const setChestOf11a = (fn) => { chestFn11a = fn; };
 export const chestOf11a = (id) => chestFn11a(id) || {};
 // とまり木の島の 店（B班の 品の ならび C11A_PERCH_ARMS・C11A_PERCH_TOOLS で 2つ 作る。武具屋 c11a_perch_arms・道具屋 c11a_perch_tools）
 export const SHOP11A = { arms: 'c11a_perch_arms', tools: 'c11a_perch_tools' };
-if (!SHOPS[SHOP11A.arms]) SHOPS[SHOP11A.arms] = { name: '止まり木の島の武具屋', kind: 'armor', keeper: '星のかけら屋', hello: 'いらっしゃい。\n星の海の、かるくて、じょうぶな防具だよ。', items: [...C11A_PERCH_ARMS] };
+if (!SHOPS[SHOP11A.arms]) SHOPS[SHOP11A.arms] = { name: '止まり木の島の武具屋', kind: 'armor', keeper: '星のかけら屋', hello: 'いらっしゃい。\n星の海の、軽くて、丈夫な防具だよ。', items: [...C11A_PERCH_ARMS] };
 if (!SHOPS[SHOP11A.tools]) SHOPS[SHOP11A.tools] = { name: '止まり木の島の道具屋', kind: 'item', keeper: '星のかけら屋', hello: 'いらっしゃい。\n旅の道具も、そろえておくれ。', items: [...C11A_PERCH_TOOLS] };
 let perchShop11a = SHOP11A.arms;
 export const setPerchShop11a = (id) => { perchShop11a = id; };
@@ -178,7 +178,7 @@ function buildPerch() {
   m.npcs.push(npc('c11a_inn', '宿屋のホタル', [P.inn.x, P.inn.y], 'c11a_folk1', 'c11a_inn', { dir: 'down' }));
   m.npcs.push(npc('c11a_shop', '星のかけら屋（防具）', [P.shop.x, P.shop.y], 'c11a_folk2', 'c11a_shop', { dir: 'down' }));
   m.npcs.push(npc('c11a_tools', '星のかけら屋（道具）', [P.shop.x - 2, P.shop.y], 'c11a_folk1', 'c11a_tools', { dir: 'down' }));
-  P.folks.forEach((f, i) => m.npcs.push(npc(`c11a_folk${i + 1}`, ['星の子ども', '光の弱い星', 'ねむそうな星', 'しずかな星'][i], [f.x, f.y], `c11a_folk${(i % 3) + 1}`, `c11a_folk${i + 1}`, { dir: 'down', wander: i === 0 ? 2 : 0 })));
+  P.folks.forEach((f, i) => m.npcs.push(npc(`c11a_folk${i + 1}`, ['星の子ども', '光の弱い星', 'ねむそうな星', '静かな星'][i], [f.x, f.y], `c11a_folk${(i % 3) + 1}`, `c11a_folk${i + 1}`, { dir: 'down', wander: i === 0 ? 2 : 0 })));
   m.actions.push({ x: P.spring.x, y: P.spring.y, script: 'c11a_spring' });
   const S = P.scene;
   m.triggers.push({ id: 'c11a_perch_event', x: S.x, y: S.y, w: S.w, h: S.h, script: 'c11a_perch_event', show: { all: [C11A.launch], not: [C11A.perch] } });

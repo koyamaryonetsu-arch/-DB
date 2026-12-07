@@ -492,7 +492,7 @@ export function dualHurt(b, t, ev) {
   else return;
   t.atb = DUAL_BREAK_ATB;
   t.ready = false;
-  ev.lines.push(`${t.name}の力あわせがみだれた！`);
+  ev.lines.push(`${t.name}の力あわせが乱れた！`);
   ev.dualBreak = [...(ev.dualBreak || []), t.id];
   ev.upd.push(t);
 }

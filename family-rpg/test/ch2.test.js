@@ -39,10 +39,10 @@ const near = (reach, x, y, r = 1) => {
   return false;
 };
 
-test('第2章: 海は 船で すすめて、嵐の島は 灯台の 光で 道が ひらく', () => {
+test('第2章: 海は 船で 進めて、嵐の島は 灯台の 光で 道が 開く', () => {
   const sea = MAPS.sea;
-  assert.ok(!isBlocked(sea, 20, 20, () => false), '海の 水の 上は 船で とおれる');
-  assert.ok(isBlocked(MAPS.overworld, 30, 125, () => false), 'ミドリナ地方の 海は とおれない');
+  assert.ok(!isBlocked(sea, 20, 20, () => false), '海の 水の 上は 船で 通れる');
+  assert.ok(isBlocked(MAPS.overworld, 30, 125, () => false), 'ミドリナ地方の 海は 通れない');
   assert.ok(onWater(sea, 20.5, 20.5, () => false), '水の 上では 船に なる');
   assert.ok(!onWater(sea, PORT.x + 16.5, PORT.y + 10.5, () => false), '町の 中は 歩き');
   const start = [Math.floor(SEA_POS.arrive.x), Math.floor(SEA_POS.arrive.y)];
@@ -56,7 +56,7 @@ test('第2章: 海は 船で すすめて、嵐の島は 灯台の 光で 道が
   assert.ok(r1(SEA_POS.towerDoor.x, SEA_POS.towerDoor.y + 1), '灯台に 火が ともると 塔へ 行ける');
 });
 
-test('第2章: マップの 人・宝箱・看板・ワープが ただしい', () => {
+test('第2章: マップの 人・宝箱・看板・ワープが 正しい', () => {
   const entry = { sea: [10, 10], sea_cave: [20, 27], tower_1f: [11, 19], tower_2f: [19, 3], tower_3f: [19, 14] };
   const all = ['c2_light', 'c2_boss'];
   for (const [id, start] of Object.entries(entry)) {
@@ -99,7 +99,7 @@ function boost(bot, level) {
   bot.world.sendSelf(bot.s);
 }
 
-test('第2章を はじめから 最後まで とおして あそべる', { timeout: 240000 }, async () => {
+test('第2章を 初めから 最後まで 通して 遊べる', { timeout: 240000 }, async () => {
   // 時計は 昼から はじめる（げんじつの 時こくが 夜だと 夜の 魔物が 出て、乱数の ならびが かわり、ボス戦の けっかが かわる）
   const t0 = Date.now();
   // 乱数の たね: 出現表が かわると 乱数の ならびが かわる。ひとりの 戦士（Lv60）と 嵐の将軍は 7わりくらいの 勝ちなので、
@@ -118,7 +118,7 @@ test('第2章を はじめから 最後まで とおして あそべる', { time
   // ばあちゃん → 第2章
   await bot.walkTo(...V(24, 18));
   await bot.talk('elder');
-  assert.ok(bot.flag('c2_start'), '第2章が はじまる');
+  assert.ok(bot.flag('c2_start'), '第2章が 始まる');
 
   // さんばしの 船長 → 船に のる
   await bot.walkTo(28, 122);
@@ -152,7 +152,7 @@ test('第2章を はじめから 最後まで とおして あそべる', { time
   await bot.settle();
   await bot.walkTo(19, 6);
   await bot.settle();
-  assert.ok(bot.flag('c2_kraken'), '大王イカを たおした');
+  assert.ok(bot.flag('c2_kraken'), '大王イカを 倒した');
   assert.ok(bot.char.keyItems.includes('light_orb'), '光の玉');
   assert.ok(bot.battles.some((b) => b.outcome === 'win' && b.story), 'ボス戦に かった');
 
@@ -177,7 +177,7 @@ test('第2章を はじめから 最後まで とおして あそべる', { time
   boost(bot, 65); // ひとりで 将軍に 勝てる くらい（乱数で 負けない ように 少し 上のせ）
   await bot.walkTo(19, 10);
   await bot.settle();
-  assert.ok(bot.flag('c2_boss'), '嵐の将軍を たおした');
+  assert.ok(bot.flag('c2_boss'), '嵐の将軍を 倒した');
   assert.ok(bot.char.keyItems.includes('wind_star'), '風の守り星');
 
   // 帰り道の羽で 港へ → 風のさいだん
@@ -200,7 +200,7 @@ test('第2章を はじめから 最後まで とおして あそべる', { time
   assert.equal(Math.floor(bot.y), Math.floor(POS.pierEnd[1]));
 });
 
-test('第1章クリアの セーブは 新しい もくひょうに かわる', () => {
+test('第1章クリアの セーブは 新しい もくひょうに 変わる', () => {
   const world = new GameWorld({ offline: true, rng: makeRng(1), rateLimit: false });
   const bot = new Bot(world, 'ミウ');
   bot.send({ t: 'hello', pw: '' });

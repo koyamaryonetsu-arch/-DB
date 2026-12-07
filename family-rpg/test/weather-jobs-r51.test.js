@@ -22,7 +22,7 @@ import { makeRng } from '../public/js/shared/rng.js';
 import { checkText } from '../tools/kanji-check.mjs';
 
 const NEW = ['kishou', 'otenki_caster', 'tenkou_tsukai'];
-const TREE = { kishou: ['気象予報士', 0, undefined], otenki_caster: ['お天気キャスター', 1, ['kishou']], tenkou_tsukai: ['天候をあやつる者', 2, ['otenki_caster']] };
+const TREE = { kishou: ['気象予報士', 0, undefined], otenki_caster: ['お天気キャスター', 1, ['kishou']], tenkou_tsukai: ['天候を操る者', 2, ['otenki_caster']] };
 const KINDS = ['sun', 'rain', 'thunder'];
 const ELEM = { sun: ['fire', 'light'], rain: ['water'], thunder: ['bolt'] };
 const textOk = (s, what) => assert.deepEqual(checkText(s), [], `${what}: ${s}`);
@@ -33,7 +33,7 @@ const learnIds = (j) => JOBS[j].learn.map(([, id]) => id);
 // その 職業までに 覚える 技（ひらめき技も）
 const upTo = (t) => NEW.slice(0, t + 1).flatMap((j) => [...learnIds(j), ...Object.keys(HIRA_WEATHER_ABILITIES).filter((id) => ABILITIES[id].job === j)]);
 
-test('第51回 W: 職業の 木（気象予報士 → お天気キャスター → 天候をあやつる者）・うわさ・文字', () => {
+test('第51回 W: 職業の 木（気象予報士 → お天気キャスター → 天候を操る者）・うわさ・文字', () => {
   assert.deepEqual(Object.keys(WEATHER_JOBS), NEW);
   for (const id of NEW) {
     const j = JOBS[id], [name, tier, req] = TREE[id];
@@ -49,7 +49,7 @@ test('第51回 W: 職業の 木（気象予報士 → お天気キャスター �
     assert.match(j.color, /^#[0-9a-f]{6}$/);
     assert.ok(j.tags.length >= 2 && j.tags.length <= 4, `${id} タグ`);
     assert.ok(Object.values(VEHICLES).some((v) => v.jobs?.includes(id)), `${id} 乗り物`);
-    textOk(JOB_SAY[id], `${id} ひとこと`);
+    textOk(JOB_SAY[id], `${id} 一言`);
   }
   assert.ok(JOB_HINTS.tenkou_tsukai, '超級職の うわさ');
   assert.ok(TRIAL_WORDS.tenkou_tsukai && PHANTOM_ADJ.tenkou_tsukai, '職業の試練');
@@ -57,9 +57,9 @@ test('第51回 W: 職業の 木（気象予報士 → お天気キャスター �
   assert.equal(jobReqText('tenkou_tsukai'), 'お天気キャスターLv10');
 });
 
-test('第51回 W: なれる 順番（はじめから えらべる → きわめて お天気キャスター → きわめて うわさ → 天候をあやつる者）', () => {
+test('第51回 W: なれる 順番（初めから 選べる → 極めて お天気キャスター → 極めて うわさ → 天候を操る者）', () => {
   const c = newCharacter({ id: 'k', name: 'ソラ', job: 'kishou' });
-  assert.equal(c.job, 'kishou', 'はじめに えらべる 基本職');
+  assert.equal(c.job, 'kishou', '初めに 選べる 基本職');
   assert.deepEqual(c.equip, { ...STARTER_EQUIP.kishou });
   assert.ok(learnedAbilities(c).includes('ks_kaminari'));
   assert.equal(jobUnlocked(c, 'otenki_caster'), false);
@@ -113,7 +113,7 @@ test('第51回 W: 技の データ（その 職業の 技・Lv10 の 看板の �
   }
 });
 
-test('第51回 W: 晴れ・雨・かみなりの 技（weather）… どの 職業でも 1つずつ・超級職までで 2つ 以上・超級職だけでも 2つずつ・属性が あう', () => {
+test('第51回 W: 晴れ・雨・雷の 技（weather）… どの 職業でも 1つずつ・超級職までで 2つ 以上・超級職だけでも 2つずつ・属性が あう', () => {
   const all = { ...WEATHER_ABILITIES, ...HIRA_WEATHER_ABILITIES };
   for (const [id, a] of Object.entries(all)) {
     if (a.weather === undefined) continue;
@@ -127,13 +127,13 @@ test('第51回 W: 晴れ・雨・かみなりの 技（weather）… どの 職�
   for (const k of KINDS) {
     for (const j of NEW) assert.ok(count(learnIds(j), k) >= 1, `${j}: ${k}`);
     assert.ok(count(upTo(2), k) >= 2, `超級職まで: ${k}`);
-    assert.ok(count(learnIds('tenkou_tsukai'), k) >= 2, `天候をあやつる者だけで: ${k}`);
+    assert.ok(count(learnIds('tenkou_tsukai'), k) >= 2, `天候を操る者だけで: ${k}`);
     // いつも 使える（MP が 軽い）技が ある
     assert.ok(upTo(2).some((id) => ABILITIES[id].weather === k && ABILITIES[id].mp <= 8), `${k}: 軽い 技`);
   }
 });
 
-test('第51回 W: 強さの つりあい（同じ ランクの 技と くらべる）', () => {
+test('第51回 W: 強さの つりあい（同じ ランクの 技と 比べる）', () => {
   // 1MP あたりの 呪文ダメージ（base の まん中 × 的の かず の めやす）が 同じ ランクの 技の はんい
   const per = (a) => {
     const t = a.target === 'enemy' ? 1 : a.target === 'group' ? 1.6 : 2;
@@ -166,7 +166,7 @@ test('第51回 W: 強さの つりあい（同じ ランクの 技と くらべ�
   }
 });
 
-test('第51回 W: ひらめき技（お天気キャスターに 1つ・天候をあやつる者に 1つ）', () => {
+test('第51回 W: ひらめき技（お天気キャスターに 1つ・天候を操る者に 1つ）', () => {
   assert.deepEqual(Object.keys(HIRAMEKI_WEATHER).sort(), Object.keys(HIRA_WEATHER_ABILITIES).sort());
   const jobs = Object.values(HIRA_WEATHER_ABILITIES).map((a) => a.job).sort();
   assert.deepEqual(jobs, ['otenki_caster', 'tenkou_tsukai']);
@@ -203,7 +203,7 @@ const runUntilAct = (b, id) => {
   return evs.find((e) => e.t === 'act' && e.id === id);
 };
 
-test('第51回 W: 技は 全部 たたかいで 使えて、攻撃技は ダメージ・回復と 補助も 効く・オートでも こわれない', () => {
+test('第51回 W: 技は 全部 戦いで 使えて、攻撃技は ダメージ・回復と 補助も 効く・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const id of learnIds(j)) {

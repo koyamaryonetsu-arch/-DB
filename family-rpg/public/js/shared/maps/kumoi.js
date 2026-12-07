@@ -44,7 +44,7 @@ export const KUMOI_ISLES = {
   // 雲から 出てきた 島（守り星の かけらで しずみが 少し 止まると〈c5_shard〉雲の 中から 出てくる）
   rise: { cx: 40, cy: 51, rx: 3, ry: 2.6, name: '雲から出てきた島', show: K5.shard },
   // 北東の はなれ小島（竜で しか 行けない。c5_shard の あと）
-  far: { cx: 70, cy: 9, rx: 3.5, ry: 3, name: '北東のはなれ小島' },
+  far: { cx: 70, cy: 9, rx: 3.5, ry: 3, name: '北東の離れ小島' },
   // 第5章 Step 5: 西の 小島「星読みの里」（中の 町は maps/hoshiyomi.js）
   star: { cx: 6.5, cy: 27, rx: 6, ry: 5, name: '星読みの里' },
   // 第5章 Step 6・7: ハネノの島の 南の「根の島」（大地の 神殿の 入口）と、影の城が うかぶと（c5_castle）雲から 出てくる 小島
@@ -322,8 +322,8 @@ const KUMOI_SIGNS = [
   { ...KUMOI_POS.starSign, text: 'ここは星読みの里。\n↑ 里の門\n→ 東の風の道で、西の風見の小島の南へ' },
   { ...KUMOI_POS.roadSign, text: '↑ 北の雲の向こうに、星読みの里があるという。\n（風見の石を回すと、北へ風の道が開くらしい）' },
   // 第5章 Step 6・7
-  { ...KUMOI_POS.rootRoadSign, text: '↓ 南の雲の下に、島々をささえる「根の島」がある。\n（風見の石を回すと、南へ風の道が開くらしい）' },
-  { ...KUMOI_POS.rootSign, text: 'ここは根の島。\n島々をささえる大きな根が、雲の海の下までのびている。\n↑ 大地の神殿（入口は、古い石がこいの南側）\n↑ 北の風の道で、ハネノの島へ' },
+  { ...KUMOI_POS.rootRoadSign, text: '↓ 南の雲の下に、島々を支える「根の島」がある。\n（風見の石を回すと、南へ風の道が開くらしい）' },
+  { ...KUMOI_POS.rootSign, text: 'ここは根の島。\n島々を支える大きな根が、雲の海の下まで伸びている。\n↑ 大地の神殿（入口は、古い石がこいの南側）\n↑ 北の風の道で、ハネノの島へ' },
 ];
 
 function kumoiField() {
@@ -490,7 +490,7 @@ const HN_CHESTS = [
   { id: 'hn_sorane', x: HH.sorane.x + HH.sorane.w - 3, y: HH.sorane.y + 1, item: 'magic_water', n: 2 },
   { id: 'hn_lookout', x: 42, y: 9, item: 'elf_drink' },
 ];
-const HN_SIGNS = [{ ...HANONO_POS.sign, text: 'ここは雲の上の町ハネノ。\nハネビトの町。\n「風とともに生き、風に感謝せよ」' }];
+const HN_SIGNS = [{ ...HANONO_POS.sign, text: 'ここは雲の上の町ハネノ。\nハネビトの町。\n「風と共に生き、風に感謝せよ」' }];
 const HB = (B, kind, name) => ({ x: B.door + 1, y: B.y + B.h - 1, kind, name });
 const HN_BOARDS = [
   HB(HH.inn, 'inn', '宿屋'), HB(HH.church, 'church', '教会'), HB(HH.arms, 'arms', '武器と防具の店'), HB(HH.item, 'item', '道具屋'), HB(HH.sorane, 'palace', '長の家'),

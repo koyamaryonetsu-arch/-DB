@@ -18,7 +18,7 @@ export const PHANTOM_ABILITIES_A = {
   pk_gatling: {
     name: 'ゴムゴムの王者のガトリング', kana: 'ごむごむのおうじゃのがとりんぐ', kind: 'skill', job: 'pirate_king', mp: 18, target: 'enemies',
     effect: { type: 'phys', mult: 0.7, hits: 8, random: true },
-    desc: '目にもとまらぬゴムのこぶしを、敵にランダムで8回たたきこむ。', cast: '{a}「ゴムゴムの…王者のガトリング！」', anim: 'punch_multi',
+    desc: '目にも止まらぬゴムのこぶしを、敵にランダムで8回たたきこむ。', cast: '{a}「ゴムゴムの…王者のガトリング！」', anim: 'punch_multi',
   },
   pk_hata: {
     name: '海賊王の旗', kana: 'かいぞくおうのはた', kind: 'skill', job: 'pirate_king', mp: 20, target: 'allies', role: 'sup',
@@ -43,7 +43,7 @@ export const PHANTOM_ABILITIES_A = {
   pk_haoh: {
     name: '王の気', kana: 'おうのき', kind: 'skill', job: 'pirate_king', mp: 22, target: 'enemies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'atbSet', sub: 50, chance: 0.7, msg: '{t}は、王の気におされて動けない！', failMsg: '{t}は、なんとかふみとどまった！' }, { type: 'debuff', stat: 'atk', mult: 0.7, dur: 30, chance: 0.8 }] },
-    desc: '王の気を、あたり一面にはなつ。敵全体の動きを止めて、攻撃力を下げる（ボスには効きにくい）。', cast: '{a}の気が、ビリビリと空気をふるわせた！', anim: 'warcry',
+    desc: '王の気を、辺り一面に放つ。敵全体の動きを止めて、攻撃力を下げる（ボスには効きにくい）。', cast: '{a}の気が、ビリビリと空気をふるわせた！', anim: 'warcry',
   },
   pk_taiyou: {
     name: 'ゴムゴムの夜明けの一撃', kana: 'ごむごむのよあけのいちげき', kind: 'skill', job: 'pirate_king', mp: 28, target: 'enemy', role: 'dmg',
@@ -53,14 +53,14 @@ export const PHANTOM_ABILITIES_A = {
   pirate_king_sig: {
     name: '自由の大船団', kana: 'じゆうのだいせんだん', kind: 'skill', job: 'pirate_king', mp: 42, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.4, element: 'light', crew: 0.3 }, { type: 'phys', mult: 1, hits: 4, random: true, element: 'light' }, LAUGH] },
-    desc: '海賊王の旗の下に、仲間と大船団がかけつける。敵全体に光の大砲撃。生きている仲間が多いほど強く（4人なら1.9倍）、笑いころげた敵は動けない（ボスには効きにくい）。さらに、敵にランダムで4回、光の追い打ちをかける。', cast: '{a}「海賊王に、おれはなった！」水平線から、大船団があらわれた！', anim: 'nika_drum',
+    desc: '海賊王の旗の下に、仲間と大船団がかけつける。敵全体に光の大砲撃。生きている仲間が多いほど強く（4人なら1.9倍）、笑いころげた敵は動けない（ボスには効きにくい）。さらに、敵にランダムで4回、光の追い打ちをかける。', cast: '{a}「海賊王に、おれはなった！」水平線から、大船団が現れた！', anim: 'nika_drum',
   },
 
   // ───────────── 伝説の超勇者（ロトの勇者＋スーパーサイヤ人3） ─────────────
   sh_ken: {
     name: '超勇者の雷剣', kana: 'ちょうゆうしゃのらいけん', kind: 'skill', job: 'super_hero', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.4, element: 'bolt', ignoreDef: 0.3 },
-    desc: '金色の気と雷をまとった剣で、敵1体を切りさく。雷のダメージ。守りが固い敵にも強い。', cast: '{a}の剣に、雷と金色の気がやどった！', anim: 'strash',
+    desc: '金色の気と雷をまとった剣で、敵1体を切りさく。雷のダメージ。守りが固い敵にも強い。', cast: '{a}の剣に、雷と金色の気が宿った！', anim: 'strash',
   },
   sh_ki: {
     name: '気をためる', kana: 'きをためる', kind: 'skill', job: 'super_hero', mp: 6, target: 'self', role: 'sup',
@@ -75,7 +75,7 @@ export const PHANTOM_ABILITIES_A = {
   sh_aura: {
     name: '勇者の金色のオーラ', kana: 'ゆうしゃのこんじきのおーら', kind: 'skill', job: 'super_hero', mp: 24, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.35, dur: 45 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: '勇者のしるしと金色のオーラが、仲間をつつむ。仲間全員の攻撃力・守備力・素早さが上がり、悪いじょうたいも治る。', cast: '{a}のオーラが、仲間みんなにもえうつった！', anim: 'holy',
+    desc: '勇者のしるしと金色のオーラが、仲間を包む。仲間全員の攻撃力・守備力・素早さが上がり、悪いじょうたいも治る。', cast: '{a}のオーラが、仲間みんなに燃え移った！', anim: 'holy',
   },
   sh_inori: {
     name: '超勇者のいのり', kana: 'ちょうゆうしゃのいのり', kind: 'spell', job: 'super_hero', mp: 26, target: 'allies', field: true,
@@ -102,27 +102,27 @@ export const PHANTOM_ABILITIES_A = {
   sk_bunshin: {
     name: '影分身・日の型', kana: 'かげぶんしんひのかた', kind: 'skill', job: 'sun_hokage', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'agi'], mult: 1.5, dur: 45 }, { type: 'clones', n: 4, uses: 3 }] },
-    desc: '日の呼吸をととのえて、影分身を4人出す。自分の攻撃力と素早さがとても上がる。分身は「分身」の技を3回使うまで、いっしょに戦う。', cast: '{a}「影分身の術！」', anim: 'hokage_sig',
+    desc: '日の呼吸を整えて、影分身を4人出す。自分の攻撃力と素早さがとても上がる。分身は「分身」の技を3回使うまで、一緒に戦う。', cast: '{a}「影分身の術！」', anim: 'hokage_sig',
   },
   sk_kasha: {
     name: '分身火車', kana: 'ぶんしんかしゃ', kind: 'skill', job: 'sun_hokage', mp: 16, target: 'enemy',
     effect: { type: 'phys', mult: 1.1, hits: 3, element: 'fire', dance: 1 },
-    desc: '体ごと回りながら、敵1体を炎の太刀で3回切る。影分身がいると、分身1人ごとに1回ふえる。炎のダメージ。', cast: '{a}のヒノカミ神楽！分身火車！', anim: 'fire3',
+    desc: '体ごと回りながら、敵1体を炎の太刀で3回切る。影分身がいると、分身1人ごとに1回増える。炎のダメージ。', cast: '{a}のヒノカミ神楽！分身火車！', anim: 'fire3',
   },
   sk_rasen: {
     name: '日輪らせん丸', kana: 'にちりんらせんがん', kind: 'skill', job: 'sun_hokage', mp: 18, target: 'enemy',
     effect: { type: 'phys', mult: 4.2, element: 'fire' },
-    desc: '日の呼吸の炎を、らせん丸にとじこめて、敵1体にたたきこむ。炎のダメージ。', cast: '{a}「日輪らせん丸！」小さな太陽が、手の中でうなる！', anim: 'void',
+    desc: '日の呼吸の炎を、らせん丸に閉じ込めて、敵1体にたたきこむ。炎のダメージ。', cast: '{a}「日輪らせん丸！」小さな太陽が、手の中でうなる！', anim: 'void',
   },
   sk_hirin: {
     name: '分身・飛輪陽炎', kana: 'ぶんしんひりんかげろう', kind: 'skill', job: 'sun_hokage', mp: 24, target: 'enemies',
     effect: { type: 'phys', mult: 0.85, hits: 4, random: true, element: 'fire', dance: 1 },
-    desc: 'ゆらめく陽炎の太刀を、敵にランダムで4回。影分身がいると、分身1人ごとに1回ふえる。炎のダメージ。', cast: '{a}のヒノカミ神楽！飛輪陽炎！', anim: 'fire_wave',
+    desc: 'ゆらめく陽炎の太刀を、敵にランダムで4回。影分身がいると、分身1人ごとに1回増える。炎のダメージ。', cast: '{a}のヒノカミ神楽！飛輪陽炎！', anim: 'fire_wave',
   },
   sk_ishi: {
     name: '日と火の意志', kana: 'ひとひのいし', kind: 'skill', job: 'sun_hokage', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'atk', mult: 1.4, dur: 45 }, { type: 'cure', statuses: STATUS_ALL }, { type: 'mpHeal', base: [4, 6] }] },
-    desc: '受け継がれる日と火の意志。仲間全員の攻撃力がとても上がり、悪いじょうたいも治って、MPも少し回復する。', cast: '{a}「あきらめるな！夜明けは、かならず来る！」', anim: 'warcry',
+    desc: '受け継がれる日と火の意志。仲間全員の攻撃力がとても上がり、悪いじょうたいも治って、MPも少し回復する。', cast: '{a}「あきらめるな！夜明けは、必ず来る！」', anim: 'warcry',
   },
   sk_bijuu: {
     name: '太陽のびじゅう玉', kana: 'たいようのびじゅうだま', kind: 'skill', job: 'sun_hokage', mp: 30, target: 'enemies', role: 'dmg',
@@ -132,19 +132,19 @@ export const PHANTOM_ABILITIES_A = {
   sk_kekkai: {
     name: '火影の炎の結界', kana: 'ほかげのほのおのけっかい', kind: 'skill', job: 'sun_hokage', mp: 20, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.4, dur: 45 }, { type: 'regen', base: [16, 20], thr: 50, dur: 30 }] },
-    desc: 'やさしく燃える炎の結界で、里のみんなを守る。仲間全員の守備力がとても上がり、HPがしばらく少しずつ回復する。', cast: '{a}「みんなは、おれが守る！」', anim: 'guard',
+    desc: '優しく燃える炎の結界で、里のみんなを守る。仲間全員の守備力がとても上がり、HPがしばらく少しずつ回復する。', cast: '{a}「みんなは、おれが守る！」', anim: 'guard',
   },
   sun_hokage_sig: {
     name: '影分身・ヒノカミ神楽', kana: 'かげぶんしんひのかみかぐら', kind: 'skill', job: 'sun_hokage', mp: 46, target: 'enemies', role: 'dmg',
     effect: { type: 'phys', mult: 0.7, hits: 3, random: true, element: 'fire', dance: 2, make: 4, consume: true },
-    desc: '影分身を4人以上出して、みんなでヒノカミ神楽をまう。自分は3回、分身は1人2回ずつ、敵にランダムで炎の太刀をあびせる（分身はまい終わると消える）。炎のダメージ。', cast: '{a}「影分身の術！…ヒノカミ神楽！」分身たちが、一斉にまい始めた…！', anim: 'hinokami_sig',
+    desc: '影分身を4人以上出して、みんなでヒノカミ神楽をまう。自分は3回、分身は1人2回ずつ、敵にランダムで炎の太刀を浴びせる（分身はまい終わると消える）。炎のダメージ。', cast: '{a}「影分身の術！…ヒノカミ神楽！」分身たちが、一斉にまい始めた…！', anim: 'hinokami_sig',
   },
 
   // ───────────── 天才しせつ管理者AI（天才しせつ管理者＋クリエイター） ─────────────
   fa_scan: {
     name: '全館スキャン', kana: 'ぜんかんすきゃん', kind: 'skill', job: 'facility_ai', mp: 4, target: 'enemies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'scan' }, { type: 'debuff', stat: 'def', mult: 0.8, dur: 30, chance: 0.8 }] },
-    desc: '敵全体をセンサーでスキャンする。弱点と効かない属性がすべてわかり（図鑑にものこる）、守備力も下げる。', cast: '{a}「スキャン開始。…弱点、発見しました」', anim: 'mieruka',
+    desc: '敵全体をセンサーでスキャンする。弱点と効かない属性が全てわかり（図鑑にも残る）、守備力も下げる。', cast: '{a}「スキャン開始。…弱点、発見しました」', anim: 'mieruka',
   },
   fa_mode: {
     name: '自動最適化・全力モード', kana: 'じどうさいてきかぜんりょくもーど', kind: 'skill', job: 'facility_ai', mp: 14, target: 'allies', role: 'sup',
@@ -154,7 +154,7 @@ export const PHANTOM_ABILITIES_A = {
   fa_kuuchou: {
     name: 'AI全館空調', kana: 'えーあいぜんかんくうちょう', kind: 'skill', job: 'facility_ai', mp: 24, target: 'allies', role: 'heal', field: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [180, 220], thr: 80 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'AIが、一人一人に一番快適な空気をとどける。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}は、全館の空気を一人ずつ最適にした！', anim: 'aircon',
+    desc: 'AIが、一人一人に一番快適な空気を届ける。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}は、全館の空気を一人ずつ最適にした！', anim: 'aircon',
   },
   fa_shohou: {
     name: 'AIの処方箋', kana: 'えーあいのしょほうせん', kind: 'skill', job: 'facility_ai', mp: 22, target: 'allies', role: 'heal',
@@ -179,6 +179,6 @@ export const PHANTOM_ABILITIES_A = {
   facility_ai_sig: {
     name: '全館完全最適化', kana: 'ぜんかんかんぜんさいてきか', kind: 'skill', job: 'facility_ai', mp: 46, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'ice', base: [270, 310], thr: 100 }, { type: 'magic', element: 'ice', base: [40, 45], thr: 100, r85aHits: 3 }, { type: 'heal', target: 'allies', base: [140, 170], thr: 70 }, { type: 'mpHeal', target: 'allies', base: [10, 14] }, { type: 'buff', target: 'allies', stats: ['atk', 'mag'], mult: 1.35, dur: 45 }] },
-    desc: '建物も仲間も、すべてを完全に最適化する。敵全体に冷たい風のダメージ（さらに、敵にランダムで3回、冷たい風で追い打ちをかける）、仲間全員のHPとMPを回復して、攻撃力と魔力も上げる。', cast: '{a}「全館、完全最適化。…終わりました」', anim: 'aircon',
+    desc: '建物も仲間も、全てを完全に最適化する。敵全体に冷たい風のダメージ（さらに、敵にランダムで3回、冷たい風で追い打ちをかける）、仲間全員のHPとMPを回復して、攻撃力と魔力も上げる。', cast: '{a}「全館、完全最適化。…終わりました」', anim: 'aircon',
   },
 };

@@ -26,7 +26,7 @@ export const FRIENDS_C9C = {
     growth: { hp: 0.95, mp: 0.6, str: 1.25, def: 0.9, agi: 1.45, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm9c_bt_fang'], [9, 'baikiruto'], [14, 'm9c_bt_swoop'], [20, 'm9c_bt_flip']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'さかさコウモリ。仲間になると、ゆかにぶら下がってねようとして、いつもころんでいる。',
+    note: 'さかさコウモリ。仲間になると、ゆかにぶら下がってねようとして、いつも転んでいる。',
   },
   c9c_golem: {
     rate: 1 / 24, mix: ['dragon'], names: ['スナトキ', 'サラサラ', 'ゴロン', 'トキゴー'],
@@ -40,14 +40,14 @@ export const FRIENDS_C9C = {
     growth: { hp: 1.1, mp: 0.6, str: 1.2, def: 1.35, agi: 0.85, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm9c_sc_horn'], [9, 'baikiruto'], [14, 'm9c_sc_shine'], [20, 'm9c_sc_roll']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'こがねスカラベ。仲間になると、砂の玉をころがして、へやをぴかぴかに掃除してくれる。',
+    note: 'こがねスカラベ。仲間になると、砂の玉を転がして、部屋をぴかぴかに掃除してくれる。',
   },
   c9c_mummy: {
     rate: 1 / 14, mix: ['beast'], names: ['サカミイ', 'ホウタイ', 'マキマキ', 'ミイラン'],
     growth: { hp: 1.15, mp: 0.8, str: 1.2, def: 1.1, agi: 0.8, mag: 0.95, heal: 0.6 },
     learn: [[1, 'm_bite'], [4, 'm9c_mm_grab'], [9, 'hoimi'], [14, 'm9c_mm_bandage'], [20, 'm9c_mm_upside']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'さかさミイラ。仲間になると、包帯の上の方を、ときどきなおしてほしがる。',
+    note: 'さかさミイラ。仲間になると、包帯の上の方を、時々なおしてほしがる。',
   },
 };
 

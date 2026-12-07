@@ -25,8 +25,8 @@ export const C8C_ABILITIES = {
   // ── トンカチブロス ──
   m8n_tb_throw: {
     name: 'トンカチなげ', kind: 'monster', mp: 2, target: 'enemies',
-    effect: { type: 'phys', mult: 0.5, hits: 3, random: true }, cast: '{a}は、トンカチを、次々になげてきた！', anim: 'c8n_throw',
-    desc: 'トンカチを3回なげる。だれに当たるかは分からない。',
+    effect: { type: 'phys', mult: 0.5, hits: 3, random: true }, cast: '{a}は、トンカチを、次々に投げてきた！', anim: 'c8n_throw',
+    desc: 'トンカチを3回投げる。だれに当たるかは分からない。',
   },
   m8n_tb_jump: {
     name: 'ジャンプトンカチ', kind: 'monster', mp: 3, target: 'enemy',
@@ -57,7 +57,7 @@ export const C8C_ABILITIES = {
   // ── ドッシーン ──
   m8n_ds_drop: {
     name: 'ドッシーン！', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 1.55 }, cast: '{a}が、{t}の上に、ドッシーン！とおちてきた！', anim: 'c8n_drop',
+    effect: { type: 'phys', mult: 1.55 }, cast: '{a}が、{t}の上に、ドッシーン！と落ちてきた！', anim: 'c8n_drop',
     desc: '上からおちてきて、1人に大ダメージ。',
   },
   m8n_ds_quake: {
@@ -74,7 +74,7 @@ export const C8C_ABILITIES = {
   m8n_dk_rush: {
     name: 'ドデカとっしん', kind: 'monster', mp: 3, target: 'enemy',
     effect: { type: 'phys', mult: 1.6 }, cast: '{a}が、ゴオオッと、{t}めがけてとんできた！', anim: 'c8n_rush',
-    desc: 'まっすぐとんできて、1人に大ダメージ。',
+    desc: '真っ直ぐとんできて、1人に大ダメージ。',
   },
   m8n_dk_boom: {
     name: 'ドッカーン', kind: 'monster', mp: 5, target: 'enemies',
@@ -95,11 +95,11 @@ export const C8C_ABILITIES = {
   },
   m8k_spark: {
     name: 'きらきら魔法', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [204, 226], thr: 99, element: 'bolt' }, cast: '{a}がつえをふると、きらきら光る星が、あたりにふりそそいだ！', anim: 'c8k_spark',
+    effect: { type: 'magic', base: [204, 226], thr: 99, element: 'bolt' }, cast: '{a}がつえをふると、きらきら光る星が、辺りに降り注いだ！', anim: 'c8k_spark',
     desc: '光る星をふらせ、敵みんなに雷のダメージ。',
   },
   m8k_shrink: {
-    name: 'ちぢめる魔法', kind: 'monster', target: 'enemies',
+    name: '縮める魔法', kind: 'monster', target: 'enemies',
     effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.5 }, cast: '{a}「ちぢめ、ちぢめ～！」', anim: 'c8k_shrink',
     desc: '魔法で、敵みんなの攻撃力を下げることがある。',
   },
@@ -111,7 +111,7 @@ export const C8C_ABILITIES = {
   m8k_grow: {
     name: 'でっかくなあれ', kind: 'monster', target: 'self',
     effect: { type: 'c8cGrow' }, cast: '{a}「でっかく…なあれ～っ！！」', anim: 'c8k_grow',
-    desc: '子分1ぴきを大きくする。魔法陣の子分を先にたおすと止まる。',
+    desc: '子分1ぴきを大きくする。魔法陣の子分を先に倒すと止まる。',
   },
   m8k_summon: {
     name: '出てこい子分', kind: 'monster', target: 'self',
@@ -121,7 +121,7 @@ export const C8C_ABILITIES = {
   m8k_broom: {
     name: 'ほうきにのる', kind: 'monster', target: 'self',
     effect: { type: 'c8cBroom' }, cast: '{a}「ええい、こうなったら、空から魔法だ！」', anim: 'c8k_broom',
-    desc: 'ほうきにのって空をとぶ。魔法が速くなる。',
+    desc: 'ほうきにのって空を飛ぶ。魔法が速くなる。',
   },
   m8k_fizzle: {
     name: 'あれれ？', kind: 'monster', target: 'self',
@@ -143,7 +143,7 @@ export const C8C_ABILITIES = {
   },
   m8b_breath: {
     name: '大魔王の炎', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [176, 198], thr: 99, element: 'fire' }, cast: '{a}は、口から、ごうごうともえる火をはいた！', anim: 'c8w_breath',
+    effect: { type: 'magic', base: [176, 198], thr: 99, element: 'fire' }, cast: '{a}は、口から、ごうごうと燃える火をはいた！', anim: 'c8w_breath',
     desc: '口から火をはき、敵みんなに炎のダメージ。',
   },
   m8b_shell: {
@@ -163,7 +163,7 @@ export const C8C_ABILITIES = {
   },
   m8b_fallen: {
     name: 'あいたたた', kind: 'monster', target: 'self',
-    effect: { type: 'c8cFallen' }, cast: '{a}「あいたたた…！橋が、おちるとは…！」', anim: 'c8w_fallen',
+    effect: { type: 'c8cFallen' }, cast: '{a}「あいたたた…！橋が、落ちるとは…！」', anim: 'c8w_fallen',
     desc: '橋からおちて、目を回している。動けない。',
   },
   // ── ギガクッパード（2だんめ）──

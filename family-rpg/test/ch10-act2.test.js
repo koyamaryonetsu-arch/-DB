@@ -119,7 +119,7 @@ async function ring(bot, L, opts) {
   const has = bot.world.hasFlagFn(bot.s);
   const sx = Math.floor(bot.s.x), sy = Math.floor(bot.s.y);
   const bell = BLUE1_POS.bells.find((b) => D4.some(([dx, dy]) => (b.x + dx === sx && b.y + dy === sy) || (!isBlocked(map, b.x + dx, b.y + dy, has) && pathFor(map, sx, sy, b.x + dx, b.y + dy, has))));
-  assert.ok(bell, 'とどく 鐘');
+  assert.ok(bell, '届く 鐘');
   await goExamine(bot, bell, L, opts);
   assert.equal(waterOf10b(bot.world, bot.s), L, `水：${L}`);
 }
@@ -297,8 +297,8 @@ async function whiteRoad(bot, opts, log, { boss = true } = {}) {
   if (!boss) return;
   const r = await bossUntilWin(bot, 'white', opts);
   log.push(`owl:${r.join(',')}`);
-  assert.equal(r[0], 'lose', '完全オートでは かいとうに 勝てない');
-  assert.ok(c.flags[C10B_WHITE.boss], `かいとうに 勝つ（${r.join(',')}）`);
+  assert.equal(r[0], 'lose', '完全オートでは 怪盗に 勝てない');
+  assert.ok(c.flags[C10B_WHITE.boss], `怪盗に 勝つ（${r.join(',')}）`);
   assert.ok(c.flags[C10B_WHITE.note] && (c.keyItems || []).includes('note_la'));
   await openChests(bot, C10B_MAP.white3, opts);
 }
@@ -330,7 +330,7 @@ async function bonusAndEnd(bot, opts) {
   assert.equal(c.objective, act2ClearObjective(), '第2幕 クリアの あとの 目標（第97回: 第3幕が 開いた あとは「窪地で 音さを」）');
   assert.equal(storyPlace(c).label, '第3部 第2章 第2幕');
   assert.ok(storyPlace(c).cleared);
-  assert.ok(C10B_SHOP_ADD.every((id) => SHOPS.c10b_crater.items.includes(id)), '窪地の 武具屋に 品が ふえた');
+  assert.ok(C10B_SHOP_ADD.every((id) => SHOPS.c10b_crater.items.includes(id)), '窪地の 武具屋に 品が 増えた');
 }
 function nightFor(world) {
   world.c10bNight = (s) => {
@@ -340,7 +340,7 @@ function nightFor(world) {
   };
 }
 
-test('幕が 開いて いる（PART3_C10B_OPEN）: 第1幕 クリアの 目標は 第2幕の はじまり', () => {
+test('幕が 開いて いる（PART3_C10B_OPEN）: 第1幕 クリアの 目標は 第2幕の 始まり', () => {
   assert.equal(PART3_C10B_OPEN, true);
   assert.equal(act1ClearObjective(), C10B_OBJ.start);
 });
@@ -364,7 +364,7 @@ for (const order of ['blue', 'white']) {
   }));
 }
 
-test('ひとり（仲間なし）: 青と 白の 中ボスに 知って いる 動きで いどむ（何度でも やり直せる）・こっそりは ひとりで とける', { timeout: 1500000 }, async () => {
+test('一人（仲間なし）: 青と 白の 中ボスに 知って いる 動きで いどむ（何度でも やり直せる）・こっそりは 一人で とける', { timeout: 1500000 }, async () => {
   const world = fixedWorld(9523);
   nightFor(world);
   const { bot, c } = await addPlayer(world, 'ソラ', 'c10_act1', [...ACT1, 'c10b_start']);
@@ -378,7 +378,7 @@ test('ひとり（仲間なし）: 青と 白の 中ボスに 知って いる �
   for (const color of ['blue', 'white']) {
     const r = await bossUntilWin(bot, color, { ...opts, mode0: 'know', max: 10 });
     log.push(`${color}:${r.join(',')}`);
-    assert.ok(c.flags[color === 'blue' ? C10B_BLUE.boss : C10B_WHITE.boss], `ひとりでも 勝てる（${r.join(',')}）`);
+    assert.ok(c.flags[color === 'blue' ? C10B_BLUE.boss : C10B_WHITE.boss], `一人でも 勝てる（${r.join(',')}）`);
   }
   console.log('# solo', log.join(' '));
 });

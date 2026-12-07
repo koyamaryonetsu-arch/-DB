@@ -47,7 +47,7 @@ const masterChain = (c, jid) => {
   for (const r of JOBS[jid].req || []) { master(c, r); masterChain(c, r); }
 };
 
-test('第22回の 職業: ならびと なる じょうけん', () => {
+test('第22回の 職業: 並びと なる じょうけん', () => {
   assert.ok(JOB_ORDER.includes('okan'), 'おかんは 基本職');
   for (const j of ['saikyo_okan', 'shachiku']) assert.ok(ADVANCED_ORDER.includes(j), `${j} は 上級職`);
   assert.ok(SUPER_ORDER.includes('black_star'), 'ブラックきぎょうの星は 超級職');
@@ -68,7 +68,7 @@ test('第22回の 職業: ならびと なる じょうけん', () => {
 
   // おかん: はじめから えらべる → 最強のおかん
   const o = newCharacter({ id: 'o', name: 'かあさん', job: 'okan' });
-  assert.equal(o.job, 'okan', '基本職なので はじめから');
+  assert.equal(o.job, 'okan', '基本職なので 初めから');
   assert.equal(o.equip.weapon, 'ladle', 'おたまを 持って 旅立つ');
   assert.equal(jobUnlocked(o, 'saikyo_okan'), false);
   master(o, 'okan');
@@ -78,7 +78,7 @@ test('第22回の 職業: ならびと なる じょうけん', () => {
   master(s, 'salaryman');
   assert.equal(jobUnlocked(s, 'shachiku'), true);
   master(s, 'shachiku');
-  assert.equal(jobKnown(s, 'black_star'), true, '社畜を きわめると うわさ');
+  assert.equal(jobKnown(s, 'black_star'), true, '社畜を 極めると うわさ');
   assert.equal(jobUnlocked(s, 'black_star'), true);
   // 天才しせつ管理者: ryonetsu と ほかの 超級職 1つ
   const g = newCharacter({ id: 'g', name: 'こやま', job: 'salaryman' });
@@ -153,7 +153,7 @@ test('第22回の 職業: 技の 数・ねらい・文字・強さの かたむ�
   }
 });
 
-test('社畜: HPが 少ないほど 攻撃が 強い（ほかの 職業は かわらない）', () => {
+test('社畜: HPが 少ないほど 攻撃が 強い（ほかの 職業は 変わらない）', () => {
   const { b, me } = setup('shachiku', ['rockman']);
   const e = b.enemies[0];
   const full = b.calcPhys(me, e, { mult: 2 }, 1, 'phys', true).dmg;
@@ -198,12 +198,12 @@ test('サービス残業: HPを けずって すぐに もう一度 動ける（
   assert.ok(ABILITIES.sk_zangyou.noAuto && ABILITIES.bk_kyujitsu.noAuto, 'オートでは 使わない');
 });
 
-test('破壊: 敵を 消し去る（たおした ことに なる）。ボスと メタルには 効かず、大きな ダメージ', () => {
+test('破壊: 敵を 消し去る（倒した ことに なる）。ボスと メタルには 効かず、大きな ダメージ', () => {
   const { b, me } = setup('hakaishin', ['rockman', 'rockman'], { lucky: true });
   const e = b.enemies[0];
   const ev = use(b, me, 'hk_hakai', e.id);
   assert.equal(e.alive, false, '消えた');
-  assert.ok(b.killed.includes(e.species), 'たおした ことに なる（経験値も 入る）');
+  assert.ok(b.killed.includes(e.species), '倒した ことに なる（経験値も 入る）');
   assert.ok(ev.lines.some((l) => l.includes('ちりとなって消えた')), ev.lines.join(' / '));
   // ボス: 消えないで ダメージ
   const bs = setup('hakaishin', ['dark_treant'], { lucky: true });
@@ -233,10 +233,10 @@ test('破壊: 敵を 消し去る（たおした ことに なる）。ボスと
     if (decideAlly(w.b, w.me).id === 'hk_hakai') weak++;
   }
   assert.ok(picked >= 15, `かたい 敵に オートで 破壊 ${picked}/20`);
-  assert.ok(weak <= 2, `弱い 敵には ふつうの 攻撃 ${weak}/20`);
+  assert.ok(weak <= 2, `弱い 敵には 普通の 攻撃 ${weak}/20`);
 });
 
-test('見える化: 敵の 弱点と 効かない 属性が 全部 わかる（図鑑にも のこる）', () => {
+test('見える化: 敵の 弱点と 効かない 属性が 全部 分かる（図鑑にも 残る）', () => {
   const { b, me } = setup('facility_genius', ['rockman', 'skeleton']);
   const ev = use(b, me, 'fg_mieruka');
   for (const e of b.enemies) {
@@ -260,7 +260,7 @@ test('予兆保全: 天才しせつ管理者が いると 敵の 大技の ダ�
     b.damage(e, mate, 100, ev);
     return { dmg: mate.maxHp - mate.hp, ev };
   };
-  assert.equal(hit(false).dmg, 100, 'ふつうの 技は そのまま');
+  assert.equal(hit(false).dmg, 100, '普通の 技は そのまま');
   const r = hit(true);
   assert.equal(r.dmg, 60, '大技は 6わり');
   assert.ok(r.ev.lines.some((l) => l.includes('予兆を見抜いていた')), r.ev.lines.join(' / '));
@@ -310,7 +310,7 @@ test('運しだいの 技: 気まぐれ（パンチ・破壊・昼ね）', () =>
   assert.equal(seen.size, 3, [...seen].join('・'));
 });
 
-test('第22回の 職業の 技は 全部 たたかいで 使える', () => {
+test('第22回の 職業の 技は 全部 戦いで 使える', () => {
   let used = 0;
   for (const jid of NEW) {
     const prep = (c) => {

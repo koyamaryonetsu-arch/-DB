@@ -104,19 +104,19 @@ export function arenaEffect(b, c, a, eff, ev, targets = []) {
       // 自分（王者）か、とけている 王者を こおらせる（雪の子）
       const k = frostConf(c) ? c : thawedKing(b, c);
       if (k && !k.arFrozen) freeze(b, k, ev, k === c ? null : c);
-      else ev.lines.push('しかし、何もおこらなかった。');
+      else ev.lines.push('しかし、何も起こらなかった。');
       return true;
     }
     case 'arBubble': {
       // 第74回 C: あわの よろいを まとい直す（もう ぜんぶ ある ときは 何も おこらない）
       if (bubbleConf(c) && c.arBubble < bubbleConf(c).max) wearBubbles(b, c, ev);
-      else ev.lines.push('しかし、何もおこらなかった。');
+      else ev.lines.push('しかし、何も起こらなかった。');
       return true;
     }
     case 'arFlip': {
       // 第80回 C: 砂時計を さかさまに する（今の HP を おぼえる）
       if (!rewindConf(c) || c.arMark != null) {
-        ev.lines.push('しかし、何もおこらなかった。');
+        ev.lines.push('しかし、何も起こらなかった。');
         return true;
       }
       c.arMark = c.hp;
@@ -146,13 +146,13 @@ function combo(b, c, a, eff, ev, targets) {
   const all = teamMembers(b, c);
   const alive = all.filter((e) => e.alive);
   if (alive.length < 2 || !all.length) {
-    ev.lines.push('しかし、仲間がいない…。\n合体技のかまえが、くずれてしまった！');
+    ev.lines.push('しかし、仲間がいない…。\n合体技の構えが、くずれてしまった！');
     ev.arBroken = true;
     ev.fx = { type: 'ability', anim: 'none', actor: c.id, targets: [], side: c.side };
     return;
   }
   const k = alive.length / all.length;
-  if (alive.length < all.length) ev.lines.push(`（${alive.length}人だけの合体技だ！いきおいが弱い…！）`);
+  if (alive.length < all.length) ev.lines.push(`（${alive.length}人だけの合体技だ！勢いが弱い…！）`);
   ev.arCombo = alive.length;
   b.applyAbility(c, { ...a, effect: { type: 'phys', mult: (eff.mult ?? 1.5) * k, ignoreDef: eff.ignoreDef || 0 } }, {}, ev, 1, targets);
 }
@@ -171,7 +171,7 @@ function wearArmor(b, c, ev) {
   c.resist = { ...c.arBase, [el]: Math.min(c.arBase[el] ?? 1, 1) };
   if (weak) c.resist[weak] = Math.max(c.arBase[weak] ?? 1, 1);
   if (!ev) return;
-  ev.lines.push(`${c.name}は、${ELEMENT_NAMES[el]}のよろいをまとった！`, `（${ELEMENT_NAMES[el]}の攻撃は、すいこまれてしまう！${weak ? `${ELEMENT_NAMES[weak]}が弱点だ！` : ''}）`);
+  ev.lines.push(`${c.name}は、${ELEMENT_NAMES[el]}のよろいをまとった！`, `（${ELEMENT_NAMES[el]}の攻撃は、吸い込まれてしまう！${weak ? `${ELEMENT_NAMES[weak]}が弱点だ！` : ''}）`);
   ev.fx = { type: 'ability', anim: 'buff', actor: c.id, targets: [c.id], side: c.side, element: el };
   ev.arArmor = el;
   ev.upd.push(c);
@@ -194,7 +194,7 @@ function freeze(b, c, ev, by = null) {
   c.resist = { ...c.frBase, fire: Math.max(c.frBase.fire ?? 1, conf.fireRes ?? 1.5) };
   if (!ev) return;
   if (by) ev.lines.push(`${by.name}は、${c.name}に、つめたいいきをふきかけた！`);
-  ev.lines.push(`${c.name}の体が、かちかちに凍りついた！`, '（こおった体には、炎いがいは、ほとんど効かない！炎でとかそう！）');
+  ev.lines.push(`${c.name}の体が、かちかちに凍りついた！`, '（凍った体には、炎いがいは、ほとんど効かない！炎でとかそう！）');
   ev.fx = { type: 'ability', anim: 'guard', actor: (by || c).id, targets: [c.id], side: c.side, element: 'ice' };
   ev.arFreeze = c.id;
   ev.upd.push(c);
@@ -222,7 +222,7 @@ function frostDamage(b, c, t, dmg, info, ev) {
     if (t.arMelt >= t.maxHp * (conf.melt ?? 0.05)) thaw(b, t, ev);
     return dmg;
   }
-  const line = `こおった体に、はばまれた…！`;
+  const line = `凍った体に、はばまれた…！`;
   if (!ev.lines.includes(line)) ev.lines.push(line);
   return Math.max(1, Math.round(dmg * (conf.cut ?? 0.35)));
 }
@@ -234,7 +234,7 @@ function wearBubbles(b, c, ev) {
   if (!conf) return;
   c.arBubble = conf.max ?? 4;
   if (!ev) return;
-  ev.lines.push(`${c.name}の体が、${c.arBubble}つの大きなあわに、つつまれた！`, '（あわは、どんな攻撃でも、1回当たると1つはじける！）');
+  ev.lines.push(`${c.name}の体が、${c.arBubble}つの大きなあわに、包まれた！`, '（あわは、どんな攻撃でも、1回当たると1つはじける！）');
   ev.fx = { type: 'ability', anim: 'guard', actor: c.id, targets: [c.id], side: c.side, element: 'water' };
   ev.arBubble = c.id;
   ev.upd.push(c);
@@ -244,7 +244,7 @@ function bubbleDamage(b, c, t, dmg, ev) {
   const conf = bubbleConf(t);
   if (!(t.arBubble > 0)) return Math.round(dmg * (conf.openMult ?? 1.3));
   t.arBubble -= 1;
-  ev.lines.push(t.arBubble > 0 ? `あわが1つはじけて、攻撃をうけとめた！（のこりのあわ ${t.arBubble}つ）` : '最後のあわがはじけて、攻撃をうけとめた！');
+  ev.lines.push(t.arBubble > 0 ? `あわが1つはじけて、攻撃を受け止めた！（残りのあわ ${t.arBubble}つ）` : '最後のあわがはじけて、攻撃を受け止めた！');
   ev.results = ev.results || [];
   ev.results.push({ id: t.id, dmg: 0, pop: true });
   if (t.arBubble <= 0) {
@@ -272,7 +272,7 @@ function bubbleBig(c, dmg, ev) {
 // まきもどす: さかさまに して から 受けた ダメージを もどす。ダメージを 受けて いなければ 時が ゆがむ（大チャンス）
 function rewind(b, c, ev) {
   if (!rewindConf(c) || c.arMark == null) {
-    ev.lines.push('しかし、何もおこらなかった。');
+    ev.lines.push('しかし、何も起こらなかった。');
     return;
   }
   const back = Math.max(0, Math.min(c.maxHp, c.arMark) - c.hp);
@@ -320,7 +320,7 @@ export function arenaDamage(b, c, t, dmg, info, ev) {
   if (el === t.arArmor) {
     const heal = Math.max(0, Math.min(t.maxHp - t.hp, Math.round(dmg * (conf.absorb ?? 0.5))));
     t.hp += heal;
-    ev.lines.push(`${ELEMENT_NAMES[el]}のよろいが、${ELEMENT_NAMES[el]}の力をすいこんだ！`, heal > 0 ? `${t.name}のHPが${heal}回復した！` : `${t.name}はダメージを受けない！`);
+    ev.lines.push(`${ELEMENT_NAMES[el]}のよろいが、${ELEMENT_NAMES[el]}の力を吸い込んだ！`, heal > 0 ? `${t.name}のHPが${heal}回復した！` : `${t.name}はダメージを受けない！`);
     ev.results = ev.results || [];
     ev.results.push({ id: t.id, heal, absorb: true, element: el });
     ev.upd.push(t);

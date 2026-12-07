@@ -42,7 +42,7 @@ const win = (x) => {
   return h;
 };
 
-test('L・R: まどが 出て いる 間は いつも タブ（l・r）。フィールドでは L は 大鳥・竜、R は 走る', () => {
+test('L・R: 窓が 出て いる 間は いつも タブ（l・r）。フィールドでは L は 大鳥・竜、R は 走る', () => {
   withPad((x, press) => {
     // フィールド（まどが ない）
     press(4); press();
@@ -58,11 +58,11 @@ test('L・R: まどが 出て いる 間は いつも タブ（l・r）。フィ
     press(4); press();
     press(5); press();
     assert.deepEqual(h.got, ['l@pad', 'r@pad']);
-    assert.deepEqual(x.field, ['ride'], 'まどの 間は 大鳥を よばない');
+    assert.deepEqual(x.field, ['ride'], '窓の 間は 大鳥を よばない');
   });
 });
 
-test('L2・R2: まどの 間は l2・r2（すぐ使う ボタンが ZL の 時も まどの 間は L2）。フィールドでは すぐ使う ボタン', () => {
+test('L2・R2: 窓の 間は l2・r2（すぐ使う ボタンが ZL の 時も 窓の 間は L2）。フィールドでは すぐ使う ボタン', () => {
   withPad((x, press) => {
     press(6); press();
     assert.deepEqual(x.field, ['quick'], 'フィールドの ZL は すぐ使う ボタン（今までどおり）');
@@ -73,11 +73,11 @@ test('L2・R2: まどの 間は l2・r2（すぐ使う ボタンが ZL の 時�
     assert.deepEqual(h.got, ['l2@pad', 'r2@pad']);
     x.quickPad = 11;
     press(11); press();
-    assert.deepEqual(h.got.slice(2), ['quick@pad'], 'R3 を すぐ使う ボタンに した 人は 今までどおり（まどでは 何も しない）');
+    assert.deepEqual(h.got.slice(2), ['quick@pad'], 'R3 を すぐ使う ボタンに した 人は 今までどおり（窓では 何も しない）');
   });
 });
 
-test('右スティックの 上下: まどの 間だけ pup・pdown（たおした ままは くりかえし）。R3 を おしこむ のとは べつ', () => {
+test('右スティックの 上下: 窓の 間だけ pup・pdown（倒した ままは くりかえし）。R3 を おしこむ のとは べつ', () => {
   withPad((x, press, gp) => {
     const realNow = performance.now.bind(performance);
     let t = 1000;
@@ -115,7 +115,7 @@ test('右スティックの 上下: まどの 間だけ pup・pdown（たおし�
   });
 });
 
-test('きまった ならびで ない コントローラーの はじめから たおれて いる 右スティックの 軸（トリガー など）は つかわない', () => {
+test('決まった 並びで ない コントローラーの 初めから 倒れて いる 右スティックの 軸（トリガー など）は 使わない', () => {
   withPad((x, press, gp) => {
     const h = win(x);
     x.stack.push(h);
@@ -228,11 +228,11 @@ test('左右（1れつの 一らん）: コントローラーは 1画面 上・�
     assert.ok(m.root.scrollTop !== 0, 'まども いっしょに スクロール');
     inp.via = 'key';
     m.nav('right');
-    assert.equal(m.idx, 5, 'キーボードの 左右は 今までどおり（onSide が ない まどは 何も しない）');
+    assert.equal(m.idx, 5, 'キーボードの 左右は 今までどおり（onSide が ない 窓は 何も しない）');
   });
 });
 
-test('左右に 意味の ある 所: 行の side・まどの sideKeys は コントローラーでも onSide（転職の だれ・数・音の 強さ など）', async () => {
+test('左右に 意味の ある 所: 行の side・窓の sideKeys は コントローラーでも onSide（転職の だれ・数・音の 強さ など）', async () => {
   await withDom(() => {
     const inp = inputVia('pad');
     const side = [];
@@ -250,7 +250,7 @@ test('左右に 意味の ある 所: 行の side・まどの sideKeys は コ�
     const k = new ListMenu(inp, { items: rows(8), back: null, sideKeys: true, onSide: (d) => side.push(d) });
     layout(k, { view: 4 });
     k.nav('left');
-    assert.deepEqual(side.slice(2), [-1], 'sideKeys の まどは 今までどおり');
+    assert.deepEqual(side.slice(2), [-1], 'sideKeys の 窓は 今までどおり');
   });
 });
 
@@ -295,7 +295,7 @@ test('見出しの ある 一らん（お気に入り など）も はしで 左
     m.nav('right');
     assert.equal(m.items[m.idx].value, 1, '右 … となり');
     m.nav('right');
-    assert.equal(m.items[m.idx].value, 11, '右の れつで 右 … 3行 下の 行の 右（見出しは とばす）');
+    assert.equal(m.items[m.idx].value, 11, '右の れつで 右 … 3行 下の 行の 右（見出しは 飛ばす）');
     m.nav('left');
     m.nav('left');
     assert.equal(m.items[m.idx].value, 0, '左の れつで 左 … 3行 上の 行の 左');
@@ -319,7 +319,7 @@ test('L・R: コントローラーは onTab が 先・キーボードの Q・E �
   });
 });
 
-test('右スティック: プレビューを スクロール（たおした ままは 少しずつ）。L2・R2: onWide', async () => {
+test('右スティック: プレビューを スクロール（倒した ままは 少しずつ）。L2・R2: onWide', async () => {
   await withDom(() => {
     const inp = inputVia('pad');
     const pv = { scrollTop: 0, scrollHeight: 600, clientHeight: 200 };
@@ -331,7 +331,7 @@ test('右スティック: プレビューを スクロール（たおした ま�
     m.nav('pdown', true);
     assert.ok(pv.scrollTop > one && pv.scrollTop - one < one, 'くりかえしは 少しずつ');
     for (let i = 0; i < 40; i++) m.nav('pdown', true);
-    assert.equal(pv.scrollTop, 400, '下の はしで とまる');
+    assert.equal(pv.scrollTop, 400, '下の はしで 止まる');
     m.nav('pup');
     assert.ok(pv.scrollTop < 400);
     assert.equal(m.idx, 0, 'カーソルは うごかない');
@@ -345,7 +345,7 @@ test('右スティック: プレビューを スクロール（たおした ま�
 test('メニューの 道具: 装備品を 場所でも 分ける（武器・よろい・たて・頭・アクセ。持って いない 場所は 出さない）', () => {
   const m = src('js/client/ui/menu.js');
   const body = m.slice(m.indexOf('export function itemSlotTabs'), m.indexOf('// 敵の 強さの 名前'));
-  const tabOf = m.slice(m.indexOf('export function itemTabOf'), m.indexOf('// 道具の ならべかえ'));
+  const tabOf = m.slice(m.indexOf('export function itemTabOf'), m.indexOf('// 道具の \u306aらべかえ'));
   const itemSlotTabs = new Function('ITEMS', 'SLOTS', 'SLOT_NAMES', 'GEAR_TYPES', `${tabOf.replace('export ', '')}\n${body.replace('export ', '')}; return itemSlotTabs;`)(ITEMS, SLOTS, SLOT_NAMES, new Set(SLOTS));
   const pick = (type) => Object.keys(ITEMS).find((id) => ITEMS[id].type === type);
   const row = (id) => ({ value: id });
@@ -369,21 +369,21 @@ test('メニューの 道具: 装備品を 場所でも 分ける（武器・よ
   assert.match(m, /g\.input\.pad\?\.on \? '右スティックの上下で、この文を動かせる' : !touch \? 'Q・Eキーで、この文を上下に動かせる' : ''/);
 });
 
-test('メニューの 特技・装備: L・R は 上の タブ・ならび、L2・R2 は 種類・くらべる まどの らん', () => {
+test('メニューの 特技・装備: L・R は 上の タブ・並び、L2・R2 は 種類・比べる 窓の らん', () => {
   const m = src('js/client/ui/menu.js');
   assert.match(m, /items, onSide: side, onTab: side,/, '特技: L・R で 上の タブ');
   assert.match(m, /onWide: \(d\) => goTab\(nextLearnTab\(tabs, cur\.key, d\)\),/, '覚えた技: L2・R2 で 種類');
   assert.match(m, /onSide: null,\n\s+onTab: null,/, 'お気に入りを つかんで いる 間は タブを かえない');
-  assert.match(m, /cls: 'eq-pick', head, onSide, onTab: onSide, onWide, preview: foot, onMove, foot \}/, '装備: L・R で ならび・L2・R2 で らん・右スティックで くらべる まど');
+  assert.match(m, /cls: 'eq-pick', head, onSide, onTab: onSide, onWide, preview: foot, onMove, foot \}/, '装備: L・R で 並び・L2・R2 で らん・右スティックで 比べる 窓');
   assert.match(m, /preview: \(\) => this\.main,/, 'メニューの コマンド: 右の 見本');
 });
 
-test('装備の くらべる まど: らん（両方・今だけ・もとだけ）', async () => {
+test('装備の 比べる 窓: らん（両方・今だけ・もとだけ）', async () => {
   const { equipCompareHtml, EQC_VIEWS } = await import('../public/js/client/ui/equip-compare.js');
   assert.deepEqual(EQC_VIEWS.map((v) => v[0]), ['all', 'now', 'base']);
   const c = { job: 'warrior', jobs: { warrior: { lv: 1 } }, level: 5, equip: { weapon: 'wood_sword' }, seeds: {} };
   const all = equipCompareHtml(c, 'weapon', 'wood_sword', 'iron_sword');
-  assert.equal(all, equipCompareHtml(c, 'weapon', 'wood_sword', 'iron_sword', 'all'), 'はじめは 今までどおり');
+  assert.equal(all, equipCompareHtml(c, 'weapon', 'wood_sword', 'iron_sword', 'all'), '初めは 今までどおり');
   assert.match(all, /colspan="2"/);
   const now = equipCompareHtml(c, 'weapon', 'wood_sword', 'iron_sword', 'now');
   assert.doesNotMatch(now, /eqc-b/, '今だけ … もとの らんは 出さない');
@@ -406,7 +406,7 @@ test('転職: 上の 帯「だれが転職する？ ◀ 名前 ▶」（タッ�
   assert.match(sv, /'（右スティックの上下で、このせつめいをスクロールできる）' : '（十字キーの左右で、このせつめいをスクロールできる）'/);
 });
 
-test('戦い: せつめいの まどは 右スティック・技えらびは L・R で タブ（今までどおり）', () => {
+test('戦い: せつめいの 窓は 右スティック・技選びは L・R で タブ（今までどおり）', () => {
   const b = src('js/client/battle.js');
   assert.match(b, /preview: \(\) => this\.infoEl,/);
   assert.match(b, /this\.menu\.onLR = \(d\) => \{/);

@@ -39,7 +39,7 @@ export const proOf = (x, q) => lineMember(partyOfCtx(x), q.roots);
 export function needText(q) {
   const names = jobLineNames(q.roots);
   const list = names.slice(0, 4).join('・') + (names.length > 4 ? ' など' : '');
-  return [`${q.job}の人が、パーティーにいてくれたら…。`, `（${list}の人と、いっしょに来よう。\n酒場の仲間や、家族の仲間でもいいよ）`];
+  return [`${q.job}の人が、パーティーにいてくれたら…。`, `（${list}の人と、一緒に来よう。\n酒場の仲間や、家族の仲間でもいいよ）`];
 }
 export const need = (q) => N(...needText(q));
 

@@ -449,9 +449,9 @@ function parseV5(code) {
   try {
     bytes = cmUnpack(fromB64u(data.slice(0, n)), 4000000, prime());
   } catch {
-    return { bad: 'コードがこわれているみたい（どこかの文字がかわっています）' };
+    return { bad: 'コードがこわれているみたい（どこかの文字が変わっています）' };
   }
-  if (crc32(bytes) !== m[1]) return { bad: 'コードがこわれているみたい（どこかの文字がかわっています）' };
+  if (crc32(bytes) !== m[1]) return { bad: 'コードがこわれているみたい（どこかの文字が変わっています）' };
   try {
     return { json: new TextDecoder('utf-8', { fatal: true }).decode(bytes) };
   } catch {

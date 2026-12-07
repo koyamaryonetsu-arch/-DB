@@ -71,7 +71,7 @@ test('新しい 職業: じょうけんと 順番（小学生→中学生→高�
   const kid = newCharacter({ id: 'k', name: 'キッズ', job: 'schoolkid' });
   assert.equal(kid.job, 'schoolkid');
   assert.equal(kid.equip.weapon, STARTER_EQUIP.schoolkid.weapon);
-  assert.ok(canEquip('schoolkid', kid.equip.weapon), 'はじめの 武器を そうびできる');
+  assert.ok(canEquip('schoolkid', kid.equip.weapon), '初めの 武器を そうびできる');
   const clerk = newCharacter({ id: 'c', name: 'ヤクバ', job: 'civil_local' });
   assert.equal(clerk.job, 'civil_local');
   assert.ok(canEquip('civil_local', clerk.equip.weapon));
@@ -79,7 +79,7 @@ test('新しい 職業: じょうけんと 順番（小学生→中学生→高�
   // 順番に マスターして すすむ
   const c = person(0, 'schoolkid');
   assert.equal(jobUnlocked(c, 'middleschooler'), false);
-  assert.equal(jobKnown(c, 'highschooler'), false, '高校生は はじめは 秘密');
+  assert.equal(jobKnown(c, 'highschooler'), false, '高校生は 初めは 秘密');
   c.jobs.schoolkid = { lv: 9, b: jobBattlesForLevel(10, 0) - 1 };
   const ups = gainJobBattles(c, 1);
   assert.deepEqual(ups[0].unlocked, ['middleschooler'], '小学生を マスターすると 中学生');
@@ -107,7 +107,7 @@ test('新しい 職業: じょうけんと 順番（小学生→中学生→高�
   assert.equal(jobReqText('career'), '国家公務員Lv10');
 });
 
-test('のびざかり: 学校の 職業は 勝った たたかい 1回が 1.25回ぶん（はやく マスターできる）', () => {
+test('のびざかり: 学校の 職業は 勝った 戦い 1回が 1.25回ぶん（はやく マスターできる）', () => {
   const c = person(0, 'schoolkid');
   gainJobBattles(c, 1);
   assert.equal(c.jobs.schoolkid.b, 1.25);
@@ -128,7 +128,7 @@ test('のびざかり: 学校の 職業は 勝った たたかい 1回が 1.25�
   assert.equal(wins('warrior'), jobBattlesForLevel(10, 0));
   assert.equal(wins('schoolkid'), Math.ceil(jobBattlesForLevel(10, 0) / 1.25));
   assert.equal(wins('highschooler'), Math.ceil(jobBattlesForLevel(10, 2) / 1.25));
-  assert.equal(wins('civil_local'), jobBattlesForLevel(10, 0), '公務員は ふつう');
+  assert.equal(wins('civil_local'), jobBattlesForLevel(10, 0), '公務員は 普通');
   // とちゅうの 数でも 前の 職業に もどれば ふつうに すすむ
   const y = person(0, 'schoolkid');
   gainJobBattles(y, 1);
@@ -174,7 +174,7 @@ test('体で なれる 職業: フルーツジッパーは 女性だけ、アラ
   }
 });
 
-test('体で なれる 職業: サーバーでも ことわる（自分・酒場の 仲間）', async () => {
+test('体で なれる 職業: サーバーでも 断る（自分・酒場の 仲間）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(3), rateLimit: false });
   const svc = (bot, msg) => {
     bot.send({ t: 'svc', kind: 'jobChange', ...msg });
@@ -232,8 +232,8 @@ test('体で なれない 職業に なっていたら、読み込みの とき�
   assert.equal(fixBodyJob(c), true);
   assert.equal(c.job, 'superstar');
   assert.equal(c.equip.weapon, null);
-  assert.ok(c.items.some((e) => e.id === 'penlight'), 'ふくろへ');
-  assert.equal(c.jobs.storm_idol.lv, 3, '職業レベルは のこる');
+  assert.ok(c.items.some((e) => e.id === 'penlight'), '袋へ');
+  assert.equal(c.jobs.storm_idol.lv, 3, '職業レベルは 残る');
   assert.equal(fixBodyJob(c), false, '2かい めは なにも しない');
   // ワールドの 読みこみ
   const d = person(0, 'idol');
@@ -345,7 +345,7 @@ test('ひらめきと 合体技: 小学生・地方公務員の ひらめき技�
   assert.ok(ids(dualOptions(flute, [{ ...papa, job: 'homeroom_3b' }], weaponOk)).includes('dt_shitei'));
 });
 
-test('たたかい: 新しい 技の 効き目（窓口対応・予算会議・じゃんけん・放水・バナナのかわ・救助）', () => {
+test('戦い: 新しい 技の 効き目（窓口対応・予算会議・じゃんけん・放水・バナナのかわ・救助）', () => {
   // 窓口対応: 効くと 敵の ゲージが 50 へる（効かない ことも ある）
   let { b } = setup('civil_local', ['rockman'], { lucky: true });
   b.enemies[0].atb = 90;
@@ -372,7 +372,7 @@ test('たたかい: 新しい 技の 効き目（窓口対応・予算会議・�
   const eff = ABILITIES.ff_housui.effect;
   const withV = b.calcPhys(b.allies[0], lamp, eff, 1, 'ice', true).dmg;
   const plain = b.calcPhys(b.allies[0], lamp, { ...eff, vsElement: undefined }, 1, 'ice', true).dmg;
-  assert.ok(withV >= plain * 1.4, `炎の 敵に ${withV} / ふつう ${plain}`);
+  assert.ok(withV >= plain * 1.4, `炎の 敵に ${withV} / 普通 ${plain}`);
   lamp.hp = lamp.maxHp = 99999;
   act(b, { type: 'ability', id: 'ff_housui', target: lamp.id });
   assert.ok(lamp.hp < 99999, '水浸し');

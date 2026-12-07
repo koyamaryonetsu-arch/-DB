@@ -34,14 +34,14 @@ async function player(name = 'ハル', job = 'warrior', world = new GameWorld({ 
 const lastSvc = (bot) => bot.msgs.filter((m) => m.t === 'svcRes').pop();
 const lastMenu = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 
-test('乗り物: すべての 職業（117）に、その 系統の 乗り物が 1つ 以上 ある', () => {
+test('乗り物: 全ての 職業（117）に、その 系統の 乗り物が 1つ 以上 ある', () => {
   assert.equal(ALL_JOBS.length, Object.keys(JOBS).length);
   for (const j of ALL_JOBS) assert.ok(VEHICLE_ORDER.some((id) => VEHICLES[id].jobs?.includes(j)), `${j}（${JOBS[j].name}）の 乗り物が ない`);
   // 知らない 職業は 書かない・ふつうの 乗り物も いくつか ある
   for (const id of VEHICLE_ORDER) for (const j of VEHICLES[id].jobs || []) assert.ok(JOBS[j], `${id}: ${j}`);
   const generic = VEHICLE_ORDER.filter((id) => !VEHICLES[id].jobs);
-  assert.ok(generic.length >= 4, `ふつうの 乗り物 ${generic.length}`);
-  assert.ok(VEHICLE_ORDER.length >= 45, `ぜんぶで ${VEHICLE_ORDER.length}`);
+  assert.ok(generic.length >= 4, `普通の 乗り物 ${generic.length}`);
+  assert.ok(VEHICLE_ORDER.length >= 45, `全部で ${VEHICLE_ORDER.length}`);
   // 例に 出た 乗り物
   assert.ok(VEHICLES.bukujutsu.jobs.includes('saiyan'));
   assert.ok(VEHICLES.white_horse.jobs.includes('abarenbo_shogun'));
@@ -57,7 +57,7 @@ test('乗り物: すべての 職業（117）に、その 系統の 乗り物が
 test('乗り物: 職業の 乗り物は、その 職業に 1度でも なった 人の たなに だけ 出る', () => {
   const c = { job: 'warrior', jobs: { warrior: { lv: 1 } } };
   const shelf = vehicleShelf(c);
-  for (const id of VEHICLE_ORDER.filter((x) => !VEHICLES[x].jobs)) assert.ok(shelf.includes(id), `ふつうの ${id}`);
+  for (const id of VEHICLE_ORDER.filter((x) => !VEHICLES[x].jobs)) assert.ok(shelf.includes(id), `普通の ${id}`);
   assert.ok(shelf.includes('armor_horse'), '戦士の 系統');
   for (const id of ['bukujutsu', 'white_horse', 'skateboard', 'dark_throne', 'propeller']) assert.ok(!shelf.includes(id), `${id} は まだ 出ない`);
   // 前に なった 職業も 数える（今は ちがう 職業）
@@ -71,7 +71,7 @@ test('乗り物: 職業の 乗り物は、その 職業に 1度でも なった 
   assert.ok(vehicleShelf({ job: 'warrior', jobs: {}, vehicles: ['dark_throne'] }).includes('dark_throne'));
 });
 
-test('乗り物: 買う・持っている・えらぶ・乗らない（きまり）', () => {
+test('乗り物: 買う・持っている・選ぶ・乗らない（決まり）', () => {
   const c = { job: 'warrior', jobs: { warrior: {} }, gold: 1000 };
   assert.equal(buyVehicle(c, 'nope').ok, false);
   assert.equal(buyVehicle(c, 'skateboard').ok, false, 'たなに ない');
@@ -128,7 +128,7 @@ test('乗り物屋: サーバーで 買う → 乗る → メニューで 乗り
   assert.equal(r.ok, true, r.text);
   assert.equal(c.gold, 3000 - VEHICLES.horse.price);
   assert.deepEqual(r.owned, ['horse']);
-  assert.deepEqual(bot.char.vehicles, ['horse'], '自分にも とどく');
+  assert.deepEqual(bot.char.vehicles, ['horse'], '自分にも 届く');
   serviceAction(world, bot.s, { kind: 'vehicles', action: 'buy', id: 'bukujutsu' });
   assert.equal(lastSvc(bot).ok, false, 'たなに ない 物は 買えない');
   serviceAction(world, bot.s, { kind: 'vehicles', action: 'buy', id: 'kickboard', ride: true });
@@ -149,7 +149,7 @@ test('乗り物屋: サーバーで 買う → 乗る → メニューで 乗り
   assert.deepEqual(ownedVehicles(c), ['kickboard', 'horse'], '持っている 物は そのまま');
 });
 
-test('乗り物: セーブに のこる。むかしの セーブ・おかしな 値も 読める', () => {
+test('乗り物: セーブに 残る。昔の セーブ・おかしな 値も 読める', () => {
   // むかしの セーブ（乗り物の 項目が ない）
   const old = { version: 4, characters: { a: { id: 'a', name: 'ハル', job: 'warrior', jobs: { warrior: { lv: 1, b: 0 } }, level: 3, gold: 10, items: [], equip: {} } } };
   const a = upgradeSave(JSON.parse(JSON.stringify(old))).data.characters.a;
@@ -226,7 +226,7 @@ test('乗り物: 乗っている 間は 仲間・馬車・ほかの 人の 仲�
   assert.match(s, /run: !!me\.running/);
 });
 
-test('乗り物: マルチプレイ: 一人ずつ 自分の 乗り物が ほかの 人に とどく', async () => {
+test('乗り物: マルチプレイ: 一人ずつ 自分の 乗り物が ほかの 人に 届く', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(5), rateLimit: false });
   const a = await player('アオ', 'warrior', world);
   const b = await player('ベニ', 'priest', world);
@@ -257,7 +257,7 @@ test('乗り物: マルチプレイ: 一人ずつ 自分の 乗り物が ほか�
   assert.equal(snapOf(a.bot, b.bot.s.id)?.vh, undefined);
 });
 
-test('乗り物の 絵: すべての 乗り物に 4方向（よこは はんてん）× 2〜3コマの 絵と、乗る 人の いちが ある', () => {
+test('乗り物の 絵: 全ての 乗り物に 4方向（横は はんてん）× 2〜3コマの 絵と、乗る 人の いちが ある', () => {
   assert.deepEqual(['down', 'left', 'up', 'right'].map(viewOf), ['front', 'side', 'back', 'side']);
   for (const id of VEHICLE_ORDER) {
     assert.ok(VEHICLE_ART[id], `${id} の 絵`);
@@ -277,7 +277,7 @@ test('乗り物の 絵: すべての 乗り物に 4方向（よこは はんて�
         // 人は 絵の 中（足もとより 下に はみ出さない・よこは まんなか あたり）
         const bottom = R.y + Math.min(RIDER_H, R.crop ?? RIDER_H);
         assert.ok(bottom <= h, `${id} ${view} ${f}: 人が 下に はみ出す ${bottom} > ${h}`);
-        assert.ok(R.x + 16 > 0 && R.x + 16 < w, `${id} ${view}: 人が よこに はみ出す`);
+        assert.ok(R.x + 16 > 0 && R.x + 16 < w, `${id} ${view}: 人が 横に はみ出す`);
       }
       // うごき: コマで 絵が かわる
       assert.ok(new Set(frames).size >= 2, `${id} ${view}: コマが みな おなじ`);

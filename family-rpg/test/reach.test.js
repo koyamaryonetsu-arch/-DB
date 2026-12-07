@@ -64,7 +64,7 @@ test('ATB: すばやさ 15 と 45（3ばい）でも たまる はやさは 1.15
   assert.ok(turnSeconds(30, 2) < turnSeconds(30, 1));
 });
 
-test('ATB: ピオリムは やく 1.25ばい、すばやさを 下げられると やく 0.8ばい（すばやさとは べつの 倍率）', () => {
+test('ATB: ピオリムは やく 1.25ばい、素早さを 下げられると やく 0.8ばい（素早さとは べつの 倍率）', () => {
   // ピオリムを 2回 かけた くらい（1.35ばい）。素早さの バフは どれも この 式（ピオリムは 1回 1.15ばい）
   const piorim = { effect: { mult: 1.35 } };
   assert.equal(ABILITIES.piorimu.effect.stat, 'agi');
@@ -86,7 +86,7 @@ test('ATB: ボスは 特別な 速さ（書かなければ 0.7。monsters の sp
   const boss = b.enemies[0];
   assert.equal(boss.speed, MONSTERS.goldoon.speed || ATB.boss);
   const b2 = new Battle({ rng: makeRng(4), allies: [{ char: char('warrior'), controller: 's1' }], enemies: ['pururin'] });
-  assert.equal(b2.enemies[0].speed, 1, 'ふつうの 敵は 1');
+  assert.equal(b2.enemies[0].speed, 1, '普通の 敵は 1');
   // speed の ない ボスは ATB.boss
   const plain = Object.entries(MONSTERS).find(([, m]) => m.boss && !m.speed);
   if (plain) {
@@ -99,7 +99,7 @@ test('ATB: ボスは 特別な 速さ（書かなければ 0.7。monsters の sp
 
 // ───────────── ムチ ─────────────
 
-test('ムチ: えらんだ 敵と おなじ 種類の 敵 みんなに あたり、2体目から 弱くなる（ちがう 種類には あたらない）', () => {
+test('ムチ: 選んだ 敵と おなじ 種類の 敵 みんなに 辺り、2体目から 弱くなる（ちがう 種類には あたらない）', () => {
   const c = char('performer', 12, 'ムチ', 'leather_whip');
   assert.equal(computeStats(c).weaponCat, 'whip');
   assert.equal(attackReach('whip'), 'group');
@@ -125,7 +125,7 @@ test('ムチ: えらんだ 敵と おなじ 種類の 敵 みんなに あたり
   assert.deepEqual(ev2.results.map((r) => r.id), [bat.id]);
 });
 
-test('ムチ: ダメージは じゅんに へる（会心は 1体ずつ きまる）', () => {
+test('ムチ: ダメージは じゅんに へる（会心は 1体ずつ 決まる）', () => {
   const c = char('performer', 12, 'ムチ', 'leather_whip');
   // ばらつきを なくして くらべる
   const sum = [0, 0, 0];
@@ -149,7 +149,7 @@ test('ムチ: ダメージは じゅんに へる（会心は 1体ずつ きま�
   assert.equal(ev.lines.filter((l) => l === '会心の一撃！').length, 1);
 });
 
-test('ムチ: 力ためは あたった 敵 みんなに のって、そのあと きえる（全部 よけられたら のこる）', () => {
+test('ムチ: 力ためは あたった 敵 みんなに のって、そのあと きえる（全部 よけられたら 残る）', () => {
   const c = char('performer', 12, 'ムチ', 'leather_whip');
   const b = battle(c, ['pururin', 'pururin', 'pururin'], 3);
   for (const e of b.enemies) e.dfn = 0;
@@ -184,7 +184,7 @@ test('ムチ: 混乱 している ときと 敵の ムチは 1体だけ', () => 
 
 // ───────────── ブーメラン ─────────────
 
-test('ブーメラン: 敵 全体に あたり、左から じゅんに 弱くなる', () => {
+test('ブーメラン: 敵 全体に 辺り、左から じゅんに 弱くなる', () => {
   const c = char('performer', 12, 'ブメ', 'wood_boomerang');
   assert.equal(computeStats(c).weaponCat, 'boomerang');
   assert.equal(attackReach('boomerang'), 'enemies');
@@ -209,7 +209,7 @@ test('ブーメラン: 敵 全体に あたり、左から じゅんに 弱く�
   assert.equal(ev2.results.length, 4);
 });
 
-test('ブーメラン: 1体当たりは 剣より 弱い（一番 前の 敵でも 同じ ランクの 剣より 攻撃力が ひくい）', () => {
+test('ブーメラン: 1体当たりは 剣より 弱い（一番 前の 敵でも 同じ ランクの 剣より 攻撃力が 低い）', () => {
   const swords = Object.values(ITEMS).filter((it) => it.type === 'weapon' && it.cat === 'sword' && !it.star);
   for (const [id, it] of Object.entries(ITEMS)) {
     if (it.cat !== 'boomerang') continue;
@@ -253,7 +253,7 @@ test('ブーメラン: 道具・お店・職業・名前', () => {
 
 // ───────────── グループの ねらい ─────────────
 
-test('グループ呪文: えらんだ 敵が さいしょ、あとは おなじ 種類の 敵（ほかの 種類は ふくまない）', () => {
+test('グループ呪文: 選んだ 敵が 最初、あとは おなじ 種類の 敵（ほかの 種類は ふくまない）', () => {
   const c = char('mage', 12, 'まほう');
   const b = battle(c, ['pururin', 'koumorin', 'pururin', 'koumorin']);
   const me = b.allies[0];

@@ -37,7 +37,7 @@ export const CH9_STEPS = [...C9A_LINE, ...C9B_LINE, ...C9C_LINE, ...C9D_LINE];
 // 題「ほしのね」は 家族が きめた 名前（ひらがなの まま。kanji-check の ひらがなの 目安に 出るが それで よい）
 export const C9_TITLE = {
   part: '第3部　ほしのね',
-  chapter: '第1章　おちてきた星の子',
+  chapter: '第1章　落ちてきた星の子',
   act: '第1幕　星ふるえの夜',
 };
 // 台本に そのまま 入れる 形（['chapter', 上の 行, 下の 行] を 2まい）

@@ -33,7 +33,7 @@ export const KEEPER_SHORT = 'カンテラ';
 // 幕の ボスと 天人
 export const C11B_OBORO = 'c11b_oboro';
 export const C11B_TENNIN = 'c11b_tennin';
-export const OBORO_NAME = '月のむかえオボロ';
+export const OBORO_NAME = '月の迎えオボロ';
 export const OBORO_SHORT = 'オボロ';
 export const TENNIN_NAME = '天人';
 export const C11B_BOSSES = [C11B_KEEPER, C11B_OBORO, C11B_TENNIN];
@@ -46,7 +46,7 @@ export const MONSTERS_C11B = {
     race: 'beast', size: 'm', flying: true, hit: 'magic', region: 6,
     resist: { fire: 1.35, ice: 0.9, wind: 1.1, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.5, sleep: 0.3, confuse: 0.4 }, drops: { common: ['moonherb', 10], rare: ['c7i_snow_robe', 80] },
     actions: [{ w: 3, id: 'm11m_mt_powder' }, { w: 2, id: 'm11m_mt_glow', cond: 'notRecent:m11m_mt_glow' }, { w: 1, id: 'attack' }],
-    desc: '月の都の裏道で、ランプのまわりをとぶガ。はねの、こなが光る。炎がよく効く。',
+    desc: '月の都の裏道で、ランプの周りを飛ぶガ。はねの、こなが光る。炎がよく効く。',
   },
   // ろじうらぼうし: かげぼうしの 色ちがい（あい色の かげ）
   c11b_kage: {
@@ -54,7 +54,7 @@ export const MONSTERS_C11B = {
     race: 'spirit', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.1, light: 1.4, dark: 0.5, poison: 0, sleep: 0.4, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_dagger', 80] },
     actions: [{ w: 3, id: 'm11m_kg_trip' }, { w: 2, id: 'm11m_kg_hide', cond: 'notRecent:m11m_kg_hide' }, { w: 1, id: 'attack' }],
-    desc: 'うらの町の、ろじうらにすむかげ。足元から、すっとのびてくる。光がよく効く。',
+    desc: 'うらの町の、ろじうらにすむかげ。足元から、すっと伸びてくる。光がよく効く。',
   },
   // やねのつきみネコ: 屋根の 上で 月を 見る ネコ（新しい 絵）
   c11b_cat: {
@@ -80,7 +80,7 @@ export const MONSTERS_C11B = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { bolt: 1.35, ice: 0.9, fire: 0.9, wind: 1.0, blast: 0.8, light: 0.9, dark: 1.1, poison: 0, sleep: 0.3, confuse: 0.5 }, drops: { common: ['silver_shard', 12], rare: ['c7i_snow_mail', 80] },
     actions: [{ w: 3, id: 'm11m_gd_spear' }, { w: 1, id: 'm11m_gd_scale', cond: 'notRecent:m11m_gd_scale' }, { w: 2, id: 'attack' }],
-    desc: '光のはかりを守る、銀のへいたい。てんびんの形のやりを持つ。雷がよく効く。',
+    desc: '光のはかりを守る、銀の兵隊。天秤の形のやりを持つ。雷がよく効く。',
   },
 
   // ── 名前の 塔の うら（Lv121〜122）──
@@ -98,7 +98,7 @@ export const MONSTERS_C11B = {
     race: 'spirit', size: 'm', flying: true, hit: 'magic', region: 6,
     resist: { fire: 1.0, ice: 1.0, wind: 1.4, bolt: 1.1, light: 1.0, dark: 0.6, poison: 0, sleep: 0.4, confuse: 0.3 }, drops: { common: ['magic_powder', 12], rare: ['c7i_snow_gi', 80] },
     actions: [{ w: 3, id: 'm11m_cl_mist' }, { w: 2, id: 'm11m_cl_rain', cond: 'notRecent:m11m_cl_rain' }, { w: 1, id: 'attack' }],
-    desc: 'ぼんやりした顔の、小さな雲。近くにいると、自分の名前をわすれそうになる。風がよく効く。',
+    desc: 'ぼんやりした顔の、小さな雲。近くにいると、自分の名前を忘れそうになる。風がよく効く。',
   },
 
   // ── 中ボス: ランプの番人カンテラ（名前の 塔の いちばん 上。Lv121）──
@@ -122,7 +122,7 @@ export const MONSTERS_C11B = {
       monK: { hp: 0.15, atk: 0.03 },
     },
     actions: [{ w: 3, id: 'm11k_bash' }, { w: 2, id: 'm11k_beam' }, { w: 1, id: 'm11k_ring', cond: 'notRecent:m11k_ring' }],
-    desc: '名前の塔のいちばん上で、大きなランプを守る番人。ランプが明るいと物理が、暗いと呪文が効きにくい。',
+    desc: '名前の塔の一番上で、大きなランプを守る番人。ランプが明るいと物理が、暗いと呪文が効きにくい。',
   },
 
   // ── 幕の ボス: 月のむかえ オボロ（塔の 上の テラス。Lv122）──
@@ -155,7 +155,7 @@ export const MONSTERS_C11B = {
       monK: { hp: 0.1, atk: 0 },
     },
     actions: [{ w: 3, id: 'm11o_whip' }, { w: 4, id: 'm11o_moon', cond: 'notRecent:m11o_moon' }, { w: 1, id: 'm11o_bow', cond: 'notRecent:m11o_bow' }],
-    desc: '雲の車に乗った、月のむかえの使い。ていねいだが、つめたい。わすれの衣で、思い出を消そうとする。',
+    desc: '雲の車に乗った、月の迎えの使い。丁寧だが、冷たい。忘れの衣で、思い出を消そうとする。',
   },
   // 小さな 天人（オボロの まわりに 2体。たおしても しばらくすると もどる）
   [C11B_TENNIN]: {
@@ -166,7 +166,7 @@ export const MONSTERS_C11B = {
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.1, bolt: 1.0, light: 0.6, dark: 1.2 },
     c11b: { kind: 'tennin' },
     actions: [{ w: 3, id: 'm11t_sleeve' }, { w: 1, id: 'm11t_drop', cond: 'notRecent:m11t_drop' }],
-    desc: 'オボロのまわりをまう、小さな天人。月のしずくで、オボロを回復する。',
+    desc: 'オボロの周りをまう、小さな天人。月のしずくで、オボロを回復する。',
   },
 };
 

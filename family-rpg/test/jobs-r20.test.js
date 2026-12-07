@@ -43,7 +43,7 @@ const use = (b, actor, id, target, pow = 1) => {
   return ev;
 };
 
-test('新しい 職業: ならびと なる じょうけん（伝説の職業は 勇者＋ほかの 超級職 2つ）', () => {
+test('新しい 職業: 並びと なる じょうけん（伝説の職業は 勇者＋ほかの 超級職 2つ）', () => {
   for (const j of ['cook', 'parttimer']) assert.ok(JOB_ORDER.includes(j), j);
   for (const j of ['patissier', 'seishain', 'comedian']) assert.ok(ADVANCED_ORDER.includes(j), j);
   for (const j of ['star_chef', 'tatakiage', 'm1_champion', 'daikenja']) assert.ok(SUPER_ORDER.includes(j), j);
@@ -62,8 +62,8 @@ test('新しい 職業: ならびと なる じょうけん（伝説の職業は
   assert.match(jobReqText('loto_hero'), /勇者Lv10＋ほかの超級職2つLv10/);
   // 料理の 道: 料理人 → パティシエ → 三ツ星シェフ
   const c = newCharacter({ id: 'a', name: 'ミナ', job: 'cook' });
-  assert.equal(c.job, 'cook', '基本職なので はじめから えらべる');
-  assert.equal(c.equip.weapon, 'kitchen_knife', 'はじめの 武器は 包丁');
+  assert.equal(c.job, 'cook', '基本職なので 初めから 選べる');
+  assert.equal(c.equip.weapon, 'kitchen_knife', '初めの 武器は 包丁');
   assert.equal(STARTER_EQUIP.parttimer.weapon, 'mop');
   assert.equal(jobUnlocked(c, 'patissier'), false);
   master(c, 'cook');
@@ -178,7 +178,7 @@ test('見なおし: 補助の 強さは ランクで そろえる（基本職の
       }
     }
   }
-  assert.ok(checked >= 40, `しらべた 補助 ${checked}`);
+  assert.ok(checked >= 40, `調べた 補助 ${checked}`);
   // 基本職の 例: バイキルトは 1.3倍、スクルト・ピオリムは 1.15倍
   assert.equal(ABILITIES.baikiruto.effect.mult, 1.3);
   assert.equal(ABILITIES.sukuruto.effect.mult, 1.15);
@@ -216,7 +216,7 @@ test('新しい こうか: じわじわ回復・強さを 消す・いくつか�
   b.queue = [];
   const act = () => { b.enqueue(mate, { type: 'defend' }); b.executeNext(); };
   act();
-  assert.ok(mate.hp > hp0, `行動の はじめに 回復した ${hp0} → ${mate.hp}`);
+  assert.ok(mate.hp > hp0, `行動の 初めに 回復した ${hp0} → ${mate.hp}`);
   act();
   act();
   assert.equal(mate.regen, null, '3回で 消える');
@@ -284,7 +284,7 @@ test('新しい こうか: マダンテ・ミナデイン・回復魔力の 光�
   assert.ok(guarded > base, `守りを 上げると ${base} → ${guarded}`);
 });
 
-test('オートの 仲間: いくつかの こうかの 技も わかる。マダンテは オートで 使わない（テラデインは 使う）', () => {
+test('オートの 仲間: いくつかの こうかの 技も 分かる。マダンテは オートで 使わない（テラデインは 使う）', () => {
   assert.equal(prim(ABILITIES.ck_stamina).type, 'heal');
   assert.equal(prim(ABILITIES.daichi).type, 'phys');
   assert.ok(ABILITIES.dz_madante.noAuto && !ABILITIES.lt_minadein.noAuto);
@@ -302,7 +302,7 @@ test('オートの 仲間: いくつかの こうかの 技も わかる。マ�
   assert.ok(used >= 10, `ツッコミを 使った ${used}回`);
 });
 
-test('新しい 職業の 技は 全部 たたかいで 使える（ロトの勇者も）', () => {
+test('新しい 職業の 技は 全部 戦いで 使える（ロトの勇者も）', () => {
   let used = 0;
   for (const jid of NEW) {
     const prep = (c) => {
@@ -328,7 +328,7 @@ test('新しい 職業の 技は 全部 たたかいで 使える（ロトの勇
   assert.ok(used >= 60, `使った 技 ${used}`);
 });
 
-test('新しい 技も、まぼろしの 分身（第4章 Step 5）に 当たると 消える（行動ゲージを へらす 技・強さを 消す 技）', () => {
+test('新しい 技も、まぼろしの 分身（第4章 Step 5）に 当たると 消える（行動ゲージを 減らす 技・強さを 消す 技）', () => {
   const { b, me } = setup('railman', ['zaid_minister', 'zaid_minister', 'zaid_minister'], { lucky: true });
   const clones = b.enemies.filter((e) => e.clone);
   const real = b.enemies.find((e) => e.shade);

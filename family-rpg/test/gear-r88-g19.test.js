@@ -208,7 +208,7 @@ test('G19: 空の神の雲の衣 … 使うと 空が 晴れる（味方の 天�
   for (const a of b.allies) assert.ok(!a.buffs?.atk && !a.buffs?.mag, '強化は ない');
 });
 
-test('G19: 変装のマスク … 使うと、次に 受ける 1回の 物理の 攻撃を かならず かわす（2回めからは ふつう）', () => {
+test('G19: 変装のマスク … 使うと、次に 受ける 1回の 物理の 攻撃を 必ず かわす（2回めからは 普通）', () => {
   const c = hero('spy');
   c.equip.head = 'r88_sf_mask';
   const b = fight([c, hero('warrior')]);
@@ -266,7 +266,7 @@ test('G19: とびら 2まいと ライバル（SPY×FAMILY 5人・オリジナ�
     assert.equal(rivalTier(list[list.length - 1].lv), 100);
     for (const rv of list) {
       assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-      assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+      assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
       assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
       assert.ok(ABILITIES[sigId(rv.id)], rv.id);
       for (const id of rv.reward) assert.equal(ITEMS[id].work, rv.work, id);
@@ -280,7 +280,7 @@ test('G19: とびら 2まいと ライバル（SPY×FAMILY 5人・オリジナ�
 });
 
 // ───────────── ガチャ・試練の ごほうび ─────────────
-test('G19: ガチャガチャ（2作品が ならぶ。ライバル・伝説・試練の ごほうびは 出ない。星は 出る）', () => {
+test('G19: ガチャガチャ（2作品が 並ぶ。ライバル・伝説・試練の ごほうびは 出ない。星は 出る）', () => {
   assert.ok(gachaWorks().includes('spyfamily') && gachaWorks().includes('original'));
   const ps = gachaPool('spyfamily'), po = gachaPool('original');
   assert.equal(ps.all.length, 11);
@@ -299,7 +299,7 @@ test('G19: ガチャガチャ（2作品が ならぶ。ライバル・伝説・�
   for (const id of ['r88_sf_order', 'r88_sf_hairpin', 'r88_or_houtai']) assert.ok(ps.all.includes(id) || po.all.includes(id), id);
 });
 
-test('G19: 試練の ごほうび（ダ天使 → われた天使の輪・剣神 → 十字のかぶと・天候をあやつる者と 天候の神 → てるてるぼうず）', () => {
+test('G19: 試練の ごほうび（ダ天使 → われた天使の輪・剣神 → 十字のかぶと・天候を操る者と 天候の神 → てるてるぼうず）', () => {
   assert.equal(trialGiftOf('datenshi'), 'r88_or_wa');
   assert.equal(trialGiftOf('kenshin'), 'r88_or_kabuto');
   assert.equal(trialGiftOf('tenkou_tsukai'), 'r88_or_teru');
@@ -330,5 +330,5 @@ test('G19: セーブと 引っ越しコード（ライバル・品）', () => {
   assert.deepEqual(back.rivals, { sf_thorn: 1, or_kenshin: 1 });
   assert.equal(back.equip.head, 'r88_sf_mask');
   for (const id of ['r88_sf_stiletto', 'r88_or_white', 'r88_or_black', STELLA]) assert.equal(itemCount(back, id), 1, id);
-  assert.ok(splitCode(code).length <= 1, 'ふつうの セーブは 1通');
+  assert.ok(splitCode(code).length <= 1, '普通の セーブは 1通');
 });

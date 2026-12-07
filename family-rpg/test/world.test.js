@@ -111,7 +111,7 @@ test('ひとりで じょしょう〜1しょうの ボスまで とおして あ
   assert.ok(bot.flag('c1_clear'), '1しょう クリア！');
 });
 
-test('家族 二人で パーティーを くんで いっしょに たたかえる', { timeout: 60000 }, async () => {
+test('家族 二人で パーティーを くんで 一緒に 戦える', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(7), checkPassword: (pw) => pw === 'ほし', rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const kid = new Bot(world, 'ユイ');
@@ -161,7 +161,7 @@ test('家族 二人で パーティーを くんで いっしょに たたかえ
   assert.ok(papa.msgs.some((m) => m.t === 'chat' && m.text === 'パパ ありがとう！'));
 });
 
-test('サポートなかま: 家族の キャラを つれていくと おれいが とどく', { timeout: 60000 }, async () => {
+test('サポートなかま: 家族の キャラを つれていくと おれいが 届く', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9), rateLimit: false });
   const a = new Bot(world, 'ママ');
   await a.login();

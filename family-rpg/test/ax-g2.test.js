@@ -31,7 +31,7 @@ test('第48回 G2: 表と え が そろう（59技・59 anim）', () => {
   for (const v of Object.values(AX_SKILLS_G2)) assert.ok((typeof v === 'string' ? v : v.anim) in AX_TIME_G2);
 });
 
-test('第48回 G2: らせん丸は 発射から 命中まで 玉が 敵の 方へ 動く（敵が 味方に つかっても）', () => {
+test('第48回 G2: らせん丸は 発射から 命中まで 玉が 敵の 方へ 動く（敵が 味方に 使っても）', () => {
   for (const [pts, o] of [[ONE, {}], [ALLY1, { fromAlly: false }]]) {
     const { of, T } = collect('ax_rasengan', pts, { ability: 'konoha_sig', ...o });
     const ball = of('g2Spiral')[0];
@@ -39,7 +39,7 @@ test('第48回 G2: らせん丸は 発射から 命中まで 玉が 敵の 方�
     const t = pts[0];
     const d0 = Math.hypot(kf(ball.keys, 0)[0] - t.x, kf(ball.keys, 0)[1] - t.y);
     const dh = Math.hypot(kf(ball.keys, T.release)[0] - t.x, kf(ball.keys, T.release)[1] - t.y);
-    assert.ok(d0 > 40, `はじめは 手元（${d0}）`);
+    assert.ok(d0 > 40, `初めは 手元（${d0}）`);
     assert.ok(dh < 2, `あたる ときは 的（${dh}）`);
     // あたってから うずが 大きく えぐる
     assert.ok(kf(ball.keys, T.release + 300)[2] > kf(ball.keys, T.release)[2] * 1.8);
@@ -86,7 +86,7 @@ test('第48回 G2: 赤い 電車の 車両の かず 4 < 8 < 12（なかまが �
   assert.ok(collect('ax_kaitoku_oikoshi').of('g2Train').some((p) => p.body && p.body !== '#d8102a'));
 });
 
-test('第48回 G2: ゴムの パンチは のびる うで（ギア3は 画面の 3分の1・太陽のパンチは 白い 炎）', () => {
+test('第48回 G2: ゴムの パンチは 伸びる 腕（ギア3は 画面の 3分の1・太陽のパンチは 白い 炎）', () => {
   const widest = (anim, pts = ONE) => Math.max(...collect(anim, pts).of('g2Arm').flatMap((p) => p.keys.map((k) => k[3])));
   const pistol = collect('ax_gomu_pistol').of('g2Arm');
   // のびて ちぢむ（先が 的まで とどいて、さいごは ねもとに もどる）
@@ -102,7 +102,7 @@ test('第48回 G2: ゴムの パンチは のびる うで（ギア3は 画面�
   assert.ok(collect('ax_gomu_gatling', THREE).of('g2Arm').length >= 30, 'ガトリングは 無数の こぶし');
 });
 
-test('第48回 G2: ギア2・4・5 は ルフィの すがた（5は 白い 雲と「ハハハ」）', () => {
+test('第48回 G2: ギア2・4・5 は ルフィの 姿（5は 白い 雲と「ハハハ」）', () => {
   const gear = (anim) => collect(anim, ALLY1).of('g2Luffy')[0]?.gear;
   assert.equal(gear('ax_gear2'), 2);
   assert.equal(gear('ax_gear4'), 4);
@@ -115,7 +115,7 @@ test('第48回 G2: ギア2・4・5 は ルフィの すがた（5は 白い 雲�
   assert.equal(collect('ax_kaihou_senshi', THREE).of('g2Nika').length, 1);
 });
 
-test('第48回 G2: ホームランは バットで 打って 球が とぶ・サヨナラは 花火 3発', () => {
+test('第48回 G2: ホームランは バットで 打って 球が 飛ぶ・サヨナラは 花火 3発', () => {
   const s = collect('ax_ougon_sayonara', THREE, { ability: 'hall_of_fame_sig' });
   assert.ok(s.of('g2Bat').some((p) => p.gold), '金の バット');
   assert.ok(s.of('g2Firework').length >= 3);
@@ -133,7 +133,7 @@ test('第48回 G2: 画面の 字は 線の 字（ハ・K・5・0・!・Z・オ�
   }
 });
 
-test('第48回 G2: 敵が まねて 味方 4人に つかっても こわれない（らせん丸・ギア3・赤い快特・サヨナラ）', () => {
+test('第48回 G2: 敵が まねて 味方 4人に 使っても こわれない（らせん丸・ギア3・赤い快特・サヨナラ）', () => {
   for (const anim of ['ax_rasengan', 'ax_gear3_gigant', 'ax_akai_kaitoku', 'ax_ougon_sayonara', 'ax_bijuudama', 'ax_tajuu_kagebunshin']) {
     const r = playAx(anim, ALLY4, { fromAlly: false, toParty: true, n: 4 });
     assert.deepEqual(r.errors, [], anim);

@@ -88,7 +88,7 @@ test('第48回 G1: 元気玉は 玉の 半径が 50 以上・破壊玉は オレ
   assert.ok(kinds(seen('ax_kienzan'), 'g1Disc').length === 1, '気円斬は 円盤');
 });
 
-test('第48回 G1: 伝説の 技は はなつ あいだ くらく・はいけい つき', () => {
+test('第48回 G1: 伝説の 技は 放つ 間 くらく・はいけい つき', () => {
   for (const [a, e] of Object.entries(AX_TIME_G1)) {
     if (e.tier !== 'legend') continue;
     const parts = seen(a, e.party ? ALLY1 : ONE);

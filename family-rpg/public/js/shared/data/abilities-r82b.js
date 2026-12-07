@@ -32,7 +32,7 @@ export const R82B_ABILITIES = {
   kk_kazaguruma: {
     name: '風車', kana: 'かざぐるま', kind: 'skill', job: 'samurai_kid', mp: 5, target: 'group',
     effect: { type: 'phys', mult: 0.9, yb: 'tama' },
-    desc: '刀をもったまま、くるくる回って、同じ種類の敵をまとめて切る。刀に玉があれば、その玉の属性になる。', cast: '{a}は、くるくる回った！風車！', anim: 'r82b_whirl',
+    desc: '刀を持ったまま、くるくる回って、同じ種類の敵をまとめて切る。刀に玉があれば、その玉の属性になる。', cast: '{a}は、くるくる回った！風車！', anim: 'r82b_whirl',
   },
   kk_mushaburui: {
     name: 'むしゃぶるい', kana: 'むしゃぶるい', kind: 'skill', job: 'samurai_kid', mp: 4, target: 'self', role: 'sup',
@@ -47,7 +47,7 @@ export const R82B_ABILITIES = {
   samurai_kid_sig: {
     name: '天下一の素ぶり', kana: 'てんかいちのすぶり', kind: 'skill', job: 'samurai_kid', mp: 7, target: 'enemy',
     effect: { type: 'phys', mult: 0.85, hits: 3, yb: 'tama' },
-    desc: '毎日1000回の素ぶりでみがいた太刀筋で、敵1体を3回切る。刀に玉があれば、その玉の属性になる。', cast: '{a}「天下一のサムライの、素ぶりを見ろ！」', anim: 'samurai_kid_sig',
+    desc: '毎日1000回の素ぶりで磨いた太刀筋で、敵1体を3回切る。刀に玉があれば、その玉の属性になる。', cast: '{a}「天下一のサムライの、素ぶりを見ろ！」', anim: 'samurai_kid_sig',
   },
 
   // ───────────── 雷神けんの剣士（上級職。サムライ小ぞうを きわめる。雷の玉だけ） ─────────────
@@ -69,24 +69,24 @@ export const R82B_ABILITIES = {
   rj_shibire: {
     name: 'しびれ斬り', kana: 'しびれぎり', kind: 'skill', job: 'raijin_sword', mp: 7, target: 'enemy',
     effect: { type: 'phys', mult: 1.6, element: 'bolt', yb: 'fix', status: { status: 'paralyze', chance: 0.3, turns: [1, 2] } },
-    desc: 'びりびりする刀で、敵1体を切る。雷のダメージ。ときどき、敵の体がしびれて動けなくなる。', cast: '{a}のしびれ斬り！びりびりっ！', anim: 'r82b_bolt',
+    desc: 'びりびりする刀で、敵1体を切る。雷のダメージ。時々、敵の体がしびれて動けなくなる。', cast: '{a}のしびれ斬り！びりびりっ！', anim: 'r82b_bolt',
   },
   rj_mamori: {
     name: '雷神の守り', kana: 'らいじんのまもり', kind: 'skill', job: 'raijin_sword', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.3, dur: 30 }, { type: 'raiGuard', left: 4 }] },
-    desc: '雷神剣をかまえて、雷の力で身を守る。自分の守備力が上がり、しばらくのあいだ、雷の攻撃を受けるとHPが回復する。', cast: '{a}は、雷神剣をかまえた！', anim: 'guard',
+    desc: '雷神剣を構えて、雷の力で身を守る。自分の守備力が上がり、しばらくの間、雷の攻撃を受けるとHPが回復する。', cast: '{a}は、雷神剣を構えた！', anim: 'guard',
   },
   raijin_sword_sig: {
-    name: 'かみなり斬り', kana: 'かみなりぎり', kind: 'skill', job: 'raijin_sword', mp: 14, target: 'enemy',
+    name: '雷斬り', kana: 'かみなりぎり', kind: 'skill', job: 'raijin_sword', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.2, element: 'bolt', critBonus: 0.05, yb: 'fix' },
-    desc: '空のかみなりを刀に集めて、敵1体に打ち下ろす。雷の大ダメージ。雷の天気だと、もっと強い。', cast: '{a}「落ちろ、かみなり！」かみなり斬り！', anim: 'raijin_sword_sig',
+    desc: '空の雷を刀に集めて、敵1体に打ち下ろす。雷の大ダメージ。雷の天気だと、もっと強い。', cast: '{a}「落ちろ、雷！」雷斬り！', anim: 'raijin_sword_sig',
   },
 
   // ───────────── ヤイバ（超級職。雷神けんの剣士を きわめる。雷・火・水・氷の玉） ─────────────
   yb_tamagae: {
     name: '玉がえ', kana: 'たまがえ', kind: 'skill', job: 'yaiba', mp: 2, target: 'self', role: 'sup',
     effect: { type: 'tamagae' },
-    desc: '刀にはめる玉を選んで、はめかえる。この系統の剣の技が、その玉の属性になる。すばやいので、すぐに次の番が来る。', cast: '{a}「玉がえ！」', anim: 'r82b_tamagae',
+    desc: '刀にはめる玉を選んで、はめかえる。この系統の剣の技が、その玉の属性になる。素早いので、すぐに次の番が来る。', cast: '{a}「玉がえ！」', anim: 'r82b_tamagae',
   },
   yb_zokusei: {
     name: '属性斬り', kana: 'ぞくせいぎり', kind: 'skill', job: 'yaiba', mp: 6, target: 'enemy',
@@ -101,29 +101,29 @@ export const R82B_ABILITIES = {
   yb_juji: {
     name: '十字斬り', kana: 'じゅうじぎり', kind: 'skill', job: 'yaiba', mp: 9, target: 'enemy',
     effect: { type: 'phys', mult: 1.25, hits: 2, critBonus: 0.15, yb: 'tama' },
-    desc: 'たてと横に、すばやく十字に切る。敵1体に2回。会心が出やすい。今の玉の属性になる。', cast: '{a}の十字斬り！', anim: 'r82b_cross',
+    desc: 'たてと横に、素早く十字に切る。敵1体に2回。会心が出やすい。今の玉の属性になる。', cast: '{a}の十字斬り！', anim: 'r82b_cross',
   },
   yb_kaminarigumo: {
-    name: 'かみなり雲よ来い', kana: 'かみなりぐもよこい', kind: 'skill', job: 'yaiba', mp: 10, target: 'self', role: 'sup',
+    name: '雷雲よ来い', kana: 'かみなりぐもよこい', kind: 'skill', job: 'yaiba', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'weather', kind: 'thunder', turns: 12 },
-    desc: '刀を空に突き上げて、かみなり雲をよぶ。天気が雷になって、味方の雷と風の力が強くなる。', cast: '{a}は、刀を空に突き上げた！「かみなり雲よ、来い！」', anim: 'r82b_cloud',
+    desc: '刀を空に突き上げて、雷雲をよぶ。天気が雷になって、味方の雷と風の力が強くなる。', cast: '{a}は、刀を空に突き上げた！「雷雲よ、来い！」', anim: 'r82b_cloud',
   },
   yaiba_sig: {
     name: '四つ玉斬り', kana: 'よつだまぎり', kind: 'skill', job: 'yaiba', mp: 26, target: 'enemy',
     effect: { type: 'phys', mult: 0.85, hits: 4, yb: 'strike', balls: ['bolt', 'fire', 'water', 'ice'], weakBonus: 1.2 },
-    desc: '雷・火・水・氷の玉を、つぎつぎにはめかえて、敵1体を4回切る。弱点の玉で切ると、もっと大きなダメージ。', cast: '{a}「4つの玉の力を見ろ！」四つ玉斬り！', anim: 'yaiba_sig',
+    desc: '雷・火・水・氷の玉を、次々にはめかえて、敵1体を4回切る。弱点の玉で切ると、もっと大きなダメージ。', cast: '{a}「4つの玉の力を見ろ！」四つ玉斬り！', anim: 'yaiba_sig',
   },
 
   // ───────────── 竜神けんのサムライ（伝説。ヤイバ ＋ ほかの 超級職 1つ。＋風・金・竜神の玉） ─────────────
   ry_tachi: {
     name: '竜神の太刀', kana: 'りゅうじんのたち', kind: 'skill', job: 'ryujin_samurai', mp: 12, target: 'enemy',
     effect: { type: 'phys', mult: 3.3, element: 'light', yb: 'fix' },
-    desc: '竜神けんにやどる、竜神の光で切る。敵1体に光の大ダメージ。', cast: '{a}の竜神の太刀！', anim: 'r82b_slash',
+    desc: '竜神けんに宿る、竜神の光で切る。敵1体に光の大ダメージ。', cast: '{a}の竜神の太刀！', anim: 'r82b_slash',
   },
   ry_kyodai: {
     name: '金色の玉・巨大化', kana: 'こんじきのたまきょだいか', kind: 'skill', job: 'ryujin_samurai', mp: 16, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def'], mult: 1.3, dur: 40 }, { type: 'kyodai', left: 4 }] },
-    desc: '金色の玉の力で、体がぐんぐん大きくなる。自分の攻撃力と守備力が上がり、しばらくのあいだ、この系統の剣の技が敵全体にとどく。', cast: '{a}は、金色の玉をはめた！体がぐんぐん大きくなる！', anim: 'r82b_kyodai',
+    desc: '金色の玉の力で、体がぐんぐん大きくなる。自分の攻撃力と守備力が上がり、しばらくの間、この系統の剣の技が敵全体に届く。', cast: '{a}は、金色の玉をはめた！体がぐんぐん大きくなる！', anim: 'r82b_kyodai',
   },
   ry_tatsumaki: {
     name: '風の玉・たつまき斬り', kana: 'かぜのたまたつまきぎり', kind: 'skill', job: 'ryujin_samurai', mp: 18, target: 'enemies',
@@ -133,7 +133,7 @@ export const R82B_ABILITIES = {
   ry_tamashii: {
     name: 'サムライだましい', kana: 'さむらいだましい', kind: 'skill', job: 'ryujin_samurai', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'agi'], mult: 1.3, dur: 40 }, { type: 'heal', base: [70, 90], thr: 40 }] },
-    desc: '「サムライは、あきらめない！」心をもやして立ち上がる。自分の攻撃力と素早さが上がり、HPも少し回復する。', cast: '{a}「サムライは、ぜったいにあきらめない！」', anim: 'charge',
+    desc: '「サムライは、あきらめない！」心を燃やして立ち上がる。自分の攻撃力と素早さが上がり、HPも少し回復する。', cast: '{a}「サムライは、ぜったいにあきらめない！」', anim: 'charge',
   },
   ry_ikari: {
     name: '雷神のいかり', kana: 'らいじんのいかり', kind: 'skill', job: 'ryujin_samurai', mp: 22, target: 'enemies',
@@ -143,6 +143,6 @@ export const R82B_ABILITIES = {
   ryujin_samurai_sig: {
     name: '竜神けん・七つ玉', kana: 'りゅうじんけんななつだま', kind: 'skill', job: 'ryujin_samurai', mp: 38, target: 'enemy',
     effect: { type: 'phys', mult: 0.62, hits: 7, yb: 'strike', balls: ['bolt', 'fire', 'water', 'ice', 'wind', 'blast', 'light'], weakBonus: 1.25 },
-    desc: '7つの玉の力をすべて竜神けんにこめて、敵1体を7回切る。弱点のある敵なら、どれかの玉がかならず弱点に当たる。弱点の玉で切ると、もっと大きなダメージ。', cast: '{a}「7つの玉よ、力をかせ！」竜神けん・七つ玉！', anim: 'ryujin_samurai_sig',
+    desc: '7つの玉の力を全て竜神けんにこめて、敵1体を7回切る。弱点のある敵なら、どれかの玉が必ず弱点に当たる。弱点の玉で切ると、もっと大きなダメージ。', cast: '{a}「7つの玉よ、力をかせ！」竜神けん・七つ玉！', anim: 'ryujin_samurai_sig',
   },
 };

@@ -61,7 +61,7 @@ test('段: 宝の地図の クリア数で 0〜4（0〜2・3〜5・6〜9・10〜
   assert.equal(tmClearCount({ tmClears: 'abc', flags: {} }), 0);
 });
 
-test('クリア数: むかしの セーブは のこっている きろく（tmc_ フラグ・クリアした 地図）から 1回だけ 数える', () => {
+test('クリア数: 昔の セーブは 残っている きろく（tmc_ フラグ・クリアした 地図）から 1回だけ 数える', () => {
   const c = {
     flags: { tmc_abc: true, tmc_def: true, tmf_zzz: true, c1_clear: true },
     treasureMaps: [{ seed: 123456, cleared: true }, { seed: parseInt('abc', 36), cleared: true }, { seed: 99, cleared: false }],
@@ -90,7 +90,7 @@ test('クリア数: むかしの セーブは のこっている きろく（tmc
   assert.equal(mergeChars(b0, { ...b0, tmClears: 4 }, { ...b0, tmClears: 4 }).tmClears, 4);
 });
 
-test('クリア数: 宝の洞窟の 主を たおすと 1つ ふえる（地図を 持っている 人）', { timeout: 120000 }, async () => {
+test('クリア数: 宝の洞窟の 主を 倒すと 1つ 増える（地図を 持っている 人）', { timeout: 120000 }, async () => {
   const { grantTreasureMap } = await import('../public/js/shared/world/treasure.js');
   const { caveInfo, floorMapId, foundFlag } = await import('../public/js/shared/data/treasure.js');
   const { gainExp, expForLevel } = await import('../public/js/shared/stats.js');
@@ -119,10 +119,10 @@ test('クリア数: 宝の洞窟の 主を たおすと 1つ ふえる（地図�
 });
 
 // ───────────── 景品 ─────────────
-test('景品: 段ごとに ふえる（めずらしい 種・★3〜★5）。たなに「あと〇こ」', async () => {
+test('景品: 段ごとに 増える（めずらしい 種・★3〜★5）。たなに「あと〇こ」', async () => {
   const counts = [0, 1, 2, 3, 4].map((t) => prizesFor({}, t).length);
   for (let i = 1; i < counts.length; i++) assert.ok(counts[i] > counts[i - 1], `段${i}: ${counts}`);
-  assert.equal(prizesFor({}).length, counts[0], '段を わたさないと 段0');
+  assert.equal(prizesFor({}).length, counts[0], '段を 渡さないと 段0');
   for (const p of PRIZES.filter((x) => x.tier)) {
     const it = ITEMS[p.id];
     assert.ok(it && ITEM_KANA[p.id], p.id);
@@ -153,7 +153,7 @@ test('景品: 段ごとに ふえる（めずらしい 種・★3〜★5）。�
 });
 
 // ───────────── ルーレット ─────────────
-test('ルーレット: 0〜36・赤18・黒18・円盤の ならび', () => {
+test('ルーレット: 0〜36・赤18・黒18・円盤の 並び', () => {
   assert.equal(ROULETTE_N, 37);
   assert.equal(new Set(WHEEL).size, 37);
   assert.deepEqual([...WHEEL].sort((a, b) => a - b), [...Array(37).keys()]);
@@ -196,10 +196,10 @@ test('ルーレット: 倍率（数字36倍・赤黒など2倍・12ずつ3倍）
     [{ k: 'red', c: ROULETTE_MAX_TOTAL }, { k: 'black', c: 1 }]]) assert.equal(normBets(bad), null, JSON.stringify(bad));
 });
 
-test('ルーレット: 玉の 止まる 数は サーバーの 乱数。コインの 計算・かたよりが ない', async () => {
+test('ルーレット: 玉の 止まる 数は サーバーの 乱数。コインの 計算・か頼りが ない', async () => {
   const { c, open, act } = await at('casino', 'roulette', 77);
   c.coins = 50000;
-  assert.equal(act({ action: 'roulette', bets: [{ k: 'red', c: 1 }] }).ok, false, 'まどを 開かないと 回せない');
+  assert.equal(act({ action: 'roulette', bets: [{ k: 'red', c: 1 }] }).ok, false, '窓を 開かないと 回せない');
   const ui = open('roulette');
   assert.deepEqual(ui.chips, [1, 10, 100, 1000]);
   const seen = new Array(37).fill(0);
@@ -223,7 +223,7 @@ test('ルーレット: 玉の 止まる 数は サーバーの 乱数。コイ�
 });
 
 // ───────────── すごろくの 盤 ─────────────
-test('すごろく: 5つの 盤（段0〜4）。上の 段ほど 大きく、しかけが ふえる', () => {
+test('すごろく: 5つの 盤（段0〜4）。上の 段ほど 大きく、しかけが 増える', () => {
   assert.equal(BOARDS.length, 5);
   BOARDS.forEach((b, i) => assert.equal(b.tier, i));
   assert.equal(BOARDS[0].sq.length, 20, '段0は 20マス');
@@ -321,7 +321,7 @@ test('すごろく: どの 盤も スタートから ゴールまで 行ける�
         const outs = [...s.next, ...(['warp', 'dragon', 'hole', 'ladder'].includes(s.t) ? [].concat(s.to) : [])];
         for (const n of outs) if (!seen2.has(n)) { seen2.add(n); q2.push(n); }
       }
-      assert.ok(!seen2.has(b.goalAt), `${b.id}: ボス ${k.key} を とばせる`);
+      assert.ok(!seen2.has(b.goalAt), `${b.id}: ボス ${k.key} を 飛ばせる`);
     }
     // 道具・宝箱・お店の 品は ある 品・戦いの 魔物は いる 魔物
     for (const [id] of [...b.items, ...(b.chest || []), ...(b.shop || [])]) assert.ok(ITEMS[id], `${b.id} ${id}`);
@@ -338,7 +338,7 @@ test('すごろく: どの 盤も スタートから ゴールまで 行ける�
 test('すごろく券: コイン100枚・小さなメダル1まいで2まい。まちがった 数・足りない は だめ', async () => {
   const { c, open, act } = await at('sugoroku_hall', 'sugoroku');
   c.coins = 1000;
-  assert.equal(act({ action: 'sgBuy', pay: 'coins', n: 1 }).ok, false, 'まどを 開かないと 買えない');
+  assert.equal(act({ action: 'sgBuy', pay: 'coins', n: 1 }).ok, false, '窓を 開かないと 買えない');
   const ui = open();
   assert.equal(ui.mode, 'sugoroku');
   assert.equal(ui.ticketCoins, TICKET_COINS);
@@ -365,7 +365,7 @@ test('すごろく券: コイン100枚・小さなメダル1まいで2まい。�
   assert.equal(c.coins, 700, 'メダルで 買っても コインは そのまま');
 });
 
-test('すごろく: 段より 上の 盤は あそべない。券を 使って スタート。さいころは サーバーが ふる', async () => {
+test('すごろく: 段より 上の 盤は 遊べない。券を 使って スタート。さいころは サーバーが ふる', async () => {
   const { c, open, act } = await at('sugoroku_hall', 'sugoroku', 9);
   addItem(c, TICKET_ITEM, 10);
   c.tmClears = 0;
@@ -489,7 +489,7 @@ test('すごろく: マスの できごと（ゴールド・道具・宿屋・�
   assert.equal(c.sugoroku.run, null);
 });
 
-test('すごろく: どの 盤も、でたらめに 遊んでも かならず おわる（ずっと 動きつづけない）', async () => {
+test('すごろく: どの 盤も、でたらめに 遊んでも 必ず 終わる（ずっと 動きつづけない）', async () => {
   const { c, open, act, world } = await at('sugoroku_hall', 'sugoroku', 4242);
   c.tmClears = 15;
   c.gold = 100000;
@@ -520,7 +520,7 @@ test('すごろく: どの 盤も、でたらめに 遊んでも かならず �
         assert.equal(r.ok, true, `${b.id}: ${p?.kind} ${r.text}`);
         assert.ok(r.ops.length < 60, `${b.id}: できごとが 多すぎる ${r.ops.length}`);
       }
-      assert.equal(runOf(c), null, `${b.id}: おわらない`);
+      assert.equal(runOf(c), null, `${b.id}: 終わらない`);
       const last = c.sugoroku.last;
       reasons[last.reason] = (reasons[last.reason] || 0) + 1;
     }
@@ -529,7 +529,7 @@ test('すごろく: どの 盤も、でたらめに 遊んでも かならず �
   assert.ok(reasons.rolls > 5, `さいころが なくなる ことも ある ${JSON.stringify(reasons)}`);
 });
 
-test('すごろく: 戦いの マスは 本当の 戦い。勝つと 盤に もどる（様子は そのまま）。負けると おわり（お金は へらない）', { timeout: 120000 }, async () => {
+test('すごろく: 戦いの マスは 本当の 戦い。勝つと 盤に もどる（様子は そのまま）。負けると 終わり（お金は へらない）', { timeout: 120000 }, async () => {
   const { world, bot, c } = await player(57);
   gainExp(c, expForLevel(50) - c.exp);
   c.hp = 9999;
@@ -544,7 +544,7 @@ test('すごろく: 戦いの マスは 本当の 戦い。勝つと 盤に も�
   // 受付に 話しかける → まど（だいほんの とちゅう）
   bot.send({ t: 'interact', kind: 'npc', id: 'sg_clerk' });
   const uiStep = () => bot.msgs.filter((m) => m.t === 'script').flatMap((m) => m.steps).filter((st) => st[0] === 'ui').pop();
-  assert.ok(uiStep(), 'まどが 開く');
+  assert.ok(uiStep(), '窓が 開く');
   assert.equal(uiStep()[2].mode, 'sugoroku');
   assert.equal(svc({ action: 'sgStart', board: 'b1' }).ok, true);
   const run = runOf(c);
@@ -566,7 +566,7 @@ test('すごろく: 戦いの マスは 本当の 戦い。勝つと 盤に も�
   assert.equal(svc({ action: 'sgFight' }).ok, true);
   for (let i = 0; i < 400 && !world.battles.size; i++) { bot.flushQueue(); await tickN(world, 1); }
   const ctx = [...world.battles.values()][0];
-  assert.ok(ctx, '戦いが はじまる');
+  assert.ok(ctx, '戦いが 始まる');
   assert.ok(String(ctx.opts.fixed).startsWith('sg_'));
   assert.equal(FIXED_ENCOUNTERS[ctx.opts.fixed].loseOk, true);
   for (const x of ctx.battle.enemies) { x.hp = 1; x.atk = 0; x.mag = 0; }
@@ -576,7 +576,7 @@ test('すごろく: 戦いの マスは 本当の 戦い。勝つと 盤に も�
     for (const x of ctx.battle.enemies) if (x.hp > 1) x.hp = 1;
     bot.flushQueue(); await tickN(world, 1);
   }
-  assert.equal(world.battles.size, 0, `戦いが おわる ${ctx.battle.over} ${ctx.battle.enemies.map((x) => x.species + x.hp)} ${JSON.stringify(ctx.battle.allies.map((a) => [a.name, a.hp, a.auto, a.controller, a.alive]))} ${bot.s.id}`);
+  assert.equal(world.battles.size, 0, `戦いが 終わる ${ctx.battle.over} ${ctx.battle.enemies.map((x) => x.species + x.hp)} ${JSON.stringify(ctx.battle.allies.map((a) => [a.name, a.hp, a.auto, a.controller, a.alive]))} ${bot.s.id}`);
   assert.equal(bot.battles.pop()?.outcome, 'win');
   // また まどが 開いて、盤の つづき
   for (let i = 0; i < 20; i++) { bot.flushQueue(); await tickN(world, 1); }
@@ -585,7 +585,7 @@ test('すごろく: 戦いの マスは 本当の 戦い。勝つと 盤に も�
   assert.ok(c.gold > gold, '勝った ごほうび');
   // つぎは 負ける
   const ui2 = bot.msgs.filter((m) => m.t === 'script').flatMap((m) => m.steps).filter((st) => st[0] === 'ui').length;
-  assert.ok(ui2 >= 2, 'まどが また 開いた');
+  assert.ok(ui2 >= 2, '窓が また 開いた');
   // （ボットは まどを すぐ とじるので、だいほんを もう一度）
   bot.s.busy = null;
   await bot.settle();
@@ -609,7 +609,7 @@ test('すごろく: 戦いの マスは 本当の 戦い。勝つと 盤に も�
   for (let i = 0; i < 4000 && world.battles.size; i++) { bot.flushQueue(); await tickN(world, 1); }
   assert.equal(bot.battles.pop().outcome, 'lose');
   await bot.settle();
-  assert.equal(runOf(c), null, '負けると すごろくは おわり');
+  assert.equal(runOf(c), null, '負けると すごろくは 終わり');
   assert.equal(c.sugoroku.last.reason, 'lose');
   assert.equal(c.gold, goldBefore, 'お金は へらない');
   assert.ok(c.hp > 0, 'その場で 元気に');
@@ -638,7 +638,7 @@ test('すごろく: ねむって・つなぎなおしても つづきから（�
   bot2.send({ t: 'play', id: c.id });
   await bot2.settle();
   const c2 = world.data.characters[c.id];
-  assert.deepEqual(JSON.parse(JSON.stringify(runOf(c2))), snap, 'つづきから');
+  assert.deepEqual(JSON.parse(JSON.stringify(runOf(c2))), snap, '続きから');
   world.placeSession(bot2.s, 'sugoroku_hall', 7.5, 3.5, 'up', true);
   bot2.s.busy = 'script';
   const ui = openService(world, bot2.s, 'casino', 'sugoroku');

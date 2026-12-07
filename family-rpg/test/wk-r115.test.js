@@ -48,7 +48,7 @@ function attackUntilHit(b, a, e, cmd = {}) {
   throw new Error('当たらない');
 }
 
-test('戦うの しるし: 武器の 属性 × 種族に 強い 倍（相手で かわらない 倍は 入れない）', () => {
+test('戦うの しるし: 武器の 属性 × 種族に 強い 倍（相手で 変わらない 倍は 入れない）', () => {
   const rock = { resist: MONSTERS.rockman.resist, race: MONSTERS.rockman.race };
   assert.equal(attackMult(undefined, rock), 1, '属性も キラーも ない');
   assert.equal(attackMark(undefined, rock), null);
@@ -65,10 +65,10 @@ test('戦うの しるし: 武器の 属性 × 種族に 強い 倍（相手で 
   assert.equal(attackMult(undefined, null), null);
 });
 
-test('戦うの しるし: 味方の 武器の 属性と キラー（atkWkOf）が 画面に とどく（pub の atkWk）', () => {
+test('戦うの しるし: 味方の 武器の 属性と キラー（atkWkOf）が 画面に 届く（pub の atkWk）', () => {
   const b = battle(['rockman']);
   const a = b.allies[0];
-  assert.equal(atkWkOf(a), undefined, 'ふつうの 武器');
+  assert.equal(atkWkOf(a), undefined, '普通の 武器');
   assert.equal(pub(a).atkWk, undefined);
   a.gearFx = [FIRE, { kind: 'el_blast', el: 'blast', v: 5, mult: 1.1 }, SLAY_DEMON];
   // 属性は いちばん 強い 物（attackMods と 同じ）
@@ -82,15 +82,15 @@ test('戦うの しるし: 味方の 武器の 属性と キラー（atkWkOf）�
   assert.equal(pub(b.enemies[0]).atkWk, undefined);
 });
 
-test('戦うの きろく: 当てた 種類 みんな（倍が ふつうでも。武器を かえると しるしが かわる ため）・はじめての 時だけ 知らせる', () => {
+test('戦うの きろく: 当てた 種類 みんな（倍が 普通でも。武器を かえると しるしが 変わる ため）・初めての 時だけ 知らせる', () => {
   const b = battle(['rockman']);
   const a = b.allies[0];
   const e = b.enemies[0];
   let ev = attackUntilHit(b, a, e);
   assert.equal(ev.wk, ATK_KEY);
   const hit = ev.results.find((r) => r.id === e.id && r.dmg > 0);
-  assert.equal(hit.wk, 1, 'はじめて 当てた');
-  assert.ok(a.wkHit.has(wkToken('rockman', ATK_KEY)), 'ふつうの 武器（倍 1.0）でも きろく');
+  assert.equal(hit.wk, 1, '初めて 当てた');
+  assert.ok(a.wkHit.has(wkToken('rockman', ATK_KEY)), '普通の 武器（倍 1.0）でも きろく');
   ev = attackUntilHit(b, a, e);
   assert.ok(!ev.results.some((r) => r.wk), '2回めからは 知らせない');
   assert.equal(a.wkHit.size, 1);
@@ -128,7 +128,7 @@ test('戦うの きろく: ムチ（グループ）でも 当てた 種類 み�
   assert.deepEqual(new Set(a.wkHit), new Set([wkToken('rockman', ATK_KEY), wkToken('goblin', ATK_KEY)]));
 });
 
-test('戦うの きろく: 戦いの あと キャラに のこる（勝った 時は たおした きろくも）', { timeout: 60000 }, async () => {
+test('戦うの きろく: 戦いの あと キャラに 残る（勝った 時は 倒した きろくも）', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(41), rateLimit: false });
   const bot = new Bot(world, 'アル');
   await bot.login();
@@ -181,11 +181,11 @@ test('画面: しるしを 出す 技（敵に 当たる 技・戦う）', () =>
   assert.equal(wkPreviewKey('gira'), 'gira', 'グループ');
   assert.equal(wkPreviewKey('io'), 'io', '敵全体');
   assert.equal(wkPreviewKey('hoimi'), null, '仲間に かける 技');
-  assert.equal(wkPreviewKey('spell'), null, 'いちばん 上の コマンドの ほかの 物');
+  assert.equal(wkPreviewKey('spell'), null, '一番 上の コマンドの ほかの 物');
   assert.equal(wkPreviewKey(undefined), null);
 });
 
-test('画面: 出す 条件（たおした ＋ 当てた）は 相手を えらぶ 時と 同じ。敵 ごと・戦うも', () => {
+test('画面: 出す 条件（倒した ＋ 当てた）は 相手を 選ぶ 時と 同じ。敵 ごと・戦うも', () => {
   const rock = { id: 'e1', species: 'rockman', alive: true };
   const gob = { id: 'e2', species: 'goblin', alive: true };
   const mera = wkToken('rockman', 'mera');
@@ -207,7 +207,7 @@ test('画面: 出す 条件（たおした ＋ 当てた）は 相手を えら�
   // 戦う: 武器の 属性で きまる（当てた きろくは 武器に よらない）
   const atk = wkToken('rockman', ATK_KEY) + wkToken('goblin', ATK_KEY);
   s = fakeScene({ kills: { rockman: 1, goblin: 1 }, wkHit: atk, enemies: [rock, gob] });
-  assert.equal(wkPreviewMarks(s, ATK_KEY).size, 0, 'ふつうの 武器は 何も 出ない');
+  assert.equal(wkPreviewMarks(s, ATK_KEY).size, 0, '普通の 武器は 何も 出ない');
   s = fakeScene({ kills: { rockman: 1, goblin: 1 }, wkHit: atk, atkWk: { el: 'blast', slay: { demon: 1.4 } }, enemies: [rock, gob] });
   assert.deepEqual([...wkPreviewMarks(s, ATK_KEY)], [['e1', 'weak'], ['e2', 'weak']]);
   s = fakeScene({ kills: { rockman: 1 }, wkHit: atk, atkWk: { el: 'fire' }, enemies: [rock, gob] });
@@ -227,7 +227,7 @@ test('画面: しるしの 札を 敵の 絵の すぐ 下に（札は その �
   const box = calls.find((c) => c[0] === 'fillRect');
   assert.equal(box[2], Math.round(m.y + m.h + 1.5), '絵の すぐ 下');
   assert.equal(box[4], WK_TAG_H);
-  assert.ok(box[1] + box[3] / 2 === Math.round(m.x + m.w / 2 - box[3] / 2) + box[3] / 2, 'まん中');
+  assert.ok(box[1] + box[3] / 2 === Math.round(m.x + m.w / 2 - box[3] / 2) + box[3] / 2, '真ん中');
   // スマホの たてで え の 下の はしに 出る 札（星の子の光 など）と かさなる 時は その 上（絵の まん中より 下）
   const blk = [{ x0: 0, x1: 130, y0: 128, y1: 140 }];
   assert.equal(wkTagTop(m, 20, 143, blk).py, 128 - WK_TAG_H - 1);
@@ -242,7 +242,7 @@ test('画面: しるしの 札を 敵の 絵の すぐ 下に（札は その �
   assert.match(src('js/client/battle-buffs.js'), /export function drawEnemyMarks\(x, m, c, bottom, \{ below = 0, rows: maxRows = 2 \} = \{\}\)/);
 });
 
-test('画面: カーソルを 合わせた 時だけ（技の 一覧・いちばん 上の 戦う）。相手を えらぶ 時は 名前の 下', () => {
+test('画面: カーソルを 合わせた 時だけ（技の 一覧・一番 上の 戦う）。相手を 選ぶ 時は 名前の 下', () => {
   const b = src('js/client/battle.js');
   // 技の 一覧: カーソルの 技（見出しは 消す）。はじめの カーソルも
   const menu = b.slice(b.indexOf('  abilityMenu('), b.indexOf('  lastTab('));

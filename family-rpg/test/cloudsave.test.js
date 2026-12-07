@@ -125,7 +125,7 @@ test('クラウドセーブ: ほかの 人の セーブは 見えない（1人�
   assert.ok([...db.store.keys()].every((k) => k.startsWith('data/users/u_papa/')));
 });
 
-test('クラウドセーブ: あとで セーブした ほうを つかう（どちらの 向きでも）', async () => {
+test('クラウドセーブ: 後で セーブした ほうを 使う（どちらの 向きでも）', async () => {
   const db = mockDb();
   const a = await device(db);
   const bot = await playNew(a, 'ソラ');
@@ -178,7 +178,7 @@ test('クラウドセーブ: 消した キャラは、ほかの ブラウザの 
   assert.equal(c.world.data.characters[id], undefined);
 });
 
-test('クラウドセーブ: 書く 回数を へらす（かわった ときだけ・間を あける・閉じる ときは すぐ）', async () => {
+test('クラウドセーブ: 書く 回数を 減らす（変わった ときだけ・間を 開ける・閉じる ときは すぐ）', async () => {
   const db = mockDb();
   const a = await device(db);
   const bot = await playNew(a, 'ソラ');
@@ -197,7 +197,7 @@ test('クラウドセーブ: 書く 回数を へらす（かわった ときだ
   s.x += 1; // 歩いた（セーブの とき いちが 書かれる）
   a.world.markDirty();
   a.world.saveNow();
-  assert.ok(a.cloud.dirty.get(`c-${id}`) >= t0 + MOVE_GAP - 1000, 'いちだけなら 1分 あける');
+  assert.ok(a.cloud.dirty.get(`c-${id}`) >= t0 + MOVE_GAP - 1000, 'いちだけなら 1分 開ける');
   c.gold += 10;
   a.world.markDirty();
   a.world.saveNow();
@@ -261,14 +261,14 @@ test('クラウドセーブ: 書けない ときも、このブラウザには �
   b.world.saveNow();
   for (let i = 0; i < 3; i++) await b.cloud.flush(true);
   assert.equal(b.status.state, 'error');
-  assert.ok(b.cloud.pendingCount() > 0, 'あとで もう いちど 書く');
+  assert.ok(b.cloud.pendingCount() > 0, '後で もう いちど 書く');
   down = false;
   await b.cloud.flush(true);
   assert.equal(b.status.state, 'on');
   assert.ok(flaky.store.has(`data/users/u_papa/c-${bot2.char.id}`));
 });
 
-test('クラウドセーブ: claude.ai の 外や、ことわられた ときは このブラウザだけ', async () => {
+test('クラウドセーブ: claude.ai の 外や、断られた ときは このブラウザだけ', async () => {
   assert.equal(await openCloud(undefined), null);
   assert.equal(await openCloud({ use: async () => null }), null);
   assert.equal(await openCloud(mockClaude(mockDb(), { perm: 'denied' })), null);

@@ -63,7 +63,7 @@ export const MONSTERS_C9C = {
     race: 'beast', size: 'm', flying: true, hit: 'bite', region: 6,
     resist: { light: 1.35, dark: 0.7, fire: 1.0, ice: 1.0, wind: 1.1, bolt: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.3 }, drops: { common: ['antidote', 14], rare: ['c7i_snow_boomerang', 80] },
     actions: [{ w: 3, id: 'm9c_bt_fang' }, { w: 2, id: 'm9c_bt_flip', cond: 'notRecent:m9c_bt_flip' }, { w: 1, id: 'm9c_bt_swoop' }, { w: 1, id: 'attack' }],
-    desc: 'ゆかにぶら下がる、さかさまのコウモリ。上と下が、ぜんぜん気にならない。光がよく効く。',
+    desc: 'ゆかにぶら下がる、逆さまのコウモリ。上と下が、全然気にならない。光がよく効く。',
   },
   // 砂時計ゴーレム: 体が 大きな 砂時計の 石の 人形。ときどき 自分を ひっくり返す
   c9c_golem: {
@@ -71,7 +71,7 @@ export const MONSTERS_C9C = {
     race: 'material', size: 'l', hit: 'smash', region: 6,
     resist: { ice: 1.35, blast: 1.3, fire: 0.7, wind: 0.9, bolt: 0.9, light: 1.0, dark: 1.0, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['silver_shard', 12], rare: ['c7i_snow_shield', 80] },
     actions: [{ w: 3, id: 'm9c_gl_punch' }, { w: 2, id: 'm9c_gl_sand', cond: 'notRecent:m9c_gl_sand' }, { w: 1, id: 'm9c_gl_turn', cond: 'notRecent:m9c_gl_turn' }, { w: 1, id: 'attack' }],
-    desc: '体が大きな砂時計になった、石の人形。ときどき自分をひっくり返して、元気になる。氷と爆発がよく効く。',
+    desc: '体が大きな砂時計になった、石の人形。時々自分をひっくり返して、元気になる。氷と爆発がよく効く。',
   },
   // こがねスカラベ: 金色に 光る 大きな こがね虫（第4章の 黄金虫の 色ちがい）
   c9c_scarab: {
@@ -79,7 +79,7 @@ export const MONSTERS_C9C = {
     race: 'beast', size: 's', hit: 'claw', region: 6,
     resist: { fire: 1.35, ice: 0.9, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.3, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_spear', 80] },
     actions: [{ w: 3, id: 'm9c_sc_horn' }, { w: 2, id: 'm9c_sc_roll', cond: 'notRecent:m9c_sc_roll' }, { w: 1, id: 'm9c_sc_shine', cond: 'notRecent:m9c_sc_shine' }, { w: 1, id: 'attack' }],
-    desc: '金色にかがやく、大きなこがね虫。砂の玉をころがして、ピラミッドを掃除している。炎がよく効く。',
+    desc: '金色にかがやく、大きなこがね虫。砂の玉を転がして、ピラミッドを掃除している。炎がよく効く。',
   },
   // さかさミイラ: さかさの ピラミッドを 守る ミイラ（第4章の ミイラ兵の 色ちがい）。ほうたいが 上へ なびく
   c9c_mummy: {
@@ -122,7 +122,7 @@ export const MONSTERS_C9C = {
       monK: { hp: 0.063492, atk: 0.019907 },
     },
     actions: [{ w: 3, id: 'm9z_claw' }, { w: 2, id: 'm9z_tail' }, { w: 1, id: 'm9z_gaze', cond: 'notRecent:m9z_gaze' }, { w: 1, id: 'm9z_roar', cond: 'notRecent:m9z_roar' }],
-    desc: 'さかさのピラミッドの、なぞの番人。天井から、さかさにすわっている石のけもの。なぞを出して、答えられない者を通さない。',
+    desc: 'さかさのピラミッドの、なぞの番人。天井から、逆さに座っている石のけもの。なぞを出して、答えられない者を通さない。',
   },
 
   // ── 幕の ボス: ホシドロ一味と ヒックリカエール2号（音の 間。Lv102）──

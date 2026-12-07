@@ -87,7 +87,7 @@ export function warpParty(world, s, to) {
 }
 
 // 第6章: 千年前の マップ（map.past）では ルーラ・帰り道の羽は 使えない
-export const PAST_WARP_TEXT = (head) => `${head}\nしかし、何もおこらなかった…\n（この時代には、まだその町はない。今へは、時の砂時計でもどろう）`;
+export const PAST_WARP_TEXT = (head) => `${head}\nしかし、何も起こらなかった…\n（この時代には、まだその町はない。今へは、時の砂時計でもどろう）`;
 
 // ルーラ（menuAction の 'cast' から）。reply(ok, text)
 export function castRura(world, s, caster, id, msg, reply) {
@@ -121,7 +121,7 @@ export function useTimeBell(world, s, itemId, reply) {
   const p = partyOf(world, s);
   if (p) world.broadcastToParty(p, { t: 'clock', shift });
   return reply(true, it.effect.until === 'night'
-    ? `${s.char.name}は${it.name}を鳴らした！\n空があかね色にそまり…夜になった！`
+    ? `${s.char.name}は${it.name}を鳴らした！\n空があかね色に染まり…夜になった！`
     : `${s.char.name}は${it.name}を鳴らした！\n東の空が明るくなり…朝になった！`);
 }
 
@@ -265,7 +265,7 @@ export function answerRide(world, m, msg) {
   if (!msg.yes) {
     // 乗らない: 地上に のこる（「ついていく」も やめる。空の リーダーを 追いかけない）
     m.follow = false;
-    if (L && p && p.leader === L.id) world.send(L, { t: 'toast', text: `${m.char.name}は乗らずに、地上にのこった。` });
+    if (L && p && p.leader === L.id) world.send(L, { t: 'toast', text: `${m.char.name}は乗らずに、地上に残った。` });
     return true;
   }
   if (!L || !p || p.leader !== L.id || !L.flying || world.now() > a.until) {
@@ -296,7 +296,7 @@ export function landBird(world, s) {
   const spot = findLanding(world, s, map, s.x, s.y);
   if (!spot) {
     world.send(s, { t: 'fly', on: true, refuse: true });
-    world.send(s, { t: 'toast', text: 'ここには降りられない…\n（歩ける地面の上でおりよう。町や建物の中、水の上はだめ）' });
+    world.send(s, { t: 'toast', text: 'ここには降りられない…\n（歩ける地面の上で降りよう。町や建物の中、水の上はだめ）' });
     return false;
   }
   const riders = followers(world, s).filter((m) => m.flying);

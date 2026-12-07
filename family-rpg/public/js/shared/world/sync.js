@@ -238,7 +238,7 @@ export function syncSummary(results, place) {
       case 'new': lines.push(`${r.name}（${lv}）が${place}にやってきた！`); break;
       case 'updated': lines.push(`${r.name}を新しいデータにしました（${lv}）`); break;
       case 'merged': lines.push(`${r.name}の両方で遊んだデータを合わせました（${lv}）`); break;
-      case 'busy': lines.push(`${r.name}は今遊んでいるので、あとで合わせます`); break;
+      case 'busy': lines.push(`${r.name}は今遊んでいるので、後で合わせます`); break;
       case 'deleted': lines.push(`${r.name}は${place}で消したキャラなので、連れてきませんでした`); break;
       case 'full': lines.push(`${r.name}: キャラクターは${CHAR_MAX}人までです`); break;
       case 'bad': lines.push(`${r.name}: データが読めませんでした`); break;

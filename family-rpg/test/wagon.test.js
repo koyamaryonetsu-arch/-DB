@@ -94,7 +94,7 @@ test('馬車: 第1章の あと、酒場の マスターから もらえる（1�
   assert.ok(Array.isArray(bot.party.wagon), 'パーティーの じょうほうに 馬車');
 });
 
-test('馬車: パーティー ⇄ 馬車 ⇄ 酒場（装備・ならび・いっぱい）', { timeout: 60000 }, async () => {
+test('馬車: パーティー ⇄ 馬車 ⇄ 酒場（装備・並び・いっぱい）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await withWagon();
   assert.deepEqual(c.partyKeys, ['npc_gard', 'npc_mina', 'npc_poporo']);
   const gard = c.companions.find((e) => e.key === 'npc_gard').char;
@@ -104,7 +104,7 @@ test('馬車: パーティー ⇄ 馬車 ⇄ 酒場（装備・ならび・い�
   bot.send({ t: 'menu', action: 'wagon', op: 'in', key: 'npc_gard' });
   assert.deepEqual(c.partyKeys, ['npc_mina', 'npc_poporo']);
   assert.deepEqual(c.wagonKeys, ['npc_gard']);
-  assert.equal(gard.equip.weapon, sword, '馬車では 装備を はずさない');
+  assert.equal(gard.equip.weapon, sword, '馬車では 装備を 外さない');
   assert.equal(bot.party.supports.length, 2);
   assert.deepEqual(bot.party.wagon.map((x) => x.key), ['npc_gard']);
   assert.ok(bot.party.wagon[0].wagon && bot.party.wagon[0].maxHp > 0);
@@ -217,7 +217,7 @@ test('馬車: 経験値と 職業の 修行は フィールドでは 戦った �
   assert.equal(rin.wagonTrain, undefined);
 });
 
-test('馬車: たたかいの「いれかえ」（番を 使う・死んだ 仲間・自分・あとも そのまま）', { timeout: 60000 }, async () => {
+test('馬車: 戦いの「いれかえ」（番を 使う・死んだ 仲間・自分・あとも そのまま）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await withWagon(24);
   bot.send({ t: 'svc', kind: 'tavern', action: 'toWagon', key: 'npc_rin' });
   bot.send({ t: 'svc', kind: 'tavern', action: 'toWagon', key: 'npc_tina' });
@@ -232,7 +232,7 @@ test('馬車: たたかいの「いれかえ」（番を 使う・死んだ 仲�
   // 番が 来る 前は できない
   b.get(me).ready = false;
   bot.send({ t: 'battle', actor: me, cmd: { type: 'swap', out: idOf('ガルド'), key: 'npc_rin' } });
-  assert.equal(rej(), n + 1, '番が 来る 前は ことわられる');
+  assert.equal(rej(), n + 1, '番が 来る 前は 断られる');
   assert.ok(await readyUp(world, ctx, me));
   // 馬車に いない 人・家族でない 人・ゲスト は だめ
   n = rej();
@@ -272,7 +272,7 @@ test('馬車: たたかいの「いれかえ」（番を 使う・死んだ 仲�
   const tinaA = b.allies.find((a) => a.name === 'ティナ');
   assert.equal(tinaA.controller, bot.s.id, '自分の 代わりは 自分が 命令する');
   assert.ok(!b.allies.some((a) => a.charId === c.id));
-  assert.deepEqual(c.wagonKeys, ['npc_gard', 'npc_tina'], '自分と 代わった 仲間は ならびを かえない');
+  assert.deepEqual(c.wagonKeys, ['npc_gard', 'npc_tina'], '自分と 代わった 仲間は 並びを かえない');
   // ティナの 番で 自分が もどる
   assert.ok(await readyUp(world, ctx, tinaA.id));
   bot.send({ t: 'battle', actor: tinaA.id, cmd: { type: 'swap', out: tinaA.id, key: 'self' } });
@@ -286,7 +286,7 @@ test('馬車: たたかいの「いれかえ」（番を 使う・死んだ 仲�
   assert.deepEqual(c.wagonKeys, ['npc_gard', 'npc_tina']);
 });
 
-test('馬車: 洞窟では いれかえられない・オートは かってに いれかえない', { timeout: 60000 }, async () => {
+test('馬車: 洞窟では 入れ替えられない・オートは かってに 入れ替えない', { timeout: 60000 }, async () => {
   const { world, bot, c } = await withWagon(25);
   bot.send({ t: 'svc', kind: 'tavern', action: 'toWagon', key: 'npc_rin' });
   bot.s.map = 'cave_b1';
@@ -309,7 +309,7 @@ test('馬車: 洞窟では いれかえられない・オートは かってに 
   assert.deepEqual(c.wagonKeys, ['npc_rin']);
 });
 
-test('馬車: マルチでは リーダーの 馬車（いっしょに 遊ぶ 家族は 乗らない・リーダーだけ いれかえ）', { timeout: 60000 }, async () => {
+test('馬車: マルチでは リーダーの 馬車（一緒に 遊ぶ 家族は 乗らない・リーダーだけ 入れ替え）', { timeout: 60000 }, async () => {
   // 時計は 昼に そろえる（夜は 魔物の 出かたが かわって 乱数が ずれる）
   const t0 = Date.now();
   const world = new GameWorld({ offline: false, rng: makeRng(26), checkPassword: () => true, rateLimit: false, now: () => 0.3 * DAY_MS + (Date.now() - t0) });
@@ -383,7 +383,7 @@ test('馬車: マルチでは リーダーの 馬車（いっしょに 遊ぶ �
   assert.deepEqual(kid.party.wagon.map((x) => x.key), ['npc_gard']);
 });
 
-test('馬車: つなぎなおしても いれかえた 戦いが つづく（うごかす キャラ・馬車の じょうほう）', { timeout: 60000 }, async () => {
+test('馬車: つなぎなおしても 入れ替えた 戦いが 続く（うごかす キャラ・馬車の じょうほう）', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(28), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   await papa.login();
@@ -427,14 +427,14 @@ test('馬車: つなぎなおしても いれかえた 戦いが つづく（う
   assert.deepEqual(pc.wagonKeys, ['npc_rin']);
 });
 
-test('馬車: セーブ・引っ越しコード・データ合わせで 馬車の 仲間を ととのえる', () => {
+test('馬車: セーブ・引っ越しコード・データ合わせで 馬車の 仲間を 整える', () => {
   // cleanWagon
   const c = {
     id: 'me', wagon: true, partyKeys: ['a'], wagonKeys: ['a', 'b', 'b', 'gone', 'fam:me', 'fam:x', 'c', 'd', 'e', 'f', 7],
     companions: ['a', 'b', 'c', 'd', 'e', 'f'].map((k) => ({ key: k, kind: 'npc', char: { name: k } })),
   };
   cleanWagon(c);
-  assert.deepEqual(c.wagonKeys, ['b', 'fam:x', 'c', 'd'], 'いない 仲間・自分・パーティーの 仲間・かさなりを はずし 4人まで（家族の キャラは のこす）');
+  assert.deepEqual(c.wagonKeys, ['b', 'fam:x', 'c', 'd'], 'いない 仲間・自分・パーティーの 仲間・重なりを 外し 4人まで（家族の キャラは 残す）');
   const old = { companions: [], partyKeys: [] };
   cleanWagon(old);
   assert.ok(!('wagonKeys' in old), 'ふるい セーブには たさない');
@@ -480,10 +480,10 @@ test('馬車: セーブ・引っ越しコード・データ合わせで 馬車�
   theirs.wagonKeys = ['m2'];
   theirs.lastPlayed = 9;
   const m = mergeChars(base, ours, theirs);
-  assert.equal(m.wagon, true, 'どちらかで もらって いれば 馬車を もっている');
+  assert.equal(m.wagon, true, 'どちらかで もらって いれば 馬車を 持っている');
   const wolf = m.companions.find((e) => e.species === 'wolf');
-  assert.notEqual(wolf.key, 'm2', 'まものの 番号が かわる');
-  assert.deepEqual(m.wagonKeys, [wolf.key], '馬車の 仲間も あたらしい 番号に');
+  assert.notEqual(wolf.key, 'm2', 'まものの 番号が 変わる');
+  assert.deepEqual(m.wagonKeys, [wolf.key], '馬車の 仲間も 新しい 番号に');
   // こちらで 馬車の 仲間が 酒場へ、とどいた ほうは そのまま → こちら
   const b2 = JSON.parse(JSON.stringify(m));
   const a2 = JSON.parse(JSON.stringify(m));

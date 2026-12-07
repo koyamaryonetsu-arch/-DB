@@ -33,10 +33,10 @@ export const TOOL_SHIELD_LOOKS = ['case', 'plaque'];
 
 // 形の 名前（開発用の 一覧・テストの 見出し）
 export const LOOK_NAMES = {
-  sword: { wood: '木の剣', leaf: '木の葉の剣', broad: 'ブロードソード', rapier: '細身の剣', scimitar: '三日月刀', great: '大剣', flame: '炎の剣', crystal: '水晶の剣', bolt: 'いなずまの剣', dragon: '竜の剣', holy: '聖剣', katana: '刀',
-    raijin: '玉の剣', hikari: '光の剣', tessaiga: 'きばの大刀', yoru: '黒い十字の大刀', dai: '竜のつばさの剣', shinma: '竜の頭の剣', roto: '鳥のつばさの剣', tenku: '天空の剣', saber: 'サーベル' },
+  sword: { wood: '木の剣', leaf: '木の葉の剣', broad: 'ブロードソード', rapier: '細身の剣', scimitar: '三日月刀', great: '大剣', flame: '炎の剣', crystal: '水晶の剣', bolt: '稲妻の剣', dragon: '竜の剣', holy: '聖剣', katana: '刀',
+    raijin: '玉の剣', hikari: '光の剣', tessaiga: 'きばの大刀', yoru: '黒い十字の大刀', dai: '竜の翼の剣', shinma: '竜の頭の剣', roto: '鳥の翼の剣', tenku: '天空の剣', saber: 'サーベル' },
   axe: { stone: '石のオノ', axe: 'オノ', pirate: 'ひげのオノ', battle: '両刃のオノ', crescent: '大まさかり', hammer: '大づち', pick: 'つるはし', dragon: '竜のオノ', tekkyu: 'トゲの鉄球' },
-  dagger: { knife: 'ナイフ', dirk: 'ダガー', kunai: 'クナイ', jambiya: 'まがった短剣', stiletto: 'はりの短剣', kris: '波の短剣', star: '星の短剣' },
+  dagger: { knife: 'ナイフ', dirk: 'ダガー', kunai: 'クナイ', jambiya: '曲がった短剣', stiletto: 'はりの短剣', kris: '波の短剣', star: '星の短剣' },
   spear: { spear: '木の葉のやり', spear2: 'つばさのやり', coral: 'サンゴのやり', halberd: 'ほこやり', trident: '三つまた', lance: '騎士のやり', winged: '羽のやり', dragon: '竜のやり', pennant: '旗のやり', rod: 'ぼう', glaive: '大がまのやり', matoi: 'まとい' },
   claw: { knuckle: 'ナックル', claw: 'ツメ', fang: 'キバ', beast: 'けもののツメ', tiger: '長いツメ', katar: 'カタール', fist: '大きなこぶし', dragon: '竜のツメ', fujin: '風のこて' },
   whip: { whip: 'ムチ', chain: 'くさり', thorn: 'いばら', snake: 'ヘビ', scorpion: 'サソリ', star: '星のムチ', royal: '王のムチ', raikou: '金の雷のムチ', dashin: 'ふしの棒', gringham: '三つまたのムチ' },

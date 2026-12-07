@@ -104,7 +104,7 @@ const dmgOf = (act) => (act.results || []).filter((r) => r.dmg > 0).reduce((s, r
 const ev0 = () => ({ lines: [], upd: [] });
 
 // ───────────── 職業の 木 ─────────────
-test('第83回 A の 職業: 4だん（基本職から 伝説まで）・ならび・うわさ・文字・はじめの 装備', () => {
+test('第83回 A の 職業: 4だん（基本職から 伝説まで）・並び・うわさ・文字・初めの 装備', () => {
   assert.deepEqual(R83A_JOBS, NEW);
   assert.deepEqual(Object.keys(JOBS_R83A), NEW);
   const orders = [JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER];
@@ -134,7 +134,7 @@ test('第83回 A の 職業: 4だん（基本職から 伝説まで）・なら�
   assert.equal(jobReqText('hoshin_gunshi'), '太公望Lv10＋ほかの超級職1つLv10');
   assert.ok(JOB_ORDER.includes('fishing_doshi'));
   assert.equal(newCharacter({ id: 'a', name: 'a', job: 'fishing_doshi' }).job, 'fishing_doshi');
-  assert.equal(STARTER_EQUIP.fishing_doshi.weapon, null, 'はじめは 素手（つりざおを 手に もつ 見た目）');
+  assert.equal(STARTER_EQUIP.fishing_doshi.weapon, null, '初めは 素手（つりざおを 手に もつ 見た目）');
   const title = readFileSync(new URL('../public/js/client/ui/title.js', import.meta.url), 'utf8');
   assert.match(title, /fishing_doshi: 'のんびりつりが大好き'/);
   const files = gameFiles();
@@ -151,7 +151,7 @@ test('第83回 A の 職業: なれる 順番（1本道・伝説は ほかの �
   assert.equal(jobUnlocked(c, 'taikobo'), true);
   assert.equal(jobKnown(c, 'hoshin_gunshi'), false, '伝説は はじめ 秘密');
   master(c, 'taikobo');
-  assert.equal(jobKnown(c, 'hoshin_gunshi'), true, '太公望を きわめると うわさ');
+  assert.equal(jobKnown(c, 'hoshin_gunshi'), true, '太公望を 極めると うわさ');
   assert.equal(jobUnlocked(c, 'hoshin_gunshi'), false, 'ほかの 超級職も 1つ いる');
   master(c, 'shacho');
   assert.equal(jobUnlocked(c, 'hoshin_gunshi'), true);
@@ -221,7 +221,7 @@ test('第83回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 �
   assert.deepEqual(ABILITIES.fishing_doshi_sig.effect.options.slice().sort(), ['fd_catch_boot', 'fd_catch_box', 'fd_catch_fish', 'fd_catch_fish']);
 });
 
-test('第83回 A の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第83回 A の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -255,7 +255,7 @@ test('第83回 A の 技は 全部 たたかいで 使えて、攻撃技は ダ�
 });
 
 // ───────────── 作戦 ─────────────
-test('第83回 A の 作戦: えらんだ 作戦が 仲間全員に ずっと 効く・段で 効き目・札・キャラに 項目を 足さない', () => {
+test('第83回 A の 作戦: 選んだ 作戦が 仲間全員に ずっと 効く・段で 効き目・札・キャラに 項目を 足さない', () => {
   assert.deepEqual(SAKUSEN_ORDER, ['seme', 'mamori', 'sokkou']);
   assert.deepEqual(SAKUSEN_PCT.slice(1), [0.15, 0.2, 0.25]);
   for (const k of SAKUSEN_ORDER) { textOk(SAKUSEN[k].name, k); textOk(SAKUSEN[k].desc, k); }
@@ -289,7 +289,7 @@ test('第83回 A の 作戦: えらんだ 作戦が 仲間全員に ずっと �
   assert.equal(r83aDamage(b, b.enemies[0], b.allies[1], 100, {}, ev0()), 100);
   // 作戦を かえる（守り）: 受ける ダメージ −25%・攻めは 消える（1つだけ）
   const act2 = use(b, me, { type: 'ability', id: 'sd_sakusen', sakusen: 'mamori' });
-  assert.ok(act2.lines.some((l) => l.includes('作戦をかえた！守りの作戦だ！')), act2.lines.join());
+  assert.ok(act2.lines.some((l) => l.includes('作戦を変えた！守りの作戦だ！')), act2.lines.join());
   assert.equal(r83aDamage(b, b.enemies[0], b.allies[1], 100, {}, ev0()), 75);
   assert.equal(r83aDamage(b, b.allies[1], b.enemies[0], 100, {}, ev0()), 100);
   // キャラ（セーブ・引っこしコード）には 項目を 足さない
@@ -297,7 +297,7 @@ test('第83回 A の 作戦: えらんだ 作戦が 仲間全員に ずっと �
   assert.ok(!JSON.stringify(c).includes('r83a'));
 });
 
-test('第83回 A の 作戦: 速攻は 番が 早い・軍師が 2人でも 1つだけ（新しい 方）・軍師が たおれると とぎれる', () => {
+test('第83回 A の 作戦: 速攻は 番が 早い・軍師が 2人でも 1つだけ（新しい 方）・軍師が 倒れると とぎれる', () => {
   const { b, me } = setup('taikobo', { mates: ['taikobo', 'warrior'] });
   const [, t2, w] = b.allies;
   const before = atbRate(w);
@@ -318,7 +318,7 @@ test('第83回 A の 作戦: 速攻は 番が 早い・軍師が 2人でも 1つ
   assert.equal(r83aDamage(b, b.enemies[0], w, 100, {}, ev0()), 100);
   const all = [];
   for (let i = 0; i < 400; i++) for (const e of b.tick(50)) if (e.t === 'act') all.push(...e.lines);
-  assert.ok(all.some((l) => l.includes('がたおれて、守りの作戦がとぎれた')), 'とぎれた ことを 知らせる');
+  assert.ok(all.some((l) => l.includes('が倒れて、守りの作戦がとぎれた')), 'とぎれた ことを 知らせる');
   assert.ok(!b.allies.some((a) => pub(a).r83aPlan), '札も 消える');
 });
 
@@ -365,7 +365,7 @@ test('第83回 A の 封神計画・軍師の号令: 作戦の 効き目が 2倍
 });
 
 // ───────────── 強化ふうじ・太極図 ─────────────
-test('第83回 A の 強化ふうじ・太極図: ふつうの 強化を 消して しばらく 強化できない・ボスの しかけ（ずっと つづく 強化）は 消さない', () => {
+test('第83回 A の 強化ふうじ・太極図: 普通の 強化を 消して しばらく 強化できない・ボスの しかけ（ずっと 続く 強化）は 消さない', () => {
   const { b, me } = setup('taikobo', { enemies: ['rockman', 'rockman'], mates: ['warrior'] });
   const [e1, e2] = b.enemies;
   e1.buffs.atk = { mult: 1.3, base: 1.3, lv: 1, left: 3 };
@@ -379,8 +379,8 @@ test('第83回 A の 強化ふうじ・太極図: ふつうの 強化を 消し�
   assert.ok(act.lines.some((l) => l.includes('強くなっていた力が消えた')), act.lines.join());
   assert.equal(e1.buffs.atk, undefined);
   assert.equal(e1.charge, 1);
-  assert.ok(e1.buffs.def && e1.buffs.eva, 'ずっと つづく 強化は のこす');
-  assert.ok(e1.telegraph && e1.stance, '前触れ・かまえは のこす');
+  assert.ok(e1.buffs.def && e1.buffs.eva, 'ずっと 続く 強化は 残す');
+  assert.ok(e1.telegraph && e1.stance, '前触れ・構えは 残す');
   assert.equal(e1.r83aSeal.left, 3);
   assert.deepEqual(r83aMarks(pub(e1)).map((m) => m.text), ['ふうじ3']);
   // ふうじの 間は 強化できない（バフ・力ため）
@@ -412,10 +412,10 @@ test('第83回 A の 強化ふうじ・太極図: ふつうの 強化を 消し�
   assert.ok(e1.r83aSeal && e2.r83aSeal && !e2.buffs.agi);
   assert.deepEqual(w.debuffs, {});
   assert.ok(!w.status.poison && !w.status.confuse && !me.status.silence);
-  assert.ok(w.status.prison, 'ボスの しかけの 状態は のこす');
+  assert.ok(w.status.prison, 'ボスの しかけの 状態は 残す');
 });
 
-test('第83回 A の 強化ふうじ: 第6〜8章の ボスの しかけ（形態・ずっと つづく 強化）は そのまま', async () => {
+test('第83回 A の 強化ふうじ: 第6〜8章の ボスの しかけ（形態・ずっと 続く 強化）は そのまま', async () => {
   // 第5章 Step 6・7 の おこった 攻撃力（battle-earth.js。left: Infinity）・第6章 Step 3・4 の 時の 強化（battle-road.js。left: Infinity）と おなじ 形
   const { b, me } = setup('sennin_doshi', { enemies: ['rockman'] });
   const e = b.enemies[0];
@@ -441,7 +441,7 @@ test('第83回 A の 先読みの策: 前触れの ある 大技だけ 仲間全
   assert.deepEqual(r83aMarks(pub(me)).map((m) => m.text), ['先読み']);
   const e = b.enemies[0];
   assert.equal(r83aDamage(b, e, w, 100, {}, { lines: [], upd: [], big: true }), 50, '前触れの 大技は 半分');
-  assert.equal(r83aDamage(b, e, w, 100, {}, ev0()), 100, 'ふつうの 攻撃は そのまま');
+  assert.equal(r83aDamage(b, e, w, 100, {}, ev0()), 100, '普通の 攻撃は そのまま');
   w.defending = true;
   assert.equal(r83aDamage(b, e, w, 100, {}, { lines: [], upd: [], big: true }), Math.round(100 * CUT_FLOOR.defending), '身を 守って いる 人は 下げすぎない');
   w.defending = false;
@@ -464,7 +464,7 @@ test('第83回 A の 先読みの策: 前触れの ある 大技だけ 仲間全
   assert.equal(r83aDamage(h.b, h.b.enemies[0], hw, 100, {}, ev0()), 100, '1回だけ');
 });
 
-test('第83回 A の 封神: 敵の HP が 少ないほど 大きい・たおすと 仲間全員の MP が 回復', () => {
+test('第83回 A の 封神: 敵の HP が 少ないほど 大きい・倒すと 仲間全員の MP が 回復', () => {
   const dmgAt = (ratio) => {
     const { b, me } = setup('hoshin_gunshi', { seed: 5 });
     b.enemies[0].hp = Math.round(b.enemies[0].maxHp * ratio);
@@ -480,7 +480,7 @@ test('第83回 A の 封神: 敵の HP が 少ないほど 大きい・たおす
 });
 
 // ───────────── オート ─────────────
-test('第83回 A の オート: 作戦（ボスは 守り・ふつうは 攻め）・前触れに 先読みの策・敵の 強化に 太極図や 強化ふうじ', () => {
+test('第83回 A の オート: 作戦（ボスは 守り・普通は 攻め）・前触れに 先読みの策・敵の 強化に 太極図や 強化ふうじ', () => {
   const plan = (s) => r83aPlan(s.b, s.me, s.b.aliveEnemies(), learnedAbilities(s.c).map((id) => ({ id, a: ABILITIES[id] })), s.b.aliveAllies(), fightWeight(s.b));
   const boss = setup('hoshin_gunshi', { boss: true, mates: ['warrior'] });
   assert.deepEqual(plan(boss), { type: 'ability', id: 'sd_sakusen', sakusen: 'mamori' });

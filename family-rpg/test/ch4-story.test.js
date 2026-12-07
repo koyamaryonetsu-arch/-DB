@@ -57,7 +57,7 @@ const place = async (bot, map, x, y, opts) => {
 };
 const lastToast = (bot) => bot.msgs.filter((m) => m.t === 'toast').pop()?.text || '';
 
-test('第4章 Step 1 を はじめから アミを 助けるまで とおして あそべる', { timeout: 300000 }, async () => {
+test('第4章 Step 1 を 初めから アミを 助けるまで 通して 遊べる', { timeout: 300000 }, async () => {
   const clock = { now: at(DAY) };
   const world = new GameWorld({ offline: true, rng: makeRng(404), rateLimit: false, now: () => clock.now });
   const bot = new Bot(world, 'ソラ');
@@ -78,7 +78,7 @@ test('第4章 Step 1 を はじめから アミを 助けるまで とおして 
   // 竜守りの村の 長老ハクゲン → 第4章
   await place(bot, 'north', VIL.x + 6, VIL.y + 6);
   await bot.talk('c3_elder');
-  assert.ok(bot.flag('c4_start'), '第4章が はじまる');
+  assert.ok(bot.flag('c4_start'), '第4章が 始まる');
   assert.equal(c.objective, C4_OBJ.start);
   assert.ok(regionsFrom('sea', has).includes('south') && regionsFrom('north', has).includes('south'), '南へ 飛べる');
   assert.equal(mountOf(c.flags).name, 'アステル');
@@ -140,7 +140,7 @@ test('第4章 Step 1 を はじめから アミを 助けるまで とおして 
   // おくの へやで アミを かこむ 魔物と たたかう → 村へ
   await bot.walkTo(28, 18);
   await bot.settle(BOSS_TICKS);
-  assert.ok(bot.battles.some((b) => b.result === 'win' || b.win || b.outcome === 'win') || bot.flag('c4_ami'), '井戸の おくの 戦いに 勝った');
+  assert.ok(bot.battles.some((b) => b.result === 'win' || b.win || b.outcome === 'win') || bot.flag('c4_ami'), '井戸の 奥の 戦いに 勝った');
   assert.ok(bot.flag('c4_ami'), 'アミを 助けた');
   assert.equal(bot.map, 'south', '村へ 帰った');
   assert.ok(bot.s.x >= HAM.x && bot.s.x < HAM.x + HAM.w && bot.s.y >= HAM.y && bot.s.y < HAM.y + HAM.h, 'ハミルの 中');
@@ -177,7 +177,7 @@ test('第4章: 目標・仲間会話・地図の しるしが どの 目標に�
   assert.equal(C4_LEAD, C4_LEAD_OBJECTIVE);
 });
 
-test('むかしの セーブ: 第3章クリアで「続きはアップデートで！」の 人は 第4章の 入り口へ', async () => {
+test('昔の セーブ: 第3章クリアで「続きはアップデートで！」の 人は 第4章の 入り口へ', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(41), rateLimit: false });
   const bot = new Bot(world, 'ミウ');
   await bot.login();
@@ -203,7 +203,7 @@ test('むかしの セーブ: 第3章クリアで「続きはアップデート�
   assert.equal(w3.data.characters[c.id].objective, C4_OBJ.start);
 });
 
-test('空の旅: 風の海の 南の はし ⇄ コガネ地方の 北の はし。砂嵐の あいだは 北の海辺の 上だけ', () => {
+test('空の旅: 風の海の 南の はし ⇄ コガネ地方の 北の はし。砂嵐の 間は 北の海辺の 上だけ', () => {
   const has = (flags) => (f) => flags.includes(f);
   const f4 = ['c3_start', 'c3_clear', 'c3_dragon', 'c4_start'];
   // 南の はしを こえると、北の海辺の 上の 空へ
@@ -256,7 +256,7 @@ test('砂漠の 夜: 夜は 月の幽霊が うろうろ。昼は いない', { 
   assert.ok(day.every((s) => !MONSTERS[s.sp].night));
 });
 
-test('家族で: リーダーの 世界で 南へ 飛べて、いっしょに 乗った なかまも いっしょ（なかまの 物語は そのまま）', { timeout: 60000 }, async () => {
+test('家族で: リーダーの 世界で 南へ 飛べて、一緒に 乗った なかまも 一緒（なかまの 物語は そのまま）', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(45), checkPassword: () => true, rateLimit: false, now: () => at(DAY) });
   const papa = new Bot(world, 'パパ');
   const kid = new Bot(world, 'ユイ');
@@ -283,7 +283,7 @@ test('家族で: リーダーの 世界で 南へ 飛べて、いっしょに �
   assert.ok(papa.s.flying && kid.s.flying, '竜に みんなで 乗った');
   papa.send({ t: 'fly', action: 'region', to: 'south' });
   assert.equal(papa.s.map, 'south');
-  assert.equal(kid.s.map, 'south', 'ユイも いっしょに 砂の国へ');
+  assert.equal(kid.s.map, 'south', 'ユイも 一緒に 砂の国へ');
   assert.ok(inSkyBox(SOUTH_LANDING, papa.s.x, papa.s.y));
   // ユイの 物語は すすまない（リーダーの 世界で 手伝っている）
   assert.ok(!kid.s.char.flags.c4_start && !kid.s.char.flags.c3_clear, 'ユイの フラグは そのまま');
@@ -295,7 +295,7 @@ test('家族で: リーダーの 世界で 南へ 飛べて、いっしょに �
   await papa.walkTo(Math.floor(SOUTH_ARRIVE.x), Math.floor(SOUTH_ARRIVE.y) + 2);
   await papa.settle();
   await kid.settle();
-  assert.ok(c.flags.c4_arrive, 'パパの 物語が すすむ');
+  assert.ok(c.flags.c4_arrive, 'パパの 物語が 進む');
   assert.ok(!kid.s.char.flags.c4_arrive);
   // 手伝っている ユイが 砂ばくで 竜を 呼んでも、リーダーの 世界の 砂嵐で 来られない
   world.placeSession(kid.s, 'south', 60.5, 28.5, 'down', true);

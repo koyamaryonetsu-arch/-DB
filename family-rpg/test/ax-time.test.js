@@ -188,8 +188,8 @@ test('第48回 G0: おそい 設定・2回目・合体技の え（エフェク�
     return { rel, t };
   };
   const a = run(0.6), b = run(0.85), c = run(1.25);
-  assert.ok(Math.abs(a.rel - b.rel) <= 32, `はなつ 時間 ${a.rel} / ${b.rel}`);
-  assert.ok(Math.abs(a.t - b.t) <= 64, `おわる 時間 ${a.t} / ${b.t}`);
+  assert.ok(Math.abs(a.rel - b.rel) <= 32, `放つ 時間 ${a.rel} / ${b.rel}`);
+  assert.ok(Math.abs(a.t - b.t) <= 64, `終わる 時間 ${a.t} / ${b.t}`);
   assert.ok(c.rel < b.rel);
   const T = axTiming('ax_tfix_beam', { ability: 'mera', tempo: 0.6 });
   assert.ok(Math.abs(a.rel - T.chargeReal) <= 32);
@@ -238,7 +238,7 @@ function act(b, u, cmd) {
   return { ev: b.flush().filter((e) => e.t === 'act').pop(), lock };
 }
 
-test('第48回 G0: サーバーは 大技の あいだ つぎの 行動を まつ（2回目は みじかく・おそい 設定でも 長く なりすぎない）', () => {
+test('第48回 G0: サーバーは 大技の 間 つぎの 行動を まつ（2回目は 短く・おそい 設定でも 長く なりすぎない）', () => {
   for (const speed of [0.6, 0.85, 1, 1.25]) {
     const b = setup(speed);
     const [u] = b.allies;
@@ -343,7 +343,7 @@ test('第48回 G0: クライアントの つなぎ（ax が 一番 さき・合�
   assert.ok(axTimeOf('ax_tfix_beam'));
 });
 
-test('第48回 G0: グループの しらべかた（ax-check.js）は まちがいを 見つける', () => {
+test('第48回 G0: グループの 調べかた（ax-check.js）は まちがいを 見つける', () => {
   // よい 表: 時間・クライアントと サーバー・うごきの こわれ は ない
   const good = groupReport('gt', { kanji: false });
   const hard = good.problems.filter((p) => /エラー|NaN|マイナス|ちがう|待ち時間|データに ない|とうろく/.test(p));
@@ -425,7 +425,7 @@ useAxGroup('o0', {
   },
 });
 
-test('第49回 O0: もとからの 技の 予算（AX_BUDGET_ORIG）・名前の きまり・合体技の みわけ', () => {
+test('第49回 O0: もとからの 技の 予算（AX_BUDGET_ORIG）・名前の 決まり・合体技の みわけ', () => {
   assert.ok(axIsOrigGroup('o1') && axIsOrigGroup('o6') && axIsOrigGroup('o0'));
   assert.ok(!axIsOrigGroup('g1') && !axIsOrigGroup('demo') && !axIsOrigGroup('gt'));
   // plan-r49-fx.md 2章の 表
@@ -470,7 +470,7 @@ test('第49回 O0: もとからの 技の 予算（AX_BUDGET_ORIG）・名前の
   assert.equal(isDualKey('mera'), false);
 });
 
-test('第49回 O0: 見本 ox__demo_stance（構え 0.2s ＋ basic）・ox__demo_dual（合体技）が しらべを 通る', () => {
+test('第49回 O0: 見本 ox__demo_stance（構え 0.2s ＋ basic）・ox__demo_dual（合体技）が 調べを 通る', () => {
   const r = groupReport('o0');
   assert.deepEqual(r.problems, []);
   // 構え 0.2s・basic の 合計（600〜900）

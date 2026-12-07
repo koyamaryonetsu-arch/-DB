@@ -12,7 +12,7 @@ import { findFunnelUrl } from '../server/funnel.js';
 import { siteServerAddress } from '../public/js/client/links.js';
 import { freePort } from './helpers.js';
 
-test('まもり: だれから の アクセスか（Funnel を 通った ときだけ X-Forwarded-For を 信じる）', () => {
+test('守り: だれから の アクセスか（Funnel を 通った ときだけ X-Forwarded-For を 信じる）', () => {
   const req = (remote, xff) => ({ socket: { remoteAddress: remote }, headers: xff ? { 'x-forwarded-for': xff } : {} });
   assert.equal(clientAddress(req('127.0.0.1', '203.0.113.9, 10.0.0.1')), '203.0.113.9');
   assert.equal(clientAddress(req('::ffff:127.0.0.1', '198.51.100.7')), '198.51.100.7');
@@ -22,7 +22,7 @@ test('まもり: だれから の アクセスか（Funnel を 通った とき�
   for (const ip of ['203.0.113.9', '8.8.8.8', '172.40.0.1', '2001:db8::1']) assert.equal(isPublicAddress(ip), true, ip);
 });
 
-test('まもり: 家の ネットワーク（この PC と おなじ）からは 外あつかいに しない', () => {
+test('守り: 家の ネットワーク（この PC と おなじ）からは 外あつかいに しない', () => {
   const ifaces = {
     eth0: [{ address: '203.0.113.5', family: 'IPv4', cidr: '203.0.113.5/24' }],
     wlan0: [{ address: '2001:db8:1:2::10', family: 'IPv6', cidr: '2001:db8:1:2::10/64' }, { address: 'fe80::1', family: 'IPv6', cidr: 'fe80::1/64', scopeid: 3 }],
@@ -48,7 +48,7 @@ test('まもり: 家の ネットワーク（この PC と おなじ）からは
   assert.equal(isFromInternet(req('127.0.0.1'), ifaces), false, 'この PC');
 });
 
-test('まもり: 外出先から 入れる 合言葉の 長さ', () => {
+test('守り: 外出先から 入れる 合言葉の 長さ', () => {
   assert.equal(strongEnough('482915'), false, '6けたの 数字');
   assert.equal(strongEnough('12345678'), false, '数字だけ 8けた');
   assert.equal(strongEnough('ほしぞら'), false);
@@ -57,7 +57,7 @@ test('まもり: 外出先から 入れる 合言葉の 長さ', () => {
   assert.equal(strongEnough('123456789012'), true, '12けた いじょう');
 });
 
-test('まもり: 5回 まちがえると 1分、その あとも まちがえるたびに 2倍（さいだい 1時間）', () => {
+test('守り: 5回 まちがえると 1分、その あとも まちがえるたびに 2倍（さいだい 1時間）', () => {
   const g = new LoginGuard();
   const t0 = 1_000_000;
   for (let i = 0; i < 4; i++) g.fail('A', t0);
@@ -70,7 +70,7 @@ test('まもり: 5回 まちがえると 1分、その あとも まちがえる
   assert.ok(w > 110 * 1000 && w <= 120 * 1000, `2回め は 2分: ${w}`);
   assert.equal(g.check('B', t0).ok, true, 'ほかの 人は 入れる');
   g.success('A');
-  assert.equal(g.check('A', t0 + 62 * 1000).ok, true, '入れたら わすれる');
+  assert.equal(g.check('A', t0 + 62 * 1000).ok, true, '入れたら 忘れる');
   let e;
   for (let i = 0; i < 40; i++) e = g.fail('C', t0);
   assert.ok(e.until - t0 <= 60 * 60 * 1000);
@@ -212,7 +212,7 @@ async function startServer(password, config = null) {
   };
 }
 
-test('まもり: 外出先からは 合言葉が 短いと 入れない（家の Wi-Fi からは 入れる）', { timeout: 30000 }, async () => {
+test('守り: 外出先からは 合言葉が 短いと 入れない（家の Wi-Fi からは 入れる）', { timeout: 30000 }, async () => {
   const srv = await startServer('ほし123');
   try {
     const far = await rawWs(srv.port, { 'X-Forwarded-For': '203.0.113.9' });
@@ -236,7 +236,7 @@ test('まもり: 外出先からは 合言葉が 短いと 入れない（家の
   }
 });
 
-test('まもり: まちがいが 続いた アドレスは 待ってもらう（ほかの 人は 入れる）', { timeout: 30000 }, async () => {
+test('守り: まちがいが 続いた アドレスは 待ってもらう（ほかの 人は 入れる）', { timeout: 30000 }, async () => {
   const srv = await startServer('ほしぞらのきずな');
   try {
     const bad = await rawWs(srv.port, { 'X-Forwarded-For': '198.51.100.7' });
@@ -259,7 +259,7 @@ test('まもり: まちがいが 続いた アドレスは 待ってもらう（
   }
 });
 
-test('まもり: 外出先からの アドレス（https）は 合言葉が じゅうぶん 長い 時だけ サイトに 教える', { timeout: 30000 }, async () => {
+test('守り: 外出先からの アドレス（https）は 合言葉が じゅうぶん 長い 時だけ サイトに 教える', { timeout: 30000 }, async () => {
   const FUN = 'https://my-pc.tail1234.ts.net';
   for (const [pw, want] of [['ほし123', ''], ['ほしぞらのきずな', FUN]]) {
     const srv = await startServer(pw, { publicUrl: FUN });

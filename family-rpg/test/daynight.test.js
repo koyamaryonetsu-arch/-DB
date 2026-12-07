@@ -75,7 +75,7 @@ function openGrass(map) {
   return null;
 }
 
-test('時計: 1日の うつりかわり（明け方・昼・夕方・夜）と くらさ', () => {
+test('時計: 1日の うつりかわり（明け方・昼・夕方・夜）と 暮らさ', () => {
   assert.equal(DAY_MS, 20 * 60 * 1000, '1日は 20分');
   assert.equal(phaseOf(0.02), 'dawn');
   assert.equal(phaseOf(0.3), 'day');
@@ -97,7 +97,7 @@ test('時計: 1日の うつりかわり（明け方・昼・夕方・夜）と 
   assert.ok(s2 >= 0 && s2 < DAY_MS);
 });
 
-test('時計: サーバーが きめて、パーティーの なかまは リーダーの 時間を 見る', { timeout: 60000 }, async () => {
+test('時計: サーバーが 決めて、パーティーの なかまは リーダーの 時間を 見る', { timeout: 60000 }, async () => {
   const clock = { now: at(DAY) };
   const world = new GameWorld({ offline: false, rng: makeRng(5), checkPassword: () => true, rateLimit: false, now: () => clock.now });
   const papa = new Bot(world, 'パパ');
@@ -109,7 +109,7 @@ test('時計: サーバーが きめて、パーティーの なかまは リー
   await papa.settle();
   await kid.settle();
   const enter = kid.msgs.find((m) => m.t === 'enter');
-  assert.equal(enter.serverTime, clock.now, 'はいった ときに サーバーの 時刻を おくる');
+  assert.equal(enter.serverTime, clock.now, 'はいった ときに サーバーの 時刻を 送る');
   // パパの パーティーは 夜（宿屋で 夜まで 休んだ）、ユイは 昼
   papa.s.char.timeShift = restShift(clock.now, 0, 'night');
   assert.ok(isNightFor(world, papa.s) && !isNightFor(world, kid.s), 'べつべつの パーティーは べつべつの 時計');
@@ -134,7 +134,7 @@ test('時計: サーバーが きめて、パーティーの なかまは リー
   assert.ok(tods(kid).length && tods(kid).every((t) => t === 'day'), 'ユイには 昼の まもの');
 });
 
-test('夜: フィールドの まものが 夜の 出現表に かわる（昼の まものは 見えない）', { timeout: 60000 }, async () => {
+test('夜: フィールドの まものが 夜の 出現表に 変わる（昼の まものは 見えない）', { timeout: 60000 }, async () => {
   for (const [zone, table] of Object.entries(NIGHT_ZONES)) {
     assert.ok(ENCOUNTER_TABLES[zone], zone);
     assert.ok(ENCOUNTER_TABLES[table]?.length, table);
@@ -176,7 +176,7 @@ test('夜: フィールドの まものが 夜の 出現表に かわる（昼�
     bot.s.y = nightSym.y;
     bot.s.invuln = 0;
     bot.send({ t: 'touch', id: nightSym.id });
-    assert.ok(!bot.s.busy, '見えない まものとは たたかわない');
+    assert.ok(!bot.s.busy, '見えない まものとは 戦わない');
   }
   // どうくつの 中は 昼も 夜も おなじ
   const cave = mapState(world, 'cave_b1');
@@ -186,7 +186,7 @@ test('夜: フィールドの まものが 夜の 出現表に かわる（昼�
   assert.ok([...cave.symbols.values()].every((s) => !s.tod), 'どうくつは かわらない');
 });
 
-test('夜: 町の 人が かわる（夜の 商人・夜の 門番・幽霊）。物語の 人は 夜も いる', { timeout: 60000 }, async () => {
+test('夜: 町の 人が 変わる（夜の 商人・夜の 門番・幽霊）。物語の 人は 夜も いる', { timeout: 60000 }, async () => {
   const { world, bot, c, clock } = await solo(DAY);
   const ow = MAPS.overworld;
   const has = (f) => world.hasFlagFn(bot.s)(f);
@@ -203,7 +203,7 @@ test('夜: 町の 人が かわる（夜の 商人・夜の 門番・幽霊）�
   bot.send({ t: 'interact', kind: 'npc', id: 'night_merchant' });
   await new Promise((r) => setImmediate(r));
   const ui = bot.msgs.filter((x) => x.t === 'script').flatMap((x) => x.steps).find((st) => st[0] === 'ui');
-  assert.ok(ui && ui[2].shop === 'night_shop', '夜の 店が ひらく');
+  assert.ok(ui && ui[2].shop === 'night_shop', '夜の 店が 開く');
   assert.ok(ui[2].items.includes('moon_drop'));
   for (const id of SHOPS.night_shop.items) assert.ok(ITEMS[id].price > 0);
   await bot.settle();
@@ -233,7 +233,7 @@ test('夜: 町の 人が かわる（夜の 商人・夜の 門番・幽霊）�
   assert.ok(!condOk(gh.show, has), '幽霊は 空へ 帰った');
 });
 
-test('宿屋: 昼は「朝まで」「夜まで休む」を えらべて、時間が すすむ。夜は 朝まで', { timeout: 60000 }, async () => {
+test('宿屋: 昼は「朝まで」「夜まで休む」を 選べて、時間が 進む。夜は 朝まで', { timeout: 60000 }, async () => {
   const { world, bot, c, clock } = await solo(DAY);
   c.gold = 200;
   const inn = MAPS.overworld.npcById.innkeeper;
@@ -248,9 +248,9 @@ test('宿屋: 昼は「朝まで」「夜まで休む」を えらべて、時�
   assert.ok(Math.abs(dayFrac(clock.now, c.timeShift) - 0.72) < 1e-6, '夜に なった');
   assert.ok(isNightFor(world, bot.s));
   const steps = bot.msgs.slice(n0).filter((m) => m.t === 'script').flatMap((m) => m.steps);
-  assert.ok(steps.some((st) => st[0] === 'clock' && st[1] === c.timeShift), 'くらく なっている あいだに 時間を かえる');
+  assert.ok(steps.some((st) => st[0] === 'clock' && st[1] === c.timeShift), 'くらく なっている 間に 時間を かえる');
   assert.ok(steps.some((st) => st[0] === 'say' && /こんばんは/.test(st[2])));
-  assert.equal(bot.party.clockShift, c.timeShift, 'パーティーの 時計も かわる');
+  assert.equal(bot.party.clockShift, c.timeShift, 'パーティーの 時計も 変わる');
   // 夜: はい（朝まで）/ いいえ だけ
   const n1 = bot.msgs.length;
   bot.choice = 0;
@@ -288,7 +288,7 @@ test('宿屋: さそわれて 手伝っている 人は リーダーの 時計�
   const choice = kid.msgs.slice(n0).filter((m) => m.t === 'script').flatMap((m) => m.steps).find((st) => st[0] === 'choice');
   assert.deepEqual(choice[2], ['はい', 'いいえ'], '夜まで 休むは 出ない');
   assert.equal(kid.s.char.gold, 88, 'とまれる');
-  assert.ok(!papa.s.char.timeShift && !kid.s.char.timeShift, '時計は かわらない');
+  assert.ok(!papa.s.char.timeShift && !kid.s.char.timeShift, '時計は 変わらない');
 });
 
 test('ルーラ: 魔法使い・賢者が 覚え、行った 町へ 仲間と 飛ぶ。洞窟の 中では 天井に ぶつかる', { timeout: 60000 }, async () => {
@@ -335,7 +335,7 @@ test('ルーラ: 魔法使い・賢者が 覚え、行った 町へ 仲間と �
   assert.equal(bot.s.map, 'cave_b1');
 });
 
-test('ルーラ・帰り道の羽: 「ついていく」なかまも いっしょに 飛ぶ', { timeout: 60000 }, async () => {
+test('ルーラ・帰り道の羽: 「ついていく」なかまも 一緒に 飛ぶ', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(9), checkPassword: () => true, rateLimit: false, now: () => at(DAY) });
   const papa = new Bot(world, 'パパ');
   const kid = new Bot(world, 'ユイ');
@@ -400,7 +400,7 @@ test('大鳥: 第2章クリアの あと 風の祭壇で 笛を もらうまで�
   assert.equal(c.riding, 'bird', 'セーブにも のこる');
 });
 
-test('大鳥: むかしの セーブ（第2章クリアずみ）は 目標で 笛を 知らせる', async () => {
+test('大鳥: 昔の セーブ（第2章クリアずみ）は 目標で 笛を 知らせる', async () => {
   const world = new GameWorld({
     offline: true, rng: makeRng(3), rateLimit: false, now: () => at(DAY),
     data: { version: 4, characters: { c1: { id: 'c1', name: 'ソラ', job: 'warrior', level: 20, exp: 0, gold: 0, hp: 50, mp: 5, flags: { p_opening: true, c2_clear: true, c1_clear: true, c2_start: true }, objective: '第2章クリア！自由に冒険しよう（続きはアップデートで！）', items: [], keyItems: [], equip: {}, jobs: { warrior: { lv: 1, b: 0 } } } } },
@@ -420,7 +420,7 @@ async function flyer(frac = DAY) {
   return r;
 }
 
-test('大鳥: とべるのは とんでいる ときだけ。空では 出入り口・まもの・人に さわらない', { timeout: 60000 }, async () => {
+test('大鳥: 飛べるのは とんでいる ときだけ。空では 出入り口・まもの・人に さわらない', { timeout: 60000 }, async () => {
   const { world, bot } = await flyer();
   const ow = MAPS.overworld;
   const e = edgeOfWalkable(ow);
@@ -453,17 +453,17 @@ test('大鳥: とべるのは とんでいる ときだけ。空では 出入り
   ms.symbols.set(sym.id, sym);
   bot.s.invuln = 0;
   bot.send({ t: 'touch', id: sym.id });
-  assert.ok(!bot.s.busy, 'たたかわない');
+  assert.ok(!bot.s.busy, '戦わない');
   // セーブして つづきから: 空から はじまる
   bot.send({ t: 'quit' });
   const c = world.data.characters[bot.char.id];
   assert.equal(c.riding, 'bird');
   bot.send({ t: 'play', id: c.id });
-  assert.ok(bot.s.flying, '空から つづく');
+  assert.ok(bot.s.flying, '空から 続く');
   assert.ok(bot.msgs.filter((m) => m.t === 'enter').pop().fly);
 });
 
-test('大鳥: おりられるのは 歩ける 地面だけ（水の上・建物の中は だめ。ちかくなら よせる）', { timeout: 60000 }, async () => {
+test('大鳥: おりられるのは 歩ける 地面だけ（水の上・建物の中は だめ。近くなら よせる）', { timeout: 60000 }, async () => {
   const { world, bot } = await flyer();
   const ow = MAPS.overworld;
   const g = openGrass(ow);
@@ -494,7 +494,7 @@ test('大鳥: おりられるのは 歩ける 地面だけ（水の上・建物�
   assert.equal(bot.s.char.riding, undefined);
 });
 
-test('大鳥: ミドリナ地方の 南の はし ⇄ 風の海の 北の はしで、となりの 地方へ 飛べる。なかまも いっしょ', { timeout: 60000 }, async () => {
+test('大鳥: ミドリナ地方の 南の はし ⇄ 風の海の 北の はしで、となりの 地方へ 飛べる。なかまも 一緒', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(13), checkPassword: () => true, rateLimit: false, now: () => at(DAY) });
   const papa = new Bot(world, 'パパ');
   const kid = new Bot(world, 'ユイ');
@@ -550,7 +550,7 @@ test('大鳥: ミドリナ地方の 南の はし ⇄ 風の海の 北の はし
   assert.equal(papa.s.map, 'overworld');
 });
 
-test('夜明けのすず・夕焼けのすず: リーダーが 鳴らすと 時間が かわる', { timeout: 60000 }, async () => {
+test('夜明けのすず・夕焼けのすず: リーダーが 鳴らすと 時間が 変わる', { timeout: 60000 }, async () => {
   const { world, bot, c, clock } = await solo(DAY);
   addItem(c, 'dusk_bell', 1);
   addItem(c, 'dawn_bell', 1);
@@ -563,7 +563,7 @@ test('夜明けのすず・夕焼けのすず: リーダーが 鳴らすと 時�
   assert.ok(!c.items.some((e) => e.id === 'dawn_bell' || e.id === 'dusk_bell'), '使うと なくなる');
 });
 
-test('大鳥: 空を とんでいる なかまは 地上の たたかいに まきこまれない', { timeout: 60000 }, async () => {
+test('大鳥: 空を とんでいる なかまは 地上の 戦いに 巻き込まれない', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(17), checkPassword: () => true, rateLimit: false, now: () => at(DAY) });
   const papa = new Bot(world, 'パパ');
   const kid = new Bot(world, 'ユイ');
@@ -581,14 +581,14 @@ test('大鳥: 空を とんでいる なかまは 地上の たたかいに ま�
   world.placeSession(papa.s, 'overworld', g.x + 0.5, g.y + 0.5, 'down', true);
   world.placeSession(kid.s, 'overworld', g.x + 2.5, g.y + 0.5, 'down', true);
   kid.send({ t: 'fly', action: 'call' });
-  assert.ok(kid.s.flying, '自分の 笛で とぶ');
+  assert.ok(kid.s.flying, '自分の 笛で 飛ぶ');
   const ms = mapState(world, 'overworld');
   const sym = { id: 'symB', sp: 'pururin', group: ['pururin'], table: 'plains', zone: 'plains', tod: 'day', x: papa.s.x, y: papa.s.y, busy: false, stun: 0, state: 'wander' };
   ms.symbols.set(sym.id, sym);
   papa.s.invuln = 0;
   papa.send({ t: 'touch', id: sym.id });
   assert.ok(papa.inBattle, 'パパは たたかう');
-  assert.ok(!kid.inBattle && kid.s.busy !== 'battle', '空の ユイは まきこまれない');
+  assert.ok(!kid.inBattle && kid.s.busy !== 'battle', '空の ユイは 巻き込まれない');
   kid.s.x = papa.s.x + 1;
   kid.send({ t: 'joinBattle', sid: papa.s.id });
   assert.ok(!kid.inBattle, '空からは さんか できない');
@@ -598,7 +598,7 @@ test('大鳥: 空を とんでいる なかまは 地上の たたかいに ま�
 test('夜の たのまれごと・笛の 目標は 地図の しるしに 出る', () => {
   const q = subQuests({ flags: { q_ghost_start: 1 }, keyItems: [], items: [] });
   assert.equal(q[0].who, 'night_ghost');
-  assert.equal(q[0].find, 'night_glint', 'さがす 場所');
+  assert.equal(q[0].find, 'night_glint', '探す 場所');
   const r = subQuests({ flags: { q_ghost_start: 1 }, keyItems: ['music_box'], items: [] });
   assert.ok(r[0].ready, 'オルゴールを 見つけたら 報告');
   assert.equal(subQuests({ flags: { q_ghost_start: 1, q_ghost_done: 1 }, keyItems: [], items: [] }).length, 0);

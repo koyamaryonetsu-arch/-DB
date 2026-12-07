@@ -28,29 +28,29 @@ export const POKEMON_ABILITIES = {
   pk_thunder: {
     name: 'かみなり', kana: 'かみなり', kind: 'monster', mp: 18, target: 'enemies',
     effect: { type: 'magic', element: 'bolt', base: [110, 135], thr: 70, status: PARA(0.2) },
-    desc: '空から大きな雷を落として、敵全体に雷のダメージ。マヒさせることもある。', cast: '空がゴロゴロ鳴りだした…！{a}のかみなり！', anim: 'pk_thunder',
+    desc: '空から大きな雷を落として、敵全体に雷のダメージ。マヒさせることもある。', cast: '空がゴロゴロ鳴りだした…！{a}の雷！', anim: 'pk_thunder',
   },
   pk_quickattack: {
     name: 'でんこうせっか', kana: 'でんこうせっか', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.3, acc: 1, critBonus: 0.05 },
-    desc: '目にもとまらぬ速さで体当たりする。敵1体にダメージ。', cast: '{a}のでんこうせっか！', anim: 'pk_quick',
+    desc: '目にも止まらぬ速さで体当たりする。敵1体にダメージ。', cast: '{a}のでんこうせっか！', anim: 'pk_quick',
   },
   pk_pinmissile: {
     name: 'ミサイルばり', kana: 'みさいるばり', kind: 'monster', mp: 8, target: 'enemies',
     effect: { type: 'phys', mult: 0.55, hits: 4, random: true },
-    desc: 'とがった毛をはりのようにとばす。敵にランダムで4回ダメージ。', cast: '{a}の毛がピンと立った！ミサイルばり！', anim: 'pk_quick',
+    desc: 'とがった毛をはりのように飛ばす。敵にランダムで4回ダメージ。', cast: '{a}の毛がピンと立った！ミサイルばり！', anim: 'pk_quick',
   },
 
   // ───────────── ほのお（ヒトカゲ・リザード・リザードン・ブースター）─────────────
   pk_ember: {
     name: 'ひのこ', kana: 'ひのこ', kind: 'monster', mp: 3, target: 'enemy',
     effect: { type: 'magic', element: 'fire', base: [24, 32], thr: 20 },
-    desc: '小さな火の粉をとばして、敵1体に炎のダメージ。', cast: '{a}のひのこ！', anim: 'pk_ember',
+    desc: '小さな火の粉を飛ばして、敵1体に炎のダメージ。', cast: '{a}のひのこ！', anim: 'pk_ember',
   },
   pk_flamethrower: {
     name: 'かえんほうしゃ', kana: 'かえんほうしゃ', kind: 'monster', mp: 9, target: 'enemy',
     effect: { type: 'magic', element: 'fire', base: [100, 120], thr: 50 },
-    desc: 'はげしい炎をふきつけて、敵1体に大きな炎のダメージ。', cast: '{a}のかえんほうしゃ！', anim: 'pk_flame',
+    desc: '激しい炎をふきつけて、敵1体に大きな炎のダメージ。', cast: '{a}のかえんほうしゃ！', anim: 'pk_flame',
   },
   pk_fireblast: {
     name: 'だいもんじ', kana: 'だいもんじ', kind: 'monster', mp: 18, target: 'enemies',
@@ -62,7 +62,7 @@ export const POKEMON_ABILITIES = {
   pk_watergun: {
     name: 'みずでっぽう', kana: 'みずでっぽう', kind: 'monster', mp: 3, target: 'enemy',
     effect: { type: 'magic', element: 'water', base: [24, 32], thr: 20 },
-    desc: '口から水をいきおいよくとばす。敵1体にダメージ。', cast: '{a}のみずでっぽう！', anim: 'pk_water',
+    desc: '口から水を勢いよくとばす。敵1体にダメージ。', cast: '{a}のみずでっぽう！', anim: 'pk_water',
   },
   pk_surf: {
     name: 'なみのり', kana: 'なみのり', kind: 'monster', mp: 10, target: 'enemies',
@@ -77,7 +77,7 @@ export const POKEMON_ABILITIES = {
   pk_aquaring: {
     name: 'アクアリング', kana: 'あくありんぐ', kind: 'monster', mp: 6, target: 'self', role: 'heal',
     effect: { type: 'regen', base: [16, 22], thr: 40, dur: 30 },
-    desc: '水のわで体をつつみ、しばらくのあいだ少しずつHPを回復する。', cast: '{a}の体を、水のわがつつんだ！', anim: 'heal1',
+    desc: '水のわで体を包み、しばらくの間少しずつHPを回復する。', cast: '{a}の体を、水のわが包んだ！', anim: 'heal1',
   },
 
   // ───────────── くさ（フシギダネ・フシギソウ・フシギバナ）─────────────
@@ -89,7 +89,7 @@ export const POKEMON_ABILITIES = {
   pk_razorleaf: {
     name: 'はっぱカッター', kana: 'はっぱかったー', kind: 'monster', mp: 7, target: 'enemies',
     effect: { type: 'phys', mult: 0.95, critBonus: 0.15 },
-    desc: 'するどいはっぱをとばして、敵全体を切りつける。会心が出やすい。', cast: '{a}のはっぱカッター！', anim: 'pk_leaf',
+    desc: 'するどいはっぱを飛ばして、敵全体を切りつける。会心が出やすい。', cast: '{a}のはっぱカッター！', anim: 'pk_leaf',
   },
   pk_sleeppowder: {
     name: 'ねむりごな', kana: 'ねむりごな', kind: 'monster', mp: 5, target: 'enemy',
@@ -104,14 +104,14 @@ export const POKEMON_ABILITIES = {
   pk_synthesis: {
     name: 'こうごうせい', kana: 'こうごうせい', kind: 'monster', mp: 8, target: 'self', role: 'heal',
     effect: { type: 'heal', base: [120, 150], thr: 40 },
-    desc: 'お日様の光をあびて、自分のHPを回復する。', cast: '{a}は光をあびて、元気をとりもどした！', anim: 'heal1',
+    desc: 'お日様の光を浴びて、自分のHPを回復する。', cast: '{a}は光を浴びて、元気を取り戻した！', anim: 'heal1',
   },
 
   // ───────────── ノーマル・あく・ゴースト・エスパー ─────────────
   pk_swift: {
     name: 'スピードスター', kana: 'すぴーどすたー', kind: 'monster', mp: 5, target: 'enemies',
     effect: { type: 'magic', element: 'light', base: [30, 40], thr: 30 },
-    desc: '星の形の光をとばして、敵全体にダメージ。', cast: '{a}のスピードスター！', anim: 'holy',
+    desc: '星の形の光を飛ばして、敵全体にダメージ。', cast: '{a}のスピードスター！', anim: 'holy',
   },
   pk_bodyslam: {
     name: 'のしかかり', kana: 'のしかかり', kind: 'monster', mp: 6, target: 'enemy',
@@ -131,12 +131,12 @@ export const POKEMON_ABILITIES = {
   pk_shadowball: {
     name: 'シャドーボール', kana: 'しゃどーぼーる', kind: 'monster', mp: 9, target: 'enemy',
     effect: { type: 'magic', element: 'dark', base: [100, 120], thr: 50 },
-    desc: '影のかたまりをぶつけて、敵1体に大きな闇のダメージ。', cast: '{a}のシャドーボール！', anim: 'pk_shadow',
+    desc: '影の塊をぶつけて、敵1体に大きな闇のダメージ。', cast: '{a}のシャドーボール！', anim: 'pk_shadow',
   },
   pk_darkpulse: {
     name: 'あくのはどう', kana: 'あくのはどう', kind: 'monster', mp: 10, target: 'enemies',
     effect: { type: 'magic', element: 'dark', base: [70, 88], thr: 50 },
-    desc: '悪い心の波をまわりに広げて、敵全体に闇のダメージ。', cast: '{a}のあくのはどう！', anim: 'pk_shadow',
+    desc: '悪い心の波を周りに広げて、敵全体に闇のダメージ。', cast: '{a}のあくのはどう！', anim: 'pk_shadow',
   },
   pk_hypnosis: {
     name: 'さいみんじゅつ', kana: 'さいみんじゅつ', kind: 'monster', mp: 5, target: 'enemy',
@@ -151,7 +151,7 @@ export const POKEMON_ABILITIES = {
   pk_moonlight: {
     name: 'つきのひかり', kana: 'つきのひかり', kind: 'monster', mp: 8, target: 'self', role: 'heal',
     effect: { type: 'heal', base: [120, 150], thr: 40 },
-    desc: '月の光をあびて、自分のHPを回復する。', cast: '{a}は月の光をあびた！', anim: 'heal1',
+    desc: '月の光を浴びて、自分のHPを回復する。', cast: '{a}は月の光を浴びた！', anim: 'heal1',
   },
   pk_psychic: {
     name: 'サイコキネシス', kana: 'さいこきねしす', kind: 'monster', mp: 10, target: 'enemy',

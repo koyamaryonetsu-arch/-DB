@@ -39,17 +39,17 @@ export const PHANTOM_ABILITIES_C = {
   co_bentou: {
     name: '愛情たっぷり宇宙弁当', kana: 'あいじょうたっぷりうちゅうべんとう', kind: 'skill', job: 'cosmic_okan', mp: 24, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [120, 145], thr: 60 }, { type: 'regen', base: [24, 30], thr: 30 }] },
-    desc: '星の形のおかずがつまった、愛情たっぷりのお弁当。仲間全員のHPを回復して、少しずつ回復する力でつつむ。', cast: '{a}「はい、お弁当！のこさず食べるんやで！」', anim: 'heal_dance',
+    desc: '星の形のおかずがつまった、愛情たっぷりのお弁当。仲間全員のHPを回復して、少しずつ回復する力で包む。', cast: '{a}「はい、お弁当！残さず食べるんやで！」', anim: 'heal_dance',
   },
   co_ai: {
     name: '宇宙一のおかんの愛', kana: 'うちゅういちのおかんのあい', kind: 'skill', job: 'cosmic_okan', mp: 30, target: 'deadAllies', role: 'heal',
     effect: { type: 'revive', hpRatio: 0.6 },
-    desc: 'たおれた仲間全員を、おかんの愛で生き返らせる（HPは6わり）。', cast: '{a}「みんな、起きなさい！ごはんできてるよ！」', anim: 'revive',
+    desc: '倒れた仲間全員を、おかんの愛で生き返らせる（HPは6わり）。', cast: '{a}「みんな、起きなさい！ごはんできてるよ！」', anim: 'revive',
   },
   co_kaji: {
     name: '宇宙の家事全力', kana: 'うちゅうのかじぜんりょく', kind: 'skill', job: 'cosmic_okan', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.35, dur: 45 },
-    desc: 'せんたくも掃除も料理も、光の速さで終わらせる。仲間全員の攻撃力・守備力・素早さが上がる。', cast: '{a}は、宇宙一の速さで家事を終わらせた！', anim: 'buff',
+    desc: '洗濯も掃除も料理も、光の速さで終わらせる。仲間全員の攻撃力・守備力・素早さが上がる。', cast: '{a}は、宇宙一の速さで家事を終わらせた！', anim: 'buff',
   },
   cosmic_okan_sig: {
     name: '宇宙一のカミナリ', kana: 'うちゅういちのかみなり', kind: 'skill', job: 'cosmic_okan', mp: 46, target: 'enemies',
@@ -68,7 +68,7 @@ export const PHANTOM_ABILITIES_C = {
   cc_kesu: {
     name: 'まっさらに消す', kana: 'まっさらにけす', kind: 'skill', job: 'chaos_creator', mp: 16, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 3.7, ignoreDef: 0.3 }, { type: 'erase', below: 0.3 }] },
-    desc: '手をかざして、敵1体を白くぬりつぶす。大ダメージ。HPが3わりより少なくなった敵は、まっさらに消える（ボスとメタルは消えない）。', cast: '{a}が手をかざすと、まわりが白くぬりつぶされていく…！', anim: 'hakai',
+    desc: '手をかざして、敵1体を白くぬりつぶす。大ダメージ。HPが3わりより少なくなった敵は、まっさらに消える（ボスとメタルは消えない）。', cast: '{a}が手をかざすと、周りが白くぬりつぶされていく…！', anim: 'hakai',
   },
   cc_tsukurikae: {
     name: '装備つくりかえ', kana: 'そうびつくりかえ', kind: 'skill', job: 'chaos_creator', mp: 18, target: 'allies', role: 'sup',
@@ -83,7 +83,7 @@ export const PHANTOM_ABILITIES_C = {
   cc_mu: {
     name: '無にかえす光', kana: 'むにかえすひかり', kind: 'skill', job: 'chaos_creator', mp: 26, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'void', base: [175, 205], thr: 80 }, { type: 'erase', below: 0.2 }] },
-    desc: '何もかもを消す、真っ白な光。敵全体に消滅のダメージ。HPが2わりより少なくなった敵は、消えてしまう（ボスとメタルは消えない）。', cast: '{a}「すべて、最初からやりなおしだ」', anim: 'void',
+    desc: '何もかもを消す、真っ白な光。敵全体に消滅のダメージ。HPが2わりより少なくなった敵は、消えてしまう（ボスとメタルは消えない）。', cast: '{a}「全て、最初からやりなおしだ」', anim: 'void',
   },
   cc_sagyoudai: {
     name: '創造神の作業台', kana: 'そうぞうしんのさぎょうだい', kind: 'skill', job: 'chaos_creator', mp: 26, target: 'allies', role: 'heal',
@@ -93,7 +93,7 @@ export const PHANTOM_ABILITIES_C = {
   cc_dama: {
     name: '破壊と創造の玉', kana: 'はかいとそうぞうのたま', kind: 'skill', job: 'chaos_creator', mp: 30, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [240, 280], thr: 90 },
-    desc: 'すべてをこわし、そのあとに新しい星を生む、不思議な玉。敵全体に炎の大ダメージ。', cast: '{a}の手の上で、こわす力と作る力が1つの玉になった！', anim: 'fire3',
+    desc: '全てをこわし、そのあとに新しい星を生む、不思議な玉。敵全体に炎の大ダメージ。', cast: '{a}の手の上で、こわす力と作る力が1つの玉になった！', anim: 'fire3',
   },
   cc_rule: {
     name: '世界のルール書き換え', kana: 'せかいのるーるかきかえ', kind: 'skill', job: 'chaos_creator', mp: 24, target: 'enemies', role: 'sup',
@@ -124,7 +124,7 @@ export const PHANTOM_ABILITIES_C = {
   ds_manin: {
     name: '満員の観客電車', kana: 'まんいんのかんきゃくでんしゃ', kind: 'skill', job: 'dream_stadium', mp: 16, target: 'enemies', crowd: 0.1,
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.4 }, { type: 'crowd', target: 'self', add: 1 }] },
-    desc: '観客をぎっしりのせた電車が、敵全体につっこむ。観客が多いほど強い。スタジアムの観客もふえる。', cast: '{a}の合図で、観客を満員にのせた電車が走ってきた！', anim: 'manin_densha',
+    desc: '観客をぎっしりのせた電車が、敵全体につっこむ。観客が多いほど強い。スタジアムの観客も増える。', cast: '{a}の合図で、観客を満員に乗せた電車が走ってきた！', anim: 'manin_densha',
   },
   ds_seien: {
     name: '大観衆のエール', kana: 'だいかんしゅうのえーる', kind: 'skill', job: 'dream_stadium', mp: 18, target: 'allies', role: 'sup',
@@ -134,17 +134,17 @@ export const PHANTOM_ABILITIES_C = {
   ds_kaisoku: {
     name: '快速ストレート', kana: 'かいそくすとれーと', kind: 'skill', job: 'dream_stadium', mp: 14, target: 'enemy', crowd: 0.1,
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 3.9, critBonus: 0.12 }, { type: 'crowd', target: 'self', add: 1 }] },
-    desc: '快速電車より速い、うなるストレート。敵1体に大ダメージ。会心も出やすく、観客が多いほど強い。観客もふえる。', cast: '{a}の快速ストレート！スピードガンは…200キロ！？', anim: 'ball',
+    desc: '快速電車より速い、うなるストレート。敵1体に大ダメージ。会心も出やすく、観客が多いほど強い。観客も増える。', cast: '{a}の快速ストレート！スピードガンは…200キロ！？', anim: 'ball',
   },
   ds_wave: {
     name: 'スタンドのウェーブ', kana: 'すたんどのうぇーぶ', kind: 'skill', job: 'dream_stadium', mp: 22, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [140, 165], thr: 60 }, { type: 'crowd', target: 'self', add: 1 }] },
-    desc: '観客席を、大きなウェーブが1周する。仲間全員のHPを大きく回復する。観客もふえる。', cast: 'スタンドに、大きなウェーブが起こった！', anim: 'heal_dance',
+    desc: '観客席を、大きなウェーブが1周する。仲間全員のHPを大きく回復する。観客も増える。', cast: 'スタンドに、大きなウェーブが起こった！', anim: 'heal_dance',
   },
   ds_chokutsu: {
     name: 'スタジアム直通特急', kana: 'すたじあむちょくつうとっきゅう', kind: 'skill', job: 'dream_stadium', mp: 24, target: 'enemies', crowd: 0.1,
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.79, hits: 7, random: true }, { type: 'crowd', target: 'self', add: 1 }] },
-    desc: '駅からスタジアムまで止まらない、赤い特急。敵全体に、ランダムで7回ぶつかる。観客が多いほど強く、観客もふえる。', cast: '{a}「スタジアム直通特急、まもなく発車します！」', anim: 'train',
+    desc: '駅からスタジアムまで止まらない、赤い特急。敵全体に、ランダムで7回ぶつかる。観客が多いほど強く、観客も増える。', cast: '{a}「スタジアム直通特急、まもなく発車します！」', anim: 'train',
   },
   ds_makyu: {
     name: '通過列車と消える魔球', kana: 'つうかれっしゃときえるまきゅう', kind: 'skill', job: 'dream_stadium', mp: 22, target: 'enemy', crowd: 0.1,
@@ -156,7 +156,7 @@ export const PHANTOM_ABILITIES_C = {
         { type: 'crowd', target: 'self', add: 1 },
       ],
     },
-    desc: '通過する電車のかげにかくれて、魔球が消える。敵1体に大ダメージ。止まることもある。観客が多いほど強く、観客もふえる。', cast: '電車が通り過ぎると…球が消えた！？', anim: 'ball',
+    desc: '通過する電車のかげにかくれて、魔球が消える。敵1体に大ダメージ。止まることもある。観客が多いほど強く、観客も増える。', cast: '電車が通り過ぎると…球が消えた！？', anim: 'ball',
   },
   ds_lucky7: {
     name: 'ラッキーセブン', kana: 'らっきーせぶん', kind: 'skill', job: 'dream_stadium', mp: 26, target: 'allies', role: 'sup',
@@ -185,12 +185,12 @@ export const PHANTOM_ABILITIES_C = {
   wg_ame: {
     name: 'めぐみの雨', kana: 'めぐみのあめ', kind: 'skill', job: 'weather_god', mp: 20, target: 'allies', role: 'heal', weather: 'rain',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [130, 155], thr: 60 }, { type: 'weather', target: 'self', kind: 'rain', turns: 12 }] },
-    desc: '空を雨にする。仲間全員のHPを回復する。雨の間は、味方の水と回復が強くなり、敵の水と炎が弱くなる。', cast: '{a}が手をひろげると、やさしい雨がふりだした！', anim: 'heal2',
+    desc: '空を雨にする。仲間全員のHPを回復する。雨の間は、味方の水と回復が強くなり、敵の水と炎が弱くなる。', cast: '{a}が手を広げると、優しい雨が降り出した！', anim: 'heal2',
   },
   wg_kaminari: {
     name: 'いかずちの空', kana: 'いかずちのそら', kind: 'skill', job: 'weather_god', mp: 18, target: 'enemies', weather: 'thunder',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'bolt', base: [150, 180], thr: 70 }, { type: 'weather', target: 'self', kind: 'thunder', turns: 12 }] },
-    desc: '敵全体に雷を落として、空をかみなりにする。かみなりの間は、味方の雷と風が強くなり、敵の雷と風が弱くなる。', cast: '{a}が天をあおぐと、雷が落ちてきた！', anim: 'bolt2',
+    desc: '敵全体に雷を落として、空を雷にする。雷の間は、味方の雷と風が強くなり、敵の雷と風が弱くなる。', cast: '{a}が天をあおぐと、雷が落ちてきた！', anim: 'bolt2',
   },
   wg_manatsu: {
     name: '真夏の太陽', kana: 'まなつのたいよう', kind: 'skill', job: 'weather_god', mp: 22, target: 'enemies', weather: 'sun',
@@ -205,7 +205,7 @@ export const PHANTOM_ABILITIES_C = {
   wg_raitei: {
     name: '天のいかずち', kana: 'てんのいかずち', kind: 'skill', job: 'weather_god', mp: 24, target: 'enemy', weather: 'thunder',
     effect: { type: 'magic', element: 'bolt', base: [290, 330], thr: 85 },
-    desc: '天の一番高い所から、ふとい雷を1本落とす。敵1体に雷のとても大きなダメージ。かみなりの日はもっと強い。', cast: '{a}「天のいかずちよ！」', anim: 'bolt2',
+    desc: '天の一番高い所から、ふとい雷を1本落とす。敵1体に雷のとても大きなダメージ。雷の日はもっと強い。', cast: '{a}「天のいかずちよ！」', anim: 'bolt2',
   },
   wg_niji: {
     name: 'にじの架け橋', kana: 'にじのかけはし', kind: 'skill', job: 'weather_god', mp: 28, target: 'allies', role: 'heal',
@@ -221,6 +221,6 @@ export const PHANTOM_ABILITIES_C = {
         { type: 'weatherStrike', base: [200, 235], thr: 100, turns: 14, first: 'thunder' },
       ],
     },
-    desc: '空をひっくり返して、天気を思いのままにかえる、天候の神の最強の技。敵全体に光と天気の力の大ダメージ。敵の天気なら、うばいとって強さを入れ替える。晴れ→雨→かみなりの順にかわる。', cast: '{a}「空よ、ひっくり返れ！」', anim: 'meteor',
+    desc: '空をひっくり返して、天気を思いのままにかえる、天候の神の最強の技。敵全体に光と天気の力の大ダメージ。敵の天気なら、うばいとって強さを入れ替える。晴れ→雨→雷の順に変わる。', cast: '{a}「空よ、ひっくり返れ！」', anim: 'meteor',
   },
 };

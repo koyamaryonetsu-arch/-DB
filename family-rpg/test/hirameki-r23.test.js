@@ -91,7 +91,7 @@ test('第23回の ひらめき技: データ・文字・ねらい・エフェク
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
     assert.ok(a && a.hirameki && HIRAMEKI[id], id);
-    assert.ok(id.startsWith('hi_'), `${id}: hi_ で はじめる`);
+    assert.ok(id.startsWith('hi_'), `${id}: hi_ で 始める`);
     assert.ok(JOBS[a.job], `${id}: 職業 ${a.job}`);
     assert.ok(a.desc && a.cast && a.kana && a.anim, `${id} の 文`);
     assert.match(a.desc, SCOPE[a.target], `${id}（${a.target}）の せつめい: ${a.desc}`);
@@ -152,7 +152,7 @@ test('第20〜22回の 職業には どれも ひらめき技が あり、合体
   const has = (id, side, j) => jobsOf(id, side).has(j);
   assert.ok(has('dt_dai_collab', 0, 'youtuber') && has('dt_dai_collab', 1, 'gamer'), 'ユーチューバー×ゲーマー');
   assert.ok(has('dt_uukanpi', 0, 'police') && has('dt_uukanpi', 1, 'firefighter'), '警察官×消防士');
-  assert.ok(NEW_DUAL.every((id) => DUAL_TECHS[id]), '第23回の 2人技が のこっている');
+  assert.ok(NEW_DUAL.every((id) => DUAL_TECHS[id]), '第23回の 2人技が 残っている');
 });
 
 test('第23回の 合体技: データ・文字・組の 名前・エフェクト', () => {
@@ -176,7 +176,7 @@ test('第23回の 合体技: データ・文字・組の 名前・エフェク�
   assert.equal(new Set(names).size, names.length, '合体技の 名前は かぶらない');
 });
 
-test('第23回の ひらめき技は 全部 たたかいで 使える', () => {
+test('第23回の ひらめき技は 全部 戦いで 使える', () => {
   let used = 0;
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
@@ -201,7 +201,7 @@ test('第23回の ひらめき技は 全部 たたかいで 使える', () => {
   assert.equal(used, NEW_HIRA.length);
 });
 
-test('第23回の ひらめき技は、元の 技を 使い込むと たたかいの 中で ひらめく', () => {
+test('第23回の ひらめき技は、元の 技を 使い込むと 戦いの 中で ひらめく', () => {
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
     const from = HIRAMEKI[id].from;
@@ -241,7 +241,7 @@ function jobFor(list, not) {
   return null;
 }
 
-test('第23回の 合体技は 全部 たたかいで 出せる（2人の MPと 番を 使う）', () => {
+test('第23回の 合体技は 全部 戦いで 出せる（2人の MPと 番を 使う）', () => {
   let n = 0;
   for (const id of NEW_DUAL) {
     const t = DUAL_TECHS[id];
@@ -335,7 +335,7 @@ test('パーティーに 関係する 合体技だけ 出す', () => {
   assert.ok(!dualRelated('dt_honoo_course', partyJobSet([{ job: 'cook' }, { job: 'mage' }])));
 });
 
-test('パーティーの 職業は サーバーと クライアントで おなじ（家族の マスターした 職業を おくる）・ひらめきの賢者も 関係する ヒントだけ', { timeout: 60000 }, async () => {
+test('パーティーの 職業は サーバーと クライアントで おなじ（家族の マスターした 職業を 送る）・ひらめきの賢者も 関係する ヒントだけ', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(5), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   await papa.login('x');

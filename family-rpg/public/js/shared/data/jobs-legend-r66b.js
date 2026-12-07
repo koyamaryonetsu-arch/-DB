@@ -14,7 +14,7 @@ export const LEGEND_R66B_JOBS = {
   // 星の歌姫 か フルーツジッパー → ニューカワイイ（女性だけ）。歌で 仲間 みんなを 強く する
   new_kawaii: {
     id: 'new_kawaii', name: 'ニューカワイイ', kana: 'にゅーかわいい', short: 'ニューカワ', tier: 3, req: ['star_diva'], reqAlt: [['fruit_idol']], body: 1, family: 'magic', color: '#ff7ac8',
-    desc: '新しい「かわいい」で、世界中をむちゅうにする伝説のアイドル。星の歌姫かフルーツジッパーをきわめた女性だけがなれる。かわいい歌で仲間全員を強くして、ハートのビームで敵をうちぬく。',
+    desc: '新しい「かわいい」で、世界中をむちゅうにする伝説のアイドル。星の歌姫かフルーツジッパーを極めた女性だけがなれる。かわいい歌で仲間全員を強くして、ハートのビームで敵をうちぬく。',
     mods: { hp: 1.4, mp: 1.6, str: 0.95, def: 1.2, agi: 1.6, mag: 1.5, heal: 1.6 },
     weapons: ['fan', 'whip', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, heal: 1, agi: 1 },
@@ -24,7 +24,7 @@ export const LEGEND_R66B_JOBS = {
   // 星の歌姫 か アラシ → SMAP（男性だけ）。5人の 歌で 仲間 みんなを 強く する
   smap: {
     id: 'smap', name: 'SMAP', kana: 'すまっぷ', short: 'SMAP', tier: 3, req: ['star_diva'], reqAlt: [['storm_idol']], body: 0, family: 'magic', color: '#2a6ae0',
-    desc: '5人の歌声で日本中を元気にした、伝説の国民的アイドル。星の歌姫かアラシをきわめた男性だけがなれる。5人の歌で仲間全員を強くして、稲妻のステージで敵をけちらす。',
+    desc: '5人の歌声で日本中を元気にした、伝説の国民的アイドル。星の歌姫かアラシを極めた男性だけがなれる。5人の歌で仲間全員を強くして、稲妻のステージで敵をけちらす。',
     mods: { hp: 1.6, mp: 1.5, str: 1.2, def: 1.3, agi: 1.55, mag: 1.45, heal: 1.3 },
     weapons: ['fan', 'whip', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, hp: 1, agi: 1 },
@@ -54,8 +54,8 @@ export const LEGEND_R66B_JOBS = {
 
 // 神殿の うわさ（jobs.js の JOB_HINTS に まぜる。もとの 職業を はじめた 人に だけ、名前を ださずに 聞こえる）
 export const LEGEND_R66B_HINTS = {
-  new_kawaii: '星の歌姫かフルーツジッパーをきわめた女性は、世界中がむちゅうになる、新しい「かわいい」の伝説になれるらしい…',
-  smap: '星の歌姫かアラシをきわめた男性は、5人の歌で日本中を元気にした、伝説のアイドルになれるらしい…',
+  new_kawaii: '星の歌姫かフルーツジッパーを極めた女性は、世界中がむちゅうになる、新しい「かわいい」の伝説になれるらしい…',
+  smap: '星の歌姫かアラシを極めた男性は、5人の歌で日本中を元気にした、伝説のアイドルになれるらしい…',
   oogosho: 'M-1王者と、ほかの超級職を1つきわめた者は、お笑い界のトップに立てるらしい…',
   five_star_chef: '三ツ星シェフと、ほかの超級職を1つきわめた料理人は、星が5つもつくシェフになれるらしい…',
 };

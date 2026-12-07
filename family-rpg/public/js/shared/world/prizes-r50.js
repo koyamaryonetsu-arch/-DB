@@ -146,7 +146,7 @@ export function usePrizeItem(world, s, id, target, reply) {
       const r = grantPrizeMonster(world, s, eff.species);
       if (!r.ok) return reply(false, r.reason || '今は使えない');
       removeItem(c, id, 1);
-      const where = { party: 'パーティーに加わった！', wagon: '馬車に乗った！', tavern: '酒場で待っている。', storage: '仲間がいっぱいなので、魔物あずかり所で待っている。' }[r.where];
+      const where = { party: 'パーティーに加わった！', wagon: '馬車に乗った！', tavern: '酒場で待っている。', storage: '仲間がいっぱいなので、魔物預かり所で待っている。' }[r.where];
       return reply(true, `${c.name}は${it.name}をふいた！\n${MONSTERS[eff.species].name}がやってきた！\n${r.name}が仲間になった！\n${r.name}は${where}`);
     }
     case 'jobBook': {
@@ -156,7 +156,7 @@ export function usePrizeItem(world, s, id, target, reply) {
       if ((target.jobs?.[target.job]?.lv || 1) >= jobLevelCap(target, target.job)) return reply(false, `${target.name}の${jn}は、これ以上修行できない`);
       removeItem(c, id, 1);
       const ups = gainJobBattles(target, eff.n);
-      const lines = [`${used}`, `${target.name}の${jn}の修行が${eff.n}回分すすんだ！`];
+      const lines = [`${used}`, `${target.name}の${jn}の修行が${eff.n}回分進んだ！`];
       if (ups.length) {
         const to = ups[ups.length - 1].lv;
         lines.push(`${jn}のレベルが${to}になった！`);
@@ -204,7 +204,7 @@ export function grantPrizeMonster(world, s, species) {
     return { ok: true, key: r.key, name: r.name, where: r.joined ? r.where : 'tavern' };
   }
   if (c.storage.length >= STORAGE_MAX) {
-    return { ok: false, full: true, reason: `仲間も魔物あずかり所もいっぱいです（${ROSTER_MAX}・${STORAGE_MAX}）。\n酒場でだれかと別れてから使おう` };
+    return { ok: false, full: true, reason: `仲間も魔物預かり所もいっぱいです（${ROSTER_MAX}・${STORAGE_MAX}）。\n酒場でだれかと別れてから使おう` };
   }
   while ([...c.companions, ...c.storage].some((e) => e.key === `m${c.monsterSeq}`)) c.monsterSeq++;
   const key = 'm' + (c.monsterSeq++);

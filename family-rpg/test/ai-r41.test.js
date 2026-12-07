@@ -40,7 +40,7 @@ test('同じ 名前の 技: 1つを 使わない に すると、戦いでは �
   }
 });
 
-test('同じ 名前の 技: 作戦の 画面で 切り替えると、同じ 名前の 技も いっしょに かわる（サーバー）', async () => {
+test('同じ 名前の 技: 作戦の 画面で 切り替えると、同じ 名前の 技も 一緒に 変わる（サーバー）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(7), rateLimit: false });
   const bot = new Bot(world, 'テスト');
   await bot.login();
@@ -58,7 +58,7 @@ test('同じ 名前の 技: 作戦の 画面で 切り替えると、同じ 名�
   assert.ok(!me.autoOff?.includes('dz_behomazun') && !me.autoOff?.includes('hp_behomazun'));
 });
 
-test('強さの くらべ: 同じ レベルの ふつうの 魔物は hard ではない・ボスは いつも hard・レベルが 足りないと hard', () => {
+test('強さの 比べ: 同じ レベルの 普通の 魔物は hard ではない・ボスは いつも hard・レベルが 足りないと hard', () => {
   const party = () => ['hero', 'high_priest', 'archmage', 'god_hand'].map((j, k) => jobChar(j, 58, 9, `p${k}`));
   const mk = (lv, enemies, boss = false) => {
     const ps = ['hero', 'high_priest', 'archmage', 'god_hand'].map((j, k) => jobChar(j, lv, 9, `p${k}`));
@@ -72,7 +72,7 @@ test('強さの くらべ: 同じ レベルの ふつうの 魔物は hard で�
   assert.ok(party().length === 4);
 });
 
-test('ふつうの 魔物には 補助を ほとんど 使わない（ボスには 使う）', () => {
+test('普通の 魔物には 補助を ほとんど 使わない（ボスには 使う）', () => {
   const SUP = new Set(['buff', 'regen', 'status']);
   const count = (boss) => {
     let sup = 0, all = 0;
@@ -88,6 +88,6 @@ test('ふつうの 魔物には 補助を ほとんど 使わない（ボスに�
     return sup / all;
   };
   const field = count(false), boss = count(true);
-  assert.ok(field < 0.05, `ふつうの 魔物 ${(field * 100).toFixed(0)}%`);
-  assert.ok(boss > field, `ボス ${(boss * 100).toFixed(0)}% > ふつう`);
+  assert.ok(field < 0.05, `普通の 魔物 ${(field * 100).toFixed(0)}%`);
+  assert.ok(boss > field, `ボス ${(boss * 100).toFixed(0)}% > 普通`);
 });

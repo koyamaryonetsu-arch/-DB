@@ -69,7 +69,7 @@ test('しくみ: 今の ミドリナ地方に 人を 足すだけ・c9_starfall 
     if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${id} の 絵`);
     else assert.ok(npcOpts(n.sprite), `${id} の みため`);
     assert.ok(!SECRET.test(n.name), `${id} の 名前`);
-    assert.ok(!m.npcs.some((o) => o !== n && !(pairs.has(o.id) && pairs.has(n.id)) && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と かさならない`);
+    assert.ok(!m.npcs.some((o) => o !== n && !(pairs.has(o.id) && pairs.has(n.id)) && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と 重ならない`);
   }
   // 持ち主は 町と 村（ルミナ 2人・ホシフル村 1人・村の 北の 平原 1人）
   assert.equal(m.areaName(Math.floor(npcAnywhere('c9ad_host').n.x), Math.floor(npcAnywhere('c9ad_host').n.y)), 'ルミナの町');
@@ -90,7 +90,7 @@ test('しくみ: 今の ミドリナ地方に 人を 足すだけ・c9_starfall 
   for (const L of LOST9_ITEMS) assert.ok(L.who && L.item && L.place && L.memory.length >= 2 && !SECRET.test(JSON.stringify(L)), L.who);
 });
 
-test('星ふるえで、迷子になった物（一人）: 引き受ける → 3つ さがして 返す（どの じゅんでも・思い出）→ たこ（手が とどかない → はしご）→ ピコ → ごほうび（戦いなし）', async () => {
+test('星ふるえで、迷子になった物（一人）: 引き受ける → 3つ 探して 返す（どの じゅんでも・思い出）→ たこ（手が 届かない → はしご）→ ピコ → ごほうび（戦いなし）', async () => {
   const { bot, c } = await setup(9011, { job: 'mage', flags: OPEN });
   const all = [];
   const talk = async (id, ch) => { const m = await talkTo(bot, id, ch); all.push(...m); return m; };
@@ -120,19 +120,19 @@ test('星ふるえで、迷子になった物（一人）: 引き受ける → 3
     assert.ok(said(msgs, new RegExp(LOST9_ITEMS[i].after.slice(0, 6))), `${i}: 返した あと`);
   }
   // 思い出の 中み（はずれた 音・おそろい・ゆっくり歩いた）
-  assert.ok(said(all, /はずれた音も/) && said(all, /おそろい/) && said(all, /ゆっくり歩いた/));
+  assert.ok(said(all, /外れた音も/) && said(all, /おそろい/) && said(all, /ゆっくり歩いた/));
   // 4つ目（たこ）。ひとりだと 手が とどかない → はしごを かりる → のぼる
   msgs = await talk('c9ad_host');
   assert.ok(said(msgs, /たこが木にひっかかった/));
   assert.equal(q(c, QD.name).find, 'c9ad_tree');
   msgs = await talk('c9ad_tree');
-  assert.ok(said(msgs, /手が、とどかない/) && !c.flags[LOST9.kite], 'ひとりでは とどかない');
+  assert.ok(said(msgs, /手が、届かない/) && !c.flags[LOST9.kite], 'ひとりでは とどかない');
   assert.ok(shows('c9ad_ladder', c));
   msgs = await talk('c9ad_ladder');
   assert.ok(c.flags[LOST9.lad] && !shows('c9ad_ladder', c), 'はしごを かりた');
   msgs = await talk('c9ad_tree');
   assert.ok(c.flags[LOST9.kite] && said(msgs, /はしごを、かけて/) && !said(msgs, /かたぐるま！/));
-  assert.ok(!shows('c9ad_tree', c) && shows('c9ad_tree2', c), 'たこの ない 木に かわる');
+  assert.ok(!shows('c9ad_tree', c) && shows('c9ad_tree2', c), 'たこの ない 木に 変わる');
   assert.equal(q(c, QD.name).who, 'c9ad_o4');
   msgs = await talk('c9ad_o4');
   assert.ok(c.flags[LOST9.r4] && said(msgs, /かたぐるまを、してくれて/));
@@ -188,7 +188,7 @@ test('クエストの 画面・地図の しるし・困っている人（c9_sta
   const T = (s, id) => s.tracks.find((t) => t.id === id);
   const sOpen = shioriOf({ ...none, level: 96, job: 'warrior', jobs: {} });
   const sBefore = shioriOf({ flags: Object.fromEntries(BEFORE.map((f) => [f, true])), items: [], keyItems: [], level: 96, job: 'warrior', jobs: {} });
-  assert.equal(T(sOpen, 'side').total, T(sBefore, 'side').total + 1, '寄り道が 1つ ふえる');
+  assert.equal(T(sOpen, 'side').total, T(sBefore, 'side').total + 1, '寄り道が 1つ 増える');
   assert.ok(T(sOpen, 'side').items.some((x) => x.name === QD.name) && !T(sBefore, 'side').items.some((x) => x.name === QD.name));
   assert.equal(T(sOpen, 'board').total, 38);
   assert.equal(T(sBefore, 'board').total, 35);

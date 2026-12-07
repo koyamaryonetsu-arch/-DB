@@ -88,13 +88,13 @@ async function toBattle(world, A, B, { even = false, teamA = null, teamB = null 
   assert.equal(r.go, true);
   await step(world, [A.bot, B.bot], 2);
   const ctx = [...world.battles.values()].find((x) => x.live?.id === ask.id);
-  assert.ok(ctx, '戦いが はじまった');
+  assert.ok(ctx, '戦いが 始まった');
   return { id: ask.id, ctx };
 }
 
 async function finishBattle(world, bots, ctx, max = 20000) {
   for (let i = 0; i < max && world.battles.get(ctx.id); i++) await step(world, bots, 1);
-  assert.ok(!world.battles.get(ctx.id), '戦いが おわった');
+  assert.ok(!world.battles.get(ctx.id), '戦いが 終わった');
   await step(world, bots, 2);
 }
 
@@ -120,7 +120,7 @@ test('一覧: 闘技場に いる 家族だけ。申し込めない わけ', asy
   assert.equal(live(C.bot, { op: 'invite', sid: A.bot.s.id }).ok, false);
 });
 
-test('申し込み → ことわる: 申し込んだ 人に 知らせ。もう一度 申し込める', async () => {
+test('申し込み → 断る: 申し込んだ 人に 知らせ。もう一度 申し込める', async () => {
   const { world } = await makeWorld(2);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ');
@@ -145,7 +145,7 @@ test('申し込み → ことわる: 申し込んだ 人に 知らせ。もう�
   assert.equal(live(A.bot, { op: 'invite', sid: B.bot.s.id }).ok, true);
 });
 
-test('時間切れ・やめる（申し込みの 間・チームを 選ぶ 間）・闘技場を はなれる', async () => {
+test('時間切れ・やめる（申し込みの 間・チームを 選ぶ 間）・闘技場を 離れる', async () => {
   const { world, clock } = await makeWorld(3);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ');
@@ -155,14 +155,14 @@ test('時間切れ・やめる（申し込みの 間・チームを 選ぶ 間�
   clock.t += LIVE_ASK_MS + 100;
   await step(world, bots, 1);
   assert.equal(lastPush(A.bot).state, 'end');
-  assert.match(lastPush(A.bot).text, /へんじがなかった/);
+  assert.match(lastPush(A.bot).text, /返事がなかった/);
   assert.match(lastPush(B.bot).text, /時間切れ/);
   // 申しこんだ 人が やめる
   live(A.bot, { op: 'invite', sid: B.bot.s.id });
   const id = lastPush(B.bot).id;
   assert.equal(live(A.bot, { op: 'cancel', id }).ok, true);
   assert.match(lastPush(B.bot).text, /ソラが、申し込みをやめたよ/);
-  assert.equal(live(B.bot, { op: 'answer', id, ok: true }).ok, false, 'おわった 申し込みは うけられない');
+  assert.equal(live(B.bot, { op: 'answer', id, ok: true }).ok, false, '終わった 申し込みは うけられない');
   // うけた あとで やめる（チームを 選ぶ 間）
   live(A.bot, { op: 'invite', sid: B.bot.s.id });
   const id2 = lastPush(B.bot).id;
@@ -182,7 +182,7 @@ test('時間切れ・やめる（申し込みの 間・チームを 選ぶ 間�
   live(B.bot, { op: 'answer', id: lastPush(B.bot).id, ok: true });
   B.bot.s.map = 'overworld';
   await step(world, bots, 1);
-  assert.match(lastPush(A.bot).text, /ユイは、闘技場をはなれたみたい/);
+  assert.match(lastPush(A.bot).text, /ユイは、闘技場を離れたみたい/);
   assert.equal(world.monLive.size, 0);
   // 2.5びょうごとに 今の ようすを とどける（とぎれても 立てなおせる）
   goArena(B.bot);
@@ -210,14 +210,14 @@ test('チーム: まちがった チームは だめ・選びなおし（unready
   assert.equal(live(A.bot, { op: 'unready', id }).ok, true);
   assert.equal(lastPush(B.bot).oppReady, false);
   live(B.bot, { op: 'team', id, team: B.keys.slice(1, 3) });
-  assert.equal(world.monLive.get(id).state, 'pick', '1人だけでは はじまらない');
+  assert.equal(world.monLive.get(id).state, 'pick', '1人だけでは 始まらない');
   const r = live(A.bot, { op: 'team', id, team: A.keys.slice(1, 4) });
   assert.equal(r.go, true);
   assert.equal(lastPush(B.bot).state, 'go');
 });
 
 // ───────────── 戦い ─────────────
-test('戦い: a は ふつうの 見え方・b は 敵と みかたを 入れ替えた 見え方。おたがいの コマンドと 作戦の AI', async () => {
+test('戦い: a は 普通の 見え方・b は 敵と みかたを 入れ替えた 見え方。おたがいの コマンドと 作戦の AI', async () => {
   const { world } = await makeWorld(5);
   const A = await player(world, 'ソラ', { manual: 1, lv: 20 });
   const B = await player(world, 'ユイ', { manual: 2, mons: ['wolf', 'frog', 'fuwari', 'dark_bat'], lv: 20 });
@@ -282,7 +282,7 @@ test('戦い: a は ふつうの 見え方・b は 敵と みかたを 入れ替
     fa = A.bot.msgs.length;
     fb = B.bot.msgs.length;
   }
-  assert.ok(!world.battles.get(ctx.id), '戦いが おわった');
+  assert.ok(!world.battles.get(ctx.id), '戦いが 終わった');
   assert.ok(sent.a > 0 && sent.b > 0, `2人とも コマンドを 送った ${JSON.stringify(sent)}`);
   assert.ok(!A.bot.msgs.some((m) => m.t === 'battleRej') && !B.bot.msgs.some((m) => m.t === 'battleRej'), 'コマンドは ことわられない');
   assert.ok(acted.has(b.enemies[0].id), 'b の 命令させろの 魔物が うごいた');
@@ -321,7 +321,7 @@ test('戦い: a は ふつうの 見え方・b は 敵と みかたを 入れ替
   assert.equal(world.monLive.size, 0);
 });
 
-test('レベルを そろえる・オートの 2人（作戦の AI だけ）でも 戦いが おわる・2回目の 勝ちは メダル なし', async () => {
+test('レベルを そろえる・オートの 2人（作戦の AI だけ）でも 戦いが 終わる・2回目の 勝ちは メダル なし', async () => {
   const { world } = await makeWorld(6);
   const A = await player(world, 'ソラ', { lv: 8 });
   const B = await player(world, 'ユイ', { lv: 35, mons: ['wolf', 'frog'] });
@@ -349,7 +349,7 @@ test('レベルを そろえる・オートの 2人（作戦の AI だけ）で�
   if (ea.outcome === 'win' && ea2.outcome === 'win') assert.doesNotMatch(ea2.lines.join(''), /小さなメダル/);
 });
 
-test('ウェイト: b が コマンドを えらんでいる 間も 止まる。b は 自分の 魔物の 作戦を かえられる（a の 魔物は だめ）', async () => {
+test('ウェイト: b が コマンドを 選んでいる 間も 止まる。b は 自分の 魔物の 作戦を かえられる（a の 魔物は だめ）', async () => {
   const { world } = await makeWorld(7);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ', { manual: 1 });
@@ -363,13 +363,13 @@ test('ウェイト: b が コマンドを えらんでいる 間も 止まる。
   assert.ok(mineB.ready, 'b の 魔物の 番');
   const t0 = b.time;
   await step(world, [A.bot, B.bot], 40);
-  assert.equal(b.time, t0, 'b が えらぶ 間は 時間が 止まる');
+  assert.equal(b.time, t0, 'b が 選ぶ 間は 時間が 止まる');
   // 作戦: 自分の 魔物は かえられる → めいれいさせろ を やめると AI が すぐ うごく
   B.bot.send({ t: 'battle', actor: mineB.id, tactics: 'aggressive' });
   assert.equal(mineB.controller, null);
   assert.equal(mineB.tactics, 'aggressive');
   const realB = B.c.companions.find((e) => e.key === B.keys[0]);
-  assert.equal(realB.char.tactics, 'aggressive', 'もとの 仲間に のこる');
+  assert.equal(realB.char.tactics, 'aggressive', 'もとの 仲間に 残る');
   // a の 魔物は かえられない
   const before = b.allies[0].tactics;
   B.bot.send({ t: 'battle', actor: b.allies[0].id, tactics: 'defensive' });
@@ -384,7 +384,7 @@ test('ウェイト: b が コマンドを えらんでいる 間も 止まる。
   await finishBattle(world, [A.bot, B.bot], ctx);
 });
 
-test('通信が とぎれた: しばらくは オート・もどれば つづき（b は 入れ替えた 見え方）・もどらなければ のこった 人の 勝ち（記録なし）', async () => {
+test('通信が とぎれた: しばらくは オート・もどれば 続き（b は 入れ替えた 見え方）・もどらなければ 残った 人の 勝ち（記録なし）', async () => {
   const { world, clock } = await makeWorld(8);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ', { manual: 2 });
@@ -404,7 +404,7 @@ test('通信が とぎれた: しばらくは オート・もどれば つづき
   await B2.login('x');
   B2.send({ t: 'play', id: B.c.id });
   const resume = B2.msgs.find((m) => m.t === 'battleStart');
-  assert.ok(resume?.resume, 'つづきの 戦い');
+  assert.ok(resume?.resume, '続きの 戦い');
   assert.ok(resume.snap.combatants.filter((c) => c.side === 'ally').every((c) => c.charId?.startsWith(B.c.id)));
   assert.deepEqual(resume.mine.sort(), b.enemies.slice(0, 2).map((e) => e.id).sort());
   await step(world, [A.bot, B2], 2);
@@ -418,13 +418,13 @@ test('通信が とぎれた: しばらくは オート・もどれば つづき
   const ea = A.bot.battles.pop();
   assert.equal(ea.outcome, 'win');
   assert.match(ea.lines.join('\n'), /ユイの通信がとぎれてしまった/);
-  assert.match(ea.lines.join('\n'), /記録にはのこらない/);
+  assert.match(ea.lines.join('\n'), /記録には残らない/);
   assert.equal(monArenaRecord(A.c).live[B.c.id], undefined, '記録しない');
   assert.equal(monArenaRecord(B.c).live[A.c.id], undefined);
   assert.equal(A.bot.s.busy, null);
 });
 
-test('ぬけた（ゲームを やめた）: のこった 人の 勝ち。a が ぬけても b に 結果', async () => {
+test('ぬけた（ゲームを やめた）: 残った 人の 勝ち。a が ぬけても b に 結果', async () => {
   const { world } = await makeWorld(9);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ');
@@ -439,7 +439,7 @@ test('ぬけた（ゲームを やめた）: のこった 人の 勝ち。a が 
   assert.equal(world.monLive.size, 0);
 });
 
-test('受付の 画面（だいほん）の 中から: 2人とも 画面を とじてから 戦いが はじまる', async () => {
+test('受付の 画面（だいほん）の 中から: 2人とも 画面を 閉じてから 戦いが 始まる', async () => {
   const { world } = await makeWorld(10);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ');
@@ -475,7 +475,7 @@ test('受付の 画面（だいほん）の 中から: 2人とも 画面を と�
   assert.equal(B.bot.s.busy, 'battle');
 });
 
-test('記録の 手直し: live は のこる・こわれた ものは けす', () => {
+test('記録の 手直し: live は 残る・こわれた ものは けす', () => {
   const c = { monArena: { live: { x: { w: 2, l: 1, first: true }, y: { w: 0, l: 0 }, z: 'bad' } } };
   repairMonArena(c);
   assert.deepEqual(c.monArena.live, { x: { w: 2, l: 1, first: true } });

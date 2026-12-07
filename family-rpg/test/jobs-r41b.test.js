@@ -109,12 +109,12 @@ test('第41回 B の 職業: 雪の女王（賢者＋スーパースターの �
   assert.ok(services.includes('${LEGEND_ORDER.length}こ'), '神殿の 伝説の 一覧（第66回から 数で 出す。LEGEND_ORDER に 入っていれば よい）');
 });
 
-test('第41回 B の 職業: なれる 順番（賢者 か スーパースターを きわめると うわさ → 両方で 雪の女王 → ほかの 超級職も 1つで 第5の精霊）', () => {
+test('第41回 B の 職業: なれる 順番（賢者 か スーパースターを 極めると うわさ → 両方で 雪の女王 → ほかの 超級職も 1つで 第5の精霊）', () => {
   for (const first of ['sage', 'superstar']) {
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
     assert.equal(jobKnown(c, 'snow_queen'), false, '雪の女王は はじめ 秘密');
     master(c, first);
-    assert.equal(jobKnown(c, 'snow_queen'), true, `${first} を きわめると うわさ`);
+    assert.equal(jobKnown(c, 'snow_queen'), true, `${first} を 極めると うわさ`);
     assert.equal(jobUnlocked(c, 'snow_queen'), false, 'もう1つ いる');
     master(c, first === 'sage' ? 'superstar' : 'sage');
     assert.equal(jobUnlocked(c, 'snow_queen'), true);
@@ -124,7 +124,7 @@ test('第41回 B の 職業: なれる 順番（賢者 か スーパースター
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
   assert.equal(jobKnown(c, 'fifth_spirit'), false, '第5の精霊は はじめ 秘密');
   master(c, 'snow_queen');
-  assert.equal(jobKnown(c, 'fifth_spirit'), true, '雪の女王を きわめると うわさ');
+  assert.equal(jobKnown(c, 'fifth_spirit'), true, '雪の女王を 極めると うわさ');
   assert.equal(jobUnlocked(c, 'fifth_spirit'), false, 'ほかの 超級職も いる');
   master(c, 'archmage');
   assert.equal(jobUnlocked(c, 'fifth_spirit'), true);
@@ -216,7 +216,7 @@ test('第41回 B の 技: 6こ・Lv10 が 一番 MP・看板の 技・攻撃技�
   assert.ok(ABILITIES.fifth_spirit_sig.effect.parts[0].base[0] > masterOrig('snow_queen_sig').parts[0].base[1]);
 });
 
-test('第41回 B の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第41回 B の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -344,7 +344,7 @@ test('第41回 B の 職業: タグで 合体技に 入れる（3つ 以上）�
 });
 
 // ───────────── 男の子の 雪の女王 ─────────────
-test('男の子の 雪の女王は「雪の王」（名前・みじかい 名前・うわさ。強さ・技は おなじ）・第5の精霊は 名前も おなじ', () => {
+test('男の子の 雪の女王は「雪の王」（名前・短い 名前・うわさ。強さ・技は おなじ）・第5の精霊は 名前も おなじ', () => {
   assert.equal(jobLabel('snow_queen', boy), '雪の王');
   assert.equal(jobLabel('snow_queen', girl), '雪の女王');
   assert.equal(jobShort('snow_queen', boy), '雪の王');
@@ -469,7 +469,7 @@ test('第41回 B の えんしゅつ: 看板の 技・技の えんしゅつは 
       }
       // 2.2びょう いないで おわる
       for (let i = 0; i < 60; i++) fx.update(40);
-      assert.equal(fx.parts.length, 0, `${anim} が おわらない`);
+      assert.equal(fx.parts.length, 0, `${anim} が 終わらない`);
     }
   }
   assert.equal(playR41bFx(new Effects(), 'fire1', [{ x: 1, y: 1 }]), false);

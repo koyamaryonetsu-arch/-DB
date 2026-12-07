@@ -112,7 +112,7 @@ test('G13: 全部の 品に 手に入れ方が ある（ガチャ・ライバル
 });
 
 // ───────────── ふんばる ─────────────
-test('G13: ふんばる（緑の1UPキノコ）… たおれる ダメージで HP1 で のこる・2回めは のこらない・次の 戦いで また 使える', () => {
+test('G13: ふんばる（緑の1UPキノコ）… 倒れる ダメージで HP1 で 残る・2回めは 残らない・次の 戦いで また 使える', () => {
   assert.ok(GEAR_FX.endure && GEAR_FX.endure.name === 'ふんばる');
   assert.ok(ITEMS.r88_mr_1up.fx.some((x) => x.k === 'endure'));
   assert.ok(r88DetailLines('r88_mr_1up').some((l) => l.includes('ふんばる')));
@@ -126,7 +126,7 @@ test('G13: ふんばる（緑の1UPキノコ）… たおれる ダメージで 
     assert.ok(me.alive);
     assert.ok(ev.lines.some((l) => l.includes(`${me.name}は、ふんばった！`)), ev.lines.join('/'));
     const ev2 = lethal(b, me);
-    assert.ok(!me.alive, '2回めは のこらない');
+    assert.ok(!me.alive, '2回めは 残らない');
     assert.ok(!ev2.lines.some((l) => l.includes('ふんばった')));
   }
   // つけて いない 人・敵は ふんばらない
@@ -180,10 +180,10 @@ test('G13: ホグワーツの 4つの 品 … 2つ・4つで 称号', () => {
   addItem(c, HOGWARTS4[0], 1);
   assert.ok(!setTitles(c).some((t) => t.set === 'hogwarts4'));
   addItem(c, HOGWARTS4[1], 1);
-  assert.deepEqual(setTitles(c).filter((t) => t.set === 'hogwarts4').map((t) => t.title), ['ホグワーツの品さがし']);
+  assert.deepEqual(setTitles(c).filter((t) => t.set === 'hogwarts4').map((t) => t.title), ['ホグワーツの品探し']);
   addItem(c, HOGWARTS4[2], 1);
   c.equip.acc = HOGWARTS4[3];
-  assert.deepEqual(setTitles(c).filter((t) => t.set === 'hogwarts4').map((t) => t.title), ['ホグワーツの品さがし', '4つのりょうの友']);
+  assert.deepEqual(setTitles(c).filter((t) => t.set === 'hogwarts4').map((t) => t.title), ['ホグワーツの品探し', '4つのりょうの友']);
   // こわい 話は 出さない
   for (const id of [...newIds('harrypotter')]) assert.ok(!/分霊|ぶんれい/.test(ITEMS[id].desc), id);
 });
@@ -234,7 +234,7 @@ test('G13: 逆転時計 … 使うと すぐに もう1回 動ける（1つの �
   assert.ok(useGear(b, me, 'use_acc').lines.join('').includes('何も起こらなかった'), '2回めは だめ');
 });
 
-test('G13: 百味ビーンズ … 戦いの はじめに 1つぶ。味ごとに ちがう 力が 1つ つき、一言 出る', () => {
+test('G13: 百味ビーンズ … 戦いの 初めに 1つぶ。味ごとに ちがう 力が 1つ つき、一言 出る', () => {
   assert.equal(BEANS.length, 6);
   for (const x of BEANS) assert.ok(GEAR_FX[x.k], x.k);
   const seen = new Set();
@@ -251,7 +251,7 @@ test('G13: 百味ビーンズ … 戦いの はじめに 1つぶ。味ごとに 
     assert.ok(!b.allies[1].r88Bean, 'つけて いない 人には つかない');
     seen.add(bean.name);
   }
-  assert.ok(seen.size >= 4, `いろいろな 味が 出る（${[...seen]}）`);
+  assert.ok(seen.size >= 4, `色々な 味が 出る（${[...seen]}）`);
 });
 
 test('G13: スーパースター … 3回の 行動の 間 状態異常に ならず 攻撃力が 上がる。キャッピーは ボスに きかない', () => {
@@ -281,7 +281,7 @@ test('G13: スーパースター … 3回の 行動の 間 状態異常に な�
   bb.enemies[0].boss = true;
   const e2 = useGear(bb, bb.allies[0], 'use_head');
   assert.ok(!bb.enemies[0].status.confuse, 'ボスには きかない');
-  assert.ok(e2.lines.some((l) => l.includes('のりうつれなかった')), e2.lines.join('/'));
+  assert.ok(e2.lines.some((l) => l.includes('乗り移れなかった')), e2.lines.join('/'));
   const k2 = hero('mario');
   k2.equip.head = 'r88_mr_cappy';
   let hit = 0;
@@ -320,7 +320,7 @@ test('G13: とびら 2まいと ライバル（5人ずつ・弱い 順・最後�
       const last = rv === list[list.length - 1];
       assert.equal(rivalTier(rv.lv), last ? 100 : den ? 80 : 60, `${rv.id}: Lv${rv.lv}`);
       assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-      assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+      assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
       assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
       assert.ok(ABILITIES[`r88r_${rv.id}`], rv.id);
       for (const id of rv.reward) assert.equal(ITEMS[id].work, rv.work, id);
@@ -333,7 +333,7 @@ test('G13: とびら 2まいと ライバル（5人ずつ・弱い 順・最後�
 });
 
 // ───────────── ガチャ・試練の ごほうび ─────────────
-test('G13: ガチャガチャ（2作品が ならぶ。ライバル・伝説・店・試練の ごほうびは 出ない）', () => {
+test('G13: ガチャガチャ（2作品が 並ぶ。ライバル・伝説・店・試練の ごほうびは 出ない）', () => {
   assert.ok(gachaWorks().includes('harrypotter') && gachaWorks().includes('mario'));
   const ph = gachaPool('harrypotter'), pm = gachaPool('mario');
   assert.equal(ph.all.length, 29);
@@ -373,5 +373,5 @@ test('G13: セーブと 引っ越しコード（ライバル・品・死の 秘�
   assert.equal(itemCount(back, 'r88_mr_1up'), 1);
   assert.equal(back.equip.acc, 'r88_hp_stone');
   assert.equal(gearFxTotals(back).endure, 1);
-  assert.ok(splitCode(code).length <= 1, 'ふつうの セーブは 1通');
+  assert.ok(splitCode(code).length <= 1, '普通の セーブは 1通');
 });

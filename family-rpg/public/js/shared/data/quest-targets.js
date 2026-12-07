@@ -24,25 +24,25 @@ import { askPinQuest } from './subquest-hints.js';
 export const OBJECTIVE_TARGETS = {
   'ホシミばあちゃんの家（村の南東）へ行こう': [{ npc: 'elder' }],
   '星見の丘（村の東門の先）で星の花をつもう': [{ npc: 'star_flower' }],
-  '村にもどってホシミばあちゃんに星の花をわたそう': [{ npc: 'elder' }],
+  '村にもどってホシミばあちゃんに星の花を渡そう': [{ npc: 'elder' }],
   '北のルミナの町へ行き、町長に会おう': [{ npc: 'mayor' }],
   '町長の家（町の北西の建物）を訪ねよう': [{ npc: 'mayor' }],
   '大工のガンテツ（町の南東の家）に会おう': [{ npc: 'carpenter' }],
-  '橋をわたって、東の「なげきの洞窟」へ向かおう': [{ map: 'overworld', x: 153, y: 50 }],
-  'ささやきの森（町の東）のおくで精霊の木を手に入れよう': [{ npc: 'treant' }],
+  '橋を渡って、東の「なげきの洞窟」へ向かおう': [{ map: 'overworld', x: 153, y: 50 }],
+  'ささやきの森（町の東）の奥で精霊の木を手に入れよう': [{ npc: 'treant' }],
   'ルミナの町の大工ガンテツに精霊の木を届けよう': [{ npc: 'carpenter' }],
-  '洞窟のおくへ進もう（地下2階にカギがあるらしい）': [{ map: 'cave_b2', x: 6, y: 26 }],
-  'カギで、おくのとびらを開けよう': [{ npc: 'locked_door' }],
-  'おくの部屋へ進もう（泉で回復してから行こう）': [{ npc: 'boss_rock' }],
-  '守り星の石をホシフル村のホシミばあちゃんに届けよう（おくの宝箱も忘れずに）': [{ npc: 'elder' }],
+  '洞窟の奥へ進もう（地下2階にカギがあるらしい）': [{ map: 'cave_b2', x: 6, y: 26 }],
+  'カギで、奥のとびらを開けよう': [{ npc: 'locked_door' }],
+  '奥の部屋へ進もう（泉で回復してから行こう）': [{ npc: 'boss_rock' }],
+  '守り星の石をホシフル村のホシミばあちゃんに届けよう（奥の宝箱も忘れずに）': [{ npc: 'elder' }],
   '第1章クリア！ホシミばあちゃんに話しかけると、第2章が始まるよ': [{ npc: 'elder' }],
   '村の南のさんばしで、船長さんに会おう': [{ npc: 'captain_pier' }],
   'さんばしの先の、しおかぜ号に話しかけて出航しよう。\nカモメ港は南西の「風の島」': [{ npc: 'ship' }],
   '港長の家（町の真ん中の下）で、話を聞こう': [{ npc: 'harbor_master' }],
   '南の小島の「海鳴りの洞窟」で、光の玉を取り戻そう': [{ map: 'sea', x: 18, y: 61 }, { npc: 'squid_boss' }],
-  '東の「灯台島」へ行って、灯台守に光の玉をわたそう': [{ npc: 'lh_keeper' }],
-  '光の道（嵐の島の北側）から嵐の島へわたり、塔をのぼろう': [{ npc: 'storm_tower' }],
-  '嵐の塔のてっぺんへのぼり、嵐の将軍をたおそう': [{ npc: 'storm_general_npc' }],
+  '東の「灯台島」へ行って、灯台守に光の玉を渡そう': [{ npc: 'lh_keeper' }],
+  '光の道（嵐の島の北側）から嵐の島へ渡り、塔を登ろう': [{ npc: 'storm_tower' }],
+  '嵐の塔のてっぺんへ登り、嵐の将軍を倒そう': [{ npc: 'storm_general_npc' }],
   '風の守り星を、カモメ港の北の「風の祭壇」にもどそう': [{ map: 'sea', x: 24, y: 29 }],
 };
 // 風の笛（sky.js）
@@ -83,10 +83,10 @@ export function subQuests(c) {
     const n = Math.max(0, (c.kills?.wolf || 0) - (c.quests?.wolfBase || 0));
     out.push({ name: 'ウルフ退治', who: 'farmer_wolf', ready: n >= 5, text: n >= 5 ? '牧場のおじさんに報告しよう' : `${Math.min(5, n)}/5ひき` });
   }
-  if (has('bottle_letter') && !f('q_bottle_done')) out.push({ name: 'びんの手紙', who: 'mina', ready: true, text: 'カモメ港のミナにわたそう' });
+  if (has('bottle_letter') && !f('q_bottle_done')) out.push({ name: 'びんの手紙', who: 'mina', ready: true, text: 'カモメ港のミナに渡そう' });
   // 夜だけの たのまれごと（night.js）
   if (f('q_ghost_start') && !f('q_ghost_done')) {
-    if (has('music_box')) out.push({ name: 'ゆうれいのオルゴール', who: 'night_ghost', ready: true, text: '夜のホシフル村で、幽霊の女の子にわたそう' });
+    if (has('music_box')) out.push({ name: 'ゆうれいのオルゴール', who: 'night_ghost', ready: true, text: '夜のホシフル村で、幽霊の女の子に渡そう' });
     else out.push({ name: 'ゆうれいのオルゴール', who: 'night_ghost', find: 'night_glint', ready: false, text: '夜の星見の丘で探そう' });
   }
   // 第3章（story-ch3.js）

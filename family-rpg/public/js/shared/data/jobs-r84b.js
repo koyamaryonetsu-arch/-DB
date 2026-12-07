@@ -15,7 +15,7 @@
 export const JOBS_R84B = {
   musabetsu_student: {
     id: 'musabetsu_student', name: '無差別格闘流の門下生', kana: 'むさべつかくとうりゅうのもんかせい', short: '門下生', tier: 1, req: ['monk', 'jester'], family: 'phys', color: '#d83a3a',
-    desc: 'どんな手を使ってでも勝つ「無差別格闘流」の門下生。水をかぶると素早い水のすがた、お湯をかぶると力強いお湯のすがたになる。武闘家と遊び人をきわめるとなれる。',
+    desc: 'どんな手を使ってでも勝つ「無差別格闘流」の門下生。水をかぶると素早い水の姿、お湯をかぶると力強いお湯の姿になる。武闘家と遊び人を極めるとなれる。',
     mods: { hp: 1.05, mp: 0.8, str: 1.3, def: 0.95, agi: 1.5, mag: 0.55, heal: 0.85 },
     weapons: ['claw', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 1, agi: 1 },
@@ -23,7 +23,7 @@ export const JOBS_R84B = {
   },
   ranma: {
     id: 'ranma', name: '早乙女乱馬', kana: 'さおとめらんま', short: '乱馬', tier: 2, req: ['musabetsu_student'], family: 'phys', color: '#c8202a',
-    desc: 'おさげの、うで自慢の格闘家。水のすがたとお湯のすがたを、うまく使い分ける。敵が強くなるほど強いカウンター「飛竜昇天破」が切り札。門下生をきわめるとなれる。',
+    desc: 'おさげの、腕自慢の格闘家。水の姿とお湯の姿を、うまく使い分ける。敵が強くなるほど強いカウンター「飛竜昇天破」が切り札。門下生を極めるとなれる。',
     mods: { hp: 1.3, mp: 1.0, str: 1.55, def: 1.1, agi: 1.75, mag: 0.65, heal: 0.95 },
     weapons: ['claw', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 1, agi: 1 },
@@ -31,7 +31,7 @@ export const JOBS_R84B = {
   },
   hiryu_master: {
     id: 'hiryu_master', name: '飛竜昇天破の達人', kana: 'ひりゅうしょうてんはのたつじん', short: '飛竜', tier: 3, req: ['ranma'], reqSuper: 1, family: 'phys', color: '#2aa8c8',
-    desc: '竜巻をあやつる、伝説の格闘家。かまえなくても、空から竜巻を落とせる。水とお湯の、両方のよい所も持てる。早乙女乱馬と、ほかの超級職を1つきわめた者だけがなれる。',
+    desc: '竜巻を操る、伝説の格闘家。構えなくても、空から竜巻を落とせる。水とお湯の、両方のよい所も持てる。早乙女乱馬と、ほかの超級職を1つきわめた者だけがなれる。',
     mods: { hp: 1.5, mp: 1.2, str: 1.85, def: 1.25, agi: 1.9, mag: 0.75, heal: 1.1 },
     weapons: ['claw', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 1.5, agi: 1, hp: 0.5 },
@@ -45,6 +45,6 @@ export const R84B_JOBS = R84B_ORDERS.flat();
 
 // 神殿の うわさ（超級職・伝説）
 export const HINTS_R84B = {
-  ranma: '無差別格闘流の門下生をきわめた者は、水とお湯ですがたをかえる、おさげの格闘家になれるらしい…',
-  hiryu_master: '早乙女乱馬と、ほかの超級職を1つきわめた者は、竜巻をあやつる達人になれるらしい…',
+  ranma: '無差別格闘流の門下生を極めた者は、水とお湯で姿を変える、おさげの格闘家になれるらしい…',
+  hiryu_master: '早乙女乱馬と、ほかの超級職を1つきわめた者は、竜巻を操る達人になれるらしい…',
 };

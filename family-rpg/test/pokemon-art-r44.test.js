@@ -65,7 +65,7 @@ test('第44回 ポケモンの え: 19しゅるい 全部 ある（id は デー
     assert.equal(new Set(d.pal).size, d.pal.length, `${id}: pal に おなじ いろが ない`);
     assert.equal(typeof d.draw, 'function', `${id}: draw`);
     if (d.field !== undefined) assert.ok(d.field >= 20 && d.field <= 32, `${id}: field`);
-    assert.equal(d.npc, undefined, `${id}: ふつうの NPC の 大きさ`);
+    assert.equal(d.npc, undefined, `${id}: 普通の NPC の 大きさ`);
   }
 });
 
@@ -85,7 +85,7 @@ test('第44回 ポケモンの え: 2コマ とも かける（いろは パレ�
       assert.deepEqual(out.slice(0, 3), [], `${id} コマ${f}: え から はみだす`);
       sig.push(JSON.stringify(s.pts));
     }
-    assert.notEqual(sig[0], sig[1], `${id}: コマ1 は こうげきの ポーズ`);
+    assert.notEqual(sig[0], sig[1], `${id}: コマ1 は 攻撃の ポーズ`);
     // フィールドの 小さな え（20ドット）でも かける
     const sm = stubG(16, 16);
     assert.doesNotThrow(() => d.draw(sm.g, 1), `${id} 小さい え`);
@@ -98,13 +98,13 @@ test('第44回 ポケモンの え: しんかするほど 大きい。リザー�
   for (const id of BIG) {
     const [w, h] = MONSTER_ART[id].size;
     assert.ok(Math.max(w, h) >= 60, `${id}: 大きい（${w}×${h}）`);
-    assert.ok(MONSTER_ART[id].field >= 26, `${id}: フィールドでも すこし 大きく`);
+    assert.ok(MONSTER_ART[id].field >= 26, `${id}: フィールドでも 少し 大きく`);
   }
   // 小さい ポケモンは ほかの 小さな 魔物と おなじ くらい
   for (const id of ['pikachu', 'charmander', 'squirtle', 'bulbasaur', 'eevee', 'mew']) assert.ok(Math.max(...MONSTER_ART[id].size) <= 36, `${id}: 小さい`);
 });
 
-test('第44回 ポケモンの え: データに ポケモンが あれば その え が つかわれる（データが まだ なければ とばす）', (t) => {
+test('第44回 ポケモンの え: データに ポケモンが あれば その え が 使われる（データが まだ なければ 飛ばす）', (t) => {
   const have = SPECIES.filter((id) => MONSTERS[id]);
   if (!have.length) { t.skip('MONSTERS に まだ ポケモンが ない'); return; }
   for (const id of have) {
@@ -153,12 +153,12 @@ const CASES = [
   ['敵 → みんな', ALLY4, { fromAlly: false, from: { x: 128, y: 80 } }],
 ];
 
-test('第44回 ポケモンの 技: 12この えんしゅつ・あたる じかん・音・みかたの まどの えんしゅつが そろう', () => {
+test('第44回 ポケモンの 技: 12この えんしゅつ・あたる じかん・音・みかたの 窓の えんしゅつが そろう', () => {
   assert.deepEqual([...PK_ANIMS].sort(), [...ANIMS].sort());
   for (const a of ANIMS) {
     assert.ok(Number.isFinite(PK_HIT[a]) && PK_HIT[a] > 0 && PK_HIT[a] <= 900, `${a}: あたる じかん`);
     assert.equal(typeof SFX_PK[PK_SFX[a]], 'function', `${a}: 音`);
-    assert.ok(['bolt', 'claw', 'fire', 'ice', 'wind', 'dark', 'quake'].includes(PK_ALLY_FX[a]), `${a}: みかたの まど`);
+    assert.ok(['bolt', 'claw', 'fire', 'ice', 'wind', 'dark', 'quake'].includes(PK_ALLY_FX[a]), `${a}: みかたの 窓`);
   }
   // 音を ならしても こわれない（Web Audio の まね）
   const calls = [];
@@ -174,7 +174,7 @@ test('第44回 ポケモンの 技: 12この えんしゅつ・あたる じか�
   assert.equal(playPokemonFx(fake, 'pk_spark', [], null, {}), false);
 });
 
-test('第44回 ポケモンの 技: 敵1体・敵ぜんたい・みんな（敵が つかう）の どれでも こわれない・2びょう いないで おわる', () => {
+test('第44回 ポケモンの 技: 敵1体・敵ぜんたい・みんな（敵が 使う）の どれでも こわれない・2びょう いないで 終わる', () => {
   const sprite = fakeCtx();
   const had = 'document' in globalThis, prev = globalThis.document;
   globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => sprite.ctx }) };
@@ -191,7 +191,7 @@ test('第44回 ポケモンの 技: 敵1体・敵ぜんたい・みんな（敵�
         assert.deepEqual(log.nan, [], `${anim} ${name}: NaN`);
         assert.deepEqual(log.neg, [], `${anim} ${name}: マイナスの 半径`);
         assert.ok(t <= 2000, `${anim} ${name}: ${t}ms（2びょう まで）`);
-        assert.ok(t >= PK_HIT[anim], `${anim} ${name}: あたる 前に おわらない`);
+        assert.ok(t >= PK_HIT[anim], `${anim} ${name}: あたる 前に 終わらない`);
       }
     }
   } finally { if (had) globalThis.document = prev; else delete globalThis.document; }

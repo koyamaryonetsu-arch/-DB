@@ -65,7 +65,7 @@ const countPx = (img, f) => {
   return n;
 };
 
-test('第33回の 職業: 11この 職業 すべてに 服・からだ・古い え が ある（データが なくても かける）', () => {
+test('第33回の 職業: 11この 職業 全てに 服・からだ・古い え が ある（データが なくても かける）', () => {
   assert.deepEqual(R33_JOBS, JOBS11);
   assert.deepEqual(Object.keys(R33_OUTFIT), JOBS11);
   assert.deepEqual(Object.keys(R33_BODY), JOBS11);
@@ -82,7 +82,7 @@ test('第33回の 職業: 11この 職業 すべてに 服・からだ・古い 
   for (const job of JOBS11) { const h = R33_BODY[job].hcol; if (h) assert.ok(R33_HAIR[h], `${job} の かみの いろ`); }
 });
 
-test('第33回の 職業の 服: 男女・4方向・かみがた・2コマ・2つの 大きさで かけて、はみ出さない（パレットの きまり）', () => {
+test('第33回の 職業の 服: 男女・4方向・かみがた・2コマ・2つの 大きさで かけて、はみ出さない（パレットの 決まり）', () => {
   for (const job of JOBS11) {
     for (const body of [0, 1]) {
       for (const dir of DIRS) {
@@ -156,7 +156,7 @@ test('第33回の 職業の 服: 服の しゅるい・マント・シルクハ�
   assert.ok(jobBody('harry').glasses33 && jobBody('harry').bolt33, 'まるめがねと いなずまの きず');
   assert.equal(jobBody('kaito').monocle33, 'plain');
   assert.equal(jobBody('kaito_kid').monocle33, 'clover');
-  assert.equal(O('fullmetal', 'iron_armor').sleeveR?.mech, true, '機械の 右腕は よろいでも のこる');
+  assert.equal(O('fullmetal', 'iron_armor').sleeveR?.mech, true, '機械の 右腕は よろいでも 残る');
   assert.ok(O('alchemist', 'iron_armor').handMark && O('state_alchemist').handMark, '錬金の 円の 手袋');
   // 古い え（chars.js）でも 職業の 服（戦士の 服に ならない）
   const warrior = lookToOpts({}, 'warrior', ',cloth,,');
@@ -167,7 +167,7 @@ test('第33回の 職業の 服: 服の しゅるい・マント・シルクハ�
   }
 });
 
-test('第33回の 職業の からだ: めがね・片めがね・きず・機械の うで・かみは よろいを きても のこる', () => {
+test('第33回の 職業の からだ: めがね・片めがね・傷・機械の 腕・かみは よろいを きても 残る', () => {
   const look = { body: 0, style: 'short', hcol: 'brown', tone: 'light' };
   for (const job of ['harry', 'kaito', 'kaito_kid', 'fullmetal', 'homeroom_3b', 'sailor_moon', 'alchemist', 'state_alchemist']) {
     for (const eq of [',iron_armor,,', 'iron_sword,cloth,,']) {
@@ -180,7 +180,7 @@ test('第33回の 職業の からだ: めがね・片めがね・きず・機�
   assert.ok(countPx(paintHero(look, 'warrior', undefined, 'up', 0, 8), gold) < 100, 'ふつうの かみ');
   // はがねの れん金術師の 右うで（ひじから 先が はがねの 色）
   const steel = (r, g, b) => b > r + 12 && b > g && r > 70 && r < 230 && Math.abs(r - g) < 24;
-  assert.ok(countPx(paintHero(look, 'fullmetal', undefined, 'down', 0, 8), steel) > countPx(paintHero(look, 'warrior', undefined, 'down', 0, 8), steel) + 20, '機械の うで');
+  assert.ok(countPx(paintHero(look, 'fullmetal', undefined, 'down', 0, 8), steel) > countPx(paintHero(look, 'warrior', undefined, 'down', 0, 8), steel) + 20, '機械の 腕');
   // ハリーの マフラーは 赤と 金
   const red = (r, g, b) => r > 130 && g < 60 && b < 70;
   assert.ok(countPx(paintHero(look, 'harry', undefined, 'down', 0, 8), red) > countPx(paintHero(look, 'wizard_student', undefined, 'down', 0, 8), red) + 40, 'ハリーの 赤');
@@ -194,10 +194,10 @@ test('第33回の 装備の 見た目: 11この 品（ぶき・よろい・ぼ�
     for (const dir of DIRS) {
       const img = paintHero(look, 'magician', `${w},cloth,,`, dir, 0, 8);
       checkImg(img, `${w} ${dir}`);
-      assert.notEqual(key(img), key(paintHero(look, 'magician', 'oak_staff,cloth,,', dir, 0, 8)), `${w} ${dir} は ふつうの つえと ちがう`);
+      assert.notEqual(key(img), key(paintHero(look, 'magician', 'oak_staff,cloth,,', dir, 0, 8)), `${w} ${dir} は 普通の つえと ちがう`);
     }
   }
-  assert.notEqual(key(paintHero(look, 'fullmetal', 'automail_arm,cloth,,', 'down', 0, 8)), key(paintHero(look, 'fullmetal', 'iron_claw,cloth,,', 'down', 0, 8)), '機械のうでは 鋼の いろ');
+  assert.notEqual(key(paintHero(look, 'fullmetal', 'automail_arm,cloth,,', 'down', 0, 8)), key(paintHero(look, 'fullmetal', 'iron_claw,cloth,,', 'down', 0, 8)), '機械の腕は 鋼の いろ');
   assert.equal(headOf('silk_hat', 'warrior', 'cloth', outfitOf({ cloth: '#fff' }, 'warrior', 'cloth', false)).kind, 'silk33');
   assert.ok(outfitOf({ cloth: '#fff', skin: 0 }, 'warrior', 'kid_mantle', false).r33?.drape, '怪盗の白いマント');
   assert.ok(outfitOf({ cloth: '#fff', skin: 0 }, 'warrior', 'school_robe', false).r33?.tie, '魔法学校のローブ');
@@ -314,7 +314,7 @@ test('第33回の 技の データ: 看板の技は <職業の id>_sig の え�
     // みかたに かける 技は、みかたの えんしゅつ（がめんの 下に 出す）
     if (/^(ally|allies|self)$/.test(a.target)) assert.ok(PARTY_ANIMS7.has(a.anim), `${id} (${a.target}) の ${a.anim}`);
   }
-  assert.ok(used.size >= 25, `つかわれて いる えんしゅつ ${used.size}`);
+  assert.ok(used.size >= 25, `使われて いる えんしゅつ ${used.size}`);
 });
 
 // ───────────── えんしゅつ ─────────────
@@ -352,7 +352,7 @@ function runFx(fx, limit = 4000) {
   return { t, log };
 }
 
-test('第33回の えんしゅつ: 全部 単体・全体・みかた（がめんの 下）で 出て、2.2びょう いないに おわる（NaN なし）', () => {
+test('第33回の えんしゅつ: 全部 単体・全体・みかた（がめんの 下）で 出て、2.2びょう いないに 終わる（NaN なし）', () => {
   assert.equal(R33_ANIMS.size, R33_SIGS.length + R33_MOVES.length);
   assert.equal(R33_SIGS.length, 11);
   withFakeDocument(() => {
@@ -370,10 +370,10 @@ test('第33回の えんしゅつ: 全部 単体・全体・みかた（がめ�
       assert.ok(fx.parts.length > 0, `${anim} の つぶ`);
       for (const p of fx.parts) {
         if (typeof p.x !== 'number' || p.kind === 'flash' || p.kind === 'shake') continue;
-        assert.ok(p.x > -80 && p.x < BW + 80 && p.y > -60 && p.y < BH + 60, `${anim} の つぶ ${p.kind} が とおい (${p.x},${p.y})`);
+        assert.ok(p.x > -80 && p.x < BW + 80 && p.y > -60 && p.y < BH + 60, `${anim} の つぶ ${p.kind} が 遠い (${p.x},${p.y})`);
       }
       const { t, log } = runFx(fx);
-      assert.ok(t <= 2200, `${anim} ${ts.length} が ながい ${t}ms`);
+      assert.ok(t <= 2200, `${anim} ${ts.length} が 長い ${t}ms`);
       assert.ok(log.calls > 60, `${anim} を かいた`);
       assert.deepEqual(log.nan, [], `${anim} の NaN`);
     }
@@ -381,7 +381,7 @@ test('第33回の えんしゅつ: 全部 単体・全体・みかた（がめ�
   });
 });
 
-test('第33回の えんしゅつ: あたる じかん（JOB7_HIT）に まとに 光が ある・みかたの えんしゅつ・ほかの ファイルと かさならない', () => {
+test('第33回の えんしゅつ: あたる じかん（JOB7_HIT）に まとに 光が ある・みかたの えんしゅつ・ほかの ファイルと 重ならない', () => {
   // こうげきの えんしゅつは あたる じかんの ころに まとで impact
   for (const [anim, hit] of Object.entries(JOB7_HIT)) {
     assert.ok(R33_ANIMS.has(anim), anim);
@@ -398,7 +398,7 @@ test('第33回の えんしゅつ: あたる じかん（JOB7_HIT）に まと�
   const fake = new Proxy({}, { get: () => () => undefined });
   for (const anim of R33_ANIMS) {
     assert.equal(playJob7Fx(fake, anim, [], null, {}), false, `${anim} まと なし`);
-    for (const f of [playJobFx, playJob2Fx, playJob3Fx, playJob4Fx, playJob5Fx, playJob6Fx]) assert.equal(f(fake, anim, [{ x: 100, y: 60 }], null, {}), false, `${anim} が ほかの ファイルと かさなる`);
+    for (const f of [playJobFx, playJob2Fx, playJob3Fx, playJob4Fx, playJob5Fx, playJob6Fx]) assert.equal(f(fake, anim, [{ x: 100, y: 60 }], null, {}), false, `${anim} が ほかの ファイルと 重なる`);
     assert.ok(!R27_ANIMS.has(anim), anim);
   }
   for (const anim of ['fire1', 'slash', 'rurouni_sig', 'kisatsu_sig', 'no_such_anim', 'warrior_sig', 'r33_no_such']) assert.equal(playJob7Fx(fake, anim, [{ x: 100, y: 60 }], null, {}), false, anim);
@@ -426,7 +426,7 @@ test('第33回の えんしゅつ: 音・battle.js と battlefx.js の つなぎ
   const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.match(battle, /\.\.\.JOB7_SFX/);
   assert.match(battle, /Object\.assign\(HIT_DELAY, JOB7_HIT\)/);
-  assert.equal(battle.split('PARTY_ANIMS7.has(anim)').length - 1, 2, 'みかたの えんしゅつ（がめんの 下に 出す・R27 の えんしゅつを かさねない）');
+  assert.equal(battle.split('PARTY_ANIMS7.has(anim)').length - 1, 2, 'みかたの えんしゅつ（がめんの 下に 出す・R27 の えんしゅつを 重ねない）');
   const src = readFileSync(new URL('../public/js/client/render/battlefx.js', import.meta.url), 'utf8');
   assert.match(src, /playJob7Fx\(this, anim/);
   assert.match(src, /JOB7_FINE/);
@@ -435,6 +435,6 @@ test('第33回の えんしゅつ: 音・battle.js と battlefx.js の つなぎ
   for (const k of Object.keys(JOB7_FINE)) {
     assert.ok(k.startsWith('j7'), k);
     for (const F of [JOB_FINE, JOB2_FINE, JOB3_FINE, JOB4_FINE, JOB5_FINE, JOB6_FINE, R27_FINE]) assert.ok(!(k in F), k);
-    assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と かさなる`);
+    assert.ok(!new RegExp(`^  ${k}\\(`, 'm').test(fine), `${k} が battlefx.js の FINE と 重なる`);
   }
 });

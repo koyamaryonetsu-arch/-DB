@@ -16,7 +16,7 @@ function mk(job, lv = 30, extra = {}) {
   return Object.assign(c, extra);
 }
 
-test('物理: ふつうの 攻撃の 何倍か（威力×1.5）', () => {
+test('物理: 普通の 攻撃の 何倍か（威力×1.5）', () => {
   const w = mk('warrior');
   const p = skillPower('daichi', w);
   assert.equal(p.parts.length, 1);
@@ -98,13 +98,13 @@ test('回復: 今の 回復魔力で どれくらい 回復するか', () => {
   assert.match(battleSkillText('hoimi', { job: 'priest', jobs: {} }), /HPを約26〜34回復/);
 });
 
-test('補助の 技は 効果の 文（数の かわりに）', () => {
+test('補助の 技は 効果の 文（数の 代わりに）', () => {
   const w = mk('warrior');
   assert.match(skillPowerLine('baikiruto', w), /攻撃力1\.3倍/);
   assert.equal(skillPower('baikiruto', w).text, '');
 });
 
-test('すべての 技で こわれない（セーブの キャラ・戦いの pc・人 なし）', () => {
+test('全ての 技で こわれない（セーブの キャラ・戦いの pc・人 なし）', () => {
   const chars = [mk('warrior'), mk('mage', 60), { job: 'priest', jobs: {}, pow: { mag: 50, heal: 90 } }, null];
   for (const id of Object.keys(ABILITIES)) {
     for (const c of chars) {

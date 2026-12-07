@@ -34,7 +34,7 @@ export function setupGaia(b) {
   head.baseName = head.name = 'ガイアイーターの頭';
   const lines = [];
   if (partOf(b, GAIA_BODY)) lines.push('ガイアイーターの頭は、かたい体に守られている…！');
-  if (partOf(b, GAIA_TAIL)) lines.push('しっぽが、体に島の土をはこんでいる…！');
+  if (partOf(b, GAIA_TAIL)) lines.push('しっぽが、体に島の土を運んでいる…！');
   if (lines.length) b.emit({ t: 'msg', lines, fx: { type: 'gaia_start' }, dur: 1800 });
 }
 
@@ -78,7 +78,7 @@ export function gaiaDamage(b, c, t, dmg, info, ev) {
     k = conf.guard ?? 0.4;
     if (!ev.gaiaGuard) {
       ev.gaiaGuard = t.id;
-      say('guard', '（かたい体に守られて、頭にダメージがとどきにくい…！）');
+      say('guard', '（かたい体に守られて、頭にダメージが届きにくい…！）');
     }
   } else if (conf.part === 'body' && !ev.dual && info?.element !== 'blast') {
     k = conf.shell ?? 0.5;
@@ -130,7 +130,7 @@ export function gaiaKill(b, t, ev) {
   if (!conf || t.side !== 'enemy' || conf.part === 'head') return;
   if (!partOf(b, GAIA)) return;
   const lines = conf.part === 'tail'
-    ? ['しっぽがちぎれた！', 'もう、体に土をはこべない！']
+    ? ['しっぽがちぎれた！', 'もう、体に土を運べない！']
     : ['頭を守っていた体が、くずれおちた！', '頭がむき出しになった！'];
   if (ev) {
     (ev.postLines = ev.postLines || []).push(...lines);

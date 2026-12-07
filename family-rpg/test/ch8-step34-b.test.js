@@ -197,7 +197,7 @@ const palCheck = (id, frames) => {
   }
   return shots;
 };
-test('絵: 新しい 絵 3しゅ・のこり 2しゅは 今の 絵の 色がえ。ボスは 2倍の こまかさ（artScale 0.5）・ハデロスの おこった すがたと 小鬼の パニックは コマ 2・3', () => {
+test('絵: 新しい 絵 3しゅ・残り 2しゅは 今の 絵の 色がえ。ボスは 2倍の こまかさ（artScale 0.5）・ハデロスの おこった 姿と 小鬼の パニックは コマ 2・3', () => {
   let fresh = 0;
   for (const sp of C8B_MINIONS) {
     const m = MONSTERS[sp];
@@ -245,7 +245,7 @@ test('小鬼: 2ひきが 動く たびに しるしが へる → ひそひそ�
     assert.ok(ev.c8bImpLeft, `${i}`);
     if (ev.c8bImpLeft.plot && !plotEv) plotEv = ev;
   }
-  assert.ok(plotEv && plotEv.c8bImpLeft.left === ic.plot, 'ひそひそ相談の はじまり');
+  assert.ok(plotEv && plotEv.c8bImpLeft.left === ic.plot, 'ひそひそ相談の 始まり');
   assert.equal(b.c8imps.left, 1);
   assert.ok(plotting(b) && pub(pa).plot === 1 && pub(pn).plot === 1);
   turn(b, pn, { type: 'incapacitated' });
@@ -303,7 +303,7 @@ test('小鬼: 相談の 間に 1回で 大きな ダメージを 当てると �
   assert.ok(!impBigBefore(b, hero));
 });
 
-test('小鬼: かたほうが たおれると のこった ほうは パニック（あたふた・ダメージ ×1.5）→ たおせないと カンカン（強く はやく）→ 一人ばけばけ', () => {
+test('小鬼: かたほうが 倒れると 残った ほうは パニック（あたふた・ダメージ ×1.5）→ 倒せないと カンカン（強く はやく）→ 一人ばけばけ', () => {
   const b = bossBattle('imps');
   const [pa, pn] = impsOfB(b);
   const ic = impsConf(pa);
@@ -354,7 +354,7 @@ test('小鬼: かたほうが たおれると のこった ほうは パニッ�
   assert.equal(monsterDrops(C8_PANIC).length, 0);
 });
 
-test('小鬼: 知っている 人は 相談に 大きな 一撃・パニックを ねらう・前触れで 守る。ふつうの オートは HPが へっていれば よく 守る', () => {
+test('小鬼: 知っている 人は 相談に 大きな 一撃・パニックを ねらう・前触れで 守る。普通の オートは HPが へっていれば よく 守る', () => {
   const b = bossBattle('imps');
   const [pa, pn] = impsOfB(b);
   b.knowsCh6 = true;
@@ -401,7 +401,7 @@ test('小鬼: 知っている 人は 相談に 大きな 一撃・パニック�
 });
 
 // ───────────── よみの王ハデロス ─────────────
-test('ハデロス（青い 炎）: 氷に 弱く 炎に 強い。every 回で 魂の契約 → 動く たびに すいとる → 魂を いただく（たおれる）', () => {
+test('ハデロス（青い 炎）: 氷に 弱く 炎に 強い。every 回で 魂の契約 → 動く たびに 吸い取る → 魂を いただく（倒れる）', () => {
   const hc = hadesConf({ species: C8_HADES });
   const b = bossBattle('hades');
   const h = hadesOf(b);
@@ -425,7 +425,7 @@ test('ハデロス（青い 炎）: 氷に 弱く 炎に 強い。every 回で �
   for (let i = 0; i < hc.contract.turns; i++) {
     const hp0 = x.hp, hh = h.hp;
     const e = turn(b, h);
-    assert.ok(e.c8bDrain && x.hp < hp0 && h.hp > hh, `${i}: すいとる`);
+    assert.ok(e.c8bDrain && x.hp < hp0 && h.hp > hh, `${i}: 吸い取る`);
     assert.equal(h.telegraph, null);
   }
   assert.ok(hadesBigBefore(b, x, h) || h.c8hd.contract.left === 0);
@@ -437,7 +437,7 @@ test('ハデロス（青い 炎）: 氷に 弱く 炎に 強い。every 回で �
   assert.equal(h.c8hd.left, hc.contract.every);
 });
 
-test('ハデロス: 契約の 間に 炎を 当てると 契約しょが もえる（助かる・あちちっで 1回 動けない）。炎で ない ときは もえない', () => {
+test('ハデロス: 契約の 間に 炎を 当てると 契約書が 燃える（助かる・あちちっで 1回 動けない）。炎で ない ときは もえない', () => {
   const b = bossBattle('hades');
   const h = hadesOf(b);
   const hero = b.allies[0];
@@ -471,7 +471,7 @@ test('ハデロス: 契約の 間に 炎を 当てると 契約しょが もえ�
   assert.ok(fires() < fire);
 });
 
-test('ハデロス: HP が へると かみが 赤く ちらちら（前触れ）→ p2At で 止まる → おこった 赤い 炎（弱点が ひっくりかえる・契約しょは もえる）', () => {
+test('ハデロス: HP が へると かみが 赤く ちらちら（前触れ）→ p2At で 止まる → おこった 赤い 炎（弱点が ひっくりかえる・契約書は 燃える）', () => {
   const hc = hadesConf({ species: C8_HADES });
   const b = bossBattle('hades');
   const h = hadesOf(b);
@@ -561,7 +561,7 @@ test('ハデロス（赤い 炎）: every 回で よみの大噴火（守ると 
   assert.equal(monsterDrops(C8_HADES).filter((x) => x.kind === 'boss').length, 1);
 });
 
-test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが おわる（しかけが 動く）。ゲストの カイと いっしょ', () => {
+test('シミュレーター: 知っている 人・知らない 人・完全オートで 戦いが 終わる（しかけが 動く）。ゲストの カイと 一緒', () => {
   const r = ch8Run('imps', 84, true, 8080);
   assert.ok(['win', 'lose'].includes(r.outcome) && r.quarrels >= 1, JSON.stringify(r));
   if (r.outcome === 'win') assert.ok(r.panics === 1, JSON.stringify(r));
@@ -603,7 +603,7 @@ test('宝箱: よみの 海底神殿 1〜8階に ★5の 装備 1つ（レア度
   assert.ok(ITEMS.c8bt_pearl_fan.atk < ITEMS.c8p_parrot_fan.atk && ITEMS.c8bt_lantern_staff.atk < ITEMS.c8j_snake_staff.atk);
 });
 
-test('ボスの 品・時をこえる手紙の ごほうび: 一番 強い こんぼう・やり・短剣。名前は かぶらない', () => {
+test('ボスの 品・時を越える手紙の ごほうび: 一番 強い こんぼう・やり・短剣。名前は かぶらない', () => {
   for (const [boss, [acc, weapon]] of Object.entries(C8B_DROPS)) {
     const m = MONSTERS[boss];
     assert.deepEqual(m.drops.boss, [acc]);
@@ -621,7 +621,7 @@ test('ボスの 品・時をこえる手紙の ごほうび: 一番 強い こ�
   for (const list of Object.values(C8B_LETTER_REWARDS)) {
     const [id] = list[0];
     assert.ok(ITEMS[id] && ITEMS[id].src === 'letter7' && starsOf(id) === 5, id);
-    assert.equal(rareWhereText(id), '時をこえる手紙でしか手に入らない');
+    assert.equal(rareWhereText(id), '時を越える手紙でしか手に入らない');
     for (const [mat] of list.slice(1)) assert.ok(['mat', 'use'].includes(ITEMS[mat]?.type), mat);
   }
   const names = new Map();
@@ -631,7 +631,7 @@ test('ボスの 品・時をこえる手紙の ごほうび: 一番 強い こ�
 });
 
 // ───────────── 技の せつめい・エフェクト・がめん・背景・曲 ─────────────
-test('技の せつめい: 1文めだけで 何を するか わかる（スマホの たて持ちは 1文めだけ。30字くらいまで）', () => {
+test('技の せつめい: 1文めだけで 何を するか 分かる（スマホの たて持ちは 1文めだけ。30字くらいまで）', () => {
   for (const [id, a] of Object.entries(C8B_ABILITIES)) {
     assert.equal(ABILITIES[id], a, id);
     const s = firstSentence(a.desc);
@@ -660,7 +660,7 @@ test('エフェクト: 技の anim は 全部 ある・大技は がめんの �
   assert.equal(C8A_FINE.c8bghost, C8B_FINE.c8bghost);
 });
 
-test('がめん: ばけばけ・契約・噴火の しるし・ひそひそ・けんか・あたふた・カンカン・ちらちら・契約された 人の まど・バナー', () => {
+test('がめん: ばけばけ・契約・噴火の しるし・ひそひそ・けんか・あたふた・カンカン・ちらちら・契約された 人の 窓・バナー', () => {
   for (const id of C8B_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id) && C8A_OWN_TELE.includes(id), id);
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
@@ -713,7 +713,7 @@ test('がめん: ばけばけ・契約・噴火の しるし・ひそひそ・�
   assert.deepEqual(sc.banners.map((b) => b[1]), ['danger', 'danger', 'combo', 'combo', 'danger', 'danger', 'danger', 'combo']);
 });
 
-test('背景・曲: よみの 海底神殿（2つ）・よみの王の 間。曲は パートの ながさが そろう', () => {
+test('背景・曲: よみの 海底神殿（2つ）・よみの王の 間。曲は パートの 長さが そろう', () => {
   for (const id of ['yomi_temple', 'yomi_deep', 'yomi_throne']) {
     const d = battleBgSpec(id);
     assert.ok(d && d.deco === id && d.sky.length >= 3 && d.ground.length === 2, id);
@@ -725,7 +725,7 @@ test('背景・曲: よみの 海底神殿（2つ）・よみの王の 間。曲
 });
 
 // ───────────── 文字 ─────────────
-test('文字: 新しい ファイルは 小学校の 漢字（＋ ゆるした 字）・スペース なし', () => {
+test('文字: 新しい ファイルは 小学校の 漢字（＋ 許した 字）・スペース なし', () => {
   const files = ['monsters-c8b.js', 'abilities-c8b.js', 'items-c8b.js', 'encounters-c8b.js', 'companions-c8b.js'].map((f) => `public/js/shared/data/${f}`)
     .concat(['public/js/shared/battle-c8b.js', 'public/js/client/battle-c8b.js']);
   const all = gameFiles();

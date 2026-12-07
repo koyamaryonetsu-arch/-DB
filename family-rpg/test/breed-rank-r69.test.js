@@ -18,7 +18,7 @@ test('ヴァルドラゴン ＋ いかずちタイガー（S どうし）→ い
   }
 });
 
-test('配合だけで 生まれる 子は、きまった 組み合わせの 親の 高いほうより ランクが 下がらない', () => {
+test('配合だけで 生まれる 子は、決まった 組み合わせの 親の 高いほうより ランクが 下がらない', () => {
   for (const r of BREED_RECIPES) {
     if (!MONSTERS[r.child] || !MONSTER_FRIENDS[r.child]?.breedOnly) continue;
     const ids = [r.a, r.b].filter((x) => typeof x === 'string' && MONSTERS[x]);

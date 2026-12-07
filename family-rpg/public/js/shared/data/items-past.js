@@ -39,22 +39,22 @@ const KS = PAST_K.toki_shrine, KF = PAST_K.overworld_past, KR = PAST_K.toki_ruin
 // ───── 千年前の ホシフルの里の 店（ランク10・★1）─────
 const SHOP = {
   // 武器
-  p6_kodai_sword: { ...W('sword'), name: 'いにしえの剣', price: 12800, desc: '千年前の里の鍛冶屋が、星の鉄を打ってつくった剣。まっすぐで、ずしりと重い。' },
+  p6_kodai_sword: { ...W('sword'), name: 'いにしえの剣', price: 12800, desc: '千年前の里の鍛冶屋が、星の鉄を打ってつくった剣。真っ直ぐで、ずしりと重い。' },
   p6_kodai_axe: { ...W('axe'), name: '大木わりのオノ', bonus: { agi: -3 }, price: 13500, desc: '千年前の森の大木も、ひとふりでわるオノ。一撃がとても強い。' },
-  p6_kodai_dagger: { ...W('dagger'), name: 'こはくの短剣', bonus: { agi: 10 }, price: 9500, desc: 'こはく色のつかの、軽い短剣。すばやく動ける。' },
-  p6_kodai_spear: { ...W('spear'), name: 'ときわのやり', bonus: { agi: 2 }, price: 11800, desc: '一年中みどりの木でつくった、長いやり。よくとどく。' },
+  p6_kodai_dagger: { ...W('dagger'), name: 'こはくの短剣', bonus: { agi: 10 }, price: 9500, desc: 'こはく色のつかの、軽い短剣。素早く動ける。' },
+  p6_kodai_spear: { ...W('spear'), name: 'ときわのやり', bonus: { agi: 2 }, price: 11800, desc: '一年中緑の木でつくった、長いやり。よくとどく。' },
   p6_kodai_claw: { ...W('claw'), name: '森ぬしのツメ', bonus: { agi: 6 }, price: 11600, desc: '森のぬしのツメのように、太くてするどいツメ。' },
-  p6_kodai_whip: { ...W('whip'), name: 'いにしえのつたムチ', price: 11400, desc: '千年前の森のつたをあんだ、じょうぶなムチ。' },
+  p6_kodai_whip: { ...W('whip'), name: 'いにしえのつたムチ', price: 11400, desc: '千年前の森のつたをあんだ、丈夫なムチ。' },
   p6_kodai_staff: { ...W('staff'), name: '星見の古木のつえ', bonus: { mag: 44, heal: 26 }, price: 11400, desc: '星を見る丘の、古い木のえだでつくったつえ。呪文の力が上がる。' },
-  p6_kodai_fan: { ...W('fan'), name: 'みどりの大葉のおうぎ', bonus: { agi: 15 }, price: 10400, desc: '千年前の森の、大きな葉でつくったおうぎ。体が軽くなる。' },
+  p6_kodai_fan: { ...W('fan'), name: '緑の大葉のおうぎ', bonus: { agi: 15 }, price: 10400, desc: '千年前の森の、大きな葉でつくったおうぎ。体が軽くなる。' },
   p6_kodai_boomerang: { ...W('boomerang'), name: 'いにしえのブーメラン', price: 11400, desc: '千年前のかりの道具。森の中を、ぐるりと回ってもどってくる。敵全体に当たる。' },
-  p6_kodai_bat: { ...W('bat'), name: '古木のバット', bonus: { agi: 2 }, price: 11400, desc: 'たおれた古い木からけずりだした、重いバット。ゴツンとひびく。' },
+  p6_kodai_bat: { ...W('bat'), name: '古木のバット', bonus: { agi: 2 }, price: 11400, desc: '倒れた古い木からけずりだした、重いバット。ゴツンとひびく。' },
   // 防具
   p6_kodai_mail: { ...A('heavy'), name: 'いにしえのよろい', bonus: { agi: -2 }, price: 13500, desc: '千年前の戦士たちのよろい。星の鉄をたたいてつくった。' },
   p6_kodai_mantle: { ...A('cloth'), name: '森のマント', bonus: { agi: 5 }, price: 10900, desc: '森の草の色にそめたマント。だれでも装備できる。' },
   p6_kodai_robe: { ...A('robe'), name: 'いにしえのローブ', bonus: { mag: 15, heal: 13 }, price: 10900, desc: '千年前の星読みたちのローブ。魔力が上がる。' },
   p6_kodai_gi: { ...A('gi'), name: '森の道着', bonus: { agi: 15 }, price: 10900, desc: '森をかけまわる人の道着。とても動きやすい。' },
-  p6_kodai_shield: { ...S(), name: 'いにしえのたて', price: 9900, desc: '千年前の戦士たちの、木と鉄のまるいたて。' },
+  p6_kodai_shield: { ...S(), name: 'いにしえのたて', price: 9900, desc: '千年前の戦士たちの、木と鉄の丸いたて。' },
   p6_kodai_helm: { ...H(true), name: 'いにしえのかぶと', price: 8200, desc: '星の鉄のかぶと。戦士などが装備できる。' },
   p6_kodai_hat: { ...H(false), name: '葉っぱのぼうし', bonus: { agi: 3 }, price: 5200, desc: '大きな葉をあんだぼうし。だれでも装備できる。' },
   // 道具（新しい 道具）
@@ -76,15 +76,15 @@ const PAST = { src: 'past' };
 const TREASURE = {
   // ── 時のほこら（3階。砂と 砂時計）──
   p6_sandglass_ring: { ...C(), ...PAST, name: '砂時計の指輪', bonus: { agi: 14, hp: 36, mag: 8 }, resist: { blind: 0.6, wind: 0.8 }, desc: '小さな砂時計のついた指輪。だれでも装備でき、素早さとHPが上がる。まぼろしにかかりにくい。' },
-  p6_sand_dagger: { ...W('dagger', 4, KS[1]), ...PAST, name: '砂つぶの短剣', bonus: { agi: 12 }, onHit: { status: 'blind', chance: 0.12 }, desc: '金色の砂がきらきら光る短剣。ときどき敵にまぼろしを見せる。' },
+  p6_sand_dagger: { ...W('dagger', 4, KS[1]), ...PAST, name: '砂つぶの短剣', bonus: { agi: 12 }, onHit: { status: 'blind', chance: 0.12 }, desc: '金色の砂がきらきら光る短剣。時々敵にまぼろしを見せる。' },
   p6_sand_robe: { ...A('robe', 4, KS[2]), ...PAST, name: '砂の精のローブ', bonus: { mag: 18, heal: 16 }, resist: { wind: 0.8, blind: 0.7 }, desc: '砂の精がおったという、うすいローブ。魔力が上がり、風に少し強い。' },
-  p6_scorpion_claw: { ...W('claw', 4, KS[3]), ...PAST, name: 'サソリのツメ', bonus: { agi: 6, str: 4 }, onHit: { status: 'poison', chance: 0.15 }, desc: '砂時計サソリのはさみのようなツメ。ときどき敵を毒にする。' },
+  p6_scorpion_claw: { ...W('claw', 4, KS[3]), ...PAST, name: 'サソリのツメ', bonus: { agi: 6, str: 4 }, onHit: { status: 'poison', chance: 0.15 }, desc: '砂時計サソリのはさみのようなツメ。時々敵を毒にする。' },
   p6_hourglass_shield: { ...S(4, KS[4]), ...PAST, name: '砂時計のたて', bonus: { hp: 24 }, resist: { wind: 0.8, blast: 0.85 }, desc: '砂時計の形の模様のたて。風と爆発に少し強い。' },
-  p6_quicksand_whip: { ...W('whip', 4, KS[5]), ...PAST, name: '流れ砂のムチ', bonus: { agi: 8 }, desc: '流れる砂のように、するするとのびるムチ。' },
+  p6_quicksand_whip: { ...W('whip', 4, KS[5]), ...PAST, name: '流れ砂のムチ', bonus: { agi: 8 }, desc: '流れる砂のように、するすると伸びるムチ。' },
   // ── 千年前の ミドリナ地方（古い 森）──
   p6_antler_spear: { ...W('spear', 4, KF[0]), ...PAST, name: 'ツノジカのやり', bonus: { agi: 6, str: 6 }, resist: { poison: 0.7 }, desc: 'こけむしツノジカのツノのように、先が分かれたやり。毒に少し強い。' },
   p6_amber_fan: { ...W('fan', 4, KF[1]), ...PAST, name: 'こはくのおうぎ', bonus: { agi: 15, mag: 10 }, resist: { light: 0.8 }, desc: 'こはくをうすくけずって作ったおうぎ。光に少し強い。' },
-  p6_moss_mail: { ...A('heavy', 4, KF[2]), ...PAST, name: 'こけむしのよろい', bonus: { hp: 40, agi: -2 }, resist: { poison: 0.6, blast: 0.85 }, desc: '千年前の戦士がのこした、こけむしたよろい。毒に強く、爆発に少し強い。' },
+  p6_moss_mail: { ...A('heavy', 4, KF[2]), ...PAST, name: 'こけむしのよろい', bonus: { hp: 40, agi: -2 }, resist: { poison: 0.6, blast: 0.85 }, desc: '千年前の戦士が残した、こけむしたよろい。毒に強く、爆発に少し強い。' },
   p6_leaf_hat: { ...H(false, 4, KF[3]), ...PAST, name: '千年の葉のぼうし', bonus: { hp: 20, agi: 6 }, resist: { sleep: 0.6 }, desc: '千年の木の葉をあんだぼうし。だれでも装備でき、ねむりにくい。' },
   p6_hare_boots: { ...C(), ...PAST, name: 'ときうさぎのくつ', bonus: { agi: 20, str: 4, hp: 16 }, desc: 'ときうさぎの足のように、ぴょんぴょんはねるくつ。だれでも装備でき、素早さがとても上がる。' },
   p6_oldwood_bat: { ...W('bat', 4, KF[5]), ...PAST, name: '千年の木のバット', bonus: { str: 6, agi: 2 }, crit: 0.05, desc: '千年生きた木の、一番かたい所のバット。会心が出やすい。' },
@@ -96,20 +96,20 @@ const TREASURE = {
   p6_ruin_helm: { ...H(true, 4, KR[2]), ...PAST, name: '番兵の石かぶと', bonus: { hp: 26 }, resist: { blast: 0.8, confuse: 0.7 }, desc: 'いにしえの番兵のかぶとをまねた、石のかぶと。爆発に強く、混乱しにくい。戦士などが装備できる。' },
   p6_bell_staff: { ...W('staff', 4, KR[2]), ...PAST, name: '時のかねのつえ', bonus: { mag: 52, heal: 30 }, mpRegen: 1, resist: { sleep: 0.7 }, desc: '先に小さなかねのついたつえ。行動するたびに、MPが少し回復する。' },
   // 3階
-  p6_pendulum_whip: { ...W('whip', 4, KR[3]), ...PAST, name: 'ふりこのムチ', bonus: { agi: 8 }, onHit: { status: 'confuse', chance: 0.1 }, desc: 'ふりこのように、ゆらゆらゆれるムチ。ときどき敵を混乱させる。' },
+  p6_pendulum_whip: { ...W('whip', 4, KR[3]), ...PAST, name: 'ふりこのムチ', bonus: { agi: 8 }, onHit: { status: 'confuse', chance: 0.1 }, desc: 'ふりこのように、ゆらゆらゆれるムチ。時々敵を混乱させる。' },
   p6_ruin_gi: { ...A('gi', 4, KR[3]), ...PAST, name: '時の神殿の道着', bonus: { agi: 16, str: 6 }, resist: { paralyze: 0.6 }, desc: '時の神殿の守り手たちの道着。とても動きやすく、マヒしにくい。' },
   // 4階（時の いずみの 休み所）
-  p6_spring_robe: { ...A('robe', 4, KR[4]), ...PAST, name: '時のいずみのローブ', bonus: { mag: 20, heal: 20 }, resist: { ice: 0.8, sleep: 0.6 }, desc: '時のいずみの水のように、すきとおったローブ。氷に強く、ねむりにくい。' },
+  p6_spring_robe: { ...A('robe', 4, KR[4]), ...PAST, name: '時の泉のローブ', bonus: { mag: 20, heal: 20 }, resist: { ice: 0.8, sleep: 0.6 }, desc: '時の泉の水のように、透き通ったローブ。氷に強く、ねむりにくい。' },
   p6_beetle_axe: { ...W('axe', 4, KR[4]), ...PAST, name: '歯車カブトのオノ', bonus: { str: 8, agi: -2 }, resist: { bolt: 0.85 }, desc: '歯車カブトのツノの形をした、大きなオノ。雷に少し強い。' },
   // 5階
-  p6_second_dagger: { ...W('dagger', 4, KR[5]), ...PAST, name: '秒針の短剣', bonus: { agi: 12 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: '時計の秒針のように細い短剣。ときどき敵を動けなくする。' },
+  p6_second_dagger: { ...W('dagger', 4, KR[5]), ...PAST, name: '秒針の短剣', bonus: { agi: 12 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: '時計の秒針のように細い短剣。時々敵を動けなくする。' },
   p6_chrono_mantle: { ...A('cloth', 4, KR[5]), ...PAST, name: 'ときのマント', bonus: { agi: 12, hp: 24 }, resist: { dark: 0.8, paralyze: 0.7 }, desc: '時の流れのような、銀色のマント。だれでも装備でき、闇に強い。' },
   // 6階
   p6_chrono_mail: { ...A('heavy', 4, KR[6]), ...PAST, name: 'ときの守り手のよろい', bonus: { hp: 44, agi: -2 }, resist: { bolt: 0.8, dark: 0.8 }, desc: 'ときの守り手のよろいと同じ、銀の歯車のよろい。雷と闇に強い。' },
   p6_minute_spear: { ...W('spear', 4, KR[6]), ...PAST, name: '長針のやり', bonus: { agi: 8, str: 6 }, resist: { dark: 0.85 }, desc: '時計の長い針の形をしたやり。闇に少し強い。' },
   // 7階（番人の間の 前）
-  p6_clock_crown: { ...H(false, 4, KR[7]), ...PAST, name: '時計の王のかんむり', bonus: { hp: 28, mag: 12, agi: 8 }, resist: { confuse: 0.5, sleep: 0.6 }, desc: 'むかしの時の王がかぶっていた、時計のかざりのかんむり。だれでも装備でき、混乱とねむりに強い。' },
-  p6_ruin_sword: { ...W('sword', 4, KR[7]), ...PAST, name: '時の遺跡の剣', bonus: { str: 10, agi: 8 }, resist: { dark: 0.75, bolt: 0.85 }, desc: '時の遺跡の一番おくにねむっていた剣。闇に強く、雷に少し強い。' },
+  p6_clock_crown: { ...H(false, 4, KR[7]), ...PAST, name: '時計の王のかんむり', bonus: { hp: 28, mag: 12, agi: 8 }, resist: { confuse: 0.5, sleep: 0.6 }, desc: '昔の時の王がかぶっていた、時計のかざりのかんむり。だれでも装備でき、混乱とねむりに強い。' },
+  p6_ruin_sword: { ...W('sword', 4, KR[7]), ...PAST, name: '時の遺跡の剣', bonus: { str: 10, agi: 8 }, resist: { dark: 0.75, bolt: 0.85 }, desc: '時の遺跡の一番奥にねむっていた剣。闇に強く、雷に少し強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────
@@ -118,7 +118,7 @@ const BOSS = {
   // サンドクロック: 1人 1つの アクセサリー（drops.boss）と、砂時計の つえ（drops.rare の 1回に 1回）
   p6_sand_pendant: {
     ...C(3), ...PB, boss: 'sand_clock', unique: true, name: '砂時計のペンダント', bonus: { hp: 64, mag: 16, agi: 16, def: 12, str: 12, heal: 16 }, resist: { wind: 0.7, blind: 0.5, ice: 0.8 },
-    desc: 'サンドクロックがくだけたあとに、のこっていた小さな砂時計。中の砂が、ゆっくり流れている。だれでも装備でき、すべての力が上がる。',
+    desc: 'サンドクロックがくだけたあとに、残っていた小さな砂時計。中の砂が、ゆっくり流れている。だれでも装備でき、全ての力が上がる。',
   },
   p6_sand_staff: {
     ...W('staff', 5, 1.32), ...PB, boss: 'sand_clock', name: '砂時計のつえ', bonus: { mag: 58, heal: 36 }, mpRegen: 2, resist: { wind: 0.8, sleep: 0.6 },
@@ -127,11 +127,11 @@ const BOSS = {
   // ギアドン: 1人 1つの アクセサリーと、ときをきざむ剣（今までで いちばん 強い ★5）
   p6_gear_charm: {
     ...C(3), ...PB, boss: 'geardon', unique: true, name: '大歯車のお守り', bonus: { hp: 72, str: 16, def: 16, mag: 16, agi: 14, heal: 12 }, resist: { bolt: 0.6, dark: 0.6, paralyze: 0.5, confuse: 0.6 },
-    desc: 'ギアドンのむねの大歯車の、真ん中のかけら。チク、タクと小さく鳴っている。だれでも装備でき、すべての力が大きく上がる。',
+    desc: 'ギアドンの胸の大歯車の、真ん中のかけら。チク、タクと小さく鳴っている。だれでも装備でき、全ての力が大きく上がる。',
   },
   p6_tick_sword: {
-    ...W('sword', 5, 1.38), ...PB, boss: 'geardon', name: 'ときをきざむ剣', bonus: { str: 16, agi: 10, mag: 8 }, crit: 0.05, resist: { dark: 0.6, bolt: 0.8 },
-    desc: '時をきざむ時計の針で作られたという剣。今までのどの剣よりも強い。会心が出やすく、闇に強い。',
+    ...W('sword', 5, 1.38), ...PB, boss: 'geardon', name: 'ときを刻む剣', bonus: { str: 16, agi: 10, mag: 8 }, crit: 0.05, resist: { dark: 0.6, bolt: 0.8 },
+    desc: '時を刻む時計の針で作られたという剣。今までのどの剣よりも強い。会心が出やすく、闇に強い。',
   },
 };
 

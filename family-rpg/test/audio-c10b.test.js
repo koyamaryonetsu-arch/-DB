@@ -96,10 +96,10 @@ test('第95回 F: 6曲（約束の id）が 区切りで 書いて あり、ゲ�
   }
   for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
   for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: 繰り返さない`);
-  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
+  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が 重ならない');
 });
 
-test('第95回 F: 区切りの 長さ・ひとまわりの 秒・区切りごとに ちがう', () => {
+test('第95回 F: 区切りの 長さ・ひと周りの 秒・区切りごとに ちがう', () => {
   const range = { c10b_blue: [55, 90], c10b_gecko: [55, 90], c10b_white: [50, 90], c10b_owl: [55, 90] };
   const bar = { c10b_blue: 12, c10b_owl: 12 };
   for (const id of IDS) {
@@ -114,7 +114,7 @@ test('第95回 F: 区切りの 長さ・ひとまわりの 秒・区切りごと
     if (ONCE.includes(id)) continue;
     const [lo, hi] = range[id];
     const sec = formSec(c, c.form, c.loopFrom);
-    assert.ok(sec >= lo && sec <= hi, `${id}: ひとまわり ${sec.toFixed(1)} 秒`);
+    assert.ok(sec >= lo && sec <= hi, `${id}: 一回り ${sec.toFixed(1)} 秒`);
     const loopNames = c.form.slice(c.loopFrom);
     const sig = (nm) => c.parts.map((p, i) => JSON.stringify(c.segs[nm].parts[i].slice(0, 24))).join('|');
     assert.equal(new Set(loopNames.map(sig)).size, new Set(loopNames).size, `${id}: 区切りが ちがう`);
@@ -132,9 +132,9 @@ test('第95回 F: 区切りの 長さ・ひとまわりの 秒・区切りごと
     eng.pump(60);
     const c = compileTrack(_TRACKS[id]);
     const sec = formSec(c, c.form);
-    assert.ok(eng.player.done(60), `${id}: おわる`);
+    assert.ok(eng.player.done(60), `${id}: 終わる`);
     assert.ok(Math.abs(eng.player.endT - sec) < 1e-6, `${id}: ${sec.toFixed(1)} 秒`);
-    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: さいごの 音は おわりより 前`);
+    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: 最後の 音は 終わりより 前`);
   }
 });
 
@@ -215,7 +215,7 @@ test('第95回 F: 強拍で ぶつからない・にごらない（0こ）', () 
   }
 });
 
-test('第95回 F: 水鏡のうらがわは 神殿の ふし（6/8）・waterStage で 楽器と 調が かわる（レ・ミ・ファから）', () => {
+test('第95回 F: 水鏡のうらがわは 神殿の ふし（6/8）・waterStage で 楽器と 調が 変わる（レ・ミ・ファから）', () => {
   const tr = _TRACKS.c10b_blue;
   const c = compileTrack(tr);
   // 神殿の 曲の ふし 16小節と 同じ 音の ならび（ところどころ 音を たした 所は 6/8 の かざり）。頭の 6つは そのまま
@@ -252,7 +252,7 @@ test('第95回 F: 水鏡のうらがわは 神殿の ふし（6/8）・waterStag
   assert.ok(notesOf(c.segs.A.parts[harp]).length >= 48, '1: ハープの しずく');
   // 2: ハープが ふし・笛は 長い 音・のばしと 長い ベース・たいこは ほとんど なし
   assert.deepEqual(notesOf(c.segs.wA.parts[harp]), notesOf(c.segs.A.parts[0]), '2: ハープが 同じ ふし');
-  assert.ok(c.segs.wA.parts[0].filter((e) => e.f).every((e) => e.len === 12), '2: 笛は 1小節 のばす');
+  assert.ok(c.segs.wA.parts[0].filter((e) => e.f).every((e) => e.len === 12), '2: 笛は 1小節 伸ばす');
   assert.ok(c.segs.wA.parts[1].filter((e) => e.f).every((e) => e.len === 12), '2: ベースも 長い');
   assert.ok(c.segs.wA.parts[dr].filter((e) => e.drum).length <= 1, '2: たいこ ほぼ なし');
   // にせの エンジン: 0 は 音が 少ない・2 は 長い 音
@@ -374,15 +374,15 @@ test('第95回 F: タンゴは シェイカーの さらさら・ハバネラの
   const bassA = c.segs.A.parts[1].filter((e) => e.f);
   assert.equal(bassA.length, 40);
   assert.equal(bassA[0].len, 3);
-  assert.equal(tr.parts[0].i, 'organ', '手風琴の かわり');
+  assert.equal(tr.parts[0].i, 'organ', '手風琴の 変わり');
   assert.equal(tr.pinch.n.split(' ')[0], 'D6:2', 'ピンチは 主音から');
-  assert.ok(!tr.phases, 'ふつうの ボスの だん（HP 半分で）');
+  assert.ok(!tr.phases, '普通の ボスの だん（HP 半分で）');
   // にせの エンジンで シェイカーが 鳴る
   const { log } = run('c10b_gecko', {}, 10);
   assert.ok(log.filter((x) => x.kind === 'd' && x.d === 'sh').length > 30);
 });
 
-test('第95回 F: 夜の 湖は シロガネ地方の 頭・ガラスの ような 高い 音・たいこ なし・ミで おわる', () => {
+test('第95回 F: 夜の 湖は シロガネ地方の 頭・ガラスの ような 高い 音・たいこ なし・ミで 終わる', () => {
   const tr = _TRACKS.c10b_night;
   const c = compileTrack(tr);
   const snow = notesOf(parseNotes(_TRACKS.snow.ch[0].n));
@@ -393,10 +393,10 @@ test('第95回 F: 夜の 湖は シロガネ地方の 頭・ガラスの よう�
   const mb = c.parts.findIndex((p) => p.inst === 'musicbox');
   const high = Object.values(c.segs).flatMap((x) => notesOf(x.parts[mb]));
   assert.ok(Math.min(...high) >= 79, `高い 音 ${Math.min(...high)}`);
-  assert.equal(notesOf(c.segs.E.parts[0]).at(-1), 88, '高い ミで おわる');
+  assert.equal(notesOf(c.segs.E.parts[0]).at(-1), 88, '高い ミで 終わる');
 });
 
-test('第95回 F: 手品ワルツは 同じ ふしを 3つの 楽器が かわるがわる（3人に 見える）', () => {
+test('第95回 F: 手品ワルツは 同じ ふしを 3つの 楽器が 代わる代わる（3人に 見える）', () => {
   const tr = _TRACKS.c10b_owl;
   const c = compileTrack(tr);
   assert.equal(c.bar, 12, '3/4');
@@ -441,17 +441,17 @@ test('第95回 F: 手品ワルツは 同じ ふしを 3つの 楽器が かわ�
   // 戦いの 曲を ボスの bgm に するのは B班（snap.bgm を そのまま 使う）。ふつうの 戦いは battle3
   for (const id of ['c10b_gecko', 'c10b_owl']) {
     assert.equal(battleBgm({ snapBgm: id, mapId: 'c10b_white3', has: (x) => !!_TRACKS[x] }), id);
-    assert.ok(!_TRACKS[id].phases, `${id}: ふつうの ボスの だん`);
+    assert.ok(!_TRACKS[id].phases, `${id}: 普通の ボスの だん`);
   }
   assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'c10b_blue1', has: (x) => !!_TRACKS[x] }), 'battle3');
 });
 
-test('第95回 F: 5つの 音は スピカの歌の 1〜5ふしめの 頭を じゅんに・さいごに レ・ミ・ファ・ソ・ラ・ソの 和音で 止まる', () => {
+test('第95回 F: 5つの 音は スピカの歌の 1〜5ふしめの 頭を じゅんに・最後に レ・ミ・ファ・ソ・ラ・ソの 和音で 止まる', () => {
   const tr = _TRACKS.c10b_five;
   const c = compileTrack(tr);
   const lead = notesOf(c.segs.S.parts[0]);
   const heads = C9D_SONG.phrases.slice(0, 5).map((ph) => notesOf(parseNotes(ph[0])));
-  assert.deepEqual(lead.slice(0, heads.flat().length), heads.flat(), '1〜5ふしめの はじめの 小節');
+  assert.deepEqual(lead.slice(0, heads.flat().length), heads.flat(), '1〜5ふしめの 初めの 小節');
   assert.deepEqual(C10B_LINES.fiveHeads, C9D_SONG.phrases.slice(0, 5).map((ph) => ph[0]));
   // ベルが 頭の 音（1オクターブ 上）を 1小節に 1つ → さいごに 5つの 星の音
   const bell = c.parts.findIndex((p) => p.inst === 'bell');
@@ -463,7 +463,7 @@ test('第95回 F: 5つの 音は スピカの歌の 1〜5ふしめの 頭を じ
   assert.notEqual(lead.at(-1) % 12, 0, 'ふしも ドで 止まらない');
 });
 
-test('第95回 F: 前の音 用の ch・今まで の 曲は かわって いない', () => {
+test('第95回 F: 前の音 用の ch・今まで の 曲は 変わって いない', () => {
   for (const id of IDS) {
     const tr = _TRACKS[id];
     assert.equal(tr.ch.length, tr.parts.length, id);

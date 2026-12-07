@@ -78,10 +78,10 @@ test('第90回 F: 6曲（約束の id）と battle3 が 区切りで 書いて �
     assert.ok(Number.isFinite(TRACK_TRIM[id]) && Math.abs(TRACK_TRIM[id]) <= 3, `${id}: 大きさの そろえ ${TRACK_TRIM[id]}`);
   }
   assert.equal(TRACK_NAMES.battle3, '戦い・その3');
-  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
+  assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が 重ならない');
 });
 
-test('第90回 F: 区切りの 長さ・ひとまわり 60〜90秒・区切りごとに ちがう', () => {
+test('第90回 F: 区切りの 長さ・一回り 60〜90秒・区切りごとに ちがう', () => {
   for (const id of IDS) {
     const c = compileTrack(_TRACKS[id]);
     assert.equal(c.bar, id === 'c9a_festival' ? 12 : 16, id);
@@ -92,7 +92,7 @@ test('第90回 F: 区切りの 長さ・ひとまわり 60〜90秒・区切り�
       assert.ok(s.parts.some((p) => p.some((e) => e.f > 0)), `${id} ${nm}: 音が ある`);
     }
     const sec = loopSec(c);
-    assert.ok(sec >= 60 && sec <= 90, `${id}: ひとまわり ${sec.toFixed(1)} 秒`);
+    assert.ok(sec >= 60 && sec <= 90, `${id}: 一回り ${sec.toFixed(1)} 秒`);
     const loopNames = c.form.slice(c.loopFrom);
     const sig = (nm) => c.parts.map((p, i) => JSON.stringify(c.segs[nm].parts[i].slice(0, 24))).join('|');
     assert.equal(new Set(loopNames.map(sig)).size, new Set(loopNames).size, `${id}: 区切りが ちがう`);
@@ -170,7 +170,7 @@ test('第90回 F: 強拍で ぶつからない・にごらない（0こ）', () 
   }
 });
 
-test('第90回 F: 1年後の 星祭りは お祭りの 曲の 編曲（同じ メロディ・6/8）。お祭りの 曲は かわって いない', () => {
+test('第90回 F: 1年後の 星祭りは お祭りの 曲の 編曲（同じ メロディ・6/8）。お祭りの 曲は 変わって いない', () => {
   const fest = _TRACKS.festival;
   const tr = _TRACKS.c9a_festival;
   // 今の お祭りの 曲は そのまま（区切りも 楽器も ない・前の 書き方）
@@ -200,7 +200,7 @@ test('第90回 F: 1年後の 星祭りは お祭りの 曲の 編曲（同じ �
   assert.equal(lc.ch, fest.ch);
 });
 
-test('第90回 F: 星の子の テーマは ド〜シの 7つの 音を 1つずつ たどる（1回目は シで とまり、2回目は ドへ）', () => {
+test('第90回 F: 星の子の テーマは ド〜シの 7つの 音を 1つずつ たどる（1回目は シで 止まり、2回目は ドへ）', () => {
   const tr = _TRACKS.c9a_child;
   const c = compileTrack(tr);
   assert.deepEqual(C9A_SEVEN, ['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5']);
@@ -212,7 +212,7 @@ test('第90回 F: 星の子の テーマは ド〜シの 7つの 音を 1つず�
     assert.ok(half > 0, nm);
     assert.deepEqual(ns.slice(half, half + 7), [72, 74, 76, 77, 79, 81, 83], `${nm}: 2回目`);
     assert.ok(ns.slice(half + 7).includes(84), `${nm}: 最後は 上の ド`);
-    assert.equal(ns[ns.length - 1], 84, `${nm}: ドで おわる`);
+    assert.equal(ns[ns.length - 1], 84, `${nm}: ドで 終わる`);
   }
   // 1回目の シ（3小節め）は ホ短調の 和音（ミ・ソ・シ）＝ 少し さびしい・さいごの ドは ハ長調の 和音
   const padA = c.segs.A.parts[2].filter((e) => e.f);
@@ -227,7 +227,7 @@ test('第90回 F: 星の子の テーマは ド〜シの 7つの 音を 1つず�
   assert.deepEqual(up7(notesOf(c.segs.A.parts[0])), major);
 });
 
-test('第90回 F: 地下道は 強さで パートが ふえる（地下1階 0.4 → 地下4階 1.0）', () => {
+test('第90回 F: 地下道は 強さで パートが 増える（地下1階 0.4 → 地下4階 1.0）', () => {
   const tr = _TRACKS.c9a_cave;
   const c = compileTrack(tr);
   const on = (x) => c.parts.map((p, i) => i).filter((i) => x >= c.parts[i].minI - 1e-9);
@@ -345,7 +345,7 @@ test('第90回 F: 3人組の 曲（どたばた）・第3部の 戦い battle3�
   assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'tm_45_1', has }), 'battle_strong');
 });
 
-test('第90回 F: 前の音 用の ch・今まで の 曲は かわって いない', () => {
+test('第90回 F: 前の音 用の ch・今まで の 曲は 変わって いない', () => {
   for (const id of IDS) {
     const tr = _TRACKS[id];
     assert.equal(tr.ch.length, tr.parts.length, id);

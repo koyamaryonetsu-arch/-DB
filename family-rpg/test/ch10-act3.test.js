@@ -254,7 +254,7 @@ function fortSolve(mapId, start, red, blue, goal) {
 async function fortGo(bot, goal, opts) {
   const has = bot.world.hasFlagFn(bot.s);
   const plan = fortSolve(bot.s.map, { x: Math.floor(bot.s.x), y: Math.floor(bot.s.y) }, !!has(C10C_LEVER.red), !!has(C10C_LEVER.blue), goal);
-  assert.ok(plan, `${bot.s.map}: レバーを 引けば とどく`);
+  assert.ok(plan, `${bot.s.map}: レバーを 引けば 届く`);
   for (const a of plan) {
     if (a.path) { for (const [x, y] of a.path) await walk(bot, x, y, opts); continue; }
     await look(bot, a.at.x, a.at.y, 0, opts);
@@ -391,7 +391,7 @@ async function fortRoad(bot, opts, log) {
   assert.ok(!c.flags[C10C.algol], 'まだ 少年と 戦って いない');
 }
 
-test('幕が 開いて いる（PART3_C10C_OPEN）: 第2幕 クリアの 目標は 第3幕の はじまり・前の 文は 表から ぬいた', () => {
+test('幕が 開いて いる（PART3_C10C_OPEN）: 第2幕 クリアの 目標は 第3幕の 始まり・前の 文は 表から ぬいた', () => {
   assert.equal(PART3_C10C_OPEN, true);
   assert.equal(act2ClearObjective(), C10C_OBJ.start);
   assert.ok(!CH10_PROGRESS.some(([, t]) => t === C10B_OBJ.act2), '「第3幕へ（続きは…）」は 知らない 文に なり なおる');
@@ -399,7 +399,7 @@ test('幕が 開いて いる（PART3_C10C_OPEN）: 第2幕 クリアの 目標�
   assert.ok(CH10_PROGRESS.some(([, t]) => t === act3ClearObjective()));
 });
 
-test('通し（本当の 戦い・家族の 仲間 3人）: 窪地 → 空 → たいさ（はじめは 完全オートで 負ける）→ うばわれる → 3人組 → とりで → 少年（同じ）→ 台（c10_act3）。宝箱 12こ', { timeout: 1700000 }, async () => withOld(OLD10, async () => {
+test('通し（本当の 戦い・家族の 仲間 3人）: 窪地 → 空 → たいさ（初めは 完全オートで 負ける）→ うばわれる → 3人組 → とりで → 少年（同じ）→ 台（c10_act3）。宝箱 12こ', { timeout: 1700000 }, async () => withOld(OLD10, async () => {
   const world = fixedWorld(9721);
   const { bot, c } = await player(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
   const fought = [];
@@ -409,7 +409,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: 窪地 → 空 → �
   await skyRoad(bot, opts, log);
   const r1 = await bossUntilWin(bot, 'colonel', opts);
   log.push(`colonel:${r1.join(',')}`);
-  assert.equal(r1[0], 'lose', 'はじめの 完全オートでは たいさに 勝てない');
+  assert.equal(r1[0], 'lose', '初めの 完全オートでは たいさに 勝てない');
   assert.ok(c.flags[C10C.colonel] && c.flags[C10C.stolen] && c.flags[C10C.trio], `たいさに 勝つ → うばわれる → 3人組（${r1.join(',')}）`);
   assert.ok((sent.get(UTSURU) || 0) > 0, '「うつる」を 画面と 同じ 形で 送った');
   assert.ok(said(bot, 'とりでの、裏口、知ってるわよ'));
@@ -417,12 +417,12 @@ test('通し（本当の 戦い・家族の 仲間 3人）: 窪地 → 空 → �
   await fortRoad(bot, opts, log);
   const r2 = await bossUntilWin(bot, 'algol', opts);
   log.push(`algol:${r2.join(',')}`);
-  assert.equal(r2[0], 'lose', 'はじめの 完全オートでは 少年に 勝てない');
+  assert.equal(r2[0], 'lose', '初めの 完全オートでは 少年に 勝てない');
   assert.ok(c.flags[C10C.algol] && c.flags[C10C.note] && (c.keyItems || []).includes('note_si'), `少年に 勝つ → むらさきの 音（${r2.join(',')}）`);
-  assert.ok((sent.get(SONG) || 0) + (sent.get(TERU) || 0) + (sent.get('defend') || 0) > 0, 'スピカの 星のうた・てらす・防御を 送った');
+  assert.ok((sent.get(SONG) || 0) + (sent.get(TERU) || 0) + (sent.get('defend') || 0) > 0, 'スピカの 星のうた・照らす・防御を 送った');
   console.log('# family', log.join(' '), [...sent].map(([k, v]) => `${k}:${v}`).join(' '));
   for (const id of C10C_CHEST_ALL) assert.ok(c.chests[id], `宝箱 ${id}`);
-  assert.ok(fought.filter((f) => f === 'field').length >= 2, 'ふつうの 戦い');
+  assert.ok(fought.filter((f) => f === 'field').length >= 2, '普通の 戦い');
   // E くぼ地の むらさきの 台
   await warpTo(bot, 'c9a_crater', 17, 6, opts);
   await talkTo(bot, 'c9a_crater', 'c9c_ped7', 0, R(opts));
@@ -431,7 +431,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: 窪地 → 空 → �
   assert.equal(c.objective, act3ClearObjective()); // 第99回 A班: 第4幕が 開いた ので 第4幕の はじまり
   assert.equal(storyPlace(c).label, '第3部 第2章 第3幕');
   assert.ok(storyPlace(c).cleared);
-  assert.ok(C10C_SHOP_ADD.every((id) => SHOPS.c10c_crater.items.includes(id)), '窪地の 武具屋に 品が ふえた');
+  assert.ok(C10C_SHOP_ADD.every((id) => SHOPS.c10c_crater.items.includes(id)), '窪地の 武具屋に 品が 増えた');
 }));
 
 test('一人（仲間なし）: 2つの ボスに 知って いる 動きで いどむ（何度でも やり直せる）・橋と ベルトは 一人で とける', { timeout: 1700000 }, async () => {
@@ -469,7 +469,7 @@ test('家族 2人（パーティー）: 橋を 手分け・レバーを 手分�
   await warpTo(B.bot, C10C_MAP.isles2, E.x + 1, E.y, oB);
   await goExamine(B.bot, MAPS[C10C_MAP.isles2].c10cSpans[0].stones[0], 4, oB);
   await go(A.bot, 13, 28, oA);
-  assert.equal(Math.floor(A.bot.s.x), 13, 'ソラは ミナの 白い 橋を わたれた');
+  assert.equal(Math.floor(A.bot.s.x), 13, 'ソラは ミナの 白い 橋を 渡れた');
   await goExamine(A.bot, MAPS[C10C_MAP.isles2].c10cSpans[1].stones[1], 3, oA);
   await go(B.bot, 15, 19, oB);
   assert.equal(Math.floor(B.bot.s.y), 19, 'ミナも ソラの 青い 橋で 先の 島へ');

@@ -84,7 +84,7 @@ test('魔物: クモイ地方 4・神殿 4・雲の中 2 の 新しい 魔物 10
   assert.ok(MONSTERS.stone_keeper.resist.blast > 1.2 && MONSTERS.gaia_larva.resist.fire > 1.2);
 });
 
-test('ガイアイーター: 部位は しっぽ・体・頭（gaia_tail・gaia_body・gaia_eater）。部位は 図鑑に 出ない（数えない 形）・頭を たおすと のこりも くずれる', () => {
+test('ガイアイーター: 部位は しっぽ・体・頭（gaia_tail・gaia_body・gaia_eater）。部位は 図鑑に 出ない（数えない 形）・頭を 倒すと 残りも くずれる', () => {
   const head = MONSTERS[GAIA];
   assert.equal(head.name, 'ガイアイーター');
   assert.ok(head.boss && head.size === 'xl');
@@ -107,7 +107,7 @@ test('ガイアイーター: 部位は しっぽ・体・頭（gaia_tail・gaia_
   assert.equal(head.phases.length, 1);
 });
 
-test('落とす物: ガイアイーターは 大ムカデのキバのお守り（1人 1つ）と 大ムカデのよろい（★2）を かならず。ふつうの 魔物は よく・レア・素材', () => {
+test('落とす物: ガイアイーターは 大ムカデのキバのお守り（1人 1つ）と 大ムカデのよろい（★2）を 必ず。普通の 魔物は よく・レア・素材', () => {
   const d = monsterDrops(GAIA);
   assert.deepEqual(d.filter((x) => x.kind === 'boss').map((x) => x.item), ['gaia_fang_charm']);
   assert.equal(bossRareOf(GAIA), 'mukade_mail');
@@ -147,7 +147,7 @@ test('仲間: 新しい 魔物 10しゅは 仲間に なる（1/12〜1/24・系�
   for (const id of [GAIA, GAIA_BODY, GAIA_TAIL]) assert.equal(MONSTER_FRIENDS[id], undefined, id);
 });
 
-test('出現表と きまった 戦い: 名前の 約束（t5_kumoi・t5_ruin_up・t5_ruin_low・t5_ruin_cloud／gaia_eater・背景 kumoi・sink_ruin・sink_ruin_deep・曲 gaia）', () => {
+test('出現表と 決まった 戦い: 名前の 約束（t5_kumoi・t5_ruin_up・t5_ruin_low・t5_ruin_cloud／gaia_eater・背景 kumoi・sink_ruin・sink_ruin_deep・曲 gaia）', () => {
   assert.deepEqual(Object.keys(ENCOUNTERS_KUMOI).sort(), ['t5_kumoi', 't5_ruin_cloud', 't5_ruin_low', 't5_ruin_up']);
   const species = (t) => new Set(ENCOUNTER_TABLES[t].flatMap((e) => e.group.map(([sp]) => sp)));
   for (const t of Object.keys(ENCOUNTERS_KUMOI)) {
@@ -255,7 +255,7 @@ test('はじめ: 頭の 名前は「ガイアイーターの頭」。どの 部�
   assert.equal(body.name, 'ガイアイーターの体');
   assert.equal(tail.name, 'ガイアイーターのしっぽ');
   const start = b.flush().find((e) => e.fx?.type === 'gaia_start');
-  assert.ok(start && start.lines.some((l) => l.includes('守られている')) && start.lines.some((l) => l.includes('土をはこんでいる')));
+  assert.ok(start && start.lines.some((l) => l.includes('守られている')) && start.lines.some((l) => l.includes('土を運んでいる')));
   assert.deepEqual([pub(tail).gaiaPart, pub(body).gaiaPart, pub(head).gaiaPart], ['tail', 'body', 'head']);
   assert.deepEqual(gaiaState(b, head), { part: 'head', guarded: true, shell: false, fed: false });
   assert.deepEqual(gaiaState(b, body), { part: 'body', guarded: false, shell: true, fed: true });
@@ -267,7 +267,7 @@ test('はじめ: 頭の 名前は「ガイアイーターの頭」。どの 部�
   assert.equal(gaiaFocus(b), head);
 });
 
-test('まもり: 体が 生きている 間は 頭への ダメージが へる（体が たおれると もとどおり）。言葉は さいしょの 数回だけ', () => {
+test('守り: 体が 生きている 間は 頭への ダメージが へる（体が 倒れると もとどおり）。言葉は 最初の 数回だけ', () => {
   const run = (killBody) => {
     const { b, head, body, w } = battle({ seed: 5 });
     if (killBody) b.kill(body);
@@ -277,7 +277,7 @@ test('まもり: 体が 生きている 間は 頭への ダメージが へる�
       head.hp = head.maxHp;
       const ev = act(b, w, { type: 'attack', target: head.id });
       sum += dmgTo(ev, head);
-      if (has(ev, 'ダメージがとどきにくい')) said++;
+      if (has(ev, 'ダメージが届きにくい')) said++;
     }
     return { sum, said };
   };
@@ -288,7 +288,7 @@ test('まもり: 体が 生きている 間は 頭への ダメージが へる�
   assert.equal(open.said, 0);
 });
 
-test('こうら: 体への ふつうの ダメージは 半分。爆発の 呪文と 合体技は そのまま（こうらを つらぬく）', () => {
+test('こうら: 体への 普通の ダメージは 半分。爆発の 呪文と 合体技は そのまま（こうらを つらぬく）', () => {
   const { b, body, w, m } = battle({ seed: 7 });
   const phys = (t) => { const ev = act(b, w, { type: 'attack', target: t.id }); return dmgTo(ev, t); };
   // 物理: 体と おなじ 守りの ほかの 部位と くらべる かわりに、こうらの 倍率を なくした ときと くらべる
@@ -308,7 +308,7 @@ test('こうら: 体への ふつうの ダメージは 半分。爆発の 呪�
   assert.ok(has(ev, 'こうらをつらぬいた'));
 });
 
-test('土はこび: しっぽは 体と 頭の キズを ふさぐ（さいだいHPの 5%）。へって いない 時は 使わない。体は 土を 食べて 回復', () => {
+test('土運び: しっぽは 体と 頭の キズを ふさぐ（さいだいHPの 5%）。へって いない 時は 使わない。体は 土を 食べて 回復', () => {
   const { b, tail, body, head } = battle();
   const feed = MONSTERS[GAIA_TAIL].actions.find((a) => a.id === 'm_gaia_feed');
   assert.ok(feed.cond.includes('c5:gaiaFeed'));
@@ -336,7 +336,7 @@ test('土はこび: しっぽは 体と 頭の キズを ふさぐ（さいだ�
   assert.equal((ev3.results || []).find((r) => r.id === body2.id).heal, Math.round(body2.maxHp * 0.06));
 });
 
-test('前触れ: 頭は「大あごを大きく開けた」→ 次の 番に 大地のみこみ（みんな。身を 守ると 半分）。体・しっぽも 前触れの ある 大技', () => {
+test('前触れ: 頭は「大あごを大きく開けた」→ 次の 番に 大地飲み込み（みんな。身を 守ると 半分）。体・しっぽも 前触れの ある 大技', () => {
   const { b, head, w, p } = battle({ seed: 11 });
   const ev = act(b, head, { type: 'ability', id: 'm_gaia_maw' });
   assert.equal(head.telegraph, 'm_gaia_devour');
@@ -358,7 +358,7 @@ test('前触れ: 頭は「大あごを大きく開けた」→ 次の 番に 大
   assert.ok(ABILITIES.m_gaia_needles.effect.random && ABILITIES.m_gaia_needles.effect.hits === 6);
 });
 
-test('頭を たおすと 勝ち: のこりの 体も くずれおちる。しっぽ・体を たおすと 短い 言葉', () => {
+test('頭を 倒すと 勝ち: 残りの 体も くずれおちる。しっぽ・体を 倒すと 短い 言葉', () => {
   const { b, tail, body, head, w } = battle();
   tail.hp = 1;
   const ev = act(b, w, { type: 'attack', target: tail.id });
@@ -380,7 +380,7 @@ test('頭を たおすと 勝ち: のこりの 体も くずれおちる。し�
   assert.ok(!s.tail.alive && !s.body.alive);
 });
 
-test('オートの 仲間（ふつう）は 何も かわらない。知っている 人（knowsGaia）は 大技の 前に 身を 守り、しっぽ → 体 → 頭の じゅんに ねらう', () => {
+test('オートの 仲間（普通）は 何も 変わらない。知っている 人（knowsGaia）は 大技の 前に 身を 守り、しっぽ → 体 → 頭の じゅんに ねらう', () => {
   const { b, tail, body, head, w } = battle({ seed: 13 });
   assert.equal(gaiaPlan(b, w, decideAlly), null, 'ふつうの オート');
   b.knowsGaia = true;
@@ -418,7 +418,7 @@ test('シミュレーション: tools/sim.js の ch5kumoi（出現表）と tool
   }
 });
 
-test('きまった 戦い gaia_eater: 台本の ["battle", "gaia_eater"] と おなじ（背景・曲・ボス・部位の ならび）。最後まで 動く', { timeout: 120000 }, async () => {
+test('決まった 戦い gaia_eater: 台本の ["battle", "gaia_eater"] と おなじ（背景・曲・ボス・部位の 並び）。最後まで 動く', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(57), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -482,8 +482,8 @@ test('絵: 新しい 魔物 10しゅと ガイアイーター（体全部）・�
     d.draw(b.g, 1);
     assert.notDeepEqual(a.pts, b.pts, `${id}: コマで うごく`);
     const used = new Set([...a.colors, ...b.colors].map((c) => c.toLowerCase()));
-    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: つかわない いろ`);
-    if (MONSTERS[id]?.flying) assert.ok(W > H, `${id}: とぶ 魔物は よこに ひろい`);
+    assert.deepEqual(d.pal.filter((c) => !used.has(c.toLowerCase())), [], `${id}: 使わない いろ`);
+    if (MONSTERS[id]?.flying) assert.ok(W > H, `${id}: 飛ぶ 魔物は 横に ひろい`);
   }
   // 部位 3つが ならんで 戦いの え に 入る（ちぢめても 0.9 より 大きい）・頭が いちばん 高い
   const parts = ['gaia_tail', 'gaia_body', 'gaia_head'].map((id) => MONSTER_ART[id].size);
@@ -534,7 +534,7 @@ test('絵: 戦いの 背景 3つ（雲の上の 島・古い神殿・雲が 入�
   for (const a of ['maw_charge', 'rumble_charge', 'needle_charge', 'gaia_feed']) assert.ok(own.includes(a), a);
 });
 
-test('がめん: ねらいめ（しっぽ → 体 → 頭）・頭の まもりの たて・土はこびの つぶ を かく。部位が たおれると ねらいめが 次へ', () => {
+test('がめん: ねらいめ（しっぽ → 体 → 頭）・頭の 守りの たて・土運びの つぶ を かく。部位が 倒れると ねらいめが 次へ', () => {
   const mk = (species, alive = true) => ({ species, alive });
   const tail = mk(GAIA_TAIL), body = mk(GAIA_BODY), head = mk(GAIA);
   const scene = { enemies: () => [tail, body, head], time: 100 };
@@ -544,11 +544,11 @@ test('がめん: ねらいめ（しっぽ → 体 → 頭）・頭の まもり�
   const draw = (c) => { drawn.length = 0; gaiaDraw(scene, x, {}, c, 10, 10, 80, 80, 1); return drawn.length; };
   const ring = draw(tail);
   assert.ok(ring > 0, 'しっぽに ねらいめ');
-  assert.ok(draw(head) > 0, '頭に まもりの たて');
-  assert.ok(draw(body) > 0, '体に 土はこびの つぶ');
+  assert.ok(draw(head) > 0, '頭に 守りの たて');
+  assert.ok(draw(body) > 0, '体に 土運びの つぶ');
   tail.alive = false;
   assert.equal(gaiaView(scene).focus, body);
-  assert.equal(draw(tail), 0, 'たおれた 部位は かかない');
+  assert.equal(draw(tail), 0, '倒れた 部位は かかない');
   body.alive = false;
   assert.equal(gaiaView(scene).focus, head);
   const onlyRing = draw(head);
@@ -560,7 +560,7 @@ test('がめん: ねらいめ（しっぽ → 体 → 頭）・頭の まもり�
   gaiaPresent(sc, { lines: [] }, { type: 'gaia_start' }, null, null);
   assert.deepEqual(banners, []);
   gaiaPresent(sc, { lines: [], gaiaPart: { part: 'tail' } }, {}, null, null);
-  assert.equal(banners.length, 1, '部位を たおした ときは 短い バナー');
+  assert.equal(banners.length, 1, '部位を 倒した ときは 短い バナー');
   assert.ok(!MONSTERS[GAIA].desc.includes('順に'));
 });
 

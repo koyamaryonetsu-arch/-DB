@@ -53,7 +53,7 @@ const master = (c, ...jobs) => { for (const j of jobs) c.jobs[j] = { lv: JOB_MAX
 const parts = (e) => (e?.type === 'multi' ? e.parts || [] : e ? [e] : []);
 
 // ───────────── データ ─────────────
-test('第98回 K4: 3つの きずなの職業（tier 4・req 2つ・幻の はんい・ならびの 最後の 方・1つ 1ファイル）', () => {
+test('第98回 K4: 3つの きずなの職業（tier 4・req 2つ・幻の はんい・並びの 最後の 方・1つ 1ファイル）', () => {
   for (const id of NEW) assert.ok(KIZUNA_IDS.includes(id), id);
   // 前の 16この 幻と K1班の 2つの あと（掲示板の しるしの 番号は かわらない）。きずなの職業の じゅんが PHANTOM_ORDER の じゅん
   assert.deepEqual(PHANTOM_ORDER.slice(16), KIZUNA_IDS);
@@ -110,7 +110,7 @@ test('第98回 K4: 親は 新しい 系統の 伝説 ＋ もとからの 流れ�
   assert.ok(jobAncestry('truth_gate').has('fullmetal') && jobAncestry('truth_gate').has('alchemist'));
 });
 
-test('第98回 K4: なり方の 条件（今 ある タグと 数だけ・2つ きわめて 条件を みたすと なれる）', () => {
+test('第98回 K4: なり方の 条件（今 ある タグと 数だけ・2つ 極めて 条件を みたすと なれる）', () => {
   assert.equal(PHANTOM_TAGS.length, 23, 'タグは 足して いない（引っ越しコードの 番号は そのまま）');
   const old = PHANTOM_ORDER.slice(0, 16).flatMap((id) => PHANTOM_JOBS[id].conds);
   for (const id of NEW) {
@@ -205,7 +205,7 @@ function measure(id) {
   return { st, sk };
 }
 
-test('第98回 K4: 看板の きまり（一番 強い・同じ 形の 技の 1.1倍 以上・今の 幻の 一番 強い 技を こえない・MP は 4回 以上）', () => {
+test('第98回 K4: 看板の 決まり（一番 強い・同じ 形の 技の 1.1倍 以上・今の 幻の 一番 強い 技を 越えない・MP は 4回 以上）', () => {
   const oldTop = Math.max(...PHANTOM_ORDER.slice(0, 16).map((id) => Math.max(...measure(id).sk.map((s) => s.e))));
   for (const id of NEW) {
     const { st, sk } = measure(id);
@@ -239,7 +239,7 @@ function solo(job, seed = 1, enemies = ['rockman']) {
   return { b, u, e: b.enemies[0] };
 }
 
-test('第98回 K4: 元ヤンのけいじ（霊丸 6発・のこりが 少ないほど 強い 一発・当てた 敵を たいほ〈動きを 止める〉）', () => {
+test('第98回 K4: 元ヤンのけいじ（霊丸 6発・残りが 少ないほど 強い 一発・当てた 敵を たいほ〈動きを 止める〉）', () => {
   const { b, u, e } = solo('motoyan_keiji');
   assert.equal(reiMax(u), 6);
   assert.equal(reiLeft(u), 6);
@@ -272,10 +272,10 @@ test('第98回 K4: 元ヤンのけいじ（霊丸 6発・のこりが 少ない�
   assert.equal(reiLeft(u), 2);
 });
 
-test('第98回 K4: おてんき格闘流の師範（雨を よぶと 自分で 水の すがた・晴れで お湯に もどる・雨の 中は 水の 力が 強い）', () => {
+test('第98回 K4: おてんき格闘流の師範（雨を よぶと 自分で 水の 姿・晴れで お湯に もどる・雨の 中は 水の 力が 強い）', () => {
   const { b, u } = solo('otenki_shihan', 2);
   assert.equal(formPct(u), 0.25);
-  assert.equal(formOf(u), 'oyu', 'はじめは お湯（今の きまり）');
+  assert.equal(formOf(u), 'oyu', '初めは お湯（今の 決まり）');
   let ev = newEv();
   b.applyAbility(u, ABILITIES.otenki_shihan_sig, { type: 'ability', id: 'otenki_shihan_sig' }, ev, 1);
   assert.equal(b.weather?.kind, 'rain');
@@ -284,7 +284,7 @@ test('第98回 K4: おてんき格闘流の師範（雨を よぶと 自分で �
   ev = newEv();
   r84bTurnStart(b, u, ev);
   assert.equal(formOf(u), 'mizu');
-  assert.ok(ev.lines.some((l) => l.includes('水のすがた')), ev.lines.join('/'));
+  assert.ok(ev.lines.some((l) => l.includes('水の姿')), ev.lines.join('/'));
   // 晴れよほうで お湯に もどる
   ev = newEv();
   b.applyAbility(u, ABILITIES.ot_hare, { type: 'ability', id: 'ot_hare' }, ev, 1);
@@ -298,7 +298,7 @@ test('第98回 K4: おてんき格闘流の師範（雨を よぶと 自分で �
   assert.equal(b.weather?.kind, 'rain');
 });
 
-test('第98回 K4: 等価交換の大魔道士（HP を はらって となえ、すぐ もう 1回 動ける・大砲は となえて いる 時だけ・定食で HP が もどる）', () => {
+test('第98回 K4: 等価交換の大魔道士（HP を はらって 唱え、すぐ もう 1回 動ける・大砲は 唱えて いる 時だけ・定食で HP が もどる）', () => {
   const { b, u, e } = solo('touka_madoushi', 3);
   assert.equal(r85aLocked(u, ABILITIES.touka_madoushi_sig), true, 'となえて いないと うてない');
   const hp0 = u.hp;

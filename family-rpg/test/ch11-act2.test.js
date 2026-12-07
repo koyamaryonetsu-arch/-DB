@@ -282,7 +282,7 @@ async function bossUntilWin(bot, which, first, again, { mode0 = 'know', max = 8,
   return res;
 }
 
-test('幕が 開いた: もう 第1幕を クリアした 人の セーブ（古い 目標の 文）は ログインで「星の船で、星座の門のむこうへ。…」に なおり、門の むこうへ 行ける・前の 人は かわらない', async () => {
+test('幕が 開いた: もう 第1幕を クリアした 人の セーブ（古い 目標の 文）は ログインで「星の船で、星座の門の向こうへ。…」に なおり、門の 向こうへ 行ける・前の 人は 変わらない', async () => {
   assert.equal(PART3_C11B_OPEN, true);
   assert.equal(act1ClearObjective(), C11B_OBJ.start);
   assert.equal(C11A_OBJ.act1, '第3部　第3章　第2幕へ（続きはアップデートで！）');
@@ -305,7 +305,7 @@ test('幕が 開いた: もう 第1幕を クリアした 人の セーブ（古
   assert.equal(A.c.objective, C11B_OBJ.start, '古い 文は なおる');
   for (const [P, want] of keep) {
     const B = await enter(P);
-    assert.equal(B.c.objective, want, `${P.c.name} は かわらない`);
+    assert.equal(B.c.objective, want, `${P.c.name} は 変わらない`);
   }
   assert.equal(storyPlace(A.c).label, '第3部 第3章 第1幕', '始まる 前は 第1幕 の まま');
   // 門の 前へ → きりが 晴れる・題の 画面 → 門の むこうの 都の はとばへ
@@ -323,7 +323,7 @@ test('幕が 開いた: もう 第1幕を クリアした 人の セーブ（古
   assert.ok(txt.includes('星座の門は、開いている') && !txt.includes('アップデート'));
 });
 
-test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の都（おもて → うら）→ 裏道（魔物）→ 塔 → 番人（本当に）→ スピカの ランプ → オボロ（はじめ 完全オートで つれて いかれて 負け → ヒント → よびかける で 勝ち）→ c11_act2', async () => withOld(OLD11B, async () => {
+test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の都（おもて → うら）→ 裏道（魔物）→ 塔 → 番人（本当に）→ スピカの ランプ → オボロ（はじめ 完全オートで つれて いかれて 負け → ヒント → 呼びかける で 勝ち）→ c11_act2', async () => withOld(OLD11B, async () => {
   const world = fixedWorld(11201);
   const { bot, c } = await player(world, 'ソラ', ['ミナ', 'リン', 'ガル']);
   const fought = [], sent = new Map();
@@ -339,7 +339,7 @@ test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の�
   await warpTo(bot, C11B_MAP.tower3, 20, 23, opts);
   const resK = await bossUntilWin(bot, 'keeper', keeperFirst(bot), keeperAgain(bot), { fought, sent, max: 10 });
   assert.equal(resK.at(-1), 'win', `番人 ${resK}`);
-  assert.ok(c.flags[C11B.lamp] && c.keyItems.includes(NAME_LAMP) && said(bot, 'ひとりむすめ'));
+  assert.ok(c.flags[C11B.lamp] && c.keyItems.includes(NAME_LAMP) && said(bot, '一人むすめ'));
   assert.equal(c.objective, C11B_OBJ.terrace);
   // オボロ（はじめは 完全オート → スピカが つれて いかれて 負け → ヒント → 知って いる 動き）。スピカは ゲスト
   let spica = 0, ob = 0;
@@ -356,10 +356,10 @@ test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の�
   // 店（B班の 品）・宝箱の 中み
   assert.deepEqual(SHOPS.c11b_arms.items, C11B_FRONT_ARMS);
   for (const id of C11B_CHEST_IDS) assert.ok(C11B_MAP && Object.values(C11B_MAP).some((m) => MAPS[m].chests.some((q) => q.id === id && q.item)), id);
-  console.log(`  番人 ${resK.join('→')}・オボロ ${resO.join('→')}・よびかける ${sent.get(YOBIKAKE)}回・戦い ${fought.length}回`);
+  console.log(`  番人 ${resK.join('→')}・オボロ ${resO.join('→')}・呼びかける ${sent.get(YOBIKAKE)}回・戦い ${fought.length}回`);
 }));
 
-test('ひとり（仲間なし）: 番人・オボロとも 勝つまで（知って いる 動き。よびかける）', async () => {
+test('一人（仲間なし）: 番人・オボロとも 勝つまで（知って いる 動き。呼びかける）', async () => {
   const world = fixedWorld(11202);
   const { bot, c } = await player(world, 'ソラ');
   bot.s.repelUntil = 1e15;
@@ -373,10 +373,10 @@ test('ひとり（仲間なし）: 番人・オボロとも 勝つまで（知�
   assert.equal(resO.at(-1), 'win', `オボロ ${resO}`);
   assert.ok((sent.get(YOBIKAKE) || 0) > 0);
   assert.ok(c.flags[C11B.act2]);
-  console.log(`  ひとり: 番人 ${resK.join('→')}・オボロ ${resO.join('→')}`);
+  console.log(`  一人: 番人 ${resK.join('→')}・オボロ ${resO.join('→')}`);
 });
 
-test('家族 2人（＋仲間 2人）: 塔で おもてと うらに 分かれる（ゆか・ランプは リーダーの しるし）→ 2人で 番人 → 2人で オボロ（2人とも 画面の 形で よびかける）', async () => {
+test('家族 2人（＋仲間 2人）: 塔で おもてと うらに 分かれる（ゆか・ランプは リーダーの しるし）→ 2人で 番人 → 2人で オボロ（2人とも 画面の 形で 呼びかける）', async () => {
   const world = fixedWorld(11203);
   const A = await player(world, 'ソラ', ['リン', 'ガル']);
   const B = await player(world, 'ミナ');
@@ -432,7 +432,7 @@ test('家族 2人（＋仲間 2人）: 塔で おもてと うらに 分かれ�
   assert.equal(humans.size, 2, '2人とも オボロ戦に いる');
   assert.ok((sent.get(YOBIKAKE) || 0) > 0);
   assert.ok(A.c.flags[C11B.act2]);
-  assert.ok(said(B.bot, 'お母様に、会いにいく'), 'なかまも おわりの 場面を 見た');
+  assert.ok(said(B.bot, 'お母様に、会いにいく'), 'なかまも 終わりの 場面を 見た');
   console.log(`  2人: 番人 ${resK.join('→')}・オボロ ${resO.join('→')}`);
 });
 

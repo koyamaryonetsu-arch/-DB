@@ -22,7 +22,7 @@ test('つながりの きろく: ファイルに 時刻つきで 書く。同じ
   assert.ok(fs.existsSync(path.join(dir, 'connection-log.old.txt')));
 });
 
-test('つながりの きろく: 外出先の アドレスは 少し かくす', () => {
+test('つながりの きろく: 外出先の アドレスは 少し 隠す', () => {
   assert.equal(maskIp('203.0.113.45'), '203.0.113.x');
   assert.equal(maskIp('2001:db8:1234:5678::1'), '2001:db8:1234:…');
   assert.equal(maskIp(''), '?');
@@ -35,7 +35,7 @@ test('つながりの きろく: 家族サーバーが 止まっていた 時間
   watchStalls((sec) => seen.push(sec), { now: () => t, setIntervalImpl: (fn) => { tick = fn; return null; } });
   t += 1000; tick();
   t += 1200; tick();
-  assert.deepEqual(seen, [], '少しの おくれは 書かない');
+  assert.deepEqual(seen, [], '少しの 遅れは 書かない');
   t += 9000; tick();
   assert.deepEqual(seen, [8]);
   t += 1000 + 600000; tick();

@@ -6,7 +6,7 @@ export const EARTH_ABILITIES = {
   // ── 根っこのこびと ──
   m_rs_root: {
     name: '根っこのわな', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.2, debuff: { stat: 'agi', mult: 0.75, dur: 20, chance: 0.6 } }, cast: '{a}の足元から根っこがのびて、{t}の足にからみついた！', anim: 'rs_root',
+    effect: { type: 'phys', mult: 1.2, debuff: { stat: 'agi', mult: 0.75, dur: 20, chance: 0.6 } }, cast: '{a}の足元から根っこが伸びて、{t}の足にからみついた！', anim: 'rs_root',
     desc: '根っこをからみつかせて攻撃する。素早さを下げることがある。',
   },
   m_rs_rattle: {
@@ -18,13 +18,13 @@ export const EARTH_ABILITIES = {
   // ── 天空のまもり兵 ──
   m_sg_beam: {
     name: '目からビーム', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'blast', base: [74, 88], thr: 99 }, cast: '{a}の目が、赤く光った…！\nまっすぐな光が、あたりをなぎはらう！', anim: 'sg_beam',
+    effect: { type: 'magic', element: 'blast', base: [74, 88], thr: 99 }, cast: '{a}の目が、赤く光った…！\n真っ直ぐな光が、辺りをなぎはらう！', anim: 'sg_beam',
     desc: '目から光を出して、敵みんなを爆発でなぎはらう。',
   },
   m_sg_arm: {
-    name: '鉄のうで', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45, ignoreDef: 0.1 }, cast: '{a}は、ぎこちなく、鉄のうでをふり下ろした！', anim: 'sg_arm',
-    desc: '重い鉄のうでで、1人をなぐる。',
+    name: '鉄の腕', kind: 'monster', mp: 2, target: 'enemy',
+    effect: { type: 'phys', mult: 1.45, ignoreDef: 0.1 }, cast: '{a}は、ぎこちなく、鉄の腕をふり下ろした！', anim: 'sg_arm',
+    desc: '重い鉄の腕で、1人をなぐる。',
   },
   m_sg_guard: {
     name: '守る', kind: 'monster', target: 'self',
@@ -35,13 +35,13 @@ export const EARTH_ABILITIES = {
   // ── 大地のダンゴムシ ──
   m_pb_roll: {
     name: 'ころがりアタック', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4 }, cast: '{a}は、まるくなって、ごろごろと転がってきた！', anim: 'pb_roll',
-    desc: 'まるくなって転がり、1人にぶつかる。',
+    effect: { type: 'phys', mult: 1.4 }, cast: '{a}は、丸くなって、ごろごろと転がってきた！', anim: 'pb_roll',
+    desc: '丸くなって転がり、1人にぶつかる。',
   },
   m_pb_curl: {
     name: 'まるくなる', kind: 'monster', target: 'self',
     effect: { type: 'buff', stat: 'def', mult: 1.4, dur: 20 }, cast: '{a}は、まるくなった！\nこうらが、もっとかたくなった！', anim: 'pb_curl',
-    desc: 'まるくなって、守りをかためる。',
+    desc: '丸くなって、守りを固める。',
   },
   m_pb_stomp: {
     name: 'たくさんの足', kind: 'monster', mp: 4, target: 'enemies',
@@ -64,19 +64,19 @@ export const EARTH_ABILITIES = {
   // のみこむ: 地われと おなじ（動けない・回復を 受けられない。仲間の「手をのばす」で もどる。battle-earth.js）
   m_fs_swallow: {
     name: 'のみこむ', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'n1Rift', kind: 'swallow', mult: 0.6 }, cast: '{a}は、大きな口をあけた…！', anim: 'fs_swallow',
-    desc: '1人をのみこむ。のみこまれた人は動けず、回復も受けられない。仲間が「手をのばす」と助け出せる。',
+    effect: { type: 'n1Rift', kind: 'swallow', mult: 0.6 }, cast: '{a}は、大きな口を開けた…！', anim: 'fs_swallow',
+    desc: '1人を飲み込む。飲み込まれた人は動けず、回復も受けられない。仲間が「手を伸ばす」と助け出せる。',
   },
 
   // ── ノクト（1回目。shared/battle-earth.js）──
   m_n1_blade: {
     name: '紋章のつるぎ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4 }, cast: '{a}の手の紋章から、黒いつるぎがのびた！', anim: 'n1_blade',
+    effect: { type: 'phys', mult: 1.4 }, cast: '{a}の手の紋章から、黒いつるぎが伸びた！', anim: 'n1_blade',
     desc: '紋章からのびる黒いつるぎで、1人に切りかかる。',
   },
   m_n1_dark: {
     name: '黒い星の嵐', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'dark', base: [116, 136], thr: 99 }, cast: '{a}が手をかざすと、黒い星が、嵐のようにふりそそいだ！', anim: 'n1_dark',
+    effect: { type: 'magic', element: 'dark', base: [116, 136], thr: 99 }, cast: '{a}が手をかざすと、黒い星が、嵐のように降り注いだ！', anim: 'n1_dark',
     desc: '黒い星の嵐で、敵みんなにダメージ。',
   },
   // かげぶんしん: 影が 2体に なるまで よぶ（nocto1.clones）
@@ -88,18 +88,18 @@ export const EARTH_ABILITIES = {
   // 地われ: だれか 1人が 落ちる（動けない・回復を 受けられない。「手をのばす」で もどる。nocto1.rift 回 動くと 自分で もどる）
   m_n1_rift: {
     name: '地割れ', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'n1Rift', kind: 'rift', mult: 0.8 }, cast: '{a}が地面に手をつくと、大地が、まっぷたつにさけた！', anim: 'n1_rift',
-    desc: '大地をさいて、1人を地割れに落とす。落ちた人は動けず、回復も受けられない。仲間が「手をのばす」と助けられる。',
+    effect: { type: 'n1Rift', kind: 'rift', mult: 0.8 }, cast: '{a}が地面に手をつくと、大地が、まっぷたつに裂けた！', anim: 'n1_rift',
+    desc: '大地をさいて、1人を地割れに落とす。落ちた人は動けず、回復も受けられない。仲間が「手を伸ばす」と助けられる。',
   },
   // 前ぶれ（影が 2体 そろって いる とき。battle-earth.js の earthAction）→ 次の 番に ひとりぼっちの合体技。影を 1体でも たおすと くずれる
   m_n1_combo_ready: {
-    name: '合体技のかまえ', kind: 'monster', target: 'self',
+    name: '合体技の構え', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_n1_combo' }, cast: 'ノクトと影たちが、同じかまえをとった…！', anim: 'n1_combo_ready',
-    desc: '次の番に「ひとりぼっちの合体技」。影を1体でもたおせば止められる。身を守るとダメージが半分になる。',
+    desc: '次の番に「ひとりぼっちの合体技」。影を1体でも倒せば止められる。身を守るとダメージが半分になる。',
   },
   m_n1_combo: {
     name: 'ひとりぼっちの合体技', kind: 'monster', target: 'enemies',
-    effect: { type: 'n1Combo' }, cast: '{a}と影たちの、ひとりぼっちの合体技！\n3つの影が、ひとつになって、おそいかかる！', anim: 'n1_combo',
+    effect: { type: 'n1Combo' }, cast: '{a}と影たちの、ひとりぼっちの合体技！\n3つの影が、一つになって、おそいかかる！', anim: 'n1_combo',
     desc: 'ノクトと2体の影で繰り出す、一人きりの合体技。敵みんなに、とても大きなダメージ。',
   },
   // ノクトの 分身

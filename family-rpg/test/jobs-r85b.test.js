@@ -98,7 +98,7 @@ const dmgOf = (act) => (act.results || []).filter((r) => r.dmg > 0).reduce((s, r
 const evOf = () => ({ lines: [], upd: [], results: [] });
 
 // ───────────── 職業の 木 ─────────────
-test('第85回 B の 職業: 超級職・伝説の 2だん（忍者から 枝分かれ）・ならび・うわさ・文字・武器', () => {
+test('第85回 B の 職業: 超級職・伝説の 2だん（忍者から 枝分かれ）・並び・うわさ・文字・武器', () => {
   assert.deepEqual(R85B_JOBS, NEW);
   assert.deepEqual(Object.keys(JOBS_R85B), NEW);
   const orders = [null, null, SUPER_ORDER, LEGEND_ORDER];
@@ -134,7 +134,7 @@ test('第85回 B の 職業: 超級職・伝説の 2だん（忍者から 枝分
 test('第85回 B の 職業: なれる 順番（武闘家と 魔法使い → 忍者 → 炎術士 → 伝説は ほかの 超級職も 1つ）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'monk' });
   master(c, 'monk', 'mage');
-  assert.equal(jobUnlocked(c, 'enjutsushi'), false, '忍者を きわめる');
+  assert.equal(jobUnlocked(c, 'enjutsushi'), false, '忍者を 極める');
   master(c, 'ninja');
   assert.equal(jobUnlocked(c, 'enjutsushi'), true);
   assert.equal(jobUnlocked(c, 'konoha'), true, '木の葉の忍びも そのまま');
@@ -148,7 +148,7 @@ test('第85回 B の 職業: なれる 順番（武闘家と 魔法使い → �
   assert.ok(learnedAbilities(c).includes('rk_ryu'));
 });
 
-test('第85回 B の 職業: 能力の 合計（設計の 8.5・9.6）・段の はんい・伝説の 素早さは 今の 一番を こえない', () => {
+test('第85回 B の 職業: 能力の 合計（設計の 8.5・9.6）・段の はんい・伝説の 素早さは 今の 一番を 越えない', () => {
   const sum = (j) => Object.values(JOBS[j].mods).reduce((a, b) => a + b, 0);
   for (const j of NEW) {
     const [lo, hi] = SUM_RANGE[JOBS[j].tier];
@@ -194,7 +194,7 @@ test('第85回 B の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
   }
   assert.deepEqual([...mine].sort(), Object.keys(R85B_ABILITIES).sort());
   // 設計の 技の 名前（10-4 の 表。かえた 名前は docs/plan-r85-jobs-b.md）
-  assert.deepEqual(JOBS.enjutsushi.learn.map(([, id]) => ABILITIES[id].name), ['火竜をよぶ', '花火玉', '忍びのかくれ身', '炎のうで', '手裏剣の雨', '火竜・二ひき同時']);
+  assert.deepEqual(JOBS.enjutsushi.learn.map(([, id]) => ABILITIES[id].name), ['火竜をよぶ', '花火玉', '忍びのかくれ身', '炎の腕', '手裏剣の雨', '火竜・二ひき同時']);
   assert.deepEqual(JOBS.rekka.learn.map(([, id]) => ABILITIES[id].name), ['火竜をよぶ・八竜', '姫を守る忍び', '火竜のきば', '花火・大れんぱつ', '火影の目覚め', '八竜・同時しょうかん']);
   // 火竜の 表: 8ひき（はじめの 4ひきは 炎術士）・名前は かな・それぞれ ちがう 色・MP・せつめい
   assert.deepEqual(RYU_ORDER, ['nadare', 'saiha', 'homura', 'setsuna', 'madoka', 'rui', 'kokuu', 'resshin']);
@@ -220,7 +220,7 @@ test('第85回 B の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
   assert.equal(ABILITIES.rk_hime.target, 'ally');
 });
 
-test('第85回 B の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第85回 B の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -247,7 +247,7 @@ test('第85回 B の 技は 全部 たたかいで 使えて、攻撃技は ダ�
 });
 
 // ───────────── 火竜をよぶ ─────────────
-test('第85回 B の 火竜をよぶ: 8ひき 全部 よべる・えらんだ 火竜の 技が その場で 出る（えんしゅつも 火竜ごと）・MP は 火竜ごと', () => {
+test('第85回 B の 火竜をよぶ: 8ひき 全部 よべる・選んだ 火竜の 技が その場で 出る（えんしゅつも 火竜ごと）・MP は 火竜ごと', () => {
   const { b, me } = setup('rekka', { enemies: ['rockman', 'rockman', 'rockman'], mates: ['warrior'] });
   const mate = b.allies[1];
   mate.alive = false;
@@ -265,13 +265,13 @@ test('第85回 B の 火竜をよぶ: 8ひき 全部 よべる・えらんだ �
     seen.add(act.fx.anim);
     const t = RYU[k].target;
     if (t === 'enemy') {
-      assert.deepEqual(act.fx.targets, [b.enemies[1].id], 'えらんだ 敵');
+      assert.deepEqual(act.fx.targets, [b.enemies[1].id], '選んだ 敵');
       assert.ok(dmgOf(act) > 0);
     }
     if (t === 'group' || t === 'enemies') assert.equal(act.fx.targets.length, 3);
     if (k === 'madoka') assert.ok(me.r85bMadoka && me.r85bMadoka.cut > 0);
     if (k === 'rui') assert.ok(me.r85bRui && me.r85bRui.add > 0);
-    if (k === 'resshin') assert.ok(mate.alive && mate.hp > 0, 'たおれた 仲間が 生き返る');
+    if (k === 'resshin') assert.ok(mate.alive && mate.hp > 0, '倒れた 仲間が 生き返る');
   }
   assert.equal(seen.size, 8);
   // 炎術士の 4ひきの 技では 伝説の 火竜は よべない（えらんでも 4ひきの どれかに なる）
@@ -291,7 +291,7 @@ test('第85回 B の 火竜をよぶ: 8ひき 全部 よべる・えらんだ �
   assert.ok(hit('rekka', 'rk_ryu') > hit('rekka', 'ej_ryu'));
 });
 
-test('第85回 B の 火竜をよぶ: 相手（なし ＝ ボス・HP の 多い 敵／たおれた 仲間の 先頭）・MP が たりない 火竜は 来ない（技の MP は もどる）・メニュー', () => {
+test('第85回 B の 火竜をよぶ: 相手（なし ＝ ボス・HP の 多い 敵／倒れた 仲間の 先頭）・MP が たりない 火竜は 来ない（技の MP は もどる）・メニュー', () => {
   const { b, me } = setup('rekka', { enemies: ['rockman', 'rockman'], mates: ['warrior', 'priest'] });
   b.enemies[0].hp = 100;
   let act = use(b, me, { type: 'ability', id: 'rk_ryu', ryu: 'saiha', target: undefined });
@@ -302,7 +302,7 @@ test('第85回 B の 火竜をよぶ: 相手（なし ＝ ボス・HP の 多い
   assert.ok(act.results.filter((r) => r.heal > 0).length >= 2, `${act.lines}`);
   b.allies[2].alive = false; b.allies[2].hp = 0;
   act = use(b, me, { type: 'ability', id: 'rk_ryu', ryu: 'resshin' });
-  assert.ok(b.allies[2].alive, 'たおれた 仲間の 先頭');
+  assert.ok(b.allies[2].alive, '倒れた 仲間の 先頭');
   // MP が たりない（こくう 12。技の MP 7 は もどる）
   readyUp(b, me);
   me.mp = 9;
@@ -327,7 +327,7 @@ test('第85回 B の 火竜をよぶ: 相手（なし ＝ ボス・HP の 多い
   assert.ok(dmgOf(act) > 0);
 });
 
-test('第85回 B の 火竜・二ひき同時: えらんだ 火竜 ＋ 4ひきから もう 1ぴき（ちがう 火竜・運）・MP は 技の 分だけ', () => {
+test('第85回 B の 火竜・二ひき同時: 選んだ 火竜 ＋ 4ひきから もう 1ぴき（ちがう 火竜・運）・MP は 技の 分だけ', () => {
   const seconds = new Set();
   for (let seed = 1; seed <= 24; seed++) {
     const { b, me } = setup('enjutsushi', { seed, enemies: ['rockman', 'rockman'] });
@@ -413,7 +413,7 @@ test('第85回 B の まどか・るい: 受ける ダメージが へる（作�
   assert.ok(EVA_TOTAL <= 0.6);
 });
 
-test('第85回 B の ほむら・せつな・姫を守る忍び: 番が おくれる（ボスは 効きにくい）・目潰し・かばう ＋ 守り', () => {
+test('第85回 B の ほむら・せつな・姫を守る忍び: 番が 遅れる（ボスは 効きにくい）・目潰し・かばう ＋ 守り', () => {
   // ほむら: 同じ 種類の 敵の 番が おくれる。ボスは 今の きまりで 効きにくい（atbSet の chance 半分・下がり方も 半分）
   let slowed = 0, bossSlowed = 0;
   for (let seed = 1; seed <= 20; seed++) {
@@ -446,7 +446,7 @@ test('第85回 B の ほむら・せつな・姫を守る忍び: 番が おく�
   assert.equal(b.coverRedirect(hime), me, 'かばう');
 });
 
-test('第85回 B の オート: たおれた 仲間 ＝ れっしん・前触れ ＝ まどか・ボス ＝ こくう／さいは・敵が 多い ＝ なだれ・強い 敵 1体 ＝ ほむら・この 系統の 技だけ', () => {
+test('第85回 B の オート: 倒れた 仲間 ＝ れっしん・前触れ ＝ まどか・ボス ＝ こくう／さいは・敵が 多い ＝ なだれ・強い 敵 1体 ＝ ほむら・この 系統の 技だけ', () => {
   const plan = (s) => {
     const foes = s.b.aliveEnemies();
     const mine = s.me.abilities.map((id) => ({ id, a: ABILITIES[id] }));
@@ -690,15 +690,15 @@ test('第85回 B の えんしゅつ: 8ひきの 火竜（色と 形が ちが�
   assert.equal(playR85bFx(new Effects(), 'fire1', [{ x: 1, y: 1 }]), false);
   assert.equal(playR85bFx(new Effects(), 'rekka_sig', []), false);
   // 仲間の まどの 札（家族 みんなに 見える）
-  assert.deepEqual(r85bMarks({ alive: true, r85bMadoka: 3 }).map((m) => m.text), ['けっかい3']);
-  assert.deepEqual(r85bMarks({ alive: true, r85bMadoka: 2, r85bRui: 1 }).map((m) => m.text), ['けっかい2', 'かげろう1']);
+  assert.deepEqual(r85bMarks({ alive: true, r85bMadoka: 3 }).map((m) => m.text), ['結界3']);
+  assert.deepEqual(r85bMarks({ alive: true, r85bMadoka: 2, r85bRui: 1 }).map((m) => m.text), ['結界2', 'かげろう1']);
   assert.deepEqual(r85bMarks({ alive: true, r85bMadoka: 0, r85bRui: 0 }), []);
   assert.deepEqual(r85bMarks({ alive: false, r85bMadoka: 3 }), []);
   for (const m of r85bMarks({ alive: true, r85bMadoka: 2, r85bRui: 1 })) textOk(m.text, 'mark');
 });
 
 // ───────────── 新しい 系統どうしが 同じ パーティー（第83回 A班 軍師・第84回 B班 らんま・第85回 B班） ─────────────
-test('第85回 B の まぜた パーティー: 軍師の 守りの 作戦 ＋ まどか（下限）・らんまの 水の すがた ＋ るい（よけの 上限）・晴れの すがたと 炎', () => {
+test('第85回 B の まぜた パーティー: 軍師の 守りの 作戦 ＋ まどか（下限）・らんまの 水の 姿 ＋ るい（よけの 上限）・晴れの 姿と 炎', () => {
   const mk = (id, job) => {
     const c = newCharacter({ id, name: id, job: 'monk' });
     gainExp(c, expForLevel(60));

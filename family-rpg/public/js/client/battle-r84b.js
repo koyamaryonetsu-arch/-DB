@@ -25,7 +25,7 @@ export function r84bMarks(a) {
   if (f) out.push({ text: f.name, cls: 'fm', color: f.color });
   if (a.r84bKokoro) out.push({ text: `心の水${a.r84bKokoro}`, cls: 'up' });
   if (a.r84bDodge) out.push({ text: 'よけ', cls: 'up' });
-  if (a.stance === 'hiryu') out.push({ text: 'かまえ', cls: 'up' });
+  if (a.stance === 'hiryu') out.push({ text: '構え', cls: 'up' });
   if (a.r84bIkari) out.push({ text: `いかり${a.r84bIkari}`, cls: 'dn' });
   return out;
 }

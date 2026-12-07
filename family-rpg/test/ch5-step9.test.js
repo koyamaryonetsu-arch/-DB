@@ -169,13 +169,13 @@ async function climbAndFight(bot, opts = {}) {
 }
 
 // ───────────── すすみぐあい・目標・ヒント・しるし ─────────────
-test('すすみぐあい: c5_seal3 → c5_top → c5_nocto2 → c5_solitus → c5_clear（名前の 約束）。目標・仲間会話・地図の しるし・目標の なおし', () => {
+test('進みぐあい: c5_seal3 → c5_top → c5_nocto2 → c5_solitus → c5_clear（名前の 約束）。目標・仲間会話・地図の しるし・目標の なおし', () => {
   assert.deepEqual(TOP_STEPS, ['c5_top', 'c5_nocto2', 'c5_solitus', 'c5_clear'], '名前の 約束（plan-ch5.md の 17）');
   assert.deepEqual(CASTLE_STEPS, ['c5_croad', 'c5_cin', 'c5_seal1', 'c5_seal2', 'c5_seal3'], 'A8 の 名前');
   const si = CH5_STEPS.indexOf('c5_seal3');
   assert.ok(CH5_STEPS.indexOf('c5_gather') < CH5_STEPS.indexOf('c5_croad'), 'c5_gather の うしろに A8');
-  assert.deepEqual(CH5_STEPS.slice(si + 1), TOP_STEPS, 'c5_seal3 の うしろに つづく（第5章の 最後）');
-  assert.equal(STORY_STEPS[STORY_STEPS.indexOf('c6_start') - 1], 'c5_clear', '第1部の 最後の すすみ（うしろに 第2部 第6章）');
+  assert.deepEqual(CH5_STEPS.slice(si + 1), TOP_STEPS, 'c5_seal3 の 後ろに 続く（第5章の 最後）');
+  assert.equal(STORY_STEPS[STORY_STEPS.indexOf('c6_start') - 1], 'c5_clear', '第1部の 最後の 進み（後ろに 第2部 第6章）');
   assert.deepEqual(CASTLE_TOP_MAPS, ['castle_top'], 'マップの ID の 約束');
   // フラグごとの 目標
   const f = (...l) => ({ flags: flagsOf(...SEAL3(), ...UPTO(l[0]), ...l) });
@@ -191,7 +191,7 @@ test('すすみぐあい: c5_seal3 → c5_top → c5_nocto2 → c5_solitus → c
   assert.ok(!/ソリトゥス|第2部の|魔王/.test(TOP_OBJ.clear), 'ネタバレなし');
   // 目標の なおし（今の 版に ない 文 → すすみぐあいから）
   for (const [fl, want] of [[['c5_top'], TOP_OBJ.top], [['c5_solitus'], TOP_OBJ.solitus], [['c5_solitus', END_A], TOP_OBJ.endA], [['c5_clear'], TOP_OBJ.clear]]) {
-    const c = { ...f(...fl), objective: 'むかしの版の目標の文' };
+    const c = { ...f(...fl), objective: '昔の版の目標の文' };
     assert.ok(repairObjective(c));
     assert.equal(c.objective, want, fl.join(','));
     assert.ok(!repairObjective(c), '知っている 文は そのまま');
@@ -215,11 +215,11 @@ test('すすみぐあい: c5_seal3 → c5_top → c5_nocto2 → c5_solitus → c
   assert.ok(mark(TOP_OBJ.clear, 'overworld').length, 'ルミナの 酒場');
   // パーティー全員で 見る だいほん
   for (const id of TOP_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id) && SCRIPTS[id], id);
-  for (const id of ['elder', 'c5_sorane', 'c5_gather_grandma']) assert.ok(STORY_SCRIPTS.has(id), `${id}: エンディングの 続きも 家族と いっしょに`);
+  for (const id of ['elder', 'c5_sorane', 'c5_gather_grandma']) assert.ok(STORY_SCRIPTS.has(id), `${id}: エンディングの 続きも 家族と 一緒に`);
 });
 
 // ───────────── マップ ─────────────
-test('星のない広間: 12階から 着く ところ・いずみ・ノクト・祭壇へ 行ける。下りかいだん・糸で 外へ。魔物は 出ない。ソリトゥスの あと 星が もどる', () => {
+test('星のない広間: 12階から 着く ところ・泉・ノクト・祭壇へ 行ける。下りかいだん・糸で 外へ。魔物は 出ない。ソリトゥスの あと 星が もどる', () => {
   const m = MAPS[CASTLE_TOP_ID];
   assert.ok(m && m.kind === 'dungeon' && !m.indoor, 'ダンジョン（糸・リレミトが 使える）');
   assert.equal(m.w, TOP_ROWS[0].length);
@@ -243,7 +243,7 @@ test('星のない広間: 12階から 着く ところ・いずみ・ノクト�
   else assert.equal(down.to.map, 'castle_12f');
   assert.ok(r(TOP_POS.down.x, TOP_POS.down.y), '階段へ 行ける');
   const ex = dungeonExit(null, { map: CASTLE_TOP_ID, char: {} });
-  assert.ok(ex && MAPS[ex.map] && MAPS[ex.map].kind !== 'dungeon', 'みちびきの糸で 外へ');
+  assert.ok(ex && MAPS[ex.map] && MAPS[ex.map].kind !== 'dungeon', '導きの糸で 外へ');
   // 魔物は 出ない
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) assert.ok(String(m.zoneAt(x, y)).startsWith('safe'), `${x},${y}`);
   // ソリトゥスを たおすと、ゆかに 星（星空の ゆか）・祭だんに 光
@@ -265,7 +265,7 @@ test('星のない広間: 12階から 着く ところ・いずみ・ノクト�
   assert.ok(!TILE_INFO[T.STARLESS_FLOOR].solid && TILE_INFO[T.STARLESS_ALTAR].solid);
 });
 
-test('てっぺんに 着く（c5_top）・星の いずみで 回復と 記録', { timeout: 60000 }, async () => {
+test('てっぺんに 着く（c5_top）・星の 泉で 回復と 記録', { timeout: 60000 }, async () => {
   const { bot, c } = await setup(9101);
   const [ax, ay] = arriveCell();
   await place(bot, CASTLE_TOP_ID, ax, ay);
@@ -283,7 +283,7 @@ test('てっぺんに 着く（c5_top）・星の いずみで 回復と 記録'
   bot.choice = 0;
   const f2 = bot.msgs.length;
   await examine(bot, F.x, F.y);
-  assert.ok(said(bot, 'すっかり回復した', f2) && c.flags[FONT_FLAG], 'いずみで 休んだ');
+  assert.ok(said(bot, 'すっかり回復した', f2) && c.flags[FONT_FLAG], '泉で 休んだ');
   assert.ok(c.hp > 1);
   assert.ok(bot.msgs.slice(f2).some((m) => m.t === 'script' && m.steps.some((s) => s[0] === 'ui' && s[1] === 'church')), '記録（教会の 画面）');
 });
@@ -292,7 +292,7 @@ test('てっぺんに 着く（c5_top）・星の いずみで 回復と 記録'
 test('台本: showMon nocto_2 → bgm nocto_true → battle nocto_2 → c5_nocto2 → ソリトゥス「この子のさびしさは、わたしのものだ」→ showMon・bgm・battle solitus → c5_solitus', () => {
   for (const [id, bgm] of [['nocto_2', 'nocto_true'], ['solitus', 'solitus']]) {
     const fx = FIXED_ENCOUNTERS[id];
-    assert.ok(fx && fx.boss && !fx.canFlee && fx.bgm === bgm && !fx.loseOk, `きまった 戦い ${id}（B9。まだ ない 時は 仮の データ）`);
+    assert.ok(fx && fx.boss && !fx.canFlee && fx.bgm === bgm && !fx.loseOk, `決まった 戦い ${id}（B9。まだ ない 時は 仮の データ）`);
   }
   const steps = SCRIPTS.c5_ct_nocto(ctx(flagsOf(...SEAL3(), 'c5_top')));
   const idx = (pred) => steps.findIndex(pred);
@@ -308,21 +308,21 @@ test('台本: showMon nocto_2 → bgm nocto_true → battle nocto_2 → c5_nocto
   const iClear = idx((s) => s[0] === 'flag' && s[1] === 'c5_clear');
   assert.ok(iMon >= 0 && iBgm > iMon && iBat > iBgm && iN2 === iBat + 3, 'showMon → bgm → battle → すぐ c5_nocto2');
   assert.ok(iSol > iN2 && iSol < iMon2 && iBgm2 > iMon2 && iBat2 > iBgm2 && iS > iBat2 && iClear > iS, 'ソリトゥス → エンディング → c5_clear');
-  assert.ok(steps.slice(iN2, iBat2).some((s) => s[0] === 'heal'), 'あいだに 回復');
+  assert.ok(steps.slice(iN2, iBat2).some((s) => s[0] === 'heal'), '間に 回復');
   assert.ok(steps.some((s) => s[0] === 'roll' && s[1] === PART1_ROLL), 'ふりかえり');
-  assert.deepEqual(SCRIPTS.c5_ct_nocto(ctx(flagsOf(...SEAL3(), 'c5_nocto2'))), [], 'たおした あとは 何も おきない');
+  assert.deepEqual(SCRIPTS.c5_ct_nocto(ctx(flagsOf(...SEAL3(), 'c5_nocto2'))), [], '倒した あとは 何も おきない');
   assert.deepEqual(SCRIPTS.c5_ct_nocto(ctx(flagsOf(...SEAL3()))), [], '着く 前は 何も おきない');
   // ふりかえり（第1章〜第5章・第1部 完）
   const roll = JSON.stringify(PART1_ROLL);
-  for (const w of ['第1章「始まりの星」', '第2章「海をわたる風」', '第3章「星の竜がねむる山」', '第4章「砂の海にしずむ星」', '第5章「空にうかぶ大地」', 'ノクト']) assert.ok(roll.includes(w), w);
+  for (const w of ['第1章「始まりの星」', '第2章「海を渡る風」', '第3章「星の竜がねむる山」', '第4章「砂の海にしずむ星」', '第5章「空にうかぶ大地」', 'ノクト']) assert.ok(roll.includes(w), w);
   assert.equal(PART1_ROLL.end, '第1部　完');
   for (const [k] of PART1_ROLL.lines) assert.ok(['h', 't', 's'].includes(k));
 });
 
-test('言葉の かわり: 思い出の かけら 6つ・ピピの 手紙を わたした・どちらも・どちらも ない（4とおりを 通しで。第5章クリアまで）', { timeout: 300000 }, async () => {
+test('言葉の 変わり: 思い出の かけら 6つ・ピピの 手紙を わたした・どちらも・どちらも ない（4とおりを 通しで。第5章クリアまで）', { timeout: 300000 }, async () => {
   const WANT = {
     shards: ['ぼくの思い出を、全部見たんだろう', '見つけて、くれたんだね'],
-    noShards: ['ずっと、わからない'],
+    noShards: ['ずっと、分からない'],
     letter: ['ピピの手紙、読んだよ', '「とべなくても、いっしょにいたい」', '字、へただったな'],
     noLetter: ['帰ってきてくれたんだね'],
     both: ['もう、わからない', '帰っても、いいのかな'],
@@ -357,7 +357,7 @@ test('言葉の かわり: 思い出の かけら 6つ・ピピの 手紙を わ
   }
 });
 
-test('負けた とき: ノクトに 負けたら すすまない。ソリトゥスに 負けたら c5_nocto2 の まま → 祭壇を しらべると ソリトゥスから', { timeout: 200000 }, async () => {
+test('負けた とき: ノクトに 負けたら 進まない。ソリトゥスに 負けたら c5_nocto2 の まま → 祭壇を 調べると ソリトゥスから', { timeout: 200000 }, async () => {
   {
     const { bot, c } = await setup(9301);
     const fought = [];
@@ -368,7 +368,7 @@ test('負けた とき: ノクトに 負けたら すすまない。ソリトゥ
   const { bot, c } = await setup(9302);
   const fought = [];
   await climbAndFight(bot, { fought, lose: (id) => id === 'solitus' });
-  assert.ok(c.flags.c5_nocto2 && !c.flags.c5_solitus, 'ソリトゥスに 負けた（ノクトの 勝ちは のこる）');
+  assert.ok(c.flags.c5_nocto2 && !c.flags.c5_solitus, 'ソリトゥスに 負けた（ノクトの 勝ちは 残る）');
   assert.equal(objectiveFromFlags(c), TOP_OBJ.nocto2);
   const A = TOP_POS.altar;
   await place(bot, CASTLE_TOP_ID, A.x, A.y + 1);
@@ -490,7 +490,7 @@ test('途中で 切れても 大丈夫: てっぺん・ハネノ・ホシフル�
 });
 
 // ───────────── 家族で ─────────────
-test('家族で: さそわれた 家族も いっしょに 戦って、いっしょに エンディングを 見る（ものがたりは リーダーだけ すすむ・ごほうびは みんな）', { timeout: 200000 }, async () => {
+test('家族で: さそわれた 家族も 一緒に 戦って、一緒に エンディングを 見る（ものがたりは リーダーだけ 進む・ごほうびは みんな）', { timeout: 200000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(9501), checkPassword: (pw) => pw === 'ほし', rateLimit: false });
   const papa = new Bot(world, 'パパ'), yui = new Bot(world, 'ユイ');
   await papa.login('ほし');
@@ -525,7 +525,7 @@ test('家族で: さそわれた 家族も いっしょに 戦って、いっし
   const fought = [];
   await stepOn(papa, 12, T9.y, { others: [yui], fought });
   assert.deepEqual(fought.filter((id) => FIXED_ENCOUNTERS[id]), ['nocto_2', 'solitus']);
-  assert.ok(yui.battles.length >= 2, 'ユイも いっしょに 戦った');
+  assert.ok(yui.battles.length >= 2, 'ユイも 一緒に 戦った');
   assert.ok(Pa.char.flags.c5_clear, 'リーダーの ものがたりは すすむ');
   assert.equal(JSON.stringify(Y.char.flags), yFlags, 'ユイの ものがたりは そのまま');
   assert.ok(Y.char.gold > yGold, 'ごほうびの ゴールドは みんな');
@@ -536,13 +536,13 @@ test('家族で: さそわれた 家族も いっしょに 戦って、いっし
 // ───────────── クリアの あと ─────────────
 test('クリアの あと: ノクトが 酒場で 仲間に・町の 人の 言葉（ホシフル村・クモイ地方・ハネノ・星読みの里）・集まった 人は 帰る・ピピが 飛ぶ・夕暮れが 晴れる', { timeout: 60000 }, async () => {
   // 酒場の ノクト（B9 の NOCTO_COMPANION に unlock c5_clear）
-  assert.ok(NPC_SUPPORTS.some((n) => n.id === NOCTO_COMPANION.id && n.unlock === 'c5_clear'), '酒場に ならぶ しるし');
+  assert.ok(NPC_SUPPORTS.some((n) => n.id === NOCTO_COMPANION.id && n.unlock === 'c5_clear'), '酒場に 並ぶ しるし');
   assert.equal(NOCTO_SUPPORT.name, 'ノクト');
   const { world, bot, c } = await setup(9601, 'c5_solitus', { extra: [END_A, END_B] });
   assert.ok(!tavernInfo(world, bot.s).recruits.some((r) => r.key === NOCTO_COMPANION.id), 'クリアの 前は まだ');
   assert.ok(!recruitNpc(world, bot.s, NOCTO_COMPANION.id).ok);
   c.flags.c5_clear = true;
-  assert.ok(tavernInfo(world, bot.s).recruits.some((r) => r.key === NOCTO_COMPANION.id), '酒場に ならぶ');
+  assert.ok(tavernInfo(world, bot.s).recruits.some((r) => r.key === NOCTO_COMPANION.id), '酒場に 並ぶ');
   const r = recruitNpc(world, bot.s, NOCTO_COMPANION.id);
   assert.ok(r.ok && r.name === 'ノクト');
   // 町の 人の ことば（クリアの 前と ちがう）
@@ -551,7 +551,7 @@ test('クリアの あと: ノクトが 酒場で 仲間に・町の 人の 言�
   for (const id of Object.keys(TOP_TOWN_LINES)) {
     if (id === 'c5_gather_grandma') continue;
     const a = JSON.stringify(SCRIPTS[id](after)), b = JSON.stringify(SCRIPTS[id](before));
-    assert.notEqual(a, b, `${id}: クリアの あとは ことばが かわる`);
+    assert.notEqual(a, b, `${id}: クリアの あとは 言葉が 変わる`);
   }
   for (const [id, w] of [['c5_pipi', '飛べるようになった'], ['c5_h_old', '風がもどってきた'], ['c5_k_guard', 'しずみが、すっかり止まりました'], ['c5_kanata', '一人は選ぶ'],
     ['star_stone', '5つの守り星'], ['luca_after', '3人で丘'], ['elder', 'ルミナの町の酒場'], ['c5_y_deshi', 'まだ名前のない星'], ['c5_h_wind', '知らない風']]) {
@@ -609,7 +609,7 @@ test('絵と 音: 広間の タイル（2D は 16×16 を ぬる・2.5D）・広
   assert.deepEqual([...TOP_TILES].sort((a, b) => a - b), [189, 229], 'A9 は 189・229 だけ');
   assert.equal(new Set(Object.values(T)).size, Object.values(T).length, 'タイルの ID が かさならない');
   const names = Object.values(TILE_INFO).map((t) => t.name);
-  assert.equal(new Set(names).size, names.length, 'タイルの 名前が かさならない（ほかの タイルを うわがきしない）');
+  assert.equal(new Set(names).size, names.length, 'タイルの 名前が 重ならない（ほかの タイルを うわがきしない）');
   assert.equal(TILE_INFO[215].name, 'top_floor', '星の塔の てっぺんの ゆかは そのまま');
   for (const id of TOP_TILES) {
     assert.ok(hasTileArt(id) && TILE_INFO[id], `${id}`);

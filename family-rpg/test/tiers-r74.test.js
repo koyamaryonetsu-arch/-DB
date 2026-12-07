@@ -37,7 +37,7 @@ const noBad = (s) => assert.deepEqual(checkText(s), [], s);
 const sum = (id) => Object.values(ITEMS[id].bonus || {}).reduce((a, v) => a + v, 0);
 
 // ───────────── 宝の地図 ─────────────
-test('宝の地図: 上限 Lv45（洞窟の 魔物は Lv99 から・主は Lv103.5 まで）。ID・セーブ・洞窟が Lv45 まで つかえる', () => {
+test('宝の地図: 上限 Lv45（洞窟の 魔物は Lv99 から・主は Lv103.5 まで）。ID・セーブ・洞窟が Lv45 まで 使える', () => {
   assert.equal(TM_LV_MAX, 50); // 第80回 C: 45 → 50（test/tiers-r80.test.js）
   assert.equal(TM_C8_FROM, 41);
   assert.equal(enemyLvOf(45, 1), 99);
@@ -60,7 +60,7 @@ test('宝の地図: 上限 Lv45（洞窟の 魔物は Lv99 から・主は Lv103
   assert.ok(next.includes(45) && Math.max(...next) === 46); // 第80回 C: 上限 50（第8章クリアの 前は 45 で 止まる。tmLvCap・test/tiers-r80.test.js）
 });
 
-test('洞窟の 魔物: Lv41〜45 は 第8章 第1幕・第7章 第3幕などの ふつうの 魔物（c8）。第8章 第1幕の 5しゅは 全部 出る', () => {
+test('洞窟の 魔物: Lv41〜45 は 第8章 第1幕・第7章 第3幕などの 普通の 魔物（c8）。第8章 第1幕の 5しゅは 全部 出る', () => {
   const okSet = new Set([...C8A_MINIONS, ...C7I_MINIONS, ...C7_MINIONS, ...C7S_MINIONS]);
   const c8a = new Set();
   for (const th of THEME_KEYS) {
@@ -75,7 +75,7 @@ test('洞窟の 魔物: Lv41〜45 は 第8章 第1幕・第7章 第3幕などの
     }
   }
   assert.equal(c8a.size, C8A_MINIONS.length, '第8章 第1幕の 魔物 5しゅ 全部');
-  assert.ok(TM_THEMES.ice.c8.some((sp) => MONSTERS_C7I[sp]), '氷の 洞窟は 第7章 第3幕の 氷の 魔物（第8章 第2幕の 魔物は あとで 足す）');
+  assert.ok(TM_THEMES.ice.c8.some((sp) => MONSTERS_C7I[sp]), '氷の 洞窟は 第7章 第3幕の 氷の 魔物（第8章 第2幕の 魔物は 後で 足す）');
   for (let lv = TM_C8_FROM; lv <= 45; lv++) { // 第80回 C: Lv46 からは end8（test/tiers-r80.test.js）
     for (const th of THEME_KEYS) {
       assert.deepEqual(tmPoolOf(lv, th), TM_THEMES[th].c8);
@@ -226,7 +226,7 @@ test('闘技場 ランク12 の ごほうび: ★5 の アクセ 1つ・限界�
   for (const [m, n] of R.first.mats) assert.equal(itemCount(c, m), n, m);
   const stones = itemCount(c, 'limit_stone');
   clearRewards(run, 12);
-  assert.equal(itemCount(c, 'ar_deep_sea_pearl'), 1, 'はじめての 品は 1回だけ');
+  assert.equal(itemCount(c, 'ar_deep_sea_pearl'), 1, '初めての 品は 1回だけ');
   assert.equal(c.gold, R.repeatGold);
   assert.equal(itemCount(c, 'limit_stone'), stones + 1);
 });
@@ -276,7 +276,7 @@ test('深海の大王者の しかけ: あわが ある 間は 1回 当たるご
   const big = ev('m_ar12_maelstrom');
   assert.equal(arenaDamage(b, king, p, 1000, { element: 'water' }, big), Math.round(1000 * (conf.bigBase + conf.bigPer * king.arBubble)));
   assert.ok(big.lines.some((l) => l.includes('うずがとても大きい')));
-  assert.equal(arenaDamage(b, king, p, 1000, { element: 'water' }, ev('m_ar12_fang')), 1000, 'ふつうの 技は そのまま');
+  assert.equal(arenaDamage(b, king, p, 1000, { element: 'water' }, ev('m_ar12_fang')), 1000, '普通の 技は そのまま');
   // ぜんぶ はじけると 大チャンス（openMult ばい）
   while (king.arBubble > 1) arenaDamage(b, p, king, 10, { element: 'fire' }, ev());
   const e2 = ev();
@@ -295,12 +295,12 @@ test('深海の大王者の しかけ: あわが ある 間は 1回 当たるご
   const e3 = ev();
   assert.ok(arenaEffect(b, king, ABILITIES.m_ar12_rebubble, ABILITIES.m_ar12_rebubble.effect, e3));
   assert.equal(king.arBubble, conf.max);
-  assert.ok(e3.lines.some((l) => l.includes('あわに、つつまれた')), e3.lines.join(' / '));
+  assert.ok(e3.lines.some((l) => l.includes('あわに、包まれた')), e3.lines.join(' / '));
   assert.equal(arenaCond(b, king, 'arBubbleWait'), false);
   // もう ぜんぶ ある ときは 何も おこらない
   const e4 = ev();
   arenaEffect(b, king, ABILITIES.m_ar12_rebubble, ABILITIES.m_ar12_rebubble.effect, e4);
-  assert.ok(e4.lines.some((l) => l.includes('何もおこらなかった')));
+  assert.ok(e4.lines.some((l) => l.includes('何も起こらなかった')));
 });
 
 // ───────────── モンスター闘技場 ランクEX2 ─────────────

@@ -131,14 +131,14 @@ export function phantomPresent(scene, ev, fx, anim, actor) {
     g.audio.sfx('warn');
     scene.banner('！大竜巻の前触れ！身を守れ！', 'danger');
   }
-  if (ev.piCall) scene.banner('！かげ火があらわれた！大炎の前にたおそう', 'danger');
+  if (ev.piCall) scene.banner('！かげ火が現れた！大炎の前に倒そう', 'danger');
   if (fx.type === 'telegraph' && actor?.species === IGNIA) {
     g.audio.sfx('warn');
-    scene.banner('！大炎の前触れ！かげ火をたおして、身を守れ！', 'danger');
+    scene.banner('！大炎の前触れ！かげ火を倒して、身を守れ！', 'danger');
   }
   if (ev.piInferno) {
     scene.shake(500, 5);
-    scene.banner(ev.piInferno.fuel > 0 ? `！かげ火を${ev.piInferno.fuel}体すいこんだ大炎！` : 'かげ火がいない！大炎のいきおいは弱い！', ev.piInferno.fuel > 0 ? 'danger' : 'combo');
+    scene.banner(ev.piInferno.fuel > 0 ? `！かげ火を${ev.piInferno.fuel}体吸い込んだ大炎！` : 'かげ火がいない！大炎の勢いは弱い！', ev.piInferno.fuel > 0 ? 'danger' : 'combo');
   }
   if (ev.pmTide?.down) {
     g.audio.sfx('sparkle');

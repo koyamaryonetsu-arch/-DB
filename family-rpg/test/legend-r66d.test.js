@@ -44,7 +44,7 @@ import { checkText } from '../tools/kanji-check.mjs';
 const NEW = ['gekka', 'nobu_dora', 'kappa_king', 'truth_gate', 'rosetta'];
 const TREE = {
   gekka: ['月下の奇術師', 'kaito_kid'], nobu_dora: ['のぶドラ', 'doraemon'], kappa_king: ['かっぱの大王', 'kinniku_kappa'],
-  truth_gate: ['真理のとびらをひらく者', 'fullmetal'], rosetta: ['ロゼッタ', 'mario'],
+  truth_gate: ['真理のとびらを開く者', 'fullmetal'], rosetta: ['ロゼッタ', 'mario'],
 };
 const SIG_NAMES = {
   gekka: '月下のロイヤルストレートフラッシュ', nobu_dora: 'ひみつ道具大行進', kappa_king: '大王の大パッカーン',
@@ -152,13 +152,13 @@ test('第66回 D班の 職業: ロゼッタは 男の子だと ギャラクシ�
   }
 });
 
-test('第66回 D班の 職業: なれる 順番（もとの 超級職を きわめると うわさ・ほかの 超級職も 1つ きわめると なれる）', () => {
+test('第66回 D班の 職業: なれる 順番（もとの 超級職を 極めると うわさ・ほかの 超級職も 1つ 極めると なれる）', () => {
   for (const id of NEW) {
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
     const from = TREE[id][1];
-    assert.equal(jobKnown(c, id), false, `${id} は はじめ ひみつ`);
+    assert.equal(jobKnown(c, id), false, `${id} は はじめ 秘密`);
     master(c, from);
-    assert.equal(jobKnown(c, id), true, `${from} を きわめると うわさ`);
+    assert.equal(jobKnown(c, id), true, `${from} を 極めると うわさ`);
     assert.equal(jobUnlocked(c, id), false, 'ほかの 超級職も いる');
     master(c, 'archmage');
     assert.equal(jobUnlocked(c, id), true);
@@ -253,7 +253,7 @@ test('第66回 D班の 技: 7つ（Lv1〜10）・Lv10 が 一番 MP・看板の 
   // 職業の 味（家族の ねがい）
   const has = (j, f) => JOBS[j].learn.some(([, id]) => partsOf(ABILITIES[id].effect).some(f));
   const evaSelf = (j) => JOBS[j].learn.some(([, id]) => ABILITIES[id].target === 'self' && partsOf(ABILITIES[id].effect).some((p) => p.stat === 'eva'));
-  assert.ok(evaSelf('gekka'), '奇術師: すがたを 消して かわす');
+  assert.ok(evaSelf('gekka'), '奇術師: 姿を 消して かわす');
   assert.ok(JOBS.gekka.learn.filter(([, id]) => /トランプ/.test(ABILITIES[id].name + ABILITIES[id].desc)).length >= 3, '奇術師: トランプの 技');
   assert.ok(JOBS.nobu_dora.learn.every(([, id]) => /〜！|ひみつ道具/.test(ABILITIES[id].cast + ABILITIES[id].desc)), 'のぶドラ: ひみつ道具を 出す');
   assert.ok(has('kappa_king', (p) => p.type === 'phys' && p.mult >= 3.2), '大王: 大きな はり手');
@@ -263,7 +263,7 @@ test('第66回 D班の 技: 7つ（Lv1〜10）・Lv10 が 一番 MP・看板の 
   assert.ok(JOBS.rosetta.learn.filter(([, id]) => /チコ|流れ星|星/.test(ABILITIES[id].name + ABILITIES[id].desc)).length >= 5, 'ロゼッタ: 流れ星と チコ');
 });
 
-test('第66回 D班の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第66回 D班の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -279,7 +279,7 @@ test('第66回 D班の 技は 全部 たたかいで 使えて、攻撃技は �
       if (id === 'nobu_dora_sig') assert.ok(me.buffs.atk && m.buffs.def, '仲間の 攻撃力と 守備力');
       if (id === 'rosetta_sig') assert.ok(me.buffs.agi && m.buffs.agi, '仲間の 素早さ');
       if (id === 'truth_gate_sig' || id === 'tg_toride') assert.ok(me.barrier > 0 && m.barrier > 0, `${id}: 光の かべ`);
-      if (id === 'gx_kieru') assert.ok(me.buffs.eva?.add > 0, 'すがたを 消す');
+      if (id === 'gx_kieru') assert.ok(me.buffs.eva?.add > 0, '姿を 消す');
     }
     const s = setup(j, { seed: 7 });
     s.me.abilities = learnedAbilities(s.c);

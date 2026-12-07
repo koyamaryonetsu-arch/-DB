@@ -15,14 +15,14 @@ export const SHOPS_KUMOI = {
     name: 'ハネノの防具屋',
     kind: 'armor',
     keeper: '防具屋のハネビト',
-    hello: 'いらっしゃいませ。\n雲の糸でおった防具は、とてもじょうぶですよ。\nどれになさいます？',
+    hello: 'いらっしゃいませ。\n雲の糸でおった防具は、とても丈夫ですよ。\nどれになさいます？',
     items: KUMOI_SHOP_ARMOR,
   },
   hanono_item: {
     name: 'ハネノの道具屋',
     kind: 'item',
     keeper: '道具屋のおじいさん',
-    hello: 'いらっしゃい。\n島がしずみ始めてから、品物も少なくなってのう…。\nそれでも、旅のそなえなら、ここでそろうよ。',
+    hello: 'いらっしゃい。\n島がしずみ始めてから、品物も少なくなってのう…。\nそれでも、旅の備えなら、ここでそろうよ。',
     items: KUMOI_SHOP_TOOLS,
   },
 };

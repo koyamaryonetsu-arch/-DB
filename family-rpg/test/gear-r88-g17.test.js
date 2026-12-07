@@ -52,13 +52,13 @@ const useGear = (b, me, slot, target) => {
 };
 
 // ───────────── 品 ─────────────
-test('G17: 品の 数（フリーレン 18・さいきくすお 14）・作品の 名前・名前が かぶらない', () => {
+test('G17: 品の 数（フリーレン 18・斉木楠雄 14）・作品の 名前・名前が かぶらない', () => {
   assert.equal(Object.keys(ITEMS_R88_FRIEREN).length, 18);
   assert.equal(Object.keys(ITEMS_R88_SAIKI).length, 14);
   assert.equal(newIds('frieren').length, 18);
   assert.equal(newIds('saiki').length, 14);
   assert.equal(WORKS.frieren.name, 'フリーレン');
-  assert.equal(WORKS.saiki.name, 'さいきくすお');
+  assert.equal(WORKS.saiki.name, '斉木楠雄');
   for (const w of MY) assert.deepEqual(ids(w).filter((id) => ITEMS[id].src !== 'r88'), [], `${w}: 今 ある 品は つけて いない`);
   for (const id of mineAll()) {
     const it = ITEMS[id];
@@ -121,7 +121,7 @@ test('G17: 服従の天秤 … 魔力が 相手より 上なら 敵1体が 1回 
   foe.mag = 10;
   foe.atb = 90;
   const u = me.gearUses.find((x) => x.id === TENBIN);
-  assert.ok(u, '天秤が 道具に ならぶ');
+  assert.ok(u, '天秤が 道具に 並ぶ');
   const mp = me.mp;
   let ev = useGear(b, me, u.slot, foe.id);
   assert.equal(ev.ability, 'r88u_fr_tenbin');
@@ -207,7 +207,7 @@ test('G17: 頭の制御装置 … つけると 攻撃魔力が 下がり 守り�
   assert.equal(ev.ability, 'r88u_sk_seigyo');
   assert.ok(me.mp >= mp);
   assert.ok(me.buffs?.mag?.mult >= 1.6, '攻撃魔力が とても 上がる');
-  assert.ok(me.mag * me.buffs.mag.mult > s0.mag, 'はずすと、つけて いない 時より 強い');
+  assert.ok(me.mag * me.buffs.mag.mult > s0.mag, '外すと、つけて いない 時より 強い');
   assert.ok(useGear(b, me, u.slot).lines.join('').includes('何も起こらなかった'), '2回めは だめ');
   // 支配の石の輪: 攻撃魔力が 大きく 上がる・混乱に かかりやすい
   const m = hero('sennen_mage', 80);
@@ -258,7 +258,7 @@ test('G17: とびら 2まいと ライバル（4人ずつ・弱い 順・最後�
     for (const rv of list) {
       assert.ok(JOBS[rv.job], `${rv.id}: ${rv.job}`);
       assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-      assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+      assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
       assert.ok(!/こわい|暗いよ|殺|あやつ/.test(rv.words + rv.sig.charge + rv.sig.cast), `${rv.id}: こわく しない`);
       assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
       assert.ok(ABILITIES[`r88r_${rv.id}`], rv.id);
@@ -286,7 +286,7 @@ test('G17: とびらは その 作品の 品 3つで 開く', () => {
 });
 
 // ───────────── ガチャ・試練の ごほうび ─────────────
-test('G17: ガチャガチャ（2作品が ならぶ。ライバル・伝説・店・試練の ごほうびは 出ない）', () => {
+test('G17: ガチャガチャ（2作品が 並ぶ。ライバル・伝説・店・試練の ごほうびは 出ない）', () => {
   assert.ok(gachaWorks().includes('frieren') && gachaWorks().includes('saiki'));
   const pf = gachaPool('frieren'), ps = gachaPool('saiki');
   assert.equal(pf.all.length, 12);
@@ -306,7 +306,7 @@ test('G17: ガチャガチャ（2作品が ならぶ。ライバル・伝説・�
   assert.ok(pf.mei.length > 0 && ps.mei.length > 0, '名品も 出る');
 });
 
-test('G17: 試練の ごほうび（千年の大魔法使い → 花畑を出す魔法の魔導書・さいきくすお → コーヒーゼリー）', () => {
+test('G17: 試練の ごほうび（千年の大魔法使い → 花畑を出す魔法の魔導書・斉木楠雄 → コーヒーゼリー）', () => {
   assert.equal(trialGiftOf('sennen_mage'), 'r88_fr_hanabatake');
   assert.equal(trialGiftOf('saiki'), 'r88_sk_coffee');
   assert.ok(JOBS.sennen_mage && JOBS.saiki);
@@ -328,5 +328,5 @@ test('G17: セーブと 引っ越しコード（ライバル・品）', () => {
   assert.equal(back.equip.acc, SEIGYO);
   assert.equal(itemCount(back, TENBIN), 1);
   assert.equal(itemCount(back, HERO_SWORD), 1);
-  assert.ok(splitCode(code).length <= 1, 'ふつうの セーブは 1通');
+  assert.ok(splitCode(code).length <= 1, '普通の セーブは 1通');
 });

@@ -68,7 +68,7 @@ export function setupC7(b) {
     if (conf.kind === 'witch') {
       const wc = witchConf(e);
       e.witch = { left: wc.every, voices: [], down: 0, steals: 0, choruses: 0, breaks: 0 };
-      lines.push(`${e.name}の首で、大きな貝のペンダントが、あやしく光っている…！`, '（あの貝に、人の声をすいこむようだ…！）');
+      lines.push(`${e.name}の首で、大きな貝のペンダントが、あやしく光っている…！`, '（あの貝に、人の声を吸い込むようだ…！）');
       // がめんへ（pub）: 声の貝も 中の 声の 数を 見る
       for (const s of b.enemies) if (isShell(s)) s.c7w = e.witch;
     }
@@ -174,7 +174,7 @@ function swirl(b, c, ev) {
   const tw = b.c7twin;
   if (tw) tw.left = tw.max;
   if (!p?.alive) {
-    ev.lines.push(`しかし、${c.name}ひとりでは、うずしおがおこらない！`);
+    ev.lines.push(`しかし、${c.name}一人では、渦潮がおこらない！`);
     return;
   }
   const sc = twinConf(c).swirl;
@@ -241,7 +241,7 @@ function steal(b, c, ev) {
   w.steals++;
   const n = voicesOf(b, c);
   ev.fx = { type: 'ability', anim: 'a7t_steal', actor: c.id, targets: [t.id], side: 'enemy', shell: shell.id };
-  ev.lines.push(`${t.name}の声が、光のたまになって、声の貝にすいこまれた！`, `${t.name}は、声が出ない！（呪文が使えない）`);
+  ev.lines.push(`${t.name}の声が、光のたまになって、声の貝に吸い込まれた！`, `${t.name}は、声が出ない！（呪文が使えない）`);
   (ev.postLines = ev.postLines || []).push(n >= wc.chorusAt ? `（声の貝の中で、${n}人の声がないている…！声がたまると、大合唱…！）` : '（声の貝をこわせば、声がもどりそうだ…！）');
   ev.c7Steal = { id: c.id, who: t.id, voices: n };
   ev.warn = true;
@@ -276,7 +276,7 @@ export function c7Kill(b, t, ev) {
     p.twin.call = twinConf(p).call;
     t.telegraph = null;
     if (!ev) return;
-    (ev.postLines = ev.postLines || []).push(`${short(p)}「${short(t)}…！今、よびもどしてやる…！」`, `（${short(p)}が${p.twin.call}回動くと、${short(t)}がよみがえる…！その前に、たおそう！）`);
+    (ev.postLines = ev.postLines || []).push(`${short(p)}「${short(t)}…！今、よびもどしてやる…！」`, `（${short(p)}が${p.twin.call}回動くと、${short(t)}がよみがえる…！その前に、倒そう！）`);
     ev.c7Down = { id: t.id, partner: p.id, call: p.twin.call };
     ev.upd.push(p);
     return;

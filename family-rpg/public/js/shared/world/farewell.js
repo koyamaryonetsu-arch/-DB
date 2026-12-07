@@ -72,8 +72,8 @@ export function befriendFullSteps(c, id, monName, again = false) {
   }
   if (canStore(c)) {
     const list = storeList(c);
-    labels.push('あずかり所へ送る');
-    branches.push([['choice', 'だれをあずかり所へ送る？', [...list.map((x) => x.label), 'もどる'], [
+    labels.push('預かり所へ送る');
+    branches.push([['choice', 'だれを預かり所へ送る？', [...list.map((x) => x.label), 'もどる'], [
       ...list.map((x) => [['befriend', id, null, null, x.key]]),
       back,
     ]]]);

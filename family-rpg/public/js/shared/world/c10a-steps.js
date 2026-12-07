@@ -96,7 +96,7 @@ function caught(world, s) {
   toEntrance(world, s);
   newLava(world, s);
   const slow = n === C10A_LAVA_SLOW_AFTER;
-  world.send(s, { t: 'toast', text: `あちち！溶岩に、追いつかれた…！\nこの階の、はじめから、もう一度！${slow ? '\n（溶岩の、いきおいが、少し弱まった）' : ''}` });
+  world.send(s, { t: 'toast', text: `あちち！溶岩に、追いつかれた…！\nこの階の、初めから、もう一度！${slow ? '\n（溶岩の、勢いが、少し弱まった）' : ''}` });
   world.markDirty();
 }
 

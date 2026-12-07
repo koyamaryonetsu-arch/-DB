@@ -49,7 +49,7 @@ const TREE = {
   psychicer: ['サイキッカー', ['esper', 'sage']],
   game_god: ['ゲームの神', ['esports_king']],
   black_cardman: ['楽天ブラックカードマン', ['gold_cardman']],
-  saiki: ['さいきくすお', ['psychicer']],
+  saiki: ['斉木楠雄', ['psychicer']],
 };
 const SIG_NAMES = {
   esports_king: 'ワールドチャンピオンコンボ', gold_cardman: '楽天ゴールドカード！', psychicer: 'サイコキネシス・マックス',
@@ -155,9 +155,9 @@ test('第66回 E2 の 職業: なれる 順番（上級職 2つ → 超級職、
   for (const id of LEGENDS) {
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
     const from = TREE[id][1][0];
-    assert.equal(jobKnown(c, id), false, `${id} は はじめ ひみつ`);
+    assert.equal(jobKnown(c, id), false, `${id} は はじめ 秘密`);
     master(c, from);
-    assert.equal(jobKnown(c, id), true, `${from} を きわめると うわさ`);
+    assert.equal(jobKnown(c, id), true, `${from} を 極めると うわさ`);
     assert.equal(jobUnlocked(c, id), false, 'ほかの 超級職も いる');
     master(c, 'archmage');
     assert.equal(jobUnlocked(c, id), true);
@@ -264,7 +264,7 @@ test('第66回 E2 の 技: 数・Lv10 が 一番 MP・看板の 技・攻撃技�
   assert.equal(ABILITIES.saiki_sig.effect.parts[0].element, 'void', '本気の 超能力は どんな 敵にも 効く');
 });
 
-test('第66回 E2 の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第66回 E2 の 技は 全部 戦いで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -290,7 +290,7 @@ test('第66回 E2 の 技は 全部 たたかいで 使えて、攻撃技は ダ
 });
 
 // ───────────── 戦いの しかけ ─────────────
-test('第66回 E2 の しかけ: セーブして ロードすると、セーブした 時の HPに もどる（たおれた 仲間も 生き返る・1回で 消える）', () => {
+test('第66回 E2 の しかけ: セーブして ロードすると、セーブした 時の HPに もどる（倒れた 仲間も 生き返る・1回で 消える）', () => {
   const { b, me, m } = setup('game_god', { seed: 3 });
   // ロードは セーブが ないと 回復だけ
   let act = use(b, me, 'gg_load');
@@ -309,7 +309,7 @@ test('第66回 E2 の しかけ: セーブして ロードすると、セーブ�
   for (const l of act.lines) textOk(l, 'load');
   assert.ok(act.lines.some((l) => l.includes('ロードした')));
   assert.equal(me.hp, me.maxHp, 'セーブした 時の HPまで もどる');
-  assert.equal(m.alive, true, 'たおれた 仲間も 生き返る');
+  assert.equal(m.alive, true, '倒れた 仲間も 生き返る');
   assert.ok(m.hp >= 1 && m.hp <= Math.round(m.maxHp * LOAD_REVIVE_CAP), `生き返る HPは 半分まで ${m.hp}/${m.maxHp}`);
   assert.ok(act.results.some((r) => r.id === m.id && r.heal > 0));
   assert.equal(b.r66save.ally, undefined, '1回 ロードすると セーブは 消える');
@@ -322,7 +322,7 @@ test('第66回 E2 の しかけ: セーブして ロードすると、セーブ�
 });
 
 test('第66回 E2 の しかけ: 楽天ポイントは カードの 技で たまり（上限まで）、多いほど カードの 技が 強い。戦いごとに 0 から', () => {
-  assert.equal(cardPtMult({ cardPts: 5 }, { mult: 2 }), 1, 'ptScale の ない 技は かわらない');
+  assert.equal(cardPtMult({ cardPts: 5 }, { mult: 2 }), 1, 'ptScale の ない 技は 変わらない');
   assert.equal(cardPtMult({ cardPts: 5 }, { ptScale: 0.04 }), 1.2);
   assert.equal(cardPtMult({}, { ptScale: 0.04 }), 1);
   const { b, me } = setup('gold_cardman', { seed: 5 });
@@ -431,7 +431,7 @@ test('第66回 E2 の 職業: タグで 合体技に 入れる（3つ 以上）�
     assert.ok(Array.isArray(adj) && adj.length === 3 && adj.every((v) => v >= 0.3 && v <= 4), `${j}: ${adj}`);
     assert.ok(phantomSkills(j).length >= 4, `${j}: まぼろしの 技`);
     textOk(TRIAL_WORDS[j], j);
-    assert.ok(TRIAL_WORDS[j].length <= 32, `${j}: 師匠の 言葉は みじかく`);
+    assert.ok(TRIAL_WORDS[j].length <= 32, `${j}: 師匠の 言葉は 短く`);
     textOk(masterName(j), j);
     // 転職の ひとこと（男の子 むけは ない）
     const s = JOB_SAY[j];
@@ -472,7 +472,7 @@ test('第66回 E2 の 絵: 6つの 職業（男女・4方向・はみ出さな�
         assert.notEqual(key(paintHero({ body, style: 'short' }, job, undefined, dir, 0, 4)), key(paintHero({ body, style: 'short' }, FROM[job], undefined, dir, 0, 4)), `${job} は ${FROM[job]} と ちがう え`);
       }
     }
-    assert.equal(masc33(job, false), null, '男の子も おなじ すがた');
+    assert.equal(masc33(job, false), null, '男の子も おなじ 姿');
   }
   const Lk = { cloth: '#3f7fd0', skin: 0 };
   assert.equal(outfitOf(Lk, 'esports_king', 'cloth', false).kind, 'esports');

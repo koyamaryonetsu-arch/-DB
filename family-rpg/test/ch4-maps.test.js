@@ -52,7 +52,7 @@ test('第4章: マップが 全部 ある', () => {
   }
   // 北は 海（竜で 北の はしを こえる）・竜が おりる 海辺は 砂浜
   for (let x = 0; x < SOUTH_W; x++) assert.ok([T.WATER, T.DEEP].includes(MAPS.south.tiles[x]), `北の はし ${x}`);
-  assert.ok(!isBlocked(MAPS.south, ...ARRIVE, () => false), '竜が おりる ところは 歩ける');
+  assert.ok(!isBlocked(MAPS.south, ...ARRIVE, () => false), '竜が 降りる ところは 歩ける');
 });
 
 test('コガネ地方: 北の海辺から 村・井戸・小さな オアシスへ 歩いて 行けて、砂嵐の 南へは 行けない', () => {
@@ -75,7 +75,7 @@ test('コガネ地方: 北の海辺から 村・井戸・小さな オアシス�
   }
   // よろい大サソリ（Step 2）を たおすと 道の ところだけ 弱まる
   const r2 = reach(m, ARRIVE, [STORM_FLAG]);
-  assert.ok(r2(STORM_GAP_X[0] + 1, STORM_Y[1] + 3), '王都への 道が ひらく');
+  assert.ok(r2(STORM_GAP_X[0] + 1, STORM_Y[1] + 3), '王都への 道が 開く');
   for (let x = 0; x < SOUTH_W; x++) {
     if (x >= STORM_GAP_X[0] && x <= STORM_GAP_X[1]) continue;
     assert.notEqual(effectiveTile(m, x, STORM_Y[0], hasOf([STORM_FLAG])), T.DESERT, `${x}: ほかは まだ 砂嵐`);
@@ -84,7 +84,7 @@ test('コガネ地方: 北の海辺から 村・井戸・小さな オアシス�
   for (let x = 0; x < SOUTH_W; x++) assert.notEqual(effectiveTile(m, x, STORM_Y[0], hasOf([STORM_FLAG, STORM_END_FLAG])), T.SANDSTORM, `${x}`);
 });
 
-test('第4章: 人・宝箱・看板・しかけ・ワープが ただしく、全部 行ける', () => {
+test('第4章: 人・宝箱・看板・しかけ・ワープが 正しく、全部 行ける', () => {
   const ALL = ['c4_start', 'c4_arrive', 'c4_hamil', 'c4_nadim', 'c4_well', 'c4_ami', 'c4_canal'];
   for (const id of CH4_MAPS) {
     const m = MAPS[id];
@@ -132,7 +132,7 @@ test('第4章: 人・宝箱・看板・しかけ・ワープが ただしく、�
     for (const s of m.sparkles) assert.ok(r(s.x, s.y), `${id} sparkle ${s.id}`);
     for (const z of Object.keys(m.spawnCounts || {})) {
       assert.ok(ENCOUNTER_TABLES[z]?.length, `${id}: 出現表 ${z}`);
-      assert.ok(ZONE_BG[z], `${id}: たたかいの はいけい ${z}`);
+      assert.ok(ZONE_BG[z], `${id}: 戦いの はいけい ${z}`);
     }
   }
   // 村の お店・宿屋・教会
@@ -158,7 +158,7 @@ test('コガネ地方: ルーラ・帰り道の羽で ハミルへ 行ける（�
   assert.equal(SEA_PLACES.hamil, SOUTH_TOWNS.hamil);
   const d = warpDest('hamil');
   assert.equal(d.map, 'south');
-  assert.ok(!isBlocked(MAPS.south, Math.floor(d.x), Math.floor(d.y), () => false), '歩ける ところに おりる');
+  assert.ok(!isBlocked(MAPS.south, Math.floor(d.x), Math.floor(d.y), () => false), '歩ける ところに 降りる');
   const r = reach(MAPS.south, ARRIVE);
   assert.ok(r(Math.floor(d.x), Math.floor(d.y)), '海辺と つながっている');
   const [rx, ry, rw, rh] = SEA_PLACES.hamil.rect;
@@ -173,7 +173,7 @@ test('砂漠: 夜だけ 月の幽霊が 出る（昼の 出現表には 出な�
     assert.equal(NIGHT_ZONES[day], night, `${day} → ${night}`);
     assert.ok(species(night).includes('moon_ghost'), `${night}: 夜は 出る`);
     assert.ok(ZONE_BG[night], `${night}: はいけい`);
-    assert.ok(hasNightSplit(MAPS.south, day), `${day}: 昼と 夜で かわる`);
+    assert.ok(hasNightSplit(MAPS.south, day), `${day}: 昼と 夜で 変わる`);
   }
   // フィールドの ちいきは ぜんぶ 昼と 夜で かわる。井戸の 中は かわらない
   for (const z of Object.keys(MAPS.south.spawnCounts)) assert.ok(NIGHT_ZONES[z], z);

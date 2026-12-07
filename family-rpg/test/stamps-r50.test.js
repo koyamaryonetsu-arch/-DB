@@ -28,7 +28,7 @@ async function setup(seed = 5) {
   return { world, bot, c };
 }
 
-test('はじめの スタンプ: 前の 8こ ＋ 4こ で 12こ（どれも 12文字まで）', () => {
+test('初めの スタンプ: 前の 8こ ＋ 4こ で 12こ（どれも 12文字まで）', () => {
   assert.equal(STAMP_SLOTS, 12);
   assert.equal(STAMP_LEN, 12);
   assert.equal(DEFAULT_STAMPS.length, 12);
@@ -42,9 +42,9 @@ test('はじめの スタンプ: 前の 8こ ＋ 4こ で 12こ（どれも 12�
   assert.match(src('js/client/ui/hud.js'), /export const STAMPS = DEFAULT_STAMPS;/);
 });
 
-test('えらべる 言葉: 40こ 以上・なかまわけ・12文字まで・使える 漢字だけ・スペースなし', () => {
+test('選べる 言葉: 40こ 以上・なかまわけ・12文字まで・使える 漢字だけ・スペースなし', () => {
   const names = STAMP_PRESETS.map((p) => p.name);
-  assert.deepEqual(names, ['あいさつ', 'おねがい', '気持ち', '家族', 'ゲーム']);
+  assert.deepEqual(names, ['あいさつ', 'お願い', '気持ち', '家族', 'ゲーム']);
   const all = STAMP_PRESETS.flatMap((p) => p.list);
   assert.ok(all.length >= 40, `${all.length}こ`);
   for (const p of STAMP_PRESETS) assert.equal(new Set(p.list).size, p.list.length, `${p.name} に 同じ 言葉が ない`);
@@ -115,7 +115,7 @@ test('サーバー: メニューの stamps で 変わる（自分の キャラ�
   assert.equal(lastRes(bot).ok, true);
   assert.equal(lastRes(bot).text, '', '知らせは 出さない');
   assert.deepEqual(c.stamps, ['ねるよー', 'がんばろう！', 'ご飯だよ〜']);
-  assert.deepEqual(bot.char.stamps, ['ねるよー', 'がんばろう！', 'ご飯だよ〜'], 'self で 画面にも とどく');
+  assert.deepEqual(bot.char.stamps, ['ねるよー', 'がんばろう！', 'ご飯だよ〜'], 'self で 画面にも 届く');
   // だめな 一覧は 変えない
   bot.send({ t: 'menu', action: 'stamps', list: [...Array(13)].map(() => 'やあ') });
   assert.equal(lastRes(bot).ok, false);
@@ -136,16 +136,16 @@ test('サーバー: メニューの stamps で 変わる（自分の キャラ�
   assert.equal(chat.from, c.name);
 });
 
-test('セーブを 読んだ ときの 手直し（repairChar）: のこる・こわれた ものは なおす', async () => {
+test('セーブを 読んだ ときの 手直し（repairChar）: 残る・こわれた ものは なおす', async () => {
   const { world, c } = await setup(9);
   c.stamps = ['ねるよー', 'がんばろう！'];
   const back = repairChar(JSON.parse(JSON.stringify(c)), c.id);
-  assert.deepEqual(back.stamps, ['ねるよー', 'がんばろう！'], 'セーブして 読んでも のこる');
+  assert.deepEqual(back.stamps, ['ねるよー', 'がんばろう！'], 'セーブして 読んでも 残る');
   // サーバーの セーブにも 入る
   assert.deepEqual(JSON.parse(JSON.stringify(world.data)).characters[c.id].stamps, ['ねるよー', 'がんばろう！']);
 
   const fix = (stamps) => { const x = { stamps }; cleanStamps(x); return x.stamps; };
-  assert.deepEqual(fix(['あ\nい', 5, '', 'うえお']), ['あい', 'うえお'], '文字で ない・からっぽは すてる');
+  assert.deepEqual(fix(['あ\nい', 5, '', 'うえお']), ['あい', 'うえお'], '文字で ない・空っぽは すてる');
   assert.equal(fix(Array(30).fill('やあ')).length, 12, '13こめ からは すてる');
   assert.deepEqual(fix(['あいうえおかきくけこさしすせそ']), ['あいうえおかきくけこさし']);
   assert.equal(fix('こわれた'), undefined);
@@ -182,11 +182,11 @@ test('HUD の スタンプの 一覧: 自分の スタンプ ＋「スタンプ�
   assert.match(src('js/client/ui/stamps.js'), /g\.net\.send\(\{ t: 'menu', action: 'stamps', list: next \}\)/);
 });
 
-test('えらぶ まどの 手直し: 入れる・はずす・前へ／うしろへ', () => {
+test('選ぶ 窓の 手直し: 入れる・外す・前へ／後ろへ', () => {
   const l = ['あ', 'い', 'う'];
   assert.deepEqual(putStamp(l, 1, 'ねるよー'), ['あ', 'ねるよー', 'う']);
   assert.deepEqual(putStamp(l, 3, 'え'), ['あ', 'い', 'う', 'え'], 'あきに 入れる');
-  assert.deepEqual(putStamp(l, 1, '\n'), l, 'からっぽは 入れない');
+  assert.deepEqual(putStamp(l, 1, '\n'), l, '空っぽは 入れない');
   assert.equal(putStamp(Array(12).fill('x'), 12, 'y').length, 12, '12こ より ふやさない');
   assert.deepEqual(dropStamp(l, 0), ['い', 'う']);
   assert.deepEqual(dropStamp(['あ'], 0), ['あ'], '1つは のこす');

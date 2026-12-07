@@ -62,7 +62,7 @@ export const MONSTERS_C8B = {
     race: 'undead', size: 'm', flying: true, hit: 'bite', region: 6,
     resist: { light: 1.4, dark: 0.5, fire: 1.0, ice: 1.0, bolt: 1.0, poison: 0, sleep: 0.4, confuse: 0.6 }, drops: { common: ['holy_water', 12], rare: ['c7i_snow_sword', 80] },
     actions: [{ w: 3, id: 'm8n_bf_bite' }, { w: 2, id: 'm8n_bf_dash', cond: 'notRecent:m8n_bf_dash' }, { w: 1, id: 'm8n_bf_rattle', cond: 'notRecent:m8n_bf_rattle' }, { w: 1, id: 'attack' }],
-    desc: '海の底を、ホネだけでおよぐ魚。目が青く光り、まっすぐにつっこんでくる。光がよく効く。',
+    desc: '海の底を、ホネだけで泳ぐ魚。目が青く光り、真っ直ぐにつっこんでくる。光がよく効く。',
   },
   // ビリクラゲ: しびれる 電気の クラゲ（マリオの 敵。鏡くらげの 絵の 色がえ。青白く 光る）
   biri_jelly: {
@@ -80,7 +80,7 @@ export const MONSTERS_C8B = {
     race: 'spirit', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { ice: 1.0, fire: 0.3, light: 1.35, dark: 0.4, wind: 1.0, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_fan', 80] },
     actions: [{ w: 3, id: 'm8n_bs_flame' }, { w: 2, id: 'm8n_bs_wail', cond: 'notRecent:m8n_bs_wail' }, { w: 2, id: 'm8n_bs_drain' }, { w: 1, id: 'attack' }],
-    desc: 'よみの国をさまよう、青い火の魂。さびしそうな声で、人の元気をすいとる。光がよく効く。',
+    desc: 'よみの国をさまよう、青い火の魂。さびしそうな声で、人の元気を吸い取る。光がよく効く。',
   },
   // ヒドラン: 頭が いくつも ある 大へび（ディズニー〈ヘラクレスの 大へび〉。雲海へびの 絵の 色がえ。深い 海の みどり）。めったに 見ない
   hydran: {
@@ -88,7 +88,7 @@ export const MONSTERS_C8B = {
     race: 'dragon', size: 'm', hit: 'bite', region: 6, art: 'sky_serpent', artScale: 0.8, tint: { hueTo: 150, sat: 0.75, light: 0.85 },
     resist: { fire: 1.35, ice: 0.8, bolt: 1.0, wind: 1.0, dark: 0.9, poison: 0.3, sleep: 0.4, confuse: 0.4 }, drops: { common: ['moon_drop', 20], rare: ['c7i_snow_spear', 80] },
     actions: [{ w: 3, id: 'm8n_hy_bite' }, { w: 2, id: 'm8n_hy_heads', cond: 'notRecent:m8n_hy_heads' }, { w: 1, id: 'm8n_hy_regrow', cond: 'notRecent:m8n_hy_regrow' }, { w: 1, id: 'attack' }],
-    desc: '頭がいくつもある、海の底の大へび。頭をたおしても、すぐにまた生えてくる。めったに姿を見せない。炎がよく効く。',
+    desc: '頭がいくつもある、海の底の大へび。頭を倒しても、すぐにまた生えてくる。めったに姿を見せない。炎がよく効く。',
   },
 
   // ── Step 3 の さいご: ペイニックと パニクル（中ボス。Lv84。2ひきで 1組）──
@@ -103,7 +103,7 @@ export const MONSTERS_C8B = {
     resist: { ...BOSS_STATUS, light: 1.2, dark: 0.7, fire: 0.9, ice: 1.1, bolt: 1.0, wind: 1.0 },
     c8b: { kind: 'imps', role: 'pain', partner: C8_PANIC, imps: IMPS },
     actions: [{ w: 3, id: 'm8i_pound' }, { w: 2, id: 'm8i_belly', cond: 'notRecent:m8i_belly' }, { w: 1, id: 'm8i_tease', cond: 'notRecent:m8i_tease' }, { w: 1, id: 'attack' }],
-    desc: 'よみの王の手下の、ずんぐりした小おに。ちょっと気が弱い。パニクルといっしょに、なんにでも、ばけることができる。',
+    desc: 'よみの王の手下の、ずんぐりした小おに。ちょっと気が弱い。パニクルと一緒に、なんにでも、ばけることができる。',
   },
   // パニクルの 経験値・お金・落とす物は ペイニックに まとめる（2ひきで 1組）
   [C8_PANIC]: {
@@ -112,7 +112,7 @@ export const MONSTERS_C8B = {
     resist: { ...BOSS_STATUS, light: 1.2, dark: 0.7, fire: 1.0, ice: 0.9, bolt: 1.1, wind: 1.0 },
     c8b: { kind: 'imps', role: 'panic', partner: C8_PAIN, imps: IMPS },
     actions: [{ w: 3, id: 'm8i_scratch' }, { w: 2, id: 'm8i_bluefire', cond: 'notRecent:m8i_bluefire' }, { w: 1, id: 'm8i_trip', cond: 'notRecent:m8i_trip' }, { w: 1, id: 'attack' }],
-    desc: 'よみの王の手下の、ひょろりとした小おに。すぐにあわてて、騒ぎ出す。ペイニックといっしょだと、ちょうしにのる。',
+    desc: 'よみの王の手下の、ひょろりとした小おに。すぐにあわてて、騒ぎ出す。ペイニックと一緒だと、ちょうしにのる。',
   },
 
   // ── Step 4 の さいご: よみの王ハデロス（第2幕の さいごの ボス。Lv86。2だん）──
@@ -138,9 +138,9 @@ export const MONSTERS_C8B = {
       { w: 3, id: 'm8h_bluefire' }, { w: 2, id: 'm8h_skull', cond: 'notRecent:m8h_skull' }, { w: 1, id: 'm8h_talk', cond: 'notRecent:m8h_talk' }, { w: 1, id: 'attack' },
     ],
     phases: [
-      { hpBelow: 0.2, msg: ['ハデロスの炎のかみが、ぼうぼうと、もえさかる…！', 'よみの大噴火が、はやくなった…！'], buff: { atk: 1.04 } },
+      { hpBelow: 0.2, msg: ['ハデロスの炎のかみが、ぼうぼうと、燃えさかる…！', 'よみの大噴火が、はやくなった…！'], buff: { atk: 1.04 } },
     ],
-    desc: 'よみの国の王。青い炎のかみをした、おしゃべりな王様。おこると、髪の毛が赤くもえ上がり、弱点もかわる。',
+    desc: 'よみの国の王。青い炎のかみをした、おしゃべりな王様。おこると、髪の毛が赤くもえ上がり、弱点も変わる。',
   },
 };
 

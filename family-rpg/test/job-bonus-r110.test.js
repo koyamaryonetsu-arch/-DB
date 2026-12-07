@@ -22,7 +22,7 @@ function char(job, level = 50, jobs = {}) {
 }
 const tierOf = (j) => JOBS[j].tier || 0;
 
-test('210の 職業 全部に のびる 物（3〜4つ: 得意な 強さ 1〜2 ＋ 見えない 値 2）', () => {
+test('210の 職業 全部に 伸びる 物（3〜4つ: 得意な 強さ 1〜2 ＋ 見えない 値 2）', () => {
   assert.equal(ALL_JOBS.length, 210);
   const used = new Set();
   for (const j of Object.keys(JOBS)) {
@@ -44,7 +44,7 @@ test('210の 職業 全部に のびる 物（3〜4つ: 得意な 強さ 1〜2 �
   assert.deepEqual(growthOf('priest'), ['heal', 'spellHeal', 'mp', 'revive']);
 });
 
-test('技を 覚える レベルは 何も ふえない・覚えない レベルは のびる 物が 全部 1だんずつ', () => {
+test('技を 覚える レベルは 何も 増えない・覚えない レベルは 伸びる 物が 全部 1だんずつ', () => {
   for (const j of Object.keys(JOBS)) {
     const learn = new Set(JOBS[j].learn.map(([l]) => l));
     const gs = jobGrants(j);
@@ -143,7 +143,7 @@ test('1つの 値ごとの 上限', () => {
     assert.ok(v <= capOf(k) + 1e-9, `${k} ${v}`);
     if (b.raw[k] > capOf(k)) over++;
   }
-  assert.ok(over > 0, 'たくさん きわめると 上限に とどく 物が ある');
+  assert.ok(over > 0, 'たくさん 極めると 上限に 届く 物が ある');
   assert.equal(STAT_CAP, 0.3);
   // 上限は 強さにも（HP は 基本 × 倍率 × (1 + のび + 上限) を こえない）
   const s = computeStats({ ...c, equip: {} , seeds: {} });

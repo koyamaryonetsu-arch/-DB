@@ -40,7 +40,7 @@ async function family(clock, ...names) {
 }
 const last = (bot, t) => bot.msgs.filter((m) => m.t === t).pop();
 
-test('帰り道の羽・ルーラ: パーティーでは リーダーが 行った ことの ある 場所へ 行ける（自分の きろくは かわらない）', { timeout: 60000 }, async () => {
+test('帰り道の羽・ルーラ: パーティーでは リーダーが 行った ことの ある 場所へ 行ける（自分の きろくは 変わらない）', { timeout: 60000 }, async () => {
   const clock = { now: 1e12 };
   const { world, bots: [papa, kid] } = await family(clock, ['パパ', 'warrior'], ['ユイ', 'mage']);
   const pc = papa.s.char, kc = kid.s.char;
@@ -54,7 +54,7 @@ test('帰り道の羽・ルーラ: パーティーでは リーダーが 行っ�
   assert.deepEqual(warpPlaces(warpOwner(world, kid.s)).filter((p) => p !== 'pray').sort(), ['town', 'village']); // 第59回: いのりの場所（pray）は べつ
   assert.equal(warpOwner(world, papa.s), pc, 'リーダーは 自分の きろく');
   const st = partyState(world, partyOf(world, kid.s));
-  assert.deepEqual(st.worldVisited.sort(), ['town', 'village'], 'クライアントにも リーダーの 行き先を おくる');
+  assert.deepEqual(st.worldVisited.sort(), ['town', 'village'], 'クライアントにも リーダーの 行き先を 送る');
 
   const g = openGrass(MAPS.overworld);
   world.placeSession(kid.s, 'overworld', g.x + 0.5, g.y + 0.5, 'down', true);
@@ -67,7 +67,7 @@ test('帰り道の羽・ルーラ: パーティーでは リーダーが 行っ�
   kid.send({ t: 'menu', action: 'useItem', id: 'return_wing', place: 'town' });
   assert.equal(last(kid, 'menuRes').ok, true, last(kid, 'menuRes').text);
   assert.ok(Math.abs(kid.s.y - (PLACES.town.y + 37)) < 1, 'ルミナの町の 前へ');
-  assert.ok(!kc.visited.town, '自分の きろくは かわらない');
+  assert.ok(!kc.visited.town, '自分の きろくは 変わらない');
   // ルーラも おなじ
   gainJobBattles(kc, jobBattlesForLevel(2));
   kc.mp = 30;
@@ -90,7 +90,7 @@ test('帰り道の羽・ルーラ: パーティーでは リーダーが 行っ�
   assert.equal(warpOwner(world, kid.s), kc);
 });
 
-test('大鳥: リーダーが 乗ると、なかまは「いっしょに 乗る／乗らない」を えらぶ。乗った なかまは いっしょに 飛んで、いっしょに おりる', { timeout: 60000 }, async () => {
+test('大鳥: リーダーが 乗ると、なかまは「一緒に 乗る／乗らない」を 選ぶ。乗った なかまは 一緒に 飛んで、一緒に 降りる', { timeout: 60000 }, async () => {
   const clock = { now: 1e12 };
   const { world, bots: [papa, kid, mama] } = await family(clock, ['パパ', 'warrior'], ['ユイ', 'mage'], ['ママ', 'priest']);
   const pc = papa.s.char;
@@ -145,7 +145,7 @@ test('大鳥: リーダーが 乗ると、なかまは「いっしょに 乗る�
   assert.ok(!mama.s.flying);
 });
 
-test('大鳥: こたえる 前に リーダーが おりたら、きいた ことは とりけし（あとで 乗ると 答えても 乗らない）', { timeout: 60000 }, async () => {
+test('大鳥: 応える 前に リーダーが 降りたら、きいた ことは とりけし（後で 乗ると 答えても 乗らない）', { timeout: 60000 }, async () => {
   const clock = { now: 1e12 };
   const { world, bots: [papa, kid] } = await family(clock, ['パパ', 'warrior'], ['ユイ', 'mage']);
   const pc = papa.s.char;

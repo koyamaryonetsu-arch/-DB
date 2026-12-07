@@ -16,7 +16,7 @@ export const SHOPS_C7S = {
     name: 'ナギの村の防具屋',
     kind: 'armor',
     keeper: '村のぬい子',
-    hello: 'いらっしゃい。\n貝殻とあみで、じょうぶにぬった防具よ。\n波にぬれても、へっちゃらなんだから。',
+    hello: 'いらっしゃい。\n貝殻とあみで、丈夫にぬった防具よ。\n波にぬれても、へっちゃらなんだから。',
     items: C7_SHOP_ARMOR,
   },
   c7s_item: {

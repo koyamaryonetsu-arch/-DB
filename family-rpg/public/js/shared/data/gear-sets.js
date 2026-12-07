@@ -226,7 +226,7 @@ Object.assign(GEAR_SETS, {
     rule: 'own',
     tiers: [
       { n: 3, title: '柱げいこの剣士', text: '3本持つと、称号「柱げいこの剣士」' },
-      { n: 6, title: '柱にみとめられた剣士', text: '6本持つと、称号「柱にみとめられた剣士」' },
+      { n: 6, title: '柱に認められた剣士', text: '6本持つと、称号「柱に認められた剣士」' },
       { n: 9, title: '九人の柱の友', text: '9本全部持つと、称号「九人の柱の友」' },
     ],
   },
@@ -240,7 +240,7 @@ Object.assign(GEAR_SETS, {
     items: ['r88_db_ball1', 'r88_db_ball2', 'r88_db_ball3', 'r88_db_ball4', 'r88_db_ball5', 'r88_db_ball6', 'r88_db_ball7'],
     rule: 'own',
     tiers: [
-      { n: 7, title: 'ドラゴンボールを集めし者', text: '7つ全部持つと、称号「ドラゴンボールを集めし者」。星見の丘の祭壇で、ねがいを1つかなえてもらえる' },
+      { n: 7, title: 'ドラゴンボールを集めし者', text: '7つ全部持つと、称号「ドラゴンボールを集めし者」。星見の丘の祭壇で、願いを1つかなえてもらえる' },
     ],
   },
   // ── ドラゴンボール: ポタラ（2つで 1組。同じ 品を 2人で）──
@@ -303,7 +303,7 @@ Object.assign(GEAR_SETS, {
     items: ['r88_sm_sword', 'r88_sm_mirror', 'r88_sm_orb'],
     rule: 'own',
     tiers: [
-      { n: 3, title: 'タリスマンの守り手', text: '3つ全部持つと、称号「タリスマンの守り手」。鏡の湖のほとりの水晶の台へ行くと、聖はいがあらわれる' },
+      { n: 3, title: 'タリスマンの守り手', text: '3つ全部持つと、称号「タリスマンの守り手」。鏡の湖のほとりの水晶の台へ行くと、聖はいが現れる' },
     ],
   },
 });
@@ -377,7 +377,7 @@ Object.assign(GEAR_SETS, {
     items: ['elder_wand', 'invisible_cloak', 'r88_hp_stone'],
     rule: 'wear',
     tiers: [
-      { n: 3, fx: [{ k: 'endure', v: 1 }], text: '1人が3つともつけると、1つの戦いで1回、たおれるダメージを受けてもHP1でのこる（ふんばる）' },
+      { n: 3, fx: [{ k: 'endure', v: 1 }], text: '1人が3つともつけると、1つの戦いで1回、倒れるダメージを受けてもHP1で残る（ふんばる）' },
       { n: 3, rule: 'own', title: '死の秘宝の主', text: '3つ全部持つと、称号「死の秘宝の主」' },
     ],
   },
@@ -387,7 +387,7 @@ Object.assign(GEAR_SETS, {
     items: ['r88_hp_gsword', 'r88_hp_diadem', 'r88_hp_cup', 'r88_hp_locket'],
     rule: 'own',
     tiers: [
-      { n: 2, title: 'ホグワーツの品さがし', text: '2つ持つと、称号「ホグワーツの品さがし」' },
+      { n: 2, title: 'ホグワーツの品探し', text: '2つ持つと、称号「ホグワーツの品探し」' },
       { n: 4, title: '4つのりょうの友', text: '4つ全部持つと、称号「4つのりょうの友」' },
     ],
   },

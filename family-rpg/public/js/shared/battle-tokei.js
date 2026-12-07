@@ -33,7 +33,7 @@ export function setupTokei(b, e, lines) {
   if (!bc) return;
   const max = bc.every ?? 4;
   e.bell = { left: max, max, rings: 0 };
-  lines.push('カリヨンの大きなかねが、カチ…カチ…と、時をきざんでいる…！', `（かねのしるしが${max}つ。全部なくなると、時のかねが鳴るようだ…！）`);
+  lines.push('カリヨンの大きなかねが、カチ…カチ…と、時を刻んでいる…！', `（かねのしるしが${max}つ。全部なくなると、時のかねが鳴るようだ…！）`);
 }
 
 // ───────────── 行動の はじめ（battle-road.js の roadTurnStart から）─────────────
@@ -45,7 +45,7 @@ export function tokeiTurnStart(b, c, ev, stuck) {
   } else {
     c.bell.left--;
     const { left, max } = c.bell;
-    ev.lines.push(left > 1 ? `${c.name}のかねのしるしが、1つへった…（のこり${left}/${max}）` : `${c.name}の大きなかねが、ゆらゆらとゆれ始めた…！（のこり1/${max}）`);
+    ev.lines.push(left > 1 ? `${c.name}のかねのしるしが、1つへった…（残り${left}/${max}）` : `${c.name}の大きなかねが、ゆらゆらとゆれ始めた…！（残り1/${max}）`);
     if (left === 1) ev.lines.push('（次にカリヨンが動くと、時のかねが鳴る…！身を守れ！）');
     ev.tkBell = { id: c.id, left, max };
   }

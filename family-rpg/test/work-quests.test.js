@@ -104,7 +104,7 @@ test('しくみ: 6つの 新しい たのまれごと・職業の系統（転職
   for (const id of ['fq_bridge_broken', 'fq_inn_closet']) assert.ok(STORY_SCRIPTS.has(id), id);
 });
 
-test('マップ: ユノハの宿屋の2階（階段で行き来）・ハミルの池のこわれた橋（直すと わたれる）・人は立てる所', () => {
+test('マップ: ユノハの宿屋の2階（階段で行き来）・ハミルの池のこわれた橋（直すと 渡れる）・人は立てる所', () => {
   const north = MAPS.north;
   assert.equal(north.tiles[INN_STAIRS.y * north.w + INN_STAIRS.x], T.STAIRS_UP, '宿屋の 1階の 上り階段');
   assert.equal(MAPS.north.areaName(INN_STAIRS.x, INN_STAIRS.y).includes('ユノハ'), true);
@@ -138,7 +138,7 @@ test('マップ: ユノハの宿屋の2階（階段で行き来）・ハミル�
 });
 
 // ───── 6. 歌の ステージ ─────
-test('砂の港ドゥナの歌のステージ: 掃除・衣装・町の人の声 → 歌をえらぶ（まちがえてもやり直し）→ 最後の歌（やり直し）→ ごほうび。アイドルがいないと歌えない', async () => {
+test('砂の港ドゥナの歌のステージ: 掃除・衣装・町の人の声 → 歌を選ぶ（まちがえてもやり直し）→ 最後の歌（やり直し）→ ごほうび。アイドルがいないと歌えない', async () => {
   const { bot, c } = await setup(411, { job: 'warrior' });
   const qd = W.stage;
   let msgs = await talkTo(bot, 'fq_stage_boss', [0]);
@@ -202,7 +202,7 @@ test('オアシスの村の、こわれた橋: 橋を調べる（砂ガニ）・
   for (const t of BRIDGE_TILES) assert.equal(effectiveTile(MAPS.south, t.x, t.y, has), T.BRIDGE_H);
   assert.ok(!condOk(npcAnywhere('fq_bridge_broken').n.show, (f) => !!c.flags[f]) && condOk(npcAnywhere('fq_bridge_drawer').n.show, (f) => !!c.flags[f]), '水くみの 人が 来る');
   msgs = await talkTo(bot, 'fq_bridge_drawer');
-  assert.ok(said(msgs, /すきとおっていて/));
+  assert.ok(said(msgs, /透き通っていて/));
 });
 
 // ───── 8. 子ども野球 ─────
@@ -261,7 +261,7 @@ test('ハネノの町の名物動画: 名物を3つさつえい → 動画の組
 });
 
 // ───── 10. 宿の 大そうじ ─────
-test('湯煙宿の大掃除: まど・コンロ・物置のたな（つららコウモリ）を掃除（まちがえてもやり直し）・子どもの話 → ごはん（やり直し）→ ごほうび。おかんがいないと掃除できない', async () => {
+test('湯煙宿の大掃除: 窓・コンロ・物置のたな（つららコウモリ）を掃除（まちがえてもやり直し）・子どもの話 → ごはん（やり直し）→ ごほうび。おかんがいないと掃除できない', async () => {
   const { bot, c } = await setup(415, { job: 'warrior' });
   const qd = W.inn;
   await talkTo(bot, 'fq_inn_okami', [0]);
@@ -324,7 +324,7 @@ test('王都のお祭りの手品ショー: シルクハット・トランプ・
   await rewarded(bot, c, qd, async () => {
     await talkTo(bot, 'fq_magic_host', [MAGIC_SECRET_ANSWER]);
   });
-  for (const id of ['fq_silk_hat', 'fq_cards', 'fq_dove']) assert.ok(!c.keyItems.includes(id), `${id} は かえした`);
+  for (const id of ['fq_silk_hat', 'fq_cards', 'fq_dove']) assert.ok(!c.keyItems.includes(id), `${id} は 返した`);
 });
 
 // ───── お仕事いらい板（2ページ目）─────

@@ -144,7 +144,7 @@ const ALL_RUIN = [...Object.values(SCALES).map((s) => s.flag), LADDER_FLAG];
 const kumoiStops = (flags, start = [59, 33]) => flowReach(MAPS.kumoi, start, (f) => flags.includes(f)).stops;
 
 // ───────────── すすみぐあい・目標・ヒント・しるし ─────────────
-test('すすみぐあい: c5_sky → c5_kumoi … c5_shard（名前の 約束）。目標・仲間会話・地図の しるし・Step 2 の 最後の 文の なおし', () => {
+test('進みぐあい: c5_sky → c5_kumoi … c5_shard（名前の 約束）。目標・仲間会話・地図の しるし・Step 2 の 最後の 文の なおし', () => {
   assert.deepEqual(KUMOI_STEPS, ['c5_kumoi', 'c5_hanono', 'c5_pipi', 'c5_ruin', 'c5_gaia', 'c5_shard'], '名前の 約束（plan-ch5.md の 13）');
   const si = CH5_STEPS.indexOf('c5_sky');
   assert.deepEqual(CH5_STEPS.slice(si + 1, si + 1 + KUMOI_STEPS.length), KUMOI_STEPS, 'c5_sky の うしろに つづく');
@@ -199,10 +199,10 @@ test('すすみぐあい: c5_sky → c5_kumoi … c5_shard（名前の 約束）
 });
 
 // ───────────── 雲の上へ・クモイ地方 ─────────────
-test('雲の上: とばりが 開くと 竜で「雲の上」→ クモイ地方（はじめは だいほん c5_kumoi）。竜が 飛べるのは ハネノの島の 上だけ（c5_shard から どこでも）。地上へも もどれる', { timeout: 60000 }, async () => {
+test('雲の上: とばりが 開くと 竜で「雲の上」→ クモイ地方（初めは だいほん c5_kumoi）。竜が 飛べるのは ハネノの島の 上だけ（c5_shard から どこでも）。地上へも もどれる', { timeout: 60000 }, async () => {
   assert.ok(SKY_MAPS.kumoi && SKY_MAPS.kumoi.aboveVeil, 'とばりの 上の 地方');
   assert.ok(regionOpen('kumoi', (f) => f === 'c5_sky'));
-  assert.ok(!regionsFrom('overworld', () => true).includes('kumoi'), '地上の 地方の ならびには 出ない（「雲の上」で 行く）');
+  assert.ok(!regionsFrom('overworld', () => true).includes('kumoi'), '地上の 地方の 並びには 出ない（「雲の上」で 行く）');
   assert.deepEqual(regionsFrom('kumoi', () => true), ['overworld', 'sea', 'north', 'south'], '雲の上から 地上へ');
   assert.equal(veilState((f) => ['c5_wings', 'c5_veil', 'c5_sky'].includes(f)), 'open');
   // 竜が 飛べる 所
@@ -238,7 +238,7 @@ test('雲の上: とばりが 開くと 竜で「雲の上」→ クモイ地方
   // 竜で おりられるのは 島の 上（雲の 海の 上は だめ）。町の 中では 笛を ふけない
   bot.send({ t: 'fly', action: 'land' });
   await play(bot);
-  assert.ok(!bot.s.flying, 'ハネノの島の 降り場に おりた');
+  assert.ok(!bot.s.flying, 'ハネノの島の 降り場に 降りた');
   assert.equal(TILE_INFO[MAPS.kumoi.tiles[Math.floor(bot.s.y) * MAPS.kumoi.w + Math.floor(bot.s.x)]].solid, false);
   await place(bot, 'hanono', HANONO_POS.arrive.x, HANONO_POS.arrive.y - 2);
   const f2 = bot.msgs.length;
@@ -313,7 +313,7 @@ test('クモイ地方の マップ: 雲の 海に うかぶ 島・しずむ 見�
   assert.deepEqual(KUMOI_MAPS, ['kumoi', 'hanono']);
 });
 
-test('風見の石: 回すと 曲がり角の 風の 向きが かわる（もう 1回で もどる）', { timeout: 60000 }, async () => {
+test('風見の石: 回すと 曲がり角の 風の 向きが 変わる（もう 1回で もどる）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await setup(6201, 'c5_pipi');
   const J = KUMOI_JUNCTIONS.j1, V = KUMOI_POS.vane1;
   assert.equal(effectiveTile(MAPS.kumoi, J.x, J.y, () => false), T.SKYWIND_N);
@@ -329,7 +329,7 @@ test('風見の石: 回すと 曲がり角の 風の 向きが かわる（も�
 });
 
 // ───────────── ハネノの 町 ─────────────
-test('ハネノの町: 門番 → 長ソラネ（c5_hanono）→ ピピ（c5_pipi。ノクトの 名前は ここで 初めて）・宿屋・教会・店（ランク8の ならび）・ルーラの 行き先', { timeout: 60000 }, async () => {
+test('ハネノの町: 門番 → 長ソラネ（c5_hanono）→ ピピ（c5_pipi。ノクトの 名前は ここで 初めて）・宿屋・教会・店（ランク8の 並び）・ルーラの 行き先', { timeout: 60000 }, async () => {
   const m = MAPS.hanono;
   assert.equal(m.kind, 'field');
   assert.equal(m.bgm, 'hanono');
@@ -421,7 +421,7 @@ test('神殿の マップ: 7階（1階が 上・下へ 下へ）。階段の つ
     if (P.down) assert.ok(r(P.down.x, P.down.y), `${n}階: 下りかいだん`);
     const r0 = reach(m.id, arrive(n), ALL_RUIN);
     for (const ch of m.chests) assert.ok(near(r, ch) || near(r0, ch), `${n}階: 宝箱 ${ch.id}`);
-    assert.ok(m.zoneAt(arrive(n)[0], arrive(n)[1]).startsWith('safe'), `${n}階: 階段の まわりは 魔物が 出ない`);
+    assert.ok(m.zoneAt(arrive(n)[0], arrive(n)[1]).startsWith('safe'), `${n}階: 階段の 周りは 魔物が 出ない`);
     // 宝箱の 中み（B の RUIN_TREASURE[階]。data/items-kumoi.js）
     for (const [i, id] of (RUIN_TREASURE[n] || []).entries()) assert.ok(m.chests.some((ch) => ch.id === `r5_${n}${'ab'[i]}` && ch.item === id), `${n}階の ★の 宝箱 ${id}`);
   }
@@ -451,7 +451,7 @@ test('神殿の マップ: 7階（1階が 上・下へ 下へ）。階段の つ
   assert.ok(f7.actions.some((a) => a.script === 'c5_r_altar'));
 });
 
-test('しかけ: かたむく ゆか（2階 岩・5階 水）。かたむきの石で 東 ⇔ 西。岩と 水が ころがる・流れる', { timeout: 60000 }, async () => {
+test('しかけ: かたむく ゆか（2階 岩・5階 水）。かたむきの石で 東 ⇔ 西。岩と 水が 転がる・流れる', { timeout: 60000 }, async () => {
   // 2階: 西に かたむいていると 岩が 通路を ふさぐ。東へ かたむけると 通れる（そのかわり 東の 小べやが ふさがる）
   const K = TILTS.f2, m2 = MAPS[ruinMapId(2)], P2 = RUIN_POS[2];
   const chest2 = m2.chests.find((ch) => ch.x === 28);
@@ -478,7 +478,7 @@ test('しかけ: かたむく ゆか（2階 岩・5階 水）。かたむきの�
   assert.ok(!c.flags[K.flag] && said(bot, '西へかたむいた'));
 });
 
-test('しかけ: 重さの 天秤（3階）。一人でも 岩を ころがして 左の 皿へ → 右の 皿に のると つりあって とびらが 開く', { timeout: 60000 }, async () => {
+test('しかけ: 重さの 天秤（3階）。一人でも 岩を 転がして 左の 皿へ → 右の 皿に のると つりあって とびらが 開く', { timeout: 60000 }, async () => {
   const S = SCALES.f3, m3 = MAPS[ruinMapId(3)], P3 = RUIN_POS[3];
   assert.ok(!reach(m3.id, arrive(3), [TILTS.f3.flag])(P3.down.x, P3.down.y), 'とびらが しまっている');
   assert.ok(reach(m3.id, arrive(3), [S.flag])(P3.down.x, P3.down.y), 'つりあうと 開く');
@@ -505,9 +505,9 @@ test('しかけ: 重さの 天秤（3階）。一人でも 岩を ころがし�
   assert.ok(!c.flags[TILTS.f3.flag] && c.flags[S.flag]);
 });
 
-test('しかけ: はなれた 重さの 天秤（6階）。一人は 仲間に のってもらう・だれも いなければ 動かない', { timeout: 60000 }, async () => {
+test('しかけ: 離れた 重さの 天秤（6階）。一人は 仲間に のってもらう・だれも いなければ 動かない', { timeout: 60000 }, async () => {
   const S = SCALES.f6;
-  assert.ok(Math.hypot(S.a.x - S.b.x, S.a.y - S.b.y) >= 12, 'はなれた 皿');
+  assert.ok(Math.hypot(S.a.x - S.b.x, S.a.y - S.b.y) >= 12, '離れた 皿');
   assert.ok(!reach(S.map, arrive(6), [])(RUIN_POS[6].down.x, RUIN_POS[6].down.y));
   {
     const { bot, c } = await setup(6601, 'c5_ruin', [RF(6)]);
@@ -578,7 +578,7 @@ test('しかけ: 重さの 天秤（家族 2人）: 1人ずつ 皿に のると 
   walk1(yui, S.b.x, S.b.y);
   await settleBoth(papa, yui);
   assert.ok(Pa.char.flags[S.flag], 'つりあった');
-  assert.ok(!Y.char.flags[S.flag], 'ユイの 世界は かわらない');
+  assert.ok(!Y.char.flags[S.flag], 'ユイの 世界は 変わらない');
 });
 
 test('近道: 5階の 縄ばしごを かけると 2階 ⇔ 5階（下から 開く）', { timeout: 60000 }, async () => {
@@ -588,7 +588,7 @@ test('近道: 5階の 縄ばしごを かけると 2階 ⇔ 5階（下から 開
   assert.ok(!isBlocked(m2, H.x, H.y, (f) => f === LADDER_FLAG));
   assert.equal(m2.warps.find((w) => w.x === H.x && w.y === H.y).to.map, m5.id);
   assert.equal(m5.warps.find((w) => w.x === C.x && w.y === C.y).to.map, m2.id);
-  assert.ok(reach(m2.id, arrive(2), [TILTS.f2.flag])(RUIN_POS[2].ladderOut.x, RUIN_POS[2].ladderOut.y), '2階の 下の へやから たて穴へ');
+  assert.ok(reach(m2.id, arrive(2), [TILTS.f2.flag])(RUIN_POS[2].ladderOut.x, RUIN_POS[2].ladderOut.y), '2階の 下の 部屋から たて穴へ');
   // 2階の たて穴を 調べても 何も できない（下から）
   assert.ok(!JSON.stringify(SCRIPTS.c5_shaft(ctx({}))).includes(LADDER_FLAG));
   const { world, bot, c } = await setup(6801, 'c5_ruin', [RF(5)]);
@@ -606,7 +606,7 @@ test('近道: 5階の 縄ばしごを かけると 2階 ⇔ 5階（下から 開
 // ───────────── ガイアイーター・守り星の かけら ─────────────
 test('ガイアイーターの 台本: showMon → battle（gaia_eater）。負けたら 止まり やり直せる。勝つと c5_gaia → 守り星の かけら（泣いている 子の 思い出）→ c5_shard', { timeout: 60000 }, async () => {
   const fx = FIXED_ENCOUNTERS.gaia_eater;
-  assert.ok(fx && fx.boss && !fx.canFlee && fx.bgm === 'gaia', 'きまった 戦い gaia_eater（B。まだ ない 時は 仮の データ）');
+  assert.ok(fx && fx.boss && !fx.canFlee && fx.bgm === 'gaia', '決まった 戦い gaia_eater（B。まだ ない 時は 仮の データ）');
   const steps = SCRIPTS.c5_gaia_event(ctx(flagsOf(...UPTO('c5_ruin'))));
   const iMon = steps.findIndex((s) => s[0] === 'showMon' && s[1] === 'gaia_eater');
   const iBat = steps.findIndex((s) => s[0] === 'battle' && s[1] === 'gaia_eater');
@@ -624,7 +624,7 @@ test('ガイアイーターの 台本: showMon → battle（gaia_eater）。負�
   await place(bot, ruinMapId(7), 14, T7.y - 1);
   await stepOn(bot, 14, T7.y, { lose: (id) => id === 'gaia_eater', fought });
   assert.ok(fought.includes('gaia_eater'));
-  assert.ok(!c.flags.c5_gaia, '負けたら すすまない');
+  assert.ok(!c.flags.c5_gaia, '負けたら 進まない');
   await place(bot, ruinMapId(7), 14, T7.y - 1);
   const from = bot.msgs.length;
   await stepOn(bot, 14, T7.y, { fought });
@@ -637,7 +637,7 @@ test('ガイアイーターの 台本: showMon → battle（gaia_eater）。負�
 });
 
 // ───────────── 通しで ─────────────
-test('通しで あそべる: c5_sky → 雲の上 → ハネノ（ソラネ・ピピ）→ 風の道 → 古い 神殿 1〜7階（一人と 仲間）→ ガイアイーター → かけら（c5_shard）', { timeout: 240000 }, async () => {
+test('通しで 遊べる: c5_sky → 雲の上 → ハネノ（ソラネ・ピピ）→ 風の道 → 古い 神殿 1〜7階（一人と 仲間）→ ガイアイーター → かけら（c5_shard）', { timeout: 240000 }, async () => {
   const { world, bot, c } = await setup(7001, 'c5_sky');
   assert.ok(recruitNpc(world, bot.s, 'npc_gard', { force: true }).ok, '酒場の 仲間（6階の 天秤）');
   const fought = [];
@@ -733,7 +733,7 @@ test('通しで あそべる: c5_sky → 雲の上 → ハネノ（ソラネ・�
   for (const f of KUMOI_STEPS) got(f);
   for (let n = 1; n <= RUIN_FLOORS; n++) got(RF(n));
   assert.equal(c.objective, KUMOI_OBJ.shard);
-  assert.deepEqual(fought.filter((id) => FIXED_ENCOUNTERS[id]), ['gaia_eater'], 'きまった 戦いは ガイアイーターだけ');
+  assert.deepEqual(fought.filter((id) => FIXED_ENCOUNTERS[id]), ['gaia_eater'], '決まった 戦いは ガイアイーターだけ');
   // かけらの あとは 竜で クモイ地方の どこへでも・雲から 島が 出てくる
   await place(bot, 'kumoi', 16, 38);
   bot.send({ t: 'fly', action: 'call' });
@@ -801,7 +801,7 @@ test('絵と 音: クモイ地方・神殿の タイル（2D は 16×16 を ぬ�
   for (const id of [T.TILT_TREE, T.TILT_PILLAR, T.BOULDER, T.TILT_LEVER, T.TILT_LEVER_ON, T.SCALE_BEAM, T.PAN_ROCK, T.ROPE_COIL, T.SHARD_ALTAR]) assert.ok(KUMOI_PROPS[id] && PROP_TILES.has(id), TILE_INFO[id].name);
   // 神殿の 色: 上は 白っぽい 砂色、下は 雲の あおい 灰色
   const up = themeRgb(0x80, 0x80, 0x80, 'sky_ruin', 'floor'), deep = themeRgb(0x80, 0x80, 0x80, 'sky_ruin_deep', 'floor');
-  assert.ok(up[0] > up[2] && deep[2] > deep[0], '上は あたたかい 色・下は あおい 色');
+  assert.ok(up[0] > up[2] && deep[2] > deep[0], '上は 暖かい 色・下は あおい 色');
   // ハネビトの 羽（まえ・うしろ・よこ。ピピは 小さな 羽）
   for (const kind of ['sorane', 'pipi', 'hanebito_m', 'hanebito_f', 'hanebito_f2', 'hanebito_old', 'hanebito_kid', 'hanebito_guard', 'hanebito_priest']) {
     const o = npcOpts(kind);

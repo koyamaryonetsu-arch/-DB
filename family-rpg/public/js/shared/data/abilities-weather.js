@@ -19,9 +19,9 @@ const STATUS_ALL = ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'
 export const WEATHER_ABILITIES = {
   // ───────────── 気象予報士（基本職） ─────────────
   ks_kaminari: {
-    name: 'かみなり注意報', kana: 'かみなりちゅういほう', kind: 'skill', job: 'kishou', mp: 2, target: 'enemy', weather: 'thunder',
+    name: '雷注意報', kana: 'かみなりちゅういほう', kind: 'skill', job: 'kishou', mp: 2, target: 'enemy', weather: 'thunder',
     effect: { type: 'magic', element: 'bolt', base: [13, 17], thr: 12 },
-    desc: '「かみなりに注意してください」と言ったとたん、小さなかみなりが落ちる。敵1体に雷のダメージ。', cast: '{a}「ただ今、かみなり注意報が出ています！」', anim: 'bolt1',
+    desc: '「雷に注意してください」と言ったとたん、小さなかみなりが落ちる。敵1体に雷のダメージ。', cast: '{a}「ただ今、雷注意報が出ています！」', anim: 'bolt1',
   },
   ks_niwaka: {
     name: 'にわか雨', kana: 'にわかあめ', kind: 'skill', job: 'kishou', mp: 3, target: 'group', weather: 'rain',
@@ -31,7 +31,7 @@ export const WEATHER_ABILITIES = {
   ks_hinata: {
     name: 'ひなたぼっこ', kana: 'ひなたぼっこ', kind: 'skill', job: 'kishou', mp: 3, target: 'ally', role: 'heal', weather: 'sun',
     effect: { type: 'heal', base: [24, 32], thr: 12 },
-    desc: '雲のすき間から、暖かい日差しをとどける。仲間1人のHPを回復する。', cast: '{a}「{t}のところだけ、晴れ間が出ます！」', anim: 'heal1',
+    desc: '雲のすき間から、暖かい日差しを届ける。仲間1人のHPを回復する。', cast: '{a}「{t}のところだけ、晴れ間が出ます！」', anim: 'heal1',
   },
   ks_yohou: {
     name: '明日の天気予報', kana: 'あしたのてんきよほう', kind: 'skill', job: 'kishou', mp: 5, target: 'allies', role: 'sup',
@@ -41,12 +41,12 @@ export const WEATHER_ABILITIES = {
   ks_manatsubi: {
     name: '真夏日', kana: 'まなつび', kind: 'skill', job: 'kishou', mp: 5, target: 'enemy', weather: 'sun',
     effect: { type: 'magic', element: 'fire', base: [34, 44], thr: 30 },
-    desc: 'じりじりてりつける、夏の日差しを集める。敵1体に炎のダメージ。', cast: '{a}「今日は30度をこえる真夏日です！」', anim: 'fire1',
+    desc: 'じりじりてりつける、夏の日差しを集める。敵1体に炎のダメージ。', cast: '{a}「今日は30度を超える真夏日です！」', anim: 'fire1',
   },
   ks_raiu: {
     name: '雷雨', kana: 'らいう', kind: 'skill', job: 'kishou', mp: 8, target: 'enemies', weather: 'thunder',
     effect: { type: 'magic', element: 'bolt', base: [32, 42], thr: 40 },
-    desc: '黒い雲から、雨といっしょにかみなりがいくつも落ちる。敵全体に雷のダメージ。', cast: '{a}「ゴロゴロ…雷雨になるでしょう！」', anim: 'bolt2',
+    desc: '黒い雲から、雨と一緒に雷がいくつも落ちる。敵全体に雷のダメージ。', cast: '{a}「ゴロゴロ…雷雨になるでしょう！」', anim: 'bolt2',
   },
   kishou_sig: {
     name: '予報大当たり！ゲリラ雷雨', kana: 'よほうおおあたりげりららいう', kind: 'skill', job: 'kishou', mp: 12, target: 'enemies', weather: 'rain',
@@ -57,14 +57,14 @@ export const WEATHER_ABILITIES = {
         { type: 'magic', element: 'bolt', base: [22, 28], thr: 50 },
       ],
     },
-    desc: '予報がぴたりと当たって、とつぜんの大雨とかみなり。敵全体に水と雷のダメージ。', cast: '{a}「予報どおり…来ます！」', anim: 'bolt2',
+    desc: '予報がぴたりと当たって、とつぜんの大雨と雷。敵全体に水と雷のダメージ。', cast: '{a}「予報どおり…来ます！」', anim: 'bolt2',
   },
 
   // ───────────── お天気キャスター（上級職。気象予報士を きわめる） ─────────────
   oc_kaminari: {
     name: 'かみなりマーク', kana: 'かみなりまーく', kind: 'skill', job: 'otenki_caster', mp: 5, target: 'enemy', weather: 'thunder',
     effect: { type: 'magic', element: 'bolt', base: [52, 64], thr: 40 },
-    desc: '天気図のかみなりマークをぺたりとはると、本物のかみなりが落ちる。敵1体に雷のダメージ。', cast: '{a}は、天気図にかみなりマークをはった！', anim: 'bolt1',
+    desc: '天気図のかみなりマークをぺたりとはると、本物の雷が落ちる。敵1体に雷のダメージ。', cast: '{a}は、天気図にかみなりマークをはった！', anim: 'bolt1',
   },
   oc_kasa: {
     name: 'みんなでかさ', kana: 'みんなでかさ', kind: 'skill', job: 'otenki_caster', mp: 7, target: 'allies', role: 'sup', weather: 'rain',
@@ -74,7 +74,7 @@ export const WEATHER_ABILITIES = {
   oc_hizashi: {
     name: 'ぽかぽか日差し', kana: 'ぽかぽかひざし', kind: 'skill', job: 'otenki_caster', mp: 8, target: 'allies', role: 'heal', weather: 'sun',
     effect: { type: 'heal', base: [40, 52], thr: 35 },
-    desc: '雲がすっと消えて、暖かい日差しがみんなをつつむ。仲間全員のHPを回復する。', cast: '{a}「午後からは、晴れてぽかぽかです！」', anim: 'heal2',
+    desc: '雲がすっと消えて、暖かい日差しがみんなを包む。仲間全員のHPを回復する。', cast: '{a}「午後からは、晴れてぽかぽかです！」', anim: 'heal2',
   },
   oc_atari: {
     name: '予報ズバリ的中', kana: 'よほうずばりてきちゅう', kind: 'skill', job: 'otenki_caster', mp: 6, target: 'ally', role: 'sup',
@@ -89,7 +89,7 @@ export const WEATHER_ABILITIES = {
   oc_moushobi: {
     name: '猛暑日', kana: 'もうしょび', kind: 'skill', job: 'otenki_caster', mp: 8, target: 'group', weather: 'sun',
     effect: { type: 'magic', element: 'fire', base: [48, 58], thr: 50 },
-    desc: '35度をこえる、とても暑い日差し。同じ種類の敵全部に炎のダメージ。', cast: '{a}「今日は猛暑日！水分をとりましょう！」', anim: 'fire2',
+    desc: '35度を超える、とても暑い日差し。同じ種類の敵全部に炎のダメージ。', cast: '{a}「今日は猛暑日！水分をとりましょう！」', anim: 'fire2',
   },
   otenki_caster_sig: {
     name: '雷雨前線の生中けい', kana: 'らいうぜんせんのなまちゅうけい', kind: 'skill', job: 'otenki_caster', mp: 18, target: 'enemies', weather: 'thunder',
@@ -100,19 +100,19 @@ export const WEATHER_ABILITIES = {
         { type: 'magic', element: 'bolt', base: [40, 50], thr: 60 },
       ],
     },
-    desc: '大きな天気図の前線が、そのまま空にあらわれる。雨とかみなりが敵全体をおそう。敵全体に水と雷のダメージ。', cast: '{a}「ここで、生中けいです！前線が近づいています！」', anim: 'bolt2',
+    desc: '大きな天気図の前線が、そのまま空に現れる。雨と雷が敵全体をおそう。敵全体に水と雷のダメージ。', cast: '{a}「ここで、生中けいです！前線が近づいています！」', anim: 'bolt2',
   },
 
   // ───────────── 天候をあやつる者（超級職。お天気キャスターを きわめる） ─────────────
   tt_rakurai: {
     name: 'いかずち落とし', kana: 'いかずちおとし', kind: 'skill', job: 'tenkou_tsukai', mp: 7, target: 'enemy', weather: 'thunder',
     effect: { type: 'magic', element: 'bolt', base: [72, 88], thr: 55 },
-    desc: '空にむけて指をはじくと、まっすぐなかみなりが落ちる。敵1体に雷のダメージ。', cast: '{a}が指をはじくと、空がピカッと光った！', anim: 'bolt2',
+    desc: '空にむけて指をはじくと、真っ直ぐなかみなりが落ちる。敵1体に雷のダメージ。', cast: '{a}が指をはじくと、空がピカッと光った！', anim: 'bolt2',
   },
   tt_megumi: {
     name: 'めぐみの雨', kana: 'めぐみのあめ', kind: 'skill', job: 'tenkou_tsukai', mp: 14, target: 'allies', role: 'heal', weather: 'rain',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [48, 60], thr: 40 }, { type: 'regen', base: [14, 18], thr: 30, dur: 24 }] },
-    desc: 'やさしい雨が、かわいた大地をうるおす。仲間全員のHPを回復して、そのあとも少しずつ回復する。', cast: '{a}のまわりに、きらきら光る雨がふってきた…', anim: 'heal2',
+    desc: '優しい雨が、かわいた大地をうるおす。仲間全員のHPを回復して、そのあとも少しずつ回復する。', cast: '{a}の周りに、きらきら光る雨がふってきた…', anim: 'heal2',
   },
   tt_manatsu: {
     name: '真夏の太陽', kana: 'まなつのたいよう', kind: 'skill', job: 'tenkou_tsukai', mp: 12, target: 'enemies', weather: 'sun', setWeather: 'sun',
@@ -125,10 +125,10 @@ export const WEATHER_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'magic', element: 'wind', base: [80, 96], thr: 60 },
-        { type: 'atbSet', sub: 30, chance: 0.25, msg: '{t}は、風にとばされて目を回した！', failMsg: '{t}は、ふみとどまった！' },
+        { type: 'atbSet', sub: 30, chance: 0.25, msg: '{t}は、風に飛ばされて目を回した！', failMsg: '{t}は、ふみとどまった！' },
       ],
     },
-    desc: '海の上で大きくそだてた台風を、そのままつれてくる。敵全体に風のダメージ。風にとばされて止まる敵もいる。', cast: '{a}「台風、上陸します！」', anim: 'wind2',
+    desc: '海の上で大きくそだてた台風を、そのままつれてくる。敵全体に風のダメージ。風に飛ばされて止まる敵もいる。', cast: '{a}「台風、上陸します！」', anim: 'wind2',
   },
   tt_niji: {
     name: 'にじの架け橋', kana: 'にじのかけはし', kind: 'skill', job: 'tenkou_tsukai', mp: 18, target: 'allies', role: 'sup', weather: 'sun',
@@ -141,7 +141,7 @@ export const WEATHER_ABILITIES = {
     desc: '急に黒い雲がわいて、たきのような雨がふる。敵全体に水の大ダメージ。', cast: '{a}が空をにらむと、真っ黒な雲がわいてきた！', anim: 'water',
   },
   tt_sanrenpatsu: {
-    name: 'かみなり三れん発', kana: 'かみなりさんれんぱつ', kind: 'skill', job: 'tenkou_tsukai', mp: 20, target: 'enemies', weather: 'thunder', setWeather: 'thunder',
+    name: '雷三れん発', kana: 'かみなりさんれんぱつ', kind: 'skill', job: 'tenkou_tsukai', mp: 20, target: 'enemies', weather: 'thunder', setWeather: 'thunder',
     effect: {
       type: 'multi',
       parts: [
@@ -150,7 +150,7 @@ export const WEATHER_ABILITIES = {
         { type: 'magic', element: 'bolt', base: [36, 44], thr: 60 },
       ],
     },
-    desc: 'ドン、ドン、ドーン！大きなかみなりを3回つづけて落とす。敵全体に雷のダメージが3回。', cast: '{a}「1、2の…3！」', anim: 'bolt2',
+    desc: 'ドン、ドン、ドーン！大きなかみなりを3回続けて落とす。敵全体に雷のダメージが3回。', cast: '{a}「1、2の…3！」', anim: 'bolt2',
   },
   tenkou_tsukai_sig: {
     name: '空の大号令', kana: 'そらのだいごうれい', kind: 'skill', job: 'tenkou_tsukai', mp: 34, target: 'enemies',
@@ -162,6 +162,6 @@ export const WEATHER_ABILITIES = {
         { type: 'magic', element: 'bolt', base: [52, 62], thr: 85 },
       ],
     },
-    desc: '晴れ・雨・かみなり、空のすべてに号令をかける。日ざし・大雨・かみなりが、つぎつぎに敵全体をおそう。敵全体に炎と水と雷のダメージ。', cast: '{a}「空よ…わたしの声を聞け！」', anim: 'meteor',
+    desc: '晴れ・雨・雷、空の全てに号令をかける。日差し・大雨・雷が、次々に敵全体をおそう。敵全体に炎と水と雷のダメージ。', cast: '{a}「空よ…わたしの声を聞け！」', anim: 'meteor',
   },
 };

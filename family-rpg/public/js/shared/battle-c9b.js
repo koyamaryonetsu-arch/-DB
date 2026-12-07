@@ -204,7 +204,7 @@ export function c9bGlow(b, out, lines) {
   if (t.charge < t.max) {
     t.charge++;
     if (t.charge >= t.max) {
-      lines.push('スピカ「光が、たまったよ！てらせるよ！」');
+      lines.push('スピカ「光が、たまったよ！照らせるよ！」');
       out.teruReady = true;
     }
   }
@@ -338,7 +338,7 @@ function watch(b, c, ev) {
   k.wait = kc.wait;
   const vis = kingVisible(b);
   if (vis) ev.lines.push(`${c.name}が、${DISH_NAME[d.c9d.kind]}を、じーっと見ている！`, '（次に、食べられてしまう…！その皿を先にこわそう！）');
-  else ev.lines.push(`${c.name}が、何かを、じーっと見ている…`, '（暗くて、どの皿かわからない…！スピカにてらしてもらおう！）');
+  else ev.lines.push(`${c.name}が、何かを、じーっと見ている…`, '（暗くて、どの皿か分からない…！スピカに照らしてもらおう！）');
   ev.c9kWatch = { id: c.id, dish: vis ? d.id : null, kind: vis ? d.c9d.kind : null };
   ev.warn = true;
   ev.upd.push(c, d);
@@ -364,7 +364,7 @@ function eat(b, c, ev) {
   d.c9d.back = kc.back;
   k.eats++;
   ev.fx = { type: 'ability', anim: 'c9k_eat', actor: c.id, targets: [d.id], side: 'enemy' };
-  ev.lines.push(`${c.name}は、${DISH_NAME[kind]}を、ぺろりとたいらげた！`);
+  ev.lines.push(`${c.name}は、${DISH_NAME[kind]}を、ぺろりと平らげた！`);
   ev.results = ev.results || [];
   if (kind === 'meat') {
     k.meats++;
@@ -401,7 +401,7 @@ function eatLight(b, c, ev) {
   const k = c.c9k;
   if (!k) return;
   k.dark = true;
-  ev.lines.push(`${c.name}は、広間の明かりを、ぱくっと食べてしまった！`, 'あたりが、真っ暗になった…！', '（どの皿を見ているか、わからない…！スピカにてらしてもらおう！）');
+  ev.lines.push(`${c.name}は、広間の明かりを、ぱくっと食べてしまった！`, '辺りが、真っ暗になった…！', '（どの皿を見ているか、分からない…！スピカに照らしてもらおう！）');
   ev.fx = { type: 'ability', anim: 'c9k_light', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.c9kDark = { id: c.id };
   ev.warn = true;
@@ -454,7 +454,7 @@ function teru(b, c, ev) {
   const king = kingOf(b);
   // 第3部 第2章 第3幕: 紫の 音の ごほうび … 明るい 間が 4回（battle-c10c.js）
   t.lit = king?.c9k ? kingConf(king, b).lit : c10TeruLit(b, TERU_LIT);
-  ev.lines.push('スピカの光が、ぱあっと広がった！', 'あたりが、明るくなった！');
+  ev.lines.push('スピカの光が、ぱあっと広がった！', '辺りが、明るくなった！');
   ev.fx = { type: 'ability', anim: 'c9b_teru', actor: c.id, targets: [c.id], side: 'ally' };
   const k = king?.c9k;
   if (k?.watch) {
@@ -462,7 +462,7 @@ function teru(b, c, ev) {
     if (d?.alive) ev.lines.push(`${king.name}は、${DISH_NAME[d.c9d.kind]}を見ている！`);
   }
   const hid = b.enemies.filter((e) => e.alive && MONSTERS[e.species]?.c9b?.hide);
-  if (hid.length) ev.lines.push(`${hid[0].name}のすがたが、よく見えるようになった！`);
+  if (hid.length) ev.lines.push(`${hid[0].name}の姿が、よく見えるようになった！`);
   ev.c9bTeru = { by: c.id, lit: t.lit, watch: k?.watch && b.get(k.watch)?.alive ? k.watch : null };
   ev.c9Spica = { light: b.c9sp.light, max: b.c9sp.max, teru: teruPub(b), lit: true };
   ev.upd.push(c, ...b.enemies.filter((e) => e.alive));
@@ -502,7 +502,7 @@ function kingDown(b, c, ev) {
     post(ev).push(
       'ぐううう〜〜〜っ…！',
       `${c.name}の、おなかが鳴った…。`,
-      `${c.name}は、ぺたんと、すわりこんでしまった。`,
+      `${c.name}は、ぺたんと、座りこんでしまった。`,
       `${c.name}「…もう、うごけん…。おなかが、すいた…。」`,
     );
     ev.c9kDown = { id: c.id };

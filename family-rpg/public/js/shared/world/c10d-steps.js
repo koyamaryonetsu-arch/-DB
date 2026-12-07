@@ -64,7 +64,7 @@ export function c10dRespawn(world, s, note = '') {
     if (L.n >= C10D_REFILL_LOSSES && !L.refilled && lead.char?.flags?.[well]) {
       delete lead.char.flags[well];
       L.refilled = true;
-      lines.push('…星のいずみが、もう一度、わきだした！');
+      lines.push('…星の泉が、もう一度、わきだした！');
     }
     store.set(lk, L);
   }
@@ -136,7 +136,7 @@ export function bless10d(world, s, i, kind) {
     for (const ch of wagonChars(world, p)) blessChar(ch, kind);
   }
   for (const m of mates) {
-    if (m !== s) world.send(m, { t: 'toast', text: `${s.char.name}が、星のいずみの「${C10D_BLESS_NAMES[kind]}」を、えらんだ！` });
+    if (m !== s) world.send(m, { t: 'toast', text: `${s.char.name}が、星の泉の「${C10D_BLESS_NAMES[kind]}」を、選んだ！` });
     world.sendSelf(m);
   }
   if (p) world.sendParty?.(p);

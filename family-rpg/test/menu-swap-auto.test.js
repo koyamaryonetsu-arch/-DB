@@ -22,7 +22,7 @@ async function hero(job = 'warrior', level = 20) {
 }
 const lastMenu = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 
-test('装備の 入れ替え: 仲間が 装備している 物を もらい、自分の 物を わたす', async () => {
+test('装備の 入れ替え: 仲間が 装備している 物を もらい、自分の 物を 渡す', async () => {
   const { world, bot, s } = await hero('warrior');
   recruitNpc(world, s, 'npc_gard', { force: true });
   const me = s.char;
@@ -75,7 +75,7 @@ test('装備の 入れ替え: 自分が なにも 装備していない とき�
   assert.equal(mina.equip.weapon, 'oak_staff');
 });
 
-test('装備の 入れ替え: 装備できない 物・おなじ 人・知らない 人は ことわる', async () => {
+test('装備の 入れ替え: 装備できない 物・おなじ 人・知らない 人は 断る', async () => {
   const { world, bot, s } = await hero('mage');
   recruitNpc(world, s, 'npc_gard', { force: true });
   const me = s.char;
@@ -95,7 +95,7 @@ test('装備の 入れ替え: 装備できない 物・おなじ 人・知らな
   assert.equal(lastMenu(bot).ok, false);
 });
 
-test('オートで 使う 技: 使わない に した 技は AI が えらばない（全部使う で もとどおり）', async () => {
+test('オートで 使う 技: 使わない に した 技は AI が 選ばない（全部使う で もとどおり）', async () => {
   const { bot, s } = await hero('priest', 30);
   const me = s.char;
   const heals = learnedAbilities(me).filter((id) => ABILITIES[id]?.effect?.type === 'heal');
@@ -117,7 +117,7 @@ test('オートで 使う 技: 使わない に した 技は AI が えらば�
   for (let i = 0; i < 20; i++) {
     const { b, ally } = mk();
     const cmd = decideAlly(b, ally);
-    assert.ok(!(cmd.type === 'ability' && heals.includes(cmd.id)), `使わない 技を えらんだ: ${JSON.stringify(cmd)}`);
+    assert.ok(!(cmd.type === 'ability' && heals.includes(cmd.id)), `使わない 技を 選んだ: ${JSON.stringify(cmd)}`);
   }
   // 全部使う
   bot.send({ t: 'menu', action: 'autoSkill', key: 'self', op: 'all' });
@@ -131,7 +131,7 @@ test('オートで 使う 技: 使わない に した 技は AI が えらば�
   assert.ok(used, '回復の 呪文を また 使う');
 });
 
-test('オートで 使う 技: 仲間の 分も 決められる（覚えていない 技は ことわる）。パーティーの 情報にも のる', async () => {
+test('オートで 使う 技: 仲間の 分も 決められる（覚えていない 技は 断る）。パーティーの 情報にも のる', async () => {
   const { world, bot, s } = await hero('warrior', 25);
   recruitNpc(world, s, 'npc_mina', { force: true });
   const mina = s.char.companions.find((e) => e.key === 'npc_mina').char;
@@ -150,7 +150,7 @@ test('オートで 使う 技: 仲間の 分も 決められる（覚えてい�
   assert.equal(mina.autoOff, undefined);
 });
 
-test('レベルは 180まで（第40回で 99 → 150・第111回 L班で 150 → 180。経験値が ふえても 180で とまる）', async () => {
+test('レベルは 180まで（第40回で 99 → 150・第111回 L班で 150 → 180。経験値が 増えても 180で 止まる）', async () => {
   const { s } = await hero('warrior', 1);
   assert.equal(MAX_LEVEL, 180);
   gainExp(s.char, expForLevel(MAX_LEVEL) + 1_000_000);

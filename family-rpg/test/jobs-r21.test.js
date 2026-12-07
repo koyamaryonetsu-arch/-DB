@@ -48,7 +48,7 @@ const masterChain = (c, jid) => {
   for (const r of JOBS[jid].req || []) { master(c, r); masterChain(c, r); }
 };
 
-test('第21回の 職業: ならびと なる じょうけん', () => {
+test('第21回の 職業: 並びと なる じょうけん', () => {
   for (const j of ['neet', 'saiyan', 'youtuber', 'gamer']) assert.ok(JOB_ORDER.includes(j), `${j} は 基本職`);
   for (const j of ['chuuni', 'super_saiyan', 'setsubiya', 'streamer', 'pro_gamer']) assert.ok(ADVANCED_ORDER.includes(j), `${j} は 上級職`);
   for (const j of ['datenshi', 'ss2', 'ryonetsu', 'rubber']) assert.ok(SUPER_ORDER.includes(j), `${j} は 超級職`);
@@ -73,11 +73,11 @@ test('第21回の 職業: ならびと なる じょうけん', () => {
 
   // サイヤ人の 道: スーパーサイヤ人3は スーパーサイヤ人2 と ほかの 超級職 1つ
   const c = newCharacter({ id: 'a', name: 'ゴク', job: 'saiyan' });
-  assert.equal(c.job, 'saiyan', '基本職なので はじめから えらべる');
+  assert.equal(c.job, 'saiyan', '基本職なので 初めから 選べる');
   master(c, 'saiyan');
   assert.equal(jobUnlocked(c, 'super_saiyan'), true);
   master(c, 'super_saiyan');
-  assert.equal(jobKnown(c, 'ss2'), true, 'スーパーサイヤ人を きわめると ヒント');
+  assert.equal(jobKnown(c, 'ss2'), true, 'スーパーサイヤ人を 極めると ヒント');
   master(c, 'ss2');
   assert.equal(jobKnown(c, 'ss3'), true);
   assert.equal(jobUnlocked(c, 'ss3'), false, 'スーパーサイヤ人2 だけでは まだ');
@@ -87,7 +87,7 @@ test('第21回の 職業: ならびと なる じょうけん', () => {
   // ニカ: ゴム人間 と ほかの 超級職 1つ
   const d = newCharacter({ id: 'b', name: 'ルフィ', job: 'warrior' });
   master(d, 'pirate');
-  assert.equal(jobUnlocked(d, 'rubber'), true, '海賊を きわめると ゴム人間');
+  assert.equal(jobUnlocked(d, 'rubber'), true, '海賊を 極めると ゴム人間');
   master(d, 'rubber');
   assert.equal(jobUnlocked(d, 'nika'), false);
   master(d, 'ryonetsu');
@@ -106,7 +106,7 @@ test('第21回の 職業: ならびと なる じょうけん', () => {
   assert.equal(jobUnlocked(r, 'ryonetsu'), true);
 });
 
-test('第21回の 職業: はじめの 装備・ニートは 職業レベルが 上がりやすい', () => {
+test('第21回の 職業: 初めの 装備・ニートは 職業レベルが 上がりやすい', () => {
   assert.equal(newCharacter({ id: 'a', name: 'a', job: 'neet' }).equip.weapon, 'pillow');
   assert.equal(newCharacter({ id: 'b', name: 'b', job: 'youtuber' }).equip.weapon, 'selfie_stick');
   assert.equal(newCharacter({ id: 'c', name: 'c', job: 'gamer' }).equip.weapon, 'game_controller');
@@ -189,7 +189,7 @@ test('新しい こうか: 炎上は 仲間も 少し やけど（HPは 1より 
   const hp0 = b.enemies.map((e) => e.hp);
   const ev = use(b, me, 'yt_enjou');
   assert.ok(b.enemies.some((e, i) => e.hp < hp0[i]), '敵に ダメージ');
-  assert.ok(mate.hp >= 1 && mate.hp <= 3, `仲間は たおれない ${mate.hp}`);
+  assert.ok(mate.hp >= 1 && mate.hp <= 3, `仲間は 倒れない ${mate.hp}`);
   assert.ok(mate.alive);
   assert.ok(ev.lines.some((l) => l.includes('やけど')), ev.lines.join(' / '));
   // 何回 やっても たおれない
@@ -205,7 +205,7 @@ test('新しい こうか: ゴム人間・ニカは 雷が 効かない', () => 
   c.job = 'nika';
   assert.equal(computeStats(c).resist.bolt, 0, 'ニカ');
   c.job = 'warrior';
-  assert.ok((computeStats(c).resist.bolt ?? 1) > 0, '戦士は ふつう');
+  assert.ok((computeStats(c).resist.bolt ?? 1) > 0, '戦士は 普通');
 });
 
 // 第72回: 元気玉は MPでは なく みんなの HPを 10%ずつ 集める（くわしくは test/genki-r72.test.js）
@@ -236,7 +236,7 @@ test('運しだいの 技: 明日から本気出す（本気か、やっぱり�
   assert.ok(charged > 5 && nothing > 5, `本気 ${charged}・明日 ${nothing}`);
 });
 
-test('第21回の 職業の 技は 全部 たたかいで 使える', () => {
+test('第21回の 職業の 技は 全部 戦いで 使える', () => {
   let used = 0;
   for (const jid of NEW) {
     const prep = (c) => {

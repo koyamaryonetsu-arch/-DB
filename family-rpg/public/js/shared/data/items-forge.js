@@ -13,7 +13,7 @@ import { isShopGear } from './items-rare.js';
 export const ITEMS_FORGE = {
   // ───── 素材 ─────
   beast_fang: { name: 'けもののキバ', type: 'mat', price: 0, sell: 6, desc: '魔物のするどいキバ。不思議な鍛冶の素材になる。' },
-  iron_shard: { name: '鉄のかけら', type: 'mat', price: 0, sell: 10, desc: '鉄のかたまりのかけら。武器や防具をきたえるのに使う。' },
+  iron_shard: { name: '鉄のかけら', type: 'mat', price: 0, sell: 10, desc: '鉄の塊のかけら。武器や防具をきたえるのに使う。' },
   magic_powder: { name: '魔法の粉', type: 'mat', price: 0, sell: 14, desc: 'きらきら光る不思議な粉。つえやローブの素材になる。' },
   wind_feather: { name: '風の羽', type: 'mat', price: 0, sell: 12, desc: '風をまとった鳥の羽。軽い装備の素材になる。' },
   pretty_shell: { name: 'きれいな貝殻', type: 'mat', price: 0, sell: 12, desc: '海辺で拾える、つやつやの貝殻。' },
@@ -24,14 +24,14 @@ export const ITEMS_FORGE = {
 
   // ───── ふしぎなかじで 作る 装備（店では 売っていない）─────
   fang_spear: { name: 'キバのやり', type: 'weapon', rank: 2, forge: true, cat: 'spear', atk: 15, bonus: { agi: 1 }, price: 0, sell: 120, desc: 'けもののキバを先に付けた、よくささるやり。' },
-  wolf_claw: { name: 'ウルフクロー', type: 'weapon', rank: 2, forge: true, cat: 'claw', atk: 14, bonus: { agi: 3 }, price: 0, sell: 110, desc: 'けもののキバをならべたツメ。軽くて素早くふるえる。' },
+  wolf_claw: { name: 'ウルフクロー', type: 'weapon', rank: 2, forge: true, cat: 'claw', atk: 14, bonus: { agi: 3 }, price: 0, sell: 110, desc: 'けもののキバを並べたツメ。軽くて素早くふるえる。' },
   jelly_robe: { name: 'ぷるぷるのローブ', type: 'armor', rank: 2, forge: true, armorType: 'robe', def: 10, bonus: { mag: 3, heal: 3 }, price: 0, sell: 110, desc: 'ぷるりんゼリーで固めた、やわらかいローブ。' },
   fang_charm: { name: 'キバのお守り', type: 'acc', rank: 2, forge: true, bonus: { str: 3, agi: 3 }, price: 0, sell: 120, desc: '力と素早さが少し上がるお守り。' },
   flame_sword: { name: '炎の剣', type: 'weapon', rank: 3, forge: true, cat: 'sword', atk: 25, bonus: { mag: 3 }, price: 0, sell: 420, desc: '魔法の粉をまぜてきたえた、赤くかがやく剣。' },
   feather_hat: { name: '羽のぼうし', type: 'head', rank: 3, forge: true, def: 6, bonus: { agi: 4 }, price: 0, sell: 210, desc: '風の羽をかざったぼうし。だれでも装備できる。' },
-  shell_mail: { name: '貝殻のよろい', type: 'armor', rank: 3, forge: true, armorType: 'cloth', def: 15, resist: { ice: 0.8 }, price: 0, sell: 330, upMat: 'pretty_shell', desc: 'きれいな貝殻をならべたよろい。だれでも装備でき、氷に少し強い。' },
+  shell_mail: { name: '貝殻のよろい', type: 'armor', rank: 3, forge: true, armorType: 'cloth', def: 15, resist: { ice: 0.8 }, price: 0, sell: 330, upMat: 'pretty_shell', desc: 'きれいな貝殻を並べたよろい。だれでも装備でき、氷に少し強い。' },
   wind_brooch: { name: '風のブローチ', type: 'acc', rank: 3, forge: true, bonus: { agi: 6, mp: 6 }, price: 0, sell: 250, desc: '素早さとMPが上がるブローチ。' },
-  thunder_staff: { name: '雷のつえ', type: 'weapon', rank: 4, forge: true, cat: 'staff', atk: 13, bonus: { mag: 16 }, price: 0, sell: 650, desc: '雷の力をとじこめたつえ。攻撃呪文の力が大きく上がる。' },
+  thunder_staff: { name: '雷のつえ', type: 'weapon', rank: 4, forge: true, cat: 'staff', atk: 13, bonus: { mag: 16 }, price: 0, sell: 650, desc: '雷の力を閉じ込めたつえ。攻撃呪文の力が大きく上がる。' },
   dragon_shield: { name: '竜のうろこのたて', type: 'shield', rank: 4, forge: true, def: 19, resist: { fire: 0.8 }, price: 0, sell: 700, upMat: 'dragon_scale', desc: '竜のうろこをはりつけたたて。炎に少し強い。' },
   shell_necklace: { name: '貝殻の首飾り', type: 'acc', rank: 4, forge: true, bonus: { hp: 20, def: 5 }, price: 0, sell: 400, desc: 'きれいな貝殻の首飾り。HPと身の守りが上がる。' },
   storm_sword: { name: '嵐の剣', type: 'weapon', rank: 5, forge: true, cat: 'sword', atk: 41, bonus: { agi: 4 }, price: 0, sell: 2000, desc: '嵐の力を宿した剣。ふると風がうなりを上げる。' },

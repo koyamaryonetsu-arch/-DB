@@ -85,7 +85,7 @@ const ring = (b, a, color) => act(b, a, { type: 'ability', id: NARASU, choice: c
 const hitOnce = (b, a, t) => { const hp = t.hp; act(b, a, { type: 'attack', target: t.id }); return hp - t.hp; };
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（16-4）: フラグ・いずみ・台・ちからの 水・マップ・決まった 戦い・魔物の id・宝箱・だいじな 物・曲・幕の 切り替え（maps/c10d-flags.js。かりの 置き場は 消した）', () => {
+test('名前の 約束（16-4）: フラグ・泉・台・力の 水・マップ・決まった 戦い・魔物の id・宝箱・大事な 物・曲・幕の 切り替え（maps/c10d-flags.js。かりの 置き場は 消した）', () => {
   assert.deepEqual(C10D, {
     act3: 'c10_act3', start: 'c10d_start', top: 'c10d_top', gate1: 'c10d_gate1', gate2: 'c10d_gate2', gate3: 'c10d_gate3', gate4: 'c10d_gate4',
     mirror: 'c10d_mirror', noteDo: 'c10_note_do', bridge: 'c10d_bridge', act4: 'c10_act4',
@@ -119,7 +119,7 @@ test('名前の 約束（16-4）: フラグ・いずみ・台・ちからの 水
 });
 
 // ───────────── 門の 番人 ─────────────
-test('門の 番人: 4つ（Lv115〜117）・1体 → 2体 → 色が かわる ＋ 色を うつす → 小さい 3体・仲間に ならない・落とす 品の きまり・新しい 絵 2しゅ ＋ 色違い', () => {
+test('門の 番人: 4つ（Lv115〜117）・1体 → 2体 → 色が 変わる ＋ 色を うつす → 小さい 3体・仲間に ならない・落とす 品の 決まり・新しい 絵 2しゅ ＋ 色違い', () => {
   assert.deepEqual(C10D_GUARDS.map((sp) => MONSTERS[sp].lv), [115, 116, 116, 117]);
   for (const sp of C10D_GUARDS) {
     const m = MONSTERS[sp];
@@ -135,7 +135,7 @@ test('門の 番人: 4つ（Lv115〜117）・1体 → 2体 → 色が かわる 
     assert.equal(m.c10d.veilK, 0.2, 'まくが ある 間は 2わり');
     assert.equal(m.c10d.open, 3, 'われて 3回の 番');
   }
-  assert.equal(MONSTERS[C10D_SHARD_M].c10d.shift > 0 && MONSTERS[C10D_SHARD_M].c10d.mark > 0, true, '門 3 … 色が かわる・色を うつす');
+  assert.equal(MONSTERS[C10D_SHARD_M].c10d.shift > 0 && MONSTERS[C10D_SHARD_M].c10d.mark > 0, true, '門 3 … 色が 変わる・色を うつす');
   for (const sp of [C10D_SHARD, C10D_SHARD_W, C10D_SHARD_S]) assert.ok(!MONSTERS[sp].c10d.shift && !MONSTERS[sp].c10d.mark, sp);
   assert.equal(MONSTERS[C10D_SHARD_S].size, 'm');
   assert.ok(MONSTERS[C10D_SHARD_S].actions.some((a) => ABILITIES[a.id]?.target === 'enemies'), '門 4 … 全体攻撃');
@@ -152,7 +152,7 @@ test('音を鳴らす: 門と ボスの 戦いだけ・6つの 音（レ赤・�
   assert.equal(ABILITIES[NARASU].name, '音を鳴らす');
   assert.ok(ABILITIES[NARASU].noAuto && ABILITIES[NARASU].cmdOnly);
   const plain = battle({ enemies: ['c10c_sheep'] });
-  assert.ok(!plain.allies[0].abilities.includes(NARASU), 'ふつうの 戦いには 出ない');
+  assert.ok(!plain.allies[0].abilities.includes(NARASU), '普通の 戦いには 出ない');
   const b = battle();
   assert.ok(b.allies.every((a) => a.abilities.includes(NARASU)));
   assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'ずっと 待つ・しくみの ある ボスの しるし');
@@ -178,7 +178,7 @@ test('音を鳴らす: 門と ボスの 戦いだけ・6つの 音（レ赤・�
   assert.ok(!veiled(m) && m.c10v.open === 3);
   assert.equal(m.name, m.c10v.base);
   const d1 = hitOnce(b, a, m);
-  assert.ok(d1 > d0 * 3, `われると ふつうに 通る ${d0} → ${d1}`);
+  assert.ok(d1 > d0 * 3, `われると 普通に 通る ${d0} → ${d1}`);
   // 番人が 3回 動くと べつの 色を まとい直す
   for (let i = 0; i < 2; i++) foe(b, m);
   assert.ok(!veiled(m));
@@ -192,7 +192,7 @@ test('音を鳴らす: 門と ボスの 戦いだけ・6つの 音（レ赤・�
   assert.equal(c10dAllyPub(b.allies[0], b).ring10, 1);
 }));
 
-test('門 2〜4: 2体は 色が ちがう・門 3 は まとい直す たびに 色が かわる ＋「色を うつす」（しるしの 人は 番が おそい・同じ 色で 消える）・門 4 は 小さい 3体・まくが ある 間は 少し 回復', () => withOld(OLD10, () => {
+test('門 2〜4: 2体は 色が ちがう・門 3 は まとい直す たびに 色が 変わる ＋「色を うつす」（しるしの 人は 番が おそい・同じ 色で 消える）・門 4 は 小さい 3体・まくが ある 間は 少し 回復', () => withOld(OLD10, () => {
   const g2 = battle({ id: C10D_BATTLE.gate2 });
   assert.notEqual(g2.enemies[0].c10v.colors[0], g2.enemies[1].c10v.colors[0], '2体の 色は ちがう');
   const g4 = battle({ id: C10D_BATTLE.gate4 });
@@ -217,7 +217,7 @@ test('門 2〜4: 2体は 色が ちがう・門 3 は まとい直す たびに 
     if (ev?.c10dMark) marked = ev.c10dMark;
   }
   assert.ok(marked, '色を うつした');
-  assert.ok(seen.size >= 2, `色が かわる ${[...seen]}`);
+  assert.ok(seen.size >= 2, `色が 変わる ${[...seen]}`);
   assert.equal(cf.mark, 3);
   const t = g3.get(marked.to);
   assert.equal(t.c10mark, marked.color);
@@ -282,7 +282,7 @@ test('ミラーレ: 2色の まく（2わり）・2色とも 鳴らすと われ
   assert.ok(!m.c10v.colors.includes(c1) && !m.c10v.colors.includes(c2), 'べつの 2色');
 });
 
-test('ミラーレ: 光を はかる（前触れ → いちばん HPが 多い 人へ・防御で へる）・うつし身（HP 半分・味方の すがたと 技 1つ・てらすで 消える）・星のうた（1色 へる）・勝つと ひび（たおれない）', () => withOld(OLD10, () => {
+test('ミラーレ: 光を はかる（前触れ → 一番 HPが 多い 人へ・防御で へる）・うつし身（HP 半分・味方の 姿と 技 1つ・照らすで 消える）・星のうた（1色 へる）・勝つと ひび（倒れない）', () => withOld(OLD10, () => {
   const b = battle({ id: C10D_BATTLE.mirror, seed: 5 });
   const m = mirrorOf10d(b);
   quiet(m);
@@ -295,7 +295,7 @@ test('ミラーレ: 光を はかる（前触れ → いちばん HPが 多い �
   assert.ok(up, '光を はかるの 前触れ');
   assert.equal(c10dTell(b), 'measure');
   const aim = b.get(up.aim);
-  assert.equal(aim.hp, Math.max(...b.aliveAllies().map((x) => x.hp)), 'いちばん HPが 多い 人');
+  assert.equal(aim.hp, Math.max(...b.aliveAllies().map((x) => x.hp)), '一番 HPが 多い 人');
   assert.equal(c10dPub(m, b).measureAim, aim.id);
   // 防御で へる
   const hp0 = aim.hp;
@@ -357,7 +357,7 @@ test('ミラーレ: 光を はかる（前触れ → いちばん HPが 多い �
 }));
 
 // ───────────── ちからの 水・スピカの ごほうび ─────────────
-test('ちからの 水（リーダーの フラグ c10d_power か 戦いの hooks.c10dPower）: 味方 全員の 与える ダメージ 1.2倍・どの 戦いでも', () => {
+test('力の 水（リーダーの フラグ c10d_power か 戦いの hooks.c10dPower）: 味方 全員の 与える ダメージ 1.2倍・どの 戦いでも', () => {
   assert.equal(POWER_K, 1.2);
   const dmg = (opts) => {
     const b = battle({ enemies: ['c10c_sheep'], seed: 9, ...opts });
@@ -381,27 +381,27 @@ test('ちからの 水（リーダーの フラグ c10d_power か 戦いの hook
   assert.equal(g.c10dPower, POWER_K);
 });
 
-test('スピカの ごほうび: 金の 音（c10_note_do）で「ほのかな光」が 戦いの はじめにも 1回・前の 5つの ごほうびと 合わせて きく', () => {
+test('スピカの ごほうび: 金の 音（c10_note_do）で「ほのかな光」が 戦いの 初めにも 1回・前の 5つの ごほうびと 合わせて きく', () => {
   const ALL6 = { ...ALL5, [C10D.noteDo]: true };
   const plain = battle({ enemies: ['c10c_sheep'], flags: ALL5 });
   const gold = battle({ enemies: ['c10c_sheep'], flags: ALL6 });
   assert.equal(plain.c9sp.glows, 0);
-  assert.equal(gold.c9sp.glows, 1, 'はじめの ほのかな光');
+  assert.equal(gold.c9sp.glows, 1, '初めの ほのかな光');
   assert.deepEqual(gold.c10rew, { heal: REWARD_HEAL, teruMax: REWARD_TERU, songMax: REWARD_SONG, teruFull: true, teruLit: REWARD_LIT, glowStart: true });
   assert.equal(teruOf(gold).charge, REWARD_TERU, 'てらすは はじめから たまって いる まま');
-  assert.equal(gold.c9sp.song.charge, plain.c9sp.song.charge + 1, '星のうたが 1つ たまる');
+  assert.equal(gold.c9sp.song.charge, plain.c9sp.song.charge + 1, '星の歌が 1つ たまる');
   // HPが へって いる 人が いれば 回復（赤の 音の 9%）
   const four = ch9Party('mirror', 118);
   four[1].hp = Math.round(four[1].hp * 0.5);
   const allies = four.map((c) => ({ char: c, kind: 'player', controller: 'sim', auto: true, tactics: 'balanced' }));
   const hb = new Battle({ rng: makeRng(1), allies, enemies: ['c10c_sheep'], hooks: { leaderFlag: (f) => !!ALL6[f] } });
-  assert.ok(hb.c9sp.heals > 0, 'はじめの ほのかな光で 回復');
+  assert.ok(hb.c9sp.heals > 0, '初めの ほのかな光で 回復');
   // ボスの 戦い（金の 音は まだ ない）では ない
   assert.ok(!battle({ id: C10D_BATTLE.mirror }).c10rew?.glowStart);
 });
 
 // ───────────── 自動の 仲間・人数 ─────────────
-test('自動の 仲間: 人が えらんで いる 時だけ、3回に 1回 正しい 色を 鳴らす（完全オートは 鳴らさない）', () => withOld(OLD10, () => {
+test('自動の 仲間: 人が 選んで いる 時だけ、3回に 1回 正しい 色を 鳴らす（完全オートは 鳴らさない）', () => withOld(OLD10, () => {
   const b = battle({ kinds: ['player', 'support', 'support', 'support'], auto: false });
   const m = b.enemies[0];
   quiet(m);
@@ -424,7 +424,7 @@ test('自動の 仲間: 人が えらんで いる 時だけ、3回に 1回 正�
   for (let i = 0; i < 6; i++) assert.notEqual(c10dPlan(b, sup, decideAlly, bestHit)?.id, NARASU);
 }));
 
-test('人数で 合わせる: 家族の キャラの 数で HP・与える ダメージ・ミラーレの 色の 数（1人は 1色・2人は もどるまで 4回）・仲間なしの ひとりは solo', () => {
+test('人数で 合わせる: 家族の キャラの 数で HP・与える ダメージ・ミラーレの 色の 数（1人は 1色・2人は もどるまで 4回）・仲間なしの 一人は solo', () => {
   const hp = (id, kinds) => battle({ id, kinds }).enemies[0].maxHp;
   for (const id of [...C10D_GATE_ORDER, C10D_BATTLE.mirror]) {
     const sp = groupOf(id)[0];
@@ -432,7 +432,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・与える ダ�
     assert.equal(hp(id, ['player', 'player', 'player', 'player']), Math.round(MONSTERS[sp].hp * MONSTERS[sp].c10d.few.hp[3]), `${id}: 4人は few の 4人目`);
     assert.ok(hp(id, ['player', 'player', 'support', 'support']) < MONSTERS[sp].hp, `${id}: 2人`);
     // 第110回 T班: ひとりの 表は 新しい 物さしで 合わせ直した（docs/plan-r110-power.md の T班の 実装メモ）。solo の 表の HP を 見る
-    assert.equal(hp(id, ['player']), Math.round(MONSTERS[sp].hp * MONSTERS[sp].c10d.solo.hp), `${id}: ひとりだけ`);
+    assert.equal(hp(id, ['player']), Math.round(MONSTERS[sp].hp * MONSTERS[sp].c10d.solo.hp), `${id}: 一人だけ`);
     for (const k of ['hp', 'atk']) assert.equal(MONSTERS[sp].c10d.few[k].length, 5);
   }
   const one = battle({ id: C10D_BATTLE.mirror, kinds: ['player', 'support', 'support', 'support'] });
@@ -441,13 +441,13 @@ test('人数で 合わせる: 家族の キャラの 数で HP・与える ダ�
   assert.equal(mirrorOf10d(two).c10v.colors.length, 2);
   assert.equal(c10dConf(C10D_MIRARE, two).window, 4, '2人は もどるまで 4回');
   assert.equal(c10dConf(C10D_MIRARE, battle({ id: C10D_BATTLE.mirror })).window, 2);
-  assert.equal(mirrorOf10d(battle({ id: C10D_BATTLE.mirror, kinds: ['player'] })).c10v.colors.length, 1, 'ひとりも 1色');
+  assert.equal(mirrorOf10d(battle({ id: C10D_BATTLE.mirror, kinds: ['player'] })).c10v.colors.length, 1, '一人も 1色');
   // ひとりの 門 3 は しるしを つけない
   assert.equal(c10dConf(C10D_SHARD_M, battle({ id: C10D_BATTLE.gate3, kinds: ['player'] })).mark, 0);
 });
 
 // 第101回 R2班: 仲間なしの 家族 2人・3人だけ（bare）
-test('人数で 合わせる: 仲間なしの 家族 2人・3人だけは bare（自動の 仲間が いる 時・ひとり・4人は きかない。ゲストは 数えない）', () => {
+test('人数で 合わせる: 仲間なしの 家族 2人・3人だけは bare（自動の 仲間が いる 時・一人・4人は きかない。ゲストは 数えない）', () => {
   const al = (...kinds) => ({ allies: kinds.map((kind) => ({ kind })) });
   assert.equal(bareOf10(al('player', 'player')), 2);
   assert.equal(bareOf10(al('player', 'player', 'player')), 3);
@@ -506,15 +506,15 @@ test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人�
   assert.deepEqual(ORDER_FLAGS.act4.mirror, [C10A.noteRe, C10A.noteFa, C10B.noteSo, C10B.noteLa, C10C.noteSi]);
 });
 
-test('連戦 ぜんたい（はかる 道具）: 門 4つと ボスを HP と MP を 引きついで・いずみの えらび方・戦いの あとの 呪文の 回復', { timeout: 1200000 }, () => {
+test('連戦 ぜんたい（はかる 道具）: 門 4つと ボスを HP と MP を 引きついで・泉の 選び方・戦いの あとの 呪文の 回復', { timeout: 1200000 }, () => {
   // いずみの えらび方
   const four = ch9Party('mirror', 118);
   assert.equal(pickWell10d(four, 'none'), null);
   assert.equal(pickWell10d(four, 'same'), 'heal');
-  assert.equal(pickWell10d(four, 'smart'), 'power', 'みんな 元気 … ちから');
+  assert.equal(pickWell10d(four, 'smart'), 'power', 'みんな 元気 … 力');
   four[0].hp = 0;
   four[1].hp = 0;
-  assert.equal(pickWell10d(four, 'smart'), 'heal', '2人 たおれた … いやし');
+  assert.equal(pickWell10d(four, 'smart'), 'heal', '2人 倒れた … いやし');
   const f2 = ch9Party('mirror', 118);
   for (const c of f2) c.mp = Math.round(c.mp * 0.3);
   assert.equal(pickWell10d(f2, 'smart'), 'mana', 'MPが 少ない … ちえ');
@@ -532,7 +532,7 @@ test('連戦 ぜんたい（はかる 道具）: 門 4つと ボスを HP と MP
 });
 
 // ───────────── 品 ─────────────
-test('品: 宝箱 6こ（★5 は 3つ k 2.38〜2.42・のこりは 素材か 道具）・ボスの 品・だいじな 物・窪地の 武具屋に 足す 品 4つ（k 2.28〜2.30）・武器は 作らない', () => {
+test('品: 宝箱 6こ（★5 は 3つ k 2.38〜2.42・残りは 素材か 道具）・ボスの 品・大事な 物・窪地の 武具屋に 足す 品 4つ（k 2.28〜2.30）・武器は 作らない', () => {
   assert.equal(C10D_GEAR_CHESTS.length, 3);
   for (const [id, [item, n]] of Object.entries(C10D_TREASURE)) {
     const it = ITEMS[item];
@@ -568,9 +568,9 @@ test('負けた 時の ヒント: ボスは 3だん（16-3 の 文）・門の �
   assert.equal(C10D_HINT_WHO, 'ノクト');
   // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
   assert.deepEqual(C10D_BOSS_HINTS.c10d_mirror, [
-    'あの鏡、色のまくで、こうげきを少しはじいているぞ。',
+    'あの鏡、色のまくで、攻撃を少しはじいているぞ。',
     '「音を鳴らす」で、まくと同じ色の音を鳴らすと、まくがわれる。2色とも、だ。',
-    '光をはかる前触れは「防御」だ。スピカの星のうたで、まくの色がへる。',
+    '光をはかる前触れは「防御」だ。スピカの星の歌で、まくの色がへる。',
   ]);
   for (const id of Object.keys(C10D_BOSS_HINTS)) {
     assert.deepEqual(BOSS_HINTS[id], C10D_BOSS_HINTS[id]);
@@ -623,7 +623,7 @@ test('絵: 門の 番人は 新しい 絵 2しゅ ＋ 色違い・体の 色 ＝
 
 test('もとの 作品の 名前・絵・せりふ・決まり文句を 使わない（「鏡よ鏡」・緑の 顔・仮面）・見た目は 設計の とおり', () => {
   const files = ['public/js/shared/data/monsters-c10d.js', 'public/js/shared/data/abilities-c10d.js', 'public/js/shared/data/items-c10d.js', 'public/js/shared/battle-c10d.js', 'public/js/client/battle-c10d.js', 'public/js/shared/data/boss-hints-c10d.js', 'public/js/client/render/c10d-art.js'];
-  const bad = ['鏡よ鏡', 'かがみよかがみ', '白雪姫', 'しらゆきひめ', '世界でいちばん美しい', 'いちばん美しい', 'お妃', 'おきさき', '毒りんご', 'どくりんご', '仮面', '小人'];
+  const bad = ['鏡よ鏡', 'かがみよかがみ', '白雪姫', 'しらゆきひめ', '世界で一番美しい', '一番美しい', 'お妃', 'おきさき', '毒りんご', 'どくりんご', '仮面', '小人'];
   for (const f of files) {
     const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
     for (const w of bad) assert.ok(!src.includes(w), `${f}: ${w}`);
@@ -637,13 +637,13 @@ test('もとの 作品の 名前・絵・せりふ・決まり文句を 使わ�
 });
 
 // ───────────── がめん ─────────────
-test('がめん: 上の まど（色の 丸 ＋ 色の 名前の 文字・あと ○回）・色の え・バナー・コマンド「音を鳴らす」（6つの 色の ボタン・1回で 決定）・コマンドの 行き先', () => {
+test('がめん: 上の 窓（色の 丸 ＋ 色の 名前の 文字・あと ○回）・色の え・バナー・コマンド「音を鳴らす」（6つの 色の ボタン・1回で 決定）・コマンドの 行き先', () => {
   for (const id of C10D_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
-  const g1 = { id: 'e1', species: C10D_SHARD_W, alive: true, c10Kind: 'gate', veil10: [0], base10: 'かがみの門番A', name: 'かがみの門番A（赤）' };
-  const g2 = { id: 'e2', species: C10D_SHARD_W, alive: true, c10Kind: 'gate', veil10: [], base10: 'かがみの門番B', name: 'かがみの門番B' };
+  const g1 = { id: 'e1', species: C10D_SHARD_W, alive: true, c10Kind: 'gate', veil10: [0], base10: '鏡の門番A', name: '鏡の門番A（赤）' };
+  const g2 = { id: 'e2', species: C10D_SHARD_W, alive: true, c10Kind: 'gate', veil10: [], base10: '鏡の門番B', name: '鏡の門番B' };
   const allies = [{ id: 'a0', name: 'タロウ', alive: true, mark10: 3 }, { id: 'a1', name: 'ハナ', alive: true }];
   const top = c10dHtml([g1, g2], allies, 'a0');
-  assert.ok(top.html.includes('かがみの門番A') && top.html.includes('>赤<') && top.html.includes('われている'), top.html);
+  assert.ok(top.html.includes('鏡の門番A') && top.html.includes('>赤<') && top.html.includes('われている'), top.html);
   assert.ok(top.html.includes('しるし') && top.html.includes('>青<'), '色の 名前の 文字');
   assert.ok(top.cls.includes('warn'), 'しるしが ついて いる');
   const mir = { id: 'e0', species: C10D_MIRARE, alive: true, c10Kind: 'mirror', veil10: [3], rung10: [0], left10: 2, base10: 'ミラーレ' };
@@ -668,7 +668,7 @@ test('がめん: 上の まど（色の 丸 ＋ 色の 名前の 文字・あと
   const banners = [];
   const sc2 = { game: { audio: { sfx() {} } }, banner: (t) => banners.push(t), shake() {}, myActor: { id: 'a0' } };
   for (const e of [{ c10dBreak: ['e1'] }, { c10dBack: { colors: [0] } }, { c10dRing: { id: 'a0', color: 0, hit: ['e0'], broke: [], unmark: [], ok: true } }, { c10dRing: { id: 'a0', color: 1, hit: [], broke: [], unmark: [], ok: false } }, { c10dMeasureUp: {} }, { c10dMark: { color: 2 } }, { c10dShift: { to: [4] } }, { c10dCopy: {} }, { c10dCopyGone: {} }, { c10dSong: { color: 5 } }, { c10dVeil: { colors: [1, 2] } }, { c10dDown: { id: 'e0' } }]) c10dPresent(sc2, e);
-  for (const w of ['われた', 'もどった', 'もう1色', '合わない', '光をはかる', 'しるし', 'かわった', 'うつし身', '消えた', 'むらさき', 'まとい直した', 'ひび']) assert.ok(banners.some((t) => t.includes(w)), w);
+  for (const w of ['われた', 'もどった', 'もう1色', '合わない', '光をはかる', 'しるし', '変わった', 'うつし身', '消えた', 'むらさき', 'まとい直した', 'ひび']) assert.ok(banners.some((t) => t.includes(w)), w);
   // コマンド「音を鳴らす」（門と ボスの 戦いだけ。いちばん 上）
   const me = { id: 'a0', name: 'タロウ', abilities: [TERU, NARASU] };
   const ci = c10dCmdItems({ enemies: () => [g1], allies: () => allies }, me);
@@ -676,7 +676,7 @@ test('がめん: 上の まど（色の 丸 ＋ 色の 名前の 文字・あと
   assert.ok(ci.info.includes('青のしるし'), ci.info);
   assert.equal(c10dCmdItems({ enemies: () => [{ species: 'c10c_sheep', alive: true }], allies: () => [] }, me).items.length, 0);
   const c9 = c9bCmdItems({ enemies: () => [g1], allies: () => allies }, me);
-  assert.equal(c9.items[0].value, 'c10dring', 'いちばん 上');
+  assert.equal(c9.items[0].value, 'c10dring', '一番 上');
   // 6つの 音の まど: 色の ついた ボタン（色の 名前の 文字も）・まくや しるしと 同じ 色に 小さな 文字・1回で 決まる（tapConfirm なし）
   const items = noteMenuItems({ enemies: () => [g1], allies: () => allies });
   assert.equal(items.length, 6);
@@ -694,7 +694,7 @@ test('がめん: 上の まど（色の 丸 ＋ 色の 名前の 文字・あと
   assert.equal(start, 0, 'まくと 同じ 色に カーソル');
   assert.ok(!tapConfirm, '1回で 決まる');
   assert.ok(typeof onCancel === 'function');
-  assert.equal(root.cls, 'c10d-notes', '色の ボタンの ならび');
+  assert.equal(root.cls, 'c10d-notes', '色の ボタンの 並び');
   onSelect(list[4]);
   assert.deepEqual(sent, [{ type: 'ability', id: NARASU, choice: 4 }]);
   assert.equal(c10dCmdPick(sc3, me, 'c10cmove'), false);
@@ -721,7 +721,7 @@ test('がめん: 上の まど（色の 丸 ＋ 色の 名前の 文字・あと
   for (const a of anims) {
     assert.equal(playC10dFx(fx, a, [{ x: 100, y: 60 }, { x: 140, y: 70 }], null, {}), true, a);
     assert.equal(playC10dFx(fx, a, [], null, {}), true, `${a}: 的が ない 時も`);
-    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から とどく`);
+    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から 届く`);
   }
   for (const a of [...C10D_SCREEN_ANIMS, ...Object.keys(C10D_ALLY_FX), ...Object.keys(C10D_SFX)]) assert.ok(anims.includes(a), a);
   for (const [kk, v] of Object.entries(C10D_ALLY_FX)) assert.equal(CH4_ALLY_FX[kk], v, kk);

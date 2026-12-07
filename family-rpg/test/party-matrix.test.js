@@ -44,7 +44,7 @@ async function setup(seed) {
   return { world, ken, c, kinds: { support: 'npc_gard', monster: mon, family: 'fam:' + mamaId } };
 }
 
-test('入れ替えの くみあわせ: 3しゅるいの 仲間 × パーティー・馬車・酒場 × メニュー・酒場・たたかい', { timeout: 120000 }, async () => {
+test('入れ替えの くみあわせ: 3しゅるいの 仲間 × パーティー・馬車・酒場 × メニュー・酒場・戦い', { timeout: 120000 }, async () => {
   const fails = [];
   let seed = 80;
   for (const [kind, key0] of Object.entries({ support: 0, monster: 0, family: 0 })) {
@@ -93,14 +93,14 @@ test('入れ替えの くみあわせ: 3しゅるいの 仲間 × パーティ�
     const actorOf = (k) => ctx.battle.allies.find((a) => ctx.actorMap[a.id]?.key === k);
     await ready();
     const out1 = actorOf(c.partyKeys[0]);
-    step('馬車→たたかい（いれかえ）', () => ken.send({ t: 'battle', actor: me, cmd: { type: 'swap', out: out1.id, key: K } }), 'party');
-    if (!actorOf(K)) fails.push(`${kind} × 馬車→たたかい: 戦いに 出てこない`);
+    step('馬車→戦い（入れ替え）', () => ken.send({ t: 'battle', actor: me, cmd: { type: 'swap', out: out1.id, key: K } }), 'party');
+    if (!actorOf(K)) fails.push(`${kind} × 馬車→戦い: 戦いに 出てこない`);
     await ready();
     const back = c.wagonKeys[0];
-    step('たたかい→馬車（いれかえ）', () => ken.send({ t: 'battle', actor: me, cmd: { type: 'swap', out: actorOf(K)?.id, key: back } }), 'wagon');
+    step('戦い→馬車（入れ替え）', () => ken.send({ t: 'battle', actor: me, cmd: { type: 'swap', out: actorOf(K)?.id, key: back } }), 'wagon');
     await ready();
     const seats = ctx.battle.allies.filter((a) => ctx.actorMap[a.id]?.type === 'support').map((a) => ctx.actorMap[a.id].key);
-    step('馬車→たたかい（総入れ替え）', () => ken.send({ t: 'battle', actor: me, cmd: { type: 'swap', all: [K, ...seats.slice(1)] } }), 'party');
+    step('馬車→戦い（総入れ替え）', () => ken.send({ t: 'battle', actor: me, cmd: { type: 'swap', all: [K, ...seats.slice(1)] } }), 'party');
     for (const a of ctx.battle.allies) if (a.controller === ken.s.id) ken.send({ t: 'battle', actor: a.id, auto: true });
     for (const e of ctx.battle.enemies) { e.hp = 0; e.alive = false; ctx.battle.killed.push(e.species); }
     ctx.battle.checkEnd();

@@ -125,7 +125,7 @@ test('G12: 使う 品は 全部 戦いで 動く（1回・MPなし）。顔の �
 });
 
 // ───────────── もしもボックス ─────────────
-test('G12: もしもボックスは 晴れ・雨・かみなりの 3つが ならび、えらんだ 天気に かわる。1つ 使うと 3つとも 使った', () => {
+test('G12: もしもボックスは 晴れ・雨・雷の 3つが 並び、選んだ 天気に 変わる。1つ 使うと 3つとも 使った', () => {
   assert.equal(ITEMS.r88_dr_moshimo.grade, 'den');
   for (const [i, kind] of ['sun', 'rain', 'thunder'].entries()) {
     const c = hero('warrior');
@@ -183,7 +183,7 @@ test('G12: 変身ペンは 4人で 1本ずつ つけると みんなの 攻撃�
   assert.ok(setTitles(c).some((t) => t.title === 'タリスマンの守り手'));
 });
 
-test('G12: 聖はい … タリスマン 3つを 持って 水晶の台へ（タリスマンは のこる。持って いる 間は もう もらえない）', async () => {
+test('G12: 聖はい … タリスマン 3つを 持って 水晶の台へ（タリスマンは 残る。持って いる 間は もう もらえない）', async () => {
   const m = MAPS[GRAIL_ALTAR.map];
   const n = m.npcs.find((x) => x.id === 'r88_grail_altar');
   assert.ok(n && n.x === GRAIL_ALTAR.x && n.y === GRAIL_ALTAR.y);
@@ -203,7 +203,7 @@ test('G12: 聖はい … タリスマン 3つを 持って 水晶の台へ（タ
   const d = world.data.characters[bot.char.id];
   const spots = [[0, 1, 'up'], [1, 0, 'left'], [-1, 0, 'right'], [0, -1, 'down']];
   const s = spots.find(([dx, dy]) => !isBlocked(m, n.x + dx, n.y + dy, () => true));
-  assert.ok(s, '台の まわりに 立てる');
+  assert.ok(s, '台の 周りに 立てる');
   world.placeSession(bot.s, GRAIL_ALTAR.map, n.x + s[0] + 0.5, n.y + s[1] + 0.5, s[2], true);
   addItem(d, TALISMANS[0], 1);
   addItem(d, TALISMANS[1], 1);
@@ -215,7 +215,7 @@ test('G12: 聖はい … タリスマン 3つを 持って 水晶の台へ（タ
   assert.equal(itemCount(d, TALISMANS[0]), 1, 'タリスマンは のこる');
   assert.equal(d.equip.acc, TALISMANS[2]);
   await bot.talk('r88_grail_altar');
-  assert.equal(itemCount(d, HOLY_GRAIL), 1, '持って いる 間は ふえない');
+  assert.equal(itemCount(d, HOLY_GRAIL), 1, '持って いる 間は 増えない');
   const text = bot.msgs.filter((x) => x.t === 'script').flatMap((x) => x.steps).filter((st) => st[0] === 'say').map((st) => st[2]).join('\n');
   assert.ok(text.includes('2/3') && text.includes('聖はいを手に入れた'), text);
 });
@@ -247,7 +247,7 @@ test('G12: とびら 2まいと ライバル（5人ずつ・弱い 順・最後�
       const last = rv === list[list.length - 1];
       assert.equal(rivalTier(rv.lv), last ? 100 : den ? 80 : 60, `${rv.id}: Lv${rv.lv}`);
       assert.ok(rv.tune?.hp > 0 && rv.sig?.charge && rv.sig?.cast, rv.id);
-      assert.ok(rv.words.length <= 40, `${rv.id}: ひとことは みじかく`);
+      assert.ok(rv.words.length <= 40, `${rv.id}: 一言は 短く`);
       assert.ok(FIXED_ENCOUNTERS[rivalEnc(rv.id)], rv.id);
       assert.ok(ABILITIES[`r88r_${rv.id}`], rv.id);
       for (const id of rv.reward) assert.equal(ITEMS[id].work, rv.work, id);
@@ -260,7 +260,7 @@ test('G12: とびら 2まいと ライバル（5人ずつ・弱い 順・最後�
 });
 
 // ───────────── ガチャ・試練の ごほうび ─────────────
-test('G12: ガチャガチャ（2作品が ならぶ。ライバル・伝説・生まれ変わり・試練の ごほうび・聖はいは 出ない）', () => {
+test('G12: ガチャガチャ（2作品が 並ぶ。ライバル・伝説・生まれ変わり・試練の ごほうび・聖はいは 出ない）', () => {
   assert.ok(gachaWorks().includes('doraemon') && gachaWorks().includes('sailormoon'));
   const pd = gachaPool('doraemon'), ps = gachaPool('sailormoon');
   assert.equal(pd.all.length, 24);
@@ -304,5 +304,5 @@ test('G12: セーブと 引っ越しコード（ライバル・品・きたえ�
   assert.equal(itemCount(back, 'r88_dr_moshimo'), 1);
   assert.equal(back.equip.weapon, 'r88_sm_stick3');
   assert.equal(grailState(back), 'have');
-  assert.ok(splitCode(code).length <= 1, 'ふつうの セーブは 1通');
+  assert.ok(splitCode(code).length <= 1, '普通の セーブは 1通');
 });

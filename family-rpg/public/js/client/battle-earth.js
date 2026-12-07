@@ -20,7 +20,7 @@ export const EARTH_SFX = {
   n1_combo: 'blast', n1c_claw: 'hit',
 };
 // alone … 第5章 Step 9 の ソリトゥスの「ひとりにする」（もどすのは「よびかける」。client/battle-final.js）
-export const TRAP_LABEL = { rift: '地割れの中', swallow: 'のみこまれた', alone: 'ひとりぼっち' };
+export const TRAP_LABEL = { rift: '地割れの中', swallow: '飲み込まれた', alone: 'ひとりぼっち' };
 
 // ───────────── 地われ・のみこまれ の しるし ─────────────
 const CSS = `
@@ -68,17 +68,17 @@ export function earthReachItem(scene, a) {
   const list = trappedOthers(scene, a);
   if (!list.length) return null;
   ensureCss();
-  return { html: '<span class="reach-cmd">手をのばす</span>', value: 'reach', cls: 'k-reach' };
+  return { html: '<span class="reach-cmd">手を伸ばす</span>', value: 'reach', cls: 'k-reach' };
 }
 // 1人なら すぐ・2人いじょう なら えらぶ
 export function earthReachPick(scene, a) {
   const list = trappedOthers(scene, a);
   if (!list.length) return scene.openCommand();
   if (list.length === 1) return scene.send({ type: 'reach', target: list[0].id });
-  scene.showMenu(list.map((x) => ({ label: `${x.name}（${TRAP_LABEL[x.trap] || ''}）`, value: x.id })), (it) => scene.send({ type: 'reach', target: it.value }), () => scene.openCommand(), 'だれに手をのばす？');
+  scene.showMenu(list.map((x) => ({ label: `${x.name}（${TRAP_LABEL[x.trap] || ''}）`, value: x.id })), (it) => scene.send({ type: 'reach', target: it.value }), () => scene.openCommand(), 'だれに手を伸ばす？');
   scene.targeting = { side: 'ally', done: (id) => scene.send({ type: 'reach', target: id }), dead: false };
 }
-export const REACH_INFO = '地割れに落ちた仲間・のみこまれた仲間に手をのばして、すぐに助け出す。\n落ちている間は、動けず、回復も受けられない。';
+export const REACH_INFO = '地割れに落ちた仲間・飲み込まれた仲間に手を伸ばして、すぐに助け出す。\n落ちている間は、動けず、回復も受けられない。';
 
 // ───────────── たたかいの え（client/battle-ch5.js の towerDraw から）─────────────
 export function earthDraw(scene, x, m, c, px, py, w, h, base) {
@@ -128,20 +128,20 @@ export function earthDraw(scene, x, m, c, px, py, w, h, base) {
 export function earthPresent(scene, ev, fx, anim, actor) {
   const g = scene.game;
   const nameOf = (id) => scene.c.get(id)?.name || '';
-  if (ev.n1Clones) scene.banner('！ノクトの影があらわれた！2体そろうと合体技がくる', 'danger');
+  if (ev.n1Clones) scene.banner('！ノクトの影が現れた！2体そろうと合体技がくる', 'danger');
   if (fx.type === 'telegraph' && actor?.species === NOCTO1) {
     g.audio.sfx('warn');
-    scene.banner('！合体技のかまえ！影をたおすか、身を守れ！', 'danger');
+    scene.banner('！合体技の構え！影を倒すか、身を守れ！', 'danger');
   }
   if (ev.n1Break) {
     g.audio.sfx('crit');
-    scene.banner('合体技のかまえを、くずした！', 'combo');
+    scene.banner('合体技の構えを、くずした！', 'combo');
   }
   if (ev.n1Torn) scene.banner('合体技の手が、ひきはなされた…！', 'danger');
   if (ev.n1Trap && ev.n1Trap.kind !== 'alone') {
     g.audio.sfx('warn');
     if (ev.n1Trap.kind !== 'swallow') scene.shake(420, 4);
-    scene.banner(`！${nameOf(ev.n1Trap.who)}が${ev.n1Trap.kind === 'swallow' ? 'のみこまれた' : '地割れに落ちた'}！「手をのばす」で助けよう`, 'danger');
+    scene.banner(`！${nameOf(ev.n1Trap.who)}が${ev.n1Trap.kind === 'swallow' ? '飲み込まれた' : '地割れに落ちた'}！「手を伸ばす」で助けよう`, 'danger');
   }
   if (fx.type === 'n1Reach' || (ev.n1Free?.by && !ev.slCall)) {
     const who = ev.n1Free?.who || fx.targets?.[0];
@@ -153,7 +153,7 @@ export function earthPresent(scene, ev, fx, anim, actor) {
     g.audio.sfx('warn');
     scene.banner(ev.pbAnger.lv >= 2 ? `！${nameOf(ev.pbAnger.id)}がとてもおこっている！` : `！${nameOf(ev.pbAnger.id)}がおこった！`, 'danger');
   }
-  if (fx.type === 'sgGuard') scene.banner('！まもり兵が、仲間の前に立った', 'danger');
+  if (fx.type === 'sgGuard') scene.banner('！守り兵が、仲間の前に立った', 'danger');
   if (ev.n1Stop) {
     g.audio.sfx('sparkle');
     scene.banner(ev.n1Stop.letter ? 'ノクトが、手を止めた…' : 'ノクトは、戦いをやめた！', 'combo');

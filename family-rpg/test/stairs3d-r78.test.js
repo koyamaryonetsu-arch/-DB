@@ -21,7 +21,7 @@ const blockHOf = (idAt) => (x, y) => {
   return s && !s.gate ? s.h : null;
 };
 
-test('第82回: ▲▼ の 目印は 出さない（階段・くさり・縄ばしご）。立体の 形は のこす', () => {
+test('第82回: ▲▼ の 目印は 出さない（階段・くさり・縄ばしご）。立体の 形は 残す', () => {
   // きまりの 表: 行き来する 所だけ 立体の 形。目じるし・足もとの 光の 項目は ない
   assert.equal(TOUCH_LOOK.move.solid, true);
   for (const k of ['chest', 'door', 'gimmick']) assert.equal(TOUCH_LOOK[k].solid, false, k);
@@ -40,7 +40,7 @@ test('第82回: ▲▼ の 目印は 出さない（階段・くさり・縄ば�
   assert.equal(typeof mark3d.chainCanvas3d, 'function');
 });
 
-test('手前の かべを ひくく: どの 階段も 手前の かべに かくれない（カメラは 南から 55度）', () => {
+test('手前の かべを 低く: どの 階段も 手前の かべに かくれない（カメラは 南から 55度）', () => {
   let cut = 0, stairs = 0;
   for (const m of Object.values(MAPS)) {
     for (const flags of ['none', 'all']) {
@@ -65,7 +65,7 @@ test('手前の かべを ひくく: どの 階段も 手前の かべに かく
   assert.ok(stairs > 600 && cut > 100, `${stairs} ${cut}`);
 });
 
-test('手前の かべを ひくく: すぐ 手前は ひくい ふち・2つ 手前は こしの 高さ。ゆかの 先は 切らない', () => {
+test('手前の かべを 低く: すぐ 手前は 低い ふち・2つ 手前は こしの 高さ。ゆかの 先は 切らない', () => {
   // 星の塔 2階: 下り 階段（13,20）の 手前（13,21）は 洞窟の かべ
   const m = MAPS.star_tower_2f;
   const idAt = idAtOf(m, 'none');
@@ -87,7 +87,7 @@ test('手前の かべを ひくく: すぐ 手前は ひくい ふち・2つ �
   assert.deepEqual([c3.get(2 * 3 + 1), c3.get(3 * 3 + 1)], CUT_H);
 });
 
-test('かくれて いるか（手前の かべを ひくく した 後を しらべる ため）', () => {
+test('かくれて いるか（手前の かべを 低く した 後を 調べる ため）', () => {
   assert.equal(hiddenBehind(() => 0), false);
   assert.equal(hiddenBehind((k) => (k === 1 ? 1.6 : 0)), true); // すぐ 手前に 洞窟の かべ
   assert.equal(hiddenBehind((k) => (k === 1 ? CUT_H[0] : k === 2 ? CUT_H[1] : 0)), false);

@@ -28,22 +28,22 @@ const MEM = { src: 'memory' };
 // ───── 星読みの里の 店（ランク8の 上の ほう・★1）─────
 const SHOP = {
   // 武器
-  hoshi_sword: { ...W('sword', 0), name: '星読みの剣', price: 9400, desc: '星読みの里で打たれた剣。刀身に、小さな星座がきざまれている。' },
+  hoshi_sword: { ...W('sword', 0), name: '星読みの剣', price: 9400, desc: '星読みの里で打たれた剣。刀身に、小さな星座が刻まれている。' },
   ryusei_axe: { ...W('axe', 0), name: '流星のオノ', bonus: { agi: -3 }, price: 9900, desc: '流れ星のように、ふり下ろすと光のすじを引く大きなオノ。' },
   stardust_dagger: { ...W('dagger', 0), name: '星くずの短剣', bonus: { agi: 8 }, price: 7000, desc: '星くずをまぜてきたえた、軽い短剣。' },
-  polaris_spear: { ...W('spear', 0), name: '北極星のやり', bonus: { agi: 2 }, price: 8700, desc: '旅人の目印の北極星のように、まっすぐのびるやり。' },
-  starlight_claw: { ...W('claw', 0), name: '星明かりのツメ', bonus: { agi: 4 }, price: 8500, desc: '星明かりをうけて、青白く光るツメ。' },
+  polaris_spear: { ...W('spear', 0), name: '北極星のやり', bonus: { agi: 2 }, price: 8700, desc: '旅人の目印の北極星のように、真っ直ぐのびるやり。' },
+  starlight_claw: { ...W('claw', 0), name: '星明かりのツメ', bonus: { agi: 4 }, price: 8500, desc: '星明かりを受けて、青白く光るツメ。' },
   seiza_whip: { ...W('whip', 0), name: '星座のムチ', price: 8400, desc: '星と星をつなぐ線のような、長い銀のムチ。' },
   hoshi_staff: { ...W('staff', 0), name: '星読みのつえ', bonus: { mag: 35, heal: 20 }, price: 8400, desc: '星読みの人たちが使うつえ。先に小さな星がゆれている。' },
   yozora_fan: { ...W('fan', 0), name: '夜空のおうぎ', bonus: { agi: 12 }, price: 7700, desc: '夜空の色にそめたおうぎ。あおぐと、星がまう。' },
   comet_boomerang: { ...W('boomerang', 0), name: 'ほうき星のブーメラン', price: 8400, desc: 'ほうき星のように、光のすじを引いて飛ぶブーメラン。敵全体に当たる。' },
-  tsukiyo_bat: { ...W('bat', 0), name: '月夜のバット', bonus: { agi: 2 }, price: 8400, desc: '月の光でみがいたバット。夜の空き地で、よくひびく。' },
+  tsukiyo_bat: { ...W('bat', 0), name: '月夜のバット', bonus: { agi: 2 }, price: 8400, desc: '月の光で磨いたバット。夜の空き地で、よくひびく。' },
   // 防具
   hoshi_mail: { ...A('heavy', 0), name: '星読みのよろい', bonus: { agi: -2 }, price: 9900, desc: '星図の模様がうかぶ、こい青のよろい。' },
   hoshizukiyo_mantle: { ...A('cloth', 0), name: '星月夜のマント', bonus: { agi: 4 }, price: 8100, desc: '星と月の夜空をうつしたマント。だれでも装備できる。' },
   hoshi_robe: { ...A('robe', 0), name: '星読みのローブ', bonus: { mag: 12, heal: 10 }, price: 8100, desc: '星読みの人たちが着るローブ。魔力が上がる。' },
   yokaze_gi: { ...A('gi', 0), name: '夜風の道着', bonus: { agi: 12 }, price: 8100, desc: '夜風のように軽い道着。とても動きやすい。' },
-  star_shield: { ...S(0), name: '星のたて', price: 7400, desc: '星の形のかざりがついた、まるいたて。' },
+  star_shield: { ...S(0), name: '星のたて', price: 7400, desc: '星の形のかざりがついた、丸いたて。' },
   star_helm: { ...H(0, true), name: '星のかぶと', price: 6000, desc: '星のかざりのついたかぶと。戦士などが装備できる。' },
   hoshi_hood: { ...H(0), name: '星読みのずきん', bonus: { mag: 3 }, price: 3800, desc: '星読みの人たちがかぶるずきん。だれでも装備できる。' },
   // 道具
@@ -56,7 +56,7 @@ const SHOP = {
 
 // ───── 素材（里の まわり・思い出の 迷宮の 魔物が 落とす。れん金で 使う）─────
 const MATS = {
-  star_sand: { name: '星の砂', type: 'mat', price: 0, sell: 40, desc: '星読みの里のまわりでとれる、きらきら光る砂。' },
+  star_sand: { name: '星の砂', type: 'mat', price: 0, sell: 40, desc: '星読みの里の周りでとれる、きらきら光る砂。' },
   shade_drop: { name: '影のしずく', type: 'mat', price: 0, sell: 45, desc: '影の魔物からとれる、黒くすきとおったしずく。' },
 };
 
@@ -71,7 +71,7 @@ const MEM_GEAR = {
   mem_starmap_robe: { ...A('robe', 3), ...MEM, name: '星図のローブ', bonus: { mag: 14, heal: 12 }, resist: { confuse: 0.6 }, desc: '星読みの星図をししゅうしたローブ。魔力と回復の力が上がり、混乱しにくい。' },
   mem_venus_staff: { ...W('staff', 3), ...MEM, name: '明けの明星のつえ', bonus: { mag: 38, heal: 14 }, mpRegen: 1, desc: '夜明け前に一番光る星をかたどったつえ。行動するたびに、MPが少し回復する。' },
   // 4階（紫）
-  mem_shadowsew_dagger: { ...W('dagger', 3), ...MEM, name: '影ぬいの短剣', bonus: { agi: 8 }, onHit: { status: 'paralyze', chance: 0.12 }, desc: '影をぬいとめるという短剣。たたくと、ときどき敵が動けなくなる。' },
+  mem_shadowsew_dagger: { ...W('dagger', 3), ...MEM, name: '影ぬいの短剣', bonus: { agi: 8 }, onHit: { status: 'paralyze', chance: 0.12 }, desc: '影をぬいとめるという短剣。たたくと、時々敵が動けなくなる。' },
   mem_lamp_shield: { ...S(3), ...MEM, name: 'ともしびのたて', bonus: { hp: 20 }, resist: { dark: 0.8 }, desc: '小さなともしびがともる、あったかいたて。HPが上がり、闇に強い。' },
   // 5階（オレンジ）
   mem_twilight_spear: { ...W('spear', 4), ...MEM, name: 'たそがれのやり', bonus: { agi: 6 }, resist: { light: 0.85, dark: 0.85 }, desc: '昼と夜のさかいめの色をしたやり。光と闇に少し強い。' },
@@ -86,7 +86,7 @@ const BOSS = {
   // かならず 落とす（1人 1つの アクセサリー。loot.js の drops.boss）。ボス級「影の王」の 配合の 素材（data/monsters-boss.js）
   shade_pendant: {
     name: '影星のペンダント', type: 'acc', rank: 8, unique: true, bonus: { mag: 10, agi: 6, hp: 30 }, resist: { dark: 0.6, confuse: 0.6 }, price: 0, sell: 2000,
-    desc: 'ノクトの影がのこした、黒い星のペンダント。魔力と素早さとHPが上がり、闇と混乱に強い。',
+    desc: 'ノクトの影が残した、黒い星のペンダント。魔力と素早さとHPが上がり、闇と混乱に強い。',
   },
   // ちなんだ 品（第32回の ボスの 品: 店の いちばん よい 品と おなじ 強さ ＋ とくせい 1つ）
   shade_cloak: { ...A('cloth', 2), src: 'boss', boss: 'nocto_shadow', name: '影のマント', bonus: { agi: 6 }, resist: { dark: 0.7 }, desc: 'ノクトの影をおりこんだような、黒いマント。だれでも装備でき、闇に強い。' },

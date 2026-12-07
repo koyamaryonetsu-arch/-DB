@@ -165,7 +165,7 @@ export function arrangeWagon(world, s, msg) {
   const party = Array.isArray(msg.party) ? msg.party.map(String).filter((k) => !gone(k)) : null;
   const wagon = Array.isArray(msg.wagon) ? msg.wagon.map(String).filter((k) => !gone(k)) : null;
   if (!party || !wagon) return fail('ならべかたがおかしいみたい');
-  if (party.filter((k) => k === 'self').length !== 1 || wagon.includes('self')) return fail('自分はかならず1〜4番目に入るよ');
+  if (party.filter((k) => k === 'self').length !== 1 || wagon.includes('self')) return fail('自分は必ず1〜4番目に入るよ');
   if (party.length > 1 + COMPANION_SLOTS) return fail(`戦う仲間は自分をふくめて${1 + COMPANION_SLOTS}人まで`);
   if (wagon.length > WAGON_SLOTS) return fail(`馬車には${WAGON_SLOTS}人まで乗れます`);
   const keys = [...party.filter((k) => k !== 'self'), ...wagon];
@@ -211,7 +211,7 @@ export function wagonTavernAction(world, s, msg) {
     }
     case 'wagonWait': {
       const r = wagonWait(world, s, key);
-      return { ...r, text: r.ok ? `${r.name}は馬車をおりて、酒場で待っている。${stowText(r.stowed)}` : '' };
+      return { ...r, text: r.ok ? `${r.name}は馬車を降りて、酒場で待っている。${stowText(r.stowed)}` : '' };
     }
     case 'arrange':
       return arrangeWagon(world, s, msg);

@@ -79,7 +79,7 @@ const runTo = (b, ms = 60000) => {
 };
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（plan-ch8.md の 9-2）: きまった 戦い 6つ・t8r_wing・t8r_last・C8R_TREASURE・GUESTS（karim8r・minamo8）', () => {
+test('名前の 約束（plan-ch8.md の 9-2）: 決まった 戦い 6つ・t8r_wing・t8r_last・C8R_TREASURE・GUESTS（karim8r・minamo8）', () => {
   const ids = [C8_GATE1, C8_GATE2, C8_GATEKEEPER, C8_TRIAL_GUARD, C8_TRIAL_DUEL, C8_SOLITUS];
   assert.deepEqual(Object.keys(FIXED_C8R), ids);
   for (const id of ids) {
@@ -172,10 +172,10 @@ test('門番 第1形態: 6回 動くと 去る（勝ち）・HP 6わりで 去�
   assert.equal(b.queue[0].id, g2.id, 'すぐ 去る');
   runTo(b, 20000);
   assert.equal(b.result.outcome, 'win');
-  assert.ok(g2.hp > 0, 'のこりの HP は そのまま 見せる');
+  assert.ok(g2.hp > 0, '残りの HP は そのまま 見せる');
 });
 
-test('門番 第2形態: 見下しの かまえ（受け流す）・ちがう 仲間 3人の つながる攻撃・合体技で くずれる・HP 半分で 去る', () => {
+test('門番 第2形態: 見下しの 構え（受け流す）・ちがう 仲間 3人の つながる攻撃・合体技で くずれる・HP 半分で 去る', () => {
   const b = battle('gate2');
   const g = b.enemies[0];
   const [a, c, d] = b.allies;
@@ -208,7 +208,7 @@ test('門番 第2形態: 見下しの かまえ（受け流す）・ちがう �
 });
 
 // ───────────── 門番の 本当の 戦い ─────────────
-test('時の門番フリーゾン: 大玉を ためて いる 間に かまえを くずすと 消える・くずさないと みんなに 大技・最終形態（リオンの 言葉）', () => {
+test('時の門番フリーゾン: 大玉を ためて いる 間に 構えを くずすと 消える・くずさないと みんなに 大技・最終形態（リオンの 言葉）', () => {
   const b = battle('gate');
   const g = b.enemies[0];
   const gc = gateConf(g);
@@ -272,15 +272,15 @@ test('かけつけ: 戦いに 入りきらない 勇者が、ボスが 2回 動�
 });
 
 // ───────────── 心の ためし ─────────────
-test('守り抜く: ともしび（動かない 味方）・やみの風は たおせない・夜明けで 勝ち・ともしびが 消えると 負け・一人なら 小おには 1ぴき', () => {
+test('守り抜く: ともしび（動かない 味方）・闇の風は 倒せない・夜明けで 勝ち・ともしびが 消えると 負け・一人なら 小おには 1ぴき', () => {
   let b = battle('guard');
   const t = torchOf(b);
   const w = windOf(b);
   assert.ok(t?.c8torch && t.side === 'ally' && t.alive && pub(t).mon === 'c8_torch');
   assert.equal(puffsAlive(b).length, 2);
   const ev = hit(b, b.allies[0], w, 5000);
-  assert.equal(w.hp, w.maxHp, 'たおせない');
-  assert.ok(ev.postLines.join().includes('たおせない'));
+  assert.equal(w.hp, w.maxHp, '倒せない');
+  assert.ok(ev.postLines.join().includes('倒せない'));
   // 大風（身を 守る 人が いると 半分）
   for (let i = 0; i < 2; i++) turn(b, w);
   turn(b, w);
@@ -314,13 +314,13 @@ test('守り抜く: ともしび（動かない 味方）・やみの風は た�
 });
 const windConf = (m) => ({ ...MONSTERS[m.species].c8r, gust: { every: 3, k: 0.45, ...(MONSTERS[m.species].c8r.gust || {}) }, torch: { hp: 3200, def: 160, ...(MONSTERS[m.species].c8r.torch || {}) } });
 
-test('一騎打ち: リオン（いなければ ここで 作る）と 見下す影・人の 家族が リオンを 動かす・ほかは 応援（攻撃は 応援〈力〉に）・勇気の一撃・リオンが たおれると 負け', () => {
+test('一騎打ち: リオン（いなければ ここで 作る）と 見下す影・人の 家族が リオンを 動かす・ほかは 応援（攻撃は 応援〈力〉に）・勇気の一撃・リオンが 倒れると 負け', () => {
   const party = ch8Party('duel', 90);
   const allies = party.map((c, i) => ({ char: c, kind: i ? 'support' : 'player', controller: i ? null : 'p1', auto: false }));
   const b = new Battle({ rng: makeRng(5), boss: true, canFlee: false, allies, enemies: [C8_SHADOW] });
   const r = rionOf(b);
   assert.ok(r && r.name === 'リオン' && r.kind === 'guest' && r.c8rion);
-  assert.equal(r.controller, 'p1', 'さいしょの 人が リオンを 動かす');
+  assert.equal(r.controller, 'p1', '最初の 人が リオンを 動かす');
   const fam = b.allies.filter((x) => x !== r);
   for (const x of fam) {
     assert.ok(x.c8cheer && pub(x).abilities.includes(CHEERS[0]));
@@ -361,7 +361,7 @@ test('一騎打ち: リオン（いなければ ここで 作る）と 見下す
 });
 
 // ───────────── ソリトゥス ─────────────
-test('ソリトゥス ①: くらい心を まとう・ゆらいだら「よびかける」で はがれる・持ち主が 1回 手を かす・よびかけないと かたまる', () => {
+test('ソリトゥス ①: くらい心を まとう・ゆらいだら「よびかける」で はがれる・持ち主が 1回 手を かす・呼びかけないと 固まる', () => {
   const b = battle('sol1');
   const s = solOf(b);
   const a = b.allies[0];
@@ -412,7 +412,7 @@ test('ソリトゥス ①: くらい心を まとう・ゆらいだら「よび�
   assert.deepEqual(s.c8s.peeled, HEARTS);
 });
 
-test('ソリトゥス ②③: 一人に する・よびかけで ③へ・段の 間で 記録（しるし c8s_p2・c8s_p3）・その 段から やり直す・千年の約束で しめくくる', () => {
+test('ソリトゥス ②③: 一人に する・呼びかけで ③へ・段の 間で 記録（しるし c8s_p2・c8s_p3）・その 段から やり直す・千年の約束で しめくくる', () => {
   const marked = [];
   let b = battle('sol1', { hooks: { markFlag: (f) => marked.push(f) } });
   let s = solOf(b);
@@ -425,7 +425,7 @@ test('ソリトゥス ②③: 一人に する・よびかけで ③へ・段の
   assert.equal(s.c8s.stage, 2);
   assert.deepEqual(marked, ['c8s_p2']);
   assert.equal(s.maxHp, MONSTERS[C8_SOLITUS].c8r.stages[1]);
-  assert.ok(b.allies.every((x) => x.alive && x.hp === x.maxHp), '段が かわると 回復');
+  assert.ok(b.allies.every((x) => x.alive && x.hp === x.maxHp), '段が 変わると 回復');
   // ひとりに する（ひとりの 人が いる 間は かたい）
   turn(b, s);
   turn(b, s);
@@ -481,7 +481,7 @@ test('強さ: 知っている 人は 勝つ・完全オートは 勝てない（
   // 心の ためしは ひとりでも とける（魔法使い・勇者）
   for (const [boss, solo] of [['guard', 'daikenja'], ['duel', 'daikenja'], ['guard', 'hero'], ['duel', 'hero']]) {
     const res = [1, 2, 3].map((seed) => ch8rRun(boss, 90, true, 8080 + seed * 7919, { solo }));
-    assert.ok(res.filter((r) => r.outcome === 'win').length >= 2, `${boss}: ${solo} ひとり`);
+    assert.ok(res.filter((r) => r.outcome === 'win').length >= 2, `${boss}: ${solo} 一人`);
   }
   for (const boss of ['gate', 'sol1', 'guard']) for (const id of Object.values(CH8_KIT[boss]).flat()) assert.ok(!id || ITEMS[id], id);
 });
@@ -514,7 +514,7 @@ test('品: 時のはざまの 宝箱（階ごとに ★5 装備 1つ ＋ 素材�
   assert.ok(sum('c8s_promise_crest') > sum('c8g_gate_charm') && sum('c8g_gate_charm') > sum('c8w_king_charm'));
   assert.ok(sum('c8s_promise_crest') <= sum('c8w_king_charm') * 1.1);
   const topOld = (cat) => Math.max(...Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === cat && !it.base && !id.includes('+') && !ITEMS_C8R[id] && it.rank === 10).map(([, it]) => it.atk));
-  for (const id of Object.keys(ITEMS_C8R).filter((x) => ITEMS[x].type === 'weapon')) assert.ok(ITEMS[id].atk <= topOld(ITEMS[id].cat) * 1.1, `${id}: 大きく こえない`);
+  for (const id of Object.keys(ITEMS_C8R).filter((x) => ITEMS[x].type === 'weapon')) assert.ok(ITEMS[id].atk <= topOld(ITEMS[id].cat) * 1.1, `${id}: 大きく 越えない`);
   for (const id of Object.keys(ITEMS_C8R)) assert.ok(ITEM_KANA[id] === C8R_ITEM_KANA[id] && /^[ぁ-んー]+$/.test(C8R_ITEM_KANA[id]), id);
   const names = new Map();
   for (const it of Object.values(ITEMS)) names.set(it.name, (names.get(it.name) || 0) + 1);
@@ -583,7 +583,7 @@ test('背景・エフェクト: 6つの 背景・技の anim は 全部 ある�
   anims.push('c8r_help_guard', 'c8r_help_power', 'c8r_help_heal', 'c8r_help_mp', 'c8r_help_hit');
   for (const a of anims) {
     assert.equal(playC8rFx(fx, a, [{ x: 100, y: 60 }, { x: 140, y: 70 }], null, {}), true, a);
-    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から とどく`);
+    assert.equal(playC8cFx(fx, a, [{ x: 100, y: 60 }], null, {}), true, `${a}: battlefx-c8c.js から 届く`);
   }
   assert.equal(playC8rFx(fx, 'slash_fast', [{ x: 1, y: 1 }], null), false);
   for (const a of [...C8R_SCREEN_ANIMS, ...Object.keys(C8R_ALLY_FX), ...Object.keys(C8R_SFX)]) assert.ok(anims.includes(a), a);
@@ -601,7 +601,7 @@ test('背景・エフェクト: 6つの 背景・技の anim は 全部 ある�
   }
 });
 
-test('がめん: しるし・バナー・コマンド（よびかける・千年の約束・応援）', () => {
+test('がめん: しるし・バナー・コマンド（呼びかける・千年の約束・応援）', () => {
   for (const id of C8R_OWN_TELE) assert.ok(C8C_OWN_TELE.includes(id) && CH6_OWN_TELE.has(id), id);
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });

@@ -34,7 +34,7 @@ const look = (bot, slot, id, who = 'self') => {
 };
 const statKey = (c) => JSON.stringify(computeStats(c));
 
-test('見た目装備: 袋の 物を えらぶと 見た目だけ かわる（強さ・本当の 装備は そのまま）', async () => {
+test('見た目装備: 袋の 物を 選ぶと 見た目だけ 変わる（強さ・本当の 装備は そのまま）', async () => {
   const { bot, c } = await hero('warrior');
   c.equip.weapon = 'iron_sword';
   addItem(c, 'oak_staff', 1);
@@ -44,16 +44,16 @@ test('見た目装備: 袋の 物を えらぶと 見た目だけ かわる（�
   assert.equal(r.ok, true, r.text);
   assert.deepEqual(c.lookEquip, { weapon: 'oak_staff' });
   assert.equal(c.equip.weapon, 'iron_sword', '本当の 装備は そのまま');
-  assert.equal(statKey(c), before, '強さは かわらない');
+  assert.equal(statKey(c), before, '強さは 変わらない');
   assert.equal(itemCount(c, 'oak_staff'), 1, '袋の 物は へらない');
   assert.equal(shownEquip(c).weapon, 'oak_staff');
-  assert.equal(equipLook(c).split(',')[0], 'oak_staff', 'ほかの 人に おくる 見た目');
+  assert.equal(equipLook(c).split(',')[0], 'oak_staff', 'ほかの 人に 送る 見た目');
   // 自分の 画面にも とどく（self）
   assert.equal(bot.char.lookEquip?.weapon, 'oak_staff');
   // 今の装備と同じ に もどす
   const r2 = look(bot, 'weapon', null);
   assert.equal(r2.ok, true);
-  assert.equal(c.lookEquip, undefined, 'からっぽに なったら 消す');
+  assert.equal(c.lookEquip, undefined, '空っぽに なったら 消す');
   assert.equal(shownEquip(c).weapon, 'iron_sword');
 });
 
@@ -77,7 +77,7 @@ test('見た目装備: 装備なし（武器・よろい・頭）と、全部 �
   assert.equal(shownEquipKey(c), 'iron_sword,iron_armor,,leather_hat');
 });
 
-test('見た目装備: 持っていない物・部位が ちがう物・知らない 部位・モンスターは ことわる', async () => {
+test('見た目装備: 持っていない物・部位が ちがう物・知らない 部位・モンスターは 断る', async () => {
   const { world, bot, s, c } = await hero('warrior');
   c.equip.weapon = 'iron_sword';
   // 持っていない
@@ -99,7 +99,7 @@ test('見た目装備: 持っていない物・部位が ちがう物・知ら�
   assert.equal(look(bot, 'all', 'oak_staff').ok, false);
   // 知らない 人
   assert.equal(look(bot, 'weapon', LOOK_NONE, 'nobody').ok, false);
-  assert.equal(c.lookEquip, undefined, '何も かわらない');
+  assert.equal(c.lookEquip, undefined, '何も 変わらない');
   // モンスターの 仲間は 見た目装備が ない
   const m = addMonsterCompanion(world, s, 'pururin', 5);
   assert.ok(m.ok);
@@ -141,13 +141,13 @@ test('見た目装備: 持っている物 = 袋・自分と 仲間が 装備し�
   assert.equal(world.followerLooks(s).find((f) => f.name === mina.name).eq.split(',')[0], 'iron_sword');
 });
 
-test('見た目装備: えらんだ 物を 売った・捨てた あとも 見た目は のこる', async () => {
+test('見た目装備: 選んだ 物を 売った・捨てた あとも 見た目は 残る', async () => {
   const { bot, c } = await hero('warrior');
   addItem(c, 'iron_helm', 1);
   assert.equal(look(bot, 'head', 'iron_helm').ok, true);
   removeItem(c, 'iron_helm', 1);
   assert.equal(itemCount(c, 'iron_helm'), 0);
-  assert.equal(shownEquip(c).head, 'iron_helm', 'おぼえた 見た目は そのまま');
+  assert.equal(shownEquip(c).head, 'iron_helm', '覚えた 見た目は そのまま');
   // ただし もう一度 えらぶ ことは できない（持っていないので）
   look(bot, 'head', null);
   assert.equal(look(bot, 'head', 'iron_helm').ok, false);
@@ -197,7 +197,7 @@ function openGrass(map) {
   return null;
 }
 
-test('見た目装備: セーブ・読み込み・引っ越しコードで のこる。こわれた 形は なおす', async () => {
+test('見た目装備: セーブ・読み込み・引っ越しコードで 残る。こわれた 形は なおす', async () => {
   const { world, bot, c } = await hero('warrior');
   addItem(c, 'oak_staff', 1);
   look(bot, 'weapon', 'oak_staff');
@@ -228,7 +228,7 @@ test('見た目装備: セーブ・読み込み・引っ越しコードで の�
   assert.deepEqual(up.data.characters.a.lookEquip, { head: LOOK_NONE });
 });
 
-test('見た目装備: 家族サーバーと サイトの データ合わせ（あとで遊んだほう）', async () => {
+test('見た目装備: 家族サーバーと サイトの データ合わせ（後で遊んだほう）', async () => {
   const { c } = await hero('warrior');
   const base = JSON.parse(JSON.stringify(c));
   base.lastPlayed = 1000;

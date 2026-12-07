@@ -9,7 +9,7 @@
 import { skillStdPower, skillStdMp } from './skill-sort.js';
 import { ABILITIES } from './data/abilities.js';
 
-export const MENU_VIEWS = { full: 'くわしい', simple: 'かんたん' };
+export const MENU_VIEWS = { full: '詳しい', simple: '簡単' };
 // 技の 画面の すみに 出す ひとこと
 export const SIMPLE_NOTE = '簡単表示（設定で変えられます）';
 
