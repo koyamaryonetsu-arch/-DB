@@ -51,3 +51,9 @@ function testScheduledLine() {
   var res = UrlFetchApp.fetch(FLUSH_URL + '?test=all', { method: 'post', headers: { 'x-flush-key': key }, muteHttpExceptions: true });
   Logger.log('テスト送信の結果: ' + res.getResponseCode() + ' ' + res.getContentText());
 }
+// 8時半の「今日が期日」だけを、今の案件で今すぐ送る（初動報告まだ は送らない。2026-12-07）
+function testDueLine() {
+  var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
+  var res = UrlFetchApp.fetch(FLUSH_URL + '?test=due', { method: 'post', headers: { 'x-flush-key': key }, muteHttpExceptions: true });
+  Logger.log('テスト送信の結果: ' + res.getResponseCode() + ' ' + res.getContentText());
+}
