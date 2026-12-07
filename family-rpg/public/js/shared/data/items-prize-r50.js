@@ -83,7 +83,7 @@ export const ITEMS_PRIZE_R50 = {
   // 第6章（3）（時計塔の剣 167・時計塔のよろい 149）
   pz_king_clock_sword: w('sword', 10, 5, 172, { ...CASINO, name: '時のカジノ王の剣', bonus: { str: 8, agi: 8 }, crit: 0.04, desc: '時計の文字ばんをかたどった、金と赤の剣。会心が出やすい。' }),
   pz_clock_mail: a('heavy', 10, 5, 154, { ...CASINO, name: '時計じかけの金のよろい', bonus: { hp: 30 }, resist: { fire: 0.85, bolt: 0.85 }, desc: '小さな歯車がたくさんついた金のよろい。炎と雷に少し強い。' }),
-  pz_casino_crown: hd(10, 5, 42, { ...CASINO, name: 'カジノ王のかんむり', bonus: { str: 8, agi: 8, mag: 8, hp: 20 }, desc: 'カジノの王さまだけがかぶれる、金のかんむり。だれでも装備できる。' }),
+  pz_casino_crown: hd(10, 5, 42, { ...CASINO, name: 'カジノ王のかんむり', bonus: { str: 8, agi: 8, mag: 8, hp: 20 }, desc: 'カジノの王様だけがかぶれる、金のかんむり。だれでも装備できる。' }),
 
   // ───── 小さなメダルの ごほうび ─────
   pz_medal_mantle: a('cloth', 8, 3, 42, { ...LOOK, name: 'メダル王のマント', bonus: { hp: 15 }, desc: 'メダル王とおそろいの、むらさきのマント。だれでも装備できる。' }),
@@ -93,7 +93,7 @@ export const ITEMS_PRIZE_R50 = {
   pz_medal_armor: a('heavy', 10, 5, 152, { name: 'メダル王のよろい', bonus: { hp: 25 }, resist: { dark: 0.85, light: 0.85 }, desc: '小さなメダルを100まい集めた人だけがもらえる、金のよろい。光と闇に少し強い。' }),
 
   // ───── 星のかけらの こうかん ─────
-  pz_star_cape: a('cloth', 5, 3, 24, { ...LOOK, name: '星くずのマント', bonus: { mp: 6 }, desc: '星のかけらをぬいつけた、こん色のマント。だれでも装備できる。' }),
+  pz_star_cape: a('cloth', 5, 3, 24, { ...LOOK, name: '星くずのマント', bonus: { mp: 6 }, desc: '星のかけらをぬいつけた、紺色のマント。だれでも装備できる。' }),
   pz_star_boomerang: w('boomerang', 7, 3, 42, { name: '星のかけらのブーメラン', bonus: { agi: 4 }, desc: '星のかけらでできたブーメラン。敵みんなに当たる。' }),
   pz_star_mail: a('heavy', 10, 4, 92, { name: '星座のよろい', bonus: { hp: 15 }, resist: { light: 0.85 }, desc: '星座のもようがうかぶよろい。光に少し強い。' }),
   pz_star_robe: a('robe', 10, 4, 92, { name: '星のしずくのローブ', bonus: { mag: 10, heal: 6 }, desc: '星のしずくでそめたローブ。呪文の力が上がる。' }),

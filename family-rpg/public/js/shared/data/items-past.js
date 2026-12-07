@@ -39,7 +39,7 @@ const KS = PAST_K.toki_shrine, KF = PAST_K.overworld_past, KR = PAST_K.toki_ruin
 // ───── 千年前の ホシフルの里の 店（ランク10・★1）─────
 const SHOP = {
   // 武器
-  p6_kodai_sword: { ...W('sword'), name: 'いにしえの剣', price: 12800, desc: '千年前の里のかじ屋が、星の鉄を打ってつくった剣。まっすぐで、ずしりと重い。' },
+  p6_kodai_sword: { ...W('sword'), name: 'いにしえの剣', price: 12800, desc: '千年前の里の鍛冶屋が、星の鉄を打ってつくった剣。まっすぐで、ずしりと重い。' },
   p6_kodai_axe: { ...W('axe'), name: '大木わりのオノ', bonus: { agi: -3 }, price: 13500, desc: '千年前の森の大木も、ひとふりでわるオノ。一撃がとても強い。' },
   p6_kodai_dagger: { ...W('dagger'), name: 'こはくの短剣', bonus: { agi: 10 }, price: 9500, desc: 'こはく色のつかの、軽い短剣。すばやく動ける。' },
   p6_kodai_spear: { ...W('spear'), name: 'ときわのやり', bonus: { agi: 2 }, price: 11800, desc: '一年中みどりの木でつくった、長いやり。よくとどく。' },
@@ -127,7 +127,7 @@ const BOSS = {
   // ギアドン: 1人 1つの アクセサリーと、ときをきざむ剣（今までで いちばん 強い ★5）
   p6_gear_charm: {
     ...C(3), ...PB, boss: 'geardon', unique: true, name: '大歯車のお守り', bonus: { hp: 72, str: 16, def: 16, mag: 16, agi: 14, heal: 12 }, resist: { bolt: 0.6, dark: 0.6, paralyze: 0.5, confuse: 0.6 },
-    desc: 'ギアドンのむねの大歯車の、まん中のかけら。チク、タクと小さく鳴っている。だれでも装備でき、すべての力が大きく上がる。',
+    desc: 'ギアドンのむねの大歯車の、真ん中のかけら。チク、タクと小さく鳴っている。だれでも装備でき、すべての力が大きく上がる。',
   },
   p6_tick_sword: {
     ...W('sword', 5, 1.38), ...PB, boss: 'geardon', name: 'ときをきざむ剣', bonus: { str: 16, agi: 10, mag: 8 }, crit: 0.05, resist: { dark: 0.6, bolt: 0.8 },

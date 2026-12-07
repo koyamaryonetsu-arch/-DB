@@ -24,9 +24,9 @@ export const ITEMS_SUGOROKU_R50 = {
   // ───── 段1「砂ばくのすごろく」（★3）─────
   sg_dune_axe: { ...cw('axe', 7, 3), ...SUGO, name: '砂山のオノ', bonus: { str: 4 }, resist: { fire: 0.9 }, desc: '砂山をひとふりでくずす、大きなオノ。炎に少し強い。' },
   sg_sandglass_shield: { ...cs(7, 3), ...SUGO, name: '砂丘のたて', resist: { sleep: 0.7 }, desc: '砂丘の砂をかためて、砂時計をうめこんだたて。ねむりにかかりにくい。' },
-  sg_scarab_charm: { ...cc(7, 3), ...SUGO, name: '黄金虫のお守り', bonus: { def: 6, hp: 15 }, desc: '砂ばくの黄金虫をかたどったお守り。体がじょうぶになる。' },
+  sg_scarab_charm: { ...cc(7, 3), ...SUGO, name: '黄金虫のお守り', bonus: { def: 6, hp: 15 }, desc: '砂漠の黄金虫をかたどったお守り。体がじょうぶになる。' },
   // ───── 段2「空のすごろく」（★4）─────
-  sg_rainbow_fan: { ...cw('fan', 8, 4), ...SUGO, name: 'にじ雲のおうぎ', bonus: { mag: 8, agi: 4 }, desc: 'あおぐと、にじ色の雲がわき出るおうぎ。魔力と素早さが上がる。' },
+  sg_rainbow_fan: { ...cw('fan', 8, 4), ...SUGO, name: 'にじ雲のおうぎ', bonus: { mag: 8, agi: 4 }, desc: 'あおぐと、にじ色の雲が湧き出るおうぎ。魔力と素早さが上がる。' },
   sg_cloud_shield: { ...cs(8, 4), ...SUGO, name: '雲のたて', resist: { wind: 0.8, bolt: 0.85 }, desc: 'ふわふわの雲をかためたたて。風と雷に強い。' },
   sg_thunder_band: { ...ch(8, 4), ...SUGO, name: 'いなずまのはちまき', bonus: { str: 6, agi: 6 }, desc: 'いなずまのもようのはちまき。力と素早さが上がる。' },
   // ───── 段3「黄金のすごろく」（★5）─────
@@ -36,7 +36,7 @@ export const ITEMS_SUGOROKU_R50 = {
   // ───── 段4「伝説のすごろく」（★5）─────
   sg_dragon_dice_claw: { ...cw('claw', 10, 5, 1.06), ...SUGO, name: '竜のさいころのツメ', bonus: { str: 6, agi: 10 }, crit: 0.04, desc: '竜のツメにさいころの目がきざまれている。会心が出やすい。' },
   sg_comet_boomerang: { ...cw('boomerang', 10, 5, 1.06), ...SUGO, name: 'さいころ星のブーメラン', bonus: { agi: 8, mag: 6 }, resist: { light: 0.85 }, desc: 'さいころの形の星のように光って飛ぶブーメラン。敵全体に当たる。' },
-  sg_legend_cape: { ...ca('cloth', 10, 5, 1.06), ...SUGO, name: '伝説のすごろくマント', bonus: { agi: 10, mag: 6, hp: 25 }, resist: { fire: 0.85, ice: 0.85 }, desc: '伝説のすごろくを走りぬけた人のマント。炎と氷に強い。' },
+  sg_legend_cape: { ...ca('cloth', 10, 5, 1.06), ...SUGO, name: '伝説のすごろくマント', bonus: { agi: 10, mag: 6, hp: 25 }, resist: { fire: 0.85, ice: 0.85 }, desc: '伝説のすごろくを走り抜けた人のマント。炎と氷に強い。' },
 };
 // 店では 買えない（売り値は ランクと レア度で）
 for (const it of Object.values(ITEMS_SUGOROKU_R50)) {

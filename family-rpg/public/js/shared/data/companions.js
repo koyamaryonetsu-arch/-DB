@@ -71,7 +71,7 @@ export const MONSTER_FRIENDS = {
     rate: 1 / 12, names: ['ツノすけ', 'ピョンタ', 'うさみ', 'ツノまる'],
     growth: { hp: 0.9, mp: 0.5, str: 1.05, def: 0.8, agi: 1.35, mag: 0.5, heal: 0.6 },
     learn: [[1, 'm_horn'], [4, 'mikawashi'], [8, 'piorimu'], [12, 'kamaitachi'], [17, 'mawashigeri'], [22, 'issen']],
-    note: 'とても素早い。真っ先に飛びこんでいく。',
+    note: 'とても素早い。真っ先に飛び込んでいく。',
   },
   kobushi: {
     rate: 1 / 12, names: ['コブシン', 'キノパン', 'こぶりん', 'ナグール'],
@@ -257,7 +257,7 @@ Object.assign(MONSTER_FRIENDS, {
     rate: 0, breedOnly: true, names: ['キングぷるる', 'おうさま', 'ぷるキング', 'だいおう'],
     growth: { hp: 1.3, mp: 1.1, str: 1.1, def: 1.15, agi: 0.9, mag: 1.1, heal: 1.2 },
     learn: [[1, 'm_tackle'], [4, 'behoimi'], [8, 'm_king_press'], [12, 'io'], [16, 'behomara'], [22, 'iora']],
-    note: 'ぷるりんたちの王さま。体が大きくHPがとても多い。',
+    note: 'ぷるりんたちの王様。体が大きくHPがとても多い。',
   },
   fuwari: {
     rate: 0, breedOnly: true, names: ['ふわり', 'クラゲっち', 'ぷかぷか', 'ほいみん'],

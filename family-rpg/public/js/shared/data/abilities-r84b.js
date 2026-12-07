@@ -61,7 +61,7 @@ export const R84B_ABILITIES = {
   rm_kakehiki: {
     name: 'かけひき', kana: 'かけひき', kind: 'skill', job: 'ranma', mp: 5, target: 'enemy', role: 'sup',
     effect: { type: 'r84bKakehiki', atk: 1.1, def: 0.6, left: 4, bossDef: 0.8, bossLeft: 2 },
-    desc: '「へへーん、こっちだよ！」と、敵1体をからかっておこらせる。敵の攻撃力が少し上がるが、守備力が大きく下がる。おこった敵は自分をねらいやすくなるので、飛竜しょう天はでやり返そう。', cast: '{a}「へへーん、こっちだよ！」', anim: 'r84b_tease',
+    desc: '「へへーん、こっちだよ！」と、敵1体をからかっておこらせる。敵の攻撃力が少し上がるが、守備力が大きく下がる。おこった敵は自分をねらいやすくなるので、飛竜昇天破でやり返そう。', cast: '{a}「へへーん、こっちだよ！」', anim: 'r84b_tease',
   },
   rm_kidan: {
     name: '自信の気だん', kana: 'じしんのきだん', kind: 'skill', job: 'ranma', mp: 8, target: 'enemy',
@@ -113,6 +113,6 @@ export const R84B_ABILITIES = {
   hiryu_master_sig: {
     name: '飛竜こうりんだん', kana: 'ひりゅうこうりんだん', kind: 'skill', job: 'hiryu_master', mp: 28, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.2, element: 'wind', vsBuff84: 0.2 }, { type: 'phys', mult: 0.75, hits: 4, random: true, element: 'wind' }] },
-    desc: 'かまえなくても、空から大きな竜巻を落とす。敵全体に風のダメージ。敵が強くなっているほど強い。さらに、敵にランダムで4回、竜巻で追いうちをかける。', cast: '{a}「飛竜こうりんだん！」', anim: 'hiryu_master_sig',
+    desc: 'かまえなくても、空から大きな竜巻を落とす。敵全体に風のダメージ。敵が強くなっているほど強い。さらに、敵にランダムで4回、竜巻で追い打ちをかける。', cast: '{a}「飛竜こうりんだん！」', anim: 'hiryu_master_sig',
   },
 };

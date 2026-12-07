@@ -64,7 +64,7 @@ export const c11aTitleSteps = () => [['chapter', C11_TITLE.chapter, C11_TITLE.ac
 export const C11B_TITLE = { chapter: C11_TITLE.chapter, act: '第2幕　月の都と、名前のランプ' };
 export const c11bTitleSteps = () => [['chapter', C11B_TITLE.chapter, C11B_TITLE.act]];
 // 第3幕（19-2 の 場面 0）
-export const C11C_TITLE = { chapter: C11_TITLE.chapter, act: '第3幕　はかりの回ろうと、ふたつの光' };
+export const C11C_TITLE = { chapter: C11_TITLE.chapter, act: '第3幕　はかりの回廊と、ふたつの光' };
 export const c11cTitleSteps = () => [['chapter', C11C_TITLE.chapter, C11C_TITLE.act]];
 // 第4幕（20-3 の 場面 0）
 export const C11D_TITLE = { chapter: C11_TITLE.chapter, act: '第4幕　かがやきの女王と、八つめの音' };

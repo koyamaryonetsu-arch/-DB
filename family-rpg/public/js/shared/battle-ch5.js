@@ -248,7 +248,7 @@ function foreseeHit(b, c, cmd, ev, by, kind) {
     const e = a ? prim(a) : {};
     if ((e.type === 'magic' || e.type === 'gather' || e.type === 'deduce') && Array.isArray(e.base) && FOES.has(a.target)) {
       // はね返す（となえた 人に。1回で たおれない ように さいだいHPの cap まで）
-      ev.lines.push(`しかし${A}の目が光り、呪文をはね返した！`);
+      ev.lines.push(`しかし${A}の目が光り、呪文を跳ね返した！`);
       const k = conf.bounce ?? 0.6;
       const pow = penaltyFor(c.penChar, cmd.id).powMult;
       const res = b.calcMagic(c, c, { ...e, type: 'magic', base: e.base.map((v) => Math.max(1, Math.round(v * k))) }, pow);
@@ -261,7 +261,7 @@ function foreseeHit(b, c, cmd, ev, by, kind) {
   } else {
     // 防御: 身を 守れず、守りが 下がる
     c.defending = false;
-    ev.lines.push(`しかし${A}は、守りのすきを見ぬいていた！`);
+    ev.lines.push(`しかし${A}は、守りのすきを見抜いていた！`);
     b.applyDebuff(by, c, { stat: 'def', mult: 0.75, chance: 1 }, ev);
   }
   ev.upd.push(c, by);

@@ -7,7 +7,7 @@ export const C7S_ABILITIES = {
   // ── プクプク ──
   m7s_pk_jump: {
     name: 'ピョーンととびつく', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3 }, cast: '{a}は、海からピョーンととび出して、{t}に体当たりした！', anim: 'a7s_jump',
+    effect: { type: 'phys', mult: 1.3 }, cast: '{a}は、海からピョーンと飛び出して、{t}に体当たりした！', anim: 'a7s_jump',
     desc: 'とびはねて、1人に大きなダメージ。',
   },
   m7s_pk_splash: {
@@ -124,14 +124,14 @@ export const C7S_ABILITIES = {
     desc: '船のたいほうで、敵みんなに炎のダメージ。',
   },
   m7l_laugh: {
-    name: '高わらい', kind: 'monster', target: 'enemies',
+    name: '高笑い', kind: 'monster', target: 'enemies',
     effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.5 }, cast: '{a}「ハーッハッハ！子どもに、何ができる！」', anim: 'a7l_laugh',
-    desc: '高わらいで、敵みんなの攻撃力を下げることがある。',
+    desc: '高笑いで、敵みんなの攻撃力を下げることがある。',
   },
   m7l_frenzy: {
     name: 'やけくそサーベル', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}「チクタクなんか、こわくないぞーっ！」\nサーベルを、めちゃくちゃにふり回した！', anim: 'a7l_frenzy',
-    desc: 'サーベルをふり回して、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}「チクタクなんか、こわくないぞーっ！」\nサーベルを、めちゃくちゃに振り回した！', anim: 'a7l_frenzy',
+    desc: 'サーベルを振り回して、敵みんなにダメージ。',
   },
   m7l_plank: {
     name: '板わたりの号令', kind: 'monster', target: 'enemy',
@@ -147,7 +147,7 @@ export const C7S_ABILITIES = {
   // ── ゲストの カイ（千年前の 海の 小さな 島の 少年。data/companions-c7s.js の KAI_GUEST）──
   ky7_boomerang: {
     name: 'しおかぜブーメラン', kana: 'しおかぜぶーめらん', kind: 'skill', mp: 10, target: 'enemies',
-    effect: { type: 'phys', mult: 0.9, hits: 2, ignoreDef: 0.75 }, cast: '{a}「いっくぞー！」\n{a}のブーメランが、しお風にのって、行って帰ってきた！', anim: 'a7y_boomerang',
+    effect: { type: 'phys', mult: 0.9, hits: 2, ignoreDef: 0.75 }, cast: '{a}「いっくぞー！」\n{a}のブーメランが、潮風にのって、行って帰ってきた！', anim: 'a7y_boomerang',
     desc: 'ブーメランで、敵みんなを2回打つ。',
   },
 };

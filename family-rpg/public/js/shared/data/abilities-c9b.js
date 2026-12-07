@@ -14,7 +14,7 @@ export const C9B_ABILITIES = {
   },
   m9u_cr_bubble: {
     name: 'きらきらのあわ', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'ice' }, cast: '{a}が、つめたいあわを、ぶくぶくふき出した！', anim: 'c9u_bubble',
+    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'ice' }, cast: '{a}が、つめたいあわを、ぶくぶく吹き出した！', anim: 'c9u_bubble',
     desc: 'つめたいあわで、敵みんなに氷のダメージ。',
   },
   m9u_cr_shell: {
@@ -57,7 +57,7 @@ export const C9B_ABILITIES = {
   // ── くらやみの大ミミズ ──
   m9u_mz_wrap: {
     name: 'ぐるぐるまき', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45 }, cast: '{a}が、暗やみから、{t}にぐるぐるまきついた！', anim: 'c9u_wrap',
+    effect: { type: 'phys', mult: 1.45 }, cast: '{a}が、暗闇から、{t}にぐるぐるまきついた！', anim: 'c9u_wrap',
     desc: '長い体でまきついて、1人に大きなダメージ。',
   },
   m9u_mz_dust: {
@@ -68,8 +68,8 @@ export const C9B_ABILITIES = {
   },
   m9u_mz_dig: {
     name: 'もぐってどーん', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 1.6 }, cast: '{a}が、地面にもぐって…{t}の足もとから、とび出した！', anim: 'c9u_dig',
-    desc: '足もとからとび出して、1人に大ダメージ。',
+    effect: { type: 'phys', mult: 1.6 }, cast: '{a}が、地面にもぐって…{t}の足元から、飛び出した！', anim: 'c9u_dig',
+    desc: '足元から飛び出して、1人に大ダメージ。',
   },
   // ── もぐら兵（やり）──
   m9u_ms_poke: {
@@ -79,12 +79,12 @@ export const C9B_ABILITIES = {
   },
   m9u_ms_line: {
     name: 'ならんでつんつん', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}「みんな、ならべー！」\nやりが、つんつんつんと、つき出された！', anim: 'c9u_line',
+    effect: { type: 'phys', mult: 0.6 }, cast: '{a}「みんな、ならべー！」\nやりが、つんつんつんと、突き出された！', anim: 'c9u_line',
     desc: 'やりをならべてついて、敵みんなにダメージ。',
   },
   m9u_ms_ehhen: {
     name: 'えっへんのポーズ', kind: 'monster', mp: 2, target: 'self',
-    effect: { type: 'buff', stat: 'atk', mult: 1.25 }, cast: '{a}「大王さまの兵隊だぞ、えっへん！」', anim: 'c9u_ehhen',
+    effect: { type: 'buff', stat: 'atk', mult: 1.25 }, cast: '{a}「大王様の兵隊だぞ、えっへん！」', anim: 'c9u_ehhen',
     desc: 'いばって、自分の攻撃力を上げる。',
   },
   // ── もぐら兵（なべ）──
@@ -95,7 +95,7 @@ export const C9B_ABILITIES = {
   },
   m9u_mp_soup: {
     name: 'あつあつスープ', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'magic', base: [150, 166], thr: 99, element: 'fire' }, cast: '{a}「大王さまのスープだ、あちちっ！」\nあつあつのスープが、{t}にとんだ！', anim: 'c9u_soup',
+    effect: { type: 'magic', base: [150, 166], thr: 99, element: 'fire' }, cast: '{a}「大王様のスープだ、あちちっ！」\nあつあつのスープが、{t}にとんだ！', anim: 'c9u_soup',
     desc: 'あつあつのスープで、1人に炎の大きなダメージ。',
   },
   m9u_mp_lid: {
@@ -116,14 +116,14 @@ export const C9B_ABILITIES = {
     desc: '大きなおなかでぶつかって、敵みんなにダメージ。',
   },
   m9k_ehhen: {
-    name: '王さまのいばりんぼ', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.4 }, cast: '{a}「わしは、大地の下の王さまだぞ！えっへん！」', anim: 'c9k_ehhen',
+    name: '王様のいばりんぼ', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.4 }, cast: '{a}「わしは、大地の下の王様だぞ！えっへん！」', anim: 'c9k_ehhen',
     desc: '大いばりして、敵みんなの攻撃力を下げることがある。',
   },
   m9k_spin: {
     name: '大づちぐるぐる', kind: 'monster', mp: 0, target: 'enemies',
     effect: { type: 'phys', mult: 0.72 }, cast: '{a}が、大づちを持って、ぐるぐる回り出した！', anim: 'c9k_spin',
-    desc: '大づちをふり回して、敵みんなにダメージ。',
+    desc: '大づちを振り回して、敵みんなにダメージ。',
   },
   m9k_watch: {
     name: 'ごちそうをじっと見る', kind: 'monster', target: 'self',
@@ -143,21 +143,21 @@ export const C9B_ABILITIES = {
   m9k_light: {
     name: '明かりをぱくり', kind: 'monster', target: 'self',
     effect: { type: 'c9kLight' }, cast: '{a}「ええい、明かりも、ぜーんぶわしのものだ！」', anim: 'c9k_light',
-    desc: '広間の明かりを食べて、まっ暗にする。',
+    desc: '広間の明かりを食べて、真っ暗にする。',
   },
   m9k_jumpup: {
     name: '大ジャンプのかまえ', kind: 'monster', target: 'self',
     effect: { type: 'c9kJumpUp' }, cast: '{a}が、大づちをかついで、ぐっとしゃがみこんだ…！', anim: 'c9k_jumpup',
-    desc: '大ジャンプのかまえ。次に、とび上がってみんなの上に落ちてくる。',
+    desc: '大ジャンプのかまえ。次に、飛び上がってみんなの上に落ちてくる。',
   },
   m9k_jump: {
     name: '大づち大ジャンプ', kind: 'monster', target: 'enemies',
-    effect: { type: 'c9kJump' }, cast: '{a}が、天じょうまでとび上がって…ズドーン！！', anim: 'c9k_jump',
-    desc: 'とび上がって落ちてきて、敵みんなに大ダメージ。身を守ると、へらせる。',
+    effect: { type: 'c9kJump' }, cast: '{a}が、天井まで飛び上がって…ズドーン！！', anim: 'c9k_jump',
+    desc: '飛び上がって落ちてきて、敵みんなに大ダメージ。身を守ると、へらせる。',
   },
   m9k_soup: {
     name: 'からからほのお', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [600, 640], thr: 99, element: 'fire' }, cast: '{a}「か、からーい！！」\n{a}の口から、ほのおがゴオッとふき出した！', anim: 'c9k_soup',
+    effect: { type: 'magic', base: [600, 640], thr: 99, element: 'fire' }, cast: '{a}「か、からーい！！」\n{a}の口から、ほのおがゴオッと吹き出した！', anim: 'c9k_soup',
     desc: 'からいスープを食べて、敵みんなに炎の大ダメージ。',
   },
   m9k_dish: {
@@ -170,6 +170,6 @@ export const C9B_ABILITIES = {
   [TERU]: {
     name: 'スピカ：てらす', kind: 'skill', mp: 0, target: 'self', noAuto: true,
     effect: { type: 'c9bTeru' }, cast: '{a}が、スピカに声をかけた。\nスピカ「うん！てらすね！」', anim: 'c9b_teru',
-    desc: 'スピカの光で、暗やみをはらう。かくれた物が見えるようになる。',
+    desc: 'スピカの光で、暗闇をはらう。かくれた物が見えるようになる。',
   },
 };

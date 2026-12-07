@@ -33,7 +33,7 @@ export const MONSTERS_PRIZE = {
     race: 'demon', size: 'm', flying: true, hit: 'magic', art: 'koakuma', tint: { hueTo: 285, sat: 1.25, light: 1.05 },
     resist: { dark: 0.5, light: 1.3, confuse: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'merami' }, { w: 1, id: 'manusa', cond: 'notRecent:manusa' }, { w: 1, id: 'm_dark_bolt' }],
-    desc: 'トランプのジョーカーからぬけ出したこあくま。いたずらが大好きで、すぐに姿をかえる。',
+    desc: 'トランプのジョーカーから抜け出したこあくま。いたずらが大好きで、すぐに姿をかえる。',
   }),
   medal_king: mon({
     name: 'メダルキング', lv: 40, hp: 520, mp: 90, str: 110, def: 130, agi: 60, mag: 100,

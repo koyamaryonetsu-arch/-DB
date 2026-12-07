@@ -23,7 +23,7 @@
 export const SQ = {
   O: { t: 'start', name: 'スタート' },
   Z: { t: 'goal', name: 'ゴール' },
-  '.': { t: 'none', name: 'ひと休み' },
+  '.': { t: 'none', name: '一休み' },
   G: { t: 'gold', name: 'ゴールド' },
   I: { t: 'item', name: '道具' },
   H: { t: 'inn', name: '宿屋' },
@@ -133,8 +133,8 @@ export const BOARDS_SRC = [
     },
   },
   {
-    id: 'b1', tier: 1, name: '砂ばくのすごろく', theme: 'desert', tickets: 1, rolls: 9, lv: 26,
-    desc: '30マスあまりの砂ばく。分かれ道・戦い・宝箱・ルーレット・宝探しのマスがある。',
+    id: 'b1', tier: 1, name: '砂漠のすごろく', theme: 'desert', tickets: 1, rolls: 9, lv: 26,
+    desc: '30マスあまりの砂漠。分かれ道・戦い・宝箱・ルーレット・宝探しのマスがある。',
     lanes: [
       { id: 'a', at: [0, 0], dirs: 'RRRRRRDDLLLLLLDDRRRRRRDDLLLLLL', sq: 'OGI?+CTUIXHGYFIXQTC?AXIHBGC?XGZ' },
       // 魔物の 近道（戦いの マス 1つで 6マス 近い）
@@ -388,7 +388,7 @@ export function squareText(board, s) {
   switch (s.t) {
     case 'start': return 'スタート。ここから出発！';
     case 'goal': return 'ゴール！大きな景品がもらえる。';
-    case 'none': return 'ひと休みのマス。何もおこらない。';
+    case 'none': return '一休みのマス。何もおこらない。';
     case 'gold': return 'ゴールドがもらえる。';
     case 'item': return '道具がもらえる。';
     case 'inn': return '宿屋のマス。みんなのHPとMPが回復する。';
@@ -399,7 +399,7 @@ export function squareText(board, s) {
     case 'event': return '何がおこるかは、止まった時のおたのしみ！';
     case 'battle': return '魔物と戦う。勝つとゴールドがもらえる。負けるとすごろくは終わり。';
     case 'chest': return '宝箱のマス。よい品が入っている。';
-    case 'switch': return 'スイッチのマス。止まると、道が切りかわる。';
+    case 'switch': return 'スイッチのマス。止まると、道が切り替わる。';
     case 'dice': return 'とくべつなさいころがもらえる。';
     case 'slot': return 'スロットのマス。そろうとごほうび！';
     case 'boss': return `ボスのマス（${board.bosses?.[s.boss]?.name || 'ボス'}）。ここで止まり、戦う。勝つと大きなごほうび。`;
@@ -428,7 +428,7 @@ export const TRAP_TEXT = {
   hurt: 'わなだ！とげが飛び出した！\nみんなは少しダメージを受けた。',
   rest: 'わなだ！足がすべって、さいころを1つ落としてしまった…\n（さいころをふれる回数が1回へった）',
   pit: 'わなだ！落とし穴に落ちた！\n3マスもどされた…',
-  poison: 'わなだ！毒のきりがふき出した！\nみんなは毒にかかった。',
+  poison: 'わなだ！毒のきりが吹き出した！\nみんなは毒にかかった。',
   thief: 'わなだ！どろぼうがあらわれて、ゴールドをぬすんでいった…',
 };
 

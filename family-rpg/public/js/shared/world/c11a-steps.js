@@ -78,7 +78,7 @@ function go(world, s, con, i, dir) {
   const L = lineFrom11a(con, i, dir);
   if (!L) return false;
   if (L.blocked) {
-    world.send(s, { t: 'toast', sfx: 'buzz', text: 'ながれ星の線だ。\n矢じるしの向きにしか、進めない！' });
+    world.send(s, { t: 'toast', sfx: 'buzz', text: '流れ星の線だ。\n矢印の向きにしか、進めない！' });
     return true;
   }
   const st = stOf(world, s, con);

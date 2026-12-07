@@ -83,8 +83,8 @@ export const JOB_ABILITIES = {
     effect: { type: 'magic', element: 'light', base: [30, 45], thr: 20 }, desc: '', cast: '{a}は遊びの中ですごい技をひらめいた！', anim: 'meteor',
   },
   js_m_heal: {
-    name: 'みんなで大わらい', kana: 'みんなでおおわらい', kind: 'skill', mp: 0, target: 'allies', hidden: true,
-    effect: { type: 'heal', base: [90, 120], thr: 40 }, desc: '', cast: 'みんなで大わらい！仲間全員が元気いっぱいになった！', anim: 'heal2',
+    name: 'みんなで大笑い', kana: 'みんなでおおわらい', kind: 'skill', mp: 0, target: 'allies', hidden: true,
+    effect: { type: 'heal', base: [90, 120], thr: 40 }, desc: '', cast: 'みんなで大笑い！仲間全員が元気いっぱいになった！', anim: 'heal2',
   },
   js_m_star: {
     name: '流れ星', kana: 'ながれぼし', kind: 'skill', mp: 0, target: 'enemies', hidden: true,
@@ -136,9 +136,9 @@ export const JOB_ABILITIES = {
     desc: 'みんなでかんぱい！仲間全員のHPが回復する。（中身はジュースです）', cast: '「かんぱーい！」{a}たちは楽しく飲み会をした！', anim: 'heal_dance',
   },
   sm_eigyo: {
-    name: '飛びこみ営業', kana: 'とびこみえいぎょう', kind: 'skill', job: 'salaryman', mp: 4, target: 'enemy',
+    name: '飛び込み営業', kana: 'とびこみえいぎょう', kind: 'skill', job: 'salaryman', mp: 4, target: 'enemy',
     effect: { type: 'phys', mult: 1.8, acc: 0.9 },
-    desc: 'アポなしで飛びこむ体当たり。', cast: '{a}の飛びこみ営業！「ごあいさつにうかがいました！」', anim: 'tackle',
+    desc: 'アポなしで飛び込む体当たり。', cast: '{a}の飛び込み営業！「ごあいさつにうかがいました！」', anim: 'tackle',
   },
   sm_bonus: {
     name: 'ボーナス支給', kana: 'ぼーなすしきゅう', kind: 'skill', job: 'salaryman', mp: 12, target: 'allies',
@@ -170,7 +170,7 @@ export const JOB_ABILITIES = {
   id_center: {
     name: 'センター', kana: 'せんたー', kind: 'skill', job: 'idol', mp: 5, target: 'self',
     effect: { type: 'cover', all: true, dur: 20, defMult: 1.25 },
-    desc: 'ステージのまん中に立って、仲間全員への攻撃を代わりに受ける。守備力も上がる。', cast: '{a}がセンターに立った！', anim: 'guard',
+    desc: 'ステージの真ん中に立って、仲間全員への攻撃を代わりに受ける。守備力も上がる。', cast: '{a}がセンターに立った！', anim: 'guard',
   },
   id_penlight: {
     name: 'ペンライトの海', kana: 'ぺんらいとのうみ', kind: 'skill', job: 'idol', mp: 7, target: 'allies',
@@ -249,7 +249,7 @@ export const JOB_ABILITIES = {
   rw_shuuden: {
     name: '終電', kana: 'しゅうでん', kind: 'skill', job: 'railman', mp: 14, target: 'enemies',
     effect: { type: 'phys', mult: 1.7 },
-    desc: '「乗りおくれるな！」最終電車が敵全体をはねとばす。', cast: '最終電車が、ものすごいいきおいで走ってきた！', anim: 'train',
+    desc: '「乗り遅れるな！」最終電車が敵全体をはねとばす。', cast: '最終電車が、ものすごいいきおいで走ってきた！', anim: 'train',
   },
 
   // ───────────── プロ野球選手 ─────────────
@@ -281,7 +281,7 @@ export const JOB_ABILITIES = {
   bb_headslide: {
     name: 'ヘッドスライディング', kana: 'へっどすらいでぃんぐ', kind: 'skill', job: 'ballplayer', mp: 4, target: 'enemy',
     effect: { type: 'phys', mult: 2.0, recoil: 0.1 },
-    desc: '頭から飛びこむ体当たり。自分も少しダメージを受ける。', cast: '{a}のヘッドスライディング！', anim: 'tackle',
+    desc: '頭から飛び込む体当たり。自分も少しダメージを受ける。', cast: '{a}のヘッドスライディング！', anim: 'tackle',
   },
   bb_homerun: {
     name: 'ホームラン', kana: 'ほーむらん', kind: 'skill', job: 'ballplayer', mp: 6, target: 'enemy', weapon: 'bat',
@@ -306,14 +306,14 @@ export const JOB_ABILITIES = {
     desc: '目にもとまらぬ一太刀。会心の一撃がとても出やすい。', cast: '{a}の居合斬り！', anim: 'slash_fast', sword: true,
   },
   sa_mineuchi: {
-    name: 'みね打ち', kana: 'みねうち', kind: 'skill', job: 'samurai', mp: 2, target: 'enemy', weapon: 'blade',
+    name: '峰打ち', kana: 'みねうち', kind: 'skill', job: 'samurai', mp: 2, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 1.6, nonLethal: true },
-    desc: '刀のみねで打つ。強いが、敵をたおさずにHPを1のこす。', cast: '{a}のみね打ち！', anim: 'slash_heavy', sword: true,
+    desc: '刀のみねで打つ。強いが、敵をたおさずにHPを1のこす。', cast: '{a}の峰打ち！', anim: 'slash_heavy', sword: true,
   },
   sa_tsubame: {
-    name: 'つばめ返し', kana: 'つばめがえし', kind: 'skill', job: 'samurai', mp: 6, target: 'enemy', weapon: 'blade',
+    name: '燕返し', kana: 'つばめがえし', kind: 'skill', job: 'samurai', mp: 6, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 1.1, hits: 2 },
-    desc: 'つばめのように返す刀で、2回続けて斬る。', cast: '{a}のつばめ返し！', anim: 'slash_multi', sword: true,
+    desc: 'つばめのように返す刀で、2回続けて斬る。', cast: '{a}の燕返し！', anim: 'slash_multi', sword: true,
   },
   sa_zeni: {
     name: 'ぜに投げ', kana: 'ぜになげ', kind: 'skill', job: 'samurai', mp: 0, target: 'enemies',
@@ -372,7 +372,7 @@ export const JOB_ABILITIES = {
   ml_grandslam: {
     name: 'グランドスラム', kana: 'ぐらんどすらむ', kind: 'skill', job: 'major_leaguer', mp: 12, target: 'enemies', weapon: 'bat',
     effect: { type: 'phys', mult: 1.3, hits: 4, random: true },
-    desc: '満るいのホームラン！4回、敵にランダムで当たる。', cast: 'カキーン！{a}のグランドスラム！', anim: 'bat_swing',
+    desc: '満塁のホームラン！4回、敵にランダムで当たる。', cast: 'カキーン！{a}のグランドスラム！', anim: 'bat_swing',
   },
   ml_worldseries: {
     name: 'ワールドシリーズ', kana: 'わーるどしりーず', kind: 'skill', job: 'major_leaguer', mp: 14, target: 'allies',
@@ -389,7 +389,7 @@ export const JOB_ABILITIES = {
   swm_haken: {
     name: '破剣・よろいくだき', kana: 'はけん・よろいくだき', kind: 'skill', job: 'sword_master', mp: 6, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 1.7, debuff: { stat: 'def', mult: 0.6, dur: 40, chance: 1 } },
-    desc: '敵のよろいごと打ちくだく剣。守備力を大きく下げる。', cast: '{a}の破剣・よろいくだき！', anim: 'gigabreak', sword: true,
+    desc: '敵のよろいごと打ち砕く剣。守備力を大きく下げる。', cast: '{a}の破剣・よろいくだき！', anim: 'gigabreak', sword: true,
   },
   swm_ankoku: {
     name: '暗黒剣・命吸い', kana: 'あんこくけん・いのちすい', kind: 'skill', job: 'sword_master', mp: 8, target: 'enemy', weapon: 'blade',

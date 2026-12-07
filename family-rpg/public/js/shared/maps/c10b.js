@@ -246,7 +246,7 @@ function attachLake(maps) {
   m.warps.push({ x: S.x, y: S.y, to: { map: C10B_MAP.white1, x: A.x + 0.5, y: A.y - 0.5, dir: 'up' }, show: { all: [C10B.start, '@night'] } });
   (m.links = m.links || []).push({ x: S.x, y: S.y, to: C10B_MAP.white1 });
   const G = LAKE_SIGN10B;
-  m.npcs.push(npc('c10b_lake_sign', '光る立てふだ', [G.x, G.y], 'c10b_sign', 'c10b_lake_sign', { dir: 'down', show: { all: [C10B.start], not: [C10B_WHITE.note] } }));
+  m.npcs.push(npc('c10b_lake_sign', '光る立て札', [G.x, G.y], 'c10b_sign', 'c10b_lake_sign', { dir: 'down', show: { all: [C10B.start], not: [C10B_WHITE.note] } }));
   const E = LAKE_SCENE10B;
   m.triggers.push({ id: 'c10b_lake_night', x: E.x, y: E.y, w: E.w, h: E.h, script: 'c10b_lake_night', show: { all: [C10B.start, '@night'], not: [C10B_WHITE.in] } });
   // 岸の 氷の 階段（白の 音の あと。月の 間へ）

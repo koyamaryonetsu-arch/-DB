@@ -25,7 +25,7 @@ export const FRIENDS_ROAD = {
     growth: { hp: 1.05, mp: 0.6, str: 1.15, def: 1.15, agi: 0.85, mag: 0.7, heal: 0.55 },
     learn: [[1, 'm_tackle'], [4, 'm6_dm_claw'], [9, 'm6_dm_pile'], [14, 'baikiruto'], [20, 'm6_dm_dust']],
     gear: { weapons: ['claw'], armor: ['cloth'], shield: false, head: 'hat' },
-    note: '星くずをほるモグラ。仲間になると、ときどき地面から、きらきらの星くずをほり出してくる。',
+    note: '星くずをほるモグラ。仲間になると、ときどき地面から、きらきらの星くずを掘り出してくる。',
   },
   warp_wisp: {
     rate: 1 / 16, names: ['ユラギ', 'ゆがみん', 'ワープ', 'ぐにゃ'],
@@ -46,7 +46,7 @@ export const FRIENDS_ROAD = {
     growth: { hp: 0.95, mp: 1.1, str: 1.0, def: 0.85, agi: 1.15, mag: 1.2, heal: 0.75 },
     learn: [[1, 'm_tackle'], [4, 'm6_no_talon'], [9, 'm6_no_song'], [14, 'rariho'], [20, 'm6_no_eye']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: 'hat' },
-    note: '夜の古道を見はるフクロウ。仲間になると、夜でもよく見える目で、道を教えてくれる。',
+    note: '夜の古道を見張るフクロウ。仲間になると、夜でもよく見える目で、道を教えてくれる。',
   },
   twin_star: {
     rate: 1 / 18, names: ['フタボシ', 'ミラ', 'ツインク', 'ぴかやみ'],

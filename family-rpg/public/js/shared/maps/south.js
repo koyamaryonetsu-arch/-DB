@@ -336,9 +336,9 @@ export function southAreaName(x, y) {
   if (Math.abs(x - SOUTH_POS.canal.x) <= 4 && Math.abs(y - SOUTH_POS.canal.y) <= 4) return 'かれた地下水路';
   if (inRect(x, y, PYRAMID, 2) || inRect(x, y, PYRAMID_PLAZA)) return PYRAMID.name;
   if (inRect(x, y, DUNA_VALLEY)) return DUNA_VALLEY.name;
-  if (y >= SOUTH_STORM_Y[0]) return y <= SOUTH_STORM_Y[1] ? '南の砂嵐のかべ' : '南の砂ばく';
-  if (y > STORM_Y[1] && x >= SAF.x + SAF.w) return '王家の墓の砂ばく';
-  if (y > STORM_Y[1]) return 'サファラの砂ばく';
+  if (y >= SOUTH_STORM_Y[0]) return y <= SOUTH_STORM_Y[1] ? '南の砂嵐のかべ' : '南の砂漠';
+  if (y > STORM_Y[1] && x >= SAF.x + SAF.w) return '王家の墓の砂漠';
+  if (y > STORM_Y[1]) return 'サファラの砂漠';
   if (y >= 54) return '砂嵐のかべ';
   return 'コガネ砂丘';
 }

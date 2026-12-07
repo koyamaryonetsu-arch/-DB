@@ -50,7 +50,7 @@ export const MONSTERS_KUMOI = {
   },
   // 雲海へび: 雲の 海に すむ 長い へび。しめつけて 素早さを 下げる
   sky_serpent: {
-    name: '雲海へび', lv: 45, hp: 780, mp: 90, str: 178, def: 122, agi: 72, mag: 122, exp: 640, gold: 300,
+    name: '雲海蛇', lv: 45, hp: 780, mp: 90, str: 178, def: 122, agi: 72, mag: 122, exp: 640, gold: 300,
     race: 'dragon', size: 'm', flying: true, hit: 'bite', region: 6,
     resist: { wind: 0.5, ice: 1.3, blast: 1.1, poison: 0.5, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 12], rare: ['seed_str', 132] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_serpent_bind' }, { w: 2, id: 'm_serpent_breath', cond: 'notRecent:m_serpent_breath' }, { w: 2, id: 'm_bite' }],
@@ -64,7 +64,7 @@ export const MONSTERS_KUMOI = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { blast: 1.3, bolt: 0.85, ice: 0.8, fire: 0.7, poison: 0, sleep: 0, confuse: 0.2, blind: 0.5 }, drops: { common: ['moonherb', 8], rare: ['seed_def', 120] },
     actions: [{ w: 4, id: 'attack' }, { w: 2, id: 'm_keeper_stomp', cond: 'notRecent:m_keeper_stomp' }, { w: 1, id: 'm_keeper_wall', cond: 'notRecent:m_keeper_wall' }],
-    desc: 'しずみゆく島の古い神殿を、ずっと守ってきた石の像。足ぶみで島ごとゆらす。とてもかたいが、爆発がよく効く。',
+    desc: 'しずみゆく島の古い神殿を、ずっと守ってきた石の像。足踏みで島ごとゆらす。とてもかたいが、爆発がよく効く。',
   },
   // 岩もぐら: 岩を ほって すすむ もぐら。土を かけて 目を くらませる
   rock_mole: {
@@ -127,7 +127,7 @@ export const MONSTERS_KUMOI = {
     phases: [
       { hpBelow: 0.4, msg: ['ガイアイーターの頭が、大きくあばれ始めた！', 'ガイアイーターの頭の攻撃力が上がった！'], buff: { atk: 1.2 } },
     ],
-    desc: 'しずみゆく島の土を食べて、島をむしばむ大ムカデ。体は、頭・体・しっぽに分かれて動く。しっぽは体に土をはこび、かたい体は頭を守っている。前ぶれのあとの大技は、身を守ろう。',
+    desc: 'しずみゆく島の土を食べて、島をむしばむ大ムカデ。体は、頭・体・しっぽに分かれて動く。しっぽは体に土をはこび、かたい体は頭を守っている。前触れのあとの大技は、身を守ろう。',
   },
 };
 

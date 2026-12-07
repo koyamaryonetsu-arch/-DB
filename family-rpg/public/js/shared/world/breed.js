@@ -111,7 +111,7 @@ export function breedMonsters(world, s, { a, b, child, inherit, name, color } = 
   const c = ensureCompanions(s.char);
   const pv = breedPreview(c, a, b, child || null);
   if (!pv.ok) return pv;
-  if (color && !pv.colors.some((x) => x.kind === color)) return { ok: false, reason: 'その色ちがいは生まれない' };
+  if (color && !pv.colors.some((x) => x.kind === color)) return { ok: false, reason: 'その色違いは生まれない' };
   if (color && pv.stone < 1) return { ok: false, reason: '色の石がふくろにない' };
   const colorName = color ? pv.colors.find((x) => x.kind === color).name : '';
   // 素材配合: ボスの 品が ふくろに ある か（配合すると なくなる）

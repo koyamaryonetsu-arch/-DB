@@ -27,7 +27,7 @@ export const FRIENDS_C9D = {
     growth: { hp: 1.0, mp: 1.05, str: 0.9, def: 0.9, agi: 1.15, mag: 1.15, heal: 0.8 },
     learn: [[1, 'm_bite'], [4, 'm9d_mt_wing'], [9, 'hoimi'], [14, 'm9d_mt_dust'], [20, 'm9d_mt_light']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '星あかりのガ。仲間になると、夜のたき火のまわりを、くるくるまってくれる。',
+    note: '星明かりのガ。仲間になると、夜のたき火のまわりを、くるくるまってくれる。',
   },
   c9d_goat: {
     rate: 1 / 24, mix: ['slime'], names: ['カラン', 'ヤギベル', 'ツリバシ', 'ピョンタ'],

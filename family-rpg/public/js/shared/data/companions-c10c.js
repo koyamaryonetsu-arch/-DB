@@ -62,7 +62,7 @@ export const FRIENDS_C10C = {
     growth: { hp: 1.3, mp: 0.4, str: 1.3, def: 1.45, agi: 0.6, mag: 0.4, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm10c_hw_spear'], [9, 'sukara'], [14, 'm10c_hw_guard'], [20, 'm10c_hw_march']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'とりでのはにわ兵。仲間になると、家の前に立って、まじめに見はりをしてくれる。',
+    note: 'とりでのはにわ兵。仲間になると、家の前に立って、まじめに見張りをしてくれる。',
   },
 };
 

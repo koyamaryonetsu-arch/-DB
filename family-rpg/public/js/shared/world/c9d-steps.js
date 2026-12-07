@@ -185,7 +185,7 @@ function singSteps(world, s, map, stone, run) {
   return [
     ...steps,
     ...S(SP, '…わたし、ここで、歌ってる。\n…はやく、もどってきてね。'),
-    ...N('（もう片方の石を、星の音さで鳴らそう。まわりは、まっ暗だ。\n光るこけと、ランプを、目じるしに）'),
+    ...N('（もう片方の石を、星の音さで鳴らそう。まわりは、真っ暗だ。\n光るこけと、ランプを、目印に）'),
   ];
 }
 function forkSteps(world, s, map, stone, run) {

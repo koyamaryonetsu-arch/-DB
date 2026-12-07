@@ -47,9 +47,9 @@ export const C8A_ABILITIES = {
     desc: 'どくのキバで、1人にダメージ。毒にすることがある。',
   },
   m8n_cb_jump: {
-    name: 'つぼからとび出す', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45 }, cast: '{a}が、つぼの中から、{t}めがけてとび出した！', anim: 'a8n_jump',
-    desc: 'つぼからとび出して、1人に大きなダメージ。',
+    name: 'つぼから飛び出す', kind: 'monster', mp: 3, target: 'enemy',
+    effect: { type: 'phys', mult: 1.45 }, cast: '{a}が、つぼの中から、{t}めがけて飛び出した！', anim: 'a8n_jump',
+    desc: 'つぼから飛び出して、1人に大きなダメージ。',
   },
   m8n_cb_glare: {
     name: 'へびにらみ', kind: 'monster', mp: 4, target: 'enemies',
@@ -80,8 +80,8 @@ export const C8A_ABILITIES = {
   },
   m8n_ms_split: {
     name: 'ふたつにわれる', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.45, hits: 2 }, cast: '{a}が、パカッと2つにわれて、とび回った！', anim: 'a8n_split',
-    desc: '2つにわれてとび回り、敵みんなを2回打つ。',
+    effect: { type: 'phys', mult: 0.45, hits: 2 }, cast: '{a}が、パカッと2つにわれて、飛び回った！', anim: 'a8n_split',
+    desc: '2つにわれて飛び回り、敵みんなを2回打つ。',
   },
   m8n_ms_shine: {
     name: '銀のかがやき', kind: 'monster', mp: 3, target: 'self',
@@ -114,7 +114,7 @@ export const C8A_ABILITIES = {
   m8p_echo: {
     name: 'オウムがえし', kind: 'monster', target: 'enemies',
     effect: { type: 'c8aEcho' }, cast: '{a}「オウムがえしだ！」', anim: 'a8p_echo',
-    desc: '聞き耳の間に覚えた呪文を、敵みんなにはね返す。身を守ると半分になる。',
+    desc: '聞き耳の間に覚えた呪文を、敵みんなに跳ね返す。身を守ると半分になる。',
   },
   m8p_dizzy: {
     name: '目をまわした', kind: 'monster', target: 'self',
@@ -136,7 +136,7 @@ export const C8A_ABILITIES = {
   m8j_laugh: {
     name: '大臣のわらい', kind: 'monster', target: 'enemies',
     effect: { type: 'debuff', stat: 'def', mult: 0.8, chance: 0.5 }, cast: '{a}「フフフ…ハーッハッハ！王国は、わたしのものだ！」', anim: 'a8j_laugh',
-    desc: 'わらい声で、敵みんなの守りを下げることがある。',
+    desc: '笑い声で、敵みんなの守りを下げることがある。',
   },
   m8j_hypno: {
     name: 'さいみんじゅつ', kind: 'monster', target: 'enemy',

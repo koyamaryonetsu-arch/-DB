@@ -51,7 +51,7 @@ function attachShenron(maps) {
 // G12班: 聖はいの 水しょうの台（3つの タリスマンを 持って 行くと 聖はい。world/grail-r88.js）
 function attachGrail(maps) {
   const m = maps[GRAIL_ALTAR.map];
-  if (m) m.npcs.push(npc('r88_grail_altar', '水しょうの台', [GRAIL_ALTAR.x, GRAIL_ALTAR.y], 'r88_grail_altar', 'r88_grail', { dir: 'down' }));
+  if (m) m.npcs.push(npc('r88_grail_altar', '水晶の台', [GRAIL_ALTAR.x, GRAIL_ALTAR.y], 'r88_grail_altar', 'r88_grail', { dir: 'down' }));
 }
 
 // G14班: 第5のせいれいのドレスの 氷の石の台（白銀の湖の 北の ほとり。4つの せいれいの しるしを 持って 行くと ドレス。world/frozen-r88.js）

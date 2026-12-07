@@ -143,7 +143,7 @@ export function roadPresent(scene, ev, fx, anim, actor) {
   // 星くいのよる鳥
   if (fx.type === 'telegraph' && kindOf(actor) === EATER) {
     g.audio.sfx('warn');
-    if (ev.ability === DARK_CHARGE) scene.banner('！よぞらのはばたきの前ぶれ！身を守れ！', 'danger');
+    if (ev.ability === DARK_CHARGE) scene.banner('！よぞらのはばたきの前触れ！身を守れ！', 'danger');
     else scene.banner('！よる鳥が星をねらっている！光を当てて、目をくらませろ！', 'danger');
   }
   if (ev.seStun) {
@@ -162,8 +162,8 @@ export function roadPresent(scene, ev, fx, anim, actor) {
   }
   if (fx.type === 'telegraph' && kindOf(actor) === PENDULA) {
     g.audio.sfx('warn');
-    if (ev.ability === BIG_CHARGE) scene.banner('！大ふりこの前ぶれ！身を守れ！', 'danger');
-    else if (ev.ability === STOP_CHARGE) scene.banner(`！時止めの前ぶれ！${ev.pdAim?.name || 'ねらわれた人'}は身を守れ！`, 'danger');
+    if (ev.ability === BIG_CHARGE) scene.banner('！大ふりこの前触れ！身を守れ！', 'danger');
+    else if (ev.ability === STOP_CHARGE) scene.banner(`！時止めの前触れ！${ev.pdAim?.name || 'ねらわれた人'}は身を守れ！`, 'danger');
   }
   if (ev.pdStop) {
     g.audio.sfx('warn');

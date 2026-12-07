@@ -210,7 +210,7 @@ async function sellLoop(game, ct) {
 
 // ───────────── 教会 ─────────────
 export async function churchUI(game, data) {
-  const ct = new Counter(game, { title: data.title || '教会', keeper: data.keeper || '神父さま', icon: boardIconURL('church') });
+  const ct = new Counter(game, { title: data.title || '教会', keeper: data.keeper || '神父様', icon: boardIconURL('church') });
   let info = data;
   const AGAIN_C = 'ほかにも何かご用かな？';
   let line = 'おお、迷える子羊よ。神の家によくぞ来られた。\n今日はどんなご用かな？';
@@ -279,8 +279,8 @@ export async function churchUI(game, data) {
 function churchHint(action) {
   const text = {
     record: 'おいのりをすると、ここが「いのりの場所」になる。\n全員がたおれたときは、最後においのりした教会で目を覚ますよ。',
-    revive: '死んでしまった仲間を、寄付と引きかえに生き返らせてもらえる。',
-    cure: '毒にかかった仲間を、寄付と引きかえに治してもらえる。',
+    revive: '死んでしまった仲間を、寄付と引き換えに生き返らせてもらえる。',
+    cure: '毒にかかった仲間を、寄付と引き換えに治してもらえる。',
     exit: '',
   }[action];
   if (!text) return null;

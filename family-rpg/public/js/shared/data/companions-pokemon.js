@@ -71,7 +71,7 @@ export const FRIENDS_POKEMON = {
     growth: { hp: 1.2, mp: 0.9, str: 1.0, def: 1.4, agi: 0.9, mag: 1.0, heal: 0.95 },
     learn: KAME,
     evolve: { lv: 50, to: 'blastoise' },
-    note: 'ゼニガメが進化したすがた。なみのりで敵みんなをおし流す。Lv50でカメックスに進化する。',
+    note: 'ゼニガメが進化したすがた。なみのりで敵みんなを押し流す。Lv50でカメックスに進化する。',
   }),
   blastoise: P({
     rank: 'A', names: ['カメ', 'タイホウ', 'ドンガメ', 'カメすけ'],

@@ -43,7 +43,7 @@ const TR = { src: 'c10r' };
 const TG = { src: 'c10g' };
 const TREASURE = {
   // 赤: 炎の山の 下の 古い 道
-  c10rt_lava_mail: { ...A('heavy', 4, K.r2), ...TR, name: 'ようがん石のよろい', bonus: { hp: 56, def: 8 }, resist: { fire: 0.8 }, desc: '冷えたようがんの、黒い石をつないだよろい。HPと守りが上がる。炎に強い。' },
+  c10rt_lava_mail: { ...A('heavy', 4, K.r2), ...TR, name: '溶岩石のよろい', bonus: { hp: 56, def: 8 }, resist: { fire: 0.8 }, desc: '冷えたようがんの、黒い石をつないだよろい。HPと守りが上がる。炎に強い。' },
   c10rt_road_helm: { ...H(true, 4, K.r5), ...TR, name: '古道の番人のかぶと', bonus: { hp: 50, str: 12 }, resist: { fire: 0.85 }, desc: '古い道を守っていた番人の、赤いかざりのかぶと。HPと力が上がる。炎に少し強い。' },
   // おまけの 部屋（赤の 道。緑の 音で つるが のびる かべの 先）
   c10rt_vine_gi: { ...A('gi', 4, K.rBonus), ...TR, name: 'つるまきの道着', bonus: { agi: 16, str: 14 }, resist: { fire: 0.85, wind: 0.9 }, desc: '緑のつるが、くるくるまきついた道着。素早さと力が上がる。炎に少し強い。' },

@@ -8,7 +8,7 @@ export const SHOPS_EARTH = {
     name: 'ハネノの武器屋',
     kind: 'weapon',
     keeper: '武器屋のハネビト',
-    hello: 'いらっしゃい…！\n影の城がうかんでから、町じゅうのかじ屋が、夜もねずに打った武器よ。\nどれにする？',
+    hello: 'いらっしゃい…！\n影の城がうかんでから、町じゅうの鍛冶屋が、夜もねずに打った武器よ。\nどれにする？',
     items: HANONO9_SHOP_WEAPONS,
   },
   hanono9_armor: {

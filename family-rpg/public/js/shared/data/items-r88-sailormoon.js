@@ -25,15 +25,15 @@ export const GRAIL_ALTAR = { map: 'overworld', x: 98, y: 86 };
 
 const GEAR = {
   // ───── うさぎの スティック（生まれ変わる）─────
-  r88_sm_stick1: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'うさぎのムーンスティック', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 8, heal: 6 }, look: 'moonstick', desc: '先に三日月のかざりがついた、始めのスティック。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治す。かじ屋できたえると……？' },
+  r88_sm_stick1: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'うさぎのムーンスティック', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 8, heal: 6 }, look: 'moonstick', desc: '先に三日月のかざりがついた、始めのスティック。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治す。鍛冶屋できたえると……？' },
   r88_sm_stick2: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'キューティムーンロッド', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 12, heal: 8 }, look: 'heartrod', desc: 'ハートの形に、つばさのかざりがついたロッド。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治す。' },
   r88_sm_stick3: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'スパイラルハートムーンロッド', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 16, heal: 10 }, look: 'heartrod', desc: 'ハートのまわりを、リボンがくるくるまいたロッド。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治す。' },
   r88_sm_stick4: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'カレイドムーンスコープ', fx: [{ k: 'el_light', v: 7 }], bonus: { mag: 20, heal: 12, agi: 4 }, look: 'crystal', desc: '中をのぞくと、まんげきょうのように光がうつる、細い剣の形のスティック。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治す。' },
   r88_sm_stick5: { ...weapon('staff', 'den'), ...S, name: 'エターナルティアル', fx: [{ k: 'el_light', v: 8 }], bonus: { mag: 26, heal: 18, agi: 6 }, use: { ability: 'r88u_sm_eternal' }, look: 'wing', desc: '天使のつばさのような、白くかがやくスティック。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治して、HPを回復する。' },
   // ───── 変身の 品（生まれ変わる）─────
-  r88_sm_brooch: { ...acc('mei'), ...S, name: '変身ブローチ', bonus: { hp: 40, agi: 4 }, desc: 'ふたを開けると変身できる、金色のブローチ。最大HPが上がる。かじ屋できたえると……？' },
-  r88_sm_crystalstar: { ...acc('mei'), ...S, name: 'クリスタルスター', bonus: { mag: 14, hp: 30 }, desc: '星の形の変身ブローチ。まん中で、銀水しょうが光る。攻撃魔力が上がる。かじ屋できたえると……？' },
-  r88_sm_cosmic: { ...acc('mei'), ...S, name: 'コズミックハート・コンパクト', fx: [{ k: 'mpregen', v: 6 }], bonus: { mag: 12, hp: 30 }, desc: 'ハートの形の変身ブローチ。中の銀水しょうも、ハートの形になった。行動するたびにMPが少し回復する。' },
+  r88_sm_brooch: { ...acc('mei'), ...S, name: '変身ブローチ', bonus: { hp: 40, agi: 4 }, desc: 'ふたを開けると変身できる、金色のブローチ。最大HPが上がる。鍛冶屋できたえると……？' },
+  r88_sm_crystalstar: { ...acc('mei'), ...S, name: 'クリスタルスター', bonus: { mag: 14, hp: 30 }, desc: '星の形の変身ブローチ。真ん中で、銀水晶が光る。攻撃魔力が上がる。鍛冶屋できたえると……？' },
+  r88_sm_cosmic: { ...acc('mei'), ...S, name: 'コズミックハート・コンパクト', fx: [{ k: 'mpregen', v: 6 }], bonus: { mag: 12, hp: 30 }, desc: 'ハートの形の変身ブローチ。中の銀水晶も、ハートの形になった。行動するたびにMPが少し回復する。' },
   // ───── 4人の 戦士の 変身ペン（そろい）─────
   r88_sm_pen_mercury: { ...acc('fu3'), ...P, name: 'マーキュリーの変身ペン', fx: [{ k: 'res_ice', v: 4 }], desc: '水の星の戦士の、青い変身ペン。氷に強い。4人で1本ずつつけると……？' },
   r88_sm_pen_mars: { ...acc('fu3'), ...P, name: 'マーズの変身ペン', fx: [{ k: 'res_fire', v: 4 }], desc: '火の星の戦士の、赤い変身ペン。炎に強い。4人で1本ずつつけると……？' },
@@ -56,7 +56,7 @@ const GEAR = {
   // ───── 3つの タリスマン（そろえると 聖はい）─────
   r88_sm_sword: { ...weapon('sword', 'mei'), ...T, name: 'スペース・ソード', fx: [{ k: 'crit', v: 6 }], bonus: { str: 6 }, look: 'holy', desc: '天王星の戦士のタリスマン。せめる役の剣。会心の一撃が出やすい。' },
   r88_sm_mirror: { ...shield('mei'), ...T, name: 'ディープ・アクア・ミラー', fx: [{ k: 'counter', v: 6 }], look: 'mirror', desc: '海王星の戦士のタリスマン。本当のすがたを見つける手鏡。ときどきやりかえす。' },
-  r88_sm_orb: { ...acc('mei'), ...T, name: 'ガーネット・オーブ', bonus: { def: 14, hp: 20 }, desc: 'めい王星の戦士のタリスマン。守る役の、赤むらさきの玉。守備力が上がる。' },
+  r88_sm_orb: { ...acc('mei'), ...T, name: 'ガーネット・オーブ', bonus: { def: 14, hp: 20 }, desc: '冥王星の戦士のタリスマン。守る役の、赤むらさきの玉。守備力が上がる。' },
   r88_sm_rod: { ...weapon('staff', 'mei'), ...S, name: 'ガーネット・ロッド', fx: [{ k: 'el_dark', v: 6 }], bonus: { mag: 10 }, look: 'ankh', desc: '時の門番の戦士の、かぎの形の長いロッド。ふつうの攻撃が闇になる。' },
   r88_sm_grail: { ...acc('den'), ...S, name: '聖はい', fx: [{ k: 'mpregen', v: 8 }], bonus: { hp: 96, mag: 48, heal: 42, def: 30, agi: 30 }, desc: '3つのタリスマンがそろうと、あらわれる金色のさかずき。行動するたびにMPが回復する。' },
   r88_sm_glaive: { ...weapon('spear', 'den'), ...S, name: 'サイレンス・グレイブ', fx: [{ k: 'el_dark', v: 8 }], bonus: { mag: 20, hp: 40 }, use: { ability: 'r88u_sm_silence' }, look: 'glaive', desc: '土星の戦士の、大きなかまの形のやり。ふつうの攻撃が闇になる。使うと、仲間全員を守るかべを作る。' },
@@ -66,8 +66,8 @@ const GEAR = {
   r88_sm_stecki: { ...weapon('staff', 'fu3'), ...S, name: '黒いステッキ', bonus: { agi: 10 }, look: 'cane', desc: '月夜のしんしの、のびちぢみする黒いステッキ。素早さが上がる。' },
   r88_sm_luna: { ...acc('fu3'), ...S, name: '三日月のしるし', bonus: { mp: 30 }, desc: '黒いネコのひたいの、金色の三日月のしるし。最大MPが上がる。' },
   // ───── ライバルの 品 ─────
-  r88_sm_beryl: { ...weapon('staff', 'mei'), ...S, name: '黒水しょうのつえ', fx: [{ k: 'el_dark', v: 6 }], bonus: { mag: 12 }, look: 'crystal', desc: '闇の国の女王の、黒い水しょうの玉がついたつえ。ふつうの攻撃が闇になる。' },
-  r88_sm_pierce: { ...acc('mei'), ...S, name: 'じゃ黒水しょうのピアス', bonus: { mag: 18 }, resist: { confuse: 1.3 }, desc: '黒い月の一族の、黒い水しょうのピアス。攻撃魔力が上がるが、混乱にかかりやすい。' },
+  r88_sm_beryl: { ...weapon('staff', 'mei'), ...S, name: '黒水晶のつえ', fx: [{ k: 'el_dark', v: 6 }], bonus: { mag: 12 }, look: 'crystal', desc: '闇の国の女王の、黒い水晶の玉がついたつえ。ふつうの攻撃が闇になる。' },
+  r88_sm_pierce: { ...acc('mei'), ...S, name: 'じゃ黒水晶のピアス', bonus: { mag: 18 }, resist: { confuse: 1.3 }, desc: '黒い月の一族の、黒い水晶のピアス。攻撃魔力が上がるが、混乱にかかりやすい。' },
   r88_sm_bracelet: { ...acc('mei'), ...S, name: '金のブレスレット', bonus: { str: 24, mag: 10, hp: -60 }, desc: '銀河の戦士の、金色のうでわ。とても強い力が出るが、つけた人の命の力をすいとる。力が大きく上がるが、最大HPが下がる。' },
 };
 priceUp(GEAR);

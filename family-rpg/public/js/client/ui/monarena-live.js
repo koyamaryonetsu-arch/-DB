@@ -17,7 +17,7 @@ import { MONARENA_EXTRA, monArenaPickTeam, monArenaTeamCards, monArenaCss } from
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const evenText = (even) => (even ? 'レベルをそろえる' : 'そのままの強さ');
 const EVEN_NOTE = '「そのままの強さ」…おたがい、今のレベルのままで戦う。\n「レベルをそろえる」…両方の魔物が、みんな同じレベルになって戦う。小さい子の魔物でも、いい勝負！';
-const HINT = '家族と2人で闘技場に来て、その場で対戦を申しこむ。\n相手が「受ける」と、おたがいに4ひきを選んで、コマンドを選んで戦うよ。\n（「めいれいさせろ」の魔物は、自分でコマンドを選ぶ）';
+const HINT = '家族と2人で闘技場に来て、その場で対戦を申し込む。\n相手が「受ける」と、おたがいに4ひきを選んで、コマンドを選んで戦うよ。\n（「めいれいさせろ」の魔物は、自分でコマンドを選ぶ）';
 // 知らせが こない 時間（これより 長いと 通信が とぎれたと 見る。サーバーは 2.5びょうごとに 送る）
 const LOST_MS = 9000;
 
@@ -184,7 +184,7 @@ function personInfo(p, rec, note = '') {
   box.append(el('div', { class: 'bank-row' }, el('span', { text: '戦える魔物' }), el('span', { text: `${p.mons}ひき` })));
   const r = rec?.[p.charId];
   box.append(el('div', { class: 'bank-row' }, el('span', { text: 'その場の対戦の記録' }), el('span', { class: 'gold', text: r ? `${r.w}勝${r.l}敗` : 'まだ' })));
-  if (!p.can) box.append(el('div', { class: 'mona-note small', text: `今は申しこめない（${p.why}）` }));
+  if (!p.can) box.append(el('div', { class: 'mona-note small', text: `今は申し込めない（${p.why}）` }));
   if (note) box.append(el('div', { class: 'mona-note small', text: note }));
   return box;
 }
@@ -203,16 +203,16 @@ async function waitAnswer(ctx, id, name) {
     left.textContent = ms ? `あと${Math.ceil(ms / 1000)}びょう` : '';
   };
   ct.info(el('div', { class: 'ct-item' }, el('div', { class: 'mona-h', text: `${name}のへんじを待っている…` }), el('div', { class: 'bank-row' }, el('span', { text: 'のこり' }), left),
-    el('div', { class: 'mona-note small', text: `${name}の画面に、申しこみのまどが出ているよ。\n「受ける」を選んでもらってね。` })));
+    el('div', { class: 'mona-note small', text: `${name}の画面に、申し込みのまどが出ているよ。\n「受ける」を選んでもらってね。` })));
   tick();
   const iv = setInterval(tick, 500);
   try {
     let first = true;
     for (;;) {
       const it = await guarded(ct, id, async () => {
-        if (first) await ct.say(`${name}に申しこんだよ！\nへんじを待っているね…`);
+        if (first) await ct.say(`${name}に申し込んだよ！\nへんじを待っているね…`);
         first = false;
-        return ct.pick([{ value: 'stop', label: '申しこみをやめる' }], { back: null });
+        return ct.pick([{ value: 'stop', label: '申し込みをやめる' }], { back: null });
       });
       if (ct.closed) return 'closed';
       const c = curOf(id);
@@ -229,7 +229,7 @@ async function waitAnswer(ctx, id, name) {
       }
       if (it?.value === 'stop') {
         await svcLive(game, { op: 'cancel', id });
-        live.cur = { ...(curOf(id) || { id }), state: 'end', text: '申しこみをやめたよ。' };
+        live.cur = { ...(curOf(id) || { id }), state: 'end', text: '申し込みをやめたよ。' };
         await endSay(ct, id);
         return 'end';
       }
@@ -264,7 +264,7 @@ async function liveRun(ctx) {
       const people = r.people || [];
       if (!people.length) {
         ct.info(el('div', { class: 'ct-item' }, el('div', { class: 'mona-note small', text: HINT })));
-        const a = await ct.ask('今、闘技場には、ほかの家族がいないみたい。\n家族にも闘技場に来てもらってから、申しこんでね。', ['もう一度さがす', 'もどる']);
+        const a = await ct.ask('今、闘技場には、ほかの家族がいないみたい。\n家族にも闘技場に来てもらってから、申し込んでね。', ['もう一度さがす', 'もどる']);
         if (a === 0) continue;
         return null;
       }
@@ -273,14 +273,14 @@ async function liveRun(ctx) {
       start = Math.min(start, people.length - 1);
       if (!people[start]?.can) start = Math.max(0, people.findIndex((p) => p.can));
       ct.info(personInfo(people[start], r.rec));
-      await ct.say('だれに対戦を申しこむ？\n（今、闘技場にいる家族だよ）');
+      await ct.say('だれに対戦を申し込む？\n（今、闘技場にいる家族だよ）');
       const it = await ct.pick(items, { start, onMove: (x) => ct.info(x?.value === 'again' ? null : personInfo(people[x.value], r.rec)) });
       if (ct.closed || !it) return null;
       if (it.value === 'again') continue;
       start = it.value;
       const p = people[it.value];
       ct.info(personInfo(p, r.rec, EVEN_NOTE));
-      const ev = await ct.ask(`${p.name}に申しこむんだね。\n強さは、どうする？`, ['そのままの強さ', 'レベルをそろえる', 'やめる']);
+      const ev = await ct.ask(`${p.name}に申し込むんだね。\n強さは、どうする？`, ['そのままの強さ', 'レベルをそろえる', 'やめる']);
       if (ct.closed) return null;
       if (ev !== 0 && ev !== 1) continue;
       const res = await svcLive(game, { op: 'invite', sid: p.sid, even: ev === 1 });
@@ -290,7 +290,7 @@ async function liveRun(ctx) {
       }
       if (!res?.ok || !res.me) {
         ct.info(null);
-        await ct.say(res?.text || 'うまく申しこめなかった…');
+        await ct.say(res?.text || 'うまく申し込めなかった…');
         await ct.tap(2400);
         continue;
       }
@@ -352,7 +352,7 @@ function askBox(game, m) {
       const left = el('div', { class: 'small muted', text: '' });
       const box = el('div', { class: 'win panel center-panel mona-ask', style: { width: 'min(92vw, 520px)', zIndex: CONFIRM_Z + 1, background: 'var(--win-solid)' } },
         el('div', { class: 'gold', text: 'モンスター闘技場' }),
-        el('div', { style: { whiteSpace: 'pre-line', margin: '0.3em 0 0.5em' }, text: `${m.opp}から、魔物の対戦の申しこみが来た！\n強さ:「${evenText(m.even)}」${m.even ? `（みんなレベル${m.evenLv || 50}）` : ''}\n受ける？` }),
+        el('div', { style: { whiteSpace: 'pre-line', margin: '0.3em 0 0.5em' }, text: `${m.opp}から、魔物の対戦の申し込みが来た！\n強さ:「${evenText(m.even)}」${m.even ? `（みんなレベル${m.evenLv || 50}）` : ''}\n受ける？` }),
         left, menu.root);
       const t0 = Date.now();
       const tick = () => {

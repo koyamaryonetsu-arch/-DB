@@ -69,7 +69,7 @@ export const MONSTERS_POKEMON = {
     name: 'フシギダネ', lv: 13, hp: 140, mp: 40, str: 44, def: 46, agi: 36, mag: 44,
     race: 'plant', size: 's', hit: 'bite', resist: { fire: 1.5, ice: 1.3, wind: 1.3, bolt: 0.7, poison: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'pk_vinewhip' }, { w: 1, id: 'pk_sleeppowder' }],
-    desc: 'せなかに大きなたねをせおった魔物。たねはお日さまの光をあびて、少しずつ大きくなる。',
+    desc: 'せなかに大きなたねをせおった魔物。たねはお日様の光をあびて、少しずつ大きくなる。',
   }),
   ivysaur: mon({
     name: 'フシギソウ', lv: 30, hp: 330, mp: 70, str: 88, def: 86, agi: 60, mag: 84,
@@ -81,7 +81,7 @@ export const MONSTERS_POKEMON = {
     name: 'フシギバナ', lv: 48, hp: 840, mp: 110, str: 150, def: 150, agi: 70, mag: 160,
     race: 'plant', size: 'l', hit: 'bite', resist: { fire: 1.4, ice: 1.2, wind: 1.2, bolt: 0.5, poison: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'pk_solarbeam' }, { w: 1, id: 'pk_razorleaf' }, { w: 1, id: 'pk_sleeppowder', cond: 'notRecent:pk_sleeppowder' }],
-    desc: 'フシギソウが進化したすがた。せなかの大きな花が、お日さまの光を集めて、光の線をうち出す。',
+    desc: 'フシギソウが進化したすがた。せなかの大きな花が、お日様の光を集めて、光の線をうち出す。',
   }),
   // ───── イーブイと 石で 進化した すがた ─────
   eevee: mon({

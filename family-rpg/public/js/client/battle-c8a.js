@@ -254,7 +254,7 @@ export function c8aPresent(scene, ev, fx, anim, actor) {
   if (ev.c8aEcho) {
     if (ev.c8aEcho.n) {
       scene.shake?.(800, 8);
-      scene.banner(`オウムがえし…！覚えた呪文が${ev.c8aEcho.n}つ、はね返ってきた！`, 'danger');
+      scene.banner(`オウムがえし…！覚えた呪文が${ev.c8aEcho.n}つ、跳ね返ってきた！`, 'danger');
     } else {
       g.audio.sfx('sparkle');
       scene.banner('イアゴンは何も覚えていない！目をまわした！', 'combo');

@@ -79,7 +79,7 @@ export function c10dRespawn(world, s, note = '') {
     if (G && G.map !== s.map) world.placeSession(s, G.map, G.landing.x + 0.5, G.landing.y + 0.5, 'up', true);
     else place10d(world, s, G ? G.landing : POS[s.map].entry);
   }
-  world.send(s, { t: 'toast', afterBattle: true, text: `${s.char.name}は、おどり場で、目を覚ました。${lines.length ? `\n${lines.join('\n')}` : ''}${note ? `\n${note}` : ''}` });
+  world.send(s, { t: 'toast', afterBattle: true, text: `${s.char.name}は、踊り場で、目を覚ました。${lines.length ? `\n${lines.join('\n')}` : ''}${note ? `\n${note}` : ''}` });
   return true;
 }
 // 門の 戦いの 前（台本の call）: 負けた 時に 数える しるし / 勝った 時: しるしを 消す

@@ -132,7 +132,7 @@ const WORK_NPCS = [
   ['fq_stage_tailor', '仕立て屋のおばあさん', 'elder', 'fq_stage_tailor', 'duna', Z, 20, 32, { show: SHOWN }],
   ['fq_stage_v1', '船乗りのおじさん', 'fq_sailor', 'fq_stage_voice1', 'duna', Z, 40, 32, { show: SHOWN }],
   ['fq_stage_v2', '港の女の子', 'girl', 'fq_stage_voice2', 'duna', Z, 31, 28, { show: SHOWN, wander: 1 }],
-  ['fq_stage_v3', '年よりの漁師', 'oldman', 'fq_stage_voice3', 'duna', Z, 45, 32, { show: SHOWN }],
+  ['fq_stage_v3', '年寄りの漁師', 'oldman', 'fq_stage_voice3', 'duna', Z, 45, 32, { show: SHOWN }],
   ...[[24, 27, 'woman'], [26, 28, 'boy'], [29, 28, 'merchant'], [31, 26, 'girl'], [33, 27, 'fq_sailor']].map(([x, y, look], i) => [`fq_stage_fan${i + 1}`, 'ステージのお客さん', look, 'fq_stage_fan', 'duna', Z, x, y, { show: opened(WQ.stageDone), dir: 'up' }]),
   // 7. ハミル: 役場の 人・こわれた 橋（西の 岸の 見えない しらべる 所。ぶつかると 話せる）・村の 人の 声・橋が できた あとの 水くみの 人
   ['fq_bridge_officer', '村の役場のサミール', 'fq_officer', 'fq_bridge_officer', 'south', Z, 27, 35, { show: SHOWN }],

@@ -494,7 +494,7 @@ test('画面: その場の 対戦を 受付に つなぐ・game.js が 知らせ
   const files = gameFiles().filter((f) => /monarena-live\.js$/.test(f));
   assert.equal(files.length, 2);
   for (const f of files) {
-    const bad = checkFile(f).filter((x) => x.kind === 'kanji' || x.kind === 'space');
+    const bad = checkFile(f).filter((x) => x.kind !== 'kana');
     assert.equal(bad.length, 0, `${f}: ${JSON.stringify(bad.slice(0, 5))}`);
   }
 });

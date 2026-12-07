@@ -275,5 +275,5 @@ test('漢字の きまり: おうぎの ファイルは 漢字・スペース・
   const f = 'public/js/shared/data/abilities-ougi.js';
   assert.ok(gameFiles().some((x) => x.endsWith(f)), 'gameFiles に ある');
   const res = checkFile(gameFiles().find((x) => x.endsWith(f)));
-  assert.deepEqual(res.filter((r) => r.kind === 'kanji' || r.kind === 'space'), []);
+  assert.deepEqual(res.filter((r) => r.kind !== 'kana'), []);
 });

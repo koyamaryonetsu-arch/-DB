@@ -30,10 +30,10 @@ const FORGE_GEAR = {
   f6_magma_mail: { ...FA(6, 'heavy', K[6]), name: 'マグマのよろい', bonus: { agi: -1 }, resist: { fire: 0.8 }, desc: '炎の石と鉄をかさねた、赤黒いよろい。炎に強い。' },
   f6_snow_shield: { ...FS(6, 1), name: '雪の花のたて', bonus: { hp: 8 }, resist: { ice: 0.8 }, desc: '氷のかけらで、雪の花のもようをえがいたたて。HPが少し上がる。氷に強い。' },
   // ───── ランク7（水の都ドゥーナ。貝がら・竜のうろこ）─────
-  f7_pearl_fan: { ...FW(7, 'fan', K[7]), name: 'しんじゅのおうぎ', bonus: { agi: 4, mag: 4 }, desc: '白い貝がらをみがいて、ならべたおうぎ。' },
-  f7_coral_staff: { ...FW(7, 'staff', K[7]), name: 'さんごのつえ', bonus: { mag: 29, heal: 16 }, desc: 'きれいな貝がらと魔法の粉で作った、ピンク色のつえ。' },
+  f7_pearl_fan: { ...FW(7, 'fan', K[7]), name: 'しんじゅのおうぎ', bonus: { agi: 4, mag: 4 }, desc: '白い貝殻をみがいて、ならべたおうぎ。' },
+  f7_coral_staff: { ...FW(7, 'staff', K[7]), name: 'さんごのつえ', bonus: { mag: 29, heal: 16 }, desc: 'きれいな貝殻と魔法の粉で作った、ピンク色のつえ。' },
   f7_scale_gi: { ...FA(7, 'gi', K[7]), name: '竜うろこの道着', bonus: { agi: 4 }, resist: { fire: 0.85 }, upMat: 'dragon_scale', desc: '竜のうろこを、えりとそでにぬいつけた道着。炎に少し強い。' },
-  f7_tide_helm: { ...FH(7, true, 1.1), name: 'しおさいのかぶと', bonus: { hp: 10 }, resist: { ice: 0.85 }, desc: '貝がらでかざったかぶと。耳をすますと、波の音がする。' },
+  f7_tide_helm: { ...FH(7, true, 1.1), name: 'しおさいのかぶと', bonus: { hp: 10 }, resist: { ice: 0.85 }, desc: '貝殻でかざったかぶと。耳をすますと、波の音がする。' },
   // ───── ランク8（第4章クリア。雲のわた・大地のかけら・星の砂）─────
   f8_cloud_sword: { ...FW(8, 'sword', K[8]), name: '雲切りの剣', bonus: { agi: 4 }, desc: '雲のわたでみがいた、うすくて軽い剣。' },
   f8_land_axe: { ...FW(8, 'axe', 1.11), name: '大地のかけらのオノ', bonus: { str: 4 }, desc: '大地のかけらをオノの先にした、ずっしり重いオノ。' },

@@ -648,7 +648,7 @@ function finishBattle(world, ctx) {
     // 負けても 物語が すすむ 戦い（encounters の loseOk）では へらない
     for (const m of sessions) {
       if (ctx.opts.loseOk) {
-        perSession[m.id] = { lines: [`${m.char.name}たちは力つきた…`] };
+        perSession[m.id] = { lines: [`${m.char.name}たちは力尽きた…`] };
         continue;
       }
       // ひみつのダンジョンの 中では お金は へらない（入口の 広間で 目を覚ます。world/secret.js）

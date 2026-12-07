@@ -48,7 +48,7 @@ export const MONSTERS_C9A = {
     race: 'beast', size: 'm', hit: 'bite', region: 6,
     resist: { fire: 1.35, ice: 0.7, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_boomerang', 80] },
     actions: [{ w: 3, id: 'm9n_wf_fang' }, { w: 2, id: 'm9n_wf_dash', cond: 'notRecent:m9n_wf_dash' }, { w: 1, id: 'm9n_wf_howl', cond: 'notRecent:m9n_wf_howl' }, { w: 1, id: 'attack' }],
-    desc: 'ながれ星の光をあびた、はぐれウルフ。毛なみに、星くずがきらきら光る。炎がよく効く。',
+    desc: '流れ星の光をあびた、はぐれウルフ。毛並みに、星くずがきらきら光る。炎がよく効く。',
   },
   // 星くずキノコ: 星の 光で 大きく なった ねむりキノコ
   c9a_star_kinoko: {
@@ -56,7 +56,7 @@ export const MONSTERS_C9A = {
     race: 'plant', size: 'm', hit: 'claw', region: 6,
     resist: { fire: 1.35, ice: 0.9, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.3, sleep: 0, confuse: 0.4 }, drops: { common: ['moon_drop', 18], rare: ['c7i_snow_hat', 80] },
     actions: [{ w: 3, id: 'm9n_kn_bonk' }, { w: 2, id: 'm9n_kn_spore', cond: 'notRecent:m9n_kn_spore' }, { w: 1, id: 'm9n_kn_glow', cond: 'hpBelow:0.6' }, { w: 1, id: 'attack' }],
-    desc: 'ながれ星の光で、大きくなったねむりキノコ。かさの星もようが、ちかちか光る。炎がよく効く。',
+    desc: '流れ星の光で、大きくなったねむりキノコ。かさの星もようが、ちかちか光る。炎がよく効く。',
   },
   // 星くずランプの精: 星の 光を すいこんで 明るく なった ランプの精
   c9a_star_lamp: {
@@ -64,7 +64,7 @@ export const MONSTERS_C9A = {
     race: 'spirit', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { fire: 0.3, ice: 1.35, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_robe', 80] },
     actions: [{ w: 3, id: 'm9n_lp_fire' }, { w: 2, id: 'm9n_lp_flare', cond: 'notRecent:m9n_lp_flare' }, { w: 1, id: 'm9n_lp_dazzle', cond: 'notRecent:m9n_lp_dazzle' }, { w: 1, id: 'attack' }],
-    desc: 'ながれ星の光をすいこんだ、ランプの精。ほのおの中に、小さな星がまたたく。氷がよく効く。',
+    desc: '流れ星の光をすいこんだ、ランプの精。ほのおの中に、小さな星がまたたく。氷がよく効く。',
   },
 
   // ── 星の石の地下道（Lv97〜98）──

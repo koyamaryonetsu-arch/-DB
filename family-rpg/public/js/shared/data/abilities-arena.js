@@ -14,7 +14,7 @@ export const ARENA_ABILITIES = {
     desc: '力こぶを見せつけて、攻撃力を上げる。',
   },
   m_ar1_charge: {
-    name: 'ばくれつの前ぶれ', kind: 'monster', target: 'self',
+    name: 'ばくれつの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar1_bomb' }, cast: '{a}は、大きく息をすって、両うでに力をためている…！', anim: 'charge',
     desc: '次の番に「ばくれつかぶとわり」。身を守ろう。',
   },
@@ -50,7 +50,7 @@ export const ARENA_ABILITIES = {
   // ───── ランク3の 王者: ランプの大魔人（光っている 間は 呪文を はね返す）─────
   m_ar3_blaze: {
     name: '魔人のほのお', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [44, 56], thr: 99 }, cast: '{a}は、ランプのけむりから、ほのおのうずをふき出した！', anim: 'fire_wave',
+    effect: { type: 'magic', element: 'fire', base: [44, 56], thr: 99 }, cast: '{a}は、ランプのけむりから、ほのおのうずを吹き出した！', anim: 'fire_wave',
     desc: 'ほのおのうずで、敵みんなにダメージ。',
   },
   m_ar3_fist: {
@@ -61,7 +61,7 @@ export const ARENA_ABILITIES = {
   m_ar3_glow: {
     name: '魔人の光', kind: 'monster', target: 'self',
     effect: { type: 'reflect', kind: 'glow' }, cast: '{a}の体が、金色にまぶしく光り始めた！', anim: 'mirror_glow',
-    desc: '体が金色に光る。次の番まで、呪文をはね返す。',
+    desc: '体が金色に光る。次の番まで、呪文を跳ね返す。',
   },
   m_ar3_lamp_fire: {
     name: 'ランプのほのお', kind: 'monster', mp: 4, target: 'enemy',
@@ -119,7 +119,7 @@ export const ARENA_ABILITIES = {
   },
   m_ar5_sweep: {
     name: 'なぎはらい', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.78 }, cast: '{a}は、大剣を大きくふり回した！', anim: 'hit_all',
+    effect: { type: 'phys', mult: 0.78 }, cast: '{a}は、大剣を大きく振り回した！', anim: 'hit_all',
     desc: '大剣で、敵みんなをなぎはらう。',
   },
   m_ar5_roar: {
@@ -130,12 +130,12 @@ export const ARENA_ABILITIES = {
   m_ar5_raise: {
     name: '王者のかまえ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar5_gather' }, cast: '{a}は、大剣を、まっすぐ天にかかげた…！', anim: 'charge',
-    desc: '大技のかまえ（1つめの前ぶれ）。',
+    desc: '大技のかまえ（1つめの前触れ）。',
   },
   m_ar5_gather: {
     name: '王者の気', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar5_finish' }, cast: '{a}の大剣に、王者の気が、どんどん集まり始めた…！！\n（次は大技だ！身を守ろう！）', anim: 'charge',
-    desc: '大技のかまえ（2つめの前ぶれ）。次の番に「王者の一撃」。',
+    desc: '大技のかまえ（2つめの前触れ）。次の番に「王者の一撃」。',
   },
   m_ar5_finish: {
     name: '王者の一撃', kind: 'monster', target: 'enemies',
@@ -182,7 +182,7 @@ export const ARENA_ABILITIES = {
     desc: '七色の光線で、1人に大ダメージ。',
   },
   m_ar7_charge: {
-    name: 'にじの前ぶれ', kind: 'monster', target: 'self',
+    name: 'にじの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar7_rainbow' }, cast: '{a}のまわりに、七色の光が集まり始めた…！\n（次は大技だ！身を守ろう！）', anim: 'charge',
     desc: '次の番に「にじのさばき」。身を守ろう。',
   },
@@ -215,7 +215,7 @@ export const ARENA_ABILITIES = {
   },
   m_ar8_fist: {
     name: '弟子のれんだ', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 0.62, hits: 3 }, cast: '{a}は、{t}に、すばやいれんだをくり出した！', anim: 'punch',
+    effect: { type: 'phys', mult: 0.62, hits: 3 }, cast: '{a}は、{t}に、すばやいれんだを繰り出した！', anim: 'punch',
     desc: 'すばやい3回のれんだ。',
   },
   m_ar8_cheer: {
@@ -242,11 +242,11 @@ export const ARENA_ABILITIES = {
   },
   m_ar9_tail: {
     name: '竜のしっぽ', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.72 }, cast: '{a}は、大きなしっぽを、ぶうんとふり回した！', anim: 'hit_all',
+    effect: { type: 'phys', mult: 0.72 }, cast: '{a}は、大きなしっぽを、ぶうんと振り回した！', anim: 'hit_all',
     desc: 'しっぽで、敵みんなをなぎはらう。',
   },
   m_ar9_fire_inhale: {
-    name: '炎の前ぶれ', kind: 'monster', target: 'self',
+    name: '炎の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar9_fire_blast' }, cast: '{a}は、むねいっぱいに、大きく息をすいこんだ…！\n（口のおくが、まっかに光っている！）', anim: 'charge',
     desc: '次の番に「ほのおの大ブレス」。身を守ろう。',
   },
@@ -256,13 +256,13 @@ export const ARENA_ABILITIES = {
     desc: '炎のブレスで、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
   m_ar9_ice_inhale: {
-    name: '氷の前ぶれ', kind: 'monster', target: 'self',
+    name: '氷の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar9_ice_blast' }, cast: '{a}は、むねいっぱいに、大きく息をすいこんだ…！\n（まわりの空気が、きんきんにひえていく！）', anim: 'charge',
     desc: '次の番に「こおりの大ブレス」。身を守ろう。',
   },
   m_ar9_ice_blast: {
     name: 'こおりの大ブレス', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [195, 215], thr: 99 }, cast: '{a}の、こおりの大ブレス！\n闘技場が、まっ白なふぶきにつつまれた！', anim: 'blizzard',
+    effect: { type: 'magic', element: 'ice', base: [195, 215], thr: 99 }, cast: '{a}の、こおりの大ブレス！\n闘技場が、真っ白なふぶきにつつまれた！', anim: 'blizzard',
     desc: '氷のブレスで、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
   m_ar9_fire_call: {
@@ -295,7 +295,7 @@ export const ARENA_ABILITIES = {
   },
   m_ar10_claw: {
     name: '大王者のツメ', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.5 }, cast: '{a}は、金色のツメで、{t}を打ちすえた！', anim: 'slash_heavy',
+    effect: { type: 'phys', mult: 1.5 }, cast: '{a}は、金色のツメで、{t}を打ち据えた！', anim: 'slash_heavy',
     desc: '金色のツメで、1人に大ダメージ。',
   },
   m_ar10_roar: {
@@ -319,7 +319,7 @@ export const ARENA_ABILITIES = {
     desc: '3人の合体技。敵みんなに、とても大きなダメージ。生きている仲間が少ないほど弱くなり、1人だけでは出せない。',
   },
   m_ar10_dive: {
-    name: 'ひこ星のきゅうこうか', kind: 'monster', target: 'enemy',
+    name: '彦星のきゅうこうか', kind: 'monster', target: 'enemy',
     effect: { type: 'phys', mult: 0.62, hits: 3 }, cast: '{a}は、空の上から、{t}にむかって3回つっこんできた！', anim: 'tackle',
     desc: '空からつっこんで、1人に3回攻撃する。',
   },
@@ -329,7 +329,7 @@ export const ARENA_ABILITIES = {
     desc: '風で、敵みんなにダメージ。',
   },
   m_ar10_song: {
-    name: 'おり姫の歌', kind: 'monster', mp: 8, target: 'ally',
+    name: '織姫の歌', kind: 'monster', mp: 8, target: 'ally',
     effect: { type: 'heal', base: [900, 1000] }, cast: '{a}は、やさしい歌で、{t}をつつんだ！\n「まだまだ、がんばって！」', anim: 'heal1',
     desc: '仲間1人のHPを回復する。',
   },
@@ -343,7 +343,7 @@ export const ARENA_ABILITIES = {
   //   （こおる・とける。こおりを とかす・こおらせるは battle-arena.js の arFreeze と ダメージの しかけ）─────
   m_ar11_claw: {
     name: '白銀のツメ', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.5, element: 'ice' }, cast: '{a}は、こおりのツメで、{t}を打ちすえた！', anim: 'slash_heavy',
+    effect: { type: 'phys', mult: 1.5, element: 'ice' }, cast: '{a}は、こおりのツメで、{t}を打ち据えた！', anim: 'slash_heavy',
     desc: 'こおりのツメで、1人に大ダメージ。',
   },
   m_ar11_icicle: {
@@ -352,13 +352,13 @@ export const ARENA_ABILITIES = {
     desc: 'つららを落として、敵みんなにダメージ。',
   },
   m_ar11_inhale: {
-    name: 'ふぶきの前ぶれ', kind: 'monster', target: 'self',
+    name: 'ふぶきの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar11_blizzard' }, cast: '{a}は、こおった体で、むねいっぱいに息をすいこんだ…！\n（まわりに、雪がうずをまき始めた！）', anim: 'charge',
     desc: '次の番に「ぜったいれいどの大ふぶき」。身を守ろう。炎でこおりをとかすと止まる。',
   },
   m_ar11_blizzard: {
     name: 'ぜったいれいどの大ふぶき', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [210, 230], thr: 99 }, cast: '{a}の、ぜったいれいどの大ふぶき！\n闘技場が、まっ白にこおりついた！', anim: 'blizzard',
+    effect: { type: 'magic', element: 'ice', base: [210, 230], thr: 99 }, cast: '{a}の、ぜったいれいどの大ふぶき！\n闘技場が、真っ白にこおりついた！', anim: 'blizzard',
     desc: '大ふぶきで、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
   m_ar11_refreeze: {
@@ -395,7 +395,7 @@ export const ARENA_ABILITIES = {
     desc: '大きな波で、敵みんなにダメージ。',
   },
   m_ar12_inhale: {
-    name: '大うずの前ぶれ', kind: 'monster', target: 'self',
+    name: '大うずの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar12_maelstrom' }, cast: '{a}は、あわの中で、ぐるぐると回り始めた…！\n（闘技場の水が、大きくうずをまき始めた！）', anim: 'charge',
     desc: '次の番に「深海の大うずしお」。身を守ろう。',
   },
@@ -439,7 +439,7 @@ export const ARENA_ABILITIES = {
   },
   m_ar13_gears: {
     name: '歯車のあらし', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.72 }, cast: '{a}の体から、たくさんの歯車がとび出した！', anim: 'hit_all',
+    effect: { type: 'phys', mult: 0.72 }, cast: '{a}の体から、たくさんの歯車が飛び出した！', anim: 'hit_all',
     desc: '歯車をとばして、敵みんなにダメージ。',
   },
   m_ar13_flip: {
@@ -453,7 +453,7 @@ export const ARENA_ABILITIES = {
     desc: '砂時計をさかさまにしてから受けたダメージを、まきもどす。',
   },
   m_ar13_inhale: {
-    name: '時のあらしの前ぶれ', kind: 'monster', target: 'self',
+    name: '時のあらしの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar13_storm' }, cast: '{a}の歯車が、ものすごい速さで回り始めた…！\n（闘技場の時計が、ぐるぐると回り出した！）', anim: 'charge',
     desc: '次の番に「時のはざまの大あらし」。身を守ろう。',
   },

@@ -39,7 +39,7 @@ const TK = { src: 'c8r' };
 const TREASURE = {
   // 月のつばさ（鏡）
   c8rt_moon_pendant: { ...C(), ...TK, name: '月のつばさのペンダント', bonus: { mag: 19, heal: 19, agi: 12, hp: 42 }, resist: { light: 0.85, dark: 0.85 }, desc: '月の鏡のかけらがうかぶペンダント。だれでも装備でき、魔力と回復の力が上がる。' },
-  c8rt_moon_helm: { ...H(true, 4, K.moon_2), ...TK, name: '月かげのかぶと', bonus: { hp: 38, str: 7 }, resist: { light: 0.85, dark: 0.85 }, desc: '鏡のように光る、銀色のかぶと。光と闇に少し強い。' },
+  c8rt_moon_helm: { ...H(true, 4, K.moon_2), ...TK, name: '月影のかぶと', bonus: { hp: 38, str: 7 }, resist: { light: 0.85, dark: 0.85 }, desc: '鏡のように光る、銀色のかぶと。光と闇に少し強い。' },
   // 青火のつばさ（見えない 道）
   c8rt_fire_boomerang: { ...W('boomerang', 4, 1.98), ...TK, name: '青火のブーメラン', bonus: { agi: 15, str: 10 }, resist: { fire: 0.85 }, desc: '青い火のようにゆらめくブーメラン。投げると、見えない道もてらす。炎に少し強い。' },
   c8rt_fire_gi: { ...A('gi', 4, K.fire_2), ...TK, name: '青火の道着', bonus: { str: 17, agi: 16, hp: 40 }, resist: { fire: 0.85, dark: 0.85 }, desc: '青い火のもようの道着。力と素早さが上がる。炎と闇に少し強い。' },

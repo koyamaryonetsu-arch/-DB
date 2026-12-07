@@ -78,7 +78,7 @@ export const PHANTOM_JOBS = {
     conds: [{ use: ['support'], goal: 1500, text: '補助の技を1500回使う' }, { stat: 'heal', goal: 50000, text: '回復量の合計5万' }],
   },
   detective_king: {
-    name: '名探てい王', masters: ['meitantei', 'oshiri_tantei'],
+    name: '名探偵王', masters: ['meitantei', 'oshiri_tantei'],
     conds: [{ use: ['deduce'], goal: 500, text: '推理・調べる技を500回使う' }, { stat: 'dmg', goal: 100000, text: 'あたえたダメージの合計10万' }],
   },
   galaxy_queen: {
@@ -90,7 +90,7 @@ export const PHANTOM_JOBS = {
     conds: [{ use: ['attackSpell'], goal: 1000, text: '攻撃の呪文を1000回使う' }, { stat: 'dmgSpell', goal: 500000, text: '呪文のダメージの合計50万' }],
   },
   sword_saint: {
-    name: '天下無そうの剣聖', masters: ['hiten', 'abarenbo_shogun'],
+    name: '天下無双の剣聖', masters: ['hiten', 'abarenbo_shogun'],
     conds: [{ use: ['sword'], goal: 1000, text: '剣の技を1000回使う' }, { stat: 'crit', goal: 300, text: '会心の一撃を300回出す' }],
   },
   cosmic_okan: {
@@ -115,12 +115,12 @@ export const PHANTOM_JOBS = {
     conds: [{ use: ['fist'], goal: 1000, text: '素手の技を1000回使う' }, { use: ['counter'], goal: 200, text: 'カウンターのかまえの技を200回使う' }],
   },
   chaos_gunshi: {
-    name: '混とんの大軍師', masters: ['doramata', 'hoshin_gunshi'],
+    name: '混沌の大軍師', masters: ['doramata', 'hoshin_gunshi'],
     conds: [{ use: ['attackSpell'], goal: 500, text: '攻撃の呪文を500回使う' }, { use: ['sakusen'], goal: 500, text: '作戦の技を500回使う' }, { stat: 'dmgSpell', goal: 400000, text: '呪文のダメージの合計40万' }],
   },
   // 第86回 A班（docs/plan-r86-phantom-a.md。タグの きめ方は 下の tagsOf の さいご）
   yokai_bridge: {
-    name: '人とようかいのかけ橋', masters: ['bakuryuha', 'jigoku_sensei'],
+    name: '人とようかいの架け橋', masters: ['bakuryuha', 'jigoku_sensei'],
     conds: [{ use: ['kabau'], goal: 500, text: 'かばう・守る技を500回使う' }, { use: ['yokai'], goal: 500, text: 'つめ・風・おにの手の技を500回使う' }],
   },
   ryujin_kenshi: {

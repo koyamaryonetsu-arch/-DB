@@ -55,9 +55,9 @@ export const ITEMS_CH3 = {
 
   // ───── 素材 ─────
   ice_crystal: { name: '氷のかけら', type: 'mat', price: 0, sell: 22, desc: 'とけない氷のかけら。氷の装備の素材になる。' },
-  flame_stone: { name: '炎の石', type: 'mat', price: 0, sell: 26, desc: '中で炎がゆれている石。鉱山でほり出される。' },
+  flame_stone: { name: '炎の石', type: 'mat', price: 0, sell: 26, desc: '中で炎がゆれている石。鉱山で掘り出される。' },
   star_iron: { name: '星の鉄', type: 'mat', price: 0, sell: 300, desc: '空から落ちてきた星のかけら。伝説の武器の素材になるという。' },
-  white_snowball: { name: 'まっ白な雪玉', type: 'mat', price: 0, sell: 2, desc: 'ゆきだるまんが持っていた、まっ白な雪玉。とけない。' },
+  white_snowball: { name: '真っ白な雪玉', type: 'mat', price: 0, sell: 2, desc: 'ゆきだるまんが持っていた、真っ白な雪玉。とけない。' },
 
   // ───── だいじな もの ─────
   eternal_ice: { name: '万年氷', type: 'key', desc: '氷の洞窟のおくの、何万年もとけない氷。' },

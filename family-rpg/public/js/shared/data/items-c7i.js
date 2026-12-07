@@ -87,7 +87,7 @@ const BOSS = {
   },
   // カイの影: 1人 1つの アクセサリーと、影のブーメラン（今までで いちばん 強い ブーメラン）
   c7h_shadow_charm: {
-    ...C(3), ...PB, boss: 'c7_shadow', unique: true, name: '星かげのお守り', bonus: { hp: 104, str: 28, def: 24, mag: 28, agi: 26, heal: 20 }, resist: { dark: 0.6, paralyze: 0.6, fire: 0.8 },
+    ...C(3), ...PB, boss: 'c7_shadow', unique: true, name: '星影のお守り', bonus: { hp: 104, str: 28, def: 24, mag: 28, agi: 26, heal: 20 }, resist: { dark: 0.6, paralyze: 0.6, fire: 0.8 },
     desc: 'カイの影が消えたあとに、のこっていた星のかけら。だれでも装備でき、すべての力が大きく上がる。闇に強く、マヒしにくい。',
   },
   c7h_shadow_boomerang: {
@@ -99,7 +99,7 @@ const BOSS = {
 // ───── 時をこえる手紙の ごほうび（src: 'letter7'。千年前で うめた 物が、今の その 場所で 見つかる）─────
 const LT = { src: 'letter7' };
 const LETTER = {
-  c7il_snow_necklace: { ...C(4), ...LT, name: '千年の雪の首かざり', bonus: { hp: 44, str: 13, mag: 13, agi: 14, heal: 11 }, resist: { ice: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった首かざり。だれでも装備でき、すべての力が上がる。' },
+  c7il_snow_necklace: { ...C(4), ...LT, name: '千年の雪の首飾り', bonus: { hp: 44, str: 13, mag: 13, agi: 14, heal: 11 }, resist: { ice: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった首飾り。だれでも装備でき、すべての力が上がる。' },
   c7il_keeper_boomerang: { ...W('boomerang', 4, LK), ...LT, name: '竜守りのブーメラン', bonus: { agi: 12, str: 8 }, resist: { ice: 0.8 }, desc: '竜守りの村の子どもが、千年前に作ったブーメラン。氷に強い。' },
   c7il_peak_gi: { ...A('gi', 4, LK), ...LT, name: '雪山の道着', bonus: { str: 13, agi: 14, hp: 34 }, resist: { ice: 0.8, paralyze: 0.6 }, desc: '雪山で、けいこをする人の道着。力と素早さが上がる。マヒしにくい。' },
   c7il_keeper_helm: { ...H(true, 4, LK), ...LT, name: '竜守りのかぶと', bonus: { hp: 42, def: 6 }, resist: { fire: 0.8, sleep: 0.6 }, desc: '千年前の竜守りが、かぶっていたかぶと。炎に強く、ねむりにくい。' },

@@ -145,13 +145,13 @@ const MAIN = [
   // 第35回: お知らせ（ui/news.js。まだ 読んでいない 物が あると ●）
   { label: 'お知らせ', value: 'news' },
   // 第51回 B: 家族のけいじ板（まだ 見ていない 知らせが あると ●）
-  { label: 'けいじ板', value: 'fboard' },
+  { label: '掲示板', value: 'fboard' },
   { label: '設定', value: 'settings' },
   { label: '終わる', value: 'quit' },
 ];
 
 // 第35回: 道具の 分類の タブ（メニューの 道具）
-const ITEM_TABS = [['use', '消もう品'], ['equip', '装備品'], ['key', '大事な物'], ['mat', '素材'], ['tmap', '宝の地図']];
+const ITEM_TABS = [['use', '消耗品'], ['equip', '装備品'], ['key', '大事な物'], ['mat', '素材'], ['tmap', '宝の地図']];
 const GEAR_TYPES = new Set(['weapon', 'armor', 'shield', 'head', 'acc']);
 // 一覧の 行（itemsList の items）が どの タブか
 export function itemTabOf(row) {
@@ -1019,7 +1019,7 @@ export class FieldMenu {
       el('div', { class: 'tabs' }, ...SKILL_TABS.map(([id, label]) => (id === 'list' && !simple ? learnTab() : el('button', { class: `btn ${mode === id ? 'sel' : ''}`, text: label, onclick: () => go(id) })))),
       // 第106回: コントローラーは L・R（左右は 1画面）
       // 第107回: 2れつの 表（お気に入り）は 上下で 同じ れつ・左右で となり（はしで 1画面）
-      active ? el('div', { class: 'tab-hint', text: g.input.pad?.on ? `コントローラー：L・Rでタブ・${mode === 'fav' ? PAD_GRID_HINT : '左右で1画面'}` : '◀ ▶（左右）でタブを切りかえ' }) : null);
+      active ? el('div', { class: 'tab-hint', text: g.input.pad?.on ? `コントローラー：L・Rでタブ・${mode === 'fav' ? PAD_GRID_HINT : '左右で1画面'}` : '◀ ▶（左右）でタブを切り替え' }) : null);
     box.append(head);
     if (simple) {
       this.favGrab = null;
@@ -1292,7 +1292,7 @@ export class FieldMenu {
           }
         }
         box.append(el('div', { class: grab ? 'small muted' : 'detail', text: grab
-          ? `「${abilityFor(grab.ids[grab.pos], c).name}」をつかんでいる。${touch ? '▲▼◀▶で動かして「おく」。ほかの技をタップすると、そこと入れかわる。' : '十字キーで動かして、決定でおく。Bでやめる（元にもどる）。'}`
+          ? `「${abilityFor(grab.ids[grab.pos], c).name}」をつかんでいる。${touch ? '▲▼◀▶で動かして「おく」。ほかの技をタップすると、そこと入れ替わる。' : '十字キーで動かして、決定でおく。Bでやめる（元にもどる）。'}`
           : simple ? '戦いの「★」のタブと同じならび（呪文と特技に分かれる）。選ぶと「お気に入りからはずす」を選べる。'
             : '戦いの「★」のタブと同じならび（呪文と特技に分かれる）。選ぶと「動かす」「はずす」「命令の一覧に出さない」を選べる。動かすと、つかんだ技を十字キーで動かせる。' }));
       } else if (favs.length) {
@@ -1391,11 +1391,11 @@ export class FieldMenu {
       // 第106回: コントローラーは L・R で 上の タブ・L2・R2 で 種類（職業）・左右で 1画面
       // 第107回: L・R の 上の タブに 見方も 入った。左右は となり（はしで 1画面）
       if (g.input.pad?.on) head.append(el('div', { class: 'tab-hint pad-hint', text: `コントローラー：L・Rで上のタブと見方・L2・R2で種類・Yで見方・${PAD_GRID_HINT}` }));
-      else if (!touch) head.append(el('div', { class: 'tab-hint', text: 'L・R（Q・E）で種類・Yで見方・◀ ▶（左右のはし）で上のタブを切りかえ' }));
+      else if (!touch) head.append(el('div', { class: 'tab-hint', text: 'L・R（Q・E）で種類・Yで見方・◀ ▶（左右のはし）で上のタブを切り替え' }));
       // 選んでいる 種類（職業）の タブが 見えるように（横に ながい とき）
       requestAnimationFrame(() => subBar.querySelector('.btn.sel')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
     } else if (g.input.pad?.on) head.append(el('div', { class: 'tab-hint pad-hint', text: `今の職業の技が先（強い技が上）・L・Rで上のタブ・${PAD_GRID_HINT}` }));
-    else if (!touch) head.append(el('div', { class: 'tab-hint', text: '今の職業の技が先（強い技が上）・◀ ▶（左右のはし）で上のタブを切りかえ' }));
+    else if (!touch) head.append(el('div', { class: 'tab-hint', text: '今の職業の技が先（強い技が上）・◀ ▶（左右のはし）で上のタブを切り替え' }));
     // 技の わく: ★ … お気に入り / かくす … 命令の 一覧に 出さない（わくも 点線）/ 他 … 今の 職業 いがいの 技
     const favSet = new Set(c.favorites || []);
     const row = (id) => {
@@ -1646,12 +1646,12 @@ export class FieldMenu {
       onMove: (it) => {
         if (it.value === '__best') detail.textContent = 'ふくろの中から、攻撃力・守備力がいちばん上がる武器・よろい・たて・かぶとを選ぶ（アクセサリーはそのまま）\n何が何に変わるかを見てから、決められる';
         else if (it.value === '__look') detail.textContent = LOOK_HELP;
-        else if (it.value === '__shape') detail.textContent = '武器の形をかえる。その職業が持てる形だけ選べる（きたえた回数・れん金の効果はそのまま）';
+        else if (it.value === '__shape') detail.textContent = '武器の形をかえる。その職業が持てる形だけ選べる（きたえた回数・錬金の効果はそのまま）';
         else {
           const eid = c.equip?.[it.value];
           // 第64回 ⑥c: れん金で つけた 効果（data/gear-fx.js）
           const fl = eid ? fxListOf(c, eid) : [];
-          detail.textContent = eid ? `E ${ITEMS[eid].name}（装備している）${fl.length ? `\nれん金の効果：${fl.map((x) => fxText(x.k, x.v)).join('・')}` : ''}\n${itemDetail(eid, mons, c)}` : '';
+          detail.textContent = eid ? `E ${ITEMS[eid].name}（装備している）${fl.length ? `\n錬金の効果：${fl.map((x) => fxText(x.k, x.v)).join('・')}` : ''}\n${itemDetail(eid, mons, c)}` : '';
         }
       },
       onSelect: async (it) => {
@@ -1754,7 +1754,7 @@ export class FieldMenu {
       ...keys.map((k) => el('button', { class: `btn ${k === mode ? 'on' : ''}`, 'data-k': k, text: GEAR_SORTS[k], onclick: (e) => { e.stopPropagation(); setMode(k, m); } })),
       // 左右の キー（スマホは ウインドウの 十字キー）でも 切りかえられる
       // 第106回: コントローラーは L・R（左右は 1画面）
-      g.input.pad?.on ? el('span', { class: 'tab-hint', text: 'L・Rで切りかえ' }) : !g.input.touch || g.input.padOn ? el('span', { class: 'tab-hint', text: '◀▶で切りかえ' }) : null)) : null;
+      g.input.pad?.on ? el('span', { class: 'tab-hint', text: 'L・Rで切り替え' }) : !g.input.touch || g.input.padOn ? el('span', { class: 'tab-hint', text: '◀▶で切り替え' }) : null)) : null;
     const onSide = head ? (d, m) => setMode(keys[(keys.indexOf(mode) + d + keys.length) % keys.length], m) : null;
     // 第64回: くらべる まど（今の 装備 → えらんでいる 物。どちらも 装備 そのものの 強さ）
     // 第76回: 大きな まどに（よこ画面は 右・たて画面は 下）。今の 強さと もとの 強さ・同じだけ きたえると（client/ui/equip-compare.js）
@@ -1795,7 +1795,7 @@ export class FieldMenu {
         el('div', { text: `${c.name}：${cur ? ITEMS[cur].name : 'なし'} → ${ITEMS[id].name}` }),
         el('div', { text: `${m.char.name}：${ITEMS[id].name} → ${back ? ITEMS[cur].name : 'なし'}` }),
         ...(cur && !back ? [el('div', { class: 'muted small', text: `（${ITEMS[cur].name}は${m.char.name}には装備できないので、ふくろにしまう）` })] : []));
-      const ok = await this.pick(`${m.char.name}が装備している。\n装備を入れかえる？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], { body, cls: 'eq-swap-pop' });
+      const ok = await this.pick(`${m.char.name}が装備している。\n装備を入れ替える？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], { body, cls: 'eq-swap-pop' });
       if (ok !== 'yes') return false;
       g.net.send({ t: 'menu', action: 'swapEquip', slot, who, from: m.key });
       return true;
@@ -2061,13 +2061,13 @@ export class FieldMenu {
     }
     box.append(...rows);
     if (!active) {
-      box.append(el('div', { class: 'detail', text: `遊んでいる家族をパーティーにさそえる。仲間はルミナの町の酒場で探したり入れかえたりできる。\n近くにいる仲間はいっしょに戦う。はなれている仲間も、戦っている場所へかけつけると、とちゅうから参加できる。\n「ならびを変える」で順番を変えられる（先頭ほど敵にねらわれやすい）。${g.me.wagon ? '\n「総入れかえ」で、戦う仲間（1〜4番目）と馬車の仲間（5〜8番目）をまとめて決められる。' : ''}` }));
+      box.append(el('div', { class: 'detail', text: `遊んでいる家族をパーティーにさそえる。仲間はルミナの町の酒場で探したり入れ替えたりできる。\n近くにいる仲間はいっしょに戦う。はなれている仲間も、戦っている場所へかけつけると、とちゅうから参加できる。\n「ならびを変える」で順番を変えられる（先頭ほど敵にねらわれやすい）。${g.me.wagon ? '\n「総入れ替え」で、戦う仲間（1〜4番目）と馬車の仲間（5〜8番目）をまとめて決められる。' : ''}` }));
       return box;
     }
     const acts = [];
     // 総入れかえ（1〜4番目が 戦う 仲間、5〜8番目が 馬車。ui/wagon.js）
     const mates = (g.me.partyKeys || []).length + (g.me.wagonKeys || []).length;
-    if (g.me.wagon && (iAmLeader || !p) && mates) acts.push({ label: '総入れかえ', value: { a: 'arrange' } });
+    if (g.me.wagon && (iAmLeader || !p) && mates) acts.push({ label: '総入れ替え', value: { a: 'arrange' } });
     if (iAmLeader && (p?.supports?.length || 0) >= 1) acts.push({ label: 'ならびを変える', value: { a: 'order' } });
     if (g.me.wagon) acts.push({ label: '馬車', value: { a: 'wagon' } });
     const others = (g.players || []).filter((x) => x.sid !== g.sid && x.partyId !== p?.id && !x.away);
@@ -2086,7 +2086,7 @@ export class FieldMenu {
         if (v.a === 'wagon') return this.pushView(() => wagonMenuView(this, true));
         if (v.a === 'arrange') {
           if (!wagonHereClient(g)) {
-            toast('馬車は入り口で待っている。\n（洞窟や塔の中では乗りかえられない）');
+            toast('馬車は入り口で待っている。\n（洞窟や塔の中では乗り換えられない）');
             this.sfx('buzz');
             return;
           }
@@ -2191,7 +2191,7 @@ export class FieldMenu {
       if (s.bred) join.append(el('span', { class: 'good', text: '★配合で生んだ' }));
       // 第53回 D: 配合で 生んだ 色ちがい（図鑑の color_<しゅるい>）
       const colors = Object.keys(VARIANT_KINDS).filter((k) => s.raw[`color_${k}`] > 0);
-      if (colors.length) join.append(el('span', { class: 'good', text: `★色ちがい：${colors.map((k) => VARIANT_KINDS[k].prefix).join('・')}` }));
+      if (colors.length) join.append(el('span', { class: 'good', text: `★色違い：${colors.map((k) => VARIANT_KINDS[k].prefix).join('・')}` }));
       const notes = [
         tier && hint ? `配合でも生まれる（${hint}）` : '',
         // 森の主の あとの 夢（魔物の心）より 前
@@ -2416,7 +2416,7 @@ export class FieldMenu {
       { label: W.all, value: '__allOn', right: 'すべて', cls: 'off-all', disabled: !offCount(ids) },
       { label: W.none, value: '__allOff', right: 'すべて', cls: 'off-all', disabled: offCount(ids) === ids.length },
       { header: true, label: '種類ごと', cls: 'off-hdr' },
-      { label: '種類を選んで切りかえる', value: '__kind', right: '▶', cls: 'off-all' },
+      { label: '種類を選んで切り替える', value: '__kind', right: '▶', cls: 'off-all' },
       ...(cur === every ? [] : [
         { label: `このタブを${W.all}`, value: '__tabOn', right: cur.label, cls: 'off-all off-tab', disabled: !offCount(shown) },
         { label: `このタブを${W.none}`, value: '__tabOff', right: cur.label, cls: 'off-all off-tab', disabled: offCount(shown) === shown.length },
@@ -2474,10 +2474,10 @@ export class FieldMenu {
       },
     });
     // 操作の ヒント（コントローラー・キーボード・タッチ）
-    const hint = el('div', { class: 'tab-hint', text: g.input.pad?.on ? 'コントローラー：L・Rでタブ・Yで見方・左右で1画面' : g.input.touch ? 'タブ・見方のボタンをタップ' : '◀ ▶（左右）でタブ・Yキーで見方を切りかえ' });
+    const hint = el('div', { class: 'tab-hint', text: g.input.pad?.on ? 'コントローラー：L・Rでタブ・Yで見方・左右で1画面' : g.input.touch ? 'タブ・見方のボタンをタップ' : '◀ ▶（左右）でタブ・Yキーで見方を切り替え' });
     box.append(tabBar, hint, m.root, el('div', { class: 'detail', text: cmd
-      ? `選ぶたびに「出す／出さない」が切りかわる。\n「出さない」にした技は、自分で命令する時（主人公・「めいれいさせろ」の仲間）に、戦いの技の一覧に出ない。オートで使うかは「オートで使う技を選ぶ」で決める。フィールドで使う時は出る。\n呪文・技のメニューで技を選んでも切りかえられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切りかえる」は選んだ種類の技、「このタブを…」は右に出ているタブの技。`
-      : `選ぶたびに「使う／使わない」が切りかわる。\n「使わない」にした技は、オートや作戦で戦う時に使わない。自分で命令する時の技の一覧には出る（出さない技は「命令で出す技を選ぶ」で決める）。戦いの技の一覧でも切りかえられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切りかえる」は選んだ種類の技、「このタブを…」は右に出ているタブの技。` }));
+      ? `選ぶたびに「出す／出さない」が切り替わる。\n「出さない」にした技は、自分で命令する時（主人公・「めいれいさせろ」の仲間）に、戦いの技の一覧に出ない。オートで使うかは「オートで使う技を選ぶ」で決める。フィールドで使う時は出る。\n呪文・技のメニューで技を選んでも切り替えられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切り替える」は選んだ種類の技、「このタブを…」は右に出ているタブの技。`
+      : `選ぶたびに「使う／使わない」が切り替わる。\n「使わない」にした技は、オートや作戦で戦う時に使わない。自分で命令する時の技の一覧には出る（出さない技は「命令で出す技を選ぶ」で決める）。戦いの技の一覧でも切り替えられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切り替える」は選んだ種類の技、「このタブを…」は右に出ているタブの技。` }));
     requestAnimationFrame(() => tabBar.querySelector('.btn.sel')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
     return box;
   }
@@ -2594,8 +2594,8 @@ export class FieldMenu {
       box.append(el('div', {
         class: 'detail',
         text: g.input.touch
-          ? '操作: 画面の左側（左手用は右側、片手は下の半分）をさわるとそこにスティックが出る（指を動かして移動）。「ボタンのならび」で、たて持ちの時のボタンの場所を変えられる。「走る」ボタンで走る／歩くを切りかえ。Aで話す・決定、Bでメニュー。メニューは右上の「✕ 閉じる」か、外をタップで閉じる\nメニューやお店などのウインドウは、直接タップするほかに、十字キー（▲▼◀▶）とA・Bでも選べる（「ウインドウの十字キー」で出さないこともできる）\n戦いの呪文・特技は、上の札をタップで種類を切りかえ。技の一覧の左右のはしの◀▶で、次の（前の）技のまとまりへ\n戦いの作戦は、コマンドの「作戦」か、味方のつよさのまどをタップで変えられる（ターンは使わない。コントローラーはSELECT・STARTでも）'
-          : `操作: 矢印/WASDで移動、Shiftをおしながらで走る、Z/Enterで話す・決定、X/Escでメニュー・もどる、Mでマップ、Cでチャット${quickList(c).length ? `、Tで${quickLabel(quickItemOf(c)) || '大事な物'}（すぐ使う）` : ''}\n戦いの呪文・特技: Q・E（コントローラーのL・R）で種類を切りかえ。左右は、列のはしでおすと次の（前の）技のまとまりへ\n戦いの作戦: コマンドの「作戦」・Mキー（コントローラーはSELECT・START）・味方のつよさのまどをクリックで変えられる（ターンは使わない）`,
+          ? '操作: 画面の左側（左手用は右側、片手は下の半分）をさわるとそこにスティックが出る（指を動かして移動）。「ボタンのならび」で、たて持ちの時のボタンの場所を変えられる。「走る」ボタンで走る／歩くを切り替え。Aで話す・決定、Bでメニュー。メニューは右上の「✕ 閉じる」か、外をタップで閉じる\nメニューやお店などのウインドウは、直接タップするほかに、十字キー（▲▼◀▶）とA・Bでも選べる（「ウインドウの十字キー」で出さないこともできる）\n戦いの呪文・特技は、上の札をタップで種類を切り替え。技の一覧の左右のはしの◀▶で、次の（前の）技のまとまりへ\n戦いの作戦は、コマンドの「作戦」か、味方のつよさのまどをタップで変えられる（ターンは使わない。コントローラーはSELECT・STARTでも）'
+          : `操作: 矢印/WASDで移動、Shiftをおしながらで走る、Z/Enterで話す・決定、X/Escでメニュー・もどる、Mでマップ、Cでチャット${quickList(c).length ? `、Tで${quickLabel(quickItemOf(c)) || '大事な物'}（すぐ使う）` : ''}\n戦いの呪文・特技: Q・E（コントローラーのL・R）で種類を切り替え。左右は、列のはしでおすと次の（前の）技のまとまりへ\n戦いの作戦: コマンドの「作戦」・Mキー（コントローラーはSELECT・START）・味方のつよさのまどをクリックで変えられる（ターンは使わない）`,
       }));
       return box;
     }
@@ -2723,7 +2723,7 @@ export class FieldMenu {
       },
     });
     const foeNote = `敵の強さをハード（1.2倍）・ベリーハード（1.5倍）・スーパーハード（2倍）にすると、魔物のHP・MP・攻撃・守り・素早さ・魔力がその倍になる（もらえる経験値・ゴールド・落とす物は同じ）。パーティーでは、リーダーの設定で戦う。${lead ? `\n今は${lead.name}の設定で戦っている：${foeName(leadRate || 1)}` : ''}`;
-    box.append(m.root, el('div', { class: 'detail', text: `ゲームの難しさ: 目的地のしるしを「出さない」にすると、地図のしるしと仲間の「行き先は〇〇のほう」が出なくなる。経験値を0.75倍・0.5倍・0.25倍・0.1倍にすると、レベルが上がりにくくなる（仲間・馬車の仲間も同じ）。\n${foeNote}\nウェイトをONにすると、コマンドを選ぶ間は戦いの時間が止まる（じっくり考えたい人におすすめ）\n「タップ1回で決定」がOFFの時は、道具や呪文などの一覧は、1回目のタップで選んで、同じ所をもう1回タップで決定（スクロールを指で止めても決まらない）。ONにすると、1回のタップで決定\n音楽の音を「前の音」にすると、前までの音楽の鳴り方にもどる。音の重さを「かるい」にすると、音のひびきと重ねを止めて、スマホが軽くなる。まわりの音は、町のざわめきや波・風の音（新しい音の時だけ）\nメニューの表示を「かんたん」にすると、呪文・技の画面がかんたんになる（覚えた技は、今の職業の技が先で強い技が上。お気に入りのならびかえと、命令の一覧に出さない技の切りかえは出さない。前に決めたことは、そのまま戦いで使われる）。キャラごとに決められる` +(quickList(c).length ? '\n大事な物のボタン: 時の砂時計などを、画面の右上のボタン（使える場所だけ出る）・コントローラーのボタン・キーボードのTで、すぐ使える。「道具」の「大事な物」からも選べる' : '') + (g.input.touch ? '\n画面が消えると家族との通信がとぎれやすいので「画面を消さない」はONがおすすめ' : '') }));
+    box.append(m.root, el('div', { class: 'detail', text: `ゲームの難しさ: 目的地のしるしを「出さない」にすると、地図のしるしと仲間の「行き先は〇〇のほう」が出なくなる。経験値を0.75倍・0.5倍・0.25倍・0.1倍にすると、レベルが上がりにくくなる（仲間・馬車の仲間も同じ）。\n${foeNote}\nウェイトをONにすると、コマンドを選ぶ間は戦いの時間が止まる（じっくり考えたい人におすすめ）\n「タップ1回で決定」がOFFの時は、道具や呪文などの一覧は、1回目のタップで選んで、同じ所をもう1回タップで決定（スクロールを指で止めても決まらない）。ONにすると、1回のタップで決定\n音楽の音を「前の音」にすると、前までの音楽の鳴り方にもどる。音の重さを「かるい」にすると、音のひびきと重ねを止めて、スマホが軽くなる。まわりの音は、町のざわめきや波・風の音（新しい音の時だけ）\nメニューの表示を「かんたん」にすると、呪文・技の画面がかんたんになる（覚えた技は、今の職業の技が先で強い技が上。お気に入りのならびかえと、命令の一覧に出さない技の切り替えは出さない。前に決めたことは、そのまま戦いで使われる）。キャラごとに決められる` +(quickList(c).length ? '\n大事な物のボタン: 時の砂時計などを、画面の右上のボタン（使える場所だけ出る）・コントローラーのボタン・キーボードのTで、すぐ使える。「道具」の「大事な物」からも選べる' : '') + (g.input.touch ? '\n画面が消えると家族との通信がとぎれやすいので「画面を消さない」はONがおすすめ' : '') }));
     return box;
   }
 

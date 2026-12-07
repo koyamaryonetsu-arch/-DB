@@ -17,7 +17,7 @@ export const DQM_ABILITIES = {
   dq_royal_press: {
     name: 'ロイヤルプレス', kana: 'ろいやるぷれす', kind: 'monster', mp: 8, target: 'enemies',
     effect: { type: 'phys', mult: 1.0, status: { status: 'paralyze', chance: 0.15, turns: [1, 2] } },
-    desc: '高くとび上がって、女王の重みでおしつぶす。敵全体にダメージ。マヒさせることもある。', cast: '{a}は高くとび上がった！ロイヤルプレス！', anim: 'quake',
+    desc: '高く飛び上がって、女王の重みでおしつぶす。敵全体にダメージ。マヒさせることもある。', cast: '{a}は高く飛び上がった！ロイヤルプレス！', anim: 'quake',
   },
   dq_gold_rain: {
     name: 'ゴールドシャワー', kana: 'ごーるどしゃわー', kind: 'monster', mp: 12, target: 'enemies',
@@ -74,7 +74,7 @@ export const DQM_ABILITIES = {
   dq_bone_king: {
     name: 'ほねの王のいかり', kana: 'ほねのおうのいかり', kind: 'monster', mp: 24, target: 'enemies',
     effect: { type: 'phys', mult: 1.55, element: 'dark', debuff: { stat: 'def', mult: 0.8, dur: 25, chance: 0.5 } },
-    desc: '地面からほねの山がふき上がる、がいこつ王の技。敵全体に闇のダメージ。守備力が下がる敵もいる。', cast: '{a}「ほねの王の力を見よ！」地面から、ほねがふき上がった！', anim: 'dq_bone_king',
+    desc: '地面からほねの山が吹き上がる、がいこつ王の技。敵全体に闇のダメージ。守備力が下がる敵もいる。', cast: '{a}「ほねの王の力を見よ！」地面から、ほねが吹き上がった！', anim: 'dq_bone_king',
   },
 
   // ───────────── せいれい系（こよみのせいれい）─────────────
@@ -145,7 +145,7 @@ export const DQM_ABILITIES = {
   dq_dark_breath: {
     name: 'やみのいき', kana: 'やみのいき', kind: 'monster', mp: 14, target: 'enemies',
     effect: { type: 'magic', element: 'dark', base: [80, 100], thr: 50, breath: true },
-    desc: 'まっ黒なけむりのような、闇の息をはく。敵全体に闇のダメージ。', cast: '{a}は、まっ黒な息をはいた！', anim: 'breath',
+    desc: '真っ黒なけむりのような、闇の息をはく。敵全体に闇のダメージ。', cast: '{a}は、真っ黒な息をはいた！', anim: 'breath',
   },
   dq_dragon_lord: {
     name: '竜王へんしん', kana: 'りゅうおうへんしん', kind: 'monster', mp: 32, target: 'enemies',

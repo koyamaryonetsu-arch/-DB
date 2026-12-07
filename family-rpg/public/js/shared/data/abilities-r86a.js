@@ -58,7 +58,7 @@ export const R86A_ABILITIES = {
   kb_kaeshi: {
     name: 'ためた力の返し風', kana: 'ためたちからのかえしかぜ', kind: 'skill', job: 'yokai_bridge', mp: 20, target: 'enemies',
     effect: { type: 'phys', mult: 1.25, ...WIND, tameAll: 0.6 },
-    desc: 'かばって受けとめた力を、風にまぜて敵全体へ返す。ためた力が大きいほど、ダメージも大きい。', cast: '{a}「うけとめた分、まとめて返すぜ！」', anim: 'r86a_kaze',
+    desc: 'かばって受け止めた力を、風にまぜて敵全体へ返す。ためた力が大きいほど、ダメージも大きい。', cast: '{a}「うけとめた分、まとめて返すぜ！」', anim: 'r86a_kaze',
   },
   yokai_bridge_sig: {
     name: '人とようかいのきずな', kana: 'ひととようかいのきずな', kind: 'skill', job: 'yokai_bridge', mp: 36, target: 'enemies', role: 'dmg',
@@ -80,12 +80,12 @@ export const R86A_ABILITIES = {
   rs_ryu: {
     name: '火竜をよぶ・竜神', kana: 'かりゅうをよぶりゅうじん', kind: 'skill', job: 'ryujin_kenshi', mp: 7, target: 'self', role: 'dmg',
     effect: { type: 'r85bRyu', set: 'kenshi', pow: 1.25 },
-    desc: '刀にやどした火竜を1ぴきよび出す。さいは・なだれ・まどか・れっしんの4ひきから、自分で選ぶ。火竜ごとに、やくめとMPがちがう。', cast: '{a}の刀から、火竜がとび出した…！', anim: 'r85b_call',
+    desc: '刀にやどした火竜を1ぴき呼び出す。さいは・なだれ・まどか・れっしんの4ひきから、自分で選ぶ。火竜ごとに、やくめとMPがちがう。', cast: '{a}の刀から、火竜が飛び出した…！', anim: 'r85b_call',
   },
   rs_senpu: {
     name: '二色のせんぷう剣', kana: 'ふたいろのせんぷうけん', kind: 'skill', job: 'ryujin_kenshi', mp: 20, target: 'enemies', sword: true,
     effect: { type: 'phys', mult: 1.75, r86a: 'dual' },
-    desc: '雷と炎のつむじ風をまきおこして、敵全体を切る。1体ずつ、今の玉の属性と炎の、よく効く方で当たる。', cast: '{a}は、刀を大きくふり回した！', anim: 'r86a_senpu',
+    desc: '雷と炎のつむじ風をまきおこして、敵全体を切る。1体ずつ、今の玉の属性と炎の、よく効く方で当たる。', cast: '{a}は、刀を大きく振り回した！', anim: 'r86a_senpu',
   },
   rs_kokoro: {
     name: '竜の心', kana: 'りゅうのこころ', kind: 'skill', job: 'ryujin_kenshi', mp: 16, target: 'self', role: 'sup',

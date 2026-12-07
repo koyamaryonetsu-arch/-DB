@@ -490,7 +490,7 @@ function suck(b, c, ev) {
   const g = guardOf(b);
   if (g) {
     t.guards++;
-    ev.lines.push(`${g.name}が、星の子の前に立って、すいこみを受けとめた！`);
+    ev.lines.push(`${g.name}が、星の子の前に立って、すいこみを受け止めた！`);
     ev.fx = { type: 'ability', anim: 'c9t_suck', actor: c.id, targets: [g.id], side: 'enemy' };
     // 人が 動かす キャラ（家族の キャラ）が 受けとめる ときは、人数で 合わせる（few.guard）
     b.physHit(c, g, { mult: tc.suck.mult * (g.kind === 'player' ? tc.guard : 1), acc: 9 }, ev, 'phys');

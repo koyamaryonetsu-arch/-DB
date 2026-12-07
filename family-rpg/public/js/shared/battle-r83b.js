@@ -73,7 +73,7 @@ export function r83bTurnStart(b, c, ev) {
   if (c.oni.awake > 0) {
     c.oni.awake--;
     c.oni.lv = maxSteps(c);
-    ev.lines.push(c.oni.awake > 0 ? `${c.name}のおにの手が、まっ赤にもえている！（のこり${c.oni.awake + 1}回）` : `${c.name}のおにの手が、まっ赤にもえている！（最後の1回）`);
+    ev.lines.push(c.oni.awake > 0 ? `${c.name}のおにの手が、真っ赤にもえている！（のこり${c.oni.awake + 1}回）` : `${c.name}のおにの手が、真っ赤にもえている！（最後の1回）`);
     ev.oniUp = c.id;
     ev.upd.push(c);
     return;
@@ -116,7 +116,7 @@ export function r83bEffect(b, c, a, eff, ev, targets) {
       if (!c.oni) c.oni = { lv: 1, awake: 0, max: 0.6 };
       c.oni.awake = eff.turns || 3;
       c.oni.lv = maxSteps(c);
-      ev.lines.push(`おにの手が目ざめた！（${c.oni.awake}回の番の間、物理の攻撃+${pctText(c)}で、HPがへらない）`);
+      ev.lines.push(`おにの手が目覚めた！（${c.oni.awake}回の番の間、物理の攻撃+${pctText(c)}で、HPがへらない）`);
       ev.oniOn = c.id;
       ev.upd.push(c);
       return true;

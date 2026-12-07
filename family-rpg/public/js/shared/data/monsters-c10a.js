@@ -48,7 +48,7 @@ export const MONSTERS_C10A = {
     race: 'slime', size: 's', hit: 'smash', region: 6,
     resist: { fire: 0.2, ice: 1.4, wind: 1.1, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_shield', 80] },
     actions: [{ w: 3, id: 'm10r_sl_body' }, { w: 2, id: 'm10r_sl_wind', cond: 'notRecent:m10r_sl_wind' }, { w: 1, id: 'behoimi', cond: 'allyHurt' }, { w: 1, id: 'attack' }],
-    desc: 'あつい風をふき出す、黄色いぷるりん。仲間がきずつくと、ベホイミでなおす。氷がよく効く。',
+    desc: 'あつい風を吹き出す、黄色いぷるりん。仲間がきずつくと、ベホイミでなおす。氷がよく効く。',
   },
   // ようがんガメ: せなかに 黒い 石の こうら。こうらの すきまから ようがんが 光る（新しい 絵）
   c10r_turtle: {
@@ -82,7 +82,7 @@ export const MONSTERS_C10A = {
     race: 'plant', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.4, ice: 0.9, wind: 1.2, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['antidote', 14], rare: ['c7i_snow_sword', 80] },
     actions: [{ w: 3, id: 'm10g_vn_whip' }, { w: 2, id: 'm10g_vn_bind', cond: 'notRecent:m10g_vn_bind' }, { w: 1, id: 'm10g_vn_sap' }, { w: 1, id: 'attack' }],
-    desc: '大きな根からのびた、ツタの魔物。足もとから、するするとからみつく。炎と風がよく効く。',
+    desc: '大きな根からのびた、ツタの魔物。足元から、するするとからみつく。炎と風がよく効く。',
   },
   // ねっこカブト: 根を かじる 大きな カブトムシ。つのは 木の 根の 形（新しい 絵）
   c10g_beetle: {
@@ -90,7 +90,7 @@ export const MONSTERS_C10A = {
     race: 'beast', size: 'l', hit: 'smash', region: 6,
     resist: { fire: 1.3, ice: 1.0, wind: 1.0, bolt: 1.3, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['silver_shard', 12], rare: ['c7i_snow_axe', 80] },
     actions: [{ w: 3, id: 'm10g_bt_horn' }, { w: 2, id: 'm10g_bt_charge', cond: 'notRecent:m10g_bt_charge' }, { w: 1, id: 'm10g_bt_guard', cond: 'notRecent:m10g_bt_guard' }, { w: 1, id: 'attack' }],
-    desc: '大きな根をかじって育った、カブトムシ。つのが、木の根のようにえだ分かれしている。炎と雷がよく効く。',
+    desc: '大きな根をかじって育った、カブトムシ。つのが、木の根のように枝分かれしている。炎と雷がよく効く。',
   },
   // はっぱミノムシ: 大きな 葉を まいて、根から ぶら下がる ミノムシ（新しい 絵）
   c10g_bag: {

@@ -231,7 +231,7 @@ export function tokei6Draw(scene, x, m, c, px, py, w, h, base) {
 
 // ───────────── イベントを 見せる とき（client/battle-ch6.js の ch6Present から）─────────────
 const STAGE_BANNER = {
-  sand: '砂時計があらわれた！大砂流の前ぶれに、氷を当てよう！',
+  sand: '砂時計があらわれた！大砂流の前触れに、氷を当てよう！',
   gear: '大歯車が回り始めた！時を覚えたら、雷を2回！',
   pend: '大きなふりこがゆれ始めた！ねらわれたら、身を守れ！',
   bell: '大きなかねがあらわれた！鳴る前に、身を守れ！',

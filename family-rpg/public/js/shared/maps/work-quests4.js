@@ -44,13 +44,13 @@ const until = (done) => ({ all: [OPEN], not: [done] });
 const WORK4_NPCS = [
   // 24. ひみつの温泉: 温泉守りの じいさん・湯けむりの 白い岩（戦うと なくなる）・子ザル・湯治の 旅人・れん金術師の 見習い
   ['fq_spa_host', '温泉守りのイワオ', 'fq_spa_keeper', 'fq_spa_host', 'north', 11, 17, { show: SHOWN }],
-  ['fq_spa_rock', '湯けむりの白い岩', 'mon:fq_white_rock', 'fq_spa_rock', 'north', ROCK_SPOT.x, ROCK_SPOT.y, { show: until(WQ4.spaRock), fixed: true }],
+  ['fq_spa_rock', '湯煙の白い岩', 'mon:fq_white_rock', 'fq_spa_rock', 'north', ROCK_SPOT.x, ROCK_SPOT.y, { show: until(WQ4.spaRock), fixed: true }],
   ['fq_spa_v1', '子ザルのモンタ', 'monkey', 'fq_spa_v1', 'north', 12, 12, { show: SHOWN }],
   ['fq_spa_v2', '湯治の旅人', 'caravan', 'fq_spa_v2', 'north', 5, 11, { show: SHOWN }],
-  ['fq_spa_v3', 'れん金術師見習いのアルト', 'fq_alch_kid', 'fq_spa_v3', 'north', 5, 20, { show: SHOWN }],
+  ['fq_spa_v3', '錬金術師見習いのアルト', 'fq_alch_kid', 'fq_spa_v3', 'north', 5, 20, { show: SHOWN }],
   // 25. ハネノの島の 南: ハネビトの 女の子・友だち・島の はしの 見張り・雲つりの おじいさん
   ['fq_esp_host', 'ハネビトの女の子ソヨ', 'fq_soyo', 'fq_esp_host', 'kumoi', 56, 36, { show: SHOWN }],
-  ['fq_esp_v1', 'ソヨの友だちフワ', 'fq_fuwa', 'fq_esp_v1', 'kumoi', 50, 35, { show: SHOWN, wander: 1 }],
+  ['fq_esp_v1', 'ソヨの友達フワ', 'fq_fuwa', 'fq_esp_v1', 'kumoi', 50, 35, { show: SHOWN, wander: 1 }],
   ['fq_esp_v2', '島のはしの見張り', 'hanebito_guard', 'fq_esp_v2', 'kumoi', 62, 36, { show: SHOWN }],
   ['fq_esp_v3', '雲つりのおじいさん', 'fq_cloud_fisher', 'fq_esp_v3', 'kumoi', 54, 39, { show: SHOWN }],
   // 26. 王家のピラミッドの 前の 広場: はっくつ隊の 隊長・はっくつの あな（いつも ある）・けがを した 人・料理番・見習いの 子ども

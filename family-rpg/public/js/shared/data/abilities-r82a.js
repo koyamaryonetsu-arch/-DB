@@ -38,7 +38,7 @@ export const R82A_ABILITIES = {
   hyb_osuwari: {
     name: 'おすわり！', kana: 'おすわり', kind: 'skill', job: 'hanyo_boy', mp: 2, target: 'ally', role: 'sup',
     effect: { type: 'osuwari' },
-    desc: '首かざりの力で、仲間1人を地面にめりこませる。次に受けるダメージが半分になり、ようかい化もおさまる。', cast: '{a}「おすわり！」', anim: 'guard',
+    desc: '首飾りの力で、仲間1人を地面にめりこませる。次に受けるダメージが半分になり、妖怪化もおさまる。', cast: '{a}「おすわり！」', anim: 'guard',
   },
   hyb_renge: {
     name: 'つめの連げき', kana: 'つめのれんげき', kind: 'skill', job: 'hanyo_boy', mp: 7, target: 'enemy', weapon: FIST,
@@ -46,9 +46,9 @@ export const R82A_ABILITIES = {
     desc: 'つめで、目にもとまらない速さで引っかきつづける。敵1体に4回ダメージ。つめか素手の時に使える。', cast: '{a}の、つめの連げき！', anim: 'r82a_claw',
   },
   hanyo_boy_sig: {
-    name: 'あばれんぼうの大づめ', kana: 'あばれんぼうのおおづめ', kind: 'skill', job: 'hanyo_boy', mp: 9, target: 'enemy', weapon: FIST,
+    name: 'あばれんぼうの大詰め', kana: 'あばれんぼうのおおづめ', kind: 'skill', job: 'hanyo_boy', mp: 9, target: 'enemy', weapon: FIST,
     effect: { type: 'phys', mult: 2.6, youkaiMult: 1.35 },
-    desc: '大きくとび上がって、つめをふり下ろす。敵1体に大ダメージ。ようかい化している間は、さらに強い。つめか素手の時に使える。', cast: '{a}の、あばれんぼうの大づめ！', anim: 'hanyo_boy_sig',
+    desc: '大きく飛び上がって、つめをふり下ろす。敵1体に大ダメージ。妖怪化している間は、さらに強い。つめか素手の時に使える。', cast: '{a}の、あばれんぼうの大詰め！', anim: 'hanyo_boy_sig',
   },
 
   // ───────────── 鉄さいがの使い手（上級職） ─────────────
@@ -100,14 +100,14 @@ export const R82A_ABILITIES = {
     desc: '「おめえらがいるから、おれは戦える！」仲間全員の攻撃力と守備力が上がる。', cast: '{a}「おめえらがいるから、おれは戦える！」', anim: 'warcry',
   },
   iny_kongou: {
-    name: '金ごうそうは', kana: 'こんごうそうは', kind: 'skill', job: 'inuyasha', mp: 16, target: 'enemies', weapon: SWORD,
+    name: '金剛そうは', kana: 'こんごうそうは', kind: 'skill', job: 'inuyasha', mp: 16, target: 'enemies', weapon: SWORD,
     effect: { type: 'phys', mult: 0.55, hits: 6, random: true, ignoreDef: 0.25 },
-    desc: '刀からダイヤモンドのやりを6本飛ばす。敵全体のどれかに、ランダムで6回当たり、守りの固い敵にも少し効く。剣の時に使える。', cast: '{a}「金ごうそうは！」', anim: 'r82a_diamond',
+    desc: '刀からダイヤモンドのやりを6本飛ばす。敵全体のどれかに、ランダムで6回当たり、守りの固い敵にも少し効く。剣の時に使える。', cast: '{a}「金剛そうは！」', anim: 'r82a_diamond',
   },
   iny_osaeru: {
     name: 'よう力をおさえる', kana: 'ようりょくをおさえる', kind: 'skill', job: 'inuyasha', mp: 8, target: 'self', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [80, 100], thr: 40 }, { type: 'youkaiCalm', acts: 3 }] },
-    desc: '深く息をして、ようかいの血をしずめる。自分のHPが回復し、ようかい化がおさまって、しばらくようかい化しない。', cast: '{a}は、目をとじて、ようかいの血をしずめた…', anim: 'heal2',
+    desc: '深く息をして、ようかいの血をしずめる。自分のHPが回復し、妖怪化がおさまって、しばらく妖怪化しない。', cast: '{a}は、目をとじて、ようかいの血をしずめた…', anim: 'heal2',
   },
   inuyasha_sig: {
     name: 'ばくりゅうは', kana: 'ばくりゅうは', kind: 'skill', job: 'inuyasha', mp: 24, target: 'enemies', role: 'dmg', weapon: SWORD,
@@ -129,15 +129,15 @@ export const R82A_ABILITIES = {
   bry_daiyou: {
     name: '大よう化・せいぎょ', kana: 'だいようかせいぎょ', kind: 'skill', job: 'bakuryuha', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'daiyoukai', turns: 3, mult: 1.4 },
-    desc: 'ようかいの力を、自分の心でおさえたまま引き出す。3回行動する間、命令を聞いたまま、ようかい化の力で戦える。', cast: '{a}の目が赤く光った…でも、心はそのままだ！', anim: 'charge',
+    desc: 'ようかいの力を、自分の心でおさえたまま引き出す。3回行動する間、命令を聞いたまま、妖怪化の力で戦える。', cast: '{a}の目が赤く光った…でも、心はそのままだ！', anim: 'charge',
   },
   bry_kongou: {
-    name: '金ごうそうは・乱', kana: 'こんごうそうはらん', kind: 'skill', job: 'bakuryuha', mp: 26, target: 'enemies', weapon: SWORD,
+    name: '金剛そうは・乱', kana: 'こんごうそうはらん', kind: 'skill', job: 'bakuryuha', mp: 26, target: 'enemies', weapon: SWORD,
     effect: { type: 'phys', mult: 0.5, hits: 10, random: true, ignoreDef: 0.3 },
-    desc: 'ダイヤモンドのやりを10本、雨のようにふらせる。敵全体のどれかに、ランダムで10回当たり、守りの固い敵にもよく効く。剣の時に使える。', cast: '{a}「金ごうそうは・乱！」', anim: 'r82a_diamond',
+    desc: 'ダイヤモンドのやりを10本、雨のようにふらせる。敵全体のどれかに、ランダムで10回当たり、守りの固い敵にもよく効く。剣の時に使える。', cast: '{a}「金剛そうは・乱！」', anim: 'r82a_diamond',
   },
   bry_chikai: {
-    name: '守りぬくちかい', kana: 'まもりぬくちかい', kind: 'skill', job: 'bakuryuha', mp: 18, target: 'allies', role: 'sup',
+    name: '守り抜くちかい', kana: 'まもりぬくちかい', kind: 'skill', job: 'bakuryuha', mp: 18, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'cover', all: true, defMult: 1.25, target: 'self' }, { type: 'regen', base: [35, 45], thr: 50 }] },
     desc: '「だれも、きずつけさせねえ！」仲間全員をかばうかまえになり、仲間全員が少しずつ回復する。', cast: '{a}「だれも、きずつけさせねえ！」', anim: 'guard',
   },

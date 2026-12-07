@@ -27,13 +27,13 @@ const GEAR = {
   // ───── ほかの 人の 品 ─────
   r88_monohoshi: { ...weapon('spear', 'mei'), ...Y, name: '物ほしざお', reach: 'group', bonus: { agi: 4 }, look: 'lance', desc: '剣の名人が使った、とても長い魔剣。ふつうの攻撃が、同じ種類の敵みんなにとどく。' },
   r88_kikuichi: { ...weapon('sword', 'mei'), ...Y, name: 'きく一文字', fx: [{ k: 'crit', v: 6 }], bonus: { agi: 6 }, look: 'katana', desc: '天才剣士が、殿様の前の試合で使った名刀。会心の一撃が出やすい。' },
-  r88_niten: { ...weapon('dagger', 'mei'), ...Y, name: '二天一流の二刀', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'dirk', desc: '二刀流の剣ごうの、大小2本の刀。ふつうの攻撃のあと、ときどきもう1回切りつける。' },
+  r88_niten: { ...weapon('dagger', 'mei'), ...Y, name: '二天一流の二刀', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'dirk', desc: '二刀流の剣豪の、大小2本の刀。ふつうの攻撃のあと、ときどきもう1回切りつける。' },
   r88_shinai: { ...weapon('bat', 'fu3'), ...Y, name: '竹刀', fx: [{ k: 'crit', v: 4 }], look: 'bamboo', desc: '剣道のけいこに使う竹の刀。会心の一撃が出やすい。' },
   r88_eyepatch: { ...acc('fu3'), ...Y, name: '眼帯', fx: [{ k: 'crit', v: 4 }], bonus: { str: 4 }, desc: 'かた目の剣士の眼帯。ねらいがさだまって、会心の一撃が出やすい。' },
   r88_snake_spear: { ...weapon('spear', 'mei'), ...Y, name: 'へび神のほこ', fx: [{ k: 'poison', v: 6 }], bonus: { str: 4 }, look: 'trident', desc: 'へびの神の力をもつ、三つまたのほこ。ときどき敵を毒にする。' },
   r88_frog_axe: { ...weapon('axe', 'fu3'), ...Y, name: 'カエル男のオノ', fx: [{ k: 'chase', v: 4 }], look: 'axe', desc: 'のびる舌といっしょに使うオノ。ふつうの攻撃のあと、ときどきもう1回攻撃する。' },
   r88_saber: { ...weapon('sword', 'mei'), ...Y, name: '西洋サーベル', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'saber', desc: '空をとぶ速さで切りつける、細身の西洋の剣。ふつうの攻撃のあと、ときどきもう1回攻撃する。' },
-  r88_kanabo: { ...weapon('bat', 'fu3'), ...Y, name: '金棒', fx: [{ k: 'crit', v: 4 }], bonus: { str: 4 }, look: 'spiked', desc: '大男のおぼうさんがふり回す、鉄のこん棒。会心の一撃が出やすい。' },
+  r88_kanabo: { ...weapon('bat', 'fu3'), ...Y, name: '金棒', fx: [{ k: 'crit', v: 4 }], bonus: { str: 4 }, look: 'spiked', desc: '大男のおぼうさんが振り回す、鉄のこん棒。会心の一撃が出やすい。' },
   r88_iron_kasa: { ...shield('fu3'), ...Y, name: '鉄のかさ', fx: [{ k: 'def', v: 4 }], look: 'round', desc: '大どろぼうが使った、鉄でできたかさ。開くとたてになる。' },
   r88_kusanagi: { ...weapon('sword', 'den'), ...Y, name: 'クサナギ', fx: [{ k: 'el_light', v: 6 }], bonus: { str: 18, agi: 10 }, look: 'holy', desc: '大きなへびのしっぽにあたる島の先で見つかった、神話の剣。ふつうの攻撃が光になる。' },
 };

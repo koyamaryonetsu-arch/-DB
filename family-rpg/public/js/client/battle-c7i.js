@@ -197,7 +197,7 @@ export function c7iPresent(scene, ev, fx, anim, actor) {
   if (ev.c7iSleep) {
     if (ev.c7iSleep.safe?.length && !ev.c7iSleep.slept?.length) {
       g.audio.sfx('sparkle');
-      scene.banner('みんな、のろいをはね返した！', 'combo');
+      scene.banner('みんな、のろいを跳ね返した！', 'combo');
     } else scene.banner(ev.c7iSleep.slept?.length ? `${names(ev.c7iSleep.slept)}がねむってしまった…！` : 'のろいは、だれにも効かなかった！', ev.c7iSleep.slept?.length ? 'danger' : 'combo');
   }
   if (ev.c7iBreak) {
@@ -219,7 +219,7 @@ export function c7iPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c7iMark) {
     g.audio.sfx('warn');
-    scene.banner(`！${names(ev.c7iMark.who)}がねらわれた！身を守ると、はね返せる！`, 'danger');
+    scene.banner(`！${names(ev.c7iMark.who)}がねらわれた！身を守ると、跳ね返せる！`, 'danger');
   }
   if (ev.c7iAimLeft?.lead === 1) {
     g.audio.sfx('warn');
@@ -228,7 +228,7 @@ export function c7iPresent(scene, ev, fx, anim, actor) {
   if (ev.c7iThrow) {
     if (ev.c7iThrow.back?.length) {
       g.audio.sfx('crit');
-      scene.banner(ev.c7iThrow.hit?.length ? `${names(ev.c7iThrow.back)}がはね返した！（${names(ev.c7iThrow.hit)}には当たった…）` : `${names(ev.c7iThrow.back)}がブーメランをはね返した！`, ev.c7iThrow.hit?.length ? 'danger' : 'combo');
+      scene.banner(ev.c7iThrow.hit?.length ? `${names(ev.c7iThrow.back)}が跳ね返した！（${names(ev.c7iThrow.hit)}には当たった…）` : `${names(ev.c7iThrow.back)}がブーメランを跳ね返した！`, ev.c7iThrow.hit?.length ? 'danger' : 'combo');
     } else {
       scene.shake?.(700, 7);
       scene.banner('かげブーメランが当たった…！', 'danger');

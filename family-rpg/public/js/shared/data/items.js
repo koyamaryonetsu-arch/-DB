@@ -155,7 +155,7 @@ export const ITEMS = {
   thorn_whip: { name: '茨のムチ', type: 'weapon', rank: 3, cat: 'whip', atk: 18, price: 460, desc: 'トゲの付いたムチ。' },
   flame_whip: { name: '炎のムチ', type: 'weapon', rank: 3, star: true, cat: 'whip', atk: 22, bonus: { mag: 4 }, price: 0, sell: 520, desc: '炎をまとったムチ。ランプの精がごくまれに持っている。' },
   feather_fan: { name: '羽のおうぎ', type: 'weapon', rank: 1, cat: 'fan', atk: 7, bonus: { agi: 3 }, price: 70, desc: '軽い羽のおうぎ。' },
-  dancer_fan: { name: 'おどり子のおうぎ', type: 'weapon', rank: 3, cat: 'fan', atk: 14, bonus: { agi: 5 }, price: 360, desc: 'おどり子が使う美しいおうぎ。' },
+  dancer_fan: { name: '踊り子のおうぎ', type: 'weapon', rank: 3, cat: 'fan', atk: 14, bonus: { agi: 5 }, price: 360, desc: '踊り子が使う美しいおうぎ。' },
   // 新しい 職業の ぶき
   harisen: { name: 'ハリセン', type: 'weapon', rank: 1, cat: 'fan', atk: 5, bonus: { agi: 2 }, price: 40, desc: '紙でできたおうぎ。たたくといい音がする。遊び人のあいぼう。' },
   signal_flag: { name: '手旗', type: 'weapon', rank: 1, cat: 'fan', atk: 6, bonus: { def: 2 }, price: 50, desc: '合図に使う旗。鉄道員のあいぼう。' },
@@ -173,37 +173,37 @@ export const ITEMS = {
   frying_pan: { name: 'フライパン', type: 'weapon', rank: 2, cat: 'axe', atk: 15, bonus: { def: 2 }, price: 220, desc: 'ふりまわすと「カーン！」といい音がするフライパン。' },
   deck_brush: { name: 'デッキブラシ', type: 'weapon', rank: 3, cat: 'staff', atk: 11, bonus: { agi: 3, def: 2 }, price: 400, desc: '長い手の付いた、じょうぶなブラシ。' },
   whisk: { name: 'あわだて器', type: 'weapon', rank: 3, cat: 'fan', atk: 15, bonus: { agi: 4, heal: 4 }, price: 480, desc: 'クリームをあわだてる道具。パティシエのあいぼう。' },
-  center_mic: { name: 'センターマイク', type: 'weapon', rank: 3, cat: 'staff', atk: 11, bonus: { mag: 6, agi: 2 }, price: 450, desc: 'まんざいのまん中に立つマイク。お笑い芸人のあいぼう。' },
+  center_mic: { name: 'センターマイク', type: 'weapon', rank: 3, cat: 'staff', atk: 11, bonus: { mag: 6, agi: 2 }, price: 450, desc: 'まんざいの真ん中に立つマイク。お笑い芸人のあいぼう。' },
   chinese_wok: { name: '中華なべ', type: 'weapon', rank: 4, cat: 'axe', atk: 30, bonus: { def: 4 }, price: 1400, desc: '大きな鉄のなべ。重いが、たてにもなる。' },
   gold_mic: { name: '金のマイク', type: 'weapon', rank: 5, cat: 'staff', atk: 16, bonus: { mag: 14, agi: 4 }, price: 2400, desc: '金色にかがやくマイク。話すとみんなが聞き入る。' },
-  chef_knife: { name: '三ツ星の包丁', type: 'weapon', rank: 6, cat: 'dagger', atk: 36, bonus: { agi: 3, heal: 8 }, price: 3600, desc: '世界一のシェフが使う包丁。金色の手もとがかがやく。' },
+  chef_knife: { name: '三ツ星の包丁', type: 'weapon', rank: 6, cat: 'dagger', atk: 36, bonus: { agi: 3, heal: 8 }, price: 3600, desc: '世界一のシェフが使う包丁。金色の手元がかがやく。' },
   // ニート・ユーチューバー・ゲーマー・サイヤ人・中二病・設備屋・ゴム人間などの 道具（2026年10月 第21回）
   pillow: { name: 'まくら', type: 'weapon', rank: 1, cat: 'fan', atk: 4, bonus: { heal: 3, hp: 5 }, price: 30, desc: 'ふかふかのまくら。投げてよし、ねてよし。ニートのあいぼう。' },
   selfie_stick: { name: '自どり棒', type: 'weapon', rank: 1, cat: 'staff', atk: 6, bonus: { mag: 2 }, price: 60, desc: 'スマホをつけてのばす棒。ユーチューバーのあいぼう。' },
-  game_controller: { name: 'ゲームのコントローラー', type: 'weapon', rank: 1, cat: 'boomerang', atk: 4, bonus: { agi: 3 }, price: 100, desc: 'コードの付いたコントローラー。ふり回して投げると、敵全体に当たる。ゲーマーのあいぼう。' },
+  game_controller: { name: 'ゲームのコントローラー', type: 'weapon', rank: 1, cat: 'boomerang', atk: 4, bonus: { agi: 3 }, price: 100, desc: 'コードの付いたコントローラー。振り回して投げると、敵全体に当たる。ゲーマーのあいぼう。' },
   battle_suit: { name: 'サイヤ人の戦闘服', type: 'armor', rank: 1, armorType: 'gi', def: 6, bonus: { agi: 1 }, price: 120, desc: 'かたの部分がじょうぶな、よくのびる戦闘服。サイヤ人の正装。' },
-  chuuni_bokken: { name: 'ふう印の木刀', type: 'weapon', rank: 2, cat: 'sword', atk: 13, bonus: { mag: 4 }, price: 260, desc: 'ふう印の紙と包帯をまいた木刀。本人いわく、やみの力がふう印されている。' },
+  chuuni_bokken: { name: '封印の木刀', type: 'weapon', rank: 2, cat: 'sword', atk: 13, bonus: { mag: 4 }, price: 260, desc: '封印の紙と包帯をまいた木刀。本人いわく、やみの力が封印されている。' },
   monkey_wrench: { name: 'モンキーレンチ', type: 'weapon', rank: 3, cat: 'axe', atk: 22, bonus: { def: 2 }, price: 520, desc: 'ねじの大きさに合わせて口が開く、仕事道具のレンチ。' },
-  gaming_keyboard: { name: 'ゲーミングキーボード', type: 'weapon', rank: 4, cat: 'axe', atk: 28, bonus: { agi: 5 }, price: 1300, desc: 'にじ色に光るキーボード。ふり回すと、キーが飛び散る。' },
+  gaming_keyboard: { name: 'ゲーミングキーボード', type: 'weapon', rank: 4, cat: 'axe', atk: 28, bonus: { agi: 5 }, price: 1300, desc: 'にじ色に光るキーボード。振り回すと、キーが飛び散る。' },
   gold_button: { name: '金の記念たて', type: 'shield', rank: 5, def: 18, bonus: { mag: 4, heal: 4 }, price: 1800, desc: '登録者100万人の記念にもらった、金色にかがやくたて。' },
-  straw_hat: { name: '麦わらぼうし', type: 'head', rank: 4, def: 6, bonus: { agi: 3, hp: 10 }, price: 600, desc: '赤いリボンの麦わらぼうし。かぶると、なぜか元気がわいてくる。だれでも装備できる。' },
+  straw_hat: { name: '麦わら帽子', type: 'head', rank: 4, def: 6, bonus: { agi: 3, hp: 10 }, price: 600, desc: '赤いリボンの麦わら帽子。かぶると、なぜか元気がわいてくる。だれでも装備できる。' },
   pipe_wrench: { name: 'パイプレンチ', type: 'weapon', rank: 6, cat: 'axe', atk: 54, bonus: { def: 4 }, price: 3800, desc: '太い配管もがっちりつかむ、赤い大きなレンチ。' },
   dark_feather_staff: { name: '黒い羽根のつえ', type: 'weapon', rank: 6, cat: 'staff', atk: 17, bonus: { mag: 24, agi: 3 }, price: 3400, desc: '黒い羽根とむらさきの宝石のつえ。呪文の力が大きく上がる。' },
   // おかん・最強のおかんの 道具（2026年10月 第22回）
   slipper: { name: 'スリッパ', type: 'weapon', rank: 4, cat: 'fan', atk: 22, bonus: { agi: 4, heal: 2 }, price: 850, desc: 'おかんのピンクのスリッパ。はたくと、スパーンといい音がする。' },
   // 第26回の 職業の 道具（スパイ・少年探てい団・ネコ型ロボット・カッパの はじめの 装備と、きさつ隊・木の葉の忍び・ドラえもんらしい 品）
-  mushimegane: { name: '虫めがね', type: 'weapon', rank: 1, cat: 'staff', atk: 5, bonus: { mag: 3, agi: 1 }, price: 50, desc: '小さな手がかりも見のがさない虫めがね。探てい団のあいぼう。' },
+  mushimegane: { name: '虫眼鏡', type: 'weapon', rank: 1, cat: 'staff', atk: 5, bonus: { mag: 3, agi: 1 }, price: 50, desc: '小さな手掛かりも見逃さない虫眼鏡。探偵団のあいぼう。' },
   spy_glasses: { name: 'スパイのサングラス', type: 'head', rank: 1, def: 2, bonus: { agi: 3 }, price: 60, desc: '目の動きをかくす、黒いサングラス。スパイには、かかせない品。' },
   kappa_sara: { name: 'カッパのお皿', type: 'head', rank: 1, def: 3, bonus: { hp: 8 }, price: 50, desc: '頭にのせるお皿。いつも水でぬらしておこう。' },
   neko_suzu: { name: 'ネコのすず', type: 'acc', rank: 1, bonus: { hp: 6, agi: 2 }, price: 80, desc: '首につける、金色のすず。チリンといい音がする。' },
   nichirin: { name: '日輪刀', type: 'weapon', rank: 4, cat: 'sword', atk: 30, bonus: { agi: 3 }, price: 1300, desc: '太陽に一番近い山の鉄で作った刀。持ち主によって色が変わる。' },
   kunai: { name: 'クナイ', type: 'weapon', rank: 5, cat: 'dagger', atk: 30, bonus: { agi: 5 }, price: 1700, desc: '忍びが使う、投げてもよし、切ってもよしの小刀。' },
   // 第29回: るろうに剣士の はじめの 装備（刀の はが 反対がわに ついた 刀。「刃」は 習わない 字なので「逆ば刀」）
-  sakabatou: { name: '逆ば刀', type: 'weapon', rank: 1, cat: 'sword', atk: 7, bonus: { agi: 2 }, price: 90, desc: '刀のはが、反対がわについたふしぎな刀。切れないけれど、悪いやつはしっかりこらしめる。' },
+  sakabatou: { name: '逆ば刀', type: 'weapon', rank: 1, cat: 'sword', atk: 7, bonus: { agi: 2 }, price: 90, desc: '刀のはが、反対側についたふしぎな刀。切れないけれど、悪いやつはしっかりこらしめる。' },
   takecopter: { name: 'タケコプター', type: 'acc', rank: 5, bonus: { agi: 12, def: 2 }, price: 1900, desc: '頭につける小さなプロペラ。体が軽くなって、素早く動ける。' },
   leopard_shirt: { name: 'ヒョウがらの服', type: 'armor', rank: 5, armorType: 'cloth', def: 21, bonus: { agi: 3, hp: 15 }, price: 1600, desc: 'ヒョウがらの、はでな服。着ると、なぜか強気になれる。' },
   // ブーメラン（ふつうの 攻撃で 敵全体に 当たる。何体にも 当たる ぶん、同じ ランクの 剣より 攻撃力は 低い）
-  wood_boomerang: { name: '木のブーメラン', type: 'weapon', rank: 1, cat: 'boomerang', atk: 5, price: 120, upMat: 'wind_feather', desc: '投げると敵全体に当たって、手もとにもどってくる木のブーメラン。' },
+  wood_boomerang: { name: '木のブーメラン', type: 'weapon', rank: 1, cat: 'boomerang', atk: 5, price: 120, upMat: 'wind_feather', desc: '投げると敵全体に当たって、手元にもどってくる木のブーメラン。' },
   iron_boomerang: { name: '鉄のブーメラン', type: 'weapon', rank: 3, cat: 'boomerang', atk: 13, price: 620, desc: '重みのある鉄のブーメラン。敵全体をなぎはらって、もどってくる。' },
   silver_boomerang: { name: '銀のブーメラン', type: 'weapon', rank: 4, cat: 'boomerang', atk: 19, price: 1250, desc: '銀でつくった、よく飛ぶブーメラン。' },
   // はがねの ブーメランは 第3章の 店で 売る（店の 品ぞろえは 第3章で 足す）
@@ -222,7 +222,7 @@ export const ITEMS = {
   holy_robe: { name: '聖なるローブ', type: 'armor', rank: 3, armorType: 'robe', def: 12, bonus: { heal: 6 }, price: 360, desc: 'いやしの力が宿るローブ。' },
   martial_gi: { name: '武道着', type: 'armor', rank: 2, armorType: 'gi', def: 9, bonus: { agi: 2 }, price: 150, desc: '動きやすい武闘家の服。' },
   dragon_gi: { name: '竜の道着', type: 'armor', rank: 3, armorType: 'gi', def: 15, bonus: { agi: 4 }, price: 480, desc: '竜のししゅうがある道着。' },
-  star_mail: { name: '星のよろい', type: 'armor', rank: 3, star: true, armorType: 'cloth', def: 18, bonus: { agi: 3, mag: 3 }, price: 0, sell: 700, desc: '星の布を織りこんだ不思議なよろい。だれでも装備できる。' },
+  star_mail: { name: '星のよろい', type: 'armor', rank: 3, star: true, armorType: 'cloth', def: 18, bonus: { agi: 3, mag: 3 }, price: 0, sell: 700, desc: '星の布を織り込んだ不思議なよろい。だれでも装備できる。' },
 
   // ───── たて ─────
   leather_shield: { name: '皮のたて', type: 'shield', rank: 1, def: 4, price: 50, desc: '皮でできたたて。' },
@@ -244,7 +244,7 @@ export const ITEMS = {
   star_charm: { name: '星のお守り', type: 'acc', rank: 2, bonus: { hp: 10, mp: 5 }, resist: { sleep: 0.5, poison: 0.5 }, price: 0, sell: 200, desc: 'ねむりと毒にかかりにくくなるお守り。' },
   mage_earring: { name: '魔法のイヤリング', type: 'acc', rank: 2, bonus: { mp: 8, mag: 2 }, price: 0, sell: 200, desc: 'MPと魔力が上がるイヤリング。' },
   // ボスが かならず 落とす 物（1人 1つ）
-  forest_necklace: { name: '森の首かざり', type: 'acc', rank: 2, unique: true, bonus: { hp: 15, heal: 4 }, resist: { poison: 0.5 }, price: 0, sell: 150, desc: 'ダークトレントが落とした木の実の首かざり。HPと回復魔力が上がり、毒にかかりにくい。' },
+  forest_necklace: { name: '森の首飾り', type: 'acc', rank: 2, unique: true, bonus: { hp: 15, heal: 4 }, resist: { poison: 0.5 }, price: 0, sell: 150, desc: 'ダークトレントが落とした木の実の首飾り。HPと回復魔力が上がり、毒にかかりにくい。' },
   rock_bangle: { name: '岩のうでわ', type: 'acc', rank: 3, unique: true, bonus: { def: 6, str: 4 }, price: 0, sell: 250, desc: 'ゴルドーンの体からけずり出したうでわ。力と身の守りが上がる。' },
 
   // ───── だいじなもの ─────
@@ -385,7 +385,7 @@ export const EQUIP_RANKS = [
   { rank: 2, name: '銅と石', where: '第1章のルミナの町', sword: 12, cloth: 10 },
   { rank: 3, name: '鉄', where: '第1章のルミナの町（森の主を助けたあと）', sword: 20, cloth: 14 },
   { rank: 4, name: '銀と海', where: '第2章のカモメ港', sword: 30, cloth: 17 },
-  { rank: 5, name: 'はがね', where: '第3章の鉱山の町カナトコ（鉱山を取りもどすと品ぞろえがふえる）', sword: 40, cloth: 22 },
+  { rank: 5, name: 'はがね', where: '第3章の鉱山の町カナトコ（鉱山を取り戻すと品ぞろえがふえる）', sword: 40, cloth: 22 },
   { rank: 6, name: '魔法', where: '第4章の王都サファラ', sword: 50, cloth: 27 },
   { rank: 7, name: 'プラチナ', where: '第4章の砂の港ドゥナ（第4章クリアのあと）', sword: 61, cloth: 33 },
   { rank: 8, name: '光', where: '第5章の雲の上の町ハネノ', sword: 72, cloth: 39 },

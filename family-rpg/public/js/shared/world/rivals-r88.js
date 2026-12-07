@@ -145,7 +145,7 @@ export async function rivalBattle(run, id) {
     return run.runSteps([
       ...back,
       note(`気がつくと、${HALL_NAME}でたおれていた…。\n（お金はへっていない。HPとMPはもどった）`),
-      note('まぼろしの大技は、前ぶれのあとに来る。\n身を守ると、たえられるかもしれない。'),
+      note('まぼろしの大技は、前触れのあとに来る。\n身を守ると、たえられるかもしれない。'),
     ]);
   }
   return run.runSteps([...back, note('戦いが止まったようだ。\nまた、ちょうせんしよう。')]);

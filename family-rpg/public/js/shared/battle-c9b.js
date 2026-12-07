@@ -249,7 +249,7 @@ export function c9bTurnStart(b, c, ev, stuck) {
     if (d.c9d.back > 0) continue;
     Object.assign(d, { alive: true, hp: d.maxHp, status: {}, buffs: {}, debuffs: {}, atb: 0, ready: false, queued: false, telegraph: null });
     k.backs++;
-    ev.lines.push(`もぐら兵が、新しい${DISH_NAME[d.c9d.kind]}の皿を、テーブルに運んできた！`, 'もぐら兵「大王さま、おまちどおさまです！」');
+    ev.lines.push(`もぐら兵が、新しい${DISH_NAME[d.c9d.kind]}の皿を、テーブルに運んできた！`, 'もぐら兵「大王様、おまちどおさまです！」');
     ev.c9kBack = { id: c.id, dish: d.id };
     ev.upd.push(d);
   }
@@ -382,7 +382,7 @@ function eat(b, c, ev) {
   } else {
     k.soups++;
     c.telegraph = SOUP;
-    ev.lines.push(`${c.name}「…か、か、か…」（顔がまっ赤だ！次に、ほのおが来る…！）`);
+    ev.lines.push(`${c.name}「…か、か、か…」（顔が真っ赤だ！次に、ほのおが来る…！）`);
   }
   ev.c9kEat = { id: c.id, dish: d.id, kind };
   ev.warn = true;
@@ -401,7 +401,7 @@ function eatLight(b, c, ev) {
   const k = c.c9k;
   if (!k) return;
   k.dark = true;
-  ev.lines.push(`${c.name}は、広間の明かりを、ぱくっと食べてしまった！`, 'あたりが、まっ暗になった…！', '（どの皿を見ているか、わからない…！スピカにてらしてもらおう！）');
+  ev.lines.push(`${c.name}は、広間の明かりを、ぱくっと食べてしまった！`, 'あたりが、真っ暗になった…！', '（どの皿を見ているか、わからない…！スピカにてらしてもらおう！）');
   ev.fx = { type: 'ability', anim: 'c9k_light', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.c9kDark = { id: c.id };
   ev.warn = true;

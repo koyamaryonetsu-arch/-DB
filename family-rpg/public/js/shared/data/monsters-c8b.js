@@ -112,7 +112,7 @@ export const MONSTERS_C8B = {
     resist: { ...BOSS_STATUS, light: 1.2, dark: 0.7, fire: 1.0, ice: 0.9, bolt: 1.1, wind: 1.0 },
     c8b: { kind: 'imps', role: 'panic', partner: C8_PAIN, imps: IMPS },
     actions: [{ w: 3, id: 'm8i_scratch' }, { w: 2, id: 'm8i_bluefire', cond: 'notRecent:m8i_bluefire' }, { w: 1, id: 'm8i_trip', cond: 'notRecent:m8i_trip' }, { w: 1, id: 'attack' }],
-    desc: 'よみの王の手下の、ひょろりとした小おに。すぐにあわてて、さわぎ出す。ペイニックといっしょだと、ちょうしにのる。',
+    desc: 'よみの王の手下の、ひょろりとした小おに。すぐにあわてて、騒ぎ出す。ペイニックといっしょだと、ちょうしにのる。',
   },
 
   // ── Step 4 の さいご: よみの王ハデロス（第2幕の さいごの ボス。Lv86。2だん）──
@@ -138,9 +138,9 @@ export const MONSTERS_C8B = {
       { w: 3, id: 'm8h_bluefire' }, { w: 2, id: 'm8h_skull', cond: 'notRecent:m8h_skull' }, { w: 1, id: 'm8h_talk', cond: 'notRecent:m8h_talk' }, { w: 1, id: 'attack' },
     ],
     phases: [
-      { hpBelow: 0.2, msg: ['ハデロスの炎のかみが、ぼうぼうと、もえさかる…！', 'よみの大ふん火が、はやくなった…！'], buff: { atk: 1.04 } },
+      { hpBelow: 0.2, msg: ['ハデロスの炎のかみが、ぼうぼうと、もえさかる…！', 'よみの大噴火が、はやくなった…！'], buff: { atk: 1.04 } },
     ],
-    desc: 'よみの国の王。青い炎のかみをした、おしゃべりな王さま。おこると、かみの毛が赤くもえ上がり、弱点もかわる。',
+    desc: 'よみの国の王。青い炎のかみをした、おしゃべりな王様。おこると、髪の毛が赤くもえ上がり、弱点もかわる。',
   },
 };
 

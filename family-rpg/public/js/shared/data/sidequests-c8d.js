@@ -42,9 +42,9 @@ const camelHost = (x) => {
       ...S(LULU, 'コブー！\nもう、どこにも行っちゃだめだよ！'),
       ['sfx', 'sparkle'],
       ...N('子ラクダのコブは、うれしそうに、ふたりのほっぺを、ぺろぺろなめた。'),
-      ...S(NASIM, 'ありがとう、旅の人！', 'これ、お城の庭でとれた、はやく走れる種と…\n湖の神さまの、きれいなしずく！'),
+      ...S(NASIM, 'ありがとう、旅の人！', 'これ、お城の庭でとれた、はやく走れる種と…\n湖の神様の、きれいなしずく！'),
       ...reward(Q.c8d_camel.reward, CAMEL8.done),
-      ...S(NASIM, 'コブって、ラクダなのに、ちょうちょを追いかけるのが大すきなんだ。\n…千年たっても、こんなラクダがいたら、おもしろいね！'),
+      ...S(NASIM, 'コブって、ラクダなのに、ちょうちょを追いかけるのが大好きなんだ。\n…千年たっても、こんなラクダがいたら、おもしろいね！'),
     ];
   }
   if (x.flag(CAMEL8.start)) {
@@ -131,7 +131,7 @@ const marketHost = (x) => {
   }
   if (x.flag(MARKET8.start)) {
     const left = [!all(x, MARKET8_VOICES) && '果物売りのおばさんに話を聞く', !x.flag(MARKET8.weight) && '市場のはかりを調べる'].filter(Boolean);
-    if (left.length) return S(HABIB, `${left.join('・')}…。`, '果物売りのおばさんは、市場の西のはし。\nはかりは、市場のまん中だよ。');
+    if (left.length) return S(HABIB, `${left.join('・')}…。`, '果物売りのおばさんは、市場の西のはし。\nはかりは、市場の真ん中だよ。');
     return S(HABIB, 'にせの分銅…！やっぱり、そうだったのか。', 'その家来は、ズルリっていうんだ。\n王国の東の門の近くに、よく立っているよ。');
   }
   return [
@@ -139,7 +139,7 @@ const marketHost = (x) => {
     ...S(HABIB, '市場のはかりで、布の重さを量って、金貨をもらったんだけど…\nあとで、ほかの布と、手でくらべてみたら、ぜんぜん足りないんだよ。'),
     ...S(HABIB, 'はかりの何かが、おかしかったのかなあ…。'),
     ...accept('ハビブを、手伝う？', [
-      ...S(HABIB, 'ありがとう！', 'その時、そばにいた果物売りのおばさんと…\n市場のまん中の、はかりを、調べてみてくれるかい？'),
+      ...S(HABIB, 'ありがとう！', 'その時、そばにいた果物売りのおばさんと…\n市場の真ん中の、はかりを、調べてみてくれるかい？'),
     ], S(HABIB, 'そうかい…。'), MARKET8.start),
   ];
 };
@@ -148,16 +148,16 @@ const marketV1 = (x) => {
   if (x.flag(MARKET8.done)) return S(who, 'ハビブさん、元気になったわね。', 'はい、おまけのイチジクよ！');
   if (!x.flag(MARKET8.start)) return S(who, 'いらっしゃい！\n森でとれた、あまーいイチジクよ！');
   return [
-    ...S(who, 'ああ、きのうの、あの家来さんね。', 'はかりで量る前に、こそこそっと、分銅を、ふところから出した何かと、入れかえていたわよ。'),
+    ...S(who, 'ああ、きのうの、あの家来さんね。', 'はかりで量る前に、こそこそっと、分銅を、ふところから出した何かと、入れ替えていたわよ。'),
     ...S(who, '…あたし、見ちゃったのよね。'),
     ['flag', MARKET8_VOICES[0]], ['sync'],
   ];
 };
 const marketScale = (x) => {
-  if (!x.flag(MARKET8.start)) return N('市場の、大きな天びんばかりだ。', '皿の上に、金ぞくの分銅が、いくつかならんでいる。');
-  if (x.flag(MARKET8.weight)) return N('市場の、大きな天びんばかりだ。', '（にせの分銅は、もう、持っている）');
+  if (!x.flag(MARKET8.start)) return N('市場の、大きな天秤ばかりだ。', '皿の上に、金属の分銅が、いくつかならんでいる。');
+  if (x.flag(MARKET8.weight)) return N('市場の、大きな天秤ばかりだ。', '（にせの分銅は、もう、持っている）');
   return [
-    ...N('市場の、大きな天びんばかりだ。', '皿の上に、金ぞくの分銅が、いくつかならんでいる。'),
+    ...N('市場の、大きな天秤ばかりだ。', '皿の上に、金属の分銅が、いくつかならんでいる。'),
     ...N('分銅を、ひとつずつ、指でたたいてみた。', 'カン、カン、カン…\n…コン。'),
     ['sfx', 'key'],
     ...N('ひとつだけ、ちがう音がする！', '持ち上げてみると…見た目より、ずっと軽い。\n中が、空っぽだ！（にせの分銅だ！）'),
@@ -199,7 +199,7 @@ export function c8dSubQuests(c, f) {
     const W = 'c8d_mk_host';
     if (f(MARKET8.solved)) q('c8d_market', { who: W, ready: true, text: 'ハビブに知らせよう', hint: 'ズルリが、ハビブにあやまった。布売りのハビブに知らせよう。' });
     else if (!all({ flag: f }, MARKET8_VOICES)) q('c8d_market', { who: W, find: 'c8d_mk_v1', ready: false, text: '果物売りのおばさんに聞こう', hint: '市場の西のはしの、果物売りのおばさんに、きのうのことを聞こう。' });
-    else if (!f(MARKET8.weight)) q('c8d_market', { who: W, find: 'c8d_mk_scale', ready: false, text: '市場のはかりを調べよう', hint: '市場のまん中の、天びんばかりの分銅を、調べてみよう。' });
+    else if (!f(MARKET8.weight)) q('c8d_market', { who: W, find: 'c8d_mk_scale', ready: false, text: '市場のはかりを調べよう', hint: '市場の真ん中の、天秤ばかりの分銅を、調べてみよう。' });
     else q('c8d_market', { who: W, find: 'c8d_mk_servant', ready: false, text: '大臣の家来ズルリと話そう', hint: '王国の東の門の近くの、大臣の家来ズルリと話そう。まちがえても、やり直せる。' });
   }
   return out;

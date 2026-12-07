@@ -109,7 +109,7 @@ export function towerPresent(scene, ev, fx, anim, actor) {
     const from = by && scene.center(by);
     if (from && who) scene.fx.play('foresee_hit', [scene.allyPt(who)], null, { from });
     if (from) scene.fx.play('foresee_eyes', [from], null, { to: [] });
-    scene.banner(`見ぬかれた！「${KIND_NAMES[ev.foreseeHit.kind] || ''}」は読まれていた！`, 'danger');
+    scene.banner(`見抜かれた！「${KIND_NAMES[ev.foreseeHit.kind] || ''}」は読まれていた！`, 'danger');
   }
   if (ev.foreseeMiss) {
     const by = scene.c.get(ev.foreseeMiss.by);

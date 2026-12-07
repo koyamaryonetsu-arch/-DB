@@ -126,15 +126,15 @@ export const CRAFTS9A = [
 export function buildC9aCrater() {
   const rows = CRATER;
   const w = rows[0].length;
-  if (rows.some((r) => r.length !== w)) throw new Error('くぼ地の大きさ');
+  if (rows.some((r) => r.length !== w)) throw new Error('窪地の大きさ');
   const t = parseRows16(rows, CRATER_LEGEND);
   const P = CRATER_POS;
   const m = {
-    id: C9A_MAP.crater, name: 'ながれ星のくぼ地', kind: 'dungeon', bgm: C9A_TRACKS.child, dark: false, theme: 'c9a_forest', bg2d: '#0e1a10',
+    id: C9A_MAP.crater, name: '流れ星の窪地', kind: 'dungeon', bgm: C9A_TRACKS.child, dark: false, theme: 'c9a_forest', bg2d: '#0e1a10',
     sky3d: { bg: '#0e1a10', fog: 0x1a2a1a },
     w: t.w, h: t.h, tiles: t.tiles, gates: [],
     npcs: [], chests: [], signs: [], warps: [], triggers: [], actions: [], sparkles: [], roofs: [], links: [],
-    areaName: () => 'ながれ星のくぼ地',
+    areaName: () => '流れ星の窪地',
     spawnCounts: {},
     zoneAt: () => 'safe:rest',
   };

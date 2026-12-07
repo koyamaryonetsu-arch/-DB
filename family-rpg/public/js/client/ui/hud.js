@@ -118,7 +118,7 @@ export class Hud {
     const on = g.state === 'field' && hasPot(g.me);
     if (!on && !this.potBtn) return;
     if (!this.potBtn) {
-      this.potBtn = el('button', { class: 'win hud-btn hud-pot', text: 'れん金', onclick: () => this.openPot() });
+      this.potBtn = el('button', { class: 'win hud-btn hud-pot', text: '錬金', onclick: () => this.openPot() });
       this.btns.append(this.potBtn);
     }
     this.potBtn.hidden = !on;

@@ -36,7 +36,7 @@ const SHOP = {
   c11cs_mail: { ...A('heavy', 0, SK.lo), name: 'はかりの間のよろい', price: 58400, bonus: { hp: 32 }, desc: '光のはかりの形をきざんだ、銀のよろい。HPが少し上がる。' },
   c11cs_robe: { ...A('robe', 0, SK.mid), name: 'ふたつ星のローブ', price: 56800, bonus: { mag: 12 }, desc: 'ならんだ2つの星のししゅうが入った、ローブ。魔力が少し上がる。' },
   c11cs_shield: { ...S(0, SK.mid), name: 'カードのたて', price: 55200, desc: 'かたい紙を、何まいもかさねて作った、ふしぎなたて。' },
-  c11cs_helm: { ...H(true, 0, SK.hi), name: 'かいろうのかぶと', price: 55600, desc: '回ろうのランプのような、青白いかざりがついたかぶと。' },
+  c11cs_helm: { ...H(true, 0, SK.hi), name: 'かいろうのかぶと', price: 55600, desc: '回廊のランプのような、青白いかざりがついたかぶと。' },
 };
 
 const TD = { src: 'c11c' };
@@ -44,7 +44,7 @@ const TREASURE = {
   // 回ろう 1階の おく
   c11ct_scale_gi: { ...A('gi', 4, K.c2), ...TD, name: 'はかりの道着', bonus: { agi: 22, str: 14 }, resist: { light: 0.85, sleep: 0.7 }, desc: '光のはかりのように、つりあいのよい道着。素早さと力が上がる。光とねむりに少し強い。' },
   // 回ろう 2階の みぞの むこう
-  c11ct_hall_robe: { ...A('robe', 4, K.c5), ...TD, name: 'かいろうのローブ', bonus: { mag: 25, heal: 15 }, resist: { dark: 0.85, light: 0.9 }, desc: '回ろうのかげのような、こい青のローブ。魔力と回復の力が上がる。闇に少し強い。' },
+  c11ct_hall_robe: { ...A('robe', 4, K.c5), ...TD, name: 'かいろうのローブ', bonus: { mag: 25, heal: 15 }, resist: { dark: 0.85, light: 0.9 }, desc: '回廊のかげのような、こい青のローブ。魔力と回復の力が上がる。闇に少し強い。' },
   // 大とびらの 前
   c11ct_door_mail: { ...A('heavy', 4, K.c8), ...TD, name: '大とびらのよろい', bonus: { hp: 66, def: 12 }, resist: { light: 0.85, sleep: 0.8 }, desc: '王宮の大とびらと同じ、白い石の色のよろい。HPと守りが上がる。光に少し強い。' },
 };

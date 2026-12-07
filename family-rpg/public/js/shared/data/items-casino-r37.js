@@ -58,24 +58,24 @@ export const ITEMS_CASINO_R37 = {
   jackpot_shield: { ...cs(9, 5), ...CASINO, name: '大当たりのたて', resist: { fire: 0.85, ice: 0.85, bolt: 0.85 }, desc: '7が3つそろった大当たりのたて。炎・氷・雷に強い。' },
   dealer_vest: { ...ca('cloth', 9, 5), ...CASINO, name: 'ディーラーのベスト', bonus: { agi: 8, mag: 6 }, resist: { blind: 0.6 }, desc: 'カジノのディーラーのベスト。だれでも装備でき、マヌーサにかかりにくい。' },
   // ───── 段4（★5）─────
-  casino_king_sword: { ...cw('sword', 10, 5), ...CASINO, name: 'カジノ王の剣', bonus: { str: 6, agi: 6 }, crit: 0.03, desc: 'カジノの王さまがかざっていた金と赤の剣。' },
+  casino_king_sword: { ...cw('sword', 10, 5), ...CASINO, name: 'カジノ王の剣', bonus: { str: 6, agi: 6 }, crit: 0.03, desc: 'カジノの王様がかざっていた金と赤の剣。' },
   fortune_cape: { ...ca('cloth', 10, 5), ...CASINO, name: '大金持ちのマント', bonus: { agi: 10, mag: 8, hp: 20 }, resist: { sleep: 0.6 }, desc: 'ふちに金の糸をぬいこんだマント。だれでも装備できる。' },
   seven_ring: { ...cc(10, 5), ...CASINO, name: '777のゆびわ', bonus: { str: 10, agi: 10, mag: 10 }, crit: 0.04, mpRegen: 2, desc: '7が3つならんだゆびわ。行動するたびにMPが2回復する。' },
 
   // ───── すごろくでしか 手に入らない 品 ─────
   // はじめて ゴールした ごほうび
   lucky_dice: { ...cc(4, 2), ...SUGO, name: '幸運のさいころ', bonus: { agi: 4, hp: 8 }, crit: 0.02, desc: 'はじまりのすごろくのゴールでもらった、小さなさいころのお守り。' },
-  sand_turban: { ...ch(7, 3), ...SUGO, name: '砂ばくのターバン', bonus: { hp: 15 }, resist: { fire: 0.85 }, desc: '砂ばくのすごろくをわたりきった人のターバン。炎に少し強い。' },
+  sand_turban: { ...ch(7, 3), ...SUGO, name: '砂漠のターバン', bonus: { hp: 15 }, resist: { fire: 0.85 }, desc: '砂漠のすごろくをわたりきった人のターバン。炎に少し強い。' },
   cloud_boots: { ...cc(8, 4), ...SUGO, name: '雲の上のくつ', bonus: { agi: 15, mp: 10 }, desc: '空のすごろくのごほうび。雲の上を歩くように体が軽くなる。' },
   gold_dice: { ...cc(9, 5), ...SUGO, name: '黄金のさいころ', bonus: { str: 8, agi: 8, mag: 8, hp: 15 }, crit: 0.03, desc: '黄金のすごろくのゴールにかざられていたさいころ。全ての強さが上がる。' },
   sugoroku_crown: { ...ch(10, 5, 1.06), ...SUGO, name: 'すごろく王のかんむり', bonus: { str: 6, def: 6, agi: 6, mag: 6, heal: 6, hp: 20, mp: 10 }, desc: '伝説のすごろくを、初めてゴールした人だけのかんむり。' },
   // ゴールの 品（何回でも。上の すごろくほど 強い）
-  oasis_ring: { ...cc(7, 3), ...SUGO, name: 'オアシスの指輪', bonus: { mp: 15, heal: 6 }, mpRegen: 1, desc: '砂ばくのオアシスの水色の指輪。行動するたびにMPが1回復する。' },
-  desert_wind_claw: { ...cw('claw', 7, 3), ...SUGO, name: '砂じんのツメ', bonus: { agi: 5 }, resist: { wind: 0.85 }, desc: '砂あらしのようにすばやく切りさくツメ。' },
+  oasis_ring: { ...cc(7, 3), ...SUGO, name: 'オアシスの指輪', bonus: { mp: 15, heal: 6 }, mpRegen: 1, desc: '砂漠のオアシスの水色の指輪。行動するたびにMPが1回復する。' },
+  desert_wind_claw: { ...cw('claw', 7, 3), ...SUGO, name: '砂じんのツメ', bonus: { agi: 5 }, resist: { wind: 0.85 }, desc: '砂嵐のようにすばやく切りさくツメ。' },
   sky_dice_staff: { ...cw('staff', 8, 4), ...SUGO, name: '天空のつえ', bonus: { mag: 22, heal: 10 }, resist: { bolt: 0.85 }, desc: '雲の上の神殿でまつられていたつえ。呪文の力がとても上がる。' },
   wind_cutter: { ...cw('boomerang', 8, 4), ...SUGO, name: '風きりのブーメラン', bonus: { agi: 6 }, crit: 0.03, desc: '空をきりさいて飛ぶブーメラン。敵全体に当たる。' },
   sky_robe: { ...ca('robe', 8, 4), ...SUGO, name: '天空のローブ', bonus: { mag: 8, mp: 15 }, resist: { wind: 0.7, bolt: 0.85 }, desc: '空の色をしたローブ。風と雷に強い。' },
-  midas_axe: { ...cw('axe', 9, 5), ...SUGO, name: 'ミダス王のオノ', bonus: { str: 6 }, desc: 'さわった物が金になる王さまの、金色のオノ。' },
+  midas_axe: { ...cw('axe', 9, 5), ...SUGO, name: 'ミダス王のオノ', bonus: { str: 6 }, desc: 'さわった物が金になる王様の、金色のオノ。' },
   golden_whip: { ...cw('whip', 9, 5), ...SUGO, name: '黄金のムチ', bonus: { agi: 6 }, onHit: { status: 'paralyze', chance: 0.12 }, desc: '金のくさりのようなムチ。ときどき敵をマヒさせる。' },
   golden_gi: { ...ca('gi', 9, 5), ...SUGO, name: '黄金の道着', bonus: { str: 6, agi: 4 }, desc: '金の糸でぬった道着。力と素早さが上がる。' },
   heaven_dice_sword: { ...cw('sword', 10, 5, 1.06), ...SUGO, name: '天のさいころの剣', bonus: { str: 8, agi: 8 }, crit: 0.04, desc: '伝説のすごろくのゴールでねむっていた剣。会心が出やすい。' },

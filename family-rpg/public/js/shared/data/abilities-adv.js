@@ -17,7 +17,7 @@ export const ADV_ABILITIES = {
   bm_otakebi: {
     name: 'おたけび', kana: 'おたけび', kind: 'skill', job: 'battlemaster', mp: 4, target: 'enemies',
     effect: { type: 'status', status: 'paralyze', chance: 0.35, turns: [1, 1] },
-    desc: 'すさまじいさけび声で敵をすくませる。', cast: '{a}のおたけび！', anim: 'warcry',
+    desc: 'すさまじい叫び声で敵をすくませる。', cast: '{a}のおたけび！', anim: 'warcry',
   },
   bm_tension: {
     name: 'テンションバーン', kana: 'てんしょんばーん', kind: 'skill', job: 'battlemaster', mp: 3, target: 'self',
@@ -86,7 +86,7 @@ export const ADV_ABILITIES = {
   mk_burst: {
     name: 'マジックバースト', kana: 'まじっくばーすと', kind: 'spell', job: 'magic_knight', mp: 20, target: 'enemies',
     effect: { type: 'magic', element: 'void', base: [90, 110], thr: 60 },
-    desc: '魔力を爆発させて敵全体をふき飛ばす。', cast: '{a}の魔力が爆発した！マジックバースト！', anim: 'blast2',
+    desc: '魔力を爆発させて敵全体を吹き飛ばす。', cast: '{a}の魔力が爆発した！マジックバースト！', anim: 'blast2',
   },
 
   // ───────────── 海賊 ─────────────
@@ -98,7 +98,7 @@ export const ADV_ABILITIES = {
   pr_uzushio: {
     name: 'うずしお', kana: 'うずしお', kind: 'skill', job: 'pirate', mp: 6, target: 'enemies', spellLike: true,
     effect: { type: 'magic', element: 'water', base: [30, 40], thr: 30 },
-    desc: '大きなうずしおで敵全体を飲みこむ。', cast: '{a}はうずしおを呼び出した！', anim: 'ice2',
+    desc: '大きなうずしおで敵全体を飲み込む。', cast: '{a}はうずしおを呼び出した！', anim: 'ice2',
   },
   pr_ikari: {
     name: 'いかりの一発', kana: 'いかりのいっぱつ', kind: 'skill', job: 'pirate', mp: 5, target: 'enemy',
@@ -113,7 +113,7 @@ export const ADV_ABILITIES = {
   pr_cannon: {
     name: 'たいほう', kana: 'たいほう', kind: 'skill', job: 'pirate', mp: 10, target: 'enemies', spellLike: true,
     effect: { type: 'magic', element: 'blast', base: [50, 65], thr: 40 },
-    desc: '船のたいほうを撃ちこむ。敵全体に爆発のダメージ。', cast: '{a}の合図でたいほうが火をふいた！', anim: 'blast2',
+    desc: '船のたいほうを撃ち込む。敵全体に爆発のダメージ。', cast: '{a}の合図でたいほうが火をふいた！', anim: 'blast2',
   },
 
   // ───────────── 聖拳士 ─────────────
@@ -308,7 +308,7 @@ export const ADV_ABILITIES = {
   dk_crest: {
     name: '竜の紋章', kana: 'りゅうのもんしょう', kind: 'skill', job: 'dragon_knight', mp: 8, target: 'self',
     effect: { type: 'heal', base: [220, 260], thr: 50 },
-    desc: 'ひたいの竜の紋章がかがやき、自分のキズをいやす。', cast: '{a}のひたいに竜の紋章がうかび上がった！', anim: 'heal2',
+    desc: 'ひたいの竜の紋章がかがやき、自分のキズをいやす。', cast: '{a}のひたいに竜の紋章が浮かび上がった！', anim: 'heal2',
   },
   dk_ikari: {
     name: '竜のいかり', kana: 'りゅうのいかり', kind: 'skill', job: 'dragon_knight', mp: 10, target: 'enemies',
@@ -325,7 +325,7 @@ export const ADV_ABILITIES = {
   am_begiragon: {
     name: 'ベギラゴン', kana: 'べぎらごん', kind: 'spell', job: 'archmage', mp: 14, target: 'group',
     effect: { type: 'magic', element: 'fire', base: [90, 112], thr: 70 },
-    desc: '炎の波で同じ種類の敵を焼きはらう。', cast: '{a}はベギラゴンを唱えた！', anim: 'fire_wave', attackSpell: true,
+    desc: '炎の波で同じ種類の敵を焼き払う。', cast: '{a}はベギラゴンを唱えた！', anim: 'fire_wave', attackSpell: true,
   },
   am_manaheal: {
     name: '魔力の泉', kana: 'まりょくのいずみ', kind: 'skill', job: 'archmage', mp: 0, target: 'self',
@@ -335,7 +335,7 @@ export const ADV_ABILITIES = {
   am_ionazun: {
     name: 'イオナズン', kana: 'いおなずん', kind: 'spell', job: 'archmage', mp: 18, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [105, 130], thr: 80 },
-    desc: '超爆発で敵全体をふき飛ばす。', cast: '{a}はイオナズンを唱えた！', anim: 'blast2', attackSpell: true,
+    desc: '超爆発で敵全体を吹き飛ばす。', cast: '{a}はイオナズンを唱えた！', anim: 'blast2', attackSpell: true,
   },
   am_meragaia: {
     name: 'メラガイアー', kana: 'めらがいあー', kind: 'spell', job: 'archmage', mp: 20, target: 'enemy',
@@ -406,7 +406,7 @@ export const ADV_ABILITIES = {
   sm_ifrit: {
     name: 'げんま「炎の魔神」', kana: 'ほのおのまじん', kind: 'spell', job: 'summoner', mp: 12, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [70, 90], thr: 60 },
-    desc: '炎の魔神を呼び出し、敵全体を焼きはらう。', cast: '{a}は炎の魔神を呼び出した！', anim: 'summon',
+    desc: '炎の魔神を呼び出し、敵全体を焼き払う。', cast: '{a}は炎の魔神を呼び出した！', anim: 'summon',
   },
   sm_undine: {
     name: 'げんま「水のせいれい」', kana: 'みずのせいれい', kind: 'spell', job: 'summoner', mp: 12, target: 'allies', field: true,

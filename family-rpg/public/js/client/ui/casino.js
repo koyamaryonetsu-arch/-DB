@@ -307,7 +307,7 @@ function slotUI(game, data) {
     const side = el('div', { class: 'win cs-side scroll' },
       el('div', { class: 'cs-controls cs-bets' }, el('span', { class: 'small muted', text: 'かける' }), ...betBtns),
       el('div', { class: 'cs-controls' }, spinBtn),
-      el('div', { class: 'cs-subhead', text: 'まん中の列にそろうと当たり' }), pay,
+      el('div', { class: 'cs-subhead', text: '真ん中の列にそろうと当たり' }), pay,
       el('div', { class: 'detail cs-tip', text: game.input.touch ? '「ストップ」でリールを早く止められる。' : '←→: かける枚数／Z: スタート・ストップ／X: 閉じる' }));
     const machine = el('div', { class: 'win cs-machine' }, cv, msg);
     sh.body.append(machine, side);
@@ -710,7 +710,7 @@ function pokerUI(game, data) {
         focus.set(items, items.length - 1);
       } else if (stage === 'hold') {
         const auto = button('おまかせ', () => { hold = pokerSuggest(hand); game.audio.sfx('confirm'); renderHold(); });
-        const draw = button('カードを取りかえる', () => draw0(), 'primary cs-big');
+        const draw = button('カードを取り替える', () => draw0(), 'primary cs-big');
         controls.append(auto, draw);
         cardEls.forEach((e, i) => items.push({ el: e.box, row: 0, act: () => onCard(i) }));
         items.push({ el: auto, row: 1, act: () => auto.click() }, { el: draw, row: 1, act: () => draw0() });
@@ -779,7 +779,7 @@ function pokerUI(game, data) {
       if (closed) return;
       busy = false;
       stage = 'hold';
-      msg.textContent = '残すカードを選んで（タップで「残す」）、\n「カードを取りかえる」をおしてください。';
+      msg.textContent = '残すカードを選んで（タップで「残す」）、\n「カードを取り替える」をおしてください。';
       render();
     };
 

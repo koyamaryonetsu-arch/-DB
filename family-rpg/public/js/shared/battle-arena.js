@@ -208,7 +208,7 @@ function thaw(b, t, ev) {
   ev.postLines.push(`${t.name}のこおりが、とけた！今が大チャンスだ！`);
   if (t.telegraph && ARENA_BIG.has(t.telegraph)) {
     t.telegraph = null;
-    ev.postLines.push('大ふぶきの前ぶれが、止まった！');
+    ev.postLines.push('大ふぶきの前触れが、止まった！');
   }
   ev.arThaw = t.id;
   ev.upd.push(t);

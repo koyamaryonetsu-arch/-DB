@@ -595,7 +595,7 @@ export class Game {
         toast(`${m.name}が冒険にやって来た！`);
         break;
       case 'left':
-        toast(`${m.name}がひと休みしている`);
+        toast(`${m.name}が一休みしている`);
         break;
       case 'kicked':
         toast(m.text, 6000);
@@ -827,7 +827,7 @@ export class Game {
         offlineStorage.load();
         if (cloud?.state === 'on') return;
         if (!offlineStorage.ok) toast('このブラウザではセーブができないかもしれません', 5000);
-        else if (cloud?.inViewer && cloud.state === 'off') toast('claude.aiにセーブできないので、このブラウザだけにセーブします。ブラウザを閉じると消えることがあるので、大事なキャラは引っこしコードをメモしておいてください', 8000);
+        else if (cloud?.inViewer && cloud.state === 'off') toast('claude.aiにセーブできないので、このブラウザだけにセーブします。ブラウザを閉じると消えることがあるので、大事なキャラは引っ越しコードをメモしておいてください', 8000);
       });
     }
   }

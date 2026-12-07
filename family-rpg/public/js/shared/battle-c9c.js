@@ -119,7 +119,7 @@ function setupRiddle(b, m, lines) {
   lines.push(
     `${m.name}「…ここを通りたくば、わがなぞに答えよ。」`,
     `${m.name}「答えられぬ者は、通さぬ。」`,
-    rc.guard < 1 ? '（なぞが出たら「こたえる」で答えよう！正かいすると、守りが消える…！）' : '（なぞが出たら「こたえる」で答えてみよう！正かいすると、ナゾカケが考えこむ…！）',
+    rc.guard < 1 ? '（なぞが出たら「こたえる」で答えよう！正解すると、守りが消える…！）' : '（なぞが出たら「こたえる」で答えてみよう！正解すると、ナゾカケが考え込む…！）',
   );
 }
 
@@ -224,7 +224,7 @@ export function c9cEffect(b, c, a, eff, ev) {
     }
     case 'c9zTimeout': timeout(b, c, ev); return true;
     case 'c9zRest': {
-      ev.lines.push(`${c.name}は、天じょうで、目をとじて考えこんでいる…`);
+      ev.lines.push(`${c.name}は、天井で、目をとじて考え込んでいる…`);
       ev.c9zRest = { id: c.id };
       return true;
     }
@@ -255,7 +255,7 @@ function timeout(b, c, ev) {
   if (ans) ev.lines.push(`${c.name}「答えは『${ans}』だ。」`);
   // 第110回 M班: timeout.mult 0 … 石の雨は ふらない（答えを 言って、次の なぞ）
   if (rc.timeout.mult > 0) {
-    ev.lines.push('天じょうから、石の雨がふってきた！');
+    ev.lines.push('天井から、石の雨がふってきた！');
     for (const t of targets) b.physHit(c, t, { mult: rc.timeout.mult * rc.timeoutK, acc: 9 }, ev, 'phys');
   } else ev.fx = { type: 'ability', anim: 'c9z_timeout', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.c9zTimeout = { id: c.id, answer: ans };
@@ -289,7 +289,7 @@ function answer(b, c, ev) {
     z.rest = riddleConf(n, b).rest;
     z.left = riddleConf(n, b).every;
     if (n.telegraph === TIMEOUT) n.telegraph = null;
-    ev.lines.push(`${n.name}「…むむっ。」`, riddleConf(n, b).guard < 1 ? 'なぞの守りが、消えた！今のうちだ！' : `${n.name}は、考えこんでいる…！今のうちだ！`);
+    ev.lines.push(`${n.name}「…むむっ。」`, riddleConf(n, b).guard < 1 ? 'なぞの守りが、消えた！今のうちだ！' : `${n.name}は、考え込んでいる…！今のうちだ！`);
     ev.fx = { type: 'ability', anim: 'c9c_answer', actor: c.id, targets: [c.id], side: 'ally' };
   } else {
     z.wrongs++;
@@ -487,7 +487,7 @@ export function c9cDamage(b, c, t, dmg, info, ev) {
 export function c9cKill(b, t, ev) {
   if (t?.c9z && ev) {
     clearRiddle(t);
-    post(ev).push(`${t.name}「…よくぞ。上へ行け。さかさの歌が、とびらを開く。」`, `${t.name}は、しずかに、天じょうの石にもどっていった…。`);
+    post(ev).push(`${t.name}「…よくぞ。上へ行け。さかさの歌が、とびらを開く。」`, `${t.name}は、しずかに、天井の石にもどっていった…。`);
     ev.c9zDown = { id: t.id };
   }
   if (t?.c9s && ev) {
@@ -497,7 +497,7 @@ export function c9cKill(b, t, ev) {
       `${TRIO9C.boss}「ちょっと${TRIO9C.mecha}！なんとかしなさいよ！」`,
       `${TRIO9C.mecha}「もう、さかさまで、むりでございマ〜ス！」`,
       `${TRIO9C.power}「にげるだっぺ〜！」`,
-      'ホシドロ一味は、メカからとび出して、すたこらにげていった…',
+      'ホシドロ一味は、メカから飛び出して、すたこらにげていった…',
     );
     ev.c9sDown = { id: t.id };
   }

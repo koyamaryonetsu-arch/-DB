@@ -88,7 +88,7 @@ export function setupC7s(b) {
     if (conf.kind === 'captain') {
       TRAP_KINDS[PLANK_KIND] = PLANK_TEXT;
       e.c7cap = { left: everyOf(e), who: null, steps: 0, planks: 0, falls: 0, saves: 0 };
-      lines.push('灯台のてっぺんから、海の上へ、長い板がつき出している…！', `${e.name}「ようこそ、わしの灯台へ。板わたりの用意は、できておるぞ…！」`, '（板の上に歩かされたら、仲間が「手をのばす」と助けられる…！）');
+      lines.push('灯台のてっぺんから、海の上へ、長い板が突き出している…！', `${e.name}「ようこそ、わしの灯台へ。板わたりの用意は、できておるぞ…！」`, '（板の上に歩かされたら、仲間が「手をのばす」と助けられる…！）');
     }
   }
   if (lines.length) b.emit({ t: 'msg', lines, dur: 1300 });
@@ -127,7 +127,7 @@ function tideTurn(b, c, ev, stuck) {
     t.phase = 'high';
     t.max = highOf(c);
     t.left = t.max;
-    ev.lines.push(`しおが満ちてきた！${c.name}が、サンゴしょうからうき上がった！`, `（いっせいほうげきまで、あと${t.left}）`);
+    ev.lines.push(`しおが満ちてきた！${c.name}が、サンゴしょうから浮き上がった！`, `（いっせいほうげきまで、あと${t.left}）`);
     ev.c7sTide = { id: c.id, phase: 'high', left: t.left, max: t.max, float: true };
   } else {
     if (!stuck) c.telegraph = STUCK;

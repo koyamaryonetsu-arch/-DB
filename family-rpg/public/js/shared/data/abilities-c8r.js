@@ -69,8 +69,8 @@ export const C8R_ABILITIES = {
   },
   m8n_cw_tail: {
     name: 'ワニのしっぽ', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、太いしっぽを、ぶうんとふり回した！', anim: 'c8rn_tail',
-    desc: 'しっぽをふり回して、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、太いしっぽを、ぶうんと振り回した！', anim: 'c8rn_tail',
+    desc: 'しっぽを振り回して、敵みんなにダメージ。',
   },
   // ── すなどけいの騎士 ──
   m8n_sk_slash: {
@@ -101,12 +101,12 @@ export const C8R_ABILITIES = {
     desc: 'しっぽで、1人に大きなダメージ。',
   },
   m8g_glare: {
-    name: '見くだしの目', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.45 }, cast: '{a}「ずいぶん、小さなお客さまですね。」', anim: 'c8g_glare',
+    name: '見下しの目', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.45 }, cast: '{a}「ずいぶん、小さなお客様ですね。」', anim: 'c8g_glare',
     desc: '敵みんなの攻撃力を、下げることがある。',
   },
   m8g_horn: {
-    name: 'つのの一げき', kind: 'monster', mp: 0, target: 'enemy',
+    name: 'つのの一撃', kind: 'monster', mp: 0, target: 'enemy',
     effect: { type: 'phys', mult: 1.4 }, cast: '{a}は、長いつので、{t}にとっしんした！', anim: 'c8g_horn',
     desc: 'つのでとっしんして、1人に大ダメージ。',
   },
@@ -171,7 +171,7 @@ export const C8R_ABILITIES = {
     desc: 'リオンに切りかかる。',
   },
   m8d_mock: {
-    name: '見くだすことば', kind: 'monster', target: 'self',
+    name: '見下すことば', kind: 'monster', target: 'self',
     effect: { type: 'c8dMock' }, cast: '{a}「おまえなんか、ひとりでは何もできない。」', anim: 'c8d_mock',
     desc: 'リオンの攻撃力を下げる。おうえんがあると、きかない。',
   },
@@ -212,11 +212,11 @@ export const C8R_ABILITIES = {
   },
   m8s_hoard: {
     name: 'ひとりじめのドッスン', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6, ignoreDef: 0.2 }, cast: '{a}「ぜんぶ、ひとりじめだ…！」\n{a}は、高くとび上がって、おちてきた！', anim: 'c8s_hoard',
-    desc: 'とび上がっておち、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.6, ignoreDef: 0.2 }, cast: '{a}「ぜんぶ、ひとりじめだ…！」\n{a}は、高く飛び上がって、おちてきた！', anim: 'c8s_hoard',
+    desc: '飛び上がっておち、敵みんなにダメージ。',
   },
   m8s_scorn: {
-    name: '見くだしのゆび', kind: 'monster', mp: 0, target: 'enemy',
+    name: '見下しのゆび', kind: 'monster', mp: 0, target: 'enemy',
     effect: { type: 'magic', base: [420, 460], thr: 99, element: 'light' }, cast: '{a}は、指先を、{t}にむけた…', anim: 'c8s_scorn',
     desc: '指先の光で、1人に光の大ダメージ。',
   },
@@ -238,7 +238,7 @@ export const C8R_ABILITIES = {
   m8s_shell: {
     name: 'こうらにはばまれて', kind: 'monster', target: 'self',
     effect: { type: 'c8sShell' }, cast: '{a}は、こうげきしようとした…', anim: 'c8s_shell',
-    desc: '大きなこうらに、こうげきをはね返される。',
+    desc: '大きなこうらに、こうげきを跳ね返される。',
   },
   m8s_bound: {
     name: 'へびにしばられて', kind: 'monster', target: 'self',

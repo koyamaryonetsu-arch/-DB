@@ -61,7 +61,7 @@ function openDoor(world, s, map, st) {
   if (!who.includes(owner)) who.push(owner);
   for (const m of who) {
     world.sendSelf(m);
-    if (m.map === map.id) world.send(m, { t: 'toast', text: 'キラーン…！\n水しょうが光って、光のとびらが開いた！' });
+    if (m.map === map.id) world.send(m, { t: 'toast', text: 'キラーン…！\n水晶が光って、光のとびらが開いた！' });
   }
   if (p && p.members.length > 1) world.sendParty(p);
   world.markDirty();

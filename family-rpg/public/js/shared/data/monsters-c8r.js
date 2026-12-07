@@ -119,7 +119,7 @@ export const MONSTERS_C8R = {
     resist: { ...BOSS_STATUS, light: 1.15, dark: 0.7, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0 },
     c8r: { kind: 'gate', form: 1, leaveAt: 0.6, leaveActs: 6 },
     actions: [{ w: 3, id: 'm8g_finger' }, { w: 2, id: 'm8g_tail' }, { w: 1, id: 'm8g_glare', cond: 'notRecent:m8g_glare' }, { w: 1, id: 'attack' }],
-    desc: '時のはざまの門番。ていねいな言葉で、人を見くだす。小さな体で、空にうかぶ乗り物にすわっている。',
+    desc: '時のはざまの門番。ていねいな言葉で、人を見下す。小さな体で、空にうかぶ乗り物にすわっている。',
   },
   [C8_GATE2]: {
     name: GATE_NAME, short: 'フリーゾン', lv: 91, hp: 72000, mp: 6000, str: 1330, def: 310, agi: 230, mag: 940, exp: 0, gold: 0,
@@ -144,7 +144,7 @@ export const MONSTERS_C8R = {
       help: { every: 2, who: ['karim', 'kai', 'minamo', 'rion'] },
     },
     actions: [{ w: 3, id: 'm8g_finger' }, { w: 2, id: 'm8g_horn' }, { w: 2, id: 'm8g_tail' }, { w: 1, id: 'm8g_glare', cond: 'notRecent:m8g_glare' }],
-    desc: '時の門番フリーゾンの、3つ目のすがた。頭がうしろに長くのびた。弱い者を見くだす心が、いちばん強いすがた。',
+    desc: '時の門番フリーゾンの、3つ目のすがた。頭がうしろに長くのびた。弱い者を見下す心が、いちばん強いすがた。',
   },
 
   // ── Step 8 の さいご: ソリトゥスの 本当の すがた（第8章 クリア・第2部 完。Lv95。3だん）──
@@ -196,12 +196,12 @@ export const C8R_HIDDEN = {
   },
   // 氷のつばさの 心の ためし: 見くだす影（リオンと 1対1。門番の え の かげ）
   [C8_SHADOW]: {
-    name: '見くだす影', lv: 90, hp: 18000, mp: 999, str: 720, def: 280, agi: 220, mag: 700, exp: 20000, gold: 6000,
+    name: '見下す影', lv: 90, hp: 18000, mp: 999, str: 720, def: 280, agi: 220, mag: 700, exp: 20000, gold: 6000,
     race: 'demon', size: 'xl', boss: true, turns: 1, speed: 0.95, hit: 'claw', noBefriend: true, art: C8_GATE1, artScale: 0.5, tint: { hueTo: 260, sat: 0.25, light: 0.45 },
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 1.0, bolt: 1.0, wind: 1.0, light: 1.2, dark: 0.6 },
     c8r: { kind: 'duel', big: { every: 3, mult: 1.9 }, courage: 3, power: 2.2 },
     drops: {}, actions: [{ w: 3, id: 'm8d_slash' }, { w: 2, id: 'm8d_mock', cond: 'notRecent:m8d_mock' }],
-    desc: 'リオンの心の中の、見くだす影。「おまえなんか、ひとりでは何もできない」と言う。',
+    desc: 'リオンの心の中の、見下す影。「おまえなんか、ひとりでは何もできない」と言う。',
   },
 };
 

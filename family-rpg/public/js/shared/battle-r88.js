@@ -108,7 +108,7 @@ export function useAbilityOf(b, c, u) {
 //   火が 出ず 何も 起きない。その 戦いの 1回は へらない（使った ことに ならない）。しめったら true
 export function useWet(b, c, u, ev) {
   if (!ITEMS[baseItemId(u?.id)]?.use?.wet || b?.weather?.kind !== 'rain') return false;
-  ev.lines.push('しかし、雨で手ぶくろがしめっていて、火が出ない！');
+  ev.lines.push('しかし、雨で手袋がしめっていて、火が出ない！');
   ev.fx = { type: 'fizzle', actor: c.id };
   return true;
 }
@@ -170,7 +170,7 @@ export function r88ActEnd(b, c, ev) {
 // 状態異常を かける 前（battle.js の tryStatus）: スターの 間は かからない・noBoss の 技は ボスに きかない。止めた ときは true
 export function r88StatusBlock(b, c, t, eff, ev) {
   if (t?.r88Star) {
-    if (!eff?.quiet) ev.lines.push(`${t.name}は、スターの光ではね返した！`);
+    if (!eff?.quiet) ev.lines.push(`${t.name}は、スターの光で跳ね返した！`);
     return true;
   }
   if (eff?.noBoss && t?.boss) {

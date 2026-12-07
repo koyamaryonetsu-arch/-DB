@@ -162,7 +162,7 @@ export function crushBonds(b, ev, broken = 'の合体技のよやくが、くだ
     const g = tm.members.find((x) => x.alive && x.defending);
     if (g) {
       guarded.push(g.id);
-      ev.lines.push(`${g.name}が身を守り、${names(tm.members)}のきずなを守りぬいた！`);
+      ev.lines.push(`${g.name}が身を守り、${names(tm.members)}のきずなを守り抜いた！`);
       continue;
     }
     breakTeam(b, tm, ev);

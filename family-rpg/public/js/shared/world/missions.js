@@ -163,7 +163,7 @@ export function missionBump(world, chars, kind, amount = 1) {
 function announce(world, text, chat, key) {
   world.broadcast?.({ t: 'toast', text, sfx: 'bond', afterBattle: true });
   world.broadcast?.({ t: 'chat', from: '家族ミッション', sid: null, text: chat });
-  world.boardPost?.({ kind: 'mission', by: '家族', charId: 'family', key, title: chat, detail: 'メニューの「家族ミッション」で、ごほうびを受けとれる。' });
+  world.boardPost?.({ kind: 'mission', by: '家族', charId: 'family', key, title: chat, detail: 'メニューの「家族ミッション」で、ごほうびを受け取れる。' });
 }
 
 function done(world, w, i) {
@@ -345,8 +345,8 @@ export function missionClaim(world, c, which = 'cur') {
   const w0 = ensureWeek(world);
   const st = missionState(world);
   const w = which === 'prev' ? (st.prev && st.prev.no === w0.no - 1 ? st.prev : null) : w0;
-  if (!w) return { ok: false, text: '先週のごほうびは、もう受けとれない' };
-  if (!w.by[c.id]) return { ok: false, text: 'その週に、家族といっしょに遊ぶと受けとれる' };
+  if (!w) return { ok: false, text: '先週のごほうびは、もう受け取れない' };
+  if (!w.by[c.id]) return { ok: false, text: 'その週に、家族といっしょに遊ぶと受け取れる' };
   const got = w.got[c.id] || w.list.map(() => 0);
   const lines = [];
   let gold = 0;
@@ -360,11 +360,11 @@ export function missionClaim(world, c, which = 'cur') {
       lines.push(`${ITEMS[it.id]?.name || it.id}×${it.n}`);
     }
   });
-  if (!lines.length) return { ok: false, text: '受けとれるごほうびは、ありません' };
+  if (!lines.length) return { ok: false, text: '受け取れるごほうびは、ありません' };
   w.got[c.id] = got;
   c.gold = Math.min(9999999, num(c.gold) + gold);
   world.markDirty?.();
-  return { ok: true, text: `${c.name}は、ごほうびを受けとった！\n${gold}ゴールド・${lines.join('・')}` };
+  return { ok: true, text: `${c.name}は、ごほうびを受け取った！\n${gold}ゴールド・${lines.join('・')}` };
 }
 
 // しょうごうを つける（n … もらった しょうごうの 週。0 で はずす）

@@ -67,7 +67,7 @@ function addCss() {
 export function rivalBody(p) {
   const icon = p.mark ? boardIconURL(p.mark) : null;
   const head = el('div', { class: 'rv-head' },
-    el('span', { class: 'rv-kind', text: 'まぼろしの回ろう' }),
+    el('span', { class: 'rv-kind', text: 'まぼろしの回廊' }),
     icon ? el('img', { class: 'rv-mark', src: icon, alt: '' }) : null,
     el('h2', { class: 'rv-title', text: `${p.workName}のとびら` }),
     el('span', { class: 'rv-own', text: `${p.goodsName || p.workName}の品 ${p.own}こ（${p.need}こで開く）` }));

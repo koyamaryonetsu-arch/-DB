@@ -15,7 +15,7 @@ export const ITEMS_R31 = {
   },
   koufuku_kutsu: {
     name: 'こうふくのくつ', type: 'acc', rank: 5, star: true, bonus: { agi: 4 }, perk: 'walkMp', price: 0, sell: 500,
-    desc: 'はくと足どりが軽くなる、ふしぎなくつ。フィールドやダンジョンを10歩歩くごとに、はいている人のMPが1回復する。',
+    desc: 'はくと足取りが軽くなる、ふしぎなくつ。フィールドやダンジョンを10歩歩くごとに、はいている人のMPが1回復する。',
   },
 };
 

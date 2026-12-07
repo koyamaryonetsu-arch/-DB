@@ -198,7 +198,7 @@ function useDoor(world, s) {
     }],
     ['fade', 'in'],
   ]);
-  world.send(s, { t: 'toast', text: `月かげの戸を、くぐった。\n――${SIDE_NAME[side]}に、出た。` });
+  world.send(s, { t: 'toast', text: `月影の戸を、くぐった。\n――${SIDE_NAME[side]}に、出た。` });
 }
 
 // ───── しらべる（world.js の onInteract から。true … ここで おしまい）─────

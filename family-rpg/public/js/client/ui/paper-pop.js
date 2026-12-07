@@ -68,7 +68,7 @@ export function paperPop(sp, p, options, spectator, who) {
     // 見ている だけ: 「〜が読んでいます」。決定・もどる か 少し たつと とじる
     const watchH = { onNav: (a) => { if (a === 'a' || a === 'b') finish(0); } };
     if (spectator) {
-      box.append(el('div', { class: 'pp-q muted', text: `（${who || '仲間'}が、はり紙を読んでいます…）` }));
+      box.append(el('div', { class: 'pp-q muted', text: `（${who || '仲間'}が、張り紙を読んでいます…）` }));
       document.getElementById('ui').append(box);
       g.input.push(watchH);
       timer = setTimeout(() => finish(0), 6000);

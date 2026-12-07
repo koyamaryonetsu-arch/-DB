@@ -226,7 +226,7 @@ function vizierTurn(b, c, ev, stuck) {
       revivePart(b, lamp);
       ev.upd.push(lamp);
     }
-    ev.lines.push(`${c.name}が、ランプの中から、けむりといっしょにとび出してきた！`, '黒いランプに、また火がともった…！');
+    ev.lines.push(`${c.name}が、ランプの中から、けむりといっしょに飛び出してきた！`, '黒いランプに、また火がともった…！');
     ev.c8aOut = { id: c.id, lamp: lamp?.id || null };
     ev.warn = true;
   }
@@ -331,7 +331,7 @@ function echo(b, c, ev) {
   const k = 1 + (pc.echo.per ?? 0.5) * (words.length - 1);
   const targets = b.aliveAllies();
   ev.fx = { type: 'ability', anim: 'a8p_echo', actor: c.id, targets: targets.map((x) => x.id), side: 'enemy', element: last.el || undefined };
-  ev.lines.push(`${c.name}「${words.map((w) => w.name).join('！')}！」`, '覚えた呪文を、そっくりそのまま、はね返した！');
+  ev.lines.push(`${c.name}「${words.map((w) => w.name).join('！')}！」`, '覚えた呪文を、そっくりそのまま、跳ね返した！');
   magicAll(b, c, pc.echo.base, last.el, k, ev);
   if (p) p.echoes++;
   ev.c8aEcho = { id: c.id, n: words.length, el: last.el || null, names: words.map((w) => w.name) };
@@ -469,7 +469,7 @@ function toGenie(b, c, ev) {
       ev.joined = (ev.joined || []).concat(added.map(pub));
     }
   }
-  if (lamp) ev.lines.push('魔人のそばに、黒いランプがうかび上がった！');
+  if (lamp) ev.lines.push('魔人のそばに、黒いランプが浮かび上がった！');
   (ev.postLines = ev.postLines || []).push('（魔人の力は、あの黒いランプから来ているようだ…！ランプをこわすと、どうなる…？）');
   ev.c8aGenie = { id: c.id, lamp: lamp?.id || null };
   ev.warn = true;

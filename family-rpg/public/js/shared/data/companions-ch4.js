@@ -20,7 +20,7 @@ export const FRIENDS_CH4 = {
     rate: 1 / 14, names: ['ホーホー', 'ヨフカシ', 'ミミズク', 'フクタ'],
     growth: { hp: 0.95, mp: 0.8, str: 1.05, def: 0.85, agi: 1.3, mag: 0.85, heal: 0.7 },
     learn: [[1, 'm_peck'], [4, 'm_glare'], [8, 'm_gust'], [13, 'piorimu'], [18, 'm_double_peck']],
-    note: '夜ふかしのフクロウ。にらんで敵を動けなくする。',
+    note: '夜更かしのフクロウ。にらんで敵を動けなくする。',
   },
   wisp_lamp: {
     rate: 1 / 16, names: ['ヒトダマ', 'ボンボリ', 'あかり', 'ゆらめき'],
@@ -53,7 +53,7 @@ export const FRIENDS_CH4 = {
     rate: 1 / 14, names: ['ハゲタ', 'コンドル', 'サバク', 'ヴァル'],
     growth: { hp: 1.0, mp: 0.5, str: 1.25, def: 0.9, agi: 1.3, mag: 0.5, heal: 0.5 },
     learn: [[1, 'm_peck'], [4, 'm_double_peck'], [9, 'm_gust'], [14, 'm_vulture_dive'], [20, 'piorimu']],
-    note: '砂ばくの空を回るハゲタカ。急降下の一撃が強い。',
+    note: '砂漠の空を回るハゲタカ。急降下の一撃が強い。',
   },
   scorpion_soldier: {
     rate: 1 / 14, names: ['サソリン', 'ハリマル', 'スコープ', 'チクリ'],
@@ -65,7 +65,7 @@ export const FRIENDS_CH4 = {
     rate: 1 / 14, names: ['ミラジュ', 'カゲロウ', 'はなび', 'ゆらり'],
     growth: { hp: 0.95, mp: 1.15, str: 0.7, def: 0.9, agi: 0.9, mag: 1.15, heal: 1.2 },
     learn: [[1, 'm_root_drain'], [4, 'm_mirage_pollen'], [8, 'm_petal_heal'], [13, 'm_sweet_scent'], [18, 'behoimi'], [24, 'behomara']],
-    note: '砂ばくにさくまぼろしの花。仲間みんなの傷をいやす。',
+    note: '砂漠にさくまぼろしの花。仲間みんなの傷をいやす。',
   },
   dry_frog: {
     rate: 1 / 12, names: ['カラケロ', 'ヒリヒリ', 'ゲコサバ', 'ケロスナ'],
@@ -97,7 +97,7 @@ export const FRIENDS_CH4 = {
     rate: 1 / 20, names: ['サガン', 'ゴロスナ', 'イワキチ', 'デザート'],
     growth: { hp: 1.4, mp: 0.4, str: 1.3, def: 1.45, agi: 0.5, mag: 0.4, heal: 0.55 },
     learn: [[1, 'm_rock_throw'], [4, 'm_golem_harden'], [9, 'kabau'], [14, 'm_stomp'], [21, 'm_avalanche']],
-    note: '砂岩でできたゴーレム。とてもかたくて力もち。',
+    note: '砂岩でできたゴーレム。とてもかたくて力持ち。',
   },
   lamp_genie: {
     rate: 1 / 24, names: ['ジーニー', 'まじん', 'ランプン', 'アラジ'],
@@ -116,13 +116,13 @@ export const FRIENDS_CH4 = {
     rate: 1 / 18, names: ['スナアラシ', 'ツムジ', 'ヒュルル', 'サジン'],
     growth: { hp: 0.9, mp: 1.2, str: 0.75, def: 0.85, agi: 1.25, mag: 1.3, heal: 0.75 },
     learn: [[1, 'm_spirit_whirl'], [4, 'm_spirit_dust'], [8, 'bagi'], [13, 'm_spirit_gust'], [19, 'bagima']],
-    note: '砂あらしのせいれい。砂つむじで敵みんなをまきこむ。',
+    note: '砂嵐のせいれい。砂つむじで敵みんなをまきこむ。',
   },
   dark_scorpion: {
     rate: 1 / 18, names: ['ヤミハリ', 'クロサソ', 'シャドウ', 'ドクロン'],
     growth: { hp: 1.15, mp: 0.5, str: 1.3, def: 1.15, agi: 0.9, mag: 0.5, heal: 0.5 },
     learn: [[1, 'm_pinch'], [4, 'm_dark_sting'], [9, 'm_scissor_combo'], [14, 'm_harden'], [20, 'm_poison_tail']],
-    note: '夜の砂ばくのサソリ。やみの毒ばりで敵を毒にする。',
+    note: '夜の砂漠のサソリ。やみの毒ばりで敵を毒にする。',
   },
   castle_armor: {
     rate: 1 / 20, names: ['ヨロイン', 'カラッポ', 'ガシャン', 'ナイト'],

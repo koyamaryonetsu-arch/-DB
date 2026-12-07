@@ -14,13 +14,13 @@ export function jobAskText(jobName, mate = null) {
 
 // 第33回: 職業に ついた ときの ひとこと（1行。新しい 職業だけ。ない 職業は 何も 足さない）
 export const JOB_SAY = {
-  magician: '「タネも仕かけもございません！」',
+  magician: '「タネも仕掛けもございません！」',
   kaito: '「予告状は、もうとどけたよ」',
   kaito_kid: '「レディース・エーン・ジェントルメーン！」',
   wizard_student: '「入学のしるしに、つえをもらった！」',
   harry: '「おでこのきずが、ちくっといたんだ…」',
   homeroom_3b: '「さあ、授業を始めますよ」',
-  alchemist: '「両手を合わせて…れん成！」',
+  alchemist: '「両手を合わせて…錬成！」',
   state_alchemist: '「国のしるし、銀時計をもらった！」',
   fullmetal: '「だれがチビだって！？」',
   sailor_soldier: '「メイクアップ！」',
@@ -95,12 +95,12 @@ Object.assign(JOB_SAY, {
   hanyo_boy: '「へっ、おれのつめをなめるなよ！」',
   tessaiga_user: '「この刀、おれにしかぬけねえ！」',
   inuyasha: '「行くぜ、鉄さいが！」',
-  bakuryuha: '「まとめて、はね返してやる！」',
+  bakuryuha: '「まとめて、跳ね返してやる！」',
 });
 // 第82回 B班: YAIBA の 系統（jobs-r82b.js）
 Object.assign(JOB_SAY, {
   samurai_kid: '「天下一のサムライになるぞ！」',
-  raijin_sword: '「雷神けんよ、力をかせ！」',
+  raijin_sword: '「雷神剣よ、力をかせ！」',
   yaiba: '「どの玉で切ってやろうか！」',
   ryujin_samurai: '「7つの玉が、そろったぞ！」',
 });
@@ -121,7 +121,7 @@ Object.assign(JOB_SAY, {
 Object.assign(JOB_SAY, {
   musabetsu_student: '「無差別格闘流は、なんでもありだ！」',
   ranma: '「水でもお湯でも、かかってこい！」',
-  hiryu_master: '「竜巻よ、空までまい上がれ！」',
+  hiryu_master: '「竜巻よ、空まで舞い上がれ！」',
 });
 // 第84回 A班: 幽☆遊☆白書の 系統（jobs-r84a.js）
 Object.assign(JOB_SAY, {

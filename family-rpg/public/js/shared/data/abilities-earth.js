@@ -6,7 +6,7 @@ export const EARTH_ABILITIES = {
   // ── 根っこのこびと ──
   m_rs_root: {
     name: '根っこのわな', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.2, debuff: { stat: 'agi', mult: 0.75, dur: 20, chance: 0.6 } }, cast: '{a}の足もとから根っこがのびて、{t}の足にからみついた！', anim: 'rs_root',
+    effect: { type: 'phys', mult: 1.2, debuff: { stat: 'agi', mult: 0.75, dur: 20, chance: 0.6 } }, cast: '{a}の足元から根っこがのびて、{t}の足にからみついた！', anim: 'rs_root',
     desc: '根っこをからみつかせて攻撃する。素早さを下げることがある。',
   },
   m_rs_rattle: {
@@ -82,14 +82,14 @@ export const EARTH_ABILITIES = {
   // かげぶんしん: 影が 2体に なるまで よぶ（nocto1.clones）
   m_n1_clones: {
     name: 'かげぶんしん', kind: 'monster', target: 'self',
-    effect: { type: 'n1Clones' }, cast: '{a}の足もとの影が、ゆらりと立ち上がった…！', anim: 'n1_clones',
-    desc: '自分の形をした影をよび出す。影が2体そろうと、ひとりぼっちの合体技をねらってくる。',
+    effect: { type: 'n1Clones' }, cast: '{a}の足元の影が、ゆらりと立ち上がった…！', anim: 'n1_clones',
+    desc: '自分の形をした影を呼び出す。影が2体そろうと、ひとりぼっちの合体技をねらってくる。',
   },
   // 地われ: だれか 1人が 落ちる（動けない・回復を 受けられない。「手をのばす」で もどる。nocto1.rift 回 動くと 自分で もどる）
   m_n1_rift: {
-    name: '地われ', kind: 'monster', mp: 4, target: 'enemy',
+    name: '地割れ', kind: 'monster', mp: 4, target: 'enemy',
     effect: { type: 'n1Rift', kind: 'rift', mult: 0.8 }, cast: '{a}が地面に手をつくと、大地が、まっぷたつにさけた！', anim: 'n1_rift',
-    desc: '大地をさいて、1人を地われに落とす。落ちた人は動けず、回復も受けられない。仲間が「手をのばす」と助けられる。',
+    desc: '大地をさいて、1人を地割れに落とす。落ちた人は動けず、回復も受けられない。仲間が「手をのばす」と助けられる。',
   },
   // 前ぶれ（影が 2体 そろって いる とき。battle-earth.js の earthAction）→ 次の 番に ひとりぼっちの合体技。影を 1体でも たおすと くずれる
   m_n1_combo_ready: {
@@ -100,7 +100,7 @@ export const EARTH_ABILITIES = {
   m_n1_combo: {
     name: 'ひとりぼっちの合体技', kind: 'monster', target: 'enemies',
     effect: { type: 'n1Combo' }, cast: '{a}と影たちの、ひとりぼっちの合体技！\n3つの影が、ひとつになって、おそいかかる！', anim: 'n1_combo',
-    desc: 'ノクトと2体の影でくり出す、ひとりきりの合体技。敵みんなに、とても大きなダメージ。',
+    desc: 'ノクトと2体の影で繰り出す、ひとりきりの合体技。敵みんなに、とても大きなダメージ。',
   },
   // ノクトの 分身
   m_n1c_claw: {

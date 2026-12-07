@@ -21,7 +21,7 @@ export const KIZUNA_HYAKKI = {
     name: '百きの大将', masters: ['bakuryuha', 'kappa_king'],
     conds: [{ use: ['yokai'], goal: 500, text: 'つめ・風・おにの手の技を500回使う' }, { use: ['support'], goal: 800, text: '補助の技を800回使う' }, { stat: 'dmg', goal: 300000, text: 'あたえたダメージの合計30万' }],
   },
-  hint: 'ようかいの力を自分のものにした半ようと、すべてのカッパの上に立つ大王。2人の道をきわめた者は、ようかいたちをしたがえる大将になれるらしい…',
+  hint: 'ようかいの力を自分のものにした半妖と、すべてのカッパの上に立つ大王。2人の道をきわめた者は、ようかいたちをしたがえる大将になれるらしい…',
 
   // 技（MP は 幻の 技なので 0.65倍で 使う）
   abilities: {
@@ -65,7 +65,7 @@ export const KIZUNA_HYAKKI = {
     hyk_yobu: {
       name: '百きをよぶ', kana: 'ひゃっきをよぶ', kind: 'skill', job: 'hyakki_taishou', mp: 12, target: 'allies', role: 'sup', phantomTags: ['yokai'],
       effect: { type: 'random', options: ['hyk_y_kappa', 'hyk_y_inu', 'hyk_y_ishi'] },
-      desc: 'ようかいの仲間をよんで、味方を強くする。だれが来るかは運しだい（カッパの子分たち・風の犬ようかい・石がきのようかい）。どのようかいも、仲間全員を強くする。', cast: '{a}「出てこい、ようかいども！」', anim: 'warcry',
+      desc: 'ようかいの仲間をよんで、味方を強くする。だれが来るかは運しだい（カッパの子分たち・風の犬ようかい・石垣のようかい）。どのようかいも、仲間全員を強くする。', cast: '{a}「出てこい、ようかいども！」', anim: 'warcry',
     },
     // よばれた ようかい（hyk_yobu の 中み。一覧には 出ない）
     hyk_y_kappa: {
@@ -79,13 +79,13 @@ export const KIZUNA_HYAKKI = {
       desc: '仲間全員の攻撃力と素早さが上がる。', cast: '白い犬のようかいが、風といっしょにかけてきた！みんなの体が軽くなる！', anim: 'warcry',
     },
     hyk_y_ishi: {
-      name: '石がきのようかい', kana: 'いしがきのようかい', kind: 'skill', job: 'hyakki_taishou', mp: 0, target: 'allies', role: 'sup', hidden: true,
+      name: '石垣のようかい', kana: 'いしがきのようかい', kind: 'skill', job: 'hyakki_taishou', mp: 0, target: 'allies', role: 'sup', hidden: true,
       effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.35, dur: 45 }, { type: 'regen', base: [14, 18], thr: 50, dur: 30 }] },
-      desc: '仲間全員の守備力が上がり、HPがしばらく少しずつ回復する。', cast: '大きな石がきのようかいが、みんなの前にどすんと立った！', anim: 'guard',
+      desc: '仲間全員の守備力が上がり、HPがしばらく少しずつ回復する。', cast: '大きな石垣のようかいが、みんなの前にどすんと立った！', anim: 'guard',
     },
     // ── かけ合わせの 技（看板）: ようかいたちが 敵全体へ いっせいに かかり、味方を 強く して、そのまま ばくりゅうはの かまえ ──
     hyakki_taishou_sig: {
-      name: '百き夜行・ばくりゅうは', kana: 'ひゃっきやこうばくりゅうは', kind: 'skill', job: 'hyakki_taishou', mp: 44, target: 'enemies', role: 'dmg',
+      name: '百鬼夜行・ばくりゅうは', kana: 'ひゃっきやこうばくりゅうは', kind: 'skill', job: 'hyakki_taishou', mp: 44, target: 'enemies', role: 'dmg',
       effect: {
         type: 'multi',
         parts: [
@@ -94,7 +94,7 @@ export const KIZUNA_HYAKKI = {
           { type: 'bakuryu', target: 'self', ret: 1.2, cap: 3.6, swing: 1.0, phys: true, share: 1.3 },
         ],
       },
-      desc: 'ようかいたちの大行列が、敵にばらばらに6回、風になってかかる。仲間全員の攻撃力が上がり、そのまま、ばくりゅうはのかまえになる。次の自分の番までに敵の大技を受けると、風にまきこんで返し、その力が仲間全員にものる。', cast: '{a}「百き夜行だ！ようかいども、ついてこい！」', anim: 'hyakki_taishou_sig',
+      desc: 'ようかいたちの大行列が、敵にばらばらに6回、風になってかかる。仲間全員の攻撃力が上がり、そのまま、ばくりゅうはのかまえになる。次の自分の番までに敵の大技を受けると、風にまきこんで返し、その力が仲間全員にものる。', cast: '{a}「百鬼夜行だ！ようかいども、ついてこい！」', anim: 'hyakki_taishou_sig',
     },
   },
   hira: {
@@ -109,8 +109,8 @@ export const KIZUNA_HYAKKI = {
   },
   tags: ['monster', 'dark', 'wind', 'guard'], // ようかいの 大将・夜の 百き夜行（闇）・風のきず・ばくりゅうはで 仲間を 守る（剣・こぶしの 組は いっぱい なので つけない〈第98回の わりふり〉。闇は 光の 仲間と 合体技「光と闇」）
   say: '「ようかいどもも仲間だ！行くぜ！」',
-  trial: '大将は、仲間のぶんまで受けとめる者だ。',
-  vehicle: { id: 'hyakki_mikoshi', v: { name: '百きの大みこし', price: 27500, jobs: ['hyakki_taishou'], phantom: true, desc: 'カッパや犬のようかいたちが、わっしょいとかついで走る、赤い大きなみこし。まわりに、青白いおに火がゆれる。' } },
+  trial: '大将は、仲間のぶんまで受け止める者だ。',
+  vehicle: { id: 'hyakki_mikoshi', v: { name: '百きの大みこし', price: 27500, jobs: ['hyakki_taishou'], phantom: true, desc: 'カッパや犬のようかいたちが、わっしょいとかついで走る、赤い大きなみこし。まわりに、青白い鬼火がゆれる。' } },
   // 職業の試練の まぼろしの 強さ（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均）
   //   K5班: 一の試練は 1.05〜1.12 で 勝ちが 90% → 55% と 大きく かわる ので、sim-trial 20回で 6〜9わりに 入る 1.08 に した
   trialAdj: [1.08, 0.9, 1.05],

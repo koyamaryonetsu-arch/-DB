@@ -17,7 +17,7 @@ export const NIGHT_MONSTERS = {
     desc: '月の光をあびて、うすむらさきにかがやくぷるりん。夜にだけあらわれる。',
   },
   night_owl: {
-    name: '夜ふかしフクロウ', lv: 5, hp: 30, mp: 12, str: 24, def: 11, agi: 24, exp: 15, gold: 14,
+    name: '夜更かしフクロウ', lv: 5, hp: 30, mp: 12, str: 24, def: 11, agi: 24, exp: 15, gold: 14,
     race: 'beast', size: 's', flying: true, night: true, resist: { wind: 1.3, dark: 0.7, sleep: 0.3 }, drops: { common: ['moonherb', 12], rare: ['seed_agi', 192] },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_peck' }, { w: 1, id: 'm_glare' }],
     desc: '夜の森や平原を、音もなくとぶフクロウ。大きな目でにらみつけてくる。',
@@ -149,7 +149,7 @@ export const NIGHT_SCRIPTS = {
     'そういえば…ホシフル村のはずれに、夜になると女の子のゆうれいが出るらしい。\nこわいけど、悲しそうな顔をしているんだと。'),
   night_sailor: () => S('夜の船乗り', '夜の海は、ぷるりんがぼんやり光ってきれいなんだ。',
     'でも夜の魔物は強いぜ。宿屋で朝まで休んでから、船を出すのもいいさ。'),
-  night_townsfolk: () => S('夜ふかしのおじさん', '子どもたちは、もう家でねているよ。',
+  night_townsfolk: () => S('夜更かしのおじさん', '子どもたちは、もう家でねているよ。',
     '夜になると、広場に夜の商人が店を開くんだ。\nめずらしい品を売っているらしいぞ。'),
 
   // ゆうれいの 女の子（ホシフル村の はずれ。夜だけ）

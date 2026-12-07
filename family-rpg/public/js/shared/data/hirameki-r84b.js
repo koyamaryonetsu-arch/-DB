@@ -12,7 +12,7 @@ export const HIRA_R84B_ABILITIES = {
   hi_mizushibuki: sk('musabetsu_student', {
     name: '水しぶきげり', kana: 'みずしぶきげり', mp: 5, target: 'enemy',
     effect: { type: 'phys', mult: 1.7, element: 'water' },
-    desc: '水たまりを思いきりけって、水しぶきごと敵1体をける。水のダメージ。', cast: '{a}の水しぶきげり！', anim: 'r84b_kick',
+    desc: '水たまりを思い切りけって、水しぶきごと敵1体をける。水のダメージ。', cast: '{a}の水しぶきげり！', anim: 'r84b_kick',
   }),
   // 早おとめ乱馬: 強気の 気を ぶつける
   hi_moukotakabisha: sk('ranma', {

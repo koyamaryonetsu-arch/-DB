@@ -15,7 +15,7 @@ export const LEGEND_R66C_JOBS = {
   // キャリア組 → 総理大臣（キャリア組と ほかの 超級職 1つ）
   souri: {
     id: 'souri', name: '総理大臣', kana: 'そうりだいじん', short: '総理', tier: 3, req: ['career'], reqSuper: 1, family: 'tech', color: '#3a2f6a',
-    desc: '国のいちばん上に立って、みんなを引っぱるリーダー。キャリア組と、ほかの超級職を1つきわめた者だけがなれる。国を動かす号令で、仲間全員を大きく強くする。',
+    desc: '国のいちばん上に立って、みんなを引っ張るリーダー。キャリア組と、ほかの超級職を1つきわめた者だけがなれる。国を動かす号令で、仲間全員を大きく強くする。',
     mods: { hp: 1.6, mp: 1.5, str: 1.25, def: 1.5, agi: 1.2, mag: 1.4, heal: 1.35 },
     weapons: ['dagger', 'staff', 'spear', 'sword', 'fan', 'none'], shield: true, armor: ['cloth', 'robe', 'heavy'], helm: true,
     perLv: { def: 1, mp: 1, heal: 1 },

@@ -49,7 +49,7 @@ export function alchemyRow(c) {
   if (!hasPot(c)) return null;
   ensureCss();
   const busy = !!c.alchemy?.pot;
-  return { html: `${esc(ITEMS[ALCHEMY_POT].name)}<span class="tag pot">${busy ? 'れん金中' : '大事'}</span>`, label: ITEMS[ALCHEMY_POT].name, value: ALCHEMY_POT, key: true, pot: true };
+  return { html: `${esc(ITEMS[ALCHEMY_POT].name)}<span class="tag pot">${busy ? '錬金中' : '大事'}</span>`, label: ITEMS[ALCHEMY_POT].name, value: ALCHEMY_POT, key: true, pot: true };
 }
 
 const nameOf = (id) => ITEMS[id]?.name || id;
@@ -57,7 +57,7 @@ const nameOf = (id) => ITEMS[id]?.name || id;
 // かまの 中の ようす（info の まど）
 function potBox(game, pot) {
   const box = el('div', { class: 'al-pot' });
-  box.append(el('div', { class: 'hd', text: 'れん金がまの中' }));
+  box.append(el('div', { class: 'hd', text: '錬金がまの中' }));
   box.append(el('div', { class: 'al-slots' }, ...(pot.ins || []).map((id) => el('span', { class: 'al-slot', text: nameOf(id) }))));
   box.append(el('div', { html: `できる物: ${pot.known ? rareNameHtml(pot.out) : '？？？'}` }));
   if (pot.lb) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}が限界とっぱする（★${pot.lb}）` }));
@@ -114,7 +114,7 @@ function mergeChoices(game) {
 export async function alchemyUI(game) {
   ensureCss();
   bindAlchemy(game);
-  const ct = new Counter(game, { title: 'れん金がま', keeper: 'れん金がま', cls: 'alchemy-panel' });
+  const ct = new Counter(game, { title: '錬金がま', keeper: '錬金がま', cls: 'alchemy-panel' });
   // 画面の 間は フィールドを 歩かない（えらぶ まどが ない すきまも）
   const hold = { onNav: () => {}, pad: true };
   game.input.push(hold);
@@ -133,7 +133,7 @@ async function potLoop(game, ct) {
     if (ct.closed) return;
     const pot = st.pot || null;
     ct.info(pot ? potBox(game, pot) : el('div', { class: 'detail', text: '装備や道具を2〜3こ入れて歩くと、新しい物ができる。\n同じ武具を2つ入れると、きたえられる回数がふえる。' }));
-    await ct.say(line || (pot ? `れん金がまの中で、${pot.known ? nameOf(pot.out) : '何か'}ができるのを待っている。\nあと${pot.left}歩ほど歩こう。` : 'れん金がまに、何を入れる？'), { narr: true });
+    await ct.say(line || (pot ? `錬金がまの中で、${pot.known ? nameOf(pot.out) : '何か'}ができるのを待っている。\nあと${pot.left}歩ほど歩こう。` : '錬金がまに、何を入れる？'), { narr: true });
     const known = knownRecipes(game.me);
     const cmd = await ct.pick([
       { label: pot ? 'レシピを見る' : 'レシピから作る', value: 'recipe', right: `${known.length + 1}こ` },
@@ -209,7 +209,7 @@ async function enchantLoop(game, ct) {
   if (res.ok && res.fxChoose) {
     const now = res.fxNow || [];
     await ct.say(`生まれた力：${fxText(res.fxRoll.k, res.fxRoll.v)}\nどうする？`, { narr: true });
-    const rows = [...now.map((x, i) => ({ label: `${GEAR_FX[x.k]?.name || ''}+${x.v}と入れかえる`, value: i })), { label: '前のままにする', value: -1 }];
+    const rows = [...now.map((x, i) => ({ label: `${GEAR_FX[x.k]?.name || ''}+${x.v}と入れ替える`, value: i })), { label: '前のままにする', value: -1 }];
     const p = await ct.pick(rows, { back: null, list: false, onMove: (x) => ct.info(el('div', { class: 'detail', text: x && x.value >= 0 ? `今：${fxText(now[x.value].k, now[x.value].v)}\n→ ${fxText(res.fxRoll.k, res.fxRoll.v)}` : '生まれた力は消えて、今の効果のまま' })) });
     const r2 = await request(game, { kind: 'alchemy', action: 'enchantPick', replace: p ? p.value : -1 });
     if (ct.closed) return;
@@ -286,7 +286,7 @@ function mergeInfo(game, m) {
   if (info) box.append(info);
   const top = maxPlus(m.base, game.me);
   const note = m.lb
-    ? `限界とっぱ（★${m.lb}）！${m.lb === 1 ? '\nれん金の効果を2つつけられるようになる。' : '\nもう1回きたえたぶん強くなる。'}`
+    ? `限界とっぱ（★${m.lb}）！${m.lb === 1 ? '\n錬金の効果を2つつけられるようになる。' : '\nもう1回きたえたぶん強くなる。'}`
     : m.why === 'capMax' ? `回数はもうふやせない。\n上限（+${top}）まできたえた物を2つ入れると、限界とっぱできる。`
       : m.why === 'lbMax' ? `もう★${LB_MAX}まで限界とっぱしている。`
         : m.why === 'rebirth' ? '生まれ変わる武器は、限界とっぱできない。' : '';
@@ -336,7 +336,7 @@ async function tryLoop(game, ct) {
     const bag = sortItemIds((game.me.items || []).filter((e) => e.n - (used.get(e.id) || 0) > 0 && ITEMS[e.id] && ITEMS[e.id].type !== 'key').map((e) => e.id), 'type');
     const count = (id) => ((game.me.items || []).find((e) => e.id === id)?.n || 0) - (used.get(id) || 0);
     const rows = [];
-    if (slots.length >= 2) rows.push({ value: '#go', html: '<span class="gold">これで、れん金する</span>' });
+    if (slots.length >= 2) rows.push({ value: '#go', html: '<span class="gold">これで、錬金する</span>' });
     if (slots.length) rows.push({ value: '#undo', label: '1つもどす' });
     if (slots.length < 3) for (const id of bag) rows.push({ value: id, html: ITEMS[id].type === 'mat' ? `${esc(nameOf(id))}<span class="tag mat">素材</span>` : rareNameHtml(id), right: `×${count(id)}` });
     ct.info(slotsBox(slots));

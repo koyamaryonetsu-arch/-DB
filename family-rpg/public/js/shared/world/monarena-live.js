@@ -121,9 +121,9 @@ export function monLiveAction(world, s, msg) {
     case 'invite': {
       if (m) return no('今は、ほかの対戦の話をしているところだよ');
       const mw = whyNot(world, s);
-      if (mw) return no(mw === '闘技場にいない' ? '闘技場の中で申しこんでね' : mw === '魔物の仲間がいない' ? 'まだ戦える魔物がいないみたい' : '今は申しこめないよ');
+      if (mw) return no(mw === '闘技場にいない' ? '闘技場の中で申し込んでね' : mw === '魔物の仲間がいない' ? 'まだ戦える魔物がいないみたい' : '今は申し込めないよ');
       const t = world.sessions.get(String(msg.sid || ''));
-      if (!t || t === s || t.charId === s.charId) return no('その人には申しこめないよ');
+      if (!t || t === s || t.charId === s.charId) return no('その人には申し込めないよ');
       const why = whyNot(world, t);
       if (why) {
         const name = t.char?.name || '家族';
@@ -137,7 +137,7 @@ export function monLiveAction(world, s, msg) {
       store(world).set(id, nm);
       s.monLive = id;
       t.monLive = id;
-      ok(`${t.char.name}に申しこんだよ`, { me: matchInfo(world, nm, s) });
+      ok(`${t.char.name}に申し込んだよ`, { me: matchInfo(world, nm, s) });
       pushBoth(world, nm);
       return;
     }
@@ -146,12 +146,12 @@ export function monLiveAction(world, s, msg) {
       const r = roleOf(mine, s);
       if (mine.state === 'battle') return no('もう戦いが始まっているよ');
       const me = mine.names[r];
-      const t = mine.state === 'ask' ? `${me}が、申しこみをやめたよ` : `${me}が、対戦をやめたよ`;
+      const t = mine.state === 'ask' ? `${me}が、申し込みをやめたよ` : `${me}が、対戦をやめたよ`;
       endMatch(world, mine, r === 'a' ? '' : t, r === 'b' ? '' : t);
       return ok('対戦をやめたよ', { me: null });
     }
     case 'answer': {
-      if (!mine || mine.state !== 'ask' || roleOf(mine, s) !== 'b') return no('その申しこみは、もう終わっているみたい', { me: null });
+      if (!mine || mine.state !== 'ask' || roleOf(mine, s) !== 'b') return no('その申し込みは、もう終わっているみたい', { me: null });
       if (!msg.ok) {
         endMatch(world, mine, `${mine.names.b}は、今は対戦できないみたい`, '');
         return ok('ことわったよ', { me: null });
@@ -209,7 +209,7 @@ export function tickMonLive(world) {
     }
     const age = now - m.stAt;
     if (m.state === 'ask' && age > LIVE_ASK_MS) {
-      endMatch(world, m, `${m.names.b}から、へんじがなかったみたい`, `${m.names.a}からの申しこみは、時間切れになったよ`);
+      endMatch(world, m, `${m.names.b}から、へんじがなかったみたい`, `${m.names.a}からの申し込みは、時間切れになったよ`);
       continue;
     }
     if (m.state === 'pick' && age > LIVE_PICK_MS) {

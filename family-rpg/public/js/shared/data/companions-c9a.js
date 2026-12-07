@@ -15,7 +15,7 @@ export const FRIENDS_C9A = {
     growth: { hp: 1.05, mp: 0.5, str: 1.3, def: 0.95, agi: 1.35, mag: 0.4, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm9n_wf_fang'], [9, 'baikiruto'], [14, 'm9n_wf_howl'], [20, 'm9n_wf_dash']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '星くずの毛なみのウルフ。仲間になると、夜になるたびに、ながれ星を探して空を見上げている。',
+    note: '星くずの毛並みのウルフ。仲間になると、夜になるたびに、流れ星を探して空を見上げている。',
   },
   // 植物 E（1/11）
   c9a_star_kinoko: {
@@ -39,7 +39,7 @@ export const FRIENDS_C9A = {
     growth: { hp: 1.1, mp: 0.55, str: 1.3, def: 1.15, agi: 1.1, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm9n_ym_bite'], [9, 'sukara'], [14, 'm9n_ym_dust'], [20, 'm9n_ym_drain']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '暗やみがすきな大きな虫。仲間になると、明るいところでは、こっそりかげにかくれている。',
+    note: '暗闇がすきな大きな虫。仲間になると、明るいところでは、こっそりかげにかくれている。',
   },
   // 植物 F（1/10。地下道で いちばん よく 出る）
   c9a_kokedama: {

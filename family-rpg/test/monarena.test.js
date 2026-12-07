@@ -549,7 +549,7 @@ test('ゲームの 文字: 新しい ファイルも 調べる・使えない �
   const files = gameFiles().filter((f) => /(data|world)[\\/]monarena\.js$|battle-monarena\.js$/.test(f));
   assert.equal(files.length, 3);
   for (const f of files) {
-    const bad = checkFile(f).filter((x) => x.kind === 'kanji' || x.kind === 'space');
+    const bad = checkFile(f).filter((x) => x.kind !== 'kana');
     assert.deepEqual(bad, [], f);
   }
 });

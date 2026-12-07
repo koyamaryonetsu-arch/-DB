@@ -10,7 +10,7 @@ export const C11D_HINT_WHO = 'ノクト';
 export const C11D_BOSS_HINTS = {
   // 第110回 M班: しくみを へらした 形に 合わせた（docs/plan-r110-power.md の 4）
   [C11D_BATTLE.duo]: [
-    '2人は、前とうしろで、入れかわるぞ。前に出ているほうのわざが、強い。',
+    '2人は、前とうしろで、入れ替わるぞ。前に出ているほうのわざが、強い。',
     '回復をわすれずに、2人とも、けずっていけ。',
   ],
   [C11D_BATTLE.queen]: [

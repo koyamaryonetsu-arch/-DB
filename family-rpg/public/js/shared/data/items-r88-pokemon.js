@@ -24,7 +24,7 @@ export const PK_MASTERBALL = 'r88_pk_masterball';
 const GEAR = {
   // ───── サトシ ─────
   r88_pk_cap: { ...head('fu3'), ...P, name: 'サトシのぼうし', fx: [{ k: 'agi', v: 4 }], desc: 'はがきを1000まい出して当てた、100こだけのとくべつなぼうし。素早さが上がる。' },
-  r88_pk_glove: { ...acc('fu3'), ...P, name: 'サトシの手ぶくろ', bonus: { str: 8, agi: 4 }, desc: '緑色の、指の出る手ぶくろ。力が上がる。' },
+  r88_pk_glove: { ...acc('fu3'), ...P, name: 'サトシの手袋', bonus: { str: 8, agi: 4 }, desc: '緑色の、指の出る手袋。力が上がる。' },
   r88_pk_zring: { ...acc('mei'), ...P, name: 'Zリング', bonus: { str: 6, mag: 6 }, use: { ability: 'r88u_pk_z' }, desc: '手首につける、ふしぎな石のうでわ。使うと、全力の力をためて、次の攻撃がとても強くなる。' },
   // ───── ボール（生まれ変わる）─────
   r88_pk_ball: { ...weapon('boomerang', 'fu3'), ...P, name: 'からのモンスターボール', befriend: 1.3, look: 'ball', desc: '赤と白の、からっぽのボール。ふつうの攻撃が敵全体にとどく。たおした魔物が、仲間になりやすい。' },
@@ -32,13 +32,13 @@ const GEAR = {
   r88_pk_hyperball: { ...weapon('boomerang', 'mei'), ...P, name: 'ハイパーボール', befriend: 2, fx: [{ k: 'crit', v: 6 }], look: 'ball', desc: '黒と黄色のボール。会心が出やすい。たおした魔物が、とても仲間になりやすい。' },
   r88_pk_masterball: { ...weapon('boomerang', 'den'), ...P, name: 'むらさきのマスターボール', befriend: 3, fx: [{ k: 'crit', v: 8 }], bonus: { agi: 10 }, look: 'ball', desc: 'むらさきにかがやく、とくべつなボール。会心がとても出やすい。たおした魔物が、いちばん仲間になりやすい。' },
   // ───── 持たせる 道具 ─────
-  r88_pk_zukan: { ...acc('mei'), ...P, name: 'ポケモン図かん', fx: [{ k: 'crit', v: 6 }], bonus: { mag: 6 }, desc: '出会った魔物のことが、なんでもわかる図かん。弱いところが見えて、会心が出やすい。' },
+  r88_pk_zukan: { ...acc('mei'), ...P, name: 'ポケモン図鑑', fx: [{ k: 'crit', v: 6 }], bonus: { mag: 6 }, desc: '出会った魔物のことが、なんでもわかる図鑑。弱いところが見えて、会心が出やすい。' },
   r88_pk_denkidama: { ...acc('mei'), ...P, name: 'でんきだま', orb: { el: 'bolt', v: 6 }, bonus: { str: 6 }, desc: 'ぱちぱちと電気が走る玉。武器のふつうの攻撃が雷の属性になる。' },
-  r88_pk_mokutan: { ...acc('fu3'), ...P, name: 'もくたん', orb: { el: 'fire', v: 4 }, desc: 'まっ黒な炭。武器のふつうの攻撃が炎の属性になる。' },
+  r88_pk_mokutan: { ...acc('fu3'), ...P, name: 'もくたん', orb: { el: 'fire', v: 4 }, desc: '真っ黒な炭。武器のふつうの攻撃が炎の属性になる。' },
   r88_pk_tabenokoshi: { ...acc('mei'), ...P, name: 'たべのこし', fx: [{ k: 'regen', v: 6 }], desc: '食べのこしたごちそう。行動するたびに、少しずつ食べてHPが回復する。' },
   r88_pk_oboni: { ...acc('fu3'), ...P, name: 'オボンのみ', bonus: { hp: 20 }, pkBerry: 0.25, desc: '持たせておく木の実。HPが半分を切ると、自分で食べてHPが回復する（1つの戦いで1回）。' },
   r88_pk_rumu: { ...acc('fu3'), ...P, name: 'ラムのみ', fx: [{ k: 'guard_poison', v: 4 }, { k: 'guard_confuse', v: 3 }], desc: '持たせておく木の実。毒と混乱にかかりにくい。' },
-  r88_pk_tasuki: { ...acc('mei'), ...P, name: 'きあいのタスキ', pkSash: true, bonus: { hp: 20 }, desc: '気あいの入ったタスキ。HPがまんたんの時に、たおれるダメージを受けても、HP1でもちこたえる（1つの戦いで1回）。' },
+  r88_pk_tasuki: { ...acc('mei'), ...P, name: 'きあいのタスキ', pkSash: true, bonus: { hp: 20 }, desc: '気合いの入ったタスキ。HPがまんたんの時に、たおれるダメージを受けても、HP1でもちこたえる（1つの戦いで1回）。' },
   r88_pk_hachimaki: { ...head('mei'), ...P, name: 'こだわりハチマキ', bonus: { str: 24, mag: -16 }, desc: 'ひとつのことに、こだわるハチマキ。力が大きく上がるが、魔力が下がる。' },
   r88_pk_megane: { ...head('mei'), ...P, name: 'こだわりメガネ', bonus: { mag: 24, str: -16 }, desc: 'ひとつのことに、こだわるメガネ。魔力が大きく上がるが、力が下がる。' },
   r88_pk_scarf: { ...acc('mei'), ...P, name: 'こだわりスカーフ', bonus: { agi: 30, str: -12 }, desc: 'ひとつのことに、こだわるスカーフ。素早さが大きく上がるが、力が下がる。' },
@@ -51,7 +51,7 @@ const GEAR = {
   r88_pk_suzu: { ...acc('mei'), ...P, name: 'かいがらのすず', fx: [{ k: 'drain', v: 6 }], desc: '海の音がするすず。あたえたダメージの一部だけHPが回復する。' },
   r88_pk_pippi: { ...acc('fu3'), ...P, name: 'ピッピにんぎょう', bonus: { agi: 6 }, use: { ability: 'r88u_pk_pippi' }, desc: 'ピンクのかわいい人形。使うと、人形に気を取られているうちに、かならずにげられる（にげられない戦いはだめ）。' },
   r88_pk_gakushu: { ...acc('mei'), ...P, name: 'がくしゅうそうち', pkExp: 1.2, desc: 'せなかにつける機械。つけた人が戦いでもらう経験値が、2わりふえる。' },
-  r88_pk_oujya: { ...acc('fu3'), ...P, name: 'おうじゃのしるし', fx: [{ k: 'paralyze', v: 3 }], desc: '王さまの、かんむりの形のしるし。ふつうの攻撃で、ときどき敵が動けなくなる。' },
+  r88_pk_oujya: { ...acc('fu3'), ...P, name: 'おうじゃのしるし', fx: [{ k: 'paralyze', v: 3 }], desc: '王様の、かんむりの形のしるし。ふつうの攻撃で、ときどき敵が動けなくなる。' },
   r88_pk_megaring: { ...acc('den'), ...P, name: 'メガリング', bonus: { str: 40, def: 40, agi: 40, hp: 100, mag: 20, heal: 20 }, use: { ability: 'r88u_pk_mega' }, desc: 'キーストーンのはまったうでわ。使うと、メガシンカの光につつまれ、しばらく力・守り・素早さが大きく上がる。' },
   r88_pk_hai: { ...acc('den'), ...P, name: 'せいなる灰', bonus: { heal: 60, mag: 50, hp: 100, mp: 60 }, use: { ability: 'r88u_pk_hai' }, desc: 'にじ色の鳥がのこした、かがやく灰。使うと、たおれた仲間全員を生き返らせて、HPをまんたんにする。' },
   r88_pk_koban: { ...acc('fu3'), ...P, name: 'おまもりこばん', pkGold: 1.5, desc: '小さな金色のこばん。つけた人が戦いでもらうお金が、5わりふえる。' },

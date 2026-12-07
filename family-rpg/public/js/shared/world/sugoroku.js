@@ -273,7 +273,7 @@ function land(ctx, moved = false) {
   switch (sq.t) {
     case 'goal': return finish(ctx, 'goal');
     case 'start': case 'none': case 'star':
-      ctx.say(sq.t === 'none' ? 'ひと休みのマス。\nのんびり、ひと休み…' : sq.t === 'start' ? 'スタートのマスにもどってきた。' : 'きらきら光るマスだ。');
+      ctx.say(sq.t === 'none' ? '一休みのマス。\nのんびり、一休み…' : sq.t === 'start' ? 'スタートのマスにもどってきた。' : 'きらきら光るマスだ。');
       break;
     case 'gold': {
       const n = gainGold(ctx, rng.int(b.gold[0], b.gold[1]) * m);
@@ -331,7 +331,7 @@ function land(ctx, moved = false) {
       return jump(ctx, sq.to, 'climb');
     case 'inn':
       for (const ch of teamChars(ctx.world, ctx.s)) fullHeal(ch);
-      ctx.say('宿屋のマス！\nひと休みして、みんな元気になった！', 'heal');
+      ctx.say('宿屋のマス！\n一休みして、みんな元気になった！', 'heal');
       break;
     case 'trap': {
       // 前へ・ワープで 来た ときは、もう 動かない わなだけ（落とし穴 → とげ）。うごきが くりかえさない
@@ -357,7 +357,7 @@ function land(ctx, moved = false) {
       return startBattlePending(ctx, sq.boss);
     case 'switch':
       run.sw = run.sw ? 0 : 1;
-      ctx.say('スイッチのマス！\nガチャン…どこかで道が切りかわった！', 'key');
+      ctx.say('スイッチのマス！\nガチャン…どこかで道が切り替わった！', 'key');
       ctx.ops.push({ op: 'switch', sw: run.sw });
       break;
     case 'dice': gainDie(ctx, (b.dice || ['double'])[rng.int(0, (b.dice || ['double']).length - 1)]); break;
@@ -439,7 +439,7 @@ function event(ctx, moved = false) {
     }
     case 'item': {
       const id = weighted(rng, b.chest && rng.chance(0.4) ? b.chest : b.items);
-      ctx.say(`？？？のマス！\n道ばたに${ITEMS[id].name}${(ctx.mult || 1) > 1 ? 'が2こ' : 'が'}落ちていた！`, 'item');
+      ctx.say(`？？？のマス！\n道端に${ITEMS[id].name}${(ctx.mult || 1) > 1 ? 'が2こ' : 'が'}落ちていた！`, 'item');
       gainItem(ctx, id, ctx.mult || 1);
       break;
     }
@@ -731,7 +731,7 @@ function finish(ctx, reason) {
     }
     if (goal.stars && b.stars.length && run.stars.length >= b.stars.length) {
       const sid = weighted(rng, goal.stars.pool);
-      ctx.say(`星のかけらが${b.stars.length}つ光りかがやいた！\nおまけの景品、${ITEMS[sid].name}を手に入れた！`, 'jackpot');
+      ctx.say(`星のかけらが${b.stars.length}つ光り輝いた！\nおまけの景品、${ITEMS[sid].name}を手に入れた！`, 'jackpot');
       if (gainItem(ctx, sid)) { prizes.push(sid); reveal.push({ id: sid, tag: 'stars' }); }
       if (goal.stars.extra && gainItem(ctx, goal.stars.extra)) {
         ctx.say(`さらに、${ITEMS[goal.stars.extra].name}も手に入れた！`, 'item');
@@ -743,7 +743,7 @@ function finish(ctx, reason) {
   } else if (reason === 'rolls') {
     ctx.say('さいころをふれる回数がなくなった…\nすごろくは、ここでおしまい。');
   } else if (reason === 'lose') {
-    ctx.say('力つきてしまった…\nすごろくは、ここでおしまい。\n（お金はへらない）');
+    ctx.say('力尽きてしまった…\nすごろくは、ここでおしまい。\n（お金はへらない）');
   } else {
     ctx.say('すごろくをやめた。\n手に入れた物は、そのまま持って帰れる。');
   }

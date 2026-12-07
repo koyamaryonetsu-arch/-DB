@@ -19,7 +19,7 @@ export const FRIENDS_C9C = {
     growth: { hp: 1.15, mp: 0.95, str: 1.0, def: 1.05, agi: 0.75, mag: 1.0, heal: 1.0 },
     learn: [[1, 'm_tackle'], [4, 'm9c_gm_tongue'], [9, 'hoimi'], [14, 'm9c_gm_song'], [20, 'm9c_gm_splash']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '川べのガマ。仲間になると、夜になると、ゲコゲコ子もり歌を歌ってくれる。',
+    note: '川べのガマ。仲間になると、夜になると、ゲコゲコ子守歌を歌ってくれる。',
   },
   c9c_bat: {
     rate: 1 / 11, mix: ['demon'], names: ['サカサ', 'クルリン', 'パタパタ', 'ブラン'],

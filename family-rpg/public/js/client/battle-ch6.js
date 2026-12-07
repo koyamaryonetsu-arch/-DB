@@ -127,7 +127,7 @@ export function ch6Present(scene, ev, fx, anim, actor) {
   c7Present(scene, ev, fx, anim, actor);
   if (fx.type === 'telegraph' && kindOf(actor) === SAND) {
     g.audio.sfx('warn');
-    scene.banner('！大砂流の前ぶれ！氷を当てるか、身を守れ！', 'danger');
+    scene.banner('！大砂流の前触れ！氷を当てるか、身を守れ！', 'danger');
   } else if (ev.scSand?.lv === 1) {
     g.audio.sfx('warn');
     scene.banner('！砂があと1つ！氷でこおらせて、もどそう', 'danger');
@@ -142,7 +142,7 @@ export function ch6Present(scene, ev, fx, anim, actor) {
   if (ev.scFall) scene.shake(500, 6);
   if (fx.type === 'telegraph' && kindOf(actor) === GEAR) {
     g.audio.sfx('warn');
-    scene.banner('！ギアプレスの前ぶれ！身を守れ！', 'danger');
+    scene.banner('！ギアプレスの前触れ！身を守れ！', 'danger');
   }
   if (ev.gdRecord) {
     g.audio.sfx('warn');

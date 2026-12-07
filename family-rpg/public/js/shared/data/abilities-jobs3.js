@@ -64,7 +64,7 @@ export const JOB3_ABILITIES = {
   pa_cream: {
     name: 'クリームしぼり', kana: 'くりーむしぼり', kind: 'skill', job: 'patissier', mp: 4, target: 'group',
     effect: { type: 'status', status: 'blind', chance: 0.55, turns: [3, 5] },
-    desc: '同じ種類の敵の顔に、ホイップクリーム。前が見えず、攻撃が外れやすくなる。', cast: '{a}はクリームをしぼり出した！', anim: 'debuff',
+    desc: '同じ種類の敵の顔に、ホイップクリーム。前が見えず、攻撃が外れやすくなる。', cast: '{a}はクリームを絞り出した！', anim: 'debuff',
   },
   pa_candy: {
     name: 'キャンディシャワー', kana: 'きゃんでぃしゃわー', kind: 'skill', job: 'patissier', mp: 6, target: 'enemies',
@@ -116,7 +116,7 @@ export const JOB3_ABILITIES = {
   sc_honoo: {
     name: '炎のフライパン', kana: 'ほのおのふらいぱん', kind: 'skill', job: 'star_chef', mp: 16, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [90, 112], thr: 70 },
-    desc: '大きなフライパンから炎がふき上がり、敵全体を焼きつくす。', cast: '{a}の炎のフライパン！', anim: 'fire_tornado',
+    desc: '大きなフライパンから炎が吹き上がり、敵全体を焼きつくす。', cast: '{a}の炎のフライパン！', anim: 'fire_tornado',
   },
   sc_osusume: {
     name: '本日のおすすめ', kana: 'ほんじつのおすすめ', kind: 'skill', job: 'star_chef', mp: 12, target: 'self',
@@ -138,7 +138,7 @@ export const JOB3_ABILITIES = {
   ab_danboru: {
     name: 'ダンボールアタック', kana: 'だんぼーるあたっく', kind: 'skill', job: 'parttimer', mp: 1, target: 'enemy',
     effect: { type: 'phys', mult: 1.35 },
-    desc: '重いダンボールを、敵1体に思いきりぶつける。', cast: '{a}のダンボールアタック！', anim: 'tackle',
+    desc: '重いダンボールを、敵1体に思い切りぶつける。', cast: '{a}のダンボールアタック！', anim: 'tackle',
   },
   ab_irasshai: {
     name: 'いらっしゃいませ！', kana: 'いらっしゃいませ', kind: 'skill', job: 'parttimer', mp: 3, target: 'enemies',
@@ -148,7 +148,7 @@ export const JOB3_ABILITIES = {
   ab_reji: {
     name: 'レジうち', kana: 'れじうち', kind: 'skill', job: 'parttimer', mp: 3, target: 'enemy',
     effect: { type: 'phys', mult: 0.42, hits: 4 },
-    desc: 'ピッピッピッピッ！敵1体に、すばやく4回打ちこむ。', cast: '{a}のレジうち！', anim: 'punch_multi',
+    desc: 'ピッピッピッピッ！敵1体に、すばやく4回打ち込む。', cast: '{a}のレジうち！', anim: 'punch_multi',
   },
   ab_makanai: {
     name: 'まかない', kana: 'まかない', kind: 'skill', job: 'parttimer', mp: 3, target: 'ally', field: true,
@@ -181,9 +181,9 @@ export const JOB3_ABILITIES = {
     desc: '1日も休まなかったごほうび。自分の攻撃力と守備力が上がり、HPも回復する。', cast: '{a}はかいきん賞をもらった！', anim: 'warcry',
   },
   ab_nenmatsu: {
-    name: '年末の大いそがし', kana: 'ねんまつのおおいそがし', kind: 'skill', job: 'parttimer', mp: 10, target: 'enemies',
+    name: '年末の大忙し', kana: 'ねんまつのおおいそがし', kind: 'skill', job: 'parttimer', mp: 10, target: 'enemies',
     effect: { type: 'phys', mult: 0.55, hits: 6, random: true },
-    desc: '年末の大いそがし！敵にランダムで6回、休まず動き回って攻撃する。', cast: '{a}は年末の大いそがしで動き回った！', anim: 'punch_multi',
+    desc: '年末の大忙し！敵にランダムで6回、休まず動き回って攻撃する。', cast: '{a}は年末の大忙しで動き回った！', anim: 'punch_multi',
   },
 
   // ───────────── 正社員（上級職） ─────────────
@@ -311,7 +311,7 @@ export const JOB3_ABILITIES = {
   m1_kansei: {
     name: '大かんせい', kana: 'だいかんせい', kind: 'skill', job: 'm1_champion', mp: 16, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'agi'], mult: 1.3, dur: 40 }, { type: 'mpHeal', base: [2, 4] }] },
-    desc: '会場の大かんせい！仲間全員の攻撃力と素早さが上がり、MPも少し回復する。', cast: '会場から大かんせいがわき起こった！', anim: 'warcry',
+    desc: '会場の大かんせい！仲間全員の攻撃力と素早さが上がり、MPも少し回復する。', cast: '会場から大かんせいが湧き起こった！', anim: 'warcry',
   },
   m1_yuushou: {
     name: '優勝の時', kana: 'ゆうしょうのとき', kind: 'skill', job: 'm1_champion', mp: 28, target: 'enemies', role: 'dmg',
@@ -444,7 +444,7 @@ export const JOB3_ABILITIES = {
   lc_kouhou: {
     name: '広報車アタック', kana: 'こうほうしゃあたっく', kind: 'skill', job: 'civil_local', mp: 8, target: 'enemies',
     effect: { type: 'phys', mult: 1.05 },
-    desc: '町の広報車で、敵全体の間を走りぬける。', cast: '{a}の広報車アタック！', anim: 'hit_all',
+    desc: '町の広報車で、敵全体の間を走り抜ける。', cast: '{a}の広報車アタック！', anim: 'hit_all',
   },
   // スーパースター
   ss_stardust: {
@@ -546,7 +546,7 @@ export const JOB3_ABILITIES = {
   cr_hakusho: {
     name: 'ぶあつい白書', kana: 'ぶあついはくしょ', kind: 'skill', job: 'career', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 2.5 },
-    desc: '国のぶあつい白書で、敵1体を思いきりたたく。', cast: '{a}のぶあつい白書！', anim: 'slash_heavy',
+    desc: '国のぶあつい白書で、敵1体を思い切りたたく。', cast: '{a}のぶあつい白書！', anim: 'slash_heavy',
   },
   // フルーツジッパー
   fz_cherry: {

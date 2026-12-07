@@ -106,7 +106,7 @@ export const JOB5_ABILITIES = {
   sk_zangyou: {
     name: 'サービス残業', kana: 'さーびすざんぎょう', kind: 'skill', job: 'shachiku', mp: 2, target: 'self', role: 'sup', noAuto: true,
     effect: { type: 'overtime', hpCost: 0.12, msg: '{a}は、すぐに次の仕事に取りかかった！' },
-    desc: '自分のHPを少しけずって、すぐにもう一度行動する。HPが少ないほど強い社ちくには、ちょうどいい（オートでは使わない）。', cast: '{a}「今日も終電かな…」', anim: 'zangyou',
+    desc: '自分のHPを少しけずって、すぐにもう一度行動する。HPが少ないほど強い社畜には、ちょうどいい（オートでは使わない）。', cast: '{a}「今日も終電かな…」', anim: 'zangyou',
   },
   sk_eiyou: {
     name: '栄養ドリンク', kana: 'えいようどりんく', kind: 'skill', job: 'shachiku', mp: 0, target: 'self', role: 'heal',
@@ -119,7 +119,7 @@ export const JOB5_ABILITIES = {
     desc: '終わらない会議で、敵全体をねむくさせる。ねむってしまうことがある。', cast: '{a}「…というわけで、次の議題ですが」', anim: 'sleep',
   },
   sk_iji: {
-    name: '社ちくの意地', kana: 'しゃちくのいじ', kind: 'skill', job: 'shachiku', mp: 8, target: 'enemy',
+    name: '社畜の意地', kana: 'しゃちくのいじ', kind: 'skill', job: 'shachiku', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 2.3 },
     desc: 'どんなにつかれても負けない意地の一撃。敵1体に大きなダメージ。HPが少ないほど強い。', cast: '{a}「ここで休むわけにはいかない！」', anim: 'black_star',
   },
@@ -180,7 +180,7 @@ export const JOB5_ABILITIES = {
   fg_kuuchou: {
     name: '全館空調', kana: 'ぜんかんくうちょう', kind: 'skill', job: 'facility_genius', mp: 22, target: 'allies', role: 'heal', field: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [130, 160], thr: 70 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: '建物じゅうを、いちばん快てきな空気に。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}は全館の空調を最高のじょうたいにした！', anim: 'aircon',
+    desc: '建物じゅうを、いちばん快適な空気に。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}は全館の空調を最高のじょうたいにした！', anim: 'aircon',
   },
   fg_demand: {
     name: 'デマンド制御', kana: 'でまんどせいぎょ', kind: 'skill', job: 'facility_genius', mp: 18, target: 'enemies', role: 'sup',
@@ -212,7 +212,7 @@ export const JOB5_ABILITIES = {
   hk_k_punch: {
     name: '気まぐれパンチ', kana: 'きまぐれぱんち', kind: 'skill', job: 'hakaishin', mp: 0, target: 'enemy', hidden: true,
     effect: { type: 'phys', mult: 3.2 },
-    desc: '気まぐれに、敵1体を思いきりなぐる。', cast: '{a}「なんだか、なぐりたい気分だ」', anim: 'punch',
+    desc: '気まぐれに、敵1体を思い切りなぐる。', cast: '{a}「なんだか、なぐりたい気分だ」', anim: 'punch',
   },
   hk_k_hakai: {
     name: '気まぐれはかい', kana: 'きまぐれはかい', kind: 'skill', job: 'hakaishin', mp: 0, target: 'enemy', hidden: true,
@@ -237,7 +237,7 @@ export const JOB5_ABILITIES = {
   hk_ikari: {
     name: 'はかい神のいかり', kana: 'はかいしんのいかり', kind: 'skill', job: 'hakaishin', mp: 12, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'mag'], mult: 1.5, dur: 45 },
-    desc: 'はかい神が本気でおこる。自分の攻撃力と魔力がとても上がる。', cast: '{a}の体から、むらさきの気がふき上がった！', anim: 'hakai_aura',
+    desc: 'はかい神が本気でおこる。自分の攻撃力と魔力がとても上がる。', cast: '{a}の体から、むらさきの気が吹き上がった！', anim: 'hakai_aura',
   },
   hk_hakaidama: {
     name: 'はかい玉', kana: 'はかいだま', kind: 'skill', job: 'hakaishin', mp: 38, target: 'enemies',

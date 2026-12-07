@@ -35,7 +35,7 @@ export const C8B_ABILITIES = {
   },
   m8n_bf_rattle: {
     name: 'カタカタおどり', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'status', status: 'confuse', chance: 0.2, turns: [1, 2] }, cast: '{a}は、ホネをカタカタならして、おどり出した…', anim: 'b8n_rattle',
+    effect: { type: 'status', status: 'confuse', chance: 0.2, turns: [1, 2] }, cast: '{a}は、ホネをカタカタならして、躍り出した…', anim: 'b8n_rattle',
     desc: 'ホネをならしておどり、敵みんなをこんらんさせることがある。',
   },
   // ── ビリクラゲ ──
@@ -45,10 +45,10 @@ export const C8B_ABILITIES = {
     desc: '電気をはなって、敵みんなに雷のダメージ。',
   },
   m8n_bj_sting: {
-    name: 'しびれるしょく手', kind: 'monster', mp: 3, target: 'enemy',
+    name: 'しびれる触手', kind: 'monster', mp: 3, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.1 }, { type: 'status', status: 'paralyze', chance: 0.25, turns: [1, 1] }] },
-    cast: '{a}は、長いしょく手で、{t}をぴしっと打った！', anim: 'b8n_sting',
-    desc: 'しょく手で1人を打つ。しびれさせることがある。',
+    cast: '{a}は、長い触手で、{t}をぴしっと打った！', anim: 'b8n_sting',
+    desc: '触手で1人を打つ。しびれさせることがある。',
   },
   m8n_bj_glow: {
     name: 'ふわふわの光', kind: 'monster', mp: 3, target: 'self',
@@ -112,7 +112,7 @@ export const C8B_ABILITIES = {
   },
   m8i_bluefire: {
     name: '小おにの青い火', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [150, 172], thr: 99, element: 'fire' }, cast: '{a}の手のひらから、青い火が、ぽんぽんとび出した！', anim: 'b8i_bluefire',
+    effect: { type: 'magic', base: [150, 172], thr: 99, element: 'fire' }, cast: '{a}の手のひらから、青い火が、ぽんぽん飛び出した！', anim: 'b8i_bluefire',
     desc: '青い火をとばし、敵みんなに炎のダメージ。',
   },
   m8i_trip: {
@@ -181,7 +181,7 @@ export const C8B_ABILITIES = {
   m8h_anger: {
     name: 'おこったハデロス', kind: 'monster', target: 'self',
     effect: { type: 'c8bAnger' }, cast: '{a}「…もう、がまんの、げんかいだーっ！！」', anim: 'b8h_anger',
-    desc: 'おこって、かみの毛が赤くもえる。炎と氷の弱点がかわる。',
+    desc: 'おこって、髪の毛が赤くもえる。炎と氷の弱点がかわる。',
   },
   // ── おこった ハデロス（2だんめ: 赤い 炎）──
   m8h_fist: {
@@ -200,13 +200,13 @@ export const C8B_ABILITIES = {
     desc: 'どなり声で、敵みんなの守りを下げることがある。',
   },
   m8h_erupt: {
-    name: 'よみの大ふん火', kind: 'monster', target: 'enemies',
-    effect: { type: 'c8bErupt' }, cast: '{a}のかみの毛が、天井までもえ上がった…！\n「よみの炎を、思い知れーっ！」', anim: 'b8h_erupt',
-    desc: 'かみの炎をふき上げ、敵みんなに炎の大ダメージ。身を守ると半分になる。',
+    name: 'よみの大噴火', kind: 'monster', target: 'enemies',
+    effect: { type: 'c8bErupt' }, cast: '{a}の髪の毛が、天井までもえ上がった…！\n「よみの炎を、思い知れーっ！」', anim: 'b8h_erupt',
+    desc: 'かみの炎を吹き上げ、敵みんなに炎の大ダメージ。身を守ると半分になる。',
   },
   m8h_cool: {
     name: '頭がひえた', kind: 'monster', target: 'self',
     effect: { type: 'c8bCool' }, cast: '{a}「ひえっ！つ、つめたい…！」', anim: 'b8h_cool',
-    desc: '氷で頭がひえて、ふん火がしぼんだ。動けない。',
+    desc: '氷で頭がひえて、噴火がしぼんだ。動けない。',
   },
 };

@@ -22,7 +22,7 @@ export class FileStorage {
         if (data?.characters && (Number(data.version) || 1) < SAVE_VERSION) this.backupOnce(`before-v${SAVE_VERSION}`, text);
         return data;
       } catch (e) {
-        console.error(`セーブデータの読みこみに失敗: ${f}`, e.message);
+        console.error(`セーブデータの読み込みに失敗: ${f}`, e.message);
       }
     }
     return {};

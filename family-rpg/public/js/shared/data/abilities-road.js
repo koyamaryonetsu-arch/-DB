@@ -173,7 +173,7 @@ export const ROAD_ABILITIES = {
   },
   m6_se_eat: {
     name: '星くい', kind: 'monster', target: 'self',
-    effect: { type: 'seEat' }, cast: '{a}は、道しるべの星を、ぱくりと飲みこんだ！', anim: 'a6r_eat',
+    effect: { type: 'seEat' }, cast: '{a}は、道しるべの星を、ぱくりと飲み込んだ！', anim: 'a6r_eat',
     desc: '道しるべの星を食べて、HPを回復し、力を上げる。',
   },
   // 星が ぜんぶ なくなった あと: 夜を まとう（前ぶれ）→ よぞらのはばたき（身を 守ると 半分）
@@ -202,7 +202,7 @@ export const ROAD_ABILITIES = {
   m6_pd_tick: {
     name: 'チクタクののろい', kind: 'monster', mp: 8, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [130, 150], thr: 99 }, { type: 'debuff', stat: 'agi', mult: 0.75, chance: 0.5 }] },
-    cast: '{a}のふりこが、チク、タク、と鳴りひびいた…\nのろいの音が、みんなの体にしみこむ…！', anim: 'a6r_tick',
+    cast: '{a}のふりこが、チク、タク、と鳴り響いた…\nのろいの音が、みんなの体にしみこむ…！', anim: 'a6r_tick',
     desc: 'のろいの音で、敵みんなにダメージ。素早さが下がることがある。',
   },
   m6_pd_twist: {
@@ -212,8 +212,8 @@ export const ROAD_ABILITIES = {
   },
   // ふりこが まん中に 来た: 時止めの 前ぶれ（ねらう 人は battle-road.js が きめる）→ 次の 番に 時止め
   m6_pd_stop_charge: {
-    name: 'ふりこがまん中に', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm6_pd_stop' }, cast: '{a}のふりこが、まん中で、ぴたりと止まった…！\nチク…タク…チク…', anim: 'a6r_stop_charge',
+    name: 'ふりこが真ん中に', kind: 'monster', target: 'self',
+    effect: { type: 'telegraph', next: 'm6_pd_stop' }, cast: '{a}のふりこが、真ん中で、ぴたりと止まった…！\nチク…タク…チク…', anim: 'a6r_stop_charge',
     desc: '次の番に「時止め」。ねらわれた人は、身を守れば止まらない。',
   },
   m6_pd_stop: {
@@ -223,7 +223,7 @@ export const ROAD_ABILITIES = {
   },
   // ふりこが 右の はしに 来た: 大ふりこの 前ぶれ → 次の 番に 大ふりこ（身を 守ると 半分）
   m6_pd_big_charge: {
-    name: 'ふりこを高くふり上げる', kind: 'monster', target: 'self',
+    name: 'ふりこを高く振り上げる', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm6_pd_big' }, cast: '{a}のふりこが、右のはしで、高く高くふり上がった…！', anim: 'a6r_big_charge',
     desc: '次の番に「大ふりこ」。身を守ろう。',
   },

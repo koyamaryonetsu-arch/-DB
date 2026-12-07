@@ -47,12 +47,12 @@ export const C7I_ABILITIES = {
   // ── 氷の魔法鏡 ──
   m7n_im_beam: {
     name: 'うつしみの光', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [132, 152], thr: 99, element: 'ice' }, cast: '{a}に、{t}の姿がうつった！\n鏡の中から、つめたい光がとび出した！', anim: 'a7n_beam',
+    effect: { type: 'magic', base: [132, 152], thr: 99, element: 'ice' }, cast: '{a}に、{t}の姿がうつった！\n鏡の中から、つめたい光が飛び出した！', anim: 'a7n_beam',
     desc: '鏡の光で、1人に氷の大きなダメージ。',
   },
   m7n_im_frost: {
     name: '鏡のふぶき', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', base: [84, 100], thr: 99, element: 'ice' }, cast: '{a}の中から、ふぶきがふき出した！', anim: 'a7n_frost',
+    effect: { type: 'magic', base: [84, 100], thr: 99, element: 'ice' }, cast: '{a}の中から、ふぶきが吹き出した！', anim: 'a7n_frost',
     desc: '鏡からふぶきを出し、敵みんなに氷のダメージ。',
   },
   m7n_im_shine: {
@@ -86,7 +86,7 @@ export const C7I_ABILITIES = {
   },
   m7m_green: {
     name: 'みどりのほのお', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [140, 162], thr: 99, element: 'fire' }, cast: '{a}のつえの先に、みどり色のほのおがもえ上がった！', anim: 'a7m_green',
+    effect: { type: 'magic', base: [140, 162], thr: 99, element: 'fire' }, cast: '{a}のつえの先に、緑色のほのおがもえ上がった！', anim: 'a7m_green',
     desc: 'みどりのほのおで、敵みんなに炎のダメージ。',
   },
   m7m_staff: {
@@ -96,14 +96,14 @@ export const C7I_ABILITIES = {
     desc: 'つえの玉から闇を放ち、1人に闇の大ダメージ。',
   },
   m7m_laugh: {
-    name: '魔女の高わらい', kind: 'monster', target: 'enemies',
+    name: '魔女の高笑い', kind: 'monster', target: 'enemies',
     effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.5 }, cast: '{a}「オーッホッホッホ！たよりない子どもたちだこと！」', anim: 'a7m_laugh',
-    desc: '高わらいで、敵みんなの攻撃力を下げることがある。',
+    desc: '高笑いで、敵みんなの攻撃力を下げることがある。',
   },
   m7m_curse: {
     name: '百年ねむりののろい', kind: 'monster', target: 'enemies',
     effect: { type: 'c7iCurse' }, cast: '{a}「みんな、百年ねむるがいい…！」\n糸車のはりが、あやしく光った！', anim: 'a7m_curse',
-    desc: '身を守っていない敵みんなを、ねむらせる。身を守ると、のろいをはね返せる。',
+    desc: '身を守っていない敵みんなを、ねむらせる。身を守ると、のろいを跳ね返せる。',
   },
   m7m_transform: {
     name: '本当の姿', kind: 'monster', target: 'self',
@@ -124,8 +124,8 @@ export const C7I_ABILITIES = {
   },
   m7d_tail: {
     name: 'しっぽのなぎはらい', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.68 }, cast: '{a}は、太いしっぽを、ぶうんとふり回した！', anim: 'a7d_tail',
-    desc: 'しっぽをふり回し、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.68 }, cast: '{a}は、太いしっぽを、ぶうんと振り回した！', anim: 'a7d_tail',
+    desc: 'しっぽを振り回し、敵みんなにダメージ。',
   },
   m7d_fire: {
     name: 'みどりの火の玉', kind: 'monster', target: 'enemy',
@@ -167,17 +167,17 @@ export const C7I_ABILITIES = {
   },
   m7h_dark: {
     name: 'ひとりぼっちのやみ', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [150, 172], thr: 99, element: 'dark' }, cast: '{a}「どうせ、だれもわかってくれない…」\nまわりが、まっ暗になった！', anim: 'a7h_dark',
-    desc: 'まっ暗なやみで、敵みんなに闇のダメージ。',
+    effect: { type: 'magic', base: [150, 172], thr: 99, element: 'dark' }, cast: '{a}「どうせ、だれもわかってくれない…」\nまわりが、真っ暗になった！', anim: 'a7h_dark',
+    desc: '真っ暗なやみで、敵みんなに闇のダメージ。',
   },
   m7h_throw: {
     name: 'かげブーメラン', kind: 'monster', target: 'enemy',
     effect: { type: 'c7iThrow' }, cast: '{a}は、ねらった相手に、大きなかげブーメランを投げつけた！', anim: 'a7h_throw',
-    desc: 'ねらった人に、とても大きなダメージ。ねらわれた人が身を守ると、はね返せる。',
+    desc: 'ねらった人に、とても大きなダメージ。ねらわれた人が身を守ると、跳ね返せる。',
   },
   m7h_daze: {
     name: 'ふらふら', kind: 'monster', target: 'self',
-    effect: { type: 'c7iDaze' }, cast: '{a}は、はね返されたブーメランに当たって、ふらふらしている…', anim: 'a7h_daze',
-    desc: 'はね返されてふらつき、動けない。',
+    effect: { type: 'c7iDaze' }, cast: '{a}は、跳ね返されたブーメランに当たって、ふらふらしている…', anim: 'a7h_daze',
+    desc: '跳ね返されてふらつき、動けない。',
   },
 };

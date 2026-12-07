@@ -51,7 +51,7 @@ const toyHost = (x) => {
     ...S(PUKA, '赤いほに、星のもようを、かいたんだ。\nぼくの、たからものなのに…。'),
     ...accept('おもちゃのいかだを、さがす？', [
       ...S(PUKA, 'ほんとう！？', `いかだ番のおじさんが、見てたんだって。\n${toyRoute}`),
-      ...S(PUKA, '川の、わき道の先には、小さな岸が、あるんでしょ？\nきっと、そのどこかに、流れ着いてるよ！'),
+      ...S(PUKA, '川の、脇道の先には、小さな岸が、あるんでしょ？\nきっと、そのどこかに、流れ着いてるよ！'),
     ], S(PUKA, 'そっかあ…。'), TOY9.start),
   ];
 };
@@ -70,7 +70,7 @@ function toyScene() {
 const toyFind = (i) => (x) => {
   if (i < 2) {
     const F = TOY9_FINDS[i];
-    return [...N(F.look), ...(x.flag(TOY9.got) ? [] : N('（プカのいかだは、ここではないみたい。\nいかだ番が見ていた、道すじを、思い出そう）'))];
+    return [...N(F.look), ...(x.flag(TOY9.got) ? [] : N('（プカのいかだは、ここではないみたい。\nいかだ番が見ていた、道筋を、思い出そう）'))];
   }
   if (!x.flag(TOY9.start) || x.flag(TOY9.got)) return N('小さな岸だ。');
   return [
@@ -117,19 +117,19 @@ const ballMake = [
 ];
 const ballHost = (x) => {
   if (x.flag(BALL9.done)) return S(KORO, '2人とも、ボールを、気に入ってくれたかい。', 'しずかに、なげっこ…いい番人だねえ。');
-  if (!x.flag(BALL9.open)) return S(KORO, 'わたしは、おもちゃ職人のコロ。', 'このくぼ地には、めずらしい物が、いっぱいだねえ。');
+  if (!x.flag(BALL9.open)) return S(KORO, 'わたしは、おもちゃ職人のコロ。', 'この窪地には、めずらしい物が、いっぱいだねえ。');
   if (x.flag(BALL9.ball)) return S(KORO, 'ボールは、できているよ。', '星のはかばの、2人に、とどけておくれ。');
   if (x.flag(BALL9.start)) {
     const n = nOf(x, BALL9_WATA);
-    if (n < 2) return [...S(KORO, `星わたは、今${n}つ。`), ...N('（くぼ地のまわりの、木のふちで、光っている。西と、東）')];
+    if (n < 2) return [...S(KORO, `星わたは、今${n}つ。`), ...N('（窪地のまわりの、木のふちで、光っている。西と、東）')];
     return [...S(KORO, '星わたが、2つ、そろったね！\nさあ、何を作ろうか。'), ballQuiz(0, 2, ballMake)];
   }
   return [
     ...S(KORO, 'ねえ、旅の人。\n星のはかばで、番をしている、2人のこと、聞いたよ。'),
     ...S(KORO, 'みんなを、おこさないように、ずうっと、しずかに、すわっているんだって？', '…それじゃ、たいくつだろうねえ。\nあそび道具を、作ってあげたいんだ。'),
-    ...S(KORO, 'それには、ながれ星が落ちた時に、まい上がった、ふわふわの「星わた」が、いる。\nくぼ地のまわりの、木のふちに、ひっかかっているはずだよ。'),
+    ...S(KORO, 'それには、流れ星が落ちた時に、舞い上がった、ふわふわの「星わた」が、いる。\n窪地のまわりの、木のふちに、ひっかかっているはずだよ。'),
     ...accept('星わたを、さがす？', [
-      ...S(KORO, 'ありがとう！', '星わたは、2つ。\nくぼ地のまわりの、西と、東の、木のふちだよ。'),
+      ...S(KORO, 'ありがとう！', '星わたは、2つ。\n窪地のまわりの、西と、東の、木のふちだよ。'),
     ], S(KORO, 'そうかい…。'), BALL9.start),
   ];
 };
@@ -176,15 +176,15 @@ export function c9cdSubQuests(c, f) {
   const q = (id, o) => out.push({ name: Q[id].name, ...o });
   if (f(TOY9.open) && f(TOY9.start) && !f(TOY9.done)) {
     if (f(TOY9.got)) q('c9cd_toy', { who: 'c9cd_t_host', ready: true, text: 'プカに、いかだを返そう', hint: 'おもちゃのいかだを見つけた。ヒカリゴケの里の、子どもプカに返そう。' });
-    else q('c9cd_toy', { who: 'c9cd_t_host', find: 'c9cd_t3', ready: false, text: 'おもちゃのいかだをさがそう', hint: '地下の川の、わき道の小さな岸のどこか。1つめ・2つめのゆるい所はまっすぐ、3つめで北の細い川へ…と、いかだ番が見ていた。' });
+    else q('c9cd_toy', { who: 'c9cd_t_host', find: 'c9cd_t3', ready: false, text: 'おもちゃのいかだをさがそう', hint: '地下の川の、脇道の小さな岸のどこか。1つめ・2つめのゆるい所はまっすぐ、3つめで北の細い川へ…と、いかだ番が見ていた。' });
   }
   if (f(BALL9.open) && f(BALL9.start) && !f(BALL9.done)) {
     const n = cnt(f, BALL9_WATA);
     if (f(BALL9.ball)) q('c9cd_ball', { who: 'c9cd_b_host', find: 'c9d_mu_sit', ready: true, text: '星のはかばの2人に、ボールをとどけよう', hint: 'ふわふわの2色のボールができた。星のはかばで番をしている、2人にとどけよう。' });
-    else if (n >= 2) q('c9cd_ball', { who: 'c9cd_b_host', ready: true, text: 'コロに、星わたをとどけよう', hint: '星わたが2つそろった。ながれ星のくぼ地の、おもちゃ職人コロにとどけよう。' });
+    else if (n >= 2) q('c9cd_ball', { who: 'c9cd_b_host', ready: true, text: 'コロに、星わたをとどけよう', hint: '星わたが2つそろった。流れ星の窪地の、おもちゃ職人コロにとどけよう。' });
     else {
       const i = BALL9_WATA.findIndex((k) => !f(k));
-      q('c9cd_ball', { who: 'c9cd_b_host', find: `c9cd_w${i + 1}`, ready: false, text: `星わた ${n}/2`, hint: 'ながれ星のくぼ地のまわりの、西と東の木のふちで、ふわふわの星わたが光っている。' });
+      q('c9cd_ball', { who: 'c9cd_b_host', find: `c9cd_w${i + 1}`, ready: false, text: `星わた ${n}/2`, hint: '流れ星の窪地のまわりの、西と東の木のふちで、ふわふわの星わたが光っている。' });
     }
   }
   return out;

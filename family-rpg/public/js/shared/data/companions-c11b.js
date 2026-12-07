@@ -27,7 +27,7 @@ export const FRIENDS_C11B = {
     growth: { hp: 1.0, mp: 0.5, str: 1.25, def: 0.9, agi: 1.4, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm11m_ct_claw'], [9, 'baikiruto'], [14, 'sukara'], [20, 'm11m_ct_moon']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'やねのつきみネコ。仲間になると、まん丸の月の夜に、いっしょに月を見てくれる。',
+    note: 'やねのつきみネコ。仲間になると、真ん丸の月の夜に、いっしょに月を見てくれる。',
   },
   c11b_lamp: {
     rate: 1 / 13, mix: ['material'], names: ['ナフダ', 'ポッチ', 'ヒトモシ', 'ランプン'],

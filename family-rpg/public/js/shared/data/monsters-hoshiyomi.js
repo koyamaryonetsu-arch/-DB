@@ -70,7 +70,7 @@ export const MONSTERS_HOSHIYOMI = {
     race: 'spirit', size: 'm', region: 6,
     resist: { light: 1.35, dark: 0.2, bolt: 0.9, poison: 0, sleep: 0.3, confuse: 0.5, blind: 0.3 }, drops: { common: ['herb', 5], rare: ['seed_agi', 120] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_shade_step' }, { w: 2, id: 'm_shade_melt', cond: 'notRecent:m_shade_melt' }],
-    desc: '足もとの影が、ひとりで歩きだしたもの。影をふまれると、体が動かなくなる。光がよく効く。',
+    desc: '足元の影が、ひとりで歩きだしたもの。影をふまれると、体が動かなくなる。光がよく効く。',
   },
 
   // ── ノクトの思い出の迷宮（4〜6階）──

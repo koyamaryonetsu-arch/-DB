@@ -47,7 +47,7 @@ export const R66C_ABILITIES = {
         { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、選挙のじゅんびでいそがしい！', failMsg: '{t}は、選挙に出なかった！' },
       ],
     },
-    desc: '「解散！」の一声で、国じゅうが大さわぎ。敵全体にダメージ。選挙のじゅんびで、行動がおくれる敵もいる。', cast: '{a}「ここに、解散を宣言します！」', anim: 'r66c_kaisan',
+    desc: '「解散！」の一声で、国じゅうが大騒ぎ。敵全体にダメージ。選挙のじゅんびで、行動がおくれる敵もいる。', cast: '{a}「ここに、解散を宣言します！」', anim: 'r66c_kaisan',
   },
   sor_summit: {
     name: 'サミット', kana: 'さみっと', kind: 'skill', job: 'souri', mp: 20, target: 'allies', role: 'sup',
@@ -88,7 +88,7 @@ export const R66C_ABILITIES = {
     effect: {
       type: 'multi',
       parts: [
-        { type: 'atbSet', add: 35, msg: '{t}は、背すじがぴんとのびた！' },
+        { type: 'atbSet', add: 35, msg: '{t}は、背筋がぴんとのびた！' },
         { type: 'buff', stat: 'atk', mult: 1.4, dur: 40 },
       ],
     },
@@ -119,7 +119,7 @@ export const R66C_ABILITIES = {
         { type: 'buff', target: 'allies', stat: 'def', mult: 1.25, dur: 30 },
       ],
     },
-    desc: '金色の大判小判が、空からざくざくふりそそぐ、会長の最強の技。敵全体に大ダメージ。さらに、敵にランダムで4回、追いうちをかける。当てた敵のお金の一部が手に入り、仲間全員の守備力も上がる。', cast: '{a}「今日は、大ばんぶるまいだ！」', anim: 'kaichou_sig',
+    desc: '金色の大判小判が、空からざくざくふりそそぐ、会長の最強の技。敵全体に大ダメージ。さらに、敵にランダムで4回、追い打ちをかける。当てた敵のお金の一部が手に入り、仲間全員の守備力も上がる。', cast: '{a}「今日は、大盤振る舞いだ！」', anim: 'kaichou_sig',
   },
 
   // ───────────── 働き方改革の星（伝説の職業。ブラックきぎょうの星＋ほかの 超級職 1つ） ─────────────
@@ -141,7 +141,7 @@ export const R66C_ABILITIES = {
   hwk_telework: {
     name: 'テレワーク', kana: 'てれわーく', kind: 'skill', job: 'hatarakikata', mp: 12, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.5, dur: 40 }, { type: 'buff', stat: 'eva', add: 0.25, dur: 40 }] },
-    desc: '家から、画面ごしにお仕事。自分の守備力が上がり、敵の攻撃もかわしやすくなる。', cast: '{a}は、家からテレワークに切りかえた！', anim: 'buff',
+    desc: '家から、画面ごしにお仕事。自分の守備力が上がり、敵の攻撃もかわしやすくなる。', cast: '{a}は、家からテレワークに切り替えた！', anim: 'buff',
   },
   hwk_flex: {
     name: 'フレックスタイム', kana: 'ふれっくすたいむ', kind: 'skill', job: 'hatarakikata', mp: 18, target: 'allies', role: 'sup',
@@ -168,7 +168,7 @@ export const R66C_ABILITIES = {
         { type: 'heal', target: 'allies', base: [80, 100], thr: 40 },
       ],
     },
-    desc: 'みんなが笑顔で働ける、まっ白にかがやく会社の光。働き方改革の星の最強の技。敵全体に大ダメージ。仲間全員のHPも回復する。', cast: '{a}「みんなで定時に帰って、明日もがんばろう！」', anim: 'hatarakikata_sig',
+    desc: 'みんなが笑顔で働ける、真っ白にかがやく会社の光。働き方改革の星の最強の技。敵全体に大ダメージ。仲間全員のHPも回復する。', cast: '{a}「みんなで定時に帰って、明日もがんばろう！」', anim: 'hatarakikata_sig',
   },
 
   // ───────────── あの方（伝説の職業。黒の組織＋ほかの 超級職 1つ） ─────────────

@@ -17,7 +17,7 @@ export const PHANTOM_JOBS_A = {
   // ロトの勇者 ＋ スーパーサイヤ人3 → 伝説の超勇者。気を ためて、雷の かめはめ波「かめはめデイン」
   super_hero: {
     id: 'super_hero', name: '伝説の超勇者', kana: 'でんせつのちょうゆうしゃ', short: '超勇者', tier: 4, req: ['loto_hero', 'ss3'], family: 'phys', color: '#f0c830',
-    desc: '勇者の雷と、金色の気をあわせ持つ、伝説の超勇者。ロトの勇者とスーパーサイヤ人3をきわめ、雷の呪文とかめはめ波をたくさん使った者だけがなれる。気をためるほど、雷をまとったかめはめデインが強くなる。',
+    desc: '勇者の雷と、金色の気を併せ持つ、伝説の超勇者。ロトの勇者とスーパーサイヤ人3をきわめ、雷の呪文とかめはめ波をたくさん使った者だけがなれる。気をためるほど、雷をまとったかめはめデインが強くなる。',
     mods: { hp: 1.8, mp: 1.5, str: 2.05, def: 1.6, agi: 1.85, mag: 1.6, heal: 1.5 },
     weapons: ['sword', 'spear', 'axe', 'claw', 'staff', 'none'], shield: true, armor: ['cloth', 'heavy', 'gi', 'robe'], helm: true,
     perLv: { hp: 2, str: 1.5, mag: 0.5, agi: 0.5 },

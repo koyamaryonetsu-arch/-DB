@@ -118,7 +118,7 @@ export const R66B_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'magic', base: [135, 160], thr: 70 },
-        { type: 'atbSet', sub: 35, chance: 0.6, msg: '{t}は、思わずふき出した！', failMsg: '{t}は、ぐっとこらえた！' },
+        { type: 'atbSet', sub: 35, chance: 0.6, msg: '{t}は、思わず吹き出した！', failMsg: '{t}は、ぐっとこらえた！' },
       ],
     },
     desc: 'ぼそっと言ったひとことが、ずしんとひびく。敵1体に大ダメージ。笑って動きがおそくなることもある。', cast: '{a}「…まあ、そういうことやな」', anim: 'r66b_laugh',
@@ -181,12 +181,12 @@ export const R66B_ABILITIES = {
   fc_houchou: {
     name: '黄金の包丁さばき', kana: 'おうごんのほうちょうさばき', kind: 'skill', job: 'five_star_chef', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 0.85, hits: 4, critBonus: 0.1 },
-    desc: '金色にかがやく包丁で、目にもとまらぬ早わざ。敵1体に4回切りつけ、会心が出やすい。', cast: '{a}の黄金の包丁さばき！', anim: 'slash_multi',
+    desc: '金色にかがやく包丁で、目にもとまらぬ早業。敵1体に4回切りつけ、会心が出やすい。', cast: '{a}の黄金の包丁さばき！', anim: 'slash_multi',
   },
   fc_flambe: {
     name: '炎のフランベ', kana: 'ほのおのふらんべ', kind: 'skill', job: 'five_star_chef', mp: 18, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [110, 130], thr: 70 },
-    desc: 'フライパンから、ぼわっと大きな炎が上がる。敵全体に炎のダメージ。', cast: '{a}のフランベ！炎がまい上がった！', anim: 'fire_tornado',
+    desc: 'フライパンから、ぼわっと大きな炎が上がる。敵全体に炎のダメージ。', cast: '{a}のフランベ！炎が舞い上がった！', anim: 'fire_tornado',
   },
   fc_soup: {
     name: 'ぽかぽかスープ', kana: 'ぽかぽかすーぷ', kind: 'skill', job: 'five_star_chef', mp: 18, target: 'allies', role: 'heal',

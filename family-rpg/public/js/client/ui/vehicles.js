@@ -143,7 +143,7 @@ export async function vehicleShopUI(game, data) {
     if (ct.closed) return;
     if (ride === 0) {
       const r2 = await request(game, { kind: 'vehicles', action: 'ride', id });
-      line = r2.ok ? `いってらっしゃい！\n走ると${v.name}に乗れるよ。\nメニューの「乗り物」で、いつでも乗りかえられるからね。` : r2.text || AGAIN;
+      line = r2.ok ? `いってらっしゃい！\n走ると${v.name}に乗れるよ。\nメニューの「乗り物」で、いつでも乗り換えられるからね。` : r2.text || AGAIN;
     } else line = 'メニューの「乗り物」で、いつでも乗れるからね。\nほかにも見ていくかい？';
   }
   if (ct.closed) return;

@@ -85,7 +85,7 @@ export function c10cHtml(c, o = {}) {
   if (isColonel(c) && c.c10Kind === 'colonel') {
     const S = c.stones || [];
     const lit = S.map((s, i) => (s.lit ? i : -1)).filter((i) => i >= 0);
-    row = lit.length ? `雷の前ぶれ：<b>${lit.map(stoneName).join('と')}</b>` : 'うき石：雷は、まだ来ない';
+    row = lit.length ? `雷の前触れ：<b>${lit.map(stoneName).join('と')}</b>` : 'うき石：雷は、まだ来ない';
     const meStone = (o.allies || []).find((a) => a.id === o.me)?.stone10;
     if (c.c10Down) { tx = 'たいさは、しょんぼりすわりこんだ！'; cls += ' good'; } else if (c.rest) { tx = 'たいさは、うろたえている！今なら、こうげきがよく通る（1.5倍）'; cls += ' good'; } else if (lit.length && c.dazzle) { tx = 'スピカの光で、たいさはまぶしい！次の雷は外れる'; cls += ' good'; } else if (lit.length && c.move10 === 0) {
       tx = Number.isInteger(meStone) && S[meStone]?.lit ? 'あなたの石が光っている！「防御」でそなえよう！' : '光った石の人は「防御」でそなえよう！';

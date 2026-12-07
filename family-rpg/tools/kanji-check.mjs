@@ -1,34 +1,65 @@
-// ゲームの文字のチェック
-//  1) 使ってよい漢字: 小学校で習う漢字（1〜6年）と、ゲームでおなじみの漢字（EXTRA_KANJI）だけ
-//  2) 4年生までの漢字で書けることばが、ひらがなのまま残っていないか（目安）
+// ゲームの文字のチェック（第114回 B: 新しい 決まり）
+//  1) まぜ書き（おく義・ぼう御 など、ひらがな＋漢字で 1つの ことば）が ないか（tools/kanji-mix.mjs の 表）
+//  2) むずかしすぎる 漢字（JIS 第1水準にも 小学校の 漢字にも ない 字）が ないか
 //  3) ことばの間のスペース（ドラクエ風の分かち書き）が残っていないか
+//  4) 漢字で書けるのに、ひらがなのまま残っていることば（目安。--more で 小学校で 習わない 漢字の ことばも）
 // 使い方:
 //   node tools/kanji-check.mjs            … ゲームの文字をぜんぶ調べる
 //   node tools/kanji-check.mjs a.js b.js  … 指定したファイルだけ
+//   node tools/kanji-check.mjs --quiet    … 数だけ
+//   node tools/kanji-check.mjs --mix      … まぜ書きと むずかしすぎる 漢字と スペースだけ
 //   node tools/kanji-check.mjs --foreign  … 小学校で習わない漢字の一覧
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative } from 'node:path';
 import { KANJI_BY_GRADE } from './kanji-grades.mjs';
+import { MIX_WORDS, KANA_WORDS, PENDING_TEXTS } from './kanji-mix.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-// 小学校で習わないが、このゲームでは使ってよい漢字（職業・技・場所の名前と、ゲームの基本のことば）
+// 前の 決まりで 使ってよかった 小学校で習わない漢字（今は 見ない。--foreign の しるしだけ）
 export const EXTRA_KANJI = [
   ...'魔呪剣竜僧侶賢闘紋拳忍賊占騎姫雷炎影闇嵐斬裂閃旋',
   ...'攻撃御威倒逃冒鑑掛殿沼滝塔超洞窟丘',
   ...'猛虎砕華烈爆滅',
-  // 第58回: 家族が 名前を つけた「自動追跡」ボタン
   ...'跡',
-  // 第51回: 幻の職業・幻の書
   ...'幻',
 ].join('');
 
 export const SCHOOL_KANJI = Object.values(KANJI_BY_GRADE).join('');
 export const GRADE4_KANJI = [1, 2, 3, 4].map((g) => KANJI_BY_GRADE[g]).join('');
-const ALLOWED = new Set([...SCHOOL_KANJI, ...EXTRA_KANJI, '々']);
 const isKanji = (ch) => /[一-鿿]/.test(ch);
 const JP = /[぀-ヿ一-鿿]/;
+
+// JIS 第1水準の 漢字（2965字）。Shift_JIS の 区 16〜47 を 読んで 作る
+function jisLevel1() {
+  const dec = new TextDecoder('shift_jis');
+  const set = new Set();
+  for (let row = 16; row <= 47; row++) for (let cell = 1; cell <= 94; cell++) {
+    const j1 = row + 0x20, j2 = cell + 0x20;
+    const s1 = ((j1 + 1) >> 1) + (j1 <= 0x5e ? 0x70 : 0xb0);
+    const s2 = j2 + ((j1 & 1) ? (j2 < 0x60 ? 0x1f : 0x20) : 0x7e);
+    const ch = dec.decode(new Uint8Array([s1, s2]));
+    if (isKanji(ch)) set.add(ch);
+  }
+  return set;
+}
+export const JIS1_KANJI = jisLevel1();
+// 第1水準に ないが、ふつうの 大人が 書く ことばに 使う 字（完璧・処方箋・隕石 など）
+export const HARD_OK = '璧箋隕丼';
+const EASY = new Set([...JIS1_KANJI, ...SCHOOL_KANJI, ...HARD_OK, '々']);
+
+// まぜ書きの 表を 正規表現に（長い ことばから 先）
+export const MIX_RULES = MIX_WORDS
+  .map(([mix, fix, o]) => ({ mix, fix, re: new RegExp(`${o.nb ? `(?<!${o.nb})` : ''}${mix}${o.a ? `(?=${o.a})` : ''}${o.na ? `(?!${o.na})` : ''}`, 'g') }))
+  .sort((a, b) => b.mix.length - a.mix.length);
+// まぜ書きを 正しい 書き方に する
+export function fixMix(s) {
+  let out = s;
+  for (const r of MIX_RULES) out = out.replace(r.re, r.fix);
+  return out;
+}
+const MORE_WORDS = KANA_WORDS.map(([w, k]) => [new RegExp(w), w, k]);
 
 // 4年生までの漢字で書けるのに、ひらがなのまま残りやすいことば（目安）
 export const MUST_WORDS = [
@@ -50,7 +81,7 @@ export const MUST_WORDS = [
   ['こころ', '心'], ['ひがし', '東'], ['みなみ', '南'], ['みぎ', '右'], ['ひだり', '左'],
   ['(?<!に[らぎ]?|ふ)みつけ', '見つけ'], ['はなし', '話'], ['たすけ', '助け'], ['まもる', '守る'], ['まもり', '守り'],
   ['あつめ', '集め'], ['さがし', '探し'], ['あるく', '歩く'], ['はしる', '走る'], ['ちず', '地図'],
-  ['おかね', 'お金'], ['ねだん', '値段'], ['じかん', '時間'], ['こども', '子ども'], ['ともだち', '友だち'],
+  ['おかね', 'お金'], ['ねだん', '値段'], ['じかん', '時間'], ['こども', '子ども'], ['ともだち', '友達'],
   ['いきかえ', '生き返'], ['しんで', '死んで'], ['(?<![あ-ん])まけ', '負け'], ['(?<![あ-んァ-ヶ一-龠])かった', '勝った／買った'],
   ['むら[のにへでは]', '村'], ['まち[のにへでは]', '町'], ['(?<!つ)もり[のにへでは]', '森'], ['うみ[のにへをで]', '海'],
   ['そら[のにへをで]', '空'], ['ほし[のをがに]', '星'], ['かぜ[のにをが]', '風'],
@@ -139,13 +170,18 @@ export function jsStrings(src) {
   return out;
 }
 
-// 1つの文字列を調べる
-export function checkText(s) {
+// 1つの文字列を調べる（opts.more: 小学校で 習わない 漢字の ことばも「ひらがなのまま」に 入れる）
+export function checkText(s, opts = {}) {
   const problems = [];
-  const bad = [...new Set([...s].filter((ch) => isKanji(ch) && !ALLOWED.has(ch)))];
-  if (bad.length) problems.push({ kind: 'kanji', detail: bad.join('') });
+  const hard = [...new Set([...s].filter((ch) => isKanji(ch) && !EASY.has(ch)))];
+  if (hard.length) problems.push({ kind: 'hard', detail: hard.join('') });
+  if (!PENDING_TEXTS.has(s)) for (const r of MIX_RULES) {
+    r.re.lastIndex = 0;
+    if (r.re.test(s)) problems.push({ kind: 'mix', detail: `${r.mix}→${r.fix}` });
+  }
   if (/[぀-ヿ一-鿿！？…、。」』）] +[぀-ヿ一-鿿「『（]/.test(s)) problems.push({ kind: 'space', detail: '' });
   for (const [re, w, k] of MUST_WORDS) if (re.test(s)) problems.push({ kind: 'kana', detail: `${w}→${k}` });
+  if (opts.more) for (const [re, w, k] of MORE_WORDS) if (re.test(s)) problems.push({ kind: 'kana', detail: `${w}→${k}` });
   return problems;
 }
 
@@ -725,13 +761,19 @@ export function gameFiles() {
 // kana: 'よみがな' は ひらがなのままで よい
 const SKIP_BEFORE = /\bkana\s*:\s*['"`]?$/;
 
-export function checkFile(file) {
+export function checkFile(file, opts = {}) {
   const src = readFileSync(file, 'utf8');
   const res = [];
   if (file.endsWith('.html')) {
-    src.split('\n').forEach((l, k) => {
+    // <script> の 中は JS として 文字列だけ 見る（コメントは 見ない）
+    const blank = src.replace(/(<script[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, body, c, at) => {
+      const line0 = src.slice(0, at + a.length).split('\n').length - 1;
+      for (const { s, line } of jsStrings(body)) if (JP.test(s)) for (const p of checkText(s, opts)) res.push({ line: line0 + line, text: s, ...p });
+      return a + body.replace(/[^\n]/g, '') + c;
+    });
+    blank.split('\n').forEach((l, k) => {
       const t = l.replace(/<[^>]*>/g, ' ');
-      if (JP.test(t)) for (const p of checkText(t)) res.push({ line: k + 1, text: t.trim(), ...p });
+      if (JP.test(t)) for (const p of checkText(t, opts)) res.push({ line: k + 1, text: t.trim(), ...p });
     });
     return res;
   }
@@ -746,11 +788,11 @@ export function checkFile(file) {
     if (!JP.test(s)) continue;
     const at = lines[line - 1] || '';
     if (kanaBlock.has(line)) {
-      for (const p of checkText(s).filter((x) => x.kind === 'kanji')) res.push({ line, text: s, ...p });
+      for (const p of checkText(s).filter((x) => x.kind === 'hard')) res.push({ line, text: s, ...p });
       continue;
     }
     const before = at.slice(0, Math.max(0, at.indexOf(s.slice(0, 8))));
-    const probs = checkText(s).filter((p) => !(SKIP_BEFORE.test(before) && p.kind !== 'kanji'));
+    const probs = checkText(s, opts).filter((p) => !(SKIP_BEFORE.test(before) && p.kind !== 'hard'));
     for (const p of probs) res.push({ line, text: s.length > 70 ? s.slice(0, 70) + '…' : s, ...p });
   }
   return res;
@@ -770,16 +812,17 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   }
   const only = args.filter((a) => !a.startsWith('--'));
   const files = only.length ? only.map((f) => join(process.cwd(), f)) : gameFiles();
-  const summary = { kanji: 0, space: 0, kana: 0 };
+  const summary = { mix: 0, hard: 0, space: 0, kana: 0 };
+  const mixOnly = args.includes('--mix');
   for (const f of files) {
-    const res = checkFile(f);
+    const res = checkFile(f, { more: true }).filter((r) => !mixOnly || r.kind !== 'kana');
     if (!res.length) continue;
-    console.log(`\n■ ${relative(ROOT, f)}`);
+    if (!args.includes('--quiet')) console.log(`\n■ ${relative(ROOT, f)}`);
     for (const r of res) {
       summary[r.kind]++;
       if (!args.includes('--quiet')) console.log(`  ${r.line}: [${r.kind}${r.detail ? ' ' + r.detail : ''}] ${r.text.replace(/\n/g, '⏎')}`);
     }
   }
-  console.log(`\n使えない漢字 ${summary.kanji}件 / スペース ${summary.space}件 / ひらがなのまま（目安） ${summary.kana}件`);
-  process.exit(summary.kanji ? 1 : 0);
+  console.log(`\nまぜ書き ${summary.mix}件 / むずかしすぎる漢字 ${summary.hard}件 / スペース ${summary.space}件 / ひらがなのまま（目安） ${summary.kana}件`);
+  process.exit(summary.mix || summary.hard || summary.space ? 1 : 0);
 }

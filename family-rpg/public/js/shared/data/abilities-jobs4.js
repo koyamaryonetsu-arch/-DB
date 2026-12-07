@@ -30,9 +30,9 @@ export const JOB4_ABILITIES = {
     desc: 'ポテチのふくろをやぶいて、同じ種類の敵に粉をまきちらす。時々、前が見えなくなる。', cast: '{a}はポテチをばらまいた！', anim: 'hit_all',
   },
   ne_yofukashi: {
-    name: '夜ふかし', kana: 'よふかし', kind: 'skill', job: 'neet', mp: 0, target: 'self', role: 'heal',
+    name: '夜更かし', kana: 'よふかし', kind: 'skill', job: 'neet', mp: 0, target: 'self', role: 'heal',
     effect: { type: 'mpHeal', base: [6, 9] },
-    desc: '夜ふかしで目がさえる。自分のMPを少し回復する。', cast: '{a}は夜ふかしをした。目がさえてきた！', anim: 'heal1',
+    desc: '夜更かしで目がさえる。自分のMPを少し回復する。', cast: '{a}は夜更かしをした。目がさえてきた！', anim: 'heal1',
   },
   ne_honki: {
     name: '明日から本気出す', kana: 'あしたからほんきだす', kind: 'skill', job: 'neet', mp: 2, target: 'self',
@@ -62,19 +62,19 @@ export const JOB4_ABILITIES = {
 
   // ───────────── 中二病（上級職） ─────────────
   cu_migite: {
-    name: 'ふう印されし右手', kana: 'ふういんされしみぎて', kind: 'skill', job: 'chuuni', mp: 4, target: 'enemy',
+    name: '封印されし右手', kana: 'ふういんされしみぎて', kind: 'skill', job: 'chuuni', mp: 4, target: 'enemy',
     effect: { type: 'phys', mult: 1.8, element: 'dark' },
-    desc: '包帯をまいた右手のふう印をとき、敵1体をなぐる。闇のダメージ。', cast: '{a}「くっ…右手がうずく…！」', anim: 'dark_slash',
+    desc: '包帯をまいた右手の封印をとき、敵1体をなぐる。闇のダメージ。', cast: '{a}「くっ…右手がうずく…！」', anim: 'dark_slash',
   },
   cu_jakigan: {
-    name: 'じゃ気眼', kana: 'じゃきがん', kind: 'skill', job: 'chuuni', mp: 4, target: 'enemy',
+    name: '邪気眼', kana: 'じゃきがん', kind: 'skill', job: 'chuuni', mp: 4, target: 'enemy',
     effect: { type: 'status', status: 'confuse', chance: 0.5, turns: [2, 3] },
-    desc: '眼帯の下のじゃ気眼で、敵1体をにらむ。わけが分からなくなることがある。', cast: '{a}は眼帯をずらした！「見るがいい…じゃ気眼！」', anim: 'debuff',
+    desc: '眼帯の下の邪気眼で、敵1体をにらむ。わけが分からなくなることがある。', cast: '{a}は眼帯をずらした！「見るがいい…邪気眼！」', anim: 'debuff',
   },
   cu_kokuen: {
-    name: 'しっ黒の炎', kana: 'しっこくのほのお', kind: 'spell', job: 'chuuni', mp: 8, target: 'group',
+    name: '漆黒の炎', kana: 'しっこくのほのお', kind: 'spell', job: 'chuuni', mp: 8, target: 'group',
     effect: { type: 'magic', element: 'dark', base: [58, 72], thr: 50 },
-    desc: 'しっ黒の炎（と自分でよんでいる）で、同じ種類の敵をつつむ。闇のダメージ。', cast: '{a}「もえろ、しっ黒の炎よ！」', anim: 'chuuni_flame',
+    desc: '漆黒の炎（と自分でよんでいる）で、同じ種類の敵をつつむ。闇のダメージ。', cast: '{a}「もえろ、漆黒の炎よ！」', anim: 'chuuni_flame',
   },
   cu_note: {
     name: '設定ノート', kana: 'せっていのーと', kind: 'skill', job: 'chuuni', mp: 5, target: 'self',
@@ -109,9 +109,9 @@ export const JOB4_ABILITIES = {
     desc: 'まだ心にのこっている天使のほほえみで、仲間全員のHPを回復する。', cast: '{a}は天使のようにほほえんだ…', anim: 'heal2',
   },
   dt_keiyaku: {
-    name: '禁断のけい約', kana: 'きんだんのけいやく', kind: 'skill', job: 'datenshi', mp: 6, target: 'self', role: 'sup',
+    name: '禁断の契約', kana: 'きんだんのけいやく', kind: 'skill', job: 'datenshi', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'mag', mult: 1.45, dur: 40 }, { type: 'charge', mult: 1, hpCost: 0.15 }] },
-    desc: 'やみとの禁断のけい約。自分のHPを少しけずって、魔力が大きく上がる。', cast: '{a}はやみとけい約をむすんだ…！', anim: 'dark1',
+    desc: 'やみとの禁断の契約。自分のHPを少しけずって、魔力が大きく上がる。', cast: '{a}はやみと契約をむすんだ…！', anim: 'dark1',
   },
   dt_ochita: {
     name: '落ちた光', kana: 'おちたひかり', kind: 'spell', job: 'datenshi', mp: 16, target: 'enemy',
@@ -143,7 +143,7 @@ export const JOB4_ABILITIES = {
   sy_renzoku: {
     name: '連続エネルギーだん', kana: 'れんぞくえねるぎーだん', kind: 'skill', job: 'saiyan', mp: 5, target: 'enemies',
     effect: { type: 'phys', mult: 0.45, hits: 5, random: true },
-    desc: '気だんを、敵にランダムで5回打ちこむ。', cast: '{a}の連続エネルギーだん！', anim: 'ki_blast',
+    desc: '気だんを、敵にランダムで5回打ち込む。', cast: '{a}の連続エネルギーだん！', anim: 'ki_blast',
   },
   sy_taiyou: {
     name: '太陽拳', kana: 'たいようけん', kind: 'skill', job: 'saiyan', mp: 4, target: 'enemies',
@@ -153,17 +153,17 @@ export const JOB4_ABILITIES = {
   sy_kamehameha: {
     name: 'かめはめ波', kana: 'かめはめは', kind: 'skill', job: 'saiyan', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 2.2 },
-    desc: 'りょう手に集めた気を、敵1体にいっきに放つ。', cast: '{a}「か…め…は…め…波ーっ！」', anim: 'kamehameha',
+    desc: '両手に集めた気を、敵1体にいっきに放つ。', cast: '{a}「か…め…は…め…波ーっ！」', anim: 'kamehameha',
   },
   sy_bukuu: {
     name: 'ぶ空術', kana: 'ぶくうじゅつ', kind: 'skill', job: 'saiyan', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'eva', add: 0.2, dur: 30 }, { type: 'buff', stat: 'agi', mult: 1.2, dur: 30 }] },
-    desc: '空にうかび上がる。自分の素早さが上がり、身をかわしやすくなる。', cast: '{a}は空にうかび上がった！', anim: 'buff',
+    desc: '空に浮かび上がる。自分の素早さが上がり、身をかわしやすくなる。', cast: '{a}は空に浮かび上がった！', anim: 'buff',
   },
   sy_ozaru: {
     name: '大ザル変身', kana: 'おおざるへんしん', kind: 'skill', job: 'saiyan', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'atk', mult: 1.4, dur: 30 }, { type: 'buff', stat: 'def', mult: 1.2, dur: 30 }] },
-    desc: 'まるい月を思いうかべて大ザルに！自分の攻撃力と守備力が上がる。', cast: '{a}は大ザルのような力をみなぎらせた！', anim: 'warcry',
+    desc: 'まるい月を思い浮かべて大ザルに！自分の攻撃力と守備力が上がる。', cast: '{a}は大ザルのような力をみなぎらせた！', anim: 'warcry',
   },
   sy_rush: {
     name: 'ラッシュ', kana: 'らっしゅ', kind: 'skill', job: 'saiyan', mp: 6, target: 'enemy',
@@ -173,7 +173,7 @@ export const JOB4_ABILITIES = {
   sy_bigbang: {
     name: 'ビッグバンアタック', kana: 'びっぐばんあたっく', kind: 'skill', job: 'saiyan', mp: 12, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.2 }, { type: 'phys', mult: 0.45, hits: 3, random: true }] },
-    desc: '大きな気の玉を投げつけて、敵全体に大きなダメージ。さらに、敵にランダムで3回、追いうちをかける。', cast: '{a}のビッグバンアタック！', anim: 'kamehameha',
+    desc: '大きな気の玉を投げつけて、敵全体に大きなダメージ。さらに、敵にランダムで3回、追い打ちをかける。', cast: '{a}のビッグバンアタック！', anim: 'kamehameha',
   },
 
   // ───────────── スーパーサイヤ人（上級職） ─────────────
@@ -185,7 +185,7 @@ export const JOB4_ABILITIES = {
   sz_aura: {
     name: '金色のオーラ', kana: 'こんじきのおーら', kind: 'skill', job: 'super_saiyan', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'agi'], mult: 1.3, dur: 35 },
-    desc: '金色のオーラをまとう。自分の攻撃力と素早さが上がる。', cast: '{a}の体から、金色のオーラがふき出した！', anim: 'super_aura',
+    desc: '金色のオーラをまとう。自分の攻撃力と素早さが上がる。', cast: '{a}の体から、金色のオーラが吹き出した！', anim: 'super_aura',
   },
   sz_kikouha: {
     name: '気功波', kana: 'きこうは', kind: 'skill', job: 'super_saiyan', mp: 9, target: 'enemies',
@@ -200,17 +200,17 @@ export const JOB4_ABILITIES = {
   sz_ikari: {
     name: 'いかりのかくせい', kana: 'いかりのかくせい', kind: 'skill', job: 'super_saiyan', mp: 5, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'charge', mult: 2.5 }, { type: 'buff', stat: 'agi', mult: 1.2, dur: 30 }] },
-    desc: 'いかりで力がかくせいする。次の攻撃の威力が2.5倍になり、自分の素早さも上がる。', cast: '{a}のいかりが、ばく発した！', anim: 'super_aura',
+    desc: 'いかりで力がかくせいする。次の攻撃の威力が2.5倍になり、自分の素早さも上がる。', cast: '{a}のいかりが、爆発した！', anim: 'super_aura',
   },
   sz_final: {
     name: 'ファイナルフラッシュ', kana: 'ふぁいなるふらっしゅ', kind: 'skill', job: 'super_saiyan', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.6, ignoreDef: 0.35 },
-    desc: 'りょう手を前につき出し、敵1体にまぶしい気のビーム。守りが固い敵にも強い。', cast: '{a}「ファイナルフラッシュ！」', anim: 'kamehameha',
+    desc: '両手を前に突き出し、敵1体にまぶしい気のビーム。守りが固い敵にも強い。', cast: '{a}「ファイナルフラッシュ！」', anim: 'kamehameha',
   },
   sz_renzoku: {
     name: 'れんぞく気功波', kana: 'れんぞくきこうは', kind: 'skill', job: 'super_saiyan', mp: 14, target: 'enemies',
     effect: { type: 'phys', mult: 0.6, hits: 7, random: true },
-    desc: '気功波を、敵にランダムで7回打ちこむ。', cast: '{a}のれんぞく気功波！', anim: 'ki_blast',
+    desc: '気功波を、敵にランダムで7回打ち込む。', cast: '{a}のれんぞく気功波！', anim: 'ki_blast',
   },
 
   // ───────────── スーパーサイヤ人2（超級職） ─────────────
@@ -262,9 +262,9 @@ export const JOB4_ABILITIES = {
     desc: '長い金色のかみが、さか立つ。自分の攻撃力・守備力・素早さがとても上がり、HPも回復する。', cast: '{a}の気が、大地をゆらしている…！', anim: 'super_aura',
   },
   s3_shunkan: {
-    name: 'しゅん間移動', kana: 'しゅんかんいどう', kind: 'skill', job: 'ss3', mp: 12, target: 'enemy',
+    name: '瞬間移動', kana: 'しゅんかんいどう', kind: 'skill', job: 'ss3', mp: 12, target: 'enemy',
     effect: { type: 'phys', mult: 1.8, atbAfter: 60 },
-    desc: 'しゅん間移動で後ろに回り、敵1体を攻撃する。すぐに次の番が来る。', cast: '{a}の姿が消えた…！', anim: 'slash_fast',
+    desc: '瞬間移動で後ろに回り、敵1体を攻撃する。すぐに次の番が来る。', cast: '{a}の姿が消えた…！', anim: 'slash_fast',
   },
   s3_rengeki: {
     name: '超サイヤ人3の連げき', kana: 'ちょうさいやじんすりーのれんげき', kind: 'skill', job: 'ss3', mp: 20, target: 'enemies',
@@ -317,9 +317,9 @@ export const JOB4_ABILITIES = {
 
   // ───────────── ryonetsu（超級職。空調と省エネの プロ） ─────────────
   rn_koushin: {
-    name: '空調こう新', kana: 'くうちょうこうしん', kind: 'skill', job: 'ryonetsu', mp: 12, target: 'allies', role: 'sup',
+    name: '空調更新', kana: 'くうちょうこうしん', kind: 'skill', job: 'ryonetsu', mp: 12, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['def', 'agi'], mult: 1.25, dur: 40 },
-    desc: '古い空調を新しくして、仲間全員を快てきに。守備力と素早さが上がる。', cast: '{a}は空調を新しくした！とても快てきだ！', anim: 'aircon',
+    desc: '古い空調を新しくして、仲間全員を快適に。守備力と素早さが上がる。', cast: '{a}は空調を新しくした！とても快適だ！', anim: 'aircon',
   },
   rn_chiller: {
     name: 'GHPチラー', kana: 'じーえいちぴーちらー', kind: 'skill', job: 'ryonetsu', mp: 16, target: 'enemies',
@@ -329,7 +329,7 @@ export const JOB4_ABILITIES = {
   rn_kanki: {
     name: 'かん気改善', kana: 'かんきかいぜん', kind: 'skill', job: 'ryonetsu', mp: 10, target: 'allies', role: 'heal', field: true,
     effect: { type: 'multi', parts: [{ type: 'cure', statuses: STATUS_ALL }, { type: 'heal', base: [70, 90], thr: 50 }] },
-    desc: '空気を入れかえて、仲間全員の悪いじょうたいを治し、HPも回復する。', cast: '{a}はかん気を改善した！さわやかな風がふく！', anim: 'heal_dance',
+    desc: '空気を入れ替えて、仲間全員の悪いじょうたいを治し、HPも回復する。', cast: '{a}はかん気を改善した！さわやかな風がふく！', anim: 'heal_dance',
   },
   rn_shoene: {
     name: '省エネ提案', kana: 'しょうえねていあん', kind: 'skill', job: 'ryonetsu', mp: 6, target: 'allies', role: 'heal',
@@ -337,7 +337,7 @@ export const JOB4_ABILITIES = {
     desc: 'むだを省くエコな提案。仲間全員のMPを回復する。', cast: '{a}は省エネを提案した！', anim: 'heal1',
   },
   rn_netsugen: {
-    name: '熱源こう新', kana: 'ねつげんこうしん', kind: 'skill', job: 'ryonetsu', mp: 18, target: 'enemy',
+    name: '熱源更新', kana: 'ねつげんこうしん', kind: 'skill', job: 'ryonetsu', mp: 18, target: 'enemy',
     effect: { type: 'magic', element: 'fire', base: [215, 255], thr: 80 },
     desc: '新しい熱源の大きな炎で、敵1体を焼く。炎のダメージ。', cast: '{a}は新しい熱源に火を入れた！', anim: 'fire3',
   },
@@ -376,7 +376,7 @@ export const JOB4_ABILITIES = {
   go_bazooka: {
     name: 'ゴムゴムのバズーカ', kana: 'ごむごむのばずーか', kind: 'skill', job: 'rubber', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.0 },
-    desc: 'りょう手をのばしてもどす力で、敵1体を大きくふきとばす。', cast: '{a}「ゴムゴムの…バズーカ！」', anim: 'gomu_punch',
+    desc: '両手をのばしてもどす力で、敵1体を大きくふきとばす。', cast: '{a}「ゴムゴムの…バズーカ！」', anim: 'gomu_punch',
   },
   go_gear3: {
     name: 'ギア3', kana: 'ぎあさーど', kind: 'skill', job: 'rubber', mp: 22, target: 'enemies',
@@ -388,7 +388,7 @@ export const JOB4_ABILITIES = {
   nk_gear5: {
     name: 'ギア5', kana: 'ぎあふぃふす', kind: 'skill', job: 'nika', mp: 16, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.5, dur: 45 }, { type: 'heal', base: [150, 180], thr: 60 }] },
-    desc: '心ぞうが、解放のドラムを打ち鳴らす。自分の攻撃力・守備力・素早さがとても上がり、HPも回復する。', cast: 'ドンドットット♪ {a}の姿が、白くかがやいた！', anim: 'nika_drum',
+    desc: '心臓が、解放のドラムを打ち鳴らす。自分の攻撃力・守備力・素早さがとても上がり、HPも回復する。', cast: 'ドンドットット♪ {a}の姿が、白くかがやいた！', anim: 'nika_drum',
   },
   nk_drum: {
     name: '解放のドラム', kana: 'かいほうのどらむ', kind: 'skill', job: 'nika', mp: 18, target: 'allies', role: 'sup',
@@ -412,8 +412,8 @@ export const JOB4_ABILITIES = {
   },
   nk_kaihou: {
     name: '解放の戦士', kana: 'かいほうのせんし', kind: 'skill', job: 'nika', mp: 30, target: 'enemies', role: 'dmg',
-    effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.4, element: 'light' }, { type: 'atbSet', sub: 40, chance: 0.6, msg: '{t}はふり回されて動けない！', failMsg: '{t}はたえた！' }] },
-    desc: '太陽の神ニカの力で、敵全体を自由自在にふり回す。光のダメージで、動きも止まる（ボスには効きにくい）。', cast: '{a}は、敵をつかんで自由自在にふり回した！', anim: 'nika_drum',
+    effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.4, element: 'light' }, { type: 'atbSet', sub: 40, chance: 0.6, msg: '{t}は振り回されて動けない！', failMsg: '{t}はたえた！' }] },
+    desc: '太陽の神ニカの力で、敵全体を自由自在に振り回す。光のダメージで、動きも止まる（ボスには効きにくい）。', cast: '{a}は、敵をつかんで自由自在に振り回した！', anim: 'nika_drum',
   },
 
   // ───────────── ユーチューバー（基本職） ─────────────
@@ -433,9 +433,9 @@ export const JOB4_ABILITIES = {
     desc: '目立つサムネで、敵1体の気を引く。わけが分からなくなることがある。', cast: '{a}は、ものすごいサムネを見せた！', anim: 'debuff',
   },
   yt_kirinuki: {
-    name: '切りぬき動画', kana: 'きりぬきどうが', kind: 'skill', job: 'youtuber', mp: 5, target: 'enemies',
+    name: '切り抜き動画', kana: 'きりぬきどうが', kind: 'skill', job: 'youtuber', mp: 5, target: 'enemies',
     effect: { type: 'phys', mult: 0.5, hits: 4, random: true },
-    desc: '見どころだけを切りぬいて、敵にランダムで4回攻撃する。', cast: '{a}の切りぬき動画！', anim: 'slash_multi',
+    desc: '見どころだけを切り抜いて、敵にランダムで4回攻撃する。', cast: '{a}の切り抜き動画！', anim: 'slash_multi',
   },
   yt_superchat: {
     name: 'スパチャ', kana: 'すぱちゃ', kind: 'skill', job: 'youtuber', mp: 0, target: 'self', role: 'heal',
@@ -445,7 +445,7 @@ export const JOB4_ABILITIES = {
   yt_enjou: {
     name: '炎上', kana: 'えんじょう', kind: 'skill', job: 'youtuber', mp: 6, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'fire', base: [38, 50], thr: 30 }, { type: 'hurt', target: 'allies', base: [4, 8], msg: '{t}も少しやけどした…' }] },
-    desc: 'わざと大さわぎを起こして、敵全体を炎で焼く。仲間全員も少しやけどする（HPは1よりへらない）。', cast: '{a}の動画が大炎上！', anim: 'flame_up',
+    desc: 'わざと大騒ぎを起こして、敵全体を炎で焼く。仲間全員も少しやけどする（HPは1よりへらない）。', cast: '{a}の動画が大炎上！', anim: 'flame_up',
   },
   yt_kikaku: {
     name: '大型きかく', kana: 'おおがたきかく', kind: 'skill', job: 'youtuber', mp: 6, target: 'self',
@@ -471,13 +471,13 @@ export const JOB4_ABILITIES = {
   },
   st_dokkiri: {
     name: 'ドッキリ', kana: 'どっきり', kind: 'skill', job: 'streamer', mp: 4, target: 'enemy',
-    effect: { type: 'atbSet', sub: 55, chance: 0.6, msg: '{t}はびっくりして動けない！', failMsg: '{t}はドッキリを見ぬいた！' },
+    effect: { type: 'atbSet', sub: 55, chance: 0.6, msg: '{t}はびっくりして動けない！', failMsg: '{t}はドッキリを見抜いた！' },
     desc: 'ドッキリをしかけて、敵1体をびっくりさせ、動きを止める（ボスには効きにくい）。', cast: '{a}はドッキリをしかけた！', anim: 'laugh',
   },
   st_daienjou: {
     name: '大炎上', kana: 'だいえんじょう', kind: 'skill', job: 'streamer', mp: 12, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'fire', base: [82, 100], thr: 60 }, { type: 'hurt', target: 'allies', base: [8, 14], msg: '{t}もやけどした…' }] },
-    desc: 'ネット中が大さわぎ。敵全体を大きな炎で焼く。仲間全員も少しやけどする（HPは1よりへらない）。', cast: '{a}の配信が大炎上！', anim: 'flame_up',
+    desc: 'ネット中が大騒ぎ。敵全体を大きな炎で焼く。仲間全員も少しやけどする（HPは1よりへらない）。', cast: '{a}の配信が大炎上！', anim: 'flame_up',
   },
   st_kinen: {
     name: '100万人記念', kana: 'ひゃくまんにんきねん', kind: 'skill', job: 'streamer', mp: 12, target: 'allies', role: 'heal',
@@ -509,7 +509,7 @@ export const JOB4_ABILITIES = {
   ga_save: {
     name: 'セーブポイント', kana: 'せーぶぽいんと', kind: 'skill', job: 'gamer', mp: 5, target: 'allies', role: 'heal',
     effect: { type: 'heal', base: [18, 24], thr: 20 },
-    desc: 'セーブポイントでひと休み。仲間全員のHPを少し回復する。', cast: '{a}はセーブポイントを見つけた！', anim: 'heal1',
+    desc: 'セーブポイントで一休み。仲間全員のHPを少し回復する。', cast: '{a}はセーブポイントを見つけた！', anim: 'heal1',
   },
   ga_bug: {
     name: 'バグ技', kana: 'ばぐわざ', kind: 'skill', job: 'gamer', mp: 4, target: 'self',
@@ -524,16 +524,16 @@ export const JOB4_ABILITIES = {
   ga_controller: {
     name: 'コントローラーなげ', kana: 'こんとろーらーなげ', kind: 'skill', job: 'gamer', mp: 5, target: 'enemies',
     effect: { type: 'phys', mult: 0.8 },
-    desc: 'コードをふり回してコントローラーを投げ、敵全体にぶつける。', cast: '{a}のコントローラーなげ！', anim: 'tackle',
+    desc: 'コードを振り回してコントローラーを投げ、敵全体にぶつける。', cast: '{a}のコントローラーなげ！', anim: 'tackle',
   },
   ga_tetsuya: {
-    name: 'てつ夜ゲーム', kana: 'てつやげーむ', kind: 'skill', job: 'gamer', mp: 0, target: 'self', role: 'sup',
+    name: '徹夜ゲーム', kana: 'てつやげーむ', kind: 'skill', job: 'gamer', mp: 0, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'charge', mult: 2.0, hpCost: 0.08 }, { type: 'buff', stat: 'agi', mult: 1.2, dur: 30 }] },
-    desc: 'てつ夜で集中力が高まる。自分のHPが少しへるが、次の攻撃の威力が2倍になり、素早さも上がる。', cast: '{a}はてつ夜で、目がギラギラしている…', anim: 'charge',
+    desc: '徹夜で集中力が高まる。自分のHPが少しへるが、次の攻撃の威力が2倍になり、素早さも上がる。', cast: '{a}は徹夜で、目がギラギラしている…', anim: 'charge',
   },
   ga_hame: {
     name: 'ハメ技', kana: 'はめわざ', kind: 'skill', job: 'gamer', mp: 6, target: 'enemy',
-    effect: { type: 'atbSet', sub: 55, chance: 0.6, msg: '{t}は、はめられて動けない！', failMsg: '{t}は、ぬけ出した！' },
+    effect: { type: 'atbSet', sub: 55, chance: 0.6, msg: '{t}は、はめられて動けない！', failMsg: '{t}は、抜け出した！' },
     desc: 'ハメ技で、敵1体を動けなくする（ボスには効きにくい）。', cast: '{a}のハメ技！', anim: 'glitch',
   },
   ga_combo: {
@@ -631,7 +631,7 @@ export const JOB4_ABILITIES = {
   // 中二病「設定ノート」
   cu_n_mahou: {
     name: 'やみの魔力の設定', kana: 'やみのまりょくのせってい', kind: 'skill', job: 'chuuni', mp: 0, target: 'self', hidden: true,
-    effect: { type: 'buff', stat: 'mag', mult: 1.4, dur: 35 }, desc: '', cast: '「やみの魔力が、目ざめる」…本当に魔力が上がった！', anim: 'dark1',
+    effect: { type: 'buff', stat: 'mag', mult: 1.4, dur: 35 }, desc: '', cast: '「やみの魔力が、目覚める」…本当に魔力が上がった！', anim: 'dark1',
   },
   cu_n_tate: {
     name: '見えないたての設定', kana: 'みえないたてのせってい', kind: 'skill', job: 'chuuni', mp: 0, target: 'self', hidden: true,
@@ -665,7 +665,7 @@ export const JOB4_ABILITIES = {
   },
   st_k_jiko: {
     name: '放送事故', kana: 'ほうそうじこ', kind: 'skill', job: 'streamer', mp: 0, target: 'self', hidden: true,
-    effect: { type: 'nothing' }, desc: '', cast: '…放送事故が起きた。画面がまっ白になっている。', anim: 'none',
+    effect: { type: 'nothing' }, desc: '', cast: '…放送事故が起きた。画面が真っ白になっている。', anim: 'none',
   },
   // ゲーマー「バグ技」
   ga_b_big: {

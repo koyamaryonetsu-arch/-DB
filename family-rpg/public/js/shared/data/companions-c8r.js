@@ -25,7 +25,7 @@ export const FRIENDS_C8R = {
     growth: { hp: 1.05, mp: 0.55, str: 1.25, def: 1.15, agi: 1.05, mag: 0.6, heal: 0.45 },
     learn: [[1, 'm_bite'], [4, 'm8n_ks_bite'], [9, 'sukara'], [14, 'm8n_ks_sand'], [20, 'm8n_ks_rewind']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '時のすなをまとったスカラベのかげ。仲間になると、時のすなを丸めて、小さな玉を作るのが大すき。',
+    note: '時のすなをまとったスカラベのかげ。仲間になると、時のすなを丸めて、小さな玉を作るのが大好き。',
   },
   // せいれい D（1/15）
   toki_moth: {

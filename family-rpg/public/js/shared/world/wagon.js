@@ -127,7 +127,7 @@ export function fromWagon(world, s, key, swapKey) {
     c.partyKeys.push(key);
   } else {
     const pi = swapKey ? c.partyKeys.indexOf(swapKey) : -1;
-    if (pi < 0) return fail('パーティーがいっぱいです。だれと入れかわるか選ぼう', { full: true });
+    if (pi < 0) return fail('パーティーがいっぱいです。だれと入れ替わるか選ぼう', { full: true });
     c.partyKeys[pi] = key;
     c.wagonKeys[wi] = swapKey;
     swapped = swapKey;
@@ -156,7 +156,7 @@ export function arrangeWagon(world, s, msg) {
   if (!hasWagon(c)) return fail('馬車を持っていない');
   const p = partyOf(world, s);
   if (p && p.leader !== s.id) return fail('パーティーの馬車はリーダーのものです');
-  if (!wagonHere(s.map)) return fail('馬車は入り口で待っている。\n（洞窟や塔の中では乗りかえられない）');
+  if (!wagonHere(s.map)) return fail('馬車は入り口で待っている。\n（洞窟や塔の中では乗り換えられない）');
   const before = JSON.stringify([c.selfPos || 0, c.partyKeys, c.wagonKeys]);
   dropMissingFam(world, c);
   const gone = (k) => isFam(k) && !memberName(world, c, k);
@@ -177,7 +177,7 @@ export function arrangeWagon(world, s, msg) {
   if (JSON.stringify([c.selfPos, c.partyKeys, c.wagonKeys]) === before) return { ok: true, same: true, text: 'ならびはそのままにした。' };
   // パーティーの 仲間は ならびの じゅんに 入りなおす（syncParty）
   afterRosterChange(world, s);
-  return { ok: true, text: '総入れかえをした！' };
+  return { ok: true, text: '総入れ替えをした！' };
 }
 
 const stowText = (list) => (list?.length ? `\n（装備していた${list.slice(0, 3).join('・')}${list.length > 3 ? 'など' : ''}はふくろにしまった）` : '');
@@ -225,7 +225,7 @@ export function wagonMenuAction(world, s, msg) {
   if (msg.op === 'arrange') return arrangeWagon(world, s, msg);
   const p = partyOf(world, s);
   if (p && p.leader !== s.id) return fail('パーティーの馬車はリーダーのものです');
-  if (!wagonHere(s.map)) return fail('馬車は入り口で待っている。\n（洞窟や塔の中では乗りかえられない）');
+  if (!wagonHere(s.map)) return fail('馬車は入り口で待っている。\n（洞窟や塔の中では乗り換えられない）');
   const key = String(msg.key || '');
   const other = msg.with ? String(msg.with) : null;
   if (msg.op === 'in') {
@@ -337,7 +337,7 @@ export function wagonBattleSwap(world, s, ctx, msg) {
   if (!hasWagon(c)) return no('馬車がない');
   if (!p || p.leader !== s.id) return no('馬車はリーダーだけが使える');
   if (!wagonHere(ctx.map)) return no('馬車は入り口で待っている！');
-  if (b.over || b.pendingEnd) return no('今は入れかえられない');
+  if (b.over || b.pendingEnd) return no('今は入れ替えられない');
   // 第53回: 1人で 戦う けいこ（リオン。encounters の solo）は 入れかえない
   if (ctx.opts?.solo) return no('これは1人で戦うけいこだ');
   const actor = b.get(msg.actor);
@@ -346,12 +346,12 @@ export function wagonBattleSwap(world, s, ctx, msg) {
   const cmd = msg.cmd || {};
   if (cmd.all !== undefined) return swapAll(world, s, ctx, actor, cmd.all, no);
   const out = b.get(String(cmd.out || ''));
-  if (!out || out.side !== 'ally' || out.fled) return no('その人は入れかえられない');
+  if (!out || out.side !== 'ally' || out.fled) return no('その人は入れ替えられない');
   const who = ctx.actorMap[out.id];
   const outSelf = who?.type === 'human' && who.sid === s.id;
   const outKey = ownKeyOf(ctx, c, out);
   if (!outSelf && !outKey) return no('その人は馬車に乗れない');
-  if (dualBusy(out, actor)) return no('合体技の前なので入れかえられない');
+  if (dualBusy(out, actor)) return no('合体技の前なので入れ替えられない');
   const activeChars = new Set(b.allies.map((a) => ctx.actorMap[a.id]?.char).filter(Boolean));
   const inKey = String(cmd.key || '');
   let init, map;
@@ -387,7 +387,7 @@ export function wagonBattleSwap(world, s, ctx, msg) {
     if (inKey === 'self') ctx.wagonStandIn = null;
   }
   const lines = [
-    out.alive ? `${out.name}は馬車にもどった。` : `${out.name}は馬車に運びこまれた。`,
+    out.alive ? `${out.name}は馬車にもどった。` : `${out.name}は馬車に運び込まれた。`,
     `${nc.name}が馬車から飛び出した！`,
   ];
   b.lock = Math.max(b.lock, b.pace(500, 380, lines.length, 900));
@@ -404,7 +404,7 @@ function swapAll(world, s, ctx, actor, all, no) {
   const c = s.char;
   const p = world.parties.get(ctx.partyId);
   const meIn = b.allies.some((a) => ctx.actorMap[a.id]?.type === 'human' && ctx.actorMap[a.id].sid === s.id);
-  if (!meIn) return no('自分が馬車にいる時は、ひとりずつ入れかえよう');
+  if (!meIn) return no('自分が馬車にいる時は、ひとりずつ入れ替えよう');
   if (!Array.isArray(all)) return no('ならべかたがおかしいみたい');
   const want = all.map(String);
   const seats = b.allies.filter((a) => ownKeyOf(ctx, c, a)).sort((x, y) => (x.slot ?? 0) - (y.slot ?? 0));
@@ -415,9 +415,9 @@ function swapAll(world, s, ctx, actor, all, no) {
   for (const k of want) if (!seatKeys.includes(k) && !wagon.has(k)) return no('その仲間は選べない');
   const ins = want.filter((k) => !seatKeys.includes(k));
   const outs = seats.filter((a) => !want.includes(ctx.actorMap[a.id].key));
-  if (!ins.length) return no('だれも入れかわらない');
+  if (!ins.length) return no('だれも入れ替わらない');
   for (const k of ins) if (wagon.get(k).char.hp <= 0) return no(`${wagon.get(k).char.name}は死んでいる…`);
-  if (outs.some((o) => dualBusy(o, actor))) return no('合体技の前なので入れかえられない');
+  if (outs.some((o) => dualBusy(o, actor))) return no('合体技の前なので入れ替えられない');
   useTurn(b, actor);
   const pairs = [], joined = [];
   ins.forEach((k, i) => {
@@ -448,7 +448,7 @@ function swapAll(world, s, ctx, actor, all, no) {
     joined.push(nc);
   });
   if (!joined.length) return no('できません');
-  const lines = outs.map((o) => (o.alive ? `${o.name}は馬車にもどった。` : `${o.name}は馬車に運びこまれた。`));
+  const lines = outs.map((o) => (o.alive ? `${o.name}は馬車にもどった。` : `${o.name}は馬車に運び込まれた。`));
   lines.push(`${joined.map((x) => x.name).join('と')}が馬車から飛び出した！`);
   b.lock = Math.max(b.lock, b.pace(500, 380, lines.length, 900));
   const upd = [...new Set([...outs, actor])].map(pub);

@@ -87,7 +87,7 @@ export const HIRA_ABILITIES = {
   hk_sandan: {
     name: '三段づき', kana: 'さんだんづき', kind: 'skill', job: 'monk', mp: 4, target: 'enemy', weapon: 'fist', hirameki: true,
     effect: { type: 'phys', mult: 0.7, hits: 3, critBonus: 0.1 },
-    desc: 'せいけんづきを3回続けて打ちこむ。会心が出やすい。',
+    desc: 'せいけんづきを3回続けて打ち込む。会心が出やすい。',
     cast: '{a}の三段づき！', anim: 'punch_multi',
   },
   hk_senpuukyaku: {
@@ -139,7 +139,7 @@ export const HIRA_ABILITIES = {
   hk_daibakushou: {
     name: '大ばくしょう', kana: 'だいばくしょう', kind: 'skill', job: 'jester', mp: 6, target: 'enemies', hirameki: true,
     effect: { type: 'atbSet', value: 0, msg: '{t}は笑いが止まらない！' },
-    desc: 'とっておきのギャグで、敵全体を大わらいさせる。敵全体の行動がおくれる。',
+    desc: 'とっておきのギャグで、敵全体を大笑いさせる。敵全体の行動がおくれる。',
     cast: '{a}の、とっておきのギャグ！', anim: 'laugh',
   },
   hk_darts_master: {
@@ -169,10 +169,10 @@ export const HIRA_ABILITIES = {
     cast: '{a}のラブリービーム！', anim: 'hearts',
   },
   hk_fan_cheer: {
-    name: 'ファンの大声えん', kana: 'ふぁんのだいせいえん', kind: 'skill', job: 'idol', mp: 7, target: 'allies', field: true, hirameki: true,
+    name: 'ファンの大声援', kana: 'ふぁんのだいせいえん', kind: 'skill', job: 'idol', mp: 7, target: 'allies', field: true, hirameki: true,
     effect: { type: 'heal', base: [22, 30], thr: 18 },
-    desc: 'ファンの声えんがとどいた！仲間全員のHPを回復する。',
-    cast: 'どこからか、ファンの大声えんが聞こえてきた！', anim: 'heal_dance',
+    desc: 'ファンの声援がとどいた！仲間全員のHPを回復する。',
+    cast: 'どこからか、ファンの大声援が聞こえてきた！', anim: 'heal_dance',
   },
   // ───────────── 鉄道員 ─────────────
   hk_yoshi: {

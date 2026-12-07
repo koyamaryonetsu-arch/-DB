@@ -361,7 +361,7 @@ async function restTalk(run) {
   const f = sdFloorOf(run.init.map);
   if (!isRestFloor(f)) return;
   await run.runSteps([
-    ['say', FAIRY, `ここは地下${f}階の休み所。\n魔物は来ないから、ひと休みしていってね。`],
+    ['say', FAIRY, `ここは地下${f}階の休み所。\n魔物は来ないから、一休みしていってね。`],
     ['choice', 'どうする？', ['先へ進む', 'この階を記録して地上へもどる', 'やめる'], [
       [['call', downEvent]],
       [['choice', `地上へもどると、今回のちょうせんはおしまい。\n地下${f}階を記録しておくと、次は入口の案内人に話して、この階から始められるよ。\nもどる？`, ['もどる', 'やめる'], [[['call', exitEvent]], []]]],
@@ -423,7 +423,7 @@ async function innTalk(run) {
     ]);
   };
   await run.runSteps([
-    ['choice', `${SD_INN_KEEPER}「ようこそ。\nひと休み${price}ゴールドで、HPとMPがすっかり回復するよ。休んでいくかい？」`, ['休む', 'やめる'], [
+    ['choice', `${SD_INN_KEEPER}「ようこそ。\n一休み${price}ゴールドで、HPとMPがすっかり回復するよ。休んでいくかい？」`, ['休む', 'やめる'], [
       [['call', stay]],
       [['say', SD_INN_KEEPER, '気をつけて行くんだよ。']],
     ]],
@@ -497,7 +497,7 @@ const boxOpen = (kind) => async (run) => {
 };
 // 休けい中の 魔物（戦いに ならない）
 async function teaTalk(run) {
-  await run.runSteps([['say', '休けい中の魔物', SD_TEA_LINES[spotNo(run.init) % SD_TEA_LINES.length]]]);
+  await run.runSteps([['say', '休憩中の魔物', SD_TEA_LINES[spotNo(run.init) % SD_TEA_LINES.length]]]);
 }
 // まよいの職人（その 階の テーマの ひとこと）
 async function craftTalk(run) {

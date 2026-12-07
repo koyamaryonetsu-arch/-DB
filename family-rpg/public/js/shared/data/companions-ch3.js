@@ -47,7 +47,7 @@ export const FRIENDS_CH3 = {
     rate: 1 / 20, names: ['アイスン', 'カチコチ', 'ブロック', 'ヒョウザン'],
     growth: { hp: 1.4, mp: 0.4, str: 1.25, def: 1.5, agi: 0.5, mag: 0.5, heal: 0.6 },
     learn: [[1, 'm_ice_punch'], [5, 'm_harden'], [10, 'kabau'], [15, 'm_frost_breath'], [21, 'm_stomp']],
-    note: '氷のゴーレム。とてもかたくて力もち。',
+    note: '氷のゴーレム。とてもかたくて力持ち。',
   },
   kiba_walrus: {
     rate: 1 / 16, names: ['セイウッチ', 'キバオ', 'ドスコイ', 'ワルラ'],

@@ -20,7 +20,7 @@ function subLine(c, id) {
   const f = forgeLabel(id);
   parts.push(f ? `きたえ ${f}` : 'きたえていない');
   const fx = fxShort(fxListOf(c, id));
-  if (fx) parts.push(`れん金 ${fx}`);
+  if (fx) parts.push(`錬金 ${fx}`);
   const w = r88Short(id);
   if (w) parts.push(`作品の力 ${w}`);
   const st = setLine(id, c);
@@ -73,5 +73,5 @@ export function equipCompareHtml(c, slot, cur, cand, view = 'all') {
 }
 
 function legend() {
-  return '<div class="eqc-legend">今＝きたえ・★・れん金をふくむ強さ　もと＝きたえる前の強さ</div>';
+  return '<div class="eqc-legend">今＝きたえ・★・錬金をふくむ強さ　もと＝きたえる前の強さ</div>';
 }

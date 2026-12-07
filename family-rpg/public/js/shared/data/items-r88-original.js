@@ -15,19 +15,19 @@ const O = { work: 'original' };
 
 const GEAR = {
   // ───── 中二病 ─────
-  r88_or_gantai: { ...acc('mei'), ...O, name: 'じゃ気眼のがんたい', bonus: { mag: 14 }, use: { ability: 'r88u_or_jakigan' }, desc: 'ふう印された目をかくしている（と自分で言っている）黒いがんたい。攻撃魔力が上がる。使うと、がんたいをずらして敵1体をにらみ、混乱させることがある。' },
-  r88_or_houtai: { ...acc('fu3'), ...O, name: 'ふう印されし右手のほうたい', bonus: { str: 10 }, desc: '右手にぐるぐるまいた、白いほうたい。「この手の力を、ふう印しているのだ…」。力が上がる。' },
-  r88_or_maken: { ...weapon('sword', 'mei'), ...O, name: 'しっ黒の魔剣', fx: [{ k: 'el_dark', v: 6 }], look: 'great', desc: '自分で「しっ黒の魔剣」とよんでいる、まっ黒な剣。ふつうの攻撃が闇の力になる。' },
-  r88_or_kasa: { ...weapon('staff', 'fu3'), ...O, name: '黒いかさ', fx: [{ k: 'el_dark', v: 4 }], look: 'cane', desc: '晴れの日もさしている、まっ黒なかさ。「光は、わが身をこがすのだ」。ふつうの攻撃が闇の力になる。' },
+  r88_or_gantai: { ...acc('mei'), ...O, name: '邪気眼のがんたい', bonus: { mag: 14 }, use: { ability: 'r88u_or_jakigan' }, desc: '封印された目をかくしている（と自分で言っている）黒いがんたい。攻撃魔力が上がる。使うと、がんたいをずらして敵1体をにらみ、混乱させることがある。' },
+  r88_or_houtai: { ...acc('fu3'), ...O, name: '封印されし右手のほうたい', bonus: { str: 10 }, desc: '右手にぐるぐるまいた、白いほうたい。「この手の力を、封印しているのだ…」。力が上がる。' },
+  r88_or_maken: { ...weapon('sword', 'mei'), ...O, name: '漆黒の魔剣', fx: [{ k: 'el_dark', v: 6 }], look: 'great', desc: '自分で「漆黒の魔剣」とよんでいる、真っ黒な剣。ふつうの攻撃が闇の力になる。' },
+  r88_or_kasa: { ...weapon('staff', 'fu3'), ...O, name: '黒いかさ', fx: [{ k: 'el_dark', v: 4 }], look: 'cane', desc: '晴れの日もさしている、真っ黒なかさ。「光は、わが身をこがすのだ」。ふつうの攻撃が闇の力になる。' },
   r88_or_note: { ...acc('fu3'), ...O, name: '黒い設定ノート', bonus: { mp: 30 }, desc: '自分で考えた、ひみつの設定がびっしり書かれたノート。最大MPが上がる。' },
-  r88_or_mantle: { ...armor('robe', 'mei'), ...O, name: '名のりの黒いマント', fx: [{ k: 'evade', v: 6 }], desc: '「我が名は…！」と名のる時に、ばさっとひるがえす黒いマント。敵の攻撃をかわしやすくなる。' },
+  r88_or_mantle: { ...armor('robe', 'mei'), ...O, name: '名乗りの黒いマント', fx: [{ k: 'evade', v: 6 }], desc: '「我が名は…！」と名乗る時に、ばさっとひるがえす黒いマント。敵の攻撃をかわしやすくなる。' },
   // ───── ダ天使 ─────
   r88_or_hane: { ...acc('mei'), ...O, name: '黒い羽根のかざり', fx: [{ k: 'res_dark', v: 6 }], desc: '天から落ちた時に、ぬけた（と言っている）黒い羽根のかざり。闇に強い。' },
   r88_or_tsubasa: { ...armor('robe', 'mei'), ...O, name: 'ダ天使の黒いつばさ', fx: [{ k: 'evade', v: 6 }], desc: 'せなかにつける、大きな黒いつばさ。ローブとして着る。敵の攻撃をかわしやすくなる。' },
   r88_or_wa: { ...acc('fu3'), ...O, name: 'われた天使の輪', bonus: { mag: 10 }, desc: '天使だったころの、頭の上の光の輪。少しわれている。攻撃魔力が上がる。' },
   r88_or_pendant: { ...acc('fu3'), ...O, name: '天使のほほえみのペンダント', fx: [{ k: 'regen', v: 4 }], desc: 'まだ心にのこる、天使のやさしさがこもったペンダント。行動するたびにHPが少し回復する。' },
   r88_or_ochita: { ...weapon('staff', 'mei'), ...O, name: '落ちた光のつえ', fx: [{ k: 'el_dark', v: 6 }], look: 'wing', desc: '天からいっしょに落ちてきた、黒い光をやどすつえ。ふつうの攻撃が闇の力になる。' },
-  r88_or_keiyaku: { ...acc('mei'), ...O, name: '禁断のけい約書', bonus: { mag: 32, hp: -60 }, desc: 'やみとの約束が書かれた、古い紙。攻撃魔力が大きく上がる。かわりに、最大HPが下がる。' },
+  r88_or_keiyaku: { ...acc('mei'), ...O, name: '禁断の契約書', bonus: { mag: 32, hp: -60 }, desc: 'やみとの約束が書かれた、古い紙。攻撃魔力が大きく上がる。かわりに、最大HPが下がる。' },
   // ───── 光と闇の剣神 ─────
   r88_or_white: { ...weapon('sword', 'den'), ...O, set: 'kouan_ken', name: '夜明けの白い剣', fx: [{ k: 'el_light', v: 8 }], look: 'holy', desc: '右手に持つ、夜明けの光をやどした白い剣。ふつうの攻撃が光の力になる。たそがれの黒い剣と2本持つと……？' },
   r88_or_black: { ...weapon('sword', 'den'), ...O, set: 'kouan_ken', name: 'たそがれの黒い剣', fx: [{ k: 'drain', v: 8 }], look: 'broad', desc: '左手に持つ、たそがれのやみをやどした黒い剣。敵の力をすいとって、HPが回復する。夜明けの白い剣と2本持つと……？' },

@@ -21,7 +21,7 @@ export const HIRA_R66A_ABILITIES = {
   hi_gg_hangeki: sk('guard_god', {
     name: '神のたての大はんげき', kana: 'かみのたてのだいはんげき', mp: 20, target: 'enemy',
     effect: { type: 'phys', mult: 3.6, atkFrom: 'def', element: 'light' },
-    desc: '受けとめた力を、たてで大きくはね返す。敵1体にとても大きなダメージ。守備力が高いほど強い。', cast: '{a}は、たてで力をはね返した！', anim: 'r66a_shield',
+    desc: '受け止めた力を、たてで大きく跳ね返す。敵1体にとても大きなダメージ。守備力が高いほど強い。', cast: '{a}は、たてで力を跳ね返した！', anim: 'r66a_shield',
   }),
   // 光と闇の剣神: 光の 一太刀・光と 闇の うず
   hi_ks_hitotachi: sk('kenshin', {

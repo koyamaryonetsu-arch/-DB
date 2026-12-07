@@ -13,7 +13,7 @@ const DIRS = ['down', 'left', 'up', 'right'];
 const PARTS = [
   { key: 'style', label: 'かみがた', ask: 'どのかみがたにしますか？', list: HAIR_STYLES, by: STYLE_BY_ID },
   { key: 'hcol', label: 'かみの色', ask: 'どの色にしますか？', list: HAIR_COLORS, by: HCOL_BY_ID },
-  { key: 'face', label: '目もと', ask: 'どんな目もとにしますか？', list: FACES, by: FACE_BY_ID },
+  { key: 'face', label: '目元', ask: 'どんな目元にしますか？', list: FACES, by: FACE_BY_ID },
   { key: 'tone', label: 'はだの色', ask: 'はだの色は、どうしますか？', list: SKIN_TONES, by: TONE_BY_ID },
 ];
 const nameOf = (part, id) => part.by.get(id)?.name || '';

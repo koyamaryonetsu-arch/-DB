@@ -18,7 +18,7 @@ export const R88_ABILITIES = {
   r88u_kinben: {
     name: '禁べん・百れん打', kana: 'きんべんひゃくれんだ', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 0.5, hits: 4 },
-    desc: '禁べんで、遠くの敵まで何回も打ちすえる。敵全体に4回攻撃。', cast: '{a}の禁べんが、うなりを上げた！', anim: 'r83a_whip',
+    desc: '禁べんで、遠くの敵まで何回も打ち据える。敵全体に4回攻撃。', cast: '{a}の禁べんが、うなりを上げた！', anim: 'r83a_whip',
   },
   r88u_taikyoku: {
     name: '太極図の光', kana: 'たいきょくずのひかり', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'sup',
@@ -28,7 +28,7 @@ export const R88_ABILITIES = {
   r88u_kinko: {
     name: '金こうせん・七色の竜', kana: 'きんこうせんなないろのりゅう', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 0.5, hits: 7, random: true },
-    desc: '金こうせんから七色の竜をよび出して、敵に7回かみつかせる。', cast: '{a}の金こうせんから、七色の竜がとび出した！', anim: 'r83a_fire',
+    desc: '金こうせんから七色の竜を呼び出して、敵に7回かみつかせる。', cast: '{a}の金こうせんから、七色の竜が飛び出した！', anim: 'r83a_fire',
   },
   r88u_keisei: {
     name: 'けい世元じょうのまどわし', kana: 'けいせいげんじょうのまどわし', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'sup',
@@ -88,9 +88,9 @@ export const R88_ABILITIES = {
     desc: 'しるしをつけた敵1体に、光の大きなはんこを落とす。', cast: '{a}は番天印を空になげた！', anim: 'holy',
   },
   r88u_inyo: {
-    name: 'いん陽鏡・光のあみ', kana: 'いんようきょうひかりのあみ', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'dmg',
+    name: '陰陽鏡・光のあみ', kana: 'いんようきょうひかりのあみ', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'light', base: [120, 140], thr: 75 },
-    desc: 'いくつものかがみで光を集めて、同じ種類の敵みんなをうつ。', cast: '{a}のいん陽鏡が、光をはねかえした！', anim: 'mirror_glow',
+    desc: 'いくつものかがみで光を集めて、同じ種類の敵みんなをうつ。', cast: '{a}の陰陽鏡が、光をはねかえした！', anim: 'mirror_glow',
   },
   r88u_kinto: {
     name: '混元金と・すいこみ', kana: 'こんげんきんとすいこみ', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
@@ -115,12 +115,12 @@ export const R88_ABILITIES = {
   r88u_jin_tenzetsu: {
     name: '天絶じん', kana: 'てんぜつじん', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 1.5 },
-    desc: '天絶じんを開いて、いん石をふらせて敵全体をうつ。', cast: '{a}がお札をかかげると、空からいん石がふってきた！', anim: 'meteor',
+    desc: '天絶じんを開いて、隕石をふらせて敵全体をうつ。', cast: '{a}がお札をかかげると、空から隕石がふってきた！', anim: 'meteor',
   },
   r88u_jin_kosa: {
     name: '紅砂じん', kana: 'こうさじん', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'buff', stat: 'eva', add: 0.4, dur: 30 },
-    desc: '紅砂じんを開いて、砂の中を一しゅんで動き、敵の攻撃をかわしやすくなる。', cast: '{a}のまわりに、赤い砂がまい上がった！', anim: 'buff',
+    desc: '紅砂じんを開いて、砂の中を一瞬で動き、敵の攻撃をかわしやすくなる。', cast: '{a}のまわりに、赤い砂が舞い上がった！', anim: 'buff',
   },
   r88u_jin_kinko: {
     name: '金光じん', kana: 'きんこうじん', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'sup',
@@ -141,7 +141,7 @@ export const R88_ABILITIES = {
   r88u_kage: {
     name: '影の鏡・かげうち', kana: 'かげのかがみかげうち', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'dark', base: [180, 210], thr: 80 },
-    desc: '影の鏡に敵をうつして、その敵の「かげ」におそわせる。', cast: '{a}の影の鏡から、{t}のかげがとび出した！', anim: 'dark1',
+    desc: '影の鏡に敵をうつして、その敵の「かげ」におそわせる。', cast: '{a}の影の鏡から、{t}のかげが飛び出した！', anim: 'dark1',
   },
   r88u_juho: {
     name: '呪法球・雷雲', kana: 'じゅほうきゅうらいうん', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
@@ -177,12 +177,12 @@ export const R88_ABILITIES = {
   r88u_eikai: {
     name: '影界玉・かげわたり', kana: 'えいかいぎょくかげわたり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'escape' },
-    desc: 'かげを通って、みんなで戦いからにげ出す（にげられない戦いはだめ）。', cast: '{a}の影界玉が、あやしく光った…！', anim: 'none',
+    desc: 'かげを通って、みんなで戦いから逃げ出す（にげられない戦いはだめ）。', cast: '{a}の影界玉が、あやしく光った…！', anim: 'none',
   },
   r88u_shikigami: {
     name: '式がみ・かみしばり', kana: 'しきがみかみしばり', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
     effect: { type: 'status', status: 'paralyze', chance: 0.7, turns: [1, 2] },
-    desc: 'かみの毛をのばして、敵1体をしばってマヒさせる。', cast: '{a}のかみの毛が、するするとのびた！', anim: 'debuff',
+    desc: '髪の毛をのばして、敵1体をしばってマヒさせる。', cast: '{a}の髪の毛が、するするとのびた！', anim: 'debuff',
   },
   r88u_raijin: {
     name: '雷神・いかずち', kana: 'らいじんいかずち', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
@@ -197,7 +197,7 @@ export const R88_ABILITIES = {
   r88u_taishaku: {
     name: 'たいしゃくかい天・重力', kana: 'たいしゃくかいてんじゅうりょく', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'sup',
     effect: { type: 'atbSet', sub: 35, chance: 0.6, msg: '{t}は重くなって、動きがおそくなった！', failMsg: '{t}には重力がきかなかった！' },
-    desc: '重力で敵全体を重くして、動きをおそくする。', cast: '{a}がほこをつき立てると、ずしりと重くなった！', anim: 'debuff',
+    desc: '重力で敵全体を重くして、動きをおそくする。', cast: '{a}がほこを突き立てると、ずしりと重くなった！', anim: 'debuff',
   },
   r88u_gedoku: {
     name: '解毒丸をのむ', kana: 'げどくがんをのむ', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
@@ -205,12 +205,12 @@ export const R88_ABILITIES = {
     desc: '解毒丸をのんで、自分の毒を治す。', cast: '{a}は解毒丸をのみこんだ！', anim: 'heal1',
   },
   r88u_fukyo: {
-    name: '不きょう和音・しょうげきは', kana: 'ふきょうわおんしょうげきは', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
+    name: '不協和音・しょうげきは', kana: 'ふきょうわおんしょうげきは', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 1.5 },
     desc: 'ためた音をしょうげきはにして、敵全体をうつ。', cast: '{a}のむね当てから、ものすごい音がひびいた！', anim: 'blast2',
   },
   r88u_kotodama: {
-    name: '言だま・かつもく', kana: 'ことだまかつもく', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'sup',
+    name: '言霊・かつもく', kana: 'ことだまかつもく', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'sup',
     effect: { type: 'status', status: 'sleep', chance: 0.5, turns: [1, 3] },
     desc: '「かつもく！」の合図で敵全体にまぼろしを見せて、ねむらせる。', cast: '{a}は「かつもく！」とさけんだ！', anim: 'sleep',
   },
@@ -232,17 +232,17 @@ export const R88_ABILITIES = {
   r88u_sekkon: {
     name: '石こん・岩なだれ', kana: 'せっこんいわなだれ', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 1.6 },
-    desc: '岩をあやつって、同じ種類の敵みんなに岩をぶつける。', cast: '{a}が石こんで地面をたたくと、岩がうき上がった！', anim: 'quake',
+    desc: '岩をあやつって、同じ種類の敵みんなに岩をぶつける。', cast: '{a}が石こんで地面をたたくと、岩が浮き上がった！', anim: 'quake',
   },
   r88u_kokai: {
     name: '光界玉・光の無', kana: 'こうかいぎょくひかりのむ', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'light', base: [160, 190], thr: 85 },
-    desc: 'まぶしい光で敵全体をつつみこむ。', cast: '{a}の光界玉が、まっ白にかがやいた！', anim: 'holy',
+    desc: 'まぶしい光で敵全体をつつみこむ。', cast: '{a}の光界玉が、真っ白にかがやいた！', anim: 'holy',
   },
   r88u_shiko: {
     name: '神りょ思考・心あやつり', kana: 'しんりょしこうこころあやつり', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
     effect: { type: 'status', status: 'confuse', chance: 0.7, turns: [1, 3] },
-    desc: '敵1体の心に入って、混乱させる。', cast: '{a}は{t}の心の中に入りこんだ…！', anim: 'debuff',
+    desc: '敵1体の心に入って、混乱させる。', cast: '{a}は{t}の心の中に入り込んだ…！', anim: 'debuff',
   },
   r88u_rinne: {
     name: '輪ね・年をとらせる', kana: 'りんねとしをとらせる', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
@@ -253,7 +253,7 @@ export const R88_ABILITIES = {
   r88u_iy_aka: {
     name: '赤い刀・けっかいやぶり', kana: 'あかいかたなけっかいやぶり', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'sup',
     effect: { type: 'dispel' },
-    desc: '赤くそまった鉄さいがで、敵全体の強くなっていた力を消す。', cast: '{a}の鉄さいがが、まっ赤にそまった！', anim: 'r82a_red',
+    desc: '赤くそまった鉄さいがで、敵全体の強くなっていた力を消す。', cast: '{a}の鉄さいがが、真っ赤にそまった！', anim: 'r82a_red',
   },
   r88u_iy_meido: {
     name: '黒い鉄さいが・三日月の道', kana: 'くろいてっさいがみかづきのみち', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'dmg',
@@ -266,9 +266,9 @@ export const R88_ABILITIES = {
     desc: 'たおれた仲間1人を、HPを半分にして生き返らせる。', cast: '{a}がてんせいがをふると、やさしい光があふれた！', anim: 'revive',
   },
   r88u_iy_kazaana: {
-    name: '風あな・すいこみ', kana: 'かざあなすいこみ', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'sup',
-    effect: { type: 'banish', chance: 0.6, msg: '{t}は風あなにすいこまれた！', failMsg: '{t}はすいこまれずにふみこらえた！' },
-    desc: 'つけた人のHPを少し使って、風あなで敵みんなをすいこむ（大きな敵にはきかない）。', cast: '{a}が数じゅをほどくと、手のひらに大きな風がうずをまいた！', anim: 'wind2',
+    name: '風穴・すいこみ', kana: 'かざあなすいこみ', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'sup',
+    effect: { type: 'banish', chance: 0.6, msg: '{t}は風穴にすいこまれた！', failMsg: '{t}はすいこまれずにふみこらえた！' },
+    desc: 'つけた人のHPを少し使って、風穴で敵みんなをすいこむ（大きな敵にはきかない）。', cast: '{a}が数じゅをほどくと、手のひらに大きな風がうずをまいた！', anim: 'wind2',
   },
   r88u_iy_ningyo: {
     name: '石の人形・おもし', kana: 'いしのにんぎょうおもし', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
@@ -278,13 +278,13 @@ export const R88_ABILITIES = {
   r88u_iy_ryuraisen: {
     name: 'ばん竜・竜雷せん', kana: 'ばんりゅうりゅうらいせん', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'bolt', base: [100, 115], thr: 75 },
-    desc: '雷を空にはなって、敵全体に落とす。', cast: '{a}がばん竜を空につき上げた！', anim: 'bolt2',
+    desc: '雷を空にはなって、敵全体に落とす。', cast: '{a}がばん竜を空に突き上げた！', anim: 'bolt2',
   },
   // ── G7班: ゆう☆遊☆白書 ──
   r88u_yh_mejirushi: {
-    name: '目じるしール・ぺたり', kana: 'めじるしーるぺたり', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
+    name: '目印ール・ぺたり', kana: 'めじるしーるぺたり', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
     effect: { type: 'debuff', stat: 'agi', mult: 0.7, dur: 40, chance: 0.9 },
-    desc: '敵1体に目じるしのシールをはって、素早さを下げる。', cast: '{a}は{t}に、ぺたりとシールをはった！', anim: 'debuff',
+    desc: '敵1体に目印のシールをはって、素早さを下げる。', cast: '{a}は{t}に、ぺたりとシールをはった！', anim: 'debuff',
   },
   r88u_yh_jigento: {
     name: '次元刀・空間切り', kana: 'じげんとうくうかんぎり', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
@@ -329,7 +329,7 @@ Object.assign(R88_ABILITIES, {
   r88u_kaisui: {
     name: '開水つぼ・お湯', kana: 'かいすいつぼおゆ', kind: 'skill', mp: 0, target: 'allies', hidden: true, role: 'sup',
     effect: { type: 'dispel' },
-    desc: 'わかしたお湯をかけて、仲間みんなの弱くなっていた力を元にもどす。', cast: '{a}の開水つぼから、ほかほかのお湯がわき出した！', anim: 'heal2',
+    desc: 'わかしたお湯をかけて、仲間みんなの弱くなっていた力を元にもどす。', cast: '{a}の開水つぼから、ほかほかのお湯が湧き出した！', anim: 'heal2',
   },
   r88u_senpatsu: {
     name: 'わすれのつぼおし', kana: 'わすれのつぼおし', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
@@ -347,9 +347,9 @@ Object.assign(R88_ABILITIES, {
     desc: 'ブローチをさかさにして、敵1体の心をさかさにし、混乱させる。', cast: '{a}は反転宝じゅを、くるりとさかさにした！', anim: 'debuff',
   },
   r88u_kaen: {
-    name: '火炎じょう・竜の炎', kana: 'かえんじょうりゅうのほのお', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
+    name: '火炎上・竜の炎', kana: 'かえんじょうりゅうのほのお', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'fire', base: [105, 120], thr: 75 },
-    desc: 'つえで地面をつくと、竜が大きな炎をはいて、敵全体をつつむ。', cast: '{a}が火炎じょうで地面をつくと、竜が目をさました！', anim: 'r88_kaen',
+    desc: 'つえで地面をつくと、竜が大きな炎をはいて、敵全体をつつむ。', cast: '{a}が火炎上で地面をつくと、竜が目をさました！', anim: 'r88_kaen',
   },
   r88u_houyou: {
     name: '熱愛ほうよう香・合言葉', kana: 'ねつあいほうようこうあいことば', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
@@ -357,14 +357,14 @@ Object.assign(R88_ABILITIES, {
     desc: 'お香をかがせて合言葉を言い、敵1体の動きを少しの間止める。', cast: '{a}はお香をかがせて、合言葉をとなえた！', anim: 'sleep',
   },
   r88u_horegusuri: {
-    name: 'ほれ薬・一しゅん玉', kana: 'ほれぐすりいっしゅんだま', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
+    name: 'ほれ薬・一瞬玉', kana: 'ほれぐすりいっしゅんだま', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
     effect: { type: 'atbSet', sub: 60, chance: 0.8, msg: '{t}はぽーっとなって、動きが止まった！', failMsg: '{t}は、首をぶんぶんとふった！' },
-    desc: 'うで輪の一しゅん玉で、敵1体の動きを少しの間止める。', cast: '{a}は、うで輪の一しゅん玉をかざした！', anim: 'sleep',
+    desc: '腕輪の一瞬玉で、敵1体の動きを少しの間止める。', cast: '{a}は、腕輪の一瞬玉をかざした！', anim: 'sleep',
   },
   r88u_nanban: {
     name: 'なんばんミラー・時わたり', kana: 'なんばんみらーときわたり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'escape' },
-    desc: 'かがみの力で、みんなで戦いからにげ出す（にげられない戦いはだめ）。', cast: '{a}のなんばんミラーが、ぴかっと光った…！', anim: 'none',
+    desc: 'かがみの力で、みんなで戦いから逃げ出す（にげられない戦いはだめ）。', cast: '{a}のなんばんミラーが、ぴかっと光った…！', anim: 'none',
   },
   r88u_happo: {
     name: '八宝大か輪・大花火', kana: 'はっぽうだいかりんおおはなび', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
@@ -373,14 +373,14 @@ Object.assign(R88_ABILITIES, {
   },
   // ── 地獄先生ぬ〜べ〜 ──
   r88u_onite: {
-    name: 'おにの手・本気の一げき', kana: 'おにのてほんきのいちげき', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
+    name: 'おにの手・本気の一撃', kana: 'おにのてほんきのいちげき', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 3.4 },
-    desc: '黒い手ぶくろを外して、おにの手で敵1体を思いきり打つ。形のないものにもとどく。', cast: '{a}は手ぶくろを外した！「生徒には、手出しさせん！」', anim: 'r88_onite',
+    desc: '黒い手袋を外して、おにの手で敵1体を思い切り打つ。形のないものにもとどく。', cast: '{a}は手袋を外した！「生徒には、手出しさせん！」', anim: 'r88_onite',
   },
   r88u_suisho: {
-    name: 'れい水しょう・正体あばき', kana: 'れいすいしょうしょうたいあばき', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
+    name: '霊水晶・正体あばき', kana: 'れいすいしょうしょうたいあばき', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
     effect: { type: 'debuff', stat: 'def', mult: 0.6, dur: 40, chance: 0.9 },
-    desc: '水しょうの玉を投げつけて、敵1体の正体をあばき、守備力を大きく下げる。', cast: '{a}は、れい水しょうを{t}に投げつけた！', anim: 'debuff',
+    desc: '水晶の玉を投げつけて、敵1体の正体をあばき、守備力を大きく下げる。', cast: '{a}は、霊水晶を{t}に投げつけた！', anim: 'debuff',
   },
   r88u_okiwa: {
     name: '御おに輪・おにの刀', kana: 'ぎょきりんおにのかたな', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'dmg',
@@ -405,32 +405,32 @@ Object.assign(R88_ABILITIES, {
   r88u_nr_kuchiyose: {
     name: '口寄せ・大ガマ', kana: 'くちよせおおがま', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 1.7 },
-    desc: '大きなガマをよび出して、敵全体をおしつぶす。', cast: '{a}がまき物に手をつくと、けむりの中から大きなガマがあらわれた！', anim: 'quake',
+    desc: '大きなガマを呼び出して、敵全体をおしつぶす。', cast: '{a}が巻物に手をつくと、けむりの中から大きなガマがあらわれた！', anim: 'quake',
   },
   r88u_nr_basho: {
     name: 'うちわの五つの力', kana: 'うちわのいつつのちから', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'random', options: ['r88u_nr_basho_fire', 'r88u_nr_basho_bolt', 'r88u_nr_basho_wind'] },
-    desc: '大きなうちわをあおいで、炎・雷・風のどれかを、敵全体にふき出す。', cast: '{a}は、ばしょうせんを大きくふりかぶった！', anim: 'none',
+    desc: '大きなうちわをあおいで、炎・雷・風のどれかを、敵全体に吹き出す。', cast: '{a}は、ばしょうせんを大きくふりかぶった！', anim: 'none',
   },
   r88u_nr_basho_fire: {
     name: '炎のうちわ', kana: 'ほのおのうちわ', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'fire', base: [150, 175], thr: 80 },
-    desc: 'ばしょうせんから炎をふき出して、敵全体をつつむ。', cast: 'ばしょうせんから、大きな炎がふき出した！', anim: 'r88_basho',
+    desc: 'ばしょうせんから炎を吹き出して、敵全体をつつむ。', cast: 'ばしょうせんから、大きな炎が吹き出した！', anim: 'r88_basho',
   },
   r88u_nr_basho_bolt: {
     name: '雷のうちわ', kana: 'かみなりのうちわ', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'bolt', base: [150, 175], thr: 80 },
-    desc: 'ばしょうせんから雷をふき出して、敵全体をうつ。', cast: 'ばしょうせんから、雷がほとばしった！', anim: 'r88_basho',
+    desc: 'ばしょうせんから雷を吹き出して、敵全体をうつ。', cast: 'ばしょうせんから、雷がほとばしった！', anim: 'r88_basho',
   },
   r88u_nr_basho_wind: {
     name: '風のうちわ', kana: 'かぜのうちわ', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'wind', base: [150, 175], thr: 80 },
-    desc: 'ばしょうせんから大風をふき出して、敵全体をふきとばす。', cast: 'ばしょうせんから、大風がふきあれた！', anim: 'r88_basho',
+    desc: 'ばしょうせんから大風を吹き出して、敵全体をふきとばす。', cast: 'ばしょうせんから、大風がふきあれた！', anim: 'r88_basho',
   },
   r88u_nr_benihyoutan: {
     name: '紅ひょうたん・すいこみ', kana: 'べにひょうたんすいこみ', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
     effect: { type: 'status', status: 'paralyze', chance: 0.85, turns: [2, 2] },
-    desc: '口ぐせを言わせてすいこみ、敵1体を2回の間動けなくする（大きな敵にはききにくい）。', cast: '{a}は、紅ひょうたんのふたを開けた！', anim: 'whirlpool',
+    desc: '口癖を言わせてすいこみ、敵1体を2回の間動けなくする（大きな敵にはききにくい）。', cast: '{a}は、紅ひょうたんのふたを開けた！', anim: 'whirlpool',
   },
   r88u_nr_kohaku: {
     name: 'こはくのじょうへい・よびかけ', kana: 'こはくのじょうへいよびかけ', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
@@ -449,9 +449,9 @@ Object.assign(R88_ABILITIES, {
     desc: '火薬玉をまいて、二本の刀でたたき、同じ種類の敵みんなを音とばくはつでつつむ。', cast: '{a}は、火薬玉をまいて二本の刀をふりぬいた！', anim: 'blast2',
   },
   r88u_km_kakuto: {
-    name: '赤い日輪刀・炎の一げき', kana: 'あかいにちりんとうほのおのいちげき', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
+    name: '赤い日輪刀・炎の一撃', kana: 'あかいにちりんとうほのおのいちげき', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 3.4, element: 'fire' },
-    desc: '刀をまっ赤にそめて、敵1体に炎の一げき。', cast: '{a}の日輪刀が、まっ赤にそまった！', anim: 'r88_kakuto',
+    desc: '刀を真っ赤にそめて、敵1体に炎の一撃。', cast: '{a}の日輪刀が、真っ赤にそまった！', anim: 'r88_kakuto',
   },
 });
 
@@ -463,7 +463,7 @@ Object.assign(R88_ABILITIES, {
   r88u_db_mafuba: {
     name: '魔ふうば', kana: 'まふうば', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
     effect: { type: 'status', status: 'paralyze', chance: 0.85, turns: [2, 2] },
-    desc: 'うずまく風で敵1体をつつみ、電子ジャーにふうじこめて、少しの間動けなくする（大きな敵にはききにくい）。', cast: '{a}は両手をつき出した！「魔ふうば！」', anim: 'wind2',
+    desc: 'うずまく風で敵1体をつつみ、電子ジャーにふうじこめて、少しの間動けなくする（大きな敵にはききにくい）。', cast: '{a}は両手を突き出した！「魔ふうば！」', anim: 'wind2',
   },
   r88u_db_senzu: {
     name: 'せん豆を食べる', kana: 'せんずをたべる', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'heal',
@@ -471,7 +471,7 @@ Object.assign(R88_ABILITIES, {
     desc: 'せん豆を1つぶ食べて、自分のHPを全部回復する。', cast: '{a}は、せん豆を1つぶ、ぽりぽり食べた！', anim: 'heal1',
   },
   r88u_db_stop: {
-    name: 'きん急停止スイッチ', kana: 'きんきゅうていしすいっち', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
+    name: '緊急停止スイッチ', kana: 'きんきゅうていしすいっち', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
     effect: { type: 'status', status: 'paralyze', chance: 0.75, turns: [1, 2] },
     desc: 'コントローラーのボタンをおして、敵1体をマヒさせる（大きな敵にはききにくい）。', cast: '{a}は、コントローラーのボタンをおした！', anim: 'debuff',
   },
@@ -489,7 +489,7 @@ Object.assign(R88_ABILITIES, {
   r88u_op_reject: {
     name: 'はいげき', kana: 'はいげき', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 3.4 },
-    desc: 'ためた力を10倍にして、敵1体に大きな一げき。使った人のHPも少しへる。', cast: '{a}は、はいげき貝を{t}におしあてた！', anim: 'blast2',
+    desc: 'ためた力を10倍にして、敵1体に大きな一撃。使った人のHPも少しへる。', cast: '{a}は、はいげき貝を{t}におしあてた！', anim: 'blast2',
   },
   r88u_op_murakumo: {
     name: 'むら雲切・大地ゆらし', kana: 'むらくもぎりだいちゆらし', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
@@ -510,7 +510,7 @@ Object.assign(R88_ABILITIES, {
   r88u_op_thunderbolt: {
     name: 'サンダーボルト＝テンポ', kana: 'さんだーぼるとてんぽ', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'bolt', base: [120, 140], thr: 75 },
-    desc: '天候棒で作った雷雲から、同じ種類の敵みんなに雷を落とす。', cast: '{a}の天候棒から、小さな雷雲がわき上がった！', anim: 'bolt2',
+    desc: '天候棒で作った雷雲から、同じ種類の敵みんなに雷を落とす。', cast: '{a}の天候棒から、小さな雷雲が湧き上がった！', anim: 'bolt2',
   },
   r88u_op_raiun: {
     name: 'ブラックボール・雷雲ロッド', kana: 'ぶらっくぼーるらいうんろっど', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
@@ -520,7 +520,7 @@ Object.assign(R88_ABILITIES, {
   r88u_op_zeus: {
     name: '雷げき・ゼウス', kana: 'らいげきぜうす', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'bolt', base: [160, 190], thr: 85 },
-    desc: 'しゃべる雷雲ゼウスをよび出して、敵全体に大きな雷を落とす。', cast: '{a}「ゼウス！」天候棒の雷雲が、大きくふくれ上がった！', anim: 'r88_zeus',
+    desc: 'しゃべる雷雲ゼウスを呼び出して、敵全体に大きな雷を落とす。', cast: '{a}「ゼウス！」天候棒の雷雲が、大きくふくれ上がった！', anim: 'r88_zeus',
   },
   // 天候の 職業が 持つ 時（晴れ・雨）
   r88u_op_mirage: {
@@ -539,9 +539,9 @@ Object.assign(R88_ABILITIES, {
 Object.assign(R88_ABILITIES, {
   // ── るろうに剣心 ──
   r88u_ks_guren: {
-    name: '紅れんかいな', kana: 'ぐれんかいな', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
+    name: '紅蓮かいな', kana: 'ぐれんかいな', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 3.4, element: 'fire' },
-    desc: '無限じんの火花を手にまとって、敵1体に大きな炎の一げき。', cast: '{a}の無限じんから、火花がばちばちととびちった！', anim: 'r88_guren',
+    desc: '無限じんの火花を手にまとって、敵1体に大きな炎の一撃。', cast: '{a}の無限じんから、火花がばちばちととびちった！', anim: 'r88_guren',
   },
   // ── 名探ていコナン（博士の 発明）──
   r88u_cn_voice: {
@@ -552,13 +552,13 @@ Object.assign(R88_ABILITIES, {
   r88u_cn_masui: {
     name: 'ますいばり・1発', kana: 'ますいばりいっぱつ', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
     effect: { type: 'status', status: 'sleep', chance: 0.9, turns: [2, 3] },
-    desc: 'うで時計のふたを開けて、ねむくなるはりを1発。敵1体をぐっすりねむらせる（大きな敵にはききにくい）。', cast: '{a}は、うで時計のふたをぱかっと開けた！', anim: 'r88_masui',
+    desc: '腕時計のふたを開けて、ねむくなるはりを1発。敵1体をぐっすりねむらせる（大きな敵にはききにくい）。', cast: '{a}は、腕時計のふたをぱかっと開けた！', anim: 'r88_masui',
   },
   // ── まじっく快と（キッドの 道具）──
   r88u_kt_glider: {
     name: 'ハンググライダー・夜空へ', kana: 'はんぐぐらいだーよぞらへ', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'escape' },
-    desc: 'マントを白いつばさにかえて、みんなで夜空へにげ出す（にげられない戦いはだめ）。', cast: '{a}のマントが、ばさっと白いつばさになった！', anim: 'none',
+    desc: 'マントを白いつばさにかえて、みんなで夜空へ逃げ出す（にげられない戦いはだめ）。', cast: '{a}のマントが、ばさっと白いつばさになった！', anim: 'none',
   },
   r88u_kt_spray: {
     name: 'さいみんスプレー・ひとふき', kana: 'さいみんすぷれーひとふき', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'sup',
@@ -566,9 +566,9 @@ Object.assign(R88_ABILITIES, {
     desc: 'スプレーをしゅっとひとふき。同じ種類の敵みんなをねむらせる。', cast: '{a}は、さいみんスプレーをしゅっとふきつけた！', anim: 'sleep',
   },
   r88u_kt_dummy: {
-    name: 'ダミー人形・入れかわり', kana: 'だみーにんぎょういれかわり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
+    name: 'ダミー人形・入れ替わり', kana: 'だみーにんぎょういれかわり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'buff', stat: 'eva', add: 0.45, dur: 30 },
-    desc: 'いつの間にか、自分そっくりの人形と入れかわる。少しの間、敵の攻撃をかわしやすくなる。', cast: '{a}が、ぽんっとけむりにつつまれた！…そこにいたのは、人形だ！', anim: 'buff',
+    desc: 'いつの間にか、自分そっくりの人形と入れ替わる。少しの間、敵の攻撃をかわしやすくなる。', cast: '{a}が、ぽんっとけむりにつつまれた！…そこにいたのは、人形だ！', anim: 'buff',
   },
 });
 
@@ -604,7 +604,7 @@ Object.assign(R88_ABILITIES, {
   r88u_dr_hoop: {
     name: 'すりぬけ', kana: 'すりぬけ', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'buff', stat: 'eva', add: 0.35, dur: 30 },
-    desc: '通りぬけフープを体にかけて、少しの間、敵の攻撃をすりぬけやすくなる。', cast: '{a}は、通りぬけフープをくぐった！', anim: 'buff',
+    desc: '通り抜けフープを体にかけて、少しの間、敵の攻撃をすりぬけやすくなる。', cast: '{a}は、通り抜けフープをくぐった！', anim: 'buff',
   },
   r88u_dr_koe: {
     name: '声のかたまり', kana: 'こえのかたまり', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'dmg',
@@ -634,7 +634,7 @@ Object.assign(R88_ABILITIES, {
   r88u_dr_door: {
     name: 'どこでもにげる', kana: 'どこでもにげる', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'escape' },
-    desc: 'どこでもドアを開けて、みんなでにげ出す（にげられない戦いはだめ）。', cast: '{a}は、どこでもドアを開けた！', anim: 'buff',
+    desc: 'どこでもドアを開けて、みんなで逃げ出す（にげられない戦いはだめ）。', cast: '{a}は、どこでもドアを開けた！', anim: 'buff',
   },
   r88u_dr_moshimo_sun: {
     name: 'もしも晴れだったら', kana: 'もしもはれだったら', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
@@ -664,7 +664,7 @@ Object.assign(R88_ABILITIES, {
   r88u_dr_houdai: {
     name: '発射！', kana: 'はっしゃ', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'blast', base: [200, 235], thr: 80 },
-    desc: '指さして「発射」と言うと、ほう台から玉がとび出し、敵1体にかならず当たる。', cast: '{a}は、{t}を指さした！「発射！」', anim: 'blast2',
+    desc: '指さして「発射」と言うと、砲台から玉が飛び出し、敵1体にかならず当たる。', cast: '{a}は、{t}を指さした！「発射！」', anim: 'blast2',
   },
   // ── セーラームーン ──
   r88u_sm_moonheal: {
@@ -680,7 +680,7 @@ Object.assign(R88_ABILITIES, {
   r88u_sm_silence: {
     name: 'サイレンス・ウォール', kana: 'さいれんすうぉーる', kind: 'skill', mp: 0, target: 'allies', hidden: true, role: 'sup',
     effect: { type: 'buff', stat: 'def', mult: 1.4, dur: 40 },
-    desc: 'グレイブを地面につき立てて、仲間全員を守るかべを作る。仲間全員の守備力が上がる。', cast: '{a}は、サイレンス・グレイブを地面につき立てた！', anim: 'buff',
+    desc: 'グレイブを地面に突き立てて、仲間全員を守るかべを作る。仲間全員の守備力が上がる。', cast: '{a}は、サイレンス・グレイブを地面に突き立てた！', anim: 'buff',
   },
 });
 
@@ -691,17 +691,17 @@ Object.assign(R88_ABILITIES, {
   r88u_hg_snap: {
     name: '指パッチンの大きな炎', kana: 'ゆびぱっちんのおおきなほのお', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'fire', base: [160, 190], thr: 85 },
-    desc: '発火布の手ぶくろで指を鳴らし、火花から大きな炎を作って、敵全体をつつむ。雨の日は、しめって火が出ない。', cast: '{a}は、指をパチンと鳴らした！', anim: 'r88_snap',
+    desc: '発火布の手袋で指を鳴らし、火花から大きな炎を作って、敵全体をつつむ。雨の日は、しめって火が出ない。', cast: '{a}は、指をパチンと鳴らした！', anim: 'r88_snap',
   },
   r88u_hg_bunkai: {
-    name: '右うでの分解', kana: 'みぎうでのぶんかい', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
+    name: '右腕の分解', kana: 'みぎうでのぶんかい', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 3.2 },
-    desc: '右うでで敵1体にふれて、分解の力で大きくうつ。', cast: '{a}は、右うでを{t}につき出した！', anim: 'blast2',
+    desc: '右腕で敵1体にふれて、分解の力で大きくうつ。', cast: '{a}は、右腕を{t}に突き出した！', anim: 'blast2',
   },
   r88u_hg_toge: {
-    name: '岩のとげのれん成', kana: 'いわのとげのれんせい', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'dmg',
+    name: '岩のとげの錬成', kana: 'いわのとげのれんせい', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 1.8 },
-    desc: '手こうで地面をなぐってれん成し、岩のとげで同じ種類の敵みんなをつき上げる。', cast: '{a}は、手こうで地面を思いきりなぐった！', anim: 'r33_alchemy_spear',
+    desc: '手甲で地面をなぐって錬成し、岩のとげで同じ種類の敵みんなを突き上げる。', cast: '{a}は、手甲で地面を思い切りなぐった！', anim: 'r33_alchemy_spear',
   },
   // ── アナと雪の女王 ──
   r88u_fz_troll: {
@@ -712,12 +712,12 @@ Object.assign(R88_ABILITIES, {
   r88u_fz_scepter: {
     name: '王しゃくの氷', kana: 'おうしゃくのこおり', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'ice', base: [110, 130], thr: 60 },
-    desc: '手ぶくろを外して王しゃくを持ち、同じ種類の敵みんなを氷でつつむ。', cast: '{a}が王しゃくをにぎると、あたりがこおり始めた！', anim: 'ice2',
+    desc: '手袋を外して王しゃくを持ち、同じ種類の敵みんなを氷でつつむ。', cast: '{a}が王しゃくをにぎると、あたりがこおり始めた！', anim: 'ice2',
   },
   r88u_fz_dress: {
-    name: 'せいれいの雪の結しょう', kana: 'せいれいのゆきのけっしょう', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
+    name: 'せいれいの雪の結晶', kana: 'せいれいのゆきのけっしょう', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'ice', base: [160, 190], thr: 85 },
-    desc: '4つのせいれいの力を1つにして、大きな雪の結しょうで敵全体を氷でつつむ。', cast: '{a}のドレスが、白くかがやき始めた…！', anim: 'r88_elsa',
+    desc: '4つのせいれいの力を1つにして、大きな雪の結晶で敵全体を氷でつつむ。', cast: '{a}のドレスが、白くかがやき始めた…！', anim: 'r88_elsa',
   },
 });
 
@@ -750,7 +750,7 @@ Object.assign(R88_ABILITIES, {
   r88u_da_mirror: {
     name: 'シャハルの鏡の光', kana: 'しゃはるのかがみのひかり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'r88dq', kind: 'mirror' },
-    desc: 'シャハルの鏡をかまえる。次に受ける呪文1回を、となえた敵にはね返す。', cast: '{a}は、シャハルの鏡を前にかまえた！', anim: 'r88_mirror',
+    desc: 'シャハルの鏡をかまえる。次に受ける呪文1回を、となえた敵に跳ね返す。', cast: '{a}は、シャハルの鏡を前にかまえた！', anim: 'r88_mirror',
   },
   r88u_da_kigan: {
     name: 'ひとみのとじこめ', kana: 'ひとみのとじこめ', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'sup',
@@ -774,14 +774,14 @@ Object.assign(R88_ABILITIES, {
     desc: '雷神の剣をかかげて、ほのおの呪文で、同じ種類の敵みんなをやく。', cast: '{a}が雷神の剣をかかげると、ほのおのかべが走った！', anim: 'fire_wave',
   },
   r88u_dq_inazuma: {
-    name: 'いなずまのつるぎのばく発', kana: 'いなずまのつるぎのばくはつ', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
+    name: 'いなずまのつるぎの爆発', kana: 'いなずまのつるぎのばくはつ', kind: 'skill', mp: 0, target: 'enemies', hidden: true, role: 'dmg',
     effect: { type: 'magic', element: 'blast', base: [95, 115], thr: 55 },
-    desc: 'いなずまのつるぎを空にかかげて、ばく発の呪文で敵全体をつつむ。', cast: '{a}がいなずまのつるぎをかかげた！', anim: 'blast2',
+    desc: 'いなずまのつるぎを空にかかげて、爆発の呪文で敵全体をつつむ。', cast: '{a}がいなずまのつるぎをかかげた！', anim: 'blast2',
   },
   r88u_dq_mirror: {
     name: '天空のたての光', kana: 'てんくうのたてのひかり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'r88dq', kind: 'mirror' },
-    desc: '天空のたてをかまえる。次に受ける呪文1回を、となえた敵にはね返す。', cast: '{a}は、天空のたてを前にかまえた！', anim: 'r88_mirror',
+    desc: '天空のたてをかまえる。次に受ける呪文1回を、となえた敵に跳ね返す。', cast: '{a}は、天空のたてを前にかまえた！', anim: 'r88_mirror',
   },
   r88u_dq_inori: {
     name: 'いのりの指輪のいのり', kana: 'いのりのゆびわのいのり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'heal',
@@ -808,7 +808,7 @@ Object.assign(R88_ABILITIES, {
   r88u_hp_hatsword: {
     name: 'ぼうしからぬいた剣', kana: 'ぼうしからぬいたけん', kind: 'skill', mp: 0, target: 'enemy', hidden: true, role: 'dmg',
     effect: { type: 'phys', mult: 3.0, element: 'light' },
-    desc: '組分けぼうしの中から、光る銀の剣を引きぬいて、敵1体を切りつける。', cast: '{a}は、組分けぼうしの中に手を入れた…剣が出てきた！', anim: 'holy',
+    desc: '組分けぼうしの中から、光る銀の剣を引き抜いて、敵1体を切りつける。', cast: '{a}は、組分けぼうしの中に手を入れた…剣が出てきた！', anim: 'holy',
   },
   r88u_hp_time: {
     name: '時をもどす', kana: 'ときをもどす', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
@@ -875,7 +875,7 @@ Object.assign(R88_ABILITIES, {
   r88u_pk_pippi: {
     name: 'ピッピにんぎょうのおとり', kana: 'ぴっぴにんぎょうのおとり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'escape' },
-    desc: 'ピッピにんぎょうをぽいっと投げる。敵が気を取られているうちに、みんなでにげ出す（にげられない戦いはだめ）。', cast: '{a}は、ピッピにんぎょうをぽいっと投げた！', anim: 'none',
+    desc: 'ピッピにんぎょうをぽいっと投げる。敵が気を取られているうちに、みんなで逃げ出す（にげられない戦いはだめ）。', cast: '{a}は、ピッピにんぎょうをぽいっと投げた！', anim: 'none',
   },
 });
 
@@ -886,7 +886,7 @@ Object.assign(R88_ABILITIES, {
 //   空の神の雲の衣 … 空を 晴れに する（もしもボックスと 同じ 天気の 効果。日本晴れと ちがい、仲間の 強化は ない）
 Object.assign(R88_ABILITIES, {
   r88u_sf_hensou: {
-    name: 'マスクの早がわり', kana: 'ますくのはやがわり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup', r88Dodge: 1,
+    name: 'マスクの早変わり', kana: 'ますくのはやがわり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup', r88Dodge: 1,
     effect: { type: 'buff', stat: 'eva', add: 0.1, dur: 30 },
     desc: '変装のマスクで、あっというまにべつの人になる。次に受ける1回の攻撃を、かならずかわす。', cast: '{a}は、マスクをかぶって、べつの人になりすました！', anim: 'buff',
   },

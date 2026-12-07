@@ -274,7 +274,7 @@ function takeMedal(world, s, spotId) {
     for (const sid of p.members) if (sid !== s.id) world.send(world.sessions.get(sid), { t: 'toast', text: `${c.name}が小さなメダルを見つけた！` });
   }
   const lines = [];
-  if (first) lines.push('小さなメダルは、世界中にかくされている不思議なメダル。\nメダル王という王さまが集めているらしい。');
+  if (first) lines.push('小さなメダルは、世界中にかくされている不思議なメダル。\nメダル王という王様が集めているらしい。');
   lines.push(`持っている小さなメダル: ${medalsHeld(c)}枚${medalsGiven(c) ? `（メダル王にわたした数: ${medalsGiven(c)}枚）` : ''}`);
   return lines.map((l) => ['say', null, l]);
 }
@@ -300,7 +300,7 @@ export function medalSearchSteps(world, s, tx, ty) {
     [T.FOUNTAIN]: 'ふんすいの底で何かが光っている…\nなんと、小さなメダルを見つけた！',
     [T.BED]: 'ベッドの下を調べた。\nなんと、小さなメダルを見つけた！',
   }[tile];
-  const names = { [T.POT]: 'つぼ', [T.BARREL]: 'たる', [T.SHELF]: 'たな', [T.BOOKSHELF]: '本だな', [T.CRATE]: '箱' };
+  const names = { [T.POT]: 'つぼ', [T.BARREL]: 'たる', [T.SHELF]: 'たな', [T.BOOKSHELF]: '本棚', [T.CRATE]: '箱' };
   const text = found || `${c.name}は${names[tile] || 'それ'}を調べた。\nなんと、小さなメダルを見つけた！`;
   return [['sfx', 'key'], ['say', null, text], ...takeMedal(world, s, sp.id)];
 }

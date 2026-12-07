@@ -37,10 +37,10 @@ const K = C9C_K, SK = C9C_SHOP_K;
 
 // ───── ながれ星のくぼ地の 武具屋に 足す 品（ランク10・★1。星の音を 手に 入れた あと）─────
 const SHOP = {
-  c9cs_dagger: { ...W('dagger', 0, SK.lo), name: 'ながれ星の短剣', price: 36800, bonus: { agi: 8 }, desc: 'ながれ星の鉄をうすくきたえた短剣。素早さが少し上がる。' },
-  c9cs_boomerang: { ...W('boomerang', 0, SK.mid), name: 'ながれ星のブーメラン', price: 37600, desc: 'ながれ星の鉄の、よくもどってくるブーメラン。' },
-  c9cs_gi: { ...A('gi', 0, SK.mid), name: 'ながれ星の道着', price: 39400, bonus: { agi: 6 }, desc: 'ながれ星の糸でぬった、動きやすい道着。素早さが少し上がる。' },
-  c9cs_hat: { ...H(false, 0, SK.hi), name: 'ながれ星のぼうし', price: 34600, bonus: { mag: 8 }, desc: 'ながれ星の形のかざりがついた、ぼうし。魔力が少し上がる。' },
+  c9cs_dagger: { ...W('dagger', 0, SK.lo), name: '流れ星の短剣', price: 36800, bonus: { agi: 8 }, desc: '流れ星の鉄をうすくきたえた短剣。素早さが少し上がる。' },
+  c9cs_boomerang: { ...W('boomerang', 0, SK.mid), name: '流れ星のブーメラン', price: 37600, desc: '流れ星の鉄の、よくもどってくるブーメラン。' },
+  c9cs_gi: { ...A('gi', 0, SK.mid), name: '流れ星の道着', price: 39400, bonus: { agi: 6 }, desc: '流れ星の糸でぬった、動きやすい道着。素早さが少し上がる。' },
+  c9cs_hat: { ...H(false, 0, SK.hi), name: '流れ星のぼうし', price: 34600, bonus: { mag: 8 }, desc: '流れ星の形のかざりがついた、ぼうし。魔力が少し上がる。' },
 };
 
 const TK = { src: 'c9c' };
@@ -50,7 +50,7 @@ const TREASURE = {
   // さかさのピラミッド 2階（天じょうの 宝箱）
   c9ct_scarab_gi: { ...A('gi', 4, K.q3), ...TK, name: 'こがねスカラベの道着', bonus: { agi: 14, str: 10 }, resist: { dark: 0.85 }, desc: '金色の虫のはねのように、きらきら光る道着。素早さと力が上がる。闇に少し強い。' },
   // さかさのピラミッド 3階
-  c9ct_upside_helm: { ...H(true, 4, K.q6), ...TK, name: 'さかさ王のかぶと', bonus: { hp: 52, def: 10 }, resist: { wind: 0.85 }, desc: '天じょうにさかさにかざられていた、王さまのかぶと。HPと守りが上がる。風に少し強い。' },
+  c9ct_upside_helm: { ...H(true, 4, K.q6), ...TK, name: 'さかさ王のかぶと', bonus: { hp: 52, def: 10 }, resist: { wind: 0.85 }, desc: '天井にさかさにかざられていた、王様のかぶと。HPと守りが上がる。風に少し強い。' },
   // さかさのピラミッド 4階（さかさの 大広間）
   c9ct_star_robe: { ...A('robe', 4, K.q8), ...TK, name: 'さかさの星のローブ', bonus: { mag: 18, heal: 14 }, resist: { light: 0.8, dark: 0.85 }, desc: '夜空の星が、下から上へ流れるもようのローブ。魔力と回復の力が上がる。光に強く、闇に少し強い。' },
 };

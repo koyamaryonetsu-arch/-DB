@@ -63,7 +63,7 @@ export const CH3_ABILITIES = {
   },
   m_tusk: {
     name: 'キバでつく', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.5 }, cast: '{a}は長いキバをつき立てた！', anim: 'bite',
+    effect: { type: 'phys', mult: 1.5 }, cast: '{a}は長いキバを突き立てた！', anim: 'bite',
     desc: '長いキバでつきさす。',
   },
   // ── 鉱山 ──
@@ -95,7 +95,7 @@ export const CH3_ABILITIES = {
   },
   m_tail_whip: {
     name: 'しっぽをふる', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は長いしっぽをふり回した！', anim: 'hit_all',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は長いしっぽを振り回した！', anim: 'hit_all',
     desc: 'しっぽで敵みんなをなぎはらう。',
   },
   m_flame_breath: {
@@ -151,7 +151,7 @@ export const CH3_ABILITIES = {
   },
   m_snow_avalanche: {
     name: '大なだれ', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 1.15, element: 'ice', ignoreDef: 0.3 }, cast: '大なだれ！天井の雪と氷が、いっきにくずれ落ちてきた！', anim: 'quake',
+    effect: { type: 'phys', mult: 1.15, element: 'ice', ignoreDef: 0.3 }, cast: '大なだれ！天井の雪と氷が、いっきに崩れ落ちてきた！', anim: 'quake',
     desc: 'なだれをおこして敵みんなに大ダメージ。',
   },
   // ── マグマゴーレム ──
@@ -160,9 +160,9 @@ export const CH3_ABILITIES = {
     effect: { type: 'phys', mult: 1.6, element: 'fire' }, cast: '{a}はマグマのこぶしをたたきつけた！', anim: 'slash_heavy',
   },
   m_lava_burst: {
-    name: 'ようがんふん出', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [32, 42], thr: 99 }, cast: '{a}の体のひびから、ようがんがふき出した！', anim: 'fire_wave',
-    desc: 'ようがんをふき出して敵みんなを焼く。',
+    name: 'ようがん噴出', kind: 'monster', mp: 8, target: 'enemies',
+    effect: { type: 'magic', element: 'fire', base: [32, 42], thr: 99 }, cast: '{a}の体のひびから、ようがんが吹き出した！', anim: 'fire_wave',
+    desc: 'ようがんを吹き出して敵みんなを焼く。',
   },
   // ── 炎の騎士フレアード ──
   m_flame_sword: {
@@ -186,11 +186,11 @@ export const CH3_ABILITIES = {
   // ── 竜の番人 ──
   m_halberd_thrust: {
     name: 'ほこのひとつき', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.7 }, cast: '{a}は古いほこを、するどくつき出した！', anim: 'slash_fast',
+    effect: { type: 'phys', mult: 1.7 }, cast: '{a}は古いほこを、するどく突き出した！', anim: 'slash_fast',
   },
   m_halberd_sweep: {
     name: 'ほこのなぎはらい', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.85 }, cast: '{a}はほこを大きくふり回した！', anim: 'hit_all',
+    effect: { type: 'phys', mult: 0.85 }, cast: '{a}はほこを大きく振り回した！', anim: 'hit_all',
   },
   m_rune_beam: {
     name: '古代文字の光', kind: 'monster', mp: 6, target: 'enemy',
@@ -198,7 +198,7 @@ export const CH3_ABILITIES = {
   },
   m_guard_stance: {
     name: '守りのかまえ', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.4, dur: 30 }, cast: '{a}はほこを地面につき立て、どっしりとかまえた！', anim: 'guard',
+    effect: { type: 'buff', stat: 'def', mult: 1.4, dur: 30 }, cast: '{a}はほこを地面に突き立て、どっしりとかまえた！', anim: 'guard',
   },
   m_judgment_charge: {
     name: 'さばきの光をためる', kind: 'monster', target: 'self',
@@ -206,7 +206,7 @@ export const CH3_ABILITIES = {
   },
   m_judgment: {
     name: 'さばきの光', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'light', base: [56, 66], thr: 99 }, cast: '{a}のさばきの光！まっ白な光が、すべてをてらす！', anim: 'holy',
+    effect: { type: 'magic', element: 'light', base: [56, 66], thr: 99 }, cast: '{a}のさばきの光！真っ白な光が、すべてをてらす！', anim: 'holy',
     desc: 'さばきの光で敵みんなに大ダメージ。',
   },
   // ── 炎の魔女イグニア ──

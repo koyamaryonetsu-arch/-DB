@@ -19,10 +19,10 @@ export const MONSTERS_CH2 = {
     name: 'シェルナイト', lv: 13, hp: 74, str: 43, def: 48, agi: 11, exp: 42, gold: 30,
     race: 'beast', size: 'm', resist: { fire: 1.3, ice: 0.7 }, drops: { common: ['herb', 8], rare: ['shell_shield', 48] },
     actions: [{ w: 4, id: 'attack' }, { w: 2, id: 'm_pinch' }, { w: 1, id: 'm_shell_guard', cond: 'notRecent:m_shell_guard' }],
-    desc: '大きな貝がらをよろいにした、ヤドカリの騎士。とてもかたい。',
+    desc: '大きな貝殻をよろいにした、ヤドカリの騎士。とてもかたい。',
   },
   sea_serpent: {
-    name: '海へび', lv: 14, hp: 94, mp: 20, str: 47, def: 27, agi: 26, mag: 24, exp: 50, gold: 34,
+    name: '海蛇', lv: 14, hp: 94, mp: 20, str: 47, def: 27, agi: 26, mag: 24, exp: 50, gold: 34,
     race: 'dragon', size: 'l', resist: { ice: 0.6, bolt: 1.3 }, drops: { common: ['moonherb', 10], rare: ['seed_hp', 144] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_coil' }, { w: 1, id: 'm_tidal' }],
     desc: '波の間から顔を出す、長い長い海のへび。まきついて動けなくする。',
@@ -84,7 +84,7 @@ export const MONSTERS_CH2 = {
       { w: 1, id: 'm_whirl_charge', cond: 'notRecent:m_whirl_charge' },
     ],
     phases: [
-      { hpBelow: 0.5, msg: ['大王イカはすみを大量にはいた！', 'あたりがまっ暗になっていく…'], addActions: [{ w: 2, id: 'm_ink' }] },
+      { hpBelow: 0.5, msg: ['大王イカはすみを大量にはいた！', 'あたりが真っ暗になっていく…'], addActions: [{ w: 2, id: 'm_ink' }] },
       { hpBelow: 0.25, msg: ['大王イカはいかりくるっている！', '攻撃力が上がった！'], buff: { atk: 1.25 }, addActions: [{ w: 2, id: 'm_whirl_charge', cond: 'notRecent:m_whirl_charge' }] },
     ],
     desc: '海鳴りの洞窟の主。嵐の将軍にあやつられ、灯台の光の玉をうばった。',

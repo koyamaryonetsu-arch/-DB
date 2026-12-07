@@ -292,12 +292,12 @@ export function serviceAction(world, s, msg) {
           }
           // パーティー → 馬車 → 入れかわり（party.js の placeMember）
           r = recruitNpc(world, s, String(msg.key || ''), { swap: msg.swap ? String(msg.swap) : null, join: msg.join !== false });
-          if (r.ok) text = bye + (r.joined ? `${r.name}が仲間に加わった！${r.where === 'wagon' ? `\n${r.name}は馬車に乗りこんだ。` : ''}${r.benchedName ? `\n${r.benchedName}は酒場で待っている。` : ''}${stowText(r.stowed)}` : `${r.name}が仲間になった！\n（今は酒場で待っている）`);
+          if (r.ok) text = bye + (r.joined ? `${r.name}が仲間に加わった！${r.where === 'wagon' ? `\n${r.name}は馬車に乗り込んだ。` : ''}${r.benchedName ? `\n${r.benchedName}は酒場で待っている。` : ''}${stowText(r.stowed)}` : `${r.name}が仲間になった！\n（今は酒場で待っている）`);
           break;
         }
         case 'join':
           r = companionJoin(world, s, String(msg.key || ''), msg.swap ? String(msg.swap) : null);
-          if (r.ok) text = `${r.where === 'wagon' ? `${r.name}が仲間に加わって、馬車に乗りこんだ！` : `${r.name}がパーティーに加わった！`}${r.benchedName ? `\n${r.benchedName}は酒場で待っている。` : ''}${stowText(r.stowed)}`;
+          if (r.ok) text = `${r.where === 'wagon' ? `${r.name}が仲間に加わって、馬車に乗り込んだ！` : `${r.name}がパーティーに加わった！`}${r.benchedName ? `\n${r.benchedName}は酒場で待っている。` : ''}${stowText(r.stowed)}`;
           break;
         case 'wait':
           r = companionWait(world, s, String(msg.key || ''));
@@ -349,7 +349,7 @@ export function serviceAction(world, s, msg) {
         world.data.board.unshift({ from: c.name, text, time: Date.now() });
         world.data.board = world.data.board.slice(0, 40);
         world.broadcast({ t: 'board', posts: world.data.board });
-        return reply(true, 'けいじ板に書きこんだ！', { posts: world.data.board });
+        return reply(true, '掲示板に書き込んだ！', { posts: world.data.board });
       }
       return;
     }
@@ -497,7 +497,7 @@ export function menuAction(world, s, msg) {
         x.hp = Math.min(x.hp, st.maxHp);
         x.mp = Math.min(x.mp, st.maxMp);
       }
-      const text = mine && from.equip[slot] === mine ? `${who.name}と${from.name}の${SLOT_NAMES[slot]}を入れかえた！` : `${who.name}は${from.name}の${ITEMS[id].name}を装備した！`;
+      const text = mine && from.equip[slot] === mine ? `${who.name}と${from.name}の${SLOT_NAMES[slot]}を入れ替えた！` : `${who.name}は${from.name}の${ITEMS[id].name}を装備した！`;
       return reply(true, text + note);
     }
     // 見た目装備（強さは かわらない。えらべるのは 持っている 物だけ。shared/look-equip.js）

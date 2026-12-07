@@ -84,7 +84,7 @@ function regear(b, c, eff, ev, targets, powMult) {
   for (const t of targets) {
     if (!t.alive) continue;
     const g = b.rng.pick(REGEAR);
-    ev.lines.push(`${t.name}の${g.part}が、${g.name}に作りかえられた！`);
+    ev.lines.push(`${t.name}の${g.part}が、${g.name}に作り替えられた！`);
     b.applyBuff(c, t, { type: 'buff', stats: [g.stat], mult: eff.mult ?? 1.35 }, ev, powMult);
     (ev.regear = ev.regear || []).push({ id: t.id, stat: g.stat });
   }

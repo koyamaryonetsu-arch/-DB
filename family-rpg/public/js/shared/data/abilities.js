@@ -334,7 +334,7 @@ export const ABILITIES = {
   gira: {
     name: 'ギラ', kana: 'ぎら', kind: 'spell', job: 'mage', mp: 4, target: 'group',
     effect: { type: 'magic', element: 'fire', base: [12, 18], thr: 18 },
-    desc: '閃熱で同じ種類の敵を焼きはらう。',
+    desc: '閃熱で同じ種類の敵を焼き払う。',
     cast: '{a}はギラを唱えた！', anim: 'fire_wave', attackSpell: true,
   },
   rukani: {
@@ -460,7 +460,7 @@ export const ABILITIES = {
   kaen_senpu: {
     name: '火炎旋風', kana: 'かえんせんぷう', kind: 'combo', requires: ['gira', 'bagi'], mp: 7, target: 'enemies', spellLike: true,
     effect: { type: 'magic', element: 'fire', base: [24, 32], thr: 24 },
-    desc: 'ギラの炎をバギの風で巻き上げる。敵全体を焼きはらう。',
+    desc: 'ギラの炎をバギの風で巻き上げる。敵全体を焼き払う。',
     cast: '{a}はギラとバギを掛け合わせた！火炎旋風！', anim: 'fire_tornado',
   },
   nioudachi: {
@@ -603,9 +603,9 @@ export const ABILITIES = {
     desc: '体を固くして守備力を上げる。',
   },
   m_swing: {
-    name: '剣をふり回す', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3, acc: 0.85 }, cast: '{a}は剣をめちゃくちゃにふり回した！', anim: 'hit',
-    desc: '剣をふり回す。威力は高いが外れやすい。',
+    name: '剣を振り回す', kind: 'monster', mp: 3, target: 'enemy',
+    effect: { type: 'phys', mult: 1.3, acc: 0.85 }, cast: '{a}は剣をめちゃくちゃに振り回した！', anim: 'hit',
+    desc: '剣を振り回す。威力は高いが外れやすい。',
   },
   m_boulder: {
     name: '岩投げ', kind: 'monster', mp: 3, target: 'enemy',
@@ -614,8 +614,8 @@ export const ABILITIES = {
   },
   m_branch_whip: {
     name: '枝のむち', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は枝をむちのようにふり回した！', anim: 'hit_all',
-    desc: '枝をむちのようにふり回し、敵全体を打つ。',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は枝をむちのように振り回した！', anim: 'hit_all',
+    desc: '枝をむちのように振り回し、敵全体を打つ。',
   },
   m_pollen: {
     name: 'ねむりの花粉', kind: 'monster', mp: 5, target: 'enemies',
@@ -637,12 +637,12 @@ export const ABILITIES = {
   },
   m_stomp: {
     name: '地ならし', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'phys', mult: 0.65 }, cast: '{a}は地面をふみ鳴らした！大地がゆれる！', anim: 'quake',
-    desc: '地面をふみ鳴らして敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.65 }, cast: '{a}は地面を踏み鳴らした！大地がゆれる！', anim: 'quake',
+    desc: '地面を踏み鳴らして敵みんなにダメージ。',
   },
   m_inhale: {
-    name: '息を吸いこむ', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_avalanche' }, cast: '{a}は大きく息を吸いこんだ！', anim: 'charge',
+    name: '息を吸い込む', kind: 'monster', target: 'self',
+    effect: { type: 'telegraph', next: 'm_avalanche' }, cast: '{a}は大きく息を吸い込んだ！', anim: 'charge',
   },
   m_avalanche: {
     name: '岩なだれ', kind: 'monster', mp: 12, target: 'enemies',

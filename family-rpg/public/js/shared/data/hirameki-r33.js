@@ -38,7 +38,7 @@ export const HIRA_R33_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'magic', base: [50, 62], thr: 45 },
-        { type: 'atbSet', sub: 35, chance: 0.45, msg: '{t}は、空中にうかび上がった！', failMsg: '{t}は、地面にしがみついた！' },
+        { type: 'atbSet', sub: 35, chance: 0.45, msg: '{t}は、空中に浮かび上がった！', failMsg: '{t}は、地面にしがみついた！' },
       ],
     },
     desc: '「レヴィオサーじゃない、レヴィオーサ」正しい発音でとなえると、大きな物までうく。敵全体をうかせて落とし、うかんだまま動けなくする。', cast: '{a}「ウィンガーディアム・レヴィオーサ！」', anim: 'void',
@@ -70,7 +70,7 @@ export const HIRA_R33_ABILITIES = {
   hi_ryoute: sk('fullmetal', {
     name: '両手でパン！', kana: 'りょうてでぱん', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.0, ignoreDef: 0.25 },
-    desc: '両手を合わせるだけで、一しゅんでれん成。地面からつき出す大きなこぶしで、敵1体に大きなダメージ。守りの固い敵にも効く。', cast: '{a}は、両手をパン！と合わせた！', anim: 'rock_smash',
+    desc: '両手を合わせるだけで、一瞬で錬成。地面から突き出す大きなこぶしで、敵1体に大きなダメージ。守りの固い敵にも効く。', cast: '{a}は、両手をパン！と合わせた！', anim: 'rock_smash',
   }),
   // 美少女戦士: 水の 戦士の 大技
   hi_aqua: sk('sailor_soldier', {

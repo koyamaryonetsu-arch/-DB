@@ -21,7 +21,7 @@ export const R83B_ABILITIES = {
   et_kokuban: {
     name: '黒板けしアタック', kana: 'こくばんけしあたっく', kind: 'skill', job: 'elem_teacher', mp: 3, target: 'enemy',
     effect: { type: 'phys', mult: 1.7, status: { status: 'blind', chance: 0.15, turns: [2, 3], quiet: true } },
-    desc: 'チョークのこなでまっ白な黒板けしを、思いきり投げる。敵1体にダメージ。こなで目くらましになることもある。', cast: '{a}の、黒板けしアタック！', anim: 'r83b_eraser',
+    desc: 'チョークのこなで真っ白な黒板けしを、思い切り投げる。敵1体にダメージ。こなで目くらましになることもある。', cast: '{a}の、黒板けしアタック！', anim: 'r83b_eraser',
   },
   et_kabau: {
     name: '生徒をかばう', kana: 'せいとをかばう', kind: 'skill', job: 'elem_teacher', mp: 2, target: 'ally', role: 'sup',
@@ -53,7 +53,7 @@ export const R83B_ABILITIES = {
   nb_onite: {
     name: 'おにの手', kana: 'おにのて', kind: 'skill', job: 'nube', mp: 6, target: 'enemy',
     effect: { type: 'phys', mult: 2.3, vsRace: GHOST, oni: true },
-    desc: '左手の手ぶくろをとって、おにの手で強い一撃。敵1体にダメージ。ゆうれい・アンデッド・悪魔には、とても強い。', cast: '{a}「くらえ、おにの手！」', anim: 'r83b_oni',
+    desc: '左手の手袋をとって、おにの手で強い一撃。敵1体にダメージ。ゆうれい・アンデッド・悪魔には、とても強い。', cast: '{a}「くらえ、おにの手！」', anim: 'r83b_oni',
   },
   nb_kannon: {
     name: 'かんのんきょう', kana: 'かんのんきょう', kind: 'skill', job: 'nube', mp: 8, target: 'allies', role: 'sup',
@@ -63,17 +63,17 @@ export const R83B_ABILITIES = {
   nb_dasu: {
     name: 'おにの手を出す', kana: 'おにのてをだす', kind: 'skill', job: 'nube', mp: 3, target: 'self', role: 'sup',
     effect: { type: 'oniHand', max: 0.6 },
-    desc: 'おにの手のふういんをとく。自分の番が来るたびに、物理の攻撃のダメージが15%ずつ上がるが、HPが少しずつへる。もう一度使うと、ふういんしなおす。', cast: '{a}は、左手の手ぶくろをはずした…！', anim: 'charge',
+    desc: 'おにの手のふういんをとく。自分の番が来るたびに、物理の攻撃のダメージが15%ずつ上がるが、HPが少しずつへる。もう一度使うと、ふういんしなおす。', cast: '{a}は、左手の手袋をはずした…！', anim: 'charge',
   },
   nb_reisui: {
-    name: 'れい水しょう', kana: 'れいすいしょう', kind: 'skill', job: 'nube', mp: 6, target: 'enemy', role: 'sup',
+    name: '霊水晶', kana: 'れいすいしょう', kind: 'skill', job: 'nube', mp: 6, target: 'enemy', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'scan' }, { type: 'debuff', stat: 'def', mult: 0.75, dur: 40, chance: 0.9 }] },
-    desc: 'すきとおった水しょうの玉で、敵の正体を見る。敵1体の弱点がわかり、守備力が下がる。', cast: '{a}は、れい水しょうをのぞきこんだ…', anim: 'r83b_crystal',
+    desc: 'すきとおった水晶の玉で、敵の正体を見る。敵1体の弱点がわかり、守備力が下がる。', cast: '{a}は、霊水晶をのぞきこんだ…', anim: 'r83b_crystal',
   },
   nb_youki: {
-    name: 'よう気ふうじ', kana: 'ようきふうじ', kind: 'skill', job: 'nube', mp: 8, target: 'enemy', role: 'sup',
+    name: '妖気ふうじ', kana: 'ようきふうじ', kind: 'skill', job: 'nube', mp: 8, target: 'enemy', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'dispel' }, { type: 'status', status: 'silence', chance: 0.4, turns: [2, 3] }] },
-    desc: 'おふだで、敵のあやしい力をふうじる。敵1体の強くなる力を消し、ときどき呪文もふうじる。', cast: '{a}「よう気、ふうじ！」', anim: 'r83b_seal',
+    desc: 'おふだで、敵のあやしい力をふうじる。敵1体の強くなる力を消し、ときどき呪文もふうじる。', cast: '{a}「妖気、ふうじ！」', anim: 'r83b_seal',
   },
   nube_sig: {
     name: 'おにの手・強制じょうぶつ', kana: 'おにのてきょうせいじょうぶつ', kind: 'skill', job: 'nube', mp: 22, target: 'enemy',
@@ -90,7 +90,7 @@ export const R83B_ABILITIES = {
   js_fubuki: {
     name: '雪女のふぶき', kana: 'ゆきめのふぶき', kind: 'skill', job: 'jigoku_sensei', mp: 16, target: 'enemies',
     effect: { type: 'magic', element: 'ice', base: [100, 124], thr: 60 },
-    desc: '友だちの雪女が、手つだいにかけつけた。敵全体に氷のダメージ。', cast: '雪女「先生、手つだうわ！」', anim: 'r83b_fubuki',
+    desc: '友達の雪女が、手伝いにかけつけた。敵全体に氷のダメージ。', cast: '雪女「先生、手伝うわ！」', anim: 'r83b_fubuki',
   },
   js_koe: {
     name: '生徒たちの声', kana: 'せいとたちのこえ', kind: 'skill', job: 'jigoku_sensei', mp: 12, target: 'self', role: 'sup',
@@ -100,7 +100,7 @@ export const R83B_ABILITIES = {
   js_kakusei: {
     name: 'おにの手・かくせい', kana: 'おにのてかくせい', kind: 'skill', job: 'jigoku_sensei', mp: 18, target: 'self', role: 'sup',
     effect: { type: 'oniAwake', turns: 3 },
-    desc: 'おにの手の力を、すべて目ざめさせる。自分の番が3回来る間、HPがへらずに、おにの手のいちばん強い力で戦える。', cast: '{a}のおにの手が、まっ赤にかがやいた！', anim: 'charge',
+    desc: 'おにの手の力を、すべて目覚めさせる。自分の番が3回来る間、HPがへらずに、おにの手のいちばん強い力で戦える。', cast: '{a}のおにの手が、真っ赤にかがやいた！', anim: 'charge',
   },
   js_tsuiteru: {
     name: '先生がついてる', kana: 'せんせいがついてる', kind: 'skill', job: 'jigoku_sensei', mp: 20, target: 'deadAlly', role: 'heal',

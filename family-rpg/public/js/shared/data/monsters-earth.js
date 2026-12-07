@@ -96,7 +96,7 @@ export const MONSTERS_EARTH = {
     phases: [
       { hpBelow: 0.75, msg: ['ノクトの紋章から、黒いもやがあふれだした…！', 'ノクトの攻撃力が上がった！'], buff: { atk: 1.12 } },
     ],
-    desc: '大地の神殿のいちばん下で待っていた、もうひとりの紋章の子。自分の影をよび出して、ひとりきりの合体技を使う。大地をさいて、仲間をひきはなす。',
+    desc: '大地の神殿のいちばん下で待っていた、もうひとりの紋章の子。自分の影を呼び出して、ひとりきりの合体技を使う。大地をさいて、仲間をひきはなす。',
   },
 };
 
@@ -108,7 +108,7 @@ export const EARTH_HIDDEN = {
     race: 'demon', size: 'm', hit: 'slash', noBefriend: true, eva: 0.3,
     resist: { ...BOSS_STATUS, light: 1.3, dark: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_n1c_claw' }],
-    desc: 'ノクトがよび出した、ノクトの形をした影。ひらりとかわすが、たおれやすい。',
+    desc: 'ノクトが呼び出した、ノクトの形をした影。ひらりとかわすが、たおれやすい。',
   },
 };
 export function addEarthHidden(table) {

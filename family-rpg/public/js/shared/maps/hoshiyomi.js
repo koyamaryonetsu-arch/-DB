@@ -137,7 +137,7 @@ const HY_NPCS = [
   npc('elder_hy', 'ホシミばあちゃん', at(HOSHIYOMI_POS.grandma), 'elder', 'c5_y_grandma', { dir: 'left', show: { all: [K6.grandma], not: ['c5_castle'] } }),
   // 宿屋・教会・よろず屋（カウンターの 向こう）
   npc('c5_y_inn', '宿屋のおかみ', [HH.inn.x + 3, HH.inn.y + 1], 'hoshi_f', 'c5_inn_hoshiyomi', { dir: 'down' }),
-  npc('c5_y_priest', '神父さま', [HH.church.door, HH.church.y + 2], 'priest', 'church', { dir: 'down' }),
+  npc('c5_y_priest', '神父様', [HH.church.door, HH.church.y + 2], 'priest', 'church', { dir: 'down' }),
   npc('c5_y_weapon', '武器屋の星読み', [HH.shop.x + 2, HH.shop.y + 1], 'hoshi_m', 'c5_shop_yw', { dir: 'down' }),
   npc('c5_y_armor', '防具屋の星読み', [HH.shop.x + 4, HH.shop.y + 1], 'hoshi_f', 'c5_shop_ya', { dir: 'down' }),
   npc('c5_y_item', '道具屋のおばあさん', [HH.shop.x + 5, HH.shop.y + 1], 'hoshi_old', 'c5_shop_yi', { dir: 'down' }),

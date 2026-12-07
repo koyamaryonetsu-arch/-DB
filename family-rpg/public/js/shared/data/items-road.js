@@ -36,7 +36,7 @@ const TREASURE = {
   p6r_road_mail: { ...A('heavy', 4, K.field), src: 'past', name: '古道の旅のよろい', bonus: { hp: 44, agi: -2 }, resist: { wind: 0.8, blast: 0.85 }, desc: 'むかしの旅人が、星めぐりの古道を歩いたときのよろい。風に強く、爆発に少し強い。' },
   // ── 星めぐりの古道（1階が 上。深い 階ほど 強い）──
   // 1階
-  p6r_starlight_ring: { ...C(), ...ROAD, name: '星かげの指輪', bonus: { agi: 14, hp: 40, mag: 10 }, resist: { dark: 0.8, sleep: 0.7 }, desc: '夜空の星のかげをとじこめた指輪。だれでも装備でき、素早さとHPが上がる。闇に強い。' },
+  p6r_starlight_ring: { ...C(), ...ROAD, name: '星影の指輪', bonus: { agi: 14, hp: 40, mag: 10 }, resist: { dark: 0.8, sleep: 0.7 }, desc: '夜空の星のかげをとじこめた指輪。だれでも装備でき、素早さとHPが上がる。闇に強い。' },
   p6r_dust_boomerang: { ...W('boomerang', 4, K[1]), ...ROAD, name: '星くずのブーメラン', bonus: { agi: 8 }, onHit: { status: 'blind', chance: 0.1 }, desc: '星くずをかためた、きらきらのブーメラン。敵全体に当たり、ときどきまぼろしを見せる。' },
   // 2階
   p6r_sunwool_mantle: { ...A('cloth', 4, K[2]), ...ROAD, name: 'ひなたの毛のマント', bonus: { agi: 10, hp: 30 }, resist: { ice: 0.8, dark: 0.85 }, desc: 'ひなたの星ひつじの金の毛でおったマント。だれでも装備でき、氷に強い。' },

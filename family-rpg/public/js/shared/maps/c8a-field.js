@@ -47,7 +47,7 @@ function addPast(m) {
   m.npcs.push(npc('c8a_princess_back', '王女ナディア', [C8A_FIELD_POS.garden.x, C8A_FIELD_POS.garden.y], 'c7_princess', 'c7_princess', { wander: 1, show: { all: [KING8] } }));
   // 月の王宮の 番兵（石板の そば）・お城の めし使い・王家の森の 番人
   m.npcs.push(npc('c8a_guard', '月の王宮の番兵', [C8A_FIELD_POS.guard.x, C8A_FIELD_POS.guard.y], 'c8a_guard', 'c8a_guard', { dir: 'left', show: { all: [C8.start] } }));
-  m.npcs.push(npc('c8a_maid', 'お城のめし使い', [C8A_FIELD_POS.maid.x, C8A_FIELD_POS.maid.y], 'c8a_maid', 'c8a_maid', { wander: 1, show: { all: [C8.start] } }));
+  m.npcs.push(npc('c8a_maid', 'お城の召し使い', [C8A_FIELD_POS.maid.x, C8A_FIELD_POS.maid.y], 'c8a_maid', 'c8a_maid', { wander: 1, show: { all: [C8.start] } }));
   m.npcs.push(npc('c8a_ranger', '王家の森の番人', [RANGER8.x, RANGER8.y], 'c8a_ranger', 'c8a_ranger', { dir: 'right', show: { all: [C8.kingdom] } }));
   // 時をこえる手紙: うめる 所（千年前。たのまれた あと・うめる まで）
   for (const k of LETTER8_SIDE) {

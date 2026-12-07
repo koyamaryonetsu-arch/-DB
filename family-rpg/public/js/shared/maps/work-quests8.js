@@ -49,7 +49,7 @@ const after = (done) => ({ all: [OPEN, done] });
 // [id, 名前, 絵, だいほん, マップ, x, y, opts]（fixed … その いちに 置く。ほかは ちかくの あいた ゆかを さがす）
 const WORK8_NPCS = [
   // 36. ルミナの町: 星ぞら教室の 黒板（いつも）・こわがっている 子どもたち・お母さん・ねむれない 男の子・星読みの おじいさん・おねえちゃん
-  ['fq_kids_board', '星ぞら教室の黒板', 'mon:fq_star_board', 'fq_kids_board', 'overworld', BOARD_SPOT.x, BOARD_SPOT.y, { show: SHOWN, fixed: true }],
+  ['fq_kids_board', '星空教室の黒板', 'mon:fq_star_board', 'fq_kids_board', 'overworld', BOARD_SPOT.x, BOARD_SPOT.y, { show: SHOWN, fixed: true }],
   ['fq_kids_kids', 'こわがっている子どもたち', 'fq_scared_kids', 'fq_kids_kids', 'overworld', 47, 36, { show: SHOWN }],
   ['fq_kids_host', '子どもたちのお母さんサナ', 'fq_kids_mom', 'fq_kids_host', 'overworld', 43, 38, { show: SHOWN }],
   ['fq_kids_v1', 'ねむれない男の子テト', 'fq_sleepy_boy', 'fq_kids_v1', 'overworld', 34, 41, { show: SHOWN }],
@@ -58,10 +58,10 @@ const WORK8_NPCS = [
   // 37. 鏡の湖の 北の ほとり: かがり火（こおった → ともった）・わたし守・つりびと・湖の 子ども・見はり番の おばあさん
   ['fq_glow_fire', 'こおったかがり火', 'mon:fq_frozen_fire', 'fq_glow_fire', 'overworld', FIRE_SPOT.x, FIRE_SPOT.y, { show: until(WQ8.glowLit), fixed: true }],
   ['fq_glow_lit', 'ともったかがり火', 'mon:fq_lit_fire', 'fq_glow_lit', 'overworld', FIRE_SPOT.x, FIRE_SPOT.y, { show: after(WQ8.glowLit), fixed: true }],
-  ['fq_glow_host', '湖のわたし守ナギサ', 'fq_ferry_girl', 'fq_glow_host', 'overworld', 88, 72, { show: SHOWN }],
+  ['fq_glow_host', '湖の渡し守ナギサ', 'fq_ferry_girl', 'fq_glow_host', 'overworld', 88, 72, { show: SHOWN }],
   ['fq_glow_v1', '湖のつりびと', 'fq_lake_angler', 'fq_glow_v1', 'overworld', 82, 74, { show: SHOWN }],
   ['fq_glow_v2', '湖の子どもミズキ', 'fq_lake_kid', 'fq_glow_v2', 'overworld', 95, 74, { show: SHOWN, wander: 1 }],
-  ['fq_glow_v3', '見はり番のおばあさん', 'fq_watch_granny', 'fq_glow_v3', 'overworld', 98, 78, { show: SHOWN }],
+  ['fq_glow_v3', '見張り番のおばあさん', 'fq_watch_granny', 'fq_glow_v3', 'overworld', 98, 78, { show: SHOWN }],
   // 38. ミドリナ平原（ルミナと ホシフル村の 間）: 大岩（道が あくまで）・見回りの 兵士・薬屋の おねえさん・ミルク売りの おじさん・材木屋の おじいさん
   ['fq_road_rock', '道をふさいだ大岩', 'mon:fq_road_rock', 'fq_road_rock', 'overworld', ROCK_SPOT.x, ROCK_SPOT.y, { show: until(WQ8.roadOpen), fixed: true }],
   ['fq_road_host', '見回りの兵士ガンテ', 'fq_road_guard', 'fq_road_host', 'overworld', 37, 63, { show: SHOWN }],

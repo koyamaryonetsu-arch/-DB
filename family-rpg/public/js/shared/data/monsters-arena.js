@@ -42,7 +42,7 @@ export const ARENA_MONSTERS = {
       { w: 2, id: 'm_ar1_charge', cond: ['notRecent:m_ar1_charge', 'notRecent:m_ar1_bomb'] },
     ],
     phases: [{ hpBelow: 0.4, msg: ['力じまんの戦士は、むねをドンとたたいた！', '「まだまだ、これからだ！」…動きが速くなった！'], speed: 1.25 }],
-    desc: 'サファラ闘技場のランク1の王者。自分の力が自まん。大きく息をすって力をためたら、次の番に「ばくれつかぶとわり」。身を守ろう。',
+    desc: 'サファラ闘技場のランク1の王者。自分の力が自慢。大きく息をすって力をためたら、次の番に「ばくれつかぶとわり」。身を守ろう。',
   },
 
   // ───── ランク2（砂嵐三兄弟。arena.team で 合体技の 数を 数える）─────
@@ -57,7 +57,7 @@ export const ARENA_MONSTERS = {
     desc: '砂嵐三兄弟の長男。口笛の合図で、3人の合体技「砂嵐トライアングル」。弟たちを先にたおすと、合体技が弱くなる。',
   },
   ar_pirate2: {
-    name: 'まん中のジュバ', lv: 40, hp: 1900, mp: 40, str: 140, def: 84, agi: 84, mag: 40, exp: 900, gold: 400,
+    name: '真ん中のジュバ', lv: 40, hp: 1900, mp: 40, str: 140, def: 84, agi: 84, mag: 40, exp: 900, gold: 400,
     race: 'human', size: 'm', speed: 1, hit: 'slash', art: 'arena_pirate_b', arena: { team: 'sand3' },
     resist: { ...PIRATE },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_ar2_slash' }, { w: 2, id: 'm_ar2_sand', cond: 'notRecent:m_ar2_sand' }],
@@ -80,8 +80,8 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'attack' }, { w: 3, id: 'm_ar3_fist' }, { w: 2, id: 'm_ar3_blaze', cond: 'notRecent:m_ar3_blaze' },
       { w: 3, id: 'm_ar3_glow', cond: 'notRecent:m_ar3_glow' },
     ],
-    phases: [{ hpBelow: 0.5, msg: ['ランプの大魔人は、ランプのけむりを大きくふき上げた！', '「おもしろい！もっと本気を見せてやろう！」'], turns: 2, speed: 0.75 }],
-    desc: 'サファラ闘技場のランク3の王者。金色のランプからあらわれる大魔人。体が金色に光ったら、次の番まで呪文をはね返す。光っている間は、武器や特技で戦おう。',
+    phases: [{ hpBelow: 0.5, msg: ['ランプの大魔人は、ランプのけむりを大きく吹き上げた！', '「おもしろい！もっと本気を見せてやろう！」'], turns: 2, speed: 0.75 }],
+    desc: 'サファラ闘技場のランク3の王者。金色のランプからあらわれる大魔人。体が金色に光ったら、次の番まで呪文を跳ね返す。光っている間は、武器や特技で戦おう。',
   },
   ar_lamp: {
     name: 'ランプの子分', lv: 42, hp: 800, mp: 120, str: 96, def: 86, agi: 76, mag: 120, exp: 500, gold: 200,
@@ -127,7 +127,7 @@ export const ARENA_MONSTERS = {
       { hpBelow: 0.5, msg: ['闘技場の王者ガルムは、マントをぬぎすてた！', '「ここからが、王者の本気だ！」…攻撃力が上がった！'], buff: { atk: 1.15 } },
       { hpBelow: 0.25, msg: ['観客たちの声が、闘技場をゆらしている！', 'ガルムの動きが速くなった！'], speed: 1.2 },
     ],
-    desc: 'サファラ闘技場の王者。大剣を天にかかげたら1つめの前ぶれ、王者の気が集まったら2つめの前ぶれ。次の番に「王者の一撃」が来る。身を守ろう。',
+    desc: 'サファラ闘技場の王者。大剣を天にかかげたら1つめの前触れ、王者の気が集まったら2つめの前触れ。次の番に「王者の一撃」が来る。身を守ろう。',
   },
 
   // ───── ランク6（伝説の部）─────
@@ -208,7 +208,7 @@ export const ARENA_MONSTERS = {
       { w: 2, id: 'm_ar9_fire_inhale', cond: ['notRecent:m_ar9_fire_inhale', 'notRecent:m_ar9_fire_blast'] },
       { w: 9, id: 'm_ar9_fire_call', cond: ['deadFriend:ar_ice_drake', 'notRecent:m_ar9_fire_call'] },
     ],
-    phases: [{ hpBelow: 0.3, msg: ['炎の竜ヒートの体から、ほのおがふき上がった！', '「まだまだ、もえたりないぞ！」…動きが速くなった！'], speed: 1.15 }],
+    phases: [{ hpBelow: 0.3, msg: ['炎の竜ヒートの体から、ほのおが吹き上がった！', '「まだまだ、もえたりないぞ！」…動きが速くなった！'], speed: 1.15 }],
     desc: '伝説の部、ランク9の王者。炎と氷の竜きょうだいの兄。大きく息をすったら、次の番に炎のブレス。氷がよく効く。氷の竜クールがたおれると、よびもどしの声で生き返らせる。',
   },
   ar_ice_drake: {
@@ -244,18 +244,18 @@ export const ARENA_MONSTERS = {
     desc: '伝説の部、ランク10の王者。夜空のしし座からおりてきたという、金色の大王者。炎・氷・雷・風のよろいをまとい、同じ属性の攻撃はすいこんでしまう。弱点（炎⇔氷・雷⇔風）でくだこう。たてがみがかがやいたら、3人の合体技の合図。',
   },
   ar_altair: {
-    name: 'ひこ星のアルタ', lv: 74, hp: 8400, mp: 300, str: 550, def: 200, agi: 170, mag: 300, exp: 6000, gold: 2000,
+    name: '彦星のアルタ', lv: 74, hp: 8400, mp: 300, str: 550, def: 200, agi: 170, mag: 300, exp: 6000, gold: 2000,
     race: 'beast', size: 'm', boss: true, turns: 1, speed: 1, hit: 'bite', art: 'comet_bird', artScale: 1.25, tint: { hueTo: 210, sat: 1.2, light: 1.1 }, arena: { team: 'stars' },
     resist: { ...BOSS_STATUS, wind: 0.6, bolt: 1.2 },
     actions: [{ w: 3, id: 'attack' }, { w: 4, id: 'm_ar10_dive' }, { w: 2, id: 'm_ar10_gale', cond: 'notRecent:m_ar10_gale' }],
-    desc: '星の大王者の家来。わし座のひこ星。空からすばやくつっこんでくる。',
+    desc: '星の大王者の家来。わし座の彦星。空からすばやくつっこんでくる。',
   },
   ar_vega: {
-    name: 'おり姫のベガ', lv: 74, hp: 9400, mp: 600, str: 420, def: 240, agi: 120, mag: 500, exp: 6000, gold: 2000,
+    name: '織姫のベガ', lv: 74, hp: 9400, mp: 600, str: 420, def: 240, agi: 120, mag: 500, exp: 6000, gold: 2000,
     race: 'spirit', size: 'm', boss: true, turns: 1, speed: 1, hit: 'bash', art: 'foam_siren', artScale: 1.15, tint: { hueTo: 280, sat: 1.15, light: 1.12 }, arena: { team: 'stars' },
     resist: { ...BOSS_STATUS, light: 0.6, dark: 1.2 },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_ar10_song', cond: ['allyHurt', 'notRecent:m_ar10_song'] }, { w: 1, id: 'm_ar10_veil', cond: 'notRecent:m_ar10_veil' }],
-    desc: '星の大王者の家来。こと座のおり姫。歌で仲間を回復し、星のベールで守りを固める。',
+    desc: '星の大王者の家来。こと座の織姫。歌で仲間を回復し、星のベールで守りを固める。',
   },
 
   // ───── 第68回 C: ランク11（伝説の部。こおる・とける）─────

@@ -13,12 +13,12 @@ export const C10A_ABILITIES = {
   },
   m10r_lz_spit: {
     name: 'ようがんはき', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'fire' }, cast: '{a}が、ようがんを、ぺっとはき出した！', anim: 'c10r_spit',
+    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'fire' }, cast: '{a}が、ようがんを、ぺっと吐き出した！', anim: 'c10r_spit',
     desc: 'ようがんをはいて、敵みんなに炎のダメージ。',
   },
   m10r_lz_tail: {
-    name: '石だたみしっぽ', kind: 'monster', mp: 2, target: 'enemies',
-    effect: { type: 'phys', mult: 0.58 }, cast: '{a}が、しっぽで、石だたみをバシンとたたいた！', anim: 'c10r_tail',
+    name: '石畳しっぽ', kind: 'monster', mp: 2, target: 'enemies',
+    effect: { type: 'phys', mult: 0.58 }, cast: '{a}が、しっぽで、石畳をバシンとたたいた！', anim: 'c10r_tail',
     desc: 'しっぽでたたいて、敵みんなにダメージ。',
   },
   // ── ねっぷうぷるりん ──
@@ -29,7 +29,7 @@ export const C10A_ABILITIES = {
   },
   m10r_sl_wind: {
     name: 'ねっぷう', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [98, 112], thr: 99, element: 'fire' }, cast: '{a}から、あつい風が、ぶわっとふき出した！', anim: 'c10r_wind',
+    effect: { type: 'magic', base: [98, 112], thr: 99, element: 'fire' }, cast: '{a}から、あつい風が、ぶわっと吹き出した！', anim: 'c10r_wind',
     desc: 'あつい風で、敵みんなに炎のダメージ。',
   },
   // ── ようがんガメ ──
@@ -45,7 +45,7 @@ export const C10A_ABILITIES = {
   },
   m10r_tt_quake: {
     name: 'ようがんじしん', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、足をドスンとふみ鳴らすと、地面がゆれた！', anim: 'c10r_quake',
+    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、足をドスンと踏み鳴らすと、地面がゆれた！', anim: 'c10r_quake',
     desc: '地面をゆらして、敵みんなにダメージ。',
   },
   // ── ほのおのつぼ ──
@@ -89,7 +89,7 @@ export const C10A_ABILITIES = {
   },
   m10g_vn_bind: {
     name: 'からみつく根', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'debuff', stat: 'agi', mult: 0.8, chance: 0.4 }, cast: '{a}の根が、みんなの足もとに、するするとからみついた！', anim: 'c10g_bind',
+    effect: { type: 'debuff', stat: 'agi', mult: 0.8, chance: 0.4 }, cast: '{a}の根が、みんなの足元に、するするとからみついた！', anim: 'c10g_bind',
     desc: '根をからませて、敵みんなの素早さを下げることがある。',
   },
   m10g_vn_sap: {
@@ -121,7 +121,7 @@ export const C10A_ABILITIES = {
   },
   m10g_bg_leaf: {
     name: 'はっぱあらし', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'wind' }, cast: '{a}のまわりの葉が、ぐるぐるとまい上がった！', anim: 'c10g_leaf',
+    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'wind' }, cast: '{a}のまわりの葉が、ぐるぐると舞い上がった！', anim: 'c10g_leaf',
     desc: '葉をまい上げて、敵みんなに風のダメージ。',
   },
   m10g_bg_hide: {
@@ -138,7 +138,7 @@ export const C10A_ABILITIES = {
   },
   m10t_steam: {
     name: 'ねっきのじょうき', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [190, 210], thr: 99, element: 'fire' }, cast: '{a}「スイッチ、オン！」メカから、あつい湯気が、ぶしゅーっとふき出した！', anim: 'c10t_steam',
+    effect: { type: 'magic', base: [190, 210], thr: 99, element: 'fire' }, cast: '{a}「スイッチ、オン！」メカから、あつい湯気が、ぶしゅーっと吹き出した！', anim: 'c10t_steam',
     desc: 'あつい湯気で、敵みんなに炎のダメージ。',
   },
   m10t_flame: {
@@ -162,8 +162,8 @@ export const C10A_ABILITIES = {
     desc: 'メカがあつくなりすぎて、止まっている。',
   },
   m10t_cool: {
-    name: '冷きゃく水', kind: 'monster', target: 'self',
-    effect: { type: 'c10tCool' }, cast: '{a}「ええい、冷きゃく水じゃ！」メカに、水が、ざばーっとかかった！', anim: 'c10t_cool',
+    name: '冷却水', kind: 'monster', target: 'self',
+    effect: { type: 'c10tCool' }, cast: '{a}「ええい、冷却水じゃ！」メカに、水が、ざばーっとかかった！', anim: 'c10t_cool',
     desc: 'メカのあつさを0にもどす。ここから、ドリルがふえる。',
   },
 

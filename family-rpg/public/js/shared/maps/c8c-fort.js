@@ -28,7 +28,7 @@ export { c8cMapId, C8C_FLOORS, C8C_NOW_FLOORS, C8C_REST, C8C_BOSS_FLOOR, C8C_W, 
 export const C8C_PAST_MAPS = Array.from({ length: C8C_FLOORS }, (_, i) => c8cMapId(i + 1));
 export const C8C_NOW_MAPS = Array.from({ length: C8C_NOW_FLOORS }, (_, i) => c8cMapId(i + 1, true));
 export const C8C_MAPS = [...C8C_PAST_MAPS, ...C8C_NOW_MAPS];
-export const c8cName = (n, now) => (now ? `空中ようさいの残がい　${n}階（今）` : `くろがねの空中ようさい　${n}階`);
+export const c8cName = (n, now) => (now ? `空中ようさいの残骸　${n}階（今）` : `くろがねの空中ようさい　${n}階`);
 
 // ───────────── 文字 → タイル（時代で ちがう）─────────────
 // どちらも 洞窟の かべ・ゆか（千年前は テーマ c8c_iron の くろがねの 色・今は c8c_wreck の さびと こけの 色に 色がえ）

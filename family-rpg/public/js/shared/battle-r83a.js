@@ -215,7 +215,7 @@ export function r83aEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
     }
     case 'r83aSaki': {
       c.r83aSaki = true;
-      ev.lines.push(`${c.name}は、敵の大技を読んでいる！`, '（次の番まで、前ぶれのある大技のダメージが半分！）');
+      ev.lines.push(`${c.name}は、敵の大技を読んでいる！`, '（次の番まで、前触れのある大技のダメージが半分！）');
       ev.upd.push(c);
       return true;
     }
@@ -227,7 +227,7 @@ export function r83aEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
         const base = (eff.base || [100, 120]).map((v) => Math.round(v * k));
         b.magicHit(c, t, { type: 'magic', element: eff.element, base, thr: eff.thr }, ev, powMult);
         if (!t.alive && t.side !== c.side) {
-          ev.lines.push(`${t.name}は、光にほう神された！`);
+          ev.lines.push(`${t.name}は、光に封神された！`);
           for (const x of b.sideOf(c, true)) {
             if (!x.alive) continue;
             const d = Math.min(x.maxMp - x.mp, b.rng.int(H.mpBack?.[0] ?? 8, H.mpBack?.[1] ?? 14));
@@ -301,7 +301,7 @@ export function r83aTurnStart(b, c, ev) {
       delete b.r83aPlan;
     } else if (p.boost > 0 && p.boostBy === c.id) {
       p.boost--;
-      if (p.boost <= 0) ev.lines.push('ほう神計画が終わって、作戦の効き目が元にもどった。');
+      if (p.boost <= 0) ev.lines.push('封神計画が終わって、作戦の効き目が元にもどった。');
     }
   }
   if (p || (b.combatants || []).some((x) => x.r83aPlan)) syncPlan(b, ev);

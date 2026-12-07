@@ -49,7 +49,7 @@ if (!CUSTOM_DIR) {
   try {
     handOver = handOverOldSaves({ root: ROOT, dataDir: DATA_DIR });
   } catch (e) {
-    console.error('むかしのセーブの引っこしに失敗しました:', e.message);
+    console.error('むかしのセーブの引っ越しに失敗しました:', e.message);
   }
 }
 
@@ -59,7 +59,7 @@ let config = {};
 try {
   if (fs.existsSync(CONFIG_FILE)) config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
 } catch (e) {
-  console.error('config.json の読みこみに失敗しました:', e.message);
+  console.error('config.json の読み込みに失敗しました:', e.message);
 }
 let changed = false;
 if (!config.password) {
@@ -364,7 +364,7 @@ server.listen(PORT, HOST, () => {
   console.log(`  セーブの場所:  ${DATA_DIR}`);
   console.log('  （アプリを新しくしても、ここのセーブはそのまま使えます）');
   if (handOver.moved.length) {
-    console.log(`  ★ 前の版のセーブを引っこしました: ${handOver.moved.join('、')}`);
+    console.log(`  ★ 前の版のセーブを引っ越しました: ${handOver.moved.join('、')}`);
     for (const d of handOver.from) console.log(`     （${d} から。前のセーブも消さずに残してあります）`);
   }
   console.log('');

@@ -115,7 +115,7 @@ export const MONSTERS_C11D = {
     race: 'material', size: 's', flying: true, hit: 'magic', region: 6,
     resist: { fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, light: 0.5, dark: 1.35, poison: 0, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_powder', 12], rare: ['c7i_snow_robe', 80] },
     actions: [{ w: 3, id: 'm11d_hm_beam' }, { w: 2, id: 'm11d_hm_flash', cond: 'notRecent:m11d_hm_flash' }, { w: 1, id: 'attack' }],
-    desc: '宙にうかぶ、小さな手鏡。光をはね返して、ちくりとさす。闇がよく効く。',
+    desc: '宙にうかぶ、小さな手鏡。光を跳ね返して、ちくりとさす。闇がよく効く。',
   },
   // あかつきナイト: プリズムナイトの 色ちがい（夜明けの 色）
   c11d_dawn: {
@@ -123,7 +123,7 @@ export const MONSTERS_C11D = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 0.7, ice: 1.35, wind: 1.0, bolt: 1.0, light: 0.7, dark: 1.1, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_dagger', 80] },
     actions: [{ w: 3, id: 'm11d_dw_slash' }, { w: 1, id: 'm11d_dw_sun', cond: 'notRecent:m11d_dw_sun' }, { w: 2, id: 'attack' }],
-    desc: '夜明けの色の、かけらのよろいの騎士。お日さまの火をまとう。氷がよく効く。',
+    desc: '夜明けの色の、かけらのよろいの騎士。お日様の火をまとう。氷がよく効く。',
   },
 
   // ── かがやきの 塔 3階（Lv125〜126）──

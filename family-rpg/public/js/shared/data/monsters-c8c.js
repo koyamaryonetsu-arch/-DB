@@ -59,7 +59,7 @@ export const MONSTERS_C8C = {
     race: 'spirit', size: 's', flying: true, hit: 'claw', region: 6, art: 'fire_imp', artScale: 1.0, tint: { hueTo: 28, sat: 1.1, light: 1.18 },
     resist: { fire: 0.3, ice: 1.35, wind: 1.0, bolt: 1.0, light: 1.0, dark: 0.9, poison: 0.3, sleep: 0.5, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_robe', 80] },
     actions: [{ w: 3, id: 'm8n_mb_hop' }, { w: 2, id: 'm8n_mb_magma', cond: 'notRecent:m8n_mb_magma' }, { w: 1, id: 'm8n_mb_bounce', cond: 'notRecent:m8n_mb_bounce' }, { w: 1, id: 'attack' }],
-    desc: 'ようさいのマグマのかまから、ぴょーんととび出す火の玉。あつくて、さわれない。氷がよく効く。',
+    desc: 'ようさいのマグマのかまから、ぴょーんと飛び出す火の玉。あつくて、さわれない。氷がよく効く。',
   },
   // トンカチブロス: トンカチを 次々に なげる カメの 兄弟（マリオの ハンマーブロスが もと）
   tonkachi_bro: {
@@ -93,7 +93,7 @@ export const MONSTERS_C8C = {
     race: 'material', size: 'l', flying: true, hit: 'bash', region: 6, art: 'killer', artScale: 1.45, tint: { hueTo: 230, sat: 0.35, light: 0.8 },
     resist: { bolt: 1.35, fire: 0.9, ice: 1.0, wind: 1.0, dark: 0.8, light: 1.0, poison: 0, sleep: 0, confuse: 0.3 }, drops: { common: ['elf_drink', 30], rare: ['c7i_snow_dagger', 80] },
     actions: [{ w: 3, id: 'm8n_dk_rush' }, { w: 2, id: 'm8n_dk_boom', cond: 'notRecent:m8n_dk_boom' }, { w: 1, id: 'm8n_dk_aim', cond: 'notRecent:m8n_dk_aim' }, { w: 1, id: 'attack' }],
-    desc: 'ようさいの大ほうから、まっすぐとんでくる大きな黒いたま。キラーの何ばいも大きい。めったに姿を見せない。雷がよく効く。',
+    desc: 'ようさいの大砲から、まっすぐとんでくる大きな黒いたま。キラーの何ばいも大きい。めったに姿を見せない。雷がよく効く。',
   },
 
   // ── Step 5 の さいご: マジカメック（中ボス。Lv88。子分 2ひきと いっしょ）──
@@ -142,7 +142,7 @@ export const MONSTERS_C8C = {
     phases: [
       { hpBelow: 0.2, msg: ['クッパードが、ほえた！「ワガハイは、ぜったいに、負けんのだー！」', 'クッパードの攻撃力が上がった！'], buff: { atk: 1.05 } },
     ],
-    desc: '千年前の、空の大魔王。くろがねの空中ようさいの王さま。いばりんぼで、ちょっとそそっかしい。黒い星のかけらの力で、ギガクッパードになる。',
+    desc: '千年前の、空の大魔王。くろがねの空中ようさいの王様。いばりんぼで、ちょっとそそっかしい。黒い星のかけらの力で、ギガクッパードになる。',
   },
 };
 

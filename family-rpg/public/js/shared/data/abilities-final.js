@@ -35,7 +35,7 @@ export const FINAL_ABILITIES = {
   },
   // きずなを食べる（第2段階から。battle-final.js の finalAction が 前ぶれを 出す）
   m_sl_eat_watch: {
-    name: 'きずなを食べる前ぶれ', kind: 'monster', target: 'self',
+    name: 'きずなを食べる前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_sl_eat', windup: -20 }, cast: '{a}が、みんなのきずなを、じっと見つめている…！', anim: 'sl_eat_watch',
     desc: '次の番に「きずなを食べる」。身を守るとダメージが半分になり、強くなる力も食べられない。合体技の仲間のだれかが身を守れば、よやくも守れる。',
   },
@@ -46,7 +46,7 @@ export const FINAL_ABILITIES = {
   },
   // 終わらない夜（第3段階。battle-final.js の finalAction が 前ぶれを 出す）
   m_sl_night_watch: {
-    name: '終わらない夜の前ぶれ', kind: 'monster', target: 'self',
+    name: '終わらない夜の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_sl_night', windup: -20 }, cast: '{a}のまわりの星が、ひとつ、またひとつと消えていく…！', anim: 'sl_night_watch',
     desc: '次の番に「終わらない夜」。身を守るとダメージが半分になる。',
   },
@@ -70,8 +70,8 @@ export const FINAL_ABILITIES = {
   },
   nc_shadow_step: {
     name: 'かげぶんしん', kana: 'かげぶんしん', kind: 'skill', mp: 6, target: 'self',
-    effect: { type: 'buff', stat: 'eva', add: 0.25, dur: 30 }, cast: '{a}の足もとの影が、ゆらりと立ち上がった…！', anim: 'nc_shadow_step',
-    desc: '自分の影をよび出して、敵の攻撃をかわしやすくなる。',
+    effect: { type: 'buff', stat: 'eva', add: 0.25, dur: 30 }, cast: '{a}の足元の影が、ゆらりと立ち上がった…！', anim: 'nc_shadow_step',
+    desc: '自分の影を呼び出して、敵の攻撃をかわしやすくなる。',
   },
   nc_not_alone: {
     name: 'ひとりにしない', kana: 'ひとりにしない', kind: 'spell', mp: 14, target: 'ally',

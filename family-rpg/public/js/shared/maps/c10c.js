@@ -108,7 +108,7 @@ function buildIsles1() {
   const m = skyMap(C10C_MAP.isles1, '空の小島', ISLES1_ROWS, ISLES1_SPANS);
   chestsFrom(m, ISLES1_ROWS, C10C_CHEST_IDS.isles.slice(0, 2));
   // 立てふだ（橋の 石の きまり）
-  m.npcs.push(npc('c10c_sign1', '立てふだ', [P.sign.x, P.sign.y], 'c9a_signpost', 'c10c_sign1', { dir: 'down' }));
+  m.npcs.push(npc('c10c_sign1', '立て札', [P.sign.x, P.sign.y], 'c9a_signpost', 'c10c_sign1', { dir: 'down' }));
   warp(m, P.up, C10C_MAP.isles2, ISLES2_POS.entry, 'up');
   m.areaName = (x, y) => (y <= 7 ? '空の小島　北のはし' : '空の小島');
   return m;
@@ -187,7 +187,7 @@ function buildFort1() {
   const A = P.arrive;
   m.triggers.push({ id: 'c10c_fort_in', x: A.x, y: A.y, w: A.w, h: A.h, script: 'c10c_fort_in', show: { not: [C10C.fortIn] } });
   m.npcs.push(hintNpc('c10c_hint_f1a', 'kirajo', P.hint1), hintNpc('c10c_hint_f1b', 'boyacchi', P.hint2));
-  m.areaName = (x, y) => (y >= 19 ? '少年のとりで　うら口' : y <= 3 ? '少年のとりで　上の部屋' : '少年のとりで　ベルトの工場');
+  m.areaName = (x, y) => (y >= 19 ? '少年のとりで　裏口' : y <= 3 ? '少年のとりで　上の部屋' : '少年のとりで　ベルトの工場');
   return m;
 }
 function buildFort2() {

@@ -18,7 +18,7 @@ export const R66A_ABILITIES = {
   gg_seinaru: {
     name: '聖なるたての一撃', kana: 'せいなるたてのいちげき', kind: 'skill', job: 'guard_god', mp: 10, target: 'enemy',
     effect: { type: 'phys', mult: 2.8, atkFrom: 'def', element: 'light' },
-    desc: '光るたてで、思いきり体当たりする。敵1体に大ダメージ。守備力が高いほど強い。', cast: '{a}の聖なるたての一撃！', anim: 'r66a_shield',
+    desc: '光るたてで、思い切り体当たりする。敵1体に大ダメージ。守備力が高いほど強い。', cast: '{a}の聖なるたての一撃！', anim: 'r66a_shield',
   },
   gg_kabau: {
     name: '守りの神の構え', kana: 'まもりのかみのかまえ', kind: 'skill', job: 'guard_god', mp: 8, target: 'self',
@@ -43,7 +43,7 @@ export const R66A_ABILITIES = {
   gg_ten: {
     name: '天のさばきの光', kana: 'てんのさばきのひかり', kind: 'spell', job: 'guard_god', mp: 24, target: 'enemies',
     effect: { type: 'magic', element: 'light', base: [150, 180], thr: 85, stat: 'heal' },
-    desc: '空から、まっ白な光の柱がふりそそぐ。敵全体にダメージ。回復の力が強いほど強い。', cast: '{a}が手をかかげると、空から光がふりそそいだ！', anim: 'r66a_pillar',
+    desc: '空から、真っ白な光の柱がふりそそぐ。敵全体にダメージ。回復の力が強いほど強い。', cast: '{a}が手をかかげると、空から光がふりそそいだ！', anim: 'r66a_pillar',
   },
   guard_god_sig: {
     name: '守りの神の大結界', kana: 'まもりのかみのだいけっかい', kind: 'skill', job: 'guard_god', mp: 44, target: 'enemies',
@@ -99,7 +99,7 @@ export const R66A_ABILITIES = {
         { type: 'phys', mult: 0.3, hits: 4, random: true, element: 'light', ignoreDef: 0.2 },
       ],
     },
-    desc: '光の剣と闇の剣を1つに合わせて、天まで光る大きな剣にしてふりおろす、光と闇の剣神の最強の技。敵全体に、光と闇で2回大ダメージ。さらに、敵にランダムで4回、光の追いうちをかける。', cast: '{a}「光と闇、2つの剣を1つに！」', anim: 'kenshin_sig',
+    desc: '光の剣と闇の剣を1つに合わせて、天まで光る大きな剣にしてふりおろす、光と闇の剣神の最強の技。敵全体に、光と闇で2回大ダメージ。さらに、敵にランダムで4回、光の追い打ちをかける。', cast: '{a}「光と闇、2つの剣を1つに！」', anim: 'kenshin_sig',
   },
 
   // ───────────── ポケモンマスター（モンスターマスター＋ほかの 超級職 1つ） ─────────────
@@ -112,7 +112,7 @@ export const R66A_ABILITIES = {
         { type: 'atbSet', sub: 40, chance: 0.4, msg: '{t}は、ボールの中でじたばたしている！', failMsg: '{t}は、すぐにボールから出てきた！' },
       ],
     },
-    desc: '赤と白のボールを、思いきり投げる。敵1体に大ダメージ。ボールにすいこまれて、少しのあいだ止まる敵もいる。', cast: '{a}は、モンスターボールを投げた！', anim: 'r66a_ball',
+    desc: '赤と白のボールを、思い切り投げる。敵1体に大ダメージ。ボールにすいこまれて、少しのあいだ止まる敵もいる。', cast: '{a}は、モンスターボールを投げた！', anim: 'r66a_ball',
   },
   pk_kimeta: {
     name: 'きみにきめた！', kana: 'きみにきめた', kind: 'skill', job: 'poke_master', mp: 14, target: 'allies', role: 'sup',
@@ -149,7 +149,7 @@ export const R66A_ABILITIES = {
   sm_hanabatake: {
     name: '花畑を出す魔法', kana: 'はなばたけをだすまほう', kind: 'spell', job: 'sennen_mage', mp: 16, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [100, 120], thr: 60 }, { type: 'regen', base: [16, 20], thr: 30, dur: 24 }] },
-    desc: 'あたり一面に、きれいな花畑を出す。いちばん大すきな魔法。仲間全員のHPを回復して、しばらく少しずつ回復もする。', cast: '{a}がつえをふると、あたり一面に花がさいた！', anim: 'heal_dance',
+    desc: 'あたり一面に、きれいな花畑を出す。いちばん大好きな魔法。仲間全員のHPを回復して、しばらく少しずつ回復もする。', cast: '{a}がつえをふると、あたり一面に花がさいた！', anim: 'heal_dance',
   },
   sm_kougeki: {
     name: 'ふつうの攻撃魔法', kana: 'ふつうのこうげきまほう', kind: 'spell', job: 'sennen_mage', mp: 14, target: 'enemy',

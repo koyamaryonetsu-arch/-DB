@@ -12,7 +12,7 @@ import { RIVAL_DOORS, doorFlag } from '../data/rivals-r88.js';
 import { workName } from '../data/works.js';
 
 export const HALL_ID = 'rival_hall';
-export const HALL_NAME = 'まぼろしの回ろう';
+export const HALL_NAME = 'まぼろしの回廊';
 export const roomId = (work) => `rival_room_${work}`;
 // 町の 星の神殿の 下り階段（番人 TW(27, 7) の となり）
 const TX = PLACES.town.x, TY = PLACES.town.y;

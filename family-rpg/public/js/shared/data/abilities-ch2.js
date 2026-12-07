@@ -12,8 +12,8 @@ export const CH2_ABILITIES = {
   },
   m_shell_guard: {
     name: 'からにこもる', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.6, dur: 30 }, cast: '{a}は貝がらの中にこもった！', anim: 'guard',
-    desc: '貝がらにこもって守備力を上げる。',
+    effect: { type: 'buff', stat: 'def', mult: 1.6, dur: 30 }, cast: '{a}は貝殻の中にこもった！', anim: 'guard',
+    desc: '貝殻にこもって守備力を上げる。',
   },
   m_coil: {
     name: 'しめつける', kind: 'monster', mp: 3, target: 'enemy',
@@ -38,7 +38,7 @@ export const CH2_ABILITIES = {
   m_ghost_laugh: {
     name: 'ぶきみにわらう', kind: 'monster', target: 'enemies',
     effect: { type: 'debuff', stat: 'def', mult: 0.85, dur: 20 }, cast: '{a}はぶきみにわらった！体がふるえて守りが弱くなる！', anim: 'debuff',
-    desc: 'ぶきみなわらい声で敵の守備力を下げる。',
+    desc: 'ぶきみな笑い声で敵の守備力を下げる。',
   },
   m_thunder: {
     name: '雷', kind: 'monster', mp: 5, target: 'enemy',
@@ -67,7 +67,7 @@ export const CH2_ABILITIES = {
   },
   m_ink: {
     name: 'すみをはく', kind: 'monster', target: 'enemies',
-    effect: { type: 'status', status: 'blind', chance: 0.4, turns: [2, 3] }, cast: '{a}はまっ黒なすみをはいた！', anim: 'dark1',
+    effect: { type: 'status', status: 'blind', chance: 0.4, turns: [2, 3] }, cast: '{a}は真っ黒なすみをはいた！', anim: 'dark1',
     desc: 'すみをはいて、敵みんなにまぼろしを見せる。',
   },
   m_squeeze: {

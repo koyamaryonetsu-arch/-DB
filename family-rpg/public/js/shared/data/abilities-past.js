@@ -69,7 +69,7 @@ export const PAST_ABILITIES = {
   },
   m6_th_bell: {
     name: 'めざましのベル', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'status', status: 'confuse', chance: 0.18, turns: [1, 2] }, cast: '{a}の時計が、ジリリリリ！と鳴りひびいた！\n頭がくらくらする…', anim: 'a6_bell',
+    effect: { type: 'status', status: 'confuse', chance: 0.18, turns: [1, 2] }, cast: '{a}の時計が、ジリリリリ！と鳴り響いた！\n頭がくらくらする…', anim: 'a6_bell',
     desc: '大きなベルの音で、敵みんなを混乱させることがある。',
   },
 
@@ -222,7 +222,7 @@ export const PAST_ABILITIES = {
   },
   m6_cs_jump: {
     name: 'とびかかり', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.6 }, cast: '{a}は、高くとび上がって、{t}にとびかかった！', anim: 'a6_jump',
+    effect: { type: 'phys', mult: 1.6 }, cast: '{a}は、高く飛び上がって、{t}にとびかかった！', anim: 'a6_jump',
     desc: '高くとんで、1人にとびかかる。',
   },
 
@@ -238,10 +238,10 @@ export const PAST_ABILITIES = {
     desc: '大きなふりこで、1人をたたく。',
   },
   m6_sc_storm: {
-    name: '砂あらし', kind: 'monster', mp: 8, target: 'enemies',
+    name: '砂嵐', kind: 'monster', mp: 8, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [150, 172], thr: 99 }, { type: 'status', status: 'blind', chance: 0.25, turns: [2, 3] }] },
-    cast: '{a}は、体をぐるりと回した！\nほこらいっぱいに、砂あらしがふきあれる！', anim: 'a6_storm',
-    desc: '砂あらしで、敵みんなにダメージ。まぼろしを見ることがある。',
+    cast: '{a}は、体をぐるりと回した！\nほこらいっぱいに、砂嵐がふきあれる！', anim: 'a6_storm',
+    desc: '砂嵐で、敵みんなにダメージ。まぼろしを見ることがある。',
   },
   m6_sc_sink: {
     name: 'すなじごく', kind: 'monster', mp: 6, target: 'enemies',

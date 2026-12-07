@@ -25,7 +25,7 @@ function storyHtml(st) {
 }
 
 function recHtml(r) {
-  const tag = r.kind === 'story' ? '物語' : 'より道';
+  const tag = r.kind === 'story' ? '物語' : '寄り道';
   return `<span class="sh-rec-tag">${tag}</span><span class="sh-rec-text">${esc(r.text)}</span>${whereHtml(r.where)}`;
 }
 
@@ -138,7 +138,7 @@ export function openShiori(menu) {
         if (st.hint) top.append(el('div', { class: 'sh-hint', text: `仲間のひとこと：${st.hint}` }));
         // 第80回 E班: ボスに 負けた 時に 出た ヒント（勝つと 消える）
         for (const b of st.bossHints || []) b.hints.forEach((h, i) => top.append(el('div', { class: 'sh-hint', text: `ボスのヒント${i + 1}：${h}` })));
-        if (st.end) top.append(el('div', { class: 'sh-note', text: '物語の続きは、アップデートを待とう。それまでは、より道やいらいを楽しもう！' }));
+        if (st.end) top.append(el('div', { class: 'sh-note', text: '物語の続きは、アップデートを待とう。それまでは、寄り道やいらいを楽しもう！' }));
       } else {
         const t = data.tracks.find((x) => x.id === go);
         if (!t) return showMain();

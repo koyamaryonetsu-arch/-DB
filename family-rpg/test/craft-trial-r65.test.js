@@ -325,7 +325,7 @@ test('第65回 D1: 新しい 文は 使えない漢字なし・お知らせ', ()
   const files = gameFiles().filter((f) => /items-craft-r65|job-trials|monsters-trial|news/.test(f));
   assert.ok(files.some((f) => f.endsWith('items-craft-r65.js')), 'kanji-check の gameFiles に 入っている');
   for (const f of files) {
-    const bad = checkFile(f).filter((p) => p.kind === 'kanji' || p.kind === 'space');
+    const bad = checkFile(f).filter((p) => p.kind !== 'kana');
     assert.deepEqual(bad, [], f);
   }
   const n = NEWS.find((x) => x.id === 'r65-craft-trial');

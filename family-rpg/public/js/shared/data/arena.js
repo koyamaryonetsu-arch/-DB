@@ -38,7 +38,7 @@ export const ARENA_RANKS = [
   {
     rank: 3, lv: 42, champ: 'ランプの大魔人', battles: ['ar3_1', 'ar3_2', 'ar3_3'],
     first: { items: ['ar_genie_cape'], medals: 2 }, repeatGold: 1200,
-    hint: '体が金色に光っている間は、呪文がはね返される。武器や特技で戦おう。',
+    hint: '体が金色に光っている間は、呪文が跳ね返される。武器や特技で戦おう。',
   },
   {
     rank: 4, lv: 45, champ: '太陽と月の剣士', battles: ['ar4_1', 'ar4_2', 'ar4_3'],
@@ -75,27 +75,27 @@ export const ARENA_RANKS = [
   //   （第64回: 装備が 手に入りすぎない ように。強い 品は ランクごとに 1つだけ）
   {
     rank: 9, lv: 66, champ: '炎と氷の竜きょうだい', battles: ['ar9_1', 'ar9_2', 'ar9_3'], legend: true, needFlag: 'c6_clear',
-    lockText: '（千年前の、大きな時計の戦いを乗りこえると、開くらしい）',
+    lockText: '（千年前の、大きな時計の戦いを乗り越えると、開くらしい）',
     first: { items: ['ar_twin_dragon_charm'], mats: [['star_shard', 5], ['silver_shard', 5], ['limit_stone', 2]], medals: 6 }, repeatGold: 8000, repeatMats: [['limit_stone', 1]],
     hint: '竜が大きく息をすったら、次はブレス。身を守ろう。炎の竜には氷、氷の竜には炎。2ひきを同じころにたおそう。',
   },
   {
     rank: 10, lv: 74, champ: '星の大王者レグルス', battles: ['ar10_1', 'ar10_2', 'ar10_3'], legend: true, needFlag: 'c7_karim',
-    lockText: '（緑の王国の、水の神殿の戦いを乗りこえると、開くらしい）',
+    lockText: '（緑の王国の、水の神殿の戦いを乗り越えると、開くらしい）',
     first: { items: ['ar_star_king_brooch'], mats: [['star_shard', 8], ['silver_shard', 6], ['limit_stone', 3]], medals: 8 }, repeatGold: 10000, repeatMats: [['limit_stone', 1]],
     hint: 'よろいと同じ属性はすいこまれる。弱点でくだこう。たてがみがかがやいたら合体技の合図。アルタとベガを先にたおそう。',
   },
   // 第68回 C: 伝説の部 ランク11（第7章クリア〈c7_clear〉。Lv80 くらいの パーティー）。ごほうびは ランク9・10 と おなじ 形
   {
     rank: 11, lv: 82, champ: '白銀の大王者ボレアス', battles: ['ar11_1', 'ar11_2', 'ar11_3'], legend: true, needFlag: 'c7_clear',
-    lockText: '（千年前の、雪と氷の山の戦いを乗りこえると、開くらしい）',
+    lockText: '（千年前の、雪と氷の山の戦いを乗り越えると、開くらしい）',
     first: { items: ['ar_silver_north_star'], mats: [['star_shard', 10], ['silver_shard', 8], ['limit_stone', 4]], medals: 10 }, repeatGold: 12000, repeatMats: [['limit_stone', 1]],
     hint: 'こおった体には、炎いがいはほとんど効かない。炎でとかすと大チャンス！雪だるまと雪の子は、王者をまたこおらせる。先にたおそう。',
   },
   // 第74回 C: 伝説の部 ランク12（第8章 第2幕クリア〈c8_hades〉。Lv86 くらいの パーティー）。ごほうびは ランク9〜11 と おなじ 形
   {
     rank: 12, lv: 88, champ: '深海の大王者リヴァイアス', battles: ['ar12_1', 'ar12_2', 'ar12_3'], legend: true, needFlag: 'c8_hades',
-    lockText: '（千年前の、海の底の青い火の戦いを乗りこえると、開くらしい）',
+    lockText: '（千年前の、海の底の青い火の戦いを乗り越えると、開くらしい）',
     first: { items: ['ar_deep_sea_pearl'], mats: [['star_shard', 12], ['silver_shard', 10], ['limit_stone', 5]], medals: 12 }, repeatGold: 14000, repeatMats: [['limit_stone', 1]],
     hint: 'あわのよろいは、どんな攻撃でも1回当たると1つはじける。ふつうの攻撃や、みんなをねらう技で、あわをわろう。あわがなくなったら大チャンス！あわが多いほど、大うずしおは強いぞ。',
   },

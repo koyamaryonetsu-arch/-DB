@@ -33,7 +33,7 @@ export const FRIENDS_C7I = {
     growth: { hp: 1.05, mp: 0.55, str: 1.25, def: 1.0, agi: 1.0, mag: 0.55, heal: 0.5 },
     learn: [[1, 'm_swing'], [4, 'm7n_tg_spear'], [9, 'baikiruto'], [14, 'm7n_tg_march'], [20, 'm7n_tg_cheer']],
     gear: { weapons: ['spear'], armor: ['heavy', 'cloth'], shield: true, head: 'helm' },
-    note: '魔女の手下だったゴブリン。仲間になると、だれかがかつたびに、「ばんざーい！」と大さわぎする。',
+    note: '魔女の手下だったゴブリン。仲間になると、だれかがかつたびに、「ばんざーい！」と大騒ぎする。',
   },
   // 物質 C（1/16）
   ice_mirror: {
@@ -41,7 +41,7 @@ export const FRIENDS_C7I = {
     growth: { hp: 0.95, mp: 1.15, str: 0.75, def: 1.2, agi: 0.85, mag: 1.3, heal: 0.75 },
     learn: [[1, 'hyado'], [4, 'm7n_im_beam'], [9, 'sukara'], [14, 'm7n_im_frost'], [20, 'hyadaruko']],
     gear: { weapons: [], armor: [], shield: true, head: false },
-    note: '女王のといかけにこたえていた、魔法の鏡。仲間になると、「この世で一番がんばったのは、あなたです」と、毎ばんほめてくれる。',
+    note: '女王のといかけにこたえていた、魔法の鏡。仲間になると、「この世で一番がんばったのは、あなたです」と、毎晩ほめてくれる。',
   },
   // せいれい A（なりにくい 1/26）
   blizzard: {

@@ -1004,7 +1004,7 @@ export class Battle {
           this.pendingEnd = { outcome: 'flee' };
         } else {
           this.fleeBonus += 0.12;
-          ev.lines.push('しかし回りこまれてしまった！');
+          ev.lines.push('しかし回り込まれてしまった！');
         }
         break;
       }
@@ -2007,7 +2007,7 @@ export class Battle {
     if (info.nonLethal && dmg >= t.hp) {
       dmg = Math.max(0, t.hp - 1);
       if (dmg <= 0) {
-        ev.lines.push(`${c.name}は手かげんした。`);
+        ev.lines.push(`${c.name}は手加減した。`);
         ev.results.push({ id: t.id, dmg: 0 });
         return;
       }
@@ -2069,7 +2069,7 @@ export class Battle {
     if (!g) return dmg;
     if (!ev.foreseen) {
       ev.foreseen = true;
-      ev.lines.push(`${g.name}は、大技の予兆を見ぬいていた！`);
+      ev.lines.push(`${g.name}は、大技の予兆を見抜いていた！`);
     }
     return Math.max(1, Math.round(dmg * JOBS[g.job].passive.foresee));
   }

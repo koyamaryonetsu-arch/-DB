@@ -28,10 +28,10 @@ const RB = { src: 'reborn' };
 export const ALCHEMY_POT = 'alchemy_pot';
 export const ALCHEMY_MEMO = 'alchemy_memo';
 const USE = {
-  alchemy_pot: { name: 'れん金がま', type: 'key', desc: '装備や道具を2〜3こ入れて少し歩くと、新しい物ができる、ふしぎな大きいかま。メニューの「道具」のいちばん上から使う。' },
+  alchemy_pot: { name: '錬金がま', type: 'key', desc: '装備や道具を2〜3こ入れて少し歩くと、新しい物ができる、ふしぎな大きいかま。メニューの「道具」のいちばん上から使う。' },
   alchemy_memo: {
-    name: 'れん金のメモ', type: 'use', price: 0, sell: 10, target: 'self', battle: false, field: true,
-    effect: { type: 'alchemyMemo' }, desc: 'れん金がまの使い方が書いてあるメモ。読むと、れん金のレシピが1つわかる。',
+    name: '錬金のメモ', type: 'use', price: 0, sell: 10, target: 'self', battle: false, field: true,
+    effect: { type: 'alchemyMemo' }, desc: '錬金がまの使い方が書いてあるメモ。読むと、錬金のレシピが1つわかる。',
   },
   jou_herb: {
     name: '上薬草', type: 'use', price: 0, sell: 12, target: 'ally', battle: true, field: true,
@@ -60,12 +60,12 @@ const GEAR = {
   // 第2章（店 ランク4 → 5）
   ocean_whip: { ...W('whip', 5, 3), ...AL, name: '大海原のムチ', resist: { ice: 0.8 }, onHit: { status: 'paralyze', chance: 0.15 }, desc: '大王イカの足と竜のうろこのムチ。ときどき敵をマヒさせ、氷に強い。' },
   fujin_helm: { ...H(5, 3, true), ...AL, name: '風神のかぶと', bonus: { agi: 5, hp: 10 }, resist: { wind: 0.7, bolt: 0.8 }, desc: '風の神のかぶと。素早さが上がり、風と雷に強い。' },
-  otohime_shield: { ...S(5, 3), ...AL, name: 'おと姫のたて', bonus: { heal: 5, hp: 12 }, resist: { ice: 0.75 }, desc: '海の底のお城のお姫様のたて。回復の力とHPが上がり、氷に強い。' },
+  otohime_shield: { ...S(5, 3), ...AL, name: '乙姫のたて', bonus: { heal: 5, hp: 12 }, resist: { ice: 0.75 }, desc: '海の底のお城のお姫様のたて。回復の力とHPが上がり、氷に強い。' },
   // 第3章（店 ランク5 → 6・7）
   winter_goddess_robe: { ...A('cloth', 6, 3), ...AL, name: '冬の女神のころも', bonus: { hp: 20, mag: 5 }, resist: { ice: 0.6 }, desc: '雪の国の女神のころも。だれでも装備でき、氷にとても強い。' },
-  hephaestus_hammer: { ...W('axe', 6, 4), ...AL, name: 'ヘパイストスのつち', bonus: { str: 6, def: 3 }, resist: { fire: 0.75 }, crit: 0.03, desc: 'かじ屋の神のつち。炎に強く、会心が出やすい。' },
+  hephaestus_hammer: { ...W('axe', 6, 4), ...AL, name: 'ヘパイストスのつち', bonus: { str: 6, def: 3 }, resist: { fire: 0.75 }, crit: 0.03, desc: '鍛冶屋の神のつち。炎に強く、会心が出やすい。' },
   walpurgis_broom: { ...W('staff', 7, 4), ...AL, name: 'ワルプルギスのほうき', bonus: { mag: 30, agi: 6 }, resist: { fire: 0.8 }, mpRegen: 2, desc: '魔女たちの夜まつりのほうき。呪文の力がとても上がり、行動するたびにMPが2回復する。' },
-  gae_bolg: { ...W('spear', 7, 4), ...AL, name: 'ゲイボルグ', bonus: { str: 5 }, crit: 0.06, desc: '投げれば30のトゲに分かれるという、英ゆうのやり。会心がとても出やすい。' },
+  gae_bolg: { ...W('spear', 7, 4), ...AL, name: 'ゲイボルグ', bonus: { str: 5 }, crit: 0.06, desc: '投げれば30のトゲに分かれるという、英雄のやり。会心がとても出やすい。' },
   // 第4章（店 ランク6 → 7）
   ifrit_sword: { ...W('sword', 7, 4), ...AL, name: 'イフリートの剣', bonus: { str: 6 }, resist: { fire: 0.7 }, onHit: { status: 'sleep', chance: 0.08 }, desc: '炎の魔神の力が宿る剣。炎に強く、ときどき敵をねむらせる。' },
   pharaoh_staff: { ...W('staff', 7, 4), ...AL, name: 'ファラオのつえ', bonus: { heal: 26, mag: 10 }, resist: { dark: 0.75 }, mpRegen: 2, desc: '古代の王のつえ。回復の力がとても上がり、闇に強い。行動するたびにMPが2回復する。' },

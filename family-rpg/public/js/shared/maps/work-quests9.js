@@ -44,8 +44,8 @@ const after = (done) => ({ all: [OPEN, done] });
 // [id, 名前, 絵, だいほん, x, y, opts]（fixed … その いちに 置く。ほかは ちかくの あいた ゆかを さがす）
 const WORK9_NPCS = [
   // 39. 大地の下の 西: かれた わき水（→ わき出た わき水）・水くみの おばあさん・3人
-  ['fq_well_rock', 'かれたわき水の岩', 'mon:fq_dry_spring', 'fq_well_rock', WELL_SPOT.x, WELL_SPOT.y, { show: until(WQ9.wellDone), fixed: true }],
-  ['fq_well_flow', 'わき出たわき水', 'mon:fq_spring_flow', 'fq_well_flow', WELL_SPOT.x, WELL_SPOT.y, { show: after(WQ9.wellDone), fixed: true }],
+  ['fq_well_rock', 'かれた湧き水の岩', 'mon:fq_dry_spring', 'fq_well_rock', WELL_SPOT.x, WELL_SPOT.y, { show: until(WQ9.wellDone), fixed: true }],
+  ['fq_well_flow', '湧き出た湧き水', 'mon:fq_spring_flow', 'fq_well_flow', WELL_SPOT.x, WELL_SPOT.y, { show: after(WQ9.wellDone), fixed: true }],
   ['fq_well_host', '水くみのおばあさんチャプ', 'c9b_folk4', 'fq_well_host', 17, 39, { show: SHOWN }],
   ['fq_well_v1', '水くみの子どもポチャ', 'c9b_kid', 'fq_well_v1', 13, 37, { show: SHOWN }],
   ['fq_well_v2', '石切りのおじさんゴロン', 'c9b_folk1', 'fq_well_v2', 19, 42, { show: SHOWN }],
@@ -55,13 +55,13 @@ const WORK9_NPCS = [
   ['fq_kinoko_host', 'キノコ畑のおじさんポムル', 'c9b_folk3', 'fq_kinoko_host', 49, 35, { show: SHOWN }],
   ['fq_kinoko_v1', '夜番のむすめキララ', 'c9b_folk2', 'fq_kinoko_v1', 49, 39, { show: SHOWN }],
   ['fq_kinoko_v2', 'ものしりのおじいさんトンボ', 'c9b_folk1', 'fq_kinoko_v2', 34, 34, { show: SHOWN }],
-  ['fq_kinoko_v3', '食いしんぼうの子どもポップ', 'c9b_kid', 'fq_kinoko_v3', 45, 31, { show: SHOWN, wander: 1 }],
+  ['fq_kinoko_v3', '食いしん坊の子どもポップ', 'c9b_kid', 'fq_kinoko_v3', 45, 31, { show: SHOWN, wander: 1 }],
   // 41. 大地の下の 北西: ゆうれいの 声が する われめ・見回りの おにいさん・3人
   ['fq_ghost_spot', 'ひゅうひゅう鳴るわれめ', 'mon:fq_ghost_crack', 'fq_ghost_spot', GHOST_SPOT.x, GHOST_SPOT.y, { show: SHOWN, fixed: true }],
   ['fq_ghost_host', '見回りのおにいさんトッポ', 'c9b_folk3', 'fq_ghost_host', 5, 11, { show: SHOWN }],
   ['fq_ghost_v1', 'こわがりの子どもチル', 'c9b_kid', 'fq_ghost_v1', 13, 9, { show: SHOWN }],
   ['fq_ghost_v2', '石ひろいのおばさんカララ', 'c9b_folk4', 'fq_ghost_v2', 5, 5, { show: SHOWN }],
-  ['fq_ghost_v3', '年よりの見回りゴンじい', 'c9b_folk1', 'fq_ghost_v3', 17, 7, { show: SHOWN }],
+  ['fq_ghost_v3', '年寄りの見回りゴンじい', 'c9b_folk1', 'fq_ghost_v3', 17, 7, { show: SHOWN }],
 ];
 export const WORK9_NPC_IDS = WORK9_NPCS.map((r) => r[0]);
 

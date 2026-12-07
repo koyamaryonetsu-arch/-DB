@@ -227,10 +227,10 @@ export function c9dPresent(scene, ev) {
   if (ev.c9mSplit) { scene.shake?.(400, 4); warn(pt(ev.c9mSplit.wake === false ? 'ムウが2体に分かれた！2体とも、たおそう！' : 'ムウが2体に分かれた！同じくらいにけずろう！', 'ムウが2体に分かれた！')); }
   if (ev.c9mKO) good(pt(`${nm(ev.c9mKO.id)}がばたんきゅう！${nm(ev.c9mKO.by)}はへとへとで起こせない！`, `${nm(ev.c9mKO.id)}がばたんきゅう！`));
   if (ev.c9mWake) warn(pt('すぐ起こされた…！2体とも、へとへとにしてから、たおそう！', 'すぐ起こされた…！'));
-  if (ev.c9mAngry) warn(pt('仲間はずれは、いやだ！HPの多い方がおこった！', '仲間はずれは、いやだ！'));
+  if (ev.c9mAngry) warn(pt('仲間外れは、いやだ！HPの多い方がおこった！', '仲間外れは、いやだ！'));
   if (ev.c9mBeamUp) warn(pt(`！おかしビームが来る…ねらいは${nm(ev.c9mBeamUp.aim)}！防御で守ろう！`, `ねらいは${nm(ev.c9mBeamUp.aim)}！防御！`));
   if (ev.c9mBeam) {
-    if (ev.c9mBeam.blocked) good(pt('防御で、おかしビームをはね返した！', 'はね返した！'), 'sparkle');
+    if (ev.c9mBeam.blocked) good(pt('防御で、おかしビームを跳ね返した！', '跳ね返した！'), 'sparkle');
     else warn(pt(`${nm(ev.c9mBeam.to)}がおかしにされた！スピカの星のうたでなおそう！`, `${nm(ev.c9mBeam.to)}がおかしに！`));
   }
   if (ev.c9mDoonUp) warn(pt('！いっしょにドーンが来る！「防御」でそなえよう！', 'ドーンが来る！防御！'));

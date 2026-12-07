@@ -129,13 +129,13 @@ export function caught10b(world, s, why) {
   runSteps(world, s, [
     ['sfx', why === 'owl' ? 'encounter' : 'rumble'],
     ...(why === 'owl'
-      ? [['say', null, 'ホーッ！ホーッ！\n見はりのフクロウに、見つかった！']]
+      ? [['say', null, 'ホーッ！ホーッ！\n見張りのフクロウに、見つかった！']]
       : [['shake'], ['say', null, 'グルル…！\nねむっていたけものが、目をさました！\n（あわてて、部屋の入口まで、にげた）']]),
     ['fade', 'out'],
     ['teleport', s.map, E.x + 0.5, E.y + 0.5, 'up'],
     ['fade', 'in'],
     ...(fight ? [['battle', bid]] : []),
-    ...(ease ? [['say', null, '（見はりが、1ぴき、どこかへ、とんでいった…）']] : []),
+    ...(ease ? [['say', null, '（見張りが、1ぴき、どこかへ、とんでいった…）']] : []),
   ]);
   return true;
 }

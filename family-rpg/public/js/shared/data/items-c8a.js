@@ -81,9 +81,9 @@ const BOSS = {
 // ───── 時をこえる手紙の ごほうび（src: 'letter7'。千年前で うめた 物が、今の その 場所で 見つかる）─────
 const LT = { src: 'letter7' };
 const LETTER = {
-  c8al_oasis_necklace: { ...C(4), ...LT, name: 'オアシスの首かざり', bonus: { hp: 46, str: 14, mag: 14, agi: 14, heal: 12 }, resist: { fire: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった首かざり。だれでも装備でき、すべての力が上がる。' },
+  c8al_oasis_necklace: { ...C(4), ...LT, name: 'オアシスの首飾り', bonus: { hp: 46, str: 14, mag: 14, agi: 14, heal: 12 }, resist: { fire: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった首飾り。だれでも装備でき、すべての力が上がる。' },
   c8al_carpet_gi: { ...A('gi', 4, LK), ...LT, name: '魔法のじゅうたんの道着', bonus: { str: 14, agi: 15, hp: 34 }, resist: { wind: 0.8, confuse: 0.7 }, desc: '空とぶじゅうたんと同じ、もようの道着。力と素早さが上がる。こんらんしにくい。' },
-  c8al_sultan_crown: { ...H(true, 4, LK), ...LT, name: '王さまのかんむり', bonus: { hp: 44, def: 6, mag: 6 }, resist: { dark: 0.8, confuse: 0.6 }, desc: '千年前の王さまが、むすこのためにうめたかんむり。闇に強く、こんらんしにくい。' },
+  c8al_sultan_crown: { ...H(true, 4, LK), ...LT, name: '王様のかんむり', bonus: { hp: 44, def: 6, mag: 6 }, resist: { dark: 0.8, confuse: 0.6 }, desc: '千年前の王様が、むすこのためにうめたかんむり。闇に強く、こんらんしにくい。' },
 };
 
 for (const it of [...Object.values(TREASURE), ...Object.values(BOSS), ...Object.values(LETTER)]) {

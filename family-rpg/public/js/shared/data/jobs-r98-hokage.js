@@ -48,13 +48,13 @@ export const KIZUNA_HOKAGE = {
     hh_ishi: {
       name: '火の意志・八竜', kana: 'ひのいしはちりゅう', kind: 'skill', job: 'hachiryu_hokage', mp: 20, target: 'allies', role: 'sup',
       effect: { type: 'multi', parts: [{ type: 'buff', stat: 'atk', mult: 1.35, dur: 45 }, { type: 'cure', statuses: STATUS_ALL }, { type: 'mpHeal', base: [3, 5] }] },
-      desc: '受けつがれる火の意志で、仲間全員の攻撃力を上げて、悪いじょうたいを治す。MPも少し回復する。', cast: '{a}「仲間の思いは、全部おれがせおっていく！」', anim: 'warcry',
+      desc: '受け継がれる火の意志で、仲間全員の攻撃力を上げて、悪いじょうたいを治す。MPも少し回復する。', cast: '{a}「仲間の思いは、全部おれがせおっていく！」', anim: 'warcry',
     },
     // ── 烈火から（火竜・守る 忍び・花火）──
     hh_ryu: {
       name: '火竜をよぶ・火影', kana: 'かりゅうをよぶほかげ', kind: 'skill', job: 'hachiryu_hokage', mp: 7, target: 'self', role: 'dmg',
       effect: { type: 'r85bRyu', set: 'hokage', pow: 1.15 },
-      desc: '火竜を1ぴきよび出す。さいは・なだれ・せつな・れっしんの4ひきから、自分で選ぶ。火竜ごとに、やくめとMPがちがう。', cast: '{a}の右うでに、竜の印がうかび上がった…！', anim: 'r85b_call',
+      desc: '火竜を1ぴき呼び出す。さいは・なだれ・せつな・れっしんの4ひきから、自分で選ぶ。火竜ごとに、やくめとMPがちがう。', cast: '{a}の右腕に、竜の印が浮かび上がった…！', anim: 'r85b_call',
     },
     hh_hime: {
       name: '里を守る忍び', kana: 'さとをまもるしのび', kind: 'skill', job: 'hachiryu_hokage', mp: 8, target: 'ally', role: 'sup',

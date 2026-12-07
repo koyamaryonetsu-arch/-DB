@@ -176,7 +176,7 @@ function buildG1() {
   const I = P.iceBud;
   m.gates.push({ x: I.x, y: I.y, closed: T.C10A_ICEBUD, open: T.C10A_FIREBLOOM, flag: C10A_BONUS.green });
   m.actions.push({ x: I.x, y: I.y, script: 'c10g_icebud', show: { not: [C10A_BONUS.green] } });
-  m.areaName = (x, y) => (y >= 25 ? '根の国　下の原' : y >= 12 ? '根の国　まん中の原' : x <= 11 ? '根の国　西の高い台' : '根の国　上の段');
+  m.areaName = (x, y) => (y >= 25 ? '根の国　下の原' : y >= 12 ? '根の国　真ん中の原' : x <= 11 ? '根の国　西の高い台' : '根の国　上の段');
   return m;
 }
 function buildG2() {

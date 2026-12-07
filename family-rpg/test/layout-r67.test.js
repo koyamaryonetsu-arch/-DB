@@ -56,5 +56,5 @@ test('第67回 ボタンの配置: 設定に 入口・漢字の きまり', asyn
   const { gameFiles, checkFile } = await import('../tools/kanji-check.mjs');
   const f = gameFiles().find((x) => x.replaceAll('\\', '/').endsWith('client/ui/layout.js'));
   assert.ok(f);
-  assert.deepEqual(checkFile(f).filter((p) => p.kind === 'kanji' || p.kind === 'space'), []);
+  assert.deepEqual(checkFile(f).filter((p) => p.kind !== 'kana'), []);
 });

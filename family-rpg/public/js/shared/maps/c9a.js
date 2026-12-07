@@ -25,5 +25,5 @@ export function attachC9a(maps) {
   // 第108回: ルーラ（行った 所）… ながれ星のくぼ地（第3部の 宿と 店の ある 所。くぼ地の 中では ルーラを 唱えられる）
   //   出すのは 第1幕の あと（c9_act1。職人の テントが 立つ）。着く 所は 森から 着く 所（data/rura-places.js）
   const E = CRATER_POS.enter;
-  SEA_PLACES[RURA_CRATER9A] = { name: 'ながれ星のくぼ地', map: C9A_MAP.crater, x: E.x, y: E.y, rect: [0, 0, CRATER[0].length, CRATER.length], cast: true, need: C9A.act1 };
+  SEA_PLACES[RURA_CRATER9A] = { name: '流れ星の窪地', map: C9A_MAP.crater, x: E.x, y: E.y, rect: [0, 0, CRATER[0].length, CRATER.length], cast: true, need: C9A.act1 };
 }

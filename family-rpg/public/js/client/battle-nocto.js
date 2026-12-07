@@ -141,13 +141,13 @@ export function noctoPresent(scene, ev, fx, anim, actor) {
   }
   if (fx.type === 'telegraph' && actor?.species === NOCTO) {
     g.audio.sfx('warn');
-    scene.banner('！きずなくだきの前ぶれ！身を守れ！', 'danger');
+    scene.banner('！きずなくだきの前触れ！身を守れ！', 'danger');
   }
   if (ev.nsBond) {
     if (ev.nsBond.broke) scene.banner('合体技のよやくが、くだかれた…！', 'danger');
     else if (ev.nsBond.guarded.length) {
       g.audio.sfx('sparkle');
-      scene.banner('きずなを守りぬいた！', 'combo');
+      scene.banner('きずなを守り抜いた！', 'combo');
     }
   }
   noctoMarks(scene);

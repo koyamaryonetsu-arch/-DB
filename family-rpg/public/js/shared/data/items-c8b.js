@@ -52,7 +52,7 @@ const TREASURE = {
   // 7階（休み所）
   c8bt_lantern_staff: { ...W('staff', 4, K[7]), ...TK, name: 'たましいのランタンのつえ', bonus: { mag: 39, heal: 33 }, mpRegen: 1, resist: { dark: 0.8 }, desc: '先に、青いランタンをさげたつえ。魔力と回復の力が上がる。行動するたびにMPが1もどる。' },
   // 8階（ボスの 間の 前）
-  c8bt_yomi_dagger: { ...W('dagger', 4, K[8]), ...TK, name: 'よみの青火の短剣', bonus: { agi: 16, str: 10 }, crit: 0.03, resist: { fire: 0.85 }, desc: '青い火のように、すき通った刀身の短剣。今までのどの短剣よりも強い。会心が出やすい。' },
+  c8bt_yomi_dagger: { ...W('dagger', 4, K[8]), ...TK, name: 'よみの青火の短剣', bonus: { agi: 16, str: 10 }, crit: 0.03, resist: { fire: 0.85 }, desc: '青い火のように、透き通った刀身の短剣。今までのどの短剣よりも強い。会心が出やすい。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────
@@ -65,12 +65,12 @@ const BOSS = {
   },
   c8i_imp_club: {
     ...W('bat', 5, 1.92), ...PB, boss: 'c8_painpanic', name: '小おにのばけばけこんぼう', bonus: { str: 16, agi: 12 }, crit: 0.03, resist: { fire: 0.85 },
-    desc: '小おにたちが、ばけるときにふり回していたこんぼう。今までのどのこんぼうよりも強い。会心が出やすい。',
+    desc: '小おにたちが、ばけるときに振り回していたこんぼう。今までのどのこんぼうよりも強い。会心が出やすい。',
   },
   // よみの王ハデロス: 1人 1つの アクセサリーと、よみの王の二またのやり（今までで いちばん 強い やり）
   c8h_flame_charm: {
     ...C(3), ...PB, boss: 'c8_hades', unique: true, name: 'よみの王の青い炎', bonus: { hp: 112, str: 31, def: 28, mag: 32, agi: 28, heal: 24 }, resist: { fire: 0.6, dark: 0.6 },
-    desc: 'ハデロスのかみの毛からこぼれた、小さな青い炎。もう、あつくない。だれでも装備でき、すべての力が大きく上がる。炎と闇に強い。',
+    desc: 'ハデロスの髪の毛からこぼれた、小さな青い炎。もう、あつくない。だれでも装備でき、すべての力が大きく上がる。炎と闇に強い。',
   },
   c8h_bident: {
     ...W('spear', 5, 1.94), ...PB, boss: 'c8_hades', name: 'よみの王の二またのやり', bonus: { str: 20, mag: 14 }, resist: { fire: 0.8, dark: 0.8 },
@@ -81,7 +81,7 @@ const BOSS = {
 // ───── 時をこえる手紙の ごほうび（src: 'letter7'。千年前で うめた 物が、今の その 場所で 見つかる）─────
 const LT = { src: 'letter7' };
 const LETTER = {
-  c8bl_coral_necklace: { ...C(4), ...LT, name: '赤さんごの首かざり', bonus: { hp: 48, str: 14, mag: 15, agi: 14, heal: 13 }, resist: { fire: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった赤いさんごの首かざり。だれでも装備でき、すべての力が上がる。' },
+  c8bl_coral_necklace: { ...C(4), ...LT, name: '赤さんごの首飾り', bonus: { hp: 48, str: 14, mag: 15, agi: 14, heal: 13 }, resist: { fire: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった赤いさんごの首飾り。だれでも装備でき、すべての力が上がる。' },
   c8bl_tide_gi: { ...A('gi', 4, LK), ...LT, name: 'しおさいの道着', bonus: { str: 15, agi: 15, hp: 36 }, resist: { bolt: 0.85, paralyze: 0.7 }, desc: '波の音のような、青いもようの道着。力と素早さが上がる。しびれにくい。' },
   c8bl_shell_crown: { ...H(false, 4, LK), ...LT, name: '大貝のかんむり', bonus: { hp: 42, mag: 10, heal: 8 }, resist: { fire: 0.85, dark: 0.8 }, desc: '千年前の海の、村長の家につたわるかんむり。闇に強く、炎に少し強い。' },
 };

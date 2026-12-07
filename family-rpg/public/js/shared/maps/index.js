@@ -82,7 +82,7 @@ const OVERWORLD_NPCS = [
   npc('luca_plaza', 'ルカ', V(19, 13), 'luca', 'luca_after', { show: { all: ['c1_clear'] } }),
   npc('dog', 'ポチ', V(4, 5), 'dog', 'dog', { wander: 1 }),
   npc('v_shop', 'よろず屋のおじさん', V(23, 3), 'merchant', 'shop_village'),
-  npc('v_priest', '神父さま', V(6, 18), 'priest', 'church', { dir: 'down' }),
+  npc('v_priest', '神父様', V(6, 18), 'priest', 'church', { dir: 'down' }),
   npc('v_guard', '見張りのドンク', V(15, 1), 'guard', 'village_guard', { show: { not: ['p_attack'] } }),
   npc('v_guard_b', '見張りのポルン', V(16, 1), 'guard', 'village_guard', { show: { not: ['p_attack'] } }),
   npc('v_guard2', '見張りのドンク', V(13, 1), 'guard', 'village_guard', { show: { all: ['p_attack'] } }),
@@ -110,7 +110,7 @@ const OVERWORLD_NPCS = [
   npc('item_keeper', '道具屋のむすめ', TW(41, 13), 'girl', 'shop_item'),
   npc('innkeeper', '宿屋のおかみ', TW(41, 23), 'woman', 'inn'),
   npc('salon_keeper', '美容師のアンナ', TW(18, 24), 'stylist', 'salon', { dir: 'down' }),
-  npc('t_priest', '神父さま', TW(7, 30), 'priest', 'church'),
+  npc('t_priest', '神父様', TW(7, 30), 'priest', 'church'),
   npc('carpenter', '大工のガンテツ', TW(38, 31), 'carpenter', 'carpenter'),
   npc('star_granny', '星集めのおばあさん', TW(17, 31), 'elder', 'star_granny'),
   npc('mike_girl', 'リリ', TW(27, 20), 'girl', 'mike_girl', { wander: 1 }),
@@ -126,7 +126,7 @@ const OVERWORLD_NPCS = [
   npc('tm_hunter', '宝探しのダイゴ', TW(34, 27), 'treasure_hunter', 'tm_hunter', { show: { all: ['c1_clear'] } }),
   // 預かり所と ふしぎなかじ屋（南門の 東の たてもの。facilities.js）
   npc('town_banker', '預かり所のおねえさん', TW(27, 29), 'banker', 'bank_town'),
-  npc('town_smith', 'かじ屋の親方', TW(31, 29), 'smith', 'forge_town'),
+  npc('town_smith', '鍛冶屋の親方', TW(31, 29), 'smith', 'forge_town'),
   // 第37回: 乗り物屋（南の 広場の 下。data/vehicles.js）
   npc('vehicle_keeper', '乗り物屋のハヤテ', TW(29, 24), 'vehicle_keeper', 'vehicle_shop', { dir: 'down' }),
   // 第43回 C: 魔物あずかり所（町長の 家の 東の 小屋。world/storage.js）
@@ -179,7 +179,7 @@ export const BOARD_NAMES = {
   salon: '美容室',
   general: 'よろず屋', weapon: '武器屋', armor: '防具屋', arms: '武器と防具の店', item: '道具屋', inn: '宿屋',
   church: '教会', bar: '酒場', temple: '星の神殿', harbor: '港長の家',
-  bank: '預かり所', smith: 'かじ屋',
+  bank: '預かり所', smith: '鍛冶屋',
   // 第37回
   vehicle: '乗り物屋',
   // 第43回 C

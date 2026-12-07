@@ -17,7 +17,7 @@ export const HIRA_R86A_ABILITIES = {
   hi_nihiki: sk('ryujin_kenshi', {
     name: '二ひきの竜のきば', kana: 'にひきのりゅうのきば', mp: 24, target: 'enemies', sword: true,
     effect: { type: 'phys', mult: 0.95, hits: 2, r86a: 'dual' },
-    desc: '雷の竜と火の竜が、敵全体に2回ずつかみつく。1体ずつ、今の玉の属性と炎の、よく効く方で当たる。', cast: '{a}の刀から、2ひきの竜がとび出した！', anim: 'r86a_senpu',
+    desc: '雷の竜と火の竜が、敵全体に2回ずつかみつく。1体ずつ、今の玉の属性と炎の、よく効く方で当たる。', cast: '{a}の刀から、2ひきの竜が飛び出した！', anim: 'r86a_senpu',
   }),
 };
 

@@ -189,7 +189,7 @@ function setupDuo(b, duo, lines) {
     `${MOON_SHORT}「ひめさま。こんどこそ、おむかえにあがりました。」`,
     cf.mech
       ? `（前に出ているほうのしかけだけが、きく！今は${MIRROR_SHORT}が前。まくの色は${colorLabel(b.c11d.veil[0])}。同じ色の「音を鳴らす」で、まくがわれる！）`
-      : `（2人は、前とうしろで、入れかわりながら戦う！前に出ているほうが、強いわざを使ってくる）`,
+      : `（2人は、前とうしろで、入れ替わりながら戦う！前に出ているほうが、強いわざを使ってくる）`,
   );
 }
 // ミラーレの 色の まく（前の 色と かさならない 1色）
@@ -1032,7 +1032,7 @@ function duoKnee(b, t, ev) {
   if (ev) {
     post(ev).push(
       t.c11u.role === 'mirror' ? `${MIRROR_SHORT}の鏡に、ピシッと、ひびが入った…！${MIRROR_SHORT}は、ふわりと下がった。` : `${MOON_SHORT}は、衣を、しずかにたたんだ…。${MOON_SHORT}は、雲の車にこしをおろした。`,
-      `（もう、入れかわらない！${other.name}が、ずっと前にいる！）`,
+      `（もう、入れ替わらない！${other.name}が、ずっと前にいる！）`,
     );
     ev.c11dKnee = { id: t.id, front: st.front };
     ev.warn = true;

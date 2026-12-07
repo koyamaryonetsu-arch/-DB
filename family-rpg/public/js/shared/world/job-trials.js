@@ -73,7 +73,7 @@ export async function keeperTalk(run) {
       say(`見事、${trialName(id, T.n, c)}の修行をやりとげたな。`),
       say(`いよいよ、${masterName(id, c)}のまぼろしとの戦いじゃ。\nまぼろしは、${J}の技を使ってくるぞ。`),
       say(`強さは、Lv${T.lv}くらいの者と同じくらいじゃ。\n負けても、お金はへらぬ。${fam ? '\nそばにいる家族も、いっしょに戦えるぞ。' : ''}`),
-      ['choice', '師しょうのまぼろしと戦う？', ['戦う', 'やめる'], [
+      ['choice', '師匠のまぼろしと戦う？', ['戦う', 'やめる'], [
         [['call', (r) => trialBattle(r, id, T.n)]],
         [say('じゅんびができたら、また来るがよい。')],
       ]],
@@ -172,7 +172,7 @@ export async function trialBattle(run, id, n) {
   if (res === 'lose') {
     return run.runSteps([
       note('気がつくと、神殿でたおれていた…。\n（お金はへっていない。HPとMPはもどった）'),
-      say('まぼろしとはいえ、師しょうの力は本物じゃ。\n強くなって、また来るがよい。'),
+      say('まぼろしとはいえ、師匠の力は本物じゃ。\n強くなって、また来るがよい。'),
     ]);
   }
   return run.runSteps([say('戦いが止まったようじゃな。\nまた来るがよい。')]);

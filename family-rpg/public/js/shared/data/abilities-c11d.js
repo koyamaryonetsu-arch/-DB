@@ -55,13 +55,13 @@ export const C11D_ABILITIES = {
   // ── てかがみ ──
   m11d_hm_beam: {
     name: 'てかがみの光', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [182, 198], thr: 99, element: 'light' }, cast: '{a}が、光をはね返して、{t}にあてた！', anim: 'c11w_beam',
-    desc: 'はね返した光で、1人に光の大きなダメージ。',
+    effect: { type: 'magic', base: [182, 198], thr: 99, element: 'light' }, cast: '{a}が、光を跳ね返して、{t}にあてた！', anim: 'c11w_beam',
+    desc: '跳ね返した光で、1人に光の大きなダメージ。',
   },
   m11d_hm_flash: {
     name: 'ちらちらはんしゃ', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [110, 124], thr: 99, element: 'light' }, cast: '{a}が、くるくる回って、光をあちこちにはね返した！', anim: 'c11w_prism',
-    desc: 'ちらちら光をはね返して、敵みんなに光のダメージ。',
+    effect: { type: 'magic', base: [110, 124], thr: 99, element: 'light' }, cast: '{a}が、くるくる回って、光をあちこちに跳ね返した！', anim: 'c11w_prism',
+    desc: 'ちらちら光を跳ね返して、敵みんなに光のダメージ。',
   },
   // ── あかつきナイト ──
   m11d_dw_slash: {
@@ -105,7 +105,7 @@ export const C11D_ABILITIES = {
   },
   m11u_hands: {
     name: '手鏡のきらきら', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [700, 740], thr: 99, element: 'light' }, cast: '{a}のまわりの手鏡が、いっせいに光をはね返した！', anim: 'c10m_hands',
+    effect: { type: 'magic', base: [700, 740], thr: 99, element: 'light' }, cast: '{a}のまわりの手鏡が、いっせいに光を跳ね返した！', anim: 'c10m_hands',
     desc: '手鏡の光で、敵みんなに光のダメージ。',
   },
   m11u_whip: {

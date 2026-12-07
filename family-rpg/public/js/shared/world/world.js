@@ -451,7 +451,7 @@ export class GameWorld {
     if (!res.ok) return this.send(s, { t: 'importResult', ok: false, text: res.reason });
     const text = {
       new: `${res.name}がやってきた！\n「だれで遊ぶ？」から選んでね。`,
-      updated: `${res.name}を、引っこしコードの新しいデータにしました。`,
+      updated: `${res.name}を、引っ越しコードの新しいデータにしました。`,
       kept: `${res.name}は、こちらのデータが同じか新しいので、そのままにしました。`,
     }[res.mode];
     if (res.mode !== 'kept') {
@@ -1053,7 +1053,7 @@ export class GameWorld {
     const c = s.char;
     c.searched = c.searched || {};
     const key = `${s.map}:${tx}:${ty}`;
-    const names = { [T.POT]: 'つぼ', [T.BARREL]: 'たる', [T.SHELF]: 'たな', [T.BOOKSHELF]: '本だな', [T.CRATE]: '箱' };
+    const names = { [T.POT]: 'つぼ', [T.BARREL]: 'たる', [T.SHELF]: 'たな', [T.BOOKSHELF]: '本棚', [T.CRATE]: '箱' };
     const nm = names[tile] || 'それ';
     // れん金がまを 持っていれば、本だなで れん金の 本を 読む（world/alchemy.js）
     const book = tile === T.BOOKSHELF && alchemyShelf(this, s, key);

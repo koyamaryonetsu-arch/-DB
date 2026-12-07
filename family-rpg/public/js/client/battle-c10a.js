@@ -237,7 +237,7 @@ export function c10aPresent(scene, ev) {
   const say = [
     !ev.c10Down && ev.c10DrillUp && [warn, '！ドリルが来る！「防御」で身を守ろう！'],
     !ev.c10Down && ev.c10BombUp && [warn, '！大カビばくだんが来る！「防御」で守ろう！'],
-    ev.c10Cool && [warn, '冷きゃく水！メカのあつさが0に…ドリルがふえる！'],
+    ev.c10Cool && [warn, '冷却水！メカのあつさが0に…ドリルがふえる！'],
     ev.c10Half && [warn, 'カビのきりが、ふえた！大カビばくだんに気をつけよう！'],
     ev.c10Mist?.kinoko?.length && [warn, `${ev.c10Mist.kinoko.map(nm).join('と')}がきのこになった！カビは、スピカの技で消そう！`],
     ev.c10Nobose?.length && [warn, `${ev.c10Nobose.map(nm).join('と')}がのぼせた！あつくなったら「防御」で休もう！`],

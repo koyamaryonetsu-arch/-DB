@@ -261,7 +261,7 @@ export function c9bPresent(scene, ev) {
   }
   if (ev.c9kBreak?.stop) good('ごちそうを取り上げた！大王はしょんぼり。', 'sparkle');
   if (ev.c9kEat) { scene.shake?.(400, 4); warn(`${DISH_LABEL[ev.c9kEat.kind]}を食べられた…！`); }
-  if (ev.c9kDark) { scene.shake?.(600, 4); scene.banner('広間が、まっ暗に…！', 'danger'); }
+  if (ev.c9kDark) { scene.shake?.(600, 4); scene.banner('広間が、真っ暗に…！', 'danger'); }
   if (ev.c9bTeru) good('スピカの光で、あたりが明るくなった！', 'sparkle');
   if (ev.c9kJumpUp) warn('！大ジャンプが来る！「防御」で身を守ろう！');
   if (ev.c9kJump) scene.shake?.(900, 10);
@@ -322,7 +322,7 @@ export function c9bCmdItems(scene, a) {
   const t = scene.c9spica?.teru;
   if (!a || !t || t.charge < t.max || !(a.abilities || []).includes(TERU) || !teruUseful(scene)) return { items, info };
   items.push({ html: '<span class="dual-cmd">スピカ：てらす</span>', value: 'c9bteru', cls: 'k-dual' });
-  info = info || 'スピカの光がたまっている！「スピカ：てらす」で、暗やみをはらおう（しばらく明るい）。';
+  info = info || 'スピカの光がたまっている！「スピカ：てらす」で、暗闇をはらおう（しばらく明るい）。';
   return { items, info };
 }
 export function c9bCmdPick(scene, a, value) {

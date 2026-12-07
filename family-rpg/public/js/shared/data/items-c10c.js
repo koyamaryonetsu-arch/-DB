@@ -34,7 +34,7 @@ const K = C10C_K, SK = C10C_SHOP_K;
 const SHOP = {
   c10cs_mail: { ...A('heavy', 0, SK.lo), name: 'むらさきのよろい', price: 47200, bonus: { hp: 24 }, desc: 'むらさきの星の音の色にそめた、よろい。HPが少し上がる。' },
   c10cs_robe: { ...A('robe', 0, SK.mid), name: 'むらさきのローブ', price: 45000, bonus: { mag: 10 }, desc: 'むらさきの糸で、ていねいにおったローブ。魔力が少し上がる。' },
-  c10cs_shield: { ...S(0, SK.mid), name: 'むらさきのたて', price: 44200, desc: 'むらさきの星が1つ、まん中にかがやく、まるいたて。' },
+  c10cs_shield: { ...S(0, SK.mid), name: 'むらさきのたて', price: 44200, desc: 'むらさきの星が1つ、真ん中にかがやく、まるいたて。' },
   c10cs_helm: { ...H(true, 0, SK.hi), name: 'むらさきのかぶと', price: 45600, bonus: { def: 8 }, desc: 'むらさきのはねかざりのついたかぶと。守りが少し上がる。' },
 };
 
@@ -46,7 +46,7 @@ const TREASURE = {
   c10it_bridge_gi: { ...A('gi', 4, K.i5), ...TI, name: '音の橋の道着', bonus: { agi: 20, str: 14 }, resist: { bolt: 0.85 }, desc: '5色の光の糸で、ぬいとった道着。素早さと力が上がる。雷に少し強い。' },
   // 少年の とりで
   c10ft_belt_mail: { ...A('heavy', 4, K.f3), ...TF, name: '工場のはがねよろい', bonus: { hp: 62, def: 10 }, resist: { fire: 0.85, blind: 0.8 }, desc: 'ベルトの工場の、はがねでできたよろい。HPと守りが上がる。炎に少し強い。' },
-  c10ft_star_shield: { ...S(4, K.f6), ...TF, name: '星あかりのたて', bonus: { hp: 58, heal: 14 }, resist: { dark: 0.85, light: 0.9 }, desc: 'びんの中の星の光を、とじこめたたて。HPと回復の力が上がる。闇に少し強い。' },
+  c10ft_star_shield: { ...S(4, K.f6), ...TF, name: '星明かりのたて', bonus: { hp: 58, heal: 14 }, resist: { dark: 0.85, light: 0.9 }, desc: 'びんの中の星の光を、とじこめたたて。HPと回復の力が上がる。闇に少し強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────

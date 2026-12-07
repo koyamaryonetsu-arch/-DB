@@ -120,12 +120,12 @@ export function itemDetail(id, mons = null, who = null) {
   const w = whoCanEquip(id, mons, who);
   if (w) lines.push(w);
   // ふしぎなかじ
-  if (it.plus) lines.push(`ふしぎなかじで${it.plus}回きたえてある（+${it.plus}）`);
+  if (it.plus) lines.push(`ふしぎな鍛冶で${it.plus}回きたえてある（+${it.plus}）`);
   // きたえられる 回数（ランクで きまる。data/forge.js の maxPlus）。店で 買える 品（★1）は きたえられない（第35回）
   const top = maxPlus(id);
-  if (top && (it.plus || 0) < top) lines.push(`ふしぎなかじで+${top}まできたえられる`);
+  if (top && (it.plus || 0) < top) lines.push(`ふしぎな鍛冶で+${top}まできたえられる`);
   else if (!top && isShopItem(id) && ['weapon', 'armor', 'shield', 'head'].includes(it.type)) lines.push('店の品（★1）なので、きたえられない');
-  if (it.type === 'mat') lines.push('ふしぎなかじの素材（ルミナの町・カモメ港のかじ屋で使う）');
+  if (it.type === 'mat') lines.push('ふしぎな鍛冶の素材（ルミナの町・カモメ港の鍛冶屋で使う）');
   return lines.filter(Boolean).join('\n');
 }
 
@@ -169,7 +169,7 @@ export function gearSummary(id, { char = null, mons = null, who = null, can = nu
   const r88 = r88Parts(id, who || char);
   fx.push(...r88.fx);
   const alc = char ? fxShort(fxListOf(char, id)) : '';
-  if (alc) fx.push(`れん金：${alc}`);
+  if (alc) fx.push(`錬金：${alc}`);
   // くわしい 文（今までの 紹介。ものがたりの 文が 先）
   const more = [it.desc || ''];
   const b = gearBaseId(id);
@@ -180,9 +180,9 @@ export function gearSummary(id, { char = null, mons = null, who = null, can = nu
   more.push(...r88.more);
   const w = whoCanEquip(id, mons, who);
   if (w) more.push(w);
-  if (it.plus) more.push(`ふしぎなかじで${it.plus}回きたえてある（+${it.plus}）`);
+  if (it.plus) more.push(`ふしぎな鍛冶で${it.plus}回きたえてある（+${it.plus}）`);
   const top = maxPlus(id);
-  if (top && (it.plus || 0) < top) more.push(`ふしぎなかじで+${top}まできたえられる`);
+  if (top && (it.plus || 0) < top) more.push(`ふしぎな鍛冶で+${top}まできたえられる`);
   else if (!top && isShopItem(id) && ['weapon', 'armor', 'shield', 'head'].includes(it.type)) more.push('店の品（★1）なので、きたえられない');
   return { stats, rank, cat, can: canText, fx, more: more.filter(Boolean) };
 }
@@ -296,7 +296,7 @@ export function abilityDetail(id, char, { brief = false } = {}) {
     const jp = char ? jobPower(char, id) : 1;
     // 上位の 技（data/skill-ups.js）は もとの 技の 職業レベルの 威力を うけつぐ
     const base = abilityFor(SKILL_UPS[id], char);
-    if (jp > 1) lines.push(`${jobLabel(a.job, char)}Lv${char.jobs?.[a.job]?.lv || 1}：威力+${Math.round((jp - 1) * 100)}%${base ? `（${base.name}の上位の技。もとの技の強さを受けつぐ）` : ''}`);
+    if (jp > 1) lines.push(`${jobLabel(a.job, char)}Lv${char.jobs?.[a.job]?.lv || 1}：威力+${Math.round((jp - 1) * 100)}%${base ? `（${base.name}の上位の技。もとの技の強さを受け継ぐ）` : ''}`);
   }
   if (a.weapon === 'blade') lines.push('剣・短剣・オノが必要');
   if (a.weapon === 'fist') lines.push('ツメか素手で使う');

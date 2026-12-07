@@ -52,7 +52,7 @@ function detailOf(r, c) {
   const box = el('div');
   if (!r.known) {
     box.append(el('div', { class: 'pb-name', text: '？？？' }),
-      el('div', { class: 'pb-pre', text: 'まだだれも知らない、幻の職業。\nきわめておく職業の、どちらかをきわめると、名前と条件がここに書きこまれる。' }));
+      el('div', { class: 'pb-pre', text: 'まだだれも知らない、幻の職業。\nきわめておく職業の、どちらかをきわめると、名前と条件がここに書き込まれる。' }));
     // うわさ（きわめておく 職業を はじめた ときだけ。名前は 出さない）
     if (JOB_HINTS[r.id] && PHANTOM_JOBS[r.id]?.masters.some((m) => c?.jobs?.[m])) box.append(el('div', { class: 'pb-hint', text: `うわさ：${JOB_HINTS[r.id]}` }));
     return box;

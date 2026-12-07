@@ -10,7 +10,7 @@ const GHOST = { spirit: 1.5, undead: 1.5, demon: 1.5 };
 export const KIZUNA_PTA = {
   job: {
     id: 'pta_kaichou', name: '伝説のPTA会長', kana: 'でんせつのぴーてぃーえーかいちょう', short: 'PTA', tier: 4, req: ['jigoku_sensei', 'saikyo_okan'], family: 'phys', color: '#b8283a',
-    desc: '子どもたちを守るためなら、おにの手も出す、伝説のPTA会長。おにの手のじごく先生と最強のおかんをきわめ、守る技としかる技をたくさん使った者だけがなれる。弱った仲間をかばい、敵をしかって弱くし、手作りのお弁当で仲間を元気にする。',
+    desc: '子どもたちを守るためなら、おにの手も出す、伝説のPTA会長。おにの手の地獄先生と最強のおかんをきわめ、守る技としかる技をたくさん使った者だけがなれる。弱った仲間をかばい、敵をしかって弱くし、手作りのお弁当で仲間を元気にする。',
     mods: { hp: 1.9, mp: 2.1, str: 1.8, def: 1.7, agi: 1.1, mag: 1.2, heal: 1.4 },
     weapons: ['staff', 'axe', 'fan', 'none'], shield: true, armor: ['cloth', 'robe', 'heavy'], helm: true,
     perLv: { hp: 1.5, def: 1, heal: 0.5 },

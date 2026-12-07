@@ -17,7 +17,7 @@
 export const JOBS_R85A = {
   tabi_madoshi: {
     id: 'tabi_madoshi', name: '大食いの旅の魔道士', kana: 'おおぐいのたびのまどうし', short: '旅魔道', tier: 1, req: ['mage', 'cook'], family: 'magic', color: '#d8402a',
-    desc: 'よく食べ、よく旅する魔道士。炎の呪文で敵をけちらし、大もり定食でHPもMPも元気になる。わるいとう賊も、こらしめてしまう。魔法使いと料理人をきわめるとなれる。',
+    desc: 'よく食べ、よく旅する魔道士。炎の呪文で敵をけちらし、大もり定食でHPもMPも元気になる。わるい盗賊も、こらしめてしまう。魔法使いと料理人をきわめるとなれる。',
     mods: { hp: 1.05, mp: 1.3, str: 0.85, def: 0.9, agi: 1.1, mag: 1.35, heal: 0.75 },
     weapons: ['staff', 'dagger'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 0.5, mp: 0.5, hp: 0.5 },

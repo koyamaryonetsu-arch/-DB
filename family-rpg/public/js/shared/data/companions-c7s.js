@@ -16,7 +16,7 @@ export const FRIENDS_C7S = {
     growth: { hp: 1.0, mp: 0.6, str: 1.15, def: 0.9, agi: 1.25, mag: 0.6, heal: 0.5 },
     learn: [[1, 'm_tackle'], [4, 'm7s_pk_jump'], [9, 'baikiruto'], [14, 'm7s_pk_splash'], [20, 'sukara']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '海からとび出す赤い魚。仲間になると、水たまりを見つけるたびに、ピョーンととびこんでしまう。',
+    note: '海から飛び出す赤い魚。仲間になると、水たまりを見つけるたびに、ピョーンととびこんでしまう。',
   },
   // ゾンビ E（1/11）
   karon: {
@@ -48,7 +48,7 @@ export const FRIENDS_C7S = {
     growth: { hp: 0.85, mp: 1.2, str: 0.9, def: 0.8, agi: 1.35, mag: 1.3, heal: 0.6 },
     learn: [[1, 'mera'], [4, 'm7s_pp_peck'], [9, 'm7s_pp_mimic'], [14, 'merami'], [20, 'm7s_pp_curse']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '船長のかたにのっていた赤いオウム。仲間になると、家族の口ぐせを、すぐに覚えてまねしてしまう。',
+    note: '船長のかたにのっていた赤いオウム。仲間になると、家族の口癖を、すぐに覚えてまねしてしまう。',
   },
 };
 

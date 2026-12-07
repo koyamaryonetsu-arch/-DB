@@ -34,7 +34,7 @@
   <div id="toast"></div>
   <div id="curtain"></div>
 </div>
-<div id="boot" style="position:fixed;left:0;right:0;bottom:22%;text-align:center;color:#ffd66b;font-size:18px;pointer-events:none;z-index:1;letter-spacing:0.1em">読みこみ中…</div>
+<div id="boot" style="position:fixed;left:0;right:0;bottom:22%;text-align:center;color:#ffd66b;font-size:18px;pointer-events:none;z-index:1;letter-spacing:0.1em">読み込み中…</div>
 <noscript>このゲームはJavaScriptが必要です。</noscript>
 <script>
 // 第109回: 「読みこみ中…」で止まった時に、わけを出す（ES5だけで書く。ゲームが始まったら何もしない）
@@ -53,7 +53,7 @@
   function file(u) { return String(u || '').replace(/^[a-z]+:\/\/[^\/]+\//i, '').replace(/[?#].*$/, ''); }
   function onError(e) {
     var el = e && e.target;
-    if (el && el !== w && el.tagName) { add('読みこめないファイル: ' + file(el.src || el.href) + '（' + el.tagName.toLowerCase() + '）'); return; }
+    if (el && el !== w && el.tagName) { add('読み込めないファイル: ' + file(el.src || el.href) + '（' + el.tagName.toLowerCase() + '）'); return; }
     var m = (e && e.message) || 'エラー';
     if (e && e.filename) m += '（' + file(e.filename) + ':' + (e.lineno || 0) + '）';
     add(m);
@@ -102,7 +102,7 @@
     var text = boot ? boot.textContent : '';
     if (text !== lastText) { lastText = text; lastAt = now(); }
     if (!box && now() - t0 >= 20000) {
-      if (errs.length || now() - lastAt > 8000 || now() - t0 > 90000) report('うまく読みこめませんでした');
+      if (errs.length || now() - lastAt > 8000 || now() - t0 > 90000) report('うまく読み込めませんでした');
     }
     setTimeout(tick, 1000);
   }

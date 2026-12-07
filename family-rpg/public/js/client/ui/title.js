@@ -53,7 +53,7 @@ export function saveWhere(game) {
   if (game.net.mode === 'server') return { short: `家族サーバー: ${game.net.family || ''}`, long: `家族サーバー「${game.net.family || 'わが家'}」につながっています`, place: `家族サーバー「${game.net.family || 'わが家'}」` };
   const st = game.net.local?.cloud;
   const state = st?.state || 'off';
-  if (state === 'loading' || state === 'asking') return { short: '☁ セーブを読みこみ中…', long: 'ひとりで遊ぶモード（セーブを読みこみ中…）', place: 'ひとりで遊ぶモード' };
+  if (state === 'loading' || state === 'asking') return { short: '☁ セーブを読み込み中…', long: 'ひとりで遊ぶモード（セーブを読み込み中…）', place: 'ひとりで遊ぶモード' };
   if (state === 'on') return { short: '☁ claude.aiにセーブ（ブラウザを閉じても消えません）', long: 'ひとりで遊ぶモード（claude.aiにセーブ）', place: 'ひとりで遊ぶモード（claude.aiにセーブ）' };
   if (state === 'error') return { short: '☁ 今はclaude.aiにセーブできていません（このブラウザには残っています）', long: 'ひとりで遊ぶモード（claude.aiにセーブ）', place: 'ひとりで遊ぶモード（claude.aiにセーブ）', warn: true };
   if (st?.inViewer) {
@@ -78,7 +78,7 @@ export function showLoading(game) {
   const asking = game.net.local?.cloud?.state === 'asking';
   ui.append(el('div', { class: 'panel center-panel', style: { width: 'min(90vw, 460px)' } },
     el('div', { class: 'win col' },
-      el('div', { class: 'gold', text: asking ? '☁ クラウドセーブの確認' : '☁ セーブを読みこんでいます…' }),
+      el('div', { class: 'gold', text: asking ? '☁ クラウドセーブの確認' : '☁ セーブを読み込んでいます…' }),
       el('div', { class: 'small', text: asking ? 'claude.aiの画面に出ている確認で「許可」を選ぶと、ブラウザを閉じてもセーブが消えなくなります。' : '少しお待ちください。' }))));
 }
 
@@ -178,7 +178,7 @@ export function showSelect(game, chars) {
     el('span', { class: 'small muted', text: chars.length ? 'カードを選ぶ（矢印キーでも動かせる）' : 'まずはキャラクターを作ろう' }),
     el('span', { class: 'row', style: { gap: '0.4em', flexWrap: 'wrap' } },
       ...syncButtons(game, () => cleanup()),
-      el('button', { class: 'btn', text: '引っこしコード', onclick: () => { cleanup(); showTransfer(game, chars); } }),
+      el('button', { class: 'btn', text: '引っ越しコード', onclick: () => { cleanup(); showTransfer(game, chars); } }),
       chars.length ? el('button', { class: 'btn danger', text: 'キャラを消す', onclick: () => delFlow() }) : null));
   wrap.append(head, list, foot);
   ui.append(wrap);
@@ -326,12 +326,12 @@ function fileButton(game, r) {
     const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
     // ファイルの 名前は 英数字だけ（日本語だと「download」に なって しまう ブラウザが ある）
     const name = `kizuna-${String(r.id || 'chara').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24)}-${ymd}.txt`;
-    const text = `きずなの紋章の引っこしコード（${r.name}）\n「② コードから連れてくる」→「ファイルから読む」で、このファイルを選んでね。\n\n${r.code}\n`;
+    const text = `きずなの紋章の引っ越しコード（${r.name}）\n「② コードから連れてくる」→「ファイルから読む」で、このファイルを選んでね。\n\n${r.code}\n`;
     const blob = new Blob([text], { type: 'text/plain' });
     try {
       const f = new File([blob], name, { type: 'text/plain' });
       if (navigator.canShare?.({ files: [f] }) && navigator.share) {
-        await navigator.share({ files: [f], title: `${r.name}の引っこしコード` });
+        await navigator.share({ files: [f], title: `${r.name}の引っ越しコード` });
         toast('ファイルを出しました');
         return;
       }
@@ -358,7 +358,7 @@ export function showTransfer(game, chars) {
   const box = el('div', { class: 'win scroll', style: { maxHeight: 'calc(88vh - var(--pad-h))' } });
   const body = el('div', { class: 'col', style: { gap: '0.6em' } });
   const close = el('button', { class: 'btn closebtn', text: '✕ 閉じる', 'aria-label': '閉じる' });
-  const head = el('div', { class: 'svc-head', style: { marginBottom: '0.3em' } }, el('span', { class: 'gold', text: '引っこしコード' }), close);
+  const head = el('div', { class: 'svc-head', style: { marginBottom: '0.3em' } }, el('span', { class: 'gold', text: '引っ越しコード' }), close);
   box.append(head, body);
   wrap.append(box);
   ui.append(wrap);
@@ -475,8 +475,8 @@ export function showTransfer(game, chars) {
       } }));
     }
     body.append(
-      el('div', { class: 'gold', text: `${r.name}の引っこしコード` }),
-      el('div', { class: 'small', text: '連れていく先の「だれで遊ぶ？」→「引っこしコード」→「② コードから連れてくる」で、このコードをはりつけてください。' }),
+      el('div', { class: 'gold', text: `${r.name}の引っ越しコード` }),
+      el('div', { class: 'small', text: '連れていく先の「だれで遊ぶ？」→「引っ越しコード」→「② コードから連れてくる」で、このコードをはりつけてください。' }),
       el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } }, ...jump),
       el('div', { class: 'small muted', text: game.net.mode === 'server' ? '同じスマホなら、このボタンだけでOK（ひとりで遊ぶサイトが開いて、連れていくか聞かれます）。' : '家に帰ってPCがついていれば、このボタンだけでOK（家族サーバーが開いて、連れていくか聞かれます）。' }),
       ...codeRows,
@@ -486,7 +486,7 @@ export function showTransfer(game, chars) {
 
   const importView = () => {
     body.innerHTML = '';
-    const ta = el('textarea', { class: 'textin codearea', rows: '5', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', placeholder: 'ここに引っこしコードをはりつける（KIZUNA-…）' });
+    const ta = el('textarea', { class: 'textin codearea', rows: '5', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', placeholder: 'ここに引っ越しコードをはりつける（KIZUNA-…）' });
     const go = el('button', { class: 'btn primary', text: '連れてくる' });
     const msg = el('div', { class: 'small' });
     // 第78回: 分けた コード（KIZUNA-5-P1/2-…）は、そろうまで ここに ためる（どの じゅんでも よい）
@@ -532,7 +532,7 @@ export function showTransfer(game, chars) {
       }
       go.disabled = true;
       msg.className = 'small';
-      msg.textContent = '読みこんでいます…';
+      msg.textContent = '読み込んでいます…';
       const r = await request(game, { t: 'importChar', code: all }, 'importResult');
       go.disabled = false;
       msg.textContent = r.text || '';
@@ -552,7 +552,7 @@ export function showTransfer(game, chars) {
       file.value = '';
       if (!f) return;
       if (f.size > 2000000) {
-        msg.textContent = 'ファイルが大きすぎます。引っこしコードのファイルを選んでね';
+        msg.textContent = 'ファイルが大きすぎます。引っ越しコードのファイルを選んでね';
         msg.className = 'small warn';
         return;
       }
@@ -563,7 +563,7 @@ export function showTransfer(game, chars) {
         text = '';
       }
       if (!text.includes('KIZUNA-')) {
-        msg.textContent = 'このファイルには、引っこしコードが入っていないみたい';
+        msg.textContent = 'このファイルには、引っ越しコードが入っていないみたい';
         msg.className = 'small warn';
         game.audio.sfx('buzz');
         return;
@@ -579,7 +579,7 @@ export function showTransfer(game, chars) {
       el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } }, go, fromFile, reset, el('button', { class: 'btn', text: '← もどる', onclick: top })),
       file,
       msg,
-      el('div', { class: 'detail', text: 'もういるキャラクターのコードなら、コードのほうが後で遊んだデータのときだけ入れかえます。' }));
+      el('div', { class: 'detail', text: 'もういるキャラクターのコードなら、コードのほうが後で遊んだデータのときだけ入れ替えます。' }));
     setTimeout(() => ta.focus(), 50);
   };
   top();
@@ -675,12 +675,12 @@ export function showCreate(game) {
       neet: 'のびしろ無限大', saiyan: '戦闘民族', youtuber: '動画で人気者', gamer: 'ゲームの達人', okan: 'みんなのおかん',
       spy: 'ひみつの任務', shonen_tantei: 'なぞを解く', neko_robot: '未来から来た', kappa: 'すもうが得意',
       rurouni: '旅の剣士でござる',
-      magician: 'タネも仕かけもない', alchemist: '形を作りかえる',
+      magician: 'タネも仕掛けもない', alchemist: '形を作り替える',
       plumber: 'ジャンプが得意',
       kishou: '明日の天気を当てる',
       hanyo_boy: 'つめとようかいの血',
       samurai_kid: '天下一のサムライになる',
-      fishing_doshi: 'のんびりつりが大すき',
+      fishing_doshi: 'のんびりつりが大好き',
       furyo: 'けんかっ早いが仲間思い',
     }[j] }));
     b.addEventListener('click', () => {
@@ -707,7 +707,7 @@ export function showCreate(game) {
         row('体', bodyOpt),
         row('かみがた', hairOpt),
         row('かみの色', hairCol, nameOf(HAIR_COLORS, 'hcol')),
-        row('目もと', faceOpt),
+        row('目元', faceOpt),
         row('はだの色', skinOpt, nameOf(SKIN_TONES, 'tone')),
         row('服の色', clothOpt),
         row('最初の職業（後で転職できる）', jobsEl),

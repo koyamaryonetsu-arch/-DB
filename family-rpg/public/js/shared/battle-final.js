@@ -42,7 +42,7 @@ export const NIGHT = 'm_sl_night';
 // 思い出の かけら（maps/memory.js の MEMORY_SHARD_FLAGS と おなじ。テストで たしかめる）・ピピの 手紙を わたした（A の フラグ）
 export const SHARD_FLAGS = ['c5_ms1', 'c5_ms2', 'c5_ms3', 'c5_ms4', 'c5_ms5', 'c5_ms6'];
 export const LETTER_FLAG = 'c5_letter_given';
-export const BOND_NAME = 'みんなの星あかり';
+export const BOND_NAME = 'みんなの星明かり';
 export const BOND_MAX = 100;
 // 手で 戦っている 家族が いる ときは、ゲージが たまってから 仲間が この 回数 動くまで、オートの 仲間は きずな技を 使わない（家族が 自分で おせる ように）
 export const BOND_WAIT = 6;
@@ -398,7 +398,7 @@ function phaseTwo(b, t, ev) {
   ev.postLines = (ev.postLines || []).concat([
     `${t.name}の体が、闇にとけていく…！`, 'まわりの景色が、ひとりぼっちの闇にのみこまれた…！',
     `${t.name}「つながりなど、食べてしまえば、だれもがひとりだ」`,
-    '（第2段階：きずなを食べる。前ぶれのあとは、身を守ろう！）',
+    '（第2段階：きずなを食べる。前触れのあとは、身を守ろう！）',
   ]);
   ev.upd.push(t);
 }

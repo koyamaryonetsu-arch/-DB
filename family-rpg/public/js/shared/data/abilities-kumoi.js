@@ -66,7 +66,7 @@ export const KUMOI_ABILITIES = {
   // ── しずみゆく島の 古い神殿 ──
   // 石の守り手
   m_keeper_stomp: {
-    name: '大地の足ぶみ', kind: 'monster', mp: 4, target: 'enemies',
+    name: '大地の足踏み', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'phys', mult: 0.85, ignoreDef: 0.15 }, cast: '{a}は、石の足で大地をふみならした！\n神殿が、ぐらぐらゆれる！', anim: 'stomp',
     desc: '大地をふみならして、敵みんなにダメージ。',
   },
@@ -150,7 +150,7 @@ export const KUMOI_ABILITIES = {
   },
   // 前ぶれ「大あごを 大きく 開けた」→ つぎの 番に 大地のみこみ（みんなに 物理。守りを 半分 むし。身を 守ると 半分）
   m_gaia_maw: {
-    name: '大地のみこみの前ぶれ', kind: 'monster', target: 'self',
+    name: '大地のみこみの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_gaia_devour' }, cast: '{a}が、大あごを大きく開けた…！\n島の土が、すいこまれていく…！', anim: 'maw_charge',
     desc: '次の番に「大地のみこみ」。身を守ろう。',
   },
@@ -172,7 +172,7 @@ export const KUMOI_ABILITIES = {
   },
   // 前ぶれ「とぐろを まいた」→ つぎの 番に 大地ゆるがし
   m_gaia_rumble: {
-    name: '大地ゆるがしの前ぶれ', kind: 'monster', target: 'self',
+    name: '大地ゆるがしの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_gaia_quake' }, cast: '{a}が、体を大きくとぐろにまいた…！\n島が、ゆれ始めた…！', anim: 'rumble_charge',
     desc: '次の番に「大地ゆるがし」。身を守ろう。',
   },
@@ -194,7 +194,7 @@ export const KUMOI_ABILITIES = {
   },
   // 前ぶれ「毒ばりが むらさきに 光った」→ つぎの 番に 毒ばりの雨（ばらばらに 6回）
   m_gaia_needle_charge: {
-    name: '毒ばりの雨の前ぶれ', kind: 'monster', target: 'self',
+    name: '毒ばりの雨の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_gaia_needles' }, cast: '{a}の先の毒ばりが、むらさきに光り始めた…！', anim: 'needle_charge',
     desc: '次の番に「毒ばりの雨」。身を守ろう。',
   },

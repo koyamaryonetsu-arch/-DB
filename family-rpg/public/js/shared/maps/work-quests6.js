@@ -51,7 +51,7 @@ const WORK6_NPCS = [
   ['fq_thd_smile', 'にこにこ雲', 'mon:fq_smile_cloud', 'fq_thd_smile', 'sea', CLOUD_SPOT.x, CLOUD_SPOT.y, { show: after(WQ6.thdGuard), fixed: true }],
   ['fq_thd_host', '漁師のおかみさんシオ', 'fq_fisher_wife', 'fq_thd_host', 'sea', 73, 54, { show: SHOWN }],
   ['fq_thd_v1', '漁師の男の子タク', 'fq_fisher_boy', 'fq_thd_v1', 'sea', 70, 51, { show: SHOWN, wander: 1 }],
-  ['fq_thd_v2', '年よりの漁師', 'fisher', 'fq_thd_v2', 'sea', 78, 55, { show: SHOWN }],
+  ['fq_thd_v2', '年寄りの漁師', 'fisher', 'fq_thd_v2', 'sea', 78, 55, { show: SHOWN }],
   ['fq_thd_v3', '天気見のおばあさん', 'fq_weather_granny', 'fq_thd_v3', 'sea', 83, 54, { show: SHOWN }],
   // 31. 星竜山のふもと: ちび竜（帰るまで）・竜守りの 見習い・竜守りの おばあさん・旅の かりゅうど・竜守りの 村の 子ども
   ['fq_drg_baby', 'まいごのちび竜', 'mon:chibi_dragon', 'fq_drg_baby', 'north', BABY_SPOT.x, BABY_SPOT.y, { show: until(WQ6.drgHome), fixed: true }],

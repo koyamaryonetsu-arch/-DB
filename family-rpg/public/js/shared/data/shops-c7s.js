@@ -8,7 +8,7 @@ export const SHOPS_C7S = {
   c7s_weapon: {
     name: 'ナギの村の武器屋',
     kind: 'weapon',
-    keeper: '村のかじ屋',
+    keeper: '村の鍛冶屋',
     hello: 'いらっしゃい！\n海の向こうの国から、船で運んできた武器だよ。\n海賊なんかに、負けるんじゃないよ！',
     items: C7_SHOP_WEAPONS,
   },
@@ -16,7 +16,7 @@ export const SHOPS_C7S = {
     name: 'ナギの村の防具屋',
     kind: 'armor',
     keeper: '村のぬい子',
-    hello: 'いらっしゃい。\n貝がらとあみで、じょうぶにぬった防具よ。\n波にぬれても、へっちゃらなんだから。',
+    hello: 'いらっしゃい。\n貝殻とあみで、じょうぶにぬった防具よ。\n波にぬれても、へっちゃらなんだから。',
     items: C7_SHOP_ARMOR,
   },
   c7s_item: {

@@ -85,7 +85,7 @@ export function setupC7i(b) {
     }
     if (conf.kind === 'shade') {
       e.c7shade = { left: aimEvery(e), aims: [], lead: 0, daze: false, marks: 0, throws: 0, reflects: 0, hits: 0 };
-      lines.push(`${e.name}が、黒いブーメランを、くるくる回している…`, '（ねらわれた人は、身を守ると、ブーメランをはね返せそうだ…！）');
+      lines.push(`${e.name}が、黒いブーメランを、くるくる回している…`, '（ねらわれた人は、身を守ると、ブーメランを跳ね返せそうだ…！）');
     }
   }
   if (lines.length) b.emit({ t: 'msg', lines, dur: 1300 });
@@ -189,7 +189,7 @@ function shadeTurn(b, c, ev, stuck) {
     s.left = aimEvery(c);
     s.marks++;
     const names = picks.map((x) => x.name).join('と');
-    ev.lines.push(`${c.name}の黒いひとみが、${names}をとらえた…！`, `（${names}がねらわれた！ブーメランが来る前に身を守ると、はね返せる！）`);
+    ev.lines.push(`${c.name}の黒いひとみが、${names}をとらえた…！`, `（${names}がねらわれた！ブーメランが来る前に身を守ると、跳ね返せる！）`);
     ev.c7iMark = { id: c.id, who: s.aims.slice(), lead: s.lead };
     ev.warn = true;
     ev.upd.push(c, ...picks);
@@ -228,7 +228,7 @@ function curse(b, c, ev) {
     }
     if (b.tryStatus(c, t, { status: 'sleep', chance: 1, turns: wc.curse.turns, quiet: true }, ev)) slept.push(t);
   }
-  if (safe.length) ev.lines.push(`${safe.map((x) => x.name).join('と')}は、身を守って、のろいをはね返した！`);
+  if (safe.length) ev.lines.push(`${safe.map((x) => x.name).join('と')}は、身を守って、のろいを跳ね返した！`);
   if (w) w.curses++;
   ev.c7iSleep = { id: c.id, slept: slept.map((x) => x.id), safe: safe.map((x) => x.id) };
   ev.warn = true;
@@ -305,7 +305,7 @@ function throwAt(b, c, ev) {
     if (!c.alive) break;
     if (t.defending) {
       back.push(t);
-      ev.lines.push(`${t.name}は、身を守って、かげブーメランをはね返した！`);
+      ev.lines.push(`${t.name}は、身を守って、かげブーメランを跳ね返した！`);
       const dmg = Math.max(1, Math.round(c.maxHp * (sc.reflect ?? 0.05)));
       b.damage(t, c, dmg, ev, { element: 'phys' });
       reflected++;
@@ -328,7 +328,7 @@ function throwAt(b, c, ev) {
     // ふらつく: 次の 番は 動けない・守りが 下がる
     if (s && sc.daze) s.daze = true;
     c.debuffs.def = { mult: sc.stagger ?? 0.8, lv: 1, left: BUFF_ACTS };
-    (ev.postLines = ev.postLines || []).push(`${c.name}は、はね返されたブーメランに当たって、ふらついた！（守りが下がった）`);
+    (ev.postLines = ev.postLines || []).push(`${c.name}は、跳ね返されたブーメランに当たって、ふらついた！（守りが下がった）`);
   }
   ev.c7iThrow = { id: c.id, back: back.map((x) => x.id), hit: hit.map((x) => x.id) };
   ev.warn = !!hit.length;

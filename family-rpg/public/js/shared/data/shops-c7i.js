@@ -8,7 +8,7 @@ export const SHOPS_C7I = {
   c7i_weapon: {
     name: '白雪の里の武器屋',
     kind: 'weapon',
-    keeper: '里のかじ屋',
+    keeper: '里の鍛冶屋',
     hello: 'いらっしゃい。\nこおった手でも、にぎりやすい武器だよ。\n城の前のいばらには、気をつけな。',
     items: C7S_SHOP_WEAPONS,
   },

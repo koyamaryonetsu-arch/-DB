@@ -54,7 +54,7 @@ export const MONSTERS_C7 = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.35, wind: 1.2, dark: 0.9, poison: 0, sleep: 0.5, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['c7_kingdom_spear', 80] },
     actions: [{ w: 3, id: 'm7_cs_spear' }, { w: 2, id: 'm7_cs_march', cond: 'notRecent:m7_cs_march' }, { w: 1, id: 'attack' }],
-    desc: 'トランプの体に、やりを持った兵。ハートの女王のめいれいで、ずらりとならんでつき進む。炎がよく効く。',
+    desc: 'トランプの体に、やりを持った兵。ハートの女王のめいれいで、ずらりとならんで突き進む。炎がよく効く。',
   },
   // 使いのカラス: 魔女の しらせを はこぶ 黒い カラス（ディズニーの ヴィランの 手下。大ガラスの 絵の 色がえ）
   crow_messenger: {
@@ -62,7 +62,7 @@ export const MONSTERS_C7 = {
     race: 'demon', size: 's', flying: true, hit: 'claw', region: 6, art: 'crow', artScale: 1.15, tint: { hueTo: 150, sat: 0.55, light: 0.62 },
     resist: { light: 1.35, dark: 0.5, wind: 0.9, poison: 0.5, sleep: 0.5, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['c7_kingdom_fan', 80] },
     actions: [{ w: 3, id: 'm7_cw_peck' }, { w: 2, id: 'm7_cw_hex', cond: 'notRecent:m7_cw_hex' }, { w: 1, id: 'm7_cw_caw', cond: 'notRecent:m7_cw_caw' }, { w: 1, id: 'attack' }],
-    desc: '魔女のしらせをはこぶ、黒いカラス。目が、あやしいみどり色に光る。光がよく効く。',
+    desc: '魔女のしらせをはこぶ、黒いカラス。目が、あやしい緑色に光る。光がよく効く。',
   },
 
   // ── みどりの水の神殿（Lv70〜72）──

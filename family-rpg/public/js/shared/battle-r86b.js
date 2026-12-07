@@ -48,7 +48,7 @@ function reiBack(t, n, ev, why) {
   t.r84aRei = Math.min(max, before + n);
   const got = t.r84aRei - before;
   if (got > 0) {
-    ev.lines.push(`${why}れい丸が${got}発もどった！（のこり${t.r84aRei}発）`);
+    ev.lines.push(`${why}霊丸が${got}発もどった！（のこり${t.r84aRei}発）`);
     (ev.r86bReiBack = ev.r86bReiBack || []).push(t.id);
     ev.upd.push(t);
   }
@@ -67,7 +67,7 @@ export function r86bEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
       };
       ev.fx = { type: 'ability', anim: a.anim, actor: c.id, targets: [c.id], side: c.side };
       const left = reiLeft(c);
-      ev.lines.push(left >= (eff.rei || 2) ? '（攻撃してきたら、れい丸をのせた竜巻でやり返すかまえだ…！）' : '（攻撃してきたら、竜巻でやり返すかまえだ…！れい丸は、たりない）');
+      ev.lines.push(left >= (eff.rei || 2) ? '（攻撃してきたら、霊丸をのせた竜巻でやり返すかまえだ…！）' : '（攻撃してきたら、竜巻でやり返すかまえだ…！霊丸は、たりない）');
       ev.r84bHiryuSet = c.id;
       ev.upd.push(c);
       return true;
@@ -183,7 +183,7 @@ export function r86bResolve(b, ev) {
     const have = reiLeft(t);
     if (have < st.rei86) {
       // れい丸が たりない: ふつうの 飛竜しょう天は に まかせる
-      ev.lines.push('れい丸がたりない…ふつうの飛竜しょう天はだ！');
+      ev.lines.push('霊丸がたりない…ふつうの飛竜昇天破だ！');
       delete st.rei86;
       rest.push(id);
       if (b.sideOf(t, false).some((x) => x.alive)) back();
@@ -196,16 +196,16 @@ export function r86bResolve(b, ev) {
     const shots = st.rei86;
     t.r84aRei = have - shots;
     const big = { ...st, mult: (st.mult ?? 2.4) + (st.reiAdd ?? 1) * shots };
-    ev.lines.push(`${t.name}の${st.name}！れい丸を${shots}発のせた竜巻が、敵全体をまき上げた！`);
+    ev.lines.push(`${t.name}の${st.name}！霊丸を${shots}発のせた竜巻が、敵全体をまき上げた！`);
     let strong = false;
     for (const f of foes) {
       if (boostCount(f) > 0) strong = true;
       b.physHit(t, f, { mult: hiryuMult(big, t, f), acc: 1.5 }, ev, 'wind', st.pow || 1);
     }
     if (strong) ev.lines.push('強くなっていた敵ほど、竜巻が大きくなった！');
-    (ev.r84bHiryuRet = ev.r84bHiryuRet || []).push({ by: t.id, targets: foes.map((f) => f.id), banner: 'れい丸・しょう天は！' });
+    (ev.r84bHiryuRet = ev.r84bHiryuRet || []).push({ by: t.id, targets: foes.map((f) => f.id), banner: '霊丸・昇天破！' });
     ev.r86bReiHiryu = { by: t.id, shots, targets: foes.map((f) => f.id) };
-    ev.lines.push(`（れい丸を${shots}発うった。のこり${t.r84aRei}発）`);
+    ev.lines.push(`（霊丸を${shots}発うった。のこり${t.r84aRei}発）`);
     back();
   }
   if (rest.length) ev.r84bHiryu = rest;

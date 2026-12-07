@@ -85,7 +85,7 @@ export function monArenaStatus(world, s) {
   const rec = monArenaRecord(c);
   const ranks = MONARENA_RANKS.map((R, i) => {
     const o = monRankOpen(R.rank, flag, c);
-    const lock = o.ok ? '' : o.why === 'prev' ? `${monRankLabel(MONARENA_RANKS[i - 1].rank)}を勝ちぬくと、出られる` : R.lock || '（物語を進めると、開く）';
+    const lock = o.ok ? '' : o.why === 'prev' ? `${monRankLabel(MONARENA_RANKS[i - 1].rank)}を勝ち抜くと、出られる` : R.lock || '（物語を進めると、開く）';
     return {
       rank: R.rank, name: R.title, open: o.ok, cleared: monRankCleared(c, R.rank), lv: R.lv, hint: R.hint,
       // おまけ: 王者の 魔物・伝説の部・出られない わけ・勝ちぬいた 回数
@@ -140,7 +140,7 @@ export function monArenaAction(world, s, msg, reply) {
       const R = monRankInfo(String(msg.rank || ''));
       if (!R) return no('そのランクはないよ');
       const o = monRankOpen(R.rank, (f) => !!c.flags?.[f], c);
-      if (!o.ok) return no(o.why === 'prev' ? 'まず、1つ前のランクを勝ちぬこう' : 'そのランクは、まだ開いていない');
+      if (!o.ok) return no(o.why === 'prev' ? 'まず、1つ前のランクを勝ち抜こう' : 'そのランクは、まだ開いていない');
       const t = pickTeam(c, msg.team);
       if (!t.ok) return no(t.reason);
       if (!canStart(world, s)) return no('今は戦えないよ');
@@ -258,7 +258,7 @@ export async function rankRun(run, s, R, keys) {
     if (res !== 'win') {
       run.batch.push(...(res === 'lose'
         ? [
-          say(MONARENA_CLERK, `おつかれさん！\n${monRankLabel(R.rank)}は、第${i + 1}戦で力つきてしまったな。`),
+          say(MONARENA_CLERK, `おつかれさん！\n${monRankLabel(R.rank)}は、第${i + 1}戦で力尽きてしまったな。`),
           say(null, '受付の人が、魔物たちの手当てをしてくれた。\n（お金はへっていない）'),
           say(MONARENA_CLERK, `${R.hint}\nまたちょうせんしな！`),
         ]
@@ -269,7 +269,7 @@ export async function rankRun(run, s, R, keys) {
     }
     if (i < 2) run.batch.push(say(null, `第${i + 1}戦に勝った！\n（HPとMPは、回復しないまま…次の戦いへ！）`));
   }
-  run.batch.push(['sfx', 'win'], say(MONARENA_CALLER, `勝者、${c.name}の魔物たち！\n${monRankLabel(R.rank)}、勝ちぬきだ！！`));
+  run.batch.push(['sfx', 'win'], say(MONARENA_CALLER, `勝者、${c.name}の魔物たち！\n${monRankLabel(R.rank)}、勝ち抜きだ！！`));
   run.batch.push(...monClearRewards(w, s, R));
   run.batch.push(say(MONARENA_CLERK, monClearText(R.rank)));
   refreshRegSnap(c);
@@ -281,8 +281,8 @@ export async function rankRun(run, s, R, keys) {
 
 // 勝ちぬいた ときの 受付の ことば（第68回 C: EX を 足した・第74回 C: EX2・第80回 C: EX3）
 function monClearText(rank) {
-  if (rank === 'EX3') return '時をこえる部まで、勝ちぬいてしまうとは…！\nあんたの魔物たちは、どの時代でもいちばんだ！';
-  if (rank === 'EX2') return '千年の月の王者まで、たおしてしまうとは…！\nあんたの魔物たちの名前は、千年先まで語りつがれるぞ！';
+  if (rank === 'EX3') return '時をこえる部まで、勝ち抜いてしまうとは…！\nあんたの魔物たちは、どの時代でもいちばんだ！';
+  if (rank === 'EX2') return '千年の月の王者まで、たおしてしまうとは…！\nあんたの魔物たちの名前は、千年先まで語り継がれるぞ！';
   if (rank === 'EX') return '星のかなたの王者にまで勝つとは…！\nあんたの魔物たちは、もう伝説をこえているぞ！';
   if (rank === 'SSS') return 'なんと、王者の中の王者に勝つとは…！\nあんたの魔物たちこそ、本物の伝説だ！';
   return 'おめでとう！\n魔物たちも、ほこらしそうにしているぞ！';
@@ -463,7 +463,7 @@ export function finishMon(world, ctx) {
     lines.push(...rows, ...notes);
     levelUp = rows.length > 0;
   } else if (outcome === 'win') lines.push(`${spec.oppName || '相手'}のチームに勝った！`);
-  else if (outcome === 'lose') lines.push(`${c.name}の魔物たちは力つきた…`, '（闘技場では、お金はへらない）');
+  else if (outcome === 'lose') lines.push(`${c.name}の魔物たちは力尽きた…`, '（闘技場では、お金はへらない）');
   if (world.sessions.get(s.id) === s) {
     const run = s.runId && world.runs.get(s.runId);
     s.busy = run ? 'script' : null;

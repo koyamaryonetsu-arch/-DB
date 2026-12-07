@@ -207,7 +207,7 @@ export const MONSTERS = {
     name: 'キングぷるりん', lv: 18, hp: 220, mp: 40, str: 60, def: 50, agi: 22, mag: 40, exp: 0, gold: 0, breedOnly: true,
     race: 'slime', size: 'l', resist: { fire: 0.8, ice: 0.8, bolt: 1.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_king_press' }],
-    desc: 'ぷるりんたちの王さま。大きな体でのしかかる。',
+    desc: 'ぷるりんたちの王様。大きな体でのしかかる。',
   },
   fuwari: {
     name: 'ふわりん', lv: 12, hp: 90, mp: 60, str: 35, def: 30, agi: 38, mag: 40, exp: 0, gold: 0, breedOnly: true,

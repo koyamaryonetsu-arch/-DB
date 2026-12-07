@@ -145,7 +145,7 @@ export const DUAL_TECHS = {
   dt_cross_break: {
     name: 'クロスブレイク', kana: 'くろすぶれいく', need: [MELEE, MELEE], mp: [5, 5], target: 'enemy',
     parts: [{ type: 'power', kind: 'phys', k: 1.0, hits: 4, ignoreDef: 0.5 }],
-    desc: '2人の剣とこぶしが十字をえがく。4回続けて打ちこむ。守りの固い敵にもよく効く。敵1体に大ダメージ。', anim: 'cross_slash',
+    desc: '2人の剣とこぶしが十字をえがく。4回続けて打ち込む。守りの固い敵にもよく効く。敵1体に大ダメージ。', anim: 'cross_slash',
   },
   dt_iyashi_wa: {
     name: 'いやしの輪', kana: 'いやしのわ', need: [T.heal, T.heal], mp: [10, 10], target: 'allies', spell: true,
@@ -301,7 +301,7 @@ const R27_DUALS = {
       { type: 'power', kind: 'magic', element: 'deduce', k: 1.15, say: '「犯人は…おまえだ！」なぞの組織の仲間まで、思わずうなずいた！' },
       { type: 'debuff', stat: 'def', mult: 0.7, dur: 40, chance: 0.85 },
     ],
-    desc: '名探ていが、ビシッと指をさす。「おまえが犯人だ！」敵1体のいちばんの弱点を見ぬいて大ダメージをあたえ、守備力も下げる。', anim: 'holy',
+    desc: '名探偵が、ビシッと指をさす。「おまえが犯人だ！」敵1体のいちばんの弱点を見抜いて大ダメージをあたえ、守備力も下げる。', anim: 'holy',
   },
   dt_nantoka: {
     name: 'なんとかしてよ〜！', kana: 'なんとかしてよ', need: [T.machine, T.home], mp: [8, 6], target: 'enemies', funny: true,
@@ -333,9 +333,9 @@ const R27_DUALS = {
     desc: '剣士の太刀に、仲間の炎をまとわせる。日輪のような大きなほのおで、敵1体に炎の大ダメージ。', anim: 'fire_tornado',
   },
   dt_nenriki_meteor: {
-    name: 'ねん力メテオ', kana: 'ねんりきめてお', need: [ESPER, T.magic], mp: [10, 10], target: 'enemies', spell: true, element: 'blast',
+    name: '念力メテオ', kana: 'ねんりきめてお', need: [ESPER, T.magic], mp: [10, 10], target: 'enemies', spell: true, element: 'blast',
     parts: [{ type: 'power', kind: 'magic', element: 'blast', k: 0.85, say: '空から、大きな岩がふってきた！' }],
-    desc: '仲間の呪文で空の岩をくだき、ねん力で敵の上に落とす。敵全体に爆発の大ダメージ。', anim: 'meteor',
+    desc: '仲間の呪文で空の岩をくだき、念力で敵の上に落とす。敵全体に爆発の大ダメージ。', anim: 'meteor',
   },
   dt_okusuri: {
     name: 'おくすり手帳', kana: 'おくすりてちょう', need: [CREATOR, T.heal], mp: [10, 8], target: 'allies', funny: true,
@@ -359,16 +359,16 @@ const R27_DUALS = {
       { type: 'power', kind: 'phys', k: 0.85, say: '「はっけよい、のこった！のこった！」' },
       { type: 'banish', chance: 0.3, msg: '{t}は、どひょうの外までおし出された！', failMsg: '{t}は、どひょうぎわでこらえた！' },
     ],
-    desc: 'カッパのかけ声で、こぶしの強い人と学校の子が、みんなですもう！敵全体に体当たりして、どひょうの外までおし出してしまうこともある。', anim: 'quake',
+    desc: 'カッパの掛け声で、こぶしの強い人と学校の子が、みんなですもう！敵全体に体当たりして、どひょうの外までおし出してしまうこともある。', anim: 'quake',
   },
   // 4人技
   dt_nazo: {
     name: 'なぞはすべて解けた！', kana: 'なぞはすべてとけた', need: [T.detective, T.detective, T.kid, T.machine], mp: [12, 10, 10, 10], target: 'enemies',
     parts: [
-      { type: 'power', kind: 'magic', element: 'deduce', k: 0.85, say: '探てい団バッジで、みんなの手がかりがつながった！' },
+      { type: 'power', kind: 'magic', element: 'deduce', k: 0.85, say: '探偵団バッジで、みんなの手掛かりがつながった！' },
       { type: 'atbSet', sub: 40, chance: 0.6, msg: '{t}は、正体をあばかれて動けない！', failMsg: '{t}は、しらを切った！' },
     ],
-    desc: '探ていと子どもたちと機械の得意な人と、もう1人の推理の得意な人が、手がかりを持ちよる。「なぞは、すべて解けた！」敵全体の、それぞれの弱点を見ぬいて大ダメージ。動きを止めることもある。', anim: 'holy',
+    desc: '探偵と子どもたちと機械の得意な人と、もう1人の推理の得意な人が、手掛かりを持ちよる。「なぞは、すべて解けた！」敵全体の、それぞれの弱点を見抜いて大ダメージ。動きを止めることもある。', anim: 'holy',
   },
 };
 // ───────── 第29回: るろうに剣士の 道の 合体技（2こ。2人技1・3人技1。ぜんぶで 37こ） ─────────
@@ -380,7 +380,7 @@ const R29_DUALS = {
       { type: 'cure', statuses: ['poison', 'sleep', 'confuse', 'paralyze', 'blind', 'silence'] },
       { type: 'buff', stats: ['def', 'agi'], mult: 1.45, dur: 40 },
     ],
-    desc: '剣士とおかんで、家じゅうの大せんたく。お日さまのにおいの服で、仲間全員のHPが回復して悪いじょうたいが治り、守備力と素早さが大きく上がる。', anim: 'heal_ring',
+    desc: '剣士とおかんで、家じゅうの大せんたく。お日様のにおいの服で、仲間全員のHPが回復して悪いじょうたいが治り、守備力と素早さが大きく上がる。', anim: 'heal_ring',
   },
   dt_sanken: {
     name: '天下無敵の三剣士', kana: 'てんかむてきのさんけんし', need: [HITEN, UESAMA, SAMURAI], mp: [12, 12, 10], target: 'enemies',
@@ -419,18 +419,18 @@ const R33_DUALS = {
   dt_tsukiyo: {
     name: '月夜のかけひき', kana: 'つきよのかけひき', need: [KAITO, T.detective], mp: [8, 8], target: 'enemy', funny: true,
     parts: [
-      { type: 'power', kind: 'magic', element: 'deduce', k: 1.15, say: '「その予告状、読みといたよ」「さすがは名探てい」…なぜか2人は、同じ敵をねらった！' },
+      { type: 'power', kind: 'magic', element: 'deduce', k: 1.15, say: '「その予告状、読みといたよ」「さすがは名探偵」…なぜか2人は、同じ敵をねらった！' },
       { type: 'atbSet', sub: 45, chance: 0.55, msg: '{t}は、2人のかけひきに見とれている！', failMsg: '{t}は、目をそらした。' },
     ],
-    desc: 'かいとうと名探てい、月夜のちえくらべ。敵1体のいちばんの弱点を見ぬいて大ダメージ。見とれて動けなくなることもある。', anim: 'holy',
+    desc: 'かいとうと名探偵、月夜のちえくらべ。敵1体のいちばんの弱点を見抜いて大ダメージ。見とれて動けなくなることもある。', anim: 'holy',
   },
   dt_reform: {
     name: '一晩で大リフォーム', kana: 'ひとばんでだいりふぉーむ', need: [T.alchemy, FACILITY], mp: [8, 8], target: 'enemies', funny: true,
     parts: [
-      { type: 'power', kind: 'phys', k: 0.85, say: 'れん金術師がれん成して、設備のプロが組み立てる。地面から、鉄のはしらがつぎつぎとつき出した！' },
+      { type: 'power', kind: 'phys', k: 0.85, say: '錬金術師が錬成して、設備のプロが組み立てる。地面から、鉄のはしらがつぎつぎと突き出した！' },
       { type: 'buff', target: 'allies', stat: 'def', mult: 1.45, dur: 40 },
     ],
-    desc: 'れん金術と設備のプロの力で、まわりを一晩で大リフォーム。敵全体を鉄のはしらでつき上げて、仲間全員の守備力が大きく上がる。', anim: 'quake',
+    desc: '錬金術と設備のプロの力で、まわりを一晩で大リフォーム。敵全体を鉄のはしらで突き上げて、仲間全員の守備力が大きく上がる。', anim: 'quake',
   },
   dt_moonlight: {
     name: 'ムーンライト・ステージ', kana: 'むーんらいとすてーじ', need: [SAILOR, T.stage], mp: [8, 8], target: 'enemies', element: 'light',
@@ -470,15 +470,15 @@ const R35_DUALS = {
   dt_oozora: {
     name: '大空のさんぽ', kana: 'おおぞらのさんぽ', need: [T.sky, T.sky], mp: [8, 8], target: 'enemies', element: 'wind',
     parts: [
-      { type: 'power', kind: 'phys', element: 'wind', k: 0.75, say: '2人は、雲の上までまい上がった！そこから、いっきにまいおりる！' },
+      { type: 'power', kind: 'phys', element: 'wind', k: 0.75, say: '2人は、雲の上まで舞い上がった！そこから、いっきにまいおりる！' },
       { type: 'buff', target: 'allies', stat: 'agi', mult: 1.4, dur: 40 },
     ],
     desc: '空をとべる2人が、いっしょに大空をさんぽ。雲の上から敵全体にまいおりて風のダメージ。仲間全員の素早さも上がる。', anim: 'wind2',
   },
   dt_shitei: {
-    name: '師弟の一げき', kana: 'していのいちげき', need: [T.master, T.kid], mp: [10, 6], target: 'enemy',
-    parts: [{ type: 'power', kind: 'phys', k: 1.15, hits: 2, say: '「今だ、いけ！」「はい、師しょう！」' }],
-    desc: '師しょうが道を開き、子どもがとどめの一げき。教えたとおりの息ぴったりの2回の攻撃で、敵1体に大ダメージ。', anim: 'cross_slash',
+    name: '師弟の一撃', kana: 'していのいちげき', need: [T.master, T.kid], mp: [10, 6], target: 'enemy',
+    parts: [{ type: 'power', kind: 'phys', k: 1.15, hits: 2, say: '「今だ、いけ！」「はい、師匠！」' }],
+    desc: '師匠が道を開き、子どもがとどめの一撃。教えたとおりの息ぴったりの2回の攻撃で、敵1体に大ダメージ。', anim: 'cross_slash',
   },
   dt_rival: {
     name: '永遠のライバル', kana: 'えいえんのらいばる', need: [T.rival, T.rival], mp: [9, 9], target: 'enemy',
@@ -489,22 +489,22 @@ const R35_DUALS = {
     name: '忍びの影分身', kana: 'しのびのかげぶんしん', need: [T.shinobi, T.shinobi], mp: [8, 8], target: 'enemies',
     parts: [
       { type: 'power', kind: 'phys', k: 0.75, hits: 3, say: '影分身が、つぎつぎとふえていく！' },
-      { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、本物がどれかわからない！', failMsg: '{t}は、本物を見ぬいた！' },
+      { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、本物がどれかわからない！', failMsg: '{t}は、本物を見抜いた！' },
     ],
     desc: '忍びの2人が、何十人にも分身する。敵全体を3回ずつ切りつけて、まよった敵は動きがおそくなる。', anim: 'slash_multi',
   },
   dt_himitsu_rensei: {
-    name: 'ひみつ道具とれん金', kana: 'ひみつどうぐとれんきん', need: [T.machine, T.alchemy], mp: [8, 8], target: 'enemies', funny: true,
+    name: 'ひみつ道具と錬金', kana: 'ひみつどうぐとれんきん', need: [T.machine, T.alchemy], mp: [8, 8], target: 'enemies', funny: true,
     parts: [
-      { type: 'power', kind: 'phys', k: 0.8, say: '道具をれん成したら、とんでもない大きさになった！' },
+      { type: 'power', kind: 'phys', k: 0.8, say: '道具を錬成したら、とんでもない大きさになった！' },
       { type: 'mpHeal', target: 'allies', base: [6, 10] },
     ],
-    desc: '機械の得意な人の道具を、れん金術でれん成して大きくする。敵全体を大きな道具でおしつぶし、仲間全員のMPも少し回復する。', anim: 'hit_all',
+    desc: '機械の得意な人の道具を、錬金術で錬成して大きくする。敵全体を大きな道具でおしつぶし、仲間全員のMPも少し回復する。', anim: 'hit_all',
   },
   dt_ikazuchi_ken: {
     name: 'いかずちの剣', kana: 'いかずちのけん', need: [T.sword, T.bolt], mp: [8, 8], target: 'enemy', element: 'bolt', weapon: [0, 'blade'],
     parts: [{ type: 'power', kind: 'phys', element: 'bolt', k: 1.1, hits: 2 }],
-    desc: '仲間がよんだ雷を剣で受けとめて、そのまま斬りつける。敵1体に雷の大ダメージ。', anim: 'mahouken',
+    desc: '仲間がよんだ雷を剣で受け止めて、そのまま斬りつける。敵1体に雷の大ダメージ。', anim: 'mahouken',
   },
   dt_fubuki: {
     name: 'ふぶきの大うず', kana: 'ふぶきのおおうず', need: [T.ice, T.wind], mp: [7, 7], target: 'enemies', element: 'ice',

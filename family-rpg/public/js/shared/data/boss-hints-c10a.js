@@ -10,7 +10,7 @@ export const C10A_HINT_WHO = 'ノクト';
 export const C10A_BOSS_HINTS = {
   [C10A_BATTLE.red]: [
     'ドリルがうなったら、全体攻撃が来るぞ。',
-    'ドリルの前ぶれで「防御」だ。',
+    'ドリルの前触れで「防御」だ。',
     'あのメカは、あつくなると止まる。炎を当てると、早く止まるぞ。',
   ],
   [C10A_BATTLE.green]: [

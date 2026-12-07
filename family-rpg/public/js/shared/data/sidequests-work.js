@@ -36,7 +36,7 @@ const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'ま
 // ───────────── たのまれごとの 一らん（お仕事いらい板の はり紙にも 出る）─────────────
 export const WORK_QUESTS = [
   { id: 'stage', npc: 'fq_stage_boss', name: '砂の港ドゥナの歌のステージ', done: WQ.stageDone, roots: ['idol'], job: 'アイドル', town: '砂の港ドゥナ',
-    start: WQ.stageStart, who: '港の世話役ナジャ', where: '砂の港ドゥナのまん中の広場', paper: '港がすっかりさびしくなりました。\n歌とおどりで、港を元気にしてくれる人を探しています。',
+    start: WQ.stageStart, who: '港の世話役ナジャ', where: '砂の港ドゥナの真ん中の広場', paper: '港がすっかりさびしくなりました。\n歌とおどりで、港を元気にしてくれる人を探しています。',
     reward: { item: 'fq_star_mic', vehicle: 'live_truck', gold: 4000, medals: 2 } },
   { id: 'bridge', npc: 'fq_bridge_officer', name: 'オアシスの村の、こわれた橋', done: WQ.bridgeDone, roots: ['civil_local'], job: '地方公務員', town: 'オアシスの村ハミル',
     start: WQ.bridgeStart, who: '村の役場のサミール', where: 'オアシスの村ハミルの、オアシスの池のそば', paper: 'オアシスの池の橋が、こわれてしまいました。\n村の役場の仕事にくわしい方、手続きを手伝ってください。',
@@ -47,8 +47,8 @@ export const WORK_QUESTS = [
   { id: 'video', npc: 'fq_video_guide', name: 'ハネノの町の名物動画', done: WQ.videoDone, roots: ['youtuber'], job: 'ユーチューバー', town: 'ハネノの町',
     start: WQ.videoStart, who: '観光係のミソラ', where: 'ハネノの町の南の門の近く', paper: '雲の上の町ハネノに、旅人が来てくれません。\n町の名物を動画でしょうかいしてくれる人、ぼしゅう中！',
     reward: { item: 'fq_gold_play', vehicle: 'relay_car', gold: 3000, medals: 2 } },
-  { id: 'inn', npc: 'fq_inn_okami', name: '湯けむり宿の大そうじ', done: WQ.innDone, roots: ['okan'], job: 'おかん', town: '温泉の里ユノハ',
-    start: WQ.innStart, who: '宿の大おかみハルエ', where: '温泉の里ユノハの宿屋の2階（1階の右上の階だん）', paper: 'こしをいためて、宿の大そうじも、子どもたちのごはんも作れません。\nたよれるおかん、助けておくれ。',
+  { id: 'inn', npc: 'fq_inn_okami', name: '湯煙宿の大そうじ', done: WQ.innDone, roots: ['okan'], job: 'おかん', town: '温泉の里ユノハ',
+    start: WQ.innStart, who: '宿の大おかみハルエ', where: '温泉の里ユノハの宿屋の2階（1階の右上の階段）', paper: 'こしをいためて、宿の大そうじも、子どもたちのごはんも作れません。\nたよれるおかん、助けておくれ。',
     reward: { item: 'fq_gold_shamoji', vehicle: 'big_cart', gold: 3000, medals: 2 } },
   { id: 'magic', npc: 'fq_magic_host', name: '王都のお祭りの手品ショー', done: WQ.magicDone, roots: ['magician'], job: '手品師', town: '王都サファラ',
     start: WQ.magicStart, who: 'お祭りの係ファリダ', where: '王都サファラの南の広場', paper: 'お祭りの手品師が、熱を出してしまいました！\nかわりにショーに出てくれる手品師、おねがいします。',
@@ -58,7 +58,7 @@ const Q = Object.fromEntries(WORK_QUESTS.map((q) => [q.id, q]));
 
 // ───────────── 6. 砂の港ドゥナの歌のステージ ─────────────
 const NAJA = '港の世話役ナジャ';
-export const STAGE_SONGS = ['しずかな子もり歌', 'みんなで手びょうしの「港の歌」', 'むずかしい外国の歌'];
+export const STAGE_SONGS = ['しずかな子守歌', 'みんなで手拍子の「港の歌」', 'むずかしい外国の歌'];
 export const STAGE_SONG_ANSWER = 1;
 export const STAGE_ENDS = ['ひとりで、もっと大きな声で歌う', 'お客さんといっしょに歌う', 'だまって、おじぎだけする'];
 export const STAGE_END_ANSWER = 1;
@@ -72,7 +72,7 @@ function stageShow(x, pro) {
       : [
         ...S(pro.name, 'みんなも、いっしょに歌って！\nさん、はい！'),
         ['sfx', 'sparkle'],
-        ...N('「♪〜砂の海こえて、船がくる〜♪」', '手びょうしが、港じゅうにひびく。\n船乗りも、漁師も、子どもたちも、みんなで大合唱だ！'),
+        ...N('「♪〜砂の海こえて、船がくる〜♪」', '手拍子が、港じゅうにひびく。\n船乗りも、漁師も、子どもたちも、みんなで大合唱だ！'),
         ['fade', 'out'], ['wait', 700], ['fade', 'in'],
         ...N('歌声を聞いて、港の外からも、人がどんどんやって来た…！'),
         ...S(NAJA, '港が、こんなににぎやかなのは、何年ぶりだろう…！', '歌って、すごいね。みんなを、ひとつにしちゃうんだから。'),
@@ -86,7 +86,7 @@ function stageShow(x, pro) {
   const songs = ['choice', 'どの歌を歌う？', STAGE_SONGS, STAGE_SONGS.map((_, i) => (i !== STAGE_SONG_ANSWER
     ? [...N(`${pro.name}は「${STAGE_SONGS[i]}」を歌った。`), ...N(i === 0 ? '…お客さんが、うとうとし始めた。\n港の女の子も、すやすやねむってしまった。' : '…お客さんが、首をかしげている。\nことばが分からなくて、いっしょに楽しめないみたいだ。'), ...again]
     : [
-      ...N(`${pro.name}は「${STAGE_SONGS[i]}」を歌った。`, '…パン、パン！\nお客さんが、手びょうしを始めた！'),
+      ...N(`${pro.name}は「${STAGE_SONGS[i]}」を歌った。`, '…パン、パン！\nお客さんが、手拍子を始めた！'),
       ['flag', WQ.stageSong],
       ...ending,
     ]))];
@@ -94,7 +94,7 @@ function stageShow(x, pro) {
     ...S(NAJA, 'ステージも、衣装も、ばっちりだね！\nさあ、港のステージの始まりだよ！'),
     ['fade', 'out'], ['bgm', 'festival'], ['wait', 600], ['fade', 'in'],
     ...N(`${pro.name}は、ぴかぴかの衣装でステージに立った！`, '港の人が、少しずつ集まる…。'),
-    ...(x.flag(WQ.stageSong) ? [...N(`${pro.name}は、「港の歌」を歌った。\nお客さんが、手びょうしをしている！`), ...ending] : [...S(pro.name, '最初の歌は、何にしよう？\n町の人の声を思い出そう。'), songs]),
+    ...(x.flag(WQ.stageSong) ? [...N(`${pro.name}は、「港の歌」を歌った。\nお客さんが、手拍子をしている！`), ...ending] : [...S(pro.name, '最初の歌は、何にしよう？\n町の人の声を思い出そう。'), songs]),
   ];
 }
 const stageBoss = (x) => {
@@ -120,7 +120,7 @@ const stageBoss = (x) => {
   ];
 };
 const stageStage = (x) => {
-  if (x.flag(WQ.stageDone)) return N('港のステージだ。', 'ゆかに、たくさんの足あとがある。\nみんなで歌って、おどったあとだ！');
+  if (x.flag(WQ.stageDone)) return N('港のステージだ。', 'ゆかに、たくさんの足跡がある。\nみんなで歌って、おどったあとだ！');
   if (x.flag(WQ.stageClean)) return N('ぴかぴかになった、港のステージだ。', 'ここで歌ったら、港じゅうに声がひびきそうだ。');
   if (!x.flag(WQ.stageStart)) return N('広場の古いステージだ。', '砂だらけで、だれも使っていないみたいだ…。');
   return [
@@ -137,7 +137,7 @@ const stageStage = (x) => {
 };
 const stageTailor = (x) => {
   const W = '仕立て屋のおばあさん';
-  if (x.flag(WQ.stageDone)) return S(W, 'あの衣装、よくにあっていたよ。', 'わたしも、ひさしぶりに手びょうしをしたよ。ほっほっ。');
+  if (x.flag(WQ.stageDone)) return S(W, 'あの衣装、よくにあっていたよ。', 'わたしも、ひさしぶりに手拍子をしたよ。ほっほっ。');
   if (!x.flag(WQ.stageStart)) return S(W, 'わたしは、港の仕立て屋さ。', 'むかしは、ステージの衣装も、たくさんぬったもんだよ。');
   if (x.has('fq_dress')) return S(W, 'その衣装で、港を元気にしておくれ。');
   return [
@@ -151,9 +151,9 @@ const stageVoice = (i, who, lines, before) => (x) => {
   if (!x.flag(WQ.stageStart)) return S(who, ...before);
   return [...S(who, ...lines), ['flag', STAGE_VOICES[i]]];
 };
-const stageVoice1 = stageVoice(0, '船乗りのおじさん', ['むかしは、船が着くと、広場のステージで「港の歌」を歌ったもんさ。', 'みんなで手びょうしをすると、長い旅のつかれも、ふっとんだなあ。'], ['砂の海を、船でわたるのさ。']);
+const stageVoice1 = stageVoice(0, '船乗りのおじさん', ['むかしは、船が着くと、広場のステージで「港の歌」を歌ったもんさ。', 'みんなで手拍子をすると、長い旅のつかれも、ふっとんだなあ。'], ['砂の海を、船でわたるのさ。']);
 const stageVoice2 = stageVoice(1, '港の女の子', ['わたし、いっしょに歌えるのがいい！', 'しずかな歌だと、すぐねむくなっちゃうんだ。'], ['ステージって、なあに？']);
-const stageVoice3 = stageVoice(2, '年よりの漁師', ['外国の歌は、ことばが分からんでのう。', 'わしらの知っている歌なら、いっしょに口ずさめるんじゃが。'], ['港も、さびしくなったのう。']);
+const stageVoice3 = stageVoice(2, '年寄りの漁師', ['外国の歌は、ことばが分からんでのう。', 'わしらの知っている歌なら、いっしょに口ずさめるんじゃが。'], ['港も、さびしくなったのう。']);
 const stageFan = () => S('ステージのお客さん', '港の歌、さいこうだった！', 'また、みんなで歌おうね！');
 
 // ───────────── 7. オアシスの村の、こわれた橋 ─────────────
@@ -163,7 +163,7 @@ export const BRIDGE_QUIZ = [
     why: ['…いや、どんな橋が、何のためにいるのか決めないと、作り直しになってしまう。', '…いや、いくら集めればいいのかも、まだ分からない。'] },
   { ask: 'どんな橋にする？', opts: ['人がひとり通れる、細い橋', 'ロバ車も通れる、はばの広い橋', '金色にかがやく、大きな橋'], ans: 1,
     why: ['…いや、それでは水売りのロバ車が通れない。', '…いや、そんなにりっぱな橋は、村のお金では作れない。\nみんなのお金は、大切に使わないと。'] },
-  { ask: '工事のあいだは、どうする？', opts: ['だまって、工事をする', '「通行止め」の立てふだを立てて、まわり道を知らせる', '夜中に、こっそり工事をする'], ans: 1,
+  { ask: '工事のあいだは、どうする？', opts: ['だまって、工事をする', '「通行止め」の立て札を立てて、回り道を知らせる', '夜中に、こっそり工事をする'], ans: 1,
     why: ['…いや、知らずに池に近づいた人が、けがをするかもしれない。', '…いや、暗いと、工事をする人もあぶない。'] },
 ];
 function bridgeQuiz(pro, i) {
@@ -173,7 +173,7 @@ function bridgeQuiz(pro, i) {
       ['fade', 'out'], ['sfx', 'hammer'], ['wait', 500], ['sfx', 'hammer'], ['wait', 500],
       ['flag', WQ.bridgeBuilt], ['sync'],
       ['fade', 'in'],
-      ...N('「通行止め」の立てふだの向こうで、カーン、カーンと、工事の音がひびく…。', '…3日後。\nロバ車も通れる、新しい橋ができた！'),
+      ...N('「通行止め」の立て札の向こうで、カーン、カーンと、工事の音がひびく…。', '…3日後。\nロバ車も通れる、新しい橋ができた！'),
       ['sfx', 'sparkle'],
       ...S(SAMIR, 'みんなの声を聞いて、計画を立てて、安全に工事をする…。', 'これが、村の役場の仕事なんですね。わたしも、勉強になりました！'),
       ...S(pro.name, '橋や道は、村のみんなのもの。\nだから、みんなの声を聞くのが、いちばん大事なんだ。'),
@@ -188,8 +188,8 @@ function bridgeQuiz(pro, i) {
 }
 const bridgeOfficer = (x) => {
   const pro = proOf(x, Q.bridge);
-  if (x.flag(WQ.bridgeDone)) return S(SAMIR, '新しい橋のおかげで、毎朝、池のまん中のきれいな水をくめます。', 'ロバ車も、すいすい通れますよ！');
-  if (!x.flag(WQ_OPEN)) return S(SAMIR, 'わたしは、村の役場で働いています。', 'オアシスの池のまん中の水は、すきとおっていて、村の自まんなんですよ。');
+  if (x.flag(WQ.bridgeDone)) return S(SAMIR, '新しい橋のおかげで、毎朝、池の真ん中のきれいな水をくめます。', 'ロバ車も、すいすい通れますよ！');
+  if (!x.flag(WQ_OPEN)) return S(SAMIR, 'わたしは、村の役場で働いています。', 'オアシスの池の真ん中の水は、すきとおっていて、村の自慢なんですよ。');
   if (x.flag(WQ.bridgeStart)) {
     if (!x.flag(WQ.bridgeLook) || !all(x, BRIDGE_VOICES)) {
       const left = [!x.flag(WQ.bridgeLook) && 'こわれた橋を調べる', !all(x, BRIDGE_VOICES) && `村の人の声を聞く（今は${nOf(x, BRIDGE_VOICES)}人）`].filter(Boolean);
@@ -203,7 +203,7 @@ const bridgeOfficer = (x) => {
     ];
   }
   return [
-    ...S(SAMIR, 'こまりました…。', 'オアシスの池をわたる橋が、こわれてしまったんです。\n村のみんなは、毎朝あの橋の上から、池のまん中のいちばんきれいな水をくんでいたのに…。'),
+    ...S(SAMIR, 'こまりました…。', 'オアシスの池をわたる橋が、こわれてしまったんです。\n村のみんなは、毎朝あの橋の上から、池の真ん中のいちばんきれいな水をくんでいたのに…。'),
     ...S(SAMIR, '村の人たちは「早く直して」と言うけれど…\nわたしは役場に来たばかりで、どこから始めればいいのか…。'),
     ...(pro ? S(SAMIR, `${pro.name}さんは、役場の仕事にくわしい方ですね？\nどうか、手伝ってください！`) : S(SAMIR, '役場の仕事にくわしい人が、いてくれたらなあ…。')),
     ...accept('橋を直す手伝いをする？', [
@@ -220,7 +220,7 @@ const bridgeBroken = (x) => {
   ];
   if (x.flag(WQ.bridgeCrab)) return look;
   return [
-    ...N('こわれた橋を調べようとすると…', '板のすきまから、大きな砂ガニが、ハサミをふり上げた！'),
+    ...N('こわれた橋を調べようとすると…', '板のすきまから、大きな砂ガニが、ハサミを振り上げた！'),
     ['showMon', 'sand_crab'],
     ['bgm', null],
     ['battle', 'fq_crab'],
@@ -232,14 +232,14 @@ const bridgeBroken = (x) => {
   ];
 };
 // 橋が できた あと: 水を くみに 来た 村の 人
-const bridgeDrawer = () => S('水くみの村の人', '新しい橋の上からくむ、池のまん中の水は、すきとおっていて、とってもおいしいの！', 'ロバ車も、すいすい通っていくわ。');
+const bridgeDrawer = () => S('水くみの村の人', '新しい橋の上からくむ、池の真ん中の水は、すきとおっていて、とってもおいしいの！', 'ロバ車も、すいすい通っていくわ。');
 const bridgeVoice = (i, who, lines, before) => (x) => {
   if (x.flag(WQ.bridgeDone)) return S(who, '新しい橋、ありがとう！', 'これで、毎日きれいな水がくめるよ。');
   if (!x.flag(WQ.bridgeStart)) return S(who, ...before);
   return [...S(who, ...lines), ['flag', BRIDGE_VOICES[i]]];
 };
-const bridgeVoice1 = bridgeVoice(0, '畑のおじさん', ['池のまん中のきれいな水は、畑の野菜を元気にするんじゃ。', '橋がないと、池のはしのにごった水しか、くめなくてのう…。'], ['オアシスの水は、村のたからじゃよ。']);
-const bridgeVoice2 = bridgeVoice(1, '水がめのおばさん', ['池のまん中の水は、すきとおっていて、のみ水にぴったりなの。', '早く、橋を直してほしいわ。\nでも、工事のあいだに池に落ちたら、こわいわねえ。'], ['今日も、いいお天気ねえ。']);
+const bridgeVoice1 = bridgeVoice(0, '畑のおじさん', ['池の真ん中のきれいな水は、畑の野菜を元気にするんじゃ。', '橋がないと、池のはしのにごった水しか、くめなくてのう…。'], ['オアシスの水は、村のたからじゃよ。']);
+const bridgeVoice2 = bridgeVoice(1, '水がめのおばさん', ['池の真ん中の水は、すきとおっていて、のみ水にぴったりなの。', '早く、橋を直してほしいわ。\nでも、工事のあいだに池に落ちたら、こわいわねえ。'], ['今日も、いいお天気ねえ。']);
 const bridgeVoice3 = bridgeVoice(2, 'ロバ車の水売り', ['わしは、ロバ車に水がめをつんで、橋をわたっておった。', 'ロバ車が通れるはばがないと、水を売りに行けんのじゃ。'], ['水はいらんかね〜。']);
 
 // ───────────── 8. カモメ港の子ども野球チーム ─────────────
@@ -249,7 +249,7 @@ export const BALL_MENU = [
   { ask: 'ミナミの練習は？', opts: ['やわらかいボールで、目を開けて打つ練習', 'いきなり、速いボールを打つ', 'バットを、もっと重くする'], ans: 0, miss: 'それでは、もっとボールがこわくなってしまう。', yes: 'ミナミは、やわらかいボールで、目を開けて打つ練習だ。\nやわらかければ、当たってもいたくないよ！' },
   { ask: 'ケンタの練習は？', opts: ['目をつぶって、投げる練習', 'ひとりで、かべに投げる練習だけ', '「ファースト！」と声をかけ合ってから投げる練習'], ans: 2, miss: 'それでは、どこに投げればいいか、分からないままだ。', yes: 'ケンタは、みんなで声をかけ合う練習だ。\n「ファースト！」と言ってもらえば、まよわない！' },
 ];
-export const BALL_PLAY = ['思いきり、大きくふる', 'ボールを転がす「バント」', 'バットをふらずに、見おくる'];
+export const BALL_PLAY = ['思い切り、大きくふる', 'ボールを転がす「バント」', 'バットをふらずに、見おくる'];
 export const BALL_PLAY_ANSWER = 1;
 function ballMenu(x, pro) {
   const i = BALL_PRACTICE.findIndex((k) => !x.flag(k));
@@ -276,7 +276,7 @@ function ballGame(pro) {
     ...S(pro.name, '相手の守りを、よく見るんだ…！'),
     ['choice', 'ミナミに、どんなサインを出す？', BALL_PLAY, BALL_PLAY.map((_, i) => (i !== BALL_PLAY_ANSWER
       ? [
-        ...N(i === 0 ? 'カキーン！…大きなフライ。\nうしろに下がっていた守りに、取られてしまった。' : 'ストライク！…バットをふらずに、三しんしてしまった。'),
+        ...N(i === 0 ? 'カキーン！…大きなフライ。\nうしろに下がっていた守りに、取られてしまった。' : 'ストライク！…バットをふらずに、三振してしまった。'),
         ...N('ゲームセット…。カモメキッズは、負けてしまった。'),
         ...S(TAICHI, 'くやしい…！でも、もう一回やりたい！', 'コーチ、また話しかけてよ。次こそ勝とう！'),
         ['bgm', 'resume'],
@@ -326,7 +326,7 @@ const MISORA = '観光係のミソラ';
 export const VIDEO_PARTS = [
   { ask: '動画の、最初に見せるのは？', opts: ['町長さんの、長いあいさつ', '金色にかがやく、雲の海の景色', '町の地図を、じっと写す'], ans: 1,
     miss: '…最初が、たいくつで、みんな、すぐに見るのをやめてしまった。' },
-  { ask: 'まん中で見せるのは？', opts: ['雲わたあめを食べて「おいしい！」の、本当の声', 'わたあめの作り方を、1時間かけて話す', '名物の名前を、だまって書くだけ'], ans: 0,
+  { ask: '真ん中で見せるのは？', opts: ['雲わたあめを食べて「おいしい！」の、本当の声', 'わたあめの作り方を、1時間かけて話す', '名物の名前を、だまって書くだけ'], ans: 0,
     miss: '…とちゅうで、見ている人が、あくびをしている。' },
   { ask: '動画の、最後は？', opts: ['何も言わずに、とつぜん終わる', '「まだまだ、ひみつです」と終わる', '羽の像のお話をして「ハネノの町で、待ってるよ！」と行き方を伝える'], ans: 2,
     miss: '…「どこにあるの？」「どうやって行くの？」と、ふしぎがる声ばかりだ。' },
@@ -339,7 +339,7 @@ function videoMake(x, pro) {
       ? [...N('…ためしに、町の人に見てもらった。', P.miss), ...S(MISORA, 'うーん…。もう一度、組み立て直してみましょう！')]
       : [...S(pro.name, `${o}…これだ！`), ['flag', VIDEO_STEPS[k]], ...(k + 1 < VIDEO_PARTS.length ? [step(k + 1)] : videoPost(pro))]))];
   };
-  return [...S(pro.name, '動画は、最初・まん中・最後の組み立てが大事なんだ。', 'ひとつずつ、決めていこう。'), step(i)];
+  return [...S(pro.name, '動画は、最初・真ん中・最後の組み立てが大事なんだ。', 'ひとつずつ、決めていこう。'), step(i)];
 }
 const videoPost = (pro) => [
   ['fade', 'out'], ['sfx', 'click'], ['wait', 600], ['flag', WQ.videoMade], ['fade', 'in'],
@@ -354,10 +354,10 @@ const videoPost = (pro) => [
 ];
 const videoGuide = (x) => {
   const pro = proOf(x, Q.video);
-  if (x.flag(WQ.videoDone)) return S(MISORA, 'ハネノの町は、今日も旅人さんでいっぱいです！', '雲わたあめ屋さんも、大いそがしなんですよ。');
+  if (x.flag(WQ.videoDone)) return S(MISORA, 'ハネノの町は、今日も旅人さんでいっぱいです！', '雲わたあめ屋さんも、大忙しなんですよ。');
   if (!x.flag(WQ_OPEN)) return S(MISORA, 'ようこそ、雲の上の町ハネノへ。', '…旅人さん、ひさしぶりに見ました。');
   if (x.flag(WQ.videoStart)) {
-    if (!all(x, VIDEO_SPOTS)) return S(MISORA, `名物のさつえいは、あと${3 - nOf(x, VIDEO_SPOTS)}つ。`, '見晴らし台の景色・雲わたあめ・羽の像のお話。\nこの3つが、町の自まんです！');
+    if (!all(x, VIDEO_SPOTS)) return S(MISORA, `名物のさつえいは、あと${3 - nOf(x, VIDEO_SPOTS)}つ。`, '見晴らし台の景色・雲わたあめ・羽の像のお話。\nこの3つが、町の自慢です！');
     if (!pro) return [...S(MISORA, '名物は、全部とれましたね！', 'でも…これを、どうやって動画にすればいいのか…。'), ...need(Q.video)];
     return [...S(MISORA, '名物は、全部とれましたね！', 'さあ、見た人が「行ってみたい！」と思う動画を作りましょう！'), ...videoMake(x, pro)];
   }
@@ -384,14 +384,14 @@ const videoCandy = videoSpot(1, () => S('雲わたあめ屋のおじさん', '�
   ...S('雲わたあめ屋のおじさん', 'さつえい？いいとも！ほら、できたての雲わたあめだ！'),
   ...N('ひと口食べると…ふわっ！\n雲みたいに、口の中で、すっと消えた！', '「おいしい！」思わず、声が出た。'),
 ]);
-const videoElder = videoSpot(2, () => S('物知りのおじいさん', '広場の羽の像には、むかしからの言いつたえがあるんじゃ。'), [
+const videoElder = videoSpot(2, () => S('物知りのおじいさん', '広場の羽の像には、むかしからの言い伝えがあるんじゃ。'), [
   ...S('物知りのおじいさん', 'むかし、空からおりてきた鳥が、この島に羽を1まい、のこしていった。', 'その羽の像にさわると、空の風が、旅人を守ってくれるんじゃよ。'),
 ]);
 const videoTipper = (x) => {
   const who = '旅の若者';
   if (x.flag(WQ.videoDone)) return S(who, 'あの動画を見て、また来ちゃった！', '雲わたあめ、もう3つ目なんだ。');
   return [
-    ...S(who, 'ぼくは、旅の動画を見るのが大すき。', '動画って、最初の何秒かがつまらないと、すぐ見るのをやめちゃうんだ。'),
+    ...S(who, 'ぼくは、旅の動画を見るのが大好き。', '動画って、最初の何秒かがつまらないと、すぐ見るのをやめちゃうんだ。'),
     ...S(who, 'あと、最後に行き方を教えてくれると、「行ってみよう！」って思うな。'),
     ...(x.flag(WQ.videoStart) ? [['flag', WQ.videoTip]] : []),
   ];
@@ -401,10 +401,10 @@ const videoTour = () => S('動画を見た旅人', '動画で見た、金色の�
 // ───────────── 10. 湯けむり宿の大そうじ ─────────────
 const HARUE = '宿の大おかみハルエ';
 export const INN_CHORES = [
-  { look: 'まどガラスが、湯けむりで白くくもり、外が見えない。', ask: 'まどを、どうやってふく？', opts: ['ぬれたぞうきんでふいて、かわいたぞうきんで仕上げる', 'どろのついた手で、こする', 'ガラスに、お湯をかけるだけ'], ans: 0,
+  { look: 'まどガラスが、湯煙で白くくもり、外が見えない。', ask: 'まどを、どうやってふく？', opts: ['ぬれたぞうきんでふいて、かわいたぞうきんで仕上げる', 'どろのついた手で、こする', 'ガラスに、お湯をかけるだけ'], ans: 0,
     miss: 'それでは、よけいによごれてしまう。', done: 'キュッ、キュッ！\nまどが、ぴかぴかになった！外の雪景色が、よく見える！' },
-  { look: '台所のコンロが、油でベタベタだ。', ask: 'どうやって、きれいにする？', opts: ['水だけで、ゴシゴシこする', '温かいお湯で油をふやかしてから、ふき取る', 'そのまま、上から料理する'], ans: 1,
-    miss: '油よごれは、それでは落ちない。', done: '温かいお湯で、油がゆるんで…\nするっと、ふき取れた！コンロが、ぴかぴかだ！' },
+  { look: '台所のコンロが、油でベタベタだ。', ask: 'どうやって、きれいにする？', opts: ['水だけで、ゴシゴシこする', '温かいお湯で油をふやかしてから、拭き取る', 'そのまま、上から料理する'], ans: 1,
+    miss: '油よごれは、それでは落ちない。', done: '温かいお湯で、油がゆるんで…\nするっと、拭き取れた！コンロが、ぴかぴかだ！' },
   { look: 'たなの上にも下にも、ほこりが山のようにたまっている。', ask: 'どうやって、そうじする？', opts: ['下から先にふいて、上は後で', 'ふーっと、ほこりをふきとばす', '上から下へ、じゅんばんにほこりを落とす'], ans: 2,
     miss: 'それでは、ほこりがまって、またきれいにした所に落ちてしまう。', done: '上から下へ、じゅんばんに…。\nたなが、すっきりきれいになった！' },
 ];
@@ -429,7 +429,7 @@ const innSpot = (i, cleanText) => (x) => {
   if (!pro) return [...N(P.look, 'どうやってそうじすればいいんだろう…？'), ...need(Q.inn)];
   if (i === 2 && !x.flag(WQ.innBat)) {
     return [
-      ...N(P.look, 'ほこりをはらおうとすると…\nたなのおくから、つららコウモリが、とび出してきた！'),
+      ...N(P.look, 'ほこりをはらおうとすると…\nたなのおくから、つららコウモリが、飛び出してきた！'),
       ['showMon', 'ice_bat'],
       ['bgm', null],
       ['battle', 'fq_bat'],
@@ -443,7 +443,7 @@ const innSpot = (i, cleanText) => (x) => {
   }
   return [...N(P.look), innChore(i, x, pro)];
 };
-const innWindow = innSpot(0, 'ぴかぴかのまどだ。\n外の雪景色と、湯けむりがよく見える。');
+const innWindow = innSpot(0, 'ぴかぴかのまどだ。\n外の雪景色と、湯煙がよく見える。');
 const innStove = innSpot(1, 'ぴかぴかのコンロだ。\nおいしい料理が作れそうだ。');
 const innCloset = innSpot(2, 'すっきりかたづいた、物置のたなだ。');
 const innOkami = (x) => {
@@ -516,12 +516,12 @@ function magicSecret(pro) {
       ]
       : [
         ...S(pro.name, 'それは…ひみつ！'),
-        ...N(`${pro.name}がウインクすると、広場じゅうが、わっとわらった。`, '大きなはく手が、なりやまない！'),
+        ...N(`${pro.name}がウインクすると、広場じゅうが、わっとわらった。`, '大きな拍手が、なりやまない！'),
         ['sfx', 'sparkle'],
         ['takeItem', 'fq_silk_hat', 1], ['takeItem', 'fq_cards', 1], ['takeItem', 'fq_dove', 1],
         ...S(FARIDA, 'すてきなショーでした！\n今年のお祭りは、だい成功です！'),
         ...S(MAGI, '（ねまきのまま見に来ていた）\nいやあ、わたしより、ずっと上手だったよ！'),
-        ...S(FARIDA, 'これは、王さまからのお礼の、金のトランプです。', 'それから、マジーロさんから、ぶたいに使っていた、大きなシルクハットの乗り物も！'),
+        ...S(FARIDA, 'これは、王様からのお礼の、金のトランプです。', 'それから、マジーロさんから、ぶたいに使っていた、大きなシルクハットの乗り物も！'),
         ...reward(Q.magic),
         ['bgm', 'resume'],
       ]))],
@@ -551,7 +551,7 @@ function magicPick(picked, pro) {
 const magicHost = (x) => {
   const pro = proOf(x, Q.magic);
   if (x.flag(WQ.magicDone)) return S(FARIDA, 'お祭りの手品ショー、王都じゅうのうわさになっていますよ！', 'また、見せてくださいね！');
-  if (!x.flag(WQ_OPEN)) return S(FARIDA, 'もうすぐ、王都のお祭りなんです。', 'ぶたいのじゅんびで、大いそがし！');
+  if (!x.flag(WQ_OPEN)) return S(FARIDA, 'もうすぐ、王都のお祭りなんです。', 'ぶたいのじゅんびで、大忙し！');
   if (x.flag(WQ.magicStart)) {
     const n = MAGIC_ITEMS.filter((id) => x.has(id)).length;
     if (n < 3) return S(FARIDA, `手品の道具は、今${n}つ。\nシルクハット・トランプ・白いハトの3つがいります。`, 'マジーロさんは、町の北西の宿屋で、ねこんでいます。\nほかの道具のことも、きっと知っていますよ。');
@@ -575,18 +575,18 @@ const magicMan = (x) => {
   if (x.flag(WQ.magicDone)) return S(MAGI, 'ショー、見ていたよ！ねまきのままでね。', '熱も下がった。次のお祭りは、いっしょに出よう！');
   if (!x.flag(WQ.magicStart)) return S(MAGI, 'ハックション！', 'わたしは、手品師のマジーロ…。熱が出て、ねこんでいるんだ…。');
   const tips = S(MAGI, '手品のこつを、2つ教えよう。', 'ひとつめ。小さな手品から始めて、いちばんすごい手品は、最後にとっておくこと。', 'ふたつめ。手品のたねは、ぜったいに、ひみつ。\nふしぎだから、みんな、わくわくするんだよ。');
-  if (x.has('fq_silk_hat')) return [...tips, ...S(MAGI, 'トランプは、屋台のおじさんにかしたまま。\nハトは、ふん水のあたりに、にげてしまった…。')];
+  if (x.has('fq_silk_hat')) return [...tips, ...S(MAGI, 'トランプは、屋台のおじさんにかしたまま。\nハトは、噴水のあたりに、にげてしまった…。')];
   return [
     ...S(MAGI, 'ハックション！…なんと、かわりにショーに出てくれるのかい！', 'それなら、このシルクハットを持っていきなさい。'),
     ['item', 'fq_silk_hat', 1],
     ['flag', WQ.magicTip],
     ...tips,
-    ...S(MAGI, 'トランプは、広場の屋台のおじさんにかしたまま。\nハトは、ふん水のあたりに、にげてしまった…。たのんだよ。'),
+    ...S(MAGI, 'トランプは、広場の屋台のおじさんにかしたまま。\nハトは、噴水のあたりに、にげてしまった…。たのんだよ。'),
   ];
 };
 const magicVendor = (x) => {
   const W = '屋台のおじさん';
-  if (!x.flag(WQ.magicStart) || x.flag(WQ.magicDone)) return S(W, 'お祭りの日は、屋台も大いそがしさ！');
+  if (!x.flag(WQ.magicStart) || x.flag(WQ.magicDone)) return S(W, 'お祭りの日は、屋台も大忙しさ！');
   if (x.has('fq_cards')) return S(W, 'ショー、楽しみにしているよ！');
   return [
     ...S(W, 'マジーロさんのトランプ？ああ、かりたままだった！', 'トランプ当て、ちっとも当てられなくてねえ。返しておくれ。'),
@@ -596,14 +596,14 @@ const magicVendor = (x) => {
 const magicDove = (x) => {
   if (x.has('fq_dove')) return N('白いハトだ。');
   return [
-    ...N('白いハトが、ふん水のそばで、パンくずをつついている。'),
-    ['choice', 'ハトを、どうする？', ['そっと近づいて、やさしくだき上げる', '大声で、おいかける'], [
+    ...N('白いハトが、噴水のそばで、パンくずをつついている。'),
+    ['choice', 'ハトを、どうする？', ['そっと近づいて、やさしく抱き上げる', '大声で、おいかける'], [
       [...N('そうっと、そうっと…。', 'ハトは、おとなしく、うでの中におさまった。'), ['item', 'fq_dove', 1], ['flag', WQ.magicDove], ['sync']],
       [...N('バサバサッ！ハトは、少しはなれた所へとんでいった。', '…びっくりさせてしまったみたいだ。\nもう一度、そっと近づいてみよう。')],
     ]],
   ];
 };
-const magicStage = (x) => (x.flag(WQ.magicDone) ? N('お祭りのぶたいだ。', 'ショーのあとの、紙ふぶきがのこっている。') : N('お祭りのぶたいだ。', '「手品ショー」のかんばんが、立っている。'));
+const magicStage = (x) => (x.flag(WQ.magicDone) ? N('お祭りのぶたいだ。', 'ショーのあとの、紙吹雪がのこっている。') : N('お祭りのぶたいだ。', '「手品ショー」のかんばんが、立っている。'));
 const magicFan = () => S('お祭りのお客さん', 'ハトが出てきた時、びっくりしたよ！', 'あれ、どうやったんだろう…？');
 
 // ───────────── クエストの 画面・地図の しるし（data/sidequests-family.js の familySubQuests に たす）─────────────
@@ -638,7 +638,7 @@ export function workSubQuests(c, f, has) {
     const W = 'fq_video_guide';
     const spots = ['fq_video_view', 'fq_video_candy', 'fq_video_elder'];
     if (cnt(f, VIDEO_SPOTS) < 3) q('video', { who: W, find: spots[firstMissing(f, VIDEO_SPOTS)], ready: false, text: `名物のさつえい ${cnt(f, VIDEO_SPOTS)}/3`, hint: '見晴らし台の景色・雲わたあめ・羽の像のお話をさつえいしよう。' });
-    else q('video', { who: W, ready: true, text: 'ミソラと動画を作ろう', hint: `見た人が行きたくなる動画の、最初・まん中・最後を考えよう。南の門の旅の若者の話もヒント。${jobHint('video')}` });
+    else q('video', { who: W, ready: true, text: 'ミソラと動画を作ろう', hint: `見た人が行きたくなる動画の、最初・真ん中・最後を考えよう。南の門の旅の若者の話もヒント。${jobHint('video')}` });
   }
   // 10. 宿の 大そうじ
   if (f(WQ.innStart) && !f(WQ.innDone)) {
@@ -653,7 +653,7 @@ export function workSubQuests(c, f, has) {
     const W = 'fq_magic_host';
     const miss = [['fq_silk_hat', 'fq_magic_man'], ['fq_cards', 'fq_magic_vendor'], ['fq_dove', 'fq_magic_dove']].find(([id]) => !has(id));
     const n = ['fq_silk_hat', 'fq_cards', 'fq_dove'].filter((id) => has(id)).length;
-    if (miss) q('magic', { who: W, find: miss[1], ready: false, text: `手品の道具 ${n}/3`, hint: 'シルクハット（宿屋の手品師）・トランプ（広場の屋台）・白いハト（ふん水のそば）を集めよう。' });
+    if (miss) q('magic', { who: W, find: miss[1], ready: false, text: `手品の道具 ${n}/3`, hint: 'シルクハット（宿屋の手品師）・トランプ（広場の屋台）・白いハト（噴水のそば）を集めよう。' });
     else q('magic', { who: W, ready: true, text: '手品ショーに出よう', hint: `手品師のマジーロのこつを思い出して、ショーをしよう。${jobHint('magic')}` });
   }
   return out;

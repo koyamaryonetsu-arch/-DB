@@ -43,16 +43,16 @@ export const TEMPLE_ABILITIES = {
   m_knight_glow: {
     name: '鏡の光', kind: 'monster', target: 'self',
     effect: { type: 'reflect', kind: 'glow' }, cast: '{a}の体が、まぶしく光り始めた！', anim: 'mirror_glow',
-    desc: '体がまぶしく光る。次の番まで、呪文をはね返す。',
+    desc: '体がまぶしく光る。次の番まで、呪文を跳ね返す。',
   },
   m_mirror_glow: {
     name: '鏡の光', kind: 'monster', target: 'self',
     effect: { type: 'reflect', kind: 'glow' }, cast: '{a}の鏡が、まぶしく光り始めた！', anim: 'mirror_glow',
-    desc: '鏡がまぶしく光る。次の番まで、呪文をはね返す。',
+    desc: '鏡がまぶしく光る。次の番まで、呪文を跳ね返す。',
   },
   m_mirror_beam: {
     name: '鏡の光線', kind: 'monster', mp: 5, target: 'enemy',
-    effect: { type: 'magic', element: 'light', base: [60, 74], thr: 99 }, cast: '{a}は、{t}に、するどい光をはね返してきた！', anim: 'mirror_beam',
+    effect: { type: 'magic', element: 'light', base: [60, 74], thr: 99 }, cast: '{a}は、{t}に、するどい光を跳ね返してきた！', anim: 'mirror_beam',
     desc: 'するどい光で、1人にダメージ。',
   },
   m_trick_light: {
@@ -111,7 +111,7 @@ export const TEMPLE_ABILITIES = {
   },
   // 水の衣の 前ぶれ（つぎの 番に また まとう）
   m_morgana_veil_charge: {
-    name: '水の衣の前ぶれ', kind: 'monster', target: 'self',
+    name: '水の衣の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'veilCharge', next: 'm_morgana_veil' }, cast: '{a}は、水をまとい始めた…！', anim: 'veil_charge',
     desc: '次の番に、水の衣をまとう。',
   },
@@ -124,7 +124,7 @@ export const TEMPLE_ABILITIES = {
   m_morgana_mirage: {
     name: 'まぼろしを作る', kind: 'monster', target: 'self',
     effect: { type: 'mirage' }, cast: '{a}は、広間の水鏡に、そっと手をかざした…！', anim: 'none',
-    desc: 'まぼろしの分身を作り出す。3人が、すばやく入れかわる。',
+    desc: 'まぼろしの分身を作り出す。3人が、すばやく入れ替わる。',
   },
   // 月の鏡の 光で まぶしい（2回行動の のこりも とりやめ）
   m_morgana_dazzled: {
@@ -145,12 +145,12 @@ export const TEMPLE_ABILITIES = {
   },
   // 大波: 2だんの 前ぶれ（「水がうずをまいている…」→「うずが大きくなっていく…」）→ つぎの 番に 大波
   m_wave_charge: {
-    name: '大波の前ぶれ', kind: 'monster', target: 'self',
+    name: '大波の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'wave', stage: 1, next: 'm_wave_build' }, cast: '水がうずをまいている…！', anim: 'wave_charge',
     desc: '2つあとの番に「大波」。身を守ろう。',
   },
   m_wave_build: {
-    name: '大波の前ぶれ', kind: 'monster', target: 'self',
+    name: '大波の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'wave', stage: 2, next: 'm_big_wave' }, cast: '{a}のまわりで、水のうずが、どんどん大きくなっていく…！', anim: 'wave_charge',
     desc: '次の番に「大波」。身を守ろう。',
   },
@@ -169,6 +169,6 @@ export const TEMPLE_ABILITIES = {
   m_scale_glow: {
     name: '鏡のうろこ', kind: 'monster', target: 'self',
     effect: { type: 'reflect', kind: 'scale' }, cast: '{a}の鏡のうろこが、ぎらりと光った！', anim: 'mirror_glow',
-    desc: 'うろこが光る。次の番まで、呪文をはね返す。',
+    desc: 'うろこが光る。次の番まで、呪文を跳ね返す。',
   },
 };

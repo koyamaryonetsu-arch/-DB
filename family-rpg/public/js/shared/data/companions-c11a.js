@@ -13,7 +13,7 @@ export const FRIENDS_C11A = {
     growth: { hp: 1.1, mp: 0.6, str: 1.1, def: 1.1, agi: 0.85, mag: 0.6, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm11a_jl_sting'], [9, 'hoimi'], [14, 'sukara'], [20, 'm11a_jl_flash']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ほしのうみクラゲ。仲間になると、夜の水あびのとき、かさをぴかぴか光らせてくれる。',
+    note: 'ほしのうみクラゲ。仲間になると、夜の水浴びのとき、かさをぴかぴか光らせてくれる。',
   },
   c11a_comet: {
     rate: 1 / 12, mix: ['dragon'], names: ['ホウキ', 'スイセイ', 'シッポボシ', 'ピュー'],
@@ -62,7 +62,7 @@ export const FRIENDS_C11A = {
     growth: { hp: 1.0, mp: 1.2, str: 0.8, def: 0.95, agi: 1.1, mag: 1.35, heal: 0.6 },
     learn: [[1, 'm_bite'], [4, 'm11a_ow_swoop'], [9, 'hoimi'], [14, 'behoimi'], [20, 'm11a_ow_gaze']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'しまのよるフクロウ。仲間になると、夜のあいだ、ずっと見はりをしてくれる。',
+    note: 'しまのよるフクロウ。仲間になると、夜のあいだ、ずっと見張りをしてくれる。',
   },
 };
 

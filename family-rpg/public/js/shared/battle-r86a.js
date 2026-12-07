@@ -159,7 +159,7 @@ function burst(b, c, g, ev) {
   const foes = b.sideOf(c, false).filter((x) => x.alive);
   if (!foes.length) return;
   const tame = c.r86aTame || 0;
-  ev.lines.push(tame > 0 ? `${c.name}の${g.name}！受けとめた力を、大きな風にして返した！` : `${c.name}の${g.name}！きずなの風が、敵をつつみこむ！`);
+  ev.lines.push(tame > 0 ? `${c.name}の${g.name}！受け止めた力を、大きな風にして返した！` : `${c.name}の${g.name}！きずなの風が、敵をつつみこむ！`);
   ev.r86aBurst = { by: c.id, targets: foes.map((f) => f.id), tame };
   for (const f of foes) {
     const res = b.calcPhys(c, f, { mult: g.swing }, g.pow, 'wind');
@@ -260,7 +260,7 @@ export function r86aDamage(b, c, t, dmg, info, ev) {
   // 人とようかいのきずな: 仲間の ぶんを かわりに 受ける
   const g = b.allies.find((x) => x !== t && x.alive && !x.fled && x.r86aGuard && !busy(x));
   if (g && Math.round(dmg * g.r86aGuard.take) < g.hp) {
-    lineOnce(ev, 'r86aAllMsg', `${g.name}が、仲間のぶんの攻撃も受けとめた！`);
+    lineOnce(ev, 'r86aAllMsg', `${g.name}が、仲間のぶんの攻撃も受け止めた！`);
     (ev.r86aCovers = ev.r86aCovers || []).push({ by: g.id, to: t.id });
     b.damage(c, g, dmg, ev, { ...info, r86aCovered: true });
     return null;
@@ -299,7 +299,7 @@ export function r86aStore(b, c, t, dmg, info, ev) {
   if (t.r86aTame > before) {
     ev.r86aStored = ev.r86aStored || {};
     ev.r86aStored[t.id] = t.r86aTame;
-    lineOnce(ev, `r86aStoreMsg${t.id}`, `${t.name}は、受けとめた力をためた！（ためた力${t.r86aTame}）`);
+    lineOnce(ev, `r86aStoreMsg${t.id}`, `${t.name}は、受け止めた力をためた！（ためた力${t.r86aTame}）`);
     ev.upd.push(t);
   }
 }

@@ -47,7 +47,7 @@ const TREASURE = {
   // 4階（休み所）
   c8ct_sky_robe: { ...A('robe', 4, K[4]), ...TK, name: '空中ようさいのローブ', bonus: { mag: 24, heal: 15 }, resist: { bolt: 0.8, fire: 0.85 }, desc: 'ようさいの魔法使いたちのローブ。雷に強く、炎に少し強い。' },
   // 5階
-  c8ct_iron_shield: { ...S(4, K[5]), ...TK, name: 'くろがねのたて', bonus: { hp: 42 }, resist: { fire: 0.8, bolt: 0.85 }, desc: 'ようさいの大ほうのふたで作った、黒い鉄のたて。炎に強く、雷に少し強い。' },
+  c8ct_iron_shield: { ...S(4, K[5]), ...TK, name: 'くろがねのたて', bonus: { hp: 42 }, resist: { fire: 0.8, bolt: 0.85 }, desc: 'ようさいの大砲のふたで作った、黒い鉄のたて。炎に強く、雷に少し強い。' },
   // 6階
   c8ct_iron_mail: { ...A('heavy', 4, K[6]), ...TK, name: 'くろがねのよろい', bonus: { hp: 42, agi: -2 }, resist: { fire: 0.8, bolt: 0.85 }, desc: '空中ようさいの番兵の、黒い鉄のよろい。炎に強く、雷に少し強い。' },
   // 7階（休み所）
@@ -82,7 +82,7 @@ const BOSS = {
 // ───── 時をこえる手紙の ごほうび（src: 'letter7'。千年前で うめた 物が、今の その 場所で 見つかる）─────
 const LT = { src: 'letter7' };
 const LETTER = {
-  c8cl_spring_necklace: { ...C(4), ...LT, name: '泉のしずくの首かざり', bonus: { hp: 50, str: 15, mag: 16, agi: 15, heal: 14 }, resist: { fire: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった首かざり。泉の水の色をしている。だれでも装備でき、すべての力が上がる。' },
+  c8cl_spring_necklace: { ...C(4), ...LT, name: '泉のしずくの首飾り', bonus: { hp: 50, str: 15, mag: 16, agi: 15, heal: 14 }, resist: { fire: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった首飾り。泉の水の色をしている。だれでも装備でき、すべての力が上がる。' },
   c8cl_wind_gi: { ...A('gi', 4, LK), ...LT, name: '里の風の道着', bonus: { str: 16, agi: 16, hp: 38 }, resist: { bolt: 0.85, paralyze: 0.7 }, desc: 'ミドリナの里の、風のもようの道着。力と素早さが上がる。しびれにくい。' },
   c8cl_star_hat: { ...H(false, 4, LK), ...LT, name: '星見のとんがりぼうし', bonus: { hp: 44, mag: 11, heal: 9 }, resist: { bolt: 0.8, fire: 0.85 }, desc: '千年前の星読みの家に、つたわっていたぼうし。雷に強く、炎に少し強い。' },
 };

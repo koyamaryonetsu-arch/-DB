@@ -60,7 +60,7 @@ export const MONSTERS_CH3 = {
     name: 'キバセイウチ', lv: 22, hp: 246, mp: 20, str: 76, def: 44, agi: 18, mag: 30, exp: 122, gold: 55,
     race: 'beast', size: 'l', resist: { ice: 0.5, bolt: 1.3, fire: 1.1 }, drops: { common: ['moonherb', 8], rare: ['seed_hp', 96] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_tusk' }, { w: 1, id: 'm_tidal' }],
-    desc: '長いキバのセイウチ。キバをつき立てて、氷ごとえものをつきさす。',
+    desc: '長いキバのセイウチ。キバを突き立てて、氷ごとえものをつきさす。',
   },
   // ── 鉱山 ──
   mole_miner: {
@@ -98,7 +98,7 @@ export const MONSTERS_CH3 = {
     name: 'ファイアハウンド', lv: 25, hp: 214, str: 82, def: 46, agi: 54, mag: 44, exp: 126, gold: 64,
     race: 'beast', size: 'm', hit: 'bite', resist: { fire: 0.2, ice: 1.4 }, drops: { common: ['beast_fang', 4], rare: ['fire_claw', 48] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_bite' }, { w: 2, id: 'm_flame_breath' }],
-    desc: '炎をまとった黒い犬。火の山をかけ回り、炎の息をはく。',
+    desc: '炎をまとった黒い犬。火の山を駆け回り、炎の息をはく。',
   },
   magma_slime: {
     name: 'マグマぷるりん', lv: 24, hp: 176, mp: 40, str: 66, def: 52, agi: 26, mag: 50, exp: 112, gold: 58,
@@ -135,7 +135,7 @@ export const MONSTERS_CH3 = {
     name: 'かげ火', lv: 25, hp: 152, mp: 60, str: 52, def: 40, agi: 46, mag: 70, exp: 120, gold: 60,
     race: 'undead', size: 's', resist: { fire: 0.2, dark: 0.3, light: 1.6, ice: 1.3, poison: 0 }, drops: { common: ['magic_water', 16], rare: ['seed_mag', 96] },
     actions: [{ w: 3, id: 'm_shadow_fire' }, { w: 2, id: 'm_dark_bolt' }, { w: 1, id: 'attack' }, { w: 1, id: 'manusa', cond: 'notRecent:manusa' }],
-    desc: 'むらさき色にゆらめく、目のある炎。炎の魔女イグニアの手下。',
+    desc: '紫色にゆらめく、目のある炎。炎の魔女イグニアの手下。',
   },
   frost_drake: {
     name: 'フロストドレイク', lv: 27, hp: 302, mp: 30, str: 86, def: 56, agi: 36, mag: 50, exp: 166, gold: 78,
@@ -171,7 +171,7 @@ export const MONSTERS_CH3 = {
       { hpBelow: 0.6, msg: ['マグマゴーレムの体から、マグマがしたたり落ちた！', 'マグマぷるりんが生まれた！'], summon: ['magma_slime', 'magma_slime'] },
       { hpBelow: 0.25, msg: ['マグマゴーレムの体が、まっかにもえ上がった！', '攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_lava_burst' }] },
     ],
-    desc: '鉱山のおくで炎の石を集めていた、イグニアの手下のゴーレム。息を吸いこんだら、岩なだれが来る。',
+    desc: '鉱山のおくで炎の石を集めていた、イグニアの手下のゴーレム。息を吸い込んだら、岩なだれが来る。',
   },
   flame_knight: {
     name: '炎の騎士フレアード', lv: 25, hp: 4400, mp: 60, str: 88, def: 56, agi: 40, mag: 60, exp: 5200, gold: 2200,

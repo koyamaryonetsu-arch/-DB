@@ -201,7 +201,7 @@ export function c9cPresent(scene, ev) {
   if (ev.c9zRiddle) warn(ev.c9zRiddle.hard ? '！むずかしいなぞだ…「こたえる」で答えよう！' : '！なぞが出た！「こたえる」で答えよう！');
   if (ev.c9zAnswer) {
     // 第110回 M班: soft … なぞの 守りも さかさまも ない 形
-    if (ev.c9zAnswer.ok) good(ev.c9zAnswer.soft ? 'せいかい！ナゾカケが考えこんだ！' : 'せいかい！なぞの守りが消えた！', 'sparkle');
+    if (ev.c9zAnswer.ok) good(ev.c9zAnswer.soft ? 'せいかい！ナゾカケが考え込んだ！' : 'せいかい！なぞの守りが消えた！', 'sparkle');
     else warn(ev.c9zAnswer.soft ? 'ちがう…！' : 'ちがう…！頭がさかさまに…');
   }
   if (ev.c9zTimeout) { scene.shake?.(700, 8); warn(`時間切れ！答えは『${ev.c9zTimeout.answer}』だった…`); }

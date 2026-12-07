@@ -779,7 +779,7 @@ test('文字: 新しい ゲームの 文の ファイルは gameFiles に 入っ
   for (const f of files) {
     const full = list.find((x) => x.endsWith(f));
     assert.ok(full, `gameFiles: ${f}`);
-    const bad = checkFile(full).filter((p) => p.kind === 'kanji' || p.kind === 'space');
+    const bad = checkFile(full).filter((p) => p.kind !== 'kana');
     assert.deepEqual(bad, [], f);
   }
 });

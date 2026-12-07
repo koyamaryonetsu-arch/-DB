@@ -40,7 +40,7 @@ const SHOP = {
   c11as_mail: { ...A('heavy', 0, SK.lo), name: '星の海のよろい', price: 52400, bonus: { hp: 28 }, desc: '星の海のしずくで、青くそめたよろい。HPが少し上がる。' },
   c11as_robe: { ...A('robe', 0, SK.mid), name: '星の海のローブ', price: 50800, bonus: { mag: 10 }, desc: '星の海の夜空の色の、ローブ。魔力が少し上がる。' },
   c11as_gi: { ...A('gi', 0, SK.mid), name: '星の海の道着', price: 50200, bonus: { agi: 11 }, desc: 'しおかぜのように、かるい道着。素早さが少し上がる。' },
-  c11as_shield: { ...S(0, SK.mid), name: 'とまり木のたて', price: 49000, desc: 'とまり木の島の、古い木でできたたて。' },
+  c11as_shield: { ...S(0, SK.mid), name: '止まり木のたて', price: 49000, desc: '止まり木の島の、古い木でできたたて。' },
   c11as_helm: { ...H(true, 0, SK.hi), name: '星の海のかぶと', price: 49600, desc: '星の形のかざりがついた、青いかぶと。' },
 };
 
@@ -79,7 +79,7 @@ const KEY = {
   },
   [STAR_SHIP]: {
     name: '星の船', type: 'key',
-    desc: 'くぼ地の職人たちが、星のかけらで作った船。7つの音で、星の海をすすむ。',
+    desc: '窪地の職人たちが、星のかけらで作った船。7つの音で、星の海をすすむ。',
   },
 };
 

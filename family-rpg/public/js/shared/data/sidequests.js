@@ -34,7 +34,7 @@ export const SIDE_QUESTS = [
   { id: 'seed', name: '花の種のとどけ物', done: 'q_seed_done' },
   { id: 'kraken', name: 'あばれる大王イカ', done: 'q_kraken_done' },
   { id: 'scale', name: '古竜のうろこ', done: 'q_scale_done' },
-  { id: 'riddle', name: '湯けむりのなぞなぞ', done: 'q_riddle_done' },
+  { id: 'riddle', name: '湯煙のなぞなぞ', done: 'q_riddle_done' },
   { id: 'golem', name: 'はぐれマグマゴーレム', done: 'q_golem_done' },
   { id: 'daigo', name: '迷宮の探検家', done: 'q_daigo_done' },
 ];
@@ -47,7 +47,7 @@ export function labSubQuests(c, f, has) {
   if (f('q_camel_start') && !f('q_camel_done')) {
     q(f('q_camel_found')
       ? { name: '迷子のラクダ', who: 'q_camel_owner', ready: true, text: '小さなオアシスのハリドに知らせよう', hint: 'ラクダのコブタは、ちゃんとついてきている。小さなオアシスのハリドに知らせよう。' }
-      : { name: '迷子のラクダ', who: 'q_camel_owner', find: 'q_camel', ready: false, text: 'ハミルの西の砂ばくで探そう', hint: 'ラクダのコブタは、ハミルの西の砂ばくへ歩いていったらしい。' });
+      : { name: '迷子のラクダ', who: 'q_camel_owner', find: 'q_camel', ready: false, text: 'ハミルの西の砂漠で探そう', hint: 'ラクダのコブタは、ハミルの西の砂漠へ歩いていったらしい。' });
   }
   if (f('q_star_start') && !f('q_star_done2')) {
     const n = Math.min(5, countOf(c, 'star_shard'));
@@ -79,7 +79,7 @@ export function labSubQuests(c, f, has) {
       : { name: '古竜のうろこ', who: 'tetsujii', find: 'lab_dragon', ready: false, text: '大迷宮のいちばん下の古竜に会おう', hint: '古竜のうろこは、大迷宮のいちばん下でねむる竜のものらしい。' });
   }
   if (f('q_riddle_start') && !f('q_riddle_done')) {
-    q({ name: '湯けむりのなぞなぞ', who: 'q_riddle', ready: true, text: 'なぞなぞじいさんに3つ答えよう', hint: 'なぞなぞじいさんの3つのなぞなぞ。まちがえても、何度でもやり直せる。' });
+    q({ name: '湯煙のなぞなぞ', who: 'q_riddle', ready: true, text: 'なぞなぞじいさんに3つ答えよう', hint: 'なぞなぞじいさんの3つのなぞなぞ。まちがえても、何度でもやり直せる。' });
   }
   if (f('q_golem_start') && !f('q_golem_done')) {
     q(f('q_golem_win')
@@ -125,10 +125,10 @@ const camelOwner = (x) => {
       ['flag', 'q_camel_done'],
     ];
   }
-  if (x.flag('q_camel_start')) return S(HARID, 'コブタは、ハミルの西の砂ばくへ歩いていったらしい。', '背中に赤いしきものをのせた、のんびりしたラクダだよ。');
+  if (x.flag('q_camel_start')) return S(HARID, 'コブタは、ハミルの西の砂漠へ歩いていったらしい。', '背中に赤いしきものをのせた、のんびりしたラクダだよ。');
   return [
     ...S(HARID, 'こまった…こまったぞ…。', 'うちのラクダの「コブタ」が、ゆうべから帰ってこないんだ。'),
-    ...S(HARID, '水が少なくて、水を探しに行ってしまったのかもしれない。\nハミルの西の砂ばくのほうへ、足あとがつづいていたんだが…。'),
+    ...S(HARID, '水が少なくて、水を探しに行ってしまったのかもしれない。\nハミルの西の砂漠のほうへ、足跡がつづいていたんだが…。'),
     ['choice', 'コブタを探してあげる？', ['さがす', 'ごめんね'], [
       [...S(HARID, '本当かい！ありがとう！\n見つけたら、話しかけてやってくれ。人なつっこいやつだから、ついてくるはずだ。'), ['flag', 'q_camel_start']],
       [...S(HARID, 'そうか…。')],
@@ -193,7 +193,7 @@ const hassanQuest = (x, base) => {
       ...S(HASSAN, 'おお…！これは、古代都市カルナの石板の写し！\nどれどれ…。'),
       ['takeItem', 'tablet_copy', 1],
       ...S(HASSAN, '「竜と王は、星をあおぎ、大地をまもった。\n空の島は、大地の星によって、空にうかぶ」…。'),
-      ...S(HASSAN, '大地の星…空の島…。\nふむ、女王さまのおっしゃっていた「空にうかぶ島」と、関係がありそうじゃな。'),
+      ...S(HASSAN, '大地の星…空の島…。\nふむ、女王様のおっしゃっていた「空にうかぶ島」と、関係がありそうじゃな。'),
       ...S(HASSAN, 'よくぞ、古竜のねどこまで行ってきてくれた。\nこれは、古代都市の王のうでわじゃ。わしより、おぬしたちが持っておるべきじゃろう。'),
       ['item', 'ancient_bangle', 1], ...medalSteps('q_ruin', 2),
       ['flag', 'q_ruin_done'],
@@ -217,7 +217,7 @@ const hassanQuest = (x, base) => {
 const DOCK = '船大工のドック';
 const wrightQuest = (x) => {
   if (!x.flag(CLEAR)) return null;
-  if (x.flag('q_wood_done')) return S(DOCK, 'てつぼくのたて、使ってるか？', 'あまった鉄木で、すなかぜ号のマストも作りなおしたぜ。\n前より、ずっと速くなった！');
+  if (x.flag('q_wood_done')) return S(DOCK, 'てつぼくのたて、使ってるか？', 'あまった鉄木で、すなかぜ号のマストも作り直したぜ。\n前より、ずっと速くなった！');
   if (x.has('ancient_ironwood')) {
     return [
       ...S(DOCK, 'こ、これが古代の鉄木か…！\nずっしり重いのに、ちっともくさってねえ！'),
@@ -240,7 +240,7 @@ const wrightQuest = (x) => {
   ];
 };
 const ironwood = () => [
-  ...N('石のすきまから、黒っぽい木のえだが、つき出している…。', 'たたいてみると、カン、カン、と鉄のような音がする！'),
+  ...N('石のすきまから、黒っぽい木のえだが、突き出している…。', 'たたいてみると、カン、カン、と鉄のような音がする！'),
   ...N('{name}は、古代の鉄木をひっこぬいた！'),
   ['item', 'ancient_ironwood', 1],
   ['hideNpc', 'q_ironwood'],
@@ -250,7 +250,7 @@ const ironwood = () => [
 // ───────────── 5. 花の種の とどけ物（ルミナの町 → ユノハ）─────────────
 const POLA = '花屋のポーラ';
 const flowerGirl = (x) => {
-  if (x.flag('q_seed_done')) return S(POLA, 'おばばさんのところで、ルミナの花がさいたんですって！\n湯けむりの中のお花畑…見てみたいなあ。');
+  if (x.flag('q_seed_done')) return S(POLA, 'おばばさんのところで、ルミナの花がさいたんですって！\n湯煙の中のお花畑…見てみたいなあ。');
   if (x.has('onsen_manju')) {
     return [
       ...S(POLA, 'あっ、おかえりなさい！\n…温泉まんじゅう？おばばさんから！？'),
@@ -264,7 +264,7 @@ const flowerGirl = (x) => {
   if (x.flag('q_seed_start')) return S(POLA, '温泉の里ユノハは、シロガネ地方の南よ。', '湯守りのおばばさんに、花の種をとどけてね！');
   return [
     ...S(POLA, 'いらっしゃい！わたしは花屋のポーラ。'),
-    ...S(POLA, '温泉の里ユノハの湯守りのおばばさんが、\n「湯けむりの中に、花を植えたい」って手紙をくれたの。', 'でも、ユノハはとっても遠くて…。'),
+    ...S(POLA, '温泉の里ユノハの湯守りのおばばさんが、\n「湯煙の中に、花を植えたい」って手紙をくれたの。', 'でも、ユノハはとっても遠くて…。'),
     ['choice', 'ルミナの花の種をとどける？', ['とどける', 'ごめんね'], [
       [...S(POLA, 'ありがとう！\nルミナの花は、寒い所でも、元気にさくのよ。'), ['item', 'lumina_seeds', 1], ['flag', 'q_seed_start']],
       [...S(POLA, 'そう…。また来てね。')],
@@ -286,7 +286,7 @@ const obabaSeeds = (x) => {
 // ───────────── 6. あばれる大王イカ（カモメ港）─────────────
 const KAI = '漁師のカイ';
 const fisher = (x) => {
-  if (x.flag('q_kraken_done')) return S(KAI, 'あれから、海がしずかになったよ。', 'また魚がとれるようになった。\nあんたたちは、カモメ港の英ゆうだ！');
+  if (x.flag('q_kraken_done')) return S(KAI, 'あれから、海がしずかになったよ。', 'また魚がとれるようになった。\nあんたたちは、カモメ港の英雄だ！');
   if (x.flag('q_kraken_win')) {
     return [
       ...S(KAI, 'なんだって！？\nあの大王イカを、しずめてくれたのか！'),
@@ -316,7 +316,7 @@ const kraken = (x) => (x.flag('q_kraken_win') ? [] : [
 ]);
 
 // ───────────── 7. 古竜のうろこ（テツジイ）─────────────
-const TETSU = 'かじ屋のテツジイ';
+const TETSU = '鍛冶屋のテツジイ';
 const tetsuQuest = (x) => {
   if (!x.flag(CLEAR) || x.flag('q_scale_done')) return null;
   if (x.has('old_dragon_scale')) {
@@ -353,7 +353,7 @@ const RIDDLES = [
 function riddleSteps(i) {
   if (i >= RIDDLES.length) {
     return [
-      ...S(RID, 'なんと、3つとも正かいじゃ！\nおぬしたち、なかなかやるのう！'),
+      ...S(RID, 'なんと、3つとも正解じゃ！\nおぬしたち、なかなかやるのう！'),
       ...S(RID, 'ごほうびじゃ。温泉でみがいた、ぴかぴかのメダルじゃよ。'),
       ...medalSteps('q_riddle', 2), ['item', 'seed_str', 1],
       ['flag', 'q_riddle_done'],
@@ -363,11 +363,11 @@ function riddleSteps(i) {
   const wrong = [...S(RID, 'ぶっぶー！ざんねんじゃ。', 'また、始めからやり直しじゃよ。\nいつでも来ておくれ。')];
   return [
     ...S(RID, `だい${i + 1}問！\n${qText}`),
-    ['choice', '答えは？', choices, choices.map((_, k) => (k === ans ? [...S(RID, 'ピンポーン！正かいじゃ！'), ...riddleSteps(i + 1)] : wrong))],
+    ['choice', '答えは？', choices, choices.map((_, k) => (k === ans ? [...S(RID, 'ピンポーン！正解じゃ！'), ...riddleSteps(i + 1)] : wrong))],
   ];
 }
 const riddleOld = (x) => {
-  if (x.flag('q_riddle_done')) return S(RID, 'ふぉっふぉっ。湯けむりの中で、なぞなぞを考えるのが、わしの楽しみじゃ。', '次のなぞなぞも、考えておくからのう。');
+  if (x.flag('q_riddle_done')) return S(RID, 'ふぉっふぉっ。湯煙の中で、なぞなぞを考えるのが、わしの楽しみじゃ。', '次のなぞなぞも、考えておくからのう。');
   if (!x.flag('q_riddle_start')) {
     return [
       ...S(RID, 'ふぉっふぉっ。わしは、なぞなぞじいさん。', 'わしのなぞなぞに、3つ続けて答えられたら、ごほうびをやろう。'),
@@ -383,7 +383,7 @@ const riddleOld = (x) => {
 // ───────────── 9. はぐれマグマゴーレム（ホシフル村）─────────────
 const DONK = '見張りのドンク';
 const vguard = (x) => {
-  if (x.flag('q_golem_done')) return S(DONK, 'あれから、東の平原も、すっかりしずかになったよ。', 'やっぱり、ホシフル村の英ゆうはちがうなあ！');
+  if (x.flag('q_golem_done')) return S(DONK, 'あれから、東の平原も、すっかりしずかになったよ。', 'やっぱり、ホシフル村の英雄はちがうなあ！');
   if (x.flag('q_golem_win')) {
     return [
       ...S(DONK, 'えっ、あのマグマゴーレムを、しずめたのかい！？'),
@@ -405,7 +405,7 @@ const vguard = (x) => {
 };
 const golem = (x) => (x.flag('q_golem_win') ? [] : [
   ['bgm', null],
-  ...N('ゴゴゴゴ…！', 'まっかにもえる大きな岩の魔物が、ゆっくりとふり向いた！'),
+  ...N('ゴゴゴゴ…！', 'まっかにもえる大きな岩の魔物が、ゆっくりと振り向いた！'),
   ['battle', 'q_golem'],
   ['bgm', null],
   ...N('マグマゴーレムの体の火が、すうっと消えていった…。', 'ゴーレムは、ただの大きな岩になった。\n（ホシフル村の見張りのドンクに知らせよう）'),

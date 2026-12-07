@@ -209,7 +209,7 @@ function callTo(world, s, p) {
   const P = map.c11c.peds[p];
   st.a = p;
   const color = C11C_COLOR_NAME[P.c];
-  const more = [P.bridges.length ? '\n（スピカの光の橋が、すうっと、消えた…）' : '', P.cards.length ? '\n（見はりのカードが、ぴたりと、止まった！）' : ''].join('');
+  const more = [P.bridges.length ? '\n（スピカの光の橋が、すうっと、消えた…）' : '', P.cards.length ? '\n（見張りのカードが、ぴたりと、止まった！）' : ''].join('');
   world.send(s, { t: 'toast', sfx: 'dark', text: `${AL}が、${color}の、かげの台に、立った！\n${color}の光のさくを、食べている…${more}` });
   tellMates(world, s, `${s.char.name}が、${AL}を、${color}の台に、よんだ！${more}`);
   unstick(world, s);
@@ -270,7 +270,7 @@ const freeIfRecalled = (map, x, y) => !isBlocked(map, x, y, (f) => c11cMapFlag(m
 // ───────────── 歩いた（world.js の onEnterTile から）: 家族の 台・カード・助けの 歩数 ─────────────
 function caught(world, m, K) {
   world.placeSession(m, m.map, K.back.x + 0.5, K.back.y + 0.5, 'down', true);
-  world.send(m, { t: 'toast', sfx: 'cancel', text: '見はりのカードに、見つかった！\n（通り道の、入口に、もどされた…）' });
+  world.send(m, { t: 'toast', sfx: 'cancel', text: '見張りのカードに、見つかった！\n（通り道の、入口に、もどされた…）' });
 }
 function cardCheck(world, m, st) {
   const map = MAPS[m.map];

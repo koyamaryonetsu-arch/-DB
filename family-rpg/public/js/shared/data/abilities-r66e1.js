@@ -26,14 +26,14 @@ export const R66E1_ABILITIES = {
     desc: '目にもとまらない速さで、ジャブをつづけて打つ。敵1体に3回ダメージ。', cast: '{a}の、ボクシングの連打！', anim: 'r66e1_jab',
   },
   kz_hensou: {
-    name: '変そう調査', kana: 'へんそうちょうさ', kind: 'skill', job: 'koan_zero', mp: 10, target: 'enemies', role: 'sup',
+    name: '変装調査', kana: 'へんそうちょうさ', kind: 'skill', job: 'koan_zero', mp: 10, target: 'enemies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'scan' }, { type: 'debuff', stat: 'def', mult: 0.8, dur: 40, chance: 0.8 }] },
     desc: 'べつの人にすがたを変えて、敵の中にまぎれこむ。敵全体の弱点がわかり、守備力も下がる。', cast: '{a}は、すがたを変えて敵の中にまぎれこんだ…！', anim: 'r66e1_disguise',
   },
   kz_kakuho: {
     name: 'かくほだ！', kana: 'かくほだ', kind: 'skill', job: 'koan_zero', mp: 9, target: 'enemy',
     effect: { type: 'phys', mult: 1.9, status: { status: 'paralyze', chance: 0.35, turns: [1, 1] } },
-    desc: 'すばやく回りこんで、敵1体をおさえこむ。時々、しびれて動けなくなる。', cast: '{a}「かくほだ！」', anim: 'hit',
+    desc: 'すばやく回り込んで、敵1体をおさえこむ。時々、しびれて動けなくなる。', cast: '{a}「かくほだ！」', anim: 'hit',
   },
   kz_chase: {
     name: 'カーチェイス', kana: 'かーちぇいす', kind: 'skill', job: 'koan_zero', mp: 12, target: 'enemies',
@@ -58,7 +58,7 @@ export const R66E1_ABILITIES = {
     desc: 'いなずまのような速さのジャブ。敵1体に4回ダメージ。会心も出やすい。', cast: '{a}の、いなずまのジャブ！', anim: 'r66e1_jab',
   },
   tf_tantei: {
-    name: '探ていの顔', kana: 'たんていのかお', kind: 'skill', job: 'triple_face', mp: 14, target: 'enemies', role: 'sup',
+    name: '探偵の顔', kana: 'たんていのかお', kind: 'skill', job: 'triple_face', mp: 14, target: 'enemies', role: 'sup',
     effect: {
       type: 'multi',
       parts: [
@@ -67,7 +67,7 @@ export const R66E1_ABILITIES = {
         { type: 'debuff', stat: 'atk', mult: 0.8, dur: 45, chance: 0.85 },
       ],
     },
-    desc: 'きっさ店の店員の探ていになって、なぞを推理する。敵全体の弱点がわかり、攻撃力と守備力も下がる。', cast: '{a}「なるほど、そういうことか…」', anim: 'r66e1_disguise',
+    desc: '喫茶店の店員の探偵になって、なぞを推理する。敵全体の弱点がわかり、攻撃力と守備力も下がる。', cast: '{a}「なるほど、そういうことか…」', anim: 'r66e1_disguise',
   },
   tf_nazo: {
     name: 'なぞの組織の顔', kana: 'なぞのそしきのかお', kind: 'skill', job: 'triple_face', mp: 16, target: 'enemies', role: 'sup',
@@ -88,12 +88,12 @@ export const R66E1_ABILITIES = {
   tf_sandwich: {
     name: 'ハムサンドの差し入れ', kana: 'はむさんどのさしいれ', kind: 'skill', job: 'triple_face', mp: 20, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [110, 135], thr: 55 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'きっさ店で人気の、手作りのハムサンドをみんなにくばる。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}「よかったら、どうぞ。自信作なんだ」', anim: 'heal2',
+    desc: '喫茶店で人気の、手作りのハムサンドをみんなにくばる。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}「よかったら、どうぞ。自信作なんだ」', anim: 'heal2',
   },
   tf_drive: {
     name: '白いスポーツカー', kana: 'しろいすぽーつかー', kind: 'skill', job: 'triple_face', mp: 22, target: 'enemies',
     effect: { type: 'phys', mult: 1.6, ignoreDef: 0.25 },
-    desc: '白いスポーツカーで、道なき道を走りぬける。敵全体に大ダメージ。守りの固い敵にも少し効く。', cast: '{a}の白いスポーツカーが、ものすごい速さで走りぬけた！', anim: 'r66e1_car',
+    desc: '白いスポーツカーで、道なき道を走り抜ける。敵全体に大ダメージ。守りの固い敵にも少し効く。', cast: '{a}の白いスポーツカーが、ものすごい速さで走り抜けた！', anim: 'r66e1_car',
   },
   triple_face_sig: {
     name: 'トリプル・ジャスティス', kana: 'とりぷるじゃすてぃす', kind: 'skill', job: 'triple_face', mp: 42, target: 'enemies',
@@ -104,7 +104,7 @@ export const R66E1_ABILITIES = {
         { type: 'debuff', stat: 'def', mult: 0.85, dur: 30, chance: 0.6 },
       ],
     },
-    desc: '探てい・なぞの組織・警察官、3つの顔の力を1つにした、トリプルフェイスの最強の技。敵全体に3回ずつ大ダメージ。守りの固い敵にもよく効き、守備力も下がる。', cast: '{a}「3つの顔は、すべてこの国のために！」', anim: 'triple_face_sig',
+    desc: '探偵・なぞの組織・警察官、3つの顔の力を1つにした、トリプルフェイスの最強の技。敵全体に3回ずつ大ダメージ。守りの固い敵にもよく効き、守備力も下がる。', cast: '{a}「3つの顔は、すべてこの国のために！」', anim: 'triple_face_sig',
   },
 
   // ───────────── ハイパーレスキュー（超級職。消防士＋パラディン） ─────────────
@@ -154,7 +154,7 @@ export const R66E1_ABILITIES = {
   hg_matoi: {
     name: 'まといの号令', kana: 'まといのごうれい', kind: 'skill', job: 'hikeshi_god', mp: 14, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def'], mult: 1.35, dur: 45 },
-    desc: '火消しのしるしの「まとい」を、高くふり回す。仲間全員の攻撃力と守備力が上がる。', cast: '{a}は、まといを高くふり回した！「火消し、ここにあり！」', anim: 'warcry',
+    desc: '火消しのしるしの「まとい」を、高く振り回す。仲間全員の攻撃力と守備力が上がる。', cast: '{a}は、まといを高く振り回した！「火消し、ここにあり！」', anim: 'warcry',
   },
   hg_jet: {
     name: '水竜ジェット', kana: 'すいりゅうじぇっと', kind: 'skill', job: 'hikeshi_god', mp: 14, target: 'enemy',
@@ -164,7 +164,7 @@ export const R66E1_ABILITIES = {
   hg_kyushutsu: {
     name: '神の救出', kana: 'かみのきゅうしゅつ', kind: 'skill', job: 'hikeshi_god', mp: 20, target: 'deadAlly', role: 'heal', field: true,
     effect: { type: 'revive', hpRatio: 1 },
-    desc: '火消しの神さまの大きな手で、そっとすくい上げる。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、{t}をそっとすくい上げた…！', anim: 'revive',
+    desc: '火消しの神様の大きな手で、そっとすくい上げる。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、{t}をそっとすくい上げた…！', anim: 'revive',
   },
   hg_tate: {
     name: '火消しの大たて', kana: 'ひけしのおおたて', kind: 'skill', job: 'hikeshi_god', mp: 12, target: 'self', role: 'sup',
@@ -186,7 +186,7 @@ export const R66E1_ABILITIES = {
   hg_suiryu: {
     name: '大水竜', kana: 'だいすいりゅう', kind: 'skill', job: 'hikeshi_god', mp: 22, target: 'enemies',
     effect: { type: 'phys', mult: 1.65, ...WATER2 },
-    desc: '大きな水の竜が、うねりながら敵をのみこむ。敵全体に水の大ダメージ。炎の敵にとてもよく効く。', cast: '{a}は、大きな水の竜をよび出した！', anim: 'r66e1_wave',
+    desc: '大きな水の竜が、うねりながら敵をのみこむ。敵全体に水の大ダメージ。炎の敵にとてもよく効く。', cast: '{a}は、大きな水の竜を呼び出した！', anim: 'r66e1_wave',
   },
   hikeshi_god_sig: {
     name: '天の川大放水', kana: 'あまのがわだいほうすい', kind: 'skill', job: 'hikeshi_god', mp: 42, target: 'enemies',
@@ -204,22 +204,22 @@ export const R66E1_ABILITIES = {
   ts_live: {
     name: '生配信スタート', kana: 'なまはいしんすたーと', kind: 'skill', job: 'top_streamer', mp: 8, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['mag', 'atk'], mult: 1.4, dur: 45 }, { type: 'mpHeal', base: [3, 5] }] },
-    desc: 'カメラの前で、生配信を始める。見ている人の声えんで、自分の魔力と攻撃力が上がり、MPも少し回復する。', cast: '{a}「はい、どうも！今日も始めていきます！」', anim: 'camera',
+    desc: 'カメラの前で、生配信を始める。見ている人の声援で、自分の魔力と攻撃力が上がり、MPも少し回復する。', cast: '{a}「はい、どうも！今日も始めていきます！」', anim: 'camera',
   },
   ts_buzz: {
     name: '大バズりショート動画', kana: 'だいばずりしょーとどうが', kind: 'skill', job: 'top_streamer', mp: 10, target: 'enemy',
     effect: { type: 'magic', base: [130, 155], thr: 70 },
-    desc: '世界中で話題の動画が、敵の前にとび出す。敵1体に大ダメージ。', cast: '{a}の動画が、大バズり！', anim: 'r66e1_comment',
+    desc: '世界中で話題の動画が、敵の前に飛び出す。敵1体に大ダメージ。', cast: '{a}の動画が、大バズり！', anim: 'r66e1_comment',
   },
   ts_ouen: {
-    name: '声えんチャット', kana: 'せいえんちゃっと', kind: 'skill', job: 'top_streamer', mp: 14, target: 'allies', role: 'sup',
+    name: '声援チャット', kana: 'せいえんちゃっと', kind: 'skill', job: 'top_streamer', mp: 14, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'mag'], mult: 1.3, dur: 40 },
-    desc: '「がんばれ！」のコメントが、画面いっぱいに流れる。仲間全員の攻撃力と魔力が上がる。', cast: '「がんばれー！」「いけー！」声えんのコメントが止まらない！', anim: 'buff',
+    desc: '「がんばれ！」のコメントが、画面いっぱいに流れる。仲間全員の攻撃力と魔力が上がる。', cast: '「がんばれー！」「いけー！」声援のコメントが止まらない！', anim: 'buff',
   },
   ts_comment: {
     name: 'コメントの嵐', kana: 'こめんとのあらし', kind: 'skill', job: 'top_streamer', mp: 16, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [100, 120], thr: 60 }, { type: 'status', status: 'confuse', chance: 0.2, turns: [1, 1] }] },
-    desc: '何万ものコメントが、嵐のように流れこむ。敵全体にダメージ。こんらんする敵もいる。', cast: '{a}の配信に、コメントの嵐がおしよせた！', anim: 'r66e1_comment',
+    desc: '何万ものコメントが、嵐のように流れ込む。敵全体にダメージ。こんらんする敵もいる。', cast: '{a}の配信に、コメントの嵐がおしよせた！', anim: 'r66e1_comment',
   },
   ts_kinen: {
     name: '1000万人記念配信', kana: 'いっせんまんにんきねんはいしん', kind: 'skill', job: 'top_streamer', mp: 20, target: 'allies', role: 'heal',
@@ -242,17 +242,17 @@ export const R66E1_ABILITIES = {
   ws_world: {
     name: '世界同時配信', kana: 'せかいどうじはいしん', kind: 'skill', job: 'world_streamer', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['mag', 'atk'], mult: 1.5, dur: 45 }, { type: 'mpHeal', base: [4, 6] }] },
-    desc: '世界中に同時に配信を始める。世界中の声えんで、自分の魔力と攻撃力がとても上がり、MPも少し回復する。', cast: '{a}「世界のみんな、こんにちは！」', anim: 'camera',
+    desc: '世界中に同時に配信を始める。世界中の声援で、自分の魔力と攻撃力がとても上がり、MPも少し回復する。', cast: '{a}「世界のみんな、こんにちは！」', anim: 'camera',
   },
   ws_honyaku: {
     name: '100か国語のコメント', kana: 'ひゃっかこくごのこめんと', kind: 'skill', job: 'world_streamer', mp: 16, target: 'enemies',
     effect: { type: 'magic', base: [120, 145], thr: 70 },
-    desc: '世界中の言葉のコメントが、いっせいに流れこむ。敵全体に大ダメージ。', cast: '世界中から、いろいろな言葉のコメントがとどいた！', anim: 'r66e1_comment',
+    desc: '世界中の言葉のコメントが、いっせいに流れ込む。敵全体に大ダメージ。', cast: '世界中から、いろいろな言葉のコメントがとどいた！', anim: 'r66e1_comment',
   },
   ws_ouen: {
-    name: '世界中の声えん', kana: 'せかいじゅうのせいえん', kind: 'skill', job: 'world_streamer', mp: 22, target: 'allies', role: 'sup',
+    name: '世界中の声援', kana: 'せかいじゅうのせいえん', kind: 'skill', job: 'world_streamer', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'mag'], mult: 1.35, dur: 45 }, { type: 'regen', base: [20, 26], thr: 30, dur: 24 }] },
-    desc: '世界中のファンが、声をそろえて声えんする。仲間全員の攻撃力と魔力が上がり、少しずつ回復していく。', cast: '世界中から「がんばれ！」の声がひびく！', anim: 'buff',
+    desc: '世界中のファンが、声をそろえて声援する。仲間全員の攻撃力と魔力が上がり、少しずつ回復していく。', cast: '世界中から「がんばれ！」の声がひびく！', anim: 'buff',
   },
   ws_trend: {
     name: '世界トレンド1位', kana: 'せかいとれんどいちい', kind: 'skill', job: 'world_streamer', mp: 16, target: 'enemy',
@@ -269,7 +269,7 @@ export const R66E1_ABILITIES = {
     effect: {
       type: 'multi',
       parts: [
-        { type: 'atbSet', sub: 50, chance: 0.55, msg: '{t}は、びっくりして動けない！', failMsg: '{t}は、ドッキリを見ぬいた！' },
+        { type: 'atbSet', sub: 50, chance: 0.55, msg: '{t}は、びっくりして動けない！', failMsg: '{t}は、ドッキリを見抜いた！' },
         { type: 'status', status: 'confuse', chance: 0.3, turns: [1, 2] },
       ],
     },

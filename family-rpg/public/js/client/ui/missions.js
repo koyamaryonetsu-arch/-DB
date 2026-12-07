@@ -30,7 +30,7 @@ const rewardText = (r) => `${r.gold}G・${r.items.map((x) => `${x.name}×${x.n}`
 const pct = (a, b) => Math.round(Math.max(0, Math.min(1, b ? a / b : 0)) * 100);
 
 function missionHtml(x) {
-  const st = x.done ? (x.got ? '<span class="ms-tag got">受けとりずみ</span>' : '<span class="ms-tag ok">達成！</span>') : '';
+  const st = x.done ? (x.got ? '<span class="ms-tag got">受け取りずみ</span>' : '<span class="ms-tag ok">達成！</span>') : '';
   return `<div class="ms-top"><span class="ms-text">${esc(x.text)}</span>${st}</div>`
     + `<div class="ms-bar ${x.done ? 'done' : ''}"><i style="width:${pct(x.now, x.need)}%"></i></div>`
     + `<div class="ms-sub"><span class="ms-num">${x.now}/${x.need}</span>${x.mine ? `<span class="ms-mine">自分も${x.mine}</span>` : ''}</div>`
@@ -115,7 +115,7 @@ export function openMissions(menu) {
     function mainItems() {
       const items = [];
       if (!data) {
-        items.push({ html: '<div class="ms-note">読みこんでいます…</div>', value: null, cls: 'ms-wide' });
+        items.push({ html: '<div class="ms-note">読み込んでいます…</div>', value: null, cls: 'ms-wide' });
         return items;
       }
       if (data.timeout) {
@@ -130,9 +130,9 @@ export function openMissions(menu) {
       items.push({ header: true, label: `今週のミッション（のこり${w.days}日）` });
       w.list.forEach((x, i) => items.push({ html: missionHtml(x), value: { act: 'info', i }, cls: `ms-card ${x.done ? 'done' : ''}` }));
       items.push({ header: true, label: 'ごほうび' });
-      if (w.claim) items.push({ html: `<div class="ms-big">ごほうびを受けとる（${w.claim}こ）</div>`, value: { act: 'claim', which: 'cur' }, cls: 'ms-claim' });
-      else items.push({ html: `<div class="ms-note">${esc(w.joined ? 'ミッションを達成すると、ここで受けとれる。' : 'この週に、家族といっしょに遊ぶと受けとれる。')}</div>`, value: { act: 'info' }, cls: 'ms-info' });
-      if (data.prev?.claim) items.push({ html: `<div class="ms-big">先週のごほうびを受けとる（${data.prev.claim}こ）</div><div class="ms-note">先週の分は、今週のうちに受けとろう。</div>`, value: { act: 'claim', which: 'prev' }, cls: 'ms-claim' });
+      if (w.claim) items.push({ html: `<div class="ms-big">ごほうびを受け取る（${w.claim}こ）</div>`, value: { act: 'claim', which: 'cur' }, cls: 'ms-claim' });
+      else items.push({ html: `<div class="ms-note">${esc(w.joined ? 'ミッションを達成すると、ここで受け取れる。' : 'この週に、家族といっしょに遊ぶと受け取れる。')}</div>`, value: { act: 'info' }, cls: 'ms-info' });
+      if (data.prev?.claim) items.push({ html: `<div class="ms-big">先週のごほうびを受け取る（${data.prev.claim}こ）</div><div class="ms-note">先週の分は、今週のうちに受けとろう。</div>`, value: { act: 'claim', which: 'prev' }, cls: 'ms-claim' });
       items.push({ header: true, label: 'しょうごう・スタンプ' });
       const me = data.me;
       const nx = me.next ? `つぎは、3つとも達成した週があと${me.next.left}週で「${me.next.title}」` : 'しょうごうを、全部集めた！';

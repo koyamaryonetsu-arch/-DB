@@ -20,17 +20,17 @@ export const R41B_ABILITIES = {
   sq_tsubute: {
     name: '雪の花のつぶて', kana: 'ゆきのはなのつぶて', kind: 'skill', job: 'snow_queen', mp: 7, target: 'enemy',
     effect: { type: 'magic', element: 'ice', base: [70, 86], thr: 55 },
-    desc: '手のひらから、雪の花のようなけっしょうをはなつ。敵1体に氷のダメージ。', cast: '{a}の手のひらから、雪の花がまい上がった！', anim: 'r41b_snow_shot',
+    desc: '手のひらから、雪の花のようなけっしょうをはなつ。敵1体に氷のダメージ。', cast: '{a}の手のひらから、雪の花が舞い上がった！', anim: 'r41b_snow_shot',
   },
   sq_kabe: {
     name: '氷のかべ', kana: 'こおりのかべ', kind: 'skill', job: 'snow_queen', mp: 9, target: 'allies', role: 'sup',
     effect: { type: 'buff', stat: 'def', mult: 1.35, dur: 40 },
-    desc: '地面から、すきとおった氷のかべをつき上げる。仲間全員の守備力が上がる。', cast: '{a}が地面にふれると、氷のかべがそびえ立った！', anim: 'r41b_ice_wall',
+    desc: '地面から、すきとおった氷のかべを突き上げる。仲間全員の守備力が上がる。', cast: '{a}が地面にふれると、氷のかべがそびえ立った！', anim: 'r41b_ice_wall',
   },
   sq_yukidaruma: {
     name: 'ゆかいな雪だるま', kana: 'ゆかいなゆきだるま', kind: 'skill', job: 'snow_queen', mp: 10, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [55, 70], thr: 40 }, { type: 'buff', stat: 'agi', mult: 1.15, dur: 35 }] },
-    desc: '魔法で生まれた、おしゃべりな雪だるまが、みんなを笑わせる。仲間全員のHPを回復して、素早さも少し上がる。', cast: '雪だるま「やあ！ぼく、あったかいハグが大すき！」', anim: 'r41b_snowman',
+    desc: '魔法で生まれた、おしゃべりな雪だるまが、みんなを笑わせる。仲間全員のHPを回復して、素早さも少し上がる。', cast: '雪だるま「やあ！ぼく、あったかいハグが大好き！」', anim: 'r41b_snowman',
   },
   sq_ootoko: {
     name: '雪の大男', kana: 'ゆきのおおおとこ', kind: 'skill', job: 'snow_queen', mp: 14, target: 'enemies',
@@ -41,7 +41,7 @@ export const R41B_ABILITIES = {
         { type: 'atbSet', sub: 35, chance: 0.35, msg: '{t}は、雪の大男にすくみ上がった！', failMsg: '{t}は、ふみとどまった！' },
       ],
     },
-    desc: '氷の城を守る、大きな雪の大男をよび出す。敵全体に氷のダメージ。こわくて止まる敵もいる。', cast: '{a}の後ろから、大きな雪の大男があらわれた！', anim: 'r41b_snow_giant',
+    desc: '氷の城を守る、大きな雪の大男を呼び出す。敵全体に氷のダメージ。こわくて止まる敵もいる。', cast: '{a}の後ろから、大きな雪の大男があらわれた！', anim: 'r41b_snow_giant',
   },
   sq_uta: {
     name: 'ありのままの歌', kana: 'ありのままのうた', kind: 'skill', job: 'snow_queen', mp: 16, target: 'allies', role: 'sup',

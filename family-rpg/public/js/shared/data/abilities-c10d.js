@@ -14,8 +14,8 @@ export const C10D_ABILITIES = {
   },
   m10d_sd_flash: {
     name: 'かがみの光', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'magic', base: [640, 700], thr: 99, element: 'light' }, cast: '{a}の体が光って、{t}に光がはね返った！', anim: 'c10d_flash',
-    desc: '光をはね返して、1人に光の大きなダメージ。',
+    effect: { type: 'magic', base: [640, 700], thr: 99, element: 'light' }, cast: '{a}の体が光って、{t}に光が跳ね返った！', anim: 'c10d_flash',
+    desc: '光を跳ね返して、1人に光の大きなダメージ。',
   },
   m10d_sw_cross: {
     name: '十字のきらめき', kind: 'monster', mp: 0, target: 'enemies',
@@ -51,7 +51,7 @@ export const C10D_ABILITIES = {
   },
   m10d_mr_hands: {
     name: '手鏡のきらめき', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [920, 980], thr: 99, element: 'light' }, cast: '{a}のまわりの手鏡が、いっせいに光をはね返した！', anim: 'c10m_hands',
+    effect: { type: 'magic', base: [920, 980], thr: 99, element: 'light' }, cast: '{a}のまわりの手鏡が、いっせいに光を跳ね返した！', anim: 'c10m_hands',
     desc: '手鏡の光で、敵みんなに光のダメージ。',
   },
   m10d_mr_frame: {

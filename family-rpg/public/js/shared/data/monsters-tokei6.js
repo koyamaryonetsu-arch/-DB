@@ -33,7 +33,7 @@ export const MONSTERS_TOKEI6 = {
     race: 'undead', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { light: 1.4, dark: 0.3, ice: 0.8, fire: 1.1, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['p6_kodai_robe', 80] },
     actions: [{ w: 3, id: 'm6z_gh_touch' }, { w: 2, id: 'm6z_gh_wail', cond: 'notRecent:m6z_gh_wail' }, { w: 2, id: 'm6z_gh_steal', cond: 'notRecent:m6z_gh_steal' }, { w: 1, id: 'attack' }],
-    desc: '顔がかいちゅう時計のゆうれい。止まった時計塔を、くさりを引きずってさまよう。時をうばって、動きをおそくする。光がよく効く。',
+    desc: '顔が懐中時計のゆうれい。止まった時計塔を、くさりを引きずってさまよう。時をうばって、動きをおそくする。光がよく効く。',
   },
   // かねの精: 小さな 金の かねの 中に すむ 精。かねを ゆらして 仲間を いやす
   bell_sprite: {
@@ -65,7 +65,7 @@ export const MONSTERS_TOKEI6 = {
     race: 'plant', size: 'm', hit: 'bash', region: 6,
     resist: { fire: 1.4, ice: 0.9, wind: 0.8, bolt: 0.8, poison: 0.3, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['p6_kodai_whip', 80] },
     actions: [{ w: 3, id: 'm6z_zf_whip' }, { w: 2, id: 'm6z_zf_spring', cond: 'notRecent:m6z_zf_spring' }, { w: 2, id: 'm6z_zf_spore', cond: 'notRecent:m6z_zf_spore' }, { w: 1, id: 'attack' }],
-    desc: 'くるくるまいたわか葉の草。まいたわか葉を、ばねのようにびよーんとのばしてたたく。ほうしでねむらせる。炎がよく効く。',
+    desc: 'くるくるまいた若葉の草。まいた若葉を、ばねのようにびよーんとのばしてたたく。ほうしでねむらせる。炎がよく効く。',
   },
   // ねじまき小あくま: せなかに ねじまきの かぎが ささった 小さな あくま（小あくまの 絵の 色がえ）
   wind_devil: {
@@ -133,7 +133,7 @@ const SPAR = (lv, hp, str, def, agi, extra) => ({
   name: 'リオン', lv, hp, mp: 400, str, def, agi, mag: 160, exp: lv * 120, gold: 0,
   race: 'human', size: 'm', boss: true, turns: 1, speed: 1, hit: 'slash', noBefriend: true, person: 'rion', drops: {},
   resist: { ...SPAR_STATUS, light: 0.85, dark: 1.1 },
-  desc: '最初の紋章の勇者。千年前の泉の里で、剣のけいこをしている。けいこでも、手かげんはしない。',
+  desc: '最初の紋章の勇者。千年前の泉の里で、剣のけいこをしている。けいこでも、手加減はしない。',
   ...extra,
 });
 export const TOKEI6_HIDDEN = {

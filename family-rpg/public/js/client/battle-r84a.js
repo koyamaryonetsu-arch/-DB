@@ -26,7 +26,7 @@ export function r84aMarks(a) {
   const out = [];
   if (!a?.alive) return out;
   const r = reiView(a);
-  if (r) out.push({ text: `れい丸${r.n}`, cls: r.n > 0 ? 'rei' : 'rei zero' });
+  if (r) out.push({ text: `霊丸${r.n}`, cls: r.n > 0 ? 'rei' : 'rei zero' });
   if (a.r84aNakama) out.push({ text: `仲間${a.r84aNakama}`, cls: 'up' });
   if (a.r84aRise) out.push({ text: `本気${a.r84aRise}`, cls: 'up' });
   return out;
@@ -44,7 +44,7 @@ export function reiBlock(a, ab) {
   const need = reiNeed(ab);
   if (!need) return null;
   const r = reiView(a);
-  if (!r) return 'れい丸をうてない';
+  if (!r) return '霊丸をうてない';
   if (r.n >= need) return null;
-  return r.n <= 0 ? 'れい丸がもうない（れい力をためると、もどる）' : `れい丸が${need}発いる（のこり${r.n}発）`;
+  return r.n <= 0 ? '霊丸がもうない（霊力をためると、もどる）' : `霊丸が${need}発いる（のこり${r.n}発）`;
 }

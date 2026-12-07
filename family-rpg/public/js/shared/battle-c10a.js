@@ -233,7 +233,7 @@ function addHeat(b, x, d, ev) {
   const before = x.c10heat;
   x.c10heat = Math.max(0, Math.min(cf.heat.max, before + d));
   if (x.c10heat !== before) ev?.upd?.push(x);
-  if (d < 0 && before > 0) post(ev).push(`${x.name}は、水を飲んで、ひと休み。（あつさが下がった）`);
+  if (d < 0 && before > 0) post(ev).push(`${x.name}は、水を飲んで、一休み。（あつさが下がった）`);
   if (x.c10heat >= cf.heat.max) nobose(b, x, ev);
 }
 function nobose(b, x, ev) {

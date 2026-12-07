@@ -10,7 +10,7 @@ import path from 'node:path';
 import { upgradeSave } from '../public/js/shared/world/save.js';
 
 export const SAVE_FOLDER = 'kizuna-save';
-export const NOTE_FILE = 'セーブの引っこし.txt';
+export const NOTE_FILE = 'セーブの引っ越し.txt';
 
 export function defaultDataDir(home = os.homedir()) {
   return path.join(home, SAVE_FOLDER);
@@ -146,7 +146,7 @@ export function handOverOldSaves({ root, dataDir, now = Date.now(), home } = {})
     const note = path.join(dir, NOTE_FILE);
     if (!fs.existsSync(note)) {
       try {
-        fs.writeFileSync(note, `この版から、セーブは次の場所に置くようになりました。\n${target}\n\nこのフォルダのセーブは、そのまま残してあります（消しても、新しい場所のセーブには関係ありません）。\n古い版を起動して遊んだときは、次に新しい版を起動すると、進んだキャラクターが新しい場所へ引っこします。\n`);
+        fs.writeFileSync(note, `この版から、セーブは次の場所に置くようになりました。\n${target}\n\nこのフォルダのセーブは、そのまま残してあります（消しても、新しい場所のセーブには関係ありません）。\n古い版を起動して遊んだときは、次に新しい版を起動すると、進んだキャラクターが新しい場所へ引っ越します。\n`);
       } catch { /* 書けない ときは なにも しない */ }
     }
   }

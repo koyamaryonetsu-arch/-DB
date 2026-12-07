@@ -20,7 +20,7 @@ export const C10C_ABILITIES = {
   // ── よぞらエイ ──
   m10c_ry_glide: {
     name: 'よぞらのすべりこみ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.42 }, cast: '{a}が、すうっと、{t}の足もとにすべりこんだ！', anim: 'c10c_glide',
+    effect: { type: 'phys', mult: 1.42 }, cast: '{a}が、すうっと、{t}の足元にすべりこんだ！', anim: 'c10c_glide',
     desc: 'すべりこんで、1人に大きなダメージ。',
   },
   m10c_ry_sting: {
@@ -99,7 +99,7 @@ export const C10C_ABILITIES = {
   m10c_lp_flare: {
     name: 'ランタンのほのお', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'magic', base: [108, 122], thr: 99, element: 'fire' }, cast: '{a}の中のほのおが、ぼうっと大きくなった！', anim: 'c10c_flare',
-    desc: 'ほのおをふき出して、敵みんなに炎のダメージ。',
+    desc: 'ほのおを吹き出して、敵みんなに炎のダメージ。',
   },
   // ── とりでのはにわ兵 ──
   m10c_hw_spear: {
@@ -109,8 +109,8 @@ export const C10C_ABILITIES = {
   },
   m10c_hw_march: {
     name: 'とりでのこうしん', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、ざっざっと、足ぶみをして進んできた！', anim: 'c10c_march',
-    desc: '足ぶみで進んで、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、ざっざっと、足踏みをして進んできた！', anim: 'c10c_march',
+    desc: '足踏みで進んで、敵みんなにダメージ。',
   },
   m10c_hw_guard: {
     name: 'はにわのかまえ', kind: 'monster', mp: 3, target: 'self',
@@ -120,13 +120,13 @@ export const C10C_ABILITIES = {
 
   // ── 空の 中ボス: たいさムスカリ ──
   m10k_slab: {
-    name: '石ばんでこつん', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 1.15 }, cast: '{a}「下がりたまえ。」雷の石ばんで、{t}をこつんとたたいた！', anim: 'c10k_slab',
-    desc: '石ばんでたたいて、1人に大きなダメージ。',
+    name: '石板でこつん', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'phys', mult: 1.15 }, cast: '{a}「下がりたまえ。」雷の石板で、{t}をこつんとたたいた！', anim: 'c10k_slab',
+    desc: '石板でたたいて、1人に大きなダメージ。',
   },
   m10k_spark: {
     name: 'ぱちぱちいなずま', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [820, 880], thr: 99, element: 'bolt' }, cast: '{a}の石ばんから、小さないなずまが、ぱちぱちとびちった！', anim: 'c10k_spark',
+    effect: { type: 'magic', base: [820, 880], thr: 99, element: 'bolt' }, cast: '{a}の石板から、小さないなずまが、ぱちぱちとびちった！', anim: 'c10k_spark',
     desc: '小さないなずまで、敵みんなに雷のダメージ。',
   },
   m10k_flash: {

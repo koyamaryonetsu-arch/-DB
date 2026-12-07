@@ -47,7 +47,7 @@ export const ORB_PLACES = [
   { id: 'ice', item: 'r88_orb_ice', map: 'ice_cave2', x: 12, y: 30, hint: '北の雪の国の、何もかもこおりついたほらあな。\nそのおくで、つめたい玉がねむっているらしい。' },
   { id: 'dark', item: 'r88_orb_dark', map: 'sea_cave', x: 12, y: 21, hint: '波の音がひびく、暗い暗いほらあながあるそうだ。\nそこには、光をすいこむ黒い玉があるとか…。' },
   { id: 'gold', item: 'r88_orb_gold', map: 'overworld', x: 116, y: 17, hint: 'たぬきが化けてすむという、木のしげった森。\nその森の東のおくに、金色の玉がころがっていたそうな。' },
-  { id: 'big', item: 'r88_orb_big', map: 'lab_b5', x: 20, y: 14, hint: '砂の国の、地下ふかくの大きな石の像。\nその足もとに、とても大きな玉があるといううわさだよ。' },
+  { id: 'big', item: 'r88_orb_big', map: 'lab_b5', x: 20, y: 14, hint: '砂の国の、地下ふかくの大きな石の像。\nその足元に、とても大きな玉があるといううわさだよ。' },
   { id: 'tou', item: 'r88_orb_tou', map: 'casino', x: 26, y: 4, hint: '「大当たり！」の声がひびく、にぎやかな所で、\nしゃべる玉を見たって人がいたよ。' },
 ];
 export const orbChestId = (p) => `r88orb_${p.id}`;

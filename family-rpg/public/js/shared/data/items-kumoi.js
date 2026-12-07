@@ -39,7 +39,7 @@ const SHOP = {
   cloud_mantle: { name: '雲のマント', type: 'armor', rank: 8, armorType: 'cloth', def: 39, bonus: { agi: 4 }, price: 6800, desc: '雲のようにふわふわのマント。だれでも装備できる。' },
   hanebito_robe: { name: 'ハネビトのローブ', type: 'armor', rank: 8, armorType: 'robe', def: 43, bonus: { mag: 11, heal: 9 }, price: 6800, desc: 'ハネビトが着る、白い羽もようのローブ。魔力が上がる。' },
   windcut_gi: { name: '風切りの道着', type: 'armor', rank: 8, armorType: 'gi', def: 47, bonus: { agi: 11 }, price: 6800, desc: '風を切って動ける道着。とても動きやすい。' },
-  light_shield: { name: '光のたて', type: 'shield', rank: 8, def: 39, price: 6200, desc: '光をはね返す、まるいたて。' },
+  light_shield: { name: '光のたて', type: 'shield', rank: 8, def: 39, price: 6200, desc: '光を跳ね返す、まるいたて。' },
   light_helm: { name: '光のかぶと', type: 'head', rank: 8, helm: true, def: 24, price: 5000, desc: '光のかざりのついたかぶと。戦士などが装備できる。' },
   hanebito_hat: { name: 'ハネビトのぼうし', type: 'head', rank: 8, def: 16, bonus: { agi: 3 }, price: 3200, desc: '羽のかざりのついたぼうし。だれでも装備できる。' },
   // 道具
@@ -49,9 +49,9 @@ const SHOP = {
     desc: 'ハネノの名物。雲のようにふわふわのあめ。HPを110ほど回復する。',
   },
   hanebito_salve: {
-    name: 'ハネビトのぬり薬', type: 'use', price: 90, target: 'ally', battle: true, field: true,
+    name: 'ハネビトの塗り薬', type: 'use', price: 90, target: 'ally', battle: true, field: true,
     effect: { type: 'cure', statuses: ['poison', 'paralyze', 'sleep', 'confuse', 'blind'] },
-    desc: 'ハネビトの羽の手当てに使うぬり薬。毒・マヒ・ねむり・混乱・マヌーサを治す。',
+    desc: 'ハネビトの羽の手当てに使う塗り薬。毒・マヒ・ねむり・混乱・マヌーサを治す。',
   },
 };
 
@@ -67,7 +67,7 @@ const RUIN_GEAR = {
   hanebito_plume: { ...H(8, 2), ...RUIN, name: 'ハネビトの羽かざり', bonus: { agi: 6, mag: 4 }, resist: { wind: 0.8 }, desc: '昔のハネビトの、白い羽の頭かざり。だれでも装備でき、風に強い。' },
   // 2階（★2）
   griffin_claw: { ...W('claw', 8, 2), ...RUIN, name: 'グリフォンのツメ', bonus: { agi: 5 }, crit: 0.03, desc: '空をかけるグリフォンの、大きなツメ。会心が出やすい。' },
-  vane_fan: { ...W('fan', 8, 2), ...RUIN, name: '風見どりのおうぎ', bonus: { agi: 8, mag: 4 }, resist: { wind: 0.8 }, desc: '風見どりの羽のおうぎ。風の向きがわかる。風に強い。' },
+  vane_fan: { ...W('fan', 8, 2), ...RUIN, name: '風見鶏のおうぎ', bonus: { agi: 8, mag: 4 }, resist: { wind: 0.8 }, desc: '風見鶏の羽のおうぎ。風の向きがわかる。風に強い。' },
   // 3階（★3）
   icarus_wings: { ...C(8, 3), ...RUIN, name: 'イカロスのつばさ', bonus: { agi: 16, hp: 10 }, resist: { fire: 1.2, wind: 0.7 }, desc: '太陽まで飛ぼうとした少年のつばさ。とても素早くなり風に強いが、炎に少し弱い。' },
   // 4階（★3）

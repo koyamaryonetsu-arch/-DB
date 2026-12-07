@@ -75,7 +75,7 @@ export const FOLK9B = {
     { x: 38, y: 31, name: 'ヒカリゴケの子ども', sprite: 'c9b_kid' },
     { x: 44, y: 33, name: '地下の民のおばさん', sprite: 'c9b_folk4' },
     { x: 37, y: 36, name: '地下の民のおじいさん', sprite: 'c9b_folk1' },
-    { x: 46, y: 37, name: '地下の民の見はり', sprite: 'c9b_folk3' },
+    { x: 46, y: 37, name: '地下の民の見張り', sprite: 'c9b_folk3' },
     { x: 42, y: 39, name: '地下の民のむすめ', sprite: 'c9b_folk2' },
     { x: 43, y: 43, name: '船着き場の番人', sprite: 'c9b_folk1' },
   ],

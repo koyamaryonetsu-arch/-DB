@@ -63,7 +63,7 @@ export const FRIENDS_DQM = {
     learn: [[1, 'm_darkslash'], [4, 'chikaratame'], [8, 'm_glare'], [13, 'tamashii'], [18, 'ms_soul'], [24, 'dq_bone_king'], [32, 'sm_jigo']],
     // 金の かんむり: かぶとは かぶれない
     gear: { head: false },
-    note: 'ほねの国の王さま。闇の剣と、ほねの王のいかりで戦う。',
+    note: 'ほねの国の王様。闇の剣と、ほねの王のいかりで戦う。',
   }),
   // ───── せいれい系 ─────
   koyomi_spirit: Q({

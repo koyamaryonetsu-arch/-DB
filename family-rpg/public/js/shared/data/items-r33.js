@@ -8,7 +8,7 @@
 export const ITEMS_R33 = {
   // ── 店の 品 ──
   magic_wand: { name: 'マジックステッキ', type: 'weapon', rank: 1, cat: 'staff', atk: 5, bonus: { agi: 2, mag: 3 }, price: 50, desc: '先から花やハトが出てくる、黒と白のステッキ。手品師のあいぼう。' },
-  chalk: { name: 'チョーク', type: 'weapon', rank: 1, cat: 'staff', atk: 4, bonus: { mag: 4 }, price: 30, desc: '地面にまるいもようをかいて、れん成するための白いチョーク。黒板にも書ける。' },
+  chalk: { name: 'チョーク', type: 'weapon', rank: 1, cat: 'staff', atk: 4, bonus: { mag: 4 }, price: 30, desc: '地面にまるいもようをかいて、錬成するための白いチョーク。黒板にも書ける。' },
   silk_hat: { name: 'シルクハット', type: 'head', rank: 2, def: 3, bonus: { agi: 2, mag: 2 }, price: 160, desc: '背の高い、黒いぼうし。中から何が出てくるかは、ひみつ。' },
   school_robe: { name: '魔法学校のローブ', type: 'armor', rank: 3, armorType: 'robe', def: 12, bonus: { mag: 5, agi: 2 }, price: 380, desc: '魔法の学校の、黒いローブ。むねに学校のもんしょうがついている。' },
   tiara_boomerang: { name: 'ティアラ', type: 'weapon', rank: 4, cat: 'boomerang', atk: 18, bonus: { mag: 4 }, price: 1200, desc: 'ひたいにつける、金のティアラ。投げると光のわになって、敵全体に当たる。' },
@@ -23,7 +23,7 @@ export const ITEMS_R33 = {
   // れん金術師の 系統（宝の洞窟「大地・岩」）
   automail_arm: { name: 'はがねの機械のうで', type: 'weapon', rank: 7, cat: 'claw', atk: 59, rarity: 3, src: 'tm', grp: 'rock', bonus: { str: 4, def: 4 }, resist: { paralyze: 0.8 }, desc: 'はがねでできた、機械のうで。ツメのように使える。力と守りが上がり、マヒしにくい。' },
   // 美少女戦士・セーラームーン（ひみつのダンジョン）
-  silver_crystal: { name: '銀水しょう', type: 'acc', rank: 8, rarity: 4, src: 'sd', bonus: { mag: 10, heal: 12, mp: 15 }, mpRegen: 2, desc: '月の王国につたわる、まぼろしの水しょう。魔力と回復の力が上がり、行動するたびにMPが2回復する。' },
+  silver_crystal: { name: '銀水晶', type: 'acc', rank: 8, rarity: 4, src: 'sd', bonus: { mag: 10, heal: 12, mp: 15 }, mpRegen: 2, desc: '月の王国につたわる、まぼろしの水晶。魔力と回復の力が上がり、行動するたびにMPが2回復する。' },
   // 3年B組の担任（宝の洞窟「大地・岩」）
   nekketsu_jersey: { name: '熱血先生のジャージ', type: 'armor', rank: 7, armorType: 'cloth', def: 36, rarity: 3, src: 'tm', grp: 'rock', bonus: { hp: 20, heal: 6 }, desc: '生徒といっしょに走りつづけた、緑のジャージ。だれでも装備でき、HPと回復の力が上がる。' },
 };

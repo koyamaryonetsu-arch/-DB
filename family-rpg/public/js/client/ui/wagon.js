@@ -33,7 +33,7 @@ export function wagonStyles() {
 .wagon-row .face { height: 1.8em; width: auto; vertical-align: middle; margin-right: 0.35em; image-rendering: pixelated; }
 .b-cmd .menu .hdr.wg-sum { grid-column: 1 / -1; color: var(--text); border-bottom: none; padding: 0.1em 0.3em 0; font-size: var(--fs-small); white-space: normal; }
 .b-cmd .menu .item.k-all .l { color: var(--accent); }
-/* 総入れかえ（arrangeUI） */
+/* 総入れ替え（arrangeUI） */
 .arr-back { z-index: 6; }
 .arr-panel { z-index: 7; left: 50%; top: calc(var(--safe-t) + max(6px, 2vh)); transform: translateX(-50%); width: min(96vw, 760px); max-height: calc(100% - 12px - var(--safe-t) - var(--safe-b) - var(--pad-h)); background: var(--win-solid); }
 .arr-panel .arr-head { position: relative; display: flex; align-items: center; gap: 0.5em; min-height: 2.4em; padding-right: 7.4em; }
@@ -175,7 +175,7 @@ export function battleSwapMenu(scene) {
   wagonStyles();
   const hpText = (x) => `HP${Math.max(0, x.hp)}${x.maxHp ? `/${x.maxHp}` : ''}`;
   const items = [];
-  if (info.all) items.push({ label: '総入れかえ', value: '#all', cls: 'k-all' });
+  if (info.all) items.push({ label: '総入れ替え', value: '#all', cls: 'k-all' });
   items.push(...info.outs.map((a) => ({ label: `${a.name}　${a.alive ? hpText(a) : '死んでいる'}`, value: a.id })));
   scene.showMenu(items, (it) => {
     if (it.value === '#all') return battleSwapAll(scene, info.all);
@@ -187,8 +187,8 @@ export function battleSwapMenu(scene) {
     if (!inItems.length) inItems.push({ label: '（馬車にはだれもいない）', value: null, disabled: true });
     scene.showMenu(inItems, (it2) => {
       if (it2.value) scene.send({ type: 'swap', out: outId, key: it2.value });
-    }, () => battleSwapMenu(scene), `${scene.c.get(outId)?.name || ''}と入れかわるのは？`);
-  }, () => scene.openCommand(), info.all ? 'いれかえ: 総入れかえか、馬車にもどす人' : 'だれを馬車にもどす？');
+    }, () => battleSwapMenu(scene), `${scene.c.get(outId)?.name || ''}と入れ替わるのは？`);
+  }, () => scene.openCommand(), info.all ? 'いれかえ: 総入れ替えか、馬車にもどす人' : 'だれを馬車にもどす？');
 }
 
 // たたかいの 総入れかえ: 戦う 仲間を 1人目から じゅんに えらぶ（自分は そのまま）→ これでいい？ → 1回で 入れかえ（番を 1回 使う）
@@ -217,7 +217,7 @@ function battleSwapAll(scene, A) {
       if (!picks.length) return battleSwapMenu(scene);
       picks.pop();
       ask();
-    }, `総入れかえ: ${picks.length + 1}人目に戦うのは？`);
+    }, `総入れ替え: ${picks.length + 1}人目に戦うのは？`);
   };
   const confirm = () => {
     const rest = A.cands.filter((x) => !picks.includes(x.key)).map((x) => x.name);
@@ -233,14 +233,14 @@ function battleSwapAll(scene, A) {
       }
       const same = picks.length === A.seats.length && A.seats.every((x) => picks.includes(x.key));
       if (same) {
-        toast('だれも入れかわらない');
+        toast('だれも入れ替わらない');
         return scene.openCommand();
       }
       scene.send({ type: 'swap', all: picks.slice() });
     }, () => {
       picks.pop();
       ask();
-    }, '総入れかえ: これでいい？');
+    }, '総入れ替え: これでいい？');
   };
   ask();
 }
@@ -314,7 +314,7 @@ export function arrangeUI(game, { send } = {}) {
     const back = el('div', { class: 'modal-back arr-back' });
     const pic = wagonPicURL();
     const closeBtn = el('button', { class: 'btn closebtn', text: '✕ 閉じる', 'aria-label': '閉じる', onclick: () => quit() });
-    const head = el('div', { class: 'win arr-head' }, pic ? el('img', { src: pic, alt: '' }) : null, el('span', { class: 'gold', text: '総入れかえ' }),
+    const head = el('div', { class: 'win arr-head' }, pic ? el('img', { src: pic, alt: '' }) : null, el('span', { class: 'gold', text: '総入れ替え' }),
       el('span', { class: 'small muted', text: `戦う仲間${BATTLE_MAX}人・馬車${WAGON_SLOTS}人` }), closeBtn);
     const board = el('div', { class: 'arr-board' });
     const q = el('div', { class: 'arr-q' });
@@ -465,16 +465,16 @@ export function wagonMenuView(menu, active) {
     value: x.key,
   });
   const items = [];
-  if (lead && here && wagon.length + party.length > 0) items.push({ html: '<span class="gold">総入れかえ</span> <span class="muted small">（まとめて決める）</span>', value: '#arrange' });
+  if (lead && here && wagon.length + party.length > 0) items.push({ html: '<span class="gold">総入れ替え</span> <span class="muted small">（まとめて決める）</span>', value: '#arrange' });
   items.push({ header: true, label: `馬車に乗っている仲間（${wagon.length}/${WAGON_SLOTS}）` });
   if (!wagon.length) items.push({ label: '（だれも乗っていない）', value: null, disabled: true });
   items.push(...wagon.map((x) => ({ ...row(x), sec: 'wagon', label: x.name })));
   items.push({ header: true, label: `いっしょに歩いている仲間（${party.length}/${COMPANION_SLOTS}）` });
   if (!party.length) items.push({ label: '（だれもいない）', value: null, disabled: true });
   items.push(...party.map((x) => ({ ...row(x), sec: 'party', label: x.name })));
-  const note = !lead ? 'パーティーの馬車はリーダーのもの。自分の馬車の乗りかえは、自分がリーダーのときか酒場でできる。'
-    : !here ? '馬車は入り口で待っている。\n洞窟や塔の中では乗りかえられない。'
-      : '馬車の仲間は戦いに出なくても、戦った仲間と同じ経験値をもらえる（洞窟や塔の中では、入り口で待っているので半分）。家族のキャラも乗れる。\n戦いの中でも「いれかえ」で入れかえられる。\n酒場で待っている仲間とは、ルミナの町の酒場で乗りかえる。';
+  const note = !lead ? 'パーティーの馬車はリーダーのもの。自分の馬車の乗り換えは、自分がリーダーのときか酒場でできる。'
+    : !here ? '馬車は入り口で待っている。\n洞窟や塔の中では乗り換えられない。'
+      : '馬車の仲間は戦いに出なくても、戦った仲間と同じ経験値をもらえる（洞窟や塔の中では、入り口で待っているので半分）。家族のキャラも乗れる。\n戦いの中でも「いれかえ」で入れ替えられる。\n酒場で待っている仲間とは、ルミナの町の酒場で乗り換える。';
   if (!active) {
     for (const it of items) {
       if (it.value === '#arrange') continue;
@@ -504,7 +504,7 @@ export function wagonMenuView(menu, active) {
         const full = party.length >= COMPANION_SLOTS;
         const opts = [];
         if (!full) opts.push({ label: 'パーティーに入れる', value: '#in' });
-        for (const x of party) opts.push({ face: faceOf(x), label: `${x.name}と入れかえる`, value: x.key });
+        for (const x of party) opts.push({ face: faceOf(x), label: `${x.name}と入れ替える`, value: x.key });
         opts.push({ label: 'やめる', value: null });
         const v = await menu.pick(`${nm}をどうする？`, opts, { wide: true });
         if (v === '#in') send('out', it.value);
@@ -513,7 +513,7 @@ export function wagonMenuView(menu, active) {
         const full = wagon.length >= WAGON_SLOTS;
         const opts = [];
         if (!full) opts.push({ label: '馬車に乗ってもらう', value: '#in' });
-        for (const x of wagon) opts.push({ face: faceOf(x), label: `${x.name}と入れかえる`, value: x.key });
+        for (const x of wagon) opts.push({ face: faceOf(x), label: `${x.name}と入れ替える`, value: x.key });
         opts.push({ label: 'やめる', value: null });
         const v = await menu.pick(`${nm}をどうする？`, opts, { wide: true });
         if (v === '#in') send('in', it.value);
@@ -552,7 +552,7 @@ export function tavernWagonItems(info, entries, fmt) {
 export function tavernWagonOpts(info, e) {
   if (!info.wagon || !['roster', 'family'].includes(e.sec)) return [];
   if (e.inWagon) return [{ label: 'パーティーに入れる', value: '#fromWagon' }, { label: '馬車をおりて酒場で待っていてもらう', value: '#wagonWait' }];
-  return [{ label: info.wagon.keys.length >= info.wagon.max ? '馬車に乗ってもらう（入れかわる）' : '馬車に乗ってもらう', value: '#toWagon' }];
+  return [{ label: info.wagon.keys.length >= info.wagon.max ? '馬車に乗ってもらう（入れ替わる）' : '馬車に乗ってもらう', value: '#toWagon' }];
 }
 
 // 酒場で 馬車の えらびかたを えらんだ とき。ctx: { info, entries, ask, doReq, face, who }
@@ -563,7 +563,7 @@ export async function tavernWagonAct(ctx, e, a) {
   if (a === '#toWagon') {
     let swap = null;
     if (info.wagon.keys.length >= info.wagon.max) {
-      swap = await pickFrom(`馬車がいっぱい！\n${e.name}と入れかわるのはだれ？${e.inParty ? '\n（その仲間がパーティーに入る）' : '\n（その仲間は酒場で待つ）'}`, inWagon);
+      swap = await pickFrom(`馬車がいっぱい！\n${e.name}と入れ替わるのはだれ？${e.inParty ? '\n（その仲間がパーティーに入る）' : '\n（その仲間は酒場で待つ）'}`, inWagon);
       if (!swap) return;
     }
     await doReq({ action: 'toWagon', key: e.key, swap });
@@ -571,7 +571,7 @@ export async function tavernWagonAct(ctx, e, a) {
     const party = [...entries.values()].filter((x) => x.inParty);
     let swap = null;
     if (party.length >= info.slots) {
-      swap = await pickFrom(`パーティーがいっぱい！\n${e.name}と入れかわって馬車に乗るのはだれ？`, party);
+      swap = await pickFrom(`パーティーがいっぱい！\n${e.name}と入れ替わって馬車に乗るのはだれ？`, party);
       if (!swap) return;
     }
     await doReq({ action: 'fromWagon', key: e.key, swap });
@@ -586,5 +586,5 @@ export function tavernPlace(info, partyCount) {
   const wagonFull = !info.wagon || info.wagon.keys.length >= info.wagon.max;
   if (!partyFull) return { full: false, where: 'party', note: '' };
   if (!wagonFull) return { full: false, where: 'wagon', note: '（馬車に乗る）' };
-  return { full: true, where: null, note: '（入れかわる）' };
+  return { full: true, where: null, note: '（入れ替わる）' };
 }

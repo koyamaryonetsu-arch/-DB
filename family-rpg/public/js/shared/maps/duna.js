@@ -249,14 +249,14 @@ export const DUNA_NPCS = [
   npc('c4_d_east', '見張りの海賊', [TW.x + TW.w, TW.y + 6], 'sand_pirate', 'c4_d_east', { dir: 'down' }),
   // 宿屋・教会・道具屋
   npc('c4_d_inn', '宿屋のおかみ', at(D(4, 4)), 'pirate_f', 'c4_inn_duna', { dir: 'down' }),
-  npc('c4_d_priest', '神父さま', at(D(14, 4)), 'desert_priest', 'church', { dir: 'down' }),
+  npc('c4_d_priest', '神父様', at(D(14, 4)), 'desert_priest', 'church', { dir: 'down' }),
   npc('c4_d_shop', '道具屋のおやじ', at(D(25, 3)), 'pirate_old', 'c4_shop_duna', { dir: 'down' }),
   // Step 7: 第4章クリアの あと、道具屋の となりで ランク7の 武器と 防具を 売る
   npc('c4_d_arms', '武器と防具の海賊', at(D(26, 3)), 'pirate_mate', 'c4_arms_duna', { dir: 'down', show: { all: [CLEAR4_FLAG] } }),
   // 海賊の たまり場・広場・船大工の 小屋・港
   npc('c4_d_hall1', '海賊のガブ', at(D(33, 4)), 'sand_pirate', 'c4_d_hall1', { dir: 'right' }),
   npc('c4_d_hall2', '海賊のミーシャ', at(D(36, 5)), 'sand_pirate2', 'c4_d_hall2', { dir: 'left' }),
-  npc('c4_d_oldman', '年よりの海賊', at(D(13, 12)), 'pirate_old', 'c4_d_oldman', { wander: 1 }),
+  npc('c4_d_oldman', '年寄りの海賊', at(D(13, 12)), 'pirate_old', 'c4_d_oldman', { wander: 1 }),
   npc('c4_d_kid', '海賊の子ども', at(D(18, 10)), 'pirate_kid', 'c4_d_kid', { wander: 2, show: DAY }),
   npc('c4_d_wright', '船大工のドック', at(D(5, 12)), 'shipwright', 'c4_d_wright', { dir: 'down' }),
   npc('c4_d_mate', '副長のガロ', at(D(22, 17)), 'pirate_mate', 'c4_d_mate', { dir: 'down' }),

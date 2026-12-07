@@ -190,12 +190,12 @@ export function templePresent(scene, ev, fx, anim, actor) {
   if (fx.type === 'reflect' && fx.kind) {
     scene.fx.play('mirror_glow', at([fx.actor]));
     g.audio.sfx('warn');
-    scene.banner('！体が光った！呪文ははね返される', 'danger');
+    scene.banner('！体が光った！呪文は跳ね返される', 'danger');
   }
   if (fx.reflect) {
     scene.fx.play('reflect', at([fx.reflect]));
     g.audio.sfx('sparkle');
-    scene.banner(fx.copy ? '鏡写し！同じ呪文ははね返された！' : '呪文がはね返された！', 'danger');
+    scene.banner(fx.copy ? '鏡写し！同じ呪文は跳ね返された！' : '呪文が跳ね返された！', 'danger');
   }
   if (fx.type === 'veilCharge') {
     scene.fx.play('veil_charge', at([fx.actor]));

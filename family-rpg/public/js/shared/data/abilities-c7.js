@@ -45,13 +45,13 @@ export const C7_ABILITIES = {
   },
   m7_cw_hex: {
     name: 'みどりの目', kind: 'monster', mp: 5, target: 'enemy',
-    effect: { type: 'magic', base: [130, 150], thr: 99, element: 'dark' }, cast: '{a}の目が、あやしいみどり色に光った…！', anim: 'a7_hex',
+    effect: { type: 'magic', base: [130, 150], thr: 99, element: 'dark' }, cast: '{a}の目が、あやしい緑色に光った…！', anim: 'a7_hex',
     desc: 'あやしい目の光で、1人に闇のダメージ。',
   },
   m7_cw_caw: {
     name: 'カァカァさわぐ', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'status', status: 'confuse', chance: 0.18, turns: [1, 2] }, cast: '{a}は、頭の上で、カァカァとさわぎ立てた！', anim: 'a7_caw',
-    desc: 'さわぎ立てて、敵みんなを混乱させることがある。',
+    effect: { type: 'status', status: 'confuse', chance: 0.18, turns: [1, 2] }, cast: '{a}は、頭の上で、カァカァと騒ぎ立てた！', anim: 'a7_caw',
+    desc: '騒ぎ立てて、敵みんなを混乱させることがある。',
   },
   // ── うずしおウツボ ──
   m7_ue_bite: {
@@ -89,7 +89,7 @@ export const C7_ABILITIES = {
   m7_gs_ink: {
     name: 'すみをはく', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [64, 78], thr: 99, element: 'water' }, { type: 'status', status: 'blind', chance: 0.25, turns: [2, 3] }] },
-    cast: '{a}は、まっ黒なすみを、ブシューッ！とはいた！', anim: 'a7_ink',
+    cast: '{a}は、真っ黒なすみを、ブシューッ！とはいた！', anim: 'a7_ink',
     desc: 'すみをはいて、敵みんなに水のダメージ。まぼろしに包むことがある。',
   },
   // ── テレサ ──
@@ -137,7 +137,7 @@ export const C7_ABILITIES = {
   },
   m7_cl_storm: {
     name: 'のろいのうず', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', base: [80, 96], thr: 99, element: 'dark' }, cast: '{a}から、のろいのうずがふき出した…！', anim: 'a7_curse',
+    effect: { type: 'magic', base: [80, 96], thr: 99, element: 'dark' }, cast: '{a}から、のろいのうずが吹き出した…！', anim: 'a7_curse',
     desc: 'のろいのうずで、敵みんなに闇のダメージ。',
   },
 
@@ -181,7 +181,7 @@ export const C7_ABILITIES = {
   },
   m7t_ink: {
     name: '魔女のすみ', kind: 'monster', target: 'enemies',
-    effect: { type: 'status', status: 'blind', chance: 0.3, turns: [2, 3] }, cast: '{a}は、むらさき色のすみを、ぶわっとはいた！', anim: 'a7_ink',
+    effect: { type: 'status', status: 'blind', chance: 0.3, turns: [2, 3] }, cast: '{a}は、紫色のすみを、ぶわっとはいた！', anim: 'a7_ink',
     desc: 'すみで、敵みんなをまぼろしに包むことがある。',
   },
   m7t_curse: {

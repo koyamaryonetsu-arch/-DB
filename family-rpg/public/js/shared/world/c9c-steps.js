@@ -111,7 +111,7 @@ export function c9cOnPlay(world, s) {
 export function c9cChestSteps(world, s, chest) {
   if (!chest?.c9cSide) return null;
   const flip = flipOf(s.char);
-  if (chest.c9cSide === 'ceil' && !flip) return [['say', null, '天じょうに、さかさまの宝箱が、はりついている。\n手が、とどかない…。（さかさになれば、取れそうだ）']];
+  if (chest.c9cSide === 'ceil' && !flip) return [['say', null, '天井に、さかさまの宝箱が、はりついている。\n手が、とどかない…。（さかさになれば、取れそうだ）']];
   if (chest.c9cSide === 'floor' && flip) return [['say', null, 'ずっと下のゆかに、宝箱が見える。\n手が、とどかない…。（ふつうの向きにもどれば、取れそうだ）']];
   return null;
 }

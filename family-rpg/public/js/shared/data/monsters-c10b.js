@@ -81,7 +81,7 @@ export const MONSTERS_C10B = {
     race: 'beast', size: 'm', flying: true, hit: 'slash', region: 6,
     resist: { fire: 1.35, ice: 0.3, wind: 0.6, bolt: 1.0, light: 1.0, dark: 0.8, poison: 0.5, sleep: 0.3, confuse: 0.3 }, drops: { common: ['moon_drop', 14], rare: ['c7i_snow_fan', 80] },
     actions: [{ w: 3, id: 'm10b_ow_claw' }, { w: 2, id: 'm10b_ow_blow', cond: 'notRecent:m10b_ow_blow' }, { w: 1, id: 'm10b_ow_glare', cond: 'notRecent:m10b_ow_glare' }, { w: 1, id: 'attack' }],
-    desc: '氷の柱にとまって、氷の下の道を見はるフクロウ。目が合うと、仲間をよぶ。炎がよく効く。',
+    desc: '氷の柱にとまって、氷の下の道を見張るフクロウ。目が合うと、仲間をよぶ。炎がよく効く。',
   },
   // ゆきあかりオオカミ: こおりオオカミの 色ちがい（月の 光の 白い 毛）
   c10b_wolf: {
@@ -89,7 +89,7 @@ export const MONSTERS_C10B = {
     race: 'beast', size: 'm', hit: 'bite', region: 6,
     resist: { fire: 1.35, ice: 0.3, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_gi', 80] },
     actions: [{ w: 3, id: 'm10b_wf_fang' }, { w: 2, id: 'm10b_wf_howl', cond: 'notRecent:m10b_wf_howl' }, { w: 1, id: 'm10b_wf_breath', cond: 'notRecent:m10b_wf_breath' }, { w: 1, id: 'attack' }],
-    desc: '月あかりの白い毛の、大きなオオカミ。雪の上でも、足音をたてない。炎がよく効く。',
+    desc: '月明かりの白い毛の、大きなオオカミ。雪の上でも、足音をたてない。炎がよく効く。',
   },
   // 氷のよろい: 古城のよろいの 色ちがい（すきとおった 氷の よろい）
   c10b_armor: {

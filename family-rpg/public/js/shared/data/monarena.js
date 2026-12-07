@@ -82,11 +82,11 @@ export const MONARENA_RANKS = [
     fights: [['faceless_shade', 'mill_keeper', 'ember_wolf'], ['mirror_jelly', 'glass_scorpion', 'soul_eater'], [V('sky_serpent', 'gold'), 'ember_wolf', 'ember_wolf']],
     champPow: 1.1, champLv: 2, repeatMedal: true,
     first: { items: [['color_stone', 3], ['seed_hp', 3], ['seed_str', 2], ['seed_agi', 2], ['star_shard', 5]], medals: 4 }, repeatGold: 2500,
-    hint: 'ゴールド雲海へびは、HPがとても多い。回復のできる魔物を入れて、長い戦いにそなえよう。',
+    hint: 'ゴールド雲海蛇は、HPがとても多い。回復のできる魔物を入れて、長い戦いにそなえよう。',
   },
   {
     rank: 'SS', title: '伝説の部・時の部', lv: 68, foeLv: 54, need: 'c6_clear', legend: true,
-    lock: '（千年前の、大きな時計の戦いを乗りこえると、開くらしい）',
+    lock: '（千年前の、大きな時計の戦いを乗り越えると、開くらしい）',
     fights: [['toki_hare', 'rewind_ghost', 'dust_mole'], ['toki_owl', 'cog_roller', 'second_sprite'], [V('clock_golem', 'gold'), 'second_sprite', 'second_sprite']],
     champPow: 1.0, champLv: 2, repeatMedal: true,
     first: { items: [['color_stone', 3], ['limit_stone', 2], ['seed_def', 3], ['seed_mag', 3]], medals: 5 }, repeatGold: 3500,
@@ -94,7 +94,7 @@ export const MONARENA_RANKS = [
   },
   {
     rank: 'SSS', title: '伝説の部・王者の中の王者', lv: 76, foeLv: 76, need: 'c7_karim', legend: true,
-    lock: '（緑の王国の、水の神殿の戦いを乗りこえると、開くらしい）',
+    lock: '（緑の王国の、水の神殿の戦いを乗り越えると、開くらしい）',
     fights: [['pakkun', 'march_broom', 'water_youma'], ['karon', 'pirate_parrot', 'clock_bones'], [V('ryuou_grandson', 'dark'), 'water_youma', 'pirate_parrot']],
     champPow: 1.8, champLv: 2, repeatMedal: true,
     first: { items: [['color_stone', 5], ['limit_stone', 3], ['seed_hp', 3], ['seed_agi', 3]], medals: 6 }, repeatGold: 5000,
@@ -104,7 +104,7 @@ export const MONARENA_RANKS = [
   //   ごほうびは SS・SSS と おなじ 形（色の石・限界の石・種。くりかえして もらえる 装備は ない）
   {
     rank: 'EX', title: '伝説の部・星のかなたの部', lv: 84, foeLv: 82, need: 'c7_clear', legend: true,
-    lock: '（千年前の、雪と氷の山の戦いを乗りこえると、開くらしい）',
+    lock: '（千年前の、雪と氷の山の戦いを乗り越えると、開くらしい）',
     fights: [['fish_pirate', 'jugemu', 'pukupuku'], ['card_soldier', 'pirate_parrot', 'teresa'], [V('uzu_eel', 'shadow'), 'gesso', 'water_youma']],
     champPow: 1.45, champLv: 2, repeatMedal: true,
     first: { items: [['color_stone', 5], ['limit_stone', 4], ['seed_str', 3], ['seed_def', 3], ['seed_mag', 3]], medals: 8 }, repeatGold: 6500,
@@ -114,7 +114,7 @@ export const MONARENA_RANKS = [
   //   第8章 第1幕（月の王宮の 地下迷宮）の 魔物。ごほうびは SS・SSS・EX と おなじ 形（色の石・限界の石・種。くりかえして もらえる 装備は ない）
   {
     rank: 'EX2', title: '伝説の部・千年の月の部', lv: 88, foeLv: 86, need: 'c8_hades', legend: true,
-    lock: '（千年前の、海の底の青い火の戦いを乗りこえると、開くらしい）',
+    lock: '（千年前の、海の底の青い火の戦いを乗り越えると、開くらしい）',
     fights: [['ice_bro', 'thorn_goblin', 'ice_mirror'], ['palace_guard', 'cobrar', 'lamp_smoke'], [V('moon_scarab', 'gold'), 'sanbo', 'palace_guard']],
     champPow: 1.45, champLv: 2, repeatMedal: true,
     first: { items: [['color_stone', 5], ['limit_stone', 5], ['seed_hp', 3], ['seed_str', 3], ['seed_agi', 3]], medals: 10 }, repeatGold: 8000,

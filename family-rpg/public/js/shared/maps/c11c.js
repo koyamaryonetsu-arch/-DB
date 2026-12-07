@@ -128,7 +128,7 @@ const trig = (m, id, R, show) => m.triggers.push({ id, x: R.x, y: R.y, w: R.w, h
 const putChests = (m, list) => { for (const c of list) m.chests.push({ id: c.id, x: c.x, y: c.y, ...chestOf11c(c.id) }); };
 
 // ───── はかりの 回ろう ─────
-const HALL_NAMES = { 1: 'はかりの回ろう　1階', 2: 'はかりの回ろう　2階', 3: 'はかりの回ろう　3階' };
+const HALL_NAMES = { 1: 'はかりの回廊　1階', 2: 'はかりの回廊　2階', 3: 'はかりの回廊　3階' };
 function buildHall(n) {
   const rows = HALL_ROWS11C[n];
   const t = parseRows16(rows, HALL_LEGEND);
@@ -167,7 +167,7 @@ function buildHall(n) {
 // ───── ひと休みの 部屋 ─────
 function buildRest() {
   const t = parseRows16(REST_ROWS11C, { ...HALL_LEGEND, '.': T.C11C_REST_FLOOR, $: T.C11C_REST_FLOOR });
-  const m = base(C11C_MAP.rest, 'はかりの回ろう　ひと休みの部屋', 'dungeon', t, { bgm: C11C_TRACKS.rest, indoor: true, c11cAlgol: true, bg2d: '#140e0c', sky3d: { bg: '#1a120e', fog: 0x2a1a14 } });
+  const m = base(C11C_MAP.rest, 'はかりの回廊　一休みの部屋', 'dungeon', t, { bgm: C11C_TRACKS.rest, indoor: true, c11cAlgol: true, bg2d: '#140e0c', sky3d: { bg: '#1a120e', fog: 0x2a1a14 } });
   const P = REST_POS11C;
   putChests(m, CHESTS11C.rest);
   warp(m, P.down, C11C_MAP.hall2, HALL_POS11C[2].back, 'down');

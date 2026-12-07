@@ -16,7 +16,7 @@ export const LAB_ABILITIES = {
     desc: '炎の息で、敵みんなにダメージ。',
   },
   m_old_inhale: {
-    name: 'いにしえの炎の前ぶれ', kind: 'monster', target: 'self',
+    name: 'いにしえの炎の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_old_flare' }, cast: '{a}は、大きく息をすいこんだ…！\n口のおくで、こはく色の炎がうずまいている…！', anim: 'charge',
     desc: '次の番に「いにしえの炎」。身を守ろう。',
   },

@@ -20,7 +20,7 @@ export const MONSTERS_TM = {
       { hpBelow: 0.5, msg: ['黄金のゴーレムの体がまぶしく光った！'], summon: ['rockman'] },
       { hpBelow: 0.25, msg: ['黄金のゴーレムはいかりくるっている！', '攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_inhale', cond: 'notRecent:m_inhale' }] },
     ],
-    desc: '宝の洞窟のおくで、宝を守りつづける黄金のきょじん。息を吸いこんだら、岩なだれに気を付けよう。',
+    desc: '宝の洞窟のおくで、宝を守りつづける黄金のきょじん。息を吸い込んだら、岩なだれに気を付けよう。',
   },
   tm_king: {
     name: '宝石のキングぷるりん', lv: 10, hp: 1250, mp: 60, str: 42, def: 28, agi: 16, mag: 30, exp: 900, gold: 520,
@@ -35,7 +35,7 @@ export const MONSTERS_TM = {
       { hpBelow: 0.5, msg: ['宝石のキングぷるりんは仲間を呼んだ！'], summon: ['ice_pururin', 'ice_pururin'] },
       { hpBelow: 0.25, msg: ['宝石のキングぷるりんの体がかがやいた！', '攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_whirl_charge', cond: 'notRecent:m_whirl_charge' }] },
     ],
-    desc: '宝石をのみこんで大きくなったぷるりんの王さま。まわりの水がうずをまいたら、大うずしおが来る。',
+    desc: '宝石をのみこんで大きくなったぷるりんの王様。まわりの水がうずをまいたら、大うずしおが来る。',
   },
   tm_dragon: {
     name: '炎の竜ガルドラ', lv: 10, hp: 1300, mp: 40, str: 48, def: 26, agi: 18, mag: 28, exp: 950, gold: 500,
@@ -50,7 +50,7 @@ export const MONSTERS_TM = {
       { hpBelow: 0.5, msg: ['ガルドラはほえ声で炎のせいれいを呼び出した！'], summon: ['lamp', 'lamp'] },
       { hpBelow: 0.25, msg: ['ガルドラはいかりくるっている！', '攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_fire_breath' }] },
     ],
-    desc: 'ようがんの洞窟にすむ竜。大きく息を吸いこむと、岩なだれをふらせてくる。',
+    desc: 'ようがんの洞窟にすむ竜。大きく息を吸い込むと、岩なだれをふらせてくる。',
   },
   tm_knight: {
     name: '闇の騎士ナイトメア', lv: 10, hp: 1200, mp: 40, str: 45, def: 30, agi: 18, mag: 22, exp: 950, gold: 520,
@@ -95,6 +95,6 @@ export const MONSTERS_TM = {
       { hpBelow: 0.5, msg: ['影のパンサーが遠ぼえをした！'], summon: ['dark_bat', 'dark_bat'] },
       { hpBelow: 0.25, msg: ['影のパンサーの目があやしく光った！', '攻撃力が上がった！'], buff: { atk: 1.15 }, addActions: [{ w: 1, id: 'm_pounce' }] },
     ],
-    desc: '暗やみにとけこむ、影のようなけもの。とても素早く、とびかかってくる。',
+    desc: '暗闇にとけこむ、影のようなけもの。とても素早く、とびかかってくる。',
   },
 };

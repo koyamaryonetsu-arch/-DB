@@ -84,7 +84,7 @@ export const MONSTERS_R23 = {
     name: 'さけびマンドラ', lv: 16, hp: 120, mp: 40, str: 50, def: 36, agi: 30, mag: 40, exp: 0, gold: 0, breedOnly: true,
     race: 'plant', size: 's', resist: { fire: 1.4, wind: 0.8, sleep: 0.3, confuse: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_scream' }],
-    desc: '土の中からぬけ出した、根っこの魔物。大声でさけんで、相手の体をしびれさせる。',
+    desc: '土の中から抜け出した、根っこの魔物。大声でさけんで、相手の体をしびれさせる。',
   },
   kiraboshi: {
     name: 'きらぼし', lv: 18, hp: 110, mp: 70, str: 40, def: 36, agi: 50, mag: 56, exp: 0, gold: 0, breedOnly: true,
@@ -96,7 +96,7 @@ export const MONSTERS_R23 = {
     name: 'ばけばこ', lv: 19, hp: 150, mp: 40, str: 66, def: 52, agi: 34, mag: 40, exp: 0, gold: 0, breedOnly: true,
     race: 'material', size: 'm', resist: { light: 1.3, dark: 0.6, poison: 0, sleep: 0.3, confuse: 0.3 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'm_mimic_bite' }, { w: 1, id: 'm_pot_suck' }],
-    desc: '宝箱のふりをして、旅人を待ちぶせる魔物。ふたの中には、するどいキバがならんでいる。',
+    desc: '宝箱のふりをして、旅人を待ち伏せる魔物。ふたの中には、するどいキバがならんでいる。',
   },
   pururin_tower: {
     name: 'ぷるりんタワー', lv: 20, hp: 230, mp: 30, str: 62, def: 48, agi: 20, mag: 30, exp: 0, gold: 0, breedOnly: true,
@@ -144,7 +144,7 @@ export const MONSTERS_R23 = {
     name: 'ぎんいろキング', lv: 32, hp: 120, mp: 60, str: 90, def: 255, agi: 60, mag: 60, exp: 0, gold: 0, breedOnly: true,
     race: 'slime', size: 'l', resist: { fire: 0, ice: 0, wind: 0, blast: 0, bolt: 0, light: 0, dark: 0, sleep: 0, poison: 0, confuse: 0 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_silver_flash' }],
-    desc: '銀色にかがやく、大きなぷるりんの王さま。とても固く、どんな呪文もはね返しそう。',
+    desc: '銀色にかがやく、大きなぷるりんの王様。とても固く、どんな呪文も跳ね返しそう。',
   },
   elder_treant: {
     name: '長老トレント', lv: 32, hp: 360, mp: 80, str: 90, def: 80, agi: 20, mag: 70, exp: 0, gold: 0, breedOnly: true,
@@ -227,7 +227,7 @@ export const FRIENDS_R23 = {
     growth: { hp: 1.15, mp: 0.7, str: 0.95, def: 1.4, agi: 0.6, mag: 0.8, heal: 0.8 },
     learn: [[1, 'm_shell_spin'], [4, 'm_shell_guard'], [8, 'm_splash'], [12, 'sukuruto'], [16, 'm_tidal'], [21, 'gd_wall']],
     gear: { weapons: [], head: false },
-    note: '固い貝がらの中に入って身を守る。水の技も使う。',
+    note: '固い貝殻の中に入って身を守る。水の技も使う。',
   },
   tsurara_sou: {
     rate: 1 / 14, names: ['ヒョウカ', 'ユキバナ', 'こおりばな', 'ツララ'],
@@ -329,7 +329,7 @@ export const FRIENDS_R23 = {
     learn: [[1, 'm_king_press'], [4, 'merami'], [8, 'm_silver_flash'], [13, 'behoimi'], [18, 'iora'], [24, 'sg_behoma'], [30, 'merazoma']],
     resist: { sleep: 0.5, poison: 0.3, confuse: 0.5, paralyze: 0.5 },
     gear: { head: false },
-    note: '銀色の王さま。とても固くて素早い。',
+    note: '銀色の王様。とても固くて素早い。',
   },
   elder_treant: {
     rate: 0, breedOnly: true, recipeOnly: true, names: ['ちょうろう', 'オオキ', 'モリノヌシ', 'じゅかい'],
@@ -441,8 +441,8 @@ export const R23_ABILITIES = {
   },
   m_tower_crash: {
     name: 'タワーくずし', kana: 'たわーくずし', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'phys', mult: 1.05 }, cast: '{a}はぐらりとかたむいて、敵みんなの上にくずれ落ちた！', anim: 'quake',
-    desc: 'タワーごとくずれ落ちて、敵みんなにのしかかる。',
+    effect: { type: 'phys', mult: 1.05 }, cast: '{a}はぐらりとかたむいて、敵みんなの上に崩れ落ちた！', anim: 'quake',
+    desc: 'タワーごと崩れ落ちて、敵みんなにのしかかる。',
   },
   m_silver_flash: {
     name: '銀のきらめき', kana: 'ぎんのきらめき', kind: 'monster', mp: 12, target: 'enemies',
@@ -450,7 +450,7 @@ export const R23_ABILITIES = {
     desc: '銀色のかがやきで、敵みんなに光のダメージ。',
   },
   m_scream: {
-    name: 'さけび声', kana: 'さけびごえ', kind: 'monster', mp: 5, target: 'enemies',
+    name: '叫び声', kana: 'さけびごえ', kind: 'monster', mp: 5, target: 'enemies',
     effect: { type: 'status', status: 'paralyze', chance: 0.2, turns: [1, 2] }, cast: '{a}は耳をつんざく大声でさけんだ！', anim: 'warcry',
     desc: '大声でさけび、敵みんなをマヒさせることがある。',
   },
@@ -471,7 +471,7 @@ export const R23_ABILITIES = {
   },
   m_stone_wing: {
     name: '石のつばさ', kana: 'いしのつばさ', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'phys', mult: 1.6, acc: 0.9 }, cast: '{a}は空高くまい上がり、石のつばさで急降下した！', anim: 'gigabreak',
+    effect: { type: 'phys', mult: 1.6, acc: 0.9 }, cast: '{a}は空高く舞い上がり、石のつばさで急降下した！', anim: 'gigabreak',
     desc: '急降下して、石のつばさでたたきつける。少し外れやすい。',
   },
   m_arcane_burst: {
@@ -496,7 +496,7 @@ export const R23_ABILITIES = {
   },
   m_gold_punch: {
     name: '黄金のこぶし', kana: 'おうごんのこぶし', kind: 'monster', mp: 6, target: 'enemy',
-    effect: { type: 'phys', mult: 2.0, acc: 0.9 }, cast: '{a}は黄金のこぶしを、思いきりふり下ろした！', anim: 'slash_heavy',
+    effect: { type: 'phys', mult: 2.0, acc: 0.9 }, cast: '{a}は黄金のこぶしを、思い切りふり下ろした！', anim: 'slash_heavy',
     desc: '黄金のこぶしで、敵1体に大ダメージ。少し外れやすい。',
   },
   m_fairy_breath: {
@@ -506,7 +506,7 @@ export const R23_ABILITIES = {
   },
   m_thunder_breath: {
     name: 'いかずちの息', kana: 'いかずちのいき', kind: 'monster', mp: 16, target: 'enemies',
-    effect: { type: 'magic', element: 'bolt', base: [84, 102], thr: 30, breath: true }, cast: '{a}はいかずちの息をはいた！空がまっ白に光る！', anim: 'bolt2',
+    effect: { type: 'magic', element: 'bolt', base: [84, 102], thr: 30, breath: true }, cast: '{a}はいかずちの息をはいた！空が真っ白に光る！', anim: 'bolt2',
     desc: 'いなずまの息で、敵みんなに雷の大ダメージ。',
   },
   m_pegasus_wing: {

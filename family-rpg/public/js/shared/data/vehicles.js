@@ -58,7 +58,7 @@ export const VEHICLES = {
   lotus: { name: 'ハスの葉', price: 1200, jobs: ['kappa', 'hanakappa', 'kinniku_kappa', 'kappa_king'], desc: '水の上でも、地面の上でもすべる大きな葉。' },
   sakura_dash: { name: '桜の風', price: 2600, jobs: ['rurouni', 'hitokiri', 'himura', 'hiten', 'sword_saint'], desc: '桜の花びらをまきあげて、風のように走る。' },
   glider: { name: '白いハンググライダー', price: 3600, jobs: ['magician', 'kaito', 'kaito_kid', 'gekka'], desc: '月夜ににあう、白いつばさ。' },
-  rock_cart: { name: 'れん成の石車', price: 2400, jobs: ['alchemist', 'state_alchemist', 'fullmetal', 'truth_gate'], desc: '地面の石をれん成して作った車。' },
+  rock_cart: { name: '錬成の石車', price: 2400, jobs: ['alchemist', 'state_alchemist', 'fullmetal', 'truth_gate'], desc: '地面の石を錬成して作った車。' },
   baby_dragon: { name: '子どもの竜', price: 5000, jobs: ['magic_knight', 'dragon_knight', 'magic_swordsman', 'ryumajin'], desc: 'せなかに乗せてくれる、みどりの竜の子。' },
   pirate_cart: { name: '車輪つきの海賊船', price: 3000, jobs: ['pirate', 'guardian', 'pirate_king'], desc: '陸の上でも走れる、小さな海賊船。' },
   gomu_rocket: { name: 'ゴムのロケット', price: 4000, jobs: ['rubber', 'nika', 'pirate_king'], desc: 'うでをのばして、びよーんと前へとぶ。' },
@@ -107,7 +107,7 @@ VEHICLES.big_tiger = { name: '大きなトラ', price: 4200, jobs: ['samurai_kid
 // 第79回: 幻の職業の 乗り物（data/vehicles-phantom.js。その 幻の職業に なった 人の たなに だけ。20000〜30000G）
 import { PHANTOM_VEHICLES } from './vehicles-phantom.js'; Object.assign(VEHICLES, PHANTOM_VEHICLES);
 // 第82回 A: 犬夜叉の 系統の 乗り物（しっぽが 2本の 大きな ねこ。足もとに ほのお。絵は client/render/vehicle-r82a.js）
-VEHICLES.twin_cat = { name: '二またの大ねこ', price: 5200, jobs: ['hanyo_boy', 'tessaiga_user', 'inuyasha', 'bakuryuha'], desc: 'しっぽが2本ある、大きなねこ。足もとのほのおで、空もかける。' };
+VEHICLES.twin_cat = { name: '二またの大ねこ', price: 5200, jobs: ['hanyo_boy', 'tessaiga_user', 'inuyasha', 'bakuryuha'], desc: 'しっぽが2本ある、大きなねこ。足元のほのおで、空もかける。' };
 // 第83回 B班: ぬ〜べ〜の 系統の 乗り物（古い 先生の 自転車。絵は client/render/vehicle-r83b.js）
 VEHICLES.teacher_bike = { name: 'がたがたの先生の自転車', price: 1800, jobs: ['elem_teacher', 'nube', 'jigoku_sensei'], desc: '先生が毎朝のってくる、古い自転車。がたがたゆれるが、まだまだ走る。' };
 // 第83回 A班: 封神演義の 系統の 乗り物（空飛ぶ カバ。絵は client/render/vehicle-r83a.js）
@@ -115,13 +115,13 @@ VEHICLES.sky_hippo = { name: '空飛ぶカバ', price: 4800, jobs: ['fishing_dos
 // 第84回 B班: らんま1/2 の 系統の 乗り物（パンダ。絵は client/render/vehicle-r84b.js）
 VEHICLES.panda = { name: 'パンダ', price: 4600, jobs: ['musabetsu_student', 'ranma', 'hiryu_master'], desc: '白と黒の、大きなパンダ。のっしのっしと歩き、ときどき「がんばれ」のかんばんを出す。' };
 // 第84回 A班: 幽☆遊☆白書の 系統の 乗り物（青い れい界の 鳥。絵は client/render/vehicle-r84a.js）
-VEHICLES.rei_bird = { name: '青いれい界の鳥', price: 5000, jobs: ['furyo', 'reikai_tantei', 'yusuke', 'makai_prince'], desc: 'たまごから生まれた、青くて大きな鳥。「ぷう」と鳴いて、空を高くとぶ。' };
+VEHICLES.rei_bird = { name: '青い霊界の鳥', price: 5000, jobs: ['furyo', 'reikai_tantei', 'yusuke', 'makai_prince'], desc: 'たまごから生まれた、青くて大きな鳥。「ぷう」と鳴いて、空を高くとぶ。' };
 // 第85回 B班: 烈火の炎の 系統の 乗り物（火竜。長い 体が うねる 竜。絵は client/render/vehicle-r85b.js）
 VEHICLES.fire_dragon = { name: '火竜', price: 5400, jobs: ['enjutsushi', 'rekka'], desc: '長い体をうねらせて、空をおよぐ火竜。せなかにのると、ほんのりぽかぽかする。' };
 // 第85回 A班: スレイヤーズの 系統の 乗り物（子どもの 竜が ひく ごちそうの 荷車。絵は client/render/vehicle-r85a.js）
 VEHICLES.feast_cart = { name: 'ごちそうの荷車', price: 4400, jobs: ['tabi_madoshi', 'lina', 'doramata'], desc: '子どもの竜がひく、ごちそうをつんだ荷車。旅のとちゅうでも、いつでも食べられる。' };
 // 第86回 B班: 幻の職業の 乗り物（その 幻の職業に なった 人の たなに だけ。絵は client/render/vehicle-r86b.js。data/vehicles-phantom.js と おなじ きまり）
-VEHICLES.tenka_ring = { name: '武術会のリング', price: 26000, jobs: ['tenkaichi_king'], phantom: true, desc: '4人の力もちがかつぐ、武術会のリング。4すみのはたが、風でゆれる。' };
+VEHICLES.tenka_ring = { name: '武術会のリング', price: 26000, jobs: ['tenkaichi_king'], phantom: true, desc: '4人の力持ちがかつぐ、武術会のリング。4すみのはたが、風でゆれる。' };
 VEHICLES.hippo_stage = { name: '空飛ぶカバの軍師台', price: 27000, jobs: ['chaos_gunshi'], phantom: true, desc: '空飛ぶカバがせおう、軍師の台。白と黒のはたと、作戦の地図がのっている。' };
 // 第86回 A班: 幻の職業 2つの 乗り物（大きな白い犬・雷と炎の二ひきの竜。その 幻の職業に なった 人の たなに だけ。絵は client/render/vehicle-r86a.js）
 import { R86A_VEHICLES } from './jobs-r86a.js'; Object.assign(VEHICLES, R86A_VEHICLES);

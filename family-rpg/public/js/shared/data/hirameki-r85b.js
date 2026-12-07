@@ -19,7 +19,7 @@ export const HIRA_R85B_ABILITIES = {
   hi_ryuken: sk('rekka', {
     name: '火竜のこぶし', kana: 'かりゅうのこぶし', mp: 20, target: 'enemy',
     effect: { type: 'phys', mult: 3.7, element: 'fire' },
-    desc: '火竜の炎を右うでに集めて、敵1体を思いきりなぐる。炎のとても大きなダメージ。', cast: '{a}「くらえ、火竜のこぶし！」', anim: 'r85b_kiba',
+    desc: '火竜の炎を右腕に集めて、敵1体を思い切りなぐる。炎のとても大きなダメージ。', cast: '{a}「くらえ、火竜のこぶし！」', anim: 'r85b_kiba',
   }),
 };
 for (const id of Object.keys(HIRA_R85B_ABILITIES)) R85B_FIRE.add(id);

@@ -34,9 +34,9 @@ export const TOKEI6_ABILITIES = {
     desc: 'やさしいかねの音で、仲間みんなを回復する。',
   },
   m6z_bs_ring: {
-    name: '目ざましのかね', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'status', status: 'confuse', chance: 0.3, turns: [1, 2] }, cast: '{a}は、{t}の耳もとで、ジリリリリ…！とかねを鳴らした！', anim: 'a6z_ring',
-    desc: '耳もとでかねを鳴らして、1人を混乱させることがある。',
+    name: '目覚ましのかね', kind: 'monster', mp: 4, target: 'enemy',
+    effect: { type: 'status', status: 'confuse', chance: 0.3, turns: [1, 2] }, cast: '{a}は、{t}の耳元で、ジリリリリ…！とかねを鳴らした！', anim: 'a6z_ring',
+    desc: '耳元でかねを鳴らして、1人を混乱させることがある。',
   },
   // ── 秒針の精 ──
   m6z_ss_tick: {
@@ -73,8 +73,8 @@ export const TOKEI6_ABILITIES = {
   // ── ぜんまい草 ──
   m6z_zf_whip: {
     name: 'くるくるムチ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.35 }, cast: '{a}のまいたわか葉が、びよーんとのびて、{t}をたたいた！', anim: 'a6z_whip',
-    desc: 'わか葉をのばして、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.35 }, cast: '{a}のまいた若葉が、びよーんとのびて、{t}をたたいた！', anim: 'a6z_whip',
+    desc: '若葉をのばして、1人に大きなダメージ。',
   },
   m6z_zf_spring: {
     name: 'ばねのつる', kind: 'monster', mp: 4, target: 'enemies',
@@ -110,7 +110,7 @@ export const TOKEI6_ABILITIES = {
   },
   m6z_cb_rattle: {
     name: 'カタカタおどり', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.62 }, cast: '{a}は、カタカタとおどりながら、みんなに体あたり！', anim: 'a6z_rattle',
+    effect: { type: 'phys', mult: 0.62 }, cast: '{a}は、カタカタとおどりながら、みんなに体当たり！', anim: 'a6z_rattle',
     desc: 'おどりながら、敵みんなにダメージ。',
   },
 
@@ -122,7 +122,7 @@ export const TOKEI6_ABILITIES = {
   },
   m6z_zm_spring: {
     name: 'ぜんまいの嵐', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'phys', mult: 0.72 }, cast: '{a}のマントから、何本ものぜんまいが、とび出した！\nびゅんびゅんと、みんなを打つ！', anim: 'a6z_spring',
+    effect: { type: 'phys', mult: 0.72 }, cast: '{a}のマントから、何本ものぜんまいが、飛び出した！\nびゅんびゅんと、みんなを打つ！', anim: 'a6z_spring',
     desc: 'ぜんまいの嵐で、敵みんなにダメージ。',
   },
   m6z_zm_shadow: {
@@ -183,15 +183,15 @@ export const TOKEI6_ABILITIES = {
 
 // ゼンマイが 家来の 技を 使う ときの 名前・セリフ・えんしゅつ（abilities.js が addZenBy で 技に by.zenmai を つける）
 export const ZEN_BY = {
-  m6_sc_fall_charge: { name: '砂時計の呪い', cast: 'ゼンマイのマントから、最後の砂が、さらりと落ちた…！\n大きな砂時計が、ゼンマイのうしろにうかび上がる…！' },
+  m6_sc_fall_charge: { name: '砂時計の呪い', cast: 'ゼンマイのマントから、最後の砂が、さらりと落ちた…！\n大きな砂時計が、ゼンマイのうしろに浮かび上がる…！' },
   m6_sc_fall: { name: '大砂流', cast: '{a}「サンドクロックの砂よ…のみこめ！」\n砂の大波が、みんなをのみこむ！' },
   m6_gd_record: { name: '時を覚える', cast: '{a}のむねの歯車が、カチリと止まった…！\n「今の体を…覚えておこう」' },
   m6_gd_rewind: { name: 'まきもどし', cast: '{a}「ギアドンのぜんまいよ…もどれ！」\n時が、ぎゅるぎゅるとさか回りする！' },
-  m6_pd_stop_charge: { name: 'ふりこがまん中に', cast: '{a}のうしろの大きなふりこが、まん中で、ぴたりと止まった…！\nチク…タク…' },
+  m6_pd_stop_charge: { name: 'ふりこが真ん中に', cast: '{a}のうしろの大きなふりこが、真ん中で、ぴたりと止まった…！\nチク…タク…' },
   m6_pd_stop: { name: '時止め', cast: '{a}「ペンデュラのふりこよ…止めよ！」' },
-  m6_pd_big_charge: { name: 'ふりこをふり上げる', cast: '{a}のうしろの大きなふりこが、右のはしで、高くふり上がった…！' },
+  m6_pd_big_charge: { name: 'ふりこを振り上げる', cast: '{a}のうしろの大きなふりこが、右のはしで、高くふり上がった…！' },
   m6_pd_big: { name: '大ふりこ', cast: '{a}の大ふりこ！\n大きなふりこが、みんなをまとめて、なぎはらう！' },
-  m6t_cr_bell: { name: '時のかね', cast: '{a}「カリヨンのかねよ…鳴りひびけ！」\nゴーン…！ゴーン…！', anim: 'a6z_bell' },
+  m6t_cr_bell: { name: '時のかね', cast: '{a}「カリヨンのかねよ…鳴り響け！」\nゴーン…！ゴーン…！', anim: 'a6z_bell' },
 };
 export function addZenBy(table) {
   for (const [id, over] of Object.entries(ZEN_BY)) {

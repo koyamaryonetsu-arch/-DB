@@ -164,7 +164,7 @@ export function c7sPresent(scene, ev, fx, anim, actor) {
     g.audio.sfx('crit');
     scene.banner(`しおが引いた！船がのり上げた！今がチャンス！（ダメージ${ev.c7sGround.k}倍）`, 'combo');
   }
-  if (ev.c7sTide?.float) scene.banner('しおが満ちて、船がうき上がった…！', 'danger');
+  if (ev.c7sTide?.float) scene.banner('しおが満ちて、船が浮き上がった…！', 'danger');
   if (ev.c7sCap?.left === 1) {
     g.audio.sfx('warn');
     scene.banner('！次に船長が動くと、板わたりの号令…！', 'danger');

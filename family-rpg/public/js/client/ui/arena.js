@@ -108,7 +108,7 @@ export function arenaCardUI(game, data) {
     };
     const s = shell(game, 'かけ試合の組み合わせ', close);
     const card = Array.isArray(data?.card) ? data.card : [];
-    s.main.append(el('div', { class: 'arena-lead small', text: '1回戦に勝った2ひきが、決勝で戦う。\n最後まで勝ちのこる1ぴきを当てよう！（オッズ＝当たった時の何倍か）' }));
+    s.main.append(el('div', { class: 'arena-lead small', text: '1回戦に勝った2ひきが、決勝で戦う。\n最後まで勝ち残る1ぴきを当てよう！（オッズ＝当たった時の何倍か）' }));
     const matches = el('div', { class: 'arena-matches' });
     for (const [a, b] of data?.pairs || [[0, 1], [2, 3]]) {
       if (!card[a] || !card[b]) continue;
@@ -232,7 +232,7 @@ export function arenaWallUI(game, data) {
     const s = shell(game, title, close);
     const ranks = Array.isArray(data?.ranks) ? data.ranks : [];
     const rows = Array.isArray(data?.rows) ? data.rows : [];
-    s.main.append(el('div', { class: 'arena-lead small muted', text: 'サファラ闘技場のランクを勝ちぬいた者の名前が、ここにきざまれる。' }));
+    s.main.append(el('div', { class: 'arena-lead small muted', text: 'サファラ闘技場のランクを勝ち抜いた者の名前が、ここにきざまれる。' }));
     if (!rows.length) s.main.append(el('div', { class: 'muted', text: 'まだだれの名前もない。\n1番乗りをめざそう！' }));
     const list = el('div', { class: 'arena-wall-rows' });
     for (const r of rows) {

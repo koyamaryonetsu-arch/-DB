@@ -14,8 +14,8 @@ const GEAR = {
   // ───── マリオと ルイージ ─────
   r88_mr_cap: { ...head('fu3'), ...M, name: 'マリオのぼうし', bonus: { str: 10 }, desc: 'Mのマークがついた、赤いぼうし。世界一有名なひげの配管工のぼうし。力が上がる。' },
   r88_mr_lcap: { ...head('fu3'), ...M, name: 'ルイージのぼうし', bonus: { agi: 10 }, desc: 'Lのマークがついた、緑のぼうし。せの高い弟のぼうし。素早さが上がる。' },
-  r88_mr_overall: { ...armor('cloth', 'shop'), ...M, name: 'オーバーオール', bonus: { hp: 10 }, desc: '青いつなぎの作業着。はたらき者の配管工のふだん着。最大HPが少し上がる。' },
-  r88_mr_hammer: { ...weapon('axe', 'mei'), ...M, name: 'マリオのハンマー', fx: [{ k: 'crit', v: 6 }], bonus: { str: 6 }, look: 'hammer', desc: '大きな木のハンマー。思いきりふり下ろす。会心の一撃が出やすい。' },
+  r88_mr_overall: { ...armor('cloth', 'shop'), ...M, name: 'オーバーオール', bonus: { hp: 10 }, desc: '青いつなぎの作業着。はたらき者の配管工の普段着。最大HPが少し上がる。' },
+  r88_mr_hammer: { ...weapon('axe', 'mei'), ...M, name: 'マリオのハンマー', fx: [{ k: 'crit', v: 6 }], bonus: { str: 6 }, look: 'hammer', desc: '大きな木のハンマー。思い切りふり下ろす。会心の一撃が出やすい。' },
   // ───── パワーアップ ─────
   r88_mr_super: { ...acc('fu3'), ...M, name: '赤いスーパーキノコ', bonus: { hp: 70 }, desc: '赤に白い水玉の、大きくなれるキノコ。最大HPが大きく上がる。' },
   r88_mr_fire: { ...acc('mei'), ...M, name: 'もえるファイアフラワー', orb: { el: 'fire', v: 6 }, bonus: { str: 6 }, desc: 'とると、火の玉を投げられるようになる花。武器のふつうの攻撃が炎になる。' },
@@ -32,14 +32,14 @@ const GEAR = {
   r88_mr_pow: { ...acc('mei'), ...M, name: '青いPOWブロック', bonus: { str: 8, def: 6 }, use: { ability: 'r88u_mr_pow' }, desc: 'POWと書かれた青いブロック。たたくと、まわりがゆれる。使うと、敵全体をゆらして、小さなダメージ。' },
   r88_mr_thunder: { ...acc('mei'), ...M, name: 'サンダー', bonus: { agi: 10 }, use: { ability: 'r88u_mr_thunder' }, desc: 'レースで使う、いなずまのアイテム。ほかのみんなを小さくする。使うと、敵全体の攻撃力を下げる。' },
   // ───── こうら ─────
-  r88_mr_green: { ...weapon('boomerang', 'fu3'), ...M, name: '緑こうら', fx: [{ k: 'chase', v: 4 }], look: 'boomer', desc: 'まっすぐとんで、かべではね返るこうら。ブーメランと同じあつかい。ときどきもう1回攻撃する。' },
+  r88_mr_green: { ...weapon('boomerang', 'fu3'), ...M, name: '緑こうら', fx: [{ k: 'chase', v: 4 }], look: 'boomer', desc: 'まっすぐとんで、かべで跳ね返るこうら。ブーメランと同じあつかい。ときどきもう1回攻撃する。' },
   r88_mr_red: { ...weapon('boomerang', 'mei'), ...M, name: '赤こうら', fx: [{ k: 'crit', v: 6 }], look: 'boomer', desc: '前の相手を追いかけて当たるこうら。ブーメランと同じあつかい。会心の一撃が出やすい。' },
   r88_mr_spiny: { ...weapon('boomerang', 'mei'), ...M, name: 'トゲゾーこうら', fx: [{ k: 'atk', v: 6 }], bonus: { str: 6 }, look: 'star', desc: 'つばさのはえた、とげとげの青いこうら。いちばん前を走る人を追いかける。ブーメランと同じあつかい。攻撃力が上がる。' },
   r88_mr_bshell: { ...shield('mei'), ...M, name: '大魔王のこうら', fx: [{ k: 'counter', v: 6 }], look: 'shell', desc: 'とげのついた、大魔王の大きなこうら。たてと同じあつかい。ときどきやりかえす。' },
   // ───── ピーチと ロゼッタ ─────
   r88_mr_parasol: { ...weapon('staff', 'mei'), ...M, name: 'ピーチのパラソル', fx: [{ k: 'evade', v: 6 }], bonus: { mag: 8 }, look: 'cane', desc: 'おひめさまのピンクのパラソル。ひらくと、ふわりとうかぶ。つえと同じあつかい。敵の攻撃をかわしやすくなる。' },
   r88_mr_crown: { ...head('mei'), ...M, name: '姫のかんむり', fx: [{ k: 'regen', v: 6 }], bonus: { heal: 6 }, desc: 'キノコの国のおひめさまの、宝石のついた金のかんむり。行動するたびにHPが少し回復する。' },
-  r88_mr_pan: { ...weapon('bat', 'fu3'), ...M, name: 'ピーチのフライパン', fx: [{ k: 'crit', v: 4 }], look: 'pan', desc: 'おひめさまがふり回すフライパン。テニスラケットやゴルフクラブより、いちばん強い一打が出る。会心の一撃が出やすい。' },
+  r88_mr_pan: { ...weapon('bat', 'fu3'), ...M, name: 'ピーチのフライパン', fx: [{ k: 'crit', v: 4 }], look: 'pan', desc: 'おひめさまが振り回すフライパン。テニスラケットやゴルフクラブより、いちばん強い一打が出る。会心の一撃が出やすい。' },
   r88_mr_starrod: { ...weapon('staff', 'mei'), ...M, name: 'ロゼッタの星のつえ', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 10 }, look: 'star', desc: '星の世界の女王の、先に星がついたつえ。ふつうの攻撃が光になる。' },
   r88_mr_chiko: { ...acc('fu3'), ...M, name: 'チコ', fx: [{ k: 'chase', v: 4 }], desc: '星の世界の女王といっしょにいる、小さな星の子。いっしょに戦ってくれる。ときどきもう1回攻撃する。' },
   r88_mr_grand: { ...acc('den'), ...M, name: 'かがやくグランドスター', fx: [{ k: 'mpregen', v: 8 }], bonus: { mag: 46, hp: 90, agi: 34, def: 34, heal: 30 }, desc: 'パワースターより、ずっと大きな力をもつ星。行動するたびにMPが少し回復する。' },

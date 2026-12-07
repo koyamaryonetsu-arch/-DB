@@ -52,7 +52,7 @@ export const MONSTERS_C8A = {
     race: 'demon', size: 'm', hit: 'slash', region: 6,
     resist: { light: 1.3, dark: 0.7, fire: 1.0, ice: 1.0, poison: 0.5, sleep: 0.6, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_sword', 80] },
     actions: [{ w: 3, id: 'm8n_pg_slash' }, { w: 2, id: 'm8n_pg_rush', cond: 'notRecent:m8n_pg_rush' }, { w: 1, id: 'm8n_pg_guard', cond: 'notRecent:m8n_pg_guard' }, { w: 1, id: 'attack' }],
-    desc: '大臣にあやつられた、王宮の衛兵。ターバンをまき、三日月の形の刀をふり回す。目がぼんやりしている。光がよく効く。',
+    desc: '大臣にあやつられた、王宮の衛兵。ターバンをまき、三日月の形の刀を振り回す。目がぼんやりしている。光がよく効く。',
   },
   // サンボ: 砂の 中から のびる、まるい サボテンの つみかさね（マリオの 敵）
   sanbo: {
@@ -68,7 +68,7 @@ export const MONSTERS_C8A = {
     race: 'dragon', size: 'm', hit: 'bite', region: 6, art: 'shade_serpent', artScale: 0.72, tint: { hueTo: 42, sat: 0.85, light: 1.4 },
     resist: { ice: 1.35, fire: 0.8, bolt: 1.0, wind: 1.0, poison: 0, sleep: 0.6, confuse: 0.6 }, drops: { common: ['antidote', 14], rare: ['c7i_snow_spear', 80] },
     actions: [{ w: 3, id: 'm8n_cb_bite' }, { w: 2, id: 'm8n_cb_jump', cond: 'notRecent:m8n_cb_jump' }, { w: 1, id: 'm8n_cb_glare', cond: 'notRecent:m8n_cb_glare' }, { w: 1, id: 'attack' }],
-    desc: 'つぼや砂の中から、とつぜんとび出してくるへび。どくのキバでかみつく。氷がよく効く。',
+    desc: 'つぼや砂の中から、とつぜん飛び出してくるへび。どくのキバでかみつく。氷がよく効く。',
   },
 
   // ── 月の王宮の 地下迷宮 5〜8階（Lv82〜84）──
@@ -107,10 +107,10 @@ export const MONSTERS_C8A = {
       { w: 1, id: 'm8p_chatter', cond: 'notRecent:m8p_chatter' }, { w: 1, id: 'attack' },
     ],
     phases: [
-      { hpBelow: 0.5, msg: ['イアゴン「ジャハールさまー！こいつら、しつこいよー！」', 'イアゴンが、あわててはばたき出した！（オウムがえしが、はやくなった…！）'], buff: { atk: 1.06 } },
+      { hpBelow: 0.5, msg: ['イアゴン「ジャハールさまー！こいつら、しつこいよー！」', 'イアゴンが、あわててはば炊き出した！（オウムがえしが、はやくなった…！）'], buff: { atk: 1.06 } },
       { hpBelow: 0.2, msg: ['イアゴンの羽が、ぼさぼさになってきた…！', '守りが弱くなった！'], debuff: { def: 0.85 } },
     ],
-    desc: '大臣ジャハールがかっている、おしゃべりな大きなオウム。聞いた呪文を、そっくりそのまま、まねしてはね返す。',
+    desc: '大臣ジャハールがかっている、おしゃべりな大きなオウム。聞いた呪文を、そっくりそのまま、まねして跳ね返す。',
   },
 
   // ── Step 2 の さいご: 大臣ジャハール（第1幕の さいごの ボス。Lv83。3だん）──

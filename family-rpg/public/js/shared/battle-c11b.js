@@ -560,7 +560,7 @@ export function c11bDamage(b, c, t, dmg, info, ev) {
       dmg = Math.max(1, Math.round(dmg * (someoneChooses(b) ? cf.cut : cf.cutAuto)));
       if (ev && !ev.c11bCut) {
         ev.c11bCut = true;
-        post(ev).push(st.phase === 'light' ? '（まぶしいランプの光で、物理がはじかれた…！）' : '（暗やみに、呪文がすいこまれた…！）');
+        post(ev).push(st.phase === 'light' ? '（まぶしいランプの光で、物理がはじかれた…！）' : '（暗闇に、呪文がすいこまれた…！）');
       }
     } else st.goodHits++;
     return dmg;

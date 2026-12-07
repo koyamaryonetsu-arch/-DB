@@ -272,7 +272,7 @@ export function r84bTurnStart(b, c, ev) {
     if (wx !== c.r84bWx) {
       c.r84bWx = wx;
       if (wx === 'rain') setForm(c, 'mizu', ev, `${c.name}は、雨にぬれて、水のすがたになった！`);
-      else if (wx === 'sun') setForm(c, 'oyu', ev, `${c.name}は、お日さまにあたためられて、お湯のすがたになった！`);
+      else if (wx === 'sun') setForm(c, 'oyu', ev, `${c.name}は、お日様にあたためられて、お湯のすがたになった！`);
     }
   }
 }

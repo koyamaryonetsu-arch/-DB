@@ -119,7 +119,7 @@ function buildTower2(side) {
   const t = parseRows16(rows, TOWER2_LEGEND[side]);
   const id = side ? C11D_MAP.tower2b : C11D_MAP.tower2;
   const floors = TOWER2_FLOORS11D.map((q) => ({ ...q }));
-  const m = base(id, `かがやきの塔　2階　月かげの間　${SIDE_NAMES[side]}`, 'dungeon', t, {
+  const m = base(id, `かがやきの塔　2階　月影の間　${SIDE_NAMES[side]}`, 'dungeon', t, {
     bgm: C11D_TRACKS.tower, indoor: false, c11dTower: 2,
     bg2d: side ? '#0c060e' : '#141836', sky3d: side ? { bg: '#120a16', fog: 0x1a0e1e } : { bg: '#1e2450', fog: 0x3a4a88 },
     c11b: { pair: C11D_PAIR, side, other: side ? C11D_MAP.tower2 : C11D_MAP.tower2b, floors, lamps: [], bridges: [], sections: TOWER2_SECTIONS11D,

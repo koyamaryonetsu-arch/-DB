@@ -36,7 +36,7 @@ const MATS = {
 const CASTLE = { src: 'castle' };
 const TREASURE = {
   // 1階（風の階の 入口）
-  cs_vane_bangle: { ...C(), ...CASTLE, name: '風見のうでわ', bonus: { agi: 12, hp: 30, def: 6 }, resist: { wind: 0.7 }, desc: '風見どりの形をした、銀のうでわ。だれでも装備でき、素早さとHPが上がり、風に強い。' },
+  cs_vane_bangle: { ...C(), ...CASTLE, name: '風見のうでわ', bonus: { agi: 12, hp: 30, def: 6 }, resist: { wind: 0.7 }, desc: '風見鶏の形をした、銀のうでわ。だれでも装備でき、素早さとHPが上がり、風に強い。' },
   // 2階（風車）
   cs_mill_axe: { ...W('axe', K[2]), ...CASTLE, name: '風車のはねのオノ', bonus: { str: 8, agi: -2 }, resist: { wind: 0.85 }, desc: '風車のはねのように大きなオノ。ふると、風がうなる。風に少し強い。' },
   cs_whirl_boomerang: { ...W('boomerang', K[2]), ...CASTLE, name: '旋風のブーメラン', bonus: { agi: 6 }, desc: 'つむじ風にのって、ぐるりと飛ぶブーメラン。敵全体に当たる。' },
@@ -93,7 +93,7 @@ const BOSS = {
 // ───── れん金でしか 作れない 品（★5 → もっと 強い ★5。data/alchemy.js の CASTLE_RECIPES）─────
 const ALCH = {
   cs_alch_sword: { ...W('sword', 1.22), src: 'alchemy', name: 'あけぼのの大地の剣', bonus: { str: 10, agi: 6 }, resist: { wind: 0.8, fire: 0.8, blast: 0.85 }, desc: '大地の剣に、黒い風の羽と影火の石の力をこめた剣。風と炎に強く、爆発に少し強い。' },
-  cs_alch_mail: { ...A('heavy', 1.2), src: 'alchemy', name: '影火の岩ばんよろい', bonus: { hp: 40, agi: -2 }, resist: { fire: 0.7, blast: 0.8, bolt: 0.85 }, desc: '岩ばんのよろいを、影火の石できたえなおしたよろい。炎と爆発に強く、雷に少し強い。' },
+  cs_alch_mail: { ...A('heavy', 1.2), src: 'alchemy', name: '影火の岩盤よろい', bonus: { hp: 40, agi: -2 }, resist: { fire: 0.7, blast: 0.8, bolt: 0.85 }, desc: '岩盤のよろいを、影火の石できたえなおしたよろい。炎と爆発に強く、雷に少し強い。' },
   cs_alch_crown: { ...H(false, 1.2), src: 'alchemy', name: '黒しんじゅのかんむり', bonus: { hp: 26, mag: 12, agi: 6 }, resist: { confuse: 0.5, sleep: 0.5, ice: 0.85 }, desc: '大地のかんむりに、黒しんじゅをちりばめたかんむり。だれでも装備でき、混乱とねむりに強い。' },
 };
 

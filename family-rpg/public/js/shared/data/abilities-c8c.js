@@ -111,12 +111,12 @@ export const C8C_ABILITIES = {
   m8k_grow: {
     name: 'でっかくなあれ', kind: 'monster', target: 'self',
     effect: { type: 'c8cGrow' }, cast: '{a}「でっかく…なあれ～っ！！」', anim: 'c8k_grow',
-    desc: '子分1ぴきを大きくする。魔法じんの子分を先にたおすと止まる。',
+    desc: '子分1ぴきを大きくする。魔法陣の子分を先にたおすと止まる。',
   },
   m8k_summon: {
     name: '出てこい子分', kind: 'monster', target: 'self',
     effect: { type: 'c8cSummon' }, cast: '{a}「子分たち、出てこーい！」', anim: 'c8k_summon',
-    desc: '子分をよび出す。',
+    desc: '子分を呼び出す。',
   },
   m8k_broom: {
     name: 'ほうきにのる', kind: 'monster', target: 'self',
@@ -126,7 +126,7 @@ export const C8C_ABILITIES = {
   m8k_fizzle: {
     name: 'あれれ？', kind: 'monster', target: 'self',
     effect: { type: 'c8cFizzle' }, cast: '{a}「あ、あれれ？」', anim: 'c8k_fizzle',
-    desc: '魔法をかける子分がいなくて、から回りした。',
+    desc: '魔法をかける子分がいなくて、空回りした。',
   },
   // でっかくなった 子分の 技
   m8k_kstomp: {
@@ -153,8 +153,8 @@ export const C8C_ABILITIES = {
   },
   m8b_pound: {
     name: 'ドッスンヒップドロップ', kind: 'monster', target: 'enemies',
-    effect: { type: 'c8cPound' }, cast: '{a}は、高くとび上がって…\n「ワガハイの、おしりをくらえーっ！」', anim: 'c8w_pound',
-    desc: 'とび上がっておしりでおち、敵みんなに大ダメージ。身を守ると半分になる。',
+    effect: { type: 'c8cPound' }, cast: '{a}は、高く飛び上がって…\n「ワガハイの、おしりをくらえーっ！」', anim: 'c8w_pound',
+    desc: '飛び上がっておしりでおち、敵みんなに大ダメージ。身を守ると半分になる。',
   },
   m8b_giga: {
     name: 'ギガクッパード', kind: 'monster', target: 'self',
@@ -174,7 +174,7 @@ export const C8C_ABILITIES = {
   },
   m8b_gbreath: {
     name: 'ギガのほのお', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [196, 220], thr: 99, element: 'fire' }, cast: '{a}の大きな口から、まっ赤な火が、あふれ出した！', anim: 'c8w_gbreath',
+    effect: { type: 'magic', base: [196, 220], thr: 99, element: 'fire' }, cast: '{a}の大きな口から、真っ赤な火が、あふれ出した！', anim: 'c8w_gbreath',
     desc: '大きな火をはき、敵みんなに炎のダメージ。',
   },
   m8b_groar: {

@@ -155,10 +155,10 @@ const HELLO = {
   reg: 'チームを登録する？\nそれとも、ほかのご用？',
 };
 const MAIN_HINT = {
-  rank: 'ランクFからSまで。1つのランクは、休みなしの3連戦。\n勝ちぬくと、ごほうびがもらえる。物語が進むと、上のランクが開く。',
+  rank: 'ランクFからSまで。1つのランクは、休みなしの3連戦。\n勝ち抜くと、ごほうびがもらえる。物語が進むと、上のランクが開く。',
   family: '家族が登録した4ひきと戦う。\n相手の魔物は、作戦で動く（相手が遊んでいない時でも戦える）。\n強さは「そのままの強さ」か「レベルをそろえる」から選べる。',
   reg: '自分の4ひきを登録しておくと、家族がいつでも、そのチームと戦える。\n登録は何回でもやり直せる。',
-  live: '家族と2人で闘技場に来て、その場で申しこんで戦う。\nおたがいにコマンドを選んで戦えるよ。\n（今、じゅんびをしているところ）',
+  live: '家族と2人で闘技場に来て、その場で申し込んで戦う。\nおたがいにコマンドを選んで戦えるよ。\n（今、じゅんびをしているところ）',
   rule: '闘技場のきまりを聞く。',
   exit: '',
 };
@@ -183,7 +183,7 @@ function mainInfo(ctx, it) {
   const ranks = st.ranks || [];
   const won = ranks.filter((r) => r.cleared).length;
   box.append(
-    el('div', { class: 'bank-row' }, el('span', { text: '勝ちぬいたランク' }), el('span', { class: 'gold', text: `${won}／${ranks.length}` })),
+    el('div', { class: 'bank-row' }, el('span', { text: '勝ち抜いたランク' }), el('span', { class: 'gold', text: `${won}／${ranks.length}` })),
     el('div', { class: 'bank-row' }, el('span', { text: '戦える魔物' }), el('span', { text: `${(st.monsters || []).length}ひき` })),
   );
   const v = it?.value;
@@ -263,12 +263,12 @@ export async function monArenaUI(game, data = {}) {
 }
 
 // ───────────── ランク戦 ─────────────
-const RANK_RIGHT = { locked: 'まだ', cleared: '★勝ちぬいた', open: '' };
+const RANK_RIGHT = { locked: 'まだ', cleared: '★勝ち抜いた', open: '' };
 function rankInfo(r) {
   const s = rankState(r);
   const box = el('div', { class: 'ct-item' });
   box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: rankName(r) }),
-    el('span', { class: `mona-rank-st ${s}`, text: s === 'locked' ? 'まだ開いていない' : s === 'cleared' ? '★勝ちぬいた' : 'ちょうせんできる' })));
+    el('span', { class: `mona-rank-st ${s}`, text: s === 'locked' ? 'まだ開いていない' : s === 'cleared' ? '★勝ち抜いた' : 'ちょうせんできる' })));
   if (r.lv) box.append(el('div', { class: 'bank-row' }, el('span', { text: '目安のレベル' }), el('span', { class: 'gold', text: `Lv${r.lv}くらい` })));
   box.append(el('div', { class: 'bank-row' }, el('span', { text: '戦い方' }), el('span', { text: '休みなしの3連戦' })));
   if (r.hint) box.append(el('div', { class: 'mona-note small', text: s === 'locked' ? `ヒント: ${r.hint}` : r.hint }));
@@ -421,7 +421,7 @@ async function pickTeam(ctx, { purpose = 'fight', title = 'チーム', vs = null
       head = `${PRESETS.find((p) => p[0] === v.slice(2))?.[1] || ''}にすると…`;
       note = keys.length ? '選ぶと、このチームになる。' : v === 'p:reg' ? 'まだ、チームを登録していない。' : '前回のチームは、まだない。';
     } else if (v.startsWith('slot:')) {
-      note = team[+v.slice(5)] ? '選ぶと、この魔物を入れかえたり、はずしたり、順番をかえたりできる。' : '選ぶと、ここに入れる魔物を選べる。';
+      note = team[+v.slice(5)] ? '選ぶと、この魔物を入れ替えたり、はずしたり、順番をかえたりできる。' : '選ぶと、ここに入れる魔物を選べる。';
     } else if (v === 'ok') {
       note = team.length ? (purpose === 'reg' ? `この${team.length}ひきを登録する。` : `この${team.length}ひきで戦う！`) : 'まず、魔物を1ぴき以上入れてね。';
     }
@@ -492,7 +492,7 @@ async function chooseMon(ctx, team, i) {
   if (cur) {
     items.push({ value: '@up', label: '↑ 1つ前にする', disabled: i === 0 });
     items.push({ value: '@rm', label: 'チームからはずす' });
-    items.push({ header: true, label: '入れかえる魔物（強い順）' });
+    items.push({ header: true, label: '入れ替える魔物（強い順）' });
   } else items.push({ header: true, label: '入れる魔物（強い順）' });
   for (const m of mons) {
     const j = team.indexOf(m.key);

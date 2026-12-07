@@ -122,7 +122,7 @@ export const MONSTERS_C9C = {
       monK: { hp: 0.063492, atk: 0.019907 },
     },
     actions: [{ w: 3, id: 'm9z_claw' }, { w: 2, id: 'm9z_tail' }, { w: 1, id: 'm9z_gaze', cond: 'notRecent:m9z_gaze' }, { w: 1, id: 'm9z_roar', cond: 'notRecent:m9z_roar' }],
-    desc: 'さかさのピラミッドの、なぞの番人。天じょうから、さかさにすわっている石のけもの。なぞを出して、答えられない者を通さない。',
+    desc: 'さかさのピラミッドの、なぞの番人。天井から、さかさにすわっている石のけもの。なぞを出して、答えられない者を通さない。',
   },
 
   // ── 幕の ボス: ホシドロ一味と ヒックリカエール2号（音の 間。Lv102）──

@@ -424,7 +424,7 @@ export function joinParts(text) {
     const i = Number(mk[1]), n = Number(mk[2]);
     if (!(n >= 1 && i >= 1 && i <= n)) return { bad: 'コードがこわれているみたい' };
     if (chunk.length < len) return { bad: `${i}つめのコードが、とちゅうで切れています。最後まで全部コピーしてね` };
-    if ((total && n !== total) || (gid && mk[3] !== gid)) return { bad: 'ちがう引っこしコードがまざっています。同じキャラのコードだけをはりつけてね' };
+    if ((total && n !== total) || (gid && mk[3] !== gid)) return { bad: 'ちがう引っ越しコードがまざっています。同じキャラのコードだけをはりつけてね' };
     total = n;
     gid = mk[3];
     parts.set(i, chunk.slice(0, len));
@@ -481,7 +481,7 @@ export function parseCode(text) {
   const v1 = code.startsWith(PREFIX_V1);
   const v3 = code.startsWith(PREFIX_V3);
   const v4 = code.startsWith(PREFIX_V4);
-  if (!v1 && !v3 && !v4 && !code.startsWith(PREFIX)) return { ok: false, reason: '引っこしコードではないみたい' };
+  if (!v1 && !v3 && !v4 && !code.startsWith(PREFIX)) return { ok: false, reason: '引っ越しコードではないみたい' };
   const rest = code.slice(PREFIX.length);
   const dash = rest.indexOf('-');
   if (dash !== 8) return { ok: false, reason: 'コードがこわれているみたい' };

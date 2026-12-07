@@ -51,7 +51,7 @@ const WORK7_NPCS = [
   ['fq_oas_daikan', 'いばりんぼうおだいかん', 'fq_daikan', 'fq_oas_daikan', 'south', 112, 31, { show: SHOWN }],
   ['fq_oas_host', 'ラクダひきのおかみさんザラ', 'fq_camel_wife', 'fq_oas_host', 'south', 101, 25, { show: SHOWN }],
   ['fq_oas_v1', '旅の子どもリタ', 'fq_desert_kid', 'fq_oas_v1', 'south', 100, 35, { show: SHOWN, wander: 1 }],
-  ['fq_oas_v2', '年よりのキャラバン', 'fq_old_caravan', 'fq_oas_v2', 'south', 114, 25, { show: SHOWN }],
+  ['fq_oas_v2', '年寄りのキャラバン', 'fq_old_caravan', 'fq_oas_v2', 'south', 114, 25, { show: SHOWN }],
   ['fq_oas_v3', '水売りのおにいさん', 'fq_water_seller', 'fq_oas_v3', 'south', 115, 36, { show: SHOWN }],
   // 34. 東の平原: 道場（いつも）・道場の 先生・道場やぶり（→ 入門した 弟子）・弟子の 男の子・羊かいの おばさん・となりの おじいさん
   ['fq_dojo_hall', '小さな剣術道場', 'mon:fq_dojo_hall', 'fq_dojo_hall', 'overworld', DOJO_SPOT.x, DOJO_SPOT.y, { show: SHOWN, fixed: true }],

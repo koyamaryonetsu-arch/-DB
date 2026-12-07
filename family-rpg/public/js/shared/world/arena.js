@@ -72,15 +72,15 @@ function bestText(c) {
   if (best >= 11) return '白銀の大王者のこおりまでとかした、闘技場の伝説が来てくれるとは…！';
   if (best >= 10) return '星の大王者に勝った、闘技場の大王者が来てくれるとは…！';
   if (best === ARENA_LEGEND_RANK) return '伝説のチャンピオンに勝った者が、また来てくれるとは…！';
-  return `${c.name}は、${rankLabel(best)}まで勝ちぬいているな。`;
+  return `${c.name}は、${rankLabel(best)}まで勝ち抜いているな。`;
 }
 
 function rulesSteps() {
   return [
-    say(CLERK, 'ランク1〜5は、だれでも出られる。\n1つ前のランクを勝ちぬくと、次のランクに出られるぞ。'),
-    say(CLERK, 'ランク5の上には「伝説の部」がある。\n世界のどこかで大きな戦いを乗りこえると、開くといううわさだ。'),
-    say(CLERK, '初めて勝ちぬくと、とくべつなごほうび！\n2回目からは、ゴールドと小さなメダルを1まいだ。'),
-    say(CLERK, 'そばにいる家族も、いっしょに戦える。\n勝ちぬくと、入口の「王者のかべ」に名前がきざまれるぞ。'),
+    say(CLERK, 'ランク1〜5は、だれでも出られる。\n1つ前のランクを勝ち抜くと、次のランクに出られるぞ。'),
+    say(CLERK, 'ランク5の上には「伝説の部」がある。\n世界のどこかで大きな戦いを乗り越えると、開くといううわさだ。'),
+    say(CLERK, '初めて勝ち抜くと、とくべつなごほうび！\n2回目からは、ゴールドと小さなメダルを1まいだ。'),
+    say(CLERK, 'そばにいる家族も、いっしょに戦える。\n勝ち抜くと、入口の「王者のかべ」に名前がきざまれるぞ。'),
     say(CLERK, '砂の闘技場では、モンスターのかけ試合もやっている。\nかけ試合の係に、話しかけてみな。'),
   ];
 }
@@ -108,7 +108,7 @@ async function rankConfirm(run, n) {
   const R = rankInfo(n);
   const o = rankOpen(n, ownerFlag(run), c);
   if (!o.ok) {
-    const text = o.why === 'prev' ? `${rankLabel(n)}に出るには、まず${rankLabel(n - 1)}を勝ちぬくんだ！` : `伝説の部は、まだ開いていないんだ…。\n${R.lockText || ''}`;
+    const text = o.why === 'prev' ? `${rankLabel(n)}に出るには、まず${rankLabel(n - 1)}を勝ち抜くんだ！` : `伝説の部は、まだ開いていないんだ…。\n${R.lockText || ''}`;
     await run.runSteps([say(CLERK, text)]);
     return;
   }
@@ -169,7 +169,7 @@ export async function runRank(run, n) {
     if (res !== 'win') {
       if (res === 'lose') {
         await run.runSteps(backToDesk([
-          say(CLERK, `おつかれさん！\n${rankLabel(n)}は、第${i + 1}戦で力つきてしまったな。`),
+          say(CLERK, `おつかれさん！\n${rankLabel(n)}は、第${i + 1}戦で力尽きてしまったな。`),
           say(null, '受付の人が、手当てをしてくれた。\nHPとMPがもどった！（お金はへっていない）'),
           say(CLERK, `${R.hint}\nまたちょうせんしな！`),
         ]));
@@ -179,7 +179,7 @@ export async function runRank(run, n) {
     if (i < 2) run.batch.push(say(null, `第${i + 1}戦に勝った！\n（HPとMPは、回復しないまま…次の戦いへ！）`));
   }
   // 勝ちぬいた
-  run.batch.push(['sfx', 'win'], say(CALLER, `勝者、${names().join('と')}！\n${rankLabel(n)}、勝ちぬきだ！！`));
+  run.batch.push(['sfx', 'win'], say(CALLER, `勝者、${names().join('と')}！\n${rankLabel(n)}、勝ち抜きだ！！`));
   const lines = clearRewards(run, n);
   await run.runSteps([...lines, ...backToDesk([say(CLERK, clearText(n))])]);
 }
@@ -352,7 +352,7 @@ function shortLines(lines) {
 export async function betDesk(run) {
   const c = run.init.char;
   await run.runSteps([
-    say(BETMAN, 'ここは、モンスターのかけ試合！\n4ひきの魔物が戦って、最後まで勝ちのこる1ぴきを当てるんだ。'),
+    say(BETMAN, 'ここは、モンスターのかけ試合！\n4ひきの魔物が戦って、最後まで勝ち残る1ぴきを当てるんだ。'),
     ['choice', 'かけ試合をする？', ['かけ試合をする', 'きまりを聞く', 'やめる'], [
       [['call', betRound]],
       [

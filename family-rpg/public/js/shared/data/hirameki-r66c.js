@@ -71,7 +71,7 @@ export const HIRA_R66C_ABILITIES = {
         { type: 'status', status: 'blind', chance: 0.45, turns: [2, 3] },
       ],
     },
-    desc: 'もくもくと黒いけむりがたちこめる。敵全体の守備力が下がり、目がくらむ敵もいる。', cast: '{a}のまわりから、黒いけむりがわき出した…', anim: 'dark1',
+    desc: 'もくもくと黒いけむりがたちこめる。敵全体の守備力が下がり、目がくらむ敵もいる。', cast: '{a}のまわりから、黒いけむりが湧き出した…', anim: 'dark1',
   }),
 };
 

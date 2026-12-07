@@ -46,7 +46,7 @@ export const MONSTERS_C11B = {
     race: 'beast', size: 'm', flying: true, hit: 'magic', region: 6,
     resist: { fire: 1.35, ice: 0.9, wind: 1.1, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.5, sleep: 0.3, confuse: 0.4 }, drops: { common: ['moonherb', 10], rare: ['c7i_snow_robe', 80] },
     actions: [{ w: 3, id: 'm11m_mt_powder' }, { w: 2, id: 'm11m_mt_glow', cond: 'notRecent:m11m_mt_glow' }, { w: 1, id: 'attack' }],
-    desc: '月の都のうら道で、ランプのまわりをとぶガ。はねの、こなが光る。炎がよく効く。',
+    desc: '月の都の裏道で、ランプのまわりをとぶガ。はねの、こなが光る。炎がよく効く。',
   },
   // ろじうらぼうし: かげぼうしの 色ちがい（あい色の かげ）
   c11b_kage: {
@@ -54,7 +54,7 @@ export const MONSTERS_C11B = {
     race: 'spirit', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.1, light: 1.4, dark: 0.5, poison: 0, sleep: 0.4, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_dagger', 80] },
     actions: [{ w: 3, id: 'm11m_kg_trip' }, { w: 2, id: 'm11m_kg_hide', cond: 'notRecent:m11m_kg_hide' }, { w: 1, id: 'attack' }],
-    desc: 'うらの町の、ろじうらにすむかげ。足もとから、すっとのびてくる。光がよく効く。',
+    desc: 'うらの町の、ろじうらにすむかげ。足元から、すっとのびてくる。光がよく効く。',
   },
   // やねのつきみネコ: 屋根の 上で 月を 見る ネコ（新しい 絵）
   c11b_cat: {
@@ -62,7 +62,7 @@ export const MONSTERS_C11B = {
     race: 'beast', size: 'm', hit: 'claw', region: 6,
     resist: { fire: 1.0, ice: 1.3, wind: 1.0, bolt: 1.1, light: 1.0, dark: 0.9, poison: 0.5, sleep: 0.5, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_boomerang', 80] },
     actions: [{ w: 3, id: 'm11m_ct_claw' }, { w: 2, id: 'm11m_ct_moon', cond: 'notRecent:m11m_ct_moon' }, { w: 1, id: 'attack' }],
-    desc: '月の都の屋根の上で、まん丸の月を見ているネコ。とても素早い。氷がよく効く。',
+    desc: '月の都の屋根の上で、真ん丸の月を見ているネコ。とても素早い。氷がよく効く。',
   },
 
   // ── 名前の 塔の おもて（Lv121）──

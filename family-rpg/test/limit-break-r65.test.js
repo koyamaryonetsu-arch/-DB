@@ -99,7 +99,7 @@ test('第65回 限界の石: 入手先（宝の地図 Lv30〜・闘技場 9・10
 
 test('第65回 限界とっぱ: 漢字の きまり', () => {
   for (const f of gameFiles().filter((x) => /forge|alchemy|gear-fx|item-sources|items-forge/.test(x))) {
-    const bad = checkFile(f).filter((p) => p.kind === 'kanji' || p.kind === 'space');
+    const bad = checkFile(f).filter((p) => p.kind !== 'kana');
     assert.deepEqual(bad, [], f);
   }
 });

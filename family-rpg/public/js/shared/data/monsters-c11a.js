@@ -94,7 +94,7 @@ export const MONSTERS_C11A = {
     race: 'beast', size: 's', flying: true, hit: 'slash', region: 6,
     resist: { fire: 1.0, ice: 0.7, wind: 1.3, bolt: 1.2, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['antidote', 12], rare: ['c7i_snow_dagger', 80] },
     actions: [{ w: 3, id: 'm11a_tb_jump' }, { w: 2, id: 'm11a_tb_splash', cond: 'notRecent:m11a_tb_splash' }, { w: 1, id: 'attack' }],
-    desc: '星の海から、ぴょんととび出す魚。船の上までとんでくる。風がよく効く。',
+    desc: '星の海から、ぴょんと飛び出す魚。船の上までとんでくる。風がよく効く。',
   },
 
   // ── 星座の 島（Lv119〜120）──
@@ -112,7 +112,7 @@ export const MONSTERS_C11A = {
     race: 'beast', size: 'm', hit: 'bite', region: 6,
     resist: { fire: 1.3, ice: 0.8, wind: 1.1, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.2, confuse: 0.6 }, drops: { common: ['moonherb', 10], rare: ['c7i_snow_helm', 80] },
     actions: [{ w: 3, id: 'm11a_rm_horn' }, { w: 1, id: 'm11a_rm_lull', cond: 'notRecent:m11a_rm_lull' }, { w: 2, id: 'attack' }],
-    desc: '星座の島で、星をながめてくらす子ひつじ。こもりうたで、ねむらせてくる。炎がよく効く。',
+    desc: '星座の島で、星をながめてくらす子羊。こもりうたで、ねむらせてくる。炎がよく効く。',
   },
   // ほしつなぎ: 光の 糸を もつ 小さな 星の 子（新しい 絵）
   c11a_wisp: {
@@ -128,7 +128,7 @@ export const MONSTERS_C11A = {
     race: 'beast', size: 'm', flying: true, hit: 'slash', region: 6,
     resist: { fire: 1.0, ice: 1.0, wind: 0.7, bolt: 1.3, light: 1.2, dark: 0.6, poison: 0.5, sleep: 0, confuse: 0.4 }, drops: { common: ['star_sand', 12], rare: ['c7i_snow_gi', 80] },
     actions: [{ w: 3, id: 'm11a_ow_swoop' }, { w: 2, id: 'm11a_ow_gaze', cond: 'notRecent:m11a_ow_gaze' }, { w: 1, id: 'attack' }],
-    desc: '星座の島の夜を見はる、大きなフクロウ。音を立てずに、まい下りてくる。雷がよく効く。',
+    desc: '星座の島の夜を見張る、大きなフクロウ。音を立てずに、まい下りてくる。雷がよく効く。',
   },
 
   // ── 中ボス: 星座のけもの（3つの 星。Lv119）──

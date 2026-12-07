@@ -45,7 +45,7 @@ function askSteps(x, k, base) {
   if (x.flag(TC.start(k))) return S(A.who, `${A.place}に、いっしょにうめに行こうよ！`);
   return [
     ...S(A.who, 'ねえ、旅の人。', `${A.thing}を、うめたいんだ。\nずっと、ずーっと先の子どもたちのために。`),
-    ...S(A.who, 'いつか、だれかがほり出して、\n「むかしの子も、こんなことを考えてたんだ」って、思ってくれたらいいな。'),
+    ...S(A.who, 'いつか、だれかが掘り出して、\n「むかしの子も、こんなことを考えてたんだ」って、思ってくれたらいいな。'),
     ['choice', 'いっしょにうめに行く？', ['いっしょに行く', 'あとで'], [
       [...S(A.who, `やったあ！\n${A.place}に、いっしょにうめよう！`), ['flag', TC.start(k)], ['sync']],
       [...S(A.who, 'そっか…。\n気がむいたら、声をかけてね。')],
@@ -56,7 +56,7 @@ function burySteps(x, k) {
   const A = ASK[k];
   if (!x.flag(TC.start(k)) || x.flag(TC.bury(k))) return [];
   return [
-    ...N('やわらかい土だ。', 'ここなら、ずっと先まで、だれにもほり返されなさそうだ。'),
+    ...N('やわらかい土だ。', 'ここなら、ずっと先まで、だれにも掘り返されなさそうだ。'),
     ['choice', 'タイムカプセルをうめる？', ['うめる', 'やめる'], [
       [
         ['sfx', 'step'], ['fade', 'out'], ['wait', 500], ['fade', 'in'],
@@ -149,7 +149,7 @@ function chibiSteps(x, base) {
   if (!x.flag(CT.start)) {
     return [
       ...S('ちびアステル', 'キュイ！キュイ！'),
-      ...N('ちびアステルが、小さな光る石を、{name}の足もとにならべている…。'),
+      ...N('ちびアステルが、小さな光る石を、{name}の足元にならべている…。'),
       ...S('リオン', 'アステルは、きらきらした石を集めるのが好きなんだ。', '森で、もっと見つけたいみたい。\n…でも、ぼくは里を見ていなきゃいけなくて。'),
       ...S('ちびアステル', 'キュイ…？'),
       ...N('（千年前のフィールドの、あちこちで、きらきらの石が光っているらしい。5つ集めてあげよう）'),
@@ -236,7 +236,7 @@ export function applyCh6Side(SCRIPTS, STORY_SCRIPTS) {
   // タイムカプセル: たのむ 人（千年前）・うめる 所（千年前）・ほる 所（今）・ばあちゃん（3つ そろったら）
   wrap(SCRIPTS, 'c6_p_vil2', (x, base) => askSteps(x, 1, base));
   wrap(SCRIPTS, 'c6_s_k1', (x, base) => askSteps(x, 2, base));
-  wrap(SCRIPTS, 'c6_kotoha', (x) => askSteps(x, 3, (y) => (y.flag(C6.flow) ? [] : S('社の見習いコトハ', 'わたしは、星読みの見習い。', 'オリハさまのお手つだいをしているの。'))));
+  wrap(SCRIPTS, 'c6_kotoha', (x) => askSteps(x, 3, (y) => (y.flag(C6.flow) ? [] : S('社の見習いコトハ', 'わたしは、星読みの見習い。', 'オリハさまのお手伝いをしているの。'))));
   for (const k of KS) {
     SCRIPTS[`c6_tc_bury_${k}`] = (x) => burySteps(x, k);
     SCRIPTS[`c6_tc_dig_${k}`] = (x) => digSteps(x, k);

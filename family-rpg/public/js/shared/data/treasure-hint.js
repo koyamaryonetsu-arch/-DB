@@ -94,7 +94,7 @@ function markLine(mapId, o, x, y) {
   const dx = x + 0.5 - o.x, dy = y + 0.5 - o.y;
   const d = Math.hypot(dx, dy);
   if (o.area && m?.areaName?.(x, y) === o.name) {
-    return d < 2.5 ? `${o.name}のまん中あたり` : `${o.name}の中。まん中から${dirName(dx, dy)}へ${stepsText(d)}`;
+    return d < 2.5 ? `${o.name}の真ん中あたり` : `${o.name}の中。真ん中から${dirName(dx, dy)}へ${stepsText(d)}`;
   }
   return d < 2.5 ? `${o.name}のすぐそば` : `${o.name}から${dirName(dx, dy)}へ${stepsText(d)}`;
 }
@@ -161,7 +161,7 @@ export function fromHereLine(tm, mapId, x, y) {
   if (tm.found || mapId !== tm.map) return '';
   const dx = tm.x + 0.5 - x, dy = tm.y + 0.5 - y;
   const d = Math.hypot(dx, dy);
-  if (d <= 1.6) return '足もとがあやしい…！\nここを調べてみよう。';
+  if (d <= 1.6) return '足元があやしい…！\nここを調べてみよう。';
   if (d < 7) return `この近くのようだ…！（${dirName(dx, dy)}へ${stepsText(d)}）\n赤く光っている所をさがそう。`;
   return `今いる場所から${dirName(dx, dy)}へ${stepsText(d)}。\n宝の場所は、赤く光っている。`;
 }

@@ -295,7 +295,7 @@ export function c11aStatus(s, a) {
   if (!b) return;
   b.textContent = `時計${a.clock11}`;
   b.classList.toggle('hot', a.clock11 <= 2);
-  b.title = `目ざまし時計（あと${a.clock11}）`;
+  b.title = `目覚まし時計（あと${a.clock11}）`;
 }
 
 // ───────────── コマンド（client/battle-c9b.js の c9bCmdItems・c9bCmdPick）─────────────

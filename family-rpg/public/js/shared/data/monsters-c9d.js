@@ -56,7 +56,7 @@ export const MONSTERS_C9D = {
   },
   // 星あかりのガ: はねの もようが 星空の ガ（こはくのガの 色ちがい ＋ きらめき）
   c9d_moth: {
-    name: '星あかりのガ', lv: 102, hp: 1940, mp: 220, str: 404, def: 310, agi: 320, mag: 320, exp: 6720, gold: 2220,
+    name: '星明かりのガ', lv: 102, hp: 1940, mp: 220, str: 404, def: 310, agi: 320, mag: 320, exp: 6720, gold: 2220,
     race: 'beast', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { fire: 1.4, wind: 1.2, ice: 0.9, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.3, sleep: 0.3, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_boomerang', 80] },
     actions: [{ w: 3, id: 'm9d_mt_wing' }, { w: 2, id: 'm9d_mt_dust', cond: 'notRecent:m9d_mt_dust' }, { w: 1, id: 'm9d_mt_light', cond: 'notRecent:m9d_mt_light' }, { w: 1, id: 'attack' }],
@@ -78,7 +78,7 @@ export const MONSTERS_C9D = {
     race: 'beast', size: 'm', hit: 'claw', region: 6, darkOnly: true, c9b: { hide: 0.25 },
     resist: { light: 1.4, dark: 0.5, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, poison: 0.4, sleep: 0.3, confuse: 0.4 }, drops: { common: ['moon_drop', 16], rare: ['c7i_snow_sword', 80] },
     actions: [{ w: 3, id: 'm9d_kg_claw' }, { w: 2, id: 'm9d_kg_shadow', cond: 'notRecent:m9d_kg_shadow' }, { w: 1, id: 'm9d_kg_eyes', cond: 'notRecent:m9d_kg_eyes' }, { w: 1, id: 'attack' }],
-    desc: '暗やみにとけこむ、黒いネコ。光る目だけが見える。暗い所にしか出てこない。光がよく効く。',
+    desc: '暗闇にとけこむ、黒いネコ。光る目だけが見える。暗い所にしか出てこない。光がよく効く。',
   },
 
   // ── 幕の ボス: あそびたい魔人 ムウ（星のはかばの まん中。Lv104）──
@@ -127,7 +127,7 @@ export const MONSTERS_C9D = {
     resist: { ...BOSS_STATUS, light: 1.0, dark: 0.9, fire: 1.0, ice: 1.0, wind: 1.1, bolt: 1.0 },
     c9d: { kind: 'mumu' },
     actions: [{ w: 3, id: 'm9m_pat' }, { w: 2, id: 'm9m_bounce' }, { w: 1, id: 'm9m_yawn', cond: 'notRecent:m9m_yawn' }, { w: 1, id: 'm9m_spin', cond: 'notRecent:m9m_spin' }],
-    desc: 'ムウが、ぽんっと分かれて出てきた、もうひとりのムウ。ムウといっしょに遊ぶのが、大すき。',
+    desc: 'ムウが、ぽんっと分かれて出てきた、もうひとりのムウ。ムウといっしょに遊ぶのが、大好き。',
   },
 };
 

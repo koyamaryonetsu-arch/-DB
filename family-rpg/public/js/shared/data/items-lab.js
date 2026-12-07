@@ -70,20 +70,20 @@ export const ITEMS_LAB = {
   },
   scale_sword: {
     name: '竜うろこの剣', type: 'weapon', rank: 8, star: true, cat: 'sword', atk: 76, bonus: { def: 4 }, price: 0, sell: 3000,
-    desc: 'かじ屋のテツジイが、古竜のうろこをきたえて作った剣。竜のうろこのように、青白く光る。',
+    desc: '鍛冶屋のテツジイが、古竜のうろこをきたえて作った剣。竜のうろこのように、青白く光る。',
   },
   scale_staff: {
     name: '竜うろこのつえ', type: 'weapon', rank: 8, star: true, cat: 'staff', atk: 28, bonus: { mag: 36, heal: 18 }, price: 0, sell: 3000,
-    desc: 'かじ屋のテツジイが、古竜のうろこをきたえて作ったつえ。呪文の力がとても上がる。',
+    desc: '鍛冶屋のテツジイが、古竜のうろこをきたえて作ったつえ。呪文の力がとても上がる。',
   },
   scale_claw: {
     name: '竜うろこのツメ', type: 'weapon', rank: 8, star: true, cat: 'claw', atk: 70, bonus: { agi: 6 }, price: 0, sell: 3000,
-    desc: 'かじ屋のテツジイが、古竜のうろこをきたえて作ったツメ。',
+    desc: '鍛冶屋のテツジイが、古竜のうろこをきたえて作ったツメ。',
   },
 
   // ───── だいじなもの（たのまれごと）─────
   tablet_copy: { name: '石板の写し', type: 'key', desc: '古竜のねどこの石板を、紙に写したもの。学者ハサンにとどけよう。' },
-  old_dragon_scale: { name: '古竜のうろこ', type: 'key', desc: '古竜オルドラがくれた、大きなうろこ。カナトコのかじ屋のテツジイなら、何か作れるかもしれない。' },
+  old_dragon_scale: { name: '古竜のうろこ', type: 'key', desc: '古竜オルドラがくれた、大きなうろこ。カナトコの鍛冶屋のテツジイなら、何か作れるかもしれない。' },
   ancient_ironwood: { name: '古代の鉄木', type: 'key', desc: '大迷宮の地下4階で見つけた、鉄のようにかたい木。ドゥナの船大工のドックにとどけよう。' },
   lumina_seeds: { name: 'ルミナの花の種', type: 'key', desc: 'ルミナの町の花屋ポーラにあずかった、花の種。温泉の里ユノハの湯守りのおばばにとどけよう。' },
   onsen_manju: { name: '温泉まんじゅう', type: 'key', desc: '湯守りのおばばが、ポーラへのお礼にくれたおまんじゅう。まだ、ほかほかだ。' },

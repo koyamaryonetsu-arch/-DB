@@ -269,7 +269,7 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8bFlicker) {
     g.audio.sfx('warn');
-    scene.banner('！ハデロスのかみの毛が、赤くちらちら…もうすぐおこるぞ！', 'danger');
+    scene.banner('！ハデロスの髪の毛が、赤くちらちら…もうすぐおこるぞ！', 'danger');
   }
   if (ev.c8bAnger) {
     scene.c8bBound = null;
@@ -278,19 +278,19 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8bEruptLeft?.left === 2) {
     g.audio.sfx('warn');
-    scene.banner('！もうすぐ、よみの大ふん火…今のうちに氷で頭をひやせ！', 'danger');
+    scene.banner('！もうすぐ、よみの大噴火…今のうちに氷で頭をひやせ！', 'danger');
   }
   if (ev.c8bEruptLeft?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に、よみの大ふん火…！氷で頭をひやせ！', 'danger');
+    scene.banner('！次に、よみの大噴火…！氷で頭をひやせ！', 'danger');
   }
   if (ev.c8bErupt) {
     scene.shake?.(1000, 10);
-    scene.banner('よみの大ふん火…！', 'danger');
+    scene.banner('よみの大噴火…！', 'danger');
   }
   if (ev.c8bCool) {
     g.audio.sfx('crit');
-    scene.banner('頭がひえた！大ふん火がしぼんだ！', 'combo');
+    scene.banner('頭がひえた！大噴火がしぼんだ！', 'combo');
   }
   c8bMarks(scene);
   // 第8章 第3幕（battle-c8c.js）

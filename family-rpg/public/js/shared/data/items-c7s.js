@@ -41,7 +41,7 @@ const SHOP = {
   c7s_island_sword: { ...W('sword', 0, SK), name: '波の剣', price: 15400, desc: '波のもようがきざまれた剣。島の戦士たちが使う。' },
   c7s_island_spear: { ...W('spear', 0, SK), name: '海の男のやり', price: 14600, desc: '大きな魚をとる、長いやり。' },
   c7s_island_axe: { ...W('axe', 0, SK), name: '船大工のオノ', price: 14800, desc: '島の船大工が、船の木を切るのに使うオノ。' },
-  c7s_island_dagger: { ...W('dagger', 0, SK), name: '貝がらの短剣', price: 11800, desc: '大きな貝がらを、うすくけずった短剣。' },
+  c7s_island_dagger: { ...W('dagger', 0, SK), name: '貝殻の短剣', price: 11800, desc: '大きな貝殻を、うすくけずった短剣。' },
   c7s_island_boomerang: { ...W('boomerang', 0, SK), name: 'ヤシの木のブーメラン', price: 12200, desc: 'ヤシの木をけずったブーメラン。島の子どもたちのたからもの。' },
   c7s_island_staff: { ...W('staff', 0, SK), name: '白しんじゅのつえ', price: 13000, bonus: { mag: 9, heal: 7 }, desc: '先に大きなしんじゅがついたつえ。魔力と回復の力が少し上がる。' },
   c7s_island_fan: { ...W('fan', 0, SK), name: 'ヤシの葉のおうぎ', price: 12200, desc: '大きなヤシの葉のおうぎ。あおぐと、しおの香りの風。' },
@@ -50,7 +50,7 @@ const SHOP = {
   c7s_island_gi: { ...A('gi', 0, SK), name: '島の子の道着', bonus: { agi: 3 }, price: 13400, desc: '島の子どもが、海で遊ぶ時に着る道着。素早さが少し上がる。' },
   c7s_island_shield: { ...S(0, SK), name: '大貝のたて', price: 12000, desc: '大きな二まい貝の、かたいからのたて。' },
   c7s_island_helm: { ...H(true, 0, SK), name: 'サメの歯のかぶと', price: 11400, desc: 'サメの歯でかざった、島の戦士のかぶと。' },
-  c7s_island_hat: { ...H(false, 0, SK), name: '大きな麦わらぼうし', price: 9800, desc: 'つばの広い、島の子の麦わらぼうし。お日さまも、へっちゃら。' },
+  c7s_island_hat: { ...H(false, 0, SK), name: '大きな麦わら帽子', price: 9800, desc: 'つばの広い、島の子の麦わら帽子。お日様も、へっちゃら。' },
 };
 
 const TK = { src: 'c7s' };

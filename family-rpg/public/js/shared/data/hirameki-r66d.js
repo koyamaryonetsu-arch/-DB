@@ -16,7 +16,7 @@ export const HIRA_R66D_ABILITIES = {
   hi_gx_hato: sk('gekka', {
     name: '満月のハトのパレード', kana: 'まんげつのはとのぱれーど', mp: 22, target: 'enemies',
     effect: { type: 'phys', mult: 1.0, hits: 2 },
-    desc: 'シルクハットから、白いハトがつぎつぎにとび出す。敵全体に2回ダメージ。', cast: '{a}がシルクハットをひっくり返すと、ハトの大パレード！', anim: 'r33_hat_trick',
+    desc: 'シルクハットから、白いハトがつぎつぎに飛び出す。敵全体に2回ダメージ。', cast: '{a}がシルクハットをひっくり返すと、ハトの大パレード！', anim: 'r33_hat_trick',
   }),
   hi_gx_joker: sk('gekka', {
     name: 'ジョーカーのトリック', kana: 'じょーかーのとりっく', mp: 20, target: 'enemy',
@@ -27,7 +27,7 @@ export const HIRA_R66D_ABILITIES = {
   hi_nd_jumbo: sk('nobu_dora', {
     name: 'ジャンボガン', kana: 'じゃんぼがん', mp: 22, target: 'enemy',
     effect: { type: 'phys', mult: 1.8, hits: 2, element: 'blast' },
-    desc: 'とても大きな空気ほうのようなひみつ道具。敵1体に2回、爆発の大ダメージ。', cast: '{a}「ジャンボガン〜！」ドッカーン！', anim: 'blast2',
+    desc: 'とても大きな空気泡のようなひみつ道具。敵1体に2回、爆発の大ダメージ。', cast: '{a}「ジャンボガン〜！」ドッカーン！', anim: 'blast2',
   }),
   hi_nd_dorayaki: sk('nobu_dora', {
     name: 'どら焼きパーティー', kana: 'どらやきぱーてぃー', mp: 24, target: 'allies', role: 'heal',
@@ -36,7 +36,7 @@ export const HIRA_R66D_ABILITIES = {
   }),
   // かっぱの大王: 大ずもうと、花畑
   hi_kd_ozumou: sk('kappa_king', {
-    name: 'カッパの大ずもう', kana: 'かっぱのおおずもう', mp: 20, target: 'enemy',
+    name: 'カッパの大相撲', kana: 'かっぱのおおずもう', mp: 20, target: 'enemy',
     effect: { type: 'phys', mult: 2.0, hits: 2 },
     desc: 'がっぷり組んで、2回つづけて投げとばす。敵1体に2回、大ダメージ。', cast: '{a}「はっけよーい、のこった！」', anim: 'punch_multi',
   }),
@@ -47,7 +47,7 @@ export const HIRA_R66D_ABILITIES = {
   }),
   // 真理のとびらをひらく者: 石の 大男と、等価こうかん
   hi_tg_golem: sk('truth_gate', {
-    name: '石の大男のれん成', kana: 'いしのおおおとこのれんせい', mp: 22, target: 'enemies',
+    name: '石の大男の錬成', kana: 'いしのおおおとこのれんせい', mp: 22, target: 'enemies',
     effect: { type: 'phys', mult: 1.15, hits: 2, ignoreDef: 0.2 },
     desc: '地面から、大きな石の大男を作り出す。敵全体に2回ダメージ。守りの固い敵にも効く。', cast: '{a}が手を合わせると、地面から石の大男が立ち上がった！', anim: 'rock_smash',
   }),

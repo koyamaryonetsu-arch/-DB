@@ -334,7 +334,7 @@ export function northAreaName(x, y) {
   if (lakeD(x, y) < 1.3) return '白銀の湖';
   if (x < 15 && y < 22) return 'ひみつの温泉';
   const z = northZoneAt(x, y);
-  if (z === 'n_volcano') return volcD(x, y) < 1.6 ? '炎の山のふもと' : '湯けむりの谷';
+  if (z === 'n_volcano') return volcD(x, y) < 1.6 ? '炎の山のふもと' : '湯煙の谷';
   if (z === 'n_mine') return '鉱山への道';
   if (z === 'n_peak') return '星竜山のふもと';
   if (z === 'n_forest') return 'しずか雪の森';

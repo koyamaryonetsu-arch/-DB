@@ -7,7 +7,7 @@ export const TOKEI_ABILITIES = {
   // ── ころがり歯車 ──
   m6t_cg_roll: {
     name: '歯車ころがし', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45 }, cast: '{a}は、ごろごろところがって、{t}に体あたり！', anim: 'a6t_roll',
+    effect: { type: 'phys', mult: 1.45 }, cast: '{a}は、ごろごろところがって、{t}に体当たり！', anim: 'a6t_roll',
     desc: 'ころがってぶつかり、1人に大きなダメージ。',
   },
   m6t_cg_spin: {
@@ -25,7 +25,7 @@ export const TOKEI_ABILITIES = {
   m6t_sb_punch: {
     name: 'びっくりパンチ', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.5 }, cast: '{a}のふたが、パカッとあいた！\nばねのピエロが、{t}にパンチ！', anim: 'a6t_punch',
-    desc: 'ばねでとび出して、1人に大きなダメージ。',
+    desc: 'ばねで飛び出して、1人に大きなダメージ。',
   },
   m6t_sb_jump: {
     name: 'ばねジャンプ', kind: 'monster', mp: 4, target: 'enemies',
@@ -35,7 +35,7 @@ export const TOKEI_ABILITIES = {
   m6t_sb_scare: {
     name: 'おどかし', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'status', status: 'confuse', chance: 0.2, turns: [1, 2] }, cast: '{a}のふたが、ばあっ！とあいた！\nみんな、びっくりして、目が回る…！', anim: 'a6t_scare',
-    desc: 'とつぜんとび出して、敵みんなを混乱させることがある。',
+    desc: 'とつぜん飛び出して、敵みんなを混乱させることがある。',
   },
 
   // ── キラー ──
@@ -58,7 +58,7 @@ export const TOKEI_ABILITIES = {
   },
   m6t_cr_chime: {
     name: 'かねのねいろ', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', base: [120, 140], thr: 99 }, cast: '{a}の小さなかねたちが、カラン、コロンと鳴りひびいた！\n音のなみが、みんなをおそう！', anim: 'a6t_chime',
+    effect: { type: 'magic', base: [120, 140], thr: 99 }, cast: '{a}の小さなかねたちが、カラン、コロンと鳴り響いた！\n音のなみが、みんなをおそう！', anim: 'a6t_chime',
     desc: 'かねの音のなみで、敵みんなにダメージ。',
   },
   m6t_cr_spin: {

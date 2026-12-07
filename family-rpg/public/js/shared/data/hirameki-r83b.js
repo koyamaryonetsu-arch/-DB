@@ -27,7 +27,7 @@ export const HIRA_R83B_ABILITIES = {
   hi_js_zenryoku: sk('jigoku_sensei', {
     name: '全力の先生パンチ', kana: 'ぜんりょくのせんせいぱんち', mp: 26, target: 'enemy',
     effect: { type: 'phys', mult: 3.6, critBonus: 0.1, vsRace: GHOST, oni: true },
-    desc: '生徒みんなの思いをのせて、おにの手で思いきり打つ。敵1体に大ダメージ。会心も出やすい。ゆうれい・アンデッド・悪魔には、とても強い。', cast: '{a}「みんなの思い、とどけ！」', anim: 'r83b_renda',
+    desc: '生徒みんなの思いをのせて、おにの手で思い切り打つ。敵1体に大ダメージ。会心も出やすい。ゆうれい・アンデッド・悪魔には、とても強い。', cast: '{a}「みんなの思い、とどけ！」', anim: 'r83b_renda',
   }),
 };
 

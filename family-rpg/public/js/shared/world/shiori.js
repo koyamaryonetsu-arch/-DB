@@ -112,7 +112,7 @@ export const CHAPTERS = [
       // 第102回 A班: 第2幕（星座の門の むこうで きりが 晴れて、題の 画面を 見た あと）
       { n: 2, start: 'c11b_start', title: '月の都と、名前のランプ', seen: 'c11b_start', clear: 'c11_act2' },
       // 第103回 A班: 第3幕（名前の 塔の 前で アルゴルが 下りて 来て、題の 画面を 見た あと）
-      { n: 3, start: 'c11c_start', title: 'はかりの回ろうと、ふたつの光', seen: 'c11c_start', clear: 'c11_act3' },
+      { n: 3, start: 'c11c_start', title: 'はかりの回廊と、ふたつの光', seen: 'c11c_start', clear: 'c11_act3' },
       // 第104回 A班: 第4幕（大とびらの 中・光の はかりの 広間で 女王に 会って、題の 画面を 見た あと）。第3部の さいごの 幕（クリアで「第3部」の クリア）
       { n: 4, start: 'c11d_start', title: 'かがやきの女王と、八つめの音', seen: 'c11d_start', clear: 'c11_act4', partClear: true },
     ],
@@ -188,7 +188,7 @@ function boardTrack(c) {
   const done = items.filter((x) => x.state === 'done').length;
   return {
     id: 'board', name: 'お仕事いらい', now: done, total: items.length, unit: 'こ', where: `${BOARD_WHERE()}のお仕事いらい板`,
-    note: 'はり紙を読むと、だれに会えば始まるかわかる。', items: items.sort(byState),
+    note: '張り紙を読むと、だれに会えば始まるかわかる。', items: items.sort(byState),
   };
 }
 
@@ -196,7 +196,7 @@ function sideTrack(c) {
   const items = questRows(c, false);
   if (!items.length) return null;
   const done = items.filter((x) => x.state === 'done').length;
-  return { id: 'side', name: 'より道（たのまれごと）', now: done, total: items.length, unit: 'こ', where: '', note: '町や村で、困っている人の話を聞こう。', items: items.sort(byState) };
+  return { id: 'side', name: '寄り道（たのまれごと）', now: done, total: items.length, unit: 'こ', where: '', note: '町や村で、困っている人の話を聞こう。', items: items.sort(byState) };
 }
 
 // サファラ闘技場（物語で 開いた ランクだけ。王者の 名前は 出さない）
@@ -207,7 +207,7 @@ function arenaTrack(c) {
   const items = ranks.map((R) => {
     const done = rankCleared(c, R.rank);
     const ok = rankOpen(R.rank, f, c).ok;
-    return { name: rankLabel(R.rank), where: `おすすめLv${R.lv}`, state: done ? 'done' : ok ? 'open' : 'wait', right: done ? '勝ちぬいた' : ok ? 'ちょうせんできる' : 'まだ' };
+    return { name: rankLabel(R.rank), where: `おすすめLv${R.lv}`, state: done ? 'done' : ok ? 'open' : 'wait', right: done ? '勝ち抜いた' : ok ? 'ちょうせんできる' : 'まだ' };
   });
   return {
     id: 'arena', name: 'サファラ闘技場', now: items.filter((x) => x.state === 'done').length, total: items.length, unit: 'ランク',
@@ -223,7 +223,7 @@ function monArenaTrack(c) {
   const items = ranks.map((R) => {
     const done = monRankCleared(c, R.rank);
     const ok = monRankOpen(R.rank, f, c).ok;
-    return { name: `ランク${R.rank}「${R.title}」`, where: `魔物のおすすめLv${R.lv}`, state: done ? 'done' : ok ? 'open' : 'wait', right: done ? '勝ちぬいた' : ok ? 'ちょうせんできる' : 'まだ' };
+    return { name: `ランク${R.rank}「${R.title}」`, where: `魔物のおすすめLv${R.lv}`, state: done ? 'done' : ok ? 'open' : 'wait', right: done ? '勝ち抜いた' : ok ? 'ちょうせんできる' : 'まだ' };
   });
   if (!items.length) return null;
   return {
@@ -320,7 +320,7 @@ function limitTrack(c) {
   }).sort(byState);
   return {
     id: 'limit', name: '限界とっぱ', now: list.reduce((s, id) => s + lbOf(id), 0), total: list.length * LB_MAX, unit: '★',
-    where: `${npcWhere('town_smith') || 'ルミナの町'}のかじ屋・れん金がま`, note: '上限まできたえた装備を、さらに★3まで強くできる。', items,
+    where: `${npcWhere('town_smith') || 'ルミナの町'}の鍛冶屋・錬金がま`, note: '上限まできたえた装備を、さらに★3まで強くできる。', items,
   };
 }
 
@@ -459,7 +459,7 @@ function sideRecs(c, tracks) {
   if (T.medal && T.medal.now >= T.medal.total && nextMedalReward(c)) push('medal', 'メダル王から、ごほうびがもらえます', T.medal.where);
   // 4. 職業の 試練（今の 職業）
   const st = c?.job && JOBS[c.job] ? trialState(c, c.job) : null;
-  if (st?.ready) push('trials', `${jobLabel(c.job, c)}の${st.active.name}で、師しょうのまぼろしと戦えます`, T.trials?.where || '');
+  if (st?.ready) push('trials', `${jobLabel(c.job, c)}の${st.active.name}で、師匠のまぼろしと戦えます`, T.trials?.where || '');
   else if (st?.canTake) push('trials', `${jobLabel(c.job, c)}の${st.next.name}を受けられます`, T.trials?.where || '');
   // 4.5 第88回 G3班: まぼろしの回廊で ちょうせん できる ライバル
   const rv = T.rival ? rivalRec(c) : null;

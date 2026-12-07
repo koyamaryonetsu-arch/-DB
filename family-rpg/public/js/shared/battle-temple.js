@@ -204,7 +204,7 @@ export function templeEffect(b, c, a, eff, ev, targets) {
       c.reflect = { kind: eff.kind || 'glow' };
       ev.fx = { type: 'reflect', actor: c.id, kind: c.reflect.kind };
       ev.warn = true;
-      ev.lines.push('（今、呪文をとなえると、はね返されそうだ…！）');
+      ev.lines.push('（今、呪文をとなえると、跳ね返されそうだ…！）');
       endTurn(b, c, ev);
       ev.upd.push(c);
       return true;
@@ -327,7 +327,7 @@ export function reflectSpell(b, c, a, cmd, ev, powMult, targets) {
   const keep = targets.filter((t) => !back.some((x) => x.t === t));
   if (keep.length) b.applyAbility(c, a, cmd, ev, powMult, keep);
   const { t: t0, why } = back[0];
-  ev.lines.push(why === 'copy' ? '鏡写し！呪文ははね返された！' : `${t0.name}の${why === 'scale' ? 'うろこ' : '体'}が光り、呪文をはね返した！`);
+  ev.lines.push(why === 'copy' ? '鏡写し！呪文は跳ね返された！' : `${t0.name}の${why === 'scale' ? 'うろこ' : '体'}が光り、呪文を跳ね返した！`);
   ev.reflected = back.map((x) => x.t.id);
   const hit = new Set([...(ev.fx?.targets || []), ...back.map((x) => x.t.id), c.id]);
   bounce(b, c, a, ev, powMult);

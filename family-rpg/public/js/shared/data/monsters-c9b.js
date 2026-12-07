@@ -51,7 +51,7 @@ export const MONSTERS_C9B = {
     race: 'plant', size: 'm', hit: 'claw', region: 6,
     resist: { fire: 1.35, ice: 0.9, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.3, sleep: 0, confuse: 0.4 }, drops: { common: ['moon_drop', 18], rare: ['c7i_snow_hat', 80] },
     actions: [{ w: 3, id: 'm9u_kn_bonk' }, { w: 2, id: 'm9u_kn_spore', cond: 'notRecent:m9u_kn_spore' }, { w: 1, id: 'm9u_kn_glow', cond: 'hpBelow:0.6' }, { w: 1, id: 'attack' }],
-    desc: '大地の下で、ぼうっと光るキノコ。暗い道の、目じるしになる。炎がよく効く。',
+    desc: '大地の下で、ぼうっと光るキノコ。暗い道の、目印になる。炎がよく効く。',
   },
   // どうくつコウモリ: 大地の下の 空を とぶ 大きな コウモリ（つららコウモリの 色ちがい）
   c9b_bat: {
@@ -69,7 +69,7 @@ export const MONSTERS_C9B = {
     race: 'beast', size: 'l', hit: 'bite', region: 6, darkOnly: true, c9b: { hide: 0.35 },
     resist: { light: 1.4, dark: 0.5, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, poison: 0.3, sleep: 0.4, confuse: 0.4 }, drops: { common: ['elf_drink', 30], rare: ['c7i_snow_mail', 80] },
     actions: [{ w: 3, id: 'm9u_mz_wrap' }, { w: 2, id: 'm9u_mz_dust', cond: 'notRecent:m9u_mz_dust' }, { w: 1, id: 'm9u_mz_dig', cond: 'notRecent:m9u_mz_dig' }, { w: 1, id: 'attack' }],
-    desc: '暗いところにだけいる、とても長いミミズ。暗やみにまぎれて、見えにくい。光がよく効く。',
+    desc: '暗いところにだけいる、とても長いミミズ。暗闇にまぎれて、見えにくい。光がよく効く。',
   },
 
   // ── 大王の やしき（Lv99。大王の 手下。にくめない）──
@@ -78,14 +78,14 @@ export const MONSTERS_C9B = {
     race: 'beast', size: 'm', hit: 'claw', region: 6,
     resist: { fire: 1.0, ice: 1.0, wind: 1.25, bolt: 1.0, light: 1.2, dark: 0.9, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['toku_herb', 10], rare: ['c7i_snow_spear', 80] },
     actions: [{ w: 3, id: 'm9u_ms_poke' }, { w: 2, id: 'm9u_ms_line', cond: 'notRecent:m9u_ms_line' }, { w: 1, id: 'm9u_ms_ehhen', cond: 'notRecent:m9u_ms_ehhen' }, { w: 1, id: 'attack' }],
-    desc: '大王さまの手下の、もぐらの兵隊。やりを持って、いばって歩く。本当は、こわがり。',
+    desc: '大王様の手下の、もぐらの兵隊。やりを持って、いばって歩く。本当は、こわがり。',
   },
   c9b_mole_pot: {
     name: 'もぐら兵（なべ）', lv: 99, hp: 3200, mp: 160, str: 380, def: 420, agi: 200, mag: 260, exp: 6200, gold: 2050,
     race: 'beast', size: 'm', hit: 'claw', region: 6,
     resist: { fire: 0.8, ice: 1.0, wind: 1.25, bolt: 1.0, light: 1.2, dark: 0.9, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_helm', 80] },
     actions: [{ w: 3, id: 'm9u_mp_ladle' }, { w: 2, id: 'm9u_mp_soup', cond: 'notRecent:m9u_mp_soup' }, { w: 1, id: 'm9u_mp_lid', cond: 'notRecent:m9u_mp_lid' }, { w: 1, id: 'attack' }],
-    desc: 'なべをかぶった、もぐらの兵隊。大王さまのごちそうを作る係。おたまでたたいてくる。',
+    desc: 'なべをかぶった、もぐらの兵隊。大王様のごちそうを作る係。おたまでたたいてくる。',
   },
 
   // ── 幕の ボス: デデドン大王（ごちそうの 間。Lv100）──
@@ -122,7 +122,7 @@ export const MONSTERS_C9B = {
       monK: { hp: -0.05, atk: -0.02 },
     },
     actions: [{ w: 3, id: 'm9k_mallet' }, { w: 2, id: 'm9k_belly' }, { w: 1, id: 'm9k_ehhen', cond: 'notRecent:m9k_ehhen' }, { w: 1, id: 'm9k_spin', cond: 'notRecent:m9k_spin' }],
-    desc: '大地の下の、大きなもぐらの王さま。赤いマントに、小さなかんむり。明かりとごちそうを、ひとりじめしている。',
+    desc: '大地の下の、大きなもぐらの王様。赤いマントに、小さなかんむり。明かりとごちそうを、ひとりじめしている。',
   },
 };
 

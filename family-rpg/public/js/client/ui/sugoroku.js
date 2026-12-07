@@ -593,7 +593,7 @@ function boardScreen(game, info) {
       const s = summary;
       extra.innerHTML = '';
       const L = [];
-      const why = { goal: 'ゴール！', rolls: 'さいころがなくなった', lose: '力つきた', quit: 'とちゅうでやめた' }[s.reason] || '';
+      const why = { goal: 'ゴール！', rolls: 'さいころがなくなった', lose: '力尽きた', quit: 'とちゅうでやめた' }[s.reason] || '';
       L.push(el('div', { class: 'gold sg-sumhead', text: `けっか: ${why}` }));
       L.push(el('div', { text: `ゴールド +${fmt(s.gold)}G${s.coins ? `／コイン +${fmt(s.coins)}枚` : ''}` }));
       for (const [id, n] of s.got || []) L.push(el('div', { class: s.prizes?.includes(id) ? 'gold' : '', text: `${ITEMS[id]?.name || id}${n > 1 ? ` ×${n}` : ''}` }));

@@ -47,7 +47,7 @@ export const STILL = 'm10y_still';
 export const REWARD_LIT = 4;
 export const AUTO_EVERY = 3;
 // 石の 名前（左から）
-export const STONE_NAMES = ['左', 'まん中', '右'];
+export const STONE_NAMES = ['左', '真ん中', '右'];
 export const STONES = 3;
 
 const prim = (a) => (a?.effect?.type === 'multi' ? a.effect.parts?.[0] || {} : a?.effect || {});
@@ -169,8 +169,8 @@ function setupColonel(b, m, lines) {
   });
   lines.push(
     `${m.name}「ようこそ、空のいせきへ。むらさきの光の玉は、わが一族が、いただく。」`,
-    `${m.name}「この雷の石ばんの力、とくと見たまえ。」`,
-    cf.move ? '（足もとには、3つのうき石…！光った石には、雷が落ちるらしい。「うつる」で、ほかの石へにげよう！）' : '（足もとには、3つのうき石…！光った石には、雷が落ちるらしい。「防御」でそなえよう！）',
+    `${m.name}「この雷の石板の力、とくと見たまえ。」`,
+    cf.move ? '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「うつる」で、ほかの石へにげよう！）' : '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「防御」でそなえよう！）',
   );
 }
 function setupAlgol(b, m, lines) {
@@ -308,7 +308,7 @@ function lightUp(b, c, ev, cf) {
   }
   for (const i of picked) S[i].lit = true;
   const names = picked.sort((x, y) => x - y).map(stoneName).join('と');
-  ev.lines.push(`${c.name}の石ばんが、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, cf.move ? `（次に、${names}へ、雷が落ちる！「うつる」で、光っていない石へにげよう！）` : `（次に、${names}へ、雷が落ちる！そこにいる人は「防御」でそなえよう！）`);
+  ev.lines.push(`${c.name}の石板が、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, cf.move ? `（次に、${names}へ、雷が落ちる！「うつる」で、光っていない石へにげよう！）` : `（次に、${names}へ、雷が落ちる！そこにいる人は「防御」でそなえよう！）`);
   // 石を くずす 前ぶれ（光って いない 石。くずれて いる 石が ない 時）
   if (st.crackAim === null && c.c10k.warns % cf.crack.every === 0 && !S.some((s) => s.broken > 0)) {
     const cand = S.map((s, i) => (s.lit ? -1 : i)).filter((i) => i >= 0);
@@ -487,7 +487,7 @@ function nearStone(b, i) {
 }
 function why(b, c, ev) {
   const k = c.c10k;
-  ev.lines.push(`${c.name}は、石ばんを、ぶんぶんふっている…（休んでいる！）`);
+  ev.lines.push(`${c.name}は、石板を、ぶんぶんふっている…（休んでいる！）`);
   if (k) k.weakEnd = true;
   ev.c10kWhy = { id: c.id };
   ev.upd.push(c);
@@ -622,7 +622,7 @@ function bossDown(b, c, ev) {
     st.crackAim = null;
     if (ev) {
       post(ev).push(
-        `${c.name}の石ばんが、ぷすん…と、光らなくなった。`,
+        `${c.name}の石板が、ぷすん…と、光らなくなった。`,
         `${c.name}「…ば、ばかな。この私が、こんな子どもたちに…。」`,
         `${c.name}は、ぼうしをおさえて、しょんぼりと、すわりこんだ。`,
       );

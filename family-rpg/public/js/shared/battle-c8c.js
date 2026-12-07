@@ -89,7 +89,7 @@ export function setupC8c(b) {
     if (conf.kind === 'kamek') {
       e.c8km = { left: kamekConf(e).grow.every, aim: null, broom: false, summonCd: 0, tiny: 0, grows: 0, fizzles: 0, summons: 0 };
       for (const k of b.enemies) if (KAMEK_KIDS.includes(k.species)) kidUp(e, k);
-      lines.push(`${e.name}「ヒッヒッヒ…大魔王さまのじゃまは、させませんぞ！」`, '（マジカメックが、子分に魔法をかけようとしたら、先にその子分をたおそう…！）');
+      lines.push(`${e.name}「ヒッヒッヒ…大魔王様のじゃまは、させませんぞ！」`, '（マジカメックが、子分に魔法をかけようとしたら、先にその子分をたおそう…！）');
     }
     if (conf.kind === 'bowser') {
       e.c8bw = { form: 1, left: bowserConf(e).pound.every, flicker: false, fallen: false, everGiga: false, regrow: 0, axe: null, atk0: e.atk, gigas: 0, falls: 0, pounds: 0, fires: 0 };
@@ -151,7 +151,7 @@ function kamekTurn(b, c, ev, stuck) {
   if (k.left > 1) k.left--;
   if (k.aim && k.left === 1) {
     const t = b.get(k.aim);
-    ev.lines.push(`${t.name}の足もとの魔法じんが、強く光り出した…！`, `（次にマジカメックが動くと、${t.name}が大きくなってしまう…！）`);
+    ev.lines.push(`${t.name}の足元の魔法陣が、強く光り出した…！`, `（次にマジカメックが動くと、${t.name}が大きくなってしまう…！）`);
   }
   if (!k.aim && k.left <= kc.grow.aimAt) {
     const pool = kidsAlive(b).filter((e) => !e.c8giga);
@@ -159,7 +159,7 @@ function kamekTurn(b, c, ev, stuck) {
       const t = pool[b.rng.int(0, pool.length - 1)];
       k.aim = t.id;
       t.c8aimed = true;
-      ev.lines.push(`${c.name}がつえをふると、${t.name}の足もとに、魔法じんがうかび上がった…！`, `（もうすぐ、${t.name}が大きくされてしまう…！先にたおせ！）`);
+      ev.lines.push(`${c.name}がつえをふると、${t.name}の足元に、魔法陣が浮かび上がった…！`, `（もうすぐ、${t.name}が大きくされてしまう…！先にたおせ！）`);
       ev.c8cAim = { id: c.id, who: t.id };
       ev.upd.push(t);
     } else k.left = kc.grow.aimAt + 1;
@@ -206,7 +206,7 @@ function bowserTurn(b, c, ev, stuck) {
     if (!stuck) c.telegraph = GIGAFIRE;
   } else {
     w.left--;
-    if (w.left === 1) ev.lines.push(`${c.name}の口の中が、まっ赤にかがやき始めた…！`, '（次にギガクッパードが動くと、ギガほのお…！身を守るか、橋のオノを、ぶきでたたけ！）');
+    if (w.left === 1) ev.lines.push(`${c.name}の口の中が、真っ赤にかがやき始めた…！`, '（次にギガクッパードが動くと、ギガほのお…！身を守るか、橋のオノを、ぶきでたたけ！）');
     ev.c8cFireLeft = { id: c.id, left: w.left, every: bc.giga.every };
   }
   ev.upd.push(c);
@@ -248,7 +248,7 @@ function grow(b, c, ev) {
   t.actions = [{ ...GIGA_KID_ACTION }, ...t.actions];
   if (k) k.grows++;
   ev.fx = { type: 'ability', anim: 'c8k_grow', actor: c.id, targets: [t.id], side: 'enemy' };
-  ev.lines.push('魔法じんが、ピカーッと光った！', `${t.name.slice(2)}が、むくむくむく…と、大きくなった！`);
+  ev.lines.push('魔法陣が、ピカーッと光った！', `${t.name.slice(2)}が、むくむくむく…と、大きくなった！`);
   post(ev).push(`（${t.name}のHPと攻撃力が、とても上がった…！）`);
   ev.c8cGrow = { id: c.id, who: t.id };
   ev.warn = true;
@@ -267,7 +267,7 @@ function fizzle(b, c, ev) {
   }
   for (const e of b.enemies) e.c8aimed = false;
   ev.fx = { type: 'ability', anim: 'c8k_fizzle', actor: c.id, targets: [c.id], side: 'enemy' };
-  ev.lines.push('しかし、魔法をかける子分が、もういない！', '魔法がはね返って、マジカメックが、ちっちゃくなった！');
+  ev.lines.push('しかし、魔法をかける子分が、もういない！', '魔法が跳ね返って、マジカメックが、ちっちゃくなった！');
   post(ev).push(`（ちびカメックは、ダメージが${tc.k}倍！今のうちに攻撃だ！）`);
   ev.c8cFizzle = { id: c.id, k: tc.k };
   ev.upd.push(c);
@@ -309,8 +309,8 @@ function broom(b, c, ev) {
   k.left = Math.min(k.left, growEvery(c));
   c.actions = [{ w: 3, id: BROOM_HIT, cond: `notRecent:${BROOM_HIT}` }, ...c.actions];
   ev.fx = { type: 'ability', anim: 'c8k_broom', actor: c.id, targets: [c.id], side: 'enemy' };
-  ev.lines.push(`${c.name}は、ほうきにのって、空へまい上がった！`);
-  post(ev).push('（でっかくなあれの魔法が、速くなった…！魔法じんに気をつけろ！）');
+  ev.lines.push(`${c.name}は、ほうきにのって、空へ舞い上がった！`);
+  post(ev).push('（でっかくなあれの魔法が、速くなった…！魔法陣に気をつけろ！）');
   ev.c8cBroom = { id: c.id };
   ev.warn = true;
   ev.upd.push(c);
@@ -440,7 +440,7 @@ export function c8cDamage(b, c, t, dmg, info, ev) {
     dmg = Math.round(dmg * (km ? kamekConf(km).grow.soft : 1.5));
     if (!ev.c8cSoft) {
       ev.c8cSoft = true;
-      post(ev).push(`（魔法じんの上の${t.name}は、ぐにゃぐにゃして、ダメージが大きい！）`);
+      post(ev).push(`（魔法陣の上の${t.name}は、ぐにゃぐにゃして、ダメージが大きい！）`);
     }
     return dmg;
   }
@@ -492,7 +492,7 @@ export function c8cKill(b, t, ev) {
   if (t?.c8kid && t.c8aimed) {
     t.c8aimed = false;
     if (ev) {
-      post(ev).push('魔法じんが、すうっと消えた！（でっかくなあれの魔法は、から回りするはずだ！）');
+      post(ev).push('魔法陣が、すうっと消えた！（でっかくなあれの魔法は、空回りするはずだ！）');
       ev.c8cAimGone = { id: t.id };
     }
   }

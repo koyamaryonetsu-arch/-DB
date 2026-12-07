@@ -90,7 +90,7 @@ export const COLOR_STAT_RATE = 0.5;
 export const MIX_ITEMS = {
   color_stone: {
     name: '色の石', type: 'mat', price: 0, sell: 300,
-    desc: 'にじ色にかわる、ふしぎな石。配合の時に使うと、色ちがいの子が生まれることがある。使うとなくなる。',
+    desc: 'にじ色にかわる、ふしぎな石。配合の時に使うと、色違いの子が生まれることがある。使うとなくなる。',
   },
 };
 export const MIX_ITEM_KANA = { color_stone: 'いろのいし' };

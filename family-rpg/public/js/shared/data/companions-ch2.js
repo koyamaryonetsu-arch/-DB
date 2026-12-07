@@ -58,12 +58,12 @@ export const FRIENDS_CH2 = {
     rate: 1 / 18, names: ['サンゴー', 'コーラル', 'ゴロン', 'ももいろ'],
     growth: { hp: 1.4, mp: 0.4, str: 1.25, def: 1.45, agi: 0.5, mag: 0.4, heal: 0.6 },
     learn: [[1, 'm_coral_punch'], [5, 'm_harden'], [10, 'kabau'], [15, 'm_stomp']],
-    note: 'サンゴの体をもつゴーレム。力もちで、とてもかたい。',
+    note: 'サンゴの体をもつゴーレム。力持ちで、とてもかたい。',
   },
   storm_soldier: {
     rate: 1 / 24, names: ['アラシヘイ', 'かぜまる', 'ゲイルン', 'ソルジャー'],
     growth: { hp: 1.1, mp: 0.5, str: 1.2, def: 1.15, agi: 1.0, mag: 0.5, heal: 0.5 },
     learn: [[1, 'm_wind_slash'], [5, 'm_harden'], [10, 'kabau'], [16, 'kaiha']],
-    note: '嵐の将軍の兵士だった。心を入れかえて仲間になった。',
+    note: '嵐の将軍の兵士だった。心を入れ替えて仲間になった。',
   },
 };

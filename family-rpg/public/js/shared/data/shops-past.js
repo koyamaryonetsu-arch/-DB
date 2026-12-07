@@ -7,7 +7,7 @@ export const SHOPS_PAST = {
   past_weapon: {
     name: '里の武器屋',
     kind: 'weapon',
-    keeper: '里のかじ屋',
+    keeper: '里の鍛冶屋',
     hello: 'おや、見ない顔だね。\n星の鉄を、たき火で打った武器だよ。\nどれにする？',
     items: PAST_SHOP_WEAPONS,
   },

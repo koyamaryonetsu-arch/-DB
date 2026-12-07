@@ -307,7 +307,7 @@ function medalSummary(game, info) {
   if (next) box.append(el('div', { class: 'detail', text: `次のごほうび: ${next.at}枚で「${itemsText(next.items)}」（${rewardLeft(game, given, next).text}）` }));
   else if (info.rewards?.some((x) => !x.got)) box.append(el('div', { class: 'detail', text: '旅が進むと、もらえるごほうびがふえる。' }));
   else box.append(el('div', { class: 'detail good', text: 'ごほうびは全部もらった！' }));
-  box.append(el('div', { class: 'detail', text: '小さなメダルは、つぼ・たる・本だな・井戸などを調べると見つかることがある。光っている地面や、宝箱に入っていることもある。' }));
+  box.append(el('div', { class: 'detail', text: '小さなメダルは、つぼ・たる・本棚・井戸などを調べると見つかることがある。光っている地面や、宝箱に入っていることもある。' }));
   return box;
 }
 

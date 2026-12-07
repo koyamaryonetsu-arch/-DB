@@ -108,7 +108,7 @@ export function phantomEffect(b, c, a, eff, ev, targets = []) {
 function wallOn(b, c, ev) {
   const conf = confOf(c)?.wall || {};
   c.windWall = { left: conf.acts ?? 2 };
-  ev.lines.push('（物理の攻撃は、風のかべにはね返されそうだ…！呪文なら、とどくはず…！）');
+  ev.lines.push('（物理の攻撃は、風のかべに跳ね返されそうだ…！呪文なら、とどくはず…！）');
   ev.fx = { type: 'psWall', anim: 'ps_wall', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.psWall = c.id;
   ev.warn = true;
@@ -194,7 +194,7 @@ export function phantomDamage(b, c, t, dmg, info, ev) {
       ev.lines.push('風のかべに、はばまれた！');
       const who = b.get(c.id) || c;
       if (who.alive) {
-        ev.lines.push(`風のかべが、${who.name}をはね返した！`);
+        ev.lines.push(`風のかべが、${who.name}を跳ね返した！`);
         b.damage(t, who, Math.max(1, Math.round(who.maxHp * (conf.back ?? 0.12))), ev, { element: 'wind' });
       }
     }

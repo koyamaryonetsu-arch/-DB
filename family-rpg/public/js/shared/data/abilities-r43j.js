@@ -60,7 +60,7 @@ export const R43J_ABILITIES = {
   mu_koura: {
     name: 'こうらなげ', kana: 'こうらなげ', kind: 'skill', job: 'mustache', mp: 7, target: 'enemies',
     effect: { type: 'phys', mult: 0.95 },
-    desc: '緑のこうらをけり出す。こうらは地面をすべって、敵全体にぶつかる。', cast: '{a}は、こうらを思いきりけった！', anim: 'r43j_shell',
+    desc: '緑のこうらをけり出す。こうらは地面をすべって、敵全体にぶつかる。', cast: '{a}は、こうらを思い切りけった！', anim: 'r43j_shell',
   },
   mu_pow: {
     name: 'POWブロック', kana: 'ぱうぶろっく', kind: 'skill', job: 'mustache', mp: 8, target: 'enemies',
@@ -91,10 +91,10 @@ export const R43J_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'phys', mult: 2.8 },
-        { type: 'atbSet', sub: 45, chance: 0.35, msg: '{t}は、目を回して気ぜつした！', failMsg: '{t}は、ふみとどまった！' },
+        { type: 'atbSet', sub: 45, chance: 0.35, msg: '{t}は、目を回して気絶した！', failMsg: '{t}は、ふみとどまった！' },
       ],
     },
-    desc: '空中でくるりと回って、おしりから落ちる。敵1体に大きなダメージ。気ぜつして止まることもある。', cast: '{a}は、空中でくるりと回った…ドスン！', anim: 'r43j_hipdrop',
+    desc: '空中でくるりと回って、おしりから落ちる。敵1体に大きなダメージ。気絶して止まることもある。', cast: '{a}は、空中でくるりと回った…ドスン！', anim: 'r43j_hipdrop',
   },
   mr_star: {
     name: 'スター', kana: 'すたー', kind: 'skill', job: 'mario', mp: 14, target: 'self', role: 'sup',

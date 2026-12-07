@@ -228,7 +228,7 @@ function angryCheck(b, ev) {
     const mad = both && x.hp - p.hp > x.maxHp * mc.apart;
     if (mad && !x.c9m.angry) {
       st.angers++;
-      ev.lines.push(`${x.name}「仲間はずれは、いやだ！」`, `${x.name}は、ぷんぷんおこっている！（HPを、同じくらいにけずろう！）`);
+      ev.lines.push(`${x.name}「仲間外れは、いやだ！」`, `${x.name}は、ぷんぷんおこっている！（HPを、同じくらいにけずろう！）`);
       ev.c9mAngry = { id: x.id };
       ev.warn = true;
       ev.upd.push(x);
@@ -338,7 +338,7 @@ function beam(b, c, ev) {
   ev.fx = { type: 'ability', anim: 'c9m_beam', actor: c.id, targets: [t.id], side: 'enemy' };
   if (t.defending) {
     st.blocked++;
-    ev.lines.push(`${t.name}は、身を守って、おかしビームをはね返した！`, `${c.name}「ちぇ〜っ。」`);
+    ev.lines.push(`${t.name}は、身を守って、おかしビームを跳ね返した！`, `${c.name}「ちぇ〜っ。」`);
     ev.c9mBeam = { id: c.id, to: t.id, blocked: true };
     ev.upd.push(t);
     return;

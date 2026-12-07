@@ -131,7 +131,7 @@ function swing(b, c, ev, stuck) {
   if (s !== before) {
     if (s === 0) ev.lines.push('ふりこが、左へゆれた！', '（みんなの動きがはやく、ペンデュラの動きがおそくなった！）');
     else if (s === 1) ev.lines.push('ふりこが、右へゆれた…！', '（ペンデュラの動きがはやく、みんなの動きがおそくなった…！）');
-    else ev.lines.push('ふりこが、まん中に来た…！');
+    else ev.lines.push('ふりこが、真ん中に来た…！');
   }
   ev.pdSwing = { id: c.id, pos: p.pos, side: s };
   if (!c.telegraph && !stuck) {
@@ -140,7 +140,7 @@ function swing(b, c, ev, stuck) {
       if (t) {
         p.target = t.id;
         c.telegraph = STOP_CHARGE;
-        (ev.postLines = ev.postLines || []).push(`（ペンデュラが、${t.name}をじっと見ている…！）`, `（時止めの前ぶれだ…！${t.name}は、身を守れば止まらない！）`);
+        (ev.postLines = ev.postLines || []).push(`（ペンデュラが、${t.name}をじっと見ている…！）`, `（時止めの前触れだ…！${t.name}は、身を守れば止まらない！）`);
         ev.pdAim = { id: c.id, target: t.id, name: t.name };
       }
     } else if (p.pos === p.reach) {

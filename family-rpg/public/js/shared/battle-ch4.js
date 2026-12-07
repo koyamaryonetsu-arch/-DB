@@ -99,7 +99,7 @@ function laugh(b, c, ev) {
   };
   ev.postLines = ev.postLines || [];
   if (!ev.laughAt) {
-    ev.postLines.push(`どこからか、${MONSTERS[b.mirage.species].laughBy || 'わらい声'}がひびく…「フハハハ…！」`);
+    ev.postLines.push(`どこからか、${MONSTERS[b.mirage.species].laughBy || '笑い声'}がひびく…「フハハハ…！」`);
     ev.laughAt = {};
   }
   if (ev.laughAt[who.id] === undefined) {
@@ -121,7 +121,7 @@ function mirageHeal(b, real, conf, ev) {
   const name = MONSTERS[b.mirage.species].name;
   const text = ev.mirageHeal > 0 ? `${name}のキズが、${ev.mirageHeal}回復した…！` : `${name}は、キズひとつない…。`;
   if (ev.healAt === undefined) {
-    ev.postLines.push(`どこからか、${conf.laughBy || 'わらい声'}がひびく…「ふふふ…」`);
+    ev.postLines.push(`どこからか、${conf.laughBy || '笑い声'}がひびく…「ふふふ…」`);
     ev.healAt = ev.postLines.length;
     ev.postLines.push(text);
   } else ev.postLines[ev.healAt] = text;
@@ -200,7 +200,7 @@ export function mirageRemake(b, c, ev) {
     x.letter = LETTERS[i];
     x.name = x.baseName + x.letter;
   });
-  ev.lines.push(`${MONSTERS[M.species].name}は、まぼろしを作り出した！`, `${group.length}人の${MONSTERS[M.species].name}が、すばやく入れかわった…！`);
+  ev.lines.push(`${MONSTERS[M.species].name}は、まぼろしを作り出した！`, `${group.length}人の${MONSTERS[M.species].name}が、すばやく入れ替わった…！`);
   ev.fx = { type: 'ability', anim: 'mirage', actor: c.id, targets: group.map((x) => x.id), side: c.side, mirage: true };
   ev.warn = true;
   for (const x of group) ev.upd.push(x);

@@ -10,8 +10,8 @@ export const LEGEND_R66D_ORDER = ['gekka', 'nobu_dora', 'kappa_king', 'truth_gat
 export const LEGEND_R66D_JOBS = {
   // かいとうキッド → 月下のき術師（かいとうキッドと ほかの 超級職 1つ）。トランプの 技と、すがたを 消して かわす 技
   gekka: {
-    id: 'gekka', name: '月下のき術師', kana: 'げっかのきじゅつし', short: '月下', tier: 3, req: ['kaito_kid'], reqSuper: 1, family: 'tech', color: '#2a3a8a',
-    desc: '満月の夜にだけあらわれる、なぞのき術師。かいとうキッドと、ほかの超級職を1つきわめた者だけがなれる。光るトランプで敵をまどわせ、ぱっとすがたを消して攻撃をかわす。',
+    id: 'gekka', name: '月下の奇術師', kana: 'げっかのきじゅつし', short: '月下', tier: 3, req: ['kaito_kid'], reqSuper: 1, family: 'tech', color: '#2a3a8a',
+    desc: '満月の夜にだけあらわれる、なぞの奇術師。かいとうキッドと、ほかの超級職を1つきわめた者だけがなれる。光るトランプで敵をまどわせ、ぱっとすがたを消して攻撃をかわす。',
     mods: { hp: 1.65, mp: 1.35, str: 1.65, def: 1.4, agi: 1.9, mag: 1.0, heal: 1.0 },
     weapons: ['dagger', 'staff', 'fan', 'boomerang', 'none'], shield: false, armor: ['cloth', 'robe'], helm: true,
     perLv: { agi: 1.5, str: 1, def: 0.5 },
@@ -40,7 +40,7 @@ export const LEGEND_R66D_JOBS = {
   // この 系統なので、パーティーに いると れん金がまの 歩数が 半分（data/alchemy.js の POT_FAST_JOBS）
   truth_gate: {
     id: 'truth_gate', name: '真理のとびらをひらく者', kana: 'しんりのとびらをひらくもの', short: '真理', tier: 3, req: ['fullmetal'], reqSuper: 1, family: 'phys', color: '#c89a2a',
-    desc: 'れん成のひみつをすべて知り、真理のとびらをひらいた者。はがねのれん金術師と、ほかの超級職を1つきわめた者だけがなれる。手を合わせるだけで、地形も武器も一しゅんで作りかえる。パーティーにいると、れん金がまの歩数が半分。',
+    desc: '錬成のひみつをすべて知り、真理のとびらをひらいた者。鋼の錬金術師と、ほかの超級職を1つきわめた者だけがなれる。手を合わせるだけで、地形も武器も一瞬で作り替える。パーティーにいると、錬金がまの歩数が半分。',
     mods: { hp: 1.85, mp: 1.4, str: 1.75, def: 1.75, agi: 1.45, mag: 1.0, heal: 0.9 },
     weapons: ['spear', 'claw', 'sword', 'axe', 'none'], shield: false, armor: ['cloth', 'gi', 'robe', 'heavy'], helm: false,
     perLv: { str: 1, def: 1.5 },
@@ -65,9 +65,9 @@ export const LEGEND_R66D_JOBS = {
 
 // 神殿の うわさ（jobs.js の JOB_HINTS に まぜる。もとの 超級職を きわめた 人に、名前を ださずに 聞こえる）
 export const LEGEND_R66D_HINTS = {
-  gekka: 'かいとうキッドと、ほかの超級職を1つきわめた者は、満月の夜にだけあらわれる、なぞのき術師になれるらしい…',
+  gekka: 'かいとうキッドと、ほかの超級職を1つきわめた者は、満月の夜にだけあらわれる、なぞの奇術師になれるらしい…',
   nobu_dora: 'ドラえもんと、ほかの超級職を1つきわめた者は、なつかしい声のころのドラえもんになれるらしい…',
   kappa_king: 'はなかっぱ（筋肉ニンニク）と、ほかの超級職を1つきわめた者は、すべてのカッパの上に立てるらしい…',
-  truth_gate: 'はがねのれん金術師と、ほかの超級職を1つきわめた者は、れん成のひみつのとびらをひらけるらしい…',
+  truth_gate: '鋼の錬金術師と、ほかの超級職を1つきわめた者は、錬成のひみつのとびらをひらけるらしい…',
   rosetta: 'ピーチと、ほかの超級職を1つきわめた女の人は、ほうき星の天文台の女王になれるらしい…',
 };

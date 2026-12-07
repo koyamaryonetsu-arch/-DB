@@ -101,9 +101,9 @@ export function trialName(id, n, who = null) {
 }
 // 師しょう（試練の 相手の 名前。戦いでは「師しょうのまぼろし」）
 export function masterName(id, who = null) {
-  return `${jobLabel(id, who)}の師しょう`;
+  return `${jobLabel(id, who)}の師匠`;
 }
-export const PHANTOM_NAME = '師しょうのまぼろし';
+export const PHANTOM_NAME = '師匠のまぼろし';
 
 // 職業ごとの みじかい ことば（師しょうの 教え。番人が 伝え、まぼろしが 戦いの はじめに 言う）。男の子の 名前の 職業は TRIAL_WORDS_MASC
 export const TRIAL_WORDS = {
@@ -128,7 +128,7 @@ export const TRIAL_WORDS = {
   keikyu_driver: '120キロでも、心はいつも安全運転だ。',
   star_chef: '料理は、食べる人の笑顔で完成する。',
   tatakiage: 'ゼロから作った者は、何度でも立ち上がれる。',
-  m1_champion: '笑いは、ねばり強い練習から生まれるんや！',
+  m1_champion: '笑いは、粘り強い練習から生まれるんや！',
   daikenja: '知れば知るほど、知らないことがふえる。それが賢者の道だ。',
   datenshi: '落ちた天使にしか見えない空も、あるのだよ。',
   ss2: 'いなずまの力は、いかりではなく、守る心から来る。',
@@ -139,7 +139,7 @@ export const TRIAL_WORDS = {
   black_org: '黒いコートの下に、本当の力をかくしておけ。',
   doraemon: 'ひみつ道具より大事なのは、やさしい心だよ。',
   kinniku_kappa: '筋肉は、毎日の積み重ねでできている！',
-  konoha: '木の葉の忍びは、仲間を決して見すてない。',
+  konoha: '木の葉の忍びは、仲間を決して見捨てない。',
   himura: '人を守るための剣。その重さを知れ。',
   kaito_kid: '月夜のショーは、いつも一番美しくなければ。',
   harry: '魔法は、勇気といっしょに使うものだ。',
@@ -163,8 +163,8 @@ export const TRIAL_WORDS = {
   snow_queen: 'こわがらないで。その力は、だれかを守るためにあるの。',
   fifth_spirit: '風も火も水も大地も、つながってこそ1つの世界になるのです。',
   // 第41回 A
-  keikyu_president: 'お客さまの安全と笑顔を運ぶのが、社長のいちばんの仕事だ。',
-  hall_of_fame: '記録よりも、みんなの記おくにのこる選手になれ。',
+  keikyu_president: 'お客様の安全と笑顔を運ぶのが、社長のいちばんの仕事だ。',
+  hall_of_fame: '記録よりも、みんなの記憶にのこる選手になれ。',
   // 第43回（女の子のピーチ。男の子のマリオは TRIAL_WORDS_MASC）
   mario: 'おひめさまだって、ときには自分で走り出すものよ。',
   // 第51回 W
@@ -178,10 +178,10 @@ export const TRIAL_WORDS = {
   // 第51回 C1（幻の職業）
   pirate_king: '自由とは、仲間といっしょに、どこまでも行けることだ！',
   super_hero: '雷も気も、守りたい者がいるから強くなれる。',
-  sun_hokage: '日の呼吸も忍術も、受けついだ人たちの思いでできている。',
+  sun_hokage: '日の呼吸も忍術も、受け継いだ人たちの思いでできている。',
   facility_ai: 'いちばんの最適化は、みんなの笑顔を守ることです。',
   // 第51回 C2（幻の職業）
-  detective_king: '真実は、目ではなく心で見ぬくものだ。',
+  detective_king: '真実は、目ではなく心で見抜くものだ。',
   galaxy_queen: '星の光は、遠くの仲間にもとどくのよ。',
   grand_magus: '2つの呪文を、1つの心でとなえるのだ。',
   sword_saint: '会心の一撃は、心がすんだときに生まれる。',
@@ -189,15 +189,15 @@ export const TRIAL_WORDS = {
   new_kawaii: 'かわいいは、だれかを笑顔にしたときに一番かがやくのよ。',
   smap: '1人1人ちがう花だから、5つそろうと強いんだ。',
   oogosho: '笑いは、相手をよく見ることから始まるんや。',
-  five_star_chef: '料理は、食べる人の笑顔を思いうかべて作るものだ。',
+  five_star_chef: '料理は、食べる人の笑顔を思い浮かべて作るものだ。',
   // 第66回 A（伝説の職業）
   guard_god: '守るとは、だれよりも前に立ち、だれよりも長く立っていることだ。',
   kenshin: '光だけでも、闇だけでもない。2つを知る者が、本当の剣士だ。',
-  poke_master: '魔物は道具じゃない。いっしょに旅をする、大切な友だちだ。',
+  poke_master: '魔物は道具じゃない。いっしょに旅をする、大切な友達だ。',
   sennen_mage: '魔法は、楽しいと思う心で強くなる。千年たっても、同じだよ。',
   // 第66回 D班（伝説の職業。ロゼッタの 男の子は TRIAL_WORDS_MASC）
   gekka: '本当のマジックは、見る人を笑顔にするものだ。',
-  nobu_dora: 'ひみつ道具は、友だちのために使うんだよ。',
+  nobu_dora: 'ひみつ道具は、友達のために使うんだよ。',
   kappa_king: '大王の力は、川のみんなを守るためにあるのじゃ。',
   truth_gate: '真理とは、すべては一つで、一つはすべてということだ。',
   rosetta: '星は遠くても、いつもあなたを見守っているわ。',
@@ -207,10 +207,10 @@ export const TRIAL_WORDS = {
   top_streamer: '見てくれる人の数より、ひとりひとりの笑顔を大事にしなさい。',
   triple_face: 'どの顔の自分も、本当の自分だ。守りたいものは1つ。',
   hikeshi_god: '火を消す者は、だれよりも熱い心をもて。',
-  world_streamer: '画面のむこうには、世界中の友だちがいる。それをわすれるな。',
+  world_streamer: '画面のむこうには、世界中の友達がいる。それをわすれるな。',
   // 第66回 E2
   esports_king: '勝っても負けても「ありがとう」と言える者が、本当の王者だ。',
-  gold_cardman: 'ポイントも力も、毎日のつみ重ねで金色にかがやく。',
+  gold_cardman: 'ポイントも力も、毎日の積み重ねで金色にかがやく。',
   psychicer: '心の声が聞こえても、選ぶのはやさしい言葉だ。',
   game_god: 'ゲームは、みんなで楽しむためにある。セーブもわすれずにな。',
   black_cardman: 'たくさん持つ者ほど、みんなのために使うのだ。',
@@ -250,7 +250,7 @@ Object.assign(TRIAL_WORDS, {
 });
 // 第84回 A班（超級職・伝説。jobs-r84a.js）
 Object.assign(TRIAL_WORDS, {
-  yusuke: 'れい丸は数がかぎられる。うつ時を見きわめよ。',
+  yusuke: '霊丸は数がかぎられる。うつ時を見極めよ。',
   makai_prince: '本当の強さは、仲間のために立ち上がる心だ。',
 });
 // 第85回 B班（超級職・伝説。jobs-r85b.js）

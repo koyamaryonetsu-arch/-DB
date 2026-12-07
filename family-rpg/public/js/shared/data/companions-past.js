@@ -60,14 +60,14 @@ export const FRIENDS_PAST = {
     growth: { hp: 1.1, mp: 0.5, str: 1.25, def: 1.25, agi: 0.8, mag: 0.55, heal: 0.55 },
     learn: [[1, 'm_tackle'], [4, 'm6_gb_horn'], [9, 'm6_gb_wind'], [14, 'baikiruto'], [20, 'm6_gb_spin']],
     gear: { weapons: [], armor: ['cloth', 'heavy'], shield: false, head: false },
-    note: '背中に歯車のあるカブトムシ。仲間になると、ぜんまいをまくのを手つだってほしがる。',
+    note: '背中に歯車のあるカブトムシ。仲間になると、ぜんまいをまくのを手伝ってほしがる。',
   },
   ruin_sentinel: {
     rate: 1 / 22, names: ['イシモリ', 'バンペイ', 'ゴロタ', 'まもるん'],
     growth: { hp: 1.2, mp: 0.55, str: 1.2, def: 1.35, agi: 0.5, mag: 0.75, heal: 0.55 },
     learn: [[1, 'm_swing'], [4, 'm6_rsn_spear'], [9, 'm6_rsn_guard'], [14, 'sukara'], [20, 'm6_rsn_beam']],
     gear: { weapons: ['spear'], armor: ['heavy'], shield: true, head: 'helm' },
-    note: '時の神殿を守っていた石の番兵。仲間になっても、まじめに見はりをしている。めったに仲間にならない。',
+    note: '時の神殿を守っていた石の番兵。仲間になっても、まじめに見張りをしている。めったに仲間にならない。',
   },
   pendulum_bat: {
     rate: 1 / 16, names: ['フリコ', 'ゆらゆら', 'チクバット', 'こうもん'],

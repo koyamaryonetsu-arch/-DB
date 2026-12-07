@@ -37,13 +37,13 @@ export const C10B_ABILITIES = {
   // ── しずくウオ ──
   m10b_fs_bite: {
     name: 'しずくがみ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.36 }, cast: '{a}が、しずくからとび出して、{t}にかみついた！', anim: 'c10b_bite',
-    desc: 'とび出してかみつき、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.36 }, cast: '{a}が、しずくから飛び出して、{t}にかみついた！', anim: 'c10b_bite',
+    desc: '飛び出してかみつき、1人に大きなダメージ。',
   },
   m10b_fs_jet: {
     name: 'みずでっぽう', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'water' }, cast: '{a}が、口から水を、ぴゅぴゅーっとふき出した！', anim: 'c10b_jet',
-    desc: '水をふき出して、敵みんなに水のダメージ。',
+    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'water' }, cast: '{a}が、口から水を、ぴゅぴゅーっと吹き出した！', anim: 'c10b_jet',
+    desc: '水を吹き出して、敵みんなに水のダメージ。',
   },
   m10b_fs_bubble: {
     name: 'あわのまく', kind: 'monster', mp: 3, target: 'self',
@@ -57,14 +57,14 @@ export const C10B_ABILITIES = {
     desc: '砂のうでで、1人に大きなダメージ。',
   },
   m10b_sd_storm: {
-    name: 'ちいさな砂あらし', kind: 'monster', mp: 4, target: 'enemies',
+    name: 'ちいさな砂嵐', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'magic', base: [100, 114], thr: 99, element: 'wind' }, cast: '{a}が、くるくる回って、砂をまき上げた！', anim: 'c10b_dust',
     desc: '砂をまき上げて、敵みんなに風のダメージ。',
   },
   m10b_sd_sink: {
     name: 'ずぶずぶ', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.9 }, { type: 'debuff', stat: 'agi', mult: 0.7 }] }, cast: '{a}が、{t}の足もとを、砂にかえた！', anim: 'c10b_sink',
-    desc: '足もとを砂にして、1人にダメージ。素早さを下げる。',
+    effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.9 }, { type: 'debuff', stat: 'agi', mult: 0.7 }] }, cast: '{a}が、{t}の足元を、砂にかえた！', anim: 'c10b_sink',
+    desc: '足元を砂にして、1人にダメージ。素早さを下げる。',
   },
   // ── つららフクロウ ──
   m10b_ow_claw: {
@@ -74,8 +74,8 @@ export const C10B_ABILITIES = {
   },
   m10b_ow_blow: {
     name: 'こなゆきのはばたき', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [112, 126], thr: 99, element: 'ice' }, cast: '{a}が、大きくはばたいて、こな雪をまき上げた！', anim: 'c10b_snow',
-    desc: 'こな雪をまき上げて、敵みんなに氷のダメージ。',
+    effect: { type: 'magic', base: [112, 126], thr: 99, element: 'ice' }, cast: '{a}が、大きくはばたいて、粉雪をまき上げた！', anim: 'c10b_snow',
+    desc: '粉雪をまき上げて、敵みんなに氷のダメージ。',
   },
   m10b_ow_glare: {
     name: 'みはりのめ', kind: 'monster', mp: 3, target: 'enemies',
@@ -132,9 +132,9 @@ export const C10B_ABILITIES = {
     desc: 'しっぽで、1人に大きなダメージ。',
   },
   m10x_storm: {
-    name: '砂あらし', kind: 'monster', target: 'enemies',
-    effect: { type: 'c10xStorm' }, cast: '{a}「かわいた砂は、よいものだ。」広間に、砂あらしがふきあれた！', anim: 'c10x_storm',
-    desc: '水がない間、毎回ふく砂あらし。敵みんなにダメージ。',
+    name: '砂嵐', kind: 'monster', target: 'enemies',
+    effect: { type: 'c10xStorm' }, cast: '{a}「かわいた砂は、よいものだ。」広間に、砂嵐がふきあれた！', anim: 'c10x_storm',
+    desc: '水がない間、毎回ふく砂嵐。敵みんなにダメージ。',
   },
   m10x_dry: {
     name: '大かんそう', kind: 'monster', target: 'enemies',
@@ -165,8 +165,8 @@ export const C10B_ABILITIES = {
   },
   m10o_shuffle: {
     name: 'シャッフル', kind: 'monster', target: 'self',
-    effect: { type: 'c10oShuffle' }, cast: '白い羽が、ぶわっとまい上がった！', anim: 'c10o_shuffle',
-    desc: '白い羽にかくれて、場所が入れかわる。',
+    effect: { type: 'c10oShuffle' }, cast: '白い羽が、ぶわっと舞い上がった！', anim: 'c10o_shuffle',
+    desc: '白い羽にかくれて、場所が入れ替わる。',
   },
   m10o_steal: {
     name: 'ぬすむ', kind: 'monster', target: 'self',

@@ -13,9 +13,9 @@ const sk = (job, o) => ({ kind: 'skill', job, hirameki: true, ...o });
 export const HIRA_R82A_ABILITIES = {
   // 半ようの少年: 両手の つめで 十の 字に 引っかく
   hi_hyb_juuji: sk('hanyo_boy', {
-    name: '大づめの十文字', kana: 'おおづめのじゅうもんじ', mp: 6, target: 'enemy', weapon: 'fist',
+    name: '大詰めの十文字', kana: 'おおづめのじゅうもんじ', mp: 6, target: 'enemy', weapon: 'fist',
     effect: { type: 'phys', mult: 1.05, hits: 2, critBonus: 0.1 },
-    desc: '両手のつめで、十の字に引っかく。敵1体に2回ダメージ。会心も出やすい。つめか素手の時に使える。', cast: '{a}の、大づめの十文字！', anim: 'punch',
+    desc: '両手のつめで、十の字に引っかく。敵1体に2回ダメージ。会心も出やすい。つめか素手の時に使える。', cast: '{a}の、大詰めの十文字！', anim: 'punch',
   }),
   // 鉄さいがの使い手: つむじ風を まとった 一太刀
   hi_tsg_tsumuji: sk('tessaiga_user', {
@@ -25,9 +25,9 @@ export const HIRA_R82A_ABILITIES = {
   }),
   // 犬夜しゃ: 風のきずに ダイヤの やりを のせる
   hi_iny_kongoukaze: sk('inuyasha', {
-    name: '金ごう風のきず', kana: 'こんごうかぜのきず', mp: 22, target: 'enemies', weapon: 'sword',
+    name: '金剛風のきず', kana: 'こんごうかぜのきず', mp: 22, target: 'enemies', weapon: 'sword',
     effect: { type: 'phys', mult: 1.5, element: 'wind', ignoreDef: 0.2 },
-    desc: '風のきずに、ダイヤモンドのかけらをのせて切る。敵全体に風の大ダメージ。守りの固い敵にも少し効く。剣の時に使える。', cast: '{a}「風のきずに、金ごうそうはをのせる！」', anim: 'quake',
+    desc: '風のきずに、ダイヤモンドのかけらをのせて切る。敵全体に風の大ダメージ。守りの固い敵にも少し効く。剣の時に使える。', cast: '{a}「風のきずに、金剛そうはをのせる！」', anim: 'quake',
   }),
   // ばくりゅうはの大よう: 大ようの 力で 風のきずを 大きく
   hi_bry_taifuu: sk('bakuryuha', {

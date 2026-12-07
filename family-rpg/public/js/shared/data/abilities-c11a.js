@@ -42,9 +42,9 @@ export const C11A_ABILITIES = {
   },
   // ── ながれぼしトビウオ ──
   m11a_tb_jump: {
-    name: 'ながれ星ジャンプ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、船のへりからとび上がって、{t}にとびかかった！', anim: 'c11a_jump',
-    desc: 'とび上がって、1人に大きなダメージ。',
+    name: '流れ星ジャンプ', kind: 'monster', mp: 2, target: 'enemy',
+    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、船のへりから飛び上がって、{t}にとびかかった！', anim: 'c11a_jump',
+    desc: '飛び上がって、1人に大きなダメージ。',
   },
   m11a_tb_splash: {
     name: 'しぶきの星', kind: 'monster', mp: 3, target: 'enemy',
@@ -147,7 +147,7 @@ export const C11A_ABILITIES = {
   m11p_throw: {
     name: '時計なげ', kind: 'monster', target: 'enemy',
     effect: { type: 'c11aThrow' }, cast: '{a}「そ、そんなもの、いらん！」', anim: 'c11p_throw',
-    desc: '目ざまし時計を、だれかに投げつける。',
+    desc: '目覚まし時計を、だれかに投げつける。',
   },
   m11p_anchor: {
     name: 'いかりなげ', kind: 'monster', target: 'enemy',
@@ -164,7 +164,7 @@ export const C11A_ABILITIES = {
   //   cmdOnly … 特技の 一覧には 出さない（コマンドの いちばん 上の「時計を投げる」から。client/battle.js）
   [TOKEI_NAGE]: {
     name: '時計を投げる', kind: 'skill', mp: 0, target: 'self', noAuto: true, cmdOnly: true,
-    effect: { type: 'c11aPass' }, cast: '{a}は、目ざまし時計を投げた！', anim: 'c11a_pass',
-    desc: '持っている目ざまし時計を、船長に投げ返す。',
+    effect: { type: 'c11aPass' }, cast: '{a}は、目覚まし時計を投げた！', anim: 'c11a_pass',
+    desc: '持っている目覚まし時計を、船長に投げ返す。',
   },
 };

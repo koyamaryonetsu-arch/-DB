@@ -70,7 +70,7 @@ export const MONSTERS_C11C = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.35, ice: 1.0, wind: 1.1, bolt: 1.0, light: 0.9, dark: 0.9, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['moonherb', 10], rare: ['c7i_snow_mail', 80] },
     actions: [{ w: 3, id: 'm11c_tm_spear' }, { w: 2, id: 'm11c_tm_moon', cond: 'notRecent:m11c_tm_moon' }, { w: 1, id: 'attack' }],
-    desc: 'はかりの回ろうを見まわる、月のマークのトランプのへいたい。紙なので、炎がよく効く。',
+    desc: 'はかりの回廊を見回る、月のマークのトランプのへいたい。紙なので、炎がよく効く。',
   },
   // ほしのトランプへい: 星の マーク（色ちがい）
   c11c_tstar: {
@@ -104,7 +104,7 @@ export const MONSTERS_C11C = {
     race: 'material', size: 's', flying: true, hit: 'magic', region: 6,
     resist: { fire: 0.5, ice: 1.35, wind: 1.0, bolt: 1.0, light: 0.6, dark: 1.2, poison: 0, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_powder', 12], rare: ['c7i_snow_gi', 80] },
     actions: [{ w: 3, id: 'm11c_lp_beam' }, { w: 2, id: 'm11c_lp_fence', cond: 'notRecent:m11c_lp_fence' }, { w: 1, id: 'attack' }],
-    desc: '回ろうのかべにともる、青白いランプ。光のさくを、ぱっと作る。氷がよく効く。',
+    desc: '回廊のかべにともる、青白いランプ。光のさくを、ぱっと作る。氷がよく効く。',
   },
 
   // ── はかりの 回ろう 3階（Lv123〜124）──
@@ -114,7 +114,7 @@ export const MONSTERS_C11C = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.1, ice: 1.3, wind: 1.0, bolt: 1.0, light: 0.6, dark: 1.1, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['silver_shard', 12], rare: ['c7i_snow_robe', 80] },
     actions: [{ w: 3, id: 'm11c_tu_spear' }, { w: 1, id: 'm11c_tu_sun', cond: 'notRecent:m11c_tu_sun' }, { w: 2, id: 'attack' }],
-    desc: '太陽のマークのトランプのへいたい。お日さまの光で、仲間の傷をなおす。氷がよく効く。',
+    desc: '太陽のマークのトランプのへいたい。お日様の光で、仲間の傷をなおす。氷がよく効く。',
   },
   // さくのひかりガ: こはくガの 色ちがい（光の さくの 色）
   c11c_moth: {

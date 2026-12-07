@@ -74,7 +74,7 @@ export const CRACK = 'm8s_crack';
 export const SHELL = 'm8s_shell';
 export const PROMISE_MAX = 100;
 // 心の 名前・持ち主
-export const HEART_NAME = { greed: 'よくばりの心', anger: 'いかりの心', hoard: 'ひとりじめの心', scorn: '見くだす心' };
+export const HEART_NAME = { greed: 'よくばりの心', anger: 'いかりの心', hoard: 'ひとりじめの心', scorn: '見下す心' };
 export const HEART_OWNER = { greed: 'ジャハール', anger: 'ハデロス', hoard: 'クッパード', scorn: 'フリーゾン' };
 // かけつけの 人（name … 戦いに 出て いる ゲストと くらべる 名前）
 export const HELPERS = {
@@ -86,7 +86,7 @@ export const HELPERS = {
   sara: { name: 'サラ', say: '「みんな、もうちょっとだよ！」', kind: 'heal', k: 0.16 },
   luca: { name: 'ルカ', say: '「とりゃーっ！ホシフル村の、とびげり！」', kind: 'hit', k: 0.016 },
   baba: { name: 'ばあちゃん', say: '「ほれ、まじないじゃ。元気をお出し。」', kind: 'mp', k: 0.15 },
-  astel: { name: '星の竜アステル', say: '「千年の約束、わたしも見とどけよう。」', kind: 'hit', k: 0.026 },
+  astel: { name: '星の竜アステル', say: '「千年の約束、わたしも見届けよう。」', kind: 'hit', k: 0.026 },
 };
 const FOES = new Set(['enemy', 'group', 'enemies']);
 const prim = (a) => (a?.effect?.type === 'multi' ? a.effect.parts?.[0] || {} : a?.effect || {});
@@ -174,9 +174,9 @@ export function setupC8r(b) {
 function setupGate(b, e, conf, lines) {
   const gc = gateConf(e);
   e.c8g = { form: gc.form, acts: 0, open: 0, chain: 0, hitters: [], left: gc.orb?.every || 0, orb: false, rion: false, atk0: e.atk, spd0: e.speed || 1, breaks: 0, orbs: 0, stops: 0, defl: 0, leave: null };
-  if (gc.form === 1) lines.push(`${e.name}「おやおや。ずいぶん小さなお客さまですね。」`, `${e.name}「少しだけ、遊んであげましょう。」`);
+  if (gc.form === 1) lines.push(`${e.name}「おやおや。ずいぶん小さなお客様ですね。」`, `${e.name}「少しだけ、遊んであげましょう。」`);
   else if (gc.form === 2) lines.push(`${e.name}「また会いましたね。今度は、少しだけ本気を出しましょう。」`, '（ばらばらの攻撃は、受け流されてしまう…！ちがう仲間がつづけて攻撃して、かまえをくずそう！）');
-  else lines.push(`${e.name}「ここまで来るとは、ほめてあげましょう。」`, `${e.name}「でも、ここで、おしまいです。」`, '（ちがう仲間がつづけて攻撃するか、合体技で、見くだしのかまえをくずそう…！）');
+  else lines.push(`${e.name}「ここまで来るとは、ほめてあげましょう。」`, `${e.name}「でも、ここで、おしまいです。」`, '（ちがう仲間がつづけて攻撃するか、合体技で、見下しのかまえをくずそう…！）');
   if (conf.help) setupHelp(b, e, conf.help);
 }
 
@@ -288,7 +288,7 @@ function setupGuard(b, wind, lines) {
   for (const p of b.enemies.filter((e) => e.species === C8_PUFF).slice(puffs)) Object.assign(p, { fled: true, alive: false });
   b.c8guard = { torch: torch.id, wind: wind.id, due: 0, respawn: few ? wc.respawn + 1 : wc.respawn, puffs, win: wc.winActs, few };
   if (few) torch.maxHp = torch.hp = Math.round(torch.maxHp * 1.4);
-  lines.push('やみの風が、ふきあれている…！', `（やみの風が${wc.winActs}回ふくまで、ともしびを守りぬこう！小おにはたおしても、また来る…！）`);
+  lines.push('やみの風が、ふきあれている…！', `（やみの風が${wc.winActs}回ふくまで、ともしびを守り抜こう！小おにはたおしても、また来る…！）`);
 }
 function windTurn(b, c, ev, stuck) {
   const w = c.c8w;
@@ -371,7 +371,7 @@ function puff(b, c, ev) {
   ev.c8tPuff = { id: c.id, to: to.id };
 }
 function dawn(b, c, ev) {
-  ev.lines.push('東の空が、明るくなってきた…！', '夜明けの光で、やみの風が、すうっと消えていく…！', 'ともしびを、守りぬいた！');
+  ev.lines.push('東の空が、明るくなってきた…！', '夜明けの光で、やみの風が、すうっと消えていく…！', 'ともしびを、守り抜いた！');
   ev.fx = { type: 'ability', anim: 'c8t_dawn', actor: c.id, targets: [c.id], side: 'enemy' };
   for (const e of b.enemies) if (e.alive && e !== c) b.kill(e, null, ev);
   b.kill(c, null, ev);
@@ -406,7 +406,7 @@ function setupDuel(b, sh, lines) {
     sh.atk = Math.round(sh.atk * k.atk);
   }
   b.c8duel = { rion: rion.id, courage: 0, need: dc.courage, power: dc.power, ready: false, cheers: 0, strikes: 0, lastCheer: -1 };
-  lines.push(`${sh.name}「おまえなんか、ひとりでは何もできない。」`, 'リオン「…それでも、ぼくは、にげない！」', '（リオンと影の、一騎うち…！みんなは「おうえん」で、リオンをささえよう！）');
+  lines.push(`${sh.name}「おまえなんか、ひとりでは何もできない。」`, 'リオン「…それでも、ぼくは、にげない！」', '（リオンと影の、一騎打ち…！みんなは「おうえん」で、リオンをささえよう！）');
 }
 // ゲストの リオンが いない ときは ここで 作る（第78回の きまりの 形: 家族の 人の 力の 平均の 0.94 くらい）
 function addRion(b) {
@@ -797,7 +797,7 @@ function gateTurn(b, c, ev, stuck) {
   if (g.open > 0) {
     g.open--;
     if (g.open === 0) {
-      ev.lines.push(`${c.name}は、ふっとわらって、また、見くだしのかまえにもどった…！`);
+      ev.lines.push(`${c.name}は、ふっとわらって、また、見下しのかまえにもどった…！`);
       ev.c8gStance = { id: c.id, up: true };
     }
   }
@@ -922,7 +922,7 @@ export function c8rEffect(b, c, a, eff, ev) {
     case 'c8sPromise': promise(b, c, ev); return true;
     case 'c8sShell': {
       ev.fx = { type: 'ability', anim: 'c8s_shell', actor: c.id, targets: [c.id], side: 'enemy' };
-      ev.lines.push('クッパードのこうらが、ソリトゥスの攻撃を、ゴイーンとはね返した！');
+      ev.lines.push('クッパードのこうらが、ソリトゥスの攻撃を、ゴイーンと跳ね返した！');
       ev.c8sShell = { id: c.id };
       return true;
     }
@@ -1016,7 +1016,7 @@ export function c8rDamage(b, c, t, dmg, info, ev) {
     if (c.c8cheer) {
       if (!ev.c8dSwap) {
         ev.c8dSwap = true;
-        post(ev).push('これは、一騎うちだ…！手は出せない。でも、声なら、とどく！');
+        post(ev).push('これは、一騎打ちだ…！手は出せない。でも、声なら、とどく！');
         cheer(b, c, 'pow', ev);
       }
       return 0;
@@ -1033,7 +1033,7 @@ export function c8rDamage(b, c, t, dmg, info, ev) {
   }
   // 守りぬく: やみの風は たおせない
   if (t.c8w) {
-    once(ev, 'c8tWindMsg', ['（やみの風は、たおせない…！ともしびを守りぬこう！）']);
+    once(ev, 'c8tWindMsg', ['（やみの風は、たおせない…！ともしびを守り抜こう！）']);
     return 0;
   }
   if (t.c8g) return gateDamage(b, c, t, dmg, info, ev);
@@ -1066,7 +1066,7 @@ function gateDamage(b, c, t, dmg, info, ev) {
         if (g.orb) g.orbBroken = true;
         // くずした 1回目は、まだ 少し 受け流される（合体技は 半分・つながる攻撃は そのまま）。この あとの 攻撃が 大きい
         dmg = Math.round(dmg * (ev.dual ? 0.5 : 1));
-        once(ev, 'c8gBreakMsg', [ev.dual ? '合体技が、見くだしのかまえを、うちくだいた！' : `つながる攻撃${chain}！見くだしのかまえが、くずれた！`, `${t.name}「な…！？」（今なら、ダメージが大きい！）`]);
+        once(ev, 'c8gBreakMsg', [ev.dual ? '合体技が、見下しのかまえを、うちくだいた！' : `つながる攻撃${chain}！見下しのかまえが、くずれた！`, `${t.name}「な…！？」（今なら、ダメージが大きい！）`]);
         ev.c8gBreak = { id: t.id, by: c.id, dual: !!ev.dual, chain };
         ev.upd.push(t);
       } else {
