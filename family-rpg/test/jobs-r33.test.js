@@ -83,7 +83,7 @@ const ORDERS = [JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER];
 const TREE = [
   ['magician', '手品師', 0],
   ['kaito', 'かいとう', 1, ['magician', 'spy']],
-  ['kaito_kid', 'かいとうキッド', 2, ['kaito']],
+  ['kaito_kid', '怪盗キッド', 2, ['kaito']],
   ['wizard_student', '魔法学校の生徒', 1, ['schoolkid', 'mage']],
   ['harry', 'ハリーポッター', 2, ['wizard_student']],
   ['homeroom_3b', '3年B組の担任', 3, ['highschooler', 'civil_local']],
