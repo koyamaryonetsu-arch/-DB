@@ -63,7 +63,7 @@ export const MASTER_R114 = {
   kh_shuriken: { type: 'mp', ref: 0.9978, scene: 'recoil', recoil: 'hurt', desc: '風の力をまとった螺旋丸を、手裏剣のように投げる。敵全体に風のダメージ。とても強いが、使ったあと腕が痛む（HPは1より下がらない）。' },
   himura_sig: { type: 'spd', ref: 0.9699, scene: 'pierce', desc: '9つの方向から、同時に打ち込む飛天御剣流の大技。敵1体を9回切る。防ぎようがない。' },
   kaito_kid_sig: { type: 'spd', ref: 1.0797, scene: 'weak', desc: 'トランプを、目にもとまらぬ速さで撃ちまくる。トランプの嵐が、敵にランダムで8回当たる。目くらましなどで弱った敵に強い。' },
-  harry_sig: { type: 'holy', ref: 0.7296, scene: 'race', races: ['undead', 'demon'], desc: '「エクスペクト・パトローナム！」銀色の光が、駆け抜ける。敵全体に光の大ダメージ。仲間全員のHPも少し回復する。アンデッドや悪魔を祓う。' },
+  harry_sig: { type: 'holy', ref: 0.7296, scene: 'race', races: ['undead', 'demon'], desc: '「エクスペクト・パトローナム！」銀色の光が、駆け抜ける。敵全体に光の大ダメージ。仲間全員のHPも少し回復する。アンデッドや悪魔を追い払う。' },
   fullmetal_sig: { type: 'magsword', ref: 0.8744, scene: 'race', races: ['ground'], desc: '両手を合わせて、大地から何本もの大きな槍を突き出す。敵全体に2回当たる。守りの固い敵にも効く。地面にいる物質や植物の敵に、とても強い。' },
   sailor_moon_sig: { type: 'holy', ref: 0.854, scene: 'finish', desc: '月のプリンセスの力を解き放つ、月の光の必殺技。敵全体に光の大ダメージ。HPが減った敵を、月の光で浄化する。', masc: '月を背に、ステッキから白い光の波を放つ、月夜の必殺技。敵全体に光の大ダメージ。HPが減った敵に、よく効く。' },
   snow_queen_sig: { type: 'mag', scene: 'weak', desc: '山の上に大きな氷の城を築き上げ、城から大吹雪を巻き起こす。敵全体に氷の大ダメージ。凍りついて動けなくなる敵もいる。動けない敵や弱った敵に、とても強い。' },
@@ -79,8 +79,8 @@ export const MASTER_R114 = {
   yaiba_sig: { type: 'gauge', typeWord: '玉の力で強くなる。', word: 'weakpt', desc: '雷・火・水・氷の玉を、次々にはめかえて、敵1体を4回切る。弱点の玉で切ると、もっと大きなダメージ。' },
   nube_sig: { type: 'holyfist', ref: 1.0526, scene: 'race', races: ['spirit', 'undead', 'demon'], desc: '鬼の手で、悪い力を丸ごとつかんで、天へ送り返す。敵1体に大ダメージ。幽霊・アンデッド・悪魔には、もっと大きい。' },
   ranma_sig: { type: 'foe', word: 'dispel', desc: '渦を巻くように構えて、次の自分の番まで待つ。敵の攻撃を受けると、大きな竜巻で敵全体にやり返す。敵が強くなっているほど、水の姿なら、もっと強い。' },
-  yusuke_sig: { type: 'gauge', typeWord: 'れい丸の力で強くなる。', word: 'charge', desc: 'れい丸を2発使う。2発分の力を、ひとつにまとめた大きな光の玉。敵1体にとても大きなダメージ。守りが固い敵にも強い。' },
-  lina_sig: { type: 'mag', scene: 'race', races: ['dragon'], desc: '先に「となえる」と使える、いちばん強い呪文。赤い大爆発で、敵全体に特大のダメージ。撃つと、唱えた力は消える。ドラゴンも、またいで通る。' },
+  yusuke_sig: { type: 'gauge', typeWord: '霊丸の力で強くなる。', word: 'charge', desc: '霊丸を2発使う。2発分の力を、ひとつにまとめた大きな光の玉。敵1体にとても大きなダメージ。守りが固い敵にも強い。' },
+  lina_sig: { type: 'mag', scene: 'race', races: ['dragon'], desc: '先に「となえる」と使える、一番強い呪文。赤い大爆発で、敵全体に特大のダメージ。撃つと、唱えた力は消える。ドラゴンも、またいで通る。' },
 };
 
 const round3 = (x) => Math.round(x * 1000) / 1000;
