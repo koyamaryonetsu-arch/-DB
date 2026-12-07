@@ -15,6 +15,8 @@ import {
 import { boardHirameki } from './family-board.js';
 // 第51回 F: 幻の職業の 記録（馬車に もどる 自分の キャラの ぶん）
 import { addFeats } from './phantom.js';
+// 第114回 A1班: お気に入りの 系れつの 入れかえ
+import { favLearned } from '../favorites.js';
 
 const fail = (reason, extra = {}) => ({ ok: false, reason, ...extra });
 const isFam = (k) => String(k || '').startsWith('fam:');
@@ -533,6 +535,8 @@ function writeBack(world, ctx, a) {
     ch.skillUse = { ...a.use };
     if (a.hiraNew?.length) {
       ch.hirameki = [...new Set([...(Array.isArray(ch.hirameki) ? ch.hirameki : []), ...a.hiraNew])];
+      // 第114回 A1班: ひらめいた 上の 技で お気に入りの 下の 技を 入れかえ（favorites.js）
+      favLearned(ch, a.hiraNew);
       boardHirameki(world, ch, a.hiraNew);
     }
   }

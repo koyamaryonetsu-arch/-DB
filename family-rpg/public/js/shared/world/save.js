@@ -30,6 +30,8 @@ import { wkSet, wkJoin } from '../skill-identity.js';
 import { repairMonArena } from '../data/monarena.js';
 // 第88回 G3班: まぼろしの回廊の 勝った 記録（data/rivals-r88.js）
 import { repairRivals } from '../data/rivals-r88.js';
+// 第114回 A1班: お気に入りの 職業ごとの セット
+import { favRepair } from '../favorites.js';
 
 export const SAVE_VERSION = 4;
 
@@ -179,6 +181,9 @@ export function repairChar(c, id) {
     // 第38回 B: 職業レベルの 上限と 職業の試練の 項目（tr・tq・tn。古い セーブには ない。版は 上げない。data/job-trials.js）
     // （職業レベルが 1〜20 だった とても 古い しくみ〈jobSys が 2 で ない〉は、あとの migrateJobs が 1〜10 に なおす ので さわらない）
     if (c.jobSys === 2) for (const [jid, info] of Object.entries(c.jobs)) if (known(JOBS, jid) && info && typeof info === 'object') repairTrialInfo(jid, info);
+    // 第114回 A1班: お気に入りは 職業ごとの セット（16こ まで）。前の セーブの お気に入りは 今の 職業の セット
+    //   （16こを こえて いたら 前から 16こ。新しい 項目〈favSets〉は 転職した 時に できる ので 版は 上げない。shared/favorites.js）
+    favRepair(c);
   }
 
   // 仲間（知らない モンスターは しまう）

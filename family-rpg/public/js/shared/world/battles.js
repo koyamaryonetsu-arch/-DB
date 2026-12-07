@@ -50,6 +50,8 @@ import { addWkHits } from '../skill-identity.js';
 import { spicaHelpHidden9d } from './c9d-steps.js';
 // 第99回 A班: 星の いずみの ちからの水（次の 戦い 1回だけ。world/c10d-steps.js。戦いの 側は battle-c10d.js の setupC10d が hooks.c10dPower を よむ）
 import { takePower10d } from './c10d-steps.js';
+// 第114回 A1班: お気に入りの 系れつの 入れかえ
+import { favLearned } from '../favorites.js';
 
 let battleSeq = 1;
 
@@ -521,6 +523,8 @@ function finishBattle(world, ctx) {
     ch.skillUse = { ...a.use };
     if (a.hiraNew?.length) {
       ch.hirameki = [...new Set([...(Array.isArray(ch.hirameki) ? ch.hirameki : []), ...a.hiraNew])];
+      // 第114回 A1班: ひらめいた 技が 上の 技なら、お気に入りの 同じ 系れつの 下の 技を 入れかえ（favorites.js）
+      favLearned(ch, a.hiraNew);
       for (const id of a.hiraNew) hiraLines.push(`★ ${ch.name}は「${abilityLabel(id, ch)}」をひらめいた！（これからも使える）`);
       boardHirameki(world, ch, a.hiraNew);
     }

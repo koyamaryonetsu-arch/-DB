@@ -27,6 +27,9 @@ import { jobLevelCap } from './data/job-trials.js';
 import { jobBonus, hiddenBonus, GROW_STATS } from './job-bonus.js';
 // 第51回 F: 幻の職業の やりこみの 条件（data/phantom.js）
 import { phantomCondsMet } from './data/phantom.js';
+// 第114回 A1班: お気に入りの 職業ごとの セット（転職で 切りかえ・上の 技で 入れかえ）
+import { favSwitchJob, favLearned, favRecommend, favStatMod } from './favorites.js';
+import { skillStdPower } from './skill-sort.js';
 
 // 長い 物語に なるので レベルは 180まで（第40回で 99 → 150・第111回 L班で 150 → 180。レベルで ふえる つよさは ひかえめ）
 //   魔物の 仲間の 上限（data/companions.js の monsterLevelCap の max）も この 数に 合わせる
@@ -731,6 +734,8 @@ export function gainJobBattles(char, n = 1) {
     char.hp = Math.min(after.maxHp, char.hp + Math.max(0, after.maxHp - before.maxHp));
     char.mp = Math.min(after.maxMp, char.mp + Math.max(0, after.maxMp - before.maxMp));
     const learned = learnedAbilities(char).filter((a) => !learnedBefore.has(a));
+    // 第114回 A1班: 上の 技を 覚えたら、お気に入りの 同じ 系れつの 下の 技を 入れかえ（favorites.js）
+    if (learned.length) favLearned(char, learned);
     const unlocked = lockedBefore.filter((id) => jobUnlocked(char, id));
     // 新しく ヒントが 出た 超級職（まだ なれない もの）
     const hinted = hiddenBefore.filter((id) => jobKnown(char, id) && !jobUnlocked(char, id));
@@ -783,6 +788,7 @@ export function changeJob(char, jobId) {
   // 体で なれない 職業（サーバーでも ことわる）
   if (!jobBodyOk(jobId, char.look)) return { ok: false, locked: true, body: JOBS[jobId].body };
   if (!jobUnlocked(char, jobId)) return { ok: false, locked: true };
+  const fromJob = char.job;
   char.job = jobId;
   if (!char.jobs[jobId]) char.jobs[jobId] = { lv: 1, b: 0 };
   // そうびできない ものは はずして ふくろへ
@@ -799,6 +805,13 @@ export function changeJob(char, jobId) {
   char.hp = Math.min(char.hp, st.maxHp);
   char.mp = Math.min(char.mp, st.maxMp);
   if (char.hp <= 0) char.hp = 1;
+  // 第114回 A1班: お気に入りを なる 職業の セットに（まだ ない 時は おすすめ。favorites.js）
+  //   武器の いる 技は 今の 武器で 使える 物。武器を 持って いない 時は、すで か、その 職業が 持てる 武器の どれかで 使える 物
+  const cats = st.weaponCat && st.weaponCat !== 'none' ? [st.weaponCat] : ['none', ...(JOBS[jobId].weapons || [])];
+  favSwitchJob(char, fromJob, jobId, () => favRecommend(jobId, learnedAbilities(char), {
+    usable: (id) => cats.some((w) => battleAbilityOk(char, id, w)),
+    score: (id) => skillStdPower(id) * favStatMod(jobId, id) * penaltyFor(char, id).powMult,
+  }));
   return { ok: true, removed };
 }
 
