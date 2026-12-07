@@ -30,7 +30,7 @@ import { decideMonster, decideAlly } from './ai.js';
 import { ENEMY_RATES, strengthenEnemy } from './data/difficulty.js';
 // 第4章の しかけ（まぼろしの分身・月の鏡・そうびしたまま 使う 道具）
 import { setupMirage, mirageHit, mirageVanish, mirageDown, mirageSync, mirageRemake, ch4ItemCheck, ch4UseItem, mirrorSnap } from './battle-ch4.js';
-import { gearFxActor, gearAfterAttack, gearRegen, gearCounterNote, gearUseCheck, gearUse, attackMods } from './battle-gearfx.js';
+import { gearFxActor, gearAfterAttack, gearRegen, gearCounterNote, gearUseCheck, gearUse, attackMods, atkWkOf } from './battle-gearfx.js';
 // 第88回: 作品の 品の とどく 広さ・そろい（パーティー）（battle-r88.js）
 import { reachFor, falloffCat, multiAttackLine, applyPartySets } from './battle-r88.js';
 // 第88回 G13班: ふんばる・百味ビーンズ・スーパースター（battle-r88.js）
@@ -135,7 +135,7 @@ import { r88DodgeTake } from './battle-r88-g19.js';
 // 第87回 A班: 呪文・回復の 魔力の 伸び（味方は 頭打ちの あとも 3分の 1 の 速さで のびる。pow-scale.js）
 import { powScaleFor } from './pow-scale.js';
 // 第114回 A2班: 技の 個性（型・場面）と 弱点の しるし（skill-identity.js・data/master-r114.js）
-import { typeMult, sceneMult, capScene, skillMark, wkToken } from './skill-identity.js';
+import { typeMult, sceneMult, capScene, skillMark, wkToken, ATK_KEY } from './skill-identity.js';
 
 // 第31回: きずなゲージ・きずな技（ミナデイン）は なくなった（ミナデインは 合体技に。data/dual.js の dt_minadein）
 // 合体技の 2人の 強さの 合わせかた（dualProxy）: 強い ほうの 強さ ＋ 弱い ほうの この わりあい
@@ -968,6 +968,8 @@ export class Battle {
           }
         }
         ev.name = cmd.confused ? '混乱' : '攻撃';
+        // 第115回: 弱点の しるしの きろく（たたかうで 当てた 敵の 種類。noteWk。混乱の 時は つけない）
+        if (c.side === 'ally' && !cmd.confused) ev.wk = ATK_KEY;
         // ムチ（グループ）・ブーメラン（全体）
         const reach = cmd.confused || c.side !== 'ally' ? 'enemy' : reachFor(c) || attackReach(c.weaponCat);
         if (reach !== 'enemy') {
@@ -1139,12 +1141,15 @@ export class Battle {
     }
   }
   // 弱点の しるしの きろく: この 技で この 敵の 種類に 当てた（しるしが 出る 組だけ。もどりち: はじめて なら 1）
+  //   第115回: たたかう（ATK_KEY）は 武器を かえると 倍が かわる ので、当てた 種類 みんな（443しゅるい まで）
   noteWk(c, t, ev) {
     if (!ev?.wk || c?.side !== 'ally' || c.id !== ev.id || t?.side !== 'enemy' || !t.species || t.clone) return 0;
-    const a = ABILITIES[ev.wk];
     const m = MONSTERS[t.species];
-    if (!a || !m) return 0;
-    if (!skillMark(a.effect, { resist: m.resist || {}, race: m.race, flying: !!m.flying, boss: !!t.boss })) return 0;
+    if (!m) return 0;
+    if (ev.wk !== ATK_KEY) {
+      const a = ABILITIES[ev.wk];
+      if (!a || !skillMark(a.effect, { resist: m.resist || {}, race: m.race, flying: !!m.flying, boss: !!t.boss })) return 0;
+    }
     const tok = wkToken(t.species, ev.wk);
     c.wkHit = c.wkHit || new Set();
     if (c.wkHit.has(tok)) return 0;
@@ -2922,6 +2927,8 @@ export function pub(c) {
     weaponCat: c.side === 'ally' ? c.weaponCat : undefined,
     // 第88回: 品の とどく 広さ（'group' | 'enemies'。client/battle.js の ねらう 相手）
     reach: c.side === 'ally' && c.gearReach ? c.gearReach : undefined,
+    // 第115回: たたかうの 弱点の しるし（武器の 属性・種族に 強い 倍。shared/skill-identity.js の attackMark）
+    atkWk: c.side === 'ally' ? atkWkOf(c) : undefined,
     pc: c.side === 'ally' ? c.penChar : undefined,
     // 今の 魔力・回復魔力（バフも 入れる）。技の せつめいで 今の 魔力での ダメージを 出す（第50回 N1。shared/skill-power.js）
     pow: c.side === 'ally' ? { mag: Math.round(effMag(c)), heal: Math.round(c.healPow || 0) } : undefined,

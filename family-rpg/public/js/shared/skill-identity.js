@@ -21,9 +21,10 @@
 //   上限: 場面 ×1.5（race は ×2.0）・会心の 時 ×1.5・型 × 場面 ×2.0 まで
 //   型・場面は 味方の 技だけ（敵が 同じ 技を 使っても 1.0）
 // ■ 弱点の しるし … 攻撃する 相手を えらぶ 時（client/battle.js の pickFoe）。属性の 弱点・耐性 × 種族特効 などの 合計の 倍
+//   第115回: 技・たたかうに カーソルを 合わせた 時も 敵の 絵の 下に（client/battle.js の wkPreview）。たたかうは attackMark（ATK_KEY）
 //     2倍〜 超弱点 ／ 1.25倍〜 弱点 ／ 0.75倍 いか 耐性 ／ 0.35倍 いか 超耐性 ／ 0 無効（それ いがいは 出さない）
 //   出す 条件: その 人が その 敵（種類）を たおした ことが あり（char.kills）、かつ その 技を その 敵に 当てた ことが ある（char.wkHit）
-//   当てた きろくは しるしが 出る 組（ふつうで ない 倍）だけ。「種類|技」の 5文字の しるしを つないだ 1本の 文字列（セーブを 小さく）
+//   当てた きろくは しるしが 出る 組（ふつうで ない 倍）だけ（たたかうは 武器を かえると 倍が かわる ので、当てた 種類 みんな。443しゅるい ＝ 2.2KB まで）。「種類|技」の 5文字の しるしを つないだ 1本の 文字列（セーブを 小さく）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
 
 export const TYPE_MIN = 0.8;
@@ -209,6 +210,23 @@ export function skillMult(eff, mon) {
 }
 export function skillMark(eff, mon) {
   const m = skillMult(eff, mon);
+  return m == null ? null : markOf(m);
+}
+
+// 第115回: ふつうの 攻撃（たたかう）の しるし。きろくの 技の 名前は ATK_KEY（wkToken(種類, ATK_KEY)）
+//   atk … 味方の 攻撃の 属性と 種族に 強い 倍（battle-gearfx.js の atkWkOf。{ el, slay: { 種族: 倍 } }。どちらも ない 時は 空）
+//   倍 … 属性の 耐性（魔物の 表）× 種族に 強い 倍。武器の 属性の「ダメージ＋」など 相手で かわらない 倍は 入れない（技と 同じ）
+export const ATK_KEY = '@atk';
+export function attackMult(atk, mon) {
+  if (!mon) return null;
+  const el = atk?.el;
+  let m = el && el !== 'phys' ? (mon.resist || {})[el] ?? 1 : 1;
+  const k = atk?.slay?.[mon.race];
+  if (k) m *= k;
+  return m;
+}
+export function attackMark(atk, mon) {
+  const m = attackMult(atk, mon);
   return m == null ? null : markOf(m);
 }
 

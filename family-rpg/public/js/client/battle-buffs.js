@@ -87,8 +87,9 @@ export function fillStatusRow(box, a) {
 }
 
 // 敵の 足もとの 札（x … キャンバス〈BW×BH の 大きさで かく〉、m … computeLayout の 1体、bottom … かいて よい 下の はし）
+//   第115回: below … 弱点の しるし（battle-wk.js）の ぶん 下げる・rows … 何行 まで（しるしが ある 時は 1行）
 const COLORS = { up: ['#3a2406', '#ffd66b'], dn: ['#0c1a3a', '#9ec4ff'], rg: ['#0a2a16', '#8ff0a8'], cv: ['#22103a', '#e8c8ff'] };
-export function drawEnemyMarks(x, m, c, bottom) {
+export function drawEnemyMarks(x, m, c, bottom, { below = 0, rows: maxRows = 2 } = {}) {
   if (!c.alive || c.dead > 0 || c.burrow) return;
   const marks = unitMarks(c);
   if (!marks.length) return;
@@ -110,7 +111,7 @@ export function drawEnemyMarks(x, m, c, bottom) {
   let used = 0, shown = 0;
   for (let i = 0; i < marks.length; i++) {
     if (rows[rows.length - 1].length && used + widths[i] > room) {
-      if (rows.length >= 2) break;
+      if (rows.length >= maxRows) break;
       rows.push([]);
       used = 0;
     }
@@ -119,7 +120,7 @@ export function drawEnemyMarks(x, m, c, bottom) {
     shown++;
   }
   const more = shown < marks.length;
-  const top = Math.min(bottom - h * rows.length - gap * (rows.length - 1), Math.round(m.y + m.h + 1.5));
+  const top = Math.min(bottom - h * rows.length - gap * (rows.length - 1), Math.round(m.y + m.h + 1.5 + below));
   rows.forEach((row, r) => {
     const last = r === rows.length - 1;
     const total = row.reduce((sum, i) => sum + widths[i] + gap, 0) - gap + (last && more ? 7 : 0);
