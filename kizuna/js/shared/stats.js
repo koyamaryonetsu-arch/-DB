@@ -1,32 +1,32 @@
 // キャラクターの つよさ計算・レベルアップ・転職ペナルティ
-import { gearFxStats } from './data/gear-fx.js?v=e1624143e31a';
-import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js?v=e1624143e31a';
-import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=e1624143e31a';
-import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=e1624143e31a';
-import { MONSTERS } from './data/monsters.js?v=e1624143e31a';
-import { MONSTER_FRIENDS, monsterNatural, gearOf, monsterLevelCap } from './data/companions.js?v=e1624143e31a';
-import { ougiLearn } from './data/abilities-ougi.js?v=e1624143e31a';
+import { gearFxStats } from './data/gear-fx.js?v=000846806017';
+import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js?v=000846806017';
+import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=000846806017';
+import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=000846806017';
+import { MONSTERS } from './data/monsters.js?v=000846806017';
+import { MONSTER_FRIENDS, monsterNatural, gearOf, monsterLevelCap } from './data/companions.js?v=000846806017';
+import { ougiLearn } from './data/abilities-ougi.js?v=000846806017';
 // 第43回 A: 魔物の 育ち・ランクの 強さ（data/companions.js の rankIdx）
-import { rankIdx } from './data/companions.js?v=e1624143e31a';
+import { rankIdx } from './data/companions.js?v=000846806017';
 // 第44回（ポケモン P1）: レベルで 進化
-import { levelEvolveTo } from './data/companions.js?v=e1624143e31a';
+import { levelEvolveTo } from './data/companions.js?v=000846806017';
 // 第53回 D: 色ちがいの 仲間（char.color。data/variants.js・data/breed-mix.js）
-import { VARIANT_KINDS, kindOk, colorResist } from './data/variants.js?v=e1624143e31a';
-import { COLOR_STAT_RATE } from './data/breed-mix.js?v=e1624143e31a';
-import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=e1624143e31a';
-import { cleanLook } from './data/looks.js?v=e1624143e31a';
-import { SKILL_UPS } from './data/skill-ups.js?v=e1624143e31a';
-import { jobLabel } from './job-label.js?v=e1624143e31a';
+import { VARIANT_KINDS, kindOk, colorResist } from './data/variants.js?v=000846806017';
+import { COLOR_STAT_RATE } from './data/breed-mix.js?v=000846806017';
+import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=000846806017';
+import { cleanLook } from './data/looks.js?v=000846806017';
+import { SKILL_UPS } from './data/skill-ups.js?v=000846806017';
+import { jobLabel } from './job-label.js?v=000846806017';
 // 第50回 N3: 大事な物の すぐ使う ボタン（はじめて 手に 入れた ときに 自動で えらぶ）
-import { autoQuick } from './data/quick-item.js?v=e1624143e31a';
+import { autoQuick } from './data/quick-item.js?v=000846806017';
 // 第50回 D4: 上の 職業の 技ほど 消費MPが へる（skill-tier.js）
-import { tierMp } from './skill-tier.js?v=e1624143e31a';
+import { tierMp } from './skill-tier.js?v=000846806017';
 // 第38回 B: 超級職からの 職業レベルの 上限（職業の試練）と Lv11〜 の 強さ
-import { jobLevelCap } from './data/job-trials.js?v=e1624143e31a';
+import { jobLevelCap } from './data/job-trials.js?v=000846806017';
 // 第110回 P班: 職業レベルの ボーナス（技を 覚えない レベルアップで のびる 物に +1%。第112回: マスター前は その 職業の 時だけ・マスター後は いつでも。job-bonus.js）
-import { jobBonus, hiddenBonus, GROW_STATS } from './job-bonus.js?v=e1624143e31a';
+import { jobBonus, hiddenBonus, GROW_STATS } from './job-bonus.js?v=000846806017';
 // 第51回 F: 幻の職業の やりこみの 条件（data/phantom.js）
-import { phantomCondsMet } from './data/phantom.js?v=e1624143e31a';
+import { phantomCondsMet } from './data/phantom.js?v=000846806017';
 
 // 長い 物語に なるので レベルは 180まで（第40回で 99 → 150・第111回 L班で 150 → 180。レベルで ふえる つよさは ひかえめ）
 //   魔物の 仲間の 上限（data/companions.js の monsterLevelCap の max）も この 数に 合わせる

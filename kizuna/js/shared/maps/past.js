@@ -9,11 +9,11 @@
 // ・今の ミドリナ地方: ほしみの丘の 星の花の あった 所に 時のほこらの 入口（c6_start で 開く）・ルミナの町の 広場の はじまりの勇者の像
 //   （c6_start 〜 c6_flow の あいだ うすく 消えかける）・ルミナの町の 北の 時のいせき（今は 木の根と がれきに うもれている。c6_rion で 入れる）
 // だいほんは data/story-ch6.js
-import { T, parseRows, TILE_INFO, LEGEND } from '../tiles.js?v=e1624143e31a';
-import { fbm, hash2 } from '../rng.js?v=e1624143e31a';
-import { npc } from './npc.js?v=e1624143e31a';
-import { PLACES, BRIDGE_Y, LAKE, riverXAt } from './overworld.js?v=e1624143e31a';
-import { PAST_TREASURE } from '../data/items-past.js?v=e1624143e31a';
+import { T, parseRows, TILE_INFO, LEGEND } from '../tiles.js?v=000846806017';
+import { fbm, hash2 } from '../rng.js?v=000846806017';
+import { npc } from './npc.js?v=000846806017';
+import { PLACES, BRIDGE_Y, LAKE, riverXAt } from './overworld.js?v=000846806017';
+import { PAST_TREASURE } from '../data/items-past.js?v=000846806017';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 物語の すすみぐあい（data/story-ch6.js の CH6_STEPS。plan-ch6.md の 9 の 名前の 約束）
