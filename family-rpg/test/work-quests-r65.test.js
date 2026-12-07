@@ -153,11 +153,11 @@ test('星読みの里の、星祭りの天気: 空のしるし3つ（雲見の�
 });
 
 // ───── 13. 自由研究 ─────
-test('ホシフル村の自由研究: 3人のふしぎ・研究するものを見る → 1人ずつ調べ方を決める（やり直し）→ 発表会 → ごほうび。小学生がいないと決められない', async () => {
+test('ホシフル村の自由研究: 3人の不思議・研究するものを見る → 1人ずつ調べ方を決める（やり直し）→ 発表会 → ごほうび。小学生がいないと決められない', async () => {
   const { bot, c } = await setup(652, { job: 'warrior' });
   const qd = W.study;
   await talkTo(bot, 'fq_study_k1', [0]);
-  assert.ok(c.flags[WQ2.studyStart] && c.flags[STUDY_KIDS[0]], 'ハルトの ふしぎは 受けた 時に 聞く');
+  assert.ok(c.flags[WQ2.studyStart] && c.flags[STUDY_KIDS[0]], 'ハルトの 不思議は 受けた 時に 聞く');
   let msgs = await talkTo(bot, 'fq_study_k1');
   assert.ok(said(msgs, /今は1人/));
   assert.equal(q(c, qd.name).find, 'fq_study_k2');
@@ -203,17 +203,17 @@ test('竜守りの村の大岩: 大岩を調べる（ゆきだるまん）・村
 });
 
 // ───── 15. 魔物サーカス ─────
-test('カモメ港の魔物サーカス: 3びきのようすを見る → 1ぴきずつお世話（やり直し）→ ショー → ごほうび。魔物使いがいないとお世話できない', async () => {
+test('カモメ港の魔物サーカス: 3びきの様子を見る → 1ぴきずつお世話（やり直し）→ ショー → ごほうび。魔物使いがいないとお世話できない', async () => {
   const { bot, c } = await setup(654, { job: 'priest' });
   const qd = W.circus;
   await talkTo(bot, 'fq_circus_boss', [0]);
   assert.ok(c.flags[WQ2.circusStart]);
   assert.equal(q(c, qd.name).find, 'fq_circus_m1');
   let msgs = await talkTo(bot, 'fq_circus_m1', [CIRCUS_CARE_PLAN[0].ans]);
-  assert.ok(c.flags[CIRCUS_LOOKS[0]] && !c.flags[CIRCUS_CARE[0]] && said(msgs, /魔物使いの人が、パーティーに/), 'ようすは だれでも 見られる');
+  assert.ok(c.flags[CIRCUS_LOOKS[0]] && !c.flags[CIRCUS_CARE[0]] && said(msgs, /魔物使いの人が、パーティーに/), '様子は だれでも 見られる');
   c.job = 'monster_master'; // 魔物使い → モンスターマスター
   msgs = await talkTo(bot, 'fq_circus_m1', [wrong(CIRCUS_CARE_PLAN[0].ans)]);
-  assert.ok(!c.flags[CIRCUS_CARE[0]] && said(msgs, /もう一度、ようすを見て/));
+  assert.ok(!c.flags[CIRCUS_CARE[0]] && said(msgs, /もう一度、様子を見て/));
   for (let i = 0; i < 3; i++) {
     await talkTo(bot, `fq_circus_m${i + 1}`, [CIRCUS_CARE_PLAN[i].ans]);
     assert.ok(c.flags[CIRCUS_CARE[i]], `${i + 1}ぴき目`);
@@ -223,7 +223,7 @@ test('カモメ港の魔物サーカス: 3びきのようすを見る → 1ぴ�
 });
 
 // ───── 16. お笑い大会 ─────
-test('ハネノの町のお笑い大会: ネタ帳・町の人の好きなお笑い → ぶたいで3つのツッコミ（やり直し）→ ゆうしょう → ごほうび。お笑い芸人がいないとぶたいに立てない', async () => {
+test('ハネノの町のお笑い大会: ネタ帳・町の人の好きなお笑い → 舞台で3つのツッコミ（やり直し）→ ゆうしょう → ごほうび。お笑い芸人がいないと舞台に立てない', async () => {
   const { bot, c } = await setup(655, { job: 'mage' });
   const qd = W.owarai;
   await talkTo(bot, 'fq_owarai_boke', [0]);
@@ -238,7 +238,7 @@ test('ハネノの町のお笑い大会: ネタ帳・町の人の好きなお笑
   assert.ok(said(msgs, /お笑い芸人の人が、パーティーに/) && !c.flags[OWARAI_BOKE[0]]);
   c.job = 'm1_champion'; // お笑い芸人 → M-1王者
   msgs = await talkTo(bot, 'fq_owarai_boke', [ans[0], wrong(ans[1])]);
-  assert.ok(c.flags[OWARAI_BOKE[0]] && !c.flags[OWARAI_BOKE[1]] && said(msgs, /もう一回、ぶたいに/), '2つ目で まちがい');
+  assert.ok(c.flags[OWARAI_BOKE[0]] && !c.flags[OWARAI_BOKE[1]] && said(msgs, /もう一回、舞台に/), '2つ目で まちがい');
   await rewarded(c, qd, () => talkTo(bot, 'fq_owarai_boke', c.flags[qd.done] ? [] : ans.slice(1)));
   assert.ok(!c.keyItems.includes('fq_neta_note'), 'ネタ帳は かえす');
 });
@@ -289,7 +289,7 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
 });
 
 // ───── お仕事いらい板: せつめい・受ける・やめる ─────
-test('お仕事いらい板: カーソルを合わせると 必要な職業（いる／いない）と ごほうびが 見える（17まい ぜんぶ・短い 3行）', async () => {
+test('お仕事いらい板: カーソルを合わせると 必要な職業（いる／いない）と ごほうびが 見える（17まい 全部・短い 3行）', async () => {
   for (const qd of FAMILY_QUESTS) {
     const no = boardInfo({ flag: () => false, c: { job: 'neet' } }, qd);
     const yes = boardInfo({ flag: () => false, c: { job: qd.roots[0] } }, qd);
@@ -355,7 +355,7 @@ test('お仕事いらい板: 「このいらいを、うける？」→ はい �
   assert.ok(!bot.s.busy);
 });
 
-test('お仕事いらい板: 前の セーブで とちゅうの たのまれごと（受けた フラグが ない）は 受けた ことに（しるしは そのまま）', () => {
+test('お仕事いらい板: 前の セーブで 途中の たのまれごと（受けた フラグが ない）は 受けた ことに（しるしは そのまま）', () => {
   for (const qd of FAMILY_QUESTS) {
     const c = { flags: { c5_clear: true, [qd.start]: true }, items: [], keyItems: [] };
     assert.ok(!c.flags[takeFlag(qd)]);
@@ -373,7 +373,7 @@ test('お仕事いらい板: 前の セーブで とちゅうの たのまれご
 });
 
 // ───── 戦いの 強さ ─────
-test('戦い: 新しい 3つ（敵Lv70）は お話の ころ（Lv68〜71）の 4人・2人・戦士ひとりでも 完全オートで 勝てる（ボスほど強くない）', () => {
+test('戦い: 新しい 3つ（敵Lv70）は お話の ころ（Lv68〜71）の 4人・2人・戦士一人でも 完全オートで 勝てる（ボスほど強くない）', () => {
   for (const id of ['fq_cloud', 'fq_snowmen', 'fq_bug']) {
     const e = FIXED_ENCOUNTERS[id];
     assert.ok(e && !e.boss && e.canFlee === false && e.enemyLv === 70, id);

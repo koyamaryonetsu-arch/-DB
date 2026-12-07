@@ -58,7 +58,7 @@ test('職業レベルは はじめの 版の 1.4倍 たたかう ひつようが
 test('神殿: 超級職は じょうけんの 職業を マスターすると ヒントが 出る（ほかは ？？？？）', () => {
   const c = newCharacter({ id: 'a', name: 'ユイ', job: 'warrior' });
   assert.equal(jobKnown(c, 'battlemaster'), true, '上級職は はじめから 見える');
-  assert.equal(jobKnown(c, 'dragon_knight'), false, '超級職は ひみつ');
+  assert.equal(jobKnown(c, 'dragon_knight'), false, '超級職は 秘密');
   master(c, 'warrior', 'monk', 'battlemaster');
   assert.equal(jobKnown(c, 'dragon_knight'), true);
   assert.equal(jobKnown(c, 'god_hand'), true);

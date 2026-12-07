@@ -214,7 +214,7 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   // ペイニックと パニクル
   if (ev.c8bImpLeft?.plot && ev.c8bImpLeft.left > 1) {
     g.audio.sfx('warn');
-    scene.banner('！2ひきが、ひそひそ相談している…強い一撃でじゃましよう！', 'danger');
+    scene.banner('！2ひきが、ひそひそ相談している…強い一撃で邪魔しよう！', 'danger');
   }
   if (ev.c8bImpLeft?.left === 1) {
     g.audio.sfx('warn');
@@ -238,7 +238,7 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8bSoloLeft?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に、ひとりばけばけ…！身を守れ！', 'danger');
+    scene.banner('！次に、一人ばけばけ…！身を守れ！', 'danger');
   }
   if (ev.c8bSolo) {
     scene.shake?.(800, 8);
@@ -247,15 +247,15 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   // ハデロス
   if (ev.c8bContractLeft?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に、たましいのけいやく…！', 'danger');
+    scene.banner('！次に、魂の契約…！', 'danger');
   }
   if (ev.c8bContract) {
     scene.c8bBound = ev.c8bContract.who;
-    scene.banner(`${nameOf(ev.c8bContract.who)}に、けいやくしょがはりついた…！炎でもやせ！`, 'danger');
+    scene.banner(`${nameOf(ev.c8bContract.who)}に、契約しょがはりついた…！炎でもやせ！`, 'danger');
   }
   if (ev.c8bDrain?.left === 0) {
     g.audio.sfx('warn');
-    scene.banner(`！次に、${nameOf(ev.c8bDrain.who)}のたましいがとられる…！`, 'danger');
+    scene.banner(`！次に、${nameOf(ev.c8bDrain.who)}の魂がとられる…！`, 'danger');
   }
   if (ev.c8bBurnt) {
     g.audio.sfx('crit');

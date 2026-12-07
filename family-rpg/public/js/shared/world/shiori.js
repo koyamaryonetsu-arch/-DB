@@ -74,7 +74,7 @@ export const CHAPTERS = [
     acts: [
       { n: 1, start: 'c8_start', title: '月の王宮のうらぎり', seen: 'c8a_arrive', clear: 'c8_jafar' },
       { n: 2, start: 'c8_jafar', title: 'よみの青い火', seen: 'c8b_arrive', clear: 'c8_hades' },
-      { n: 3, start: 'c8_hades', title: 'くろがねの空中ようさい', seen: 'c8c_arrive', clear: 'c8_bowser' },
+      { n: 3, start: 'c8_hades', title: 'くろがねの空中要塞', seen: 'c8c_arrive', clear: 'c8_bowser' },
       { n: 4, start: 'c8_bowser', title: '時のはざま', seen: 'c8r_arrive', clear: 'c8_solitus' },
     ],
   },
@@ -88,7 +88,7 @@ export const CHAPTERS = [
       // 第92回 A班: 第3幕（船着き場で いかだに 乗って 題の 画面を 見た あと）
       { n: 3, start: 'c9_raft_go', title: 'さかさのピラミッド', seen: 'c9_raft_go', clear: 'c9_act3' },
       // 第93回 A班: 第4幕（くぼ地の 黄の 台で スピカが 歌って 題の 画面を 見た あと）
-      { n: 4, start: 'c9_song1', title: '星のはかば', seen: 'c9_song1', clear: 'c9_act4' },
+      { n: 4, start: 'c9_song1', title: '星の墓場', seen: 'c9_song1', clear: 'c9_act4' },
     ],
   },
   {
@@ -242,7 +242,7 @@ function tmapTrack(c) {
   const tier = tierInfo(c);
   const left = maps.filter((t) => !t.cleared).sort((a, b) => a.lv - b.lv);
   const items = left.map((t) => ({ name: tmTitle(t), where: tmPlaceShort(t), state: t.found ? 'now' : 'open', right: t.found ? '洞窟が開いた' : 'まだほっていない' }));
-  const casino = tier.tier >= TIER_MAX ? `カジノの段：${tier.name}（いちばん上）` : `カジノの段：${tier.name}（つぎの段まで、あと${tier.left}まい）`;
+  const casino = tier.tier >= TIER_MAX ? `カジノの段：${tier.name}（一番上）` : `カジノの段：${tier.name}（つぎの段まで、あと${tier.left}まい）`;
   return {
     id: 'tmap', name: '宝の地図', now: best, total: tmLvCap(c), unit: 'Lv', where: '地図の場所で地面を調べる',
     note: `宝をほった地図：${clears}まい\n${casino}`, items,
@@ -256,7 +256,7 @@ function sdTrack(c) {
   const goal = (Math.floor(r.best / SD_GUARD_EVERY) + 1) * SD_GUARD_EVERY;
   return {
     id: 'sd', name: 'ひみつのダンジョン', now: r.best, total: goal, unit: '階', where: 'ルミナの町の南門の近く',
-    note: `いちばん深い所：${r.best ? `${r.best}階` : 'まだ入っていない'}${r.save ? `\n記録した階：${r.save}階` : ''}\n10階ごとに番人がいる。`, items: [],
+    note: `一番深い所：${r.best ? `${r.best}階` : 'まだ入っていない'}${r.save ? `\n記録した階：${r.save}階` : ''}\n10階ごとに番人がいる。`, items: [],
   };
 }
 
@@ -319,7 +319,7 @@ function limitTrack(c) {
     return { name: ITEMS[id].name, where: '', state: k >= LB_MAX ? 'done' : canLimitBreak(id, c) ? 'open' : 'now', right: `★${k}/${LB_MAX}` };
   }).sort(byState);
   return {
-    id: 'limit', name: '限界とっぱ', now: list.reduce((s, id) => s + lbOf(id), 0), total: list.length * LB_MAX, unit: '★',
+    id: 'limit', name: '限界突破', now: list.reduce((s, id) => s + lbOf(id), 0), total: list.length * LB_MAX, unit: '★',
     where: `${npcWhere('town_smith') || 'ルミナの町'}の鍛冶屋・錬金がま`, note: '上限まできたえた装備を、さらに★3まで強くできる。', items,
   };
 }
@@ -417,7 +417,7 @@ function missionTrack(c, ctx) {
   const list = m.week.list || [];
   return {
     id: 'mission', name: '家族ミッション', now: list.filter((x) => x.done).length, total: list.length, unit: 'つ', where: 'メニューの「家族ミッション」',
-    note: `今週のミッション（のこり${m.week.days}日）。\n家族サーバーで、2人いじょうがいっしょに遊ぶと進む。`,
+    note: `今週のミッション（のこり${m.week.days}日）。\n家族サーバーで、2人以上がいっしょに遊ぶと進む。`,
     items: list.map((x) => ({ name: x.text, right: x.done ? '達成！' : `${x.now}/${x.need}`, state: x.done ? 'done' : 'now' })),
   };
 }
@@ -466,9 +466,9 @@ function sideRecs(c, tracks) {
   if (rv) push('rival', rv.text, rv.where);
   // 5. 闘技場の つぎの ランク
   const ar = T.arena?.items.find((x) => x.state === 'open');
-  if (ar) push('arena', `サファラ闘技場の${ar.name}に、ちょうせんできます`, T.arena.where);
+  if (ar) push('arena', `サファラ闘技場の${ar.name}に、挑戦できます`, T.arena.where);
   const mr = T.monarena?.items.find((x) => x.state === 'open');
-  if (mr) push('monarena', `モンスター闘技場の${mr.name}に、ちょうせんできます`, T.monarena.where);
+  if (mr) push('monarena', `モンスター闘技場の${mr.name}に、挑戦できます`, T.monarena.where);
   // 6. 受けられる お仕事いらい・より道
   const avail = availableSubQuests(c);
   const board = avail.filter((q) => q.board);
@@ -480,7 +480,7 @@ function sideRecs(c, tracks) {
   if (side.length) push('side', `困っている人が${side.length}人います`, side[0].place);
   // 7. 限界とっぱ できる 装備
   const lb = T.limit?.items.filter((x) => x.state === 'open').length || 0;
-  if (lb) push('limit', `限界とっぱできる装備が${lb}こあります`, T.limit.where);
+  if (lb) push('limit', `限界突破できる装備が${lb}こあります`, T.limit.where);
   // 8. まだ ほって いない 宝の地図
   if (T.tmap?.items.length) push('tmap', `まだ宝をほっていない地図が${T.tmap.items.length}まいあります`, T.tmap.items[0].where);
   // 9. 今の 職業が もう 上がらない（試練も ない）
@@ -492,9 +492,9 @@ function sideRecs(c, tracks) {
   // 第88回 G4班: 七つの玉が ぜんぶ 見つかった（まだ 竜神の玉に かえて いない）
   if (T.orbs && SEVEN_ORBS.every((id) => ownsR88(c, id))) push('orbs', '七つの玉がそろいました。山の上のほこらへ行ってみよう', '');
   // 第88回 G9班: ドラゴンボールが 7つ そろった（神龍の さいだんへ）
-  if (T.dballs && ballsAll(c)) push('dballs', 'ドラゴンボールが7つそろいました。星見の丘のさいだんへ行ってみよう', '星見の丘');
+  if (T.dballs && ballsAll(c)) push('dballs', 'ドラゴンボールが7つそろいました。星見の丘の祭壇へ行ってみよう', '星見の丘');
   // 11. ひみつのダンジョン
-  if (T.sd && f(SD_OPEN_FLAG)) push('sd', `ひみつのダンジョンの${T.sd.total}階をめざそう`, T.sd.where);
+  if (T.sd && f(SD_OPEN_FLAG)) push('sd', `秘密のダンジョンの${T.sd.total}階をめざそう`, T.sd.where);
   return out;
 }
 
@@ -545,7 +545,7 @@ function dballTrack(c, ctx) {
   const note = [
     '世界のダンジョンの宝箱に、1つずつねむる7つの玉。',
     radar ? 'ドラゴンレーダーで、まだの玉の地方がわかる。' : 'ドラゴンレーダーがあれば、玉の地方がわかる。',
-    '7つそろえて星見の丘のさいだんへ。ねがいを1つかなえてもらえる。',
+    '7つそろえて星見の丘の祭壇へ。ねがいを1つかなえてもらえる。',
     ...(wished ? [`これまでのねがい ${wished}回。`] : []),
     ...(wait > 0 ? [`玉は石になってねむっている。また集められるのは、${wishWaitDays(wait)}日くらいあと。`] : []),
   ].join('\n');

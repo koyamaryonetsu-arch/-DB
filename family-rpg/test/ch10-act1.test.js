@@ -289,7 +289,7 @@ test('家族 2人が 赤と 緑に 分かれて 同時に（それぞれ 自分�
   assert.equal(B.c.objective, C10A_OBJ.red0);
 }));
 
-test('回線が 切れた 時: 溶岩から にげて いる とちゅう → つなぎなおすと その 階の 入口から・根の国は 同じ 場所から', { timeout: 300000 }, async () => {
+test('回線が 切れた 時: 溶岩から にげて いる 途中 → つなぎなおすと その 階の 入口から・根の国は 同じ 場所から', { timeout: 300000 }, async () => {
   const world = fixedWorld(9424, { offline: false, checkPassword: () => true });
   const A = await addPlayer(world, 'ソラ', 'c9_act4');
   for (const f of ['c10_start', 'c10_r_stairs', 'c10_r_boss', 'c10_red_run']) A.c.flags[f] = true;

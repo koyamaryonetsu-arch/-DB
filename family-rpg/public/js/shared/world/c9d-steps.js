@@ -199,7 +199,7 @@ function forkSteps(world, s, map, stone, run) {
   const steps = [['sfx', 'spell'], ...N('星の音さを、鳴らした。\n――キイィン…！ひびきの石が、鳴りはじめた！（20びょう、鳴りつづける）')];
   if (opened) return [...steps, ...opened];
   const g = groupOf9d(map, stone.echo);
-  return [...steps, ...N(g.length > 2 ? '（この組の石は、3つ。ぜんぶ、いっしょに鳴らそう）' : '（もう片方の石も、いっしょに鳴らそう）')];
+  return [...steps, ...N(g.length > 2 ? '（この組の石は、3つ。全部、いっしょに鳴らそう）' : '（もう片方の石も、いっしょに鳴らそう）')];
 }
 function callSteps(world, s) {
   const st = laneState9d(world, s);

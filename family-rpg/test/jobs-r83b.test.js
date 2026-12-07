@@ -103,7 +103,7 @@ test('第83回 B: ぬ〜べ〜の 系統の 3つの 職業（上級職から 伝
   assert.equal(jobReqText('jigoku_sensei'), '霊能力教師ぬ〜べ〜Lv10＋ほかの超級職1つLv10');
 });
 
-test('第83回 B: なれる じゅんばん（地方公務員と 小学生 → 先生 → ぬ〜べ〜 → ほかの 超級職も きわめて 地獄先生）', () => {
+test('第83回 B: なれる 順番（地方公務員と 小学生 → 先生 → ぬ〜べ〜 → ほかの 超級職も きわめて 地獄先生）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'civil_local' });
   assert.equal(jobUnlocked(c, 'elem_teacher'), false);
   master(c, 'civil_local');
@@ -142,7 +142,7 @@ test('第83回 B: 強さは 設計の 表の とおり・段の はんい・武�
 });
 
 // ───────────── 技 ─────────────
-test('第83回 B 技: 6つずつ（伝説は Lv1・3・5・7・8・10）・Lv10 が いちばん MP・説明・文字・えんしゅつ・ゆうれいに 強い', () => {
+test('第83回 B 技: 6つずつ（伝説は Lv1・3・5・7・8・10）・Lv10 が 一番 MP・説明・文字・えんしゅつ・幽霊に 強い', () => {
   const LV = { elem_teacher: [1, 2, 3, 5, 7, 10], nube: [1, 2, 3, 5, 7, 10], jigoku_sensei: [1, 3, 5, 7, 8, 10] };
   for (const j of NEW) {
     const learn = JOBS[j].learn;
@@ -175,7 +175,7 @@ test('第83回 B 技: 6つずつ（伝説は Lv1・3・5・7・8・10）・Lv10 
   assert.deepEqual(GHOST, { spirit: 1.5, undead: 1.5, demon: 1.5 });
 });
 
-test('第83回 B ゆうれいに 強い: おふだ（呪文）・おにの手（物理）は アンデッドに ×1.5、ほかの 種類は そのまま', () => {
+test('第83回 B 幽霊に 強い: おふだ（呪文）・おにの手（物理）は アンデッドに ×1.5、ほかの 種類は そのまま', () => {
   const { b, me } = setup('nube');
   const [rock, , skel] = b.enemies;
   const ofuda = ABILITIES.et_ofuda.effect;
@@ -193,7 +193,7 @@ test('第83回 B ゆうれいに 強い: おふだ（呪文）・おにの手（
 });
 
 // ───────────── おにの手 ─────────────
-test('第83回 B おにの手: 出すと +15%・自分の 番ごとに +15% と HP 6% へる・ぬ〜べ〜は 60% まで・もう一度で ふういん', () => {
+test('第83回 B おにの手: 出すと +15%・自分の 番ごとに +15% と HP 6% へる・ぬ〜べ〜は 60% まで・もう一度で 封印', () => {
   const { b, me } = setup('nube', { seed: 3 });
   const f = b.enemies[0];
   const base = b.calcPhys(me, f, { mult: 1 }, 1, 'phys', true).dmg;
@@ -230,7 +230,7 @@ test('第83回 B おにの手: 出すと +15%・自分の 番ごとに +15% と 
   assert.equal(r83bPhysMult(me), 1);
 });
 
-test('第83回 B おにの手: 地獄先生は 90% まで・HP で たおれない（あぶない 時は 自動で ふういん）・かくせい・最大出力', () => {
+test('第83回 B おにの手: 地獄先生は 90% まで・HP で たおれない（あぶない 時は 自動で 封印）・かくせい・最大出力', () => {
   const { b, me } = setup('jigoku_sensei', { seed: 4 });
   actNow(b, me, { type: 'ability', id: 'nb_dasu' });
   for (let k = 0; k < 6; k++) actNow(b, me, { type: 'defend' });
@@ -246,7 +246,7 @@ test('第83回 B おにの手: 地獄先生は 90% まで・HP で たおれな�
   me.hp = Math.floor(me.maxHp * ONI_SAFE) - 1;
   const hp = me.hp;
   const ev = actNow(b, me, { type: 'defend' });
-  assert.equal(me.oni, undefined, '自動で ふういん');
+  assert.equal(me.oni, undefined, '自動で 封印');
   assert.equal(me.hp, hp);
   assert.equal(ev.oniOff, me.id);
   me.hp = me.maxHp;
@@ -356,7 +356,7 @@ test('第83回 B 生徒たちの声: HP が 少ないほど 物理が 強い（�
 });
 
 // ───────────── オート ─────────────
-test('第83回 B オート: ボスで おにの手を 出す・HP 4わりで ふういんしなおす・状態異常に かんのんきょう・ゆうれいに おふだ／おにの手', () => {
+test('第83回 B オート: ボスで おにの手を 出す・HP 4わりで 封印しなおす・状態異常に かんのんきょう・幽霊に おふだ／おにの手', () => {
   let out = 0, seal = 0, kan = 0, ghost = 0, normal = 0;
   for (let s = 1; s <= 20; s++) {
     const a = setup('nube', { seed: s, boss: true });
@@ -447,7 +447,7 @@ test('第83回 B ひらめき技: 3つの 職業に 1つずつ・文字・その
 });
 
 // ───────────── 合体技・試練・ひとこと・乗り物 ─────────────
-test('第83回 B: タグで 合体技に 入れる（3つ いじょう）・職業の試練・転職の ひとこと・乗り物（がたがたの先生の自転車）', () => {
+test('第83回 B: タグで 合体技に 入れる（3つ 以上）・職業の試練・転職の 一言・乗り物（がたがたの先生の自転車）', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 3 && JOBS[j].tags.length <= 4, j);
     assert.ok(JOBS[j].tags.includes('school') && JOBS[j].tags.includes('guard'), j);

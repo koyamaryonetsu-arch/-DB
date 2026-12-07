@@ -37,7 +37,7 @@ const SHOP = {
   // 防具
   light_mail: { name: '光のよろい', type: 'armor', rank: 8, armorType: 'heavy', def: 66, bonus: { agi: -2 }, price: 8300, desc: '雲の上の光をうつす、白銀のよろい。' },
   cloud_mantle: { name: '雲のマント', type: 'armor', rank: 8, armorType: 'cloth', def: 39, bonus: { agi: 4 }, price: 6800, desc: '雲のようにふわふわのマント。だれでも装備できる。' },
-  hanebito_robe: { name: 'ハネビトのローブ', type: 'armor', rank: 8, armorType: 'robe', def: 43, bonus: { mag: 11, heal: 9 }, price: 6800, desc: 'ハネビトが着る、白い羽もようのローブ。魔力が上がる。' },
+  hanebito_robe: { name: 'ハネビトのローブ', type: 'armor', rank: 8, armorType: 'robe', def: 43, bonus: { mag: 11, heal: 9 }, price: 6800, desc: 'ハネビトが着る、白い羽模様のローブ。魔力が上がる。' },
   windcut_gi: { name: '風切りの道着', type: 'armor', rank: 8, armorType: 'gi', def: 47, bonus: { agi: 11 }, price: 6800, desc: '風を切って動ける道着。とても動きやすい。' },
   light_shield: { name: '光のたて', type: 'shield', rank: 8, def: 39, price: 6200, desc: '光を跳ね返す、まるいたて。' },
   light_helm: { name: '光のかぶと', type: 'head', rank: 8, helm: true, def: 24, price: 5000, desc: '光のかざりのついたかぶと。戦士などが装備できる。' },
@@ -69,12 +69,12 @@ const RUIN_GEAR = {
   griffin_claw: { ...W('claw', 8, 2), ...RUIN, name: 'グリフォンのツメ', bonus: { agi: 5 }, crit: 0.03, desc: '空をかけるグリフォンの、大きなツメ。会心が出やすい。' },
   vane_fan: { ...W('fan', 8, 2), ...RUIN, name: '風見鶏のおうぎ', bonus: { agi: 8, mag: 4 }, resist: { wind: 0.8 }, desc: '風見鶏の羽のおうぎ。風の向きがわかる。風に強い。' },
   // 3階（★3）
-  icarus_wings: { ...C(8, 3), ...RUIN, name: 'イカロスのつばさ', bonus: { agi: 16, hp: 10 }, resist: { fire: 1.2, wind: 0.7 }, desc: '太陽まで飛ぼうとした少年のつばさ。とても素早くなり風に強いが、炎に少し弱い。' },
+  icarus_wings: { ...C(8, 3), ...RUIN, name: 'イカロスのつばさ', bonus: { agi: 16, hp: 10 }, resist: { fire: 1.2, wind: 0.7 }, desc: '太陽まで飛ぼうとした少年の翼。とても素早くなり風に強いが、炎に少し弱い。' },
   // 4階（★3）
   atlas_shield: { ...S(8, 3), ...RUIN, name: 'アトラスのたて', bonus: { hp: 25 }, resist: { paralyze: 0.7 }, desc: '天をささえる大男の、大きな石のたて。HPが上がり、マヒしにくい。' },
   // 5階（★3）
-  garuda_spear: { ...W('spear', 8, 3), ...RUIN, name: 'ガルーダのやり', bonus: { agi: 6 }, resist: { fire: 0.85 }, desc: '炎のつばさの神鳥ガルーダの、金のやり。炎に強い。' },
-  gaia_robe: { ...A('robe', 8, 3), ...RUIN, name: '大地のローブ', bonus: { mag: 12, heal: 12, hp: 15 }, resist: { paralyze: 0.7 }, desc: '大地の女神のもようのローブ。魔力と回復の力が上がり、マヒしにくい。' },
+  garuda_spear: { ...W('spear', 8, 3), ...RUIN, name: 'ガルーダのやり', bonus: { agi: 6 }, resist: { fire: 0.85 }, desc: '炎の翼の神鳥ガルーダの、金のやり。炎に強い。' },
+  gaia_robe: { ...A('robe', 8, 3), ...RUIN, name: '大地のローブ', bonus: { mag: 12, heal: 12, hp: 15 }, resist: { paralyze: 0.7 }, desc: '大地の女神の模様のローブ。魔力と回復の力が上がり、マヒしにくい。' },
   // 6階（★4）
   valkyrie_helm: { ...H(8, 4, true), ...RUIN, name: 'ワルキューレのかぶと', bonus: { str: 4, agi: 6 }, resist: { dark: 0.8 }, desc: '空をかける戦の女神のかぶと。力と素早さが上がり、闇に強い。' },
   raiun_staff: { ...W('staff', 8, 4), ...RUIN, name: '雷雲のつえ', bonus: { mag: 36, heal: 12 }, resist: { bolt: 0.8 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: '雷雲をよぶつえ。呪文の力がとても上がり、たたくとときどき敵がしびれる。' },
@@ -98,7 +98,7 @@ const BOSS = {
 const SKY_RARE = {
   hayate_sword: { ...W('sword', 8, 3), atk: 72, src: 'region', region: 6, name: 'ハヤテの剣', bonus: { agi: 10 }, crit: 0.03, desc: '雲の上をふきぬける、はやての風の剣。素早さが上がり、会心が出やすい。' },
   nimbus_broom: { ...W('staff', 8, 3), src: 'region', region: 6, name: 'ニンバス2000', bonus: { mag: 30, agi: 12 }, resist: { wind: 0.8 }, desc: '空を飛ぶための、とても速いほうき。つえとして使え、素早さと魔力が上がる。' },
-  wing_sandals: { ...C(8, 3), src: 'region', region: 6, name: 'つばさのサンダル', bonus: { agi: 14, def: 4 }, resist: { wind: 0.8 }, desc: '旅の神がはいていた、つばさのついたサンダル。風に強い。' },
+  wing_sandals: { ...C(8, 3), src: 'region', region: 6, name: 'つばさのサンダル', bonus: { agi: 14, def: 4 }, resist: { wind: 0.8 }, desc: '旅の神がはいていた、翼のついたサンダル。風に強い。' },
 };
 
 // ───── れん金でしか 作れない ★（data/alchemy.js の KUMOI_RECIPES）─────

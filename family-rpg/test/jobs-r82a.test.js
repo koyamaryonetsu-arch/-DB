@@ -98,7 +98,7 @@ test('第82回 A: 犬夜叉の 系統の 4つの 職業（基本職から 伝説
   assert.equal(jobReqText('bakuryuha'), '犬夜叉Lv10＋ほかの超級職1つLv10');
 });
 
-test('第82回 A: なれる じゅんばん（さいしょから 半妖の少年 → きわめると 次・伝説は ほかの 超級職も）', () => {
+test('第82回 A: なれる 順番（さいしょから 半妖の少年 → きわめると 次・伝説は ほかの 超級職も）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'hanyo_boy' });
   assert.equal(c.job, 'hanyo_boy', 'はじめに えらべる 基本職');
   assert.deepEqual(c.equip, { ...STARTER_EQUIP.hanyo_boy });
@@ -151,7 +151,7 @@ test('第82回 A: 技は 6こ（Lv1〜10・看板の 技）・つめの 技と �
     assert.equal(lvs.at(-1), 10);
     assert.equal(job.learn.at(-1)[1], `${j}_sig`);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MP`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MP`);
     assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, `${j}: 攻撃技`);
     const shape = (a) => `${a.target}|${a.weapon || ''}|${partsOf(a.effect).map((p) => [p.type, p.element || '', p.stat || (p.stats || []).join('+'), p.hits || '', p.dispel ? 'd' : ''].join(':')).join(',')}`;
     const seen = new Set();
@@ -191,7 +191,7 @@ test('第82回 A: 技は 6こ（Lv1〜10・看板の 技）・つめの 技と �
   assert.equal(battleAbilityOk({ job: 'inuyasha', jobs: {} }, 'tessaiga_user_sig', 'claw'), false);
 });
 
-test('第82回 A: 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・文字・オートでも こわれない', () => {
+test('第82回 A: 技は 全部 たたかいで 使えて、攻撃技は ダメージ・文字・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -232,13 +232,13 @@ test('第82回 A 妖怪化: つめで HP が 3わり いかに なると、命�
     assert.ok(youkaiReady(me));
     const evs = [];
     for (let i = 0; i < 400; i++) evs.push(...b.tick(50));
-    assert.ok(!evs.some((e) => e.t === 'ready' && e.id === me.id), `${j}: 「めいれいさせろ」でも コマンドが 出ない`);
+    assert.ok(!evs.some((e) => e.t === 'ready' && e.id === me.id), `${j}: 「命令させろ」でも コマンドが 出ない`);
     const acts = evs.filter((e) => e.t === 'act' && e.id === me.id);
     assert.ok(acts.length >= 2, j);
-    assert.ok(acts[0].lines.some((l) => l.includes('ようかいの血があばれだした')), j);
+    assert.ok(acts[0].lines.some((l) => l.includes('妖怪の血があばれだした')), j);
     assert.equal(acts[0].youkaiOn, me.id);
     for (const a of acts) {
-      assert.ok(a.lines.some((l) => l.includes('ようかいの血のままにあばれている')), j);
+      assert.ok(a.lines.some((l) => l.includes('妖怪の血のままにあばれている')), j);
       assert.ok(a.name === '攻撃' || ABILITIES[a.ability]?.weapon === 'fist', `${j}: つめで 攻撃 ${a.name}`);
       for (const l of a.lines) textOk(l, j);
     }
@@ -470,7 +470,7 @@ test('第82回 A ひらめき技: 4つの 職業に 1つずつ・文字・その
 });
 
 // ───────────── 合体技・試練・ひとこと・乗り物 ─────────────
-test('第82回 A: タグで 合体技に 入れる（3つ いじょう）・職業の試練・転職の ひとこと・乗り物（二またの大ねこ）', () => {
+test('第82回 A: タグで 合体技に 入れる（3つ 以上）・職業の試練・転職の 一言・乗り物（二またの大ねこ）', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 3 && JOBS[j].tags.length <= 4, j);
     const n = Object.values(DUAL_TECHS).filter((t) => t.need.some((list) => !ANY_GROUPS.has(list) && groupJobs(list).has(j))).length;

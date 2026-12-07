@@ -12,7 +12,7 @@ export const ITEMS_CASINO = {
   },
   starry_cloak: {
     name: '星空のマント', type: 'armor', rank: 5, star: true, armorType: 'cloth', def: 21, bonus: { agi: 4, mag: 4 }, resist: { sleep: 0.5 }, price: 0, sell: 500,
-    desc: '夜空のもようのマント。だれでも装備できる。素早さと魔力が上がり、ねむりにかかりにくい。',
+    desc: '夜空の模様のマント。だれでも装備できる。素早さと魔力が上がり、ねむりにかかりにくい。',
   },
   hayabusa_sword: {
     name: 'はやぶさの剣', type: 'weapon', rank: 5, star: true, cat: 'sword', atk: 33, bonus: { agi: 12 }, price: 0, sell: 600,
@@ -52,7 +52,7 @@ export const ITEMS_CASINO = {
   // ───── だいじな もの（数は c.medalSpots で 数える。メニューの 表示に 使う）─────
   small_medal: {
     name: '小さなメダル', type: 'key',
-    desc: '星のもようがきざまれた小さなメダル。世界中にかくされていて、メダル王が集めている。',
+    desc: '星の模様がきざまれた小さなメダル。世界中にかくされていて、メダル王が集めている。',
   },
 };
 

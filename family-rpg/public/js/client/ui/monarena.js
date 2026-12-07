@@ -150,7 +150,7 @@ function monInfo(m, team) {
 
 // ───────────── はじめの えらびし ─────────────
 const HELLO = {
-  rank: 'ランク戦にちょうせんする？\nそれとも、ほかのご用？',
+  rank: 'ランク戦に挑戦する？\nそれとも、ほかのご用？',
   family: '家族のチームと戦う？\nそれとも、ほかのご用？',
   reg: 'チームを登録する？\nそれとも、ほかのご用？',
 };
@@ -158,7 +158,7 @@ const MAIN_HINT = {
   rank: 'ランクFからSまで。1つのランクは、休みなしの3連戦。\n勝ち抜くと、ごほうびがもらえる。物語が進むと、上のランクが開く。',
   family: '家族が登録した4ひきと戦う。\n相手の魔物は、作戦で動く（相手が遊んでいない時でも戦える）。\n強さは「そのままの強さ」か「レベルをそろえる」から選べる。',
   reg: '自分の4ひきを登録しておくと、家族がいつでも、そのチームと戦える。\n登録は何回でもやり直せる。',
-  live: '家族と2人で闘技場に来て、その場で申し込んで戦う。\nおたがいにコマンドを選んで戦えるよ。\n（今、じゅんびをしているところ）',
+  live: '家族と2人で闘技場に来て、その場で申し込んで戦う。\nおたがいにコマンドを選んで戦えるよ。\n（今、準備をしているところ）',
   rule: '闘技場のきまりを聞く。',
   exit: '',
 };
@@ -166,12 +166,12 @@ const MAIN_HINT = {
 function mainItems(ctx) {
   const extra = MONARENA_EXTRA.filter((x) => !x.show || x.show(ctx));
   const items = [
-    { value: 'rank', label: 'ランク戦にちょうせん' },
+    { value: 'rank', label: 'ランク戦に挑戦' },
     { value: 'family', label: '家族の登録チームと戦う' },
     { value: 'reg', label: 'チームを登録する' },
     ...extra.map((x) => ({ value: x.value, label: x.label, hint: x.hint, extra: x })),
   ];
-  if (!extra.some((x) => x.value === 'live')) items.push({ value: 'live', label: 'その場で家族と対戦', right: 'じゅんび中', rightCls: 'locked', disabled: true });
+  if (!extra.some((x) => x.value === 'live')) items.push({ value: 'live', label: 'その場で家族と対戦', right: '準備中', rightCls: 'locked', disabled: true });
   items.push({ value: 'rule', label: '闘技場のきまり' }, { value: 'exit', label: 'やめる' });
   return items;
 }
@@ -204,7 +204,7 @@ function mainInfo(ctx, it) {
 
 const RULES = [
   'ここで戦うのは、きみが育てた魔物だけ。\n人は、戦いには出ないよ。',
-  '魔物は4ひきまで。ふだんと同じように、その魔物の作戦で動く。\n作戦が「めいれいさせろ」なら、きみがコマンドを選ぶんだ。',
+  '魔物は4ひきまで。ふだんと同じように、その魔物の作戦で動く。\n作戦が「命令させろ」なら、きみがコマンドを選ぶんだ。',
   'パーティーの魔物でも、馬車の魔物でも、あずかり所の魔物でも出られるよ。\n戦う前に、いつでもチームを選びなおせる。',
 ];
 
@@ -217,7 +217,7 @@ export async function monArenaUI(game, data = {}) {
   const st = await svc(game, { action: 'status' });
   if (ct.closed) return;
   if (!st?.ok) {
-    await ct.say(st?.text && st.text !== '通信がおくれています' ? st.text : 'ごめんね、今は受付のじゅんびをしているところなんだ。\nまた後で来てね。');
+    await ct.say(st?.text && st.text !== '通信がおくれています' ? st.text : 'ごめんね、今は受付の準備をしているところなんだ。\nまた後で来てね。');
     await ct.tap(2600);
     ct.close();
     return;

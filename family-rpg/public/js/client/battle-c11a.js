@@ -95,7 +95,7 @@ export function c11aHtml(foes = [], allies = [], me = null) {
     }
     const held = clocks.filter((k) => k.wound && k.holder === me);
     if (cap.dizzy11 > 0) {
-      tx = `${CAPTAIN_SHORT}が目を回している！今だ、いっせいにこうげき！`;
+      tx = `${CAPTAIN_SHORT}が目を回している！今だ、一斉に攻撃！`;
       cls += ' good';
     } else if (cap.anchor11 && cap.anchorAim11) {
       tx = cap.anchorAim11 === me ? '「いかりなげ」があなたに来る！「防御」でふせげる' : `「いかりなげ」が${nameOf(cap.anchorAim11)}に来る！「防御」でふせげる`;
@@ -257,7 +257,7 @@ export function c11aPresent(scene, ev) {
   if (ev.c11aFang && !ev.c11aFang.guard) scene.shake?.(700, 8);
   const me = myId(scene);
   const say = [
-    ev.c11aBite?.cap && [(t) => good(t, 'sparkle'), 'ガブッ！サメが船長にかみついた！今だ、こうげき！'],
+    ev.c11aBite?.cap && [(t) => good(t, 'sparkle'), 'ガブッ！サメが船長にかみついた！今だ、攻撃！'],
     ev.c11aBite && !ev.c11aBite.cap && [warn, ev.c11aBite.guard ? 'ガブッ！サメにかまれた…（身を守って、こらえた！）' : 'ガブッ！サメにかまれた…！'],
     ev.c11aThrow && [warn, ev.c11aThrow.to === me ? `時計が、あなたに投げられた！（あと${ev.c11aThrow.n}）` : `時計が投げられた！（あと${ev.c11aThrow.n}）`],
     ev.c11aPass?.ok && [(t) => good(t, 'sparkle'), '時計を、船長に投げ返した！'],

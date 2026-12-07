@@ -32,7 +32,7 @@ const GEAR = {
   r88_cn_kyogoku: { ...armor('gi', 'mei'), ...C, name: '京極の空手着', fx: [{ k: 'counter', v: 6 }], bonus: { str: 6 }, desc: '空手の試合で400回戦って一度も負けなかった、「けりの貴公子」の空手着。ときどきやりかえす。' },
   r88_cn_knit: { ...head('mei'), ...C, name: '黒いニットぼう', fx: [{ k: 'crit', v: 6 }], bonus: { agi: 4 }, desc: 'ねらった所はのがさない、たよれるFBIの人の黒いニットぼう。会心の一撃が出やすい。' },
   r88_cn_apron: { ...armor('cloth', 'fu3'), ...C, name: 'ポアロのエプロン', fx: [{ k: 'regen', v: 4 }], desc: '探偵事務所の下の喫茶店「ポアロ」のエプロン。店員さんのサンドイッチは、とてもおいしい。行動するたびにHPが少し回復する。' },
-  r88_cn_hakui: { ...armor('robe', 'fu3'), ...C, name: '灰原の白衣', bonus: { mag: 10 }, desc: '博士の家にくらす、ふしぎな女の子の白衣。薬にとてもくわしい。攻撃魔力が上がる。' },
+  r88_cn_hakui: { ...armor('robe', 'fu3'), ...C, name: '灰原の白衣', bonus: { mag: 10 }, desc: '博士の家にくらす、不思議な女の子の白衣。薬にとてもくわしい。攻撃魔力が上がる。' },
   r88_cn_kuro: { ...armor('cloth', 'mei'), ...C, name: '黒ずくめの服', fx: [{ k: 'res_dark', v: 6 }], bonus: { agi: 6 }, desc: 'いつも黒い服を着た、なぞの組織の服。だれでも装備できる。闇に強い。' },
   r88_cn_apto: { ...acc('mei'), ...C, name: '小さくなる薬', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 12, str: -10 }, desc: 'なぞの組織が作った、体が小さくなってしまうふしぎな薬。小さくなると敵の攻撃をかわしやすくなるが、力が下がる。' },
   r88_cn_unaju: { ...acc('fu3'), ...C, name: 'うな重', fx: [{ k: 'regen', v: 4 }], bonus: { hp: 10 }, desc: '探偵団の大きな男の子の大好物。うなぎがのったごはん。行動するたびにHPが少し回復する。' },

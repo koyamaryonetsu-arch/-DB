@@ -135,7 +135,7 @@ export function openShiori(menu) {
         if (t2) top.append(el('div', { class: 'sh-note', text: t2 }));
         if (st.objective) top.append(el('div', { class: 'sh-note', text: `つぎの目標：${st.objective}` }));
         if (st.where) top.append(el('div', { class: 'sh-where', text: `場所：${st.where}` }));
-        if (st.hint) top.append(el('div', { class: 'sh-hint', text: `仲間のひとこと：${st.hint}` }));
+        if (st.hint) top.append(el('div', { class: 'sh-hint', text: `仲間の一言：${st.hint}` }));
         // 第80回 E班: ボスに 負けた 時に 出た ヒント（勝つと 消える）
         for (const b of st.bossHints || []) b.hints.forEach((h, i) => top.append(el('div', { class: 'sh-hint', text: `ボスのヒント${i + 1}：${h}` })));
         if (st.end) top.append(el('div', { class: 'sh-note', text: '物語の続きは、アップデートを待とう。それまでは、寄り道やいらいを楽しもう！' }));

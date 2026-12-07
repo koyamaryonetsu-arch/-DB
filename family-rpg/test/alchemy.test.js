@@ -105,7 +105,7 @@ test('錬金でしか 作れない ★装備: 10〜15こ（★2〜★4）。材�
   for (let t = 2; t <= 7; t++) assert.ok(rankOf(t) >= rankOf(t - 1), `第${t}章`);
 });
 
-test('ボスの 品: かならず 落とす。強さは その章の 店の いちばん よい 品と おなじ くらい ＋ とくせい 1つ（★2）', () => {
+test('ボスの 品: かならず 落とす。強さは その章の 店の 一番 よい 品と おなじ くらい ＋ とくせい 1つ（★2）', () => {
   assert.equal(BOSS_RARE_N, 1);
   assert.equal(REGION_RARE_N, 500);
   const shopBest = (it) => {
@@ -152,7 +152,7 @@ test('同じ 武具を 2つ: きたえられる 回数が 1 ふえる（3回ま�
   assert.equal(maxPlus('stardust_sword', null), 3, 'ほかの 人は かわらない');
   assert.ok(canUpgrade('stardust_sword+3', c) && !upgradeCost('stardust_sword+3', c).limit && upgradeCost('stardust_sword+3', null).limit);
   assert.equal(upgradeCost('stardust_sword+4', c).to, 'stardust_sword+5');
-  assert.equal(upgradeCost('stardust_sword+5', c).limit, true, '第65回: 上限の あとは 限界とっぱ');
+  assert.equal(upgradeCost('stardust_sword+5', c).limit, true, '第65回: 上限の あとは 限界突破');
   assert.equal(rarityOf('stardust_sword+5'), rarityOf('stardust_sword'));
   c.alchemy.cap.stardust_sword = CAP_UP_MAX;
   assert.equal(matchPot(['stardust_sword', 'stardust_sword'], c).why, 'capMax');
@@ -216,7 +216,7 @@ test('生まれ変わり（かくし要素）: 1だん目は 錬金がまで「�
     assert.ok(starsOf(rb.to) > starsOf(from), '2だん目は ★が ふえる');
   }
   // あかがねの剣（ランク4・+3まで）は +6 まで きたえられ、+6 を きたえると 太陽の剣
-  assert.equal(maxPlus('akagane_sword', null), 3, '説明には +3 まで（ひみつ）');
+  assert.equal(maxPlus('akagane_sword', null), 3, '説明には +3 まで（秘密）');
   assert.equal(forgeTop('akagane_sword', null), 6);
   const c4 = upgradeCost('akagane_sword+3', null);
   assert.ok(c4 && c4.to === 'akagane_sword+4' && c4.over && !c4.reborn);
@@ -289,7 +289,7 @@ test('錬金がま: カモメ港に 着いたら 鍛冶屋で もらえる。も
   await bot.settle();
 });
 
-test('錬金がま: 入れる → 歩くと 完成（知らせ・ふくろ）。知らない 組み合わせは 当たれば 新しい レシピ。はずれは 入れられない', async () => {
+test('錬金がま: 入れる → 歩くと 完成（知らせ・袋）。知らない 組み合わせは 当たれば 新しい レシピ。はずれは 入れられない', async () => {
   const { world, bot, c } = await solo();
   assert.equal(svc(bot, { kind: 'alchemy', action: 'status' }).ok, false, 'かまが ない');
   givePot(c);

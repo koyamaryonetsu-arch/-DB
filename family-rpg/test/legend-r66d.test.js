@@ -117,7 +117,7 @@ test('第66回 D班の 職業: 5つの 伝説の職業（もとの 超級職の 
   const at = NEW.map((j) => LEGEND_ORDER.indexOf(j));
   assert.ok(at[0] > LEGEND_ORDER.indexOf('hall_of_fame'));
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
-  assert.equal(jobReqText('gekka'), 'かいとうキッドLv10＋ほかの超級職1つLv10');
+  assert.equal(jobReqText('gekka'), '怪盗キッドLv10＋ほかの超級職1つLv10');
   assert.equal(jobReqText('kappa_king'), 'はなかっぱ（筋肉ニンニク）Lv10＋ほかの超級職1つLv10');
   assert.equal(jobReqText('truth_gate'), '鋼の錬金術師Lv10＋ほかの超級職1つLv10');
   // ロゼッタは 星の 乗り物（ほうき星）にも 乗れる
@@ -127,7 +127,7 @@ test('第66回 D班の 職業: 5つの 伝説の職業（もとの 超級職の 
   assert.match(JOBS.truth_gate.desc, /錬金がま/);
 });
 
-test('第66回 D班の 職業: ロゼッタは 男の子だと ギャラクシーマリオ（名前・うわさ・ひとこと・師匠の ことば・看板の 技）。ほかは 男女 おなじ', () => {
+test('第66回 D班の 職業: ロゼッタは 男の子だと ギャラクシーマリオ（名前・うわさ・一言・師匠の 言葉・看板の 技）。ほかは 男女 おなじ', () => {
   const R = JOBS.rosetta;
   assert.equal(jobLabel('rosetta', { job: 'rosetta', look: GIRL }), 'ロゼッタ');
   assert.equal(jobLabel('rosetta', { job: 'rosetta', look: BOY }), 'ギャラクシーマリオ');
@@ -152,7 +152,7 @@ test('第66回 D班の 職業: ロゼッタは 男の子だと ギャラクシ�
   }
 });
 
-test('第66回 D班の 職業: なれる じゅんばん（もとの 超級職を きわめると うわさ・ほかの 超級職も 1つ きわめると なれる）', () => {
+test('第66回 D班の 職業: なれる 順番（もとの 超級職を きわめると うわさ・ほかの 超級職も 1つ きわめると なれる）', () => {
   for (const id of NEW) {
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
     const from = TREE[id][1];
@@ -189,7 +189,7 @@ test('第66回 D班の 職業: 強さは 今の 伝説の職業の はんい（�
 });
 
 // ───────────── 技 ─────────────
-test('第66回 D班の 技: 7つ（Lv1〜10）・Lv10 が いちばん MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
+test('第66回 D班の 技: 7つ（Lv1〜10）・Lv10 が 一番 MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -198,14 +198,14 @@ test('第66回 D班の 技: 7つ（Lv1〜10）・Lv10 が いちばん MP・看�
     assert.equal(job.learn.length, 7);
     assert.deepEqual(job.learn.map(([l]) => l), [1, 2, 3, 5, 7, 8, 10]);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
     assert.equal(ABILITIES[sig].anim, sig);
     assert.equal(abilityRole(ABILITIES[sig]), 'dmg');
     assert.equal(ABILITIES[sig].target, 'enemies', '看板の 技は 敵全体');
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, `${j}: 攻撃技 3つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, `${j}: 攻撃技 3つ 以上`);
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
       mine.add(id);
@@ -249,7 +249,7 @@ test('第66回 D班の 技: 7つ（Lv1〜10）・Lv10 が いちばん MP・看�
     assert.ok(partsOf(a.effect)[0].mult >= 2.2, o);
     for (const s of [a.name, a.desc, a.cast]) textOk(s, o);
   }
-  assert.deepEqual([...mine].sort(), Object.keys(R66D_ABILITIES).sort(), 'abilities-r66d.js の 技は ぜんぶ どれかの 職業で 使う');
+  assert.deepEqual([...mine].sort(), Object.keys(R66D_ABILITIES).sort(), 'abilities-r66d.js の 技は 全部 どれかの 職業で 使う');
   // 職業の 味（家族の ねがい）
   const has = (j, f) => JOBS[j].learn.some(([, id]) => partsOf(ABILITIES[id].effect).some(f));
   const evaSelf = (j) => JOBS[j].learn.some(([, id]) => ABILITIES[id].target === 'self' && partsOf(ABILITIES[id].effect).some((p) => p.stat === 'eva'));
@@ -263,7 +263,7 @@ test('第66回 D班の 技: 7つ（Lv1〜10）・Lv10 が いちばん MP・看�
   assert.ok(JOBS.rosetta.learn.filter(([, id]) => /チコ|流れ星|星/.test(ABILITIES[id].name + ABILITIES[id].desc)).length >= 5, 'ロゼッタ: 流れ星と チコ');
 });
 
-test('第66回 D班の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第66回 D班の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -348,7 +348,7 @@ test('第66回 D班の ひらめき技: 5つの 職業に 2つずつ・データ
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと ─────────────
-test('第66回 D班の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（まぼろしの 倍率・師匠の ことば）・転職の ひとこと', () => {
+test('第66回 D班の 職業: タグで 合体技に 入れる（3つ 以上）・職業の試練（まぼろしの 倍率・師匠の 言葉）・転職の 一言', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 2 && JOBS[j].tags.length <= 4, j);
     const fromTags = JOBS[TREE[j][1]].tags.filter((x) => x !== 'work' && x !== 'guard');
@@ -454,7 +454,7 @@ test('第66回 D班の 絵: 5つの 職業（男女・4方向・はみ出さな�
 });
 
 // ───────────── えんしゅつ ─────────────
-test('第66回 D班の えんしゅつ: 看板の 技・大事な 技の えんしゅつは ぜんぶ ある・音・つなぎ・こわれない・文字', () => {
+test('第66回 D班の えんしゅつ: 看板の 技・大事な 技の えんしゅつは 全部 ある・音・つなぎ・こわれない・文字', () => {
   const used = new Set();
   for (const id of [...Object.keys(R66D_ABILITIES), ...Object.keys(HIRA_R66D_ABILITIES)]) used.add(ABILITIES[id].anim);
   for (const anim of R66D_ANIMS) assert.ok(used.has(anim), `${anim} は どれかの 技で 使う`);

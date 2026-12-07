@@ -109,18 +109,18 @@ test('第29回の 職業: 職業の 木（id・名前・ランク・なる じ�
   assert.match(jobReqText('himura'), /^人斬り抜刀さいLv10$/);
   assert.match(jobReqText('hiten'), /^ひ村抜刀さいLv10＋ほかの超級職1つLv10$/);
   const title = readFileSync(new URL('../public/js/client/ui/title.js', import.meta.url), 'utf8');
-  assert.match(title, /rurouni: '[^']+'/, '作る画面の ひとこと');
+  assert.match(title, /rurouni: '[^']+'/, '作る画面の 一言');
   const services = readFileSync(new URL('../public/js/client/ui/services.js', import.meta.url), 'utf8');
   assert.ok(services.includes('${LEGEND_ORDER.length}こ'), '神殿の 伝説の 一覧（第66回から 数で 出す。LEGEND_ORDER に 入っていれば よい）');
 });
 
-test('第29回の 職業: なれる じゅんばん（るろうに剣士は はじめから → 人斬り → ひ村 → 飛天）', () => {
+test('第29回の 職業: なれる 順番（るろうに剣士は はじめから → 人斬り → ひ村 → 飛天）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'rurouni' });
   assert.equal(c.job, 'rurouni', 'はじめから えらべる');
   assert.equal(jobUnlocked(c, 'hitokiri'), false);
   master(c, 'rurouni');
   assert.equal(jobUnlocked(c, 'hitokiri'), true);
-  assert.equal(jobKnown(c, 'himura'), false, 'ひ村抜刀さいは まだ ひみつ');
+  assert.equal(jobKnown(c, 'himura'), false, 'ひ村抜刀さいは まだ 秘密');
   master(c, 'hitokiri');
   assert.equal(jobKnown(c, 'himura'), true, '人斬りを きわめると うわさ');
   assert.equal(jobUnlocked(c, 'himura'), true);
@@ -162,7 +162,7 @@ test('第29回の 職業: 強さは 同じ ランクの 今の 職業の はん�
 });
 
 // ───────────── 技 ─────────────
-test('第29回の 技: 5〜6こ・Lv10 が いちばん MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない', () => {
+test('第29回の 技: 5〜6こ・Lv10 が 一番 MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -175,7 +175,7 @@ test('第29回の 技: 5〜6こ・Lv10 が いちばん MP・看板の 技・攻
     assert.equal(lvs[0], 1);
     assert.equal(lvs[lvs.length - 1], 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が 一番 MPを 使う`);
     assert.ok(mps.slice(0, -1).every((m) => m < mps[mps.length - 1]));
     // 看板の 技
     const sig = `${j}_sig`;
@@ -212,12 +212,12 @@ test('第29回の 技: 5〜6こ・Lv10 が いちばん MP・看板の 技・攻
       }
     }
   }
-  assert.deepEqual([...mine].sort(), Object.keys(JOB8_ABILITIES).sort(), 'abilities-jobs8.js の 技は ぜんぶ どれかの 職業で 覚える');
+  assert.deepEqual([...mine].sort(), Object.keys(JOB8_ABILITIES).sort(), 'abilities-jobs8.js の 技は 全部 どれかの 職業で 覚える');
   // クスッと する 技（おろ？・おせんたくでござる・お茶にするでござる・白いマントをぬぐ）
   for (const n of ['おろ？', 'おせんたくでござる', 'お茶にするでござる', '白いマントをぬぐ']) assert.ok(Object.values(JOB8_ABILITIES).some((a) => a.name === n), n);
 });
 
-test('第29回の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第29回の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -318,7 +318,7 @@ test('第29回の ひらめき技は たたかいで 使えて、元の 技を �
   }
 });
 
-test('ひらめき技: tier1 いじょうの どの 職業にも ひらめき技が ある（第29回の 3つも）', () => {
+test('ひらめき技: tier1 以上の どの 職業にも ひらめき技が ある（第29回の 3つも）', () => {
   for (const j of ALL_JOBS.filter((x) => tierOf(x) >= 1)) {
     const own = Object.keys(HIRAMEKI).filter((id) => {
       const a = ABILITIES[id];
@@ -332,7 +332,7 @@ test('ひらめき技: tier1 いじょうの どの 職業にも ひらめき技
 // ───────────── 合体技 ─────────────
 const jobsOf = (id, g) => new Set(DUAL_TECHS[id].need[g].map((k) => ABILITIES[k]?.job).filter(Boolean));
 
-test('第29回の 合体技: 4つの 職業の 技が 今の 組（剣・回復・守り）に 入る・新しい 合体技 2こ（ぜんぶで 37こ いない）', () => {
+test('第29回の 合体技: 4つの 職業の 技が 今の 組（剣・回復・守り）に 入る・新しい 合体技 2こ（全部で 37こ いない）', () => {
   // 今の 組（「攻撃の技（どの職業でも）」いがい）に 入っている
   const ATTACK_NAME = '攻撃の技（どの職業でも）';
   const groups = [...DUAL_GROUP_NAMES].filter(([, nm]) => nm !== ATTACK_NAME);

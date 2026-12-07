@@ -20,7 +20,7 @@ export const FRIENDS_C10C = {
     growth: { hp: 1.0, mp: 0.5, str: 1.2, def: 0.95, agi: 1.3, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm10c_ry_glide'], [9, 'baikiruto'], [14, 'sukara'], [20, 'm10c_ry_sting']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'よぞらエイ。仲間になると、夜空の散歩に、せなかへ乗せてくれる。',
+    note: 'よぞらエイ。仲間になると、夜空の散歩に、背中へ乗せてくれる。',
   },
   c10c_puff: {
     rate: 1 / 12, mix: ['slime'], names: ['ゴロタ', 'ピカクモ', 'ムラサメ', 'ゴロン'],
@@ -62,7 +62,7 @@ export const FRIENDS_C10C = {
     growth: { hp: 1.3, mp: 0.4, str: 1.3, def: 1.45, agi: 0.6, mag: 0.4, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm10c_hw_spear'], [9, 'sukara'], [14, 'm10c_hw_guard'], [20, 'm10c_hw_march']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'とりでのはにわ兵。仲間になると、家の前に立って、まじめに見張りをしてくれる。',
+    note: 'とりでのはにわ兵。仲間になると、家の前に立って、真面目に見張りをしてくれる。',
   },
 };
 

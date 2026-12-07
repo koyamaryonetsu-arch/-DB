@@ -68,7 +68,7 @@ export const TOKEI_ABILITIES = {
   },
   m6t_cr_tick: {
     name: 'ねじまきの音', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'debuff', stat: 'agi', mult: 0.75, chance: 0.5 }, cast: '{a}のせなかのねじが、ギィ…ギィ…と回った…\nみんなの動きが、にぶくなっていく…', anim: 'a6t_tick',
+    effect: { type: 'debuff', stat: 'agi', mult: 0.75, chance: 0.5 }, cast: '{a}の背中のねじが、ギィ…ギィ…と回った…\nみんなの動きが、にぶくなっていく…', anim: 'a6t_tick',
     desc: 'ねじの音で、敵みんなの素早さを下げることがある。',
   },
   // 時の かね（カリヨンが 4回 動くと かならず。battle-tokei.js の tokeiTurnStart が えらぶ）:

@@ -77,8 +77,8 @@ function laneMap(id, name, rows, P, table, extra) {
 
 function buildG1() {
   const P = { ...C9D_POS.c9d_g1, hallY: 33 };
-  const m = laneMap(C9D_MAP.g1, 'ふたごの道　1階', G1_ROWS, P, C9D_TABLE.lane);
-  m.areaName = (x, y) => (y >= 33 ? 'ふたごの道　1階' : x < 15 ? 'ふたごの道　左の道' : 'ふたごの道　右の道');
+  const m = laneMap(C9D_MAP.g1, '双子の道　1階', G1_ROWS, P, C9D_TABLE.lane);
+  m.areaName = (x, y) => (y >= 33 ? '双子の道　1階' : x < 15 ? '双子の道　左の道' : '双子の道　右の道');
   const E = P.exit;
   m.warps.push({ x: E.x, y: E.y, to: { map: C9C_MAP.river, x: SHORE_DOOR9D.x + 0.5, y: SHORE_DOOR9D.y + 1.5, dir: 'down' } });
   m.links.push({ x: E.x, y: E.y, to: C9C_MAP.river });
@@ -93,8 +93,8 @@ function buildG1() {
 }
 function buildG2() {
   const P = { ...C9D_POS.c9d_g2, hallY: 27 };
-  const m = laneMap(C9D_MAP.g2, 'ふたごの道　2階', G2_ROWS, P, C9D_TABLE.lane2);
-  m.areaName = (x, y) => (y >= 27 ? 'ふたごの道　2階' : y <= 5 && x >= 8 && x <= 22 ? 'ふたごの道　北の出口' : x < 15 ? 'ふたごの道　左の道' : 'ふたごの道　右の道');
+  const m = laneMap(C9D_MAP.g2, '双子の道　2階', G2_ROWS, P, C9D_TABLE.lane2);
+  m.areaName = (x, y) => (y >= 27 ? '双子の道　2階' : y <= 5 && x >= 8 && x <= 22 ? '双子の道　北の出口' : x < 15 ? '双子の道　左の道' : '双子の道　右の道');
   const S = P.stairs;
   m.tiles[S.y * m.w + S.x] = T.STAIRS_DOWN;
   const S1 = C9D_POS.c9d_g1.stairs;
@@ -120,7 +120,7 @@ const GRAVE_LEGEND = {
 function buildGrave() {
   const P = C9D_POS.c9d_grave;
   const t = parseRows16(GRAVE_ROWS, GRAVE_LEGEND);
-  const m = base(C9D_MAP.grave, '星のはかば', t, {
+  const m = base(C9D_MAP.grave, '星の墓場', t, {
     bgm: C9D_TRACKS.grave, theme: 'c9d_grave', bg2d: '#06061a', sky3d: { bg: '#05051a', fog: 0x0a0a24 },
     c9dGrave: true, dark: false,
   });

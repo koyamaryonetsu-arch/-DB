@@ -120,12 +120,12 @@ export function itemDetail(id, mons = null, who = null) {
   const w = whoCanEquip(id, mons, who);
   if (w) lines.push(w);
   // ふしぎなかじ
-  if (it.plus) lines.push(`ふしぎな鍛冶で${it.plus}回きたえてある（+${it.plus}）`);
+  if (it.plus) lines.push(`不思議な鍛冶で${it.plus}回きたえてある（+${it.plus}）`);
   // きたえられる 回数（ランクで きまる。data/forge.js の maxPlus）。店で 買える 品（★1）は きたえられない（第35回）
   const top = maxPlus(id);
-  if (top && (it.plus || 0) < top) lines.push(`ふしぎな鍛冶で+${top}まできたえられる`);
+  if (top && (it.plus || 0) < top) lines.push(`不思議な鍛冶で+${top}まできたえられる`);
   else if (!top && isShopItem(id) && ['weapon', 'armor', 'shield', 'head'].includes(it.type)) lines.push('店の品（★1）なので、きたえられない');
-  if (it.type === 'mat') lines.push('ふしぎな鍛冶の素材（ルミナの町・カモメ港の鍛冶屋で使う）');
+  if (it.type === 'mat') lines.push('不思議な鍛冶の素材（ルミナの町・カモメ港の鍛冶屋で使う）');
   return lines.filter(Boolean).join('\n');
 }
 
@@ -180,9 +180,9 @@ export function gearSummary(id, { char = null, mons = null, who = null, can = nu
   more.push(...r88.more);
   const w = whoCanEquip(id, mons, who);
   if (w) more.push(w);
-  if (it.plus) more.push(`ふしぎな鍛冶で${it.plus}回きたえてある（+${it.plus}）`);
+  if (it.plus) more.push(`不思議な鍛冶で${it.plus}回きたえてある（+${it.plus}）`);
   const top = maxPlus(id);
-  if (top && (it.plus || 0) < top) more.push(`ふしぎな鍛冶で+${top}まできたえられる`);
+  if (top && (it.plus || 0) < top) more.push(`不思議な鍛冶で+${top}まできたえられる`);
   else if (!top && isShopItem(id) && ['weapon', 'armor', 'shield', 'head'].includes(it.type)) more.push('店の品（★1）なので、きたえられない');
   return { stats, rank, cat, can: canText, fx, more: more.filter(Boolean) };
 }

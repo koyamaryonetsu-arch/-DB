@@ -72,7 +72,7 @@ test('洞窟の 魔物: Lv36〜40 は 第7章（第1幕・第2幕）の ふつ�
       used.add(sp);
     }
   }
-  assert.equal(used.size, c7.size, '第7章の 魔物 15しゅ ぜんぶ');
+  assert.equal(used.size, c7.size, '第7章の 魔物 15しゅ 全部');
   for (let lv = TM_C7_FROM; lv <= 40; lv++) {
     for (const th of THEME_KEYS) {
       assert.deepEqual(tmPoolOf(lv, th), TM_THEMES[th].c7);
@@ -213,7 +213,7 @@ test('闘技場 ランク11 は 第7章クリアと ランク10 で 開く（そ
   assert.ok(rankOpen(11, flag, c).ok);
 });
 
-test('白銀の大王者の しかけ: こおっている 間は 炎 いがい 効きにくい・炎で とける（大ふぶきも 止まる）・雪の子が また こおらせる', () => {
+test('白銀の大王者の しかけ: こおっている 間は 炎 いがい 効きにくい・炎で とける（大吹雪も 止まる）・雪の子が また こおらせる', () => {
   const me = newCharacter({ id: 'p1', name: 'ヒナ', job: 'warrior' });
   gainExp(me, expForLevel(80));
   fullHeal(me);
@@ -243,7 +243,7 @@ test('白銀の大王者の しかけ: こおっている 間は 炎 いがい �
   const e3 = ev();
   arenaDamage(b, p, king, 10, { element: 'fire' }, e3);
   assert.equal(king.arFrozen, false);
-  assert.equal(king.telegraph, null, '大ふぶきが 止まる');
+  assert.equal(king.telegraph, null, '大吹雪が 止まる');
   assert.ok(e3.postLines.some((l) => l.includes('とけた')) && e3.postLines.some((l) => l.includes('止まった')), e3.postLines.join(' / '));
   assert.equal(king.resist.fire, MONSTERS.ar_boreas.resist.fire, '炎の 効きぐあいは もとに');
   // とけている 間は thawMult ばい

@@ -19,7 +19,7 @@ export function sdBoardUI(game, data) {
     root.append(el('div', { class: 'win svc-head' }, el('span', { class: 'gold', text: title }), el('span', { class: 'svc-right' }), closeBtn));
     const main = el('div', { class: 'win main scroll sd-board' });
     root.append(main);
-    main.append(el('div', { class: 'sd-board-lead muted small', text: 'ひみつのダンジョンで、いちばん深く行けた階' }));
+    main.append(el('div', { class: 'sd-board-lead muted small', text: '秘密のダンジョンで、一番深く行けた階' }));
     const rows = Array.isArray(data.rows) ? data.rows : [];
     if (!rows.length) main.append(el('div', { class: 'muted', text: 'まだだれも記録がない。\n1番乗りをめざそう！' }));
     const list = el('div', { class: 'sd-rows' });
@@ -33,8 +33,8 @@ export function sdBoardUI(game, data) {
         el('span', { class: 'sd-sub muted small', text: `${sdDate(r.at)}　${withText}` })));
     }
     main.append(list);
-    main.append(el('div', { class: 'sd-me', text: `${data.me?.name || ''}の記録: ${data.me?.text || 'まだ記録がない'}${data.me?.tries ? `（ちょうせん${data.me.tries}回）` : ''}\n${sdStartText(data.me?.save)}` }));
-    main.append(el('div', { class: 'detail small', text: '5階ごとの休み所に初めて着くと、大きなごほうび。\n休み所のようせいに話して「この階を記録して地上へもどる」と、次は案内人から、その階で始められます。とちゅうの階から始めても、いちばん深く行けた階が記録になります。\nパーティーで入ると、いっしょにいた家族みんなの記録になります（何階から始めるかはリーダーが選ぶ。みんなが記録した階まで）。\nリレミトかみちびきの糸を使うと、入口へもどれます（いちばん深く行けた階の記録は、のこります）。' }));
+    main.append(el('div', { class: 'sd-me', text: `${data.me?.name || ''}の記録: ${data.me?.text || 'まだ記録がない'}${data.me?.tries ? `（挑戦${data.me.tries}回）` : ''}\n${sdStartText(data.me?.save)}` }));
+    main.append(el('div', { class: 'detail small', text: '5階ごとの休み所に初めて着くと、大きなごほうび。\n休み所のようせいに話して「この階を記録して地上へもどる」と、次は案内人から、その階で始められます。途中の階から始めても、一番深く行けた階が記録になります。\nパーティーで入ると、いっしょにいた家族みんなの記録になります（何階から始めるかはリーダーが選ぶ。みんなが記録した階まで）。\nリレミトかみちびきの糸を使うと、入口へもどれます（一番深く行けた階の記録は、のこります）。' }));
     const menu = new ListMenu(game.input, {
       items: [{ label: '閉じる', value: 'close' }],
       sound: (x) => game.audio?.sfx(x),

@@ -199,7 +199,7 @@ test('第80回 F: 時の広間は 強さで パートが ふえる（0.4 ベル�
   assert.deepEqual(tr.night, {});
 });
 
-test('第80回 F: 時の広間の 強さ ＝ クリアした つばさの 数（SceneAudio）', () => {
+test('第80回 F: 時の広間の 強さ ＝ クリアした 翼の 数（SceneAudio）', () => {
   assert.deepEqual(HALL_WING_FLAGS, ['c8w_moon', 'c8w_fire', 'c8w_iron', 'c8w_ice']);
   assert.equal(hallIntensity(() => false), 0.4);
   assert.equal(hallIntensity((f) => f === 'c8w_ice'), 0.55);
@@ -324,7 +324,7 @@ const steps = (notes) => notes.slice(1).map((m, i) => m - notes[i]);
 const firstNotes = (str, n) => String(str).trim().split(/\s+/).filter((t) => !t.startsWith('r:')).slice(0, n).map((t) => Math.round(midiOf(440 * 2 ** ((({ C: 0, 'C#': 1, D: 2, Eb: 3, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, Ab: 8, A: 9, Bb: 10, B: 11 })[/^([A-G][#b]?)/.exec(t)[1]] + 12 * (Number(/(-?\d):/.exec(t)[1]) + 1) - 69) / 12))));
 const leadOf = (tr, sec) => (Array.isArray(tr.sections[sec]) ? tr.sections[sec][0] : tr.sections[sec].ch[0]);
 
-test('第80回 F: つばさの 思い出の 区切りに 4つの ダンジョンの 動機・回廊に 2つの フィールドの 動機・エンディングは 勝利と 町の 動機', () => {
+test('第80回 F: 翼の 思い出の 区切りに 4つの ダンジョンの 動機・回廊に 2つの フィールドの 動機・エンディングは 勝利と 町の 動機', () => {
   const wingMem = leadOf(_TRACKS.c8r_wing, 'mem').split(/\s+/);
   // 4小節ずつ（1小節 = 16）に 分けて、それぞれの 頭 4音が もとの 動機と 同じ 動き
   const barsOf = (tokens) => {

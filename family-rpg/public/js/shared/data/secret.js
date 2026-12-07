@@ -38,7 +38,7 @@ import { dqKeyDue } from './companions-dqm.js';
 import { newPackedSeed } from './secret-themes.js';
 
 export const SD_GATE = 'sd_gate';
-export const SD_NAME = 'ひみつのダンジョン';
+export const SD_NAME = '秘密のダンジョン';
 export const SD_OPEN_FLAG = 'c1_town'; // ルミナの町に 着いたら 入口が 開く
 export const SD_REST_EVERY = 5; // 5階ごとに 休み所
 export const SD_GUARD_EVERY = 10; // 10階ごとの 休み所に 番人

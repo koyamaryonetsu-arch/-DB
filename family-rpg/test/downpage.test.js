@@ -49,7 +49,7 @@ test('止まっている 時の ページ: 家の PC まで とどかない（�
   assert.match(pc.text, /login\.tailscale\.com\/admin\/machines/);
   // 開いている アドレス（PC の 名前を かえると アドレスも かわる）
   assert.match(pc.text, /このページのアドレス（kizuna\.taile0000\.ts\.net）/);
-  assert.match(pc.text, /example\.github\.io\/kizuna/, 'ひとりで遊ぶサイトへの ボタン');
+  assert.match(pc.text, /example\.github\.io\/kizuna/, '一人で遊ぶサイトへの ボタン');
   // PC には とどいたが、家族サーバーが 止まっている（Tailscale が 502 を 返す）
   for (const status of [502, 503, 504]) {
     const sv = await swNavigate({ result: new Response('', { status }) });
@@ -122,7 +122,7 @@ test('PC の スリープの 設定: powercfg の 出力を 読んで、電源�
   assert.match(w[0], /30分たつとスリープします/);
   assert.match(w.join('\n'), /「なし」/);
   assert.match(sleepWarning({ ac: 3600, dc: 0 })[0], /1時間たつと/);
-  assert.deepEqual(sleepWarning({ ac: 0, dc: 900 }), [], '電池の 時だけ スリープ（電源に つないでいれば だいじょうぶ）');
+  assert.deepEqual(sleepWarning({ ac: 0, dc: 900 }), [], '電池の 時だけ スリープ（電源に つないでいれば 大丈夫）');
   assert.deepEqual(sleepWarning(null), []);
   // Windows だけ しらべる
   let asked = null;

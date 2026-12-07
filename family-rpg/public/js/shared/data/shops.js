@@ -151,7 +151,7 @@ export const CURE_PRICE = 10;
 
 // 酒場の サポートなかま（家族の キャラクターも ここに ならぶ）
 export const NPC_SUPPORTS = [
-  { id: 'npc_gard', name: 'ガルド', job: 'warrior', look: { body: 0, hair: 2, hairColor: 3, skin: 1, color: 0 }, tactics: 'balanced', desc: '力じまんの戦士。仲間を守るのが得意。' },
+  { id: 'npc_gard', name: 'ガルド', job: 'warrior', look: { body: 0, hair: 2, hairColor: 3, skin: 1, color: 0 }, tactics: 'balanced', desc: '力自慢の戦士。仲間を守るのが得意。' },
   { id: 'npc_mina', name: 'ミーナ', job: 'priest', look: { body: 1, hair: 1, hairColor: 1, skin: 0, color: 4 }, tactics: 'heal', desc: '優しい僧侶。回復を任せて安心。' },
   { id: 'npc_poporo', name: 'ポポロ', job: 'mage', look: { body: 0, hair: 0, hairColor: 5, skin: 0, color: 3 }, tactics: 'balanced', desc: '元気な魔法使いの子ども。メラが大好き。' },
   { id: 'npc_rin', name: 'リン', job: 'monk', look: { body: 1, hair: 3, hairColor: 0, skin: 1, color: 1 }, tactics: 'aggressive', desc: '素早い武闘家。真っ先に飛び込んでいく。' },

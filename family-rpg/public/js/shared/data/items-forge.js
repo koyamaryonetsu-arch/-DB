@@ -12,7 +12,7 @@ import { isShopGear } from './items-rare.js';
 
 export const ITEMS_FORGE = {
   // ───── 素材 ─────
-  beast_fang: { name: 'けもののキバ', type: 'mat', price: 0, sell: 6, desc: '魔物のするどいキバ。ふしぎな鍛冶の素材になる。' },
+  beast_fang: { name: 'けもののキバ', type: 'mat', price: 0, sell: 6, desc: '魔物のするどいキバ。不思議な鍛冶の素材になる。' },
   iron_shard: { name: '鉄のかけら', type: 'mat', price: 0, sell: 10, desc: '鉄のかたまりのかけら。武器や防具をきたえるのに使う。' },
   magic_powder: { name: '魔法の粉', type: 'mat', price: 0, sell: 14, desc: 'きらきら光る不思議な粉。つえやローブの素材になる。' },
   wind_feather: { name: '風の羽', type: 'mat', price: 0, sell: 12, desc: '風をまとった鳥の羽。軽い装備の素材になる。' },

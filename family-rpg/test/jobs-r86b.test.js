@@ -93,7 +93,7 @@ const hitBy = (b, e, t) => {
 };
 
 // ───────────── 職業の データ ─────────────
-test('第86回 B の 幻の職業: 2つ（tier 4・きわめる 2つ・技 8こ・看板は Lv10 で いちばん MP・幻の はんいの 強さ）', () => {
+test('第86回 B の 幻の職業: 2つ（tier 4・きわめる 2つ・技 8こ・看板は Lv10 で 一番 MP・幻の はんいの 強さ）', () => {
   assert.deepEqual(R86B_JOBS, ['tenkaichi_king', 'chaos_gunshi']);
   for (const id of R86B_JOBS) {
     const j = JOBS[id];
@@ -106,7 +106,7 @@ test('第86回 B の 幻の職業: 2つ（tier 4・きわめる 2つ・技 8こ�
     assert.deepEqual(j.learn.map(([l]) => l), [1, 2, 3, 5, 6, 7, 8, 10]);
     assert.equal(j.learn[7][1], `${id}_sig`);
     const mps = j.learn.map(([, a]) => ABILITIES[a].mp);
-    assert.equal(Math.max(...mps), mps[7], `${id}: 看板の 技が いちばん MP`);
+    assert.equal(Math.max(...mps), mps[7], `${id}: 看板の 技が 一番 MP`);
     for (const [, a] of j.learn) assert.equal(ABILITIES[a].job, id, a);
     // 幻の はんい（10.85〜11.9）・もとの 2つの 伝説の どの 強さも 下まわらない
     const s = sum(j.mods);

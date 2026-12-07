@@ -31,7 +31,7 @@ export const HIRA_PHANTOM_B_ABILITIES = {
         { type: 'magic', element: 'bolt', base: [70, 84], thr: 75 },
       ],
     },
-    desc: '二重呪文のさらに上。炎と氷といなずまの呪文を、1度にとなえる。敵全体に3つのダメージ。', cast: '{a}のまわりに、3つの魔法陣がうかんだ！', anim: 'fire3',
+    desc: '二重呪文のさらに上。炎と氷と稲妻の呪文を、1度にとなえる。敵全体に3つのダメージ。', cast: '{a}のまわりに、3つの魔法陣がうかんだ！', anim: 'fire3',
   }),
   // 天下むそうの剣聖: 目にも とまらない 4回の 太刀
   hi_senbon: sk('sword_saint', {

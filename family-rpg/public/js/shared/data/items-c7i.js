@@ -78,8 +78,8 @@ const PB = { src: 'pastboss' };
 const BOSS = {
   // いばらの魔女マレフィナ: 1人 1つの アクセサリー（drops.boss）と、黒竜のやり（drops.rare の 1回に 1回。今までで いちばん 強い やり）
   c7w_thorn_charm: {
-    ...C(3), ...PB, boss: 'c7_witch', unique: true, name: 'いばらのお守り', bonus: { hp: 102, str: 28, def: 24, mag: 26, agi: 22, heal: 20 }, resist: { fire: 0.7, sleep: 0.5, dark: 0.8 },
-    desc: 'マレフィナのいばらに、さいていた小さな花のかざり。だれでも装備でき、すべての力が大きく上がる。ねむりにくい。',
+    ...C(3), ...PB, boss: 'c7_witch', unique: true, name: '茨のお守り', bonus: { hp: 102, str: 28, def: 24, mag: 26, agi: 22, heal: 20 }, resist: { fire: 0.7, sleep: 0.5, dark: 0.8 },
+    desc: 'マレフィナの茨に、さいていた小さな花のかざり。だれでも装備でき、すべての力が大きく上がる。ねむりにくい。',
   },
   c7w_dragon_spear: {
     ...W('spear', 5, 1.78), ...PB, boss: 'c7_witch', name: '黒竜のやり', bonus: { str: 16, agi: 10 }, crit: 0.03, resist: { fire: 0.8 },

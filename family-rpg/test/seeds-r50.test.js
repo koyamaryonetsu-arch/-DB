@@ -51,7 +51,7 @@ test('宝の洞窟: 種は 出ない（ふつう・主の 宝箱 A・B）。進�
   for (const id of ['elf_drink', 'revive_flower', 'fire_stone']) assert.ok(got.get(id) > 0, id);
 });
 
-test('ひみつのダンジョン: 休み所の ごほうびに 種は 出ない', () => {
+test('秘密のダンジョン: 休み所の ごほうびに 種は 出ない', () => {
   for (let f = 1; f <= 200; f++) for (const e of sdBigReward(f)) assert.ok(!SEED.has(e.item), `${f}階: ${e.item}`);
   assert.ok(sdBigReward(10).some((e) => e.item === 'elf_drink' || e.item === 'revive_flower'), 'かわりの 道具');
   const rng = makeRng(7);

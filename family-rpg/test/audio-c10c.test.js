@@ -134,7 +134,7 @@ test('第97回 F: 区切りの 長さ・ひとまわりの 秒・区切りごと
     const sec = formSec(c, c.form);
     assert.ok(eng.player.done(60), `${id}: おわる`);
     assert.ok(Math.abs(eng.player.endT - sec) < 1e-6, `${id}: ${sec.toFixed(1)} 秒`);
-    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: さいごの 音は おわりより 前`);
+    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: 最後の 音は おわりより 前`);
   }
 });
 
@@ -418,7 +418,7 @@ test('第97回 F: ふたつの光は 少年の ふしの 戦い・C で スピ�
   assert.equal(battleBgm({ snapBgm: 'c10c_rival', mapId: 'c10c_fort3', has: (x) => !!_TRACKS[x] }), 'c10c_rival');
 });
 
-test('第97回 F: 6つの 音は スピカの歌の 1〜6ふしめの 頭を じゅんに・さいごに レ・ミ・ファ・ソ・ラ・シ・ソの 和音で 止まる', () => {
+test('第97回 F: 6つの 音は スピカの歌の 1〜6ふしめの 頭を じゅんに・最後に レ・ミ・ファ・ソ・ラ・シ・ソの 和音で 止まる', () => {
   const tr = _TRACKS.c10c_six;
   const c = compileTrack(tr);
   const lead = notesOf(c.segs.S.parts[0]);

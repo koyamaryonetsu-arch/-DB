@@ -188,7 +188,7 @@ test('モンスターの なかま: つよさ・わざ・MP', () => {
   assert.ok(learnedAbilities(p).includes('hoimi'), 'レベル3で ホイミ');
 });
 
-test('紋章の ちから: たおした まものが なかまに なりたがる → 酒場へ いれかえ', { timeout: 60000 }, async () => {
+test('紋章の 力: たおした まものが なかまに なりたがる → 酒場へ いれかえ', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(11), rateLimit: false });
   const bot = new Bot(world, 'ハル');
   await bot.login();

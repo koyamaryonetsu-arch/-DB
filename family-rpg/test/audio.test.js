@@ -17,7 +17,7 @@ test('きょくの パートの ながさが そろっている', () => {
 // 第3章の きょく（CH3-CONTRACT の ID。マップ・だいほんが つかう）
 const CH3_TRACKS = ['snow', 'snowtown', 'mine', 'volcano', 'temple', 'boss3', 'dragon'];
 
-test('第3章の きょく: けいやくの 7きょくが あって、くりかえしても パートが ずれない', () => {
+test('第3章の きょく: 契約の 7きょくが あって、くりかえしても パートが ずれない', () => {
   for (const id of CH3_TRACKS) {
     const tr = _TRACKS[id];
     assert.ok(tr, `${id} が ない`);

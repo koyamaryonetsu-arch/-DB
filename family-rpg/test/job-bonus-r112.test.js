@@ -58,7 +58,7 @@ test('きまり: マスター前は その 職業の 時だけ。マスター後
   assert.ok(bonusActive('warrior', 10, 'mage') && bonusActive('hero', 25, 'priest'));
 });
 
-test('きまり: マスター前の 職業は 1つ だけ（今の 職業）・マスターした 物は ぜんぶ たし算・上限で 止まる', () => {
+test('きまり: マスター前の 職業は 1つ だけ（今の 職業）・マスターした 物は 全部 たし算・上限で 止まる', () => {
   // マスター前の 職業を 2つ もっても、今の 職業の 分 だけ
   const c = char('battlemaster', 60, { battlemaster: 9, paladin: 9, sage: 9 });
   assert.deepEqual(jobBonus(c).raw, grantSum('battlemaster', 1, 9));

@@ -29,8 +29,8 @@ export const OBJECTIVE_TARGETS = {
   '町長の家（町の北西の建物）を訪ねよう': [{ npc: 'mayor' }],
   '大工のガンテツ（町の南東の家）に会おう': [{ npc: 'carpenter' }],
   '橋をわたって、東の「なげきの洞窟」へ向かおう': [{ map: 'overworld', x: 153, y: 50 }],
-  'ささやきの森（町の東）のおくでせいれいの木を手に入れよう': [{ npc: 'treant' }],
-  'ルミナの町の大工ガンテツにせいれいの木を届けよう': [{ npc: 'carpenter' }],
+  'ささやきの森（町の東）のおくで精霊の木を手に入れよう': [{ npc: 'treant' }],
+  'ルミナの町の大工ガンテツに精霊の木を届けよう': [{ npc: 'carpenter' }],
   '洞窟のおくへ進もう（地下2階にカギがあるらしい）': [{ map: 'cave_b2', x: 6, y: 26 }],
   'カギで、おくのとびらを開けよう': [{ npc: 'locked_door' }],
   'おくの部屋へ進もう（泉で回復してから行こう）': [{ npc: 'boss_rock' }],
@@ -43,7 +43,7 @@ export const OBJECTIVE_TARGETS = {
   '東の「灯台島」へ行って、灯台守に光の玉をわたそう': [{ npc: 'lh_keeper' }],
   '光の道（嵐の島の北側）から嵐の島へわたり、塔をのぼろう': [{ npc: 'storm_tower' }],
   '嵐の塔のてっぺんへのぼり、嵐の将軍をたおそう': [{ npc: 'storm_general_npc' }],
-  '風の守り星を、カモメ港の北の「風のさいだん」にもどそう': [{ map: 'sea', x: 24, y: 29 }],
+  '風の守り星を、カモメ港の北の「風の祭壇」にもどそう': [{ map: 'sea', x: 24, y: 29 }],
 };
 // 風の笛（sky.js）
 Object.assign(OBJECTIVE_TARGETS, SKY_OBJECTIVE_TARGETS);
@@ -86,7 +86,7 @@ export function subQuests(c) {
   if (has('bottle_letter') && !f('q_bottle_done')) out.push({ name: 'びんの手紙', who: 'mina', ready: true, text: 'カモメ港のミナにわたそう' });
   // 夜だけの たのまれごと（night.js）
   if (f('q_ghost_start') && !f('q_ghost_done')) {
-    if (has('music_box')) out.push({ name: 'ゆうれいのオルゴール', who: 'night_ghost', ready: true, text: '夜のホシフル村で、ゆうれいの女の子にわたそう' });
+    if (has('music_box')) out.push({ name: 'ゆうれいのオルゴール', who: 'night_ghost', ready: true, text: '夜のホシフル村で、幽霊の女の子にわたそう' });
     else out.push({ name: 'ゆうれいのオルゴール', who: 'night_ghost', find: 'night_glint', ready: false, text: '夜の星見の丘で探そう' });
   }
   // 第3章（story-ch3.js）

@@ -96,13 +96,13 @@ export const TEMPLE_ABILITIES = {
   // うずしお（グループの 呪文。魔物の グループの 技は みんなに 当たる）
   m_morgana_whirl: {
     name: 'うずしお', kind: 'monster', mp: 10, target: 'group',
-    effect: { type: 'magic', element: 'water', base: [40, 50], thr: 99 }, cast: '{a}は、広間の水をうずまかせた！\nうずしおが、みんなをのみこむ！', anim: 'whirlpool',
-    desc: 'うずしおで、敵みんなにダメージ。',
+    effect: { type: 'magic', element: 'water', base: [40, 50], thr: 99 }, cast: '{a}は、広間の水をうずまかせた！\n渦潮が、みんなをのみこむ！', anim: 'whirlpool',
+    desc: '渦潮で、敵みんなにダメージ。',
   },
   m_morgana_song: {
     name: 'まどわしの歌', kind: 'monster', mp: 8, target: 'enemies',
     effect: { type: 'status', status: 'confuse', chance: 0.3, turns: [1, 2] }, cast: '{a}は、すきとおった声で歌い始めた…！', anim: 'siren_song',
-    desc: 'ふしぎな歌で、敵みんなを混乱させることがある。',
+    desc: '不思議な歌で、敵みんなを混乱させることがある。',
   },
   m_morgana_heal: {
     name: 'いやしの水', kind: 'monster', mp: 12, target: 'self',

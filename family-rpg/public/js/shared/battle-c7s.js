@@ -83,7 +83,7 @@ export function setupC7s(b) {
     if (conf.kind === 'tide') {
       const h = highOf(e);
       e.c7tide = { phase: 'high', left: h, max: h, broadsides: 0, grounds: 0 };
-      lines.push(`${e.name}が、満ち潮にのって、ぐんぐん近づいてくる…！`, '（しおが満ちきると、たいほうをいっせいにうってきそうだ…！）');
+      lines.push(`${e.name}が、満ち潮にのって、ぐんぐん近づいてくる…！`, '（しおが満ちきると、たいほうを一斉にうってきそうだ…！）');
     }
     if (conf.kind === 'captain') {
       TRAP_KINDS[PLANK_KIND] = PLANK_TEXT;
@@ -114,8 +114,8 @@ function tideTurn(b, c, ev, stuck) {
       if (!stuck) c.telegraph = BROADSIDE;
     } else {
       t.left--;
-      ev.lines.push(t.left > 1 ? `しおが満ちてくる…（いっせいほうげきまで、あと${t.left}）` : 'しおが、いっぱいに満ちた…！船のたいほうが、全部こちらをむいた！');
-      if (t.left === 1) ev.lines.push('（次に船が動くと、いっせいほうげき…！身を守れ！）');
+      ev.lines.push(t.left > 1 ? `しおが満ちてくる…（一斉ほうげきまで、あと${t.left}）` : 'しおが、いっぱいに満ちた…！船のたいほうが、全部こちらをむいた！');
+      if (t.left === 1) ev.lines.push('（次に船が動くと、一斉ほうげき…！身を守れ！）');
       ev.c7sTide = { id: c.id, phase: 'high', left: t.left, max: t.max };
     }
     ev.upd.push(c);
@@ -196,7 +196,7 @@ function broadside(b, c, ev) {
   t.broadsides++;
   t.grounds++;
   const post = (ev.postLines = ev.postLines || []);
-  post.push(`いっせいほうげきのはんどうで、${c.name}が、サンゴしょうにのり上げた！`, `しおが引いていく…（今がチャンス！船が受けるダメージが${tc.aground}倍）`);
+  post.push(`一斉ほうげきのはんどうで、${c.name}が、サンゴしょうにのり上げた！`, `しおが引いていく…（今がチャンス！船が受けるダメージが${tc.aground}倍）`);
   ev.c7sGround = { id: c.id, left: t.left, k: tc.aground };
   ev.upd.push(c);
 }

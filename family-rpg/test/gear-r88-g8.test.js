@@ -61,7 +61,7 @@ test('G8: 品の 数（らんま1/2 34・ぬ〜べ〜 24）。作品・読みが
   assert.equal(new Set(names).size, names.length);
 });
 
-test('G8: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）', () => {
+test('G8: 使う 品は 全部 戦いで 動く（1回・MPなし）', () => {
   const list = [...ids('ranma'), ...ids('nube')].filter((id) => ITEMS[id].use);
   assert.equal(list.length, 14);
   for (const id of list) {
@@ -150,7 +150,7 @@ test('G8: 職業の 部位（ぬ〜べ〜は つえ・たて・ローブ。ツ�
   assert.equal(ITEMS.r88_rm_china.armorType, 'gi');
 });
 
-test('G8: とびら 2まいと ライバル（5人ずつ・弱い 順・らんまの さいごは 名品で Lv80・ぬ〜べ〜の さいごは Lv100）', () => {
+test('G8: とびら 2まいと ライバル（5人ずつ・弱い 順・らんまの 最後は 名品で Lv80・ぬ〜べ〜の 最後は Lv100）', () => {
   const dr = RIVAL_DOORS.find((d) => d.work === 'ranma');
   const dn = RIVAL_DOORS.find((d) => d.work === 'nube');
   assert.ok(dr && dn);

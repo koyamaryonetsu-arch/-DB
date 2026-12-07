@@ -127,7 +127,7 @@ export function casinoAction(world, s, msg) {
     }
     case 'pokerDeal': {
       if (!want('poker')) return reply(false, '');
-      if (s.poker && ['hold', 'pick'].includes(s.poker.stage)) return reply(false, '勝負のとちゅうです');
+      if (s.poker && ['hold', 'pick'].includes(s.poker.stage)) return reply(false, '勝負の途中です');
       const bet = msg.bet;
       if (!POKER_BETS.includes(bet)) return reply(false, 'その枚数はかけられません');
       if (coins < bet) return reply(false, 'コインが足りません');

@@ -94,7 +94,7 @@ export function bankAction(world, s, msg, reply) {
       if (!it || !cur) return reply(false, 'それはお預かりしていないようですね。');
       if (qty <= 0) return reply(false, 'いくつ引き出しますか？');
       if (qty > cur) return reply(false, `${it.name}は、${cur}個しかお預かりしていません。`);
-      if (itemCount(c, msg.id) + qty > BAG_STACK) return reply(false, `${it.name}は、ふくろに${BAG_STACK}個までしか入りません。`);
+      if (itemCount(c, msg.id) + qty > BAG_STACK) return reply(false, `${it.name}は、袋に${BAG_STACK}個までしか入りません。`);
       const b = bankOf(c);
       const e = b.items.find((x) => x.id === msg.id);
       e.n -= qty;

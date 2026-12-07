@@ -46,7 +46,7 @@ export const JOB_SAY = {
   cosmic_okan: '「宇宙のはてまで、見てるからね！」',
   chaos_creator: '「こわして、作る。それが世界だ」',
   dream_stadium: '「スタジアム行き、まもなく発車します！」',
-  weather_god: '「あしたの天気は、わたしが決める！」',
+  weather_god: '「明日の天気は、わたしが決める！」',
   // 第51回 C1（幻の職業）
   pirate_king: '「海賊王に、おれはなった！」',
   super_hero: '「雷と気、両方まとめて解き放つ！」',
@@ -71,7 +71,7 @@ export const JOB_SAY = {
   // 第66回 E1班
   koan_zero: '「この国は、ぼくが守る」',
   hyper_rescue: '「助けをまつ人の所へ、すぐ行くぞ！」',
-  top_streamer: '「登録者、1000万人とっぱ！」',
+  top_streamer: '「登録者、1000万人突破！」',
   triple_face: '「ぼくには、顔が3つある」',
   hikeshi_god: '「どんな火事も、まかせとけ！」',
   world_streamer: '「世界のみんな、見てるー？」',
@@ -108,7 +108,7 @@ Object.assign(JOB_SAY, {
 Object.assign(JOB_SAY, {
   elem_teacher: '「わたしの生徒は、わたしが守る！」',
   nube: '「おにの手よ、生徒を守れ！」',
-  jigoku_sensei: '「先生は、ぜったい負けない！」',
+  jigoku_sensei: '「先生は、絶対負けない！」',
 });
 // 第83回 A班: 封神演義の 系統（jobs-r83a.js）
 Object.assign(JOB_SAY, {
@@ -150,7 +150,7 @@ Object.assign(JOB_SAY, {
 
 // 第86回 A班: 幻の職業 2つ（jobs-r86a.js）
 Object.assign(JOB_SAY, {
-  yokai_bridge: '「人もようかいも、おれが守ってやる！」',
+  yokai_bridge: '「人も妖怪も、おれが守ってやる！」',
   ryujin_kenshi: '「雷の竜、火の竜、力をかしてくれ！」',
 });
 // 第98回: きずなの職業（data/jobs-r98-*.js の say。一覧は kizuna.js）

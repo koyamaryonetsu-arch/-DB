@@ -149,7 +149,7 @@ test('お知らせ: サーバーに 読んだ 記録（menu → newsRead。返�
   bot.send({ t: 'menu', action: 'newsRead', ids: NEWS.map((n) => n.id) });
   assert.ok(!hasUnreadNews(c));
   assert.ok(!bot.msgs.slice(before).some((m) => m.t === 'menuRes'), '知らせ（menuRes）は 出さない');
-  assert.ok(bot.msgs.slice(before).some((m) => m.t === 'self' && m.char.newsRead.length === NEWS.length), '自分の ようすを おくる');
+  assert.ok(bot.msgs.slice(before).some((m) => m.t === 'self' && m.char.newsRead.length === NEWS.length), '自分の 様子を おくる');
   // メニュー・HUD の ●（ui/menu.js・ui/hud.js）
   assert.match(src('js/client/ui/menu.js'), /\{ label: 'お知らせ', value: 'news' \}/);
   assert.match(src('js/client/ui/hud.js'), /classList\.toggle\('has-new', hasUnreadNews\(this\.game\.me\)\)/);
@@ -188,13 +188,13 @@ test('錬金がま: フィールドの 右の ボタン（大鳥・竜の ボタ
 });
 
 // ───────────── 6. コントローラーだけで 完結 ─────────────
-test('十字キーで ボタンの 画面: いちばん 近い ボタンへ（同じ 行・列を 先に）', () => {
+test('十字キーで ボタンの 画面: 一番 近い ボタンへ（同じ 行・列を 先に）', () => {
   const R = (left, top, w = 60, h = 30) => ({ left, top, right: left + w, bottom: top + h, width: w, height: h });
   const name = R(0, 0, 600, 40); // 名前（はばが ひろい）
   const male = R(0, 60), female = R(70, 60);
   const prev = R(0, 120), next = R(300, 120);
   const list = [name, male, female, prev, next];
-  assert.equal(nearest(name, list, 'down'), male, '下: 重なって いる 列の いちばん 近い もの');
+  assert.equal(nearest(name, list, 'down'), male, '下: 重なって いる 列の 一番 近い もの');
   assert.equal(nearest(male, list, 'right'), female);
   assert.equal(nearest(female, list, 'left'), male);
   assert.equal(nearest(female, list, 'down'), prev);
@@ -205,12 +205,12 @@ test('十字キーで ボタンの 画面: いちばん 近い ボタンへ（�
 
 test('コントローラー: 転職の だれ・戦いの メニュー・大鳥の L・道具の ならべかえ・ボタンの 画面', () => {
   const sv = src('js/client/ui/services.js');
-  assert.match(sv, /value: '__who'/, '転職: いちばん上の 行で だれを えらぶ');
+  assert.match(sv, /value: '__who'/, '転職: 一番上の 行で だれを えらぶ');
   assert.match(sv, /if \(menu\.current\?\.value === '__who'\) return nextWho\(d\);/, '左右で 人を かえる');
   assert.match(sv, /if \(it\.value === '__who'\) return nextWho\(1\);/, 'A でも かえる');
   const bp = src('js/client/battle-pad.js');
   assert.match(bp, /a === 'map' \? battlePadMenu\(scene\)/, '戦い: SELECT・M で 戦いの メニュー');
-  for (const w of ['オートにする', 'の作戦', '合体技のよやくをやめる']) assert.ok(bp.includes(w), w);
+  for (const w of ['オートにする', 'の作戦', '合体技の予約をやめる']) assert.ok(bp.includes(w), w);
   assert.match(src('js/client/battle.js'), /this\.unbindPad = bindBattlePad\(this\);/);
   const inp = src('js/client/input.js');
   assert.match(inp, /if \(!repeat && this\.hot\?\.\(action\)\) return;/);
@@ -248,6 +248,6 @@ test('仲間の 動き: 主人公が 歩くと 仲間も なめらかに（道�
   // 道の とちゅうも 道の 上（点と 点の 間）
   const o = { x: 2, y: 0, dir: 'right', trail: [{ x: 1, y: 0, dir: 'right' }, { x: 0, y: 0, dir: 'right' }] };
   assert.deepEqual(trailAt(o, 1.5), { x: 0.5, y: 0, dir: 'right' });
-  assert.deepEqual(trailAt(o, 5), { x: 0, y: 0, dir: 'right' }, '道より 遠い ときは いちばん 古い 点');
+  assert.deepEqual(trailAt(o, 5), { x: 0, y: 0, dir: 'right' }, '道より 遠い ときは 一番 古い 点');
   assert.match(src('js/client/field.js'), /return trailAt\(o, n \* 0\.95\);/);
 });

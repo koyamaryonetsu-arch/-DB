@@ -19,7 +19,7 @@ test('第64回: 系統ごとの 動き（空を とぶ 魔物は 急降下）', 
   assert.equal(enemyActKind({ type: 'ability', anim: 'quake' }, { effect: { type: 'phys' } }, { species: beast }), 'jump');
 });
 
-test('第64回: 動きは 大きい（1.3倍 いじょうに 近づく か 大きく 動く）・こわれた 数に ならない', () => {
+test('第64回: 動きは 大きい（1.3倍 以上に 近づく か 大きく 動く）・こわれた 数に ならない', () => {
   for (const kind of [...new Set([...Object.values(RACE_MOVE), 'dive', 'lunge', 'big'])]) {
     for (const boss of [false, true]) {
       const a = { kind, dur: ACTS[kind].dur, boss, age: 0 };

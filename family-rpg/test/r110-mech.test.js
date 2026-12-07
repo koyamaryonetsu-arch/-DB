@@ -143,7 +143,7 @@ test('ランプの番人（中ボス）: しくみを 外した … 明るい・
   }
 });
 
-test('月のむかえ オボロ（幕の ボス）: しくみは「よびかける」 1つ … わすれが ぜんぶでも 負けない・わすれの 光で 技を わすれない・天人で かたく ならない・天人は もどらない', () => {
+test('月のむかえ オボロ（幕の ボス）: しくみは「よびかける」 1つ … わすれが 全部でも 負けない・わすれの 光で 技を わすれない・天人で かたく ならない・天人は もどらない', () => {
   const cf = c11bConf(C11B_OBORO);
   assert.equal(cf.lose, false);
   assert.equal(cf.flash.forget, false);
@@ -199,7 +199,7 @@ test('バラバラン3号（中ボス）: しくみを 外した … あたま�
   assert.equal(b.c11c.fixes, 0);
 });
 
-test('近衛の隊長エース（幕の ボス）: しくみは「先に 見える カード ＋ アルゴルにたのむ」 1つ … へいたいで カードが ふえない・もどらない・月で ねむらない', () => {
+test('近衛の隊長エース（幕の ボス）: しくみは「先に 見える カード ＋ アルゴルにたのむ」 1つ … 兵隊で カードが ふえない・もどらない・月で ねむらない', () => {
   const cf = c11cConf(C11C_ACE);
   assert.equal(cf.plus, 0);
   assert.equal(cf.back, 0);
@@ -244,7 +244,7 @@ test('鏡と月の使い（中ボス）: しくみを 外した … 色の ま�
   assert.ok(b.c11d.swaps >= 1, '入れ替わりは のこす');
 });
 
-test('かがやきの女王（さいごの ボス）: しくみは「手をつなぐ」だけ … 光の はかりで ながされない（つないで いない 人に 少し ダメージ）・八つめの 音の 場面は のこる・八つの音は ごほうびの 一撃', () => {
+test('かがやきの女王（最後の ボス）: しくみは「手をつなぐ」だけ … 光の はかりで ながされない（つないで いない 人に 少し ダメージ）・八つめの 音の 場面は のこる・八つの音は ごほうびの 一撃', () => {
   const cf = c11dConf(C11D_QUEEN);
   assert.equal(cf.measure.sweep, false);
   assert.equal(cf.autoK, 1);
@@ -280,7 +280,7 @@ test('かがやきの女王（さいごの ボス）: しくみは「手をつ�
   void SHINE;
 });
 
-test('ヒント（第3章）: しくみを へらした 形 … 外した しくみ（よみがえる・明かりで 効く こうげき・直す・ながされる・音を鳴らす など）を 言わない', () => {
+test('ヒント（第3章）: しくみを へらした 形 … 外した しくみ（よみがえる・明かりで 効く 攻撃・直す・ながされる・音を鳴らす など）を 言わない', () => {
   const bad = /よみがえ|そろえて|明るい時は呪文|なおしてしまう|ながす|ながされ|音を鳴らす|つれていかれ/;
   for (const h of [C11A_BOSS_HINTS, C11B_BOSS_HINTS, C11C_BOSS_HINTS, C11D_BOSS_HINTS]) {
     for (const lines of Object.values(h)) for (const t of lines) assert.ok(!bad.test(t), t);
@@ -318,7 +318,7 @@ test('第1章: 中ボス（3人組・ナゾカケ）は しくみを 外した�
   const h = hoshimoriOf(b2);
   quiet(h);
   foe(b2, h);
-  assert.ok(!h.c9h.dark && b2.pendingEnd?.outcome !== 'lose', 'まっくらでも 負けない');
+  assert.ok(!h.c9h.dark && b2.pendingEnd?.outcome !== 'lose', '真っ暗でも 負けない');
   // 大王: まっ暗に ならない・食べた 時の 強さを 軽く
   const kc = kingConf(sp('c9b_dededon'));
   assert.equal(kc.dark, false);

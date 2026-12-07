@@ -26,9 +26,9 @@ export const PHANTOM_ABILITIES_A = {
     desc: '麦わらの旗を高くかかげる。仲間全員の攻撃力と守備力が上がり、悪いじょうたいも治って、MPも少し回復する。', cast: '{a}「おれたちの旗の下に、集まれ！」', anim: 'warcry',
   },
   pk_ichimi: {
-    name: '一味のいっせい攻撃', kana: 'いちみのいっせいこうげき', kind: 'skill', job: 'pirate_king', mp: 24, target: 'enemies', role: 'dmg',
+    name: '一味の一斉攻撃', kana: 'いちみのいっせいこうげき', kind: 'skill', job: 'pirate_king', mp: 24, target: 'enemies', role: 'dmg',
     effect: { type: 'phys', mult: 1.5, crew: 0.3 },
-    desc: '仲間みんなで、いっせいに敵全体へかかる。生きている仲間が多いほど強い（4人なら1.9倍）。', cast: '{a}「行くぞ、野郎ども！」', anim: 'gomu_punch',
+    desc: '仲間みんなで、一斉に敵全体へかかる。生きている仲間が多いほど強い（4人なら1.9倍）。', cast: '{a}「行くぞ、野郎ども！」', anim: 'gomu_punch',
   },
   pk_jiyuu: {
     name: '自由の技', kana: 'じゆうのわざ', kind: 'skill', job: 'pirate_king', mp: 28, target: 'enemies', role: 'dmg',
@@ -137,7 +137,7 @@ export const PHANTOM_ABILITIES_A = {
   sun_hokage_sig: {
     name: '影分身・ヒノカミ神楽', kana: 'かげぶんしんひのかみかぐら', kind: 'skill', job: 'sun_hokage', mp: 46, target: 'enemies', role: 'dmg',
     effect: { type: 'phys', mult: 0.7, hits: 3, random: true, element: 'fire', dance: 2, make: 4, consume: true },
-    desc: '影分身を4人いじょう出して、みんなでヒノカミ神楽をまう。自分は3回、分身は1人2回ずつ、敵にランダムで炎の太刀をあびせる（分身はまい終わると消える）。炎のダメージ。', cast: '{a}「影分身の術！…ヒノカミ神楽！」分身たちが、いっせいにまい始めた…！', anim: 'hinokami_sig',
+    desc: '影分身を4人以上出して、みんなでヒノカミ神楽をまう。自分は3回、分身は1人2回ずつ、敵にランダムで炎の太刀をあびせる（分身はまい終わると消える）。炎のダメージ。', cast: '{a}「影分身の術！…ヒノカミ神楽！」分身たちが、一斉にまい始めた…！', anim: 'hinokami_sig',
   },
 
   // ───────────── 天才しせつ管理者AI（天才しせつ管理者＋クリエイター） ─────────────
@@ -154,7 +154,7 @@ export const PHANTOM_ABILITIES_A = {
   fa_kuuchou: {
     name: 'AI全館空調', kana: 'えーあいぜんかんくうちょう', kind: 'skill', job: 'facility_ai', mp: 24, target: 'allies', role: 'heal', field: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [180, 220], thr: 80 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'AIが、一人一人にいちばん快適な空気をとどける。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}は、全館の空気を一人ずつ最適にした！', anim: 'aircon',
+    desc: 'AIが、一人一人に一番快適な空気をとどける。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}は、全館の空気を一人ずつ最適にした！', anim: 'aircon',
   },
   fa_shohou: {
     name: 'AIの処方箋', kana: 'えーあいのしょほうせん', kind: 'skill', job: 'facility_ai', mp: 22, target: 'allies', role: 'heal',

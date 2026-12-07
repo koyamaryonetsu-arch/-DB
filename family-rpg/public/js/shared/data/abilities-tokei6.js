@@ -99,7 +99,7 @@ export const TOKEI6_ABILITIES = {
   },
   m6z_wd_wind: {
     name: 'ねじをまく', kind: 'monster', mp: 4, target: 'allies',
-    effect: { type: 'buff', stat: 'atk', mult: 1.2 }, cast: '{a}は、仲間のせなかのねじを、キリキリとまいた！', anim: 'a6z_windup',
+    effect: { type: 'buff', stat: 'atk', mult: 1.2 }, cast: '{a}は、仲間の背中のねじを、キリキリとまいた！', anim: 'a6z_windup',
     desc: '仲間みんなのねじをまいて、攻撃力を上げる。',
   },
   // ── からくりがいこつ ──

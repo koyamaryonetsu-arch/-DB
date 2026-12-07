@@ -64,7 +64,7 @@ const WORK5_NPCS = [
   ['fq_ice_host', '氷の像づくりの見習いシズク', 'fq_ice_kid', 'fq_ice_host', 'north', 7, 60, { show: SHOWN }],
   ['fq_ice_boss', '氷の像の親方ゴウ', 'fq_ice_master', 'fq_ice_boss', 'north', 8, 64, { show: SHOWN }],
   ['fq_ice_v1', '職人のトマ', 'snow_m', 'fq_ice_v1', 'north', 11, 65, { show: SHOWN }],
-  ['fq_ice_v2', '親方のむすこリク', 'snow_kid', 'fq_ice_v2', 'north', 6, 62, { show: SHOWN, wander: 1 }],
+  ['fq_ice_v2', '親方の息子リク', 'snow_kid', 'fq_ice_v2', 'north', 6, 62, { show: SHOWN, wander: 1 }],
   ['fq_ice_v3', 'むかし親方だったおじいさん', 'oldman', 'fq_ice_v3', 'north', 8, 57, { show: SHOWN }],
 ];
 export const WORK5_NPC_IDS = WORK5_NPCS.map((r) => r[0]);

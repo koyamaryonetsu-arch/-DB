@@ -70,7 +70,7 @@ async function rewarded(c, qd, talk, again) {
 }
 
 // ───── しくみ ─────
-test('しくみ: 2つの 新しい たのまれごと（さいごの 2系統）・地下の川の 岸だけ（はかばには 置かない）・42 は c9_act3・43 は c9_act4 の あとだけ・フラグは 1つに 2こ', () => {
+test('しくみ: 2つの 新しい たのまれごと（最後の 2系統）・地下の川の 岸だけ（墓場には 置かない）・42 は c9_act3・43 は c9_act4 の あとだけ・フラグは 1つに 2こ', () => {
   assert.equal(WORK10_QUESTS.length, 2);
   assert.equal(FAMILY_QUESTS.length, 43);
   assert.deepEqual(FAMILY_QUESTS.slice(41), WORK10_QUESTS);
@@ -93,7 +93,7 @@ test('しくみ: 2つの 新しい たのまれごと（さいごの 2系統）�
   const older = FAMILY_QUESTS.slice(0, 41);
   const fresh = NEW8.filter((r) => !older.some((b) => b.roots.includes(r)));
   assert.deepEqual(fresh, ['samurai_kid', 'musabetsu_student']);
-  assert.deepEqual(NEW8.filter((r) => !FAMILY_QUESTS.some((b) => b.roots.includes(r) || jobLine(b.roots).has(r))), [], '8系統 ぜんぶに いらいが ある');
+  assert.deepEqual(NEW8.filter((r) => !FAMILY_QUESTS.some((b) => b.roots.includes(r) || jobLine(b.roots).has(r))), [], '8系統 全部に いらいが ある');
   for (const a of WORK10_QUESTS) {
     assert.ok(!older.some((b) => b.legend === a.legend), a.id);
     for (const b of older) for (const r of b.roots) assert.ok(!jobLine(a.roots).has(r), `${a.id} と ${b.id}`);
@@ -109,7 +109,7 @@ test('しくみ: 2つの 新しい たのまれごと（さいごの 2系統）�
     else assert.equal(m.areaName(x, y), 'ピラミッドの岸', id);
   }
   for (const mm of Object.values(MAPS)) if (mm.id !== 'c9c_river') assert.ok(!mm.npcs.some((n) => WORK10_NPC_IDS.includes(n.id)), mm.id);
-  assert.deepEqual(MAPS.c9d_grave.npcs.map((n) => n.id).sort(), ['c9d_mu_play', 'c9d_mu_sit', 'c9d_mumu_sit'], 'はかばには 人を 足さない');
+  assert.deepEqual(MAPS.c9d_grave.npcs.map((n) => n.id).sort(), ['c9d_mu_play', 'c9d_mu_sit', 'c9d_mumu_sit'], '墓場には 人を 足さない');
   // 出る 時（42 は c9_act3・43 は c9_act4。前は 出ない・話しても 受けられない）
   for (const id of WORK10_NPC_IDS) {
     const at = npcAnywhere(id);
@@ -138,7 +138,7 @@ test('しくみ: 2つの 新しい たのまれごと（さいごの 2系統）�
     assert.ok(!MAPS[map].npcs.some((o) => o !== n && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と かさならない`);
   }
   // 第1章より 先の 物語・ひみつ・カイ・ソリトゥス・大きな くぼみ・第2章は 書かない
-  assert.ok(!/ソリトゥス|カイ|くぼみ|アルゴル|少年|星の子|空から|c10_|炎の山|ささやき/.test(SRC), '物語の 先・ひみつ');
+  assert.ok(!/ソリトゥス|カイ|くぼみ|アルゴル|少年|星の子|空から|c10_|炎の山|ささやき/.test(SRC), '物語の 先・秘密');
 });
 
 test('ごほうび: 第64回の きまり（★5の 装備なし・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
@@ -160,7 +160,7 @@ test('ごほうび: 第64回の きまり（★5の 装備なし・乗り物な�
 test('地下の川の、大なまず: 受ける → サムライ小僧の流れがいないと こらしめられない → むしゃぶるい・ハラへった・めん！（その場で やり直し・2回で はじめから）→ 大なまずと 戦う → ごほうび（1回だけ）', async () => {
   const { bot, c } = await setup(941, { job: 'priest', flags: OPEN3 });
   const qd = W.namazu;
-  assert.ok(said(await talkTo(bot, 'fq_namazu_v1'), /何十年/), '受ける 前は ふだんの ことば');
+  assert.ok(said(await talkTo(bot, 'fq_namazu_v1'), /何十年/), '受ける 前は ふだんの 言葉');
   await talkTo(bot, 'fq_namazu_host', [0]);
   assert.ok(c.flags[WQ10.namazuStart]);
   assert.equal(q(c, qd.name).find, 'fq_namazu_spot');
@@ -181,7 +181,7 @@ test('地下の川の、大なまず: 受ける → サムライ小僧の流れ�
   assert.ok(said(await talkTo(bot, 'fq_namazu_host'), /すいすい/));
 });
 
-test('大なまずの ごほうび: 素材・道具・ゴールド・メダル。1回だけ（サムライ小僧 ひとりでも とける）', async () => {
+test('大なまずの ごほうび: 素材・道具・ゴールド・メダル。1回だけ（サムライ小僧 一人でも とける）', async () => {
   const { bot, c } = await setup(942, { job: 'samurai_kid', flags: OPEN3 });
   await talkTo(bot, 'fq_namazu_host', [0]);
   await rewarded(c, W.namazu, () => talkTo(bot, 'fq_namazu_spot', NAMAZU_PLAN.map((x) => x.ans)), () => talkTo(bot, 'fq_namazu_host'));
@@ -211,7 +211,7 @@ test('ピラミッドの岸の、夜なかのゴーン: 水をかぶる・かわ
   assert.ok(said(await talkTo(bot, 'fq_gong_host'), /ぐっすり/));
 });
 
-test('夜なかのゴーンの ごほうび: 無差別格闘流の門下生 ひとりでも とける', async () => {
+test('夜なかのゴーンの ごほうび: 無差別格闘流の門下生 一人でも とける', async () => {
   const { bot, c } = await setup(944, { job: 'monk', flags: OPEN4 });
   c.job = 'musabetsu_student'; // 上級職（武闘家 ＋ 遊び人）なので、作った あとで かえる
   await talkTo(bot, 'fq_gong_host', [0]);
@@ -317,7 +317,7 @@ test('お仕事いらい板: c9_act3 の 前は 41まい（7ページ）・あ�
 });
 
 // ───── 戦いの 強さ ─────
-test('戦い: 2つ（敵Lv100・102）は 第3幕・第4幕の あと（Lv100〜105）の 4人・2人・ひとり・その 流れの ひとりでも 完全オートで 勝てる（ボスほど 強くない）', () => {
+test('戦い: 2つ（敵Lv100・102）は 第3幕・第4幕の あと（Lv100〜105）の 4人・2人・一人・その 流れの 一人でも 完全オートで 勝てる（ボスほど 強くない）', () => {
   const as = (base, job, lv, name) => {
     const c = makeChar(base, lv, 10, name, 58);
     c.jobs[job] = { ...c.jobs[base] };

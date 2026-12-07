@@ -137,7 +137,7 @@ export const R66A_ABILITIES = {
   pk_masterball: {
     name: 'マスターボール', kana: 'ますたーぼーる', kind: 'skill', job: 'poke_master', mp: 22, target: 'enemy',
     effect: { type: 'phys', mult: 3.4, critBonus: 0.15, ignoreDef: 0.3 },
-    desc: 'むらさきにかがやく、とくべつなボールを投げる。敵1体にとても大きなダメージ。守りの固い敵にもよく効き、会心も出やすい。', cast: '{a}は、とっておきのマスターボールを投げた！', anim: 'r66a_masterball',
+    desc: 'むらさきにかがやく、特別なボールを投げる。敵1体にとても大きなダメージ。守りの固い敵にもよく効き、会心も出やすい。', cast: '{a}は、とっておきのマスターボールを投げた！', anim: 'r66a_masterball',
   },
   poke_master_sig: {
     name: 'めざせポケモンマスター', kana: 'めざせぽけもんますたー', kind: 'skill', job: 'poke_master', mp: 42, target: 'enemies',
@@ -149,7 +149,7 @@ export const R66A_ABILITIES = {
   sm_hanabatake: {
     name: '花畑を出す魔法', kana: 'はなばたけをだすまほう', kind: 'spell', job: 'sennen_mage', mp: 16, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [100, 120], thr: 60 }, { type: 'regen', base: [16, 20], thr: 30, dur: 24 }] },
-    desc: 'あたり一面に、きれいな花畑を出す。いちばん大好きな魔法。仲間全員のHPを回復して、しばらく少しずつ回復もする。', cast: '{a}がつえをふると、あたり一面に花がさいた！', anim: 'heal_dance',
+    desc: 'あたり一面に、きれいな花畑を出す。一番大好きな魔法。仲間全員のHPを回復して、しばらく少しずつ回復もする。', cast: '{a}がつえをふると、あたり一面に花がさいた！', anim: 'heal_dance',
   },
   sm_kougeki: {
     name: 'ふつうの攻撃魔法', kana: 'ふつうのこうげきまほう', kind: 'spell', job: 'sennen_mage', mp: 14, target: 'enemy',
@@ -164,7 +164,7 @@ export const R66A_ABILITIES = {
   sm_kaminari: {
     name: 'かみなりの大魔法', kana: 'かみなりのだいまほう', kind: 'spell', job: 'sennen_mage', mp: 24, target: 'enemies',
     effect: { type: 'magic', element: 'bolt', base: [130, 155], thr: 80 },
-    desc: '空から、大きないなずまを何本もおとす。敵全体に雷のダメージ。', cast: '{a}がつえを空に向けると、いなずまが走った！', anim: 'r66a_thunder',
+    desc: '空から、大きないなずまを何本もおとす。敵全体に雷のダメージ。', cast: '{a}がつえを空に向けると、稲妻が走った！', anim: 'r66a_thunder',
   },
   sm_kakusu: {
     name: '魔力をかくす', kana: 'まりょくをかくす', kind: 'spell', job: 'sennen_mage', mp: 10, target: 'self', role: 'sup',
@@ -177,10 +177,10 @@ export const R66A_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'magic', element: 'ice', base: [125, 150], thr: 80 },
-        { type: 'atbSet', sub: 35, chance: 0.4, msg: '{t}は、こおりついて動けない！', failMsg: '{t}は、氷をふりはらった！' },
+        { type: 'atbSet', sub: 35, chance: 0.4, msg: '{t}は、凍りついて動けない！', failMsg: '{t}は、氷をふりはらった！' },
       ],
     },
-    desc: '大きな氷の柱を、いくつも地面から出す。敵全体に氷のダメージ。こおりついて、少しのあいだ止まる敵もいる。', cast: '{a}の氷の大魔法！', anim: 'r66a_ice',
+    desc: '大きな氷の柱を、いくつも地面から出す。敵全体に氷のダメージ。凍りついて、少しのあいだ止まる敵もいる。', cast: '{a}の氷の大魔法！', anim: 'r66a_ice',
   },
   sennen_mage_sig: {
     name: '千年の花の大魔法', kana: 'せんねんのはなのだいまほう', kind: 'spell', job: 'sennen_mage', mp: 46, target: 'enemies',

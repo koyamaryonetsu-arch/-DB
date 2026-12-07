@@ -99,7 +99,7 @@ test('酒場で 新しく 仲間に なる 人は レベル1から。ものが�
   assert.equal(companionOf(c, 'npc_gard').char.level, 12);
 });
 
-test('しあわせのぼうし: 経験値2倍。パーティー（馬車も）で いちばん レベルが 高い 人には 効かない', { timeout: 60000 }, async () => {
+test('しあわせのぼうし: 経験値2倍。パーティー（馬車も）で 一番 レベルが 高い 人には 効かない', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(33, 15);
   grantWagon(c);
   for (const id of ['npc_gard', 'npc_mina', 'npc_poporo', 'npc_rin', 'npc_tina']) assert.ok(recruitNpc(world, bot.s, id, { force: true }).ok, id);
@@ -118,7 +118,7 @@ test('しあわせのぼうし: 経験値2倍。パーティー（馬車も）�
   ch('npc_gard').equip.head = 'shiawase_boushi';
   ch('npc_rin').equip.head = 'shiawase_boushi+1'; // きたえた ぼうしも 同じ
   let d = await fight();
-  assert.equal(d.me, base.me, 'いちばん 高い 人は 2倍に ならない');
+  assert.equal(d.me, base.me, '一番 高い 人は 2倍に ならない');
   assert.equal(d.gard, base.gard * HAT_EXP_MULT, '仲間は 2倍');
   assert.equal(d.mina, base.mina, 'ぼうしの ない 仲間は そのまま');
   assert.equal(d.rin, base.rin * HAT_EXP_MULT, '馬車の 仲間も 2倍');
@@ -244,7 +244,7 @@ test('しあわせのぼうし・こうふくのくつ: データ・景品・ご
   }
 });
 
-test('みんなさいきょう装備: ふしぎな 力の ある ぼうし・くつは はずさない', () => {
+test('みんなさいきょう装備: 不思議な 力の ある ぼうし・くつは はずさない', () => {
   const ch = { name: 'ナナ', job: 'warrior', level: 20, exp: 0, jobs: { warrior: { lv: 1, b: 0 } }, equip: { weapon: null, armor: null, shield: null, head: 'shiawase_boushi', acc: null }, look: {} };
   const bag = { items: [{ id: 'iron_helm', n: 1 }, { id: 'leather_hat', n: 1 }] };
   const plan = bestEquipPlan([{ key: 'self', char: ch }], bag);

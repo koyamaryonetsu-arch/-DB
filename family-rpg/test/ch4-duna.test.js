@@ -61,7 +61,7 @@ function act(b, c, cmd) {
 }
 const dive = (b, whale) => act(b, whale, { type: 'ability', id: 'm_whale_dive' });
 
-test('砂クジラ: 砂に もぐると ねらえない（攻撃・全体の 呪文・こんらんの 相手）。もぐった 番の のこりの 行動は やめる', () => {
+test('砂クジラ: 砂に もぐると ねらえない（攻撃・全体の 呪文・混乱の 相手）。もぐった 番の のこりの 行動は やめる', () => {
   const { b, whale } = whaleBattle(3);
   const [w, , mage] = b.allies;
   // 2回行動の 1つめで もぐる → 2つめは とりやめ
@@ -142,7 +142,7 @@ test('砂クジラ: ゲージが たまると「砂がもり上がった…！�
   b.advance(1);
   const evs = b.flush();
   const warn = evs.find((e) => e.t === 'msg' && e.lines?.some((l) => l.includes('砂がもり上がった')));
-  assert.ok(warn, '前触れの ことば');
+  assert.ok(warn, '前触れの 言葉');
   assert.equal(warn.fx.type, 'burrowRise');
   assert.ok(warn.warn && warn.dur > 0 && b.lock > 0);
   assert.equal(warn.upd[0].burrow, 2, 'がめんへ: 砂が もり上がった');
@@ -288,7 +288,7 @@ test('すすみぐあい: c4_letter → c4_duna → c4_sara →（c4_castle_gate
   assert.ok(mark(C4_OBJ.duna, 'south').some((m) => m.y === DUNA_VALLEY_EXIT.y), '谷の 先');
   assert.ok(mark(C4_OBJ.duna, 'duna').some((m) => m.x === DUNA_POS.barga.x && m.y === DUNA_POS.barga.y), 'バルガ');
   assert.ok(mark(C4_OBJ.sara, 'duna').some((m) => m.x === DUNA_POS.castleDoor.x && m.y === DUNA_POS.castleDoor.y), '古城の 入り口');
-  assert.ok(mark(C4_OBJ.castlegate, 'sand_castle1').length, '2階への かいだん');
+  assert.ok(mark(C4_OBJ.castlegate, 'sand_castle1').length, '2階への 階段');
   assert.ok(mark(C4_OBJ.ship, 'duna').some((m) => m.x === Math.floor(DUNA_POS.ship.x)), 'すなかぜ号');
   assert.ok(mark(C4_OBJ.ship, 'sand_sea').some((m) => m.x === SANDSEA_POS.nest.x && m.y === SANDSEA_POS.nest.y), 'クジラのねどこ');
   assert.ok(mark(C4_OBJ.ship, 'south').length, '南の砂漠からも 道しるべ');
@@ -413,7 +413,7 @@ test('マップ: 砂の古城（1階の 2つの 石の 板で 鉄の こうし�
   }
   const dist = Math.abs(CASTLE_PLATES[0][0] - CASTLE_PLATES[1][0]);
   assert.ok(dist >= 20, `2つの 板は はなれている（1人では 同時に ふめない） ${dist}`);
-  assert.ok(!r0(CASTLE_POS.up1.x, CASTLE_POS.up1.y) && r1(CASTLE_POS.up1.x, CASTLE_POS.up1.y), 'こうしの 先の かいだん');
+  assert.ok(!r0(CASTLE_POS.up1.x, CASTLE_POS.up1.y) && r1(CASTLE_POS.up1.x, CASTLE_POS.up1.y), 'こうしの 先の 階段');
   assert.ok(C1.signs.some((s) => s.text.includes('同時にふむ')), 'かべの 文字');
   // 2階: かいだんから たからべやの 船のかじ
   const r2 = reach(C2, [CASTLE_POS.down2.x, CASTLE_POS.down2.y - 1], []);
@@ -471,7 +471,7 @@ async function soloAt(seed, flagsUpTo, opts = {}) {
   return { world, bot, c };
 }
 
-test('2つの 石の 板（ひとり）: サラが もう1つを ふんでくれる。サラが いなければ 酒場の 仲間。だれも いなければ 開かない', { timeout: 60000 }, async () => {
+test('2つの 石の 板（一人）: サラが もう1つを ふんでくれる。サラが いなければ 酒場の 仲間。だれも いなければ 開かない', { timeout: 60000 }, async () => {
   const [px, py] = CASTLE_PLATES[0];
   // サラ（ゲスト）
   {

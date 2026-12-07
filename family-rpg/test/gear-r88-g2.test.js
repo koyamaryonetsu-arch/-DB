@@ -65,7 +65,7 @@ test('第88回 G2: 品の 数（封神演義 7＋38・スレイヤーズ 28・�
   for (const id of GEAR_SETS.jutenkun.items) assert.ok(ITEMS[id].type === 'acc' && ITEMS[id].use, id);
 });
 
-test('第88回 G2: 今の 入れ物（宝の洞窟・ひみつのダンジョン・ボス・魔物・店）に まざらない（はじめの 品だけ 店に）', () => {
+test('第88回 G2: 今の 入れ物（宝の洞窟・秘密のダンジョン・ボス・魔物・店）に まざらない（はじめの 品だけ 店に）', () => {
   const mine = new Set([...ids('houshin'), ...ids('slayers'), ...ids('rekka')].filter((id) => ITEMS[id].set !== 'super_paopei'));
   for (const src of ['tm', 'boss', 'region', 'sd']) for (const id of rareIds(src)) assert.ok(!mine.has(ITEMS[id]?.base || id), `${src}: ${id}`);
   // 店には はじめの 品（格 shop。G4班の きまり）だけ
@@ -78,7 +78,7 @@ test('第88回 G2: 今の 入れ物（宝の洞窟・ひみつのダンジョン
 });
 
 // ───────────── 使う（ぜんぶ 動く）─────────────
-test('第88回 G2: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）', () => {
+test('第88回 G2: 使う 品は 全部 戦いで 動く（1回・MPなし）', () => {
   const list = [...ids('houshin'), ...ids('slayers'), ...ids('rekka')].filter((id) => ITEMS[id].use);
   assert.ok(list.length >= 35, `${list.length}`);
   for (const id of list) {
@@ -377,7 +377,7 @@ test('第88回 G5: 試練の ごほうび（太公望 → 太公望の打神べ�
   assert.deepEqual(trialGiftSteps(c, '番人'), [], '2回めは ない');
 });
 
-test('第88回 G5: 宝の洞窟の いちばん おく（Lv46 から）の 2つめの 主の 宝箱に 光界玉など 伝説が ごく まれに', () => {
+test('第88回 G5: 宝の洞窟の 一番 おく（Lv46 から）の 2つめの 主の 宝箱に 光界玉など 伝説が ごく まれに', () => {
   const yes = { chance: () => true, pick: (a) => a[0], next: () => 0.5 };
   const gold = { gold: 500 };
   assert.deepEqual(r88TmLoot(yes, 46, 'bossB', gold), { item: 'r88_kokai' });

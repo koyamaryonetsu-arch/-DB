@@ -46,7 +46,7 @@ const TREASURE = {
   // 地下2階（星の石）
   c9at_stone_shield: { ...S(4, K.b2), ...TK, name: '星の石のたて', bonus: { hp: 46 }, resist: { bolt: 0.85, dark: 0.85 }, desc: '星の石をけずって作ったたて。雷と闇に少し強い。' },
   // 地下3階（くらやみ）
-  c9at_owl_hat: { ...H(false, 4, K.b3), ...TK, name: 'ふくろうの夜ぼうし', bonus: { hp: 48, mag: 13, heal: 11 }, resist: { dark: 0.8 }, desc: 'ふくろうの耳のような、とんがりぼうし。暗闇でも、よく見える気がする。闇に強い。' },
+  c9at_owl_hat: { ...H(false, 4, K.b3), ...TK, name: '袋うの夜ぼうし', bonus: { hp: 48, mag: 13, heal: 11 }, resist: { dark: 0.8 }, desc: '袋うの耳のような、とんがりぼうし。暗闇でも、よく見える気がする。闇に強い。' },
   // 地下4階（ためしの 前）
   c9at_dawn_mail: { ...A('heavy', 4, K.b4), ...TK, name: '夜明けのよろい', bonus: { hp: 48, agi: -2 }, resist: { dark: 0.8, bolt: 0.85 }, desc: '夜明けの光の色をした、かたいよろい。闇に強く、雷に少し強い。' },
 };
@@ -79,7 +79,7 @@ export const STAR_FORK = 'star_fork';
 const KEY = {
   [STAR_FORK]: {
     name: '星の音さ', type: 'key',
-    desc: '星の石の根で見つけた、ふしぎな音さ。鳴らすと、遠くの星の音がこたえる。かくれた物も光らせる。',
+    desc: '星の石の根で見つけた、不思議な音さ。鳴らすと、遠くの星の音がこたえる。かくれた物も光らせる。',
   },
 };
 

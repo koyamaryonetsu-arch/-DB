@@ -12,7 +12,7 @@ export const FRIENDS_C10A = {
     growth: { hp: 1.15, mp: 0.6, str: 1.25, def: 1.15, agi: 0.95, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm10r_lz_bite'], [9, 'baikiruto'], [14, 'm10r_lz_tail'], [20, 'm10r_lz_spit']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '古道のマグマトカゲ。仲間になると、つめたい夜に、せなかであたためてくれる。',
+    note: '古道のマグマトカゲ。仲間になると、つめたい夜に、背中であたためてくれる。',
   },
   c10r_slime: {
     rate: 1 / 10, mix: ['plant'], names: ['ネップ', 'ポカポカ', 'ドライヤ', 'フワネツ'],
@@ -26,14 +26,14 @@ export const FRIENDS_C10A = {
     growth: { hp: 1.35, mp: 0.45, str: 1.25, def: 1.4, agi: 0.5, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm10r_tt_bash'], [9, 'sukara'], [14, 'm10r_tt_shell'], [20, 'm10r_tt_quake']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ようがんガメ。仲間になると、こうらの上で、おゆをわかしてくれる。',
+    note: '溶岩ガメ。仲間になると、こうらの上で、おゆをわかしてくれる。',
   },
   c10r_pot: {
     rate: 1 / 16, mix: ['demon'], names: ['ツボッチ', 'ヒノツボ', 'カマド', 'ボッボ'],
     growth: { hp: 0.95, mp: 1.25, str: 0.8, def: 1.1, agi: 0.85, mag: 1.4, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm10r_pt_bonk'], [9, 'mera'], [14, 'm10r_pt_smoke'], [20, 'm10r_pt_fire']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ほのおのつぼ。仲間になると、キャンプで、おいしいシチューをにこんでくれる。',
+    note: '炎のつぼ。仲間になると、キャンプで、おいしいシチューをにこんでくれる。',
   },
   c10g_spore: {
     rate: 1 / 10, mix: ['slime'], names: ['ホウシー', 'キノピカ', 'ポワン', 'ネムタケ'],
@@ -54,7 +54,7 @@ export const FRIENDS_C10A = {
     growth: { hp: 1.3, mp: 0.5, str: 1.35, def: 1.3, agi: 0.75, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm10g_bt_horn'], [9, 'sukara'], [14, 'm10g_bt_guard'], [20, 'm10g_bt_charge']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ねっこカブト。仲間になると、おもい荷物を、せなかにのせてはこんでくれる。',
+    note: 'ねっこカブト。仲間になると、おもい荷物を、背中にのせてはこんでくれる。',
   },
   c10g_bag: {
     rate: 1 / 14, mix: ['demon'], names: ['ミノッチ', 'ハッパ', 'ユラユラ', 'ミノタン'],

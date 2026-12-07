@@ -17,7 +17,7 @@ test('第51回 o7: 表と え が そろう（groupReport）', () => {
   for (const fam of Object.values(AX_FAMILIES_O7)) for (const a of fam) assert.ok(a in AX_TIME_O7, a);
 });
 
-test('第51回 o7: 幻の職業の 32技と ひらめき技 4つが ぜんぶ o7 に つながる・技ごとに 自分の anim・いちばん 上の 段（legend）・気は つかわない', () => {
+test('第51回 o7: 幻の職業の 32技と ひらめき技 4つが 全部 o7 に つながる・技ごとに 自分の anim・一番 上の 段（legend）・気は つかわない', () => {
   const ids = [...Object.keys(PHANTOM_ABILITIES_A), ...Object.keys(HIRA_PHANTOM_A_ABILITIES)];
   assert.deepEqual(Object.keys(AX_SKILLS_O7).sort(), ids.sort());
   const own = Object.keys(PHANTOM_ABILITIES_A).map((id) => AX_SKILLS_O7[id]);

@@ -84,7 +84,7 @@ export function r86bEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
       }
       ev.r86bChantAll = ids;
       ev.lines.push(ids.length ? '仲間全員が、声を合わせて呪文をとなえ始めた！' : 'しかし、だれもとなえられなかった…');
-      if (ids.length) ev.lines.push('（となえている：いちばん強い呪文がうてる。ふつうの呪文なら強くなる）');
+      if (ids.length) ev.lines.push('（となえている：一番強い呪文がうてる。ふつうの呪文なら強くなる）');
       // 早口（自分が となえて いれば）
       const hk = JOBS[c.job]?.passive?.hayakuchi;
       if (hk && ids.includes(c.id) && b.rng.chance(hk)) {

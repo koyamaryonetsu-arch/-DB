@@ -85,7 +85,7 @@ test('お気に入り: 呪文・特技の わけかた（戦いと おなじ）�
   const ids = ['a', 'b', 'c', 'd', 'e'];
   assert.deepEqual(moveInGrid(ids, 0, 'right', 2), { ids: ['b', 'a', 'c', 'd', 'e'], pos: 1 });
   assert.deepEqual(moveInGrid(ids, 1, 'down', 2), { ids: ['a', 'd', 'c', 'b', 'e'], pos: 3 });
-  assert.deepEqual(moveInGrid(ids, 3, 'down', 2), { ids: ['a', 'b', 'c', 'e', 'd'], pos: 4 }, 'さいごの 行は さいごまで');
+  assert.deepEqual(moveInGrid(ids, 3, 'down', 2), { ids: ['a', 'b', 'c', 'e', 'd'], pos: 4 }, '最後の 行は 最後まで');
   assert.equal(moveInGrid(ids, 0, 'left', 2), null);
   assert.equal(moveInGrid(ids, 0, 'up', 3), null);
   assert.deepEqual(moveInGrid(ids, 4, 'up', 3).pos, 1);
@@ -232,8 +232,8 @@ test('戦いの 技えらび: 種類は L・R（Q・E）、左右は 列の は�
   const t = (idx, n, dd) => ListMenu.prototype.pageTarget.call(fake(idx, n), dd);
   assert.equal(t(1, 20, 1), 7, '6こ 先');
   assert.equal(t(7, 20, -1), 1);
-  assert.equal(t(15, 20, 1), 19, 'さいごの 行の おなじ 列');
-  assert.equal(t(14, 19, 1), 18, 'さいごの 行');
-  assert.equal(t(3, 20, -1), 1, '前は いちばん 上の 行の おなじ 列');
+  assert.equal(t(15, 20, 1), 19, '最後の 行の おなじ 列');
+  assert.equal(t(14, 19, 1), 18, '最後の 行');
+  assert.equal(t(3, 20, -1), 1, '前は 一番 上の 行の おなじ 列');
   assert.equal(t(0, 20, -1), 0, 'はしで とまる');
 });

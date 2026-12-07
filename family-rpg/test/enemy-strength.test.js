@@ -40,7 +40,7 @@ test('敵の強さ: 4つの 強さ。前の セーブ（設定が ない・知�
   for (const r of ENEMY_RATES) assert.equal(difficultyOf({ difficulty: { enemy: r } }).enemy, r);
 });
 
-test('敵の強さ: 設定を ととのえる（知らない 値は かえない・ぜんぶ ふつうなら のこさない）', () => {
+test('敵の強さ: 設定を ととのえる（知らない 値は かえない・全部 ふつうなら のこさない）', () => {
   assert.deepEqual(normDifficulty(undefined, { enemy: 1.5 }), { mainMarks: true, subMarks: true, exp: 1, enemy: 1.5 });
   const d = normDifficulty(undefined, { enemy: 2, exp: 0.75 });
   for (const bad of [3, 1.25, '1.5', -2, { x: 1 }]) assert.deepEqual(normDifficulty(d, { enemy: bad }), d, `知らない 値 ${JSON.stringify(bad)}`);
@@ -48,7 +48,7 @@ test('敵の強さ: 設定を ととのえる（知らない 値は かえない
   assert.equal(normDifficulty(normDifficulty(d, { exp: 1 }), { enemy: 1 }), undefined, 'ぜんぶ ふつう');
 });
 
-test('敵の強さ: 1体の 強さを ぜんぶ かける（HP・MP・攻撃・守り・素早さ・魔力。レベルと ほうしゅうは そのまま）', () => {
+test('敵の強さ: 1体の 強さを 全部 かける（HP・MP・攻撃・守り・素早さ・魔力。レベルと ほうしゅうは そのまま）', () => {
   const base = enemyFromSpecies('shadow_mage');
   for (const r of [1.2, 1.5, 2]) {
     const m = strengthenEnemy(enemyFromSpecies('shadow_mage'), r);
@@ -73,7 +73,7 @@ test('敵の強さ: たたかいの はじめの 魔物は みんな その 倍�
   assert.equal(new Battle({ rng: makeRng(1), allies: [], enemies: ['wolf'], enemyRate: 1.7 }).enemyRate, 1, '知らない 倍率は ふつう');
 });
 
-test('敵の強さ: とちゅうで 来た 魔物も おなじ 倍（仲間を呼ぶ・ボスが 呼んだ 手下）', () => {
+test('敵の強さ: 途中で 来た 魔物も おなじ 倍（仲間を呼ぶ・ボスが 呼んだ 手下）', () => {
   // 仲間を呼ぶ（はぐれウルフの 遠ぼえ）
   const b = battleOf(['wolf'], { enemyRate: 1.5 });
   const ev = { lines: [], upd: [] };
@@ -289,6 +289,6 @@ test('敵の強さ: パーティーでは リーダーの 設定（さそわれ�
   assert.notEqual(kid.s.partyId, papa.s.partyId);
   place();
   ctx = startFieldBattle(world, kid.s, sym(['wolf']));
-  assert.equal(ctx.battle.enemyRate, 1.5, 'ひとりに なったら 自分の 設定');
+  assert.equal(ctx.battle.enemyRate, 1.5, '一人に なったら 自分の 設定');
   assertScaled(ctx.battle.enemies[0], eraBase('wolf'), 1.5, 'ひとりの ユイ');
 });

@@ -164,7 +164,7 @@ test('第75回: 洞窟の 主を たおして いっぱい → あずかり。�
   assert.equal(world.battles.size, 0, '主の 戦いは もう 始まらない');
 });
 
-test('第75回: 戦いで 拾った 地図も いっぱいなら あずかり（けっかの まどで 知らせる）', async () => {
+test('第75回: 戦いで 拾った 地図も いっぱいなら あずかり（結果の まどで 知らせる）', async () => {
   const { world, bot, c } = await hero(34);
   fill(world, c);
   const s = bot.s;

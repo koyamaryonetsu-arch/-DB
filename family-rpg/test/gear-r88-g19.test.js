@@ -122,7 +122,7 @@ test('G19: その 職業が 装備 できる（オリジナルの 品は 中二�
 });
 
 // ───────────── そろい ─────────────
-test('G19: ステラ … 星（ステラ）を 持って いて、SPY×FAMILYの 品を 8つ いじょう 持つと 称号「こうていの学徒」', () => {
+test('G19: ステラ … 星（ステラ）を 持って いて、SPY×FAMILYの 品を 8つ 以上 持つと 称号「こうていの学徒」', () => {
   const set = GEAR_SETS.imperial_scholar;
   assert.deepEqual([...set.items].sort(), ids('spyfamily').sort());
   for (const id of set.items) assert.equal(ITEMS[id].set, 'imperial_scholar', id);
@@ -167,7 +167,7 @@ test('G19: 夜明けの白い剣と たそがれの黒い剣 … 2本とも 持�
 });
 
 // ───────────── 使う ─────────────
-test('G19: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）。顔の えんしゅつ 2つ', () => {
+test('G19: 使う 品は 全部 戦いで 動く（1回・MPなし）。顔の えんしゅつ 2つ', () => {
   const list = mineAll().filter((id) => ITEMS[id].use);
   assert.deepEqual(list.sort(), ['r88_or_bigkasa', 'r88_or_gantai', 'r88_or_kumo', 'r88_or_shibou', 'r88_sf_mask', 'r88_sf_stiletto']);
   for (const id of list) {
@@ -239,7 +239,7 @@ test('G19: 変装のマスク … 使うと、次に 受ける 1回の 物理の
 });
 
 // ───────────── とびらと ライバル ─────────────
-test('G19: とびら 2まいと ライバル（SPY×FAMILY 5人・オリジナル 4人。弱い 順・さいごは Lv100）', () => {
+test('G19: とびら 2まいと ライバル（SPY×FAMILY 5人・オリジナル 4人。弱い 順・最後は Lv100）', () => {
   const ds = RIVAL_DOORS.find((d) => d.work === 'spyfamily');
   const dor = RIVAL_DOORS.find((d) => d.work === 'original');
   assert.ok(ds && dor);

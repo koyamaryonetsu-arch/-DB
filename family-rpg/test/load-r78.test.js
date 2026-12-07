@@ -128,7 +128,7 @@ test('pickEncoding: br → gzip → なし（q=0 は 使わない）', () => {
   assert.equal(pickEncoding('identity'), '');
 });
 
-test('版: version.json の sha。開発中や ファイルが かわった 時は ファイルの ようすから 作る（かわれば 版も かわる）', () => {
+test('版: version.json の sha。開発中や ファイルが かわった 時は ファイルの 様子から 作る（かわれば 版も かわる）', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-r78v-'));
   fs.mkdirSync(path.join(dir, 'js'));
   fs.writeFileSync(path.join(dir, 'index.html'), '<script type="module" src="js/main.js"></script>');
@@ -361,7 +361,7 @@ test('sw.js: 版つきの 同じ オリジンの JS・CSS だけ あつかう（
   assert.equal(kv(['a', 'b'], 'b'), '["a","b"]');
 });
 
-test('sw.js: はじめは パック 1本 → 2回目は 通信なし → 更新の あとは かわった ファイルだけ 1つずつ → 古い ものを そうじ', async () => {
+test('sw.js: はじめは パック 1本 → 2回目は 通信なし → 更新の あとは かわった ファイルだけ 1つずつ → 古い ものを 掃除', async () => {
   const s1 = fakeServer(PUB, 'v1');
   let cur = s1;
   const fetchImpl = (r) => cur.fetchImpl(r);
@@ -486,7 +486,7 @@ test('sw.js: しまう 場所が たりない（古い iPhone など）→ 次�
   assert.deepEqual(s.calls, [], 'パックを 取りに 行かない');
 });
 
-test('sw.js: ひとりで遊ぶサイト（sw.js?nav=off）では ナビゲーションに さわらない', () => {
+test('sw.js: 一人で遊ぶサイト（sw.js?nav=off）では ナビゲーションに さわらない', () => {
   const sw = loadSw({ origin: 'https://example.github.io', query: '?nav=off', fetchImpl: () => Promise.reject(new Error('no')) });
   let resp = null;
   sw.handlers.fetch({ request: { url: 'https://example.github.io/-DB/kizuna/', method: 'GET', mode: 'navigate' }, respondWith: (p) => { resp = p; } });
@@ -545,7 +545,7 @@ test('起動の しくみ: http・SW なし → すぐ ふつうに 読む。返
   assert.equal(runBoot({ cfg: { pack: false }, controller: { postMessage() {} } }).appended.length, 1);
 });
 
-test('起動の しくみ: 進みぐあいを 出し、できたら 1回だけ 読む・とちゅうで 止まったら あきらめる', async () => {
+test('起動の しくみ: 進みぐあいを 出し、できたら 1回だけ 読む・途中で 止まったら あきらめる', async () => {
   const c = runBoot({ controller: { postMessage() {} } });
   c.reply({ t: 'kz-ack' });
   await tick(45);

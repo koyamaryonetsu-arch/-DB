@@ -68,7 +68,7 @@ test('新しい 職業: ならびと なる じょうけん（伝説の職業は
   assert.equal(jobUnlocked(c, 'patissier'), false);
   master(c, 'cook');
   assert.equal(jobUnlocked(c, 'patissier'), true);
-  assert.equal(jobKnown(c, 'star_chef'), false, '超級職は ヒントが 出るまで ひみつ');
+  assert.equal(jobKnown(c, 'star_chef'), false, '超級職は ヒントが 出るまで 秘密');
   master(c, 'patissier');
   assert.equal(jobKnown(c, 'star_chef'), true);
   assert.equal(jobUnlocked(c, 'star_chef'), true);
@@ -105,7 +105,7 @@ test('新しい 職業: 技の 数・ねらい・文字・強さの かたむき
     assert.equal(lvs[0], 1);
     assert.equal(lvs[lvs.length - 1], 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が 一番 MPを 使う`);
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
       assert.ok(a, `${j}: ${id}`);
@@ -139,7 +139,7 @@ test('新しい 職業: 技の 数・ねらい・文字・強さの かたむき
   }
 });
 
-test('見なおし: どの 職業にも 攻撃技（基本職は 3つ いじょう、ほかは 2つ いじょう）', () => {
+test('見なおし: どの 職業にも 攻撃技（基本職は 3つ 以上、ほかは 2つ 以上）', () => {
   for (const j of ALL_JOBS) {
     const atk = JOBS[j].learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length;
     assert.ok(atk >= (tierOf(j) === 0 ? 3 : 2), `${JOBS[j].name}: 攻撃技 ${atk}こ`);
@@ -301,7 +301,7 @@ test('オートの 仲間: いくつかの こうかの 技も わかる。マ�
   assert.ok(used >= 10, `ツッコミを 使った ${used}回`);
 });
 
-test('新しい 職業の 技は ぜんぶ たたかいで 使える（ロトの勇者も）', () => {
+test('新しい 職業の 技は 全部 たたかいで 使える（ロトの勇者も）', () => {
   let used = 0;
   for (const jid of NEW) {
     const prep = (c) => {

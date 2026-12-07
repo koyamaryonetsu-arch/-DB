@@ -76,11 +76,11 @@ export const MONSTERS_C8B = {
   // ── よみの 海底神殿 5〜8階（Lv85〜87）──
   // 青火のたましい: よみの国を さまよう 青い 火の たましい（ディズニーの ヴィランの 手下〈ヘラクレスの よみの国の たましい〉）
   blue_soul: {
-    name: '青火のたましい', lv: 85, hp: 1960, mp: 320, str: 236, def: 226, agi: 240, mag: 410, exp: 3900, gold: 1340,
+    name: '青火の魂', lv: 85, hp: 1960, mp: 320, str: 236, def: 226, agi: 240, mag: 410, exp: 3900, gold: 1340,
     race: 'spirit', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { ice: 1.0, fire: 0.3, light: 1.35, dark: 0.4, wind: 1.0, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_fan', 80] },
     actions: [{ w: 3, id: 'm8n_bs_flame' }, { w: 2, id: 'm8n_bs_wail', cond: 'notRecent:m8n_bs_wail' }, { w: 2, id: 'm8n_bs_drain' }, { w: 1, id: 'attack' }],
-    desc: 'よみの国をさまよう、青い火のたましい。さびしそうな声で、人の元気をすいとる。光がよく効く。',
+    desc: 'よみの国をさまよう、青い火の魂。さびしそうな声で、人の元気をすいとる。光がよく効く。',
   },
   // ヒドラン: 頭が いくつも ある 大へび（ディズニー〈ヘラクレスの 大へび〉。雲海へびの 絵の 色がえ。深い 海の みどり）。めったに 見ない
   hydran: {

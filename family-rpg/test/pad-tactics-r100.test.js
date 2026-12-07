@@ -80,7 +80,7 @@ function fakeScene({ auto = false } = {}) {
   return sc;
 }
 
-test('コマンドの まどに「作戦」: 一覧の さいご・行き先は 戦いのメニュー（番は 使わない）', async () => {
+test('コマンドの まどに「作戦」: 一覧の 最後・行き先は 戦いのメニュー（番は 使わない）', async () => {
   const b = src('js/client/battle.js');
   const open = b.slice(b.indexOf('  openCommand() {'), b.indexOf('  showMenu('));
   assert.match(open, /items\.push\(TACTICS_CMD\);/, '一覧に 足す');

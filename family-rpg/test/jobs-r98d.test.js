@@ -53,7 +53,7 @@ const master = (c, ...jobs) => { for (const j of jobs) c.jobs[j] = { lv: JOB_MAX
 const parts = (e) => (e?.type === 'multi' ? e.parts || [] : e ? [e] : []);
 
 // ───────────── データ ─────────────
-test('第98回 K4: 3つの きずなの職業（tier 4・req 2つ・幻の はんい・ならびの さいごの 方・1つ 1ファイル）', () => {
+test('第98回 K4: 3つの きずなの職業（tier 4・req 2つ・幻の はんい・ならびの 最後の 方・1つ 1ファイル）', () => {
   for (const id of NEW) assert.ok(KIZUNA_IDS.includes(id), id);
   // 前の 16この 幻と K1班の 2つの あと（掲示板の しるしの 番号は かわらない）。きずなの職業の じゅんが PHANTOM_ORDER の じゅん
   assert.deepEqual(PHANTOM_ORDER.slice(16), KIZUNA_IDS);
@@ -87,7 +87,7 @@ test('第98回 K4: 3つの きずなの職業（tier 4・req 2つ・幻の は�
   assert.deepEqual(NEW.map((id) => JOBS[id].name), ['元ヤンのけいじ', 'おてんき格闘流の師範', '等価交換の大魔道士']);
 });
 
-test('第98回 K4: 親は 新しい 系統の 伝説 ＋ もとからの 流れの いちばん 上（天気の 流れは 伝説が ない ので 超級職）', () => {
+test('第98回 K4: 親は 新しい 系統の 伝説 ＋ もとからの 流れの 一番 上（天気の 流れは 伝説が ない ので 超級職）', () => {
   for (const id of NEW) {
     const [a, b] = REQ[id];
     assert.equal(JOBS[a].tier, 3, `${a} は 伝説`);
@@ -205,7 +205,7 @@ function measure(id) {
   return { st, sk };
 }
 
-test('第98回 K4: 看板の きまり（いちばん 強い・同じ 形の 技の 1.1倍 いじょう・今の 幻の いちばん 強い 技を こえない・MP は 4回 いじょう）', () => {
+test('第98回 K4: 看板の きまり（一番 強い・同じ 形の 技の 1.1倍 以上・今の 幻の 一番 強い 技を こえない・MP は 4回 以上）', () => {
   const oldTop = Math.max(...PHANTOM_ORDER.slice(0, 16).map((id) => Math.max(...measure(id).sk.map((s) => s.e))));
   for (const id of NEW) {
     const { st, sk } = measure(id);
@@ -214,9 +214,9 @@ test('第98回 K4: 看板の きまり（いちばん 強い・同じ 形の 技
     for (const s of sk.slice(0, -1)) {
       if (!s.e) continue;
       assert.ok(sig.e >= s.e, `${sig.name} ${sig.e} ＜ ${s.name} ${s.e}`);
-      if ((s.target === 'enemy') === (sig.target === 'enemy')) assert.ok(sig.e >= s.e * 1.1, `${sig.name} ${sig.e} は ${s.name} ${s.e} の 1.1倍 いじょう`);
+      if ((s.target === 'enemy') === (sig.target === 'enemy')) assert.ok(sig.e >= s.e * 1.1, `${sig.name} ${sig.e} は ${s.name} ${s.e} の 1.1倍 以上`);
     }
-    assert.ok(sig.e <= oldTop, `${sig.name} ${sig.e} ＞ 今の 幻の いちばん 強い 技 ${oldTop}`);
+    assert.ok(sig.e <= oldTop, `${sig.name} ${sig.e} ＞ 今の 幻の 一番 強い 技 ${oldTop}`);
     const top = Math.max(...sk.map((s) => s.mp));
     assert.ok(st.maxMp / top >= 4, `${id}: MP ${st.maxMp} ÷ ${top}`);
   }
@@ -427,7 +427,7 @@ test('第98回 K4: 見た目（親の 2つの とくちょう）・漢字チェ�
   }
 });
 
-test('第98回 K4: 引っ越しコード（いちばん 大きな セーブも 4通まで・36000文字いか）', { timeout: 120000 }, async () => {
+test('第98回 K4: 引っ越しコード（一番 大きな セーブも 4通まで・36000文字いか）', { timeout: 120000 }, async () => {
   const big = await biggestChar();
   for (const id of NEW) assert.ok(big.jobs[id], `${id} を 持つ`);
   const code = exportCode(big);

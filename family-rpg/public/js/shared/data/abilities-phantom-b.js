@@ -79,7 +79,7 @@ export const PHANTOM_ABILITIES_B = {
   gq_fukkatsu: {
     name: 'よみがえりの星', kana: 'よみがえりのほし', kind: 'spell', job: 'galaxy_queen', mp: 26, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 1 },
-    desc: '生まれたばかりの星の光を、ひとりにそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、小さな星を両手でつつんだ…', anim: 'ox_gq_fukkatsu',
+    desc: '生まれたばかりの星の光を、一人にそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、小さな星を両手でつつんだ…', anim: 'ox_gq_fukkatsu',
   },
   gq_amanogawa: {
     name: '天の川のゆりかご', kana: 'あまのがわのゆりかご', kind: 'spell', job: 'galaxy_queen', mp: 32, target: 'allies', role: 'heal',
@@ -133,9 +133,9 @@ export const PHANTOM_ABILITIES_B = {
     desc: '両手に、2つの魔法陣をうかべる。自分の魔力が上がり、次の攻撃の呪文2回は、それぞれもう1度出る。', cast: '{a}の両手に、2つの魔法陣がうかんだ！', anim: 'ox_gm_niju',
   },
   gm_raifuu: {
-    name: 'いなずまと大風の二重呪文', kana: 'いなずまとおおかぜのにじゅうじゅもん', kind: 'spell', job: 'grand_magus', mp: 22, target: 'enemies',
+    name: '稲妻と大風の二重呪文', kana: 'いなずまとおおかぜのにじゅうじゅもん', kind: 'spell', job: 'grand_magus', mp: 22, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'bolt', base: [95, 112], thr: 75 }, { type: 'magic', element: 'wind', base: [95, 112], thr: 75 }] },
-    desc: 'いなずまの呪文と大風の呪文を、同時にとなえる。いなずまをまきこんだ大風が、敵全体をおそう。', cast: '{a}は、両手を空に向けた…いなずまと大風だ！', anim: 'ox_gm_raifuu',
+    desc: '稲妻の呪文と大風の呪文を、同時にとなえる。稲妻をまきこんだ大風が、敵全体をおそう。', cast: '{a}は、両手を空に向けた…稲妻と大風だ！', anim: 'ox_gm_raifuu',
   },
   gm_shugo: {
     name: '王の守護の呪文', kana: 'おうのしゅごのじゅもん', kind: 'spell', job: 'grand_magus', mp: 24, target: 'allies', role: 'sup',

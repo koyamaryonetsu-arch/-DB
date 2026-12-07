@@ -37,7 +37,7 @@ const TREASURE = {
   p6t_spring_hat: { ...H(false, 4, K[2]), ...TK, name: 'ぜんまいのぼうし', bonus: { hp: 24, agi: 10, mag: 8 }, resist: { sleep: 0.6 }, desc: 'てっぺんに小さなぜんまいがついたぼうし。だれでも装備でき、ねむりにくい。' },
   p6t_wind_dagger: { ...W('dagger', 4, K[2]), ...TK, name: 'ねじまきの短剣', bonus: { agi: 16 }, onHit: { status: 'paralyze', chance: 0.08 }, desc: 'ねじまきのかぎの形の短剣。ときどき敵の動きを止める。' },
   // 3階（休み所）
-  p6t_tower_robe: { ...A('robe', 4, K[3]), ...TK, name: '時計塔のローブ', bonus: { mag: 24, heal: 24 }, resist: { dark: 0.8, confuse: 0.6 }, desc: '時計塔の番人が着ていた、文字ばんのもようのローブ。魔力が上がり、混乱しにくい。' },
+  p6t_tower_robe: { ...A('robe', 4, K[3]), ...TK, name: '時計塔のローブ', bonus: { mag: 24, heal: 24 }, resist: { dark: 0.8, confuse: 0.6 }, desc: '時計塔の番人が着ていた、文字ばんの模様のローブ。魔力が上がり、混乱しにくい。' },
   p6t_cog_fan: { ...W('fan', 4, K[3]), ...TK, name: 'からくりのおうぎ', bonus: { agi: 18, mag: 12 }, resist: { bolt: 0.85 }, desc: '歯車のほねのおうぎ。ひらくと、カシャカシャと歯車が回る。' },
   // 4階
   p6t_dial_shield: { ...S(4, K[4]), ...TK, name: '文字ばんのたて', bonus: { hp: 32 }, resist: { bolt: 0.8, dark: 0.85 }, desc: '大時計の文字ばんでつくったたて。雷に強く、闇に少し強い。' },

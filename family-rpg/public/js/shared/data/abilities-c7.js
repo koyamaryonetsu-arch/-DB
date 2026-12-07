@@ -61,8 +61,8 @@ export const C7_ABILITIES = {
   },
   m7_ue_swirl: {
     name: '小さなうずしお', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'magic', base: [74, 88], thr: 99, element: 'water' }, cast: '{a}は、ぐるぐると回って、うずしおをおこした！', anim: 'whirlpool',
-    desc: 'うずしおをおこして、敵みんなに水のダメージ。',
+    effect: { type: 'magic', base: [74, 88], thr: 99, element: 'water' }, cast: '{a}は、ぐるぐると回って、渦潮をおこした！', anim: 'whirlpool',
+    desc: '渦潮をおこして、敵みんなに水のダメージ。',
   },
   // ── 行進のほうき ──
   m7_mb_bucket: {
@@ -131,14 +131,14 @@ export const C7_ABILITIES = {
     desc: 'たくさんの手で、1人を3回たたく。',
   },
   m7_cl_eye: {
-    name: 'のろいの目', kind: 'monster', mp: 4, target: 'enemy',
+    name: '呪いの目', kind: 'monster', mp: 4, target: 'enemy',
     effect: { type: 'status', status: 'paralyze', chance: 0.3, turns: [1, 2] }, cast: '{a}の、たくさんの目が、{t}をにらみつけた…！', anim: 'a7_eye',
     desc: 'たくさんの目でにらんで、1人をマヒさせることがある。',
   },
   m7_cl_storm: {
     name: 'のろいのうず', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', base: [80, 96], thr: 99, element: 'dark' }, cast: '{a}から、のろいのうずが吹き出した…！', anim: 'a7_curse',
-    desc: 'のろいのうずで、敵みんなに闇のダメージ。',
+    effect: { type: 'magic', base: [80, 96], thr: 99, element: 'dark' }, cast: '{a}から、呪いのうずが吹き出した…！', anim: 'a7_curse',
+    desc: '呪いのうずで、敵みんなに闇のダメージ。',
   },
 
   // ── 水門の ウツボきょうだい（中ボス）──
@@ -158,8 +158,8 @@ export const C7_ABILITIES = {
     desc: '体から雷を出して、1人に雷のダメージ。',
   },
   m7g_swirl: {
-    name: 'ふたごの大うずしお', kind: 'monster', target: 'enemies',
-    effect: { type: 'c7Swirl' }, cast: '2ひきのウツボが、ぐるぐるぐる…と、まわりを回り出した！\n「せーの…！ふたごの大うずしお！」', anim: 'a7g_swirl',
+    name: '双子の大渦潮', kind: 'monster', target: 'enemies',
+    effect: { type: 'c7Swirl' }, cast: '2ひきのウツボが、ぐるぐるぐる…と、まわりを回り出した！\n「せーの…！双子の大渦潮！」', anim: 'a7g_swirl',
     desc: '2ひきがそろっている時だけ。いきがたまると、敵みんなにとても大きなダメージ。身を守ると半分になる。',
   },
   m7g_call: {
@@ -187,7 +187,7 @@ export const C7_ABILITIES = {
   m7t_curse: {
     name: 'けいやくののろい', kind: 'monster', target: 'enemy',
     effect: { type: 'debuff', stat: 'def', mult: 0.75, chance: 0.7 }, cast: '{a}「…この紙に、名前を書いておくれ。」\n{t}の体に、金色の文字がまきついた！', anim: 'a7t_contract',
-    desc: 'けいやくののろいで、1人の守りを下げることがある。',
+    desc: '契約の呪いで、1人の守りを下げることがある。',
   },
   m7t_trident: {
     name: '三つまたのいかずち', kind: 'monster', target: 'enemy',

@@ -59,7 +59,7 @@ export function withdrawMonster(world, s, key) {
 // あずけた ときの ことば
 export function storeText(r) {
   if (!r?.ok) return r?.reason || '';
-  return `${r.name}をあずかり所へ送った。\n「またむかえに来てね！」${r.stowed?.length ? '\n（装備はふくろにしまった）' : ''}`;
+  return `${r.name}をあずかり所へ送った。\n「またむかえに来てね！」${r.stowed?.length ? '\n（装備は袋にしまった）' : ''}`;
 }
 
 // あずかり所の まどに わたす じょうほう
@@ -86,7 +86,7 @@ export function storageAction(world, s, msg, reply) {
   if (!r) return reply(false, 'できません', { storage: storageInfo(world, s) });
   if (!r.ok) return reply(false, r.reason, { storage: storageInfo(world, s) });
   const text = msg.action === 'deposit'
-    ? `${r.name}をおあずかりしました。${r.stowed.length ? '\n（装備はふくろにしまった）' : ''}`
+    ? `${r.name}をおあずかりしました。${r.stowed.length ? '\n（装備は袋にしまった）' : ''}`
     : `${r.name}を酒場へ送りました。\n（ルミナの町の酒場で待っている）`;
   return reply(true, text, { storage: storageInfo(world, s) });
 }

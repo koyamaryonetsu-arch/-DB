@@ -84,7 +84,7 @@ const quiet = (m) => { m.actions = [{ w: 1, id: 'm_nothing' }]; };
 const big = (b) => { for (const a of b.allies) { a.hp = a.maxHp = 99999; } };
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（15-4）: フラグ・レバー・台・マップ・決まった 戦い・魔物の id・出る 表・宝箱・だいじな 物・曲・幕の 切り替え（maps/c10c-flags.js。かりの 置き場 c10c-names-b.js は A班が 合わせる 時に 消した）', () => {
+test('名前の 約束（15-4）: フラグ・レバー・台・マップ・決まった 戦い・魔物の id・出る 表・宝箱・大事な 物・曲・幕の 切り替え（maps/c10c-flags.js。かりの 置き場 c10c-names-b.js は A班が 合わせる 時に 消した）', () => {
   assert.deepEqual(C10C, {
     act2: 'c10_act2', start: 'c10c_start', isles2: 'c10c_isles2', colonel: 'c10c_colonel', stolen: 'c10c_stolen', trio: 'c10c_trio',
     fortIn: 'c10c_fort_in', fort2: 'c10c_fort2', algol: 'c10c_algol', noteSi: 'c10_note_si', act3: 'c10_act3',
@@ -148,7 +148,7 @@ test('ふつうの 魔物 8しゅ: 空 4しゅ Lv113〜114・とりで 4しゅ L
     for (const r of rows) for (const [sp] of r.group) assert.ok(pool.includes(sp), `${t}: ${sp}`);
   }
   const seen = new Set(Object.values(ENCOUNTERS_C10C).flatMap((rows) => rows.flatMap((r) => r.group.map((g) => g[0]))));
-  assert.equal(seen.size, 8, '8しゅ ぜんぶ 出る');
+  assert.equal(seen.size, 8, '8しゅ 全部 出る');
   assert.deepEqual(ZONE_BG_C10C, { t10c_isles: 'c10c_sky', t10c_fort: 'c10c_belt' });
   for (const t of Object.keys(ZONE_BG_C10C)) assert.equal(ZONE_BG[t], ZONE_BG_C10C[t]);
   // ボスも 落とす 品の きまり（かならず 1人 1つ）・経験値と お金
@@ -214,7 +214,7 @@ test('たいさ: 3つの うき石（はじめは 自動で 分かれる）・�
   assert.equal(c10cTell(b), 'colonel', 'いつも 人が えらぶのを 待つ');
   assert.deepEqual(b.allies.map((a) => a.c10stone), [0, 1, 2, 0], 'はじめは 左・真ん中・右・左');
   assert.deepEqual(STONE_NAMES, ['左', '真ん中', '右']);
-  assert.equal(battle({ kinds: ['player'] }).allies[0].c10stone, 1, 'ひとりは 真ん中');
+  assert.equal(battle({ kinds: ['player'] }).allies[0].c10stone, 1, '一人は 真ん中');
   // 前ぶれの 番: 石が 1つ 光る
   const e1 = foe(b, m);
   assert.ok(e1.c10kLit, e1.lines.join('/'));
@@ -252,7 +252,7 @@ test('たいさ: 3つの うき石（はじめは 自動で 分かれる）・�
   assert.ok(ABILITIES[BOLT] && ABILITIES[WHY]);
 });
 
-test('たいさ: 同じ 石に 3人 いじょうで「せまい！」（与える ダメージ 半分）・雷が 外れると「な、なぜだ」で 1回 休み 1.5倍・てらすで 次の 雷が 外れる・石を くずす（となりへ うつる）・勝つと しょんぼり（たおれない）', () => withOld(OLD10, () => {
+test('たいさ: 同じ 石に 3人 以上で「せまい！」（与える ダメージ 半分）・雷が 外れると「な、なぜだ」で 1回 休み 1.5倍・てらすで 次の 雷が 外れる・石を くずす（となりへ うつる）・勝つと しょんぼり（たおれない）', () => withOld(OLD10, () => {
   const b = battle();
   const m = colonelOf(b);
   quiet(m);
@@ -322,7 +322,7 @@ test('たいさ: 同じ 石に 3人 いじょうで「せまい！」（与え�
 }));
 
 // ───────────── アルゴル ─────────────
-test('アルゴル: 3回 動く ごとに 光を 食べる（よい 効果を ぜんぶ … 食べた 数 × 4% 回復・攻撃 上がる）・やみの とばり（半分・てらすで 消える）・星の音（前触れ → 全体・防御で へる）・星のうたで 止まる・HP 3わりで 終わる', () => withOld(OLD10, () => {
+test('アルゴル: 3回 動く ごとに 光を 食べる（よい 効果を 全部 … 食べた 数 × 4% 回復・攻撃 上がる）・やみの とばり（半分・てらすで 消える）・星の音（前触れ → 全体・防御で へる）・星のうたで 止まる・HP 3わりで 終わる', () => withOld(OLD10, () => {
   const b = battle({ boss: 'algol' });
   const m = algolOf(b);
   assert.equal(m.species, C10C_ALGOL);
@@ -444,7 +444,7 @@ test('自動の 仲間: たいさ … 光った 石に いると 3回に 1回 �
   assert.equal(c10cPlan(ga, ga.allies[3], decideAlly, bestHit), null);
 }));
 
-test('人数で 合わせる: 家族の キャラの 数で HP・与える ダメージ・魔物の 仲間は 半人ぶん・仲間なしの ひとりは solo', () => {
+test('人数で 合わせる: 家族の キャラの 数で HP・与える ダメージ・魔物の 仲間は 半人ぶん・仲間なしの 一人は solo', () => {
   for (const boss of ['colonel', 'algol']) {
     const sp = boss === 'colonel' ? C10C_COLONEL : C10C_ALGOL;
     const hp = (kinds) => { const b = battle({ boss, kinds }); return (boss === 'colonel' ? colonelOf(b) : algolOf(b)).maxHp; };
@@ -498,7 +498,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知�
 });
 
 // ───────────── 品 ─────────────
-test('品: 空 6こ・とりで 6こ（★5 は 空 2つ k 2.34〜2.36・とりで 2つ k 2.36〜2.38・のこりは 素材か 道具）・ボスの 品・だいじな 物・窪地の 武具屋に 足す 品 4つ（k 2.24〜2.26）', () => {
+test('品: 空 6こ・とりで 6こ（★5 は 空 2つ k 2.34〜2.36・とりで 2つ k 2.36〜2.38・のこりは 素材か 道具）・ボスの 品・大事な 物・窪地の 武具屋に 足す 品 4つ（k 2.24〜2.26）', () => {
   const gear = [...C10C_GEAR_CHESTS.isles, ...C10C_GEAR_CHESTS.fort];
   assert.equal(gear.length, 4);
   for (const [id, [item, n]] of Object.entries(C10C_TREASURE)) {

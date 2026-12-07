@@ -198,7 +198,7 @@ test('第48回: ためかた 14しゅるい × 段階 4つ（味方・敵）が 
         assert.ok(ks.has('axAura'), `${kind}/${tier}: オーラ`);
         // 第49回: どの 段でも カットインの 帯・スローの ひかり・かげ・画面の くらさ・画面の いちばん 上の もの は ない
         for (const no of ['axTint', 'axBand', 'axFreeze', 'axFigure', 'axStreaks']) assert.ok(!ks.has(no), `${kind}/${tier}: ${no} は ない`);
-        assert.ok(!fx.parts.some((p) => p.top), `${kind}/${tier}: 画面の いちばん 上に かく もの なし`);
+        assert.ok(!fx.parts.some((p) => p.top), `${kind}/${tier}: 画面の 一番 上に かく もの なし`);
         assert.ok(!fx.parts.some((p) => p.kind === 'flash'), `${kind}/${tier}: 画面の ひかり なし`);
         // ゆれるのは 気（advanced から）だけ。小石は 気の legend だけ
         assert.equal(fx.parts.some((p) => p.kind === 'shake'), ki && tier !== 'basic', `${kind}/${tier}: ゆれ`);
@@ -378,7 +378,7 @@ test('第48回: battle.js・battlefx.js の つなぎ（え だけ。ダメー�
   // play() の いちばん はじめ
   const play = fx.slice(fx.indexOf('  play(anim, targets, element, opts = {}) {'));
   assert.ok(play.indexOf('playAxFx(this, anim') < play.indexOf('playPokemonFx(this, anim'), 'play() の さいしょに 大技');
-  assert.match(fx, /if \(p\.top\) \{ \(tops \|\| \(tops = \[\]\)\)\.push\(p\); continue; \}/, 'top の つぶは いちばん 上に');
+  assert.match(fx, /if \(p\.top\) \{ \(tops \|\| \(tops = \[\]\)\)\.push\(p\); continue; \}/, 'top の つぶは 一番 上に');
   const b = src('../public/js/client/battle.js');
   assert.match(b, /from '\.\/render\/axfx\.js'/);
   assert.match(b, /ev\.axAnim = axEventAnim\(ev\)/);

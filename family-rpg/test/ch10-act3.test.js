@@ -434,7 +434,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: 窪地 → 空 → �
   assert.ok(C10C_SHOP_ADD.every((id) => SHOPS.c10c_crater.items.includes(id)), '窪地の 武具屋に 品が ふえた');
 }));
 
-test('ひとり（仲間なし）: 2つの ボスに 知って いる 動きで いどむ（何度でも やり直せる）・橋と ベルトは ひとりで とける', { timeout: 1700000 }, async () => {
+test('一人（仲間なし）: 2つの ボスに 知って いる 動きで いどむ（何度でも やり直せる）・橋と ベルトは 一人で とける', { timeout: 1700000 }, async () => {
   const world = fixedWorld(9722);
   const { bot, c } = await player(world, 'ソラ');
   const fought = [];
@@ -443,10 +443,10 @@ test('ひとり（仲間なし）: 2つの ボスに 知って いる 動きで 
   const opts = { fought, sent };
   await skyRoad(bot, opts, log);
   const r1 = await bossUntilWin(bot, 'colonel', { ...opts, mode0: 'know', max: 10 });
-  assert.ok(c.flags[C10C.colonel], `ひとりでも たいさに 勝てる（${r1.join(',')}）`);
+  assert.ok(c.flags[C10C.colonel], `一人でも たいさに 勝てる（${r1.join(',')}）`);
   await fortRoad(bot, opts, log);
   const r2 = await bossUntilWin(bot, 'algol', { ...opts, mode0: 'know', max: 10 });
-  assert.ok(c.flags[C10C.note], `ひとりでも 少年に 勝てる（${r2.join(',')}）`);
+  assert.ok(c.flags[C10C.note], `一人でも 少年に 勝てる（${r2.join(',')}）`);
   console.log('# solo', log.join(' '), `colonel:${r1.join(',')} algol:${r2.join(',')}`, [...sent].map(([k, v]) => `${k}:${v}`).join(' '));
 });
 
@@ -488,7 +488,7 @@ test('家族 2人（パーティー）: 橋を 手分け・レバーを 手分�
   };
   const r = await bossUntilWin(A.bot, 'colonel', { mode0: 'know', max: 8, bots: pair, fought, sent, onTick });
   assert.ok(A.c.flags[C10C.colonel], `2人で たいさに 勝つ（${r.join(',')}）`);
-  assert.ok(cut && B2?.resumed, 'ミナは 戦いの とちゅうで 切れて もどった');
+  assert.ok(cut && B2?.resumed, 'ミナは 戦いの 途中で 切れて もどった');
   // レバーを 手分け（とりで 2: ミナが 入口で 赤を 引き、ソラは 分かれ道で 青を 引く）
   const mates = B2 || B.bot;
   for (const P of [A, B]) Object.assign(P.c.flags, { c10c_stolen: true, c10c_trio: true, c10c_fort_in: true, c10c_fort2: true });

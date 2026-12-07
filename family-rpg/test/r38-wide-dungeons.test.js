@@ -58,7 +58,7 @@ function reach(id, start, flags) {
 const near = (r, p) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => r(p.x + dx, p.y + dy));
 const cell = (p) => [Math.floor(p.x), Math.floor(p.y)];
 
-test('広さ: どの 階も 歩ける マスが 前の 1.5倍 いじょう 2.2倍 いか。魔物の 数は 少し ふえた（休み所・ボスの 階の きまりは そのまま）', () => {
+test('広さ: どの 階も 歩ける マスが 前の 1.5倍 以上 2.2倍 いか。魔物の 数は 少し ふえた（休み所・ボスの 階の きまりは そのまま）', () => {
   for (const [kind, n, id] of FLOORS) {
     const m = MAPS[id];
     const now = walkable(m), old = OLD_WALK[kind][n - 1];
@@ -89,7 +89,7 @@ test('脇道の 宝箱: 階ごとに 1〜3こ ふえた。id は かさならな
   }
 });
 
-test('形の 版と 着く 所: 広げた 階は layoutVer 38（大地の神殿・影の城と おなじ しくみ）・着く 所は 歩ける マスで、かいだん・入口から 着く 所と おなじ', () => {
+test('形の 版と 着く 所: 広げた 階は layoutVer 38（大地の神殿・影の城と おなじ しくみ）・着く 所は 歩ける マスで、階段・入口から 着く 所と おなじ', () => {
   assert.equal(TOWER_LAYOUT, 38);
   assert.equal(RUIN_LAYOUT, 38);
   assert.equal(MEMORY_LAYOUT, 38);
@@ -143,7 +143,7 @@ test('古い セーブ（版 lv の ない 場所）: 広げた 階の 中なら
   }
 });
 
-test('古い セーブで ログイン: 神殿 5階・塔 3階・迷宮 4階の 中から はじまる 人は その 階の 着く 所から（家族サーバー・ひとりで遊ぶサイト どちらも）', async () => {
+test('古い セーブで ログイン: 神殿 5階・塔 3階・迷宮 4階の 中から はじまる 人は その 階の 着く 所から（家族サーバー・一人で遊ぶサイト どちらも）', async () => {
   for (const offline of [false, true]) {
     const world = new GameWorld({ offline, rng: makeRng(3801), rateLimit: false, checkPassword: () => true });
     const bot = new Bot(world, 'ソラ');
@@ -168,7 +168,7 @@ test('古い セーブで ログイン: 神殿 5階・塔 3階・迷宮 4階の 
   }
 });
 
-test('しなくても よい しかけ（神殿 4階）: 重さの てんびんで 宝物庫。休み所の 階は 魔物が 出ない まま・下りかいだんは いらない', async () => {
+test('しなくても よい しかけ（神殿 4階）: 重さの 天秤で 宝物庫。休み所の 階は 魔物が 出ない まま・下りかいだんは いらない', async () => {
   const S = SCALES.f4, m = MAPS[S.map];
   assert.ok(S.optional && S.map === ruinMapId(RUIN_REST));
   assert.deepEqual(Object.keys(SCALES).filter((k) => SCALES[k].optional), ['f4']);
@@ -176,12 +176,12 @@ test('しなくても よい しかけ（神殿 4階）: 重さの てんびん�
   const vault = m.chests.filter((ch) => ch.y >= 15 && ch.x >= 32);
   assert.equal(vault.length, 2, '宝物庫の 宝箱');
   const r0 = reach(m.id, start, []);
-  assert.ok(r0(RUIN_POS[4].down.x, RUIN_POS[4].down.y), 'てんびん なしで 下りかいだん');
+  assert.ok(r0(RUIN_POS[4].down.x, RUIN_POS[4].down.y), '天秤 なしで 下りかいだん');
   assert.ok(r0(S.a.x, S.a.y) && r0(S.b.x, S.b.y), '皿へ 行ける');
   for (const ch of vault) assert.ok(!near(r0, ch), `とびらの 先 ${ch.id}`);
   const r1 = reach(m.id, start, [S.flag]);
   for (const ch of vault) assert.ok(near(r1, ch), `つりあうと ${ch.id}`);
-  assert.ok(Math.hypot(S.a.x - S.b.x, S.a.y - S.b.y) >= 6, 'ひとりでは 同時に のれない');
+  assert.ok(Math.hypot(S.a.x - S.b.x, S.a.y - S.b.y) >= 6, '一人では 同時に のれない');
   assert.deepEqual(m.spawnCounts, {});
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) assert.ok(m.zoneAt(x, y).startsWith('safe'), `休み所 ${x},${y}`);
   assert.ok(SCRIPTS.c5_pan_f4 && SCRIPTS.c5_sdoor_f4);

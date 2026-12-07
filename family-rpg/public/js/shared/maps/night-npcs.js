@@ -26,7 +26,7 @@ export const NIGHT_NPCS = {
     npc('night_merchant', '夜の商人', TW(19, 16), 'bard', 'night_merchant', { show: NIGHT, dir: 'right' }),
     npc('n_townsman', '夜更かしのおじさん', TW(30, 20), 'farmer', 'night_townsfolk', { show: NIGHT, wander: 1 }),
     // ホシフル村の はずれ: ゆうれいの 女の子（オルゴールを さがしている）
-    npc('night_ghost', 'ゆうれいの女の子', V(4, 22), 'ghost_girl', 'night_ghost', { show: { all: ['@night'], not: ['q_ghost_done'] } }),
+    npc('night_ghost', '幽霊の女の子', V(4, 22), 'ghost_girl', 'night_ghost', { show: { all: ['@night'], not: ['q_ghost_done'] } }),
     // 星見の丘: 夜だけ 光る オルゴール
     npc('night_glint', '光るもの', SH(2, 5), 'night_glint', 'night_glint', { show: { all: ['@night', 'q_ghost_start'], not: ['q_ghost_found'] }, solid: false }),
   ],

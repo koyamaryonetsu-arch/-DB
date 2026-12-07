@@ -29,7 +29,7 @@ async function hero(job = 'priest', level = 20) {
 }
 const lastMenu = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 
-test('酒場で 待ってもらう 仲間の 装備は ふくろに もどる', async () => {
+test('酒場で 待ってもらう 仲間の 装備は 袋に もどる', async () => {
   const { world, bot, s } = await hero('warrior');
   recruitNpc(world, s, 'npc_gard', { force: true });
   const gard = s.char.companions.find((e) => e.key === 'npc_gard').char;
@@ -40,7 +40,7 @@ test('酒場で 待ってもらう 仲間の 装備は ふくろに もどる', 
   assert.ok(Object.values(gard.equip).every((x) => !x), '装備を はずした');
   gear.forEach((id, i) => assert.equal(itemCount(s.char, id), before[i] + 1, `${ITEMS[id].name}が ふくろに`));
   const res = bot.msgs.filter((m) => m.t === 'svcRes').pop();
-  assert.ok(/ふくろにしまった/.test(res?.text || ''), res?.text);
+  assert.ok(/袋にしまった/.test(res?.text || ''), res?.text);
 });
 
 test('ならびかえ: 戦いの ならびが かわり、先頭ほど ねらわれやすい', async () => {
@@ -114,7 +114,7 @@ test('道具の ならべかえ: あいうえお順・種類順・手に入れ�
   assert.deepEqual(sortItemIds(ids, 'got'), ids);
   const kana = sortItemIds(ids, 'kana').map(itemKana);
   assert.deepEqual(kana, kana.slice().sort((a, b) => a.localeCompare(b, 'ja')));
-  assert.equal(sortItemIds(ids, 'kana')[0], 'seed_str', 'ちからのたね が 先頭');
+  assert.equal(sortItemIds(ids, 'kana')[0], 'seed_str', '力のたね が 先頭');
   assert.deepEqual(sortItemIds(ids, 'type'), ['herb', 'antidote', 'seed_str', 'iron_sword', 'cloth', 'power_ring']);
   // すべての 道具に 読みが ある（漢字の まま ならばない）
   for (const id of Object.keys(ITEMS)) assert.ok(!/[一-龯]/.test(itemKana(id)), `${ITEMS[id].name} の 読み`);
@@ -158,7 +158,7 @@ test('まものは かたよらずに ちらばる', () => {
   }
 });
 
-test('さいきょう装備: ふくろの 中で いちばん 強い ものを 装備（みんなも）', async () => {
+test('さいきょう装備: 袋の 中で 一番 強い ものを 装備（みんなも）', async () => {
   const { world, bot, s } = await hero('warrior');
   recruitNpc(world, s, 'npc_gard', { force: true });
   const me = s.char;
@@ -169,7 +169,7 @@ test('さいきょう装備: ふくろの 中で いちばん 強い ものを �
   assert.equal(r.ok, true, r.text);
   assert.equal(me.equip.weapon, 'iron_sword');
   assert.equal(me.equip.armor, 'iron_armor');
-  assert.ok(itemCount(me, 'wood_sword') === 1 && itemCount(me, 'bronze_sword') === 1, '外した 物は ふくろへ');
+  assert.ok(itemCount(me, 'wood_sword') === 1 && itemCount(me, 'bronze_sword') === 1, '外した 物は 袋へ');
   // もう 強い ものが ない
   bot.send({ t: 'menu', action: 'bestEquip', who: 'self' });
   assert.equal(lastMenu(bot).ok, false);
@@ -192,7 +192,7 @@ test('仲間会話: すべての 目標に 4つの 話し方の ヒントが あ
   assert.ok(memberTalk({ key: 'm1', name: 'ぷるる', species: 'pururin' }, '').mon, 'モンスターは しぐさ');
 });
 
-test('道具を 続けて 使う: 返事（menuRes）より 先に 自分と パーティーの 新しい ようす（HP・道具の 数）が とどく', async () => {
+test('道具を 続けて 使う: 返事（menuRes）より 先に 自分と パーティーの 新しい 様子（HP・道具の 数）が とどく', async () => {
   const { world, bot, s } = await hero('warrior');
   recruitNpc(world, s, 'npc_gard', { force: true });
   const me = s.char;

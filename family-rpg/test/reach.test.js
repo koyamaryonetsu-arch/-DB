@@ -81,7 +81,7 @@ test('ATB: ピオリムは やく 1.25ばい、すばやさを 下げられる�
   assert.equal(speedMult(base), 1);
 });
 
-test('ATB: ボスは とくべつな 速さ（書かなければ 0.7。monsters の speed が あれば そちら）', () => {
+test('ATB: ボスは 特別な 速さ（書かなければ 0.7。monsters の speed が あれば そちら）', () => {
   const b = new Battle({ rng: makeRng(4), allies: [{ char: char('warrior'), controller: 's1' }], enemies: ['goldoon'] });
   const boss = b.enemies[0];
   assert.equal(boss.speed, MONSTERS.goldoon.speed || ATB.boss);
@@ -149,7 +149,7 @@ test('ムチ: ダメージは じゅんに へる（会心は 1体ずつ きま�
   assert.equal(ev.lines.filter((l) => l === '会心の一撃！').length, 1);
 });
 
-test('ムチ: 力ためは あたった 敵 みんなに のって、そのあと きえる（ぜんぶ よけられたら のこる）', () => {
+test('ムチ: 力ためは あたった 敵 みんなに のって、そのあと きえる（全部 よけられたら のこる）', () => {
   const c = char('performer', 12, 'ムチ', 'leather_whip');
   const b = battle(c, ['pururin', 'pururin', 'pururin'], 3);
   for (const e of b.enemies) e.dfn = 0;
@@ -168,7 +168,7 @@ test('ムチ: 力ためは あたった 敵 みんなに のって、そのあ�
   assert.equal(me.charge, 2, 'あたらなければ のこる');
 });
 
-test('ムチ: こんらん している ときと 敵の ムチは 1体だけ', () => {
+test('ムチ: 混乱 している ときと 敵の ムチは 1体だけ', () => {
   const c = char('performer', 12, 'ムチ', 'leather_whip');
   const b = battle(c, ['pururin', 'pururin', 'pururin'], 5);
   const me = b.allies[0];
@@ -209,7 +209,7 @@ test('ブーメラン: 敵 全体に あたり、左から じゅんに 弱く�
   assert.equal(ev2.results.length, 4);
 });
 
-test('ブーメラン: 1体当たりは 剣より 弱い（いちばん 前の 敵でも 同じ ランクの 剣より 攻撃力が ひくい）', () => {
+test('ブーメラン: 1体当たりは 剣より 弱い（一番 前の 敵でも 同じ ランクの 剣より 攻撃力が ひくい）', () => {
   const swords = Object.values(ITEMS).filter((it) => it.type === 'weapon' && it.cat === 'sword' && !it.star);
   for (const [id, it] of Object.entries(ITEMS)) {
     if (it.cat !== 'boomerang') continue;
@@ -242,7 +242,7 @@ test('ブーメラン: 道具・お店・職業・名前', () => {
   walk(SHOPS);
   assert.ok(sold.has('wood_boomerang'), '木の ブーメランは 最初の 町で 買える');
   assert.ok(sold.has('iron_boomerang'));
-  assert.ok(sold.has('steel_boomerang'), 'はがねの ブーメランは 第3章の 鉱山の町で 買える');
+  assert.ok(sold.has('steel_boomerang'), '鋼の ブーメランは 第3章の 鉱山の町で 買える');
   assert.ok(!sold.has('gale_boomerang'), 'はやての ブーメランは まれな おとしもの');
   // 旅芸人・遊び人・忍者などは もてる。戦士は もてない
   const who = (job) => canEquip(job, 'wood_boomerang');

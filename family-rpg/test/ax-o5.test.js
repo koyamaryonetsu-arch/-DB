@@ -19,7 +19,7 @@ test('第49回 O5: 表と え が そろう', () => {
   for (const v of Object.values(AX_SKILLS_O5)) assert.ok((typeof v === 'string' ? v : v.anim) in AX_TIME_O5);
 });
 
-test('第49回 O5: 6章の 93技を ぜんぶ つないだ・1技 1anim', () => {
+test('第49回 O5: 6章の 93技を 全部 つないだ・1技 1anim', () => {
   assert.equal(Object.keys(AX_SKILLS_O5).length, 93);
   assert.equal(Object.keys(AX_TIME_O5).length, 93);
   assert.equal(new Set(Object.values(AX_SKILLS_O5)).size, 93);
@@ -51,7 +51,7 @@ function snap(anim, pts = ONE, o = {}) {
   } finally { Math.random = real; }
 }
 
-test('第49回 O5: 名前の 小物が 大きく（8px いじょう）出る', () => {
+test('第49回 O5: 名前の 小物が 大きく（8px 以上）出る', () => {
   const want = {
     ox_randoseru_attack: 'randoseru', ox_dodgeball: 'ball', ox_houchou_sabaki: 'knife', ox_tsuyobi: 'wok', ox_flambe: 'frypan',
     ox_makura_nage: 'pillow', ox_saikyou_slipper: 'slipper', ox_okan_binta: 'pa', ox_chabudai_gaeshi: 'chabudai',
@@ -111,7 +111,7 @@ test('第49回 O5: 背景は うすく 一瞬（a 0.35・0.6s まで）・画面
   }
 });
 
-test('第49回 O5: 音は ぜんぶ 0.8びょう いない', () => {
+test('第49回 O5: 音は 全部 0.8びょう いない', () => {
   const bad = [];
   for (const anim of Object.keys(AX_TIME_O5)) {
     const id = axDef(anim).sfx;

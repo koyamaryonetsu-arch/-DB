@@ -35,7 +35,7 @@ test('第48回 G6: 表と え が そろう', () => {
   for (const v of Object.values(AX_SKILLS_G6)) assert.ok((typeof v === 'string' ? v : v.anim) in AX_TIME_G6);
 });
 
-test('第48回 G6: 6章の 技 ぜんぶ（82技 ＋ 合体技 2つ）が 自分の anim', () => {
+test('第48回 G6: 6章の 技 全部（82技 ＋ 合体技 2つ）が 自分の anim', () => {
   assert.equal(Object.keys(AX_SKILLS_G6).length, 84);
   const anims = Object.values(AX_SKILLS_G6);
   assert.equal(new Set(anims).size, anims.length, 'anim は 技ごとに ちがう');
@@ -43,7 +43,7 @@ test('第48回 G6: 6章の 技 ぜんぶ（82技 ＋ 合体技 2つ）が 自分
   assert.equal(AX_TIME_G6.ax_hippogriff.charge, false);
 });
 
-test('第48回 G6: 守護の呪文は 銀色の 牡鹿が 敵ぜんぶを かけぬける（夜の 背景）', () => {
+test('第48回 G6: 守護の呪文は 銀色の 牡鹿が 敵全部を かけぬける（夜の 背景）', () => {
   for (const pts of [ONE, THREE]) {
     const { release } = collect('ax_expecto_patronum', pts, { ability: 'harry_sig' });
     const stag = sprs(release, 'stag');
@@ -68,13 +68,13 @@ test('第48回 G6: 錬成の なかまは とげが ふえて 大きく なる',
   assert.equal(toge.length, 3, '石のとげは 3本');
   assert.ok(hashira.some((p) => p.form === 'col' && p.w > Math.max(...toge.map((q) => q.w))), '石の柱は 太い');
   assert.ok(mori.length >= 10, 'とげの森は たくさん');
-  assert.ok(Math.max(...yari.map((p) => p.h)) > Math.max(...mori.map((p) => p.h)), '大地のやりは いちばん 高い');
+  assert.ok(Math.max(...yari.map((p) => p.h)) > Math.max(...mori.map((p) => p.h)), '大地のやりは 一番 高い');
 });
 
 test('第48回 G6: 真実はいつもひとつは 黒い かげ（目が 白い）が 光で くだける', () => {
   const { release } = collect('ax_shinjitsu_hitotsu', THREE, { ability: 'meitantei_sig' });
   assert.equal(sprs(release, 'culprit').length, 3);
-  assert.ok(release.some((p) => p.kind === 'axBolt'), 'ピキーン（白い いなずま）');
+  assert.ok(release.some((p) => p.kind === 'axBolt'), 'ピキーン（白い 稲妻）');
 });
 
 test('第48回 G6: 呪文の 色（ステューピファイ＝赤・エクスペリアームス＝赤オレンジ・ルーモス＝金白）', () => {

@@ -136,7 +136,7 @@ test('第82回 B の 職業: 4だん（基本職から 伝説まで）・なら�
   for (const f of ['jobs-r82b.js', 'abilities-r82b.js', 'hirameki-r82b.js', 'shared/battle-r82b.js', 'client/battle-r82b.js']) assert.ok(files.some((p) => p.endsWith(f)), f);
 });
 
-test('第82回 B の 職業: なれる じゅんばん（1本道・伝説は ほかの 超級職も 1つ）', () => {
+test('第82回 B の 職業: なれる 順番（1本道・伝説は ほかの 超級職も 1つ）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'samurai_kid' });
   assert.equal(jobUnlocked(c, 'raijin_sword'), false);
   master(c, 'samurai_kid');
@@ -144,7 +144,7 @@ test('第82回 B の 職業: なれる じゅんばん（1本道・伝説は ほ
   assert.equal(jobUnlocked(c, 'yaiba'), false);
   master(c, 'raijin_sword');
   assert.equal(jobUnlocked(c, 'yaiba'), true);
-  assert.equal(jobKnown(c, 'ryujin_samurai'), false, '伝説は はじめ ひみつ');
+  assert.equal(jobKnown(c, 'ryujin_samurai'), false, '伝説は はじめ 秘密');
   master(c, 'yaiba');
   assert.equal(jobKnown(c, 'ryujin_samurai'), true, 'ヤイバを きわめると うわさ');
   assert.equal(jobUnlocked(c, 'ryujin_samurai'), false, 'ほかの 超級職も 1つ いる');
@@ -170,7 +170,7 @@ test('第82回 B の 職業: 能力の 合計は 段の はんい・下の 段�
 });
 
 // ───────────── 技 ─────────────
-test('第82回 B の 技: 6こ（Lv1〜10）・Lv10 が いちばん MP の 看板の 技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
+test('第82回 B の 技: 6こ（Lv1〜10）・Lv10 が 一番 MP の 看板の 技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -182,13 +182,13 @@ test('第82回 B の 技: 6こ（Lv1〜10）・Lv10 が いちばん MP の 看�
     assert.equal(lvs[0], 1);
     assert.equal(lvs.at(-1), 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
     assert.equal(ABILITIES[sig].anim, sig);
     assert.equal(abilityRole(ABILITIES[sig]), 'dmg');
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, `${j}: 攻撃技 3つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, `${j}: 攻撃技 3つ 以上`);
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
       mine.add(id);
@@ -208,12 +208,12 @@ test('第82回 B の 技: 6こ（Lv1〜10）・Lv10 が いちばん MP の 看�
       }
     }
   }
-  assert.deepEqual([...mine].sort(), Object.keys(R82B_ABILITIES).sort(), 'abilities-r82b.js の 技は ぜんぶ どれかの 職業で 覚える');
+  assert.deepEqual([...mine].sort(), Object.keys(R82B_ABILITIES).sort(), 'abilities-r82b.js の 技は 全部 どれかの 職業で 覚える');
   // 設計の 技の 名前（8-2 の 表。かえた 名前は docs/plan-r82-jobs-b.md）
   assert.deepEqual(JOBS.samurai_kid.learn.map(([, id]) => ABILITIES[id].name), ['めん！', 'ハラへった', '風車', 'むしゃぶるい', '大かぶと割り', '天下一の素ぶり']);
-  assert.deepEqual(JOBS.raijin_sword.learn.map(([, id]) => ABILITIES[id].name), ['雷光斬り', '雷の力をためる', 'いなずま風車', 'しびれ斬り', '雷神の守り', 'かみなり斬り']);
+  assert.deepEqual(JOBS.raijin_sword.learn.map(([, id]) => ABILITIES[id].name), ['雷光斬り', '雷の力をためる', '稲妻風車', 'しびれ斬り', '雷神の守り', 'かみなり斬り']);
   assert.deepEqual(JOBS.yaiba.learn.map(([, id]) => ABILITIES[id].name), ['玉がえ', '属性斬り', 'せんぷう剣', '十字斬り', 'かみなり雲よ来い', '四つ玉斬り']);
-  assert.deepEqual(JOBS.ryujin_samurai.learn.map(([, id]) => ABILITIES[id].name), ['竜神の太刀', '金色の玉・きょだい化', '風の玉・たつまき斬り', 'サムライだましい', '雷神のいかり', '竜神けん・七つ玉']);
+  assert.deepEqual(JOBS.ryujin_samurai.learn.map(([, id]) => ABILITIES[id].name), ['竜神の太刀', '金色の玉・巨大化', '風の玉・たつまき斬り', 'サムライだましい', '雷神のいかり', '竜神けん・七つ玉']);
   // 伝説の Lv7 は サムライだましい（仲間の 武器に 属性を つける 技は 作らない。8-5）
   assert.equal(JOBS.ryujin_samurai.learn.find(([lv]) => lv === 7)[1], 'ry_tamashii');
   assert.deepEqual(partsOf(ABILITIES.ry_tamashii.effect).map((p) => p.type), ['buff', 'heal']);
@@ -226,7 +226,7 @@ test('第82回 B の 技: 6こ（Lv1〜10）・Lv10 が いちばん MP の 看�
   assert.equal(ABILITIES.ry_ikari.effect.thunderMult, 1.5);
 });
 
-test('第82回 B の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第82回 B の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -384,14 +384,14 @@ test('第82回 B の 四つ玉斬り・七つ玉: 玉ごとに 1回・弱点は 
   }
 });
 
-test('第82回 B の きょだい化・雷神の守り: 剣の 技が 敵全体に・のこりの 回数で もどる・雷を すいこむ', () => {
+test('第82回 B の 巨大化・雷神の守り: 剣の 技が 敵全体に・のこりの 回数で もどる・雷を すいこむ', () => {
   const { b, me } = setup('ryujin_samurai', { enemies: ['rockman', 'rockman', 'skeleton'], resist: {} });
   let act = use(b, me, { type: 'ability', id: 'ry_kyodai' });
   assert.ok(me.kyodai && me.buffs.atk && me.buffs.def);
   assert.equal(pub(me).kyodai, 4);
   act = use(b, me, { type: 'ability', id: 'yb_zokusei' });
   assert.equal(new Set(act.results.filter((r) => r.dmg > 0 || r.miss).map((r) => r.id)).size, 3, '1体の 技が 敵全体に');
-  assert.ok(act.lines.includes('きょだい化した大きな刀が、敵全体にとどいた！'));
+  assert.ok(act.lines.includes('巨大化した大きな刀が、敵全体にとどいた！'));
   assert.ok(KYODAI_SPREAD < 1);
   act = use(b, me, { type: 'ability', id: 'ryujin_samurai_sig' });
   assert.equal(act.results.filter((r) => r.dmg > 0 || r.miss).length, 21, '七つ玉も 敵全体（3体×7）');
@@ -482,7 +482,7 @@ test('第82回 B の ひらめき技: 上級職 1・超級職 1・伝説 2・デ
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと・乗り物 ─────────────
-test('第82回 B の 職業: タグで 合体技（3つ いじょう）・職業の試練・転職の ひとこと・大きなトラ', () => {
+test('第82回 B の 職業: タグで 合体技（3つ 以上）・職業の試練・転職の 一言・大きなトラ', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 3 && JOBS[j].tags.length <= 4, j);
     assert.ok(JOBS[j].tags.includes('sword'));

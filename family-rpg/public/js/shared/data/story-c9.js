@@ -54,7 +54,7 @@ export const c9bTitleSteps = () => [['chapter', C9B_TITLE.chapter, C9B_TITLE.act
 export const C9C_TITLE = { chapter: C9_TITLE.chapter, act: '第3幕　さかさのピラミッド' };
 export const c9cTitleSteps = () => [['chapter', C9C_TITLE.chapter, C9C_TITLE.act]];
 // 第4幕の 題の 画面（12-1 の 場面 1）
-export const C9D_TITLE = { chapter: C9_TITLE.chapter, act: '第4幕　星のはかば' };
+export const C9D_TITLE = { chapter: C9_TITLE.chapter, act: '第4幕　星の墓場' };
 export const c9dTitleSteps = () => [['chapter', C9D_TITLE.chapter, C9D_TITLE.act]];
 
 // ───── 第2部 クリアの 目標の 文の 入れかえ（plan-part3.md の 8-1・9-5 の 0）─────

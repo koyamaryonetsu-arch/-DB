@@ -220,11 +220,11 @@ export function serviceAction(world, s, msg) {
             c.gold += sellPrice(old);
             lines.push(`今まで装備していた${ITEMS[old].name}を${sellPrice(old)}ゴールドで売った。`);
           } else if (old) {
-            lines.push(`${ITEMS[old].name}は、ふくろに入れた。`);
+            lines.push(`${ITEMS[old].name}は、袋に入れた。`);
           }
           if (who !== c) world.sendParty(partyOf(world, s));
         } else {
-          lines.push(`${it.name}は、ふくろに入れた。`);
+          lines.push(`${it.name}は、袋に入れた。`);
         }
         return reply(true, lines.join('\n'), { equipped: !!who });
       }
@@ -429,7 +429,7 @@ export function equipItem(c, id, bag = c) {
 // メニュー（フィールドで つかう どうぐ・じゅもん・そうび）
 // 酒場で まつ なかまの 装備を ふくろに しまった ことを 知らせる
 function stowText(list) {
-  return list?.length ? `\n（装備していた${list.slice(0, 3).join('・')}${list.length > 3 ? 'など' : ''}はふくろにしまった）` : '';
+  return list?.length ? `\n（装備していた${list.slice(0, 3).join('・')}${list.length > 3 ? 'など' : ''}は袋にしまった）` : '';
 }
 
 export function menuAction(world, s, msg) {
@@ -489,7 +489,7 @@ export function menuAction(world, s, msg) {
         if (canEquipChar(from, mine)) from.equip[slot] = mine;
         else {
           addItem(c, mine, 1);
-          note = `\n（${ITEMS[mine].name}は${from.name}には装備できないので、ふくろにしまった）`;
+          note = `\n（${ITEMS[mine].name}は${from.name}には装備できないので、袋にしまった）`;
         }
       }
       for (const x of [who, from]) {
@@ -616,7 +616,7 @@ export function menuAction(world, s, msg) {
       // 呪文が ふうじられた 場所（王家のピラミッド 2階）: 呪文は 使えない（MPは へらない。特技は 使える）
       if (MAPS[s.map]?.noSpells && spellSealed(a)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし呪文の力が、すいこまれてしまった…\n（ここでは呪文が使えない。特技や道具を使おう）`);
       // ルーラ（行った 町へ 仲間と 飛ぶ。travel.js）
-      if (a.effect?.type === 'warp' && runningHere10a(world, s)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし、ようがんの熱で、うまく飛べない！\n（走って、上へ、にげよう）`);
+      if (a.effect?.type === 'warp' && runningHere10a(world, s)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし、溶岩の熱で、うまく飛べない！\n（走って、上へ、にげよう）`);
       if (a.effect?.type === 'warp') return castRura(world, s, caster, msg.id, msg, reply);
       // リレミト・トヘロス・マモノヨセ（world/field27.js）
       if (FIELD27_EFFECTS.has(a.effect?.type)) return castField27(world, s, caster, msg.id, reply);

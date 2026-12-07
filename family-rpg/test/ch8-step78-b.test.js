@@ -208,7 +208,7 @@ test('門番 第2形態: 見下しの かまえ（受け流す）・ちがう �
 });
 
 // ───────────── 門番の 本当の 戦い ─────────────
-test('時の門番フリーゾン: 大玉を ためて いる 間に かまえを くずすと 消える・くずさないと みんなに 大技・最終形態（リオンの ことば）', () => {
+test('時の門番フリーゾン: 大玉を ためて いる 間に かまえを くずすと 消える・くずさないと みんなに 大技・最終形態（リオンの 言葉）', () => {
   const b = battle('gate');
   const g = b.enemies[0];
   const gc = gateConf(g);
@@ -272,7 +272,7 @@ test('かけつけ: 戦いに 入りきらない 勇者が、ボスが 2回 動�
 });
 
 // ───────────── 心の ためし ─────────────
-test('守り抜く: ともしび（動かない 味方）・やみの風は たおせない・夜明けで 勝ち・ともしびが 消えると 負け・ひとりなら 小おには 1ぴき', () => {
+test('守り抜く: ともしび（動かない 味方）・やみの風は たおせない・夜明けで 勝ち・ともしびが 消えると 負け・一人なら 小おには 1ぴき', () => {
   let b = battle('guard');
   const t = torchOf(b);
   const w = windOf(b);
@@ -314,7 +314,7 @@ test('守り抜く: ともしび（動かない 味方）・やみの風は た�
 });
 const windConf = (m) => ({ ...MONSTERS[m.species].c8r, gust: { every: 3, k: 0.45, ...(MONSTERS[m.species].c8r.gust || {}) }, torch: { hp: 3200, def: 160, ...(MONSTERS[m.species].c8r.torch || {}) } });
 
-test('一騎打ち: リオン（いなければ ここで 作る）と 見下す影・人の 家族が リオンを 動かす・ほかは おうえん（攻撃は おうえん〈力〉に）・ゆうきの一撃・リオンが たおれると 負け', () => {
+test('一騎打ち: リオン（いなければ ここで 作る）と 見下す影・人の 家族が リオンを 動かす・ほかは 応援（攻撃は 応援〈力〉に）・勇気の一撃・リオンが たおれると 負け', () => {
   const party = ch8Party('duel', 90);
   const allies = party.map((c, i) => ({ char: c, kind: i ? 'support' : 'player', controller: i ? null : 'p1', auto: false }));
   const b = new Battle({ rng: makeRng(5), boss: true, canFlee: false, allies, enemies: [C8_SHADOW] });
@@ -412,7 +412,7 @@ test('ソリトゥス ①: くらい心を まとう・ゆらいだら「よび�
   assert.deepEqual(s.c8s.peeled, HEARTS);
 });
 
-test('ソリトゥス ②③: ひとりに する・よびかけで ③へ・段の 間で 記録（しるし c8s_p2・c8s_p3）・その 段から やり直す・千年の約束で しめくくる', () => {
+test('ソリトゥス ②③: 一人に する・よびかけで ③へ・段の 間で 記録（しるし c8s_p2・c8s_p3）・その 段から やり直す・千年の約束で しめくくる', () => {
   const marked = [];
   let b = battle('sol1', { hooks: { markFlag: (f) => marked.push(f) } });
   let s = solOf(b);
@@ -576,7 +576,7 @@ test('絵: 手下 3しゅ・門番 3まい（第3形態と 最終形態は コ�
   assert.equal(c8cSprite({ species: C8_GATE1 }, 0), null);
 });
 
-test('背景・エフェクト: 6つの 背景・技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
+test('背景・エフェクト: 6つの 背景・技の anim は 全部 ある・大技は がめんの 真ん中に 大きく・特別な つぶ', () => {
   for (const id of ['rift_wing', 'rift_last', 'rift_hall', 'rift_moon', 'rift_ice', 'rift_core']) assert.ok(battleBgSpec(id), id);
   const fx = new Proxy({}, { get: () => () => {} });
   const anims = [...new Set(Object.values(C8R_ABILITIES).map((a) => a.anim).filter((a) => a !== 'none'))];
@@ -601,7 +601,7 @@ test('背景・エフェクト: 6つの 背景・技の anim は ぜんぶ あ�
   }
 });
 
-test('がめん: しるし・バナー・コマンド（よびかける・千年の約束・おうえん）', () => {
+test('がめん: しるし・バナー・コマンド（よびかける・千年の約束・応援）', () => {
   for (const id of C8R_OWN_TELE) assert.ok(C8C_OWN_TELE.includes(id) && CH6_OWN_TELE.has(id), id);
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });

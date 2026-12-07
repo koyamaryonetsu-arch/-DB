@@ -23,9 +23,9 @@ export const JOB10_ABILITIES = {
     desc: '右手と左手に、竜の紋章が浮かび上がる。自分の攻撃力と魔力がとても上がる。', cast: '{a}の両手に、竜の紋章がかがやいた！', anim: 'r40_crest',
   },
   rm_mahouken: {
-    name: 'いなずまの魔法剣', kana: 'いなずまのまほうけん', kind: 'skill', job: 'ryumajin', mp: 14, target: 'enemy',
+    name: '稲妻の魔法剣', kana: 'いなずまのまほうけん', kind: 'skill', job: 'ryumajin', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.1, element: 'bolt', critBonus: 0.1 },
-    desc: '剣にいなずまの呪文をこめて、そのまま切りおろす魔法剣。敵1体に雷の大ダメージ。会心も出やすい。', cast: '{a}は、剣にいなずまをよびこんだ…！', anim: 'r40_magic_sword',
+    desc: '剣に稲妻の呪文をこめて、そのまま切りおろす魔法剣。敵1体に雷の大ダメージ。会心も出やすい。', cast: '{a}は、剣に稲妻をよびこんだ…！', anim: 'r40_magic_sword',
   },
   rm_otakebi: {
     name: '竜魔のおたけび', kana: 'りゅうまのおたけび', kind: 'skill', job: 'ryumajin', mp: 14, target: 'enemies', role: 'sup',
@@ -76,8 +76,8 @@ export const JOB10_ABILITIES = {
   nq_fukkatsu: {
     name: 'よみがえりの銀水晶', kana: 'よみがえりのぎんずいしょう', kind: 'skill', job: 'neo_queen', mp: 22, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 1 },
-    desc: '銀水晶の力を、ひとりにそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、銀水晶に心をこめた…', anim: 'revive',
-    masc: { name: 'よみがえりの黄金クリスタル', kana: 'よみがえりのおうごんくりすたる', cast: '{a}は、黄金のクリスタルに心をこめた…', desc: '地球の黄金のクリスタルの力を、ひとりにそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。' },
+    desc: '銀水晶の力を、一人にそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、銀水晶に心をこめた…', anim: 'revive',
+    masc: { name: 'よみがえりの黄金クリスタル', kana: 'よみがえりのおうごんくりすたる', cast: '{a}は、黄金のクリスタルに心をこめた…', desc: '地球の黄金のクリスタルの力を、一人にそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。' },
   },
   nq_shizume: {
     name: 'やすらぎの月光', kana: 'やすらぎのげっこう', kind: 'skill', job: 'neo_queen', mp: 20, target: 'enemies',

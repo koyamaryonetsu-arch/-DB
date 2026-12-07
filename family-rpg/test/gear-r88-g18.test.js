@@ -93,7 +93,7 @@ test('G18: 今 ある 品（カッパのお皿・熱血先生のジャージ・�
   assert.ok(r88DetailLines('pointer_stick', hero()).join('\n').includes('作品：3年B組'));
 });
 
-test('G18: 全部の 品に 手に入れ方が ある（店・ガチャ・ライバル・試練・生まれ変わり・宝の洞窟の いちばん おく）', () => {
+test('G18: 全部の 品に 手に入れ方が ある（店・ガチャ・ライバル・試練・生まれ変わり・宝の洞窟の 一番 おく）', () => {
   const shop = new Set(Object.values(SHOPS).flatMap((s) => shopItems(s, () => true)));
   const trial = new Set(Object.values(WORKS).flatMap((w) => Object.values(w.trialGift || {})));
   const rival = new Set(RIVAL_DOORS.filter((d) => ['hanakappa', 'abarenbo'].includes(d.work)).flatMap((d) => rivalsOf(d.work)).flatMap((rv) => rv.reward));

@@ -26,7 +26,7 @@ export const MONSTERS_PRIZE = {
     race: 'slime', size: 's', hit: 'smash', art: 'kirakira', tint: { hueTo: 345, sat: 1.35, light: 1.0 },
     resist: { fire: 0.8, ice: 0.8, bolt: 0.8, sleep: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_jelly_spin' }, { w: 1, id: 'hoimi', cond: 'allyHurt' }],
-    desc: '体の中で、赤と黒のもようがくるくる回るぷるりん。止まったところで、気分がかわる。',
+    desc: '体の中で、赤と黒の模様がくるくる回るぷるりん。止まったところで、気分がかわる。',
   }),
   joker_devil: mon({
     name: 'ジョーカーデビル', lv: 28, hp: 280, mp: 80, str: 80, def: 64, agi: 96, mag: 100,
@@ -47,14 +47,14 @@ export const MONSTERS_PRIZE = {
     race: 'beast', size: 'l', flying: true, hit: 'bite', art: 'pegasus', tint: { hueTo: 215, sat: 0.95, light: 0.98 },
     resist: { light: 0.5, dark: 1.2, wind: 0.7, sleep: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_star_dust' }, { w: 1, id: 'behoimi', cond: 'allyHurt' }, { w: 1, id: 'm_dive' }],
-    desc: '星のかけらの光から生まれた、青いペガサス。つばさをはばたかせると、星くずがまう。',
+    desc: '星のかけらの光から生まれた、青いペガサス。翼をはばたかせると、星くずがまう。',
   }),
   gold_dragon: mon({
     name: 'ゴールドドラゴン', lv: 58, hp: 1200, mp: 160, str: 210, def: 160, agi: 90, mag: 140,
     race: 'dragon', size: 'l', hit: 'bite', art: 'great_dragon', tint: { hueTo: 44, sat: 1.35, light: 1.15 },
     resist: { fire: 0.3, ice: 1.1, bolt: 0.7, sleep: 0.3, poison: 0.4, confuse: 0.3, paralyze: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_blaze' }, { w: 1, id: 'm_dragon_claw' }, { w: 1, id: 'dq_gold_rain', cond: 'notRecent:dq_gold_rain' }],
-    desc: '全身が金色のうろこでおおわれた竜。カジノのいちばんおくで、大当たりをずっと見守ってきた。',
+    desc: '全身が金色のうろこでおおわれた竜。カジノの一番おくで、大当たりをずっと見守ってきた。',
   }),
 };
 
@@ -75,13 +75,13 @@ export const FRIENDS_PRIZE = {
     growth: { hp: 1.1, mp: 1.0, str: 0.95, def: 1.1, agi: 1.05, mag: 1.0, heal: 1.0 },
     learn: [[1, 'm_tackle'], [3, 'hoimi'], [7, 'm_harden'], [11, 'm_jelly_spin'], [16, 'behoimi'], [22, 'baikiruto'], [28, 'dq_gold_rain'], [34, 'behomara']],
     crit: 0.04,
-    note: '赤と黒のもようが回るぷるりん。会心が出やすく、回復の呪文も覚える。',
+    note: '赤と黒の模様が回るぷるりん。会心が出やすく、回復の呪文も覚える。',
   }),
   joker_devil: P({
     rank: 'B', hint: CASINO_HINT, names: ['ジョーカー', 'ピエロ', 'トランプ', 'ジョジョ'],
     growth: { hp: 0.95, mp: 1.15, str: 0.9, def: 0.85, agi: 1.25, mag: 1.3, heal: 0.75 },
     learn: [[1, 'mera'], [3, 'manusa'], [7, 'gira'], [11, 'merami'], [15, 'rukani'], [20, 'm_dark_bolt'], [26, 'begirama'], [32, 'dq_rose_charm']],
-    note: 'ジョーカーのこあくま。呪文が得意で、敵をまどわす技を覚える。',
+    note: 'ジョーカーの小悪魔。呪文が得意で、敵をまどわす技を覚える。',
   }),
   medal_king: P({
     rank: 'A', hint: 'メダル王のごほうびのよびぶえでしか会えない', names: ['メダル', 'キンキング', 'メダまる', 'ぷるおう'],

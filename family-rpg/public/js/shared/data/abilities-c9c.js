@@ -86,19 +86,19 @@ export const C9C_ABILITIES = {
   },
   m9c_sc_shine: {
     name: 'こがねの光', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'status', status: 'blind', chance: 0.2, turns: [2, 3] }, cast: '{a}のせなかが、ぴかーっと金色に光った！', anim: 'c9c_shine',
+    effect: { type: 'status', status: 'blind', chance: 0.2, turns: [2, 3] }, cast: '{a}の背中が、ぴかーっと金色に光った！', anim: 'c9c_shine',
     desc: '金色に光って、敵みんなの目をくらませることがある。',
   },
   // ── さかさミイラ ──
   m9c_mm_grab: {
     name: 'ほうたいつかみ', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.4 }, cast: '{a}の、上へなびくほうたいが、{t}をぐいっとつかんだ！', anim: 'c9c_grab',
-    desc: 'ほうたいでつかんで、1人に大きなダメージ。',
+    desc: '包帯でつかんで、1人に大きなダメージ。',
   },
   m9c_mm_bandage: {
     name: 'ぐるぐるほうたい', kind: 'monster', mp: 3, target: 'enemies',
     effect: { type: 'debuff', stat: 'agi', mult: 0.8, chance: 0.4 }, cast: '{a}のほうたいが、みんなにぐるぐるまきついた！', anim: 'c9c_bandage',
-    desc: 'ほうたいをまきつけて、敵みんなの素早さを下げることがある。',
+    desc: '包帯をまきつけて、敵みんなの素早さを下げることがある。',
   },
   m9c_mm_upside: {
     name: 'さかさまうらみ', kind: 'monster', mp: 4, target: 'enemy',
@@ -120,7 +120,7 @@ export const C9C_ABILITIES = {
   m9z_gaze: {
     name: 'なぞめいた目', kind: 'monster', mp: 0, target: 'enemies',
     effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.4 }, cast: '{a}が、なぞめいた目で、みんなをじっと見下ろした…', anim: 'c9z_gaze',
-    desc: 'ふしぎな目で見つめて、敵みんなの攻撃力を下げることがある。',
+    desc: '不思議な目で見つめて、敵みんなの攻撃力を下げることがある。',
   },
   m9z_roar: {
     name: 'ほえる石像', kind: 'monster', mp: 0, target: 'enemies',
@@ -162,12 +162,12 @@ export const C9C_ABILITIES = {
   m9s_empty: {
     name: '砂が落ちきった', kind: 'monster', target: 'self',
     effect: { type: 'c9sEmpty' }, cast: 'ボヤッチ「あ、あら？砂が…」', anim: 'c9s_empty',
-    desc: '砂が落ちきった。次に、大ばくはつする。',
+    desc: '砂が落ちきった。次に、大爆発する。',
   },
   m9s_boom: {
-    name: '大ばくはつ', kind: 'monster', target: 'enemies',
+    name: '大爆発', kind: 'monster', target: 'enemies',
     effect: { type: 'c9sBoom' }, cast: 'ドッカーーーン！！', anim: 'c9s_boom',
-    desc: 'メカが大ばくはつして、敵みんなに大ダメージ。身を守ると、へらせる。',
+    desc: 'メカが大爆発して、敵みんなに大ダメージ。身を守ると、へらせる。',
   },
   m9s_dizzy: {
     name: '目が回る〜', kind: 'monster', target: 'self',

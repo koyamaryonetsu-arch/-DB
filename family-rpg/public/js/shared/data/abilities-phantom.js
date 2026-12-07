@@ -5,7 +5,7 @@
 export const PHANTOM_ABILITIES = {
   // ── あらしガラス ──
   m_gc_wing: {
-    name: '風のつばさ', kind: 'monster', mp: 6, target: 'enemies',
+    name: '風の翼', kind: 'monster', mp: 6, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [70, 84], thr: 99 }, cast: '{a}は、大きなつばさで、はげしい風をおこした！', anim: 'gc_wing',
     desc: '大きなつばさで風をおこして、敵みんなにダメージ。',
   },
@@ -129,7 +129,7 @@ export const PHANTOM_ABILITIES = {
   m_ss_tide: {
     name: 'うずしお', kind: 'monster', mp: 6, target: 'enemies',
     effect: { type: 'magic', element: 'water', base: [70, 84], thr: 99 }, cast: '{a}は、水路の水を、うずまかせた！', anim: 'ss_tide',
-    desc: 'うずしおで、敵みんなにダメージ。',
+    desc: '渦潮で、敵みんなにダメージ。',
   },
 
   // ── あわの歌姫 ──
@@ -209,7 +209,7 @@ export const PHANTOM_ABILITIES = {
   // 大炎の 前ぶれ → 次の 番に 大炎（のこっている かげ火を すいこむ ほど 強い。身を 守ると 半分）
   m_pi_inferno_charge: {
     name: '大炎をためる', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_pi_inferno' }, cast: '{a}は、炎のつばさを大きく広げた！\nかげ火たちが、つばさにひきよせられていく…！', anim: 'pi_inferno_charge',
+    effect: { type: 'telegraph', next: 'm_pi_inferno' }, cast: '{a}は、炎の翼を大きく広げた！\nかげ火たちが、翼にひきよせられていく…！', anim: 'pi_inferno_charge',
     desc: '次の番に「大炎」。のこっているかげ火をすいこんで強くなる。かげ火をたおし、身を守ろう。',
   },
   m_pi_inferno: {
@@ -232,8 +232,8 @@ export const PHANTOM_ABILITIES = {
   },
   m_pm_whirl: {
     name: 'うずしお', kind: 'monster', mp: 10, target: 'group',
-    effect: { type: 'magic', element: 'water', base: [140, 162], thr: 99 }, cast: '{a}は、広間の水をうずまかせた！\nうずしおが、みんなをのみこむ！', anim: 'pm_whirl',
-    desc: 'うずしおで、敵みんなにダメージ。',
+    effect: { type: 'magic', element: 'water', base: [140, 162], thr: 99 }, cast: '{a}は、広間の水をうずまかせた！\n渦潮が、みんなをのみこむ！', anim: 'pm_whirl',
+    desc: '渦潮で、敵みんなにダメージ。',
   },
   // 分身も 使う（まぼろしの 分身は ふつうの 攻撃と これだけ）
   m_pm_splash: {

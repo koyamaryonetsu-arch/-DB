@@ -147,7 +147,7 @@ test('しくみ: 3つの 新しい たのまれごと（まだ いらいの な�
   const flow = { flags: { [WQ9_OPEN]: true, [WQ9.wellDone]: true } };
   assert.ok(shows('fq_well_flow', flow) && !shows('fq_well_rock', flow), '湧き出た あとは 1つだけ');
   // 第3幕より 先の 物語・ひみつ・カイ・3人組は 書かない
-  assert.ok(!/ピラミッド|ソリトゥス|カイ|3人組|さかさ|いかだ|川を下|川の先|星の子/.test(SRC), '物語の 先・ひみつ');
+  assert.ok(!/ピラミッド|ソリトゥス|カイ|3人組|さかさ|いかだ|川を下|川の先|星の子/.test(SRC), '物語の 先・秘密');
 });
 
 test('ごほうび: 第64回の きまり（★5の 装備なし・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
@@ -190,7 +190,7 @@ test('大地の下の、かれた湧き水: 受ける → 半妖の流れがい�
   assert.ok(said(await talkTo(bot, 'fq_well_host'), /なかよし/));
 });
 
-test('湧き水の ごほうび: 素材・道具・ゴールド・メダル。1回だけ（ひとりでも とける）', async () => {
+test('湧き水の ごほうび: 素材・道具・ゴールド・メダル。1回だけ（一人でも とける）', async () => {
   const { bot, c } = await setup(922, { job: 'hanyo_boy', flags: OPEN });
   const qd = W.well;
   await talkTo(bot, 'fq_well_host', [0]);
@@ -199,7 +199,7 @@ test('湧き水の ごほうび: 素材・道具・ゴールド・メダル。1�
 });
 
 // ───── 40. キノコ畑 ─────
-test('ヒカリゴケの里の、キノコどろぼう: ライティング・待ち伏せ → コウモリと戦う → 分けあう（戦いの あとは まちがえても すすむ）→ ごほうび（1回だけ）。旅の魔道士の流れがいないと つかまえられない', async () => {
+test('ヒカリゴケの里の、キノコ泥棒: ライティング・待ち伏せ → コウモリと戦う → 分けあう（戦いの あとは まちがえても すすむ）→ ごほうび（1回だけ）。旅の魔道士の流れがいないと つかまえられない', async () => {
   const { bot, c } = await setup(923, { job: 'warrior', flags: OPEN });
   const qd = W.kinoko;
   await talkTo(bot, 'fq_kinoko_host', [0]);
@@ -215,13 +215,13 @@ test('ヒカリゴケの里の、キノコどろぼう: ライティング・待
     const m = await talkTo(bot, 'fq_kinoko_field');
     assert.ok(said(m, /コウモリさんの分/) && !battled(m, ''), '1回だけ');
   });
-  assert.ok(battled(msgs, 'fq_batthief') && said(msgs, /大もり定食/) && said(msgs, /いちばん、わかるもの/), '戦いの あとの なぞは、まちがえても すすむ');
+  assert.ok(battled(msgs, 'fq_batthief') && said(msgs, /大もり定食/) && said(msgs, /一番、わかるもの/), '戦いの あとの なぞは、まちがえても すすむ');
   assert.ok(said(msgs, /畑の番人/));
   assert.ok(said(await talkTo(bot, 'fq_kinoko_v3'), /おなかいっぱい/));
 });
 
 // ───── 41. ゆうれいの 声 ─────
-test('大地の下の、ゆうれいの声: 霊力をさぐる・正体を見抜く・霊丸で ひもを うつ（戦いなし）→ ごほうび（1回だけ）。ふりょうの流れが いないと 見抜けない', async () => {
+test('大地の下の、幽霊の声: 霊力をさぐる・正体を見抜く・霊丸で ひもを うつ（戦いなし）→ ごほうび（1回だけ）。ふりょうの流れが いないと 見抜けない', async () => {
   const { bot, c } = await setup(924, { job: 'mage', flags: OPEN });
   const qd = W.ghost;
   await talkTo(bot, 'fq_ghost_host', [0]);
@@ -231,7 +231,7 @@ test('大地の下の、ゆうれいの声: 霊力をさぐる・正体を見抜
   assert.ok(said(msgs, /ふりょうの人が、パーティーに/));
   c.job = 'makai_prince'; // ふりょう → … → 魔界の王の子
   msgs = await talkTo(bot, 'fq_ghost_spot', [ans[0], ans[1], 1, 2]);
-  assert.ok(said(msgs, /鉱山の底ごと/) && said(msgs, /出直す/) && !c.flags[qd.done], 'さいごで 2回 まちがえたら はじめから');
+  assert.ok(said(msgs, /鉱山の底ごと/) && said(msgs, /出直す/) && !c.flags[qd.done], '最後で 2回 まちがえたら はじめから');
   c.job = 'reikai_tantei';
   await rewarded(c, qd, async () => {
     const m = await talkTo(bot, 'fq_ghost_spot', ans);
@@ -291,7 +291,7 @@ test('お仕事いらい板: c9_act2 の 前は 38まい（7ページ）・あ�
   assert.deepEqual(menus[6][2], [...FAMILY_QUESTS.slice(36, 41).map((x) => x.name), '前のページへ', 'やめる']); // 第94回の 42・43 は c9_act3・c9_act4 の あとから
   assert.equal(menus[6][3].length, menus[6][2].length, 'カーソルの せつめいも 同じ 数');
   assert.match(menus[6][3][4], /^必要な職業：ふりょうの系統（×いない）/);
-  assert.ok(said(msgs, /ゆうれいの声がします/) && said(msgs, /このいらいを、うける？/) && said(msgs, /を受けた！/));
+  assert.ok(said(msgs, /幽霊の声がします/) && said(msgs, /このいらいを、うける？/) && said(msgs, /を受けた！/));
   assert.ok(c.flags[takeFlag(qd)] && !c.flags[qd.start]);
   assert.match(menus[8][1], /7\/7ページ/, '読んだら 7ページ目に もどる');
   assert.equal(menus[8][2][4], `${qd.name}（受けている）`);
@@ -304,7 +304,7 @@ test('お仕事いらい板: c9_act2 の 前は 38まい（7ページ）・あ�
 });
 
 // ───── 戦いの 強さ ─────
-test('戦い: 新しい 2つ（敵Lv98）は 第2幕の あと（Lv97〜100）の 4人・2人・ひとり・その 流れの ひとりでも 完全オートで 勝てる（ボスほど強くない）', () => {
+test('戦い: 新しい 2つ（敵Lv98）は 第2幕の あと（Lv97〜100）の 4人・2人・一人・その 流れの 一人でも 完全オートで 勝てる（ボスほど強くない）', () => {
   const as = (base, job, lv, name) => {
     const c = makeChar(base, lv, 10, name, 58);
     c.jobs[job] = { ...c.jobs[base] };

@@ -27,7 +27,7 @@ export const JOB3_ABILITIES = {
   ck_tsuyobi: {
     name: '強火', kana: 'つよび', kind: 'skill', job: 'cook', mp: 4, target: 'group',
     effect: { type: 'magic', element: 'fire', base: [13, 19], thr: 14 },
-    desc: 'フライパンから強い火を上げて、同じ種類の敵をまとめて焼く。', cast: '{a}は強火でいっきに焼き上げた！', anim: 'fire_wave',
+    desc: 'フライパンから強い火を上げて、同じ種類の敵をまとめて焼く。', cast: '{a}は強火で一気に焼き上げた！', anim: 'fire_wave',
   },
   ck_spice: {
     name: 'ピリからスパイス', kana: 'ぴりからすぱいす', kind: 'skill', job: 'cook', mp: 4, target: 'enemy',
@@ -323,7 +323,7 @@ export const JOB3_ABILITIES = {
   dz_mahyadedos: {
     name: 'マヒャデドス', kana: 'まひゃでどす', kind: 'spell', job: 'daikenja', mp: 18, target: 'group',
     effect: { type: 'magic', element: 'ice', base: [120, 145], thr: 80 },
-    desc: '大きな氷の山をおとして、同じ種類の敵をこおりつかせる。', cast: '{a}はマヒャデドスを唱えた！', anim: 'ice2',
+    desc: '大きな氷の山をおとして、同じ種類の敵を凍りつかせる。', cast: '{a}はマヒャデドスを唱えた！', anim: 'ice2',
   },
   dz_ishi: {
     name: '賢者の石', kana: 'けんじゃのいし', kind: 'skill', job: 'daikenja', mp: 4, target: 'allies', field: true,
@@ -517,9 +517,9 @@ export const JOB3_ABILITIES = {
   },
   // ガーディアン（守りが かたいほど 強い 一撃）
   gd_youzai: {
-    name: 'ようさいの一撃', kana: 'ようさいのいちげき', kind: 'skill', job: 'guardian', mp: 8, target: 'enemy',
+    name: '要塞の一撃', kana: 'ようさいのいちげき', kind: 'skill', job: 'guardian', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 1.9, atkFrom: 'def' },
-    desc: 'ようさいのような体ごと、敵1体にぶつかる。守備力が高いほど強い。', cast: '{a}のようさいの一撃！', anim: 'tackle',
+    desc: '要塞のような体ごと、敵1体にぶつかる。守備力が高いほど強い。', cast: '{a}の要塞の一撃！', anim: 'tackle',
   },
   gd_daichi: {
     name: '大地のたて', kana: 'だいちのたて', kind: 'skill', job: 'guardian', mp: 14, target: 'enemies',
@@ -552,7 +552,7 @@ export const JOB3_ABILITIES = {
   fz_cherry: {
     name: 'チェリーボム', kana: 'ちぇりーぼむ', kind: 'skill', job: 'fruit_idol', mp: 12, target: 'group',
     effect: { type: 'magic', element: 'blast', base: [65, 85], thr: 60 },
-    desc: 'さくらんぼのばくだん。同じ種類の敵の上で爆発する。', cast: '{a}のチェリーボム！', anim: 'fruits',
+    desc: 'さくらんぼの爆弾。同じ種類の敵の上で爆発する。', cast: '{a}のチェリーボム！', anim: 'fruits',
   },
   fz_pine: {
     name: 'パイナップルアタック', kana: 'ぱいなっぷるあたっく', kind: 'skill', job: 'fruit_idol', mp: 12, target: 'enemy',
@@ -568,7 +568,7 @@ export const JOB3_ABILITIES = {
   ar_inazuma: {
     name: 'いなずまステップ', kana: 'いなずますてっぷ', kind: 'skill', job: 'storm_idol', mp: 12, target: 'group',
     effect: { type: 'magic', element: 'bolt', base: [60, 78], thr: 60 },
-    desc: 'いなずまのようなステップで、同じ種類の敵に雷をおとす。', cast: '{a}のいなずまステップ！', anim: 'bolt2',
+    desc: '稲妻のようなステップで、同じ種類の敵に雷をおとす。', cast: '{a}のいなずまステップ！', anim: 'bolt2',
   },
   // 将軍
   sg_ikkiuchi: {
@@ -580,7 +580,7 @@ export const JOB3_ABILITIES = {
   kq_renketsu: {
     name: '快特れんけつ', kana: 'かいとくれんけつ', kind: 'skill', job: 'keikyu_driver', mp: 14, target: 'enemies',
     effect: { type: 'phys', mult: 0.7, hits: 5, random: true },
-    desc: '赤い車両がつぎつぎに、敵にランダムで5回ぶつかる。', cast: '{a}の快特れんけつ！', anim: 'redtrain',
+    desc: '赤い車両が次々に、敵にランダムで5回ぶつかる。', cast: '{a}の快特れんけつ！', anim: 'redtrain',
   },
   // モンスターマスター
   mm_daikoushin: {

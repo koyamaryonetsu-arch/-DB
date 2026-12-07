@@ -21,7 +21,7 @@ test('第51回 W: o10 の 表と え が そろう（グループの しらべ�
   for (const fam of Object.values(AX_FAMILIES_O10)) for (const a of fam) assert.ok(a in AX_TIME_O10, a);
 });
 
-test('第51回 W: 天気の 職業の 技（ひらめき技も）ぜんぶに 自分だけの anim・段は 職業の 段', () => {
+test('第51回 W: 天気の 職業の 技（ひらめき技も）全部に 自分だけの anim・段は 職業の 段', () => {
   const ids = new Set();
   for (const j of WEATHER_JOBS) for (const [, id] of JOBS[j].learn) ids.add(id);
   for (const [id, a] of Object.entries(ABILITIES)) if (a.hirameki && WEATHER_JOBS.includes(a.job)) ids.add(id);
@@ -61,7 +61,7 @@ test('第51回 W: 天気の 形が 名前どおり（かさ・天気図・温度
   for (const a of ['ox_w_niwaka_ame', 'ox_w_ooame_keihou', 'ox_w_guerrilla', 'ox_w_megumi_ame']) assert.ok(kinds(a, a === 'ox_w_megumi_ame' ? ALLY4 : THREE).has('o10Rain'), a);
 });
 
-test('第51回 W: かみなりの なかまは 段が 上がるほど いなずまが ふとく・多い（三れん発は 3回）', () => {
+test('第51回 W: かみなりの なかまは 段が 上がるほど 稲妻が ふとく・多い（三れん発は 3回）', () => {
   const bolts = (anim, pts = ONE) => collect(anim, pts).filter((p) => p.kind === 'axBolt');
   const w = (anim) => Math.max(...bolts(anim).map((p) => p.w));
   assert.ok(w('ox_w_kaminari_chuuiho') < w('ox_w_kaminari_mark') && w('ox_w_kaminari_mark') < w('ox_w_ikazuchi'));

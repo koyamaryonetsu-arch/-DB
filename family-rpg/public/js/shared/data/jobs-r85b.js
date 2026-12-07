@@ -22,7 +22,7 @@ export const JOBS_R85B = {
   },
   rekka: {
     id: 'rekka', name: '八竜の炎術士・烈火', kana: 'はちりゅうのえんじゅつしれっか', short: '烈火', tier: 3, req: ['enjutsushi'], reqSuper: 1, family: 'tech', color: '#e8301c',
-    desc: '8ひきの火竜をしたがえる、伝説の炎術士。けっかい・まぼろし・光線・不死鳥まで、8つのちがう力を呼び出せる。炎術士と、ほかの超級職を1つきわめた者だけがなれる。',
+    desc: '8ひきの火竜をしたがえる、伝説の炎術士。結界・まぼろし・光線・不死鳥まで、8つのちがう力を呼び出せる。炎術士と、ほかの超級職を1つきわめた者だけがなれる。',
     mods: { hp: 1.6, mp: 1.35, str: 1.85, def: 1.3, agi: 1.7, mag: 0.9, heal: 0.9 },
     weapons: ['dagger', 'claw', 'boomerang', 'none'], shield: false, armor: ['cloth', 'gi'], helm: true,
     perLv: { hp: 1, agi: 1, str: 0.5 },

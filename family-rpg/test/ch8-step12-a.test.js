@@ -267,8 +267,8 @@ test('名前の 約束（plan-ch8.md の 5-2）: 物語の すすみ・マップ
       assert.deepEqual([m.w, m.h], [NOW(n).w, NOW(n).h], 'おなじ 大きさ');
       assert.ok(NOW(n).name.startsWith('サファラの宮殿の地下'));
       // 今の がわにも かいだんが ある（今の 7階の 下は がれき）
-      assert.ok(NOW(n).warps.some((w) => w.x === C8A_POS[n].up.x && w.y === C8A_POS[n].up.y), `今の ${n}階の 上への かいだん`);
-      assert.equal(NOW(n).warps.some((w) => w.x === C8A_POS[n].down.x && w.y === C8A_POS[n].down.y), n < 7, `今の ${n}階の 下への かいだん`);
+      assert.ok(NOW(n).warps.some((w) => w.x === C8A_POS[n].up.x && w.y === C8A_POS[n].up.y), `今の ${n}階の 上への 階段`);
+      assert.equal(NOW(n).warps.some((w) => w.x === C8A_POS[n].down.x && w.y === C8A_POS[n].down.y), n < 7, `今の ${n}階の 下への 階段`);
     } else assert.equal(m.timeBlock, 'boss', '8階は 千年前だけ');
   }
   assert.deepEqual(C8A_REST, [4, 7]);
@@ -278,7 +278,7 @@ test('名前の 約束（plan-ch8.md の 5-2）: 物語の すすみ・マップ
     const w = m.warpAt.get(STAIR8.y * m.w + STAIR8.x);
     assert.equal(w.to.map, to);
     assert.ok(isBlocked(m, STAIR8.x, STAIR8.y, () => false), '石板は しまっている');
-    assert.equal(effectiveTile(m, STAIR8.x, STAIR8.y, (f) => f === flag), T.STAIRS_DOWN, '開くと かいだん');
+    assert.equal(effectiveTile(m, STAIR8.x, STAIR8.y, (f) => f === flag), T.STAIRS_DOWN, '開くと 階段');
   }
   assert.equal(PAST(1).warpAt.get(C8A_POS[1].up.y * 32 + C8A_POS[1].up.x).to.map, FIELD);
   assert.equal(NOW(1).warpAt.get(C8A_POS[1].up.y * 32 + C8A_POS[1].up.x).to.map, 'south');
@@ -374,11 +374,11 @@ test('目標: 第7章クリアの セーブは トキネへの 目標に なお�
 });
 
 // ───────────── 地下迷宮の とき方 ─────────────
-test('月の王宮の地下迷宮: どの 階も ひとりで 下へ 行ける・時の砂時計と 鏡を 使わないと 行けない 階・とじこめられない・今の がわから 来ても とける', () => {
+test('月の王宮の地下迷宮: どの 階も 一人で 下へ 行ける・時の砂時計と 鏡を 使わないと 行けない 階・とじこめられない・今の がわから 来ても とける', () => {
   for (let n = 1; n <= C8A_FLOORS; n++) {
     const r = solve(n, { start: startOf(n) });
-    assert.ok(r.goals.length, `${n}階: ひとりで ${n === 8 ? '広間へ' : '下へ'} 行ける`);
-    assert.deepEqual(r.stuck, [], `${n}階: どこに いても 上への かいだんへ もどれる`);
+    assert.ok(r.goals.length, `${n}階: 一人で ${n === 8 ? '広間へ' : '下へ'} 行ける`);
+    assert.deepEqual(r.stuck, [], `${n}階: どこに いても 上への 階段へ もどれる`);
     if (n <= C8A_NOW_FLOORS) {
       const fromNow = solve(n, { start: startOf(n), era0: 'now' });
       assert.ok(fromNow.goals.length && !fromNow.stuck.length, `${n}階: 今の がわから 来ても とける`);
@@ -483,7 +483,7 @@ test('砂の 滝（6階）: a と b は となりあわない・あいだに ど
   assert.ok(!seen.has(`${P.down.x},${P.down.y}`), 'ずっと 同じ 時間では 通れない');
 });
 
-test('かいだん（第71回）: 下りると 下の 階の 上への かいだんの 真上・上ると 上の 階の 下への かいだんの 真上・王の間の 石板も', () => {
+test('階段（第71回）: 下りると 下の 階の 上への 階段の 真上・上ると 上の 階の 下への 階段の 真上・王の間の 石板も', () => {
   const all = () => true;
   for (let n = 1; n < C8A_FLOORS; n++) {
     for (const now of n + 1 <= C8A_NOW_FLOORS ? [false, true] : [false]) {
@@ -491,10 +491,10 @@ test('かいだん（第71回）: 下りると 下の 階の 上への かいだ
       const D = C8A_POS[n].down, U = C8A_POS[n + 1].up;
       const wd = MAPS[from].warpAt.get(D.y * 32 + D.x);
       const L = warpLanding(from, wd, all);
-      assert.ok(L.stair && L.map === to && Math.floor(L.x) === U.x && Math.floor(L.y) === U.y, `${from} → ${to}: 上への かいだんの 上`);
+      assert.ok(L.stair && L.map === to && Math.floor(L.x) === U.x && Math.floor(L.y) === U.y, `${from} → ${to}: 上への 階段の 上`);
       const wu = MAPS[to].warpAt.get(U.y * 32 + U.x);
       const L2 = warpLanding(to, wu, all);
-      assert.ok(L2.stair && L2.map === from && Math.floor(L2.x) === D.x && Math.floor(L2.y) === D.y, `${to} → ${from}: 下への かいだんの 上`);
+      assert.ok(L2.stair && L2.map === from && Math.floor(L2.x) === D.x && Math.floor(L2.y) === D.y, `${to} → ${from}: 下への 階段の 上`);
       assert.ok(stepsTo(MAPS[to], U.x, U.y, Math.floor(wd.to.x), Math.floor(wd.to.y), all) >= 0, 'これまでの つく マスへ 歩ける');
     }
   }
@@ -503,7 +503,7 @@ test('かいだん（第71回）: 下りると 下の 階の 上への かいだ
     const w = MAPS[field].warpAt.get(STAIR8.y * MAPS[field].w + STAIR8.x);
     const L = warpLanding(field, w, all);
     const U = C8A_POS[1].up;
-    assert.ok(L.stair && Math.floor(L.x) === U.x && Math.floor(L.y) === U.y, `${field} → 1階の かいだんの 上`);
+    assert.ok(L.stair && Math.floor(L.x) === U.x && Math.floor(L.y) === U.y, `${field} → 1階の 階段の 上`);
     const back = warpLanding(c8aMapId(1, now), MAPS[c8aMapId(1, now)].warpAt.get(U.y * 32 + U.x), all);
     assert.ok(back.stair && back.map === field && Math.floor(back.x) === STAIR8.x && Math.floor(back.y) === STAIR8.y, `1階 → ${field} の 石板の 上`);
     assert.ok(stairsPair(field, w));
@@ -514,7 +514,7 @@ test('かいだん（第71回）: 下りると 下の 階の 上への かいだ
 });
 
 // ───────────── サーバーで: 鏡・光の 橋・流れる 砂 ─────────────
-test('サーバー: 1階 千年前の 鏡を 回して 今の 光の 橋を わたる・かいだんの 真上に 着く・2階 流れる 砂で 島へ', { timeout: 300000 }, async () => {
+test('サーバー: 1階 千年前の 鏡を 回して 今の 光の 橋を わたる・階段の 真上に 着く・2階 流れる 砂で 島へ', { timeout: 300000 }, async () => {
   const { bot, c } = await setup(8101, 'c8_moon');
   const P1 = C8A_POS[1];
   await place(bot, c8aMapId(1), P1.arrive.x, P1.arrive.y);
@@ -528,8 +528,8 @@ test('サーバー: 1階 千年前の 鏡を 回して 今の 光の 橋を わ�
   assert.equal(bot.s.map, c8aMapId(1, true), '今へ');
   assert.ok(!isBlocked(NOW(1), b2.x, b2.y, (f) => !!c.flags[f]), '光の 橋が うかんだ');
   await walkTo(bot, P1.down.x, P1.down.y);
-  assert.equal(bot.s.map, c8aMapId(2, true), '今の 2階へ（今の かいだん）');
-  assert.deepEqual(here(bot), [C8A_POS[2].up.x, C8A_POS[2].up.y], '上への かいだんの 真上に 着く');
+  assert.equal(bot.s.map, c8aMapId(2, true), '今の 2階へ（今の 階段）');
+  assert.deepEqual(here(bot), [C8A_POS[2].up.x, C8A_POS[2].up.y], '上への 階段の 真上に 着く');
   assert.ok(c.flags[PF8(2)], '2階に 来た');
   // 今の 鏡は 回せない
   await useGlass(bot);
@@ -550,7 +550,7 @@ test('通しで: c7_clear → トキネ → 千年前の 緑の王国（カリ�
   await place(bot, 'overworld', Math.floor(tok.x), Math.floor(tok.y) + 1);
   await talk(bot, 'tokine_c6');
   assert.ok(c.flags[C8.start] && c.objective === C8_OBJ.start, 'c8_start');
-  assert.ok(said(bot, 'ふういんの日') && said(bot, '集めている'), 'トキネ: かけらが 何かを 集めている');
+  assert.ok(said(bot, '封印の日') && said(bot, '集めている'), 'トキネ: かけらが 何かを 集めている');
   // 今の コガネ地方の 王都の 北の 門の 外で 砂時計 → 千年前
   await place(bot, 'south', 40, 80);
   await useGlass(bot);
@@ -641,7 +641,7 @@ test('通しで: c7_clear → トキネ → 千年前の 緑の王国（カリ�
   assert.equal(c.objective, C8_OBJ.jafar);
   for (const t of ['ランプの中へ', 'くらい心を', 'ソリトゥス', '約束だ', '第8章　第1幕クリア！', '今のほしみの丘で、待っているわね']) assert.ok(said(bot, t), t);
   assert.ok(!c.guests.includes('karim'), 'カリムは 王国に のこる');
-  assert.equal(bot.s.map, FIELD, 'さいごは 緑の城の 王の間');
+  assert.equal(bot.s.map, FIELD, '最後は 緑の城の 王の間');
   assert.ok(MAPS[FIELD].npcs.some((n) => n.id === 'c8a_king_back' && condOk(n.show, (f) => !!c.flags[f])), '王様が お城に もどった');
   // もう一度 話しても すすまない
   const n = bot.msgs.length;
@@ -651,7 +651,7 @@ test('通しで: c7_clear → トキネ → 千年前の 緑の王国（カリ�
   void world;
 });
 
-test('負けた 時・とちゅうで 切れた 時: イアゴン・ジャハールに 負けたら すすまない・さいごの 場面は 広間・ランプ・王様で 続き', { timeout: 200000 }, async () => {
+test('負けた 時・途中で 切れた 時: イアゴン・ジャハールに 負けたら すすまない・最後の 場面は 広間・ランプ・王様で 続き', { timeout: 200000 }, async () => {
   {
     const { bot, c } = await setup(8301, 'c8_moon', { extra: [PF8(4), NADIA4] });
     await place(bot, c8aMapId(4), 15, 10);

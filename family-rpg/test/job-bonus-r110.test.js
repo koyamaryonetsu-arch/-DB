@@ -22,7 +22,7 @@ function char(job, level = 50, jobs = {}) {
 }
 const tierOf = (j) => JOBS[j].tier || 0;
 
-test('210の 職業 ぜんぶに のびる 物（3〜4つ: 得意な 強さ 1〜2 ＋ 見えない 値 2）', () => {
+test('210の 職業 全部に のびる 物（3〜4つ: 得意な 強さ 1〜2 ＋ 見えない 値 2）', () => {
   assert.equal(ALL_JOBS.length, 210);
   const used = new Set();
   for (const j of Object.keys(JOBS)) {
@@ -44,7 +44,7 @@ test('210の 職業 ぜんぶに のびる 物（3〜4つ: 得意な 強さ 1〜
   assert.deepEqual(growthOf('priest'), ['heal', 'spellHeal', 'mp', 'revive']);
 });
 
-test('技を 覚える レベルは 何も ふえない・覚えない レベルは のびる 物が ぜんぶ 1だんずつ', () => {
+test('技を 覚える レベルは 何も ふえない・覚えない レベルは のびる 物が 全部 1だんずつ', () => {
   for (const j of Object.keys(JOBS)) {
     const learn = new Set(JOBS[j].learn.map(([l]) => l));
     const gs = jobGrants(j);

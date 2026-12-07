@@ -113,7 +113,7 @@ test('名前の 約束（12-4）: フラグ・ひびきの石・マップ・決�
 });
 
 // ───────────── ふつうの 魔物 5しゅ ─────────────
-test('ふつうの 魔物 5しゅ: 仲間に なる・今の 素材・出る 表・ランク・今 ある 系統・Lv102〜103・ふたごは 2ひき 1組・暗い 所の しるしの 魔物（darkOnly・見えにくい）・新しい 絵は 3しゅまで', () => {
+test('ふつうの 魔物 5しゅ: 仲間に なる・今の 素材・出る 表・ランク・今 ある 系統・Lv102〜103・双子は 2ひき 1組・暗い 所の しるしの 魔物（darkOnly・見えにくい）・新しい 絵は 3しゅまで', () => {
   assert.equal(C9D_MINIONS.length, 5);
   assert.equal(C9D_LANE_MON.length, 4);
   assert.deepEqual(C9D_DARK_MON, [C9D_KAGE]);
@@ -152,7 +152,7 @@ test('ふつうの 魔物 5しゅ: 仲間に なる・今の 素材・出る 表
   }
 });
 
-test('ふつうの 戦いの 長さ: 勇者 Lv102 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 90秒 いない（ふたごの道 1階・2階）', { timeout: 600000 }, () => {
+test('ふつうの 戦いの 長さ: 勇者 Lv102 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 90秒 いない（双子の道 1階・2階）', { timeout: 600000 }, () => {
   for (const t of Object.keys(ENCOUNTERS_C9D)) {
     const r = tableLength(t, 16);
     assert.equal(r.win, 1, t);
@@ -405,7 +405,7 @@ test('ムウ: 自動の 仲間 … 酒場の 人は 3回に 1回 HPの 多い �
 });
 
 // ───────────── 人数で 合わせる ─────────────
-test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・ドーン・魔物の 仲間は 半人ぶん・仲間なしの ひとりは solo（ドーン なし・おかしビームは 少なめ）', () => {
+test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・ドーン・魔物の 仲間は 半人ぶん・仲間なしの 一人は solo（ドーン なし・おかしビームは 少なめ）', () => {
   const hp = (kinds) => { const b = battle({ kinds }); return muOf(b).maxHp; };
   const base = MONSTERS[C9D_MU].hp;
   // 第101回 R1班 2便: 人が えらぶ 間 ずっと 待つ 形（b.tellAll）で 人4人 9.8分・5人 13.6分に なった ので 4人・5人も HP を 下げた（前は 4人 もとの まま・5人 大きく）
@@ -422,7 +422,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・ドー
   assert.equal(peopleOf9d(b), 2, '魔物の 仲間は 半人ぶん');
   const solo = battle({ kinds: ['player'] });
   const sc = muConf(muOf(solo), solo);
-  assert.ok(sc.beam.every > muConf(muOf(b), b).beam.every && sc.doon.every > 20, 'ひとりは ドーン なし・おかしビームは 少なめ');
+  assert.ok(sc.beam.every > muConf(muOf(b), b).beam.every && sc.doon.every > 20, '一人は ドーン なし・おかしビームは 少なめ');
   const two = battle({ kinds: ['player', 'player', 'support', 'support'] });
   assert.ok(muConf(muOf(two), two).doon.mult < muConf(muOf(b), battle()).doon.mult, '人が 少ない ときの ドーンは 弱め（自動の 仲間は 身を 守らない）');
 });
@@ -462,8 +462,8 @@ test('品: 宝箱 8こ（★5 は 4つ・k 2.22〜2.26。のこりは 素材か 
       assert.equal(it.src, 'c9d');
       assert.equal(it.rarity, 4);
       assert.equal(it.rank, 10);
-      assert.notEqual(it.type, 'weapon', '武器は 作らない（前の 章の いちばん 強い 武器の テスト）');
-      assert.ok(rareWhereText(item)?.includes('ふたごの道'), item);
+      assert.notEqual(it.type, 'weapon', '武器は 作らない（前の 章の 一番 強い 武器の テスト）');
+      assert.ok(rareWhereText(item)?.includes('双子の道'), item);
     } else assert.ok(['mat', 'use'].includes(it.type), `${id}: 素材か 道具 (${it.type})`);
   }
   for (const k of Object.values(C9D_K)) assert.ok(k >= 2.22 && k <= 2.26, k);
@@ -492,7 +492,7 @@ test('負けた 時の ヒント: 3つ（ぼんやり → はっきり）・言�
 });
 
 // ───────────── 絵・背景 ─────────────
-test('絵: 新しい 絵は 3つ（こだまのふたご・つりばしヤギ・かげぼうしネコ）・2しゅは 色違い・ボスは 2倍の こまかさ（コマ 2・3 ばたんきゅう／4・5 すわりこむ）・背景 2つ', () => {
+test('絵: 新しい 絵は 3つ（こだまの双子・つりばしヤギ・かげぼうしネコ）・2しゅは 色違い・ボスは 2倍の こまかさ（コマ 2・3 ばたんきゅう／4・5 すわりこむ）・背景 2つ', () => {
   const fresh = C9D_MINIONS.filter((sp) => MONSTER_ART[sp] && !MONSTER_ART[sp].base && !MONSTER_ART[sp].tint);
   assert.deepEqual(fresh, C9D_NEW_ART, '新しい 絵は 3しゅまで');
   assert.ok(fresh.length <= 3);
@@ -522,7 +522,7 @@ test('絵: 新しい 絵は 3つ（こだまのふたご・つりばしヤギ・
 });
 
 // ───────────── がめん ─────────────
-test('がめん: スピカの まどの 星のうた・コマンド「スピカ：星のうた」（いちばん 上）・2体の HPの まど・ばたんきゅうは 消えない・しるし・バナー・えんしゅつ', () => {
+test('がめん: スピカの まどの 星のうた・コマンド「スピカ：星のうた」（一番 上）・2体の HPの まど・ばたんきゅうは 消えない・しるし・バナー・えんしゅつ', () => {
   for (const id of C9D_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   assert.equal(songText({ charge: 2, max: 5 }), 'うた ♪♪・・・');
   assert.equal(songText({ charge: 5, max: 5 }), 'うた OK');
@@ -535,7 +535,7 @@ test('がめん: スピカの まどの 星のうた・コマンド「スピカ�
   const ko = muHtml([{ ...mu, alive: false, muKO: 1 }, { ...mumu, muAngry: 0, muTired: 1 }]);
   assert.ok(ko.html.includes('ばたんきゅう') && ko.html.includes('たおそう') && ko.cls.includes('warn'), ko.html);
   const tired = muHtml([{ ...mu, muTired: 1 }, { ...mumu, muAngry: 0, muTired: 1 }]);
-  assert.ok(tired.html.includes('へとへと') && tired.html.includes('いっきに') && tired.cls.includes('warn'), tired.html);
+  assert.ok(tired.html.includes('へとへと') && tired.html.includes('一気に') && tired.cls.includes('warn'), tired.html);
   assert.ok(muHtml([{ ...mu, muTired: 1 }, { ...mumu, muAngry: 0 }]).html.includes('もう片方も'));
   // え: ばたんきゅう・すわりこむ は 消えない（dead -1）・まだ いない ムウムウは すぐ 消す
   const k = { species: C9D_MU, alive: false, muKO: 1, dead: 1 };

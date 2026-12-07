@@ -274,7 +274,7 @@ test('負けた: お金は へらない・ゲームオーバーに ならない�
   assert.ok(c.companions[0].char.hp > 0);
 });
 
-test('めいれいさせろの 魔物は 自分で コマンドを えらぶ（mine）・作戦は 戦いの 中で かえられる', async () => {
+test('命令させろの 魔物は 自分で コマンドを えらぶ（mine）・作戦は 戦いの 中で かえられる', async () => {
   const { bot, c, keys, world } = await setup(9);
   c.companions[1].char.tactics = 'manual';
   assert.equal(svc(bot, { action: 'rank', rank: 'F', team: [keys[0], keys[1]] }).ok, true);
@@ -351,7 +351,7 @@ test('だいほんの 画面（ui）の 中から よんでも、とじた あ�
   assert.equal(monArenaRecord(c).r.F.n, 1);
 });
 
-test('ほんとうに 戦う（オート）: おすすめの レベルの 魔物で 勝てる・戦いの 画面の 形', async () => {
+test('本当に 戦う（オート）: おすすめの レベルの 魔物で 勝てる・戦いの 画面の 形', async () => {
   const { bot, c, keys } = await setup(11, { lv: 14 });
   assert.equal(svc(bot, { action: 'rank', rank: 'F', team: keys.slice(0, 4) }).ok, true);
   const fought = await play(bot, { plan: () => 'auto' });

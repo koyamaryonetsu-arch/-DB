@@ -27,7 +27,7 @@ export const JOB4_ABILITIES = {
   ne_potechi: {
     name: 'ポテチばらまき', kana: 'ぽてちばらまき', kind: 'skill', job: 'neet', mp: 3, target: 'group',
     effect: { type: 'magic', base: [12, 17], thr: 14, status: { status: 'blind', chance: 0.3, turns: [2, 3] } },
-    desc: 'ポテチのふくろをやぶいて、同じ種類の敵に粉をまきちらす。時々、前が見えなくなる。', cast: '{a}はポテチをばらまいた！', anim: 'hit_all',
+    desc: 'ポテチの袋をやぶいて、同じ種類の敵に粉をまきちらす。時々、前が見えなくなる。', cast: '{a}はポテチをばらまいた！', anim: 'hit_all',
   },
   ne_yofukashi: {
     name: '夜更かし', kana: 'よふかし', kind: 'skill', job: 'neet', mp: 0, target: 'self', role: 'heal',
@@ -57,7 +57,7 @@ export const JOB4_ABILITIES = {
   ne_ippatsu: {
     name: '一発ぎゃく転', kana: 'いっぱつぎゃくてん', kind: 'skill', job: 'neet', mp: 10, target: 'enemies',
     effect: { type: 'phys', mult: 1.15 },
-    desc: 'ずっと休んでいたぶんの力を、いっきに出す。敵全体に大きなダメージ。', cast: '{a}「今こそ、本気を出す時！」', anim: 'quake',
+    desc: 'ずっと休んでいたぶんの力を、一気に出す。敵全体に大きなダメージ。', cast: '{a}「今こそ、本気を出す時！」', anim: 'quake',
   },
 
   // ───────────── 中二病（上級職） ─────────────
@@ -126,7 +126,7 @@ export const JOB4_ABILITIES = {
   dt_darkangel: {
     name: 'ダークエンジェル', kana: 'だーくえんじぇる', kind: 'spell', job: 'datenshi', mp: 28, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'dark', base: [165, 195], thr: 85 }, { type: 'debuff', stat: 'def', mult: 0.85, dur: 30, chance: 0.6 }] },
-    desc: 'ダ天使の本気。闇の光が敵全体をつつみ、大きなダメージ。時々、守備力も下がる。', cast: '{a}の背中に、黒い光のつばさが広がった…！', anim: 'dark_wings',
+    desc: 'ダ天使の本気。闇の光が敵全体をつつみ、大きなダメージ。時々、守備力も下がる。', cast: '{a}の背中に、黒い光の翼が広がった…！', anim: 'dark_wings',
   },
 
   // ───────────── サイヤ人（基本職） ─────────────
@@ -153,7 +153,7 @@ export const JOB4_ABILITIES = {
   sy_kamehameha: {
     name: 'かめはめ波', kana: 'かめはめは', kind: 'skill', job: 'saiyan', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 2.2 },
-    desc: '両手に集めた気を、敵1体にいっきに放つ。', cast: '{a}「か…め…は…め…波ーっ！」', anim: 'kamehameha',
+    desc: '両手に集めた気を、敵1体に一気に放つ。', cast: '{a}「か…め…は…め…波ーっ！」', anim: 'kamehameha',
   },
   sy_bukuu: {
     name: 'ぶ空術', kana: 'ぶくうじゅつ', kind: 'skill', job: 'saiyan', mp: 4, target: 'self', role: 'sup',
@@ -217,17 +217,17 @@ export const JOB4_ABILITIES = {
   s2_spark: {
     name: 'スパーク', kana: 'すぱーく', kind: 'skill', job: 'ss2', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 2.0, element: 'bolt' },
-    desc: '体のまわりの青いいなずまごと、敵1体をなぐる。雷のダメージ。', cast: '{a}の体から、いなずまが走った！', anim: 'bolt2',
+    desc: '体のまわりの青いいなずまごと、敵1体をなぐる。雷のダメージ。', cast: '{a}の体から、稲妻が走った！', anim: 'bolt2',
   },
   s2_kame: {
     name: 'かめはめ波・スパーク', kana: 'かめはめはすぱーく', kind: 'skill', job: 'ss2', mp: 18, target: 'enemy',
     effect: { type: 'phys', mult: 4.5, element: 'bolt' },
-    desc: 'いなずまをまとったかめはめ波で、敵1体に大きなダメージ。雷のダメージ。', cast: '{a}「か…め…は…め…波ーっ！！」', anim: 'kamehameha',
+    desc: '稲妻をまとったかめはめ波で、敵1体に大きなダメージ。雷のダメージ。', cast: '{a}「か…め…は…め…波ーっ！！」', anim: 'kamehameha',
   },
   s2_aura: {
     name: '黄金のスパーク', kana: 'おうごんのすぱーく', kind: 'skill', job: 'ss2', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.4, dur: 40 },
-    desc: '黄金の気といなずまをまとう。自分の攻撃力・守備力・素早さが大きく上がる。', cast: '{a}の気が、さらにはね上がった！', anim: 'super_aura',
+    desc: '黄金の気と稲妻をまとう。自分の攻撃力・守備力・素早さが大きく上がる。', cast: '{a}の気が、さらにはね上がった！', anim: 'super_aura',
   },
   s2_rush: {
     name: 'いかりのラッシュ', kana: 'いかりのらっしゅ', kind: 'skill', job: 'ss2', mp: 12, target: 'enemy',
@@ -307,7 +307,7 @@ export const JOB4_ABILITIES = {
   sb_duct: {
     name: 'ダクトそうじ', kana: 'だくとそうじ', kind: 'skill', job: 'setsubiya', mp: 6, target: 'enemies',
     effect: { type: 'status', status: 'blind', chance: 0.5, turns: [2, 4] },
-    desc: 'ダクトをそうじして、たまったほこりを敵全体にまきちらす。前が見えなくなることがある。', cast: '{a}はダクトのほこりをはらった！', anim: 'wind1',
+    desc: 'ダクトを掃除して、たまったほこりを敵全体にまきちらす。前が見えなくなることがある。', cast: '{a}はダクトのほこりをはらった！', anim: 'wind1',
   },
   sb_kouji: {
     name: '大工事', kana: 'だいこうじ', kind: 'skill', job: 'setsubiya', mp: 16, target: 'enemies',
@@ -324,7 +324,7 @@ export const JOB4_ABILITIES = {
   rn_chiller: {
     name: 'GHPチラー', kana: 'じーえいちぴーちらー', kind: 'skill', job: 'ryonetsu', mp: 16, target: 'enemies',
     effect: { type: 'magic', element: 'ice', base: [118, 142], thr: 75 },
-    desc: 'GHPチラーで作った冷たい水で、敵全体をこおりつかせる。氷のダメージ。', cast: '{a}はGHPチラーを動かした！', anim: 'ice2',
+    desc: 'GHPチラーで作った冷たい水で、敵全体を凍りつかせる。氷のダメージ。', cast: '{a}はGHPチラーを動かした！', anim: 'ice2',
   },
   rn_kanki: {
     name: 'かん気改善', kana: 'かんきかいぜん', kind: 'skill', job: 'ryonetsu', mp: 10, target: 'allies', role: 'heal', field: true,
@@ -425,7 +425,7 @@ export const JOB4_ABILITIES = {
   yt_live: {
     name: '生配信', kana: 'なまはいしん', kind: 'skill', job: 'youtuber', mp: 4, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'mpHeal', base: [1, 1] }, { type: 'buff', stat: 'atk', mult: 1.1, dur: 30 }] },
-    desc: '戦いを生配信。見ている人のおうえんで、仲間全員の攻撃力が少し上がり、MPも少し回復する。', cast: '{a}「生配信、始めまーす！」', anim: 'camera',
+    desc: '戦いを生配信。見ている人の応援で、仲間全員の攻撃力が少し上がり、MPも少し回復する。', cast: '{a}「生配信、始めまーす！」', anim: 'camera',
   },
   yt_samune: {
     name: 'つりサムネ', kana: 'つりさむね', kind: 'skill', job: 'youtuber', mp: 3, target: 'enemy',
@@ -440,7 +440,7 @@ export const JOB4_ABILITIES = {
   yt_superchat: {
     name: 'スパチャ', kana: 'すぱちゃ', kind: 'skill', job: 'youtuber', mp: 0, target: 'self', role: 'heal',
     effect: { type: 'mpHeal', base: [5, 8] },
-    desc: '見ている人からのおうえんで、自分のMPが少し回復する。', cast: '{a}にスパチャがとどいた！「ありがとうございます！」', anim: 'superchat',
+    desc: '見ている人からの応援で、自分のMPが少し回復する。', cast: '{a}にスパチャがとどいた！「ありがとうございます！」', anim: 'superchat',
   },
   yt_enjou: {
     name: '炎上', kana: 'えんじょう', kind: 'skill', job: 'youtuber', mp: 6, target: 'enemies', role: 'dmg',
@@ -514,7 +514,7 @@ export const JOB4_ABILITIES = {
   ga_bug: {
     name: 'バグ技', kana: 'ばぐわざ', kind: 'skill', job: 'gamer', mp: 4, target: 'self',
     effect: { type: 'random', options: ['ga_b_big', 'ga_b_freeze', 'ga_b_heal', 'ga_b_none'] },
-    desc: 'ゲームのバグを使った、ひみつの技。何が起こるかは運しだい。', cast: '{a}はバグ技をためした…', anim: 'glitch',
+    desc: 'ゲームのバグを使った、秘密の技。何が起こるかは運しだい。', cast: '{a}はバグ技をためした…', anim: 'glitch',
   },
   ga_kakin: {
     name: '課金アイテム', kana: 'かきんあいてむ', kind: 'skill', job: 'gamer', mp: 4, target: 'self', role: 'sup',
@@ -590,7 +590,7 @@ export const JOB4_ABILITIES = {
   mo_kokuen: {
     name: 'カイザーフェニックス', kana: 'かいざーふぇにっくす', kind: 'spell', job: 'maou', mp: 16, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [150, 180], thr: 80 },
-    desc: '大魔王の炎の呪文。大きな火の鳥がつばさを広げて、敵全体を焼く。炎のダメージ。', cast: '{a}の手から、大きな火の鳥がとび立った！', anim: 'maou_dark',
+    desc: '大魔王の炎の呪文。大きな火の鳥が翼を広げて、敵全体を焼く。炎のダメージ。', cast: '{a}の手から、大きな火の鳥がとび立った！', anim: 'maou_dark',
   },
   mo_hadou: {
     name: 'いてつく波動', kana: 'いてつくはどう', kind: 'skill', job: 'maou', mp: 12, target: 'enemies', role: 'sup',

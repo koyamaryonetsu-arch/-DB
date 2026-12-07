@@ -197,7 +197,7 @@ test('第27回: 使い回しの anim でも 段階か 色が ちがう（同じ 
   assert.notEqual(fxLook('kiarii').main, fxLook('hoimi').main, 'キアリーは 回復と ちがう 色');
   // 知らない 技・技 なしでも 段階が きまる
   for (const [anim, t] of [['fire1', 1], ['fire3', 3], ['minadein', 4], ['slash_heavy', 2]]) assert.equal(fxTier(undefined, anim), t, anim);
-  assert.equal(fxTier('dt_anything', 'void'), 4, '合体技は いちばん上');
+  assert.equal(fxTier('dt_anything', 'void'), 4, '合体技は 一番上');
   for (const id of Object.keys(SPELL_TIER)) assert.ok(ABILITIES[id], `SPELL_TIER の ${id} が データに ある`);
 });
 
@@ -231,7 +231,7 @@ test('第27回: 呪文の 段階が 上がるほど 大きく・派手に・長�
         assert.ok(b.t >= a.t - 50, `${name}: ${b.id} の 長さ ${b.t} が ${a.id} の ${a.t} より みじかく ない`);
       }
       const first = stats[0], last = stats[stats.length - 1];
-      assert.ok(last.t > first.t, `${name}: いちばん上（${last.id} ${last.t}ms）が いちばん下（${first.id} ${first.t}ms）より 長い`);
+      assert.ok(last.t > first.t, `${name}: 一番上（${last.id} ${last.t}ms）が 一番下（${first.id} ${first.t}ms）より 長い`);
       assert.ok(last.t <= 2050, `${name}: ${last.id} が ${last.t}ms（2びょう まで）`);
     }
   });

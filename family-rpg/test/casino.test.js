@@ -182,7 +182,7 @@ test('ポーカー: 役の はんてい（ジョーカーは なんにでも な
   assert.equal(doubleOutcome(C(0, 7), C(1, 9)), 'win');
   assert.equal(doubleOutcome(C(0, 7), C(1, 7)), 'draw');
   assert.equal(doubleOutcome(C(0, 7), C(1, 3)), 'lose');
-  assert.equal(doubleOutcome(C(0, 14), J), 'win', 'ジョーカーが いちばん 強い');
+  assert.equal(doubleOutcome(C(0, 14), J), 'win', 'ジョーカーが 一番 強い');
 });
 
 test('ポーカー: おまかせで 遊ぶと 少しだけ 店が 勝つ（シード つき）', () => {
@@ -210,7 +210,7 @@ test('ポーカー: 配る → 取り替える → ダブルアップ（勝ち�
   assert.equal(r.ok, true);
   assert.equal(r.hand.length, 5);
   assert.equal(c.coins, 990, '賭けた コインは 先に はらう');
-  assert.equal(act({ action: 'pokerDeal', bet: 10 }).ok, false, '勝負の とちゅうは 配れない');
+  assert.equal(act({ action: 'pokerDeal', bet: 10 }).ok, false, '勝負の 途中は 配れない');
   assert.equal(act({ action: 'pokerDraw', hold: [true] }).ok, false, 'のこす カードは 5枚ぶん');
   // サーバーが 決めた 手を ためす: ツーペア → 取りかえない
   const s = bot.s;
@@ -399,7 +399,7 @@ test('小さなメダル: 光る 場所は 1回だけ。宝箱は 新しい 宝�
   await bot.examine(ch.x, ch.y);
   assert.equal(medalsFound(c), 2);
   assert.ok(c.chests[medalChestId(ch.id)]);
-  assert.ok(!c.keyItems.includes('small_medal'), 'メダルは ふくろに 入らない（数で おぼえる）');
+  assert.ok(!c.keyItems.includes('small_medal'), 'メダルは 袋に 入らない（数で おぼえる）');
   await bot.examine(ch.x, ch.y);
   assert.equal(medalsFound(c), 2, '空っぽ');
   // 第2章: 港の 井戸は 船を 借りる 前は 取れない

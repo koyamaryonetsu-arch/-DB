@@ -28,7 +28,7 @@ const on = (...fs) => Object.fromEntries(fs.map((f) => [f, true]));
 const src = (p) => fs.readFileSync(new URL(`../public/js/${p}`, import.meta.url), 'utf8');
 
 // ───────────── 1. 一らん ─────────────
-test('一らん: たのまれごと ぜんぶに 場所・人・ひとこと・地図の 人が ある', () => {
+test('一らん: たのまれごと 全部に 場所・人・一言・地図の 人が ある', () => {
   const all = subQuestHints();
   assert.equal(new Set(ids(all)).size, all.length, 'id は かぶらない');
   const names = new Set(all.map((q) => q.name));
@@ -60,7 +60,7 @@ test('一らん: たのまれごと ぜんぶに 場所・人・ひとこと・�
   assert.ok(board.every((q) => q.roots?.length && q.job));
 });
 
-test('一らん: ひとことに ネタばれが ない（ボスの 名前・ごほうびの 品の 名前を 書かない）', () => {
+test('一らん: 一言に ネタばれが ない（ボスの 名前・ごほうびの 品の 名前を 書かない）', () => {
   const words = ['古竜オルドラ', '流星の剣', '星竜のうろこ', '時の砂のブローチ', '真っ白な雪玉', '万年氷', '石板の写し', '古代の鉄木', 'コンパス', 'オルゴール', '大王イカ', 'マグマゴーレム', 'ゴールド', '★'];
   for (const q of subQuestHints()) for (const w of words) assert.ok(!`${q.place}${q.who}${q.hint}`.includes(w), `${q.id}: ${w}`);
 });
@@ -169,7 +169,7 @@ test('サーバー: menu → subAsk で 印が のこる（返事の 知らせ�
   bot.send({ t: 'menu', action: 'subAsk', kind: 'seen', ids: ['mike', 'jelly', 'wolf', 'ghost'] });
   assert.ok(!hasNewAsk(c));
   assert.ok(!bot.msgs.slice(before).some((m) => m.t === 'menuRes'), '知らせ（menuRes）は 出さない');
-  assert.ok(bot.msgs.slice(before).some((m) => m.t === 'self' && m.char.subAsk?.seen?.length === 4), '自分の ようすを おくる');
+  assert.ok(bot.msgs.slice(before).some((m) => m.t === 'self' && m.char.subAsk?.seen?.length === 4), '自分の 様子を おくる');
 });
 
 // ───────────── 4. 地図・画面・文字 ─────────────

@@ -363,7 +363,7 @@ test('第86回 A 架け橋: きずなの力（命令できる・HP は へらな
   assert.ok(!kb.youkai);
 });
 
-test('第86回 A 架け橋: 人とようかいのきずな（1だん目 みんなを かばう → 2だん目 ためた力の 風）・下限 0.45倍', () => {
+test('第86回 A 架け橋: 人と妖怪のきずな（1だん目 みんなを かばう → 2だん目 ためた力の 風）・下限 0.45倍', () => {
   const { b } = setup(['yokai_bridge', 'warrior', 'priest'], { enemies: ['rockman', 'rockman'] });
   const [kb, w, p] = b.allies;
   const [foe, foe2] = b.enemies;
@@ -479,7 +479,7 @@ test('第86回 A 竜神の剣士: 火竜は 4ひき（攻め 2・守り 1・生�
 });
 
 // ───────────── オート ─────────────
-test('第86回 A オート: 前触れに 人とようかいのきずな・ボスで 自分の 技・ほかの 職業の オートは かわらない', () => {
+test('第86回 A オート: 前触れに 人と妖怪のきずな・ボスで 自分の 技・ほかの 職業の オートは かわらない', () => {
   const { b } = setup(['yokai_bridge', 'ryujin_kenshi', 'warrior'], { enemies: ['rockman'] });
   const [kb, rs, w] = b.allies;
   const foe = b.enemies[0];

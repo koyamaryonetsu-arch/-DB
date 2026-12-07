@@ -44,7 +44,7 @@ function runUntil(b, pred, ms = 40000) {
   return evs;
 }
 
-test('合体技の よやく: 仲間の ゲージが まだでも えらべて、たまったら いっしょに 出る', () => {
+test('合体技の 予約: 仲間の ゲージが まだでも えらべて、たまったら いっしょに 出る', () => {
   const b = duo();
   const [a, m] = b.allies;
   readyUp(b, a);
@@ -68,14 +68,14 @@ test('合体技の よやく: 仲間の ゲージが まだでも えらべて�
   assert.equal(m.atb, 0);
 });
 
-test('合体技の よやく: 仲間の ゲージが 半分では 出ない（たまるまで まつ）', () => {
+test('合体技の 予約: 仲間の ゲージが 半分では 出ない（たまるまで まつ）', () => {
   const b = duo();
   const [a, m] = b.allies;
   readyUp(b, a);
   b.queue = b.queue.filter((q) => q.id !== m.id);
   m.queued = false;
   m.atb = 60;
-  assert.ok(!b.dualOptionsFor(a, null, false, true).find((o) => o.id === 'dt_honoo_tatsumaki').now, '半分 いじょうでも まだ すぐには 出ない');
+  assert.ok(!b.dualOptionsFor(a, null, false, true).find((o) => o.id === 'dt_honoo_tatsumaki').now, '半分 以上でも まだ すぐには 出ない');
   const r = b.command(a.id, { type: 'dual', id: 'dt_honoo_tatsumaki', partner: m.id, target: b.enemies[0].id }, 's1');
   assert.equal(r.waiting, true);
   const evs = runUntil(b, (e) => e.t === 'act' && e.id === a.id);
@@ -83,7 +83,7 @@ test('合体技の よやく: 仲間の ゲージが 半分では 出ない（�
   assert.ok(m.atb < 50, '仲間の ゲージは 使いきった');
 });
 
-test('合体技の よやく: 仲間が ほかの 行動を まっていても よやく でき、つぎの 番で 出る（2回 動かない）', () => {
+test('合体技の 予約: 仲間が ほかの 行動を まっていても 予約 でき、つぎの 番で 出る（2回 動かない）', () => {
   const b = duo();
   const [a, m] = b.allies;
   readyUp(b, a);
@@ -122,7 +122,7 @@ test('合体技: 自分が うごかす 仲間の 番が 来ていれば すぐ 
   assert.equal(m.queued, true);
 });
 
-test('合体技の よやく: やめる・仲間が たおれたら 自分の 番に もどる', () => {
+test('合体技の 予約: やめる・仲間が たおれたら 自分の 番に もどる', () => {
   let b = duo();
   let [a, m] = b.allies;
   readyUp(b, a);

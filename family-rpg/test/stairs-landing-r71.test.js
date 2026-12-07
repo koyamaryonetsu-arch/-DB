@@ -84,7 +84,7 @@ test('第71回: 洞窟の 入口・フィールドへの 出口は これまで 
   assert.ok(!MAPS[ex.map].warpAt.has(Math.floor(ex.y) * MAPS[ex.map].w + Math.floor(ex.x)), '出口の 上では ない');
 });
 
-test('第71回: 星の塔（第5章）: 階に 入った ときの ことばは 1回だけ（ついた ときに 出る・おりても もう 出ない）', async () => {
+test('第71回: 星の塔（第5章）: 階に 入った ときの 言葉は 1回だけ（ついた ときに 出る・おりても もう 出ない）', async () => {
   const { world, bot, c } = await solo();
   const up = MAPS.star_tower_1f.warps.find((w) => w.to.map === 'star_tower_2f');
   const p = stairsPair('star_tower_1f', up);

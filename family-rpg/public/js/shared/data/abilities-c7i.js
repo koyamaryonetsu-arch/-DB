@@ -9,13 +9,13 @@ export const C7I_ABILITIES = {
   m7n_ib_ball: {
     name: 'こおりのたま', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.2, element: 'ice' }, { type: 'status', status: 'paralyze', chance: 0.12, turns: [1, 1] }] },
-    cast: '{a}は、こおりのたまを、{t}にぽーんと投げた！', anim: 'a7n_iceball',
-    desc: 'こおりのたまで、1人に氷のダメージ。こおりついて動けなくなることがある。',
+    cast: '{a}は、氷のたまを、{t}にぽーんと投げた！', anim: 'a7n_iceball',
+    desc: '氷のたまで、1人に氷のダメージ。凍りついて動けなくなることがある。',
   },
   m7n_ib_barrage: {
-    name: 'こおりのたまの雨', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'magic', base: [78, 94], thr: 99, element: 'ice' }, cast: '{a}は、こおりのたまを、ぽんぽんぽん！と投げまくった！', anim: 'a7n_barrage',
-    desc: 'こおりのたまを投げまくり、敵みんなに氷のダメージ。',
+    name: '氷のたまの雨', kind: 'monster', mp: 5, target: 'enemies',
+    effect: { type: 'magic', base: [78, 94], thr: 99, element: 'ice' }, cast: '{a}は、氷のたまを、ぽんぽんぽん！と投げまくった！', anim: 'a7n_barrage',
+    desc: '氷のたまを投げまくり、敵みんなに氷のダメージ。',
   },
   // ── こおりパックン ──
   m7n_ip_bite: {
@@ -32,7 +32,7 @@ export const C7I_ABILITIES = {
   m7n_tg_spear: {
     name: 'いばらのやり', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.35 }, cast: '{a}は、いばらのまいたやりで、{t}をついた！', anim: 'a7n_spear',
-    desc: 'いばらのやりで、1人に大きなダメージ。',
+    desc: '茨のやりで、1人に大きなダメージ。',
   },
   m7n_tg_march: {
     name: 'わいわいとつげき', kind: 'monster', mp: 4, target: 'enemies',
@@ -51,8 +51,8 @@ export const C7I_ABILITIES = {
     desc: '鏡の光で、1人に氷の大きなダメージ。',
   },
   m7n_im_frost: {
-    name: '鏡のふぶき', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', base: [84, 100], thr: 99, element: 'ice' }, cast: '{a}の中から、ふぶきが吹き出した！', anim: 'a7n_frost',
+    name: '鏡の吹雪', kind: 'monster', mp: 6, target: 'enemies',
+    effect: { type: 'magic', base: [84, 100], thr: 99, element: 'ice' }, cast: '{a}の中から、吹雪が吹き出した！', anim: 'a7n_frost',
     desc: '鏡からふぶきを出し、敵みんなに氷のダメージ。',
   },
   m7n_im_shine: {
@@ -64,30 +64,30 @@ export const C7I_ABILITIES = {
   m7n_bz_storm: {
     name: 'ふぶきのうず', kind: 'monster', mp: 6, target: 'enemies',
     effect: { type: 'magic', base: [88, 104], thr: 99, element: 'ice' }, cast: '{a}のまわりに、ふぶきが、ごうごうとうずまいた！', anim: 'a7n_storm',
-    desc: 'ふぶきをうずまかせ、敵みんなに氷のダメージ。',
+    desc: '吹雪をうずまかせ、敵みんなに氷のダメージ。',
   },
   m7n_bz_freeze: {
     name: 'こおりつくいき', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [120, 140], thr: 99, element: 'ice' }, { type: 'status', status: 'paralyze', chance: 0.3, turns: [1, 2] }] },
     cast: '{a}は、{t}に、こおりつくいきをふきかけた！', anim: 'a7n_freeze',
-    desc: 'こおりつくいきで、1人に氷のダメージ。動けなくなることがある。',
+    desc: '凍りつくいきで、1人に氷のダメージ。動けなくなることがある。',
   },
   m7n_bz_claw: {
     name: 'こおりのツメ', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 0.7, hits: 2, element: 'ice' }, cast: '{a}は、こおりのツメで、{t}をひっかいた！', anim: 'a7n_claw',
-    desc: 'こおりのツメで、1人を2回ひっかく。',
+    desc: '氷のツメで、1人を2回ひっかく。',
   },
 
   // ── いばらの魔女マレフィナ（中ボス。1だんめ）──
   m7m_whip: {
     name: 'いばらのムチ', kind: 'monster', target: 'enemy',
     effect: { type: 'phys', mult: 1.35 }, cast: '{a}は、黒いいばらを、ムチのようにふるった！', anim: 'a7m_whip',
-    desc: 'いばらをふるって、1人に大きなダメージ。',
+    desc: '茨をふるって、1人に大きなダメージ。',
   },
   m7m_green: {
     name: 'みどりのほのお', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [140, 162], thr: 99, element: 'fire' }, cast: '{a}のつえの先に、緑色のほのおがもえ上がった！', anim: 'a7m_green',
-    desc: 'みどりのほのおで、敵みんなに炎のダメージ。',
+    effect: { type: 'magic', base: [140, 162], thr: 99, element: 'fire' }, cast: '{a}のつえの先に、緑色の炎がもえ上がった！', anim: 'a7m_green',
+    desc: 'みどりの炎で、敵みんなに炎のダメージ。',
   },
   m7m_staff: {
     name: 'のろいのつえ', kind: 'monster', target: 'enemy',
@@ -101,19 +101,19 @@ export const C7I_ABILITIES = {
     desc: '高笑いで、敵みんなの攻撃力を下げることがある。',
   },
   m7m_curse: {
-    name: '百年ねむりののろい', kind: 'monster', target: 'enemies',
+    name: '百年ねむりの呪い', kind: 'monster', target: 'enemies',
     effect: { type: 'c7iCurse' }, cast: '{a}「みんな、百年ねむるがいい…！」\n糸車のはりが、あやしく光った！', anim: 'a7m_curse',
-    desc: '身を守っていない敵みんなを、ねむらせる。身を守ると、のろいを跳ね返せる。',
+    desc: '身を守っていない敵みんなを、ねむらせる。身を守ると、呪いを跳ね返せる。',
   },
   m7m_transform: {
     name: '本当の姿', kind: 'monster', target: 'self',
     effect: { type: 'c7iTransform' }, cast: '{a}「よくも…！わたしの本当の姿を、見せてあげよう！」', anim: 'a7m_transform',
-    desc: '黒い竜に姿をかえる。いばらのかべは、もえて消える。',
+    desc: '黒い竜に姿をかえる。茨のかべは、もえて消える。',
   },
   m7m_thorn_creak: {
     name: 'ギシギシ', kind: 'monster', target: 'self',
     effect: { type: 'nothing' }, cast: '{a}が、ギシギシと音を立てた…', anim: 'none',
-    desc: 'いばらがきしむ音。何もしない。',
+    desc: '茨がきしむ音。何もしない。',
   },
 
   // ── 黒い 竜（マレフィナの 2だんめ）──

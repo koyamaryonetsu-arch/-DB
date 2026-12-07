@@ -36,7 +36,7 @@ test('第48回: グループの ファイルが ある・G0 が つないだ（�
   }
 });
 
-test('第48回: 大技は ぜんぶ どこかの グループ（おためし ax_demo_ の ほか）・技は 1つの グループだけ', () => {
+test('第48回: 大技は 全部 どこかの グループ（おためし ax_demo_ の ほか）・技は 1つの グループだけ', () => {
   for (const anim of Object.keys(AX_TIME)) assert.ok(AX_GROUP_IDS.includes(axGroupOf(anim)), `${anim} の グループ`);
   // 第49回: もとからの 技（o1〜o6）の ox_〜 も
   for (const anim of [...axList('ax_'), ...axList('ox_')]) {

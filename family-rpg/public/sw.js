@@ -368,9 +368,9 @@ function downPage(kind = 'pc') {
 <div class="win">
   <div class="logo">きずなの紋章</div>
   ${what}
-  <p>PCが使えない時は、ひとりで遊ぶサイトで遊べます（あとで家族サーバーに合わせられます）。</p>
+  <p>PCが使えない時は、一人で遊ぶサイトで遊べます（あとで家族サーバーに合わせられます）。</p>
   <div class="row">
-    <a class="btn primary" href="${site}">📱 ひとりで遊ぶサイトへ</a>
+    <a class="btn primary" href="${site}">📱 一人で遊ぶサイトへ</a>
     <button class="btn" onclick="location.reload()">もう一度つなぐ</button>
   </div>
   <div class="small" id="note">家族サーバーが動いたら、自動でつながります</div>

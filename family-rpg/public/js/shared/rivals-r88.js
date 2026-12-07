@@ -109,7 +109,7 @@ export function rivalRec(c, now = Date.now()) {
     if (!doorOpen(c, d.work)) continue;
     // G16班: 曜日の ライバル（ジムリーダー）は その 日の 人・前の 人に 勝って いる 人だけ
     const nx = rivalsOf(d.work).find((r) => !rivalWon(c, r.id) && (r.day === undefined || (rivalToday(r, now) && rivalOpen(c, r.id))));
-    if (nx && !rivalNeedLack(c, nx)) return { text: `まぼろしの回廊で、${doorName(d.work)}の${nx.name}にちょうせんできます`, where: 'ルミナの町の星の神殿' };
+    if (nx && !rivalNeedLack(c, nx)) return { text: `まぼろしの回廊で、${doorName(d.work)}の${nx.name}に挑戦できます`, where: 'ルミナの町の星の神殿' };
   }
   // G6班: 勝った 人の ごほうびに、あとから 品が 足された（太極図の巻物）。もう一度 勝つと もらえる
   for (const d of RIVAL_DOORS) {

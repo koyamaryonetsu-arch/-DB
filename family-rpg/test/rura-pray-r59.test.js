@@ -22,7 +22,7 @@ async function one(seed) {
 // いのりの場所に できる ダンジョン（泉の ある 階）を 1つ さがす
 const DUNGEON = Object.values(MAPS).find((m) => m.kind === 'dungeon' && !m.past && m.id === 'tokei_3f') || Object.values(MAPS).find((m) => m.kind === 'dungeon' && !m.past && !/^(tm_|sd_)/.test(m.id));
 
-test('第59回: いのった ことが あれば 行き先の いちばん 上に「最後にいのった場所」', async () => {
+test('第59回: いのった ことが あれば 行き先の 一番 上に「最後にいのった場所」', async () => {
   const { c } = await one(59);
   c.visited = { village: true };
   delete c.spawn;

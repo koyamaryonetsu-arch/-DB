@@ -56,7 +56,7 @@ export function forgePotGift(world, s, place) {
     world.markDirty();
     return {
       gift: 'おっと、そうだ。これを持っていけ。\nむかし使っていた「錬金がま」だ。\n装備や道具を入れて歩くと、新しい物ができる。',
-      giftNote: `${c.name}は、錬金がまを手に入れた！\n（メニューの「道具」のいちばん上から使える）`,
+      giftNote: `${c.name}は、錬金がまを手に入れた！\n（メニューの「道具」の一番上から使える）`,
     };
   }
   // 第36回: 生まれ変わりの 武器の レシピを 先に
@@ -118,7 +118,7 @@ export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {
       const roll = rollFx(world.rng, id);
       const now = fxListOf(who, id);
       const r = mergeFx(now, roll, fxSlots(who, id));
-      const head = `錬金がまが、ふしぎな光につつまれた…！\n${who.name}の${ITEMS[base].name}に、`;
+      const head = `錬金がまが、不思議な光につつまれた…！\n${who.name}の${ITEMS[base].name}に、`;
       if (r.kind === 'full') {
         // いっぱい: 入れかえるか 前の ままか えらぶ（enchantPick）
         rec(c).fxPending = { who: msg.who || 'self', slot, base, roll };
@@ -164,14 +164,14 @@ export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {
       // ふくろに あるか（同じ 物を 2つ 入れる ときは 2つ いる）
       const need = new Map();
       for (const id of ids) need.set(id, (need.get(id) || 0) + 1);
-      for (const [id, n] of need) if (!ITEMS[id] || ITEMS[id].type === 'key' || itemCount(c, id) < n) return reply(false, 'ふくろに入っていない物がある。');
+      for (const [id, n] of need) if (!ITEMS[id] || ITEMS[id].type === 'key' || itemCount(c, id) < n) return reply(false, '袋に入っていない物がある。');
       const m = matchPot(ids, c);
       if (!m.ok) {
-        if (m.why === 'shop') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は店の品（★1）なので、\n2つ合わせても、きたえられる回数はふえない。\n（入れた物は、ふくろにもどした）`);
-        if (m.why === 'capMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もうこれ以上きたえられる回数をふやせない。\n（ふやせるのは${CAP_UP_MAX}回まで。\n上限まできたえた物を2つ入れると、限界とっぱできる）`);
-        if (m.why === 'lbMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もう★${LB_MAX}まで限界とっぱしている。\n（入れた物は、ふくろにもどした）`);
-        if (m.why === 'rebirth') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、生まれ変わる武器なので、\n限界とっぱはできない。\n（入れた物は、ふくろにもどした）`);
-        return reply(false, `${insText(ids)}…\nこの組み合わせは、うまくいきそうにない。\n（入れた物は、ふくろにもどした）`);
+        if (m.why === 'shop') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は店の品（★1）なので、\n2つ合わせても、きたえられる回数はふえない。\n（入れた物は、袋にもどした）`);
+        if (m.why === 'capMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もうこれ以上きたえられる回数をふやせない。\n（ふやせるのは${CAP_UP_MAX}回まで。\n上限まできたえた物を2つ入れると、限界突破できる）`);
+        if (m.why === 'lbMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もう★${LB_MAX}まで限界突破している。\n（入れた物は、袋にもどした）`);
+        if (m.why === 'rebirth') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、生まれ変わる武器なので、\n限界突破はできない。\n（入れた物は、袋にもどした）`);
+        return reply(false, `${insText(ids)}…\nこの組み合わせは、うまくいきそうにない。\n（入れた物は、袋にもどした）`);
       }
       for (const [id, n] of need) removeItem(c, id, n);
       const known = m.recipe === MERGE_RECIPE || knowsRecipe(c, m.recipe);
@@ -182,7 +182,7 @@ export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {
       const rate = helper ? POT_FAST_RATE : 1;
       const steps = Math.ceil(m.steps / rate);
       let text;
-      if (m.lb) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、\n${ITEMS[m.merge].name}が限界とっぱする。（★${m.lb}）`;
+      if (m.lb) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、\n${ITEMS[m.merge].name}が限界突破する。（★${m.lb}）`;
       else if (m.merge) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、\n${ITEMS[m.merge].name}のきたえられる回数がふえる。`;
       else if (known) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、${name}ができる。`;
       else text = `${insText(ids)}を、錬金がまに入れた！\n…うまくいきそうだ！\nあと${steps}歩ほど歩くと、何かができる。`;
@@ -219,15 +219,15 @@ export function finishPot(world, s) {
   addItem(c, p.out, 1);
   let text;
   if (p.lb) {
-    text = `錬金がまが、まばゆく光った…！\n${it.name}が完成した！\n限界とっぱ！${p.lb === 1 ? '\n錬金の効果を2つつけられるようになった。' : ''}\n（ふくろに入れた）`;
+    text = `錬金がまが、まばゆく光った…！\n${it.name}が完成した！\n限界突破！${p.lb === 1 ? '\n錬金の効果を2つつけられるようになった。' : ''}\n（袋に入れた）`;
   } else if (p.merge) {
     const a = rec(c);
     a.cap = a.cap && typeof a.cap === 'object' ? a.cap : {};
     a.cap[p.merge] = Math.min(CAP_UP_MAX, capUp(c, p.merge) + 1);
-    text = `錬金がまで\n${it.name}が完成した！\n${ITEMS[p.merge].name}は、きたえられる回数が1ふえた！\n（ふくろに入れた）`;
+    text = `錬金がまで\n${it.name}が完成した！\n${ITEMS[p.merge].name}は、きたえられる回数が1ふえた！\n（袋に入れた）`;
   } else {
     const fresh = learnRecipe(c, p.recipe);
-    text = `錬金がまで\n${it.name}が完成した！\n（ふくろに入れた）${fresh ? '\n新しいレシピを覚えた！' : ''}`;
+    text = `錬金がまで\n${it.name}が完成した！\n（袋に入れた）${fresh ? '\n新しいレシピを覚えた！' : ''}`;
   }
   world.send(s, { t: 'toast', text, sfx: 'sparkle', afterBattle: true });
   world.sendSelf(s);

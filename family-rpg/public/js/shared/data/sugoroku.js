@@ -49,7 +49,7 @@ export const SQ = {
   Q: { t: 'hunt', name: '宝探し' },
   N: { t: 'merchant', name: 'すごろく商人' },
   Y: { t: 'gift', name: '魔物のおみやげ' },
-  A: { t: 'cheer', name: '家族のおうえん' },
+  A: { t: 'cheer', name: '家族の応援' },
   J: { t: 'hole', name: '落とし穴' },
   E: { t: 'ladder', name: 'はしご' },
 };
@@ -164,7 +164,7 @@ export const BOARDS_SRC = [
   },
   {
     id: 'b2', tier: 2, name: '空のすごろく', theme: 'sky', tickets: 2, rolls: 12, lv: 34,
-    desc: '雲の上のすごろく。ワープの雲・スイッチで変わる道・とくべつなさいころ・すごろく商人。',
+    desc: '雲の上のすごろく。ワープの雲・スイッチで変わる道・特別なさいころ・すごろく商人。',
     lanes: [
       { id: 'a', at: [0, 0], dirs: 'RRRRRRRDDLLLLLLLDDRRRRRRRDDLLLLLLLDDRRRRRRR', sq: 'OGI?SDUCXWYHI?QTXFGC?ADXNGIH+XCW?TBDSXIGWC?Z' },
       // 雲の より道（1マス 遠い かわりに 宝箱）
@@ -242,7 +242,7 @@ export const BOARDS_SRC = [
   },
   {
     id: 'b4', tier: 4, name: '伝説のすごろく', theme: 'legend', tickets: 3, rolls: 19, lv: 46,
-    desc: 'いちばん大きな伝説のすごろく。2ひきのボス・星のかけら・竜の背・時の砂・金のさいころ。ゴールの景品は★5。',
+    desc: '一番大きな伝説のすごろく。2ひきのボス・星のかけら・竜の背・時の砂・金のさいころ。ゴールの景品は★5。',
     lanes: [
       { id: 'a', at: [0, 0], dirs: 'RRRRRRRRRDDLLLLLLLLLDDRRRRRRRRRDDLLLLLLLLLDDRRRRRRRRRDDLLLLLLLLLDDRRRR', sq: 'OGI?DC+*XLUHM?PYXICTGW?XQCINS*XLHKAC?IXJMWTD*XGRC?LGIXHGC?X+PMXCYHK?*CZ' },
       // 魔物の 近道（星のかけらを 1つ 通らない）
@@ -413,7 +413,7 @@ export function squareText(board, s) {
     case 'hunt': return '宝探しのマス。3つの宝箱から1つ選ぶ。からっぽの箱もあるかも…？';
     case 'merchant': return 'すごろく商人のマス。めずらしい品が、なんと半額！';
     case 'gift': return '魔物のおみやげのマス。仲よしの魔物が、何かくれる。';
-    case 'cheer': return '家族のおうえんのマス。家族の声がとどいて、いいことがある！';
+    case 'cheer': return '家族の応援のマス。家族の声がとどいて、いいことがある！';
     case 'hole': return '落とし穴のマス。止まると、地下の道へ落ちる。地下には宝がいっぱい！';
     case 'ladder': return 'はしごのマス。ここで止まり、地上へのぼる。';
     default: return '';

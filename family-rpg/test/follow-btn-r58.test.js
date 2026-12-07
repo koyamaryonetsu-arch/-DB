@@ -8,7 +8,7 @@ test('第58回: 自動追跡ボタンは 家族と パーティーで リーダ�
   const party = (leader) => ({ leader, members: [{ sid: 'a' }, { sid: 'b' }] });
   assert.equal(followShown({ state: 'field', sid: 'b', party: party('a') }), true, 'リーダーで ない');
   assert.equal(followShown({ state: 'field', sid: 'a', party: party('a') }), false, 'リーダーは 出ない');
-  assert.equal(followShown({ state: 'field', sid: 'a', party: null }), false, 'ひとりは 出ない');
+  assert.equal(followShown({ state: 'field', sid: 'a', party: null }), false, '一人は 出ない');
   assert.equal(followShown({ state: 'field', sid: 'a', party: { leader: 'a', members: [{ sid: 'a' }] } }), false, '1人の パーティーは 出ない');
   assert.equal(followShown({ state: 'battle', sid: 'b', party: party('a') }), false, '戦いの 中は 出ない');
   assert.equal(followLabel(true), '自動追跡：オン');

@@ -16,7 +16,7 @@
 export const JOBS_R84A = {
   furyo: {
     id: 'furyo', name: 'ふりょう', kana: 'ふりょう', short: 'ふりょう', tier: 0, family: 'phys', color: '#3a8a4a',
-    desc: 'みどりの学生服をきた、けんかっ早い中学生。口はわるいけど、こまっている仲間は、ぜったいに見捨てない。こぶしやバットで戦う。きわめると霊界探偵になれる。',
+    desc: 'みどりの学生服をきた、けんかっ早い中学生。口はわるいけど、こまっている仲間は、絶対に見捨てない。こぶしやバットで戦う。きわめると霊界探偵になれる。',
     mods: { hp: 1.2, mp: 0.7, str: 1.3, def: 1.05, agi: 1.15, mag: 0.4, heal: 0.7 },
     weapons: ['claw', 'bat', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 0.5, hp: 1 },
@@ -24,7 +24,7 @@ export const JOBS_R84A = {
   },
   reikai_tantei: {
     id: 'reikai_tantei', name: '霊界探偵', kana: 'れいかいたんてい', short: '霊界探', tier: 1, req: ['furyo'], family: 'phys', color: '#3a6ad8',
-    desc: '霊界からたのまれて、ふしぎな事件を追う探偵。指先から青い光の玉「霊丸」をうつ。霊丸は、1回の戦いで2発までしかうてないが、とても強い。ふりょうをきわめるとなれる。',
+    desc: '霊界からたのまれて、不思議な事件を追う探偵。指先から青い光の玉「霊丸」をうつ。霊丸は、1回の戦いで2発までしかうてないが、とても強い。ふりょうをきわめるとなれる。',
     mods: { hp: 1.25, mp: 0.95, str: 1.45, def: 1.1, agi: 1.3, mag: 0.4, heal: 0.55 },
     weapons: ['claw', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 1, agi: 0.5 },
@@ -32,7 +32,7 @@ export const JOBS_R84A = {
   },
   yusuke: {
     id: 'yusuke', name: '浦飯幽助', kana: 'うらめしゆうすけ', short: '幽助', tier: 2, req: ['reikai_tantei'], family: 'phys', color: '#2a9ad8',
-    desc: '白い道着で、れい光はどうけんを修行した、一発の重いけんか屋。霊丸は1回の戦いで4発。たおれても、1回だけ「まだ、終わってねえ！」と立ち上がる。霊界探偵をきわめるとなれる。',
+    desc: '白い道着で、れい光波動けんを修行した、一発の重いけんか屋。霊丸は1回の戦いで4発。たおれても、1回だけ「まだ、終わってねえ！」と立ち上がる。霊界探偵をきわめるとなれる。',
     mods: { hp: 1.5, mp: 0.9, str: 1.7, def: 1.2, agi: 1.5, mag: 0.6, heal: 0.95 },
     weapons: ['claw', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 1, agi: 1 },

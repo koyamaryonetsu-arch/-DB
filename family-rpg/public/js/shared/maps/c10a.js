@@ -81,7 +81,7 @@ function buildR1() {
   const m = redMap(C10A_MAP.r1, '炎の山　古い道　1階', R1_ROWS, P, C10A_CHEST_IDS.red.slice(0, 2), C10A_TABLE.r1);
   warp(m, P.up, CRATER_STAIRS10A.map, below(CRATER_STAIRS10A), 'down');
   warp(m, P.down, C10A_MAP.r2, below(C10A_POS.c10r_2.up), 'down');
-  m.areaName = (x, y) => (y >= 18 && y <= 20 ? '炎の山　古い道　ようがんの川' : '炎の山　古い道　1階');
+  m.areaName = (x, y) => (y >= 18 && y <= 20 ? '炎の山　古い道　溶岩の川' : '炎の山　古い道　1階');
   return m;
 }
 function buildR2() {

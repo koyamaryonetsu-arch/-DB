@@ -22,5 +22,5 @@ export function cursedOn(mapId, players) {
 export function notePyramidMove(world, s, toMap) {
   if (!s?.char?.pyrCurse || isPyramidMap(toMap)) return;
   delete s.char.pyrCurse;
-  world.send?.(s, { t: 'toast', text: '外の光をあびると、黒いもやが消えていった…。\n（のろいがとけた！）' });
+  world.send?.(s, { t: 'toast', text: '外の光をあびると、黒いもやが消えていった…。\n（呪いがとけた！）' });
 }

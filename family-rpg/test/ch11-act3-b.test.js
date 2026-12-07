@@ -111,13 +111,13 @@ test('名前の 約束（19-5）: フラグ・マップ・決まった 戦い・
     assert.equal(FIXED_ENCOUNTERS[id].bgm, id, '曲は F班の id');
   }
   assert.deepEqual(groupOf(C11C_BATTLE.mecha), [C11C_ARM, C11C_HEAD, C11C_LEG], '3つの 体');
-  assert.deepEqual(groupOf(C11C_BATTLE.ace), [C11C_GUARD, C11C_ACE, C11C_GUARD], '隊長と へいたい 2体');
+  assert.deepEqual(groupOf(C11C_BATTLE.ace), [C11C_GUARD, C11C_ACE, C11C_GUARD], '隊長と 兵隊 2体');
   assert.deepEqual(C11C_ZONES, ['t11c_hall1', 't11c_hall2', 't11c_hall3']);
   for (const z of C11C_ZONES) { assert.equal(ENCOUNTER_TABLES[z], ENCOUNTERS_C11C[z]); assert.equal(ZONE_BG[z], ZONE_BG_C11C[z]); }
 });
 
 // ───────────── 回ろうの 魔物 ─────────────
-test('回廊の 魔物 7しゅ: Lv122〜124・仲間に なる・今の 素材・ランク・落とす 品・トランプの へいたい（月・星・ほうき星・太陽）・新しい 絵は 4しゅまで ＋ 色違い', () => {
+test('回廊の 魔物 7しゅ: Lv122〜124・仲間に なる・今の 素材・ランク・落とす 品・トランプの 兵隊（月・星・ほうき星・太陽）・新しい 絵は 4しゅまで ＋ 色違い', () => {
   assert.equal(C11C_MINIONS.length, 7);
   const kinds = (z) => new Set(ENCOUNTERS_C11C[z].flatMap((r) => r.group.map((g) => g[0])));
   for (const sp of C11C_HALL1_MON) assert.ok(kinds('t11c_hall1').has(sp), sp);
@@ -234,7 +234,7 @@ test('バラバラン3号: うでは ロケットパンチの 前触れ（ねら
 }));
 
 // ───────────── アルゴルにたのむ と 近衛の隊長エース ─────────────
-test('近衛の隊長エース: カードを ならべる（うら向き・へいたいが いると 1まい 多い）→ じゅんに めくって 使う・ほうき星の ねらいは ならべた 時に 決まる', () => withOld(OLD11C, () => {
+test('近衛の隊長エース: カードを ならべる（うら向き・兵隊が いると 1まい 多い）→ じゅんに めくって 使う・ほうき星の ねらいは ならべた 時に 決まる', () => withOld(OLD11C, () => {
   assert.equal(ACE_NAME, '近衛の隊長エース');
   assert.equal(MONSTERS[C11C_ACE].lv, 124);
   assert.equal(GUARD_NAME, 'トランプのへいたい');
@@ -273,7 +273,7 @@ test('近衛の隊長エース: カードを ならべる（うら向き・へ�
   assert.equal(b.c11c.cards.length, 3);
 }));
 
-test('はじめの 1回めの ならびだけ おもて（アルゴルが のぞく。しくみを はじめて 見る 所）→ 2回めからは うら向き・ひとりの 時は いつも おもて（文が ぶつからない）', () => {
+test('はじめの 1回めの ならびだけ おもて（アルゴルが のぞく。しくみを はじめて 見る 所）→ 2回めからは うら向き・一人の 時は いつも おもて（文が ぶつからない）', () => {
   const b = battle();
   big(b);
   for (const g of guardsOf(b)) quiet(g);
@@ -305,7 +305,7 @@ test('はじめの 1回めの ならびだけ おもて（アルゴルが のぞ
   const s1 = lay(solo);
   assert.ok(s1.c11cLay.up && allText(s1).includes('のぞいてきた') && !allText(s1).includes('さいしょ'), allText(s1));
   while (cardsLeft(solo).length) foe(solo, aceOf(solo));
-  assert.ok(foe(solo, aceOf(solo)).c11cLay.up, 'ひとりは 2回めも おもて');
+  assert.ok(foe(solo, aceOf(solo)).c11cLay.up, '一人は 2回めも おもて');
 });
 
 test('てらす で 全部 おもて・アルゴルにたのむ で えらんだ 1まいを 食べて もらう（その 技は 出ない）・ならびに つき 1まい・ほうき星は 防御で へる・月は 身を 守ると ねむらない・太陽は 回復', () => withOld(OLD11C, () => {
@@ -318,7 +318,7 @@ test('てらす で 全部 おもて・アルゴルにたのむ で えらんだ
   b.c9sp.teru.charge = b.c9sp.teru.max;
   const ev = act(b, b.allies[0], { type: 'ability', id: TERU });
   assert.ok(b.c11c.cards.every((k) => k.up), 'ぜんぶ おもて');
-  assert.ok(allText(ev).includes('ぜんぶ見えた'), allText(ev));
+  assert.ok(allText(ev).includes('全部見えた'), allText(ev));
   assert.ok(c11cPub(ace).cards11c.every((k) => k.s), '画面にも マーク');
   // ほうき星を えらんで たのむ
   const comet = b.c11c.cards.find((k) => k.suit === 'comet');
@@ -366,7 +366,7 @@ test('てらす で 全部 おもて・アルゴルにたのむ で えらんだ
   assert.ok(ace.hp > hp0);
 }));
 
-test('へいたい: 全体の 技は 受けにくい・たおしても 隊長が back 回 動くと もどる（1回 前に 前触れ）・ひとりの 時は へいたい 1体・カード 2まい／勝つと 隊長は たおれず カードに もどって ちらばる', () => withOld(OLD11C, () => {
+test('兵隊: 全体の 技は 受けにくい・たおしても 隊長が back 回 動くと もどる（1回 前に 前触れ）・一人の 時は 兵隊 1体・カード 2まい／勝つと 隊長は たおれず カードに もどって ちらばる', () => withOld(OLD11C, () => {
   const b = battle();
   big(b);
   for (const g of guardsOf(b)) quiet(g);
@@ -387,7 +387,7 @@ test('へいたい: 全体の 技は 受けにくい・たおしても 隊長が
   for (const g of guardsUp(solo)) { g.alive = false; g.hp = 0; g.c11g.dead = true; g.c11g.left = 99; }
   lay(solo);
   assert.equal(solo.c11c.cards.length, 2);
-  assert.ok(solo.c11c.cards.every((k) => k.up), 'ひとりの 時は おもて');
+  assert.ok(solo.c11c.cards.every((k) => k.up), '一人の 時は おもて');
   // 勝つ: HP 1 で 止まる → ちらばる
   ace.hp = 3;
   const ev2 = act(b, b.allies[0], { type: 'attack', target: ace.id });
@@ -426,7 +426,7 @@ test('自動の 仲間: 人が えらんで いる 時だけ、まだ だれも 
 });
 
 // ───────────── 人数合わせ・1回で たおされすぎない ─────────────
-test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・ひとり（solo）。ゲストは 数えない・ふつうの 攻撃 1回は いちばん HPの 少ない 人の 最大HP を こえない', () => {
+test('人数で 合わせる: 家族の キャラの 数（few）・仲間なしの 2人・3人（bare）・一人（solo）。ゲストは 数えない・ふつうの 攻撃 1回は 一番 HPの 少ない 人の 最大HP を こえない', () => {
   for (const [id, sp] of [[C11C_BATTLE.ace, C11C_ACE], [C11C_BATTLE.mecha, C11C_HEAD]]) {
     const conf = MONSTERS[sp].c11c;
     const four = battle({ id });
@@ -466,7 +466,7 @@ test('人数で 合わせる: 家族の キャラの 数（few）・仲間なし
 
 // ───────────── 強さ ─────────────
 // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3）。しくみを 使わない 人（plain）も 勝てる ことを 見る
-test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同じ）・しくみを 使わない 人も 勝てる・人2人だけ・ひとりも 勝てる・かんたんな 人も たのむ（少しの 回数）', { timeout: 2400000 }, () => {
+test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同じ）・しくみを 使わない 人も 勝てる・人2人だけ・一人も 勝てる・簡単な 人も たのむ（少しの 回数）', { timeout: 2400000 }, () => {
   assert.deepEqual(CH11C_LV, { mecha: 123, ace: 124 });
   assert.deepEqual(ORDER_FLAGS.c11c.ace, [...CH10_NOTES, C11B.act1, C11C.act2]);
   for (const key of ['mecha', 'ace']) {
@@ -534,7 +534,7 @@ test('本物の 流れ（tools/real-boss.mjs）: メカ・隊長も 回る・画
 });
 
 // ───────────── スピカの ごほうび ─────────────
-test('スピカの ごほうび: この 幕の クリア（c11_act3）で 技「ふたりの光」… 戦いで 1回だけ、HPが 半分より 少ない 仲間が 2人 いじょうの 時に みんなを 回復（前の ごほうびと 合わせて きく）・ゲストの 上限 124', () => {
+test('スピカの ごほうび: この 幕の クリア（c11_act3）で 技「二人の光」… 戦いで 1回だけ、HPが 半分より 少ない 仲間が 2人 以上の 時に みんなを 回復（前の ごほうびと 合わせて きく）・ゲストの 上限 124', () => {
   const ALL9 = { ...ALL8, [C11C.act3]: true };
   const plain = battle({ enemies: ['c11c_tmoon', 'c11c_tstar'], flags: ALL8 });
   const twin = battle({ enemies: ['c11c_tmoon', 'c11c_tstar'], flags: ALL9 });
@@ -547,8 +547,8 @@ test('スピカの ごほうび: この 幕の クリア（c11_act3）で 技「
   a1.hp = Math.round(a1.maxHp * 0.2);
   let got = null;
   for (let i = 0; i < 4 && !got; i++) for (const a of twin.aliveAllies()) { const ev = act(twin, a, { type: 'defend' }); if (ev?.c11cTwin) { got = ev; break; } }
-  assert.ok(got, 'ふたりの光');
-  assert.ok(allText(got).includes('ふたりの光'));
+  assert.ok(got, '二人の光');
+  assert.ok(allText(got).includes('二人の光'));
   assert.ok(a0.hp >= Math.round(a0.maxHp * (0.2 + TWIN_HP)) - 200, `${a0.hp}`);
   // 1回だけ
   a0.hp = 1; a1.hp = 1;
@@ -614,7 +614,7 @@ test('負けた 時の ヒント: 隊長は 3だん・メカは 2だん（第110
 });
 
 // ───────────── もとの お話の 言葉と マーク ─────────────
-test('もとの お話（トランプの へいたいの 本）の 言葉と マークを 使わない（「アリス」「ハートの女王」「首をはねよ」・ハート／スペード／ダイヤ／クラブ）・女王・ネタバレの 名前を 書かない', () => {
+test('もとの お話（トランプの 兵隊の 本）の 言葉と マークを 使わない（「アリス」「ハートの女王」「首をはねよ」・ハート／スペード／ダイヤ／クラブ）・女王・ネタバレの 名前を 書かない', () => {
   const BAD = ['アリス', 'ありす', 'ハートの女王', '首をはねよ', '首を はねよ', 'はねよ', 'ハート', 'スペード', 'ダイヤ', 'クラブ', '♥', '♠', '♦', '♣', '♡', '♤', '♢', '♧'];
   const files = ['public/js/shared/data/monsters-c11c.js', 'public/js/shared/data/abilities-c11c.js', 'public/js/shared/data/items-c11c.js', 'public/js/shared/data/boss-hints-c11c.js',
     'public/js/shared/data/companions-c11c.js', 'public/js/shared/data/encounters-c11c.js', 'public/js/shared/battle-c11c.js', 'public/js/client/battle-c11c.js',
@@ -633,7 +633,7 @@ test('もとの お話（トランプの へいたいの 本）の 言葉と マ
 });
 
 // ───────────── 絵・背景・えんしゅつ ─────────────
-test('絵: トランプの へいたい（マークちがい）・てんびんどり・ボス（メカの 体 3つ・隊長〈コマ 2・3 … ちらばる〉・へいたい）は 2倍の こまかさ・背景 3つ・えんしゅつ', () => {
+test('絵: トランプの 兵隊（マークちがい）・天秤どり・ボス（メカの 体 3つ・隊長〈コマ 2・3 … ちらばる〉・兵隊）は 2倍の こまかさ・背景 3つ・えんしゅつ', () => {
   for (const sp of C11C_NEW_ART) {
     const d = MONSTER_ART[sp];
     assert.ok(d && !d.tint && d.size.every((v) => v >= 20 && v <= 72), sp);
@@ -701,7 +701,7 @@ test('がめん: 上の まど（カード: うら向き・おもて・次・食
   const banners = [];
   const sc2 = { banner: (t) => banners.push(t), _c11cBn: true, enemies: () => [ace], game: { audio: { sfx() {} } } };
   for (const e of [{ c11cEat: { ok: true, suit: 'comet', no: 2 } }, { c11cEat: { ok: false, why: 'full' } }, { c11cFlip: { suit: 'moon' } }, { c11cLay: { n: 4, up: false } }, { c11cBack: {} }, { c11cOut: { left: 0 } }, { c11cMechaDown: {} }, { c11cBreak: { role: 'head' } }, { c11cFix: {} }, { c11cFixUp: {} }, { c11cRocketUp: { aim: 'a1' } }, { c11cRocket: { guard: true } }, { c11cTwin: {} }, { c11cDown: {} }]) c11cPresent(sc2, e);
-  for (const w of ['ほうき星のカードを食べた', 'おなかいっぱい', '月のカード', 'ならんだ', 'もどってきた', 'へいたいを、ぜんぶたおした', 'ばらばら', 'あたまをこわした', 'なおってしまった', 'なおそうと', 'ぐるぐる', 'こらえた', 'ふたりの光', 'ちらばった']) assert.ok(banners.some((t) => t.includes(w)), w);
+  for (const w of ['ほうき星のカードを食べた', 'おなかいっぱい', '月のカード', 'ならんだ', 'もどってきた', 'へいたいを、ぜんぶたおした', 'ばらばら', 'あたまをこわした', 'なおってしまった', 'なおそうと', 'ぐるぐる', 'こらえた', '二人の光', 'ちらばった']) assert.ok(banners.some((t) => t.includes(w)), w);
   // ねらわれの しるし
   const kids = [];
   const parent = { querySelector: () => kids[0] || null };
@@ -721,7 +721,7 @@ test('がめん: 上の まど（カード: うら向き・おもて・次・食
   assert.ok(ci.items[0].html.includes('アルゴルにたのむ') && ci.items[0].html.includes('食べられる') && ci.items[0].value === C11C_CMD_B, JSON.stringify(ci.items));
   assert.ok(ci.info.includes('ほうき星'));
   const c9 = c9bCmdItems({ enemies: () => [ace], allies: () => allies, c9spica: null }, allies[0]);
-  assert.equal(c9.items[0].value, 'c11ceat', 'いちばん 上');
+  assert.equal(c9.items[0].value, 'c11ceat', '一番 上');
   const sent = [];
   let menu = null;
   const sc = { enemies: () => [ace], allies: () => allies, send: (m) => sent.push(m), showMenu: (list, pick, cancel, title, detail, start, keep, tapConfirm) => { menu = { list, pick, cancel, title, tapConfirm }; }, openCommand() {} };

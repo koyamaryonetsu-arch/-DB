@@ -186,7 +186,7 @@ test('通し（本当の 戦い）: 第2部 クリア → 星祭り → 森 → 
   assert.deepEqual(fought, ['c9a_trio', 'c9a_trio', 'c9a_trial']);
 }));
 
-test('家族 2人: 同じ 光・ためしの とちゅうから 入れる（そばに 行く・「戦いに入る」ボタン）・いっしょに 勝つ', { timeout: 600000 }, async () => {
+test('家族 2人: 同じ 光・ためしの 途中から 入れる（そばに 行く・「戦いに入る」ボタン）・いっしょに 勝つ', { timeout: 600000 }, async () => {
   const world = fixedWorld(9010);
   const A = await addPlayer(world, 'ソラ', 'c9_b3');
   const B = await addPlayer(world, 'ミク', 'c9_b3');
@@ -227,7 +227,7 @@ test('家族 2人: 同じ 光・ためしの とちゅうから 入れる（そ�
   };
   await stepOn(A.bot, B4_TRIAL.x + 1, B4_TRIAL.y + 1, { fought, real: KNOW, bots: [B.bot], onTick });
   await walkTo(A.bot, B4_TRIAL.x + 1, B4_TRIAL.y, { fought, real: KNOW, bots: [B.bot], onTick });
-  assert.ok(joined, 'ミクが とちゅうから 入った');
+  assert.ok(joined, 'ミクが 途中から 入った');
   assert.deepEqual(fought, ['c9a_trial']);
   assert.equal(A.bot.battles.at(-1)?.outcome, 'win');
   assert.equal(B.bot.battles.at(-1)?.outcome, 'win', 'ミクも いっしょに 勝った');
@@ -235,7 +235,7 @@ test('家族 2人: 同じ 光・ためしの とちゅうから 入れる（そ�
   assert.equal(B.bot.s.map, 'c9a_b1', 'ボタンで 入った 人は 戦いの あと もとの 所へ');
 });
 
-test('回線が 切れた 時の つづき: 地下2階の とちゅうで 切れて つなぎなおす → 同じ 場所・同じ フラグ・同じ 光・星の子も うしろに', { timeout: 300000 }, async () => {
+test('回線が 切れた 時の つづき: 地下2階の 途中で 切れて つなぎなおす → 同じ 場所・同じ フラグ・同じ 光・星の子も うしろに', { timeout: 300000 }, async () => {
   // 切れても しばらく 待つ 世界（offline で ない。合言葉は なんでも よい）
   const world = fixedWorld(9020, { offline: false, checkPassword: () => true });
   const A = await addPlayer(world, 'ソラ', 'c9_b1', [c9aSeen(1)]);

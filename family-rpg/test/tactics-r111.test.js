@@ -138,7 +138,7 @@ test('ボスと ふつうの 敵で 同じ 作戦の ふるまいは 同じ き�
   }
 });
 
-test('作戦の 中み: 説明と 合う（ガンガンは 補助 なし・MP を 気に しない／バッチリ・いのちだいじに・MPせつやく は 少なめ／いろいろやろうぜ は 多く）', () => {
+test('作戦の 中み: 説明と 合う（ガンガンは 補助 なし・MP を 気に しない／バッチリ・命大事に・MPせつやく は 少なめ／いろいろやろうぜ は 多く）', () => {
   assert.equal(TACTICS.aggressive.support, 'none');
   assert.ok(!TACTICS.aggressive.buffs && !TACTICS.aggressive.hardMp && TACTICS.aggressive.mpWeight === 0);
   for (const k of ['balanced', 'heal', 'savemp', 'manual']) assert.equal(TACTICS[k].support, 'few', k);

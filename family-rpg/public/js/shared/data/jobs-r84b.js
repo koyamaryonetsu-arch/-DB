@@ -23,7 +23,7 @@ export const JOBS_R84B = {
   },
   ranma: {
     id: 'ranma', name: '早乙女乱馬', kana: 'さおとめらんま', short: '乱馬', tier: 2, req: ['musabetsu_student'], family: 'phys', color: '#c8202a',
-    desc: 'おさげの、うでじまんの格闘家。水のすがたとお湯のすがたを、うまく使い分ける。敵が強くなるほど強いカウンター「飛竜昇天破」が切り札。門下生をきわめるとなれる。',
+    desc: 'おさげの、うで自慢の格闘家。水のすがたとお湯のすがたを、うまく使い分ける。敵が強くなるほど強いカウンター「飛竜昇天破」が切り札。門下生をきわめるとなれる。',
     mods: { hp: 1.3, mp: 1.0, str: 1.55, def: 1.1, agi: 1.75, mag: 0.65, heal: 0.95 },
     weapons: ['claw', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 1, agi: 1 },

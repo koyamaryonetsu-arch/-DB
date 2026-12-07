@@ -136,7 +136,7 @@ test('魔物: 影の城の 新しい 魔物 9しゅ（風・炎・水の 階で 
   for (const w of words) assert.ok(!texts.includes(w), w);
 });
 
-test('落とす物: まぼろしは それぞれ ちなんだ ★5の 品を かならず 1つ。城の 魔物は 素材（黒い風の羽・影火の石・黒しんじゅ）', () => {
+test('落とす物: まぼろしは それぞれ ちなんだ ★5の 品を かならず 1つ。城の 魔物は 素材（黒い風の羽・影火の石・黒真珠）', () => {
   for (const [id, item] of Object.entries(PHANTOM_DROPS)) {
     assert.deepEqual(MONSTERS[id].drops.boss, [item], id);
     assert.equal(bossRareOf(id), null, 'ふつうの ボスの 品（第32回の きまり）とは べつ');
@@ -214,7 +214,7 @@ test('出現表と きまった 戦い: 名前の 約束（t5_castle_wind・fire
 });
 
 // ───────────── 品 ─────────────
-test('影の城の 宝箱（CASTLE_TREASURE）: 1〜12階に 1〜2こ。ぜんぶ ランク10の ★5。深い（上の）階ほど 強い・大地の神殿より 強い', () => {
+test('影の城の 宝箱（CASTLE_TREASURE）: 1〜12階に 1〜2こ。全部 ランク10の ★5。深い（上の）階ほど 強い・大地の神殿より 強い', () => {
   assert.deepEqual(Object.keys(CASTLE_TREASURE).map(Number), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   const all = [];
   for (const [fl, ids] of Object.entries(CASTLE_TREASURE)) {
@@ -261,7 +261,7 @@ test('影の城の 宝箱（CASTLE_TREASURE）: 1〜12階に 1〜2こ。ぜん�
   for (const id of Object.keys(ITEMS_CASTLE)) assert.ok(CASTLE_ITEM_KANA[id] && ITEM_KANA[id], `${id} の よみがな`);
 });
 
-test('★の きまり: 影の城の 品は ぜんぶ ランク10（テストの きまりで 10まで）＝★5。「あとの 品ほど 強い」は 強さの かけ算で', () => {
+test('★の きまり: 影の城の 品は 全部 ランク10（テストの きまりで 10まで）＝★5。「あとの 品ほど 強い」は 強さの かけ算で', () => {
   for (const [id, it] of Object.entries(ITEMS_CASTLE)) {
     if (it.type === 'mat') continue;
     assert.ok(it.rank <= 10, `${id}: ランク10まで`);
@@ -504,7 +504,7 @@ test('知っている 人（knowsPhantom）: 風のかべの 間は 物理の �
   assert.deepEqual(phantomPlan(b2, a2[1], () => heal), heal);
 });
 
-test('シミュレーション: tools/sim-phantom.mjs（超級職 4人・その ころの ★装備）。3人とも さいごまで 戦える・知っている 人は 合体技', { timeout: 240000 }, () => {
+test('シミュレーション: tools/sim-phantom.mjs（超級職 4人・その ころの ★装備）。3人とも 最後まで 戦える・知っている 人は 合体技', { timeout: 240000 }, () => {
   for (const boss of ['storm', 'ignia', 'morgana']) {
     assert.deepEqual(phantomParty(boss, PHANTOM_LV[boss]).map((c) => c.job), ['hero', 'daikenja', 'god_hand', 'high_priest']);
     for (const [job, k] of Object.entries(PHANTOM_KIT[boss])) for (const id of k) assert.ok(id === null || (ITEMS[id] && canEquip(job, id)), `${boss} ${job}: ${id}`);
@@ -523,7 +523,7 @@ test('シミュレーション: tools/sim-phantom.mjs（超級職 4人・その 
   assert.ok(PHANTOM_KIT.ignia.high_priest.includes('ph_storm_bangle') && PHANTOM_KIT.morgana.daikenja.includes('ph_ignia_earring'));
 });
 
-test('きまった 戦い phantom_morgana: 台本の ["battle", "phantom_morgana"] と おなじ（背景・曲・ボス・3人）。さいごまで 動く', { timeout: 120000 }, async () => {
+test('きまった 戦い phantom_morgana: 台本の ["battle", "phantom_morgana"] と おなじ（背景・曲・ボス・3人）。最後まで 動く', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(59), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -611,7 +611,7 @@ test('絵: 新しい 魔物 9しゅ（パレットの 中・はみださない�
   assert.ok(MONSTER_ART.phantom_morgana.size[1] + 2 <= BASE_Y);
 });
 
-test('絵: 戦いの 背景 3つ（風の階・炎の階・水の階）と エフェクト（新しい 技 ぜんぶ）', () => {
+test('絵: 戦いの 背景 3つ（風の階・炎の階・水の階）と エフェクト（新しい 技 全部）', () => {
   assert.deepEqual(Object.keys(PHANTOM_BG).sort(), ['castle_fire', 'castle_water', 'castle_wind']);
   const calls = [];
   const ctx = new Proxy({}, {

@@ -48,7 +48,7 @@ function stubG(w, h) {
 }
 const outside = (pts, w, h, extra = 1.2) => pts.filter(([x, y]) => x < -(1 + extra) / w || x > 1 + (1 + extra) / w || y < -(1 + extra) / h || y > 1 + (1 + extra) / h);
 
-test('第45回 ドラクエふうの え: 11しゅるい ぜんぶ ある（id は データの id と おなじ。addDqmArt だけでも そろう）', () => {
+test('第45回 ドラクエふうの え: 11しゅるい 全部 ある（id は データの id と おなじ。addDqmArt だけでも そろう）', () => {
   assert.deepEqual([...DQM_ART_IDS].sort(), [...SPECIES].sort());
   assert.deepEqual([...DQM_BIG].sort(), [...BIG].sort());
   const art = {};
@@ -163,7 +163,7 @@ test('第45回 ドラクエふうの 技: 9この えんしゅつ・あたる �
     assert.ok(['bolt', 'claw', 'fire', 'ice', 'wind', 'dark', 'quake', 'heal'].includes(DQ_ALLY_FX[a]), `${a}: みかたの まど`);
     assert.ok(!PK_ANIMS.has(a), `${a}: ポケモンの 技と かぶらない`);
   }
-  assert.equal(DQ_ALLY_FX.dq_world_tree, 'heal', 'せかいじゅは 回復の まど');
+  assert.equal(DQ_ALLY_FX.dq_world_tree, 'heal', '世界じゅは 回復の まど');
   // つぶの 名前が ポケモンの つぶと かぶらない
   for (const k of Object.keys(DQ_FINE)) { assert.match(k, /^dq[A-Z]/); assert.ok(!(k in PK_FINE), k); }
   const calls = [];

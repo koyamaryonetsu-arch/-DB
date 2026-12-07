@@ -25,7 +25,7 @@ export async function sourcesFlow(game, ct, lacks) {
   }
   const list = itemSources(id, seenBy(game.me));
   if (!list.length) {
-    await ct.say(`${nameOf(id)}の入手先は、まだわからない。\n宝の地図の洞窟や、ひみつの場所を探してみよう。`);
+    await ct.say(`${nameOf(id)}の入手先は、まだわからない。\n宝の地図の洞窟や、秘密の場所を探してみよう。`);
     await ct.tap(2400);
     return;
   }

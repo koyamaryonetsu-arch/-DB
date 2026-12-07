@@ -13,7 +13,7 @@ import { Bot } from './helpers.js';
 
 const master = (c, ...jobs) => { for (const j of jobs) c.jobs[j] = { lv: JOB_MAX_LEVEL, b: 999 }; };
 
-test('職業データ: 上級職は 基本職 2つ（新しい 職業は 1つの ものも）、わざは ぜんぶ ある', () => {
+test('職業データ: 上級職は 基本職 2つ（新しい 職業は 1つの ものも）、わざは 全部 ある', () => {
   // 第29回: るろうに剣士（基本職）と 人斬りばっ刀さい（上級職）を 足した
   // 第33回: 手品師・れん金術師（基本職）と かいとう・魔法学校の生徒・国家れん金術師・美少女戦士（上級職）を 足した
   // 第43回: ももの姫（配管工。基本職）と おてんば姫（ひげおやじ。上級職）を 足した
@@ -97,7 +97,7 @@ test('基本職を 2つ マスターすると 上級職に なれる（どうぐ
   assert.equal(jobUnlocked(c, 'hero'), true);
 });
 
-test('掛け合わせ技は もとの 職業を あわせもつ 上級職いじょう だけ', () => {
+test('掛け合わせ技は もとの 職業を あわせもつ 上級職以上 だけ', () => {
   const c = newCharacter({ id: 'a', name: 'a', job: 'mage' });
   master(c, 'mage', 'priest', 'warrior');
   c.hirameki = ['medoro', 'kaen_senpu', 'mahouken'];
@@ -193,7 +193,7 @@ test('ワールド: かった たたかいで 職業レベルが すすむ。ワ
   assert.ok(f.r.lines.some((l) => l.includes('一撃で終わったので、職業の修行は半分')));
 });
 
-test('上級職・超級職・新しい 基本職の わざは ぜんぶ たたかいで つかえる（エラーが でない）', () => {
+test('上級職・超級職・新しい 基本職の わざは 全部 たたかいで つかえる（エラーが でない）', () => {
   const ids = [...JOB_ORDER.slice(5), ...ADVANCED_ORDER, ...SUPER_ORDER];
   let used = 0;
   for (const jid of ids) {

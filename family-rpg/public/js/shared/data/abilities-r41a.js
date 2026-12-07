@@ -69,7 +69,7 @@ export const R41A_ABILITIES = {
   hof_makyu: {
     name: '消える魔球', kana: 'きえるまきゅう', kind: 'skill', job: 'hall_of_fame', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.1, critBonus: 0.1 },
-    desc: 'とちゅうでふっと消える、伝説の魔球。敵1体に大ダメージ。会心も出やすい。', cast: '{a}の消える魔球！', anim: 'r41a_vanish',
+    desc: '途中でふっと消える、伝説の魔球。敵1体に大ダメージ。会心も出やすい。', cast: '{a}の消える魔球！', anim: 'r41a_vanish',
   },
   hof_enjin: {
     name: '声出し円陣', kana: 'こえだしえんじん', kind: 'skill', job: 'hall_of_fame', mp: 20, target: 'allies', role: 'sup',
@@ -85,7 +85,7 @@ export const R41A_ABILITIES = {
         { type: 'atbSet', sub: 40, chance: 0.45, msg: '{t}は、空振り三振！', failMsg: '{t}は、なんとかバットに当てた！' },
       ],
     },
-    desc: 'うなる球で、つぎつぎに空振りをうばう。敵全体にダメージ。三振して止まる敵もいる。', cast: '{a}の三者三振！', anim: 'r41a_strikeout',
+    desc: 'うなる球で、次々に空振りをうばう。敵全体にダメージ。三振して止まる敵もいる。', cast: '{a}の三者三振！', anim: 'r41a_strikeout',
   },
   hof_allstar: {
     name: '夢のオールスター', kana: 'ゆめのおーるすたー', kind: 'skill', job: 'hall_of_fame', mp: 24, target: 'enemies',

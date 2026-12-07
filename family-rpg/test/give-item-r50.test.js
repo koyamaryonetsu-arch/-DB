@@ -98,7 +98,7 @@ test('大事な物・1人1つの 品は あげられない', async () => {
   assert.equal(itemCount(yui, UNIQUE), 0);
 });
 
-test('相手の ふくろが いっぱいなら やめる（何も へらない）', async () => {
+test('相手の 袋が いっぱいなら やめる（何も へらない）', async () => {
   const { bots, chars } = await family();
   const [papa, yui] = chars;
   addItem(papa, 'herb', 5);
@@ -180,7 +180,7 @@ test('スマホで 遊んだ ぶんと 合わせても もらった 物は の�
   assert.equal(itemCount(merged, 'herb'), itemCount(base, 'herb') + 3);
 });
 
-test('ひとりで遊ぶ（offline）時は あげられない・一覧も 空', async () => {
+test('一人で遊ぶ（offline）時は あげられない・一覧も 空', async () => {
   const { world, bots, chars } = await family(['パパ', 'ユイ'], { offline: true });
   const [papa, yui] = chars;
   addItem(papa, 'herb', 2);

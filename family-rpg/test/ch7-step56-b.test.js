@@ -92,7 +92,7 @@ test('名前の 約束（plan-ch7.md の 8-2）: c7_witch・c7_shadow・t7_snow�
   assert.equal(MONSTERS[C7_WITCH].lv, 78);
   assert.equal(MONSTERS[C7_SHADOW].lv, 80);
   assert.equal(MONSTERS[C7_WITCH].name, 'マレフィナ');
-  assert.ok(MONSTERS[C7_WITCH].desc.includes('いばらの魔女'));
+  assert.ok(MONSTERS[C7_WITCH].desc.includes('茨の魔女'));
   assert.equal(MONSTERS[C7_SHADOW].name, 'カイの影');
   // いばらのかべは マレフィナと いっしょに 出る（数えない 形）
   assert.deepEqual(FIXED_C7I[C7_WITCH].group.map((g) => g[0]), [C7_WITCH, C7_THORN]);
@@ -192,7 +192,7 @@ test('絵: 新しい 絵 3しゅ・のこり 2しゅは 今の 絵の 色がえ�
   }
   const [w0, w1, d0, d1] = palCheck(C7_WITCH, [0, 1, 2, 3]);
   assert.ok(w0 !== w1 && d0 !== d1 && w0 !== d0, '魔女と 竜は ちがう え');
-  assert.equal(monsterFine(C7_THORN), 1, 'いばらのかべは 今までの こまかさ');
+  assert.equal(monsterFine(C7_THORN), 1, '茨のかべは 今までの こまかさ');
   // ボス: え の size は 今までの ボスの 2倍・artScale 0.5・見た目は 今までの ボスと おなじ くらい
   for (const id of [C7_WITCH, C7_SHADOW]) {
     assert.equal(MONSTERS[id].artScale, 0.5, id);
@@ -208,7 +208,7 @@ test('絵: 新しい 絵 3しゅ・のこり 2しゅは 今の 絵の 色がえ�
 });
 
 // ───────────── いばらの魔女マレフィナ ─────────────
-test('マレフィナ: いばらのかべが ある 間は ダメージが cut ばい → かべを こわすと 全部 とどく・regrow 回 動くと また はえる', () => {
+test('マレフィナ: 茨のかべが ある 間は ダメージが cut ばい → かべを こわすと 全部 とどく・regrow 回 動くと また はえる', () => {
   const wc = witchConf({ species: C7_WITCH });
   const b = bossBattle('witch');
   const w = witchOf(b), th = thornOf(b);
@@ -240,7 +240,7 @@ test('マレフィナ: いばらのかべが ある 間は ダメージが cut �
   assert.ok(MONSTERS[C7_THORN].resist.fire >= 2);
 });
 
-test('マレフィナ: curse 回 動くと 百年ねむりののろい … 身を 守って いない 人は ねむる・守って いる 人は 跳ね返す', () => {
+test('マレフィナ: curse 回 動くと 百年ねむりの呪い … 身を 守って いない 人は ねむる・守って いる 人は 跳ね返す', () => {
   const wc = witchConf({ species: C7_WITCH });
   const b = bossBattle('witch');
   const w = witchOf(b);
@@ -332,7 +332,7 @@ test('マレフィナ（黒い 竜）: every 回 動くと 黒いほのおのい
   assert.equal(pub(w).breathEvery, dc.p3Every);
 });
 
-test('マレフィナ: 知っている 人は のろいの 前に 守り、かべが ある 間は かべを ねらう。ふつうの オートは HPが へっていれば よく 守る', () => {
+test('マレフィナ: 知っている 人は 呪いの 前に 守り、かべが ある 間は かべを ねらう。ふつうの オートは HPが へっていれば よく 守る', () => {
   const b = bossBattle('witch');
   const w = witchOf(b), th = thornOf(b);
   b.knowsCh6 = true;
@@ -368,7 +368,7 @@ test('マレフィナ: 知っている 人は のろいの 前に 守り、か�
   for (let i = 0; i < 40; i++) if (c7iPlan(b2, h2, decideAlly)?.type === 'defend') guards++;
   assert.ok(guards > 10 && guards < 40, `守った ${guards}/40`);
   h2.hp = h2.maxHp;
-  assert.equal(c7iPlan(b2, h2, decideAlly), null, `HPが ${AUTO_GUARD.hp} いじょうは 守らない`);
+  assert.equal(c7iPlan(b2, h2, decideAlly), null, `HPが ${AUTO_GUARD.hp} 以上は 守らない`);
   assert.equal(monsterDrops(C7_WITCH).filter((x) => x.kind === 'boss').length, 1);
 });
 
@@ -419,7 +419,7 @@ test('カイの影: 守らないと ねらわれた 人に とても 大きな �
   const lost = (x) => before.get(x.id) - x.hp;
   const others = b.allies.filter((x) => x !== who);
   assert.ok(lost(who) > 0 && others.every((x) => lost(x) >= 0) && others.some((x) => lost(x) > 0));
-  assert.ok(lost(who) > Math.max(...others.map(lost)), 'ねらわれた 人が いちばん 大きい');
+  assert.ok(lost(who) > Math.max(...others.map(lost)), 'ねらわれた 人が 一番 大きい');
   assert.ok(!s.c7shade.daze);
   // かげぶんしん
   const b2 = bossBattle('shadow', 2);
@@ -539,7 +539,7 @@ test('技の せつめい: 1文めだけで 何を するか わかる（スマ�
   }
 });
 
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は 全部 ある・大技は がめんの 真ん中に 大きく・特別な つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set(Object.values(C7I_ABILITIES).map((a) => a.anim).filter((a) => /^a7[nmdh]_/.test(a)))];
   assert.ok(own.length >= 28, `${own.length}`);
@@ -562,7 +562,7 @@ test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの
   assert.equal(C7_FINE.c7iboom, C7I_FINE.c7iboom);
 });
 
-test('がめん: のろい・いき・ねらいの しるし・かべの 間の ×0.25・ねらわれた 人の まど・バナー', () => {
+test('がめん: 呪い・いき・ねらいの しるし・かべの 間の ×0.25・ねらわれた 人の まど・バナー', () => {
   for (const id of C7I_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });

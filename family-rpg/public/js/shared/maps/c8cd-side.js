@@ -39,7 +39,7 @@ const C8CD_NPCS = [
   ['c8cd_imo_fire', 'やきいもの灰の山', 'mon:c8cd_imo', 'c8cd_imo_fire', IMO_SPOT.x, IMO_SPOT.y, { show: { all: [OPEN, IMO8.start] }, fixed: true }],
   ['c8cd_imo_host', 'いも好きの男の子ポン', 'past_kid', 'c8cd_imo_host', ...H(7, 9), { show: SHOWN }],
   ['c8cd_imo_v1', 'やきいも名人のおばあさん', 'past_granny', 'c8cd_imo_v1', ...H(17, 9), { show: SHOWN }],
-  ['c8cd_imo_v2', '里のかりゅうど', 'past_man2', 'c8cd_imo_v2', ...H(23, 9), { show: SHOWN }],
+  ['c8cd_imo_v2', '里の狩人', 'past_man2', 'c8cd_imo_v2', ...H(23, 9), { show: SHOWN }],
   // 2. しゃぼん玉: むくろじの 木（受けた あと）・しゃぼん玉の 好きな 女の子・せんたくの おばさん（泉の里）・わらあみの おじいさん（ホシフルの里）
   ['c8cd_bub_tree', 'むくろじの木', 'mon:c8cd_soap_tree', 'c8cd_bub_tree', SOAP_TREE_SPOT.x, SOAP_TREE_SPOT.y, { show: { all: [OPEN, BUB8.start] }, fixed: true }],
   ['c8cd_bub_host', 'しゃぼん玉の好きな女の子ポポ', 'past_girl', 'c8cd_bub_host', ...SP(4, 10), { show: SHOWN }],

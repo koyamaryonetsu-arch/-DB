@@ -192,7 +192,7 @@ export function bossHintSteps(h, dest) {
   }
   steps.push(['choice', 'どうする？', ['もう一度いどむ', 'あとにする'], [
     [['call', (run) => retryNow(run, h)]],
-    [['say', h.who, 'じゅんびを整えてから、また行こうね。\n（ヒントは、冒険のしおりの「物語」でも見られるよ）']],
+    [['say', h.who, '準備を整えてから、また行こうね。\n（ヒントは、冒険のしおりの「物語」でも見られるよ）']],
   ]]);
   return steps;
 }

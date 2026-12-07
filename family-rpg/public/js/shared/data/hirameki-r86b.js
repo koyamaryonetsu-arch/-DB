@@ -14,9 +14,9 @@ export const HIRA_R86B_ABILITIES = {
   },
   // 混とんの大軍師: 白と 黒の 光の 玉が 敵全体で はじける（となえなくても うてる）
   hi_kon_taikyoku: {
-    name: '太極のばくはつ', kana: 'たいきょくのばくはつ', kind: 'spell', job: 'chaos_gunshi', hirameki: true, mp: 26, target: 'enemies',
+    name: '太極の爆発', kana: 'たいきょくのばくはつ', kind: 'spell', job: 'chaos_gunshi', hirameki: true, mp: 26, target: 'enemies',
     effect: { type: 'magic', element: 'light', base: [170, 196], thr: 92 },
-    desc: '白と黒の光の玉を、敵の真ん中ではじけさせる。敵全体に光のダメージ。となえなくてもうてる。', cast: '{a}「太極のばくはつ！」', anim: 'r86b_burst',
+    desc: '白と黒の光の玉を、敵の真ん中ではじけさせる。敵全体に光のダメージ。となえなくてもうてる。', cast: '{a}「太極の爆発！」', anim: 'r86b_burst',
   },
 };
 

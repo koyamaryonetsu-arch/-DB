@@ -69,13 +69,13 @@ export const KIZUNA_HOKAGE = {
     hh_hanabi: {
       name: '花火手裏剣・大れんぱつ', kana: 'はなびしゅりけんだいれんぱつ', kind: 'skill', job: 'hachiryu_hokage', mp: 20, target: 'enemies',
       effect: { type: 'phys', mult: 0.56, hits: 6, random: true, element: 'fire' },
-      desc: '火のついた手裏剣を、花火のようにつぎつぎ投げて、敵に、ばらばらに6回当てる。炎のダメージ。', cast: '{a}「たまや〜！」火の手裏剣が、空いっぱいにさいた！', anim: 'r85b_hanabi',
+      desc: '火のついた手裏剣を、花火のように次々投げて、敵に、ばらばらに6回当てる。炎のダメージ。', cast: '{a}「たまや〜！」火の手裏剣が、空いっぱいにさいた！', anim: 'r85b_hanabi',
     },
     // ── かけ合わせの 技（看板）: 分身を 6人 出して 1人ずつ 火竜を つれて いっせいに。たおれた 仲間が いれば 火の意志で 強く ──
     hachiryu_hokage_sig: {
       name: '八竜影分身の術', kana: 'はちりゅうかげぶんしんのじゅつ', kind: 'skill', job: 'hachiryu_hokage', mp: 42, target: 'enemies', role: 'dmg',
       effect: { type: 'phys', mult: 0.6, hits: 3, random: true, element: 'fire', dance: 1, make: 6, consume: true, will: 0.25 },
-      desc: '影分身を6人いじょう出して、1人1ぴきずつ火竜をつれて、いっせいにかかる。自分は3回、分身は1人1回ずつ、敵にランダムで火竜の炎をあびせる（分身は終わると消える）。たおれた仲間がいると、1人ごとに強くなる。炎のダメージ。', cast: '{a}「八竜影分身の術！」分身の1人1人に、火竜がよりそった…！', anim: 'hachiryu_hokage_sig',
+      desc: '影分身を6人以上出して、1人1ぴきずつ火竜をつれて、一斉にかかる。自分は3回、分身は1人1回ずつ、敵にランダムで火竜の炎をあびせる（分身は終わると消える）。たおれた仲間がいると、1人ごとに強くなる。炎のダメージ。', cast: '{a}「八竜影分身の術！」分身の1人1人に、火竜がよりそった…！', anim: 'hachiryu_hokage_sig',
     },
   },
   hira: {
@@ -91,7 +91,7 @@ export const KIZUNA_HOKAGE = {
   tags: ['fist', 'shinobi', 'master', 'guard'], // 火竜の こぶし・忍び・2つの 道を きわめた 里の長・里を守る（炎の 組は 職業 20 まで〈test/jobs-r27〉なので つけない。剣かこぶしの 組は 職業の 3分の1 まで〈test/dual-r31〉: 205職業で 68。この 職業で 68/68）
   say: '「火竜も分身も、全部仲間だ！行くぞ！」',
   trial: 'たおれた仲間の思いも、火にして進め。',
-  vehicle: { id: 'kagebunshin_ryu', v: { name: '火影の大火竜', price: 28000, jobs: ['hachiryu_hokage'], phantom: true, desc: '黒い体に、白い炎のもようの大きな火竜。うしろに、分身の小さな火竜たちがついてくる。' } },
+  vehicle: { id: 'kagebunshin_ryu', v: { name: '火影の大火竜', price: 28000, jobs: ['hachiryu_hokage'], phantom: true, desc: '黒い体に、白い炎の模様の大きな火竜。うしろに、分身の小さな火竜たちがついてくる。' } },
   // 職業の試練の まぼろしの 強さ（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均）
   trialAdj: [1.31, 1.21, 1.47],
   work: 'rekka',

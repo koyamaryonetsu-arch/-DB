@@ -36,7 +36,7 @@ export const R85A_ABILITIES = {
   tm_digbolt: {
     name: 'ディグ・ボルト', kana: 'でぃぐぼると', kind: 'spell', job: 'tabi_madoshi', mp: 7, target: 'enemy',
     effect: { type: 'magic', element: 'bolt', base: [80, 94], thr: 50 },
-    desc: 'いなずまを指先から放つ。敵1体に雷のダメージ。', cast: '{a}「ディグ・ボルト！」', anim: 'r85a_bolt',
+    desc: '稲妻を指先から放つ。敵1体に雷のダメージ。', cast: '{a}「ディグ・ボルト！」', anim: 'r85a_bolt',
   },
   tm_touzoku: {
     name: '盗賊たいじ', kana: 'とうぞくたいじ', kind: 'spell', job: 'tabi_madoshi', mp: 10, target: 'enemies',
@@ -59,7 +59,7 @@ export const R85A_ABILITIES = {
   ln_tonaeru: {
     name: 'となえる', kana: 'となえる', kind: 'skill', spellLike: true, job: 'lina', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'r85aChant' },
-    desc: 'じっくり呪文をとなえる。自分は「となえている」になり、ドラグ・スレイブなどの、いちばん強い呪文がうてる。ふつうの呪文をうつと、その呪文が強くなる。3回動くと消える。', cast: '{a}は、しずかに呪文をとなえ始めた…', anim: 'r85a_chant',
+    desc: 'じっくり呪文をとなえる。自分は「となえている」になり、ドラグ・スレイブなどの、一番強い呪文がうてる。ふつうの呪文をうつと、その呪文が強くなる。3回動くと消える。', cast: '{a}は、しずかに呪文をとなえ始めた…', anim: 'r85a_chant',
   },
   ln_blam: {
     name: 'ブラム・ブレイザー', kana: 'ぶらむぶれいざー', kind: 'spell', job: 'lina', mp: 12, target: 'group',

@@ -119,7 +119,7 @@ test('配合の 画面を とじる（やめる）→ もとの えらぶ文に 
   assert.equal(opened, 1);
   const qs = choicesOf(bot, n).filter((st) => st[1] === QUESTION('koumorin'));
   assert.equal(qs.length, 2, 'えらぶ文に もどった');
-  assert.equal(scripts(bot, n).filter((m) => m.steps.some((st) => st[0] === 'say' && /仲間がいっぱいだ/.test(st[2]))).length, 1, 'さいしょの ことばは 1回だけ');
+  assert.equal(scripts(bot, n).filter((m) => m.steps.some((st) => st[0] === 'say' && /仲間がいっぱいだ/.test(st[2]))).length, 1, 'さいしょの 言葉は 1回だけ');
   assert.ok(said(bot, /さびしそうに去っていった/, n));
   assert.equal(c.companions.map((e) => e.key).join(), keys, 'だれも かわらない');
   assert.ok(!bot.s.busy);
@@ -190,7 +190,7 @@ test('家族で 遊んでいる 時は、なつかれた 人だけが 配合の 
   assert.ok(!mama.s.busy);
 });
 
-test('配合の 画面の とちゅうで 通信が 切れたら、魔物は 今までと 同じく 去っていく', { timeout: 60000 }, async () => {
+test('配合の 画面の 途中で 通信が 切れたら、魔物は 今までと 同じく 去っていく', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(5);
   addPair(c);
   fill(c, ROSTER_MAX);
@@ -250,7 +250,7 @@ test('さよなら も これまでどおり（もどる で えらぶ文に も
   assert.ok(c.companions.some((e) => e.species === 'koumorin'));
 });
 
-test('あずかり所: ルミナの町の 小屋に 人と かんばん。話しかけると まどが 開く', { timeout: 60000 }, async () => {
+test('あずかり所: ルミナの町の 小屋に 人と 看板。話しかけると まどが 開く', { timeout: 60000 }, async () => {
   const map = MAPS.overworld;
   const npc = map.npcById.monster_keeper;
   assert.ok(npc);
@@ -258,7 +258,7 @@ test('あずかり所: ルミナの町の 小屋に 人と かんばん。話し
   assert.deepEqual(SCRIPTS[npc.script]({}), [['storage']]);
   assert.equal(BOARD_NAMES.monster, '魔物あずかり所');
   const board = map.boards.find((x) => x.kind === 'monster');
-  assert.ok(board && Math.abs(board.x - npc.x) <= 3 && Math.abs(board.y - npc.y) <= 4, 'かんばんは 小屋の 前');
+  assert.ok(board && Math.abs(board.x - npc.x) <= 3 && Math.abs(board.y - npc.y) <= 4, '看板は 小屋の 前');
   assert.ok(map.roofs.some((r) => npc.x >= r.x && npc.x < r.x + r.w && npc.y >= r.y && npc.y < r.y + r.h), 'やねが ある');
   // カウンターごしに 話す・とびらの 下は 草地（その 下は 町の 道）
   assert.equal(map.tiles[(npc.y + 1) * map.w + npc.x], T.COUNTER);
@@ -278,7 +278,7 @@ test('あずかり所: ルミナの町の 小屋に 人と かんばん。話し
   assert.ok(Math.abs(bot.s.y - (npc.y + 6.5)) < 1.2, `${bot.s.x},${bot.s.y}`);
 });
 
-test('あずける・ひきとる: 魔物だけ・パーティーから はなれる・装備は ふくろへ・60 まで・40 いっぱいなら ひきとれない', { timeout: 60000 }, async () => {
+test('あずける・ひきとる: 魔物だけ・パーティーから はなれる・装備は 袋へ・60 まで・40 いっぱいなら ひきとれない', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(9);
   // まどを 開かないと できない
   const m1 = addMonsterEntry(c, 'wolf', 5).key;
@@ -301,7 +301,7 @@ test('あずける・ひきとる: 魔物だけ・パーティーから はな�
   assert.match(r.text, /おあずかり/);
   assert.ok(!c.partyKeys.includes(m1) && !c.companions.some((e) => e.key === m1));
   assert.ok(c.storage.some((e) => e.key === m1));
-  assert.equal(itemCount(c, gear), had + 1, '装備は ふくろへ');
+  assert.equal(itemCount(c, gear), had + 1, '装備は 袋へ');
   assert.equal(r.storage.stored.length, 1);
   // 人間の 仲間は あずけられない
   bot.send({ t: 'svc', kind: 'tavern', action: 'recruit', key: 'npc_gard', join: false });
@@ -478,7 +478,7 @@ test('引っ越しコード: あずかり所の 魔物も のる（KIZUNA-2 も 
   }
 });
 
-test('データを 合わせる（ひとりモード ⇄ 家族サーバー）: あずけた・ひきとった 魔物が ふえたり 消えたり しない', () => {
+test('データを 合わせる（一人モード ⇄ 家族サーバー）: あずけた・ひきとった 魔物が ふえたり 消えたり しない', () => {
   const mon = (k, sp = 'wolf') => ({ key: k, kind: 'monster', species: sp, char: { id: `x:${k}`, name: k, species: sp, level: 12, equip: {} } });
   const base = { id: 'x', name: 'ミオ', lastPlayed: 1, monsterSeq: 10, companions: [mon('m1'), mon('m2')], storage: [mon('m3')] };
   const clone = (v) => JSON.parse(JSON.stringify(v));

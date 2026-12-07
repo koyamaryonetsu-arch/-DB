@@ -23,14 +23,14 @@ export const PK_MASTERBALL = 'r88_pk_masterball';
 
 const GEAR = {
   // ───── サトシ ─────
-  r88_pk_cap: { ...head('fu3'), ...P, name: 'サトシのぼうし', fx: [{ k: 'agi', v: 4 }], desc: 'はがきを1000まい出して当てた、100こだけのとくべつなぼうし。素早さが上がる。' },
+  r88_pk_cap: { ...head('fu3'), ...P, name: 'サトシのぼうし', fx: [{ k: 'agi', v: 4 }], desc: 'はがきを1000まい出して当てた、100こだけの特別なぼうし。素早さが上がる。' },
   r88_pk_glove: { ...acc('fu3'), ...P, name: 'サトシの手袋', bonus: { str: 8, agi: 4 }, desc: '緑色の、指の出る手袋。力が上がる。' },
-  r88_pk_zring: { ...acc('mei'), ...P, name: 'Zリング', bonus: { str: 6, mag: 6 }, use: { ability: 'r88u_pk_z' }, desc: '手首につける、ふしぎな石のうでわ。使うと、全力の力をためて、次の攻撃がとても強くなる。' },
+  r88_pk_zring: { ...acc('mei'), ...P, name: 'Zリング', bonus: { str: 6, mag: 6 }, use: { ability: 'r88u_pk_z' }, desc: '手首につける、不思議な石の腕輪。使うと、全力の力をためて、次の攻撃がとても強くなる。' },
   // ───── ボール（生まれ変わる）─────
   r88_pk_ball: { ...weapon('boomerang', 'fu3'), ...P, name: 'からのモンスターボール', befriend: 1.3, look: 'ball', desc: '赤と白の、からっぽのボール。ふつうの攻撃が敵全体にとどく。たおした魔物が、仲間になりやすい。' },
   r88_pk_superball: { ...weapon('boomerang', 'mei'), ...P, name: 'スーパーボール', befriend: 1.6, fx: [{ k: 'crit', v: 4 }], look: 'ball', desc: '青いもようのボール。会心が出やすい。たおした魔物が、もっと仲間になりやすい。' },
   r88_pk_hyperball: { ...weapon('boomerang', 'mei'), ...P, name: 'ハイパーボール', befriend: 2, fx: [{ k: 'crit', v: 6 }], look: 'ball', desc: '黒と黄色のボール。会心が出やすい。たおした魔物が、とても仲間になりやすい。' },
-  r88_pk_masterball: { ...weapon('boomerang', 'den'), ...P, name: 'むらさきのマスターボール', befriend: 3, fx: [{ k: 'crit', v: 8 }], bonus: { agi: 10 }, look: 'ball', desc: 'むらさきにかがやく、とくべつなボール。会心がとても出やすい。たおした魔物が、いちばん仲間になりやすい。' },
+  r88_pk_masterball: { ...weapon('boomerang', 'den'), ...P, name: 'むらさきのマスターボール', befriend: 3, fx: [{ k: 'crit', v: 8 }], bonus: { agi: 10 }, look: 'ball', desc: 'むらさきにかがやく、特別なボール。会心がとても出やすい。たおした魔物が、一番仲間になりやすい。' },
   // ───── 持たせる 道具 ─────
   r88_pk_zukan: { ...acc('mei'), ...P, name: 'ポケモン図鑑', fx: [{ k: 'crit', v: 6 }], bonus: { mag: 6 }, desc: '出会った魔物のことが、なんでもわかる図鑑。弱いところが見えて、会心が出やすい。' },
   r88_pk_denkidama: { ...acc('mei'), ...P, name: 'でんきだま', orb: { el: 'bolt', v: 6 }, bonus: { str: 6 }, desc: 'ぱちぱちと電気が走る玉。武器のふつうの攻撃が雷の属性になる。' },
@@ -45,12 +45,12 @@ const GEAR = {
   r88_pk_inochi: { ...acc('mei'), ...P, name: 'いのちのたま', bonus: { str: 18, mag: 18 }, pkRecoil: 0.1, desc: '赤くあやしく光る玉。力と魔力が上がるが、敵に攻撃するたびに、HPが少しへる。' },
   r88_pk_gotsugotsu: { ...head('mei', true), ...P, name: 'ゴツゴツメット', fx: [{ k: 'counter', v: 6 }], desc: 'トゲトゲのかぶと。ふつうの攻撃をされると、ときどきやりかえす。' },
   r88_pk_chokki: { ...armor('cloth', 'mei'), ...P, name: 'とつげきチョッキ', bonus: { def: 4 }, resist: { fire: 0.85, ice: 0.85, bolt: 0.85, wind: 0.85 }, desc: 'じょうぶなチョッキ。炎・氷・雷・風の呪文のダメージがへる。' },
-  r88_pk_kiseki: { ...acc('mei'), ...P, name: 'しんかのきせき', pkEvo: { def: 40, hp: 30 }, desc: 'まだ進化できる者を守る、ふしぎなかたまり。基本職と上級職の人がつけると、守備力が大きく上がる（それより上の職業では効かない）。' },
+  r88_pk_kiseki: { ...acc('mei'), ...P, name: 'しんかのきせき', pkEvo: { def: 40, hp: 30 }, desc: 'まだ進化できる者を守る、不思議なかたまり。基本職と上級職の人がつけると、守備力が大きく上がる（それより上の職業では効かない）。' },
   r88_pk_tsume: { ...acc('mei'), ...P, name: 'せんせいのツメ', bonus: { agi: 22 }, desc: '持っていると、ときどき先に動けるツメ。素早さが上がる。' },
   r88_pk_pinto: { ...acc('mei'), ...P, name: 'ピントレンズ', fx: [{ k: 'crit', v: 6 }], desc: 'ねらいがぴたりと合うレンズ。会心が出やすい。' },
   r88_pk_suzu: { ...acc('mei'), ...P, name: 'かいがらのすず', fx: [{ k: 'drain', v: 6 }], desc: '海の音がするすず。あたえたダメージの一部だけHPが回復する。' },
   r88_pk_pippi: { ...acc('fu3'), ...P, name: 'ピッピにんぎょう', bonus: { agi: 6 }, use: { ability: 'r88u_pk_pippi' }, desc: 'ピンクのかわいい人形。使うと、人形に気を取られているうちに、かならずにげられる（にげられない戦いはだめ）。' },
-  r88_pk_gakushu: { ...acc('mei'), ...P, name: 'がくしゅうそうち', pkExp: 1.2, desc: 'せなかにつける機械。つけた人が戦いでもらう経験値が、2わりふえる。' },
+  r88_pk_gakushu: { ...acc('mei'), ...P, name: 'がくしゅうそうち', pkExp: 1.2, desc: '背中につける機械。つけた人が戦いでもらう経験値が、2わりふえる。' },
   r88_pk_oujya: { ...acc('fu3'), ...P, name: 'おうじゃのしるし', fx: [{ k: 'paralyze', v: 3 }], desc: '王様の、かんむりの形のしるし。ふつうの攻撃で、ときどき敵が動けなくなる。' },
   r88_pk_megaring: { ...acc('den'), ...P, name: 'メガリング', bonus: { str: 40, def: 40, agi: 40, hp: 100, mag: 20, heal: 20 }, use: { ability: 'r88u_pk_mega' }, desc: 'キーストーンのはまったうでわ。使うと、メガシンカの光につつまれ、しばらく力・守り・素早さが大きく上がる。' },
   r88_pk_hai: { ...acc('den'), ...P, name: 'せいなる灰', bonus: { heal: 60, mag: 50, hp: 100, mp: 60 }, use: { ability: 'r88u_pk_hai' }, desc: 'にじ色の鳥がのこした、かがやく灰。使うと、たおれた仲間全員を生き返らせて、HPをまんたんにする。' },
@@ -63,7 +63,7 @@ const GEAR = {
   r88_pk_b_rainbow: { ...acc('fu3'), ...B, name: 'レインボーバッジ', bonus: { heal: 8 }, desc: 'くさのジムのバッジ。回復魔力が少し上がる。ジムバッジを集めると……？' },
   r88_pk_b_pink: { ...acc('fu3'), ...B, name: 'ピンクバッジ', fx: [{ k: 'guard_poison', v: 4 }], desc: 'どくのジムのバッジ。毒にかかりにくい。ジムバッジを集めると……？' },
   r88_pk_b_gold: { ...acc('fu3'), ...B, name: 'ゴールドバッジ', bonus: { mag: 8 }, desc: 'エスパーのジムのバッジ。攻撃魔力が少し上がる。ジムバッジを集めると……？' },
-  r88_pk_b_crimson: { ...acc('fu3'), ...B, name: 'クリムゾンバッジ', bonus: { str: 8 }, desc: 'ほのおのジムのバッジ。力が少し上がる。ジムバッジを集めると……？' },
+  r88_pk_b_crimson: { ...acc('fu3'), ...B, name: 'クリムゾンバッジ', bonus: { str: 8 }, desc: '炎のジムのバッジ。力が少し上がる。ジムバッジを集めると……？' },
   r88_pk_b_green: { ...acc('fu3'), ...B, name: 'グリーンバッジ', bonus: { hp: 40 }, desc: 'じめんのジムのバッジ。最大HPが少し上がる。ジムバッジを集めると……？' },
 };
 priceUp(GEAR);

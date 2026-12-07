@@ -68,7 +68,7 @@ const SHOP = {
 // ───── 素材（れん金で 使う）─────
 const MATS = {
   p6_time_sand: { name: '時の砂', type: 'mat', price: 0, sell: 70, desc: '時のほこらや千年前の森でとれる、金色の砂。手の上で、ゆっくり下から上へ流れる。' },
-  p6_old_gear: { name: '古い歯車', type: 'mat', price: 0, sell: 75, desc: '時のいせきのからくりからとれる、小さな歯車。千年たっても、さびていない。' },
+  p6_old_gear: { name: '古い歯車', type: 'mat', price: 0, sell: 75, desc: '時の遺跡のからくりからとれる、小さな歯車。千年たっても、さびていない。' },
 };
 
 // ───── 宝箱（千年前の 宝箱でしか 手に 入らない。ぜんぶ ランク10＝★5・オレンジ）─────
@@ -79,7 +79,7 @@ const TREASURE = {
   p6_sand_dagger: { ...W('dagger', 4, KS[1]), ...PAST, name: '砂つぶの短剣', bonus: { agi: 12 }, onHit: { status: 'blind', chance: 0.12 }, desc: '金色の砂がきらきら光る短剣。ときどき敵にまぼろしを見せる。' },
   p6_sand_robe: { ...A('robe', 4, KS[2]), ...PAST, name: '砂の精のローブ', bonus: { mag: 18, heal: 16 }, resist: { wind: 0.8, blind: 0.7 }, desc: '砂の精がおったという、うすいローブ。魔力が上がり、風に少し強い。' },
   p6_scorpion_claw: { ...W('claw', 4, KS[3]), ...PAST, name: 'サソリのツメ', bonus: { agi: 6, str: 4 }, onHit: { status: 'poison', chance: 0.15 }, desc: '砂時計サソリのはさみのようなツメ。ときどき敵を毒にする。' },
-  p6_hourglass_shield: { ...S(4, KS[4]), ...PAST, name: '砂時計のたて', bonus: { hp: 24 }, resist: { wind: 0.8, blast: 0.85 }, desc: '砂時計の形のもようのたて。風と爆発に少し強い。' },
+  p6_hourglass_shield: { ...S(4, KS[4]), ...PAST, name: '砂時計のたて', bonus: { hp: 24 }, resist: { wind: 0.8, blast: 0.85 }, desc: '砂時計の形の模様のたて。風と爆発に少し強い。' },
   p6_quicksand_whip: { ...W('whip', 4, KS[5]), ...PAST, name: '流れ砂のムチ', bonus: { agi: 8 }, desc: '流れる砂のように、するするとのびるムチ。' },
   // ── 千年前の ミドリナ地方（古い 森）──
   p6_antler_spear: { ...W('spear', 4, KF[0]), ...PAST, name: 'ツノジカのやり', bonus: { agi: 6, str: 6 }, resist: { poison: 0.7 }, desc: 'こけむしツノジカのツノのように、先が分かれたやり。毒に少し強い。' },
@@ -87,10 +87,10 @@ const TREASURE = {
   p6_moss_mail: { ...A('heavy', 4, KF[2]), ...PAST, name: 'こけむしのよろい', bonus: { hp: 40, agi: -2 }, resist: { poison: 0.6, blast: 0.85 }, desc: '千年前の戦士がのこした、こけむしたよろい。毒に強く、爆発に少し強い。' },
   p6_leaf_hat: { ...H(false, 4, KF[3]), ...PAST, name: '千年の葉のぼうし', bonus: { hp: 20, agi: 6 }, resist: { sleep: 0.6 }, desc: '千年の木の葉をあんだぼうし。だれでも装備でき、ねむりにくい。' },
   p6_hare_boots: { ...C(), ...PAST, name: 'ときうさぎのくつ', bonus: { agi: 20, str: 4, hp: 16 }, desc: 'ときうさぎの足のように、ぴょんぴょんはねるくつ。だれでも装備でき、素早さがとても上がる。' },
-  p6_oldwood_bat: { ...W('bat', 4, KF[5]), ...PAST, name: '千年の木のバット', bonus: { str: 6, agi: 2 }, crit: 0.05, desc: '千年生きた木の、いちばんかたい所のバット。会心が出やすい。' },
+  p6_oldwood_bat: { ...W('bat', 4, KF[5]), ...PAST, name: '千年の木のバット', bonus: { str: 6, agi: 2 }, crit: 0.05, desc: '千年生きた木の、一番かたい所のバット。会心が出やすい。' },
   // ── 時のいせき（1階が 上。深い 階ほど 強い）──
   // 1階
-  p6_cog_bangle: { ...C(), ...PAST, name: '歯車のうでわ', bonus: { str: 10, hp: 30, def: 6 }, resist: { paralyze: 0.6 }, desc: '小さな歯車がかみあったうでわ。だれでも装備でき、力とHPが上がる。マヒしにくい。' },
+  p6_cog_bangle: { ...C(), ...PAST, name: '歯車の腕輪', bonus: { str: 10, hp: 30, def: 6 }, resist: { paralyze: 0.6 }, desc: '小さな歯車がかみあったうでわ。だれでも装備でき、力とHPが上がる。マヒしにくい。' },
   p6_gear_boomerang: { ...W('boomerang', 4, KR[1]), ...PAST, name: '大歯車のブーメラン', bonus: { agi: 6 }, desc: '大きな歯車の形のブーメラン。ぶんぶん回って、敵全体に当たる。' },
   // 2階
   p6_ruin_helm: { ...H(true, 4, KR[2]), ...PAST, name: '番兵の石かぶと', bonus: { hp: 26 }, resist: { blast: 0.8, confuse: 0.7 }, desc: 'いにしえの番兵のかぶとをまねた、石のかぶと。爆発に強く、混乱しにくい。戦士などが装備できる。' },
@@ -109,7 +109,7 @@ const TREASURE = {
   p6_minute_spear: { ...W('spear', 4, KR[6]), ...PAST, name: '長針のやり', bonus: { agi: 8, str: 6 }, resist: { dark: 0.85 }, desc: '時計の長い針の形をしたやり。闇に少し強い。' },
   // 7階（番人の間の 前）
   p6_clock_crown: { ...H(false, 4, KR[7]), ...PAST, name: '時計の王のかんむり', bonus: { hp: 28, mag: 12, agi: 8 }, resist: { confuse: 0.5, sleep: 0.6 }, desc: 'むかしの時の王がかぶっていた、時計のかざりのかんむり。だれでも装備でき、混乱とねむりに強い。' },
-  p6_ruin_sword: { ...W('sword', 4, KR[7]), ...PAST, name: '時のいせきの剣', bonus: { str: 10, agi: 8 }, resist: { dark: 0.75, bolt: 0.85 }, desc: '時のいせきのいちばんおくにねむっていた剣。闇に強く、雷に少し強い。' },
+  p6_ruin_sword: { ...W('sword', 4, KR[7]), ...PAST, name: '時の遺跡の剣', bonus: { str: 10, agi: 8 }, resist: { dark: 0.75, bolt: 0.85 }, desc: '時の遺跡の一番おくにねむっていた剣。闇に強く、雷に少し強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────

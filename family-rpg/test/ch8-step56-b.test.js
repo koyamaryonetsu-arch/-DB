@@ -390,7 +390,7 @@ test('クッパード: pound.every 回で ドッスンヒップドロップ（�
   for (let i = 0; i < 40; i++) if (c8cPlan(b3, x, decideAlly)?.type === 'defend') guards++;
   assert.ok(guards > 10 && guards < 40, `守った ${guards}/40`);
   x.hp = x.maxHp;
-  assert.equal(c8cPlan(b3, x, decideAlly), null, `HPが ${AUTO_GUARD.hp} いじょうは 守らない`);
+  assert.equal(c8cPlan(b3, x, decideAlly), null, `HPが ${AUTO_GUARD.hp} 以上は 守らない`);
 });
 
 test('クッパード: HP が へると かけらが 光る → gigaAt で 止まる → ギガクッパード（かたい・橋のオノが あらわれる）', () => {
@@ -461,7 +461,7 @@ test('橋のオノ: ぶきで axeHits 回 たたくと 橋が おちて ふつ�
   assert.equal(hp - h.hp, Math.round(h.maxHp * bc.giga.fall));
   assert.equal(pub(h).bwForm, 1);
   assert.equal(pub(h).fallen, 1);
-  assert.equal(pub(h).fireEvery, 0, 'ギガほのおの しるしは 0 で 消す');
+  assert.equal(pub(h).fireEvery, 0, 'ギガ炎の しるしは 0 で 消す');
   turn(b, h);
   assert.equal(h.telegraph, FALLEN, 'あいたたた');
   h.telegraph = null;
@@ -508,7 +508,7 @@ test('シミュレーター: 知っている 人・知らない 人・完全オ�
 });
 
 // ───────────── 品 ─────────────
-test('宝箱: くろがねの 空中ようさい 1〜8階に ★5の 装備 1つ（レア度4・src c8c）と 素材か 道具 1つ。第8章 第2幕の 海底神殿より 強い', () => {
+test('宝箱: くろがねの 空中要塞 1〜8階に ★5の 装備 1つ（レア度4・src c8c）と 素材か 道具 1つ。第8章 第2幕の 海底神殿より 強い', () => {
   const ks = Object.values(C8C_K);
   for (let i = 1; i < ks.length; i++) assert.ok(ks[i] > ks[i - 1]);
   assert.ok(C8C_K[1] > C8B_K[8]);
@@ -519,7 +519,7 @@ test('宝箱: くろがねの 空中ようさい 1〜8階に ★5の 装備 1つ
     assert.ok(it === ITEMS_C8C[id] && it.rank === 10 && it.rarity === 4 && it.src === 'c8c', id);
     assert.ok(['weapon', 'armor', 'shield', 'head', 'acc'].includes(it.type), id);
     assert.equal(starsOf(id), 5, id);
-    assert.equal(rareWhereText(id), 'くろがねの空中ようさいの宝箱でしか手に入らない');
+    assert.equal(rareWhereText(id), 'くろがねの空中要塞の宝箱でしか手に入らない');
     assert.ok(it.desc && C8C_ITEM_KANA[id] && ITEM_KANA[id], id);
     assert.ok(!(it.resist?.water < 1), `${id}: 水に 強い 装備は 作らない`);
   }
@@ -538,7 +538,7 @@ test('宝箱: くろがねの 空中ようさい 1〜8階に ★5の 装備 1つ
   assert.ok(ITEMS.c8ct_propeller_fan.atk < ITEMS.c8p_parrot_fan.atk && ITEMS.c8ct_star_staff.atk < ITEMS.c8k_magic_staff.atk);
 });
 
-test('ボスの 品・時をこえる手紙の ごほうび: いちばん 強い つえ・ツメ・オノ。名前は かぶらない', () => {
+test('ボスの 品・時をこえる手紙の ごほうび: 一番 強い つえ・ツメ・オノ。名前は かぶらない', () => {
   for (const [boss, [acc, weapon]] of Object.entries(C8C_DROPS)) {
     const m = MONSTERS[boss];
     assert.deepEqual(m.drops.boss, [acc]);
@@ -573,7 +573,7 @@ test('技の せつめい: 1文めだけで 何を するか わかる（スマ�
   }
 });
 
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は 全部 ある・大技は がめんの 真ん中に 大きく・特別な つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set(Object.values(C8C_ABILITIES).map((a) => a.anim).filter((a) => /^c8[nkw]_/.test(a)))];
   assert.ok(own.length >= 34, `${own.length}`);
@@ -594,7 +594,7 @@ test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの
   assert.equal(C8B_FINE.c8cring, C8C_FINE.c8cring);
 });
 
-test('がめん: でっかくなあれ・ヒップドロップ・ギガほのお・オノの しるし・魔法陣・ちびカメック・かけら・ぐるぐる・バナー', () => {
+test('がめん: でっかくなあれ・ヒップドロップ・ギガ炎・オノの しるし・魔法陣・ちびカメック・かけら・ぐるぐる・バナー', () => {
   for (const id of C8C_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id) && C8B_OWN_TELE.includes(id), id);
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
@@ -628,7 +628,7 @@ test('がめん: でっかくなあれ・ヒップドロップ・ギガほのお
   assert.deepEqual(sc.banners.map((b) => b[1]), ['danger', 'danger', 'combo', 'combo', 'danger', 'danger', 'danger', 'danger', 'danger', 'danger', 'danger', 'combo', 'combo', 'danger']);
 });
 
-test('背景・曲: 空中ようさいの 甲板・歯車の 部屋・大橋。曲は パートの ながさが そろう', () => {
+test('背景・曲: 空中要塞の 甲板・歯車の 部屋・大橋。曲は パートの ながさが そろう', () => {
   for (const id of ['fort_deck', 'fort_engine', 'fort_bridge']) {
     const d = battleBgSpec(id);
     assert.ok(d && d.deco === id && d.sky.length >= 3 && d.ground.length === 2, id);

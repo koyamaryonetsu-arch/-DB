@@ -136,32 +136,32 @@ export const JOB2_ABILITIES = {
   lc_madoguchi: {
     name: '窓口対応', kana: 'まどぐちたいおう', kind: 'skill', job: 'civil_local', mp: 2, target: 'enemy',
     effect: { type: 'atbSet', sub: 50, chance: 0.6, msg: '{t}は番号札を持って待っている…', failMsg: '{t}は順番を待たなかった！' },
-    desc: '「番号札をお取りください」敵1体を待たせて、行動ゲージをへらす（ボスには効きにくい）。', cast: '{a}はていねいに窓口対応をした！', anim: 'cards',
+    desc: '「番号札をお取りください」敵1体を待たせて、行動ゲージをへらす（ボスには効きにくい）。', cast: '{a}は丁寧に窓口対応をした！', anim: 'cards',
   },
   lc_bousai: {
     name: '防災訓練', kana: 'ぼうさいくんれん', kind: 'skill', job: 'civil_local', mp: 5, target: 'allies',
     effect: { type: 'buff', stats: ['def', 'breath'], mult: 1.12, dur: 30 },
-    desc: '「おさない、かけない、しゃべらない！」仲間全員の守備力が少し上がり、炎やふぶきの息のダメージが半分になる。', cast: '{a}の防災訓練！「おさない、かけない、しゃべらない！」', anim: 'guard',
+    desc: '「おさない、かけない、しゃべらない！」仲間全員の守備力が少し上がり、炎や吹雪の息のダメージが半分になる。', cast: '{a}の防災訓練！「おさない、かけない、しゃべらない！」', anim: 'guard',
   },
   lc_josetsu: {
     name: '除雪作業', kana: 'じょせつさぎょう', kind: 'skill', job: 'civil_local', mp: 4, target: 'group',
     effect: { type: 'phys', mult: 1.1, element: 'ice', status: { status: 'paralyze', chance: 0.2, turns: [1, 1] } },
-    desc: 'スコップで雪をどさっ！同じ種類の敵をまとめて氷のダメージ。こおりついて動けなくなることがある。', cast: '{a}はスコップで雪をどさっとかけた！', anim: 'ice2',
+    desc: 'スコップで雪をどさっ！同じ種類の敵をまとめて氷のダメージ。凍りついて動けなくなることがある。', cast: '{a}はスコップで雪をどさっとかけた！', anim: 'ice2',
   },
   lc_jumin: {
     name: '住民サービス', kana: 'じゅうみんさーびす', kind: 'skill', job: 'civil_local', mp: 3, target: 'ally', field: true,
     effect: { type: 'heal', base: [45, 58], thr: 18 },
-    desc: '町のみんなのために、ていねいにお世話する。仲間1人のHPを50ほど回復する。', cast: '{a}は{t}のお世話をした！', anim: 'heal1',
+    desc: '町のみんなのために、丁寧にお世話する。仲間1人のHPを50ほど回復する。', cast: '{a}は{t}のお世話をした！', anim: 'heal1',
   },
   lc_tsuukou: {
     name: '通行止め', kana: 'つうこうどめ', kind: 'skill', job: 'civil_local', mp: 5, target: 'group',
     effect: { type: 'status', status: 'paralyze', chance: 0.4, turns: [1, 2] },
-    desc: '「この先、通行止め！」同じ種類の敵を足止めして、動けなくすることがある。', cast: '{a}は通行止めのかんばんを立てた！', anim: 'debuff',
+    desc: '「この先、通行止め！」同じ種類の敵を足止めして、動けなくすることがある。', cast: '{a}は通行止めの看板を立てた！', anim: 'debuff',
   },
   lc_yurukyara: {
     name: 'ゆるキャラ', kana: 'ゆるきゃら', kind: 'skill', job: 'civil_local', mp: 6, target: 'enemies',
     effect: { type: 'status', status: 'confuse', chance: 0.35, turns: [1, 3] },
-    desc: '町のゆるキャラがおうえんに来る。あまりのかわいさに、敵全体が混乱することがある。', cast: '町のゆるキャラがかけつけた！「がんばるゆる〜」', anim: 'dance',
+    desc: '町のゆるキャラが応援に来る。あまりのかわいさに、敵全体が混乱することがある。', cast: '町のゆるキャラがかけつけた！「がんばるゆる〜」', anim: 'dance',
   },
   lc_takidashi: {
     name: '炊き出し', kana: 'たきだし', kind: 'skill', job: 'civil_local', mp: 8, target: 'allies', field: true,
@@ -282,9 +282,9 @@ export const JOB2_ABILITIES = {
     desc: 'カチ、カチ！火の用心！仲間全員の守備力が上がる。', cast: 'カチ、カチ！「火の用心！」', anim: 'guard',
   },
   ff_issei: {
-    name: 'いっせい放水', kana: 'いっせいほうすい', kind: 'skill', job: 'firefighter', mp: 14, target: 'enemies',
+    name: '一斉放水', kana: 'いっせいほうすい', kind: 'skill', job: 'firefighter', mp: 14, target: 'enemies',
     effect: { type: 'phys', mult: 1.7, element: 'water', vsElement: { fire: 1.5 } },
-    desc: '消防車がそろっていっせいに放水！敵全体に大きなダメージ。炎の敵によく効く。', cast: '消防車がかけつけた！{a}たちのいっせい放水！', anim: 'water',
+    desc: '消防車がそろっていっせいに放水！敵全体に大きなダメージ。炎の敵によく効く。', cast: '消防車がかけつけた！{a}たちの一斉放水！', anim: 'water',
   },
 
   // ───────────── フルーツジッパー（カラフル・かわいい・ポップ） ─────────────
@@ -350,7 +350,7 @@ export const JOB2_ABILITIES = {
   dv_anzen: {
     name: '安全運転', kana: 'あんぜんうんてん', kind: 'skill', job: 'train_driver', mp: 8, target: 'allies',
     effect: { type: 'buff', stat: 'def', mult: 1.25, dur: 40 },
-    desc: '「安全第一！」ていねいな運転で、仲間全員の守備力が上がる。', cast: '「安全第一！」{a}は安全運転を心がけた！', anim: 'buff',
+    desc: '「安全第一！」丁寧な運転で、仲間全員の守備力が上がる。', cast: '「安全第一！」{a}は安全運転を心がけた！', anim: 'buff',
   },
   dv_tsuuka: {
     name: '通過列車', kana: 'つうかれっしゃ', kind: 'skill', job: 'train_driver', mp: 7, target: 'enemy',
@@ -360,7 +360,7 @@ export const JOB2_ABILITIES = {
   dv_renketsu: {
     name: '連結', kana: 'れんけつ', kind: 'skill', job: 'train_driver', mp: 10, target: 'enemies',
     effect: { type: 'phys', mult: 0.89, hits: 4, random: true },
-    desc: '車両をつぎつぎつないで体当たり。4回、敵にランダムで当たる。', cast: 'ガッチャン！{a}は車両を連結した！', anim: 'train',
+    desc: '車両を次々つないで体当たり。4回、敵にランダムで当たる。', cast: 'ガッチャン！{a}は車両を連結した！', anim: 'train',
   },
   dv_saikou: {
     name: '最高速度', kana: 'さいこうそくど', kind: 'skill', job: 'train_driver', mp: 15, target: 'enemies',

@@ -35,12 +35,12 @@ export const KIZUNA_PTA = {
     ptk_onite: {
       name: 'PTAのおにの手', kana: 'ぴーてぃーえーのおにのて', kind: 'skill', job: 'pta_kaichou', mp: 3, target: 'self', role: 'sup',
       effect: { type: 'oniHand', max: 0.9 },
-      desc: 'おにの手のふういんをとく。自分の番が来るたびに、物理の攻撃のダメージが15%ずつ上がるが、HPが少しずつへる。もう一度使うと、ふういんしなおす。', cast: '{a}は、エプロンのひもをきゅっとしめて、おにの手を出した…！', anim: 'charge',
+      desc: 'おにの手の封印をとく。自分の番が来るたびに、物理の攻撃のダメージが15%ずつ上がるが、HPが少しずつへる。もう一度使うと、封印しなおす。', cast: '{a}は、エプロンのひもをきゅっとしめて、おにの手を出した…！', anim: 'charge',
     },
     ptk_genkotsu: {
       name: 'おにの手・げんこつ', kana: 'おにのてげんこつ', kind: 'skill', job: 'pta_kaichou', mp: 10, target: 'enemy',
       effect: { type: 'phys', mult: 1.15, hits: 2, vsRace: GHOST, oni: true },
-      desc: 'おにの手で、ごつんごつんと2回げんこつ。敵1体に2回ダメージ。ゆうれい・アンデッド・悪魔には、とても強い。', cast: '{a}「悪い子には、げんこつです！」', anim: 'r83b_renda',
+      desc: 'おにの手で、ごつんごつんと2回げんこつ。敵1体に2回ダメージ。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}「悪い子には、げんこつです！」', anim: 'r83b_renda',
     },
     ptk_tsuiteru: {
       name: '会長がついてる', kana: 'かいちょうがついてる', kind: 'skill', job: 'pta_kaichou', mp: 20, target: 'deadAlly', role: 'heal',
@@ -80,16 +80,16 @@ export const KIZUNA_PTA = {
           { type: 'heal', target: 'allies', base: [70, 90], thr: 45 },
         ],
       },
-      desc: 'PTAのみんなと、いっせいに動く。おにの手で、敵にばらばらに3回げんこつをして、攻撃力を下げる（ゆうれい・アンデッド・悪魔には、もっと強い）。次の自分の番まで仲間全員をかばい、お弁当で仲間全員のHPも回復する。',
+      desc: 'PTAのみんなと、一斉に動く。おにの手で、敵にばらばらに3回げんこつをして、攻撃力を下げる（幽霊・アンデッド・悪魔には、もっと強い）。次の自分の番まで仲間全員をかばい、お弁当で仲間全員のHPも回復する。',
       cast: '{a}「PTA、総出動！子どもたちは、みんなで守る！」', anim: 'pta_kaichou_sig',
     },
   },
   hira: {
     abilities: {
       hi_pta_bazaar: {
-        name: 'バザーの大そうじ', kana: 'ばざーのおおそうじ', kind: 'skill', job: 'pta_kaichou', hirameki: true, mp: 20, target: 'enemies',
+        name: 'バザーの大掃除', kana: 'ばざーのおおそうじ', kind: 'skill', job: 'pta_kaichou', hirameki: true, mp: 20, target: 'enemies',
         effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.35, dispel: true }, { type: 'debuff', stat: 'def', mult: 0.8, dur: 40, chance: 0.7 }] },
-        desc: 'バザーの前の大そうじ。ほうきで敵全体をはたいて、強くなる力を消し、守備力も下げる。', cast: '{a}「バザーの前に、全部きれいにするよ！」', anim: 'kizuna_bazaar',
+        desc: 'バザーの前の大掃除。ほうきで敵全体をはたいて、強くなる力を消し、守備力も下げる。', cast: '{a}「バザーの前に、全部きれいにするよ！」', anim: 'kizuna_bazaar',
       },
     },
     conds: { hi_pta_bazaar: { from: { ptk_genkotsu: 10, ptk_shikaru: 6 } } },

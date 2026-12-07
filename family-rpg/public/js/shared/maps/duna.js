@@ -350,7 +350,7 @@ function castle() {
       { id: 'sc1_e', x: 27, y: 10, gold: 2600 },
       { id: 'sc1_hall', x: 3, y: 17, item: 'moonherb', n: 3 },
     ],
-    signs: [{ ...C.sign1, text: '石のかべに、古い文字がきざまれている。\n「ふたつの石の板を、同時にふむべし。\nひとりで開くこと、かなわず。友と心を合わせよ」' }],
+    signs: [{ ...C.sign1, text: '石のかべに、古い文字がきざまれている。\n「ふたつの石の板を、同時にふむべし。\n一人で開くこと、かなわず。友と心を合わせよ」' }],
     warps: [
       { x: C.exit1.x, y: C.exit1.y, to: { map: 'duna', x: DUNA_POS.castleDoor.x + 0.5, y: DUNA_POS.castleDoor.y + 1.6, dir: 'down' } },
       { x: C.up1.x, y: C.up1.y, to: { map: 'sand_castle2', x: C.down2.x + 0.5, y: C.down2.y - 0.6, dir: 'up' } },

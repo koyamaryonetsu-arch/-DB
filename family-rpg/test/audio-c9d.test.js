@@ -207,7 +207,7 @@ test('第93回 F: 強拍で ぶつからない・にごらない（0こ）', () 
   }
 });
 
-test('第93回 F: ふたごの道は 左右で よび合い、apartStage 1 で ふしが 片方だけに なる', () => {
+test('第93回 F: 双子の道は 左右で よび合い、apartStage 1 で ふしが 片方だけに なる', () => {
   const tr = _TRACKS.c9d_lane;
   const c = compileTrack(tr);
   const lead = 0;
@@ -402,7 +402,7 @@ test('第93回 F: 第1章の おわりは スピカの歌の 1ふしめ・53 秒
   assert.ok(eng.player.done(90), 'おわる');
   const sec = (16 * 16 * 60) / c.bpm / 4;
   assert.ok(Math.abs(eng.player.endT - sec) < 1e-6, `16小節 = ${sec.toFixed(1)} 秒 ${eng.player.endT}`);
-  assert.ok(Math.max(...log.map((x) => x.t)) < sec, 'さいごの 音は おわりより 前');
+  assert.ok(Math.max(...log.map((x) => x.t)) < sec, '最後の 音は おわりより 前');
 });
 
 test('第93回 F: 前の音 用の ch・今まで の 曲は かわって いない', () => {

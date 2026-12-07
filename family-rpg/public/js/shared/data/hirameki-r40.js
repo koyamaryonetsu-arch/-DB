@@ -15,12 +15,12 @@ export const HIRA_R40_ABILITIES = {
   hi_ryuma_juuji: sk('ryumajin', {
     name: '竜魔の十字斬り', kana: 'りゅうまのじゅうじぎり', mp: 20, target: 'enemy',
     effect: { type: 'phys', mult: 1.9, hits: 2, element: 'bolt' },
-    desc: 'いなずまをまとった剣で、たてと横に十字に切る。敵1体に2回、雷の大ダメージ。', cast: '{a}の剣が、十字にひらめいた！', anim: 'gigabreak',
+    desc: '稲妻をまとった剣で、たてと横に十字に切る。敵1体に2回、雷の大ダメージ。', cast: '{a}の剣が、十字にひらめいた！', anim: 'gigabreak',
   }),
   hi_ryuma_tsubasa: sk('ryumajin', {
-    name: '竜闘気の大つばさ', kana: 'どらごにっくおーらのおおつばさ', mp: 18, target: 'enemies',
+    name: '竜闘気の大翼', kana: 'どらごにっくおーらのおおつばさ', mp: 18, target: 'enemies',
     effect: { type: 'phys', mult: 1.6, element: 'wind' },
-    desc: '竜闘気をつばさのように大きく広げて、はばたく。敵全体に風のダメージ。', cast: '{a}の背中に、竜闘気の大きなつばさが広がった！', anim: 'wind2',
+    desc: '竜闘気を翼のように大きく広げて、はばたく。敵全体に風のダメージ。', cast: '{a}の背中に、竜闘気の大きなつばさが広がった！', anim: 'wind2',
   }),
   // ネオ・クイーン・セレニティ: クリスタルの 都の 朝と、銀色の 月
   hi_yoake: sk('neo_queen', {

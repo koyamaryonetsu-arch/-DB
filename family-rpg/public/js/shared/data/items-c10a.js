@@ -34,7 +34,7 @@ const K = C10A_K, SK = C10A_SHOP_K;
 // ───── ながれ星のくぼ地の 武具屋に 足す 品（ランク10・★1。幕の クリアの あと）─────
 const SHOP = {
   c10as_mail: { ...A('heavy', 0, SK.lo), name: 'ふた色のよろい', price: 43800, bonus: { hp: 20 }, desc: '赤と緑の、2つの星の音の色にそめた、よろい。HPが少し上がる。' },
-  c10as_robe: { ...A('robe', 0, SK.mid), name: 'ふた色のローブ', price: 41600, bonus: { mag: 8 }, desc: '赤と緑の糸で、ていねいにおったローブ。魔力が少し上がる。' },
+  c10as_robe: { ...A('robe', 0, SK.mid), name: 'ふた色のローブ', price: 41600, bonus: { mag: 8 }, desc: '赤と緑の糸で、丁寧におったローブ。魔力が少し上がる。' },
   c10as_shield: { ...S(0, SK.mid), name: 'ふた色のたて', price: 40800, desc: '赤と緑の、2つの星がならんだ、まるいたて。' },
   c10as_helm: { ...H(true, 0, SK.hi), name: 'ふた色のかぶと', price: 42200, bonus: { def: 6 }, desc: '赤と緑の、はねかざりのついたかぶと。守りが少し上がる。' },
 };
@@ -48,7 +48,7 @@ const TREASURE = {
   // おまけの 部屋（赤の 道。緑の 音で つるが のびる かべの 先）
   c10rt_vine_gi: { ...A('gi', 4, K.rBonus), ...TR, name: 'つるまきの道着', bonus: { agi: 16, str: 14 }, resist: { fire: 0.85, wind: 0.9 }, desc: '緑のつるが、くるくるまきついた道着。素早さと力が上がる。炎に少し強い。' },
   // 緑: 大地の下の 根の国
-  c10gt_root_robe: { ...A('robe', 4, K.g3), ...TG, name: '根の国のローブ', bonus: { mag: 18, heal: 16 }, resist: { poison: 0.7, sleep: 0.8 }, desc: '光るほうしのもようの、やわらかいローブ。魔力と回復の力が上がる。毒とねむりに強い。' },
+  c10gt_root_robe: { ...A('robe', 4, K.g3), ...TG, name: '根の国のローブ', bonus: { mag: 18, heal: 16 }, resist: { poison: 0.7, sleep: 0.8 }, desc: '光るほうしの模様の、やわらかいローブ。魔力と回復の力が上がる。毒とねむりに強い。' },
   c10gt_tree_shield: { ...S(4, K.g6), ...TG, name: '大木のたて', bonus: { hp: 54 }, resist: { wind: 0.85, light: 0.9 }, desc: '根の国の大木の、かたい木の皮でできたたて。HPが上がる。風に少し強い。' },
   // おまけの 部屋（緑の 道。赤の 音で 火の 花が さく 所）
   c10gt_flower_hat: { ...H(false, 4, K.gBonus), ...TG, name: '火の花のぼうし', bonus: { hp: 48, mag: 14, heal: 12 }, resist: { ice: 0.85 }, desc: 'こおったつぼみが、ぱっと開いた火の花のぼうし。HPと魔力が上がる。氷に少し強い。' },

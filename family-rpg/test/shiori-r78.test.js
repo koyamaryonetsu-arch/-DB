@@ -80,7 +80,7 @@ test('はじめたばかり: 序章・物語の おすすめ 1つ・開いて �
   assert.match(s.recs[0].text, /ホシフル村/);
 });
 
-test('第3章の とちゅう: 部・章・名前・開いた しくみの 数え方・おすすめ', () => {
+test('第3章の 途中: 部・章・名前・開いた しくみの 数え方・おすすめ', () => {
   const c = mid();
   const s = shioriOf(c);
   assert.equal(s.story.label, '第1部 第3章');
@@ -112,12 +112,12 @@ test('第3章の とちゅう: 部・章・名前・開いた しくみの 数�
   assert.ok(s.recs.some((r) => r.go === 'monarena'));
 });
 
-test('第8章まで 進んだ: 第2部 第8章 第3幕・いらい・闘技場・宝の地図・メダル・限界とっぱ', () => {
+test('第8章まで 進んだ: 第2部 第8章 第3幕・いらい・闘技場・宝の地図・メダル・限界突破', () => {
   const c = adv();
   const s = shioriOf(c);
   assert.equal(s.story.label, '第2部 第8章 第3幕');
   assert.equal(s.story.title, '千年の約束');
-  assert.equal(s.story.actTitle, 'くろがねの空中ようさい');
+  assert.equal(s.story.actTitle, 'くろがねの空中要塞');
   assert.ok(s.story.where);
   for (const id of ['board', 'side', 'arena', 'monarena', 'tmap', 'sd', 'jobs', 'zukan', 'medal', 'chest']) assert.ok(T(s, id), id);
   // お仕事いらい: 開いた はり紙 ぜんぶ（第8章 第3幕までで 32まい）
@@ -183,7 +183,7 @@ test('ネタバレ: 幕の 名前は その 幕の はじまりを 見た あと
   assert.equal(p.label, '第2部 第8章 第3幕');
   assert.equal(p.actTitle, '');
   c.flags.c8c_arrive = true;
-  assert.equal(storyPlace(c).actTitle, 'くろがねの空中ようさい');
+  assert.equal(storyPlace(c).actTitle, 'くろがねの空中要塞');
   // 第7章の はじめ
   const d = mk('c7_start');
   assert.equal(storyPlace(d).label, '第2部 第7章 第1幕');

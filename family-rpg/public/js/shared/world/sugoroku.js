@@ -345,7 +345,7 @@ function land(ctx, moved = false) {
       ctx.say(`後ろへ${sq.n}マス…`);
       return walkBack(ctx, sq.n);
     case 'warp':
-      ctx.say('ワープのマス！\nふしぎな光につつまれた…！', 'warp');
+      ctx.say('ワープのマス！\n不思議な光につつまれた…！', 'warp');
       return jump(ctx, sq.to, 'warp');
     case 'event': return event(ctx, moved);
     case 'battle': return startBattlePending(ctx, null);
@@ -376,7 +376,7 @@ function land(ctx, moved = false) {
     }
     case 'dragon':
       run.pending = { kind: 'dragon', options: (Array.isArray(sq.to) ? sq.to : [sq.to]).filter((i) => Number.isInteger(i)) };
-      ctx.say('竜の背のマス！\n大きな竜が、せなかに乗せてくれるという。\nどこへ連れていってもらう？');
+      ctx.say('竜の背のマス！\n大きな竜が、背中に乗せてくれるという。\nどこへ連れていってもらう？');
       return 'pending';
     case 'sand':
       run.rolls += 2;
@@ -412,7 +412,7 @@ function trap(ctx, kind) {
         ctx.c.gold -= n;
         run.gold -= n;
         ctx.say(`${TRAP_TEXT.thief}\n（${fmt(n)}ゴールドへった）`, 'buzz');
-      } else ctx.say('わなだ！どろぼうがあらわれた！\nでも、ぬすまれる物は何もなかった。');
+      } else ctx.say('わなだ！泥棒があらわれた！\nでも、ぬすまれる物は何もなかった。');
       break;
     }
     case 'pit':
@@ -485,10 +485,10 @@ function event(ctx, moved = false) {
     case 'warp': {
       const to = aheadSquare(b, run, rng.int(2, 6));
       if (to === run.pos) {
-        ctx.say('？？？のマス！\nふしぎな光が…すぐに消えてしまった。');
+        ctx.say('？？？のマス！\n不思議な光が…すぐに消えてしまった。');
         break;
       }
-      ctx.say('？？？のマス！\nふしぎな光につつまれて、前のマスへ飛ばされた！', 'warp');
+      ctx.say('？？？のマス！\n不思議な光につつまれて、前のマスへ飛ばされた！', 'warp');
       return jump(ctx, to, 'warp');
     }
     case 'ticket':
@@ -607,7 +607,7 @@ function cheer(ctx) {
   const names = Object.values(world.data?.characters || {}).filter((x) => x && x !== c && x.id !== c.id && typeof x.name === 'string' && x.name).map((x) => x.name);
   const who = names.length ? names[rng.int(0, names.length - 1)] : 'すごろく場のみんな';
   ctx.ops.push({ op: 'cheer', name: who });
-  const head = `家族のおうえんのマス！\n${who}の声がとどいた！「がんばれー！」`;
+  const head = `家族の応援のマス！\n${who}の声がとどいた！「がんばれー！」`;
   const kind = weighted(rng, [['roll', 2], ['heal', 1.5], ['gold', 1.5], ['coins', 1]]);
   if (kind === 'roll') {
     run.rolls += 1;

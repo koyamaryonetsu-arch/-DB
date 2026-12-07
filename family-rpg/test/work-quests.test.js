@@ -122,7 +122,7 @@ test('マップ: ユノハの宿屋の2階（階段で行き来）・ハミル�
     assert.equal(effectiveTile(south, b.x, b.y, oasis), T.BROKEN_BRIDGE);
     assert.equal(effectiveTile(south, b.x, b.y, (f) => oasis(f) || f === WQ.bridgeBuilt), T.BRIDGE_H);
     assert.ok(isBlocked(south, b.x, b.y, oasis) && !isBlocked(south, b.x, b.y, (f) => oasis(f) || f === WQ.bridgeBuilt));
-    assert.ok([T.DIRT, T.WATER].includes(effectiveTile(south, b.x, b.y, () => false)), '第4章の とちゅうは 今までの 池');
+    assert.ok([T.DIRT, T.WATER].includes(effectiveTile(south, b.x, b.y, () => false)), '第4章の 途中は 今までの 池');
     assert.equal(effectiveTile(south, b.x, b.y, (f) => f === 'c4_scorpion'), T.WATER, '水が もどった 池（第1部クリアの 前）');
   }
   // 橋の 両はしは 岸（池の 外に 出られる）
@@ -138,11 +138,11 @@ test('マップ: ユノハの宿屋の2階（階段で行き来）・ハミル�
 });
 
 // ───── 6. 歌の ステージ ─────
-test('砂の港ドゥナの歌のステージ: そうじ・衣装・町の人の声 → 歌をえらぶ（まちがえてもやり直し）→ さいごの歌（やり直し）→ ごほうび。アイドルがいないと歌えない', async () => {
+test('砂の港ドゥナの歌のステージ: 掃除・衣装・町の人の声 → 歌をえらぶ（まちがえてもやり直し）→ 最後の歌（やり直し）→ ごほうび。アイドルがいないと歌えない', async () => {
   const { bot, c } = await setup(411, { job: 'warrior' });
   const qd = W.stage;
   let msgs = await talkTo(bot, 'fq_stage_boss', [0]);
-  assert.ok(c.flags[WQ.stageStart] && said(msgs, /歌とおどりのとくいな人/));
+  assert.ok(c.flags[WQ.stageStart] && said(msgs, /歌とおどりの得意な人/));
   assert.equal(q(c, qd.name).find, 'fq_stage_dusty');
   await talkTo(bot, 'fq_stage_dusty', [0]);
   assert.ok(c.flags[WQ.stageClean], 'ステージの 砂は だれでも はらえる');
@@ -261,7 +261,7 @@ test('ハネノの町の名物動画: 名物を3つさつえい → 動画の組
 });
 
 // ───── 10. 宿の 大そうじ ─────
-test('湯煙宿の大そうじ: まど・コンロ・物置のたな（つららコウモリ）をそうじ（まちがえてもやり直し）・子どもの話 → ごはん（やり直し）→ ごほうび。おかんがいないとそうじできない', async () => {
+test('湯煙宿の大掃除: まど・コンロ・物置のたな（つららコウモリ）を掃除（まちがえてもやり直し）・子どもの話 → ごはん（やり直し）→ ごほうび。おかんがいないと掃除できない', async () => {
   const { bot, c } = await setup(415, { job: 'warrior' });
   const qd = W.inn;
   await talkTo(bot, 'fq_inn_okami', [0]);
@@ -296,14 +296,14 @@ test('湯煙宿の大そうじ: まど・コンロ・物置のたな（つらら
 });
 
 // ───── 11. 手品ショー ─────
-test('王都のお祭りの手品ショー: シルクハット・トランプ・白いハト → 手品のじゅんばん（やり直し）→ たねはひみつ（やり直し）→ ごほうび。手品師がいないとショーに出られない', async () => {
+test('王都のお祭りの手品ショー: シルクハット・トランプ・白いハト → 手品の順番（やり直し）→ たねは秘密（やり直し）→ ごほうび。手品師がいないとショーに出られない', async () => {
   const { bot, c } = await setup(416, { job: 'priest' });
   const qd = W.magic;
   await talkTo(bot, 'fq_magic_host', [0]);
   assert.ok(c.flags[WQ.magicStart]);
   assert.equal(q(c, qd.name).find, 'fq_magic_man');
   let msgs = await talkTo(bot, 'fq_magic_man');
-  assert.ok(c.keyItems.includes('fq_silk_hat') && said(msgs, /いちばんすごい手品は、最後/));
+  assert.ok(c.keyItems.includes('fq_silk_hat') && said(msgs, /一番すごい手品は、最後/));
   await talkTo(bot, 'fq_magic_vendor');
   assert.ok(c.keyItems.includes('fq_cards'));
   // ハト: おいかけると にげる → そっと だき上げる
@@ -318,7 +318,7 @@ test('王都のお祭りの手品ショー: シルクハット・トランプ・
   assert.ok(said(msgs, /手品師の人が、パーティーに/) && !c.flags[WQ.magicOrder]);
   c.job = 'kaito_kid'; // 手品師 → 怪盗 → 怪盗キッド
   msgs = await talkTo(bot, 'fq_magic_host', pick([0, 1, 2]));
-  assert.ok(!c.flags[WQ.magicOrder] && said(msgs, /もう一度、ショーを/), 'いちばんすごい手品が 先 → やり直し');
+  assert.ok(!c.flags[WQ.magicOrder] && said(msgs, /もう一度、ショーを/), '一番すごい手品が 先 → やり直し');
   msgs = await talkTo(bot, 'fq_magic_host', [...pick(MAGIC_ORDER), wrong(MAGIC_SECRET_ANSWER)]);
   assert.ok(c.flags[WQ.magicOrder] && !c.flags[qd.done] && said(msgs, /もう一度、ショーを/), 'たねを 話す → やり直し');
   await rewarded(bot, c, qd, async () => {
@@ -353,12 +353,12 @@ test('お仕事いらい板: 17まいの 張り紙は 3ページ（ページ送�
   assert.match(menus[3][1], /2\/3ページ/, '読んだら 2ページ目に もどる');
   assert.match(menus[4][1], /1\/3ページ/);
   assert.equal(menus[4][2].at(-2), 'つぎのページへ');
-  assert.equal(menus[0][2][5], '砂の港ドゥナの歌のステージ', '1ページ目の さいごは 新しい 1まい目');
+  assert.equal(menus[0][2][5], '砂の港ドゥナの歌のステージ', '1ページ目の 最後は 新しい 1まい目');
   assert.ok(!bot.s.busy);
 });
 
 // ───── 戦いの 強さ・絵 ─────
-test('戦い: 砂ガニ（2ひき）と つららコウモリ（3びき）は 第1部クリアのころの 4人・2人なら 完全オートで 勝てる。ひとり（戦士）でも 勝てる', () => {
+test('戦い: 砂ガニ（2ひき）と つららコウモリ（3びき）は 第1部クリアのころの 4人・2人なら 完全オートで 勝てる。一人（戦士）でも 勝てる', () => {
   for (const id of ['fq_crab', 'fq_bat']) {
     const e = FIXED_ENCOUNTERS[id];
     assert.ok(e && !e.boss && e.canFlee === false, id);

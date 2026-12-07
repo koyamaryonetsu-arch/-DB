@@ -145,7 +145,7 @@ test('C: 配合の ながれ（受け継ぐ 技 → 名前 → たしかめ）�
   assert.match(src('js/client/ui/dom.js'), /if \(a === 'a'\) done\(field\.value\.trim\(\)\); else if \(a === 'b'\) done\(null\);/);
 });
 
-test('A: 4人いじょうの 旅は メニューの 上を 小さく（.fm-head.many・HP の バー・スマホの たてだけ）', () => {
+test('A: 4人以上の 旅は メニューの 上を 小さく（.fm-head.many・HP の バー・スマホの たてだけ）', () => {
   const s = src('js/client/ui/menu.js');
   const up = s.slice(s.indexOf('  updateHead() {'), s.indexOf('  close() {'));
   assert.match(up, /classList\.toggle\('many', rows\.length >= 4\)/);

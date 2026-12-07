@@ -183,7 +183,7 @@ Object.assign(GEAR_SETS, {
     items: ['r88_nb_kannon', 'r88_nb_suisho', 'r88_nb_nenju'],
     rule: 'own',
     tiers: [
-      { n: 3, fx: [{ k: 'slay_spirit', v: 5 }], text: '3つとも持って、1つでもつけていると、ゆうれいキラー+5' },
+      { n: 3, fx: [{ k: 'slay_spirit', v: 5 }], text: '3つとも持って、1つでもつけていると、幽霊キラー+5' },
     ],
   },
 });
@@ -240,7 +240,7 @@ Object.assign(GEAR_SETS, {
     items: ['r88_db_ball1', 'r88_db_ball2', 'r88_db_ball3', 'r88_db_ball4', 'r88_db_ball5', 'r88_db_ball6', 'r88_db_ball7'],
     rule: 'own',
     tiers: [
-      { n: 7, title: 'ドラゴンボールを集めし者', text: '7つ全部持つと、称号「ドラゴンボールを集めし者」。星見の丘のさいだんで、ねがいを1つかなえてもらえる' },
+      { n: 7, title: 'ドラゴンボールを集めし者', text: '7つ全部持つと、称号「ドラゴンボールを集めし者」。星見の丘の祭壇で、ねがいを1つかなえてもらえる' },
     ],
   },
   // ── ドラゴンボール: ポタラ（2つで 1組。同じ 品を 2人で）──
@@ -316,7 +316,7 @@ Object.assign(GEAR_SETS, {
     items: ['r88_fz_mark_wind', 'r88_fz_mark_fire', 'r88_fz_mark_water', 'r88_fz_mark_earth'],
     rule: 'own',
     tiers: [
-      { n: 4, title: '第5のせいれい', text: '4つ全部持つと、称号「第5のせいれい」。白銀の湖の北のほとりの、氷の石の台へ行くと……？' },
+      { n: 4, title: '第5の精霊', text: '4つ全部持つと、称号「第5の精霊」。白銀の湖の北のほとりの、氷の石の台へ行くと……？' },
     ],
   },
 });
@@ -336,7 +336,7 @@ Object.assign(GEAR_SETS, {
       { n: 2, resist: ABAN_RES(0.8), text: 'パーティーで2つつけると、もっとかかりにくい' },
       { n: 3, resist: ABAN_RES(0.7), text: 'パーティーで3つつけると、もっとかかりにくい' },
       { n: 4, resist: ABAN_RES(0.6), text: 'パーティーで4つつけると、とてもかかりにくい' },
-      { n: 5, resist: ABAN_RES(0.5), text: 'パーティーで5つ全部つけると、いちばんかかりにくい' },
+      { n: 5, resist: ABAN_RES(0.5), text: 'パーティーで5つ全部つけると、一番かかりにくい' },
     ],
   },
   tenchi_matou: {
@@ -353,7 +353,7 @@ Object.assign(GEAR_SETS, {
     rule: 'own',
     tiers: [
       { n: 3, rule: 'wear', bonus: { str: 10, mag: 10 }, text: '1人が3ついじょうつけると、攻撃力と攻撃魔力+10' },
-      { n: 5, title: 'ロトの血をひく者', text: '5つ全部持つと、称号「ロトの血をひく者」。まぼろしの回廊の、竜王のひ孫にちょうせんできる' },
+      { n: 5, title: 'ロトの血をひく者', text: '5つ全部持つと、称号「ロトの血をひく者」。まぼろしの回廊の、竜王のひ孫に挑戦できる' },
     ],
   },
   tenku: {
@@ -403,7 +403,7 @@ Object.assign(GEAR_SETS, {
     tiers: [
       { n: 3, title: 'ジムめぐりのトレーナー', text: '3つ持つと、称号「ジムめぐりのトレーナー」' },
       { n: 6, title: 'うでききのトレーナー', text: '6つ持つと、称号「うでききのトレーナー」' },
-      { n: 8, title: 'ポケモンリーグのちょうせん者', text: '8つ全部持つと、称号「ポケモンリーグのちょうせん者」。まぼろしの回廊の、チャンピオン・ワタルにちょうせんできる' },
+      { n: 8, title: 'ポケモンリーグの挑戦者', text: '8つ全部持つと、称号「ポケモンリーグの挑戦者」。まぼろしの回廊の、チャンピオン・ワタルに挑戦できる' },
     ],
   },
 });
@@ -438,11 +438,11 @@ Object.assign(GEAR_SETS, {
 //     組の ちがう 品を べつべつの 2人が つけて いると、つけて いる 2人だけに その 段の 強さ（戦いの 中だけ）
 Object.assign(GEAR_SETS, {
   kagami_renge: {
-    name: '鏡蓮華の指輪とうでわ',
+    name: '鏡蓮華の指輪と腕輪',
     items: ['r88_fr_ring', 'r88_fr_bangle'],
     rule: 'pair',
     tiers: [
-      { n: 2, bonus: { hp: 60 }, text: '指輪とうでわを、2人が1つずつつけると、戦いの間、その2人の最大HP+60' },
+      { n: 2, bonus: { hp: 60 }, text: '指輪と腕輪を、2人が1つずつつけると、戦いの間、その2人の最大HP+60' },
     ],
   },
 });

@@ -566,7 +566,7 @@ function darkCheck(b, ev, but = null) {
   if (!trialConf(h, b).lose) {
     if (ev && !h.c9h.darkSaid) {
       h.c9h.darkSaid = true;
-      post(ev).push('あたりが、まっくらになってしまった…。（ともしびがつくまで、夜明けは近づかない。スピカの光を待とう）');
+      post(ev).push('あたりが、真っ暗になってしまった…。（ともしびがつくまで、夜明けは近づかない。スピカの光を待とう）');
     }
     return;
   }

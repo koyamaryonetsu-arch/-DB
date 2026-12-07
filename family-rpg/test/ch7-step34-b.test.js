@@ -179,7 +179,7 @@ test('絵: 新しい 絵 2しゅ・のこり 3しゅは 今の 絵の 色がえ�
 });
 
 // ───────────── ジョリーホック号 ─────────────
-test('ジョリーホック号: 満ち潮の しるしが 1つずつ へり、のこり 1つで 次の 番に かならず いっせい砲げき（身を 守ると 半分）→ 引き潮で のり上げ', () => {
+test('ジョリーホック号: 満ち潮の しるしが 1つずつ へり、のこり 1つで 次の 番に かならず 一斉砲げき（身を 守ると 半分）→ 引き潮で のり上げ', () => {
   const tc = MONSTERS[C7_REEF].c7s.tide;
   const b = bossBattle('reef');
   const s = b.enemies[0];
@@ -240,7 +240,7 @@ test('ジョリーホック号: のり上げて いる 間は 受ける ダメ�
   assert.ok(s.c7tide.left <= tc.p2High - 1);
 });
 
-test('ジョリーホック号: 知っている 人は 砲げきの 前に 守り、のり上げの 間は いちばん 大きい 攻撃。ふつうの オートは HPが へっていれば よく 守る', () => {
+test('ジョリーホック号: 知っている 人は 砲げきの 前に 守り、のり上げの 間は 一番 大きい 攻撃。ふつうの オートは HPが へっていれば よく 守る', () => {
   const b = bossBattle('reef');
   const s = b.enemies[0];
   b.knowsCh6 = true;
@@ -269,7 +269,7 @@ test('ジョリーホック号: 知っている 人は 砲げきの 前に 守�
   for (let i = 0; i < 40; i++) if (c7sPlan(b2, h2, decideAlly)?.type === 'defend') guards++;
   assert.ok(guards > 10 && guards < 40, `守った ${guards}/40`);
   h2.hp = h2.maxHp;
-  assert.equal(c7sPlan(b2, h2, decideAlly), null, `HPが ${AUTO_GUARD.hp} いじょうは 守らない`);
+  assert.equal(c7sPlan(b2, h2, decideAlly), null, `HPが ${AUTO_GUARD.hp} 以上は 守らない`);
   // 落とす物
   assert.equal(monsterDrops(C7_REEF).filter((x) => x.kind === 'boss').length, 1);
 });
@@ -311,7 +311,7 @@ test('ホック船長: every 回めに 板わたりの号令（1人が 板の上
   assert.equal(plankWho(b, cap), null);
 });
 
-test('ホック船長: 助けないと 次に 船長が 動いた ときに ドボン（戦えなくなる）＋ 大波（身を 守ると 半分）。合体技の よやくの 組を ねらって 手を ひきはなす', () => {
+test('ホック船長: 助けないと 次に 船長が 動いた ときに ドボン（戦えなくなる）＋ 大波（身を 守ると 半分）。合体技の 予約の 組を ねらって 手を ひきはなす', () => {
   const b = bossBattle('light');
   const cap = b.enemies[0];
   const who = b.get(effect(b, cap, PLANK).c7sPlank.who);
@@ -473,7 +473,7 @@ test('技の せつめい: 1文めだけで 何を するか わかる（スマ�
   }
 });
 
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は 全部 ある・大技は がめんの 真ん中に 大きく・特別な つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set(Object.values(C7S_ABILITIES).map((a) => a.anim).filter((a) => /^a7[srly]_/.test(a)))];
   assert.ok(own.length >= 25, `${own.length}`);

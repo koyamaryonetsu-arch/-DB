@@ -54,7 +54,7 @@ const pctText = (c) => `${Math.round(oniPct(c) * 100)}%`;
 function seal(c, ev, line) {
   if (!c.oni) return false;
   delete c.oni;
-  ev.lines.push(line || `${c.name}は、おにの手をふういんしなおした。`);
+  ev.lines.push(line || `${c.name}は、おにの手を封印しなおした。`);
   ev.oniOff = c.id;
   ev.upd.push(c);
   return true;
@@ -80,7 +80,7 @@ export function r83bTurnStart(b, c, ev) {
   }
   // あぶない: HP を へらさず ふういんに もどす
   if (c.hp <= c.maxHp * ONI_SAFE) {
-    seal(c, ev, `${c.name}のおにの手が、ふういんにもどった！（HPがあぶない）`);
+    seal(c, ev, `${c.name}のおにの手が、封印にもどった！（HPがあぶない）`);
     return;
   }
   c.oni.lv = Math.min(maxSteps(c), c.oni.lv + 1);
@@ -106,7 +106,7 @@ export function r83bEffect(b, c, a, eff, ev, targets) {
         return true;
       }
       c.oni = { lv: 1, awake: 0, max: eff.max || 0.6 };
-      ev.lines.push(`おにの手のふういんがとけた！（物理の攻撃+${pctText(c)}。番ごとに強くなるが、HPがへっていく）`);
+      ev.lines.push(`おにの手の封印がとけた！（物理の攻撃+${pctText(c)}。番ごとに強くなるが、HPがへっていく）`);
       ev.oniOn = c.id;
       ev.upd.push(c);
       return true;
@@ -122,7 +122,7 @@ export function r83bEffect(b, c, a, eff, ev, targets) {
       return true;
     }
     case 'oniSeal': {
-      if (c.side === 'ally') seal(c, ev, `${c.name}のおにの手は、力を出しきって、ふういんにもどった。`);
+      if (c.side === 'ally') seal(c, ev, `${c.name}のおにの手は、力を出しきって、封印にもどった。`);
       return true;
     }
     case 'teShield': {

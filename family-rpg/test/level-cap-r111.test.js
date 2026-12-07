@@ -123,7 +123,7 @@ test('第111回 L班: 魔物の 仲間も 180 まで（ランクと ＋の 上�
   }
 });
 
-test('第111回 L班: 配合の めやすの 上限も 180（SS ＋40）。親が Lv180 でも 育ちは 上限まで', () => {
+test('第111回 L班: 配合の 目安の 上限も 180（SS ＋40）。親が Lv180 でも 育ちは 上限まで', () => {
   const A = { species: 'ss_gaia', level: 180, plus: 40 };
   const B = { species: 'ss_gaia', level: 175, plus: 40 };
   assert.equal(breedForecast(A, B, 'ss_gaia', 40).cap, 180);

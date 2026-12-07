@@ -270,7 +270,7 @@ test('名前の 約束（plan-ch7.md の 3）: 物語の すすみ・マップ�
       assert.equal(m.timePair, c7tMapId(n, true));
       assert.equal(MAPS[c7tMapId(n, true)].timePair, c7tMapId(n));
       assert.deepEqual([m.w, m.h], [MAPS[c7tMapId(n, true)].w, MAPS[c7tMapId(n, true)].h], 'おなじ 大きさ');
-      assert.ok(!MAPS[c7tMapId(n, true)].warps.length, '今の がわの かいだんは 砂で うまっている');
+      assert.ok(!MAPS[c7tMapId(n, true)].warps.length, '今の がわの 階段は 砂で うまっている');
     } else assert.equal(m.timeBlock, 'boss', '8階は 千年前だけ');
   }
   // 出現表（B）: フィールド t7_kingdom・神殿 t7_temple（休み所・ボスの 階は 出ない）
@@ -411,11 +411,11 @@ test('時の砂時計: 今の コガネ地方 ⇔ 千年前（c7_start から）
 });
 
 // ───────────── 神殿の とき方 ─────────────
-test('みどりの水の神殿: どの 階も ひとりで 下へ 行ける・時の砂時計を 使わないと 行けない 階・今の がわから もどれる', () => {
+test('みどりの水の神殿: どの 階も 一人で 下へ 行ける・時の砂時計を 使わないと 行けない 階・今の がわから もどれる', () => {
   const start = (n) => (n >= 5 ? [LETTER.start(LETTER_TEMPLE)] : []);
   for (let n = 1; n <= C7T_FLOORS; n++) {
     const r = solve(n, { start: start(n) });
-    assert.ok(r.goals.length, `${n}階: ひとりで ${n === 8 ? '広間へ' : '下へ'} 行ける`);
+    assert.ok(r.goals.length, `${n}階: 一人で ${n === 8 ? '広間へ' : '下へ'} 行ける`);
     const noShift = solve(n, { start: start(n), shift: false });
     if ([1, 2, 3, 5, 6].includes(n)) assert.ok(!noShift.goals.length, `${n}階: 時の砂時計を 使わないと 行けない`);
     else assert.ok(noShift.goals.length, `${n}階: 時の砂時計なしでも 行ける`);
@@ -448,7 +448,7 @@ test('みどりの水の神殿: どの 階も ひとりで 下へ 行ける・�
   assert.ok(r3.goals.every((g) => g.flags.includes(LEVER3)), '3階は レバーを 引いてから');
   assert.ok(!solve(5, {}).goals.length, '5階: みこの 手紙が ないと 番人は 動かない');
   assert.ok(solve(5, { start: [LETTER.start(LETTER_TEMPLE)] }).goals.every((g) => g.flags.includes(LETTER.found(LETTER_TEMPLE))));
-  assert.ok(!solve(6, { karim: false }).goals.length, '6階: ひとりで カリムも いないと 開かない');
+  assert.ok(!solve(6, { karim: false }).goals.length, '6階: 一人で カリムも いないと 開かない');
   assert.ok(solve(6, { karim: false, family: true }).goals.length, '6階: 家族 2人なら 開く');
   // 1階の 出口は 千年前の 神殿の とびらの 外
   const f1 = MAPS[c7tMapId(1)];
@@ -554,14 +554,14 @@ test('サーバー: 3階の 水門の レバー（千年前だけ）・5階 み�
   assert.ok(c.flags[TF7(6)], '6階に 来た');
 });
 
-test('6階の 水の 石: ひとり（千年前の 石で カリムに 待ってもらう）・家族 2人（1人ずつ 別の 時代で。どちらが 先でも）', { timeout: 200000 }, async () => {
+test('6階の 水の 石: 一人（千年前の 石で カリムに 待ってもらう）・家族 2人（1人ずつ 別の 時代で。どちらが 先でも）', { timeout: 200000 }, async () => {
   const P = C7T_POS[6];
   {
     const { bot, c } = await setup(7301, 'c7_temple', { extra: [TF7(6)] });
     await place(bot, c7tMapId(6, true), P.plate1.x, P.plate1.y - 1);
     const f0 = bot.msgs.length;
     await stepOn(bot, P.plate1.x, P.plate1.y);
-    assert.ok(!c.flags[OPEN6] && said(bot, '千年前の、もう1つの水の石', f0), 'ひとりでは 開かない');
+    assert.ok(!c.flags[OPEN6] && said(bot, '千年前の、もう1つの水の石', f0), '一人では 開かない');
     await place(bot, c7tMapId(6), P.plate2.x, P.plate2.y - 1);
     bot.choice = 0;
     await stepOn(bot, P.plate2.x, P.plate2.y);
@@ -642,9 +642,9 @@ test('通しで: c6_clear → トキネ → 千年前の コガネ地方 → 緑
   assert.ok(c.flags[WIN7] && c.flags[C7.karim], 'c7_karim');
   assert.ok(!c.guests.includes('karim'), 'カリムは ゲストから はずれる');
   assert.equal(c.objective, C7_OBJ.karim);
-  assert.ok(said(bot, 'リオンの仲間になる人は、あと1人'), '第2幕へ（第1幕の さいごの「続きはアップデートで」は 第2幕の さいごへ）');
+  assert.ok(said(bot, 'リオンの仲間になる人は、あと1人'), '第2幕へ（第1幕の 最後の「続きはアップデートで」は 第2幕の 最後へ）');
   assert.ok(said(bot, 'ルミナの町の酒場の仲間になった'));
-  assert.equal(bot.s.map, C7_FIELD, 'さいごは 緑の城');
+  assert.equal(bot.s.map, C7_FIELD, '最後は 緑の城');
   // 酒場の 仲間（unlock）
   assert.ok(NPC_SUPPORTS.some((s) => s.id === 'npc_karim' && c.flags[s.unlock]));
   // もう一度 話しても すすまない
@@ -654,7 +654,7 @@ test('通しで: c6_clear → トキネ → 千年前の コガネ地方 → 緑
   void world;
 });
 
-test('負けた 時・とちゅうで 切れた 時: 門番・オクタリアに 負けたら すすまない・さいごの 場面は 台座か 王様で 続き', { timeout: 200000 }, async () => {
+test('負けた 時・途中で 切れた 時: 門番・オクタリアに 負けたら すすまない・最後の 場面は 台座か 王様で 続き', { timeout: 200000 }, async () => {
   {
     const { bot, c } = await setup(7501, 'c7_kingdom');
     await place(bot, C7_FIELD, GATE_BOSS.x, TEMPLE_YARD.y + TEMPLE_YARD.h + 1);

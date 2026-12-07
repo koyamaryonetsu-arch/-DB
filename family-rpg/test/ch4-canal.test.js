@@ -49,7 +49,7 @@ const stance = (b, boss) => {
   return ev;
 };
 
-test('反撃の構え: 前触れが 出て、物理で こうげきすると 反撃される（呪文・防御は 反撃なし）', () => {
+test('反撃の構え: 前触れが 出て、物理で 攻撃すると 反撃される（呪文・防御は 反撃なし）', () => {
   const { b, boss, w, m } = scorpionBattle();
   const ev = stance(b, boss);
   assert.equal(boss.stance?.kind, 'counter');

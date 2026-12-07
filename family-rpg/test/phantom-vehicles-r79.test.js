@@ -44,12 +44,12 @@ test('第79回: 幻の職業の 乗り物は 幻の職業と おなじ 数（第
 
 test('第79回: ねだんは 伝説の 乗り物より 上（20000〜30000G）。強さの 数字は 足さない', () => {
   const legendMax = Math.max(...legendIds().map((id) => VEHICLES[id].price));
-  assert.ok(legendMax >= 8000 && legendMax < 20000, `伝説の 乗り物の いちばん 高い ${legendMax}`);
+  assert.ok(legendMax >= 8000 && legendMax < 20000, `伝説の 乗り物の 一番 高い ${legendMax}`);
   const otherMax = Math.max(...VEHICLE_ORDER.filter((id) => !VEHICLES[id].phantom).map((id) => VEHICLES[id].price));
   for (const id of IDS) {
     const v = VEHICLES[id];
     assert.ok(Number.isInteger(v.price) && v.price >= 20000 && v.price <= 30000, `${id} ${v.price}`);
-    assert.ok(v.price >= otherMax, `${id} は 今の いちばん 高い 乗り物（${otherMax}）より 下でない`);
+    assert.ok(v.price >= otherMax, `${id} は 今の 一番 高い 乗り物（${otherMax}）より 下でない`);
     // 速さなど 強さに かかわる 項目は ない（乗り物は 絵だけ。ほかの 乗り物と おなじ）
     assert.deepEqual(Object.keys(v).sort(), ['desc', 'jobs', 'name', 'phantom', 'price']);
   }

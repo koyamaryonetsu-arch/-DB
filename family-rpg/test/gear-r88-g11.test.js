@@ -105,7 +105,7 @@ test('G11: 今 ある 品（逆ば刀・名工の逆ば刀・虫眼鏡・名探�
   assert.ok(r88DetailLines('mushimegane', c).join('\n').includes('作品：名探偵コナン'));
 });
 
-test('G11: 逆ば刀（店の 品）→ 1回 きたえると 名工の逆ば刀。名工の逆ば刀は 今の まま 限界とっぱ できる', () => {
+test('G11: 逆ば刀（店の 品）→ 1回 きたえると 名工の逆ば刀。名工の逆ば刀は 今の まま 限界突破 できる', () => {
   assert.equal(REBIRTH.sakabatou.to, 'master_sakabatou');
   const rb = rebirthOf('sakabatou');
   assert.ok(rb && rb.at === 0);
@@ -122,7 +122,7 @@ test('G11: 逆ば刀（店の 品）→ 1回 きたえると 名工の逆ば刀�
   for (const job of ['rurouni', 'hitokiri', 'himura', 'hiten']) for (const x of ['sakabatou', 'master_sakabatou', 'r88_ks_fuyutsuki', 'r88_ks_mugen']) assert.ok(canEquipChar(hero(job), x), `${job}: ${x}`);
 });
 
-test('G11: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）。えんしゅつ 3つ', () => {
+test('G11: 使う 品は 全部 戦いで 動く（1回・MPなし）。えんしゅつ 3つ', () => {
   const list = ALL().filter((id) => ITEMS[id].use);
   assert.deepEqual(list.sort(), ['r88_cn_henseiki', 'r88_cn_masui', 'r88_ks_mugen', 'r88_kt_dummy', 'r88_kt_glider', 'r88_kt_spray']);
   for (const id of list) {
@@ -177,7 +177,7 @@ test('G11: そろい（ティンベーとローチン・シューズとボール
   assert.ok(canEquipChar(m, 'r88_cn_belt'));
 });
 
-test('G11: とびら 2まい（るろうに剣心・コナンと快と〈2作品の 品の 合計で 開く〉）と ライバル（5人ずつ・弱い 順・さいごは Lv100）', () => {
+test('G11: とびら 2まい（るろうに剣心・コナンと快と〈2作品の 品の 合計で 開く〉）と ライバル（5人ずつ・弱い 順・最後は Lv100）', () => {
   const dk = RIVAL_DOORS.find((d) => d.work === 'kenshin');
   const dc = RIVAL_DOORS.find((d) => d.work === 'conan');
   assert.ok(dk && dc);
@@ -256,7 +256,7 @@ test('G11: ガチャガチャ（3作品が ならぶ。ライバル・伝説・�
   assert.ok(gachaPool('conan').mei.includes('r88_cn_kuro'));
 });
 
-test('G11: 試練の ごほうび（ひ村抜刀さい → 赤い着物・名探偵 → 腕時計型ますいじゅう・かいとうキッド → モノクル）と はじめの 品（神谷道場の竹刀）', () => {
+test('G11: 試練の ごほうび（ひ村抜刀さい → 赤い着物・名探偵 → 腕時計型ますいじゅう・怪盗キッド → モノクル）と はじめの 品（神谷道場の竹刀）', () => {
   assert.equal(trialGiftOf('himura'), 'r88_ks_kimono');
   assert.equal(trialGiftOf('meitantei'), 'r88_cn_masui');
   assert.equal(trialGiftOf('kaito_kid'), 'r88_kt_monocle');

@@ -38,17 +38,17 @@ const K = C8R_K;
 const TK = { src: 'c8r' };
 const TREASURE = {
   // 月のつばさ（鏡）
-  c8rt_moon_pendant: { ...C(), ...TK, name: '月のつばさのペンダント', bonus: { mag: 19, heal: 19, agi: 12, hp: 42 }, resist: { light: 0.85, dark: 0.85 }, desc: '月の鏡のかけらがうかぶペンダント。だれでも装備でき、魔力と回復の力が上がる。' },
+  c8rt_moon_pendant: { ...C(), ...TK, name: '月の翼のペンダント', bonus: { mag: 19, heal: 19, agi: 12, hp: 42 }, resist: { light: 0.85, dark: 0.85 }, desc: '月の鏡のかけらがうかぶペンダント。だれでも装備でき、魔力と回復の力が上がる。' },
   c8rt_moon_helm: { ...H(true, 4, K.moon_2), ...TK, name: '月影のかぶと', bonus: { hp: 38, str: 7 }, resist: { light: 0.85, dark: 0.85 }, desc: '鏡のように光る、銀色のかぶと。光と闇に少し強い。' },
   // 青火のつばさ（見えない 道）
   c8rt_fire_boomerang: { ...W('boomerang', 4, 1.98), ...TK, name: '青火のブーメラン', bonus: { agi: 15, str: 10 }, resist: { fire: 0.85 }, desc: '青い火のようにゆらめくブーメラン。投げると、見えない道もてらす。炎に少し強い。' },
-  c8rt_fire_gi: { ...A('gi', 4, K.fire_2), ...TK, name: '青火の道着', bonus: { str: 17, agi: 16, hp: 40 }, resist: { fire: 0.85, dark: 0.85 }, desc: '青い火のもようの道着。力と素早さが上がる。炎と闇に少し強い。' },
+  c8rt_fire_gi: { ...A('gi', 4, K.fire_2), ...TK, name: '青火の道着', bonus: { str: 17, agi: 16, hp: 40 }, resist: { fire: 0.85, dark: 0.85 }, desc: '青い火の模様の道着。力と素早さが上がる。炎と闇に少し強い。' },
   // くろがねのつばさ（しかけと 残がい）
-  c8rt_iron_shield: { ...S(4, K.iron_1), ...TK, name: '星のくろがねのたて', bonus: { hp: 44 }, resist: { light: 0.8, fire: 0.85 }, desc: 'くろがねに、星のもようをきざんだたて。光に強く、炎に少し強い。' },
+  c8rt_iron_shield: { ...S(4, K.iron_1), ...TK, name: '星のくろがねのたて', bonus: { hp: 44 }, resist: { light: 0.8, fire: 0.85 }, desc: 'くろがねに、星の模様をきざんだたて。光に強く、炎に少し強い。' },
   c8rt_star_robe: { ...A('robe', 4, K.iron_2), ...TK, name: '星読みの時のローブ', bonus: { mag: 25, heal: 16 }, resist: { light: 0.85, dark: 0.8 }, desc: '星の地図がぬいこまれたローブ。闇に強く、光に少し強い。' },
   // 氷のつばさ（すべる 氷）
-  c8rt_ice_spear: { ...W('spear', 4, K.ice_1), ...TK, name: '氷のつばさのやり', bonus: { str: 18, agi: 10 }, resist: { ice: 0.85 }, desc: 'とけない氷でできた、すきとおったやり。氷に少し強い。' },
-  c8rt_ice_mail: { ...A('heavy', 4, K.ice_2), ...TK, name: '氷のつばさのよろい', bonus: { hp: 44, agi: -2 }, resist: { ice: 0.85, light: 0.85 }, desc: '氷のつばさの、白くかがやくよろい。氷と光に少し強い。' },
+  c8rt_ice_spear: { ...W('spear', 4, K.ice_1), ...TK, name: '氷の翼のやり', bonus: { str: 18, agi: 10 }, resist: { ice: 0.85 }, desc: 'とけない氷でできた、すきとおったやり。氷に少し強い。' },
+  c8rt_ice_mail: { ...A('heavy', 4, K.ice_2), ...TK, name: '氷の翼のよろい', bonus: { hp: 44, agi: -2 }, resist: { ice: 0.85, light: 0.85 }, desc: '氷の翼の、白くかがやくよろい。氷と光に少し強い。' },
   // 最後の 回廊
   c8rt_last_hat: { ...H(false, 4, K.last_1), ...TK, name: '時のろうかのぼうし', bonus: { hp: 46, mag: 12, heal: 10 }, resist: { dark: 0.8, light: 0.85 }, desc: '小さな時計のついた、とんがりぼうし。闇に強く、光に少し強い。' },
   c8rt_sand_staff: { ...W('staff', 4, 2.0), ...TK, name: '時のすなのつえ', bonus: { mag: 41, heal: 35 }, mpRegen: 1, resist: { dark: 0.85 }, desc: '先に、小さなすなどけいがついたつえ。魔力と回復の力が上がる。行動するたびにMPが1もどる。' },
@@ -74,7 +74,7 @@ const BOSS = {
   },
   c8s_star_sword: {
     ...W('sword', 5, 1.98), ...PB, boss: 'c8_solitus', name: '星のなみだの剣', bonus: { str: 22, agi: 12 }, crit: 0.03, resist: { dark: 0.8 },
-    desc: 'ひとりぼっちの星が、さいごにこぼしたなみだでできた剣。今までのどの剣よりも強い。闇に強い。',
+    desc: 'ひとりぼっちの星が、最後にこぼしたなみだでできた剣。今までのどの剣よりも強い。闇に強い。',
   },
 };
 

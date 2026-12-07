@@ -32,7 +32,7 @@ export function useBookmark(world, s, reply) {
     ? [['say', null, `星読みのしおりを開いた。\nしおりに、ミナモの星読みの言葉が、うすくのこっている…。\n「${hint.short}」`]]
     : [
       ['sfx', 'sparkle'], ['flash'],
-      ['say', null, '星読みのしおりを開いた。\n星の形のもようが、ぽうっと光った…！'],
+      ['say', null, '星読みのしおりを開いた。\n星の形の模様が、ぽうっと光った…！'],
       ...hint.full.map((l) => ['say', 'ミナモの声', l]),
       ['flag', BM(n)], ['sync'],
     ];

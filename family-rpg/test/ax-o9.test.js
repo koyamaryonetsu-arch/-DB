@@ -27,7 +27,7 @@ test('第51回 o9: 表と え が そろう（共通の しらべ）', () => {
   for (const fam of Object.values(AX_FAMILIES_O9)) for (const a of fam) assert.ok(a in AX_TIME_O9, a);
 });
 
-test('第51回 o9: 幻の職業の 32技 ぜんぶが 自分だけの ox_ anim（legend の 段）に つながる', () => {
+test('第51回 o9: 幻の職業の 32技 全部が 自分だけの ox_ anim（legend の 段）に つながる', () => {
   const ids = Object.keys(PHANTOM_ABILITIES_C);
   assert.equal(ids.length, 32);
   assert.deepEqual(Object.keys(AX_SKILLS_O9).sort(), [...ids].sort());
@@ -59,7 +59,7 @@ test('第51回 o9: おかんの しかる 技は ぎざぎざの ふきだし、
   assert.ok(firstParts('ox_o9_seiza_hansei', ONE, { ability: 'co_hansei' }).some((p) => p.kind === 'o9Zabuton'));
 });
 
-test('第51回 o9: はかいと創造の神は 消しゴムで 消して、装備を 作り替える', () => {
+test('第51回 o9: 破壊と創造の神は 消しゴムで 消して、装備を 作り替える', () => {
   const kesu = firstParts('ox_o9_massara', ONE, { ability: 'cc_kesu' });
   assert.ok(kesu.some((p) => p.kind === 'o9Erase'), '消しゴム');
   const make = firstParts('ox_o9_tsukurikae', ALLY4, { ability: 'cc_tsukurikae', n: 4 });
@@ -67,7 +67,7 @@ test('第51回 o9: はかいと創造の神は 消しゴムで 消して、装�
   assert.equal(gears.length, 4, '家族 1人に 1つの 装備');
   assert.ok(new Set(gears.map((g) => g.item)).size >= 3, 'ちがう 装備');
   const bb = firstParts('ox_o9_big_bang', THREE, { ability: 'chaos_creator_sig', n: 3 });
-  assert.ok(bb.some((p) => p.kind === 'o9Erase') && bb.some((p) => p.kind === 'o9Galaxy') && bb.some((p) => p.kind === 'o9Gear'), 'はかい → 星が 生まれる → 装備');
+  assert.ok(bb.some((p) => p.kind === 'o9Erase') && bb.some((p) => p.kind === 'o9Galaxy') && bb.some((p) => p.kind === 'o9Gear'), '破壊 → 星が 生まれる → 装備');
 });
 
 test('第51回 o9: 夢のスタジアム鉄道は 電車が はしから はしへ、看板は 球場まるごと つっこむ', () => {

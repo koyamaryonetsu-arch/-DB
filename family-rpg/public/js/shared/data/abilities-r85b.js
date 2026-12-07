@@ -41,7 +41,7 @@ export const RYU = {
   madoka: {
     tag: 'けっかい', name: 'まどか', mp: 14, target: 'allies', color: '#ffb02a', color2: '#fff0b0', role: 'sup', anim: 'r85b_madoka', legend: true,
     effect: { type: 'r85bMadoka', cut: 0.3, left: 4 },
-    short: '炎のけっかい（仲間全員の受けるダメージがへる）', line: '五の竜「まどか」！まるい炎のけっかいが、仲間をつつむ！',
+    short: '炎の結界（仲間全員の受けるダメージがへる）', line: '五の竜「まどか」！まるい炎の結界が、仲間をつつむ！',
   },
   rui: {
     tag: 'まぼろし', name: 'るい', mp: 12, target: 'allies', color: '#b06ae8', color2: '#e8c8ff', role: 'sup', anim: 'r85b_rui', legend: true,
@@ -99,7 +99,7 @@ export const R85B_ABILITIES = {
   rk_ryu: {
     name: '火竜をよぶ・八竜', kana: 'かりゅうをよぶはちりゅう', kind: 'skill', job: 'rekka', mp: 7, target: 'self', role: 'dmg',
     effect: { type: 'r85bRyu', set: 'eight', pow: 1.15 },
-    desc: '8ひきの火竜から、1ぴきを選んで呼び出す。攻め・じゃま・けっかい・まぼろし・光線・不死鳥と、なんでもできる。火竜ごとに、MPがちがう。', cast: '{a}の右腕に、竜の印が浮かび上がった…！', anim: 'r85b_call',
+    desc: '8ひきの火竜から、1ぴきを選んで呼び出す。攻め・邪魔・結界・まぼろし・光線・不死鳥と、なんでもできる。火竜ごとに、MPがちがう。', cast: '{a}の右腕に、竜の印が浮かび上がった…！', anim: 'r85b_call',
   },
   rk_hime: {
     name: '姫を守る忍び', kana: 'ひめをまもるしのび', kind: 'skill', job: 'rekka', mp: 8, target: 'ally', role: 'sup',
@@ -114,7 +114,7 @@ export const R85B_ABILITIES = {
   rk_renpatsu: {
     name: '花火・大れんぱつ', kana: 'はなびだいれんぱつ', kind: 'skill', job: 'rekka', mp: 18, target: 'enemies',
     effect: { type: 'phys', mult: 0.56, hits: 6, random: true, element: 'fire' },
-    desc: '大きな花火をつぎつぎにうち上げて、敵に、ばらばらに6回当てる。炎のダメージ。', cast: '{a}「たまや〜！」花火が、空いっぱいにさいた！', anim: 'r85b_hanabi',
+    desc: '大きな花火を次々にうち上げて、敵に、ばらばらに6回当てる。炎のダメージ。', cast: '{a}「たまや〜！」花火が、空いっぱいにさいた！', anim: 'r85b_hanabi',
   },
   rk_mezame: {
     name: '火影の目覚め', kana: 'ほかげのめざめ', kind: 'skill', job: 'rekka', mp: 16, target: 'self', role: 'sup',

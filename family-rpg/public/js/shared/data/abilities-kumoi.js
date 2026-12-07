@@ -38,13 +38,13 @@ export const KUMOI_ABILITIES = {
   // かみなりぐも
   m_puff_bolt: {
     name: 'いなずま', kind: 'monster', mp: 5, target: 'enemy',
-    effect: { type: 'magic', element: 'bolt', base: [72, 88], thr: 99 }, cast: '{a}がゴロゴロ鳴って、{t}にいなずまがおちた！', anim: 'puff_bolt',
-    desc: '1人にいなずまをおとす。',
+    effect: { type: 'magic', element: 'bolt', base: [72, 88], thr: 99 }, cast: '{a}がゴロゴロ鳴って、{t}に稲妻がおちた！', anim: 'puff_bolt',
+    desc: '1人に稲妻をおとす。',
   },
   m_puff_rain: {
     name: 'かみなりの雨', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'bolt', base: [40, 50], thr: 99 }, cast: '{a}が大きくふくらんで、いなずまの雨がふりそそいだ！', anim: 'thunder_rain',
-    desc: 'いなずまの雨をふらせて、敵みんなにダメージ。',
+    effect: { type: 'magic', element: 'bolt', base: [40, 50], thr: 99 }, cast: '{a}が大きくふくらんで、稲妻の雨がふりそそいだ！', anim: 'thunder_rain',
+    desc: '稲妻の雨をふらせて、敵みんなにダメージ。',
   },
   m_puff_charge: {
     name: '雷をためる', kind: 'monster', target: 'self',
@@ -104,15 +104,15 @@ export const KUMOI_ABILITIES = {
     desc: '土のやりで、1人をつく。',
   },
   m_haniwa_song: {
-    name: 'ふしぎな歌', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'status', status: 'confuse', chance: 0.25, turns: [1, 2] }, cast: '{a}は、ぽっかりあいた口で、ふしぎな歌を歌った…', anim: 'haniwa_song',
-    desc: 'ふしぎな歌で、敵みんなを混乱させることがある。',
+    name: '不思議な歌', kind: 'monster', mp: 5, target: 'enemies',
+    effect: { type: 'status', status: 'confuse', chance: 0.25, turns: [1, 2] }, cast: '{a}は、ぽっかりあいた口で、不思議な歌を歌った…', anim: 'haniwa_song',
+    desc: '不思議な歌で、敵みんなを混乱させることがある。',
   },
   // 雲間のゆうれい
   m_wraith_chill: {
     name: 'つめたい手', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'magic', element: 'ice', base: [96, 114], thr: 99 }, cast: '{a}は、つめたい手で{t}にふれた！', anim: 'wraith_chill',
-    desc: 'こおりのようにつめたい手で、1人にダメージ。',
+    desc: '氷のようにつめたい手で、1人にダメージ。',
   },
   m_wraith_mist: {
     name: '雲のきり', kind: 'monster', mp: 6, target: 'enemies',
@@ -121,7 +121,7 @@ export const KUMOI_ABILITIES = {
   },
   // 雷雲ワイバーン
   m_wyvern_dive: {
-    name: 'つばさの急降下', kind: 'monster', mp: 2, target: 'enemy',
+    name: '翼の急降下', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.5, acc: 0.9 }, cast: '{a}は、雷雲の上から{t}にとびかかった！', anim: 'wyvern_dive',
     desc: '空の上から、1人にとびかかる。',
   },

@@ -19,7 +19,7 @@ async function solo(seed = 5) {
 }
 const last = (bot, t) => bot.msgs.filter((m) => m.t === t).pop();
 
-test('立てなおし: もう ない だいほん・たたかいの「とちゅう」の しるしを かたづけて、いまの ようすを おくりなおす', async () => {
+test('立てなおし: もう ない だいほん・たたかいの「途中」の しるしを かたづけて、いまの 様子を おくりなおす', async () => {
   const { world, bot } = await solo();
   const s = bot.s;
   // だいほんが おわって いるのに「だいほん中」の まま（うごけない）
@@ -44,7 +44,7 @@ test('立てなおし: もう ない だいほん・たたかいの「とちゅ�
   assert.equal(s.busy, null);
 });
 
-test('立てなおし: まっている だいほんは そこから もう一度 とどく（すすめると さいごまで いく）', async () => {
+test('立てなおし: まっている だいほんは そこから もう一度 とどく（すすめると 最後まで いく）', async () => {
   const { world, bot } = await solo(6);
   const s = bot.s;
   // へんじを かえさない（クライアントが とちゅうで とまった）
@@ -169,7 +169,7 @@ test('全滅: どの 教会でも、教会の 人の マスに 記録が あっ�
   }
 });
 
-test('立てる ところ: かべの 中なら いちばん ちかい 空いた マス、空いて いれば そのまま', () => {
+test('立てる ところ: かべの 中なら 一番 ちかい 空いた マス、空いて いれば そのまま', () => {
   const map = MAPS.south;
   const no = () => false;
   const pri = map.npcById.c4_h_priest;

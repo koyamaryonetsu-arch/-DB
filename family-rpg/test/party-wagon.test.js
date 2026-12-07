@@ -459,7 +459,7 @@ test('総入れ替え（たたかい）: あいている 場所にも 入れる�
   assert.ok(await readyUp(world, ctx, mina.id));
   let n = rej();
   ken.send({ t: 'battle', actor: mina.id, cmd: { type: 'swap', all: ['npc_gard', 'npc_rin'] } });
-  assert.equal(rej(), n + 1, '自分が 馬車に いる ときは ひとりずつ');
+  assert.equal(rej(), n + 1, '自分が 馬車に いる ときは 一人ずつ');
   ken.send({ t: 'battle', actor: mina.id, cmd: { type: 'swap', out: mina.id, key: 'self' } });
   assert.equal(rej(), n + 1, '自分が もどる');
   // あいている 場所に 2人 入る（4人に ふえる）
@@ -529,7 +529,7 @@ test('酒場: 新しい 仲間は パーティー → 馬車 → どちらも �
 });
 
 // ───────────── お店: 馬車の 仲間も その場で 装備 ─────────────
-test('お店・ふくろ: 馬車の 仲間も その場で 装備できる（セーブにも のこる）', { timeout: 60000 }, async () => {
+test('お店・袋: 馬車の 仲間も その場で 装備できる（セーブにも のこる）', { timeout: 60000 }, async () => {
   const { world, ken, c } = await family(69);
   for (const k of ['npc_gard', 'npc_mina', 'npc_poporo', 'npc_rin']) tavern(ken, { action: 'recruit', key: k });
   assert.deepEqual(c.wagonKeys, ['npc_rin']);

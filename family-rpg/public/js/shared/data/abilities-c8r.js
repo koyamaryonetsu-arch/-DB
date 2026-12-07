@@ -65,7 +65,7 @@ export const C8R_ABILITIES = {
   m8n_cw_tick: {
     name: 'チクタクチクタク', kind: 'monster', mp: 2, target: 'self',
     effect: { type: 'buff', stat: 'atk', mult: 1.25 }, cast: '{a}のおなかから、チクタク、チクタク…と音がする…', anim: 'c8rn_tick',
-    desc: 'おなかのとけいが鳴って、自分の攻撃力を上げる。',
+    desc: 'おなかの時計が鳴って、自分の攻撃力を上げる。',
   },
   m8n_cw_tail: {
     name: 'ワニのしっぽ', kind: 'monster', mp: 3, target: 'enemies',
@@ -85,8 +85,8 @@ export const C8R_ABILITIES = {
   },
   m8n_sk_turn: {
     name: 'すなどけいがえし', kind: 'monster', mp: 4, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、体のすなどけいを、くるりとひっくり返した！', anim: 'c8rn_turn',
-    desc: '体のすなどけいを返して、自分の守りを上げる。',
+    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、体の砂時計を、くるりとひっくり返した！', anim: 'c8rn_turn',
+    desc: '体の砂時計を返して、自分の守りを上げる。',
   },
 
   // ── 時の門番フリーゾン ──
@@ -107,8 +107,8 @@ export const C8R_ABILITIES = {
   },
   m8g_horn: {
     name: 'つのの一撃', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4 }, cast: '{a}は、長いつので、{t}にとっしんした！', anim: 'c8g_horn',
-    desc: 'つのでとっしんして、1人に大ダメージ。',
+    effect: { type: 'phys', mult: 1.4 }, cast: '{a}は、長いつので、{t}に突進した！', anim: 'c8g_horn',
+    desc: 'つので突進して、1人に大ダメージ。',
   },
   m8g_orb: {
     name: '時の大玉', kind: 'monster', target: 'enemies',
@@ -122,8 +122,8 @@ export const C8R_ABILITIES = {
   },
   m8g_final: {
     name: 'さいごのすがた', kind: 'monster', target: 'self',
-    effect: { type: 'c8gFinal' }, cast: '{a}「…いいでしょう。わたしの、ほんとうのすがたを、お見せしましょう。」', anim: 'c8g_final',
-    desc: 'さいごのすがたにかわる。速く、強くなる。',
+    effect: { type: 'c8gFinal' }, cast: '{a}「…いいでしょう。わたしの、本当のすがたを、お見せしましょう。」', anim: 'c8g_final',
+    desc: '最後のすがたにかわる。速く、強くなる。',
   },
   m8g_leave: {
     name: '時の門', kind: 'monster', target: 'self',
@@ -172,8 +172,8 @@ export const C8R_ABILITIES = {
   },
   m8d_mock: {
     name: '見下すことば', kind: 'monster', target: 'self',
-    effect: { type: 'c8dMock' }, cast: '{a}「おまえなんか、ひとりでは何もできない。」', anim: 'c8d_mock',
-    desc: 'リオンの攻撃力を下げる。おうえんがあると、きかない。',
+    effect: { type: 'c8dMock' }, cast: '{a}「おまえなんか、一人では何もできない。」', anim: 'c8d_mock',
+    desc: 'リオンの攻撃力を下げる。応援があると、きかない。',
   },
   m8d_big: {
     name: 'かげの大剣', kind: 'monster', target: 'self',
@@ -182,19 +182,19 @@ export const C8R_ABILITIES = {
   },
   // おうえん（一騎うちの 間だけ、家族の キャラが 使える。オートは 使わない）
   m8d_cheer_pow: {
-    name: 'おうえん（力）', kind: 'monster', mp: 0, target: 'self', noAuto: true,
+    name: '応援（力）', kind: 'monster', mp: 0, target: 'self', noAuto: true,
     effect: { type: 'c8dCheer', cheer: 'pow' }, cast: '{a}「リオン、がんばれー！」', anim: 'c8d_cheer',
-    desc: 'リオンの攻撃力を上げる。ゆうきが1つたまる。',
+    desc: 'リオンの攻撃力を上げる。勇気が1つたまる。',
   },
   m8d_cheer_def: {
-    name: 'おうえん（守り）', kind: 'monster', mp: 0, target: 'self', noAuto: true,
+    name: '応援（守り）', kind: 'monster', mp: 0, target: 'self', noAuto: true,
     effect: { type: 'c8dCheer', cheer: 'def' }, cast: '{a}「リオン、気をつけて！」', anim: 'c8d_cheer',
-    desc: 'リオンの守りを上げる。ゆうきが1つたまる。',
+    desc: 'リオンの守りを上げる。勇気が1つたまる。',
   },
   m8d_cheer_heal: {
-    name: 'おうえん（回復）', kind: 'monster', mp: 0, target: 'self', noAuto: true,
+    name: '応援（回復）', kind: 'monster', mp: 0, target: 'self', noAuto: true,
     effect: { type: 'c8dCheer', cheer: 'heal' }, cast: '{a}「リオン、まけないで！」', anim: 'c8d_cheer',
-    desc: 'リオンのHPを回復する。ゆうきが1つたまる。',
+    desc: 'リオンのHPを回復する。勇気が1つたまる。',
   },
 
   // ── ソリトゥス ──
@@ -212,7 +212,7 @@ export const C8R_ABILITIES = {
   },
   m8s_hoard: {
     name: 'ひとりじめのドッスン', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6, ignoreDef: 0.2 }, cast: '{a}「ぜんぶ、ひとりじめだ…！」\n{a}は、高く飛び上がって、おちてきた！', anim: 'c8s_hoard',
+    effect: { type: 'phys', mult: 0.6, ignoreDef: 0.2 }, cast: '{a}「全部、ひとりじめだ…！」\n{a}は、高く飛び上がって、おちてきた！', anim: 'c8s_hoard',
     desc: '飛び上がっておち、敵みんなにダメージ。',
   },
   m8s_scorn: {
@@ -226,19 +226,19 @@ export const C8R_ABILITIES = {
     desc: '1人に大きなダメージ。',
   },
   m8s_big: {
-    name: 'くらい心のあらし', kind: 'monster', target: 'enemies',
+    name: 'くらい心の嵐', kind: 'monster', target: 'enemies',
     effect: { type: 'c8sBig' }, cast: '{a}のまわりで、4つのくらい心が、うずをまいた…！', anim: 'c8s_big',
-    desc: 'くらい心のあらしで、敵みんなに大ダメージ。身を守ると半分になる。',
+    desc: 'くらい心の嵐で、敵みんなに大ダメージ。身を守ると半分になる。',
   },
   m8s_harden: {
     name: 'かたまるくらい心', kind: 'monster', target: 'self',
-    effect: { type: 'c8sHarden' }, cast: '{a}「…だれも、来ない。やっぱり、ひとりだ。」', anim: 'c8s_harden',
+    effect: { type: 'c8sHarden' }, cast: '{a}「…だれも、来ない。やっぱり、一人だ。」', anim: 'c8s_harden',
     desc: 'ゆらいだ心がかたまって、HPがもどる。敵みんなに闇のダメージ。',
   },
   m8s_shell: {
     name: 'こうらにはばまれて', kind: 'monster', target: 'self',
     effect: { type: 'c8sShell' }, cast: '{a}は、こうげきしようとした…', anim: 'c8s_shell',
-    desc: '大きなこうらに、こうげきを跳ね返される。',
+    desc: '大きなこうらに、攻撃を跳ね返される。',
   },
   m8s_bound: {
     name: 'へびにしばられて', kind: 'monster', target: 'self',
@@ -249,7 +249,7 @@ export const C8R_ABILITIES = {
   m8s_tear: {
     name: '星のなみだ', kind: 'monster', mp: 0, target: 'enemies',
     effect: { type: 'c8sTear' }, cast: '{a}の目から、つめたい星のなみだが、こぼれおちた…', anim: 'c8s_tear',
-    desc: '星のなみだで、敵みんなに大ダメージ。ひとりの人が多いほど強い。',
+    desc: '星のなみだで、敵みんなに大ダメージ。一人の人が多いほど強い。',
   },
   m8s_comet: {
     name: 'ながれぼし', kind: 'monster', mp: 0, target: 'enemy',
@@ -259,7 +259,7 @@ export const C8R_ABILITIES = {
   m8s_alone: {
     name: 'ひとりにする', kind: 'monster', target: 'enemy',
     effect: { type: 'c8sAlone' }, cast: '{a}「…みんな、ひとりになればいい。」', anim: 'c8s_alone',
-    desc: '1人を闇にとじこめて、ひとりにする。仲間がよびかけるともどる。',
+    desc: '1人を闇にとじこめて、一人にする。仲間がよびかけるともどる。',
   },
   // 3だんめ: くずれる 時のはざま
   m8s_crack: {

@@ -35,7 +35,7 @@ const K = C11C_K, SK = C11C_SHOP_K;
 const SHOP = {
   c11cs_mail: { ...A('heavy', 0, SK.lo), name: 'はかりの間のよろい', price: 58400, bonus: { hp: 32 }, desc: '光のはかりの形をきざんだ、銀のよろい。HPが少し上がる。' },
   c11cs_robe: { ...A('robe', 0, SK.mid), name: 'ふたつ星のローブ', price: 56800, bonus: { mag: 12 }, desc: 'ならんだ2つの星のししゅうが入った、ローブ。魔力が少し上がる。' },
-  c11cs_shield: { ...S(0, SK.mid), name: 'カードのたて', price: 55200, desc: 'かたい紙を、何まいもかさねて作った、ふしぎなたて。' },
+  c11cs_shield: { ...S(0, SK.mid), name: 'カードのたて', price: 55200, desc: 'かたい紙を、何まいもかさねて作った、不思議なたて。' },
   c11cs_helm: { ...H(true, 0, SK.hi), name: 'かいろうのかぶと', price: 55600, desc: '回廊のランプのような、青白いかざりがついたかぶと。' },
 };
 
@@ -55,12 +55,12 @@ const BOSS = {
   // バラバラン3号: はぐるまの バッジ
   c11cb_gear_badge: {
     ...C(3), ...PB, boss: 'c11c_mhead', unique: true, name: 'はぐるまバッジ', bonus: { hp: 129, str: 33, def: 32, mag: 32, agi: 31, heal: 30 }, resist: { bolt: 0.85, blast: 0.85 },
-    desc: 'ばらばらになったメカから、ころがってきたはぐるま。だれでも装備でき、すべての力が大きく上がる。雷とばくはつに強い。',
+    desc: 'ばらばらになったメカから、ころがってきたはぐるま。だれでも装備でき、すべての力が大きく上がる。雷と爆発に強い。',
   },
   // 近衛の隊長エース: カードもようの マント
   c11cb_ace_cape: {
     ...C(3), ...PB, boss: 'c11c_ace', unique: true, name: '近衛のマント', bonus: { hp: 130, str: 34, def: 32, mag: 31, agi: 31, heal: 29 }, resist: { sleep: 0.6, light: 0.85 },
-    desc: '隊長がちらばった時に、のこっていた、カードもようのマント。だれでも装備でき、すべての力が大きく上がる。ねむりに強い。',
+    desc: '隊長がちらばった時に、のこっていた、カード模様のマント。だれでも装備でき、すべての力が大きく上がる。ねむりに強い。',
   },
 };
 

@@ -57,7 +57,7 @@ function buildShaft() {
 // ───── 大王のやしき ─────
 function buildHall() {
   const t = parseRows16(HALL, { '#': T.C9B_HALLWALL, '.': T.C9B_HALL, T: T.C9B_TABLE, L: T.C9B_LUMP_ON, x: T.C9B_CRATE, B: T.C9B_BOX, c: T.C9B_HALL, E: T.C9B_HALL });
-  const m = base(C9B_MAP.hall, '大王のやしき', t, {
+  const m = base(C9B_MAP.hall, '大王の屋敷', t, {
     bgm: C9B_TRACKS.hall, dark: false, theme: 'c9b_hall', bg2d: '#120a08', sky3d: { bg: '#120a08', fog: 0x1a0e0a },
     spawnCounts: {},
   });

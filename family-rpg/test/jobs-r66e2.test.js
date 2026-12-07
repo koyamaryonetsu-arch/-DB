@@ -139,7 +139,7 @@ test('第66回 E2 の 職業: 超級職 3つ・伝説の職業 3つ。名前・�
   }
 });
 
-test('第66回 E2 の 職業: なれる じゅんばん（上級職 2つ → 超級職、超級職 ＋ ほかの 超級職 1つ → 伝説）', () => {
+test('第66回 E2 の 職業: なれる 順番（上級職 2つ → 超級職、超級職 ＋ ほかの 超級職 1つ → 伝説）', () => {
   for (const id of SUPERS) {
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
     const [a, b] = TREE[id][1];
@@ -188,7 +188,7 @@ test('第66回 E2 の 職業: 強さは 今の 超級職・伝説の職業の �
 });
 
 // ───────────── 技 ─────────────
-test('第66回 E2 の 技: 数・Lv10 が いちばん MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
+test('第66回 E2 の 技: 数・Lv10 が 一番 MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -201,14 +201,14 @@ test('第66回 E2 の 技: 数・Lv10 が いちばん MP・看板の 技・攻�
     assert.equal(lvs[0], 1);
     assert.equal(lvs.at(-1), 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
     assert.equal(ABILITIES[sig].anim, sig);
     assert.equal(abilityRole(ABILITIES[sig]), 'dmg');
     assert.equal(ABILITIES[sig].target, 'enemies', '看板の 技は 敵全体');
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, `${j}: 攻撃技 3つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, `${j}: 攻撃技 3つ 以上`);
     const cap = (p) => ((p.stats || [p.stat]).length > 1 ? (SUPERS.includes(j) ? 1.3 : 1.35) : 1.4) + 1e-9;
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
@@ -239,7 +239,7 @@ test('第66回 E2 の 技: 数・Lv10 が いちばん MP・看板の 技・攻�
       seen.add(k);
     }
   }
-  assert.deepEqual([...mine].sort(), Object.keys(R66E2_ABILITIES).sort(), 'abilities-r66e2.js の 技は ぜんぶ どれかの 職業で 覚える');
+  assert.deepEqual([...mine].sort(), Object.keys(R66E2_ABILITIES).sort(), 'abilities-r66e2.js の 技は 全部 どれかの 職業で 覚える');
   // 職業の 味（家族の ねがい）
   const has = (j, f) => JOBS[j].learn.some(([, id]) => partsOf(ABILITIES[id].effect).some(f));
   for (const j of ['esports_king', 'game_god']) {
@@ -264,7 +264,7 @@ test('第66回 E2 の 技: 数・Lv10 が いちばん MP・看板の 技・攻�
   assert.equal(ABILITIES.saiki_sig.effect.parts[0].element, 'void', '本気の 超能力は どんな 敵にも 効く');
 });
 
-test('第66回 E2 の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第66回 E2 の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -419,7 +419,7 @@ test('第66回 E2 の ひらめき技: 超級職に 1つ・伝説に 2つ・デ�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと ─────────────
-test('第66回 E2 の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練・転職の ひとこと', () => {
+test('第66回 E2 の 職業: タグで 合体技に 入れる（3つ 以上）・職業の試練・転職の 一言', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 2 && JOBS[j].tags.length <= 4, j);
     if (LEGENDS.includes(j)) for (const t of JOBS[FROM[j]].tags.filter((x) => x !== 'work' && x !== 'guard')) assert.ok(JOBS[j].tags.includes(t), `${j}: もとの 職業の タグ ${t}`);
@@ -431,7 +431,7 @@ test('第66回 E2 の 職業: タグで 合体技に 入れる（3つ いじょ�
     assert.ok(Array.isArray(adj) && adj.length === 3 && adj.every((v) => v >= 0.3 && v <= 4), `${j}: ${adj}`);
     assert.ok(phantomSkills(j).length >= 4, `${j}: まぼろしの 技`);
     textOk(TRIAL_WORDS[j], j);
-    assert.ok(TRIAL_WORDS[j].length <= 32, `${j}: 師匠の ことばは みじかく`);
+    assert.ok(TRIAL_WORDS[j].length <= 32, `${j}: 師匠の 言葉は みじかく`);
     textOk(masterName(j), j);
     // 転職の ひとこと（男の子 むけは ない）
     const s = JOB_SAY[j];
@@ -498,7 +498,7 @@ test('第66回 E2 の 絵: 6つの 職業（男女・4方向・はみ出さな�
 });
 
 // ───────────── えんしゅつ ─────────────
-test('第66回 E2 の えんしゅつ: 看板の 技・技の えんしゅつは ぜんぶ ある・音・つなぎ・こわれない・文字', () => {
+test('第66回 E2 の えんしゅつ: 看板の 技・技の えんしゅつは 全部 ある・音・つなぎ・こわれない・文字', () => {
   const used = new Set();
   for (const id of Object.keys(R66E2_ABILITIES)) used.add(ABILITIES[id].anim);
   for (const anim of R66E2_ANIMS) assert.ok(used.has(anim), `${anim} は どれかの 技で 使う`);

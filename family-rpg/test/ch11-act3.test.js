@@ -333,7 +333,7 @@ test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の �
   console.log(`  メカ ${resM.join('→')}・隊長 ${resA.join('→')}・たのむ ${sent.get(TANOMU)}回・戦い ${fought.length}回`);
 }));
 
-test('ひとり（仲間なし）: メカ・隊長とも 勝つまで（知って いる 動き。アルゴルにたのむ）', async () => {
+test('一人（仲間なし）: メカ・隊長とも 勝つまで（知って いる 動き。アルゴルにたのむ）', async () => {
   const world = fixedWorld(11302);
   const { bot, c } = await player(world, 'ソラ');
   bot.s.repelUntil = 1e15;
@@ -346,7 +346,7 @@ test('ひとり（仲間なし）: メカ・隊長とも 勝つまで（知っ�
   assert.equal(resA.at(-1), 'win', `隊長 ${resA}`);
   assert.ok((sent.get(TANOMU) || 0) > 0);
   assert.ok(c.flags[C11C.act3]);
-  console.log(`  ひとり: メカ ${resM.join('→')}・隊長 ${resA.join('→')}・たのむ ${sent.get(TANOMU)}回`);
+  console.log(`  一人: メカ ${resM.join('→')}・隊長 ${resA.join('→')}・たのむ ${sent.get(TANOMU)}回`);
 });
 
 test('家族 2人（＋仲間 2人）: 3階で 1人が 黄の 台で さくを おさえて 近道 → 2人で 隊長（2人とも 画面の 形で たのむ）', async () => {

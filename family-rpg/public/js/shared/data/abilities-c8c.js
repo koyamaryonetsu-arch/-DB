@@ -46,8 +46,8 @@ export const C8C_ABILITIES = {
   },
   m8n_bk_dash: {
     name: 'ゼンマイとっしん', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4 }, cast: '{a}は、ゼンマイを全開にして、{t}にとっしんした！', anim: 'c8n_dash',
-    desc: 'ゼンマイの力でとっしんし、1人に大ダメージ。',
+    effect: { type: 'phys', mult: 1.4 }, cast: '{a}は、ゼンマイを全開にして、{t}に突進した！', anim: 'c8n_dash',
+    desc: 'ゼンマイの力で突進し、1人に大ダメージ。',
   },
   m8n_bk_wind: {
     name: 'ゼンマイまき', kind: 'monster', mp: 2, target: 'self',
@@ -78,8 +78,8 @@ export const C8C_ABILITIES = {
   },
   m8n_dk_boom: {
     name: 'ドッカーン', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'magic', base: [96, 112], thr: 99, element: 'blast' }, cast: '{a}が、かべにドーンと当たって、ばくはつした！', anim: 'c8n_boom',
-    desc: 'ばくはつして、敵みんなにばくはつのダメージ。',
+    effect: { type: 'magic', base: [96, 112], thr: 99, element: 'blast' }, cast: '{a}が、かべにドーンと当たって、爆発した！', anim: 'c8n_boom',
+    desc: '爆発して、敵みんなに爆発のダメージ。',
   },
   m8n_dk_aim: {
     name: 'ねらいをさだめる', kind: 'monster', mp: 2, target: 'self',
@@ -89,9 +89,9 @@ export const C8C_ABILITIES = {
 
   // ── マジカメック ──
   m8k_shapes: {
-    name: 'ふしぎな形の魔法', kind: 'monster', target: 'enemy',
+    name: '不思議な形の魔法', kind: 'monster', target: 'enemy',
     effect: { type: 'magic', base: [330, 360], thr: 99, element: 'bolt' }, cast: '{a}のつえから、さんかく・しかく・まるの光が、{t}めがけてとんだ！', anim: 'c8k_shapes',
-    desc: 'ふしぎな形の光で、1人に雷の大ダメージ。',
+    desc: '不思議な形の光で、1人に雷の大ダメージ。',
   },
   m8k_spark: {
     name: 'きらきら魔法', kind: 'monster', target: 'enemies',
@@ -142,13 +142,13 @@ export const C8C_ABILITIES = {
     desc: 'するどいツメで、1人に大ダメージ。',
   },
   m8b_breath: {
-    name: '大魔王のほのお', kind: 'monster', target: 'enemies',
+    name: '大魔王の炎', kind: 'monster', target: 'enemies',
     effect: { type: 'magic', base: [176, 198], thr: 99, element: 'fire' }, cast: '{a}は、口から、ごうごうともえる火をはいた！', anim: 'c8w_breath',
     desc: '口から火をはき、敵みんなに炎のダメージ。',
   },
   m8b_shell: {
     name: 'こうらスピン', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.4, hits: 2 }, cast: '{a}は、こうらにひっこんで、ぐるぐる回りながら、とっしんしてきた！', anim: 'c8w_shell',
+    effect: { type: 'phys', mult: 0.4, hits: 2 }, cast: '{a}は、こうらにひっこんで、ぐるぐる回りながら、突進してきた！', anim: 'c8w_shell',
     desc: 'こうらで回って、敵みんなに2回ダメージ。',
   },
   m8b_pound: {

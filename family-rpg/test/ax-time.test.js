@@ -315,7 +315,7 @@ test('第48回 G0: サーバーの しるし（男の子の 版・合体技・�
   assert.equal(ev5.fx.ax, 'ax_tfix_beam');
 });
 
-test('第48回 G0: クライアントの つなぎ（ax が いちばん さき・合体技・味方に かける・敵が 味方に）', () => {
+test('第48回 G0: クライアントの つなぎ（ax が 一番 さき・合体技・味方に かける・敵が 味方に）', () => {
   const b = src('../public/js/client/battle.js');
   assert.match(b, /const anim = ev\.axAnim \|\| sigAnim\(ev\.ability\) \|\| r27Anim\(ev\.ability\) \|\| fx\.anim/, 'ax が 看板の 技・作り直しの 上書き・データの anim より さき');
   assert.match(b, /ev\.axOpts = ev\.axAnim \? axEventOpts\(ev\) : null;/);

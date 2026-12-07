@@ -106,7 +106,7 @@ export function openStampEditor(g) {
       }
       const i = v;
       const now = list[i];
-      const opts = [{ label: 'ことばを選ぶ', value: 'preset' }, { label: '自分で書く', value: 'write' }];
+      const opts = [{ label: '言葉を選ぶ', value: 'preset' }, { label: '自分で書く', value: 'write' }];
       if (now) {
         opts.push({ label: 'ひとつ前へ', value: 'up', disabled: i === 0 },
           { label: 'ひとつうしろへ', value: 'down', disabled: i >= list.length - 1 },
@@ -118,7 +118,7 @@ export function openStampEditor(g) {
         const s = await pickPreset(g, now);
         if (s) save(putStamp(list, i, s));
       } else if (what === 'write') {
-        const s = cleanStampText(await askText(g.input, { title: `スタンプのことば（${STAMP_LEN}文字まで）`, max: STAMP_LEN, initial: now || '', placeholder: 'がんばろう！' }) || '');
+        const s = cleanStampText(await askText(g.input, { title: `スタンプの言葉（${STAMP_LEN}文字まで）`, max: STAMP_LEN, initial: now || '', placeholder: 'がんばろう！' }) || '');
         if (s) save(putStamp(list, i, s));
         // 決めた Enter が この まどの 決定に ならないように、すこし まってから もどる
         await new Promise((r) => setTimeout(r, 80));

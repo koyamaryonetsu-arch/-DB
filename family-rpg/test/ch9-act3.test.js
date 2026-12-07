@@ -332,7 +332,7 @@ test('家族 2人: 向きは 人ごと（台を ふんだ 人だけ）・いっ�
     await go(A.bot, 13, 2, o(B.bot));
     res.push(A.bot.battles.slice(n0)[0]?.outcome);
   }
-  assert.ok(A.c.flags[C9C.riddle], `ふたりで ナゾカケに 勝つ（${res.join(',')}）`);
+  assert.ok(A.c.flags[C9C.riddle], `二人で ナゾカケに 勝つ（${res.join(',')}）`);
   assert.ok(B.bot.battles.length >= 1, 'ミクも 戦った');
 });
 

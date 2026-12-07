@@ -759,7 +759,7 @@ export class Game {
     const now = performance.now();
     if (!(this.hurtToastAt > now - 20000)) {
       this.hurtToastAt = now;
-      toast('あつい！ようがんの熱で、ダメージを受けた！\n（熱を防ぐ方法が、どこかにあるかもしれない…）', 4200);
+      toast('あつい！溶岩の熱で、ダメージを受けた！\n（熱を防ぐ方法が、どこかにあるかもしれない…）', 4200);
     }
   }
 

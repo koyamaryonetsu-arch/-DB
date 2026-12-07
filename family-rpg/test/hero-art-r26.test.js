@@ -145,8 +145,8 @@ test('第26回の 職業の 服: 服の しゅるい・ぼうし・羽織・も�
     assert.ok(O(job).haori && O(job).sheath, job);
     assert.ok(!O(job, 'iron_armor').haori, `${job} てつの よろい`);
   }
-  assert.ok(O('enbashira').haori.flame, '炎柱の 羽織の すそは ほのお');
-  assert.ok(O('hokage').cape?.flame, '火影の マントの すそは ほのお');
+  assert.ok(O('enbashira').haori.flame, '炎柱の 羽織の すそは 炎');
+  assert.ok(O('hokage').cape?.flame, '火影の マントの すそは 炎');
   assert.ok(O('rakuten_cardman').cape, 'カードマンの マント');
   assert.ok(O('neko_robot').mascot && O('doraemon').mascot, 'ロボットの おなかと すず');
   assert.ok(O('creator').apron && O('creator').drug26, 'ドラッグストアの エプロン');

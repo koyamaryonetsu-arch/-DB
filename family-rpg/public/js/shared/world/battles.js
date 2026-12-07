@@ -89,8 +89,8 @@ export function remoteJoinable(ctx) {
 // ことわる わけ（自分が ほかの ことを して いる）
 function busyReason(s) {
   if (s.busy === 'tmfull') return '今は入れない（宝の地図を選んでいる）';
-  if (s.busy === 'script') return '今は入れない（会話のとちゅう）';
-  if (s.busy === 'battle') return '今は入れない（戦いのとちゅう）';
+  if (s.busy === 'script') return '今は入れない（会話の途中）';
+  if (s.busy === 'battle') return '今は入れない（戦いの途中）';
   return '今は入れない（ほかのことをしている）';
 }
 
@@ -653,7 +653,7 @@ function finishBattle(world, ctx) {
       }
       // ひみつのダンジョンの 中では お金は へらない（入口の 広間で 目を覚ます。world/secret.js）
       if (MAPS[ctx.map]?.sd) {
-        perSession[m.id] = { lines: [`${m.char.name}たちは全滅してしまった…`, 'ひみつのダンジョンでは、お金はへらない。'] };
+        perSession[m.id] = { lines: [`${m.char.name}たちは全滅してしまった…`, '秘密のダンジョンでは、お金はへらない。'] };
         continue;
       }
       const lines = [`${m.char.name}たちは全滅してしまった…`];

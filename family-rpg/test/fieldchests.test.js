@@ -10,7 +10,7 @@ import { mapState } from '../public/js/shared/world/monsters.js';
 import { itemCount } from '../public/js/shared/stats.js';
 import { Bot, tickN } from './helpers.js';
 
-test('宝箱の 中みは ちいきごとに あって、ぜんぶ ある 品物', () => {
+test('宝箱の 中みは ちいきごとに あって、全部 ある 品物', () => {
   const rng = makeRng(1);
   for (const z of FIELD_CHEST_ZONES) {
     for (const e of fieldChestLootTable(z)) if (e.item) assert.ok(ITEMS[e.item], `${z}: ${e.item}`);
@@ -97,7 +97,7 @@ test('地図に ある フィールドの 宝箱は 開けたら きえる（洞
   assert.ok(said().slice(b2).some((t) => /空っぽ/.test(t)), '洞窟の 宝箱は 空っぽで のこる');
 });
 
-test('きらきらは 足元や ななめでも ひろえる（ひろった ものは じゃまに ならない）', async () => {
+test('きらきらは 足元や ななめでも ひろえる（ひろった ものは 邪魔に ならない）', async () => {
   const { world, bot, c } = await hero();
   const sps = MAPS.overworld.sparkles.filter((x) => !x.medal);
   const sp = sps[0];

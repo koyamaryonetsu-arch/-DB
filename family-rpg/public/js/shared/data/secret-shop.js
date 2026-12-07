@@ -12,7 +12,7 @@ import { makeRng } from '../rng.js';
 import { sdFloorSeed } from './secret.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-export const SD_SHOP_KEEPER = 'ふしぎな商人';
+export const SD_SHOP_KEEPER = '不思議な商人';
 export const SD_SHOP_GEAR = 3;
 
 // 装備の ランク（6階 2・16階 4・24階 5・32階 6・40階 7・48階から 8）と レア度の 出やすさ（15階まで ★2 が多い・35階から ★3 が多い）
@@ -56,7 +56,7 @@ export function ensureSdShop(f, seed) {
   // 数えない 形で 入れる（Object.keys(SHOPS) の「町の 店」の 一覧には 出ない。SHOPS[id] は ふつうに 引ける）
   Object.defineProperty(SHOPS, id, {
     value: {
-      name: `地下${f}階のふしぎな店`, kind: 'general', keeper: SD_SHOP_KEEPER, items, prices,
+      name: `地下${f}階の不思議な店`, kind: 'general', keeper: SD_SHOP_KEEPER, items, prices,
       hello: 'ひっひっひ…よく来たね。\nここでしか買えない品が、そろっているよ。',
     },
     enumerable: false, configurable: true, writable: true,

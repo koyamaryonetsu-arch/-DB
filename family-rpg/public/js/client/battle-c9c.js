@@ -94,7 +94,7 @@ export function sandHtml(c) {
   if (c?.sMax == null) return '';
   const on = Math.max(0, c.sGrains || 0);
   const gr = `<span class="on">${'●'.repeat(on)}</span><span class="off">${'○'.repeat(Math.max(0, c.sMax - on))}</span>`;
-  const tx = c.sDizzy ? '目が回っている！今だ！' : c.sBoom ? '落ちきった！ばくはつする！' : on <= (c.sDizzyAt ?? 2) ? '今だ！ひっくり返せ！' : `のこり${on}つぶ`;
+  const tx = c.sDizzy ? '目が回っている！今だ！' : c.sBoom ? '落ちきった！爆発する！' : on <= (c.sDizzyAt ?? 2) ? '今だ！ひっくり返せ！' : `のこり${on}つぶ`;
   return `<span class="glass">砂時計</span><span class="gr">${gr}</span><span class="tx">${tx}</span>`;
 }
 function sandCls(c) {
@@ -183,7 +183,7 @@ export function c9cDraw(scene, x, m, c, px, py, w, h, base) {
       x.arc(px + w / 2, py + h / 2, Math.min(w, h) * 0.55, 0, Math.PI * 2);
       x.stroke();
       x.globalAlpha = base;
-      tag(x, px + w / 2, py + h + 4, 'ばくはつする！ひっくり返すか防御！', base, '#3a0a1a', '#ffd06a', 120);
+      tag(x, px + w / 2, py + h + 4, '爆発する！ひっくり返すか防御！', base, '#3a0a1a', '#ffd06a', 120);
     }
     if (c.sPochi) {
       const nm = scene.c?.get?.(c.sPochi)?.name || '';
@@ -206,7 +206,7 @@ export function c9cPresent(scene, ev) {
   }
   if (ev.c9zTimeout) { scene.shake?.(700, 8); warn(`時間切れ！答えは『${ev.c9zTimeout.answer}』だった…`); }
   if (ev.c9zDown) { showTop(scene, '', 'c9c-top'); good('なぞの番人に、みとめられた！', 'sparkle'); }
-  if (ev.c9sEmpty) { scene.shake?.(300, 3); warn('！砂が落ちきった！次はばくはつ！'); }
+  if (ev.c9sEmpty) { scene.shake?.(300, 3); warn('！砂が落ちきった！次は爆発！'); }
   if (ev.c9sBoom) scene.shake?.(1000, 12);
   if (ev.c9sFlip) {
     if (ev.c9sFlip.dizzy) good('目を回した！今のうちにたたみかけろ！', 'sparkle');
@@ -234,7 +234,7 @@ export function c9cCmdItems(scene, a) {
   if (m && (a.abilities || []).includes(FLIP)) {
     const low = (m.sGrains ?? 9) <= (m.sDizzyAt ?? 2);
     items.push({ html: `<span class="dual-cmd">ひっくり返す</span>${low ? '<span class="tag">今だ！</span>' : ''}`, value: 'c9cflip', cls: 'k-dual' });
-    info = m.sBoom ? '砂が落ちきった！「ひっくり返す」か「防御」で、ばくはつにそなえよう。'
+    info = m.sBoom ? '砂が落ちきった！「ひっくり返す」か「防御」で、爆発にそなえよう。'
       : low ? '砂が少ない！今「ひっくり返す」と、中の3人の目が回る！'
         : `砂のこり ${m.sGrains}つぶ。砂が2つぶ以下になってから「ひっくり返す」と、目を回せる（早すぎると、はんげき）。`;
   }

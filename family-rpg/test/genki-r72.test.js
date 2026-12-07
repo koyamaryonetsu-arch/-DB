@@ -62,7 +62,7 @@ test('データ: 元気玉は 光の genki（MP30・敵全体・オートでは 
   assert.ok(!Object.values(ABILITIES).some((a) => a?.effect?.type === 'gather'));
 });
 
-test('せつめい: 1文めは 30字くらいまで・子どもにも わかる ことば', () => {
+test('せつめい: 1文めは 30字くらいまで・子どもにも わかる 言葉', () => {
   const first = firstSentence(G.desc);
   assert.ok(first.length <= 32, first);
   assert.match(first, /HP/);

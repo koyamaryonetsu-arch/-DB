@@ -49,7 +49,7 @@ export const PHANTOM_ABILITIES_C = {
   co_kaji: {
     name: '宇宙の家事全力', kana: 'うちゅうのかじぜんりょく', kind: 'skill', job: 'cosmic_okan', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.35, dur: 45 },
-    desc: 'せんたくもそうじも料理も、光の速さで終わらせる。仲間全員の攻撃力・守備力・素早さが上がる。', cast: '{a}は、宇宙一の速さで家事を終わらせた！', anim: 'buff',
+    desc: 'せんたくも掃除も料理も、光の速さで終わらせる。仲間全員の攻撃力・守備力・素早さが上がる。', cast: '{a}は、宇宙一の速さで家事を終わらせた！', anim: 'buff',
   },
   cosmic_okan_sig: {
     name: '宇宙一のカミナリ', kana: 'うちゅういちのかみなり', kind: 'skill', job: 'cosmic_okan', mp: 46, target: 'enemies',
@@ -91,9 +91,9 @@ export const PHANTOM_ABILITIES_C = {
     desc: '大きな作業台で、仲間の体と装備をまとめて作り直す。仲間全員のHPを大きく回復して、それぞれの装備も新しくなる。', cast: '{a}は、光る作業台の前で、カンカンとつちをふるった！', anim: 'heal2',
   },
   cc_dama: {
-    name: 'はかいと創造の玉', kana: 'はかいとそうぞうのたま', kind: 'skill', job: 'chaos_creator', mp: 30, target: 'enemies',
+    name: '破壊と創造の玉', kana: 'はかいとそうぞうのたま', kind: 'skill', job: 'chaos_creator', mp: 30, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [240, 280], thr: 90 },
-    desc: 'すべてをこわし、そのあとに新しい星を生む、ふしぎな玉。敵全体に炎の大ダメージ。', cast: '{a}の手の上で、こわす力と作る力が1つの玉になった！', anim: 'fire3',
+    desc: 'すべてをこわし、そのあとに新しい星を生む、不思議な玉。敵全体に炎の大ダメージ。', cast: '{a}の手の上で、こわす力と作る力が1つの玉になった！', anim: 'fire3',
   },
   cc_rule: {
     name: '世界のルール書き換え', kana: 'せかいのるーるかきかえ', kind: 'skill', job: 'chaos_creator', mp: 24, target: 'enemies', role: 'sup',
@@ -108,7 +108,7 @@ export const PHANTOM_ABILITIES_C = {
     desc: '世界のルールを書き換える。敵全体の強くなる効果を消して、守備力と攻撃力も下げる。', cast: '{a}は、世界の決まりを書き換えた！', anim: 'debuff',
   },
   chaos_creator_sig: {
-    name: 'はかいと創造のビッグバン', kana: 'はかいとそうぞうのびっぐばん', kind: 'skill', job: 'chaos_creator', mp: 48, target: 'enemies', spellLike: true,
+    name: '破壊と創造のビッグバン', kana: 'はかいとそうぞうのびっぐばん', kind: 'skill', job: 'chaos_creator', mp: 48, target: 'enemies', spellLike: true,
     effect: {
       type: 'multi',
       parts: [
@@ -117,7 +117,7 @@ export const PHANTOM_ABILITIES_C = {
         { type: 'regear', target: 'allies', mult: 1.4 },
       ],
     },
-    desc: '世界をいちどこわして、新しく作り直す、はかいと創造の神の最強の技。敵全体に消滅の大ダメージ。弱った敵は消えてしまい（ボスとメタルは消えない）、仲間全員の装備も新しく作りかわる。', cast: '{a}「はかい…そして、創造！」真っ白な光の中で、新しい世界が生まれた！', anim: 'void',
+    desc: '世界をいちどこわして、新しく作り直す、破壊と創造の神の最強の技。敵全体に消滅の大ダメージ。弱った敵は消えてしまい（ボスとメタルは消えない）、仲間全員の装備も新しく作りかわる。', cast: '{a}「破壊…そして、創造！」真っ白な光の中で、新しい世界が生まれた！', anim: 'void',
   },
 
   // ───────────── 夢のスタジアム鉄道（京急の社長＋野球界の殿堂入り） ─────────────
@@ -168,7 +168,7 @@ export const PHANTOM_ABILITIES_C = {
         { type: 'crowd', target: 'self', add: 2 },
       ],
     },
-    desc: 'ラッキーセブンの7回、風船がいっせいに空へ。仲間全員のHPを回復して、すぐ動けるようにする。観客も大きくふえる。', cast: 'ラッキーセブン！色とりどりの風船が空に舞い上がった！', anim: 'warcry',
+    desc: 'ラッキーセブンの7回、風船が一斉に空へ。仲間全員のHPを回復して、すぐ動けるようにする。観客も大きくふえる。', cast: 'ラッキーセブン！色とりどりの風船が空に舞い上がった！', anim: 'warcry',
   },
   dream_stadium_sig: {
     name: '満員御礼スタジアム特急', kana: 'まんいんおんれいすたじあむとっきゅう', kind: 'skill', job: 'dream_stadium', mp: 46, target: 'enemies', crowd: 0.12,
@@ -205,7 +205,7 @@ export const PHANTOM_ABILITIES_C = {
   wg_raitei: {
     name: '天のいかずち', kana: 'てんのいかずち', kind: 'skill', job: 'weather_god', mp: 24, target: 'enemy', weather: 'thunder',
     effect: { type: 'magic', element: 'bolt', base: [290, 330], thr: 85 },
-    desc: '天のいちばん高い所から、ふとい雷を1本落とす。敵1体に雷のとても大きなダメージ。かみなりの日はもっと強い。', cast: '{a}「天のいかずちよ！」', anim: 'bolt2',
+    desc: '天の一番高い所から、ふとい雷を1本落とす。敵1体に雷のとても大きなダメージ。かみなりの日はもっと強い。', cast: '{a}「天のいかずちよ！」', anim: 'bolt2',
   },
   wg_niji: {
     name: 'にじの架け橋', kana: 'にじのかけはし', kind: 'skill', job: 'weather_god', mp: 28, target: 'allies', role: 'heal',

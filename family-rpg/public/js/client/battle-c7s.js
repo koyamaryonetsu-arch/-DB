@@ -154,7 +154,7 @@ export function c7sPresent(scene, ev, fx, anim, actor) {
   const nameOf = (id) => scene.c?.get?.(id)?.name || '';
   if (ev.c7sTide?.phase === 'high' && ev.c7sTide.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！しおが満ちた！次にいっせいほうげき…身を守れ！', 'danger');
+    scene.banner('！しおが満ちた！次に一斉ほうげき…身を守れ！', 'danger');
   }
   if (ev.c7sBroadside) {
     scene.shake?.(800, 8);

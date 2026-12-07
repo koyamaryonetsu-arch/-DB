@@ -143,7 +143,7 @@ async function muUntilWin(bot, { mode0 = 'auto', max = 6, fought = [], bots = []
   return res;
 }
 
-test('通し（本当の 戦い）: 黄の 台 → ひびきの とびら → ふたごの道（ふつうの 戦い・スピカと はなれた 戦い）→ はかば → 魔人（負ければ ヒント → もう一度）→ 大きな くぼみ → 窪地（c9_act4）。宝箱 8こ', { timeout: 1500000 }, async () => {
+test('通し（本当の 戦い）: 黄の 台 → ひびきの とびら → 双子の道（ふつうの 戦い・スピカと はなれた 戦い）→ 墓場 → 魔人（負ければ ヒント → もう一度）→ 大きな くぼみ → 窪地（c9_act4）。宝箱 8こ', { timeout: 1500000 }, async () => {
   assert.equal(PART3_ACT4_OPEN, true, '幕は 開いた');
   const { world, bot, c } = await family(9391);
   assert.equal(c.objective, C9D_OBJ.start);
@@ -247,7 +247,7 @@ test('家族 2人: 左右の 石を 2人で 鳴らす・いっしょに 魔人�
   world.placeSession(B.bot.s, C9D_MAP.grave, 14.5, 18.5, 'up', true);
   const r = await muUntilWin(A.bot, { mode0: 'know', bots: [B.bot] });
   console.log('# mu 2 people', r.join(','));
-  assert.ok(A.c.flags[C9D.mu], `ふたりで 魔人に 勝つ（${r.join(',')}）`);
+  assert.ok(A.c.flags[C9D.mu], `二人で 魔人に 勝つ（${r.join(',')}）`);
   assert.ok(B.bot.battles.length >= 1, 'ミクも 戦った');
 });
 

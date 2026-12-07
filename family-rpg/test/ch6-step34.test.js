@@ -535,7 +535,7 @@ test('ミナモの 星読み: ミナモが いる ときだけ・しばらく �
 });
 
 // ───────────── ひとりで とく（サーバー。歩いて・時の砂時計で・しらべて）─────────────
-test('ひとりで とく: 2階（千年前で 谷を わたって 石を おす → 今で とびらを ぬける）・3階（なえ → 根の 橋）・5階（星読みで 星を 受け止める）', { timeout: 300000 }, async () => {
+test('一人で とく: 2階（千年前で 谷を わたって 石を おす → 今で とびらを ぬける）・3階（なえ → 根の 橋）・5階（星読みで 星を 受け止める）', { timeout: 300000 }, async () => {
   const { bot, c } = await setup(6511, 'c6_road');
   // 2階: 今から 入る → 千年前へ → 谷を わたって 石の 東へ → おす → 今へ → くずれた とびら → 下りかいだん
   {
@@ -607,7 +607,7 @@ test('ひとりで とく: 2階（千年前で 谷を わたって 石を おす
   assert.ok(said(b2, 'びくともしない', f1) && !o.flags.some((f) => f && b2.s.char.flags[f]), '今は 動かない');
 });
 
-test('6階の 星の石: ひとり（千年前の 石で ミナモに 待ってもらう）・家族 2人（1人ずつ 別の 時代で。どちらが 先でも。ものがたりは リーダーだけ）', { timeout: 200000 }, async () => {
+test('6階の 星の石: 一人（千年前の 石で ミナモに 待ってもらう）・家族 2人（1人ずつ 別の 時代で。どちらが 先でも。ものがたりは リーダーだけ）', { timeout: 200000 }, async () => {
   const P = HM_POS[6];
   // ひとり
   {
@@ -615,7 +615,7 @@ test('6階の 星の石: ひとり（千年前の 石で ミナモに 待って�
     await place(bot, hmMapId(6, false), P.plate1.x, P.plate1.y - 1);
     const f0 = bot.msgs.length;
     await stepOn(bot, P.plate1.x, P.plate1.y);
-    assert.ok(!c.flags[OPEN6] && said(bot, '千年前の、もう1つの星の石', f0), 'ひとりでは 開かない');
+    assert.ok(!c.flags[OPEN6] && said(bot, '千年前の、もう1つの星の石', f0), '一人では 開かない');
     await place(bot, hmMapId(6, true), P.plate2.x, P.plate2.y - 1);
     bot.choice = 0;
     await stepOn(bot, P.plate2.x, P.plate2.y);
@@ -727,7 +727,7 @@ test('通しで: c6_flow → ミナモ → 星読みの社 → 古道 → 星く
   // クリアの あと: ミナモは 千年前の 家に もどる・ばあちゃん
   const has = (f) => !!c.flags[f];
   assert.ok(!condOk(MAPS[PAST_ID].npcById.minamo_home.show, has) && condOk(MAPS[PAST_ID].npcById.minamo_back.show, has));
-  assert.ok(JSON.stringify(SCRIPTS.elder(ctx(c.flags))).includes('ひとりでに鳴った'), 'ばあちゃん（Step 5 の はじまり）');
+  assert.ok(JSON.stringify(SCRIPTS.elder(ctx(c.flags))).includes('一人でに鳴った'), 'ばあちゃん（Step 5 の はじまり）');
 });
 
 test('負けた とき: 星くいのよる鳥・ペンデュラに 負けたら すすまない', { timeout: 120000 }, async () => {
@@ -754,7 +754,7 @@ test('負けた とき: 星くいのよる鳥・ペンデュラに 負けたら 
 });
 
 // ───────────── とちゅうで 切れた とき ─────────────
-test('とちゅうで 切れても だいじょうぶ: ペンデュラの あとの オリハの 場面・カナタの 場面の とちゅうで 切れても 続きが 見られる', { timeout: 300000 }, async () => {
+test('途中で 切れても 大丈夫: ペンデュラの あとの オリハの 場面・カナタの 場面の 途中で 切れても 続きが 見られる', { timeout: 300000 }, async () => {
   for (const [seed, where] of [[6701, 'altar'], [6702, 'oriha']]) {
     const { world, bot } = await setup(seed, 'c6_bird');
     const B8 = HM_POS[8].trigger;
@@ -767,7 +767,7 @@ test('とちゅうで 切れても だいじょうぶ: ペンデュラの あと
     assert.equal(await play(bot, { stopAt: 'ひとつの紋章が、ひとりぼっちの星になる', from }), 'cut');
     const b2 = await reconnect(world, bot);
     const c = world.data.characters[b2.char.id];
-    assert.ok(c.flags.c6_pendula && !c.flags[END_P6], `${where}: ペンデュラの あと・場面の とちゅう`);
+    assert.ok(c.flags.c6_pendula && !c.flags[END_P6], `${where}: ペンデュラの あと・場面の 途中`);
     assert.equal(c.objective, C6B_OBJ.pendula);
     const f2 = b2.msgs.length;
     const fought = [];

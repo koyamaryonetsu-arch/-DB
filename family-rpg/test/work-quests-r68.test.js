@@ -206,14 +206,14 @@ test('星読みの里の、ドジな見習い: 師匠と引き出し（ゆがみ
 });
 
 // ───── 21. くしゃみ火事 ─────
-test('竜守りの村の、くしゃみ火事: まきおき場（火こぞう・ひのこネズミ）・子竜と火の番の話 → 火消しのじゅんばん（やり直し）→ 火が消える → ごほうび。消防士がいないと消せない', async () => {
+test('竜守りの村の、くしゃみ火事: まきおき場（火こぞう・ひのこネズミ）・子竜と火の番の話 → 火消しの順番（やり直し）→ 火が消える → ごほうび。消防士がいないと消せない', async () => {
   const { bot, c } = await setup(684, { job: 'warrior', flags: OPEN });
   const qd = W.fire;
   await talkTo(bot, 'fq_fire_host', [0]);
   assert.ok(c.flags[WQ3.fireStart]);
   assert.equal(q(c, qd.name).find, 'fq_fire_pile');
   let msgs = await talkTo(bot, 'fq_fire_pile');
-  assert.ok(battled(msgs, 'fq_blaze') && c.flags[WQ3.fireBurn], 'ほのおの 魔物と 戦った（だれでも）');
+  assert.ok(battled(msgs, 'fq_blaze') && c.flags[WQ3.fireBurn], '炎の 魔物と 戦った（だれでも）');
   for (const id of ['fq_fire_v1', 'fq_fire_v2']) await talkTo(bot, id);
   assert.ok(FIRE_VOICES.every((k) => c.flags[k]));
   assert.equal(q(c, qd.name).find, 'fq_fire_pile');
@@ -347,7 +347,7 @@ test('お仕事いらい板: カリムの 前は 17まい（3ページ）・あ�
 });
 
 // ───── 戦いの 強さ ─────
-test('戦い: 新しい 3つ（敵Lv76）は お話の ころ（Lv74〜77）の 4人・2人・戦士ひとりでも 完全オートで 勝てる（ボスほど強くない）', () => {
+test('戦い: 新しい 3つ（敵Lv76）は お話の ころ（Lv74〜77）の 4人・2人・戦士一人でも 完全オートで 勝てる（ボスほど強くない）', () => {
   for (const id of ['fq_warp', 'fq_blaze', 'fq_mimic']) {
     const e = FIXED_ENCOUNTERS[id];
     assert.ok(e && !e.boss && e.canFlee === false && e.enemyLv === 76 && !(e.enemyPow > 1), id);

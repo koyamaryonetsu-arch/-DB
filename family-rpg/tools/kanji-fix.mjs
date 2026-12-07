@@ -5,11 +5,12 @@
 //   node tools/kanji-fix.mjs              … 見るだけ（かわる 数）
 //   node tools/kanji-fix.mjs --write      … ファイルを 書きかえる
 //   node tools/kanji-fix.mjs --pairs x.txt … 表の かわりに「まぜ書き 正しい」の 行の ファイルを 使う
+//   node tools/kanji-fix.mjs --kana       … まぜ書きと いっしょに、ひらがなの ことば（KANA_FIX）も 漢字に
 //   node tools/kanji-fix.mjs --tests      … test/ の 文字列と 正規表現を なおす（ゲームの 文に 合わせる。text.test.js は のぞく）
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { relative, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gameFiles, fixMix } from './kanji-check.mjs';
+import { gameFiles, fixMix, fixKana } from './kanji-check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -35,13 +36,15 @@ export function stringRanges(src, opts = {}) {
     out.push([start, i]);
     i++;
   };
+  let tpl = 0;
   const readTemplate = () => {
+    const tid = ++tpl;
     i++;
     let start = i;
     while (i < n && src[i] !== '`') {
       if (src[i] === '\\') { i += 2; continue; }
       if (src[i] === '$' && src[i + 1] === '{') {
-        out.push([start, i]);
+        out.push([start, i, tid]);
         let depth = 1;
         i += 2;
         while (i < n && depth > 0) {
@@ -57,7 +60,7 @@ export function stringRanges(src, opts = {}) {
       }
       i++;
     }
-    out.push([start, i]);
+    out.push([start, i, tid]);
     i++;
   };
   while (i < n) {
@@ -114,15 +117,17 @@ export function fixSource(src, fix, skip = [], opts = {}) {
   // skip の 中の desc: の 文字列（マスター技の 説明）は かえない
   const inSkip = (s) => skip.some(([a, b]) => s >= a && s < b) && /\bdesc\s*:\s*$/.test(src.slice(Math.max(0, s - 12), s - 1));
   const ranges = stringRanges(src, opts).filter(([s, e]) => e > s && !inSkip(s));
+  // テンプレート（`…${…}…`）は、どこかの 部分に 漢字が あれば 全部を「漢字を ふくむ 文字列」と みる
+  const kanjiTpl = new Set(ranges.filter(([s, e, t]) => t && /[一-鿿]/.test(src.slice(s, e))).map(([, , t]) => t));
   let out = '';
   let last = 0;
   let count = 0;
-  for (const [s, e] of ranges) {
+  for (const [s, e, t] of ranges) {
     const body = src.slice(s, e);
     if (!/[぀-ゟ]/.test(body)) continue;
     // kana: の よみがな
     if (/\bkana\s*:\s*$/.test(src.slice(Math.max(0, s - 12), s - 1))) continue;
-    const fixed = fix(body);
+    const fixed = fix(body, { hasKanji: kanjiTpl.has(t) });
     if (fixed === body) continue;
     out += src.slice(last, s) + fixed;
     last = e;
@@ -152,13 +157,18 @@ export function fixHtml(src, fix) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const args = process.argv.slice(2);
   const write = args.includes('--write');
+  // 第114回: 第10・11章の 一部（c10b・c10d・c11b・c11d）は、テストが もとの 作品の ことば（怪盗・一番 など）を 見はって いる ので --kana では かえない
+  const KANA_SKIP = /c10b|c10d|c11b|c11d|ch10-act[24]|ch11-act[24]/;
+  const kana = args.includes('--kana');
   let fix = fixMix;
+  const fixFile = (f) => (kana && !KANA_SKIP.test(f) ? (s, o) => fixKana(fixMix(s), o?.hasKanji) : fixMix);
   const pi = args.indexOf('--pairs');
   if (pi >= 0) {
     const pairs = readFileSync(args[pi + 1], 'utf8').split('\n').map((l) => l.trim().split(/\s+/)).filter((p) => p.length >= 2 && p[0] !== p[1])
       .sort((a, b) => b[0].length - a[0].length);
     fix = (s) => pairs.reduce((t, [m, k]) => t.split(m).join(k), s);
   }
+  const pick = (f) => (pi >= 0 ? fix : fixFile(f));
   const ids = await masterSkillIds();
   let total = 0;
   const tests = args.includes('--tests');
@@ -167,7 +177,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     : gameFiles();
   for (const f of files) {
     const src = readFileSync(f, 'utf8');
-    const r = f.endsWith('.html') ? fixHtml(src, fix) : fixSource(src, fix, tests ? [] : skipRanges(src, ids), { regex: tests });
+    const r = f.endsWith('.html') ? fixHtml(src, pick(f)) : fixSource(src, pick(f), tests ? [] : skipRanges(src, ids), { regex: tests });
     if (!r.count) continue;
     total += r.count;
     console.log(`${r.count}\t${relative(ROOT, f)}`);

@@ -34,7 +34,7 @@ const animOf = (key) => {
   return typeof v === 'string' ? v : v.anim;
 };
 
-test('第48回 G5: 6章の 技が ぜんぶ 大技（男の子の 版も）・女の子と 男の子で anim が ちがう', () => {
+test('第48回 G5: 6章の 技が 全部 大技（男の子の 版も）・女の子と 男の子で anim が ちがう', () => {
   const ids = ['id_kiss', 'id_fansa', 'id_beam', 'id_wink', 'id_hightouch', 'id_center', 'id_penlight', 'id_shower', 'id_encore', 'id_kami', 'id_dome', 'id_senkyo', 'hk_love_beam', 'hk_fan_cheer',
     'bs_heel', 'bs_henshin', 'bs_oshioki', 'bs_kizuna', 'bs_shabon', 'sailor_soldier_sig', 'hi_aqua', 'mn_stick', 'mn_bara', 'mn_luna', 'mn_heal', 'mn_inori', 'sailor_moon_sig', 'hi_spiral',
     'nq_hikari', 'nq_kekkai', 'nq_iyashi', 'nq_fukkatsu', 'nq_shizume', 'neo_queen_sig', 'hi_yoake', 'hi_tsukiakari',
@@ -84,7 +84,7 @@ test('第48回 G5: ムーン・ティアラ・アクションは ひたいの �
   assert.ok(hl.some((p) => p.kind === 'g5Mark' && p.mark === 'feather'), '羽が ふる');
 });
 
-test('第48回 G5: よみがえる月の王国は 満月と 白銀の 宮殿・はいけい（伝説は ぜんぶ はいけいか 画面の 色）', () => {
+test('第48回 G5: よみがえる月の王国は 満月と 白銀の 宮殿・はいけい（伝説は 全部 はいけいか 画面の 色）', () => {
   const ps = partsOf('ax_tsuki_no_oukoku', THREE, { ability: 'neo_queen_sig' });
   const moon = ps.find((p) => p.kind === 'g5Moon' && p.phase === 'full');
   const pal = ps.find((p) => p.kind === 'g5Palace' && p.style === 'moon');
@@ -98,7 +98,7 @@ test('第48回 G5: よみがえる月の王国は 満月と 白銀の 宮殿・�
   }
 });
 
-test('第48回 G5: 氷の 城が 下から 立つ・せいれいを つなぐ 光は 4つの しるし ＋ 5つめ ＋ 大きな 雪の 結晶', () => {
+test('第48回 G5: 氷の 城が 下から 立つ・精霊を つなぐ 光は 4つの しるし ＋ 5つめ ＋ 大きな 雪の 結晶', () => {
   const ps = partsOf('ax_koori_no_shiro', THREE, { ability: 'snow_queen_sig' });
   const castle = ps.find((p) => p.kind === 'g5Palace' && p.style === 'ice');
   assert.ok(castle && castle.grow > 0, '氷の 城が たちあがる');
@@ -106,7 +106,7 @@ test('第48回 G5: 氷の 城が 下から 立つ・せいれいを つなぐ �
   const ts = partsOf('ax_seirei_tsunagu', THREE, { ability: 'fifth_spirit_sig' });
   const sig = ts.filter((p) => p.kind === 'g5Sigil').map((p) => p.sigil).sort();
   assert.deepEqual(sig, ['earth', 'fire', 'five', 'water', 'wind']);
-  assert.ok(ts.some((p) => p.kind === 'g5Flake' && p.s >= 40), '大きな 雪の 結晶の もよう');
+  assert.ok(ts.some((p) => p.kind === 'g5Flake' && p.s >= 40), '大きな 雪の 結晶の 模様');
   assert.ok(ts.filter((p) => p.kind === 'g5Line').length >= 8, '光の 線で つながる');
   // 4つの せいれい（風・火・水・大地）
   assert.ok(partsOf('ax_seirei_hi', ONE, { ability: 'fs_hi' }).some((p) => p.kind === 'g5Lizard'), '火の トカゲ');
@@ -114,7 +114,7 @@ test('第48回 G5: 氷の 城が 下から 立つ・せいれいを つなぐ �
   assert.ok(partsOf('ax_seirei_daichi', ONE, { ability: 'fs_daichi' }).filter((p) => p.kind === 'g5Foot').length >= 2, '岩の 足 ドスン ドスン');
   assert.ok(partsOf('ax_seirei_kaze', THREE, { ability: 'fs_kaze' }).some((p) => p.kind === 'g5Tornado'), '風の うず');
   const ari = partsOf('ax_arinomama', ALLY4, { ability: 'sq_uta' });
-  assert.ok(ari.some((p) => p.kind === 'g5Stairs') && ari.some((p) => p.kind === 'g5Ribbon'), 'ありのまま: 氷の かいだんと 雪の うず');
+  assert.ok(ari.some((p) => p.kind === 'g5Stairs') && ari.some((p) => p.kind === 'g5Ribbon'), 'ありのまま: 氷の 階段と 雪の うず');
   assert.ok(partsOf('ax_yukidaruma', ALLY4, { ability: 'sq_yukidaruma' }).some((p) => p.kind === 'g5Snowman'));
   assert.ok(partsOf('ax_yuki_ootoko', THREE, { ability: 'sq_ootoko' }).some((p) => p.kind === 'g5Giant'));
 });

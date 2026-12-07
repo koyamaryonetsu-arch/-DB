@@ -68,7 +68,7 @@ export const MONARENA_RANKS = [
     fights: [['toge_saboten', 'sand_vulture', 'mummy_soldier'], ['lantern_ghost', 'cursed_pot', 'lamp_genie'], [V('castle_armor', 'dark'), 'trick_mirror', 'trick_mirror']],
     champPow: 1.25, champLv: 2, repeatMedal: true,
     first: { items: [['color_stone', 1], ['seed_str', 2], ['seed_def', 2], ['fire_stone', 1]], medals: 3 }, repeatGold: 1200,
-    hint: 'ダーク古城のよろいは、HPも守りも高い。おともの鏡を先にたおして、みんなでいっせいに攻撃しよう。',
+    hint: 'ダーク古城のよろいは、HPも守りも高い。おともの鏡を先にたおして、みんなで一斉に攻撃しよう。',
   },
   {
     rank: 'A', title: '空と雲の部', lv: 48, foeLv: 44, need: 'c5_gaia',
@@ -108,7 +108,7 @@ export const MONARENA_RANKS = [
     fights: [['fish_pirate', 'jugemu', 'pukupuku'], ['card_soldier', 'pirate_parrot', 'teresa'], [V('uzu_eel', 'shadow'), 'gesso', 'water_youma']],
     champPow: 1.45, champLv: 2, repeatMedal: true,
     first: { items: [['color_stone', 5], ['limit_stone', 4], ['seed_str', 3], ['seed_def', 3], ['seed_mag', 3]], medals: 8 }, repeatGold: 6500,
-    hint: 'シャドウうずしおウツボは、とても素早い。大うずしおで、みんなをまきこむぞ。雷がよく効く。回復のできる魔物でいどもう。',
+    hint: 'シャドウ渦潮ウツボは、とても素早い。大渦潮で、みんなをまきこむぞ。雷がよく効く。回復のできる魔物でいどもう。',
   },
   // 第74回 C: 伝説の部の つづき EX2（第8章 第2幕クリア〈c8_hades〉で 開く。おすすめ Lv88）。相手は 第7章 第3幕（いばらの城）と
   //   第8章 第1幕（月の王宮の 地下迷宮）の 魔物。ごほうびは SS・SSS・EX と おなじ 形（色の石・限界の石・種。くりかえして もらえる 装備は ない）

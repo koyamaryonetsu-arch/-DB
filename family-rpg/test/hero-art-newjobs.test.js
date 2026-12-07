@@ -144,7 +144,7 @@ test('新しい ぶき: 知らない ぶきは これまでどおり 種類で �
   }
 });
 
-test('新しい ぶき: フライパン・中華なべの こうげきは カーン！（エフェクトが うごく）', () => {
+test('新しい ぶき: フライパン・中華なべの 攻撃は カーン！（エフェクトが うごく）', () => {
   for (const id of ['frying_pan', 'chinese_wok']) assert.equal(weaponLook(id, 'axe').move, 'pan', id);
   assert.equal(weaponLook('mop', 'staff').trait, 'water');
   // ためしの エフェクト（よばれた ものを かぞえる）

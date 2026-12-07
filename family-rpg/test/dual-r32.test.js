@@ -84,7 +84,7 @@ test('モンスターの 仲間の 組: 魔物の 仲間だけ（人は 入れ�
   assert.ok(dualRelated('dt_wild_rush', partyJobSet([{ job: 'monster_master' }, { job: 'monk' }])));
 });
 
-test('ほんとうの たたかい: 魔物使い（自分）と 魔物の 仲間で ビーストクロス。2人の 番と MPを 使い、別々より 強い', () => {
+test('本当の たたかい: 魔物使い（自分）と 魔物の 仲間で ビーストクロス。2人の 番と MPを 使い、別々より 強い', () => {
   const allies = [{ char: mk('tamer', 'つかい'), controller: 's1' }, { char: mk('MON', 'スラ'), kind: 'support', auto: true }, { char: mk('monk', 'ぶとう'), kind: 'support', auto: true }];
   const b = new Battle({ rng: makeRng(5), allies, enemies: ['rockman'], canFlee: true });
   const t = b.enemies[0];

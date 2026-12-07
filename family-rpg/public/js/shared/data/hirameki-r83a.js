@@ -12,7 +12,7 @@ export const HIRA_R83A_ABILITIES = {
   hi_iwashi: sk('fishing_doshi', {
     name: 'いわしの大群', kana: 'いわしのおおぐん', mp: 5, target: 'group',
     effect: { type: 'magic', element: 'water', base: [24, 32], thr: 26 },
-    desc: '釣り糸にかかったいわしのむれが、いっせいにとびかかる。同じ種類の敵をまとめて、水のダメージ。', cast: '{a}の釣り糸に、いわしの大群がかかった！', anim: 'r83a_fish',
+    desc: '釣り糸にかかったいわしのむれが、一斉にとびかかる。同じ種類の敵をまとめて、水のダメージ。', cast: '{a}の釣り糸に、いわしの大群がかかった！', anim: 'r83a_fish',
   }),
   // せん人界の道士: おふだを 風に のせて ばらまく
   hi_tsumujifuda: sk('sennin_doshi', {

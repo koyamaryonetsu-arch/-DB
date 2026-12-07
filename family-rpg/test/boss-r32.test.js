@@ -38,7 +38,7 @@ test('第1〜4章の ボスは 変えない（第31回までの 数）', () => {
   for (const [id, hp] of Object.entries(was)) assert.equal(MONSTERS[id].hp, hp, id);
 });
 
-test('宝の洞窟の 主: 第40回の 倍率（その レベルの 魔物の めやすで 強くした うえで、地図 Lv が 上がるほど 少しずつ ひかえめ）', () => {
+test('宝の洞窟の 主: 第40回の 倍率（その レベルの 魔物の 目安で 強くした うえで、地図 Lv が 上がるほど 少しずつ ひかえめ）', () => {
   for (const sp of Object.keys(MONSTERS_TM)) {
     assert.ok(tmBossPow(1, sp) > 1, sp);
     // 地図 Lv8 から 上は だんだん 小さく（めやすの 強さが 高い レベルほど 大きく 上がる ぶん）
@@ -68,7 +68,7 @@ test('宝の洞窟の 主の 戦い（world/treasure.js）は 地図の レベ�
   assert.ok(src.includes('enemyPow: tmBossPow(p.lv, cave.boss)'));
 });
 
-test('ひみつのダンジョンの 番人: 30階までは 今まで どおり、40階から 番人ごとの 倍率（強さの 数式は sdGuardStrength）', () => {
+test('秘密のダンジョンの 番人: 30階までは 今まで どおり、40階から 番人ごとの 倍率（強さの 数式は sdGuardStrength）', () => {
   for (const f of [10, 20, 30]) {
     const g = sdGuardStrength(f, sdGuardian(f));
     assert.deepEqual(g, { lv: f + 5, pow: 1 }, `${f}階`);

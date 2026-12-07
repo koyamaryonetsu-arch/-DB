@@ -194,7 +194,7 @@ function freeze(b, c, ev, by = null) {
   c.resist = { ...c.frBase, fire: Math.max(c.frBase.fire ?? 1, conf.fireRes ?? 1.5) };
   if (!ev) return;
   if (by) ev.lines.push(`${by.name}は、${c.name}に、つめたいいきをふきかけた！`);
-  ev.lines.push(`${c.name}の体が、かちかちにこおりついた！`, '（こおった体には、炎いがいは、ほとんど効かない！炎でとかそう！）');
+  ev.lines.push(`${c.name}の体が、かちかちに凍りついた！`, '（こおった体には、炎いがいは、ほとんど効かない！炎でとかそう！）');
   ev.fx = { type: 'ability', anim: 'guard', actor: (by || c).id, targets: [c.id], side: c.side, element: 'ice' };
   ev.arFreeze = c.id;
   ev.upd.push(c);
@@ -205,10 +205,10 @@ function thaw(b, t, ev) {
   t.arThawAt = actsOf(t);
   if (t.frBase) t.resist = { ...t.frBase };
   ev.postLines = ev.postLines || [];
-  ev.postLines.push(`${t.name}のこおりが、とけた！今が大チャンスだ！`);
+  ev.postLines.push(`${t.name}の氷が、とけた！今が大チャンスだ！`);
   if (t.telegraph && ARENA_BIG.has(t.telegraph)) {
     t.telegraph = null;
-    ev.postLines.push('大ふぶきの前触れが、止まった！');
+    ev.postLines.push('大吹雪の前触れが、止まった！');
   }
   ev.arThaw = t.id;
   ev.upd.push(t);

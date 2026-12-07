@@ -57,7 +57,7 @@ test('第51回 W: 職業の 木（気象予報士 → お天気キャスター �
   assert.equal(jobReqText('tenkou_tsukai'), 'お天気キャスターLv10');
 });
 
-test('第51回 W: なれる じゅんばん（はじめから えらべる → きわめて お天気キャスター → きわめて うわさ → 天候をあやつる者）', () => {
+test('第51回 W: なれる 順番（はじめから えらべる → きわめて お天気キャスター → きわめて うわさ → 天候をあやつる者）', () => {
   const c = newCharacter({ id: 'k', name: 'ソラ', job: 'kishou' });
   assert.equal(c.job, 'kishou', 'はじめに えらべる 基本職');
   assert.deepEqual(c.equip, { ...STARTER_EQUIP.kishou });
@@ -89,8 +89,8 @@ test('第51回 W: 強さは 同じ ランクの はんい・魔力が 高く 力
   assert.ok(sum('kishou') < sum('otenki_caster') && sum('otenki_caster') < sum('tenkou_tsukai'));
 });
 
-test('第51回 W: 技の データ（その 職業の 技・Lv10 の 看板の 技が いちばん MP・攻撃技の かず・文字）', () => {
-  assert.deepEqual(Object.keys(WEATHER_ABILITIES).sort(), NEW.flatMap(learnIds).sort(), '技は ぜんぶ どれかの 職業で 覚える');
+test('第51回 W: 技の データ（その 職業の 技・Lv10 の 看板の 技が 一番 MP・攻撃技の かず・文字）', () => {
+  assert.deepEqual(Object.keys(WEATHER_ABILITIES).sort(), NEW.flatMap(learnIds).sort(), '技は 全部 どれかの 職業で 覚える');
   for (const j of NEW) {
     const ids = learnIds(j);
     const lv = JOBS[j].learn.map(([l]) => l);
@@ -100,7 +100,7 @@ test('第51回 W: 技の データ（その 職業の 技・Lv10 の 看板の �
     const want = [[6, 7], [6, 8], [7, 8]][JOBS[j].tier];
     assert.ok(ids.length >= want[0] && ids.length <= want[1], `${j}: 技 ${ids.length}こ`);
     const maxMp = Math.max(...ids.map((id) => ABILITIES[id].mp));
-    assert.equal(ABILITIES[`${j}_sig`].mp, maxMp, `${j}: 看板の 技が いちばん MP`);
+    assert.equal(ABILITIES[`${j}_sig`].mp, maxMp, `${j}: 看板の 技が 一番 MP`);
     const atk = ids.filter((id) => abilityRole(ABILITIES[id]) === 'dmg').length;
     assert.ok(atk >= (JOBS[j].tier === 0 ? 3 : 2), `${j}: 攻撃技 ${atk}`);
     for (const id of ids) {
@@ -113,7 +113,7 @@ test('第51回 W: 技の データ（その 職業の 技・Lv10 の 看板の �
   }
 });
 
-test('第51回 W: 晴れ・雨・かみなりの 技（weather）… どの 職業でも 1つずつ・超級職までで 2つ いじょう・超級職だけでも 2つずつ・属性が あう', () => {
+test('第51回 W: 晴れ・雨・かみなりの 技（weather）… どの 職業でも 1つずつ・超級職までで 2つ 以上・超級職だけでも 2つずつ・属性が あう', () => {
   const all = { ...WEATHER_ABILITIES, ...HIRA_WEATHER_ABILITIES };
   for (const [id, a] of Object.entries(all)) {
     if (a.weather === undefined) continue;
@@ -203,7 +203,7 @@ const runUntilAct = (b, id) => {
   return evs.find((e) => e.t === 'act' && e.id === id);
 };
 
-test('第51回 W: 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・回復と 補助も 効く・オートでも こわれない', () => {
+test('第51回 W: 技は 全部 たたかいで 使えて、攻撃技は ダメージ・回復と 補助も 効く・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const id of learnIds(j)) {

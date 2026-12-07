@@ -42,9 +42,9 @@ const TREASURE = {
   // 2階
   c8bt_temple_helm: { ...H(true, 4, K[2]), ...TK, name: '海底神殿のかぶと', bonus: { hp: 34, str: 6 }, resist: { fire: 0.85, paralyze: 0.7 }, desc: '海の底の神殿を守っていた兵士のかぶと。炎に少し強く、しびれにくい。' },
   // 3階
-  c8bt_pearl_fan: { ...W('fan', 4, K[3]), ...TK, name: '白しんじゅのおうぎ', bonus: { agi: 13, mag: 10 }, resist: { dark: 0.85 }, desc: '大きな白いしんじゅを、たくさんならべたおうぎ。闇に少し強い。' },
+  c8bt_pearl_fan: { ...W('fan', 4, K[3]), ...TK, name: '白真珠のおうぎ', bonus: { agi: 13, mag: 10 }, resist: { dark: 0.85 }, desc: '大きな白いしんじゅを、たくさんならべたおうぎ。闇に少し強い。' },
   // 4階（休み所）
-  c8bt_soul_robe: { ...A('robe', 4, K[4]), ...TK, name: 'よみの青火のローブ', bonus: { mag: 23, heal: 14 }, resist: { fire: 0.8, dark: 0.85 }, desc: '青い火のもようが、ゆらゆらうかぶローブ。炎に強く、闇に少し強い。' },
+  c8bt_soul_robe: { ...A('robe', 4, K[4]), ...TK, name: 'よみの青火のローブ', bonus: { mag: 23, heal: 14 }, resist: { fire: 0.8, dark: 0.85 }, desc: '青い火の模様が、ゆらゆらうかぶローブ。炎に強く、闇に少し強い。' },
   // 5階
   c8bt_flame_shield: { ...S(4, K[5]), ...TK, name: '青い炎のたて', bonus: { hp: 40 }, resist: { fire: 0.8, dark: 0.85 }, desc: 'ふちに、消えない青い炎がともったたて。炎に強く、闇に少し強い。' },
   // 6階

@@ -26,7 +26,7 @@ export const FRIENDS_CH4 = {
     rate: 1 / 16, names: ['ヒトダマ', 'ボンボリ', 'あかり', 'ゆらめき'],
     growth: { hp: 0.85, mp: 1.3, str: 0.6, def: 0.85, agi: 1.0, mag: 1.4, heal: 0.8 },
     learn: [[1, 'mera'], [3, 'gira'], [7, 'merami'], [12, 'm_shadow_fire'], [17, 'begirama']],
-    note: 'ゆらゆらゆれる火の玉。炎の呪文がとくい。',
+    note: 'ゆらゆらゆれる火の玉。炎の呪文が得意。',
   },
   dark_wolf: {
     rate: 1 / 18, names: ['クロガ', 'ヤミバ', 'ノワール', 'ヨルマル'],
@@ -84,14 +84,14 @@ export const FRIENDS_CH4 = {
     rate: 1 / 16, names: ['マミー', 'ホウタイ', 'グルグル', 'ミイラン'],
     growth: { hp: 1.25, mp: 0.5, str: 1.2, def: 1.05, agi: 0.75, mag: 0.5, heal: 0.6 },
     learn: [[1, 'm_mummy_grab'], [4, 'm_mummy_bandage'], [9, 'm_swing'], [14, 'kabau'], [20, 'm_cursed_blade']],
-    note: 'ほうたいをまいたピラミッドの兵。ほうたいで敵をしばる。',
+    note: '包帯をまいたピラミッドの兵。包帯で敵をしばる。',
   },
   cursed_pot: {
     rate: 1 / 18, names: ['ツボッチ', 'ポット', 'カメキチ', 'のろたん'],
     growth: { hp: 1.0, mp: 1.2, str: 0.9, def: 1.25, agi: 0.7, mag: 1.0, heal: 0.8 },
     learn: [[1, 'm_pot_spin'], [4, 'm_pot_suck'], [9, 'm_pot_smoke'], [14, 'm_harden'], [20, 'm_shadow_fire']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: 'hat' },
-    note: 'のろいのかかったつぼ。敵のMPをすいこんでしまう。',
+    note: '呪いのかかったつぼ。敵のMPをすいこんでしまう。',
   },
   sandstone_golem: {
     rate: 1 / 20, names: ['サガン', 'ゴロスナ', 'イワキチ', 'デザート'],
@@ -116,7 +116,7 @@ export const FRIENDS_CH4 = {
     rate: 1 / 18, names: ['スナアラシ', 'ツムジ', 'ヒュルル', 'サジン'],
     growth: { hp: 0.9, mp: 1.2, str: 0.75, def: 0.85, agi: 1.25, mag: 1.3, heal: 0.75 },
     learn: [[1, 'm_spirit_whirl'], [4, 'm_spirit_dust'], [8, 'bagi'], [13, 'm_spirit_gust'], [19, 'bagima']],
-    note: '砂嵐のせいれい。砂つむじで敵みんなをまきこむ。',
+    note: '砂嵐の精霊。砂つむじで敵みんなをまきこむ。',
   },
   dark_scorpion: {
     rate: 1 / 18, names: ['ヤミハリ', 'クロサソ', 'シャドウ', 'ドクロン'],
@@ -142,7 +142,7 @@ export const FRIENDS_CH4 = {
     rate: 1 / 16, names: ['ミズハ', 'しずく', 'セセラギ', 'アクア'],
     growth: { hp: 0.9, mp: 1.3, str: 0.6, def: 0.85, agi: 1.0, mag: 1.15, heal: 1.4 },
     learn: [[1, 'm_splash'], [3, 'hoimi'], [7, 'm_water_shot'], [12, 'behoimi'], [17, 'm_spirit_mend'], [23, 'm_water_rain']],
-    note: '神殿の水のせいれい。いやしの水で仲間を大きく回復する。',
+    note: '神殿の水の精霊。いやしの水で仲間を大きく回復する。',
   },
   water_dragon: {
     rate: 1 / 24, names: ['スイリュウ', 'ミズチ', 'リヴァ', 'うねり'],

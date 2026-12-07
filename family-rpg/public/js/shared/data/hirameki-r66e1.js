@@ -20,7 +20,7 @@ export const HIRA_R66E1_ABILITIES = {
   hi_face_change: sk('triple_face', {
     name: '顔がわりのカウンター', kana: 'かおがわりのかうんたー', mp: 16, target: 'enemy',
     effect: { type: 'phys', mult: 3.4, ignoreDef: 0.3 },
-    desc: '3つの顔を入れ替えながら、あいてのすきをついて打ち込む。敵1体に大ダメージ。守りの固い敵にもよく効く。', cast: '{a}は、一瞬で顔を入れ替えた…！', anim: 'holy_punch',
+    desc: '3つの顔を入れ替えながら、相手のすきをついて打ち込む。敵1体に大ダメージ。守りの固い敵にもよく効く。', cast: '{a}は、一瞬で顔を入れ替えた…！', anim: 'holy_punch',
   }),
   // ハイパーレスキュー: のびる はしごで なぎはらう
   hi_rescue_ladder: sk('hyper_rescue', {
@@ -38,7 +38,7 @@ export const HIRA_R66E1_ABILITIES = {
   hi_kirinuki: sk('top_streamer', {
     name: 'きりぬき動画', kana: 'きりぬきどうが', mp: 14, target: 'enemies',
     effect: { type: 'magic', base: [95, 115], thr: 60 },
-    desc: '名場面だけを集めた動画が、つぎつぎに流れる。敵全体にダメージ。', cast: '{a}の、きりぬき動画が大人気！', anim: 'superchat',
+    desc: '名場面だけを集めた動画が、次々に流れる。敵全体にダメージ。', cast: '{a}の、きりぬき動画が大人気！', anim: 'superchat',
   }),
   // 世界一の配信者: 世界中から 投げせんが ふる
   hi_world_superchat: sk('world_streamer', {

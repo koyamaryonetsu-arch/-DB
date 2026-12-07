@@ -174,7 +174,7 @@ test('タップの 決まりの 中み: ListMenu.tap・設定の 保存（この
   }
   const css = src('css/style.css');
   assert.match(css, /\.tap-hint \{[^}]*position: fixed/);
-  assert.match(css, /\.tap-hint \{[^}]*pointer-events: none/, 'ヒントの 上を タップしても じゃまに ならない');
+  assert.match(css, /\.tap-hint \{[^}]*pointer-events: none/, 'ヒントの 上を タップしても 邪魔に ならない');
 });
 
 test('どの まどが「一覧（2回）」か「えらぶ（1回）」か（まどの しゅるいで きめる）', () => {
@@ -216,7 +216,7 @@ test('設定に「タップ1回で決定：ON／OFF」（はじめは OFF）', (
 });
 
 // ───────────── 1. 装備品の 紹介 ─────────────
-test('装備品の 紹介: いちばん 上に 強さと 効果（作品の力・使う・そろい）、その 下に 今までの 文', () => {
+test('装備品の 紹介: 一番 上に 強さと 効果（作品の力・使う・そろい）、その 下に 今までの 文', () => {
   const id = 'r88_keisei+2';
   assert.ok(ITEMS[id]);
   const s = gearSummary(id);
@@ -251,7 +251,7 @@ test('装備品の 紹介: 今 つけて いる 人に とって 上がるか �
   assert.equal(gearSummary('steel_sword', { can: [{ name: 'A', can: false }] }).can, '装備できる人がいない');
 });
 
-test('道具の まど: 紹介の らんは 高さを きめて 中だけ スクロール（一覧は 6わり いじょう）・つづきの ▼・Q・E で 読める', () => {
+test('道具の まど: 紹介の らんは 高さを きめて 中だけ スクロール（一覧は 6わり 以上）・つづきの ▼・Q・E で 読める', () => {
   const css = src('css/style.css');
   const m = /\.fmenu \.main > \.items-view\.inv-view > \.item-detail \{([^}]*)\}/.exec(css);
   assert.ok(m, 'inv-view の せつめい');
@@ -260,7 +260,7 @@ test('道具の まど: 紹介の らんは 高さを きめて 中だけ スク
   assert.ok(h > 0 && h <= 30 && mh <= 30, `高さは まどの 3わり まで（${h}%）`);
   assert.match(m[1], /overscroll-behavior: contain/, '中だけ スクロール（まわりは 動かない）');
   assert.match(css, /\.item-detail\.more::after[^{]*\{[^}]*content: '▼'[^}]*position: sticky/);
-  assert.match(css, /\.items-view > \.menu \{[^}]*flex: 1 1 auto[^}]*overflow-y: auto/, '一覧は のこりを ぜんぶ');
+  assert.match(css, /\.items-view > \.menu \{[^}]*flex: 1 1 auto[^}]*overflow-y: auto/, '一覧は のこりを 全部');
   const menu = src('js/client/ui/menu.js');
   const il = menu.slice(menu.indexOf('  itemsList(active'), menu.indexOf('  async itemAction('));
   assert.match(il, /box\.classList\.add\('inv-view'\)/);
@@ -280,7 +280,7 @@ test('moreMark: つづきが ある 時だけ ▼（.more）', () => {
   assert.equal(box.classList.contains('more'), true);
   box.scrollTop = 400;
   box.listeners.scroll();
-  assert.equal(box.classList.contains('more'), false, 'いちばん 下まで 読んだら けす');
+  assert.equal(box.classList.contains('more'), false, '一番 下まで 読んだら けす');
 });
 
 test('第96回の 文は 漢字の きまりを まもる', () => {

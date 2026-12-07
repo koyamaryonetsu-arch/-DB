@@ -261,7 +261,7 @@ export function c8rPresent(scene, ev, fx, anim, actor) {
   if (ev.c8gBreak) good(ev.c8gBreak.dual ? '合体技で、見下しのかまえをくずした！' : `つながる攻撃${ev.c8gBreak.chain}！かまえをくずした！`);
   if (ev.c8gOrb) { scene.shake?.(1200, 12); scene.banner('時の大玉…！', 'danger'); }
   if (ev.c8gOrbFail) good('大玉が消えた！', 'sparkle');
-  if (ev.c8gFinal) { scene.shake?.(1200, 12); scene.banner('さいごのすがた…！リオン「弱くても、ひとりじゃない！」', 'danger'); }
+  if (ev.c8gFinal) { scene.shake?.(1200, 12); scene.banner('最後のすがた…！リオン「弱くても、ひとりじゃない！」', 'danger'); }
   if (ev.c8gLeave) good('フリーゾンは、時の門の中へ去っていった…', 'sparkle');
   // 守りぬく・一騎うち
   if (ev.c8tGustLeft?.left === 1) warn('！次に、大風…！身を守るか、ともしびをかばえ！');
@@ -269,14 +269,14 @@ export function c8rPresent(scene, ev, fx, anim, actor) {
   if (ev.c8tDawn) good('夜明け！ともしびを守り抜いた！', 'sparkle');
   if (ev.c8dBigLeft?.left === 1) warn('！次に、かげの大剣…！リオンは身を守れ！');
   if (ev.c8dBig) { scene.shake?.(900, 10); scene.banner('かげの大剣…！', 'danger'); }
-  if (ev.c8dCheer?.ready) good('ゆうきがいっぱい！次はゆうきの一撃！', 'sparkle');
-  if (ev.c8dStrike) good('ゆうきの一撃！', 'crit');
-  if (ev.c8dMock && !ev.c8dMock.blocked) warn('見下すことば…！おうえんで、跳ね返そう！');
+  if (ev.c8dCheer?.ready) good('勇気がいっぱい！次は勇気の一撃！', 'sparkle');
+  if (ev.c8dStrike) good('勇気の一撃！', 'crit');
+  if (ev.c8dMock && !ev.c8dMock.blocked) warn('見下すことば…！応援で、跳ね返そう！');
   // ソリトゥス
   if (ev.c8sWaver) good(ev.c8sWaver.star ? '星の光がゆらいだ！「よびかける」！' : '心がゆらいだ！「よびかける」で、はがそう！', 'warn');
   if (ev.c8sPeel) good('くらい心が、はがれた！', 'sparkle');
   if (ev.c8sHarden) warn('心が、また、かたまってしまった…');
-  if (ev.c8sBigLeft?.left === 1) warn('！次に、くらい心のあらし…！身を守れ！');
+  if (ev.c8sBigLeft?.left === 1) warn('！次に、くらい心の嵐…！身を守れ！');
   if (ev.c8sTearLeft?.left === 1) warn('！次に、星のなみだ…！身を守れ！');
   if (ev.c8sCrackLeft?.left === 1) warn('！次に、時のくずれ…！身を守れ！');
   if (ev.c8sAlone) warn('ひとりにされた…！「よびかける」で、もどそう！');
@@ -302,11 +302,11 @@ export function c8rCmdItems(scene, a) {
   }
   if (s && ab.includes(PROMISE) && s.slStage === 3 && (s.gauge || 0) >= (s.gaugeMax || 100)) {
     items.unshift({ html: '<span class="dual-cmd">千年の約束</span>', value: 'c8rpromise', cls: 'k-dual' });
-    info = '千年前と今の、みんなの力を1つにする合体技！さいごのしめくくりも、千年の約束で。';
+    info = '千年前と今の、みんなの力を1つにする合体技！最後のしめくくりも、千年の約束で。';
   }
   if (a.cheer || (a.abilities || []).includes(CHEERS[0])) {
-    ['おうえん（力）', 'おうえん（守り）', 'おうえん（回復）'].forEach((label, i) => items.push({ html: `<span class="dual-cmd">${label}</span>`, value: `c8rcheer${i}`, cls: 'k-dual' }));
-    info = 'これは、リオンの一騎打ち。みんなは「おうえん」でリオンをささえよう（ゆうきが3つたまると、ゆうきの一撃）。';
+    ['応援（力）', '応援（守り）', '応援（回復）'].forEach((label, i) => items.push({ html: `<span class="dual-cmd">${label}</span>`, value: `c8rcheer${i}`, cls: 'k-dual' }));
+    info = 'これは、リオンの一騎打ち。みんなは「応援」でリオンをささえよう（勇気が3つたまると、勇気の一撃）。';
   }
   // 第3部 第1章 第1幕: 明かりをわける（battle-c9a.js）
   const c9 = c9aCmdItems(scene, a);

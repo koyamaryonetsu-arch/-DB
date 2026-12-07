@@ -273,7 +273,7 @@ function runFx(fx, limit = 4000) {
   return { t, log };
 }
 
-test('第21回の ぶきの こうげき: まくら・レンチ・キーボード・自どり棒・羽根の つえの エフェクト', () => {
+test('第21回の ぶきの 攻撃: まくら・レンチ・キーボード・自どり棒・羽根の つえの エフェクト', () => {
   assert.equal(weaponLook('pillow', 'fan').move, 'pillow');
   assert.equal(weaponLook('pillow', 'fan').trait, 'feather');
   for (const id of ['monkey_wrench', 'pipe_wrench']) assert.equal(weaponLook(id, 'axe').move, 'pan', id);
@@ -325,7 +325,7 @@ test('第21回の 技の エフェクト: 13の 技が でて、すぐ あたり
   });
 });
 
-test('第21回の 技の エフェクト: ほかの 技・つぶの かきかたを じゃま しない', () => {
+test('第21回の 技の エフェクト: ほかの 技・つぶの かきかたを 邪魔 しない', () => {
   const fx = new Proxy({}, { get: () => () => undefined });
   for (const anim of ANIMS13) assert.equal(playJobFx(fx, anim, [{ x: 100, y: 60 }], null, {}), false, `${anim} は battlefx-jobs.js に ない`);
   for (const anim of ['fire1', 'slash', 'pillow', 'idol_song', 'no_such_anim']) assert.equal(playJob2Fx(fx, anim, [{ x: 100, y: 60 }], null, {}), false, anim);

@@ -67,7 +67,7 @@ export function setupTokei6(b) {
     if (zc) {
       e.zen = { phase: 1, idx: 0, st: null, armed: false, fire: false, recSeen: false, hand: 0, down: {}, collapses: 0, breaks: 0 };
       e.c6 = { kind: 'zen' };
-      lines.push(`${e.name}は、大きな時計の針を、しずかにかまえた…！`, '（家来たちの力を、じゅんばんに使ってくるようだ…！）');
+      lines.push(`${e.name}は、大きな時計の針を、しずかにかまえた…！`, '（家来たちの力を、順番に使ってくるようだ…！）');
       startStage(b, e, zc.order[0], lines);
     }
   }
@@ -196,7 +196,7 @@ export function tokei6Phase(b, t, ev) {
   ev.phaseLines = (ev.phaseLines || []).concat(
     `${t.name}のまわりに、${added.length}つの歯車があらわれた！`,
     `（${t.name}が動くたびに、針が1時間進む…12時で、時の大ほうかい…！）`,
-    '（歯車は、弱点でこわせば、針がもどりそうだ…！ほのおの歯車は氷・水の歯車は雷・影の歯車は光）',
+    '（歯車は、弱点でこわせば、針がもどりそうだ…！炎の歯車は氷・水の歯車は雷・影の歯車は光）',
   );
   ev.zenP2 = t.id;
   ev.warn = true;

@@ -89,7 +89,7 @@ export const C7S_ABILITIES = {
   m7r_barrel: {
     name: '火薬のたる', kind: 'monster', target: 'enemies',
     effect: { type: 'magic', base: [120, 140], thr: 99, element: 'fire' }, cast: '手下たちが、火のついたたるを、ごろごろ投げてきた！', anim: 'a7r_barrel',
-    desc: 'たるがばくはつして、敵みんなに炎のダメージ。',
+    desc: 'たるが爆発して、敵みんなに炎のダメージ。',
   },
   m7r_anchor: {
     name: 'いかりなげ', kind: 'monster', target: 'enemy',

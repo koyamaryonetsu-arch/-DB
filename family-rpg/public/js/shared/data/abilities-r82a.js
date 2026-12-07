@@ -68,9 +68,9 @@ export const R82A_ABILITIES = {
     desc: '「おれの後ろにいろ！」仲間1人を、自分の体でかばう。', cast: '{a}「おれの後ろにいろ！」', anim: 'guard',
   },
   tsg_kekkai: {
-    name: 'けっかい斬り', kana: 'けっかいぎり', kind: 'skill', job: 'tessaiga_user', mp: 8, target: 'enemy', weapon: SWORD,
+    name: '結界斬り', kana: 'けっかいぎり', kind: 'skill', job: 'tessaiga_user', mp: 8, target: 'enemy', weapon: SWORD,
     effect: { type: 'phys', mult: 1.6, ignoreDef: 0.5, dispel: true },
-    desc: '赤く光る刀で、守りのかべごと切る。敵1体にダメージ。守りの固い敵にもよく効き、敵の強くなる力も消す。剣の時に使える。', cast: '{a}の、けっかい斬り！', anim: 'r82a_red',
+    desc: '赤く光る刀で、守りのかべごと切る。敵1体にダメージ。守りの固い敵にもよく効き、敵の強くなる力も消す。剣の時に使える。', cast: '{a}の、結界斬り！', anim: 'r82a_red',
   },
   tsg_sankon: {
     name: 'さんこんてっそう・改', kana: 'さんこんてっそうかい', kind: 'skill', job: 'tessaiga_user', mp: 7, target: 'enemy', weapon: FIST,
@@ -107,7 +107,7 @@ export const R82A_ABILITIES = {
   iny_osaeru: {
     name: 'よう力をおさえる', kana: 'ようりょくをおさえる', kind: 'skill', job: 'inuyasha', mp: 8, target: 'self', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [80, 100], thr: 40 }, { type: 'youkaiCalm', acts: 3 }] },
-    desc: '深く息をして、ようかいの血をしずめる。自分のHPが回復し、妖怪化がおさまって、しばらく妖怪化しない。', cast: '{a}は、目をとじて、ようかいの血をしずめた…', anim: 'heal2',
+    desc: '深く息をして、妖怪の血をしずめる。自分のHPが回復し、妖怪化がおさまって、しばらく妖怪化しない。', cast: '{a}は、目をとじて、妖怪の血をしずめた…', anim: 'heal2',
   },
   inuyasha_sig: {
     name: 'ばくりゅうは', kana: 'ばくりゅうは', kind: 'skill', job: 'inuyasha', mp: 24, target: 'enemies', role: 'dmg', weapon: SWORD,
@@ -129,7 +129,7 @@ export const R82A_ABILITIES = {
   bry_daiyou: {
     name: '大よう化・せいぎょ', kana: 'だいようかせいぎょ', kind: 'skill', job: 'bakuryuha', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'daiyoukai', turns: 3, mult: 1.4 },
-    desc: 'ようかいの力を、自分の心でおさえたまま引き出す。3回行動する間、命令を聞いたまま、妖怪化の力で戦える。', cast: '{a}の目が赤く光った…でも、心はそのままだ！', anim: 'charge',
+    desc: '妖怪の力を、自分の心でおさえたまま引き出す。3回行動する間、命令を聞いたまま、妖怪化の力で戦える。', cast: '{a}の目が赤く光った…でも、心はそのままだ！', anim: 'charge',
   },
   bry_kongou: {
     name: '金剛そうは・乱', kana: 'こんごうそうはらん', kind: 'skill', job: 'bakuryuha', mp: 26, target: 'enemies', weapon: SWORD,

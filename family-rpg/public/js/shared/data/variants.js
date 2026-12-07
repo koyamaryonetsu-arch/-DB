@@ -30,7 +30,7 @@ export const VARIANT_KINDS = {
   red: {
     prefix: 'レッド', tint: { hueTo: 356, sat: 1.25, light: 0.92 },
     k: { hp: 1.35, str: 1.35, def: 1.2, agi: 1.15, mag: 1.3 }, exp: 2, gold: 1.6,
-    resist: { fire: 0.5, ice: 1.25 }, desc: 'ほのおのように赤くもえる色違い。力がとても強い。',
+    resist: { fire: 0.5, ice: 1.25 }, desc: '炎のように赤くもえる色違い。力がとても強い。',
   },
   gold: {
     prefix: 'ゴールド', tint: { hueTo: 46, sat: 1.4, light: 1.18 },

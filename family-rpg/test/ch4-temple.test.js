@@ -155,7 +155,7 @@ test('すすみぐあい: c4_whale →（c4_sara2）→ c4_temple → … → c4
   for (const f of TEMPLE_STEPS) assert.ok(STORY_STEPS.includes(f), f);
   const f = (...l) => ({ flags: flagsOf(...UPTO('c4_whale'), ...l) });
   assert.equal(objectiveFromFlags(f()), C4_OBJ.whale);
-  assert.ok(C4_OBJ.whale.includes('さんばし') && C4_OBJ.whale.includes('サラ'), 'Step 6 の さいごは サラに 話す 目標');
+  assert.ok(C4_OBJ.whale.includes('さんばし') && C4_OBJ.whale.includes('サラ'), 'Step 6 の 最後は サラに 話す 目標');
   assert.equal(objectiveFromFlags(f('c4_sara2')), TEMPLE_OBJ.sara2);
   assert.equal(objectiveFromFlags(f('c4_sara2', 'c4_temple')), TEMPLE_OBJ.temple);
   assert.equal(objectiveFromFlags(f('c4_temple', 'c4_tb2_seen')), TEMPLE_OBJ.tb2);
@@ -200,9 +200,9 @@ test('すすみぐあい: c4_whale →（c4_sara2）→ c4_temple → … → c4
   const b1 = mark(TEMPLE_OBJ.temple, 'temple_b1');
   assert.ok(b1.some((m) => m.x === B1_POS.levers.red.x && m.y === B1_POS.levers.red.y), '赤の レバー');
   assert.ok(!mark(TEMPLE_OBJ.temple, 'temple_b1', [L.red]).some((m) => m.x === B1_POS.levers.red.x && m.y === B1_POS.levers.red.y), '動かした レバーの しるしは 消える');
-  assert.ok(b1.some((m) => m.x === B1_POS.down.x && m.y === B1_POS.down.y), '下への かいだん');
+  assert.ok(b1.some((m) => m.x === B1_POS.down.x && m.y === B1_POS.down.y), '下への 階段');
   assert.ok(mark(TEMPLE_OBJ.temple, 'sand_sea').length, '砂の海からも 道しるべ（ねどこ）');
-  assert.ok(mark(TEMPLE_OBJ.guards, 'temple_b3').length, '水のろうから 広間への かいだん');
+  assert.ok(mark(TEMPLE_OBJ.guards, 'temple_b3').length, '水のろうから 広間への 階段');
   assert.ok(mark(TEMPLE_OBJ.guards, 'temple_hall').some((m) => m.x === HALL_POS.morgana.x && m.y === HALL_POS.morgana.y), 'モルガナ');
   assert.ok(mark(TEMPLE_OBJ.clear, 'overworld').length, 'クリアの あとは ホシミばあちゃん');
   // だいじなもの・パーティー全員で 見る だいほん
@@ -276,7 +276,7 @@ test('神殿の 中では みちびきの糸・帰り道の羽が 使えない�
 });
 
 // ───────────── 地下1階: レバーと 水の 高さ ─────────────
-test('地下1階: 水は、上から下へ。赤（上の 水門）→ 中、赤と 青 → 下、黄（下の 水門）で かいだん。高さで 通れる 道と とどく 宝箱が かわる', () => {
+test('地下1階: 水は、上から下へ。赤（上の 水門）→ 中、赤と 青 → 下、黄（下の 水門）で 階段。高さで 通れる 道と とどく 宝箱が かわる', () => {
   // 水の 高さの きまり
   const lv = (...on) => waterLevel((f) => on.includes(f));
   assert.equal(lv(), 'hi');
@@ -285,7 +285,7 @@ test('地下1階: 水は、上から下へ。赤（上の 水門）→ 中、赤
   assert.equal(lv(L.blue), 'hi', '赤が しまっていると、青を 開けても 水は 下へ 流れない');
   assert.equal(lv(L.yellow), 'hi');
   assert.deepEqual(waterFlagsFor((f) => [L.red, L.blue, L.yellow].includes(f)), { [W.dn]: true, [W.mid]: false, [W.lo]: true, [W.drain]: true });
-  assert.equal(waterFlagsFor((f) => [L.red, L.yellow].includes(f))[W.drain], false, '水が「下」でないと かいだんの たまりは ひかない');
+  assert.equal(waterFlagsFor((f) => [L.red, L.yellow].includes(f))[W.drain], false, '水が「下」でないと 階段の たまりは ひかない');
   // マスの すがた（水の 高さで 3つ いじょう）
   const m = MAPS.temple_b1;
   const cell = (ch) => m.gates.find((g) => g.water === ch);
@@ -346,7 +346,7 @@ test('地下1階の レバー: しらべると 水の 高さが かわる。ま�
   assert.ok(c.flags[W.lo] && !c.flags[W.mid] && said(bot, '（水の高さ：下）', from));
   // 黄 → かいだんの たまりが ひく
   from = await pull('yellow', [24, 19]);
-  assert.ok(c.flags[L.yellow] && c.flags[W.drain] && said(bot, 'かいだんの前の水が', from));
+  assert.ok(c.flags[L.yellow] && c.flags[W.drain] && said(bot, '階段の前の水が', from));
   // まちがえた: 赤を もどすと 上に もどる（ふかい 底に いた 人は、水の 来ない マスへ よける）
   const m = MAPS.temple_b1;
   // ふかい 底に 立った まま、赤の レバーの だいほんを 直接 走らせる（家族が 別の 所で レバーを うごかした ときと 同じ）
@@ -361,7 +361,7 @@ test('地下1階の レバー: しらべると 水の 高さが かわる。ま�
   // 青が 開いた まま 赤を ひくと、いっきに 下へ
   from = await pull('red', [3, 3]);
   assert.equal(level(), 'lo');
-  assert.ok(said(bot, 'いっきに下がっていく', from));
+  assert.ok(said(bot, '一気に下がっていく', from));
   // 青を しめると 中へ（青の レバーは 中の 底から とどく）
   from = await pull('blue', [7, 15]);
   assert.equal(level(), 'mid');
@@ -443,7 +443,7 @@ test('鏡の間: 鏡の ゆかは 月の鏡で しらべると 本物の 道だ�
     await stepOn(bot, next[0], next[1]);
     cur = next;
   }
-  assert.equal(used.size, path.length, '本物の 道を ぜんぶ たどった');
+  assert.equal(used.size, path.length, '本物の 道を 全部 たどった');
   await stepOn(bot, cur[0], cur[1] - 1);
   assert.ok(bot.s.y < 8, `鏡の ゆかの 向こうへ わたれた ${bot.s.x},${bot.s.y}`);
 });
@@ -463,7 +463,7 @@ test('鏡の間: 鏡の騎士（番人）→ 大きな 鏡の 鏡の うつし�
   assert.ok(c.flags[UTSUSHIMI_FLAG] && said(bot, '鏡のうつし身'));
   assert.equal(effectiveTile(MAPS.temple_b2, B2_POS.mirror.x, B2_POS.mirror.y, (f) => !!c.flags[f]), T.MIRROR_BROKEN);
   assert.equal(c.objective, TEMPLE_OBJ.utsushimi);
-  assert.ok(reach('temple_b2', [B2_POS.mirror.x, B2_POS.mirror.y + 1], Object.keys(c.flags))(B2_POS.down.x, B2_POS.down.y), '下への かいだん');
+  assert.ok(reach('temple_b2', [B2_POS.mirror.x, B2_POS.mirror.y + 1], Object.keys(c.flags))(B2_POS.down.x, B2_POS.down.y), '下への 階段');
   // いやしの泉（1回）
   const S = B2_POS.spring;
   await place(bot, 'temple_b2', S.x, S.y + 1);
@@ -514,7 +514,7 @@ test('水のろう: サラ「母さん！」・モルガナの 声 → ろうの
 });
 
 // ───────────── モルガナ ─────────────
-test('モルガナの 台本: モルガナ → ミラの いのり（HP・MP ぜんぶ）→ 真の姿。わらべ歌を 4つ 聞いていれば「水の守りの歌」。さいごの ことば', () => {
+test('モルガナの 台本: モルガナ → ミラの いのり（HP・MP 全部）→ 真の姿。わらべ歌を 4つ 聞いていれば「水の守りの歌」。最後の 言葉', () => {
   const base = flagsOf(...UPTO('c4_temple'), 'c4_sara2', GUARDS_FLAG);
   const steps = SCRIPTS.c4_morgana_event(ctx(base));
   const b1 = steps.findIndex((s) => s[0] === 'battle' && s[1] === 'morgana');
@@ -564,7 +564,7 @@ test('モルガナ: 負けたら 台本は 止まり、ボスの 前から や�
   assert.deepEqual(fought, ['morgana', 'morgana_true']);
   for (const f of TEMPLE_STEPS) assert.ok(c.flags[f], f);
   assert.ok(said(bot, MORGANA_LAST[1], from), 'さいごの ことば');
-  assert.ok(said(bot, '王都の噴水'.slice(0, 2), from) && said(bot, '緑がもどっていく', from) && said(bot, '吹き上がった', from), '町の ようす');
+  assert.ok(said(bot, '王都の噴水'.slice(0, 2), from) && said(bot, '緑がもどっていく', from) && said(bot, '吹き上がった', from), '町の 様子');
   assert.ok(said(bot, '砂の海賊は、今日から王国の水の守り手だ！', from) && said(bot, 'また、いっしょに遊ぼうね', from) && said(bot, '大きくなったわね', from), '王宮');
   assert.ok(said(bot, '4つの守り星が光った。', from) && said(bot, '…残るは、大地の守り星。そして、最後の影。', from), 'アステル');
   assert.ok(said(bot, '「大地の守り星は、空にうかぶ島にある」', from), 'ネフィ');
@@ -576,7 +576,7 @@ test('モルガナ: 負けたら 台本は 止まり、ボスの 前から や�
 });
 
 // ───────────── エンディングの あと ─────────────
-test('エンディングの あと: 王都の 噴水・ハミルの オアシスの 緑・町の 人の ことば・水の神殿の ミラと 守り星', () => {
+test('エンディングの あと: 王都の 噴水・ハミルの オアシスの 緑・町の 人の 言葉・水の神殿の ミラと 守り星', () => {
   const S = MAPS.south;
   const before = flagsOf(...UPTO('c4_morgana'));
   const after = flagsOf(...UPTO('c4_star'));

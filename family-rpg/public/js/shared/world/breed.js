@@ -112,7 +112,7 @@ export function breedMonsters(world, s, { a, b, child, inherit, name, color } = 
   const pv = breedPreview(c, a, b, child || null);
   if (!pv.ok) return pv;
   if (color && !pv.colors.some((x) => x.kind === color)) return { ok: false, reason: 'その色違いは生まれない' };
-  if (color && pv.stone < 1) return { ok: false, reason: '色の石がふくろにない' };
+  if (color && pv.stone < 1) return { ok: false, reason: '色の石が袋にない' };
   const colorName = color ? pv.colors.find((x) => x.kind === color).name : '';
   // 素材配合: ボスの 品が ふくろに ある か（配合すると なくなる）
   // 第44回: ふしぎないでんし（ミュウ）は 大事な物（c.keyItems）

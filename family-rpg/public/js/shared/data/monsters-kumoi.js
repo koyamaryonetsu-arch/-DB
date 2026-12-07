@@ -46,7 +46,7 @@ export const MONSTERS_KUMOI = {
     race: 'spirit', size: 's', flying: true, region: 6,
     resist: { bolt: 0, wind: 1.4, ice: 1.1, fire: 0.8, poison: 0, sleep: 0.4, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 132] },
     actions: [{ w: 3, id: 'm_puff_bolt' }, { w: 2, id: 'm_puff_rain', cond: 'notRecent:m_puff_rain' }, { w: 1, id: 'm_puff_charge', cond: 'notRecent:m_puff_charge' }, { w: 1, id: 'attack' }],
-    desc: 'ゴロゴロと鳴る、小さな雷雲。いなずまをおとしてくる。風がよく効き、雷はまったく効かない。',
+    desc: 'ゴロゴロと鳴る、小さな雷雲。稲妻をおとしてくる。風がよく効き、雷はまったく効かない。',
   },
   // 雲海へび: 雲の 海に すむ 長い へび。しめつけて 素早さを 下げる
   sky_serpent: {
@@ -90,13 +90,13 @@ export const MONSTERS_KUMOI = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { ice: 1.3, blast: 1.2, fire: 0.6, poison: 0, sleep: 0, confuse: 0.3 }, drops: { common: ['jou_herb', 12], rare: ['seed_def', 132] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_haniwa_spear' }, { w: 1, id: 'm_haniwa_song', cond: 'notRecent:m_haniwa_song' }],
-    desc: '古い神殿を守る、土の人形の兵。ふしぎな歌を聞くと、頭がぼーっとする。氷がよく効く。',
+    desc: '古い神殿を守る、土の人形の兵。不思議な歌を聞くと、頭がぼーっとする。氷がよく効く。',
   },
 
   // ── 雲が 入った 所（強い。経験値と お金が 多い）──
   // 雲間のゆうれい: 雲の 中に ただよう ゆうれい。きりで 目を くらませ、つめたい 手で ふれる
   cloud_wraith: {
-    name: '雲間のゆうれい', lv: 46, hp: 880, mp: 180, str: 160, def: 116, agi: 84, mag: 176, exp: 1000, gold: 420,
+    name: '雲間の幽霊', lv: 46, hp: 880, mp: 180, str: 160, def: 116, agi: 84, mag: 176, exp: 1000, gold: 420,
     race: 'undead', size: 'm', flying: true, region: 6,
     resist: { light: 1.4, dark: 0.3, ice: 0.6, poison: 0, sleep: 0, confuse: 0.5 }, drops: { common: ['magic_water', 10], rare: ['seed_mag', 120] },
     actions: [{ w: 3, id: 'm_wraith_chill' }, { w: 2, id: 'm_wraith_mist', cond: 'notRecent:m_wraith_mist' }, { w: 1, id: 'mahoton', cond: 'notRecent:mahoton' }, { w: 2, id: 'attack' }],
@@ -108,7 +108,7 @@ export const MONSTERS_KUMOI = {
     race: 'dragon', size: 'm', flying: true, hit: 'bite', region: 6,
     resist: { bolt: 0.3, wind: 0.6, ice: 1.3, poison: 0.5, sleep: 0.3, confuse: 0.4 }, drops: { common: ['jou_herb', 8], rare: ['seed_str', 108] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_wyvern_dive' }, { w: 2, id: 'm_wyvern_thunder', cond: 'notRecent:m_wyvern_thunder' }, { w: 2, id: 'm_wyvern_tail' }],
-    desc: '雷雲の中をとぶ、つばさの竜。いかずちのいきをはく。雲の中でしか会えない、強い竜。氷がよく効く。',
+    desc: '雷雲の中をとぶ、翼の竜。いかずちのいきをはく。雲の中でしか会えない、強い竜。氷がよく効く。',
   },
 
   // ── ボス（神殿の いちばん下）: ガイアイーターの 頭（この 戦いの 本体。図鑑・台本の showMon('gaia_eater') は 体ぜんぶの え）──

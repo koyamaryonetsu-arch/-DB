@@ -68,7 +68,7 @@ test('名前の 約束: マップ 3まい・タイル 427〜446・宝箱の id�
     assert.ok(isPart3Map(id, m), `${id} は 第3部の マップ`);
   }
   assert.equal(MAPS.c9b_under.name, '大地の下');
-  assert.equal(MAPS.c9b_hall.name, '大王のやしき');
+  assert.equal(MAPS.c9b_hall.name, '大王の屋敷');
   assert.deepEqual([MAPS.c9b_under.w, MAPS.c9b_under.h], [80, 60]);
   // タイル（427 から 446。かさならない）
   const ids = Object.entries(T).filter(([k]) => k.startsWith('C9B_')).map(([, v]) => v).sort((a, b) => a - b);
@@ -211,7 +211,7 @@ test('明かりの 計算: スピカ 4マス・柱 9マス（フラグで ずっ
 });
 
 // ───────────── 階段・たてあな ─────────────
-test('階段: 鉱山の さいおくの 下り 階段 ⇄ たてあなの 上り 階段（真上に 着く）・たてあなの 出口 ⇄ 大地の下・やしきの 門', async () => {
+test('階段: 鉱山の さいおくの 下り 階段 ⇄ たてあなの 上り 階段（真上に 着く）・たてあなの 出口 ⇄ 大地の下・屋敷の 門', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9601), rateLimit: false });
   const { bot } = await act1Player(world, 'ソラ', 'c9_mine');
   const S = MINE_STAIRS9B;
@@ -242,7 +242,7 @@ test('階段: 鉱山の さいおくの 下り 階段 ⇄ たてあなの 上り
 });
 
 // ───────────── 柱は どの じゅんでも・ひとりで 全部 ─────────────
-test('水晶の 柱: どの じゅんでも・ひとりで 全部 ともせる・4本めで 店が 開く・5と 6で 門（村に 着いて から）', { timeout: 200000 }, async () => {
+test('水晶の 柱: どの じゅんでも・一人で 全部 ともせる・4本めで 店が 開く・5と 6で 門（村に 着いて から）', { timeout: 200000 }, async () => {
   for (const [seed, order] of [[9701, [0, 1, 2, 3, 4, 5]], [9702, [5, 4, 3, 2, 1, 0]], [9703, [2, 5, 0, 4, 1, 3]]]) {
     const world = new GameWorld({ offline: true, rng: makeRng(seed), rateLimit: false });
     const { bot, c } = await act1Player(world, 'ソラ', 'c9_under', [C9B_SHAFT_SEEN]);
@@ -253,7 +253,7 @@ test('水晶の 柱: どの じゅんでも・ひとりで 全部 ともせる�
       // 5・6本めは 村に 着いて いないと 門を 開けない（村に 着いた 時に 開く）
       if (c.flags[C9B_PILLARS[4]] && c.flags[C9B_PILLARS[5]] && !c.flags[C9B.village]) assert.ok(!c.flags[C9B.gate]);
     }
-    assert.equal(pillarStage((f) => !!c.flags[f]), 6, `${order.join('')}: ひとりで 全部`);
+    assert.equal(pillarStage((f) => !!c.flags[f]), 6, `${order.join('')}: 一人で 全部`);
     assert.ok(said(bot, '6本の水晶の柱に、全部、明かりがともった'));
     // 村を 通ったら 着いた ことに なる（どの じゅんでも 村は 通る か ここで 入る）
     if (!c.flags[C9B.village]) await walkTo(bot, UNDER_POS.village.x + 9, UNDER_POS.village.y + 3);
@@ -345,7 +345,7 @@ test('魔物: ふつうの 魔物は 柱の 明かりの 中だけ・大ミミ�
 });
 
 // ───────────── 通し ─────────────
-test('通し: 第1幕を クリアした セーブから 窪地・鉱山・たてあな・大地の下・村・やしき・大王・同じ テーブル・船着き場まで（かりの 戦い）', { timeout: 300000 }, async () => {
+test('通し: 第1幕を クリアした セーブから 窪地・鉱山・たてあな・大地の下・村・屋敷・大王・同じ テーブル・船着き場まで（かりの 戦い）', { timeout: 300000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9111), rateLimit: false });
   const { bot, c } = await act1Player(world, 'ソラ', 'c9_act1');
   const fought = [];
@@ -460,7 +460,7 @@ test('通し: 第1幕を クリアした セーブから 窪地・鉱山・た�
 });
 
 // ───────────── 目標・しおり ─────────────
-test('目標・行き先・仲間の ひとこと・しおり（第3部 第1章 第2幕）', () => {
+test('目標・行き先・仲間の 一言・しおり（第3部 第1章 第2幕）', () => {
   for (const t of Object.values(C9B_OBJ)) {
     assert.ok(CH9B_OBJECTIVE_TARGETS[t]?.length, `行き先 ${t}`);
     const talk = CH9B_OBJECTIVE_TALK[t];
@@ -530,13 +530,13 @@ test('回線が 切れた 時の つづき: 大王に 勝って いかだの 前
 });
 
 // ───────────── 台本の きまり・絵 ─────────────
-test('台本の きまり: もとの 作品の 名前・せりふを 使わない・第1部 第2部の ひみつ・カイ・3人組は 出ない・こわい 言い方なし', () => {
+test('台本の きまり: もとの 作品の 名前・せりふを 使わない・第1部 第2部の 秘密・カイ・3人組は 出ない・こわい 言い方なし', () => {
   const sets = [UPTO('c9_act1'), UPTO('c9_ring2'), UPTO('c9_mine'), UPTO('c9_under'), UPTO('c9_village'), UPTO('c9_gate'), UPTO('c9_king'), UPTO('c9_raft'), UPTO('c9_act2')];
   const scripts = { ...c9bScripts(c9bTitleSteps, true) };
   const all = JSON.stringify(sets.flatMap((fs) => Object.values(scripts).map((fn) => { try { return fn(ctx(flagsOf(...fs), { has: () => true })); } catch { return []; } })));
   assert.ok(all.includes('デデドン大王'));
   assert.ok(!/デデデ|カービィ|ワドルディ|メタナイト|プププ/.test(all), 'もとの 作品の 名前は 使わない');
-  assert.ok(!/"カイ"|カイ[、。！]|ソリトゥス|トキネ|フリーゾン|ザルバ/.test(all), '第1部・第2部の ひみつに ふれない');
+  assert.ok(!/"カイ"|カイ[、。！]|ソリトゥス|トキネ|フリーゾン|ザルバ/.test(all), '第1部・第2部の 秘密に ふれない');
   assert.ok(!/ホシドロ|キラジョ|ボヤッチ|ズラッカ|3人組/.test(all), '3人組は 出ない');
   assert.ok(!/殺|ころす|死ね|しね|こわして|やっつけてやる/.test(all));
   // 字の きまり（ファイル）

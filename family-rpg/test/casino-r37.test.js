@@ -56,7 +56,7 @@ test('段: 宝の地図の クリア数で 0〜4（0〜2・3〜5・6〜9・10〜
   for (const [n, t] of Object.entries(want)) assert.equal(tierFor(Number(n)), t, `${n}こ`);
   assert.equal(casinoTier({ tmClears: 7 }), 2);
   assert.equal(tierLeft({ tmClears: 7 }), 3, '段3まで あと3こ');
-  assert.equal(tierLeft({ tmClears: 20 }), 0, 'いちばん 上');
+  assert.equal(tierLeft({ tmClears: 20 }), 0, '一番 上');
   assert.equal(tmClearCount({}), 0);
   assert.equal(tmClearCount({ tmClears: 'abc', flags: {} }), 0);
 });
@@ -137,7 +137,7 @@ test('景品: 段ごとに ふえる（めずらしい 種・★3〜★5）。�
   for (const id of ['seed_mp', 'seed_heal', 'star_nut', 'gold_nut']) assert.ok(PRIZES.some((p) => p.id === id && p.tier), id);
   // 上の 段の 品ほど 強い（剣）
   assert.ok(ITEMS.casino_king_sword.atk > ITEMS.joker_sword.atk);
-  assert.ok(ITEMS.heaven_dice_sword.atk > ITEMS.casino_king_sword.atk, 'すごろくの いちばん 上の ゴールの 剣が いちばん 強い');
+  assert.ok(ITEMS.heaven_dice_sword.atk > ITEMS.casino_king_sword.atk, 'すごろくの 一番 上の ゴールの 剣が 一番 強い');
   // まど: 段の 情報（たなの「あと〇こ」）
   const { c, open, act } = await at('casino', 'prizes');
   c.tmClears = 4;
@@ -228,7 +228,7 @@ test('すごろく: 5つの 盤（段0〜4）。上の 段ほど 大きく、し
   BOARDS.forEach((b, i) => assert.equal(b.tier, i));
   assert.equal(BOARDS[0].sq.length, 20, '段0は 20マス');
   assert.ok(BOARDS[1].sq.length >= 30, '段1は 30マスあまり');
-  assert.ok(BOARDS[3].sq.length >= 40, '段3は 40マスいじょう');
+  assert.ok(BOARDS[3].sq.length >= 40, '段3は 40マス以上');
   for (let i = 1; i < 5; i++) assert.ok(BOARDS[i].sq.length > BOARDS[i - 1].sq.length, `${BOARDS[i].id} は 大きい`);
   const featuresOf = (b) => {
     const f = new Set(b.sq.map((s) => s.t));
@@ -376,7 +376,7 @@ test('すごろく: 段より 上の 盤は あそべない。券を 使って �
   assert.equal(act({ action: 'sgStart', board: 'zz' }).ok, false);
   c.tmClears = 15;
   ui = open();
-  assert.ok(ui.boards.every((b) => b.open), '段4は ぜんぶ（下の 段も）');
+  assert.ok(ui.boards.every((b) => b.open), '段4は 全部（下の 段も）');
   c.hp = 1;
   let r = act({ action: 'sgStart', board: 'b4' });
   assert.equal(r.ok, true, r.text);
@@ -384,7 +384,7 @@ test('すごろく: 段より 上の 盤は あそべない。券を 使って �
   assert.ok(c.hp > 1, 'スタートで 元気に');
   assert.equal(r.sg.board, 'b4');
   assert.equal(r.sg.rolls, BOARD_BY_ID.b4.rolls);
-  assert.equal(act({ action: 'sgStart', board: 'b0' }).ok, false, 'とちゅうでは 新しく はじめない');
+  assert.equal(act({ action: 'sgStart', board: 'b0' }).ok, false, '途中では 新しく はじめない');
   // クライアントが 数や 場所を 言っても ききめなし（ふつうの さいころ）
   const before = runOf(c).pos;
   r = act({ action: 'sgRoll', die: 'normal', n: 6, pos: 70 });
@@ -529,7 +529,7 @@ test('すごろく: どの 盤も、でたらめに 遊んでも かならず �
   assert.ok(reasons.rolls > 5, `さいころが なくなる ことも ある ${JSON.stringify(reasons)}`);
 });
 
-test('すごろく: 戦いの マスは ほんとうの 戦い。勝つと 盤に もどる（ようすは そのまま）。負けると おわり（お金は へらない）', { timeout: 120000 }, async () => {
+test('すごろく: 戦いの マスは 本当の 戦い。勝つと 盤に もどる（様子は そのまま）。負けると おわり（お金は へらない）', { timeout: 120000 }, async () => {
   const { world, bot, c } = await player(57);
   gainExp(c, expForLevel(50) - c.exp);
   c.hp = 9999;
@@ -653,7 +653,7 @@ test('すごろく: ねむって・つなぎなおしても つづきから（�
   assert.ok(!JSON.stringify(ui2).includes('gold_nut'));
 });
 
-test('すごろく場: カジノの 階段から 行ける。人と かんばん・ルーレットの 台', () => {
+test('すごろく場: カジノの 階段から 行ける。人と 看板・ルーレットの 台', () => {
   const casino = MAPS.casino;
   assert.equal(tileAt(casino, SUGOROKU_STAIRS.x, SUGOROKU_STAIRS.y), T.STAIRS_DOWN);
   assert.equal(casino.warpAt.get(SUGOROKU_STAIRS.y * casino.w + SUGOROKU_STAIRS.x).to.map, 'sugoroku_hall');

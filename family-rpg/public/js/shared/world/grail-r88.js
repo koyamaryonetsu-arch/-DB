@@ -44,7 +44,7 @@ async function altarTalk(run) {
   run.world.sendSelf(s);
   run.world.markDirty();
   return run.runSteps([
-    note('すきとおった水晶の台だ。\n持っている3つのタリスマンが、いっせいに光り始めた！'),
+    note('すきとおった水晶の台だ。\n持っている3つのタリスマンが、一斉に光り始めた！'),
     ['sfx', 'sparkle'], ['flash'],
     note('剣と鏡と玉の光が、台の上で1つになっていく…！\n光の中から、金色のさかずきがあらわれた！'),
     ['sfx', 'key'],

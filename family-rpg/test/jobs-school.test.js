@@ -79,7 +79,7 @@ test('新しい 職業: じょうけんと 順番（小学生→中学生→高�
   // 順番に マスターして すすむ
   const c = person(0, 'schoolkid');
   assert.equal(jobUnlocked(c, 'middleschooler'), false);
-  assert.equal(jobKnown(c, 'highschooler'), false, '高校生は はじめは ひみつ');
+  assert.equal(jobKnown(c, 'highschooler'), false, '高校生は はじめは 秘密');
   c.jobs.schoolkid = { lv: 9, b: jobBattlesForLevel(10, 0) - 1 };
   const ups = gainJobBattles(c, 1);
   assert.deepEqual(ups[0].unlocked, ['middleschooler'], '小学生を マスターすると 中学生');
@@ -263,7 +263,7 @@ test('覚える技: 数・レベル・強さが ほかの 同じ ランクの �
     for (const l of need) assert.ok(lvs.includes(l), `${j}: Lv${l} の 技`);
     assert.deepEqual(lvs, [...lvs].sort((a, b) => a - b), `${j}: レベルの じゅん`);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が いちばん 大きい`);
+    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が 一番 大きい`);
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
       assert.ok(a, `${j}: ${id}`);

@@ -89,11 +89,11 @@ export function setupC8c(b) {
     if (conf.kind === 'kamek') {
       e.c8km = { left: kamekConf(e).grow.every, aim: null, broom: false, summonCd: 0, tiny: 0, grows: 0, fizzles: 0, summons: 0 };
       for (const k of b.enemies) if (KAMEK_KIDS.includes(k.species)) kidUp(e, k);
-      lines.push(`${e.name}「ヒッヒッヒ…大魔王様のじゃまは、させませんぞ！」`, '（マジカメックが、子分に魔法をかけようとしたら、先にその子分をたおそう…！）');
+      lines.push(`${e.name}「ヒッヒッヒ…大魔王様の邪魔は、させませんぞ！」`, '（マジカメックが、子分に魔法をかけようとしたら、先にその子分をたおそう…！）');
     }
     if (conf.kind === 'bowser') {
       e.c8bw = { form: 1, left: bowserConf(e).pound.every, flicker: false, fallen: false, everGiga: false, regrow: 0, axe: null, atk0: e.atk, gigas: 0, falls: 0, pounds: 0, fires: 0 };
-      lines.push(`${e.name}「ガッハッハ！ワガハイこそ、空の大魔王クッパードさまだ！」`, '（まわりは、ようさいの大橋…はしっこに、大きなオノがある…）');
+      lines.push(`${e.name}「ガッハッハ！ワガハイこそ、空の大魔王クッパードさまだ！」`, '（まわりは、要塞の大橋…はしっこに、大きなオノがある…）');
     }
   }
   if (lines.length) b.emit({ t: 'msg', lines, dur: 1300 });
@@ -206,7 +206,7 @@ function bowserTurn(b, c, ev, stuck) {
     if (!stuck) c.telegraph = GIGAFIRE;
   } else {
     w.left--;
-    if (w.left === 1) ev.lines.push(`${c.name}の口の中が、真っ赤にかがやき始めた…！`, '（次にギガクッパードが動くと、ギガほのお…！身を守るか、橋のオノを、ぶきでたたけ！）');
+    if (w.left === 1) ev.lines.push(`${c.name}の口の中が、真っ赤にかがやき始めた…！`, '（次にギガクッパードが動くと、ギガ炎…！身を守るか、橋のオノを、ぶきでたたけ！）');
     ev.c8cFireLeft = { id: c.id, left: w.left, every: bc.giga.every };
   }
   ev.upd.push(c);

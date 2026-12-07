@@ -38,17 +38,17 @@ const K = C8A_K, LK = C8A_LETTER_K;
 const TK = { src: 'c8a' };
 const TREASURE = {
   // 1階（入口）
-  c8at_crescent_ring: { ...C(), ...TK, name: '三日月の指輪', bonus: { mag: 16, heal: 16, agi: 11, hp: 36 }, resist: { confuse: 0.6, dark: 0.85 }, desc: '細い三日月の形をした、銀の指輪。だれでも装備でき、魔力と回復の力が上がる。こんらんしにくい。' },
+  c8at_crescent_ring: { ...C(), ...TK, name: '三日月の指輪', bonus: { mag: 16, heal: 16, agi: 11, hp: 36 }, resist: { confuse: 0.6, dark: 0.85 }, desc: '細い三日月の形をした、銀の指輪。だれでも装備でき、魔力と回復の力が上がる。混乱しにくい。' },
   // 2階
-  c8at_palace_turban: { ...H(false, 4, K[2]), ...TK, name: '王宮のターバン', bonus: { agi: 11, hp: 32 }, resist: { confuse: 0.7, fire: 0.85 }, desc: '王宮の人がまく、白と金のターバン。炎に少し強く、こんらんしにくい。' },
+  c8at_palace_turban: { ...H(false, 4, K[2]), ...TK, name: '王宮のターバン', bonus: { agi: 11, hp: 32 }, resist: { confuse: 0.7, fire: 0.85 }, desc: '王宮の人がまく、白と金のターバン。炎に少し強く、混乱しにくい。' },
   // 3階
   c8at_moon_whip: { ...W('whip', 4, K[3]), ...TK, name: '月光のムチ', bonus: { agi: 12, str: 9 }, onHit: { status: 'blind', chance: 0.12 }, desc: '月の光をよりあわせたような、銀色のムチ。ときどき相手の目をくらませる。' },
   // 4階（休み所）
-  c8at_night_robe: { ...A('robe', 4, K[4]), ...TK, name: '星空のローブ', bonus: { mag: 22, heal: 13 }, resist: { dark: 0.8, confuse: 0.7 }, desc: '夜空の星を、ししゅうしたローブ。闇に強く、こんらんしにくい。' },
+  c8at_night_robe: { ...A('robe', 4, K[4]), ...TK, name: '星空のローブ', bonus: { mag: 22, heal: 13 }, resist: { dark: 0.8, confuse: 0.7 }, desc: '夜空の星を、ししゅうしたローブ。闇に強く、混乱しにくい。' },
   // 5階
   c8at_gold_mail: { ...A('heavy', 4, K[5]), ...TK, name: '王宮の金のよろい', bonus: { hp: 38, agi: -2 }, resist: { fire: 0.85, dark: 0.85 }, desc: '王宮の近衛兵がつけていた、金色のよろい。炎と闇に少し強い。' },
   // 6階
-  c8at_crescent_shield: { ...S(4, K[6]), ...TK, name: '月夜の王宮のたて', bonus: { hp: 38 }, resist: { dark: 0.8, wind: 0.85 }, desc: '三日月のもようがえがかれた、大きなたて。闇に強く、風に少し強い。' },
+  c8at_crescent_shield: { ...S(4, K[6]), ...TK, name: '月夜の王宮のたて', bonus: { hp: 38 }, resist: { dark: 0.8, wind: 0.85 }, desc: '三日月の模様がえがかれた、大きなたて。闇に強く、風に少し強い。' },
   // 7階（休み所）
   c8at_moon_staff: { ...W('staff', 4, K[7]), ...TK, name: '月のしずくのつえ', bonus: { mag: 38, heal: 32 }, mpRegen: 1, resist: { dark: 0.8 }, desc: '先に、月のしずくをとじこめたつえ。魔力と回復の力が上がる。行動するたびにMPが1もどる。' },
   // 8階（ボスの 間の 前）
@@ -61,7 +61,7 @@ const BOSS = {
   // オウムのイアゴン: 1人 1つの アクセサリー（drops.boss）と、オウムの羽のおうぎ（drops.rare の 1回に 1回。今までで いちばん 強い おうぎ）
   c8p_feather_charm: {
     ...C(3), ...PB, boss: 'c8_vizier_pet', unique: true, name: 'オウムの羽かざり', bonus: { hp: 106, str: 28, def: 26, mag: 28, agi: 28, heal: 20 }, resist: { wind: 0.7, confuse: 0.6, bolt: 0.85 },
-    desc: 'イアゴンが落とした、赤と黄色の大きな羽のかざり。だれでも装備でき、すべての力が大きく上がる。こんらんしにくい。',
+    desc: 'イアゴンが落とした、赤と黄色の大きな羽のかざり。だれでも装備でき、すべての力が大きく上がる。混乱しにくい。',
   },
   c8p_parrot_fan: {
     ...W('fan', 5, 1.88), ...PB, boss: 'c8_vizier_pet', name: 'オウムの羽のおうぎ', bonus: { agi: 18, mag: 14 }, crit: 0.03, resist: { wind: 0.8 },
@@ -70,7 +70,7 @@ const BOSS = {
   // 大臣ジャハール: 1人 1つの アクセサリーと、大臣のへびのつえ（今までで いちばん 強い つえ）
   c8j_ruby_charm: {
     ...C(3), ...PB, boss: 'c8_jafar', unique: true, name: '月のルビーのお守り', bonus: { hp: 108, str: 30, def: 26, mag: 30, agi: 26, heal: 22 }, resist: { dark: 0.6, confuse: 0.5, fire: 0.85 },
-    desc: 'へびのつえの目にはまっていた、ルビーのかけら。だれでも装備でき、すべての力が大きく上がる。闇に強く、こんらんしにくい。',
+    desc: 'へびのつえの目にはまっていた、ルビーのかけら。だれでも装備でき、すべての力が大きく上がる。闇に強く、混乱しにくい。',
   },
   c8j_snake_staff: {
     ...W('staff', 5, 1.9), ...PB, boss: 'c8_jafar', name: '大臣のへびのつえ', bonus: { mag: 44, heal: 30 }, mpRegen: 1, resist: { dark: 0.8, confuse: 0.7 },
@@ -82,8 +82,8 @@ const BOSS = {
 const LT = { src: 'letter7' };
 const LETTER = {
   c8al_oasis_necklace: { ...C(4), ...LT, name: 'オアシスの首飾り', bonus: { hp: 46, str: 14, mag: 14, agi: 14, heal: 12 }, resist: { fire: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった首飾り。だれでも装備でき、すべての力が上がる。' },
-  c8al_carpet_gi: { ...A('gi', 4, LK), ...LT, name: '魔法のじゅうたんの道着', bonus: { str: 14, agi: 15, hp: 34 }, resist: { wind: 0.8, confuse: 0.7 }, desc: '空とぶじゅうたんと同じ、もようの道着。力と素早さが上がる。こんらんしにくい。' },
-  c8al_sultan_crown: { ...H(true, 4, LK), ...LT, name: '王様のかんむり', bonus: { hp: 44, def: 6, mag: 6 }, resist: { dark: 0.8, confuse: 0.6 }, desc: '千年前の王様が、むすこのためにうめたかんむり。闇に強く、こんらんしにくい。' },
+  c8al_carpet_gi: { ...A('gi', 4, LK), ...LT, name: '魔法のじゅうたんの道着', bonus: { str: 14, agi: 15, hp: 34 }, resist: { wind: 0.8, confuse: 0.7 }, desc: '空とぶじゅうたんと同じ、模様の道着。力と素早さが上がる。混乱しにくい。' },
+  c8al_sultan_crown: { ...H(true, 4, LK), ...LT, name: '王様のかんむり', bonus: { hp: 44, def: 6, mag: 6 }, resist: { dark: 0.8, confuse: 0.6 }, desc: '千年前の王様が、息子のためにうめたかんむり。闇に強く、混乱しにくい。' },
 };
 
 for (const it of [...Object.values(TREASURE), ...Object.values(BOSS), ...Object.values(LETTER)]) {

@@ -66,7 +66,7 @@ test('えらびかた: 10〜15しゅるい・同じ 週は 同じ 3つ・2週 �
   assert.ok(seen.size >= 10, `${seen.size}`);
 });
 
-test('えらびかた: まだ 開いて いない しくみの ミッションは 出さない（いちばん 進んで いない 人で きめる）', () => {
+test('えらびかた: まだ 開いて いない しくみの ミッションは 出さない（一番 進んで いない 人で きめる）', () => {
   const fresh = { flags: {} };
   const adv = { flags: { c1_clear: true, monster_bond: true }, dualSeen: { dt_x: 1 }, treasureMaps: [{ seed: 1, lv: 3 }] };
   assert.deepEqual(openKinds([]), ALWAYS_KINDS);
@@ -116,7 +116,7 @@ const progOf = (world, kind) => {
   return i < 0 ? null : w.prog[i];
 };
 
-test('数える: 2人が 同じ パーティーで 勝つと 進む・ひとりでは 進まない', { timeout: 60000 }, async () => {
+test('数える: 2人が 同じ パーティーで 勝つと 進む・一人では 進まない', { timeout: 60000 }, async () => {
   const clock = { t: MON + 10 * HOUR };
   const { world, bots: [papa, kid] } = await family(clock);
   const w = ensureWeek(world);
@@ -124,9 +124,9 @@ test('数える: 2人が 同じ パーティーで 勝つと 進む・ひとり�
   // ひとり（パーティーを 組んで いない）
   place([papa]);
   winBattle(world, papa);
-  assert.equal(progOf(world, 'win'), 0, 'ひとりでは 進まない');
+  assert.equal(progOf(world, 'win'), 0, '一人では 進まない');
   assert.equal(progOf(world, 'kill'), 0);
-  assert.deepEqual(Object.keys(w.by), [], 'ひとりでは がんばりにも 入らない');
+  assert.deepEqual(Object.keys(w.by), [], '一人では がんばりにも 入らない');
   // 2人 同じ パーティー・近くに いる
   joinParty(papa, kid);
   place([papa, kid]);
@@ -148,7 +148,7 @@ test('数える: 2人が 同じ パーティーで 勝つと 進む・ひとり�
   place([papa]);
   kid.s.x = FIELD.x + 30;
   winBattle(world, papa);
-  assert.equal(progOf(world, 'win'), 2, 'はなれて いると ひとりの 戦い');
+  assert.equal(progOf(world, 'win'), 2, 'はなれて いると 一人の 戦い');
   const st = missionState(world);
   assert.equal(st.total.wins, 2);
   assert.equal(st.total.kills, 4);
@@ -229,7 +229,7 @@ test('宝箱・ダンジョンの 階: 2人が 同じ マップに いる 時だ
   assert.equal(w.prog[1], 1, '同じ 階は 1回');
   place([papa], dun[1], 3, 3);
   missionFloor(world, papa.s, dun[1]);
-  assert.equal(w.prog[1], 1, 'ひとりで 来た 階は 数えない');
+  assert.equal(w.prog[1], 1, '一人で 来た 階は 数えない');
   place([papa, kid], dun[1], 3, 3);
   missionFloor(world, papa.s, dun[1]);
   assert.equal(w.prog[1], 2);
@@ -290,7 +290,7 @@ test('週を またぐ: 新しい 3つ・先週の ごほうびは 次の 週の
   assert.equal(w9.list.length, 3);
 });
 
-test('しょうごう・スタンプ: 3つとも 達成した 週の 合計（続けて で なくて よい）', { timeout: 60000 }, async () => {
+test('称号・スタンプ: 3つとも 達成した 週の 合計（続けて で なくて よい）', { timeout: 60000 }, async () => {
   const clock = { t: MON + 10 * HOUR };
   const { world, bots: [papa, kid] } = await family(clock);
   joinParty(papa, kid);
@@ -359,7 +359,7 @@ test('引っ越しコード: ふだんの キャラには 家族ミッション�
   assert.equal(ensureWeek(w2).by[pc.id].b, 1);
 });
 
-test('ひとりモード: 進まない・何も 書かない・画面は「家族サーバーでいっしょに遊ぶと進みます」', { timeout: 60000 }, async () => {
+test('一人モード: 進まない・何も 書かない・画面は「家族サーバーでいっしょに遊ぶと進みます」', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(5), rateLimit: false, now: () => MON + HOUR });
   const bot = new Bot(world, 'ソロ');
   await bot.login();
@@ -374,7 +374,7 @@ test('ひとりモード: 進まない・何も 書かない・画面は「家�
   const res = bot.msgs.filter((m) => m.t === 'mission');
   assert.equal(res.length, 2);
   assert.ok(res.every((m) => m.offline === true && !m.week));
-  assert.equal(world.data.missions, undefined, 'ひとりモードの セーブには 何も 書かない');
+  assert.equal(world.data.missions, undefined, '一人モードの セーブには 何も 書かない');
   // 冒険のしおりには 出さない
   assert.ok(!shioriOf(bot.s.char, { missions: res[0] }).tracks.some((t) => t.id === 'mission'));
   assert.ok(!shioriOf(bot.s.char).tracks.some((t) => t.id === 'mission'));

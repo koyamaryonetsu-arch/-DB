@@ -59,10 +59,10 @@ test('第48回 G2: らせん丸の なかまは 玉が 大きく なる・多重
   assert.ok(big('ax_oodama_rasengan') > big('ax_rasengan') * 1.8, '大玉は 2倍');
   const tj = collect('ax_tajuu_rasengan', THREE).of('g2Spiral');
   assert.ok(tj.length >= 7, '6人ぶんの 玉 ＋ 大うず');
-  assert.ok(Math.max(...tj.flatMap((p) => p.keys.map((k) => k[3]))) >= 30, 'さいごの 大うず');
+  assert.ok(Math.max(...tj.flatMap((p) => p.keys.map((k) => k[3]))) >= 30, '最後の 大うず');
 });
 
-test('第48回 G2: 影分身は ボンの けむりと オレンジの 分身・多重影分身は 30こ いじょう', () => {
+test('第48回 G2: 影分身は ボンの けむりと オレンジの 分身・多重影分身は 30こ 以上', () => {
   const k = collect('ax_kagebunshin', ALLY1, { ability: 'kh_bunshin' });
   assert.ok(k.of('g2Pop').length >= 8 && k.of('g2Ninja').length >= 4);
   const t = collect('ax_tajuu_kagebunshin', THREE, { ability: 'hokage_sig' });
@@ -122,7 +122,7 @@ test('第48回 G2: ホームランは バットで 打って 球が とぶ・サ
   assert.ok(s.of('g2Bg').some((p) => p.style === 'stadium'));
   assert.equal(collect('ax_3daseki_renzoku').of('g2Bat').length, 3, '3打席');
   assert.equal(collect('ax_sansha_sanshin', THREE).of('g2Text').filter((p) => p.str === 'K').length, 3);
-  assert.ok(collect('ax_kieru_makyu').of('g2Ball').some((p) => p.vanish && p.vanish.length >= 3), '消える魔球は とちゅうで 消える');
+  assert.ok(collect('ax_kieru_makyu').of('g2Ball').some((p) => p.vanish && p.vanish.length >= 3), '消える魔球は 途中で 消える');
 });
 
 test('第48回 G2: 画面の 字は 線の 字（ハ・K・5・0・!・Z・オ・ー）だけ', () => {

@@ -167,7 +167,7 @@ export function r85aEffect(b, c, a, eff, ev) {
   ev.r85aChant = c.id;
   ev.upd.push(c);
   if (again) ev.lines.push(`${c.name}は、もう一度となえなおした。`);
-  ev.lines.push('（となえている：いちばん強い呪文がうてる。ふつうの呪文なら強くなる）');
+  ev.lines.push('（となえている：一番強い呪文がうてる。ふつうの呪文なら強くなる）');
   // 早口（ドラまた）: すぐに もう 1回 動ける
   const hk = JOBS[c.job]?.passive?.hayakuchi;
   if (hk && b.rng.chance(hk)) {

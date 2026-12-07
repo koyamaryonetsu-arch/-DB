@@ -278,7 +278,7 @@ function runFx(fx, limit = 4000) {
   return { t, log };
 }
 
-test('第22回の ぶきの こうげき: スリッパで パーン（きたえても おなじ）', () => {
+test('第22回の ぶきの 攻撃: スリッパで パーン（きたえても おなじ）', () => {
   for (const id of ['slipper', 'slipper+1', 'slipper+3']) {
     const L = weaponLook(id, 'fan');
     assert.equal(L.move, 'slipper', id);
@@ -345,7 +345,7 @@ test('第22回の 技の エフェクト: 音・みかたの 技の リスト・
   assert.match(battle, /\.\.\.JOB3_SFX/);
 });
 
-test('第22回の 技の エフェクト: ほかの 技・つぶの かきかたを じゃま しない', () => {
+test('第22回の 技の エフェクト: ほかの 技・つぶの かきかたを 邪魔 しない', () => {
   const fx = new Proxy({}, { get: () => () => undefined });
   for (const anim of ANIMS15) {
     assert.equal(playJobFx(fx, anim, [{ x: 100, y: 60 }], null, {}), false, `${anim} は battlefx-jobs.js に ない`);

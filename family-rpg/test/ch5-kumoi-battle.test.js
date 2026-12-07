@@ -64,7 +64,7 @@ const has = (ev, text) => [...ev.lines, ...(ev.postLines || [])].some((l) => l.i
 const dmgTo = (ev, t) => (ev.results || []).filter((r) => r.id === t.id).reduce((s, r) => s + (r.dmg || 0), 0);
 
 // ───────────── データ ─────────────
-test('魔物: クモイ地方 4・神殿 4・雲の中 2 の 新しい 魔物 10しゅ（Lv43〜47・空の レアの 地方 6）と ガイアイーター。技も ぜんぶ ある', () => {
+test('魔物: クモイ地方 4・神殿 4・雲の中 2 の 新しい 魔物 10しゅ（Lv43〜47・空の レアの 地方 6）と ガイアイーター。技も 全部 ある', () => {
   assert.deepEqual(NEW.slice().sort(), [...KUMOI, ...RUIN, ...CLOUD].sort());
   for (const id of Object.keys(MONSTERS_KUMOI)) {
     const m = MONSTERS[id];
@@ -185,7 +185,7 @@ test('出現表と きまった 戦い: 名前の 約束（t5_kumoi・t5_ruin_up
 });
 
 // ───────────── 品 ─────────────
-test('ハネノの 店（ランク8「光」・★なし）: 武器は 10しゅるい ぜんぶ・防具（よろい 4しゅ・たて・かぶと・ぼうし）・道具', () => {
+test('ハネノの 店（ランク8「光」・★なし）: 武器は 10しゅるい 全部・防具（よろい 4しゅ・たて・かぶと・ぼうし）・道具', () => {
   assert.equal(EQUIP_RANKS.find((r) => r.rank === 8).where, '第5章の雲の上の町ハネノ');
   for (const id of [...KUMOI_SHOP_WEAPONS, ...KUMOI_SHOP_ARMOR]) {
     const it = ITEMS[id];
@@ -221,7 +221,7 @@ test('神殿の 宝箱（RUIN_TREASURE）: 1〜7階に 1〜2こ・そこだけ�
     }
     prev = Math.max(...list.map(rarityOf));
   }
-  assert.equal(new Set(all).size, all.length, 'ぜんぶ ちがう 品');
+  assert.equal(new Set(all).size, all.length, '全部 ちがう 品');
   // 宝の洞窟・魔物・ひみつのダンジョン・ボスの 品の 中には 入らない（そこだけ）
   for (const src of ['tm', 'boss', 'region', 'sd']) for (const id of all) assert.ok(!rareIds(src).includes(id), `${src}: ${id}`);
   assert.equal(rarityOf('tenku_sword'), 4);
@@ -249,7 +249,7 @@ test('空の レア: 雲の上の 魔物は まれに（500体に 1体）地方 
 });
 
 // ───────────── 多部位の 戦い ─────────────
-test('はじめ: 頭の 名前は「ガイアイーターの頭」。どの 部位が 何を して いるかの ことば。がめんへ 部位（gaiaPart）', () => {
+test('はじめ: 頭の 名前は「ガイアイーターの頭」。どの 部位が 何を して いるかの 言葉。がめんへ 部位（gaiaPart）', () => {
   const { b, head, body, tail } = battle();
   assert.equal(head.name, 'ガイアイーターの頭');
   assert.equal(body.name, 'ガイアイーターの体');
@@ -267,7 +267,7 @@ test('はじめ: 頭の 名前は「ガイアイーターの頭」。どの 部�
   assert.equal(gaiaFocus(b), head);
 });
 
-test('まもり: 体が 生きている 間は 頭への ダメージが へる（体が たおれると もとどおり）。ことばは さいしょの 数回だけ', () => {
+test('まもり: 体が 生きている 間は 頭への ダメージが へる（体が たおれると もとどおり）。言葉は さいしょの 数回だけ', () => {
   const run = (killBody) => {
     const { b, head, body, w } = battle({ seed: 5 });
     if (killBody) b.kill(body);
@@ -358,7 +358,7 @@ test('前触れ: 頭は「大あごを大きく開けた」→ 次の 番に 大
   assert.ok(ABILITIES.m_gaia_needles.effect.random && ABILITIES.m_gaia_needles.effect.hits === 6);
 });
 
-test('頭を たおすと 勝ち: のこりの 体も くずれおちる。しっぽ・体を たおすと 短い ことば', () => {
+test('頭を たおすと 勝ち: のこりの 体も くずれおちる。しっぽ・体を たおすと 短い 言葉', () => {
   const { b, tail, body, head, w } = battle();
   tail.hp = 1;
   const ev = act(b, w, { type: 'attack', target: tail.id });
@@ -401,7 +401,7 @@ test('オートの 仲間（ふつう）は 何も かわらない。知って�
 });
 
 // ───────────── シミュレーション・きまった 戦い ─────────────
-test('シミュレーション: tools/sim.js の ch5kumoi（出現表）と tools/sim-gaia.mjs（超級職 4人。完全オート／知っている）。さいごまで 戦える', () => {
+test('シミュレーション: tools/sim.js の ch5kumoi（出現表）と tools/sim-gaia.mjs（超級職 4人。完全オート／知っている）。最後まで 戦える', () => {
   assert.deepEqual([...new Set(CH5_KUMOI.map((x) => x[0]))], ['t5_kumoi', 't5_ruin_up', 't5_ruin_low', 't5_ruin_cloud']);
   for (const t of Object.keys(ENCOUNTERS_KUMOI)) {
     const group = ENCOUNTER_TABLES[t][0].group.flatMap(([sp, , mx]) => Array(mx).fill(sp));
@@ -418,7 +418,7 @@ test('シミュレーション: tools/sim.js の ch5kumoi（出現表）と tool
   }
 });
 
-test('きまった 戦い gaia_eater: 台本の ["battle", "gaia_eater"] と おなじ（背景・曲・ボス・部位の ならび）。さいごまで 動く', { timeout: 120000 }, async () => {
+test('きまった 戦い gaia_eater: 台本の ["battle", "gaia_eater"] と おなじ（背景・曲・ボス・部位の ならび）。最後まで 動く', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(57), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -457,7 +457,7 @@ function stubG(w, h) {
 }
 const outside = (pts, w, h, extra = 0.6) => pts.filter(([x, y]) => x < -(1 + extra) / w || x > 1 + (1 + extra) / w || y < -(1 + extra) / h || y > 1 + (1 + extra) / h);
 
-test('絵: 新しい 魔物 10しゅと ガイアイーター（体ぜんぶ）・部位 3つ（パレットの 中・はみださない・2コマ・大きさ）', () => {
+test('絵: 新しい 魔物 10しゅと ガイアイーター（体全部）・部位 3つ（パレットの 中・はみださない・2コマ・大きさ）', () => {
   const BW = 256, BASE_Y = 124;
   const ids = [...NEW, GAIA, 'gaia_tail', 'gaia_body', 'gaia_head'];
   for (const id of ids) {
@@ -503,7 +503,7 @@ test('絵: 新しい 魔物 10しゅと ガイアイーター（体ぜんぶ）�
   }
 });
 
-test('絵: 戦いの 背景 3つ（雲の上の 島・古い神殿・雲が 入った 下の 階）と エフェクト（新しい 技 ぜんぶ）', () => {
+test('絵: 戦いの 背景 3つ（雲の上の 島・古い神殿・雲が 入った 下の 階）と エフェクト（新しい 技 全部）', () => {
   assert.deepEqual(Object.keys(KUMOI_BG).sort(), ['kumoi', 'sink_ruin', 'sink_ruin_deep']);
   const calls = [];
   const ctx = new Proxy({}, {

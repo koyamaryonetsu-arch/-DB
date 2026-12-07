@@ -16,19 +16,19 @@ export const FRIENDS_CH2 = {
     rate: 1 / 14, names: ['シェルン', 'カイガラ', 'ヤドー', 'かたまる'],
     growth: { hp: 1.15, mp: 0.4, str: 1.1, def: 1.5, agi: 0.6, mag: 0.4, heal: 0.5 },
     learn: [[1, 'm_pinch'], [4, 'm_shell_guard'], [8, 'kabau'], [12, 'sukara'], [18, 'nioudachi']],
-    note: 'とてもかたい。仲間を守るのがとくい。',
+    note: 'とてもかたい。仲間を守るのが得意。',
   },
   sea_serpent: {
     rate: 1 / 18, names: ['ウミヘビー', 'ナガオ', 'シーサ', 'うねうね'],
     growth: { hp: 1.2, mp: 0.8, str: 1.2, def: 1.0, agi: 1.0, mag: 0.9, heal: 0.6 },
     learn: [[1, 'm_coil'], [5, 'm_tidal'], [10, 'hyadaruko'], [15, 'm_storm_wing'], [21, 'sg_mahyado']],
-    note: '海の大へび。まきつきと大波がとくい。',
+    note: '海の大へび。まきつきと大波が得意。',
   },
   wind_imp: {
     rate: 1 / 12, names: ['ビュン', 'かぜまる', 'つむじ', 'ソヨ'],
     growth: { hp: 0.8, mp: 1.2, str: 0.7, def: 0.8, agi: 1.35, mag: 1.2, heal: 0.8 },
     learn: [[1, 'bagi'], [5, 'm_dance'], [9, 'piorimu'], [13, 'bagima'], [19, 'sg_bagikurosu']],
-    note: '風の呪文がとくいな、いたずらこぞう。',
+    note: '風の呪文が得意な、いたずらこぞう。',
   },
   coconut: {
     rate: 1 / 12, names: ['ココ', 'ヤシまる', 'ナッツ', 'みのり'],
@@ -40,7 +40,7 @@ export const FRIENDS_CH2 = {
     rate: 1 / 16, names: ['キャプテンG', 'ゆうれいくん', 'ボーン', 'ドクロン'],
     growth: { hp: 1.0, mp: 0.8, str: 1.2, def: 0.9, agi: 1.05, mag: 0.8, heal: 0.4 },
     learn: [[1, 'm_cursed_blade'], [5, 'm_ghost_laugh'], [10, 'pr_kaizokugiri'], [15, 'm_drain'], [21, 'ms_dark']],
-    note: '海賊のゆうれい。呪いの剣で敵の目をくらます。',
+    note: '海賊の幽霊。呪いの剣で敵の目をくらます。',
   },
   thunder_imp: {
     rate: 1 / 16, names: ['ピカリ', 'ゴロゴロ', 'ライ', 'いなずま'],

@@ -54,7 +54,7 @@ export const R66B_ABILITIES = {
   nk_ribbon: {
     name: 'キラキラ流れ星', kana: 'きらきらながれぼし', kind: 'skill', job: 'new_kawaii', mp: 24, target: 'enemies',
     effect: { type: 'magic', element: 'light', base: [125, 150], thr: 75 },
-    desc: 'リボンをつけた流れ星が、つぎつぎにふってくる。敵全体に光の大ダメージ。', cast: '{a}が空を指さすと、キラキラの流れ星がふってきた！', anim: 'meteor',
+    desc: 'リボンをつけた流れ星が、次々にふってくる。敵全体に光の大ダメージ。', cast: '{a}が空を指さすと、キラキラの流れ星がふってきた！', anim: 'meteor',
   },
   new_kawaii_sig: {
     name: '世界一かわいいライブ', kana: 'せかいいちかわいいらいぶ', kind: 'skill', job: 'new_kawaii', mp: 42, target: 'enemies',
@@ -65,7 +65,7 @@ export const R66B_ABILITIES = {
         { type: 'buff', target: 'allies', stats: ['atk', 'mag'], mult: 1.25, dur: 30 },
       ],
     },
-    desc: 'ピンクのライトとハートがあふれる、ニューカワイイの最強のライブ。敵全体に光の大ダメージ。仲間全員の攻撃力と魔力も上がる。', cast: '{a}「世界でいちばんかわいいライブ、始めます！」', anim: 'new_kawaii_sig',
+    desc: 'ピンクのライトとハートがあふれる、ニューカワイイの最強のライブ。敵全体に光の大ダメージ。仲間全員の攻撃力と魔力も上がる。', cast: '{a}「世界で一番かわいいライブ、始めます！」', anim: 'new_kawaii_sig',
   },
 
   // ───────────── SMAP（伝説の職業。星の歌姫 か アラシ。男性だけ） ─────────────
@@ -113,7 +113,7 @@ export const R66B_ABILITIES = {
 
   // ───────────── 大御所（伝説の職業。M-1王者＋ほかの 超級職 1つ） ─────────────
   og_hitokoto: {
-    name: '大御所のひとこと', kana: 'おおごしょのひとこと', kind: 'skill', job: 'oogosho', mp: 12, target: 'enemy',
+    name: '大御所の一言', kana: 'おおごしょのひとこと', kind: 'skill', job: 'oogosho', mp: 12, target: 'enemy',
     effect: {
       type: 'multi',
       parts: [
@@ -196,7 +196,7 @@ export const R66B_ABILITIES = {
   fc_main: {
     name: 'とくべつメインディッシュ', kana: 'とくべつめいんでぃっしゅ', kind: 'skill', job: 'five_star_chef', mp: 26, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [130, 160], thr: 70 }, { type: 'buff', stats: ['atk', 'mag'], mult: 1.3, dur: 40 }] },
-    desc: 'この日のためのとくべつなメインディッシュ。仲間全員のHPを大きく回復して、攻撃力と魔力も上がる。', cast: '{a}「本日のメインディッシュでございます」', anim: 'r66b_dish',
+    desc: 'この日のための特別なメインディッシュ。仲間全員のHPを大きく回復して、攻撃力と魔力も上がる。', cast: '{a}「本日のメインディッシュでございます」', anim: 'r66b_dish',
   },
   fc_dessert: {
     name: 'ごほうびデザート', kana: 'ごほうびでざーと', kind: 'skill', job: 'five_star_chef', mp: 20, target: 'allies', role: 'sup',

@@ -44,12 +44,12 @@ export const DQM_ABILITIES = {
   dq_rose_storm: {
     name: 'ローズストーム', kana: 'ろーずすとーむ', kind: 'monster', mp: 18, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [110, 135], thr: 70, status: { status: 'poison', chance: 0.25 } },
-    desc: 'バラの花びらのあらしを起こす。敵全体に風のダメージ。毒にすることもある。', cast: '{a}「さあ、花びらの中でおどりなさい！」ローズストーム！', anim: 'dq_rose_storm',
+    desc: 'バラの花びらの嵐を起こす。敵全体に風のダメージ。毒にすることもある。', cast: '{a}「さあ、花びらの中でおどりなさい！」ローズストーム！', anim: 'dq_rose_storm',
   },
   dq_yggdra_leaf: {
     name: 'せかいじゅのは', kana: 'せかいじゅのは', kind: 'monster', mp: 18, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 0.5 },
-    desc: 'せかいじゅの葉っぱで、死んでしまった仲間1人を生き返らせる（HPは半分）。', cast: '{a}は、せかいじゅの葉っぱをそっとのせた…', anim: 'revive',
+    desc: '世界じゅの葉っぱで、死んでしまった仲間1人を生き返らせる（HPは半分）。', cast: '{a}は、世界じゅの葉っぱをそっとのせた…', anim: 'revive',
   },
   dq_world_tree: {
     name: 'せかいじゅのいのり', kana: 'せかいじゅのいのり', kind: 'monster', mp: 28, target: 'allies', role: 'heal',
@@ -57,7 +57,7 @@ export const DQM_ABILITIES = {
       type: 'multi',
       parts: [{ type: 'heal', base: [100, 125], thr: 60 }, { type: 'cure', statuses: STATUS_ALL }, { type: 'regen', base: [10, 13], thr: 40, dur: 24 }],
     },
-    desc: 'せかいじゅの葉っぱがまいおりる。仲間全員のHPを大きく回復して、悪いじょうたいも治し、しばらく少しずつ回復する。', cast: '空から、せかいじゅの葉っぱがまいおりてきた…！', anim: 'dq_world_tree',
+    desc: '世界じゅの葉っぱがまいおりる。仲間全員のHPを大きく回復して、悪いじょうたいも治し、しばらく少しずつ回復する。', cast: '空から、世界じゅの葉っぱがまいおりてきた…！', anim: 'dq_world_tree',
   },
 
   // ───────────── ゾンビ系（ランタンゴースト・がいこつ王）─────────────
@@ -91,7 +91,7 @@ export const DQM_ABILITIES = {
   dq_winter_snow: {
     name: 'ふゆのふぶき', kana: 'ふゆのふぶき', kind: 'monster', mp: 12, target: 'enemies',
     effect: { type: 'magic', element: 'ice', base: [80, 100], thr: 50 },
-    desc: 'つめたい冬のふぶきを起こす。敵全体に氷のダメージ。', cast: '{a}のまわりに、冬のふぶきがふきあれた！', anim: 'ice1',
+    desc: 'つめたい冬の吹雪を起こす。敵全体に氷のダメージ。', cast: '{a}のまわりに、冬の吹雪がふきあれた！', anim: 'ice1',
   },
   dq_seasons: {
     name: '四季のめぐり', kana: 'しきのめぐり', kind: 'monster', mp: 28, target: 'enemies',
@@ -104,14 +104,14 @@ export const DQM_ABILITIES = {
         { type: 'magic', element: 'ice', base: [36, 44], thr: 20 },
       ],
     },
-    desc: '春の光・夏の火・秋の風・冬の氷が、じゅんばんにめぐる、こよみのせいれいの技。敵全体に4回ダメージ。', cast: '春・夏・秋・冬…{a}のまわりで、四季がめぐりはじめた！', anim: 'dq_seasons',
+    desc: '春の光・夏の火・秋の風・冬の氷が、順番にめぐる、こよみの精霊の技。敵全体に4回ダメージ。', cast: '春・夏・秋・冬…{a}のまわりで、四季がめぐりはじめた！', anim: 'dq_seasons',
   },
 
   // ───────────── 物質系（キラーからくり・ひとくい箱）─────────────
   dq_killer_slash: {
     name: 'キラーれんぎり', kana: 'きらーれんぎり', kind: 'monster', mp: 3, target: 'enemy',
     effect: { type: 'phys', mult: 1.0, hits: 2 },
-    desc: '2本のうでの剣で、すばやく2回切りつける。敵1体に2回ダメージ（2回こうげき）。', cast: '{a}の2本の剣がうなった！キラーれんぎり！', anim: 'dq_killer_slash',
+    desc: '2本のうでの剣で、すばやく2回切りつける。敵1体に2回ダメージ（2回攻撃）。', cast: '{a}の2本の剣がうなった！キラーれんぎり！', anim: 'dq_killer_slash',
   },
   dq_killer_arrow: {
     name: 'キラーアロー', kana: 'きらーあろー', kind: 'monster', mp: 5, target: 'enemy',

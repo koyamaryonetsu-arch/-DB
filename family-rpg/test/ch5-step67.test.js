@@ -233,7 +233,7 @@ function canReachFrom(st, k0, ok) {
 const kumoiStops = (fl, start) => flowReach(MAPS.kumoi, start, (f) => fl.includes(f)).stops;
 
 // ───────────── すすみぐあい・目標・ヒント・しるし ─────────────
-test('すすみぐあい: c5_nocto → c5_root … c5_gather（名前の 約束）。目標・仲間会話・地図の しるし・Step 5 の さいごの 文の なおし', () => {
+test('すすみぐあい: c5_nocto → c5_root … c5_gather（名前の 約束）。目標・仲間会話・地図の しるし・Step 5 の 最後の 文の なおし', () => {
   assert.deepEqual(EARTH_STEPS, ['c5_root', 'c5_etemple', 'c5_pipi_save', 'c5_nocto1', 'c5_castle', 'c5_gather'], '名前の 約束（plan-ch5.md の 16）');
   const si = CH5_STEPS.indexOf('c5_nocto');
   // Step 8・9 は c5_gather の うしろに たす（plan-ch5.md の 17）
@@ -257,7 +257,7 @@ test('すすみぐあい: c5_nocto → c5_root … c5_gather（名前の 約束�
   assert.equal(objectiveFromFlags(f('c5_castle')), EARTH_OBJ.castle);
   assert.equal(objectiveFromFlags(f('c5_gather')), EARTH_OBJ.gather);
   // Step 7 の さいごの 文（第5章の続きは…）は Step 8 で 長ソラネへの 文に かえた（ch5-step8.test.js）
-  assert.equal(OLD_C5_OBJ.gather, '第5章の続きはアップデートで！（影の城の入口で、風がまっている…）', 'Step 7 の さいご（前の 文）');
+  assert.equal(OLD_C5_OBJ.gather, '第5章の続きはアップデートで！（影の城の入口で、風がまっている…）', 'Step 7 の 最後（前の 文）');
   assert.ok(EARTH_OBJ.gather.includes('長ソラネ'));
   // どの 目標にも 仲間会話と 行き先
   for (const [k, t] of Object.entries({ ...EARTH_OBJ, nocto: HOSHIYOMI_OBJ.nocto })) {
@@ -387,7 +387,7 @@ test('影の城が うかぶと（c5_castle）: クモイ地方の 真ん中に 
   }
 });
 
-test('長ソラネ（c5_nocto の あと）: 大地の 神殿の 話・ピピ「ぼくも行く！」→ 止める・入口の 根を ほどく（c5_root）。町の 人と ばあちゃんの ことば', { timeout: 60000 }, async () => {
+test('長ソラネ（c5_nocto の あと）: 大地の 神殿の 話・ピピ「ぼくも行く！」→ 止める・入口の 根を ほどく（c5_root）。町の 人と ばあちゃんの 言葉', { timeout: 60000 }, async () => {
   const { bot, c } = await setup(8201, 'c5_nocto');
   assert.equal(c.objective, HOSHIYOMI_OBJ.nocto);
   await place(bot, 'hanono', HANONO_POS.sorane.x, HANONO_POS.sorane.y + 1);
@@ -405,7 +405,7 @@ test('長ソラネ（c5_nocto の あと）: 大地の 神殿の 話・ピピ「
 });
 
 // ───────────── 大地の 神殿 ─────────────
-test('神殿の マップ: 8階。かいだんの つながり・5階の 休み所・1階の 入口と 糸は 根の島へ・宝箱は B の ★（各階 1〜2こ）・1つの 階に 1つの 見どころ', () => {
+test('神殿の マップ: 8階。階段の つながり・5階の 休み所・1階の 入口と 糸は 根の島へ・宝箱は B の ★（各階 1〜2こ）・1つの 階に 1つの 見どころ', () => {
   assert.equal(new Set(EARTH_SIGHTS.slice(1)).size, EARTH_FLOORS, '1つの 階に 1つの 見どころ');
   for (let n = 1; n <= EARTH_FLOORS; n++) {
     const m = MAPS[earthMapId(n)];
@@ -428,7 +428,7 @@ test('神殿の マップ: 8階。かいだんの つながり・5階の 休み�
     // 階に 入った ときの ことば（入った 所の トリガー）
     assert.ok(m.triggers.some((t) => t.script === `c5_ef${n}`));
   }
-  assert.equal(EARTH_POS[EARTH_BOSS].down, null, '8階が いちばん 下');
+  assert.equal(EARTH_POS[EARTH_BOSS].down, null, '8階が 一番 下');
   const f1 = MAPS[earthMapId(1)];
   for (const p of EARTH_POS[1].exit) assert.equal(f1.warps.find((w) => w.x === p.x && w.y === p.y).to.map, 'kumoi');
   const out = dungeonExit({}, { char: { dungeonFrom: null }, map: earthMapId(6) });
@@ -446,7 +446,7 @@ test('神殿の マップ: 8階。かいだんの つながり・5階の 休み�
   }
 });
 
-test('しかけ: どの じょうたいからも とじこめられない（ひとり＋仲間）。下りかいだん・上りかいだん（1階は 入口）・宝箱に 行ける。しかけを とかないと 下へ 行けない', () => {
+test('しかけ: どの じょうたいからも とじこめられない（一人＋仲間）。下りかいだん・上りかいだん（1階は 入口）・宝箱に 行ける。しかけを とかないと 下へ 行けない', () => {
   for (let n = 1; n <= EARTH_FLOORS; n++) {
     const m = MAPS[earthMapId(n)];
     const P = EARTH_POS[n];
@@ -593,7 +593,7 @@ test('近道: 5階の 守り手を 重りの ゆかに のせると 上り下り
   assert.ok(!isBlocked(m7, g.x, g.y, w6.hasFlagFn(b6.s)), '7階の 足場');
 });
 
-test('2つに 分かれる 道（4階）: ひとり（仲間なし）は 開かない・ひとり＋仲間は「ここで待っていて」で 片方を おさえて もう 片方 ・家族 2人は 1人ずつ（リーダーの 世界）', { timeout: 120000 }, async () => {
+test('2つに 分かれる 道（4階）: 一人（仲間なし）は 開かない・一人＋仲間は「ここで待っていて」で 片方を おさえて もう 片方 ・家族 2人は 1人ずつ（リーダーの 世界）', { timeout: 120000 }, async () => {
   const P = EARTH_POS[4];
   const m = MAPS[earthMapId(4)];
   assert.ok(Math.hypot(P.switchA.x - P.switchB.x, P.switchA.y - P.switchB.y) >= 18, 'はなれた ふむ石');
@@ -679,7 +679,7 @@ test('5階: 根に はさまれた ピピを 助ける → ピピの 手紙（�
   assert.ok(JSON.stringify(SCRIPTS.c5_pipi(ctx(c.flags))).includes('手紙'), 'ハネノの ピピ');
 });
 
-test('大地の こどう（7階）: 歩くと ときどき 地面が ふるえる → 数歩 歩くと 落石（HPが へる・1は のこる）・立ち止まると 当たらない・はじめの へやと かいだんの まわりは ふるえない', { timeout: 60000 }, async () => {
+test('大地の こどう（7階）: 歩くと ときどき 地面が ふるえる → 数歩 歩くと 落石（HPが へる・1は のこる）・立ち止まると 当たらない・はじめの へやと 階段の まわりは ふるえない', { timeout: 60000 }, async () => {
   const m = MAPS[earthMapId(TREMOR_FLOOR)];
   const T7 = m.tremor;
   assert.ok(T7 && T7.every >= 6 && T7.grace >= 2 && T7.window > 1000);
@@ -721,7 +721,7 @@ test('大地の こどう（7階）: 歩くと ときどき 地面が ふるえ�
   assert.ok(!MAPS[earthMapId(6)].tremor && !MAPS.kumoi.tremor);
 });
 
-test('ノクト（1回目）の 台本: showMon → bgm → battle（nocto_1）。負けたら 止まる。勝つと c5_nocto1 → ピピの 手紙で ことばが かわる → 影の城が うかぶ（c5_castle）→ 根の島へ', { timeout: 120000 }, async () => {
+test('ノクト（1回目）の 台本: showMon → bgm → battle（nocto_1）。負けたら 止まる。勝つと c5_nocto1 → ピピの 手紙で 言葉が かわる → 影の城が うかぶ（c5_castle）→ 根の島へ', { timeout: 120000 }, async () => {
   const fx = FIXED_ENCOUNTERS.nocto_1;
   assert.ok(fx && fx.boss && !fx.canFlee && fx.bgm === 'nocto_1', 'きまった 戦い nocto_1（B。まだ ない 時は 仮の データ）');
   const steps = SCRIPTS.c5_nocto1_event(ctx(flagsOf(...UPTO('c5_pipi_save'))));
@@ -745,8 +745,8 @@ test('ノクト（1回目）の 台本: showMon → bgm → battle（nocto_1）�
     const from = bot.msgs.length;
     await stepOn(bot, 13, T8.y, { fought });
     assert.ok(c.flags.c5_nocto1 && c.flags.c5_castle, '勝った → 影の城');
-    assert.equal(said(bot, '…ピピの、字だ…。', from), letter, '手紙の ことば');
-    assert.equal(said(bot, 'ほんの小手調べだ', from), !letter, '手紙が ない ときの ことば');
+    assert.equal(said(bot, '…ピピの、字だ…。', from), letter, '手紙の 言葉');
+    assert.equal(said(bot, 'ほんの小手調べだ', from), !letter, '手紙が ない ときの 言葉');
     assert.equal(c.keyItems.includes('pipi_letter'), false, '手紙は ノクトへ');
     assert.equal(!!c.flags[LETTER_FLAG], letter, 'わたした しるし（第6幕で 使う）');
     assert.equal(bot.s.map, 'kumoi', '神殿の 外へ');
@@ -801,7 +801,7 @@ test('みんなが 集まる（ハネノ）: 7人と 話すと 1人ずつ 力を
     await talk(bot, `g_${k}`);
     assert.ok(!said(bot, '手に入れた', again), `${k}: 2回目は もらえない`);
   }
-  assert.ok(c.flags.c5_gather, '7人 ぜんぶ → c5_gather');
+  assert.ok(c.flags.c5_gather, '7人 全部 → c5_gather');
   assert.equal(c.objective, EARTH_OBJ.gather);
   assert.ok(said(bot, 'ハネビトみんなで、風の道をつくります') && said(bot, '長ソラネに話しかけよう'));
   for (const id of Object.values(GATHER_GIFTS)) assert.ok(n0(id) >= 1 || Object.values(c.equip).includes(id), `もらった ${id}`);

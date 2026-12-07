@@ -8,9 +8,9 @@ export const CH3_ABILITIES = {
     desc: 'かたい雪玉をなげつける。',
   },
   m_frost_breath: {
-    name: 'こおりの息', kind: 'monster', mp: 6, target: 'enemies',
+    name: '氷の息', kind: 'monster', mp: 6, target: 'enemies',
     effect: { type: 'magic', element: 'ice', base: [24, 32], thr: 99, breath: true }, cast: '{a}はつめたい息をはいた！', anim: 'breath',
-    desc: 'こおりの息で敵みんなをこごえさせる。',
+    desc: '氷の息で敵みんなをこごえさせる。',
   },
   m_frost_howl: {
     name: '遠ぼえ', kind: 'monster', target: 'self',
@@ -42,8 +42,8 @@ export const CH3_ABILITIES = {
     desc: 'つららのように急降下する。',
   },
   m_snow_flurry: {
-    name: '小ふぶき', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [20, 28], thr: 99 }, cast: '{a}はくるくる回って、ふぶきをおこした！', anim: 'blizzard',
+    name: '小吹雪', kind: 'monster', mp: 5, target: 'enemies',
+    effect: { type: 'magic', element: 'ice', base: [20, 28], thr: 99 }, cast: '{a}はくるくる回って、吹雪をおこした！', anim: 'blizzard',
     desc: '小さなふぶきで敵みんなをこごえさせる。',
   },
   m_belly_slide: {
@@ -109,7 +109,7 @@ export const CH3_ABILITIES = {
     desc: 'マグマをまきちらす。',
   },
   m_spark_wing: {
-    name: '火の粉のつばさ', kind: 'monster', mp: 5, target: 'enemies',
+    name: '火の粉の翼', kind: 'monster', mp: 5, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [22, 30], thr: 99 }, cast: '{a}ははばたいて、火の粉をふりまいた！', anim: 'fire_wave',
     desc: '火の粉を敵みんなにふりまく。',
   },
@@ -135,8 +135,8 @@ export const CH3_ABILITIES = {
     desc: 'むらさきのかげの炎をとばす。',
   },
   m_blizzard_breath: {
-    name: 'ふぶきの息', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [48, 60], thr: 99, breath: true }, cast: '{a}はこおりつくふぶきの息をはいた！', anim: 'blizzard',
+    name: '吹雪の息', kind: 'monster', mp: 8, target: 'enemies',
+    effect: { type: 'magic', element: 'ice', base: [48, 60], thr: 99, breath: true }, cast: '{a}は凍りつくふぶきの息をはいた！', anim: 'blizzard',
     desc: 'はげしいふぶきの息で敵みんなをこおらせる。',
   },
 
@@ -151,7 +151,7 @@ export const CH3_ABILITIES = {
   },
   m_snow_avalanche: {
     name: '大なだれ', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 1.15, element: 'ice', ignoreDef: 0.3 }, cast: '大なだれ！天井の雪と氷が、いっきに崩れ落ちてきた！', anim: 'quake',
+    effect: { type: 'phys', mult: 1.15, element: 'ice', ignoreDef: 0.3 }, cast: '大なだれ！天井の雪と氷が、一気に崩れ落ちてきた！', anim: 'quake',
     desc: 'なだれをおこして敵みんなに大ダメージ。',
   },
   // ── マグマゴーレム ──
@@ -160,9 +160,9 @@ export const CH3_ABILITIES = {
     effect: { type: 'phys', mult: 1.6, element: 'fire' }, cast: '{a}はマグマのこぶしをたたきつけた！', anim: 'slash_heavy',
   },
   m_lava_burst: {
-    name: 'ようがん噴出', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [32, 42], thr: 99 }, cast: '{a}の体のひびから、ようがんが吹き出した！', anim: 'fire_wave',
-    desc: 'ようがんを吹き出して敵みんなを焼く。',
+    name: '溶岩噴出', kind: 'monster', mp: 8, target: 'enemies',
+    effect: { type: 'magic', element: 'fire', base: [32, 42], thr: 99 }, cast: '{a}の体のひびから、溶岩が吹き出した！', anim: 'fire_wave',
+    desc: '溶岩を吹き出して敵みんなを焼く。',
   },
   // ── 炎の騎士フレアード ──
   m_flame_sword: {
@@ -228,8 +228,8 @@ export const CH3_ABILITIES = {
     effect: { type: 'callHelp', species: 'shadow_flame' }, cast: '{a}は指をならした！', anim: 'none',
   },
   m_flame_wing: {
-    name: '炎のつばさ', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [40, 50], thr: 99 }, cast: '{a}は炎のつばさを大きくはばたかせた！', anim: 'fire_wave',
+    name: '炎の翼', kind: 'monster', mp: 8, target: 'enemies',
+    effect: { type: 'magic', element: 'fire', base: [40, 50], thr: 99 }, cast: '{a}は炎の翼を大きくはばたかせた！', anim: 'fire_wave',
   },
   m_crown_flare: {
     name: '炎のかんむり', kind: 'monster', mp: 10, target: 'enemy',
@@ -241,7 +241,7 @@ export const CH3_ABILITIES = {
   },
   m_inferno_charge: {
     name: '大炎をためる', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_inferno' }, cast: '{a}は炎のつばさを大きく広げた！\n山が、ふるえている…！', anim: 'charge',
+    effect: { type: 'telegraph', next: 'm_inferno' }, cast: '{a}は炎の翼を大きく広げた！\n山が、ふるえている…！', anim: 'charge',
   },
   m_inferno: {
     name: '大炎', kind: 'monster', target: 'enemies',

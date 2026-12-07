@@ -29,7 +29,7 @@ test('第48回 G1: 表と え が そろう', () => {
   for (const v of Object.values(AX_SKILLS_G1)) assert.ok((typeof v === 'string' ? v : v.anim) in AX_TIME_G1);
 });
 
-test('第48回 G1: 6章の 技 82こ（＋合体技）が ぜんぶ 自分の anim に つながる', () => {
+test('第48回 G1: 6章の 技 82こ（＋合体技）が 全部 自分の anim に つながる', () => {
   const keys = Object.keys(AX_SKILLS_G1);
   assert.equal(keys.length, 82);
   assert.equal(new Set(Object.values(AX_SKILLS_G1)).size, 82, 'anim は 技ごとに ちがう');
@@ -60,7 +60,7 @@ test('第48回 G1: かめはめ波は 段が 上がるほど ビームが 太い
 test('第48回 G1: 10倍かめはめ波は 赤・ファイナルフラッシュは 黄色・ビッグバンかめはめ波は 2色の よじれ・魔閃光は 細い', () => {
   const red = kinds(seen('ax_kamehameha_x10', THREE), 'g1Beam')[0];
   assert.match(red.rim, /^#ff3a2a$/i);
-  assert.ok(red.path && red.path.length === 3, '敵ぜんぶを なぎはらう');
+  assert.ok(red.path && red.path.length === 3, '敵全部を なぎはらう');
   for (const a of Object.keys(AX_TIME_G1)) {
     if (a === 'ax_kamehameha_x10') continue;
     for (const p of kinds(seen(a), 'g1Beam')) assert.notEqual(p.rim, '#ff3a2a', `赤は 10倍 だけ: ${a}`);
@@ -77,14 +77,14 @@ test('第48回 G1: 10倍かめはめ波は 赤・ファイナルフラッシュ�
   assert.ok(kinds(big, 'g1Ball').length && kinds(big, 'g1Dome').length);
 });
 
-test('第48回 G1: 元気玉は 玉の 半径が 50 いじょう・はかい玉は オレンジの 太陽・竜拳は 竜', () => {
+test('第48回 G1: 元気玉は 玉の 半径が 50 以上・破壊玉は オレンジの 太陽・竜拳は 竜', () => {
   const gk = kinds(seen('ax_genkidama', THREE), 'g1Ball');
   assert.ok(Math.max(...gk.map((p) => p.r)) >= 50);
   assert.ok(gk.some((p) => p.style === 'genki'));
   const hk = kinds(seen('ax_hakaidama', THREE), 'g1Ball');
-  assert.ok(hk.some((p) => p.style === 'sun' && p.r >= 50), 'はかい玉は 太陽の ような 大きな オレンジの 玉');
+  assert.ok(hk.some((p) => p.style === 'sun' && p.r >= 50), '破壊玉は 太陽の ような 大きな オレンジの 玉');
   assert.ok(kinds(seen('ax_ryuuken'), 'g1Dragon').length === 1);
-  assert.ok(kinds(seen('ax_hakai'), 'g1Hakai').length === 1, 'はかいは 光の 粉に くずれる 膜');
+  assert.ok(kinds(seen('ax_hakai'), 'g1Hakai').length === 1, '破壊は 光の 粉に くずれる 膜');
   assert.ok(kinds(seen('ax_kienzan'), 'g1Disc').length === 1, '気円斬は 円盤');
 });
 

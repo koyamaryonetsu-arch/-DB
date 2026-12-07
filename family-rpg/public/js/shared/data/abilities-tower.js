@@ -5,9 +5,9 @@ export const TOWER_ABILITIES = {
   // ── 1〜4階（石の塔）──
   // 石のガーゴイル
   m_garg_dive: {
-    name: '石のつばさ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45, acc: 0.9 }, cast: '{a}は、石のつばさを広げて、{t}にまいおりてきた！', anim: 'garg_dive',
-    desc: '石のつばさで、空から1人におそいかかる。',
+    name: '石の翼', kind: 'monster', mp: 2, target: 'enemy',
+    effect: { type: 'phys', mult: 1.45, acc: 0.9 }, cast: '{a}は、石の翼を広げて、{t}にまいおりてきた！', anim: 'garg_dive',
+    desc: '石の翼で、空から1人におそいかかる。',
   },
   m_stone_skin: {
     name: '石の体', kind: 'monster', target: 'self',
@@ -33,7 +33,7 @@ export const TOWER_ABILITIES = {
   // 塔のつむじ風
   m_tower_gust: {
     name: 'ふきあげる風', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [40, 50], thr: 99 }, cast: '{a}は、塔のかいだんを、ごうっと吹き上がった！', anim: 'tower_gust',
+    effect: { type: 'magic', element: 'wind', base: [40, 50], thr: 99 }, cast: '{a}は、塔の階段を、ごうっと吹き上がった！', anim: 'tower_gust',
     desc: '下からふきあげる風で、敵みんなにダメージ。',
   },
   m_wind_cut: {
@@ -86,8 +86,8 @@ export const TOWER_ABILITIES = {
   },
   m_argos_starlight: {
     name: '星の光', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'light', base: [46, 56], thr: 99 }, cast: '{a}の体の星もようが、いっせいに光った！\n星の光が、みんなをつらぬく！', anim: 'star_light',
-    desc: '体の星もようを光らせて、敵みんなにダメージ。',
+    effect: { type: 'magic', element: 'light', base: [46, 56], thr: 99 }, cast: '{a}の体の星模様が、一斉に光った！\n星の光が、みんなをつらぬく！', anim: 'star_light',
+    desc: '体の星模様を光らせて、敵みんなにダメージ。',
   },
   m_argos_gravity: {
     name: '重力', kind: 'monster', mp: 4, target: 'enemy',

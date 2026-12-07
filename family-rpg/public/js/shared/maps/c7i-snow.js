@@ -132,7 +132,7 @@ function snowNpcs() {
     npc('c7i_fisher', '湖の若い漁師', [41, 57], 'snow_m', 'c7i_fisher', { dir: 'left' }),
     npc('c7i_traveler', '湯煙の旅人', [99, 85], 'onsen_m', 'c7i_traveler', { dir: 'right' }),
     // 城の 前の いばらの魔女（中ボス。B の きまった 戦い c7_witch。大きな 人の え）
-    npc('c7i_witch_npc', 'いばらの魔女', [WITCH_POS.x, WITCH_POS.y], 'c7i_witch_npc', 'c7i_witch_event', { big: true, show: { not: [C7I.witch] } }),
+    npc('c7i_witch_npc', '茨の魔女', [WITCH_POS.x, WITCH_POS.y], 'c7i_witch_npc', 'c7i_witch_event', { big: true, show: { not: [C7I.witch] } }),
   ];
 }
 

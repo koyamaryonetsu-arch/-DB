@@ -113,8 +113,8 @@ function twinTurn(b, c, ev, stuck) {
     if (!stuck) c.telegraph = SWIRL;
   } else {
     tw.left--;
-    ev.lines.push(tw.left > 1 ? `2ひきのいきが、合ってきた…（大うずしおまで、あと${tw.left}）` : '2ひきが、ぐるぐると回る速さを上げた…！');
-    if (tw.left === 1) ev.lines.push('（次にどちらかが動くと、ふたごの大うずしお…！身を守れ！）');
+    ev.lines.push(tw.left > 1 ? `2ひきのいきが、合ってきた…（大渦潮まで、あと${tw.left}）` : '2ひきが、ぐるぐると回る速さを上げた…！');
+    if (tw.left === 1) ev.lines.push('（次にどちらかが動くと、双子の大渦潮…！身を守れ！）');
     ev.c7Sync = { id: c.id, left: tw.left, max: tw.max };
   }
   ev.upd.push(c, p);

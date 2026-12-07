@@ -384,7 +384,7 @@ test('通し（家族の 仲間 3人）: 第2章の クリアから → 灯台 �
   console.log(`  けもの ${resB.join('→')}・船長 ${resP.join('→')}・時計を投げる ${sent.get(TOKEI_NAGE)}回・戦い ${fought.length}回`);
 });
 
-test('ひとり（仲間なし）: けもの・船長とも 勝つまで（知って いる 動き。時計を投げる）', async () => {
+test('一人（仲間なし）: けもの・船長とも 勝つまで（知って いる 動き。時計を投げる）', async () => {
   const world = fixedWorld(11102);
   const { bot, c } = await player(world, 'ソラ');
   const fought = [], sent = new Map();
@@ -397,7 +397,7 @@ test('ひとり（仲間なし）: けもの・船長とも 勝つまで（知�
   assert.equal(resP.at(-1), 'win', `船長 ${resP}`);
   assert.ok((sent.get(TOKEI_NAGE) || 0) > 0);
   assert.ok(c.flags[C11A.act1]);
-  console.log(`  ひとり: けもの ${resB.join('→')}・船長 ${resP.join('→')}`);
+  console.log(`  一人: けもの ${resB.join('→')}・船長 ${resP.join('→')}`);
 });
 
 test('家族 2人（＋仲間 2人）: べつべつの 島で 星座（明かりは リーダーの 物）→ 3つめの 島で 2人で けもの → 2人で 船長（2人とも 画面の 形で 時計を投げる）', async () => {

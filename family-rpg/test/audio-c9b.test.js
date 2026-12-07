@@ -251,7 +251,7 @@ test('第91回 F: 大地の下の 強さは 画面の pillarStage か、柱の �
   assert.equal(battleBgm({ snapBgm: 'c9b_king', mapId: 'c9b_hall', has: hasT }), 'c9b_king');
 });
 
-test('第91回 F: 村・やしき・大王の 曲の 形', () => {
+test('第91回 F: 村・屋敷・大王の 曲の 形', () => {
   const vil = compileTrack(_TRACKS.c9b_village);
   // 村: マリンバの ぽこぽこ（短い 音が 多い）・B は しずか（たいこは リムだけ・メロディは ゆっくり）
   assert.equal(vil.parts[0].inst, 'marimba');

@@ -14,7 +14,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_kakushi_bouchou: {
     name: 'かくし包丁', kana: 'かくしぼうちょう', kind: 'skill', job: 'cook', mp: 4, target: 'enemy', hirameki: true,
     effect: { type: 'phys', mult: 1.7, ignoreDef: 0.4 },
-    desc: '見えないところに包丁を入れる、料理人のひみつのわざ。固い敵1体にもよく効く。',
+    desc: '見えないところに包丁を入れる、料理人の秘密のわざ。固い敵1体にもよく効く。',
     cast: '{a}は、見えないところにすっと包丁を入れた！', anim: 'slash_fast',
   },
   hi_daikaryoku: {
@@ -65,7 +65,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_giragureido: {
     name: 'ギラグレイド', kana: 'ぎらぐれいど', kind: 'spell', job: 'daikenja', mp: 20, target: 'enemies', hirameki: true,
     effect: { type: 'magic', element: 'fire', base: [120, 145], thr: 80 },
-    desc: '大地をさくほどの、いちばん強い閃光の呪文。敵全体に炎のダメージ。',
+    desc: '大地をさくほどの、一番強い閃光の呪文。敵全体に炎のダメージ。',
     cast: '{a}はギラグレイドをとなえた！大地に光の線が走る！', anim: 'fire3',
   },
   hi_dorumadon: {
@@ -103,7 +103,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_eternal_blizzard: {
     name: 'エターナルフォースブリザード', kana: 'えたーなるふぉーすぶりざーど', kind: 'spell', job: 'chuuni', mp: 12, target: 'enemies', hirameki: true,
     effect: { type: 'magic', element: 'ice', base: [66, 84], thr: 55, status: { status: 'paralyze', chance: 0.15, turns: [1, 2], quiet: true } },
-    desc: '一瞬で全てをこおらせる、さいきょうの技（と、本人は思っている）。敵全体に氷のダメージ。こおりついて動けなくなることがある。',
+    desc: '一瞬で全てをこおらせる、さいきょうの技（と、本人は思っている）。敵全体に氷のダメージ。凍りついて動けなくなることがある。',
     cast: '{a}「くらえ…エターナルフォースブリザード！」', anim: 'blizzard',
   },
   // ───────────── サイヤ人（スーパーサイヤ人・2・3） ─────────────
@@ -232,7 +232,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_pudding: {
     name: 'プリンのうらみ', kana: 'ぷりんのうらみ', kind: 'skill', job: 'hakaishin', mp: 20, target: 'enemies', hirameki: true,
     effect: { type: 'phys', mult: 1.8, ignoreDef: 0.3 },
-    desc: '楽しみにしていたプリンを食べられた、はかい神のいかり。敵全体に大きなダメージ。',
+    desc: '楽しみにしていたプリンを食べられた、破壊神のいかり。敵全体に大きなダメージ。',
     cast: '{a}「わたしのプリンを食べたのは、だれだ…！」', anim: 'maou_dark',
   },
 };

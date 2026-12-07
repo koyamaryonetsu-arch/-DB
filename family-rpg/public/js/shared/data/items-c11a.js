@@ -47,7 +47,7 @@ const SHOP = {
 const TD = { src: 'c11a' };
 const TREASURE = {
   // 星座の 島 2
-  c11at_isle_mail: { ...A('heavy', 4, K.c4), ...TD, name: '星座の島のよろい', bonus: { hp: 62, def: 12 }, resist: { light: 0.85, ice: 0.9 }, desc: '星座の線のもようが光る、よろい。HPと守りが上がる。光に少し強い。' },
+  c11at_isle_mail: { ...A('heavy', 4, K.c4), ...TD, name: '星座の島のよろい', bonus: { hp: 62, def: 12 }, resist: { light: 0.85, ice: 0.9 }, desc: '星座の線の模様が光る、よろい。HPと守りが上がる。光に少し強い。' },
   // 星座の 島 3
   c11at_isle_robe: { ...A('robe', 4, K.c6), ...TD, name: 'ひとふでのローブ', bonus: { mag: 23, heal: 15 }, resist: { light: 0.85, dark: 0.9 }, desc: '1本の光の糸で、ひとふでにおったローブ。魔力と回復の力が上がる。光に少し強い。' },
   // 星座の門の 前

@@ -144,7 +144,7 @@ test('第20〜22回の 職業には どれも ひらめき技が あり、合体
   assert.ok(pair('dt_gomu_kame', 'saiyan', 'rubber'), 'サイヤ人×ゴム人間');
   assert.ok(pair('dt_bentou', 'okan', 'shachiku'), 'おかん×社畜');
   assert.ok(pair('dt_zenkan', 'ryonetsu', 'facility_genius'), 'ryonetsu×天才しせつ管理者');
-  assert.ok(pair('dt_hametsu', 'maou', 'hakaishin'), '魔王×はかい神');
+  assert.ok(pair('dt_hametsu', 'maou', 'hakaishin'), '魔王×破壊神');
   assert.ok(pair('dt_gyouretsu', 'cook', 'parttimer'), '料理人×アルバイト');
   assert.ok(pair('dt_tsukin_rush', 'railman', 'shachiku'), '鉄道員×社畜');
   assert.ok(pair('dt_hataraki', 'okan', 'neet'), 'おかん×ニート');
@@ -176,7 +176,7 @@ test('第23回の 合体技: データ・文字・組の 名前・エフェク�
   assert.equal(new Set(names).size, names.length, '合体技の 名前は かぶらない');
 });
 
-test('第23回の ひらめき技は ぜんぶ たたかいで 使える', () => {
+test('第23回の ひらめき技は 全部 たたかいで 使える', () => {
   let used = 0;
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
@@ -241,7 +241,7 @@ function jobFor(list, not) {
   return null;
 }
 
-test('第23回の 合体技は ぜんぶ たたかいで 出せる（2人の MPと 番を 使う）', () => {
+test('第23回の 合体技は 全部 たたかいで 出せる（2人の MPと 番を 使う）', () => {
   let n = 0;
   for (const id of NEW_DUAL) {
     const t = DUAL_TECHS[id];

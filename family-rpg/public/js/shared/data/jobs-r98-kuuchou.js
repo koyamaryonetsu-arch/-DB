@@ -61,7 +61,7 @@ export const KIZUNA_KUUCHOU = {
     km_netpuu: {
       name: '熱風の大れんぱつ', kana: 'ねっぷうのだいれんぱつ', kind: 'skill', job: 'kuuchou_master', mp: 18, target: 'enemies',
       effect: { type: 'phys', mult: 0.56, hits: 6, random: true, element: 'fire' },
-      desc: '火竜のはく熱風のかたまりを、つぎつぎにうち出して、敵に、ばらばらに6回当てる。炎のダメージ。', cast: '{a}は、火竜に熱風をつぎつぎとはかせた！', anim: 'r85b_hanabi',
+      desc: '火竜のはく熱風のかたまりを、次々にうち出して、敵に、ばらばらに6回当てる。炎のダメージ。', cast: '{a}は、火竜に熱風を次々とはかせた！', anim: 'r85b_hanabi',
     },
     // ── 天才しせつ管理者から（ひやす・守る・かん気）──
     km_mieruka: {
@@ -95,7 +95,7 @@ export const KIZUNA_KUUCHOU = {
           { type: 'cure', target: 'allies', statuses: STATUS_ALL },
         ],
       },
-      desc: '火竜の熱風で敵全体をあたため、すぐに冷房の風でひやす。炎と氷の、2つの大きなダメージ。最後に、かん気の風で仲間全員の悪いじょうたいをふきとばす。', cast: '{a}「全館、運転開始！」火竜と空調が、いっせいに動き出した！', anim: 'kuuchou_master_sig',
+      desc: '火竜の熱風で敵全体をあたため、すぐに冷房の風でひやす。炎と氷の、2つの大きなダメージ。最後に、かん気の風で仲間全員の悪いじょうたいをふきとばす。', cast: '{a}「全館、運転開始！」火竜と空調が、一斉に動き出した！', anim: 'kuuchou_master_sig',
     },
   },
   hira: {
@@ -113,7 +113,7 @@ export const KIZUNA_KUUCHOU = {
   tags: ['ice', 'machine', 'work', 'guard'],
   say: '「温度も風も、まかせてください！」',
   trial: '熱も風も、人のためにあやつるものだ。',
-  vehicle: { id: 'netsukikyu', v: { name: '火竜の熱気球', price: 27000, jobs: ['kuuchou_master'], phantom: true, desc: '小さな火竜が、ふくろの中に熱い風をおくる熱気球。空のうえは、いつもちょうどよい温度。' } },
+  vehicle: { id: 'netsukikyu', v: { name: '火竜の熱気球', price: 27000, jobs: ['kuuchou_master'], phantom: true, desc: '小さな火竜が、袋の中に熱い風をおくる熱気球。空のうえは、いつもちょうどよい温度。' } },
   // 職業の試練の まぼろしの 強さ（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均）
   trialAdj: [0.75, 0.78, 1.55],
   work: 'rekka',

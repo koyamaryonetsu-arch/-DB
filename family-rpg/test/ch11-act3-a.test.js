@@ -184,14 +184,14 @@ test('台本の きまり: 明かすのは アルゴルの わけ まで・女�
   const says = [story, others].flat(2).filter((s) => Array.isArray(s) && s[0] === 'say');
   // 高い 所からの 声は「……スピカ。」の ひとこと だけ（だれかは 出さない）
   const voice = says.filter((s) => s[1] === '？？？');
-  assert.ok(voice.length && voice.every((s) => s[2] === '……スピカ。'), '高い 所の 声は ひとこと');
+  assert.ok(voice.length && voice.every((s) => s[2] === '……スピカ。'), '高い 所の 声は 一言');
   // 鏡と オボロは さいごに 立って いる だけ（せりふ なし）
   const end = JSON.stringify(story[7]);
   assert.ok(end.includes('c10d_mirror_f') && end.includes('c11b_oboro'), '鏡と オボロが 立つ');
   assert.ok(!says.some((s) => /鏡|オボロ/.test(String(s[1] || ''))), '鏡と オボロは 話さない');
   // アルゴルの わけ（ひと休みの 部屋）
   const rest = JSON.stringify(story[5]);
-  for (const w of ['…ぼくも、光の、弱い星だ。', 'ながされた星の光を、食べて、線の上に、いた', '食べた光は、すぐに、消える', '…これが、ほんとうの、ぼくの光だ', '…きれい。', '…うそつけ。',
+  for (const w of ['…ぼくも、光の、弱い星だ。', 'ながされた星の光を、食べて、線の上に、いた', '食べた光は、すぐに、消える', '…これが、本当の、ぼくの光だ', '…きれい。', '…うそつけ。',
     'アルゴルさまの光が、すきなんでまんねん', '自分で「会いにいく」って、決めたのを、見た', 'ぼくの光で、はかりの前に、立ちたい']) assert.ok(rest.includes(w), `一休み: ${w}`);
   // 0 と J1: 屋根から 下りる・下の道・3人組の かんちがい・いっしょに 行こう
   const s0 = JSON.stringify(story[0]);
@@ -224,7 +224,7 @@ test('閉じた 幕（PART3_C11C_OPEN）: 第2幕 クリアの あとも 何も 
     assert.ok(!(C11C_OBJ.start in CH11_OBJECTIVE_TARGETS));
     assert.deepEqual(BODY.start(ctx(a2)), [], '本体の 台本も 始まらない');
     const ob = JSON.stringify(BODY.oboro(ctx(flagsOf(...UPTO('c11b_lamp')))));
-    assert.ok(ob.includes(C11B_OBJ.act2), '第2幕の さいごの 場面の 目標も 今の まま');
+    assert.ok(ob.includes(C11B_OBJ.act2), '第2幕の 最後の 場面の 目標も 今の まま');
   }
   assert.equal(act2ClearObjective(true), C11C_OBJ.start);
   // 月の都に 足した 物は、幕が 始まるまで 出ない（塔の 前の 場面の マスは 閉じて いる 間 から の 台本・うらの 戸は かべ）
@@ -249,7 +249,7 @@ test('閉じた 幕（PART3_C11C_OPEN）: 第2幕 クリアの あとも 何も 
   assert.equal(sp.actTitle, 'はかりの回廊と、ふたつの光');
 });
 
-test('目標: すすみぐあいから なおせる・行き先と ひとこと・第2幕 クリアの 目標の つなぎ', () => {
+test('目標: すすみぐあいから なおせる・行き先と 一言・第2幕 クリアの 目標の つなぎ', () => {
   const o = (...fl) => objective11c(hasOf([C11C_ACT0, ...fl]));
   assert.equal(o(), C11C_OBJ.start);
   assert.equal(o(C11C.start), C11C_OBJ.mecha);
@@ -274,7 +274,7 @@ test('目標: すすみぐあいから なおせる・行き先と ひとこと�
     for (const p of CH11C_OBJECTIVE_TARGETS[t]) assert.ok(MAPS[p.map] && !isBlocked(MAPS[p.map], p.x, p.y, () => true) || MAPS[p.map].warpAt.has(p.y * MAPS[p.map].w + p.x), `${t} ${p.map} ${p.x},${p.y}`);
     const talk = CH11C_OBJECTIVE_TALK[t];
     assert.ok(talk, `ひとこと: ${t}`);
-    for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k] && [...talk[k]].length >= 9, `${t} ${k} は 9字 いじょう`);
+    for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k] && [...talk[k]].length >= 9, `${t} ${k} は 9字 以上`);
   }
   // 第2幕の さいごの 場面は act2ClearObjective（前の 幕の テストが まぜなおしても 同じ 文）
   const ob = JSON.stringify(SCRIPTS.c11b_oboro_event(ctx(flagsOf(...UPTO('c11b_lamp')))));
@@ -507,7 +507,7 @@ test('助け（3人組の 声）: 同じ 階で アルゴルの 台が かわら
   assert.ok(!lastSnap(bot)?.h);
 });
 
-test('家族 2人: もう 1人が 黄の 台に 立つと 黄の さくを おさえる（近道）・おりると さくが もどって よける・ひとりでは アルゴルで 橋が 消える', async () => {
+test('家族 2人: もう 1人が 黄の 台に 立つと 黄の さくを おさえる（近道）・おりると さくが もどって よける・一人では アルゴルで 橋が 消える', async () => {
   const world = fixedWorld(11303);
   const { A, B, oA, oB } = await party2(world, C11C.rest);
   const m3 = H(3), C3 = m3.c11c;
@@ -536,7 +536,7 @@ test('家族 2人: もう 1人が 黄の 台に 立つと 黄の さくを お�
   await stepOn(B.bot, cell.x, 5, oB);
   assert.deepEqual(tile(B.bot.s), [cell.x, 5], 'B は 北の 広間へ');
   const one = solve11c(m3, C3.arrive, -1).length;
-  assert.ok(one > path.length + 20, `ひとりの とき方（${one}歩）より ずっと 短い`);
+  assert.ok(one > path.length + 20, `一人の とき方（${one}歩）より ずっと 短い`);
   // さくの 上に いる 時に A が おりると、さくが もどって B は よける
   await place(B.bot, C11C_MAP.hall3, cell.x, cell.y + 1, 'up', oB);
   await stepOn(B.bot, cell.x, cell.y, oB);
@@ -544,7 +544,7 @@ test('家族 2人: もう 1人が 黄の 台に 立つと 黄の さくを お�
   await stepOn(A.bot, C3.peds[D].x - 1, C3.peds[D].y, oA);
   await tickN(world, 2);
   assert.ok(!isBlocked(m3, ...tile(B.bot.s), hasB()), 'B は 立てる マスへ');
-  assert.deepEqual(tile(B.bot.s), [cell.x, cell.y + 1], 'さいごに 立てた マス');
+  assert.deepEqual(tile(B.bot.s), [cell.x, cell.y + 1], '最後に 立てた マス');
   assert.ok(toasts(B.bot).some((t) => t.includes('光のさくが、もどって来た')));
   // アルゴルは パーティーで 1つ（B が よぶと A の 階でも 同じ）
   await place(B.bot, C11C_MAP.hall3, C3.peds[D].x, C3.peds[D].y, 'up', oB);
@@ -553,7 +553,7 @@ test('家族 2人: もう 1人が 黄の 台に 立つと 黄の さくを お�
   assert.ok(toasts(A.bot).some((t) => t.includes('アルゴルを、黄の台に、よんだ')));
 });
 
-test('サーバー: 回線が 切れて すぐ もどる（同じ セッションを ひきつぐ）→ 階の 入口・ひとりなら アルゴルは はじめの 所・セーブに アルゴルは 入らない', async () => {
+test('サーバー: 回線が 切れて すぐ もどる（同じ セッションを ひきつぐ）→ 階の 入口・一人なら アルゴルは はじめの 所・セーブに アルゴルは 入らない', async () => {
   const world = fixedWorld(11304, { offline: false, checkPassword: () => true });
   const A = await act0Player(world, 'ソラ', C11C.join);
   const m1 = H(1), C = m1.c11c;
@@ -586,7 +586,7 @@ test('サーバー: 回線が 切れて すぐ もどる（同じ セッショ�
   assert.equal(algolPed11c(world, A2.s), -1);
 });
 
-test('通し（ひとり）: 名前の 塔の 前 → メカ 3号 → アルゴルが いっしょに → うらの 町の 古い 戸 → 回廊 1〜3階（一休み）→ 大とびら → 隊長 → c11_act3', async () => {
+test('通し（一人）: 名前の 塔の 前 → メカ 3号 → アルゴルが いっしょに → うらの 町の 古い 戸 → 回廊 1〜3階（一休み）→ 大とびら → 隊長 → c11_act3', async () => {
   const world = fixedWorld(11305);
   const { bot, c } = await act0Player(world, 'ソラ', C11C_ACT0);
   const fought = [];

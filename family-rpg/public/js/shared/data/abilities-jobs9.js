@@ -57,7 +57,7 @@ export const JOB9_ABILITIES = {
   kt_card: {
     name: 'トランプじゅう', kana: 'とらんぷじゅう', kind: 'skill', job: 'kaito', mp: 4, target: 'enemy',
     effect: { type: 'phys', mult: 0.8, hits: 3 },
-    desc: 'トランプをうち出す、ふしぎなピストル。敵1体に3回当たる。', cast: '{a}は、トランプじゅうをかまえた！', anim: 'r33_card_throw',
+    desc: 'トランプをうち出す、不思議なピストル。敵1体に3回当たる。', cast: '{a}は、トランプじゅうをかまえた！', anim: 'r33_card_throw',
   },
   kt_yokoku: {
     name: '予告状', kana: 'よこくじょう', kind: 'skill', job: 'kaito', mp: 4, target: 'enemies', role: 'sup',
@@ -147,7 +147,7 @@ export const JOB9_ABILITIES = {
   ws_honoo: {
     name: 'インセンディオ', kana: 'いんせんでぃお', kind: 'spell', job: 'wizard_student', mp: 9, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [36, 46], thr: 45 },
-    desc: 'つえの先から、ほのおを吹き出す呪文。敵全体に炎のダメージ。', cast: '{a}「インセンディオ！」', anim: 'fire_wave',
+    desc: 'つえの先から、炎を吹き出す呪文。敵全体に炎のダメージ。', cast: '{a}「インセンディオ！」', anim: 'fire_wave',
   },
   wizard_student_sig: {
     name: 'ステューピファイ', kana: 'すてゅーぴふぁい', kind: 'spell', job: 'wizard_student', mp: 14, target: 'enemy',
@@ -186,12 +186,12 @@ export const JOB9_ABILITIES = {
   hy_kizu: {
     name: 'いなずまのきず', kana: 'いなずまのきず', kind: 'spell', job: 'harry', mp: 16, target: 'enemies',
     effect: { type: 'magic', element: 'bolt', base: [80, 98], thr: 65 },
-    desc: 'おでこのいなずまの形のきずが、光ってうずく。敵全体に雷のダメージ。', cast: '{a}のおでこのきずが、まぶしく光った！', anim: 'r33_lightning',
+    desc: 'おでこの稲妻の形のきずが、光ってうずく。敵全体に雷のダメージ。', cast: '{a}のおでこのきずが、まぶしく光った！', anim: 'r33_lightning',
   },
   hy_dumbledore: {
     name: 'ダンブルドア軍団', kana: 'だんぶるどあぐんだん', kind: 'skill', job: 'harry', mp: 16, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def'], mult: 1.25, dur: 40 }, { type: 'mpHeal', base: [3, 5] }] },
-    desc: 'ひみつの部屋で、みんなで呪文の練習。仲間全員の攻撃力と守備力が上がり、MPも少し回復する。', cast: '{a}「さあ、みんなで練習だ！」', anim: 'warcry',
+    desc: '秘密の部屋で、みんなで呪文の練習。仲間全員の攻撃力と守備力が上がり、MPも少し回復する。', cast: '{a}「さあ、みんなで練習だ！」', anim: 'warcry',
   },
   harry_sig: {
     name: '守護の呪文', kana: 'しゅごのじゅもん', kind: 'spell', job: 'harry', mp: 28, target: 'enemies',
@@ -214,7 +214,7 @@ export const JOB9_ABILITIES = {
   h3_shusseki: {
     name: '出席をとる', kana: 'しゅっせきをとる', kind: 'skill', job: 'homeroom_3b', mp: 12, target: 'enemies', role: 'sup',
     effect: { type: 'atbSet', sub: 40, chance: 0.6, msg: '{t}は、名前をよばれて「はい！」と立ち上がった！', failMsg: '{t}は、返事をしなかった…' },
-    desc: '出席ぼを開いて、ひとりずつ名前をよぶ。敵全体が思わず返事をして、動きが止まることがある。', cast: '{a}「では、出席をとります」', anim: 'warcry',
+    desc: '出席ぼを開いて、一人ずつ名前をよぶ。敵全体が思わず返事をして、動きが止まることがある。', cast: '{a}「では、出席をとります」', anim: 'warcry',
   },
   h3_chalk: {
     name: 'チョーク投げ', kana: 'ちょーくなげ', kind: 'skill', job: 'homeroom_3b', mp: 12, target: 'enemy',
@@ -224,7 +224,7 @@ export const JOB9_ABILITIES = {
   h3_katei: {
     name: '家庭訪問', kana: 'かていほうもん', kind: 'skill', job: 'homeroom_3b', mp: 20, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [115, 140], thr: 60 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'ひとりひとりの家をたずねて、なやみを聞く。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}「先生は、いつでも君たちの味方です」', anim: 'heal2',
+    desc: '一人一人の家をたずねて、なやみを聞く。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}「先生は、いつでも君たちの味方です」', anim: 'heal2',
   },
   h3_taiiku: {
     name: '体育の授業', kana: 'たいいくのじゅぎょう', kind: 'skill', job: 'homeroom_3b', mp: 18, target: 'enemies',
@@ -289,7 +289,7 @@ export const JOB9_ABILITIES = {
   sl_yubi: {
     name: '指ぱっちん', kana: 'ゆびぱっちん', kind: 'skill', job: 'state_alchemist', mp: 6, target: 'enemy',
     effect: { type: 'magic', element: 'fire', base: [58, 72], thr: 40 },
-    desc: '手袋の指を、パチンと鳴らす。火花がほのおになって、敵1体に炎のダメージ。', cast: '{a}が指を鳴らした。パチン！', anim: 'fire2',
+    desc: '手袋の指を、パチンと鳴らす。火花が炎になって、敵1体に炎のダメージ。', cast: '{a}が指を鳴らした。パチン！', anim: 'fire2',
   },
   sl_toride: {
     name: '石のとりで', kana: 'いしのとりで', kind: 'skill', job: 'state_alchemist', mp: 8, target: 'allies', role: 'sup',
@@ -311,7 +311,7 @@ export const JOB9_ABILITIES = {
   fm_ude: {
     name: '機械のうで', kana: 'きかいのうで', kind: 'skill', job: 'fullmetal', mp: 7, target: 'enemy',
     effect: { type: 'phys', mult: 2.3, ignoreDef: 0.25 },
-    desc: 'はがねの機械のうでで、思い切りなぐる。敵1体に大きなダメージ。守りの固い敵にも効く。', cast: '{a}の、はがねのうでがうなる！', anim: 'r33_mech_arm',
+    desc: '鋼の機械のうでで、思い切りなぐる。敵1体に大きなダメージ。守りの固い敵にも効く。', cast: '{a}の、はがねのうでがうなる！', anim: 'r33_mech_arm',
   },
   fm_yaiba: {
     name: 'うでのやいば', kana: 'うでのやいば', kind: 'skill', job: 'fullmetal', mp: 6, target: 'self', role: 'sup',
@@ -321,7 +321,7 @@ export const JOB9_ABILITIES = {
   fm_kabe: {
     name: 'はがねのかべ', kana: 'はがねのかべ', kind: 'skill', job: 'fullmetal', mp: 10, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['def', 'breath'], mult: 1.3, dur: 40 },
-    desc: '地面から、はがねのかべをぐるりと錬成する。仲間全員の守備力が上がり、炎やふぶきの息のダメージが半分になる。', cast: '{a}「みんな、かべのうしろへ！」', anim: 'r33_alchemy_wall',
+    desc: '地面から、鋼のかべをぐるりと錬成する。仲間全員の守備力が上がり、炎や吹雪の息のダメージが半分になる。', cast: '{a}「みんな、かべのうしろへ！」', anim: 'r33_alchemy_wall',
   },
   fm_koukan: {
     name: '等価こうかん', kana: 'とうかこうかん', kind: 'skill', job: 'fullmetal', mp: 4, target: 'allies', role: 'sup',

@@ -14,7 +14,7 @@ const K = { work: 'ranma', set: 'shisui_kaisui' };
 const GEAR = {
   // ───── 乱馬と 天道家・早おとめ家の 品 ─────
   r88_rm_china: { ...armor('gi', 'mei'), ...R, name: '赤い中国服', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 8 }, desc: 'おさげの格闘家がいつも着ている、赤い中国服。動きやすく、敵の攻撃をかわしやすくなる。' },
-  r88_rm_hige: { ...acc('fu3'), ...R, name: '竜のひげ', bonus: { str: 12, hp: 10 }, desc: 'おさげをむすぶ、ふしぎなひも。とても強い毛はえ薬だという。力が上がる。' },
+  r88_rm_hige: { ...acc('fu3'), ...R, name: '竜のひげ', bonus: { str: 12, hp: 10 }, desc: 'おさげをむすぶ、不思議なひも。とても強い毛はえ薬だという。力が上がる。' },
   r88_rm_yakan: { ...acc('fu3'), ...J, name: 'お湯のやかん', fx: [{ k: 'res_ice', v: 4 }], bonus: { hp: 20 }, desc: 'いつでもお湯をわかせる、小さなやかん。お湯をかぶると、水のすがたが元にもどる。氷に強い。持っていると、呪泉郷の水の下がる所が消える。' },
   r88_rm_akane_gi: { ...armor('gi', 'fu3'), ...R, name: 'あかねの道着', bonus: { str: 8 }, desc: '天道道場のむすめが、けいこで着る道着。力が上がる。' },
   r88_rm_placard: { ...shield('fu3'), ...R, name: 'プラカード', fx: [{ k: 'guard_confuse', v: 4 }], look: 'tower', desc: 'パンダのすがたの時は話せないので、字を書いて見せる板。「落ちつけ」と書いてある。混乱にかかりにくい。' },
@@ -38,8 +38,8 @@ const GEAR = {
   r88_rm_club: { ...weapon('bat', 'fu3'), ...R, name: '新体操のこん棒', fx: [{ k: 'crit', v: 4 }], look: 'bat', desc: '新体操のこん棒。中にしかけがある。会心の一撃が出やすい。' },
   r88_rm_ball: { ...weapon('boomerang', 'fu3'), ...R, name: '新体操のボール', fx: [{ k: 'chase', v: 4 }], look: 'star', desc: '新体操のボール。しかけで、はねかえってまたとんでくる。ときどきもう1回攻撃する。' },
   r88_rm_shibire: { ...acc('fu3'), ...R, name: '小太刀のしびれ薬', bonus: { agi: 6 }, use: { ability: 'r88u_shibire' }, desc: '新体操部のエースが、道具にしこむしびれ薬。使うと、敵1体をマヒさせる。' },
-  r88_rm_hera_big: { ...weapon('axe', 'mei'), ...R, name: '大きなヘラ', fx: [{ k: 'crit', v: 6 }], look: 'battle', desc: 'お好み焼き屋の少女が、せなかにかつぐ大きなヘラ。会心の一撃が出やすい。' },
-  r88_rm_hera_small: { ...weapon('boomerang', 'fu3'), ...R, name: '小さなヘラ', fx: [{ k: 'chase', v: 4 }], look: 'boomer', desc: '1本から3本、つぎつぎに投げる小さなヘラ。ときどきもう1回攻撃する。' },
+  r88_rm_hera_big: { ...weapon('axe', 'mei'), ...R, name: '大きなヘラ', fx: [{ k: 'crit', v: 6 }], look: 'battle', desc: 'お好み焼き屋の少女が、背中にかつぐ大きなヘラ。会心の一撃が出やすい。' },
+  r88_rm_hera_small: { ...weapon('boomerang', 'fu3'), ...R, name: '小さなヘラ', fx: [{ k: 'chase', v: 4 }], look: 'boomer', desc: '1本から3本、次々に投げる小さなヘラ。ときどきもう1回攻撃する。' },
   // ───── 女けつ族の 秘宝と 八宝さいの 品 ─────
   r88_rm_cologne: { ...weapon('staff', 'mei'), ...R, name: 'コロンのつえ', bonus: { agi: 12, mag: 8 }, look: 'cane', desc: '女傑族の長のおばあさんが、身がるにとびのる長いつえ。素早さが上がる。' },
   r88_rm_fujinsen: { ...weapon('fan', 'mei'), ...R, name: '風神せん', fx: [{ k: 'el_wind', v: 5 }, { k: 'guard_poison', v: 4 }], look: 'tessen', desc: '女傑族の秘宝のおうぎ。あおぐと、毒もふきとばす大風が起きる。ふつうの攻撃が風になる。毒にかかりにくい。' },

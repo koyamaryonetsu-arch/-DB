@@ -59,7 +59,7 @@ export const R84A_ABILITIES = {
   rt_dougu: {
     name: '霊界の道具', kana: 'れいかいのどうぐ', kind: 'skill', job: 'reikai_tantei', mp: 3, target: 'enemies', role: 'sup',
     effect: { type: 'scan' },
-    desc: '霊界からあずかった、ふしぎな道具で、敵を調べる。敵全体の弱点がわかる。', cast: '{a}は、霊界の道具で敵を調べた！', anim: 'r84a_scan',
+    desc: '霊界からあずかった、不思議な道具で、敵を調べる。敵全体の弱点がわかる。', cast: '{a}は、霊界の道具で敵を調べた！', anim: 'r84a_scan',
   },
   rt_shotgun: {
     name: 'ショットガン', kana: 'しょっとがん', kind: 'skill', job: 'reikai_tantei', mp: 8, target: 'enemies', role: 'dmg',
@@ -84,7 +84,7 @@ export const R84A_ABILITIES = {
     desc: '霊力をこめたこぶしで、敵1体をなぐる。霊丸は使わない。', cast: '{a}のれい光だん！', anim: 'r84a_punch',
   },
   yu_shugyou: {
-    name: 'れい光はどうけんの修行', kana: 'れいこうはどうけんのしゅぎょう', kind: 'skill', job: 'yusuke', mp: 8, target: 'self', role: 'sup',
+    name: 'れい光波動けんの修行', kana: 'れいこうはどうけんのしゅぎょう', kind: 'skill', job: 'yusuke', mp: 8, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'agi'], mult: 1.3, dur: 40 },
     desc: 'きびしい修行を思い出して、力をみなぎらせる。自分の攻撃力と素早さが上がる。', cast: '{a}「あの修行に、くらべりゃあ！」', anim: 'r84a_aura',
   },
@@ -118,7 +118,7 @@ export const R84A_ABILITIES = {
   mk_mazoku: {
     name: '魔族の血', kana: 'まぞくのち', kind: 'skill', job: 'makai_prince', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.3, dur: 45 },
-    desc: '体の中の魔族の血が、目をさます。自分の攻撃力・守備力・素早さが大きく上がる。', cast: '{a}の体に、ふしぎなもようが浮かび上がった！', anim: 'r84a_aura',
+    desc: '体の中の魔族の血が、目をさます。自分の攻撃力・守備力・素早さが大きく上がる。', cast: '{a}の体に、不思議なもようが浮かび上がった！', anim: 'r84a_aura',
   },
   mk_sandan: {
     name: '霊丸・さんだん', kana: 'れいがんさんだん', kind: 'skill', job: 'makai_prince', mp: 20, target: 'enemies', role: 'dmg',
@@ -138,6 +138,6 @@ export const R84A_ABILITIES = {
   makai_prince_sig: {
     name: '超・霊丸', kana: 'ちょうれいがん', kind: 'skill', job: 'makai_prince', mp: 30, target: 'enemy', role: 'dmg',
     effect: { type: 'phys', mult: 1.6, ignoreDef: 0.3, rei: { all: true, min: 2, hitsPer: 1 } },
-    desc: 'のこりの霊丸を、全部つづけてうつ（2発いじょういる）。うった数だけ、敵1体に大きなダメージ。守りが固い敵にも強い。', cast: '{a}「全部、持っていけ！超・霊丸！」', anim: 'makai_prince_sig',
+    desc: 'のこりの霊丸を、全部つづけてうつ（2発以上いる）。うった数だけ、敵1体に大きなダメージ。守りが固い敵にも強い。', cast: '{a}「全部、持っていけ！超・霊丸！」', anim: 'makai_prince_sig',
   },
 };

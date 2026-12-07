@@ -54,10 +54,10 @@ const WORK6_NPCS = [
   ['fq_thd_v2', '年寄りの漁師', 'fisher', 'fq_thd_v2', 'sea', 78, 55, { show: SHOWN }],
   ['fq_thd_v3', '天気見のおばあさん', 'fq_weather_granny', 'fq_thd_v3', 'sea', 83, 54, { show: SHOWN }],
   // 31. 星竜山のふもと: ちび竜（帰るまで）・竜守りの 見習い・竜守りの おばあさん・旅の かりゅうど・竜守りの 村の 子ども
-  ['fq_drg_baby', 'まいごのちび竜', 'mon:chibi_dragon', 'fq_drg_baby', 'north', BABY_SPOT.x, BABY_SPOT.y, { show: until(WQ6.drgHome), fixed: true }],
+  ['fq_drg_baby', '迷子のちび竜', 'mon:chibi_dragon', 'fq_drg_baby', 'north', BABY_SPOT.x, BABY_SPOT.y, { show: until(WQ6.drgHome), fixed: true }],
   ['fq_drg_host', '竜守りの見習いアオイ', 'fq_dragon_girl', 'fq_drg_host', 'north', 50, 35, { show: SHOWN }],
   ['fq_drg_v1', '竜守りのおばあさん', 'fq_dragon_granny', 'fq_drg_v1', 'north', 47, 35, { show: SHOWN }],
-  ['fq_drg_v2', '旅のかりゅうど', 'fq_hunter', 'fq_drg_v2', 'north', 58, 33, { show: SHOWN }],
+  ['fq_drg_v2', '旅の狩人', 'fq_hunter', 'fq_drg_v2', 'north', 58, 33, { show: SHOWN }],
   ['fq_drg_v3', '竜守りの村の子どもヒナタ', 'snow_kid', 'fq_drg_v3', 'north', 52, 38, { show: SHOWN, wander: 1 }],
   // 32. 雪原の広場: ラーメンの 屋台・屋台の おやじ・むすめ・常連の 船乗り・忍者ごっこの 男の子・（すんだ あと）ならぶ お客さん
   ['fq_rmn_stall', 'ラーメンの屋台', 'mon:fq_ramen_stall', 'fq_rmn_stall', 'north', STALL_SPOT.x, STALL_SPOT.y, { show: SHOWN, fixed: true }],

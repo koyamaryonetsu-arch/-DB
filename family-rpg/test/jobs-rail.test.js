@@ -56,7 +56,7 @@ test('鉄道の 職業: 鉄道員 → 運転士（上級職） → 京急の運�
 
   const c = newCharacter({ id: 'r', name: 'テツ', job: 'railman' });
   assert.equal(jobUnlocked(c, 'train_driver'), false);
-  assert.equal(jobKnown(c, 'keikyu_driver'), false, '京急の運転士は はじめは ひみつ');
+  assert.equal(jobKnown(c, 'keikyu_driver'), false, '京急の運転士は はじめは 秘密');
   c.jobs.railman = { lv: 9, b: jobBattlesForLevel(10, 0) - 1 };
   const ups = gainJobBattles(c, 1);
   assert.ok(ups[0].unlocked.includes('train_driver'), '鉄道員を マスターすると 運転士');
@@ -78,7 +78,7 @@ test('鉄道の 職業: 技の 数・強さ・文字が ほかの 職業と そ�
     const lvs = job.learn.map(([l]) => l);
     for (const l of [1, 3, 5, 7, 10]) assert.ok(lvs.includes(l), `${j}: Lv${l} の 技`);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が いちばん 大きい`);
+    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が 一番 大きい`);
     const same = Object.keys(JOBS).filter((o) => !RAIL.includes(o) && (JOBS[o].tier || 0) === job.tier).map(sum);
     assert.ok(sum(j) >= Math.min(...same) - 1e-9 && sum(j) <= Math.max(...same) + 1e-9, `${j}: 倍率の 合計 ${sum(j).toFixed(2)}`);
     assert.ok(sum(j) > sum(job.req[0]), `${j} は もとの 職業より 強い`);

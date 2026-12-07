@@ -70,7 +70,7 @@ export const MONSTERS_C11C = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.35, ice: 1.0, wind: 1.1, bolt: 1.0, light: 0.9, dark: 0.9, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['moonherb', 10], rare: ['c7i_snow_mail', 80] },
     actions: [{ w: 3, id: 'm11c_tm_spear' }, { w: 2, id: 'm11c_tm_moon', cond: 'notRecent:m11c_tm_moon' }, { w: 1, id: 'attack' }],
-    desc: 'はかりの回廊を見回る、月のマークのトランプのへいたい。紙なので、炎がよく効く。',
+    desc: 'はかりの回廊を見回る、月のマークのトランプの兵隊。紙なので、炎がよく効く。',
   },
   // ほしのトランプへい: 星の マーク（色ちがい）
   c11c_tstar: {
@@ -78,7 +78,7 @@ export const MONSTERS_C11C = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.35, ice: 1.0, wind: 1.0, bolt: 1.1, light: 0.8, dark: 1.0, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['star_sand', 12], rare: ['c7i_snow_helm', 80] },
     actions: [{ w: 3, id: 'm11c_ts_spear' }, { w: 2, id: 'm11c_ts_star', cond: 'notRecent:m11c_ts_star' }, { w: 1, id: 'attack' }],
-    desc: '星のマークのトランプのへいたい。やりの先から、星をとばす。炎がよく効く。',
+    desc: '星のマークのトランプの兵隊。やりの先から、星をとばす。炎がよく効く。',
   },
   // てんびんどり: 光の はかりを せおった 鳥（新しい 絵）
   c11c_bird: {
@@ -86,7 +86,7 @@ export const MONSTERS_C11C = {
     race: 'beast', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { fire: 1.0, ice: 1.0, wind: 0.7, bolt: 1.35, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_staff', 80] },
     actions: [{ w: 3, id: 'm11c_bd_peck' }, { w: 2, id: 'm11c_bd_weigh', cond: 'notRecent:m11c_bd_weigh' }, { w: 1, id: 'attack' }],
-    desc: '光のはかりを、せなかにせおった鳥。重い方の人を、くちばしでつつく。雷がよく効く。',
+    desc: '光のはかりを、背中にせおった鳥。重い方の人を、くちばしでつつく。雷がよく効く。',
   },
 
   // ── はかりの 回ろう 2階（Lv122〜123）──
@@ -96,7 +96,7 @@ export const MONSTERS_C11C = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.35, ice: 0.9, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_dagger', 80] },
     actions: [{ w: 3, id: 'm11c_tc_dash' }, { w: 1, id: 'm11c_tc_tail', cond: 'notRecent:m11c_tc_tail' }, { w: 2, id: 'attack' }],
-    desc: 'ほうき星のマークのトランプのへいたい。長いしっぽを引いて、ものすごい速さでつっこんでくる。炎がよく効く。',
+    desc: 'ほうき星のマークのトランプの兵隊。長いしっぽを引いて、ものすごい速さでつっこんでくる。炎がよく効く。',
   },
   // かいろうランプ: なふだランプの 色ちがい（青白い 光）
   c11c_lamp: {
@@ -114,7 +114,7 @@ export const MONSTERS_C11C = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.1, ice: 1.3, wind: 1.0, bolt: 1.0, light: 0.6, dark: 1.1, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['silver_shard', 12], rare: ['c7i_snow_robe', 80] },
     actions: [{ w: 3, id: 'm11c_tu_spear' }, { w: 1, id: 'm11c_tu_sun', cond: 'notRecent:m11c_tu_sun' }, { w: 2, id: 'attack' }],
-    desc: '太陽のマークのトランプのへいたい。お日様の光で、仲間の傷をなおす。氷がよく効く。',
+    desc: '太陽のマークのトランプの兵隊。お日様の光で、仲間の傷をなおす。氷がよく効く。',
   },
   // さくのひかりガ: こはくガの 色ちがい（光の さくの 色）
   c11c_moth: {
@@ -193,7 +193,7 @@ export const MONSTERS_C11C = {
     resist: { ...BOSS_STATUS, fire: 1.3, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0 },
     c11c: { kind: 'guard' },
     actions: [{ w: 3, id: 'm11g_spear' }, { w: 1, id: 'm11g_salute', cond: 'notRecent:m11g_salute' }],
-    desc: '隊長のまわりをかためる、トランプのへいたい。やりで、つついてくる。',
+    desc: '隊長のまわりをかためる、トランプの兵隊。やりで、つついてくる。',
   },
 };
 

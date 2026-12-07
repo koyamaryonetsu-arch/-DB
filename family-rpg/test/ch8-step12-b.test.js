@@ -341,12 +341,12 @@ test('イアゴン: 知っている 人は 聞き耳の 間は 呪文を 当て�
   for (let i = 0; i < 40; i++) if (c8aPlan(b2, h2, decideAlly)?.type === 'defend') guards++;
   assert.ok(guards > 10 && guards < 40, `守った ${guards}/40`);
   h2.hp = h2.maxHp;
-  assert.equal(c8aPlan(b2, h2, decideAlly), null, `HPが ${AUTO_GUARD.hp} いじょうは 守らない`);
+  assert.equal(c8aPlan(b2, h2, decideAlly), null, `HPが ${AUTO_GUARD.hp} 以上は 守らない`);
   assert.equal(monsterDrops(C8_PET).filter((x) => x.kind === 'boss').length, 1);
 });
 
 // ───────────── 大臣ジャハール ─────────────
-test('ジャハール（魔術師）: every 回で さいみんじゅつ（1人 こんらん）→ へびのつえを こわすと とけて うろたえる・regrow 回で もどる', () => {
+test('ジャハール（魔術師）: every 回で さいみんじゅつ（1人 混乱）→ へびのつえを こわすと とけて うろたえる・regrow 回で もどる', () => {
   const vc = vizierConf({ species: C8_JAFAR });
   const b = bossBattle('jafar');
   const w = jafarOf(b), st = staffOf(b);
@@ -598,7 +598,7 @@ test('宝箱: 月の王宮の 地下迷宮 1〜8階に ★5の 装備 1つ（レ
   assert.ok(ITEMS.c8at_moon_staff.bonus.mag > ITEMS.c7it_north_staff.bonus.mag);
 });
 
-test('ボスの 品・時をこえる手紙の ごほうび: いちばん 強い おうぎ・つえ。名前は かぶらない', () => {
+test('ボスの 品・時をこえる手紙の ごほうび: 一番 強い おうぎ・つえ。名前は かぶらない', () => {
   for (const [boss, [acc, weapon]] of Object.entries(C8A_DROPS)) {
     const m = MONSTERS[boss];
     assert.deepEqual(m.drops.boss, [acc]);
@@ -633,7 +633,7 @@ test('技の せつめい: 1文めだけで 何を するか わかる（スマ�
   }
 });
 
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は 全部 ある・大技は がめんの 真ん中に 大きく・特別な つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set([...Object.values(C8A_ABILITIES).map((a) => a.anim), 'a8c_whiff', 'a8j_genie'].filter((a) => /^a8[npjcg]_/.test(a)))];
   assert.ok(own.length >= 36, `${own.length}`);

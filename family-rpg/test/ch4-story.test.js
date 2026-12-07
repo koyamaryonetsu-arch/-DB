@@ -230,7 +230,7 @@ test('空の旅: 風の海の 南の はし ⇄ コガネ地方の 北の はし
   assert.deepEqual(regionsFrom('overworld', has(['c3_start'])), ['sea', 'north'], '第4章の 前は 南へ 行けない');
 });
 
-test('砂漠の 夜: 夜は 月のゆうれいが うろうろ。昼は いない', { timeout: 120000 }, async () => {
+test('砂漠の 夜: 夜は 月の幽霊が うろうろ。昼は いない', { timeout: 120000 }, async () => {
   const clock = { now: at(NIGHT) };
   const world = new GameWorld({ offline: true, rng: makeRng(44), rateLimit: false, now: () => clock.now });
   const bot = new Bot(world, 'ソラ');
@@ -246,13 +246,13 @@ test('砂漠の 夜: 夜は 月のゆうれいが うろうろ。昼は いな�
   const night = [...ms.symbols.values()].filter((s) => NIGHT_ZONES[s.zone]);
   assert.ok(night.length > 10, `夜の 魔物 ${night.length}`);
   assert.ok(night.every((s) => s.tod === 'night' && s.table.endsWith('_night')), '夜の 出現表');
-  assert.ok(night.some((s) => s.group.includes('moon_ghost')), '月のゆうれいが 出る');
+  assert.ok(night.some((s) => s.group.includes('moon_ghost')), '月の幽霊が 出る');
   // 朝に なると 昼の 魔物に かわる（月のゆうれいは 出ない）
   clock.now = at(DAY);
   await tickN(world, 240, 100);
   const day = [...ms.symbols.values()].filter((s) => s.tod === 'day');
   assert.ok(day.length > 5, `昼の 魔物 ${day.length}`);
-  assert.ok(day.every((s) => !s.group.includes('moon_ghost')), '昼は 月のゆうれいが いない');
+  assert.ok(day.every((s) => !s.group.includes('moon_ghost')), '昼は 月の幽霊が いない');
   assert.ok(day.every((s) => !MONSTERS[s.sp].night));
 });
 

@@ -301,7 +301,7 @@ export function r84bDamage(b, c, t, dmg, info, ev) {
   if (isOyu(t)) d *= 1 - formPct(t) * GUARD_RATE;
   if (formPct(t) > 0 && t.alive) {
     if (info?.element === 'water') setForm(t, 'mizu', ev, `${t.name}は、水をあびて、水のすがたになった！`);
-    else if (info?.element === 'fire') setForm(t, 'oyu', ev, `${t.name}は、ほのおであたためられて、お湯のすがたになった！`);
+    else if (info?.element === 'fire') setForm(t, 'oyu', ev, `${t.name}は、炎であたためられて、お湯のすがたになった！`);
   }
   if (t.stance?.kind === 'hiryu' && t.alive) {
     ev.r84bHiryu = ev.r84bHiryu || [];

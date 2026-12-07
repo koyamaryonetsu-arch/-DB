@@ -15,7 +15,7 @@ function make(job, level, jl, extraJobs = []) {
   return computeStats(c);
 }
 
-test('職業レベル 1→10 で のびる 得意な つよさは ひかえめ（前は 4わり いじょう）', () => {
+test('職業レベル 1→10 で のびる 得意な つよさは ひかえめ（前は 4わり 以上）', () => {
   const a = make('warrior', 25, 1).str, b = make('warrior', 25, 10).str;
   assert.ok(b / a < 1.2, `戦士の 力 J1 ${a} → J10 ${b}`);
   const m1 = make('mage', 25, 1).mag, m10 = make('mage', 25, 10).mag;

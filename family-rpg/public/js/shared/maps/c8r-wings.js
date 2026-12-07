@@ -68,7 +68,7 @@ export const WING_LINKS = { moon1: MOON1_LINKS, moon2: MOON2_LINKS, last1: LAST1
 export const WING_KINDS = { iron1: IRON1_KINDS, iron2: IRON2_KINDS, last2: LAST2_KINDS };
 export const LAST_ROWS = [LAST1, LAST2, LAST3];
 export const wingName = (w, n, now) => `${WING_NAME[w]}　${n}階${now ? '（今）' : '（千年前）'}`;
-export const lastName = (n, now) => `最後のかいろう　${n}階${now ? '（今）' : '（千年前）'}`;
+export const lastName = (n, now) => `最後の回廊　${n}階${now ? '（今）' : '（千年前）'}`;
 
 // 追いかけっこ: 青い 火に 近づくと にげる（2マス いない）・つかまえられる 所では となりに 来ると つかまえる
 function chaseTriggers(m, now, P) {

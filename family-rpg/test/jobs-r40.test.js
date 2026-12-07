@@ -97,7 +97,7 @@ test('第40回の 職業: 竜魔人（竜の騎士の 上）・ネオ・クイ�
   assert.ok(services.includes('${LEGEND_ORDER.length}こ'), '神殿の 伝説の 一覧（第66回から 数で 出す。LEGEND_ORDER に 入っていれば よい）');
 });
 
-test('第40回の 職業: なれる じゅんばん（もとの 超級職を きわめると うわさ・ほかの 超級職も 1つ きわめると なれる）', () => {
+test('第40回の 職業: なれる 順番（もとの 超級職を きわめると うわさ・ほかの 超級職も 1つ きわめると なれる）', () => {
   for (const id of NEW) {
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
     const from = TREE[id][1];
@@ -129,7 +129,7 @@ test('第40回の 職業: 強さは 今の 伝説の職業の はんい（超級
 });
 
 // ───────────── 技 ─────────────
-test('第40回の 技: 6こ・Lv10 が いちばん MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
+test('第40回の 技: 6こ・Lv10 が 一番 MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -141,14 +141,14 @@ test('第40回の 技: 6こ・Lv10 が いちばん MP・看板の 技・攻撃�
     assert.equal(lvs[0], 1);
     assert.equal(lvs.at(-1), 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
     assert.ok(ABILITIES[sig].anim === sig || /^(ax|ox)_/.test(ABILITIES[sig].anim));
     assert.equal(abilityRole(ABILITIES[sig]), 'dmg');
     assert.equal(ABILITIES[sig].target, 'enemies', '看板の 技は 敵全体');
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ 以上`);
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
       mine.add(id);
@@ -175,11 +175,11 @@ test('第40回の 技: 6こ・Lv10 が いちばん MP・看板の 技・攻撃�
       seen.add(k);
     }
   }
-  assert.deepEqual([...mine].sort(), Object.keys(JOB10_ABILITIES).sort(), 'abilities-jobs10.js の 技は ぜんぶ どちらかの 職業で 覚える');
+  assert.deepEqual([...mine].sort(), Object.keys(JOB10_ABILITIES).sort(), 'abilities-jobs10.js の 技は 全部 どちらかの 職業で 覚える');
   // 職業の 味（家族の ねがい）
   const has = (j, f) => JOBS[j].learn.some(([, id]) => partsOf(ABILITIES[id].effect).some(f));
   assert.ok(has('ryumajin', (p) => (p.stats || []).includes('atk') && (p.stats || []).includes('mag')), '竜魔人: 両手の 竜の紋章（攻撃力と 魔力）');
-  assert.ok(has('ryumajin', (p) => p.type === 'phys' && p.element === 'bolt'), '竜魔人: いなずまの 魔法剣');
+  assert.ok(has('ryumajin', (p) => p.type === 'phys' && p.element === 'bolt'), '竜魔人: 稲妻の 魔法剣');
   assert.ok(has('ryumajin', (p) => p.type === 'buff' && p.stat === 'def'), '竜魔人: 竜闘気で 守る');
   assert.equal(ABILITIES.ryumajin_sig.effect.element, 'void', '竜魔の大波動は どんな 敵にも 効く');
   assert.ok(has('neo_queen', (p) => p.type === 'revive' && p.hpRatio === 1), '女王: よみがえり');
@@ -187,7 +187,7 @@ test('第40回の 技: 6こ・Lv10 が いちばん MP・看板の 技・攻撃�
   assert.ok(partsOf(ABILITIES.neo_queen_sig.effect).some((p) => p.type === 'heal' && p.target === 'allies'), '月の 王国: 仲間も 回復');
 });
 
-test('第40回の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第40回の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -270,7 +270,7 @@ test('第40回の ひらめき技: 2つの 職業に 2つずつ・データ・�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと ─────────────
-test('第40回の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（まぼろしの 倍率・師匠の ことば）・転職の ひとこと', () => {
+test('第40回の 職業: タグで 合体技に 入れる（3つ 以上）・職業の試練（まぼろしの 倍率・師匠の 言葉）・転職の 一言', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 2 && JOBS[j].tags.length <= 4, j);
     const n = Object.values(DUAL_TECHS).filter((t) => t.need.some((list) => !ANY_GROUPS.has(list) && groupJobs(list).has(j))).length;
@@ -387,7 +387,7 @@ test('第40回の 絵: 2つの 職業（男女・4方向・はみ出さない・
 });
 
 // ───────────── えんしゅつ ─────────────
-test('第40回の えんしゅつ: 看板の 技・技の えんしゅつは ぜんぶ ある・音・つなぎ・こわれない・文字', () => {
+test('第40回の えんしゅつ: 看板の 技・技の えんしゅつは 全部 ある・音・つなぎ・こわれない・文字', () => {
   // 技の データの anim（男の子の masc.anim も）は ここの えんしゅつ か 前から ある もの
   const used = new Set();
   for (const id of [...Object.keys(JOB10_ABILITIES), ...Object.keys(HIRA_R40_ABILITIES)]) {

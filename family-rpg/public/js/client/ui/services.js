@@ -261,7 +261,7 @@ function jobUI(game) {
       if (j === '__secret' && c) {
         main.innerHTML = '';
         main.append(el('h3', { text: '？？？' }), el('div', { class: 'small gold', text: TIER_NAMES.slice(2).join('・') }),
-          el('div', { class: 'detail', text: 'まだだれも知らない、ひみつの職業。\n上級職をマスターすると、その先の職業のヒントがここに出てくる。\n（幻の職業の条件は、メニューの「幻の書」でも見られる）' }));
+          el('div', { class: 'detail', text: 'まだだれも知らない、秘密の職業。\n上級職をマスターすると、その先の職業のヒントがここに出てくる。\n（幻の職業の条件は、メニューの「幻の書」でも見られる）' }));
         // うわさ: もとの 職業を はじめた ひみつの 職業だけ（名前は ださない）
         // 第51回: 幻の職業は きわめておく 職業を 1つでも はじめた とき（data/phantom.js の phantomRumors）
         const rumors = [...SUPER_ORDER, ...LEGEND_ORDER].filter((s) => jobHint(s, c) && jobBodyOk(s, c.look) && !jobKnown(c, s)
@@ -350,7 +350,7 @@ function jobUI(game) {
         bars.append(el('span', { text: n }), el('div', { class: 'b' }, el('i', { style: { width: `${Math.min(100, v / 1.5 * 100)}%` } })), el('span', { class: v > 1 ? 'up' : v < 1 ? 'down' : '', text: `${Math.round(v * 100)}%` }));
       }
       main.append(el('div', { class: 'small gold', text: '強さのかたむき' }), bars);
-      main.append(el('div', { class: 'detail', text: `職業レベルは戦いに勝つと上がる（最大${JOB_MAX_LEVEL}。超級職からは職業の試練で${JOB_TOP_LEVEL}まで）。職業ごとに別で、転職しても今の職業のレベルは残る。ただし、1回の攻撃で終わってしまう戦いでは、修行は半分しか進まない。\n基本職を2つマスターすると上級職、上級職をマスターすると超級職になれる（超級職は、上級職をマスターするとヒントが出る）。超級職をきわめた先には、伝説の職業もある（ロトの勇者・ニカ・竜魔人・総理大臣・ポケモンマスターなど、${LEGEND_ORDER.length}こ。どの超級職も、伝説か幻の職業につながっている）。\nさらにその上には、幻の職業もある（2つの職業をきわめて、やりこみの条件をみたすとなれる。メニューの「幻の書」で見られる）。\n呪文の掛け合わせは、元の職業を合わせ持つ上級職以上で使える。\n他の職業で覚えた技も使えるが、MPが増えたり威力が下がることがある（元になった職業の技はだいじょうぶ）。\n酒場の仲間もここで転職できる。\n${game.input.pad?.on ? '（右スティックの上下で、このせつめいをスクロールできる）' : '（十字キーの左右で、このせつめいをスクロールできる）'}` }));
+      main.append(el('div', { class: 'detail', text: `職業レベルは戦いに勝つと上がる（最大${JOB_MAX_LEVEL}。超級職からは職業の試練で${JOB_TOP_LEVEL}まで）。職業ごとに別で、転職しても今の職業のレベルは残る。ただし、1回の攻撃で終わってしまう戦いでは、修行は半分しか進まない。\n基本職を2つマスターすると上級職、上級職をマスターすると超級職になれる（超級職は、上級職をマスターするとヒントが出る）。超級職をきわめた先には、伝説の職業もある（ロトの勇者・ニカ・竜魔人・総理大臣・ポケモンマスターなど、${LEGEND_ORDER.length}こ。どの超級職も、伝説か幻の職業につながっている）。\nさらにその上には、幻の職業もある（2つの職業をきわめて、やりこみの条件をみたすとなれる。メニューの「幻の書」で見られる）。\n呪文の掛け合わせは、元の職業を合わせ持つ上級職以上で使える。\n他の職業で覚えた技も使えるが、MPが増えたり威力が下がることがある（元になった職業の技は大丈夫）。\n酒場の仲間もここで転職できる。\n${game.input.pad?.on ? '（右スティックの上下で、このせつめいをスクロールできる）' : '（十字キーの左右で、このせつめいをスクロールできる）'}` }));
       // 下に つづく ときの しるし
       const more = el('div', { class: 'scroll-more', text: '▼ 下に続く' });
       main.append(more);
@@ -521,7 +521,7 @@ function tavernUI(game, data) {
         rows.push(row);
       }
       // 4体配合・素材配合が できる 相手は 上に（第43回 A: ランク配合は やめた）
-      if (can.length) out.push({ header: true, label: '★ とくべつな配合ができる！' }, ...can, { header: true, label: 'そのほかの相手' });
+      if (can.length) out.push({ header: true, label: '★ 特別な配合ができる！' }, ...can, { header: true, label: 'そのほかの相手' });
       out.push(...rows);
       // ならびは いちばん 下（カーソルは さいしょの 魔物から）
       out.push(...sortRow(all.length));
@@ -633,7 +633,7 @@ function tavernUI(game, data) {
       '・生まれる子が何種類かある時は、自分で選べる。どちらを1ぴきめにしても同じ',
       `・${MIX_RUMOR}`,
       '・色の石を持っていると、色違いの子が生まれることがある',
-      '・親の2ひきは旅立っていく（装備はふくろにもどる）',
+      '・親の2ひきは旅立っていく（装備は袋にもどる）',
     ].join('\n') });
     // 配合の 画面の 右（スマホの たてでは 下）: 1ぴきめ・2ひきめ と 生まれる 子の みほん
     const showBreed = (key) => {
@@ -697,7 +697,7 @@ function tavernUI(game, data) {
           KIND_TEXT[k.kind] ? el('div', { class: 'small good', text: `${KIND_TEXT[k.kind]}${k.item ? `（${ITEMS[k.item]?.name || ''}を使う）` : ''}` }) : null));
         main.append(...[top,
           el('div', { class: 'small', text: `${k.count}組の組み合わせで生まれる` }),
-          el('div', { class: `small ${TREND_CLS[k.best.trend]}`, text: `いちばんよい組：＋${k.best.plus} ${TREND_MARK[k.best.trend]}` }),
+          el('div', { class: `small ${TREND_CLS[k.best.trend]}`, text: `一番よい組：＋${k.best.plus} ${TREND_MARK[k.best.trend]}` }),
           k.lowOnly ? el('div', { class: 'small warn', text: 'どの組でもランクが下がる' }) : k.lowCount && !findLow ? el('div', { class: 'small muted', text: `ランクが下がる組は${k.lowCount}組（かくしている）` }) : null,
           el('div', { class: 'small muted', text: '選ぶと、親の組み合わせが出る' })].filter(Boolean));
         return;
@@ -738,7 +738,7 @@ function tavernUI(game, data) {
           'パーティーと馬車にいるみんなを、1番目から順番に選びなおす。',
           '・1〜4番目が戦う仲間（自分はかならずここに入る）',
           '・5〜8番目は馬車で待つ仲間（戦わなくても経験値をもらえる。洞窟や塔の中では半分）',
-          '・酒場で待っている仲間とは、ひとりずつ入れ替えよう',
+          '・酒場で待っている仲間とは、一人ずつ入れ替えよう',
         ].join('\n') }));
         return;
       }
@@ -749,8 +749,8 @@ function tavernUI(game, data) {
       const e = entries.get(key);
       if (!e) {
         main.append(el('div', { class: 'detail', text: view === 'monster'
-          ? `モンスターの仲間も、連れていくといっしょに戦ってくれる。\n待っている間の装備はふくろにもどる。${info.wagon ? `\n馬車には${info.wagon.max}人（ひき）まで乗れる。` : ''}`
-          : `仲間を連れていくといっしょに戦ってくれる。\n連れていけるのは3人まで。待っている仲間とはいつでも入れ替えられる（待っている間の装備はふくろにもどる）。\n別れた人間の仲間は、あとでまたさそえる（レベル1から）。${info.wagon ? `\n馬車には${info.wagon.max}人まで乗れる（装備はそのまま。戦わなくても経験値をもらえる。洞窟や塔の中では半分）。家族のキャラも乗れる。\nパーティーがいっぱいの時は、連れていく仲間は馬車に乗る。` : ''}` }));
+          ? `モンスターの仲間も、連れていくといっしょに戦ってくれる。\n待っている間の装備は袋にもどる。${info.wagon ? `\n馬車には${info.wagon.max}人（ひき）まで乗れる。` : ''}`
+          : `仲間を連れていくといっしょに戦ってくれる。\n連れていけるのは3人まで。待っている仲間とはいつでも入れ替えられる（待っている間の装備は袋にもどる）。\n別れた人間の仲間は、あとでまたさそえる（レベル1から）。${info.wagon ? `\n馬車には${info.wagon.max}人まで乗れる（装備はそのまま。戦わなくても経験値をもらえる。洞窟や塔の中では半分）。家族のキャラも乗れる。\nパーティーがいっぱいの時は、連れていく仲間は馬車に乗る。` : ''}` }));
         return;
       }
       const pv = e.species ? followerSprite({ mon: colorMon(e.species, e.color) }, 'down', 0) : playerSprite(e.look, e.job, 'down', 0, shownEquip(e));
@@ -915,8 +915,8 @@ function tavernUI(game, data) {
     };
     // 別れる 前の たしかめ（人間の 仲間は あとで 酒場で また さそえる。レベル1から）
     const byeText = (x) => (x.species
-      ? `本当に${x.name}と別れますか？\n（もう会えなくなるよ。装備はふくろにもどる）`
-      : `本当に${x.name}と別れますか？\n（あとで酒場でまたさそえる。レベル1から。装備はふくろにもどる）`);
+      ? `本当に${x.name}と別れますか？\n（もう会えなくなるよ。装備は袋にもどる）`
+      : `本当に${x.name}と別れますか？\n（あとで酒場でまたさそえる。レベル1から。装備は袋にもどる）`);
     // 仲間が いっぱいの とき: だれと さよならするか（酒場で 待っている 仲間が 先・レベルの 低い じゅん。world/farewell.js と 同じ）
     const pickFarewell = async (name) => {
       const busy = (x) => (x.inParty || x.inWagon ? 1 : 0);
@@ -1103,7 +1103,7 @@ function tavernUI(game, data) {
       // まだ 見たことがない 子は 名前も ひみつ
       const label = childLabel(pv);
       const A = entries.get(a), B = entries.get(b);
-      const ok = await confirmBox(game.input, `${A.name}と${B.name}を配合しますか？\n→ ${color && !pv.unseen ? color.name : label}（ランク${pv.rank} ＋${pv.plus}）が生まれる\n※ ${A.name}と${B.name}は旅立っていく（装備はふくろにもどる）${pv.itemName ? `\n※ ${pv.itemName}を使う（なくなる）` : ''}${color ? '\n※ 色の石を使う（なくなる）' : ''}`, '配合する', 'やめる', sfx);
+      const ok = await confirmBox(game.input, `${A.name}と${B.name}を配合しますか？\n→ ${color && !pv.unseen ? color.name : label}（ランク${pv.rank} ＋${pv.plus}）が生まれる\n※ ${A.name}と${B.name}は旅立っていく（装備は袋にもどる）${pv.itemName ? `\n※ ${pv.itemName}を使う（なくなる）` : ''}${color ? '\n※ 色の石を使う（なくなる）' : ''}`, '配合する', 'やめる', sfx);
       if (!ok) return null;
       // 第63回: 名前は 生まれて 姿を 見てから（さいしょは 種族の 名前。サーバーの world/breed.js）
       const res = await request(game, { kind: 'tavern', action: 'breed', a, b, child: pv.child, inherit, name: '', color: color?.kind || null });

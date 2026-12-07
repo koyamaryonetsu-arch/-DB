@@ -52,7 +52,7 @@ export const HOSHIYOMI_ABILITIES = {
   m_ghost_tear: {
     name: 'なみだのしずく', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'magic', element: 'ice', base: [100, 118], thr: 99 }, cast: '{a}の目から、つめたいなみだがこぼれおちた…', anim: 'ghost_tear',
-    desc: 'こおりのようにつめたいなみだで、1人にダメージ。',
+    desc: '氷のようにつめたいなみだで、1人にダメージ。',
   },
   m_ghost_cling: {
     name: 'ひとりにしないで', kind: 'monster', mp: 3, target: 'enemy',
@@ -94,13 +94,13 @@ export const HOSHIYOMI_ABILITIES = {
   // たましいすい
   m_soul_kiss: {
     name: 'たましいのくちづけ', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'drainHp', mult: 1.3 }, cast: '{a}が、{t}に顔をよせてきた…！\nたましいがすいとられる…！', anim: 'soul_kiss',
+    effect: { type: 'drainHp', mult: 1.3 }, cast: '{a}が、{t}に顔をよせてきた…！\n魂がすいとられる…！', anim: 'soul_kiss',
     desc: '顔をよせて、HPをすいとる。',
   },
   m_soul_chill: {
     name: 'こおりつくさむけ', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [48, 58], thr: 99, debuff: { stat: 'agi', mult: 0.8, dur: 20, chance: 0.5 } }, cast: '{a}が近づくと、あたりがこおりつくように、さむくなった…', anim: 'soul_chill',
-    desc: 'こおりつくさむけで、敵みんなにダメージ。素早さが下がることがある。',
+    effect: { type: 'magic', element: 'ice', base: [48, 58], thr: 99, debuff: { stat: 'agi', mult: 0.8, dur: 20, chance: 0.5 } }, cast: '{a}が近づくと、あたりが凍りつくように、さむくなった…', anim: 'soul_chill',
+    desc: '凍りつくさむけで、敵みんなにダメージ。素早さが下がることがある。',
   },
   m_soul_joy: {
     name: 'しあわせをすう', kind: 'monster', mp: 6, target: 'enemies',
@@ -115,7 +115,7 @@ export const HOSHIYOMI_ABILITIES = {
   },
   m_homun_blades: {
     name: '影のやいば', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}の足元から、影のやいばが、いっせいにのびてきた！', anim: 'homun_blades',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}の足元から、影のやいばが、一斉にのびてきた！', anim: 'homun_blades',
     desc: '足元からのびる影のやいばで、敵みんなを攻撃する。',
   },
   m_homun_stone: {
@@ -145,11 +145,11 @@ export const HOSHIYOMI_ABILITIES = {
   m_ns_bond_watch: {
     name: 'きずなくだきの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ns_bond_break', windup: -30 }, cast: '{a}は、みんなのきずなを、じっとにらんでいる…！', anim: 'ns_bond_watch',
-    desc: '次の番に「きずなくだき」。合体技の仲間のだれかが身を守れば、よやくは守れる。',
+    desc: '次の番に「きずなくだき」。合体技の仲間のだれかが身を守れば、予約は守れる。',
   },
   m_ns_bond_break: {
     name: 'きずなくだき', kind: 'monster', target: 'enemies',
     effect: { type: 'nsBondBreak' }, cast: '{a}の、きずなくだき！\nつながろうとする手を、闇がふりはらう！', anim: 'ns_bond_break',
-    desc: '敵みんなに大きなダメージ。合体技のよやくをこわす。身を守ると半分になり、よやくも守れる。',
+    desc: '敵みんなに大きなダメージ。合体技の予約をこわす。身を守ると半分になり、予約も守れる。',
   },
 };

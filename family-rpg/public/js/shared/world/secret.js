@@ -35,7 +35,7 @@ import {
   SD_KOTATSU_LINE, sdDirText,
 } from '../data/secret-themes.js';
 
-const GUIDE = 'ひみつのダンジョンの案内人';
+const GUIDE = '秘密のダンジョンの案内人';
 const FAIRY = '休み所のようせい';
 // その 階の 宿屋・お店（maps/secret-dungeon.js の sd.kind）
 const floorKind = (mapId) => MAPS[mapId]?.sd?.kind || null;
@@ -192,11 +192,11 @@ function arriveFloor(world, people, f, seed = 0) {
   const kind = floorKind(sdFloorId(f, seed));
   // 第79回: テーマの 階は その 名前（「スケート場の階」など）
   const th = SD_THEME[MAPS[sdFloorId(f, seed)]?.sd?.theme];
-  const here = kind === 'inn' ? '\nふしぎな宿屋がある！' : kind === 'shop' ? '\nふしぎな店がある！' : th ? `\n（${th.label}）` : '';
+  const here = kind === 'inn' ? '\n不思議な宿屋がある！' : kind === 'shop' ? '\n不思議な店がある！' : th ? `\n（${th.label}）` : '';
   for (const m of people) {
     const mid = runOf(m.char)?.mid;
     const isNew = news.includes(m);
-    world.send(m, { t: 'toast', text: `${SD_NAME}　地下${f}階${isNew ? '\n★新記録！' : mid ? '\n（とちゅうから来たので、今回は記録にならない）' : ''}${here}` });
+    world.send(m, { t: 'toast', text: `${SD_NAME}　地下${f}階${isNew ? '\n★新記録！' : mid ? '\n（途中から来たので、今回は記録にならない）' : ''}${here}` });
     world.sendSelf(m);
   }
   return news;
@@ -225,15 +225,15 @@ async function guideTalk(run) {
     '10階ごとの休み所では、強い番人が下り階段を守っておる。\nたおせば、HPとMPがすっかり回復するぞ。',
     '回復の泉はない。運がよければ、宿屋やお店だけの階に出会えるぞ。',
     'リレミトかみちびきの糸を使えば、この入口へもどってこられるぞ。\n帰り道の羽とルーラは使えん。',
-    '全滅しても、この入口にもどされる。でも、お金はへらんから安心せい。\nいちばん深く行けた階の記録も、ちゃんとのこるぞ。',
+    '全滅しても、この入口にもどされる。でも、お金はへらんから安心せい。\n一番深く行けた階の記録も、ちゃんとのこるぞ。',
     '階には、今までのダンジョンをまねたものがある。\n行ったことのあるダンジョンだけじゃがな。',
     'それから…ここの魔物は、なぜか仲間にならんのじゃ。',
-    'とちゅうの階から始めても、いちばん深く行けた階が、となりの「家族の記録の板」にのこるぞ。',
+    '途中の階から始めても、一番深く行けた階が、となりの「家族の記録の板」にのこるぞ。',
     'パーティーを組んで入れば、いっしょにいた家族みんなの記録になる。\n何階から始めるかはリーダーが決める。選べるのは、みんなが記録した階までじゃ。',
   );
   await run.runSteps([
     ...say(r.best > 0 ? `おお、${c.name}か。\n${c.name}の最高は、地下${r.best}階じゃったな。${r.save ? `\n地下${r.save}階まで記録してあるぞ。` : ''}` : `ようこそ、${SD_NAME}へ。\nわしは、このダンジョンの案内人じゃ。`),
-    ['choice', '何をする？', ['ちょうせんを始める', 'このダンジョンのこと', '記録の板を見る', 'またこんど'], [
+    ['choice', '何をする？', ['挑戦を始める', 'このダンジョンのこと', '記録の板を見る', 'またこんど'], [
       [['call', (x) => chooseStart(x, true)]],
       explain,
       [['call', boardOpen]],
@@ -310,7 +310,7 @@ async function startRun(run, f = 1) {
   arriveFloor(run.world, people, f, seed);
   if (f > 1) {
     const guard = isGuardFloor(f) ? `\n下り階段の前には、番人の${MONSTERS[sdGuardian(f)]?.name || '魔物'}がいる…。` : '';
-    await run.runSteps([['sfx', 'sparkle'], ['say', null, `地下${f}階の休み所から、ちょうせんを始めた！${guard}`]]);
+    await run.runSteps([['sfx', 'sparkle'], ['say', null, `地下${f}階の休み所から、挑戦を始めた！${guard}`]]);
   }
 }
 
@@ -339,7 +339,7 @@ async function downEvent(run) {
     // 番人を たおすと、いっしょに 戦った みんなの HPと MPが 全回復（第32回。5階ごとの 回復の泉の かわり）
     await run.runSteps([
       ['bgm', 'resume'], ['sfx', 'key'], ['say', null, `番人の${name}をたおした！\n下り階段への道が開いた！`],
-      ['flash'], ['heal'], ['sfx', 'heal'], ['say', null, 'ふしぎな光が、みんなをつつみこんだ…。\nHPとMPがすっかり回復した！'],
+      ['flash'], ['heal'], ['sfx', 'heal'], ['say', null, '不思議な光が、みんなをつつみこんだ…。\nHPとMPがすっかり回復した！'],
     ]);
     if (run.aborted) return;
   }
@@ -364,7 +364,7 @@ async function restTalk(run) {
     ['say', FAIRY, `ここは地下${f}階の休み所。\n魔物は来ないから、一休みしていってね。`],
     ['choice', 'どうする？', ['先へ進む', 'この階を記録して地上へもどる', 'やめる'], [
       [['call', downEvent]],
-      [['choice', `地上へもどると、今回のちょうせんはおしまい。\n地下${f}階を記録しておくと、次は入口の案内人に話して、この階から始められるよ。\nもどる？`, ['もどる', 'やめる'], [[['call', exitEvent]], []]]],
+      [['choice', `地上へもどると、今回の挑戦はおしまい。\n地下${f}階を記録しておくと、次は入口の案内人に話して、この階から始められるよ。\nもどる？`, ['もどる', 'やめる'], [[['call', exitEvent]], []]]],
       [['say', FAIRY, 'いってらっしゃい。むりはしないでね。']],
     ]],
   ]);
@@ -387,7 +387,7 @@ async function exitEvent(run) {
     const rec = sdRecordOf(m.char);
     const sv = saved.includes(m)
       ? (rec.save > f ? `地下${f}階を記録した！（記録は地下${rec.save}階まであるよ）` : `地下${f}階を記録した！`)
-      : '（とちゅうから来たので、記録できなかった）';
+      : '（途中から来たので、記録できなかった）';
     return `${m.char.name}: ${sv}\n最高は地下${rec.best}階。${sdStartText(rec.save)}`;
   });
   for (const m of people) world.sendSelf(m);
@@ -474,7 +474,7 @@ async function chestEvent(run) {
   }
   world.markDirty();
   if (!steps.length) {
-    await run.runSteps([['say', null, '宝箱はからっぽだ。\n（次のちょうせんで来ると、また何か入っているよ）']]);
+    await run.runSteps([['say', null, '宝箱はからっぽだ。\n（次の挑戦で来ると、また何か入っているよ）']]);
     return;
   }
   await run.runSteps([['sfx', 'chest'], ['say', null, 'ごほうびの宝箱を開けた！'], ...steps]);

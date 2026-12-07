@@ -48,7 +48,7 @@ test('かさねがけ: たたかいで バイキルト（攻撃力アップ）�
   const b = setup();
   const [w, p] = b.allies;
   const id = Object.keys(ABILITIES).find((k) => ABILITIES[k].effect?.type === 'buff' && ABILITIES[k].effect.stat === 'atk' && ABILITIES[k].target === 'ally');
-  assert.ok(id, 'こうげき力を 上げる 技');
+  assert.ok(id, '攻撃力を 上げる 技');
   const base = effAtk(w);
   let ev = use(b, p, id, [w]);
   assert.ok(ev.lines.some((l) => /攻撃力が上がった/.test(l)));

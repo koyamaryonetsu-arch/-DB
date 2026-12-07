@@ -332,7 +332,7 @@ test('戦いの おわりで キャラの c.feats に 足す（自分と 人の 
   assert.equal(phantomAfterBattle(world, c).length, 2, '天下無双の剣聖・天下無双の剣豪（第98回 K2班: 飛天御剣流継承者を きわめると 2つ）');
   world.boardPost = () => { throw new Error('x'); };
   c.jobs.creator = { lv: JOB_MAX_LEVEL, b: 999 };
-  assert.equal(phantomAfterBattle(world, c).length, 2, '天才しせつ管理者AI・はかいと創造の神');
+  assert.equal(phantomAfterBattle(world, c).length, 2, '天才しせつ管理者AI・破壊と創造の神');
 });
 
 test('セーブ: c.feats を ととのえる（こわれた 数・みじかい 形・知らない タグも のこす）', () => {
@@ -547,7 +547,7 @@ test('幻の書: はじめは ？？？・片方を きわめると 名前と �
   assert.deepEqual(ai.masters.map((m) => [m.id, m.done]), [['facility_genius', false], ['creator', true]]);
   assert.deepEqual(ai.conds.map((x) => [x.now, x.goal, x.done]), [[40, 1500, false], [50000, 50000, true]], 'メーターは めざす 数で 止める');
   assert.deepEqual(god.conds.map((x) => [x.now, x.goal]), [[7, 50]]);
-  assert.equal(god.masters[0].name, 'はかい神');
+  assert.equal(god.masters[0].name, '破壊神');
   assert.equal(rows.filter((r) => r.known).length, 2);
   assert.equal(rows.find((r) => r.id === 'pirate_king').name, '？？？');
   // うわさ: きわめておく 職業を はじめた ときだけ（はかい神を はじめても、もう 見えて いる 物は 出さない）

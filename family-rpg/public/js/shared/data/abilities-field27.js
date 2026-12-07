@@ -25,7 +25,7 @@ export const FIELD27_ABILITIES = {
   riremito: {
     name: 'リレミト', kana: 'りれみと', kind: 'spell', job: 'mage', mp: 4, target: 'self', field: true, fieldOnly: true, hidden: true,
     effect: { type: 'exit' },
-    desc: '洞窟や塔の中で唱えると、入り口の外まで一気にもどれる（みちびきの糸と同じ）。いっしょにいる仲間も外へ出られる。ひみつのダンジョンでは、入口へもどる。ピラミッドなどでは使えない。',
+    desc: '洞窟や塔の中で唱えると、入り口の外まで一気にもどれる（みちびきの糸と同じ）。いっしょにいる仲間も外へ出られる。秘密のダンジョンでは、入口へもどる。ピラミッドなどでは使えない。',
     cast: '{a}はリレミトを唱えた！\nしかし、戦いの中では使えない！', anim: 'none',
   },
   toheros: {

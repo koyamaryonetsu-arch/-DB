@@ -67,7 +67,7 @@ const dealt = (act) => (act.results || []).filter((r) => r.dmg > 0 && !r.id.star
 const hitsOn = (act, id) => (act.results || []).filter((r) => r.id === id && (r.dmg > 0 || r.miss)).length;
 
 // ───────────── 職業 ─────────────
-test('第51回 C1 の 幻の職業: id・名前・tier 4・req（2つとも きわめる）・文字・タグ・試練の ことば・ひとこと・乗り物', () => {
+test('第51回 C1 の 幻の職業: id・名前・tier 4・req（2つとも きわめる）・文字・タグ・試練の 言葉・一言・乗り物', () => {
   assert.deepEqual(Object.keys(PHANTOM_JOBS_A), NEW);
   for (const id of NEW) {
     const j = JOBS[id];
@@ -94,7 +94,7 @@ test('第51回 C1 の 幻の職業: id・名前・tier 4・req（2つとも き�
   assert.equal(JOBS.creator.name, 'クリエイター');
 });
 
-test('第51回 C1 の 幻の職業: 強さは もとの 伝説の 職業より 上（どの 強さも 下まわらない・合計は 1わり いじょう 上）', () => {
+test('第51回 C1 の 幻の職業: 強さは もとの 伝説の 職業より 上（どの 強さも 下まわらない・合計は 1わり 以上 上）', () => {
   for (const id of NEW) {
     const j = JOBS[id];
     const legends = j.req.filter((r) => JOBS[r].tier === 3);
@@ -114,7 +114,7 @@ test('第51回 C1 の 幻の職業: 強さは もとの 伝説の 職業より �
 });
 
 // ───────────── 技 ─────────────
-test('第51回 C1 の 技: 1つの 職業に 8つ（Lv1〜10・看板は Lv10 で いちばん MP）・job・文字・覚えられる・攻撃技 2つ いじょう・補助の 上限', () => {
+test('第51回 C1 の 技: 1つの 職業に 8つ（Lv1〜10・看板は Lv10 で 一番 MP）・job・文字・覚えられる・攻撃技 2つ 以上・補助の 上限', () => {
   for (const id of NEW) {
     const j = JOBS[id];
     assert.equal(j.learn.length, 8, id);
@@ -125,7 +125,7 @@ test('第51回 C1 の 技: 1つの 職業に 8つ（Lv1〜10・看板は Lv10 �
     const [, sig] = j.learn[7];
     assert.equal(sig, `${id}_sig`);
     const mps = j.learn.map(([, s]) => ABILITIES[s].mp);
-    assert.equal(Math.max(...mps), ABILITIES[sig].mp, `${id}: 看板の 技が いちばん MPを 使う`);
+    assert.equal(Math.max(...mps), ABILITIES[sig].mp, `${id}: 看板の 技が 一番 MPを 使う`);
     for (const [, s] of j.learn) {
       const a = ABILITIES[s];
       assert.ok(a && PHANTOM_ABILITIES_A[s] === a, s);
@@ -194,7 +194,7 @@ test('第51回 C1 の ひらめき技: 1つの 職業に 1つ・その 職業の
 });
 
 // ───────────── たたかい ─────────────
-test('第51回 C1 の 技は ぜんぶ たたかいで 使えて、文字が 正しく、攻撃技は ダメージ・オートでも 技を 使う', () => {
+test('第51回 C1 の 技は 全部 たたかいで 使えて、文字が 正しく、攻撃技は ダメージ・オートでも 技を 使う', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -225,7 +225,7 @@ test('海賊王: 仲間が 多いほど 強い（crew）・自由の技で 敵�
     const A = setup('pirate_king', { seed: s, n: 4, enemies: ['rockman'], idle: true });
     for (const x of A.b.allies.slice(1)) { x.alive = false; x.hp = 0; }
     const a = use(A.b, A.me, 'pk_ichimi');
-    assert.ok(a.lines.some((l) => l.includes('ひとりでも')), a.lines.join('/'));
+    assert.ok(a.lines.some((l) => l.includes('一人でも')), a.lines.join('/'));
     one += dealt(a);
     const B = setup('pirate_king', { seed: s, n: 4, enemies: ['rockman'], idle: true });
     const b = use(B.b, B.me, 'pk_ichimi');

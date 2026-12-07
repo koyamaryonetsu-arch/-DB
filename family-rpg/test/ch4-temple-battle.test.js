@@ -68,7 +68,7 @@ const morganaBattle = (seed = 3, opts = {}) => {
 };
 
 // ───────────── データ ─────────────
-test('神殿の 魔物: Lv36〜38 の 新しい 魔物（水の魔物・砂の魔物・鏡の魔物）と 番人・うつし身・水のろう・モルガナ 2つの すがた。技も ぜんぶ ある', () => {
+test('神殿の 魔物: Lv36〜38 の 新しい 魔物（水の魔物・砂の魔物・鏡の魔物）と 番人・うつし身・水のろう・モルガナ 2つの すがた。技も 全部 ある', () => {
   assert.deepEqual(TEMPLE.sort(), ['mirror_knight', 'morgana', 'morgana_true', 'prison_guard', 'sand_crab', 'trick_mirror', 'utsushimi', 'water_dragon', 'water_prison', 'water_spirit']);
   for (const id of TEMPLE) {
     const m = MONSTERS[id];
@@ -408,7 +408,7 @@ test('水の守りの歌: 真の姿の 戦いを 始める 時、家族の だ�
   assert.equal(heardSongs([{ kind: 'player', char: { flags: { ...all, [SONG_FLAGS[2]]: false } } }]), false, '3つでは だめ');
   assert.equal(heardSongs([{ kind: 'guest', char: { flags: all } }]), false, 'ゲストは 家族では ない');
   assert.equal(heardSongs([{ kind: 'monster', char: { species: 'pururin', flags: all } }]), false);
-  assert.equal(heardSongs([{ kind: 'player', char: { flags: {} } }, { kind: 'player', char: { flags: all } }]), true, '家族の だれか ひとりで よい');
+  assert.equal(heardSongs([{ kind: 'player', char: { flags: {} } }, { kind: 'player', char: { flags: all } }]), true, '家族の だれか 一人で よい');
   const mk = (flags, enemies = ['morgana_true']) => {
     const party = PARTY();
     party[1].flags = flags;
@@ -601,7 +601,7 @@ test('鏡のうつし身: パーティーの 人数ぶん（家族・仲間の �
   assert.equal(MONSTERS[UTSUSHIMI].exp, 1500);
 });
 
-test('鏡のうつし身: 技は 仲間の オートの AI で えらぶ（味方を ねらう・うつし身どうしで 回復）。さいごまで 戦える（にげない・こわれない）', () => {
+test('鏡のうつし身: 技は 仲間の オートの AI で えらぶ（味方を ねらう・うつし身どうしで 回復）。最後まで 戦える（にげない・こわれない）', () => {
   const { allies } = mirrorParty();
   const b = new Battle({ rng: makeRng(43), allies, enemies: [UTSUSHIMI], canFlee: false });
   const allyIds = new Set(b.allies.map((x) => x.id));
@@ -665,7 +665,7 @@ test('鏡のうつし身: 家族の キャラ（家族を 仲間に つれてい
 });
 
 // ───────────── オートの 仲間・シミュレーション ─────────────
-test('オートの 仲間: どの きまった 戦いも しかけで 止まらず さいごまで 戦える（知っている・知らない）', () => {
+test('オートの 仲間: どの きまった 戦いも しかけで 止まらず 最後まで 戦える（知っている・知らない）', () => {
   for (const enc of ['mirror_knights', 'utsushimi', 'prison_guards', 'morgana', 'morgana_true']) {
     for (const know of [true, false]) {
       const group = FIXED_ENCOUNTERS[enc].group.flatMap(([sp, n]) => Array(n).fill(sp));

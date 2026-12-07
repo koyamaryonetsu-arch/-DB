@@ -242,7 +242,7 @@ export async function rankRun(run, s, R, keys) {
   // 戦いの 前に 闘技場が HP・MPを 満タンに（写し。3連戦の 間は 回復しない）
   const fighters = t.entries.map((e) => ({ key: e.key, real: e.char, ch: monFighterChar(e.char) }));
   run.batch.push(
-    say(MONARENA_CALLER, `さあ、${monRankLabel(R.rank)}「${R.title}」のちょうせん者、\n${c.name}の魔物たちの入場だ！`),
+    say(MONARENA_CALLER, `さあ、${monRankLabel(R.rank)}「${R.title}」の挑戦者、\n${c.name}の魔物たちの入場だ！`),
     say(null, '（受付の人が、魔物たちのHPとMPを満タンにしてくれた）'),
     ['sfx', 'encounter'],
   );
@@ -281,7 +281,7 @@ export async function rankRun(run, s, R, keys) {
 
 // 勝ちぬいた ときの 受付の ことば（第68回 C: EX を 足した・第74回 C: EX2・第80回 C: EX3）
 function monClearText(rank) {
-  if (rank === 'EX3') return '時をこえる部まで、勝ち抜いてしまうとは…！\nあんたの魔物たちは、どの時代でもいちばんだ！';
+  if (rank === 'EX3') return '時をこえる部まで、勝ち抜いてしまうとは…！\nあんたの魔物たちは、どの時代でも一番だ！';
   if (rank === 'EX2') return '千年の月の王者まで、たおしてしまうとは…！\nあんたの魔物たちの名前は、千年先まで語り継がれるぞ！';
   if (rank === 'EX') return '星のかなたの王者にまで勝つとは…！\nあんたの魔物たちは、もう伝説をこえているぞ！';
   if (rank === 'SSS') return 'なんと、王者の中の王者に勝つとは…！\nあんたの魔物たちこそ、本物の伝説だ！';

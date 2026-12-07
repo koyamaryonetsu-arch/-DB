@@ -338,7 +338,7 @@ test('第92回 F: 川は 6/8 で ゆれる・なぞなぞは 考える 間・少
   eng.pump(30);
   assert.ok(eng.player.done(30), 'おわる');
   assert.ok(Math.abs(eng.player.endT - 10) < 1e-6, `4小節 = 10 秒 ${eng.player.endT}`);
-  assert.ok(Math.max(...log.map((x) => x.t)) < 11, 'さいごの 音は 11 秒 より 前');
+  assert.ok(Math.max(...log.map((x) => x.t)) < 11, '最後の 音は 11 秒 より 前');
 });
 
 test('第92回 F: 前の音 用の ch・今まで の 曲は かわって いない', () => {

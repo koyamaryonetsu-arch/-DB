@@ -111,7 +111,7 @@ test('G10: 刀の 生まれ変わり（日輪刀 → 炎のつばの黒い日輪
   for (const job of ['kisatsu', 'enbashira', 'hinokami']) for (const id of ['nichirin', 'r88_km_tsuba', 'r88_km_kakuto']) assert.ok(canEquipChar(hero(job), id), `${job}: ${id}`);
 });
 
-test('G10: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）。えんしゅつ 2つ', () => {
+test('G10: 使う 品は 全部 戦いで 動く（1回・MPなし）。えんしゅつ 2つ', () => {
   const list = [...ids('naruto'), ...ids('kimetsu')].filter((id) => ITEMS[id].use);
   assert.equal(list.length, 8);
   for (const id of list) {
@@ -173,7 +173,7 @@ test('G10: そろい（忍刀七人衆・六道仙人の宝具・とつかの剣
   assert.equal((gearFxTotals(k).paralyze || 0) - p0, 4);
 });
 
-test('G10: とびら 2まいと ライバル（5人ずつ・弱い 順・さいごは Lv100）', () => {
+test('G10: とびら 2まいと ライバル（5人ずつ・弱い 順・最後は Lv100）', () => {
   const dn = RIVAL_DOORS.find((d) => d.work === 'naruto');
   const dk = RIVAL_DOORS.find((d) => d.work === 'kimetsu');
   assert.ok(dn && dk);

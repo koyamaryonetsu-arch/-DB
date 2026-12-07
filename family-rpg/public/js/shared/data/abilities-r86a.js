@@ -38,12 +38,12 @@ export const R86A_ABILITIES = {
   kb_onizume: {
     name: 'おにの手のつめ', kana: 'おにのてのつめ', kind: 'skill', job: 'yokai_bridge', mp: 10, target: 'enemy',
     effect: { type: 'phys', mult: 3.8, vsRace: GHOST, oni: true },
-    desc: 'おにの手と、ようかいのつめを重ねて、敵1体を大きく切りさく。ゆうれい・アンデッド・悪魔には、もっとよく効く。', cast: '{a}の左手が、赤く光った！', anim: 'r86a_onizume',
+    desc: 'おにの手と、妖怪のつめを重ねて、敵1体を大きく切りさく。幽霊・アンデッド・悪魔には、もっとよく効く。', cast: '{a}の左手が、赤く光った！', anim: 'r86a_onizume',
   },
   kb_kizuna: {
     name: 'きずなの力', kana: 'きずなのちから', kind: 'skill', job: 'yokai_bridge', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'r86aKizuna', mult: 1.6, acts: 4 },
-    desc: 'ようかいの力と、おにの手の力を、仲間とのきずなでおさえこむ。4回の行動の間、物理の攻撃がとても強くなる。命令もとどき、HPもへらない。', cast: '{a}「この力は…仲間を守るためにある！」', anim: 'r86a_kizuna',
+    desc: '妖怪の力と、おにの手の力を、仲間とのきずなでおさえこむ。4回の行動の間、物理の攻撃がとても強くなる。命令もとどき、HPもへらない。', cast: '{a}「この力は…仲間を守るためにある！」', anim: 'r86a_kizuna',
   },
   kb_chikai: {
     name: 'みんなを守るちかい', kana: 'みんなをまもるちかい', kind: 'skill', job: 'yokai_bridge', mp: 22, target: 'allies', role: 'sup',
@@ -53,7 +53,7 @@ export const R86A_ABILITIES = {
   kb_rengeki: {
     name: 'つめとおにの手の連げき', kana: 'つめとおにのてのれんげき', kind: 'skill', job: 'yokai_bridge', mp: 16, target: 'enemy',
     effect: { type: 'phys', mult: 1.45, hits: 3, vsRace: GHOST, oni: true },
-    desc: 'ようかいのつめと、おにの手で、かわるがわる3回たたきこむ。ゆうれい・アンデッド・悪魔には、もっとよく効く。', cast: '{a}「つめと、おにの手だ！」', anim: 'r86a_onizume',
+    desc: '妖怪のつめと、おにの手で、かわるがわる3回たたきこむ。幽霊・アンデッド・悪魔には、もっとよく効く。', cast: '{a}「つめと、おにの手だ！」', anim: 'r86a_onizume',
   },
   kb_kaeshi: {
     name: 'ためた力の返し風', kana: 'ためたちからのかえしかぜ', kind: 'skill', job: 'yokai_bridge', mp: 20, target: 'enemies',
@@ -61,9 +61,9 @@ export const R86A_ABILITIES = {
     desc: 'かばって受け止めた力を、風にまぜて敵全体へ返す。ためた力が大きいほど、ダメージも大きい。', cast: '{a}「うけとめた分、まとめて返すぜ！」', anim: 'r86a_kaze',
   },
   yokai_bridge_sig: {
-    name: '人とようかいのきずな', kana: 'ひととようかいのきずな', kind: 'skill', job: 'yokai_bridge', mp: 36, target: 'enemies', role: 'dmg',
+    name: '人と妖怪のきずな', kana: 'ひととようかいのきずな', kind: 'skill', job: 'yokai_bridge', mp: 36, target: 'enemies', role: 'dmg',
     effect: { type: 'r86aSig', take: 0.55, swing: 1.7, spread: 0.75, cap: 4.0 },
-    desc: '人とようかいのきずなの、最強の技。次の自分の番まで、仲間全員への攻撃を全部かばう（受けるダメージはへる）。次の番に、ためた力を大きな風にして、敵全体へ返す。', cast: '{a}「人も、ようかいも、みんなまとめて守ってやる！」', anim: 'yokai_bridge_sig',
+    desc: '人と妖怪のきずなの、最強の技。次の自分の番まで、仲間全員への攻撃を全部かばう（受けるダメージはへる）。次の番に、ためた力を大きな風にして、敵全体へ返す。', cast: '{a}「人も、妖怪も、みんなまとめて守ってやる！」', anim: 'yokai_bridge_sig',
   },
 
   // ───────────── 竜神の剣士（竜神けんのサムライ ＋ 八竜の炎術士・烈火） ─────────────
@@ -93,9 +93,9 @@ export const R86A_ABILITIES = {
     desc: '雷の竜と火の竜の心を、1つに合わせる。自分の攻撃力と素早さが大きく上がり、HPも回復する。', cast: '{a}「雷の竜よ、火の竜よ…力を1つに！」', anim: 'r86a_kokoro',
   },
   rs_raien: {
-    name: '雷と炎のあらし', kana: 'かみなりとほのおのあらし', kind: 'skill', job: 'ryujin_kenshi', mp: 24, target: 'enemies', sword: true,
+    name: '雷と炎の嵐', kana: 'かみなりとほのおのあらし', kind: 'skill', job: 'ryujin_kenshi', mp: 24, target: 'enemies', sword: true,
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.95, element: 'bolt' }, { type: 'phys', mult: 0.95, element: 'fire' }] },
-    desc: 'いなずまと炎が、あらしのように敵全体をおそう。雷と炎のダメージを1回ずつ。', cast: '{a}「雷よ、炎よ、あれくるえ！」', anim: 'r86a_raien',
+    desc: '稲妻と炎が、嵐のように敵全体をおそう。雷と炎のダメージを1回ずつ。', cast: '{a}「雷よ、炎よ、あれくるえ！」', anim: 'r86a_raien',
   },
   rs_rengeki: {
     name: '竜神の連続切り', kana: 'りゅうじんのれんぞくぎり', kind: 'skill', job: 'ryujin_kenshi', mp: 18, target: 'enemy', sword: true,

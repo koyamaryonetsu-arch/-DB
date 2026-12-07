@@ -139,7 +139,7 @@ test('ふつうの 魔物 6しゅ: 仲間に なる・今の 素材・出る 表
 });
 
 // ───────────── なぞの たね ─────────────
-test('なぞの たね: さかさ言葉 20こ いじょう（ひらがな 3〜6文字）・なぞなぞ 10こ いじょう・はずれ 2つ・べつの 言葉に なる 物・物語の ひみつは 答えに しない', () => {
+test('なぞの たね: さかさ言葉 20こ 以上（ひらがな 3〜6文字）・なぞなぞ 10こ 以上・はずれ 2つ・べつの 言葉に なる 物・物語の 秘密は 答えに しない', () => {
   assert.ok(REVERSE.length >= 20, `さかさ言葉 ${REVERSE.length}`);
   assert.ok(PUZZLE.length >= 10, `なぞなぞ ${PUZZLE.length}`);
   assert.ok(REVERSE.length + PUZZLE.length >= 30);
@@ -209,7 +209,7 @@ test('ナゾカケ: 3回 動くと なぞ（画面の 上に 出つづける）�
   assert.equal(bossAct(b, n).tg, RIDDLE);
 }));
 
-test('ナゾカケ: はずれは 2回「さかさま」（こんらん）で なぞは のこる・2回 動いても 答えが ないと 時間切れ（全体に ダメージ ＋ つぎの なぞ）・HP 半分で むずかしい なぞ・同じ なぞは 出ない', () => withOld(OLD9, () => {
+test('ナゾカケ: はずれは 2回「さかさま」（混乱）で なぞは のこる・2回 動いても 答えが ないと 時間切れ（全体に ダメージ ＋ つぎの なぞ）・HP 半分で むずかしい なぞ・同じ なぞは 出ない', () => withOld(OLD9, () => {
   const b = battle(C9C_BATTLE.riddle, { seed: 7 });
   const n = nazoOf(b);
   n.c9z.left = 1;
@@ -220,7 +220,7 @@ test('ナゾカケ: はずれは 2回「さかさま」（こんらん）で な
   const wrong = [0, 1, 2].find((i) => i !== first.correct);
   const w = act(b, a0, { type: 'ability', id: ANSWER, choice: wrong });
   assert.equal(w.c9zAnswer.ok, false);
-  assert.equal(a0.status.confuse?.turns, riddleConf(n, b).wrong + 1, '2回の 番の 間 こんらん');
+  assert.equal(a0.status.confuse?.turns, riddleConf(n, b).wrong + 1, '2回の 番の 間 混乱');
   assert.equal(z.riddle, first, 'なぞは のこる');
   // 時間切れ: なぞが 出てから 2回 動く
   const e1 = bossAct(b, n);
@@ -279,7 +279,7 @@ test('ナゾカケ: 自動の 仲間 … 酒場の 人は なぞ 3つに 1つ �
 });
 
 // ───────────── ヒックリカエール2号 ─────────────
-test('メカ: 砂の めもり 6つぶ・動く たびに 1つぶ・0 で「落ちきった」→ つぎの 番に 大ばくはつ（身を 守ると へる）→ 6 に もどる', () => {
+test('メカ: 砂の めもり 6つぶ・動く たびに 1つぶ・0 で「落ちきった」→ つぎの 番に 大爆発（身を 守ると へる）→ 6 に もどる', () => {
   const b = battle(C9C_BATTLE.trio2);
   const m = mechaOf9c(b);
   const s = m.c9s;
@@ -306,7 +306,7 @@ test('メカ: 砂の めもり 6つぶ・動く たびに 1つぶ・0 で「落�
   assert.equal(s.boomReady, false);
 });
 
-test('メカ: ひっくり返す … 2つぶ いかで 目が回る（1回 休み・1.5倍）・3つぶ いじょうは まだ早い（反撃・休まない）・落ちきっても まにあう・HP 半分で 砂を 足す（2つぶずつ）・ポチッとね', () => withOld(OLD9, () => {
+test('メカ: ひっくり返す … 2つぶ いかで 目が回る（1回 休み・1.5倍）・3つぶ 以上は まだ早い（反撃・休まない）・落ちきっても まにあう・HP 半分で 砂を 足す（2つぶずつ）・ポチッとね', () => withOld(OLD9, () => {
   const b = battle(C9C_BATTLE.trio2, { seed: 5 });
   const m = mechaOf9c(b);
   const s = m.c9s;
@@ -403,7 +403,7 @@ test('メカ: 自動の 仲間 … 酒場の 人は 砂が 2つぶ いかに な
 });
 
 // ───────────── 人数で 合わせる ─────────────
-test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物の 仲間は 半人ぶん・仲間なしの ひとりは solo（ナゾカケは 時間切れ・メカは 大ばくはつが 強い）', () => withOld(OLD9, () => {
+test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物の 仲間は 半人ぶん・仲間なしの 一人は solo（ナゾカケは 時間切れ・メカは 大爆発が 強い）', () => withOld(OLD9, () => {
   const hp = (id, kinds) => { const b = battle(id, { kinds }); return (nazoOf(b) || mechaOf9c(b)).maxHp; };
   for (const id of Object.values(C9C_BATTLE)) {
     const base = MONSTERS[groupOf(id)[0]].hp;
@@ -429,7 +429,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物
   const b = battle(C9C_BATTLE.riddle, { kinds: ['player', 'monster', 'monster', 'monster'] });
   assert.equal(peopleOf9c(b), 2, '魔物の 仲間は 半人ぶん');
   const solo = battle(C9C_BATTLE.riddle, { kinds: ['player'] });
-  assert.ok(riddleConf(nazoOf(solo), solo).timeoutK > 1, 'ひとりの 時間切れは 強い（完全オートで 勝てない）');
+  assert.ok(riddleConf(nazoOf(solo), solo).timeoutK > 1, '一人の 時間切れは 強い（完全オートで 勝てない）');
   const solo2 = battle(C9C_BATTLE.trio2, { kinds: ['player'] });
   assert.ok(sandConf(mechaOf9c(solo2), solo2).boomK > 1);
 }));
@@ -460,7 +460,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウ�
   assert.equal(LV9.trio2, 102);
 });
 
-test('時間切れまでの 本当の 時間: なぞが 出てから 時間切れまで 20秒 いじょう・その 間に 自分の 番が 3回 いじょう 来る（小さい 子が 読んで 答える 間）', { timeout: 600000 }, () => {
+test('時間切れまでの 本当の 時間: なぞが 出てから 時間切れまで 20秒 以上・その 間に 自分の 番が 3回 以上 来る（小さい 子が 読んで 答える 間）', { timeout: 600000 }, () => {
   for (const party of ['p4', 'solo']) {
     const all = [1, 2, 3].flatMap((s) => riddleTimes(7000 + s * 31, party));
     assert.ok(all.length >= 2, party);
@@ -490,7 +490,7 @@ test('品: 宝箱 11こ（★5 は 4つ・k 2.18〜2.22。のこりは 素材か
   for (const id of C9C_SHOP_ADD) {
     const it = ITEMS[id];
     assert.ok(it.price > 0 && !it.src && !(it.rarity > 0), id);
-    assert.ok(PART3_LATE_ITEMS.has(id), `${id}: 前の 章の「店の いちばん よい 品」に まざらない`);
+    assert.ok(PART3_LATE_ITEMS.has(id), `${id}: 前の 章の「店の 一番 よい 品」に まざらない`);
   }
   for (const id of Object.keys(ITEMS_C9C)) { assert.ok(PART3_LATE_ITEMS.has(id), id); assert.ok(ITEM_KANA[id], `${id}: 読みがな`); }
   // ボスの 品: かならず アクセ（1人 1つ）と 武器（レア度 5）
@@ -503,7 +503,7 @@ test('品: 宝箱 11こ（★5 は 4つ・k 2.18〜2.22。のこりは 素材か
     assert.ok(sum <= 287, `${acc}: よい 力の 合計 ${sum}`);
     assert.equal(ITEMS[wpn].rarity, 5);
     const best = Math.max(...Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === ITEMS[wpn].cat && id !== wpn && !id.includes('+') && !it.work).map(([, it]) => it.atk));
-    assert.ok(ITEMS[wpn].atk >= best, `${wpn}: 今までで いちばん 強い ${ITEMS[wpn].cat}（${ITEMS[wpn].atk} / ${best}）`);
+    assert.ok(ITEMS[wpn].atk >= best, `${wpn}: 今までで 一番 強い ${ITEMS[wpn].cat}（${ITEMS[wpn].atk} / ${best}）`);
   }
   // 水に 強い 装備は 作らない
   for (const it of Object.values(ITEMS_C9C)) assert.ok(!it.resist?.water, it.name);
@@ -555,14 +555,14 @@ test('絵: 新しい 絵は 2つ（大なまず・砂時計ゴーレム）・4�
 });
 
 // ───────────── がめん ─────────────
-test('がめん: なぞの まど（文・3つの 答え・時間切れまで）・砂の めもり・コマンド「こたえる」「ひっくり返す」（いちばん 上）・しるし・バナー・えんしゅつ', () => {
+test('がめん: なぞの まど（文・3つの 答え・時間切れまで）・砂の めもり・コマンド「こたえる」「ひっくり返す」（一番 上）・しるし・バナー・えんしゅつ', () => {
   for (const id of C9C_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   const nz = { species: C9C_NAZOKAKE, alive: true, zRiddle: { text: '『るえか』…さかさに読むと、なんだ？', choices: ['かえで', 'かえる', 'かえり'], hard: 0 }, zAge: 1, zLimit: 2, zGuard: 1, zEvery: 3, zLeft: 3 };
   const html = riddleHtml(nz);
   assert.ok(html.includes('るえか') && html.includes('1．かえで') && html.includes('3．かえり') && html.includes('時間切れまで ●○'), html);
   const mc = { species: C9C_HIKKURI, alive: true, sGrains: 2, sMax: 6, sDizzyAt: 2 };
   assert.ok(sandHtml(mc).includes('●●') && sandHtml(mc).includes('○○○○') && sandHtml(mc).includes('ひっくり返せ'));
-  assert.ok(sandHtml({ ...mc, sGrains: 0, sBoom: 1 }).includes('ばくはつ'));
+  assert.ok(sandHtml({ ...mc, sGrains: 0, sBoom: 1 }).includes('爆発'));
   assert.ok(sandHtml({ ...mc, sGrains: 6, sDizzy: 1 }).includes('目が回って'));
   // コマンド
   const me = { id: 'a0', abilities: [ANSWER, FLIP] };

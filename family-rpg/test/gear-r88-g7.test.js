@@ -73,7 +73,7 @@ test('G7: 品の 数（犬夜叉 32〈かけら 5つ〉＝ 36・幽☆遊☆白�
   }
 });
 
-test('G7: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）', () => {
+test('G7: 使う 品は 全部 戦いで 動く（1回・MPなし）', () => {
   const list = [...ids('inuyasha'), ...ids('yuhaku')].filter((id) => ITEMS[id].use);
   assert.equal(list.length, 13);
   for (const id of list) {
@@ -116,7 +116,7 @@ test('G7: 鉄さいがの 7だん（さびついた刀 → 風のきず → ば�
     assert.ok(cost?.reborn && cost.to.startsWith(line[i + 1]), `${line[i]}: ${JSON.stringify(cost)}`);
     assert.ok(cost.gold > (ITEMS[line[i]].sell || 0), '売っても もうからない');
   }
-  assert.equal(rebirthOf('r88_iy_kuro'), null, 'いちばん 上');
+  assert.equal(rebirthOf('r88_iy_kuro'), null, '一番 上');
   // 竜りん → 黒い 鉄さいがは てんせいがを 持つ こと・きたえた 回数を うけつぐ
   const rb = rebirthOf('r88_iy_ryurin');
   assert.deepEqual(rb.need, { items: ['r88_iy_tenseiga'] });
@@ -192,11 +192,11 @@ test('G7: 闇の三大秘宝（2つ 持って 1つ つけると 闇に強い・3
   assert.equal(ITEMS.r88_yh_houtai.orb.el, 'fire');
   const d = hero();
   d.equip.weapon = 'r88_iy_goraishi';
-  assert.equal(gearFxTotals(d).slay_spirit, 4, '五雷指は ゆうれいキラー');
+  assert.equal(gearFxTotals(d).slay_spirit, 4, '五雷指は 幽霊キラー');
 });
 
 // ───────────── とびらと ライバル ─────────────
-test('G7: とびら 2まい（犬夜叉・幽☆遊☆白書）。5人ずつ・弱い 順・さいごが Lv100', () => {
+test('G7: とびら 2まい（犬夜叉・幽☆遊☆白書）。5人ずつ・弱い 順・最後が Lv100', () => {
   const di = RIVAL_DOORS.find((d) => d.work === 'inuyasha');
   const dy = RIVAL_DOORS.find((d) => d.work === 'yuhaku');
   assert.ok(di && dy);

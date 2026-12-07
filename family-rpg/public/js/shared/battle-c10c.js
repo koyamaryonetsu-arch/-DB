@@ -168,7 +168,7 @@ function setupColonel(b, m, lines) {
     if (cf.move && !a.abilities.includes(UTSURU)) a.abilities = [UTSURU, ...a.abilities];
   });
   lines.push(
-    `${m.name}「ようこそ、空のいせきへ。むらさきの光の玉は、わが一族が、いただく。」`,
+    `${m.name}「ようこそ、空の遺跡へ。むらさきの光の玉は、わが一族が、いただく。」`,
     `${m.name}「この雷の石板の力、とくと見たまえ。」`,
     cf.move ? '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「うつる」で、ほかの石へにげよう！）' : '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「防御」でそなえよう！）',
   );
@@ -184,7 +184,7 @@ function setupAlgol(b, m, lines) {
   b.c10c = { kind: 'algol', id: m.id, won: false, eats: 0, eaten: 0, healed: 0, veils: 0, clears: 0, rings: 0, blasts: 0, blastGuards: 0, stills: 0 };
   lines.push(
     `${m.name}「…返さない。これは、ぼくに、いる物だ。」`,
-    `${m.name}「きみたちの光も、ぜんぶ、もらう。」`,
+    `${m.name}「きみたちの光も、全部、もらう。」`,
     cf.eat.heal > 0 || cf.eat.atkUp > 0 ? '（アルゴルは、こちらの光を食べるらしい…！強くなる技を使うと、食べられてしまうかも…）' : '（アルゴルが音をかざしたら、大きな音が来る！「防御」か、スピカの「星のうた」で止めよう）',
   );
 }
@@ -226,7 +226,7 @@ export function c10cAfter(b, c, ev) {
   if (ev.c9bTeru && k.veil > 0) {
     k.veil = 0;
     st.clears++;
-    post(ev).push('スピカの光で、やみのとばりが、すうっとはれた！（こうげきが、また通る！）');
+    post(ev).push('スピカの光で、やみのとばりが、すうっとはれた！（攻撃が、また通る！）');
     ev.c10yClear = { id: m.id };
     ev.upd.push(m);
   }
@@ -417,7 +417,7 @@ function move(b, c, ev) {
   ev.lines.push(`${c.name}は、${stoneName(to)}へ、ぴょんととびうつった！`);
   if (S[to].lit) ev.lines.push(`（でも、${stoneName(to)}も光っている…！）`);
   else if (litStones(b).length) ev.lines.push('（光っていない石だ。雷は当たらない！）');
-  if (tightOf(b, c)) ev.lines.push(`${stoneName(to)}が、せまい！（3人いじょういると、こうげきが半分になる）`);
+  if (tightOf(b, c)) ev.lines.push(`${stoneName(to)}が、せまい！（3人以上いると、攻撃が半分になる）`);
   ev.c10kMove = { id: c.id, from, to, ok: true };
   ev.upd.push(...b.allies.filter((x) => x.alive), m);
 }
@@ -445,8 +445,8 @@ function bolt(b, c, ev) {
     k.weak = true;
     st.misses++;
     ev.lines.length = 0;
-    ev.lines.push(dazzled ? `スピカの光がまぶしくて、${c.name}の雷は、あさっての方へ落ちた！` : '大いなずまは、だれもいない石に落ちた！');
-    post(ev).push(`${c.name}「な、なぜだ…！」`, `（${c.name}は、うろたえている！今なら、こうげきがよく通る！）`);
+    ev.lines.push(dazzled ? `スピカの光がまぶしくて、${c.name}の雷は、あさっての方へ落ちた！` : '大稲妻は、だれもいない石に落ちた！');
+    post(ev).push(`${c.name}「な、なぜだ…！」`, `（${c.name}は、うろたえている！今なら、攻撃がよく通る！）`);
     ev.c10kMiss = { id: c.id, dazzled };
     ev.warn = true;
   } else {
@@ -543,7 +543,7 @@ function veil(b, c, ev) {
   k.veil = cf.veil.turns;
   st.veils++;
   ev.fx = { type: 'ability', anim: 'c10y_veil', actor: c.id, targets: b.aliveAllies().map((x) => x.id), side: 'enemy' };
-  post(ev).push(cf.veil.k < 1 ? '（暗くて、こうげきが半分しか通らない…！スピカの「てらす」なら、はらえるかも…！）' : '（やみのとばりが、ゆらゆらしている…）');
+  post(ev).push(cf.veil.k < 1 ? '（暗くて、攻撃が半分しか通らない…！スピカの「てらす」なら、はらえるかも…！）' : '（やみのとばりが、ゆらゆらしている…）');
   ev.c10yVeil = { id: c.id, turns: k.veil };
   ev.warn = true;
   ev.upd.push(c);
@@ -599,7 +599,7 @@ export function c10cDamage(b, c, t, dmg, info, ev) {
     dmg = Math.max(1, Math.round(dmg * cf.veil.k));
     if (ev && !ev.c10yVeilHit) {
       ev.c10yVeilHit = true;
-      post(ev).push('（やみのとばりで、こうげきが半分しか通らない…）');
+      post(ev).push('（やみのとばりで、攻撃が半分しか通らない…）');
     }
   }
   if (t.id !== st.id || !t.c10y) return dmg;

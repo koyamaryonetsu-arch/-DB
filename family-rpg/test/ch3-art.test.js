@@ -52,7 +52,7 @@ function outside(pts, w, h, extra = 0.6) {
 
 const lower = (a) => new Set(a.map((c) => c.toLowerCase()));
 
-test('第3章の 魔物の え: けいやくの ID が ぜんぶ ある（ボスと 星の竜も）', () => {
+test('第3章の 魔物の え: 契約の ID が 全部 ある（ボスと 星の竜も）', () => {
   for (const id of ALL) {
     const d = MONSTER_ART[id];
     assert.ok(d, `${id} の え`);

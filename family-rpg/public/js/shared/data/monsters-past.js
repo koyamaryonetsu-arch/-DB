@@ -26,7 +26,7 @@ export const MONSTERS_PAST = {
     race: 'beast', size: 'l', hit: 'bash', region: 6,
     resist: { fire: 1.3, wind: 0.8, poison: 0.6, sleep: 0.5, confuse: 0.6 }, drops: { common: ['jou_herb', 10], rare: ['seed_hp', 120] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm6_md_horn' }, { w: 2, id: 'm6_md_stomp', cond: 'notRecent:m6_md_stomp' }, { w: 1, id: 'm6_md_call', cond: 'notRecent:m6_md_call' }],
-    desc: '千年前の森にすむ、大きなシカ。こけの生えたツノで、とっしんしてくる。森の仲間をよぶと、みんなの守りが上がる。炎がよく効く。',
+    desc: '千年前の森にすむ、大きなシカ。こけの生えたツノで、突進してくる。森の仲間をよぶと、みんなの守りが上がる。炎がよく効く。',
   },
   // こはくのガ: こはく色の はねの ガ。こはくの 光で 時を とじこめる
   amber_moth: {
@@ -120,7 +120,7 @@ export const MONSTERS_PAST = {
     race: 'undead', size: 'm', flying: true, region: 6,
     resist: { light: 1.5, dark: 0, ice: 0.8, poison: 0, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 108] },
     actions: [{ w: 3, id: 'm6_rg_hand' }, { w: 3, id: 'm6_rg_rewind', cond: ['allyHurt', 'notRecent:m6_rg_rewind'] }, { w: 2, id: 'm6_rg_song', cond: 'notRecent:m6_rg_song' }, { w: 1, id: 'attack' }],
-    desc: '時の流れにまよいこんだ、ゆうれい。仲間のキズを「もとにもどれ」で、まきもどしてなおしてしまう。先にたおそう。光がよく効く。',
+    desc: '時の流れにまよいこんだ、幽霊。仲間のキズを「もとにもどれ」で、まきもどしてなおしてしまう。先にたおそう。光がよく効く。',
   },
   // とけいグモ: 体が 時計の 文字ばんの クモ。秒針の 糸で 足を とめる
   clock_spider: {

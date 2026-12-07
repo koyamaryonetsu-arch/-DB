@@ -124,7 +124,7 @@ test('第66回 E1班の 職業: 3つの 超級職（上級職 2つ）と 3つの
   assert.ok(services.includes('LEGEND_ORDER') && services.includes('SUPER_ORDER'), '神殿の 一覧は ならびから 作る');
 });
 
-test('第66回 E1班の 職業: なれる じゅんばん（片方を きわめると うわさ → 両方で 超級職 → ほかの 超級職も 1つで 伝説）', () => {
+test('第66回 E1班の 職業: なれる 順番（片方を きわめると うわさ → 両方で 超級職 → ほかの 超級職も 1つで 伝説）', () => {
   for (const id of SUPERS) {
     const [a, b] = JOBS[id].req;
     for (const first of [a, b]) {
@@ -183,7 +183,7 @@ test('第66回 E1班の 職業: 強さは 今の 超級職・伝説の職業の 
 });
 
 // ───────────── 技 ─────────────
-test('第66回 E1班の 技: 6〜7こ・Lv10 が いちばん MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
+test('第66回 E1班の 技: 6〜7こ・Lv10 が 一番 MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -196,14 +196,14 @@ test('第66回 E1班の 技: 6〜7こ・Lv10 が いちばん MP・看板の 技
     assert.equal(lvs[0], 1);
     assert.equal(lvs.at(-1), 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
     assert.equal(ABILITIES[sig].anim, sig);
     assert.equal(abilityRole(ABILITIES[sig]), 'dmg');
     assert.equal(ABILITIES[sig].target, 'enemies', '看板の 技は 敵全体');
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ 以上`);
     const multiCap = job.tier === 2 ? 1.3 : 1.35;
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
@@ -231,7 +231,7 @@ test('第66回 E1班の 技: 6〜7こ・Lv10 が いちばん MP・看板の 技
       seen.add(k);
     }
   }
-  assert.deepEqual([...mine].sort(), Object.keys(R66E1_ABILITIES).sort(), 'abilities-r66e1.js の 技は ぜんぶ どれかの 職業で 覚える');
+  assert.deepEqual([...mine].sort(), Object.keys(R66E1_ABILITIES).sort(), 'abilities-r66e1.js の 技は 全部 どれかの 職業で 覚える');
   // 伝説は もとの 超級職より 強い 看板の 技・MP も 多い
   for (const l of LEGENDS) {
     const s = JOBS[l].req[0];
@@ -260,7 +260,7 @@ test('第66回 E1班の 技: 6〜7こ・Lv10 が いちばん MP・看板の 技
   assert.ok(ABILITIES.world_streamer_sig.name.includes('嵐'));
 });
 
-test('第66回 E1班の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第66回 E1班の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -357,7 +357,7 @@ test('第66回 E1班の ひらめき技: 6つの 職業に 1つずつ・デー�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと・乗り物 ─────────────
-test('第66回 E1班の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（三の試練まで）・転職の ひとこと・乗り物', () => {
+test('第66回 E1班の 職業: タグで 合体技に 入れる（3つ 以上）・職業の試練（三の試練まで）・転職の 一言・乗り物', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 3 && JOBS[j].tags.length <= 4, j);
     const n = Object.values(DUAL_TECHS).filter((t) => t.need.some((list) => !ANY_GROUPS.has(list) && groupJobs(list).has(j))).length;
@@ -432,7 +432,7 @@ test('第66回 E1班の 絵: 6つの 職業（男女・4方向・はみ出さな
 });
 
 // ───────────── えんしゅつ ─────────────
-test('第66回 E1班の えんしゅつ: 看板の 技・技の えんしゅつは ぜんぶ ある・音・つなぎ・こわれない', () => {
+test('第66回 E1班の えんしゅつ: 看板の 技・技の えんしゅつは 全部 ある・音・つなぎ・こわれない', () => {
   const used = new Set();
   for (const id of Object.keys(R66E1_ABILITIES)) used.add(ABILITIES[id].anim);
   for (const anim of R66E1_ANIMS) assert.ok(used.has(anim), `${anim} は どれかの 技で 使う`);

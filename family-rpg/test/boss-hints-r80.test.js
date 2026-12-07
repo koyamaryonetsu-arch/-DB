@@ -30,7 +30,7 @@ import { Bot, tickN } from './helpers.js';
 const PART2 = { ...FIXED_PAST, ...FIXED_ROAD, ...FIXED_TOKEI, ...FIXED_TOKEI6, ...FIXED_C7, ...FIXED_C7S, ...FIXED_C7I, ...FIXED_C8A, ...FIXED_C8B, ...FIXED_C8C };
 const TARGETS = Object.keys(PART2).filter((id) => PART2[id].boss && !PART2[id].loseOk);
 
-test('対象: 第6〜8章 第3幕の ボス ぜんぶ（18）に 3つずつ。40文字 くらいまで・空白なし・ボスの 名前は 書かない', () => {
+test('対象: 第6〜8章 第3幕の ボス 全部（18）に 3つずつ。40文字 くらいまで・空白なし・ボスの 名前は 書かない', () => {
   assert.equal(TARGETS.length, 18);
   for (const id of TARGETS) {
     const h = BOSS_HINTS[id];
@@ -177,7 +177,7 @@ function placeNearBoss(world, bot, id) {
   return sp;
 }
 
-test('ひとり: 負ける → ヒント1（トキネ）と「もう一度いどむ」→ ボスの 手前へ → 負ける → ヒント2 → 勝つ → 数が 消える。お金の 決まりは かわらない', { timeout: 120000 }, async () => {
+test('一人: 負ける → ヒント1（トキネ）と「もう一度いどむ」→ ボスの 手前へ → 負ける → ヒント2 → 勝つ → 数が 消える。お金の 決まりは かわらない', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(80), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();

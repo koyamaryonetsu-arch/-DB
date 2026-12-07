@@ -31,7 +31,7 @@ export const ITEMS_PRIZE_R50 = {
   pz_exp_book: book('経験の書', { type: 'expBook', k: 0.5 }, '読むと、次のレベルまでに必要な経験値の半分をもらえる。魔物の仲間にも使える。'),
   pz_exp_book2: book('経験の大書', { type: 'expBook', k: 1 }, '読むと、次のレベルまでに必要な経験値をもらえる。魔物の仲間にも使える。'),
   pz_exp_book3: book('経験の秘伝書', { type: 'expBook', k: 2 }, '読むと、次のレベルまでに必要な経験値の2倍をもらえる。魔物の仲間にも使える。'),
-  pz_lucky_ribbon: ac(5, 3, { ...CASINO, name: 'しあわせのリボン', bonus: { agi: 3 }, perk: 'expHat', desc: 'むすぶとしあわせな気持ちになるリボン。つけた人は、戦いでもらえる経験値が2倍になる。でも、パーティーでいちばんレベルが高い人には効かない。' }),
+  pz_lucky_ribbon: ac(5, 3, { ...CASINO, name: 'しあわせのリボン', bonus: { agi: 3 }, perk: 'expHat', desc: 'むすぶとしあわせな気持ちになるリボン。つけた人は、戦いでもらえる経験値が2倍になる。でも、パーティーで一番レベルが高い人には効かない。' }),
 
   // ───── 乗り物券（使うと その 乗り物が もらえる。メニューの「乗り物」で 選べる）─────
   pz_ride_gold_bike: ride('gold_bicycle', '金色の自転車の乗り物券', '使うと、金色の自転車がもらえる。走る時に乗れる。'),
@@ -62,8 +62,8 @@ export const ITEMS_PRIZE_R50 = {
   pz_roulette_spear: w('spear', 5, 3, 47, { ...CASINO, name: 'ルーレットのやり', bonus: { agi: 4 }, desc: '赤と黒にぬり分けられたやり。くるくる回すと、素早くなる。' }),
   pz_stardust_dress: a('cloth', 5, 3, 26, { ...CASINO, ...LOOK, name: '星くずのドレス', bonus: { mag: 4 }, desc: '星くずをちりばめた青いドレス。だれでも装備できる。見た目装備にもぴったり。' }),
   // 第3章クリア（第4章の 店は プラチナソード 61・王家の黄金の剣 64）
-  pz_ace_sword: w('sword', 7, 3, 66, { ...CASINO, name: 'スペードのエースの剣', bonus: { str: 4 }, desc: 'いちばん強いカードの名前をもつ剣。' }),
-  pz_diamond_mail: a('heavy', 7, 3, 58, { ...CASINO, name: 'ダイヤのよろい', resist: { ice: 0.85 }, desc: 'ダイヤのもようがかがやくよろい。氷に少し強い。' }),
+  pz_ace_sword: w('sword', 7, 3, 66, { ...CASINO, name: 'スペードのエースの剣', bonus: { str: 4 }, desc: '一番強いカードの名前をもつ剣。' }),
+  pz_diamond_mail: a('heavy', 7, 3, 58, { ...CASINO, name: 'ダイヤのよろい', resist: { ice: 0.85 }, desc: 'ダイヤの模様がかがやくよろい。氷に少し強い。' }),
   // 第4章クリア（第5章の はじめの 店は 光の剣 72・星読みの剣 78）
   pz_club_axe: w('axe', 8, 4, 88, { ...CASINO, name: 'クラブのキングのオノ', bonus: { str: 4 }, desc: 'クラブのキングがかかげる、大きなオノ。' }),
   pz_jewel_tiara: hd(8, 4, 18, { ...CASINO, name: 'ほうせきのティアラ', bonus: { mag: 6, agi: 4 }, desc: '色とりどりのほうせきがならんだティアラ。だれでも装備できる。' }),
@@ -95,7 +95,7 @@ export const ITEMS_PRIZE_R50 = {
   // ───── 星のかけらの こうかん ─────
   pz_star_cape: a('cloth', 5, 3, 24, { ...LOOK, name: '星くずのマント', bonus: { mp: 6 }, desc: '星のかけらをぬいつけた、紺色のマント。だれでも装備できる。' }),
   pz_star_boomerang: w('boomerang', 7, 3, 42, { name: '星のかけらのブーメラン', bonus: { agi: 4 }, desc: '星のかけらでできたブーメラン。敵みんなに当たる。' }),
-  pz_star_mail: a('heavy', 10, 4, 92, { name: '星座のよろい', bonus: { hp: 15 }, resist: { light: 0.85 }, desc: '星座のもようがうかぶよろい。光に少し強い。' }),
+  pz_star_mail: a('heavy', 10, 4, 92, { name: '星座のよろい', bonus: { hp: 15 }, resist: { light: 0.85 }, desc: '星座の模様がうかぶよろい。光に少し強い。' }),
   pz_star_robe: a('robe', 10, 4, 92, { name: '星のしずくのローブ', bonus: { mag: 10, heal: 6 }, desc: '星のしずくでそめたローブ。呪文の力が上がる。' }),
   pz_milky_sword: w('sword', 10, 4, 162, { name: '天の川の剣', bonus: { agi: 6, mag: 6 }, desc: '天の川の光をとじこめた剣。' }),
   pz_star_crown: hd(10, 5, 46, { name: '星の王のかんむり', bonus: { mp: 15, mag: 6 }, desc: '星の光でできたかんむり。だれでも装備できる。' }),

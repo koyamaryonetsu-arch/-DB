@@ -13,7 +13,7 @@ const S = (name, job, lv) => ({ kind: 'support', name, job, lv });
 const M = (name = 'スラりん') => ({ kind: 'monster', name, job: null, lv: 104 });
 const G = { kind: 'guest', name: 'スピカ', job: null, lv: 104 };
 
-test('ひとこと ①: 第3部の ボスで、味方が 3人 いかで 自動の 仲間が いない 時だけ', () => {
+test('一言 ①: 第3部の ボスで、味方が 3人 いかで 自動の 仲間が いない 時だけ', () => {
   assert.equal(partyNote('c9a_trio', [P()]), PARTY_NOTE.few, 'ひとりだけ');
   assert.equal(partyNote('c9b_king', [P(), P('ミナ')]), PARTY_NOTE.few, '2人だけ');
   assert.equal(partyNote('c10c_colonel', [P(), P('ミナ'), P('ハル'), G]), PARTY_NOTE.few, '3人だけ（ゲストは 数えない）');
@@ -27,7 +27,7 @@ test('ひとこと ①: 第3部の ボスで、味方が 3人 いかで 自動�
   assert.equal(partyNote('', [P()]), '');
 });
 
-test('ひとこと ②: 自動の 仲間（酒場・家族の 仲間）に Lv95 いじょうで はじめの 職業の 人が いる', () => {
+test('一言 ②: 自動の 仲間（酒場・家族の 仲間）に Lv95 以上で はじめの 職業の 人が いる', () => {
   assert.equal(BASIC_JOB_LV, 95);
   const al = [P(), S('ポポロ', 'mage', 103), S('リン', 'monk', 103), S('ミーナ', 'sage', 103)];
   assert.equal(partyNote('c9c_trio2', al), PARTY_NOTE.basic(['ポポロ', 'リン']));
@@ -39,7 +39,7 @@ test('ひとこと ②: 自動の 仲間（酒場・家族の 仲間）に Lv95 
   assert.equal(partyNote('c8_bowser', [P(), S('ポポロ', 'mage', 105)]), '', '第3部で ない');
 });
 
-test('負けた 時: ヒントの あとに ひとことを 1行（あてはまらない 時は なし）', () => {
+test('負けた 時: ヒントの あとに 一言を 1行（あてはまらない 時は なし）', () => {
   assert.ok(BOSS_HINTS.c9a_trio?.length, '第3部の ヒントが まざって いる');
   const lose = (allies) => {
     const s = { id: 's1', char: { name: 'ソラ' } };
@@ -58,7 +58,7 @@ test('負けた 時: ヒントの あとに ひとことを 1行（あてはま�
   assert.equal(bossHintSteps(h4, null).length, 2, 'ヒントだけ');
 });
 
-test('ひとことの 文: 子どもが 読める（漢字の きまり・40文字 くらい）', () => {
+test('一言の 文: 子どもが 読める（漢字の きまり・40文字 くらい）', () => {
   for (const s of [PARTY_NOTE.few, PARTY_NOTE.basic(['ポポロ'])]) {
     assert.ok(s.length <= 45, s);
     assert.ok(!/[ 　]/.test(s), s);

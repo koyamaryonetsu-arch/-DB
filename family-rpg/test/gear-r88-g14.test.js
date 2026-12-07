@@ -118,7 +118,7 @@ test('G14: 手に 入らない 品は ない（店・ガチャ・ライバル・
   assert.ok(shop.has('r88_hg_yari') && shop.has('r88_fz_boots'), 'はじめの 品は 店に');
 });
 
-test('G14: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）。顔の えんしゅつ 2つ', () => {
+test('G14: 使う 品は 全部 戦いで 動く（1回・MPなし）。顔の えんしゅつ 2つ', () => {
   const list = mineAll().filter((id) => ITEMS[id].use);
   assert.deepEqual(list.sort(), ['r88_fz_dress5', 'r88_fz_scepter', 'r88_fz_troll', 'r88_hg_gauntlet', 'r88_hg_hakka', 'r88_hg_scar'].sort());
   for (const id of list) {
@@ -200,7 +200,7 @@ test('G14: 発火布の手袋 … 晴れなら 敵全体に 炎。雨の 時は 
 });
 
 // ───────────── そろいと 第5のせいれいのドレス ─────────────
-test('G14: 4つの せいれいの しるしは 1人が 4つ 持つと 称号「第5のせいれい」', () => {
+test('G14: 4つの 精霊の しるしは 1人が 4つ 持つと 称号「第5の精霊」', () => {
   assert.deepEqual(GEAR_SETS.frozen_spirits.items, SPIRIT_MARKS);
   for (const id of SPIRIT_MARKS) {
     assert.equal(ITEMS[id].set, 'frozen_spirits', id);
@@ -213,10 +213,10 @@ test('G14: 4つの せいれいの しるしは 1人が 4つ 持つと 称号「
   for (const id of SPIRIT_MARKS.slice(0, 3)) addItem(c, id, 1);
   assert.ok(!setTitles(c).some((t) => t.set === 'frozen_spirits'));
   c.bank = { gold: 0, items: [{ id: SPIRIT_MARKS[3], n: 1 }] }; // 預かり所でも よい
-  assert.ok(setTitles(c).some((t) => t.title === '第5のせいれい'));
+  assert.ok(setTitles(c).some((t) => t.title === '第5の精霊'));
 });
 
-test('G14: 第5のせいれいのドレス … 4つの しるしを 持って 氷の石の台へ（しるしは のこる。1人 1回）', async () => {
+test('G14: 第5の精霊のドレス … 4つの しるしを 持って 氷の石の台へ（しるしは のこる。1人 1回）', async () => {
   const m = MAPS[FIFTH_ALTAR.map];
   assert.equal(m.name, 'シロガネ地方');
   const n = m.npcs.find((x) => x.id === 'r88_fifth_altar');
@@ -254,11 +254,11 @@ test('G14: 第5のせいれいのドレス … 4つの しるしを 持って �
   await bot.talk('r88_fifth_altar');
   assert.equal(itemCount(d, FIFTH_DRESS), 0, '1人 1回');
   const text = bot.msgs.filter((x) => x.t === 'script').flatMap((x) => x.steps).filter((st) => st[0] === 'say').map((st) => st[2]).join('\n');
-  assert.ok(text.includes('3/4') && text.includes('第5のせいれいのドレスを手に入れた'), text);
+  assert.ok(text.includes('3/4') && text.includes('第5の精霊のドレスを手に入れた'), text);
 });
 
 // ───────────── とびらと ライバル ─────────────
-test('G14: とびら 2まいと ライバル（5人ずつ・弱い 順・さいごは Lv100。グリードと ラストは 2体で 2つ もらえる）', () => {
+test('G14: とびら 2まいと ライバル（5人ずつ・弱い 順・最後は Lv100。グリードと ラストは 2体で 2つ もらえる）', () => {
   const dh = RIVAL_DOORS.find((d) => d.work === 'hagaren');
   const df = RIVAL_DOORS.find((d) => d.work === 'frozen');
   assert.ok(dh && df);

@@ -79,7 +79,7 @@ test('第98回 K2: 2つの きずなの職業（tier 4・req 2つ・幻の は�
   assert.deepEqual(JOB_TAGS.hyakki_taishou.filter((t) => t === 'sword' || t === 'fist'), []);
 });
 
-test('第98回 K2: 親は 新しい 系統の 伝説 ＋ もとからの 流れの いちばん 上（伝説）', () => {
+test('第98回 K2: 親は 新しい 系統の 伝説 ＋ もとからの 流れの 一番 上（伝説）', () => {
   for (const id of NEW) {
     const [a, b] = REQ[id];
     for (const p of [a, b]) {
@@ -192,7 +192,7 @@ function measure(id) {
   return { st, sk };
 }
 
-test('第98回 K2: 看板の きまり（いちばん 強い・同じ 形の 技の 1.1倍 いじょう・今の 幻の いちばん 強い 技を こえない・MP は 4回 いじょう）', () => {
+test('第98回 K2: 看板の きまり（一番 強い・同じ 形の 技の 1.1倍 以上・今の 幻の 一番 強い 技を こえない・MP は 4回 以上）', () => {
   const oldTop = Math.max(...PHANTOM_ORDER.slice(0, 16).map((id) => Math.max(...measure(id).sk.map((s) => s.e))));
   for (const id of NEW) {
     const { st, sk } = measure(id);
@@ -201,9 +201,9 @@ test('第98回 K2: 看板の きまり（いちばん 強い・同じ 形の 技
       if (!s.e) continue;
       // 第110回 P班: 職業レベルの ボーナスは のびる 物（力 など）だけ に なり、力と 魔力の つりあいが 少し かわった（百き夜行 450・はり手 452）。2% まで
       assert.ok(sig.e >= s.e * 0.98, `${sig.name} ${sig.e} ＜ ${s.name} ${s.e}`);
-      if ((s.target === 'enemy') === (sig.target === 'enemy')) assert.ok(sig.e >= s.e * 1.1, `${sig.name} ${sig.e} は ${s.name} ${s.e} の 1.1倍 いじょう`);
+      if ((s.target === 'enemy') === (sig.target === 'enemy')) assert.ok(sig.e >= s.e * 1.1, `${sig.name} ${sig.e} は ${s.name} ${s.e} の 1.1倍 以上`);
     }
-    assert.ok(sig.e <= oldTop, `${sig.name} ${sig.e} ＞ 今の 幻の いちばん 強い 技 ${oldTop}`);
+    assert.ok(sig.e <= oldTop, `${sig.name} ${sig.e} ＞ 今の 幻の 一番 強い 技 ${oldTop}`);
     const top = Math.max(...sk.map((s) => s.mp));
     assert.ok(st.maxMp / top >= 4, `${id}: MP ${st.maxMp} ÷ ${top}`);
   }
@@ -252,7 +252,7 @@ test('第98回 K2: 百きのばくりゅうは（ばくりゅうはの しくみ
   assert.ok(!p.buffs?.atk && !ev.lines.some((l) => l.includes('ものった')));
 });
 
-test('第98回 K2: 百きをよぶ（運しだい）: よんだ ようかいで 仲間全員が 強く なる・3しゅるい とも 出る', () => {
+test('第98回 K2: 百きをよぶ（運しだい）: よんだ 妖怪で 仲間全員が 強く なる・3しゅるい とも 出る', () => {
   const seen = new Set();
   for (let s = 1; s <= 30; s++) {
     const me = mk('hyakki_taishou');
@@ -406,7 +406,7 @@ test('第98回 K2: 見た目（親の 2つの とくちょう）・漢字チェ�
   }
 });
 
-test('第98回 K2: 引っ越しコード（いちばん 大きな セーブも 4通まで・36000文字いか）', { timeout: 120000 }, async () => {
+test('第98回 K2: 引っ越しコード（一番 大きな セーブも 4通まで・36000文字いか）', { timeout: 120000 }, async () => {
   const big = await biggestChar();
   for (const id of NEW) assert.ok(big.jobs[id], `${id} を 持つ`);
   const code = exportCode(big);

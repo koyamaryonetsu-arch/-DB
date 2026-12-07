@@ -58,7 +58,7 @@ function realTurn(b, real) {
   return { cmd, ev };
 }
 
-test('大臣ザイード: 3体の うち 本物は 1体だけ（足元に 影）。分身は おなじ 名前・おなじ HPに 見えるが、こうげきは 弱い', () => {
+test('大臣ザイード: 3体の うち 本物は 1体だけ（足元に 影）。分身は おなじ 名前・おなじ HPに 見えるが、攻撃は 弱い', () => {
   for (const seed of [1, 2, 3, 4, 5, 6]) {
     const { b, real, clones } = zaidBattle(seed);
     assert.equal(b.enemies.filter((e) => e.shade).length, 1, '影は 本物だけ');
@@ -67,7 +67,7 @@ test('大臣ザイード: 3体の うち 本物は 1体だけ（足元に 影）
     assert.deepEqual(b.enemies.map((e) => e.name).sort(), ['大臣ザイードA', '大臣ザイードB', '大臣ザイードC']);
     for (const x of clones) {
       assert.equal(x.hp, real.hp, 'HPは おなじに 見える');
-      assert.ok(x.atk < real.atk, '分身の こうげきは 弱い');
+      assert.ok(x.atk < real.atk, '分身の 攻撃は 弱い');
       assert.deepEqual(x.actions.map((a) => a.id), ['attack']);
     }
     // がめんへ: 本物にだけ 影（shade）・月の鏡の 光
@@ -106,7 +106,7 @@ test('分身に 当てると「まぼろしだった！」と 消える（たお
   const mpm = mage.mp;
   b.applyAbility(mage, ABILITIES[spell], { target: tgt }, ev2, 1);
   assert.ok(!clones[1].alive, '呪文でも 消える');
-  assert.equal(ev2.postLines.filter((l) => l.includes('フハハハ')).length, 1, 'わらいの ことばは 1回');
+  assert.equal(ev2.postLines.filter((l) => l.includes('フハハハ')).length, 1, 'わらいの 言葉は 1回');
   assert.ok(mage.mp < mpm);
   // 本物が たおれると、のこった 分身も 消えて 勝ち。たおした のは 本物 1体だけ（経験値は 1体ぶん）
   const { b: b2, real: r2, clones: c2 } = zaidBattle(8);
@@ -128,7 +128,7 @@ test('本物が ダメージを うけると、分身の HPも おなじに 見�
   assert.equal(new Set(snap.map((c) => c.hp)).size, 1);
 });
 
-test('月の鏡（道具）: 分身が ぜんぶ 消え、本物は つぎの 番 まぶしくて 動けない。本物が 3回 動くまで 光は もどらない', () => {
+test('月の鏡（道具）: 分身が 全部 消え、本物は つぎの 番 まぶしくて 動けない。本物が 3回 動くまで 光は もどらない', () => {
   const { b, real, clones } = zaidBattle(11);
   const pr = b.allies[1];
   assert.deepEqual(b.validate(pr, { type: 'item', id: 'moon_mirror' }), { ok: true });
@@ -306,7 +306,7 @@ test('中庭の とびら: 月の鏡が ないと カギが かかったまま�
   assert.ok(STORY_SCRIPTS.has('c4_court_door') && STORY_SCRIPTS.has('c4_d_lookout') && STORY_SCRIPTS.has('c4_nefi'));
 });
 
-test('すすみぐあい: c4_mirror → c4_zaid → c4_letter（→ c4_duna_gate）。目標・仲間会話・地図の しるし。Step 4 の さいごの 文も なおる', () => {
+test('すすみぐあい: c4_mirror → c4_zaid → c4_letter（→ c4_duna_gate）。目標・仲間会話・地図の しるし。Step 4 の 最後の 文も なおる', () => {
   // Step 6 で うしろに たした（c4_duna 〜。test/ch4-duna.test.js）
   const mi = CH4_STEPS.indexOf('c4_mirror');
   assert.deepEqual(CH4_STEPS.slice(mi, mi + 3), ['c4_mirror', 'c4_zaid', 'c4_letter']);
@@ -554,7 +554,7 @@ test('家族で: 夜は リーダーの 時計。手伝いの 人が とびら�
     return null;
   };
   const ctx1 = await pump('zaid_minister');
-  assert.ok(ctx1, 'ふたりで ザイードと 戦う');
+  assert.ok(ctx1, '二人で ザイードと 戦う');
   assert.ok(ctx1.battle.allies.length >= 2);
   const real = ctx1.battle.enemies.find((e) => e.shade);
   ctx1.battle.damage(ctx1.battle.allies[0], real, real.hp, evOf(ctx1.battle.allies[0]), { element: 'phys' });

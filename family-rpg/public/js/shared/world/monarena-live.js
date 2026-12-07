@@ -224,7 +224,7 @@ export function tickMonLive(world) {
         continue;
       }
       if (age > LIVE_GO_MS) {
-        const t = '戦いのじゅんびが、うまくいかなかった…';
+        const t = '戦いの準備が、うまくいかなかった…';
         endMatch(world, m, t, t);
         continue;
       }

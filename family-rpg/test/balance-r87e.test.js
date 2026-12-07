@@ -41,7 +41,7 @@ test('式: powScaleDual は A班の 前の 式（頭打ちで 止まる）', () 
   near(powScaleOf(900, { thr: 90 }, true), powScaleFor({ side: 'ally' }, 900, { thr: 90 }));
 });
 
-test('合体技の 強さ: 魔力が 頭打ちを 大きく こえた 味方でも、A班の 前と 同じ 数（ひとりの 呪文は のびる）', () => {
+test('合体技の 強さ: 魔力が 頭打ちを 大きく こえた 味方でも、A班の 前と 同じ 数（一人の 呪文は のびる）', () => {
   const { b, hina, tg } = duo();
   const id = 'merami';
   const e = ABILITIES[id].effect;
@@ -60,7 +60,7 @@ test('合体技の 強さ: 魔力が 頭打ちを 大きく こえた 味方で�
     assert.equal(skillEstimate(b, hina, id, tg), capEst, `見つもり 魔力 ${mag}`);
     assert.equal(memberPower(b, hina, [id], tg), capPow, `memberPower 魔力 ${mag}`);
     const solo = b.calcMagic(hina, tg, { ...e, element: undefined }, 1, true).dmg;
-    assert.ok(solo > capSolo, `ひとりの 呪文は のびる（魔力 ${mag}: ${capSolo} → ${solo}）`);
+    assert.ok(solo > capSolo, `一人の 呪文は のびる（魔力 ${mag}: ${capSolo} → ${solo}）`);
   }
   // 合体技の ダメージの 見つもり（dualPower）も 同じ
   hina.mag = e.thr + 150;
@@ -70,7 +70,7 @@ test('合体技の 強さ: 魔力が 頭打ちを 大きく こえた 味方で�
   assert.equal(dualPower(b, [hina], tg, part, 2), d0);
 });
 
-test('合体技の 回復: 回復魔力が 頭打ちを 大きく こえても、A班の 前と 同じ 数（ひとりの 回復は のびる）', () => {
+test('合体技の 回復: 回復魔力が 頭打ちを 大きく こえても、A班の 前と 同じ 数（一人の 回復は のびる）', () => {
   const { mina } = duo();
   const id = 'behoimi';
   const e = ABILITIES[id].effect;
@@ -80,5 +80,5 @@ test('合体技の 回復: 回復魔力が 頭打ちを 大きく こえても�
     near(memberHeal(mina, [id]), mid * oldScale(pow, e), `回復魔力 ${pow}`);
   }
   mina.healPow = e.thr + 1200;
-  near(powScaleFor(mina, mina.healPow, e), 3, 'ひとりの 回復は ＋1.0 まで のびる');
+  near(powScaleFor(mina, mina.healPow, e), 3, '一人の 回復は ＋1.0 まで のびる');
 });

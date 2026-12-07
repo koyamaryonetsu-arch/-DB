@@ -31,7 +31,7 @@ export const MONSTERS_PHANTOM = {
     race: 'beast', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { bolt: 1.35, wind: 0.3, ice: 1.1, dark: 0.8, poison: 0.6, sleep: 0.6, confuse: 0.6 }, drops: { common: ['jou_herb', 10], rare: ['seed_agi', 108] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_gc_wing', cond: 'notRecent:m_gc_wing' }, { w: 2, id: 'm_gc_dive' }, { w: 2, id: 'm_gc_feather' }],
-    desc: '黒い雲をまとった、大きなカラス。風のつばさで、みんなをあおぐ。かみなりの羽にさされると、体がしびれる。雷がよく効く。',
+    desc: '黒い雲をまとった、大きなカラス。風の翼で、みんなをあおぐ。かみなりの羽にさされると、体がしびれる。雷がよく効く。',
   },
   // 風車の番人: 影の城の 風車を 守る、石と 木の 番人。風車の はねの うでで なぎはらう
   mill_keeper: {
@@ -69,7 +69,7 @@ export const MONSTERS_PHANTOM = {
   },
   // 黒ほのおの騎士: 黒い 炎を まとった よろいの 騎士。イグニアの 城を 守る
   blackflame_knight: {
-    name: '黒ほのおの騎士', lv: 53, hp: 1620, mp: 100, str: 232, def: 204, agi: 70, mag: 170, exp: 1400, gold: 660,
+    name: '黒炎の騎士', lv: 53, hp: 1620, mp: 100, str: 232, def: 204, agi: 70, mag: 170, exp: 1400, gold: 660,
     race: 'demon', size: 'l', hit: 'slash', region: 6,
     resist: { fire: 0.2, ice: 1.3, dark: 0.5, light: 1.1, poison: 0.3, sleep: 0.3, confuse: 0.3 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 108] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_bk_slash' }, { w: 2, id: 'm_bk_wall', cond: 'notRecent:m_bk_wall' }],
@@ -91,7 +91,7 @@ export const MONSTERS_PHANTOM = {
     race: 'dragon', size: 'l', hit: 'bite', region: 6,
     resist: { bolt: 1.3, ice: 0.5, fire: 0.6, poison: 0.3, sleep: 0.5, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_hp', 120] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_ss_bite' }, { w: 2, id: 'm_ss_coil', cond: 'notRecent:m_ss_coil' }, { w: 2, id: 'm_ss_tide', cond: 'notRecent:m_ss_tide' }],
-    desc: '水の階の水路にひそむ、大きなへび。かみつき、しめつけて、うずしおをおこす。雷がよく効く。',
+    desc: '水の階の水路にひそむ、大きなへび。かみつき、しめつけて、渦潮をおこす。雷がよく効く。',
   },
   // あわの歌姫: 水の あわから 生まれた 歌姫。ねむりの 歌と いやしの 歌を うたう
   foam_siren: {
@@ -147,9 +147,9 @@ export const MONSTERS_PHANTOM = {
     ],
     phases: [
       { hpBelow: 0.5, msg: ['イグニアのまぼろし「ふふ…この炎で、もやしつくしてあげる！」'], buff: { atk: 1.15 }, summon: [PHANTOM_FLAME, PHANTOM_FLAME] },
-      { hpBelow: 0.2, msg: ['イグニアのまぼろしの炎のつばさが、ゆらぎ始めた…！', '守りが弱くなった！'], debuff: { def: 0.75 } },
+      { hpBelow: 0.2, msg: ['イグニアのまぼろしの炎の翼が、ゆらぎ始めた…！', '守りが弱くなった！'], debuff: { def: 0.75 } },
     ],
-    desc: '影の城が写した、炎の魔女イグニアのまぼろし。かげ火を呼び出す。つばさを広げたら大炎の前触れ。そのとき、のこっているかげ火をすいこんで、大炎が強くなる。かげ火は氷がよく効く。',
+    desc: '影の城が写した、炎の魔女イグニアのまぼろし。かげ火を呼び出す。翼を広げたら大炎の前触れ。そのとき、のこっているかげ火をすいこんで、大炎が強くなる。かげ火は氷がよく効く。',
   },
   // ── 12階: モルガナのまぼろし（水の ふういんの とびらの 前。3人の うち 1人が 本物）──
   // castle.tide … 水かさ（max … いっぱい・down … 水の衣を 雷で はじいた ときに 下がる ぶん）

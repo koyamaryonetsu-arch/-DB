@@ -5,7 +5,7 @@ export const SD_POTIONS = {
   sd_deep_water: {
     name: '地底の泉の水', type: 'use', price: 1200, target: 'ally', battle: true, field: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [400, 450], fixed: true }, { type: 'mpHeal', base: [80, 90] }] },
-    desc: 'ひみつのダンジョンのおくでくんだ水。1人のHPを400ほど、MPを80ほど回復する。',
+    desc: '秘密のダンジョンのおくでくんだ水。1人のHPを400ほど、MPを80ほど回復する。',
   },
   sd_star_water: {
     name: '星くずの聖水', type: 'use', price: 1500, target: 'ally', battle: true, field: true,

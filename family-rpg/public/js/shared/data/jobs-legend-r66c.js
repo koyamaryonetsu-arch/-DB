@@ -15,7 +15,7 @@ export const LEGEND_R66C_JOBS = {
   // キャリア組 → 総理大臣（キャリア組と ほかの 超級職 1つ）
   souri: {
     id: 'souri', name: '総理大臣', kana: 'そうりだいじん', short: '総理', tier: 3, req: ['career'], reqSuper: 1, family: 'tech', color: '#3a2f6a',
-    desc: '国のいちばん上に立って、みんなを引っ張るリーダー。キャリア組と、ほかの超級職を1つきわめた者だけがなれる。国を動かす号令で、仲間全員を大きく強くする。',
+    desc: '国の一番上に立って、みんなを引っ張るリーダー。キャリア組と、ほかの超級職を1つきわめた者だけがなれる。国を動かす号令で、仲間全員を大きく強くする。',
     mods: { hp: 1.6, mp: 1.5, str: 1.25, def: 1.5, agi: 1.2, mag: 1.4, heal: 1.35 },
     weapons: ['dagger', 'staff', 'spear', 'sword', 'fan', 'none'], shield: true, armor: ['cloth', 'robe', 'heavy'], helm: true,
     perLv: { def: 1, mp: 1, heal: 1 },
@@ -24,7 +24,7 @@ export const LEGEND_R66C_JOBS = {
   // 社長 か たたき上げ社長 → 会長（どちらか 1つを きわめる）
   kaichou: {
     id: 'kaichou', name: '会長', kana: 'かいちょう', short: '会長', tier: 3, req: ['shacho', 'tatakiage'], family: 'tech', color: '#c89a2a',
-    desc: 'いくつもの会社をたばねる、グループのいちばん上の人。社長とたたき上げ社長の両方をきわめた者だけがなれる。お金を力に変えて、お札で敵をけちらし、ボディーガードをやとって仲間を守る。戦いで手に入るお金もとてもふえる。',
+    desc: 'いくつもの会社をたばねる、グループの一番上の人。社長とたたき上げ社長の両方をきわめた者だけがなれる。お金を力に変えて、お札で敵をけちらし、ボディーガードをやとって仲間を守る。戦いで手に入るお金もとてもふえる。',
     mods: { hp: 1.7, mp: 1.4, str: 1.5, def: 1.6, agi: 1.25, mag: 1.0, heal: 1.3 },
     weapons: ['dagger', 'staff', 'fan', 'sword', 'axe', 'none'], shield: true, armor: ['cloth', 'robe', 'heavy', 'gi'], helm: true,
     perLv: { hp: 1, str: 1, def: 1 },
@@ -44,7 +44,7 @@ export const LEGEND_R66C_JOBS = {
   // 黒の組織 → あの方（黒の組織と ほかの 超級職 1つ）
   ano_kata: {
     id: 'ano_kata', name: 'あの方', kana: 'あのかた', short: 'あの方', tier: 3, req: ['black_org'], reqSuper: 1, family: 'tech', color: '#2a1a2e',
-    desc: 'だれも顔を知らない、なぞの組織のボス。黒の組織と、ほかの超級職を1つきわめた者だけがなれる。ひみつのメールで組織を動かし、あやしい薬やカラスの群れで、敵をどんどん弱らせる。',
+    desc: 'だれも顔を知らない、なぞの組織のボス。黒の組織と、ほかの超級職を1つきわめた者だけがなれる。秘密のメールで組織を動かし、あやしい薬やカラスの群れで、敵をどんどん弱らせる。',
     mods: { hp: 1.7, mp: 1.5, str: 1.6, def: 1.45, agi: 1.55, mag: 1.0, heal: 0.9 },
     weapons: ['dagger', 'sword', 'whip', 'staff', 'none'], shield: false, armor: ['cloth', 'gi', 'robe'], helm: true,
     perLv: { str: 1, agi: 1, mp: 1 },
@@ -54,7 +54,7 @@ export const LEGEND_R66C_JOBS = {
 
 // 神殿の うわさ（jobs.js の JOB_HINTS に まぜる）
 export const LEGEND_R66C_HINTS = {
-  souri: 'キャリア組と、ほかの超級職を1つきわめた者は、国のいちばん上に立てるらしい…',
+  souri: 'キャリア組と、ほかの超級職を1つきわめた者は、国の一番上に立てるらしい…',
   kaichou: '社長とたたき上げ社長の両方をきわめた者は、いくつもの会社をたばねる会長になれるらしい…',
   hatarakikata: 'ブラックきぎょうの星と、ほかの超級職を1つきわめた者は、定時で帰る働き方の星になれるらしい…',
   ano_kata: '黒の組織と、ほかの超級職を1つきわめた者は、組織のボス「あの方」になれるらしい…',

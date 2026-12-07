@@ -133,7 +133,7 @@ export const JOB8_ABILITIES = {
   ht_ikiyou: {
     name: '生きようとする心', kana: 'いきようとするこころ', kind: 'skill', job: 'hiten', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [110, 135], thr: 50 }, { type: 'buff', stat: 'atk', mult: 1.35, dur: 40 }] },
-    desc: '生きようとする心が、何よりも強い力になる。仲間全員のHPを回復して、攻撃力も上がる。', cast: '{a}「生きようとする心こそが、いちばん強い力だ」', anim: 'heal2',
+    desc: '生きようとする心が、何よりも強い力になる。仲間全員のHPを回復して、攻撃力も上がる。', cast: '{a}「生きようとする心こそが、一番強い力だ」', anim: 'heal2',
   },
   ht_yomi: {
     name: '先を読む目', kana: 'さきをよむめ', kind: 'skill', job: 'hiten', mp: 14, target: 'enemies', role: 'sup',

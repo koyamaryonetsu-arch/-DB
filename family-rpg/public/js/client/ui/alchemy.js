@@ -60,10 +60,10 @@ function potBox(game, pot) {
   box.append(el('div', { class: 'hd', text: '錬金がまの中' }));
   box.append(el('div', { class: 'al-slots' }, ...(pot.ins || []).map((id) => el('span', { class: 'al-slot', text: nameOf(id) }))));
   box.append(el('div', { html: `できる物: ${pot.known ? rareNameHtml(pot.out) : '？？？'}` }));
-  if (pot.lb) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}が限界とっぱする（★${pot.lb}）` }));
+  if (pot.lb) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}が限界突破する（★${pot.lb}）` }));
   else if (pot.merge) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}のきたえられる回数が1ふえる` }));
   box.append(el('div', { class: 'al-steps', text: `あと${pot.left}歩ほど` }));
-  box.append(el('div', { class: 'small muted', text: '歩いていると完成する。' }), el('div', { class: 'small muted', text: '（できたら知らせが出て、ふくろに入る）' }));
+  box.append(el('div', { class: 'small muted', text: '歩いていると完成する。' }), el('div', { class: 'small muted', text: '（できたら知らせが出て、袋に入る）' }));
   return box;
 }
 
@@ -140,7 +140,7 @@ async function potLoop(game, ct) {
       { label: '自分で入れてみる', value: 'try', disabled: !!pot },
       { label: '装備に効果をつける', value: 'enchant' },
       { label: 'やめる', value: 'exit' },
-    ], { back: null, onMove: (x) => { if (x?.value === 'try') ct.info(el('div', { class: 'detail', text: 'ふくろの物を2〜3こ入れてみる。\nうまくいけば、新しいレシピになる。\n（はずれは入れられない）' })); else if (x?.value === 'enchant') ct.info(el('div', { class: 'detail', text: ENCHANT_HELP })); else if (pot) ct.info(potBox(game, pot)); } });
+    ], { back: null, onMove: (x) => { if (x?.value === 'try') ct.info(el('div', { class: 'detail', text: '袋の物を2〜3こ入れてみる。\nうまくいけば、新しいレシピになる。\n（はずれは入れられない）' })); else if (x?.value === 'enchant') ct.info(el('div', { class: 'detail', text: ENCHANT_HELP })); else if (pot) ct.info(potBox(game, pot)); } });
     if (ct.closed || !cmd || cmd.value === 'exit') return;
     if (cmd.value === 'enchant') {
       await enchantLoop(game, ct);
@@ -154,7 +154,7 @@ async function potLoop(game, ct) {
 }
 
 // ───── 第64回 ⑥c・第65回: 装備に 効果を つける（data/gear-fx.js。すぐ できる。効果は ランダム）─────
-const ENCHANT_HELP = '装備（★2から）に、素材で効果をつける。\n効果のしゅるいと強さは、入れてみるまでわからない。レア度が高いほど強い効果が出やすい。\n同じ効果が出ると強くなる。限界とっぱすると、効果を2つつけられる。';
+const ENCHANT_HELP = '装備（★2から）に、素材で効果をつける。\n効果のしゅるいと強さは、入れてみるまでわからない。レア度が高いほど強い効果が出やすい。\n同じ効果が出ると強くなる。限界突破すると、効果を2つつけられる。';
 const SLOT_ORDER = ['weapon', 'armor', 'shield', 'head'];
 async function enchantLoop(game, ct) {
   const team = myTeam(game);
@@ -252,7 +252,7 @@ async function recipeLoop(game, ct, busy) {
     const pick = await ct.pick(rows, {
       start: Math.min(idx, rows.length - 1),
       onMove: (x) => ct.info(!x ? null : x.value === MERGE_RECIPE
-        ? el('div', { class: 'detail', text: `同じ武具（武器・よろい・たて・頭）を2つ入れると、きたえられる回数が1ふえる。\n（1つの装備で${CAP_UP_MAX}回まで。レア度は変わらない。きたえた回数が多いほうが残る）\n${CAP_UP_MAX}回ふやしたあとは、上限まできたえた物を2つ入れると限界とっぱ（★${LB_MAX}まで）。` })
+        ? el('div', { class: 'detail', text: `同じ武具（武器・よろい・たて・頭）を2つ入れると、きたえられる回数が1ふえる。\n（1つの装備で${CAP_UP_MAX}回まで。レア度は変わらない。きたえた回数が多いほうが残る）\n${CAP_UP_MAX}回ふやしたあとは、上限まできたえた物を2つ入れると限界突破（★${LB_MAX}まで）。` })
         : recipeBox(game, x.value)),
     });
     if (ct.closed || !pick) return false;
@@ -286,10 +286,10 @@ function mergeInfo(game, m) {
   if (info) box.append(info);
   const top = maxPlus(m.base, game.me);
   const note = m.lb
-    ? `限界とっぱ（★${m.lb}）！${m.lb === 1 ? '\n錬金の効果を2つつけられるようになる。' : '\nもう1回きたえたぶん強くなる。'}`
-    : m.why === 'capMax' ? `回数はもうふやせない。\n上限（+${top}）まできたえた物を2つ入れると、限界とっぱできる。`
-      : m.why === 'lbMax' ? `もう★${LB_MAX}まで限界とっぱしている。`
-        : m.why === 'rebirth' ? '生まれ変わる武器は、限界とっぱできない。' : '';
+    ? `限界突破（★${m.lb}）！${m.lb === 1 ? '\n錬金の効果を2つつけられるようになる。' : '\nもう1回きたえたぶん強くなる。'}`
+    : m.why === 'capMax' ? `回数はもうふやせない。\n上限（+${top}）まできたえた物を2つ入れると、限界突破できる。`
+      : m.why === 'lbMax' ? `もう★${LB_MAX}まで限界突破している。`
+        : m.why === 'rebirth' ? '生まれ変わる武器は、限界突破できない。' : '';
   if (note) box.append(el('div', { class: 'detail', text: note }));
   return box;
 }
@@ -314,7 +314,7 @@ async function mergeLoop(game, ct) {
     const m = list[pick.value];
     const top = maxPlus(m.base, game.me);
     const yes = await ct.ask(m.lb
-      ? `${insText(m.ids)}を入れる？\n（${nameOf(m.ids[0])}が限界とっぱして、${nameOf(m.out)}になる）`
+      ? `${insText(m.ids)}を入れる？\n（${nameOf(m.ids[0])}が限界突破して、${nameOf(m.out)}になる）`
       : `${insText(m.ids)}を入れる？\n（${nameOf(m.base)}は+${top}→+${top + 1}まできたえられるようになる）`);
     if (ct.closed) return false;
     if (yes === 0 && await put(game, ct, m.ids)) return true;

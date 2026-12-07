@@ -104,7 +104,7 @@ test('掛け合わせ技は 技を 覚えただけでは 覚えない（ひら�
   assert.ok(opts.some((o) => o.name === 'メラ大地斬'));
 });
 
-test('魔法剣で こうげきできる（魔法戦士 だけ。戦士の ままでは つかえない）', () => {
+test('魔法剣で 攻撃できる（魔法戦士 だけ。戦士の ままでは つかえない）', () => {
   const w = char('warrior', 8, 3, 'w');
   changeJob(w, 'mage');
   changeJob(w, 'warrior');

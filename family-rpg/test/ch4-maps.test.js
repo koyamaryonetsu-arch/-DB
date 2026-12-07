@@ -40,7 +40,7 @@ function near(r, x, y, d = 1) {
 const HAM = SOUTH_PLACES.hamil;
 const ARRIVE = [Math.floor(SOUTH_ARRIVE.x), Math.floor(SOUTH_ARRIVE.y)];
 
-test('第4章: マップが ぜんぶ ある', () => {
+test('第4章: マップが 全部 ある', () => {
   for (const id of CH4_MAPS) assert.ok(MAPS[id], id);
   assert.equal(MAPS.south.kind, 'field');
   assert.equal(MAPS.north_well.kind, 'dungeon');
@@ -84,7 +84,7 @@ test('コガネ地方: 北の海辺から 村・井戸・小さな オアシス�
   for (let x = 0; x < SOUTH_W; x++) assert.notEqual(effectiveTile(m, x, STORM_Y[0], hasOf([STORM_FLAG, STORM_END_FLAG])), T.SANDSTORM, `${x}`);
 });
 
-test('第4章: 人・宝箱・かんばん・しかけ・ワープが ただしく、ぜんぶ 行ける', () => {
+test('第4章: 人・宝箱・看板・しかけ・ワープが ただしく、全部 行ける', () => {
   const ALL = ['c4_start', 'c4_arrive', 'c4_hamil', 'c4_nadim', 'c4_well', 'c4_ami', 'c4_canal'];
   for (const id of CH4_MAPS) {
     const m = MAPS[id];
@@ -165,7 +165,7 @@ test('コガネ地方: ルーラ・帰り道の羽で ハミルへ 行ける（�
   assert.deepEqual([rx, ry, rw, rh], [HAM.x, HAM.y, HAM.w, HAM.h], '村に 入ると 行ったことに なる');
 });
 
-test('砂漠: 夜だけ 月のゆうれいが 出る（昼の 出現表には 出ない）', () => {
+test('砂漠: 夜だけ 月の幽霊が 出る（昼の 出現表には 出ない）', () => {
   const species = (table) => (ENCOUNTER_TABLES[table] || []).flatMap((e) => e.group.map((g) => g[0]));
   const dayZones = ['s_coast', 's_dune', 's_oasis', 's_well'];
   for (const z of dayZones) assert.ok(!species(z).includes('moon_ghost'), `${z}: 昼は 出ない`);

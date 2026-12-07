@@ -22,7 +22,7 @@ async function hero(job = 'warrior', level = 20) {
 const lastMenu = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
-test('さいきょう装備の 見こみ: 何が 何に 変わるか・強さの 前と 後（ふくろも 装備も かえない）', async () => {
+test('さいきょう装備の 見こみ: 何が 何に 変わるか・強さの 前と 後（袋も 装備も かえない）', async () => {
   const { s } = await hero('warrior');
   const me = s.char;
   Object.assign(me.equip, { weapon: 'wood_sword', armor: 'cloth', shield: null, head: null });
@@ -176,7 +176,7 @@ test('装備を えらぶ まど: その 人が 装備できる 物だけ（職�
   assert.deepEqual(ids(slime, 'weapon', others), []);
 });
 
-test('装備を えらぶ まど: 入手順は ふくろの じゅん、強さ順は みんなさいきょう装備と おなじ くらべかた（いちばん 上が さいきょう装備の 物）', () => {
+test('装備を えらぶ まど: 入手順は 袋の じゅん、強さ順は みんなさいきょう装備と おなじ くらべかた（一番 上が さいきょう装備の 物）', () => {
   assert.deepEqual(GEAR_SORTS, { got: '入手順', power: '強さ順' });
   // 戦士の 武器: 攻撃力の 高い じゅん
   const w = mkChar('warrior', { equip: { weapon: 'wood_sword', armor: 'cloth' } });
@@ -185,7 +185,7 @@ test('装備を えらぶ まど: 入手順は ふくろの じゅん、強さ�
   assert.deepEqual(sortGearChoices(list, 'got').map((x) => x.id), bag.items.map((e) => e.id), '入手順');
   const power = sortGearChoices(list, 'power').map((x) => x.id);
   assert.deepEqual(power, ['silver_sword', 'iron_axe', 'iron_sword', 'stone_axe', 'bronze_sword'], '強さ順');
-  assert.equal(bestEquipPlan([{ key: 'w', char: w }], bag)[0].changes.find((x) => x.slot === 'weapon').to, power[0], 'いちばん 上は さいきょう装備と おなじ');
+  assert.equal(bestEquipPlan([{ key: 'w', char: w }], bag)[0].changes.find((x) => x.slot === 'weapon').to, power[0], '一番 上は さいきょう装備と おなじ');
   const atk = (id) => computeStats({ ...w, equip: { ...w.equip, weapon: id } }).atk;
   for (let i = 1; i < power.length; i++) assert.ok(atk(power[i - 1]) >= atk(power[i]), `${power[i - 1]} の 攻撃力 >= ${power[i]}`);
   assert.deepEqual(list.map((x) => x.id), bag.items.map((e) => e.id), 'もとの ならびは かえない');

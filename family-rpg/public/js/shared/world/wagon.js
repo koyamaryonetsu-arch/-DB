@@ -180,7 +180,7 @@ export function arrangeWagon(world, s, msg) {
   return { ok: true, text: '総入れ替えをした！' };
 }
 
-const stowText = (list) => (list?.length ? `\n（装備していた${list.slice(0, 3).join('・')}${list.length > 3 ? 'など' : ''}はふくろにしまった）` : '');
+const stowText = (list) => (list?.length ? `\n（装備していた${list.slice(0, 3).join('・')}${list.length > 3 ? 'など' : ''}は袋にしまった）` : '');
 
 function toWagonText(r) {
   if (!r.ok) return '';
@@ -404,7 +404,7 @@ function swapAll(world, s, ctx, actor, all, no) {
   const c = s.char;
   const p = world.parties.get(ctx.partyId);
   const meIn = b.allies.some((a) => ctx.actorMap[a.id]?.type === 'human' && ctx.actorMap[a.id].sid === s.id);
-  if (!meIn) return no('自分が馬車にいる時は、ひとりずつ入れ替えよう');
+  if (!meIn) return no('自分が馬車にいる時は、一人ずつ入れ替えよう');
   if (!Array.isArray(all)) return no('ならべかたがおかしいみたい');
   const want = all.map(String);
   const seats = b.allies.filter((a) => ownKeyOf(ctx, c, a)).sort((x, y) => (x.slot ?? 0) - (y.slot ?? 0));

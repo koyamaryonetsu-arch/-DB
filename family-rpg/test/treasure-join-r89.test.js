@@ -114,7 +114,7 @@ const lastRes = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 const ctxOf = (world, bot) => [...world.battles.values()].find((b) => b.sids.includes(bot.s.id));
 
 // ───────────── 宝の地図: もらった その 場で えらぶ ─────────────
-test('第89回: 戦いで 拾った 地図が いっぱい → けっかの 中で えらぶ（サーバーは「えらんで いる」と 知って いる）', { timeout: 60000 }, async () => {
+test('第89回: 戦いで 拾った 地図が いっぱい → 結果の 中で えらぶ（サーバーは「えらんで いる」と 知って いる）', { timeout: 60000 }, async () => {
   const { world, kid, ck } = await family(21);
   fill(world, ck);
   const ids0 = ck.treasureMaps.map((t) => t.id);
@@ -124,7 +124,7 @@ test('第89回: 戦いで 拾った 地図が いっぱい → けっかの 中�
   const pid = ck.tmPending[0].id;
   assert.ok(end.lines.some((l) => /宝の地図を拾った/.test(l)), '「宝の地図を拾った！」の 行');
   assert.ok(!end.lines.some((l) => /あとで/.test(l)), '「あとで」は ない');
-  assert.deepEqual((end.tmAsk || []).map((t) => t.id), [pid], 'けっかの 中で 聞く 地図');
+  assert.deepEqual((end.tmAsk || []).map((t) => t.id), [pid], '結果の 中で 聞く 地図');
   assert.equal(kid.s.busy, 'tmfull', 'えらんで いる 間は サーバーが 知って いる');
   // けっかを 閉じても、えらぶまでは「えらんで いる」
   kid.send({ t: 'resultDone' });
@@ -172,7 +172,7 @@ test('第89回: 家族と いっしょの 戦い → えらぶ 人は リーダ�
   const kend = kid.battles.pop();
   assert.equal(ck.tmPending?.length, 1, 'ユイは あずかりに 入る');
   assert.ok(papa.battles.pop().lines.length > 0, 'パパにも 読む 行が ある（ふだんは 仲間が パパに ついて 閉じる）');
-  assert.ok(kend.tmAsk?.length, 'ユイは けっかの 中で えらぶ');
+  assert.ok(kend.tmAsk?.length, 'ユイは 結果の 中で えらぶ');
   assert.ok(!kend.followLeader, 'リーダーが 閉じても ユイの まどは 閉じない');
   papa.send({ t: 'resultDone' });
   assert.ok(!kid.msgs.some((m) => m.t === 'resultClose'), 'ユイには「閉じる」が とどかない');
@@ -371,18 +371,18 @@ test('H4: 追跡で 止まる 所（リーダーから 1.4）＋ 通信の ず�
   assert.ok(kid.inBattle);
 });
 
-test('H5: 前の 戦いの けっかを 読んで いる 間に ボスが 始まっても、だいほんに 入って いっしょに 戦う', { timeout: 60000 }, async () => {
+test('H5: 前の 戦いの 結果を 読んで いる 間に ボスが 始まっても、だいほんに 入って いっしょに 戦う', { timeout: 60000 }, async () => {
   const { world, papa, kid } = await family(35);
   kid.keepResult = true;
   await winWithMap(world, kid, FIELD.x + 2, FIELD.y); // 地図は いっぱいで ない（あずかりは ない）
-  assert.ok(kid.s.reading, 'けっかを 読んで いる');
+  assert.ok(kid.s.reading, '結果を 読んで いる');
   place(papa, FIELD.x, FIELD.y);
   runScript(world, papa.s, storyScript([['battle', 'argos']]), { story: true });
   await until(world, [papa, kid], () => papa.inBattle);
   assert.ok(kid.inBattle, '読んで いた ユイも いっしょに 戦う');
 });
 
-test('ほかの 原因: とちゅうから 入った 物語の 戦いの あと、サーバーで「だいほん中」の まま 動けなく ならない（2つめの 戦いにも 入れる）', { timeout: 60000 }, async () => {
+test('ほかの 原因: 途中から 入った 物語の 戦いの あと、サーバーで「だいほん中」の まま 動けなく ならない（2つめの 戦いにも 入れる）', { timeout: 60000 }, async () => {
   const { world, papa, kid } = await family(36);
   kid.s.busy = 'shop';
   runScript(world, papa.s, storyScript([['battle', 'argos'], ['say', null, 'まだ終わらない！'], ['battle', 'argos']]), { story: true });

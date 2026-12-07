@@ -382,7 +382,7 @@ function eat(b, c, ev) {
   } else {
     k.soups++;
     c.telegraph = SOUP;
-    ev.lines.push(`${c.name}「…か、か、か…」（顔が真っ赤だ！次に、ほのおが来る…！）`);
+    ev.lines.push(`${c.name}「…か、か、か…」（顔が真っ赤だ！次に、炎が来る…！）`);
   }
   ev.c9kEat = { id: c.id, dish: d.id, kind };
   ev.warn = true;

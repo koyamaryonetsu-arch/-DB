@@ -12,7 +12,7 @@ import { C7_KEY_ITEMS, C7_KEY_KANA } from './items-c7-key.js';
 export const CH6_KEY_ITEMS = {
   toki_glass: {
     name: '時の砂時計', type: 'key', hourglass: true,
-    desc: '光の砂が流れる、ふしぎな砂時計。時の精トキネがやどっている。「時の組」がある場所で使うと、いる場所のまま、千年前と今を行き来できる。町や家の中では使えない。',
+    desc: '光の砂が流れる、不思議な砂時計。時の精トキネがやどっている。「時の組」がある場所で使うと、いる場所のまま、千年前と今を行き来できる。町や家の中では使えない。',
   },
   star_seedling: {
     name: '星の木のなえ', type: 'key',

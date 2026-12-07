@@ -62,7 +62,7 @@ const has = (ev, text) => [...ev.lines, ...(ev.postLines || [])].some((l) => l.i
 const dmgTo = (ev, t) => (ev.results || []).filter((r) => r.id === t.id).reduce((s, r) => s + (r.dmg || 0), 0);
 
 // ───────────── データ ─────────────
-test('魔物: 里の まわり 3・迷宮 1〜3階 3・4〜6階 2 の 新しい 魔物 8しゅ（Lv45〜48・空の レアの 地方 6）と ノクトの影。技も ぜんぶ ある', () => {
+test('魔物: 里の まわり 3・迷宮 1〜3階 3・4〜6階 2 の 新しい 魔物 8しゅ（Lv45〜48・空の レアの 地方 6）と ノクトの影。技も 全部 ある', () => {
   assert.deepEqual(NEW.sort(), [...VILLAGE, ...MEMORY, ...DEEP].sort());
   for (const id of NEW) {
     const m = MONSTERS[id];
@@ -142,7 +142,7 @@ test('出現表と きまった 戦い: 名前の 約束（t5_village・t5_memor
   assert.ok(f.boss && f.canFlee === false && !f.loseOk);
 });
 
-test('里の 店（ランク8の 上の ほう・★1・きたえられない）: 武器は 10しゅるい ぜんぶ・防具・道具。ハネノの 店より 少し 強い', () => {
+test('里の 店（ランク8の 上の ほう・★1・きたえられない）: 武器は 10しゅるい 全部・防具・道具。ハネノの 店より 少し 強い', () => {
   const cats = HOSHIYOMI_SHOP_WEAPONS.map((id) => ITEMS[id].cat);
   assert.deepEqual(cats.sort(), ['axe', 'bat', 'boomerang', 'claw', 'dagger', 'fan', 'spear', 'staff', 'sword', 'whip']);
   for (const id of [...HOSHIYOMI_SHOP_WEAPONS, ...HOSHIYOMI_SHOP_ARMOR]) {
@@ -200,7 +200,7 @@ test('錬金: この章の 素材（星の砂・影のしずく）の レシピ 
   assert.ok(ITEMS.hoshi_great_staff.bonus.mag > ITEMS.hoshi_staff.bonus.mag);
 });
 
-test('影の王: たましいすい × ひとがたの影（か 悪魔系の S ＋ S）＋ 影星のペンダント → ボス級（SS）。配合でしか 会えない・ランク配合では 生まれない', () => {
+test('影の王: 魂すい × ひとがたの影（か 悪魔系の S ＋ S）＋ 影星のペンダント → ボス級（SS）。配合でしか 会えない・ランク配合では 生まれない', () => {
   const sk = 'ss_shadow_king';
   assert.ok(MONSTERS[sk] && MONSTERS[sk] === MONSTERS_BOSS[sk] && MONSTERS[sk].breedOnly && !MONSTERS[sk].boss);
   assert.equal(MONSTERS[sk].name, '影の王');
@@ -272,7 +272,7 @@ test('まね: mimicEvery 回 動くと かならず「影のまね」（ちが�
   assert.ok(copied > 5 && copied < 35, `${copied}`);
 });
 
-test('見切り: まねられた 人の 攻撃は ダメージが 半分（ことばは さいしょの 数回）。ほかの 人・合体技は そのまま', () => {
+test('見切り: まねられた 人の 攻撃は ダメージが 半分（言葉は さいしょの 数回）。ほかの 人・合体技は そのまま', () => {
   const { b, m, a } = battle({ seed: 9 });
   const who = b.get(m.mimic.of);
   const other = a.find((x) => x !== who && x.atk > 100) || a.find((x) => x !== who);
@@ -317,7 +317,7 @@ test('前触れ: 合体技を 見た 影は、次に かならず「きずなく
   assert.notEqual(c3.id, BOND_BREAK);
 });
 
-test('きずなくだき: 合体技の よやくは、組の だれも 身を 守って いないと くだかれる（ゲージ 0・影が 強く なる）。守って いれば 守れる。身を 守ると ダメージ 半分', () => {
+test('きずなくだき: 合体技の 予約は、組の だれも 身を 守って いないと くだかれる（ゲージ 0・影が 強く なる）。守って いれば 守れる。身を 守ると ダメージ 半分', () => {
   for (const guard of [false, true]) {
     const { b, m, a } = battle({ seed: 21 });
     m.atk = 300;
@@ -344,7 +344,7 @@ test('きずなくだき: 合体技の よやくは、組の だれも 身を �
       assert.equal(a[0].atb, 0);
       assert.ok(a.every((x) => x.dualTarget !== a[0].id));
       assert.equal(ev.nsBond.broke, 1);
-      assert.ok(has(ev, '合体技のよやくが、くだかれた'));
+      assert.ok(has(ev, '合体技の予約が、くだかれた'));
       assert.ok(m.buffs.atk, '影が 強く なる');
     }
     assert.ok(ev.results.filter((x) => x.dmg > 0).length >= 2, 'みんなに ダメージ');
@@ -396,7 +396,7 @@ test('オートの 仲間（ふつう）は 何も かわらない。知って�
   assert.ok(plain === null || plain.type === 'defend');
 });
 
-test('シミュレーション: tools/sim-nocto.mjs（超級職 4人。完全オート／知っている）。さいごまで 戦える・知っている 人は 合体技', () => {
+test('シミュレーション: tools/sim-nocto.mjs（超級職 4人。完全オート／知っている）。最後まで 戦える・知っている 人は 合体技', () => {
   assert.deepEqual(noctoParty(47).map((c) => c.job), ['hero', 'daikenja', 'god_hand', 'high_priest']);
   for (const k of Object.values(NOCTO_KIT)) for (const id of k) assert.ok(id === null || ITEMS[id], id);
   for (const know of [false, true]) {
@@ -408,7 +408,7 @@ test('シミュレーション: tools/sim-nocto.mjs（超級職 4人。完全オ
   }
 });
 
-test('きまった 戦い nocto_shadow: 台本の ["battle", "nocto_shadow"] と おなじ（背景・曲・ボス・まね）。さいごまで 動く', { timeout: 120000 }, async () => {
+test('きまった 戦い nocto_shadow: 台本の ["battle", "nocto_shadow"] と おなじ（背景・曲・ボス・まね）。最後まで 動く', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(57), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -486,7 +486,7 @@ test('絵: 新しい 魔物 8しゅと ノクトの影・影の王（パレッ�
   }
 });
 
-test('絵: 戦いの 背景 3つ（星読みの里の 夜空・思い出の迷宮・深い 階）と エフェクト（新しい 技 ぜんぶ）', () => {
+test('絵: 戦いの 背景 3つ（星読みの里の 夜空・思い出の迷宮・深い 階）と エフェクト（新しい 技 全部）', () => {
   assert.deepEqual(Object.keys(HOSHIYOMI_BG).sort(), ['hoshiyomi', 'memory', 'memory_deep']);
   const calls = [];
   const ctx = new Proxy({}, {

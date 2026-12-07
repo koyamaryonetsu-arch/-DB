@@ -293,7 +293,7 @@ test('第94回 F: 画面の lavaStage を 読む・c10r_run の 時だけ 強さ
   assert.deepEqual(r.log, [['i', 0.8], ['p', 2]]);
   r.g.field.lavaStage = 3;
   r.sa.syncField(r.g, 1000);
-  assert.deepEqual(r.log.slice(2), [['i', 1], ['p', 3]], 'ようがんが 近づくと');
+  assert.deepEqual(r.log.slice(2), [['i', 1], ['p', 3]], '溶岩が 近づくと');
   // イベントの 曲（場所の 曲は 古い 道）でも 送る
   assert.deepEqual(mk('c10r_2', 'c10r_road', { lavaStage: 1 }, 'c10r_run').log, [['i', 0.6], ['p', 1]]);
   // ほかの 曲は lavaStage を 見ない
@@ -322,7 +322,7 @@ test('第94回 F: ふたつの道しるべは スピカの歌の 1ふしめ → 
   assert.ok(eng.player.done(60), 'おわる');
   const sec = (12 * 16 * 60) / c.bpm / 4;
   assert.ok(Math.abs(eng.player.endT - sec) < 1e-6, `12小節 = ${sec.toFixed(1)} 秒 ${eng.player.endT}`);
-  assert.ok(Math.max(...log.map((x) => x.t)) < sec, 'さいごの 音は おわりより 前');
+  assert.ok(Math.max(...log.map((x) => x.t)) < sec, '最後の 音は おわりより 前');
 });
 
 test('第94回 F: 根の国は ささやきの森の 頭で 始まり、明るく 広い（長い 音・たいこ 少し）', () => {

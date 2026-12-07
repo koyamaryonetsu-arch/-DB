@@ -137,7 +137,7 @@ test('闘技場のデータ: 10ランク×3連戦・王者・技・品がそろ�
     }
     assert.ok(R.first.medals >= 1);
   }
-  assert.equal(ARENA_RANKS[0].champ, '力じまんの戦士');
+  assert.equal(ARENA_RANKS[0].champ, '力自慢の戦士');
   assert.equal(ITEMS[ARENA_RANKS[4].first.items[0]].name, 'チャンピオンのベルト');
   assert.equal(ITEMS.ar_champ_belt.type, 'acc');
   // 伝説の部は あとの ランクほど 強い品（どれも ランク10 の ★5。ボーナスの 合計が ふえる）
@@ -152,14 +152,14 @@ test('闘技場のデータ: 10ランク×3連戦・王者・技・品がそろ�
   assert.deepEqual(ARENA_RANKS.slice(5).map((R) => R.needFlag), ['c5_gaia', 'c5_nshadow', 'c5_nocto1', 'c6_clear', 'c7_karim', 'c7_clear', 'c8_hades', 'c8_solitus']);
 });
 
-test('闘技場のことば: 新しい ファイルも 使えない漢字なし（kanji-check の gameFiles に 入っている）', () => {
+test('闘技場の言葉: 新しい ファイルも 使えない漢字なし（kanji-check の gameFiles に 入っている）', () => {
   const files = gameFiles().filter((f) => /arena/.test(f));
   assert.ok(files.length >= 9, files.join('\n'));
   for (const f of files) assert.deepEqual(checkFile(f).filter((r) => r.kind !== 'kana'), [], f);
 });
 
 // ───────────── 開く 時 ─────────────
-test('闘技場は 第4章クリアの あとに 開く（受付・門・かんばん・戦士の ことば）。前は「お休み」', () => {
+test('闘技場は 第4章クリアの あとに 開く（受付・門・看板・戦士の 言葉）。前は「お休み」', () => {
   const m = MAPS.south;
   const before = (f) => UPTO('c4_letter').includes(f);
   const after = (f) => UPTO('c4_clear').includes(f);
@@ -232,7 +232,7 @@ test('ランク戦: 休みなしの 3連戦（回復しない・にげられな�
   assert.ok(rankCleared(c, 1));
   assert.equal(itemCount(c, 'ar_power_bangle'), 1);
   assert.equal(medalsFound(c), medals0 + 1);
-  assert.ok(said(bot, '力じまんのうでわを手に入れた'));
+  assert.ok(said(bot, '力自慢の腕輪を手に入れた'));
   // 受付の 前に もどる
   assert.equal(bot.s.map, ARENA_MAP);
   assert.ok(Math.hypot(bot.s.x - (ARENA_POS.desk.x + 0.5), bot.s.y - (ARENA_POS.desk.y + 0.5)) < 1.6);
@@ -335,7 +335,7 @@ test('家族の パーティー: そばに いる 家族も いっしょに 3連
   assert.equal(ui[0].rows.length, 2);
 });
 
-test('王者のかべ: 上の ランクの 人が 上・ひとりの サイトでは 自分の キャラ・記録は まとめても へらない', () => {
+test('王者のかべ: 上の ランクの 人が 上・一人の サイトでは 自分の キャラ・記録は まとめても へらない', () => {
   const chars = {
     a: { id: 'a', name: 'ママ', flags: {} },
     b: { id: 'b', name: 'ユイ', flags: {} },
@@ -401,12 +401,12 @@ test('かけ試合: 本物の 戦いの しくみで 1対1（どちらでも 勝
   assert.ok(t.bouts[2].final);
   assert.ok([t.bouts[0].winner, t.bouts[1].winner].includes(t.champ));
   for (const bt of t.bouts) {
-    assert.ok(bt.lines.length > 0 && bt.lines.length <= 7, '短い 戦いの ようす');
+    assert.ok(bt.lines.length > 0 && bt.lines.length <= 7, '短い 戦いの 様子');
     assert.ok(bt.lines.every((l) => typeof l.text === 'string' && l.hp.length === 2));
   }
 });
 
-test('かけ試合の 係: かけた ゴールドが へり、当たれば ゴールド×オッズ（画面に 組み合わせと 戦いの ようす）', async () => {
+test('かけ試合の 係: かけた ゴールドが へり、当たれば ゴールド×オッズ（画面に 組み合わせと 戦いの 様子）', async () => {
   const { world, bot, c } = await setup(9);
   world.placeSession(bot.s, ARENA_MAP, ARENA_POS.bet.x - 0.5, ARENA_POS.bet.y + 0.5, 'right', true);
   await bot.settle();

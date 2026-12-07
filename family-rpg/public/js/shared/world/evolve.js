@@ -89,7 +89,7 @@ export function evolveAskSteps(e) {
   ];
 }
 
-const stowText = (ids) => (ids.length ? `\n（${ids.map((id) => ITEMS[id]?.name || id).join('と')}は装備できないので、ふくろにしまった）` : '');
+const stowText = (ids) => (ids.length ? `\n（${ids.map((id) => ITEMS[id]?.name || id).join('と')}は装備できないので、袋にしまった）` : '');
 
 // 家族の パーティーの ほかの 人に 知らせる（えらぶ 文は 出さない）
 function tellParty(world, s, text) {

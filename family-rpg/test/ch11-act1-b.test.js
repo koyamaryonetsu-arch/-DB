@@ -102,7 +102,7 @@ const holderOf = (b, i = 0) => b.c11a.clocks[i].holder;
 const allText = (ev) => [...(ev?.lines || []), ...(ev?.postLines || [])].join('\n');
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（17-5）: フラグ・星座の しるし・マップ・決まった 戦い・魔物の id・宝箱・だいじな 物・コマンド・曲・幕の 切り替え（maps/c11a-flags.js。B の 形の 名前）', () => {
+test('名前の 約束（17-5）: フラグ・星座の しるし・マップ・決まった 戦い・魔物の id・宝箱・大事な 物・コマンド・曲・幕の 切り替え（maps/c11a-flags.js。B の 形の 名前）', () => {
   assert.deepEqual(C11A, {
     act4: 'c10_act4', start: 'c11a_start', chart: 'c11a_chart', launch: 'c11a_launch', perch: 'c11a_perch',
     light1: 'c11a_light1', light2: 'c11a_light2', light3: 'c11a_light3', beast: 'c11a_beast', pirate: 'c11a_pirate', act1: 'c11_act1',
@@ -393,7 +393,7 @@ test('時計を投げる: 持って いる 人だけ（番を 使う）・船長
   assert.equal(c11aTell(b), 'pirate');
 }));
 
-test('いかり船長: いかりなげ（前触れ → 次の 番。時計を 持つ 人を ねらう ことが 多い・防御で ふせげる・当たると 番が おそく なる）・HP 半分で 時計が 2つ（ひとりは 1つ）・星のうたで 数が 止まる・勝つと にげる', () => withOld(OLD11A, () => {
+test('いかり船長: いかりなげ（前触れ → 次の 番。時計を 持つ 人を ねらう ことが 多い・防御で ふせげる・当たると 番が おそく なる）・HP 半分で 時計が 2つ（一人は 1つ）・星のうたで 数が 止まる・勝つと にげる', () => withOld(OLD11A, () => {
   const b = battle();
   big(b);
   const cap = captainOf(b);
@@ -431,7 +431,7 @@ test('いかり船長: いかりなげ（前触れ → 次の 番。時計を �
   sc.hp = Math.floor(sc.maxHp * 0.3);
   foe(solo, sc);
   assert.equal(solo.c11a.clocks.length, 1);
-  assert.equal(startCount(solo), 1 + 1 + 2, 'ひとりでも 投げ返す ひまが ある');
+  assert.equal(startCount(solo), 1 + 1 + 2, '一人でも 投げ返す ひまが ある');
   // 星のうた: 歌った 番と つぎの 1回は 数が へらない
   const b5 = battle();
   big(b5);
@@ -460,7 +460,7 @@ test('いかり船長: いかりなげ（前触れ → 次の 番。時計を �
   assert.equal(c11aPub(c6, b6).pirateStage, 4);
 }));
 
-test('いかり船長: 時計は えらんで いる 人に 来る（人が 2人 いじょうなら 同じ 人に つづけて 行きすぎない）・時計の 数は 人の 数まで・人が みんな たおれたら 自動の 仲間へ', () => withOld(OLD11A, () => {
+test('いかり船長: 時計は えらんで いる 人に 来る（人が 2人 以上なら 同じ 人に つづけて 行きすぎない）・時計の 数は 人の 数まで・人が みんな たおれたら 自動の 仲間へ', () => withOld(OLD11A, () => {
   const half = (b) => {
     const cap = captainOf(b);
     quiet(cap);
@@ -540,7 +540,7 @@ test('自動の 仲間: 人が えらんで いる 時だけ、ちょうど よ�
   assert.ok(ord.indexOf(me.id) > 0, '今 動いた 人は うしろ');
 });
 
-test('人数で 合わせる: 家族の キャラの 数で HP・与える ダメージ・時計の 数の はじまり・仲間なしの ひとりは solo（時計 1つ）・魔物の 仲間', () => {
+test('人数で 合わせる: 家族の キャラの 数で HP・与える ダメージ・時計の 数の はじまり・仲間なしの 一人は solo（時計 1つ）・魔物の 仲間', () => {
   const hp = (id, kinds) => battle({ id, kinds }).enemies[0].maxHp;
   for (const id of Object.values(C11A_BATTLE)) {
     const sp = groupOf(id)[0];
@@ -556,7 +556,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・与える ダ�
   const five = battle({ kinds: ['player', 'player', 'player', 'player', 'player'] });
   assert.equal(startCount(five), 5 + 1 + c11aConf(C11A_CAPTAIN, five).plus);
   assert.equal(c11aConf(C11A_CAPTAIN, five).plus, 0);
-  assert.equal(c11aConf(C11A_CAPTAIN, battle({ kinds: ['player'] })).two, 0, 'ひとりは 時計 1つ');
+  assert.equal(c11aConf(C11A_CAPTAIN, battle({ kinds: ['player'] })).two, 0, '一人は 時計 1つ');
   const mon = battle({ kinds: ['player', 'monster', 'monster', 'monster'] });
   assert.ok(captainOf(mon).maxHp < captainOf(battle({ kinds: ['player', 'player', 'support', 'support'] })).maxHp, '魔物の 仲間は 時計を 投げない ぶん やさしく');
   // ゲストの Lv の 上限（この 幕の 強さ）
@@ -588,7 +588,7 @@ test('人数で 合わせる: 仲間なしの 少ない パーティー（味方
   }
 });
 
-test('スピカの ごほうび: この 幕の クリア（c11_act1）で 技「流れ星」… ほのかな光 2回に 1回、いちばん HPが 多い 敵に 小さな 流れ星（前の 6つの ごほうびと 合わせて きく）', () => withOld(OLD11A, () => {
+test('スピカの ごほうび: この 幕の クリア（c11_act1）で 技「流れ星」… ほのかな光 2回に 1回、一番 HPが 多い 敵に 小さな 流れ星（前の 6つの ごほうびと 合わせて きく）', () => withOld(OLD11A, () => {
   const ALL7 = { ...ALL6, [C11A.act1]: true };
   const plain = battle({ enemies: ['c11a_crab', 'c11a_ram'], flags: ALL6 });
   const star = battle({ enemies: ['c11a_crab', 'c11a_ram'], flags: ALL7 });
@@ -607,7 +607,7 @@ test('スピカの ごほうび: この 幕の クリア（c11_act1）で 技「
   assert.equal(STAR_EVERY, 2);
   const top = star.enemies.slice().sort((x, y) => hp0[star.enemies.indexOf(y)] - hp0[star.enemies.indexOf(x)])[0];
   assert.ok(ev.c9Spica?.star, '流れ星');
-  assert.equal(ev.c9Spica.star.to, top.id, 'いちばん HPが 多い 敵');
+  assert.equal(ev.c9Spica.star.to, top.id, '一番 HPが 多い 敵');
   assert.equal(ev.c9Spica.star.dmg, Math.round(top.maxHp * STAR_RATE));
   assert.ok(allText(ev).includes('流れ星'));
   // ボスの しかけ（船長は かたい）も きく
@@ -643,7 +643,7 @@ test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人�
 });
 
 // ───────────── 品 ─────────────
-test('品: 宝箱 8こ（★5 は 3つ k 2.42〜2.46・のこりは 素材か 道具）・止まり木の島の 店（防具 5つ k 2.32〜2.34）・ボスの 品・だいじな 物（中みの ない 星図・星の船）・武器は 作らない', () => {
+test('品: 宝箱 8こ（★5 は 3つ k 2.42〜2.46・のこりは 素材か 道具）・止まり木の島の 店（防具 5つ k 2.32〜2.34）・ボスの 品・大事な 物（中みの ない 星図・星の船）・武器は 作らない', () => {
   // k は 前の 幕から 同じ はばで 上げる（★5 2.38〜2.42 → 2.42〜2.46・店 2.28〜2.30 → 2.32〜2.34）
   const step = C10D_SHOP_K.lo - C10C_SHOP_K.lo;
   assert.ok(Math.abs(C11A_SHOP_K.lo - C10D_SHOP_K.lo - step) < 1e-9 && Math.abs(C11A_SHOP_K.hi - C10D_SHOP_K.hi - step) < 1e-9);
@@ -688,7 +688,7 @@ test('負けた 時の ヒント: 船長は 3だん・中ボスは 2だん（第
   assert.deepEqual(C11A_BOSS_HINTS[C11A_BATTLE.pirate], [
     'あの時計は、船長に投げ返せるぞ。持っていても、少しかまれるだけだ。',
     '「時計を投げる」で返して、0の時に船長が持っていれば、サメが船長をかむ。',
-    '船長が目を回したら、いっせいにこうげきだ。いかりが来たら「防御」しろ。',
+    '船長が目を回したら、一斉に攻撃だ。いかりが来たら「防御」しろ。',
   ]);
   // 外した しくみの 話（よみがえる・そろえて たおす）は しない
   for (const t of C11A_BOSS_HINTS[C11A_BATTLE.beast]) assert.ok(!/よみがえ|そろえ|かたくなる/.test(t), t);
@@ -753,7 +753,7 @@ test('がめん: 大きな 知らせは 1つずつ（前の 知らせを 消す�
   assert.ok(/\.b-banner\.c11a-bn \{ white-space: normal; width: 94%/.test(src), '折り返す');
 });
 
-test('本物の 流れ（tools/real-boss.mjs）: けもの・船長も 回る（かんたんな 人 … 時計を投げる・前触れで 防御・回復・強い こうげき）', { timeout: 600000 }, async () => {
+test('本物の 流れ（tools/real-boss.mjs）: けもの・船長も 回る（簡単な 人 … 時計を投げる・前触れで 防御・回復・強い 攻撃）', { timeout: 600000 }, async () => {
   const { realRun } = await import('../tools/real-boss.mjs');
   const prev = process.env.HUMAN;
   process.env.HUMAN = 'easy';
@@ -769,7 +769,7 @@ test('本物の 流れ（tools/real-boss.mjs）: けもの・船長も 回る（
   }
 });
 
-test('がめん: 上の まど（大きく「チク・タク　あと ○」・持って いる 人・目を 回して いる・いかりなげ・星の ようす）・仲間の まどの 時計の しるし・バナー・コマンド「時計を投げる」・コマンドの 行き先・曲の ピンチ', () => {
+test('がめん: 上の まど（大きく「チク・タク　あと ○」・持って いる 人・目を 回して いる・いかりなげ・星の 様子）・仲間の まどの 時計の しるし・バナー・コマンド「時計を投げる」・コマンドの 行き先・曲の ピンチ', () => {
   for (const id of C11A_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   const allies = [{ id: 'a0', name: 'タロウ', alive: true, clock11: 2 }, { id: 'a1', name: 'ハナ', alive: true }];
   const cap = { id: 'e0', species: C11A_CAPTAIN, alive: true, c11Kind: 'pirate', clocks11: [{ no: 0, n: 2, holder: 'a0', wound: true, aim: null }], dizzy11: 0, anchor11: 0 };
@@ -821,7 +821,7 @@ test('がめん: 上の まど（大きく「チク・タク　あと ○」・�
   assert.ok(ci.info.includes('あと2'));
   assert.equal(c11aCmdItems({ enemies: () => [cap], allies: () => allies }, { id: 'a1', abilities: [TOKEI_NAGE] }).items.length, 0, '持って いない 人には 出ない');
   const c9 = c9bCmdItems({ enemies: () => [cap], allies: () => allies, c9spica: null }, me);
-  assert.equal(c9.items[0].value, 'c11apass', 'いちばん 上');
+  assert.equal(c9.items[0].value, 'c11apass', '一番 上');
   const sent = [];
   assert.equal(c11aCmdPick({ send: (m) => sent.push(m) }, me, 'c11apass'), true);
   assert.deepEqual(sent, [{ type: 'ability', id: TOKEI_NAGE }]);

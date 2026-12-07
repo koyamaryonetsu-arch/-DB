@@ -131,7 +131,7 @@ test('第84回 B の 職業: 上級職・超級職・伝説の 3だん（武闘�
   for (const f of ['jobs-r84b.js', 'abilities-r84b.js', 'hirameki-r84b.js', 'shared/battle-r84b.js', 'client/battle-r84b.js']) assert.ok(files.some((p) => p.endsWith(f)), f);
 });
 
-test('第84回 B の 職業: なれる じゅんばん（武闘家と 遊び人 → 門下生 → 乱馬 → 伝説は ほかの 超級職も 1つ）', () => {
+test('第84回 B の 職業: なれる 順番（武闘家と 遊び人 → 門下生 → 乱馬 → 伝説は ほかの 超級職も 1つ）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'monk' });
   master(c, 'monk');
   assert.equal(jobUnlocked(c, 'musabetsu_student'), false, '遊び人も いる');
@@ -140,7 +140,7 @@ test('第84回 B の 職業: なれる じゅんばん（武闘家と 遊び人 
   assert.equal(jobUnlocked(c, 'ranma'), false);
   master(c, 'musabetsu_student');
   assert.equal(jobUnlocked(c, 'ranma'), true);
-  assert.equal(jobKnown(c, 'hiryu_master'), false, '伝説は はじめ ひみつ');
+  assert.equal(jobKnown(c, 'hiryu_master'), false, '伝説は はじめ 秘密');
   master(c, 'ranma');
   assert.equal(jobKnown(c, 'hiryu_master'), true);
   assert.equal(jobUnlocked(c, 'hiryu_master'), false, 'ほかの 超級職も 1つ いる');
@@ -150,7 +150,7 @@ test('第84回 B の 職業: なれる じゅんばん（武闘家と 遊び人 
   assert.ok(learnedAbilities(c).includes('hr_kidan'));
 });
 
-test('第84回 B の 職業: 能力の 合計（設計の 7.0・8.3・9.55）・段の はんい・素早さが いちばん 高い', () => {
+test('第84回 B の 職業: 能力の 合計（設計の 7.0・8.3・9.55）・段の はんい・素早さが 一番 高い', () => {
   const sum = (j) => Object.values(JOBS[j].mods).reduce((a, b) => a + b, 0);
   NEW.forEach((j, i) => {
     const [lo, hi] = SUM_RANGE[JOBS[j].tier];
@@ -175,13 +175,13 @@ test('第84回 B の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
     const lvs = job.learn.map(([l]) => l);
     assert.deepEqual(lvs, JOBS[j].tier === 3 ? [1, 3, 5, 7, 8, 10] : [1, 2, 3, 5, 7, 10]);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
     assert.equal(ABILITIES[sig].anim, sig);
     assert.equal(abilityRole(ABILITIES[sig]), 'dmg');
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, `${j}: 攻撃技 3つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, `${j}: 攻撃技 3つ 以上`);
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
       mine.add(id);
@@ -210,7 +210,7 @@ test('第84回 B の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
   assert.ok(ABILITIES.rm_itadaki.effect.steal > 0);
 });
 
-test('第84回 B の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第84回 B の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -301,7 +301,7 @@ test('第84回 B の すがた: 水 ＝ 速い・よけやすい（上限・前�
   assert.ok(taken('oyu') < 90 && taken('oyu') >= 80, `${taken('oyu')}`);
 });
 
-test('第84回 B の すがた: 勝手に かわる（雨・水の 攻撃 → 水／晴れ・炎の 攻撃 → お湯）・ひとこと・同じ 天気の 間は 1回だけ', () => {
+test('第84回 B の すがた: 勝手に かわる（雨・水の 攻撃 → 水／晴れ・炎の 攻撃 → お湯）・一言・同じ 天気の 間は 1回だけ', () => {
   const { b, me } = setup('ranma');
   const foe = b.enemies[0];
   const ev = { lines: [], upd: [], results: [] };
@@ -599,7 +599,7 @@ test('第84回 B の ひらめき技: 3つの 職業に 1つずつ・データ�
   }
 });
 
-test('第84回 B の 職業: タグで 合体技（3つ いじょう）・職業の試練・転職の ひとこと・パンダ', () => {
+test('第84回 B の 職業: タグで 合体技（3つ 以上）・職業の試練・転職の 一言・パンダ', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 3 && JOBS[j].tags.length <= 4, j);
     assert.ok(JOBS[j].tags.includes('fist'));

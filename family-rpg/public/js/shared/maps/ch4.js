@@ -188,7 +188,7 @@ const SOUTH_NPCS = [
   // 学者ハサンの 家・闘技場
   npc('hassan', '学者ハサン', S(41, 19), 'hassan', 'c4_hassan', { dir: 'down' }),
   npc('c4_s_arena', '闘技場の受付', S(43, 30), 'arena_clerk', 'c4_s_arena', { dir: 'left', show: { not: [CLEAR4_FLAG] } }),
-  npc('c4_s_fighter', '力じまんの戦士', S(41, 27), 'fighter', 'c4_s_fighter', { wander: 1 }),
+  npc('c4_s_fighter', '力自慢の戦士', S(41, 27), 'fighter', 'c4_s_fighter', { wander: 1 }),
   // 第37回 A: 第4章クリアの あとは 大会が はじまる（受付〈ランク戦〉・砂の 闘技場の かけ試合の 係・観客。data/story-arena.js）
   npc('arena_desk', '闘技場の受付', S(43, 30), 'arena_clerk', 'arena_desk', { dir: 'left', show: { all: [CLEAR4_FLAG] } }),
   npc('arena_bet', 'かけ試合の係', S(48, 28), 'caravan', 'arena_bet', { dir: 'left', show: { all: [CLEAR4_FLAG] } }),
@@ -670,7 +670,7 @@ function pyramid() {
     noSpells: true,
     npcs: [
       // 昔の 探検家の ゆうれい（入り口で 呪文の ことを 教えてくれる）
-      npc('pyr_ghost', '探検家のゆうれい', [7, 18], 'explorer_ghost', 'c4_pyr_ghost', { dir: 'down' }),
+      npc('pyr_ghost', '探検家の幽霊', [7, 18], 'explorer_ghost', 'c4_pyr_ghost', { dir: 'down' }),
       npc('pyr_pot2', '金色のつぼ', [24, 12], 'gold_pot', 'c4_pyr_pot2', { show: { not: [PYR_POTS.pot2] }, dir: 'down' }),
     ],
     chests: [

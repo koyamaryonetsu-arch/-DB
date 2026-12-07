@@ -82,7 +82,7 @@ function step(bot, x, y) {
   bot.send({ t: 'move', x: bot.x, y: bot.y, dir: 'up', moving: true, seq: bot.seq });
 }
 
-test('第3章を はじめから さいごまで とおして あそべる', { timeout: 300000 }, async () => {
+test('第3章を はじめから 最後まで とおして あそべる', { timeout: 300000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(303), rateLimit: false });
   const bot = new Bot(world, 'ソラ');
   await bot.login();
@@ -224,7 +224,7 @@ test('第3章を はじめから さいごまで とおして あそべる', { t
   await bot.examine(11, 14);
   await bot.walkTo(11, 5);
   await bot.examine(11, 4);
-  assert.ok(!bot.flag('c3_wz_e') && !bot.flag('c3_wz_s'), 'じゅんばんを まちがえると ぜんぶ 消える');
+  assert.ok(!bot.flag('c3_wz_e') && !bot.flag('c3_wz_s'), '順番を まちがえると 全部 消える');
   for (const [sx, sy, bx, by] of [[17, 10, 17, 9], [11, 15, 11, 14], [5, 10, 5, 9], [11, 5, 11, 4]]) {
     await bot.walkTo(sx, sy);
     await bot.examine(bx, by);

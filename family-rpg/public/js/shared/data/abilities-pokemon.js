@@ -84,7 +84,7 @@ export const POKEMON_ABILITIES = {
   pk_vinewhip: {
     name: 'つるのムチ', kana: 'つるのむち', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.35 },
-    desc: 'せなかからのびるつるで、敵1体を打つ。', cast: '{a}のつるのムチ！', anim: 'pk_leaf',
+    desc: '背中からのびるつるで、敵1体を打つ。', cast: '{a}のつるのムチ！', anim: 'pk_leaf',
   },
   pk_razorleaf: {
     name: 'はっぱカッター', kana: 'はっぱかったー', kind: 'monster', mp: 7, target: 'enemies',
@@ -141,12 +141,12 @@ export const POKEMON_ABILITIES = {
   pk_hypnosis: {
     name: 'さいみんじゅつ', kana: 'さいみんじゅつ', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'status', status: 'sleep', chance: 0.55, turns: [1, 2] },
-    desc: 'ふしぎな動きで、敵1体をねむらせる。', cast: '{a}のさいみんじゅつ！', anim: 'sleep',
+    desc: '不思議な動きで、敵1体をねむらせる。', cast: '{a}のさいみんじゅつ！', anim: 'sleep',
   },
   pk_confuseray: {
     name: 'あやしいひかり', kana: 'あやしいひかり', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'status', status: 'confuse', chance: 0.6, turns: [1, 3] },
-    desc: 'ふしぎな光を見せて、敵1体を混乱させる。', cast: '{a}の体があやしく光った！', anim: 'dance',
+    desc: '不思議な光を見せて、敵1体を混乱させる。', cast: '{a}の体があやしく光った！', anim: 'dance',
   },
   pk_moonlight: {
     name: 'つきのひかり', kana: 'つきのひかり', kind: 'monster', mp: 8, target: 'self', role: 'heal',
@@ -156,7 +156,7 @@ export const POKEMON_ABILITIES = {
   pk_psychic: {
     name: 'サイコキネシス', kana: 'さいこきねしす', kind: 'monster', mp: 10, target: 'enemy',
     effect: { type: 'magic', base: [110, 130], thr: 60 },
-    desc: 'ふしぎな力で、敵1体に大きなダメージ。', cast: '{a}のサイコキネシス！', anim: 'pk_psychic',
+    desc: '不思議な力で、敵1体に大きなダメージ。', cast: '{a}のサイコキネシス！', anim: 'pk_psychic',
   },
 };
 

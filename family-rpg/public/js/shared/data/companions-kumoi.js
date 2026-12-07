@@ -23,7 +23,7 @@ export const FRIENDS_KUMOI = {
     growth: { hp: 0.85, mp: 1.25, str: 0.65, def: 0.85, agi: 1.15, mag: 1.4, heal: 0.75 },
     learn: [[1, 'bagi'], [4, 'm_thunder'], [8, 'm_puff_charge'], [13, 'm_puff_bolt'], [19, 'm_puff_rain']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '小さな雷雲。雷の呪文がとくい。',
+    note: '小さな雷雲。雷の呪文が得意。',
   },
   sky_serpent: {
     rate: 1 / 18, names: ['ウンカイ', 'ニョロ', 'クモオ', 'ながれ'],
@@ -54,7 +54,7 @@ export const FRIENDS_KUMOI = {
     growth: { hp: 1.1, mp: 0.6, str: 1.15, def: 1.25, agi: 0.65, mag: 0.6, heal: 0.55 },
     learn: [[1, 'm_swing'], [4, 'm_haniwa_spear'], [9, 'sukara'], [14, 'm_haniwa_song'], [20, 'kabau']],
     gear: { weapons: ['spear', 'axe'] },
-    note: '古代の土の人形の兵。ふしぎな歌で敵を混乱させる。',
+    note: '古代の土の人形の兵。不思議な歌で敵を混乱させる。',
   },
   cloud_wraith: {
     rate: 1 / 22, names: ['クモユウ', 'ミスト', 'ふわゆう', 'ヒエビエ'],

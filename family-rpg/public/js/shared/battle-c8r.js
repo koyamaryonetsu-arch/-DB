@@ -215,7 +215,7 @@ export function doHelp(b, ev) {
     upd.push(...allies);
   } else if (hp.kind === 'power') {
     for (const x of allies) x.buffs.atk = { mult: 1.15, base: 1.15, lv: 1, left: 3 };
-    lines.push(`${hp.name}のゆうきが、みんなに力をくれた！（みんなの攻撃力が上がった）`);
+    lines.push(`${hp.name}の勇気が、みんなに力をくれた！（みんなの攻撃力が上がった）`);
     upd.push(...allies);
   } else if (hp.kind === 'heal') {
     for (const x of allies) {
@@ -406,7 +406,7 @@ function setupDuel(b, sh, lines) {
     sh.atk = Math.round(sh.atk * k.atk);
   }
   b.c8duel = { rion: rion.id, courage: 0, need: dc.courage, power: dc.power, ready: false, cheers: 0, strikes: 0, lastCheer: -1 };
-  lines.push(`${sh.name}「おまえなんか、ひとりでは何もできない。」`, 'リオン「…それでも、ぼくは、にげない！」', '（リオンと影の、一騎打ち…！みんなは「おうえん」で、リオンをささえよう！）');
+  lines.push(`${sh.name}「おまえなんか、一人では何もできない。」`, 'リオン「…それでも、ぼくは、にげない！」', '（リオンと影の、一騎打ち…！みんなは「応援」で、リオンをささえよう！）');
 }
 // ゲストの リオンが いない ときは ここで 作る（第78回の きまりの 形: 家族の 人の 力の 平均の 0.94 くらい）
 function addRion(b) {
@@ -456,7 +456,7 @@ function cheer(b, c, kind, ev) {
   const D = b.c8duel;
   const r = rionOf(b);
   if (!D || !r?.alive) {
-    ev.lines.push('しかし、おうえんする相手がいない！');
+    ev.lines.push('しかし、応援する相手がいない！');
     return;
   }
   ev.fx = { type: 'ability', anim: 'c8d_cheer', actor: c.id, targets: [r.id], side: 'ally' };
@@ -476,7 +476,7 @@ function cheer(b, c, kind, ev) {
     D.courage = Math.min(D.need, D.courage + 1);
     if (D.courage >= D.need) {
       D.ready = true;
-      post(ev).push(`${r.name}のむねに、みんなの声がとどいた…！ゆうきが、いっぱいになった！`, `（${r.name}の次の攻撃は「ゆうきの一撃」！）`);
+      post(ev).push(`${r.name}のむねに、みんなの声がとどいた…！勇気が、いっぱいになった！`, `（${r.name}の次の攻撃は「勇気の一撃」！）`);
     } else post(ev).push(`（${r.name}のゆうき ${D.courage}/${D.need}）`);
   }
   ev.c8dCheer = { by: c.id, kind, courage: D.courage, ready: D.ready };
@@ -523,13 +523,13 @@ function goStage(b, s, n, ev, out) {
     st.left = sc.alone.every;
     st.tearLeft = sc.tear.every;
     s.actions = STAR_ACTIONS.map((x) => ({ ...x }));
-    lines.push('くらい心が、ぜんぶはがれた…！', 'ソリトゥス「…ひとりぼっちの、星。それが、ぼくの、本当のすがた。」', '（ひとりにされた仲間には、すぐ「よびかける」…！）');
+    lines.push('くらい心が、全部はがれた…！', 'ソリトゥス「…ひとりぼっちの、星。それが、ぼくの、本当のすがた。」', '（一人にされた仲間には、すぐ「よびかける」…！）');
   } else {
     st.left = sc.crack.every;
     st.gauge = 0;
     st.acts0 = b.allyActs || 0;
     s.actions = PROMISE_ACTIONS.map((x) => ({ ...x }));
-    lines.push('時のはざまが、ガラガラと、くずれ始めた…！', 'ソリトゥス「どうして…どうして、ぼくを、ひとりにしないの…？」', '（千年前と今のみんなの光がたまったら「千年の約束」…！さいごは、千年の約束でしめくくろう）');
+    lines.push('時のはざまが、ガラガラと、くずれ始めた…！', 'ソリトゥス「どうして…どうして、ぼくを、ひとりにしないの…？」', '（千年前と今のみんなの光がたまったら「千年の約束」…！最後は、千年の約束でしめくくろう）');
     for (const a of b.allies) if (!a.abilities.includes(PROMISE)) a.abilities = [PROMISE, ...a.abilities];
   }
   if (!ev) return;
@@ -592,7 +592,7 @@ function solTurn(b, c, ev, stuck) {
       if (!stuck) c.telegraph = SL_BIG;
     } else {
       st.left--;
-      if (st.left === 1) ev.lines.push(`${c.name}のまわりで、くらい心が、ぐるぐると、うずをまき始めた…！`, '（次にソリトゥスが動くと、くらい心のあらし…！身を守れ！）');
+      if (st.left === 1) ev.lines.push(`${c.name}のまわりで、くらい心が、ぐるぐると、うずをまき始めた…！`, '（次にソリトゥスが動くと、くらい心の嵐…！身を守れ！）');
       ev.c8sBigLeft = { id: c.id, left: st.left, every: sc.big.every };
     }
     ev.upd.push(c);
@@ -614,7 +614,7 @@ function solTurn(b, c, ev, stuck) {
       return;
     }
     st.tearLeft--;
-    if (st.tearLeft === 1) ev.lines.push(`${c.name}の目に、星のなみだが、たまっていく…！`, '（次にソリトゥスが動くと、星のなみだ…！身を守って、ひとりの仲間にはよびかけよう！）');
+    if (st.tearLeft === 1) ev.lines.push(`${c.name}の目に、星のなみだが、たまっていく…！`, '（次にソリトゥスが動くと、星のなみだ…！身を守って、一人の仲間にはよびかけよう！）');
     ev.c8sTearLeft = { id: c.id, left: st.tearLeft, every: sc.tear.every };
     st.left--;
     if (st.left <= 0) {
@@ -911,7 +911,7 @@ export function c8rEffect(b, c, a, eff, ev) {
         ev.c8dMock = { id: c.id, blocked: true };
       } else {
         r.debuffs.atk = { mult: 0.8, base: 0.8, lv: 1, left: 3 };
-        ev.lines.push(`${r.name}の攻撃力が下がった…！（おうえんがあれば、ことばに負けない）`);
+        ev.lines.push(`${r.name}の攻撃力が下がった…！（応援があれば、言葉に負けない）`);
         ev.c8dMock = { id: c.id, blocked: false };
       }
       ev.upd.push(r);
@@ -1025,7 +1025,7 @@ export function c8rDamage(b, c, t, dmg, info, ev) {
       b.c8duel.ready = false;
       b.c8duel.courage = 0;
       b.c8duel.strikes++;
-      once(ev, 'c8dStrikeMsg', ['リオン「みんな…ありがとう！」', 'リオンの「ゆうきの一撃」！']);
+      once(ev, 'c8dStrikeMsg', ['リオン「みんな…ありがとう！」', 'リオンの「勇気の一撃」！']);
       ev.c8dStrike = { id: c.id };
       return Math.round(dmg * b.c8duel.power);
     }
@@ -1072,7 +1072,7 @@ function gateDamage(b, c, t, dmg, info, ev) {
       } else {
         dmg = Math.max(1, Math.round(dmg * st.cut));
         g.defl++;
-        once(ev, 'c8gDeflMsg', [`${t.name}は、指1本で、こうげきを受け流した…！（つながる攻撃${chain}/${need}）`]);
+        once(ev, 'c8gDeflMsg', [`${t.name}は、指1本で、攻撃を受け流した…！（つながる攻撃${chain}/${need}）`]);
         ev.c8gDefl = { id: t.id, chain, need };
       }
     }
@@ -1111,7 +1111,7 @@ function solDamage(b, c, t, dmg, info, ev) {
       once(ev, 'c8sWaverMsg', [`${t.name}の光が、ちかちかと、ゆらいだ…！`, '（今だ！ひとりぼっちの星に「よびかける」…！）']);
       ev.c8sWaver = { id: t.id, star: true };
       ev.upd.push(t);
-    } else if (st.stage === 3) once(ev, 'c8sLastMsg', ['（さいごは、みんなの「千年の約束」で…！）']);
+    } else if (st.stage === 3) once(ev, 'c8sLastMsg', ['（最後は、みんなの「千年の約束」で…！）']);
   }
   return dmg;
 }

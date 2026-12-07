@@ -88,7 +88,7 @@ function walk(m, has, from) {
 }
 const beside = (set, x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => set.has(`${x + dx},${y + dy}`));
 
-test('しくみ: 今の マップに 人と 物を 足すだけ・はかばには 足さない・1 は c9_act3・2 は c9_act4 の あとから（持たない 人には 見えない）・だいほん・絵・フラグは 少なく・ひみつは 出さない', () => {
+test('しくみ: 今の マップに 人と 物を 足すだけ・墓場には 足さない・1 は c9_act3・2 は c9_act4 の あとから（持たない 人には 見えない）・だいほん・絵・フラグは 少なく・秘密は 出さない', () => {
   assert.deepEqual(C9CD_SIDE_QUESTS.map((x) => x.name), ['ながされた、おもちゃのいかだ', 'ムウとムウムウの、あそび道具']);
   assert.deepEqual([TOY9.open, BALL9.open], ['c9_act3', 'c9_act4']);
   // フラグ: 1 は 3こ（受けた・見つけた・返した）・2 は 5こ（受けた・星わた 2つ・ボール・わたした）
@@ -144,7 +144,7 @@ test('しくみ: 今の マップに 人と 物を 足すだけ・はかばに�
   }
   assert.deepEqual(c9cdSubQuests({ flags: {} }, () => false), []);
   // 第1章より 先の 物語・ひみつ・カイ・ソリトゥス・大きな くぼみ・第2章は 書かない
-  assert.ok(!/ソリトゥス|カイ|くぼみ|アルゴル|少年|星の子|空から|c10_|炎の山|ささやき|ながされたの/.test(SRC), '物語の 先・ひみつ');
+  assert.ok(!/ソリトゥス|カイ|くぼみ|アルゴル|少年|星の子|空から|c10_|炎の山|ささやき|ながされたの/.test(SRC), '物語の 先・秘密');
 });
 
 test('道を ふさがない: 川下りで 脇道の 岸 3つの 物の となりに 着ける（宝箱にも）・里の 子・窪地の 職人と 星わたに とどく・前から ある 人と 出口にも とどく', () => {
@@ -180,7 +180,7 @@ test('ながされた、おもちゃのいかだ: 受ける → いかだ番の 
   let msgs = await talkTo(bot, 'c9cd_t_host', [0]);
   assert.ok(c.flags[TOY9.start] && said(msgs, /3つめのゆるい所で、北の/));
   assert.equal(q(c, qd.name).find, 'c9cd_t3');
-  assert.ok(said(await talkTo(bot, 'c9cd_t_host'), /赤いほに、星のもよう/));
+  assert.ok(said(await talkTo(bot, 'c9cd_t_host'), /赤いほに、星の模様/));
   for (const id of ['c9cd_t1', 'c9cd_t2']) {
     msgs = await talkTo(bot, id);
     assert.ok(said(msgs, /ここではないみたい/) && !c.flags[TOY9.got], `${id} は ちがう 物`);
@@ -194,7 +194,7 @@ test('ながされた、おもちゃのいかだ: 受ける → いかだ番の 
   assert.ok(said(await talkTo(bot, 'c9cd_t_host'), /ひもをつけて/));
 });
 
-test('ムウとムウムウの、あそび道具: 受ける → 星わた 2つ → どんな 物か・ムウムウの 色（2回 まちがえると また こんど）→ ボール → はかばの 2人に わたす → ごほうび（1回だけ）。ひとりでも', async () => {
+test('ムウとムウムウの、あそび道具: 受ける → 星わた 2つ → どんな 物か・ムウムウの 色（2回 まちがえると また 今度）→ ボール → 墓場の 2人に わたす → ごほうび（1回だけ）。一人でも', async () => {
   const { bot, c } = await setup(947, { job: 'warrior', flags: OPEN4 });
   const qd = QD.c9cd_ball;
   assert.ok(said(await talkTo(bot, 'c9d_mu_sit'), /ここの番をしてる/), '受ける 前の 2人は 今の まま');
@@ -208,10 +208,10 @@ test('ムウとムウムウの、あそび道具: 受ける → 星わた 2つ �
   assert.ok(q(c, qd.name).ready && !q(c, qd.name).find);
   const ans = BALL9_PLAN.map((x) => x.ans);
   let msgs = await talkTo(bot, 'c9cd_b_host', [0, 2]);
-  assert.ok(said(msgs, /つまらない/) && said(msgs, /おきてしまう/) && said(msgs, /また、教えておくれ/) && !c.flags[BALL9.ball], '2回 まちがえたら また こんど');
+  assert.ok(said(msgs, /つまらない/) && said(msgs, /おきてしまう/) && said(msgs, /また、教えておくれ/) && !c.flags[BALL9.ball], '2回 まちがえたら また 今度');
   msgs = await talkTo(bot, 'c9cd_b_host', [ans[0], 0, ans[1]]);
   assert.ok(said(msgs, /ピンク|ちがったかな/) && said(msgs, /ミント色だね/) && c.flags[BALL9.ball], '1回 まちがえても その場で やり直せる');
-  assert.ok(q(c, qd.name).find === 'c9d_mu_sit' && questMarks(c, 'c9d_grave', '').some((m) => m.label === qd.name), 'はかばの 2人に しるし');
+  assert.ok(q(c, qd.name).find === 'c9d_mu_sit' && questMarks(c, 'c9d_grave', '').some((m) => m.label === qd.name), '墓場の 2人に しるし');
   assert.ok(said(await talkTo(bot, 'c9cd_b_host'), /とどけておくれ/));
   msgs = await rewarded(c, qd, () => talkTo(bot, 'c9d_mumu_sit'), () => talkTo(bot, 'c9d_mu_sit'));
   assert.ok(said(msgs, /ぼくたちの色だ/) && said(msgs, /しーっ/) && !battled(msgs, ''));

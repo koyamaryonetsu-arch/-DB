@@ -18,7 +18,7 @@ const ctx = (flags = {}) => ({ name: 'ソラ', flag: (f) => !!flags[f], has: () 
 const npcsWith = (script) => Object.values(MAPS).flatMap((m) => (m.npcs || []).filter((n) => n.script === script));
 const allText = () => [...TOWN_HINTS, ...Object.values(SHELF_HINTS).flat(), ...Object.values(MEMO_HINTS).flat(), ...PARTY_HINTS].map((h) => h.text);
 
-test('町の 人: 第1〜5章に 3つ以上ずつ。いる 人の だいほんの さいごに 1行（話すだけの 人）', () => {
+test('町の 人: 第1〜5章に 3つ以上ずつ。いる 人の だいほんの 最後に 1行（話すだけの 人）', () => {
   for (let ch = 1; ch <= 5; ch++) assert.ok(TOWN_HINTS.filter((h) => h.ch === ch).length >= 3, `第${ch}章`);
   assert.equal(new Set(TOWN_HINTS.map((h) => h.script)).size, TOWN_HINTS.length, '1人に 1つ');
   for (const h of TOWN_HINTS) {
@@ -44,7 +44,7 @@ test('町の 人: 第1〜5章に 3つ以上ずつ。いる 人の だいほん�
   }
 });
 
-test('ヒントの 中み: 職業・錬金・生まれ変わり・配合が ぜんぶ ある。生まれ変わりの 5つの もとの 武器に それぞれ ヒント', () => {
+test('ヒントの 中み: 職業・錬金・生まれ変わり・配合が 全部 ある。生まれ変わりの 5つの もとの 武器に それぞれ ヒント', () => {
   for (const kind of ['job', 'alchemy', 'reborn', 'breed']) assert.ok(TOWN_HINTS.some((h) => h.kind === kind), kind);
   for (const x of REBIRTH_START) {
     const name = ITEMS[x.from].name;
@@ -108,7 +108,7 @@ test('宝箱の メモ: フィールドの マップごと。ときどき（1/8�
   assert.equal(chestMemo('cave_b1', rng), null);
 });
 
-test('仲間の「はなす」: 人の 仲間が 5回に 1回、じゅんばんに ヒント（章に 合わせて）。魔物は しぐさ', () => {
+test('仲間の「はなす」: 人の 仲間が 5回に 1回、順番に ヒント（章に 合わせて）。魔物は しぐさ', () => {
   const obj = Object.keys(CH4_OBJECTIVE_TALK)[0];
   assert.equal(objectiveChapter(obj), 4);
   assert.equal(objectiveChapter('ホシミばあちゃんの家（村の南東）へ行こう'), 2);

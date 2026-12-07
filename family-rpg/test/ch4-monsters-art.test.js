@@ -45,7 +45,7 @@ function outside(pts, w, h, extra = 0.6) {
 
 const lower = (a) => new Set(a.map((c) => c.toLowerCase()));
 
-test('第4章の 魔物の え: monsters-ch4.js の 魔物が ぜんぶ ある（addCh4Art だけでも そろう。ボスも）', () => {
+test('第4章の 魔物の え: monsters-ch4.js の 魔物が 全部 ある（addCh4Art だけでも そろう。ボスも）', () => {
   assert.deepEqual([...CH4_MONSTERS].sort(), [
     'armor_scorpion', 'castle_armor', 'cursed_pot', 'dark_scorpion', 'dry_frog', 'gold_beetle', 'lamp_genie', 'mirage_flower', 'moon_ghost', 'mummy_king', 'mummy_soldier',
     'royal_mummy', 'sand_shark', 'sand_slime', 'sand_vulture', 'sand_whale', 'sand_worm', 'sandstone_golem', 'sandstorm_spirit', 'scorpion_soldier', 'zaid_demon', 'zaid_minister',
@@ -137,8 +137,8 @@ test('第4章の 魔物の え: 2コマ とも、たたかいの 大きさ で�
   }
 });
 
-test('第4章の 魔物の え: すきとおるのは 月のゆうれい と まぼろしの花（下ほど うすい。2.5D でも きえない こさ）', () => {
-  assert.ok(MONSTER_ART.moon_ghost.fade, '月のゆうれいは すける');
+test('第4章の 魔物の え: すきとおるのは 月の幽霊 と まぼろしの花（下ほど うすい。2.5D でも きえない こさ）', () => {
+  assert.ok(MONSTER_ART.moon_ghost.fade, '月の幽霊は すける');
   assert.ok(MONSTER_ART.mirage_flower.fade, 'まぼろしの花は すける');
   for (const id of CH4_MONSTERS) {
     const fd = MONSTER_ART[id].fade;
@@ -183,7 +183,7 @@ const NEW_HATS = ['turban', 'keffiyeh', 'shawl', 'circlet'];
 // え の ドット（Painter）を くらべる ための もじれつ
 const sig = (p) => p.px.map((c) => c || '.').join(',');
 
-test('砂の国の 人: みためが ぜんぶ ある。男の人は ターバン か ずきん、女の人は スカーフ。アミは ちいさい ふたつむすびに 金の わ', () => {
+test('砂の国の 人: みためが 全部 ある。男の人は ターバン か ずきん、女の人は スカーフ。アミは ちいさい ふたつむすびに 金の わ', () => {
   for (const id of DESERT) assert.ok(npcOpts(id), id);
   for (const id of ['desert_elder', 'desert_m', 'desert_m2', 'desert_merchant', 'caravan', 'desert_kid']) {
     assert.ok(['turban', 'keffiyeh'].includes(npcOpts(id).hat), `${id}: ${npcOpts(id).hat}`);
@@ -222,7 +222,7 @@ test('新しい ぼうし（ターバン・ずきん・スカーフ・金の わ
   for (const id of DESERT) for (const dir of ['down', 'left', 'right', 'up']) assert.ok(paintHuman(dir, 0, npcOpts(id)).px.some(Boolean), `${id} ${dir}`);
 });
 
-test('ラクダ（キャラバンの ラクダ）: とくべつな え。4方向・2コマ・みぎは ひだりの はんてん', () => {
+test('ラクダ（キャラバンの ラクダ）: 特別な え。4方向・2コマ・みぎは ひだりの はんてん', () => {
   assert.equal(npcOpts('camel'), null, 'ラクダは 人では ない');
   for (const dir of ['down', 'up', 'left', 'right']) {
     const a = paintSpecial('camel', dir, 0), b = paintSpecial('camel', dir, 1);

@@ -93,7 +93,7 @@ export const C11A_ABILITIES = {
   m11a_ow_gaze: {
     name: 'ほしよみのひとみ', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'magic', base: [104, 118], thr: 99, element: 'dark' }, cast: '{a}の大きなひとみが、星のようにまたたいた！', anim: 'c11a_gaze',
-    desc: 'ふしぎなひとみで、敵みんなに闇のダメージ。',
+    desc: '不思議なひとみで、敵みんなに闇のダメージ。',
   },
 
   // ── 星座のけもの（あたま・むね・しっぽの 3つの 星）──
@@ -123,9 +123,9 @@ export const C11A_ABILITIES = {
     desc: 'しっぽをふりまわして、敵みんなにダメージ。',
   },
   m11b_dust: {
-    name: '星くずのふぶき', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [260, 280], thr: 99, element: 'light' }, cast: '{a}から、星くずが、ふぶきのようにふきつけた！', anim: 'c11b_dust',
-    desc: '星くずのふぶきで、敵みんなに光のダメージ。',
+    name: '星くずの吹雪', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'magic', base: [260, 280], thr: 99, element: 'light' }, cast: '{a}から、星くずが、吹雪のようにふきつけた！', anim: 'c11b_dust',
+    desc: '星くずの吹雪で、敵みんなに光のダメージ。',
   },
 
   // ── 幕の ボス: いかり船長 ──
@@ -141,7 +141,7 @@ export const C11A_ABILITIES = {
   },
   m11p_brag: {
     name: 'いばる', kind: 'monster', target: 'self',
-    effect: { type: 'c11aBrag' }, cast: '{a}「おれさまは、星の海いちばんの船長だぞ！」', anim: 'c11p_brag',
+    effect: { type: 'c11aBrag' }, cast: '{a}「おれさまは、星の海一番の船長だぞ！」', anim: 'c11p_brag',
     desc: 'むねをはって、いばっている。何もしない。',
   },
   m11p_throw: {

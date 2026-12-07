@@ -59,7 +59,7 @@ test('第22回の 職業: ならびと なる じょうけん', () => {
   assert.equal(JOBS.facility_genius.reqSuper, 1);
   assert.deepEqual(JOBS.hakaishin.req, ['maou', 'god_hand']);
   assert.equal(JOBS.facility_genius.name, '天才しせつ管理者');
-  assert.equal(JOBS.hakaishin.name, 'はかい神');
+  assert.equal(JOBS.hakaishin.name, '破壊神');
   assert.equal(JOBS.shachiku.name, '社畜');
   assert.equal(JOBS.black_star.name, 'ブラックきぎょうの星');
   assert.match(jobReqText('facility_genius'), /ryonetsuLv10＋ほかの超級職1つLv10/);
@@ -111,7 +111,7 @@ test('第22回の 職業: 技の 数・ねらい・文字・強さの かたむ�
     assert.equal(lvs[0], 1);
     assert.equal(lvs[lvs.length - 1], 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が 一番 MPを 使う`);
     const atk = job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length;
     assert.ok(atk >= (tierOf(j) === 0 ? 3 : 2), `${j}: 攻撃技 ${atk}こ`);
     for (const [, id] of job.learn) {
@@ -198,7 +198,7 @@ test('サービス残業: HPを けずって すぐに もう一度 動ける（
   assert.ok(ABILITIES.sk_zangyou.noAuto && ABILITIES.bk_kyujitsu.noAuto, 'オートでは 使わない');
 });
 
-test('はかい: 敵を 消し去る（たおした ことに なる）。ボスと メタルには 効かず、大きな ダメージ', () => {
+test('破壊: 敵を 消し去る（たおした ことに なる）。ボスと メタルには 効かず、大きな ダメージ', () => {
   const { b, me } = setup('hakaishin', ['rockman', 'rockman'], { lucky: true });
   const e = b.enemies[0];
   const ev = use(b, me, 'hk_hakai', e.id);
@@ -217,7 +217,7 @@ test('はかい: 敵を 消し去る（たおした ことに なる）。ボス
   const mt = setup('hakaishin', ['kirakira'], { lucky: true });
   use(mt.b, mt.me, 'hk_hakai', mt.b.enemies[0].id);
   assert.ok(mt.b.enemies[0].alive || mt.b.enemies[0].hp <= 1, 'メタルは 消し去れない');
-  assert.equal(abilityRole(ABILITIES.hk_hakai), 'dmg', 'はかいは 攻撃技');
+  assert.equal(abilityRole(ABILITIES.hk_hakai), 'dmg', '破壊は 攻撃技');
   // オートの はかい神も、ふつうの 攻撃では なかなか たおせない 敵には はかいを 使う（弱い 敵には MPを 使わない）
   let picked = 0, weak = 0;
   for (let seed = 1; seed <= 20; seed++) {
@@ -232,11 +232,11 @@ test('はかい: 敵を 消し去る（たおした ことに なる）。ボス
     w.me.mp = 999;
     if (decideAlly(w.b, w.me).id === 'hk_hakai') weak++;
   }
-  assert.ok(picked >= 15, `かたい 敵に オートで はかい ${picked}/20`);
+  assert.ok(picked >= 15, `かたい 敵に オートで 破壊 ${picked}/20`);
   assert.ok(weak <= 2, `弱い 敵には ふつうの 攻撃 ${weak}/20`);
 });
 
-test('見える化: 敵の 弱点と 効かない 属性が ぜんぶ わかる（図鑑にも のこる）', () => {
+test('見える化: 敵の 弱点と 効かない 属性が 全部 わかる（図鑑にも のこる）', () => {
   const { b, me } = setup('facility_genius', ['rockman', 'skeleton']);
   const ev = use(b, me, 'fg_mieruka');
   for (const e of b.enemies) {
@@ -300,7 +300,7 @@ test('回復して 治す 技: 治す ものが なくても「何も起こら�
   assert.ok(ev2.lines.some((l) => l.includes('何も起こらなかった')), ev2.lines.join(' / '));
 });
 
-test('運しだいの 技: 気まぐれ（パンチ・はかい・昼ね）', () => {
+test('運しだいの 技: 気まぐれ（パンチ・破壊・昼ね）', () => {
   const seen = new Set();
   for (let seed = 1; seed <= 40; seed++) {
     const { b, me } = setup('hakaishin', ['rockman'], { seed });
@@ -310,7 +310,7 @@ test('運しだいの 技: 気まぐれ（パンチ・はかい・昼ね）', ()
   assert.equal(seen.size, 3, [...seen].join('・'));
 });
 
-test('第22回の 職業の 技は ぜんぶ たたかいで 使える', () => {
+test('第22回の 職業の 技は 全部 たたかいで 使える', () => {
   let used = 0;
   for (const jid of NEW) {
     const prep = (c) => {

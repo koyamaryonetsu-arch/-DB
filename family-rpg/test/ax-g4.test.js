@@ -29,7 +29,7 @@ function released(anim, pts = ONE, o = {}) {
 }
 const kinds = (parts, k) => parts.filter((p) => p.kind === k);
 
-test('第48回 G4: 技は ぜんぶ 自分の 大技（6章の 62技＋今のはメラだ・合体技 2つ）', () => {
+test('第48回 G4: 技は 全部 自分の 大技（6章の 62技＋今のはメラだ・合体技 2つ）', () => {
   assert.equal(Object.keys(AX_SKILLS_G4).length, 65);
   for (const id of ['daichi', 'kaiha', 'kuuretsu', 'star_strash', 'dk_doruora', 'ryumajin_sig', 'am_medroa', 'hr_gigadein', 'lt_minadein', 'lt_gigacross', 'mario_sig', 'homeroom_3b_sig', 'dt_minadein', 'dt_sotsugyou']) assert.ok(AX_SKILLS_G4[id], id);
 });
@@ -60,7 +60,7 @@ test('第48回 G4: メドローアは 赤と 青が 1つに なって から 弓
   const { parts } = released('ax_medroa', ONE, { ability: 'am_medroa' });
   const orbs = kinds(parts, 'axOrb');
   const red = orbs.find((p) => p.color === '#ff5a2a'), blue = orbs.find((p) => p.color === '#3aa8ff');
-  assert.ok(red && blue, '赤い ほのお と 青い こおり');
+  assert.ok(red && blue, '赤い 炎 と 青い 氷');
   assert.ok(red.x0 < blue.x0, '左右の 手');
   assert.equal(red.x1, blue.x1);
   assert.equal(red.y1, blue.y1);
@@ -83,16 +83,16 @@ test('第48回 G4: ギガクロスブレイクと 竜魔の十字斬りは 十�
   assert.ok(rj.every((p) => p.color === '#c88aff'));
 });
 
-test('第48回 G4: ギガデインは 空から 敵ごとに いなずま、テラデインは 画面の 3分の1の 柱', () => {
+test('第48回 G4: ギガデインは 空から 敵ごとに 稲妻、テラデインは 画面の 3分の1の 柱', () => {
   const bolts = kinds(released('ax_gigadein', THREE, { ability: 'hr_gigadein' }).parts, 'axBolt').filter((p) => p.y0 < 0);
-  for (const t of THREE) assert.ok(bolts.some((b) => Math.abs(b.x1 - t.x) < 2 && b.w >= 4), `${t.x} に 太い いなずま`);
+  for (const t of THREE) assert.ok(bolts.some((b) => Math.abs(b.x1 - t.x) < 2 && b.w >= 4), `${t.x} に 太い 稲妻`);
   const tera = released('ax_teradein', ONE, { ability: 'lt_minadein' }).parts;
   const pillar = kinds(tera, 'axBeam').filter((b) => b.y0 < 0 && b.x0 === b.x1);
   assert.ok(pillar.some((b) => b.w * 2.5 >= BW / 3), '画面の 3分の1');
   assert.ok(kinds(tera, 'g4Cloud').length >= 1, '雷雲の うず');
 });
 
-test('第48回 G4: ミナデインは 4人の いちから 光が 空へ あつまって から いなずま', () => {
+test('第48回 G4: ミナデインは 4人の いちから 光が 空へ あつまって から 稲妻', () => {
   const { parts, T } = released('ax_minadein', ONE, { ability: 'dt_minadein', dual: true });
   const up = kinds(parts, 'axDash').filter((p) => p.y0 > 120 && p.y1 < 30);
   assert.equal(up.length, 4);
@@ -138,7 +138,7 @@ test('第48回 G4: 敵が まねても（ノクトの影）味方に 下むき�
   void ALLY1;
 });
 
-test('第48回 G4: 音は ぜんぶ 0.8びょう いない', () => {
+test('第48回 G4: 音は 全部 0.8びょう いない', () => {
   for (const anim of Object.keys(AX_TIME_G4)) {
     const id = axDef(anim).sfx;
     let end = 0;

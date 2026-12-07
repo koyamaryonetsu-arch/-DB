@@ -88,7 +88,7 @@ test('冒険のしおり: 宝の地図の 分母は 物語に 合わせて 45 �
   assert.deepEqual([tm().now, tm().total], [44, 50]);
 });
 
-test('洞窟の 魔物: Lv46〜50 は 第8章 第2幕・第3幕の 魔物（end8）。10しゅは ぜんぶ 出る', () => {
+test('洞窟の 魔物: Lv46〜50 は 第8章 第2幕・第3幕の 魔物（end8）。10しゅは 全部 出る', () => {
   const okSet = new Set([...C8B_MINIONS, ...C8C_MINIONS, ...C8A_MINIONS, ...C7I_MINIONS]);
   const seen = new Set();
   for (const th of THEME_KEYS) {
@@ -102,7 +102,7 @@ test('洞窟の 魔物: Lv46〜50 は 第8章 第2幕・第3幕の 魔物（end8
       if (MONSTERS_C8B[sp] || MONSTERS_C8C[sp]) seen.add(sp);
     }
   }
-  assert.equal(seen.size, C8B_MINIONS.length + C8C_MINIONS.length, '第8章 第2幕・第3幕の 10しゅ ぜんぶ');
+  assert.equal(seen.size, C8B_MINIONS.length + C8C_MINIONS.length, '第8章 第2幕・第3幕の 10しゅ 全部');
   for (let lv = TM_END8_FROM; lv <= TM_LV_MAX; lv++) {
     for (const th of THEME_KEYS) {
       assert.deepEqual(tmPoolOf(lv, th), TM_THEMES[th].end8);
@@ -133,7 +133,7 @@ test('第8章 第4幕の 魔物を 足す 口: end8 に ID を 書くだけ（�
   }
 });
 
-test('洞窟の 主: Lv46〜50 の 倍率（シミュレーターで 合わせた 数。だんだん 小さく）・めやすは Lv83 まで（第8章 第2幕の Lv83 の 魔物も 入れない）', () => {
+test('洞窟の 主: Lv46〜50 の 倍率（シミュレーターで 合わせた 数。だんだん 小さく）・目安は Lv83 まで（第8章 第2幕の Lv83 の 魔物も 入れない）', () => {
   // node tools/sim-boss.mjs 30 tm 45,…,50 … 主の レベル＋3 の 4人・その ころの 店・完全オートで 86〜91%
   assert.deepEqual(TM_BOSS_POW.filter(([L]) => L >= 45), [[45, 0.65], [46, 0.64], [48, 0.62], [50, 0.61]]);
   assert.equal(TM_BOSS_POW[TM_BOSS_POW.length - 1][0], TM_LV_MAX);
@@ -144,10 +144,10 @@ test('洞窟の 主: Lv46〜50 の 倍率（シミュレーターで 合わせ�
   }
   assert.equal(CURVE_LV_MAX, 83);
   for (const sp of CURVE_SKIP) assert.ok(MONSTERS_C8B[sp] && MONSTERS[sp].lv <= CURVE_LV_MAX, sp);
-  assert.ok(C8B_MINIONS.filter((sp) => MONSTERS[sp].lv <= CURVE_LV_MAX).every((sp) => CURVE_SKIP.has(sp)), '第8章 第2幕の Lv83 いかの 魔物は ぜんぶ 外す');
+  assert.ok(C8B_MINIONS.filter((sp) => MONSTERS[sp].lv <= CURVE_LV_MAX).every((sp) => CURVE_SKIP.has(sp)), '第8章 第2幕の Lv83 いかの 魔物は 全部 外す');
 });
 
-test('宝箱の 装備: Lv46〜50 は だん15 の ★5（土・氷・炎 2つずつ）。くろがねの 空中ようさいの 宝箱と おなじ くらい', () => {
+test('宝箱の 装備: Lv46〜50 は だん15 の ★5（土・氷・炎 2つずつ）。くろがねの 空中要塞の 宝箱と おなじ くらい', () => {
   assert.deepEqual([TM_GEAR_C8, TM_GEAR_END8], [41, 46]);
   assert.deepEqual([41, 45, 46, 48, 50].map(tmGearStep), [14, 14, 15, 15, 15]);
   const s15 = rareIds('tm').filter((id) => ITEMS[id].tmStep === 15);

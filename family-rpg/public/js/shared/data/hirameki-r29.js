@@ -27,7 +27,7 @@ export const HIRA_R29_ABILITIES = {
   hi_shin_kuzu: sk('hiten', {
     name: '真・九頭竜閃', kana: 'しんくずりゅうせん', mp: 30, target: 'enemy',
     effect: { type: 'phys', mult: 0.45, hits: 9, ignoreDef: 0.2 },
-    desc: '神速で打ち込む、ほんとうの九頭竜閃。敵1体を9回切る。守りの固い敵にもよく効く。', cast: '{a}の飛天御剣流！真・九頭竜閃！', anim: 'himura_sig',
+    desc: '神速で打ち込む、本当の九頭竜閃。敵1体を9回切る。守りの固い敵にもよく効く。', cast: '{a}の飛天御剣流！真・九頭竜閃！', anim: 'himura_sig',
   }),
   // 飛天御剣流けい承者: 大地を ゆらす 土竜閃
   hi_dai_doryu: sk('hiten', {

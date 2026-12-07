@@ -54,7 +54,7 @@ export const MONSTERS_C7 = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.35, wind: 1.2, dark: 0.9, poison: 0, sleep: 0.5, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['c7_kingdom_spear', 80] },
     actions: [{ w: 3, id: 'm7_cs_spear' }, { w: 2, id: 'm7_cs_march', cond: 'notRecent:m7_cs_march' }, { w: 1, id: 'attack' }],
-    desc: 'トランプの体に、やりを持った兵。ハートの女王のめいれいで、ずらりとならんで突き進む。炎がよく効く。',
+    desc: 'トランプの体に、やりを持った兵。ハートの女王の命令で、ずらりとならんで突き進む。炎がよく効く。',
   },
   // 使いのカラス: 魔女の しらせを はこぶ 黒い カラス（ディズニーの ヴィランの 手下。大ガラスの 絵の 色がえ）
   crow_messenger: {
@@ -112,7 +112,7 @@ export const MONSTERS_C7 = {
     race: 'undead', size: 'm', flying: true, hit: 'claw', region: 6, art: 'soul_eater', artScale: 1.12, tint: { hueTo: 290, sat: 1.1, light: 1.0 },
     resist: { light: 1.4, dark: 0.2, fire: 1.1, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['c7_kingdom_sword', 80] },
     actions: [{ w: 3, id: 'm7_cl_hands' }, { w: 2, id: 'm7_cl_eye', cond: 'notRecent:m7_cl_eye' }, { w: 2, id: 'm7_cl_storm', cond: 'notRecent:m7_cl_storm' }, { w: 1, id: 'attack' }],
-    desc: '人のいやな思いがかたまった、のろいのかたまり。たくさんの手と目がある。めったに姿を見せない。光がよく効く。',
+    desc: '人のいやな思いがかたまった、呪いのかたまり。たくさんの手と目がある。めったに姿を見せない。光がよく効く。',
   },
 
   // ── Step 1 の さいご: 水門の ウツボきょうだい（中ボス。Lv70。2ひきで 1組）──
@@ -126,7 +126,7 @@ export const MONSTERS_C7 = {
     c7: { kind: 'twin', twin: { partner: C7_GATE_B, call: 4, callHp: 0.4, rage: 1.1, rageMax: 2, sync: 6, swirl: { mult: 1.0, ignoreDef: 0.35 } } },
     actions: [{ w: 3, id: 'm7g_bite' }, { w: 2, id: 'm7g_tail', cond: 'notRecent:m7g_tail' }, { w: 1, id: 'm7g_spark', cond: 'notRecent:m7g_spark' }, { w: 1, id: 'attack' }],
     phases: [{ hpBelow: 0.3, msg: ['ザブン「ドブン！負けるなよ…！」', 'ザブンの目が、ぎらりと光った！'], buff: { atk: 1.08 } }],
-    desc: '水門を守る、ウツボのきょうだいの兄。かたほうがたおれても、もうかたほうが、すぐによびもどしてしまう。2ひきがそろうと、ぐるぐる回って、大うずしおをおこす。',
+    desc: '水門を守る、ウツボの兄弟の兄。かたほうがたおれても、もうかたほうが、すぐによびもどしてしまう。2ひきがそろうと、ぐるぐる回って、大渦潮をおこす。',
   },
   // 弟の 経験値・お金・落とす物は 兄に まとめる（2ひきで 1組。たおした ときの 数は 兄）
   [C7_GATE_B]: {
@@ -136,7 +136,7 @@ export const MONSTERS_C7 = {
     c7: { kind: 'twin', twin: { partner: C7_GATE, call: 4, callHp: 0.4, rage: 1.1, rageMax: 2, sync: 6, swirl: { mult: 1.0, ignoreDef: 0.35 } } },
     actions: [{ w: 3, id: 'm7g_bite' }, { w: 2, id: 'm7g_tail', cond: 'notRecent:m7g_tail' }, { w: 1, id: 'm7g_spark', cond: 'notRecent:m7g_spark' }, { w: 1, id: 'attack' }],
     phases: [{ hpBelow: 0.3, msg: ['ドブン「にいちゃん…まだまだ！」', 'ドブンの目が、ぎらりと光った！'], buff: { atk: 1.08 } }],
-    desc: '水門を守る、ウツボのきょうだいの弟。兄とそっくりだが、しっぽの色が青い。2ひきは、いっしょにたおさないと、おたがいをよびもどす。',
+    desc: '水門を守る、ウツボの兄弟の弟。兄とそっくりだが、しっぽの色が青い。2ひきは、いっしょにたおさないと、おたがいをよびもどす。',
   },
 
   // ── Step 2 の さいご: うずの魔女オクタリア（神殿の ボス。Lv72。2だん）──

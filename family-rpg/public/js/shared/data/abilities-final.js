@@ -25,7 +25,7 @@ export const FINAL_ABILITIES = {
   m_sl_alone: {
     name: 'ひとりにする', kind: 'monster', mp: 6, target: 'enemy',
     effect: { type: 'slAlone', mult: 0.6 }, cast: '{a}が、ゆっくりと指をさした…', anim: 'sl_alone',
-    desc: '1人を闇にとじこめて、ひとりにする。ひとりの人は動けず、仲間の回復も補助もとどかない。仲間が「よびかける」ともどる。',
+    desc: '1人を闇にとじこめて、一人にする。一人の人は動けず、仲間の回復も補助もとどかない。仲間が「よびかける」ともどる。',
   },
   // 闇の口（第2段階から）: 1人に 大きい。強くなる 力を 食べる
   m_sl_maw: {
@@ -37,12 +37,12 @@ export const FINAL_ABILITIES = {
   m_sl_eat_watch: {
     name: 'きずなを食べる前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_sl_eat', windup: -20 }, cast: '{a}が、みんなのきずなを、じっと見つめている…！', anim: 'sl_eat_watch',
-    desc: '次の番に「きずなを食べる」。身を守るとダメージが半分になり、強くなる力も食べられない。合体技の仲間のだれかが身を守れば、よやくも守れる。',
+    desc: '次の番に「きずなを食べる」。身を守るとダメージが半分になり、強くなる力も食べられない。合体技の仲間のだれかが身を守れば、予約も守れる。',
   },
   m_sl_eat: {
     name: 'きずなを食べる', kind: 'monster', target: 'enemies',
     effect: { type: 'slEat' }, cast: '{a}は、大きな口をあけて、みんなのきずなを食べようとした！', anim: 'sl_eat',
-    desc: '敵みんなに大きなダメージ。合体技のよやくと、強くなっていた力を食べて、自分のHPを回復する。身を守った人は食べられない。',
+    desc: '敵みんなに大きなダメージ。合体技の予約と、強くなっていた力を食べて、自分のHPを回復する。身を守った人は食べられない。',
   },
   // 終わらない夜（第3段階。battle-final.js の finalAction が 前ぶれを 出す）
   m_sl_night_watch: {
@@ -64,9 +64,9 @@ export const FINAL_ABILITIES = {
     desc: '紋章からのびる夜明けの色のつるぎで、敵1体に光の大ダメージ。',
   },
   nc_star_storm: {
-    name: '白い星のあらし', kana: 'しろいほしのあらし', kind: 'spell', mp: 22, target: 'enemies',
-    effect: { type: 'magic', element: 'light', base: [150, 182], thr: 80 }, cast: '{a}が手をかざすと、白い星が、あらしのようにふりそそいだ！', anim: 'nc_star_storm',
-    desc: '白く光る星のあらしで、敵全体に光のダメージ。',
+    name: '白い星の嵐', kana: 'しろいほしのあらし', kind: 'spell', mp: 22, target: 'enemies',
+    effect: { type: 'magic', element: 'light', base: [150, 182], thr: 80 }, cast: '{a}が手をかざすと、白い星が、嵐のようにふりそそいだ！', anim: 'nc_star_storm',
+    desc: '白く光る星の嵐で、敵全体に光のダメージ。',
   },
   nc_shadow_step: {
     name: 'かげぶんしん', kana: 'かげぶんしん', kind: 'skill', mp: 6, target: 'self',
@@ -75,7 +75,7 @@ export const FINAL_ABILITIES = {
   },
   nc_not_alone: {
     name: 'ひとりにしない', kana: 'ひとりにしない', kind: 'spell', mp: 14, target: 'ally',
-    effect: { type: 'heal', base: [190, 230], thr: 60 }, cast: '{a}は、{t}の手を、ぎゅっとにぎった。\n「…もう、だれも、ひとりにしない」', anim: 'heal2',
+    effect: { type: 'heal', base: [190, 230], thr: 60 }, cast: '{a}は、{t}の手を、ぎゅっとにぎった。\n「…もう、だれも、一人にしない」', anim: 'heal2',
     desc: '仲間1人の手をにぎって、HPを大きく回復する。',
   },
 };

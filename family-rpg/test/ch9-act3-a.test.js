@@ -109,7 +109,7 @@ test('名前の 約束: マップ 5まい・タイル 447〜・宝箱の id・�
   assert.deepEqual([MAPS.c9c_river.w, MAPS.c9c_river.h], [RIVER_W, RIVER_H]);
   assert.deepEqual([RIVER_W, RIVER_H], [90, 36]);
   assert.deepEqual(C9C_PYR_MAPS.map((id) => [MAPS[id].w, MAPS[id].h]), [[17, 17], [23, 23], [27, 27], [31, 27]]);
-  for (const id of C9C_PYR_MAPS) assert.ok(MAPS[id].noEscape && !MAPS[id].pyramid, `${id}: 糸と 羽は 使えない・のろいの 宝の きまりは ない`);
+  for (const id of C9C_PYR_MAPS) assert.ok(MAPS[id].noEscape && !MAPS[id].pyramid, `${id}: 糸と 羽は 使えない・呪いの 宝の きまりは ない`);
   // タイル（447 から。かさならない・470 まで）
   const ids = Object.entries(T).filter(([k]) => k.startsWith('C9C_')).map(([, v]) => v).sort((a, b) => a - b);
   assert.equal(ids[0], C9C_TILE_FIRST);
@@ -183,7 +183,7 @@ test('幕を 開けた（PART3_ACT3_OPEN）: 第2幕 クリアの 目標・前�
   const x = ctx(a2, { has: (id) => id === UNDER_RAFT });
   assert.ok(JSON.stringify(SCRIPTS.c9b_folk6(x)).includes('"flag","c9_raft_go"'));
   assert.ok(STORY_SCRIPTS.has('c9b_folk6'));
-  assert.ok(!JSON.stringify(SCRIPTS.c9b_folk6(ctx(flagsOf(...UPTO('c9_raft'))))).includes('c9_raft_go'), '第2幕の 間は 今の ことば');
+  assert.ok(!JSON.stringify(SCRIPTS.c9b_folk6(ctx(flagsOf(...UPTO('c9_raft'))))).includes('c9_raft_go'), '第2幕の 間は 今の 言葉');
   // 閉じた 形（open false）は 何も 始まらない
   assert.deepEqual(c9cScripts(c9cTitleSteps, false).c9c_ferry(x), []);
   assert.deepEqual(SCRIPTS.c9c_ferry(ctx(a2)), [], 'いかだが ないと 始まらない');
@@ -362,7 +362,7 @@ test('サーバー: 台で 向きが かわる（人ごと）・ふきぬけで 
 });
 
 // ───────────── 回線が 切れた 時 ─────────────
-test('回線が 切れた 時: 場所と 向きを いっしょに おぼえる・食いちがったら その 階の さいごの 台（なければ 着いた 所）', async () => {
+test('回線が 切れた 時: 場所と 向きを いっしょに おぼえる・食いちがったら その 階の 最後の 台（なければ 着いた 所）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9202), rateLimit: false });
   const { bot, c } = await act2Player(world, 'ソラ', 'c9_p2');
   // 2階で さかさの まま 切れた（あなの 上）→ つなぎなおすと 同じ 場所・同じ 向き
@@ -387,7 +387,7 @@ test('回線が 切れた 時: 場所と 向きを いっしょに おぼえる�
   await b3.login();
   b3.send({ t: 'play', id: c.id });
   await b3.settle();
-  assert.deepEqual([b3.s.map, Math.floor(b3.s.x), Math.floor(b3.s.y)], [C9C_MAP.p2, 1, 16], 'さいごに ふんだ 台');
+  assert.deepEqual([b3.s.map, Math.floor(b3.s.x), Math.floor(b3.s.y)], [C9C_MAP.p2, 1, 16], '最後に ふんだ 台');
   // 台を おぼえて いない 時は 階の 着いた 所
   world.leaveWorld(b3.s);
   delete c.c9cPad;
@@ -410,7 +410,7 @@ test('回線が 切れた 時: 場所と 向きを いっしょに おぼえる�
 });
 
 // ───────────── 通し（ひとりで c9_act2 → c9_act3）─────────────
-test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（ひとりで）→ 番人 → 歌 → 3人組 → 少年 → 星の音 → 地下の 階段 → 窪地（c9_act3）', async () => {
+test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（一人で）→ 番人 → 歌 → 3人組 → 少年 → 星の音 → 地下の 階段 → 窪地（c9_act3）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9203), rateLimit: false });
   const { bot, c } = await act2Player(world, 'ソラ');
   c.objective = C9C_OBJ.start;
@@ -447,7 +447,7 @@ test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（ひと�
   for (const [x, y] of pathTo(m, Math.floor(bot.s.x), Math.floor(bot.s.y), G.x, G.y, () => false)) await stepOn(bot, x, y, opts);
   assert.equal(bot.s.map, C9C_MAP.p1);
   await go(bot, 8, 13, opts);
-  assert.ok(c.flags[C9C_SEEN.p1], '1階の ことば');
+  assert.ok(c.flags[C9C_SEEN.p1], '1階の 言葉');
   await go(bot, 2, 12, opts);
   await examine(bot, 1, 12, opts); // 1階の 宝箱（となりから しらべる）
   await go(bot, 2, 8, opts);
@@ -532,7 +532,7 @@ test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（ひと�
 });
 
 // ───────────── 目標と しおり・台本の きまり ─────────────
-test('目標と 行き先・仲間の ひとこと・すすみぐあい・しおり', async () => {
+test('目標と 行き先・仲間の 一言・すすみぐあい・しおり', async () => {
   for (const [f, t] of CH9C_PROGRESS) {
     assert.ok(C9C_LINE.includes(f), f);
     assert.ok(CH9C_OBJECTIVE_TARGETS[t]?.length, `行き先 ${t}`);
@@ -546,13 +546,13 @@ test('目標と 行き先・仲間の ひとこと・すすみぐあい・しお
   void CHAPTERS;
 });
 
-test('台本の きまり: もとの 作品の 名前を 使わない・第1部 第2部の ひみつ・カイ・ソリトゥス・少年の わけを 書かない', () => {
+test('台本の きまり: もとの 作品の 名前を 使わない・第1部 第2部の 秘密・カイ・ソリトゥス・少年の わけを 書かない', () => {
   const sets = C9C_LINE.map((f) => UPTO(f)).concat([UPTO('c9_act2')]);
   const scripts = openScripts();
   const all = JSON.stringify(sets.flatMap((fs) => Object.values(scripts).map((fn) => { try { return fn(ctx(flagsOf(...fs), { has: () => true })); } catch { return []; } })));
   assert.ok(all.includes('アルゴル') && all.includes('ナゾカケ') && all.includes('ヒックリカエール2号'));
   assert.ok(!/ドロンボー|ドロンジョ|ボヤッキー|トンズラー|スフィンクス/.test(all), 'もとの 作品の 名前は 使わない');
-  assert.ok(!/"カイ"|カイ[、。！]|ソリトゥス|トキネ|フリーゾン|ザルバ/.test(all), '第1部・第2部の ひみつに ふれない');
+  assert.ok(!/"カイ"|カイ[、。！]|ソリトゥス|トキネ|フリーゾン|ザルバ/.test(all), '第1部・第2部の 秘密に ふれない');
   assert.ok(!/殺|ころす|死ね|しね/.test(all));
   // 少年は 名前と すがたと ひとことだけ（わけは 書かない）
   assert.ok(!/アルゴル[^"]*(ため|わけ|だから)/.test(all));

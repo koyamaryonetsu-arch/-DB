@@ -38,7 +38,7 @@ export const R66E1_ABILITIES = {
   kz_chase: {
     name: 'カーチェイス', kana: 'かーちぇいす', kind: 'skill', job: 'koan_zero', mp: 12, target: 'enemies',
     effect: { type: 'phys', mult: 1.3 },
-    desc: '白いスポーツカーで、あいてを追いかける。敵全体にダメージ。', cast: '{a}の白いスポーツカーが、うなりを上げて走り出した！', anim: 'r66e1_car',
+    desc: '白いスポーツカーで、相手を追いかける。敵全体にダメージ。', cast: '{a}の白いスポーツカーが、うなりを上げて走り出した！', anim: 'r66e1_car',
   },
   kz_step: {
     name: 'みきりのステップ', kana: 'みきりのすてっぷ', kind: 'skill', job: 'koan_zero', mp: 8, target: 'self', role: 'sup',
@@ -55,7 +55,7 @@ export const R66E1_ABILITIES = {
   tf_jab: {
     name: 'いなずまのジャブ', kana: 'いなずまのじゃぶ', kind: 'skill', job: 'triple_face', mp: 10, target: 'enemy',
     effect: { type: 'phys', mult: 0.78, hits: 4, critBonus: 0.1 },
-    desc: 'いなずまのような速さのジャブ。敵1体に4回ダメージ。会心も出やすい。', cast: '{a}の、いなずまのジャブ！', anim: 'r66e1_jab',
+    desc: '稲妻のような速さのジャブ。敵1体に4回ダメージ。会心も出やすい。', cast: '{a}の、いなずまのジャブ！', anim: 'r66e1_jab',
   },
   tf_tantei: {
     name: '探偵の顔', kana: 'たんていのかお', kind: 'skill', job: 'triple_face', mp: 14, target: 'enemies', role: 'sup',
@@ -78,7 +78,7 @@ export const R66E1_ABILITIES = {
         { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、なぞめいたほほえみに足を止めた！', failMsg: '{t}は、まどわされなかった！' },
       ],
     },
-    desc: 'なぞの組織の一員の顔で、ふしぎにほほえむ。敵全体をこんらんさせ、止まる敵もいる。', cast: '{a}は、なぞめいたほほえみをうかべた…', anim: 'debuff',
+    desc: 'なぞの組織の一員の顔で、不思議にほほえむ。敵全体を混乱させ、止まる敵もいる。', cast: '{a}は、なぞめいたほほえみをうかべた…', anim: 'debuff',
   },
   tf_keisatsu: {
     name: '警察官の顔', kana: 'けいさつかんのかお', kind: 'skill', job: 'triple_face', mp: 18, target: 'allies', role: 'sup',
@@ -219,7 +219,7 @@ export const R66E1_ABILITIES = {
   ts_comment: {
     name: 'コメントの嵐', kana: 'こめんとのあらし', kind: 'skill', job: 'top_streamer', mp: 16, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [100, 120], thr: 60 }, { type: 'status', status: 'confuse', chance: 0.2, turns: [1, 1] }] },
-    desc: '何万ものコメントが、嵐のように流れ込む。敵全体にダメージ。こんらんする敵もいる。', cast: '{a}の配信に、コメントの嵐がおしよせた！', anim: 'r66e1_comment',
+    desc: '何万ものコメントが、嵐のように流れ込む。敵全体にダメージ。混乱する敵もいる。', cast: '{a}の配信に、コメントの嵐がおしよせた！', anim: 'r66e1_comment',
   },
   ts_kinen: {
     name: '1000万人記念配信', kana: 'いっせんまんにんきねんはいしん', kind: 'skill', job: 'top_streamer', mp: 20, target: 'allies', role: 'heal',
@@ -247,7 +247,7 @@ export const R66E1_ABILITIES = {
   ws_honyaku: {
     name: '100か国語のコメント', kana: 'ひゃっかこくごのこめんと', kind: 'skill', job: 'world_streamer', mp: 16, target: 'enemies',
     effect: { type: 'magic', base: [120, 145], thr: 70 },
-    desc: '世界中の言葉のコメントが、いっせいに流れ込む。敵全体に大ダメージ。', cast: '世界中から、いろいろな言葉のコメントがとどいた！', anim: 'r66e1_comment',
+    desc: '世界中の言葉のコメントが、一斉に流れ込む。敵全体に大ダメージ。', cast: '世界中から、いろいろな言葉のコメントがとどいた！', anim: 'r66e1_comment',
   },
   ws_ouen: {
     name: '世界中の声援', kana: 'せかいじゅうのせいえん', kind: 'skill', job: 'world_streamer', mp: 22, target: 'allies', role: 'sup',
@@ -257,7 +257,7 @@ export const R66E1_ABILITIES = {
   ws_trend: {
     name: '世界トレンド1位', kana: 'せかいとれんどいちい', kind: 'skill', job: 'world_streamer', mp: 16, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [165, 195], thr: 80 },
-    desc: '世界でいちばんの話題が、光になって敵におちる。敵1体に光の大ダメージ。', cast: '{a}の配信が、世界トレンド1位になった！', anim: 'holy',
+    desc: '世界で一番の話題が、光になって敵におちる。敵1体に光の大ダメージ。', cast: '{a}の配信が、世界トレンド1位になった！', anim: 'holy',
   },
   ws_offkai: {
     name: 'みんなでオフ会', kana: 'みんなでおふかい', kind: 'skill', job: 'world_streamer', mp: 24, target: 'allies', role: 'heal',
@@ -273,7 +273,7 @@ export const R66E1_ABILITIES = {
         { type: 'status', status: 'confuse', chance: 0.3, turns: [1, 2] },
       ],
     },
-    desc: '世界中が見ている、大がかりなドッキリをしかける。敵全体をびっくりさせて止め、こんらんする敵もいる（ボスには効きにくい）。', cast: '{a}「ドッキリ、大せいこう！」', anim: 'laugh',
+    desc: '世界中が見ている、大がかりなドッキリをしかける。敵全体をびっくりさせて止め、混乱する敵もいる（ボスには効きにくい）。', cast: '{a}「ドッキリ、大せいこう！」', anim: 'laugh',
   },
   world_streamer_sig: {
     name: 'コメントの大嵐', kana: 'こめんとのおおあらし', kind: 'skill', job: 'world_streamer', mp: 44, target: 'enemies',

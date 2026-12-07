@@ -14,7 +14,7 @@ import { buildTreasureFloor } from '../public/js/shared/maps/treasure-cave.js';
 import { enemyFromSpecies } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
 
-test('めやす: レベルが 上がるほど 強く（へらない）・とても 高い レベルも 出せる', () => {
+test('目安: レベルが 上がるほど 強く（へらない）・とても 高い レベルも 出せる', () => {
   for (const key of ['hp', 'str', 'def', 'mag', 'agi', 'exp', 'gold']) {
     for (let L = 1; L < 99; L++) assert.ok(refStat(key, L + 1) >= refStat(key, L), `${key} Lv${L}`);
     assert.ok(Number.isFinite(refStat(key, 99)) && refStat(key, 99) > refStat(key, 60));
@@ -59,7 +59,7 @@ test('ほうしゅう: その レベルの ふつうの 魔物と おなじ く�
   assert.ok(gold + MONSTERS.goblin.gold > 0);
 });
 
-test('洞窟の マップ: その レベルの めやすで 強くする しるし（enemyCurve）と 少し 手ごわい 倍率', () => {
+test('洞窟の マップ: その レベルの 目安で 強くする しるし（enemyCurve）と 少し 手ごわい 倍率', () => {
   const tm = { seed: 12345, lv: 20, map: 'overworld', x: 40, y: 40 };
   const m = buildTreasureFloor(floorMapId(tm, 1));
   assert.ok(m && m.enemyCurve === true && m.enemyPow === TM_CAVE_POW && TM_CAVE_POW > 1);
@@ -79,7 +79,7 @@ test('地図の レベル: 上限 35。強い 魔物と 戦うと 高い 地図�
   assert.ok(buildTreasureFloor(floorMapId({ seed: 9, lv: 25, map: 'overworld', x: 3, y: 4 }, 2)), 'Lv25 の 洞窟が 作れる');
 });
 
-test('ほかの 場所（ひみつのダンジョン・大迷宮・たのまれごと）は 前の 強くしかたの まま', () => {
+test('ほかの 場所（秘密のダンジョン・大迷宮・たのまれごと）は 前の 強くしかたの まま', () => {
   const base = scaleEnemy(enemyFromSpecies('goblin'), 40);
   const again = scaleEnemy(enemyFromSpecies('goblin'), 40, 1, { curve: false });
   assert.equal(base.maxHp, again.maxHp);

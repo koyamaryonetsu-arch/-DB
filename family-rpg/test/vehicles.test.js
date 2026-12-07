@@ -90,7 +90,7 @@ test('乗り物: 買う・持っている・えらぶ・乗らない（きまり
   assert.equal(chosenVehicle(c), null);
 });
 
-test('乗り物屋: ルミナの町に 店の人と かんばん。話しかけると たなが 出る', async () => {
+test('乗り物屋: ルミナの町に 店の人と 看板。話しかけると たなが 出る', async () => {
   const map = MAPS.overworld;
   const npc = map.npcById.vehicle_keeper;
   assert.ok(npc);
@@ -99,7 +99,7 @@ test('乗り物屋: ルミナの町に 店の人と かんばん。話しかけ�
   assert.equal(BOARD_NAMES.vehicle, '乗り物屋');
   assert.ok(BOARD_KINDS.includes('vehicle'));
   const board = map.boards.find((b) => b.kind === 'vehicle');
-  assert.ok(board && Math.abs(board.x - npc.x) <= 3 && Math.abs(board.y - npc.y) <= 3, 'かんばんは 店の 前');
+  assert.ok(board && Math.abs(board.x - npc.x) <= 3 && Math.abs(board.y - npc.y) <= 3, '看板は 店の 前');
   assert.ok(map.roofs.some((r) => npc.x >= r.x && npc.x < r.x + r.w && npc.y >= r.y && npc.y < r.y + r.h), 'やねが ある');
   const { world, bot } = await player();
   world.placeSession(bot.s, 'overworld', npc.x + 0.5, npc.y + 1.5, 'up');
@@ -226,7 +226,7 @@ test('乗り物: 乗っている 間は 仲間・馬車・ほかの 人の 仲�
   assert.match(s, /run: !!me\.running/);
 });
 
-test('乗り物: マルチプレイ: ひとりずつ 自分の 乗り物が ほかの 人に とどく', async () => {
+test('乗り物: マルチプレイ: 一人ずつ 自分の 乗り物が ほかの 人に とどく', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(5), rateLimit: false });
   const a = await player('アオ', 'warrior', world);
   const b = await player('ベニ', 'priest', world);

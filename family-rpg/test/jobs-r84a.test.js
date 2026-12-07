@@ -149,7 +149,7 @@ test('第84回 A の 職業: 4だん（基本職から 伝説まで）・なら�
   for (const f of ['jobs-r84a.js', 'abilities-r84a.js', 'hirameki-r84a.js', 'shared/battle-r84a.js', 'client/battle-r84a.js']) assert.ok(files.some((p) => p.endsWith(f)), f);
 });
 
-test('第84回 A の 職業: なれる じゅんばん（1本道・伝説は ほかの 超級職も 1つ）', () => {
+test('第84回 A の 職業: なれる 順番（1本道・伝説は ほかの 超級職も 1つ）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'furyo' });
   assert.equal(jobUnlocked(c, 'reikai_tantei'), false);
   master(c, 'furyo');
@@ -157,7 +157,7 @@ test('第84回 A の 職業: なれる じゅんばん（1本道・伝説は ほ
   assert.equal(jobUnlocked(c, 'yusuke'), false);
   master(c, 'reikai_tantei');
   assert.equal(jobUnlocked(c, 'yusuke'), true);
-  assert.equal(jobKnown(c, 'makai_prince'), false, '伝説は はじめ ひみつ');
+  assert.equal(jobKnown(c, 'makai_prince'), false, '伝説は はじめ 秘密');
   master(c, 'yusuke');
   assert.equal(jobKnown(c, 'makai_prince'), true, '幽助を きわめると うわさ');
   assert.equal(jobUnlocked(c, 'makai_prince'), false, 'ほかの 超級職も 1つ いる');
@@ -183,7 +183,7 @@ test('第84回 A の 職業: 能力の 合計は 段の はんい・下の 段�
 });
 
 // ───────────── 技 ─────────────
-test('第84回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 が いちばん MP の 看板の 技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
+test('第84回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 が 一番 MP の 看板の 技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -193,7 +193,7 @@ test('第84回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 �
     const lvs = job.learn.map(([l]) => l);
     assert.deepEqual(lvs, j === 'makai_prince' ? [1, 3, 5, 7, 8, 10] : [1, 2, 3, 5, 7, 10]);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
@@ -217,14 +217,14 @@ test('第84回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 �
       // れい丸の 技は せつめいに 何発 使うか
       if (reiNeed(a)) assert.match(a.desc, /(?:霊|れい)丸を[12]発使う|全部/, id);
     }
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ 以上`);
   }
   assert.deepEqual([...mine].sort(), Object.keys(R84A_ABILITIES).sort());
   // 設計の 技の 名前（10-1 の 表。かえた 名前は docs/plan-r84-jobs-a.md）
   const nm = (j) => JOBS[j].learn.map(([, id]) => ABILITIES[id].name);
   assert.deepEqual(nm('furyo'), ['けんかパンチ', 'ガンをとばす', 'ずつき', '屋上でひるね', '仲間をかばう', 'けんか百れつけん']);
   assert.deepEqual(nm('reikai_tantei'), ['霊丸', '霊力をためる', '霊界の道具', 'ショットガン', 'こんじょう', '霊丸・フルパワー']);
-  assert.deepEqual(nm('yusuke'), ['れい光だん', 'れい光はどうけんの修行', '霊丸・二連', '仲間のために', 'ばくれつけん', '霊丸・最大出力']);
+  assert.deepEqual(nm('yusuke'), ['れい光だん', 'れい光波動けんの修行', '霊丸・二連', '仲間のために', 'ばくれつけん', '霊丸・最大出力']);
   assert.deepEqual(nm('makai_prince'), ['よう丸', '魔族の血', '霊丸・さんだん', 'とう気をねる', '楽しいけんか', '超・霊丸']);
   // れい丸の 数（使う 数）
   assert.deepEqual(Object.fromEntries(Object.keys(R84A_ABILITIES).filter((id) => reiNeed(ABILITIES[id])).map((id) => [id, reiNeed(ABILITIES[id])])), {
@@ -234,7 +234,7 @@ test('第84回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 �
   assert.equal(reiNeed(ABILITIES.yu_reikou), 0);
 });
 
-test('第84回 A の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第84回 A の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -319,7 +319,7 @@ test('第84回 A の 霊丸: 段で 2・4・6発（はじめは まんたん）�
   assert.equal(reiLeft(m.me), 6, '上限まで');
 });
 
-test('第84回 A の 霊丸: のこりを ぜんぶ うつ 技（フルパワーは 2発まで・多いほど 強い／超・霊丸は 2発 いじょう・うった 数だけ 当てる）', () => {
+test('第84回 A の 霊丸: のこりを 全部 うつ 技（フルパワーは 2発まで・多いほど 強い／超・霊丸は 2発 以上・うった 数だけ 当てる）', () => {
   // フルパワー: 2発 こめた 方が 1発より 強い
   const avg = (shots) => {
     let sum = 0;
@@ -432,7 +432,7 @@ test('第84回 A の 仲間のために: たおれた 仲間が いるほど 力
 });
 
 // ───────────── オート ─────────────
-test('第84回 A の オート: 強い 敵には 霊丸・ざこには 使わない・0 なら ためる・ぜんぶ うつ 技は まんたんの 時・仲間のために', () => {
+test('第84回 A の オート: 強い 敵には 霊丸・ざこには 使わない・0 なら ためる・全部 うつ 技は まんたんの 時・仲間のために', () => {
   const rei = (cmd) => cmd?.type === 'ability' && reiNeed(ABILITIES[cmd.id]) > 0;
   const count = (s, n = 30) => {
     let r = 0;
@@ -526,7 +526,7 @@ test('第84回 A の ひらめき技: 4つの 職業に 1つずつ・データ�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと・乗り物 ─────────────
-test('第84回 A の 職業: タグで 合体技（3つ いじょう）・職業の試練・転職の ひとこと・青い霊界の鳥', () => {
+test('第84回 A の 職業: タグで 合体技（3つ 以上）・職業の試練・転職の 一言・青い霊界の鳥', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 3 && JOBS[j].tags.length <= 4, j);
     // こぶし（れい界探ていは 推理。「剣かこぶし」の 組が 職業の 3分の1 を こえない ため。test/dual-r31.test.js）

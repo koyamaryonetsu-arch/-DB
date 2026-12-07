@@ -71,7 +71,7 @@ function spyEngine(opts = {}) {
 }
 
 // ───────────── 楽譜 ─────────────
-test('第77回: 新しい 読み方は ぜんぶの 曲の 前の 書き方で 前と 同じ 結果（f・len・drum）', () => {
+test('第77回: 新しい 読み方は 全部の 曲の 前の 書き方で 前と 同じ 結果（f・len・drum）', () => {
   let n = 0;
   for (const [id, tr] of Object.entries(_TRACKS)) {
     for (const c of tr.ch) {
@@ -131,7 +131,7 @@ test('第77回: 楽器の プリセット（10しゅるい 以上・ファミコ
   }
 });
 
-test('第77回: 古い チャンネル（w だけ）を 役わりで 新しい 楽器に（さいしょの メロディ = リード・いちばん 低い = ベース）', () => {
+test('第77回: 古い チャンネル（w だけ）を 役わりで 新しい 楽器に（さいしょの メロディ = リード・一番 低い = ベース）', () => {
   assert.equal(defaultInstrument('pulse', 'lead'), 'lead');
   assert.equal(defaultInstrument('triangle', 'lead'), 'flute');
   assert.equal(defaultInstrument('sine', 'lead'), 'soft_lead');
@@ -413,7 +413,7 @@ function oldSchedule(tr, until, t0) {
   return out;
 }
 
-test('第77回: 前の音は 第76回までと 同じ 音を 同じ 時間に 予約する（ぜんぶの 曲）', () => {
+test('第77回: 前の音は 第76回までと 同じ 音を 同じ 時間に 予約する（全部の 曲）', () => {
   for (const [id, tr] of Object.entries(_TRACKS)) {
     const { eng, log } = spyEngine({ mode: 'old' });
     eng.start(id, tr, 0.08);
@@ -521,7 +521,7 @@ test('第77回: 本物に にた ctx で 新しい音を 鳴らしても こわ�
     }
     eng.stopAmbience();
     const convs = ctx.made.filter((n) => n.kind === 'conv').length;
-    assert.equal(convs, quality === 'light' ? 0 : 1, '残きょうは 1つだけ（かるい では なし）');
+    assert.equal(convs, quality === 'light' ? 0 : 1, '残今日は 1つだけ（かるい では なし）');
     // 1音: osc の 数（FM の ベルは 2つ、かるい の ユニゾンは 1つ）
     const v = new FakeCtx();
     const e2 = new MusicEngine(v, v.destination, { quality, offline: true });
@@ -545,7 +545,7 @@ test('第77回: 会話の 文字の 音は 名前で 高さが きまる', () =>
 });
 
 // ───────────── 音楽を聞く ─────────────
-test('第77回 D: 曲の 名前は ぜんぶの 曲に あって、ゲームの 字の きまりに あう', () => {
+test('第77回 D: 曲の 名前は 全部の 曲に あって、ゲームの 字の きまりに あう', () => {
   assert.equal(TRACK_IDS.length, Object.keys(_TRACKS).length);
   for (const id of TRACK_IDS) {
     assert.ok(TRACK_NAMES[id], `名前が ない: ${id}`);

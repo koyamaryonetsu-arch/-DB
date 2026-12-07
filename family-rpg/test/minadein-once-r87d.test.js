@@ -88,7 +88,7 @@ test('1度 出すと、その 戦いでは もう 出せない（サーバーが
   assert.equal(act.dual.id, MINA);
   assert.equal(act.dual.once, true, '画面に「出した」を 伝える');
   assert.ok(onceUsed(b, MINA));
-  assert.deepEqual(b.snapshot().dualUsed, [MINA], 'とちゅうで 入りなおした 人の 画面にも');
+  assert.deepEqual(b.snapshot().dualUsed, [MINA], '途中で 入りなおした 人の 画面にも');
   // 2度目（だれが 出しても）
   assert.ok(readyAll(b));
   assert.equal(minaOpt(b), undefined, '一覧（サーバーの たしかめ）に 出ない');
@@ -130,7 +130,7 @@ test('出なかった 時は 数えない（参加できずに 失敗・MPが �
   assert.ok(!onceUsed(b3, MINA));
 });
 
-test('よやくで 2つ ならんだ ミナデインは、あとの 方が「1度だけ」で 出ない（数えるのは 1回）', () => {
+test('予約で 2つ ならんだ ミナデインは、あとの 方が「1度だけ」で 出ない（数えるのは 1回）', () => {
   const b = party({ jobs: ['hero', 'loto_hero', 'priest', 'mage', 'warrior', 'monk', 'performer', 'jester'] });
   assert.ok(readyAll(b));
   const [h1, h2] = b.allies;
@@ -138,7 +138,7 @@ test('よやくで 2つ ならんだ ミナデインは、あとの 方が「1�
   assert.ok(o1);
   assert.ok(b.command(h1.id, cmdOf(o1, b.enemies[0].id), 's1').ok);
   const o2 = b.dualOptionsFor(h2).find((x) => x.id === MINA);
-  assert.ok(o2, 'まだ 出て いない 間は よやく できる');
+  assert.ok(o2, 'まだ 出て いない 間は 予約 できる');
   assert.ok(b.command(h2.id, cmdOf(o2, b.enemies[0].id), 's1').ok);
   const evs = runUntil(b, (e) => e.t === 'act' && e.id === h2.id, 120000);
   const duals = evs.filter((e) => e.t === 'act' && e.dual?.id === MINA);

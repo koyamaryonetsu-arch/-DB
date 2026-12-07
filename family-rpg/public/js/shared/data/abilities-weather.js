@@ -36,7 +36,7 @@ export const WEATHER_ABILITIES = {
   ks_yohou: {
     name: '明日の天気予報', kana: 'あしたのてんきよほう', kind: 'skill', job: 'kishou', mp: 5, target: 'allies', role: 'sup',
     effect: { type: 'buff', stat: 'agi', mult: 1.12, dur: 30 },
-    desc: '天気がわかれば、じゅんびもばっちり。仲間全員の素早さが少し上がる。', cast: '{a}「明日の天気をお知らせします！」', anim: 'buff',
+    desc: '天気がわかれば、準備もばっちり。仲間全員の素早さが少し上がる。', cast: '{a}「明日の天気をお知らせします！」', anim: 'buff',
   },
   ks_manatsubi: {
     name: '真夏日', kana: 'まなつび', kind: 'skill', job: 'kishou', mp: 5, target: 'enemy', weather: 'sun',

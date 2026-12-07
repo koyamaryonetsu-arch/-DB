@@ -217,7 +217,7 @@ test('回復: ランクで 回復の 量が ふえる（回復の 技・生き�
 
 test('じわじわ回復も ランクで ふえる', () => {
   const id = Object.keys(ABILITIES).find((x) => skillTier(x) >= 2 && ABILITIES[x].effect?.type === 'regen' && ['allies', 'self'].includes(ABILITIES[x].target));
-  assert.ok(id, '超級職いじょうの じわじわ回復');
+  assert.ok(id, '超級職以上の じわじわ回復');
   const job = ABILITIES[id].job;
   const eff = ABILITIES[id].effect;
   const b = setup([job]);

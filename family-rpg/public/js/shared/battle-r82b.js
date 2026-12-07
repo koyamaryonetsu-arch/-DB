@@ -81,7 +81,7 @@ export function r82bPhys(b, c, a, cmd, ev, powMult, targets) {
       ts = all;
       target = 'enemies';
       rest.mult = (rest.mult ?? 1) * KYODAI_SPREAD;
-      ev.lines.push('きょだい化した大きな刀が、敵全体にとどいた！');
+      ev.lines.push('巨大化した大きな刀が、敵全体にとどいた！');
     }
   }
   if (yb === 'strike') return strike(b, c, { ...a, target }, rest, balls || [], weakBonus || 1, ev, powMult, ts, again);
@@ -116,7 +116,7 @@ const ballOk = (t, el) => (t.resist?.[el] ?? 1) !== 0 && t.arArmor !== el;
 // 四つ玉斬り・七つ玉: 玉の 属性で 1回ずつ
 function strike(b, c, a, eff, balls, weakBonus, ev, powMult, ts, again = null) {
   ev.fx = { type: 'ability', anim: a.anim, actor: c.id, targets: ts.map((t) => t.id), side: c.side, element: balls[0], balls };
-  ev.lines.push(`${balls.map((el) => TAMA[el]?.mark || '').join('・')}の玉を、つぎつぎにはめかえて切りつけた！`);
+  ev.lines.push(`${balls.map((el) => TAMA[el]?.mark || '').join('・')}の玉を、次々にはめかえて切りつけた！`);
   const { hits, ...one } = eff;
   let weak = 0;
   const skipped = new Set();
@@ -173,7 +173,7 @@ export function r82bEffect(b, c, a, eff, ev, cmd) {
     }
     case 'kyodai': {
       c.kyodai = { left: eff.left || 4 };
-      ev.lines.push(`${c.name}は、きょだい化した！剣の技が、敵全体にとどく！`);
+      ev.lines.push(`${c.name}は、巨大化した！剣の技が、敵全体にとどく！`);
       ev.upd.push(c);
       return true;
     }

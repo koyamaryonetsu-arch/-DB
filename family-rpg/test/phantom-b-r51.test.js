@@ -25,7 +25,7 @@ const textOk = (s, what) => assert.deepEqual(checkText(s), [], `${what}: ${s}`);
 const BOY = { body: 0 }, GIRL = { body: 1 };
 
 // ───────────── 職業 ─────────────
-test('第51回 C2: 4つの 幻の職業（tier 4・きわめる 職業 2つ・reqSuper なし・タグ・うわさ・試練の ことば）', () => {
+test('第51回 C2: 4つの 幻の職業（tier 4・きわめる 職業 2つ・reqSuper なし・タグ・うわさ・試練の 言葉）', () => {
   assert.deepEqual(Object.keys(PHANTOM_JOBS_B).sort(), Object.keys(NEW).sort());
   for (const [id, req] of Object.entries(NEW)) {
     const j = JOBS[id];
@@ -63,7 +63,7 @@ test('第51回 C2: 強さは 伝説の 職業より 1〜2わり 上（もとの 
 });
 
 // ───────────── 技 ─────────────
-test('第51回 C2: 技は 8つ（Lv1〜10）・job つき・Lv10 の 看板の 技が いちばん MP・せつめいと 文字', () => {
+test('第51回 C2: 技は 8つ（Lv1〜10）・job つき・Lv10 の 看板の 技が 一番 MP・せつめいと 文字', () => {
   for (const id of Object.keys(NEW)) {
     const learn = JOBS[id].learn;
     assert.equal(learn.length, 8, id);
@@ -72,7 +72,7 @@ test('第51回 C2: 技は 8つ（Lv1〜10）・job つき・Lv10 の 看板の �
     assert.equal(learn[7][1], sig);
     assert.equal(ABILITIES[sig].anim, `ox_${sig}`);
     const mps = learn.map(([, a]) => ABILITIES[a].mp);
-    assert.equal(Math.max(...mps), ABILITIES[sig].mp, `${id}: 看板が いちばん MP`);
+    assert.equal(Math.max(...mps), ABILITIES[sig].mp, `${id}: 看板が 一番 MP`);
     assert.ok(learn.filter(([, a]) => abilityRole(ABILITIES[a]) === 'dmg').length >= 3, `${id}: 攻撃の 技`);
     const names = new Set();
     for (const [, a] of learn) {

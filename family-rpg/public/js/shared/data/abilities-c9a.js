@@ -61,7 +61,7 @@ export const C9A_ABILITIES = {
     desc: '暗闇からかみついて、1人に大きなダメージ。',
   },
   m9n_ym_dust: {
-    name: 'くらやみの粉', kind: 'monster', mp: 3, target: 'enemies',
+    name: '暗闇の粉', kind: 'monster', mp: 3, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.5 }, { type: 'status', status: 'blind', chance: 0.25, turns: [2, 3] }] },
     cast: '{a}が、真っ黒な粉を、ばさばさとまいた！', anim: 'c9n_dust',
     desc: '黒い粉で、敵みんなにダメージ。目がくらむことがある。',
@@ -117,8 +117,8 @@ export const C9A_ABILITIES = {
   },
   m9t_bomb: {
     name: 'びっくりばくだん', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [330, 360], thr: 99, element: 'fire' }, cast: 'ボヤッチ「ポチッとね、でございマス！」\n{a}から、ばくだんが、ぽんぽん飛び出した！', anim: 'c9t_bomb',
-    desc: 'ばくだんで、敵みんなに炎のダメージ。',
+    effect: { type: 'magic', base: [330, 360], thr: 99, element: 'fire' }, cast: 'ボヤッチ「ポチッとね、でございマス！」\n{a}から、爆弾が、ぽんぽん飛び出した！', anim: 'c9t_bomb',
+    desc: '爆弾で、敵みんなに炎のダメージ。',
   },
   m9t_pochi: {
     name: 'ビリビリこうせん', kind: 'monster', mp: 0, target: 'enemy',
@@ -148,9 +148,9 @@ export const C9A_ABILITIES = {
 
   // ── 幕の ボス: ホシモリ ──
   m9h_wing: {
-    name: 'ふくろうの石のはね', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3 }, cast: '{a}が、石のつばさで、{t}を打った！', anim: 'c9h_wing',
-    desc: '石のつばさで、1人に大きなダメージ。',
+    name: '袋うの石のはね', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'phys', mult: 1.3 }, cast: '{a}が、石の翼で、{t}を打った！', anim: 'c9h_wing',
+    desc: '石の翼で、1人に大きなダメージ。',
   },
   m9h_hoot: {
     name: 'ホウホウのこえ', kind: 'monster', mp: 0, target: 'enemies',

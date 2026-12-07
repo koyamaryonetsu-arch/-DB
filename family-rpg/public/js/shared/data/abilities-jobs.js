@@ -15,7 +15,7 @@ export const JOB_ABILITIES = {
   js_asobu: {
     name: '遊ぶ', kana: 'あそぶ', kind: 'skill', job: 'jester', mp: 0, target: 'self',
     effect: { type: 'random', options: ['js_p_otedama', 'js_p_hirune', 'js_p_shiritori', 'js_p_dance', 'js_p_ishikeri', 'js_p_hirameki'] },
-    desc: '思いっきり遊ぶ。何が起こるかはお楽しみ。たまにすごいことが起きる。', cast: '{a}は遊び始めた！', anim: 'dance',
+    desc: '思一気り遊ぶ。何が起こるかはお楽しみ。たまにすごいことが起きる。', cast: '{a}は遊び始めた！', anim: 'dance',
   },
   js_gag: {
     name: 'ギャグ', kana: 'ぎゃぐ', kind: 'skill', job: 'jester', mp: 3, target: 'group',
@@ -103,7 +103,7 @@ export const JOB_ABILITIES = {
   sm_meishi: {
     name: 'めいしわたし', kana: 'めいしわたし', kind: 'skill', job: 'salaryman', mp: 2, target: 'enemy',
     effect: { type: 'debuff', stat: 'def', mult: 0.85, dur: 30, chance: 0.8 },
-    desc: 'ていねいにめいしを差し出す。相手はゆだんして、守備力が下がる。', cast: '{a}はめいしを差し出した！「いつもお世話になっております」', anim: 'cards',
+    desc: '丁寧にめいしを差し出す。相手はゆだんして、守備力が下がる。', cast: '{a}はめいしを差し出した！「いつもお世話になっております」', anim: 'cards',
   },
   sm_horenso: {
     name: '報連相', kana: 'ほうれんそう', kind: 'skill', job: 'salaryman', mp: 5, target: 'allies',
@@ -274,9 +274,9 @@ export const JOB_ABILITIES = {
     desc: 'すきをついて走り、敵の持ち物をぬすむ。1体から1回だけ。', cast: '{a}はとうるいをしかけた！', anim: 'slash_fast',
   },
   bb_ouenka: {
-    name: 'おうえん歌', kana: 'おうえんか', kind: 'skill', job: 'ballplayer', mp: 5, target: 'allies',
+    name: '応援歌', kana: 'おうえんか', kind: 'skill', job: 'ballplayer', mp: 5, target: 'allies',
     effect: { type: 'buff', stat: 'atk', mult: 1.15, dur: 30 },
-    desc: 'ファンのおうえん歌がひびく。仲間全員の攻撃力が少し上がる。', cast: 'スタンドから、おうえん歌が聞こえてきた！', anim: 'dance',
+    desc: 'ファンの応援歌がひびく。仲間全員の攻撃力が少し上がる。', cast: 'スタンドから、応援歌が聞こえてきた！', anim: 'dance',
   },
   bb_headslide: {
     name: 'ヘッドスライディング', kana: 'へっどすらいでぃんぐ', kind: 'skill', job: 'ballplayer', mp: 4, target: 'enemy',
@@ -323,7 +323,7 @@ export const JOB_ABILITIES = {
   sa_ittou: {
     name: '一刀両断', kana: 'いっとうりょうだん', kind: 'skill', job: 'samurai', mp: 12, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 3.0, acc: 0.9, ignoreDef: 0.3 },
-    desc: '心をこめた、いのちがけの一太刀。敵1体に大ダメージ。', cast: '{a}の一刀両断！', anim: 'cross_slash', sword: true,
+    desc: '心をこめた、命がけの一太刀。敵1体に大ダメージ。', cast: '{a}の一刀両断！', anim: 'cross_slash', sword: true,
   },
 
   // ───────────── 部長 ─────────────
@@ -377,7 +377,7 @@ export const JOB_ABILITIES = {
   ml_worldseries: {
     name: 'ワールドシリーズ', kana: 'わーるどしりーず', kind: 'skill', job: 'major_leaguer', mp: 14, target: 'allies',
     effect: { type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.2, dur: 40 },
-    desc: '世界一をかけた大ぶたい。仲間全員の攻撃力・守備力・素早さが上がる。', cast: 'ワールドシリーズが始まった！みんなの力がみなぎる！', anim: 'warcry',
+    desc: '世界一をかけた大舞台。仲間全員の攻撃力・守備力・素早さが上がる。', cast: 'ワールドシリーズが始まった！みんなの力がみなぎる！', anim: 'warcry',
   },
 
   // ───────────── ソードマスター ─────────────

@@ -81,7 +81,7 @@ export function setupC7i(b) {
       e.c7mal = { dragon: false, left: witchConf(e).curse.every, down: 0, curses: 0, breaths: 0, breaks: 0, burnt: false };
       // がめんへ（pub）: いばらのかべも 魔女の ようすを 見る
       for (const s of b.enemies) if (isThorn(s)) s.c7m = e.c7mal;
-      lines.push(`${e.name}の前に、黒いいばらのかべが、ぐんぐんのびていく…！`, '（いばらのかべがある間は、魔女にダメージがとどきにくい。炎でよくもえそうだ…！）');
+      lines.push(`${e.name}の前に、黒いいばらのかべが、ぐんぐんのびていく…！`, '（茨のかべがある間は、魔女にダメージがとどきにくい。炎でよくもえそうだ…！）');
     }
     if (conf.kind === 'shade') {
       e.c7shade = { left: aimEvery(e), aims: [], lead: 0, daze: false, marks: 0, throws: 0, reflects: 0, hits: 0 };
@@ -114,10 +114,10 @@ function witchTurn(b, c, ev, stuck) {
       th.atb = 0;
       const k = b.killed.lastIndexOf(th.species);
       if (k >= 0) b.killed.splice(k, 1);
-      ev.lines.push(`${c.name}の前に、また、いばらのかべがのびてきた…！`);
+      ev.lines.push(`${c.name}の前に、また、茨のかべがのびてきた…！`);
       ev.c7iRegrow = { id: c.id, thorn: th.id };
       ev.upd.push(th);
-    } else ev.lines.push(`（いばらが、また、のびようとしている…あと${w.down}回）`);
+    } else ev.lines.push(`（茨が、また、のびようとしている…あと${w.down}回）`);
   }
   if (c.telegraph) return;
   if (!w.dragon) {
@@ -131,7 +131,7 @@ function witchTurn(b, c, ev, stuck) {
       if (!stuck) c.telegraph = CURSE;
     } else {
       w.left--;
-      if (w.left === 1) ev.lines.push(`${c.name}の糸車が、からからと回り出した…！`, '（次にマレフィナが動くと、百年ねむりののろい…！身を守れ！）');
+      if (w.left === 1) ev.lines.push(`${c.name}の糸車が、からからと回り出した…！`, '（次にマレフィナが動くと、百年ねむりの呪い…！身を守れ！）');
       ev.c7iCurse = { id: c.id, left: w.left, every: wc.curse.every };
     }
     ev.upd.push(c);
@@ -228,7 +228,7 @@ function curse(b, c, ev) {
     }
     if (b.tryStatus(c, t, { status: 'sleep', chance: 1, turns: wc.curse.turns, quiet: true }, ev)) slept.push(t);
   }
-  if (safe.length) ev.lines.push(`${safe.map((x) => x.name).join('と')}は、身を守って、のろいを跳ね返した！`);
+  if (safe.length) ev.lines.push(`${safe.map((x) => x.name).join('と')}は、身を守って、呪いを跳ね返した！`);
   if (w) w.curses++;
   ev.c7iSleep = { id: c.id, slept: slept.map((x) => x.id), safe: safe.map((x) => x.id) };
   ev.warn = true;
@@ -248,7 +248,7 @@ function transform(b, c, ev) {
   c.atk = Math.round(c.atk * (wc.dragon.atk ?? 1));
   c.speed = (c.speed || 1) * (wc.dragon.speed ?? 1);
   ev.fx = { type: 'ability', anim: 'a7m_transform', actor: c.id, targets: [c.id], side: 'enemy' };
-  ev.lines.push('マレフィナの体を、みどりのほのおがつつみこんだ…！', 'マレフィナは、大きな黒い竜に姿をかえた！');
+  ev.lines.push('マレフィナの体を、みどりの炎がつつみこんだ…！', 'マレフィナは、大きな黒い竜に姿をかえた！');
   const th = thornOf(b);
   if (th?.alive) {
     th.alive = false;
@@ -350,7 +350,7 @@ export function c7iDamage(b, c, t, dmg, info, ev) {
     dmg = Math.max(1, Math.round(dmg * wc.thorn.cut));
     if (!ev.c7iCut) {
       ev.c7iCut = true;
-      (ev.postLines = ev.postLines || []).push('いばらのかべにはばまれて、ダメージが小さくなった…！');
+      (ev.postLines = ev.postLines || []).push('茨のかべにはばまれて、ダメージが小さくなった…！');
     }
   }
   const floor = Math.ceil(t.maxHp * wc.p2At) - 1;

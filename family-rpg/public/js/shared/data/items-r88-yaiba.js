@@ -19,7 +19,7 @@ const GEAR = {
   r88_orb_fire: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '炎の玉', orb: { el: 'fire' }, bonus: { str: 6 }, desc: '火の山で見つかった玉。つけると、武器のふつうの攻撃が炎になる。' },
   r88_orb_water: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '水の玉', fx: [{ k: 'res_fire', v: 6 }], bonus: { hp: 20 }, desc: '湖の底の岩にあった玉。水をあやつり、炎のダメージをへらす。' },
   r88_orb_ice: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '氷の玉', orb: { el: 'ice' }, bonus: { str: 6 }, desc: '北の大地で見つかった玉。つけると、武器のふつうの攻撃が氷になる。' },
-  r88_orb_dark: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '闇の玉', orb: { el: 'dark' }, bonus: { str: 6 }, desc: '玉屋でふつうに売られていた、ふしぎな黒い玉。つけると、武器のふつうの攻撃が闇になる。' },
+  r88_orb_dark: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '闇の玉', orb: { el: 'dark' }, bonus: { str: 6 }, desc: '玉屋でふつうに売られていた、不思議な黒い玉。つけると、武器のふつうの攻撃が闇になる。' },
   r88_orb_gold: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '金の玉', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 6 }, desc: 'たぬきの化け玉。つけると、化けて敵の攻撃をかわしやすくなる。' },
   r88_orb_big: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '大の玉', bonus: { hp: 80, str: 8, agi: -10 }, desc: '大仏の中にあった玉。体が大きくなってHPがとても上がるが、素早さが下がる。' },
   r88_orb_tou: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '当の玉', bonus: { mag: 14, mp: 12 }, desc: 'しゃべる玉。ほかの玉のありかを知っているらしい。魔力が上がる。' },
@@ -34,7 +34,7 @@ const GEAR = {
   r88_frog_axe: { ...weapon('axe', 'fu3'), ...Y, name: 'カエル男のオノ', fx: [{ k: 'chase', v: 4 }], look: 'axe', desc: 'のびる舌といっしょに使うオノ。ふつうの攻撃のあと、ときどきもう1回攻撃する。' },
   r88_saber: { ...weapon('sword', 'mei'), ...Y, name: '西洋サーベル', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'saber', desc: '空をとぶ速さで切りつける、細身の西洋の剣。ふつうの攻撃のあと、ときどきもう1回攻撃する。' },
   r88_kanabo: { ...weapon('bat', 'fu3'), ...Y, name: '金棒', fx: [{ k: 'crit', v: 4 }], bonus: { str: 4 }, look: 'spiked', desc: '大男のおぼうさんが振り回す、鉄のこん棒。会心の一撃が出やすい。' },
-  r88_iron_kasa: { ...shield('fu3'), ...Y, name: '鉄のかさ', fx: [{ k: 'def', v: 4 }], look: 'round', desc: '大どろぼうが使った、鉄でできたかさ。開くとたてになる。' },
+  r88_iron_kasa: { ...shield('fu3'), ...Y, name: '鉄のかさ', fx: [{ k: 'def', v: 4 }], look: 'round', desc: '大泥棒が使った、鉄でできたかさ。開くとたてになる。' },
   r88_kusanagi: { ...weapon('sword', 'den'), ...Y, name: 'クサナギ', fx: [{ k: 'el_light', v: 6 }], bonus: { str: 18, agi: 10 }, look: 'holy', desc: '大きなへびのしっぽにあたる島の先で見つかった、神話の剣。ふつうの攻撃が光になる。' },
 };
 // 木刀は 店の 品の 強さ（★1）。まだ どの 店にも ならべない

@@ -153,7 +153,7 @@ test('名前の 約束（plan-ch8.md の 9-2）: 物語の すすみ・しるし
     if (id.endsWith('_now')) assert.equal(m.past, false, id);
     if (/_\d$/.test(id)) { assert.equal(m.past, true, id); assert.equal(m.timePair, `${id}_now`); assert.equal(MAPS[`${id}_now`].timePair, id); }
   }
-  assert.ok(MAPS.c8r_hall.timeBlock && MAPS.c8r_core.timeBlock, '広間と さいごの 場所は 時の砂時計が 使えない');
+  assert.ok(MAPS.c8r_hall.timeBlock && MAPS.c8r_core.timeBlock, '広間と 最後の 場所は 時の砂時計が 使えない');
   // タイル（395 から。ほかの 番号と かさならない）
   const ids = Object.entries(T).filter(([k]) => k.startsWith('C8R_')).map(([, v]) => v).sort((a, b) => a - b);
   assert.equal(ids[0], 395);
@@ -207,7 +207,7 @@ test('冒険のしおり: 第4幕の 名前は 時の広間で 章の 字を 見
 });
 
 // ───────────── 目標 ─────────────
-test('目標: 第3幕クリアの 前の 版の 文は なおる・フラグごとの 目標・仲間会話（9字 いじょう）・地図の しるし・ネタバレが ない', () => {
+test('目標: 第3幕クリアの 前の 版の 文は なおる・フラグごとの 目標・仲間会話（9字 以上）・地図の しるし・ネタバレが ない', () => {
   assert.equal(OLD_C8_OBJ.bowser, '第8章　第4幕へ（続きはアップデートで！）');
   assert.ok(!KNOWN_OBJECTIVES.has(OLD_C8_OBJ.bowser));
   const old = { flags: flagsOf(...UPTO('c8_bowser')), objective: OLD_C8_OBJ.bowser };
@@ -254,7 +254,7 @@ test('目標: 第3幕クリアの 前の 版の 文は なおる・フラグご�
 });
 
 // ───────────── 階の とき方 ─────────────
-test('つばさと 回廊: どの 階も ひとりで 入口から 出口・ためしの 部屋へ 行ける（2つの 時代・すべる 氷・見えない 道・鏡・しかけ こみ）・とじこめられない', { timeout: 300000 }, () => {
+test('翼と 回廊: どの 階も 一人で 入口から 出口・ためしの 部屋へ 行ける（2つの 時代・すべる 氷・見えない 道・鏡・しかけ こみ）・とじこめられない', { timeout: 300000 }, () => {
   for (const fk of ALL_FLOORS) {
     const spec = FLOOR_SPECS[fk];
     const P = floorPos(spec.rows);
@@ -268,7 +268,7 @@ test('つばさと 回廊: どの 階も ひとりで 入口から 出口・た�
   }
 });
 
-test('つばさと 回廊: 時代を かえないと・しかけを 使わないと 行けない（ひねりが 生きている）', { timeout: 300000 }, () => {
+test('翼と 回廊: 時代を かえないと・しかけを 使わないと 行けない（ひねりが 生きている）', { timeout: 300000 }, () => {
   const run = (fk, opts) => {
     const spec = FLOOR_SPECS[fk];
     const P = floorPos(spec.rows);
@@ -303,7 +303,7 @@ test('見えない 道: どの よみの道も 両はしの 台の 火で てら
   assert.ok(FIRE_STEPS >= 12, '子どもでも わたれる 歩数');
 });
 
-test('階段: 上ると 上の 階の 下り 階段の 真上（第71回）・つばさの 入口と 近道は 広間の 入口の となり・2.5D でも 階段の タイル', () => {
+test('階段: 上ると 上の 階の 下り 階段の 真上（第71回）・翼の 入口と 近道は 広間の 入口の となり・2.5D でも 階段の タイル', () => {
   for (const [fk, spec] of Object.entries(FLOOR_SPECS)) {
     for (const now of [false, true]) {
       const m = MAPS[spec.mapId(now)];
@@ -355,7 +355,7 @@ test('階段: 上ると 上の 階の 下り 階段の 真上（第71回）・�
 });
 
 // ───────────── 門番の 場面（どの 順でも）─────────────
-test('どの 順でも 4つの つばさを クリアできる: 門番は つばさ 1つ・3つ・4つの あとに あらわれる（いちばん 先の 場面だけ）', () => {
+test('どの 順でも 4つの 翼を クリアできる: 門番は 翼 1つ・3つ・4つの あとに あらわれる（一番 先の 場面だけ）', () => {
   const battles = (steps) => JSON.stringify(steps).match(/"battle","(c8_[a-z0-9_]+)"/g)?.map((s) => s.split('"')[3]) || [];
   const perms = (a) => (a.length <= 1 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map((p) => [x, ...p])));
   for (const order of perms(WINGS)) {
@@ -418,7 +418,7 @@ test('サーバー: 時の砂の 浅せを わたると 時代が 入れ替わ�
   assert.ok(bot.msgs.some((m) => m.t === 'toast' && /消えてしまった/.test(m.text)));
 });
 
-test('サーバー: 追いかけっこ（青火のつばさ）… 近づくと にげる・3回 つかまえると しるし・戦い なし', { timeout: 300000 }, async () => {
+test('サーバー: 追いかけっこ（青火の翼）… 近づくと にげる・3回 つかまえると しるし・戦い なし', { timeout: 300000 }, async () => {
   const { bot, c } = await setup(782, 'c8_hall');
   const spec = FLOOR_SPECS.fire2;
   const P = floorPos(spec.rows);
@@ -468,7 +468,7 @@ test('サーバー: 追いかけっこ（青火のつばさ）… 近づくと �
   assert.equal(effectiveTile(MAPS[bot.s.map], R.x, R.y, has), T.C8R_RIFT);
 });
 
-test('サーバー: 星読みの なぞ（くろがねのつばさ）… まちがえたら やり直し・2回 まちがえると ミナモが ヒント・正しい 順で しるし', { timeout: 300000 }, async () => {
+test('サーバー: 星読みの なぞ（くろがねの翼）… まちがえたら やり直し・2回 まちがえると ミナモが ヒント・正しい 順で しるし', { timeout: 300000 }, async () => {
   const { bot, c } = await setup(783, 'c8_hall');
   const P = floorPos(FLOOR_SPECS.iron2.rows);
   const L = P.levers;
@@ -478,7 +478,7 @@ test('サーバー: 星読みの なぞ（くろがねのつばさ）… まち�
   assert.equal(P.stars.filter((s) => s.ch === 'Z').length, 2);
   assert.equal(STAR_HINTS8R.iron2.length, P.stars.length);
   const hints = JSON.stringify(STAR_HINTS8R.iron2);
-  assert.ok(hints.includes('最初に目をさますのは、金の星') && hints.includes('赤い星は、いちばん最後'));
+  assert.ok(hints.includes('最初に目をさますのは、金の星') && hints.includes('赤い星は、一番最後'));
   await place(bot, wingMapId('iron', 2), P.door[0].x, P.door[0].y - 1);
   const m0 = bot.msgs.length;
   // まちがい 1回め（赤 から）
@@ -609,14 +609,14 @@ test('通しで: c8_bowser → トキネ → 時の さけめ → 時の広間�
   for (const t of ['流れ星', 'おとされた']) assert.ok(!said(bot, t), `${t} は 入れない`);
   assert.equal(c.objective, C8R_OBJ.solitus);
   assert.deepEqual(c.guests, [], '4人は 千年前へ 帰った');
-  assert.equal(bot.s.map, 'overworld', 'さいごは 今の ほしみの丘');
+  assert.equal(bot.s.map, 'overworld', '最後は 今の ほしみの丘');
   const has = (f) => !!c.flags[f];
   for (const s of STATUES8R) assert.ok(MAPS.overworld.npcs.some((n) => n.id === `c8r_statue_${s.who}` && condOk(n.show, has)), s.who);
   assert.ok(!condOk(MAPS.overworld.npcById.tokine_c6.show, has), 'トキネは 砂時計の 中へ');
   assert.ok(storyPlace(c).cleared);
 });
 
-test('とちゅうで 切れた 時: 門番に 勝った あと・ソリトゥスに 勝った あと・ふういんの あとは 続きから', () => {
+test('途中で 切れた 時: 門番に 勝った あと・ソリトゥスに 勝った あと・封印の あとは 続きから', () => {
   const g = SCRIPTS.c8r_gate_after(ctx(flagsOf(...UPTO('c8_wings4'), WIN_GATE8R)));
   assert.ok(JSON.stringify(g).includes('大とびらは、開けておきます'));
   const f1 = JSON.stringify(SCRIPTS.c8r_final_after(ctx(flagsOf(...UPTO('c8_gather'), WIN_SOL8R))));
@@ -629,7 +629,7 @@ test('とちゅうで 切れた 時: 門番に 勝った あと・ソリトゥ�
 });
 
 // ───────────── 台本の きまり ─────────────
-test('台本の きまり: 物語の 場面は 家族 みんなで・ためしと しかけは ひとりでも・字の ルール・にげた 心の せりふ（B が 使う）', () => {
+test('台本の きまり: 物語の 場面は 家族 みんなで・ためしと しかけは 一人でも・字の ルール・にげた 心の せりふ（B が 使う）', () => {
   for (const id of CH8R_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id), id);
   for (const id of ['c8r_trial_moon', 'c8r_trial_ice', 'c8r_lever_0', 'c8r_ford', 'c8r_wisp_0', 'c8r_hop_0', 'c8r_catch_2', 'c8r_trial_in_fire', 'c8r_mirror_moon1_0', 'c8r_fire_fire1_0', 'c8r_dev_iron1_0']) {
     assert.ok(SCRIPTS[id], id);

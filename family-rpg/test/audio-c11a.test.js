@@ -97,7 +97,7 @@ test('第101回 F: 7曲（約束の id）が 区切りで 書いて あり、ゲ
     assert.ok(!/\s/.test(TRACK_NAMES[id]), `${id}: スペース なし`);
     assert.ok(Number.isFinite(TRACK_TRIM[id]) && Math.abs(TRACK_TRIM[id]) <= 3, `${id}: 大きさの そろえ ${TRACK_TRIM[id]}`);
     // ボスの 名前・もとの お話・ボスの しかけ・この 幕で 言わない ことは 出さない
-    assert.ok(!/ピーター|パン|フック|ワニ|わに|サメ|さめ|ザメ|船長|せんちょう|海賊|かいぞく|チクタク|チク・タク|時計|とけい|けもの|かがやき|使い|アルゴル|少年|女王|月の都|ソリトゥス|ヨイ|門|8つ|八つ|やっつ/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
+    assert.ok(!/ピーター|パン|フック|ワニ|わに|サメ|さめ|ザメ|船長|せんちょう|海賊|かいぞく|チクタク|チク・タク|時計|時計|けもの|かがやき|使い|アルゴル|少年|女王|月の都|ソリトゥス|ヨイ|門|8つ|八つ|やっつ/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
     assert.ok(tr.night && !Object.keys(tr.night).length, `${id}: 夜の 楽器の かえは しない`);
   }
   for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
@@ -141,7 +141,7 @@ test('第101回 F: 区切りの 長さ・ひとまわりの 秒・区切りご�
     const sec = formSec(c, c.form);
     assert.ok(eng.player.done(60), `${id}: おわる`);
     assert.ok(Math.abs(eng.player.endT - sec) < 1e-6, `${id}: ${sec.toFixed(1)} 秒`);
-    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: さいごの 音は おわりより 前`);
+    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: 最後の 音は おわりより 前`);
   }
 });
 
@@ -224,7 +224,7 @@ test('第101回 F: 強拍で ぶつからない・にごらない（0こ）', ()
   }
 });
 
-test('第101回 F: 星の海の舟歌は 6/8 の 船の ゆれ・重さが ない・少し ふしぎ（ラの ナチュラル）', () => {
+test('第101回 F: 星の海の舟歌は 6/8 の 船の ゆれ・重さが ない・少し 不思議（ラの ナチュラル）', () => {
   const tr = _TRACKS.c11a_sea;
   const c = compileTrack(tr);
   assert.equal(c.bar, 12, '6/8');

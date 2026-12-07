@@ -16,7 +16,7 @@ test('第49回 O6: 表と え が そろう', () => {
   for (const v of Object.values(AX_SKILLS_O6)) assert.ok((typeof v === 'string' ? v : v.anim) in AX_TIME_O6);
 });
 
-test('第49回 O6: plan の 106技 ぜんぶに 自分だけの anim', () => {
+test('第49回 O6: plan の 106技 全部に 自分だけの anim', () => {
   const keys = Object.keys(AX_SKILLS_O6);
   assert.equal(keys.length, 106);
   const anims = new Set(Object.values(AX_SKILLS_O6));

@@ -202,7 +202,7 @@ test('「だれで遊ぶ？」には いつ 遊んだか・今 遊んでいる�
   noStatus(papa.msgs.filter((m) => m.t === 'chars').pop().chars, 'キャラを 作った とき');
 });
 
-test('第34回: ボス・物語の たたかいにも、会話の 時に いなかった なかまが とちゅうから かけつけられる', { timeout: 60000 }, async () => {
+test('第34回: ボス・物語の たたかいにも、会話の 時に いなかった なかまが 途中から かけつけられる', { timeout: 60000 }, async () => {
   const { world, papa, kid } = await family();
   const { runSteps } = await import('../public/js/shared/world/scripts.js');
   papa.s.x = FIELD.x; papa.s.y = FIELD.y;
@@ -218,7 +218,7 @@ test('第34回: ボス・物語の たたかいにも、会話の 時に いな�
   assert.ok(!kid.inBattle);
   kid.s.x = FIELD.x + 1.2;
   kid.send({ t: 'joinBattle', sid: papa.s.id });
-  assert.ok(kid.inBattle, 'ボスの たたかいにも とちゅうから 入れる');
+  assert.ok(kid.inBattle, 'ボスの たたかいにも 途中から 入れる');
   const js = kid.msgs.filter((m) => m.t === 'battleStart').pop();
   assert.ok(js.joined && js.boss && js.story, 'ボス・物語の たたかいとして 入る');
   const ctx = [...world.battles.values()][0];

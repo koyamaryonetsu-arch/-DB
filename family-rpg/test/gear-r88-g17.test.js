@@ -92,7 +92,7 @@ test('G17: 品の 数（フリーレン 18・さいきくすお 14）・作品�
   for (const id of ['r88u_fr_tenbin']) assert.ok(!/あやつ|自害/.test(ABILITIES[id].desc + ABILITIES[id].cast), id);
 });
 
-test('G17: 手に 入らない 品は ない（店・ガチャ・ライバル・試練・宝の洞窟の いちばん おく）', () => {
+test('G17: 手に 入らない 品は ない（店・ガチャ・ライバル・試練・宝の洞窟の 一番 おく）', () => {
   const shop = new Set(Object.values(SHOPS).flatMap((s) => shopItems(s, () => true)));
   const trial = new Set(Object.values(WORKS).flatMap((w) => Object.values(w.trialGift || {})));
   for (const w of MY) {
@@ -105,13 +105,13 @@ test('G17: 手に 入らない 品は ない（店・ガチャ・ライバル・
       if (ITEMS[id].grade === 'den') assert.ok(how.some((h) => ['ライバル', '宝'].includes(h)), `${id}: ${how}`);
     }
   }
-  assert.ok(TM_R88_DEN.includes(HERO_SWORD), '勇者の剣は 宝の洞窟の いちばん おく');
+  assert.ok(TM_R88_DEN.includes(HERO_SWORD), '勇者の剣は 宝の洞窟の 一番 おく');
   assert.ok(!TM_R88_DEN.includes(TENBIN) && !TM_R88_DEN.includes(SEIGYO), 'ライバルが くれる 伝説は 入れない');
   assert.ok(shop.has('r88_sk_uniform'), 'PK学園の制服は 店に');
 });
 
 // ───────────── 服従のてんびん ─────────────
-test('G17: 服従のてんびん … 魔力が 相手より 上なら 敵1体が 1回 動けない。下だと 効かない。ボスは だめ（1回・MPなし）', () => {
+test('G17: 服従の天秤 … 魔力が 相手より 上なら 敵1体が 1回 動けない。下だと 効かない。ボスは だめ（1回・MPなし）', () => {
   // 魔力が 上
   const c = hero('sennen_mage', 80);
   c.equip.acc = TENBIN;
@@ -121,7 +121,7 @@ test('G17: 服従のてんびん … 魔力が 相手より 上なら 敵1体が
   foe.mag = 10;
   foe.atb = 90;
   const u = me.gearUses.find((x) => x.id === TENBIN);
-  assert.ok(u, 'てんびんが 道具に ならぶ');
+  assert.ok(u, '天秤が 道具に ならぶ');
   const mp = me.mp;
   let ev = useGear(b, me, u.slot, foe.id);
   assert.equal(ev.ability, 'r88u_fr_tenbin');
@@ -163,7 +163,7 @@ test('G17: 服従のてんびん … 魔力が 相手より 上なら 敵1体が
 });
 
 // ───────────── 鏡れん華の指輪と うでわ ─────────────
-test('G17: 鏡蓮華の指輪と うでわ … 2人が 1つずつ つけると、2人だけ 最大HP+60（1人・同じ 品だけ・ほかの 人は 上がらない）', () => {
+test('G17: 鏡蓮華の指輪と 腕輪 … 2人が 1つずつ つけると、2人だけ 最大HP+60（1人・同じ 品だけ・ほかの 人は 上がらない）', () => {
   assert.deepEqual(GEAR_SETS.kagami_renge.items, KAGAMI_RENGE);
   for (const id of KAGAMI_RENGE) {
     assert.equal(ITEMS[id].set, 'kagami_renge', id);
@@ -178,7 +178,7 @@ test('G17: 鏡蓮華の指輪と うでわ … 2人が 1つずつ つけると�
   const ringHp = fight([mk('r88_fr_ring')]).allies[0].maxHp; // 指輪だけの 1人（指輪の HP+30 は ここに 入る）
   const bangleHp = fight([mk('r88_fr_bangle')]).allies[0].maxHp;
   assert.equal(hp2[0], ringHp + 60, '指輪の 人');
-  assert.equal(hp2[1], bangleHp + 60, 'うでわの 人');
+  assert.equal(hp2[1], bangleHp + 60, '腕輪の 人');
   assert.equal(hp2[2], plain[2], 'つけて いない 人は 上がらない');
   // 1人だけ・同じ 品を 2人
   assert.equal(base([mk('r88_fr_ring'), mk(null)])[0], ringHp);
@@ -232,7 +232,7 @@ test('G17: 頭の制御装置 … つけると 攻撃魔力が 下がり 守り�
 });
 
 // ───────────── とびらと ライバル ─────────────
-test('G17: とびら 2まいと ライバル（4人ずつ・弱い 順・さいごは Lv100）', () => {
+test('G17: とびら 2まいと ライバル（4人ずつ・弱い 順・最後は Lv100）', () => {
   const df = doorOf('frieren'), ds = doorOf('saiki');
   assert.ok(df && ds);
   assert.equal(RIVAL_DOORS.filter((d) => MY.includes(d.work)).length, 2);
@@ -269,7 +269,7 @@ test('G17: とびら 2まいと ライバル（4人ずつ・弱い 順・さい�
   assert.equal(RIVAL_BY_ID.fr_copy.job, 'sennen_mage', 'ふくせい体は 千年の大魔法使いの 技');
   assert.ok(RIVAL_BY_ID.fr_copy.name.includes('ふくせい体'));
   assert.ok(RIVAL_BY_ID.sk_teruhashi.words.includes('おっふ'));
-  assert.ok(RIVAL_BY_ID.sk_kaido.words.includes('漆黒のつばさ'));
+  assert.ok(RIVAL_BY_ID.sk_kaido.words.includes('漆黒の翼'));
 });
 
 test('G17: とびらは その 作品の 品 3つで 開く', () => {

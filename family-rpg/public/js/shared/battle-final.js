@@ -168,7 +168,7 @@ function maw(b, c, eff, ev, targets) {
 // きずなを食べる: よやくを しらべて（守れたか・くだかれたか）→ 身を 守らない 人の 強くなる 力を 食べる → みんなに ダメージ → 食べた ぶん 回復
 function eatBonds(b, c, ev) {
   const conf = slConf(c)?.eat || {};
-  const { broke, guarded } = crushBonds(b, ev, 'の合体技のよやくが、食べられてしまった！');
+  const { broke, guarded } = crushBonds(b, ev, 'の合体技の予約が、食べられてしまった！');
   const targets = b.aliveAllies();
   let eaten = broke * 2;
   const kept = [];
@@ -397,7 +397,7 @@ function phaseTwo(b, t, ev) {
   ev.extraLock = Math.max(ev.extraLock || 0, 1800);
   ev.postLines = (ev.postLines || []).concat([
     `${t.name}の体が、闇にとけていく…！`, 'まわりの景色が、ひとりぼっちの闇にのみこまれた…！',
-    `${t.name}「つながりなど、食べてしまえば、だれもがひとりだ」`,
+    `${t.name}「つながりなど、食べてしまえば、だれもが一人だ」`,
     '（第2段階：きずなを食べる。前触れのあとは、身を守ろう！）',
   ]);
   ev.upd.push(t);

@@ -34,7 +34,7 @@ const look = (bot, slot, id, who = 'self') => {
 };
 const statKey = (c) => JSON.stringify(computeStats(c));
 
-test('見た目装備: ふくろの 物を えらぶと 見た目だけ かわる（強さ・本当の 装備は そのまま）', async () => {
+test('見た目装備: 袋の 物を えらぶと 見た目だけ かわる（強さ・本当の 装備は そのまま）', async () => {
   const { bot, c } = await hero('warrior');
   c.equip.weapon = 'iron_sword';
   addItem(c, 'oak_staff', 1);
@@ -45,7 +45,7 @@ test('見た目装備: ふくろの 物を えらぶと 見た目だけ かわ�
   assert.deepEqual(c.lookEquip, { weapon: 'oak_staff' });
   assert.equal(c.equip.weapon, 'iron_sword', '本当の 装備は そのまま');
   assert.equal(statKey(c), before, '強さは かわらない');
-  assert.equal(itemCount(c, 'oak_staff'), 1, 'ふくろの 物は へらない');
+  assert.equal(itemCount(c, 'oak_staff'), 1, '袋の 物は へらない');
   assert.equal(shownEquip(c).weapon, 'oak_staff');
   assert.equal(equipLook(c).split(',')[0], 'oak_staff', 'ほかの 人に おくる 見た目');
   // 自分の 画面にも とどく（self）
@@ -109,7 +109,7 @@ test('見た目装備: 持っていない物・部位が ちがう物・知ら�
   assert.equal(c.companions.find((e) => e.key === key).char.lookEquip, undefined);
 });
 
-test('見た目装備: 持っている物 = ふくろ・自分と 仲間が 装備している物（きたえた 物は もとの 物）', async () => {
+test('見た目装備: 持っている物 = 袋・自分と 仲間が 装備している物（きたえた 物は もとの 物）', async () => {
   const { world, bot, s, c } = await hero('warrior');
   recruitNpc(world, s, 'npc_mina', { force: true });
   const mina = c.companions.find((e) => e.key === 'npc_mina').char;

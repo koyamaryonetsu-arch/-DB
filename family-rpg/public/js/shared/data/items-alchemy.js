@@ -28,7 +28,7 @@ const RB = { src: 'reborn' };
 export const ALCHEMY_POT = 'alchemy_pot';
 export const ALCHEMY_MEMO = 'alchemy_memo';
 const USE = {
-  alchemy_pot: { name: '錬金がま', type: 'key', desc: '装備や道具を2〜3こ入れて少し歩くと、新しい物ができる、ふしぎな大きいかま。メニューの「道具」のいちばん上から使う。' },
+  alchemy_pot: { name: '錬金がま', type: 'key', desc: '装備や道具を2〜3こ入れて少し歩くと、新しい物ができる、不思議な大きいかま。メニューの「道具」の一番上から使う。' },
   alchemy_memo: {
     name: '錬金のメモ', type: 'use', price: 0, sell: 10, target: 'self', battle: false, field: true,
     effect: { type: 'alchemyMemo' }, desc: '錬金がまの使い方が書いてあるメモ。読むと、錬金のレシピが1つわかる。',
@@ -47,7 +47,7 @@ const USE = {
   },
   elf_drink: {
     name: 'エルフの飲み薬', type: 'use', price: 0, sell: 150, target: 'ally', battle: true, field: true,
-    effect: { type: 'mpHeal', base: [150, 180] }, desc: 'エルフにつたわる、ひみつの飲み薬。MPを大きく回復する。',
+    effect: { type: 'mpHeal', base: [150, 180] }, desc: 'エルフにつたわる、秘密の飲み薬。MPを大きく回復する。',
   },
 };
 
@@ -77,7 +77,7 @@ const GEAR = {
   // ───── 生まれ変わりの 武器（かくし要素）─────
   akagane_sword: { ...W('sword', 4, 2), ...RB, name: 'あかがねの剣', bonus: { agi: 3 }, crit: 0.03, desc: 'きたえぬかれた銅の剣が生まれ変わった、赤くかがやく剣。会心が出やすい。' },
   sun_sword: { ...W('sword', 7, 3), ...RB, name: '太陽の剣', bonus: { str: 5, agi: 4 }, resist: { dark: 0.8 }, crit: 0.05, desc: '太陽の力を宿した剣。闇に強く、会心が出やすい。' },
-  spirit_bokuto: { ...W('sword', 4, 2), ...RB, name: 'せいれいの木刀', bonus: { mag: 3, heal: 6 }, mpRegen: 1, desc: 'きたえぬかれた木の剣にせいれいが宿った木刀。行動するたびにMPが1回復する。' },
+  spirit_bokuto: { ...W('sword', 4, 2), ...RB, name: '精霊の木刀', bonus: { mag: 3, heal: 6 }, mpRegen: 1, desc: 'きたえぬかれた木の剣に精霊が宿った木刀。行動するたびにMPが1回復する。' },
   world_tree_sword: { ...W('sword', 7, 3), ...RB, name: '世界樹の剣', bonus: { heal: 12, hp: 20 }, mpRegen: 2, desc: '世界をささえる大木の枝の剣。行動するたびにMPが2回復する。' },
   magic_school_staff: { ...W('staff', 4, 2), ...RB, name: '魔法学校のつえ', bonus: { mag: 16, heal: 6 }, desc: 'きたえぬかれたかしのつえが生まれ変わった、魔法学校の生徒のつえ。' },
   merlin_staff: { ...W('staff', 7, 3), ...RB, name: 'マーリンのつえ', bonus: { mag: 30, heal: 14 }, mpRegen: 1, desc: '王に仕えた大魔法使いのつえ。行動するたびにMPが1回復する。' },

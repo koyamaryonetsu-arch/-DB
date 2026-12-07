@@ -65,7 +65,7 @@ export const MONSTERS_ROAD = {
     resist: { bolt: 1.35, ice: 0.8, fire: 0.8, poison: 0.4, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 120] },
     c6tod: { when: 'day', buff: { def: 1.25 }, msg: 'お日様の光をあびて、星座ガニのこうらが、ぎらりと光った！' },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm6_cb_pinch' }, { w: 2, id: 'm6_cb_foam', cond: 'notRecent:m6_cb_foam' }, { w: 1, id: 'm6_cb_shell', cond: 'notRecent:m6_cb_shell' }],
-    desc: 'こうらに星座のもようがある、大きなカニ。昼は、こうらがとてもかたくなる。雷がよく効く。',
+    desc: 'こうらに星座の模様がある、大きなカニ。昼は、こうらがとてもかたくなる。雷がよく効く。',
   },
   // 時わすれフクロウ: 夜の 古道の 見はり番。目を 見ると 時を わすれる
   toki_owl: {
@@ -78,11 +78,11 @@ export const MONSTERS_ROAD = {
   },
   // ふたご星の精: 光の 顔と 闇の 顔を もつ、ふたごの 星の 精
   twin_star: {
-    name: 'ふたご星の精', lv: 63, hp: 1240, mp: 220, str: 200, def: 166, agi: 156, mag: 244, exp: 1860, gold: 800,
+    name: '双子星の精', lv: 63, hp: 1240, mp: 220, str: 200, def: 166, agi: 156, mag: 244, exp: 1860, gold: 800,
     race: 'spirit', size: 'm', flying: true, region: 6,
     resist: { ice: 1.35, light: 0.7, dark: 0.7, poison: 0, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 108] },
     actions: [{ w: 3, id: 'm6_ts_twin' }, { w: 2, id: 'm6_ts_spark', cond: 'notRecent:m6_ts_spark' }, { w: 2, id: 'm6_ts_swap', cond: ['allyHurt', 'notRecent:m6_ts_swap'] }, { w: 1, id: 'attack' }],
-    desc: '光の顔と闇の顔をもつ、ふたごの星の精。2つの光をいっしょにうつ。仲間のキズもなおす。氷がよく効く。',
+    desc: '光の顔と闇の顔をもつ、双子の星の精。2つの光をいっしょにうつ。仲間のキズもなおす。氷がよく効く。',
   },
   // 星くずドラゴン: 星くずを 食べて 大きく なった 小さな 竜
   dust_drake: {

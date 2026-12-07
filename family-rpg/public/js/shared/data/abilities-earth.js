@@ -11,8 +11,8 @@ export const EARTH_ABILITIES = {
   },
   m_rs_rattle: {
     name: 'からからの音', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'status', status: 'confuse', chance: 0.25, turns: [1, 2] }, cast: '{a}は、頭をからからと鳴らした…！\nふしぎな音が、頭の中にひびく…', anim: 'rs_rattle',
-    desc: 'ふしぎな音で、敵みんなを混乱させることがある。',
+    effect: { type: 'status', status: 'confuse', chance: 0.25, turns: [1, 2] }, cast: '{a}は、頭をからからと鳴らした…！\n不思議な音が、頭の中にひびく…', anim: 'rs_rattle',
+    desc: '不思議な音で、敵みんなを混乱させることがある。',
   },
 
   // ── 天空のまもり兵 ──
@@ -75,9 +75,9 @@ export const EARTH_ABILITIES = {
     desc: '紋章からのびる黒いつるぎで、1人に切りかかる。',
   },
   m_n1_dark: {
-    name: '黒い星のあらし', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'dark', base: [116, 136], thr: 99 }, cast: '{a}が手をかざすと、黒い星が、あらしのようにふりそそいだ！', anim: 'n1_dark',
-    desc: '黒い星のあらしで、敵みんなにダメージ。',
+    name: '黒い星の嵐', kind: 'monster', mp: 8, target: 'enemies',
+    effect: { type: 'magic', element: 'dark', base: [116, 136], thr: 99 }, cast: '{a}が手をかざすと、黒い星が、嵐のようにふりそそいだ！', anim: 'n1_dark',
+    desc: '黒い星の嵐で、敵みんなにダメージ。',
   },
   // かげぶんしん: 影が 2体に なるまで よぶ（nocto1.clones）
   m_n1_clones: {
@@ -100,7 +100,7 @@ export const EARTH_ABILITIES = {
   m_n1_combo: {
     name: 'ひとりぼっちの合体技', kind: 'monster', target: 'enemies',
     effect: { type: 'n1Combo' }, cast: '{a}と影たちの、ひとりぼっちの合体技！\n3つの影が、ひとつになって、おそいかかる！', anim: 'n1_combo',
-    desc: 'ノクトと2体の影で繰り出す、ひとりきりの合体技。敵みんなに、とても大きなダメージ。',
+    desc: 'ノクトと2体の影で繰り出す、一人きりの合体技。敵みんなに、とても大きなダメージ。',
   },
   // ノクトの 分身
   m_n1c_claw: {

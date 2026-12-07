@@ -155,7 +155,7 @@ test('名前の 約束: マップ 5まい・タイル 621〜660・宝箱の id�
   for (const n of [1, 2, 3]) assert.deepEqual(Object.keys(MAPS[`c11a_isle${n}`].spawnCounts), [`t11a_isle${n}`]);
 });
 
-test('台本の きまり: 明かす じゅん（女王・きまり・ながす を 出さない）・カイ・ソリトゥス・第1部と 第2部の ひみつ・少年は ヨイの ひとこと だけ・もとの お話の 名前を 書かない', () => {
+test('台本の きまり: 明かす じゅん（女王・きまり・ながす を 出さない）・カイ・ソリトゥス・第1部と 第2部の 秘密・少年は ヨイの 一言 だけ・もとの お話の 名前を 書かない', () => {
   const S = openScripts();
   const all = new Set([...C11A_LINE, ...C11A_LIGHTS, ...C11A_CON_IDS, 'c10_act4', C11A_LENS]);
   const fl = Object.fromEntries([...all].map((f) => [f, true]));
@@ -197,14 +197,14 @@ test('閉じた 幕（PART3_C11A_OPEN）: 窪地で ガンツと 話しても �
     assert.deepEqual(CH11_PROGRESS, [], '第3章の 目標は まだ ない');
     if (PART3_C10D_OPEN) assert.ok(CH10_PROGRESS.some(([, t]) => t === C10D_OBJ.act4));
     const ped = JSON.stringify(SCRIPTS.c10_ped_do(ctx(flagsOf('c10d_start', 'c10_note_do', 'c10d_bridge'))));
-    assert.ok(ped.includes(C10D_OBJ.act4), '第2章の さいごの 場面の 目標も 今の まま');
+    assert.ok(ped.includes(C10D_OBJ.act4), '第2章の 最後の 場面の 目標も 今の まま');
   } else {
     // 開いた（第101回）: 第2章の さいごの 場面の 目標は「ながれ星のくぼ地で、ガンツと話そう」。前の 文は 表から ぬいた
     assert.equal(act4ClearObjective(), C11A_OBJ.start);
     assert.ok(CH11_PROGRESS.length > 0);
     assert.ok(!CH10_PROGRESS.some(([, t]) => t === C10D_OBJ.act4), '前の 文は 知らない 文に なり なおる');
     const ped = JSON.stringify(SCRIPTS.c10_ped_do(ctx(flagsOf('c10d_start', 'c10_note_do', 'c10d_bridge'))));
-    assert.ok(ped.includes(C11A_OBJ.start) && !ped.includes(C10D_OBJ.act4), '第2章の さいごの 場面の 目標');
+    assert.ok(ped.includes(C11A_OBJ.start) && !ped.includes(C10D_OBJ.act4), '第2章の 最後の 場面の 目標');
     assert.ok(JSON.stringify(SCRIPTS.c9b_armorer(ctx(a4))).includes('星の船'), '本体の ガンツも 場面');
   }
   assert.equal(act4ClearObjective(true), C11A_OBJ.start);
@@ -220,7 +220,7 @@ test('閉じた 幕（PART3_C11A_OPEN）: 窪地で ガンツと 話しても �
   assert.equal(storyPlace({ flags: flagsOf(...UPTO('c10_act4')) }).label, '第3部 第2章 第4幕', '始まる 前は 第2章 の まま');
 });
 
-test('目標: すすみぐあいから なおせる（明かりは すきな じゅん）・行き先と ひとこと', () => {
+test('目標: すすみぐあいから なおせる（明かりは すきな じゅん）・行き先と 一言', () => {
   const o = (...fl) => objective11a(hasOf(['c10_act4', ...fl]));
   assert.equal(o(), C11A_OBJ.start);
   assert.equal(o('c11a_start'), C11A_OBJ.lens);
@@ -246,7 +246,7 @@ test('目標: すすみぐあいから なおせる（明かりは すきな じ
     for (const p of CH11A_OBJECTIVE_TARGETS[t]) assert.ok(MAPS[p.map], p.map);
     const talk = CH11A_OBJECTIVE_TALK[t];
     assert.ok(talk, `ひとこと: ${t}`);
-    for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k] && [...talk[k]].length >= 9, `${t} ${k} は 9字 いじょう`);
+    for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k] && [...talk[k]].length >= 9, `${t} ${k} は 9字 以上`);
   }
 });
 
@@ -350,15 +350,15 @@ test('ひとふで書きの 星座: 7つとも ひとふでで とける（島�
   }
   // 島ごとの きまり
   for (const id of C11A_ISLE_CONS[2]) assert.ok(CONSTELLATIONS11A[id].lines.some((l) => l[2]), `${id} に 流れ星の 線`);
-  for (const id of C11A_ISLE_CONS[3]) assert.ok(CONSTELLATIONS11A[id].twins.length, `${id} に ふたご星`);
+  for (const id of C11A_ISLE_CONS[3]) assert.ok(CONSTELLATIONS11A[id].twins.length, `${id} に 双子星`);
   for (const id of C11A_ISLE_CONS[1]) assert.equal(CONSTELLATIONS11A[id].rule, CON_RULE.basic);
   // ながれ星の 線を 無視すると、とき方が かわる（きまりが 効いて いる）・ふたご星を 無視すると とけない 星座が ある
   const free = (D) => ({ ...D, lines: D.lines.map(([a, b]) => [a, b]) });
   assert.ok(C11A_ISLE_CONS[2].some((id) => goodStarts11a(free(CONSTELLATIONS11A[id]), CONSTELLATIONS11A[id].stars.map((_, i) => i)).length > goodStarts11a(CONSTELLATIONS11A[id], CONSTELLATIONS11A[id].stars.map((_, i) => i)).length));
-  assert.ok(C11A_ISLE_CONS[3].every((id) => !solve11a({ ...CONSTELLATIONS11A[id], twins: [] }, CONSTELLATIONS11A[id].stars.map((_, i) => i))), 'ふたご星が ないと とけない');
+  assert.ok(C11A_ISLE_CONS[3].every((id) => !solve11a({ ...CONSTELLATIONS11A[id], twins: [] }, CONSTELLATIONS11A[id].stars.map((_, i) => i))), '双子星が ないと とけない');
 });
 
-test('サーバー: 星の 上で 線の 向き → うかんで 次の 星へ・同じ 線は 1回・流れ星の 線・ふたご星・行けなく なったら やり直し・「やり直す」・助け（3回・6回）', async () => {
+test('サーバー: 星の 上で 線の 向き → うかんで 次の 星へ・同じ 線は 1回・流れ星の 線・双子星・行けなく なったら やり直し・「やり直す」・助け（3回・6回）', async () => {
   const world = fixedWorld(11001);
   const { bot, c } = await act0Player(world, 'ソラ');
   Object.assign(c.flags, flagsOf(...UPTO('c11a_perch')));
@@ -426,8 +426,8 @@ test('サーバー: 星の 上で 線の 向き → うかんで 次の 星へ�
   await place(bot, 'c11a_isle3', c3.stars[1][0], c3.stars[1][1]);
   await stepOn(bot, c3.stars[1][0], c3.stars[1][1]);
   await goDir(bot, 'down');
-  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], c3.stars[4], 'ふたご星の もう 片方');
-  assert.ok(bot.msgs.some((m) => m.t === 'toast' && m.text.includes('ふたご星')));
+  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], c3.stars[4], '双子星の もう 片方');
+  assert.ok(bot.msgs.some((m) => m.t === 'toast' && m.text.includes('双子星')));
 });
 
 test('島の じゅんは 自由（6とおり）: 2つめの 星座で 明かり・3つめの 明かりの 島で 星座の けもの', () => {
@@ -506,7 +506,7 @@ test('サーバー: 回線が 切れて すぐ もどる（同じ セッショ�
   assert.deepEqual([Math.floor(A2.s.x), Math.floor(A2.s.y)], [con.land.x, con.land.y], '星座の 地面へ');
 });
 
-test('通し（ひとり）: 窪地 → 灯台島の レンズの 星座 → 星見の丘 → 星の海 → 止まり木の島 → 島 3つ（けもの）→ 星座の門の 船長 → c11_act1', async () => {
+test('通し（一人）: 窪地 → 灯台島の レンズの 星座 → 星見の丘 → 星の海 → 止まり木の島 → 島 3つ（けもの）→ 星座の門の 船長 → c11_act1', async () => {
   const world = fixedWorld(11004);
   const { bot, c } = await act0Player(world, 'ソラ');
   const fought = [];

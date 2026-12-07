@@ -239,7 +239,7 @@ test('閉じた 幕（PART3_C10A_OPEN）: 窪地で 音さを 鳴らしても �
   assert.deepEqual(open.c10_fork_event(ctx({ ...a4, c10_start: true })), [], '1回だけ');
 });
 
-test('目標は 2行（赤・緑）: 片方 終えたら のこりの 1行・2つ そろったら 台へ・すすみぐあいから なおせる・行き先と ひとこと', () => {
+test('目標は 2行（赤・緑）: 片方 終えたら のこりの 1行・2つ そろったら 台へ・すすみぐあいから なおせる・行き先と 一言', () => {
   const o = (...fl) => objective10a(hasOf(['c9_act4', ...fl]));
   assert.equal(o(), C10A_OBJ.start);
   assert.equal(o('c10_start'), `${C10A_OBJ.red0}\n${C10A_OBJ.green0}`);
@@ -357,7 +357,7 @@ test('古い 道: レバーを 引かなくても 遠回りで 上へ・下へ �
   assert.equal(MAPS.c10g_2.zoneAt(10, 22), 't10g_2');
 });
 
-test('溶岩に 追われる: いちばん おそい 歩き方でも 遠回りで 間に 合う（歩きつづければ 溶岩と 10だん いじょう 開く）', () => {
+test('溶岩に 追われる: 一番 おそい 歩き方でも 遠回りで 間に 合う（歩きつづければ 溶岩と 10だん 以上 開く）', () => {
   for (const id of C10A_RUN_MAPS) {
     const m = MAPS[id];
     const E = runEntrance10a(id);
@@ -373,7 +373,7 @@ test('溶岩に 追われる: いちばん おそい 歩き方でも 遠回り�
       minGap = Math.min(minGap, g);
       last = g;
     }
-    assert.ok(minGap >= 1, `${id} とちゅうで 追いつかれない（いちばん 近い ${minGap}だん）`);
+    assert.ok(minGap >= 1, `${id} 途中で 追いつかれない（一番 近い ${minGap}だん）`);
     assert.ok(last >= C10A_LAVA_GAP_MIN, `${id} 上の 階段で ${last}だん 開いた（${path.length}歩・${tm.toFixed(1)}びょう）`);
     // ななめ 見え方（2.5D・スマホの たて）で 1.3倍 かかっても 間に 合う
     let tm2 = 0, min2 = Infinity;
@@ -499,7 +499,7 @@ test('スピカの歌: 赤・緑の 音を 手に 入れると 1ふしずつ ふ
 });
 
 for (const order of ['red', 'green']) {
-  test(`通し（ひとり・${order === 'red' ? '赤 → 緑' : '緑 → 赤'}）: 窪地 → ${order === 'red' ? '赤の 道（溶岩に 追われる）→ 緑の 道' : '緑の 道 → 赤の 道'} → おまけ → 台に 置く（c10_act1）`, async () => {
+  test(`通し（一人・${order === 'red' ? '赤 → 緑' : '緑 → 赤'}）: 窪地 → ${order === 'red' ? '赤の 道（溶岩に 追われる）→ 緑の 道' : '緑の 道 → 赤の 道'} → おまけ → 台に 置く（c10_act1）`, async () => {
     const world = fixedWorld(order === 'red' ? 9411 : 9412);
     const { bot, c } = await act4Player(world, 'ソラ');
     const fought = [];

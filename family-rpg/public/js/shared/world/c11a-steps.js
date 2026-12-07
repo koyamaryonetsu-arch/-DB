@@ -108,7 +108,7 @@ function arrive(world, s, con) {
   const [x, y] = con.stars[land];
   world.placeSession(s, s.map, x + 0.5, y + 0.5, s.dir, true);
   s.c11aLast = { map: s.map, con: con.id, i: land };
-  if (land !== R.to) world.send(s, { t: 'toast', sfx: 'spell', text: 'ふたご星だ！\nもう片方の星から、出てきた！' });
+  if (land !== R.to) world.send(s, { t: 'toast', sfx: 'spell', text: '双子星だ！\nもう片方の星から、出てきた！' });
   evaluate(world, s, con);
 }
 // 星座が できたか・だれも 進めないか・だれも いないか

@@ -174,7 +174,7 @@ test('作戦: 「オートで使う技を選ぶ」と「命令で出す技を選
   assert.ok(a > 0 && b > a, 'オート → 命令 の じゅん');
   assert.match(tac, /this\.cmdSkillsView\(v\.key\)/);
   assert.match(tac, /オートや作戦で戦う時に、使わない技を決める/);
-  assert.match(tac, /自分で命令する時（主人公・「めいれいさせろ」の仲間）に、技の一覧に出さない技を決める/);
+  assert.match(tac, /自分で命令する時（主人公・「命令させろ」の仲間）に、技の一覧に出さない技を決める/);
   const view = m.slice(m.indexOf('  skillOffView(key, kind'), m.indexOf('  // ───── クエスト ─────'));
   // 第111回 A班: 全部使わない（全部出さない）を 足した（今 見えて いる タブの 技 ぜんぶ）
   for (const w of ["yes: '出す', no: '出さない', all: '全部出す', none: '全部出さない', action: 'cmdSkill', field: 'cmdOff'", "yes: '使う', no: '使わない', all: '全部使う', none: '全部使わない', action: 'autoSkill', field: 'autoOff'"]) assert.ok(view.includes(w), w);

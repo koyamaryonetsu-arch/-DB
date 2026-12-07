@@ -231,7 +231,7 @@ function outside(pts, w, h, extra = 0.6) {
 }
 const lower = (a) => new Set(a.map((c) => c.toLowerCase()));
 
-test('あたらしい 仲間モンスターの え: 27しゅ ぜんぶ ある（addR23Art だけでも そろう）。大きさ・パレット', () => {
+test('あたらしい 仲間モンスターの え: 27しゅ 全部 ある（addR23Art だけでも そろう）。大きさ・パレット', () => {
   const art = {};
   addR23Art(art);
   assert.deepEqual(Object.keys(art).sort(), [...NEW].sort());
@@ -293,7 +293,7 @@ test('配合: いままでの 組み合わせは かわらない（図鑑を わ
   assert.equal(breedResult('chibi_dragon', 'sea_serpent', MONSTERS), 'great_dragon');
 });
 
-test('配合: 特殊配合（きまった 組み合わせ）は どちらが 1ぴきめでも、図鑑に かかわらず おすすめ（いちばん 上）が その 子', () => {
+test('配合: 特殊配合（きまった 組み合わせ）は どちらが 1ぴきめでも、図鑑に かかわらず おすすめ（一番 上）が その 子', () => {
   const all = (sp) => 2;
   for (const r of RECIPES_R23) {
     const pick = (spec) => (typeof spec === 'string' ? spec : Object.keys(MONSTER_FRIENDS).find((sp) => MONSTERS[sp].race === spec.race && !MONSTER_FRIENDS[sp].breedOnly && sp !== r.a));
@@ -315,7 +315,7 @@ test('配合: 特殊配合（きまった 組み合わせ）は どちらが 1�
   for (const r of BREED_RECIPES) for (const s of [r.a, r.b]) if (typeof s === 'string') assert.ok(MONSTER_FRIENDS[s], s);
 });
 
-test('配合: 配合でしか 生まれない 魔物は ぜんぶ 生まれる（特殊配合か、系統配合の 候補に 入る）。ヒントも 出る', () => {
+test('配合: 配合でしか 生まれない 魔物は 全部 生まれる（特殊配合か、系統配合の 候補に 入る）。ヒントも 出る', () => {
   const parents = Object.keys(MONSTER_FRIENDS).filter((sp) => MONSTER_FRIENDS[sp].rank !== 'SS');
   for (const target of BREED_ONLY) {
     assert.ok(recipeHint(target, MONSTERS), `${target}: ヒント`);
@@ -358,7 +358,7 @@ test('配合: 系統配合は 両方の 親の 系統。親を 育てるほど 1
   }
 });
 
-test('配合: 見たことが ない 子は 目印。おすすめは いちばん 強い 子（第53回 B: 同じ ランクでは まだ 見ていない 子が 先）', () => {
+test('配合: 見たことが ない 子は 目印。おすすめは 一番 強い 子（第53回 B: 同じ ランクでは まだ 見ていない 子が 先）', () => {
   const A = lv('wolf', 30), B = lv('frog', 30);
   const { list } = breedCandidates(A, B, MONSTERS);
   assert.ok(list.length >= 6, `候補 ${list.length}しゅ`);
@@ -394,7 +394,7 @@ async function solo(seed = 77) {
 }
 const lastRes = (bot) => bot.msgs.filter((m) => m.t === 'svcRes').pop();
 
-test('配合: 酒場の みほん（クライアントで 計算）・サーバーの よこく・ほんとうに 生まれる 子が いつも おなじ。えらんだ 子が 生まれる', { timeout: 60000 }, async () => {
+test('配合: 酒場の みほん（クライアントで 計算）・サーバーの よこく・本当に 生まれる 子が いつも おなじ。えらんだ 子が 生まれる', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(77);
   const born = [];
   const pairs = [['wolf', 'frog', 0], ['wolf', 'frog', 2], ['frog', 'wolf', 2], ['pururin', 'ice_pururin', 0], ['pururin', 'ice_pururin', 1], ['skeleton', 'goblin', 0],

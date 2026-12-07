@@ -8,7 +8,7 @@ export const PAST_ABILITIES = {
   m6_md_horn: {
     name: 'ツノのとっしん', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.45 }, cast: '{a}は、こけむしたツノをかまえて、{t}にとっしんした！', anim: 'a6_horn',
-    desc: '大きなツノでとっしんして、1人に大きなダメージ。',
+    desc: '大きなツノで突進して、1人に大きなダメージ。',
   },
   m6_md_stomp: {
     name: 'ひづめのじひびき', kind: 'monster', mp: 4, target: 'enemies',

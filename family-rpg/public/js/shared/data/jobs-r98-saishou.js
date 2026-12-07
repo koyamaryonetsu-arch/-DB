@@ -23,7 +23,7 @@ export const KIZUNA_SAISHOU = {
     name: '国を動かす名さいしょう', masters: ['hoshin_gunshi', 'souri'],
     conds: [{ use: ['sakusen'], goal: 500, text: '作戦の技を500回使う' }, { use: ['support'], goal: 800, text: '補助の技を800回使う' }, { stat: 'dmg', goal: 100000, text: 'あたえたダメージの合計10万' }],
   },
-  hint: '大きな戦いをみちびいた大軍師と、国のいちばん上に立つリーダー。2人の道をきわめて作戦を立てつづけた者は、国を動かせるらしい…',
+  hint: '大きな戦いをみちびいた大軍師と、国の一番上に立つリーダー。2人の道をきわめて作戦を立てつづけた者は、国を動かせるらしい…',
 
   // 技（MP は 幻の 技なので 0.65倍で 使う）
   abilities: {
@@ -110,7 +110,7 @@ export const KIZUNA_SAISHOU = {
   tags: ['work', 'master', 'wind', 'magic'], // 国の 仕事・みんなを ひきいる・打神べんの 風・軍師の ふしぎな 力（炎・剣・こぶしの 組は いっぱい なので つけない）
   say: '「会議で決めて、国を動かします！」',
   trial: '作戦は、みんなのために長く使え。',
-  vehicle: { id: 'kin_kaba', v: { name: '金の空飛ぶ大カバ', price: 27500, jobs: ['kuni_saishou'], phantom: true, desc: '金のふさかざりをつけた、大きな空飛ぶカバ。せなかに会議のつくえと、作戦の旗がのっている。' } },
+  vehicle: { id: 'kin_kaba', v: { name: '金の空飛ぶ大カバ', price: 27500, jobs: ['kuni_saishou'], phantom: true, desc: '金のふさかざりをつけた、大きな空飛ぶカバ。背中に会議のつくえと、作戦の旗がのっている。' } },
   // 職業の試練の まぼろしの 強さ（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均）
   trialAdj: [1.0, 1.05, 1.1],
   work: 'houshin',

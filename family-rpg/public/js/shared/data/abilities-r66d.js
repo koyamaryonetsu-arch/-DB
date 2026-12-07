@@ -30,7 +30,7 @@ export const R66D_ABILITIES = {
   gx_hanafubuki: {
     name: 'トランプの花吹雪', kana: 'とらんぷのはなふぶき', kind: 'skill', job: 'gekka', mp: 16, target: 'enemies',
     effect: { type: 'phys', mult: 1.65, status: { status: 'blind', chance: 0.35, turns: [1, 2] } },
-    desc: 'たくさんのトランプが、花びらのようにまいおどる。敵全体にダメージ。目の前がまぼろしにつつまれる敵もいる。', cast: '{a}が指を鳴らすと、トランプがふぶきのようにまった！', anim: 'r66d_cards',
+    desc: 'たくさんのトランプが、花びらのようにまいおどる。敵全体にダメージ。目の前がまぼろしにつつまれる敵もいる。', cast: '{a}が指を鳴らすと、トランプが吹雪のようにまった！', anim: 'r66d_cards',
   },
   gx_mirror: {
     name: '鏡のイリュージョン', kana: 'かがみのいりゅーじょん', kind: 'skill', job: 'gekka', mp: 20, target: 'allies', role: 'sup',
@@ -108,7 +108,7 @@ export const R66D_ABILITIES = {
         { type: 'buff', target: 'allies', stats: ['atk', 'def'], mult: 1.2, dur: 30 },
       ],
     },
-    desc: '4次元ポケットから、なつかしいひみつ道具がつぎつぎに飛び出す、のぶドラの最強の技。空気泡と名刀電光丸で、敵全体に2回大ダメージ（空気泡は魔力が高いほど強い）。仲間全員の攻撃力と守備力も上がる。', cast: '{a}「あれも、これも…ひみつ道具、全部出しちゃえ〜！」', anim: 'nobu_dora_sig',
+    desc: '4次元ポケットから、なつかしいひみつ道具が次々に飛び出す、のぶドラの最強の技。空気泡と名刀電光丸で、敵全体に2回大ダメージ（空気泡は魔力が高いほど強い）。仲間全員の攻撃力と守備力も上がる。', cast: '{a}「あれも、これも…ひみつ道具、全部出しちゃえ〜！」', anim: 'nobu_dora_sig',
   },
 
   // ───────────── かっぱの大王（伝説の職業。はなかっぱ（筋肉ニンニク）＋ほかの 超級職 1つ） ─────────────
@@ -159,14 +159,14 @@ export const R66D_ABILITIES = {
     desc: '敵全体に大ダメージ。守りの固い敵にもよく効く。', cast: '頭に、まっかなバラがさいた！とげのパンチが、敵をつらぬく！', anim: 'kappa_king_sig',
   },
   kd_s_tougarashi: {
-    name: 'トウガラシの大王ほのお', kana: 'とうがらしのだいおうほのお', kind: 'skill', job: 'kappa_king', mp: 0, target: 'enemies', hidden: true,
+    name: 'トウガラシの大王炎', kana: 'とうがらしのだいおうほのお', kind: 'skill', job: 'kappa_king', mp: 0, target: 'enemies', hidden: true,
     effect: { type: 'phys', mult: 2.5, element: 'fire', critBonus: 0.15 },
     desc: '敵全体に炎の大ダメージ。会心も出やすい。', cast: '頭に、トウガラシがさいた！からーい！口から大きなほのおが出た！', anim: 'kappa_king_sig',
   },
   kd_s_sakura: {
-    name: 'さくらの大王ふぶき', kana: 'さくらのだいおうふぶき', kind: 'skill', job: 'kappa_king', mp: 0, target: 'enemies', hidden: true,
+    name: 'さくらの大王吹雪', kana: 'さくらのだいおうふぶき', kind: 'skill', job: 'kappa_king', mp: 0, target: 'enemies', hidden: true,
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.2 }, { type: 'heal', target: 'allies', base: [70, 90], thr: 40 }] },
-    desc: '敵全体に大ダメージ。仲間全員のHPも回復する。', cast: '頭に、さくらがまんかい！花びらのふぶきが、敵をつつむ！', anim: 'kappa_king_sig',
+    desc: '敵全体に大ダメージ。仲間全員のHPも回復する。', cast: '頭に、さくらがまんかい！花びらの吹雪が、敵をつつむ！', anim: 'kappa_king_sig',
   },
   kd_s_ninniku: {
     name: 'ニンニクの大王マッスル', kana: 'にんにくのだいおうまっする', kind: 'skill', job: 'kappa_king', mp: 0, target: 'enemies', hidden: true,
@@ -209,7 +209,7 @@ export const R66D_ABILITIES = {
   tg_yari: {
     name: '千本やりの錬成', kana: 'せんぼんやりのれんせい', kind: 'skill', job: 'truth_gate', mp: 22, target: 'enemies',
     effect: { type: 'phys', mult: 0.7, hits: 3, ignoreDef: 0.2 },
-    desc: '地面から、数え切れないほどのやりが、つぎつぎに突き出す。敵全体に3回ダメージ。', cast: '{a}が両手をパン！と合わせた。地面一面から、やりが！', anim: 'r33_alchemy_spear',
+    desc: '地面から、数え切れないほどのやりが、次々に突き出す。敵全体に3回ダメージ。', cast: '{a}が両手をパン！と合わせた。地面一面から、やりが！', anim: 'r33_alchemy_spear',
   },
   truth_gate_sig: {
     name: '真理のとびら・大錬成', kana: 'しんりのとびらだいれんせい', kind: 'skill', job: 'truth_gate', mp: 40, target: 'enemies',

@@ -26,7 +26,7 @@ export const ARENA_POS = {
 };
 export const ARENA_RANKS = [
   {
-    rank: 1, lv: 36, champ: '力じまんの戦士', battles: ['ar1_1', 'ar1_2', 'ar1_3'],
+    rank: 1, lv: 36, champ: '力自慢の戦士', battles: ['ar1_1', 'ar1_2', 'ar1_3'],
     first: { items: ['ar_power_bangle'], medals: 1 }, repeatGold: 600,
     hint: '大きく息をすって力をためたら、次の番に「ばくれつかぶとわり」。身を守ろう。',
   },
@@ -74,7 +74,7 @@ export const ARENA_RANKS = [
   // 第65回 C: 伝説の部 ランク9・10（第2部の 強さ）。ごほうびは アクセサリー 1つ（★5）と きたえる 素材（mats）と 小さなメダル
   //   （第64回: 装備が 手に入りすぎない ように。強い 品は ランクごとに 1つだけ）
   {
-    rank: 9, lv: 66, champ: '炎と氷の竜きょうだい', battles: ['ar9_1', 'ar9_2', 'ar9_3'], legend: true, needFlag: 'c6_clear',
+    rank: 9, lv: 66, champ: '炎と氷の竜兄弟', battles: ['ar9_1', 'ar9_2', 'ar9_3'], legend: true, needFlag: 'c6_clear',
     lockText: '（千年前の、大きな時計の戦いを乗り越えると、開くらしい）',
     first: { items: ['ar_twin_dragon_charm'], mats: [['star_shard', 5], ['silver_shard', 5], ['limit_stone', 2]], medals: 6 }, repeatGold: 8000, repeatMats: [['limit_stone', 1]],
     hint: '竜が大きく息をすったら、次はブレス。身を守ろう。炎の竜には氷、氷の竜には炎。2ひきを同じころにたおそう。',
@@ -97,7 +97,7 @@ export const ARENA_RANKS = [
     rank: 12, lv: 88, champ: '深海の大王者リヴァイアス', battles: ['ar12_1', 'ar12_2', 'ar12_3'], legend: true, needFlag: 'c8_hades',
     lockText: '（千年前の、海の底の青い火の戦いを乗り越えると、開くらしい）',
     first: { items: ['ar_deep_sea_pearl'], mats: [['star_shard', 12], ['silver_shard', 10], ['limit_stone', 5]], medals: 12 }, repeatGold: 14000, repeatMats: [['limit_stone', 1]],
-    hint: 'あわのよろいは、どんな攻撃でも1回当たると1つはじける。ふつうの攻撃や、みんなをねらう技で、あわをわろう。あわがなくなったら大チャンス！あわが多いほど、大うずしおは強いぞ。',
+    hint: 'あわのよろいは、どんな攻撃でも1回当たると1つはじける。ふつうの攻撃や、みんなをねらう技で、あわをわろう。あわがなくなったら大チャンス！あわが多いほど、大渦潮は強いぞ。',
   },
   // 第80回 C: 伝説の部 ランク13（第8章クリア〈c8_solitus〉。Lv94 くらいの パーティー）。ごほうびは ランク9〜12 と おなじ 形
   {

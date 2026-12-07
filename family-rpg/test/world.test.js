@@ -111,7 +111,7 @@ test('ひとりで じょしょう〜1しょうの ボスまで とおして あ
   assert.ok(bot.flag('c1_clear'), '1しょう クリア！');
 });
 
-test('家族 ふたりで パーティーを くんで いっしょに たたかえる', { timeout: 60000 }, async () => {
+test('家族 二人で パーティーを くんで いっしょに たたかえる', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(7), checkPassword: (pw) => pw === 'ほし', rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const kid = new Bot(world, 'ユイ');

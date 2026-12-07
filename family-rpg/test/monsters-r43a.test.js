@@ -41,7 +41,7 @@ test('強さ: 育ち（レベル 1つで 1.2%・Lv51 で 1.6倍で 止まる）�
   assert.ok(a.atk > b.atk * 1.8);
 });
 
-test('強さの めやす（Lv60・＋10・装備なし。powerScore）: F 約860・S 約950・SS 約1290（±10%）。人（超級・伝説 約1088）の 8〜9わり', () => {
+test('強さの 目安（Lv60・＋10・装備なし。powerScore）: F 約860・S 約950・SS 約1290（±10%）。人（超級・伝説 約1088）の 8〜9わり', () => {
   const wild = Object.keys(MONSTER_FRIENDS).filter((sp) => MONSTERS[sp] && MONSTER_FRIENDS[sp].rank !== 'SS');
   const byRank = (r) => wild.filter((sp) => rankOf(sp, MONSTERS) === r).map((sp) => power(sp));
   const F = median(byRank('F'));
@@ -79,7 +79,7 @@ test('ランク: やせいで 仲間に なる 魔物は みんな 表（data/mo
   }
 });
 
-test('ランクの 点: 出やすさ（30%・20%・12%・6%）＋ 夜だけ +1 ＋ 仲間に なりにくさ（0・1・3・4）→ 0〜1 F … 7いじょう S', () => {
+test('ランクの 点: 出やすさ（30%・20%・12%・6%）＋ 夜だけ +1 ＋ 仲間に なりにくさ（0・1・3・4）→ 0〜1 F … 7以上 S', () => {
   const p = rankPoints('pururin');
   assert.equal(p.ap + p.jp, p.pts);
   assert.equal(p.rank, 'F');
@@ -178,7 +178,7 @@ test('追いつき: 強いほうの 親の レベルの 3/4 までは 経験値 
   assert.equal(capped.catchUp, undefined);
 });
 
-test('追いつき: ほんとうに 配合すると 子に catchUp。戦いの 経験値（growCompanion）が 3倍', { timeout: 60000 }, async () => {
+test('追いつき: 本当に 配合すると 子に catchUp。戦いの 経験値（growCompanion）が 3倍', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(43), rateLimit: false });
   const bot = new Bot(world, 'モモ');
   await bot.login();

@@ -16,7 +16,7 @@ const GEAR = {
   // ───── はなかっぱ ─────
   r88_hk_tsubomi: { ...head('fu3'), ...K, name: '頭のつぼみ', fx: [{ k: 'regen', v: 4 }], bonus: { heal: 6 }, desc: '頭にちょこんとのった、まだ小さなつぼみ。気持ちしだいで、いろいろな花がさく。行動するたびにHPが少し回復する。きたえると……？' },
   r88_hk_hana: { ...head('mei'), ...K, name: '大人の花', fx: [{ k: 'regen', v: 6 }], bonus: { heal: 14, mag: 8 }, desc: '大きくなって、なりたい自分になれた時に、はじめて決まる自分だけの花。行動するたびにHPが回復し、回復の力が上がる。' },
-  r88_hk_wakaran: { ...acc('den'), ...K, name: 'わかランの花', fx: [{ k: 'regen', v: 8 }], bonus: { heal: 70, hp: 90, mp: 40, mag: 30, def: 20 }, desc: 'ちょう兵衛がずっとねらっている、ふしぎな花。そばにいると、心も体もわかがえるようだという。いやしと回復の力が大きく上がる。' },
+  r88_hk_wakaran: { ...acc('den'), ...K, name: 'わかランの花', fx: [{ k: 'regen', v: 8 }], bonus: { heal: 70, hp: 90, mp: 40, mag: 30, def: 20 }, desc: 'ちょう兵衛がずっとねらっている、不思議な花。そばにいると、心も体もわかがえるようだという。いやしと回復の力が大きく上がる。' },
   r88_hk_ougi: { ...weapon('fan', 'fu3'), ...K, name: '黒い羽根のおうぎ', fx: [{ k: 'el_dark', v: 4 }], look: 'feather', desc: '黒羽屋ちょう兵衛が、ばさっとあおぐ黒い羽根のおうぎ。ふつうの攻撃が闇の力になる。' },
   r88_hk_megane: { ...head('fu3'), ...K, name: 'ガリガリのメガネ', bonus: { agi: 12 }, desc: 'ちょう兵衛の子分、がりぞーのメガネ。たのまれると、すぐ走り出す。素早さが上がる。' },
   r88_hk_ribbon: { ...acc('fu3'), ...K, name: 'ちょうのリボン', fx: [{ k: 'evade', v: 4 }], desc: 'アゲルちゃんの、ひらひらのリボン。ちょうのようにひらりとかわす。敵の攻撃をかわしやすくなる。' },
@@ -26,16 +26,16 @@ const GEAR = {
   r88_hk_himawari: { ...acc('fu3'), ...K, name: '大きなひまわり', bonus: { hp: 36 }, desc: 'ひまごろうの頭にさく、お日様みたいな大きなひまわり。最大HPが上がる。' },
   r88_hk_hasu: { ...acc('fu3'), ...K, name: 'はすの花', bonus: { mp: 30 }, desc: 'はす次ろうの頭にさく、しずかなはすの花。心がおちついて、最大MPが上がる。' },
   // ───── おしり探てい ─────
-  r88_os_suit: { ...armor('cloth', 'mei'), ...O, name: '名探偵のスーツとちょうネクタイ', fx: [{ k: 'crit', v: 6 }], bonus: { mag: 6 }, use: { ability: 'r88u_os_shitsurei' }, desc: 'ププッとわらう名探偵の、きちんとしたスーツとちょうネクタイ。だれでも装備できる。会心の一撃が出やすい。使うと、ていねいにことわってから……敵1グループをねむらせる。' },
+  r88_os_suit: { ...armor('cloth', 'mei'), ...O, name: '名探偵のスーツとちょうネクタイ', fx: [{ k: 'crit', v: 6 }], bonus: { mag: 6 }, use: { ability: 'r88u_os_shitsurei' }, desc: 'ププッとわらう名探偵の、きちんとしたスーツとちょうネクタイ。だれでも装備できる。会心の一撃が出やすい。使うと、丁寧にことわってから……敵1グループをねむらせる。' },
   r88_os_stick: { ...weapon('staff', 'mei'), ...O, name: '紳士のステッキ', bonus: { agi: 16, mag: 6 }, look: 'cane', desc: 'いつも手にしている、紳士のステッキ。くるりと回して、事件の現場へいそぐ。素早さが上がる。' },
   r88_os_potato: { ...acc('fu3'), ...O, name: 'スイートポテト', fx: [{ k: 'regen', v: 4 }], desc: '名探偵の大好物。あたたかい飲み物といっしょに、ティータイムにいただく。行動するたびにHPが少し回復する。' },
   r88_os_jumbo: { ...acc('mei'), ...O, name: 'ジャンボスイートポテト', bonus: { heal: 20, hp: 24 }, desc: '町のみんなで力を合わせて作った、とても大きなスイートポテト。回復の力と最大HPが上がる。' },
   r88_os_note: { ...acc('fu3'), ...O, name: '助手のノート', fx: [{ k: 'crit', v: 4 }], desc: '助手のブラウンが、手掛かりを書き留めるノート。会心の一撃が出やすい。' },
-  r88_os_hensou: { ...head('mei'), ...O, name: '変装の道具', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 6 }, desc: '大どろぼう、かいとうUの変装の道具。だれにでも化けられる。敵の攻撃をかわしやすくなる。' },
-  r88_os_mantle: { ...armor('cloth', 'mei'), ...O, name: 'かいとうUのマント', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 6 }, desc: 'かいとうUが、夜空にひるがえすマント。だれでも装備できる。敵の攻撃をかわしやすくなる。' },
-  r88_os_yokoku: { ...acc('fu3'), ...O, name: 'かいとうUの予告状', bonus: { agi: 14 }, desc: 'お宝をいただく前に、かいとうUがとどける予告状。素早さが上がる。' },
+  r88_os_hensou: { ...head('mei'), ...O, name: '変装の道具', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 6 }, desc: '大泥棒、怪盗Uの変装の道具。だれにでも化けられる。敵の攻撃をかわしやすくなる。' },
+  r88_os_mantle: { ...armor('cloth', 'mei'), ...O, name: 'かいとうUのマント', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 6 }, desc: '怪盗Uが、夜空にひるがえすマント。だれでも装備できる。敵の攻撃をかわしやすくなる。' },
+  r88_os_yokoku: { ...acc('fu3'), ...O, name: '怪盗Uの予告状', bonus: { agi: 14 }, desc: 'お宝をいただく前に、怪盗Uがとどける予告状。素早さが上がる。' },
   r88_os_tejou: { ...weapon('whip', 'fu3'), ...O, name: 'しょちょうの手錠', fx: [{ k: 'paralyze', v: 4 }], look: 'chain', desc: 'マルチーズしょちょうの手錠。くさりのついたわっかを投げて、つかまえる。ムチと同じあつかい。ときどき敵をマヒさせる。' },
-  r88_os_michishirube: { ...acc('den'), ...O, name: '風のみちしるべ', fx: [{ k: 'evade', v: 8 }], bonus: { agi: 80, hp: 60, str: 30, mag: 30, def: 30 }, desc: '風にのって空をとぶ島の、大とうだいで青く光る石。かいとうUがねらうお宝。素早さが大きく上がり、敵の攻撃をかわしやすくなる。' },
+  r88_os_michishirube: { ...acc('den'), ...O, name: '風のみちしるべ', fx: [{ k: 'evade', v: 8 }], bonus: { agi: 80, hp: 60, str: 30, mag: 30, def: 30 }, desc: '風にのって空をとぶ島の、大とうだいで青く光る石。怪盗Uがねらうお宝。素早さが大きく上がり、敵の攻撃をかわしやすくなる。' },
 };
 priceUp(GEAR);
 

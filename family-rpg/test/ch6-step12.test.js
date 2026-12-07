@@ -229,7 +229,7 @@ test('名前の 約束: 物語の すすみ・マップの ID・出現表・き�
   // 宝箱（B の PAST_TREASURE。B と おなじ 数。時のほこら 6・時のいせき 14・千年前の フィールド 6）
   const starChests = (pre) => Object.values(MAPS).flatMap((m) => m.chests || []).filter((c) => c.id.startsWith(pre) && PAST_TREASURE[{ s6_: 'toki_shrine', r6_: 'toki_ruin', p6_: 'overworld_past' }[pre]].includes(c.item));
   assert.equal(starChests('s6_').length, PAST_TREASURE.toki_shrine.length, '時のほこらの ★');
-  assert.equal(starChests('r6_').length, PAST_TREASURE.toki_ruin.length, '時のいせきの ★');
+  assert.equal(starChests('r6_').length, PAST_TREASURE.toki_ruin.length, '時の遺跡の ★');
   assert.equal(starChests('p6_').length, PAST_TREASURE.overworld_past.length, '千年前の フィールドの ★');
   assert.deepEqual([PAST_TREASURE.toki_shrine.length, PAST_TREASURE.toki_ruin.length, PAST_TREASURE.overworld_past.length], [6, 14, 6]);
   // ゲスト・大事な物
@@ -240,7 +240,7 @@ test('名前の 約束: 物語の すすみ・マップの ID・出現表・き�
   const ids = Object.values(T);
   assert.equal(new Set(ids).size, ids.length, 'タイルの ID が かさならない');
   assert.deepEqual([T.SAND_DOOR, T.SAND_DOOR_OPEN, T.SAND_DIAL, T.SAND_DIAL_ON, T.TIME_ALTAR, T.TIME_ALTAR_EMPTY, T.FROZEN_WATER, T.STRAW_WALL, T.TIME_PLATE, T.TIME_PLATE_ON], [256, 257, 258, 259, 260, 261, 262, 263, 264, 265]);
-  for (const id of CH6_MAPS) assert.ok(MAPS[id].tiles instanceof Uint16Array, `${id}: 256 いじょうの タイルが 入る ならび`);
+  for (const id of CH6_MAPS) assert.ok(MAPS[id].tiles instanceof Uint16Array, `${id}: 256 以上の タイルが 入る ならび`);
   assert.ok(MAPS.overworld.tiles instanceof Uint8Array, '今の フィールドは そのまま');
   // パーティー全員で 見る だいほん
   for (const id of CH6_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id) && SCRIPTS[id], id);
@@ -337,7 +337,7 @@ test('千年前の ミドリナ地方: 今と おなじ 大きさ・今の 地�
   // 里から 歩いて 行ける（大事な 場所・宝箱・人）
   const home = [Math.floor(PAST_POS.hamletIn.x), Math.floor(PAST_POS.hamletIn.y)];
   const r = reach(PAST_ID, home, () => true);
-  for (const [name, p] of [['丘の ほこら', { x: PLACES.shrine.x + 5, y: PLACES.shrine.y + 4 }], ['しずく', PAST_POS.dew], ['なえ', PAST_POS.seed], ['泉の里', PAST_POS.rion], ['リオンに 会う 所', { x: PAST_POS.rionMeet.x + 3, y: PAST_POS.rionMeet.y }], ['いせきの 入口', { x: PAST_POS.ruin.door.x, y: PAST_POS.ruin.door.y + 1 }]]) {
+  for (const [name, p] of [['丘の ほこら', { x: PLACES.shrine.x + 5, y: PLACES.shrine.y + 4 }], ['しずく', PAST_POS.dew], ['なえ', PAST_POS.seed], ['泉の里', PAST_POS.rion], ['リオンに 会う 所', { x: PAST_POS.rionMeet.x + 3, y: PAST_POS.rionMeet.y }], ['遺跡の 入口', { x: PAST_POS.ruin.door.x, y: PAST_POS.ruin.door.y + 1 }]]) {
     assert.ok(near(r, p), name);
   }
   for (const c of past.chests) assert.ok(near(r, c), `宝箱 ${c.id}`);
@@ -352,7 +352,7 @@ test('千年前の ミドリナ地方: 今と おなじ 大きさ・今の 地�
   // 時のいせきの 入口（今も 千年前も おなじ 場所。c6_rion で 開く）
   const D = PAST_POS.ruin.door;
   for (const m of [now, past]) {
-    assert.ok(isBlocked(m, D.x, D.y, () => false) && !isBlocked(m, D.x, D.y, (fl) => fl === C6.rion), `${m.id}: いせきの 入口`);
+    assert.ok(isBlocked(m, D.x, D.y, () => false) && !isBlocked(m, D.x, D.y, (fl) => fl === C6.rion), `${m.id}: 遺跡の 入口`);
     const w = m.warps.find((q) => q.x === D.x && q.y === D.y);
     assert.equal(w.to.map, m === now ? 'toki_ruin_1f' : 'toki_ruin_1f_past');
   }
@@ -412,7 +412,7 @@ test('時の砂時計: おなじ 座標で 今 ⇔ 千年前・歩けない 所�
   const f2 = bot.msgs.length;
   await useGlass(bot);
   assert.equal(bot.s.map, 'overworld', '使えない');
-  assert.ok(toasted(bot, '向こうの時代では、かべの中', f2), 'かべの 中の ことば');
+  assert.ok(toasted(bot, '向こうの時代では、かべの中', f2), 'かべの 中の 言葉');
   // 町や 家の 中
   await place(bot, 'overworld', PLACES.town.x + 23, PLACES.town.y + 20);
   const f3 = bot.msgs.length;
@@ -448,7 +448,7 @@ test('時の砂時計: おなじ 座標で 今 ⇔ 千年前・歩けない 所�
   assert.ok(area && area[PAST_POS.dew.y * MAPS[PAST_ID].w + PAST_POS.dew.x]);
 });
 
-test('千年前では ルーラ・帰り道の羽・風の笛は 使えない（やさしい ことば。MP と 道具は へらない）', { timeout: 60000 }, async () => {
+test('千年前では ルーラ・帰り道の羽・風の笛は 使えない（やさしい 言葉。MP と 道具は へらない）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await setup(6102, 'c6_past', { extra: ['c2_clear', 'c3_dragon'] });
   c.keyItems.push('wind_flute');
   c.visited = { village: true, town: true };
@@ -475,7 +475,7 @@ test('千年前では ルーラ・帰り道の羽・風の笛は 使えない（
   assert.ok(!r.ok && r.reason.includes('千年前の空には'), '笛');
 });
 
-test('時の砂時計と 家族: リーダーだけ 使える。「みんなで」は おなじ マップの 家族も いっしょ・「ひとりで」は のこる', { timeout: 60000 }, async () => {
+test('時の砂時計と 家族: リーダーだけ 使える。「みんなで」は おなじ マップの 家族も いっしょ・「一人で」は のこる', { timeout: 60000 }, async () => {
   const { world, papa, yui, Pa, Y } = await family(6103, 'c6_past');
   const hx = PLACES.shrine.x + 5, hy = PLACES.shrine.y + 7;
   world.placeSession(Pa, 'overworld', hx + 0.5, hy + 0.5, 'up', true);
@@ -637,7 +637,7 @@ function ruinSolve(n, startPast, { shift = true } = {}) {
   }
   return { goals, states: seen.size, seen };
 }
-test('時のいせき: どの 階も 今と 千年前で おなじ 形。どちらの 時代から 入っても 下へ 行ける・時の砂時計を 使わないと 行けない（4階 いがい）', () => {
+test('時の遺跡: どの 階も 今と 千年前で おなじ 形。どちらの 時代から 入っても 下へ 行ける・時の砂時計を 使わないと 行けない（4階 いがい）', () => {
   for (let n = 1; n <= RUIN_FLOORS; n++) {
     const now = MAPS[ruinMapId(n, false)], past = MAPS[ruinMapId(n, true)];
     assert.ok(now.w === past.w && now.h === past.h && now.w >= 34 && now.h >= 26, `${n}階: おなじ 大きさ（広め）`);
@@ -736,7 +736,7 @@ test('石像を おす（サーバー）: 千年前で うしろから しらべ
   assert.ok(!o.flags.some((f) => f && c.flags[f]), 'はじめの 場所へ');
 });
 
-test('7階の 2つの 時代の ふむ石: ひとり（千年前で 重りの 石）・家族 2人（1人ずつ 別の 時代で。ものがたりは リーダーだけ）', { timeout: 90000 }, async () => {
+test('7階の 2つの 時代の ふむ石: 一人（千年前で 重りの 石）・家族 2人（1人ずつ 別の 時代で。ものがたりは リーダーだけ）', { timeout: 90000 }, async () => {
   // ひとり
   {
     const { bot, c } = await setup(6106, 'c6_ruin', { glass: true });
@@ -744,7 +744,7 @@ test('7階の 2つの 時代の ふむ石: ひとり（千年前で 重りの �
     await place(bot, ruinMapId(7, true), P.b.x, P.b.y - 1);
     const f0 = bot.msgs.length;
     await stepOn(bot, P.b.x, P.b.y);
-    assert.ok(!c.flags[OPEN7] && said(bot, '今の時代のふむ石は、だれもふんでいない', f0), 'ひとりでは 開かない');
+    assert.ok(!c.flags[OPEN7] && said(bot, '今の時代のふむ石は、だれもふんでいない', f0), '一人では 開かない');
     const w = RUIN_OBJS[7][0];
     const ai = w.track.findIndex((q) => q.ch === 'a');
     for (const f of w.flags) if (f) delete c.flags[f];
@@ -835,7 +835,7 @@ async function fullRun(bot, c, fought) {
   await place(bot, RUIN_BOSS_ID, 12, B.y + 1);
   await stepOn(bot, 12, B.y, opts);
 }
-test('通しで: c5_clear → 6つ目の 星 → 時のほこら → サンドクロック → 千年前 → 星の木 → リオン → 時のいせき → ギアドン → c6_flow', { timeout: 300000 }, async () => {
+test('通しで: c5_clear → 6つ目の 星 → 時のほこら → サンドクロック → 千年前 → 星の木 → リオン → 時の遺跡 → ギアドン → c6_flow', { timeout: 300000 }, async () => {
   const { bot, c } = await setup(6201, 'c5_clear');
   const fought = [];
   const from = bot.msgs.length;
@@ -847,12 +847,12 @@ test('通しで: c5_clear → 6つ目の 星 → 時のほこら → サンド�
   assert.ok(c.flags[END_A6]);
   // 台本の ならび・ことば
   for (const w of ['夜空に、見たことのない星', '第2部　第6章', 'わたしはトキネ', '影の時計師ゼンマイ', 'さあ、千年前へ', 'なえを植えて', '過去でしたことは、今にのこるの', 'きみの手にも…紋章？',
-    'ミナモが仲間に加わった', 'ゼンマイの番兵ギアドン', '泉の水が、きらきらと光りながら', 'ぼくは、ほんとうに勇者になれるのかな', 'はじまりの勇者　リオン', '星読みの社']) {
+    'ミナモが仲間に加わった', 'ゼンマイの番兵ギアドン', '泉の水が、きらきらと光りながら', 'ぼくは、本当に勇者になれるのかな', 'はじまりの勇者　リオン', '星読みの社']) {
     assert.ok(said(bot, w, from), w);
   }
   for (const id of ['zenmai', 'boss6', 'past_field', 'past_village']) assert.ok(said(bot, `"${id}"`, from), `曲 ${id}`);
   assert.ok(said(bot, '"showMon","sand_clock"', from) && said(bot, '"showMon","geardon"', from), 'showMon');
-  assert.equal(bot.s.map, 'overworld', 'さいごは 今の ルミナの町');
+  assert.equal(bot.s.map, 'overworld', '最後は 今の ルミナの町');
   // クリアの あと: 像は もどった・泉の里は 動き出した・ばあちゃん
   const has = (f) => !!c.flags[f];
   assert.ok(condOk(MAPS.overworld.npcById.hero_statue_back.show, has) && !condOk(MAPS.overworld.npcById.hero_statue_faded.show, has));
@@ -879,7 +879,7 @@ test('負けた とき: サンドクロック・ギアドンに 負けたら す
 });
 
 // ───────────── とちゅうで 切れた とき ─────────────
-test('とちゅうで 切れても だいじょうぶ: ギアドンの あとの 場面の とちゅうで 切れても、時の台座・ばあちゃん・勇者の像から 続きが 見られる', { timeout: 300000 }, async () => {
+test('途中で 切れても 大丈夫: ギアドンの あとの 場面の 途中で 切れても、時の台座・ばあちゃん・勇者の像から 続きが 見られる', { timeout: 300000 }, async () => {
   // 1) 泉の里の 場面の とちゅう（c6_gear の あと）→ 時の台座
   {
     const { world, bot } = await setup(6301, 'c6_ruin', { glass: true });
@@ -969,7 +969,7 @@ test('家族で: 6つ目の 星・時のほこらの 戦い・千年前への �
   world.placeSession(Y, 'overworld', PLACES.shrine.x + 6.5, PLACES.shrine.y + 5.5, 'down', true);
   await play(papa, { others: [yui] });
   await stepOn(papa, PLACES.shrine.x + 5, PLACES.shrine.y + 6, { others: [yui] });
-  assert.ok(Pa.char.flags.c6_past && Pa.map === PAST_ID && Y.map === PAST_ID, 'ふたりとも 千年前へ');
+  assert.ok(Pa.char.flags.c6_past && Pa.map === PAST_ID && Y.map === PAST_ID, '二人とも 千年前へ');
   assert.equal(JSON.stringify(Y.char.flags), yFlags, 'ユイの ものがたりは そのまま');
   // ユイが 千年前の ホシヨに 話しかけても、リーダーの ものがたり
   const n = MAPS[PAST_ID].npcById.hoshiyo;
@@ -990,7 +990,7 @@ test('文字: 第6章の ファイルは 文字の ルールの チェックに 
   for (const f of gameFiles().filter((g) => mine.some((x) => g.endsWith(x)))) assert.deepEqual(checkFile(f).filter((r) => r.kind !== 'kana'), [], f);
   const all = JSON.stringify(Object.entries(SCRIPTS).filter(([k]) => k.startsWith('c6_')).map(([, fn]) => { try { return fn(ctx(flagsOf(...UPTO('c6_rion')))); } catch { return []; } }));
   assert.ok(!/\d+さい|\d+年生/.test(all), '年を 言わない');
-  assert.deepEqual(checkText(all).filter((p) => p.kind === 'hard'), [], '使えない 漢字（ほこら・いせき・なえ・とびら）');
+  assert.deepEqual(checkText(all).filter((p) => p.kind === 'hard'), [], '使えない 漢字（ほこら・遺跡・なえ・とびら）');
 });
 
 test('絵と 音: 第6章の タイル（2D は 16×16 を ぬる・2.5D）・テーマ（2D も 2.5D も）・人の え・6きょく', async () => {

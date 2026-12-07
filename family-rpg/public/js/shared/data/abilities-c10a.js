@@ -13,8 +13,8 @@ export const C10A_ABILITIES = {
   },
   m10r_lz_spit: {
     name: 'ようがんはき', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'fire' }, cast: '{a}が、ようがんを、ぺっと吐き出した！', anim: 'c10r_spit',
-    desc: 'ようがんをはいて、敵みんなに炎のダメージ。',
+    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'fire' }, cast: '{a}が、溶岩を、ぺっと吐き出した！', anim: 'c10r_spit',
+    desc: '溶岩をはいて、敵みんなに炎のダメージ。',
   },
   m10r_lz_tail: {
     name: '石畳しっぽ', kind: 'monster', mp: 2, target: 'enemies',
@@ -56,8 +56,8 @@ export const C10A_ABILITIES = {
   },
   m10r_pt_fire: {
     name: 'つぼのほのお', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [104, 118], thr: 99, element: 'fire' }, cast: '{a}の口から、ほのおが、ごおっとあふれ出した！', anim: 'c10r_fire',
-    desc: 'ほのおをあふれさせて、敵みんなに炎のダメージ。',
+    effect: { type: 'magic', base: [104, 118], thr: 99, element: 'fire' }, cast: '{a}の口から、炎が、ごおっとあふれ出した！', anim: 'c10r_fire',
+    desc: '炎をあふれさせて、敵みんなに炎のダメージ。',
   },
   m10r_pt_smoke: {
     name: 'もくもくけむり', kind: 'monster', mp: 3, target: 'enemies',
@@ -105,7 +105,7 @@ export const C10A_ABILITIES = {
   },
   m10g_bt_charge: {
     name: 'ぶんぶんとっしん', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.62 }, cast: '{a}が、はねを広げて、ぶうーんと、とっしんしてきた！', anim: 'c10g_charge',
+    effect: { type: 'phys', mult: 0.62 }, cast: '{a}が、はねを広げて、ぶうーんと、突進してきた！', anim: 'c10g_charge',
     desc: 'とんできて、敵みんなにダメージ。',
   },
   m10g_bt_guard: {
@@ -184,13 +184,13 @@ export const C10A_ABILITIES = {
     desc: 'しめったうでで、1人に大きなダメージ。',
   },
   m10m_bombup: {
-    name: '大カビばくだんのじゅんび', kind: 'monster', target: 'self',
+    name: '大カビ爆弾の準備', kind: 'monster', target: 'self',
     effect: { type: 'c10mBombUp' }, cast: '{a}「ふっふっふ。とっておきを、ごらんにいれよう。」メカが、大きなカビの玉をふくらませている…！', anim: 'c10m_bombup',
-    desc: '次に、大カビばくだんが来る。',
+    desc: '次に、大カビ爆弾が来る。',
   },
   m10m_bomb: {
-    name: '大カビばくだん', kind: 'monster', target: 'enemies',
-    effect: { type: 'c10mBomb' }, cast: '{a}「それっ、大カビばくだん！」', anim: 'c10m_bomb',
+    name: '大カビ爆弾', kind: 'monster', target: 'enemies',
+    effect: { type: 'c10mBomb' }, cast: '{a}「それっ、大カビ爆弾！」', anim: 'c10m_bomb',
     desc: '大きなカビの玉で、敵みんなに大ダメージ。防御で、へらせる。',
   },
 };

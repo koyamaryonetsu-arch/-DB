@@ -208,7 +208,7 @@ const pit = (s, p) => s.r.pits.has(`${p.x},${p.y}`);
 const nearStop = (r, p) => D4.some(([dx, dy]) => r.stops.has(`${p.x + dx},${p.y + dy}`));
 
 // ───────────── すすみぐあい・目標・ヒント・しるし ─────────────
-test('すすみぐあい: c5_gather → c5_croad・c5_cin・c5_seal1〜3（名前の 約束）。目標・仲間会話・地図の しるし・Step 7 の さいごの 文の なおし', () => {
+test('すすみぐあい: c5_gather → c5_croad・c5_cin・c5_seal1〜3（名前の 約束）。目標・仲間会話・地図の しるし・Step 7 の 最後の 文の なおし', () => {
   assert.deepEqual(CASTLE_STEPS, ['c5_croad', 'c5_cin', 'c5_seal1', 'c5_seal2', 'c5_seal3'], '名前の 約束（plan-ch5.md の 17）');
   const gi = CH5_STEPS.indexOf('c5_gather');
   assert.equal(gi, CH5_STEPS.indexOf(EARTH_STEPS[EARTH_STEPS.length - 1]));
@@ -317,7 +317,7 @@ test('クモイ地方: 長ソラネの 話（c5_croad）で、ハネノの島の
 });
 
 // ───────────── 影の城の マップ ─────────────
-test('城の マップ: 12階（1階が 下）。かいだんの つながり・風／炎／水の 階の 曲・色・出現表・4階と 8階の 休み所・宝箱は B8 の ★（各階 1〜2こ）・1つの 階に 1つの 見どころ', () => {
+test('城の マップ: 12階（1階が 下）。階段の つながり・風／炎／水の 階の 曲・色・出現表・4階と 8階の 休み所・宝箱は B8 の ★（各階 1〜2こ）・1つの 階に 1つの 見どころ', () => {
   assert.equal(new Set(CASTLE_SIGHTS.slice(1)).size, CASTLE_FLOORS, '1つの 階に 1つの 見どころ');
   for (let n = 1; n <= CASTLE_FLOORS; n++) {
     const m = MAPS[castleMapId(n)], P = CASTLE_POS[n];
@@ -342,7 +342,7 @@ test('城の マップ: 12階（1階が 下）。かいだんの つながり・
     const list = CASTLE_TREASURE[n] || [];
     assert.ok(list.length >= 1 && list.length <= 2, `${n}階の ★の 宝箱は 1〜2こ`);
     for (const [i, id] of list.entries()) assert.ok(m.chests.some((ch) => ch.id === `c5c_${n}${'ab'[i]}` && ch.item === id) && ITEMS[id], `${n}階の ★の 宝箱 ${id}`);
-    assert.ok(m.triggers.some((t) => t.script === `c5_cf${n}`), '階に 入った ときの ことば');
+    assert.ok(m.triggers.some((t) => t.script === `c5_cf${n}`), '階に 入った ときの 言葉');
     for (const ch of m.chests) assert.ok(!isBlocked(m, ch.x, ch.y, () => false) || ch.x >= 0, `${n}階 宝箱 ${ch.id}`);
   }
   // 休み所（4階・8階）
@@ -377,7 +377,7 @@ test('城の マップ: 12階（1階が 下）。かいだんの つながり・
   }
 });
 
-test('しかけ: どの じょうたいからも とじこめられない（ひとり＋仲間）。上りかいだんと 下りかいだん（1階は 城の 門）・宝箱に 行ける。しかけを とかないと 上へ 行けない', { timeout: 120000 }, () => {
+test('しかけ: どの じょうたいからも とじこめられない（一人＋仲間）。上りかいだんと 下りかいだん（1階は 城の 門）・宝箱に 行ける。しかけを とかないと 上へ 行けない', { timeout: 120000 }, () => {
   for (let n = 1; n <= CASTLE_FLOORS; n++) {
     const m = MAPS[castleMapId(n)], P = CASTLE_POS[n];
     const st = castleStates(n);
@@ -454,7 +454,7 @@ test('炎の 柱（5階・7階）: A と B が 時間で かわるがわる 吹�
 });
 
 // ───────────── しかけを 動かす（だいほん）─────────────
-test('1階: ふういんの とびらは いのりの歌で 開く（歌が ないと 開かない）・光の門は まだ 光っていない', { timeout: 60000 }, async () => {
+test('1階: 封印の とびらは いのりの歌で 開く（歌が ないと 開かない）・光の門は まだ 光っていない', { timeout: 60000 }, async () => {
   const P = CASTLE_POS[1], m = MAPS[castleMapId(1)];
   const S = P.seal[0];
   {
@@ -485,7 +485,7 @@ test('1階: ふういんの とびらは いのりの歌で 開く（歌が な�
   void g12;
 });
 
-test('近道: ふういんを 開けるたびに 1階の 光の門が 光る（5階・9階・12階へ）。むこうの 門から 1階へ もどれる', { timeout: 60000 }, async () => {
+test('近道: 封印を 開けるたびに 1階の 光の門が 光る（5階・9階・12階へ）。むこうの 門から 1階へ もどれる', { timeout: 60000 }, async () => {
   const { world, bot, c } = await setup(9501, 'c5_seal3', [DOOR1_FLAG, ...Array.from({ length: 12 }, (_, i) => CF(i + 1))]);
   bot.choice = 0;
   const m1 = MAPS[castleMapId(1)];
@@ -508,7 +508,7 @@ test('近道: ふういんを 開けるたびに 1階の 光の門が 光る（5
   }
 });
 
-test('風の階: 2階の 風見の石（曲がり角の 風）・3階の 風車（ひとり 仲間なし は だめ・ひとり＋仲間・家族 2人）', { timeout: 120000 }, async () => {
+test('風の階: 2階の 風見の石（曲がり角の 風）・3階の 風車（一人 仲間なし は だめ・一人＋仲間・家族 2人）', { timeout: 120000 }, async () => {
   // 2階
   const P2 = CASTLE_POS[2], m2 = MAPS[castleMapId(2)];
   const { world, bot, c } = await setup(9601, 'c5_cin', [DOOR1_FLAG, CF(2)]);
@@ -636,7 +636,7 @@ test('炎の階・水の階: 6階の 氷の像（しらべる・レバー。南 
   assert.ok(!c.flags[BELT10_FLAG] && effectiveTile(m10, R.x, R.y, has()) === T.FLOW_E, '東へ');
 });
 
-test('まぼろしの 台本: showMon → bgm phantom → battle（phantom_storm・phantom_ignia・phantom_morgana）。負けたら 止まる。勝つと ふういんの とびらが 開く（c5_seal1〜3）・もとの 戦いの ことばを なぞる', { timeout: 120000 }, async () => {
+test('まぼろしの 台本: showMon → bgm phantom → battle（phantom_storm・phantom_ignia・phantom_morgana）。負けたら 止まる。勝つと 封印の とびらが 開く（c5_seal1〜3）・もとの 戦いの 言葉を なぞる', { timeout: 120000 }, async () => {
   const echo = { 4: ['嵐の将軍', '海のもくず'], 8: ['炎の魔女イグニア', '炎につつまれなさい'], 12: ['水鏡の魔人モルガナ', '紋章を'] };
   const before = { 4: 'c5_cin', 8: 'c5_seal1', 12: 'c5_seal2' };
   for (const [k, Ph] of Object.entries(PHANTOMS)) {
@@ -658,7 +658,7 @@ test('まぼろしの 台本: showMon → bgm phantom → battle（phantom_storm
     await place(bot, m.id, co(12, 0).x, Tr.y + 1);
     const from = bot.msgs.length;
     await stepOn(bot, co(12, 0).x, Tr.y, { fought });
-    assert.ok(c.flags[Ph.flag] && said(bot, 'ふういんのとびら', from), `${n}階: 勝った → とびら`);
+    assert.ok(c.flags[Ph.flag] && said(bot, '封印のとびら', from), `${n}階: 勝った → とびら`);
     for (const p of CASTLE_POS[n].seal) assert.ok(!isBlocked(m, p.x, p.y, world.hasFlagFn(bot.s)));
     assert.equal(c.objective, CASTLE_OBJ[`seal${{ 4: 1, 8: 2, 12: 3 }[n]}`]);
   }

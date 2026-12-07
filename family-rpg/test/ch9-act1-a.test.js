@@ -46,7 +46,7 @@ import {
 const ctx = (flags, extra = {}) => ({ c: { name: 'ソラ' }, name: 'ソラ', night: false, flag: (f) => !!flags[f], has: () => false, count: () => 0, ...extra });
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束: マップ 6まい・タイル 407〜・宝箱の id・決まった 戦い・台本・やり直しの 行き先・だいじな 物', () => {
+test('名前の 約束: マップ 6まい・タイル 407〜・宝箱の id・決まった 戦い・台本・やり直しの 行き先・大事な 物', () => {
   assert.deepEqual(CH9A_MAPS, ['c9a_forest', 'c9a_crater', 'c9a_b1', 'c9a_b2', 'c9a_b3', 'c9a_b4']);
   for (const id of C9A_MAP_IDS) {
     const m = MAPS[id];
@@ -151,7 +151,7 @@ test('第1章を 遊んで いる 人の 世界地図は かわらない（道�
   for (const id of Object.keys(C9A_TOWN_LINES)) {
     if (!SCRIPTS[id]) continue;
     const base = JSON.stringify(SCRIPTS[id](ctx(flagsOf('p_opening', 'p_start'))));
-    assert.ok(!/1年/.test(base), `${id} の 第1章の ことば`);
+    assert.ok(!/1年/.test(base), `${id} の 第1章の 言葉`);
   }
 });
 
@@ -204,7 +204,7 @@ test('光の輪: こけを ふむと 光る・みなもとに つながると �
 });
 
 // ───────────── 各階が ひとりで とける ─────────────
-test('星の石の地下道: どの 階も ひとりで 入口から 出口へ（光を つながないと 行けない）・地下2階は 24歩の うちに つなげる', { timeout: 120000 }, () => {
+test('星の石の地下道: どの 階も 一人で 入口から 出口へ（光を つながないと 行けない）・地下2階は 24歩の うちに つなげる', { timeout: 120000 }, () => {
   for (let n = 1; n <= 4; n++) {
     const P = cavePos(n);
     const e = caveEntry(n);
@@ -212,7 +212,7 @@ test('星の石の地下道: どの 階も ひとりで 入口から 出口へ�
     const goal = n === 4 ? rectGoal(B4_TRIAL) : downGoal(P);
     const r = solveCave({ mapId: `c9a_b${n}`, start, goal, strict: true });
     assert.ok(!r.truncated, `地下${n}階 さがしきれた`);
-    assert.ok(r.goal, `地下${n}階: ひとりで とける（つながらない こけが すぐ 消えても）`);
+    assert.ok(r.goal, `地下${n}階: 一人で とける（つながらない こけが すぐ 消えても）`);
     if (n < 4) {
       assert.ok(r.opened, `地下${n}階: とびらを 開けて 通る`);
       const r0 = solveCave({ mapId: `c9a_b${n}`, start, goal, noLight: true });
@@ -291,7 +291,7 @@ test('階段: 守り星の石の 南の 階段 ⇄ 地下1階・地下の 階段
 });
 
 // ───────────── 目標・しおり ─────────────
-test('目標・行き先・仲間の ひとこと・しおり（第3部 第1章 第1幕）', () => {
+test('目標・行き先・仲間の 一言・しおり（第3部 第1章 第1幕）', () => {
   assert.ok(CH9_PROGRESS.length >= CH9A_PROGRESS.length);
   for (const [, t] of CH9_PROGRESS.slice(0, CH9A_PROGRESS.length)) { // 第91回: 第1幕 クリアの 文は 第2幕の はじまりに（story-c9.js が 入れかえた 表）
     assert.ok(KNOWN_OBJECTIVES.has(t), t);
@@ -541,7 +541,7 @@ test('光の輪（サーバー）: 家族で 同じ 明かり・こけが 消え
   assert.equal(st1.lit.size, 0, '24歩で 消える');
 });
 
-test('くらやみ虫（darkOnly）: 光って いる マスには 入らない・出ない・光ると 消える', async () => {
+test('暗闇虫（darkOnly）: 光って いる マスには 入らない・出ない・光ると 消える', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9303), rateLimit: false });
   const { bot } = await addPlayer(world, 'ソラ', 'c9_b2');
   const sp = 'c9a_yamimushi'; // B班の くらやみ虫
@@ -572,7 +572,7 @@ test('くらやみ虫（darkOnly）: 光って いる マスには 入らない�
 });
 
 // ───────────── ひみつの 部屋 ─────────────
-test('ひみつの 部屋: 先生の 流れ（地下2階の 黒板の とびら）・炎術士の 流れ（地下3階の こおった とびら）が いる 時だけ 開く', () => {
+test('秘密の 部屋: 先生の 流れ（地下2階の 黒板の とびら）・炎術士の 流れ（地下3階の こおった とびら）が いる 時だけ 開く', () => {
   const fl = flagsOf(...UPTO('c9_b2'));
   const pc = (job) => ({ partyChars: () => [{ name: 'ソラ', job }] });
   // 黒板: 答えは わかるが、先生が いないと 開かない
@@ -625,7 +625,7 @@ test('負けた 時: 3人組は 窪地の 手前から・ためしは とびら�
   void world;
 });
 
-test('回線が 切れた 時の つづき: 夜の とちゅう・星の音さを 取った あと・3人組の あと（フラグから 続きが 見られる）', () => {
+test('回線が 切れた 時の つづき: 夜の 途中・星の音さを 取った あと・3人組の あと（フラグから 続きが 見られる）', () => {
   // 夜の とちゅうで 切れた（c9_night だけ）: ばあちゃんで 夜を もう一度
   const n1 = JSON.stringify(SCRIPTS.elder(ctx(flagsOf(...UPTO('c9_night'), C9A_PREP_ASK, ...Object.values(C9A_PREP)))));
   assert.ok(n1.includes('"flag","c9_starfall"'));
@@ -657,7 +657,7 @@ test('回線が 切れた 時: 光の 明かりは のこる（パーティー�
 });
 
 // ───────────── 台本の きまり・絵 ─────────────
-test('台本の きまり: 字の ルール・こわい 言い方なし・第1部 第2部の ひみつに ふれない・3人組は もとの 作品の 名前を 使わない', () => {
+test('台本の きまり: 字の ルール・こわい 言い方なし・第1部 第2部の 秘密に ふれない・3人組は もとの 作品の 名前を 使わない', () => {
   const files = ['public/js/shared/data/story-c9a.js', 'public/js/shared/maps/c9a.js', 'public/js/shared/maps/c9a-rows.js', 'public/js/shared/maps/c9a-cave.js',
     'public/js/shared/maps/c9a-forest.js', 'public/js/shared/maps/c9a-field.js', 'public/js/shared/maps/c9a-light.js', 'public/js/shared/world/c9a-steps.js',
     'public/js/client/c9a-light.js', 'public/js/client/render/tiles-c9a.js', 'public/js/client/render/c9a-npc-art.js'];
@@ -673,12 +673,12 @@ test('台本の きまり: 字の ルール・こわい 言い方なし・第1�
     + JSON.stringify(SCRIPTS.elder(ctx(flagsOf(...UPTO('c9_festival'), C9A_PREP_ASK, ...Object.values(C9A_PREP)))));
   assert.ok(!/殺|ころす|死ね|しね/.test(all));
   assert.ok(!/ドロンボー|ドロンジョ|ボヤッキー|トンズラー|ヤッターマン|ポチッとな/.test(all), 'もとの 作品の 名前・せりふは 使わない');
-  assert.ok(!/"カイ"|ソリトゥス|トキネ|フリーゾン|ザルバ/.test(all), '第1部・第2部の ひみつに ふれない');
+  assert.ok(!/"カイ"|ソリトゥス|トキネ|フリーゾン|ザルバ/.test(all), '第1部・第2部の 秘密に ふれない');
   assert.ok(all.includes('ポチッとね') && all.includes('ホシドロ一味'));
   assert.ok(!/なかま/.test(all), 'なかま → 仲間');
 });
 
-test('絵: 新しい タイル（2D 16×16・動く・2.5D）・テーマ・星の子と 3人組と ふくろうの え・フィールドの 連れ', async () => {
+test('絵: 新しい タイル（2D 16×16・動く・2.5D）・テーマ・星の子と 3人組と 袋うの え・フィールドの 連れ', async () => {
   const { C8A_PAINTERS, C8A_FRAMES, C8A_PROPS, C8A_THEMES, C8A_FLOOR_H } = await import('../public/js/client/render/tiles-c8a.js');
   const { Painter } = await import('../public/js/client/render/pixel.js');
   const ids = Object.entries(T).filter(([k]) => k.startsWith('C9A_')).map(([, v]) => v);

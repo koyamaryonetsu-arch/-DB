@@ -49,7 +49,7 @@ export async function doorTalk(run, work) {
   if (left > 0) {
     steps.push(
       note(`${name}のとびらだ。\nとびらは、光っていない…`),
-      note(`${goods}の品を、あと${left}つ集めると開く。\n（今は${workOwned(c, work)}つ。ふくろ・預かり所・装備している品を数える）`),
+      note(`${goods}の品を、あと${left}つ集めると開く。\n（今は${workOwned(c, work)}つ。袋・預かり所・装備している品を数える）`),
     );
     if (changed) steps.push(['sync']);
     return run.runSteps(steps);
@@ -111,15 +111,15 @@ export async function rivalBattle(run, id) {
   const w = run.world;
   const c = run.init.char;
   const rv = RIVAL_BY_ID[id];
-  if (!rv || !rivalOpen(c, id)) return run.runSteps([note('…今は、ちょうせんできないようだ。')]);
-  if (rivalNeedLack(c, rv)) return run.runSteps([note(`…今は、ちょうせんできないようだ。\n（${rivalNeedText(c, rv)}）`)]); // G15班: 竜王のひ孫
+  if (!rv || !rivalOpen(c, id)) return run.runSteps([note('…今は、挑戦できないようだ。')]);
+  if (rivalNeedLack(c, rv)) return run.runSteps([note(`…今は、挑戦できないようだ。\n（${rivalNeedText(c, rv)}）`)]); // G15班: 竜王のひ孫
   if (!rivalToday(rv, w.now())) return run.runSteps([note(`今日は、${rv.name}はいないようだ。\n（${WEEKDAY_NAMES[rv.day]}曜日に来よう）`)]); // G16班: 曜日の ジムリーダー
   gatherFamily(run);
   const others = run.everyone.filter((m) => m !== run.init).map((m) => m.char.name);
   const front = doorFront(rv.work) || { x: 7.5, y: 3.6 };
   await run.runSteps([
     ['sfx', 'door'], ['fade', 'out'], ['teleport', roomId(rv.work), ROOM_START.x, ROOM_START.y, 'up'], ['fade', 'in'],
-    note(`とびらの中は、ふしぎな光につつまれた部屋だった。${others.length ? `\n${others.join('と')}も、いっしょに来てくれた！` : ''}`),
+    note(`とびらの中は、不思議な光につつまれた部屋だった。${others.length ? `\n${others.join('と')}も、いっしょに来てくれた！` : ''}`),
     ['sfx', 'encounter'],
   ]);
   if (run.aborted || !(await flushOk(run))) return;
@@ -148,7 +148,7 @@ export async function rivalBattle(run, id) {
       note('まぼろしの大技は、前触れのあとに来る。\n身を守ると、たえられるかもしれない。'),
     ]);
   }
-  return run.runSteps([...back, note('戦いが止まったようだ。\nまた、ちょうせんしよう。')]);
+  return run.runSteps([...back, note('戦いが止まったようだ。\nまた、挑戦しよう。')]);
 }
 
 // ───────────── 試練の番人の 案内（はじめての 1回）─────────────

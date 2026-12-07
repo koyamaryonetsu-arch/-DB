@@ -13,7 +13,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative } from 'node:path';
 import { KANJI_BY_GRADE } from './kanji-grades.mjs';
-import { MIX_WORDS, KANA_WORDS, PENDING_TEXTS } from './kanji-mix.mjs';
+import { MIX_WORDS, KANA_FIX, PENDING_TEXTS } from './kanji-mix.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -59,7 +59,18 @@ export function fixMix(s) {
   for (const r of MIX_RULES) out = out.replace(r.re, r.fix);
   return out;
 }
-const MORE_WORDS = KANA_WORDS.map(([w, k]) => [new RegExp(w), w, k]);
+// ひらがなの ことばの 表を 正規表現に（前が ひらがなの 時は 助詞の 時だけ）
+const KANA_B = '(?<!(?![のをがにはともへやでか「『（・、。！？…])[ぁ-ゖー])';
+export const KANA_RULES = KANA_FIX
+  .map(([w, k, o = {}]) => ({ w, k, re: new RegExp(`${KANA_B}${o.nb ? `(?<!${o.nb})` : ''}${w}${o.a ? `(?=${o.a})` : ''}${o.na ? `(?!${o.na})` : ''}`, 'g') }))
+  .sort((a, b) => b.w.length - a.w.length);
+// ひらがなの ことばを 漢字に する（漢字を ふくむ 文字列だけ）
+export function fixKana(s, hasKanji = false) {
+  if (!hasKanji && !/[一-鿿]/.test(s)) return s;
+  let out = s;
+  for (const r of KANA_RULES) out = out.replace(r.re, r.k);
+  return out;
+}
 
 // 4年生までの漢字で書けるのに、ひらがなのまま残りやすいことば（目安）
 export const MUST_WORDS = [
@@ -184,7 +195,10 @@ export function checkText(s, opts = {}) {
   }
   if (/[぀-ヿ一-鿿！？…、。」』）] +[぀-ヿ一-鿿「『（]/.test(s)) problems.push({ kind: 'space', detail: '' });
   for (const [re, w, k] of MUST_WORDS) if (re.test(s)) problems.push({ kind: 'kana', detail: `${w}→${k}` });
-  if (opts.more) for (const [re, w, k] of MORE_WORDS) if (re.test(s)) problems.push({ kind: 'kana', detail: `${w}→${k}` });
+  if (opts.more && /[一-鿿]/.test(s)) for (const r of KANA_RULES) {
+    r.re.lastIndex = 0;
+    if (r.re.test(s)) problems.push({ kind: 'kana', detail: `${r.w}→${r.k}` });
+  }
   return problems;
 }
 

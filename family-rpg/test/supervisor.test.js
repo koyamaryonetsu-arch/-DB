@@ -102,7 +102,7 @@ test('見張り役: ふつうに 終わった（0）・ポートの 取りあい
   assert.equal(b.count(), 1);
 });
 
-test('見張り役: 起動の とちゅうで 3回 続けて 止まったら あきらめて 理由を 出す', { timeout: 30000 }, async () => {
+test('見張り役: 起動の 途中で 3回 続けて 止まったら あきらめて 理由を 出す', { timeout: 30000 }, async () => {
   const r = setup('broken');
   assert.equal(await r.exited, 1);
   assert.equal(r.count(), 3);

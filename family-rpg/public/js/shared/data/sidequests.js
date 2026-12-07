@@ -57,7 +57,7 @@ export function labSubQuests(c, f, has) {
   if (f('q_ruin_start') && !f('q_ruin_done')) {
     q(has('tablet_copy')
       ? { name: '古代都市のなぞ', who: 'hassan', ready: true, text: '王都の学者ハサンに石板の写しを見せよう', hint: '石板の写しを、王都サファラの学者ハサンにとどけよう。' }
-      : { name: '古代都市のなぞ', who: 'hassan', find: 'lab_dragon', ready: false, text: '大迷宮のいちばん下の石板を写そう', hint: '砂の古代都市は、砂の海の東のはし。大迷宮のいちばん下、地下10階に石板があるらしい。' });
+      : { name: '古代都市のなぞ', who: 'hassan', find: 'lab_dragon', ready: false, text: '大迷宮の一番下の石板を写そう', hint: '砂の古代都市は、砂の海の東のはし。大迷宮の一番下、地下10階に石板があるらしい。' });
   }
   if (f('q_wood_start') && !f('q_wood_done')) {
     q(has('ancient_ironwood')
@@ -76,7 +76,7 @@ export function labSubQuests(c, f, has) {
   if (f('q_scale_start') && !f('q_scale_done')) {
     q(has('old_dragon_scale')
       ? { name: '古竜のうろこ', who: 'tetsujii', ready: true, text: 'カナトコのテツジイに古竜のうろこを見せよう', hint: '古竜のうろこを、鉱山の町カナトコのテツジイに見せよう。' }
-      : { name: '古竜のうろこ', who: 'tetsujii', find: 'lab_dragon', ready: false, text: '大迷宮のいちばん下の古竜に会おう', hint: '古竜のうろこは、大迷宮のいちばん下でねむる竜のものらしい。' });
+      : { name: '古竜のうろこ', who: 'tetsujii', find: 'lab_dragon', ready: false, text: '大迷宮の一番下の古竜に会おう', hint: '古竜のうろこは、大迷宮の一番下でねむる竜のものらしい。' });
   }
   if (f('q_riddle_start') && !f('q_riddle_done')) {
     q({ name: '湯煙のなぞなぞ', who: 'q_riddle', ready: true, text: 'なぞなぞじいさんに3つ答えよう', hint: 'なぞなぞじいさんの3つのなぞなぞ。まちがえても、何度でもやり直せる。' });
@@ -89,7 +89,7 @@ export function labSubQuests(c, f, has) {
   if (f('q_daigo_start') && !f('q_daigo_done')) {
     q(has('daigo_compass')
       ? { name: '迷宮の探検家', who: 'q_daigo', ready: true, text: '地下6階のダイゴにとどけよう', hint: 'ダイゴのコンパスを、大迷宮の地下6階のダイゴにとどけよう。' }
-      : { name: '迷宮の探検家', who: 'q_daigo', find: 'q_compass', ready: false, text: '大迷宮の地下7階で探そう', hint: 'ダイゴのコンパスは、まっくらな地下7階の、南のほうに落ちているらしい。' });
+      : { name: '迷宮の探検家', who: 'q_daigo', find: 'q_compass', ready: false, text: '大迷宮の地下7階で探そう', hint: 'ダイゴのコンパスは、真っ暗な地下7階の、南のほうに落ちているらしい。' });
   }
   // 第39回 C・第41回: お仕事いらい板の たのまれごと（sidequests-family.js・sidequests-work.js）
   out.push(...familySubQuests(c, f, has));
@@ -120,7 +120,7 @@ const camelOwner = (x) => {
     return [
       ...N('ラクダのコブタが、ハリドのところへかけていった！'),
       ...S(HARID, 'コブタ！！\nよかった…本当によかった…！'),
-      ...S(HARID, 'ありがとう、旅の人。\nこれは、旅のとちゅうで見つけた、ちょっとめずらしい物だ。'),
+      ...S(HARID, 'ありがとう、旅の人。\nこれは、旅の途中で見つけた、ちょっとめずらしい物だ。'),
       ...medalSteps('q_camel', 2), ['item', 'seed_agi', 1],
       ['flag', 'q_camel_done'],
     ];
@@ -194,17 +194,17 @@ const hassanQuest = (x, base) => {
       ['takeItem', 'tablet_copy', 1],
       ...S(HASSAN, '「竜と王は、星をあおぎ、大地をまもった。\n空の島は、大地の星によって、空にうかぶ」…。'),
       ...S(HASSAN, '大地の星…空の島…。\nふむ、女王様のおっしゃっていた「空にうかぶ島」と、関係がありそうじゃな。'),
-      ...S(HASSAN, 'よくぞ、古竜のねどこまで行ってきてくれた。\nこれは、古代都市の王のうでわじゃ。わしより、おぬしたちが持っておるべきじゃろう。'),
+      ...S(HASSAN, 'よくぞ、古竜のねどこまで行ってきてくれた。\nこれは、古代都市の王の腕輪じゃ。わしより、おぬしたちが持っておるべきじゃろう。'),
       ['item', 'ancient_bangle', 1], ...medalSteps('q_ruin', 2),
       ['flag', 'q_ruin_done'],
     ];
   }
-  if (x.flag('q_ruin_start')) return S(HASSAN, '砂の古代都市は、砂の海の東のはしじゃ。', '大迷宮のいちばん下に、石板があるはず。\n写してきてくれたら、わしが読んでみせよう。');
+  if (x.flag('q_ruin_start')) return S(HASSAN, '砂の古代都市は、砂の海の東のはしじゃ。', '大迷宮の一番下に、石板があるはず。\n写してきてくれたら、わしが読んでみせよう。');
   return [
     ...(base ? base(x) : S(HASSAN, 'おお、おぬしたちか。水がもどって、町も元気になったのう。')),
     ...S(HASSAN, '…ところで、砂の海の東のはしの砂嵐が晴れて、\n大きな石の門が、砂の中からあらわれたそうじゃ。'),
     ...S(HASSAN, 'それは、砂の国ができるより、ずっと前の都市「古代都市カルナ」の門にちがいない！',
-      '言い伝えでは、都市の下に大きな迷宮があり、\nそのいちばん下に、古き竜と、古い石板がねむっておるという。'),
+      '言い伝えでは、都市の下に大きな迷宮があり、\nその一番下に、古き竜と、古い石板がねむっておるという。'),
     ['choice', '石板を写してくる？', ['行ってくる', 'またこんど'], [
       [...S(HASSAN, 'たのもしいのう！\n弟子のユスフも、もう古代都市へ行っておる。くわしいことは、ユスフに聞くとよい。',
         '砂の古代都市へは、ドゥナからすなかぜ号で、砂の海の東のはしへ。'), ['flag', 'q_ruin_start']],
@@ -277,7 +277,7 @@ const obabaSeeds = (x) => {
     ...S('湯守りのおばば', 'おや？それは…ルミナの花の種じゃないか！\nポーラちゃんが、とどけてくれたのかい。'),
     ['takeItem', 'lumina_seeds', 1],
     ...S('湯守りのおばば', 'ありがたいねえ。さっそく、温泉のまわりに植えるとしよう。'),
-    ...S('湯守りのおばば', 'そうじゃ、これをポーラちゃんにとどけておくれ。\nユノハ名物の、温泉まんじゅうじゃよ。'),
+    ...S('湯守りのおばば', '掃除ゃ、これをポーラちゃんにとどけておくれ。\nユノハ名物の、温泉まんじゅうじゃよ。'),
     ['item', 'onsen_manju', 1],
     ['flag', 'q_seed_given'],
   ];
@@ -290,7 +290,7 @@ const fisher = (x) => {
   if (x.flag('q_kraken_win')) {
     return [
       ...S(KAI, 'なんだって！？\nあの大王イカを、しずめてくれたのか！'),
-      ...S(KAI, 'ありがとう…！これで、また海に出られる！', 'これは、うちのばあちゃんがあんだ服だ。\nうずしおにも負けない、じょうぶな服だよ。'),
+      ...S(KAI, 'ありがとう…！これで、また海に出られる！', 'これは、うちのばあちゃんがあんだ服だ。\n渦潮にも負けない、じょうぶな服だよ。'),
       ['item', 'whirl_clothes', 1], ...medalSteps('q_kraken', 1),
       ['flag', 'q_kraken_done'],
     ];
@@ -323,7 +323,7 @@ const tetsuQuest = (x) => {
     const make = (id, name) => [
       ['takeItem', 'old_dragon_scale', 1],
       ['fade', 'out'], ['sfx', 'hammer'], ['wait', 900], ['sfx', 'hammer'], ['wait', 900], ['fade', 'in'],
-      ...S(TETSU, `できたぞい！\nわしの一生で、いちばんの${name}じゃ！`),
+      ...S(TETSU, `できたぞい！\nわしの一生で、一番の${name}じゃ！`),
       ['item', id, 1],
       ['flag', 'q_scale_done'],
     ];
@@ -335,7 +335,7 @@ const tetsuQuest = (x) => {
       ]],
     ];
   }
-  if (x.flag('q_scale_start')) return S(TETSU, '竜のうろこは、鉄よりかたく、羽よりかるい…。', '砂の国の大迷宮のいちばん下に、古い竜がねむっておると聞く。\nうろこが手に入ったら、持ってきておくれ。');
+  if (x.flag('q_scale_start')) return S(TETSU, '竜のうろこは、鉄よりかたく、羽よりかるい…。', '砂の国の大迷宮の一番下に、古い竜がねむっておると聞く。\nうろこが手に入ったら、持ってきておくれ。');
   return [
     ...S(TETSU, 'ふぉっふぉっ、よう来たのう。', 'のう、知っとるか？\n大昔の竜のうろこは、鉄よりかたく、羽よりかるいそうじゃ。'),
     ...S(TETSU, '南の砂の国の大迷宮に、古い竜がねむっておるといううわさじゃ。\nもし、そのうろこが手に入ったら、わしに見せておくれ。'),
@@ -419,17 +419,17 @@ const daigo = (x) => {
   if (x.flag('q_daigo_done')) return S(DAIGO, 'コンパスがあれば、もうまよわねえ！', 'おれは、もう少しこの書庫を調べてから帰るぜ。\nあんたたちも、気を付けてな！');
   if (x.has('daigo_compass')) {
     return [
-      ...S(DAIGO, 'おおっ！そいつは、おれのコンパス！\nまっくらな中で、よく見つけてくれたな！'),
+      ...S(DAIGO, 'おおっ！そいつは、おれのコンパス！\n真っ暗な中で、よく見つけてくれたな！'),
       ['takeItem', 'daigo_compass', 1],
       ...S(DAIGO, 'これで地上に帰れるぜ…！\n礼に、この迷宮で見つけたメダルをやるよ。'),
       ...medalSteps('q_daigo', 3), ['item', 'seed_hp', 1],
       ['flag', 'q_daigo_done'],
     ];
   }
-  if (x.flag('q_daigo_start')) return S(DAIGO, 'コンパスは、たぶん下の階…まっくらな地下7階の、南のほうで落としたんだ。', 'くらやみの中で、何かがきらっと光ってたら、それだ！');
+  if (x.flag('q_daigo_start')) return S(DAIGO, 'コンパスは、たぶん下の階…真っ暗な地下7階の、南のほうで落としたんだ。', '暗闇の中で、何かがきらっと光ってたら、それだ！');
   return [
     ...S(DAIGO, 'おっ、人だ！助かった…！\nおれは宝探しのダイゴ。ルミナの町で、宝の地図を売ってるだろ？'),
-    ...S(DAIGO, '古代の大迷宮の宝を探しに来たんだが…\n下の階のくらやみで、大事なコンパスを落としちまって。', 'それから、ずっとここで休んでるってわけさ。'),
+    ...S(DAIGO, '古代の大迷宮の宝を探しに来たんだが…\n下の階の暗闇で、大事なコンパスを落としちまって。', 'それから、ずっとここで休んでるってわけさ。'),
     ['choice', 'コンパスを探してあげる？', ['さがす', 'ごめんね'], [
       [...S(DAIGO, 'ありがてえ！\n下の地下7階の、南のほうだと思う。たのんだぜ！'), ['flag', 'q_daigo_start']],
       [...S(DAIGO, 'そうか…。ま、もう少し休んでいくか…。')],
@@ -437,7 +437,7 @@ const daigo = (x) => {
   ];
 };
 const compass = () => [
-  ...N('くらやみの中で、何かが、きらっと光った…。', '古い真ちゅうのコンパスだ！\n（ダイゴのコンパスにちがいない）'),
+  ...N('暗闇の中で、何かが、きらっと光った…。', '古い真ちゅうのコンパスだ！\n（ダイゴのコンパスにちがいない）'),
   ['item', 'daigo_compass', 1],
   ['hideNpc', 'q_compass'],
   ['flag', 'q_daigo_found'],

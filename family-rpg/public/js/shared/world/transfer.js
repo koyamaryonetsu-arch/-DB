@@ -423,7 +423,7 @@ export function joinParts(text) {
     const chunk = text.slice(mk.index + mk[0].length, end).match(/^[A-Za-z0-9_-]*/)[0];
     const i = Number(mk[1]), n = Number(mk[2]);
     if (!(n >= 1 && i >= 1 && i <= n)) return { bad: 'コードがこわれているみたい' };
-    if (chunk.length < len) return { bad: `${i}つめのコードが、とちゅうで切れています。最後まで全部コピーしてね` };
+    if (chunk.length < len) return { bad: `${i}つめのコードが、途中で切れています。最後まで全部コピーしてね` };
     if ((total && n !== total) || (gid && mk[3] !== gid)) return { bad: 'ちがう引っ越しコードがまざっています。同じキャラのコードだけをはりつけてね' };
     total = n;
     gid = mk[3];
@@ -435,7 +435,7 @@ export function joinParts(text) {
     return { have, total, reason: `${total}つに分かれたコードの、${have.join('・')}つめを読みました。あと${left}つです` };
   }
   const code = Array.from({ length: total }, (_, i) => parts.get(i + 1)).join('');
-  if (crc32(utf8(code)) !== gid) return { bad: 'コードがとちゅうで切れているみたい。それぞれのコードを、最後まで全部コピーしてね' };
+  if (crc32(utf8(code)) !== gid) return { bad: 'コードが途中で切れているみたい。それぞれのコードを、最後まで全部コピーしてね' };
   return { code };
 }
 
@@ -444,7 +444,7 @@ function parseV5(code) {
   if (!m) return { bad: 'コードがこわれているみたい' };
   const n = parseInt(m[2], 36);
   const data = code.slice(m[0].length).match(/^[A-Za-z0-9_-]*/)[0];
-  if (data.length < n) return { bad: 'コードがとちゅうで切れています。最後まで全部コピーしてね' };
+  if (data.length < n) return { bad: 'コードが途中で切れています。最後まで全部コピーしてね' };
   let bytes;
   try {
     bytes = cmUnpack(fromB64u(data.slice(0, n)), 4000000, prime());
@@ -489,9 +489,9 @@ export function parseCode(text) {
   try {
     json = v1 ? fromBase64(rest.slice(dash + 1)) : unpack(rest.slice(dash + 1));
   } catch {
-    return { ok: false, reason: 'コードがとちゅうで切れているみたい。全部コピーしてね' };
+    return { ok: false, reason: 'コードが途中で切れているみたい。全部コピーしてね' };
   }
-  if (hash(json) !== rest.slice(0, 8)) return { ok: false, reason: 'コードがとちゅうで切れているみたい。全部コピーしてね' };
+  if (hash(json) !== rest.slice(0, 8)) return { ok: false, reason: 'コードが途中で切れているみたい。全部コピーしてね' };
   return finishParse(json, v3 ? unslimChar : v4 ? unslimChar4 : null);
 }
 

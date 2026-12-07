@@ -12,7 +12,7 @@ const STATUS_ALL = ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'
 export const KIZUNA_TOUKA = {
   job: {
     id: 'touka_madoushi', name: '等価交換の大魔道士', kana: 'とうかこうかんのだいまどうし', short: '等価', tier: 4, req: ['doramata', 'truth_gate'], family: 'magic', color: '#c8302a',
-    desc: '「何かを得るには、同じだけのものをはらう」。HPをはらって、いちばん強い呪文を一瞬でとなえる大魔道士。へったHPは、大ぐいの定食でとりもどす。ドラまたと真理のとびらをひらく者をきわめ、攻撃の呪文と補助の技をたくさん使った者だけがなれる。',
+    desc: '「何かを得るには、同じだけのものをはらう」。HPをはらって、一番強い呪文を一瞬でとなえる大魔道士。へったHPは、大ぐいの定食でとりもどす。ドラまたと真理のとびらをひらく者をきわめ、攻撃の呪文と補助の技をたくさん使った者だけがなれる。',
     mods: { hp: 1.7, mp: 1.85, str: 1.2, def: 1.5, agi: 1.45, mag: 1.85, heal: 1.45 },
     weapons: ['staff', 'dagger', 'claw', 'none'], shield: false, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { mag: 1.5, mp: 1, hp: 1 },
@@ -53,7 +53,7 @@ export const KIZUNA_TOUKA = {
     tk_touka: {
       name: 'とうか交換', kana: 'とうかこうかん', kind: 'skill', spellLike: true, job: 'touka_madoushi', mp: 4, target: 'self', role: 'sup',
       effect: { type: 'multi', parts: [{ type: 'r85aChant' }, { type: 'overtime', hpCost: 0.15, msg: '{a}は、HPとひきかえに、あっというまにとなえ終わった！' }] },
-      desc: '手を合わせて、自分のHPを少しはらう。そのかわりに、一瞬で呪文をとなえて、すぐにもう一度動ける。となえていると、真理のやいばなどの、いちばん強い呪文がうてる。ふつうの呪文なら強くなる。', cast: '{a}は、両手をパン！と合わせた…「とうか交換！」', anim: 'r85a_chant',
+      desc: '手を合わせて、自分のHPを少しはらう。そのかわりに、一瞬で呪文をとなえて、すぐにもう一度動ける。となえていると、真理のやいばなどの、一番強い呪文がうてる。ふつうの呪文なら強くなる。', cast: '{a}は、両手をパン！と合わせた…「とうか交換！」', anim: 'r85a_chant',
     },
     tk_toride: {
       name: '光のとりでの錬成', kana: 'ひかりのとりでのれんせい', kind: 'skill', job: 'touka_madoushi', mp: 20, target: 'allies', role: 'sup',
@@ -74,7 +74,7 @@ export const KIZUNA_TOUKA = {
     touka_madoushi_sig: {
       name: '真理のとびら・大呪文', kana: 'しんりのとびらだいじゅもん', kind: 'spell', job: 'touka_madoushi', mp: 40, target: 'enemies', role: 'dmg',
       effect: { type: 'magic', element: 'blast', base: [330, 370], thr: 95, r85aBig: true },
-      desc: '先に「とうか交換」でとなえると使える、最後の大呪文。大きなとびらがひらき、赤い大ばくはつが、敵全体に特大のダメージ。うつと、となえた力は消える。', cast: '{a}「とびらの向こうの力…全部、持っていけ！」', anim: 'touka_madoushi_sig',
+      desc: '先に「とうか交換」でとなえると使える、最後の大呪文。大きなとびらがひらき、赤い大爆発が、敵全体に特大のダメージ。うつと、となえた力は消える。', cast: '{a}「とびらの向こうの力…全部、持っていけ！」', anim: 'touka_madoushi_sig',
     },
   },
   hira: {
@@ -82,7 +82,7 @@ export const KIZUNA_TOUKA = {
       hi_rensei_flare: {
         name: '錬成フレア', kana: 'れんせいふれあ', kind: 'spell', job: 'touka_madoushi', hirameki: true, mp: 24, target: 'enemies',
         effect: { type: 'magic', element: 'fire', base: [130, 150], thr: 85 },
-        desc: '地面に大きな錬成じんをかいて、炎の柱をつぎつぎに立てる。敵全体に炎のダメージ。', cast: '{a}「錬成…フレア！」', anim: 'kizuna_rensei',
+        desc: '地面に大きな錬成じんをかいて、炎の柱を次々に立てる。敵全体に炎のダメージ。', cast: '{a}「錬成…フレア！」', anim: 'kizuna_rensei',
       },
     },
     conds: { hi_rensei_flare: { from: { tk_flare: 10, tk_yari: 6 } } },

@@ -60,7 +60,7 @@ function powerDown(c) {
 function enterYoukai(c, ev) {
   c.youkai = true;
   powerUp(c, youkaiRate(c) || 1.3);
-  ev.lines.push(`${c.name}の目が赤く光った！ようかいの血があばれだした！`);
+  ev.lines.push(`${c.name}の目が赤く光った！妖怪の血があばれだした！`);
   ev.lines.push(`（${c.name}は、妖怪化して命令が聞こえない！）`);
   ev.youkaiOn = c.id;
   ev.upd.push(c);
@@ -99,7 +99,7 @@ export function r82aTurnStart(b, c, ev) {
   if (!c.alive) return;
   // HP が 半分より 上に もどった（刀に もちかえる ことは 戦いの 中では ないが、念の ため）
   if (c.youkai && (c.hp > c.maxHp * YOUKAI_OFF || !clawHand(c))) {
-    exitYoukai(c, ev, `${c.name}のようかいの血が、しずまった。もとのすがたにもどった。`);
+    exitYoukai(c, ev, `${c.name}の妖怪の血が、しずまった。もとのすがたにもどった。`);
     c.youkaiCalm = Math.max(c.youkaiCalm || 0, 1);
   }
   if (youkaiReady(c)) enterYoukai(c, ev);
@@ -121,7 +121,7 @@ export function youkaiCmd(b, c, cmd, ev) {
   const foes = b.aliveEnemies().filter((f) => !f.burrow);
   if (!foes.length) return { type: 'defend' };
   const t = b.rng.pick(foes);
-  ev.lines.push(`${c.name}は、ようかいの血のままにあばれている！`);
+  ev.lines.push(`${c.name}は、妖怪の血のままにあばれている！`);
   ev.youkaiAct = c.id;
   // つめの 技（MP が たりる 物）を ときどき。いちばん 強い 物
   const claws = (c.abilities || []).filter((id) => {

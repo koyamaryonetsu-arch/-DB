@@ -132,7 +132,7 @@ test('第21回の 職業: 技の 数・ねらい・文字・強さの かたむ�
     assert.equal(lvs[0], 1);
     assert.equal(lvs[lvs.length - 1], 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が 一番 MPを 使う`);
     const atk = job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length;
     assert.ok(atk >= (tierOf(j) === 0 ? 3 : 2), `${j}: 攻撃技 ${atk}こ`);
     for (const [, id] of job.learn) {
@@ -236,7 +236,7 @@ test('運しだいの 技: 明日から本気出す（本気か、やっぱり�
   assert.ok(charged > 5 && nothing > 5, `本気 ${charged}・明日 ${nothing}`);
 });
 
-test('第21回の 職業の 技は ぜんぶ たたかいで 使える', () => {
+test('第21回の 職業の 技は 全部 たたかいで 使える', () => {
   let used = 0;
   for (const jid of NEW) {
     const prep = (c) => {

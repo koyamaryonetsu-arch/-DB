@@ -38,7 +38,7 @@ function entrances(id) {
   return out;
 }
 
-test('第3章: マップが ぜんぶ ある', () => {
+test('第3章: マップが 全部 ある', () => {
   for (const id of CH3_MAPS) assert.ok(MAPS[id], id);
   assert.equal(MAPS.north.kind, 'field');
   for (const id of CH3_MAPS.slice(1)) assert.equal(MAPS[id].kind, 'dungeon', id);
@@ -163,7 +163,7 @@ function stuckNodes(nodes, s0) {
   return [...nodes.keys()].filter((k) => !good.has(k));
 }
 
-test('炎の山: レバーで ようがんの 流れが かわり、階段へ 行けて、どこからでも 入り口へ もどれる', () => {
+test('炎の山: レバーで 溶岩の 流れが かわり、階段へ 行けて、どこからでも 入り口へ もどれる', () => {
   const v1 = MAPS.volcano1, v2 = MAPS.volcano2;
   const lever = (m, flag) => m.gates.filter((g) => g.flag === flag && g.closed === T.LEVER).map((g) => ({ x: g.x, y: g.y, flag }));
   const check = (m, s0, goal, flags) => {
@@ -186,7 +186,7 @@ test('炎の山: レバーで ようがんの 流れが かわり、階段へ �
   assert.ok(a2.some((st) => at(st, 36, 9) && !st.flags.includes(VOLCANO_LEVERS.v2b)), '2階: 北東の へや');
 });
 
-test('鉱山: トロッコと レバーで 島を わたり、いちばん下へ 行ける', () => {
+test('鉱山: トロッコと レバーで 島を わたり、一番下へ 行ける', () => {
   const cartEdges = (mapId) => (x, y, flags) => {
     const out = [];
     for (const [id, r] of Object.entries(CART_RIDES)) {
@@ -215,7 +215,7 @@ test('鉱山: トロッコと レバーで 島を わたり、いちばん下へ
   }
 });
 
-test('第3章: 人・宝箱・かんばん・しかけ・ワープが ただしく、ぜんぶ 行ける', () => {
+test('第3章: 人・宝箱・看板・しかけ・ワープが ただしく、全部 行ける', () => {
   const ALL = ['c3_start', 'c3_elder', 'c3_mammoth', 'c3_miners', 'c3_mine', 'c3_onsen', 'c3_flare', 'c3_gate', 'c3_ignia', 'c3_dragon', 'c3_clear',
     'c3_courage', 'c3_wisdom', 'c3_bond', 'c3_m2_free', 'q_fox_start'];
   for (const id of CH3_MAPS) {

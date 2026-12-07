@@ -273,7 +273,7 @@ function buildField(maps) {
   m.actions.push({ x: C7_POS.font.x, y: C7_POS.font.y, script: 'c7_font' }, { x: C7_POS.font.x + 1, y: C7_POS.font.y, script: 'c7_font' });
   for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 3; dx++) m.actions.push({ ...K(24 + dx, 17 + dy), script: 'c7_fountain' });
   // かんばん・お店の かんばん
-  m.signs.push({ x: KINGDOM.x + 27, y: KINGDOM.y - 2, text: '石の柱に、水のもようがきざまれている。\n「緑の王国　水と森にまもられた国」' });
+  m.signs.push({ x: KINGDOM.x + 27, y: KINGDOM.y - 2, text: '石の柱に、水の模様がきざまれている。\n「緑の王国　水と森にまもられた国」' });
   m.signs.push({ x: TEMPLE_YARD.x + 1, y: TEMPLE_YARD.y + TEMPLE_YARD.h - 1, text: '古い石の札だ。\n「みどりの水の神殿　水の守り星を、まつる所」' });
   for (const s of m.signs) m.tiles[s.y * m.w + s.x] = T.SIGN;
   const NB = ([x, y], kind, name) => ({ x: KINGDOM.x + x, y: KINGDOM.y + y, kind, name });

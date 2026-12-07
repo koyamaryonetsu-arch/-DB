@@ -112,7 +112,7 @@ export function r86aEffect(b, c, a, eff, ev, targets, powMult = 1) {
       if (c.side !== 'ally') return true;
       c.r86aKizuna = { mult: eff.mult || 1.5, left: eff.acts || 4 };
       const over = r86aOther(c) >= c.r86aKizuna.mult;
-      ev.lines.push(`ようかいの力と、おにの手の力が、きずなでひとつになった！（${c.r86aKizuna.left}回の行動の間、物理の攻撃がとても強くなる）`);
+      ev.lines.push(`妖怪の力と、おにの手の力が、きずなでひとつになった！（${c.r86aKizuna.left}回の行動の間、物理の攻撃がとても強くなる）`);
       if (over) ev.lines.push('（今の力の方が強いので、強い方がそのまま出る）');
       ev.r86aKizuna = c.id;
       ev.upd.push(c);

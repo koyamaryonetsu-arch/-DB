@@ -146,7 +146,7 @@ export function setupC10a(b, lines) {
     lines.push(
       `${boss.name}「ごきげんよう。この大木は、わがはいの${KABI_NAME}が、いただいた。」`,
       `${boss.name}「ふっふっふ。じめじめは、すばらしい。」`,
-      cf.mist.on ? '（カビのきりに気をつけよう…！カビは、スピカの光に弱いかも…）' : '（HPが半分になると、大カビばくだんが来るぞ…！ふくらんだら「防御」でそなえよう）',
+      cf.mist.on ? '（カビのきりに気をつけよう…！カビは、スピカの光に弱いかも…）' : '（HPが半分になると、大カビ爆弾が来るぞ…！ふくらんだら「防御」でそなえよう）',
     );
   }
   // はじめから 人が えらぶのを 待つ（battle-tell.js）
@@ -331,7 +331,7 @@ function moldTurn(b, c, ev, stuck) {
   k.acts++;
   if (!st.half && c.hp <= c.maxHp * 0.5) {
     st.half = true;
-    ev.lines.push(`${c.name}「ぐぬぬ…。ならば、とっておきの、じめじめじゃ！」`, cf.mist.on ? '（カビのきりが、ふえた…！大カビばくだんにも、気をつけよう！）' : '（大カビばくだんに、気をつけよう！）');
+    ev.lines.push(`${c.name}「ぐぬぬ…。ならば、とっておきの、じめじめじゃ！」`, cf.mist.on ? '（カビのきりが、ふえた…！大カビ爆弾にも、気をつけよう！）' : '（大カビ爆弾に、気をつけよう！）');
     ev.c10Half = { id: c.id };
     ev.warn = true;
   }
@@ -456,7 +456,7 @@ function bombUp(b, c, ev) {
   const cf = c10Conf(C10G_MOLD, b);
   k.bombReady = true;
   k.bombWait = cf.bomb.wait;
-  ev.lines.push('（もうすぐ、大カビばくだんが来る…！「防御」で身を守ろう！）');
+  ev.lines.push('（もうすぐ、大カビ爆弾が来る…！「防御」で身を守ろう！）');
   ev.c10BombUp = { id: c.id };
   ev.warn = true;
   ev.upd.push(c);
@@ -536,7 +536,7 @@ function bossDown(b, c, ev) {
       post(ev).push(
         `${DRILL_NAME}は、プスプスと、けむりをはいて、止まった…！`,
         `${c.name}「ぬぬぬ…！わしのドリルが…！」`,
-        `${c.name}「ええい、きょうのところは、引き上げじゃ！にげる用意じゃ〜！」`,
+        `${c.name}「ええい、今日のところは、引き上げじゃ！にげる用意じゃ〜！」`,
       );
     } else {
       post(ev).push(

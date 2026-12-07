@@ -25,7 +25,7 @@ export const JOBS_R83B = {
   },
   nube: {
     id: 'nube', name: '霊能力教師ぬ〜べ〜', kana: 'れいのうりょくきょうしぬーべー', short: 'ぬ〜べ〜', tier: 2, req: ['elem_teacher'], family: 'phys', color: '#2a2a3a',
-    desc: '左手の黒い手袋に、強い「おにの手」をふういんしている先生。おにの手を出すと、番が来るたびに強くなるが、自分のHPがへっていく。弱った仲間への攻撃を、自分からかばうことがある。ゆうれいや悪魔にとても強い。',
+    desc: '左手の黒い手袋に、強い「おにの手」を封印している先生。おにの手を出すと、番が来るたびに強くなるが、自分のHPがへっていく。弱った仲間への攻撃を、自分からかばうことがある。幽霊や悪魔にとても強い。',
     mods: { hp: 1.5, mp: 1.1, str: 1.35, def: 1.4, agi: 0.95, mag: 1.0, heal: 1.1 },
     weapons: ['staff', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { hp: 1, str: 1, def: 0.5 },

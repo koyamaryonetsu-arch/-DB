@@ -41,7 +41,7 @@ test('装備の 入れ替え: 仲間が 装備している 物を もらい、�
   assert.equal(me.equip.weapon, 'wood_sword');
 });
 
-test('装備の 入れ替え: 自分が なにも 装備していない ときは もらうだけ。相手が 装備できない 物は ふくろへ', async () => {
+test('装備の 入れ替え: 自分が なにも 装備していない ときは もらうだけ。相手が 装備できない 物は 袋へ', async () => {
   const { world, bot, s } = await hero('warrior');
   recruitNpc(world, s, 'npc_gard', { force: true });
   recruitNpc(world, s, 'npc_mina', { force: true });
@@ -65,7 +65,7 @@ test('装備の 入れ替え: 自分が なにも 装備していない とき�
   assert.equal(me.equip.armor, 'cloth');
   assert.equal(mina.equip.armor, null, 'ミーナは 鉄のよろいを 装備しない');
   assert.equal(itemCount(me, 'iron_armor'), before + 1, 'よろいは ふくろへ');
-  assert.match(r.text, /ふくろにしまった/);
+  assert.match(r.text, /袋にしまった/);
   // 戦士は 杖を 装備できない → ことわる（何も かわらない）
   me.equip.weapon = 'iron_sword';
   mina.equip.weapon = 'oak_staff';
@@ -95,7 +95,7 @@ test('装備の 入れ替え: 装備できない 物・おなじ 人・知らな
   assert.equal(lastMenu(bot).ok, false);
 });
 
-test('オートで 使う 技: 使わない に した 技は AI が えらばない（ぜんぶ使う で もとどおり）', async () => {
+test('オートで 使う 技: 使わない に した 技は AI が えらばない（全部使う で もとどおり）', async () => {
   const { bot, s } = await hero('priest', 30);
   const me = s.char;
   const heals = learnedAbilities(me).filter((id) => ABILITIES[id]?.effect?.type === 'heal');

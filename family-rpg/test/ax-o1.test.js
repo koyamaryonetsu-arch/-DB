@@ -16,7 +16,7 @@ test('第49回 O1: 表と え が そろう', () => {
   for (const v of Object.values(AX_SKILLS_O1)) assert.ok((typeof v === 'string' ? v : v.anim) in AX_TIME_O1);
 });
 
-test('第49回 O1: plan-r49-fx.md 6章の 83技が ぜんぶ つながる（技ごとに 自分の anim）', () => {
+test('第49回 O1: plan-r49-fx.md 6章の 83技が 全部 つながる（技ごとに 自分の anim）', () => {
   assert.equal(Object.keys(AX_SKILLS_O1).length, 83);
   assert.equal(new Set(Object.values(AX_SKILLS_O1)).size, 83);
   for (const [key, anim] of Object.entries(AX_SKILLS_O1)) assert.match(anim, /^ox_[a-z0-9_]+$/, key);

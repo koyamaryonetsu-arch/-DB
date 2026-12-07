@@ -73,7 +73,7 @@ const BOSS = {
     desc: 'ホシドロ一味が、メカの中でかけていたゴーグル。だれでも装備でき、すべての力が大きく上がる。雷に強い。',
   },
   c9cb_sand_dagger: {
-    ...W('dagger', 5, 2.08), ...PB, boss: 'c9c_hikkuri', name: 'すなどけいの短剣', bonus: { agi: 20, str: 12 }, crit: 0.03,
+    ...W('dagger', 5, 2.08), ...PB, boss: 'c9c_hikkuri', name: '砂時計の短剣', bonus: { agi: 20, str: 12 }, crit: 0.03,
     desc: 'メカの砂時計の、かけらでできた短剣。今までのどの短剣よりも強い。会心が出やすい。',
   },
 };

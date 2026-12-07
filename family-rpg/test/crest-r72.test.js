@@ -30,7 +30,7 @@ function mockCtx() {
   return x;
 }
 
-test('竜の紋章: 真ん中の たての ひし形（下が 長い）・左右 たいしょうの つの・つばさ・かぎ', () => {
+test('竜の紋章: 真ん中の たての ひし形（下が 長い）・左右 たいしょうの つの・翼・かぎ', () => {
   const P = DRAGON_PARTS;
   for (const pts of [P.gem, ...P.horns, ...P.wings, ...P.barbs]) assert.ok(all(pts));
   const g = box([P.gem]);
@@ -39,17 +39,17 @@ test('竜の紋章: 真ん中の たての ひし形（下が 長い）・左右
   // つのは 上へ（ひし形より 上）、つばさは よこへ いちばん 外まで
   const h = box(P.horns), w = box(P.wings);
   assert.ok(h.y0 < g.y0 - 0.3, 'つのは ひし形より 上まで そり上がる');
-  assert.ok(w.x1 >= 0.95 && w.x0 <= -0.95, 'つばさは 左右に のびる');
+  assert.ok(w.x1 >= 0.95 && w.x0 <= -0.95, '翼は 左右に のびる');
   // 左右 たいしょう
   for (const [r, l] of [P.horns, P.wings, P.barbs]) r.forEach(([a, b], i) => assert.deepEqual(l[i], [-a, b]));
 });
 
-test('ロトの紋章: 上に ひろげた つばさ（4まいの はね）・てっぺんの あたま・3つの しっぽ・赤い 石', () => {
+test('ロトの紋章: 上に ひろげた 翼（4まいの はね）・てっぺんの あたま・3つの しっぽ・赤い 石', () => {
   const P = ROTO_PARTS;
   for (const pts of [...P.wings, P.body, ...P.tail, P.plume]) assert.ok(all(pts));
   const w = box(P.wings);
-  assert.ok(w.y0 < -0.9, 'つばさの 先は 上');
-  assert.ok(w.x1 > 1 && w.x0 < -1, 'つばさは 大きく ひろがる');
+  assert.ok(w.y0 < -0.9, '翼の 先は 上');
+  assert.ok(w.x1 > 1 && w.x0 < -1, '翼は 大きく ひろがる');
   // 右の つばさの はねの 先（とがり）は 4つ（上に むく）
   const R = P.wings[0];
   const tips = R.filter((p, i) => i > 0 && i < R.length - 1 && p[1] < R[i - 1][1] && p[1] < R[i + 1][1]);

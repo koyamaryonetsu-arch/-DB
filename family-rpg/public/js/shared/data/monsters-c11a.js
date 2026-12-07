@@ -86,7 +86,7 @@ export const MONSTERS_C11A = {
     race: 'beast', size: 'm', flying: true, hit: 'slash', region: 6,
     resist: { bolt: 1.3, ice: 0.6, wind: 0.9, fire: 1.1, light: 1.0, dark: 1.0, poison: 0.6, sleep: 0.4, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_shield', 80] },
     actions: [{ w: 3, id: 'm11a_ry_glide' }, { w: 2, id: 'm11a_ry_wave', cond: 'notRecent:m11a_ry_wave' }, { w: 1, id: 'attack' }],
-    desc: '星の海の、大きなエイ。せなかに、白い星の川のもようがある。雷がよく効く。',
+    desc: '星の海の、大きなエイ。背中に、白い星の川の模様がある。雷がよく効く。',
   },
   // ながれぼしトビウオ: トビウオンの 色ちがい（金と むらさき）
   c11a_tobi: {

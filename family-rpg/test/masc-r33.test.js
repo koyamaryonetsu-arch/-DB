@@ -31,7 +31,7 @@ const MASC_IDS = Object.keys(ABILITIES).filter((id) => ABILITIES[id].masc && ['s
 const NAMES = {
   bs_heel: 'タキシードキック', bs_henshin: '仮面のしんし', bs_oshioki: '月の光が見ているぞ！', sailor_soldier_sig: 'ローズ・ブーメラン',
   mn_stick: 'ステッキさばき', mn_bara: '赤いバラの一撃', mn_heal: 'いやしのバラ', sailor_moon_sig: 'タキシード・ラ・スマッシャー',
-  hi_aqua: '氷のバラふぶき', hi_spiral: 'ローズ・スパイラル・アタック',
+  hi_aqua: '氷のバラ吹雪', hi_spiral: 'ローズ・スパイラル・アタック',
 };
 
 test('男の子の 美少女戦士・セーラームーン: 技の 名前が タキシード仮面ふうに なる（女の子は 今の まま）', () => {
@@ -140,7 +140,7 @@ test('戦い: 男の子が 使うと 名前の 札・セリフ・えんしゅつ
   }
 });
 
-test('戦い: ひらめいた 技の 知らせも 男の子 むけ（戦いの 札・けっかの ★）', () => {
+test('戦い: ひらめいた 技の 知らせも 男の子 むけ（戦いの 札・結果の ★）', () => {
   for (const [look, name] of [[BOY, 'ローズ・スパイラル・アタック'], [GIRL, 'ムーン・スパイラル・ハート・アタック']]) {
     const b = sailorBattle('sailor_moon', look);
     const me = b.allies[0];
@@ -195,7 +195,7 @@ test('合体技（戦い）: 男の子の 美少女戦士と アイドルで 出
 });
 
 // ───────────── メニュー・説明・知らせ ─────────────
-test('メニュー・技の 説明・レベルアップ・転職の ひとことも 男の子 むけ', () => {
+test('メニュー・技の 説明・レベルアップ・転職の 一言も 男の子 むけ', () => {
   const pcBoy = { job: 'sailor_moon', jobs: {}, look: BOY }, pcGirl = { job: 'sailor_moon', jobs: {}, look: GIRL };
   assert.ok(battleSkillText('sailor_moon_sig', pcBoy).includes(abilityFor('sailor_moon_sig', boy).desc));
   assert.ok(battleSkillText('sailor_moon_sig', pcGirl).includes(ABILITIES.sailor_moon_sig.desc));

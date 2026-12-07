@@ -89,7 +89,7 @@ test('第70回: さがし表は どの 組も breedCandidates と 同じ（子�
         const plus = breedPlus(A, B, it.kind === 'same');
         assert.equal(p.plus, plus);
         assert.equal(p.plus, breedOutcome(A, B, MONSTERS, c, it.sp).plus, 'breedOutcome の ＋と 同じ');
-        assert.equal(p.trend, breedForecast(A, B, it.sp, plus).trend, 'めやすも 同じ');
+        assert.equal(p.trend, breedForecast(A, B, it.sp, plus).trend, '目安も 同じ');
       }
     }
   }
@@ -98,7 +98,7 @@ test('第70回: さがし表は どの 組も breedCandidates と 同じ（子�
   assert.equal(total, n, 'よけいな 組は ない');
 });
 
-test('第70回: とくべつな 配合も 本当の レベル・血統・ふくろで（4体配合・素材配合・minLv・ランクが 上がる 子）', async () => {
+test('第70回: 特別な 配合も 本当の レベル・血統・袋で（4体配合・素材配合・minLv・ランクが 上がる 子）', async () => {
   const { c } = await solo();
   const K = sampleChar(c);
   const m = breedMatrix(breedParents(c), MONSTERS, c);
@@ -121,7 +121,7 @@ test('第70回: とくべつな 配合も 本当の レベル・血統・ふく�
   for (const sp of ups) assert.ok(has(sp, K.wolf, K.kira), `ランクが 上がる 子 ${sp}`);
 });
 
-test('第70回: 親に なれる 魔物（レベル10 いじょう・仲間と あずかり中・いる ところ）', async () => {
+test('第70回: 親に なれる 魔物（レベル10 以上・仲間と あずかり中・いる ところ）', async () => {
   const { world, bot, c } = await solo();
   const K = sampleChar(c);
   c.partyKeys = [K.wolf];
@@ -180,7 +180,7 @@ test('第70回: 子の 一覧（ランクの 高い じゅん → 図鑑に な�
   // 図鑑に ない 子の しるし
   const kira = kidSummary(m.kids.get('kirakira'), MONSTERS, false);
   assert.equal(kira.unseen, true);
-  assert.equal(kira.kind, 'four', 'いちばん めずらしい 配合の しるし');
+  assert.equal(kira.kind, 'four', '一番 めずらしい 配合の しるし');
   assert.equal(kira.rank, RANKS[rankIdx('kirakira', MONSTERS)]);
 });
 
@@ -232,7 +232,7 @@ test('第70回: 酒場の へんじ（breedFinder）→ 組を えらぶと、�
   const pv = lastRes(one.bot).preview;
   assert.equal(pv.child, 'kirakira');
   assert.equal(pv.plus, p.plus, 'さがし表の ＋と 同じ');
-  assert.equal(pv.trend, p.trend, 'さがし表の めやすと 同じ');
+  assert.equal(pv.trend, p.trend, 'さがし表の 目安と 同じ');
   assert.equal(pv.kind, p.kind);
   one.bot.send({ t: 'svc', kind: 'tavern', action: 'breed', a: p.a, b: p.b, child: 'kirakira', name: '' });
   const b1 = lastRes(one.bot);

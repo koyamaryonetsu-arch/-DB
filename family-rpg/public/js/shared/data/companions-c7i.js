@@ -17,7 +17,7 @@ export const FRIENDS_C7I = {
     growth: { hp: 1.05, mp: 0.55, str: 1.2, def: 1.0, agi: 1.0, mag: 0.6, heal: 0.5 },
     learn: [[1, 'm_swing'], [4, 'm7n_ib_ball'], [9, 'baikiruto'], [14, 'm7n_ib_barrage'], [20, 'hyadaruko']],
     gear: { weapons: [], armor: ['heavy'], shield: true, head: 'helm' },
-    note: 'こおりのたまを投げるカメの兄弟。仲間になると、雪の日には、だれよりも早く雪合戦を始める。',
+    note: '氷のたまを投げるカメの兄弟。仲間になると、雪の日には、だれよりも早く雪合戦を始める。',
   },
   // 植物 E（1/11）
   ice_pakkun: {
@@ -49,7 +49,7 @@ export const FRIENDS_C7I = {
     growth: { hp: 0.9, mp: 1.2, str: 0.85, def: 0.8, agi: 1.3, mag: 1.35, heal: 0.6 },
     learn: [[1, 'hyado'], [4, 'm7n_bz_claw'], [9, 'hyadaruko'], [14, 'm7n_bz_freeze'], [20, 'm7n_bz_storm']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'こおりでできた体のせいれい。仲間になると、夏でも、みんなのかき氷を作ってくれる。',
+    note: '氷でできた体の精霊。仲間になると、夏でも、みんなのかき氷を作ってくれる。',
   },
 };
 

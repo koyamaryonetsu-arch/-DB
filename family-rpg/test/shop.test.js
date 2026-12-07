@@ -30,7 +30,7 @@ async function shopper(shop = 'weapon', flags = ['c1_treant']) {
   return { world, bot, c, act };
 }
 
-test('お店: 店の人・あいさつ・かんばんの しゅるいが ある', () => {
+test('お店: 店の人・あいさつ・看板の しゅるいが ある', () => {
   for (const [id, s] of Object.entries(SHOPS)) {
     assert.ok(s.keeper && s.hello && s.kind, id);
     assert.ok(BOARD_NAMES[s.kind], `${id} kind ${s.kind}`);
@@ -71,7 +71,7 @@ test('お店: 買って その場で 装備し、今までの 装備を 売れ�
   assert.match(r.text, /装備した/);
 });
 
-test('お店: 装備しないで 買うと ふくろに 入る。売らないと 古い 装備も ふくろへ', async () => {
+test('お店: 装備しないで 買うと 袋に 入る。売らないと 古い 装備も 袋へ', async () => {
   const { c, act } = await shopper();
   const old = c.equip.weapon;
   let r = act({ action: 'buy', id: 'bronze_sword' });
@@ -81,7 +81,7 @@ test('お店: 装備しないで 買うと ふくろに 入る。売らないと
   r = act({ action: 'buy', id: 'iron_sword', who: 'self', sellOld: false });
   assert.equal(r.ok, true);
   assert.equal(c.equip.weapon, 'iron_sword');
-  assert.equal(itemCount(c, old), 1, '古い 武器は ふくろ');
+  assert.equal(itemCount(c, old), 1, '古い 武器は 袋');
 });
 
 test('お店: 仲間に 装備させられる。装備できない 人には 売らない', async () => {
@@ -136,7 +136,7 @@ test('お店: むかしの「買って 装備」も 使える', async () => {
   assert.equal(c.equip.weapon, 'bronze_sword');
 });
 
-test('かんばん: お店の 入り口の よこの かべに ある', () => {
+test('看板: お店の 入り口の よこの かべに ある', () => {
   for (const m of Object.values(MAPS)) {
     for (const b of m.boards || []) {
       const t = tileAt(m, b.x, b.y);

@@ -20,7 +20,7 @@ test('第51回 o8: 表と え が そろう（groupReport）', () => {
   for (const v of Object.values(AX_SKILLS_O8)) assert.ok((typeof v === 'string' ? v : v.anim) in AX_TIME_O8);
 });
 
-test('第51回 o8: 4つの 職業の 技 ぜんぶに 自分だけの えんしゅつ（データの anim と 表が おなじ）', () => {
+test('第51回 o8: 4つの 職業の 技 全部に 自分だけの えんしゅつ（データの anim と 表が おなじ）', () => {
   const ids = Object.values(PHANTOM_JOBS_B).flatMap((j) => j.learn.map(([, id]) => id));
   assert.equal(ids.length, 32);
   assert.deepEqual(Object.keys(AX_SKILLS_O8).sort(), ids.sort());
@@ -35,7 +35,7 @@ test('第51回 o8: 4つの 職業の 技 ぜんぶに 自分だけの えんし�
   assert.ok(axDef('ox_tk_yomi_hit'));
 });
 
-test('第51回 o8: どれも 伝説の 予算（合計 1.6〜2.4びょう・構えは みじかく 気なし）。看板の 技は いちばん 長い', () => {
+test('第51回 o8: どれも 伝説の 予算（合計 1.6〜2.4びょう・構えは みじかく 気なし）。看板の 技は 一番 長い', () => {
   const B = AX_BUDGET_ORIG.legend;
   for (const [key, anim] of Object.entries(AX_SKILLS_O8)) {
     const P = axPlan(anim, { key });

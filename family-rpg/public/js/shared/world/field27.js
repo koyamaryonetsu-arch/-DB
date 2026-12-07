@@ -116,7 +116,7 @@ export function castField27(world, s, caster, id, reply) {
       const note = secretEscape(world, s, a.name);
       return reply(true, `${head}\nまばゆい光につつまれて、${SD_NAME}の入口へもどってきた！\n${note}`);
     }
-    if (here.noEscape) return reply(false, `${head}\nしかし、ふしぎな力にはばまれて、何も起こらなかった！\n（${here.noEscapeHint || '来た道を歩いてもどろう'}）`);
+    if (here.noEscape) return reply(false, `${head}\nしかし、不思議な力にはばまれて、何も起こらなかった！\n（${here.noEscapeHint || '来た道を歩いてもどろう'}）`);
     const to = dungeonExit(world, s);
     if (!to) return reply(false, `${head}\nしかし、出口が見つからない…`);
     const cost = mpCost(caster, id);

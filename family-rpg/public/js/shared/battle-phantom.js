@@ -137,7 +137,7 @@ function inferno(b, c, eff, ev) {
   const fl = flamesOf(b);
   for (const x of fl) vanish(b, x, ev);
   const fuel = fl.length;
-  if (fuel) ev.lines.push(fuel > 1 ? `かげ火のまぼろし${fuel}体が、炎のつばさにすいこまれた！` : 'かげ火のまぼろしが、炎のつばさにすいこまれた！', '大炎のいきおいが、ますます強くなった！');
+  if (fuel) ev.lines.push(fuel > 1 ? `かげ火のまぼろし${fuel}体が、炎の翼にすいこまれた！` : 'かげ火のまぼろしが、炎の翼にすいこまれた！', '大炎のいきおいが、ますます強くなった！');
   else ev.lines.push('（かげ火がいないので、大炎のいきおいは弱い…！）');
   const mult = (eff.mult ?? 1.25) * (1 + (conf.per ?? 0.45) * fuel);
   const targets = b.aliveAllies();

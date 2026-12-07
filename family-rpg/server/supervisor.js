@@ -95,7 +95,7 @@ export function supervise({
         updated = false;
         if (rollback) {
           log('\n  新しい版がうまく動かなかったので、前の版にもどします…\n');
-          note(`新しい版が起動のとちゅうで止まりました（${why}）。前の版にもどします`);
+          note(`新しい版が起動の途中で止まりました（${why}）。前の版にもどします`);
           if (rollback()) return start();
         }
         return exit(code || 1);
@@ -103,7 +103,7 @@ export function supervise({
       startFails++;
       if (startFails >= maxStartFails) {
         log(`\n  ★ 家族サーバーを動かせませんでした（${why}）。上のエラーを見てね${logHint}\n`);
-        note(`家族サーバーを動かせませんでした（${why}。${maxStartFails}回続けて起動のとちゅうで止まりました）`);
+        note(`家族サーバーを動かせませんでした（${why}。${maxStartFails}回続けて起動の途中で止まりました）`);
         return exit(code || 1);
       }
     } else {

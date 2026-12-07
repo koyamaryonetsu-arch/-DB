@@ -30,7 +30,7 @@ const BONUS_NAMES = { str: '力', def: '身の守り', agi: '素早さ', mag: '�
 
 const HINTS = {
   craft: '素材とゴールドで、店では売っていない装備を作る。\n物語が進むと、作れる物がふえる。',
-  upgrade: `店では買えない装備（★2から）をきたえる。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、きたえられない。\nきたえられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n錬金がまで同じ装備を2つ合わせると、回数がふえる。\n上限まできたえると、限界の石で限界とっぱ（★3まで）。`,
+  upgrade: `店では買えない装備（★2から）をきたえる。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、きたえられない。\nきたえられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n錬金がまで同じ装備を2つ合わせると、回数がふえる。\n上限まできたえると、限界の石で限界突破（★3まで）。`,
   salvage: 'いらない装備（★2から）を分解して、素材にもどす。\nきたえる時に使う素材が手に入る。\n店の品（★1）・ボスの品・装備している物は分解できない。',
   exit: '',
 };
@@ -64,8 +64,8 @@ function costBlock(game, cost) {
 
 export async function forgeUI(game, data) {
   bindAlchemy(game);
-  const ct = new Counter(game, { title: data.name || 'ふしぎな鍛冶屋', keeper: data.keeper || '鍛冶屋', icon: boardIconURL('smith') });
-  let line = data.hello || 'ここはふしぎな鍛冶屋だ。\n今日は何をする？';
+  const ct = new Counter(game, { title: data.name || '不思議な鍛冶屋', keeper: data.keeper || '鍛冶屋', icon: boardIconURL('smith') });
+  let line = data.hello || 'ここは不思議な鍛冶屋だ。\n今日は何をする？';
   // 第32回: れん金がまを もらう・れん金の コツを 教わる（world/alchemy.js の forgePotGift）
   if (data.gift) {
     await ct.say(data.gift);
@@ -103,7 +103,7 @@ export async function forgeUI(game, data) {
 
 // ───────────── 第64回 ⑥b: 分解する（ふくろの 装備 → 素材。data/salvage.js）─────────────
 async function salvageLoop(game, ct) {
-  let line = 'どれを分解する？\n（ふくろの装備だけ。店の品は分解できない）';
+  let line = 'どれを分解する？\n（袋の装備だけ。店の品は分解できない）';
   let idx = 0;
   while (!ct.closed) {
     const list = (game.me.items || []).filter((e) => e.n > 0 && salvageOf(e.id));
@@ -274,7 +274,7 @@ function upgradeBox(game, cand) {
     return box;
   }
   if (cost.reborn) {
-    box.append(el('div', { class: 'detail forge-reborn', text: `${it.name}が、ふしぎな光をはなっている…。\nもう1回きたえると、${ITEMS[cost.to]?.name || '新しい武器'}に生まれ変わる！` }));
+    box.append(el('div', { class: 'detail forge-reborn', text: `${it.name}が、不思議な光をはなっている…。\nもう1回きたえると、${ITEMS[cost.to]?.name || '新しい武器'}に生まれ変わる！` }));
     // 第88回: 生まれ変わる 条件
     if (cost.need) {
       const lack = rebirthNeedLack(game.me, cost.need);
@@ -386,7 +386,7 @@ async function upgradeLoop(game, ct) {
     }
     const yes = await ct.ask(cost.reborn
       ? `${it.name}をもう1回きたえるには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\n…何かが起こりそうだ。きたえるか？`
-      : cost.limit ? `${it.name}を限界とっぱ（★${cost.lb}）するには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\nとっぱするか？`
+      : cost.limit ? `${it.name}を限界突破（★${cost.lb}）するには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\n突破するか？`
       : `${it.name}を+${cost.n}にきたえるには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\nきたえるか？`);
     if (ct.closed) return;
     if (yes !== 0) {

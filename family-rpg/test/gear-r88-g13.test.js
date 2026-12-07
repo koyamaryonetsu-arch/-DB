@@ -95,7 +95,7 @@ test('G13: 品の 数（ハリー・ポッター 36・マリオ 34）。今 あ�
   assert.deepEqual(newIds('mario').filter((id) => ITEMS[id].grade === 'den').sort(), ['r88_mr_grand', 'r88_mr_star']);
 });
 
-test('G13: 全部の 品に 手に入れ方が ある（ガチャ・ライバル・試練の ごほうび・店・宝の洞窟の いちばん おく）', () => {
+test('G13: 全部の 品に 手に入れ方が ある（ガチャ・ライバル・試練の ごほうび・店・宝の洞窟の 一番 おく）', () => {
   const rivalGifts = new Set(RIVALS.flatMap((rv) => rv.reward));
   const shop = new Set(Object.values(r88ShopItems()).flat());
   const pools = new Set([...gachaPool('harrypotter').all, ...gachaPool('mario').all]);
@@ -189,7 +189,7 @@ test('G13: ホグワーツの 4つの 品 … 2つ・4つで 称号', () => {
 });
 
 // ───────────── 使う ─────────────
-test('G13: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）。顔の えんしゅつ 2つ', () => {
+test('G13: 使う 品は 全部 戦いで 動く（1回・MPなし）。顔の えんしゅつ 2つ', () => {
   const list = MINE().filter((id) => ITEMS[id].use);
   assert.equal(list.length, 6 + 4);
   for (const id of list) {
@@ -234,7 +234,7 @@ test('G13: 逆転時計 … 使うと すぐに もう1回 動ける（1つの �
   assert.ok(useGear(b, me, 'use_acc').lines.join('').includes('何も起こらなかった'), '2回めは だめ');
 });
 
-test('G13: 百味ビーンズ … 戦いの はじめに 1つぶ。味ごとに ちがう 力が 1つ つき、ひとこと 出る', () => {
+test('G13: 百味ビーンズ … 戦いの はじめに 1つぶ。味ごとに ちがう 力が 1つ つき、一言 出る', () => {
   assert.equal(BEANS.length, 6);
   for (const x of BEANS) assert.ok(GEAR_FX[x.k], x.k);
   const seen = new Set();
@@ -294,7 +294,7 @@ test('G13: スーパースター … 3回の 行動の 間 状態異常に な�
 });
 
 // ───────────── とびらと ライバル ─────────────
-test('G13: とびら 2まいと ライバル（5人ずつ・弱い 順・さいごは Lv100）', () => {
+test('G13: とびら 2まいと ライバル（5人ずつ・弱い 順・最後は Lv100）', () => {
   const dh = RIVAL_DOORS.find((d) => d.work === 'harrypotter');
   const dm = RIVAL_DOORS.find((d) => d.work === 'mario');
   assert.ok(dh && dm);

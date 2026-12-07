@@ -11,7 +11,7 @@ import { Bot } from './helpers.js';
 
 const flags = (...ks) => Object.fromEntries(ks.map((k) => [k, true]));
 
-test('すすみぐあいの 目標は ぜんぶ 仲間の 会話（はなす）にも ある', () => {
+test('すすみぐあいの 目標は 全部 仲間の 会話（はなす）にも ある', () => {
   for (const o of KNOWN_OBJECTIVES) {
     if (/続きはアップデート/.test(o) && o !== SKY_OBJECTIVE) continue;
     assert.ok(OBJECTIVE_TALK[o], `会話が ない: ${o}`);

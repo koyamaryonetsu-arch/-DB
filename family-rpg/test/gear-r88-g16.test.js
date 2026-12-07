@@ -99,7 +99,7 @@ test('G16: 名前が かぶらない（今 ある 品・技とも）。ボール
   assert.ok(Object.values(ITEMS).some((it) => it.name === '聖はい'), 'セーラームーンの 聖はいは べつに ある');
 });
 
-test('G16: 手に 入らない 品は ない（店・ガチャ・ライバル・試練・生まれ変わり・宝の洞窟の いちばん おく）', () => {
+test('G16: 手に 入らない 品は ない（店・ガチャ・ライバル・試練・生まれ変わり・宝の洞窟の 一番 おく）', () => {
   const shop = new Set(Object.values(SHOPS).flatMap((s) => shopItems(s, () => true)));
   const trial = new Set(Object.values(WORKS).flatMap((w) => Object.values(w.trialGift || {})));
   const rival = new Set(rivalsOf(W).flatMap((rv) => rv.reward));
@@ -116,7 +116,7 @@ test('G16: 手に 入らない 品は ない（店・ガチャ・ライバル・
 });
 
 // ───────────── ボール ─────────────
-test('G16: ボール … からのモンスターボール → スーパーボール → ハイパーボール。仲間に なりやすさが 上がる。マスターボールが いちばん', () => {
+test('G16: ボール … からのモンスターボール → スーパーボール → ハイパーボール。仲間に なりやすさが 上がる。マスターボールが 一番', () => {
   const [b1, b2, b3] = PK_BALLS;
   assert.equal(rebirthOf(b1).to, b2);
   assert.equal(rebirthOf(b2).to, b3);
@@ -156,7 +156,7 @@ test('G16: ジムバッジ 8つ … 1つずつ 小さな 力・持って いる 
   assert.deepEqual(titles(), ['ジムめぐりのトレーナー']);
   c.bank = { gold: 0, items: GYM_BADGES.slice(3, 7).map((id) => ({ id, n: 1 })) }; // 預かり所でも よい
   c.equip.acc = GYM_BADGES[7];
-  assert.ok(titles().includes('ポケモンリーグのちょうせん者'));
+  assert.ok(titles().includes('ポケモンリーグの挑戦者'));
 });
 
 // ───────────── 経験値と お金 ─────────────
@@ -183,7 +183,7 @@ async function winOnce(world, bot, group) {
   bot.flushQueue?.();
   return bot.msgs.filter((m) => m.t === 'battleEnd').pop();
 }
-test('G16: 戦いの ごほうび … つけた 人の 経験値・お金が ふえる（けっかの 行にも 出る）', { timeout: 60000 }, async () => {
+test('G16: 戦いの ごほうび … つけた 人の 経験値・お金が ふえる（結果の 行にも 出る）', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(16), rateLimit: false });
   const bot = new Bot(world, 'ナナ');
   await bot.login();
@@ -249,7 +249,7 @@ test('G16: オボンのみ … HPが 半分を 切ると、行動の おわり�
   assert.ok(!other.pkBerryUsed && other.hp === 10);
 });
 
-test('G16: いのちのたま … 力と 魔力が 上がり、敵に 攻撃する たびに HPが 少し へる（1より 下がらない）', () => {
+test('G16: 命のたま … 力と 魔力が 上がり、敵に 攻撃する たびに HPが 少し へる（1より 下がらない）', () => {
   const c = hero();
   const st0 = computeStats(c);
   c.equip.acc = 'r88_pk_inochi';
@@ -317,7 +317,7 @@ test('G16: しんかのきせき … 基本職・上級職の 人だけ 守り�
   }
 });
 
-test('G16: こだわり 3つ・いのちのたま … 上がる 所と 下がる 所', () => {
+test('G16: こだわり 3つ・命のたま … 上がる 所と 下がる 所', () => {
   for (const [id, up, down] of [['r88_pk_hachimaki', 'str', 'mag'], ['r88_pk_megane', 'mag', 'str'], ['r88_pk_scarf', 'agi', 'str']]) {
     assert.ok(ITEMS[id].bonus[up] > 0 && ITEMS[id].bonus[down] < 0, id);
   }
@@ -382,7 +382,7 @@ test('G16: 使う 品は 戦いで 動く（1回・MPなし）。Zリング・�
 });
 
 // ───────────── とびらと ライバル ─────────────
-test('G16: とびら（モンスターボールの しるし）と ライバル（弱い 順・さいごは Lv100）', () => {
+test('G16: とびら（モンスターボールの しるし）と ライバル（弱い 順・最後は Lv100）', () => {
   const d = doorOf(W);
   assert.ok(d);
   assert.equal(new Set(RIVAL_DOORS.map((x) => x.work)).size, RIVAL_DOORS.length, 'とびらは 2重に ならない');

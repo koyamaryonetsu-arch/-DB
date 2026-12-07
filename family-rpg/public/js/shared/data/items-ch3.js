@@ -3,12 +3,12 @@
 // ★の 品は 宝箱・ボス・魔物の レアドロップ・ふしぎなかじ（星の鉄）で 手に入る
 export const ITEMS_CH3 = {
   // ───── 武器（カナトコの 武器屋）─────
-  steel_sword: { name: 'はがねの剣', type: 'weapon', rank: 5, cat: 'sword', atk: 40, price: 2200, desc: 'カナトコの鉄できたえた、はがねの剣。' },
+  steel_sword: { name: '鋼の剣', type: 'weapon', rank: 5, cat: 'sword', atk: 40, price: 2200, desc: 'カナトコの鉄できたえた、鋼の剣。' },
   steel_axe: { name: 'はがねのオノ', type: 'weapon', rank: 5, cat: 'axe', atk: 46, bonus: { agi: -3 }, price: 2500, desc: '鉱夫たちも使う、重くて強いオノ。' },
-  steel_dagger: { name: 'はがねのナイフ', type: 'weapon', rank: 5, cat: 'dagger', atk: 28, bonus: { agi: 4 }, price: 1500, desc: '軽くてよく切れる、はがねのナイフ。' },
-  steel_spear: { name: 'はがねのやり', type: 'weapon', rank: 5, cat: 'spear', atk: 37, price: 2000, desc: 'はがねの先をつけた、長いやり。' },
+  steel_dagger: { name: 'はがねのナイフ', type: 'weapon', rank: 5, cat: 'dagger', atk: 28, bonus: { agi: 4 }, price: 1500, desc: '軽くてよく切れる、鋼のナイフ。' },
+  steel_spear: { name: 'はがねのやり', type: 'weapon', rank: 5, cat: 'spear', atk: 37, price: 2000, desc: '鋼の先をつけた、長いやり。' },
   steel_claw: { name: 'はがねのツメ', type: 'weapon', rank: 5, cat: 'claw', atk: 36, bonus: { agi: 3 }, price: 1900, desc: 'はがねでできた、するどいツメ。' },
-  steel_whip: { name: 'はがねのムチ', type: 'weapon', rank: 5, cat: 'whip', atk: 34, price: 2000, desc: 'はがねの小さなとげが付いたムチ。' },
+  steel_whip: { name: 'はがねのムチ', type: 'weapon', rank: 5, cat: 'whip', atk: 34, price: 2000, desc: '鋼の小さなとげが付いたムチ。' },
   steel_bat: { name: 'はがねのバット', type: 'weapon', rank: 5, cat: 'bat', atk: 39, price: 2200, desc: 'カキーン！とよくひびく、はがねのバット。' },
   snow_staff: { name: '雪のつえ', type: 'weapon', rank: 5, cat: 'staff', atk: 15, bonus: { mag: 18, heal: 8 }, price: 1900, desc: '雪の花のかざりがついたつえ。呪文の力が上がる。' },
   ice_fan: { name: '氷のおうぎ', type: 'weapon', rank: 5, cat: 'fan', atk: 26, bonus: { agi: 7 }, price: 1700, desc: 'うすい氷のようにすきとおった、まいのおうぎ。' },
@@ -29,7 +29,7 @@ export const ITEMS_CH3 = {
   snow_robe: { name: '雪のローブ', type: 'armor', rank: 5, armorType: 'robe', def: 24, bonus: { mag: 5, heal: 5 }, price: 1800, desc: '雪のように白いローブ。魔力が上がる。' },
   snow_gi: { name: '雪原の道着', type: 'armor', rank: 5, armorType: 'gi', def: 27, bonus: { agi: 6 }, price: 1800, desc: '雪の中でも動きやすい道着。' },
   steel_shield: { name: 'はがねのたて', type: 'shield', rank: 5, def: 22, price: 1700, desc: 'はがねのたて。' },
-  steel_helm: { name: 'はがねのかぶと', type: 'head', rank: 5, helm: true, def: 13, price: 1300, desc: 'はがねのかぶと。戦士などが装備できる。' },
+  steel_helm: { name: 'はがねのかぶと', type: 'head', rank: 5, helm: true, def: 13, price: 1300, desc: '鋼のかぶと。戦士などが装備できる。' },
   fur_hat: { name: '毛皮のぼうし', type: 'head', rank: 5, def: 8, resist: { ice: 0.9 }, price: 800, desc: 'ふかふかの毛皮のぼうし。だれでも装備できる。' },
   // ★の よろい・たて・頭
   frost_mail: { name: '氷のよろい', type: 'armor', rank: 5, star: true, armorType: 'heavy', def: 44, bonus: { agi: -2 }, resist: { ice: 0.7 }, price: 0, sell: 1400, desc: 'とけない氷でできたよろい。氷に強い。' },
@@ -118,7 +118,7 @@ export const SHOPS_CH3 = {
     more: [{
       show: { all: ['c3_mine'] },
       items: ['steel_sword', 'steel_axe', 'steel_spear', 'steel_bat', 'steel_boomerang'],
-      hello: 'へいらっしゃい！\n鉱山がもどって、ほりたての鉄ではがねの武器をきたえたぜ！\nどれにする？',
+      hello: 'へいらっしゃい！\n鉱山がもどって、ほりたての鉄で鋼の武器をきたえたぜ！\nどれにする？',
     }],
   },
   kanatoko_armor: {
@@ -130,7 +130,7 @@ export const SHOPS_CH3 = {
     more: [{
       show: { all: ['c3_mine'] },
       items: ['steel_mail', 'steel_shield', 'steel_helm', 'gold_button', 'leopard_shirt', 'takecopter'],
-      hello: 'いらっしゃい！\nはがねの防具が入ったよ。カナトコのはがねは、世界一さ！\nどうする？',
+      hello: 'いらっしゃい！\n鋼の防具が入ったよ。カナトコの鋼は、世界一さ！\nどうする？',
     }],
   },
   kanatoko_item: {

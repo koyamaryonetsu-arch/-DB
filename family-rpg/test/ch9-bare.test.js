@@ -49,7 +49,7 @@ test('bareOf: 味方（ゲストを のぞく）が みんな 家族の キャ�
   assert.equal(pickPeople({ few: { atk: [1, 2, 3] }, bare: {} }, b('player', 'player'), () => 2)('atk', 0), 2);
 });
 
-test('第1章の ボス みんな: 人2人だけ・人3人だけ は bare・2人＋酒場は few・ひとりは solo', () => {
+test('第1章の ボス みんな: 人2人だけ・人3人だけ は bare・2人＋酒場は few・一人は solo', () => {
   const cases = [
     ['trio', C9A_SUITORU, 'c9a', (b) => mechaOf(b).maxHp],
     ['trial', C9A_HOSHIMORI, 'c9a', null],
@@ -86,7 +86,7 @@ test('第1章の ボス みんな: 人2人だけ・人3人だけ は bare・2人
   assert.equal(muConf(null, m3).doon.mult, MONSTERS[C9D_MU].c9d.doon.mult * MONSTERS[C9D_MU].c9d.bare.doonK[1]);
 });
 
-test('1人＋自動の 仲間3・ひとりだけ の 数は もとの まま（few の 1人め・solo）', () => withOld(OLD9, () => {
+test('1人＋自動の 仲間3・一人だけ の 数は もとの まま（few の 1人め・solo）', () => withOld(OLD9, () => {
   // 道具と 本物が 合って いる 遊び方なので 動かさない（docs/plan-sim-vs-real.md の 10）
   assert.deepEqual(MONSTERS[C9A_SUITORU].c9a.solo, { hp: 0.1, atk: 0.3, guard: 0.4, nozzle: 0.3, wait: 0, aim: 4 });
   assert.deepEqual(MONSTERS[C9A_HOSHIMORI].c9a.solo, { atk: 0.45, dawn: 10, every: 2 });

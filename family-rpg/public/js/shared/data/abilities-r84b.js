@@ -76,7 +76,7 @@ export const R84B_ABILITIES = {
   rm_panda: {
     name: 'パンダのおやじ', kana: 'ぱんだのおやじ', kind: 'skill', job: 'ranma', mp: 12, target: 'enemy', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.0 }, { type: 'heal', target: 'allies', base: [40, 52], thr: 24 }] },
-    desc: '大きなパンダが出てきて、敵1体をなぐる。かんばんの「がんばれ」で、仲間全員のHPが少し回復する。', cast: 'パンダが、のっしのっしとあらわれた！', anim: 'r84b_panda',
+    desc: '大きなパンダが出てきて、敵1体をなぐる。看板の「がんばれ」で、仲間全員のHPが少し回復する。', cast: 'パンダが、のっしのっしとあらわれた！', anim: 'r84b_panda',
   },
   ranma_sig: {
     name: '飛竜昇天破', kana: 'ひりゅうしょうてんは', kind: 'skill', job: 'ranma', mp: 18, target: 'enemies', role: 'dmg',

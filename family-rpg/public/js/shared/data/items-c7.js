@@ -66,7 +66,7 @@ const TREASURE = {
   c7t_current_whip: { ...W('whip', 4, K[4]), ...TK, name: '水流のムチ', bonus: { str: 8, agi: 8 }, resist: { ice: 0.85 }, desc: '水の流れのように、しなるムチ。氷に少し強い。' },
   // 5階（休み所）
   c7t_temple_gi: { ...A('gi', 4, K[5]), ...TK, name: '水の神殿の道着', bonus: { str: 12, agi: 14, hp: 30 }, resist: { ice: 0.8, sleep: 0.6 }, desc: '神殿の守り手が着ていた道着。力と素早さが上がる。ねむりにくい。' },
-  c7t_whirl_axe: { ...W('axe', 4, K[5]), ...TK, name: '大うずのオノ', bonus: { str: 14 }, crit: 0.03, desc: 'オノの先に、うずまきのもようがあるオノ。会心が出やすい。' },
+  c7t_whirl_axe: { ...W('axe', 4, K[5]), ...TK, name: '大うずのオノ', bonus: { str: 14 }, crit: 0.03, desc: 'オノの先に、うずまきの模様があるオノ。会心が出やすい。' },
   // 6階
   c7t_coral_helm: { ...H(true, 4, K[6]), ...TK, name: 'さんごのかぶと', bonus: { hp: 36, def: 6 }, resist: { ice: 0.8, dark: 0.85 }, desc: '赤いさんごでかざったかぶと。氷に強く、闇に少し強い。' },
   c7t_tide_claw: { ...W('claw', 4, K[6]), ...TK, name: 'しおのツメ', bonus: { agi: 14, str: 6 }, resist: { ice: 0.85 }, desc: 'しおが満ちる時に、するどく光るツメ。氷に少し強い。' },
@@ -75,7 +75,7 @@ const TREASURE = {
   c7t_spring_staff: { ...W('staff', 4, K[7]), ...TK, name: 'いずみのつえ', bonus: { mag: 32, heal: 26 }, mpRegen: 1, resist: { ice: 0.8 }, desc: '先から、きれいな水が湧き出るつえ。魔力と回復の力が上がる。行動するたびにMPが1もどる。' },
   // 8階（ボスの 間の 前）
   c7t_star_mantle: { ...A('cloth', 4, K[8]), ...TK, name: '水の守り星のマント', bonus: { agi: 18, mag: 8, hp: 30 }, resist: { ice: 0.75, silence: 0.5 }, desc: '水の守り星の光をおった、青いマント。マホトーンにかかりにくい。' },
-  c7t_temple_sword: { ...W('sword', 4, K[8]), ...TK, name: 'みどりの神殿の剣', bonus: { str: 14, agi: 10 }, resist: { ice: 0.75, dark: 0.85 }, desc: '神殿のいちばんおくに、ねむっていた剣。千年の紋章の剣より、少し強い。氷に強い。' },
+  c7t_temple_sword: { ...W('sword', 4, K[8]), ...TK, name: 'みどりの神殿の剣', bonus: { str: 14, agi: 10 }, resist: { ice: 0.75, dark: 0.85 }, desc: '神殿の一番おくに、ねむっていた剣。千年の紋章の剣より、少し強い。氷に強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────
@@ -83,12 +83,12 @@ const PB = { src: 'pastboss' };
 const BOSS = {
   // 水門の ウツボきょうだい: 1人 1つの アクセサリー（drops.boss）と、ウツボのムチ（drops.rare の 1回に 1回）
   c7g_twin_charm: {
-    ...C(3), ...PB, boss: 'c7_gate', unique: true, name: 'ふたごのお守り', bonus: { hp: 92, str: 22, def: 20, mag: 22, agi: 20, heal: 16 }, resist: { ice: 0.7, bolt: 0.8, confuse: 0.5 },
-    desc: 'ウツボのきょうだいが、2ひきで守っていた、2つの玉のお守り。だれでも装備でき、すべての力が大きく上がる。',
+    ...C(3), ...PB, boss: 'c7_gate', unique: true, name: '双子のお守り', bonus: { hp: 92, str: 22, def: 20, mag: 22, agi: 20, heal: 16 }, resist: { ice: 0.7, bolt: 0.8, confuse: 0.5 },
+    desc: 'ウツボの兄弟が、2ひきで守っていた、2つの玉のお守り。だれでも装備でき、すべての力が大きく上がる。',
   },
   c7g_eel_whip: {
     ...W('whip', 5, 1.6), ...PB, boss: 'c7_gate', name: 'ウツボのムチ', bonus: { str: 12, agi: 12 }, onHit: { status: 'paralyze', chance: 0.1 }, resist: { bolt: 0.75 },
-    desc: 'ウツボのきょうだいのしっぽのような、長いムチ。今までのどのムチよりも強い。ときどきビリッとしびれさせる。',
+    desc: 'ウツボの兄弟のしっぽのような、長いムチ。今までのどのムチよりも強い。ときどきビリッとしびれさせる。',
   },
   // うずの魔女オクタリア: 1人 1つの アクセサリーと、三つまたのほこ（今までで いちばん 強い やり）
   c7t_witch_charm: {

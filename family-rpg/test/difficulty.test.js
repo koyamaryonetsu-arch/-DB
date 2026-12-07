@@ -15,7 +15,7 @@ test('難しさの 初めは ふつう（しるしは 出す・経験値 1倍・
   assert.deepEqual(EXP_RATES, [1, 0.75, 0.5, 0.25, 0.1]);
 });
 
-test('設定を ととのえる: ぜんぶ ふつうに もどすと のこさない', () => {
+test('設定を ととのえる: 全部 ふつうに もどすと のこさない', () => {
   const d = normDifficulty(undefined, { exp: 0.5, mainMarks: false });
   assert.deepEqual(d, { mainMarks: false, subMarks: true, exp: 0.5, enemy: 1 });
   assert.deepEqual(normDifficulty(d, { subMarks: false }), { mainMarks: false, subMarks: false, exp: 0.5, enemy: 1 });
@@ -23,7 +23,7 @@ test('設定を ととのえる: ぜんぶ ふつうに もどすと のこさ�
   assert.deepEqual(normDifficulty(d, { exp: 0.33 }), d, '知らない 倍率は かえない');
 });
 
-test('経験値の 倍率（0 で なければ 1 いじょう）', () => {
+test('経験値の 倍率（0 で なければ 1 以上）', () => {
   assert.equal(scaleExp({}, 100), 100);
   assert.equal(scaleExp({ difficulty: { exp: 0.75 } }, 100), 75);
   assert.equal(scaleExp({ difficulty: { exp: 0.5 } }, 101), 51);
@@ -43,7 +43,7 @@ test('経験値 0.25倍・0.1倍（R50: 家族の ねがい）を えらべる',
   assert.equal(difficultyOf({ difficulty: { exp: 0.1 } }).exp, 0.1, 'のこった 設定を 読める');
   assert.equal(scaleExp({ difficulty: { exp: 0.25 } }, 100), 25);
   assert.equal(scaleExp({ difficulty: { exp: 0.1 } }, 100), 10);
-  assert.equal(scaleExp({ difficulty: { exp: 0.1 } }, 4), 1, '小さくても 1 いじょう');
+  assert.equal(scaleExp({ difficulty: { exp: 0.1 } }, 4), 1, '小さくても 1 以上');
   assert.equal(scaleExp({ difficulty: { exp: 0.1 } }, 0), 0);
 });
 

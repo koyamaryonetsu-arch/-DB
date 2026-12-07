@@ -89,7 +89,7 @@ export function weekReward(i, level) {
 export const MILESTONES = [
   { n: 2, title: 'なかよしパーティー', stamp: 'いっしょだと楽しい！' },
   { n: 4, title: 'きずなの仲間', stamp: 'チームワーク！' },
-  { n: 8, title: '家族の星', stamp: '家族さいこう！' },
+  { n: 8, title: '家族の星', stamp: '家族最高！' },
   { n: 12, title: 'きずなの勇者たち', stamp: 'ミッション達成！' },
   { n: 20, title: '伝説の家族', stamp: 'ずっといっしょ！' },
 ];

@@ -96,7 +96,7 @@ function caught(world, s) {
   toEntrance(world, s);
   newLava(world, s);
   const slow = n === C10A_LAVA_SLOW_AFTER;
-  world.send(s, { t: 'toast', text: `あちち！ようがんに、追いつかれた…！\nこの階の、はじめから、もう一度！${slow ? '\n（ようがんの、いきおいが、少し弱まった）' : ''}` });
+  world.send(s, { t: 'toast', text: `あちち！溶岩に、追いつかれた…！\nこの階の、はじめから、もう一度！${slow ? '\n（溶岩の、いきおいが、少し弱まった）' : ''}` });
   world.markDirty();
 }
 
@@ -119,6 +119,6 @@ for (const id of C10A_RUN_MAPS) {
   if (!m) continue;
   m.symBlock = (world) => { lastWorld = world; return runningOn(world, id); };
   Object.defineProperty(m, 'noEscape', { configurable: true, get: () => !!lastWorld && runningOn(lastWorld, id) });
-  m.noEscapeHint = 'ようがんが、せまっている！\n走って、上へ、にげよう';
+  m.noEscapeHint = '溶岩が、せまっている！\n走って、上へ、にげよう';
 }
 export { C10A_MAP };

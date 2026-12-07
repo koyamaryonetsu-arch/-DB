@@ -150,7 +150,7 @@ export function roadPresent(scene, ev, fx, anim, actor) {
     g.audio.sfx('sparkle');
     scene.banner('光で目がくらんだ！星を守った！', 'combo');
   }
-  if (ev.seEat) scene.banner(ev.seEat.left > 0 ? `星が食べられた…！（のこり${ev.seEat.left}つ）` : '星が全部食べられた…！あたりが、まっくらに…！', 'danger');
+  if (ev.seEat) scene.banner(ev.seEat.left > 0 ? `星が食べられた…！（のこり${ev.seEat.left}つ）` : '星が全部食べられた…！あたりが、真っ暗に…！', 'danger');
   // ペンデュラ
   if (ev.pdSwing) {
     const side = ev.pdSwing.side;

@@ -91,7 +91,7 @@ async function tryDoor(bot) {
 }
 
 // ───────────── マップ・タイル ─────────────
-test('王家のピラミッド: マップが ぜんぶ あり、ピラミッドの 中は 糸・羽が 使えない（2階は 呪文も）', () => {
+test('王家のピラミッド: マップが 全部 あり、ピラミッドの 中は 糸・羽が 使えない（2階は 呪文も）', () => {
   for (const id of PYRAMID_MAPS) {
     assert.ok(CH4_MAPS.includes(id), id);
     const m = MAPS[id];
@@ -116,7 +116,7 @@ test('王家のピラミッド: マップが ぜんぶ あり、ピラミッド�
     }
   }
   assert.equal(pyramidLevel(PYRAMID.x + 7, PYRAMID.y + 7), 7, 'てっぺん');
-  assert.equal(pyramidLevel(D.x, D.y), 0, 'とびらは いちばん 下の だん');
+  assert.equal(pyramidLevel(D.x, D.y), 0, 'とびらは 一番 下の だん');
   assert.equal(D.x, PYRAMID.x + 7);
   assert.equal(PYRAMID_POS.obelisk.y - D.y, 5);
   assert.ok(isBlocked(s, D.x, D.y, () => false), 'とびらは しまっている');
@@ -225,7 +225,7 @@ test('日時計の とびら: 王都の 宿屋で「昼まで休む」と、そ�
   assert.ok(JSON.stringify(steps).includes('昼の12時ごろに、オベリスクのまわりを調べてみなされ'));
 });
 
-test('とびらを 開けて ピラミッドへ 入れる。入口の かいだんで 外へ もどれる', async () => {
+test('とびらを 開けて ピラミッドへ 入れる。入口の 階段で 外へ もどれる', async () => {
   const { bot, c } = await setup(4103, 'c4_song', hour(12));
   await tryDoor(bot);
   assert.ok(c.flags[PYRAMID_FLAG]);
@@ -238,7 +238,7 @@ test('とびらを 開けて ピラミッドへ 入れる。入口の かいだ�
 });
 
 // ───────────── 1階: 歌の ボタン ─────────────
-test('1階の 歌の ボタン: まちがえると みんなの 光が 消えて 地下へ おちる。地下の かいだんで 1階へ もどれる', async () => {
+test('1階の 歌の ボタン: まちがえると みんなの 光が 消えて 地下へ おちる。地下の 階段で 1階へ もどれる', async () => {
   const { bot, c } = await setup(4104, 'c4_pyramid');
   const btn = (k) => PYR_BUTTONS.find((b) => b.key === k);
   // ボタンの ならびは 歌の じゅんでは ない（左から 月・太陽・星・砂）
@@ -376,7 +376,7 @@ test('3階の 流れる 砂: 矢印の むきへ 流され、ありじごくに 
   for (const w of pits) assert.deepEqual(w.to, { map: PYR_LANDING.map, x: PYR_LANDING.x, y: PYR_LANDING.y, dir: 'down' });
   const p2 = MAPS.pyramid2;
   assert.ok(!isBlocked(p2, Math.floor(PYR_LANDING.x), Math.floor(PYR_LANDING.y), none));
-  assert.ok(Math.abs(PYR_LANDING.x - PYR_STAIRS.up2.x) + Math.abs(PYR_LANDING.y - PYR_STAIRS.up2.y) < 14, '小べやは 3階への かいだんの 近く');
+  assert.ok(Math.abs(PYR_LANDING.x - PYR_STAIRS.up2.x) + Math.abs(PYR_LANDING.y - PYR_STAIRS.up2.y) < 14, '小べやは 3階への 階段の 近く');
   // じっさいに ふむ: サーバーが 2階へ おとす
   const { bot } = await setup(4106, 'c4_pyramid');
   await place(bot, 'pyramid3', r.x - 1, r.y);
@@ -385,7 +385,7 @@ test('3階の 流れる 砂: 矢印の むきへ 流され、ありじごくに 
   assert.ok(Math.abs(bot.x - PYR_LANDING.x) < 0.01 && Math.abs(bot.y - PYR_LANDING.y) < 0.01);
 });
 
-test('3階の 迷路: 流れに のって 4階への かいだんまで 行ける。レバーで 近道が 開く（入口 → 真ん中の へや → かいだんの へや）', () => {
+test('3階の 迷路: 流れに のって 4階への 階段まで 行ける。レバーで 近道が 開く（入口 → 真ん中の へや → 階段の へや）', () => {
   const m = MAPS.pyramid3;
   const start = [PYR_STAIRS.down3.x, PYR_STAIRS.down3.y - 1];
   const goal = [PYR_STAIRS.up3.x, PYR_STAIRS.up3.y + 1];
@@ -418,7 +418,7 @@ test('3階の 迷路: 流れに のって 4階への かいだんまで 行け�
     }
   }
   assert.ok(walk.has(key(...goal)), '近道で 歩いて 行ける');
-  assert.ok(m.signs.length >= 1, '流れる 砂の かんばん');
+  assert.ok(m.signs.length >= 1, '流れる 砂の 看板');
   // 宝箱は 流れの 入口を ふさがない（あけた あとも 宝箱は のこる）
   for (const ch of m.chests) {
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) assert.ok(!flowAt(m, ch.x + dx, ch.y + dy, () => false), `宝箱 ${ch.id} の となりは 流れる 砂では ない`);
@@ -438,12 +438,12 @@ test('ピラミッドの 中: みちびきの糸・帰り道の羽・ルーラ�
     await bot.settle();
     assert.equal(bot.map, id, `${id}: 糸で 外へ 出ない`);
     assert.equal(itemCount(c, ESCAPE_ITEM), 1);
-    assert.ok(lastMenu(bot).text.includes('ふしぎな力にはばまれて'), lastMenu(bot).text);
+    assert.ok(lastMenu(bot).text.includes('不思議な力にはばまれて'), lastMenu(bot).text);
     bot.send({ t: 'menu', action: 'useItem', id: 'return_wing', place: 'hoshifuru' });
     await bot.settle();
     assert.equal(bot.map, id, `${id}: 羽で とばない`);
     assert.equal(itemCount(c, 'return_wing'), 1);
-    assert.ok(lastMenu(bot).text.includes('ふしぎな力にはばまれて'));
+    assert.ok(lastMenu(bot).text.includes('不思議な力にはばまれて'));
   }
   // ルーラ（洞窟と おなじく 天井に ぶつかる）
   const rura = Object.keys(ABILITIES).find((id) => ABILITIES[id].effect?.type === 'warp' && ABILITIES[id].field);
@@ -471,7 +471,7 @@ function firstFloor(m) {
 }
 
 // ───────────── 4階: かくしべやの のろいの宝 ─────────────
-test('のろいの宝: ひびの 入った かべの おくの「王家の黄金の剣」。とると ピラミッドの 中だけ 魔物が ふえ、外に 出ると とける', async () => {
+test('呪いの宝: ひびの 入った かべの おくの「王家の黄金の剣」。とると ピラミッドの 中だけ 魔物が ふえ、外に 出ると とける', async () => {
   const { world, bot, c } = await setup(4108, 'c4_pyramid');
   Object.assign(c.flags, { [PYR_DOOR_FLAG]: true });
   const p4 = MAPS.pyramid4;
@@ -513,7 +513,7 @@ test('のろいの宝: ひびの 入った かべの おくの「王家の黄金
   await stepOn(bot, PYR_STAIRS.exit1.x, PYR_STAIRS.exit1.y);
   assert.equal(bot.map, 'south');
   assert.ok(!c.pyrCurse, 'のろいが とけた');
-  assert.ok(bot.msgs.slice(from).some((m) => m.t === 'toast' && m.text.includes('のろいがとけた')));
+  assert.ok(bot.msgs.slice(from).some((m) => m.t === 'toast' && m.text.includes('呪いがとけた')));
   // 剣は もう 台に ない（もう一度 のろわれない）
   const again = SCRIPTS.c4_gold_sword({ c: { name: 'ソラ' }, name: 'ソラ', flag: (f) => !!c.flags[f], has: () => false, count: () => 0 });
   assert.ok(!again.some((s) => s[0] === 'curse'));
@@ -541,7 +541,7 @@ function hit(b, t, dmg) {
   return ev;
 }
 
-test('ミイラの王アンク: データ（Lv33・HP6500・2回行動・炎と光が 弱点・闇と 毒に 強い）。王のミイラ兵 2体と はじまり、王家のうでわを 落とす', () => {
+test('ミイラの王アンク: データ（Lv33・HP6500・2回行動・炎と光が 弱点・闇と 毒に 強い）。王のミイラ兵 2体と はじまり、王家の腕輪を 落とす', () => {
   const m = MONSTERS.mummy_king;
   assert.equal(m.lv, 33);
   assert.equal(m.hp, 6500);
@@ -743,7 +743,7 @@ test('ミイラの王アンクを たおして 月の鏡を 手に入れる（�
   for (let i = 0; i < 6; i++) await bot.settle();
   assert.ok(c.flags.c4_anku, 'アンクを たおした');
   assert.equal(c.objective, C4_OBJ.anku);
-  assert.ok(itemCount(c, 'royal_bracelet') >= 1 || Object.values(c.equip).includes('royal_bracelet'), '王家のうでわ');
+  assert.ok(itemCount(c, 'royal_bracelet') >= 1 || Object.values(c.equip).includes('royal_bracelet'), '王家の腕輪');
   // 月の鏡
   const mirror = MAPS.pyramid4.npcById.pyr_mirror;
   await bot.walkTo(Math.floor(mirror.x), Math.floor(mirror.y) + 1);
@@ -806,7 +806,7 @@ test('家族で: とびらは リーダーの 時計（昼）で 開く。手伝
 });
 
 // ───────────── 絵・音（ブラウザ なしで しらべられる ところ）─────────────
-test('ピラミッドの 絵: 新しい タイルは ぜんぶ 16×16 を ぬる。ピラミッドの マップの タイルは ぜんぶ 絵が あり、金色の 石に 色がえ', async () => {
+test('ピラミッドの 絵: 新しい タイルは 全部 16×16 を ぬる。ピラミッドの マップの タイルは 全部 絵が あり、金色の 石に 色がえ', async () => {
   const { paintTile, hasTileArt, prepareMap, isAnimated } = await import('../public/js/client/render/tiles.js');
   const { PYRAMID_PAINTERS, PYRAMID_EXTRAS } = await import('../public/js/client/render/tiles-pyramid.js');
   const { partOfTile, partOfExtra, themeRgb } = await import('../public/js/client/render/themes.js');
@@ -853,7 +853,7 @@ test('ピラミッドの 絵: 新しい タイルは ぜんぶ 16×16 を ぬる
   for (const name of Object.keys(PYRAMID_EXTRAS)) assert.equal(partOfExtra(name), 'none', name);
 });
 
-test('ピラミッドの 2.5D: だんだんの 山（真ん中ほど 高い）・日時計の とびら・ボタンの 台・ひびの 入った かべ。オベリスク・つぼ・鏡・剣・ゆうれいの え', async () => {
+test('ピラミッドの 2.5D: だんだんの 山（真ん中ほど 高い）・日時計の とびら・ボタンの 台・ひびの 入った かべ。オベリスク・つぼ・鏡・剣・幽霊の え', async () => {
   const { blockSpec } = await import('../public/js/client/render/field3d.js');
   const { hasExtra, extraPainter } = await import('../public/js/client/render/tex3d.js');
   const { paintSpecial, npcOpts, paintHuman } = await import('../public/js/client/render/chars.js');
@@ -861,7 +861,7 @@ test('ピラミッドの 2.5D: だんだんの 山（真ん中ほど 高い）�
   assert.ok(h(PYRAMID.x + 7, PYRAMID.y + 7) > h(PYRAMID.x + 3, PYRAMID.y + 7) && h(PYRAMID.x + 3, PYRAMID.y + 7) > h(PYRAMID.x, PYRAMID.y + 7), '真ん中ほど 高い');
   assert.ok(h(PYRAMID.x + 7, PYRAMID.y + 7) > 3, 'てっぺんは 山より 高い');
   const door = blockSpec(T.PYR_DOOR, D.x, D.y);
-  assert.equal(door.h, h(PYRAMID.x, PYRAMID.y), 'とびらは いちばん 下の だんと おなじ 高さ');
+  assert.equal(door.h, h(PYRAMID.x, PYRAMID.y), 'とびらは 一番 下の だんと おなじ 高さ');
   assert.deepEqual(door.south.slice(0, 2), ['t', T.PYR_DOOR]);
   assert.equal(blockSpec(T.PYR_GATE, D.x, D.y), null, '開いた とびらは 入れる');
   for (const id of [T.BTN_SUN, T.BTN_STAR_ON, T.SARCOPHAGUS, T.PYR_ALTAR]) assert.ok(blockSpec(id, 0, 0).h < 0.7, `${TILE_INFO[id].name} は ひくい`);
@@ -885,7 +885,7 @@ test('ピラミッドの 2.5D: だんだんの 山（真ん中ほど 高い）�
     assert.notEqual(a.px.join(), b.px.join(), `${k} は コマで うごく`);
   }
   const ghost = npcOpts('explorer_ghost');
-  assert.ok(ghost && /^#/.test(ghost.skin), 'ゆうれいは 青白い');
+  assert.ok(ghost && /^#/.test(ghost.skin), '幽霊は 青白い');
   for (const dir of ['down', 'left', 'up']) assert.ok(paintHuman(dir, 0, ghost).px.some(Boolean));
   // ピラミッドの NPC は みんな え が ある
   for (const id of PYRAMID_MAPS) {

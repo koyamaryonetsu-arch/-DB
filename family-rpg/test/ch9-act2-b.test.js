@@ -110,7 +110,7 @@ test('名前の 約束（10-4）: 決まった 戦い c9b_king・c9b_guard1〜3�
 });
 
 // ───────────── ふつうの 魔物 6しゅ ─────────────
-test('ふつうの 魔物 6しゅ: 仲間に なる・今の 素材・出る 表・ランク・今 ある 系統・Lv（明るい 所 98〜99・暗い 所 100・やしき 99）・大ミミズは darkOnly', () => {
+test('ふつうの 魔物 6しゅ: 仲間に なる・今の 素材・出る 表・ランク・今 ある 系統・Lv（明るい 所 98〜99・暗い 所 100・屋敷 99）・大ミミズは darkOnly', () => {
   assert.equal(C9B_MINIONS.length, 6);
   const races = new Set(Object.values(MONSTERS).filter((m) => !m.boss && !String(m.name).includes('皿')).map((m) => m.race));
   const names = Object.entries(MONSTERS).filter(([id]) => !MONSTERS_C9B[id]).map(([, m]) => m.name);
@@ -342,7 +342,7 @@ test('大王: たおれずに、HP 1 で おなかを 鳴らして すわりこ�
 });
 
 // ───────────── 人数で 合わせる・自動の 仲間 ─────────────
-test('人数で 合わせる: 家族の キャラの 数で 皿の HP・見る 間・大王の HP。仲間なしの ひとりは solo・魔物の 仲間は 半人ぶん', () => {
+test('人数で 合わせる: 家族の キャラの 数で 皿の HP・見る 間・大王の HP。仲間なしの 一人は solo・魔物の 仲間は 半人ぶん', () => {
   const conf = MONSTERS[C9B_DEDEDON].c9b;
   const dishHp = (b) => dishesOf(b)[0].maxHp;
   const base = MONSTERS[C9B_DISHES.meat].hp;
@@ -503,7 +503,7 @@ test('絵: 新しい 絵は 2つの かき方（大ミミズ・もぐら兵）�
 });
 
 // ───────────── がめん ─────────────
-test('がめん: てらすの たまりぐあい・コマンド「スピカ：てらす」（いちばん 上）・大王と 皿の しるし・真っ暗・バナー・えんしゅつ', () => {
+test('がめん: てらすの たまりぐあい・コマンド「スピカ：てらす」（一番 上）・大王と 皿の しるし・真っ暗・バナー・えんしゅつ', () => {
   for (const id of C9B_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   assert.equal(teruText({ charge: 2, max: 4 }), 'てらす ◆◆◇◇');
   assert.equal(teruText({ charge: 4, max: 4 }), 'てらす OK');

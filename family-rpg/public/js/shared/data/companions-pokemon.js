@@ -43,20 +43,20 @@ export const FRIENDS_POKEMON = {
     learn: HITO,
     evolve: { lv: 25, to: 'charmeleon' },
     gear: { head: 'hat' },
-    note: 'しっぽにほのおがともるトカゲ。Lv25でリザードに進化する。',
+    note: 'しっぽに炎がともるトカゲ。Lv25でリザードに進化する。',
   }),
   charmeleon: P({
     rank: 'B', names: ['リザ', 'ほむら', 'ヒノコ', 'カエン'],
     growth: { hp: 1.1, mp: 0.9, str: 1.25, def: 1.0, agi: 1.15, mag: 1.1, heal: 0.75 },
     learn: LIZA,
     evolve: { lv: 50, to: 'charizard' },
-    note: 'ヒトカゲが進化したすがた。するどいツメとほのおで戦う。Lv50でリザードンに進化する。',
+    note: 'ヒトカゲが進化したすがた。するどいツメと炎で戦う。Lv50でリザードンに進化する。',
   }),
   charizard: P({
     rank: 'A', names: ['リザ', 'ヒリュウ', 'グレン', 'ほむらまる'],
     growth: { hp: 1.25, mp: 1.0, str: 1.4, def: 1.1, agi: 1.2, mag: 1.25, heal: 0.8 },
     learn: [...LIZA, [50, 'm_dragon_dive'], [55, 'pk_fireblast']],
-    note: 'リザードが進化したすがた。空をとび、だいもんじのほのおで敵みんなを焼く。',
+    note: 'リザードが進化したすがた。空をとび、だいもんじの炎で敵みんなを焼く。',
   }),
   // ───── ゼニガメ →（Lv25）カメール →（Lv50）カメックス ─────
   squirtle: P({
@@ -87,7 +87,7 @@ export const FRIENDS_POKEMON = {
     growth: { hp: 1.1, mp: 1.0, str: 0.95, def: 1.05, agi: 0.9, mag: 1.0, heal: 1.15 },
     learn: DANE,
     evolve: { lv: 25, to: 'ivysaur' },
-    note: 'せなかにたねをせおった魔物。つるのムチと、ねむりごなを使う。Lv25でフシギソウに進化する。',
+    note: '背中にたねをせおった魔物。つるのムチと、ねむりごなを使う。Lv25でフシギソウに進化する。',
   }),
   ivysaur: P({
     rank: 'B', names: ['ダネ', 'つぼみん', 'はなお', 'フシギ'],
@@ -110,13 +110,13 @@ export const FRIENDS_POKEMON = {
     growth: { hp: 1.0, mp: 0.9, str: 1.0, def: 0.95, agi: 1.15, mag: 0.95, heal: 0.95 },
     learn: [[1, 'm_tackle'], ...BUI, [18, 'piorimu'], [24, 'pk_bodyslam']],
     stones: { fire_stone: 'flareon', water_stone: 'vaporeon', thunder_stone: 'jolteon', moon_stone: 'umbreon' },
-    note: 'ふわふわのけもの。ほのお・みず・かみなり・つきの石を使うと、ちがうすがたに進化する。',
+    note: 'ふわふわのけもの。炎・みず・かみなり・つきの石を使うと、ちがうすがたに進化する。',
   }),
   flareon: P({
     rank: 'B', names: ['ブースタ', 'もえぞう', 'ほのかぜ', 'ファイ'],
     growth: { hp: 1.05, mp: 0.9, str: 1.5, def: 0.95, agi: 1.05, mag: 1.15, heal: 0.75 },
     learn: [[1, 'pk_ember'], ...BUI, [20, 'pk_flamethrower'], [30, 'm_blaze'], [38, 'pk_fireblast']],
-    note: 'ほのおのいしで進化したイーブイ。力がとても強く、ほのおの技で戦う。',
+    note: '炎のいしで進化したイーブイ。力がとても強く、炎の技で戦う。',
   }),
   vaporeon: P({
     rank: 'B', names: ['シャワ', 'みなも', 'アクア', 'しずく'],
@@ -134,7 +134,7 @@ export const FRIENDS_POKEMON = {
     rank: 'B', names: ['ブラッキ', 'つきよ', 'ルナ', 'よるまる'],
     growth: { hp: 1.35, mp: 0.9, str: 0.95, def: 1.4, agi: 0.95, mag: 0.85, heal: 1.0 },
     learn: [[1, 'm_tackle'], ...BUI.slice(0, 2), [12, 'pk_confuseray'], [20, 'pk_moonlight'], [26, 'pk_darkpulse'], [34, 'kabau']],
-    note: 'つきのいしで進化したイーブイ。とてもかたく、闇の技と、ふしぎな光で戦う。',
+    note: 'つきのいしで進化したイーブイ。とてもかたく、闇の技と、不思議な光で戦う。',
   }),
   // ───── 進化しない ─────
   snorlax: P({
@@ -151,7 +151,7 @@ export const FRIENDS_POKEMON = {
     learn: [[1, 'm_drain'], [3, 'pk_hypnosis'], [7, 'm_dark_bolt'], [12, 'pk_confuseray'], [18, 'pk_shadowball'], [24, 'manusa'], [30, 'pk_darkpulse'], [38, 'pk_psychic']],
     // 影の ゆうれい: 重い よろいや たては 持たない
     gear: { weapons: ['dagger', 'staff'], armor: ['cloth', 'robe'], shield: false, head: 'hat' },
-    note: 'いたずら好きの影のゆうれい。闇の技と、ねむらせる・混乱させる技が得意。',
+    note: 'いたずら好きの影の幽霊。闇の技と、ねむらせる・混乱させる技が得意。',
   }),
   // ───── まぼろし（SS）─────
   mew: P({
@@ -163,7 +163,7 @@ export const FRIENDS_POKEMON = {
     ],
     note: 'まぼろしの魔物。どんな技でも覚えられる。',
     // 図鑑・酒場の うわさの ヒント（素材配合。companions.js の recipeHint）
-    hint: 'ふしぎないでんし ＋ 進化したポケモン2ひき（リザードン・フシギバナ・カメックス・ライチュウ）',
+    hint: '不思議ないでんし ＋ 進化したポケモン2ひき（リザードン・フシギバナ・カメックス・ライチュウ）',
   }),
 };
 
@@ -174,7 +174,7 @@ export const BOLT_KIN = {
   any: ['thunder_imp', 'thunder_puff', 'sky_ray', 'ikazuchi_tiger', 'cloud_wyvern', 'thunder_dragon', 'pikachu', 'raichu', 'jolteon'],
 };
 export const FIRE_KIN = {
-  label: 'ほのおの魔物',
+  label: '炎の魔物',
   any: [
     'fire_imp', 'hinezumi', 'fire_hound', 'ember_bird', 'ember_wolf', 'magma_slime', 'lava_lizard', 'lamp', 'wisp_lamp', 'chibi_dragon',
     'phoenix', 'shadow_flame', 'candle_ghost', 'lamp_genie', 'blackflame_knight', 'charmander', 'charmeleon', 'charizard', 'flareon',

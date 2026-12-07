@@ -24,7 +24,7 @@ export function battleTactics(world, s, ctx, msg) {
   const self = who.type === 'human' && who.sid === s.id;
   const own = who.type === 'support' && who.owner === s.char.id;
   if (!self && !own) return no(`${a.name}の作戦は変えられない`);
-  if (self && t === 'manual') return no('自分の作戦に「めいれいさせろ」はない');
+  if (self && t === 'manual') return no('自分の作戦に「命令させろ」はない');
   // キャラに のこす（つぎの たたかいからも この さくせん）
   if (self) s.char.tactics = t;
   else {

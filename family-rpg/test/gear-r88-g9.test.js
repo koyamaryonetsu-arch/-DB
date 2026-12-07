@@ -90,7 +90,7 @@ test('G9: 品の 数（ドラゴンボール 35・ワンピース 39）。今 �
   assert.deepEqual(newIds('onepiece').filter((id) => ITEMS[id].grade === 'den').sort(), ['r88_op_enma', 'r88_op_hassaikai', 'r88_op_murakumo', 'r88_op_tact4', 'r88_op_yoru']);
 });
 
-test('G9: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）。顔の えんしゅつ 2つ', () => {
+test('G9: 使う 品は 全部 戦いで 動く（1回・MPなし）。顔の えんしゅつ 2つ', () => {
   const list = [...newIds('dragonball'), ...newIds('onepiece')].filter((id) => ITEMS[id].use);
   assert.equal(list.length, 12);
   for (const id of list) {
@@ -217,7 +217,7 @@ test('G9: そろい（ドラゴンボール 7つで 称号・ポタラは 2人�
 });
 
 // ───────────── ドラゴンボールの 宝箱と 神龍 ─────────────
-test('G9: ドラゴンボールの 宝箱は 7つの ダンジョン（YAIBA の 玉と べつの 場所）。神龍の さいだんは 星見の丘', () => {
+test('G9: ドラゴンボールの 宝箱は 7つの ダンジョン（YAIBA の 玉と べつの 場所）。神龍の 祭壇は 星見の丘', () => {
   assert.equal(DB_PLACES.length, 7);
   assert.equal(new Set(DB_PLACES.map((p) => p.map)).size, 7);
   for (const p of DB_PLACES) {
@@ -312,7 +312,7 @@ test('G9: 玉を 7つ 集めて 神龍の ねがい → 品を 1つ。玉は な
   assert.equal(grantWish(c, want, now, { addItem, removeItem }), false);
 });
 
-test('G9: ドラゴンレーダー … まだの 玉の 地方が しおりと さいだんで わかる', async () => {
+test('G9: ドラゴンレーダー … まだの 玉の 地方が しおりと 祭壇で わかる', async () => {
   const c = hero('warrior');
   c.chests = {};
   assert.ok(!shioriOf(c).tracks.some((t) => t.id === 'dballs'), 'はじめは 出ない');
@@ -342,7 +342,7 @@ test('G9: ドラゴンレーダー … まだの 玉の 地方が しおりと �
 });
 
 // ───────────── とびらと ライバル ─────────────
-test('G9: とびら 2まいと ライバル（5人ずつ・弱い 順・さいごは Lv100）', () => {
+test('G9: とびら 2まいと ライバル（5人ずつ・弱い 順・最後は Lv100）', () => {
   const dd = RIVAL_DOORS.find((d) => d.work === 'dragonball');
   const dp = RIVAL_DOORS.find((d) => d.work === 'onepiece');
   assert.ok(dd && dp);
@@ -406,7 +406,7 @@ test('G9: ガチャガチャ（2作品が ならぶ。ライバル・伝説・�
   for (const id of ['r88_db_zsword', 'r88_db_potara']) assert.ok(TM_R88_DEN.includes(id), id);
 });
 
-test('G9: 試練の ごほうび（スーパーサイヤ人3 → せん豆のふくろ・ゴム人間 → エースのぼうし）', () => {
+test('G9: 試練の ごほうび（スーパーサイヤ人3 → せん豆の袋・ゴム人間 → エースのぼうし）', () => {
   assert.equal(trialGiftOf('ss3'), 'r88_db_senzu');
   assert.equal(trialGiftOf('rubber'), 'r88_op_ace');
   for (const id of ['r88_db_senzu', 'r88_op_ace']) {

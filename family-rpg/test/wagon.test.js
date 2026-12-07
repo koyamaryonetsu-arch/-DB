@@ -136,7 +136,7 @@ test('馬車: パーティー ⇄ 馬車 ⇄ 酒場（装備・ならび・い�
   bot.send({ t: 'svc', kind: 'tavern', action: 'wagonWait', key: 'npc_poporo' });
   assert.deepEqual(c.wagonKeys, ['npc_rin']);
   assert.equal(pop.equip.weapon, null);
-  assert.equal(itemCount(c, staff), had + 1, '酒場で 待つ ときは 装備を ふくろへ');
+  assert.equal(itemCount(c, staff), had + 1, '酒場で 待つ ときは 装備を 袋へ');
   // 家族の キャラは 乗れない・4人まで
   bot.send({ t: 'svc', kind: 'tavern', action: 'toWagon', key: 'fam:zzz' });
   assert.equal(bot.msgs.filter((m) => m.t === 'svcRes').pop().ok, false);

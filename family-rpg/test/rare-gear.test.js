@@ -62,14 +62,14 @@ test('第35回 ★（強さ）: 店の 品は ★1。店では 買えない 品�
   assert.equal(starsOf('herb'), 0);
   // めずらしさ（★とは べつ。説明に 出す）
   assert.equal(rareWhereText('iron_sword'), '');
-  assert.equal(rareWhereText('kusanagi'), 'ひみつのダンジョンでしか手に入らない');
+  assert.equal(rareWhereText('kusanagi'), '秘密のダンジョンでしか手に入らない');
   assert.equal(rareWhereText('kagutsuchi'), '宝の洞窟でしか手に入らない');
-  assert.equal(rareWhereText('flame_sword'), 'ふしぎな鍛冶で作る');
+  assert.equal(rareWhereText('flame_sword'), '不思議な鍛冶で作る');
   assert.equal(rareWhereText('stardust_sword'), '店では買えない');
   assert.equal(rareWhereText('akagane_sword'), 'ふつうには手に入らない');
   const d = itemDetail('kusanagi');
   assert.match(d, /強さ ★★★★（ランク8）/);
-  assert.match(d, /ひみつのダンジョンでしか手に入らない/);
+  assert.match(d, /秘密のダンジョンでしか手に入らない/);
   assert.match(itemDetail('iron_sword'), /店の品（★1）なので、きたえられない/);
   assert.doesNotMatch(itemDetail('power_ring'), /きたえられない/, 'アクセサリーは もともと きたえない');
   // 名前: 店の 品は ★も 色も つけない（一覧が ★だらけに ならない）。色は めずらしさ・★は 強さ
@@ -78,7 +78,7 @@ test('第35回 ★（強さ）: 店の 品は ★1。店では 買えない 品�
   assert.match(rareNameHtml('nyoibo'), /class="rar r4">にょいぼう<span class="rs">★★★</);
 });
 
-test('レア装備: 約100こ。名前は かぶらず、読みがな・説明・手に入る 所が ある。★5は ひみつのダンジョンだけ', () => {
+test('レア装備: 約100こ。名前は かぶらず、読みがな・説明・手に入る 所が ある。★5は 秘密のダンジョンだけ', () => {
   // 第65回 C: 深い 宝の洞窟（地図 Lv26〜35）の ★5 を 18こ 足した
   // 第74回 C: だん14 の 6こで 148こ
   assert.ok(NEW.length >= 95 && NEW.length <= 150, `${NEW.length}こ`);
@@ -107,7 +107,7 @@ test('レア装備: 約100こ。名前は かぶらず、読みがな・説明�
   assert.ok(ITEMS.yata_mirror.def > best((it) => it.type === 'shield', 'def'));
 });
 
-test('レア度の 色: ★1 緑〜★5 金と にじ。くらい まどの 上で 読みやすい（コントラスト 7 いじょう）', () => {
+test('レア度の 色: ★1 緑〜★5 金と にじ。くらい まどの 上で 読みやすい（コントラスト 7 以上）', () => {
   const css = readFileSync(new URL('../public/css/style.css', import.meta.url), 'utf8');
   const lum = (hex) => {
     const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -145,7 +145,7 @@ test('店: レア装備は 売らない（★なし だけ）', () => {
   for (const t of STAR_TRADES) assert.ok(!ITEMS[t.item]?.src, t.item);
 });
 
-test('宝の洞窟: 地図の 名前に ちなんだ 装備が 出る（大地・岩・まぼろし・ねむり・ひみつ・古代・氷・炎）', () => {
+test('宝の洞窟: 地図の 名前に ちなんだ 装備が 出る（大地・岩・まぼろし・ねむり・秘密・古代・氷・炎）', () => {
   const rng = makeRng(31);
   for (const [theme, th] of Object.entries(TM_THEMES)) {
     for (const word of th.words) {
@@ -231,7 +231,7 @@ test('宝の洞窟: こうふくの靴は ある ときだけ・主の 宝箱で
   }
 });
 
-test('ひみつのダンジョン: 専用の ★4〜★5 は ここだけ。深いほど 強く、5階ごとの ごほうびにも 入る', () => {
+test('秘密のダンジョン: 専用の ★4〜★5 は ここだけ。深いほど 強く、5階ごとの ごほうびにも 入る', () => {
   const SD = new Set(rareIds('sd'));
   assert.ok(SD.size >= 15);
   // ほかでは 出ない（宝の洞窟・魔物・ボス・店）

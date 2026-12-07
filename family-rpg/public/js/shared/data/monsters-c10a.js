@@ -40,7 +40,7 @@ export const MONSTERS_C10A = {
     race: 'dragon', size: 'm', hit: 'bite', region: 6,
     resist: { fire: 0.3, ice: 1.4, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['toku_herb', 10], rare: ['c7i_snow_mail', 80] },
     actions: [{ w: 3, id: 'm10r_lz_bite' }, { w: 2, id: 'm10r_lz_spit', cond: 'notRecent:m10r_lz_spit' }, { w: 1, id: 'm10r_lz_tail' }, { w: 1, id: 'attack' }],
-    desc: '古い道の、石のすきまにすむマグマトカゲ。せなかのひびが、むかしより赤く光っている。氷がよく効く。',
+    desc: '古い道の、石のすきまにすむマグマトカゲ。背中のひびが、むかしより赤く光っている。氷がよく効く。',
   },
   // ねっぷうぷるりん: マグマぷるりんの 色ちがい（だいだい色 → 明るい 黄色）
   c10r_slime: {
@@ -56,7 +56,7 @@ export const MONSTERS_C10A = {
     race: 'beast', size: 'l', hit: 'smash', region: 6,
     resist: { fire: 0.4, ice: 1.35, wind: 0.9, bolt: 1.2, light: 1.0, dark: 1.0, poison: 0.3, sleep: 0.3, confuse: 0.4 }, drops: { common: ['land_shard', 12], rare: ['c7i_snow_spear', 80] },
     actions: [{ w: 3, id: 'm10r_tt_bash' }, { w: 2, id: 'm10r_tt_shell', cond: 'notRecent:m10r_tt_shell' }, { w: 1, id: 'm10r_tt_quake' }, { w: 1, id: 'attack' }],
-    desc: 'せなかに、黒い石のこうらをしょったカメ。こうらのすきまから、ようがんが光っている。氷と雷がよく効く。',
+    desc: '背中に、黒い石のこうらをしょったカメ。こうらのすきまから、溶岩が光っている。氷と雷がよく効く。',
   },
   // ほのおのつぼ: 昔の 人が 古い 道に 置いた 火の つぼ。中から 小さな 火の 顔が のぞく（新しい 絵）
   c10r_pot: {
@@ -64,7 +64,7 @@ export const MONSTERS_C10A = {
     race: 'material', size: 'm', hit: 'magic', region: 6,
     resist: { fire: 0.2, ice: 1.2, wind: 1.0, bolt: 1.0, blast: 1.35, light: 1.0, dark: 1.0, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['magic_water', 14], rare: ['c7i_snow_boomerang', 80] },
     actions: [{ w: 3, id: 'm10r_pt_bonk' }, { w: 2, id: 'm10r_pt_fire', cond: 'notRecent:m10r_pt_fire' }, { w: 1, id: 'm10r_pt_smoke', cond: 'notRecent:m10r_pt_smoke' }, { w: 1, id: 'attack' }],
-    desc: '昔の人が、古い道においた火のつぼ。中から、小さな火の顔がのぞいている。ばくはつが効く。',
+    desc: '昔の人が、古い道においた火のつぼ。中から、小さな火の顔がのぞいている。爆発が効く。',
   },
 
   // ── 緑: 大地の下の 根の国（Lv106〜107）──
@@ -135,7 +135,7 @@ export const MONSTERS_C10A = {
       monK: { hp: -0.1263, atk: 0.0422 },
     },
     actions: [{ w: 2, id: 'm10t_arm' }, { w: 3, id: 'm10t_steam' }, { w: 2, id: 'm10t_flame' }],
-    desc: 'たまごの形の体に、大きなゴーグル。ばねのようなひげの科学者。ドリルのメカで、熱の間の岩をほっていた。',
+    desc: '卵の形の体に、大きなゴーグル。ばねのようなひげの科学者。ドリルのメカで、熱の間の岩をほっていた。',
   },
 
   // ── 緑の 中ボス: カビだんしゃく モルド と カビカビ号（かれた 大木の 前。Lv108）──

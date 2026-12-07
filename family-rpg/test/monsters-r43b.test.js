@@ -242,7 +242,7 @@ test('おうぎを 覚える: しゅぞくの 系統で Lv30・45・60（monster
   assert.ok(ups.some((u) => (u.learned || []).includes('og_slime_dive')));
 });
 
-test('おうぎを 戦いで 使える（24の 技 ぜんぶ。エラーが 出ない・MPを 使う）', () => {
+test('おうぎを 戦いで 使える（24の 技 全部。エラーが 出ない・MPを 使う）', () => {
   for (const race of RACES) {
     const sp = Object.keys(MONSTER_FRIENDS).find((x) => MONSTERS[x]?.race === race);
     for (const [, id] of ougiLearn(race)) {

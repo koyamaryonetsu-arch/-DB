@@ -101,7 +101,7 @@ test('2人の うち 1人だけでは 進まない・2人とも 読むと 進む
   assert.ok(b.time > time);
 });
 
-test('オートの 人は 待たない・とちゅうで オートに した 人・つながりが 切れた 人（オートに なる）は 外れる', () => {
+test('オートの 人は 待たない・途中で オートに した 人・つながりが 切れた 人（オートに なる）は 外れる', () => {
   const b = battle('trio', { humans: 1, autoHumans: 1 });
   const t = firstTalk(b);
   b.talkRead('p1', t.talk);
@@ -176,7 +176,7 @@ test('攻撃の イベントは 止まらない（会話の しるしが ない�
   assert.ok(atk > 3, `攻撃 ${atk}`);
 });
 
-test('第3章 第4幕: 女王の はじめの ことば・名前を よぶ 番・八つめの 音の 場面は 会話', () => {
+test('第3章 第4幕: 女王の はじめの 言葉・名前を よぶ 番・八つめの 音の 場面は 会話', () => {
   const b = battle('queen', { humans: 1 });
   const t = firstTalk(b);
   assert.ok(t.lines.some((l) => l.startsWith('女王「')), t.lines.join('/'));
@@ -214,7 +214,7 @@ test('第3章 第4幕: 女王の はじめの ことば・名前を よぶ 番�
   assert.equal(b.talk, null);
 });
 
-test('第3章 第4幕: 女王の 戦いを 人が 読みながら さいごまで（会話の たびに 読み終わりを 送る）', () => {
+test('第3章 第4幕: 女王の 戦いを 人が 読みながら 最後まで（会話の たびに 読み終わりを 送る）', () => {
   const b = battle('queen', { humans: 2, seed: 7 });
   let n = 0;
   for (let t = 0; t < 40 * 60 * 1000 && !b.over; t += 50) {
@@ -227,14 +227,14 @@ test('第3章 第4幕: 女王の 戦いを 人が 読みながら さいごま�
   assert.ok(b.over || b.time > 0);
 });
 
-test('第3章 第2幕: オボロの はじめの ことばは 会話（第3部の ボス もう1体）', () => {
+test('第3章 第2幕: オボロの はじめの 言葉は 会話（第3部の ボス もう1体）', () => {
   const b = battle('oboro', { humans: 1 });
   const t = firstTalk(b);
   assert.ok(t.lines.some((l) => l.startsWith('オボロ「')), t.lines.join('/'));
   assert.ok(b.talk);
 });
 
-test('とちゅうから 入った 人は 今の 会話を 待たない（joinAlly）', () => {
+test('途中から 入った 人は 今の 会話を 待たない（joinAlly）', () => {
   const b = battle('trio', { humans: 1 });
   const t = firstTalk(b);
   const party = ch9Party('trio', LV9.trio);
@@ -244,7 +244,7 @@ test('とちゅうから 入った 人は 今の 会話を 待たない（joinAl
   assert.equal(b.talk, null);
 });
 
-test('サーバー・ひとりで 遊ぶ サイトの 世界は talkWait（テストの 世界は 待たない）', () => {
+test('サーバー・一人で 遊ぶ サイトの 世界は talkWait（テストの 世界は 待たない）', () => {
   const main = readFileSync(new URL('../server/main.js', import.meta.url), 'utf8');
   const off = readFileSync(new URL('../public/js/client/offline.js', import.meta.url), 'utf8');
   assert.match(main, /talkWait: true/);

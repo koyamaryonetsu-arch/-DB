@@ -72,7 +72,7 @@ import { FIXED_ENCOUNTERS } from './data/encounters.js';
 //   desc … 作戦を えらぶ 画面の 1行の せつめい（menu.js・battle.js）
 export const TACTICS = {
   balanced: { name: 'バッチリがんばれ', desc: 'よく効く技で戦う。HP5わり以下で回復。強くする技などはボス戦で大事な物が切れた時だけ', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, support: 'few' },
-  aggressive: { name: 'ガンガンいこうぜ', desc: '回復も強くする技も使わない。いちばん大きなダメージの攻撃だけ（弱点もねらう）', mode: 'aggressive', healAt: 0, mpWeight: 0, support: 'none' },
+  aggressive: { name: 'ガンガンいこうぜ', desc: '回復も強くする技も使わない。一番大きなダメージの攻撃だけ（弱点もねらう）', mode: 'aggressive', healAt: 0, mpWeight: 0, support: 'none' },
   heal: { name: 'いのちだいじに', desc: 'HPが9わり以下の仲間がいたら回復を先にする。ほかはバッチリがんばれと同じ', mode: 'heal', healAt: 0.9, mpWeight: 0.04, costK: 3, hardMp: true, support: 'few', healFirst: true },
   // 第111回 A班: 新しい 作戦（第110回 まで の バッチリがんばれ と 同じ えらび方。強くする・弱くする 技を 多く 使う）
   variety: { name: 'いろいろやろうぜ', desc: '強くする技・弱くする技・ねむらせる技などもまぜて戦う。HP5わり以下で回復', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, support: 'many', buffs: true, debuffs: true },

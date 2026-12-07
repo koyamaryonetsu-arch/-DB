@@ -51,7 +51,7 @@ test('エラーの きろく: 大きく なったら error-log.old.txt に う�
   assert.equal(bad.write(['x']), true);
 });
 
-test('Tailscale の ようす: ログインが 切れた・OFF・動いていない・期限が ちかい ときに 注意を 出す', async () => {
+test('Tailscale の 様子: ログインが 切れた・OFF・動いていない・期限が ちかい ときに 注意を 出す', async () => {
   const now = Date.parse('2026-10-06T00:00:00Z');
   const json = (o) => async () => ({ out: JSON.stringify(o) });
   const st = (o) => tailscaleState({ runImpl: json(o), candidates: ['tailscale'] });
@@ -177,7 +177,7 @@ test('外出先の アドレス（Funnel）が インターネットの DNS に 
 
 test('外出先用の 設定の アドレスが、今の PC の 名前と ちがう（Tailscale で 名前を かえた）ときに 知らせる', async () => {
   const st = await tailscaleState({ runImpl: async () => ({ out: JSON.stringify({ BackendState: 'Running', Self: { DNSName: 'Kizuna.tailabcd.ts.net.' } }) }), candidates: ['tailscale'] });
-  assert.equal(st.dnsName, 'kizuna.tailabcd.ts.net', 'さいごの 点を とって 小文字に');
+  assert.equal(st.dnsName, 'kizuna.tailabcd.ts.net', '最後の 点を とって 小文字に');
   const w = funnelNameWarning('https://pc.tailabcd.ts.net', st.dnsName);
   assert.match(w[0], /https:\/\/pc\.tailabcd\.ts\.net/);
   assert.match(w[0], /https:\/\/kizuna\.tailabcd\.ts\.net/);

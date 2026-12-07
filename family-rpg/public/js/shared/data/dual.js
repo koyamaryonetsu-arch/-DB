@@ -102,11 +102,11 @@ const LINE = [...ANY];
 
 // 組の なまえ（メニューの 一覧で 見せる）。タグの 組は タグの 名前（下で 足す）
 export const DUAL_GROUP_NAMES = new Map([
-  [KI, 'サイヤ人か木の葉の忍びの技'], [GOMU, 'ゴムの技'], [OKAN, 'おかんの技'], [NEET, 'ニートの技'], [FACILITY, '設備の技'], [MAOU, '魔王の技'], [HAKAI, 'はかい神の技'],
+  [KI, 'サイヤ人か木の葉の忍びの技'], [GOMU, 'ゴムの技'], [OKAN, 'おかんの技'], [NEET, 'ニートの技'], [FACILITY, '設備の技'], [MAOU, '魔王の技'], [HAKAI, '破壊神の技'],
   [POLICE, '警察官の技'], [FIRE_DEPT, '消防士の技'], [BOSS, '上司の技'], [STREAM, '配信の技'], [GAME, 'ゲームの技'],
   [KAPPA, 'カッパの技'], [UESAMA, '将軍の技'], [SAMURAI, 'サムライの技'], [ESPER, '超能力の技'], [CREATOR, 'クリエイターの技'],
   [HITEN, '飛天御剣流の技'], [TAMER, '魔物使いの技'], [MONSTER_ALLY, 'モンスターの仲間'],
-  [KAITO, '手品とかいとうの技'], [SAILOR, '美少女戦士の技'], [HOMEROOM, '3年B組の担任の技'],
+  [KAITO, '手品と怪盗の技'], [SAILOR, '美少女戦士の技'], [HOMEROOM, '3年B組の担任の技'],
   [HERO_LINE, '勇者の系統'], [ANY, 'どの職業でも'], [LINE, '4人とも同じ職業か同じ系統'],
 ]);
 for (const [list, g] of TAG_GROUP) DUAL_GROUP_NAMES.set(list, g.name);
@@ -205,9 +205,9 @@ export const DUAL_TECHS = {
     desc: '設備のプロが、建物をまるごと新しくする。敵全体に冷たい風、仲間全員は気持ちよく回復する。', anim: 'aircon',
   },
   dt_hametsu: {
-    name: 'カラミティはかい玉', kana: 'からみてぃはかいだま', need: [MAOU, HAKAI], mp: [16, 16], target: 'enemies', spell: true, element: 'dark',
+    name: 'カラミティ破壊玉', kana: 'からみてぃはかいだま', need: [MAOU, HAKAI], mp: [16, 16], target: 'enemies', spell: true, element: 'dark',
     parts: [{ type: 'power', kind: 'magic', element: 'dark', k: 0.85 }],
-    desc: '魔王の光のかべと、はかい神の力を1つの玉にまとめる。敵全体に闇の大ダメージ。', anim: 'hakai_ball',
+    desc: '魔王の光のかべと、破壊神の力を1つの玉にまとめる。敵全体に闇の大ダメージ。', anim: 'hakai_ball',
   },
   dt_hikari_yami: {
     name: '光と闇', kana: 'ひかりとやみ', need: [T.light, T.dark], mp: [12, 12], target: 'enemy', spell: true, element: 'void',
@@ -233,17 +233,17 @@ export const DUAL_TECHS = {
     parts: [
       { type: 'revive', pct: 0.4 }, { type: 'heal', pct: 0.45, k: 0.5 },
       { type: 'cure', statuses: ['poison', 'sleep', 'confuse', 'paralyze', 'blind', 'silence'] },
-      { type: 'power', target: 'enemies', kind: 'phys', element: 'water', k: 0.45, say: '消防車がいっせい放水！' },
+      { type: 'power', target: 'enemies', kind: 'phys', element: 'water', k: 0.45, say: '消防車が一斉放水！' },
     ],
     desc: 'パトカー・消防車・救急車が、いっぺんにかけつけた！たおれた仲間も起きて、仲間全員が回復し、状態異常も治る。敵全体には放水。', anim: 'siren',
   },
   dt_oosouji: {
-    name: '大そうじ大作戦', kana: 'おおそうじだいさくせん', need: [OKAN, NEET, T.kid], mp: [6, 6, 6], target: 'enemies', funny: true,
+    name: '大掃除大作戦', kana: 'おおそうじだいさくせん', need: [OKAN, NEET, T.kid], mp: [6, 6, 6], target: 'enemies', funny: true,
     parts: [
       { type: 'power', kind: 'phys', k: 0.7, dispel: true, say: '「ほら、あんたたちも手伝いなさい！」' },
       { type: 'banish', chance: 0.3, msg: '{t}はゴミぶくろに入れられた！', failMsg: '{t}は、ゴミぶくろからはい出した！' },
     ],
-    desc: 'おかんの号令で、家じゅう大そうじ！敵全体をはたいて、強くなった力を消す。ゴミぶくろに入れられてしまう敵もいる。', anim: 'hit_all',
+    desc: 'おかんの号令で、家じゅう大掃除！敵全体をはたいて、強くなった力を消す。ゴミぶくろに入れられてしまう敵もいる。', anim: 'hit_all',
   },
   dt_ogori: {
     name: '部長のおごりだ！', kana: 'ぶちょうのおごりだ', need: [BOSS, T.work, T.cook], mp: [12, 4, 4], target: 'allies', funny: true,
@@ -259,13 +259,13 @@ export const DUAL_TECHS = {
       { type: 'power', kind: 'magic', element: 'light', k: 0.65, say: 'コメントがあらしのようにふってきた！' },
       { type: 'buff', target: 'allies', stats: ['atk', 'agi'], mult: 1.4, dur: 40 }, { type: 'mpHeal', target: 'allies', base: [3, 6] },
     ],
-    desc: '配信者とゲーマーとアイドルの、ゆめのコラボ配信！敵全体にコメントのあらし。仲間全員の攻撃力と素早さが上がり、MPも少し回復する。', anim: 'camera',
+    desc: '配信者とゲーマーとアイドルの、ゆめのコラボ配信！敵全体にコメントの嵐。仲間全員の攻撃力と素早さが上がり、MPも少し回復する。', anim: 'camera',
   },
   // ───────── 4人技 ─────────
   dt_zenin: {
     name: '全員集合', kana: 'ぜんいんしゅうごう', need: [LINE, LINE, LINE, LINE], team: 'line', mp: [10, 10, 10, 10], target: 'enemies', funny: true,
-    parts: [{ type: 'power', kind: 'phys', k: 0.85, say: '「全員集合！」4人がいっせいにとびかかった！' }],
-    desc: '「全員集合！」同じ職業か、同じ基本職から分かれた職業の4人が、いっせいに敵におそいかかる。敵全体に大ダメージ。', anim: 'hit_all',
+    parts: [{ type: 'power', kind: 'phys', k: 0.85, say: '「全員集合！」4人が一斉にとびかかった！' }],
+    desc: '「全員集合！」同じ職業か、同じ基本職から分かれた職業の4人が、一斉に敵におそいかかる。敵全体に大ダメージ。', anim: 'hit_all',
   },
   dt_kazoku_kaigi: {
     name: '家族会議', kana: 'かぞくかいぎ', need: [OKAN, T.work, T.kid, T.home], mp: [8, 8, 8, 8], target: 'enemies', funny: true,
@@ -287,7 +287,7 @@ export const DUAL_TECHS = {
     // 第87回 D班: oncePerBattle … 1つの 戦いで 1度だけ（家族が えらんだ。battle-dual.js の onceUsed）
     name: 'ミナデイン', kana: 'みなでいん', need: [HERO_LINE, ANY, ANY, ANY], mp: [20, 12, 12, 12], target: 'enemy', spell: true, element: 'bolt', bossCap: 0.42, oncePerBattle: true,
     parts: [{ type: 'power', kind: 'magic', element: 'bolt', k: 1.4, say: 'みんなの力が、1つの大きな雷になった！' }],
-    desc: '勇者が天にかかげた手に、仲間みんなの力が集まる。勇者の系統の人が1人いれば、あとの3人はだれでもよい。敵1体に、合体技でいちばん強い雷をおとす。1回の戦いに1度だけ。', anim: 'minadein',
+    desc: '勇者が天にかかげた手に、仲間みんなの力が集まる。勇者の系統の人が1人いれば、あとの3人はだれでもよい。敵1体に、合体技で一番強い雷をおとす。1回の戦いに1度だけ。', anim: 'minadein',
   },
 };
 
@@ -301,7 +301,7 @@ const R27_DUALS = {
       { type: 'power', kind: 'magic', element: 'deduce', k: 1.15, say: '「犯人は…おまえだ！」なぞの組織の仲間まで、思わずうなずいた！' },
       { type: 'debuff', stat: 'def', mult: 0.7, dur: 40, chance: 0.85 },
     ],
-    desc: '名探偵が、ビシッと指をさす。「おまえが犯人だ！」敵1体のいちばんの弱点を見抜いて大ダメージをあたえ、守備力も下げる。', anim: 'holy',
+    desc: '名探偵が、ビシッと指をさす。「おまえが犯人だ！」敵1体の一番の弱点を見抜いて大ダメージをあたえ、守備力も下げる。', anim: 'holy',
   },
   dt_nantoka: {
     name: 'なんとかしてよ〜！', kana: 'なんとかしてよ', need: [T.machine, T.home], mp: [8, 6], target: 'enemies', funny: true,
@@ -325,10 +325,10 @@ const R27_DUALS = {
       { type: 'power', kind: 'phys', k: 0.8, points: 1.2, say: '「今日はポイント10倍よ！」おかんの目の色が変わった！' },
       { type: 'mpHeal', target: 'allies', base: [6, 10] },
     ],
-    desc: '「今日はポイント10倍デー！」おかんが楽天カードで買いまくる。敵全体にカードのあらし。当てた敵のお金がたくさんもらえて、仲間全員のMPも少し回復する。', anim: 'cards',
+    desc: '「今日はポイント10倍デー！」おかんが楽天カードで買いまくる。敵全体にカードの嵐。当てた敵のお金がたくさんもらえて、仲間全員のMPも少し回復する。', anim: 'cards',
   },
   dt_nichirin: {
-    name: '日輪の大ほのお', kana: 'にちりんのおおほのお', need: [T.sword, T.fire], mp: [10, 10], target: 'enemy', element: 'fire',
+    name: '日輪の大炎', kana: 'にちりんのおおほのお', need: [T.sword, T.fire], mp: [10, 10], target: 'enemy', element: 'fire',
     parts: [{ type: 'power', kind: 'phys', element: 'fire', k: 1.2, hits: 3 }],
     desc: '剣士の太刀に、仲間の炎をまとわせる。日輪のような大きなほのおで、敵1体に炎の大ダメージ。', anim: 'fire_tornado',
   },
@@ -422,12 +422,12 @@ const R33_DUALS = {
       { type: 'power', kind: 'magic', element: 'deduce', k: 1.15, say: '「その予告状、読みといたよ」「さすがは名探偵」…なぜか2人は、同じ敵をねらった！' },
       { type: 'atbSet', sub: 45, chance: 0.55, msg: '{t}は、2人のかけひきに見とれている！', failMsg: '{t}は、目をそらした。' },
     ],
-    desc: 'かいとうと名探偵、月夜のちえくらべ。敵1体のいちばんの弱点を見抜いて大ダメージ。見とれて動けなくなることもある。', anim: 'holy',
+    desc: '怪盗と名探偵、月夜のちえくらべ。敵1体の一番の弱点を見抜いて大ダメージ。見とれて動けなくなることもある。', anim: 'holy',
   },
   dt_reform: {
     name: '一晩で大リフォーム', kana: 'ひとばんでだいりふぉーむ', need: [T.alchemy, FACILITY], mp: [8, 8], target: 'enemies', funny: true,
     parts: [
-      { type: 'power', kind: 'phys', k: 0.85, say: '錬金術師が錬成して、設備のプロが組み立てる。地面から、鉄のはしらがつぎつぎと突き出した！' },
+      { type: 'power', kind: 'phys', k: 0.85, say: '錬金術師が錬成して、設備のプロが組み立てる。地面から、鉄のはしらが次々と突き出した！' },
       { type: 'buff', target: 'allies', stat: 'def', mult: 1.45, dur: 40 },
     ],
     desc: '錬金術と設備のプロの力で、まわりを一晩で大リフォーム。敵全体を鉄のはしらで突き上げて、仲間全員の守備力が大きく上がる。', anim: 'quake',
@@ -449,10 +449,10 @@ const R33_DUALS = {
   dt_hippogriff: {
     name: 'ヒッポグリフの空の旅', kana: 'ひっぽぐりふのそらのたび', need: [T.sky, T.monster], mp: [8, 8], target: 'enemies', element: 'wind',
     parts: [
-      { type: 'power', kind: 'phys', element: 'wind', k: 0.8, say: 'おじぎをすると、つばさのある魔物が背中に乗せてくれた！' },
-      { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、つばさの風でふきとばされた！', failMsg: '{t}は、ふんばった！' },
+      { type: 'power', kind: 'phys', element: 'wind', k: 0.8, say: 'おじぎをすると、翼のある魔物が背中に乗せてくれた！' },
+      { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、翼の風でふきとばされた！', failMsg: '{t}は、ふんばった！' },
     ],
-    desc: 'つばさのある魔物に乗って、空をとべる人が大空をかける。敵全体に風のダメージ。ふきとばされて動けなくなる敵もいる。', anim: 'wind2',
+    desc: '翼のある魔物に乗って、空をとべる人が大空をかける。敵全体に風のダメージ。ふきとばされて動けなくなる敵もいる。', anim: 'wind2',
   },
   dt_sotsugyou: {
     name: '旅立ちの日に', kana: 'たびだちのひに', need: [HOMEROOM, T.school, T.school], mp: [16, 8, 8], target: 'allies',
@@ -470,7 +470,7 @@ const R35_DUALS = {
   dt_oozora: {
     name: '大空のさんぽ', kana: 'おおぞらのさんぽ', need: [T.sky, T.sky], mp: [8, 8], target: 'enemies', element: 'wind',
     parts: [
-      { type: 'power', kind: 'phys', element: 'wind', k: 0.75, say: '2人は、雲の上まで舞い上がった！そこから、いっきにまいおりる！' },
+      { type: 'power', kind: 'phys', element: 'wind', k: 0.75, say: '2人は、雲の上まで舞い上がった！そこから、一気にまいおりる！' },
       { type: 'buff', target: 'allies', stat: 'agi', mult: 1.4, dur: 40 },
     ],
     desc: '空をとべる2人が、いっしょに大空をさんぽ。雲の上から敵全体にまいおりて風のダメージ。仲間全員の素早さも上がる。', anim: 'wind2',
@@ -488,7 +488,7 @@ const R35_DUALS = {
   dt_kagebunshin: {
     name: '忍びの影分身', kana: 'しのびのかげぶんしん', need: [T.shinobi, T.shinobi], mp: [8, 8], target: 'enemies',
     parts: [
-      { type: 'power', kind: 'phys', k: 0.75, hits: 3, say: '影分身が、つぎつぎとふえていく！' },
+      { type: 'power', kind: 'phys', k: 0.75, hits: 3, say: '影分身が、次々とふえていく！' },
       { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、本物がどれかわからない！', failMsg: '{t}は、本物を見抜いた！' },
     ],
     desc: '忍びの2人が、何十人にも分身する。敵全体を3回ずつ切りつけて、まよった敵は動きがおそくなる。', anim: 'slash_multi',
@@ -507,7 +507,7 @@ const R35_DUALS = {
     desc: '仲間がよんだ雷を剣で受け止めて、そのまま斬りつける。敵1体に雷の大ダメージ。', anim: 'mahouken',
   },
   dt_fubuki: {
-    name: 'ふぶきの大うず', kana: 'ふぶきのおおうず', need: [T.ice, T.wind], mp: [7, 7], target: 'enemies', element: 'ice',
+    name: '吹雪の大うず', kana: 'ふぶきのおおうず', need: [T.ice, T.wind], mp: [7, 7], target: 'enemies', element: 'ice',
     parts: [
       { type: 'power', kind: 'magic', element: 'ice', k: 0.6, say: '冷たい風が、大きなうずになった！' },
       { type: 'atbSet', sub: 30, chance: 0.4, msg: '{t}は、こごえて動けない！', failMsg: '{t}は、ふるえながらも動いた。' },
@@ -525,7 +525,7 @@ const R35_DUALS = {
   dt_gyakuten: {
     name: '9回ウラの大逆転', kana: 'きゅうかいうらのだいぎゃくてん', need: [T.sport, T.kid], mp: [8, 6], target: 'enemy', funny: true,
     parts: [{ type: 'power', kind: 'phys', k: 1.15, ignoreDef: 0.2, say: '「打ったー！大きい、大きい…入ったー！」' }],
-    desc: 'スポーツの得意な人が、子どものおうえんを背中に受けて、最後の大一番。敵1体に、守りの固い敵にも少し効く大ダメージ。', anim: 'bat_swing',
+    desc: 'スポーツの得意な人が、子どもの応援を背中に受けて、最後の大一番。敵1体に、守りの固い敵にも少し効く大ダメージ。', anim: 'bat_swing',
   },
   dt_oodate: {
     name: '守りの大たて', kana: 'まもりのおおたて', need: [T.guard, T.heal], mp: [8, 8], target: 'allies',
@@ -547,7 +547,7 @@ const R35_DUALS = {
       { type: 'power', kind: 'magic', element: 'light', k: 0.8, say: '「変身！」3人の決めポーズが、ぴったりそろった！' },
       { type: 'buff', target: 'allies', stats: ['atk', 'def'], mult: 1.4, dur: 40 },
     ],
-    desc: '変身できる3人が、いっせいに変身！敵全体に光のダメージ。仲間全員の攻撃力と守備力も上がる。', anim: 'holy',
+    desc: '変身できる3人が、一斉に変身！敵全体に光のダメージ。仲間全員の攻撃力と守備力も上がる。', anim: 'holy',
   },
   dt_omatsuri: {
     name: '町のお祭り', kana: 'まちのおまつり', need: [T.cook, T.stage, T.money], mp: [8, 8, 8], target: 'allies', funny: true,

@@ -98,7 +98,7 @@ export const PHANTOM_JOBS = {
     conds: [{ use: ['debuff'], goal: 1000, text: '敵を弱くする技（しかるなど）を1000回使う' }, { stat: 'heal', goal: 50000, text: '回復量の合計5万' }],
   },
   chaos_creator: {
-    name: 'はかいと創造の神', masters: ['hakaishin', 'creator'],
+    name: '破壊と創造の神', masters: ['hakaishin', 'creator'],
     conds: [{ stat: 'big5000', goal: 50, text: '1回で5000以上のダメージを50回あたえる' }],
   },
   dream_stadium: {
@@ -120,7 +120,7 @@ export const PHANTOM_JOBS = {
   },
   // 第86回 A班（docs/plan-r86-phantom-a.md。タグの きめ方は 下の tagsOf の さいご）
   yokai_bridge: {
-    name: '人とようかいの架け橋', masters: ['bakuryuha', 'jigoku_sensei'],
+    name: '人と妖怪の架け橋', masters: ['bakuryuha', 'jigoku_sensei'],
     conds: [{ use: ['kabau'], goal: 500, text: 'かばう・守る技を500回使う' }, { use: ['yokai'], goal: 500, text: 'つめ・風・おにの手の技を500回使う' }],
   },
   ryujin_kenshi: {

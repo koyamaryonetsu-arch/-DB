@@ -11,7 +11,7 @@ export const FRIENDS_PHANTOM = {
     growth: { hp: 0.95, mp: 0.9, str: 1.1, def: 0.9, agi: 1.3, mag: 1.0, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm_gc_dive'], [9, 'm_gc_feather'], [14, 'baikiruto'], [20, 'm_gc_wing']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: 'hat' },
-    note: '黒い雲をまとった大きなカラス。仲間になると、風のつばさであおいでくれる。',
+    note: '黒い雲をまとった大きなカラス。仲間になると、風の翼であおいでくれる。',
   },
   mill_keeper: {
     rate: 1 / 20, names: ['クルクル', 'フウシャ', 'ミル', 'ぐるん'],

@@ -39,7 +39,7 @@ const flagsOf = (...l) => Object.fromEntries(l.map((k) => [k, true]));
 const P2_END = '第2部　完！第3部へ（続きはアップデートで！）';
 
 // ───────────── 名前の 約束（9-4）─────────────
-test('名前の 約束: 一本の 線の フラグの 順・STORY_STEPS の さいご（c8_solitus の うしろ）', () => {
+test('名前の 約束: 一本の 線の フラグの 順・STORY_STEPS の 最後（c8_solitus の うしろ）', () => {
   const line = ['c9_festival', 'c9_night', 'c9_starfall', 'c9_child', 'c9_trio', 'c9_stairs', 'c9_b1', 'c9_b2', 'c9_b3', 'c9_trial', 'c9_fork', 'c9_act1'];
   assert.deepEqual(C9A_LINE, line);
   // 第91回 A班: 第2幕の 一本の 線（maps/c9b-flags.js の C9B_LINE）が 第1幕の うしろに
@@ -70,7 +70,7 @@ test('名前の 約束: 一本の 線の フラグの 順・STORY_STEPS の さ�
   assert.equal(new Set(STORY_STEPS).size, STORY_STEPS.length, 'フラグは 1回ずつ');
 });
 
-test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・星の子・だいじな 物・曲・タイルの わく', () => {
+test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・星の子・大事な 物・曲・タイルの わく', () => {
   assert.deepEqual(Object.values(C9A_PREP), ['c9_prep_flower', 'c9_prep_lamp', 'c9_prep_story']);
   assert.deepEqual(C9A_LAMPS, ['c9_lamp1', 'c9_lamp2', 'c9_lamp3', 'c9_lamp4']);
   assert.deepEqual(C9A_SECRETS, ['c9_secret1', 'c9_secret2']);
@@ -106,7 +106,7 @@ test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・
   assert.ok(used.filter((v) => v > 700 && v <= 740).every((v) => v >= 701), '第3章 第3幕の タイルは 701〜740（第103回 A班）');
   // 第104回 A班: 第3章 第4幕の タイル 741〜780（C11D_）が その うしろに
   assert.ok(used.filter((v) => v > 740).every((v) => v >= 741 && v <= 780), '第3章 第4幕の タイルは 741〜780（第104回 A班）');
-  assert.ok(Math.max(...used) <= 780, '今の さいごの タイルは 第3部 第3章 第4幕の わくの 中（第104回 A班が 741〜780 を とった）');
+  assert.ok(Math.max(...used) <= 780, '今の 最後の タイルは 第3部 第3章 第4幕の わくの 中（第104回 A班が 741〜780 を とった）');
   for (let n = 447; n <= 470; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9C_'), `タイル ${n}`);
   for (let n = 471; n <= 490; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9D_'), `タイル ${n}`);
   for (let n = 491; n <= 520; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C10A_'), `タイル ${n}`);

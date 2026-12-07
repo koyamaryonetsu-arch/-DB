@@ -280,7 +280,7 @@ test('シミュレーション（plan-ch6.md の 8）: 知っている 人は �
 });
 
 // ───────────── 魔物 ─────────────
-test('新しい 魔物 7しゅ: どれも 仲間に なる・配合で 足りない 系統と ランク（ゾンビ A・せいれい A と B・物質 S・植物 B・悪魔 B・ゾンビ B）', () => {
+test('新しい 魔物 7しゅ: どれも 仲間に なる・配合で 足りない 系統と ランク（ゾンビ A・精霊 A と B・物質 S・植物 B・悪魔 B・ゾンビ B）', () => {
   const want = { tokei_ghost: ['undead', 'A'], bell_sprite: ['spirit', 'A'], second_sprite: ['spirit', 'B'], clock_golem: ['material', 'S'], zenmai_fern: ['plant', 'B'], wind_devil: ['demon', 'B'], clock_bones: ['undead', 'B'] };
   assert.deepEqual(NEW.slice().sort(), Object.keys(want).sort());
   const sps = new Set(ENCOUNTERS_TOKEI6.t6_tower_high.flatMap((e) => e.group.map(([sp]) => sp)));
@@ -331,7 +331,7 @@ test('宝箱: 時計塔 6〜10階に 2つずつ。ランク10の ★5（オレ�
   }
 });
 
-test('ゼンマイの 品: かならず 1人 1つの ★5（レア度3）と、いちばん めずらしい 色の つえ。カリヨンの 品より 強い', () => {
+test('ゼンマイの 品: かならず 1人 1つの ★5（レア度3）と、一番 めずらしい 色の つえ。カリヨンの 品より 強い', () => {
   const [acc, weapon] = TOKEI6_DROPS.zenmai;
   assert.deepEqual(MONSTERS.zenmai.drops.boss, [acc]);
   const got = rollDrops('zenmai', makeRng(2));
@@ -509,7 +509,7 @@ test('絵: 新しい 魔物 4しゅ・ゼンマイ・歯車（パレット・大
   for (const id of Object.values(ZEN_GEARS)) assert.equal(MONSTERS[id].art, 'zen_gear');
 });
 
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は 全部 ある・大技は がめんの 真ん中に 大きく・特別な つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set(Object.values(TOKEI6_ABILITIES).map((a) => a.anim).filter((a) => a !== 'none' && !a.startsWith('a6t_'))), 'a6z_bell'];
   for (const a of own) {

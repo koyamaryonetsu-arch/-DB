@@ -203,7 +203,7 @@ test('全滅: マルチプレイでは それぞれ 自分の 持っている �
 });
 
 // ───────────── 作る ─────────────
-test('ふしぎな鍛冶: レシピは ランク2〜10（第65回 D1: 6〜10）・店では 売っていない・物語で ふえる', () => {
+test('不思議な鍛冶: レシピは ランク2〜10（第65回 D1: 6〜10）・店では 売っていない・物語で ふえる', () => {
   const ranks = new Set();
   const shopAll = new Set(Object.values(SHOPS).flatMap((sh) => shopItems(sh, () => true)));
   for (const r of RECIPES) {
@@ -230,7 +230,7 @@ test('ふしぎな鍛冶: レシピは ランク2〜10（第65回 D1: 6〜10）�
   assert.deepEqual(Object.keys(RECIPE_OPEN).map(Number), [2, 3, 4, 5, 6, 7, 8, 9, 10]);
 });
 
-test('ふしぎな鍛冶: 作ると 素材と ゴールドが へり、装備が ふくろに 入る（すぐに 装備も できる）', async () => {
+test('不思議な鍛冶: 作ると 素材と ゴールドが へり、装備が 袋に 入る（すぐに 装備も できる）', async () => {
   const { bot, c } = await solo('monk');
   c.gold = 1000;
   c.items = [{ id: 'beast_fang', n: 7 }];
@@ -256,7 +256,7 @@ test('ふしぎな鍛冶: 作ると 素材と ゴールドが へり、装備が
   r = svc(bot, { kind: 'forge', action: 'craft', id: 'wolf_claw', who: 'self' });
   assert.equal(r.ok, true, r.text);
   assert.equal(c.equip.weapon, 'wolf_claw');
-  assert.equal(itemCount(c, 'wolf_claw'), 1, '1つは 装備・1つは ふくろ');
+  assert.equal(itemCount(c, 'wolf_claw'), 1, '1つは 装備・1つは 袋');
   // 装備できない 人
   addItem(c, 'beast_fang', 4);
   r = svc(bot, { kind: 'forge', action: 'craft', id: 'fang_spear', who: 'self' });
@@ -343,7 +343,7 @@ test('きたえる: きたえられる 回数は ランクで きまる（ラン
   assert.equal(c4.to, upgradeId(r5, 4));
   assert.ok(c4.gold > upgradeCost(upgradeId(r5, 2)).gold, '+4 は もっと 高い');
   assert.deepEqual(c4.mats.find(([m]) => m === 'star_shard'), ['star_shard', 3], '+4 には 星のかけら 3個（ランク4から 1個 ふえる）');
-  assert.equal(upgradeCost(upgradeId(r5, 4)).limit, true, '+4 で おしまい（第65回: あとは 限界とっぱ）');
+  assert.equal(upgradeCost(upgradeId(r5, 4)).limit, true, '+4 で おしまい（第65回: あとは 限界突破）');
   // ランク7の 物が あれば +5 まで
   const r7 = { name: 'テストの剣', type: 'weapon', rank: 7, cat: 'sword', atk: 61, price: 0, rarity: 3 };
   assert.equal(upgradeLimit(r7), 5);
@@ -355,7 +355,7 @@ test('きたえる: 素材と ゴールドは 回数が すすむほど ふえ�
   const c1 = upgradeCost('flame_sword');
   const c2 = upgradeCost('flame_sword+1');
   const c3 = upgradeCost('flame_sword+2');
-  assert.equal(upgradeCost('flame_sword+3').limit, true, '+3 で おしまい（第65回: あとは 限界とっぱ）');
+  assert.equal(upgradeCost('flame_sword+3').limit, true, '+3 で おしまい（第65回: あとは 限界突破）');
   assert.equal(c1.to, 'flame_sword+1');
   assert.equal(c3.to, 'flame_sword+3');
   assert.ok(c1.gold < c2.gold && c2.gold < c3.gold, `${c1.gold} < ${c2.gold} < ${c3.gold}`);
@@ -378,7 +378,7 @@ test('きたえる: 素材と ゴールドは 回数が すすむほど ふえ�
   }
 });
 
-test('きたえる: ふくろの 装備・装備している 装備を きたえる', async () => {
+test('きたえる: 袋の 装備・装備している 装備を きたえる', async () => {
   const { bot, c } = await solo('warrior');
   c.gold = 5000;
   c.items = [{ id: 'flame_sword', n: 2 }, { id: 'iron_shard', n: 20 }, { id: 'star_shard', n: 1 }];
@@ -433,7 +433,7 @@ function removeOne(c, id) {
   if (!e.n) c.items = c.items.filter((x) => x !== e);
 }
 
-test('きたえた 装備: もとの 装備の 項目を ぜんぶ もつ（だれが 装備できるかも もとと おなじ）', () => {
+test('きたえた 装備: もとの 装備の 項目を 全部 もつ（だれが 装備できるかも もとと おなじ）', () => {
   const people = [
     ...['warrior', 'monk', 'priest', 'mage', 'performer', 'railman', 'ballplayer', 'hero'].map((job) => ({ job, jobs: {} })),
     { species: 'pururin' }, { species: 'golem' },
@@ -458,7 +458,7 @@ test('きたえた 装備: 装備・はずす・売る・職業・セーブ・�
   const before = computeStats(c);
   bot.send({ t: 'menu', action: 'equip', id: 'iron_sword+2' });
   assert.equal(c.equip.weapon, 'iron_sword+2');
-  assert.equal(itemCount(c, 'wood_sword'), 1, 'まえの 武器は ふくろへ');
+  assert.equal(itemCount(c, 'wood_sword'), 1, 'まえの 武器は 袋へ');
   assert.equal(computeStats(c).atk, before.atk - ITEMS.wood_sword.atk + 24);
   bot.send({ t: 'menu', action: 'equip', id: 'iron_armor+1' });
   assert.equal(c.equip.armor, 'iron_armor+1');

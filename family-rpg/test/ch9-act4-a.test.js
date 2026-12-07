@@ -167,7 +167,7 @@ test('幕を 開けた（PART3_ACT4_OPEN）: 第3幕 クリアの 目標・前�
   const closed = c9dScripts(c9dTitleSteps, false);
   assert.deepEqual(closed.c9d_song_event(ctx(a3)), []);
   assert.ok(SCRIPTS.c9d_song_event(ctx(a3)).length > 0);
-  assert.ok(JSON.stringify(SCRIPTS.c9d_song_event(ctx(a3))).includes('第4幕　星のはかば'), '題の 画面');
+  assert.ok(JSON.stringify(SCRIPTS.c9d_song_event(ctx(a3))).includes('第4幕　星の墓場'), '題の 画面');
   assert.ok(JSON.stringify(SCRIPTS.c9c_ped(ctx(a3))).includes('c9_song1'), '黄の 台を しらべても 始まる');
   assert.deepEqual(SCRIPTS.c9d_song_event(ctx(flagsOf(...UPTO('c9_note1')))), [], '第3幕の 間は 始まらない');
   // 岸の とびら・石は c9_song1 から（閉じて いる 間は 出ない）
@@ -183,7 +183,7 @@ test('幕を 開けた（PART3_ACT4_OPEN）: 第3幕 クリアの 目標・前�
   assert.ok(CRATER_SONG9D.w > 0);
 });
 
-test('ふたごの道: どの マスからも 歩いて 入口へ もどれる（橋が かかる 前も あとも）・左右の 道は 入口で つながる', () => {
+test('双子の道: どの マスからも 歩いて 入口へ もどれる（橋が かかる 前も あとも）・左右の 道は 入口で つながる', () => {
   for (const id of [C9D_MAP.g1, C9D_MAP.g2, C9D_MAP.grave]) {
     const map = MAPS[id];
     const P = C9D_POS[id];
@@ -207,7 +207,7 @@ test('ふたごの道: どの マスからも 歩いて 入口へ もどれる�
       for (let y = 0; y < map.h; y++) for (let x = 0; x < map.w; x++) if (!isBlocked(map, x, y, has)) walk.push(y * map.w + x);
       const lost = walk.filter((k) => !seen.has(k));
       // 橋が かかる 前の 先の 道は 入れない ので 島で よいが、そこへ 行く 手立て（橋が かかった 時）に 入口と つながる ことを 下で 見る
-      if (fl === C9D_ECHO) assert.deepEqual(lost, [], `${id}: 橋が ぜんぶ かかった 時は どの マスからも 入口へ`);
+      if (fl === C9D_ECHO) assert.deepEqual(lost, [], `${id}: 橋が 全部 かかった 時は どの マスからも 入口へ`);
     }
   }
   // 左右の 道は 入口の 広間で つながる（橋なし）
@@ -221,7 +221,7 @@ test('ふたごの道: どの マスからも 歩いて 入口へ もどれる�
   }
 });
 
-test('こだま（2階の さいごの 石 3つ）: 2つめから 3つめまで ひとりで 歩いて 20びょうに 間に 合う', () => {
+test('こだま（2階の 最後の 石 3つ）: 2つめから 3つめまで 一人で 歩いて 20びょうに 間に 合う', () => {
   const map = MAPS.c9d_g2;
   const g5 = map.c9dStones.filter((s) => s.echo === 5);
   assert.equal(g5.length, 3);
@@ -359,7 +359,7 @@ test('家族 2人: 左右の 石を 音さで 鳴らせば 開く（スピカは
   assert.ok(world.worldFlags(other.bot.s).c9_echo2, '2人で 開いた');
 });
 
-test('通し（ひとり）: 黄の 台 → ひびきの とびら → ふたごの道 1〜2階（こだま）→ はかば → 魔人 → 大きな くぼみ → 窪地（c9_act4）', async () => {
+test('通し（一人）: 黄の 台 → ひびきの とびら → 双子の道 1〜2階（こだま）→ 墓場 → 魔人 → 大きな くぼみ → 窪地（c9_act4）', async () => {
   const world = fixedWorld(9304);
   const { bot, c } = await act3Player(world, 'ソラ');
   const fought = [];
@@ -444,7 +444,7 @@ test('通し（ひとり）: 黄の 台 → ひびきの とびら → ふたご
   assert.ok(!C9D_MAP_IDS.some((id) => c.explored?.[id]));
 });
 
-test('目標と 行き先・仲間の ひとこと・すすみぐあい・しおり', () => {
+test('目標と 行き先・仲間の 一言・すすみぐあい・しおり', () => {
   for (const [f, t] of CH9D_PROGRESS) {
     assert.ok(C9D_LINE.includes(f), f);
     assert.ok(CH9D_OBJECTIVE_TARGETS[t]?.length, `行き先 ${t}`);
@@ -454,16 +454,16 @@ test('目標と 行き先・仲間の ひとこと・すすみぐあい・しお
   assert.ok(CH9D_OBJECTIVE_TARGETS[C9D_OBJ.start] && CH9D_OBJECTIVE_TALK[C9D_OBJ.start]);
   for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(CH9D_OBJECTIVE_TALK[C9D_OBJ.start][k].length > 8);
   const sh = readFileSync(new URL('../public/js/shared/world/shiori.js', import.meta.url), 'utf8');
-  assert.ok(sh.includes("start: 'c9_song1', title: '星のはかば'"), 'しおりの 第4幕');
+  assert.ok(sh.includes("start: 'c9_song1', title: '星の墓場'"), 'しおりの 第4幕');
 });
 
-test('台本の きまり: くぼみの 星の 名前・だれの くぼみか・ながされた わけ・ひみつ・カイ・ソリトゥス・少年の わけを 書かない', () => {
+test('台本の きまり: くぼみの 星の 名前・だれの くぼみか・ながされた わけ・秘密・カイ・ソリトゥス・少年の わけを 書かない', () => {
   const sets = C9D_LINE.map((f) => UPTO(f)).concat([UPTO('c9_act3')]);
   const scripts = openScripts();
   const all = JSON.stringify(sets.flatMap((fs) => Object.values(scripts).map((fn) => { try { return fn(ctx(flagsOf(...fs))); } catch { return []; } })));
   assert.ok(all.includes('ムウ') && all.includes('アルゴル'));
   assert.ok(!/魔人ブウ|ブウ|マジン/.test(all), 'もとの 作品の 名前は 使わない');
-  assert.ok(!/"カイ"|カイ[、。！]|ソリトゥス|トキネ|フリーゾン|ザルバ/.test(all), '第1部・第2部の ひみつに ふれない');
+  assert.ok(!/"カイ"|カイ[、。！]|ソリトゥス|トキネ|フリーゾン|ザルバ/.test(all), '第1部・第2部の 秘密に ふれない');
   assert.ok(!/殺|ころす|死ね|しね|死/.test(all), 'こわがらせすぎない');
   // 「ながされた」は スピカの 問いと 石の 文字だけ（だれが・なぜは 書かない）
   const nag = all.match(/[^"]*ながされ[^"]*/g) || [];

@@ -70,7 +70,7 @@ export function giveItem(world, s, msg) {
   if (have < n) return { ok: false, text: `${it.name}は${have}こしか持っていない` };
   if (!Array.isArray(target.items)) target.items = [];
   if (itemCount(target, id) + n > GIFT_STACK_MAX) {
-    return { ok: false, text: `${target.name}のふくろには、もう${it.name}が入らない\n（1つの品は${GIFT_STACK_MAX}こまで）` };
+    return { ok: false, text: `${target.name}の袋には、もう${it.name}が入らない\n（1つの品は${GIFT_STACK_MAX}こまで）` };
   }
   // ここまで たしかめてから 動かす（とちゅうで 止まらない）
   if (!removeItem(c, id, n)) return { ok: false, text: '' };
@@ -93,5 +93,5 @@ export function giftNewsText(n, now = false) {
   const name = own(ITEMS, n?.item) ? ITEMS[n.item].name : '道具';
   const k = Math.max(1, Math.floor(Number(n?.n) || 1));
   const from = String(n?.from || '家族');
-  return now ? `${from}から${qtyText(name, k)}もらった！` : `${from}から${name}${k > 1 ? `が${k}こ` : 'が'}とどいていた！\n（ふくろに入っているよ）`;
+  return now ? `${from}から${qtyText(name, k)}もらった！` : `${from}から${name}${k > 1 ? `が${k}こ` : 'が'}とどいていた！\n（袋に入っているよ）`;
 }

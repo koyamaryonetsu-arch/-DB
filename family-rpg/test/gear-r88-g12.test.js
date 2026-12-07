@@ -84,7 +84,7 @@ test('G12: 品の 数（ドラえもん 32・セーラームーン 38）。今 �
   assert.deepEqual(newIds('sailormoon').filter((id) => ITEMS[id].grade === 'den').sort(), ['r88_sm_glaive', 'r88_sm_grail', 'r88_sm_stick5']);
 });
 
-test('G12: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）。顔の えんしゅつ 3つ', () => {
+test('G12: 使う 品は 全部 戦いで 動く（1回・MPなし）。顔の えんしゅつ 3つ', () => {
   const list = [...newIds('doraemon'), ...newIds('sailormoon')].filter((id) => ITEMS[id].use);
   assert.equal(list.length, 16 + 6);
   for (const id of list) {
@@ -145,7 +145,7 @@ test('G12: もしもボックスは 晴れ・雨・かみなりの 3つが な�
 });
 
 // ───────────── 生まれ変わり ─────────────
-test('G12: うさぎの スティックは 5だん（さいごは 伝説）・変身の 品は 3だん', () => {
+test('G12: うさぎの スティックは 5だん（最後は 伝説）・変身の 品は 3だん', () => {
   assert.deepEqual(MOON_STICKS.map((id) => ITEMS[id].grade), ['mei', 'mei', 'mei', 'mei', 'den']);
   for (let i = 0; i < 4; i++) assert.equal(REBIRTH[MOON_STICKS[i]].to, MOON_STICKS[i + 1]);
   for (const id of MOON_STICKS) {
@@ -221,7 +221,7 @@ test('G12: 聖はい … タリスマン 3つを 持って 水晶の台へ（タ
 });
 
 // ───────────── とびらと ライバル ─────────────
-test('G12: とびら 2まいと ライバル（5人ずつ・弱い 順・さいごは Lv100）', () => {
+test('G12: とびら 2まいと ライバル（5人ずつ・弱い 順・最後は Lv100）', () => {
   const dd = RIVAL_DOORS.find((d) => d.work === 'doraemon');
   const ds = RIVAL_DOORS.find((d) => d.work === 'sailormoon');
   assert.ok(dd && ds);

@@ -30,7 +30,7 @@ export const R66E2_ABILITIES = {
   ek_mahouken: {
     name: '魔法剣コンボ', kana: 'まほうけんこんぼ', kind: 'skill', job: 'esports_king', mp: 12, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.8, element: 'fire' }, { type: 'phys', mult: 0.8, element: 'ice' }, { type: 'phys', mult: 0.8, element: 'bolt' }] },
-    desc: '炎・氷・いなずまの魔法剣を、コンボでつなぐ。敵1体に3回、炎と氷と雷のダメージ。', cast: '{a}「炎！氷！いなずま！コンボだ！」', anim: 'mahouken',
+    desc: '炎・氷・稲妻の魔法剣を、コンボでつなぐ。敵1体に3回、炎と氷と雷のダメージ。', cast: '{a}「炎！氷！稲妻！コンボだ！」', anim: 'mahouken',
   },
   ek_bunseki: {
     name: 'リプレイ分析', kana: 'りぷれいぶんせき', kind: 'skill', job: 'esports_king', mp: 10, target: 'enemies',
@@ -88,12 +88,12 @@ export const R66E2_ABILITIES = {
   gg_command: {
     name: 'うらわざコマンド', kana: 'うらわざこまんど', kind: 'skill', job: 'game_god', mp: 24, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'agi'], mult: 1.3, dur: 40 }, { type: 'atbSet', add: 40 }] },
-    desc: '上上下下左右左右…ひみつのコマンドを入力する。仲間全員の攻撃力と素早さが上がり、すぐに動けるようになる。', cast: '{a}は、ひみつのコマンドを入力した！', anim: 'warcry',
+    desc: '上上下下左右左右…秘密のコマンドを入力する。仲間全員の攻撃力と素早さが上がり、すぐに動けるようになる。', cast: '{a}は、秘密のコマンドを入力した！', anim: 'warcry',
   },
   gg_pico: {
-    name: 'ピコピコ大ばくはつ', kana: 'ぴこぴこだいばくはつ', kind: 'skill', job: 'game_god', mp: 26, target: 'enemies',
+    name: 'ピコピコ大爆発', kana: 'ぴこぴこだいばくはつ', kind: 'skill', job: 'game_god', mp: 26, target: 'enemies',
     effect: { type: 'phys', mult: 1.55, element: 'blast' },
-    desc: 'ドット絵のばくだんを、画面いっぱいにおく。敵全体に爆発のダメージ。', cast: 'ピコピコピコ…ドカーン！', anim: 'blast2',
+    desc: 'ドット絵の爆弾を、画面いっぱいにおく。敵全体に爆発のダメージ。', cast: 'ピコピコピコ…ドカーン！', anim: 'blast2',
   },
   game_god_sig: {
     name: 'パーフェクトクリア', kana: 'ぱーふぇくとくりあ', kind: 'skill', job: 'game_god', mp: 42, target: 'enemies',
@@ -161,7 +161,7 @@ export const R66E2_ABILITIES = {
     desc: 'ブラックカードの人だけが入れる、しずかなラウンジで一休み。仲間全員のMPが回復して、HPもしばらく少しずつ回復する。', cast: '{a}「ちょっと、ラウンジで休んでいこう」', anim: 'heal1',
   },
   bcm_arashi: {
-    name: 'ブラックカードの大あらし', kana: 'ぶらっくかーどのおおあらし', kind: 'skill', job: 'black_cardman', mp: 24, target: 'enemies',
+    name: 'ブラックカードの大嵐', kana: 'ぶらっくかーどのおおあらし', kind: 'skill', job: 'black_cardman', mp: 24, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.74, hits: 6, random: true, ptScale: 0.04, points: 0.4 }, pt(1, BLACK_CAP)] },
     desc: '黒いカードを、うずのようにまき上げて、敵全体にふらせる。カードは敵にランダムで6回当たる。ポイントバックで、敵のお金の一部がもらえる。楽天ポイントが1たまる。', cast: '{a}のまわりで、黒いカードがうずをまいた！', anim: 'r66e2_card',
   },
@@ -200,7 +200,7 @@ export const R66E2_ABILITIES = {
   psy_storm: {
     name: 'サイコストーム', kana: 'さいこすとーむ', kind: 'skill', job: 'psychicer', mp: 15, target: 'enemies',
     effect: { type: 'magic', base: [82, 98], thr: 60 },
-    desc: '見えない力のあらしで、敵全体を振り回す。', cast: '{a}のまわりで、見えない力がうずをまいた！', anim: 'r66e2_psy',
+    desc: '見えない力の嵐で、敵全体を振り回す。', cast: '{a}のまわりで、見えない力がうずをまいた！', anim: 'r66e2_psy',
   },
   psychicer_sig: {
     name: 'サイコキネシス・マックス', kana: 'さいこきねしすまっくす', kind: 'skill', job: 'psychicer', mp: 32, target: 'enemies',
@@ -246,9 +246,9 @@ export const R66E2_ABILITIES = {
     desc: 'こわれた物を元にもどす超能力で、みんなのキズももとどおり。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}が手をかざすと、みんなのキズが消えていく…', anim: 'r66e2_load',
   },
   ksu_arashi: {
-    name: '超能力のあらし', kana: 'ちょうのうりょくのあらし', kind: 'skill', job: 'saiki', mp: 22, target: 'enemies',
+    name: '超能力の嵐', kana: 'ちょうのうりょくのあらし', kind: 'skill', job: 'saiki', mp: 22, target: 'enemies',
     effect: { type: 'magic', base: [110, 130], thr: 75 },
-    desc: '念力もテレポートも全部まぜた、超能力のあらし。敵全体にダメージ。', cast: '{a}「やれやれ…すぐに終わらせよう」', anim: 'r66e2_psy',
+    desc: '念力もテレポートも全部まぜた、超能力の嵐。敵全体にダメージ。', cast: '{a}「やれやれ…すぐに終わらせよう」', anim: 'r66e2_psy',
   },
   saiki_sig: {
     name: 'やれやれ、本気の超能力', kana: 'やれやれほんきのちょうのうりょく', kind: 'skill', job: 'saiki', mp: 42, target: 'enemies', spellLike: true,

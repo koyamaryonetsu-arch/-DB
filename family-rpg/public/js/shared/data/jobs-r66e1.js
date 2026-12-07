@@ -13,7 +13,7 @@ export const JOBS_R66E1 = {
   // ───────────── 警察官＋忍者 → 公安ゼロ（超級職） ─────────────
   koan_zero: {
     id: 'koan_zero', name: '公安ゼロ', kana: 'こうあんぜろ', short: '公安', tier: 2, req: ['police', 'ninja'], family: 'phys', color: '#4a5468',
-    desc: '国の平和をかげから守る、ひみつのチームの警察官。警察官と忍者をきわめるとなれる。すがたを変えて敵を調べて弱らせ、目にもとまらないボクシングで動きを止める。',
+    desc: '国の平和をかげから守る、秘密のチームの警察官。警察官と忍者をきわめるとなれる。すがたを変えて敵を調べて弱らせ、目にもとまらないボクシングで動きを止める。',
     mods: { hp: 1.35, mp: 1.0, str: 1.55, def: 1.2, agi: 1.65, mag: 1.0, heal: 0.75 },
     weapons: ['claw', 'dagger', 'staff', 'sword', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: true,
     perLv: { agi: 1, str: 0.5 },
@@ -22,7 +22,7 @@ export const JOBS_R66E1 = {
   // ───────────── 消防士＋パラディン → ハイパーレスキュー（超級職） ─────────────
   hyper_rescue: {
     id: 'hyper_rescue', name: 'ハイパーレスキュー', kana: 'はいぱーれすきゅー', short: 'レスキュー', tier: 2, req: ['firefighter', 'paladin'], family: 'phys', color: '#e8662a',
-    desc: 'どんな大きな事故にもかけつける、とくべつな救助隊。消防士とパラディンをきわめるとなれる。体をはって仲間を守って助け出し、水で敵全体をうつ。炎にとても強い。',
+    desc: 'どんな大きな事故にもかけつける、特別な救助隊。消防士とパラディンをきわめるとなれる。体をはって仲間を守って助け出し、水で敵全体をうつ。炎にとても強い。',
     mods: { hp: 1.55, mp: 1.0, str: 1.35, def: 1.45, agi: 1.0, mag: 0.7, heal: 1.4 },
     weapons: ['axe', 'spear', 'staff', 'sword', 'none'], shield: true, armor: ['cloth', 'heavy'], helm: true,
     perLv: { hp: 1.5, def: 0.5, heal: 0.5 },
@@ -74,7 +74,7 @@ export const JOBS_R66E1 = {
 // 神殿の うわさ（jobs.js の JOB_HINTS に まぜる。もとの 職業を はじめた 人に だけ、名前を ださずに 聞こえる）
 export const HINTS_R66E1 = {
   koan_zero: '警察官と忍者、両方をきわめた者は、国をかげから守るひみつのチームに入れるらしい…',
-  hyper_rescue: '消防士とパラディン、両方をきわめた者は、とくべつな救助隊に入れるらしい…',
+  hyper_rescue: '消防士とパラディン、両方をきわめた者は、特別な救助隊に入れるらしい…',
   top_streamer: '人気配信者とスーパースター、両方をきわめた者は、登録者がもっともっとふえるらしい…',
   triple_face: '公安ゼロと、ほかの超級職を1つきわめた者は、3つの顔をもつ警察官になれるらしい…',
   hikeshi_god: 'ハイパーレスキューと、ほかの超級職を1つきわめた者は、火消しの神様になれるらしい…',

@@ -411,7 +411,7 @@ export function performDual(b, c, cmd, ev) {
   }
   const opt = findOpt(b, c, cmd.id, ids, true, false, scripted);
   if (!opt) {
-    ev.lines.push('しかし合体技は出せなかった！');
+    ev.lines.push('しかし合体技は出背中った！');
     releasePartners(b, cmd);
     return;
   }

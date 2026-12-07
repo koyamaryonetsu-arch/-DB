@@ -72,16 +72,16 @@ const DEEP_GEAR = {
   // ── 土の 洞窟（大地・岩・まぼろし・ねむり・ひみつ・古代）──
   tmd_quake_hammer: { ...DW('axe', 10), ...dtm('rock', 10), name: '大地ゆらしの大づち', bonus: { str: 10, hp: 30 }, resist: { paralyze: 0.7 }, desc: '地面をたたくと、大地がゆれるという大づち。力とHPが上がり、マヒしにくい。' },
   tmd_mirage_mantle: { ...DA('cloth', 10), ...dtm('mirage', 10), name: 'しんきろうのマント', bonus: { agi: 12, mag: 8 }, resist: { blind: 0.5, confuse: 0.7 }, desc: 'ゆらゆらとすがたがゆれて見えるマント。だれでも装備でき、マヌーサと混乱にかかりにくい。' },
-  tmd_dawn_dream_staff: { ...DW('staff', 11), ...dtm('sleep', 11), name: '夜明けのゆめのつえ', bonus: { mag: 22, heal: 14 }, resist: { sleep: 0.4 }, mpRegen: 1, desc: '夜明けに見た、いちばんよいゆめをとじこめたつえ。行動するたびにMPが1回復する。' },
+  tmd_dawn_dream_staff: { ...DW('staff', 11), ...dtm('sleep', 11), name: '夜明けのゆめのつえ', bonus: { mag: 22, heal: 14 }, resist: { sleep: 0.4 }, mpRegen: 1, desc: '夜明けに見た、一番よいゆめをとじこめたつえ。行動するたびにMPが1回復する。' },
   tmd_shadow_stitch_claw: { ...DW('claw', 11), ...dtm('secret', 11), name: 'かげぬいのツメ', bonus: { agi: 12 }, crit: 0.04, onHit: { status: 'paralyze', chance: 0.1 }, desc: '敵のかげをぬいとめる、しのびのツメ。会心が出やすく、ときどき敵をマヒさせる。' },
   tmd_sun_king_crown: { ...DH(12), ...dtm('ancient', 12), name: '太陽の王のかんむり', bonus: { mag: 16, heal: 12, agi: 8, hp: 30 }, mpRegen: 2, desc: '古代の太陽の王国の、金のかんむり。行動するたびにMPが2回復する。' },
   tmd_earth_king_mail: { ...DA('heavy', 12), ...dtm('rock', 12), name: '大地の王のよろい', bonus: { hp: 40, def: 10 }, resist: { paralyze: 0.5, bolt: 0.85 }, desc: '大地の王が着ていた、山のように重いよろい。HPと守りが上がり、マヒしにくい。' },
   // ── 氷の 洞窟 ──
   tmd_snowwolf_fang: { ...DW('dagger', 10), ...dtm('ice', 10), name: '雪オオカミのキバ', bonus: { agi: 10 }, crit: 0.03, resist: { ice: 0.8 }, desc: '雪山の王の、白いオオカミのキバの短剣。会心が出やすく、氷に強い。' },
   tmd_snowflake_shield: { ...DS(10), ...dtm('ice', 10), name: '雪のかけらのたて', bonus: { hp: 24 }, resist: { ice: 0.6, fire: 0.85 }, desc: '六角形の雪のかけらの形のたて。氷にとても強い。' },
-  tmd_ice_queen_fan: { ...DW('fan', 11), ...dtm('ice', 11), name: '氷の女王のおうぎ', bonus: { mag: 16, agi: 8 }, resist: { ice: 0.75 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: '氷の女王が、ふぶきをよぶおうぎ。ときどき敵をこおらせて動けなくする。' },
+  tmd_ice_queen_fan: { ...DW('fan', 11), ...dtm('ice', 11), name: '氷の女王のおうぎ', bonus: { mag: 16, agi: 8 }, resist: { ice: 0.75 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: '氷の女王が、吹雪をよぶおうぎ。ときどき敵をこおらせて動けなくする。' },
   tmd_polar_gi: { ...DA('gi', 11), ...dtm('ice', 11), name: '白クマの道着', bonus: { str: 10, hp: 30 }, resist: { ice: 0.7 }, desc: '北のはての白クマのように強くなれる道着。力とHPが上がり、氷に強い。' },
-  tmd_blizzard_sword: { ...DW('sword', 12), ...dtm('ice', 12), name: '大ふぶきの剣', bonus: { str: 12, agi: 8 }, resist: { ice: 0.7 }, desc: 'ひとふりで、大ふぶきをよぶ剣。力と素早さが上がり、氷に強い。' },
+  tmd_blizzard_sword: { ...DW('sword', 12), ...dtm('ice', 12), name: '大吹雪の剣', bonus: { str: 12, agi: 8 }, resist: { ice: 0.7 }, desc: 'ひとふりで、大吹雪をよぶ剣。力と素早さが上がり、氷に強い。' },
   tmd_snow_queen_ring: { ...DC(), ...dtm('ice', 12), name: '雪の女王の指輪', bonus: { mag: 20, heal: 16, agi: 14, hp: 40, def: 10 }, resist: { ice: 0.6, confuse: 0.6 }, desc: '雪の女王の、白くすきとおった指輪。だれでも装備でき、魔力と回復の力が上がる。混乱しにくい。' },
   // ── 炎の 洞窟 ──
   tmd_volcano_whip: { ...DW('whip', 10), ...dtm('fire', 10), name: '火の山のムチ', bonus: { str: 8 }, resist: { fire: 0.8 }, onHit: { status: 'poison', chance: 0.15 }, desc: '火の山のけむりをまとったムチ。ときどき敵を毒にする。炎に強い。' },
@@ -106,11 +106,11 @@ const DEEP_GEAR = {
   tmd_phoenix_necklace: { ...DC(), ...dtm('fire', 14), name: '火の鳥の首飾り', bonus: { str: 18, mag: 18, def: 14, agi: 14, hp: 52 }, resist: { fire: 0.6, dark: 0.85 }, desc: '火の鳥の羽を、金のくさりでつないだ首飾り。だれでも装備でき、力と魔力と守りとHPが上がる。炎にとても強い。' },
   // ── 第80回 C: 地図 Lv46〜50 の だん15（土・氷・炎 2つずつ。武器 3・よろい 1・かぶと 1・アクセ 1）──
   tmd_ancient_king_spear: { ...DW('spear', 15), ...dtm('ancient', 15), name: '古代の王のやり', bonus: { str: 14, agi: 10, hp: 30 }, resist: { paralyze: 0.6 }, desc: '古代の王国の王が、最後まで手ばなさなかったやり。力と素早さとHPが上がり、マヒしにくい。' },
-  tmd_dream_star_robe: { ...DA('robe', 15), ...dtm('sleep', 15), name: 'ゆめみの星のローブ', bonus: { mag: 24, heal: 16 }, resist: { sleep: 0.5, confuse: 0.6 }, desc: 'ゆめの中の星空がうつって見える、ふしぎなローブ。魔力と回復の力が上がり、ねむりと混乱にかかりにくい。' },
+  tmd_dream_star_robe: { ...DA('robe', 15), ...dtm('sleep', 15), name: 'ゆめみの星のローブ', bonus: { mag: 24, heal: 16 }, resist: { sleep: 0.5, confuse: 0.6 }, desc: 'ゆめの中の星空がうつって見える、不思議なローブ。魔力と回復の力が上がり、ねむりと混乱にかかりにくい。' },
   tmd_glacier_queen_staff: { ...DW('staff', 15), ...dtm('ice', 15), name: '氷河の女王のつえ', bonus: { mag: 26, heal: 18 }, mpRegen: 1, resist: { ice: 0.7 }, desc: '氷河のおくの女王が、オーロラをよぶつえ。行動するたびにMPが1回復する。氷に強い。' },
   tmd_silver_dragon_helm: { ...DH(15, true), ...dtm('ice', 15), name: '白銀の竜のかぶと', bonus: { hp: 44, str: 8 }, resist: { ice: 0.6, sleep: 0.7 }, desc: '白銀の竜のうろこで作った、かたいかぶと。HPと力が上がり、氷にとても強い。' },
   tmd_red_dragon_axe: { ...DW('axe', 15), ...dtm('fire', 15), name: '赤い竜の大オノ', bonus: { str: 18, hp: 30 }, crit: 0.03, resist: { fire: 0.7 }, desc: '火山にすむ赤い竜のキバで作った、大きなオノ。会心が出やすく、炎に強い。' },
-  tmd_flame_dragon_ring: { ...DC(), ...dtm('fire', 15), name: 'ほのおの竜の指輪', bonus: { str: 19, mag: 19, def: 15, agi: 15, hp: 56 }, resist: { fire: 0.6, ice: 0.85 }, desc: '竜のほのおを、赤い石にとじこめた指輪。だれでも装備でき、すべての力が上がる。炎にとても強い。' },
+  tmd_flame_dragon_ring: { ...DC(), ...dtm('fire', 15), name: '炎の竜の指輪', bonus: { str: 19, mag: 19, def: 15, agi: 15, hp: 56 }, resist: { fire: 0.6, ice: 0.85 }, desc: '竜の炎を、赤い石にとじこめた指輪。だれでも装備でき、すべての力が上がる。炎にとても強い。' },
 };
 
 const GEAR = {
@@ -143,7 +143,7 @@ const GEAR = {
 
   // ── ひみつ（忍び・スパイ・探てい・ロボット。会心）──
   shinobi_knife: { ...W('dagger', 3, 2), ...tm('secret'), name: '忍びの小刀', bonus: { agi: 4 }, crit: 0.03, desc: '忍びが隠し持つ小刀。会心の一撃が出やすい。' },
-  spy_pen: { ...W('dagger', 4, 2), ...tm('secret'), name: 'スパイの万年筆', bonus: { mag: 3, agi: 3 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: 'ペン先からしびれ薬の出る、ひみつの万年筆。ときどき敵をマヒさせる。' },
+  spy_pen: { ...W('dagger', 4, 2), ...tm('secret'), name: 'スパイの万年筆', bonus: { mag: 3, agi: 3 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: 'ペン先からしびれ薬の出る、秘密の万年筆。ときどき敵をマヒさせる。' },
   detective_cane: { ...W('staff', 5, 3), ...tm('secret'), name: '名探偵のステッキ', bonus: { mag: 10, agi: 4 }, resist: { blind: 0.6, confuse: 0.6 }, desc: 'どんなトリックも見抜くステッキ。マヌーサと混乱に強い。' },
   shinobi_garb: { ...A('gi', 6, 3), ...tm('secret'), name: '忍び装束', bonus: { agi: 8 }, crit: 0.03, desc: '音もなく動ける忍びの服。素早さが上がり、会心が出やすい。' },
   magic_pocket: { ...C(6, 3), ...tm('secret'), name: 'ふしぎなポケット', bonus: { mp: 20, mag: 5 }, mpRegen: 1, desc: '何でも出てきそうなポケット。行動するたびにMPが1回復する。' },
@@ -161,11 +161,11 @@ const GEAR = {
   // ── 氷・雪・白銀・冬・氷河・つらら（氷に強い／こおらせて マヒ）──
   icicle_dagger: { ...W('dagger', 2, 2), ...tm('ice'), name: 'つららの短剣', onHit: { status: 'paralyze', chance: 0.1 }, desc: 'つららをけずった短剣。ときどき敵をこおらせて動けなくする。' },
   snowkid_hood: { ...H(3, 2), ...tm('ice'), name: '雪んこのずきん', bonus: { hp: 6 }, resist: { ice: 0.8 }, desc: '雪国の子がかぶる、ぬくぬくのずきん。氷に強い。' },
-  icicle_boomerang: { ...W('boomerang', 3, 2), ...tm('ice'), name: 'つららのブーメラン', bonus: { agi: 2 }, desc: 'きらきら光る、こおりのブーメラン。敵全体に当たる。' },
+  icicle_boomerang: { ...W('boomerang', 3, 2), ...tm('ice'), name: 'つららのブーメラン', bonus: { agi: 2 }, desc: 'きらきら光る、氷のブーメラン。敵全体に当たる。' },
   polar_claw: { ...W('claw', 4, 2), ...tm('ice'), name: '白クマのツメ', bonus: { str: 3 }, resist: { ice: 0.9 }, desc: '北の海の白クマのような、大きなツメ。' },
   silver_coat: { ...A('cloth', 5, 2), ...tm('ice'), name: '白銀のコート', bonus: { hp: 10 }, resist: { ice: 0.7 }, desc: '雪の色をした、ぬくぬくのコート。だれでも装備でき、氷に強い。' },
   snowqueen_shield: { ...S(5, 3), ...tm('ice'), name: '雪の女王のたて', resist: { ice: 0.6 }, desc: '雪の女王が持っていた、氷のかがみのたて。氷にとても強い。' },
-  winter_katana: { ...W('sword', 6, 3), ...tm('ice'), name: '冬将軍の刀', bonus: { agi: 3 }, onHit: { status: 'paralyze', chance: 0.12 }, desc: '冬をつれてくる将軍の刀。切られた敵は、こおりついて動けなくなる。' },
+  winter_katana: { ...W('sword', 6, 3), ...tm('ice'), name: '冬将軍の刀', bonus: { agi: 3 }, onHit: { status: 'paralyze', chance: 0.12 }, desc: '冬をつれてくる将軍の刀。切られた敵は、凍りついて動けなくなる。' },
   glacier_spear: { ...W('spear', 7, 3), ...tm('ice'), name: '氷河のやり', resist: { ice: 0.8 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: '千年とけない氷河の氷のやり。ときどき敵をこおらせる。' },
   snowflower_brooch: { ...C(7, 2), ...tm('ice'), name: '雪の花のブローチ', bonus: { mag: 6, mp: 10 }, resist: { ice: 0.7 }, desc: '雪の花の形のブローチ。魔力が上がり、氷に強くなる。' },
   aurora_staff: { ...W('staff', 8, 3), ...tm('ice'), name: 'オーロラのつえ', bonus: { mag: 30, heal: 14 }, resist: { ice: 0.85 }, desc: '夜空のオーロラをとじこめたつえ。呪文の力がとても上がる。' },
@@ -178,7 +178,7 @@ const GEAR = {
   magma_pan: { ...W('axe', 5, 3), ...tm('fire'), name: 'マグマのフライパン', bonus: { def: 3, heal: 4 }, resist: { fire: 0.85 }, desc: '火山の熱でもこげない、シェフのあこがれのフライパン。' },
   redrock_mail: { ...A('heavy', 5, 2), ...tm('fire'), name: '赤岩のよろい', resist: { fire: 0.8 }, desc: '火山の赤い岩をはりつけた、かたいよろい。炎に強い。' },
   fire_drake_spear: { ...W('spear', 6, 3), ...tm('fire'), name: '火竜のやり', bonus: { str: 3 }, resist: { fire: 0.85 }, desc: '火竜のキバを先につけたやり。' },
-  flame_haori: { ...A('gi', 6, 3), ...tm('fire'), name: '炎の羽織', bonus: { str: 4, agi: 3 }, resist: { fire: 0.8 }, desc: '炎のもようの羽織。心を燃やして戦う人のための服。' },
+  flame_haori: { ...A('gi', 6, 3), ...tm('fire'), name: '炎の羽織', bonus: { str: 4, agi: 3 }, resist: { fire: 0.8 }, desc: '炎の模様の羽織。心を燃やして戦う人のための服。' },
   fireball_bat: { ...W('bat', 7, 3), ...tm('fire'), name: '火の玉バット', bonus: { str: 5 }, crit: 0.04, desc: '火の玉のような打球が飛ぶバット。会心が出やすい。' },
   phoenix_plume: { ...H(7, 3), ...tm('fire'), name: '不死鳥の羽根かざり', bonus: { heal: 8, hp: 15 }, resist: { fire: 0.8 }, desc: '何度でもよみがえる鳥の羽根のかざり。回復の力とHPが上がる。' },
   kagutsuchi: { ...W('sword', 8, 4), ...tm('fire'), name: 'カグツチの剣', bonus: { str: 6 }, resist: { fire: 0.8 }, desc: '火の神の名をもつ、赤くかがやく剣。炎に強くなる。' },
@@ -204,7 +204,7 @@ const GEAR = {
   storm_general_helm: { ...BH(4, true), ...boss('storm_general'), name: '嵐の将軍のかぶと', bonus: { hp: 8 }, resist: { wind: 0.8 }, desc: 'ストルムのかぶと。風に強い。' },
   // 第3章（店 ランク5）
   mammoth_fur: { ...BA('cloth', 5), ...boss('blizzard_mammoth'), name: 'マンモスの毛皮', bonus: { hp: 12 }, resist: { ice: 0.75 }, desc: 'ブリザマンモスの毛皮。だれでも装備でき、氷に強い。' },
-  magma_hammer: { ...BW('axe', 5), ...boss('magma_golem'), name: 'ようがんの大づち', bonus: { str: 3 }, resist: { fire: 0.85 }, desc: 'マグマゴーレムの体からできた大づち。炎に少し強い。' },
+  magma_hammer: { ...BW('axe', 5), ...boss('magma_golem'), name: '溶岩の大づち', bonus: { str: 3 }, resist: { fire: 0.85 }, desc: 'マグマゴーレムの体からできた大づち。炎に少し強い。' },
   flare_shield: { ...BS(5), ...boss('flame_knight'), name: '炎の騎士のたて', resist: { fire: 0.75 }, desc: 'フレアードのたて。炎に強い。' },
   guardian_halberd: { ...BW('spear', 5), ...boss('trial_guardian'), name: '竜の番人のほこ', bonus: { def: 4 }, crit: 0.03, desc: '竜の番人が持っていた大きなほこ。会心が出やすい。' },
   witch_broom: { ...BW('staff', 5), ...boss('flame_witch'), name: '炎の魔女のほうき', bonus: { mag: 16, agi: 4 }, resist: { fire: 0.85 }, desc: 'イグニアのほうき。魔力と素早さが上がり、炎に少し強い。' },
@@ -218,7 +218,7 @@ const GEAR = {
   seawitch_dress: { ...BA('robe', 6), ...boss('morgana'), name: '海の魔女のドレス', bonus: { mag: 8, mp: 12 }, resist: { ice: 0.8 }, desc: 'モルガナのドレス。魔力とMPが上がり、氷に強い。' },
   leviathan_shield: { ...BS(6), ...boss('morgana_true'), name: 'リヴァイアサンのたて', resist: { ice: 0.8 }, desc: '海の大竜のうろこのたて。氷に強い。' },
   // 第5章（店 ランク7）
-  hundred_eye_helm: { ...BH(7, true), ...boss('argos'), name: '百目のかぶと', bonus: { agi: 4 }, resist: { blind: 0.5, confuse: 0.7 }, desc: 'アルゴスの目のもようのかぶと。マヌーサと混乱にかかりにくい。' },
+  hundred_eye_helm: { ...BH(7, true), ...boss('argos'), name: '百目のかぶと', bonus: { agi: 4 }, resist: { blind: 0.5, confuse: 0.7 }, desc: 'アルゴスの目の模様のかぶと。マヌーサと混乱にかかりにくい。' },
   old_fang_sword: { ...BW('sword', 7), ...boss('old_dragon'), name: '古竜のキバの剣', bonus: { str: 4, hp: 15 }, resist: { fire: 0.85 }, desc: '古竜オルドラのキバをけずった剣。炎に少し強い。' },
 
   // ═════ ふつうの 魔物が まれに 落とす（region）═════
@@ -248,8 +248,8 @@ const GEAR = {
   nyoibo: { ...W('spear', 5, 4), ...SD, name: 'にょいぼう', bonus: { str: 5 }, desc: 'のびたりちぢんだりする、サルの王様の棒。' },
   glass_slipper: { ...C(5, 4), ...SD, name: 'ガラスのくつ', bonus: { agi: 12, heal: 4 }, desc: '12時になってもとけない、魔法のガラスのくつ。' },
   outlaw_hat: { ...H(5, 4), ...SD, name: '森の義賊のぼうし', bonus: { agi: 6 }, crit: 0.03, desc: '森にかくれる義賊の、羽根のついたぼうし。会心が出やすい。' },
-  hermes_hat: { ...H(6, 4), ...SD, name: 'ヘルメスのぼうし', bonus: { agi: 12 }, desc: 'つばさのついた旅の神のぼうし。とても素早くなる。' },
-  muramasa: { ...W('sword', 6, 4, 1.06), ...SD, name: 'よう刀むらまさ', bonus: { str: 8, def: -5 }, crit: 0.06, desc: 'ふしぎな力のやどる刀。とても強いが、身の守りが下がる。' },
+  hermes_hat: { ...H(6, 4), ...SD, name: 'ヘルメスのぼうし', bonus: { agi: 12 }, desc: '翼のついた旅の神のぼうし。とても素早くなる。' },
+  muramasa: { ...W('sword', 6, 4, 1.06), ...SD, name: 'よう刀むらまさ', bonus: { str: 8, def: -5 }, crit: 0.06, desc: '不思議な力のやどる刀。とても強いが、身の守りが下がる。' },
   pegasus_clothes: { ...A('cloth', 6, 4), ...SD, name: 'ペガサスの服', bonus: { agi: 10 }, desc: '天馬の羽のように軽い服。だれでも装備できる。' },
   masamune: { ...W('sword', 7, 4), ...SD, name: '名刀まさむね', bonus: { agi: 5 }, crit: 0.05, desc: '名人が打った美しい刀。会心が出やすい。' },
   aegis_shield: { ...S(7, 4), ...SD, name: 'アイギスのたて', resist: { paralyze: 0.5, confuse: 0.5, sleep: 0.5 }, desc: '女神のたて。マヒ・混乱・ねむりにかかりにくい。' },
@@ -261,14 +261,14 @@ const GEAR = {
   // ★5（50階から。今の いちばん 強い 装備より 上）
   kinto_cloud: { ...C(8, 5), ...SD, name: 'きんと雲のかけら', bonus: { agi: 18, hp: 20 }, desc: '心のきれいな人だけが乗れる、金色の雲のかけら。' },
   heavenly_robe: { ...A('robe', 8, 5), ...SD, name: '天の羽衣', bonus: { mag: 14, heal: 14, agi: 6 }, resist: { sleep: 0.5, confuse: 0.5 }, desc: '天女の羽衣。魔力と回復の力が上がり、ねむりと混乱に強い。' },
-  lake_holy_sword: { ...W('sword', 9, 5), ...SD, name: '湖の聖剣', bonus: { str: 6, hp: 20 }, resist: { dark: 0.7 }, desc: '湖のせいれいからさずかった王の剣。闇に強い。' },
+  lake_holy_sword: { ...W('sword', 9, 5), ...SD, name: '湖の聖剣', bonus: { str: 6, hp: 20 }, resist: { dark: 0.7 }, desc: '湖の精霊からさずかった王の剣。闇に強い。' },
   allfather_spear: { ...W('spear', 9, 5), ...SD, name: '主神のやり', bonus: { agi: 5 }, crit: 0.05, desc: '投げれば、かならず敵をつらぬく神のやり。会心が出やすい。' },
   god_dragon_mail: { ...A('heavy', 9, 5), ...SD, name: '神竜のよろい', bonus: { hp: 30 }, resist: { fire: 0.7, ice: 0.7, bolt: 0.8 }, desc: '神の竜のうろこのよろい。炎・氷・雷に強い。' },
   thunder_god_staff: { ...W('staff', 9, 5), ...SD, name: '大神のいかずちのつえ', bonus: { mag: 44, heal: 10 }, resist: { bolt: 0.7 }, mpRegen: 2, desc: '空の王の雷をやどすつえ。呪文の力がとても上がる。' },
   yata_mirror: { ...S(10, 5), ...SD, name: 'やたの鏡のたて', resist: { dark: 0.7, blind: 0.3, confuse: 0.5 }, desc: '光を跳ね返す、神の鏡のたて。闇とまどわしに強い。' },
   heaven_earth_sword: { ...W('sword', 10, 5), ...SD, name: '天地の神剣', bonus: { str: 8, agi: 6 }, crit: 0.04, desc: '天と地を分けたという、神の剣。' },
   rainbow_cape: { ...A('cloth', 10, 5), ...SD, name: '七色のマント', bonus: { agi: 10, mag: 10, hp: 20 }, resist: { fire: 0.85, ice: 0.85 }, desc: 'にじの七色にかがやくマント。だれでも装備できる。' },
-  galaxy_bell: { ...C(10, 5), ...SD, name: '銀河のすず', bonus: { str: 10, agi: 15, mag: 10 }, crit: 0.03, mpRegen: 2, desc: '銀河のかなたから来た、ふしぎなすず。' },
+  galaxy_bell: { ...C(10, 5), ...SD, name: '銀河のすず', bonus: { str: 10, agi: 15, mag: 10 }, crit: 0.03, mpRegen: 2, desc: '銀河のかなたから来た、不思議なすず。' },
 };
 
 // 店では 買えない（price 0）。売り値は ランクと レア度で

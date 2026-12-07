@@ -28,7 +28,7 @@ export function paperBody(p) {
   const jobs = section('pp-job', '解決できそうな職業',
     el('div', { class: 'pp-jobline' }, el('span', { class: 'pp-jobname', text: `${p.job}の系統` }), has),
     el('div', { class: 'pp-chips' }, ...(p.jobs || []).map((n) => el('span', { class: 'pp-chip', text: n }))),
-    el('div', { class: 'pp-note', text: p.has ? 'この職業の人が、パーティーにいる。だいじょうぶ！' : 'この職業の人が、パーティーにひとりいればだいじょうぶ（酒場の仲間や、家族の仲間でもいいよ）' }));
+    el('div', { class: 'pp-note', text: p.has ? 'この職業の人が、パーティーにいる。大丈夫！' : 'この職業の人が、パーティーに一人いればだいじょうぶ（酒場の仲間や、家族の仲間でもいいよ）' }));
   const rows = (p.rewards || []).map((r) => {
     const name = r.kind === 'vehicle' || !ITEMS[r.id] ? esc(r.name) : rareNameHtml(r.id, r.name);
     return el('li', { class: `pp-rw ${r.kind}` },

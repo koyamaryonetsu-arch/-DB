@@ -53,7 +53,7 @@ const SHOP = {
 //   名前の 約束の earth_shard は もう 大事な物（大地の守り星のかけら。data/sky.js）、「大地のかけら」は land_shard（items-kumoi.js）なので、
 //   2つめの 素材は earth_stone（大地の光石）
 const MATS = {
-  earth_root: { name: '大地の根', type: 'mat', price: 0, sell: 50, desc: '大地の神殿の、大きな木の根の切れ端。根っこのこびとが、だいじに持っている。' },
+  earth_root: { name: '大地の根', type: 'mat', price: 0, sell: 50, desc: '大地の神殿の、大きな木の根の切れ端。根っこのこびとが、大事に持っている。' },
   earth_stone: { name: '大地の光石', type: 'mat', price: 0, sell: 55, desc: '大地の神殿のおくでとれる、ぼんやり光る石。大地の力がこもっている。' },
 };
 
@@ -62,7 +62,7 @@ const MATS = {
 const EARTH = { src: 'earth' };
 const TREASURE = {
   // 1階（根のげんかん）
-  et_root_bangle: { ...C(8, 2), ...EARTH, name: '根のうでわ', bonus: { hp: 24, def: 6, agi: 4 }, resist: { poison: 0.7 }, desc: '木の根をあんで作ったうでわ。だれでも装備でき、HPと守りが上がり、毒にかかりにくい。' },
+  et_root_bangle: { ...C(8, 2), ...EARTH, name: '根の腕輪', bonus: { hp: 24, def: 6, agi: 4 }, resist: { poison: 0.7 }, desc: '木の根をあんで作ったうでわ。だれでも装備でき、HPと守りが上がり、毒にかかりにくい。' },
   // 2階（根の道を 2本 つなぐ）
   et_moss_claw: { ...W('claw', 8, 2, 1.12), ...EARTH, name: 'こけむしたツメ', bonus: { agi: 5 }, resist: { poison: 0.8 }, desc: 'こけにおおわれた、古いけもののツメ。毒にかかりにくい。' },
   et_root_whip: { ...W('whip', 8, 2, 1.12), ...EARTH, name: '根のムチ', bonus: { agi: 3 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: 'しなやかな木の根のムチ。からみついて、ときどき敵を動けなくする。' },
@@ -94,11 +94,11 @@ const BOSS = {
     desc: 'ノクトとの戦いのあと、祭壇にのこっていた、大地のかけらのお守り。HP・魔力・素早さが上がり、闇と爆発に強い。',
   },
   // ちなんだ 品（第32回の ボスの 品: 店の いちばん よい 品と おなじ 強さ ＋ とくせい 1つ。レア度 2。ランク9 なので ★5）
-  nocto_star_cloak: { ...A('cloth', 9, 2), src: 'boss', boss: 'nocto_1', name: '黒い星のマント', bonus: { agi: 6 }, resist: { dark: 0.7 }, desc: 'ノクトの影がしみこんだような、黒い星もようのマント。だれでも装備でき、闇に強い。' },
+  nocto_star_cloak: { ...A('cloth', 9, 2), src: 'boss', boss: 'nocto_1', name: '黒い星のマント', bonus: { agi: 6 }, resist: { dark: 0.7 }, desc: 'ノクトの影がしみこんだような、黒い星模様のマント。だれでも装備でき、闇に強い。' },
   // まれに 落とす（ボスの 品とは べつ。monsters-earth.js の drops.rare）。ランク10 の ★5・オレンジ
   nocto_crest: {
     ...C(10, 4), src: 'bossrare', name: 'ノクトの紋章', bonus: { str: 10, mag: 10, agi: 8, hp: 20 }, resist: { dark: 0.6, confuse: 0.6 }, crit: 0.03,
-    desc: 'ノクトの手の紋章と同じ形の、黒いブローチ。ふしぎと、あたたかい。力・魔力・素早さが上がり、闇と混乱に強い。',
+    desc: 'ノクトの手の紋章と同じ形の、黒いブローチ。不思議と、あたたかい。力・魔力・素早さが上がり、闇と混乱に強い。',
   },
 };
 

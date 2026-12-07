@@ -133,7 +133,7 @@ test('宝箱の 装備: Lv26 から ランク10の ★5（3だん）。強さは
     assert.equal(it.rank, 10, id);
     assert.ok([10, 11, 12, 13, 14, 15].includes(it.tmStep), id);
     assert.equal(starsOf(id), 5, `${id} ★5`);
-    assert.ok(it.rarity === 3 || it.rarity === 4, `${id}: レア度 3〜4（5 は ひみつのダンジョンだけ）`);
+    assert.ok(it.rarity === 3 || it.rarity === 4, `${id}: レア度 3〜4（5 は 秘密のダンジョンだけ）`);
     assert.equal(rareWhereText(id), '宝の洞窟でしか手に入らない');
     assert.ok(it.desc && it.price === 0 && it.sell > 0, id);
     for (const s of [it.name, it.desc]) assert.deepEqual(checkText(s), [], s);

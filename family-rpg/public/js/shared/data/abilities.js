@@ -172,7 +172,7 @@ export const ABILITIES = {
   kuuretsu: {
     name: '空裂斬', kana: 'くうれつざん', kind: 'skill', job: 'warrior', mp: 4, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 1.2, ignoreDef: 0.6, vsRace: { spirit: 2.0, undead: 1.8 } },
-    desc: '心の目で敵のかくを切る。ゆうれいや魔族にとても強い。',
+    desc: '心の目で敵のかくを切る。幽霊や魔族にとても強い。',
     cast: '{a}の空裂斬！', anim: 'slash_light', sword: true,
   },
   majingiri: {
@@ -188,10 +188,10 @@ export const ABILITIES = {
     cast: '{a}のつるぎのまい！', anim: 'slash_multi', sword: true,
   },
   tamashii: {
-    name: 'たましいの一撃', kana: 'たましいのいちげき', kind: 'skill', job: 'warrior', mp: 6, target: 'enemy',
+    name: '魂の一撃', kana: 'たましいのいちげき', kind: 'skill', job: 'warrior', mp: 6, target: 'enemy',
     effect: { type: 'phys', mult: 2.4 },
-    desc: '戦士のたましいをこめた必殺の一撃。',
-    cast: '{a}はたましいをこめて切りかかった！', anim: 'slash_heavy',
+    desc: '戦士の魂をこめた必殺の一撃。',
+    cast: '{a}は魂をこめて切りかかった！', anim: 'slash_heavy',
   },
 
   // ───────────── 武闘家 ─────────────
@@ -382,7 +382,7 @@ export const ABILITIES = {
   merazoma: {
     name: 'メラゾーマ', kana: 'めらぞーま', kind: 'spell', job: 'mage', mp: 12, target: 'enemy',
     effect: { type: 'magic', element: 'fire', base: [140, 170], thr: 80 },
-    desc: 'きょだいな火の玉をぶつける。',
+    desc: '巨大な火の玉をぶつける。',
     cast: '{a}はメラゾーマを唱えた！', anim: 'fire3', attackSpell: true,
   },
 
@@ -424,10 +424,10 @@ export const ABILITIES = {
     cast: '{a}のナイフジャグリング！', anim: 'slash_multi',
   },
   ouen: {
-    name: 'おうえんの歌', kana: 'おうえんのうた', kind: 'skill', job: 'performer', mp: 4, target: 'allies',
+    name: '応援の歌', kana: 'おうえんのうた', kind: 'skill', job: 'performer', mp: 4, target: 'allies',
     effect: { type: 'buff', stat: 'atk', mult: 1.15, dur: 30 },
     desc: '元気な歌で、仲間全員の攻撃力を少し上げる。',
-    cast: '{a}はおうえんの歌を歌った！', anim: 'dance',
+    cast: '{a}は応援の歌を歌った！', anim: 'dance',
   },
   tatakai_uta: {
     name: '戦いの歌', kana: 'たたかいのうた', kind: 'skill', job: 'performer', mp: 8, target: 'allies',
@@ -589,7 +589,7 @@ export const ABILITIES = {
   },
   m_gust: {
     name: '風を起こす', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [6, 10], thr: 99 }, cast: '{a}はつばさで激しい風を起こした！', anim: 'wind1',
+    effect: { type: 'magic', element: 'wind', base: [6, 10], thr: 99 }, cast: '{a}は翼で激しい風を起こした！', anim: 'wind1',
     desc: '激しい風で敵みんなにダメージ。',
   },
   m_pinch: {
@@ -646,7 +646,7 @@ export const ABILITIES = {
   },
   m_avalanche: {
     name: '岩なだれ', kind: 'monster', mp: 12, target: 'enemies',
-    effect: { type: 'phys', mult: 1.25, ignoreDef: 0.3 }, cast: '{a}の岩なだれ！きょだいな岩が降り注ぐ！', anim: 'quake',
+    effect: { type: 'phys', mult: 1.25, ignoreDef: 0.3 }, cast: '{a}の岩なだれ！巨大な岩が降り注ぐ！', anim: 'quake',
     desc: '岩なだれで敵みんなに大きなダメージ。',
   },
   m_summon_rocks: {
@@ -882,7 +882,7 @@ export function abilityTypeText(a) {
 export const TEAM_COMBOS = [
   { a: 'fire', b: 'ice', name: '対消滅', kana: 'ついしょうめつ', mult: 0.8, element: 'void', desc: '炎と氷がぶつかり、全てを消し去る光が生まれた！' },
   { a: 'fire', b: 'wind', name: '火炎旋風', kana: 'かえんせんぷう', mult: 0.5, element: 'fire', all: true, desc: '炎が風に乗ってうずを巻いた！' },
-  { a: 'ice', b: 'wind', name: 'ブリザード', kana: 'ぶりざーど', mult: 0.5, element: 'ice', all: true, desc: '氷が風に乗り、ふぶきがふきあれた！' },
+  { a: 'ice', b: 'wind', name: 'ブリザード', kana: 'ぶりざーど', mult: 0.5, element: 'ice', all: true, desc: '氷が風に乗り、吹雪がふきあれた！' },
   { a: 'fire', b: 'blast', name: '大爆炎', kana: 'だいばくえん', mult: 0.6, element: 'blast', all: true, desc: '炎が爆発し、大きな爆炎が上がった！' },
   { a: 'phys', b: 'wind', name: '真空斬り', kana: 'しんくうぎり', mult: 0.5, element: 'wind', desc: '風がやいばを追いかけ、真空の傷を刻んだ！' },
 ];

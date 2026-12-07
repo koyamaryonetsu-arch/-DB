@@ -8,7 +8,7 @@ import './r78-mission-css.js';
 import { request } from './syncui.js';
 
 const OFFLINE_TEXT = '家族サーバーでいっしょに遊ぶと進みます';
-const HOW = '人間のキャラが2人いじょう、同じパーティーで遊んだ時だけ進む。ひとりの時は進まない。';
+const HOW = '人間のキャラが2人以上、同じパーティーで遊んだ時だけ進む。一人の時は進まない。';
 
 // サーバーに 聞く（ひとりモードでも この ブラウザの 世界が { offline: true } と こたえる）
 export async function fetchMissions(g, msg = { action: 'view' }) {
@@ -123,7 +123,7 @@ export function openMissions(menu) {
         return items;
       }
       if (data.offline) {
-        items.push({ html: `<div class="ms-off">${esc(OFFLINE_TEXT)}</div><div class="ms-note">${esc(HOW)}\nこのサイトはひとりで遊ぶサイトなので、ミッションは進まない。</div>`, value: { act: 'close' }, cls: 'ms-wide' });
+        items.push({ html: `<div class="ms-off">${esc(OFFLINE_TEXT)}</div><div class="ms-note">${esc(HOW)}\nこのサイトは一人で遊ぶサイトなので、ミッションは進まない。</div>`, value: { act: 'close' }, cls: 'ms-wide' });
         return items;
       }
       const w = data.week;
@@ -135,7 +135,7 @@ export function openMissions(menu) {
       if (data.prev?.claim) items.push({ html: `<div class="ms-big">先週のごほうびを受け取る（${data.prev.claim}こ）</div><div class="ms-note">先週の分は、今週のうちに受けとろう。</div>`, value: { act: 'claim', which: 'prev' }, cls: 'ms-claim' });
       items.push({ header: true, label: 'しょうごう・スタンプ' });
       const me = data.me;
-      const nx = me.next ? `つぎは、3つとも達成した週があと${me.next.left}週で「${me.next.title}」` : 'しょうごうを、全部集めた！';
+      const nx = me.next ? `つぎは、3つとも達成した週があと${me.next.left}週で「${me.next.title}」` : '称号を、全部集めた！';
       items.push({
         html: `<div class="ms-big">${esc(me.title ? `しょうごう：${me.title}` : 'しょうごう：なし')}</div><div class="ms-note">3つとも達成した週：${me.full}週\n${esc(nx)}${me.titles.length ? '\n選ぶと、つけるしょうごうを変えられる。' : ''}</div>`,
         value: me.titles.length ? { act: 'wear' } : { act: 'info' }, cls: 'ms-info',

@@ -59,7 +59,7 @@ export async function keeperTalk(run) {
   if (st.active && !st.ready) {
     const T = st.active;
     steps.push(
-      say(`${trialName(id, T.n, c)}の、修行のとちゅうじゃな。`),
+      say(`${trialName(id, T.n, c)}の、修行の途中じゃな。`),
       say(`${J}の技を、戦いで使って勝つこと。\n今は${st.count}回。あと${st.need - st.count}回じゃ。`),
       note('（メニューの「強さ」と「クエスト」でも、修行の数が見られる）'),
     );
@@ -75,7 +75,7 @@ export async function keeperTalk(run) {
       say(`強さは、Lv${T.lv}くらいの者と同じくらいじゃ。\n負けても、お金はへらぬ。${fam ? '\nそばにいる家族も、いっしょに戦えるぞ。' : ''}`),
       ['choice', '師匠のまぼろしと戦う？', ['戦う', 'やめる'], [
         [['call', (r) => trialBattle(r, id, T.n)]],
-        [say('じゅんびができたら、また来るがよい。')],
+        [say('準備ができたら、また来るがよい。')],
       ]],
     );
     return run.runSteps(steps);

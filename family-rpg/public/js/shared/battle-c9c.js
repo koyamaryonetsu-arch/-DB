@@ -363,7 +363,7 @@ function empty(b, c, ev) {
   if (!s) return;
   s.boomReady = true;
   s.grains = 0;
-  ev.lines.push('砂が、落ちきった！', `${TRIO9C.boss}「うそっ！もう！？」`, '（次に、メカが大ばくはつする…！「ひっくり返す」か「防御」で、そなえよう！）');
+  ev.lines.push('砂が、落ちきった！', `${TRIO9C.boss}「うそっ！もう！？」`, '（次に、メカが大爆発する…！「ひっくり返す」か「防御」で、そなえよう！）');
   ev.c9sEmpty = { id: c.id };
   ev.warn = true;
 }

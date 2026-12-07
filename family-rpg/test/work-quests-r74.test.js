@@ -295,7 +295,7 @@ test('お仕事いらい板: c8_abyss の 前は 26まい（5ページ）・あ�
 });
 
 // ───── 戦いの 強さ ─────
-test('戦い: 新しい 2つ（敵Lv84）は お話の ころ（Lv82〜85）の 4人・2人・ひとりでも 完全オートで 勝てる（ボスほど強くない）', () => {
+test('戦い: 新しい 2つ（敵Lv84）は お話の ころ（Lv82〜85）の 4人・2人・一人でも 完全オートで 勝てる（ボスほど強くない）', () => {
   const solo = { fq_shadownight: [['warrior'], ['priest'], ['monk']], fq_crabguard: [['warrior'], ['priest'], ['monk'], ['mage']] };
   for (const id of ['fq_shadownight', 'fq_crabguard']) {
     const e = FIXED_ENCOUNTERS[id];

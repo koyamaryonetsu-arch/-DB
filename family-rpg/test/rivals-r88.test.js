@@ -222,7 +222,7 @@ test('場所: 町の 階段を おりると 回廊へ。入ると とびらの �
 });
 
 // ───────────── とびらが 開く ─────────────
-test('とびら: その 作品の 品を 3つ（ふくろ・預かり所・装備。同じ 品は 1つ）で 開く。職業は 問わない', () => {
+test('とびら: その 作品の 品を 3つ（袋・預かり所・装備。同じ 品は 1つ）で 開く。職業は 問わない', () => {
   const c = newCharacter({ id: 'a', name: 'ア', job: 'warrior', look: {} });
   assert.equal(workOwned(c, 'yaiba'), 0);
   c.items.push({ id: 'r88_bokuto', n: 3 });
@@ -272,7 +272,7 @@ test('とびら: 開かない とびらを 調べると「○○の品を、あ�
 });
 
 // ───────────── 順番・勝つ・2回め ─────────────
-test('順番: 前の 人に 勝つと 次の 人に ちょうせん できる。勝った 人には 何回でも', () => {
+test('順番: 前の 人に 勝つと 次の 人に 挑戦 できる。勝った 人には 何回でも', () => {
   const c = newCharacter({ id: 'a', name: 'ア', job: 'warrior', look: {} });
   const [a, b, d] = rivalsOf('yaiba');
   assert.equal(rivalOpen(c, a.id), true);
@@ -322,7 +322,7 @@ test('勝つと 品を もらう（3つ くれる 人は 3つ）。2回めは �
   assert.ok(said(bot, 'もう持っている', from));
 });
 
-test('負けても お金は へらない・回廊で 立ち上がる。何回でも ちょうせん できる', async () => {
+test('負けても お金は へらない・回廊で 立ち上がる。何回でも 挑戦 できる', async () => {
   const { bot, c } = await setup(9);
   giveYaiba(c);
   await toHall(bot);
@@ -442,7 +442,7 @@ test('戦い: 大技は 身を 守ると たえられる（最大HPの わりあ
   assert.ok(x.alive);
 });
 
-test('戦い: その 作品の 職業の 家族が いると ひとことが かわる', () => {
+test('戦い: その 作品の 職業の 家族が いると 一言が かわる', () => {
   const b = rivalBattle('y_goemon');
   b.allies[0].job = 'yaiba';
   const evs = [];
@@ -482,7 +482,7 @@ test('セーブ: 勝った 記録は 1人ずつ（rivals）。ととのえる・
 });
 
 // ───────────── しおり・番人 ─────────────
-test('しおり: まぼろしの回廊の 1行（品を 持つと 出る）。ちょうせん できる 時は おすすめ', () => {
+test('しおり: まぼろしの回廊の 1行（品を 持つと 出る）。挑戦 できる 時は おすすめ', () => {
   const c = newCharacter({ id: 'a', name: 'ア', job: 'warrior', look: {} });
   assert.equal(rivalTrack(c), null, '何も 知らない 人には 出さない');
   assert.ok(TRACK_IDS.includes('rival'));
@@ -518,7 +518,7 @@ test('試練の番人: 回廊の 案内を はじめの 1回だけ（今の 試�
 });
 
 // ───────────── G5班: スレイヤーズ・烈火の炎の とびら ─────────────
-test('G5: スレイヤーズ・烈火の炎の とびら（5人ずつ・弱い 順・さいごが Lv100）と ごほうび', () => {
+test('G5: スレイヤーズ・烈火の炎の とびら（5人ずつ・弱い 順・最後が Lv100）と ごほうび', () => {
   assert.equal(RIVALS.filter((x) => ['houshin', 'yaiba', 'slayers', 'rekka'].includes(x.work)).length, 21, '今の 11人 ＋ 10人');
   const s = rivalsOf('slayers');
   assert.deepEqual(s.map((r) => r.id), ['s_naga', 's_zangulus', 's_xellos', 's_igai', 's_shabra']);

@@ -51,7 +51,7 @@ function stubG(w, h) {
 // え の まわりの よはく（1ドット）より 外に 大きく はみだすと きれて しまう
 const outside = (pts, w, h, extra = 1.2) => pts.filter(([x, y]) => x < -(1 + extra) / w || x > 1 + (1 + extra) / w || y < -(1 + extra) / h || y > 1 + (1 + extra) / h);
 
-test('第44回 ポケモンの え: 19しゅるい ぜんぶ ある（id は データの id と おなじ。addPokemonArt だけでも そろう）', () => {
+test('第44回 ポケモンの え: 19しゅるい 全部 ある（id は データの id と おなじ。addPokemonArt だけでも そろう）', () => {
   assert.deepEqual([...POKEMON_ART_IDS].sort(), [...SPECIES].sort());
   const art = {};
   addPokemonArt(art);

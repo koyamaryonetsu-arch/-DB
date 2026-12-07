@@ -42,7 +42,7 @@ import { Bot } from './helpers.js';
 // 名前の 約束（絵の 係 D2 と おなじ）
 const DQM = {
   queen_pururin: ['ぷるりんクイーン', 'slime', 'S'], gold_pururin: ['ゴールドぷるりん', 'slime', 'B'],
-  rose_queen: ['ローズクイーン', 'plant', 'A'], yggdra_child: ['せかいじゅの子', 'plant', 'S'],
+  rose_queen: ['ローズクイーン', 'plant', 'A'], yggdra_child: ['世界じゅの子', 'plant', 'S'],
   lantern_ghost: ['ランタンゴースト', 'undead', 'B'], skeleton_king: ['がいこつ王', 'undead', 'S'],
   koyomi_spirit: ['こよみのせいれい', 'spirit', 'S'],
   killer_karakuri: ['キラーからくり', 'material', 'S'], hitokui_box: ['ひとくい箱', 'material', 'B'],
@@ -242,7 +242,7 @@ test('配合: どちらを 1ぴきめに しても 同じ。親は 中ごろ〜�
   }
 });
 
-test('S の 特定配合（せかいじゅの子・がいこつ王）: どちらの 親も Lv50 いじょう（2ひきで 100 ＝ A → S の「1つ上」と おなじ）', () => {
+test('S の 特定配合（世界じゅの子・がいこつ王）: どちらの 親も Lv50 以上（2ひきで 100 ＝ A → S の「1つ上」と おなじ）', () => {
   assert.equal(DQM_S_LV, 50);
   assert.equal(rankUpNeed(5), 2 * DQM_S_LV);
   // 特定配合の 子は A まで。S は この 2つ（Lv50 の じょうけん つき）と、S の 親から 生まれる 2つ（第69回。親より 下がらない）
@@ -263,7 +263,7 @@ test('S の 特定配合（せかいじゅの子・がいこつ王）: どちら
       assert.deepEqual(x.list, y.list);
     }
     const o = breedOutcome(lv(a, 50), lv(b, 50), MONSTERS);
-    assert.equal(o.child, child, 'いちばん 上（おすすめ）');
+    assert.equal(o.child, child, '一番 上（おすすめ）');
     assert.equal(o.rank, 'S');
     assert.equal(o.kind, 'special');
   }
@@ -271,7 +271,7 @@ test('S の 特定配合（せかいじゅの子・がいこつ王）: どちら
   assert.equal(recipeHint('skeleton_king', MONSTERS), 'ゲンガー ＋ 悪魔の騎士（どちらもLv50以上）');
 });
 
-test('ほんとうに 配合: がいこつ王（ゲンガー Lv50 ＋ 悪魔の騎士 Lv50）。Lv49 では 候補に ない', { timeout: 60000 }, async () => {
+test('本当に 配合: がいこつ王（ゲンガー Lv50 ＋ 悪魔の騎士 Lv50）。Lv49 では 候補に ない', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(3, 60);
   const a = join(world, bot, 'gengar', 49), b = join(world, bot, 'demon_knight', 50);
   assert.ok(!breedPreview(c, a.key, b.key).choices.some((x) => x.sp === 'skeleton_king'));
@@ -291,7 +291,7 @@ test('ほんとうに 配合: がいこつ王（ゲンガー Lv50 ＋ 悪魔の�
 });
 
 // ───────────── 素材配合・大事な物 ─────────────
-test('素材配合: こよみのせいれい（せいれい系 2ひき ＋ 四季のこよみ）・竜王のまご（ドラゴン系 2ひき ＋ 竜王のしるし）', () => {
+test('素材配合: こよみの精霊（精霊系 2ひき ＋ 四季のこよみ）・竜王のまご（ドラゴン系 2ひき ＋ 竜王のしるし）', () => {
   for (const id of ['koyomi_book', 'ryuou_seal']) {
     const it = ITEMS[id];
     assert.equal(it, DQM_ITEMS[id]);
@@ -322,7 +322,7 @@ test('素材配合: こよみのせいれい（せいれい系 2ひき ＋ 四�
   }
   assert.ok(!breedCandidates(lv('water_spirit'), lv('chibi_dragon'), MONSTERS, kit('koyomi_book')).list.includes('koyomi_spirit'), 'ちがう 系統');
   assert.ok(!breedCandidates(lv('water_spirit'), lv('chibi_dragon'), MONSTERS, kit('ryuou_seal')).list.includes('ryuou_grandson'), 'ちがう 系統');
-  assert.equal(recipeHint('koyomi_spirit', MONSTERS), '四季のこよみ ＋ せいれい系2ひき');
+  assert.equal(recipeHint('koyomi_spirit', MONSTERS), '四季のこよみ ＋ 精霊系2ひき');
   assert.equal(recipeHint('ryuou_grandson', MONSTERS), '竜王のしるし ＋ ドラゴン系2ひき');
 });
 
@@ -346,7 +346,7 @@ test('大事な物は 1人 1つ: まだ 持っていない・その 子を 生�
   assert.ok(!ARENA_RANKS.some((R) => R.first.items.includes('ryuou_seal')));
 });
 
-test('四季のこよみ: ひみつのダンジョン 地下40階の 休み所の 宝箱（1人 1回。前の 版で 40階の ごほうびを もらった 人も 次の ちょうせんで）', { timeout: 60000 }, async () => {
+test('四季のこよみ: 秘密のダンジョン 地下40階の 休み所の 宝箱（1人 1回。前の 版で 40階の ごほうびを もらった 人も 次の 挑戦で）', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(40), rateLimit: false });
   const bot = new Bot(world, 'ソラ');
   await bot.login();
@@ -424,7 +424,7 @@ test('竜王のしるし: 闘技場の 伝説の部 ランク8 を 勝ち抜く�
 });
 
 // ───────────── 図鑑・うわさ ─────────────
-test('図鑑: 近い 魔物の すぐ うしろ（キングぷるりん → ぷるりんクイーン・フシギバナ → せかいじゅの子 など）。ヒント・酒場の うわさ', () => {
+test('図鑑: 近い 魔物の すぐ うしろ（キングぷるりん → ぷるりんクイーン・フシギバナ → 世界じゅの子 など）。ヒント・酒場の うわさ', () => {
   const order = bestiaryOrder(MONSTERS);
   assert.equal(order.length, Object.keys(MONSTERS).length);
   assert.equal(new Set(order).size, order.length);
@@ -449,7 +449,7 @@ test('図鑑: 近い 魔物の すぐ うしろ（キングぷるりん → ぷ�
   assert.equal(recipeHint('queen_pururin', MONSTERS), 'キングぷるりん ＋ ぷるりん騎士');
   assert.equal(recipeHint('gold_pururin', MONSTERS), 'キングぷるりん ＋ 宝の魔物');
   assert.equal(recipeHint('rose_queen', MONSTERS), '植物系 ＋ 悪魔系（Dランク以上）');
-  assert.equal(recipeHint('lantern_ghost', MONSTERS), 'ゾンビ系 ＋ ほのおの魔物');
+  assert.equal(recipeHint('lantern_ghost', MONSTERS), 'ゾンビ系 ＋ 炎の魔物');
   assert.equal(recipeHint('killer_karakuri', MONSTERS), 'からくり騎士 ＋ 物質系');
   assert.equal(recipeHint('hitokui_box', MONSTERS), '物質系 ＋ 宝の魔物');
   assert.equal(recipeHint('petit_devil', MONSTERS), '悪魔系 ＋ スライム系');
@@ -458,7 +458,7 @@ test('図鑑: 近い 魔物の すぐ うしろ（キングぷるりん → ぷ�
   for (const sp of IDS) assert.ok(rumors.includes(recipeHint(sp, MONSTERS)), sp);
   const known = Object.fromEntries(IDS.map((sp) => [sp, { seen: 1 }]));
   const r2 = breedRumors({ bestiary: known, kills: {} }, MONSTERS, 999);
-  assert.ok(!r2.includes('四季のこよみ ＋ せいれい系2ひき'));
+  assert.ok(!r2.includes('四季のこよみ ＋ 精霊系2ひき'));
   void RANKS;
 });
 

@@ -99,7 +99,7 @@ test('G15: 品の 数（ダイの大冒険 31・ドラゴンクエスト 28）�
     ['r88_da_daisword', 'r88_da_kigan', 'r88_da_kouma', 'r88_da_namida', 'r88_da_seiou', 'r88_da_shahal', 'r88_da_shinma']);
   assert.equal(newIds('dq').filter((id) => ITEMS[id].grade === 'den').length, 10);
   // 黒の核しょう・本物の 銃は ない（魔だんじゅうは 呪文を こめる 道具）
-  for (const id of mineAll()) assert.ok(!/核|銃|ピストル|ばくだん/.test(ITEMS[id].name), id);
+  for (const id of mineAll()) assert.ok(!/核|銃|ピストル|爆弾/.test(ITEMS[id].name), id);
   assert.ok(ITEMS.r88_da_madan.desc.includes('呪文'));
   // はかいの鉄球は 敵全体・グリンガムのムチは 1グループ。グリンガムは 伝説の ムチ（雷公べんと ならぶ）
   assert.equal(ITEMS.r88_dq_tekkyu.reach, 'all');
@@ -107,7 +107,7 @@ test('G15: 品の 数（ダイの大冒険 31・ドラゴンクエスト 28）�
   assert.equal(ITEMS.r88_dq_gringham.atk, ITEMS.r88_raikoben.atk);
 });
 
-test('G15: 手に 入らない 品は ない（店・ガチャ・ライバル・試練・生まれ変わり・宝の洞窟の いちばん おく）', () => {
+test('G15: 手に 入らない 品は ない（店・ガチャ・ライバル・試練・生まれ変わり・宝の洞窟の 一番 おく）', () => {
   const shop = new Set(Object.values(SHOPS).flatMap((s) => shopItems(s, () => true)));
   const trial = new Set(Object.values(WORKS).flatMap((w) => Object.values(w.trialGift || {})));
   const rival = new Set(RIVAL_DOORS.filter((d) => doorWorks(d.work).some((w) => MY.includes(w))).flatMap((d) => rivalsOf(d.work).flatMap((rv) => rv.reward)));
@@ -122,7 +122,7 @@ test('G15: 手に 入らない 品は ない（店・ガチャ・ライバル・
     }
   }
   for (const id of ['r88_da_seiou', 'r88_da_namida', 'r88_dq_tekkyu', 'r88_dq_gringham', 'r88_dq_mk_sword', 'r88_dq_tenku_helm', 'r88_dq_rubiss']) {
-    assert.ok(TM_R88_DEN.includes(id), `${id}: 宝の洞窟の いちばん おく`);
+    assert.ok(TM_R88_DEN.includes(id), `${id}: 宝の洞窟の 一番 おく`);
   }
   // ロトのよろい・ロトのたては ライバルの 品に なったので 宝の 入れ物から 外れた
   for (const id of ['r88_dq_roto_armor', 'r88_dq_roto_shield']) assert.ok(!TM_R88_DEN.includes(id), id);
@@ -196,7 +196,7 @@ test('G15: そろい 4つ（アバンのしるし party・天地魔闘 wear・�
 });
 
 // ───────────── 使う・呪文を はね返す・動けなく する ─────────────
-test('G15: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）。顔の えんしゅつ 3つ', () => {
+test('G15: 使う 品は 全部 戦いで 動く（1回・MPなし）。顔の えんしゅつ 3つ', () => {
   const list = mineAll().filter((id) => ITEMS[id].use);
   assert.deepEqual(list.sort(), ['r88_da_daisword', 'r88_da_gold', 'r88_da_kigan', 'r88_da_madan', 'r88_da_namida', 'r88_da_shahal',
     'r88_dq_hikaritama', 'r88_dq_inazuma', 'r88_dq_inori', 'r88_dq_raijin', 'r88_dq_roto_sword', 'r88_dq_sabaki', 'r88_dq_tenku_shield'].sort());
@@ -335,7 +335,7 @@ test('G15: 光魔のつえ（MPが 多いほど 強い・攻撃で MPが へる�
 });
 
 // ───────────── とびらと ライバル ─────────────
-test('G15: とびら 3まい（ダイの大冒険・大魔王の城・ドラゴンクエスト）と ライバル（弱い 順・さいごは Lv100）', () => {
+test('G15: とびら 3まい（ダイの大冒険・大魔王の城・ドラゴンクエスト）と ライバル（弱い 順・最後は Lv100）', () => {
   const dd = doorOf('dai'), dm = doorOf('dai_maou'), dq = doorOf('dq');
   assert.ok(dd && dm && dq);
   assert.equal(new Set(RIVAL_DOORS.map((d) => d.work)).size, RIVAL_DOORS.length, 'とびらは 2重に ならない');
@@ -393,7 +393,7 @@ test('G15: ダイの大冒険の 品 3つで 2まいとも 開く（品は 2重�
   assert.equal(p.own, 3);
 });
 
-test('G15: 竜王のひ孫 … ロトの装備を 5つ 持って いる 人だけ ちょうせん できる（まどに じょうけんが 出る）', () => {
+test('G15: 竜王のひ孫 … ロトの装備を 5つ 持って いる 人だけ 挑戦 できる（まどに じょうけんが 出る）', () => {
   const hiko = RIVAL_BY_ID.dq_hiko;
   assert.deepEqual(hiko.needSet && { set: hiko.needSet.set, n: hiko.needSet.n }, { set: 'roto', n: 5 });
   const c = hero('loto_hero', 90);
@@ -405,7 +405,7 @@ test('G15: 竜王のひ孫 … ロトの装備を 5つ 持って いる 人だ�
   let p = rivalPaper(c, 'dq');
   const row = p.rivals.find((r) => r.id === 'dq_hiko');
   assert.equal(row.state, 'need');
-  assert.ok(row.need.includes('ロトの装備を5つそろえると、ちょうせんできる') && row.need.includes('1/5'), row.need);
+  assert.ok(row.need.includes('ロトの装備を5つそろえると、挑戦できる') && row.need.includes('1/5'), row.need);
   assert.ok(!rivalButtons(p).some((x) => x.id === 'dq_hiko'), 'ボタンは 出ない');
   // 前の 人に 勝って いない 時も じょうけんの 行は 出る（名前は ？？？）
   const d = hero('hero');

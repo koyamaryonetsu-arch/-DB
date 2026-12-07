@@ -32,8 +32,8 @@ export const C10C_ABILITIES = {
   // ── ゴロゴロぐも ──
   m10c_pf_bolt: {
     name: 'むらさきいなずま', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [176, 192], thr: 99, element: 'bolt' }, cast: '{a}が、むらさきのいなずまを、{t}に落とした！', anim: 'c10c_bolt',
-    desc: 'いなずまを落として、1人に雷の大きなダメージ。',
+    effect: { type: 'magic', base: [176, 192], thr: 99, element: 'bolt' }, cast: '{a}が、むらさきの稲妻を、{t}に落とした！', anim: 'c10c_bolt',
+    desc: '稲妻を落として、1人に雷の大きなダメージ。',
   },
   m10c_pf_rain: {
     name: 'ゴロゴロあめ', kind: 'monster', mp: 4, target: 'enemies',
@@ -98,8 +98,8 @@ export const C10C_ABILITIES = {
   },
   m10c_lp_flare: {
     name: 'ランタンのほのお', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [108, 122], thr: 99, element: 'fire' }, cast: '{a}の中のほのおが、ぼうっと大きくなった！', anim: 'c10c_flare',
-    desc: 'ほのおを吹き出して、敵みんなに炎のダメージ。',
+    effect: { type: 'magic', base: [108, 122], thr: 99, element: 'fire' }, cast: '{a}の中の炎が、ぼうっと大きくなった！', anim: 'c10c_flare',
+    desc: '炎を吹き出して、敵みんなに炎のダメージ。',
   },
   // ── とりでのはにわ兵 ──
   m10c_hw_spear: {
@@ -135,8 +135,8 @@ export const C10C_ABILITIES = {
     desc: 'ゴーグルの光で、1人に光の大きなダメージ。',
   },
   m10k_bolt: {
-    name: '大いなずま', kind: 'monster', target: 'enemies',
-    effect: { type: 'c10kBolt' }, cast: '{a}「石の上の者たちよ、雷を受けたまえ！」光った石に、大いなずまが落ちた！', anim: 'c10k_bolt',
+    name: '大稲妻', kind: 'monster', target: 'enemies',
+    effect: { type: 'c10kBolt' }, cast: '{a}「石の上の者たちよ、雷を受けたまえ！」光った石に、大稲妻が落ちた！', anim: 'c10k_bolt',
     desc: '光った石の上の人みんなに、雷の大ダメージ。光っていない石なら当たらない。',
   },
   m10k_why: {
@@ -164,12 +164,12 @@ export const C10C_ABILITIES = {
   m10y_eat: {
     name: '光を食べる', kind: 'monster', target: 'enemies',
     effect: { type: 'c10yEat' }, cast: '{a}「…その光、もらう。」', anim: 'c10y_eat',
-    desc: '敵みんなのよい効果を、ぜんぶ食べて、回復して強くなる。',
+    desc: '敵みんなのよい効果を、全部食べて、回復して強くなる。',
   },
   m10y_veil: {
     name: 'やみのとばり', kind: 'monster', target: 'enemies',
     effect: { type: 'c10yVeil' }, cast: '{a}が、マントを大きく広げた。あたりが、すうっと暗くなった…', anim: 'c10y_veil',
-    desc: 'あたりを暗くして、敵みんなのこうげきを、半分しか通らなくする。光で消える。',
+    desc: 'あたりを暗くして、敵みんなの攻撃を、半分しか通らなくする。光で消える。',
   },
   m10y_blast: {
     name: '星の音', kind: 'monster', target: 'enemies',

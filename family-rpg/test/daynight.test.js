@@ -186,7 +186,7 @@ test('夜: フィールドの まものが 夜の 出現表に かわる（昼�
   assert.ok([...cave.symbols.values()].every((s) => !s.tod), 'どうくつは かわらない');
 });
 
-test('夜: 町の 人が かわる（夜の 商人・夜の 門番・ゆうれい）。物語の 人は 夜も いる', { timeout: 60000 }, async () => {
+test('夜: 町の 人が かわる（夜の 商人・夜の 門番・幽霊）。物語の 人は 夜も いる', { timeout: 60000 }, async () => {
   const { world, bot, c, clock } = await solo(DAY);
   const ow = MAPS.overworld;
   const has = (f) => world.hasFlagFn(bot.s)(f);
@@ -230,7 +230,7 @@ test('夜: 町の 人が かわる（夜の 商人・夜の 門番・ゆうれ�
   await bot.talk('night_ghost');
   assert.ok(c.flags.q_ghost_done && !c.keyItems.includes('music_box'));
   assert.ok(c.items.some((e) => e.id === 'moon_pendant') && c.gold === gold + 300, 'お礼');
-  assert.ok(!condOk(gh.show, has), 'ゆうれいは 空へ 帰った');
+  assert.ok(!condOk(gh.show, has), '幽霊は 空へ 帰った');
 });
 
 test('宿屋: 昼は「朝まで」「夜まで休む」を えらべて、時間が すすむ。夜は 朝まで', { timeout: 60000 }, async () => {
@@ -364,7 +364,7 @@ test('ルーラ・帰り道の羽: 「ついていく」なかまも いっし�
   assert.ok(Math.hypot(kid.s.x - papa.s.x, kid.s.y - papa.s.y) < 3);
 });
 
-test('大鳥: 第2章クリアの あと 風のさいだんで 笛を もらうまでは 呼べない', { timeout: 60000 }, async () => {
+test('大鳥: 第2章クリアの あと 風の祭壇で 笛を もらうまでは 呼べない', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(DAY, 'warrior');
   const g = openGrass(MAPS.overworld);
   world.placeSession(bot.s, 'overworld', g.x + 0.5, g.y + 0.5, 'down', true);
@@ -603,5 +603,5 @@ test('夜の たのまれごと・笛の 目標は 地図の しるしに 出る
   assert.ok(r[0].ready, 'オルゴールを 見つけたら 報告');
   assert.equal(subQuests({ flags: { q_ghost_start: 1, q_ghost_done: 1 }, keyItems: [], items: [] }).length, 0);
   const marks = questMarks({ flags: { c2_clear: 1 } }, 'sea', SKY_HINT_OBJECTIVE);
-  assert.ok(marks.some((m) => m.kind === 'main'), '風のさいだんに しるし');
+  assert.ok(marks.some((m) => m.kind === 'main'), '風の祭壇に しるし');
 });

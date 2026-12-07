@@ -115,7 +115,7 @@ test('仲間の粉: 道具屋で 売る（魔物の心に 目覚めた あと）
   const it = ITEMS[POWDER_ID];
   assert.ok(it && it.type === 'use' && it.field && !it.battle && it.price === 100, '道具');
   assert.match(it.desc, /2倍・10回の戦い/);
-  assert.match(it.desc, /ひみつのダンジョン/);
+  assert.match(it.desc, /秘密のダンジョン/);
   assert.deepEqual(POWDER, { mult: 2, battles: 10, max: 30 });
   for (const id of POWDER_SHOPS) {
     assert.ok(SHOPS[id] && SHOPS[id].kind === 'item', id);
@@ -127,7 +127,7 @@ test('仲間の粉: 道具屋で 売る（魔物の心に 目覚めた あと）
   assert.equal(powderLeft({ befriendBoost: 99 }), POWDER.max);
 });
 
-test('仲間の粉: 使う → 2倍で 10回。ひみつのダンジョン・目覚める 前は 使えない（道具は へらない）', { timeout: 60000 }, async () => {
+test('仲間の粉: 使う → 2倍で 10回。秘密のダンジョン・目覚める 前は 使えない（道具は へらない）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo();
   c.items.push({ id: POWDER_ID, n: 4 });
   const use = () => { bot.send({ t: 'menu', action: 'useItem', id: POWDER_ID, ref: 'self' }); return lastMenu(bot); };
@@ -161,7 +161,7 @@ test('仲間の粉: 使う → 2倍で 10回。ひみつのダンジョン・目
   assert.equal(count(), 1);
 });
 
-test('仲間の粉: 戦いの おわりで 2倍で ふる・1回 へる。ボス・ひみつのダンジョンでは へらない', { timeout: 60000 }, async () => {
+test('仲間の粉: 戦いの おわりで 2倍で ふる・1回 へる。ボス・秘密のダンジョンでは へらない', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(31);
   c.flags.monster_bond = true;
   c.companions = [];
@@ -233,7 +233,7 @@ function dmg(c, id, enemy = 'mummy_soldier') {
   return b.calcPhys(me, t, e, pm, e.element || 'phys', true).dmg * (e.hits || 1);
 }
 
-test('かめはめ波: 同じ キャラで 超かめはめ波は 1.5倍 いじょう（スーパーサイヤ人に なった ばかりでも・きわめても）', () => {
+test('かめはめ波: 同じ キャラで 超かめはめ波は 1.5倍 以上（スーパーサイヤ人に なった ばかりでも・きわめても）', () => {
   for (const ssLv of [1, 5, 10]) {
     const c = mk('super_saiyan', 32, { saiyan: 10, super_saiyan: ssLv });
     const k = dmg(c, 'sy_kamehameha'), s = dmg(c, 'sz_kame');

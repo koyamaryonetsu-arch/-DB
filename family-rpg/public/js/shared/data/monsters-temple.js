@@ -67,7 +67,7 @@ export const MONSTERS_TEMPLE = {
       { w: 3, id: 'm_mirror_beam' }, { w: 2, id: 'm_trick_light', cond: 'notRecent:m_trick_light' }, { w: 2, id: 'attack' },
       { w: 2, id: 'm_mirror_glow', cond: ['notRecent:m_mirror_glow', 't:noReflect'] },
     ],
-    desc: '鏡の間をふわふわとうかぶ、ふしぎな手鏡。あやしい光で、敵をまどわせる。体が光ったら、次の番まで呪文を跳ね返す。',
+    desc: '鏡の間をふわふわとうかぶ、不思議な手鏡。あやしい光で、敵をまどわせる。体が光ったら、次の番まで呪文を跳ね返す。',
   },
   // ── 水のろう（地下3階）: ろうの 前の 番人（きまった 戦い prison_guards の 2体）──
   prison_guard: {

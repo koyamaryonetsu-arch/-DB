@@ -117,7 +117,7 @@ test('名前の 約束（plan-ch6.md の 9）: 出現表・きまった 戦い�
 });
 
 // ───────────── 魔物 ─────────────
-test('魔物: 新しい 13しゅ（フィールド 4・時のほこら 3・時のいせき 3＋3）。レベル・空の レアの 地方 6・弱点・技・せつめい', () => {
+test('魔物: 新しい 13しゅ（フィールド 4・時のほこら 3・時の遺跡 3＋3）。レベル・空の レアの 地方 6・弱点・技・せつめい', () => {
   assert.deepEqual(NEW.sort(), [...FIELD, ...SHRINE, ...RUIN_UP, ...RUIN_LOW].sort());
   for (const id of NEW) {
     const m = MONSTERS[id];
@@ -149,7 +149,7 @@ test('魔物: 新しい 13しゅ（フィールド 4・時のほこら 3・時�
   for (const v of PAST_VARIANTS) assert.ok(MONSTERS[v]?.variant && MONSTER_ART[MONSTERS[v].art], v);
 });
 
-test('落とす物: ボスは かならず 1人 1つの ★5（レア度3）と、いちばん めずらしい 色の ★5の 武器。第1部の さいごの ★5より 少し 強い', () => {
+test('落とす物: ボスは かならず 1人 1つの ★5（レア度3）と、一番 めずらしい 色の ★5の 武器。第1部の 最後の ★5より 少し 強い', () => {
   for (const [id, [acc, weapon]] of Object.entries(PAST_DROPS)) {
     assert.deepEqual(MONSTERS[id].drops.boss, [acc], id);
     assert.deepEqual(MONSTERS[id].drops.rare, [weapon, 1], id);
@@ -437,7 +437,7 @@ test('ふつうの オート: 大砂流・ギアプレスが 自分の 番より
 });
 
 // ───────────── シミュレーション ─────────────
-test('シミュレーション: tools/sim-ch6.mjs（超級職 4人・その ころの ★装備）。どちらも さいごまで 戦える・しかけが 動く', { timeout: 300000 }, () => {
+test('シミュレーション: tools/sim-ch6.mjs（超級職 4人・その ころの ★装備）。どちらも 最後まで 戦える・しかけが 動く', { timeout: 300000 }, () => {
   for (const boss of ['sand', 'gear']) {
     assert.deepEqual(ch6Party(boss, CH6_LV[boss]).map((c) => c.job), ['hero', 'daikenja', 'god_hand', 'high_priest']);
     for (const [job, k] of Object.entries(CH6_KIT[boss])) for (const id of k) assert.ok(id === null || (ITEMS[id] && canEquip(job, id)), `${boss} ${job}: ${id}`);
@@ -458,7 +458,7 @@ test('シミュレーション: tools/sim-ch6.mjs（超級職 4人・その こ�
   assert.ok(CH6_KIT.gear.daikenja.includes('p6_sand_pendant') && CH6_KIT.gear.hero.includes('p6_ruin_sword'));
 });
 
-test('きまった 戦い sand_clock・geardon: 台本の ["showMon", id] → ["battle", id] と おなじ（背景・曲・ボス）。さいごまで 動く', { timeout: 180000 }, async () => {
+test('きまった 戦い sand_clock・geardon: 台本の ["showMon", id] → ["battle", id] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 180000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(61), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -483,7 +483,7 @@ test('きまった 戦い sand_clock・geardon: 台本の ["showMon", id] → ["
 });
 
 // ───────────── 品 ─────────────
-test('千年前の 里の 店（ランク10・★1）: 武器 10しゅるい・防具（よろい・マント・ローブ・道着・たて・かぶと・ぼうし）・道具（キメラのつばさは ない）', () => {
+test('千年前の 里の 店（ランク10・★1）: 武器 10しゅるい・防具（よろい・マント・ローブ・道着・たて・かぶと・ぼうし）・道具（キメラの翼は ない）', () => {
   const cats = PAST_SHOP_WEAPONS.map((id) => ITEMS[id].cat);
   assert.deepEqual([...new Set(cats)].sort(), ['axe', 'bat', 'boomerang', 'claw', 'dagger', 'fan', 'spear', 'staff', 'sword', 'whip']);
   const slots = PAST_SHOP_ARMOR.map((id) => { const it = ITEMS[id]; return it.type === 'armor' ? it.armorType : it.type === 'head' ? (it.helm ? 'helm' : 'hat') : it.type; });
@@ -505,12 +505,12 @@ test('千年前の 里の 店（ランク10・★1）: 武器 10しゅるい・�
     assert.ok(r >= 1.1 && r <= 1.25, `${id}: ${r.toFixed(2)}`);
   }
   for (const id of PAST_SHOP_TOOLS) assert.ok(ITEMS[id]?.type === 'use' && ITEMS[id].price > 0, id);
-  assert.ok(!PAST_SHOP_TOOLS.includes('return_wing'), '千年前では キメラのつばさが 使えない');
+  assert.ok(!PAST_SHOP_TOOLS.includes('return_wing'), '千年前では キメラの翼が 使えない');
   assert.ok(PAST_SHOP_TOOLS.includes('p6_honey'));
   assert.deepEqual(shopItems(SHOPS.past_weapon), PAST_SHOP_WEAPONS);
 });
 
-test('宝箱（PAST_TREASURE）: 時のほこら 6・時のいせき 14・千年前の フィールド 6。ぜんぶ ランク10の ★5（オレンジ）。あとの 所ほど 強い・影の城より 強い', () => {
+test('宝箱（PAST_TREASURE）: 時のほこら 6・時の遺跡 14・千年前の フィールド 6。全部 ランク10の ★5（オレンジ）。あとの 所ほど 強い・影の城より 強い', () => {
   assert.equal(PAST_TREASURE.toki_shrine.length, 6);
   assert.equal(PAST_TREASURE.toki_ruin.length, 14);
   assert.equal(PAST_TREASURE.overworld_past.length, 6);
@@ -567,7 +567,7 @@ test('★の きまり・錬金・読みがな: ランク10は ★5（店の 品
 });
 
 // ───────────── ミナモ ─────────────
-test('ゲストの ミナモ（MINAMO_GUEST）: 星読みの むすめ・回復が とくい。その 子だけの 技（ひらめき技）・装備・レベルは パーティーに 合わせる', () => {
+test('ゲストの ミナモ（MINAMO_GUEST）: 星読みの むすめ・回復が 得意。その 子だけの 技（ひらめき技）・装備・レベルは パーティーに 合わせる', () => {
   const g = MINAMO_GUEST;
   assert.ok(g.id === 'guest_minamo' && JOBS[g.job] && g.tactics === 'heal' && g.minLevel >= 56);
   assert.ok(g.look && g.look.hcol && g.look.style);
@@ -578,7 +578,7 @@ test('ゲストの ミナモ（MINAMO_GUEST）: 星読みの むすめ・回復�
     assert.ok(!a.noAuto, id);
   }
   const types = g.skills.map((id) => ABILITIES[id].effect.type);
-  assert.ok(types.filter((t) => t === 'heal').length >= 2, '回復が とくい');
+  assert.ok(types.filter((t) => t === 'heal').length >= 2, '回復が 得意');
   for (const [slot, id] of Object.entries(g.gear)) {
     assert.ok(ITEMS[id] && canEquip(g.job, id), `${slot}: ${id}`);
     assert.ok(PAST_SHOP_WEAPONS.includes(id) || PAST_SHOP_ARMOR.includes(id), `${id}: 里の 店の 品`);
@@ -598,7 +598,7 @@ test('ゲストの ミナモ（MINAMO_GUEST）: 星読みの むすめ・回復�
 });
 
 // ───────────── 仮の 台本（A の 台本が まだ ないので テストの 中で）─────────────
-test('仮の 台本: ["showMon", "sand_clock"] → ["battle", "sand_clock"] で サンドクロックの 戦いが 始まり、さいごまで 動く', { timeout: 120000 }, async () => {
+test('仮の 台本: ["showMon", "sand_clock"] → ["battle", "sand_clock"] で サンドクロックの 戦いが 始まり、最後まで 動く', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(62), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -673,7 +673,7 @@ test('絵: 新しい 魔物 13しゅと ボス 2体（パレットの 中・は�
   }
 });
 
-test('絵: 戦いの 背景 4つ と エフェクト（新しい 技 ぜんぶ）', () => {
+test('絵: 戦いの 背景 4つ と エフェクト（新しい 技 全部）', () => {
   assert.deepEqual(Object.keys(PAST_BG).sort(), ['past_field', 'toki_ruin', 'toki_ruin_boss', 'toki_shrine']);
   const calls = [];
   const ctx = new Proxy({}, {

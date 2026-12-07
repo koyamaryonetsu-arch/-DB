@@ -197,9 +197,9 @@ test('第33回の 装備の 見た目: 11この 品（ぶき・よろい・ぼ�
       assert.notEqual(key(img), key(paintHero(look, 'magician', 'oak_staff,cloth,,', dir, 0, 8)), `${w} ${dir} は ふつうの つえと ちがう`);
     }
   }
-  assert.notEqual(key(paintHero(look, 'fullmetal', 'automail_arm,cloth,,', 'down', 0, 8)), key(paintHero(look, 'fullmetal', 'iron_claw,cloth,,', 'down', 0, 8)), '機械のうでは はがねの いろ');
+  assert.notEqual(key(paintHero(look, 'fullmetal', 'automail_arm,cloth,,', 'down', 0, 8)), key(paintHero(look, 'fullmetal', 'iron_claw,cloth,,', 'down', 0, 8)), '機械のうでは 鋼の いろ');
   assert.equal(headOf('silk_hat', 'warrior', 'cloth', outfitOf({ cloth: '#fff' }, 'warrior', 'cloth', false)).kind, 'silk33');
-  assert.ok(outfitOf({ cloth: '#fff', skin: 0 }, 'warrior', 'kid_mantle', false).r33?.drape, 'かいとうの白いマント');
+  assert.ok(outfitOf({ cloth: '#fff', skin: 0 }, 'warrior', 'kid_mantle', false).r33?.drape, '怪盗の白いマント');
   assert.ok(outfitOf({ cloth: '#fff', skin: 0 }, 'warrior', 'school_robe', false).r33?.tie, '魔法学校のローブ');
   assert.ok(outfitOf({ cloth: '#fff', skin: 0 }, 'warrior', 'invisible_cloak', false).cape, 'とうめいマント');
   for (const eq of [',school_robe,,silk_hat', ',kid_mantle,,', ',nekketsu_jersey,,', ',invisible_cloak,,']) for (const dir of DIRS) checkImg(paintHero(look, 'warrior', eq, dir, 0, 4), `${eq} ${dir}`);
@@ -352,7 +352,7 @@ function runFx(fx, limit = 4000) {
   return { t, log };
 }
 
-test('第33回の えんしゅつ: ぜんぶ 単体・全体・みかた（がめんの 下）で 出て、2.2びょう いないに おわる（NaN なし）', () => {
+test('第33回の えんしゅつ: 全部 単体・全体・みかた（がめんの 下）で 出て、2.2びょう いないに おわる（NaN なし）', () => {
   assert.equal(R33_ANIMS.size, R33_SIGS.length + R33_MOVES.length);
   assert.equal(R33_SIGS.length, 11);
   withFakeDocument(() => {

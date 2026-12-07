@@ -56,7 +56,7 @@ test('第2章: 海は 船で すすめて、嵐の島は 灯台の 光で 道が
   assert.ok(r1(SEA_POS.towerDoor.x, SEA_POS.towerDoor.y + 1), '灯台に 火が ともると 塔へ 行ける');
 });
 
-test('第2章: マップの 人・宝箱・かんばん・ワープが ただしい', () => {
+test('第2章: マップの 人・宝箱・看板・ワープが ただしい', () => {
   const entry = { sea: [10, 10], sea_cave: [20, 27], tower_1f: [11, 19], tower_2f: [19, 3], tower_3f: [19, 14] };
   const all = ['c2_light', 'c2_boss'];
   for (const [id, start] of Object.entries(entry)) {
@@ -99,7 +99,7 @@ function boost(bot, level) {
   bot.world.sendSelf(bot.s);
 }
 
-test('第2章を はじめから さいごまで とおして あそべる', { timeout: 240000 }, async () => {
+test('第2章を はじめから 最後まで とおして あそべる', { timeout: 240000 }, async () => {
   // 時計は 昼から はじめる（げんじつの 時こくが 夜だと 夜の 魔物が 出て、乱数の ならびが かわり、ボス戦の けっかが かわる）
   const t0 = Date.now();
   // 乱数の たね: 出現表が かわると 乱数の ならびが かわる。ひとりの 戦士（Lv60）と 嵐の将軍は 7わりくらいの 勝ちなので、

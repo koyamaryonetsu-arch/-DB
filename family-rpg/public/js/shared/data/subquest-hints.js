@@ -43,7 +43,7 @@ const build = () => [
   { id: 'mike', name: '迷子のねこミケ', open: ['c1_town'], start: 'q_mike_start', done: 'q_mike_done', place: 'ルミナの町', who: '女の子のリリ', npc: 'mike_girl', hint: 'かわいがっているねこが、帰ってこないらしい。' },
   { id: 'jelly', name: 'コックの特製ゼリー', open: ['c1_town'], start: 'q_jelly_start', done: 'q_jelly_done', place: 'ルミナの町', who: '酒場のコック', npc: 'cook', hint: '新しいおかしを作りたいのに、材料が足りないらしい。' },
   { id: 'wolf', name: 'ウルフ退治', open: ['c1_town'], start: 'q_wolf_start', done: 'q_wolf_done', place: 'ルミナの町', who: '牧場のおじさん', npc: 'farmer_wolf', hint: '牧場の羊が、魔物にねらわれているらしい。' },
-  { id: 'ghost', name: 'ゆうれいのオルゴール', open: ['c1_town'], start: 'q_ghost_start', done: 'q_ghost_done', place: 'ホシフル村', who: 'ふしぎな女の子', npc: 'night_ghost', hint: '夜になると、村のはずれに、さびしそうな女の子があらわれるらしい。（宿屋で「夜まで休む」と、すぐ夜になる）' },
+  { id: 'ghost', name: 'ゆうれいのオルゴール', open: ['c1_town'], start: 'q_ghost_start', done: 'q_ghost_done', place: 'ホシフル村', who: '不思議な女の子', npc: 'night_ghost', hint: '夜になると、村のはずれに、さびしそうな女の子があらわれるらしい。（宿屋で「夜まで休む」と、すぐ夜になる）' },
   // 第2章（カモメ港）: 小島の 宝箱の 手紙を 持った 時に 始まる
   { id: 'bottle', name: 'びんの手紙', open: ['c2_port'], start: (c) => has(c, 'bottle_letter'), done: 'q_bottle_done', place: 'カモメ港', who: '女の子のミナ', npc: 'mina', hint: 'むかし、おじいちゃんが海に流した手紙のことを、気にしているらしい。' },
   // 第3章（シロガネ地方）
@@ -68,7 +68,7 @@ const build = () => [
   { id: 'tc2', name: '時のタイムカプセル（泉の里）', open: [C6.flow], start: TC.start(2), done: TC.dug(2), place: '千年前の泉の里', who: '泉の里の子ども', npc: 's_k1', hint: 'ずっと先の子どもたちのために、何かをのこしたいらしい。' },
   { id: 'tc3', name: '時のタイムカプセル（星読みの社）', open: [C6.flow], start: TC.start(3), done: TC.dug(3), place: '千年前の星読みの社', who: '社の見習いコトハ', npc: 'kotoha', hint: 'ずっと先の時代に、何かをのこしたいらしい。' },
   { id: 'tc', name: '時のタイムカプセル（ばあちゃんのごほうび）', open: [C6.flow], start: TC.dug(1), done: TC.done, place: 'ホシフル村', who: 'ホシミばあちゃん', npc: 'elder', hint: '', auto: true },
-  { id: 'recipe', name: '千年前のレシピ', open: [C6.flow], start: RC.start, done: RC.done, place: 'ルミナの町', who: '酒場のコック', npc: 'cook', hint: 'この町に伝わる料理の、いちばん最初の味を知りたがっている。' },
+  { id: 'recipe', name: '千年前のレシピ', open: [C6.flow], start: RC.start, done: RC.done, place: 'ルミナの町', who: '酒場のコック', npc: 'cook', hint: 'この町に伝わる料理の、一番最初の味を知りたがっている。' },
   { id: 'chibi', name: 'ちびアステルのたからもの', open: [C6.flow], start: CT.start, done: CT.done, place: '千年前の泉の里', who: 'ちびアステル', npc: 'chibi_astel', hint: 'きらきらした物が大好きで、何かを集めたがっているみたい。' },
   { id: 'orn', name: 'トキネの砂時計のかざり', open: ['c6_kanata'], start: ORN.start, done: ORN.done, place: '今の星見の丘', who: 'トキネ', npc: 'tokine_c6', hint: '大事な物を、どこかに落としてしまったらしい。' },
   { id: 'rion_spar', name: 'リオンの剣のけいこ', open: ['c6_clear'], start: RS.start, done: RS.done, place: '千年前の泉の里', who: 'リオン', npc: 'rion_spar', hint: 'もっと強くなりたくて、けいこの相手を探しているらしい。' },
@@ -82,7 +82,7 @@ const build = () => [
   { id: 'c7sl3', name: '時をこえる手紙（星見の島）', open: [C7S.isle], start: LETTER7S.start(3), done: LETTER7S.found(3), place: '千年前の星見の島', who: '星見のおじいさん', npc: 'c7s_stargazer', hint: '千年先の、星を見る者へ、のこしたい言葉があるらしい。' },
   // 第7章 第3幕（千年前の シロガネ地方と 今。時をこえる手紙。sidequests-c7i.js）
   { id: 'c7il1', name: '時をこえる手紙（白雪の里）', open: [C7I.frost], start: LETTER7I.start(1), done: LETTER7I.found(1), place: '千年前の白雪の里', who: '白雪の里の子ども', npc: 'c7i_kid', hint: '千年先の子どもに、竜のことを伝えたいらしい。' },
-  { id: 'c7il2', name: '時をこえる手紙（白銀の湖の岸）', open: [C7I.frost], start: LETTER7I.start(2), done: LETTER7I.found(2), place: '千年前の白銀の湖の岸', who: '湖の若い漁師', npc: 'c7i_fisher', hint: '千年先の漁師に、ないしょの話をのこしたいらしい。' },
+  { id: 'c7il2', name: '時をこえる手紙（白銀の湖の岸）', open: [C7I.frost], start: LETTER7I.start(2), done: LETTER7I.found(2), place: '千年前の白銀の湖の岸', who: '湖の若い漁師', npc: 'c7i_fisher', hint: '千年先の漁師に、内緒の話をのこしたいらしい。' },
   // 第8章 第1幕（千年前の 緑の王国の まわりと 今。時をこえる手紙。sidequests-c8a.js）
   { id: 'c8al1', name: '時をこえる手紙（騎士の訓練場）', open: [C8.kingdom], start: LETTER8.start(1), done: LETTER8.found(1), place: '千年前の緑の王国の騎士の訓練場', who: '騎士の見習い', npc: 'c7_knight1', hint: '千年先の騎士に、たいせつな言葉をのこしたいらしい。' },
   { id: 'c8al2', name: '時をこえる手紙（王家の森）', open: [C8.kingdom], start: LETTER8.start(2), done: LETTER8.found(2), place: '千年前の王家の森', who: '王家の森の番人', npc: 'c8a_ranger', hint: '千年先の人へ、森のことを伝えたいらしい。' },
@@ -97,7 +97,7 @@ const build = () => [
   { id: 'c8d_camel', name: '王宮の子どもと、迷子の子ラクダ', open: [C8D_OPEN], start: CAMEL8.start, done: CAMEL8.done, place: '千年前の緑の王国', who: '王宮の子どもナシム', npc: 'c8d_camel_host', hint: 'かわいがっている子ラクダが、どこかへ行ってしまったらしい。' },
   { id: 'c8d_market', name: '市場のずるい分銅', open: [C8D_OPEN], start: MARKET8.start, done: MARKET8.done, place: '千年前の緑の王国', who: '布売りのハビブ', npc: 'c8d_mk_host', hint: '大事な布を売ったのに、お金が足りなかったらしい。' },
   // 第8章 第2幕（第74回 D班。千年前の クモイの 海の より道。sidequests-c8bd.js）
-  { id: 'c8bd_turtle', name: '赤ちゃんウミガメの、初めての海', open: [C8BD_OPEN], start: TURTLE8.start, done: TURTLE8.done, place: '千年前のナギの島のはま', who: 'ウミガメ見守りの女の子ミオ', npc: 'c8bd_turtle_host', hint: 'もうすぐ生まれる赤ちゃんが、しんぱいらしい。' },
+  { id: 'c8bd_turtle', name: '赤ちゃんウミガメの、初めての海', open: [C8BD_OPEN], start: TURTLE8.start, done: TURTLE8.done, place: '千年前のナギの島のはま', who: 'ウミガメ見守りの女の子ミオ', npc: 'c8bd_turtle_host', hint: 'もうすぐ生まれる赤ちゃんが、心配らしい。' },
   { id: 'c8bd_hide', name: 'ナギの村の、かくれんぼ', open: [C8BD_OPEN], start: HIDE8.start, done: HIDE8.done, place: '千年前のナギの村', who: 'おにの子どもトト', npc: 'c8bd_hide_host', hint: 'かくれんぼで、ずっと「おに」のままらしい。' },
   // 第8章 第3幕（第75回 D班。千年前の ミドリナの より道。sidequests-c8cd.js）
   { id: 'c8cd_imo', name: 'ホシフルの里の、やきいも', open: [C8CD_OPEN], start: IMO8.start, done: IMO8.done, place: '千年前のホシフルの里', who: 'いも好きの男の子ポン', npc: 'c8cd_imo_host', hint: 'やきいもを焼いて、里のみんなを元気にしたいらしい。' },
@@ -105,10 +105,10 @@ const build = () => [
   // 第8章 第4幕（第80回 D班。今の ホシフル村の より道。sidequests-c8rd.js）
   { id: 'c8rd_last', name: '時をこえる手紙の、最後の1通', open: [C8RD_OPEN], start: LAST9.start, done: LAST9.done, place: 'ホシフル村', who: '手紙をあずかるゆうびん屋さん', npc: 'c8rd_last_host', hint: '千年前からあずかっている手紙の、届け先を探しているらしい。' },
   // 第3部 第1章 第1幕（第90回 D班。今の ルミナの町の より道。sidequests-c9ad.js）
-  { id: 'c9ad_lost', name: '星ふるえで、まいごになった物', open: [C9AD_OPEN], start: LOST9.start, done: LOST9.done, place: 'ルミナの町', who: '落とし物あずかり所のおねえさん', npc: 'c9ad_host', hint: '星ふるえで、あちこちにころがった落とし物を、探しているらしい。' },
+  { id: 'c9ad_lost', name: '星ふるえで、迷子になった物', open: [C9AD_OPEN], start: LOST9.start, done: LOST9.done, place: 'ルミナの町', who: '落とし物あずかり所のおねえさん', npc: 'c9ad_host', hint: '星ふるえで、あちこちにころがった落とし物を、探しているらしい。' },
   // 第3部 第1章 第2幕の あと（第92回 D班。大地の下の より道。sidequests-c9bd.js）
   { id: 'c9bd_lamp', name: '大王の、大きなランタン', open: [C9BD_OPEN], start: LAMP9.start, done: LAMP9.done, place: 'ヒカリゴケの里', who: 'ヒカリゴケの子どもコロン', npc: 'c9bd_l_host', hint: '大王様のために、何かを作りたいらしい。' },
-  { id: 'c9bd_mole', name: 'まいごの、もぐら兵', open: [C9BD_OPEN], start: MOLE9.start, done: MOLE9.done, place: '大地の下', who: 'もぐら兵の隊長ドドン', npc: 'c9bd_m_host', hint: 'いちばん小さなもぐら兵が、帰ってこないらしい。' },
+  { id: 'c9bd_mole', name: '迷子の、もぐら兵', open: [C9BD_OPEN], start: MOLE9.start, done: MOLE9.done, place: '大地の下', who: 'もぐら兵の隊長ドドン', npc: 'c9bd_m_host', hint: '一番小さなもぐら兵が、帰ってこないらしい。' },
   // 第3部 第1章 第3幕・第4幕の あと（第94回 D班。地下の川・くぼ地の より道。sidequests-c9cd.js）
   { id: 'c9cd_toy', name: 'ながされた、おもちゃのいかだ', open: [TOY9.open], start: TOY9.start, done: TOY9.done, place: 'ヒカリゴケの里', who: 'ヒカリゴケの子どもプカ', npc: 'c9cd_t_host', hint: '大事なおもちゃが、川にながされてしまったらしい。' },
   { id: 'c9cd_ball', name: 'ムウとムウムウの、あそび道具', open: [BALL9.open], start: BALL9.start, done: BALL9.done, place: '流れ星の窪地', who: 'おもちゃ職人のコロ', npc: 'c9cd_b_host', hint: 'だれかのために、あそび道具を作りたいらしい。' },

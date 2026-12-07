@@ -179,7 +179,7 @@ test('出現表と きまった 戦い: 名前の 約束（t5_root・t5_earth_up
 });
 
 // ───────────── 品 ─────────────
-test('ハネノの ランク9の 店（★1・きたえられない）: 武器 10しゅるい ぜんぶ・防具・道具。星読みの里の 店の 約1.08〜1.1倍', () => {
+test('ハネノの ランク9の 店（★1・きたえられない）: 武器 10しゅるい 全部・防具・道具。星読みの里の 店の 約1.08〜1.1倍', () => {
   const cats = HANONO9_SHOP_WEAPONS.map((id) => ITEMS[id].cat);
   assert.deepEqual(cats.sort(), ['axe', 'bat', 'boomerang', 'claw', 'dagger', 'fan', 'spear', 'staff', 'sword', 'whip']);
   for (const id of [...HANONO9_SHOP_WEAPONS, ...HANONO9_SHOP_ARMOR]) {
@@ -370,7 +370,7 @@ test('手をのばす（新しい コマンド）: だれかが 落ちて いる
   }
 });
 
-test('オートの 仲間: だれかが 落ちて いたら、回復の あとで「手をのばす」（かんたんで あぶなくない ので。ほかは かわらない）', () => {
+test('オートの 仲間: だれかが 落ちて いたら、回復の あとで「手をのばす」（簡単で あぶなくない ので。ほかは かわらない）', () => {
   const { b, m, a } = battle({ seed: 9 });
   for (const x of a) x.hp = x.maxHp;
   assert.equal(reachPlan(b, a[0]), null);
@@ -454,7 +454,7 @@ test('ひとりぼっちの合体技: みんなに 大きい（身を 守ると 
   // 影が そろって いなければ 出せない
   const { b: b2, m: m2 } = battle({ seed: 71 });
   const ev2 = act(b2, m2, { type: 'ability', id: COMBO });
-  assert.ok(ev2.n1Break && has(ev2, '合体技は出せなかった'));
+  assert.ok(ev2.n1Break && has(ev2, '合体技は出背中った'));
 });
 
 test('前触れの 間に 影を 1体 たおすと、かまえが くずれる（合体技は 出ない・ノクトの ゲージは 0 から・守備力が 下がる）', () => {
@@ -477,7 +477,7 @@ test('前触れの 間に 影を 1体 たおすと、かまえが くずれる�
   assert.notEqual(decideMonster(b, m).id, COMBO);
 });
 
-test('地割れは 合体技の よやくの 組の 人を ねらい、組の みんなの 手を ひきはなす（よやくは こわれ、ゲージは 0 から）', () => {
+test('地割れは 合体技の 予約の 組の 人を ねらい、組の みんなの 手を ひきはなす（予約は こわれ、ゲージは 0 から）', () => {
   const { b, m, a } = battle({ seed: 15 });
   for (const x of a) { x.ready = false; x.atb = 30; }
   a[0].ready = true;
@@ -492,7 +492,7 @@ test('地割れは 合体技の よやくの 組の 人を ねらい、組の �
 });
 
 // ───────────── たたかい: HPが 半分で 終わる ─────────────
-test('HPが 半分: 戦いは 勝ちで 終わる（たおした ことに なる。影も 消える・落ちて いた 人も もどる）。ピピの 手紙を 持っていると ことばが かわる', () => {
+test('HPが 半分: 戦いは 勝ちで 終わる（たおした ことに なる。影も 消える・落ちて いた 人も もどる）。ピピの 手紙を 持っていると 言葉が かわる', () => {
   for (const letter of [false, true]) {
     const { b, m, a } = battle({ seed: 16 });
     // ピピの 手紙（A の 大事な物）を 持っている 人（hooks.hasItem。テストでは ここで かわりに 決める）
@@ -507,7 +507,7 @@ test('HPが 半分: 戦いは 勝ちで 終わる（たおした ことに な�
     assert.equal(clonesOf(b, m).length, 0, '影も 消える');
     assert.equal(trappedAllies(b).length, 0, '落ちて いた 人も もどる');
     if (letter) {
-      assert.ok(has(ev, 'ピピの、字だ') && has(ev, `${a[2].name}のふくろの中で`));
+      assert.ok(has(ev, 'ピピの、字だ') && has(ev, `${a[2].name}の袋の中で`));
       assert.ok(!has(ev, '小手調べ'));
     } else {
       assert.ok(has(ev, 'ほんの小手調べだ') && !has(ev, 'ピピの'));
@@ -619,7 +619,7 @@ test('根っこのこびと: 1回 動いた あとは よく にげる（たお�
 });
 
 // ───────────── 知っている 人・シミュレーション ─────────────
-test('知っている 人（knowsNocto1）: 前触れの 間は いちばん HPの 少ない 影を ねらう・間に 合わない 人は 身を 守る。ふつうの オートは かわらない', () => {
+test('知っている 人（knowsNocto1）: 前触れの 間は 一番 HPの 少ない 影を ねらう・間に 合わない 人は 身を 守る。ふつうの オートは かわらない', () => {
   const { b, m, a } = battle({ seed: 25 });
   act(b, m, { type: 'ability', id: CLONES });
   m.telegraph = COMBO;
@@ -638,7 +638,7 @@ test('知っている 人（knowsNocto1）: 前触れの 間は いちばん HP�
   assert.deepEqual(earthPlan(b, a[0]), { type: 'defend' });
 });
 
-test('シミュレーション: tools/sim-nocto1.mjs（超級職 4人。完全オート／知っている）。さいごまで 戦える・知っている 人は 合体技', () => {
+test('シミュレーション: tools/sim-nocto1.mjs（超級職 4人。完全オート／知っている）。最後まで 戦える・知っている 人は 合体技', () => {
   assert.deepEqual(nocto1Party(50).map((c) => c.job), ['hero', 'daikenja', 'god_hand', 'high_priest']);
   for (const k of Object.values(NOCTO1_KIT)) for (const id of k) assert.ok(id === null || ITEMS[id], id);
   for (const know of [false, true]) {
@@ -651,7 +651,7 @@ test('シミュレーション: tools/sim-nocto1.mjs（超級職 4人。完全�
   }
 });
 
-test('きまった 戦い nocto_1: 台本の ["battle", "nocto_1"] と おなじ（背景・曲・ボス）。さいごまで 動く', { timeout: 120000 }, async () => {
+test('きまった 戦い nocto_1: 台本の ["battle", "nocto_1"] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(58), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -728,7 +728,7 @@ test('絵: 新しい 魔物 4しゅと ノクト・ノクトの分身・天空�
   assert.ok((MONSTER_ART.nocto_1.size[0] + 2 * MONSTER_ART.nocto_clone.size[0] + 18) * 0.7 <= BW - 12);
 });
 
-test('絵: 戦いの 背景 3つ（根の島・大地の神殿・深い 階）と エフェクト（新しい 技 ぜんぶ）', () => {
+test('絵: 戦いの 背景 3つ（根の島・大地の神殿・深い 階）と エフェクト（新しい 技 全部）', () => {
   assert.deepEqual(Object.keys(EARTH_BG).sort(), ['earth_temple', 'earth_temple_deep', 'root_isle']);
   const calls = [];
   const ctx = new Proxy({}, {

@@ -274,7 +274,7 @@ test('天のとばり: 星の羽の 竜で「雲の上へ」→ はじめは だ
 });
 
 // ───────────── 塔の マップ ─────────────
-test('マップ: 星の塔 8階と てっぺん。かいだんの つながり・4階の 休み所・どの 階にも 星の エレベーター・糸が 使える', () => {
+test('マップ: 星の塔 8階と てっぺん。階段の つながり・4階の 休み所・どの 階にも 星の エレベーター・糸が 使える', () => {
   assert.equal(TOWER_MAPS.length, TOWER_FLOORS + 1);
   assert.equal(TOWER_FLOORS, 8);
   for (const id of TOWER_MAPS) {
@@ -310,7 +310,7 @@ test('マップ: 星の塔 8階と てっぺん。かいだんの つながり�
     assert.ok(r(P.up.x, P.up.y), `${n}階: 上りかいだん`);
     assert.ok(near(r, P.ev), `${n}階: エレベーター`);
     for (const ch of m.chests) assert.ok(near(r, ch), `${n}階: 宝箱 ${ch.id}`);
-    assert.equal(m.zoneAt(arrive(n)[0], arrive(n)[1]).startsWith('safe'), true, `${n}階: かいだんの まわりは 魔物が 出ない`);
+    assert.equal(m.zoneAt(arrive(n)[0], arrive(n)[1]).startsWith('safe'), true, `${n}階: 階段の まわりは 魔物が 出ない`);
   }
   // 1階の 出口 → フィールドの 塔の 前・糸は 塔の 前へ
   const f1 = MAPS[towerMapId(1)];
@@ -370,7 +370,7 @@ test('しかけ: 上り下りの ゆかは、重りの ゆかに だれかが �
     const r1 = reach(m.id, arrive(n), [...before, L.flag]);
     assert.ok(r1(L.top.x, L.top.y), `${L.flag}: 上がると 上の だんへ`);
     assert.ok(near(r0, L.lift) || r0(L.lift.x, L.lift.y), `${L.flag}: ゆかには 行ける`);
-    if (L !== LIFTS.f7a && !L.optional) assert.ok(!r0(TOWER_POS[n].up.x, TOWER_POS[n].up.y), `${L.flag}: 上がる 前は 上の かいだんへ 行けない`);
+    if (L !== LIFTS.f7a && !L.optional) assert.ok(!r0(TOWER_POS[n].up.x, TOWER_POS[n].up.y), `${L.flag}: 上がる 前は 上の 階段へ 行けない`);
     // 重りの ゆかは、上り下りの ゆかから はなれている（1人では 同時に のれない）
     assert.ok(Math.hypot(L.plate.x - L.lift.x, L.plate.y - L.lift.y) >= 8, `${L.flag}: はなれた 重りの ゆか`);
     assert.equal(effectiveTile(m, L.shaft[0].x, L.shaft[0].y, () => false), T.LIFT_SHAFT);
@@ -400,7 +400,7 @@ test('第38回 A: 2階の 2つ目の 上り下りの ゆか（宝の 屋根う�
   assert.ok(!JSON.stringify(CH5_OBJECTIVE_TARGETS[C5_OBJ.f2]).includes(`"x":${L.plate.x},"y":${L.plate.y}`), '目標の しるしは 1つ目の ゆかだけ');
 });
 
-test('上り下りの ゆか（ひとり）: 仲間が いれば 重りの ゆかに のってもらう。だれも いなければ 動かない', { timeout: 60000 }, async () => {
+test('上り下りの ゆか（一人）: 仲間が いれば 重りの ゆかに のってもらう。だれも いなければ 動かない', { timeout: 60000 }, async () => {
   const L = LIFTS.f2;
   {
     const { bot, c } = await setup(5401, 'c5_tower', [EV(1), EV(2)]);
@@ -531,7 +531,7 @@ test('しかけ: 風の 窓（3階・6階）。風見の石を 回すまで 先�
   assert.ok(c.flags[VANES.f6a.flag]);
 });
 
-test('しかけ: 星座の ゆか（5階）。夜は 本物の 星だけ 光る・頭から じゅんに ふむと とびらが 開く・にせの 星や ちがう じゅんばんは やり直し', { timeout: 60000 }, async () => {
+test('しかけ: 星座の ゆか（5階）。夜は 本物の 星だけ 光る・頭から じゅんに ふむと とびらが 開く・にせの 星や ちがう 順番は やり直し', { timeout: 60000 }, async () => {
   const m5 = MAPS[towerMapId(5)];
   const P = TOWER_POS[5];
   const night = (f) => f === '@night';
@@ -700,7 +700,7 @@ test('絵と 音: 塔の タイル（2D は 16×16 を ぬる・2.5D）・塔の
 });
 
 // ───────────── 通しで ─────────────
-test('通しで あそべる: 第4章クリア → 星祭り → 星の羽 → 天のとばり → 古い 書物 → 星の塔 1〜8階（ひとりと 仲間）→ アルゴス → てっぺん（c5_sky）', { timeout: 240000 }, async () => {
+test('通しで あそべる: 第4章クリア → 星祭り → 星の羽 → 天のとばり → 古い 書物 → 星の塔 1〜8階（一人と 仲間）→ アルゴス → てっぺん（c5_sky）', { timeout: 240000 }, async () => {
   const { world, bot, c } = await setup(5901, 'c4_clear');
   assert.ok(recruitNpc(world, bot.s, 'npc_gard', { force: true }).ok, '酒場の 仲間（上り下りの ゆか）');
   const fought = [];

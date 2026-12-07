@@ -128,7 +128,7 @@ test('第66回 A の 職業: 4つの 伝説の職業（tier 3）・ならび・�
   for (const f of ['jobs-legend-r66a.js', 'abilities-r66a.js', 'hirameki-r66a.js', 'battle-r66a.js', 'battlefx-r66a.js']) assert.ok(files.some((p) => p.endsWith(f)), f);
 });
 
-test('第66回 A の 職業: なれる じゅんばん（もとの 超級職を 1つ きわめると うわさ・ぜんぶ〈と ほかの 超級職 1つ〉で なれる）', () => {
+test('第66回 A の 職業: なれる 順番（もとの 超級職を 1つ きわめると うわさ・全部〈と ほかの 超級職 1つ〉で なれる）', () => {
   for (const id of NEW) {
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
     const [, from, sup] = TREE[id];
@@ -180,7 +180,7 @@ test('第66回 A の 職業: 強さは 今の 伝説の職業の はんい・も
 });
 
 // ───────────── 技 ─────────────
-test('第66回 A の 技: 7こ・Lv10 が いちばん MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
+test('第66回 A の 技: 7こ・Lv10 が 一番 MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -192,14 +192,14 @@ test('第66回 A の 技: 7こ・Lv10 が いちばん MP・看板の 技・攻�
     assert.equal(lvs[0], 1);
     assert.equal(lvs.at(-1), 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
     assert.equal(ABILITIES[sig].anim, sig);
     assert.equal(abilityRole(ABILITIES[sig]), 'dmg');
     assert.equal(ABILITIES[sig].target, 'enemies', '看板の 技は 敵全体');
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ 以上`);
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
       mine.add(id);
@@ -228,7 +228,7 @@ test('第66回 A の 技: 7こ・Lv10 が いちばん MP・看板の 技・攻�
       seen.add(k);
     }
   }
-  assert.deepEqual([...mine].sort(), Object.keys(R66A_ABILITIES).sort(), 'abilities-r66a.js の 技は ぜんぶ どれかの 職業で 覚える');
+  assert.deepEqual([...mine].sort(), Object.keys(R66A_ABILITIES).sort(), 'abilities-r66a.js の 技は 全部 どれかの 職業で 覚える');
   // 職業の 味（家族の ねがい）
   const has = (j, f) => JOBS[j].learn.some(([, id]) => partsOf(ABILITIES[id].effect).some(f));
   assert.ok(has('guard_god', (p) => p.type === 'cover' && p.all), '守りの神: 仲間を かばう');
@@ -244,7 +244,7 @@ test('第66回 A の 技: 7こ・Lv10 が いちばん MP・看板の 技・攻�
   assert.ok(partsOf(ABILITIES.sennen_mage_sig.effect).some((p) => p.type === 'magic' && p.element === 'void'));
 });
 
-test('第66回 A の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第66回 A の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -367,7 +367,7 @@ test('第66回 A の ひらめき技: 4つの 職業に 2つずつ・データ�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと ─────────────
-test('第66回 A の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（まぼろしの 倍率 3つ・師匠の ことば）・転職の ひとこと', () => {
+test('第66回 A の 職業: タグで 合体技に 入れる（3つ 以上）・職業の試練（まぼろしの 倍率 3つ・師匠の 言葉）・転職の 一言', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 3 && JOBS[j].tags.length <= 4, j);
     // もとの 超級職の タグを どれも 1つは うけつぐ
@@ -465,7 +465,7 @@ test('第66回 A の えんしゅつ: 看板の 技・大事な 技の えんし
   for (const anim of R66A_ANIMS) assert.ok(used.has(anim), `${anim} は どれかの 技で 使う`);
   assert.deepEqual(R66A_SIGS, NEW.map((j) => `${j}_sig`));
   assert.deepEqual(Object.keys(R66A_SFX).sort(), [...R66A_ANIMS].sort());
-  assert.deepEqual(Object.keys(R66A_HIT).sort(), [...R66A_ANIMS].sort(), 'ぜんぶ 敵に あたる えんしゅつ');
+  assert.deepEqual(Object.keys(R66A_HIT).sort(), [...R66A_ANIMS].sort(), '全部 敵に あたる えんしゅつ');
   const audio = readFileSync(new URL('../public/js/client/audio.js', import.meta.url), 'utf8');
   for (const [anim, s] of Object.entries(R66A_SFX)) assert.ok(audio.includes(`case '${s}':`) || typeof SFX_R26[s] === 'function' || typeof SFX_R33[s] === 'function', `${anim} の 音 ${s}`);
   // みかたに かける 技は 前から ある えんしゅつ（battle.js の PARTY_ANIMS は さわらない）

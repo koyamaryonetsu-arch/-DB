@@ -211,14 +211,14 @@ test('第90回 F: 星の子の テーマは ド〜シの 7つの 音を 1つず�
     const half = ns.indexOf(72, 7);
     assert.ok(half > 0, nm);
     assert.deepEqual(ns.slice(half, half + 7), [72, 74, 76, 77, 79, 81, 83], `${nm}: 2回目`);
-    assert.ok(ns.slice(half + 7).includes(84), `${nm}: さいごは 上の ド`);
+    assert.ok(ns.slice(half + 7).includes(84), `${nm}: 最後は 上の ド`);
     assert.equal(ns[ns.length - 1], 84, `${nm}: ドで おわる`);
   }
   // 1回目の シ（3小節め）は ホ短調の 和音（ミ・ソ・シ）＝ 少し さびしい・さいごの ドは ハ長調の 和音
   const padA = c.segs.A.parts[2].filter((e) => e.f);
   const pcsOf = (e) => [...new Set(e.fs.map((f) => Math.round(midiOf(f)) % 12))].sort((a, b) => a - b);
   assert.deepEqual(pcsOf(padA[2]), [4, 7, 11], 'シの 所は ホ短調');
-  assert.deepEqual(pcsOf(padA[padA.length - 1]), [0, 4, 7], 'さいごの ドは ハ長調');
+  assert.deepEqual(pcsOf(padA[padA.length - 1]), [0, 4, 7], '最後の ドは ハ長調');
   // ためしの 夜明けと battle3 の サビも 7つの 音を のぼる（星の子の 光）
   const up7 = (ns) => ns.slice(1, 7).map((m, k) => m - ns[k]);
   const major = [2, 2, 1, 2, 2, 2];
@@ -288,8 +288,8 @@ test('第90回 F: ともしびの ためしは 時間で もりあがる（夜 �
   const order = ['N1', 'N2', 'T1', 'T2'];
   for (let k = 1; k < order.length; k++) assert.ok(avg(order[k]) > avg(order[k - 1]), `${order[k]} が 高い`);
   const mean = (list) => list.reduce((a, n) => a + avg(n), 0) / list.length;
-  assert.ok(mean(['D1', 'D2', 'D3', 'Dx']) > mean(['T1', 'T2']), '夜明けが いちばん 高い');
-  assert.ok(avg('Dx') > avg('D3') && avg('D3') > avg('T2'), '日の 出で いちばん 高く');
+  assert.ok(mean(['D1', 'D2', 'D3', 'Dx']) > mean(['T1', 'T2']), '夜明けが 一番 高い');
+  assert.ok(avg('Dx') > avg('D3') && avg('D3') > avg('T2'), '日の 出で 一番 高く');
   const pcs = (nm) => new Set(notesOf(c.segs[nm].parts[0]).map((m) => m % 12));
   assert.ok(pcs('N1').has(10) && !pcs('N1').has(11), '夜は ト短調');
   assert.ok(pcs('D1').has(11) && !pcs('D1').has(10), '夜明けは ト長調');

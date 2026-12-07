@@ -222,7 +222,7 @@ test('酒場が いっぱいの 人には 入らない（こわれない・知�
   assert.ok(said(papa, /ユイの酒場にも/));
 });
 
-test('ひとりの 時は 今と まったく 同じ（家族の キャラを サポートで 連れていても、その 人には 入らない）', { timeout: 90000 }, async () => {
+test('一人の 時は 今と まったく 同じ（家族の キャラを サポートで 連れていても、その 人には 入らない）', { timeout: 90000 }, async () => {
   // ひとりで遊ぶサイト（offline）
   {
     const { world, bots, chars } = await family(['ハル'], { offline: true });

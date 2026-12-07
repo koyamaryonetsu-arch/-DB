@@ -39,7 +39,7 @@ export const FRIENDS_ROAD = {
     growth: { hp: 1.2, mp: 0.5, str: 1.2, def: 1.4, agi: 0.45, mag: 0.6, heal: 0.55 },
     learn: [[1, 'm_swing'], [4, 'm6_cb_pinch'], [9, 'kabau'], [14, 'm6_cb_shell'], [20, 'm6_cb_foam']],
     gear: { weapons: [], armor: ['heavy'], shield: true, head: false },
-    note: 'こうらに星座のもようがある大きなカニ。仲間になると、仲間をかばってくれる。めったに仲間にならない。',
+    note: 'こうらに星座の模様がある大きなカニ。仲間になると、仲間をかばってくれる。めったに仲間にならない。',
   },
   toki_owl: {
     rate: 1 / 18, names: ['ホウホウ', 'ヨミミ', 'トキワス', 'ふくまる'],
@@ -53,7 +53,7 @@ export const FRIENDS_ROAD = {
     growth: { hp: 0.85, mp: 1.35, str: 0.65, def: 0.85, agi: 1.1, mag: 1.4, heal: 1.0 },
     learn: [[1, 'hoimi'], [4, 'm6_ts_spark'], [9, 'behoimi'], [14, 'm6_ts_swap'], [20, 'm6_ts_twin']],
     gear: { weapons: ['staff'], armor: ['cloth', 'robe'], shield: false, head: false },
-    note: '光の顔と闇の顔をもつ、ふたごの星の精。仲間になると、2つの顔がかわりばんこに話しかけてくる。',
+    note: '光の顔と闇の顔をもつ、双子の星の精。仲間になると、2つの顔がかわりばんこに話しかけてくる。',
   },
   dust_drake: {
     rate: 1 / 24, names: ['ホシリュウ', 'クズドラ', 'スターダ', 'ほしまる'],

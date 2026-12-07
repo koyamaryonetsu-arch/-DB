@@ -188,7 +188,7 @@ test('2人・3人・4人の 出し方: 人数ぶんの 仲間が、それぞれ 
   const okan = p('母', 'okan', ['ok_otama']), papa = p('父', 'shachiku', ['sk_tsukin']), kid = p('子', 'schoolkid', ['es_randoseru']), neet = p('兄', 'neet', ['ne_makura']);
   assert.ok(find(dualOptions(okan, [papa, kid, neet], weaponOk), 'dt_kazoku_kaigi'));
   assert.ok(!find(dualOptions(okan, [papa, kid, p('戦2', 'warrior', ['daichi'])], weaponOk), 'dt_kazoku_kaigi'), '4人目は だれでもでは ない');
-  assert.ok(find(dualOptions(okan, [neet, kid], weaponOk), 'dt_oosouji'), 'おかん＋ニート＋子ども＝大そうじ大作戦');
+  assert.ok(find(dualOptions(okan, [neet, kid], weaponOk), 'dt_oosouji'), 'おかん＋ニート＋子ども＝大掃除大作戦');
   assert.ok(find(dualOptions(okan, [neet], weaponOk), 'dt_hataraki'), 'おかん＋ニート＝早く働きなさい！');
 });
 
@@ -208,7 +208,7 @@ test('パーティーに 関係する 合体技だけ メニューに 出す（3
   assert.ok(shown2.length < DUAL_ORDER.length / 2, `出すのは 少し ${shown2.length}`);
 });
 
-test('3人技の よやく: 先に ゲージが たまった 仲間は まって、そろったら いっしょに 出る（別々には 動かない）', () => {
+test('3人技の 予約: 先に ゲージが たまった 仲間は まって、そろったら いっしょに 出る（別々には 動かない）', () => {
   const b = party(['warrior', 'monk', 'mage']);
   const [me, monk, mage] = b.allies;
   me.weaponCat = 'sword';
@@ -238,7 +238,7 @@ test('3人技の よやく: 先に ゲージが たまった 仲間は まって
   b.allies.forEach((x, i) => assert.equal(x.mp, mp[i] - 8, `${x.name}の MP`));
 });
 
-test('3人技の よやく: やめる・仲間が 倒れる → まっていた 仲間は 自分の 番に もどる', () => {
+test('3人技の 予約: やめる・仲間が 倒れる → まっていた 仲間は 自分の 番に もどる', () => {
   for (const how of ['cancel', 'down']) {
     const b = party(['warrior', 'monk', 'mage'], { seed: 5 });
     const [me, monk, mage] = b.allies;
@@ -270,7 +270,7 @@ test('3人技の よやく: やめる・仲間が 倒れる → まっていた 
   }
 });
 
-test('4人技: 自分が 動かす 仲間（めいれいさせろ）も、そろって いれば すぐ・まだ なら まつ', () => {
+test('4人技: 自分が 動かす 仲間（命令させろ）も、そろって いれば すぐ・まだ なら まつ', () => {
   // みんな 番が 来ている → すぐ
   let b = party(['battlemaster', 'holyfist', 'sage', 'paladin'], { mine: [1, 2, 3] });
   let [me, ...ps] = b.allies;
@@ -402,7 +402,7 @@ function soloBest(b, m, t) {
   return best;
 }
 
-test('強さ: 別々に 動くより はっきり 得（2人技 1.6倍・3人技 2倍・4人技 2.6倍 いじょう）', () => {
+test('強さ: 別々に 動くより はっきり 得（2人技 1.6倍・3人技 2倍・4人技 2.6倍 以上）', () => {
   assert.ok(DUAL_POWER[2] >= 1.6 && DUAL_POWER[3] >= 2.2 && DUAL_POWER[4] >= 3);
   const cases = [['dt_cross_break', ['warrior', 'monk'], 1.6], ['dt_cross_mahouken', ['warrior', 'mage'], 1.5], ['dt_delta', ['warrior', 'monk', 'mage'], 2.0], ['dt_finale', ['battlemaster', 'holyfist', 'sage', 'paladin'], 2.6],
     ['dt_gomu_kame', ['saiyan', 'rubber'], 1.6], ['dt_taishoumetsu', ['mage', 'archmage'], 1.6]];
@@ -421,7 +421,7 @@ test('強さ: 別々に 動くより はっきり 得（2人技 1.6倍・3人技
       const act = runUntil(b, isDual).find(isDual);
       dual += act.results.filter((r) => r.id === t.id && r.dmg > 0).reduce((s, r) => s + r.dmg, 0);
     }
-    assert.ok(dual >= solo * min, `${DUAL_TECHS[id].name}: ${dual} は 別々の ${solo} の ${(dual / solo).toFixed(2)}倍（${min}倍 いじょう）`);
+    assert.ok(dual >= solo * min, `${DUAL_TECHS[id].name}: ${dual} は 別々の ${solo} の ${(dual / solo).toFixed(2)}倍（${min}倍 以上）`);
   }
   // 全体を ねらう 技も、敵が 3体なら 合計で ずっと 得
   const b = party(['okan', 'neet'], { mine: [1], enemies: ['rockman', 'rockman', 'rockman'] });
@@ -446,7 +446,7 @@ function jobFor(list) {
   return null;
 }
 
-test('どの 合体技も ほんとうの たたかいで 出せる（人数ぶんの MPと 番を 使う・ことばの 文字）', () => {
+test('どの 合体技も 本当の たたかいで 出せる（人数ぶんの MPと 番を 使う・言葉の 文字）', () => {
   let n = 0;
   for (const id of DUAL_ORDER) {
     const t = DUAL_TECHS[id];

@@ -80,7 +80,7 @@ test('第51回 C3: 4つの 幻の職業（tier 4・きわめる 職業 2つ・�
     for (const k of KEYS) assert.ok(j.mods[k] > 0, `${id} ${k}`);
     assert.ok(j.desc.length > 20 && j.kana && j.short && j.color, id);
   }
-  assert.equal(JOBS.chaos_creator.name, 'はかいと創造の神');
+  assert.equal(JOBS.chaos_creator.name, '破壊と創造の神');
 });
 
 test('第51回 C3: 強さは もとの 伝説の 職業の 1.1〜1.15倍（天候の神は 伝説の 平均）', () => {
@@ -103,7 +103,7 @@ test('第51回 C3: 強さは もとの 伝説の 職業の 1.1〜1.15倍（天�
   assert.equal(top('weather_god'), 'mag');
 });
 
-test('第51回 C3: 技は 32こ。Lv10 で ぜんぶ 覚える・伝説の 技より 強い・天気の 技には weather の しるし', () => {
+test('第51回 C3: 技は 32こ。Lv10 で 全部 覚える・伝説の 技より 強い・天気の 技には weather の しるし', () => {
   assert.equal(Object.keys(PHANTOM_ABILITIES_C).length, 32);
   for (const id of IDS) {
     const c = hero('x', id);
@@ -134,7 +134,7 @@ test('第51回 C3: 技は 32こ。Lv10 で ぜんぶ 覚える・伝説の 技�
   for (const k of ['sun', 'rain', 'thunder']) assert.equal(Object.values(PHANTOM_ABILITIES_C).filter((a) => a.weather === k).length, 2, k);
 });
 
-test('第51回 C3: 職業ごとの 表（タグ・試練の ことば・転職の ひとこと・うわさ・乗り物・ひらめき技）', () => {
+test('第51回 C3: 職業ごとの 表（タグ・試練の 言葉・転職の 一言・うわさ・乗り物・ひらめき技）', () => {
   for (const id of IDS) {
     assert.ok(JOB_TAGS[id]?.length >= 2 && JOB_TAGS[id].length <= 4, `${id} タグ`);
     assert.equal(JOBS[id].tags, JOB_TAGS[id]);

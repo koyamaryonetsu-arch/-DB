@@ -28,7 +28,7 @@ async function visitor(gold = 100, name = 'ミオ', world = new GameWorld({ offl
   return { world, bot, c, act };
 }
 
-test('みため: かみがた・かみの色は 12 いじょう。ID は かさならない', () => {
+test('みため: かみがた・かみの色は 12 以上。ID は かさならない', () => {
   assert.ok(HAIR_STYLES.length >= 12, `かみがた ${HAIR_STYLES.length}`);
   assert.ok(HAIR_COLORS.length >= 12, `かみの色 ${HAIR_COLORS.length}`);
   for (const list of [HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES]) {
@@ -87,7 +87,7 @@ test('美容室: えらべる ものだけ。変わらない ときは changed=f
   assert.deepEqual(lookIds(r.look), { body: 0, style: 'twin', hcol: 'aqua', tone: 'tan', face: 'brave', color: 4 });
 });
 
-test('美容室: ルミナの町に 美容師と かんばんが ある', () => {
+test('美容室: ルミナの町に 美容師と 看板が ある', () => {
   const map = MAPS.overworld; // ルミナの町は 大地の マップの 中
   const npc = map.npcs.find((n) => n.script === 'salon');
   assert.ok(npc, '美容師が いる');
@@ -95,7 +95,7 @@ test('美容室: ルミナの町に 美容師と かんばんが ある', () => 
   assert.deepEqual(SCRIPTS.salon?.({}), [['salon']]);
   assert.equal(BOARD_NAMES.salon, '美容室');
   const board = map.boards.find((b) => b.kind === 'salon');
-  assert.ok(board && Math.abs(board.x - npc.x) <= 3 && Math.abs(board.y - npc.y) <= 3, 'かんばんは 店の 前');
+  assert.ok(board && Math.abs(board.x - npc.x) <= 3 && Math.abs(board.y - npc.y) <= 3, '看板は 店の 前');
 });
 
 test('美容室: 代金を はらって かみがたを 変える。体・服の色は 変わらない', async () => {

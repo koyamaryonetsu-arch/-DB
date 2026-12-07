@@ -53,10 +53,10 @@ test('ふだんは くわしい（新しい キャラ・今の キャラ・知�
   assert.equal(menuViewOf({ menuView: 'easy' }), 'full', '知らない 値は くわしい');
   assert.equal(menuViewOf({ menuView: 'simple' }), 'simple');
   assert.deepEqual(MENU_VIEWS, { full: 'くわしい', simple: 'かんたん' });
-  assert.equal(SIMPLE_NOTE, 'かんたん表示（設定で変えられます）');
+  assert.equal(SIMPLE_NOTE, '簡単表示（設定で変えられます）');
 });
 
-test('setMenuView: かんたん の 時だけ 項目が のこる（くわしい・知らない 値は 消す）', () => {
+test('setMenuView: 簡単 の 時だけ 項目が のこる（くわしい・知らない 値は 消す）', () => {
   const c = {};
   assert.equal(setMenuView(c, 'simple'), true);
   assert.equal(c.menuView, 'simple');
@@ -98,7 +98,7 @@ test('サーバーの settings: menuView を キャラに 入れる。ほかの 
   assert.equal('menuView' in c, false);
 });
 
-test('引っ越しコード: くわしい（ふだん）は コードに 入らない。かんたん は 入って もどる（transfer.js は そのまま）', () => {
+test('引っ越しコード: くわしい（ふだん）は コードに 入らない。簡単 は 入って もどる（transfer.js は そのまま）', () => {
   const c = newCharacter({ id: 'abc123', name: 'ユウ', job: 'warrior' });
   const full = parseCode(exportCode(c, 1));
   assert.equal(full.ok, true);
@@ -109,12 +109,12 @@ test('引っ越しコード: くわしい（ふだん）は コードに 入ら�
   const back = parseCode(code);
   assert.equal(back.ok, true);
   assert.equal(back.char.menuView, 'simple');
-  assert.ok(code.length > len0, 'かんたん の 時だけ すこし 長く なる');
+  assert.ok(code.length > len0, '簡単 の 時だけ すこし 長く なる');
   assert.ok(code.length - len0 < 30, `ふえるのは 少し（${code.length - len0}文字）`);
 });
 
 // ───────────── かくす だけ（データは かわらない） ─────────────
-test('かんたん に しても autoOff・cmdOff・お気に入りの ならびは かわらない。戦いの 人も おなじ。くわしい に もどすと 元通り', async () => {
+test('簡単 に しても autoOff・cmdOff・お気に入りの ならびは かわらない。戦いの 人も おなじ。くわしい に もどすと 元通り', async () => {
   const { bot, c } = await hero('mage', 20);
   const learned = learnedAbilities(c).filter((id) => !ABILITIES[id].fieldOnly);
   assert.ok(learned.length >= 4);
@@ -138,7 +138,7 @@ test('かんたん に しても autoOff・cmdOff・お気に入りの ならび
   assert.equal(ally(), allyBefore);
 });
 
-test('戦い（client/battle.js・shared/battle.js・ai.js）は かんたん表示を 見ない（L/R・ブロック移動・cmdOff は そのまま）', () => {
+test('戦い（client/battle.js・shared/battle.js・ai.js）は 簡単表示を 見ない（L/R・ブロック移動・cmdOff は そのまま）', () => {
   for (const p of ['js/client/battle.js', 'js/shared/battle.js', 'js/shared/ai.js']) {
     assert.doesNotMatch(src(p), /menuView|menuSimple|menu-view\.js/, p);
   }
@@ -148,7 +148,7 @@ test('戦い（client/battle.js・shared/battle.js・ai.js）は かんたん表
 });
 
 // ───────────── えらぶ まど（skillAsk） ─────────────
-test('えらぶ まど: かんたん は「使う／お気に入り／やめる」だけ。くわしい は「命令の一覧に出さない」も', async () => {
+test('えらぶ まど: 簡単 は「使う／お気に入り／やめる」だけ。くわしい は「命令の一覧に出さない」も', async () => {
   const me = { name: 'ミオ', job: 'mage', jobs: { mage: { lv: 10, b: 0 } }, favorites: [], level: 20 };
   const id = 'mera';
   assert.ok(ABILITIES[id]);
@@ -177,7 +177,7 @@ test('えらぶ まど: かんたん は「使う／お気に入り／やめる�
   assert.equal(t.asked[0].items[1].label, '命令の一覧に出す');
 });
 
-test('お気に入りの タブの まど: かんたん は「動かす」を 出さない（はずす は のこる）。くわしい は 前の とおり', async () => {
+test('お気に入りの タブの まど: 簡単 は「動かす」を 出さない（はずす は のこる）。くわしい は 前の とおり', async () => {
   const me = { name: 'ミオ', job: 'mage', jobs: { mage: { lv: 10, b: 0 } }, favorites: ['mera'], level: 20 };
   const pre = [{ label: '動かす', value: 'move' }];
   let t = fakeMenu(me);
@@ -241,7 +241,7 @@ test('simpleLearnGroups: 今の職業の技（強い じゅん）→ ほかの�
   assert.deepEqual(simpleLearnGroups(['mera', 'hoimi'], null).map((g) => [g.key, g.label]), [['all', '']]);
 });
 
-test('メニューの 画面（menu.js）: かんたん で かくす 物・のこす 物', () => {
+test('メニューの 画面（menu.js）: 簡単 で かくす 物・のこす 物', () => {
   const mn = src('js/client/ui/menu.js');
   const sk = mn.slice(mn.indexOf('  skillsView(active, who'), mn.indexOf('  sendFavOrder('));
   // 自分の キャラの 設定（仲間の 画面も おなじ）

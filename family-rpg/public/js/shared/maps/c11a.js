@@ -128,7 +128,7 @@ const ISLE_LEGEND = {
   ' ': T.C11A_SKY, '.': T.C11A_GROUND, ':': T.C11A_GRASS, '%': T.C11A_RIM, '*': T.C11A_STAR, L: T.C11A_LIGHT, D: T.C11A_DOCK,
   c: T.C11A_GROUND, T: T.C11A_TREE, S: T.C11A_TABLET,
 };
-export const ISLE_NAMES11A = { 1: 'うさぎの島', 2: '流れ星の島', 3: 'ふたご星の島' };
+export const ISLE_NAMES11A = { 1: 'うさぎの島', 2: '流れ星の島', 3: '双子星の島' };
 const ISLE_CONS = { 1: ISLE1_CONS, 2: ISLE2_CONS, 3: ISLE3_CONS };
 const ISLE_CHESTS = { 1: C11A_CHEST_IDS.slice(0, 3), 2: C11A_CHEST_IDS.slice(3, 5), 3: C11A_CHEST_IDS.slice(5, 7) };
 function buildIsle(n) {

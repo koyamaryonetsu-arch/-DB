@@ -174,7 +174,7 @@ test('入口: ルミナの町に 着く 前は しまっていて、着くと �
   assert.ok(toasts(bot, f0).some((t) => t.includes('地下1階') && t.includes('新記録')));
   // 入口の 広間から 地上へ もどる 階段
   await place(bot, SD_GATE, GATE_ARRIVE.x, GATE_ARRIVE.y);
-  assert.equal(c.sd.run, undefined, '外へ 出ると ちょうせんは 終わり');
+  assert.equal(c.sd.run, undefined, '外へ 出ると 挑戦は 終わり');
   const exit = gate.warps[0];
   await stepOn(bot, exit.x, exit.y);
   assert.equal(bot.map, 'overworld');
@@ -300,7 +300,7 @@ test('強さ: 下へ 行くほど 魔物が 強くなる（1階は おすすめ 
 });
 
 // ───────────── 仲間に ならない ─────────────
-test('魔物は 仲間に ならない（ひみつのダンジョンの 中だけ。図鑑には のる）', async () => {
+test('魔物は 仲間に ならない（秘密のダンジョンの 中だけ。図鑑には のる）', async () => {
   const { world, bot, c } = await hero(31);
   c.flags.monster_bond = true;
   const rng = world.rng;
@@ -352,7 +352,7 @@ test('帰り道の羽・ルーラは 使えない（道具も MPも へらない
 });
 
 // ───────────── 休み所 ─────────────
-test('5階ごとの ごほうび: 初めて 着いた 時は 大きな ごほうび、2回目からは 小さな ごほうび。1回の ちょうせんで 1人1回', async () => {
+test('5階ごとの ごほうび: 初めて 着いた 時は 大きな ごほうび、2回目からは 小さな ごほうび。1回の 挑戦で 1人1回', async () => {
   const { world, bot, c } = await hero(51);
   // 大きな ごほうびの 中みは 階の 番号で きまる（家族みんな おなじ）・深いほど よい
   assert.deepEqual(sdBigReward(15), sdBigReward(15));
@@ -448,7 +448,7 @@ test('全滅: 入口の 広間で 目を覚ます。お金は へらない。記
 });
 
 // ───────────── 家族の パーティー ─────────────
-test('家族の パーティー: いっしょに 入って 下りると みんなに 記録（いっしょに いた 家族の 名前も）。とちゅうから 来た 人は 記録に ならない', { timeout: 120000 }, async () => {
+test('家族の パーティー: いっしょに 入って 下りると みんなに 記録（いっしょに いた 家族の 名前も）。途中から 来た 人は 記録に ならない', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(81), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');
@@ -515,7 +515,7 @@ test('家族の パーティー: いっしょに 入って 下りると みん�
   assert.equal(P.char.sd.best, 4);
   assert.equal(Y.char.sd.best, 4);
   assert.deepEqual(P.char.sd.with.sort(), ['ケン', 'ユイ'].sort());
-  assert.equal(K.char.sd.best || 0, 0, 'とちゅうから 来た 人は 記録に ならない');
+  assert.equal(K.char.sd.best || 0, 0, '途中から 来た 人は 記録に ならない');
   assert.ok(toasts(ken).some((t) => t.includes('今回は記録にならない')));
   // パーティーを ぬけると 自分の 冒険の 場所へ（ちょうせんは 終わり）
   ken.send({ t: 'party', action: 'leave' });
@@ -526,7 +526,7 @@ test('家族の パーティー: いっしょに 入って 下りると みん�
 });
 
 // ───────────── 記録の 板 ─────────────
-test('記録の 板: 深い じゅん（同じ 階なら 先に 着いた 人）。ひとりの サイトでは 自分の キャラたち。メニューでも 見える', async () => {
+test('記録の 板: 深い じゅん（同じ 階なら 先に 着いた 人）。一人の サイトでは 自分の キャラたち。メニューでも 見える', async () => {
   const chars = {
     a: { id: 'a', name: 'ママ', sd: { best: 12, at: 2000, with: ['ユウ'] } },
     b: { id: 'b', name: 'ユウ', sd: { best: 12, at: 1000, with: [] } },

@@ -38,12 +38,12 @@ test('フィールド: 村から 丘・町・森の おくへ いける', () => 
   assert.ok(nextTo(reach, ...POS.shrineAltar), 'ほこら');
   assert.ok(reach(...POS.townPlaza), '町の ひろば');
   assert.ok(nextTo(reach, FOREST_CLEARING.x, FOREST_CLEARING.y - 1), '森の おく');
-  assert.ok(!reach(CAVE_ENTRANCE.x, CAVE_ENTRANCE.y), '橋が なおるまでは どうくつへ いけない');
+  assert.ok(!reach(CAVE_ENTRANCE.x, CAVE_ENTRANCE.y), '橋が なおるまでは 洞窟へ いけない');
   const reach2 = bfs(ow, POS.heroHome, ['bridge_fixed']);
-  assert.ok(reach2(CAVE_ENTRANCE.x, CAVE_ENTRANCE.y), '橋が なおれば どうくつへ いける');
+  assert.ok(reach2(CAVE_ENTRANCE.x, CAVE_ENTRANCE.y), '橋が なおれば 洞窟へ いける');
 });
 
-test('フィールド: たからばこ・かんばん・人に ちかづける', () => {
+test('フィールド: たからばこ・看板・人に ちかづける', () => {
   const ow = MAPS.overworld;
   const reach = bfs(ow, POS.heroHome, ['bridge_fixed']);
   for (const c of ow.chests) {
@@ -62,7 +62,7 @@ test('フィールド: たからばこ・かんばん・人に ちかづける',
   for (const sp of ow.sparkles) assert.ok(reach(sp.x, sp.y), `sparkle ${sp.id}`);
 });
 
-test('どうくつ: 入口から 階段・たからばこ・ボスの へやへ いける', () => {
+test('洞窟: 入口から 階段・たからばこ・ボスの へやへ いける', () => {
   const b1 = MAPS.cave_b1;
   const r1 = bfs(b1, [24, 32]);
   assert.ok(nextTo(r1, 43, 3) || r1(43, 3), 'B1 stairs');

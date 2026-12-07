@@ -39,7 +39,7 @@ export const SKY_ITEMS = {
   // 第5章 Step 4: しずみゆく島の 古い 神殿の いちばん 下で 手に 入れる（data/story-kumoi.js）
   earth_shard: {
     name: '大地の守り星のかけら', type: 'key',
-    desc: '大地の守り星から欠けた、小さなかけら。しずみゆく島の古い神殿の、いちばん下にあった。にぎると、だれかの思い出が見えた気がする。',
+    desc: '大地の守り星から欠けた、小さなかけら。しずみゆく島の古い神殿の、一番下にあった。にぎると、だれかの思い出が見えた気がする。',
   },
   // 第5章 Step 5: 星読みの里で カナタに もらう（data/story-hoshiyomi.js）。思い出の 迷宮の ランプ台に 光を うつす
   star_lamp: {
@@ -70,7 +70,7 @@ export const SKY_ITEM_KANA = {
 };
 
 // ───── 目標 ─────
-export const SKY_HINT_OBJECTIVE = '風の守り星（カモメ港の風のさいだん）に、もう一度話しかけよう';
+export const SKY_HINT_OBJECTIVE = '風の守り星（カモメ港の風の祭壇）に、もう一度話しかけよう';
 export const SKY_OBJECTIVE = '風の笛で大鳥フウラを呼んで、空の旅に出よう（続きはアップデートで！）';
 // 第3章の 入り口（笛を もらった あと。story-ch3.js）
 export const C3_LEAD_OBJECTIVE = '守り星の石が光っている…！ホシフル村のホシミばあちゃんに会いに行こう';

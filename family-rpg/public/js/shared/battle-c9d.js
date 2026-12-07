@@ -269,7 +269,7 @@ function split(b, c, ev) {
     ev.lines.push(`${mm.name}「やっほー！いっしょにあそぼ！」`, `${c.name}「わーい！ふたりなら、たのしいね！」`);
     ev.upd.push(mm);
   }
-  ev.lines.push(muConf(c, b).wakeOn ? '（片方だけたおしても、起こされてしまう…！2体を同じくらいにけずろう！）' : '（ムウが、ふたりになった！2体とも、たおそう！）');
+  ev.lines.push(muConf(c, b).wakeOn ? '（片方だけたおしても、起こされてしまう…！2体を同じくらいにけずろう！）' : '（ムウが、二人になった！2体とも、たおそう！）');
   ev.fx = { type: 'ability', anim: 'c9m_split', actor: c.id, targets: [c.id, ...(mm ? [mm.id] : [])], side: 'enemy' };
   ev.c9mSplit = { id: c.id, other: mm?.id || null, wake: !!muConf(c, b).wakeOn };
   ev.warn = true;

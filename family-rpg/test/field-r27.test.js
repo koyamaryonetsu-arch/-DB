@@ -195,7 +195,7 @@ test('引っ越しコード: 仲間 40人（いっぱい）でも LINE で 1回�
 });
 
 // ───────────── 2. 馬車の 経験値 ─────────────
-test('馬車の 経験値: 馬車が いっしょの 所は 戦った 仲間と 同じ、入口で 待つ 所（洞窟・ひみつのダンジョン）は 半分', async () => {
+test('馬車の 経験値: 馬車が いっしょの 所は 戦った 仲間と 同じ、入口で 待つ 所（洞窟・秘密のダンジョン）は 半分', async () => {
   assert.equal(WAGON_EXP_RATE_WITH, 1);
   assert.equal(WAGON_EXP_RATE, 0.5);
   assert.equal(wagonExpRate(true), 1);
@@ -272,7 +272,7 @@ test('呪文の データ: 覚える 職業・MP・使える 場所（今使え�
   for (const id of FIELD27_SHOPS) assert.ok(shopItems(SHOPS[id]).includes(LURE_ITEM), id);
 });
 
-test('リレミト: 洞窟の 中から 入り口の 外へ（MPが へる）。フィールド・たてもの・ピラミッド・神殿では 使えない（MPは へらない）。ひみつのダンジョンは 入口の 広間へ（第79回）', async () => {
+test('リレミト: 洞窟の 中から 入り口の 外へ（MPが へる）。フィールド・たてもの・ピラミッド・神殿では 使えない（MPは へらない）。秘密のダンジョンは 入口の 広間へ（第79回）', async () => {
   const { world, bot, c } = await solo(4, 'mage');
   c.jobs.mage = { lv: 3, b: 0 };
   c.mp = 50;
@@ -515,7 +515,7 @@ async function goDown(bot) {
   await stepOn(bot, d.x, d.y);
 }
 
-test('ひみつのダンジョン: 休み所で 記録して 地上へ → 案内人で その 階から 始める（ひとり）。記録の 板は いちばん 深い 階', { timeout: 60000 }, async () => {
+test('秘密のダンジョン: 休み所で 記録して 地上へ → 案内人で その 階から 始める（一人）。記録の 板は 一番 深い 階', { timeout: 60000 }, async () => {
   const { world, bot, c } = await sdHero(31);
   // 4階まで 来ている ちょうせん → 5階の 休み所へ
   c.sd = { best: 4, got: [], tries: 1, save: 0 };
@@ -545,8 +545,8 @@ test('ひみつのダンジョン: 休み所で 記録して 地上へ → 案�
   assert.match(pick[1][0], /地下1階から/);
   assert.match(pick[1][1], /地下5階の休み所から/);
   assert.equal(sdFloorOf(bot.s.map), 5);
-  assert.deepEqual({ ...c.sd.run, seed: undefined }, { f: 5, took: [], seed: undefined }, 'とちゅうからでも ちょうせん中（記録に なる）');
-  assert.ok(c.sd.run.seed > 0 && bot.s.map === sdFloorId(5, c.sd.run.seed), 'ちょうせんの seed（第32回）');
+  assert.deepEqual({ ...c.sd.run, seed: undefined }, { f: 5, took: [], seed: undefined }, '途中からでも 挑戦中（記録に なる）');
+  assert.ok(c.sd.run.seed > 0 && bot.s.map === sdFloorId(5, c.sd.run.seed), '挑戦の seed（第32回）');
   assert.equal(c.sd.tries, 2);
   // 初めて 開ける 5階の 宝箱は 大きな ごほうび
   from = bot.msgs.length;
@@ -576,7 +576,7 @@ test('ひみつのダンジョン: 休み所で 記録して 地上へ → 案�
   assert.match(sdStartText(0), /地下1階から/);
 });
 
-test('ひみつのダンジョン: 家族で 入る ときは リーダーが 選ぶ。選べるのは 全員が 記録した 階まで。さそわれて 来た 人は 記録できない', { timeout: 120000 }, async () => {
+test('秘密のダンジョン: 家族で 入る ときは リーダーが 選ぶ。選べるのは 全員が 記録した 階まで。さそわれて 来た 人は 記録できない', { timeout: 120000 }, async () => {
   const { world, bots: [papa, yui, ken] } = await family(['パパ', 'ユイ', 'ケン'], 32);
   const P = world.sessions.get(papa.sid), Y = world.sessions.get(yui.sid), K = world.sessions.get(ken.sid);
   P.char.sd = { best: 22, got: [5, 10, 15, 20], tries: 3, save: 20 };
@@ -620,7 +620,7 @@ test('ひみつのダンジョン: 家族で 入る ときは リーダーが �
     await yui.settle();
   }
   assert.equal(sdFloorOf(P.map), 15);
-  assert.equal(Y.char.sd.best, 15, 'とちゅうから 始めても いちばん 深い 階を 数える');
+  assert.equal(Y.char.sd.best, 15, '途中から 始めても 一番 深い 階を 数える');
   assert.deepEqual(Y.char.sd.with, ['パパ']);
   // ケンが とちゅうから（さそわれて 来た）: 記録できない
   await join(papa, ken);
@@ -638,7 +638,7 @@ test('ひみつのダンジョン: 家族で 入る ときは リーダーが �
   assert.equal(Y.char.sd.save, 15, 'ユイは 15階を 記録');
   assert.equal(K.char.sd.save || 0, 0, 'さそわれて 来た ケンは 記録できない');
   const said = sayTexts(papa, from).join('\n');
-  assert.match(said, /ケン: （とちゅうから来たので、記録できなかった）/);
+  assert.match(said, /ケン: （途中から来たので、記録できなかった）/);
   assert.match(said, /パパ: 地下15階を記録した！（記録は地下20階まであるよ）/);
   // 次は パパと ユイで 15階まで
   from = papa.msgs.length;
@@ -657,7 +657,7 @@ test('ひみつのダンジョン: 家族で 入る ときは リーダーが �
   assert.equal(sdFloorOf(Y.map), 15);
 });
 
-test('ひみつのダンジョン: 古い セーブ（記録した 階が ない）は 行けた 階までの 休み所から 始められる。データ合わせは 深い ほう', () => {
+test('秘密のダンジョン: 古い セーブ（記録した 階が ない）は 行けた 階までの 休み所から 始められる。データ合わせは 深い ほう', () => {
   const c = { id: 'x', name: 'むかし', level: 30, flags: {}, items: [], equip: {}, sd: { best: 23, at: 5, with: [], got: [5, 10], tries: 4 } };
   repairChar(c);
   assert.equal(c.sd.save, 20);

@@ -33,7 +33,7 @@ export const FRIENDS_C8R = {
     growth: { hp: 0.95, mp: 1.1, str: 0.85, def: 0.85, agi: 1.35, mag: 1.3, heal: 0.6 },
     learn: [[1, 'gira'], [4, 'm8n_tm_bite'], [9, 'baikiruto'], [14, 'm8n_tm_flutter'], [20, 'm8n_tm_powder']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'とけいのもようのはねのガ。仲間になると、夜のランプのまわりを、いつまでもくるくる回っている。',
+    note: '時計の模様のはねのガ。仲間になると、夜のランプのまわりを、いつまでもくるくる回っている。',
   },
   // ドラゴン C（1/16）
   chikutaku_wani: {
@@ -41,7 +41,7 @@ export const FRIENDS_C8R = {
     growth: { hp: 1.2, mp: 0.4, str: 1.35, def: 1.2, agi: 0.85, mag: 0.4, heal: 0.5 },
     learn: [[1, 'm_bite'], [4, 'm8n_cw_chomp'], [9, 'baikiruto'], [14, 'm8n_cw_tail'], [20, 'm8n_cw_tick']],
     gear: { weapons: [], armor: ['heavy'], shield: false, head: false },
-    note: 'おなかでとけいが鳴るワニ。仲間になると、朝になると、おなかのとけいで、みんなを起こしてくれる。',
+    note: 'おなかで時計が鳴るワニ。仲間になると、朝になると、おなかの時計で、みんなを起こしてくれる。',
   },
   // ゾンビ A（なりにくい 1/26）
   sand_knight: {
@@ -49,7 +49,7 @@ export const FRIENDS_C8R = {
     growth: { hp: 1.15, mp: 0.5, str: 1.3, def: 1.3, agi: 0.9, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm8n_sk_slash'], [9, 'sukara'], [14, 'm8n_sk_turn'], [20, 'm8n_sk_sand']],
     gear: { weapons: [], armor: ['heavy'], shield: false, head: 'helm' },
-    note: 'すなどけいの体の騎士。仲間になると、すなが落ちきるたびに、自分で体をひっくり返している。',
+    note: '砂時計の体の騎士。仲間になると、すなが落ちきるたびに、自分で体をひっくり返している。',
   },
 };
 

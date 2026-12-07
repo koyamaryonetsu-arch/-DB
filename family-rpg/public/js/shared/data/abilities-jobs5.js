@@ -72,9 +72,9 @@ export const JOB5_ABILITIES = {
     desc: 'おかわり自由のごはん。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}「おかわりもあるよー！」', anim: 'gohan',
   },
   so_osouji: {
-    name: '大そうじ', kana: 'おおそうじ', kind: 'skill', job: 'saikyo_okan', mp: 12, target: 'enemies',
+    name: '大掃除', kana: 'おおそうじ', kind: 'skill', job: 'saikyo_okan', mp: 12, target: 'enemies',
     effect: { type: 'phys', mult: 1.2, dispel: true },
-    desc: 'ほうきで敵全体をはたく大そうじ。敵の強くなる効果も消す。', cast: '{a}「今日は大そうじや！」', anim: 'wind2',
+    desc: 'ほうきで敵全体をはたく大掃除。敵の強くなる効果も消す。', cast: '{a}「今日は大掃除や！」', anim: 'wind2',
   },
   so_slipper: {
     name: '最強のスリッパ', kana: 'さいきょうのすりっぱ', kind: 'skill', job: 'saikyo_okan', mp: 12, target: 'enemy',
@@ -89,7 +89,7 @@ export const JOB5_ABILITIES = {
   so_kaji: {
     name: '家事全力', kana: 'かじぜんりょく', kind: 'skill', job: 'saikyo_okan', mp: 14, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def'], mult: 1.2, dur: 40 },
-    desc: 'せんたく・そうじ・料理を全力で。仲間全員の攻撃力と守備力が上がる。', cast: '{a}は家事を全力で終わらせた！みんなの体が軽い！', anim: 'buff',
+    desc: 'せんたく・掃除・料理を全力で。仲間全員の攻撃力と守備力が上がる。', cast: '{a}は家事を全力で終わらせた！みんなの体が軽い！', anim: 'buff',
   },
   so_binta: {
     name: '最強のおかんビンタ', kana: 'さいきょうのおかんびんた', kind: 'skill', job: 'saikyo_okan', mp: 20, target: 'enemy',
@@ -180,7 +180,7 @@ export const JOB5_ABILITIES = {
   fg_kuuchou: {
     name: '全館空調', kana: 'ぜんかんくうちょう', kind: 'skill', job: 'facility_genius', mp: 22, target: 'allies', role: 'heal', field: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [130, 160], thr: 70 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: '建物じゅうを、いちばん快適な空気に。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}は全館の空調を最高のじょうたいにした！', anim: 'aircon',
+    desc: '建物じゅうを、一番快適な空気に。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}は全館の空調を最高のじょうたいにした！', anim: 'aircon',
   },
   fg_demand: {
     name: 'デマンド制御', kana: 'でまんどせいぎょ', kind: 'skill', job: 'facility_genius', mp: 18, target: 'enemies', role: 'sup',
@@ -207,7 +207,7 @@ export const JOB5_ABILITIES = {
   hk_kimagure: {
     name: '気まぐれ', kana: 'きまぐれ', kind: 'skill', job: 'hakaishin', mp: 4, target: 'self',
     effect: { type: 'random', options: ['hk_k_punch', 'hk_k_hakai', 'hk_k_nap'] },
-    desc: '何が起こるかは、はかい神の気分しだい（運しだい）。', cast: '{a}は、気まぐれに動いた…', anim: 'charge',
+    desc: '何が起こるかは、破壊神の気分しだい（運しだい）。', cast: '{a}は、気まぐれに動いた…', anim: 'charge',
   },
   hk_k_punch: {
     name: '気まぐれパンチ', kana: 'きまぐれぱんち', kind: 'skill', job: 'hakaishin', mp: 0, target: 'enemy', hidden: true,
@@ -235,13 +235,13 @@ export const JOB5_ABILITIES = {
     desc: '神の気をはなって、敵全体の強くなる効果を消し、攻撃力も下げる。', cast: '{a}の神の気が、あたりをおおった！', anim: 'maou_dark',
   },
   hk_ikari: {
-    name: 'はかい神のいかり', kana: 'はかいしんのいかり', kind: 'skill', job: 'hakaishin', mp: 12, target: 'self', role: 'sup',
+    name: '破壊神のいかり', kana: 'はかいしんのいかり', kind: 'skill', job: 'hakaishin', mp: 12, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'mag'], mult: 1.5, dur: 45 },
-    desc: 'はかい神が本気でおこる。自分の攻撃力と魔力がとても上がる。', cast: '{a}の体から、むらさきの気が吹き上がった！', anim: 'hakai_aura',
+    desc: '破壊神が本気でおこる。自分の攻撃力と魔力がとても上がる。', cast: '{a}の体から、むらさきの気が吹き上がった！', anim: 'hakai_aura',
   },
   hk_hakaidama: {
-    name: 'はかい玉', kana: 'はかいだま', kind: 'skill', job: 'hakaishin', mp: 38, target: 'enemies',
+    name: '破壊玉', kana: 'はかいだま', kind: 'skill', job: 'hakaishin', mp: 38, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [255, 295], thr: 95 },
-    desc: '太陽のような大きな玉で、敵全体をはかいする。炎のダメージ。', cast: '{a}の指先に、太陽のような玉が生まれた…！', anim: 'hakai_ball',
+    desc: '太陽のような大きな玉で、敵全体を破壊する。炎のダメージ。', cast: '{a}の指先に、太陽のような玉が生まれた…！', anim: 'hakai_ball',
   },
 };

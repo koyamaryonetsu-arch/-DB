@@ -31,7 +31,7 @@ export const ITEMS_FINAL = {
   },
   solitus_dawn_sword: {
     ...W('sword', 10, 5, 1.3), src: 'final', name: '夜明けの星の剣', bonus: { str: 14, agi: 8, mag: 8 }, crit: 0.05, resist: { dark: 0.6, light: 0.8 },
-    desc: '終わらない夜のあとに、いちばん最初にのぼった星の光でできた剣。会心が出やすく、闇と光に強い。',
+    desc: '終わらない夜のあとに、一番最初にのぼった星の光でできた剣。会心が出やすく、闇と光に強い。',
   },
 };
 for (const it of Object.values(ITEMS_FINAL)) {

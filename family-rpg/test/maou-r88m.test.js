@@ -53,7 +53,7 @@ function enemyHit(b, e, t, dmg) {
   return { ev };
 }
 
-const OLD = ['暗黒の炎', '魔王のつめ', '魔王の威圧', '破滅の光', '闇の世界', '破滅のはかい玉'];
+const OLD = ['暗黒の炎', '魔王のつめ', '魔王の威圧', '破滅の光', '闇の世界', '破滅の破壊玉'];
 const NEW_NAMES = {
   mo_kokuen: 'カイザーフェニックス', mo_hadou: 'いてつく波動', mo_tsume: 'ヘルズクロー', mo_iatsu: '闘魔くぐつしょう',
   mo_koromo: '闇の衣', mo_hametsu: 'カラミティウォール', hi_ima_mera: '今のはメラだ', hi_yami_sekai: '超魔爆炎は',
@@ -85,7 +85,7 @@ test('第88回 M1: 魔王の 技の 名前（ダイの大冒険）・id と 強�
   assert.equal(A('mo_kokuen').effect.element, 'fire');
   assert.equal(AX_SKILLS_O2.mo_kokuen, 'ox_kaiser_phoenix');
   // 合体技（魔王 × はかい神）の 名前も 新しい 名前に 合う（強さは そのまま）
-  assert.equal(DUAL_TECHS.dt_hametsu.name, 'カラミティはかい玉');
+  assert.equal(DUAL_TECHS.dt_hametsu.name, 'カラミティ破壊玉');
   assert.equal(DUAL_TECHS.dt_hametsu.parts[0].k, 0.85);
   textOk(JOBS.maou.desc, 'maou');
   assert.match(JOBS.maou.desc, /カイザーフェニックス/);
@@ -114,7 +114,7 @@ test('第88回 M1: 古い 名前（魔王の 技）が ゲームにも テスト
   for (const f of ['public/js/shared/data/hirameki-r88m.js', 'public/js/shared/battle-r88m.js', 'public/js/client/battle-r88m.js']) assert.ok(gameFiles().some((p) => p.endsWith(f)), f);
 });
 
-test('第88回 M1: 天地魔闘の構えは 魔王の ひらめき技（Lv7 いじょうの 技から）', () => {
+test('第88回 M1: 天地魔闘の構えは 魔王の ひらめき技（Lv7 以上の 技から）', () => {
   const a = ABILITIES.hi_tenchi_matou;
   assert.ok(a && HIRA_R88M_ABILITIES.hi_tenchi_matou === a);
   assert.equal(a.name, '天地魔闘の構え');

@@ -188,7 +188,7 @@ function canReachFrom(states, k0, test) {
 }
 
 // ───────────── すすみぐあい・目標・ヒント・しるし ─────────────
-test('すすみぐあい: c5_shard → c5_village … c5_nocto（名前の 約束）。目標・仲間会話・地図の しるし・Step 4 の さいごの 文の なおし', () => {
+test('すすみぐあい: c5_shard → c5_village … c5_nocto（名前の 約束）。目標・仲間会話・地図の しるし・Step 4 の 最後の 文の なおし', () => {
   assert.deepEqual(HOSHIYOMI_STEPS, ['c5_village', 'c5_kanata', 'c5_grandma', 'c5_memory', 'c5_nshadow', 'c5_nocto'], '名前の 約束（plan-ch5.md の 14）');
   const si = CH5_STEPS.indexOf('c5_shard');
   assert.deepEqual(CH5_STEPS.slice(si + 1, si + 7), HOSHIYOMI_STEPS, 'c5_shard の うしろに つづく');
@@ -340,7 +340,7 @@ test('星読みの里: 町の マップ・宿屋・教会・よろず屋（B の
   const f1 = bot.msgs.length;
   await talk(bot, 'kanata');
   assert.ok(c.flags.c5_kanata);
-  assert.ok(said(bot, 'ひとりは選ばれ、ひとりは選ばれぬ', f1) && said(bot, 'ひとりは、選ぶ', f1) && said(bot, 'ノクト', f1));
+  assert.ok(said(bot, '一人は選ばれ、一人は選ばれぬ', f1) && said(bot, '一人は、選ぶ', f1) && said(bot, 'ノクト', f1));
   assert.equal(c.objective, HOSHIYOMI_OBJ.kanata);
   // 水しょうは まだ 入れない
   await place(bot, 'hoshiyomi', HOSHIYOMI_POS.crystalFront.x - 0.5, HOSHIYOMI_POS.crystalFront.y - 0.5);
@@ -351,7 +351,7 @@ test('星読みの里: 町の マップ・宿屋・教会・よろず屋（B の
   const f2 = bot.msgs.length;
   await stepOn(bot, 20, 11);
   assert.ok(c.flags.c5_grandma, 'ばあちゃんの 話（c5_grandma）');
-  assert.ok(said(bot, '紋章のぎしき', f2) && said(bot, 'わしが、あの子をひとりにしたんじゃ', f2));
+  assert.ok(said(bot, '紋章のぎしき', f2) && said(bot, 'わしが、あの子を一人にしたんじゃ', f2));
   assert.ok(said(bot, 'star_dragon', f2), '竜で 来る');
   assert.ok(c.keyItems.includes('star_lamp'), '星読みのランプ');
   assert.equal(c.objective, HOSHIYOMI_OBJ.grandma);
@@ -366,7 +366,7 @@ test('星読みの里: 町の マップ・宿屋・教会・よろず屋（B の
   void world;
 });
 
-test('星読みの 練習: 里の 子どもの 星座の なぞ（上 → 右 → 下 → 左）。じゅんばんちがい・にせの 星で やり直し。できると 里の 宝（1回だけ）', { timeout: 60000 }, async () => {
+test('星読みの 練習: 里の 子どもの 星座の なぞ（上 → 右 → 下 → 左）。順番ちがい・にせの 星で やり直し。できると 里の 宝（1回だけ）', { timeout: 60000 }, async () => {
   const m = MAPS.hoshiyomi;
   // 夜は 本物の 星だけ 光る・昼は おなじ え
   for (const [x, y] of PRACTICE_ORDER) {
@@ -386,7 +386,7 @@ test('星読みの 練習: 里の 子どもの 星座の なぞ（上 → 右 �
     await stepOn(bot, x, y);
   };
   await stepStar(s2);
-  assert.ok(!c.flags[PRACTICE_FLAGS[1]] && said(bot, 'じゅんばんが、ちがう'), 'じゅんばんちがい');
+  assert.ok(!c.flags[PRACTICE_FLAGS[1]] && said(bot, '順番が、ちがう'), '順番ちがい');
   await stepStar(s1);
   assert.ok(c.flags[PRACTICE_FLAGS[0]]);
   await stepStar(PRACTICE_FAKE[0]);
@@ -405,7 +405,7 @@ test('星読みの 練習: 里の 子どもの 星座の なぞ（上 → 右 �
 });
 
 // ───────────── 思い出の 迷宮 ─────────────
-test('迷宮の マップ: 6階（5さい〜今）。かいだんの つながり・3階の 休み所・1階の 出口と 糸は 星読みの里へ・各階に かけら・宝箱は B の ★', () => {
+test('迷宮の マップ: 6階（5さい〜今）。階段の つながり・3階の 休み所・1階の 出口と 糸は 星読みの里へ・各階に かけら・宝箱は B の ★', () => {
   assert.equal(new Set(MEMORY_SIGHTS.slice(1)).size, MEMORY_FLOORS, '1つの 階に 1つの 見どころ');
   for (let n = 1; n <= MEMORY_FLOORS; n++) {
     const m = MAPS[memoryMapId(n)];
@@ -428,7 +428,7 @@ test('迷宮の マップ: 6階（5さい〜今）。かいだんの つなが�
     for (const L of Object.values(P.lamps)) for (const p of L.path) assert.ok(m.zoneAt(p.x, p.y).startsWith('safe'), `${n}階 影の道 ${p.x},${p.y}`);
     for (const [i, id] of (MEMORY_TREASURE[n] || []).entries()) assert.ok(m.chests.some((ch) => ch.id === `m5_${n}${'ab'[i]}` && ch.item === id), `${n}階の ★の 宝箱 ${id}`);
   }
-  assert.equal(MEMORY_POS[6].down, null, '6階が いちばん 下');
+  assert.equal(MEMORY_POS[6].down, null, '6階が 一番 下');
   const f1 = MAPS[memoryMapId(1)];
   for (const p of MEMORY_POS[1].exit) assert.equal(f1.warps.find((w) => w.x === p.x && w.y === p.y).to.map, 'hoshiyomi');
   const out = dungeonExit({}, { char: { dungeonFrom: null }, map: memoryMapId(5) });
@@ -538,7 +538,7 @@ test('家族 2人: 1人が 遠くの ランプ台を 光らせて、もう 1人�
 });
 
 // ───────────── ノクトの 影・本物の ノクト ─────────────
-test('ノクトの影の 台本: showMon → battle（nocto_shadow）。負けたら 止まり やり直せる。勝つと c5_nshadow → 水晶の 前 → 本物の ノクト（c5_nocto）。かけら 6つで ことばが かわる', { timeout: 90000 }, async () => {
+test('ノクトの影の 台本: showMon → battle（nocto_shadow）。負けたら 止まり やり直せる。勝つと c5_nshadow → 水晶の 前 → 本物の ノクト（c5_nocto）。かけら 6つで 言葉が かわる', { timeout: 90000 }, async () => {
   const fx = FIXED_ENCOUNTERS.nocto_shadow;
   assert.ok(fx && fx.boss && !fx.canFlee && fx.bgm === 'nocto_shadow', 'きまった 戦い nocto_shadow（B。まだ ない 時は 仮の データ）');
   const steps = SCRIPTS.c5_nshadow_event(ctx(flagsOf(...UPTO('c5_memory'))));
@@ -567,7 +567,7 @@ test('ノクトの影の 台本: showMon → battle（nocto_shadow）。負け�
     assert.ok(said(bot, '大地の神殿', from) && said(bot, 'ハネノの町の長ソラネ', from), 'Step 6 へ（ハネノの 長ソラネ）');
     assert.equal(c.objective, HOSHIYOMI_OBJ.nocto);
     assert.equal(said(bot, 'ピピは、元気か', from), allShards, 'かけら 6つで ノクトの ことばが かわる');
-    assert.equal(said(bot, 'だれかに、見つけてほしかったんだ', from), allShards, 'かけら 6つで さいごの 場面が かわる');
+    assert.equal(said(bot, 'だれかに、見つけてほしかったんだ', from), allShards, 'かけら 6つで 最後の 場面が かわる');
     assert.equal(memoryShardsAll((f) => !!c.flags[f]), allShards);
   }
 });
@@ -649,10 +649,10 @@ test('通しで あそべる: c5_shard → 風見の石3 → 星読みの里 →
   assert.equal(c.objective, HOSHIYOMI_OBJ.nocto);
   assert.equal(bot.s.map, 'hoshiyomi');
   assert.deepEqual(fought.filter((id) => FIXED_ENCOUNTERS[id]), ['nocto_shadow'], 'きまった 戦いは ノクトの影だけ');
-  assert.ok(said(bot, 'ピピは、元気か'), '6つ 集めた ことば');
+  assert.ok(said(bot, 'ピピは、元気か'), '6つ 集めた 言葉');
   // 長ソラネ・ピピ・カナタ・ばあちゃんの ことば
   assert.ok(JSON.stringify(SCRIPTS.c5_pipi(ctx(c.flags))).includes('会ったの'));
-  assert.ok(JSON.stringify(SCRIPTS.c5_kanata(ctx(c.flags))).includes('ぜんぶ見た') || JSON.stringify(SCRIPTS.c5_kanata(ctx(c.flags))).includes('全部見た'));
+  assert.ok(JSON.stringify(SCRIPTS.c5_kanata(ctx(c.flags))).includes('全部見た') || JSON.stringify(SCRIPTS.c5_kanata(ctx(c.flags))).includes('全部見た'));
   assert.ok(JSON.stringify(SCRIPTS.elder(ctx(c.flags))).includes('帰る場所'));
   // あとからも 水しょうで 思い出の 中へ 入れる
   await place(bot, 'hoshiyomi', HOSHIYOMI_POS.crystalFront.x - 0.5, HOSHIYOMI_POS.crystalFront.y - 0.5);

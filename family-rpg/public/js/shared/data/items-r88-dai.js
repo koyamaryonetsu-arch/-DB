@@ -39,7 +39,7 @@ const GEAR = {
   r88_da_shinku: { ...weapon('axe', 'mei'), ...D, name: '真空のオノ', fx: [{ k: 'el_wind', v: 6 }], bonus: { str: 6 }, look: 'battle', desc: 'じゅう王の、真空のうずを作る大きなオノ。ふつうの攻撃が風になる。' },
   r88_da_great: { ...weapon('axe', 'mei'), ...D, name: 'グレイトアックス', fx: [{ k: 'crit', v: 6 }], bonus: { str: 8 }, look: 'crescent', desc: '伝説の名工が作った、じゅう王の新しい両手のオノ。会心の一撃が出やすい。' },
   r88_da_seiou: { ...weapon('sword', 'den'), ...D, name: '星皇剣', fx: [{ k: 'chase', v: 8 }], bonus: { str: 18, agi: 12 }, look: 'crystal', desc: '伝説の名工が、自分のために打った2本の剣。ふつうの攻撃のあと、とてもよくもう1回切りつける。' },
-  r88_da_mieru: { ...head('fu3'), ...D, name: 'ミエールのめがね', fx: [{ k: 'crit', v: 4 }], desc: '先生が、ふしぎなどうくつで見つけた、わなを見抜くめがね。ねらいがさだまり、会心の一撃が出やすい。' },
+  r88_da_mieru: { ...head('fu3'), ...D, name: 'ミエールのめがね', fx: [{ k: 'crit', v: 4 }], desc: '先生が、不思議などうくつで見つけた、わなを見抜くめがね。ねらいがさだまり、会心の一撃が出やすい。' },
   r88_da_silver: { ...acc('mei'), ...D, name: 'シルバーフェザー', fx: [{ k: 'mpregen', v: 6 }], bonus: { mp: 20 }, desc: '先生の、魔法の力を足してくれる銀の羽根。行動するたびにMPが少し回復する。' },
   r88_da_gold: { ...acc('mei'), ...D, name: 'ゴールドフェザー', bonus: { agi: 8 }, use: { ability: 'r88u_da_feather' }, desc: '先に光る石のついた、金の羽根。使うと、敵1体にさして少しの間動けなくする（大きな敵には効かない）。' },
   // アバンのしるし（5色。パーティーで つけた 数だけ、みんなが 状態異常に かかりにくく なる）
@@ -52,7 +52,7 @@ const GEAR = {
   // ───── 魔王の 側の 品 ─────
   r88_da_hellclaw: { ...weapon('claw', 'mei'), ...D, name: 'じごくのツメ', fx: [{ k: 'el_dark', v: 6 }], bonus: { str: 6 }, look: 'tiger', desc: '魔王が、こぶしの骨からのばすツメ。ふつうの攻撃が闇になる。' },
   r88_da_yami: { ...armor('robe', 'mei'), ...T, name: 'ミストバーンの闇の衣', fx: [{ k: 'def', v: 6 }], bonus: { mag: 8 }, desc: '大魔王の体を、中にかくしていた黒い衣。だれでも装備できる。守備力が上がる。天地魔闘の3つの品の1つ。' },
-  r88_da_fue: { ...weapon('axe', 'mei'), ...D, name: 'キルバーンの笛', fx: [{ k: 'paralyze', v: 6 }], bonus: { agi: 6 }, look: 'crescent', desc: '大きなかまにもなる、ふしぎな笛。音で体の感じをうばい、ときどき敵をマヒさせる。' },
+  r88_da_fue: { ...weapon('axe', 'mei'), ...D, name: 'キルバーンの笛', fx: [{ k: 'paralyze', v: 6 }], bonus: { agi: 6 }, look: 'crescent', desc: '大きなかまにもなる、不思議な笛。音で体の感じをうばい、ときどき敵をマヒさせる。' },
   r88_da_shahal: { ...shield('den'), ...D, name: 'シャハルの鏡', bonus: { mag: 12, def: 10 }, resist: { fire: 0.85, ice: 0.85 }, use: { ability: 'r88u_da_mirror' }, look: 'mirror', desc: '親衛騎団の騎士の、伝説のたて。炎と氷に少し強い。使うと、次に受ける呪文1回を跳ね返す。' },
   r88_da_kigan: { ...acc('den'), ...T, name: 'き眼の力', bonus: { mag: 70, hp: 90, mp: 40, def: 26, agi: 24, heal: 20 }, use: { ability: 'r88u_da_kigan' }, desc: '大魔王のひたいの、第三の目の力。攻撃魔力がとても上がる。使うと、敵1体を「ひとみ」にとじこめて、少しの間動けなくする（大きな敵には効かない）。天地魔闘の3つの品の1つ。' },
   r88_da_kouma: { ...weapon('staff', 'den'), ...T, name: '光魔のつえ', atkMp: true, bonus: { mag: 24, mp: 30 }, look: 'kouma', desc: '伝説の名工が作った、大魔王のつえ。MPが多いほど攻撃力が上がるが、ふつうの攻撃のたびにMPがへる。天地魔闘の3つの品の1つ。' },

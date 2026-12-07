@@ -47,7 +47,7 @@ export const MONSTERS_CH4 = {
   },
   // ── 夜の 砂ばく ──
   moon_ghost: {
-    name: '月のゆうれい', lv: 33, hp: 330, mp: 90, str: 104, def: 58, agi: 64, mag: 112, exp: 236, gold: 104,
+    name: '月の幽霊', lv: 33, hp: 330, mp: 90, str: 104, def: 58, agi: 64, mag: 112, exp: 236, gold: 104,
     race: 'undead', size: 'm', night: true, resist: { light: 1.6, dark: 0.3, fire: 1.2, ice: 0.8, sleep: 0.2, poison: 0 }, drops: { common: ['moon_drop', 10], rare: ['seed_mag', 144] },
     actions: [
       { w: 3, id: 'm_moon_beam' }, { w: 2, id: 'm_soul_sip' }, { w: 2, id: 'attack' },
@@ -85,7 +85,7 @@ export const MONSTERS_CH4 = {
     race: 'undead', size: 'm', hit: 'slash', revive: { hp: 0.5, not: ['fire', 'light'] },
     resist: { fire: 1.5, light: 1.5, dark: 0.3, poison: 0, ice: 0.9, sleep: 0.3, confuse: 0.6 }, drops: { common: ['moonherb', 10], rare: ['seed_hp', 192] },
     actions: [{ w: 4, id: 'attack' }, { w: 2, id: 'm_mummy_bandage' }, { w: 2, id: 'm_mummy_grab' }],
-    desc: '王家のピラミッドを守る、ほうたいにまかれた兵士。たおしても、1回だけ起き上がる。炎か光でとどめをさすと、もう起き上がれない。',
+    desc: '王家のピラミッドを守る、包帯にまかれた兵士。たおしても、1回だけ起き上がる。炎か光でとどめをさすと、もう起き上がれない。',
   },
   // のろいのつぼ: 宝の 入った つぼの ふり（金色の つぼ）。MPを すう
   cursed_pot: {
@@ -238,7 +238,7 @@ export const MONSTERS_CH4 = {
       { w: 2, id: 'm_whale_dive', cond: 'notRecent:m_whale_dive' },
     ],
     phases: [
-      { hpBelow: 0.5, msg: ['砂クジラは、せなかから高く砂を吹き上げた！', '砂の海から、砂ザメたちがおしよせてきた！'], summon: ['sand_shark', 'sand_shark'] },
+      { hpBelow: 0.5, msg: ['砂クジラは、背中から高く砂を吹き上げた！', '砂の海から、砂ザメたちがおしよせてきた！'], summon: ['sand_shark', 'sand_shark'] },
       { hpBelow: 0.25, msg: ['砂クジラの赤い目が、ぎらりと光った！', '砂クジラの動きが、すばやくなった…！'], speed: 1.25 },
     ],
     desc: '砂の海の主。とても大きなクジラ。あやしい力で、あばれている。砂の中にもぐったら、次の番まで攻撃がとどかない。「砂がもり上がった」ら、大ジャンプが来る。身を守ろう。雷と氷がよく効き、炎と風は効きにくい。',

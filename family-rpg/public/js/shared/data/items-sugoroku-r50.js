@@ -28,7 +28,7 @@ export const ITEMS_SUGOROKU_R50 = {
   // ───── 段2「空のすごろく」（★4）─────
   sg_rainbow_fan: { ...cw('fan', 8, 4), ...SUGO, name: 'にじ雲のおうぎ', bonus: { mag: 8, agi: 4 }, desc: 'あおぐと、にじ色の雲が湧き出るおうぎ。魔力と素早さが上がる。' },
   sg_cloud_shield: { ...cs(8, 4), ...SUGO, name: '雲のたて', resist: { wind: 0.8, bolt: 0.85 }, desc: 'ふわふわの雲をかためたたて。風と雷に強い。' },
-  sg_thunder_band: { ...ch(8, 4), ...SUGO, name: 'いなずまのはちまき', bonus: { str: 6, agi: 6 }, desc: 'いなずまのもようのはちまき。力と素早さが上がる。' },
+  sg_thunder_band: { ...ch(8, 4), ...SUGO, name: 'いなずまのはちまき', bonus: { str: 6, agi: 6 }, desc: '稲妻の模様のはちまき。力と素早さが上がる。' },
   // ───── 段3「黄金のすごろく」（★5）─────
   sg_jackpot_bat: { ...cw('bat', 9, 5), ...SUGO, name: '大当たりのバット', bonus: { str: 5 }, crit: 0.05, desc: '金ぴかの大当たりのバット。会心がとても出やすい。' },
   sg_golden_robe: { ...ca('robe', 9, 5), ...SUGO, name: '黄金のローブ', bonus: { mag: 10, heal: 6, mp: 15 }, desc: '金の糸でおったローブ。呪文の力とMPが上がる。' },

@@ -85,7 +85,7 @@ export function battlePadMenu(scene) {
     items.push({ label: `${x.name}の作戦`, right: now, value: { k: 'tac', id: x.id } });
   }
   const dualWait = [...scene.c.values()].find((x) => scene.mine.includes(x.id) && x.waitDual);
-  if (dualWait) items.push({ label: '合体技のよやくをやめる', value: { k: 'dual', id: dualWait.id } });
+  if (dualWait) items.push({ label: '合体技の予約をやめる', value: { k: 'dual', id: dualWait.id } });
   if (!items.length) return false;
   items.push({ label: 'とじる', value: null });
   const m = new ListMenu(scene.game.input, {

@@ -115,7 +115,7 @@ export function muHtml(list) {
     tx = `今だ！${MU_LABEL[up[0].species]}もたおそう！`;
     cls += ' warn';
   } else if (up.length === 2 && up.every((c) => c.muTired)) {
-    tx = '2体ともへとへと！今だ、いっきにたおそう！';
+    tx = '2体ともへとへと！今だ、一気にたおそう！';
     cls += ' warn';
   } else if (up.some((c) => c.muTired)) tx = `${MU_LABEL[up.find((c) => c.muTired).species]}はへとへと。もう片方も、へとへとにしよう`;
   else if (mad) tx = `${MU_LABEL[mad.species]}がおこっている！HPの多い方をけずろう`;

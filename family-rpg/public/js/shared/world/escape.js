@@ -82,7 +82,7 @@ export function dungeonExit(world, s) {
 // みちびきの糸・帰り道の羽が 使えない 場所（map.noEscape。王家のピラミッド・砂の底の神殿）の ことば
 // map.noEscapeHint … その 場所の ヒント（ない ときは ピラミッドの ことば）
 export function noEscapeText(name, map = null) {
-  return `${name}を使おうとした…。\nしかし、ふしぎな力にはばまれて、使えない！\n（${map?.noEscapeHint || 'ピラミッドの中では、来た道を歩いてもどろう'}）`;
+  return `${name}を使おうとした…。\nしかし、不思議な力にはばまれて、使えない！\n（${map?.noEscapeHint || 'ピラミッドの中では、来た道を歩いてもどろう'}）`;
 }
 
 // メニューの「道具」→「使う」（world/services.js の useItem から）。reply(ok, text)

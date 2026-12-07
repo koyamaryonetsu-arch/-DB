@@ -142,7 +142,7 @@ test('景品: お話の フラグで ならぶ（カジノ・メダル王・星�
   assert.equal(medalRewardOpen({ c5_clear: true }, MEDAL_REWARDS_R50.find((r) => r.at === 85)), true);
 });
 
-test('種の ねあげ: ふつうの 種 800・ふしぎな木の実・いやしの種 1000・星の木の実 6000・黄金の木の実 20000（メダル王の 種は そのまま）', () => {
+test('種の ねあげ: ふつうの 種 800・不思議な木の実・いやしの種 1000・星の木の実 6000・黄金の木の実 20000（メダル王の 種は そのまま）', () => {
   const price = (id) => PRIZES.find((p) => p.id === id)?.coins;
   for (const id of ['seed_str', 'seed_agi', 'seed_hp', 'seed_def', 'seed_mag']) assert.equal(price(id), 800, id);
   assert.equal(price('seed_mp'), 1000);
@@ -152,7 +152,7 @@ test('種の ねあげ: ふつうの 種 800・ふしぎな木の実・いやし
   assert.deepEqual(MEDAL_REWARDS.find((r) => r.at === 5).items, [['seed_str', 1], ['seed_agi', 1]]);
 });
 
-test('強い装備: その段の いちばん 強い 装備と おなじ くらい（ランク・★・カジノの 品は カジノでしか 手に入らない）', () => {
+test('強い装備: その段の 一番 強い 装備と おなじ くらい（ランク・★・カジノの 品は カジノでしか 手に入らない）', () => {
   // その段で 手に入る 剣の めやす（店・宝箱の いちばん 強い 剣。atk）
   const near = (id, lo, hi) => {
     const v = ITEMS[id].atk ?? ITEMS[id].def;

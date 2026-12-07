@@ -248,7 +248,7 @@ test('第66回 B の 職業: 強さは 今の 伝説の職業の はんい（超
 });
 
 // ───────────── 技 ─────────────
-test('第66回 B の 技: 7こ・Lv10 が いちばん MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
+test('第66回 B の 技: 7こ・Lv10 が 一番 MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -260,14 +260,14 @@ test('第66回 B の 技: 7こ・Lv10 が いちばん MP・看板の 技・攻�
     assert.equal(lvs[0], 1);
     assert.equal(lvs.at(-1), 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
     assert.equal(ABILITIES[sig].anim, sig);
     assert.equal(abilityRole(ABILITIES[sig]), 'dmg');
     assert.equal(ABILITIES[sig].target, 'enemies', '看板の 技は 敵全体');
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ 以上`);
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
       mine.add(id);
@@ -297,7 +297,7 @@ test('第66回 B の 技: 7こ・Lv10 が いちばん MP・看板の 技・攻�
       seen.add(k);
     }
   }
-  assert.deepEqual([...mine].sort(), Object.keys(R66B_ABILITIES).sort(), 'abilities-r66b.js の 技は ぜんぶ どれかの 職業で 覚える');
+  assert.deepEqual([...mine].sort(), Object.keys(R66B_ABILITIES).sort(), 'abilities-r66b.js の 技は 全部 どれかの 職業で 覚える');
   // 職業の 味（家族の ねがい）
   const has = (j, f) => JOBS[j].learn.some(([, id]) => partsOf(ABILITIES[id].effect).some((p) => f(p, ABILITIES[id])));
   const allyBuff = (p, a) => p.type === 'buff' && (p.target || a.target) === 'allies';
@@ -308,14 +308,14 @@ test('第66回 B の 技: 7こ・Lv10 が いちばん MP・看板の 技・攻�
   }
   // 大御所: 笑わせて 動けなく する・こんらん
   assert.ok(JOBS.oogosho.learn.filter(([, id]) => partsOf(ABILITIES[id].effect).some((p) => p.type === 'atbSet' && p.sub > 0)).length >= 3, '大御所: 笑って 止まる');
-  assert.ok(has('oogosho', (p) => p.type === 'status' && p.status === 'confuse'), '大御所: こんらん');
+  assert.ok(has('oogosho', (p) => p.type === 'status' && p.status === 'confuse'), '大御所: 混乱');
   // 五つ星シェフ: 料理で 回復して 強く する
   assert.ok(JOBS.five_star_chef.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'heal').length >= 3, '五つ星シェフ: 回復の 料理');
   assert.ok(has('five_star_chef', (p, a) => p.type === 'heal' && (p.target || a.target) === 'allies') && has('five_star_chef', allyBuff), '五つ星シェフ: 回復と 強化');
   assert.ok(partsOf(ABILITIES.five_star_chef_sig.effect).some((p) => p.type === 'heal' && p.target === 'allies'), 'フルコースで 仲間も 回復');
 });
 
-test('第66回 B の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第66回 B の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -401,7 +401,7 @@ test('第66回 B の ひらめき技: 4つの 職業に 2つずつ・データ�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと ─────────────
-test('第66回 B の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（三の試練まで）・転職の ひとこと', () => {
+test('第66回 B の 職業: タグで 合体技に 入れる（3つ 以上）・職業の試練（三の試練まで）・転職の 一言', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 2 && JOBS[j].tags.length <= 4, j);
     assert.ok(JOBS[j].tags.includes('master'), `${j}: その 道を きわめた`);
@@ -498,7 +498,7 @@ test('第66回 B の 絵: 4つの 職業（男女・4方向・はみ出さない
 });
 
 // ───────────── えんしゅつ ─────────────
-test('第66回 B の えんしゅつ: 看板の 技・技の えんしゅつは ぜんぶ ある・音・つなぎ・こわれない・文字', () => {
+test('第66回 B の えんしゅつ: 看板の 技・技の えんしゅつは 全部 ある・音・つなぎ・こわれない・文字', () => {
   const used = new Set();
   for (const id of [...Object.keys(R66B_ABILITIES), ...Object.keys(HIRA_R66B_ABILITIES)]) used.add(ABILITIES[id].anim);
   for (const anim of R66B_ANIMS) assert.ok(used.has(anim), `${anim} は どれかの 技で 使う`);

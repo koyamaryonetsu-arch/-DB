@@ -202,7 +202,7 @@ test('ひらめき技・合体技: 見出しと 覚えかた（家族の キャ�
   for (const t of [jobHowText('warrior'), jobHowText('fruit_idol'), hiraHowText('medoro'), dualHowText('dt_minadein')]) textOk(t);
 });
 
-test('ひとりモードでも 動く（ブラウザの 中の 世界）', async () => {
+test('一人モードでも 動く（ブラウザの 中の 世界）', async () => {
   const world = newWorld();
   assert.equal(world.offline, true);
   const kid = await player(world, 'ボク');

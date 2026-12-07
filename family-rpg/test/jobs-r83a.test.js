@@ -141,7 +141,7 @@ test('第83回 A の 職業: 4だん（基本職から 伝説まで）・なら�
   for (const f of ['jobs-r83a.js', 'abilities-r83a.js', 'hirameki-r83a.js', 'shared/battle-r83a.js', 'client/battle-r83a.js']) assert.ok(files.some((p) => p.endsWith(f)), f);
 });
 
-test('第83回 A の 職業: なれる じゅんばん（1本道・伝説は ほかの 超級職も 1つ）', () => {
+test('第83回 A の 職業: なれる 順番（1本道・伝説は ほかの 超級職も 1つ）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'fishing_doshi' });
   assert.equal(jobUnlocked(c, 'sennin_doshi'), false);
   master(c, 'fishing_doshi');
@@ -149,7 +149,7 @@ test('第83回 A の 職業: なれる じゅんばん（1本道・伝説は ほ
   assert.equal(jobUnlocked(c, 'taikobo'), false);
   master(c, 'sennin_doshi');
   assert.equal(jobUnlocked(c, 'taikobo'), true);
-  assert.equal(jobKnown(c, 'hoshin_gunshi'), false, '伝説は はじめ ひみつ');
+  assert.equal(jobKnown(c, 'hoshin_gunshi'), false, '伝説は はじめ 秘密');
   master(c, 'taikobo');
   assert.equal(jobKnown(c, 'hoshin_gunshi'), true, '太公望を きわめると うわさ');
   assert.equal(jobUnlocked(c, 'hoshin_gunshi'), false, 'ほかの 超級職も 1つ いる');
@@ -175,7 +175,7 @@ test('第83回 A の 職業: 能力の 合計は 段の はんい・下の 段�
 });
 
 // ───────────── 技 ─────────────
-test('第83回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 が いちばん MP の 看板の 技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
+test('第83回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 が 一番 MP の 看板の 技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -185,7 +185,7 @@ test('第83回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 �
     const lvs = job.learn.map(([l]) => l);
     assert.deepEqual(lvs, j === 'hoshin_gunshi' ? [1, 3, 5, 7, 8, 10] : [1, 2, 3, 5, 7, 10]);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
@@ -207,7 +207,7 @@ test('第83回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 �
         if (['status', 'debuff'].includes(p.type) || p.status || p.debuff) assert.ok(((p.status || p.debuff || p).chance) < 1, a.name);
       }
     }
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ 以上`);
   }
   // abilities-r83a.js の 技は どれかの 職業で 覚える（大物がつれた！の 中み 3つは 一覧に 出ない）
   const hidden = Object.keys(R83A_ABILITIES).filter((id) => R83A_ABILITIES[id].hidden);
@@ -221,7 +221,7 @@ test('第83回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 �
   assert.deepEqual(ABILITIES.fishing_doshi_sig.effect.options.slice().sort(), ['fd_catch_boot', 'fd_catch_box', 'fd_catch_fish', 'fd_catch_fish']);
 });
 
-test('第83回 A の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第83回 A の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -549,7 +549,7 @@ test('第83回 A の ひらめき技: 4つの 職業に 1つずつ・データ�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと・乗り物 ─────────────
-test('第83回 A の 職業: タグで 合体技（3つ いじょう）・職業の試練・転職の ひとこと・空飛ぶカバ', () => {
+test('第83回 A の 職業: タグで 合体技（3つ 以上）・職業の試練・転職の 一言・空飛ぶカバ', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 3 && JOBS[j].tags.length <= 4, j);
     assert.ok(JOBS[j].tags.includes('wind') && JOBS[j].tags.includes('magic'));

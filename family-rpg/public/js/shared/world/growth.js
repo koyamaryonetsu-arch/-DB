@@ -76,7 +76,7 @@ export function growthSummary(name, ups = [], jups = [], who = null, opt = {}) {
     if (u.lv === JOB_MAX_LEVEL) notes.push(`★ ${name}は${jn(u.job)}をマスターした！${masterText[u.job] ? `\n${masterText[u.job]}` : ''}`);
     if (TITLE_LEVELS.includes(u.lv)) {
       const t = titleFor(u.job, u.lv, who);
-      if (t) notes.push(`★ ${name}は、しょうごう「${t}」を手に入れた！`);
+      if (t) notes.push(`★ ${name}は、称号「${t}」を手に入れた！`);
     }
     // 上限に なった（まだ 試練で 上げられる）: 試練の番人の 知らせ
     if (opt.self && who && u.lv >= JOB_MAX_LEVEL && u.lv < jobTopCap(u.job) && u.lv >= jobLevelCap(who, u.job)) {

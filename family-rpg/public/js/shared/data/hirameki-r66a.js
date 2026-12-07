@@ -14,9 +14,9 @@ const STATUS_ALL = ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'
 export const HIRA_R66A_ABILITIES = {
   // 守りの神: 天使の つばさで みんなを つつむ・たてで 大きく はね返す
   hi_gg_tsubasa: sk('guard_god', {
-    name: '守りの神のつばさ', kana: 'まもりのかみのつばさ', mp: 26, target: 'allies', role: 'heal',
+    name: '守りの神の翼', kana: 'まもりのかみのつばさ', mp: 26, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [120, 150], thr: 60 }, { type: 'buff', stat: 'def', mult: 1.3, dur: 40 }] },
-    desc: '白いつばさを広げて、仲間をやさしくつつむ。仲間全員のHPを回復して、守備力も上がる。', cast: '{a}のせなかに、白いつばさが広がった！', anim: 'heal2',
+    desc: '白いつばさを広げて、仲間をやさしくつつむ。仲間全員のHPを回復して、守備力も上がる。', cast: '{a}の背中に、白いつばさが広がった！', anim: 'heal2',
   }),
   hi_gg_hangeki: sk('guard_god', {
     name: '神のたての大はんげき', kana: 'かみのたてのだいはんげき', mp: 20, target: 'enemy',
@@ -38,12 +38,12 @@ export const HIRA_R66A_ABILITIES = {
   hi_pk_zenin: sk('poke_master', {
     name: 'みんな出てこい！', kana: 'みんなでてこい', mp: 24, target: 'enemies',
     effect: { type: 'phys', mult: 0.6, hits: 4, random: true, monPal: 0.2 },
-    desc: 'ボールを一度にたくさん投げて、魔物たちと攻撃する。敵全体に、ランダムで4回ダメージ。いっしょに戦う仲間の魔物が多いほど強い。', cast: '{a}「みんな、出てこい！」ボールがいっせいにひらいた！', anim: 'r66a_team',
+    desc: 'ボールを一度にたくさん投げて、魔物たちと攻撃する。敵全体に、ランダムで4回ダメージ。いっしょに戦う仲間の魔物が多いほど強い。', cast: '{a}「みんな、出てこい！」ボールが一斉にひらいた！', anim: 'r66a_team',
   }),
   hi_pk_shinka: sk('poke_master', {
     name: 'しんかの光', kana: 'しんかのひかり', mp: 24, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def'], mult: 1.3, dur: 40 }, { type: 'heal', base: [70, 90], thr: 50 }] },
-    desc: 'ふしぎな光が、仲間をつつむ。仲間全員の攻撃力と守備力が上がり、HPも少し回復する。', cast: '{a}の仲間たちが、ふしぎな光につつまれた！', anim: 'buff',
+    desc: '不思議な光が、仲間をつつむ。仲間全員の攻撃力と守備力が上がり、HPも少し回復する。', cast: '{a}の仲間たちが、不思議な光につつまれた！', anim: 'buff',
   }),
   // 千年の大魔法使い: 星を ふらせる 魔法・よごれを きれいに する 魔法（集めた ふしぎな 魔法の 1つ）
   hi_sm_hoshi: sk('sennen_mage', {
@@ -54,7 +54,7 @@ export const HIRA_R66A_ABILITIES = {
   hi_sm_kirei: sk('sennen_mage', {
     name: 'よごれをきれいにする魔法', kana: 'よごれをきれいにするまほう', kind: 'spell', mp: 10, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'cure', statuses: STATUS_ALL }, { type: 'heal', base: [60, 80], thr: 40 }] },
-    desc: '旅のとちゅうで集めた、ふしぎで便利な魔法。仲間全員の悪いじょうたいを治して、HPも少し回復する。', cast: '{a}「これ、とっても便利な魔法なんだ」', anim: 'heal_ring',
+    desc: '旅の途中で集めた、不思議で便利な魔法。仲間全員の悪いじょうたいを治して、HPも少し回復する。', cast: '{a}「これ、とっても便利な魔法なんだ」', anim: 'heal_ring',
   }),
 };
 

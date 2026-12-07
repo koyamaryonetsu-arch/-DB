@@ -26,10 +26,10 @@ export const GRAIL_ALTAR = { map: 'overworld', x: 98, y: 86 };
 const GEAR = {
   // ───── うさぎの スティック（生まれ変わる）─────
   r88_sm_stick1: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'うさぎのムーンスティック', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 8, heal: 6 }, look: 'moonstick', desc: '先に三日月のかざりがついた、始めのスティック。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治す。鍛冶屋できたえると……？' },
-  r88_sm_stick2: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'キューティムーンロッド', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 12, heal: 8 }, look: 'heartrod', desc: 'ハートの形に、つばさのかざりがついたロッド。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治す。' },
+  r88_sm_stick2: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'キューティムーンロッド', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 12, heal: 8 }, look: 'heartrod', desc: 'ハートの形に、翼のかざりがついたロッド。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治す。' },
   r88_sm_stick3: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'スパイラルハートムーンロッド', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 16, heal: 10 }, look: 'heartrod', desc: 'ハートのまわりを、リボンがくるくるまいたロッド。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治す。' },
   r88_sm_stick4: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'カレイドムーンスコープ', fx: [{ k: 'el_light', v: 7 }], bonus: { mag: 20, heal: 12, agi: 4 }, look: 'crystal', desc: '中をのぞくと、まんげきょうのように光がうつる、細い剣の形のスティック。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治す。' },
-  r88_sm_stick5: { ...weapon('staff', 'den'), ...S, name: 'エターナルティアル', fx: [{ k: 'el_light', v: 8 }], bonus: { mag: 26, heal: 18, agi: 6 }, use: { ability: 'r88u_sm_eternal' }, look: 'wing', desc: '天使のつばさのような、白くかがやくスティック。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治して、HPを回復する。' },
+  r88_sm_stick5: { ...weapon('staff', 'den'), ...S, name: 'エターナルティアル', fx: [{ k: 'el_light', v: 8 }], bonus: { mag: 26, heal: 18, agi: 6 }, use: { ability: 'r88u_sm_eternal' }, look: 'wing', desc: '天使の翼のような、白くかがやくスティック。ふつうの攻撃が光になる。使うと、仲間全員の状態異常を治して、HPを回復する。' },
   // ───── 変身の 品（生まれ変わる）─────
   r88_sm_brooch: { ...acc('mei'), ...S, name: '変身ブローチ', bonus: { hp: 40, agi: 4 }, desc: 'ふたを開けると変身できる、金色のブローチ。最大HPが上がる。鍛冶屋できたえると……？' },
   r88_sm_crystalstar: { ...acc('mei'), ...S, name: 'クリスタルスター', bonus: { mag: 14, hp: 30 }, desc: '星の形の変身ブローチ。真ん中で、銀水晶が光る。攻撃魔力が上がる。鍛冶屋できたえると……？' },
@@ -51,7 +51,7 @@ const GEAR = {
   r88_sm_chain: { ...weapon('whip', 'mei'), ...S, name: 'ラブ・ミー・チェーン', fx: [{ k: 'el_light', v: 6 }], bonus: { agi: 4 }, look: 'chain', desc: '金の星の戦士の、こしの金色のくさり。ムチのようにふるう。ふつうの攻撃が光になる。' },
   r88_sm_crescent: { ...weapon('boomerang', 'fu3'), ...S, name: 'クレッセント・コンパクト', fx: [{ k: 'crit', v: 4 }], look: 'crescent', desc: '白いネコからわたされた、三日月のコンパクト。本当のすがたをうつし、投げても使える。会心の一撃が出やすい。' },
   r88_sm_pinkstick: { ...weapon('staff', 'mei'), ...S, name: 'ピンク・ムーン・スティック', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 8, agi: 4 }, look: 'moonstick', desc: '未来から来た小さな戦士の、ピンクのスティック。ふつうの攻撃が光になる。' },
-  r88_sm_lunap: { ...weapon('boomerang', 'fu3'), ...S, name: 'ルナPボール', fx: [{ k: 'chase', v: 4 }], look: 'star', desc: 'ネコの顔のついた、ふしぎなボール。いろいろな物に変身する。ときどきもう1回攻撃する。' },
+  r88_sm_lunap: { ...weapon('boomerang', 'fu3'), ...S, name: 'ルナPボール', fx: [{ k: 'chase', v: 4 }], look: 'star', desc: 'ネコの顔のついた、不思議なボール。いろいろな物に変身する。ときどきもう1回攻撃する。' },
   r88_sm_key: { ...acc('fu3'), ...S, name: '時空のかぎ', bonus: { agi: 12 }, desc: '時の門番からもらった、時をこえるかぎ。素早さが上がる。' },
   // ───── 3つの タリスマン（そろえると 聖はい）─────
   r88_sm_sword: { ...weapon('sword', 'mei'), ...T, name: 'スペース・ソード', fx: [{ k: 'crit', v: 6 }], bonus: { str: 6 }, look: 'holy', desc: '天王星の戦士のタリスマン。せめる役の剣。会心の一撃が出やすい。' },
@@ -68,7 +68,7 @@ const GEAR = {
   // ───── ライバルの 品 ─────
   r88_sm_beryl: { ...weapon('staff', 'mei'), ...S, name: '黒水晶のつえ', fx: [{ k: 'el_dark', v: 6 }], bonus: { mag: 12 }, look: 'crystal', desc: '闇の国の女王の、黒い水晶の玉がついたつえ。ふつうの攻撃が闇になる。' },
   r88_sm_pierce: { ...acc('mei'), ...S, name: 'じゃ黒水晶のピアス', bonus: { mag: 18 }, resist: { confuse: 1.3 }, desc: '黒い月の一族の、黒い水晶のピアス。攻撃魔力が上がるが、混乱にかかりやすい。' },
-  r88_sm_bracelet: { ...acc('mei'), ...S, name: '金のブレスレット', bonus: { str: 24, mag: 10, hp: -60 }, desc: '銀河の戦士の、金色のうでわ。とても強い力が出るが、つけた人の命の力をすいとる。力が大きく上がるが、最大HPが下がる。' },
+  r88_sm_bracelet: { ...acc('mei'), ...S, name: '金のブレスレット', bonus: { str: 24, mag: 10, hp: -60 }, desc: '銀河の戦士の、金色の腕輪。とても強い力が出るが、つけた人の命の力をすいとる。力が大きく上がるが、最大HPが下がる。' },
 };
 priceUp(GEAR);
 

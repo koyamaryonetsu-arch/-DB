@@ -165,7 +165,7 @@ test('絵: 新しい 絵 5しゅ・のこり 5しゅは 今の 絵の 色がえ�
 });
 
 // ───────────── ウツボきょうだい ─────────────
-test('ウツボきょうだい: いきの しるしが 1つずつ へり、のこり 1つで 次の 番に かならず 大うずしお（身を 守ると 半分）→ また いっぱい', () => {
+test('ウツボ兄弟: いきの しるしが 1つずつ へり、のこり 1つで 次の 番に かならず 大渦潮（身を 守ると 半分）→ また いっぱい', () => {
   const b = bossBattle('gate');
   const [a, d] = b.enemies;
   assert.ok(a.twin && d.twin && b.c7twin);
@@ -203,7 +203,7 @@ test('ウツボきょうだい: いきの しるしが 1つずつ へり、の�
   assert.ok(!e3.c7Swirl);
 });
 
-test('ウツボきょうだい: かたほうが たおれると、もう かたほうが call 回めの 行動で よびもどす（HP・攻撃力↑）。その 前に たおせば 勝ち', () => {
+test('ウツボ兄弟: かたほうが たおれると、もう かたほうが call 回めの 行動で よびもどす（HP・攻撃力↑）。その 前に たおせば 勝ち', () => {
   const tc = MONSTERS[C7_GATE].c7.twin;
   const b = bossBattle('gate');
   const [a, d] = b.enemies;
@@ -237,7 +237,7 @@ test('ウツボきょうだい: かたほうが たおれると、もう かた�
   assert.equal(MONSTERS[C7_GATE_B].exp, 0);
 });
 
-test('ウツボきょうだい: 知っている 人は 大うずしおの 前に 守り、HP の 多い ほうを ねらう。ふつうの オートは HPが へっていれば よく 守る', () => {
+test('ウツボ兄弟: 知っている 人は 大渦潮の 前に 守り、HP の 多い ほうを ねらう。ふつうの オートは HPが へっていれば よく 守る', () => {
   const b = bossBattle('gate');
   const [a, d] = b.enemies;
   b.knowsCh6 = true;
@@ -267,7 +267,7 @@ test('ウツボきょうだい: 知っている 人は 大うずしおの 前に
   for (let i = 0; i < 40; i++) if (c7Plan(b2, h2, decideAlly)?.type === 'defend') guards++;
   assert.ok(guards > 10 && guards < 40, `守った ${guards}/40`);
   h2.hp = h2.maxHp;
-  assert.equal(c7Plan(b2, h2, decideAlly), null, `HPが ${AUTO_GUARD.hp} いじょうは 守らない`);
+  assert.equal(c7Plan(b2, h2, decideAlly), null, `HPが ${AUTO_GUARD.hp} 以上は 守らない`);
 });
 
 // ───────────── オクタリア ─────────────
@@ -462,7 +462,7 @@ test('ボスの 品・時をこえる手紙の ごほうび・緑の王国の �
 });
 
 // ───────────── エフェクト・がめん ─────────────
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は 全部 ある・大技は がめんの 真ん中に 大きく・特別な つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set(Object.values(C7_ABILITIES).map((a) => a.anim).filter((a) => a.startsWith('a7')))];
   assert.ok(own.length >= 25);

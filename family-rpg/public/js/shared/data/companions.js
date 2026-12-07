@@ -119,7 +119,7 @@ export const MONSTER_FRIENDS = {
     rate: 1 / 18, names: ['ランプル', 'ともしび', 'ほむら', 'ポッポ'],
     growth: { hp: 0.85, mp: 1.35, str: 0.7, def: 0.85, agi: 1.05, mag: 1.4, heal: 0.8 },
     learn: [[1, 'mera'], [4, 'gira'], [8, 'merami'], [12, 'begirama'], [18, 'merazoma'], [24, 'm_fire_breath']],
-    note: '炎のせいれい。攻撃呪文の威力が高い。',
+    note: '炎の精霊。攻撃呪文の威力が高い。',
   },
   hedoron: {
     rate: 1 / 18, names: ['ヘドロン', 'どろすけ', 'ぬまお', 'べとべと'],
@@ -399,7 +399,7 @@ export const BREED_INHERIT_MAX = 4;
 export const BREED_INHERIT_TOTAL = 8;
 
 export const RACE_NAMES = {
-  slime: 'スライム系', beast: 'けもの系', plant: '植物系', spirit: 'せいれい系', demon: '悪魔系',
+  slime: 'スライム系', beast: 'けもの系', plant: '植物系', spirit: '精霊系', demon: '悪魔系',
   undead: 'ゾンビ系', material: '物質系', dragon: 'ドラゴン系', human: '人間',
 };
 

@@ -150,11 +150,11 @@ const NORTH_NPCS = [
   npc('c3_y_monkey', '温泉のサル', Y(4, 11), 'monkey', 'c3_monkey', { solid: true }),
 
   // フィールド
-  npc('c3_landing_guide', '旅のかりゅうど', [62, 93], 'snow_hunter', 'c3_landing_guide', { wander: 1 }),
+  npc('c3_landing_guide', '旅の狩人', [62, 93], 'snow_hunter', 'c3_landing_guide', { wander: 1 }),
   npc('c3_fisher', '氷つりのおじさん', [41, 56], 'snow_m', 'c3_fisher', { dir: 'left' }),
   npc('fox', 'ユキマル', [P.fox.x, P.fox.y], 'fox', 'c3_fox', { show: { all: ['q_fox_start'], not: ['q_fox_found'] }, wander: 1 }),
-  npc('c3_hermit', 'ふしぎな老人', [P.spa.x + 4, P.spa.y - 4], 'snow_m', 'c3_hermit'),
-  npc('c3_spa_monkey', 'ひみつの温泉のサル', [P.spa.x + 1, P.spa.y + 1], 'monkey', 'c3_monkey', { solid: true }),
+  npc('c3_hermit', '不思議な老人', [P.spa.x + 4, P.spa.y - 4], 'snow_m', 'c3_hermit'),
+  npc('c3_spa_monkey', '秘密の温泉のサル', [P.spa.x + 1, P.spa.y + 1], 'monkey', 'c3_monkey', { solid: true }),
   npc('star_iron', '光る石', [P.crater.x, P.crater.y], 'night_glint', 'c3_star_iron', { show: { not: ['q_star_iron'] }, solid: false }),
   // なだれの そばで まっている ブリザマンモス（おとなしく なった あと）
   npc('mammoth_calm', 'ブリザマンモス', [84, 50], 'mon:blizzard_mammoth', 'c3_mammoth_calm', { show: { all: ['c3_mammoth'] }, big: true }),
@@ -574,7 +574,7 @@ function temple() {
 
 function peak() {
   const out = { bgm: 'temple', sky3d: { bg: '#c8d2e2', fog: 0xd8e0ec } };
-  const p1 = dungeon('peak1', '星竜山　ふぶきの道', PEAK1_ROWS, {
+  const p1 = dungeon('peak1', '星竜山　吹雪の道', PEAK1_ROWS, {
     ...out, weather: 'blizzard',
     chests: [{ id: 'p1_a', x: 3, y: 21, item: 'snow_hood' }, { id: 'p1_b', x: 30, y: 11, item: 'magic_water' }],
     warps: [
@@ -612,7 +612,7 @@ function peak() {
     bgmAt: (x, y) => (x >= 9 && y >= 8 && x < 25 && y < 17 ? 'snowtown' : 'temple'),
     zoneAt: () => 'safe:hut',
   });
-  const p4 = dungeon('peak4', '星竜山　すいしょうのほらあな', PEAK4_ROWS, {
+  const p4 = dungeon('peak4', '星竜山　水晶のほらあな', PEAK4_ROWS, {
     bgm: 'temple', theme: 'ice',
     chests: [{ id: 'p4_a', x: 3, y: 5, item: 'star_robe' }, { id: 'p4_b', x: 22, y: 12, item: 'magic_water', n: 2 }],
     warps: [

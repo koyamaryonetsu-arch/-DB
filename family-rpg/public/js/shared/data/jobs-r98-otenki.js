@@ -56,12 +56,12 @@ export const KIZUNA_OTENKI = {
     ot_hare: {
       name: '晴れのち晴れよほう', kana: 'はれのちはれよほう', kind: 'skill', job: 'otenki_shihan', mp: 14, target: 'allies', role: 'sup', weather: 'sun',
       effect: { type: 'multi', parts: [{ type: 'weather', kind: 'sun', turns: 8 }, { type: 'buff', stat: 'atk', mult: 1.25, dur: 40 }] },
-      desc: '「あしたも、あさっても晴れ！」空を晴れにかえる。晴れの間は炎の力が強くなり、自分はお湯のすがたにもどる。仲間全員の攻撃力も上がる。', cast: '{a}「あしたも、あさっても晴れです！」', anim: 'buff',
+      desc: '「明日も、あさっても晴れ！」空を晴れにかえる。晴れの間は炎の力が強くなり、自分はお湯のすがたにもどる。仲間全員の攻撃力も上がる。', cast: '{a}「明日も、あさっても晴れです！」', anim: 'buff',
     },
     ot_inazuma: {
-      name: 'いなずまかかと落とし', kana: 'いなずまかかとおとし', kind: 'skill', job: 'otenki_shihan', mp: 9, target: 'enemy', weather: 'thunder',
+      name: '稲妻かかと落とし', kana: 'いなずまかかとおとし', kind: 'skill', job: 'otenki_shihan', mp: 9, target: 'enemy', weather: 'thunder',
       effect: { type: 'phys', mult: 3.4, element: 'bolt' },
-      desc: 'かみなりといっしょに、高く振り上げたかかとを落とす。敵1体に雷の大ダメージ。', cast: '{a}のいなずまかかと落とし！ゴロゴロ…ドーン！', anim: 'r84b_kick',
+      desc: 'かみなりといっしょに、高く振り上げたかかとを落とす。敵1体に雷の大ダメージ。', cast: '{a}の稲妻かかと落とし！ゴロゴロ…ドーン！', anim: 'r84b_kick',
     },
     ot_taifuu: {
       name: '台風のまわしげり', kana: 'たいふうのまわしげり', kind: 'skill', job: 'otenki_shihan', mp: 16, target: 'enemies',

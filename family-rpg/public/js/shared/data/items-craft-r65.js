@@ -28,7 +28,7 @@ const FORGE_GEAR = {
   f6_flame_spear: { ...FW(6, 'spear', 1.08), name: '火炎のやり', bonus: { str: 3 }, resist: { fire: 0.85 }, desc: '炎の石をとかして、やりの先にまぜた。炎に少し強い。' },
   f6_frost_claw: { ...FW(6, 'claw', K[6]), name: '氷河のツメ', bonus: { agi: 5 }, resist: { ice: 0.85 }, desc: '氷のかけらをきたえこんだツメ。ひんやり光る。氷に少し強い。' },
   f6_magma_mail: { ...FA(6, 'heavy', K[6]), name: 'マグマのよろい', bonus: { agi: -1 }, resist: { fire: 0.8 }, desc: '炎の石と鉄をかさねた、赤黒いよろい。炎に強い。' },
-  f6_snow_shield: { ...FS(6, 1), name: '雪の花のたて', bonus: { hp: 8 }, resist: { ice: 0.8 }, desc: '氷のかけらで、雪の花のもようをえがいたたて。HPが少し上がる。氷に強い。' },
+  f6_snow_shield: { ...FS(6, 1), name: '雪の花のたて', bonus: { hp: 8 }, resist: { ice: 0.8 }, desc: '氷のかけらで、雪の花の模様をえがいたたて。HPが少し上がる。氷に強い。' },
   // ───── ランク7（水の都ドゥーナ。貝がら・竜のうろこ）─────
   f7_pearl_fan: { ...FW(7, 'fan', K[7]), name: 'しんじゅのおうぎ', bonus: { agi: 4, mag: 4 }, desc: '白い貝殻をみがいて、ならべたおうぎ。' },
   f7_coral_staff: { ...FW(7, 'staff', K[7]), name: 'さんごのつえ', bonus: { mag: 29, heal: 16 }, desc: 'きれいな貝殻と魔法の粉で作った、ピンク色のつえ。' },
@@ -50,11 +50,11 @@ const FORGE_GEAR = {
   f10_sand_mantle: { ...FA(10, 'cloth', K[10]), name: '砂時計のマント', bonus: { agi: 8, hp: 15 }, desc: '時の砂の色にそめたマント。だれでも装備できる。' },
   f10_gear_helm: { ...FH(10, true, K[10]), name: '歯車のかぶと', bonus: { hp: 15 }, desc: '古い歯車をならべて作ったかぶと。' },
   // ───── ランク10・第7章（カリムが 仲間に なった あと。古い歯車・時の砂・竜のうろこ・魔法の聖水）─────
-  f10k_river_sword: { ...FW(10, 'sword', K.c7), name: '川波の剣', bonus: { str: 8, agi: 6 }, resist: { ice: 0.85 }, desc: '緑の王国の川の水で冷やしてきたえた剣。剣に波のもようがうかぶ。氷に少し強い。' },
+  f10k_river_sword: { ...FW(10, 'sword', K.c7), name: '川波の剣', bonus: { str: 8, agi: 6 }, resist: { ice: 0.85 }, desc: '緑の王国の川の水で冷やしてきたえた剣。剣に波の模様がうかぶ。氷に少し強い。' },
   f10k_lake_staff: { ...FW(10, 'staff', K.c7), name: '湖のしずくのつえ', bonus: { mag: 28, heal: 18 }, resist: { ice: 0.85 }, desc: '魔法の聖水をとじこめた、青いつえ。氷に少し強い。' },
   f10k_wind_gi: { ...FA(10, 'gi', K.c7), name: 'みどりの風の道着', bonus: { str: 6, agi: 8 }, desc: '森の風のように軽い道着。時の砂の糸でぬってある。' },
   f10k_river_mail: { ...FA(10, 'heavy', K.c7), name: '川の守りのよろい', bonus: { hp: 20, agi: -2 }, resist: { ice: 0.85 }, upMat: 'dragon_scale', desc: '竜のうろこと古い歯車で作った、王国の水門の守り手のよろい。氷に少し強い。' },
-  f10k_river_shield: { ...FS(10, K.c7), name: '川石のたて', bonus: { hp: 20 }, resist: { ice: 0.85, bolt: 0.9 }, desc: '川の青い石と黒しんじゅをはめこんだたて。氷に少し強い。' },
+  f10k_river_shield: { ...FS(10, K.c7), name: '川石のたて', bonus: { hp: 20 }, resist: { ice: 0.85, bolt: 0.9 }, desc: '川の青い石と黒真珠をはめこんだたて。氷に少し強い。' },
 };
 // 売り値（★の 品と おなじ 式。レア度 1）・店では 売っていない
 for (const it of Object.values(FORGE_GEAR)) {
@@ -110,7 +110,7 @@ const ALCH_GEAR = {
   a6_sand_charm: { ...AC(), name: '砂時計のお守り', bonus: { hp: 36, agi: 12, mag: 8 }, resist: { sleep: 0.6, paralyze: 0.7 }, desc: '小さな砂時計のお守り。だれでも装備できる。ねむり・マヒにかかりにくい。' },
   // 第7章: 緑の王国の 店の 品 ＋ 古い歯車 ＋ 魔法の聖水（第7章の 宝箱より 少し 弱い。とくせい つき）
   a7_crest_dagger: { ...AW('dagger', 1.55), name: '水の紋章の短剣', bonus: { agi: 14, str: 6 }, onHit: { status: 'sleep', chance: 0.12 }, desc: '川石の短剣に、王国の水の紋章をきざんだ。ときどき敵をねむらせる。' },
-  a7_gate_mail: { ...AA('heavy', 1.57), name: '水門の守りのよろい', bonus: { hp: 40, agi: -2 }, resist: { ice: 0.75, bolt: 0.8 }, desc: '王国の騎士のよろいを、古い歯車で強くした。水門を守る騎士の、いちばんのよろい。氷に強く、雷に少し強い。' },
+  a7_gate_mail: { ...AA('heavy', 1.57), name: '水門の守りのよろい', bonus: { hp: 40, agi: -2 }, resist: { ice: 0.75, bolt: 0.8 }, desc: '王国の騎士のよろいを、古い歯車で強くした。水門を守る騎士の、一番のよろい。氷に強く、雷に少し強い。' },
   a7_lotus_brooch: { ...AC(), name: 'はすの花のブローチ', bonus: { hp: 40, mag: 12, heal: 12, agi: 6 }, resist: { silence: 0.6, ice: 0.85 }, desc: '湖にさく、はすの花の形のブローチ。だれでも装備できる。マホトーンにかかりにくい。' },
 };
 for (const it of Object.values(ALCH_GEAR)) {
@@ -125,7 +125,7 @@ const ALCH_USE = {
   a6_time_potion: {
     name: '時の秘薬', type: 'use', price: 0, sell: 300, target: 'ally', battle: true, field: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [300, 330], fixed: true }, { type: 'mpHeal', base: [60, 70] }] },
-    desc: '時の砂をとかした、ひみつの薬。1人のHPを300ほど、MPを60ほど回復する。',
+    desc: '時の砂をとかした、秘密の薬。1人のHPを300ほど、MPを60ほど回復する。',
   },
   a6_gear_bell: {
     name: '歯車のいやしのかね', type: 'use', price: 0, sell: 330, target: 'allies', battle: true, field: false,

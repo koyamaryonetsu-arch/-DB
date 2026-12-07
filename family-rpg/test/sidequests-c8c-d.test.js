@@ -96,7 +96,7 @@ test('ホシフルの里の、やきいも: 2人の話 → 灰の山で やき�
   assert.ok(IMO8_VOICES.every((k) => c.flags[k]) && q(c, qd.name).find === 'c8cd_imo_fire');
   const ans = IMO8_PLAN.map((x) => x.ans);
   msgs = await talkTo(bot, 'c8cd_imo_fire', [0]);
-  assert.ok(!c.flags[IMO8_STEPS[0]] && said(msgs, /真っ黒焦げ/) && said(msgs, /思い出して/), '1つ目の まちがい（ほのおに 入れる）');
+  assert.ok(!c.flags[IMO8_STEPS[0]] && said(msgs, /真っ黒焦げ/) && said(msgs, /思い出して/), '1つ目の まちがい（炎に 入れる）');
   msgs = await talkTo(bot, 'c8cd_imo_fire', [ans[0], 0]);
   assert.ok(c.flags[IMO8_STEPS[0]] && !c.flags[IMO8_STEPS[1]] && said(msgs, /さめてしまった/), '2つ目で まちがい');
   msgs = await talkTo(bot, 'c8cd_imo_fire', [ans[1]]);

@@ -42,12 +42,12 @@ test('はじめの スタンプ: 前の 8こ ＋ 4こ で 12こ（どれも 12�
   assert.match(src('js/client/ui/hud.js'), /export const STAMPS = DEFAULT_STAMPS;/);
 });
 
-test('えらべる ことば: 40こ 以上・なかまわけ・12文字まで・使える 漢字だけ・スペースなし', () => {
+test('えらべる 言葉: 40こ 以上・なかまわけ・12文字まで・使える 漢字だけ・スペースなし', () => {
   const names = STAMP_PRESETS.map((p) => p.name);
   assert.deepEqual(names, ['あいさつ', 'おねがい', '気持ち', '家族', 'ゲーム']);
   const all = STAMP_PRESETS.flatMap((p) => p.list);
   assert.ok(all.length >= 40, `${all.length}こ`);
-  for (const p of STAMP_PRESETS) assert.equal(new Set(p.list).size, p.list.length, `${p.name} に 同じ ことばが ない`);
+  for (const p of STAMP_PRESETS) assert.equal(new Set(p.list).size, p.list.length, `${p.name} に 同じ 言葉が ない`);
   for (const s of [...all, ...DEFAULT_STAMPS]) {
     assert.ok(s.length >= 1 && s.length <= STAMP_LEN, s);
     assert.equal(cleanStampText(s), s, s);
@@ -64,7 +64,7 @@ test('えらべる ことば: 40こ 以上・なかまわけ・12文字まで・
   for (const f of files) assert.deepEqual(checkFile(f), [], f);
 });
 
-test('ことばを きれいに: 見えない 文字を けす・12文字まで・文字で ない ものは ""', () => {
+test('言葉を きれいに: 見えない 文字を けす・12文字まで・文字で ない ものは ""', () => {
   assert.equal(cleanStampText(' がんばろう！\n'), 'がんばろう！');
   assert.equal(cleanStampText('や\u0000っ\u001bた\u007f\u200bね\u202e'), 'やったね');
   assert.equal(cleanStampText('あいうえおかきくけこさしすせそ'), 'あいうえおかきくけこさし');

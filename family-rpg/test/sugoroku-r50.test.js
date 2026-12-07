@@ -136,7 +136,7 @@ test('すごろく r50: どの 盤も さいころの 回数で ゴールに と
   }
 });
 
-test('すごろく r50: ごほうびの 品は ぜんぶ ある。すごろくだけの 装備は 段ごとに 強く、ゴールの 景品は よくなった', () => {
+test('すごろく r50: ごほうびの 品は 全部 ある。すごろくだけの 装備は 段ごとに 強く、ゴールの 景品は よくなった', () => {
   for (const b of BOARDS) {
     const lists = [b.items, b.chest || [], b.shop || [], b.sale || [], b.gifts || [], b.vault || [], b.goal.pool, b.goal.extra || [], b.goal.firstBonus || [], b.goal.stars?.pool || []];
     for (const [id, w] of lists.flat()) {
@@ -212,7 +212,7 @@ test('すごろく r50: 魔物のおみやげ・家族の応援', async () => {
   assert.ok(![...names].includes(p.c.name), '自分の 名前は 出ない');
 });
 
-test('すごろく r50: ルーレット・宝さがし（中みは 開けるまで ひみつ）', async () => {
+test('すごろく r50: ルーレット・宝さがし（中みは 開けるまで 秘密）', async () => {
   const p = await at(13);
   const step = starter(p, 'b1');
   const b = BOARD_BY_ID.b1;
@@ -297,7 +297,7 @@ test('すごろく r50: 落とし穴 → 地下の 道 → はしごで 地上�
   }
 });
 
-test('すごろく r50: ゴール！ はじめては とくべつな おまけ。景品の ならび（reveal）', async () => {
+test('すごろく r50: ゴール！ はじめては 特別な おまけ。景品の ならび（reveal）', async () => {
   const p = await at(16);
   for (const b of BOARDS) {
     const step = starter(p, b.id);

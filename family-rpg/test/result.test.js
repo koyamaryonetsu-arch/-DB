@@ -10,7 +10,7 @@ import { makeRng } from '../public/js/shared/rng.js';
 import { PLACES } from '../public/js/shared/maps/overworld.js';
 import { Bot, tickN } from './helpers.js';
 
-test('けっかの 行の しゅるい', () => {
+test('結果の 行の しゅるい', () => {
   assert.equal(resultKind('魔物たちをやっつけた！'), 'other');
   assert.equal(resultKind('パパは12ポイントの経験値をかくとく！'), 'exp');
   assert.equal(resultKind('30ゴールドを手に入れた！'), 'gold');
@@ -55,7 +55,7 @@ test('レベルアップの まとめ: 1回の 戦いで 上がった ぶんを 
   assert.equal(resultKind(g.lines[1]), 'learn');
 });
 
-test('けっかの まど: 1画面に ぜんぶ。出て すぐの タップは むし。そのあと 1回の タップで とじる', () => {
+test('結果の まど: 1画面に 全部。出て すぐの タップは むし。そのあと 1回の タップで とじる', () => {
   const lines = ['魔物たちをやっつけた！', 'パパは12ポイントの経験値をかくとく！', 'パパ　Lv4→6！　HP+9　力+4', '覚えた：ホイミ', 'ミーナ　Lv2→3！　回復+2', 'パパはやくそうを手に入れた！'];
   const now = 1000;
   const sh = new ResultSheet(lines, now);
@@ -70,7 +70,7 @@ test('けっかの まど: 1画面に ぜんぶ。出て すぐの タップは 
   assert.equal(sh.tap(now + OPEN_GUARD_MS + 10), null, 'もう とじた');
 });
 
-test('けっかの まど: 行が ない ときは すぐ とじられる', () => {
+test('結果の まど: 行が ない ときは すぐ とじられる', () => {
   const sh = new ResultSheet([], 0);
   assert.deepEqual(sh.tap(0), { close: true });
 });
@@ -109,7 +109,7 @@ async function family() {
   return { world, papa, kid };
 }
 
-test('サーバー: けっかを 読んでいる あいだは まきこまれない。読みおわると すこし だけ むてき', { timeout: 60000 }, async () => {
+test('サーバー: 結果を 読んでいる あいだは まきこまれない。読みおわると すこし だけ むてき', { timeout: 60000 }, async () => {
   const { world, papa, kid } = await family();
   kid.keepResult = true;
   kid.s.x = FIELD.x + 1;
@@ -119,7 +119,7 @@ test('サーバー: けっかを 読んでいる あいだは まきこまれな
   await papa.settle(8000);
   assert.ok(!kid.inBattle);
   const end = kid.battles.at(-1);
-  assert.ok(end && end.lines.length > 0, 'けっかの 行が ある');
+  assert.ok(end && end.lines.length > 0, '結果の 行が ある');
   // ユイは まだ まどを とじていない
   assert.ok(kid.s.reading && readingResult(kid.s));
   assert.ok(kid.s.invuln > 3000, 'ふつうの 3秒より ながく まもられる');
@@ -133,7 +133,7 @@ test('サーバー: けっかを 読んでいる あいだは まきこまれな
   assert.ok(!battleSessions(world, papa.s).includes(kid.s));
   fightAt(world, papa, FIELD.x, FIELD.y);
   assert.ok(papa.inBattle, 'パパは またずに つぎの たたかいへ');
-  assert.ok(!kid.inBattle, 'ユイは まだ けっかを 読んでいる');
+  assert.ok(!kid.inBattle, 'ユイは まだ 結果を 読んでいる');
   await papa.settle(8000);
   // ユイが とじる → のこりは すこしだけ
   kid.send({ t: 'resultDone' });

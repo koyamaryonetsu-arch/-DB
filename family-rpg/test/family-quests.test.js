@@ -131,7 +131,7 @@ test('劇場の空調をなおせ: 吹き出し口 → 空調機（フィルタ�
   const { world, bot, c } = await setup(391);
   let msgs = await talkTo(bot, 'fq_th_manager', [0]);
   assert.ok(c.flags[FQ.acStart]);
-  assert.ok(said(msgs, /空調のことにくわしい仲間/), '設備屋が いない 時の ことば');
+  assert.ok(said(msgs, /空調のことにくわしい仲間/), '設備屋が いない 時の 言葉');
   assert.equal(q(c, '劇場の空調をなおせ').find, 'fq_th_vent_a', '地図の しるし: 吹き出し口');
   // ふき出し口は だれでも 調べられる
   msgs = await talkTo(bot, 'fq_th_vent_a');
@@ -255,7 +255,7 @@ test('さびれたおみやげ屋の立て直し: 会社員・アルバイトの
   assert.ok(said(msgs, /会社員かアルバイトの人が、パーティーに/) && !c.flags[FQ.shopPlan]);
   c.job = 'shacho'; // 会社員 → 部長 → 社長
   await talkTo(bot, 'fq_shop_owner', [0, 0, 1]);
-  assert.ok(c.flags[FQ.shopPlan], 'かんばん・品ぞろえ・あいさつ');
+  assert.ok(c.flags[FQ.shopPlan], '看板・品ぞろえ・あいさつ');
 });
 
 // ───── 3. 料理大会 ─────
@@ -505,7 +505,7 @@ test('掲示板: ルミナの町の広場に いつも 立つ・張り紙に 中
   // 第76回: はり紙は 大きな まど 1まい（choice の 5つ目に 中み。sidequests-family.js の boardPaper）
   const paper = msgs.flatMap((m) => (m.t === 'script' ? m.steps : [])).find((st) => st[0] === 'choice' && st[4])?.[4];
   assert.ok(paper, '張り紙の 中み');
-  assert.deepEqual(paper.jobs.slice(0, 3), ['設備屋', 'ryonetsu', '天才しせつ管理者'], '系統の 職業 ぜんぶ');
+  assert.deepEqual(paper.jobs.slice(0, 3), ['設備屋', 'ryonetsu', '天才しせつ管理者'], '系統の 職業 全部');
   assert.ok(paper.where.includes('サファラ劇場の中') && paper.who === '支配人ラシード');
   assert.deepEqual(paper.rewards.map((r) => `${r.name}:${r.kind}`), ['空調名人のバッジ:acc', '高所作業車:vehicle']);
   assert.ok(paper.gold === 5000 && paper.medals === 3 && paper.has === false && paper.state === null);
@@ -530,7 +530,7 @@ test('掲示板: 職業の 系統が 長くても 1行20文字・1ページ2行�
     const pages = boardPage({ flag: () => false }, qd).map((st) => st[2]).filter((t) => t.startsWith('【解決できそうな職業】'));
     assert.ok(pages.length >= 1, qd.id);
     const names = pages.flatMap((t) => t.split('\n').slice(1)).join('、').split('、');
-    assert.deepEqual(names.sort(), jobLineNames(qd.roots).sort(), `${qd.id}: 系統の 職業が ぜんぶ のる`);
+    assert.deepEqual(names.sort(), jobLineNames(qd.roots).sort(), `${qd.id}: 系統の 職業が 全部 のる`);
     for (const t of pages) {
       const body = t.split('\n').slice(1);
       assert.ok(body.length <= 2, `${qd.id}: ${t}`);

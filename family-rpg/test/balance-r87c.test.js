@@ -50,7 +50,7 @@ const SIG_JOBS = {
   pirate_king: 1152, super_hero: 1253, sun_hokage: 1496, facility_ai: 791, dream_stadium: 1155, weather_god: 760,
 };
 
-test('r87c: 物理の 職業 19こは、めやすの レベルで いちばん MP の 高い 技を 4回 うてる（5回 いじょうには しない）', () => {
+test('r87c: 物理の 職業 19こは、目安の レベルで 一番 MP の 高い 技を 4回 うてる（5回 以上には しない）', () => {
   for (const id of MP_JOBS) {
     const { st, sk } = measure(id);
     const top = Math.max(...sk.map((s) => s.mp));
@@ -60,7 +60,7 @@ test('r87c: 物理の 職業 19こは、めやすの レベルで いちばん M
   }
 });
 
-test('r87c: MP を ふやした 分は 使わない 能力から（能力の 合計は かわらない・魔力と 回復は 0.4 いじょう）', () => {
+test('r87c: MP を ふやした 分は 使わない 能力から（能力の 合計は かわらない・魔力と 回復は 0.4 以上）', () => {
   // 前の 合計（mp・mag・heal の 3つ）
   const SUM3 = {
     warrior: 1.4, monk: 1.7, railman: 2.4, ballplayer: 2.0, schoolkid: 2.85, cook: 3.1, saiyan: 1.8, rurouni: 1.95, hanyo_boy: 1.7, samurai_kid: 1.8,
@@ -73,7 +73,7 @@ test('r87c: MP を ふやした 分は 使わない 能力から（能力の 合
   }
 });
 
-test('r87c: 看板の 技は、1体が 相手でも その 職業の 攻撃の 技で いちばん 強い（先の 同じ 形の 技の 1.1倍 いじょう）', () => {
+test('r87c: 看板の 技は、1体が 相手でも その 職業の 攻撃の 技で 一番 強い（先の 同じ 形の 技の 1.1倍 以上）', () => {
   for (const id of Object.keys(SIG_JOBS)) {
     const { sk } = measure(id);
     const sig = sk.at(-1);
@@ -82,14 +82,14 @@ test('r87c: 看板の 技は、1体が 相手でも その 職業の 攻撃の �
       if (!s.e) continue;
       assert.ok(sig.e >= s.e, `${JOBS[id].name}: 看板「${sig.name}」${sig.e} ＜「${s.name}」${s.e}`);
       // 第110回 P班: 職業Lv の のび（JOB_BOOST）が なくなり、力と 魔力の つりあいが かわった（れん金術師 36:32 → 32:30）。1.05倍 いじょう
-      if ((s.target === 'enemy') === (sig.target === 'enemy')) assert.ok(sig.e >= s.e * 1.05, `${JOBS[id].name}: 看板「${sig.name}」${sig.e} は「${s.name}」${s.e} の 1.05倍 いじょう`);
+      if ((s.target === 'enemy') === (sig.target === 'enemy')) assert.ok(sig.e >= s.e * 1.05, `${JOBS[id].name}: 看板「${sig.name}」${sig.e} は「${s.name}」${s.e} の 1.05倍 以上`);
     }
   }
 });
 
 // 第87回 E班: ねらいは「合体技の 強さの もとを 上げすぎない」なので、合体技が 使う 見つもり（頭打ちで 止まる 式）で はかる
 //   （ひとりで うつ 呪文は A班の のびで 天才しせつ管理者AI・天候の神 などが もっと 強い。合体技は その のびの 外）
-test('r87c: 職業の いちばん 強い 技（合体技の 強さの もと）は、直す 前の 1.1倍まで', () => {
+test('r87c: 職業の 一番 強い 技（合体技の 強さの もと）は、直す 前の 1.1倍まで', () => {
   for (const [id, before] of Object.entries(SIG_JOBS)) {
     const { sk } = measure(id, true);
     const top = Math.max(...sk.map((s) => s.e));
@@ -115,7 +115,7 @@ test('r87c: 看板の 追い打ちは 敵に ランダム（敵が 多い 時の
   }
 });
 
-test('r87c: 追い打ちは 1体の 時 ぜんぶ その 敵に 当たる（戦いで たしかめる）', () => {
+test('r87c: 追い打ちは 1体の 時 全部 その 敵に 当たる（戦いで たしかめる）', () => {
   const c = jobChar('pirate_king', 90, 12);
   const b = new Battle({ rng: makeRng(7), allies: [{ char: c }], enemies: ['rockman'], canFlee: false });
   const e = b.enemies[0]; e.hp = e.maxHp = 9999999; e.resist = {};

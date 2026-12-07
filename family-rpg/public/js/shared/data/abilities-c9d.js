@@ -19,7 +19,7 @@ export const C9D_ABILITIES = {
   },
   m9d_tw_hum: {
     name: 'ふたごのはなうた', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'status', status: 'confuse', chance: 0.14, turns: [1, 2] }, cast: '{a}が、ふたりで、ずれたはなうたを歌い出した…', anim: 'c9d_hum',
+    effect: { type: 'status', status: 'confuse', chance: 0.14, turns: [1, 2] }, cast: '{a}が、二人で、ずれたはなうたを歌い出した…', anim: 'c9d_hum',
     desc: '敵みんなを、混乱させることがある。',
   },
   // ── 谷わたりグモ ──
@@ -41,7 +41,7 @@ export const C9D_ABILITIES = {
   // ── 星あかりのガ ──
   m9d_mt_wing: {
     name: '星のはばたき', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.34 }, cast: '{a}が、星もようのはねで、{t}をはたいた！', anim: 'c9d_wing',
+    effect: { type: 'phys', mult: 1.34 }, cast: '{a}が、星模様のはねで、{t}をはたいた！', anim: 'c9d_wing',
     desc: 'はねではたいて、1人に大きなダメージ。',
   },
   m9d_mt_dust: {

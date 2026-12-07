@@ -36,7 +36,7 @@ export const MONSTERS_EARTH = {
     race: 'plant', size: 's', hit: 'bite', region: 6,
     resist: { fire: 1.3, ice: 0.9, wind: 1.1, dark: 0.8, poison: 0.4, sleep: 0.5, confuse: 0.5 }, drops: { common: ['herb', 4], rare: ['seed_agi', 96] },
     actions: [{ w: 3, id: 'm_flee', cond: 'c5:rsFlee' }, { w: 2, id: 'attack' }, { w: 2, id: 'm_rs_root' }, { w: 1, id: 'm_rs_rattle', cond: 'notRecent:m_rs_rattle' }],
-    desc: '大きな木の根から生まれた、小さな森のせいれい。頭をからから鳴らして、すぐ逃げてしまう。たおすと大地の根がとれる。炎がよく効く。',
+    desc: '大きな木の根から生まれた、小さな森の精霊。頭をからから鳴らして、すぐ逃げてしまう。たおすと大地の根がとれる。炎がよく効く。',
   },
   // 天空のまもり兵: 空の 古い 城を 守っていた 機械の 兵。ゆっくり 歩き、目から ビーム。こわれかけると 1回だけ 仲間を かばう
   [SKY_GUARD]: {
@@ -96,7 +96,7 @@ export const MONSTERS_EARTH = {
     phases: [
       { hpBelow: 0.75, msg: ['ノクトの紋章から、黒いもやがあふれだした…！', 'ノクトの攻撃力が上がった！'], buff: { atk: 1.12 } },
     ],
-    desc: '大地の神殿のいちばん下で待っていた、もうひとりの紋章の子。自分の影を呼び出して、ひとりきりの合体技を使う。大地をさいて、仲間をひきはなす。',
+    desc: '大地の神殿の一番下で待っていた、もうひとりの紋章の子。自分の影を呼び出して、一人きりの合体技を使う。大地をさいて、仲間をひきはなす。',
   },
 };
 

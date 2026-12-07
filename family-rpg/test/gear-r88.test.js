@@ -98,15 +98,15 @@ test('第88回: 名前が 今 ある 品・技と かぶらない', () => {
   }
 });
 
-test('第88回: 強さ（伝説 ＝ ★5・その 種類の 今 いちばん 強い 品と 同じ／名 ★4／ふ ★2〜3／店 ★1）', () => {
+test('第88回: 強さ（伝説 ＝ ★5・その 種類の 今 一番 強い 品と 同じ／名 ★4／ふ ★2〜3／店 ★1）', () => {
   // ぜんぶの 品を まぜた あとの いちばん（作品の 品と きたえた 品は のぞく）
   const top = topOfKind(ITEMS);
   for (const id of R88_IDS) {
     const it = ITEMS[id];
     const want = { den: 5, mei: 4, fu3: 3, fu2: 2, shop: 1 }[it.grade];
     assert.equal(starsOf(id), want, `${id}: ★`);
-    if (it.grade === 'den' && legendKey(it)) assert.equal(it[legendStat(it)], top[legendKey(it)], `${id}: ${legendKey(it)} の いちばんと 同じ`);
-    if (it.grade !== 'den' && legendKey(it)) assert.ok(it[legendStat(it)] < top[legendKey(it)], `${id}: いちばんより 下`);
+    if (it.grade === 'den' && legendKey(it)) assert.equal(it[legendStat(it)], top[legendKey(it)], `${id}: ${legendKey(it)} の 一番と 同じ`);
+    if (it.grade !== 'den' && legendKey(it)) assert.ok(it[legendStat(it)] < top[legendKey(it)], `${id}: 一番より 下`);
   }
   // 伝説の アクセは 今 いちばん 強い アクセと ならぶ（よい 力の 合計が 8わり〜1.1倍）
   const bsum = (it) => Object.values(it.bonus || {}).reduce((t, v) => t + Math.max(0, v), 0);
@@ -397,7 +397,7 @@ test('第88回: 鍛冶屋で 生まれ変わる（条件が なければ でき�
 });
 
 // ───────────── 入れ物に まざらない ─────────────
-test('第88回: 今の レアの 入れ物（宝の洞窟・ひみつのダンジョン・ボス・魔物・店）に まざらない', () => {
+test('第88回: 今の レアの 入れ物（宝の洞窟・秘密のダンジョン・ボス・魔物・店）に まざらない', () => {
   for (const src of ['tm', 'boss', 'region', 'sd']) for (const id of rareIds(src)) assert.ok(!isR88(id), `${src}: ${id}`);
   const rng = makeRng(8801);
   for (let lv = 1; lv <= 50; lv++) {
@@ -418,7 +418,7 @@ test('第88回: 今の レアの 入れ物（宝の洞窟・ひみつのダン�
     }
   }
   for (let f = 1; f <= 120; f++) {
-    for (const x of sdBigReward(f)) if (x.item) assert.ok(!isR88(x.item), `ひみつのダンジョン ${f}階: ${x.item}`);
+    for (const x of sdBigReward(f)) if (x.item) assert.ok(!isR88(x.item), `秘密のダンジョン ${f}階: ${x.item}`);
     for (let i = 0; i < 6; i++) {
       for (const x of [].concat(sdSmallReward(f, rng) || [])) if (x?.item) assert.ok(!isR88(x.item), `${f}階: ${x.item}`);
       const g = pickSdGear(rng, f);

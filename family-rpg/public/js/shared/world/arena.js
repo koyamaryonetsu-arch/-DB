@@ -69,7 +69,7 @@ function bestText(c) {
   // 第65回 C: ランク10・ランク8（伝説のチャンピオン）。第68回 C: ランク11。第74回 C: ランク12。第80回 C: ランク13（いちばん 上）
   if (best >= 13) return '時の大王者の砂時計まで、とめてしまった、闘技場の伝説が来てくれるとは…！';
   if (best >= 12) return '深海の大王者のあわまで、全部はじいた、闘技場の伝説が来てくれるとは…！';
-  if (best >= 11) return '白銀の大王者のこおりまでとかした、闘技場の伝説が来てくれるとは…！';
+  if (best >= 11) return '白銀の大王者の氷までとかした、闘技場の伝説が来てくれるとは…！';
   if (best >= 10) return '星の大王者に勝った、闘技場の大王者が来てくれるとは…！';
   if (best === ARENA_LEGEND_RANK) return '伝説のチャンピオンに勝った者が、また来てくれるとは…！';
   return `${c.name}は、${rankLabel(best)}まで勝ち抜いているな。`;
@@ -79,7 +79,7 @@ function rulesSteps() {
   return [
     say(CLERK, 'ランク1〜5は、だれでも出られる。\n1つ前のランクを勝ち抜くと、次のランクに出られるぞ。'),
     say(CLERK, 'ランク5の上には「伝説の部」がある。\n世界のどこかで大きな戦いを乗り越えると、開くといううわさだ。'),
-    say(CLERK, '初めて勝ち抜くと、とくべつなごほうび！\n2回目からは、ゴールドと小さなメダルを1まいだ。'),
+    say(CLERK, '初めて勝ち抜くと、特別なごほうび！\n2回目からは、ゴールドと小さなメダルを1まいだ。'),
     say(CLERK, 'そばにいる家族も、いっしょに戦える。\n勝ち抜くと、入口の「王者のかべ」に名前がきざまれるぞ。'),
     say(CLERK, '砂の闘技場では、モンスターのかけ試合もやっている。\nかけ試合の係に、話しかけてみな。'),
   ];
@@ -118,7 +118,7 @@ async function rankConfirm(run, n) {
     say(CLERK, `（${who}で出る。戦いの間に回復はできないぞ）`),
     ['choice', `${rankLabel(n)}にちょうせんする？`, ['ちょうせんする', 'やめる'], [
       [['call', (r) => runRank(r, n)]],
-      [say(CLERK, 'じゅんびができたら、また来な！')],
+      [say(CLERK, '準備ができたら、また来な！')],
     ]],
   ]);
 }
@@ -152,7 +152,7 @@ export async function runRank(run, n) {
   const names = () => run.everyone.map((m) => m.char.name);
   await run.runSteps([
     ['fade', 'out'], ['teleport', ARENA_MAP, P.x + 0.5, P.y + 0.5, 'up'], ['fade', 'in'],
-    say(CALLER, `さあ、${rankLabel(n)}のちょうせん者、\n${names().join('と')}の入場だ！`),
+    say(CALLER, `さあ、${rankLabel(n)}の挑戦者、\n${names().join('と')}の入場だ！`),
     ['sfx', 'encounter'],
   ]);
   for (let i = 0; i < 3; i++) {
@@ -188,7 +188,7 @@ export async function runRank(run, n) {
 function clearText(n) {
   if (n >= 13) return 'あの時の大王者に、時をまきもどす間も、あたえないとは…！\nあんたたちの名前は、どの時代にも、とどろいているぞ！';
   if (n >= 12) return 'あの深海の大王者のあわのよろいを、やぶってしまうとは…！\nあんたたちの名前は、海の底まで、とどろいているぞ！';
-  if (n >= 11) return 'あの白銀の大王者のこおりを、とかしてしまうとは…！\nあんたたちこそ、闘技場の伝説の中の伝説だ！';
+  if (n >= 11) return 'あの白銀の大王者の氷を、とかしてしまうとは…！\nあんたたちこそ、闘技場の伝説の中の伝説だ！';
   if (n >= 10) return 'なんと、星の大王者にまで勝つとは…！\nあんたたちこそ、闘技場の大王者だ！';
   if (n === ARENA_LEGEND_RANK) return 'まさか、伝説のチャンピオンに勝つとは…！\nあんたたちこそ、本物の伝説だ！';
   return 'おめでとう！入口の「王者のかべ」にも、名前がきざまれたぞ！';

@@ -110,7 +110,7 @@ test('第43回の 職業: ももの姫（基本職）→ おてんば姫（上�
   assert.deepEqual(JOBS.highschooler.req, ['middleschooler']);
 });
 
-test('第43回の 職業: なれる じゅんばん（はじめから えらべる → きわめて おてんば姫 → きわめて うわさ → ピーチ）', () => {
+test('第43回の 職業: なれる 順番（はじめから えらべる → きわめて おてんば姫 → きわめて うわさ → ピーチ）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'plumber', look: GIRL });
   assert.equal(c.job, 'plumber', 'はじめに えらべる 基本職');
   assert.deepEqual(c.equip, { ...STARTER_EQUIP.plumber });
@@ -172,7 +172,7 @@ test('男の子は 配管工・ひげおやじ・マリオ（名前・みじか�
 });
 
 // ───────────── 技 ─────────────
-test('第43回の 技: 6こ・Lv10 が いちばん MP・看板の 技・プランの 技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
+test('第43回の 技: 6こ・Lv10 が 一番 MP・看板の 技・プランの 技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -184,7 +184,7 @@ test('第43回の 技: 6こ・Lv10 が いちばん MP・看板の 技・プラ�
     assert.equal(lvs[0], 1);
     assert.equal(lvs.at(-1), 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
@@ -212,7 +212,7 @@ test('第43回の 技: 6こ・Lv10 が いちばん MP・看板の 技・プラ�
       }
     }
   }
-  assert.deepEqual([...mine].sort(), Object.keys(R43J_ABILITIES).sort(), 'abilities-r43j.js の 技は ぜんぶ どれかの 職業で 覚える');
+  assert.deepEqual([...mine].sort(), Object.keys(R43J_ABILITIES).sort(), 'abilities-r43j.js の 技は 全部 どれかの 職業で 覚える');
   // プランの 技（家族の ねがい）
   const learnName = (j) => JOBS[j].learn.map(([, id]) => ABILITIES[id].name);
   for (const n of ['ジャンプふみつけ', 'スパナで配管なおし', '土管ワープ']) assert.ok(learnName('plumber').includes(n), n);
@@ -230,7 +230,7 @@ test('第43回の 技: 6こ・Lv10 が いちばん MP・看板の 技・プラ�
   assert.ok(A('mario_sig').effect.hits >= 3 && !A('mario_sig').effect.random, 'スーパースターラッシュ: 敵全体に 連続ジャンプ');
 });
 
-test('第43回の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・土管ワープで にげる・オートでも こわれない', () => {
+test('第43回の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・土管ワープで にげる・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -263,7 +263,7 @@ test('第43回の 技は ぜんぶ たたかいで 使えて、攻撃技は ダ�
   b.command(me.id, { type: 'ability', id: 'mario_sig', target: b.enemies[0].id }, 's1');
   const act = runUntilAct(b, me.id);
   assert.ok(act.results.filter((x) => x.dmg > 0).length >= 6, '敵全体に 何回も');
-  assert.equal(new Set(act.results.filter((x) => x.dmg > 0).map((x) => x.id)).size, 3, '3体 ぜんぶ');
+  assert.equal(new Set(act.results.filter((x) => x.dmg > 0).map((x) => x.id)).size, 3, '3体 全部');
 });
 
 // ───────────── ひらめき技 ─────────────
@@ -307,7 +307,7 @@ test('第43回の ひらめき技: ひげおやじ 1つ・マリオ 1つ・デ�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと・乗り物 ─────────────
-test('第43回の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（ピーチ）・転職の ひとこと（男女）・乗り物（ヨッシー）', () => {
+test('第43回の 職業: タグで 合体技に 入れる（3つ 以上）・職業の試練（ピーチ）・転職の 一言（男女）・乗り物（ヨッシー）', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 2 && JOBS[j].tags.length <= 4, j);
     assert.ok(JOBS[j].tags.includes('fist'), `${j}: ジャンプと ふみつけ`);
@@ -426,7 +426,7 @@ test('第43回の 絵: 3つの 職業（男女・4方向・はみ出さない・
 });
 
 // ───────────── えんしゅつ ─────────────
-test('第43回の えんしゅつ: 看板の 技・技の えんしゅつは ぜんぶ ある・音・つなぎ・こわれない', () => {
+test('第43回の えんしゅつ: 看板の 技・技の えんしゅつは 全部 ある・音・つなぎ・こわれない', () => {
   const used = new Set();
   for (const id of [...Object.keys(R43J_ABILITIES), ...Object.keys(HIRA_R43J_ABILITIES)]) used.add(ABILITIES[id].anim);
   for (const anim of R43J_ANIMS) assert.ok(used.has(anim), `${anim} は どれかの 技で 使う`);

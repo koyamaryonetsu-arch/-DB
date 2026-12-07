@@ -45,7 +45,7 @@ export const MONSTERS_RARE = {
     resist: { bolt: 0.2, wind: 0.8, ice: 1.3, paralyze: 0.3 },
     drops: { common: ['herb', 6], rare: ['seed_agi', 96] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_thunder_fang' }, { w: 1, id: 'm_thunder' }, { w: 1, id: 'm_pounce' }],
-    desc: 'いなずまのもようの、白く大きな虎。夜の島にあらわれ、雷のような速さで飛びかかる。',
+    desc: '稲妻の模様の、白く大きな虎。夜の島にあらわれ、雷のような速さで飛びかかる。',
   },
   great_dragon: {
     name: 'ヴァルドラゴン', lv: 19, hp: 320, mp: 60, str: 70, def: 52, agi: 26, mag: 44, exp: 190, gold: 150,
@@ -89,7 +89,7 @@ export const FRIENDS_RARE = {
     growth: { hp: 1.15, mp: 0.6, str: 1.35, def: 1.0, agi: 1.5, mag: 0.8, heal: 0.6 },
     learn: [[1, 'm_bite'], [4, 'm_pounce'], [8, 'm_thunder'], [12, 'mouko'], [16, 'm_thunder_fang'], [21, 'gh_ikazuchi'], [27, 'mk_raiden']],
     gear: { weapons: ['claw'], armor: ['cloth', 'gi'], shield: false, head: 'helm' },
-    note: 'いなずまのような白い虎。とても素早く、雷の技を覚える。ツメ・服・道着・かぶとを装備できる。',
+    note: '稲妻のような白い虎。とても素早く、雷の技を覚える。ツメ・服・道着・かぶとを装備できる。',
   },
   great_dragon: {
     rate: 1 / 48, names: ['ヴァル', 'エメル', 'ジェイド', 'ガイア'],

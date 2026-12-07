@@ -10,7 +10,7 @@ export const ITEMS_LAB = {
   },
   ancient_robe: {
     name: '古代のローブ', type: 'armor', rank: 7, star: true, armorType: 'robe', def: 41, bonus: { mag: 12, heal: 10 }, price: 0, sell: 2200,
-    desc: '古代都市の神官が着ていたローブ。金の糸で、星のもようがぬいこまれている。魔力が大きく上がる。',
+    desc: '古代都市の神官が着ていたローブ。金の糸で、星の模様がぬいこまれている。魔力が大きく上がる。',
   },
   ancient_blade: {
     name: '古代王の剣', type: 'weapon', rank: 7, star: true, cat: 'sword', atk: 68, bonus: { agi: 3 }, price: 0, sell: 2600,
@@ -26,7 +26,7 @@ export const ITEMS_LAB = {
   },
   night_claw: {
     name: 'やみよのツメ', type: 'weapon', rank: 8, star: true, cat: 'claw', atk: 66, bonus: { agi: 6 }, price: 0, sell: 2800,
-    desc: 'くらやみの通路で光っていた、黒いツメ。やみの中でも、まよわずに敵をとらえる。',
+    desc: '暗闇の通路で光っていた、黒いツメ。やみの中でも、まよわずに敵をとらえる。',
   },
   ancient_star_staff: {
     name: '古代の星のつえ', type: 'weapon', rank: 8, star: true, cat: 'staff', atk: 26, bonus: { mag: 34, heal: 18 }, price: 0, sell: 2800,
@@ -50,23 +50,23 @@ export const ITEMS_LAB = {
   // ───── たのまれごとの ごほうび（★）─────
   star_reader_hat: {
     name: '星読みのぼうし', type: 'head', rank: 7, star: true, def: 16, bonus: { mag: 8, agi: 4 }, price: 0, sell: 1500,
-    desc: '星読みのナジュムがくれた、星のもようのとんがりぼうし。だれでも装備でき、魔力と素早さが上がる。',
+    desc: '星読みのナジュムがくれた、星の模様のとんがりぼうし。だれでも装備でき、魔力と素早さが上がる。',
   },
   ironwood_shield: {
     name: 'てつぼくのたて', type: 'shield', rank: 7, star: true, def: 36, resist: { fire: 0.9 }, price: 0, sell: 1600,
     desc: '古代の鉄木で、船大工のドックが作ったたて。鉄のようにかたく、軽い。',
   },
   whirl_clothes: {
-    name: 'うずしおの服', type: 'armor', rank: 7, star: true, armorType: 'cloth', def: 37, bonus: { agi: 6 }, resist: { ice: 0.9 }, price: 0, sell: 1600,
-    desc: '大ダコをしずめたお礼に、漁師のカイがくれた服。うずしおのもようで、だれでも装備できる。',
+    name: '渦潮の服', type: 'armor', rank: 7, star: true, armorType: 'cloth', def: 37, bonus: { agi: 6 }, resist: { ice: 0.9 }, price: 0, sell: 1600,
+    desc: '大ダコをしずめたお礼に、漁師のカイがくれた服。渦潮の模様で、だれでも装備できる。',
   },
   earth_charm: {
     name: '大地のお守り', type: 'acc', rank: 7, star: true, bonus: { def: 10, hp: 25 }, resist: { paralyze: 0.6 }, price: 0, sell: 1400,
     desc: 'はぐれゴーレムの体から出てきた、大地の色の石のお守り。守りとHPが上がり、マヒしにくくなる。',
   },
   ancient_bangle: {
-    name: '古代王のうでわ', type: 'acc', rank: 8, star: true, bonus: { atk: 6, def: 6, mag: 6, agi: 6 }, price: 0, sell: 2000,
-    desc: '古代都市の王のうでわ。学者ハサンが、石板の写しのお礼にくれた。力・守り・魔力・素早さが少しずつ上がる。',
+    name: '古代王の腕輪', type: 'acc', rank: 8, star: true, bonus: { atk: 6, def: 6, mag: 6, agi: 6 }, price: 0, sell: 2000,
+    desc: '古代都市の王の腕輪。学者ハサンが、石板の写しのお礼にくれた。力・守り・魔力・素早さが少しずつ上がる。',
   },
   scale_sword: {
     name: '竜うろこの剣', type: 'weapon', rank: 8, star: true, cat: 'sword', atk: 76, bonus: { def: 4 }, price: 0, sell: 3000,

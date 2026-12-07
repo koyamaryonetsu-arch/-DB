@@ -9,7 +9,7 @@ export const C8B_ABILITIES = {
   // ── ケロベロス ──
   m8n_kb_bite: {
     name: 'みつごのかみつき', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 0.45, hits: 3 }, cast: '{a}の3つの頭が、じゅんばんに、{t}にかみついた！', anim: 'b8n_bite',
+    effect: { type: 'phys', mult: 0.45, hits: 3 }, cast: '{a}の3つの頭が、順番に、{t}にかみついた！', anim: 'b8n_bite',
     desc: '3つの頭で、1人に3回かみつく。',
   },
   m8n_kb_fire: {
@@ -36,7 +36,7 @@ export const C8B_ABILITIES = {
   m8n_bf_rattle: {
     name: 'カタカタおどり', kind: 'monster', mp: 3, target: 'enemies',
     effect: { type: 'status', status: 'confuse', chance: 0.2, turns: [1, 2] }, cast: '{a}は、ホネをカタカタならして、躍り出した…', anim: 'b8n_rattle',
-    desc: 'ホネをならしておどり、敵みんなをこんらんさせることがある。',
+    desc: 'ホネをならしておどり、敵みんなを混乱させることがある。',
   },
   // ── ビリクラゲ ──
   m8n_bj_zap: {
@@ -57,7 +57,7 @@ export const C8B_ABILITIES = {
   },
   // ── 青火のたましい ──
   m8n_bs_flame: {
-    name: 'たましいの青火', kind: 'monster', mp: 3, target: 'enemy',
+    name: '魂の青火', kind: 'monster', mp: 3, target: 'enemy',
     effect: { type: 'magic', base: [136, 156], thr: 99, element: 'fire' }, cast: '{a}が、青い火を、{t}にとばした！', anim: 'b8n_flame',
     desc: '青い火をとばし、1人に炎の大きなダメージ。',
   },
@@ -79,7 +79,7 @@ export const C8B_ABILITIES = {
   },
   m8n_hy_heads: {
     name: 'たくさんの頭', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.45, hits: 2 }, cast: '{a}の頭が、いくつも、いっせいにおそいかかった！', anim: 'b8n_heads',
+    effect: { type: 'phys', mult: 0.45, hits: 2 }, cast: '{a}の頭が、いくつも、一斉におそいかかった！', anim: 'b8n_heads',
     desc: 'たくさんの頭で、敵みんなを2回かむ。',
   },
   m8n_hy_regrow: {
@@ -123,7 +123,7 @@ export const C8B_ABILITIES = {
   },
   m8i_fuse: {
     name: 'ばけばけ大がったい', kind: 'monster', target: 'enemies',
-    effect: { type: 'c8bFuse' }, cast: '{a}「いくぞ、あいぼう！ばけばけ…大がったい！」', anim: 'b8i_fuse',
+    effect: { type: 'c8bFuse' }, cast: '{a}「いくぞ、相棒！ばけばけ…大がったい！」', anim: 'b8i_fuse',
     desc: '2ひきで大きなおばけにばけ、敵みんなに大ダメージ。身を守ると半分になる。',
   },
   m8i_quarrel: {
@@ -134,7 +134,7 @@ export const C8B_ABILITIES = {
   m8i_panic: {
     name: 'あたふた', kind: 'monster', target: 'self',
     effect: { type: 'c8bPanic' }, cast: '{a}「うわわわ！あいぼうが…！どうしよう、どうしよう！」', anim: 'b8i_panic',
-    desc: 'あいぼうがたおれて、あわてている。何もできない。',
+    desc: '相棒がたおれて、あわてている。何もできない。',
   },
   m8i_rage: {
     name: 'カンカン', kind: 'monster', target: 'self',
@@ -144,7 +144,7 @@ export const C8B_ABILITIES = {
   m8i_solo: {
     name: 'ひとりばけばけ', kind: 'monster', target: 'enemies',
     effect: { type: 'c8bSolo' }, cast: '{a}「ひとりでも、ばけてやる！ばけばけ…！」', anim: 'b8i_solo',
-    desc: 'ひとりで大きくばけて、敵みんなに大ダメージ。',
+    desc: '一人で大きくばけて、敵みんなに大ダメージ。',
   },
 
   // ── よみの王ハデロス（1だんめ: 青い 炎）──
@@ -166,17 +166,17 @@ export const C8B_ABILITIES = {
   m8h_contract: {
     name: 'たましいのけいやく', kind: 'monster', target: 'enemy',
     effect: { type: 'c8bContract' }, cast: '{a}「さあ、ここにサインを。だいじょうぶ、ちょっとした、けいやくさ…」', anim: 'b8h_contract',
-    desc: '1人にけいやくしょをつけ、HPをすいとる。炎で、けいやくしょがもえる。',
+    desc: '1人に契約しょをつけ、HPをすいとる。炎で、契約しょがもえる。',
   },
   m8h_soul: {
     name: 'たましいをいただく', kind: 'monster', target: 'enemy',
-    effect: { type: 'c8bSoul' }, cast: '{a}「けいやくの時間だ。たましいを、いただくよ！」', anim: 'b8h_soul',
-    desc: 'けいやくした人のたましいをとって、たおす。',
+    effect: { type: 'c8bSoul' }, cast: '{a}「契約の時間だ。魂を、いただくよ！」', anim: 'b8h_soul',
+    desc: '契約した人の魂をとって、たおす。',
   },
   m8h_hot: {
     name: 'あちちっ', kind: 'monster', target: 'self',
     effect: { type: 'c8bHot' }, cast: '{a}「あちちちっ！けいやくしょが、もえちまった！」', anim: 'b8h_hot',
-    desc: 'けいやくしょがもえて、あわてている。動けない。',
+    desc: '契約しょがもえて、あわてている。動けない。',
   },
   m8h_anger: {
     name: 'おこったハデロス', kind: 'monster', target: 'self',

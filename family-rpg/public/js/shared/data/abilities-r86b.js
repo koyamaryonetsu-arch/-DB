@@ -70,12 +70,12 @@ export const R86B_ABILITIES = {
   kon_tonaeru: {
     name: '混沌のとなえ', kana: 'こんとんのとなえ', kind: 'skill', spellLike: true, job: 'chaos_gunshi', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'r85aChant' },
-    desc: 'じっくり呪文をとなえる。自分は「となえている」になり、いちばん強い呪文がうてる。ふつうの呪文をうつと、その呪文が強くなる。半分の確率で早口になり、すぐに動ける。3回動くと消える。', cast: '{a}は、白と黒の光の中で、呪文をとなえ始めた…', anim: 'r86b_chant',
+    desc: 'じっくり呪文をとなえる。自分は「となえている」になり、一番強い呪文がうてる。ふつうの呪文をうつと、その呪文が強くなる。半分の確率で早口になり、すぐに動ける。3回動くと消える。', cast: '{a}は、白と黒の光の中で、呪文をとなえ始めた…', anim: 'r86b_chant',
   },
   kon_dashin: {
     name: '打神べん・爆風', kana: 'だしんべんばくふう', kind: 'spell', job: 'chaos_gunshi', mp: 18, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [128, 148], thr: 90 },
-    desc: '風のむちに、ばくはつの呪文をのせてふる。敵全体に風の大ダメージ。', cast: '{a}「打神べん・爆風！」', anim: 'r86b_whip',
+    desc: '風のむちに、爆発の呪文をのせてふる。敵全体に風の大ダメージ。', cast: '{a}「打神べん・爆風！」', anim: 'r86b_whip',
   },
   kon_ragna: {
     name: '混沌のやいば', kana: 'こんとんのやいば', kind: 'spell', job: 'chaos_gunshi', mp: 34, target: 'enemy',
@@ -90,12 +90,12 @@ export const R86B_ABILITIES = {
   kon_dragslave: {
     name: 'ドラグ・スレイブ・大風', kana: 'どらぐすれいぶたいふう', kind: 'spell', job: 'chaos_gunshi', mp: 38, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [290, 322], thr: 88, r85aBig: true },
-    desc: '先に「となえる」と使える、大風をまきこんだ大ばくはつ。敵全体に特大のダメージ。うつと、となえた力は消える。', cast: '{a}「たそがれよりも暗きもの、大風とともに…ドラグ・スレイブ！」', anim: 'r86b_dragslave',
+    desc: '先に「となえる」と使える、大風をまきこんだ大爆発。敵全体に特大のダメージ。うつと、となえた力は消える。', cast: '{a}「たそがれよりも暗きもの、大風とともに…ドラグ・スレイブ！」', anim: 'r86b_dragslave',
   },
   kon_minna: {
     name: 'みんなでとなえる', kana: 'みんなでとなえる', kind: 'skill', spellLike: true, job: 'chaos_gunshi', mp: 26, target: 'allies', role: 'sup',
     effect: { type: 'r86bChantAll' },
-    desc: '軍師の号令で、仲間全員がいっしょに呪文をとなえる。仲間全員が「となえている」になる。いちばん強い呪文がうてたり、ふつうの呪文が強くなったりする。大魔法の時間なら、受けるダメージも下がる。', cast: '{a}「みんな、声を合わせて！」', anim: 'r86b_minna',
+    desc: '軍師の号令で、仲間全員がいっしょに呪文をとなえる。仲間全員が「となえている」になる。一番強い呪文がうてたり、ふつうの呪文が強くなったりする。大魔法の時間なら、受けるダメージも下がる。', cast: '{a}「みんな、声を合わせて！」', anim: 'r86b_minna',
   },
   chaos_gunshi_sig: {
     name: '太極・ギガ・スレイブ', kana: 'たいきょくぎがすれいぶ', kind: 'spell', job: 'chaos_gunshi', mp: 46, target: 'enemies',

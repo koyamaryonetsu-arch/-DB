@@ -38,7 +38,7 @@ function sameLine(cmp) {
   const s = cmp.cand?.same;
   if (!s) return '';
   if (s.none) return '<div class="eqc-same muted">この装備は店の品（★1）なので、きたえられない。</div>';
-  const cap = s.capped ? `いちばん上の${esc(s.label)}まで` : `今の装備と同じだけ（${esc(cmp.cur.label)}）`;
+  const cap = s.capped ? `一番上の${esc(s.label)}まで` : `今の装備と同じだけ（${esc(cmp.cur.label)}）`;
   const vals = cmp.rows.filter((r) => r.candSame || r.curNow).map((r) => `<span class="eqc-sv">${esc(r.n)}${signed(r.candSame)}${arrow(r.dSame)}</span>`).join('');
   return `<div class="eqc-same"><div class="eqc-same-h">${cap}きたえると</div><div class="eqc-same-v">${vals}</div></div>`;
 }

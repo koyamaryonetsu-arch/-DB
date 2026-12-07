@@ -17,7 +17,7 @@ import { MONARENA_EXTRA, monArenaPickTeam, monArenaTeamCards, monArenaCss } from
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const evenText = (even) => (even ? 'レベルをそろえる' : 'そのままの強さ');
 const EVEN_NOTE = '「そのままの強さ」…おたがい、今のレベルのままで戦う。\n「レベルをそろえる」…両方の魔物が、みんな同じレベルになって戦う。小さい子の魔物でも、いい勝負！';
-const HINT = '家族と2人で闘技場に来て、その場で対戦を申し込む。\n相手が「受ける」と、おたがいに4ひきを選んで、コマンドを選んで戦うよ。\n（「めいれいさせろ」の魔物は、自分でコマンドを選ぶ）';
+const HINT = '家族と2人で闘技場に来て、その場で対戦を申し込む。\n相手が「受ける」と、おたがいに4ひきを選んで、コマンドを選んで戦うよ。\n（「命令させろ」の魔物は、自分でコマンドを選ぶ）';
 // 知らせが こない 時間（これより 長いと 通信が とぎれたと 見る。サーバーは 2.5びょうごとに 送る）
 const LOST_MS = 9000;
 
@@ -409,7 +409,7 @@ async function acceptFlow(game, id) {
     if (ct.closed) return quietCancel(game, id);
     if (!st?.ok) {
       await svcLive(game, { op: 'cancel', id });
-      await ct.say('ごめんね、今は受付のじゅんびをしているところなんだ。');
+      await ct.say('ごめんね、今は受付の準備をしているところなんだ。');
       await ct.tap(2400);
       ct.close();
       return;

@@ -92,7 +92,7 @@ export async function gachaUI(game, data) {
     last = Math.max(0, items.findIndex((x) => x.value === cmd.value));
     const id = cmd.value;
     if (workOf(id)?.done) {
-      await ct.say(`${workOf(id).name}の品は、全部そろった！\nもう回さなくてもだいじょうぶだよ。`);
+      await ct.say(`${workOf(id).name}の品は、全部そろった！\nもう回さなくても大丈夫だよ。`);
       await ct.tap(2000);
       line = 'ほかの作品にする？';
       continue;

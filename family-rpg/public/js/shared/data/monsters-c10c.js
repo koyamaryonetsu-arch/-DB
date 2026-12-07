@@ -53,7 +53,7 @@ export const MONSTERS_C10C = {
     race: 'spirit', size: 's', flying: true, region: 6,
     resist: { bolt: 0, wind: 1.4, ice: 1.1, fire: 0.8, light: 1.0, dark: 1.0, poison: 0, sleep: 0.4, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_staff', 80] },
     actions: [{ w: 3, id: 'm10c_pf_bolt' }, { w: 2, id: 'm10c_pf_rain', cond: 'notRecent:m10c_pf_rain' }, { w: 1, id: 'attack' }],
-    desc: 'むらさきにゴロゴロ鳴る、小さな雷雲。いなずまをおとしてくる。風がよく効き、雷はまったく効かない。',
+    desc: 'むらさきにゴロゴロ鳴る、小さな雷雲。稲妻をおとしてくる。風がよく効き、雷はまったく効かない。',
   },
   // うき石クラゲ: 小石を かかえて 空に うかぶ クラゲ（新しい 絵）
   c10c_jelly: {
@@ -165,7 +165,7 @@ export const MONSTERS_C10C = {
       monK: { hp: 0.0055, atk: -0.0034 },
     },
     actions: [{ w: 3, id: 'm10y_cold' }, { w: 2, id: 'm10y_shard', cond: 'notRecent:m10y_shard' }, { w: 2, id: 'm10y_mantle' }],
-    desc: '銀のかみに、こい色のマント。ひたいに、小さな灰色の星。星の光を集める、ふしぎな少年。',
+    desc: '銀のかみに、こい色のマント。ひたいに、小さな灰色の星。星の光を集める、不思議な少年。',
   },
 };
 

@@ -45,9 +45,9 @@ export function decodeSync(text) {
   try {
     json = unpack(rest.slice(9));
   } catch {
-    return { ok: false, reason: 'データがとちゅうで切れているみたい' };
+    return { ok: false, reason: 'データが途中で切れているみたい' };
   }
-  if (hash(json) !== rest.slice(0, 8)) return { ok: false, reason: 'データがとちゅうで切れているみたい' };
+  if (hash(json) !== rest.slice(0, 8)) return { ok: false, reason: 'データが途中で切れているみたい' };
   try {
     const data = JSON.parse(json);
     if (!isObj(data) || !Array.isArray(data.chars)) return { ok: false, reason: 'データがこわれているみたい' };

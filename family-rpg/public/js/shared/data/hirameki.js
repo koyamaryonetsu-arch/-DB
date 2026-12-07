@@ -119,7 +119,7 @@ export const HIRA_ABILITIES = {
   hk_koori_ya: {
     name: '氷の矢', kana: 'こおりのや', kind: 'spell', job: 'mage', mp: 5, target: 'enemy', hirameki: true,
     effect: { type: 'magic', element: 'ice', base: [30, 40], thr: 20, status: { status: 'paralyze', chance: 0.15, turns: [1, 2], quiet: true } },
-    desc: 'するどい氷の矢で1体をつらぬく。こおりついて動けなくなることがある。',
+    desc: 'するどい氷の矢で1体をつらぬく。凍りついて動けなくなることがある。',
     cast: '{a}は氷の矢を放った！', anim: 'ice_arrow',
   },
   // ───────────── 旅芸人 ─────────────

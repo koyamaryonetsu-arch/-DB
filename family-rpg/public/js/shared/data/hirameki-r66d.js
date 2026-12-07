@@ -16,7 +16,7 @@ export const HIRA_R66D_ABILITIES = {
   hi_gx_hato: sk('gekka', {
     name: '満月のハトのパレード', kana: 'まんげつのはとのぱれーど', mp: 22, target: 'enemies',
     effect: { type: 'phys', mult: 1.0, hits: 2 },
-    desc: 'シルクハットから、白いハトがつぎつぎに飛び出す。敵全体に2回ダメージ。', cast: '{a}がシルクハットをひっくり返すと、ハトの大パレード！', anim: 'r33_hat_trick',
+    desc: 'シルクハットから、白いハトが次々に飛び出す。敵全体に2回ダメージ。', cast: '{a}がシルクハットをひっくり返すと、ハトの大パレード！', anim: 'r33_hat_trick',
   }),
   hi_gx_joker: sk('gekka', {
     name: 'ジョーカーのトリック', kana: 'じょーかーのとりっく', mp: 20, target: 'enemy',

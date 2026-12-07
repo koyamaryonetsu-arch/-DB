@@ -62,9 +62,9 @@ export const R82B_ABILITIES = {
     desc: '刀に、ぱちぱちと雷の力をためる。次の攻撃の威力が2倍になる。', cast: '{a}の刀に、ぱちぱちと雷がたまっていく…！', anim: 'charge',
   },
   rj_inazuma: {
-    name: 'いなずま風車', kana: 'いなずまかざぐるま', kind: 'skill', job: 'raijin_sword', mp: 7, target: 'group',
+    name: '稲妻風車', kana: 'いなずまかざぐるま', kind: 'skill', job: 'raijin_sword', mp: 7, target: 'group',
     effect: { type: 'phys', mult: 1.1, element: 'bolt', yb: 'fix' },
-    desc: 'いなずまをまとって、くるくる回る。同じ種類の敵をまとめて切る。雷のダメージ。', cast: '{a}は、いなずまをまとって回った！', anim: 'r82b_whirl',
+    desc: '稲妻をまとって、くるくる回る。同じ種類の敵をまとめて切る。雷のダメージ。', cast: '{a}は、稲妻をまとって回った！', anim: 'r82b_whirl',
   },
   rj_shibire: {
     name: 'しびれ斬り', kana: 'しびれぎり', kind: 'skill', job: 'raijin_sword', mp: 7, target: 'enemy',
@@ -121,7 +121,7 @@ export const R82B_ABILITIES = {
     desc: '竜神けんにやどる、竜神の光で切る。敵1体に光の大ダメージ。', cast: '{a}の竜神の太刀！', anim: 'r82b_slash',
   },
   ry_kyodai: {
-    name: '金色の玉・きょだい化', kana: 'こんじきのたまきょだいか', kind: 'skill', job: 'ryujin_samurai', mp: 16, target: 'self', role: 'sup',
+    name: '金色の玉・巨大化', kana: 'こんじきのたまきょだいか', kind: 'skill', job: 'ryujin_samurai', mp: 16, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def'], mult: 1.3, dur: 40 }, { type: 'kyodai', left: 4 }] },
     desc: '金色の玉の力で、体がぐんぐん大きくなる。自分の攻撃力と守備力が上がり、しばらくのあいだ、この系統の剣の技が敵全体にとどく。', cast: '{a}は、金色の玉をはめた！体がぐんぐん大きくなる！', anim: 'r82b_kyodai',
   },

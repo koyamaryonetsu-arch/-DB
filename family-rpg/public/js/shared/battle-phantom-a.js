@@ -41,7 +41,7 @@ export function phantomAPhys(b, c, a, cmd, ev, powMult, targets) {
   if (crew) {
     const n = aliveAllies(b, c).length;
     eff.mult = (eff.mult || 1) * (1 + crew * Math.max(0, n - 1));
-    ev.lines.push(n >= 2 ? `仲間${n}人の力が、1つになった！` : 'ひとりでも、王の心は折れない！');
+    ev.lines.push(n >= 2 ? `仲間${n}人の力が、1つになった！` : '一人でも、王の心は折れない！');
     ev.crew = n;
   }
   if (ki) {

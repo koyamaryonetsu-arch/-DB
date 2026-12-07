@@ -20,7 +20,7 @@ const pick = (pred) => Object.keys(ITEMS).find((k) => !ITEMS[k].base && !isShopG
 const SWORD = pick((it) => it.type === 'weapon' && (it.rank || 1) >= 5);
 const char = (cap = 0) => ({ alchemy: { cap: cap ? { [SWORD]: cap } : {} } });
 
-test('第65回 限界とっぱ: 装備が ある・名前に ★・1回 きたえた ぶん 強い', () => {
+test('第65回 限界突破: 装備が ある・名前に ★・1回 きたえた ぶん 強い', () => {
   const lim = upgradeLimit(ITEMS[SWORD]);
   for (let k = 1; k <= LB_MAX; k++) {
     const it = ITEMS[lbId(SWORD, lim, k)];
@@ -37,7 +37,7 @@ test('第65回 限界とっぱ: 装備が ある・名前に ★・1回 きた�
   assert.equal(fxSlots({}, lbId(SWORD, lim, 1)), 2);
 });
 
-test('第65回 限界とっぱ: 鍛冶屋（上限まで → 限界の石。★3 まで。★の まま きたえられる）', () => {
+test('第65回 限界突破: 鍛冶屋（上限まで → 限界の石。★3 まで。★の まま きたえられる）', () => {
   const c = char();
   const lim = maxPlus(SWORD, c);
   assert.ok(lim > 0);
@@ -62,7 +62,7 @@ test('第65回 限界とっぱ: 鍛冶屋（上限まで → 限界の石。★3
   assert.equal(canLimitBreak(shop, c), false);
 });
 
-test('第65回 限界とっぱ: 錬金がま（回数を ぜんぶ ふやした あと、上限まで きたえた 物 2つ）', () => {
+test('第65回 限界突破: 錬金がま（回数を 全部 ふやした あと、上限まで きたえた 物 2つ）', () => {
   const lim = upgradeLimit(ITEMS[SWORD]);
   const top = lim + CAP_UP_MAX;
   // 回数を ふやす うちは 今まで どおり
@@ -79,7 +79,7 @@ test('第65回 限界とっぱ: 錬金がま（回数を ぜんぶ ふやした 
   assert.equal(matchPot([upgradeId(SWORD, lim), lbId(SWORD, lim, 1)], char(0)).out, lbId(SWORD, lim, 1));
 });
 
-test('第65回 限界の石: 入手先（宝の地図 Lv30〜・闘技場 9・10・ひみつのダンジョン 30階〜・第7章の ボス）', () => {
+test('第65回 限界の石: 入手先（宝の地図 Lv30〜・闘技場 9・10・秘密のダンジョン 30階〜・第7章の ボス）', () => {
   assert.equal(ITEMS[LIMIT_STONE].type, 'mat');
   let got = 0;
   for (let i = 0; i < 400; i++) if (chestLoot(makeRng(i + 1), 32, 'bossA').item === LIMIT_STONE) got++;
@@ -97,7 +97,7 @@ test('第65回 限界の石: 入手先（宝の地図 Lv30〜・闘技場 9・10
   for (const s of src) assert.ok(sourceText(s).length > 0);
 });
 
-test('第65回 限界とっぱ: 漢字の きまり', () => {
+test('第65回 限界突破: 漢字の きまり', () => {
   for (const f of gameFiles().filter((x) => /forge|alchemy|gear-fx|item-sources|items-forge/.test(x))) {
     const bad = checkFile(f).filter((p) => p.kind !== 'kana');
     assert.deepEqual(bad, [], f);
@@ -124,7 +124,7 @@ const svc = (bot, msg) => {
   return bot.msgs.filter((m) => m.t === 'svcRes').pop();
 };
 
-test('第65回 限界とっぱ: 鍛冶屋で 装備している 物を ★1 に（強く なる・効果 2つ）', async () => {
+test('第65回 限界突破: 鍛冶屋で 装備している 物を ★1 に（強く なる・効果 2つ）', async () => {
   const { bot, c } = await solo();
   const lim = upgradeLimit(ITEMS.flame_sword);
   const top = upgradeId('flame_sword', lim);
@@ -145,7 +145,7 @@ test('第65回 限界とっぱ: 鍛冶屋で 装備している 物を ★1 に�
   assert.match(no.text, /素材が足りない/);
 });
 
-test('第65回 限界とっぱ: 錬金がまで 上限まで きたえた 同じ 物 2つ → ★1', async () => {
+test('第65回 限界突破: 錬金がまで 上限まで きたえた 同じ 物 2つ → ★1', async () => {
   const { world, bot, c } = await solo();
   addItem(c, ALCHEMY_POT, 1);
   c.flags[POT_FLAG] = true;
@@ -154,7 +154,7 @@ test('第65回 限界とっぱ: 錬金がまで 上限まで きたえた 同じ
   c.items.push({ id: upgradeId('flame_sword', top), n: 2 });
   const put = svc(bot, { kind: 'alchemy', action: 'put', ids: [upgradeId('flame_sword', top), upgradeId('flame_sword', top)] });
   assert.equal(put.ok, true, put.text);
-  assert.match(put.text, /限界とっぱ/);
+  assert.match(put.text, /限界突破/);
   alchemySteps(world, bot.s, 99);
   assert.equal(itemCount(c, lbId('flame_sword', top, 1)), 1);
   assert.equal(itemCount(c, upgradeId('flame_sword', top)), 0);

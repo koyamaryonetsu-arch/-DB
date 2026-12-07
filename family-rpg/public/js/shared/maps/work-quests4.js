@@ -54,10 +54,10 @@ const WORK4_NPCS = [
   ['fq_esp_v2', '島のはしの見張り', 'hanebito_guard', 'fq_esp_v2', 'kumoi', 62, 36, { show: SHOWN }],
   ['fq_esp_v3', '雲つりのおじいさん', 'fq_cloud_fisher', 'fq_esp_v3', 'kumoi', 54, 39, { show: SHOWN }],
   // 26. 王家のピラミッドの 前の 広場: はっくつ隊の 隊長・はっくつの あな（いつも ある）・けがを した 人・料理番・見習いの 子ども
-  ['fq_dig_host', 'はっくつ隊の隊長ザイナブ', 'fq_dig_boss', 'fq_dig_host', 'south', 98, 104, { show: SHOWN }],
+  ['fq_dig_host', '発掘隊の隊長ザイナブ', 'fq_dig_boss', 'fq_dig_host', 'south', 98, 104, { show: SHOWN }],
   ['fq_dig_hole', 'はっくつのあな', 'mon:fq_dig_hole', 'fq_dig_hole', 'south', DIG_SPOT.x, DIG_SPOT.y, { show: SHOWN, fixed: true }],
   ['fq_dig_v1', 'けがをしたはっくつ隊の人', 'desert_elder', 'fq_dig_v1', 'south', 94, 101, { show: SHOWN }],
-  ['fq_dig_v2', 'はっくつ隊の料理番', 'fq_dig_cook', 'fq_dig_v2', 'south', 102, 103, { show: SHOWN }],
+  ['fq_dig_v2', '発掘隊の料理番', 'fq_dig_cook', 'fq_dig_v2', 'south', 102, 103, { show: SHOWN }],
   ['fq_dig_v3', '見習いの子どもアミン', 'desert_kid', 'fq_dig_v3', 'south', 110, 99, { show: SHOWN, wander: 1 }],
 ];
 export const WORK4_NPC_IDS = WORK4_NPCS.map((r) => r[0]);

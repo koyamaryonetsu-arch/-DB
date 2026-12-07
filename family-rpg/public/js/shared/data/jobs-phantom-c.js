@@ -11,7 +11,7 @@ export const PHANTOM_JOBS_C = {
   // 宇宙一のおかん: しかられた 敵は 反省して しばらく 動かない。家族を いやす
   cosmic_okan: {
     id: 'cosmic_okan', name: '宇宙一のおかん', kana: 'うちゅういちのおかん', short: '宇宙おかん', tier: 4, req: ['saikyo_okan', 'homeroom_3b'], family: 'tech', color: '#e8a020',
-    desc: '星の数ほど家族を見守ってきた、宇宙でいちばんのおかん。最強のおかんと3年B組の担任をきわめ、敵を弱くする技と回復をたくさん使った者だけがなれる。しかられた敵は反省して、しばらく動けない。ごはんと愛で家族みんなをいやす。',
+    desc: '星の数ほど家族を見守ってきた、宇宙で一番のおかん。最強のおかんと3年B組の担任をきわめ、敵を弱くする技と回復をたくさん使った者だけがなれる。しかられた敵は反省して、しばらく動けない。ごはんと愛で家族みんなをいやす。',
     mods: { hp: 1.75, mp: 1.55, str: 1.6, def: 1.6, agi: 1.3, mag: 1.45, heal: 1.8 },
     weapons: ['staff', 'axe', 'fan', 'none'], shield: true, armor: ['cloth', 'robe'], helm: true,
     perLv: { hp: 1.5, heal: 1.5, def: 0.5 },
@@ -19,8 +19,8 @@ export const PHANTOM_JOBS_C = {
   },
   // 破壊と創造の神: 敵を 消して、味方の 装備を 作りかえる
   chaos_creator: {
-    id: 'chaos_creator', name: 'はかいと創造の神', kana: 'はかいとそうぞうのかみ', short: 'はかい創造', tier: 4, req: ['hakaishin', 'creator'], family: 'phys', color: '#7a3ab8',
-    desc: 'こわすことと作ることを、両手で同時にあやつる神。はかい神とクリエイターをきわめ、1回で5000をこえる大ダメージを何度もあたえた者だけがなれる。敵をまっさらに消して、仲間の装備を新しく作り替える。',
+    id: 'chaos_creator', name: '破壊と創造の神', kana: 'はかいとそうぞうのかみ', short: '破壊創造', tier: 4, req: ['hakaishin', 'creator'], family: 'phys', color: '#7a3ab8',
+    desc: 'こわすことと作ることを、両手で同時にあやつる神。破壊神とクリエイターをきわめ、1回で5000をこえる大ダメージを何度もあたえた者だけがなれる。敵をまっさらに消して、仲間の装備を新しく作り替える。',
     mods: { hp: 1.9, mp: 1.45, str: 2.15, def: 1.6, agi: 1.7, mag: 1.6, heal: 1.0 },
     weapons: ['none', 'claw', 'axe', 'staff'], shield: false, armor: ['cloth', 'gi', 'robe'], helm: true,
     perLv: { hp: 2, str: 1.5, mag: 0.5 },
@@ -49,8 +49,8 @@ export const PHANTOM_JOBS_C = {
 
 // 神殿の うわさ（JOB_HINTS に まぜる。幻の書・酒場の うわさは F の data/phantom.js）
 export const PHANTOM_HINTS_C = {
-  cosmic_okan: '最強のおかんと3年B組の担任をきわめ、しかって、いやしつづけた者は、宇宙でいちばんのおかんになれるらしい…',
-  chaos_creator: 'はかい神とクリエイターをきわめ、とてつもない一撃を何度も出した者は、こわして作る神になれるらしい…',
+  cosmic_okan: '最強のおかんと3年B組の担任をきわめ、しかって、いやしつづけた者は、宇宙で一番のおかんになれるらしい…',
+  chaos_creator: '破壊神とクリエイターをきわめ、とてつもない一撃を何度も出した者は、こわして作る神になれるらしい…',
   dream_stadium: '京急の社長と野球界の殿堂入りをきわめ、電車と速球をたくさん使った者は、夢のスタジアムへの線路をひけるらしい…',
   weather_god: '天候をあやつる者と天地雷鳴士をきわめ、晴れも雨もかみなりもよび続けた者は、空の神になれるらしい…',
 };

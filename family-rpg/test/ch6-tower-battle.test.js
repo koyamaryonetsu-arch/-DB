@@ -133,7 +133,7 @@ test('魔物: 新しい 絵の 魔物は 3しゅ ＋ カリヨン（4しゅ ま�
   assert.equal(ABILITIES[BELL].effect.type, 'crBell');
 });
 
-test('色違い: 時のいせきの からくりの 魔物の「ぜんまい」（新しい しゅるい clock）と ゴールドころがり歯車。仲間に ならない・絵が ある', () => {
+test('色違い: 時の遺跡の からくりの 魔物の「ぜんまい」（新しい しゅるい clock）と ゴールドころがり歯車。仲間に ならない・絵が ある', () => {
   assert.ok(VARIANT_KINDS.clock && VARIANT_KINDS.clock.prefix === 'ぜんまい' && VARIANT_KINDS.clock.exp > 1);
   const kinds = TOKEI_VARIANTS.map((v) => variantOf(v));
   assert.deepEqual(kinds.map((k) => k.base), ['chrono_knight', 'clock_spider', 'pendulum_bat', 'gear_beetle', 'cog_roller']);
@@ -343,7 +343,7 @@ test('オート: ふつうの オートは かねが 自分の 次の 番より 
 });
 
 // ───────────── シミュレーション ─────────────
-test('シミュレーション: tools/sim-ch6.mjs の bell（超級職 4人・その ころの ★装備）。さいごまで 戦える・知っている 人は かねの 前に 守る', { timeout: 300000 }, () => {
+test('シミュレーション: tools/sim-ch6.mjs の bell（超級職 4人・その ころの ★装備）。最後まで 戦える・知っている 人は かねの 前に 守る', { timeout: 300000 }, () => {
   assert.equal(CH6_LV.bell, 65);
   assert.deepEqual(ch6Party('bell', 65).map((c) => c.job), ['hero', 'daikenja', 'god_hand', 'high_priest']);
   for (const [job, k] of Object.entries(CH6_KIT.bell)) for (const id of k) assert.ok(id === null || (ITEMS[id] && canEquip(job, id)), `${job}: ${id}`);
@@ -358,7 +358,7 @@ test('シミュレーション: tools/sim-ch6.mjs の bell（超級職 4人・�
   assert.ok(auto.rings >= 1 && auto.duals === 0, JSON.stringify(auto));
 });
 
-test('きまった 戦い carillon: 台本の ["showMon", "carillon"] → ["battle", "carillon"] と おなじ（背景・曲・ボス・かねの しるし）。さいごまで 動く', { timeout: 180000 }, async () => {
+test('きまった 戦い carillon: 台本の ["showMon", "carillon"] → ["battle", "carillon"] と おなじ（背景・曲・ボス・かねの しるし）。最後まで 動く', { timeout: 180000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(65), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();
@@ -406,7 +406,7 @@ test('ゲストの リオン（RION_GUEST）: 最初の 紋章の 勇者・剣�
 });
 
 // ───────────── 品 ─────────────
-test('宝箱: 時計塔 1〜5階に 2つずつ。ぜんぶ ランク10の ★5（オレンジ）。上の 階ほど 強い・星めぐりの古道より 少し 上', () => {
+test('宝箱: 時計塔 1〜5階に 2つずつ。全部 ランク10の ★5（オレンジ）。上の 階ほど 強い・星めぐりの古道より 少し 上', () => {
   const all = Object.values(TOWER_TREASURE_FLOORS).flat();
   assert.equal(new Set(all).size, 10);
   for (const id of all) {
@@ -430,7 +430,7 @@ test('宝箱: 時計塔 1〜5階に 2つずつ。ぜんぶ ランク10の ★5�
   }
 });
 
-test('ボスの 品: カリヨンは かならず 1人 1つの ★5（レア度3）と いちばん めずらしい 色の ★5の オノ。ペンデュラの 品より 強い', () => {
+test('ボスの 品: カリヨンは かならず 1人 1つの ★5（レア度3）と 一番 めずらしい 色の ★5の オノ。ペンデュラの 品より 強い', () => {
   const [acc, weapon] = TOKEI_DROPS.carillon;
   assert.deepEqual(MONSTERS.carillon.drops.boss, [acc]);
   assert.deepEqual(MONSTERS.carillon.drops.rare, [weapon, 1]);
@@ -451,7 +451,7 @@ test('ボスの 品: カリヨンは かならず 1人 1つの ★5（レア度3
   const bsum = (it) => Object.values(it.bonus || {}).reduce((s, v) => s + Math.max(0, v), 0);
   assert.ok(bsum(ITEMS.p6r_pendulum_charm) < bsum(a), `${bsum(ITEMS.p6r_pendulum_charm)} < ${bsum(a)}`);
   const top = Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === 'axe' && !it.base && !it.work && !ITEMS_C7[id] && !ITEMS_C7S[id] && !ITEMS_C7I[id] && !ITEMS_C8A[id] && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !it.tmStep).sort((x, y) => y[1].atk - x[1].atk)[0][0];
-  assert.equal(top, weapon, 'いちばん 強い オノ');
+  assert.equal(top, weapon, '一番 強い オノ');
 });
 
 // ───────────── 絵 ─────────────
@@ -498,7 +498,7 @@ test('絵: 新しい 魔物 3しゅと カリヨン（パレットの 中・は�
   assert.ok(MONSTER_ART.carillon.npc > 0, 'フィールドの 大きな NPC にも（台本の showMon）');
 });
 
-test('絵: 戦いの 背景 tokei と エフェクト（新しい 技 ぜんぶ。battlefx-ch5 → … → battlefx-road → battlefx-tokei）', () => {
+test('絵: 戦いの 背景 tokei と エフェクト（新しい 技 全部。battlefx-ch5 → … → battlefx-road → battlefx-tokei）', () => {
   assert.deepEqual(Object.keys(TOKEI_BG), ['tokei']);
   const calls = [];
   const ctx = new Proxy({}, {

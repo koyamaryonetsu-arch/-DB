@@ -263,7 +263,7 @@ export function c8cPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8cFireLeft?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に、ギガほのお…！身を守るか、オノをたたけ！', 'danger');
+    scene.banner('！次に、ギガ炎…！身を守るか、オノをたたけ！', 'danger');
   }
   if (ev.c8cGigaFire) {
     scene.shake?.(1000, 10);

@@ -192,17 +192,17 @@ export function c7iPresent(scene, ev, fx, anim, actor) {
   const names = (ids) => (ids || []).map(nameOf).filter(Boolean).join('と');
   if (ev.c7iCurse?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に百年ねむりののろい…！身を守れ！', 'danger');
+    scene.banner('！次に百年ねむりの呪い…！身を守れ！', 'danger');
   }
   if (ev.c7iSleep) {
     if (ev.c7iSleep.safe?.length && !ev.c7iSleep.slept?.length) {
       g.audio.sfx('sparkle');
-      scene.banner('みんな、のろいを跳ね返した！', 'combo');
-    } else scene.banner(ev.c7iSleep.slept?.length ? `${names(ev.c7iSleep.slept)}がねむってしまった…！` : 'のろいは、だれにも効かなかった！', ev.c7iSleep.slept?.length ? 'danger' : 'combo');
+      scene.banner('みんな、呪いを跳ね返した！', 'combo');
+    } else scene.banner(ev.c7iSleep.slept?.length ? `${names(ev.c7iSleep.slept)}がねむってしまった…！` : '呪いは、だれにも効かなかった！', ev.c7iSleep.slept?.length ? 'danger' : 'combo');
   }
   if (ev.c7iBreak) {
     g.audio.sfx('crit');
-    scene.banner('いばらのかべをこわした！今なら魔女にダメージがとどく！', 'combo');
+    scene.banner('茨のかべをこわした！今なら魔女にダメージがとどく！', 'combo');
   }
   if (ev.c7iRegrow) scene.banner('また、いばらのかべがのびてきた…！', 'danger');
   if (ev.c7iDragon) {

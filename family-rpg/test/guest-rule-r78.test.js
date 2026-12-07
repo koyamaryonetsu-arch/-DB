@@ -68,8 +68,8 @@ function check(id, label, fam) {
   const top = Math.max(...fam.map((c) => c.level));
   assert.ok(p.level <= Math.max(min, Math.min(guestLevelCap(def), top)), `${tag}: レベル ${p.level} が 上限より 上`);
   if (!p.floor) {
-    assert.ok(p.power <= p.max + 0.5, `${tag}: いちばん 強い 人 ${p.max.toFixed(0)} を こえた ${p.power.toFixed(0)}`);
-    assert.ok(p.raw <= Math.max(...fam.map(charPower)) + 0.5, `${tag}: いちばん 強い 人（そのままの 力）を こえた`);
+    assert.ok(p.power <= p.max + 0.5, `${tag}: 一番 強い 人 ${p.max.toFixed(0)} を こえた ${p.power.toFixed(0)}`);
+    assert.ok(p.raw <= Math.max(...fam.map(charPower)) + 0.5, `${tag}: 一番 強い 人（そのままの 力）を こえた`);
   }
   // 戦いの 中の ゲストの 力（倍率を かけた 人）が plan と 合う
   const a = allyFromCharacter(guestBaseChar(def, p.level), { kind: 'guest' });
@@ -91,7 +91,7 @@ function check(id, label, fam) {
   return p;
 }
 
-test('物さし: HP÷3 ＋ いちばん 大きい こうげき・魔力・回復 ＋ 守り÷2 ＋ すばやさ÷2・ぜんぶ k 倍で 力も k 倍', () => {
+test('物さし: HP÷3 ＋ 一番 大きい 攻撃・魔力・回復 ＋ 守り÷2 ＋ すばやさ÷2・全部 k 倍で 力も k 倍', () => {
   assert.equal(fightPower({ maxHp: 300, atk: 200, mag: 50, heal: 10, dfn: 100, agi: 40 }), 100 + 200 + 50 + 20);
   assert.equal(fightPower({ maxHp: 300, atk: 20, mag: 250, heal: 10, dfn: 100, agi: 40 }), 100 + 250 + 50 + 20);
   // 戦いの 中の 人（healPow）でも
@@ -212,7 +212,7 @@ async function battleWithGuest(offline, level) {
   return { world, ken, c, g, ctx, joinLv };
 }
 
-test('サーバーと ひとりモード: ゲストは きまりの 強さで 戦いに 入る（同じ 結果）・戦いの あと HP の 割合が もどる', { timeout: 60000 }, async () => {
+test('サーバーと 一人モード: ゲストは きまりの 強さで 戦いに 入る（同じ 結果）・戦いの あと HP の 割合が もどる', { timeout: 60000 }, async () => {
   const out = [];
   for (const offline of [false, true]) {
     const { world, ken, c, g, ctx, joinLv } = await battleWithGuest(offline, 95);
@@ -222,7 +222,7 @@ test('サーバーと ひとりモード: ゲストは きまりの 強さで �
     assert.equal(a.lv, plan.level, 'レベル');
     const bst = computeStats(guestBaseChar(GUESTS.kai8, plan.level));
     assert.equal(a.maxHp, Math.round(bst.maxHp * plan.k), '最大HP に 倍率');
-    assert.equal(a.atk, Math.round(bst.atk * plan.k), 'こうげきに 倍率');
+    assert.equal(a.atk, Math.round(bst.atk * plan.k), '攻撃に 倍率');
     assert.ok(Math.abs(a.hp / a.maxHp - 0.6) < 0.01, 'HP の 割合');
     out.push({ lv: a.lv, maxHp: a.maxHp, atk: a.atk, dfn: a.dfn, agi: a.agi, k: a.guestK });
     // 勝つ（ゲージを すすめて おわらせる）
@@ -238,5 +238,5 @@ test('サーバーと ひとりモード: ゲストは きまりの 強さで �
     assert.ok(Math.abs(g.char.hp / st.maxHp - 0.25) < 0.01, `戦いの あとの HP ${g.char.hp}/${st.maxHp}`);
     assert.equal(g.char.level, joinLv, 'パーティーの ゲストの レベルは そのまま');
   }
-  assert.deepEqual(out[0], out[1], 'サーバーと ひとりモードで 同じ');
+  assert.deepEqual(out[0], out[1], 'サーバーと 一人モードで 同じ');
 });

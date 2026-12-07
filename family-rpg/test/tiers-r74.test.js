@@ -60,7 +60,7 @@ test('宝の地図: 上限 Lv45（洞窟の 魔物は Lv99 から・主は Lv103
   assert.ok(next.includes(45) && Math.max(...next) === 46); // 第80回 C: 上限 50（第8章クリアの 前は 45 で 止まる。tmLvCap・test/tiers-r80.test.js）
 });
 
-test('洞窟の 魔物: Lv41〜45 は 第8章 第1幕・第7章 第3幕などの ふつうの 魔物（c8）。第8章 第1幕の 5しゅは ぜんぶ 出る', () => {
+test('洞窟の 魔物: Lv41〜45 は 第8章 第1幕・第7章 第3幕などの ふつうの 魔物（c8）。第8章 第1幕の 5しゅは 全部 出る', () => {
   const okSet = new Set([...C8A_MINIONS, ...C7I_MINIONS, ...C7_MINIONS, ...C7S_MINIONS]);
   const c8a = new Set();
   for (const th of THEME_KEYS) {
@@ -74,7 +74,7 @@ test('洞窟の 魔物: Lv41〜45 は 第8章 第1幕・第7章 第3幕などの
       if (MONSTERS_C8A[sp]) c8a.add(sp);
     }
   }
-  assert.equal(c8a.size, C8A_MINIONS.length, '第8章 第1幕の 魔物 5しゅ ぜんぶ');
+  assert.equal(c8a.size, C8A_MINIONS.length, '第8章 第1幕の 魔物 5しゅ 全部');
   assert.ok(TM_THEMES.ice.c8.some((sp) => MONSTERS_C7I[sp]), '氷の 洞窟は 第7章 第3幕の 氷の 魔物（第8章 第2幕の 魔物は あとで 足す）');
   for (let lv = TM_C8_FROM; lv <= 45; lv++) { // 第80回 C: Lv46 からは end8（test/tiers-r80.test.js）
     for (const th of THEME_KEYS) {
@@ -106,7 +106,7 @@ test('第8章 第2幕の 魔物を 足す 口: c8 に ID を 書くだけ（ま�
   }
 });
 
-test('洞窟の 主: Lv33〜45 の 倍率（シミュレーターで 合わせ直した 数。だんだん 小さく）・めやすは Lv83 まで', () => {
+test('洞窟の 主: Lv33〜45 の 倍率（シミュレーターで 合わせ直した 数。だんだん 小さく）・目安は Lv83 まで', () => {
   // node tools/sim-boss.mjs 30 tm 33,…,45 … 主の レベル＋3 の 4人・その ころの 店・完全オートで 81〜92%
   assert.deepEqual(TM_BOSS_POW.filter(([L]) => L >= 33 && L <= 45), [[33, 0.70], [35, 0.70], [38, 0.70], [40, 0.68], [42, 0.67], [45, 0.65]]); // 第80回 C: Lv46〜 は test/tiers-r80.test.js
   assert.equal(TM_BOSS_POW[TM_BOSS_POW.length - 1][0], TM_LV_MAX);
@@ -245,7 +245,7 @@ test('闘技場 ランク12 は 第8章 第2幕クリアと ランク11 で 開�
   assert.ok(rankOpen(12, flag, c).ok);
 });
 
-test('深海の大王者の しかけ: あわが ある 間は 1回 当たるごとに 1つ はじけて ダメージ 0・ぜんぶ はじけると 大チャンス・また まとう・大うずしおは あわが 多いほど 強い', () => {
+test('深海の大王者の しかけ: あわが ある 間は 1回 当たるごとに 1つ はじけて ダメージ 0・全部 はじけると 大チャンス・また まとう・大渦潮は あわが 多いほど 強い', () => {
   const me = newCharacter({ id: 'p1', name: 'ヒナ', job: 'warrior' });
   gainExp(me, expForLevel(86));
   fullHeal(me);
@@ -286,7 +286,7 @@ test('深海の大王者の しかけ: あわが ある 間は 1回 当たるご
   assert.ok(e2.postLines.some((l) => l.includes('今が大チャンス')), e2.postLines.join(' / '));
   assert.equal(arenaDamage(b, p, king, 1000, { element: 'phys' }, ev()), Math.round(1000 * conf.openMult));
   const small = ev('m_ar12_maelstrom');
-  assert.equal(arenaDamage(b, king, p, 1000, { element: 'water' }, small), Math.round(1000 * conf.bigBase), 'あわが ない 時の 大うずしおは 小さい');
+  assert.equal(arenaDamage(b, king, p, 1000, { element: 'water' }, small), Math.round(1000 * conf.bigBase), 'あわが ない 時の 大渦潮は 小さい');
   assert.ok(small.lines.some((l) => l.includes('うずが小さい')));
   // また まとう: はじけて から wait 回 動いた あと
   assert.equal(arenaCond(b, king, 'arBubbleWait'), false, 'すぐには まとわない');

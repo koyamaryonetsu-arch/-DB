@@ -282,7 +282,7 @@ test('名前の 約束: マップ 6まい・タイル 551〜590・宝箱の id�
   assert.equal(bridgeHudText10c({ red: 0, green: 2 }), '橋 ●○●○○');
 });
 
-test('台本の きまり: 第1部・第2部の ひみつ・カイ・ソリトゥス・影の城の 中・少年の わけ・小さな 暗い 星・たいさの もとの 作品を 書かない', () => {
+test('台本の きまり: 第1部・第2部の 秘密・カイ・ソリトゥス・影の城の 中・少年の わけ・小さな 暗い 星・たいさの もとの 作品を 書かない', () => {
   const src = ['public/js/shared/data/story-c10c.js', 'public/js/shared/maps/c10c.js', 'public/js/shared/maps/c10c-flags.js', 'public/js/shared/world/c10c-steps.js']
     .map((f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')).join('\n');
   const S = openScripts();
@@ -312,7 +312,7 @@ test('台本の きまり: 第1部・第2部の ひみつ・カイ・ソリト�
   // 影の城は 遠くに 見えるだけ
   assert.ok(!/影の城の(中|おく|王|あるじ)/.test(text));
   // ズラッカだけ いつも 逆
-  assert.ok(text.includes('ぜんぶ、逆を言ってる'));
+  assert.ok(text.includes('全部、逆を言ってる'));
 });
 
 test('閉じた 幕（PART3_C10C_OPEN）: 窪地で 音さを 鳴らしても 始まらない・第2幕 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
@@ -336,7 +336,7 @@ test('閉じた 幕（PART3_C10C_OPEN）: 窪地で 音さを 鳴らしても �
   assert.deepEqual(open.c10c_fork_event(ctx({ ...a2, c10c_start: true })), [], '1回だけ');
 });
 
-test('目標: 一本道の 目標・すすみぐあいから なおせる・行き先と ひとこと', () => {
+test('目標: 一本道の 目標・すすみぐあいから なおせる・行き先と 一言', () => {
   const o = (...fl) => objective10c(hasOf(['c10_act2', ...fl]));
   assert.equal(o(), C10C_OBJ.start);
   assert.equal(o('c10c_start'), C10C_OBJ.sky);
@@ -357,7 +357,7 @@ test('目標: 一本道の 目標・すすみぐあいから なおせる・行�
     for (const p of CH10C_OBJECTIVE_TARGETS[t]) assert.ok(MAPS[p.map], p.map);
     const talk = CH10C_OBJECTIVE_TALK[t];
     assert.ok(talk, `ひとこと: ${t}`);
-    for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k] && [...talk[k]].length >= 9, `${t} ${k} は 9字 いじょう`);
+    for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k] && [...talk[k]].length >= 9, `${t} ${k} は 9字 以上`);
   }
 });
 
@@ -425,7 +425,7 @@ test('音の 橋: 同じ 色は 1本・どの 小島・どの 橋の ならび�
   assert.equal(m1.c10cSpans.length, 5);
   const all1 = (f) => /^@br(\d):(\w+)$/.test(f) && C10C_BRIDGE_COLORS[Number(f[3])] === f.split(':')[1];
   const r1 = reachFrom(m1, all1, ISLES1_POS.entry);
-  assert.ok(nextTo(r1, ISLES1_POS.up) && m1.chests.every((c) => nextTo(r1, c)), '1まいめは 5本 かけたまま ぜんぶ 行ける');
+  assert.ok(nextTo(r1, ISLES1_POS.up) && m1.chests.every((c) => nextTo(r1, c)), '1まいめは 5本 かけたまま 全部 行ける');
   // 2まいめ: すき間 7つ（5本では たりない）。出口までの 5本を かけた まま では 遠回りの 宝箱へ 行けない
   const m2 = MAPS[C10C_MAP.isles2];
   assert.equal(m2.c10cSpans.length, 7);
@@ -445,7 +445,7 @@ test('音の 橋: 同じ 色は 1本・どの 小島・どの 橋の ならび�
   for (const sp of m2.c10cSpans) for (const p of sp.cells) assert.ok(String(m2.zoneAt(p.x, p.y)).startsWith('safe'));
 });
 
-test('ベルトと レバー: レバーの 4つの 向き × どの ベルトに 乗っても 歩いて レバーか 入口へ・ひとりで ぜんぶ とける・箱は ベルトの 先に ない', () => {
+test('ベルトと レバー: レバーの 4つの 向き × どの ベルトに 乗っても 歩いて レバーか 入口へ・一人で 全部 とける・箱は ベルトの 先に ない', () => {
   for (const id of C10C_BELT_MAPS) {
     const map = MAPS[id];
     const ent = id === C10C_MAP.fort1 ? [FORT1_POS.exit, FORT1_POS.entry] : [FORT2_POS.up, FORT2_POS.entry];
@@ -612,7 +612,7 @@ test('サーバー: レバーは パーティーで 同じ（リーダーの フ
   assert.deepEqual([Math.floor(A.bot.s.x), Math.floor(A.bot.s.y)], [4, 10], '箱が ひっこんで 通れる');
 });
 
-test('通し（ひとり）: 窪地 → クモイの 光の うず → 空の 小島（橋）→ うかぶ いせき → うばわれる → 3人組 → 裏口 → ベルトの 工場 → 少年の 間 → 台（c10_act3）', async () => {
+test('通し（一人）: 窪地 → クモイの 光の うず → 空の 小島（橋）→ うかぶ 遺跡 → うばわれる → 3人組 → 裏口 → ベルトの 工場 → 少年の 間 → 台（c10_act3）', async () => {
   const world = fixedWorld(9714);
   const { bot, c } = await act2Player(world, 'ソラ');
   const fought = [];

@@ -98,9 +98,9 @@ export const SD_THEMES = [
     craft: '青い火の神殿をまねたんじゃ。道は…たぶんある。',
   },
   {
-    id: 'fort', bit: 12, label: '動くゆかの階', from: 'くろがねの空中ようさい', need: 'c8_fortress', shape: 'grid', color: 'c8c_iron', dark: false,
-    signs: ['ゆかが勝手に動きます。ごめんね。', 'ようさいのあまり物、使っています。'],
-    craft: 'ようさいの動くゆかが、あまっておったんじゃ。',
+    id: 'fort', bit: 12, label: '動くゆかの階', from: 'くろがねの空中要塞', need: 'c8_fortress', shape: 'grid', color: 'c8c_iron', dark: false,
+    signs: ['ゆかが勝手に動きます。ごめんね。', '要塞のあまり物、使っています。'],
+    craft: '要塞の動くゆかが、あまっておったんじゃ。',
   },
 ];
 export const SD_THEME = Object.fromEntries(SD_THEMES.map((t) => [t.id, t]));

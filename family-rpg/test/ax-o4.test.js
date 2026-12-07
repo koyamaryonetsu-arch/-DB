@@ -26,7 +26,7 @@ test('第49回 O4: 表と え が そろう', () => {
   for (const v of Object.values(AX_SKILLS_O4)) assert.ok((typeof v === 'string' ? v : v.anim) in AX_TIME_O4);
 });
 
-test('第49回 O4: 92技 ぜんぶが 自分だけの ox_ anim に つながる', () => {
+test('第49回 O4: 92技 全部が 自分だけの ox_ anim に つながる', () => {
   assert.deepEqual(Object.keys(AX_SKILLS_O4).sort(), [...O4_IDS].sort());
   const anims = Object.values(AX_SKILLS_O4);
   assert.equal(new Set(anims).size, 92);
@@ -73,7 +73,7 @@ test('第49回 O4: 設備屋 → ryonetsu → 天才しせつ管理者 は 道�
   // 全館空調・最適制御は 建物まるごと（部屋が 光る）
   const zk = firstParts('ox_zenkan_kuuchou', ALLY4, { ability: 'fg_kuuchou', n: 4 });
   const b = zk.find((p) => p.shape === 'building');
-  assert.ok(b && b.cols * b.rows >= 12, '部屋が 12 いじょう');
+  assert.ok(b && b.cols * b.rows >= 12, '部屋が 12 以上');
   const sg = firstParts('ox_saiteki_seigyo', THREE, { ability: 'fg_saiteki', n: 3 });
   assert.ok(['fan', 'cpump', 'boiler', 'chiller'].every((s) => sg.some((p) => p.shape === s)), 'ファン・ポンプ・ボイラー・チラー');
 });

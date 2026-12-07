@@ -36,7 +36,7 @@ test('数える: たおれた 人・生き返った 回数（ゲストは 数え
   assert.equal(b.c9life.revives, 1);
 });
 
-test('ひとこと ③: 生き返らせた 回数 0・たおれた 人 2人 いじょう の 時だけ（2つまで）', () => {
+test('一言 ③: 生き返らせた 回数 0・たおれた 人 2人 以上 の 時だけ（2つまで）', () => {
   const P4 = [A('a'), A('b'), A('c'), A('d')];
   const dead2 = life([[['a', 'player', false], ['b', 'player', false], ['c', 'player'], ['d', 'player']]]);
   assert.equal(partyNote('c9b_king', P4, dead2), PARTY_NOTE.revive, '4人・だれも 生き返らせて いない');
@@ -53,7 +53,7 @@ test('ひとこと ③: 生き返らせた 回数 0・たおれた 人 2人 い�
   assert.equal(partyNote('c9b_king', P4, { allies: P4 }), '');
 });
 
-test('負けた 時: ヒントの あとに 生き返らせの ひとこと', () => {
+test('負けた 時: ヒントの あとに 生き返らせの 一言', () => {
   const s = { id: 's1', char: { name: 'ソラ' } };
   const world = { parties: new Map([['p1', { leader: 's1' }]]) };
   const battle = life([[['a', 'player', false], ['b', 'player', false], ['c', 'player', false], ['d', 'player', false]]]);
@@ -62,7 +62,7 @@ test('負けた 時: ヒントの あとに 生き返らせの ひとこと', ()
   assert.equal(bossHintSteps(s.bossHint, null).at(-1)[2], PARTY_NOTE.revive);
 });
 
-test('ひとこと ③ の 文: 子どもが 読める', () => {
+test('一言 ③ の 文: 子どもが 読める', () => {
   assert.ok(PARTY_NOTE.revive.length <= 45 && !/[ 　]/.test(PARTY_NOTE.revive));
   const files = gameFiles();
   for (const f of ['public/js/shared/data/boss-hints.js', 'public/js/shared/world/boss-hints.js']) {

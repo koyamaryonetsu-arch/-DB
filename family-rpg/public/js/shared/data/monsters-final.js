@@ -72,6 +72,6 @@ export const MONSTERS_FINAL = {
       { w: 2, id: 'm_sl_maw', cond: ['c5:sl23', 'notRecent:m_sl_maw'] },
       // きずなを食べる の 前ぶれ（m_sl_eat_watch）・終わらない夜の 前ぶれ（m_sl_night_watch）は battle-final.js の finalAction が かならず 出す
     ],
-    desc: 'ノクトの心のさびしさから生まれた、ひとりぼっちの魔王。人をひとりにし、きずなを食べる。けれど、つながった手は、闇よりも強い。',
+    desc: 'ノクトの心のさびしさから生まれた、ひとりぼっちの魔王。人を一人にし、きずなを食べる。けれど、つながった手は、闇よりも強い。',
   },
 };

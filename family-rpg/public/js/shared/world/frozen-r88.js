@@ -42,14 +42,14 @@ async function altarTalk(run) {
     const got = SPIRIT_MARKS.map((id, i) => (have.includes(id) ? MARK_NAME[i] : null)).filter(Boolean);
     return run.runSteps([
       note('こおった湖のほとりの、氷の石の台だ。\n風・火・水・大地の、4つのしるしがきざまれている。'),
-      note(got.length ? `${c.name}の持っている${got.join('と')}のしるしが、かすかに光った。\n（せいれいのしるし ${got.length}/4）` : '「4つのせいれいがそろう時、5つめの声が聞こえる」と書いてある。'),
+      note(got.length ? `${c.name}の持っている${got.join('と')}のしるしが、かすかに光った。\n（精霊のしるし ${got.length}/4）` : '「4つの精霊がそろう時、5つめの声が聞こえる」と書いてある。'),
     ]);
   }
   grantDress(c);
   run.world.sendSelf(s);
   run.world.markDirty();
   return run.runSteps([
-    note('こおった湖のほとりの、氷の石の台だ。\n持っている4つのしるしが、いっせいに光り始めた！'),
+    note('こおった湖のほとりの、氷の石の台だ。\n持っている4つのしるしが、一斉に光り始めた！'),
     ['sfx', 'sparkle'], ['flash'],
     note('風・火・水・大地の光が、台の上で1つになっていく…！\nどこからか、やさしい歌声が聞こえる…'),
     note('真ん中に、5つめのしるしが浮かび上がった！\n光の中から、白くかがやくドレスがあらわれた！'),

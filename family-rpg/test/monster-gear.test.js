@@ -167,7 +167,7 @@ test('メニュー: 魔物に 装備・はずす・さいきょう装備（装�
   assert.equal(kn.equip.shield, 'iron_shield');
   assert.equal(kn.equip.head, 'iron_helm');
   assert.equal(kn.equip.armor, 'chain_mail');
-  assert.equal(itemCount(c, 'bronze_sword'), 1, 'まえの 剣は ふくろへ');
+  assert.equal(itemCount(c, 'bronze_sword'), 1, 'まえの 剣は 袋へ');
   assert.equal(itemCount(c, 'wizard_robe'), 1);
   assert.ok(computeStats(kn).atk > before);
   // パーティーの じょうほうにも 装備が のる（メニュー・お店の くらべ）
@@ -305,7 +305,7 @@ test('めずらしい 魔物: 配合でも 生まれる（ヒントも 出る）
   assert.ok(r.ok, r.text);
   const kid = c.companions.find((e) => e.species === 'great_dragon');
   assert.ok(kid && kid.char.level === 1 && kid.char.name === 'ヴァル');
-  assert.equal(itemCount(c, 'iron_helm'), 1, 'おやの 装備は ふくろへ');
+  assert.equal(itemCount(c, 'iron_helm'), 1, 'おやの 装備は 袋へ');
   assert.ok(learnedAbilities(kid.char).includes('m_bite'));
   assert.equal(c.bestiary.great_dragon.bred, 1);
 });

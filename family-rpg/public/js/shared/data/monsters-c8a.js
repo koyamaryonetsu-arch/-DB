@@ -86,7 +86,7 @@ export const MONSTERS_C8A = {
     race: 'beast', size: 'm', flying: true, hit: 'bite', region: 6, art: 'gold_beetle', artScale: 1.1, tint: { hueTo: 222, sat: 0.45, light: 1.2 },
     resist: { bolt: 1.35, light: 0.6, dark: 1.1, fire: 1.0, ice: 1.0, poison: 0.3, sleep: 0.4, confuse: 0.4 }, drops: { common: ['moon_drop', 20], rare: ['c7i_snow_fan', 80] },
     actions: [{ w: 3, id: 'm8n_ms_beam' }, { w: 2, id: 'm8n_ms_split', cond: 'notRecent:m8n_ms_split' }, { w: 1, id: 'm8n_ms_shine', cond: 'notRecent:m8n_ms_shine' }, { w: 1, id: 'attack' }],
-    desc: '月の光をあびて、銀色にかがやくスカラベ。2つにわれて、ひみつの場所へみちびくといわれる。めったに姿を見せない。雷がよく効く。',
+    desc: '月の光をあびて、銀色にかがやくスカラベ。2つにわれて、秘密の場所へみちびくといわれる。めったに姿を見せない。雷がよく効く。',
   },
 
   // ── Step 1 の さいご: オウムのイアゴン（中ボス。Lv81）──

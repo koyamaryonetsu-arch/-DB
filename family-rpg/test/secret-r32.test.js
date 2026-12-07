@@ -110,7 +110,7 @@ function reachFrom(m, sx, sy) {
 }
 
 // ───────────── 入るたびに 変わる 階 ─────────────
-test('階の 形: ちょうせんごとの seed で かわる。ID に seed が 入る（おなじ ID なら いつも おなじ 形）。前の 版の ID も 読める', async () => {
+test('階の 形: 挑戦ごとの seed で かわる。ID に seed が 入る（おなじ ID なら いつも おなじ 形）。前の 版の ID も 読める', async () => {
   const seed = 123456789;
   const id = sdFloorId(7, seed);
   assert.match(id, /^sd_7_[0-9a-z]+$/);
@@ -154,7 +154,7 @@ test('階の 形: ちょうせんごとの seed で かわる。ID に seed が 
   }
 });
 
-test('ちょうせんの seed: 入るたびに 新しい・いっしょに 下りても 同じ・ログインしなおしても 同じ 形・セーブで のこる', async () => {
+test('挑戦の seed: 入るたびに 新しい・いっしょに 下りても 同じ・ログインしなおしても 同じ 形・セーブで のこる', async () => {
   const { world, bot, c } = await hero(5);
   const enter = async () => {
     await place(bot, SD_GATE, GATE_DOWN.x + 0.5, GATE_DOWN.y + 1.5);
@@ -166,7 +166,7 @@ test('ちょうせんの seed: 入るたびに 新しい・いっしょに 下�
   assert.ok(s1 > 0);
   assert.equal(bot.map, sdFloorId(1, s1));
   await goDown(bot);
-  assert.equal(bot.map, sdFloorId(2, s1), '下りても おなじ ちょうせんの seed');
+  assert.equal(bot.map, sdFloorId(2, s1), '下りても おなじ 挑戦の seed');
   assert.equal(c.sd.run.f, 2);
   assert.equal(c.sd.run.seed, s1);
   assert.equal(c.sd.best, 2);
@@ -232,7 +232,7 @@ test('家族: いっしょに 入った パーティーは おなじ seed（お�
   assert.equal(sdFloorOf(papa.map), 1);
   assert.equal(mama.map, papa.map, 'おなじ ID の 階（おなじ 形）');
   assert.equal(P.char.sd.run.seed, M.char.sd.run.seed);
-  assert.ok(!P.char.sd.run.mid && !M.char.sd.run.mid, 'ふたりとも 記録に なる');
+  assert.ok(!P.char.sd.run.mid && !M.char.sd.run.mid, '二人とも 記録に なる');
 });
 
 // ───────────── 回復の泉なし・番人で 全回復 ─────────────
@@ -304,7 +304,7 @@ test('宿屋・お店の 階: 6階から 運で（4階に 1つまで・5の 倍�
   assert.ok(sdInnPrice(7) <= 60 && sdInnPrice(60) <= 400 && sdInnPrice(7) < sdInnPrice(60), 'すこしの ゴールド');
 });
 
-test('宿屋の 階: すこしの ゴールドで HPと MPが 全回復（足りなければ 休めない）。着いた 時は ひとことだけ', async () => {
+test('宿屋の 階: すこしの ゴールドで HPと MPが 全回復（足りなければ 休めない）。着いた 時は 一言だけ', async () => {
   const { seed, f } = findSpecial('inn', 11);
   const { bot, c } = await hero(25);
   // ひとつ 上の 階から 下りて 着く（知らせは ひとこと）
@@ -312,7 +312,7 @@ test('宿屋の 階: すこしの ゴールドで HPと MPが 全回復（足り
   let from = bot.msgs.length;
   await goDown(bot);
   assert.equal(bot.map, sdFloorId(f, seed));
-  assert.ok(toasts(bot, from).some((t) => t.includes('ふしぎな宿屋がある')));
+  assert.ok(toasts(bot, from).some((t) => t.includes('不思議な宿屋がある')));
   assert.equal(sayTexts(bot, from).length, 0, '会話の まどは 出ない');
   const st = computeStats(c);
   c.hp = 1;
@@ -339,7 +339,7 @@ test('宿屋の 階: すこしの ゴールドで HPと MPが 全回復（足り
   assert.equal(c.gold, 1000 - sdInnPrice(f));
 });
 
-test('お店の 階: ★2〜★3 の レア装備（深いほど 強い。ひみつのダンジョンだけの ★4〜★5 は 出ない）と ここだけの 回復薬', async () => {
+test('お店の 階: ★2〜★3 の レア装備（深いほど 強い。秘密のダンジョンだけの ★4〜★5 は 出ない）と ここだけの 回復薬', async () => {
   const pots = Object.keys(SD_POTIONS);
   assert.ok(pots.length >= 2 && pots.length <= 4);
   for (const id of pots) {

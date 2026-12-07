@@ -249,12 +249,12 @@ function combo(b, c, ev) {
   const conf = n1Conf(c)?.combo || {};
   const cl = clonesOf(b, c);
   if (cl.length < (n1Conf(c)?.clones ?? 2)) {
-    ev.lines.push('しかし、影がそろわず、合体技は出せなかった！');
+    ev.lines.push('しかし、影がそろわず、合体技は出背中った！');
     ev.n1Break = true;
     return;
   }
   // 第5章 Step 9 の ノクト（本気）: 合体技の よやくも くだく（組の だれかが 身を 守れば 守れる。battle-nocto.js の crushBonds）
-  if (conf.bond) crushBonds(b, ev, 'の合体技のよやくが、ひとりぼっちの合体技にくだかれた！');
+  if (conf.bond) crushBonds(b, ev, 'の合体技の予約が、ひとりぼっちの合体技にくだかれた！');
   const targets = b.aliveAllies();
   ev.fx = { type: 'ability', anim: 'n1_combo', actor: c.id, targets: targets.map((t) => t.id), side: 'enemy' };
   for (const t of targets) b.physHit(c, t, { mult: conf.mult ?? 2.3, ignoreDef: conf.ignoreDef ?? 0.3, acc: 1.2 }, ev, 'phys');
@@ -348,7 +348,7 @@ export function earthStop(b, t, ev) {
   t.n1Stopped = true;
   const holder = letterHolder(b);
   const lines = holder
-    ? [`${holder.name}のふくろの中で、ピピの手紙が、ふわりと光った…！`, 'ノクト「……それは……」', 'ノクト「…ピピの、字だ…」', 'ノクトは、紋章の手を、そっと下ろした…。']
+    ? [`${holder.name}の袋の中で、ピピの手紙が、ふわりと光った…！`, 'ノクト「……それは……」', 'ノクト「…ピピの、字だ…」', 'ノクトは、紋章の手を、そっと下ろした…。']
     : ['ノクト「…今のは、ほんの小手調べだ」'];
   lines.push('ノクトは、戦いをやめて、影の中へ、すっと下がった…！');
   ev.postLines = (ev.postLines || []).concat(lines);
@@ -381,7 +381,7 @@ export function earthKill(b, t, ev) {
       n.telegraph = null;
       if (!n.queued) n.atb = 0;
       n.debuffs.def = { mult: BREAK_DEF, base: BREAK_DEF, lv: 1, left: BREAK_ACTS };
-      out.push('影がひとり消えて、ノクトの合体技のかまえが、くずれた！', '（ノクトに、すきができた！ノクトの守備力が下がった！）');
+      out.push('影が一人消えて、ノクトの合体技のかまえが、くずれた！', '（ノクトに、すきができた！ノクトの守備力が下がった！）');
       if (ev) {
         ev.n1Break = true;
         ev.upd.push(n);

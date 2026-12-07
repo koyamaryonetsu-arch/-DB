@@ -285,7 +285,7 @@ test('戦い: a は ふつうの 見え方・b は 敵と みかたを 入れ替
   assert.ok(!world.battles.get(ctx.id), '戦いが おわった');
   assert.ok(sent.a > 0 && sent.b > 0, `2人とも コマンドを 送った ${JSON.stringify(sent)}`);
   assert.ok(!A.bot.msgs.some((m) => m.t === 'battleRej') && !B.bot.msgs.some((m) => m.t === 'battleRej'), 'コマンドは ことわられない');
-  assert.ok(acted.has(b.enemies[0].id), 'b の めいれいさせろの 魔物が うごいた');
+  assert.ok(acted.has(b.enemies[0].id), 'b の 命令させろの 魔物が うごいた');
   assert.ok(acted.has(b.enemies[3].id), 'b の 作戦の 魔物（AI）も うごいた');
   assert.ok(acted.has(b.allies[2].id), 'a の 作戦の 魔物（AI）も うごいた');
   const bAct = sideEv.find(([id]) => b.get(id).foe);
@@ -424,7 +424,7 @@ test('通信が とぎれた: しばらくは オート・もどれば つづき
   assert.equal(A.bot.s.busy, null);
 });
 
-test('ぬけた（ゲームを やめた）: のこった 人の 勝ち。a が ぬけても b に けっか', async () => {
+test('ぬけた（ゲームを やめた）: のこった 人の 勝ち。a が ぬけても b に 結果', async () => {
   const { world } = await makeWorld(9);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ');

@@ -270,7 +270,7 @@ test('名前の 約束（plan-ch7.md の 8-2）: 物語の すすみ・マップ
       assert.equal(m.timePair, c7icMapId(n, true));
       assert.equal(NOW(n).timePair, c7icMapId(n));
       assert.deepEqual([m.w, m.h], [NOW(n).w, NOW(n).h], 'おなじ 大きさ');
-      assert.ok(!NOW(n).warps.length, '今の がわの かいだんは がれきで うまっている');
+      assert.ok(!NOW(n).warps.length, '今の がわの 階段は がれきで うまっている');
     } else assert.equal(m.timeBlock, 'boss', '8階は 千年前だけ');
   }
   assert.deepEqual(C7IC_REST, [4, 7]);
@@ -319,7 +319,7 @@ test('名前の 約束（plan-ch7.md の 8-2）: 物語の すすみ・マップ
     for (const s of [...m.actions.map((x) => x.script), ...m.triggers.map((x) => x.script), ...m.npcs.map((x) => x.script)]) if (s) assert.ok(SCRIPTS[s], `${id}: ${s}`);
   }
   assert.ok(ITEMS[SPIRIT_LETTER]?.type === 'key', '大事な物「雪の精の手紙」');
-  assert.equal(VILLAIN7I, 'いばらの魔女マレフィナ');
+  assert.equal(VILLAIN7I, '茨の魔女マレフィナ');
   // 千年前の ルーラ（白雪の里。c7_frost で おぼえる）
   const p = PAST_PLACES.p_shirayuki;
   assert.ok(p && p.map === C7I_SNOW && p.seen === C7I.frost && p.name === VILLAGE7I.name);
@@ -428,11 +428,11 @@ test('時の砂時計: 今の シロガネ地方 ⇔ 千年前（c7_snow から�
 });
 
 // ───────────── 城の とき方 ─────────────
-test('氷の竜の城: どの 階も ひとりで 上へ 行ける・時の砂時計を 使わないと 行けない 階・すべる 氷に とじこめられない・今の がわから もどれる', () => {
+test('氷の竜の城: どの 階も 一人で 上へ 行ける・時の砂時計を 使わないと 行けない 階・すべる 氷に とじこめられない・今の がわから もどれる', () => {
   const start = (n) => (n >= 5 ? [LETTER7I.start(LETTER7I_CASTLE)] : []);
   for (let n = 1; n <= C7IC_FLOORS; n++) {
     const r = solve(n, { start: start(n) });
-    assert.ok(r.goals.length, `${n}階: ひとりで ${n === 8 ? '広間へ' : '上へ'} 行ける`);
+    assert.ok(r.goals.length, `${n}階: 一人で ${n === 8 ? '広間へ' : '上へ'} 行ける`);
     assert.deepEqual(r.stuck, [], `${n}階: どこで 止まっても 着いた 所へ もどれる`);
     const noShift = solve(n, { start: start(n), shift: false });
     if ([1, 3, 5, 6].includes(n)) assert.ok(!noShift.goals.length, `${n}階: 時の砂時計を 使わないと 行けない`);
@@ -462,7 +462,7 @@ test('氷の竜の城: どの 階も ひとりで 上へ 行ける・時の砂�
   // かいだん・出口の となりは すべる 氷では ない（すべって かいだんに とびこまない）
   for (let n = 1; n <= 8; n++) for (const p of [C7IC_POS[n].up, C7IC_POS[n].down, C7IC_POS[n].exit]) {
     if (!p) continue;
-    for (const [dx, dy] of D4) assert.ok(!slidesAt(PAST(n), p.x + dx, p.y + dy, () => false), `${n}階 かいだんの となり`);
+    for (const [dx, dy] of D4) assert.ok(!slidesAt(PAST(n), p.x + dx, p.y + dy, () => false), `${n}階 階段の となり`);
   }
   // 休み所（4階・7階の おく）の いずみ
   for (const n of C7IC_REST) assert.ok(PAST(n).actions.some((a) => a.script === 'c7i_cfont'), `${n}階の いずみ`);
@@ -559,7 +559,7 @@ test('サーバー: 1階・3階を すべって 時代を かえながら 上へ
   await place(bot, c7icMapId(5, true), Dr.x - 1, Dr.y);
   let f0 = bot.msgs.length;
   await examine(bot, Dr.x, Dr.y);
-  assert.ok(said(bot, 'ほんとうの名', f0) && !c.flags[LETTER7I.found(LETTER7I_CASTLE)]);
+  assert.ok(said(bot, '本当の名', f0) && !c.flags[LETTER7I.found(LETTER7I_CASTLE)]);
   // 4階の 雪の精 → 手紙
   const Sp = C7IC_POS[4].spirit;
   await place(bot, c7icMapId(4), Sp.x - 1, Sp.y);
@@ -589,7 +589,7 @@ test('サーバー: 1階・3階を すべって 時代を かえながら 上へ
 });
 
 // ───────────── 通し ─────────────
-test('通しで: c7_kai → トキネ → 千年前の シロガネ → 白雪の里 → いばらの魔女 → 氷の竜の城 → カイの影 → 第7章クリア（c7_clear）', { timeout: 300000 }, async () => {
+test('通しで: c7_kai → トキネ → 千年前の シロガネ → 白雪の里 → 茨の魔女 → 氷の竜の城 → カイの影 → 第7章クリア（c7_clear）', { timeout: 300000 }, async () => {
   const { world, bot, c } = await setup(7411, 'c7_kai');
   // 今の ほしみの丘の トキネ
   const tok = MAPS.overworld.npcById.tokine_c6;
@@ -616,7 +616,7 @@ test('通しで: c7_kai → トキネ → 千年前の シロガネ → 白雪�
   await walkTo(bot, C7I_POS.gate.x, WITCH_ZONE.y + 1, { fought });
   assert.deepEqual(fought.filter((f) => f !== 'field'), ['c7_witch']);
   assert.ok(c.flags[C7I.witch] && c.objective === C7I_OBJ.witch, 'c7_witch');
-  assert.ok(said(bot, 'えらばれなかった子') && said(bot, 'ひとりぼっちの星'), '魔女の ことば');
+  assert.ok(said(bot, 'えらばれなかった子') && said(bot, 'ひとりぼっちの星'), '魔女の 言葉');
   // 城へ
   await walkTo(bot, CASTLE_DOOR.x, CASTLE_DOOR.y);
   assert.equal(bot.s.map, c7icMapId(1));
@@ -648,9 +648,9 @@ test('通しで: c7_kai → トキネ → 千年前の シロガネ → 白雪�
   assert.equal(c.objective, C7I_OBJ.clear);
   for (const t of ['ノクト', 'ひとりじゃない', 'ソリトゥスのかけら', '竜守りの里', '第7章クリア！', '第8章「千年の約束」へ　つづく', '今のほしみの丘で、待っているわね']) assert.ok(said(bot, t), t);
   for (const who of ['リオン', 'ミナモ', 'カリム', 'カイ']) assert.ok(said(bot, `"${who}"`), `4人が そろう 場面: ${who}`);
-  assert.equal(bot.s.map, C7I_SNOW, 'さいごは 白雪の里');
+  assert.equal(bot.s.map, C7I_SNOW, '最後は 白雪の里');
   assert.ok((c.items || []).some((e) => e.id === 'dragon_scale'), '氷の竜の うろこ');
-  for (const t of C7IC_POS[8].thorns) assert.ok(!isBlocked(PAST(8), t.x, t.y, (f) => !!c.flags[f]), '竜を つつむ いばらが 消えた');
+  for (const t of C7IC_POS[8].thorns) assert.ok(!isBlocked(PAST(8), t.x, t.y, (f) => !!c.flags[f]), '竜を つつむ 茨が 消えた');
   // もう一度 話しても すすまない
   const n = bot.msgs.length;
   await place(bot, C7I_SNOW, C7I_POS.elder.x + 1, C7I_POS.elder.y);
@@ -659,7 +659,7 @@ test('通しで: c7_kai → トキネ → 千年前の シロガネ → 白雪�
   void world;
 });
 
-test('負けた 時・とちゅうで 切れた 時: 魔女・カイの影に 負けたら すすまない・さいごの 場面は 竜・広間・里長で 続き', { timeout: 200000 }, async () => {
+test('負けた 時・途中で 切れた 時: 魔女・カイの影に 負けたら すすまない・最後の 場面は 竜・広間・里長で 続き', { timeout: 200000 }, async () => {
   {
     const { bot, c } = await setup(7511, 'c7_frost');
     await place(bot, C7I_SNOW, C7I_POS.gate.x, WITCH_ZONE.y + WITCH_ZONE.h + 1);
@@ -758,7 +758,7 @@ test('文字: 第7章 Step 5・6 の ファイルは 文字の ルールの チ�
   const flags = flagsOf(...UPTO('c7_icecastle'), CF7(5));
   const all = JSON.stringify(Object.entries(SCRIPTS).filter(([k]) => /^c7i_/.test(k)).map(([, fn]) => { try { return fn(ctx(flags)); } catch { return []; } }));
   assert.ok(!/なかま/.test(all), 'なかま → 仲間');
-  assert.ok(!/ふういんの日|過去組|今組/.test(all), '第8章の 中みは 書かない');
+  assert.ok(!/封印の日|過去組|今組/.test(all), '第8章の 中みは 書かない');
 });
 
 test('絵と 音: 城の タイル（2D は 16×16 を ぬる・動く・2.5D）・テーマ・人の え・魔女と 竜の 大きな すがた・曲', async () => {

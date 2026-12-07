@@ -41,7 +41,7 @@ export const MONSTERS_C9C = {
   // ── 地下の川（Lv100。暗いので 見えにくい）──
   // どうくつの大なまず: 大きな 口と 長い ひげの なまず。どろの 中から ぬっと 出る
   c9c_namazu: {
-    name: 'どうくつの大なまず', lv: 100, hp: 2000, mp: 160, str: 412, def: 360, agi: 170, mag: 260, exp: 6450, gold: 2120,
+    name: '洞窟の大なまず', lv: 100, hp: 2000, mp: 160, str: 412, def: 360, agi: 170, mag: 260, exp: 6450, gold: 2120,
     race: 'beast', size: 'l', hit: 'bite', region: 6, c9b: { hide: 0.25 },
     resist: { bolt: 1.4, ice: 0.8, fire: 1.0, wind: 1.0, light: 1.1, dark: 0.8, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['toku_herb', 10], rare: ['c7i_snow_mail', 80] },
     actions: [{ w: 3, id: 'm9c_nz_gulp' }, { w: 2, id: 'm9c_nz_quake', cond: 'notRecent:m9c_nz_quake' }, { w: 1, id: 'm9c_nz_mud', cond: 'notRecent:m9c_nz_mud' }, { w: 1, id: 'attack' }],
@@ -79,7 +79,7 @@ export const MONSTERS_C9C = {
     race: 'beast', size: 's', hit: 'claw', region: 6,
     resist: { fire: 1.35, ice: 0.9, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.3, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_spear', 80] },
     actions: [{ w: 3, id: 'm9c_sc_horn' }, { w: 2, id: 'm9c_sc_roll', cond: 'notRecent:m9c_sc_roll' }, { w: 1, id: 'm9c_sc_shine', cond: 'notRecent:m9c_sc_shine' }, { w: 1, id: 'attack' }],
-    desc: '金色にかがやく、大きなこがね虫。砂の玉をころがして、ピラミッドをそうじしている。炎がよく効く。',
+    desc: '金色にかがやく、大きなこがね虫。砂の玉をころがして、ピラミッドを掃除している。炎がよく効く。',
   },
   // さかさミイラ: さかさの ピラミッドを 守る ミイラ（第4章の ミイラ兵の 色ちがい）。ほうたいが 上へ なびく
   c9c_mummy: {
@@ -87,7 +87,7 @@ export const MONSTERS_C9C = {
     race: 'undead', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.4, light: 1.4, dark: 0.4, poison: 0, ice: 0.9, wind: 1.0, bolt: 1.0, sleep: 0.3, confuse: 0.5 }, drops: { common: ['holy_water', 12], rare: ['c7i_snow_sword', 80] },
     actions: [{ w: 3, id: 'm9c_mm_grab' }, { w: 2, id: 'm9c_mm_bandage', cond: 'notRecent:m9c_mm_bandage' }, { w: 1, id: 'm9c_mm_upside', cond: 'notRecent:m9c_mm_upside' }, { w: 1, id: 'attack' }],
-    desc: 'さかさのピラミッドを守るミイラ。ほうたいが、上へ上へとなびいている。炎と光がよく効く。',
+    desc: 'さかさのピラミッドを守るミイラ。包帯が、上へ上へとなびいている。炎と光がよく効く。',
   },
 
   // ── 中ボス: なぞの番人 ナゾカケ（さかさのピラミッド 2階の おく。Lv101）──
@@ -155,7 +155,7 @@ export const MONSTERS_C9C = {
       monK: { hp: 0.083334, atk: 0.051282 },
     },
     actions: [{ w: 3, id: 'm9s_punch' }, { w: 2, id: 'm9s_sandgun' }, { w: 1, id: 'm9s_drill', cond: 'notRecent:m9s_drill' }],
-    desc: 'ホシドロ一味のキラジョ・ボヤッチ・ズラッカが乗る、大きな砂時計のメカ。砂が落ちきると、ばくはつする。',
+    desc: 'ホシドロ一味のキラジョ・ボヤッチ・ズラッカが乗る、大きな砂時計のメカ。砂が落ちきると、爆発する。',
   },
 };
 

@@ -29,10 +29,10 @@ export const MONSTERS_DQM = {
     name: 'ローズクイーン', lv: 40, hp: 520, mp: 90, str: 130, def: 90, agi: 86, mag: 120,
     race: 'plant', size: 'm', hit: 'slash', resist: { fire: 1.4, ice: 1.2, poison: 0.3, confuse: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_rose_whip' }, { w: 1, id: 'dq_rose_charm', cond: 'notRecent:dq_rose_charm' }, { w: 1, id: 'dq_rose_storm' }],
-    desc: '大きな赤いバラの花から生まれた、ばらの女王。うつくしいすがたにみとれていると、いばらのムチがとんでくる。',
+    desc: '大きな赤いバラの花から生まれた、ばらの女王。うつくしいすがたにみとれていると、茨のムチがとんでくる。',
   }),
   yggdra_child: mon({
-    name: 'せかいじゅの子', lv: 55, hp: 1100, mp: 160, str: 150, def: 170, agi: 60, mag: 180,
+    name: '世界じゅの子', lv: 55, hp: 1100, mp: 160, str: 150, def: 170, agi: 60, mag: 180,
     race: 'plant', size: 'l', hit: 'smash', resist: { fire: 1.3, poison: 0.2, sleep: 0.3, light: 0.6 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'og_plant_whip' }, { w: 1, id: 'dq_world_tree', cond: 'notRecent:dq_world_tree' }],
     desc: '世界の真ん中に立つという、大きな木の子ども。その葉っぱには、死んだ者も生き返らせる力があるという。',
@@ -55,14 +55,14 @@ export const MONSTERS_DQM = {
     name: 'こよみのせいれい', lv: 56, hp: 980, mp: 200, str: 120, def: 120, agi: 110, mag: 200,
     race: 'spirit', size: 'm', flying: true, hit: 'magic', resist: { fire: 0.7, ice: 0.7, wind: 0.7, light: 0.7, sleep: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_winter_snow' }, { w: 1, id: 'dq_seasons', cond: 'notRecent:dq_seasons' }, { w: 1, id: 'dq_spring_breeze', cond: 'allyHurt' }],
-    desc: '春・夏・秋・冬をめぐらせる、こよみのせいれい。手にした本をめくるたびに、まわりの季節がかわる。',
+    desc: '春・夏・秋・冬をめぐらせる、こよみの精霊。手にした本をめくるたびに、まわりの季節がかわる。',
   }),
   // ───── 物質系 ─────
   killer_karakuri: mon({
     name: 'キラーからくり', lv: 42, hp: 560, mp: 40, str: 160, def: 140, agi: 90, mag: 20, turns: 2,
     race: 'material', size: 'm', hit: 'slash', resist: { bolt: 1.4, poison: 0, sleep: 0, confuse: 0.3, ice: 0.8 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_killer_slash' }, { w: 1, id: 'dq_killer_arrow' }],
-    desc: '古い王国が作った、戦いのためのからくり兵。4本の足で走り、剣と弓で、1回に2度こうげきしてくる。',
+    desc: '古い王国が作った、戦いのためのからくり兵。4本の足で走り、剣と弓で、1回に2度攻撃してくる。',
   }),
   hitokui_box: mon({
     name: 'ひとくい箱', lv: 34, hp: 380, mp: 40, str: 130, def: 100, agi: 70, mag: 40,

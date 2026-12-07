@@ -103,7 +103,7 @@ test('第103回 F: 6曲（約束の id）が 区切りで 書いて あり、ゲ
     assert.ok(Number.isFinite(TRACK_TRIM[id]) && Math.abs(TRACK_TRIM[id]) <= 3, `${id}: 大きさの そろえ ${TRACK_TRIM[id]}`);
     // ボスの 名前・もとの お話・物語の ひみつ・この 幕で 言わない ことは 出さない（前の 幕の きまり ＋ この 幕の もの）
     assert.ok(!/オボロ|おぼろ|朧|かぐや|竹|たけ|姫|ひめ|女王|じょおう|王女|むすめ|娘|わすれ|忘|むかえ|迎|天人|てんにん|衣|ころも|はかり|ながされ|流され|使い|番人|ばんにん|アルゴル|少年|ソリトゥス|カイ|ミラーレ|鏡|8つ|八つ|やっつ|足りない|たりない|ない$/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
-    assert.ok(!/アリス|ハート|トランプ|兵隊|へいたい|隊長|たいちょう|近衛|このえ|首|くび|はねよ|スペード|ダイヤ|クラブ|食べ|たべ|わけ|ひみつ|星の音|かげの台/.test(TRACK_NAMES[id]), `${id}: ネタバレ（この 幕） ${TRACK_NAMES[id]}`);
+    assert.ok(!/アリス|ハート|トランプ|兵隊|兵隊|隊長|たいちょう|近衛|このえ|首|くび|はねよ|スペード|ダイヤ|クラブ|食べ|たべ|わけ|秘密|星の音|かげの台/.test(TRACK_NAMES[id]), `${id}: ネタバレ（この 幕） ${TRACK_NAMES[id]}`);
     assert.ok(tr.night && !Object.keys(tr.night).length, `${id}: 夜の 楽器の かえは しない`);
   }
   for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
@@ -142,7 +142,7 @@ test('第103回 F: 区切りの 長さ・ひとまわりの 秒・区切りご�
     eng.pump(60);
     assert.ok(eng.player.done(60), `${id}: おわる`);
     assert.ok(Math.abs(eng.player.endT - sec) < 1e-6, `${id}: ${sec.toFixed(1)} 秒`);
-    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: さいごの 音は おわりより 前`);
+    assert.ok(Math.max(...log.map((x) => x.t)) < sec, `${id}: 最後の 音は おわりより 前`);
   }
 });
 
@@ -331,7 +331,7 @@ test('第103回 F: 画面の pairStage を 読む・回廊の 曲の 時だけ �
   assert.equal(boss({ pairStage: 0 }), 0);
 });
 
-test('第103回 F: 一休みは 少年の ふしを 長さ 2ばいで やわらかく（笛・強い しるし なし）・さいごは ハ長調で 少し 明るく', () => {
+test('第103回 F: 一休みは 少年の ふしを 長さ 2ばいで やわらかく（笛・強い しるし なし）・最後は ハ長調で 少し 明るく', () => {
   const tr = _TRACKS.c11c_rest;
   const c = compileTrack(tr);
   const algol = compileTrack(_TRACKS.c9c_algol);

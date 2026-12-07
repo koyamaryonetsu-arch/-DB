@@ -936,7 +936,7 @@ export class Battle {
       delete c.status[st];
       const msg = {
         blind: `${c.name}のまぼろしが消えた！`,
-        silence: `${c.name}の呪文のふういんが解けた！`,
+        silence: `${c.name}の呪文の封印が解けた！`,
       }[st];
       if (msg) ev.lines.push(msg);
     }
@@ -1398,13 +1398,13 @@ export class Battle {
           if (!t.alive || t.fled) continue;
           if (mirageHit(this, c, t, ev)) continue;
           if (t.boss || t.metal) {
-            ev.lines.push(fmtLine(eff.bossMsg || '{t}は、はかいの力にたえた！', c, t));
+            ev.lines.push(fmtLine(eff.bossMsg || '{t}は、破壊の力にたえた！', c, t));
             this.physHit(c, t, { mult: eff.bossMult || 2 }, ev, 'phys', powMult);
             continue;
           }
           const chance = (eff.chance ?? 0.7) * (t.resist?.destroy ?? 1) * Math.min(1, 0.6 + 0.4 * powMult);
           if (!this.rng.chance(chance)) {
-            ev.lines.push(fmtLine(eff.failMsg || 'しかし{t}は、はかいの力をはねかえした！', c, t));
+            ev.lines.push(fmtLine(eff.failMsg || 'しかし{t}は、破壊の力をはねかえした！', c, t));
             continue;
           }
           const d = t.hp;
@@ -2097,7 +2097,7 @@ export class Battle {
       t.revived = true;
       t.hp = Math.max(1, Math.round(t.maxHp * (rv.hp ?? 0.5)));
       t.status = {};
-      return [`${t.name}を倒した…と思ったら、ほうたいをまき直して起き上がった！`];
+      return [`${t.name}を倒した…と思ったら、包帯をまき直して起き上がった！`];
     }
     const blocked = rv && (rv.not || []).includes(element) ? [`${t.name}のほうたいが、${element === 'fire' ? 'もえつきた' : 'くずれさった'}！`] : [];
     t.alive = false;

@@ -134,7 +134,7 @@ test('暴れん坊将軍: 強さは 今の 伝説の職業と 同じ くらい�
   }
 });
 
-test('暴れん坊将軍: 技は ぜんぶ たたかいで 使える・峰打ちじゃ は たおさない・オートでも こわれない', () => {
+test('暴れん坊将軍: 技は 全部 たたかいで 使える・峰打ちじゃ は たおさない・オートでも こわれない', () => {
   let n = 0;
   for (const [, id] of JOBS.abarenbo_shogun.learn) {
     const { b, me, m } = setup('abarenbo_shogun', { seed: ++n });
@@ -298,7 +298,7 @@ test('第27回の ひらめき技: データ・文字・ねらい・前から �
   }
 });
 
-test('第27回の ひらめき技は ぜんぶ たたかいで 使えて、元の 技を 使い込むと ひらめく', () => {
+test('第27回の ひらめき技は 全部 たたかいで 使えて、元の 技を 使い込むと ひらめく', () => {
   let n = 0;
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
@@ -351,7 +351,7 @@ test('第27回の ひらめき技は、その 職業が パーティーに い�
 // ───────────── 合体技 ─────────────
 const jobsOf = (id, g) => new Set(DUAL_TECHS[id].need[g].map((k) => ABILITIES[k]?.job).filter(Boolean));
 
-test('第27回の 合体技: 10こ（2人・3人・4人）・ぜんぶで 35こ いない・半分くらい クスッと・新しい 職業と 前からの 職業', () => {
+test('第27回の 合体技: 10こ（2人・3人・4人）・全部で 35こ いない・半分くらい クスッと・新しい 職業と 前からの 職業', () => {
   // 第29回で 2こ 足して 37こ、第31回の ミナデインで 38こ、第32回の 魔物使いの 3こで 41こ まで（test/jobs-r29.test.js・test/dual-r31.test.js・test/dual-r32.test.js）
   // 第33回の 5こで 46こ まで（test/jobs-r33.test.js）。第35回: タグの 技を 足して 59こ（test/dual-tags.test.js）
   assert.ok(DUAL_ORDER.length <= 62, `${DUAL_ORDER.length}こ`);
@@ -393,7 +393,7 @@ test('第27回の 合体技: 10こ（2人・3人・4人）・ぜんぶで 35こ 
   }
 });
 
-test('第27回の 合体技は 今の 合体技より 弱くない（k が 同じ 人数・ねらいの 今の 技の いちばん 下より 上）', () => {
+test('第27回の 合体技は 今の 合体技より 弱くない（k が 同じ 人数・ねらいの 今の 技の 一番 下より 上）', () => {
   const OLD = DUAL_ORDER.filter((id) => !NEW_DUAL.includes(id));
   const kOf = (id) => Math.max(0, ...DUAL_TECHS[id].parts.filter((p) => p.type === 'power' && !p.target).map((p) => p.k * (p.hits && DUAL_TECHS[id].target === 'enemies' ? 1 : 1)));
   for (const id of NEW_DUAL) {
@@ -401,7 +401,7 @@ test('第27回の 合体技は 今の 合体技より 弱くない（k が 同�
     if (!t.parts.some((p) => p.type === 'power')) continue;
     const same = OLD.filter((o) => DUAL_TECHS[o].target === t.target && DUAL_TECHS[o].parts.some((p) => p.type === 'power' && !p.target));
     const lo = Math.min(...same.map(kOf));
-    assert.ok(kOf(id) >= lo, `${t.name}: k ${kOf(id)}（今の いちばん 下 ${lo}）`);
+    assert.ok(kOf(id) >= lo, `${t.name}: k ${kOf(id)}（今の 一番 下 ${lo}）`);
   }
 });
 

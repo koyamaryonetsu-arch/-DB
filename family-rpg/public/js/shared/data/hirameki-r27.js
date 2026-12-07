@@ -19,7 +19,7 @@ export const HIRA_R27_ABILITIES = {
   hi_bakuretsu_giri: sk('battlemaster', {
     name: 'ばくれつ斬り', kana: 'ばくれつぎり', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 2.6, ignoreDef: 0.2 },
-    desc: '気合いを一気にばくはつさせて斬りつける。敵1体に大きなダメージ。', cast: '{a}のばくれつ斬り！', anim: 'slash_heavy',
+    desc: '気合いを一気に爆発させて斬りつける。敵1体に大きなダメージ。', cast: '{a}のばくれつ斬り！', anim: 'slash_heavy',
   }),
   hi_oouzushio: sk('pirate', {
     name: '海賊のうずまき', kana: 'かいぞくのうずまき', mp: 10, target: 'enemies',
@@ -29,7 +29,7 @@ export const HIRA_R27_ABILITIES = {
   hi_happou_shuriken: sk('ninja', {
     name: '八方手裏剣', kana: 'はっぽうしゅりけん', mp: 7, target: 'enemies',
     effect: { type: 'phys', mult: 0.6, hits: 5, random: true },
-    desc: '8つの方向に、いっせいに手裏剣を投げる。5回、敵にランダムで当たる。', cast: '{a}は八方に手裏剣を投げた！', anim: 'shuriken',
+    desc: '8つの方向に、一斉に手裏剣を投げる。5回、敵にランダムで当たる。', cast: '{a}は八方に手裏剣を投げた！', anim: 'shuriken',
   }),
   hi_shinkuu_giri: sk('samurai', {
     name: '真空斬り', kana: 'しんくうぎり', mp: 8, target: 'enemies',
@@ -57,7 +57,7 @@ export const HIRA_R27_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'magic', base: [40, 52], thr: 35 },
-        { type: 'atbSet', sub: 40, chance: 0.55, msg: '{t}は、長い答弁にうんざりして動けない！', failMsg: '{t}は、とちゅうで聞くのをやめた。' },
+        { type: 'atbSet', sub: 40, chance: 0.55, msg: '{t}は、長い答弁にうんざりして動けない！', failMsg: '{t}は、途中で聞くのをやめた。' },
       ],
     },
     desc: '「ただいまのご質問にお答えします…」敵全体に長い答弁。ダメージをあたえて、動きを止めることもある。', cast: '{a}「ただいまのご質問に、お答えいたします…」', anim: 'notes',
@@ -111,12 +111,12 @@ export const HIRA_R27_ABILITIES = {
   hi_spoon_arashi: sk('esper', {
     name: 'スプーンのあらし', kana: 'すぷーんのあらし', mp: 11, target: 'enemies',
     effect: { type: 'magic', base: [55, 70], thr: 40 },
-    desc: 'まげたスプーンを、念力でいっせいに飛ばす。敵全体にダメージ。', cast: '{a}のまわりに、たくさんのスプーンが浮かび上がった！', anim: 'void',
+    desc: 'まげたスプーンを、念力で一斉に飛ばす。敵全体にダメージ。', cast: '{a}のまわりに、たくさんのスプーンが浮かび上がった！', anim: 'void',
   }),
   hi_tsuiseki: sk('oshiri_tantei', {
     name: 'くんくん追せき', kana: 'くんくんついせき', mp: 8, target: 'enemy',
     effect: { type: 'deduce', base: [72, 88], thr: 40 },
-    desc: 'においをたどって、敵1体のいちばんの弱点を見抜き、その属性で攻撃する。', cast: '{a}「くんくん…においますね」', anim: 'holy',
+    desc: 'においをたどって、敵1体の一番の弱点を見抜き、その属性で攻撃する。', cast: '{a}「くんくん…においますね」', anim: 'holy',
   }),
   hi_ball_belt: sk('meitantei', {
     name: 'ボール射出ベルト', kana: 'ぼーるしゃしゅつべると', mp: 9, target: 'enemy',
@@ -136,7 +136,7 @@ export const HIRA_R27_ABILITIES = {
   hi_hana_fubuki: sk('hanakappa', {
     name: '花吹雪', kana: 'はなふぶき', mp: 10, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [52, 66], thr: 35 },
-    desc: 'あたまの花から、花びらをふぶきのようにまき散らす。敵全体に風のダメージ。', cast: '「パッカーン！」{a}のあたまから、花びらが舞い上がった！', anim: 'wind1',
+    desc: 'あたまの花から、花びらを吹雪のようにまき散らす。敵全体に風のダメージ。', cast: '「パッカーン！」{a}のあたまから、花びらが舞い上がった！', anim: 'wind1',
   }),
 
   // ───────────── 超級職 ─────────────
@@ -178,12 +178,12 @@ export const HIRA_R27_ABILITIES = {
   hi_jigodein: sk('hero', {
     kind: 'spell', name: 'ジゴデイン', kana: 'じごでいん', mp: 22, target: 'enemy',
     effect: { type: 'magic', element: 'bolt', base: [220, 260], thr: 85 },
-    desc: '勇者だけが使える、いちばん強い雷の呪文。敵1体に雷の大ダメージ。', cast: '{a}はジゴデインをとなえた！', anim: 'bolt2',
+    desc: '勇者だけが使える、一番強い雷の呪文。敵1体に雷の大ダメージ。', cast: '{a}はジゴデインをとなえた！', anim: 'bolt2',
   }),
   hi_mamono_shingeki: sk('monster_master', {
     name: '魔物の大進げき', kana: 'まもののだいしんげき', mp: 16, target: 'enemies',
     effect: { type: 'phys', mult: 0.8, hits: 5, random: true },
-    desc: '仲間の魔物たちが、いっせいに駆け出す。5回、敵にランダムで当たる。', cast: '{a}の合図で、魔物たちが駆け出した！', anim: 'bite',
+    desc: '仲間の魔物たちが、一斉に駆け出す。5回、敵にランダムで当たる。', cast: '{a}の合図で、魔物たちが駆け出した！', anim: 'bite',
   }),
   hi_amanogawa: sk('star_diva', {
     name: '天の川の歌', kana: 'あまのがわのうた', mp: 16, target: 'allies',
@@ -292,12 +292,12 @@ export const HIRA_R27_ABILITIES = {
   hi_ninniku_bomber: sk('kinniku_kappa', {
     name: 'ニンニクボンバー', kana: 'にんにくぼんばー', mp: 18, target: 'enemies',
     effect: { type: 'phys', mult: 1.7 },
-    desc: 'ニンニクパワーを、筋肉ごとばくはつさせる。敵全体に大きなダメージ。', cast: '{a}の筋肉が、ばくはつした！', anim: 'quake',
+    desc: 'ニンニクパワーを、筋肉ごと爆発させる。敵全体に大きなダメージ。', cast: '{a}の筋肉が、爆発した！', anim: 'quake',
   }),
   hi_kunai_ame: sk('konoha', {
     name: '影分身・クナイの雨', kana: 'かげぶんしんくないのあめ', mp: 14, target: 'enemies',
     effect: { type: 'phys', mult: 0.55, hits: 7, random: true },
-    desc: '影分身たちが、いっせいにクナイを投げる。7回、敵にランダムで当たる。', cast: '{a}たちは、いっせいにクナイを投げた！', anim: 'shuriken',
+    desc: '影分身たちが、一斉にクナイを投げる。7回、敵にランダムで当たる。', cast: '{a}たちは、一斉にクナイを投げた！', anim: 'shuriken',
   }),
 
   // ───────────── 伝説の職業 ─────────────
@@ -335,7 +335,7 @@ export const HIRA_R27_ABILITIES = {
   hi_oniwaban_maire: sk('abarenbo_shogun', {
     name: 'お庭番、参れ！', kana: 'おにわばんまいれ', mp: 20, target: 'enemies',
     effect: { type: 'phys', mult: 0.75, hits: 6, random: true, critBonus: 0.1 },
-    desc: '上様の一声で、かくれていたお庭番がいっせいにあらわれる。6回、敵にランダムで当たる。', cast: '{a}「お庭番、参れ！」', anim: 'shuriken',
+    desc: '上様の一声で、かくれていたお庭番が一斉にあらわれる。6回、敵にランダムで当たる。', cast: '{a}「お庭番、参れ！」', anim: 'shuriken',
   }),
   hi_tenka_gomen: sk('abarenbo_shogun', {
     name: '天下ごめんの大あばれ', kana: 'てんかごめんのおおあばれ', mp: 26, target: 'enemies',

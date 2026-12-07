@@ -41,10 +41,10 @@ export const MONSTERS_CH2 = {
     desc: 'ヤシの木に化けた魔物。頭の実をなげつけてくる。',
   },
   ghost_pirate: {
-    name: 'ゆうれい海賊', lv: 14, hp: 76, mp: 20, str: 45, def: 24, agi: 25, mag: 20, exp: 48, gold: 60,
+    name: '幽霊海賊', lv: 14, hp: 76, mp: 20, str: 45, def: 24, agi: 25, mag: 20, exp: 48, gold: 60,
     race: 'undead', size: 'm', resist: { light: 1.5, dark: 0.5, poison: 0 }, drops: { common: ['smoke_ball', 10], rare: ['pirate_axe', 64] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_cursed_blade' }, { w: 1, id: 'm_ghost_laugh' }],
-    desc: '海にしずんだ海賊のゆうれい。今も宝を探して島をさまよう。',
+    desc: '海にしずんだ海賊の幽霊。今も宝を探して島をさまよう。',
   },
   // ── 嵐の島の まわり ──
   thunder_imp: {
@@ -57,7 +57,7 @@ export const MONSTERS_CH2 = {
     name: 'ストームバード', lv: 16, hp: 91, str: 50, def: 27, agi: 43, exp: 62, gold: 36,
     race: 'beast', size: 'm', flying: true, resist: { wind: 0.3, bolt: 0.8, ice: 1.3 }, drops: { common: ['herb', 6], rare: ['gale_boomerang', 64] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_dive' }, { w: 2, id: 'm_storm_wing' }],
-    desc: '嵐の中を平気でとぶ大きな鳥。つばさで風のやいばをおこす。',
+    desc: '嵐の中を平気でとぶ大きな鳥。翼で風のやいばをおこす。',
   },
   // ── 海鳴りの洞窟 ──
   coral_golem: {

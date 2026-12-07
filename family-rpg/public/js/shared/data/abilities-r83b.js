@@ -41,7 +41,7 @@ export const R83B_ABILITIES = {
   et_ofuda: {
     name: 'おふだ', kana: 'おふだ', kind: 'skill', job: 'elem_teacher', mp: 6, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [60, 76], thr: 40, vsRace: GHOST },
-    desc: '光の力をこめたおふだを投げる。敵1体に光の呪文のダメージ。ゆうれい・アンデッド・悪魔には、とても強い。', cast: '{a}は、おふだを投げた！', anim: 'r83b_ofuda',
+    desc: '光の力をこめたおふだを投げる。敵1体に光の呪文のダメージ。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}は、おふだを投げた！', anim: 'r83b_ofuda',
   },
   elem_teacher_sig: {
     name: '体をはって守る', kana: 'からだをはってまもる', kind: 'skill', job: 'elem_teacher', mp: 12, target: 'allies', role: 'sup',
@@ -53,17 +53,17 @@ export const R83B_ABILITIES = {
   nb_onite: {
     name: 'おにの手', kana: 'おにのて', kind: 'skill', job: 'nube', mp: 6, target: 'enemy',
     effect: { type: 'phys', mult: 2.3, vsRace: GHOST, oni: true },
-    desc: '左手の手袋をとって、おにの手で強い一撃。敵1体にダメージ。ゆうれい・アンデッド・悪魔には、とても強い。', cast: '{a}「くらえ、おにの手！」', anim: 'r83b_oni',
+    desc: '左手の手袋をとって、おにの手で強い一撃。敵1体にダメージ。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}「くらえ、おにの手！」', anim: 'r83b_oni',
   },
   nb_kannon: {
     name: 'かんのんきょう', kana: 'かんのんきょう', kind: 'skill', job: 'nube', mp: 8, target: 'allies', role: 'sup',
     effect: { type: 'cure', statuses: STATUS_ALL },
-    desc: 'ありがたいおきょうをとなえる。仲間全員の、どく・ねむり・マヒ・こんらんなどの状態異常を治す。', cast: '{a}は、かんのんきょうをとなえた…', anim: 'holy',
+    desc: 'ありがたいおきょうをとなえる。仲間全員の、どく・ねむり・マヒ・混乱などの状態異常を治す。', cast: '{a}は、かんのんきょうをとなえた…', anim: 'holy',
   },
   nb_dasu: {
     name: 'おにの手を出す', kana: 'おにのてをだす', kind: 'skill', job: 'nube', mp: 3, target: 'self', role: 'sup',
     effect: { type: 'oniHand', max: 0.6 },
-    desc: 'おにの手のふういんをとく。自分の番が来るたびに、物理の攻撃のダメージが15%ずつ上がるが、HPが少しずつへる。もう一度使うと、ふういんしなおす。', cast: '{a}は、左手の手袋をはずした…！', anim: 'charge',
+    desc: 'おにの手の封印をとく。自分の番が来るたびに、物理の攻撃のダメージが15%ずつ上がるが、HPが少しずつへる。もう一度使うと、封印しなおす。', cast: '{a}は、左手の手袋をはずした…！', anim: 'charge',
   },
   nb_reisui: {
     name: '霊水晶', kana: 'れいすいしょう', kind: 'skill', job: 'nube', mp: 6, target: 'enemy', role: 'sup',
@@ -85,10 +85,10 @@ export const R83B_ABILITIES = {
   js_renda: {
     name: 'おにの手・れんげき', kana: 'おにのてれんげき', kind: 'skill', job: 'jigoku_sensei', mp: 10, target: 'enemy',
     effect: { type: 'phys', mult: 1.3, hits: 2, vsRace: GHOST, oni: true },
-    desc: 'おにの手で、2回つづけて打つ。敵1体に2回ダメージ。ゆうれい・アンデッド・悪魔には、とても強い。', cast: '{a}の、おにの手・れんげき！', anim: 'r83b_renda',
+    desc: 'おにの手で、2回つづけて打つ。敵1体に2回ダメージ。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}の、おにの手・れんげき！', anim: 'r83b_renda',
   },
   js_fubuki: {
-    name: '雪女のふぶき', kana: 'ゆきめのふぶき', kind: 'skill', job: 'jigoku_sensei', mp: 16, target: 'enemies',
+    name: '雪女の吹雪', kana: 'ゆきめのふぶき', kind: 'skill', job: 'jigoku_sensei', mp: 16, target: 'enemies',
     effect: { type: 'magic', element: 'ice', base: [100, 124], thr: 60 },
     desc: '友達の雪女が、手伝いにかけつけた。敵全体に氷のダメージ。', cast: '雪女「先生、手伝うわ！」', anim: 'r83b_fubuki',
   },
@@ -100,7 +100,7 @@ export const R83B_ABILITIES = {
   js_kakusei: {
     name: 'おにの手・かくせい', kana: 'おにのてかくせい', kind: 'skill', job: 'jigoku_sensei', mp: 18, target: 'self', role: 'sup',
     effect: { type: 'oniAwake', turns: 3 },
-    desc: 'おにの手の力を、すべて目覚めさせる。自分の番が3回来る間、HPがへらずに、おにの手のいちばん強い力で戦える。', cast: '{a}のおにの手が、真っ赤にかがやいた！', anim: 'charge',
+    desc: 'おにの手の力を、すべて目覚めさせる。自分の番が3回来る間、HPがへらずに、おにの手の一番強い力で戦える。', cast: '{a}のおにの手が、真っ赤にかがやいた！', anim: 'charge',
   },
   js_tsuiteru: {
     name: '先生がついてる', kana: 'せんせいがついてる', kind: 'skill', job: 'jigoku_sensei', mp: 20, target: 'deadAlly', role: 'heal',
@@ -110,6 +110,6 @@ export const R83B_ABILITIES = {
   jigoku_sensei_sig: {
     name: 'おにの手・最大出力', kana: 'おにのてさいだいしゅつりょく', kind: 'skill', job: 'jigoku_sensei', mp: 34, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.9, vsRace: GHOST, oni: true }, { type: 'oniSeal', target: 'self' }] },
-    desc: 'おにの手の力を、全部一度に出しきる。敵全体に大ダメージ。ゆうれい・アンデッド・悪魔には、とても強い。使うと、おにの手はふういんにもどる。', cast: '{a}「おにの手、最大出力だ！」', anim: 'jigoku_sensei_sig',
+    desc: 'おにの手の力を、全部一度に出しきる。敵全体に大ダメージ。幽霊・アンデッド・悪魔には、とても強い。使うと、おにの手は封印にもどる。', cast: '{a}「おにの手、最大出力だ！」', anim: 'jigoku_sensei_sig',
   },
 };

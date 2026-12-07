@@ -16,17 +16,17 @@ export const ITEMS_CH2 = {
   silver_mail: { name: '銀のよろい', type: 'armor', rank: 4, armorType: 'heavy', def: 30, bonus: { agi: -2 }, price: 1350, desc: 'かがやく銀のよろい。' },
   sailor_clothes: { name: '船乗りの服', type: 'armor', rank: 4, armorType: 'cloth', def: 17, bonus: { agi: 3 }, price: 720, desc: '動きやすい船乗りの服。だれでも装備できる。' },
   coral_robe: { name: 'サンゴのローブ', type: 'armor', rank: 4, armorType: 'robe', def: 18, bonus: { mag: 4, heal: 4 }, price: 920, desc: 'サンゴの色にそめたローブ。魔力が上がる。' },
-  wave_gi: { name: '波の道着', type: 'armor', rank: 4, armorType: 'gi', def: 21, bonus: { agi: 5 }, price: 960, desc: '波のもようの道着。すばやく動ける。' },
+  wave_gi: { name: '波の道着', type: 'armor', rank: 4, armorType: 'gi', def: 21, bonus: { agi: 5 }, price: 960, desc: '波の模様の道着。すばやく動ける。' },
   // ── たて・かぶと ──
   silver_shield: { name: '銀のたて', type: 'shield', rank: 4, def: 17, price: 900, desc: '銀のたて。' },
-  shell_shield: { name: '貝のたて', type: 'shield', rank: 4, def: 14, resist: { ice: 0.8 }, price: 650, desc: '大きな貝殻のたて。こおりに強い。' },
+  shell_shield: { name: '貝のたて', type: 'shield', rank: 4, def: 14, resist: { ice: 0.8 }, price: 650, desc: '大きな貝殻のたて。氷に強い。' },
   silver_helm: { name: '銀のかぶと', type: 'head', rank: 4, helm: true, def: 10, price: 720, desc: '銀のかぶと。戦士などが装備できる。' },
-  captain_hat: { name: '船長のぼうし', type: 'head', rank: 4, def: 6, bonus: { agi: 2 }, price: 520, desc: 'りっぱな船長のぼうし。だれでも装備できる。' },
+  captain_hat: { name: '船長のぼうし', type: 'head', rank: 4, def: 6, bonus: { agi: 2 }, price: 520, desc: '立派な船長のぼうし。だれでも装備できる。' },
   // ── アクセサリー（宝箱）──
   wind_ring: { name: '風の指輪', type: 'acc', rank: 4, bonus: { agi: 14 }, price: 0, sell: 400, desc: '素早さが14上がる。風のように動ける。' },
   // ボスが かならず 落とす 物（1人 1つ）
   deep_ring: { name: '深海の指輪', type: 'acc', rank: 4, unique: true, bonus: { mp: 10, mag: 4 }, resist: { blind: 0.5 }, price: 0, sell: 300, desc: '大王イカが隠し持っていた指輪。MPと魔力が上がり、まぼろしにかかりにくい。' },
-  storm_bangle: { name: '嵐のうでわ', type: 'acc', rank: 4, unique: true, bonus: { agi: 8, str: 5 }, price: 0, sell: 400, desc: '嵐の将軍ストルムが残したうでわ。力と素早さが上がる。' },
+  storm_bangle: { name: '嵐の腕輪', type: 'acc', rank: 4, unique: true, bonus: { agi: 8, str: 5 }, price: 0, sell: 400, desc: '嵐の将軍ストルムが残したうでわ。力と素早さが上がる。' },
   sea_charm: { name: '海のお守り', type: 'acc', rank: 4, bonus: { hp: 20 }, resist: { blind: 0.5, paralyze: 0.5 }, price: 0, sell: 300, desc: 'まぼろしとマヒにかかりにくくなるお守り。' },
   // ── だいじな もの ──
   light_orb: { name: '光の玉', type: 'key', desc: '灯台の火。嵐の海の中に、安全な道をてらしだす。' },

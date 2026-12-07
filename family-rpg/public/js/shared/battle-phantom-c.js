@@ -94,7 +94,7 @@ function regear(b, c, eff, ev, targets, powMult) {
 // 観客: ふやす・使いきる
 function crowd(c, eff, ev) {
   if (eff.spend) {
-    if (c.crowd) ev.lines.push(`${c.crowd * 2}万人の観客が、いっせいに立ち上がった！`);
+    if (c.crowd) ev.lines.push(`${c.crowd * 2}万人の観客が、一斉に立ち上がった！`);
     c.crowd = 0;
     return true;
   }

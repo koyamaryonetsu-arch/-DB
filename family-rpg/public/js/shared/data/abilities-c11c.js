@@ -155,7 +155,7 @@ export const C11C_ABILITIES = {
   [CARD_IDS.sun]: {
     name: '太陽のカード', kind: 'monster', target: 'self',
     effect: { type: 'c11cCard', card: 'sun' }, cast: '{a}は、カードをめくった！', anim: 'c11e_sun',
-    desc: '太陽の光で、隊長とへいたいのHPを回復する。',
+    desc: '太陽の光で、隊長と兵隊のHPを回復する。',
   },
   // ── トランプの へいたい ──
   m11g_spear: {

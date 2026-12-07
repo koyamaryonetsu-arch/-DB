@@ -98,7 +98,7 @@ export const CH4_ABILITIES = {
   m_mummy_bandage: {
     name: 'のろいのほうたい', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 0.9, status: { status: 'paralyze', chance: 0.18, turns: [1, 2] } }, cast: '{a}は、のろいのほうたいを{t}にまきつけた！', anim: 'hit',
-    desc: 'のろいのほうたいをまきつける。体がしびれて、動けなくなることがある。',
+    desc: '呪いの包帯をまきつける。体がしびれて、動けなくなることがある。',
   },
   m_mummy_grab: {
     name: 'しがみつく', kind: 'monster', mp: 2, target: 'enemy',
@@ -136,8 +136,8 @@ export const CH4_ABILITIES = {
     desc: '体をかためて、守りを上げる。',
   },
   m_genie_flame: {
-    name: '魔人のほのお', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [40, 52], thr: 99 }, cast: '{a}は、ランプのほのおを大きく吹き出した！', anim: 'fire2',
+    name: '魔人の炎', kind: 'monster', mp: 8, target: 'enemies',
+    effect: { type: 'magic', element: 'fire', base: [40, 52], thr: 99 }, cast: '{a}は、ランプの炎を大きく吹き出した！', anim: 'fire2',
     desc: '大きなほのおで、敵みんなに炎のダメージ。',
   },
   m_genie_blaze: {
@@ -158,8 +158,8 @@ export const CH4_ABILITIES = {
   },
   m_anku_hand: {
     name: 'ミイラの手', kind: 'monster', target: 'enemy',
-    effect: { type: 'drainMp', amount: [10, 16] }, cast: '{a}のほうたいの手が、{t}の力をすい取った！', anim: 'dark1',
-    desc: 'ほうたいの手で、1人のMPをすう。',
+    effect: { type: 'drainMp', amount: [10, 16] }, cast: '{a}の包帯の手が、{t}の力をすい取った！', anim: 'dark1',
+    desc: '包帯の手で、1人のMPをすう。',
   },
   m_anku_curse_charge: {
     name: '王の呪いの前触れ', kind: 'monster', target: 'self',

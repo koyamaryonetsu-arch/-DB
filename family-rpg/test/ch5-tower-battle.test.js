@@ -59,7 +59,7 @@ function gaze(b, argos, target) {
 }
 
 // ───────────── データ ─────────────
-test('塔の 魔物: Lv40〜43 の 新しい 魔物 6しゅ（石の塔 3・星空 3）と 星の番人アルゴス。技も ぜんぶ ある', () => {
+test('塔の 魔物: Lv40〜43 の 新しい 魔物 6しゅ（石の塔 3・星空 3）と 星の番人アルゴス。技も 全部 ある', () => {
   assert.deepEqual(NEW.sort(), ['clockwork_guard', 'comet_bird', 'gazer_eye', 'star_jelly', 'stone_gargoyle', 'tower_wind']);
   for (const id of Object.keys(MONSTERS_CH5)) {
     const m = MONSTERS[id];
@@ -98,7 +98,7 @@ test('アルゴスの データ: Lv44・2回行動・ボス。見通しの目・
   assert.ok(f.cap < 0.5, '1回で たおれない');
   // 段階: HPが へると 2人を 読む・さいごは 攻撃力アップ
   assert.equal(a.phases.length, 2);
-  assert.equal(a.phases[0].hpBelow, f.two, '2人を 読む 段階の ことばと おなじ ところ');
+  assert.equal(a.phases[0].hpBelow, f.two, '2人を 読む 段階の 言葉と おなじ ところ');
   assert.ok(a.phases[0].msg.some((l) => l.includes('2人')));
   assert.equal(a.phases[1].buff.atk, 1.2);
   // 雷が 効く・光は 効きにくい
@@ -196,7 +196,7 @@ test('行動の 種類: 攻撃（ふつうの 攻撃・特技・魔法剣）・�
   for (const t of ['dual', 'bond', 'flee', 'ai']) assert.equal(actKind({ type: t }), null, t);
 });
 
-test('読む 種類: さいごに 使った 行動の 種類。まだ 何も して いなければ 職業と 技から（まほう→呪文・そうりょ→回復・せんし→攻撃）', () => {
+test('読む 種類: 最後に 使った 行動の 種類。まだ 何も して いなければ 職業と 技から（まほう→呪文・そうりょ→回復・せんし→攻撃）', () => {
   const { b, w, p, m, k } = battle();
   assert.equal(predictKind(w), 'phys');
   assert.equal(predictKind(p), 'heal');
@@ -351,7 +351,7 @@ test('読みが 消える: 動けない 番（ねむり）・アルゴスが た
   assert.ok(ev2.upd.includes(m));
 });
 
-test('人が えらぶ 防御: 読まれて いれば じゅんばんに ならべて たしかめる（読まれて いなければ 今までどおり すぐ 守る）', () => {
+test('人が えらぶ 防御: 読まれて いれば 順番に ならべて たしかめる（読まれて いなければ 今までどおり すぐ 守る）', () => {
   const { b, argos, w } = battle({ seed: 17 });
   w.controller = 'u1';
   w.auto = false;
@@ -421,7 +421,7 @@ test('オートの 仲間（知っている 人 knowsArgos）: 星のさばき�
   assert.notEqual(decideAlly(b, w).type, 'defend');
 });
 
-test('シミュレーション: tools/sim.js の ch5tower（出現表・アルゴス 知っている／知らない）。さいごまで 戦える', () => {
+test('シミュレーション: tools/sim.js の ch5tower（出現表・アルゴス 知っている／知らない）。最後まで 戦える', () => {
   assert.deepEqual(CH5_TOWER.map((x) => x[0]), ['t5_tower_low', 't5_tower_low', 't5_tower_high', 't5_tower_high']);
   assert.ok(CH5_ARGOS.includes(41) && CH5_ARGOS.includes(42));
   for (const know of [true, false]) {
@@ -438,7 +438,7 @@ test('シミュレーション: tools/sim.js の ch5tower（出現表・アル�
   }
 });
 
-test('きまった 戦い argos: 台本の ["battle", "argos"] と おなじ（背景・曲・ボス）。さいごまで 動く', { timeout: 60000 }, async () => {
+test('きまった 戦い argos: 台本の ["battle", "argos"] と おなじ（背景・曲・ボス）。最後まで 動く', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(51), rateLimit: false });
   const ken = new Bot(world, 'ケン');
   await ken.login();

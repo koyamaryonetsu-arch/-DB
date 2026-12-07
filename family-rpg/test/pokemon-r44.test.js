@@ -108,7 +108,7 @@ test('ポケモン 19しゅ: 名前の 約束（しゅぞくID・系統）。配
   assert.equal(monsterLevelCap({ species: 'mew', ranked: 1, level: 1, plus: 5 }, MONSTERS), 145);
 });
 
-test('強さ: 進化すると のびかたが 大きい（さいごの すがたが いちばん）・カビゴンは HP・ゲンガーは 魔力・ミュウは どれも 高い', () => {
+test('強さ: 進化すると のびかたが 大きい（最後の すがたが 一番）・カビゴンは HP・ゲンガーは 魔力・ミュウは どれも 高い', () => {
   for (const [a, b, c] of [['pikachu', 'raichu'], ['charmander', 'charmeleon', 'charizard'], ['squirtle', 'wartortle', 'blastoise'], ['bulbasaur', 'ivysaur', 'venusaur']]) {
     assert.ok(gsum(b) > gsum(a), `${a} → ${b}`);
     if (c) assert.ok(gsum(c) > gsum(b), `${b} → ${c}`);
@@ -204,13 +204,13 @@ test('配合: どちらを 1ぴきめに しても 同じ（ピカチュウ・�
   for (const r of RECIPES_POKEMON) assert.ok(BREED_RECIPES.includes(r));
   // ヒント
   assert.equal(recipeHint('pikachu', MONSTERS), 'けもの系 ＋ かみなりの魔物');
-  assert.equal(recipeHint('charmander', MONSTERS), 'ドラゴン系 ＋ ほのおの魔物');
+  assert.equal(recipeHint('charmander', MONSTERS), 'ドラゴン系 ＋ 炎の魔物');
   assert.equal(recipeHint('squirtle', MONSTERS), '物質系 ＋ 水の魔物');
   assert.equal(recipeHint('snorlax', MONSTERS), 'けもの系 ＋ キングぷるりん');
   assert.match(recipeHint('gengar', MONSTERS), /^ゾンビ系（Dランク以上） ＋ 悪魔系（Dランク以上）$/);
 });
 
-test('ほんとうに 配合: ヒトカゲが 生まれる（Lv1・追いつき・図鑑）', { timeout: 60000 }, async () => {
+test('本当に 配合: ヒトカゲが 生まれる（Lv1・追いつき・図鑑）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(1);
   const a = join(world, bot, 'lava_lizard', 20), b = join(world, bot, 'hinezumi', 16);
   bot.send({ t: 'svc', kind: 'tavern', action: 'breed', a: a.key, b: b.key, child: 'charmander' });
@@ -225,7 +225,7 @@ test('ほんとうに 配合: ヒトカゲが 生まれる（Lv1・追いつき�
 });
 
 // ───────────── レベルで 進化 ─────────────
-test('レベルで 進化: 戦いで Lv25 → けっかの あとで「…おや？」→ みまもる → リザード（レベル・＋・受け継いだ 物は そのまま）', { timeout: 60000 }, async () => {
+test('レベルで 進化: 戦いで Lv25 → 結果の あとで「…おや？」→ みまもる → リザード（レベル・＋・受け継いだ 物は そのまま）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(2, 40);
   const e = join(world, bot, 'charmander', 24);
   const ch = e.char;
@@ -332,7 +332,7 @@ test('名前: もとの しゅぞくの 名前・はじめの 名前の 一覧�
   assert.equal(bestiaryKnow(c)('charizard'), 2);
 });
 
-test('装備: 新しい すがたで 装備できない 物は ふくろへ（フシギソウの ぼうし → フシギバナは かぶれない）', { timeout: 60000 }, async () => {
+test('装備: 新しい すがたで 装備できない 物は 袋へ（フシギソウの ぼうし → フシギバナは かぶれない）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(5, 60);
   const e = join(world, bot, 'ivysaur', 49);
   assert.ok(canEquipChar(e.char, 'leather_hat'));
@@ -347,7 +347,7 @@ test('装備: 新しい すがたで 装備できない 物は ふくろへ（�
   assert.equal(e.char.equip.head, null);
   assert.equal(e.char.equip.weapon, 'leather_whip', 'ムチは そのまま');
   assert.equal(itemCount(c, 'leather_hat'), before + 1, 'ふくろへ');
-  assert.ok(said(bot, /ふくろにしまった/, n));
+  assert.ok(said(bot, /袋にしまった/, n));
   // evolveEntry の かえりち
   const d = newMonsterCompanion({ id: 'x', species: 'wartortle', level: 50 });
   d.equip.head = 'iron_helm';
@@ -460,7 +460,7 @@ test('石・かわらずのいしの 手に入れかた: カジノの 景品（�
 });
 
 // ───────────── ミュウ ─────────────
-test('ミュウ: 進化した ポケモン 2ひき（リザードン・フシギバナ・カメックス・ライチュウ）＋ ふしぎないでんし（ひみつのダンジョン 50階で 1回だけ）', { timeout: 60000 }, async () => {
+test('ミュウ: 進化した ポケモン 2ひき（リザードン・フシギバナ・カメックス・ライチュウ）＋ 不思議ないでんし（秘密のダンジョン 50階で 1回だけ）', { timeout: 60000 }, async () => {
   assert.deepEqual(MEW_PARENTS.slice().sort(), ['blastoise', 'charizard', 'raichu', 'venusaur']);
   assert.ok(ITEMS.mew_gene.type === 'key' && ITEM_KANA.mew_gene);
   assert.ok(MATERIAL_RECIPES.some((r) => r.child === 'mew' && r.item === 'mew_gene'));
@@ -477,8 +477,8 @@ test('ミュウ: 進化した ポケモン 2ひき（リザードン・フシギ
   }
   assert.ok(!breedCandidates(lv('charizard', 50), lv('venusaur', 50), MONSTERS, { items: [], keyItems: [] }).list.includes('mew'), '品が ないと 生まれない');
   assert.ok(!breedCandidates(lv('charizard', 50), lv('great_dragon', 50), MONSTERS, key).list.includes('mew'), 'ちがう 親');
-  assert.ok(!breedCandidates(lv('charmeleon', 50), lv('ivysaur', 50), MONSTERS, key).list.includes('mew'), '進化の とちゅう');
-  assert.match(recipeHint('mew', MONSTERS), /ふしぎないでんし/);
+  assert.ok(!breedCandidates(lv('charmeleon', 50), lv('ivysaur', 50), MONSTERS, key).list.includes('mew'), '進化の 途中');
+  assert.match(recipeHint('mew', MONSTERS), /不思議ないでんし/);
   // ほんとうに 配合（大事な物は なくなる。2つめは もらえない）
   const { world, bot, c } = await solo(8, 60);
   const a = join(world, bot, 'charizard', 52), b = join(world, bot, 'raichu', 40);
@@ -534,7 +534,7 @@ test('図鑑: 進化の 前と 後は となり（ヒトカゲ → リザード 
 });
 
 // ───────────── セーブ ─────────────
-test('セーブ: 進化の 用意（evolveTo）・進化した しゅぞく・ふしぎないでんしが のこる（読みなおし・引っ越しコード）', { timeout: 60000 }, async () => {
+test('セーブ: 進化の 用意（evolveTo）・進化した しゅぞく・不思議ないでんしが のこる（読みなおし・引っ越しコード）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(9);
   const e = join(world, bot, 'bulbasaur', 24);
   toLevel(e.char, 25);

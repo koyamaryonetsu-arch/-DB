@@ -498,8 +498,8 @@ test('千年前の 北の 山の 止まった時計塔（今の 星の塔と お
 });
 
 // ───────────── 時計塔の とき方 ─────────────
-test('時計塔: どの 階も ひとりで とける（針の 橋・ドッスン・止まった 部屋・時の すきま・歯車の 石）。しかけを 使わないと 行けない', () => {
-  for (let n = 1; n <= TK_FLOORS; n++) assert.ok(tkSolve(n).goals.length, `${n}階: ひとりで 先へ 行ける`);
+test('時計塔: どの 階も 一人で とける（針の 橋・ドッスン・止まった 部屋・時の すきま・歯車の 石）。しかけを 使わないと 行けない', () => {
+  for (let n = 1; n <= TK_FLOORS; n++) assert.ok(tkSolve(n).goals.length, `${n}階: 一人で 先へ 行ける`);
   // 1階・4階: 針を 回さないと 行けない（はじめは 12時）
   for (const n of [1, 4]) assert.equal(tkSolve(n, { levers: false }).goals.length, 0, `${n}階: 針を 回さないと 行けない`);
   // 1階・4階: 針を 止めた ままなら、まん中の 台へ わたれるのは 6時（来た がわ）だけ・まん中の 台から 先へ 行けるのは 1階 2時・4階 3時 だけ
@@ -521,7 +521,7 @@ test('時計塔: どの 階も ひとりで とける（針の 橋・ドッス�
   assert.ok(tkSolve(3, { from: { era: 'now', x: g.x, y: g.y } }).goals.length, '3階: 今の 星の塔 2階の 時の すきまから 来ても 行ける');
   assert.ok(tkSolve(3, { start: [TURN3] }).goals.length, '回した あとは 千年前だけで');
   // 5階: 歯車の 石は ひとりなら リオンに 待ってもらう（リオンが いないと ひとりでは 開かない・2人なら 開く〈下の テスト〉）
-  assert.equal(tkSolve(5, { rion: false }).goals.length, 0, '5階: リオンが いない ひとりは 開かない');
+  assert.equal(tkSolve(5, { rion: false }).goals.length, 0, '5階: リオンが いない 一人は 開かない');
   assert.ok(tkSolve(5, { start: [OPEN5] }).goals.length);
   // 宝箱は どこかから 行ける（しかけを ぜんぶ 使って）
   for (let n = 1; n <= TK_FLOORS; n++) {
@@ -600,7 +600,7 @@ test('止まった 部屋: 歩数で 止まりが 切れる（止まった 水�
 });
 
 // ───────────── 大時計の 針（サーバー）─────────────
-test('1階の 大時計（ひとりで）: スイッチで 針を 6時 → 真ん中の 台 → 2時 → 上の 階へ。針の 上に 人が いる ときは 回らない', { timeout: 200000 }, async () => {
+test('1階の 大時計（一人で）: スイッチで 針を 6時 → 真ん中の 台 → 2時 → 上の 階へ。針の 上に 人が いる ときは 回らない', { timeout: 200000 }, async () => {
   const { bot, c } = await setup(7101, 'c6_tower');
   const C = CLOCKS[1];
   const [lx, ly] = C.levers[0];
@@ -636,7 +636,7 @@ test('1階の 大時計（ひとりで）: スイッチで 針を 6時 → 真�
 });
 
 // ───────────── 止まった 部屋（サーバー）─────────────
-test('2階（ひとりで）: ドッスンを 待って 通る・止まった 部屋は 回り道だと 入口へ もどされる・止まった 水の 上なら ぬけられる', { timeout: 200000 }, async () => {
+test('2階（一人で）: ドッスンを 待って 通る・止まった 部屋は 回り道だと 入口へ もどされる・止まった 水の 上なら ぬけられる', { timeout: 200000 }, async () => {
   const { bot, clock } = await setup(7201, 'c6_tower', { extra: [TF(2)] });
   const a = tkArrive(2);
   await place(bot, 'tokei_2f', Math.floor(a.x), Math.floor(a.y));
@@ -668,7 +668,7 @@ test('2階（ひとりで）: ドッスンを 待って 通る・止まった �
   assert.equal(bot.s.map, 'tokei_3f', '3階へ');
 });
 
-test('4階（ひとりで）: 止まった 部屋の おくの スイッチで 6時（止まりが 切れて 入口へ）→ 6時の ふち → 真ん中の 台で 3時 → 上の 階へ', { timeout: 200000 }, async () => {
+test('4階（一人で）: 止まった 部屋の おくの スイッチで 6時（止まりが 切れて 入口へ）→ 6時の ふち → 真ん中の 台で 3時 → 上の 階へ', { timeout: 200000 }, async () => {
   const { bot, c } = await setup(7401, 'c6_tower', { extra: [TF(2), TF(3), TURN3, TF(4)] });
   const a = tkArrive(4);
   await place(bot, 'tokei_4f', Math.floor(a.x), Math.floor(a.y));
@@ -744,14 +744,14 @@ test('3階: 時の すきまの 上だけ 時の砂時計が 使える（今の 
 });
 
 // ───────────── 5階: 2つの 歯車の 石 ─────────────
-test('5階の 歯車の 石: ひとり（リオンに 待ってもらう）・家族 2人（1人ずつ。どちらが 先でも。ものがたりは リーダーだけ）', { timeout: 200000 }, async () => {
+test('5階の 歯車の 石: 一人（リオンに 待ってもらう）・家族 2人（1人ずつ。どちらが 先でも。ものがたりは リーダーだけ）', { timeout: 200000 }, async () => {
   const P = TK_POS[5];
   {
     const { bot, c } = await setup(7501, 'c6_tower', { extra: [TF(5)] });
     await place(bot, 'tokei_5f', P.plate1.x + 1, P.plate1.y);
     const f0 = bot.msgs.length;
     await stepOn(bot, P.plate1.x, P.plate1.y);
-    assert.ok(!c.flags[OPEN5] && said(bot, 'もう1つの歯車の石も', f0), 'ひとりでは 開かない');
+    assert.ok(!c.flags[OPEN5] && said(bot, 'もう1つの歯車の石も', f0), '一人では 開かない');
     await place(bot, 'tokei_5f', P.plate2.x + 1, P.plate2.y);
     bot.choice = 0;
     await stepOn(bot, P.plate2.x, P.plate2.y);
@@ -864,7 +864,7 @@ test('通しで: c6_kanata → ばあちゃん → 星の塔の かべ画 → �
   for (const f of STEP5) assert.ok(c.flags[f], f);
   assert.equal(c.objective, C6C_OBJ.heart);
   assert.ok(c.guests.includes('rion'), 'リオンは Step 6 まで いっしょ');
-  for (const w of ['ひとりでに鳴ったんじゃ', '大きな時計の前に、4人の子どもが', 'ぼくがやらなきゃ。…勇者なんだから。', 'リオンが仲間に加わった',
+  for (const w of ['一人でに鳴ったんじゃ', '大きな時計の前に、4人の子どもが', 'ぼくがやらなきゃ。…勇者なんだから。', 'リオンが仲間に加わった',
     '星読みのしおり', 'かねつきのからくりカリヨン', '時計塔の心臓は、もう動き出した', '第4幕']) {
     assert.ok(said(bot, w, from), w);
   }
@@ -887,7 +887,7 @@ test('負けた とき: カリヨンに 負けたら すすまない（カリヨ
 });
 
 // ───────────── とちゅうで 切れた とき ─────────────
-test('とちゅうで 切れても だいじょうぶ: カリヨンの あとの 場面（かね・広間で 続き）・ふもとの 場面（もう一度 ふもとへ）', { timeout: 300000 }, async () => {
+test('途中で 切れても 大丈夫: カリヨンの あとの 場面（かね・広間で 続き）・ふもとの 場面（もう一度 ふもとへ）', { timeout: 300000 }, async () => {
   for (const [seed, where] of [[7801, 'bell'], [7802, 'hall']]) {
     const { world, bot } = await setup(seed, 'c6_tower', { extra: [OPEN5, TF(5)] });
     const T5 = TK_POS[5].trigger;
@@ -900,7 +900,7 @@ test('とちゅうで 切れても だいじょうぶ: カリヨンの あとの
     assert.equal(await play(bot, { stopAt: '時計塔の心臓は、もう動き出した', from }), 'cut');
     const b2 = await reconnect(world, bot);
     const c = world.data.characters[b2.char.id];
-    assert.ok(c.flags.c6_bell && !c.flags.c6_heart, `${where}: カリヨンの あと・場面の とちゅう`);
+    assert.ok(c.flags.c6_bell && !c.flags.c6_heart, `${where}: カリヨンの あと・場面の 途中`);
     assert.equal(c.objective, C6C_OBJ.bell);
     const f2 = b2.msgs.length;
     const fought = [];
@@ -971,7 +971,7 @@ test('家族で: ふもとの 場面・カリヨンの 戦いは いっしょに
 });
 
 // ───────────── 星読みの しおり ─────────────
-test('星読みの しおり: 時計塔の 中で その 階の ヒント（1回ずつ。2回目は 短い ことば）・外では 使えない', { timeout: 120000 }, async () => {
+test('星読みの しおり: 時計塔の 中で その 階の ヒント（1回ずつ。2回目は 短い 言葉）・外では 使えない', { timeout: 120000 }, async () => {
   const { bot, c } = await setup(7951, 'c6_tower');
   await place(bot, PAST_ID, TK_OUT.door.x, TK_OUT.door.y + 2);
   const f0 = bot.msgs.length;

@@ -152,7 +152,7 @@ test('全員集合: 4人が 同じ 職業、または 4人とも 同じ 基本�
   assert.ok(b.enemies.every((e) => act.results.some((r) => r.id === e.id && r.dmg > 0)), '敵全体');
 });
 
-test('グランドフィナーレ: 剣・こぶし・攻撃呪文・いやしの それぞれで 上級職 いじょうの 人が 1人ずつ', () => {
+test('グランドフィナーレ: 剣・こぶし・攻撃呪文・いやしの それぞれで 上級職 以上の 人が 1人ずつ', () => {
   const adv = [p('剣', 'battlemaster'), p('拳', 'holyfist'), p('魔', 'sage'), p('癒', 'paladin')];
   assert.ok(find(dualOptions(adv[0], adv.slice(1), weaponOk), 'dt_finale'));
   // 超級職・伝説の 職業でも よい
@@ -182,7 +182,7 @@ test('家族会議・なぞは すべて 解けた！: 4人目も 職業しば�
 
 // ───────────── ミナデイン ─────────────
 test('ミナデイン: 勇者の 系統が 1人 いれば、あとの 3人は だれでも よい（家族が 決めた れいがい）', () => {
-  assert.deepEqual([...HERO_LINE_JOBS].sort(), ['hero', 'loto_hero'], '魔王・はかい神は 入らない');
+  assert.deepEqual([...HERO_LINE_JOBS].sort(), ['hero', 'loto_hero'], '魔王・破壊神は 入らない');
   for (const j of ['hero', 'loto_hero']) assert.ok(HERO_LINE_JOBS.includes(j), j);
   const t = DUAL_TECHS.dt_minadein;
   assert.equal(t.name, 'ミナデイン');
@@ -206,7 +206,7 @@ test('ミナデイン: 勇者の 系統が 1人 いれば、あとの 3人は �
   for (const s of [t.name, t.desc, ...t.parts.map((x) => x.say).filter(Boolean)]) assert.deepEqual(checkText(s), [], s);
 });
 
-test('ミナデイン: 合体技で いちばん 強い 敵1体の 雷。ボスには 1回で さいだいHPの 35%まで（ほかの 合体技は 20〜30%まで）', () => {
+test('ミナデイン: 合体技で 一番 強い 敵1体の 雷。ボスには 1回で さいだいHPの 35%まで（ほかの 合体技は 20〜30%まで）', () => {
   const power = (id) => Math.max(0, ...DUAL_TECHS[id].parts.filter((x) => x.type === 'power').map((x) => x.k * DUAL_POWER[DUAL_TECHS[id].need.length]));
   const mina = power('dt_minadein');
   for (const id of DUAL_ORDER) if (id !== 'dt_minadein') assert.ok(power(id) < mina, `${DUAL_TECHS[id].name} ${power(id)} < ミナデイン ${mina}`);
@@ -269,7 +269,7 @@ const hurt = (b, t, dmg = 5) => {
   return ev;
 };
 
-test('待ち中の ダメージ（2人技）: よやくした 人が ダメージを 受けると、ゲージは 半分から やり直し。よやくは つづく', () => {
+test('待ち中の ダメージ（2人技）: 予約した 人が ダメージを 受けると、ゲージは 半分から やり直し。予約は つづく', () => {
   const b = party(['warrior', 'monk']);
   const [me, monk] = b.allies;
   readyUp(b, me);
@@ -301,7 +301,7 @@ test('待ち中の ダメージ（2人技）: よやくした 人が ダメー�
   assert.ok(!me.waitDual);
 });
 
-test('待ち中の ダメージ（3人技）: 先に たまって まっている 仲間は ゲージ半分から。まだ たまっていない 仲間・よやくに 関係 ない 人は かわらない', () => {
+test('待ち中の ダメージ（3人技）: 先に たまって まっている 仲間は ゲージ半分から。まだ たまっていない 仲間・予約に 関係 ない 人は かわらない', () => {
   const b = party(['warrior', 'monk', 'mage', 'priest'], { seed: 4 });
   const [me, monk, mage, priest] = b.allies;
   readyUp(b, me);
@@ -322,7 +322,7 @@ test('待ち中の ダメージ（3人技）: 先に たまって まってい�
   assert.equal(monk.atb, monkAtb, 'まだ たまっていない 人は かわらない');
   assert.ok(!ev2.dualBreak);
   hurt(b, priest);
-  assert.equal(priest.atb, priestAtb, 'よやくに 関係 ない 人も かわらない');
+  assert.equal(priest.atb, priestAtb, '予約に 関係 ない 人も かわらない');
   const act = runUntil(b, isDual).find(isDual);
   assert.equal(act?.dual?.id, 'dt_delta', 'そろったら 出る');
   assert.deepEqual([...act.dual.m].sort(), [me.id, monk.id, mage.id].sort());
@@ -358,7 +358,7 @@ test('きずなゲージ・きずな技は なくなった（技の データ・
   for (const s of ['b-bond', '★ミナデイン', 'bondjoin', 'startBondPrompt', "type: 'bond'"]) assert.ok(!src.includes(s), s);
 });
 
-test('合体技の 名前を 大きく: コマンドの 行は 名前だけ。だれと・必要な 職業・よやくは 説明の まどに', () => {
+test('合体技の 名前を 大きく: コマンドの 行は 名前だけ。だれと・必要な 職業・予約は 説明の まどに', () => {
   const src = fs.readFileSync(new URL('../public/js/client/battle-dual.js', import.meta.url), 'utf8');
   const menu = src.slice(src.indexOf('export function dualMenu'), src.indexOf('export function askingName'));
   assert.match(menu, /html: `<span class="dual-nm">\$\{esc\(t\.name\)\}<\/span>`/);

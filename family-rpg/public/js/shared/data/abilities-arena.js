@@ -4,8 +4,8 @@
 export const ARENA_ABILITIES = {
   // ───── ランク1の 王者: 力じまんの戦士（前ぶれ → 1人に 大きな 一撃）─────
   m_ar1_punch: {
-    name: '力じまんパンチ', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.35 }, cast: '{a}の、力じまんパンチ！', anim: 'punch',
+    name: '力自慢パンチ', kind: 'monster', target: 'enemy',
+    effect: { type: 'phys', mult: 1.35 }, cast: '{a}の、力自慢パンチ！', anim: 'punch',
     desc: '太いうでで、1人をなぐる。',
   },
   m_ar1_flex: {
@@ -49,9 +49,9 @@ export const ARENA_ABILITIES = {
 
   // ───── ランク3の 王者: ランプの大魔人（光っている 間は 呪文を はね返す）─────
   m_ar3_blaze: {
-    name: '魔人のほのお', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [44, 56], thr: 99 }, cast: '{a}は、ランプのけむりから、ほのおのうずを吹き出した！', anim: 'fire_wave',
-    desc: 'ほのおのうずで、敵みんなにダメージ。',
+    name: '魔人の炎', kind: 'monster', mp: 8, target: 'enemies',
+    effect: { type: 'magic', element: 'fire', base: [44, 56], thr: 99 }, cast: '{a}は、ランプのけむりから、炎のうずを吹き出した！', anim: 'fire_wave',
+    desc: '炎のうずで、敵みんなにダメージ。',
   },
   m_ar3_fist: {
     name: '魔人のげんこつ', kind: 'monster', target: 'enemy',
@@ -66,7 +66,7 @@ export const ARENA_ABILITIES = {
   m_ar3_lamp_fire: {
     name: 'ランプのほのお', kind: 'monster', mp: 4, target: 'enemy',
     effect: { type: 'magic', element: 'fire', base: [40, 50], thr: 99 }, cast: '{a}は、小さなほのおを、{t}にとばした！', anim: 'fire1',
-    desc: 'ほのおで、1人にダメージ。',
+    desc: '炎で、1人にダメージ。',
   },
   m_ar3_lamp_heal: {
     name: 'ランプのいやし', kind: 'monster', mp: 6, target: 'ally',
@@ -78,7 +78,7 @@ export const ARENA_ABILITIES = {
   m_ar4_sun_slash: {
     name: '太陽切り', kind: 'monster', target: 'enemy',
     effect: { type: 'phys', mult: 1.45, element: 'fire' }, cast: '{a}の剣が、太陽のようにかがやいた！\n{t}に切りかかる！', anim: 'slash_heavy',
-    desc: 'ほのおの剣で、1人に切りかかる。',
+    desc: '炎の剣で、1人に切りかかる。',
   },
   m_ar4_moon_slash: {
     name: '月光切り', kind: 'monster', target: 'enemy',
@@ -219,7 +219,7 @@ export const ARENA_ABILITIES = {
     desc: 'すばやい3回のれんだ。',
   },
   m_ar8_cheer: {
-    name: '弟子のおうえん', kind: 'monster', target: 'ally',
+    name: '弟子の応援', kind: 'monster', target: 'ally',
     effect: { type: 'heal', base: [700, 820] }, cast: '{a}は、{t}をはげました！\n「先生、まだまだ！」', anim: 'heal1',
     desc: '仲間1人のHPを回復する。',
   },
@@ -237,8 +237,8 @@ export const ARENA_ABILITIES = {
   },
   m_ar9_ice_claw: {
     name: '氷のツメ', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 0.8, hits: 2, element: 'ice' }, cast: '{a}は、こおりのツメで、{t}に2回切りかかった！', anim: 'slash_fast',
-    desc: 'こおりのツメで、すばやく2回切りかかる。',
+    effect: { type: 'phys', mult: 0.8, hits: 2, element: 'ice' }, cast: '{a}は、氷のツメで、{t}に2回切りかかった！', anim: 'slash_fast',
+    desc: '氷のツメで、すばやく2回切りかかる。',
   },
   m_ar9_tail: {
     name: '竜のしっぽ', kind: 'monster', target: 'enemies',
@@ -248,21 +248,21 @@ export const ARENA_ABILITIES = {
   m_ar9_fire_inhale: {
     name: '炎の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar9_fire_blast' }, cast: '{a}は、むねいっぱいに、大きく息をすいこんだ…！\n（口のおくが、まっかに光っている！）', anim: 'charge',
-    desc: '次の番に「ほのおの大ブレス」。身を守ろう。',
+    desc: '次の番に「炎の大ブレス」。身を守ろう。',
   },
   m_ar9_fire_blast: {
-    name: 'ほのおの大ブレス', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [195, 215], thr: 99 }, cast: '{a}の、ほのおの大ブレス！\n闘技場が、まっかな炎につつまれた！', anim: 'fire_wave',
+    name: '炎の大ブレス', kind: 'monster', target: 'enemies',
+    effect: { type: 'magic', element: 'fire', base: [195, 215], thr: 99 }, cast: '{a}の、炎の大ブレス！\n闘技場が、まっかな炎につつまれた！', anim: 'fire_wave',
     desc: '炎のブレスで、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
   m_ar9_ice_inhale: {
     name: '氷の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar9_ice_blast' }, cast: '{a}は、むねいっぱいに、大きく息をすいこんだ…！\n（まわりの空気が、きんきんにひえていく！）', anim: 'charge',
-    desc: '次の番に「こおりの大ブレス」。身を守ろう。',
+    desc: '次の番に「氷の大ブレス」。身を守ろう。',
   },
   m_ar9_ice_blast: {
-    name: 'こおりの大ブレス', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [195, 215], thr: 99 }, cast: '{a}の、こおりの大ブレス！\n闘技場が、真っ白なふぶきにつつまれた！', anim: 'blizzard',
+    name: '氷の大ブレス', kind: 'monster', target: 'enemies',
+    effect: { type: 'magic', element: 'ice', base: [195, 215], thr: 99 }, cast: '{a}の、氷の大ブレス！\n闘技場が、真っ白なふぶきにつつまれた！', anim: 'blizzard',
     desc: '氷のブレスで、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
   m_ar9_fire_call: {
@@ -343,8 +343,8 @@ export const ARENA_ABILITIES = {
   //   （こおる・とける。こおりを とかす・こおらせるは battle-arena.js の arFreeze と ダメージの しかけ）─────
   m_ar11_claw: {
     name: '白銀のツメ', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.5, element: 'ice' }, cast: '{a}は、こおりのツメで、{t}を打ち据えた！', anim: 'slash_heavy',
-    desc: 'こおりのツメで、1人に大ダメージ。',
+    effect: { type: 'phys', mult: 1.5, element: 'ice' }, cast: '{a}は、氷のツメで、{t}を打ち据えた！', anim: 'slash_heavy',
+    desc: '氷のツメで、1人に大ダメージ。',
   },
   m_ar11_icicle: {
     name: 'つららおとし', kind: 'monster', target: 'enemies',
@@ -352,14 +352,14 @@ export const ARENA_ABILITIES = {
     desc: 'つららを落として、敵みんなにダメージ。',
   },
   m_ar11_inhale: {
-    name: 'ふぶきの前触れ', kind: 'monster', target: 'self',
+    name: '吹雪の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar11_blizzard' }, cast: '{a}は、こおった体で、むねいっぱいに息をすいこんだ…！\n（まわりに、雪がうずをまき始めた！）', anim: 'charge',
-    desc: '次の番に「ぜったいれいどの大ふぶき」。身を守ろう。炎でこおりをとかすと止まる。',
+    desc: '次の番に「絶対れいどの大吹雪」。身を守ろう。炎で氷をとかすと止まる。',
   },
   m_ar11_blizzard: {
-    name: 'ぜったいれいどの大ふぶき', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [210, 230], thr: 99 }, cast: '{a}の、ぜったいれいどの大ふぶき！\n闘技場が、真っ白にこおりついた！', anim: 'blizzard',
-    desc: '大ふぶきで、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
+    name: '絶対れいどの大吹雪', kind: 'monster', target: 'enemies',
+    effect: { type: 'magic', element: 'ice', base: [210, 230], thr: 99 }, cast: '{a}の、絶対れいどの大吹雪！\n闘技場が、真っ白に凍りついた！', anim: 'blizzard',
+    desc: '大吹雪で、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
   m_ar11_refreeze: {
     name: 'こおりのよろい', kind: 'monster', target: 'self',
@@ -397,12 +397,12 @@ export const ARENA_ABILITIES = {
   m_ar12_inhale: {
     name: '大うずの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar12_maelstrom' }, cast: '{a}は、あわの中で、ぐるぐると回り始めた…！\n（闘技場の水が、大きくうずをまき始めた！）', anim: 'charge',
-    desc: '次の番に「深海の大うずしお」。身を守ろう。',
+    desc: '次の番に「深海の大渦潮」。身を守ろう。',
   },
   m_ar12_maelstrom: {
-    name: '深海の大うずしお', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'water', base: [280, 300], thr: 99 }, cast: '{a}の、深海の大うずしお！\n闘技場が、まるごと大きなうずにのみこまれた！', anim: 'whirlpool',
-    desc: '大うずしおで、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
+    name: '深海の大渦潮', kind: 'monster', target: 'enemies',
+    effect: { type: 'magic', element: 'water', base: [280, 300], thr: 99 }, cast: '{a}の、深海の大渦潮！\n闘技場が、まるごと大きなうずにのみこまれた！', anim: 'whirlpool',
+    desc: '大渦潮で、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
   m_ar12_rebubble: {
     name: 'あわのよろい', kind: 'monster', target: 'self',
@@ -438,7 +438,7 @@ export const ARENA_ABILITIES = {
     desc: '大きな時計の針で、1人に大ダメージ。',
   },
   m_ar13_gears: {
-    name: '歯車のあらし', kind: 'monster', target: 'enemies',
+    name: '歯車の嵐', kind: 'monster', target: 'enemies',
     effect: { type: 'phys', mult: 0.72 }, cast: '{a}の体から、たくさんの歯車が飛び出した！', anim: 'hit_all',
     desc: '歯車をとばして、敵みんなにダメージ。',
   },
@@ -453,14 +453,14 @@ export const ARENA_ABILITIES = {
     desc: '砂時計をさかさまにしてから受けたダメージを、まきもどす。',
   },
   m_ar13_inhale: {
-    name: '時のあらしの前触れ', kind: 'monster', target: 'self',
+    name: '時の嵐の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar13_storm' }, cast: '{a}の歯車が、ものすごい速さで回り始めた…！\n（闘技場の時計が、ぐるぐると回り出した！）', anim: 'charge',
-    desc: '次の番に「時のはざまの大あらし」。身を守ろう。',
+    desc: '次の番に「時のはざまの大嵐」。身を守ろう。',
   },
   m_ar13_storm: {
-    name: '時のはざまの大あらし', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [250, 270], thr: 99 }, cast: '{a}の、時のはざまの大あらし！\n闘技場に、いくつもの時代の風がふきあれた！', anim: 'blizzard',
-    desc: '時のあらしで、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
+    name: '時のはざまの大嵐', kind: 'monster', target: 'enemies',
+    effect: { type: 'magic', element: 'wind', base: [250, 270], thr: 99 }, cast: '{a}の、時のはざまの大嵐！\n闘技場に、いくつもの時代の風がふきあれた！', anim: 'blizzard',
+    desc: '時の嵐で、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
   m_ar13_slash: {
     name: '秒針ぎり', kind: 'monster', target: 'enemy',

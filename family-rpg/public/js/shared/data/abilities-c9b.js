@@ -10,7 +10,7 @@ export const C9B_ABILITIES = {
   m9u_cr_pinch: {
     name: 'すいしょうのハサミ', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.4 }, cast: '{a}が、すいしょうのハサミで、{t}をはさんだ！', anim: 'c9u_pinch',
-    desc: 'すいしょうのハサミで、1人に大きなダメージ。',
+    desc: '水晶のハサミで、1人に大きなダメージ。',
   },
   m9u_cr_bubble: {
     name: 'きらきらのあわ', kind: 'monster', mp: 4, target: 'enemies',
@@ -19,7 +19,7 @@ export const C9B_ABILITIES = {
   },
   m9u_cr_shell: {
     name: 'すいしょうのこうら', kind: 'monster', mp: 2, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}のこうらのすいしょうが、きらりと光った！', anim: 'c9u_shell',
+    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}のこうらの水晶が、きらりと光った！', anim: 'c9u_shell',
     desc: 'こうらを光らせて、自分の守りを上げる。',
   },
   // ── 光るキノコ ──
@@ -157,7 +157,7 @@ export const C9B_ABILITIES = {
   },
   m9k_soup: {
     name: 'からからほのお', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [600, 640], thr: 99, element: 'fire' }, cast: '{a}「か、からーい！！」\n{a}の口から、ほのおがゴオッと吹き出した！', anim: 'c9k_soup',
+    effect: { type: 'magic', base: [600, 640], thr: 99, element: 'fire' }, cast: '{a}「か、からーい！！」\n{a}の口から、炎がゴオッと吹き出した！', anim: 'c9k_soup',
     desc: 'からいスープを食べて、敵みんなに炎の大ダメージ。',
   },
   m9k_dish: {

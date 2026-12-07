@@ -35,7 +35,7 @@ export const MONSTERS_TM = {
       { hpBelow: 0.5, msg: ['宝石のキングぷるりんは仲間を呼んだ！'], summon: ['ice_pururin', 'ice_pururin'] },
       { hpBelow: 0.25, msg: ['宝石のキングぷるりんの体がかがやいた！', '攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_whirl_charge', cond: 'notRecent:m_whirl_charge' }] },
     ],
-    desc: '宝石をのみこんで大きくなったぷるりんの王様。まわりの水がうずをまいたら、大うずしおが来る。',
+    desc: '宝石をのみこんで大きくなったぷるりんの王様。まわりの水がうずをまいたら、大渦潮が来る。',
   },
   tm_dragon: {
     name: '炎の竜ガルドラ', lv: 10, hp: 1300, mp: 40, str: 48, def: 26, agi: 18, mag: 28, exp: 950, gold: 500,
@@ -47,10 +47,10 @@ export const MONSTERS_TM = {
       { w: 3, id: 'attack' }, { w: 2, id: 'm_fire_breath' }, { w: 2, id: 'm_stomp' }, { w: 1, id: 'm_inhale', cond: 'notRecent:m_inhale' },
     ],
     phases: [
-      { hpBelow: 0.5, msg: ['ガルドラはほえ声で炎のせいれいを呼び出した！'], summon: ['lamp', 'lamp'] },
+      { hpBelow: 0.5, msg: ['ガルドラはほえ声で炎の精霊を呼び出した！'], summon: ['lamp', 'lamp'] },
       { hpBelow: 0.25, msg: ['ガルドラはいかりくるっている！', '攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_fire_breath' }] },
     ],
-    desc: 'ようがんの洞窟にすむ竜。大きく息を吸い込むと、岩なだれをふらせてくる。',
+    desc: '溶岩の洞窟にすむ竜。大きく息を吸い込むと、岩なだれをふらせてくる。',
   },
   tm_knight: {
     name: '闇の騎士ナイトメア', lv: 10, hp: 1200, mp: 40, str: 45, def: 30, agi: 18, mag: 22, exp: 950, gold: 520,
@@ -80,7 +80,7 @@ export const MONSTERS_TM = {
       { hpBelow: 0.5, msg: ['フロストのまわりに、氷のつぶがうずまいた！'], summon: ['marine_slime', 'marine_slime'] },
       { hpBelow: 0.25, msg: ['フロストはいかりくるっている！', '攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_tidal' }] },
     ],
-    desc: '氷の洞窟の水の中にひそむ大へび。水がうずをまいたら、大うずしおに気を付けよう。',
+    desc: '氷の洞窟の水の中にひそむ大へび。水がうずをまいたら、大渦潮に気を付けよう。',
   },
   tm_panther: {
     name: '影のパンサー', lv: 10, hp: 1050, mp: 30, str: 42, def: 24, agi: 24, mag: 20, exp: 900, gold: 480,

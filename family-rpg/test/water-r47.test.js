@@ -58,7 +58,7 @@ test('水の 属性: 名前と ならび（氷の あと）。推理・とくせ
   // 推理（いちばんの 弱点）でも えらべる。同じ 強さなら 前の 属性（氷）
   assert.equal(deduceElement({ resist: { water: 1.5 } }), 'water');
   assert.equal(deduceElement({ resist: { ice: 1.5, water: 1.5 } }), 'ice');
-  assert.equal(deduceElement({ resist: MONSTERS.sand_slime.resist }), 'water', '砂ぷるりんは 水が いちばん');
+  assert.equal(deduceElement({ resist: MONSTERS.sand_slime.resist }), 'water', '砂ぷるりんは 水が 一番');
   // 技の 説明の 見出し
   assert.equal(abilityTypeText(ABILITIES.pk_surf), '水属性のダメージの特技');
   assert.equal(abilityTypeText(ABILITIES.kp_mizu), '水属性のダメージの特技');
@@ -217,17 +217,17 @@ const BOSS_CHANGED = {
   ar_leviathan: 0.5, ar_bubble_crab: 0.5, ar_glow_jelly: 0.5,
 };
 
-test('ボス: 水の 弱点は 1.25まで・もとからの いちばんの 弱点を こえない・作戦の 属性は 水より 効く', () => {
+test('ボス: 水の 弱点は 1.25まで・もとからの 一番の 弱点を こえない・作戦の 属性は 水より 効く', () => {
   const bosses = ALL.filter((id) => MONSTERS[id].boss && !MONSTERS[id].variant);
   for (const id of bosses) {
     const r = MONSTERS[id].resist;
     if (WATER_RULE[id] === 'override') continue;
     assert.ok(r.water <= WATER_BOSS_WEAK_MAX, `${id}: ${r.water}`);
-    if (r.water > 1) assert.ok(r.water <= Math.max(...ELEMS7.map((k) => r[k] ?? 1)), `${id}: 水が いちばんの 弱点を こえない`);
+    if (r.water > 1) assert.ok(r.water <= Math.max(...ELEMS7.map((k) => r[k] ?? 1)), `${id}: 水が 一番の 弱点を こえない`);
   }
   for (const [id, el] of Object.entries(BOSS_PLAN)) {
     const r = MONSTERS[id].resist;
-    assert.ok((r[el] ?? 1) >= r.water, `${id}: ${ELEMENT_NAMES[el]}（${r[el]}）が 水（${r.water}）いじょう`);
+    assert.ok((r[el] ?? 1) >= r.water, `${id}: ${ELEMENT_NAMES[el]}（${r[el]}）が 水（${r.water}）以上`);
     assert.ok((r[el] ?? 1) >= 1.2, `${id}: ${ELEMENT_NAMES[el]}は 弱点`);
   }
   // かわった ボスの 一覧（ふえたら ここと docs/plan-r47-water.md を いっしょに）

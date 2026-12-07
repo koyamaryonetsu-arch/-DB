@@ -58,7 +58,7 @@ test('作戦の 一覧: キーと 名前は 前の まま・新しい MPせつ�
   }
 });
 
-test('ガンガンいこうぜ: いちばん 強い 技（中くらいの 技を 使わない）・弱点の 技・敵の 数に 合った 技', () => {
+test('ガンガンいこうぜ: 一番 強い 技（中くらいの 技を 使わない）・弱点の 技・敵の 数に 合った 技', () => {
   // 1体: メラゾーマ（いちばん 強い）。前の えらび方では メラミ なども まざった
   const one = pick({ tac: 'aggressive', abilities: ['mera', 'merami', 'merazoma'] });
   assert.equal(one.merazoma, 20, JSON.stringify(one));
@@ -98,7 +98,7 @@ test('ガンガンいこうぜ: 回復しない・攻撃だけ（HP が 少な�
   assert.equal(pick({ tac: 'balanced', abilities: ['merazoma', 'behoimi'], prep: (b, c) => { c.hp = Math.floor(c.maxHp * 0.25); } }).behoimi, 20);
 });
 
-test('ガンガンいこうぜ: MP が 足りなく なったら、使える 中で いちばん 強い 物', () => {
+test('ガンガンいこうぜ: MP が 足りなく なったら、使える 中で 一番 強い 物', () => {
   const r = pick({ tac: 'aggressive', abilities: ['mera', 'merami', 'merazoma'], prep: (b, c) => { c.mp = mpCost(c.penChar, 'merami') + 1; } });
   assert.equal(r.merami, 20, JSON.stringify(r));
 });
@@ -130,7 +130,7 @@ test('バッチリがんばれ: 弱点の 技・HP 5わりで 回復・補助は
     if (cmd.id === 'baikiruto') pumpT = cmd.target;
   }
   assert.ok(got.buff >= 40 && got.debuff >= 10 && !got.piorimu, JSON.stringify(got));
-  assert.equal(pumpT, mk({ abilities: AB, boss: true, mates: ['god_hand'] }).b.allies.slice().sort((x, y) => y.atk - x.atk)[0].id, 'いちばん 強い 攻め手に');
+  assert.equal(pumpT, mk({ abilities: AB, boss: true, mates: ['god_hand'] }).b.allies.slice().sort((x, y) => y.atk - x.atk)[0].id, '一番 強い 攻め手に');
   // かけて ある 間は かけなおさない（攻撃の 強化が かかって いて、ボスに 弱く する 技が かかって いる）
   let again = 0;
   for (let s = 1; s <= 120; s++) {
@@ -211,7 +211,7 @@ test('いろいろやろうぜ: 前の バッチリと 同じ（強い 敵には
 });
 
 // 第106回（家族の 声「命大事に。の作戦はHPが9割以下になったら回復する」）: 8わり → 9わり
-test('いのちだいじに: HP 9わり いかで 回復を 先に・2人 いじょうは 全体の 回復・たおれた 仲間は 生き返らせる', () => {
+test('命大事に: HP 9わり いかで 回復を 先に・2人 以上は 全体の 回復・たおれた 仲間は 生き返らせる', () => {
   assert.equal(TACTICS.heal.healAt, 0.9);
   assert.ok(TACTICS.heal.desc.includes('9わり'), TACTICS.heal.desc);
   const ab = ['merazoma', 'behoimi', 'behomara', 'zaoraru_x'].filter((id) => ABILITIES[id]);
@@ -241,7 +241,7 @@ test('いのちだいじに: HP 9わり いかで 回復を 先に・2人 いじ
   assert.equal(dead[rev], 20, JSON.stringify(dead));
 });
 
-test('いのちだいじに: みんな 9わりより 多い 時は バッチリがんばれと 同じ 行動', () => {
+test('命大事に: みんな 9わりより 多い 時は バッチリがんばれと 同じ 行動', () => {
   let same = 0, n = 0;
   for (let s = 1; s <= 60; s++) {
     const o = { abilities: ['merami', 'merazoma', 'iora', 'rukani', 'baikiruto', 'piorimu', 'behoimi'], boss: s % 2 === 0, mates: ['god_hand', 'high_priest'], enemies: ['rockman', 'rockman'], seed: s };
@@ -332,7 +332,7 @@ test('MPせつやく: それで 敵を たおしきれる 時は MP の 多い �
   assert.ok(SAVEMP.enough >= 0.6 && SAVEMP.enough <= 0.8 && SAVEMP.easyEnough <= SAVEMP.enough);
 }));
 
-test('MPせつやく: 長い 戦い（ボス）でも はじめに 使い切らず、さいごまで 回復が できる', () => {
+test('MPせつやく: 長い 戦い（ボス）でも はじめに 使い切らず、最後まで 回復が できる', () => {
   const run = (tac) => {
     const lv = 60;
     const party = ['high_priest', 'daikenja', 'god_hand', 'hero'].map((j, i) => jobChar(j, lv, 7, `p${i}`));
@@ -358,8 +358,8 @@ test('MPせつやく: 長い 戦い（ボス）でも はじめに 使い切ら�
   };
   const s = run('savemp');
   assert.ok(s.minAtk >= -1, `攻撃・バフの あと とって おく MP を 切らない（${s.minAtk}）`);
-  assert.ok(s.lowest > 0, `MP が 0 に ならない（いちばん 少ない 時 ${s.lowest}・とって おく ${s.R.toFixed(0)}）`);
-  assert.ok(s.mp >= s.heal, `さいごまで 回復の MP（${s.mp}）`);
+  assert.ok(s.lowest > 0, `MP が 0 に ならない（一番 少ない 時 ${s.lowest}・とって おく ${s.R.toFixed(0)}）`);
+  assert.ok(s.mp >= s.heal, `最後まで 回復の MP（${s.mp}）`);
 });
 
 test('MPせつやく: ボスでは のこりの MP を 戦いの 長さに ならす（敵の HP が 多い 間は 多めに のこす）', () => {

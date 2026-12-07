@@ -97,7 +97,7 @@ test('A: まぜの 子は ちがう 系統の 親 どうしの 時だけ。ラ�
   const fd = breedCandidates(lv('frost_drake', 12), lv('hana_pururin', 12), MONSTERS);
   assert.equal(fd.items.find((it) => it.sp === 'water_dragon')?.kind, 'mix');
   const sp = breedCandidates(lv('rockman', 12), lv('armor_crab', 12), MONSTERS);
-  assert.deepEqual([sp.items[0].sp, sp.items[0].kind], ['golem', 'special'], '特定配合（岩男＋よろいガニ）は そのまま いちばん 上');
+  assert.deepEqual([sp.items[0].sp, sp.items[0].kind], ['golem', 'special'], '特定配合（岩男＋よろいガニ）は そのまま 一番 上');
   assert.ok(sp.items.some((it) => it.kind === 'mix'));
 });
 
@@ -142,7 +142,7 @@ test('B: 同じ ランクの 候補が いくつも ある 時は、図鑑で �
   assert.ok(tops.size >= 5, `フロストドレイクの 子 ${tops.size}しゅ`);
 });
 
-test('C: 1つ下の ランクも えらべる（おすすめには ならない・しるし・＋と めやすも 出る）', async () => {
+test('C: 1つ下の ランクも えらべる（おすすめには ならない・しるし・＋と 目安も 出る）', async () => {
   // はぐれウルフ（E）＋ 闇コウモリ（F）: Lv10 どうしは 1つ上に ならない
   const x = breedCandidates(lv('wolf', 10), lv('dark_bat', 10), MONSTERS);
   assert.equal(x.up, false);
@@ -150,7 +150,7 @@ test('C: 1つ下の ランクも えらべる（おすすめには ならない�
   assert.ok(low.length >= 5, `1つ下 ${low.length}`);
   assert.ok(low.every((it) => it.rank === x.hi - 1 && ['family', 'mix'].includes(it.kind) || it.kind === 'special' || it.kind === 'recipe'));
   assert.ok(x.items[0].rank >= x.hi);
-  assert.ok(x.items.indexOf(low[0]) > x.items.findLastIndex((it) => it.rank >= x.hi), '下の ランクは さいご');
+  assert.ok(x.items.indexOf(low[0]) > x.items.findLastIndex((it) => it.rank >= x.hi), '下の ランクは 最後');
   // 酒場の みほん（world/breed.js の breedPreview）
   const { c } = await solo(531);
   const a = addMonsterEntry(c, 'wolf', 10).key, b = addMonsterEntry(c, 'dark_bat', 10).key;

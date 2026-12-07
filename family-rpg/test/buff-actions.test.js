@@ -54,7 +54,7 @@ test('技の レベル: 使った 回数で 1〜5（5・15・30・50回）', () 
   assert.equal(skillLevel({ hoimi: 16 }, 'hoimi'), 3);
   assert.equal(skillLevel(undefined, 'hoimi'), 1);
   assert.equal(skillLvLeft(12), 3, 'Lv3 まで あと 3回');
-  assert.equal(skillLvLeft(50), null, 'Lv5 は いちばん上');
+  assert.equal(skillLvLeft(50), null, 'Lv5 は 一番上');
   // じわじわ回復の 回数: Lv1 3回 → Lv5 5回。道具・料理（合体技）は 3回
   assert.deepEqual([1, 2, 3, 4, 5].map(regenTimes), [3, 3, 4, 4, 5]);
   assert.equal(REGEN_BASE, 3);
@@ -183,7 +183,7 @@ test('じわじわ回復: かかった 人の 行動の はじめに 回復。�
       const hp0 = w.hp;
       const ev = act(b, w);
       assert.ok(w.hp > hp0, `${i + 1}回め`);
-      assert.match(ev.lines[0], /ソラのHPが\d+回復した！/, '行動の はじめ（いちばん 上の 行）');
+      assert.match(ev.lines[0], /ソラのHPが\d+回復した！/, '行動の はじめ（一番 上の 行）');
       assert.ok(ev.regenHeal?.[0]?.heal > 0);
       healed++;
     }

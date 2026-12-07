@@ -154,7 +154,7 @@ function bondBreak(b, c, ev) {
 // 合体技の よやくの 組を しらべる: 組の だれかが 身を 守って いれば 守れる。守れないと くだく（ev.nsBond）。
 // 第5章 Step 9 の ノクト（本気）の ひとりぼっちの合体技・ソリトゥスの きずなを食べる も 使う（battle-earth.js・battle-final.js）
 // broken … くだかれた ときの ことば（組の 名前の あと）
-export function crushBonds(b, ev, broken = 'の合体技のよやくが、くだかれた！') {
+export function crushBonds(b, ev, broken = 'の合体技の予約が、くだかれた！') {
   const names = (ms) => ms.map((x) => x.name).join('と');
   let broke = 0;
   const guarded = [];

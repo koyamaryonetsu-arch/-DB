@@ -62,7 +62,7 @@ export function gachaSpin(c, work, rng) {
   if (typeof work !== 'string' || !WORKS[work] || !gachaPool(work).all.length) return { ok: false, text: 'その作品のガチャガチャは、まだないよ。' };
   const own = gachaOwned(c);
   const left = gachaLeft(work, own);
-  if (!left.all.length) return { ok: false, text: `${workName(work)}の品は、全部そろった！\nもう回さなくてもだいじょうぶ。`, done: true };
+  if (!left.all.length) return { ok: false, text: `${workName(work)}の品は、全部そろった！\nもう回さなくても大丈夫。`, done: true };
   const gold = Number.isFinite(c.gold) ? c.gold : 0;
   if (gold < GACHA_PRICE) return { ok: false, text: `お金が足りないみたいだね。\n1回${GACHA_PRICE}ゴールドだよ。` };
   const pity = gachaPity(c, work);
@@ -142,7 +142,7 @@ async function rumor(run, who) {
     return run.runSteps([['say', who, 'うわさの七つの玉、全部見つけたんだって？\nすごいなあ！山の上のほこらに、持っていってごらん。']]);
   }
   return run.runSteps([
-    ['say', who, '七つの玉って知ってる？\n世界のあちこちに、ふしぎな玉が1つずつねむっているんだって。'],
+    ['say', who, '七つの玉って知ってる？\n世界のあちこちに、不思議な玉が1つずつねむっているんだって。'],
     ['say', who, p.hint],
     ['say', who, '全部そろえると、いいことがあるらしいよ。\n…ほかのうわさは、また今度ね。'],
   ]);
@@ -182,7 +182,7 @@ async function hokoraTalk(run) {
     ]);
   }
   return run.runSteps([
-    note('小さな石のほこらだ。\n7つのくぼみに、持っている七つの玉が、\nいっせいに光り始めた！'),
+    note('小さな石のほこらだ。\n7つのくぼみに、持っている七つの玉が、\n一斉に光り始めた！'),
     ['choice', '七つの玉を、竜神の玉と引き換えますか？\n（七つの玉は、なくなります）', ['引き換える', 'やめる'], [
       [['call', (r) => hokoraDo(r)]],
       [note('玉の光が、しずかに消えた。')],

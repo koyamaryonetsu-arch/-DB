@@ -24,7 +24,7 @@ const GEAR = {
   r88_fz_icedress: { ...armor('robe', 'mei'), ...F, name: '氷のドレス', fx: [{ k: 'res_ice', v: 5 }], bonus: { mag: 16 }, desc: '「ありのままで」と歌いながら、魔法で作った氷のドレス。ローブと同じあつかい。攻撃魔力が上がる。氷に強い。' },
   r88_fz_gloves: { ...acc('fu3'), ...F, name: 'エルサの手袋', bonus: { def: 14, mag: -6 }, desc: '氷の力をおさえるための、うすい手袋。守備力が上がるが、攻撃魔力が下がる。' },
   r88_fz_tiara: { ...head('fu3'), ...F, name: 'たいかん式のティアラ', bonus: { mag: 8 }, desc: '女王になる日に、頭にのせた金のティアラ。攻撃魔力が上がる。' },
-  r88_fz_scepter: { ...weapon('staff', 'mei'), ...F, name: '王しゃくと宝じゅ', fx: [{ k: 'el_ice', v: 6 }], bonus: { mag: 10 }, use: { ability: 'r88u_fz_scepter' }, look: 'crystal', desc: '女王になる日に持つ、金のつえと玉。手袋を外して持つと、こおり始める。ふつうの攻撃が氷になる。使うと、敵1グループを氷でつつむ。' },
+  r88_fz_scepter: { ...weapon('staff', 'mei'), ...F, name: '王しゃくと宝じゅ', fx: [{ k: 'el_ice', v: 6 }], bonus: { mag: 10 }, use: { ability: 'r88u_fz_scepter' }, look: 'crystal', desc: '女王になる日に持つ、金のつえと玉。手袋を外して持つと、氷始める。ふつうの攻撃が氷になる。使うと、敵1グループを氷でつつむ。' },
   // ───── アナ・オラフ・クリストフ・スヴェン ─────
   r88_fz_mantle: { ...armor('cloth', 'fu3'), ...F, name: 'アナのマント', fx: [{ k: 'res_ice', v: 4 }], desc: '雪の山へ、姉を探しに行った妹のマント。だれでも装備できる。氷に強い。' },
   r88_fz_boots: { ...acc('shop'), ...F, name: '冬のブーツ', bonus: { agi: 4 }, desc: '山小屋の店で売っている、あたたかいブーツ。雪の上でも走りやすい。素早さが少し上がる。' },
@@ -36,22 +36,22 @@ const GEAR = {
   r88_fz_lute: { ...weapon('fan', 'fu3'), ...F, name: 'クリストフのリュート', fx: [{ k: 'regen', v: 4 }], look: 'moon', desc: 'トナカイと話しながらひく、小さなリュート。おうぎと同じあつかい。行動するたびにHPが少し回復する。' },
   // ───── トロール・母の 形見 ─────
   r88_fz_troll: { ...acc('mei'), ...F, name: 'トロールのいやしの光', bonus: { heal: 12 }, use: { ability: 'r88u_fz_troll' }, desc: '岩のようなトロールの長老が、小さな妹のけがを治した光。回復の力が上がる。使うと、仲間1人の混乱とねむりを治して、HPを回復する。' },
-  r88_fz_scarf: { ...acc('mei'), ...F, name: 'イドゥナのスカーフ', bonus: { hp: 20 }, resist: { fire: 0.85, ice: 0.85, bolt: 0.85 }, desc: '姉妹の母の形見のスカーフ。4つのせいれいと、真ん中に5つめのしるしがある。炎・氷・雷に強い。' },
+  r88_fz_scarf: { ...acc('mei'), ...F, name: 'イドゥナのスカーフ', bonus: { hp: 20 }, resist: { fire: 0.85, ice: 0.85, bolt: 0.85 }, desc: '姉妹の母の形見のスカーフ。4つの精霊と、真ん中に5つめのしるしがある。炎・氷・雷に強い。' },
   // ───── 4つの せいれいの しるし（そろい）─────
-  r88_fz_mark_wind: { ...acc('mei'), ...SP, name: '風のせいれいのしるし', bonus: { agi: 6 }, resist: { wind: 0.8 }, desc: `目に見えない風のせいれいのしるし。風に強い。${HINT}` },
-  r88_fz_mark_fire: { ...acc('mei'), ...SP, name: '火のせいれいのしるし', fx: [{ k: 'res_fire', v: 5 }], desc: `小さなサラマンダーの、火のせいれいのしるし。炎に強い。${HINT}` },
-  r88_fz_mark_water: { ...acc('mei'), ...SP, name: '水のせいれいのしるし', fx: [{ k: 'res_ice', v: 5 }], desc: `水の馬の、水のせいれいのしるし。氷に強い。${HINT}` },
-  r88_fz_mark_earth: { ...acc('mei'), ...SP, name: '大地のせいれいのしるし', fx: [{ k: 'def', v: 5 }], desc: `岩の巨人の、大地のせいれいのしるし。守備力が上がる。${HINT}` },
+  r88_fz_mark_wind: { ...acc('mei'), ...SP, name: '風の精霊のしるし', bonus: { agi: 6 }, resist: { wind: 0.8 }, desc: `目に見えない風の精霊のしるし。風に強い。${HINT}` },
+  r88_fz_mark_fire: { ...acc('mei'), ...SP, name: '火の精霊のしるし', fx: [{ k: 'res_fire', v: 5 }], desc: `小さなサラマンダーの、火の精霊のしるし。炎に強い。${HINT}` },
+  r88_fz_mark_water: { ...acc('mei'), ...SP, name: '水の精霊のしるし', fx: [{ k: 'res_ice', v: 5 }], desc: `水の馬の、水の精霊のしるし。氷に強い。${HINT}` },
+  r88_fz_mark_earth: { ...acc('mei'), ...SP, name: '大地の精霊のしるし', fx: [{ k: 'def', v: 5 }], desc: `岩の巨人の、大地の精霊のしるし。守備力が上がる。${HINT}` },
   // ───── 4つの せいれいの 品 ─────
-  r88_fz_gale: { ...acc('mei'), ...F, name: 'ゲイルの風', orb: { el: 'wind' }, bonus: { agi: 4 }, desc: '目に見えない風のせいれいの、いたずらなつむじ風。つけると、武器のふつうの攻撃が風になる。' },
+  r88_fz_gale: { ...acc('mei'), ...F, name: 'ゲイルの風', orb: { el: 'wind' }, bonus: { agi: 4 }, desc: '目に見えない風の精霊の、いたずらなつむじ風。つけると、武器のふつうの攻撃が風になる。' },
   r88_fz_bruni: { ...acc('mei'), ...F, name: 'ブルーニの炎', orb: { el: 'fire' }, bonus: { mag: 4 }, desc: '小さなサラマンダーの、青い炎。つけると、武器のふつうの攻撃が炎になる。' },
   r88_fz_mane: { ...acc('mei'), ...F, name: '水の馬のたてがみ', bonus: { agi: 14 }, desc: '暗い海を走る、水の馬のたてがみ。素早さが上がる。' },
-  r88_fz_rock: { ...weapon('axe', 'mei'), ...F, name: '大地の巨人の岩', fx: [{ k: 'crit', v: 6 }], look: 'stone', desc: '大地のせいれいの、岩の巨人が投げる大きな岩。オノと同じあつかい。会心の一撃が出やすい。' },
+  r88_fz_rock: { ...weapon('axe', 'mei'), ...F, name: '大地の巨人の岩', fx: [{ k: 'crit', v: 6 }], look: 'stone', desc: '大地の精霊の、岩の巨人が投げる大きな岩。オノと同じあつかい。会心の一撃が出やすい。' },
   // ───── ライバルの 品 ─────
   r88_fz_claw: { ...weapon('claw', 'fu3'), ...F, name: '雪の大男のツメ', fx: [{ k: 'el_ice', v: 4 }], look: 'beast', desc: '雪の女王が作った、雪の大男のつめたいツメ。ふつうの攻撃が氷になる。' },
   r88_fz_hans: { ...weapon('sword', 'fu3'), ...F, name: 'ハンスの剣', fx: [{ k: 'crit', v: 4 }], look: 'broad', desc: '南の島の王子の剣。こおった妹の手にあたって、おれてしまった。会心の一撃が出やすい。' },
   // ───── 第5のせいれいの ドレス（伝説）─────
-  r88_fz_dress5: { ...armor('robe', 'den'), ...F, name: '第5のせいれいのドレス', fx: [{ k: 'mpregen', v: 8 }], bonus: { mag: 30, heal: 16, agi: 10 }, resist: { ice: 0.7 }, use: { ability: 'r88u_fz_dress' }, desc: '第5のせいれいになった女王の、白くかがやくドレス。ローブと同じあつかい。行動するたびにMPが回復する。氷に強い。使うと、4つのせいれいの力で、敵全体を氷でつつむ。' },
+  r88_fz_dress5: { ...armor('robe', 'den'), ...F, name: '第5の精霊のドレス', fx: [{ k: 'mpregen', v: 8 }], bonus: { mag: 30, heal: 16, agi: 10 }, resist: { ice: 0.7 }, use: { ability: 'r88u_fz_dress' }, desc: '第5の精霊になった女王の、白くかがやくドレス。ローブと同じあつかい。行動するたびにMPが回復する。氷に強い。使うと、4つの精霊の力で、敵全体を氷でつつむ。' },
 };
 priceUp(GEAR, { r88_fz_boots: 120 });
 

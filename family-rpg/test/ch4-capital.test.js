@@ -194,7 +194,7 @@ test('王都サファラ: おもな 建物と 人（宮殿・水の神殿・市�
   assert.ok(!condOk(arrive.show, hasOf(UPTO('c4_canal'))));
 });
 
-test('王都の 人の ことば: 門番の 水の きまり・女王と 大臣・みこ見習い・闘技場の 受付', () => {
+test('王都の 人の 言葉: 門番の 水の きまり・女王と 大臣・みこ見習い・闘技場の 受付', () => {
   const gate = allSays(SCRIPTS.c4_capital_arrive(ctx(AFTER_SCORPION)));
   assert.ok(gate.includes('水は1人1日、コップ1ぱいまでだ'), '門番');
   assert.ok(gate.includes('長い行列'), '井戸の 行列');
@@ -232,7 +232,7 @@ test('王都の 人の ことば: 門番の 水の きまり・女王と 大臣�
   assert.ok(!SCRIPTS.c4_s_maid(ctx(AFTER_SCORPION)).some((s) => s[0] === 'flag'));
 });
 
-test('宮殿の地下水路: 町の 南西の かいだん ⇔ 中庭の 古井戸。宝箱と 魔物', () => {
+test('宮殿の地下水路: 町の 南西の 階段 ⇔ 中庭の 古井戸。宝箱と 魔物', () => {
   const pc = MAPS.palace_canal;
   assert.ok(CH4_MAPS.includes('palace_canal'));
   assert.equal(pc.kind, 'dungeon');
@@ -255,7 +255,7 @@ test('宮殿の地下水路: 町の 南西の かいだん ⇔ 中庭の 古井�
   assert.ok(!inCourt(Math.floor(back1.to.x), Math.floor(back1.to.y)), '町に 出る');
   // 中で つながっている（どちらの かいだんからも、宝箱へ 行ける）
   const r = reach(pc, [Math.floor(w1.to.x), Math.floor(w1.to.y)], AFTER_SCORPION);
-  assert.ok(near(r, court.x, court.y), '中庭への かいだん');
+  assert.ok(near(r, court.x, court.y), '中庭への 階段');
   for (const ch of pc.chests) {
     assert.ok(near(r, ch.x, ch.y), `宝箱 ${ch.id}`);
     assert.ok(ch.gold || ITEMS[ch.item], ch.id);
@@ -297,7 +297,7 @@ test('中庭の 水がめ: 夜だけ 本当の 女王が うつる（昼は ヒ�
   assert.ok(night.some((s) => s[0] === 'actor' && s[2]?.sprite === 'zaid'), '大臣が 通り過ぎる');
   assert.ok(night.some((s) => s[0] === 'actor' && s[2]?.sprite === 'zaid_demon'), '大臣の 影が 魔神の 形に');
   assert.ok(text.includes('サラとあそんだ日'), '絵日記');
-  assert.ok(text.includes('あんたたち、王国の味方？\\n…ちがうなら、じゃましないで'), 'サラ');
+  assert.ok(text.includes('あんたたち、王国の味方？\\n…ちがうなら、邪魔しないで'), 'サラ');
   for (const f of ['c4_fountain', 'c4_diary', 'c4_sara_seen']) assert.ok(night.some((s) => s[0] === 'flag' && s[1] === f), f);
   assert.ok(night.some((s) => s[0] === 'objective' && s[1] === C4_OBJ.fountain));
   // サラは 仲間に ならない（ゲストに しない）
@@ -467,7 +467,7 @@ test('目標・仲間会話・地図の しるし（Step 3）。もう 聞いた
   for (const k of CH4_STEPS) assert.ok(STORY_STEPS.includes(k), k);
 });
 
-test('むかしの セーブ: Step 2 の さいごの「続きはアップデートで！」は 王都への 目標に なおる', async () => {
+test('むかしの セーブ: Step 2 の 最後の「続きはアップデートで！」は 王都への 目標に なおる', async () => {
   // 文だけ
   const old = { flags: Object.fromEntries(AFTER_SCORPION.map((f) => [f, true])), objective: OLD_C4_OBJ.scorpion };
   assert.ok(!KNOWN_OBJECTIVES.has(OLD_C4_OBJ.scorpion), 'むかしの 文は 今は ない');

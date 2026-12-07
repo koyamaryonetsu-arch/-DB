@@ -95,7 +95,7 @@ test('第26回の 職業: 職業の 木（id・名前・ランク・なる じ�
   assert.match(jobReqText('meitantei'), /おしり探偵Lv10/);
 });
 
-test('第26回の 職業: なれる じゅんばん（基本職は はじめから・上級職・超級職・伝説）', () => {
+test('第26回の 職業: なれる 順番（基本職は はじめから・上級職・超級職・伝説）', () => {
   // 基本職: はじめから えらべる
   for (const j of ['spy', 'shonen_tantei', 'neko_robot', 'kappa']) {
     const c = newCharacter({ id: j, name: 'テスト', job: j });
@@ -107,7 +107,7 @@ test('第26回の 職業: なれる じゅんばん（基本職は はじめか�
   master(t, 'shonen_tantei');
   assert.equal(jobUnlocked(t, 'oshiri_tantei'), true);
   assert.equal(jobUnlocked(t, 'meitantei'), false, 'おしり探偵を きわめないと なれない');
-  assert.equal(jobKnown(t, 'meitantei'), false, '超級職なので おしり探偵を きわめるまで ひみつ');
+  assert.equal(jobKnown(t, 'meitantei'), false, '超級職なので おしり探偵を きわめるまで 秘密');
   master(t, 'oshiri_tantei');
   assert.equal(jobKnown(t, 'meitantei'), true);
   assert.equal(jobUnlocked(t, 'meitantei'), true);
@@ -196,7 +196,7 @@ test('第26回の 職業: 技の 数（4〜6こ）・看板の 技・攻撃技�
     assert.equal(lvs[0], 1);
     assert.equal(lvs[lvs.length - 1], 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.equal(Math.max(...mps), mps[mps.length - 1], `${j}: Lv10 の 技が 一番 MPを 使う`);
     // 看板の 技: <職業の id>_sig。anim も 同じ 名前（絵の 人が エフェクトを 作る）
     const sig = `${j}_sig`;
     assert.ok(ABILITIES[sig], `${j}: 看板の 技 ${sig}`);
@@ -276,7 +276,7 @@ test('ポイントバック（楽天カード！）: 当てた 敵の お金が�
   assert.equal(JOBS.rakuten_cardman.passive.gold, 1.2, '戦いで 手に入る お金も ふえる');
 });
 
-test('推理（deduce）: 敵の いちばんの 弱点の 属性で 攻撃する（弱点が なければ 属性なし）', () => {
+test('推理（deduce）: 敵の 一番の 弱点の 属性で 攻撃する（弱点が なければ 属性なし）', () => {
   // 骨の 魔物は 炎（1.5倍）より 光（2倍）が 苦手
   assert.equal(deduceElement({ resist: MONSTERS.skeleton.resist }), 'light');
   assert.equal(deduceElement({ resist: MONSTERS.rockman.resist }), 'blast');
@@ -292,7 +292,7 @@ test('推理（deduce）: 敵の いちばんの 弱点の 属性で 攻撃す�
     assert.equal(r.element, e.species === 'skeleton' ? 'light' : 'blast', `${e.species} の 弱点で 攻撃`);
     assert.equal(r.aff, 'weak');
   }
-  assert.equal(ev.lines.filter((l) => l.includes('の弱点は…')).length, 2, 'ことばは 敵の しゅるいごとに 1回');
+  assert.equal(ev.lines.filter((l) => l.includes('の弱点は…')).length, 2, '言葉は 敵の しゅるいごとに 1回');
   assert.ok(ev.lines.some((l) => l.includes('光だ！')), ev.lines.join(' / '));
   for (const l of ev.lines) assert.deepEqual(checkText(l), [], l);
   // 弱点で 攻撃するので、属性なしで 当てるより 強い
@@ -367,7 +367,7 @@ test('オートの 仲間: 推理は 弱点の ある 敵に 使う・運しだ�
   }
 });
 
-test('一撃必殺・運しだいの 技・APTX4869・地球はかいばくだん', () => {
+test('一撃必殺・運しだいの 技・APTX4869・地球破壊爆弾', () => {
   // 一撃必殺: ふつうの 敵は たおす（たおしたことに なる）。ボスと メタルは たえる
   const { b, me } = setup('assassin', ['rockman', 'rockman'], { lucky: true });
   const ev = use(b, me, 'assassin_sig', b.enemies[0].id);
@@ -402,7 +402,7 @@ test('一撃必殺・運しだいの 技・APTX4869・地球はかいばくだ�
   assert.ok(bomb.mate.alive && bomb.mate.hp >= 1, '仲間は たおれない');
 });
 
-test('第26回の 職業の 技は ぜんぶ たたかいで 使える', () => {
+test('第26回の 職業の 技は 全部 たたかいで 使える', () => {
   let used = 0;
   for (const jid of NEW) {
     const prep = (c) => {

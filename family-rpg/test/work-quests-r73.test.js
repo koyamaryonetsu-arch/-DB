@@ -84,7 +84,7 @@ test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の �
   const maps = { spa: 'north', esp: 'kumoi', dig: 'south' };
   const area = (id) => { const { map, n } = npcAnywhere(id); return MAPS[map].areaName?.(Math.floor(n.x), Math.floor(n.y)) || MAPS[map].name; };
   for (const qd of WORK4_QUESTS) assert.equal(npcAnywhere(qd.npc).map, maps[qd.id], qd.id);
-  for (const id of WORK4_NPC_IDS.filter((x) => x.startsWith('fq_spa'))) assert.match(area(id), /ひみつの温泉/, id);
+  for (const id of WORK4_NPC_IDS.filter((x) => x.startsWith('fq_spa'))) assert.match(area(id), /秘密の温泉/, id);
   for (const id of WORK4_NPC_IDS.filter((x) => x.startsWith('fq_esp'))) assert.match(area(id), /ハネノの島/, id);
   for (const id of WORK4_NPC_IDS.filter((x) => x.startsWith('fq_dig'))) assert.match(area(id), /王家のピラミッド/, id);
   const older = FAMILY_QUESTS.slice(0, 23).map((x) => area(x.npc));
@@ -136,7 +136,7 @@ test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つ�
 });
 
 // ───── 24. われた湯船 ─────
-test('ひみつの温泉の、われた湯船: 白い岩（岩もぐら）・3人の話 → 材料・形・しあげ（やり直し）→ 湯船 → ごほうび。錬金術師がいないと作り替えられない', async () => {
+test('秘密の温泉の、われた湯船: 白い岩（岩もぐら）・3人の話 → 材料・形・しあげ（やり直し）→ 湯船 → ごほうび。錬金術師がいないと作り替えられない', async () => {
   const { bot, c } = await setup(731, { job: 'warrior', flags: OPEN });
   const qd = W.spa;
   await talkTo(bot, 'fq_spa_host', [0]);
@@ -178,11 +178,11 @@ test('ハネノの島の、雲の下のおとしもの: 島の3人の話 → さ
   msgs = await talkTo(bot, 'fq_esp_host', [ans[0], ans[1], wrong(ans[2])]);
   assert.ok(c.flags[ESP_STEPS[1]] && !c.flags[ESP_STEPS[2]] && said(msgs, /気づかれちゃう/), '3つ目で まちがい（めだつ 返し方）');
   await rewarded(c, qd, () => talkTo(bot, 'fq_esp_host', c.flags[qd.done] ? [] : [ans[2]]));
-  assert.ok(said(await talkTo(bot, 'fq_esp_v3'), /いちばんの大物/), 'つり上げたのは おじいさん（ということに なった）');
+  assert.ok(said(await talkTo(bot, 'fq_esp_v3'), /一番の大物/), 'つり上げたのは おじいさん（ということに なった）');
 });
 
 // ───── 26. はっくつ隊を 守る ─────
-test('ピラミッドのはっくつ隊を守れ: 3人の話 → はっくつのあなで夜の見張り（やり直し）→ 砂の魔物と戦う → お守り → ごほうび。ガーディアンか大神官がいないと守れない', async () => {
+test('ピラミッドの発掘隊を守れ: 3人の話 → 発掘のあなで夜の見張り（やり直し）→ 砂の魔物と戦う → お守り → ごほうび。ガーディアンか大神官がいないと守れない', async () => {
   const { bot, c } = await setup(733, { job: 'mage', flags: OPEN });
   const qd = W.dig;
   await talkTo(bot, 'fq_dig_host', [0]);
@@ -279,7 +279,7 @@ test('お仕事いらい板: c8_kingdom の 前は 23まい（4ページ）・�
 });
 
 // ───── 戦いの 強さ ─────
-test('戦い: 新しい 2つ（敵Lv80）は お話の ころ（Lv78〜81）の 4人・2人・戦士ひとりでも 完全オートで 勝てる（ボスほど強くない）', () => {
+test('戦い: 新しい 2つ（敵Lv80）は お話の ころ（Lv78〜81）の 4人・2人・戦士一人でも 完全オートで 勝てる（ボスほど強くない）', () => {
   for (const id of ['fq_rockmole', 'fq_sandnight']) {
     const e = FIXED_ENCOUNTERS[id];
     assert.ok(e && !e.boss && e.canFlee === false && e.enemyLv === 80 && !(e.enemyPow > 1), id);

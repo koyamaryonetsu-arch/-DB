@@ -50,9 +50,9 @@ async function rewarded(c, talk) {
   return msgs;
 }
 
-test('しくみ: 今の ミドリナ地方に 人を 足すだけ・c9_starfall の あとから（持たない 人には 見えない）・だいほん・人の 絵・ひみつは 出さない', () => {
+test('しくみ: 今の ミドリナ地方に 人を 足すだけ・c9_starfall の あとから（持たない 人には 見えない）・だいほん・人の 絵・秘密は 出さない', () => {
   assert.equal(C9AD_SIDE_QUESTS.length, 1);
-  assert.equal(QD.name, '星ふるえで、まいごになった物');
+  assert.equal(QD.name, '星ふるえで、迷子になった物');
   assert.equal(C9AD_OPEN, 'c9_starfall');
   const m = MAPS.overworld;
   const pairs = new Set(['c9ad_tree', 'c9ad_tree2']); // たこの 木と ふつうの 木は 同時に 出ない
@@ -90,7 +90,7 @@ test('しくみ: 今の ミドリナ地方に 人を 足すだけ・c9_starfall 
   for (const L of LOST9_ITEMS) assert.ok(L.who && L.item && L.place && L.memory.length >= 2 && !SECRET.test(JSON.stringify(L)), L.who);
 });
 
-test('星ふるえで、まいごになった物（ひとり）: 引き受ける → 3つ さがして 返す（どの じゅんでも・思い出）→ たこ（手が とどかない → はしご）→ ピコ → ごほうび（戦いなし）', async () => {
+test('星ふるえで、迷子になった物（一人）: 引き受ける → 3つ さがして 返す（どの じゅんでも・思い出）→ たこ（手が とどかない → はしご）→ ピコ → ごほうび（戦いなし）', async () => {
   const { bot, c } = await setup(9011, { job: 'mage', flags: OPEN });
   const all = [];
   const talk = async (id, ch) => { const m = await talkTo(bot, id, ch); all.push(...m); return m; };
@@ -102,7 +102,7 @@ test('星ふるえで、まいごになった物（ひとり）: 引き受ける
   msgs = await talk('c9ad_host', [1]);
   assert.ok(!c.flags[LOST9.start], 'またこんど');
   msgs = await talk('c9ad_host', [0]);
-  assert.ok(c.flags[LOST9.start] && said(msgs, /古い木のふえ/) && said(msgs, /星のかみかざり/) && said(msgs, /星もようのすず/));
+  assert.ok(c.flags[LOST9.start] && said(msgs, /古い木のふえ/) && said(msgs, /星のかみかざり/) && said(msgs, /星模様のすず/));
   for (const i of [0, 1, 2]) assert.ok(shows(`c9ad_s${i + 1}`, c), '引き受けたら きらり');
   assert.equal(q(c, QD.name).find, 'c9ad_s1');
   // 持ち主に 聞くと 場所の ヒント
@@ -145,7 +145,7 @@ test('星ふるえで、まいごになった物（ひとり）: 引き受ける
   assert.ok(!SECRET.test(text), 'ひみつに ふれない');
 });
 
-test('さいごの たこは、家族（2人 いじょう）なら かたぐるまで とれる（はしごは いらない）', async () => {
+test('最後の たこは、家族（2人 以上）なら かたぐるまで とれる（はしごは いらない）', async () => {
   const { bot, c } = await setup(9012, { job: 'warrior', flags: [...OPEN, LOST9.start, ...LOST9_FOUND, ...LOST9_BACK] });
   // だいほんの ctx: 2人の パーティー
   const base = { flag: (f) => !!c.flags[f], has: () => false, count: () => 0, night: false, name: c.name, c };

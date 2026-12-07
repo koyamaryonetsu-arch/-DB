@@ -88,7 +88,7 @@ export const KIZUNA_KENGOU = {
   },
   tags: ['sword', 'bolt', 'wind', 'master'], // 剣・雷神・竜巻閃・2つの 道を きわめた（剣の 組は 第98回の わりふりで K2班が この 1つだけ）
   say: '「玉も剣も、目にもとまらないぞ！」',
-  trial: '弱いところを見抜く目こそ、いちばんの剣だ。',
+  trial: '弱いところを見抜く目こそ、一番の剣だ。',
   vehicle: { id: 'tenkakeru_ryu', v: { name: '七つ玉の天かける竜', price: 28500, jobs: ['tenka_kengou'], phantom: true, desc: '白と青の長い体の竜。まわりを7つの玉がくるくる回り、さくらの花びらをまきあげて、空をかける。' } },
   // 職業の試練の まぼろしの 強さ（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均）
   trialAdj: [0.98, 0.84, 1.11],

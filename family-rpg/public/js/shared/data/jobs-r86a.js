@@ -14,8 +14,8 @@
 export const JOBS_R86A = {
   // ばくりゅうはの大よう ＋ おにの手のじごく先生 → 人とようかいのかけ橋
   yokai_bridge: {
-    id: 'yokai_bridge', name: '人とようかいの架け橋', kana: 'ひととようかいのかけはし', short: '架け橋', tier: 4, req: ['bakuryuha', 'jigoku_sensei'], family: 'phys', color: '#e8e4f0',
-    desc: '人の心とようかいの力を、どちらも大切にする者。ばくりゅうはの大ようとおにの手の地獄先生をきわめ、仲間をたくさん守った者だけがなれる。かばって受けた力をためて、風にして敵に返す。',
+    id: 'yokai_bridge', name: '人と妖怪の架け橋', kana: 'ひととようかいのかけはし', short: '架け橋', tier: 4, req: ['bakuryuha', 'jigoku_sensei'], family: 'phys', color: '#e8e4f0',
+    desc: '人の心と妖怪の力を、どちらも大切にする者。ばくりゅうはの大ようとおにの手の地獄先生をきわめ、仲間をたくさん守った者だけがなれる。かばって受けた力をためて、風にして敵に返す。',
     mods: { hp: 2.0, mp: 1.5, str: 2.0, def: 1.85, agi: 1.5, mag: 0.8, heal: 1.2 },
     weapons: ['sword', 'claw', 'staff', 'none'], shield: true, armor: ['cloth', 'gi', 'robe'], helm: false,
     perLv: { hp: 1.5, str: 1, def: 1 },
@@ -39,7 +39,7 @@ export const R86A_PHANTOM = ['yokai_bridge', 'ryujin_kenshi'];
 
 // 神殿の うわさ（片方を きわめた 人に。名前は 出さない・物語の 先は 書かない）
 export const HINTS_R86A = {
-  yokai_bridge: 'ようかいの力をおさえた半妖と、おにの手の先生。2人の道をきわめて仲間を守り抜いた者は、人とようかいをつなぐ者になれるらしい…',
+  yokai_bridge: '妖怪の力をおさえた半妖と、おにの手の先生。2人の道をきわめて仲間を守り抜いた者は、人と妖怪をつなぐ者になれるらしい…',
   ryujin_kenshi: '7つの玉のサムライと、8ひきの火竜の炎術士。2つの道をきわめて雷と火竜をあやつった者は、2ひきの竜を刀にやどせるらしい…',
 };
 

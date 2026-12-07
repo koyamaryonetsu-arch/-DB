@@ -199,7 +199,7 @@ function creditFull(world, w, c) {
   world.markDirty?.();
   for (const s of world.sessions.values()) {
     if (s.char !== c || !s.inWorld) continue;
-    world.send?.(s, { t: 'toast', text: `★${c.name}は、しょうごう「${m.title}」と\nスタンプ「${m.stamp}」を手に入れた！\n（3つとも達成した週：${n}週）`, sfx: 'bond', afterBattle: true });
+    world.send?.(s, { t: 'toast', text: `★${c.name}は、称号「${m.title}」と\nスタンプ「${m.stamp}」を手に入れた！\n（3つとも達成した週：${n}週）`, sfx: 'bond', afterBattle: true });
     world.sendSelf?.(s);
   }
 }

@@ -11,7 +11,7 @@ import { ABILITIES } from './data/abilities.js';
 
 export const MENU_VIEWS = { full: 'くわしい', simple: 'かんたん' };
 // 技の 画面の すみに 出す ひとこと
-export const SIMPLE_NOTE = 'かんたん表示（設定で変えられます）';
+export const SIMPLE_NOTE = '簡単表示（設定で変えられます）';
 
 // かんたん表示か（知らない 値・ない 時は くわしい）
 export function menuSimple(c) {

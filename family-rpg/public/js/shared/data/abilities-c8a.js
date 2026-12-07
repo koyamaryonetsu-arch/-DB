@@ -14,7 +14,7 @@ export const C8A_ABILITIES = {
   },
   m8n_pg_rush: {
     name: 'いっせいにかかれ', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.62 }, cast: '{a}「くせ者だ！いっせいにかかれー！」', anim: 'a8n_rush',
+    effect: { type: 'phys', mult: 0.62 }, cast: '{a}「くせ者だ！一斉にかかれー！」', anim: 'a8n_rush',
     desc: 'みんなでかかってきて、敵みんなにダメージ。',
   },
   m8n_pg_guard: {
@@ -65,7 +65,7 @@ export const C8A_ABILITIES = {
   m8n_ls_haze: {
     name: 'まどわしのけむり', kind: 'monster', mp: 5, target: 'enemies',
     effect: { type: 'status', status: 'confuse', chance: 0.25, turns: [1, 2] }, cast: '{a}が、あまいにおいのけむりを、ふわふわとまいた…', anim: 'a8n_haze',
-    desc: 'けむりで、敵みんなをこんらんさせることがある。',
+    desc: 'けむりで、敵みんなを混乱させることがある。',
   },
   m8n_ls_arm: {
     name: 'けむりのうで', kind: 'monster', mp: 2, target: 'enemy',
@@ -75,7 +75,7 @@ export const C8A_ABILITIES = {
   // ── 月のスカラベ ──
   m8n_ms_beam: {
     name: '月の光', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [134, 154], thr: 99, element: 'light' }, cast: '{a}のせなかが、月の光を集めて、{t}にはなった！', anim: 'a8n_beam',
+    effect: { type: 'magic', base: [134, 154], thr: 99, element: 'light' }, cast: '{a}の背中が、月の光を集めて、{t}にはなった！', anim: 'a8n_beam',
     desc: '月の光をはなち、1人に光の大きなダメージ。',
   },
   m8n_ms_split: {
@@ -101,7 +101,7 @@ export const C8A_ABILITIES = {
     desc: 'はばたきの風で、敵みんなに風のダメージ。',
   },
   m8p_jewel: {
-    name: '宝石どろぼう', kind: 'monster', target: 'enemy',
+    name: '宝石泥棒', kind: 'monster', target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.0 }, { type: 'dispel' }] },
     cast: '{a}「キラキラしたもの、いただきー！」\n{t}の強くなる力をぬすんで、宝石を投げつけた！', anim: 'a8p_jewel',
     desc: '1人の強くなる力をぬすみ、宝石を投げつける。',
@@ -141,7 +141,7 @@ export const C8A_ABILITIES = {
   m8j_hypno: {
     name: 'さいみんじゅつ', kind: 'monster', target: 'enemy',
     effect: { type: 'c8aHypno' }, cast: '{a}「わたしの目を見るのだ…おまえは、わたしの思うがまま…」\nへびのつえの目が、あやしく光った！', anim: 'a8j_hypno',
-    desc: '1人をあやつって、こんらんさせる。へびのつえをこわすと、とける。',
+    desc: '1人をあやつって、混乱させる。へびのつえをこわすと、とける。',
   },
   m8j_daze: {
     name: 'つえがない！', kind: 'monster', target: 'self',
@@ -199,9 +199,9 @@ export const C8A_ABILITIES = {
     desc: '大きなげんこつで、1人に大ダメージ。',
   },
   m8g_fire: {
-    name: '魔人のほのお', kind: 'monster', target: 'enemies',
+    name: '魔人の炎', kind: 'monster', target: 'enemies',
     effect: { type: 'magic', base: [150, 172], thr: 99, element: 'fire' }, cast: '{a}の手のひらから、赤いほのおがうずまいた！', anim: 'a8g_fire',
-    desc: 'ほのおをうずまかせ、敵みんなに炎のダメージ。',
+    desc: '炎をうずまかせ、敵みんなに炎のダメージ。',
   },
   m8g_wish: {
     name: 'ねがいの力', kind: 'monster', target: 'self',

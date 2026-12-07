@@ -26,7 +26,7 @@ export const FINAL_SFX = {
 };
 // ダメージの 数字を 出す までの 時間（ミリびょう。client/battle.js の HIT_DELAY）
 export const FINAL_HIT = { family_bond: 1300, sl_eat: 380, sl_night: 600, sl_alone: 300 };
-export const CALL_INFO = 'ひとりぼっちの闇にとじこめられた仲間の名前をよんで、すぐにもどってきてもらう。\nひとりの間は、動けず、仲間の回復も補助もとどかない。';
+export const CALL_INFO = 'ひとりぼっちの闇にとじこめられた仲間の名前をよんで、すぐにもどってきてもらう。\n一人の間は、動けず、仲間の回復も補助もとどかない。';
 
 // 6人（第3段階で ノクトが 加わる）の たてむき: 3人＋3人（CSS の さいご）
 const CSS = `

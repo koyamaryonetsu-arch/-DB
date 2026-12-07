@@ -31,7 +31,7 @@ const GEAR = {
   r88_eikai: { ...acc('mei'), ...R, set: 'eikai_kokai', name: '影界玉', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 8 }, use: { ability: 'r88u_eikai' }, desc: 'かげを通して遠くを見たり、一瞬で動いたりできる玉。敵の攻撃をかわしやすくなる。使うと、かならずにげられる。' },
   r88_shikigami: { ...weapon('whip', 'fu3'), ...R, name: '式がみ', fx: [{ k: 'paralyze', v: 4 }], use: { ability: 'r88u_shikigami' }, look: 'thorn', desc: '髪の毛をかたくして、自由にあやつる魔導具。ときどき敵をマヒさせる。' },
   // ───── 麗（うるは）と 十神衆の 品 ─────
-  r88_raijin: { ...weapon('claw', 'den'), ...R, set: 'rekka_fujin_raijin', name: '雷神', fx: [{ k: 'el_bolt', v: 8 }], bonus: { str: 16, agi: 10 }, use: { ability: 'r88u_raijin', hpCost: 0.1 }, look: 'dragon', desc: '意思を持つ、こての形の魔導具。いちばんの名工の、さいこうの作品。風神と対になっている。ふつうの攻撃が雷になる。使うと、つけた人のHPを少し使って、大きな雷を落とす。' },
+  r88_raijin: { ...weapon('claw', 'den'), ...R, set: 'rekka_fujin_raijin', name: '雷神', fx: [{ k: 'el_bolt', v: 8 }], bonus: { str: 16, agi: 10 }, use: { ability: 'r88u_raijin', hpCost: 0.1 }, look: 'dragon', desc: '意思を持つ、こての形の魔導具。一番の名工の、最高の作品。風神と対になっている。ふつうの攻撃が雷になる。使うと、つけた人のHPを少し使って、大きな雷を落とす。' },
   r88_hyoma: { ...weapon('sword', 'mei'), ...R, set: 'enzui_hyoma', name: '氷魔えん', fx: [{ k: 'el_ice', v: 6 }], bonus: { str: 4 }, use: { ability: 'r88u_hyoma' }, look: 'katana', desc: 'こてと一つになった、話をする刀の魔導具。えん水と対になっている。ふつうの攻撃が氷になる。' },
   r88_taishaku: { ...weapon('spear', 'mei'), ...R, name: 'たいしゃくかい天', fx: [{ k: 'paralyze', v: 5 }], bonus: { str: 4 }, use: { ability: 'r88u_taishaku' }, look: 'trident', desc: '重力をあやつる、三つまたのほこ。敵を重くする。ときどき敵をマヒさせる。' },
   r88_otobide: { ...armor('heavy', 'mei'), ...R, name: '大飛出', fx: [{ k: 'def', v: 6 }], bonus: { hp: 30 }, desc: '人が中に乗る、大きな人形の魔導具。とてもかたい。守備力が上がる。' },
@@ -55,7 +55,7 @@ const GEAR = {
   r88_hizanu: { ...weapon('boomerang', 'fu3'), ...R, name: '飛斬羽', fx: [{ k: 'atk', v: 4 }], look: 'wing', desc: '羽の形のやいばをとばす魔導具。攻撃力が上がる。' },
   // ───── 裏武闘殺陣の ほかの チームと、裏麗の 品 ─────
   r88_shikishi: { ...weapon('boomerang', 'fu3'), ...R, name: '式紙', fx: [{ k: 'crit', v: 4 }], look: 'cross', desc: '気をこめてかたくした、紙のやいば。会心の一撃が出やすい。' },
-  r88_kokai: { ...acc('den'), ...R, set: 'eikai_kokai', name: '光界玉', orb: { el: 'light', v: 8 }, bonus: { hp: 96, mag: 44, str: 30, def: 30, agi: 28, heal: 26 }, use: { ability: 'r88u_kokai' }, desc: 'ふれた物を光でつつみこむ、さいこうの玉。影界玉と対になっている。つけると、武器のふつうの攻撃が光になる。' },
+  r88_kokai: { ...acc('den'), ...R, set: 'eikai_kokai', name: '光界玉', orb: { el: 'light', v: 8 }, bonus: { hp: 96, mag: 44, str: 30, def: 30, agi: 28, heal: 26 }, use: { ability: 'r88u_kokai' }, desc: 'ふれた物を光でつつみこむ、最高の玉。影界玉と対になっている。つけると、武器のふつうの攻撃が光になる。' },
   r88_shiko: { ...acc('mei'), ...R, name: '神りょ思考', fx: [{ k: 'guard_confuse', v: 6 }], bonus: { mag: 10 }, use: { ability: 'r88u_shiko' }, desc: '相手の心に入って、考えをあやつる魔導具。混乱にかかりにくい。使うと、敵1体を混乱させる。' },
   r88_mongamae: { ...weapon('claw', 'mei'), ...R, name: '門構', fx: [{ k: 'atk', v: 5 }], bonus: { str: 8 }, look: 'fist', desc: '大きなこての魔導具。攻撃力が上がる。' },
   r88_rinne: { ...acc('mei'), ...R, name: '輪ね', bonus: { mag: 10, agi: 4 }, use: { ability: 'r88u_rinne' }, desc: '年齢をあやつる魔導具。使うと、敵1体の年をとらせて、攻撃力と素早さを下げる。' },

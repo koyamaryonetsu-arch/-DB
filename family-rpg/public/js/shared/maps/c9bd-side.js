@@ -42,7 +42,7 @@ const C9BD_NPCS = [
   ...LAMP9_SPOTS.map((p, i) => [`c9bd_l${i + 1}`, 'きらりと光る物', 'mon:c9ad_glint', `c9bd_l${i + 1}`, p.x, p.y, { show: { all: [OPEN, LAMP9.start], not: [LAMP9_GOT[i]] }, fixed: true }]),
   // 2. まいごの、もぐら兵: 隊長・まいごの もぐら兵（帰るまで）・帰って きた もぐら兵・こけ石（ともす 前 ／ ともった あと）
   ['c9bd_m_host', 'もぐら兵の隊長ドドン', 'c9b_mole', 'c9bd_m_host', MOLE9_CAPTAIN.x, MOLE9_CAPTAIN.y, { show: SHOWN, fixed: true }],
-  ['c9bd_m_lost', 'まいごのもぐら兵ポコ', 'c9b_mole', 'c9bd_m_lost', MOLE9_LOST.x, MOLE9_LOST.y, { show: { all: [OPEN], not: [MOLE9.done] }, fixed: true }],
+  ['c9bd_m_lost', '迷子のもぐら兵ポコ', 'c9b_mole', 'c9bd_m_lost', MOLE9_LOST.x, MOLE9_LOST.y, { show: { all: [OPEN], not: [MOLE9.done] }, fixed: true }],
   ['c9bd_m_home', 'もぐら兵ポコ', 'c9b_mole', 'c9bd_m_home', MOLE9_HOME.x, MOLE9_HOME.y, { show: { all: [OPEN, MOLE9.done] }, fixed: true }],
   ...MOLE9_STONES.map((p, i) => [`c9bd_st${i + 1}`, '古いこけ石', 'mon:c9bd_stone', `c9bd_st${i + 1}`, p.x, p.y, { show: { all: [OPEN], not: [MOLE9_LIT[i]] }, fixed: true }]),
   ...MOLE9_STONES.map((p, i) => [`c9bd_sl${i + 1}`, '光るこけ石', 'mon:c9bd_stone_lit', `c9bd_sl${i + 1}`, p.x, p.y, { show: { all: [OPEN, MOLE9_LIT[i]] }, fixed: true }]),

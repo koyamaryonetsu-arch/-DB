@@ -148,18 +148,18 @@ export function c7Present(scene, ev, fx, anim, actor) {
   const g = scene.game;
   if (ev.c7Sync?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！2ひきのいきが合った！次に大うずしお…身を守れ！', 'danger');
+    scene.banner('！2ひきのいきが合った！次に大渦潮…身を守れ！', 'danger');
   }
   if (ev.c7Swirl) {
     scene.shake?.(800, 8);
-    scene.banner('ふたごの大うずしお…！', 'danger');
+    scene.banner('双子の大渦潮…！', 'danger');
   }
   if (ev.c7Down) {
     g.audio.sfx('warn');
     scene.banner(`！かたほうをたおした！${ev.c7Down.call}回動かれる前に、もうかたほうもたおせ！`, 'danger');
   } else if (ev.c7CallLeft?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に動くと、きょうだいをよびもどす…！', 'danger');
+    scene.banner('！次に動くと、兄弟をよびもどす…！', 'danger');
   }
   if (ev.c7Call) {
     scene.shake?.(400, 4);

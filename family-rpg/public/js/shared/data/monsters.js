@@ -139,7 +139,7 @@ export const MONSTERS = {
     name: 'ランプの精', lv: 6, hp: 25, mp: 24, str: 17, def: 9, agi: 14, mag: 18, exp: 13, gold: 16,
     race: 'spirit', size: 's', resist: { fire: 0.3, ice: 1.5 }, drops: { common: ['magic_water', 32], rare: ['flame_whip', 128] },
     actions: [{ w: 2, id: 'mera' }, { w: 1, id: 'gira' }, { w: 1, id: 'attack' }],
-    desc: '古いランプに宿った炎のせいれい。',
+    desc: '古いランプに宿った炎の精霊。',
   },
   hedoron: {
     name: 'ヘドロン', lv: 6, hp: 37, str: 24, def: 15, agi: 7, exp: 13, gold: 10,

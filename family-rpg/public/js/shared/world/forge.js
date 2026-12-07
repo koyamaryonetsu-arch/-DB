@@ -47,10 +47,10 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
         const old = who.equip[it.type];
         equipItem(who, r.id, c);
         lines.push(`${who.name}は${it.name}を装備した！`);
-        if (old) lines.push(`${ITEMS[old]?.name || old}は、ふくろに入れた。`);
+        if (old) lines.push(`${ITEMS[old]?.name || old}は、袋に入れた。`);
         if (who !== c) world.sendParty(partyOf(world, s));
       } else {
-        lines.push(`${it.name}は、ふくろに入れた。`);
+        lines.push(`${it.name}は、袋に入れた。`);
       }
       return reply(true, lines.join('\n'), { made: r.id, equipped: !!who });
     }
@@ -61,7 +61,7 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
         // 第35回: 店で 買える 装備（★1）は きたえられない
         if (isShopForge(msg.id)) return reply(false, 'それは店で売っている品だな。\n店の品（★1）は、きたえられないんだ。');
         const top = maxPlus(msg.id, c);
-        if (top && (ITEMS[msg.id]?.lb || 0) >= LB_MAX) return reply(false, `それは、もう★${LB_MAX}まで限界とっぱしているな。\nこれ以上は、わしにもむりだ。`);
+        if (top && (ITEMS[msg.id]?.lb || 0) >= LB_MAX) return reply(false, `それは、もう★${LB_MAX}まで限界突破しているな。\nこれ以上は、わしにもむりだ。`);
         return reply(false, top ? `それは、これ以上きたえられないな。\n（その装備は+${top}まで。ランクが高い装備ほど、たくさんきたえられる）` : 'それは、きたえられないな。');
       }
       // who … 装備している 人（じぶん か じぶんの 仲間）。ない ときは ふくろの 品

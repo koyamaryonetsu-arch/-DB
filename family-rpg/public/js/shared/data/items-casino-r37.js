@@ -22,7 +22,7 @@ const ALL = ['str', 'def', 'agi', 'mag', 'heal'];
 export const ITEMS_CASINO_R37 = {
   // ───── めずらしい 種・木の実 ─────
   seed_mp: {
-    name: 'ふしぎな木の実', type: 'use', price: 0, sell: 40, target: 'ally', battle: false, field: true,
+    name: '不思議な木の実', type: 'use', price: 0, sell: 40, target: 'ally', battle: false, field: true,
     effect: { type: 'seed', stat: 'mp', amount: [3, 5] }, desc: '食べると最大MPが上がる。',
   },
   seed_heal: {
@@ -46,7 +46,7 @@ export const ITEMS_CASINO_R37 = {
   },
 
   // ───── 景品コーナー: 段1（★3）─────
-  roulette_shield: { ...cs(7, 3), ...CASINO, name: 'ルーレットのたて', resist: { confuse: 0.7 }, desc: '赤と黒のもようがくるくる回るたて。混乱しにくい。' },
+  roulette_shield: { ...cs(7, 3), ...CASINO, name: 'ルーレットのたて', resist: { confuse: 0.7 }, desc: '赤と黒の模様がくるくる回るたて。混乱しにくい。' },
   lucky_clover: { ...cc(7, 3), ...CASINO, name: '四つ葉のクローバー', bonus: { agi: 6, hp: 15 }, crit: 0.03, desc: '見つけるとしあわせになれる葉っぱのブローチ。会心が出やすい。' },
   // ───── 段2（★4）─────
   joker_sword: { ...cw('sword', 8, 4), ...CASINO, name: 'ジョーカーの剣', bonus: { agi: 4 }, onHit: { status: 'confuse', chance: 0.12 }, desc: 'どんなカードにもなるジョーカーの剣。ときどき敵を混乱させる。' },

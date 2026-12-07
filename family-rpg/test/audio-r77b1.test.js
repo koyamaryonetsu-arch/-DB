@@ -175,7 +175,7 @@ test('第77回 B1: ねむく ならない（アクセント・ゴースト・ス
     assert.ok(tr.fill, `${id}: fill`);
     // B（サビ）が いちばん 厚い（なる パートが いちばん 多い）
     const busy = (nm) => c.segs[nm].parts.filter((p) => p.length).length;
-    for (const nm of names) assert.ok(busy('B') >= busy(nm), `${id}: B が いちばん 厚い（${nm}）`);
+    for (const nm of names) assert.ok(busy('B') >= busy(nm), `${id}: B が 一番 厚い（${nm}）`);
   }
 });
 

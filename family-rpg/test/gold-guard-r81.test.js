@@ -144,7 +144,7 @@ async function wipeField(world, bots) {
   return ctx;
 }
 
-test('ひとり: 店で 買って つける → ふつうの 全滅で 4分の1・文が 出る。はずすと 半分', { timeout: 60000 }, async () => {
+test('一人: 店で 買って つける → ふつうの 全滅で 4分の1・文が 出る。はずすと 半分', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(81), rateLimit: false });
   const ken = await hero(world, 'ケン');
   const c = ken.s.char;
@@ -238,7 +238,7 @@ test('家族: いっしょに 全滅 → つけた 人だけ 少なく へる（
   assert.ok(yui.battles.at(-1).lines.some((l) => l.includes('さいふのおかげで')));
 });
 
-test('もともと へらない 場面は そのまま（負けても よい 戦い〈闘技場〉・ひみつのダンジョン）', { timeout: 60000 }, async () => {
+test('もともと へらない 場面は そのまま（負けても よい 戦い〈闘技場〉・秘密のダンジョン）', { timeout: 60000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(84), rateLimit: false });
   const ken = await hero(world, 'ケン');
   const c = ken.s.char;

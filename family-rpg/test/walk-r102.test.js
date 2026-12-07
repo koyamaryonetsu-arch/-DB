@@ -180,7 +180,7 @@ test('1マス はばの 口（戸・出入り口）: スティックが ±20° �
   assert.ok(oldFail.includes('0.016 20') && oldFail.includes('0.016 -20'), oldFail.join(','));
 });
 
-test('ゲームの マップ ぜんぶ: 1マス はばの 道の L の かどで、ななめ ±25° まで まがれる（入りぐあい 0.3・0.6・0.97）', () => {
+test('ゲームの マップ 全部: 1マス はばの 道の L の かどで、ななめ ±25° まで まがれる（入りぐあい 0.3・0.6・0.97）', () => {
   const fails = [];
   let n = 0;
   for (const id of Object.keys(MAPS)) {

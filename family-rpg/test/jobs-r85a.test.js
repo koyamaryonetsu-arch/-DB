@@ -154,7 +154,7 @@ test('第85回 A の 職業: 男の子の リナは「天才魔道士」（も�
   }
 });
 
-test('第85回 A の 職業: なれる じゅんばん（魔法使いと 料理人 → 旅の魔道士 → リナ → 伝説は ほかの 超級職も 1つ）', () => {
+test('第85回 A の 職業: なれる 順番（魔法使いと 料理人 → 旅の魔道士 → リナ → 伝説は ほかの 超級職も 1つ）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'mage' });
   master(c, 'mage');
   assert.equal(jobUnlocked(c, 'tabi_madoshi'), false, '料理人も いる');
@@ -163,7 +163,7 @@ test('第85回 A の 職業: なれる じゅんばん（魔法使いと 料理�
   assert.equal(jobUnlocked(c, 'lina'), false);
   master(c, 'tabi_madoshi');
   assert.equal(jobUnlocked(c, 'lina'), true);
-  assert.equal(jobKnown(c, 'doramata'), false, '伝説は はじめ ひみつ');
+  assert.equal(jobKnown(c, 'doramata'), false, '伝説は はじめ 秘密');
   master(c, 'lina');
   assert.equal(jobKnown(c, 'doramata'), true);
   assert.equal(jobUnlocked(c, 'doramata'), false, 'ほかの 超級職も 1つ いる');
@@ -173,7 +173,7 @@ test('第85回 A の 職業: なれる じゅんばん（魔法使いと 料理�
   assert.ok(learnedAbilities(c).includes('dr_zelas'));
 });
 
-test('第85回 A の 職業: 能力の 合計（設計の 7.3・8.4・9.7）・段の はんい・魔力が いちばん 高い・伝説の 上限を こえない・お金と 早口', () => {
+test('第85回 A の 職業: 能力の 合計（設計の 7.3・8.4・9.7）・段の はんい・魔力が 一番 高い・伝説の 上限を こえない・お金と 早口', () => {
   const sum = (j) => Object.values(JOBS[j].mods).reduce((a, b) => a + b, 0);
   NEW.forEach((j, i) => {
     const [lo, hi] = SUM_RANGE[JOBS[j].tier];
@@ -207,13 +207,13 @@ test('第85回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
     assert.equal(job.learn.length, 6);
     assert.deepEqual(job.learn.map(([l]) => l), JOBS[j].tier === 3 ? [1, 3, 5, 7, 8, 10] : [1, 2, 3, 5, 7, 10]);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
     assert.equal(ABILITIES[sig].anim, sig);
     assert.equal(abilityRole(ABILITIES[sig]), 'dmg');
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, `${j}: 攻撃技 3つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, `${j}: 攻撃技 3つ 以上`);
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
       mine.add(id);
@@ -255,7 +255,7 @@ test('第85回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
   }
 });
 
-test('第85回 A の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第85回 A の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -586,7 +586,7 @@ test('第85回 A の ひらめき技: 3つの 職業に 1つずつ・データ�
   }
 });
 
-test('第85回 A の 職業: タグで 合体技（3つ いじょう）・職業の試練・転職の ひとこと・ごちそうの荷車', () => {
+test('第85回 A の 職業: タグで 合体技（3つ 以上）・職業の試練・転職の 一言・ごちそうの荷車', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 3 && JOBS[j].tags.length <= 4, j);
     assert.ok(JOBS[j].tags.includes('magic'));
@@ -675,7 +675,7 @@ test('第85回 A の 絵: 3つの 職業（男女・4方向・はみ出さない
 });
 
 // ───────────── えんしゅつ・札 ─────────────
-test('第85回 A の えんしゅつ: 看板の 技・大事な 技（光の 輪・赤い 大ばくはつ・黒い やいば）・音・こわれない・となえる 札', () => {
+test('第85回 A の えんしゅつ: 看板の 技・大事な 技（光の 輪・赤い 大爆発・黒い やいば）・音・こわれない・となえる 札', () => {
   const used = new Set([...Object.keys(R85A_ABILITIES), ...Object.keys(HIRA_R85A_ABILITIES)].map((id) => ABILITIES[id].anim));
   for (const anim of R85A_ANIMS) assert.ok(used.has(anim), `${anim} は どれかの 技で 使う`);
   assert.deepEqual(R85A_SIGS, NEW.map((j) => `${j}_sig`));

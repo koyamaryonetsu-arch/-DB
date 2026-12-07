@@ -150,7 +150,7 @@ const near = (seen, m, p, r = 2) => {
   return false;
 };
 
-test('大迷宮のつながり: 古代都市と地下1〜10階。上りと下りのかいだんがとなりの階とつながり、どこも立てる所に着く', () => {
+test('大迷宮のつながり: 古代都市と地下1〜10階。上りと下りの階段がとなりの階とつながり、どこも立てる所に着く', () => {
   assert.equal(LAB_MAPS.length, 11);
   assert.ok(LAB_FLOORS >= 8 && LAB_FLOORS <= 12, '8〜12階');
   for (const id of LAB_MAPS) {
@@ -160,7 +160,7 @@ test('大迷宮のつながり: 古代都市と地下1〜10階。上りと下り
     for (const w of m.warps) {
       const to = MAPS[w.to.map];
       assert.ok(to, `${id} → ${w.to.map}`);
-      assert.ok(!isBlocked(to, Math.floor(w.to.x), Math.floor(w.to.y), () => true), `${id} の かいだんの 先は 立てる (${w.to.map} ${w.to.x},${w.to.y})`);
+      assert.ok(!isBlocked(to, Math.floor(w.to.x), Math.floor(w.to.y), () => true), `${id} の 階段の 先は 立てる (${w.to.map} ${w.to.x},${w.to.y})`);
     }
   }
   for (let n = 1; n <= LAB_FLOORS; n++) {
@@ -400,7 +400,7 @@ test('ごほうび: ランク7〜8の★の装備・小さなメダルが宝箱�
 });
 
 // ───── たのまれごと ─────
-test('たのまれごと: 10こ。第1〜4章の町と大迷宮に人がいて、どれも受けられる（第4章クリアのあと。ラクダは とちゅうから）', () => {
+test('たのまれごと: 10こ。第1〜4章の町と大迷宮に人がいて、どれも受けられる（第4章クリアのあと。ラクダは 途中から）', () => {
   assert.equal(SIDE_QUESTS.length, 10);
   for (const id of Object.keys(QUEST_SPOTS)) {
     const at = npcAnywhere(id);
@@ -527,7 +527,7 @@ test('クエストのメニュー・地図のしるし・はなすのヒント',
   assert.ok(m6.some((m) => m.label === '迷宮の探検家' && !m.via));
   // 別の マップからは 出入り口の 道しるべ
   const mc = questMarks(c, 'lab_city', c.objective);
-  assert.ok(mc.some((m) => m.via && m.x === CITY_POS.down[0].x && m.y === CITY_POS.down[0].y), '古代都市では 地下への かいだんに 道しるべ');
+  assert.ok(mc.some((m) => m.via && m.x === CITY_POS.down[0].x && m.y === CITY_POS.down[0].y), '古代都市では 地下への 階段に 道しるべ');
   // はなす: たのまれごとの ヒント
   assert.match(sideQuestHint(c), /たのまれごと「(船大工の鉄木|迷宮の探検家)」/);
   // クリアした ものは クエストの 画面の「クリア！」に

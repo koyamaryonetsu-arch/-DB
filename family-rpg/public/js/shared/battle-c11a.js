@@ -145,7 +145,7 @@ function setupBeast(b, stars, lines) {
   const rv = c11aConf(C11A_HEAD, b).revive > 0;
   lines.push(
     '夜空の星座が、光の線でつながって…大きなけもののすがたになって、下りてきた！',
-    rv ? '（3つの星が、光の線でつながっている…。1つだけたおしても、だいじょうぶかな…？）' : '（あたま・むね・しっぽの、3つの星だ！あたまが、うなったら、かみつきに気をつけよう）',
+    rv ? '（3つの星が、光の線でつながっている…。1つだけたおしても、大丈夫かな…？）' : '（あたま・むね・しっぽの、3つの星だ！あたまが、うなったら、かみつきに気をつけよう）',
   );
 }
 
@@ -369,7 +369,7 @@ function bite(b, k, ev, but = null) {
     }
     cap.hp -= dmg;
     (ev.results = ev.results || []).push({ id: cap.id, dmg });
-    lines.push(`${CAPTAIN_SHORT}に${dmg}のダメージ！`, `${CAPTAIN_SHORT}「ひいぃぃっ！」…目を回している！（今なら、こうげきがよく通る！）`);
+    lines.push(`${CAPTAIN_SHORT}に${dmg}のダメージ！`, `${CAPTAIN_SHORT}「ひいぃぃっ！」…目を回している！（今なら、攻撃がよく通る！）`);
     st.dizzy = Math.max(st.dizzy, cf.bite.dizzy);
     st.anchorReady = false;
     st.anchorAim = null;
@@ -564,7 +564,7 @@ export function c11aEffect(b, c, a, eff, ev) {
     case 'c11aThrow': throwClock(b, c, ev); return true;
     case 'c11aAnchor': anchor(b, c, ev); return true;
     case 'c11aDizzy': {
-      ev.lines.push(`${CAPTAIN_SHORT}は、目を回して、ふらふらしている…。（今のうちだ！こうげきが、よく通る！）`);
+      ev.lines.push(`${CAPTAIN_SHORT}は、目を回して、ふらふらしている…。（今のうちだ！攻撃が、よく通る！）`);
       ev.c11aDizzy = { id: c.id, left: b.c11a?.dizzy || 0 };
       ev.upd.push(c);
       return true;

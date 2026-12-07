@@ -46,7 +46,7 @@ function easyBattle(boss = 'colonel') {
 }
 const kindOf = (cmd) => (cmd.type === 'ability' ? ABILITIES[cmd.id].effect?.type : cmd.type);
 
-test('かんたんな 人: たおれた 仲間を 生き返らせる（easy0 は しない）・HP 4わり いかで 回復・ほかは 強い こうげき（HPの 多い 敵）', () => {
+test('簡単な 人: たおれた 仲間を 生き返らせる（easy0 は しない）・HP 4わり いかで 回復・ほかは 強い 攻撃（HPの 多い 敵）', () => {
   const b = easyBattle();
   const pri = b.allies.find((a) => a.job === 'high_priest');
   const hero = b.allies.find((a) => a.job === 'hero');
@@ -69,7 +69,7 @@ test('かんたんな 人: たおれた 仲間を 生き返らせる（easy0 は
   assert.equal(easyBase(b, g).type, 'attack');
 });
 
-test('かんたんな 人: しくみの コマンドは 知って いる 人と 同じ（たいさ … 光った 石に いれば うつる か てらす）', () => {
+test('簡単な 人: しくみの コマンドは 知って いる 人と 同じ（たいさ … 光った 石に いれば うつる か てらす）', () => {
   const b = easyBattle();
   assert.ok(b.c10c, 'たいさの 戦い');
   let seen = 0;
@@ -88,7 +88,7 @@ test('かんたんな 人: しくみの コマンドは 知って いる 人と 
   assert.deepEqual(Object.keys(MODES9), ['auto', 'blind', 'know']);
 });
 
-test('本物の 流れ: かんたんな 人（1人＋酒場3）が たいさで しくみの コマンドを 出す・はねかえされない', { timeout: 300000 }, async () => {
+test('本物の 流れ: 簡単な 人（1人＋酒場3）が たいさで しくみの コマンドを 出す・はねかえされない', { timeout: 300000 }, async () => {
   const r = await realRun('colonel', 'k1npc', 9090, { human: 'easy' });
   assert.ok(['win', 'lose'].includes(r.outcome), r.outcome);
   assert.equal(r.rej, 0, 'はねかえされた コマンド');

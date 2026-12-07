@@ -101,7 +101,7 @@ const inputVia = (via) => ({ via, push() {}, pop() {}, stack: [], pad: { on: via
 const rows = (n) => Array.from({ length: n }, (_, i) => ({ label: `行${i}`, value: i }));
 
 // ───────────── 1. L・R で 7つの タブ ─────────────
-test('呪文・技の 上の タブの じゅん: 覚えた技（種類）→ 覚えた技（職業）→ 回復 → 回復以外 → お気に入り → ひらめき → 合体技（かんたん表示は 見方なしの 6つ）', () => {
+test('呪文・技の 上の タブの じゅん: 覚えた技（種類）→ 覚えた技（職業）→ 回復 → 回復以外 → お気に入り → ひらめき → 合体技（簡単表示は 見方なしの 6つ）', () => {
   assert.deepEqual(skillTopKeys(false), ['list:kind', 'list:job', 'heal', 'other', 'fav', 'combo', 'dual']);
   assert.deepEqual(skillTopKeys(true), ['list', 'heal', 'other', 'fav', 'combo', 'dual']);
 });
@@ -203,7 +203,7 @@ test('キーボード: ◀ ▶（左右の はし）の 上の タブも 同じ 
   });
 });
 
-test('かんたん表示: 見方の タブは 出さない（6つ）', async () => {
+test('簡単表示: 見方の タブは 出さない（6つ）', async () => {
   await withDom(() => {
     const c = { ...heroChar(), menuView: 'simple' };
     const fm = fakeMenu(c);
@@ -232,9 +232,9 @@ test('2れつで スクロールする 表（覚えた技・お気に入り な�
     m.nav('down');
     assert.equal(m.idx, 8, '右の れつが ない 行へ 下 … 左の れつへ');
     m.nav('down');
-    assert.equal(m.idx, 0, 'いちばん 下で 下 … いちばん 上へ（今までの 上下と おなじ）');
+    assert.equal(m.idx, 0, '一番 下で 下 … 一番 上へ（今までの 上下と おなじ）');
     m.nav('up');
-    assert.equal(m.idx, 8, 'いちばん 上で 上 … いちばん 下へ');
+    assert.equal(m.idx, 8, '一番 上で 上 … 一番 下へ');
     // 右はしで 右 … 1画面（2行）下の 右
     m.idx = 1;
     m.root.scrollTop = 0;
@@ -242,9 +242,9 @@ test('2れつで スクロールする 表（覚えた技・お気に入り な�
     assert.equal(m.idx, 5, '右の れつで 右 … 2行 下の 右');
     assert.equal(m.root.scrollTop, 60, 'まども 1画面 下へ');
     m.nav('right');
-    assert.equal(m.idx, 7, 'さいごの 行に 右が ない … 右の ある いちばん 下の 行で とまる');
+    assert.equal(m.idx, 7, '最後の 行に 右が ない … 右の ある 一番 下の 行で とまる');
     m.nav('right');
-    assert.equal(m.idx, 7, 'それ いじょう 下へ 動けない … とまる');
+    assert.equal(m.idx, 7, 'それ 以上 下へ 動けない … とまる');
     // 左はしで 左 … 1画面 上の 左
     m.nav('left');
     assert.equal(m.idx, 6, '左 … となり');
@@ -253,7 +253,7 @@ test('2れつで スクロールする 表（覚えた技・お気に入り な�
     m.nav('left');
     assert.equal(m.idx, 0);
     m.nav('left');
-    assert.equal(m.idx, 0, 'いちばん 上で とまる');
+    assert.equal(m.idx, 0, '一番 上で とまる');
   });
 });
 
@@ -269,7 +269,7 @@ test('3れつの 表（戦いの コマンドの 数 3）: 上下 … 同じ れ
     m.nav('right');
     assert.equal(m.idx, 11, '右端で 右 … 2行 下の 右');
     m.nav('down');
-    assert.equal(m.idx, 13, '右の れつが ない さいごの 行 … いちばん ちかい 物（真ん中）');
+    assert.equal(m.idx, 13, '右の れつが ない 最後の 行 … 一番 ちかい 物（真ん中）');
   });
 });
 
@@ -294,7 +294,7 @@ test('戦いの 技えらび（cols 1 で CSS の 2れつ・お気に入り★�
   });
 });
 
-test('見出しの ある 2れつ（お気に入り・かんたん表示）: 上下は 同じ れつ（見出しを とばす）・左右は となり・はしで 1画面', async () => {
+test('見出しの ある 2れつ（お気に入り・簡単表示）: 上下は 同じ れつ（見出しを とばす）・左右は となり・はしで 1画面', async () => {
   await withDom(() => {
     const items = [{ header: true, label: '呪文' }, ...rows(5), { header: true, label: '特技' }, ...rows(6).map((r) => ({ ...r, value: r.value + 10 }))];
     const m = new ListMenu(inputVia('pad'), { items, cols: 2, back: null });
@@ -305,7 +305,7 @@ test('見出しの ある 2れつ（お気に入り・かんたん表示）: 上
     m.nav('down');
     assert.equal(v(), 3, '右の れつの まま');
     m.nav('down');
-    assert.equal(v(), 4, '呪文の さいごの 行は 左だけ … 左へ');
+    assert.equal(v(), 4, '呪文の 最後の 行は 左だけ … 左へ');
     m.nav('down');
     assert.equal(v(), 10, '見出しを とばして 特技の 行');
     m.nav('right');
@@ -331,10 +331,10 @@ test('1画面に 入る 2れつ（戦いの コマンド・ねらう 相手）�
     o.nav('down');
     assert.equal(o.idx, 4);
     o.nav('down');
-    assert.equal(o.idx, 0, 'いちばん 下で 下 … いちばん 上へ');
+    assert.equal(o.idx, 0, '一番 下で 下 … 一番 上へ');
     o.idx = 1;
     o.nav('up');
-    assert.equal(o.idx, 4, 'いちばん 上で 上 … いちばん 下の 行（右が ない ので 左）');
+    assert.equal(o.idx, 4, '一番 上で 上 … 一番 下の 行（右が ない ので 左）');
   });
 });
 
@@ -367,7 +367,7 @@ test('お気に入りを つかんで 動かす: 上下 … 上・下の 行と 
   assert.equal(moveInGrid(ids, 4, 'right', 2), null);
   // 3れつ
   assert.deepEqual(moveInGrid(ids, 4, 'up', 3).pos, 1);
-  assert.deepEqual(moveInGrid(ids, 2, 'down', 3).pos, 4, '下の 行に 3れつめが ない … その 行の さいごの 技と');
+  assert.deepEqual(moveInGrid(ids, 2, 'down', 3).pos, 4, '下の 行に 3れつめが ない … その 行の 最後の 技と');
 });
 
 test('お気に入りを つかんでいる 間の 十字キーは moveGrab（コントローラーでも ListMenu の 2れつの 動きを 通らない）', () => {
@@ -385,7 +385,7 @@ test('ひらめき: 3つの 段（ひらめいた・もうすぐ・回数を 重
   assert.equal(hiraTier(c, 'mahouken', known), 'near', '大地斬 15/15・メラ 15/15');
   assert.equal(hiraTier(c, 'senka', known), 'grow');
   assert.equal(hiraReqState(10, 10), 'ok');
-  assert.equal(hiraReqState(5, 10), 'half', '半分 いじょう');
+  assert.equal(hiraReqState(5, 10), 'half', '半分 以上');
   assert.equal(hiraReqState(4, 10), 'low');
   // もうすぐ: 金色（行の クラス）・札・「あと」は 出さない
   const near = hiraRow(c, 'mahouken', known);

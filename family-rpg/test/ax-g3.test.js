@@ -51,7 +51,7 @@ test('第48回 G3: 表と え が そろう', () => {
   for (const v of Object.values(AX_SKILLS_G3)) assert.ok((typeof v === 'string' ? v : v.anim) in AX_TIME_G3);
 });
 
-test('第48回 G3: 6章の 技 60こ ぜんぶが 自分の 大技に なり、段は 6章の とおり', () => {
+test('第48回 G3: 6章の 技 60こ 全部が 自分の 大技に なり、段は 6章の とおり', () => {
   assert.equal(Object.keys(AX_SKILLS_G3).length, 60);
   assert.equal(new Set(Object.values(AX_SKILLS_G3)).size, 60, 'anim は 技ごとに ちがう');
   for (const [id, anim] of Object.entries(AX_SKILLS_G3)) {
@@ -105,7 +105,7 @@ test('第48回 G3: 呼吸の 色（水＝青、炎＝赤〜オレンジ、日＝
   assert.equal(rg.head, 'tiger');
   // ヒノカミ神楽: 日の 刃の 円が いくつも ＋ 大きな 日輪 ＋ 火車
   const kg = collect('ax_hinokami_kagura', THREE, { ability: 'hinokami_sig' });
-  assert.ok(kinds(kg, 'g3Ribbon').filter((p) => p.style === 'sun').length >= 6, '型を つぎつぎ');
+  assert.ok(kinds(kg, 'g3Ribbon').filter((p) => p.style === 'sun').length >= 6, '型を 次々');
   assert.ok(kinds(kg, 'g3Sun').some((p) => p.r >= 26), '大きな 日輪');
   assert.equal(kinds(kg, 'g3Wheel').length, 1, '火車');
   assert.equal(kinds(kg, 'g3Bg')[0].v, 'dawn');

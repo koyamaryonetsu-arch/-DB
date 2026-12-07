@@ -53,12 +53,12 @@ test('第67回 A: ルミナの町から 闘技場の とびらへ 歩いて 行�
   // 入口の まわりは 魔物が 出ない・名前は ルミナの町
   assert.ok(ow.zoneAt(MONARENA_DOOR.x, MONARENA_DOOR.y + 1).startsWith('safe'));
   assert.equal(ow.areaName(MONARENA_DOOR.x, MONARENA_DOOR.y + 1), 'ルミナの町');
-  assert.ok(ow.boards.some((b) => b.name === 'モンスター闘技場'), '入口の かんばん');
+  assert.ok(ow.boards.some((b) => b.name === 'モンスター闘技場'), '入口の 看板');
   // 千年前の マップには 闘技場の 入口は ない
   if (MAPS.past) assert.ok(!MAPS.past.warps.some((x) => x.to?.map === MONARENA_MAP));
 });
 
-test('第67回 A: 闘技場の 中 … 受付・かんばん・人に 近づける。だいほんが ある', () => {
+test('第67回 A: 闘技場の 中 … 受付・看板・人に 近づける。だいほんが ある', () => {
   const m = MAPS[MONARENA_MAP];
   const reach = bfs(m, [Math.floor(MONARENA_START.x), Math.floor(MONARENA_START.y)], ['monster_bond']);
   for (const e of m.warps) assert.ok(reach(e.x, e.y), `出口 ${e.x},${e.y}`);
@@ -148,7 +148,7 @@ test('第67回 A: チーム … 入れる・入れ替え・はずす・1つ前�
   assert.deepEqual(moveUp(t, 0), ['a', 'b', 'c']);
 });
 
-test('第67回 A: 家族の 登録チーム・ランクの ようす', () => {
+test('第67回 A: 家族の 登録チーム・ランクの 様子', () => {
   const st = { family: [
     { charId: 'me', name: '自分', reg: [{ species: 'wolf', level: 3 }] },
     { charId: 'p', name: 'お父さん', reg: [{ species: 'golem', level: 20 }] },

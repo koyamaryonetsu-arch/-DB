@@ -146,7 +146,7 @@ test('ふつうの 魔物 6しゅ: 仲間に なる・素材・出る 表・ラ�
   // くらやみ虫（暗い マスだけ）・こけ玉（たおすと こけが 光る）は A班の フィールドの しるし
   assert.equal(MONSTERS.c9a_yamimushi.darkOnly, true);
   assert.equal(MONSTERS.c9a_kokedama.mossGlow, true);
-  assert.ok(!ENCOUNTERS_C9A.t9a_b1.concat(ENCOUNTERS_C9A.t9a_b2, ENCOUNTERS_C9A.t9a_forest).some((e) => e.group.some((g) => g[0] === 'c9a_yamimushi')), 'くらやみ虫は 地下3階から');
+  assert.ok(!ENCOUNTERS_C9A.t9a_b1.concat(ENCOUNTERS_C9A.t9a_b2, ENCOUNTERS_C9A.t9a_forest).some((e) => e.group.some((g) => g[0] === 'c9a_yamimushi')), '暗闇虫は 地下3階から');
   // ランク: F〜C が いる・B〜S は 2わりまで（1しゅ）
   const ranks = C9A_MINIONS.map((sp) => rankOf(sp, MONSTERS));
   for (const r of ['F', 'E', 'D', 'C']) assert.ok(ranks.includes(r), r);
@@ -157,7 +157,7 @@ test('ふつうの 魔物 6しゅ: 仲間に なる・素材・出る 表・ラ�
 });
 
 // ───────────── 星の子 ─────────────
-test('星の子: リーダーが c9_child を 持つと 出る・わくを 使わない・全員が 動いた あとに いちばん HPの 少ない 仲間を 6% 回復・5人でも おなじ', () => {
+test('星の子: リーダーが c9_child を 持つと 出る・わくを 使わない・全員が 動いた あとに 一番 HPの 少ない 仲間を 6% 回復・5人でも おなじ', () => {
   const off = battle('normal');
   assert.equal(off.c9sp, undefined, 'フラグが ない ときは 出ない');
   assert.equal(off.snapshot().spica, null);
@@ -395,7 +395,7 @@ test('ボス「ホシモリの ともしびの ためし」: 全員に ともし
   assert.equal(h1.results[0].heal, h2.results[0].heal * 2);
 }));
 
-test('ボス: 明かりを わける（ともしびが ある 人だけ）・星の子の 光は 6回に 1回 つける・夜明けの めもり（大きな 一撃で もう 1・16 で 勝ち・うなずく）・まっくらで 負け・半分から 2人', () => withOld(OLD9, () => {
+test('ボス: 明かりを わける（ともしびが ある 人だけ）・星の子の 光は 6回に 1回 つける・夜明けの めもり（大きな 一撃で もう 1・16 で 勝ち・うなずく）・真っ暗で 負け・半分から 2人', () => withOld(OLD9, () => {
   const b = battle('trial');
   const h = hoshimoriOf(b);
   const [a, c2] = b.allies;
@@ -580,7 +580,7 @@ test('絵: 新しい 絵は 3しゅ（地下道）・森は 今の 絵の 色が
 });
 
 // ───────────── がめん ─────────────
-test('がめん: 星の子の光・すいこみ口の しるし・夜明けの めもり・バナー・コマンド「明かりをわける」（いちばん 上）・えんしゅつ', () => {
+test('がめん: 星の子の光・すいこみ口の しるし・夜明けの めもり・バナー・コマンド「明かりをわける」（一番 上）・えんしゅつ', () => {
   for (const id of C9A_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   assert.equal(spicaStars(2, 3), '★★☆');
   const drawn = [];
@@ -617,7 +617,7 @@ test('がめん: 星の子の光・すいこみ口の しるし・夜明けの �
   const menus = [];
   const sc = { enemies: () => [], allies: () => [me, out], send: (c) => sent.push(c), showMenu: (items, pick) => menus.push({ items, pick }), openCommand() {} };
   assert.deepEqual(c9aCmdItems(sc, me).items.map((i) => i.value), ['c9ashare']);
-  assert.deepEqual(c8rCmdItems(sc, me).items.map((i) => i.value), ['c9ashare'], 'client/battle.js の コマンドの いちばん 上');
+  assert.deepEqual(c8rCmdItems(sc, me).items.map((i) => i.value), ['c9ashare'], 'client/battle.js の コマンドの 一番 上');
   assert.equal(c9aCmdItems(sc, { ...me, torch9: 0 }).items.length, 0, '自分の 火が ない 時は 出ない');
   assert.equal(c9aCmdItems({ ...sc, allies: () => [me] }, me).items.length, 0, '消えた 仲間が いない 時は 出ない');
   c8rCmdPick(sc, me, 'c9ashare');
@@ -809,7 +809,7 @@ test('強さ（人数）: 1人が 知って いる ＋ 自動の 仲間 3人で�
   }
 });
 
-test('曲の もりあがり: ためしの 夜明けの めもりの 段 dawnStage（1 夜・2 夜明け前・3 夜明け・4 さいご）が pub に 出て、めもりが 進むと 曲の だんが 上がる', () => {
+test('曲の もりあがり: ためしの 夜明けの めもりの 段 dawnStage（1 夜・2 夜明け前・3 夜明け・4 最後）が pub に 出て、めもりが 進むと 曲の だんが 上がる', () => {
   assert.ok(FORM_KEYS.includes('dawnStage'), 'F班の audio-scene.js');
   // めやす（めもり 16）: 0〜4 → 1・5〜9 → 2・10〜13 → 3・14〜 → 4
   assert.deepEqual([0, 4, 5, 9, 10, 13, 14, 16].map((d) => dawnStage(d, 16)), [1, 1, 2, 2, 3, 3, 4, 4]);
@@ -838,7 +838,7 @@ test('曲の もりあがり: ためしの 夜明けの めもりの 段 dawnSta
   assert.equal(c9aPub(mechaOf(t)).dawnStage, undefined);
 });
 
-test('名前: メカは「スイトール1号」・3人組は「ホシドロ一味」（キラジョ・ボヤッチ・ズラッカ）・ボスは「ホシモリ」（「すいとる号」「星守りのふくろう」は 出ない）', () => {
+test('名前: メカは「スイトール1号」・3人組は「ホシドロ一味」（キラジョ・ボヤッチ・ズラッカ）・ボスは「ホシモリ」（「すいとる号」「星守りの袋う」は 出ない）', () => {
   assert.equal(MONSTERS[C9A_SUITORU].name, 'スイトール1号');
   assert.equal(MONSTERS[C9A_HOSHIMORI].name, 'ホシモリ');
   assert.deepEqual(TRIO, { group: 'ホシドロ一味', leader: 'キラジョ', maker: 'ボヤッチ', strong: 'ズラッカ' });
@@ -846,7 +846,7 @@ test('名前: メカは「スイトール1号」・3人組は「ホシドロ一�
   assert.ok(gf.length >= 8);
   for (const f of gf) {
     const s = readFileSync(f, 'utf8');
-    assert.ok(!/すいとる号|星守りのふくろう/.test(s), f);
+    assert.ok(!/すいとる号|星守りの袋う/.test(s), f);
   }
   // メカを たおすと「ホシドロ一味は、空のかなたへ」
   const b = battle('trio');

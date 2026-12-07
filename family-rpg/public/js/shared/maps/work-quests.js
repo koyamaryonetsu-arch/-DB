@@ -155,7 +155,7 @@ const WORK_NPCS = [
   ...[[18, 19, 'bard'], [21, 22, 'woman'], [27, 21, 'merchant'], [24, 24, 'girl']].map(([x, y, look], i) => [`fq_video_tour${i + 1}`, '動画を見た旅人', look, 'fq_video_tour', 'hanono', Z, x, y, { show: opened(WQ.videoDone), wander: 1 }]),
   // 11. サファラ: お祭りの 係・ぶたい・宿屋の 手品師・屋台の おじさん（トランプ）・白い ハト・あとの お客さん
   ['fq_magic_host', 'お祭りの係ファリダ', 'fq_festival', 'fq_magic_host', 'south', Z, 36, 101, { show: SHOWN }],
-  ['fq_magic_stage', 'お祭りのぶたい', 'mon:fq_magic_stage', 'fq_magic_stage', 'south', Z, 34, 100, { show: SHOWN, fixed: true }],
+  ['fq_magic_stage', 'お祭りの舞台', 'mon:fq_magic_stage', 'fq_magic_stage', 'south', Z, 34, 100, { show: SHOWN, fixed: true }],
   ['fq_magic_man', '手品師のマジーロ', 'fq_magician', 'fq_magic_man', 'south', SAF, 7, 4, { show: SHOWN }],
   ['fq_magic_vendor', '屋台のおじさん', 'merchant', 'fq_magic_vendor', 'south', Z, 47, 102, { show: SHOWN }],
   ['fq_magic_dove', '白いハト', 'mon:fq_dove', 'fq_magic_dove', 'south', Z, 44, 100, { show: { all: [OPEN, WQ.magicStart], not: [WQ.magicDove, WQ.magicDone] }, solid: false }],

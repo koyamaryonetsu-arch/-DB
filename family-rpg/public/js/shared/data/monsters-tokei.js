@@ -41,7 +41,7 @@ export const MONSTERS_TOKEI = {
     race: 'material', size: 'm', flying: true, hit: 'bash', region: 6,
     resist: { ice: 1.3, fire: 0.6, blast: 0.7, wind: 0.9, poison: 0, sleep: 0, confuse: 0.3 }, drops: { common: ['jou_herb', 10], rare: ['seed_str', 108] },
     actions: [{ w: 3, id: 'm6t_kl_rush' }, { w: 2, id: 'attack' }, { w: 1, id: 'm6t_kl_call', cond: ['callHelp', 'notRecent:m6t_kl_call'] }],
-    desc: 'たいほうから、まっすぐとんでくる黒いたま。とっしんがとても強い。たいほうのあいずで、仲間のキラーをよぶ。氷がよく効く。',
+    desc: 'たいほうから、まっすぐとんでくる黒いたま。突進がとても強い。たいほうのあいずで、仲間のキラーをよぶ。氷がよく効く。',
   },
 
   // ── 時計塔 5階: カリヨン（中ボス。ゼンマイの 3番目の 家来。Lv65）──

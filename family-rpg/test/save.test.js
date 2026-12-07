@@ -266,7 +266,7 @@ test('引っ越しコード: 仲間が いっぱいの キャラでも LINE で 
     if (c.companions.length >= ROSTER_MAX) break;
     party.addMonsterCompanion(world, s, sp, 40, true);
   }
-  assert.equal(c.companions.length, ROSTER_MAX, `仲間 ${ROSTER_MAX}人（いちばん 多い）`);
+  assert.equal(c.companions.length, ROSTER_MAX, `仲間 ${ROSTER_MAX}人（一番 多い）`);
   const code = exportCode(c);
   assert.ok(code.length < LINE_MAX, `コードの 長さ ${code.length}`);
   const r = parseCode(code);
@@ -303,7 +303,7 @@ for (const [make, prefix] of [[exportCode, 'KIZUNA-5-'], [exportCodeV4, 'KIZUNA-
   assert.equal(r.ok, true, '改行や すきまが 入っても 読める');
   assert.equal(r.char.name, 'ソラ');
   assert.equal(r.char.level, 9);
-  assert.equal(parseCode(code.slice(0, -10)).ok, false, 'とちゅうで 切れた コード');
+  assert.equal(parseCode(code.slice(0, -10)).ok, false, '途中で 切れた コード');
   assert.equal(parseCode('hello').ok, false);
   assert.equal(parseCode('').ok, false);
 });
@@ -358,7 +358,7 @@ test('引っ越しコード: おかしな コードでも こわれない', asyn
   assert.ok(bot.x > 0 && bot.x < 9999 && bot.y > 0, 'マップの 外なら はじまりの 場所');
 });
 
-test('引っ越しコード: ひとりモードで 遊んだ キャラを 家族サーバーに 連れてきて いっしょに 遊べる', async () => {
+test('引っ越しコード: 一人モードで 遊んだ キャラを 家族サーバーに 連れてきて いっしょに 遊べる', async () => {
   // ひとりモード（ブラウザ）
   const solo = new GameWorld({ offline: true, rng: makeRng(11), rateLimit: false });
   const kid = new Bot(solo, 'ユイ');

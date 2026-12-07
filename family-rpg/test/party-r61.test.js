@@ -35,7 +35,7 @@ async function family() {
   return { world, papa, kid };
 }
 
-test('第61回: けっかの まどは リーダーが とじると 仲間も いっしょに とじる', { timeout: 60000 }, async () => {
+test('第61回: 結果の まどは リーダーが とじると 仲間も いっしょに とじる', { timeout: 60000 }, async () => {
   const { world, papa, kid } = await family();
   papa.send({ t: 'party', action: 'invite', sid: kid.s.id });
   kid.send({ t: 'party', action: 'accept' });
@@ -48,7 +48,7 @@ test('第61回: けっかの まどは リーダーが とじると 仲間も �
   assert.ok(papa.inBattle && kid.inBattle, 'いっしょに たたかう');
   for (let i = 0; i < 400 && (papa.inBattle || kid.inBattle); i++) { world.tick(50); papa.flushQueue?.(); kid.flushQueue?.(); await new Promise((r) => setImmediate(r)); }
   const pe = papa.battles.at(-1), ke = kid.battles.at(-1);
-  assert.ok(pe?.lines.length && ke?.lines.length, 'どちらも けっかの 行が ある');
+  assert.ok(pe?.lines.length && ke?.lines.length, 'どちらも 結果の 行が ある');
   assert.equal(pe.followLeader, undefined, 'リーダーは 自分で とじる');
   assert.equal(ke.followLeader, 'パパ', '仲間は リーダーを まつ');
   assert.ok(kid.s.reading);
@@ -65,7 +65,7 @@ test('第61回: けっかの まどは リーダーが とじると 仲間も �
   assert.equal(closes().length, 1, '2回 とじても 1回だけ');
 });
 
-test('第61回: ひとりで たたかった 時は リーダーを またない', { timeout: 60000 }, async () => {
+test('第61回: 一人で たたかった 時は リーダーを またない', { timeout: 60000 }, async () => {
   const { world, papa } = await family();
   papa.keepResult = true;
   fightAt(world, papa, FIELD.x, FIELD.y);
@@ -92,7 +92,7 @@ test('第61回: さそわれた 人の ゲストは パーティーに 入らな
   assert.deepEqual(partyOf(world, kid.s).guests.map((g) => g.id), ['luca']);
 });
 
-test('第61回: クライアント: 仲間の けっかの まどは「〜が閉じると、いっしょに閉じます」', () => {
+test('第61回: クライアント: 仲間の 結果の まどは「〜が閉じると、いっしょに閉じます」', () => {
   const src = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.match(src, /が閉じると、いっしょに閉じます/);
   assert.match(src, /leaderClose\(\) \{/);

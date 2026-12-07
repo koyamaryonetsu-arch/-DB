@@ -39,8 +39,8 @@ import { checkText, gameFiles } from '../tools/kanji-check.mjs';
 
 const NEW = ['snow_queen', 'fifth_spirit'];
 // [名前, ランク, じょうけん, ほかの 超級職の かず]
-const TREE = { snow_queen: ['雪の女王', 2, ['sage', 'superstar'], undefined], fifth_spirit: ['第5のせいれい', 3, ['snow_queen'], 1] };
-const SIG_NAMES = { snow_queen: '氷の城の大ふぶき', fifth_spirit: 'せいれいをつなぐ光' };
+const TREE = { snow_queen: ['雪の女王', 2, ['sage', 'superstar'], undefined], fifth_spirit: ['第5の精霊', 3, ['snow_queen'], 1] };
+const SIG_NAMES = { snow_queen: '氷の城の大吹雪', fifth_spirit: '精霊をつなぐ光' };
 const BOY = { body: 0 }, GIRL = { body: 1 };
 const boy = { job: 'snow_queen', look: BOY }, girl = { job: 'snow_queen', look: GIRL };
 // 小学校で 習わない 字（ひらがなに した）
@@ -80,7 +80,7 @@ const runUntilAct = (b, id) => {
 };
 
 // ───────────── 職業の 木 ─────────────
-test('第41回 B の 職業: 雪の女王（賢者＋スーパースターの 超級職）・第5のせいれい（雪の女王の 上の 伝説の職業）。うわさ・文字', () => {
+test('第41回 B の 職業: 雪の女王（賢者＋スーパースターの 超級職）・第5の精霊（雪の女王の 上の 伝説の職業）。うわさ・文字', () => {
   for (const id of NEW) {
     const j = JOBS[id], [name, tier, req, sup] = TREE[id];
     assert.equal(j.id, id);
@@ -108,10 +108,10 @@ test('第41回 B の 職業: 雪の女王（賢者＋スーパースターの �
   assert.ok(services.includes('${LEGEND_ORDER.length}こ'), '神殿の 伝説の 一覧（第66回から 数で 出す。LEGEND_ORDER に 入っていれば よい）');
 });
 
-test('第41回 B の 職業: なれる じゅんばん（賢者 か スーパースターを きわめると うわさ → 両方で 雪の女王 → ほかの 超級職も 1つで 第5のせいれい）', () => {
+test('第41回 B の 職業: なれる 順番（賢者 か スーパースターを きわめると うわさ → 両方で 雪の女王 → ほかの 超級職も 1つで 第5の精霊）', () => {
   for (const first of ['sage', 'superstar']) {
     const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
-    assert.equal(jobKnown(c, 'snow_queen'), false, '雪の女王は はじめ ひみつ');
+    assert.equal(jobKnown(c, 'snow_queen'), false, '雪の女王は はじめ 秘密');
     master(c, first);
     assert.equal(jobKnown(c, 'snow_queen'), true, `${first} を きわめると うわさ`);
     assert.equal(jobUnlocked(c, 'snow_queen'), false, 'もう1つ いる');
@@ -121,7 +121,7 @@ test('第41回 B の 職業: なれる じゅんばん（賢者 か スーパー
     assert.ok(learnedAbilities(c).includes('sq_tsubute'));
   }
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'warrior' });
-  assert.equal(jobKnown(c, 'fifth_spirit'), false, '第5のせいれいは はじめ ひみつ');
+  assert.equal(jobKnown(c, 'fifth_spirit'), false, '第5の精霊は はじめ 秘密');
   master(c, 'snow_queen');
   assert.equal(jobKnown(c, 'fifth_spirit'), true, '雪の女王を きわめると うわさ');
   assert.equal(jobUnlocked(c, 'fifth_spirit'), false, 'ほかの 超級職も いる');
@@ -131,7 +131,7 @@ test('第41回 B の 職業: なれる じゅんばん（賢者 か スーパー
   assert.ok(learnedAbilities(c).includes('fs_kaze'));
 });
 
-test('第41回 B の 職業: 強さは 今の 超級職・伝説の職業の はんい・第5のせいれいは 雪の女王より 強い', () => {
+test('第41回 B の 職業: 強さは 今の 超級職・伝説の職業の はんい・第5の精霊は 雪の女王より 強い', () => {
   const others = (list) => list.filter((j) => !NEW.includes(j)).map(sum);
   const sup = others(SUPER_ORDER), leg = others(LEGEND_ORDER);
   for (const j of NEW) {
@@ -141,14 +141,14 @@ test('第41回 B の 職業: 強さは 今の 超級職・伝説の職業の は
   }
   const sq = sum('snow_queen'), fs = sum('fifth_spirit');
   assert.ok(sq >= Math.min(...sup) && sq <= Math.max(...sup), `雪の女王 ${sq.toFixed(2)}`);
-  assert.ok(fs > Math.max(...sup) && fs >= Math.min(...leg) && fs <= Math.max(...leg), `第5のせいれい ${fs.toFixed(2)}`);
+  assert.ok(fs > Math.max(...sup) && fs >= Math.min(...leg) && fs <= Math.max(...leg), `第5の精霊 ${fs.toFixed(2)}`);
   assert.ok(fs > sq + 0.5, 'もとの 職業より 強い');
   // どちらも 魔力が いちばん 高い（氷の 魔法）
   for (const j of NEW) assert.equal(Object.entries(JOBS[j].mods).sort((a, b) => b[1] - a[1])[0][0], 'mag', j);
 });
 
 // ───────────── 技 ─────────────
-test('第41回 B の 技: 6こ・Lv10 が いちばん MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
+test('第41回 B の 技: 6こ・Lv10 が 一番 MP・看板の 技・攻撃技・せつめい・文字・名前が かぶらない・補助の 上限', () => {
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   const mine = new Set();
@@ -160,14 +160,14 @@ test('第41回 B の 技: 6こ・Lv10 が いちばん MP・看板の 技・攻�
     assert.equal(lvs[0], 1);
     assert.equal(lvs.at(-1), 10);
     const mps = job.learn.map(([, id]) => ABILITIES[id].mp);
-    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が いちばん MPを 使う`);
+    assert.ok(mps.slice(0, -1).every((m) => m < mps.at(-1)), `${j}: Lv10 の 技が 一番 MPを 使う`);
     const sig = `${j}_sig`;
     assert.equal(job.learn.at(-1)[1], sig);
     assert.equal(ABILITIES[sig].name, SIG_NAMES[j]);
     assert.ok(ABILITIES[sig].anim === sig || /^(ax|ox)_/.test(ABILITIES[sig].anim));
     assert.equal(abilityRole(ABILITIES[sig]), 'dmg');
     assert.equal(ABILITIES[sig].target, 'enemies', '看板の 技は 敵全体');
-    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ いじょう`);
+    assert.ok(job.learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 2, `${j}: 攻撃技 2つ 以上`);
     const multiCap = job.tier === 2 ? 1.3 : 1.35;
     for (const [, id] of job.learn) {
       const a = ABILITIES[id];
@@ -195,26 +195,26 @@ test('第41回 B の 技: 6こ・Lv10 が いちばん MP・看板の 技・攻�
       seen.add(k);
     }
   }
-  assert.deepEqual([...mine].sort(), Object.keys(R41B_ABILITIES).sort(), 'abilities-r41b.js の 技は ぜんぶ どちらかの 職業で 覚える');
+  assert.deepEqual([...mine].sort(), Object.keys(R41B_ABILITIES).sort(), 'abilities-r41b.js の 技は 全部 どちらかの 職業で 覚える');
   // 職業の 味（家族の ねがい）
   const has = (j, f) => JOBS[j].learn.some(([, id]) => partsOf(ABILITIES[id].effect).some(f));
   assert.ok(has('snow_queen', (p) => p.type === 'magic' && p.element === 'ice'), '雪の女王: 氷の 魔法');
   assert.ok(has('snow_queen', (p) => p.type === 'buff' && p.stat === 'def'), '雪の女王: 氷の かべ');
   assert.ok(has('snow_queen', (p) => p.type === 'heal'), '雪の女王: 雪だるまの 仲間');
   assert.ok(has('snow_queen', (p) => p.type === 'cure') && JOBS.snow_queen.learn.some(([, id]) => ABILITIES[id].name.includes('歌')), '雪の女王: 心を こめた 歌');
-  assert.ok(partsOf(ABILITIES.snow_queen_sig.effect).every((p) => !p.element || p.element === 'ice'), '氷の城の大ふぶきは 氷');
+  assert.ok(partsOf(ABILITIES.snow_queen_sig.effect).every((p) => !p.element || p.element === 'ice'), '氷の城の大吹雪は 氷');
   // 第5のせいれい: 風・火・水（いやし）・大地・4つを 1つに
   assert.ok(has('fifth_spirit', (p) => p.element === 'wind') && has('fifth_spirit', (p) => p.element === 'fire'), '風と 火');
   assert.ok(has('fifth_spirit', (p) => p.type === 'heal') && has('fifth_spirit', (p) => p.type === 'regen'), '水の いやし');
   assert.ok(has('fifth_spirit', (p) => p.type === 'magic' && !p.element), '大地');
-  assert.ok(has('fifth_spirit', (p) => (p.stats || []).includes('atk') && (p.stats || []).includes('mag')), '4つの せいれいの 心');
-  assert.equal(partsOf(ABILITIES.fifth_spirit_sig.effect)[0].element, 'void', 'せいれいをつなぐ光は どんな 敵にも 効く');
+  assert.ok(has('fifth_spirit', (p) => (p.stats || []).includes('atk') && (p.stats || []).includes('mag')), '4つの 精霊の 心');
+  assert.equal(partsOf(ABILITIES.fifth_spirit_sig.effect)[0].element, 'void', '精霊をつなぐ光は どんな 敵にも 効く');
   assert.ok(partsOf(ABILITIES.fifth_spirit_sig.effect).some((p) => p.type === 'cure' && p.target === 'allies'), '仲間も 治す');
   // 第5のせいれいは 雪の女王より 強い 看板の 技
   assert.ok(ABILITIES.fifth_spirit_sig.effect.parts[0].base[0] > ABILITIES.snow_queen_sig.effect.parts[0].base[1]);
 });
 
-test('第41回 B の 技は ぜんぶ たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
+test('第41回 B の 技は 全部 たたかいで 使えて、攻撃技は ダメージ・オートでも こわれない', () => {
   let n = 0;
   for (const j of NEW) {
     for (const [, id] of JOBS[j].learn) {
@@ -249,7 +249,7 @@ test('第41回 B の 技は ぜんぶ たたかいで 使えて、攻撃技は �
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第41回 B の ひらめき技: 雪の女王 1つ・第5のせいれい 2つ・データ・文字・その 職業の 技を 使い込むと ひらめく', () => {
+test('第41回 B の ひらめき技: 雪の女王 1つ・第5の精霊 2つ・データ・文字・その 職業の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R41B_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R41B).sort(), [...ids].sort());
   assert.equal(ids.filter((id) => HIRA_R41B_ABILITIES[id].job === 'snow_queen').length, 1);
@@ -304,7 +304,7 @@ test('第41回 B の ひらめき技: 雪の女王 1つ・第5のせいれい 2�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと・乗り物 ─────────────
-test('第41回 B の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練・転職の ひとこと・乗り物（水の馬）', () => {
+test('第41回 B の 職業: タグで 合体技に 入れる（3つ 以上）・職業の試練・転職の 一言・乗り物（水の馬）', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 2 && JOBS[j].tags.length <= 4, j);
     assert.ok(JOBS[j].tags.includes('ice'), `${j}: 氷`);
@@ -324,7 +324,7 @@ test('第41回 B の 職業: タグで 合体技に 入れる（3つ いじょ�
     assert.ok(jobDoneText('ナナ', JOBS[j].name, [], j).endsWith(s));
   }
   assert.ok(JOBS.snow_queen.tags.includes('guard'), '雪の女王は 氷の かべで 守る');
-  for (const t of ['wind', 'fire']) assert.ok(JOBS.fifth_spirit.tags.includes(t), `第5のせいれい: ${t}`);
+  for (const t of ['wind', 'fire']) assert.ok(JOBS.fifth_spirit.tags.includes(t), `第5の精霊: ${t}`);
   // 男の子の 雪の女王（雪の王）
   assert.notEqual(trialWords('snow_queen', boy), trialWords('snow_queen', girl));
   assert.equal(trialWords('snow_queen', boy), TRIAL_WORDS_MASC.snow_queen);
@@ -342,15 +342,15 @@ test('第41回 B の 職業: タグで 合体技に 入れる（3つ いじょ�
 });
 
 // ───────────── 男の子の 雪の女王 ─────────────
-test('男の子の 雪の女王は「雪の王」（名前・みじかい 名前・うわさ。強さ・技は おなじ）・第5のせいれいは 名前も おなじ', () => {
+test('男の子の 雪の女王は「雪の王」（名前・みじかい 名前・うわさ。強さ・技は おなじ）・第5の精霊は 名前も おなじ', () => {
   assert.equal(jobLabel('snow_queen', boy), '雪の王');
   assert.equal(jobLabel('snow_queen', girl), '雪の女王');
   assert.equal(jobShort('snow_queen', boy), '雪の王');
   assert.equal(jobHint('snow_queen', boy), JOBS.snow_queen.masc.hint);
   assert.equal(jobHint('snow_queen', girl), JOB_HINTS.snow_queen);
   for (const s of [JOBS.snow_queen.masc.name, JOBS.snow_queen.masc.desc, JOBS.snow_queen.masc.hint]) textOk(s, 'masc');
-  assert.equal(jobLabel('fifth_spirit', boy), '第5のせいれい');
-  assert.equal(JOBS.fifth_spirit.masc, undefined, '第5のせいれいの 名前は 男の子も おなじ');
+  assert.equal(jobLabel('fifth_spirit', boy), '第5の精霊');
+  assert.equal(JOBS.fifth_spirit.masc, undefined, '第5の精霊の 名前は 男の子も おなじ');
   assert.ok(!JOB_HINTS.fifth_spirit.includes('女王') && !JOBS.fifth_spirit.desc.includes('女王'), 'うわさ・説明は 男の子が 読んでも おかしくない');
   for (const id of [...Object.keys(R41B_ABILITIES), ...Object.keys(HIRA_R41B_ABILITIES)]) {
     assert.equal(ABILITIES[id].masc, undefined, `${id}: 技の 名前は どちらも おなじ`);
@@ -431,7 +431,7 @@ test('第41回 B の 絵: 2つの 職業（男女・4方向・はみ出さない
 });
 
 // ───────────── えんしゅつ ─────────────
-test('第41回 B の えんしゅつ: 看板の 技・技の えんしゅつは ぜんぶ ある・音・つなぎ・こわれない', () => {
+test('第41回 B の えんしゅつ: 看板の 技・技の えんしゅつは 全部 ある・音・つなぎ・こわれない', () => {
   const used = new Set();
   for (const id of [...Object.keys(R41B_ABILITIES), ...Object.keys(HIRA_R41B_ABILITIES)]) used.add(ABILITIES[id].anim);
   for (const anim of R41B_ANIMS) assert.ok(used.has(anim), `${anim} は どれかの 技で 使う`);
