@@ -103,7 +103,9 @@ import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_L
 // 第69回: 技の ならび（弱い じゅん。職業の ほせい なし）
 import { sortByStdPower } from '../shared/skill-sort.js';
 // 第114回 A2班: 弱点の しるし（ねらう 相手を えらぶ 時。shared/skill-identity.js）
-import { skillMark, wkSet, wkToken, wkKnown, MARK_NAMES } from '../shared/skill-identity.js';
+import { wkToken, MARK_NAMES, ATK_KEY } from '../shared/skill-identity.js';
+// 第115回: 技・戦うに カーソルを 合わせた 時の 弱点の しるし（敵の 絵の 下）
+import { wkMarkOf, wkPreviewKey, wkPreviewMarks, drawWkTag, stageBlocks, WK_TAG_H } from './battle-wk.js';
 import './ui/r69-css.js';
 // 第111回 A班: 技の オン／オフ（オート×の 印・せつめいの ボタン）の CSS
 import './ui/r111-css.js';
@@ -724,6 +726,28 @@ export class BattleScene {
     this.menu = null;
     this.targeting = null;
     this.hoverGroup = null;
+    this.wkPrev = null;
+  }
+
+  // 第115回: 技・戦うに カーソルを 合わせた 時の 弱点の しるし（敵の 絵の 下。battle-wk.js）。
+  //   value … カーソルの 物（'attack' か 技の id。ほかは 消す）。今の メニューの 間だけ（えらぶと 消える）
+  setWkPrev(value) {
+    const key = wkPreviewKey(value);
+    this.wkPrev = key && this.menu ? { key, menu: this.menu, at: -Infinity, marks: null } : null;
+  }
+
+  // 今 出す しるし（Map: 敵の id → しるし）。相手を えらぶ 間は 名前の 下（pickFoe）なので 出さない
+  wkPrevMarks() {
+    const p = this.wkPrev;
+    if (!p || p.menu !== this.menu || this.targeting || this.ended) return null;
+    // 毎回 数えると おもい ので 0.25秒 ごと（たおした・当てた が かわる ため）
+    if (!p.marks || this.time - p.at > 250 || this.time < p.at) {
+      p.marks = wkPreviewMarks(this, p.key);
+      // 絵に かさなる 画面の 札（スマホの たての 星の子の光 など）。しるしは その 上に
+      p.blocks = p.marks.size ? stageBlocks(this, BW, BH) : [];
+      p.at = this.time;
+    }
+    return p.marks;
   }
 
   openCommand() {
@@ -775,7 +799,8 @@ export class BattleScene {
         case 'attack': {
           // ムチは グループ、ブーメランは 敵全体（えらばない）
           const reach = a.reach || attackReach(a.weaponCat); // 第88回: 品の とどく 広さ（shared/battle-r88.js）
-          return this.pickFoe(reach, (t) => this.send({ type: 'attack', target: t }), reach === 'group' ? 'どのグループをねらう？' : 'だれをねらう？');
+          // 第115回: 戦うも 弱点の しるし（ATK_KEY。名前の 下に）
+          return this.pickFoe(reach, (t) => this.send({ type: 'attack', target: t }), reach === 'group' ? 'どのグループをねらう？' : 'だれをねらう？', { skill: ATK_KEY });
         }
         case 'spell': return this.abilityMenu(spells, 'spell');
         case 'skill': return this.abilityMenu(skills, 'skill');
@@ -789,7 +814,9 @@ export class BattleScene {
         case 'c8rcall': case 'c8rpromise': case 'c8rcheer0': case 'c8rcheer1': case 'c8rcheer2': case 'c9ashare': case 'c9bteru': case 'c9canswer': case 'c9cflip': case 'c9dsong': case 'c10dring': case 'c11apass': case 'c11bcall': case 'c11ceat': case 'c11dhold': case 'c11deight': case 'c10bring': case 'c10cmove': return c8rCmdPick(this, a, it.value);
         default: return finalCmdPick(this, a, it.value);
       }
-    }, null, this.noSpells ? `${a.name}はどうする？（ここでは呪文がふうじられている）` : `${a.name}はどうする？`);
+    }, null, this.noSpells ? `${a.name}はどうする？（ここでは呪文がふうじられている）` : `${a.name}はどうする？`, (it) => this.setWkPrev(it?.value));
+    // 第115回: はじめの カーソル（ふつうは「戦う」）の しるしも 出す
+    this.setWkPrev(this.menu?.current?.value);
     // 「手をのばす」が ある ときは せつめいも（battle-earth.js）
     if (reach) this.info(REACH_INFO);
     if (fin.info) this.info(fin.info);
@@ -1038,6 +1065,8 @@ export class BattleScene {
     const view = keep || this.lastScroll(a, key);
     const start = last ? items.findIndex((it) => it.value === last) : -1;
     const detail = (it) => {
+      // 第115回: 技に カーソルを 合わせた 時、敵の 絵の 下に 弱点の しるし（一覧の 文字には 出さない。battle-wk.js）
+      this.setWkPrev(it && !it.header ? it.value : null);
       if (!it || it.header) return;
       // 効果・威力の 目安・属性・相手・MP（敵が 1体・自分に かける・全体の 技でも 使う 前に 見える。ui/skillinfo.js）
       // 第61回: スマホの たてむきは みじかく（3行まで。技の 一覧を 広く）
@@ -1100,6 +1129,8 @@ export class BattleScene {
       if (t === 'ally' || t === 'deadAlly') return this.pickAlly((tid) => this.send({ type: 'ability', id: it.value, target: tid }), t === 'deadAlly', ab.name, back);
       return this.send({ type: 'ability', id: it.value });
     }, () => this.openCommand(), null, detail, start, view, true, true);
+    // 第115回: はじめの カーソルの 技の しるし（前に えらんだ 技が ない 時。ある 時は showMenu が detail を よぶ）
+    if (start < 0) this.setWkPrev(this.menu?.current?.value);
     // 十字キーの 左右: 列の はしで 見えている ひとまとまり ずつ 前・つぎへ（タブは かえない。第69回）
     this.menu.onSide = (d) => this.menu.pageJump(d);
     // タブの 札（タップで かえる）。L・R（Q・E）でも かえる（ListMenu の onLR）
@@ -1289,18 +1320,9 @@ export class BattleScene {
   // 第114回 A2班: 弱点の しるし（その 技で その 敵が どう なるか。超弱点・弱点・耐性・超耐性・無効）
   //   出す 条件: その 敵の 種類を たおした ことが あり（char.kills・この 戦いで たおした 物も）、かつ その 技を その 種類に 当てた ことが ある
   //   当てた きろくは 技を 使う 人（自分・自分の 仲間）ごと（char.wkHit ＋ この 戦いの wkLocal）。敵の 種族は 見せない
+  //   第115回: 中みは battle-wk.js の wkMarkOf（戦う〈ATK_KEY〉も。テストで 見る ため）
   weakMark(e, skill) {
-    const a = this.myActor;
-    const me = this.game.me;
-    const ab = ABILITIES[skill];
-    const mon = MONSTERS[e?.species];
-    if (!a || !me || !ab || !mon) return null;
-    const ch = a.charId === me.id ? me : (me.companions || []).find((x) => x?.char?.id === a.charId)?.char;
-    const hits = wkSet(ch?.wkHit);
-    for (const tk of this.wkLocal.get(a.id) || []) hits.add(tk);
-    const killedNow = this.enemies().some((x) => x.species === e.species && !x.alive && !x.fled);
-    if (!wkKnown(me.kills, hits, e.species, skill, killedNow)) return null;
-    return skillMark(ab.effect, { resist: mon.resist || {}, race: mon.race, flying: !!mon.flying, boss: !!e.boss });
+    return wkMarkOf(this, e, skill);
   }
 
   // ねらう 敵を えらぶ（ドラクエ ふう）
@@ -2231,6 +2253,7 @@ export class BattleScene {
     x.setTransform(R, 0, 0, R, so.x * R, so.y * R);
     const snap = (v) => Math.round(v * R) / R;
     this.layout = this.computeLayout();
+    const wkMarks = this.wkPrevMarks();
     for (const m of this.layout) {
       const c = m.c;
       let dx = 0, dy = Math.round(Math.sin(this.time / 300 + (c.slot || 0)) * 1);
@@ -2362,8 +2385,11 @@ export class BattleScene {
         const a = this.time / 150;
         x.fillRect(Math.round(m.x + m.w / 2 + Math.cos(a) * 8), Math.round(m.y - 2 + Math.sin(a) * 2), 2, 2);
       }
+      // 第115回: 技・戦うに カーソルが ある 時の 弱点の しるし（絵の すぐ 下。battle-wk.js）。札は その 下に 1行
+      const wk = c.alive && !(c.dead > 0) && !c.burrow ? wkMarks?.get(c.id) : null;
+      if (wk) drawWkTag(x, m, wk, BH - 1, this.wkPrev?.blocks);
       // バフ・デバフ・じわじわ回復の 札（足もと。のこりの 行動の 回数。battle-buffs.js）
-      drawEnemyMarks(x, m, c, BH - 1);
+      drawEnemyMarks(x, m, c, BH - 1, wk ? { below: WK_TAG_H + 1.5, rows: 1 } : undefined);
     }
     this.fx.draw(x);
     x.setTransform(1, 0, 0, 1, 0, 0);

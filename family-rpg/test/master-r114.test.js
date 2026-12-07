@@ -358,8 +358,10 @@ test('画面: ねらう 相手を えらぶ 時に しるし（技の 一覧に�
   const pick = b.slice(b.indexOf('  pickFoe('), b.indexOf('  // 1体を ねらう'));
   assert.match(pick, /this\.weakMark\(e, skill\)/);
   assert.match(pick, /MARK_NAMES\[mk\]/);
+  // 第115回: weakMark の 中みは battle-wk.js の wkMarkOf に うつした（node で ためせる ように）
   const wm = b.slice(b.indexOf('  weakMark('), b.indexOf('  pickFoe('));
-  assert.match(wm, /wkKnown\(me\.kills, hits, e\.species, skill, killedNow\)/);
+  assert.match(wm, /wkMarkOf\(this, e, skill\)/);
+  assert.match(src('js/client/battle-wk.js'), /wkKnown\(me\.kills, hits, e\.species, skill, killedNow\)/);
   // 技の 一覧（abilityMenu）では 使わない
   const menu = b.slice(b.indexOf('  abilityMenu('), b.indexOf('  lastTab('));
   assert.doesNotMatch(menu, /weakMark/);

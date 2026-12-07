@@ -45,6 +45,16 @@ export function attackMods(c, t) {
   return { element, mult };
 }
 
+// 第115回: 弱点の しるしの ための ふつうの 攻撃の 属性と 種族に 強い 倍（attackMods と 同じ えらび方。相手で かわらない 倍は 入れない）
+//   { el, slay: { 種族: 倍 } }。どちらも ない 時は undefined（skill-identity.js の attackMult）
+export function atkWkOf(c) {
+  const el = fxAll(c, (x) => x.el && x.kind.startsWith('el_')).sort((a, b) => b.v - a.v)[0]?.el || orbMods(c)?.element || null;
+  let slay = null;
+  for (const s of fxAll(c, (x) => x.race && x.kind.startsWith('slay_'))) (slay = slay || {})[s.race] = (slay[s.race] || 1) * s.mult;
+  if (!el && !slay) return undefined;
+  return { ...(el ? { el } : {}), ...(slay ? { slay } : {}) };
+}
+
 // ふつうの 攻撃の あと（dmg … 与えた ダメージ。single … 1体への 攻撃。追撃は その 時だけ）
 export function gearAfterAttack(b, c, t, dmg, ev, single = true) {
   if (!c?.gearFx || !c.alive) return;
