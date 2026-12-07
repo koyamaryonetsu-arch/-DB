@@ -7,19 +7,19 @@
 // ・char.aura    … 画面に 出す しるし { kind: 'repel'|'lure', until, name }（client/ui/hud.js。セーブに のこっても 時こくで 切れる）
 // ・あとから 使った ほうが 勝つ（片方を 使うと もう 片方は 消える）
 // ・家族と いっしょの ときは、同じ 場所に いる パーティーの 家族にも 効く
-import { MAPS } from '../maps/index.js?v=d60d64b3ee65';
-import { ABILITIES } from '../data/abilities.js?v=d60d64b3ee65';
-import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
-import { AURA_NAMES, LURE } from '../data/abilities-field27.js?v=d60d64b3ee65';
-import { mpCost, itemCount, removeItem } from '../stats.js?v=d60d64b3ee65';
-import { partyOf } from './party.js?v=d60d64b3ee65';
-import { isDungeonMap, dungeonExit } from './escape.js?v=d60d64b3ee65';
-import { secretEscape } from './secret.js?v=d60d64b3ee65';
-import { SD_NAME } from '../data/secret.js?v=d60d64b3ee65';
-import { warpParty } from './travel.js?v=d60d64b3ee65';
-import { rollGroup } from './monsters.js?v=d60d64b3ee65';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d60d64b3ee65';
-import { MONSTERS } from '../data/monsters.js?v=d60d64b3ee65';
+import { MAPS } from '../maps/index.js?v=5fb965d8d3bd';
+import { ABILITIES } from '../data/abilities.js?v=5fb965d8d3bd';
+import { ITEMS } from '../data/items.js?v=5fb965d8d3bd';
+import { AURA_NAMES, LURE } from '../data/abilities-field27.js?v=5fb965d8d3bd';
+import { mpCost, itemCount, removeItem } from '../stats.js?v=5fb965d8d3bd';
+import { partyOf } from './party.js?v=5fb965d8d3bd';
+import { isDungeonMap, dungeonExit } from './escape.js?v=5fb965d8d3bd';
+import { secretEscape } from './secret.js?v=5fb965d8d3bd';
+import { SD_NAME } from '../data/secret.js?v=5fb965d8d3bd';
+import { warpParty } from './travel.js?v=5fb965d8d3bd';
+import { rollGroup } from './monsters.js?v=5fb965d8d3bd';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../data/monsters.js?v=5fb965d8d3bd';
 
 // ここで あつかう 効き目
 export const FIELD27_EFFECTS = new Set(['exit', 'repel', 'lure']);
@@ -116,7 +116,7 @@ export function castField27(world, s, caster, id, reply) {
       const note = secretEscape(world, s, a.name);
       return reply(true, `${head}\nまばゆい光につつまれて、${SD_NAME}の入口へもどってきた！\n${note}`);
     }
-    if (here.noEscape) return reply(false, `${head}\nしかし、ふしぎな力にはばまれて、何も起こらなかった！\n（${here.noEscapeHint || '来た道を歩いてもどろう'}）`);
+    if (here.noEscape) return reply(false, `${head}\nしかし、不思議な力にはばまれて、何も起こらなかった！\n（${here.noEscapeHint || '来た道を歩いてもどろう'}）`);
     const to = dungeonExit(world, s);
     if (!to) return reply(false, `${head}\nしかし、出口が見つからない…`);
     const cost = mpCost(caster, id);

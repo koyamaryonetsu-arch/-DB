@@ -20,12 +20,12 @@ export const R83A_ABILITIES = {
   fd_tsurizao: {
     name: 'つりざおアタック', kana: 'つりざおあたっく', kind: 'skill', job: 'fishing_doshi', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.45 },
-    desc: '長いつりざおを、ぶんぶんふり回して、敵1体をぴしゃりとたたく。', cast: '{a}のつりざおアタック！', anim: 'r83a_rod',
+    desc: '長いつりざおを、ぶんぶん振り回して、敵1体をぴしゃりとたたく。', cast: '{a}のつりざおアタック！', anim: 'r83a_rod',
   },
   fd_nonbiri: {
     name: 'のんびりつり', kana: 'のんびりつり', kind: 'skill', job: 'fishing_doshi', mp: 0, target: 'self', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [22, 30], thr: 20 }, { type: 'mpHeal', base: [3, 6] }] },
-    desc: '戦いの中でも、のんびりつり糸をたらす。自分のHPとMPが少し回復する。でも魚はつれない。', cast: '{a}は、のんびりつりを始めた…「魚はつれなかった…」', anim: 'heal1',
+    desc: '戦いの中でも、のんびり釣り糸をたらす。自分のHPとMPが少し回復する。でも魚はつれない。', cast: '{a}は、のんびりつりを始めた…「魚はつれなかった…」', anim: 'heal1',
   },
   fd_ofuda: {
     name: '風のおふだ', kana: 'かぜのおふだ', kind: 'spell', job: 'fishing_doshi', mp: 4, target: 'enemy',
@@ -45,13 +45,13 @@ export const R83A_ABILITIES = {
   fishing_doshi_sig: {
     name: '大物がつれた！', kana: 'おおものがつれた', kind: 'skill', job: 'fishing_doshi', mp: 10, target: 'enemies', role: 'dmg',
     effect: { type: 'random', options: ['fd_catch_fish', 'fd_catch_fish', 'fd_catch_boot', 'fd_catch_box'] }, autoRandom: true,
-    desc: '思いきりつりざおを引くと、何かがつれた！何がつれるかは運しだい。大きな魚なら、敵全体にダメージ。長ぐつなら何も起きない。宝箱ならお金が手に入る。', cast: '{a}「…む！大物の手ごたえ！」', anim: 'fishing_doshi_sig',
+    desc: '思い切りつりざおを引くと、何かがつれた！何がつれるかは運しだい。大きな魚なら、敵全体にダメージ。長ぐつなら何も起きない。宝箱ならお金が手に入る。', cast: '{a}「…む！大物の手応え！」', anim: 'fishing_doshi_sig',
   },
   // 大物がつれた！の 中み（運で どれか。hidden … 技の 一覧には 出ない）
   fd_catch_fish: {
     name: '大きな魚', kana: 'おおきなさかな', kind: 'skill', job: 'fishing_doshi', mp: 0, target: 'enemies', hidden: true,
     effect: { type: 'magic', element: 'water', base: [36, 46], thr: 40 },
-    cast: '大きな魚がとび出して、敵全体にたいあたり！', anim: 'fishing_doshi_sig',
+    cast: '大きな魚が飛び出して、敵全体にたいあたり！', anim: 'fishing_doshi_sig',
   },
   fd_catch_boot: {
     name: '長ぐつ', kana: 'ながぐつ', kind: 'skill', job: 'fishing_doshi', mp: 0, target: 'self', hidden: true,
@@ -82,9 +82,9 @@ export const R83A_ABILITIES = {
     desc: '竜の形をした、もえるほのおをとばす。敵1体に炎の大ダメージ。', cast: '{a}の火竜ひょう！', anim: 'r83a_fire',
   },
   sd_momo: {
-    name: 'せん人のもも', kana: 'せんにんのもも', kind: 'skill', job: 'sennin_doshi', mp: 8, target: 'ally', role: 'heal',
+    name: '仙人のもも', kana: 'せんにんのもも', kind: 'skill', job: 'sennin_doshi', mp: 8, target: 'ally', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [58, 72], thr: 40 }, { type: 'cure', statuses: ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'] }] },
-    desc: 'せん人界のあまいももを、仲間1人に食べさせる。HPが回復して、状態異常も治る。', cast: '{a}は、せん人のももを手わたした！', anim: 'heal1',
+    desc: '仙人界のあまいももを、仲間1人に食べさせる。HPが回復して、状態異常も治る。', cast: '{a}は、仙人のももを手渡した！', anim: 'heal1',
   },
   sd_fuuji: {
     name: '強化ふうじ', kana: 'きょうかふうじ', kind: 'skill', job: 'sennin_doshi', mp: 6, target: 'enemy', role: 'sup',
@@ -94,7 +94,7 @@ export const R83A_ABILITIES = {
   sennin_doshi_sig: {
     name: '打神べん・大風', kana: 'だしんべんおおかぜ', kind: 'skill', job: 'sennin_doshi', mp: 14, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [54, 68], thr: 54 },
-    desc: '打神べんを大きくふり回して、大風を起こす。敵全体に風の大ダメージ。', cast: '{a}「打神べん、大風！」', anim: 'sennin_doshi_sig',
+    desc: '打神べんを大きく振り回して、大風を起こす。敵全体に風の大ダメージ。', cast: '{a}「打神べん、大風！」', anim: 'sennin_doshi_sig',
   },
 
   // ───────────── 太公望（超級職。作戦に 速攻・太極図） ─────────────
@@ -106,7 +106,7 @@ export const R83A_ABILITIES = {
   tk_supu: {
     name: 'スープーに乗る', kana: 'すーぷーにのる', kind: 'skill', job: 'taikobo', mp: 8, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['def', 'agi'], mult: 1.3, dur: 40 },
-    desc: '空飛ぶカバのスープーに、ひょいととび乗る。自分の守備力と素早さが上がる。', cast: '{a}「スープー、たのむ！」空飛ぶカバに乗った！', anim: 'r83a_supu',
+    desc: '空飛ぶカバのスープーに、ひょいと飛び乗る。自分の守備力と素早さが上がる。', cast: '{a}「スープー、たのむ！」空飛ぶカバに乗った！', anim: 'r83a_supu',
   },
   tk_hata: {
     name: '守りの旗', kana: 'まもりのはた', kind: 'skill', job: 'taikobo', mp: 12, target: 'allies', role: 'sup',
@@ -143,21 +143,21 @@ export const R83A_ABILITIES = {
   hg_sakiyomi: {
     name: '先読みの策', kana: 'さきよみのさく', kind: 'skill', job: 'hoshin_gunshi', mp: 12, target: 'self', role: 'sup',
     effect: { type: 'r83aSaki' },
-    desc: '敵の大技を先に読んで、よけ方を仲間につたえる。次の自分の番まで、前ぶれのある大技で、仲間全員が受けるダメージが半分になる。', cast: '{a}「その手は、もう読んでおる！」', anim: 'r83a_saki',
+    desc: '敵の大技を先に読んで、よけ方を仲間につたえる。次の自分の番まで、前触れのある大技で、仲間全員が受けるダメージが半分になる。', cast: '{a}「その手は、もう読んでおる！」', anim: 'r83a_saki',
   },
   hg_utage: {
-    name: 'せん人の大えん', kana: 'せんにんのだいえん', kind: 'skill', job: 'hoshin_gunshi', mp: 26, target: 'allies', role: 'heal',
+    name: '仙人の大えん', kana: 'せんにんのだいえん', kind: 'skill', job: 'hoshin_gunshi', mp: 26, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [124, 150], thr: 60 }, { type: 'mpHeal', base: [8, 14] }] },
-    desc: 'せん人界のごちそうを広げて、大きなえん会をひらく。仲間全員のHPが大きく回復して、MPも回復する。', cast: '{a}「今日は、大えん会じゃ！」', anim: 'heal2',
+    desc: '仙人界のごちそうを広げて、大きな宴会をひらく。仲間全員のHPが大きく回復して、MPも回復する。', cast: '{a}「今日は、大宴会じゃ！」', anim: 'heal2',
   },
   hg_hoshin: {
-    name: 'ほう神', kana: 'ほうしん', kind: 'skill', job: 'hoshin_gunshi', mp: 20, target: 'enemy', role: 'dmg',
+    name: '封神', kana: 'ほうしん', kind: 'skill', job: 'hoshin_gunshi', mp: 20, target: 'enemy', role: 'dmg',
     effect: { type: 'magic', element: 'light', base: [110, 130], thr: 86, r83aHoshin: { low: 1.2, mpBack: [8, 14] } },
-    desc: 'ほう神の光で、敵1体をつつむ。敵のHPが少ないほど大ダメージ。これでたおすと、仲間全員のMPが回復する。', cast: '{a}「ほう神！」', anim: 'r83a_hoshin',
+    desc: '封神の光で、敵1体をつつむ。敵のHPが少ないほど大ダメージ。これでたおすと、仲間全員のMPが回復する。', cast: '{a}「封神！」', anim: 'r83a_hoshin',
   },
   hoshin_gunshi_sig: {
-    name: 'ほう神計画', kana: 'ほうしんけいかく', kind: 'skill', job: 'hoshin_gunshi', mp: 36, target: 'allies', role: 'sup',
+    name: '封神計画', kana: 'ほうしんけいかく', kind: 'skill', job: 'hoshin_gunshi', mp: 36, target: 'allies', role: 'sup',
     effect: { type: 'r83aKeikaku', left: 3 },
-    desc: 'ずっとあたためてきた、大きな計画を始める。しばらくのあいだ作戦の効き目が2倍になり、仲間全員がすぐに動ける。作戦がないときは、攻めの作戦から始める。', cast: '{a}「ほう神計画、始動じゃ！」', anim: 'hoshin_gunshi_sig',
+    desc: 'ずっとあたためてきた、大きな計画を始める。しばらくのあいだ作戦の効き目が2倍になり、仲間全員がすぐに動ける。作戦がないときは、攻めの作戦から始める。', cast: '{a}「封神計画、始動じゃ！」', anim: 'hoshin_gunshi_sig',
   },
 };

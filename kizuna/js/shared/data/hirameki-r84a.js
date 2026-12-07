@@ -12,25 +12,25 @@ export const HIRA_R84A_ABILITIES = {
   hi_furyo_bat: sk('furyo', {
     name: 'ぶんぶんスイング', kana: 'ぶんぶんすいんぐ', mp: 5, target: 'group',
     effect: { type: 'phys', mult: 1.05 },
-    desc: '体ごと、ぶんぶんふり回す。同じ種類の敵をまとめてなぎはらう。', cast: '{a}は、体ごとぶんぶんふり回した！', anim: 'r84a_rush',
+    desc: '体ごと、ぶんぶん振り回す。同じ種類の敵をまとめてなぎはらう。', cast: '{a}は、体ごとぶんぶん振り回した！', anim: 'r84a_rush',
   }),
   // れい界探てい: 指先の れい力を 少しだけ とばす
   hi_reiki_dan: sk('reikai_tantei', {
-    name: 'れい気だん', kana: 'れいきだん', mp: 7, target: 'enemy',
+    name: '霊気だん', kana: 'れいきだん', mp: 7, target: 'enemy',
     effect: { type: 'phys', mult: 2.4, atbAfter: 30 },
-    desc: '指先から、小さなれい力のつぶをすばやくとばす。敵1体にダメージ。すぐに次の番が来る。', cast: '{a}は、指先かられい気だんをとばした！', anim: 'r84a_reigan',
+    desc: '指先から、小さな霊力のつぶをすばやくとばす。敵1体にダメージ。すぐに次の番が来る。', cast: '{a}は、指先から霊気だんをとばした！', anim: 'r84a_reigan',
   }),
   // うら飯ゆう助: 足に れい力を こめた けり
   hi_rei_kick: sk('yusuke', {
     name: 'れい光キック', kana: 'れいこうきっく', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.6 },
-    desc: '足にれい力をこめて、思いきりける。敵1体に大きなダメージ。', cast: '{a}のれい光キック！', anim: 'r84a_punch',
+    desc: '足に霊力をこめて、思い切りける。敵1体に大きなダメージ。', cast: '{a}のれい光キック！', anim: 'r84a_punch',
   }),
   // 魔界の王の子: 魔界の 力で 大地を なぐる
   hi_makai_ken: sk('makai_prince', {
     name: '魔界ばくれつけん', kana: 'まかいばくれつけん', mp: 26, target: 'enemies',
     effect: { type: 'phys', mult: 1.0, hits: 7, random: true },
-    desc: '魔界の力をこめたこぶしの連打を、敵にランダムで7回打ちこむ。', cast: '{a}の魔界ばくれつけん！', anim: 'r84a_rush',
+    desc: '魔界の力をこめたこぶしの連打を、敵にランダムで7回打ち込む。', cast: '{a}の魔界ばくれつけん！', anim: 'r84a_rush',
   }),
 };
 

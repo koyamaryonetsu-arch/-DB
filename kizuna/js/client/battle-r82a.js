@@ -26,7 +26,7 @@ if (typeof document !== 'undefined' && !document.getElementById('r82a-css')) {
 export function r82aMarks(a) {
   const out = [];
   if (a?.side !== 'ally') return out;
-  if (a.youkai === 1) out.push({ text: 'ようかい化', cls: 'yk' });
+  if (a.youkai === 1) out.push({ text: '妖怪化', cls: 'yk' });
   else if (a.youkai === 2) out.push({ text: '大よう化', cls: 'yc' });
   if (a.osuwari) out.push({ text: 'おすわり', cls: 'os' });
   if (a.stance === 'bakuryu') out.push({ text: 'かまえ', cls: 'up' });
@@ -35,7 +35,7 @@ export function r82aMarks(a) {
 
 // 「めいれいさせろ」の 人の コマンドの ところ（ようかい化の 間）
 export function youkaiWaitText(a) {
-  return a?.youkai === 1 ? 'ようかい化して、命令がとどかない…（HPが半分より上にもどるか「おすわり！」でもどる）' : '';
+  return a?.youkai === 1 ? '妖怪化して、命令がとどかない…（HPが半分より上にもどるか「おすわり！」でもどる）' : '';
 }
 
 // アクションの えんしゅつ（client/battle.js の 表示の とちゅう。apply の 前に よぶ）
@@ -45,7 +45,7 @@ export function r82aPresent(view, ev, hitDelay = 0) {
     const who = view.c.get(ev.youkaiOn);
     view.glowStatus(ev.youkaiOn, '#ff3a4a');
     if (who?.youkai === 1) {
-      view.banner(`${who.name}がようかい化した！`, 'danger');
+      view.banner(`${who.name}が妖怪化した！`, 'danger');
       g.audio.sfx('warn');
     }
   }

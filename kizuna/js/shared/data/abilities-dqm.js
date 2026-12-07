@@ -17,7 +17,7 @@ export const DQM_ABILITIES = {
   dq_royal_press: {
     name: 'ロイヤルプレス', kana: 'ろいやるぷれす', kind: 'monster', mp: 8, target: 'enemies',
     effect: { type: 'phys', mult: 1.0, status: { status: 'paralyze', chance: 0.15, turns: [1, 2] } },
-    desc: '高くとび上がって、女王の重みでおしつぶす。敵全体にダメージ。マヒさせることもある。', cast: '{a}は高くとび上がった！ロイヤルプレス！', anim: 'quake',
+    desc: '高く飛び上がって、女王の重みでおしつぶす。敵全体にダメージ。マヒさせることもある。', cast: '{a}は高く飛び上がった！ロイヤルプレス！', anim: 'quake',
   },
   dq_gold_rain: {
     name: 'ゴールドシャワー', kana: 'ごーるどしゃわー', kind: 'monster', mp: 12, target: 'enemies',
@@ -44,12 +44,12 @@ export const DQM_ABILITIES = {
   dq_rose_storm: {
     name: 'ローズストーム', kana: 'ろーずすとーむ', kind: 'monster', mp: 18, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [110, 135], thr: 70, status: { status: 'poison', chance: 0.25 } },
-    desc: 'バラの花びらのあらしを起こす。敵全体に風のダメージ。毒にすることもある。', cast: '{a}「さあ、花びらの中でおどりなさい！」ローズストーム！', anim: 'dq_rose_storm',
+    desc: 'バラの花びらの嵐を起こす。敵全体に風のダメージ。毒にすることもある。', cast: '{a}「さあ、花びらの中でおどりなさい！」ローズストーム！', anim: 'dq_rose_storm',
   },
   dq_yggdra_leaf: {
     name: 'せかいじゅのは', kana: 'せかいじゅのは', kind: 'monster', mp: 18, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 0.5 },
-    desc: 'せかいじゅの葉っぱで、死んでしまった仲間1人を生き返らせる（HPは半分）。', cast: '{a}は、せかいじゅの葉っぱをそっとのせた…', anim: 'revive',
+    desc: '世界じゅの葉っぱで、死んでしまった仲間1人を生き返らせる（HPは半分）。', cast: '{a}は、世界じゅの葉っぱをそっとのせた…', anim: 'revive',
   },
   dq_world_tree: {
     name: 'せかいじゅのいのり', kana: 'せかいじゅのいのり', kind: 'monster', mp: 28, target: 'allies', role: 'heal',
@@ -57,7 +57,7 @@ export const DQM_ABILITIES = {
       type: 'multi',
       parts: [{ type: 'heal', base: [100, 125], thr: 60 }, { type: 'cure', statuses: STATUS_ALL }, { type: 'regen', base: [10, 13], thr: 40, dur: 24 }],
     },
-    desc: 'せかいじゅの葉っぱがまいおりる。仲間全員のHPを大きく回復して、悪いじょうたいも治し、しばらく少しずつ回復する。', cast: '空から、せかいじゅの葉っぱがまいおりてきた…！', anim: 'dq_world_tree',
+    desc: '世界じゅの葉っぱがまいおりる。仲間全員のHPを大きく回復して、悪いじょうたいも治し、しばらく少しずつ回復する。', cast: '空から、世界じゅの葉っぱがまいおりてきた…！', anim: 'dq_world_tree',
   },
 
   // ───────────── ゾンビ系（ランタンゴースト・がいこつ王）─────────────
@@ -74,7 +74,7 @@ export const DQM_ABILITIES = {
   dq_bone_king: {
     name: 'ほねの王のいかり', kana: 'ほねのおうのいかり', kind: 'monster', mp: 24, target: 'enemies',
     effect: { type: 'phys', mult: 1.55, element: 'dark', debuff: { stat: 'def', mult: 0.8, dur: 25, chance: 0.5 } },
-    desc: '地面からほねの山がふき上がる、がいこつ王の技。敵全体に闇のダメージ。守備力が下がる敵もいる。', cast: '{a}「ほねの王の力を見よ！」地面から、ほねがふき上がった！', anim: 'dq_bone_king',
+    desc: '地面からほねの山が吹き上がる、がいこつ王の技。敵全体に闇のダメージ。守備力が下がる敵もいる。', cast: '{a}「ほねの王の力を見よ！」地面から、ほねが吹き上がった！', anim: 'dq_bone_king',
   },
 
   // ───────────── せいれい系（こよみのせいれい）─────────────
@@ -91,7 +91,7 @@ export const DQM_ABILITIES = {
   dq_winter_snow: {
     name: 'ふゆのふぶき', kana: 'ふゆのふぶき', kind: 'monster', mp: 12, target: 'enemies',
     effect: { type: 'magic', element: 'ice', base: [80, 100], thr: 50 },
-    desc: 'つめたい冬のふぶきを起こす。敵全体に氷のダメージ。', cast: '{a}のまわりに、冬のふぶきがふきあれた！', anim: 'ice1',
+    desc: 'つめたい冬の吹雪を起こす。敵全体に氷のダメージ。', cast: '{a}のまわりに、冬の吹雪がふきあれた！', anim: 'ice1',
   },
   dq_seasons: {
     name: '四季のめぐり', kana: 'しきのめぐり', kind: 'monster', mp: 28, target: 'enemies',
@@ -104,14 +104,14 @@ export const DQM_ABILITIES = {
         { type: 'magic', element: 'ice', base: [36, 44], thr: 20 },
       ],
     },
-    desc: '春の光・夏の火・秋の風・冬の氷が、じゅんばんにめぐる、こよみのせいれいの技。敵全体に4回ダメージ。', cast: '春・夏・秋・冬…{a}のまわりで、四季がめぐりはじめた！', anim: 'dq_seasons',
+    desc: '春の光・夏の火・秋の風・冬の氷が、順番にめぐる、こよみの精霊の技。敵全体に4回ダメージ。', cast: '春・夏・秋・冬…{a}のまわりで、四季がめぐりはじめた！', anim: 'dq_seasons',
   },
 
   // ───────────── 物質系（キラーからくり・ひとくい箱）─────────────
   dq_killer_slash: {
     name: 'キラーれんぎり', kana: 'きらーれんぎり', kind: 'monster', mp: 3, target: 'enemy',
     effect: { type: 'phys', mult: 1.0, hits: 2 },
-    desc: '2本のうでの剣で、すばやく2回切りつける。敵1体に2回ダメージ（2回こうげき）。', cast: '{a}の2本の剣がうなった！キラーれんぎり！', anim: 'dq_killer_slash',
+    desc: '2本のうでの剣で、すばやく2回切りつける。敵1体に2回ダメージ（2回攻撃）。', cast: '{a}の2本の剣がうなった！キラーれんぎり！', anim: 'dq_killer_slash',
   },
   dq_killer_arrow: {
     name: 'キラーアロー', kana: 'きらーあろー', kind: 'monster', mp: 5, target: 'enemy',
@@ -145,7 +145,7 @@ export const DQM_ABILITIES = {
   dq_dark_breath: {
     name: 'やみのいき', kana: 'やみのいき', kind: 'monster', mp: 14, target: 'enemies',
     effect: { type: 'magic', element: 'dark', base: [80, 100], thr: 50, breath: true },
-    desc: 'まっ黒なけむりのような、闇の息をはく。敵全体に闇のダメージ。', cast: '{a}は、まっ黒な息をはいた！', anim: 'breath',
+    desc: '真っ黒なけむりのような、闇の息をはく。敵全体に闇のダメージ。', cast: '{a}は、真っ黒な息をはいた！', anim: 'breath',
   },
   dq_dragon_lord: {
     name: '竜王へんしん', kana: 'りゅうおうへんしん', kind: 'monster', mp: 32, target: 'enemies',

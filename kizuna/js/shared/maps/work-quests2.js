@@ -11,8 +11,8 @@
 // 15. カモメ港の魔物サーカス（魔物使いの 系統。カモメ港の 南の すなはまの 西）
 // 16. ハネノの町のお笑い大会（お笑い芸人の 系統。ハネノの町の 西がわ。ハネノは 人の 絵だけ）
 // 17. ドゥナのからくりゲーム（ゲーマーの 系統。砂の港ドゥナの 南の 通りの 西の はし）
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { openSpot } from './labyrinth.js?v=d60d64b3ee65';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { openSpot } from './labyrinth.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const WQ2_OPEN = 'c5_clear';
@@ -57,15 +57,15 @@ const until = (done) => ({ all: [OPEN], not: [done] });
 // [id, 名前, 絵, だいほん, マップ, x, y, opts]（fixed … その いちに 置く。ほかは ちかくの あいた ゆかを さがす）
 const WORK2_NPCS = [
   // 12. 星読みの里: 星まつりの 係・見晴らしの おじいさん（雲）・風見の 女の子（風）・言いつたえの おばあさん
-  ['fq_wx_host', '星まつりの係のアルデ', 'hoshi_f', 'fq_wx_host', 'hoshiyomi', 15, 22, { show: SHOWN }],
+  ['fq_wx_host', '星祭りの係のアルデ', 'hoshi_f', 'fq_wx_host', 'hoshiyomi', 15, 22, { show: SHOWN }],
   ['fq_wx_v1', '雲見のおじいさん', 'hoshi_old', 'fq_wx_v1', 'hoshiyomi', 6, 6, { show: SHOWN }],
   ['fq_wx_v2', '風見の女の子', 'hoshi_kid2', 'fq_wx_v2', 'hoshiyomi', 36, 11, { show: SHOWN }],
-  ['fq_wx_v3', '言いつたえのおばあさん', 'hoshi_old', 'fq_wx_v3', 'hoshiyomi', 3, 19, { show: SHOWN }],
+  ['fq_wx_v3', '言い伝えのおばあさん', 'hoshi_old', 'fq_wx_v3', 'hoshiyomi', 3, 19, { show: SHOWN }],
   // 13. ホシフル村: 3人の 子ども・研究の 物（見えない。ぶつかると 調べられる）
   ['fq_study_k1', '村の子どものハルト', 'boy', 'fq_study_k1', 'overworld', 16, 102, { show: SHOWN }],
   ['fq_study_k2', '村の子どものミオ', 'girl', 'fq_study_k2', 'overworld', 38, 98, { show: SHOWN }],
   ['fq_study_k3', '村の子どものゲン', 'boy', 'fq_study_k3', 'overworld', 25, 102, { show: SHOWN }],
-  ['fq_study_o1', '木の根もと', 'none', 'fq_study_o1', 'overworld', STUDY_SPOTS[0].x, STUDY_SPOTS[0].y, { show: SHOWN, fixed: true, solid: false }],
+  ['fq_study_o1', '木の根元', 'none', 'fq_study_o1', 'overworld', STUDY_SPOTS[0].x, STUDY_SPOTS[0].y, { show: SHOWN, fixed: true, solid: false }],
   ['fq_study_o2', '家のかべのアサガオ', 'none', 'fq_study_o2', 'overworld', STUDY_SPOTS[1].x, STUDY_SPOTS[1].y, { show: SHOWN, fixed: true, solid: false }],
   ['fq_study_o3', '守り星の石のかげ', 'none', 'fq_study_o3', 'overworld', STUDY_SPOTS[2].x, STUDY_SPOTS[2].y, { show: SHOWN, fixed: true, solid: false }],
   // 14. 竜守りの村: 木こり・大岩（どけると 消える）・竜の像の 守り人・そり遊びの 子ども

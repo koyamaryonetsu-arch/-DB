@@ -6,14 +6,14 @@
 // ・段階が かわる ときは、がめんいっぱいの 大きな 文字（finalPhaseFx）。第2段階から 背景が ひとりぼっちの闇に かわる
 // ・前ぶれ: ノクト（本気）は 合体技の かまえ（赤むらさきの わ）・きずなくだき（むらさきの わ）、ソリトゥスは きずなを食べる（むねの 口が 光る）・
 //   終わらない夜（黒い わ）。第3段階の ソリトゥスの まわりには、もどってきた 星が またたく
-import { el } from './ui/dom.js?v=d60d64b3ee65';
-import { battleBackground } from './render/battlefx.js?v=d60d64b3ee65';
+import { el } from './ui/dom.js?v=5fb965d8d3bd';
+import { battleBackground } from './render/battlefx.js?v=5fb965d8d3bd';
 
 const N2 = 'nocto_2';
 const SL = 'solitus';
 const CLONE = 'nocto_clone';
 const BOND_MAX = 100;
-export const BOND_TECH = 'みんなの星あかり';
+export const BOND_TECH = 'みんなの星明かり';
 export const FINAL_SCREEN_ANIMS = ['sl_wave', 'sl_eat', 'sl_night'];
 // 前ぶれの バナーを 自分で 出す 魔物（client/battle.js の ふつうの「大技が来る！」を 出さない）
 export const FINAL_OWN_TELE = new Set([N2, SL]);
@@ -26,7 +26,7 @@ export const FINAL_SFX = {
 };
 // ダメージの 数字を 出す までの 時間（ミリびょう。client/battle.js の HIT_DELAY）
 export const FINAL_HIT = { family_bond: 1300, sl_eat: 380, sl_night: 600, sl_alone: 300 };
-export const CALL_INFO = 'ひとりぼっちの闇にとじこめられた仲間の名前をよんで、すぐにもどってきてもらう。\nひとりの間は、動けず、仲間の回復も補助もとどかない。';
+export const CALL_INFO = 'ひとりぼっちの闇にとじこめられた仲間の名前をよんで、すぐにもどってきてもらう。\n一人の間は、動けず、仲間の回復も補助もとどかない。';
 
 // 6人（第3段階で ノクトが 加わる）の たてむき: 3人＋3人（CSS の さいご）
 const CSS = `
@@ -150,7 +150,7 @@ export function finalPhaseFx(scene, phase) {
   ensureCss();
   const T = phase === 3
     ? ['第3段階', '家族のきずな', 'ノクトが仲間に！だれでも「家族のきずな技」が使える']
-    : ['第2段階', 'きずなを食べる', '前ぶれのあとは、身を守ろう！'];
+    : ['第2段階', 'きずなを食べる', '前触れのあとは、身を守ろう！'];
   const box = el('div', { class: `fin-phase${phase === 3 ? ' dawn' : ''}` }, el('div', { class: 'p1', text: T[0] }), el('div', { class: 'p2', text: T[1] }), el('div', { class: 'p3', text: T[2] }));
   scene.stage.append(box);
   setTimeout(() => box.remove(), 2900);
@@ -240,11 +240,11 @@ export function finalPresent(scene, ev, fx, anim, actor) {
   if (fx.type === 'telegraph' && actor?.species === N2) {
     g.audio.sfx('warn');
     if (actor.tele === 'm_n1_combo') scene.banner('！合体技のかまえ！影をたおすか、身を守れ！', 'danger');
-    else if (actor.tele === 'm_ns_bond_break') scene.banner('！きずなくだきの前ぶれ！身を守れ！', 'danger');
+    else if (actor.tele === 'm_ns_bond_break') scene.banner('！きずなくだきの前触れ！身を守れ！', 'danger');
   }
   if (fx.type === 'telegraph' && actor?.species === SL) {
     g.audio.sfx('warn');
-    scene.banner(actor.tele === 'm_sl_night' ? '！終わらない夜の前ぶれ！身を守れ！' : '！きずなを食べる前ぶれ！身を守れ！', 'danger');
+    scene.banner(actor.tele === 'm_sl_night' ? '！終わらない夜の前触れ！身を守れ！' : '！きずなを食べる前触れ！身を守れ！', 'danger');
   }
   if (ev.slAlone) {
     g.audio.sfx('warn');

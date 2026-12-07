@@ -8,29 +8,29 @@
 //   あらし・なみだ・くずれ までの しるし・千年の約束の 光の ゲージ・こうら・へび
 // ・コマンド: 心が ゆらいだ 時の「よびかける」・光が たまった 時の「千年の約束」・一騎うちの「おうえん」を いちばん 上に（c8rCmdItems・c8rCmdPick）
 // ・バナー・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音（client/battle-ch4.js・client/battle.js に まぜる）
-import { C8_GATE1, C8_GATE2, C8_GATEKEEPER, C8_SOLITUS, C8_WIND, C8_SHADOW } from '../shared/data/monsters-c8r.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
+import { C8_GATE1, C8_GATE2, C8_GATEKEEPER, C8_SOLITUS, C8_WIND, C8_SHADOW } from '../shared/data/monsters-c8r.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
 // 第3部 第1章 第1幕（battle-c9a.js）
-import { C9A_OWN_TELE, c9aSprite, c9aDraw, c9aPresent, c9aCmdItems, c9aCmdPick } from './battle-c9a.js?v=d60d64b3ee65';
-import { C9B_OWN_TELE } from './battle-c9b.js?v=d60d64b3ee65';
-import { C9C_OWN_TELE } from './battle-c9c.js?v=d60d64b3ee65';
-import { C9D_OWN_TELE } from './battle-c9d.js?v=d60d64b3ee65';
+import { C9A_OWN_TELE, c9aSprite, c9aDraw, c9aPresent, c9aCmdItems, c9aCmdPick } from './battle-c9a.js?v=5fb965d8d3bd';
+import { C9B_OWN_TELE } from './battle-c9b.js?v=5fb965d8d3bd';
+import { C9C_OWN_TELE } from './battle-c9c.js?v=5fb965d8d3bd';
+import { C9D_OWN_TELE } from './battle-c9d.js?v=5fb965d8d3bd';
 // 第3部 第2章 第1幕: タマゴン・モルド（battle-c10a.js）
-import { C10A_OWN_TELE } from './battle-c10a.js?v=d60d64b3ee65';
+import { C10A_OWN_TELE } from './battle-c10a.js?v=5fb965d8d3bd';
 // 第3部 第2章 第2幕: ゲッコー・シロフクロウ（battle-c10b.js）
-import { C10B_OWN_TELE } from './battle-c10b.js?v=d60d64b3ee65';
+import { C10B_OWN_TELE } from './battle-c10b.js?v=5fb965d8d3bd';
 // 第3部 第2章 第3幕: たいさ・アルゴル（battle-c10c.js）
-import { C10C_OWN_TELE } from './battle-c10c.js?v=d60d64b3ee65';
+import { C10C_OWN_TELE } from './battle-c10c.js?v=5fb965d8d3bd';
 // 第3部 第2章 第4幕: 門の 番人・ミラーレ（battle-c10d.js）
-import { C10D_OWN_TELE } from './battle-c10d.js?v=d60d64b3ee65';
+import { C10D_OWN_TELE } from './battle-c10d.js?v=5fb965d8d3bd';
 // 第3部 第3章 第1幕: 星座のけもの・いかり船長（battle-c11a.js）
-import { C11A_OWN_TELE } from './battle-c11a.js?v=d60d64b3ee65';
+import { C11A_OWN_TELE } from './battle-c11a.js?v=5fb965d8d3bd';
 // 第3部 第3章 第2幕: ランプの番人・月のむかえ オボロ・天人（battle-c11b.js）
-import { C11B_OWN_TELE } from './battle-c11b.js?v=d60d64b3ee65';
+import { C11B_OWN_TELE } from './battle-c11b.js?v=5fb965d8d3bd';
 // 第3部 第3章 第3幕: バラバラン3号・近衛の隊長エース・へいたい（battle-c11c.js）
-import { C11C_OWN_TELE } from './battle-c11c.js?v=d60d64b3ee65';
+import { C11C_OWN_TELE } from './battle-c11c.js?v=5fb965d8d3bd';
 // 第3部 第3章 第4幕: 鏡と月の使い・かがやきの女王ポラリス（battle-c11d.js）
-import { C11D_OWN_TELE } from './battle-c11d.js?v=d60d64b3ee65';
+import { C11D_OWN_TELE } from './battle-c11d.js?v=5fb965d8d3bd';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8c.js の C8C_OWN_TELE に まぜる）
 // 第3部 第1章 第2幕（battle-c9b.js）
@@ -55,7 +55,7 @@ export const C8R_SFX = {
   c8r_help_guard: 'buff', c8r_help_power: 'buff', c8r_help_heal: 'sparkle', c8r_help_mp: 'sparkle', c8r_help_hit: 'smash',
 };
 const HEART_COL = ['#6ad0a0', '#ff6a5a', '#ffb040', '#a0a0ff'];
-const HEART_TXT = ['よくばりの心', 'いかりの心', 'ひとりじめの心', '見くだす心'];
+const HEART_TXT = ['よくばりの心', 'いかりの心', 'ひとりじめの心', '見下す心'];
 const CALL = 'm8s_call';
 const PROMISE = 'm8s_promise';
 const CHEERS = ['m8d_cheer_pow', 'm8d_cheer_def', 'm8d_cheer_heal'];
@@ -193,7 +193,7 @@ export function c8rDraw(scene, x, m, c, px, py, w, h, base) {
   if (c.gForm) {
     if (c.gForm >= 2) {
       if (c.stance) {
-        tag(x, px + w / 2, py + h * 0.86, '見くだしのかまえ', base, '#2a1040', '#e0c0ff', 52);
+        tag(x, px + w / 2, py + h * 0.86, '見下しのかまえ', base, '#2a1040', '#e0c0ff', 52);
         const need = c.need || 3;
         marks(x, px, py, w, c.chain || 0, need, base, T, dotMark, ['#fff6a0', '#fff6a0', '#3a2a50'], py + h * 0.86 + 10);
       } else if (c.open) tag(x, px + w / 2, py + h * 0.86, 'くずれた！×1.5', base, '#1a2a10', '#c8ff8a', 52);
@@ -258,31 +258,31 @@ export function c8rPresent(scene, ev, fx, anim, actor) {
   const good = (t, s = 'crit') => { g.audio.sfx(s); scene.banner(t, 'combo'); };
   // 門番
   if (ev.c8gCharge) warn('！時の大玉…！ちがう仲間がつづけて攻撃して、かまえをくずせ！');
-  if (ev.c8gBreak) good(ev.c8gBreak.dual ? '合体技で、見くだしのかまえをくずした！' : `つながる攻撃${ev.c8gBreak.chain}！かまえをくずした！`);
+  if (ev.c8gBreak) good(ev.c8gBreak.dual ? '合体技で、見下しのかまえをくずした！' : `つながる攻撃${ev.c8gBreak.chain}！かまえをくずした！`);
   if (ev.c8gOrb) { scene.shake?.(1200, 12); scene.banner('時の大玉…！', 'danger'); }
   if (ev.c8gOrbFail) good('大玉が消えた！', 'sparkle');
-  if (ev.c8gFinal) { scene.shake?.(1200, 12); scene.banner('さいごのすがた…！リオン「弱くても、ひとりじゃない！」', 'danger'); }
+  if (ev.c8gFinal) { scene.shake?.(1200, 12); scene.banner('最後のすがた…！リオン「弱くても、ひとりじゃない！」', 'danger'); }
   if (ev.c8gLeave) good('フリーゾンは、時の門の中へ去っていった…', 'sparkle');
   // 守りぬく・一騎うち
   if (ev.c8tGustLeft?.left === 1) warn('！次に、大風…！身を守るか、ともしびをかばえ！');
   if (ev.c8tGust) { scene.shake?.(900, 8); scene.banner('大風…！', 'danger'); }
-  if (ev.c8tDawn) good('夜明け！ともしびを守りぬいた！', 'sparkle');
+  if (ev.c8tDawn) good('夜明け！ともしびを守り抜いた！', 'sparkle');
   if (ev.c8dBigLeft?.left === 1) warn('！次に、かげの大剣…！リオンは身を守れ！');
   if (ev.c8dBig) { scene.shake?.(900, 10); scene.banner('かげの大剣…！', 'danger'); }
-  if (ev.c8dCheer?.ready) good('ゆうきがいっぱい！次はゆうきの一撃！', 'sparkle');
-  if (ev.c8dStrike) good('ゆうきの一撃！', 'crit');
-  if (ev.c8dMock && !ev.c8dMock.blocked) warn('見くだすことば…！おうえんで、はね返そう！');
+  if (ev.c8dCheer?.ready) good('勇気がいっぱい！次は勇気の一撃！', 'sparkle');
+  if (ev.c8dStrike) good('勇気の一撃！', 'crit');
+  if (ev.c8dMock && !ev.c8dMock.blocked) warn('見下すことば…！応援で、跳ね返そう！');
   // ソリトゥス
   if (ev.c8sWaver) good(ev.c8sWaver.star ? '星の光がゆらいだ！「よびかける」！' : '心がゆらいだ！「よびかける」で、はがそう！', 'warn');
   if (ev.c8sPeel) good('くらい心が、はがれた！', 'sparkle');
   if (ev.c8sHarden) warn('心が、また、かたまってしまった…');
-  if (ev.c8sBigLeft?.left === 1) warn('！次に、くらい心のあらし…！身を守れ！');
+  if (ev.c8sBigLeft?.left === 1) warn('！次に、くらい心の嵐…！身を守れ！');
   if (ev.c8sTearLeft?.left === 1) warn('！次に、星のなみだ…！身を守れ！');
   if (ev.c8sCrackLeft?.left === 1) warn('！次に、時のくずれ…！身を守れ！');
   if (ev.c8sAlone) warn('ひとりにされた…！「よびかける」で、もどそう！');
   if (ev.c8sStage) { scene.shake?.(1400, 12); scene.banner(ev.c8sStage.stage === 2 ? 'ひとりぼっちの星…！' : '千年の約束を…！', 'combo'); }
   if (ev.c8sPromise) { scene.shake?.(1400, 12); scene.banner('千年の約束！！', 'combo'); }
-  if (ev.c8sShell) good('こうらが、攻撃をはね返した！', 'hit');
+  if (ev.c8sShell) good('こうらが、攻撃を跳ね返した！', 'hit');
   if (ev.c8rHelp) g.audio.sfx('buff');
   // 第3部 第1章 第1幕（battle-c9a.js）
   c9aPresent(scene, ev, fx, anim, actor);
@@ -302,11 +302,11 @@ export function c8rCmdItems(scene, a) {
   }
   if (s && ab.includes(PROMISE) && s.slStage === 3 && (s.gauge || 0) >= (s.gaugeMax || 100)) {
     items.unshift({ html: '<span class="dual-cmd">千年の約束</span>', value: 'c8rpromise', cls: 'k-dual' });
-    info = '千年前と今の、みんなの力を1つにする合体技！さいごのしめくくりも、千年の約束で。';
+    info = '千年前と今の、みんなの力を1つにする合体技！最後のしめくくりも、千年の約束で。';
   }
   if (a.cheer || (a.abilities || []).includes(CHEERS[0])) {
-    ['おうえん（力）', 'おうえん（守り）', 'おうえん（回復）'].forEach((label, i) => items.push({ html: `<span class="dual-cmd">${label}</span>`, value: `c8rcheer${i}`, cls: 'k-dual' }));
-    info = 'これは、リオンの一騎うち。みんなは「おうえん」でリオンをささえよう（ゆうきが3つたまると、ゆうきの一撃）。';
+    ['応援（力）', '応援（守り）', '応援（回復）'].forEach((label, i) => items.push({ html: `<span class="dual-cmd">${label}</span>`, value: `c8rcheer${i}`, cls: 'k-dual' }));
+    info = 'これは、リオンの一騎打ち。みんなは「応援」でリオンをささえよう（勇気が3つたまると、勇気の一撃）。';
   }
   // 第3部 第1章 第1幕: 明かりをわける（battle-c9a.js）
   const c9 = c9aCmdItems(scene, a);

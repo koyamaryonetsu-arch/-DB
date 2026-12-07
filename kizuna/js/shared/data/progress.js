@@ -1,19 +1,19 @@
 // ストーリーの すすみぐあい（フラグ）から「今の目標」を きめる
 // 古い 版の セーブで 目標の 文が 今と ちがう ときに、正しい 文に なおす ため（world.js の normalizeChar）
-import { CH1_CLEAR_OBJECTIVE } from './story.js?v=d60d64b3ee65';
-import { SKY_FLAG, SKY_HINT_OBJECTIVE, SKY_OBJECTIVE } from './sky.js?v=d60d64b3ee65';
-import { OBJECTIVE_TARGETS } from './quest-targets.js?v=d60d64b3ee65';
-import { OBJECTIVE_TALK } from './party-talk.js?v=d60d64b3ee65';
-import { C3_LEAD_OBJECTIVE } from './sky.js?v=d60d64b3ee65';
-import { CH3_PROGRESS } from './story-ch3.js?v=d60d64b3ee65';
-import { CH4_PROGRESS } from './story-ch4.js?v=d60d64b3ee65';
-import { CH5_PROGRESS } from './story-ch5.js?v=d60d64b3ee65';
-import { CH6_PROGRESS, ch6StaleObjective } from './story-ch6.js?v=d60d64b3ee65';
-import { CH7_PROGRESS } from './story-c7.js?v=d60d64b3ee65';
-import { CH8_PROGRESS } from './story-c8.js?v=d60d64b3ee65';
-import { CH9_PROGRESS } from './story-c9.js?v=d60d64b3ee65';
-import { CH10_PROGRESS } from './story-c10.js?v=d60d64b3ee65';
-import { CH11_PROGRESS } from './story-c11.js?v=d60d64b3ee65';
+import { CH1_CLEAR_OBJECTIVE } from './story.js?v=5fb965d8d3bd';
+import { SKY_FLAG, SKY_HINT_OBJECTIVE, SKY_OBJECTIVE } from './sky.js?v=5fb965d8d3bd';
+import { OBJECTIVE_TARGETS } from './quest-targets.js?v=5fb965d8d3bd';
+import { OBJECTIVE_TALK } from './party-talk.js?v=5fb965d8d3bd';
+import { C3_LEAD_OBJECTIVE } from './sky.js?v=5fb965d8d3bd';
+import { CH3_PROGRESS } from './story-ch3.js?v=5fb965d8d3bd';
+import { CH4_PROGRESS } from './story-ch4.js?v=5fb965d8d3bd';
+import { CH5_PROGRESS } from './story-ch5.js?v=5fb965d8d3bd';
+import { CH6_PROGRESS, ch6StaleObjective } from './story-ch6.js?v=5fb965d8d3bd';
+import { CH7_PROGRESS } from './story-c7.js?v=5fb965d8d3bd';
+import { CH8_PROGRESS } from './story-c8.js?v=5fb965d8d3bd';
+import { CH9_PROGRESS } from './story-c9.js?v=5fb965d8d3bd';
+import { CH10_PROGRESS } from './story-c10.js?v=5fb965d8d3bd';
+import { CH11_PROGRESS } from './story-c11.js?v=5fb965d8d3bd';
 
 // ストーリーの じゅんばん。うしろから 見て、さいしょに 当てはまった ものが 今の 目標
 const PROGRESS = [
@@ -23,8 +23,8 @@ const PROGRESS = [
   ['p_attack', '北のルミナの町へ行き、町長に会おう'],
   ['c1_town', '町長の家（町の北西の建物）を訪ねよう'],
   ['c1_mayor', '大工のガンテツ（町の南東の家）に会おう'],
-  ['c1_wood_quest', 'ささやきの森（町の東）のおくでせいれいの木を手に入れよう'],
-  ['c1_treant', 'ルミナの町の大工ガンテツにせいれいの木を届けよう'],
+  ['c1_wood_quest', 'ささやきの森（町の東）のおくで精霊の木を手に入れよう'],
+  ['c1_treant', 'ルミナの町の大工ガンテツに精霊の木を届けよう'],
   ['bridge_fixed', '橋をわたって、東の「なげきの洞窟」へ向かおう'],
   ['c1_cave', '洞窟のおくへ進もう（地下2階にカギがあるらしい）'],
   [(c) => !!c.chests?.b2_key, 'カギで、おくのとびらを開けよう'],
@@ -33,12 +33,12 @@ const PROGRESS = [
   ['c1_clear', CH1_CLEAR_OBJECTIVE],
   ['c2_start', '村の南のさんばしで、船長さんに会おう'],
   ['c2_ship', 'さんばしの先の、しおかぜ号に話しかけて出航しよう。\nカモメ港は南西の「風の島」'],
-  ['c2_port_seen', '港長の家（町のまん中の下）で、話を聞こう'],
-  ['c2_port', '南の小島の「海鳴りの洞窟」で、光の玉を取りもどそう'],
+  ['c2_port_seen', '港長の家（町の真ん中の下）で、話を聞こう'],
+  ['c2_port', '南の小島の「海鳴りの洞窟」で、光の玉を取り戻そう'],
   ['c2_kraken', '東の「灯台島」へ行って、灯台守に光の玉をわたそう'],
-  ['c2_light', '光の道（嵐の島の北がわ）から嵐の島へわたり、塔をのぼろう'],
+  ['c2_light', '光の道（嵐の島の北側）から嵐の島へわたり、塔をのぼろう'],
   ['c2_tower', '嵐の塔のてっぺんへのぼり、嵐の将軍をたおそう'],
-  ['c2_boss', '風の守り星を、カモメ港の北の「風のさいだん」にもどそう'],
+  ['c2_boss', '風の守り星を、カモメ港の北の「風の祭壇」にもどそう'],
   ['c2_clear', SKY_HINT_OBJECTIVE],
   // 風の笛を もらうと 第3章の 入り口へ（むかしの「続きはアップデートで！」の 文も 知っている 文に のこす）
   [SKY_FLAG, C3_LEAD_OBJECTIVE],

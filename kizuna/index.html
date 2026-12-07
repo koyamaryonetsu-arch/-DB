@@ -13,8 +13,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="css/fonts.css?v=d60d64b3ee65">
-<link rel="stylesheet" href="css/style.css?v=d60d64b3ee65">
+<link rel="stylesheet" href="css/fonts.css?v=5fb965d8d3bd">
+<link rel="stylesheet" href="css/style.css?v=5fb965d8d3bd">
 </head>
 <body>
 <div id="app">
@@ -34,7 +34,7 @@
   <div id="toast"></div>
   <div id="curtain"></div>
 </div>
-<div id="boot" style="position:fixed;left:0;right:0;bottom:22%;text-align:center;color:#ffd66b;font-size:18px;pointer-events:none;z-index:1;letter-spacing:0.1em">読みこみ中…</div>
+<div id="boot" style="position:fixed;left:0;right:0;bottom:22%;text-align:center;color:#ffd66b;font-size:18px;pointer-events:none;z-index:1;letter-spacing:0.1em">読み込み中…</div>
 <noscript>このゲームはJavaScriptが必要です。</noscript>
 <script>
 // 第109回: 「読みこみ中…」で止まった時に、わけを出す（ES5だけで書く。ゲームが始まったら何もしない）
@@ -53,7 +53,7 @@
   function file(u) { return String(u || '').replace(/^[a-z]+:\/\/[^\/]+\//i, '').replace(/[?#].*$/, ''); }
   function onError(e) {
     var el = e && e.target;
-    if (el && el !== w && el.tagName) { add('読みこめないファイル: ' + file(el.src || el.href) + '（' + el.tagName.toLowerCase() + '）'); return; }
+    if (el && el !== w && el.tagName) { add('読み込めないファイル: ' + file(el.src || el.href) + '（' + el.tagName.toLowerCase() + '）'); return; }
     var m = (e && e.message) || 'エラー';
     if (e && e.filename) m += '（' + file(e.filename) + ':' + (e.lineno || 0) + '）';
     add(m);
@@ -102,7 +102,7 @@
     var text = boot ? boot.textContent : '';
     if (text !== lastText) { lastText = text; lastAt = now(); }
     if (!box && now() - t0 >= 20000) {
-      if (errs.length || now() - lastAt > 8000 || now() - t0 > 90000) report('うまく読みこめませんでした');
+      if (errs.length || now() - lastAt > 8000 || now() - t0 > 90000) report('うまく読み込めませんでした');
     }
     setTimeout(tick, 1000);
   }
@@ -114,7 +114,7 @@ window.kizunaBootReport && window.kizunaBootReport('このブラウザは古い�
 </script>
 <script>
   // サイトの 版（タイトル画面に 出す）
-  window.KIZUNA_VERSION = {"v":"d60d64b3ee65","date":"2026-12-07T22:06:06Z"};
+  window.KIZUNA_VERSION = {"v":"5fb965d8d3bd","date":"2026-12-07T22:34:47Z"};
   // 新しい 版に なった 直後など、読みこみに しっぱいしたら 1回だけ 読みこみ直す
   function kizunaBootFail() {
     try { if (sessionStorage.getItem('kizuna_reload')) return; sessionStorage.setItem('kizuna_reload', '1'); } catch (e) {}
@@ -152,7 +152,7 @@ window.kizunaBootReport && window.kizunaBootReport('このブラウザは古い�
         if (m.t === 'kz-ack') wait(c.idle || 8000);
         else if (m.t === 'kz-progress') {
           wait(c.idle || 8000);
-          if (m.total > 0) show('読みこみ中（' + Math.min(99, Math.floor((m.done / m.total) * 100)) + '%）');
+          if (m.total > 0) show('読み込み中（' + Math.min(99, Math.floor((m.done / m.total) * 100)) + '%）');
         } else if (m.t === 'kz-done') { mark.how = m.off ? 'off' : m.ok ? 'pack' : 'fail'; start(); }
       };
       mark.how = 'wait';
@@ -169,7 +169,7 @@ window.kizunaBootReport && window.kizunaBootReport('このブラウザは古い�
   } catch (e) {
     start();
   }
-})({"v":"d60d64b3ee65","sw":"sw.js?nav=off","pack":true});
+})({"v":"5fb965d8d3bd","sw":"sw.js?nav=off","pack":true});
 </script>
 </body>
 </html>

@@ -23,11 +23,11 @@
 // ■ オート（ai.js の decideAlly から r83aPlan）: 前ぶれ → 先読みの策・守りの旗／作戦が ない → 作戦（ボスは 守り・ふつうは 攻め）／
 //   敵が 強化 → 太極図（2体 いじょう・仲間も 弱って いる）か 強化ふうじ／ボスで ほう神計画・軍師の号令
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=d60d64b3ee65';
-import { BUFF_ACTS } from './buff-acts.js?v=d60d64b3ee65';
+import { JOBS } from './data/jobs.js?v=5fb965d8d3bd';
+import { BUFF_ACTS } from './buff-acts.js?v=5fb965d8d3bd';
 // 第86回 B班: 4つ目の 作戦「大魔法の時間」（となえて いる 仲間〈battle-r85a.js〉を 守り、となえて うつ 呪文を 強く する）
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { chanting } from './battle-r85a.js?v=d60d64b3ee65';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { chanting } from './battle-r85a.js?v=5fb965d8d3bd';
 
 export const R83A_LINE = ['fishing_doshi', 'sennin_doshi', 'taikobo', 'hoshin_gunshi'];
 // 作戦の 表（ならびは 作戦を立てる メニューの じゅん）
@@ -215,7 +215,7 @@ export function r83aEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
     }
     case 'r83aSaki': {
       c.r83aSaki = true;
-      ev.lines.push(`${c.name}は、敵の大技を読んでいる！`, '（次の番まで、前ぶれのある大技のダメージが半分！）');
+      ev.lines.push(`${c.name}は、敵の大技を読んでいる！`, '（次の番まで、前触れのある大技のダメージが半分！）');
       ev.upd.push(c);
       return true;
     }
@@ -227,7 +227,7 @@ export function r83aEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
         const base = (eff.base || [100, 120]).map((v) => Math.round(v * k));
         b.magicHit(c, t, { type: 'magic', element: eff.element, base, thr: eff.thr }, ev, powMult);
         if (!t.alive && t.side !== c.side) {
-          ev.lines.push(`${t.name}は、光にほう神された！`);
+          ev.lines.push(`${t.name}は、光に封神された！`);
           for (const x of b.sideOf(c, true)) {
             if (!x.alive) continue;
             const d = Math.min(x.maxMp - x.mp, b.rng.int(H.mpBack?.[0] ?? 8, H.mpBack?.[1] ?? 14));
@@ -301,7 +301,7 @@ export function r83aTurnStart(b, c, ev) {
       delete b.r83aPlan;
     } else if (p.boost > 0 && p.boostBy === c.id) {
       p.boost--;
-      if (p.boost <= 0) ev.lines.push('ほう神計画が終わって、作戦の効き目が元にもどった。');
+      if (p.boost <= 0) ev.lines.push('封神計画が終わって、作戦の効き目が元にもどった。');
     }
   }
   if (p || (b.combatants || []).some((x) => x.r83aPlan)) syncPlan(b, ev);

@@ -3,19 +3,19 @@
 //     ダンジョンでしか 出ない ときは ダンジョンの 名前。図鑑で 見た 魔物は 名前、まだの 魔物は ？？？（場所は 出す）
 //   ・店で 売っている（data/shops.js）・宝箱（マップの chests）は そのまま 場所
 //   データから 自動で 作る（魔物や マップが ふえても 書きたさなくて よい）
-import { ITEMS } from './data/items.js?v=d60d64b3ee65';
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { MAT_DROPS, DROP_N } from './data/loot.js?v=d60d64b3ee65';
-import { ENCOUNTER_TABLES } from './data/encounters.js?v=d60d64b3ee65';
-import { NIGHT_ZONES } from './data/night.js?v=d60d64b3ee65';
-import { SHOPS } from './data/shops.js?v=d60d64b3ee65';
-import { MAPS } from './maps/index.js?v=d60d64b3ee65';
+import { ITEMS } from './data/items.js?v=5fb965d8d3bd';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { MAT_DROPS, DROP_N } from './data/loot.js?v=5fb965d8d3bd';
+import { ENCOUNTER_TABLES } from './data/encounters.js?v=5fb965d8d3bd';
+import { NIGHT_ZONES } from './data/night.js?v=5fb965d8d3bd';
+import { SHOPS } from './data/shops.js?v=5fb965d8d3bd';
+import { MAPS } from './maps/index.js?v=5fb965d8d3bd';
 
 let cache = null;
 
 // 第65回: データから 自動で わからない 入手先（宝の地図・闘技場・ひみつのダンジョンの ごほうび）
 export const EXTRA_SOURCES = {
-  limit_stone: ['宝の地図の洞窟（Lv30から）の主の宝箱', '闘技場のランク9・10のごほうび', 'ひみつのダンジョンの30階からの休み所'],
+  limit_stone: ['宝の地図の洞窟（Lv30から）の主の宝箱', '闘技場のランク9・10のごほうび', '秘密のダンジョンの30階からの休み所'],
   // 第90回 D班: お仕事いらい 36 の ごほうび（1回だけ）
   fq_star_charm: ['お仕事いらい「ルミナの、星をこわがる子どもたち」のごほうび'],
 };

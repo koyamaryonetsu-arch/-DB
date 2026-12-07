@@ -1,9 +1,9 @@
 // 夜の 町・村（maps/index.js が まぜる）
 // ・'@night' は「夜の あいだ」の しるし（show の all / not に 書く。world.js と field.js が 時計で こたえる）
 // ・ものがたりの 人・お店・宿屋・教会・たのまれごとの 人は 夜も そのまま（夜でも 物語は すすめられる）
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { PLACES } from './overworld.js?v=d60d64b3ee65';
-import { PORT } from './sea.js?v=d60d64b3ee65';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { PLACES } from './overworld.js?v=5fb965d8d3bd';
+import { PORT } from './sea.js?v=5fb965d8d3bd';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -24,9 +24,9 @@ export const NIGHT_NPCS = {
     npc('n_guard1', '夜の門番', TW(21, 33), 'guard', 'night_guard', { show: NIGHT }),
     npc('n_guard2', '夜の門番', TW(26, 33), 'guard', 'night_guard', { show: NIGHT }),
     npc('night_merchant', '夜の商人', TW(19, 16), 'bard', 'night_merchant', { show: NIGHT, dir: 'right' }),
-    npc('n_townsman', '夜ふかしのおじさん', TW(30, 20), 'farmer', 'night_townsfolk', { show: NIGHT, wander: 1 }),
+    npc('n_townsman', '夜更かしのおじさん', TW(30, 20), 'farmer', 'night_townsfolk', { show: NIGHT, wander: 1 }),
     // ホシフル村の はずれ: ゆうれいの 女の子（オルゴールを さがしている）
-    npc('night_ghost', 'ゆうれいの女の子', V(4, 22), 'ghost_girl', 'night_ghost', { show: { all: ['@night'], not: ['q_ghost_done'] } }),
+    npc('night_ghost', '幽霊の女の子', V(4, 22), 'ghost_girl', 'night_ghost', { show: { all: ['@night'], not: ['q_ghost_done'] } }),
     // 星見の丘: 夜だけ 光る オルゴール
     npc('night_glint', '光るもの', SH(2, 5), 'night_glint', 'night_glint', { show: { all: ['@night', 'q_ghost_start'], not: ['q_ghost_found'] }, solid: false }),
   ],

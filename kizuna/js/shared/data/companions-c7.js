@@ -32,7 +32,7 @@ export const FRIENDS_C7 = {
     growth: { hp: 1.1, mp: 0.7, str: 1.2, def: 1.0, agi: 0.7, mag: 0.8, heal: 0.5 },
     learn: [[1, 'mera'], [4, 'm7_pk_bite'], [9, 'm7_pk_fire'], [14, 'merami'], [20, 'baikiruto']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: 'hat' },
-    note: '大きな口の花。仲間になると、ごはんの時間になると、いちばんに口をパクパクさせる。',
+    note: '大きな口の花。仲間になると、ごはんの時間になると、一番に口をパクパクさせる。',
   },
   // 物質 E（1/11）
   card_soldier: {
@@ -56,7 +56,7 @@ export const FRIENDS_C7 = {
     growth: { hp: 0.95, mp: 1.05, str: 0.95, def: 0.9, agi: 1.15, mag: 1.15, heal: 0.75 },
     learn: [[1, 'hoimi'], [4, 'm7_mb_bucket'], [9, 'm7_mb_sweep'], [14, 'behoimi'], [20, 'piorimu']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '魔法で動き出した水くみのほうき。仲間になると、だれもたのんでいないのに、町じゅうをそうじしてしまう。',
+    note: '魔法で動き出した水くみのほうき。仲間になると、だれもたのんでいないのに、町じゅうを掃除してしまう。',
   },
   // スライム D（1/15）
   gesso: {
@@ -88,7 +88,7 @@ export const FRIENDS_C7 = {
     growth: { hp: 1.05, mp: 1.1, str: 1.1, def: 0.95, agi: 0.9, mag: 1.25, heal: 0.5 },
     learn: [[1, 'mera'], [4, 'm7_cl_hands'], [9, 'm7_cl_eye'], [14, 'hyadaruko'], [20, 'm7_cl_storm']],
     gear: { weapons: [], armor: ['cloth', 'robe'], shield: false, head: false },
-    note: 'いやな思いがかたまった、のろいのかたまり。仲間になると、みんなのいやな気持ちを、すいとって小さくなる。',
+    note: 'いやな思いがかたまった、呪いのかたまり。仲間になると、みんなのいやな気持ちを、すいとって小さくなる。',
   },
 };
 
@@ -113,5 +113,5 @@ export const KARIM_GUEST = {
 //   （レベルは パーティーの いちばん 高い レベル・ガーディアン・王家のたて・緑の王国の 店の 装備）
 export const KARIM_SUPPORT = {
   ...KARIM_GUEST, id: 'npc_karim', minLevel: 70, unlock: 'c7_karim',
-  desc: '千年前の緑の王国の、若い騎士。まじめで、王家のたてで、みんなを守ってくれる。',
+  desc: '千年前の緑の王国の、若い騎士。真面目で、王家のたてで、みんなを守ってくれる。',
 };

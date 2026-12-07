@@ -44,7 +44,7 @@ export const MONSTERS_C7I = {
     race: 'dragon', size: 'm', hit: 'bash', region: 6,
     resist: { fire: 1.35, ice: 0.5, bolt: 1.0, poison: 0.5, sleep: 0.6, confuse: 0.6 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_spear', 80] },
     actions: [{ w: 3, id: 'm7n_ib_ball' }, { w: 2, id: 'm7n_ib_barrage', cond: 'notRecent:m7n_ib_barrage' }, { w: 1, id: 'attack' }],
-    desc: 'ヘルメットをかぶった、カメの兄弟。こおりのたまを、ぽんぽん投げてくる。当たると、こおりつく。炎がよく効く。',
+    desc: 'ヘルメットをかぶった、カメの兄弟。氷のたまを、ぽんぽん投げてくる。当たると、凍りつく。炎がよく効く。',
   },
   // こおりパックン: 雪の 中から 顔を 出す、青い パックンフラワー（マリオの 敵。パックンフラワーの 絵の 色がえ）
   ice_pakkun: {
@@ -60,7 +60,7 @@ export const MONSTERS_C7I = {
     race: 'demon', size: 'm', hit: 'slash', region: 6, art: 'goblin', artScale: 1.15, tint: { hueTo: 100, sat: 0.55, light: 0.78 },
     resist: { light: 1.35, dark: 0.6, fire: 1.1, ice: 0.9, poison: 0.5, sleep: 0.5, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_axe', 80] },
     actions: [{ w: 3, id: 'm7n_tg_spear' }, { w: 2, id: 'm7n_tg_march', cond: 'notRecent:m7n_tg_march' }, { w: 1, id: 'm7n_tg_cheer', cond: 'notRecent:m7n_tg_cheer' }, { w: 1, id: 'attack' }],
-    desc: 'いばらの魔女の手下の、ゴブリンたち。とがったやりを持って、わいわいさわぎながらせめてくる。光がよく効く。',
+    desc: '茨の魔女の手下の、ゴブリンたち。とがったやりを持って、わいわいさわぎながらせめてくる。光がよく効く。',
   },
 
   // ── 氷の竜の城（Lv78〜80）──
@@ -78,7 +78,7 @@ export const MONSTERS_C7I = {
     race: 'spirit', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { fire: 1.4, ice: 0, wind: 0.8, bolt: 1.0, poison: 0, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_fan', 80] },
     actions: [{ w: 3, id: 'm7n_bz_storm' }, { w: 2, id: 'm7n_bz_freeze', cond: 'notRecent:m7n_bz_freeze' }, { w: 2, id: 'm7n_bz_claw' }, { w: 1, id: 'attack' }],
-    desc: 'こおりでできた体の、せいれい。うずまくふぶきをよびおこし、ふれたものをこおりつかせる。めったに姿を見せない。炎がよく効く。',
+    desc: '氷でできた体の、精霊。うずまくふぶきをよびおこし、ふれたものを凍りつかせる。めったに姿を見せない。炎がよく効く。',
   },
 
   // ── Step 5 の さいご: いばらの魔女マレフィナ（中ボス。Lv78。2だん）──
@@ -91,7 +91,7 @@ export const MONSTERS_C7I = {
     name: 'マレフィナ', lv: 78, hp: 73000, mp: 4000, str: 1250, def: 270, agi: 142, mag: 820, exp: 56000, gold: 16000,
     race: 'demon', size: 'xl', boss: true, turns: 1, speed: 1.0, hit: 'bash', artScale: 0.5, drops: { boss: ['c7w_thorn_charm'], bonus: ['limit_stone'], rare: ['c7w_dragon_spear', 1] },
     resist: { ...BOSS_STATUS, light: 1.15, fire: 0.9, ice: 1.1, bolt: 1.0, dark: 0.7, wind: 1.0 },
-    minionsFall: [C7_THORN], fallMsg: 'いばらのかべも、かれて消えた！',
+    minionsFall: [C7_THORN], fallMsg: '茨のかべも、かれて消えた！',
     c7i: {
       kind: 'witch',
       thorn: { cut: 0.25, regrow: 5 },
@@ -104,9 +104,9 @@ export const MONSTERS_C7I = {
       { w: 1, id: 'm7m_laugh', cond: 'notRecent:m7m_laugh' }, { w: 1, id: 'attack' },
     ],
     phases: [
-      { hpBelow: 0.2, msg: ['黒い竜のつばさが、ぼろぼろになってきた…！', '守りが弱くなった！'], debuff: { def: 0.85 } },
+      { hpBelow: 0.2, msg: ['黒い竜の翼が、ぼろぼろになってきた…！', '守りが弱くなった！'], debuff: { def: 0.85 } },
     ],
-    desc: '氷の竜の城にすむ、いばらの魔女。いばらのかべにかくれて、百年ねむりののろいをかける。おこると、黒い竜に姿をかえる。',
+    desc: '氷の竜の城にすむ、茨の魔女。茨のかべにかくれて、百年ねむりの呪いをかける。おこると、黒い竜に姿をかえる。',
   },
 
   // ── Step 6 の さいご: カイの影（第7章の さいごの ボス。Lv80）──
@@ -130,7 +130,7 @@ export const MONSTERS_C7I = {
       { hpBelow: 0.5, msg: ['カイの影「ひとりぼっちなら…何人いたって、同じことさ」', 'カイの影が、2つにわかれた！かげぶんしんの術だ！', '（2人を、いっしょにねらってくるようになった…！）'], buff: { atk: 1.08 }, addActions: [{ w: 2, id: 'm7h_dark', cond: 'notRecent:m7h_dark' }] },
       { hpBelow: 0.2, msg: ['どこかで、カイの声がした…「みんな、負けるな！」', 'カイの影の姿が、うすくなってきた！守りが弱くなった！'], debuff: { def: 0.85 } },
     ],
-    desc: '星の光のとどかない所から、あらわれたカイの影。カイと同じ動きで、かげのブーメランを投げる。ねらわれた人が身を守ると、ブーメランをはね返せる。',
+    desc: '星の光のとどかない所から、あらわれたカイの影。カイと同じ動きで、かげのブーメランを投げる。ねらわれた人が身を守ると、ブーメランを跳ね返せる。',
   },
 };
 

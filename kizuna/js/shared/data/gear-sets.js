@@ -19,8 +19,8 @@ export const GEAR_SETS = {
     tiers: [
       { n: 2, rule: 'wear', bonus: { mag: 10, mp: 20 }, text: '1人が2つつけると、攻撃魔力+10・最大MP+20' },
       { n: 3, rule: 'wear', bonus: { mag: 20, mp: 40 }, text: '1人が3つつけると、攻撃魔力+20・最大MP+40' },
-      { n: 3, title: '宝貝の使い手', text: '3つ持つと、しょう号「宝貝の使い手」' },
-      { n: 7, title: 'スーパー宝貝の主', text: '7つ全部持つと、しょう号「スーパー宝貝の主」' },
+      { n: 3, title: '宝貝の使い手', text: '3つ持つと、称号「宝貝の使い手」' },
+      { n: 7, title: 'スーパー宝貝の主', text: '7つ全部持つと、称号「スーパー宝貝の主」' },
     ],
   },
   // ── YAIBA: 七つの玉（竜神の玉は 8こめ。組には 入らない）──
@@ -29,7 +29,7 @@ export const GEAR_SETS = {
     items: ['r88_orb_fire', 'r88_orb_water', 'r88_orb_ice', 'r88_orb_dark', 'r88_orb_gold', 'r88_orb_big', 'r88_orb_tou'],
     rule: 'own',
     tiers: [
-      { n: 7, title: '七つの玉の主', text: '7つ全部持つと、しょう号「七つの玉の主」' },
+      { n: 7, title: '七つの玉の主', text: '7つ全部持つと、称号「七つの玉の主」' },
     ],
   },
   // ── YAIBA: 風神剣 ＋ 雷神剣 ──
@@ -38,7 +38,7 @@ export const GEAR_SETS = {
     items: ['r88_fujin_sword', 'r88_raijin_sword'],
     rule: 'own',
     tiers: [
-      { n: 2, title: '風と雷の剣士', text: '2本とも持つと、しょう号「風と雷の剣士」' },
+      { n: 2, title: '風と雷の剣士', text: '2本とも持つと、称号「風と雷の剣士」' },
     ],
   },
   // ───── G2班 ─────
@@ -51,7 +51,7 @@ export const GEAR_SETS = {
     rule: 'own',
     tiers: [
       { n: 3, bonus: { agi: 12 }, text: '3つ持って、1つでもつけていると、素早さ+12' },
-      { n: 5, title: '宝貝の少年', text: '5つ全部持つと、しょう号「宝貝の少年」' },
+      { n: 5, title: '宝貝の少年', text: '5つ全部持つと、称号「宝貝の少年」' },
     ],
   },
   // ── ほう神演義: 黄天化の 剣 ──
@@ -69,8 +69,8 @@ export const GEAR_SETS = {
     items: ['r88_jin_kanpyo', 'r88_jin_retsuen', 'r88_jin_fuko', 'r88_jin_tenzetsu', 'r88_jin_kosa', 'r88_jin_kinko'],
     rule: 'own',
     tiers: [
-      { n: 3, title: 'じんの使い手', text: '3つ持つと、しょう号「じんの使い手」' },
-      { n: 6, title: '十天君', text: '6つ全部持つと、しょう号「十天君」' },
+      { n: 3, title: 'じんの使い手', text: '3つ持つと、称号「じんの使い手」' },
+      { n: 6, title: '十天君', text: '6つ全部持つと、称号「十天君」' },
     ],
   },
   // ── スレイヤーズ: 異界の 魔王の 5つの 武器 ──
@@ -79,8 +79,8 @@ export const GEAR_SETS = {
     items: ['r88_gorun', 'r88_galvaira', 'r88_nezard', 'r88_bodigar', 'r88_ragud'],
     rule: 'own',
     tiers: [
-      { n: 3, title: '魔王の武器の使い手', text: '3つ持つと、しょう号「魔王の武器の使い手」' },
-      { n: 5, title: '闇を打つ者', text: '5つ全部持つと、しょう号「闇を打つ者」' },
+      { n: 3, title: '魔王の武器の使い手', text: '3つ持つと、称号「魔王の武器の使い手」' },
+      { n: 5, title: '闇を打つ者', text: '5つ全部持つと、称号「闇を打つ者」' },
     ],
   },
   // ── 烈火の炎: 風神 ＋ 雷神（どちらも ツメなので 2人で つける）──
@@ -90,7 +90,7 @@ export const GEAR_SETS = {
     rule: 'party',
     tiers: [
       { n: 2, bonus: { str: 10, mag: 10 }, text: '2人が1つずつつけると、戦いの間、みんなの攻撃力と攻撃魔力+10' },
-      { n: 2, rule: 'own', title: '風と雷の魔導具使い', text: '2つとも持つと、しょう号「風と雷の魔導具使い」' },
+      { n: 2, rule: 'own', title: '風と雷の魔導具使い', text: '2つとも持つと、称号「風と雷の魔導具使い」' },
     ],
   },
   // ── 烈火の炎: 影界玉 ＋ 光界玉 ──
@@ -113,7 +113,7 @@ export const GEAR_SETS = {
   },
   // ── 烈火の炎: 石ちゅう ＋ 鉄丸（よろいと アクセなので 1人で つけられる）──
   sekichu_tetsugan: {
-    name: '石ちゅうと鉄丸',
+    name: '石柱と鉄丸',
     items: ['r88_sekichu', 'r88_tetsugan'],
     rule: 'wear',
     tiers: [
@@ -135,8 +135,8 @@ export const GEAR_SETS = {
     items: ['r88_iy_kakera1', 'r88_iy_kakera2', 'r88_iy_kakera3', 'r88_iy_kakera4', 'r88_iy_kakera5'],
     rule: 'own',
     tiers: [
-      { n: 3, title: 'かけら集め', text: '3つ持つと、しょう号「かけら集め」' },
-      { n: 5, title: '四こんの玉を集めし者', text: '5つ全部持つと、しょう号「四こんの玉を集めし者」。竜りんの鉄さいがを持ってかじ屋でかけらをきたえると、四こんの玉になる' },
+      { n: 3, title: 'かけら集め', text: '3つ持つと、称号「かけら集め」' },
+      { n: 5, title: '四こんの玉を集めし者', text: '5つ全部持つと、称号「四こんの玉を集めし者」。竜りんの鉄さいがを持って鍛冶屋でかけらをきたえると、四こんの玉になる' },
     ],
   },
   // ── G7班 ゆう☆遊☆白書: 闇の三大秘宝（1人が 2つ いじょう → 2つ 持って、1つでも つけて いると 闇に 強い）──
@@ -146,7 +146,7 @@ export const GEAR_SETS = {
     rule: 'own',
     tiers: [
       { n: 2, resist: { dark: 0.8 }, text: '2つ持って、どれかをつけていると、闇に強い' },
-      { n: 3, title: '闇の三大秘宝の主', text: '3つ全部持つと、しょう号「闇の三大秘宝の主」' },
+      { n: 3, title: '闇の三大秘宝の主', text: '3つ全部持つと、称号「闇の三大秘宝の主」' },
     ],
   },
 };
@@ -165,7 +165,7 @@ Object.assign(GEAR_SETS, {
     rule: 'own',
     tiers: [
       { n: 2, cancel: 'r88_rm_yakan', text: 'お湯のやかんを持っていて、水をつけていると、水の下がる所が消える' },
-      { n: 4, title: '水とお湯の格闘家', text: '4つ全部持つと、しょう号「水とお湯の格闘家」' },
+      { n: 4, title: '水とお湯の格闘家', text: '4つ全部持つと、称号「水とお湯の格闘家」' },
     ],
   },
   // ── らんま1/2: 止水おけ ＋ 開水つぼ（ジャコウ王朝の 1組の 秘宝。どちらも アクセ）──
@@ -183,7 +183,7 @@ Object.assign(GEAR_SETS, {
     items: ['r88_nb_kannon', 'r88_nb_suisho', 'r88_nb_nenju'],
     rule: 'own',
     tiers: [
-      { n: 3, fx: [{ k: 'slay_spirit', v: 5 }], text: '3つとも持って、1つでもつけていると、ゆうれいキラー+5' },
+      { n: 3, fx: [{ k: 'slay_spirit', v: 5 }], text: '3つとも持って、1つでもつけていると、幽霊キラー+5' },
     ],
   },
 });
@@ -196,18 +196,18 @@ Object.assign(GEAR_SETS, {
     items: ['r88_nr_kubikiri', 'r88_nr_samehada', 'r88_nr_nuibari', 'r88_nr_kabutowari', 'r88_nr_shibuki', 'r88_nr_kiba', 'r88_nr_hiramekarei'],
     rule: 'own',
     tiers: [
-      { n: 4, title: 'きりの里の刀集め', text: '4本持つと、しょう号「きりの里の刀集め」' },
-      { n: 7, title: '忍刀七人衆', text: '7本全部持つと、しょう号「忍刀七人衆」' },
+      { n: 4, title: 'きりの里の刀集め', text: '4本持つと、称号「きりの里の刀集め」' },
+      { n: 7, title: '忍刀七人衆', text: '7本全部持つと、称号「忍刀七人衆」' },
     ],
   },
   // ── ナルト: 六道せん人の 宝具 5つ（ふうじる 宝具を 3つ 持って つけると、マヒの力〈ふうじる 力〉）──
   rikudo_hougu: {
-    name: '六道せん人の宝具',
+    name: '六道仙人の宝具',
     items: ['r88_nr_basho', 'r88_nr_benihyoutan', 'r88_nr_kohaku', 'r88_nr_koukin', 'r88_nr_shichisei'],
     rule: 'own',
     tiers: [
       { n: 3, fx: [{ k: 'paralyze', v: 4 }], text: '3つ持って、1つでもつけていると、マヒの力+4（ふうじる力が強くなる）' },
-      { n: 5, title: '六道せん人の宝具の主', text: '5つ全部持つと、しょう号「六道せん人の宝具の主」' },
+      { n: 5, title: '六道仙人の宝具の主', text: '5つ全部持つと、称号「六道仙人の宝具の主」' },
     ],
   },
   // ── ナルト: とつかの剣 ＋ スサノオのやたの鏡（剣と たて。1人が 両方 つけると 反撃）──
@@ -225,9 +225,9 @@ Object.assign(GEAR_SETS, {
     items: ['r88_km_mizu', 'r88_km_honoo', 'r88_km_mushi', 'r88_km_oto', 'r88_km_koi', 'r88_km_hebi', 'r88_km_kaze', 'r88_km_kasumi', 'r88_km_tekkyu'],
     rule: 'own',
     tiers: [
-      { n: 3, title: '柱げいこの剣士', text: '3本持つと、しょう号「柱げいこの剣士」' },
-      { n: 6, title: '柱にみとめられた剣士', text: '6本持つと、しょう号「柱にみとめられた剣士」' },
-      { n: 9, title: '九人の柱の友', text: '9本全部持つと、しょう号「九人の柱の友」' },
+      { n: 3, title: '柱げいこの剣士', text: '3本持つと、称号「柱げいこの剣士」' },
+      { n: 6, title: '柱にみとめられた剣士', text: '6本持つと、称号「柱にみとめられた剣士」' },
+      { n: 9, title: '九人の柱の友', text: '9本全部持つと、称号「九人の柱の友」' },
     ],
   },
 });
@@ -240,7 +240,7 @@ Object.assign(GEAR_SETS, {
     items: ['r88_db_ball1', 'r88_db_ball2', 'r88_db_ball3', 'r88_db_ball4', 'r88_db_ball5', 'r88_db_ball6', 'r88_db_ball7'],
     rule: 'own',
     tiers: [
-      { n: 7, title: 'ドラゴンボールを集めし者', text: '7つ全部持つと、しょう号「ドラゴンボールを集めし者」。星見の丘のさいだんで、ねがいを1つかなえてもらえる' },
+      { n: 7, title: 'ドラゴンボールを集めし者', text: '7つ全部持つと、称号「ドラゴンボールを集めし者」。星見の丘の祭壇で、ねがいを1つかなえてもらえる' },
     ],
   },
   // ── ドラゴンボール: ポタラ（2つで 1組。同じ 品を 2人で）──
@@ -259,7 +259,7 @@ Object.assign(GEAR_SETS, {
     rule: 'own',
     tiers: [
       { n: 3, fx: [{ k: 'chase', v: 6 }], text: '3本持って、どれかをつけていると、追撃+6' },
-      { n: 5, title: '三刀流の剣士', text: '5本全部持つと、しょう号「三刀流の剣士」' },
+      { n: 5, title: '三刀流の剣士', text: '5本全部持つと、称号「三刀流の剣士」' },
     ],
   },
 });
@@ -303,7 +303,7 @@ Object.assign(GEAR_SETS, {
     items: ['r88_sm_sword', 'r88_sm_mirror', 'r88_sm_orb'],
     rule: 'own',
     tiers: [
-      { n: 3, title: 'タリスマンの守り手', text: '3つ全部持つと、しょう号「タリスマンの守り手」。鏡の湖のほとりの水しょうの台へ行くと、聖はいがあらわれる' },
+      { n: 3, title: 'タリスマンの守り手', text: '3つ全部持つと、称号「タリスマンの守り手」。鏡の湖のほとりの水晶の台へ行くと、聖はいがあらわれる' },
     ],
   },
 });
@@ -316,7 +316,7 @@ Object.assign(GEAR_SETS, {
     items: ['r88_fz_mark_wind', 'r88_fz_mark_fire', 'r88_fz_mark_water', 'r88_fz_mark_earth'],
     rule: 'own',
     tiers: [
-      { n: 4, title: '第5のせいれい', text: '4つ全部持つと、しょう号「第5のせいれい」。白銀の湖の北のほとりの、氷の石の台へ行くと……？' },
+      { n: 4, title: '第5の精霊', text: '4つ全部持つと、称号「第5の精霊」。白銀の湖の北のほとりの、氷の石の台へ行くと……？' },
     ],
   },
 });
@@ -336,7 +336,7 @@ Object.assign(GEAR_SETS, {
       { n: 2, resist: ABAN_RES(0.8), text: 'パーティーで2つつけると、もっとかかりにくい' },
       { n: 3, resist: ABAN_RES(0.7), text: 'パーティーで3つつけると、もっとかかりにくい' },
       { n: 4, resist: ABAN_RES(0.6), text: 'パーティーで4つつけると、とてもかかりにくい' },
-      { n: 5, resist: ABAN_RES(0.5), text: 'パーティーで5つ全部つけると、いちばんかかりにくい' },
+      { n: 5, resist: ABAN_RES(0.5), text: 'パーティーで5つ全部つけると、一番かかりにくい' },
     ],
   },
   tenchi_matou: {
@@ -353,7 +353,7 @@ Object.assign(GEAR_SETS, {
     rule: 'own',
     tiers: [
       { n: 3, rule: 'wear', bonus: { str: 10, mag: 10 }, text: '1人が3ついじょうつけると、攻撃力と攻撃魔力+10' },
-      { n: 5, title: 'ロトの血をひく者', text: '5つ全部持つと、しょう号「ロトの血をひく者」。まぼろしの回ろうの、竜王のひ孫にちょうせんできる' },
+      { n: 5, title: 'ロトの血をひく者', text: '5つ全部持つと、称号「ロトの血をひく者」。まぼろしの回廊の、竜王のひ孫に挑戦できる' },
     ],
   },
   tenku: {
@@ -362,7 +362,7 @@ Object.assign(GEAR_SETS, {
     rule: 'own',
     tiers: [
       { n: 4, rule: 'wear', resist: { fire: 0.8, ice: 0.8 }, text: '1人が4つともつけると、炎と氷に強い' },
-      { n: 4, title: '天空の勇者', text: '4つ全部持つと、しょう号「天空の勇者」' },
+      { n: 4, title: '天空の勇者', text: '4つ全部持つと、称号「天空の勇者」' },
     ],
   },
 });
@@ -378,7 +378,7 @@ Object.assign(GEAR_SETS, {
     rule: 'wear',
     tiers: [
       { n: 3, fx: [{ k: 'endure', v: 1 }], text: '1人が3つともつけると、1つの戦いで1回、たおれるダメージを受けてもHP1でのこる（ふんばる）' },
-      { n: 3, rule: 'own', title: '死の秘宝の主', text: '3つ全部持つと、しょう号「死の秘宝の主」' },
+      { n: 3, rule: 'own', title: '死の秘宝の主', text: '3つ全部持つと、称号「死の秘宝の主」' },
     ],
   },
   // ── ホグワーツの 4つの 品（持って いる 数で しょう号）──
@@ -387,8 +387,8 @@ Object.assign(GEAR_SETS, {
     items: ['r88_hp_gsword', 'r88_hp_diadem', 'r88_hp_cup', 'r88_hp_locket'],
     rule: 'own',
     tiers: [
-      { n: 2, title: 'ホグワーツの品さがし', text: '2つ持つと、しょう号「ホグワーツの品さがし」' },
-      { n: 4, title: '4つのりょうの友', text: '4つ全部持つと、しょう号「4つのりょうの友」' },
+      { n: 2, title: 'ホグワーツの品さがし', text: '2つ持つと、称号「ホグワーツの品さがし」' },
+      { n: 4, title: '4つのりょうの友', text: '4つ全部持つと、称号「4つのりょうの友」' },
     ],
   },
 });
@@ -401,9 +401,9 @@ Object.assign(GEAR_SETS, {
     items: ['r88_pk_b_gray', 'r88_pk_b_blue', 'r88_pk_b_orange', 'r88_pk_b_rainbow', 'r88_pk_b_pink', 'r88_pk_b_gold', 'r88_pk_b_crimson', 'r88_pk_b_green'],
     rule: 'own',
     tiers: [
-      { n: 3, title: 'ジムめぐりのトレーナー', text: '3つ持つと、しょう号「ジムめぐりのトレーナー」' },
-      { n: 6, title: 'うでききのトレーナー', text: '6つ持つと、しょう号「うでききのトレーナー」' },
-      { n: 8, title: 'ポケモンリーグのちょうせん者', text: '8つ全部持つと、しょう号「ポケモンリーグのちょうせん者」。まぼろしの回ろうの、チャンピオン・ワタルにちょうせんできる' },
+      { n: 3, title: 'ジムめぐりのトレーナー', text: '3つ持つと、称号「ジムめぐりのトレーナー」' },
+      { n: 6, title: 'うでききのトレーナー', text: '6つ持つと、称号「うでききのトレーナー」' },
+      { n: 8, title: 'ポケモンリーグの挑戦者', text: '8つ全部持つと、称号「ポケモンリーグの挑戦者」。まぼろしの回廊の、チャンピオン・ワタルに挑戦できる' },
     ],
   },
 });
@@ -419,7 +419,7 @@ Object.assign(GEAR_SETS, {
       'r88_sf_chimera', 'r88_sf_penguin', 'r88_sf_stella', 'r88_sf_tonitrus', 'r88_sf_collar', 'r88_sf_racket', 'r88_sf_exo', 'r88_sf_cap'],
     rule: 'own',
     tiers: [
-      { n: 8, need: 'r88_sf_stella', title: 'こうていの学徒', text: '星（ステラ）を持っていて、SPY×FAMILYの品を合わせて8ついじょう持つと、しょう号「こうていの学徒」' },
+      { n: 8, need: 'r88_sf_stella', title: 'こうていの学徒', text: '星（ステラ）を持っていて、SPY×FAMILYの品を合わせて8ついじょう持つと、称号「こうていの学徒」' },
     ],
   },
   kouan_ken: {
@@ -428,7 +428,7 @@ Object.assign(GEAR_SETS, {
     rule: 'own',
     tiers: [
       { n: 2, fx: [{ k: 'el_light', v: 4 }, { k: 'drain', v: 4 }], text: '2本とも持って、どちらかをつけていると、光の力とHP吸収の両方がのる' },
-      { n: 2, title: '光と闇の二刀の主', text: '2本とも持つと、しょう号「光と闇の二刀の主」' },
+      { n: 2, title: '光と闇の二刀の主', text: '2本とも持つと、称号「光と闇の二刀の主」' },
     ],
   },
 });
@@ -438,11 +438,11 @@ Object.assign(GEAR_SETS, {
 //     組の ちがう 品を べつべつの 2人が つけて いると、つけて いる 2人だけに その 段の 強さ（戦いの 中だけ）
 Object.assign(GEAR_SETS, {
   kagami_renge: {
-    name: '鏡れん華の指輪とうでわ',
+    name: '鏡蓮華の指輪と腕輪',
     items: ['r88_fr_ring', 'r88_fr_bangle'],
     rule: 'pair',
     tiers: [
-      { n: 2, bonus: { hp: 60 }, text: '指輪とうでわを、2人が1つずつつけると、戦いの間、その2人の最大HP+60' },
+      { n: 2, bonus: { hp: 60 }, text: '指輪と腕輪を、2人が1つずつつけると、戦いの間、その2人の最大HP+60' },
     ],
   },
 });

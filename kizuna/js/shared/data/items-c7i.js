@@ -13,7 +13,7 @@
 // ・ボスの 品（src: 'pastboss'）: ボスが かならず 1人 1つの アクセサリー（レア度 3）と、いちばん めずらしい 色（レア度 5）の 武器
 // ・時をこえる手紙の ごほうび（src: 'letter7'「時をこえる手紙でしか手に入らない」。第1幕・第2幕と おなじ）: レア度 4・かけ算 1.72 ＋ 素材
 // ・水に 強い 装備は 作らない（第47回の 4つだけの きまり。test/water-r47.test.js）
-import { C7_SHOP_TOOLS } from './items-c7.js?v=d60d64b3ee65';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=5fb965d8d3bd';
 
 // 強さの めやす（items-c7s.js と おなじ。ランク 0〜10）
 const SWORD = [0, 6, 12, 20, 30, 40, 50, 61, 72, 85, 100];
@@ -78,8 +78,8 @@ const PB = { src: 'pastboss' };
 const BOSS = {
   // いばらの魔女マレフィナ: 1人 1つの アクセサリー（drops.boss）と、黒竜のやり（drops.rare の 1回に 1回。今までで いちばん 強い やり）
   c7w_thorn_charm: {
-    ...C(3), ...PB, boss: 'c7_witch', unique: true, name: 'いばらのお守り', bonus: { hp: 102, str: 28, def: 24, mag: 26, agi: 22, heal: 20 }, resist: { fire: 0.7, sleep: 0.5, dark: 0.8 },
-    desc: 'マレフィナのいばらに、さいていた小さな花のかざり。だれでも装備でき、すべての力が大きく上がる。ねむりにくい。',
+    ...C(3), ...PB, boss: 'c7_witch', unique: true, name: '茨のお守り', bonus: { hp: 102, str: 28, def: 24, mag: 26, agi: 22, heal: 20 }, resist: { fire: 0.7, sleep: 0.5, dark: 0.8 },
+    desc: 'マレフィナの茨に、さいていた小さな花のかざり。だれでも装備でき、すべての力が大きく上がる。ねむりにくい。',
   },
   c7w_dragon_spear: {
     ...W('spear', 5, 1.78), ...PB, boss: 'c7_witch', name: '黒竜のやり', bonus: { str: 16, agi: 10 }, crit: 0.03, resist: { fire: 0.8 },
@@ -87,7 +87,7 @@ const BOSS = {
   },
   // カイの影: 1人 1つの アクセサリーと、影のブーメラン（今までで いちばん 強い ブーメラン）
   c7h_shadow_charm: {
-    ...C(3), ...PB, boss: 'c7_shadow', unique: true, name: '星かげのお守り', bonus: { hp: 104, str: 28, def: 24, mag: 28, agi: 26, heal: 20 }, resist: { dark: 0.6, paralyze: 0.6, fire: 0.8 },
+    ...C(3), ...PB, boss: 'c7_shadow', unique: true, name: '星影のお守り', bonus: { hp: 104, str: 28, def: 24, mag: 28, agi: 26, heal: 20 }, resist: { dark: 0.6, paralyze: 0.6, fire: 0.8 },
     desc: 'カイの影が消えたあとに、のこっていた星のかけら。だれでも装備でき、すべての力が大きく上がる。闇に強く、マヒしにくい。',
   },
   c7h_shadow_boomerang: {
@@ -99,7 +99,7 @@ const BOSS = {
 // ───── 時をこえる手紙の ごほうび（src: 'letter7'。千年前で うめた 物が、今の その 場所で 見つかる）─────
 const LT = { src: 'letter7' };
 const LETTER = {
-  c7il_snow_necklace: { ...C(4), ...LT, name: '千年の雪の首かざり', bonus: { hp: 44, str: 13, mag: 13, agi: 14, heal: 11 }, resist: { ice: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった首かざり。だれでも装備でき、すべての力が上がる。' },
+  c7il_snow_necklace: { ...C(4), ...LT, name: '千年の雪の首飾り', bonus: { hp: 44, str: 13, mag: 13, agi: 14, heal: 11 }, resist: { ice: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった首飾り。だれでも装備でき、すべての力が上がる。' },
   c7il_keeper_boomerang: { ...W('boomerang', 4, LK), ...LT, name: '竜守りのブーメラン', bonus: { agi: 12, str: 8 }, resist: { ice: 0.8 }, desc: '竜守りの村の子どもが、千年前に作ったブーメラン。氷に強い。' },
   c7il_peak_gi: { ...A('gi', 4, LK), ...LT, name: '雪山の道着', bonus: { str: 13, agi: 14, hp: 34 }, resist: { ice: 0.8, paralyze: 0.6 }, desc: '雪山で、けいこをする人の道着。力と素早さが上がる。マヒしにくい。' },
   c7il_keeper_helm: { ...H(true, 4, LK), ...LT, name: '竜守りのかぶと', bonus: { hp: 42, def: 6 }, resist: { fire: 0.8, sleep: 0.6 }, desc: '千年前の竜守りが、かぶっていたかぶと。炎に強く、ねむりにくい。' },

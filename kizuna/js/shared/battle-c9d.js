@@ -16,15 +16,15 @@
 //   いっしょに ドーン: 2体が そろって いる 時、2体で doon.every 回 動く ごとに 前ぶれ（m9m_doonup）→ doon.wait 回 あとの その 体の 番に 全体へ（m9m_doon）
 // ・自動の 仲間（酒場の 人）は 3回に 1回、HPの 多い 方を ねらう（AUTO_EVERY。数は みんなで 1つ）。家族の キャラの「オート」と 魔物の 仲間は ねらい分けない
 // ・人数で 合わせる（few・solo・monK）は 第2幕・第3幕と おなじ 数え方（魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { SONG } from './data/abilities-c9d.js?v=d60d64b3ee65';
-import { C9D_MU, C9D_MUMU } from './data/monsters-c9d.js?v=d60d64b3ee65';
-import { C9D } from './maps/c9d-flags.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { SONG } from './data/abilities-c9d.js?v=5fb965d8d3bd';
+import { C9D_MU, C9D_MUMU } from './data/monsters-c9d.js?v=5fb965d8d3bd';
+import { C9D } from './maps/c9d-flags.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
 // 第101回 R1班: 人数で 合わせる 数の えらび方（solo → bare → few）は 第1章 みんなで 同じ
-import { pickPeople } from './battle-c9a.js?v=d60d64b3ee65';
-import { someoneChooses } from './battle-c10a.js?v=d60d64b3ee65';
+import { pickPeople } from './battle-c9a.js?v=5fb965d8d3bd';
+import { someoneChooses } from './battle-c10a.js?v=5fb965d8d3bd';
 
 export { SONG };
 export const SPLIT = 'm9m_split';
@@ -228,7 +228,7 @@ function angryCheck(b, ev) {
     const mad = both && x.hp - p.hp > x.maxHp * mc.apart;
     if (mad && !x.c9m.angry) {
       st.angers++;
-      ev.lines.push(`${x.name}「仲間はずれは、いやだ！」`, `${x.name}は、ぷんぷんおこっている！（HPを、同じくらいにけずろう！）`);
+      ev.lines.push(`${x.name}「仲間外れは、いやだ！」`, `${x.name}は、ぷんぷんおこっている！（HPを、同じくらいにけずろう！）`);
       ev.c9mAngry = { id: x.id };
       ev.warn = true;
       ev.upd.push(x);
@@ -269,7 +269,7 @@ function split(b, c, ev) {
     ev.lines.push(`${mm.name}「やっほー！いっしょにあそぼ！」`, `${c.name}「わーい！ふたりなら、たのしいね！」`);
     ev.upd.push(mm);
   }
-  ev.lines.push(muConf(c, b).wakeOn ? '（片方だけたおしても、起こされてしまう…！2体を同じくらいにけずろう！）' : '（ムウが、ふたりになった！2体とも、たおそう！）');
+  ev.lines.push(muConf(c, b).wakeOn ? '（片方だけたおしても、起こされてしまう…！2体を同じくらいにけずろう！）' : '（ムウが、二人になった！2体とも、たおそう！）');
   ev.fx = { type: 'ability', anim: 'c9m_split', actor: c.id, targets: [c.id, ...(mm ? [mm.id] : [])], side: 'enemy' };
   ev.c9mSplit = { id: c.id, other: mm?.id || null, wake: !!muConf(c, b).wakeOn };
   ev.warn = true;
@@ -338,7 +338,7 @@ function beam(b, c, ev) {
   ev.fx = { type: 'ability', anim: 'c9m_beam', actor: c.id, targets: [t.id], side: 'enemy' };
   if (t.defending) {
     st.blocked++;
-    ev.lines.push(`${t.name}は、身を守って、おかしビームをはね返した！`, `${c.name}「ちぇ〜っ。」`);
+    ev.lines.push(`${t.name}は、身を守って、おかしビームを跳ね返した！`, `${c.name}「ちぇ〜っ。」`);
     ev.c9mBeam = { id: c.id, to: t.id, blocked: true };
     ev.upd.push(t);
     return;

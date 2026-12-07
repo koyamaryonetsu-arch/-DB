@@ -53,7 +53,7 @@ export const MONSTERS_C10C = {
     race: 'spirit', size: 's', flying: true, region: 6,
     resist: { bolt: 0, wind: 1.4, ice: 1.1, fire: 0.8, light: 1.0, dark: 1.0, poison: 0, sleep: 0.4, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_staff', 80] },
     actions: [{ w: 3, id: 'm10c_pf_bolt' }, { w: 2, id: 'm10c_pf_rain', cond: 'notRecent:m10c_pf_rain' }, { w: 1, id: 'attack' }],
-    desc: 'むらさきにゴロゴロ鳴る、小さな雷雲。いなずまをおとしてくる。風がよく効き、雷はまったく効かない。',
+    desc: 'むらさきにゴロゴロ鳴る、小さな雷雲。稲妻をおとしてくる。風がよく効き、雷はまったく効かない。',
   },
   // うき石クラゲ: 小石を かかえて 空に うかぶ クラゲ（新しい 絵）
   c10c_jelly: {
@@ -79,7 +79,7 @@ export const MONSTERS_C10C = {
     race: 'beast', size: 's', hit: 'slash', region: 6,
     resist: { ice: 1.3, bolt: 1.2, blast: 0.8, fire: 1.0, wind: 1.0, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_gi', 80] },
     actions: [{ w: 3, id: 'm10c_ml_drill' }, { w: 2, id: 'm10c_ml_dust', cond: 'notRecent:m10c_ml_dust' }, { w: 1, id: 'attack' }],
-    desc: '大地の下で、星のかけらをほり出すもぐら。つめが、きらきら光る。氷がよく効く。',
+    desc: '大地の下で、星のかけらを掘り出すもぐら。つめが、きらきら光る。氷がよく効く。',
   },
   // みはりランタン: とりでを 見はる 目の ある ランタン（新しい 絵）
   c10c_lamp: {
@@ -87,7 +87,7 @@ export const MONSTERS_C10C = {
     race: 'material', size: 'm', flying: true, hit: 'magic', region: 6,
     resist: { fire: 0.4, ice: 1.35, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.2, poison: 0, sleep: 0, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_helm', 80] },
     actions: [{ w: 3, id: 'm10c_lp_beam' }, { w: 2, id: 'm10c_lp_flare', cond: 'notRecent:m10c_lp_flare' }, { w: 1, id: 'm10c_lp_alarm', cond: 'notRecent:m10c_lp_alarm' }],
-    desc: 'とりでのろうかを見はる、大きな目のランタン。見つけると、ジリリリ！と鳴る。氷がよく効く。',
+    desc: 'とりでのろうかを見張る、大きな目のランタン。見つけると、ジリリリ！と鳴る。氷がよく効く。',
   },
   // とりでのはにわ兵: 第5章の はにわ兵の 色ちがい（こい むらさきの 土）
   c10c_haniwa: {
@@ -131,7 +131,7 @@ export const MONSTERS_C10C = {
       monK: { hp: 0, atk: -0.06 },
     },
     actions: [{ w: 3, id: 'm10k_slab' }, { w: 2, id: 'm10k_spark', cond: 'notRecent:m10k_spark' }, { w: 2, id: 'm10k_flash' }],
-    desc: 'むらさきの軍服に、丸いゴーグル。花のしるしのぼうしの、星くいの一族のたいさ。雷の石ばんで、うき石に雷を落とす。',
+    desc: 'むらさきの軍服に、丸いゴーグル。花のしるしのぼうしの、星くいの一族のたいさ。雷の石板で、うき石に雷を落とす。',
   },
 
   // ── 幕の ボス: アルゴル（星くいの少年。少年の 間。Lv116）──
@@ -165,7 +165,7 @@ export const MONSTERS_C10C = {
       monK: { hp: 0.0055, atk: -0.0034 },
     },
     actions: [{ w: 3, id: 'm10y_cold' }, { w: 2, id: 'm10y_shard', cond: 'notRecent:m10y_shard' }, { w: 2, id: 'm10y_mantle' }],
-    desc: '銀のかみに、こい色のマント。ひたいに、小さな灰色の星。星の光を集める、ふしぎな少年。',
+    desc: '銀のかみに、こい色のマント。ひたいに、小さな灰色の星。星の光を集める、不思議な少年。',
   },
 };
 

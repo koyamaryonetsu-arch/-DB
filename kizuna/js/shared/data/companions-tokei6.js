@@ -13,7 +13,7 @@ export const FRIENDS_TOKEI6 = {
     growth: { hp: 0.95, mp: 1.15, str: 0.8, def: 0.85, agi: 1.1, mag: 1.3, heal: 0.8 },
     learn: [[1, 'mera'], [4, 'm6z_gh_touch'], [9, 'm6z_gh_steal'], [14, 'hyadaruko'], [20, 'm6z_gh_wail']],
     gear: { weapons: [], armor: ['cloth', 'robe'], shield: false, head: false },
-    note: '顔がかいちゅう時計のゆうれい。仲間になると、毎朝、同じ時間に、ボーン…と鳴って起こしてくれる。',
+    note: '顔が懐中時計の幽霊。仲間になると、毎朝、同じ時間に、ボーン…と鳴って起こしてくれる。',
   },
   // せいれい A（1/24）
   bell_sprite: {
@@ -45,7 +45,7 @@ export const FRIENDS_TOKEI6 = {
     growth: { hp: 1.1, mp: 0.8, str: 1.1, def: 1.05, agi: 0.85, mag: 0.95, heal: 0.95 },
     learn: [[1, 'hoimi'], [4, 'm6z_zf_whip'], [9, 'm6z_zf_spore'], [14, 'behoimi'], [20, 'm6z_zf_spring']],
     gear: { weapons: ['whip'], armor: ['cloth'], shield: false, head: 'hat' },
-    note: 'くるくるまいたわか葉の草。仲間になると、雨の日は、わか葉をのばして、かさのかわりになってくれる。',
+    note: 'くるくるまいた若葉の草。仲間になると、雨の日は、若葉をのばして、かさのかわりになってくれる。',
   },
   // 悪魔 B（1/24）
   wind_devil: {
@@ -53,7 +53,7 @@ export const FRIENDS_TOKEI6 = {
     growth: { hp: 0.85, mp: 1.1, str: 0.95, def: 0.8, agi: 1.25, mag: 1.2, heal: 0.6 },
     learn: [[1, 'mera'], [4, 'm6z_wd_key'], [9, 'm6z_wd_wind'], [14, 'medapani'], [20, 'm6z_wd_dark']],
     gear: { weapons: ['dagger'], armor: ['cloth'], shield: false, head: 'hat' },
-    note: 'せなかにねじまきのかぎがささった小あくま。仲間になると、ねる前に、だれかにねじをまいてもらいたがる。',
+    note: '背中にねじまきのかぎがささった小悪魔。仲間になると、ねる前に、だれかにねじをまいてもらいたがる。',
   },
   // ゾンビ B（1/20）
   clock_bones: {

@@ -8,11 +8,11 @@
 // ・バナー: 相談・大がったいの 前ぶれ・けんか・がったい・パニック・カンカン・ひとりばけばけの 前ぶれ／
 //   けいやくの 前ぶれ・けいやく・すいとる・たましいの 前ぶれ・もやした・たましいを とられた・赤く ちらちら・おこった・ふん火の 前ぶれ・ふん火・ひえた
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音（client/battle-ch4.js・client/battle.js に まぜる）
-import { C8_PAIN, C8_PANIC, C8_HADES } from '../shared/data/monsters-c8b.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
-import { el } from './ui/dom.js?v=d60d64b3ee65';
+import { C8_PAIN, C8_PANIC, C8_HADES } from '../shared/data/monsters-c8b.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
+import { el } from './ui/dom.js?v=5fb965d8d3bd';
 // 第2部 第8章 第3幕: マジカメック・初代大魔王クッパード・橋のオノの がめん（battle-c8c.js）
-import { C8C_OWN_TELE, c8cSprite, c8cDraw, c8cPresent } from './battle-c8c.js?v=d60d64b3ee65';
+import { C8C_OWN_TELE, c8cSprite, c8cDraw, c8cPresent } from './battle-c8c.js?v=5fb965d8d3bd';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8a.js の C8A_OWN_TELE に まぜる）
 export const C8B_OWN_TELE = [C8_PAIN, C8_PANIC, C8_HADES, ...C8C_OWN_TELE];
@@ -214,7 +214,7 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   // ペイニックと パニクル
   if (ev.c8bImpLeft?.plot && ev.c8bImpLeft.left > 1) {
     g.audio.sfx('warn');
-    scene.banner('！2ひきが、ひそひそ相談している…強い一撃でじゃましよう！', 'danger');
+    scene.banner('！2ひきが、ひそひそ相談している…強い一撃で邪魔しよう！', 'danger');
   }
   if (ev.c8bImpLeft?.left === 1) {
     g.audio.sfx('warn');
@@ -238,7 +238,7 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8bSoloLeft?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に、ひとりばけばけ…！身を守れ！', 'danger');
+    scene.banner('！次に、一人ばけばけ…！身を守れ！', 'danger');
   }
   if (ev.c8bSolo) {
     scene.shake?.(800, 8);
@@ -247,15 +247,15 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   // ハデロス
   if (ev.c8bContractLeft?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に、たましいのけいやく…！', 'danger');
+    scene.banner('！次に、魂の契約…！', 'danger');
   }
   if (ev.c8bContract) {
     scene.c8bBound = ev.c8bContract.who;
-    scene.banner(`${nameOf(ev.c8bContract.who)}に、けいやくしょがはりついた…！炎でもやせ！`, 'danger');
+    scene.banner(`${nameOf(ev.c8bContract.who)}に、契約しょがはりついた…！炎でもやせ！`, 'danger');
   }
   if (ev.c8bDrain?.left === 0) {
     g.audio.sfx('warn');
-    scene.banner(`！次に、${nameOf(ev.c8bDrain.who)}のたましいがとられる…！`, 'danger');
+    scene.banner(`！次に、${nameOf(ev.c8bDrain.who)}の魂がとられる…！`, 'danger');
   }
   if (ev.c8bBurnt) {
     g.audio.sfx('crit');
@@ -269,7 +269,7 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8bFlicker) {
     g.audio.sfx('warn');
-    scene.banner('！ハデロスのかみの毛が、赤くちらちら…もうすぐおこるぞ！', 'danger');
+    scene.banner('！ハデロスの髪の毛が、赤くちらちら…もうすぐおこるぞ！', 'danger');
   }
   if (ev.c8bAnger) {
     scene.c8bBound = null;
@@ -278,19 +278,19 @@ export function c8bPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8bEruptLeft?.left === 2) {
     g.audio.sfx('warn');
-    scene.banner('！もうすぐ、よみの大ふん火…今のうちに氷で頭をひやせ！', 'danger');
+    scene.banner('！もうすぐ、よみの大噴火…今のうちに氷で頭をひやせ！', 'danger');
   }
   if (ev.c8bEruptLeft?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に、よみの大ふん火…！氷で頭をひやせ！', 'danger');
+    scene.banner('！次に、よみの大噴火…！氷で頭をひやせ！', 'danger');
   }
   if (ev.c8bErupt) {
     scene.shake?.(1000, 10);
-    scene.banner('よみの大ふん火…！', 'danger');
+    scene.banner('よみの大噴火…！', 'danger');
   }
   if (ev.c8bCool) {
     g.audio.sfx('crit');
-    scene.banner('頭がひえた！大ふん火がしぼんだ！', 'combo');
+    scene.banner('頭がひえた！大噴火がしぼんだ！', 'combo');
   }
   c8bMarks(scene);
   // 第8章 第3幕（battle-c8c.js）

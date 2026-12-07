@@ -1,20 +1,20 @@
 // ひみつのダンジョンの マップ（入口の 広間・ふつうの 階・5階ごとの 休み所・宿屋の 階・お店の 階）と、ミドリナ地方の 入口
 // 階の 形は ID（'sd_<階>_<seed>'）だけで きまる（data/secret.js の sdFloorSeed。サーバーと 画面と いっしょに 入った 家族で おなじ）
 // ふつうの 階は テーマごとの 形（第79回。maps/secret-floors.js）で、下り階段を さがす 形
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { MONSTERS } from '../data/monsters.js?v=d60d64b3ee65';
-import { buildThemeLayout } from './secret-floors.js?v=d60d64b3ee65';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d60d64b3ee65';
-import { SD_THEME, sdThemeOf, sdSeedMask } from '../data/secret-themes.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../data/monsters.js?v=5fb965d8d3bd';
+import { buildThemeLayout } from './secret-floors.js?v=5fb965d8d3bd';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=5fb965d8d3bd';
+import { SD_THEME, sdThemeOf, sdSeedMask } from '../data/secret-themes.js?v=5fb965d8d3bd';
 import {
   SD_GATE, SD_NAME, SD_OPEN_FLAG, sdFloorOf, sdRunSeedOf, sdFloorSeed, sdLayoutLv, sdBand, sdEnemyLv, sdPower, ensureSdTable,
   isRestFloor, isGuardFloor, sdGuardian, sdSpecialOf,
-} from '../data/secret.js?v=d60d64b3ee65';
+} from '../data/secret.js?v=5fb965d8d3bd';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // 帰り道の羽を 使おうと した ときの ヒント（第79回: リレミトと みちびきの糸は 入口の 広間へ もどれる）
-const NO_ESCAPE_HINT = 'ひみつのダンジョンでは、リレミトかみちびきの糸で、入口へもどれる';
+const NO_ESCAPE_HINT = '秘密のダンジョンでは、リレミトかみちびきの糸で、入口へもどれる';
 
 // ───────────── ミドリナ地方の 入口（ルミナの町の 南門を 出た 東がわ）─────────────
 export const SD_DOOR = { x: 61, y: 60 };
@@ -27,7 +27,7 @@ export const SD_DOOR_TRIGGERS = [
   { id: 'sd_door', x: SD_DOOR.x, y: SD_DOOR.y, w: 1, h: 1, script: 'sd_door', show: { all: [SD_OPEN_FLAG] } },
 ];
 export const SD_DOOR_SIGNS = [
-  { x: SD_DOOR.x - 2, y: SD_DOOR.y, text: 'ひみつのダンジョン\n終わりのない地下のめいろ。\n家族で何階までもぐれるか、きそおう！' },
+  { x: SD_DOOR.x - 2, y: SD_DOOR.y, text: '秘密のダンジョン\n終わりのない地下のめいろ。\n家族で何階までもぐれるか、きそおう！' },
 ];
 // ダンジョンから 出た ときの 場所（入口の 1つ下）
 export const SD_DOOR_OUT = { map: 'overworld', x: SD_DOOR.x + 0.5, y: SD_DOOR.y + 1.6, dir: 'down' };
@@ -62,7 +62,7 @@ function buildGate() {
     id: SD_GATE, name: `${SD_NAME}　入口`, kind: 'dungeon', indoor: true, bgm: 'secret_rest', dark: false, theme: 'sd_gate',
     w: r.w, h: r.h, tiles: r.tiles, gates: [],
     npcs: [
-      npc('sd_guide', 'ひみつのダンジョンの案内人', [GATE_GUIDE.x, GATE_GUIDE.y], 'sd_guide', 'sd_guide'),
+      npc('sd_guide', '秘密のダンジョンの案内人', [GATE_GUIDE.x, GATE_GUIDE.y], 'sd_guide', 'sd_guide'),
       npc('sd_board', '家族の記録の板', [GATE_BOARD.x, GATE_BOARD.y], 'sd_board', 'sd_board'),
     ],
     chests: [], signs: [], sparkles: [], roofs: [],
@@ -122,7 +122,7 @@ function restFloor(f, base) {
 // ───────────── 宿屋の 階・お店の 階（運で 出る。data/secret.js の sdSpecialOf）─────────────
 // 魔物は 出ない。まん中に 宿屋の 主人 か ふしぎな 商人。下り階段は 休み所と おなじ 所
 export const SPECIAL_KEEPER = { x: 9, y: 6 };
-export const SD_INN_KEEPER = 'ふしぎな宿屋の主人';
+export const SD_INN_KEEPER = '不思議な宿屋の主人';
 function specialFloor(f, base, kind) {
   const r = smallRoom();
   if (kind === 'inn') {
@@ -142,8 +142,8 @@ function specialFloor(f, base, kind) {
   }
   const who = kind === 'inn'
     ? npc('sd_inn', SD_INN_KEEPER, [SPECIAL_KEEPER.x, SPECIAL_KEEPER.y], 'woman', 'sd_inn', { dir: 'down' })
-    : npc('sd_shop', 'ふしぎな商人', [SPECIAL_KEEPER.x, SPECIAL_KEEPER.y], 'merchant', 'sd_shop', { dir: 'down' });
-  const label = kind === 'inn' ? 'ふしぎな宿屋' : 'ふしぎな店';
+    : npc('sd_shop', '不思議な商人', [SPECIAL_KEEPER.x, SPECIAL_KEEPER.y], 'merchant', 'sd_shop', { dir: 'down' });
+  const label = kind === 'inn' ? '不思議な宿屋' : '不思議な店';
   return {
     ...base, bgm: 'secret_rest', dark: false, name: `地下${f}階の${label}`,
     w: r.w, h: r.h, tiles: r.tiles, npcs: [who],

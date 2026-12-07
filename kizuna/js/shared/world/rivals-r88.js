@@ -4,21 +4,21 @@
 //   勝つと 戦った 家族 ぜんいんが その ライバルの 品を 1つずつ（もう 持って いる 人には かわりに 少しの お金）。勝った 記録は 1人ずつ（char.rivals）
 //   負けても お金は へらない（HP・MPも もどる）。何回でも
 // ・試練の番人が 回廊の 案内も する（はじめて 話した ときに 1回。world/job-trials.js の 番人の 話の あと）
-import { RIVAL_HOOKS } from '../data/story-rivals-r88.js?v=d60d64b3ee65';
-import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=d60d64b3ee65';
-import { RIVAL_BY_ID, DOOR_NEED, RIVAL_GOLD_PER_LV, rivalOpen, markRivalWin, rivalEnc, rivalMembers } from '../data/rivals-r88.js?v=d60d64b3ee65';
-import { rivalToday, WEEKDAY_NAMES } from '../data/rivals-r88.js?v=d60d64b3ee65'; // G16班: 曜日で かわる ジムリーダー
+import { RIVAL_HOOKS } from '../data/story-rivals-r88.js?v=5fb965d8d3bd';
+import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=5fb965d8d3bd';
+import { RIVAL_BY_ID, DOOR_NEED, RIVAL_GOLD_PER_LV, rivalOpen, markRivalWin, rivalEnc, rivalMembers } from '../data/rivals-r88.js?v=5fb965d8d3bd';
+import { rivalToday, WEEKDAY_NAMES } from '../data/rivals-r88.js?v=5fb965d8d3bd'; // G16班: 曜日で かわる ジムリーダー
 // G11班: とびらの 名前は shared/rivals-r88.js の doorName（workName は 使わなく なった）
-import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
-import { addItem } from '../stats.js?v=d60d64b3ee65';
-import { ownedIds } from '../gear-r88.js?v=d60d64b3ee65';
-import { workOwned, doorLeft, refreshDoorFlags, rivalPaper, rivalButtons, rewardIds, HALL_NAME, doorName, doorGoods, rivalNeedLack, rivalNeedText } from '../rivals-r88.js?v=d60d64b3ee65';
-import { HALL_ID, roomId, ROOM_START, doorFront } from '../maps/rivals-r88.js?v=d60d64b3ee65';
-import { startFixedBattle, battleSessions } from './battles.js?v=d60d64b3ee65';
-import { partyOf } from './party.js?v=d60d64b3ee65';
-import { setupRivalPhantom } from '../battle-rival-r88.js?v=d60d64b3ee65';
+import { ITEMS } from '../data/items.js?v=5fb965d8d3bd';
+import { addItem } from '../stats.js?v=5fb965d8d3bd';
+import { ownedIds } from '../gear-r88.js?v=5fb965d8d3bd';
+import { workOwned, doorLeft, refreshDoorFlags, rivalPaper, rivalButtons, rewardIds, HALL_NAME, doorName, doorGoods, rivalNeedLack, rivalNeedText } from '../rivals-r88.js?v=5fb965d8d3bd';
+import { HALL_ID, roomId, ROOM_START, doorFront } from '../maps/rivals-r88.js?v=5fb965d8d3bd';
+import { startFixedBattle, battleSessions } from './battles.js?v=5fb965d8d3bd';
+import { partyOf } from './party.js?v=5fb965d8d3bd';
+import { setupRivalPhantom } from '../battle-rival-r88.js?v=5fb965d8d3bd';
 // 番人の 話（TRIAL_HOOKS.keeper）を 先に 入れて おく
-import './job-trials.js?v=d60d64b3ee65';
+import './job-trials.js?v=5fb965d8d3bd';
 
 const note = (text) => ['say', null, text];
 const keeper = (text) => ['say', TRIAL_KEEPER, text];
@@ -49,7 +49,7 @@ export async function doorTalk(run, work) {
   if (left > 0) {
     steps.push(
       note(`${name}のとびらだ。\nとびらは、光っていない…`),
-      note(`${goods}の品を、あと${left}つ集めると開く。\n（今は${workOwned(c, work)}つ。ふくろ・預かり所・装備している品を数える）`),
+      note(`${goods}の品を、あと${left}つ集めると開く。\n（今は${workOwned(c, work)}つ。袋・預かり所・装備している品を数える）`),
     );
     if (changed) steps.push(['sync']);
     return run.runSteps(steps);
@@ -111,15 +111,15 @@ export async function rivalBattle(run, id) {
   const w = run.world;
   const c = run.init.char;
   const rv = RIVAL_BY_ID[id];
-  if (!rv || !rivalOpen(c, id)) return run.runSteps([note('…今は、ちょうせんできないようだ。')]);
-  if (rivalNeedLack(c, rv)) return run.runSteps([note(`…今は、ちょうせんできないようだ。\n（${rivalNeedText(c, rv)}）`)]); // G15班: 竜王のひ孫
+  if (!rv || !rivalOpen(c, id)) return run.runSteps([note('…今は、挑戦できないようだ。')]);
+  if (rivalNeedLack(c, rv)) return run.runSteps([note(`…今は、挑戦できないようだ。\n（${rivalNeedText(c, rv)}）`)]); // G15班: 竜王のひ孫
   if (!rivalToday(rv, w.now())) return run.runSteps([note(`今日は、${rv.name}はいないようだ。\n（${WEEKDAY_NAMES[rv.day]}曜日に来よう）`)]); // G16班: 曜日の ジムリーダー
   gatherFamily(run);
   const others = run.everyone.filter((m) => m !== run.init).map((m) => m.char.name);
   const front = doorFront(rv.work) || { x: 7.5, y: 3.6 };
   await run.runSteps([
     ['sfx', 'door'], ['fade', 'out'], ['teleport', roomId(rv.work), ROOM_START.x, ROOM_START.y, 'up'], ['fade', 'in'],
-    note(`とびらの中は、ふしぎな光につつまれた部屋だった。${others.length ? `\n${others.join('と')}も、いっしょに来てくれた！` : ''}`),
+    note(`とびらの中は、不思議な光につつまれた部屋だった。${others.length ? `\n${others.join('と')}も、いっしょに来てくれた！` : ''}`),
     ['sfx', 'encounter'],
   ]);
   if (run.aborted || !(await flushOk(run))) return;
@@ -145,10 +145,10 @@ export async function rivalBattle(run, id) {
     return run.runSteps([
       ...back,
       note(`気がつくと、${HALL_NAME}でたおれていた…。\n（お金はへっていない。HPとMPはもどった）`),
-      note('まぼろしの大技は、前ぶれのあとに来る。\n身を守ると、たえられるかもしれない。'),
+      note('まぼろしの大技は、前触れのあとに来る。\n身を守ると、たえられるかもしれない。'),
     ]);
   }
-  return run.runSteps([...back, note('戦いが止まったようだ。\nまた、ちょうせんしよう。')]);
+  return run.runSteps([...back, note('戦いが止まったようだ。\nまた、挑戦しよう。')]);
 }
 
 // ───────────── 試練の番人の 案内（はじめての 1回）─────────────

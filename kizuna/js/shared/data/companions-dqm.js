@@ -11,7 +11,7 @@
 // ・gear: 装備（companions.js の RACE_GEAR を うわがき）
 // companions.js が まぜる。ここは ポケモンの ほのおの魔物（companions-pokemon.js）だけ import する
 
-import { FIRE_KIN } from './companions-pokemon.js?v=d60d64b3ee65';
+import { FIRE_KIN } from './companions-pokemon.js?v=5fb965d8d3bd';
 
 const Q = (o) => ({ rate: 0, breedOnly: true, recipeOnly: true, ...o });
 
@@ -38,7 +38,7 @@ export const FRIENDS_DQM = {
     rank: 'A', after: 'mandra', names: ['ローズ', 'バラひめ', 'いばら', 'ルージュ'],
     growth: { hp: 1.15, mp: 1.05, str: 1.25, def: 1.0, agi: 1.25, mag: 1.15, heal: 0.85 },
     learn: [[1, 'dq_rose_whip'], [4, 'm_root_heal'], [8, 'dq_rose_charm'], [13, 'm_pollen'], [18, 'behoimi'], [24, 'dq_rose_storm'], [32, 'manusa']],
-    note: 'バラの女王。いばらのムチと、まどわすかおりで戦う。',
+    note: 'バラの女王。茨のムチと、まどわすかおりで戦う。',
   }),
   yggdra_child: Q({
     rank: 'S', after: 'venusaur', names: ['ユグ', 'こずえ', 'みどりの', 'せかいじゅ'],
@@ -46,7 +46,7 @@ export const FRIENDS_DQM = {
     learn: [[1, 'm_root_heal'], [3, 'hoimi'], [8, 'm_branch_whip'], [12, 'behoimi'], [18, 'dq_yggdra_leaf'], [24, 'behomara'], [30, 'dq_world_tree'], [38, 'sg_behoma']],
     // 頭に 若葉の かんむり: ぼうしは かぶれない
     gear: { head: false },
-    note: 'せかいじゅの子ども。仲間を回復し、生き返らせる力をもつ。',
+    note: '世界じゅの子ども。仲間を回復し、生き返らせる力をもつ。',
   }),
   // ───── ゾンビ系 ─────
   lantern_ghost: Q({
@@ -63,7 +63,7 @@ export const FRIENDS_DQM = {
     learn: [[1, 'm_darkslash'], [4, 'chikaratame'], [8, 'm_glare'], [13, 'tamashii'], [18, 'ms_soul'], [24, 'dq_bone_king'], [32, 'sm_jigo']],
     // 金の かんむり: かぶとは かぶれない
     gear: { head: false },
-    note: 'ほねの国の王さま。闇の剣と、ほねの王のいかりで戦う。',
+    note: 'ほねの国の王様。闇の剣と、ほねの王のいかりで戦う。',
   }),
   // ───── せいれい系 ─────
   koyomi_spirit: Q({
@@ -72,7 +72,7 @@ export const FRIENDS_DQM = {
     learn: [[1, 'hoimi'], [4, 'mera'], [8, 'dq_spring_breeze'], [13, 'dq_summer_sun'], [18, 'dq_winter_snow'], [24, 'behomara'], [30, 'dq_seasons'], [38, 'zao']],
     note: '四季をめぐらせるせいれい。回復と、季節の力の技を使う。',
     // 図鑑・酒場の うわさの ヒント（素材配合。companions.js の recipeHint）
-    hint: '四季のこよみ ＋ せいれい系2ひき',
+    hint: '四季のこよみ ＋ 精霊系2ひき',
   }),
   // ───── 物質系 ─────
   killer_karakuri: Q({

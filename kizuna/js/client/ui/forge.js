@@ -8,29 +8,29 @@
 //             ただし 生まれ変わりの もとに なる 店の 武器（銅の剣 など 5つ）は 出して、れん金がまの レシピを 見せる
 //             （第36回: かくさない。知らない 人には、本だな・メモ・親方で わかると 出す）
 //             →「〇〇にきたえるには〇〇がいる。きたえるか？」→ カン！カン！カン！
-import { sourcesFlow } from './sources.js?v=d60d64b3ee65';
-import { salvageOf } from '../../shared/data/salvage.js?v=d60d64b3ee65';
-import { el, esc } from './dom.js?v=d60d64b3ee65';
-import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=d60d64b3ee65';
-import { request } from './shop.js?v=d60d64b3ee65';
-import { rankText } from './info.js?v=d60d64b3ee65';
-import { rareNameHtml } from './rarity.js?v=d60d64b3ee65';
-import { ITEMS } from '../../shared/data/items.js?v=d60d64b3ee65';
-import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=d60d64b3ee65';
-import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=d60d64b3ee65';
+import { sourcesFlow } from './sources.js?v=5fb965d8d3bd';
+import { salvageOf } from '../../shared/data/salvage.js?v=5fb965d8d3bd';
+import { el, esc } from './dom.js?v=5fb965d8d3bd';
+import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=5fb965d8d3bd';
+import { request } from './shop.js?v=5fb965d8d3bd';
+import { rankText } from './info.js?v=5fb965d8d3bd';
+import { rareNameHtml } from './rarity.js?v=5fb965d8d3bd';
+import { ITEMS } from '../../shared/data/items.js?v=5fb965d8d3bd';
+import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=5fb965d8d3bd';
+import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=5fb965d8d3bd';
 // 第88回: 生まれ変わりの 条件（竜神の玉を 持つ など。shared/gear-r88.js）
-import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=d60d64b3ee65';
-import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=d60d64b3ee65';
-import { hasPot, knowsRecipe, insText } from '../../shared/data/alchemy.js?v=d60d64b3ee65';
-import { bindAlchemy } from './alchemy.js?v=d60d64b3ee65';
-import { computeStats, itemCount } from '../../shared/stats.js?v=d60d64b3ee65';
-import { boardIconURL } from '../render/boards.js?v=d60d64b3ee65';
+import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=5fb965d8d3bd';
+import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=5fb965d8d3bd';
+import { hasPot, knowsRecipe, insText } from '../../shared/data/alchemy.js?v=5fb965d8d3bd';
+import { bindAlchemy } from './alchemy.js?v=5fb965d8d3bd';
+import { computeStats, itemCount } from '../../shared/stats.js?v=5fb965d8d3bd';
+import { boardIconURL } from '../render/boards.js?v=5fb965d8d3bd';
 
 const BONUS_NAMES = { str: '力', def: '身の守り', agi: '素早さ', mag: '攻撃魔力', heal: '回復魔力', hp: '最大HP', mp: '最大MP' };
 
 const HINTS = {
   craft: '素材とゴールドで、店では売っていない装備を作る。\n物語が進むと、作れる物がふえる。',
-  upgrade: `店では買えない装備（★2から）をきたえる。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、きたえられない。\nきたえられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\nれん金がまで同じ装備を2つ合わせると、回数がふえる。\n上限まできたえると、限界の石で限界とっぱ（★3まで）。`,
+  upgrade: `店では買えない装備（★2から）をきたえる。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、きたえられない。\nきたえられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n錬金がまで同じ装備を2つ合わせると、回数がふえる。\n上限まできたえると、限界の石で限界突破（★3まで）。`,
   salvage: 'いらない装備（★2から）を分解して、素材にもどす。\nきたえる時に使う素材が手に入る。\n店の品（★1）・ボスの品・装備している物は分解できない。',
   exit: '',
 };
@@ -64,8 +64,8 @@ function costBlock(game, cost) {
 
 export async function forgeUI(game, data) {
   bindAlchemy(game);
-  const ct = new Counter(game, { title: data.name || 'ふしぎなかじ屋', keeper: data.keeper || 'かじ屋', icon: boardIconURL('smith') });
-  let line = data.hello || 'ここはふしぎなかじ屋だ。\n今日は何をする？';
+  const ct = new Counter(game, { title: data.name || '不思議な鍛冶屋', keeper: data.keeper || '鍛冶屋', icon: boardIconURL('smith') });
+  let line = data.hello || 'ここは不思議な鍛冶屋だ。\n今日は何をする？';
   // 第32回: れん金がまを もらう・れん金の コツを 教わる（world/alchemy.js の forgePotGift）
   if (data.gift) {
     await ct.say(data.gift);
@@ -103,7 +103,7 @@ export async function forgeUI(game, data) {
 
 // ───────────── 第64回 ⑥b: 分解する（ふくろの 装備 → 素材。data/salvage.js）─────────────
 async function salvageLoop(game, ct) {
-  let line = 'どれを分解する？\n（ふくろの装備だけ。店の品は分解できない）';
+  let line = 'どれを分解する？\n（袋の装備だけ。店の品は分解できない）';
   let idx = 0;
   while (!ct.closed) {
     const list = (game.me.items || []).filter((e) => e.n > 0 && salvageOf(e.id));
@@ -258,10 +258,10 @@ function upgradeBox(game, cand) {
     box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: `${it.name} → ${to}` }), el('span', { class: 'rk', text: rankText(cand.id) })));
     if (cand.who) box.append(el('div', { class: 'small muted', text: `${cand.whoName}が装備している` }));
     const how = !hasPot(game.me)
-      ? 'カモメ港へ行くと、どこかのかじ屋で「れん金がま」をもらえる。\nかまに入れると、生まれ変わるぞ。'
+      ? 'カモメ港へ行くと、どこかの鍛冶屋で「錬金がま」をもらえる。\nかまに入れると、生まれ変わるぞ。'
       : knowsRecipe(game.me, x.id)
-        ? `れん金がまに「${insText([x.from, x.mat, 'star_shard'])}」を入れると、${to}に生まれ変わる！`
-        : 'れん金がまで、星のかけらと何かを合わせると、生まれ変わる。\n作り方は、本だな・れん金のメモ・かじ屋の親方からわかるぞ。';
+        ? `錬金がまに「${insText([x.from, x.mat, 'star_shard'])}」を入れると、${to}に生まれ変わる！`
+        : '錬金がまで、星のかけらと何かを合わせると、生まれ変わる。\n作り方は、本棚・錬金のメモ・鍛冶屋の親方からわかるぞ。';
     box.append(el('div', { class: 'small forge-reborn forge-seed', style: { whiteSpace: 'pre-line' }, text: `店の品なので、きたえられない。\n…でも、${it.name}が、かすかに光っている。\n${how}` }));
     return box;
   }
@@ -270,11 +270,11 @@ function upgradeBox(game, cand) {
   box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: title }), el('span', { class: 'rk', text: rankText(cand.id) })));
   if (!cost) {
     if (cand.who) box.append(el('div', { class: 'small muted', text: `${cand.whoName}が装備している` }));
-    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上はきたえられない。\n（この装備は+${maxPlus(cand.id)}まで。ランクが高い装備ほど、たくさんきたえられる。れん金がまで同じ装備を2つ合わせると、ふやせる）` : 'これはきたえられない。' }));
+    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上はきたえられない。\n（この装備は+${maxPlus(cand.id)}まで。ランクが高い装備ほど、たくさんきたえられる。錬金がまで同じ装備を2つ合わせると、ふやせる）` : 'これはきたえられない。' }));
     return box;
   }
   if (cost.reborn) {
-    box.append(el('div', { class: 'detail forge-reborn', text: `${it.name}が、ふしぎな光をはなっている…。\nもう1回きたえると、${ITEMS[cost.to]?.name || '新しい武器'}に生まれ変わる！` }));
+    box.append(el('div', { class: 'detail forge-reborn', text: `${it.name}が、不思議な光をはなっている…。\nもう1回きたえると、${ITEMS[cost.to]?.name || '新しい武器'}に生まれ変わる！` }));
     // 第88回: 生まれ変わる 条件
     if (cost.need) {
       const lack = rebirthNeedLack(game.me, cost.need);
@@ -285,7 +285,7 @@ function upgradeBox(game, cand) {
   }
   // きたえられる 回数（ランクで きまる ＋ れん金で ふやした 回数）。生まれ変わる 武器は 上限を こえても きたえられる
   // 第65回: 上限まで きたえて ある → 限界とっぱ（★1〜★3）
-  if (cost.limit) box.append(el('div', { class: 'detail forge-reborn', text: `上限（+${it.plus || 0}）まで。限界の石で★${cost.lb}にできるぞ！\n${cost.lb === 1 ? '★1からは、れん金の効果を2つつけられる。' : 'もう1回きたえたぶん強くなる。'}` }));
+  if (cost.limit) box.append(el('div', { class: 'detail forge-reborn', text: `上限（+${it.plus || 0}）まで。限界の石で★${cost.lb}にできるぞ！\n${cost.lb === 1 ? '★1からは、錬金の効果を2つつけられる。' : 'もう1回きたえたぶん強くなる。'}` }));
   else box.append(el('div', { class: 'small muted forge-limit', text: cost.over
     ? `この装備は+${maxPlus(cand.id)}まで…のはずだが、\nまだきたえられそうだ。（今は+${it.plus || 0}）`
     : `この装備は+${maxPlus(cand.id)}まできたえられる。（今は+${it.plus || 0}）` }));
@@ -386,7 +386,7 @@ async function upgradeLoop(game, ct) {
     }
     const yes = await ct.ask(cost.reborn
       ? `${it.name}をもう1回きたえるには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\n…何かが起こりそうだ。きたえるか？`
-      : cost.limit ? `${it.name}を限界とっぱ（★${cost.lb}）するには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\nとっぱするか？`
+      : cost.limit ? `${it.name}を限界突破（★${cost.lb}）するには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\n突破するか？`
       : `${it.name}を+${cost.n}にきたえるには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\nきたえるか？`);
     if (ct.closed) return;
     if (yes !== 0) {

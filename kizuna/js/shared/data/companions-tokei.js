@@ -18,7 +18,7 @@ export const FRIENDS_TOKEI = {
     growth: { hp: 0.95, mp: 1.0, str: 1.05, def: 0.85, agi: 1.3, mag: 1.1, heal: 0.7 },
     learn: [[1, 'm_tackle'], [4, 'm6t_sb_punch'], [9, 'm6t_sb_scare'], [14, 'medapani'], [20, 'm6t_sb_jump']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: 'hat' },
-    note: 'ばねでとび出すピエロの箱。仲間になると、ねている人をおどかして、起こしてくれる。',
+    note: 'ばねで飛び出すピエロの箱。仲間になると、ねている人をおどかして、起こしてくれる。',
   },
   killer: {
     rate: 1 / 18, names: ['キラッチ', 'ドーン', 'バレット', 'くろまる'],

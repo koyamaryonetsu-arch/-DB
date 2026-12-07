@@ -18,12 +18,12 @@
 //   LINE の 1通（LINE_MAX）を こえる ときは 2通、3通…に 分ける（splitCode）:
 //     KIZUNA-5-P1/2-<まとめの しるし 8もじ>-<きれはしの 文字数 36進>-<きれはし>  … どの じゅんで はりつけても、そろえば 読める
 // KIZUNA-1〜4 も ずっと 読める
-import { repairChar, upgradeSave, SAVE_VERSION } from './save.js?v=d60d64b3ee65';
-import { dropGoneFamily } from '../data/wagon.js?v=d60d64b3ee65';
-import { packFeats, unpackFeats } from './phantom.js?v=d60d64b3ee65';
-import { MAPS } from '../maps/index.js?v=d60d64b3ee65';
-import { cmPack, cmUnpack, toB64u, fromB64u, crc32, packExplored, unpackExplored } from './transfer-pack.js?v=d60d64b3ee65';
-import { PRIME_5 } from './transfer-prime.js?v=d60d64b3ee65';
+import { repairChar, upgradeSave, SAVE_VERSION } from './save.js?v=5fb965d8d3bd';
+import { dropGoneFamily } from '../data/wagon.js?v=5fb965d8d3bd';
+import { packFeats, unpackFeats } from './phantom.js?v=5fb965d8d3bd';
+import { MAPS } from '../maps/index.js?v=5fb965d8d3bd';
+import { cmPack, cmUnpack, toB64u, fromB64u, crc32, packExplored, unpackExplored } from './transfer-pack.js?v=5fb965d8d3bd';
+import { PRIME_5 } from './transfer-prime.js?v=5fb965d8d3bd';
 
 const PREFIX = 'KIZUNA-2-';
 const PREFIX_V1 = 'KIZUNA-1-';
@@ -423,8 +423,8 @@ export function joinParts(text) {
     const chunk = text.slice(mk.index + mk[0].length, end).match(/^[A-Za-z0-9_-]*/)[0];
     const i = Number(mk[1]), n = Number(mk[2]);
     if (!(n >= 1 && i >= 1 && i <= n)) return { bad: 'コードがこわれているみたい' };
-    if (chunk.length < len) return { bad: `${i}つめのコードが、とちゅうで切れています。最後まで全部コピーしてね` };
-    if ((total && n !== total) || (gid && mk[3] !== gid)) return { bad: 'ちがう引っこしコードがまざっています。同じキャラのコードだけをはりつけてね' };
+    if (chunk.length < len) return { bad: `${i}つめのコードが、途中で切れています。最後まで全部コピーしてね` };
+    if ((total && n !== total) || (gid && mk[3] !== gid)) return { bad: 'ちがう引っ越しコードがまざっています。同じキャラのコードだけをはりつけてね' };
     total = n;
     gid = mk[3];
     parts.set(i, chunk.slice(0, len));
@@ -435,7 +435,7 @@ export function joinParts(text) {
     return { have, total, reason: `${total}つに分かれたコードの、${have.join('・')}つめを読みました。あと${left}つです` };
   }
   const code = Array.from({ length: total }, (_, i) => parts.get(i + 1)).join('');
-  if (crc32(utf8(code)) !== gid) return { bad: 'コードがとちゅうで切れているみたい。それぞれのコードを、最後まで全部コピーしてね' };
+  if (crc32(utf8(code)) !== gid) return { bad: 'コードが途中で切れているみたい。それぞれのコードを、最後まで全部コピーしてね' };
   return { code };
 }
 
@@ -444,7 +444,7 @@ function parseV5(code) {
   if (!m) return { bad: 'コードがこわれているみたい' };
   const n = parseInt(m[2], 36);
   const data = code.slice(m[0].length).match(/^[A-Za-z0-9_-]*/)[0];
-  if (data.length < n) return { bad: 'コードがとちゅうで切れています。最後まで全部コピーしてね' };
+  if (data.length < n) return { bad: 'コードが途中で切れています。最後まで全部コピーしてね' };
   let bytes;
   try {
     bytes = cmUnpack(fromB64u(data.slice(0, n)), 4000000, prime());
@@ -481,7 +481,7 @@ export function parseCode(text) {
   const v1 = code.startsWith(PREFIX_V1);
   const v3 = code.startsWith(PREFIX_V3);
   const v4 = code.startsWith(PREFIX_V4);
-  if (!v1 && !v3 && !v4 && !code.startsWith(PREFIX)) return { ok: false, reason: '引っこしコードではないみたい' };
+  if (!v1 && !v3 && !v4 && !code.startsWith(PREFIX)) return { ok: false, reason: '引っ越しコードではないみたい' };
   const rest = code.slice(PREFIX.length);
   const dash = rest.indexOf('-');
   if (dash !== 8) return { ok: false, reason: 'コードがこわれているみたい' };
@@ -489,9 +489,9 @@ export function parseCode(text) {
   try {
     json = v1 ? fromBase64(rest.slice(dash + 1)) : unpack(rest.slice(dash + 1));
   } catch {
-    return { ok: false, reason: 'コードがとちゅうで切れているみたい。全部コピーしてね' };
+    return { ok: false, reason: 'コードが途中で切れているみたい。全部コピーしてね' };
   }
-  if (hash(json) !== rest.slice(0, 8)) return { ok: false, reason: 'コードがとちゅうで切れているみたい。全部コピーしてね' };
+  if (hash(json) !== rest.slice(0, 8)) return { ok: false, reason: 'コードが途中で切れているみたい。全部コピーしてね' };
   return finishParse(json, v3 ? unslimChar : v4 ? unslimChar4 : null);
 }
 

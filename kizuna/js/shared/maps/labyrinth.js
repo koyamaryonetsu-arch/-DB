@@ -6,12 +6,12 @@
 // ・どの 階も 馬車が いっしょに 入れる（wagon: true。広い 通路。data/wagon.js の wagonMapOk）
 // ・みちびきの糸・帰り道の羽は 使える（長いので）。糸は 砂の海の 小島へ もどる（world/escape.js の 出口さがし）
 // ・たのまれごとの 人（ほかの 町）も ここで マップに 足す（attachLab。maps/index.js から よぶ）
-import { T, parseRows, TILE_INFO } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { PLACES } from './overworld.js?v=d60d64b3ee65';
-import { NORTH_PLACES } from './north.js?v=d60d64b3ee65';
-import { PORT } from './sea.js?v=d60d64b3ee65';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=d60d64b3ee65';
+import { T, parseRows, TILE_INFO } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { PLACES } from './overworld.js?v=5fb965d8d3bd';
+import { NORTH_PLACES } from './north.js?v=5fb965d8d3bd';
+import { PORT } from './sea.js?v=5fb965d8d3bd';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const LAB_OPEN_FLAG = 'c4_clear'; // 古代都市の 門が 出てくる（第4章クリア）
@@ -39,8 +39,8 @@ export const LAB_NAMES = [
 ];
 // 階の 見どころ（地図・テスト・README）
 export const LAB_SIGHTS = [
-  '休み所・転送の門・地下への大かいだん', '石の大通りとかべ画（古代都市の話）', '2つの石のスイッチととびら', '休み所（1つ目）', '流れる砂の川',
-  'スフィンクスのなぞと宝物庫', '休み所（2つ目）と迷子の探検家', 'くらやみの通路', '古代の番兵', '休み所（3つ目）と竜のほね', 'ねむれる古竜オルドラ',
+  '休み所・転送の門・地下への大階段', '石の大通りとかべ画（古代都市の話）', '2つの石のスイッチととびら', '休み所（1つ目）', '流れる砂の川',
+  'スフィンクスのなぞと宝物庫', '休み所（2つ目）と迷子の探検家', '暗闇の通路', '古代の番兵', '休み所（3つ目）と竜のほね', 'ねむれる古竜オルドラ',
 ];
 
 // ───────────── タイルの 文字 ─────────────
@@ -461,7 +461,7 @@ function buildLabMaps() {
     b2.gates.push({ x: p.x, y: p.y, closed: T.ANC_DOOR, open: T.RUIN_FLOOR, flag: LAB_FLAGS.door2 });
     b2.actions.push({ x: p.x, y: p.y, script: 'lab_b2_door', show: { not: [LAB_FLAGS.door2] } });
   }
-  b2.signs.push({ ...P2.sign, text: '石の文字ばんに、こう書いてある。\n「東と西の石を、同じ時にふめ。\nひとりの者には、とびらは開かぬ」' });
+  b2.signs.push({ ...P2.sign, text: '石の文字ばんに、こう書いてある。\n「東と西の石を、同じ時にふめ。\n一人の者には、とびらは開かぬ」' });
   // 地下4階: 流れる 砂の 川・古代の 鉄木（たのまれごと）
   const b4 = maps.lab_b4, P4 = FLOOR_POS[4];
   b4.signs.push({ ...P4.sign, text: '石の文字ばんに、こう書いてある。\n「砂の川は、東へ流れる。\n北へもどす流れと、南へわたす流れあり。\n流れの先を、よく見よ」' });

@@ -5,9 +5,9 @@
 // ・コマンド: なぞが 出て いる 間は いちばん 上に「こたえる」（えらぶと 3つの 答え）・メカの 戦いでは「ひっくり返す」
 // ・ナゾカケ: なぞの守り（青い まく）・休み（うーむ）。メカ: 目が回る（え の コマ 2・3。ぐるぐる）・ポチッとねの ねらい
 // スマホの たて（390×844）でも 読める（文字は 2行まで おりかえす）
-import { C9C_NAZOKAKE, C9C_HIKKURI } from '../shared/data/monsters-c9c.js?v=d60d64b3ee65';
-import { ANSWER, FLIP } from '../shared/data/abilities-c9c.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
+import { C9C_NAZOKAKE, C9C_HIKKURI } from '../shared/data/monsters-c9c.js?v=5fb965d8d3bd';
+import { ANSWER, FLIP } from '../shared/data/abilities-c9c.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C9C_OWN_TELE = [C9C_NAZOKAKE, C9C_HIKKURI];
@@ -94,7 +94,7 @@ export function sandHtml(c) {
   if (c?.sMax == null) return '';
   const on = Math.max(0, c.sGrains || 0);
   const gr = `<span class="on">${'●'.repeat(on)}</span><span class="off">${'○'.repeat(Math.max(0, c.sMax - on))}</span>`;
-  const tx = c.sDizzy ? '目が回っている！今だ！' : c.sBoom ? '落ちきった！ばくはつする！' : on <= (c.sDizzyAt ?? 2) ? '今だ！ひっくり返せ！' : `のこり${on}つぶ`;
+  const tx = c.sDizzy ? '目が回っている！今だ！' : c.sBoom ? '落ちきった！爆発する！' : on <= (c.sDizzyAt ?? 2) ? '今だ！ひっくり返せ！' : `のこり${on}つぶ`;
   return `<span class="glass">砂時計</span><span class="gr">${gr}</span><span class="tx">${tx}</span>`;
 }
 function sandCls(c) {
@@ -183,7 +183,7 @@ export function c9cDraw(scene, x, m, c, px, py, w, h, base) {
       x.arc(px + w / 2, py + h / 2, Math.min(w, h) * 0.55, 0, Math.PI * 2);
       x.stroke();
       x.globalAlpha = base;
-      tag(x, px + w / 2, py + h + 4, 'ばくはつする！ひっくり返すか防御！', base, '#3a0a1a', '#ffd06a', 120);
+      tag(x, px + w / 2, py + h + 4, '爆発する！ひっくり返すか防御！', base, '#3a0a1a', '#ffd06a', 120);
     }
     if (c.sPochi) {
       const nm = scene.c?.get?.(c.sPochi)?.name || '';
@@ -201,12 +201,12 @@ export function c9cPresent(scene, ev) {
   if (ev.c9zRiddle) warn(ev.c9zRiddle.hard ? '！むずかしいなぞだ…「こたえる」で答えよう！' : '！なぞが出た！「こたえる」で答えよう！');
   if (ev.c9zAnswer) {
     // 第110回 M班: soft … なぞの 守りも さかさまも ない 形
-    if (ev.c9zAnswer.ok) good(ev.c9zAnswer.soft ? 'せいかい！ナゾカケが考えこんだ！' : 'せいかい！なぞの守りが消えた！', 'sparkle');
+    if (ev.c9zAnswer.ok) good(ev.c9zAnswer.soft ? 'せいかい！ナゾカケが考え込んだ！' : 'せいかい！なぞの守りが消えた！', 'sparkle');
     else warn(ev.c9zAnswer.soft ? 'ちがう…！' : 'ちがう…！頭がさかさまに…');
   }
   if (ev.c9zTimeout) { scene.shake?.(700, 8); warn(`時間切れ！答えは『${ev.c9zTimeout.answer}』だった…`); }
   if (ev.c9zDown) { showTop(scene, '', 'c9c-top'); good('なぞの番人に、みとめられた！', 'sparkle'); }
-  if (ev.c9sEmpty) { scene.shake?.(300, 3); warn('！砂が落ちきった！次はばくはつ！'); }
+  if (ev.c9sEmpty) { scene.shake?.(300, 3); warn('！砂が落ちきった！次は爆発！'); }
   if (ev.c9sBoom) scene.shake?.(1000, 12);
   if (ev.c9sFlip) {
     if (ev.c9sFlip.dizzy) good('目を回した！今のうちにたたみかけろ！', 'sparkle');
@@ -234,7 +234,7 @@ export function c9cCmdItems(scene, a) {
   if (m && (a.abilities || []).includes(FLIP)) {
     const low = (m.sGrains ?? 9) <= (m.sDizzyAt ?? 2);
     items.push({ html: `<span class="dual-cmd">ひっくり返す</span>${low ? '<span class="tag">今だ！</span>' : ''}`, value: 'c9cflip', cls: 'k-dual' });
-    info = m.sBoom ? '砂が落ちきった！「ひっくり返す」か「防御」で、ばくはつにそなえよう。'
+    info = m.sBoom ? '砂が落ちきった！「ひっくり返す」か「防御」で、爆発にそなえよう。'
       : low ? '砂が少ない！今「ひっくり返す」と、中の3人の目が回る！'
         : `砂のこり ${m.sGrains}つぶ。砂が2つぶ以下になってから「ひっくり返す」と、目を回せる（早すぎると、はんげき）。`;
   }

@@ -9,7 +9,7 @@
 //   seed = r（12ビット・1〜4095）<< 19 | たしかめの 数（6ビット）<< 13 | mask（13ビット）
 //   前の 版の seed（でたらめな 数）は たしかめの 数が 合わないので mask 0（だれにでも 出る テーマだけ）
 // ・番人の 階・ごほうび・魔物の 強さ・宝箱の 中み・階の 数は かえない（見た目と 形と せりふだけ）
-import { makeRng } from '../rng.js?v=d60d64b3ee65';
+import { makeRng } from '../rng.js?v=5fb965d8d3bd';
 
 // shape … 形の 作り方（maps/secret-floors.js）/ color … 色（render/themes.js の テーマ。null は 10階ごとの 色）
 // dark … くらい 階か（undefined は 10階ごとの きまり）/ need … 行った ことの ある しるしの フラグ（null は だれにでも）
@@ -27,13 +27,13 @@ export const SD_THEMES = [
     craft: '宝箱はたくさん作ったが、中みを入れわすれたんじゃ。',
   },
   {
-    id: 'teatime', label: '魔物が休けい中の階', need: null, shape: 'cave', color: null,
-    signs: ['休けい中。戦いは、あとでね。'],
+    id: 'teatime', label: '魔物が休憩中の階', need: null, shape: 'cave', color: null,
+    signs: ['休憩中。戦いは、あとでね。'],
     craft: '魔物たちにも、休む所がいると思ってな。',
   },
   {
     id: 'craft', label: '作りかけの階', need: null, shape: 'grid', color: null,
-    signs: ['工事中。足もとに気をつけてね。', 'この先、まだ作っていません。', 'ここに池を作るよてい。'],
+    signs: ['工事中。足元に気をつけてね。', 'この先、まだ作っていません。', 'ここに池を作るよてい。'],
     craft: '前のダンジョンのあまった材料で作ったんじゃ。',
   },
   // ───── 行った ことの ある ダンジョンを まねた 階（bit … mask の ビット）─────
@@ -75,7 +75,7 @@ export const SD_THEMES = [
   {
     id: 'clock', bit: 7, label: '歯車の階', from: '止まった時計塔', need: 'c6_tower', shape: 'grid', color: 'tokei', dark: false,
     signs: ['この時計、3分すすんでいます。', '歯車にのると、はこばれます。'],
-    craft: '時計塔をまねたが、時こくを合わせわすれたわい。',
+    craft: '時計塔をまねたが、時刻を合わせわすれたわい。',
   },
   {
     id: 'canal', bit: 8, label: '流れるプールの階', from: 'みどりの水の神殿', need: 'c7_temple', shape: 'grid', color: 'c7_temple', dark: false,
@@ -84,7 +84,7 @@ export const SD_THEMES = [
   },
   {
     id: 'kotatsu', bit: 9, label: 'こたつの階', from: '氷の竜の城', need: 'c7_icecastle', shape: 'hall', color: 'c7i_castle', dark: false,
-    signs: ['こたつ。入ると出られなくなります。', 'まん中で、ひと休みどうぞ。'],
+    signs: ['こたつ。入ると出られなくなります。', '真ん中で、一休みどうぞ。'],
     craft: '氷の城は寒かったからの。こたつを置いたんじゃ。',
   },
   {
@@ -98,9 +98,9 @@ export const SD_THEMES = [
     craft: '青い火の神殿をまねたんじゃ。道は…たぶんある。',
   },
   {
-    id: 'fort', bit: 12, label: '動くゆかの階', from: 'くろがねの空中ようさい', need: 'c8_fortress', shape: 'grid', color: 'c8c_iron', dark: false,
-    signs: ['ゆかが勝手に動きます。ごめんね。', 'ようさいのあまり物、使っています。'],
-    craft: 'ようさいの動くゆかが、あまっておったんじゃ。',
+    id: 'fort', bit: 12, label: '動くゆかの階', from: 'くろがねの空中要塞', need: 'c8_fortress', shape: 'grid', color: 'c8c_iron', dark: false,
+    signs: ['ゆかが勝手に動きます。ごめんね。', '要塞のあまり物、使っています。'],
+    craft: '要塞の動くゆかが、あまっておったんじゃ。',
   },
 ];
 export const SD_THEME = Object.fromEntries(SD_THEMES.map((t) => [t.id, t]));
@@ -196,9 +196,9 @@ export const SD_BOX_EMPTY = ['宝箱を開けた！\n…からっぽだ。', '�
 export const SD_BOX_JACK = '宝箱を開けた！\nビヨヨーン！\nばねのおもちゃが、とびだしてきた！';
 export const SD_BOX_HIT = (dir) => `宝箱を開けた！\n「あたり！」と書いた紙が入っていた。\n「下り階段は、${dir}のほうだよ」`;
 export const SD_TEA_LINES = [
-  'いまは休けい中なんだ。\nお茶、のんでいく？',
+  'いまは休憩中なんだ。\nお茶、のんでいく？',
   'ふう…この階、ひろくてつかれるよ。',
-  '戦うのは、休けいのあとでね。',
+  '戦うのは、休憩のあとでね。',
 ];
 export const SD_CART_LINE = 'トロッコだ。\n…うごかない。お休み中みたいだ。';
 export const SD_KOTATSU_LINE = 'こたつに足を入れた。\nあったかい…。\n（ここには、魔物は来ないよ）';

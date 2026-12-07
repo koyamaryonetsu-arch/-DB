@@ -17,13 +17,13 @@
 // ・3回 見つかる（か 起こす）と 見はりが 1ぴき へる（その 階ごと。ease の だん）
 // ・おくの レバーで、パーティーの みんなの 見はりが ねむる（world.c10bSleep。セーブしない）
 // ・回線が 切れて もどった 時: その 部屋の 入口
-import { MAPS, effectiveTile, isBlocked, canStand, standSpot } from '../maps/index.js?v=d60d64b3ee65';
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { C10B_MAP, C10B_SNEAK_MAPS, C10B_WATER_START, C10B_NOISE_MAX, C10B_CAUGHT_EASE, C10B_BATTLE } from '../maps/c10b-flags.js?v=d60d64b3ee65';
-import { owlDir10b, activeOwls10b, owlView10b, watchedCells10b, hidden10b, roomAt10b } from '../maps/c10b-sneak.js?v=d60d64b3ee65';
-import { BLUE1_POS } from '../maps/c10b-rows.js?v=d60d64b3ee65';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=d60d64b3ee65';
-import { runSteps } from './scripts.js?v=d60d64b3ee65';
+import { MAPS, effectiveTile, isBlocked, canStand, standSpot } from '../maps/index.js?v=5fb965d8d3bd';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { C10B_MAP, C10B_SNEAK_MAPS, C10B_WATER_START, C10B_NOISE_MAX, C10B_CAUGHT_EASE, C10B_BATTLE } from '../maps/c10b-flags.js?v=5fb965d8d3bd';
+import { owlDir10b, activeOwls10b, owlView10b, watchedCells10b, hidden10b, roomAt10b } from '../maps/c10b-sneak.js?v=5fb965d8d3bd';
+import { BLUE1_POS } from '../maps/c10b-rows.js?v=5fb965d8d3bd';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=5fb965d8d3bd';
+import { runSteps } from './scripts.js?v=5fb965d8d3bd';
 
 const BLUE1 = C10B_MAP.blue1;
 const partyKey = (s) => s?.partyId || s?.id;
@@ -129,13 +129,13 @@ export function caught10b(world, s, why) {
   runSteps(world, s, [
     ['sfx', why === 'owl' ? 'encounter' : 'rumble'],
     ...(why === 'owl'
-      ? [['say', null, 'ホーッ！ホーッ！\n見はりのフクロウに、見つかった！']]
+      ? [['say', null, 'ホーッ！ホーッ！\n見張りのフクロウに、見つかった！']]
       : [['shake'], ['say', null, 'グルル…！\nねむっていたけものが、目をさました！\n（あわてて、部屋の入口まで、にげた）']]),
     ['fade', 'out'],
     ['teleport', s.map, E.x + 0.5, E.y + 0.5, 'up'],
     ['fade', 'in'],
     ...(fight ? [['battle', bid]] : []),
-    ...(ease ? [['say', null, '（見はりが、1ぴき、どこかへ、とんでいった…）']] : []),
+    ...(ease ? [['say', null, '（見張りが、1ぴき、どこかへ、とんでいった…）']] : []),
   ]);
   return true;
 }

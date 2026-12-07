@@ -6,22 +6,22 @@
 //   星見の丘（overworld）… 星の橋の 場面の マス（c10_note_do から）・とちゅうで 止まった 星の橋の 絵（c10d_bridge）/
 //   ながれ星のくぼ地 … 場面 0 の マス（c10_act3 から。幕が 開いて いる 時だけ 動く）・金の 台・8つめの 台（c10_act4）
 // ・魔物は 出ない（門の 番人と ボスだけ）。「行った 所」の 記録は 4まいとも 取らない（map.noExplore）
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { parseRows16 } from './past.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { parseRows16 } from './past.js?v=5fb965d8d3bd';
 import {
   STAIR1_ROWS, STAIR1_POS, STAIR2_ROWS, STAIR2_POS, STAIR3_ROWS, STAIR3_POS, SUMMIT_ROWS, SUMMIT_POS, cells10d,
   TOWER1_GOLD10D, TOWER1_BACK10D, TOP_GOLD10D, TOP_ARRIVE10D, TOP_SKYSTAIR10D, TOP_BACK10D, TOP_SCENE10D,
   HILL_SCENE10D, HILL_BRIDGE10D, PED_DO10D, PED8_10D,
-} from './c10d-rows.js?v=d60d64b3ee65';
+} from './c10d-rows.js?v=5fb965d8d3bd';
 import {
   C10D, C10D_ACT3, C10D_GATES, C10D_WELLS, C10D_PED, C10D_MAP, C10D_MAP_IDS, C10D_CHEST_IDS, C10D_TRACKS,
-} from './c10d-flags.js?v=d60d64b3ee65';
-import { PEDESTALS9C } from './c9c.js?v=d60d64b3ee65';
-import { CRATER_FORK10A } from './c10a-rows.js?v=d60d64b3ee65';
-import { ALGOL, ALGOL_NAME } from './c9c-flags.js?v=d60d64b3ee65';
-import { towerMapId } from './tower.js?v=d60d64b3ee65';
-import { c10dChest } from '../data/items-c10d.js?v=d60d64b3ee65';
+} from './c10d-flags.js?v=5fb965d8d3bd';
+import { PEDESTALS9C } from './c9c.js?v=5fb965d8d3bd';
+import { CRATER_FORK10A } from './c10a-rows.js?v=5fb965d8d3bd';
+import { ALGOL, ALGOL_NAME } from './c9c-flags.js?v=5fb965d8d3bd';
+import { towerMapId } from './tower.js?v=5fb965d8d3bd';
+import { c10dChest } from '../data/items-c10d.js?v=5fb965d8d3bd';
 
 export const CH10D_MAPS = [...C10D_MAP_IDS];
 export const TOWER_TOP10D = towerMapId(9);
@@ -83,7 +83,7 @@ function buildStair1() {
   const m = stairMap(C10D_MAP.stair1, '星の階段', STAIR1_ROWS, P, 1, C10D_CHEST_IDS.slice(0, 1));
   warp(m, P.up, C10D_MAP.stair2, STAIR2_POS.entry, 'up');
   warp(m, P.down, TOWER_TOP10D, TOP_BACK10D, 'down');
-  m.areaName = (x, y) => (y >= 28 ? '星の階段　はじめのおどり場' : '星の階段');
+  m.areaName = (x, y) => (y >= 28 ? '星の階段　はじめの踊り場' : '星の階段');
   return m;
 }
 function buildStair2() {

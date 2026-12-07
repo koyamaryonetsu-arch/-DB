@@ -5,7 +5,7 @@
 //   かげ火が 来た・大炎の 前ぶれ・大炎（すいこんだ 数）の バナー
 // ・モルガナのまぼろし: 広間の 水かさ（下から 上がる 水と 目もり）。いっぱい・水の衣を はじいて 下がった ときの バナー
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音
-import { whiteCopy } from './render/pixel.js?v=d60d64b3ee65';
+import { whiteCopy } from './render/pixel.js?v=5fb965d8d3bd';
 
 const STORM = 'phantom_storm';
 const IGNIA = 'phantom_ignia';
@@ -120,7 +120,7 @@ export function phantomPresent(scene, ev, fx, anim, actor) {
   const nameOf = (id) => scene.c.get(id)?.name || '';
   if (ev.psWall) {
     g.audio.sfx('wind');
-    scene.banner('！風のかべ！物理の攻撃ははね返される。呪文で攻めよう', 'danger');
+    scene.banner('！風のかべ！物理の攻撃は跳ね返される。呪文で攻めよう', 'danger');
   }
   if (ev.psBounce) {
     scene.allyFx?.(ev.psBounce.on, 'wind');
@@ -129,12 +129,12 @@ export function phantomPresent(scene, ev, fx, anim, actor) {
   if (ev.psWallEnd) scene.banner('風のかべが消えた！', 'combo');
   if (fx.type === 'telegraph' && actor?.species === STORM) {
     g.audio.sfx('warn');
-    scene.banner('！大竜巻の前ぶれ！身を守れ！', 'danger');
+    scene.banner('！大竜巻の前触れ！身を守れ！', 'danger');
   }
   if (ev.piCall) scene.banner('！かげ火があらわれた！大炎の前にたおそう', 'danger');
   if (fx.type === 'telegraph' && actor?.species === IGNIA) {
     g.audio.sfx('warn');
-    scene.banner('！大炎の前ぶれ！かげ火をたおして、身を守れ！', 'danger');
+    scene.banner('！大炎の前触れ！かげ火をたおして、身を守れ！', 'danger');
   }
   if (ev.piInferno) {
     scene.shake(500, 5);
@@ -151,7 +151,7 @@ export function phantomPresent(scene, ev, fx, anim, actor) {
     const who = nameOf(ev.psBounce.on);
     if (who && !scene.psBounceSaid) {
       scene.psBounceSaid = true;
-      scene.banner(`${who}の攻撃が、風のかべにはね返された！`, 'danger');
+      scene.banner(`${who}の攻撃が、風のかべに跳ね返された！`, 'danger');
     }
   }
 }

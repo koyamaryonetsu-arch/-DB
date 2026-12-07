@@ -17,7 +17,7 @@ export const FRIENDS_C8B = {
     growth: { hp: 1.1, mp: 0.55, str: 1.25, def: 1.0, agi: 1.05, mag: 0.55, heal: 0.45 },
     learn: [[1, 'm_bite'], [4, 'm8n_kb_bite'], [9, 'gira'], [14, 'm8n_kb_fire'], [20, 'm8n_kb_howl']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'よみの国の番犬の子ども。仲間になると、3つの頭で、だれがいちばん先にごはんを食べるか、まいにちけんかしている。',
+    note: 'よみの国の番犬の子ども。仲間になると、3つの頭で、だれが一番先にごはんを食べるか、まいにちけんかしている。',
   },
   // ゾンビ E（1/11）
   bone_fish: {
@@ -41,7 +41,7 @@ export const FRIENDS_C8B = {
     growth: { hp: 0.9, mp: 1.2, str: 0.75, def: 0.85, agi: 1.2, mag: 1.4, heal: 0.7 },
     learn: [[1, 'mera'], [4, 'm8n_bs_flame'], [9, 'manusa'], [14, 'm8n_bs_drain'], [20, 'merazoma']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'よみの国をさまよっていた、青い火のたましい。仲間になると、もう、さびしくないみたい。いつも、ぽかぽか温かい。',
+    note: 'よみの国をさまよっていた、青い火の魂。仲間になると、もう、さびしくないみたい。いつも、ぽかぽか温かい。',
   },
   // ドラゴン A（なりにくい 1/26）
   hydran: {

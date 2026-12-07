@@ -6,8 +6,8 @@ export const HOSHIYOMI_ABILITIES = {
   // 黒ずくめの追っ手
   m_agent_shot: {
     name: 'しのびうち', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4, critBonus: 0.08, acc: 0.95 }, cast: '{a}は、音もなく{t}のうしろに回りこんだ！', anim: 'agent_shot',
-    desc: '音もなくうしろに回りこんで攻撃する。会心が出やすい。',
+    effect: { type: 'phys', mult: 1.4, critBonus: 0.08, acc: 0.95 }, cast: '{a}は、音もなく{t}のうしろに回り込んだ！', anim: 'agent_shot',
+    desc: '音もなくうしろに回り込んで攻撃する。会心が出やすい。',
   },
   m_agent_smoke: {
     name: '黒いけむり', kind: 'monster', mp: 4, target: 'enemies',
@@ -52,7 +52,7 @@ export const HOSHIYOMI_ABILITIES = {
   m_ghost_tear: {
     name: 'なみだのしずく', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'magic', element: 'ice', base: [100, 118], thr: 99 }, cast: '{a}の目から、つめたいなみだがこぼれおちた…', anim: 'ghost_tear',
-    desc: 'こおりのようにつめたいなみだで、1人にダメージ。',
+    desc: '氷のようにつめたいなみだで、1人にダメージ。',
   },
   m_ghost_cling: {
     name: 'ひとりにしないで', kind: 'monster', mp: 3, target: 'enemy',
@@ -88,19 +88,19 @@ export const HOSHIYOMI_ABILITIES = {
   },
   m_shade_melt: {
     name: '影にとける', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'eva', add: 0.2, dur: 20 }, cast: '{a}の体が、足もとの影にとけていく…', anim: 'shade_melt',
+    effect: { type: 'buff', stat: 'eva', add: 0.2, dur: 20 }, cast: '{a}の体が、足元の影にとけていく…', anim: 'shade_melt',
     desc: '影にとけて、攻撃を当たりにくくする。',
   },
   // たましいすい
   m_soul_kiss: {
     name: 'たましいのくちづけ', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'drainHp', mult: 1.3 }, cast: '{a}が、{t}に顔をよせてきた…！\nたましいがすいとられる…！', anim: 'soul_kiss',
+    effect: { type: 'drainHp', mult: 1.3 }, cast: '{a}が、{t}に顔をよせてきた…！\n魂がすいとられる…！', anim: 'soul_kiss',
     desc: '顔をよせて、HPをすいとる。',
   },
   m_soul_chill: {
     name: 'こおりつくさむけ', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [48, 58], thr: 99, debuff: { stat: 'agi', mult: 0.8, dur: 20, chance: 0.5 } }, cast: '{a}が近づくと、あたりがこおりつくように、さむくなった…', anim: 'soul_chill',
-    desc: 'こおりつくさむけで、敵みんなにダメージ。素早さが下がることがある。',
+    effect: { type: 'magic', element: 'ice', base: [48, 58], thr: 99, debuff: { stat: 'agi', mult: 0.8, dur: 20, chance: 0.5 } }, cast: '{a}が近づくと、あたりが凍りつくように、さむくなった…', anim: 'soul_chill',
+    desc: '凍りつくさむけで、敵みんなにダメージ。素早さが下がることがある。',
   },
   m_soul_joy: {
     name: 'しあわせをすう', kind: 'monster', mp: 6, target: 'enemies',
@@ -115,8 +115,8 @@ export const HOSHIYOMI_ABILITIES = {
   },
   m_homun_blades: {
     name: '影のやいば', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}の足もとから、影のやいばが、いっせいにのびてきた！', anim: 'homun_blades',
-    desc: '足もとからのびる影のやいばで、敵みんなを攻撃する。',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}の足元から、影のやいばが、一斉にのびてきた！', anim: 'homun_blades',
+    desc: '足元からのびる影のやいばで、敵みんなを攻撃する。',
   },
   m_homun_stone: {
     name: '赤い石の力', kind: 'monster', mp: 6, target: 'self',
@@ -143,13 +143,13 @@ export const HOSHIYOMI_ABILITIES = {
   },
   // 前ぶれ「きずなを じっと にらんでいる」→ 次の 番に きずなくだき（合体技を 見ると かならず。windup -30 … 次の 番まで ふつうより 少し 早い）
   m_ns_bond_watch: {
-    name: 'きずなくだきの前ぶれ', kind: 'monster', target: 'self',
+    name: 'きずなくだきの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ns_bond_break', windup: -30 }, cast: '{a}は、みんなのきずなを、じっとにらんでいる…！', anim: 'ns_bond_watch',
-    desc: '次の番に「きずなくだき」。合体技の仲間のだれかが身を守れば、よやくは守れる。',
+    desc: '次の番に「きずなくだき」。合体技の仲間のだれかが身を守れば、予約は守れる。',
   },
   m_ns_bond_break: {
     name: 'きずなくだき', kind: 'monster', target: 'enemies',
     effect: { type: 'nsBondBreak' }, cast: '{a}の、きずなくだき！\nつながろうとする手を、闇がふりはらう！', anim: 'ns_bond_break',
-    desc: '敵みんなに大きなダメージ。合体技のよやくをこわす。身を守ると半分になり、よやくも守れる。',
+    desc: '敵みんなに大きなダメージ。合体技の予約をこわす。身を守ると半分になり、予約も守れる。',
   },
 };

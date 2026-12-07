@@ -6,12 +6,12 @@ export const WORKS = {
   yaiba: { name: 'YAIBA' },
   // trialGift … { 職業の id: 品の id }。その 職業の 一の試練を こえると もらえる（G4班の しくみ。data/gacha-r88.js の trialGiftOf）
   //   G5班: 太公望 → 太公望の打神べん・リナ → 黒いマントと大ガメのかたあて。烈火の炎は 烈火 本人の 品が ないので 入れない
-  houshin: { name: 'ほう神演義', trialGift: { taikobo: 'r88_dashin' } },
+  houshin: { name: '封神演義', trialGift: { taikobo: 'r88_dashin' } },
   slayers: { name: 'スレイヤーズ', trialGift: { lina: 'r88_lina_mantle' } },
   rekka: { name: '烈火の炎' },
   // G7班: 犬夜しゃ → 火ねずみの衣・ゆう助 → れいげきリング（主人公の 名品）
-  inuyasha: { name: '犬夜しゃ', trialGift: { inuyasha: 'r88_iy_hinezumi' } },
-  yuhaku: { name: 'ゆう☆遊☆白書', trialGift: { yusuke: 'r88_yh_ring' } },
+  inuyasha: { name: '犬夜叉', trialGift: { inuyasha: 'r88_iy_hinezumi' } },
+  yuhaku: { name: '幽☆遊☆白書', trialGift: { yusuke: 'r88_yh_ring' } },
 };
 
 export const workName = (id) => WORKS[id]?.name || '';
@@ -20,7 +20,7 @@ export const workName = (id) => WORKS[id]?.name || '';
 //   試練の ごほうび: 早おとめ乱馬 → 赤い中国服（乱馬の 名品）・れい能力教師ぬ〜べ〜 → 白衣観音経（ぬ〜べ〜の 名品）
 Object.assign(WORKS, {
   ranma: { name: 'らんま1/2', trialGift: { ranma: 'r88_rm_china' } },
-  nube: { name: 'じごく先生ぬ〜べ〜', trialGift: { nube: 'r88_nb_kannon' } },
+  nube: { name: '地獄先生ぬ〜べ〜', trialGift: { nube: 'r88_nb_kannon' } },
 });
 
 // 第88回 G10班: ナルト・きめつのやいば（ファイルの さいごで まぜる）
@@ -43,8 +43,8 @@ Object.assign(WORKS, {
 //   コナンと 快とは まぼろしの回ろうの とびらを 1まいに まとめた（data/rivals-r88.js の g11Doors。品は 作品ごと）
 Object.assign(WORKS, {
   kenshin: { name: 'るろうに剣心', trialGift: { himura: 'r88_ks_kimono' } },
-  conan: { name: '名探ていコナン', trialGift: { meitantei: 'r88_cn_masui' } },
-  kaito: { name: 'まじっく快と', trialGift: { kaito_kid: 'r88_kt_monocle' } },
+  conan: { name: '名探偵コナン', trialGift: { meitantei: 'r88_cn_masui' } },
+  kaito: { name: 'まじっく快斗', trialGift: { kaito_kid: 'r88_kt_monocle' } },
 });
 
 // 第88回 G12班: ドラえもん・セーラームーン（ファイルの さいごで まぜる）
@@ -58,7 +58,7 @@ Object.assign(WORKS, {
 //   試練の ごほうび: はがねのれん金術師 → 赤いコート（主人公の 名品）・雪の女王 → 氷のドレス（主人公の 名品）
 //   アナと雪の女王の 伝説「第5のせいれいのドレス」は、4つの せいれいの しるしを 持って 氷の石の台へ（world/frozen-r88.js）
 Object.assign(WORKS, {
-  hagaren: { name: '鋼のれん金術師', trialGift: { fullmetal: 'r88_hg_coat' } },
+  hagaren: { name: '鋼の錬金術師', trialGift: { fullmetal: 'r88_hg_coat' } },
   frozen: { name: 'アナと雪の女王', trialGift: { snow_queen: 'r88_fz_icedress' } },
 });
 
@@ -99,8 +99,8 @@ Object.assign(WORKS, {
 //   まぼろしの回ろうの とびらは 2まい（「はなかっぱ・おしり探てい」・「暴れんぼう将軍・3年B組」。data/rivals-r88.js の g18Doors）
 Object.assign(WORKS, {
   hanakappa: { name: 'はなかっぱ', trialGift: { hanakappa: 'r88_hk_tsubomi' } },
-  oshiri: { name: 'おしり探てい', trialGift: { oshiri_tantei: 'r88_os_stick' } },
-  abarenbo: { name: '暴れんぼう将軍', trialGift: { abarenbo_shogun: 'r88_ab_kinagashi' } },
+  oshiri: { name: 'おしり探偵', trialGift: { oshiri_tantei: 'r88_os_stick' } },
+  abarenbo: { name: '暴れん坊将軍', trialGift: { abarenbo_shogun: 'r88_ab_kinagashi' } },
   class3b: { name: '3年B組', trialGift: { homeroom_3b: 'r88_3b_shusseki' } },
 });
 

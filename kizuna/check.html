@@ -144,7 +144,7 @@ a.go { display: inline-block; margin: 0.4rem 0; padding: 0.2rem 0.8rem; color: #
     var lack = missing(must);
     if (lack.length) return { ok: false, text: '× このブラウザでは遊べない（足りない物: ' + lack.join('・') + '）', note: '目安: Chrome 93 より新しいブラウザが必要です。' };
     var lackS = missing(server);
-    return { ok: true, text: '○ このブラウザで遊べるはず', note: lackS.length ? 'ただし WebSocket がないので、家族サーバーとはつながりません（ひとりで遊ぶサイトで遊べます）。' : '' };
+    return { ok: true, text: '○ このブラウザで遊べるはず', note: lackS.length ? 'ただし WebSocket がないので、家族サーバーとはつながりません（一人で遊ぶサイトで遊べます）。' : '' };
   }
 
   // ── 画面に出す ──

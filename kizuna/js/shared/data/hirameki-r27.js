@@ -19,7 +19,7 @@ export const HIRA_R27_ABILITIES = {
   hi_bakuretsu_giri: sk('battlemaster', {
     name: 'ばくれつ斬り', kana: 'ばくれつぎり', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 2.6, ignoreDef: 0.2 },
-    desc: '気合いを一気にばくはつさせて斬りつける。敵1体に大きなダメージ。', cast: '{a}のばくれつ斬り！', anim: 'slash_heavy',
+    desc: '気合いを一気に爆発させて斬りつける。敵1体に大きなダメージ。', cast: '{a}のばくれつ斬り！', anim: 'slash_heavy',
   }),
   hi_oouzushio: sk('pirate', {
     name: '海賊のうずまき', kana: 'かいぞくのうずまき', mp: 10, target: 'enemies',
@@ -29,7 +29,7 @@ export const HIRA_R27_ABILITIES = {
   hi_happou_shuriken: sk('ninja', {
     name: '八方手裏剣', kana: 'はっぽうしゅりけん', mp: 7, target: 'enemies',
     effect: { type: 'phys', mult: 0.6, hits: 5, random: true },
-    desc: '8つの方向に、いっせいに手裏剣を投げる。5回、敵にランダムで当たる。', cast: '{a}は八方に手裏剣を投げた！', anim: 'shuriken',
+    desc: '8つの方向に、一斉に手裏剣を投げる。5回、敵にランダムで当たる。', cast: '{a}は八方に手裏剣を投げた！', anim: 'shuriken',
   }),
   hi_shinkuu_giri: sk('samurai', {
     name: '真空斬り', kana: 'しんくうぎり', mp: 8, target: 'enemies',
@@ -57,7 +57,7 @@ export const HIRA_R27_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'magic', base: [40, 52], thr: 35 },
-        { type: 'atbSet', sub: 40, chance: 0.55, msg: '{t}は、長い答弁にうんざりして動けない！', failMsg: '{t}は、とちゅうで聞くのをやめた。' },
+        { type: 'atbSet', sub: 40, chance: 0.55, msg: '{t}は、長い答弁にうんざりして動けない！', failMsg: '{t}は、途中で聞くのをやめた。' },
       ],
     },
     desc: '「ただいまのご質問にお答えします…」敵全体に長い答弁。ダメージをあたえて、動きを止めることもある。', cast: '{a}「ただいまのご質問に、お答えいたします…」', anim: 'notes',
@@ -76,17 +76,17 @@ export const HIRA_R27_ABILITIES = {
   hi_shoukaki: sk('firefighter', {
     name: '消火器', kana: 'しょうかき', mp: 6, target: 'group',
     effect: { type: 'phys', mult: 1.35, element: 'water', vsElement: { fire: 1.5 } },
-    desc: '消火器で、同じ種類の敵にまっ白なあわをふきつける。炎の敵によく効く。', cast: '{a}は消火器のピンをぬいた！', anim: 'water',
+    desc: '消火器で、同じ種類の敵に真っ白なあわをふきつける。炎の敵によく効く。', cast: '{a}は消火器のピンをぬいた！', anim: 'water',
   }),
   hi_kaisoku: sk('train_driver', {
     name: '快速運転', kana: 'かいそくうんてん', mp: 9, target: 'enemies',
     effect: { type: 'phys', mult: 1.15, atbAfter: 50 },
-    desc: '小さな駅は止まらずに走りぬける。敵全体に体当たりして、早めに次の番が来る。', cast: '{a}「この電車は、快速です！」', anim: 'train',
+    desc: '小さな駅は止まらずに走り抜ける。敵全体に体当たりして、早めに次の番が来る。', cast: '{a}「この電車は、快速です！」', anim: 'train',
   }),
   hi_kougaku_superchat: sk('streamer', {
     name: '高額スパチャ', kana: 'こうがくすぱちゃ', mp: 10, target: 'enemy',
     effect: { type: 'magic', base: [95, 115], thr: 55 },
-    desc: '画面がまっ赤になるほどの、高額の投げせん。敵1体に大きなダメージ。', cast: '画面が、まっ赤なコメントでうまった！', anim: 'superchat',
+    desc: '画面が真っ赤になるほどの、高額の投げせん。敵1体に大きなダメージ。', cast: '画面が、真っ赤なコメントでうまった！', anim: 'superchat',
   }),
   hi_nomiss: sk('pro_gamer', {
     name: 'ノーミスクリア', kana: 'のーみすくりあ', mp: 12, target: 'enemies',
@@ -106,17 +106,17 @@ export const HIRA_R27_ABILITIES = {
   hi_haigo: sk('assassin', {
     name: '背後を取る', kana: 'はいごをとる', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 2.5, ignoreDef: 0.3, critBonus: 0.15 },
-    desc: '音もなくうしろに回りこんで、一げき。敵1体に大きなダメージ。守りの固い敵にも効く。', cast: '{a}は、音もなく{t}の背後に回った…', anim: 'slash_fast',
+    desc: '音もなくうしろに回り込んで、一撃。敵1体に大きなダメージ。守りの固い敵にも効く。', cast: '{a}は、音もなく{t}の背後に回った…', anim: 'slash_fast',
   }),
   hi_spoon_arashi: sk('esper', {
     name: 'スプーンのあらし', kana: 'すぷーんのあらし', mp: 11, target: 'enemies',
     effect: { type: 'magic', base: [55, 70], thr: 40 },
-    desc: 'まげたスプーンを、ねん力でいっせいに飛ばす。敵全体にダメージ。', cast: '{a}のまわりに、たくさんのスプーンがうかび上がった！', anim: 'void',
+    desc: 'まげたスプーンを、念力で一斉に飛ばす。敵全体にダメージ。', cast: '{a}のまわりに、たくさんのスプーンが浮かび上がった！', anim: 'void',
   }),
   hi_tsuiseki: sk('oshiri_tantei', {
     name: 'くんくん追せき', kana: 'くんくんついせき', mp: 8, target: 'enemy',
     effect: { type: 'deduce', base: [72, 88], thr: 40 },
-    desc: 'においをたどって、敵1体のいちばんの弱点を見ぬき、その属性で攻撃する。', cast: '{a}「くんくん…においますね」', anim: 'holy',
+    desc: 'においをたどって、敵1体の一番の弱点を見抜き、その属性で攻撃する。', cast: '{a}「くんくん…においますね」', anim: 'holy',
   }),
   hi_ball_belt: sk('meitantei', {
     name: 'ボール射出ベルト', kana: 'ぼーるしゃしゅつべると', mp: 9, target: 'enemy',
@@ -134,16 +134,16 @@ export const HIRA_R27_ABILITIES = {
     desc: 'まるい体でごろごろ転がって、敵全体にぶつかる。', cast: '{a}は、まるくなって転がり出した！', anim: 'tackle',
   }),
   hi_hana_fubuki: sk('hanakappa', {
-    name: '花ふぶき', kana: 'はなふぶき', mp: 10, target: 'enemies',
+    name: '花吹雪', kana: 'はなふぶき', mp: 10, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [52, 66], thr: 35 },
-    desc: 'あたまの花から、花びらをふぶきのようにまき散らす。敵全体に風のダメージ。', cast: '「パッカーン！」{a}のあたまから、花びらがまい上がった！', anim: 'wind1',
+    desc: 'あたまの花から、花びらを吹雪のようにまき散らす。敵全体に風のダメージ。', cast: '「パッカーン！」{a}のあたまから、花びらが舞い上がった！', anim: 'wind1',
   }),
 
   // ───────────── 超級職 ─────────────
   hi_dragon_dive: sk('dragon_knight', {
-    name: '竜の急こう下', kana: 'りゅうのきゅうこうか', mp: 14, target: 'enemy',
+    name: '竜の急降下', kana: 'りゅうのきゅうこうか', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.0, element: 'fire' },
-    desc: '竜の力で空高く飛び上がり、敵1体に急こう下。炎の大ダメージ。', cast: '{a}は竜の力で、空高く飛び上がった！', anim: 'dragon_beam',
+    desc: '竜の力で空高く飛び上がり、敵1体に急降下。炎の大ダメージ。', cast: '{a}は竜の力で、空高く飛び上がった！', anim: 'dragon_beam',
   }),
   hi_gohon_merazoma: sk('archmage', {
     kind: 'spell', name: '五本指のメラゾーマ', kana: 'ごほんゆびのめらぞーま', mp: 22, target: 'enemies',
@@ -158,12 +158,12 @@ export const HIRA_R27_ABILITIES = {
   hi_tenchi_kudaki: sk('god_hand', {
     name: '天地を砕く拳', kana: 'てんちをくだくけん', mp: 16, target: 'enemies',
     effect: { type: 'phys', mult: 1.5, ignoreDef: 0.3 },
-    desc: '大地ごと打ちぬく、神の拳。敵全体に大きなダメージ。守りの固い敵にも効く。', cast: '{a}の拳が、大地をゆるがした！', anim: 'quake',
+    desc: '大地ごと打ち抜く、神の拳。敵全体に大きなダメージ。守りの固い敵にも効く。', cast: '{a}の拳が、大地をゆるがした！', anim: 'quake',
   }),
   hi_ryuujin: sk('summoner', {
     kind: 'spell', name: 'げんま「竜神」', kana: 'げんまりゅうじん', mp: 22, target: 'enemies',
     effect: { type: 'magic', element: 'light', base: [120, 145], thr: 80 },
-    desc: '天をかける竜神をよび出す。敵全体に光の大ダメージ。', cast: '{a}は、天をかける竜神をよび出した！', anim: 'summon',
+    desc: '天をかける竜神を呼び出す。敵全体に光の大ダメージ。', cast: '{a}は、天をかける竜神を呼び出した！', anim: 'summon',
   }),
   hi_ankoku_juuji: sk('magic_swordsman', {
     name: 'やみの十字', kana: 'やみのじゅうじ', mp: 12, target: 'enemy',
@@ -178,12 +178,12 @@ export const HIRA_R27_ABILITIES = {
   hi_jigodein: sk('hero', {
     kind: 'spell', name: 'ジゴデイン', kana: 'じごでいん', mp: 22, target: 'enemy',
     effect: { type: 'magic', element: 'bolt', base: [220, 260], thr: 85 },
-    desc: '勇者だけが使える、いちばん強い雷の呪文。敵1体に雷の大ダメージ。', cast: '{a}はジゴデインをとなえた！', anim: 'bolt2',
+    desc: '勇者だけが使える、一番強い雷の呪文。敵1体に雷の大ダメージ。', cast: '{a}はジゴデインをとなえた！', anim: 'bolt2',
   }),
   hi_mamono_shingeki: sk('monster_master', {
     name: '魔物の大進げき', kana: 'まもののだいしんげき', mp: 16, target: 'enemies',
     effect: { type: 'phys', mult: 0.8, hits: 5, random: true },
-    desc: '仲間の魔物たちが、いっせいにかけ出す。5回、敵にランダムで当たる。', cast: '{a}の合図で、魔物たちがかけ出した！', anim: 'bite',
+    desc: '仲間の魔物たちが、一斉に駆け出す。5回、敵にランダムで当たる。', cast: '{a}の合図で、魔物たちが駆け出した！', anim: 'bite',
   }),
   hi_amanogawa: sk('star_diva', {
     name: '天の川の歌', kana: 'あまのがわのうた', mp: 16, target: 'allies',
@@ -246,7 +246,7 @@ export const HIRA_R27_ABILITIES = {
   hi_genba_shacho: sk('tatakiage', {
     name: '社長みずから現場へ', kana: 'しゃちょうみずからげんばへ', mp: 18, target: 'enemies',
     effect: { type: 'phys', mult: 1.6, ignoreDef: 0.2 },
-    desc: '社長が作業着で現場に飛びこむ。敵全体に大きなダメージ。', cast: '{a}「わしも行くぞ！」', anim: 'quake',
+    desc: '社長が作業着で現場に飛び込む。敵全体に大きなダメージ。', cast: '{a}「わしも行くぞ！」', anim: 'quake',
   }),
   hi_4min_manzai: sk('m1_champion', {
     name: '4分間のまんざい', kana: 'よんぷんかんのまんざい', mp: 20, target: 'enemies',
@@ -270,9 +270,9 @@ export const HIRA_R27_ABILITIES = {
     desc: '両手を重ねて、光の気をうち出す。敵1体に光の大ダメージ。', cast: '{a}の魔閃光！', anim: 'kamehameha',
   }),
   hi_shimekiri: sk('black_star', {
-    name: '月末のしめ切り', kana: 'げつまつのしめきり', mp: 20, target: 'enemies',
+    name: '月末の締め切り', kana: 'げつまつのしめきり', mp: 20, target: 'enemies',
     effect: { type: 'phys', mult: 1.7 },
-    desc: 'しめ切りに追われて、ものすごいいきおいで仕事を終わらせる。敵全体に大きなダメージ。', cast: '{a}「しめ切りは、今日だ！」', anim: 'manin_densha',
+    desc: '締め切りに追われて、ものすごいいきおいで仕事を終わらせる。敵全体に大きなダメージ。', cast: '{a}「締め切りは、今日だ！」', anim: 'manin_densha',
   }),
   hi_enko: sk('enbashira', {
     name: '五の型・炎虎', kana: 'ごのかたえんこ', mp: 14, target: 'enemy',
@@ -280,7 +280,7 @@ export const HIRA_R27_ABILITIES = {
     desc: '炎の呼吸、五の型。炎の虎のように、敵1体にかみつく。炎の大ダメージ。', cast: '{a}の炎の呼吸！五の型・炎虎！', anim: 'fire3',
   }),
   hi_sogeki: sk('black_org', {
-    name: '長きょりそげき', kana: 'ちょうきょりそげき', mp: 14, target: 'enemy',
+    name: '長距離そげき', kana: 'ちょうきょりそげき', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.0, ignoreDef: 0.3, critBonus: 0.1 },
     desc: 'ずっと遠くのビルの上から、ねらいすます。敵1体に大きなダメージ。', cast: '遠くで、何かがキラッと光った…', anim: 'slash_fast',
   }),
@@ -292,12 +292,12 @@ export const HIRA_R27_ABILITIES = {
   hi_ninniku_bomber: sk('kinniku_kappa', {
     name: 'ニンニクボンバー', kana: 'にんにくぼんばー', mp: 18, target: 'enemies',
     effect: { type: 'phys', mult: 1.7 },
-    desc: 'ニンニクパワーを、筋肉ごとばくはつさせる。敵全体に大きなダメージ。', cast: '{a}の筋肉が、ばくはつした！', anim: 'quake',
+    desc: 'ニンニクパワーを、筋肉ごと爆発させる。敵全体に大きなダメージ。', cast: '{a}の筋肉が、爆発した！', anim: 'quake',
   }),
   hi_kunai_ame: sk('konoha', {
     name: '影分身・クナイの雨', kana: 'かげぶんしんくないのあめ', mp: 14, target: 'enemies',
     effect: { type: 'phys', mult: 0.55, hits: 7, random: true },
-    desc: '影分身たちが、いっせいにクナイを投げる。7回、敵にランダムで当たる。', cast: '{a}たちは、いっせいにクナイを投げた！', anim: 'shuriken',
+    desc: '影分身たちが、一斉にクナイを投げる。7回、敵にランダムで当たる。', cast: '{a}たちは、一斉にクナイを投げた！', anim: 'shuriken',
   }),
 
   // ───────────── 伝説の職業 ─────────────
@@ -335,12 +335,12 @@ export const HIRA_R27_ABILITIES = {
   hi_oniwaban_maire: sk('abarenbo_shogun', {
     name: 'お庭番、参れ！', kana: 'おにわばんまいれ', mp: 20, target: 'enemies',
     effect: { type: 'phys', mult: 0.75, hits: 6, random: true, critBonus: 0.1 },
-    desc: '上様の一声で、かくれていたお庭番がいっせいにあらわれる。6回、敵にランダムで当たる。', cast: '{a}「お庭番、参れ！」', anim: 'shuriken',
+    desc: '上様の一声で、かくれていたお庭番が一斉にあらわれる。6回、敵にランダムで当たる。', cast: '{a}「お庭番、参れ！」', anim: 'shuriken',
   }),
   hi_tenka_gomen: sk('abarenbo_shogun', {
     name: '天下ごめんの大あばれ', kana: 'てんかごめんのおおあばれ', mp: 26, target: 'enemies',
     effect: { type: 'phys', mult: 2.0, ignoreDef: 0.3 },
-    desc: '町じゅうをかけ回る、上様の大立ち回り。敵全体に大ダメージ。守りの固い敵にも効く。', cast: '{a}は、悪いやつらの中へ切りこんだ！', anim: 'slash_multi',
+    desc: '町じゅうを駆け回る、上様の大立ち回り。敵全体に大ダメージ。守りの固い敵にも効く。', cast: '{a}は、悪いやつらの中へ切りこんだ！', anim: 'slash_multi',
   }),
 
   // ───────────── 第26回の 基本職 ─────────────
@@ -357,7 +357,7 @@ export const HIRA_R27_ABILITIES = {
   hi_dorayaki_wake: sk('neko_robot', {
     name: 'どら焼きを分けよう', kana: 'どらやきをわけよう', mp: 6, target: 'allies',
     effect: { type: 'heal', base: [26, 34], thr: 20 },
-    desc: '大すきなどら焼きを、みんなで分けて食べる。仲間全員のHPを回復する。', cast: '{a}「みんなで食べると、おいしいね」', anim: 'heal1',
+    desc: '大好きなどら焼きを、みんなで分けて食べる。仲間全員のHPを回復する。', cast: '{a}「みんなで食べると、おいしいね」', anim: 'heal1',
   }),
   hi_kyuuri_shuriken: sk('kappa', {
     name: 'キュウリ手裏剣', kana: 'きゅうりしゅりけん', mp: 5, target: 'enemies',

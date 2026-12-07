@@ -31,14 +31,14 @@
 //   バラバラン3号では、人が えらんで いる 時だけ、ロケットパンチで ねらわれたら 2回に 1回 身を 守る
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数の 数え方は 第2章 第1幕と おなじ（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。bare … 味方が みんな 家族の キャラで 2人・3人
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_PARTS, C11C_ACE, C11C_GUARD, MECHA_NAME, ACE_SHORT } from './data/monsters-c11c.js?v=d60d64b3ee65';
-import { TANOMU, LAY, CARD_IDS, FIX, ROCKET } from './data/abilities-c11c.js?v=d60d64b3ee65';
-import { C11C_B as C11C } from './maps/c11c-flags.js?v=d60d64b3ee65';
-import { TERU as TERU_ID } from './data/abilities-c9b.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_PARTS, C11C_ACE, C11C_GUARD, MECHA_NAME, ACE_SHORT } from './data/monsters-c11c.js?v=5fb965d8d3bd';
+import { TANOMU, LAY, CARD_IDS, FIX, ROCKET } from './data/abilities-c11c.js?v=5fb965d8d3bd';
+import { C11C_B as C11C } from './maps/c11c-flags.js?v=5fb965d8d3bd';
+import { TERU as TERU_ID } from './data/abilities-c9b.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=5fb965d8d3bd';
 
 export { TANOMU, LAY, CARD_IDS, FIX, ROCKET };
 export const AUTO_EVERY = 3;
@@ -163,7 +163,7 @@ function setupMecha(b, parts, lines) {
   lines.push(
     `${TRIO.boss}「オーッホッホ！アルゴルさまを、かえしなさーい！」`,
     `${TRIO.mecha}「ばらばらメカ、${MECHA_NAME}でまんねん！」`,
-    `${TRIO.power}「…あたまも、うでも、あしも…ぜんぶ、強い…ぜ！」`,
+    `${TRIO.power}「…あたまも、うでも、あしも…全部、強い…ぜ！」`,
     cf.fix > 0 ? '（あたま・うで・あしは、べつべつにこわせる！こわした所のわざは、出なくなる。あたまは、こわれた所をなおしてしまう…！）' : '（あたま・うで・あしは、べつべつにこわせる！こわした所のわざは、出なくなる。うでがぐるぐる回ったら、ロケットパンチに気をつけよう！）',
   );
 }
@@ -224,7 +224,7 @@ export function c11cAfter(b, c, ev) {
     for (const k of b.c11c.cards) k.up = true;
     if (hid.length) {
       st.teruSets++;
-      post(ev).push(`スピカの光で、ならんだカードが、ぜんぶ見えた！（${cardsLeft(b).map((k) => SUIT_NAME[k.suit]).join('・')}）`);
+      post(ev).push(`スピカの光で、ならんだカードが、全部見えた！（${cardsLeft(b).map((k) => SUIT_NAME[k.suit]).join('・')}）`);
     }
     ev.c11cCards = cardPub(b);
     const ace = aceOf(b);
@@ -238,7 +238,7 @@ export function c11cAfter(b, c, ev) {
     s.dead = true;
     s.left = c11cConf(C11C_ACE, b).back;
     st.tKills++;
-    post(ev).push(`${e.name}は、ひらりと、1まいのカードにもどった…。${guardsUp(b).length || !(c11cConf(C11C_ACE, b).plus > 0) ? '' : '（へいたいがいない！カードが1まい少なくなる！）'}`);
+    post(ev).push(`${e.name}は、ひらりと、1まいのカードにもどった…。${guardsUp(b).length || !(c11cConf(C11C_ACE, b).plus > 0) ? '' : '（兵隊がいない！カードが1まい少なくなる！）'}`);
     ev.c11cOut = { id: e.id, left: guardsUp(b).length };
   }
 }
@@ -369,7 +369,7 @@ function guardBack(b, ev) {
     if (s.gone || e.alive || !s.dead || !(s.left > 0)) continue;
     s.left--;
     if (s.left === 1) {
-      ev.lines.push('ちらばったカードが、また、へいたいの形にならびはじめた…。');
+      ev.lines.push('ちらばったカードが、また、兵隊の形にならびはじめた…。');
       ev.c11cBackSoon = { id: e.id };
       continue;
     }
@@ -567,7 +567,7 @@ function card(b, c, eff, ev) {
     st.suns++;
     const us = [c, ...guardsUp(b)];
     ev.fx = { type: 'ability', anim: 'c11e_sun', actor: c.id, targets: us.map((x) => x.id), side: 'enemy' };
-    ev.lines.push('まぶしい太陽の光が、隊長とへいたいをてらした！');
+    ev.lines.push('まぶしい太陽の光が、隊長と兵隊をてらした！');
     ev.results = ev.results || [];
     for (const u of us) {
       const h = Math.min(u.maxHp - u.hp, u === c ? Math.round(u.maxHp * cf.sun.heal) : u.maxHp);
@@ -578,7 +578,7 @@ function card(b, c, eff, ev) {
     }
     ev.lines.push(`${c.name}たちのHPが回復した！`);
   }
-  if (!cardsLeft(b).length) post(ev).push('（カードを、ぜんぶ使った。次は、また新しくならべる…）');
+  if (!cardsLeft(b).length) post(ev).push('（カードを、全部使った。次は、また新しくならべる…）');
   ev.c11cCards = cardPub(b);
   updAllies(b, ev);
   ev.warn = true;
@@ -652,7 +652,7 @@ export function c11cDamage(b, c, t, dmg, info, ev) {
       dmg = Math.max(1, Math.round(dmg * cf.aoeK));
       if (ev && !ev.c11cAoe) {
         ev.c11cAoe = true;
-        post(ev).push('（へいたいは、カードのたてで、ひらりとかわした…！1体ずつねらおう）');
+        post(ev).push('（兵隊は、カードのたてで、ひらりとかわした…！1体ずつねらおう）');
       }
     }
     return dmg;
@@ -698,7 +698,7 @@ export function c11cGlowTwin(b, ev) {
   if (low.length < (solo ? 1 : TWIN_LOW)) return null;
   b.c9sp.twin = true;
   const lines = post(ev);
-  lines.push('スピカ「…いっしょに！」', 'スピカの光と、遠くの小さな光が、ひとつにかさなった！「ふたりの光」！');
+  lines.push('スピカ「…いっしょに！」', 'スピカの光と、遠くの小さな光が、ひとつにかさなった！「二人の光」！');
   ev.results = ev.results || [];
   const healed = [];
   for (const a of al) {

@@ -3,21 +3,21 @@
 //   2行め: 威力・効果の 目安（ふつうの 攻撃の 何倍・ダメージ・回復の 量・何が 上がるか）
 //   3行め: せつめい（data の desc）。転職の ペナルティ・上位の 技なども
 // 相手を えらぶ 前（敵が 1体・自分に かける・全体の 技でも）に 見える。client/battle.js の abilityMenu・itemMenu
-import { ABILITIES, abilityTypeText, abilityRole } from '../../shared/data/abilities.js?v=d60d64b3ee65';
-import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=d60d64b3ee65';
-import { ITEMS } from '../../shared/data/items.js?v=d60d64b3ee65';
-import { JOBS } from '../../shared/data/jobs.js?v=d60d64b3ee65';
-import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=d60d64b3ee65';
-import { mpCost, penaltyFor, comboAllowed } from '../../shared/stats.js?v=d60d64b3ee65';
-import { targetText, itemDetail } from './info.js?v=d60d64b3ee65';
+import { ABILITIES, abilityTypeText, abilityRole } from '../../shared/data/abilities.js?v=5fb965d8d3bd';
+import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=5fb965d8d3bd';
+import { ITEMS } from '../../shared/data/items.js?v=5fb965d8d3bd';
+import { JOBS } from '../../shared/data/jobs.js?v=5fb965d8d3bd';
+import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=5fb965d8d3bd';
+import { mpCost, penaltyFor, comboAllowed } from '../../shared/stats.js?v=5fb965d8d3bd';
+import { targetText, itemDetail } from './info.js?v=5fb965d8d3bd';
 // 第38回 C: バフ・デバフは 3回行動のあいだ・じわじわ回復の 回数は 技の レベルで（shared/buff-acts.js）
-import { REGEN_BASE, regenTimes, skillLevel } from '../../shared/buff-acts.js?v=d60d64b3ee65';
+import { REGEN_BASE, regenTimes, skillLevel } from '../../shared/buff-acts.js?v=5fb965d8d3bd';
 // 第50回 N1: 今の 魔力・回復魔力での 威力の 目安（shared/skill-power.js）
-import { powStats, powMults, partPower, partPowerText } from '../../shared/skill-power.js?v=d60d64b3ee65';
+import { powStats, powMults, partPower, partPowerText } from '../../shared/skill-power.js?v=5fb965d8d3bd';
 export { powStats };
 // 第50回 D4: 上の 職業の 技ほど 補助が 長く・2段階・回復が 多い（shared/skill-tier.js）。文は tierText だけで つくる
-import { skillMods, TIER_MODS } from '../../shared/skill-tier.js?v=d60d64b3ee65';
-import { stackMult } from '../../shared/battle.js?v=d60d64b3ee65';
+import { skillMods, TIER_MODS } from '../../shared/skill-tier.js?v=5fb965d8d3bd';
+import { stackMult } from '../../shared/battle.js?v=5fb965d8d3bd';
 
 const STAT = { atk: '攻撃力', def: '守備力', agi: '素早さ', mag: '魔力', heal: '回復魔力', eva: 'かわしやすさ', dfn: '守備力', hit: '命中' };
 const STATUS = { sleep: 'ねむり', paralyze: 'マヒ', confuse: '混乱', blind: 'まぼろし', silence: '呪文ふうじ', poison: '毒', stop: '動けない' };
@@ -168,7 +168,8 @@ export function battleSkillText(id, pc, { touch = false, who = pc, lv = null, co
   if (a.kind === 'combo' && pc?.job && JOBS[pc.job] && !comboAllowed(pc, id)) notes.push('⚠今の職業では使えない');
   if (compact) {
     const warn = notes.filter((n) => n.startsWith('⚠'));
-    lines.push([firstSentence(a.desc), warn.length ? `（${warn.join('・')}）` : ''].filter(Boolean).join(''));
+    // 第114回 A2班: 型・場面の ある 技（マスター技）は 説明の 1行（何で 強く なるか・とくいな 場面）を 出す（data/master-r114.js の idLine）
+    lines.push([a.idLine || firstSentence(a.desc), warn.length ? `（${warn.join('・')}）` : ''].filter(Boolean).join(''));
     return lines.filter(Boolean).join('\n');
   }
   lines.push([a.desc || '', notes.length ? `（${notes.join('・')}）` : ''].filter(Boolean).join(''));
@@ -198,7 +199,7 @@ export function favHint(text, touch = false, pad = false) {
   // 第107回: 技の 一らんは 2れつ（上下 … 同じ れつ・左右 … となり・はしで 1画面。docs/plan-r107-grid.md）
   // 第114回 A1班: L・R は ★お気に入り と ほかの技の 種類を 回る
   if (pad) return `${text}\n（L・Rでお気に入り・ほかの技・左右でとなり（はしで1画面）・右スティックでせつめい）\n（長おし・Yキーでお気に入り）`;
-  return `${text}\n（L・R〈Q・E〉でお気に入り・ほかの技を切りかえ）\n（長おし・Yキーでお気に入り）`;
+  return `${text}\n（L・R〈Q・E〉でお気に入り・ほかの技を切り替え）\n（長おし・Yキーでお気に入り）`;
 }
 
 // 第71回: 戦いの 技の せつめいの ☆お気に入り ボタンの 下の ひとこと（どう おせば お気に入りに できるか）

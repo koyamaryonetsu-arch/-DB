@@ -4,17 +4,17 @@
 // ・1. 修行（その 職業の 技を、勝った 戦いで N回 使う。world/battles.js が 数える）→ 2. 師しょうのまぼろしと 戦う → 上限が 15・20・25 に
 // ・ひとりずつ（自分の 職業）。師しょうのまぼろしの 戦いには、そばに いる 家族も 入る（とちゅうから かけつけても よい）。
 //   勝っても 上限が 上がるのは 試練を 受けた 人だけ。負けても お金は へらない（その場で 立ち上がる）
-import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=d60d64b3ee65';
+import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=5fb965d8d3bd';
 import {
   TRIALS, TRIAL_FLAG_TEXT, trialState, acceptTrial, clearTrial, trialName, masterName, trialWords, titleFor, jobTopCap,
-} from '../data/job-trials.js?v=d60d64b3ee65';
-import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js?v=d60d64b3ee65';
-import { jobLabel } from '../job-label.js?v=d60d64b3ee65';
-import { startFixedBattle, battleSessions } from './battles.js?v=d60d64b3ee65';
-import { partyOf } from './party.js?v=d60d64b3ee65';
-import { setupTrialPhantom } from '../battle-trial.js?v=d60d64b3ee65';
+} from '../data/job-trials.js?v=5fb965d8d3bd';
+import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js?v=5fb965d8d3bd';
+import { jobLabel } from '../job-label.js?v=5fb965d8d3bd';
+import { startFixedBattle, battleSessions } from './battles.js?v=5fb965d8d3bd';
+import { partyOf } from './party.js?v=5fb965d8d3bd';
+import { setupTrialPhantom } from '../battle-trial.js?v=5fb965d8d3bd';
 // 第88回 G4班: 試練の ごほうび（world/gacha-r88.js）
-import { trialGiftSteps } from './gacha-r88.js?v=d60d64b3ee65';
+import { trialGiftSteps } from './gacha-r88.js?v=5fb965d8d3bd';
 
 const say = (text) => ['say', TRIAL_KEEPER, text];
 const note = (text) => ['say', null, text];
@@ -59,7 +59,7 @@ export async function keeperTalk(run) {
   if (st.active && !st.ready) {
     const T = st.active;
     steps.push(
-      say(`${trialName(id, T.n, c)}の、修行のとちゅうじゃな。`),
+      say(`${trialName(id, T.n, c)}の、修行の途中じゃな。`),
       say(`${J}の技を、戦いで使って勝つこと。\n今は${st.count}回。あと${st.need - st.count}回じゃ。`),
       note('（メニューの「強さ」と「クエスト」でも、修行の数が見られる）'),
     );
@@ -73,9 +73,9 @@ export async function keeperTalk(run) {
       say(`見事、${trialName(id, T.n, c)}の修行をやりとげたな。`),
       say(`いよいよ、${masterName(id, c)}のまぼろしとの戦いじゃ。\nまぼろしは、${J}の技を使ってくるぞ。`),
       say(`強さは、Lv${T.lv}くらいの者と同じくらいじゃ。\n負けても、お金はへらぬ。${fam ? '\nそばにいる家族も、いっしょに戦えるぞ。' : ''}`),
-      ['choice', '師しょうのまぼろしと戦う？', ['戦う', 'やめる'], [
+      ['choice', '師匠のまぼろしと戦う？', ['戦う', 'やめる'], [
         [['call', (r) => trialBattle(r, id, T.n)]],
-        [say('じゅんびができたら、また来るがよい。')],
+        [say('準備ができたら、また来るがよい。')],
       ]],
     );
     return run.runSteps(steps);
@@ -172,7 +172,7 @@ export async function trialBattle(run, id, n) {
   if (res === 'lose') {
     return run.runSteps([
       note('気がつくと、神殿でたおれていた…。\n（お金はへっていない。HPとMPはもどった）'),
-      say('まぼろしとはいえ、師しょうの力は本物じゃ。\n強くなって、また来るがよい。'),
+      say('まぼろしとはいえ、師匠の力は本物じゃ。\n強くなって、また来るがよい。'),
     ]);
   }
   return run.runSteps([say('戦いが止まったようじゃな。\nまた来るがよい。')]);

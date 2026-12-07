@@ -23,13 +23,13 @@
 // battle.js から よぶ: r86bEffect（switch）・r86bMagic（'magic' の はじめ）・r86bResolve（行動の あと）・r86bPub（pub）
 // ai.js から よぶ: r86bPlan（オートの 動き。この 2つの 職業の 技だけを 見る）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { mpCost, weaponOk } from './stats.js?v=d60d64b3ee65';
-import { reiLeft, reiMax } from './battle-r84a.js?v=d60d64b3ee65';
-import { boostCount, hiryuMult, HIRYU_MP_BACK } from './battle-r84b.js?v=d60d64b3ee65';
-import { activePlan, r83aDispel, normalBuffs } from './battle-r83a.js?v=d60d64b3ee65';
-import { chanting, CHANT_LEFT, HAYAKUCHI_ATB, GIGA_PER, GIGA_BOSS, GIGA_CAP, ENEMY_BIG } from './battle-r85a.js?v=d60d64b3ee65';
+import { JOBS } from './data/jobs.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { mpCost, weaponOk } from './stats.js?v=5fb965d8d3bd';
+import { reiLeft, reiMax } from './battle-r84a.js?v=5fb965d8d3bd';
+import { boostCount, hiryuMult, HIRYU_MP_BACK } from './battle-r84b.js?v=5fb965d8d3bd';
+import { activePlan, r83aDispel, normalBuffs } from './battle-r83a.js?v=5fb965d8d3bd';
+import { chanting, CHANT_LEFT, HAYAKUCHI_ATB, GIGA_PER, GIGA_BOSS, GIGA_CAP, ENEMY_BIG } from './battle-r85a.js?v=5fb965d8d3bd';
 
 export const R86B_JOBS = ['tenkaichi_king', 'chaos_gunshi'];
 // カウンターが 決まった 時に もどる れい丸の 数
@@ -48,7 +48,7 @@ function reiBack(t, n, ev, why) {
   t.r84aRei = Math.min(max, before + n);
   const got = t.r84aRei - before;
   if (got > 0) {
-    ev.lines.push(`${why}れい丸が${got}発もどった！（のこり${t.r84aRei}発）`);
+    ev.lines.push(`${why}霊丸が${got}発もどった！（のこり${t.r84aRei}発）`);
     (ev.r86bReiBack = ev.r86bReiBack || []).push(t.id);
     ev.upd.push(t);
   }
@@ -67,7 +67,7 @@ export function r86bEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
       };
       ev.fx = { type: 'ability', anim: a.anim, actor: c.id, targets: [c.id], side: c.side };
       const left = reiLeft(c);
-      ev.lines.push(left >= (eff.rei || 2) ? '（攻撃してきたら、れい丸をのせた竜巻でやり返すかまえだ…！）' : '（攻撃してきたら、竜巻でやり返すかまえだ…！れい丸は、たりない）');
+      ev.lines.push(left >= (eff.rei || 2) ? '（攻撃してきたら、霊丸をのせた竜巻でやり返すかまえだ…！）' : '（攻撃してきたら、竜巻でやり返すかまえだ…！霊丸は、たりない）');
       ev.r84bHiryuSet = c.id;
       ev.upd.push(c);
       return true;
@@ -84,7 +84,7 @@ export function r86bEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
       }
       ev.r86bChantAll = ids;
       ev.lines.push(ids.length ? '仲間全員が、声を合わせて呪文をとなえ始めた！' : 'しかし、だれもとなえられなかった…');
-      if (ids.length) ev.lines.push('（となえている：いちばん強い呪文がうてる。ふつうの呪文なら強くなる）');
+      if (ids.length) ev.lines.push('（となえている：一番強い呪文がうてる。ふつうの呪文なら強くなる）');
       // 早口（自分が となえて いれば）
       const hk = JOBS[c.job]?.passive?.hayakuchi;
       if (hk && ids.includes(c.id) && b.rng.chance(hk)) {
@@ -183,7 +183,7 @@ export function r86bResolve(b, ev) {
     const have = reiLeft(t);
     if (have < st.rei86) {
       // れい丸が たりない: ふつうの 飛竜しょう天は に まかせる
-      ev.lines.push('れい丸がたりない…ふつうの飛竜しょう天はだ！');
+      ev.lines.push('霊丸がたりない…ふつうの飛竜昇天破だ！');
       delete st.rei86;
       rest.push(id);
       if (b.sideOf(t, false).some((x) => x.alive)) back();
@@ -196,16 +196,16 @@ export function r86bResolve(b, ev) {
     const shots = st.rei86;
     t.r84aRei = have - shots;
     const big = { ...st, mult: (st.mult ?? 2.4) + (st.reiAdd ?? 1) * shots };
-    ev.lines.push(`${t.name}の${st.name}！れい丸を${shots}発のせた竜巻が、敵全体をまき上げた！`);
+    ev.lines.push(`${t.name}の${st.name}！霊丸を${shots}発のせた竜巻が、敵全体をまき上げた！`);
     let strong = false;
     for (const f of foes) {
       if (boostCount(f) > 0) strong = true;
       b.physHit(t, f, { mult: hiryuMult(big, t, f), acc: 1.5 }, ev, 'wind', st.pow || 1);
     }
     if (strong) ev.lines.push('強くなっていた敵ほど、竜巻が大きくなった！');
-    (ev.r84bHiryuRet = ev.r84bHiryuRet || []).push({ by: t.id, targets: foes.map((f) => f.id), banner: 'れい丸・しょう天は！' });
+    (ev.r84bHiryuRet = ev.r84bHiryuRet || []).push({ by: t.id, targets: foes.map((f) => f.id), banner: '霊丸・昇天破！' });
     ev.r86bReiHiryu = { by: t.id, shots, targets: foes.map((f) => f.id) };
-    ev.lines.push(`（れい丸を${shots}発うった。のこり${t.r84aRei}発）`);
+    ev.lines.push(`（霊丸を${shots}発うった。のこり${t.r84aRei}発）`);
     back();
   }
   if (rest.length) ev.r84bHiryu = rest;

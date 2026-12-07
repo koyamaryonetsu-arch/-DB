@@ -6,9 +6,9 @@
 // ・歯車: 上に 弱点の しるし（氷の 結晶・雷・光の 星）
 // ・リオンの けいこ: 人の 絵（リオンの 見た目。tokei6Sprite）
 // ・バナー: しかけが かわった・2だんめ・針が 10時／11時・歯車を こわした・大ほうかい・歯車が また 回り出した
-import { heroCanvas } from './render/hero.js?v=d60d64b3ee65';
-import { equipKey } from './render/chars.js?v=d60d64b3ee65';
-import { ZENMAI, TOKI_PHANTOM_BASES, tokiPhantomId, RION_SPARS } from '../shared/data/monsters-tokei6.js?v=d60d64b3ee65';
+import { heroCanvas } from './render/hero.js?v=5fb965d8d3bd';
+import { equipKey } from './render/chars.js?v=5fb965d8d3bd';
+import { ZENMAI, TOKI_PHANTOM_BASES, tokiPhantomId, RION_SPARS } from '../shared/data/monsters-tokei6.js?v=5fb965d8d3bd';
 
 export const kindOf = (c) => c?.kindAs || c?.base || c?.species;
 
@@ -231,7 +231,7 @@ export function tokei6Draw(scene, x, m, c, px, py, w, h, base) {
 
 // ───────────── イベントを 見せる とき（client/battle-ch6.js の ch6Present から）─────────────
 const STAGE_BANNER = {
-  sand: '砂時計があらわれた！大砂流の前ぶれに、氷を当てよう！',
+  sand: '砂時計があらわれた！大砂流の前触れに、氷を当てよう！',
   gear: '大歯車が回り始めた！時を覚えたら、雷を2回！',
   pend: '大きなふりこがゆれ始めた！ねらわれたら、身を守れ！',
   bell: '大きなかねがあらわれた！鳴る前に、身を守れ！',

@@ -17,7 +17,7 @@ export const ADV_ABILITIES = {
   bm_otakebi: {
     name: 'おたけび', kana: 'おたけび', kind: 'skill', job: 'battlemaster', mp: 4, target: 'enemies',
     effect: { type: 'status', status: 'paralyze', chance: 0.35, turns: [1, 1] },
-    desc: 'すさまじいさけび声で敵をすくませる。', cast: '{a}のおたけび！', anim: 'warcry',
+    desc: 'すさまじい叫び声で敵をすくませる。', cast: '{a}のおたけび！', anim: 'warcry',
   },
   bm_tension: {
     name: 'テンションバーン', kana: 'てんしょんばーん', kind: 'skill', job: 'battlemaster', mp: 3, target: 'self',
@@ -25,9 +25,9 @@ export const ADV_ABILITIES = {
     desc: '気合いを爆発させ、次の攻撃を3倍にする。', cast: '{a}のテンションが爆発した！', anim: 'charge',
   },
   bm_hakai: {
-    name: 'はかいの一撃', kana: 'はかいのいちげき', kind: 'skill', job: 'battlemaster', mp: 12, target: 'enemy',
+    name: '破壊の一撃', kana: 'はかいのいちげき', kind: 'skill', job: 'battlemaster', mp: 12, target: 'enemy',
     effect: { type: 'phys', mult: 3.2, ignoreDef: 0.4 },
-    desc: '固い守りも打ち砕く最強の一撃。', cast: '{a}のはかいの一撃！', anim: 'slash_heavy',
+    desc: '固い守りも打ち砕く最強の一撃。', cast: '{a}の破壊の一撃！', anim: 'slash_heavy',
   },
 
   // ───────────── パラディン ─────────────
@@ -44,7 +44,7 @@ export const ADV_ABILITIES = {
   pl_grandcross: {
     name: 'グランドクロス', kana: 'ぐらんどくろす', kind: 'skill', job: 'paladin', mp: 8, target: 'enemies',
     effect: { type: 'phys', mult: 0.9, element: 'light', ignoreDef: 0.5, vsRace: { undead: 1.6, demon: 1.3 } },
-    desc: '聖なる十字の光で敵全体を斬る。ゆうれいや魔族にとても強い。', cast: '{a}のグランドクロス！', anim: 'slash_light',
+    desc: '聖なる十字の光で敵全体を斬る。幽霊や魔族にとても強い。', cast: '{a}のグランドクロス！', anim: 'slash_light',
   },
   pl_aegis: {
     name: 'アイギスの守り', kana: 'あいぎすのまもり', kind: 'spell', job: 'paladin', mp: 8, target: 'allies',
@@ -69,9 +69,9 @@ export const ADV_ABILITIES = {
     desc: '氷をまとった剣で斬る。', cast: '{a}の氷結斬り！', anim: 'mahouken', sword: true,
   },
   mk_inazuma: {
-    name: 'いなずま斬り', kana: 'いなずまぎり', kind: 'skill', job: 'magic_knight', mp: 4, target: 'enemy', weapon: 'blade',
+    name: '稲妻斬り', kana: 'いなずまぎり', kind: 'skill', job: 'magic_knight', mp: 4, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 1.45, element: 'bolt' },
-    desc: 'いかずちをまとった剣で斬る。', cast: '{a}のいなずま斬り！', anim: 'gigabreak', sword: true,
+    desc: 'いかずちをまとった剣で斬る。', cast: '{a}の稲妻斬り！', anim: 'gigabreak', sword: true,
   },
   mk_forcebreak: {
     name: 'フォースブレイク', kana: 'ふぉーすぶれいく', kind: 'skill', job: 'magic_knight', mp: 5, target: 'enemy',
@@ -86,7 +86,7 @@ export const ADV_ABILITIES = {
   mk_burst: {
     name: 'マジックバースト', kana: 'まじっくばーすと', kind: 'spell', job: 'magic_knight', mp: 20, target: 'enemies',
     effect: { type: 'magic', element: 'void', base: [90, 110], thr: 60 },
-    desc: '魔力を爆発させて敵全体をふき飛ばす。', cast: '{a}の魔力が爆発した！マジックバースト！', anim: 'blast2',
+    desc: '魔力を爆発させて敵全体を吹き飛ばす。', cast: '{a}の魔力が爆発した！マジックバースト！', anim: 'blast2',
   },
 
   // ───────────── 海賊 ─────────────
@@ -98,7 +98,7 @@ export const ADV_ABILITIES = {
   pr_uzushio: {
     name: 'うずしお', kana: 'うずしお', kind: 'skill', job: 'pirate', mp: 6, target: 'enemies', spellLike: true,
     effect: { type: 'magic', element: 'water', base: [30, 40], thr: 30 },
-    desc: '大きなうずしおで敵全体を飲みこむ。', cast: '{a}はうずしおを呼び出した！', anim: 'ice2',
+    desc: '大きなうずしおで敵全体を飲み込む。', cast: '{a}は渦潮を呼び出した！', anim: 'ice2',
   },
   pr_ikari: {
     name: 'いかりの一発', kana: 'いかりのいっぱつ', kind: 'skill', job: 'pirate', mp: 5, target: 'enemy',
@@ -113,7 +113,7 @@ export const ADV_ABILITIES = {
   pr_cannon: {
     name: 'たいほう', kana: 'たいほう', kind: 'skill', job: 'pirate', mp: 10, target: 'enemies', spellLike: true,
     effect: { type: 'magic', element: 'blast', base: [50, 65], thr: 40 },
-    desc: '船のたいほうを撃ちこむ。敵全体に爆発のダメージ。', cast: '{a}の合図でたいほうが火をふいた！', anim: 'blast2',
+    desc: '船のたいほうを撃ち込む。敵全体に爆発のダメージ。', cast: '{a}の合図でたいほうが火をふいた！', anim: 'blast2',
   },
 
   // ───────────── 聖拳士 ─────────────
@@ -216,7 +216,7 @@ export const ADV_ABILITIES = {
   sg_mahyado: {
     name: 'マヒャド', kana: 'まひゃど', kind: 'spell', job: 'sage', mp: 12, target: 'group',
     effect: { type: 'magic', element: 'ice', base: [72, 92], thr: 70 },
-    desc: '氷のやいばで同じ種類の敵をこおりつかせる。', cast: '{a}はマヒャドを唱えた！', anim: 'ice2', attackSpell: true,
+    desc: '氷のやいばで同じ種類の敵を凍りつかせる。', cast: '{a}はマヒャドを唱えた！', anim: 'ice2', attackSpell: true,
   },
   sg_inori: {
     name: '賢者のいのり', kana: 'けんじゃのいのり', kind: 'spell', job: 'sage', mp: 18, target: 'allies', field: true,
@@ -308,7 +308,7 @@ export const ADV_ABILITIES = {
   dk_crest: {
     name: '竜の紋章', kana: 'りゅうのもんしょう', kind: 'skill', job: 'dragon_knight', mp: 8, target: 'self',
     effect: { type: 'heal', base: [220, 260], thr: 50 },
-    desc: 'ひたいの竜の紋章がかがやき、自分のキズをいやす。', cast: '{a}のひたいに竜の紋章がうかび上がった！', anim: 'heal2',
+    desc: 'ひたいの竜の紋章がかがやき、自分のキズをいやす。', cast: '{a}のひたいに竜の紋章が浮かび上がった！', anim: 'heal2',
   },
   dk_ikari: {
     name: '竜のいかり', kana: 'りゅうのいかり', kind: 'skill', job: 'dragon_knight', mp: 10, target: 'enemies',
@@ -318,14 +318,14 @@ export const ADV_ABILITIES = {
   dk_doruora: {
     name: 'ドルオーラ', kana: 'どるおーら', kind: 'skill', job: 'dragon_knight', mp: 28, target: 'enemy', spellLike: true,
     effect: { type: 'magic', element: 'void', base: [300, 360], thr: 80 },
-    desc: '竜闘気を両手のひらに集めて放つ、竜の騎士最強の技。', cast: '{a}は両手をつき出した…！ドルオーラ！', anim: 'dragon_beam',
+    desc: '竜闘気を両手のひらに集めて放つ、竜の騎士最強の技。', cast: '{a}は両手を突き出した…！ドルオーラ！', anim: 'dragon_beam',
   },
 
   // ───────────── 大魔道士 ─────────────
   am_begiragon: {
     name: 'ベギラゴン', kana: 'べぎらごん', kind: 'spell', job: 'archmage', mp: 14, target: 'group',
     effect: { type: 'magic', element: 'fire', base: [90, 112], thr: 70 },
-    desc: '炎の波で同じ種類の敵を焼きはらう。', cast: '{a}はベギラゴンを唱えた！', anim: 'fire_wave', attackSpell: true,
+    desc: '炎の波で同じ種類の敵を焼き払う。', cast: '{a}はベギラゴンを唱えた！', anim: 'fire_wave', attackSpell: true,
   },
   am_manaheal: {
     name: '魔力の泉', kana: 'まりょくのいずみ', kind: 'skill', job: 'archmage', mp: 0, target: 'self',
@@ -335,7 +335,7 @@ export const ADV_ABILITIES = {
   am_ionazun: {
     name: 'イオナズン', kana: 'いおなずん', kind: 'spell', job: 'archmage', mp: 18, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [105, 130], thr: 80 },
-    desc: '超爆発で敵全体をふき飛ばす。', cast: '{a}はイオナズンを唱えた！', anim: 'blast2', attackSpell: true,
+    desc: '超爆発で敵全体を吹き飛ばす。', cast: '{a}はイオナズンを唱えた！', anim: 'blast2', attackSpell: true,
   },
   am_meragaia: {
     name: 'メラガイアー', kana: 'めらがいあー', kind: 'spell', job: 'archmage', mp: 20, target: 'enemy',
@@ -362,7 +362,7 @@ export const ADV_ABILITIES = {
   hp_bagimuta: {
     name: 'バギムーチョ', kana: 'ばぎむーちょ', kind: 'spell', job: 'high_priest', mp: 18, target: 'group',
     effect: { type: 'magic', element: 'wind', base: [120, 145], thr: 80 },
-    desc: 'きょだいな竜巻で同じ種類の敵を切り裂く。', cast: '{a}はバギムーチョを唱えた！', anim: 'wind2', attackSpell: true,
+    desc: '巨大な竜巻で同じ種類の敵を切り裂く。', cast: '{a}はバギムーチョを唱えた！', anim: 'wind2', attackSpell: true,
   },
   hp_behomazun: {
     name: 'ベホマズン', kana: 'べほまずん', kind: 'spell', job: 'high_priest', mp: 30, target: 'allies', field: true,
@@ -406,12 +406,12 @@ export const ADV_ABILITIES = {
   sm_ifrit: {
     name: 'げんま「炎の魔神」', kana: 'ほのおのまじん', kind: 'spell', job: 'summoner', mp: 12, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [70, 90], thr: 60 },
-    desc: '炎の魔神を呼び出し、敵全体を焼きはらう。', cast: '{a}は炎の魔神を呼び出した！', anim: 'summon',
+    desc: '炎の魔神を呼び出し、敵全体を焼き払う。', cast: '{a}は炎の魔神を呼び出した！', anim: 'summon',
   },
   sm_undine: {
-    name: 'げんま「水のせいれい」', kana: 'みずのせいれい', kind: 'spell', job: 'summoner', mp: 12, target: 'allies', field: true,
+    name: 'げんま「水の精霊」', kana: 'みずのせいれい', kind: 'spell', job: 'summoner', mp: 12, target: 'allies', field: true,
     effect: { type: 'heal', base: [75, 95], thr: 60 },
-    desc: '水のせいれいを呼び出し、仲間全員をいやす。', cast: '{a}は水のせいれいを呼び出した！', anim: 'heal_dance',
+    desc: '水の精霊を呼び出し、仲間全員をいやす。', cast: '{a}は水の精霊を呼び出した！', anim: 'heal_dance',
   },
   sm_raijin: {
     name: 'げんま「雷神」', kana: 'らいじん', kind: 'spell', job: 'summoner', mp: 16, target: 'enemies',
@@ -478,9 +478,9 @@ export const ADV_ABILITIES = {
     desc: 'たてからあふれる光で仲間全員をいやす。', cast: '{a}のたてが優しく光った！', anim: 'heal2',
   },
   gd_fortress: {
-    name: '不動のようさい', kana: 'ふどうのようさい', kind: 'skill', job: 'guardian', mp: 14, target: 'allies',
+    name: '不動の要塞', kana: 'ふどうのようさい', kind: 'skill', job: 'guardian', mp: 14, target: 'allies',
     effect: { type: 'buff', stat: 'def', mult: 1.4, dur: 45 },
-    desc: '仲間全員の守備力を大きく上げる。', cast: '{a}の周りに光のようさいが現れた！', anim: 'guard',
+    desc: '仲間全員の守備力を大きく上げる。', cast: '{a}の周りに光の要塞が現れた！', anim: 'guard',
   },
 
   // ───────────── 勇者 ─────────────

@@ -1,56 +1,56 @@
 // お店・転職・酒場・でんごんばん・ほしのかけら・きょうかい の がめん
-import { el, ListMenu, toast, askText, confirmBox, esc } from './dom.js?v=d60d64b3ee65';
+import { el, ListMenu, toast, askText, confirmBox, esc } from './dom.js?v=5fb965d8d3bd';
 // 第106回: 転職の「だれが転職する？」の 帯の CSS
-import './r106-css.js?v=d60d64b3ee65';
-import { ITEMS } from '../../shared/data/items.js?v=d60d64b3ee65';
-import { SUPER_ORDER, LEGEND_ORDER, TIER_ORDERS, TIER_NAMES, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobReqText, jobReqSets, jobBodyOk, BODY_NAMES, superMasteredCount } from '../../shared/data/jobs.js?v=d60d64b3ee65';
-import { ABILITIES } from '../../shared/data/abilities.js?v=d60d64b3ee65';
-import { abilityFor } from '../../shared/ability-label.js?v=d60d64b3ee65';
-import { jobFor, jobLabel, jobHint } from '../../shared/job-label.js?v=d60d64b3ee65';
-import { salonUI } from './salon.js?v=d60d64b3ee65';
-import { vehicleShopUI } from './vehicles.js?v=d60d64b3ee65';
-import { itemCount, learnedAbilities, jobUnlocked, jobProgress, jobKnown, jobMastered, canEquip } from '../../shared/stats.js?v=d60d64b3ee65';
-import { TRIALS } from '../../shared/data/job-trials.js?v=d60d64b3ee65';
+import './r106-css.js?v=5fb965d8d3bd';
+import { ITEMS } from '../../shared/data/items.js?v=5fb965d8d3bd';
+import { SUPER_ORDER, LEGEND_ORDER, TIER_ORDERS, TIER_NAMES, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobReqText, jobReqSets, jobBodyOk, BODY_NAMES, superMasteredCount } from '../../shared/data/jobs.js?v=5fb965d8d3bd';
+import { ABILITIES } from '../../shared/data/abilities.js?v=5fb965d8d3bd';
+import { abilityFor } from '../../shared/ability-label.js?v=5fb965d8d3bd';
+import { jobFor, jobLabel, jobHint } from '../../shared/job-label.js?v=5fb965d8d3bd';
+import { salonUI } from './salon.js?v=5fb965d8d3bd';
+import { vehicleShopUI } from './vehicles.js?v=5fb965d8d3bd';
+import { itemCount, learnedAbilities, jobUnlocked, jobProgress, jobKnown, jobMastered, canEquip } from '../../shared/stats.js?v=5fb965d8d3bd';
+import { TRIALS } from '../../shared/data/job-trials.js?v=5fb965d8d3bd';
 // 第110回 P班: 職業レベルの ボーナスの 見せ方
-import { bonusBox } from './job-bonus-view.js?v=d60d64b3ee65';
-import { MONSTERS } from '../../shared/data/monsters.js?v=d60d64b3ee65';
+import { bonusBox } from './job-bonus-view.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../../shared/data/monsters.js?v=5fb965d8d3bd';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=d60d64b3ee65';
+import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=5fb965d8d3bd';
 // 第53回 A・D: 系統まぜ配合の うわさ・色の石
-import { MIX_RUMOR } from '../../shared/data/breed-mix.js?v=d60d64b3ee65';
-import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=d60d64b3ee65';
-import { MONSTER_FRIENDS, BREED_MIN_LEVEL, RACE_NAMES, breedOutcome, breedRumors, rankOf, monsterLevelCap, SPECIAL_KINDS } from '../../shared/data/companions.js?v=d60d64b3ee65';
-import { breedForecast, TREND_MARK } from '../../shared/breed-calc.js?v=d60d64b3ee65';
-import { TACTICS } from '../../shared/ai.js?v=d60d64b3ee65';
-import { itemDetail, gearText } from './info.js?v=d60d64b3ee65';
-import { playerSprite, followerSprite, faceURL } from '../field.js?v=d60d64b3ee65';
-import { shopUI, churchUI } from './shop.js?v=d60d64b3ee65';
-import { bankUI } from './bank.js?v=d60d64b3ee65';
-import { forgeUI } from './forge.js?v=d60d64b3ee65';
-import { tavernWagonItems, tavernWagonOpts, tavernWagonAct, tavernPlace, arrangeUI } from './wagon.js?v=d60d64b3ee65';
-import { casinoUI } from './casino.js?v=d60d64b3ee65';
+import { MIX_RUMOR } from '../../shared/data/breed-mix.js?v=5fb965d8d3bd';
+import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=5fb965d8d3bd';
+import { MONSTER_FRIENDS, BREED_MIN_LEVEL, RACE_NAMES, breedOutcome, breedRumors, rankOf, monsterLevelCap, SPECIAL_KINDS } from '../../shared/data/companions.js?v=5fb965d8d3bd';
+import { breedForecast, TREND_MARK } from '../../shared/breed-calc.js?v=5fb965d8d3bd';
+import { TACTICS } from '../../shared/ai.js?v=5fb965d8d3bd';
+import { itemDetail, gearText } from './info.js?v=5fb965d8d3bd';
+import { playerSprite, followerSprite, faceURL } from '../field.js?v=5fb965d8d3bd';
+import { shopUI, churchUI } from './shop.js?v=5fb965d8d3bd';
+import { bankUI } from './bank.js?v=5fb965d8d3bd';
+import { forgeUI } from './forge.js?v=5fb965d8d3bd';
+import { tavernWagonItems, tavernWagonOpts, tavernWagonAct, tavernPlace, arrangeUI } from './wagon.js?v=5fb965d8d3bd';
+import { casinoUI } from './casino.js?v=5fb965d8d3bd';
 // 第50回 D3: 星のかけらの こうかんの 見せかた（なかまの 絵・NEW・こうかんの えんしゅつ）
-import { starTradeRows, prizeInfo, prizeFx, useHint } from './prizes.js?v=d60d64b3ee65';
-import { sdBoardUI } from './secret.js?v=d60d64b3ee65';
+import { starTradeRows, prizeInfo, prizeFx, useHint } from './prizes.js?v=5fb965d8d3bd';
+import { sdBoardUI } from './secret.js?v=5fb965d8d3bd';
 // 第37回 A: サファラ闘技場（かけ試合・王者のかべ）
-import { arenaCardUI, arenaBoutUI, arenaWallUI } from './arena.js?v=d60d64b3ee65';
+import { arenaCardUI, arenaBoutUI, arenaWallUI } from './arena.js?v=5fb965d8d3bd';
 // 第67回 A班: モンスター闘技場の 受付（ui/monarena.js）
-import { monArenaUI } from './monarena.js?v=d60d64b3ee65';
+import { monArenaUI } from './monarena.js?v=5fb965d8d3bd';
 // 第88回 G4班: 作品の ガチャガチャ（ui/gacha-r88.js）
-import { gachaUI } from './gacha-r88.js?v=d60d64b3ee65';
-import { shownEquip } from '../../shared/look-equip.js?v=d60d64b3ee65';
-import { jobAskText } from '../../shared/data/job-talk.js?v=d60d64b3ee65';
-import { sortRoster, rosterSortName, nextRosterSort } from '../../shared/roster-sort.js?v=d60d64b3ee65';
-import { rosterSortPref, setRosterSortPref } from '../prefs.js?v=d60d64b3ee65';
+import { gachaUI } from './gacha-r88.js?v=5fb965d8d3bd';
+import { shownEquip } from '../../shared/look-equip.js?v=5fb965d8d3bd';
+import { jobAskText } from '../../shared/data/job-talk.js?v=5fb965d8d3bd';
+import { sortRoster, rosterSortName, nextRosterSort } from '../../shared/roster-sort.js?v=5fb965d8d3bd';
+import { rosterSortPref, setRosterSortPref } from '../prefs.js?v=5fb965d8d3bd';
 // 第43回 C: 魔物あずかり所（ui/storage.js）と、仲間が いっぱいの 時の えらぶ文（shared/world/farewell.js）
-import { storageUI } from './storage.js?v=d60d64b3ee65';
-import { canBreedRoom, canStore } from '../../shared/world/farewell.js?v=d60d64b3ee65';
+import { storageUI } from './storage.js?v=5fb965d8d3bd';
+import { canBreedRoom, canStore } from '../../shared/world/farewell.js?v=5fb965d8d3bd';
 // 第51回 F: 幻の職業の 条件・うわさ（shared/data/phantom.js）
-import { PHANTOM_JOBS, condNow, bigNum, phantomRumors } from '../../shared/data/phantom.js?v=d60d64b3ee65';
+import { PHANTOM_JOBS, condNow, bigNum, phantomRumors } from '../../shared/data/phantom.js?v=5fb965d8d3bd';
 // 第70回: 作れる 魔物から 選ぶ（親の いる ところの 名前。ui/monarena-team.js と 同じ）
-import { WHERE_LABEL } from './monarena-team.js?v=d60d64b3ee65';
+import { WHERE_LABEL } from './monarena-team.js?v=5fb965d8d3bd';
 // 第71回: さがし表の 絵（子・親）
-import { kidArt, parentArt } from '../../shared/breed-finder.js?v=d60d64b3ee65';
+import { kidArt, parentArt } from '../../shared/breed-finder.js?v=5fb965d8d3bd';
 
 export function openServiceUI(game, kind, data) {
   switch (kind) {
@@ -261,7 +261,7 @@ function jobUI(game) {
       if (j === '__secret' && c) {
         main.innerHTML = '';
         main.append(el('h3', { text: '？？？' }), el('div', { class: 'small gold', text: TIER_NAMES.slice(2).join('・') }),
-          el('div', { class: 'detail', text: 'まだだれも知らない、ひみつの職業。\n上級職をマスターすると、その先の職業のヒントがここに出てくる。\n（幻の職業の条件は、メニューの「幻の書」でも見られる）' }));
+          el('div', { class: 'detail', text: 'まだだれも知らない、秘密の職業。\n上級職をマスターすると、その先の職業のヒントがここに出てくる。\n（幻の職業の条件は、メニューの「幻の書」でも見られる）' }));
         // うわさ: もとの 職業を はじめた ひみつの 職業だけ（名前は ださない）
         // 第51回: 幻の職業は きわめておく 職業を 1つでも はじめた とき（data/phantom.js の phantomRumors）
         const rumors = [...SUPER_ORDER, ...LEGEND_ORDER].filter((s) => jobHint(s, c) && jobBodyOk(s, c.look) && !jobKnown(c, s)
@@ -350,7 +350,7 @@ function jobUI(game) {
         bars.append(el('span', { text: n }), el('div', { class: 'b' }, el('i', { style: { width: `${Math.min(100, v / 1.5 * 100)}%` } })), el('span', { class: v > 1 ? 'up' : v < 1 ? 'down' : '', text: `${Math.round(v * 100)}%` }));
       }
       main.append(el('div', { class: 'small gold', text: '強さのかたむき' }), bars);
-      main.append(el('div', { class: 'detail', text: `職業レベルは戦いに勝つと上がる（最大${JOB_MAX_LEVEL}。超級職からは職業の試練で${JOB_TOP_LEVEL}まで）。職業ごとに別で、転職しても今の職業のレベルは残る。ただし、1回の攻撃で終わってしまう戦いでは、修行は半分しか進まない。\n基本職を2つマスターすると上級職、上級職をマスターすると超級職になれる（超級職は、上級職をマスターするとヒントが出る）。超級職をきわめた先には、伝説の職業もある（ロトの勇者・ニカ・竜魔人・総理大臣・ポケモンマスターなど、${LEGEND_ORDER.length}こ。どの超級職も、伝説か幻の職業につながっている）。\nさらにその上には、幻の職業もある（2つの職業をきわめて、やりこみの条件をみたすとなれる。メニューの「幻の書」で見られる）。\n呪文の掛け合わせは、元の職業を合わせ持つ上級職以上で使える。\n他の職業で覚えた技も使えるが、MPが増えたり威力が下がることがある（元になった職業の技はだいじょうぶ）。\n酒場の仲間もここで転職できる。\n${game.input.pad?.on ? '（右スティックの上下で、このせつめいをスクロールできる）' : '（十字キーの左右で、このせつめいをスクロールできる）'}` }));
+      main.append(el('div', { class: 'detail', text: `職業レベルは戦いに勝つと上がる（最大${JOB_MAX_LEVEL}。超級職からは職業の試練で${JOB_TOP_LEVEL}まで）。職業ごとに別で、転職しても今の職業のレベルは残る。ただし、1回の攻撃で終わってしまう戦いでは、修行は半分しか進まない。\n基本職を2つマスターすると上級職、上級職をマスターすると超級職になれる（超級職は、上級職をマスターするとヒントが出る）。超級職をきわめた先には、伝説の職業もある（ロトの勇者・ニカ・竜魔人・総理大臣・ポケモンマスターなど、${LEGEND_ORDER.length}こ。どの超級職も、伝説か幻の職業につながっている）。\nさらにその上には、幻の職業もある（2つの職業をきわめて、やりこみの条件をみたすとなれる。メニューの「幻の書」で見られる）。\n呪文の掛け合わせは、元の職業を合わせ持つ上級職以上で使える。\n他の職業で覚えた技も使えるが、MPが増えたり威力が下がることがある（元になった職業の技は大丈夫）。\n酒場の仲間もここで転職できる。\n${game.input.pad?.on ? '（右スティックの上下で、このせつめいをスクロールできる）' : '（十字キーの左右で、このせつめいをスクロールできる）'}` }));
       // 下に つづく ときの しるし
       const more = el('div', { class: 'scroll-more', text: '▼ 下に続く' });
       main.append(more);
@@ -433,7 +433,7 @@ function tavernUI(game, data) {
       const inParty = [...entries.values()].filter((e) => e.inParty);
       // 総入れかえ（パーティーと 馬車の ならびを まとめて 決める。ui/wagon.js）
       if (info.wagon && info.isLeader && inParty.length + info.wagon.keys.length > 0) {
-        out.push({ html: '総入れかえ <span class="muted small">（まとめて決める）</span>', value: ARRANGE_KEY });
+        out.push({ html: '総入れ替え <span class="muted small">（まとめて決める）</span>', value: ARRANGE_KEY });
       }
       return out;
     };
@@ -521,7 +521,7 @@ function tavernUI(game, data) {
         rows.push(row);
       }
       // 4体配合・素材配合が できる 相手は 上に（第43回 A: ランク配合は やめた）
-      if (can.length) out.push({ header: true, label: '★ とくべつな配合ができる！' }, ...can, { header: true, label: 'そのほかの相手' });
+      if (can.length) out.push({ header: true, label: '★ 特別な配合ができる！' }, ...can, { header: true, label: 'そのほかの相手' });
       out.push(...rows);
       // ならびは いちばん 下（カーソルは さいしょの 魔物から）
       out.push(...sortRow(all.length));
@@ -627,13 +627,13 @@ function tavernUI(game, data) {
     const breedRules = () => el('div', { class: 'detail', text: [
       `レベル${BREED_MIN_LEVEL}以上のモンスター2ひきを掛け合わせて、新しいモンスターを生み出す。`,
       '・子のランクは、高いほうの親と同じか1つ上（親を育てると1つ上も）',
-      '・子はレベル1から。親の強さの1/4ずつと、技を4つまで受けつぐ',
+      '・子はレベル1から。親の強さの1/4ずつと、技を4つまで受け継ぐ',
       '・「+」が多いほどよく育ち、レベルの上限も上がる',
       '・同じ種類の2ひきだと、同じ魔物のまま「+」が大きく上がる',
       '・生まれる子が何種類かある時は、自分で選べる。どちらを1ぴきめにしても同じ',
       `・${MIX_RUMOR}`,
-      '・色の石を持っていると、色ちがいの子が生まれることがある',
-      '・親の2ひきは旅立っていく（装備はふくろにもどる）',
+      '・色の石を持っていると、色違いの子が生まれることがある',
+      '・親の2ひきは旅立っていく（装備は袋にもどる）',
     ].join('\n') });
     // 配合の 画面の 右（スマホの たてでは 下）: 1ぴきめ・2ひきめ と 生まれる 子の みほん
     const showBreed = (key) => {
@@ -649,7 +649,7 @@ function tavernUI(game, data) {
         main.append(top);
         if (X.level < BREED_MIN_LEVEL) top.append(el('div', { class: 'small muted', text: `${X.name}はレベル${BREED_MIN_LEVEL}になると配合できる` }));
         else breedPreviewBox(top, A, X);
-        main.append(el('div', { class: 'small muted', text: '選ぶと配合する（受けつぐ技と名前を決める）。\n「もどる」で1ぴきめを選びなおせる。' }));
+        main.append(el('div', { class: 'small muted', text: '選ぶと配合する（受け継ぐ技と名前を決める）。\n「もどる」で1ぴきめを選びなおせる。' }));
         if (A.sec === 'stored' || X.sec === 'stored') main.append(el('div', { class: 'small muted', text: 'あずかり中の親から生まれた子は、あずかり所に入る。' }));
         return;
       }
@@ -697,7 +697,7 @@ function tavernUI(game, data) {
           KIND_TEXT[k.kind] ? el('div', { class: 'small good', text: `${KIND_TEXT[k.kind]}${k.item ? `（${ITEMS[k.item]?.name || ''}を使う）` : ''}` }) : null));
         main.append(...[top,
           el('div', { class: 'small', text: `${k.count}組の組み合わせで生まれる` }),
-          el('div', { class: `small ${TREND_CLS[k.best.trend]}`, text: `いちばんよい組：＋${k.best.plus} ${TREND_MARK[k.best.trend]}` }),
+          el('div', { class: `small ${TREND_CLS[k.best.trend]}`, text: `一番よい組：＋${k.best.plus} ${TREND_MARK[k.best.trend]}` }),
           k.lowOnly ? el('div', { class: 'small warn', text: 'どの組でもランクが下がる' }) : k.lowCount && !findLow ? el('div', { class: 'small muted', text: `ランクが下がる組は${k.lowCount}組（かくしている）` }) : null,
           el('div', { class: 'small muted', text: '選ぶと、親の組み合わせが出る' })].filter(Boolean));
         return;
@@ -714,7 +714,7 @@ function tavernUI(game, data) {
         const gone = [A, B].filter((e) => e.inParty || e.inWagon).map((e) => e.name);
         if (gone.length) main.append(el('div', { class: 'small warn', text: `${gone.join('と')}はいっしょに旅をしている（配合すると旅立っていく）` }));
         if (A.sec === 'stored' || B.sec === 'stored') main.append(el('div', { class: 'small muted', text: 'あずかり中の親から生まれた子は、あずかり所に入る。' }));
-        main.append(el('div', { class: 'small muted', text: '選ぶと配合する（受けつぐ技を決める）。' }));
+        main.append(el('div', { class: 'small muted', text: '選ぶと配合する（受け継ぐ技を決める）。' }));
       }
     };
     const show = (key) => {
@@ -734,11 +734,11 @@ function tavernUI(game, data) {
         return;
       }
       if (key === ARRANGE_KEY) {
-        main.append(el('h3', { text: '総入れかえ' }), el('div', { class: 'detail', text: [
+        main.append(el('h3', { text: '総入れ替え' }), el('div', { class: 'detail', text: [
           'パーティーと馬車にいるみんなを、1番目から順番に選びなおす。',
           '・1〜4番目が戦う仲間（自分はかならずここに入る）',
           '・5〜8番目は馬車で待つ仲間（戦わなくても経験値をもらえる。洞窟や塔の中では半分）',
-          '・酒場で待っている仲間とは、ひとりずつ入れかえよう',
+          '・酒場で待っている仲間とは、一人ずつ入れ替えよう',
         ].join('\n') }));
         return;
       }
@@ -749,8 +749,8 @@ function tavernUI(game, data) {
       const e = entries.get(key);
       if (!e) {
         main.append(el('div', { class: 'detail', text: view === 'monster'
-          ? `モンスターの仲間も、連れていくといっしょに戦ってくれる。\n待っている間の装備はふくろにもどる。${info.wagon ? `\n馬車には${info.wagon.max}人（ひき）まで乗れる。` : ''}`
-          : `仲間を連れていくといっしょに戦ってくれる。\n連れていけるのは3人まで。待っている仲間とはいつでも入れかえられる（待っている間の装備はふくろにもどる）。\n別れた人間の仲間は、あとでまたさそえる（レベル1から）。${info.wagon ? `\n馬車には${info.wagon.max}人まで乗れる（装備はそのまま。戦わなくても経験値をもらえる。洞窟や塔の中では半分）。家族のキャラも乗れる。\nパーティーがいっぱいの時は、連れていく仲間は馬車に乗る。` : ''}` }));
+          ? `モンスターの仲間も、連れていくといっしょに戦ってくれる。\n待っている間の装備は袋にもどる。${info.wagon ? `\n馬車には${info.wagon.max}人（ひき）まで乗れる。` : ''}`
+          : `仲間を連れていくといっしょに戦ってくれる。\n連れていけるのは3人まで。待っている仲間とはいつでも入れ替えられる（待っている間の装備は袋にもどる）。\n別れた人間の仲間は、あとでまたさそえる（レベル1から）。${info.wagon ? `\n馬車には${info.wagon.max}人まで乗れる（装備はそのまま。戦わなくても経験値をもらえる。洞窟や塔の中では半分）。家族のキャラも乗れる。\nパーティーがいっぱいの時は、連れていく仲間は馬車に乗る。` : ''}` }));
         return;
       }
       const pv = e.species ? followerSprite({ mon: colorMon(e.species, e.color) }, 'down', 0) : playerSprite(e.look, e.job, 'down', 0, shownEquip(e));
@@ -907,7 +907,7 @@ function tavernUI(game, data) {
       const cur = partyKeys().map((k) => entries.get(k)).filter(Boolean);
       const wg = (info.wagon?.keys || []).map((k) => entries.get(k)).filter(Boolean);
       const where = (w) => (info.wagon ? `・${w}` : '');
-      return ask(`${info.wagon ? 'パーティーも馬車もいっぱい！' : 'パーティーがいっぱい！'}\n${name}と入れかわりにだれが酒場で待つ？`, [
+      return ask(`${info.wagon ? 'パーティーも馬車もいっぱい！' : 'パーティーがいっぱい！'}\n${name}と入れ替わりにだれが酒場で待つ？`, [
         ...cur.map((e) => ({ face: face(e), label: `${e.name}（${who(e)}${where('パーティー')}）`, value: e.key })),
         ...wg.map((e) => ({ face: face(e), label: `${e.name}（${who(e)}${where('馬車')}）`, value: e.key })),
         { label: 'やめる', value: null },
@@ -915,8 +915,8 @@ function tavernUI(game, data) {
     };
     // 別れる 前の たしかめ（人間の 仲間は あとで 酒場で また さそえる。レベル1から）
     const byeText = (x) => (x.species
-      ? `本当に${x.name}と別れますか？\n（もう会えなくなるよ。装備はふくろにもどる）`
-      : `本当に${x.name}と別れますか？\n（あとで酒場でまたさそえる。レベル1から。装備はふくろにもどる）`);
+      ? `本当に${x.name}と別れますか？\n（もう会えなくなるよ。装備は袋にもどる）`
+      : `本当に${x.name}と別れますか？\n（あとで酒場でまたさそえる。レベル1から。装備は袋にもどる）`);
     // 仲間が いっぱいの とき: だれと さよならするか（酒場で 待っている 仲間が 先・レベルの 低い じゅん。world/farewell.js と 同じ）
     const pickFarewell = async (name) => {
       const busy = (x) => (x.inParty || x.inWagon ? 1 : 0);
@@ -954,7 +954,7 @@ function tavernUI(game, data) {
             ougi ? el('div', { class: 'small muted', text: `系統のおうぎ: ${ougi}` }) : null,
             el('div', { class: 'small muted', text: `装備できる物: ${pv.unseen ? '？？？' : gearText(pv.child)}` })),
           img),
-        el('div', { class: 'small', text: `親から受けつぐ技を、それぞれ${pv.max}つまで選んでね（あわせて${pv.total || pv.max * 2}つまで）` }));
+        el('div', { class: 'small', text: `親から受け継ぐ技を、それぞれ${pv.max}つまで選んでね（あわせて${pv.total || pv.max * 2}つまで）` }));
       const desc = el('div', { class: 'small detail', style: { minHeight: '2.4em' } });
       const gap = (label = '') => ({ header: true, label, cls: 'pk-gap' });
       const cell = (side, id) => (id
@@ -964,7 +964,7 @@ function tavernUI(game, data) {
       const rows = () => {
         const out = [{ html: `これで決定 <span class="muted small">（${sel.a.size + sel.b.size}/${pv.total || pv.max * 2}）</span>`, value: '#ok' }, { label: 'やめる', value: null }];
         for (const k of SIDES) out.push({ header: true, label: `${pv.names?.[k] || ''}から（${sel[k].size}/${pv.max}）`, cls: 'pk-hdr' });
-        for (const k of SIDES) out.push(pv.skills[k].length ? { label: 'おまかせ', value: `#auto:${k}` } : gap('受けつげる技はない'));
+        for (const k of SIDES) out.push(pv.skills[k].length ? { label: 'おまかせ', value: `#auto:${k}` } : gap('受け継げる技はない'));
         const n = Math.max(pv.skills.a.length, pv.skills.b.length);
         for (let i = 0; i < n; i++) for (const k of SIDES) out.push(cell(k, pv.skills[k][i]));
         return out;
@@ -1000,7 +1000,7 @@ function tavernUI(game, data) {
           const k = it.value[0], id = it.value.slice(2);
           if (sel[k].has(id)) sel[k].delete(id);
           else if (sel[k].size < pv.max) sel[k].add(id);
-          else { toast(`${pv.names?.[k] || ''}から受けつげる技は${pv.max}つまで`); return; }
+          else { toast(`${pv.names?.[k] || ''}から受け継げる技は${pv.max}つまで`); return; }
           m.setItems(rows());
         },
         onCancel: () => done(null),
@@ -1090,7 +1090,7 @@ function tavernUI(game, data) {
       // 第53回 D: 色の石が あって、色ちがいが ある 子なら、使うか えらぶ（色の石は 配合した ときだけ なくなる）
       let color = null;
       if (pv.stone > 0 && pv.colors?.length) {
-        const v = await choose(game, `色の石を使う？（のこり${pv.stone}こ）\n色ちがいの子は、属性の強さ・弱さがかわる`, [
+        const v = await choose(game, `色の石を使う？（のこり${pv.stone}こ）\n色違いの子は、属性の強さ・弱さがかわる`, [
           { label: '使わない', value: '#none' },
           ...pv.colors.map((x) => ({ label: pv.unseen ? `${VARIANT_KINDS[x.kind]?.prefix || ''}？？？` : x.name, value: x.kind, right: '色の石' })),
           { label: 'やめる', value: null },
@@ -1103,7 +1103,7 @@ function tavernUI(game, data) {
       // まだ 見たことがない 子は 名前も ひみつ
       const label = childLabel(pv);
       const A = entries.get(a), B = entries.get(b);
-      const ok = await confirmBox(game.input, `${A.name}と${B.name}を配合しますか？\n→ ${color && !pv.unseen ? color.name : label}（ランク${pv.rank} ＋${pv.plus}）が生まれる\n※ ${A.name}と${B.name}は旅立っていく（装備はふくろにもどる）${pv.itemName ? `\n※ ${pv.itemName}を使う（なくなる）` : ''}${color ? '\n※ 色の石を使う（なくなる）' : ''}`, '配合する', 'やめる', sfx);
+      const ok = await confirmBox(game.input, `${A.name}と${B.name}を配合しますか？\n→ ${color && !pv.unseen ? color.name : label}（ランク${pv.rank} ＋${pv.plus}）が生まれる\n※ ${A.name}と${B.name}は旅立っていく（装備は袋にもどる）${pv.itemName ? `\n※ ${pv.itemName}を使う（なくなる）` : ''}${color ? '\n※ 色の石を使う（なくなる）' : ''}`, '配合する', 'やめる', sfx);
       if (!ok) return null;
       // 第63回: 名前は 生まれて 姿を 見てから（さいしょは 種族の 名前。サーバーの world/breed.js）
       const res = await request(game, { kind: 'tavern', action: 'breed', a, b, child: pv.child, inherit, name: '', color: color?.kind || null });
@@ -1284,7 +1284,7 @@ function tavernUI(game, data) {
         const full2 = tavernPlace(info, partyKeys().length).full && !(gone && (gone.inParty || gone.inWagon));
         const farewell = bye?.key || null;
         const a = await ask(`${e.name}（${who(e)}）を仲間にする？`, [
-          { label: full2 ? '仲間にして入れかわる' : `仲間にして連れていく${place.note}`, value: 'join' },
+          { label: full2 ? '仲間にして入れ替わる' : `仲間にして連れていく${place.note}`, value: 'join' },
           { label: '仲間にして酒場で待ってもらう', value: 'wait' },
           { label: 'やめる', value: null },
         ]);
@@ -1384,7 +1384,7 @@ export function choose(game, title, items, { top = null, onMove = null } = {}) {
 // ───────────── でんごんばん ─────────────
 function boardUI(game, data) {
   return new Promise((resolve) => {
-    const s = shell('けいじ板');
+    const s = shell('掲示板');
     s.game = game;
     const main = el('div', { class: 'win main scroll', style: { gridColumn: '1 / -1' } });
     s.body.append(main);
@@ -1398,13 +1398,13 @@ function boardUI(game, data) {
     };
     render();
     const menu = new ListMenu(game.input, {
-      items: [{ label: '書きこむ', value: 'post' }, { label: '閉じる', value: 'close' }],
+      items: [{ label: '書き込む', value: 'post' }, { label: '閉じる', value: 'close' }],
       cols: 2,
       sound: (x) => game.audio.sfx(x),
       onSelect: async (it) => {
         if (it.value === 'close') return close();
         menu.blur();
-        const text = await askText(game.input, { title: 'けいじ板に書く', placeholder: '今日は洞窟まで行ったよ！', max: 120 });
+        const text = await askText(game.input, { title: '掲示板に書く', placeholder: '今日は洞窟まで行ったよ！', max: 120 });
         if (text) {
           const r = await request(game, { kind: 'board', action: 'post', text });
           toast(r.text || '');

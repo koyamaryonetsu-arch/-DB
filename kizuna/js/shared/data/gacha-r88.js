@@ -10,12 +10,12 @@
 //   入らない 物: 作品の 品で ない・伝説（den）・はじめの 品（shop）・生まれ変わりの 先（REBIRTH の to）・
 //   ライバルが くれる 品（7-1。data/rivals-r88.js の RIVALS の reward・addRivalGifts・品の rival: true）・そろいで もらう 品（R88_SET_GIFTS）・
 //   七つの玉（ORB_PLACES）・試練の ごほうび（trialGift）・品に gacha: false
-import { ITEMS } from './items.js?v=d60d64b3ee65';
-import { REBIRTH } from './items-alchemy.js?v=d60d64b3ee65';
-import { WORKS } from './works.js?v=d60d64b3ee65';
-import { RIVALS } from './rivals-r88.js?v=d60d64b3ee65';
-import { GEAR_SETS } from './gear-sets.js?v=d60d64b3ee65'; // G15班
-import { ownedIds } from '../gear-r88.js?v=d60d64b3ee65';
+import { ITEMS } from './items.js?v=5fb965d8d3bd';
+import { REBIRTH } from './items-alchemy.js?v=5fb965d8d3bd';
+import { WORKS } from './works.js?v=5fb965d8d3bd';
+import { RIVALS } from './rivals-r88.js?v=5fb965d8d3bd';
+import { GEAR_SETS } from './gear-sets.js?v=5fb965d8d3bd'; // G15班
+import { ownedIds } from '../gear-r88.js?v=5fb965d8d3bd';
 
 // ───────────── ねだん・わりあい ─────────────
 // 1回の ねだん（ゴールド。どの 作品も 同じ）。わけは 設計書の「実装メモ（G4班）」
@@ -44,10 +44,10 @@ export const R88_SET_GIFTS = new Set(['r88_ryujin_orb']);
 export const ORB_PLACES = [
   { id: 'fire', item: 'r88_orb_fire', map: 'volcano2', x: 34, y: 33, hint: 'ある旅人が言うには、火をふく山の中の、あつい広間で、\n赤くもえる玉を見たそうだよ。' },
   { id: 'water', item: 'r88_orb_water', map: 'overworld', x: 90, y: 81, hint: '鏡みたいにしずかな湖があるだろう？\nその水の中の道の先で、青い玉が光っていたって話さ。' },
-  { id: 'ice', item: 'r88_orb_ice', map: 'ice_cave2', x: 12, y: 30, hint: '北の雪の国の、何もかもこおりついたほらあな。\nそのおくで、つめたい玉がねむっているらしい。' },
+  { id: 'ice', item: 'r88_orb_ice', map: 'ice_cave2', x: 12, y: 30, hint: '北の雪の国の、何もかも凍りついたほらあな。\nそのおくで、つめたい玉がねむっているらしい。' },
   { id: 'dark', item: 'r88_orb_dark', map: 'sea_cave', x: 12, y: 21, hint: '波の音がひびく、暗い暗いほらあながあるそうだ。\nそこには、光をすいこむ黒い玉があるとか…。' },
   { id: 'gold', item: 'r88_orb_gold', map: 'overworld', x: 116, y: 17, hint: 'たぬきが化けてすむという、木のしげった森。\nその森の東のおくに、金色の玉がころがっていたそうな。' },
-  { id: 'big', item: 'r88_orb_big', map: 'lab_b5', x: 20, y: 14, hint: '砂の国の、地下ふかくの大きな石の像。\nその足もとに、とても大きな玉があるといううわさだよ。' },
+  { id: 'big', item: 'r88_orb_big', map: 'lab_b5', x: 20, y: 14, hint: '砂の国の、地下ふかくの大きな石の像。\nその足元に、とても大きな玉があるといううわさだよ。' },
   { id: 'tou', item: 'r88_orb_tou', map: 'casino', x: 26, y: 4, hint: '「大当たり！」の声がひびく、にぎやかな所で、\nしゃべる玉を見たって人がいたよ。' },
 ];
 export const orbChestId = (p) => `r88orb_${p.id}`;

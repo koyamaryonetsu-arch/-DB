@@ -16,17 +16,17 @@ import {
   C11D, C11D_ACT0, C11D_MAP, C11D_BATTLE, C11D_BOSS_MON, C11D_TRACKS, C11D_QUEEN_NAME, C11D_QUEEN_SHORT, C11D_QUEEN_TITLE, C11D_DUO_NAME,
   C11D_MIRROR_NAME, C11D_OBORO_NAME, C11D_ACE_NAME, C11D_DOOR, C11D_FRONT, C11D_HILL, C11D_CRATER, C11D_PADS, C11D_SONG_ORDER, NOTE_EIGHT,
   C11D_SKILL, C11D_EIGHT_ART,
-} from '../maps/c11d-flags.js?v=d60d64b3ee65';
-import { C11C_ALGOL_NAME, C11C_ALGOL_SPRITE, C11C_TRIO, C11C_TRIO_SPRITES } from '../maps/c11c-flags.js?v=d60d64b3ee65';
-import { C11A_TRACKS } from '../maps/c11a-flags.js?v=d60d64b3ee65';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=d60d64b3ee65';
+} from '../maps/c11d-flags.js?v=5fb965d8d3bd';
+import { C11C_ALGOL_NAME, C11C_ALGOL_SPRITE, C11C_TRIO, C11C_TRIO_SPRITES } from '../maps/c11c-flags.js?v=5fb965d8d3bd';
+import { C11A_TRACKS } from '../maps/c11a-flags.js?v=5fb965d8d3bd';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=5fb965d8d3bd';
 import {
   SCALE_POS11D, TOWER1_POS11D, TOWER2_POS11D, TOWER3_POS11D, TOWER4_POS11D, THRONE_POS11D, CON11D, CITY_POS11D, HILL_POS11D, PED8_11D,
   DOOR_IN11D, SCENES11D,
-} from '../maps/c11d-rows.js?v=d60d64b3ee65';
-import { MONSTERS } from './monsters.js?v=d60d64b3ee65';
-import { ITEMS } from './items.js?v=d60d64b3ee65';
-import { mergeBossHints } from './boss-hints.js?v=d60d64b3ee65';
+} from '../maps/c11d-rows.js?v=5fb965d8d3bd';
+import { MONSTERS } from './monsters.js?v=5fb965d8d3bd';
+import { ITEMS } from './items.js?v=5fb965d8d3bd';
+import { mergeBossHints } from './boss-hints.js?v=5fb965d8d3bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -45,7 +45,7 @@ const SPICA = 'c9a_spica';
 export const C11D_OBJ = {
   start: '王宮の大とびらの中へ。光のはかりの広間へ進もう',
   tower1: 'かがやきの塔へ。1階の星座を、ひとふでで、つなごう',
-  tower2: '塔の2階。月かげの戸で、おもてとうらを、行き来しよう',
+  tower2: '塔の2階。月影の戸で、おもてとうらを、行き来しよう',
   tower3: '塔の3階。かげの台に、アルゴルを、立たせよう',
   tower4: '塔の4階。スピカの歌のじゅんに、音の台を、ふもう',
   duo: `音のとびらの先で、${C11D_DUO_NAME}に、勝とう`,
@@ -95,7 +95,7 @@ function startScene(title) {
     ['fade', 'in'],
     ['bgm', C11D_TRACKS.scale],
     ['look', sx, sy - 1],
-    ...N('まぶしい、白い広間。\nまん中に、大きな、光のはかりが、ある。'),
+    ...N('まぶしい、白い広間。\n真ん中に、大きな、光のはかりが、ある。'),
     ['actor', 'mirror_0', { sprite: 'c10d_mirror_f', x: sx - 4, y: sy - 3, dir: 'down' }],
     ['actor', 'oboro_0', { sprite: 'c11b_oboro', x: sx + 4, y: sy - 3, dir: 'down' }],
     ['actor', 'queen_0', { sprite: 'c11d_queen', x: Q.x + 0.5, y: Q.y - 2, dir: 'down' }],
@@ -156,7 +156,7 @@ function tower2Steps(x) {
     seenIntro(2),
     ...passFlag(x, C11D.t1),
     ['look', A.x + 0.5, A.y - 3],
-    ...N('2階。月かげの間。\nゆかに、三日月の、しるしがある。'),
+    ...N('2階。月影の間。\nゆかに、三日月の、しるしがある。'),
     ...S(SP, '…月の都と、同じ。\nおもてと、うら。'),
     ...S(NO, '光のゆかを、ふむと、うらの、とびらが開く。\n戸に乗って、しらべれば、もう片方へ。'),
     ['look'],
@@ -240,7 +240,7 @@ function duoSteps(first) {
     markTalk('duo'),
     ...(first ? [
       ...N('とびらの先に、大きな鏡と、\n白い衣の使いが、立っていた。'),
-      ...S(MI, '女王さまの、ところへは、\n行かせません。'),
+      ...S(MI, '女王様の、ところへは、\n行かせません。'),
       ...S(OB, '……きまりです。'),
       ...S(NO, '2人まとめて、か…！'),
       ...S(AL, '…鏡は、色。月の使いは、わすれの衣。\n前に出ているほうを、よく見ろ。'),
@@ -257,7 +257,7 @@ function duoSteps(first) {
     ['actor', 'mirror_d2', { sprite: 'c10d_mirror_f', x: D.x - 1, y: D.y + 0.5, dir: 'down' }],
     ['actor', 'oboro_d2', { sprite: 'c11b_oboro', x: D.x + 2, y: D.y + 0.5, dir: 'down' }],
     ...N('鏡と、月の使いは、\nしずかに、身を、引いた。'),
-    ...S(MI, '…女王さまは、いただきで、\nお待ちです。'),
+    ...S(MI, '…女王様は、いただきで、\nお待ちです。'),
     ...S(OB, '……どうか。'),
     ['remove', 'mirror_d2'], ['remove', 'oboro_d2'],
     ['flag', C11D.duo], ['sync'],
@@ -281,7 +281,7 @@ function queenSteps(first) {
       ...N('塔の、いただき。玉座の間。\nまどの外に、星の海が、どこまでも、広がる。'),
       ...S(QN, 'よく、来ましたね。'),
       ...S(QN, 'むかし…星の海の光が、\n消えかけた、長い夜が、ありました。'),
-      ...S(QN, 'はじめの女王は、\n「いちばん光る星を、まん中に」と、'),
+      ...S(QN, 'はじめの女王は、\n「いちばん光る星を、真ん中に」と、'),
       ...S(QN, 'きまりを、作りました。\n海は、もち直しました。'),
       ...S(QN, 'それから、わたしたちは、\nきまりを、1つも、曲げずに、守ってきた。'),
       ['wait', 800],
@@ -326,7 +326,7 @@ export const C11D_EIGHT_SCENE = {
   lines: [
     { who: null, text: `女王の「${C11D_SKILL.dazzle}」――\nつないだ手が、全部、ほどけてしまった！` },
     { who: null, text: '7つの音だけでは…とどかない。' },
-    { who: null, text: 'その時――\nずっと下の、ながれ星のくぼ地で、', art: C11D_EIGHT_ART.ped },
+    { who: null, text: 'その時――\nずっと下の、流れ星の窪地で、', art: C11D_EIGHT_ART.ped },
     { who: null, text: '8つめの台が、ぽうっと、光った。', art: C11D_EIGHT_ART.ped },
     { who: null, text: '小さな光が、ひとつ…\n星の海を、のぼって来る。', art: C11D_EIGHT_ART.light },
     { who: NO, text: '……おまえ、なのか。', art: C11D_EIGHT_ART.light },
@@ -346,7 +346,7 @@ function e1Steps() {
     ['wait', 800],
     ['bgm', C11D_TRACKS.lamps],
     ['look', W.x, W.y + 1],
-    ...N('まどの外で…\nうらの町の明かり、とまり木の島の明かり、'),
+    ...N('まどの外で…\nうらの町の明かり、止まり木の島の明かり、'),
     ...N('ずっと下の、地上の町の明かりが…\nひとつに、つながって、見えた。'),
     ['look', Q.x, Q.y + 2],
     ...S(QN, '……つないだ光は、\nこんなに、明るいのですね。'),
@@ -434,7 +434,7 @@ function e4Steps(alone = false) {
     ['move', 'spica_b', [[T0.x + 0.5, T0.y + 0.5]]],
     ...S(SP, '…わたし、決めた。'),
     ...S(SP, 'わたし、この橋の、番人に、なる。'),
-    ...S(SP, '空と、地上の、まん中。\nいつでも、会えるよ。'),
+    ...S(SP, '空と、地上の、真ん中。\nいつでも、会えるよ。'),
     ...S(SP, 'これからも…\nいっしょに、旅が、できる。'),
     ...S(NO, '…にぎやかに、なるな。'),
     ...S(SP, 'うん！'),
@@ -458,7 +458,7 @@ function endSteps(x) {
 // ───── クリアの あと: 月の都の 女王 たち・人の ことば・くぼ地の 8つめの 台・星の橋 ─────
 const AFTER_TALK = {
   c11d_queen_talk: () => [...S(QN, 'ランプの火を、ひとつずつ、\nわたしが、ともしています。'), ...S(QN, '…名前は、全部、おぼえていますから。')],
-  c11d_mirror_talk: () => S(MI, '女王さまが、わらうのを…\nはじめて、見ました。'),
+  c11d_mirror_talk: () => S(MI, '女王様が、わらうのを…\nはじめて、見ました。'),
   c11d_oboro_talk: () => S(OB, '……むかえに行くのは、\nこれからは、ランプの日の、あんない状です。'),
   c11d_ace_talk: () => S(C11D_ACE_NAME, 'はかりの日の、行進は、\nランプの日の、行進に、かわった。…悪くない。'),
 };
@@ -528,11 +528,11 @@ export const CH11D_OBJECTIVE_TARGETS = {
 // ───── 仲間会話（party-talk.js。「はなす」の ヒント。どれも 9字 いじょう）─────
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH11D_OBJECTIVE_TALK = {
-  [C11D_OBJ.start]: T4('大とびらが、開いた。中へ、進もう。', '王宮に、乗りこむぜ！',
+  [C11D_OBJ.start]: T4('大とびらが、開いた。中へ、進もう。', '王宮に、乗り込むぜ！',
     '光のはかりの広間が、あるそうです。', 'おおとびらの、なかへ！'),
   [C11D_OBJ.tower1]: T4('星座の間。ひとふでで、星座を、つなごう。', '星座なんか、ひとふでだぜ！',
     'はじめる星を、よく、えらびましょう。', 'ほしを、つなごう！'),
-  [C11D_OBJ.tower2]: T4('光のゆかを、ふんでから、月かげの戸へ。', 'おもても、うらも、まかせろ！',
+  [C11D_OBJ.tower2]: T4('光のゆかを、ふんでから、月影の戸へ。', 'おもても、うらも、まかせろ！',
     'うらの、とびらは、おもての、ゆかで開きます。', 'おもてと、うらだよ！'),
   [C11D_OBJ.tower3]: T4('どの台に、アルゴルを、立たせるか、考えよう。', 'アルゴル、たのむぜ！',
     '台と、同じ色の、さくを、食べてくれます。', 'かげの、だいだよ！'),

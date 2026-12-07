@@ -4,11 +4,11 @@
 //   ＝ つぎに その 技を 使うと ひらめきやすい）。家族のけいじ板の ひらめき技の 知らせに のせる（world.boardPost。kind: 'hirameki'）
 // ・すすみぐあいの フラグは ものがたりの もちぬし（リーダー）。戦うのは 話しかけた 人だけ（仲間・ゲスト・家族は 入らない）
 // sidequests-ch6.js の ch6SubQuests・ch6DoneQuests・applyCh6Side と、story-ch6d.js の applyCh6d から まぜる
-import { HIRAMEKI } from './hirameki.js?v=d60d64b3ee65';
-import { ABILITIES } from './abilities.js?v=d60d64b3ee65';
-import { learnedAbilities, hiraAllowed, hiraProgress } from '../stats.js?v=d60d64b3ee65';
-import { abilityLabel } from '../ability-label.js?v=d60d64b3ee65';
-import { hiraHowText } from '../world/family-board.js?v=d60d64b3ee65';
+import { HIRAMEKI } from './hirameki.js?v=5fb965d8d3bd';
+import { ABILITIES } from './abilities.js?v=5fb965d8d3bd';
+import { learnedAbilities, hiraAllowed, hiraProgress } from '../stats.js?v=5fb965d8d3bd';
+import { abilityLabel } from '../ability-label.js?v=5fb965d8d3bd';
+import { hiraHowText } from '../world/family-board.js?v=5fb965d8d3bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -56,7 +56,7 @@ async function soloBattle(run, enc) {
   const r = await run.flush();
   if (r.aborted) return 'abort';
   // world/battles.js は 戦いの とき だけ 読む（だいほんの データから 戦いの しくみを 先に 読まない）
-  const { startFixedBattle } = await import('../world/battles.js?v=d60d64b3ee65');
+  const { startFixedBattle } = await import('../world/battles.js?v=5fb965d8d3bd');
   const p = w.parties?.get(s.partyId);
   const keep = p ? { supports: p.supports, guests: p.guests } : null;
   if (p) { p.supports = []; p.guests = []; }
@@ -115,7 +115,7 @@ function rionSteps(x) {
   if (!x.flag(RS.start)) {
     return [
       ...S('リオン', 'あっ、未来の紋章の子！', 'ぼく、もっと強くなりたいんだ。\n仲間を探しに行く前に、剣のけいこ、つき合ってくれない？'),
-      ...S('リオン', 'けいこは、1人ずつ、本気でね。\n…負けても、だいじょうぶ。けいこだから！'),
+      ...S('リオン', 'けいこは、1人ずつ、本気でね。\n…負けても、大丈夫。けいこだから！'),
       ['flag', RS.start], ['sync'],
       ...rionSteps({ flag: (f) => f === RS.start || x.flag(f) }),
     ];
@@ -124,8 +124,8 @@ function rionSteps(x) {
   if (n >= SPARS.length) return S('リオン', 'ぼくは毎日、剣のけいこをしているよ。', '…ほかの地方の千年前にも、ぼくの仲間がいるのかな。');
   const k = n + 1;
   return [
-    ...S('リオン', `けいこ試合、${k}回目だね。`, k === 1 ? 'まずは、小手調べ！' : k === 2 ? 'こんどは、もう少し本気でいくよ。' : 'これが最後だ。ぼくの全力を見せるよ！'),
-    ['choice', `リオンとけいこ試合をする？（1人で戦う）`, ['けいこする', 'またこんど'], [
+    ...S('リオン', `けいこ試合、${k}回目だね。`, k === 1 ? 'まずは、小手調べ！' : k === 2 ? '今度は、もう少し本気でいくよ。' : 'これが最後だ。ぼくの全力を見せるよ！'),
+    ['choice', `リオン時計こ試合をする？（1人で戦う）`, ['けいこする', 'またこんど'], [
       [['call', (run) => sparRun(run, k)]],
       [...S('リオン', 'うん。いつでも待ってるよ！')],
     ]],

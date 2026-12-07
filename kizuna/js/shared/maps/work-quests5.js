@@ -10,8 +10,8 @@
 // 27. 海鳴りの小島の、かげぼうしどろぼう（ソードマスターか魔剣士の 系統。風の海の 海鳴りの小島）
 // 28. 北の海辺の、ハサミ団（黒の組織の 系統。コガネ地方の 北の海辺）
 // 29. 白銀の湖の、ねむらない氷の像づくり（社ちくの 系統。シロガネ地方の 白銀の湖の 西の 岸）
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { openSpot } from './labyrinth.js?v=d60d64b3ee65';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { openSpot } from './labyrinth.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 第8章 第2幕の「千年前の 海に 着いた」（A班の 物語の フラグ。docs/plan-ch8.md の 6-2）
@@ -64,7 +64,7 @@ const WORK5_NPCS = [
   ['fq_ice_host', '氷の像づくりの見習いシズク', 'fq_ice_kid', 'fq_ice_host', 'north', 7, 60, { show: SHOWN }],
   ['fq_ice_boss', '氷の像の親方ゴウ', 'fq_ice_master', 'fq_ice_boss', 'north', 8, 64, { show: SHOWN }],
   ['fq_ice_v1', '職人のトマ', 'snow_m', 'fq_ice_v1', 'north', 11, 65, { show: SHOWN }],
-  ['fq_ice_v2', '親方のむすこリク', 'snow_kid', 'fq_ice_v2', 'north', 6, 62, { show: SHOWN, wander: 1 }],
+  ['fq_ice_v2', '親方の息子リク', 'snow_kid', 'fq_ice_v2', 'north', 6, 62, { show: SHOWN, wander: 1 }],
   ['fq_ice_v3', 'むかし親方だったおじいさん', 'oldman', 'fq_ice_v3', 'north', 8, 57, { show: SHOWN }],
 ];
 export const WORK5_NPC_IDS = WORK5_NPCS.map((r) => r[0]);

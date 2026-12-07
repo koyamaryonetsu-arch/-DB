@@ -13,35 +13,35 @@
 //   ・経験値・お金: しゅるいの 倍率（exp・gold）。落とす 物は もとと おなじ（素材〈loot.js の MAT_DROPS〉は 落とさない）
 //   ・仲間に ならない（noBefriend。MONSTER_FRIENDS にも 入れない）。図鑑には 出ない（見た・たおした 記録は 色ちがいの ID で のこる）
 //   ・第53回 D: 配合で「色の石」を 使うと 色ちがいの 仲間が 生まれる（下の colorKinds・colorMon。仲間は もとの しゅぞくに color を つける）
-import { MONSTERS } from './monsters.js?v=d60d64b3ee65';
+import { MONSTERS } from './monsters.js?v=5fb965d8d3bd';
 
 // しゅるい（名前の 前に つける ことば・色・強さ）
 export const VARIANT_KINDS = {
   dark: {
     prefix: 'ダーク', tint: { hueTo: 272, sat: 0.95, light: 0.68 },
     k: { hp: 1.3, str: 1.2, def: 1.15, agi: 1.1, mag: 1.25 }, exp: 1.6, gold: 1.5,
-    resist: { dark: 0.5, light: 1.25 }, desc: 'やみの力で黒くそまった色ちがい。もとの魔物より強い。',
+    resist: { dark: 0.5, light: 1.25 }, desc: 'やみの力で黒くそまった色違い。もとの魔物より強い。',
   },
   shadow: {
     prefix: 'シャドウ', tint: { hueTo: 228, sat: 0.3, light: 0.62 },
     k: { hp: 1.2, str: 1.25, def: 1.1, agi: 1.45, mag: 1.2 }, exp: 1.8, gold: 1.5,
-    resist: { dark: 0.6, blind: 0.5 }, desc: 'かげのようにすがたがうすい色ちがい。とても素早い。',
+    resist: { dark: 0.6, blind: 0.5 }, desc: 'かげのようにすがたがうすい色違い。とても素早い。',
   },
   red: {
     prefix: 'レッド', tint: { hueTo: 356, sat: 1.25, light: 0.92 },
     k: { hp: 1.35, str: 1.35, def: 1.2, agi: 1.15, mag: 1.3 }, exp: 2, gold: 1.6,
-    resist: { fire: 0.5, ice: 1.25 }, desc: 'ほのおのように赤くもえる色ちがい。力がとても強い。',
+    resist: { fire: 0.5, ice: 1.25 }, desc: '炎のように赤くもえる色違い。力がとても強い。',
   },
   gold: {
     prefix: 'ゴールド', tint: { hueTo: 46, sat: 1.4, light: 1.18 },
     k: { hp: 1.5, str: 1.1, def: 1.3, agi: 1, mag: 1 }, exp: 2.5, gold: 6,
-    resist: {}, desc: '金色にかがやく、めずらしい色ちがい。たおすとお金をたくさん落とす。',
+    resist: {}, desc: '金色にかがやく、めずらしい色違い。たおすとお金をたくさん落とす。',
   },
   // 第2部 第6章 Step 5: 止まった時計塔の ぜんまいじかけ（真ちゅう色。時のいせきの からくりの 魔物を 使い回す。encounters-tokei.js）
   clock: {
     prefix: 'ぜんまい', tint: { hueTo: 38, sat: 0.85, light: 0.95 },
     k: { hp: 1.25, str: 1.2, def: 1.25, agi: 1.05, mag: 1.15 }, exp: 1.7, gold: 1.6,
-    resist: { bolt: 1.2, poison: 0.5 }, desc: '時計塔のぜんまいで動く、真ちゅう色の色ちがい。体がかたく、雷に少し弱い。',
+    resist: { bolt: 1.2, poison: 0.5 }, desc: '時計塔のぜんまいで動く、真ちゅう色の色違い。体がかたく、雷に少し弱い。',
   },
 };
 export const VARIANT_PREFIX = 'v_';

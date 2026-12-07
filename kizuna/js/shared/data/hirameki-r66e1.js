@@ -14,13 +14,13 @@ export const HIRA_R66E1_ABILITIES = {
   hi_zero_straight: sk('koan_zero', {
     name: 'ゼロのストレート', kana: 'ぜろのすとれーと', mp: 12, target: 'enemy',
     effect: { type: 'phys', mult: 2.6, critBonus: 0.1 },
-    desc: 'ジャブですきを作って、まっすぐ打ちこむ。敵1体に大きなダメージ。会心も出やすい。', cast: '{a}の、ゼロのストレート！', anim: 'punch',
+    desc: 'ジャブですきを作って、まっすぐ打ち込む。敵1体に大きなダメージ。会心も出やすい。', cast: '{a}の、ゼロのストレート！', anim: 'punch',
   }),
   // トリプルフェイス: 3つの 顔を 入れかえながら 打つ
   hi_face_change: sk('triple_face', {
     name: '顔がわりのカウンター', kana: 'かおがわりのかうんたー', mp: 16, target: 'enemy',
     effect: { type: 'phys', mult: 3.4, ignoreDef: 0.3 },
-    desc: '3つの顔を入れかえながら、あいてのすきをついて打ちこむ。敵1体に大ダメージ。守りの固い敵にもよく効く。', cast: '{a}は、一しゅんで顔を入れかえた…！', anim: 'holy_punch',
+    desc: '3つの顔を入れ替えながら、相手のすきをついて打ち込む。敵1体に大ダメージ。守りの固い敵にもよく効く。', cast: '{a}は、一瞬で顔を入れ替えた…！', anim: 'holy_punch',
   }),
   // ハイパーレスキュー: のびる はしごで なぎはらう
   hi_rescue_ladder: sk('hyper_rescue', {
@@ -32,13 +32,13 @@ export const HIRA_R66E1_ABILITIES = {
   hi_matoi_kaiten: sk('hikeshi_god', {
     name: 'まといの大回転', kana: 'まといのだいかいてん', mp: 20, target: 'enemies',
     effect: { type: 'phys', mult: 1.75 },
-    desc: 'まといを大きくふり回して、敵全体をまとめてうつ。', cast: '{a}は、まといを大きくふり回した！', anim: 'quake',
+    desc: 'まといを大きく振り回して、敵全体をまとめてうつ。', cast: '{a}は、まといを大きく振り回した！', anim: 'quake',
   }),
   // 登録者1000万人: 名場面を 切りとった 動画が つぎつぎ 流れる
   hi_kirinuki: sk('top_streamer', {
     name: 'きりぬき動画', kana: 'きりぬきどうが', mp: 14, target: 'enemies',
     effect: { type: 'magic', base: [95, 115], thr: 60 },
-    desc: '名場面だけを集めた動画が、つぎつぎに流れる。敵全体にダメージ。', cast: '{a}の、きりぬき動画が大人気！', anim: 'superchat',
+    desc: '名場面だけを集めた動画が、次々に流れる。敵全体にダメージ。', cast: '{a}の、きりぬき動画が大人気！', anim: 'superchat',
   }),
   // 世界一の配信者: 世界中から 投げせんが ふる
   hi_world_superchat: sk('world_streamer', {

@@ -5,13 +5,13 @@
 // ・前ぶれ・止めた・こわした・まきもどした ときの バナー（ふつうの「大技が来る！」は 出さない … CH6_OWN_TELE）
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音
 // 第2部 第6章 Step 3・4 の 星くいのよる鳥・ペンデュラ（battle-road.js。ここから よぶ）
-import { ROAD_OWN_TELE, roadDraw, roadPresent } from './battle-road.js?v=d60d64b3ee65';
+import { ROAD_OWN_TELE, roadDraw, roadPresent } from './battle-road.js?v=5fb965d8d3bd';
 // 第2部 第6章 Step 5 の カリヨン（かねの しるし。battle-tokei.js。ここから よぶ）
-import { tokeiDraw, tokeiPresent } from './battle-tokei.js?v=d60d64b3ee65';
+import { tokeiDraw, tokeiPresent } from './battle-tokei.js?v=5fb965d8d3bd';
 // 第2部 第6章 Step 6: ゼンマイが 家来の しかけを 使う 間・時のまぼろしも おなじ 絵と バナー（kindOf … kindAs・base・species。battle-tokei6.js）
-import { kindOf, TOKEI6_OWN_TELE, tokei6Draw, tokei6Present } from './battle-tokei6.js?v=d60d64b3ee65';
+import { kindOf, TOKEI6_OWN_TELE, tokei6Draw, tokei6Present } from './battle-tokei6.js?v=5fb965d8d3bd';
 // 第2部 第7章 第1幕: ウツボきょうだい（いきの しるし・よびもどし）・オクタリア（声うばい・声の貝）。battle-c7.js
-import { C7_OWN_TELE, c7Draw, c7Present } from './battle-c7.js?v=d60d64b3ee65';
+import { C7_OWN_TELE, c7Draw, c7Present } from './battle-c7.js?v=5fb965d8d3bd';
 
 const SAND = 'sand_clock';
 const GEAR = 'geardon';
@@ -127,7 +127,7 @@ export function ch6Present(scene, ev, fx, anim, actor) {
   c7Present(scene, ev, fx, anim, actor);
   if (fx.type === 'telegraph' && kindOf(actor) === SAND) {
     g.audio.sfx('warn');
-    scene.banner('！大砂流の前ぶれ！氷を当てるか、身を守れ！', 'danger');
+    scene.banner('！大砂流の前触れ！氷を当てるか、身を守れ！', 'danger');
   } else if (ev.scSand?.lv === 1) {
     g.audio.sfx('warn');
     scene.banner('！砂があと1つ！氷でこおらせて、もどそう', 'danger');
@@ -142,7 +142,7 @@ export function ch6Present(scene, ev, fx, anim, actor) {
   if (ev.scFall) scene.shake(500, 6);
   if (fx.type === 'telegraph' && kindOf(actor) === GEAR) {
     g.audio.sfx('warn');
-    scene.banner('！ギアプレスの前ぶれ！身を守れ！', 'danger');
+    scene.banner('！ギアプレスの前触れ！身を守れ！', 'danger');
   }
   if (ev.gdRecord) {
     g.audio.sfx('warn');

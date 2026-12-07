@@ -6,10 +6,10 @@
 // ・時をこえる手紙（data/sidequests-c8a.js）: 千年前で うめる 所と、今の おなじ 座標で 見つける 所
 //   1 … 騎士の 訓練場（騎士の 見習い）→ 今の 闘技場の 前 / 2 … 王家の森（森の 番人）→ 今の 王家のピラミッドの 前の 広場
 // だいほんは data/story-c8.js
-import { T, TILE_INFO } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { C8, ARRIVE8, ENTRY8, KING8, LETTER8, LETTER8_SIDE, C7_FIELD_ID, SOUTH_ID, STAIR8 } from './c8a-flags.js?v=d60d64b3ee65';
-import { c8aArrive, c8aMapId } from './c8a-palace.js?v=d60d64b3ee65';
+import { T, TILE_INFO } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { C8, ARRIVE8, ENTRY8, KING8, LETTER8, LETTER8_SIDE, C7_FIELD_ID, SOUTH_ID, STAIR8 } from './c8a-flags.js?v=5fb965d8d3bd';
+import { c8aArrive, c8aMapId } from './c8a-palace.js?v=5fb965d8d3bd';
 
 const KX = 15, KY = 84;
 const K = (x, y) => ({ x: KX + x, y: KY + y });
@@ -47,7 +47,7 @@ function addPast(m) {
   m.npcs.push(npc('c8a_princess_back', '王女ナディア', [C8A_FIELD_POS.garden.x, C8A_FIELD_POS.garden.y], 'c7_princess', 'c7_princess', { wander: 1, show: { all: [KING8] } }));
   // 月の王宮の 番兵（石板の そば）・お城の めし使い・王家の森の 番人
   m.npcs.push(npc('c8a_guard', '月の王宮の番兵', [C8A_FIELD_POS.guard.x, C8A_FIELD_POS.guard.y], 'c8a_guard', 'c8a_guard', { dir: 'left', show: { all: [C8.start] } }));
-  m.npcs.push(npc('c8a_maid', 'お城のめし使い', [C8A_FIELD_POS.maid.x, C8A_FIELD_POS.maid.y], 'c8a_maid', 'c8a_maid', { wander: 1, show: { all: [C8.start] } }));
+  m.npcs.push(npc('c8a_maid', 'お城の召し使い', [C8A_FIELD_POS.maid.x, C8A_FIELD_POS.maid.y], 'c8a_maid', 'c8a_maid', { wander: 1, show: { all: [C8.start] } }));
   m.npcs.push(npc('c8a_ranger', '王家の森の番人', [RANGER8.x, RANGER8.y], 'c8a_ranger', 'c8a_ranger', { dir: 'right', show: { all: [C8.kingdom] } }));
   // 時をこえる手紙: うめる 所（千年前。たのまれた あと・うめる まで）
   for (const k of LETTER8_SIDE) {

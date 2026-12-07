@@ -7,15 +7,15 @@
 //  3. ちびアステルのたからもの … 千年前の ちびアステルが きらきらの石を 集めている（千年前の フィールドで 5つ）→ わたす
 //     → 今の ほしみの丘に アステルが おりてくる「…思い出した」→ 星竜のうろこ（★5）
 // クエストの 画面・地図の しるし・「はなす」の ヒントは sidequests.js の labSubQuests・labDoneQuests から（ch6SubQuests・ch6DoneQuests）
-import { C6 } from '../maps/past.js?v=d60d64b3ee65';
-import { TC, RC, CT, TC_ASKERS, TC_NAMES, KIRA_SPOTS } from '../maps/ch6-side.js?v=d60d64b3ee65';
-import { SHOPS } from './shops.js?v=d60d64b3ee65';
+import { C6 } from '../maps/past.js?v=5fb965d8d3bd';
+import { TC, RC, CT, TC_ASKERS, TC_NAMES, KIRA_SPOTS } from '../maps/ch6-side.js?v=5fb965d8d3bd';
+import { SHOPS } from './shops.js?v=5fb965d8d3bd';
 // 第6章 Step 5（A）: トキネの砂時計のかざり（sidequests-ch6c.js。ここで まぜる）
-import { ch6cSubQuests, ch6cDoneQuests, applyCh6cSide } from './sidequests-ch6c.js?v=d60d64b3ee65';
+import { ch6cSubQuests, ch6cDoneQuests, applyCh6cSide } from './sidequests-ch6c.js?v=5fb965d8d3bd';
 // 第6章 Step 6（A）: リオンの剣のけいこ（sidequests-ch6d.js。だいほんは story-ch6d.js の applyCh6d で まぜる）
-import { ch6dSubQuests, ch6dDoneQuests } from './sidequests-ch6d.js?v=d60d64b3ee65';
+import { ch6dSubQuests, ch6dDoneQuests } from './sidequests-ch6d.js?v=5fb965d8d3bd';
 // 第7章 Step 1・2（A）: 時をこえる手紙（sidequests-c7.js。だいほんは story-c7.js の applyCh7 で まぜる）
-import { c7SubQuests, c7DoneQuests } from './sidequests-c7.js?v=d60d64b3ee65';
+import { c7SubQuests, c7DoneQuests } from './sidequests-c7.js?v=5fb965d8d3bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -40,12 +40,12 @@ const ASK = {
 function askSteps(x, k, base) {
   const A = ASK[k];
   if (!x.flag(C6.flow)) return base ? base(x) : S(A.who, 'こんにちは！');
-  if (x.flag(TC.dug(k))) return S(A.who, '…ねえ、なんだかね、', 'ずっと先の子どもが、宝物を見つけてくれた気がするんだ。ふしぎだね！');
+  if (x.flag(TC.dug(k))) return S(A.who, '…ねえ、なんだかね、', 'ずっと先の子どもが、宝物を見つけてくれた気がするんだ。不思議だね！');
   if (x.flag(TC.bury(k))) return S(A.who, 'いっしょにうめてくれて、ありがとう！', A.thanks);
   if (x.flag(TC.start(k))) return S(A.who, `${A.place}に、いっしょにうめに行こうよ！`);
   return [
     ...S(A.who, 'ねえ、旅の人。', `${A.thing}を、うめたいんだ。\nずっと、ずーっと先の子どもたちのために。`),
-    ...S(A.who, 'いつか、だれかがほり出して、\n「むかしの子も、こんなことを考えてたんだ」って、思ってくれたらいいな。'),
+    ...S(A.who, 'いつか、だれかが掘り出して、\n「むかしの子も、こんなことを考えてたんだ」って、思ってくれたらいいな。'),
     ['choice', 'いっしょにうめに行く？', ['いっしょに行く', 'あとで'], [
       [...S(A.who, `やったあ！\n${A.place}に、いっしょにうめよう！`), ['flag', TC.start(k)], ['sync']],
       [...S(A.who, 'そっか…。\n気がむいたら、声をかけてね。')],
@@ -56,7 +56,7 @@ function burySteps(x, k) {
   const A = ASK[k];
   if (!x.flag(TC.start(k)) || x.flag(TC.bury(k))) return [];
   return [
-    ...N('やわらかい土だ。', 'ここなら、ずっと先まで、だれにもほり返されなさそうだ。'),
+    ...N('やわらかい土だ。', 'ここなら、ずっと先まで、だれにも掘り返されなさそうだ。'),
     ['choice', 'タイムカプセルをうめる？', ['うめる', 'やめる'], [
       [
         ['sfx', 'step'], ['fade', 'out'], ['wait', 500], ['fade', 'in'],
@@ -80,7 +80,7 @@ function digSteps(x, k) {
         ['sfx', 'step'], ['shake'],
         ...N('ザクッ、ザクッ…。', '土の中から、古い小さなつぼが出てきた！\n千年前に、いっしょにうめた、タイムカプセルだ…！'),
         ['sfx', 'sparkle'], ['flash'],
-        ...N(k === 2 ? 'つぼの中の石と手紙は、千年分の星の光をすって、ふしぎな種になっていた！' : '中の宝物は、千年分の星の光をすって、ふしぎな力をおびていた！'),
+        ...N(k === 2 ? 'つぼの中の石と手紙は、千年分の星の光をすって、不思議な種になっていた！' : '中の宝物は、千年分の星の光をすって、不思議な力をおびていた！'),
         ...DIG_ITEMS[k].map(([id, n]) => ['item', id, n]),
         ['flag', TC.dug(k)], ['sync'],
         ...(left ? N(`（タイムカプセルは、あと${left}つ）`) : N('（3つのタイムカプセルを、全部ほりあてた！\nホシフル村のホシミばあちゃんに、話してみよう）')),
@@ -122,7 +122,7 @@ function cookSteps(x, base) {
   }
   if (x.flag(RC.start)) return S('コック', '千年前の泉の里…今のこの町の場所にあった里の料理か。', 'どんな味だったんだろうなあ。');
   return [
-    ...S('コック', 'なあ、旅の人。\nこの町の星祭りの料理は、ずっとむかしから伝わっているんだ。', '…でも、いちばん最初の味は、だれも知らない。'),
+    ...S('コック', 'なあ、旅の人。\nこの町の星祭りの料理は、ずっとむかしから伝わっているんだ。', '…でも、一番最初の味は、だれも知らない。'),
     ...S('コック', 'むかしの料理が知りたいんだよ。\nこの町ができる前…この場所にあったっていう「泉の里」の料理をさ。'),
     ['choice', '千年前の料理を聞いてくる？', ['聞いてくる', 'ごめんね'], [
       [...S('コック', 'ほ、本当かい！？\nたのんだよ！'), ['flag', RC.start], ['sync']],
@@ -149,7 +149,7 @@ function chibiSteps(x, base) {
   if (!x.flag(CT.start)) {
     return [
       ...S('ちびアステル', 'キュイ！キュイ！'),
-      ...N('ちびアステルが、小さな光る石を、{name}の足もとにならべている…。'),
+      ...N('ちびアステルが、小さな光る石を、{name}の足元にならべている…。'),
       ...S('リオン', 'アステルは、きらきらした石を集めるのが好きなんだ。', '森で、もっと見つけたいみたい。\n…でも、ぼくは里を見ていなきゃいけなくて。'),
       ...S('ちびアステル', 'キュイ…？'),
       ...N('（千年前のフィールドの、あちこちで、きらきらの石が光っているらしい。5つ集めてあげよう）'),
@@ -177,9 +177,9 @@ function astelSteps(x) {
   if (!x.flag(CT.given) || x.flag(CT.done)) return [];
   return [
     ['bgm', 'dragon'],
-    ...S('星の竜アステル', '…紋章の子らよ。', 'さきほどから、ふしぎな夢を見ておった。\n森の中で、小さなわしが、光る石を集めておる夢じゃ。'),
+    ...S('星の竜アステル', '…紋章の子らよ。', 'さきほどから、不思議な夢を見ておった。\n森の中で、小さなわしが、光る石を集めておる夢じゃ。'),
     ...S('星の竜アステル', '…いや、夢ではない。', '…思い出した。\nあの時、石を集めてくれたのは…そなたたちであったか。'),
-    ...S('星の竜アステル', '千年、わすれておった。すまぬ。', 'あの石は、今も、わしのねぐらの、いちばんおくにある。\n…礼じゃ。わしのうろこを、受け取るがよい。'),
+    ...S('星の竜アステル', '千年、わすれておった。すまぬ。', 'あの石は、今も、わしのねぐらの、一番おくにある。\n…礼じゃ。わしのうろこを、受け取るがよい。'),
     ['item', 'c6s_astel_scale', 1],
     ['flag', CT.done], ['sync'],
     ['sfx', 'wind'],
@@ -236,7 +236,7 @@ export function applyCh6Side(SCRIPTS, STORY_SCRIPTS) {
   // タイムカプセル: たのむ 人（千年前）・うめる 所（千年前）・ほる 所（今）・ばあちゃん（3つ そろったら）
   wrap(SCRIPTS, 'c6_p_vil2', (x, base) => askSteps(x, 1, base));
   wrap(SCRIPTS, 'c6_s_k1', (x, base) => askSteps(x, 2, base));
-  wrap(SCRIPTS, 'c6_kotoha', (x) => askSteps(x, 3, (y) => (y.flag(C6.flow) ? [] : S('社の見習いコトハ', 'わたしは、星読みの見習い。', 'オリハさまのお手つだいをしているの。'))));
+  wrap(SCRIPTS, 'c6_kotoha', (x) => askSteps(x, 3, (y) => (y.flag(C6.flow) ? [] : S('社の見習いコトハ', 'わたしは、星読みの見習い。', 'オリハさまのお手伝いをしているの。'))));
   for (const k of KS) {
     SCRIPTS[`c6_tc_bury_${k}`] = (x) => burySteps(x, k);
     SCRIPTS[`c6_tc_dig_${k}`] = (x) => digSteps(x, k);

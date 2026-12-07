@@ -75,7 +75,7 @@ export const C11C_ABILITIES = {
   m11c_tu_sun: {
     name: 'おひさまの光', kind: 'monster', mp: 4, target: 'allies',
     effect: { type: 'heal', base: [300, 340] }, cast: '{a}が、太陽のマークを、高くかかげた！', anim: 'c11v_sun',
-    desc: 'お日さまの光で、仲間みんなのHPを回復する。',
+    desc: 'お日様の光で、仲間みんなのHPを回復する。',
   },
   // ── さくのひかりガ ──
   m11c_mt_dust: {
@@ -112,8 +112,8 @@ export const C11C_ABILITIES = {
   },
   m11r_grab: {
     name: 'つかんでぶんぶん', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 0.8 }, cast: '{a}が、{t}をつかんで、ぶんぶんふり回した！', anim: 'c11r_grab',
-    desc: 'つかんでふり回して、1人にダメージ。',
+    effect: { type: 'phys', mult: 0.8 }, cast: '{a}が、{t}をつかんで、ぶんぶん振り回した！', anim: 'c11r_grab',
+    desc: 'つかんで振り回して、1人にダメージ。',
   },
   [ROCKET]: {
     name: 'ロケットパンチ', kind: 'monster', target: 'enemy',
@@ -155,7 +155,7 @@ export const C11C_ABILITIES = {
   [CARD_IDS.sun]: {
     name: '太陽のカード', kind: 'monster', target: 'self',
     effect: { type: 'c11cCard', card: 'sun' }, cast: '{a}は、カードをめくった！', anim: 'c11e_sun',
-    desc: '太陽の光で、隊長とへいたいのHPを回復する。',
+    desc: '太陽の光で、隊長と兵隊のHPを回復する。',
   },
   // ── トランプの へいたい ──
   m11g_spear: {

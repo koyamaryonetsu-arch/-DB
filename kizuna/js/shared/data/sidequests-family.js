@@ -16,36 +16,36 @@
 //  4. ルミナの町の、消えた教会のかね（警察官・少年探てい団の 系統・ルミナの町）
 //  5. 鉱山トロッコの線路（鉄道員の 系統・鉱山の町カナトコ）
 //  6〜11. 第41回（data/sidequests-work.js）
-import { medalSteps } from './story-lab.js?v=d60d64b3ee65';
-import { FAMILY_VEHICLES } from './vehicles-family.js?v=d60d64b3ee65';
-import { FAMILY_ITEMS } from './items-family.js?v=d60d64b3ee65';
+import { medalSteps } from './story-lab.js?v=5fb965d8d3bd';
+import { FAMILY_VEHICLES } from './vehicles-family.js?v=5fb965d8d3bd';
+import { FAMILY_ITEMS } from './items-family.js?v=5fb965d8d3bd';
 import {
   FQ, FQ_OPEN, DAMPERS, DIRTY_ZONES, SHOP_VOICES, COOK_RUMORS, BELL_CLUES, BELL_TALKS, RAIL_FIX, RAIL_PATH, MINE_ROOM_ARRIVE,
-} from '../maps/family-quests.js?v=d60d64b3ee65';
+} from '../maps/family-quests.js?v=5fb965d8d3bd';
 // 職業の 系統・ヒント・乗り物の どうぐ（data/fq-common.js。第41回で 分けた）
-import { S, N, jobLine, jobLineNames, lineMember, partyHasLine, proOf, need, vehicleSteps, cnt, firstMissing } from './fq-common.js?v=d60d64b3ee65';
+import { S, N, jobLine, jobLineNames, lineMember, partyHasLine, proOf, need, vehicleSteps, cnt, firstMissing } from './fq-common.js?v=5fb965d8d3bd';
 // 第41回: ふえた 6つの たのまれごと（data/sidequests-work.js）
-import { WORK_QUESTS, WORK_SCRIPTS, WORK_STORY_SCRIPTS, workSubQuests } from './sidequests-work.js?v=d60d64b3ee65';
+import { WORK_QUESTS, WORK_SCRIPTS, WORK_STORY_SCRIPTS, workSubQuests } from './sidequests-work.js?v=5fb965d8d3bd';
 // 第65回 D2: たのまれごと 12〜17（data/sidequests-work2.js）
-import { WORK2_QUESTS, WORK2_SCRIPTS, WORK2_STORY_SCRIPTS, workSubQuests2 } from './sidequests-work2.js?v=d60d64b3ee65';
+import { WORK2_QUESTS, WORK2_SCRIPTS, WORK2_STORY_SCRIPTS, workSubQuests2 } from './sidequests-work2.js?v=5fb965d8d3bd';
 // 第68回 D班: たのまれごと 18〜23（data/sidequests-work3.js。第7章の カリムの あとから）
-import { WORK3_QUESTS, WORK3_SCRIPTS, WORK3_STORY_SCRIPTS, workSubQuests3 } from './sidequests-work3.js?v=d60d64b3ee65';
+import { WORK3_QUESTS, WORK3_SCRIPTS, WORK3_STORY_SCRIPTS, workSubQuests3 } from './sidequests-work3.js?v=5fb965d8d3bd';
 // 第73回 D班: たのまれごと 24〜26（data/sidequests-work4.js。第8章 第1幕の 千年前の 王国に 着いた あとから）
-import { WORK4_QUESTS, WORK4_SCRIPTS, WORK4_STORY_SCRIPTS, workSubQuests4 } from './sidequests-work4.js?v=d60d64b3ee65';
+import { WORK4_QUESTS, WORK4_SCRIPTS, WORK4_STORY_SCRIPTS, workSubQuests4 } from './sidequests-work4.js?v=5fb965d8d3bd';
 // 第74回 D班: たのまれごと 27〜29（data/sidequests-work5.js。第8章 第2幕の 千年前の 海に 着いた あとから）
-import { WORK5_QUESTS, WORK5_SCRIPTS, WORK5_STORY_SCRIPTS, workSubQuests5 } from './sidequests-work5.js?v=d60d64b3ee65';
+import { WORK5_QUESTS, WORK5_SCRIPTS, WORK5_STORY_SCRIPTS, workSubQuests5 } from './sidequests-work5.js?v=5fb965d8d3bd';
 // 第75回 D班: たのまれごと 30〜32（data/sidequests-work6.js。第8章 第3幕の 千年前の ミドリナに 着いた あとから）
-import { WORK6_QUESTS, WORK6_SCRIPTS, WORK6_STORY_SCRIPTS, workSubQuests6 } from './sidequests-work6.js?v=d60d64b3ee65';
+import { WORK6_QUESTS, WORK6_SCRIPTS, WORK6_STORY_SCRIPTS, workSubQuests6 } from './sidequests-work6.js?v=5fb965d8d3bd';
 // 第80回 D班: たのまれごと 33〜35（data/sidequests-work7.js。第8章 第4幕の 時の広間に 着いた あとから）
-import { WORK7_QUESTS, WORK7_SCRIPTS, WORK7_STORY_SCRIPTS, workSubQuests7 } from './sidequests-work7.js?v=d60d64b3ee65';
+import { WORK7_QUESTS, WORK7_SCRIPTS, WORK7_STORY_SCRIPTS, workSubQuests7 } from './sidequests-work7.js?v=5fb965d8d3bd';
 // 第90回 D班: たのまれごと 36〜38（data/sidequests-work8.js。第3部 第1章 第1幕の 星ふるえの あとから）
-import { WORK8_QUESTS, WORK8_SCRIPTS, WORK8_STORY_SCRIPTS, workSubQuests8 } from './sidequests-work8.js?v=d60d64b3ee65';
+import { WORK8_QUESTS, WORK8_SCRIPTS, WORK8_STORY_SCRIPTS, workSubQuests8 } from './sidequests-work8.js?v=5fb965d8d3bd';
 // 第92回 D班: たのまれごと 39〜41（data/sidequests-work9.js。第3部 第1章 第2幕の クリアの あとから）
-import { WORK9_QUESTS, WORK9_SCRIPTS, WORK9_STORY_SCRIPTS, workSubQuests9 } from './sidequests-work9.js?v=d60d64b3ee65';
+import { WORK9_QUESTS, WORK9_SCRIPTS, WORK9_STORY_SCRIPTS, workSubQuests9 } from './sidequests-work9.js?v=5fb965d8d3bd';
 // 第94回 D班: たのまれごと 42・43（data/sidequests-work10.js。第3部 第1章 第3幕・第4幕の クリアの あとから）
-import { WORK10_QUESTS, WORK10_SCRIPTS, WORK10_STORY_SCRIPTS, workSubQuests10 } from './sidequests-work10.js?v=d60d64b3ee65';
+import { WORK10_QUESTS, WORK10_SCRIPTS, WORK10_STORY_SCRIPTS, workSubQuests10 } from './sidequests-work10.js?v=5fb965d8d3bd';
 // はり紙の ごほうびの 素材・道具の 名前（使う 時に 見る。読みこみの じゅんばんに よらない）
-import { ITEMS } from './items.js?v=d60d64b3ee65';
+import { ITEMS } from './items.js?v=5fb965d8d3bd';
 
 export { jobLine, jobLineNames, lineMember, partyHasLine };
 
@@ -61,11 +61,11 @@ export const FAMILY_QUESTS = [
   { id: 'cook', npc: 'fq_cook_host', name: 'カナトコの料理大会', done: FQ.cookDone, roots: ['cook'], job: '料理人', town: '鉱山の町カナトコ',
     start: FQ.cookStart, who: '大会の係ボルト', where: '鉱山の町カナトコの広場', paper: 'カナトコで料理大会を開きます！\nしんさいんをうならせる料理人、待ってます。',
     reward: { item: 'fq_gold_ladle', vehicle: 'kitchen_car', gold: 4000, medals: 2 } },
-  { id: 'bell', npc: 'fq_bell_sister', name: 'ルミナの町の、消えた教会のかね', done: FQ.bellDone, roots: ['police', 'shonen_tantei'], job: '警察官か探てい', town: 'ルミナの町',
+  { id: 'bell', npc: 'fq_bell_sister', name: 'ルミナの町の、消えた教会のかね', done: FQ.bellDone, roots: ['police', 'shonen_tantei'], job: '警察官か探偵', town: 'ルミナの町',
     start: FQ.bellStart, who: 'シスターのマリア', where: 'ルミナの町の教会の前', paper: '教会の小さなかねが、消えてしまいました。\nなぞをとける方、力をかしてください。',
     reward: { item: 'fq_detective_glass', vehicle: 'patrol_car', gold: 3000, medals: 2 } },
   { id: 'rail', npc: 'fq_rail_miner', name: '鉱山トロッコの線路', done: FQ.railDone, roots: ['railman'], job: '鉄道員', town: '鉱山の町カナトコ',
-    start: FQ.railStart, who: '年よりの鉱夫ゲン', where: '鉱山の町カナトコの北のかべのそば', paper: '古い鉱山の線路が、こわれたままじゃ。\n線路にくわしい人、直してくれんかのう。',
+    start: FQ.railStart, who: '年寄りの鉱夫ゲン', where: '鉱山の町カナトコの北のかべのそば', paper: '古い鉱山の線路が、こわれたままじゃ。\n線路にくわしい人、直してくれんかのう。',
     reward: { item: 'fq_gold_ticket', vehicle: 'gold_trolley', gold: 4000, medals: 2 } },
   // 6〜11（第41回。data/sidequests-work.js）
   ...WORK_QUESTS,
@@ -94,16 +94,16 @@ const Q = Object.fromEntries(FAMILY_QUESTS.map((q) => [q.id, q]));
 export function familySubQuests(c, f, has) {
   const out = [];
   const q = (id, o) => out.push({ name: Q[id].name, ...o });
-  const jobHint = (id) => `（${Q[id].job}の人がパーティーにいると、直したり見ぬいたりできる）`;
+  const jobHint = (id) => `（${Q[id].job}の人がパーティーにいると、直したり見抜いたりできる）`;
   // 1. 劇場
   if (f(FQ.acStart) && !f(FQ.acDone)) {
     const W = 'fq_th_manager';
-    if (!f(FQ.acVent)) q('theater', { who: W, find: 'fq_th_vent_a', ready: false, text: '客席のふき出し口を調べよう', hint: `劇場が暑い。まずは客席の、かべの「ふき出し口」の風を調べよう。${jobHint('theater')}` });
-    else if (!f(FQ.acFilter)) q('theater', { who: W, find: 'fq_th_ahu', ready: false, text: '機械室の空調機を調べよう', hint: `ふき出し口の風が弱い。空気を送る「空調機」があやしい。ロビーの右の階だんから、機械室へ。${jobHint('theater')}` });
-    else if (!f(FQ.acUnit)) q('theater', { who: W, find: 'fq_th_unit', ready: false, text: '屋上の室外機を調べよう', hint: `空気を冷やすのは、屋上の「室外機」の仕事。ロビーの左の階だんから、屋上へ。${jobHint('theater')}` });
-    else if (!f(FQ.acShow)) q('theater', { who: W, ready: true, text: '支配人に知らせよう', hint: 'ふき出し口・空調機・室外機を直した。ロビーの支配人に知らせよう。' });
+    if (!f(FQ.acVent)) q('theater', { who: W, find: 'fq_th_vent_a', ready: false, text: '客席の吹き出し口を調べよう', hint: `劇場が暑い。まずは客席の、かべの「吹き出し口」の風を調べよう。${jobHint('theater')}` });
+    else if (!f(FQ.acFilter)) q('theater', { who: W, find: 'fq_th_ahu', ready: false, text: '機械室の空調機を調べよう', hint: `吹き出し口の風が弱い。空気を送る「空調機」があやしい。ロビーの右の階段から、機械室へ。${jobHint('theater')}` });
+    else if (!f(FQ.acUnit)) q('theater', { who: W, find: 'fq_th_unit', ready: false, text: '屋上の室外機を調べよう', hint: `空気を冷やすのは、屋上の「室外機」の仕事。ロビーの左の階段から、屋上へ。${jobHint('theater')}` });
+    else if (!f(FQ.acShow)) q('theater', { who: W, ready: true, text: '支配人に知らせよう', hint: '吹き出し口・空調機・室外機を直した。ロビーの支配人に知らせよう。' });
     else if (!f(FQ.acAir)) q('theater', { who: W, find: f('fq_ac_meter') ? 'fq_th_dmp1' : 'fq_th_meter', ready: false, text: f('fq_ac_meter') ? '機械室のダンパーを開けよう' : '客席の空気のよごれメーターを見よう', hint: `満席になって、空気がよごれた。客席の「空気のよごれメーター」で赤い席を見て、機械室のダンパー（外の空気を入れる戸）を開けよう。開けすぎにも気をつけて。${jobHint('theater')}` });
-    else if (!f(FQ.acTemp)) q('theater', { who: W, find: 'fq_th_panel', ready: false, text: '冷ぼうの温度を決めよう', hint: `機械室の「中央かんしばん」で、冷ぼうの温度を決めよう。冷やしすぎは、電気もお金もむだ。ロビーの省エネのポスターも見てみよう。${jobHint('theater')}` });
+    else if (!f(FQ.acTemp)) q('theater', { who: W, find: 'fq_th_panel', ready: false, text: '冷房の温度を決めよう', hint: `機械室の「中央かんしばん」で、冷房の温度を決めよう。冷やしすぎは、電気もお金もむだ。ロビーの省エネのポスターも見てみよう。${jobHint('theater')}` });
     else q('theater', { who: W, ready: true, text: '支配人に報告しよう', hint: '劇場の空調は、ばっちりだ。ロビーの支配人に報告しよう。' });
   }
   // 2. おみやげ屋
@@ -111,8 +111,8 @@ export function familySubQuests(c, f, has) {
     const n = cnt(f, SHOP_VOICES);
     if (!f(FQ.shopPlan)) {
       if (n < 3) q('shop', { who: 'fq_shop_owner', find: `fq_shop_v${firstMissing(f, SHOP_VOICES) + 1}`, ready: false, text: `町の人の声 ${n}/4`, hint: 'ユノハの町の人や旅人に、おみやげ屋のことを聞いてみよう。' });
-      else q('shop', { who: 'fq_shop_owner', ready: true, text: 'ユキエに、大事な3つを伝えよう', hint: `町の人の声を思い出して、お店を立て直す「ほんとうに大事な3つ」をえらぼう。まちがえても、やり直せる。（${Q.shop.job}の人がパーティーにいると、計画を立てられる）` });
-    } else q('shop', { who: 'fq_shop_owner', ready: true, text: '夜に、おみやげ屋をたずねよう', hint: 'おみやげ屋のユキエは、夜までにじゅんびすると言っていた。宿屋で「夜まで休む」と、すぐ夜になる。' });
+      else q('shop', { who: 'fq_shop_owner', ready: true, text: 'ユキエに、大事な3つを伝えよう', hint: `町の人の声を思い出して、お店を立て直す「本当に大事な3つ」をえらぼう。まちがえても、やり直せる。（${Q.shop.job}の人がパーティーにいると、計画を立てられる）` });
+    } else q('shop', { who: 'fq_shop_owner', ready: true, text: '夜に、おみやげ屋をたずねよう', hint: 'おみやげ屋のユキエは、夜までに準備すると言っていた。宿屋で「夜まで休む」と、すぐ夜になる。' });
   }
   // 3. 料理大会
   if (f(FQ.cookStart) && !f(FQ.cookDone)) {
@@ -129,7 +129,7 @@ export function familySubQuests(c, f, has) {
       const ci = firstMissing(f, BELL_CLUES), ti = firstMissing(f, BELL_TALKS);
       const find = ci >= 0 ? ['fq_bell_stand', 'fq_bell_feather', 'fq_bell_mud'][ci] : ti >= 0 ? `fq_bell_w${ti + 1}` : null;
       const all = nc >= 3 && nt >= 4;
-      q('bell', { who: 'fq_bell_sister', find: all ? undefined : find, ready: all, text: all ? 'シスターに、だれが・なぜを伝えよう' : `手がかり ${nc}/3・話 ${nt}/4`, hint: `教会のかねの台のまわりの手がかり（足あと・羽・どろ）を調べて、町の人に話を聞こう。（${Q.bell.job}の人がパーティーにいると、なぞを見ぬける）` });
+      q('bell', { who: 'fq_bell_sister', find: all ? undefined : find, ready: all, text: all ? 'シスターに、だれが・なぜを伝えよう' : `手掛かり ${nc}/3・話 ${nt}/4`, hint: `教会のかねの台のまわりの手掛かり（足跡・羽・どろ）を調べて、町の人に話を聞こう。（${Q.bell.job}の人がパーティーにいると、なぞを見抜ける）` });
     } else if (!f(FQ.bellGot)) q('bell', { who: 'fq_bell_sister', find: 'fq_bell_crow', ready: false, text: '北西のすみの木の、カラスのクロに会おう', hint: 'カラスのクロは、ルミナの町の北西のすみの大きな木にいる。ぴかぴかのボタンを見せてみよう。' });
     else q('bell', { who: 'fq_bell_sister', ready: true, text: 'シスターにかねをとどけよう', hint: '教会の小さなかねを、シスターにとどけよう。' });
   }
@@ -196,9 +196,9 @@ const thManager = (x) => {
     return [
       ...S(MGR, '見てください、この客席！'),
       ['bgm', 'festival'], ['fade', 'out'], ['wait', 600], ['fade', 'in'],
-      ...N('ぶたいでは、歌とおどりのおしばいが始まった。', '満席のお客さんは、みんなにこにこ顔だ。'),
+      ...N('舞台では、歌とおどりのおしばいが始まった。', '満席のお客さんは、みんなにこにこ顔だ。'),
       ['sfx', 'sparkle'],
-      ...N('…おしばいが終わると、大きなはく手がわきおこった！'),
+      ...N('…おしばいが終わると、大きな拍手がわきおこった！'),
       ...S(MGR, 'すずしくて、空気もきれい。それに、電気も前よりずっと少なくてすむ。', 'まさに「劇場のお医者さん」ですね！'),
       ...(pro ? S(pro.name, '空調は、目には見えないけど、みんなの「気持ちいい」をささえているんだ。') : []),
       ...S(MGR, 'これは、ほんの気持ちです。どうぞ、受け取ってください。'),
@@ -212,7 +212,7 @@ const thManager = (x) => {
   }
   if (x.flag(FQ.acShow)) {
     if (!x.flag(FQ.acAir)) return S(MGR, '満席になったら、なんだか息苦しくて…。', '客席の「空気のよごれメーター」を見てきてもらえますか？\n機械室には、外の空気を入れる「ダンパー」があります。');
-    return S(MGR, '空気がきれいになりました！', 'あとは、冷ぼうの温度です。今は、ひえひえの16度…。\nロビーの省エネのポスターも、見てみてください。');
+    return S(MGR, '空気がきれいになりました！', 'あとは、冷房の温度です。今は、ひえひえの16度…。\nロビーの省エネのポスターも、見てみてください。');
   }
   if (x.flag(FQ.acStart) && allFixed(x)) {
     return [
@@ -223,20 +223,20 @@ const thManager = (x) => {
       ...N('劇場のとびらが開いて、お客さんがどんどん入ってきた！', '…あっというまに、客席は満席だ！'),
       ...S(MGR, 'こんなにたくさんのお客さん、何年ぶりでしょう…！'),
       ...S(MGR, '…あれ？でも、なんだか息苦しいような…。', '客席の「空気のよごれメーター」を見てきてもらえますか？'),
-      ...(pro ? S(pro.name, 'たくさんの人がいると、はく息で空気がよごれるんだ。', '外のきれいな空気を入れる「かん気」（空気の入れかえ）が、必要だな。') : []),
+      ...(pro ? S(pro.name, 'たくさんの人がいると、はく息で空気がよごれるんだ。', '外のきれいな空気を入れる「かん気」（空気の入れ替え）が、必要だな。') : []),
       ['bgm', 'resume'],
     ];
   }
   if (x.flag(FQ.acStart)) {
-    const left = [!x.flag(FQ.acVent) && '客席のふき出し口', !x.flag(FQ.acFilter) && '機械室の空調機', !x.flag(FQ.acUnit) && '屋上の室外機'].filter(Boolean);
-    return S(MGR, `${left.join('・')}…。\nどこかが悪いはずです。`, 'ロビーの右の階だんが機械室、左の階だんが屋上です。\nよろしくおねがいします！');
+    const left = [!x.flag(FQ.acVent) && '客席の吹き出し口', !x.flag(FQ.acFilter) && '機械室の空調機', !x.flag(FQ.acUnit) && '屋上の室外機'].filter(Boolean);
+    return S(MGR, `${left.join('・')}…。\nどこかが悪いはずです。`, 'ロビーの右の階段が機械室、左の階段が屋上です。\nよろしくおねがいします！');
   }
   return [
     ...S(MGR, 'ようこそ、サファラ劇場へ。…と言いたいところですが。', 'この暑さで、お客さんがすぐに帰ってしまうのです。\n空調が、ちっともきかなくて…。'),
     ...S(MGR, '町の設備屋さんは、遠くの町へ仕事に出かけていて、しばらく来られないそうで…。'),
     ...(pro ? S(MGR, `おや！そちらの${pro.name}さんは、設備の仕事をなさる方ですね？\nこれは、心強い！`) : S(MGR, 'どなたか、空調のことにくわしい仲間は、いらっしゃいませんか？')),
     ['choice', '劇場の空調を直してあげる？', ['まかせて', 'またこんど'], [
-      [...S(MGR, 'ありがとうございます！', '客席のふき出し口・機械室の空調機・屋上の室外機…。\n順番に見てもらえますか？'), ...S(MGR, 'ロビーの右の階だんが機械室、左の階だんが屋上です。'), ['flag', FQ.acStart]],
+      [...S(MGR, 'ありがとうございます！', '客席の吹き出し口・機械室の空調機・屋上の室外機…。\n順番に見てもらえますか？'), ...S(MGR, 'ロビーの右の階段が機械室、左の階段が屋上です。'), ['flag', FQ.acStart]],
       [...S(MGR, 'そうですか…。気が向いたら、またいらしてください。')],
     ]],
   ];
@@ -246,11 +246,11 @@ const thClerk = (x) => (x.flag(FQ.acDone)
   : S('切ぷ売りのお姉さん', 'いらっしゃいませ。…でも、今日は暑いので、お客さんがあまりいなくて。', 'ロビーのポスターは、省エネのポスターですよ。'));
 const thLobbyGuest = () => S('帰りかけのお客さん', 'おしばいは楽しいけど、こう暑くちゃ、とても見ていられん。', '前は、もっとすずしかったんじゃがのう…。');
 const thFan = (x) => (x.flag(FQ.acDone)
-  ? S('劇場が大すきな女の子', 'おしばい、とってもすてきだった！', 'すずしいと、おしばいにむちゅうになれるね！')
-  : S('劇場が大すきな女の子', 'わたし、おしばいが大すき！', 'でも、さいきんは暑くて、ぶたいの役者さんも、あせだくなの…。'));
-const thHot = () => S('暑そうなお客さん', 'ふう…暑い…。', 'ふき出し口から、ちっとも風が来ないよ…。');
+  ? S('劇場が大好きな女の子', 'おしばい、とってもすてきだった！', 'すずしいと、おしばいにむちゅうになれるね！')
+  : S('劇場が大好きな女の子', 'わたし、おしばいが大好き！', 'でも、さいきんは暑くて、舞台の役者さんも、あせだくなの…。'));
+const thHot = () => S('暑そうなお客さん', 'ふう…暑い…。', '吹き出し口から、ちっとも風が来ないよ…。');
 const thGuest = (x) => (x.flag(FQ.acAir) ? S('お客さん', 'すずしくて、空気もおいしい！', 'これなら、最後まで楽しめるね。') : S('お客さん', 'すごい人だね！', '…でも、なんだか空気がもわっとするなあ。'));
-const thActor = (x) => (x.flag(FQ.acDone) ? S('役者さん', '今日も満席！すずしいと、歌も気持ちよく歌えます♪') : S('役者さん', '満席のぶたいなんて、ひさしぶり！がんばります！'));
+const thActor = (x) => (x.flag(FQ.acDone) ? S('役者さん', '今日も満席！すずしいと、歌も気持ちよく歌えます♪') : S('役者さん', '満席の舞台なんて、ひさしぶり！がんばります！'));
 const thCrier = (x) => {
   if (x.flag(FQ.acDone)) return S('劇場のよびこみ', 'さあさあ、サファラ劇場は今日も満席！', '立ち見でもいい人は、ならんでね〜！');
   if (!x.flag(FQ_OPEN)) return S('劇場のよびこみ', 'サファラ劇場へ、ようこそ〜！', '…と言っても、中は暑いんだけどね…。');
@@ -261,13 +261,13 @@ const thLine = () => S('劇場にならぶ人', 'すずしい劇場になった�
 // ふき出し口（客席の かべ）
 const thVent = (x) => {
   const pro = proOf(x, Q.theater);
-  if (x.flag(FQ.acUnit) && x.flag(FQ.acFilter)) return N('ふき出し口から、冷たい風が、ビュウビュウ出ている！');
-  if (!x.flag(FQ.acStart)) return N('かべの上の、空気が出てくる「ふき出し口」だ。', '手をかざすと…風が、とても弱い。');
-  if (x.flag(FQ.acVent)) return N('ふき出し口だ。', x.flag(FQ.acFilter) ? '風は強くなった。でも、まだ空気が冷たくない…。' : '風は、まだ弱いまま…。');
+  if (x.flag(FQ.acUnit) && x.flag(FQ.acFilter)) return N('吹き出し口から、冷たい風が、ビュウビュウ出ている！');
+  if (!x.flag(FQ.acStart)) return N('かべの上の、空気が出てくる「吹き出し口」だ。', '手をかざすと…風が、とても弱い。');
+  if (x.flag(FQ.acVent)) return N('吹き出し口だ。', x.flag(FQ.acFilter) ? '風は強くなった。でも、まだ空気が冷たくない…。' : '風は、まだ弱いまま…。');
   return [
-    ...N('かべの上の「ふき出し口」に、手をかざしてみた。', '…風が、とても弱い。それに、ちっとも冷たくない。'),
+    ...N('かべの上の「吹き出し口」に、手をかざしてみた。', '…風が、とても弱い。それに、ちっとも冷たくない。'),
     ...(pro
-      ? S(pro.name, 'ふき出し口の風が弱いということは…\n空気を送る「空調機」のほうに、原因がありそうだ。', 'まずは、機械室の空調機を見てみよう。\n（ロビーの右の階だん）')
+      ? S(pro.name, '吹き出し口の風が弱いということは…\n空気を送る「空調機」のほうに、原因がありそうだ。', 'まずは、機械室の空調機を見てみよう。\n（ロビーの右の階段）')
       : [...N('どうしてだろう…？'), ...need(Q.theater)]),
     ['flag', FQ.acVent],
   ];
@@ -282,14 +282,14 @@ const thAhu = (x) => {
   const retry = (why) => S(pro.name, why, 'もう一度、考えよう。');
   return [
     ...look,
-    ...S(pro.name, 'やっぱり！フィルターが砂でつまって、空気が通れなくなっていたんだ。', 'これじゃあ、ふき出し口の風も弱くなるはずだ。'),
+    ...S(pro.name, 'やっぱり！フィルターが砂でつまって、空気が通れなくなっていたんだ。', 'これじゃあ、吹き出し口の風も弱くなるはずだ。'),
     ['choice', 'フィルターをどうする？', ['外して砂を落とし、水であらう', 'つまったまま、風を強くする', 'フィルターを外したまま動かす'], [
       [
         ['fade', 'out'], ['sfx', 'wind'], ['wait', 600], ['sfx', 'click'], ['wait', 500], ['fade', 'in'],
         ...N('フィルターを外して、ポンポンと砂を落とした。', '水であらって、よくかわかしてから、元にもどした！'),
         ['sfx', 'sparkle'],
         ...N('ゴウン…ゴウン…ブォォォ！\n空調機の音が、元気になった！'),
-        ...S(pro.name, 'これで、風はもどった。でも、まだ空気が冷たくないな…。', '空気を冷やすのは、屋上の「室外機」の仕事だ。\n屋上へ行ってみよう。（ロビーの左の階だん）'),
+        ...S(pro.name, 'これで、風はもどった。でも、まだ空気が冷たくないな…。', '空気を冷やすのは、屋上の「室外機」の仕事だ。\n屋上へ行ってみよう。（ロビーの左の階段）'),
         ['flag', FQ.acFilter],
       ],
       retry('…いや、つまったまま風を強くしても、空気は通らない。\n機械に、むりがかかってしまう。'),
@@ -308,14 +308,14 @@ const thUnit = (x) => {
     ...S(pro.name, '魔物はいなくなった。あとは、ファンを直すだけだ。'),
     ['choice', 'ファンをどうやって直す？', ['砂をはらって、手で回してから電気を入れる', 'とりあえず、たたいてみる', '水をかけて冷やす'], [
       [
-        ...N('ファンのまわりの砂を、ていねいにはらった。', '手でファンをゆっくり回して、引っかかりがないか、たしかめる…。'),
+        ...N('ファンのまわりの砂を、丁寧にはらった。', '手でファンをゆっくり回して、引っかかりがないか、たしかめる…。'),
         ['fade', 'out'], ['sfx', 'hammer'], ['wait', 700], ['fade', 'in'],
         ['flag', FQ.acUnit], ['sync'],
         ['sfx', 'wind'],
         ...N('電気を入れなおすと…ブォォォン！\nファンが、元気に回りだした！'),
         ...S(pro.name, 'これで、空気がちゃんと冷えるはずだ。', 'ロビーの支配人に知らせよう！'),
       ],
-      S(pro.name, '…いや、たたいたら、こわれてしまう！\nていねいに直そう。'),
+      S(pro.name, '…いや、たたいたら、こわれてしまう！\n丁寧に直そう。'),
       S(pro.name, '…いや、電気の機械に水をかけたら、あぶない！\n別のやり方にしよう。'),
     ]],
   ];
@@ -366,7 +366,7 @@ const thDamper = (n) => (x) => {
         ['if', airOk, [
           ['sfx', 'sparkle'],
           ...N('中央かんしばんの「かん気」のランプが、みどりになった！', '客席のよごれた空気が、どんどん外へ出ていく…。'),
-          ...S(pro.name, 'よし、よごれた席にだけ、外の空気が入った！', 'あとは、冷ぼうの温度だ。中央かんしばんで決めよう。'),
+          ...S(pro.name, 'よし、よごれた席にだけ、外の空気が入った！', 'あとは、冷房の温度だ。中央かんしばんで決めよう。'),
           ['flag', FQ.acAir],
         ]],
       ],
@@ -378,8 +378,8 @@ const thDamper = (n) => (x) => {
 const lamp = (ok) => (ok ? 'みどり' : '赤');
 const thPanel = (x) => {
   const pro = proOf(x, Q.theater);
-  const head = N('「中央かんしばん」だ。\n劇場の空調を、ここでまとめて動かしたり、ようすを見たりできるらしい。');
-  if (x.flag(FQ.acTemp)) return [...head, ...N('ランプは、全部「みどり」だ。', '冷ぼう26度・かん気よし・空調機よし・室外機よし！')];
+  const head = N('「中央かんしばん」だ。\n劇場の空調を、ここでまとめて動かしたり、様子を見たりできるらしい。');
+  if (x.flag(FQ.acTemp)) return [...head, ...N('ランプは、全部「みどり」だ。', '冷房26度・かん気よし・空調機よし・室外機よし！')];
   if (!x.flag(FQ.acShow)) {
     return [...head, ...N(`ランプ…「空調機：${lamp(x.flag(FQ.acFilter))}」「室外機：${lamp(x.flag(FQ.acUnit))}」`, x.flag(FQ.acFilter) && x.flag(FQ.acUnit) ? 'どちらも、だいじょうぶだ。' : '赤いランプは、そこが悪いしるしだ。')];
   }
@@ -393,13 +393,13 @@ const thPanel = (x) => {
     if (!open.length) lines.push('ダンパーは、どれもしまっている。客席のメーターで、赤い席をたしかめよう。');
     return [...head, ...N(...lines)];
   }
-  if (!pro) return [...head, ...N('「冷ぼうの温度」を決めるボタンがある。今は「16度」になっている…。'), ...need(Q.theater)];
-  const tryTemp = (t, lines, who) => [['sfx', 'click'], ...N(`ピッ。冷ぼうを${t}度にした。`), ...N(...lines), ...S(pro.name, ...who)];
+  if (!pro) return [...head, ...N('「冷房の温度」を決めるボタンがある。今は「16度」になっている…。'), ...need(Q.theater)];
+  const tryTemp = (t, lines, who) => [['sfx', 'click'], ...N(`ピッ。冷房を${t}度にした。`), ...N(...lines), ...S(pro.name, ...who)];
   return [
     ...head,
-    ...N('「冷ぼうの温度」を決めるボタンがある。\n今は「16度」…ひえひえだ。'),
+    ...N('「冷房の温度」を決めるボタンがある。\n今は「16度」…ひえひえだ。'),
     ...S(pro.name, '冷やしすぎると、電気をたくさん使って、お金もむだになる。\nお客さんも、寒くなってしまう。', 'ちょうどいい温度にしよう。'),
-    ['choice', '冷ぼうの温度を何度にする？', ['18度', '22度', '26度', '30度'], [
+    ['choice', '冷房の温度を何度にする？', ['18度', '22度', '26度', '30度'], [
       tryTemp(18, ['…客席のお客さんが、ぶるぶるふるえている！', '「さむい…上着を持ってくればよかった」'], ['まだ冷やしすぎだ。電気もたくさん使ってしまう。', 'もう少し上げよう。']),
       tryTemp(22, ['…「ちょっと、ひんやりしすぎかな」', 'お客さんが、うでをさすっている。'], ['まだ少し、冷やしすぎだな。', 'ロビーの省エネのポスターも見てみよう。']),
       [
@@ -407,7 +407,7 @@ const thPanel = (x) => {
         ['sfx', 'sparkle'],
         ['flag', FQ.acTemp],
       ],
-      tryTemp(30, ['…「あつい…」お客さんが、うちわであおいでいる。'], ['これでは、冷ぼうのいみがないな。', 'もう少し下げよう。']),
+      tryTemp(30, ['…「あつい…」お客さんが、うちわであおいでいる。'], ['これでは、冷房のいみがないな。', 'もう少し下げよう。']),
     ]],
   ];
 };
@@ -422,8 +422,8 @@ function shopJudge(picked, pro) {
   if (ok === 3) {
     return [
       ...S(pro.name, `${names}。この3つだ！`),
-      ...S(YUKIE, 'なるほど…！', 'かんばんを新しくして、湯あがりに飲める冷たい物と、温泉まんじゅうを置いて…\nそれから、笑顔で「いらっしゃいませ！」。'),
-      ...S(YUKIE, '夜までに、全部じゅんびします！', '夜になったら、また来てください！\n（宿屋で「夜まで休む」と、すぐ夜になるよ）'),
+      ...S(YUKIE, 'なるほど…！', '看板を新しくして、湯上がりに飲める冷たい物と、温泉まんじゅうを置いて…\nそれから、笑顔で「いらっしゃいませ！」。'),
+      ...S(YUKIE, '夜までに、全部準備します！', '夜になったら、また来てください！\n（宿屋で「夜まで休む」と、すぐ夜になるよ）'),
       ['flag', FQ.shopPlan],
     ];
   }
@@ -437,21 +437,21 @@ function shopJudge(picked, pro) {
 function shopPick(picked, pro) {
   if (picked.length === 3) return shopJudge(picked, pro);
   const left = SHOP_OPTIONS.map((_, i) => i).filter((i) => !picked.includes(i));
-  return [['choice', `ほんとうに大事なこと、${picked.length + 1}つ目は？`, left.map((i) => SHOP_OPTIONS[i]), left.map((i) => shopPick([...picked, i], pro))]];
+  return [['choice', `本当に大事なこと、${picked.length + 1}つ目は？`, left.map((i) => SHOP_OPTIONS[i]), left.map((i) => shopPick([...picked, i], pro))]];
 }
 const shopOwner = (x) => {
   const pro = proOf(x, Q.shop);
-  if (x.flag(FQ.shopDone)) return S(YUKIE, 'いらっしゃいませ！', 'おかげさまで、毎日大はんじょうです！\n新しいかんばん、温泉の里でいちばん目立つんですよ。');
+  if (x.flag(FQ.shopDone)) return S(YUKIE, 'いらっしゃいませ！', 'おかげさまで、毎日大はんじょうです！\n新しいかんばん、温泉の里で一番目立つんですよ。');
   if (!x.flag(FQ_OPEN)) return S(YUKIE, 'あら…いらっしゃい。', 'お客さんなんて、ひさしぶり…。');
   if (x.flag(FQ.shopPlan)) {
-    if (!x.night) return S(YUKIE, 'じゅんびは、夜までにはできます！', '夜になったら、また来てくださいね。\n（宿屋で「夜まで休む」と、すぐ夜になるよ）');
+    if (!x.night) return S(YUKIE, '準備は、夜までにはできます！', '夜になったら、また来てくださいね。\n（宿屋で「夜まで休む」と、すぐ夜になるよ）');
     return [
       ['fade', 'out'], ['wait', 700],
       ['flag', FQ.shopDone], ['sync'],
       ['fade', 'in'], ['bgm', 'festival'],
       ...N('新しいかんばんに、あかりがついている。', 'お店の中は、お客さんでいっぱいだ！'),
-      ...S('お客さん', 'このおまんじゅう、湯あがりにぴったり！', '冷たいラムネも、さいこう！'),
-      ...S('旅人のケン', 'かんばんが光っていたから、すぐ分かったよ！'),
+      ...S('お客さん', 'このおまんじゅう、湯上がりにぴったり！', '冷たいラムネも、最高！'),
+      ...S('旅人のケン', '看板が光っていたから、すぐ分かったよ！'),
       ...S(YUKIE, 'いらっしゃいませ！\n…ふふ、あいさつするのって、楽しいですね。'),
       ...S(YUKIE, '本当にありがとう。', 'これは、おばあちゃんのころから店にいる、まねきねこです。\nきっと、あなたたちの旅にも、いいことをよんでくれます！'),
       ['item', 'fq_maneki', 1],
@@ -467,7 +467,7 @@ const shopOwner = (x) => {
     if (n < 3) return S(YUKIE, `町の人の声を、もっと聞いてみてください。\n（今は${n}人）`, '温泉の近くや、町の入り口のあたりに、いろいろな人がいます。');
     if (!pro) return [...S(YUKIE, '聞いてきてくれたんですね！', 'でも…それをどう店に生かせばいいのか、わたしには分からなくて…。'), ...need(Q.shop)];
     return [
-      ...S(YUKIE, '聞いてきてくれたんですね！', 'お店を立て直すために、ほんとうに大事なことは、何だと思いますか？'),
+      ...S(YUKIE, '聞いてきてくれたんですね！', 'お店を立て直すために、本当に大事なことは、何だと思いますか？'),
       ...S(pro.name, '町の人の声を思い出して、大事なことを3つえらぼう。'),
       ...shopPick([], pro),
     ];
@@ -489,10 +489,10 @@ const voice = (i, who, lines, before) => (x) => {
   if (!x.flag(FQ.shopStart)) return S(who, ...before);
   return [...S(who, ...lines), ['flag', SHOP_VOICES[i]]];
 };
-const shopVoice1 = voice(0, '旅人のケン', ['おみやげ屋？そんなお店があったのかい。', 'かんばんが古くて、字がかすれて読めないから、\nお店だって気がつかなかったよ。'], ['温泉の里ユノハは、いい所だねえ。']);
-const shopVoice2 = voice(1, '湯あがりのおばさん', ['温泉のあとって、のどがかわくでしょう？', 'なのに、あのお店は木ぼりのクマばっかり。\n冷たい飲み物や、温泉まんじゅうがあったら、買うのにねえ。'], ['いいお湯だったわ〜。']);
+const shopVoice1 = voice(0, '旅人のケン', ['おみやげ屋？そんなお店があったのかい。', '看板が古くて、字がかすれて読めないから、\nお店だって気がつかなかったよ。'], ['温泉の里ユノハは、いい所だねえ。']);
+const shopVoice2 = voice(1, '湯上がりのおばさん', ['温泉のあとって、のどがかわくでしょう？', 'なのに、あのお店は木彫りのクマばっかり。\n冷たい飲み物や、温泉まんじゅうがあったら、買うのにねえ。'], ['いいお湯だったわ〜。']);
 const shopVoice3 = voice(2, 'ユノハの男の子', ['ぼく、あのお店に入ったことあるよ。', 'でも、だれも「いらっしゃい」って言ってくれなくて…\nなんだか、こわくて出てきちゃった。'], ['雪だるま、作ってるんだ！']);
-const shopVoice4 = voice(3, '行商のおじさん', ['わしは、あちこちの町で品物を売っておる。', 'あのお店の「値段」は、ほかの町と同じくらいで、ちょうどよい。\n店の色も、木の色で、温泉の里ににあっておるよ。'], ['商売は、お客さんの声を聞くのが、いちばんじゃよ。']);
+const shopVoice4 = voice(3, '行商のおじさん', ['わしは、あちこちの町で品物を売っておる。', 'あのお店の「値段」は、ほかの町と同じくらいで、ちょうどよい。\n店の色も、木の色で、温泉の里ににあっておるよ。'], ['商売は、お客さんの声を聞くのが、一番じゃよ。']);
 
 // ───────────── 3. カナトコの料理大会 ─────────────
 const HOST = '料理大会の係ボルト';
@@ -516,7 +516,7 @@ const cookHost = (x) => {
           ...S(JUDGE, '…あったかい！', '寒い鉱山から帰ってきた時に、こんなシチューが食べたかったんじゃよ…。\nきのこも、たっぷりじゃ！'),
           ['sfx', 'sparkle'],
           ...S(HOST, 'しんさいんの、まんてんが出たー！\n今年の料理大会、優勝は…あんたたちだ！'),
-          ...N('広場に、大きなはく手がひびいた！'),
+          ...N('広場に、大きな拍手がひびいた！'),
           ...S(JUDGE, 'ふぉっふぉっ。これは、わしが若いころに大会で勝った時の、金のおたまじゃ。', 'おぬしたちに、ゆずろう。'),
           ['takeItem', 'fq_mushroom', 1], ['takeItem', 'fq_salt', 1], ['takeItem', 'fq_milk', 1],
           ['item', 'fq_gold_ladle', 1],
@@ -533,7 +533,7 @@ const cookHost = (x) => {
         ...S(JUDGE, `ほう…${DISHES[i]}かい。どれどれ…。`),
         ['wait', 600],
         ...S(JUDGE, ...why),
-        ...S(HOST, '…ざんねん！今回は2位だ。', '材料は、まだのこっているね。\n町の人のうわさを思い出して、もう一度ちょうせんしてみて！'),
+        ...S(HOST, '…ざんねん！今回は2位だ。', '材料は、まだのこっているね。\n町の人のうわさを思い出して、もう一度挑戦してみて！'),
         ['bgm', 'resume'],
       ];
     };
@@ -549,7 +549,7 @@ const cookHost = (x) => {
     ];
   }
   return [
-    ...S(HOST, 'やあ！カナトコの料理大会へ、ようこそ！', '毎年、しんさいんのガンテおばばが、いちばんおいしい料理を決めるんだ。'),
+    ...S(HOST, 'やあ！カナトコの料理大会へ、ようこそ！', '毎年、しんさいんのガンテおばばが、一番おいしい料理を決めるんだ。'),
     ...S(HOST, '…でも今年は、出る人がいなくてね。\nこのままだと、大会がなくなってしまうんだ。'),
     ...(pro ? S(HOST, `おや、${pro.name}さんは料理人だね？ちょうどいい！`) : S(HOST, '大会に出られるのは、料理人だけ。だれか、料理人の仲間はいないかい？')),
     ['choice', '料理大会に出る？', ['出る', 'またこんど'], [
@@ -563,7 +563,7 @@ const cookHost = (x) => {
 };
 const cookJudge = (x) => {
   if (x.flag(FQ.cookDone)) return S(JUDGE, 'あのシチューの味は、わすれられんのう。', 'また、作っておくれ。ふぉっふぉっ。');
-  return S(JUDGE, 'わしは、料理大会のしんさいんじゃ。', '好きな料理？それは、ないしょじゃよ。\n町の人に聞けば、分かるかもしれんがのう。ふぉっふぉっ。');
+  return S(JUDGE, 'わしは、料理大会のしんさいんじゃ。', '好きな料理？それは、内緒じゃよ。\n町の人に聞けば、分かるかもしれんがのう。ふぉっふぉっ。');
 };
 const rumor = (i, who, lines) => (x) => {
   if (x.flag(FQ.cookDone)) return S(who, '料理大会の優勝、おめでとう！');
@@ -572,7 +572,7 @@ const rumor = (i, who, lines) => (x) => {
 };
 const cookRumor1 = rumor(0, '鉱山の見習い', ['ガンテおばばはね、むかし鉱山で働いていたんだって。', '「寒い鉱山から帰ると、体があったまる物が食べたくなる」って、\nいつも言ってるよ。']);
 const cookRumor2 = rumor(1, '宿屋のおかみ', ['ガンテおばばは、からい物がにがてなのよ。', 'この前、からいスープを飲んで、なみだを流していたわ。']);
-const cookRumor3 = rumor(2, 'ガンテおばばのまご', ['おばあちゃんはね、きのこが大すき！', 'クリームの、とろーりとした料理も好きだよ。']);
+const cookRumor3 = rumor(2, 'ガンテおばばのまご', ['おばあちゃんはね、きのこが大好き！', 'クリームの、とろーりとした料理も好きだよ。']);
 const cookMilk = (x) => {
   const W = '牧場のおばさん';
   if (!x.flag(FQ.cookStart) || x.flag(FQ.cookDone)) return S(W, 'ヤギのミルクは、カナトコの名物よ。', 'こくがあって、とってもおいしいの。');
@@ -624,14 +624,14 @@ const bellSister = (x) => {
   if (!x.flag(FQ_OPEN)) return S(SIS, 'ルミナの町の教会へ、ようこそ。', '朝になると、教会の小さなかねが、町のみんなに朝を知らせるのですよ。');
   if (x.has('fq_bell')) {
     return [
-      ...S(SIS, 'まあ！かねを取りもどしてくれたのね！'),
+      ...S(SIS, 'まあ！かねを取り戻してくれたのね！'),
       ['takeItem', 'fq_bell', 1],
       ['fade', 'out'], ['wait', 600], ['flag', FQ.bellDone], ['sync'], ['fade', 'in'],
       ...N('シスターが、かねを台につるした。'),
       ['sfx', 'sparkle'],
       ...N('カラーン…カラーン…', 'かねの音が、ルミナの町に、やさしくひびいた。'),
       ...S(SIS, 'ありがとう…！', 'だれも悪くなかった。それが分かって、本当によかった。'),
-      ...S(SIS, 'これは、むかしこの町にいた名探ていが、教会にあずけていった虫めがね。', 'なぞをといたあなたたちに、ぴったりだわ。'),
+      ...S(SIS, 'これは、むかしこの町にいた名探偵が、教会にあずけていった虫眼鏡。', 'なぞをといたあなたたちに、ぴったりだわ。'),
       ['item', 'fq_detective_glass', 1],
       ...S(SIS, 'それから、町の見回りの人が、使わなくなった車をどうぞって。'),
       ...vehicleSteps('patrol_car'),
@@ -639,25 +639,25 @@ const bellSister = (x) => {
       ...medalSteps('fq_bell', 2),
     ];
   }
-  if (x.flag(FQ.bellSolved)) return S(SIS, 'クロは、町の北西のすみの、大きな木に巣を作っているの。', 'そのボタンを見せてあげて。きっと、かねと取りかえてくれるわ。');
+  if (x.flag(FQ.bellSolved)) return S(SIS, 'クロは、町の北西のすみの、大きな木に巣を作っているの。', 'そのボタンを見せてあげて。きっと、かねと取り替えてくれるわ。');
   if (x.flag(FQ.bellStart)) {
     const nc = BELL_CLUES.filter((k) => x.flag(k)).length, nt = BELL_TALKS.filter((k) => x.flag(k)).length;
     if (nc < 3 || nt < 4) {
       const lines = [];
-      if (nc < 3) lines.push(`かねの台のまわりの手がかりは、あと${3 - nc}つあるはず。`);
+      if (nc < 3) lines.push(`かねの台のまわりの手掛かりは、あと${3 - nc}つあるはず。`);
       if (nt < 4) lines.push(`町の人のお話も、あと${4 - nt}人に聞いてみて。`);
       return S(SIS, lines.join('\n'), 'パン屋さん・男の子・畑のおばあさん・門番さん…。\nみんな、朝早くから起きているのよ。');
     }
-    if (!pro) return [...S(SIS, '手がかりは、そろったみたいね。', 'でも…だれが、どうして持っていったのかしら…。'), ...need(Q.bell)];
-    const retry = [...S(SIS, 'うーん…でも、手がかりと合わないみたい。'), ...N('もう一度、手がかりと町の人の話を、思い出してみよう。')];
+    if (!pro) return [...S(SIS, '手掛かりは、そろったみたいね。', 'でも…だれが、どうして持っていったのかしら…。'), ...need(Q.bell)];
+    const retry = [...S(SIS, 'うーん…でも、手掛かりと合わないみたい。'), ...N('もう一度、手掛かりと町の人の話を、思い出してみよう。')];
     return [
       ...S(SIS, '何か分かりましたか？'),
-      ...S(pro.name, 'かねの台にのこっていた、指が3本の小さな足あと。', '黒くて、つやつやの羽。', 'それに、北西のすみの大きな木の下にしかない、赤いどろ…。'),
+      ...S(pro.name, 'かねの台にのこっていた、指が3本の小さな足跡。', '黒くて、つやつやの羽。', 'それに、北西のすみの大きな木の下にしかない、赤いどろ…。'),
       ...S(pro.name, '夜のあいだ、町の門はしまっていた。\nだから、外から来た人じゃない。'),
       ['choice', 'かねを持っていったのは、だれ？', BELL_WHO, BELL_WHO.map((_, i) => (i !== BELL_ANSWER[0] ? retry : [
         ...S(pro.name, `…${BELL_WHO[i]}だ！`),
         ['choice', 'どうして持っていったと思う？', BELL_WHY, BELL_WHY.map((w, k) => (k !== BELL_ANSWER[1] ? retry : [
-          ...S(pro.name, 'きのう、シスターがみがいたばかりのかねが、ぴかぴか光っていた。', 'きらきらした物が大すきなクロは、気に入って、巣に持って帰ったんだ！'),
+          ...S(pro.name, 'きのう、シスターがみがいたばかりのかねが、ぴかぴか光っていた。', 'きらきらした物が大好きなクロは、気に入って、巣に持って帰ったんだ！'),
           ['sfx', 'sparkle'],
           ...S(SIS, 'まあ…！クロだったのね。', 'だれかが、いじわるをしたんじゃなくて、よかった…。'),
           ...S(SIS, 'そうだ、このぴかぴかのボタンを、クロにあげてみて。', 'クロは、町の北西のすみの、大きな木に巣を作っているの。'),
@@ -670,7 +670,7 @@ const bellSister = (x) => {
   return [
     ...S(SIS, 'こまったわ…。', '教会の小さなかねが、けさ、なくなっていたの。'),
     ...S(SIS, '毎朝、町のみんなに朝を知らせる、大切なかねなのに…。', 'だれかが、いたずらをしたのかしら…。'),
-    ...(pro ? S(SIS, `${pro.name}さん…もしかして、なぞときがとくいな方？`) : []),
+    ...(pro ? S(SIS, `${pro.name}さん…もしかして、なぞときが得意な方？`) : []),
     ['choice', 'かねを探してあげる？', ['さがす', 'またこんど'], [
       [...S(SIS, 'ありがとう！', '教会の右の、かねの台のまわりを調べたり、\n町の人に、朝のことを聞いたりしてみて。'), ['flag', FQ.bellStart]],
       [...S(SIS, 'そう…。')],
@@ -683,7 +683,7 @@ const clue = (i, lines) => (x) => {
 };
 const bellStand = (x) => {
   if (x.flag(FQ.bellDone)) return N('かねの台に、銀の小さなかねがもどっている。', 'ぴかぴかだ。');
-  return clue(0, ['教会のかねをつるす台だ。かねが、なくなっている。', 'よく見ると、台の上に、小さな足あとがのこっている。', '…指が3本の、小さな足あと。\n人の足あとでは、なさそうだ。'])(x) || N('教会のかねをつるす台だ。', 'かねが、ついていない…。');
+  return clue(0, ['教会のかねをつるす台だ。かねが、なくなっている。', 'よく見ると、台の上に、小さな足跡がのこっている。', '…指が3本の、小さな足跡。\n人の足跡では、なさそうだ。'])(x) || N('教会のかねをつるす台だ。', 'かねが、ついていない…。');
 };
 const bellFeather = (x) => clue(1, ['台の近くに、黒い羽が1まい落ちている。', 'つやつやしていて、とても黒い…。'])(x) || N('黒い羽だ。');
 const bellMud = (x) => clue(2, ['地面に、赤いどろが点々とついている。', 'このあたりの土は、茶色なのに…。\nどこから来たどろだろう？'])(x) || N('赤いどろだ。');
@@ -692,7 +692,7 @@ const talk = (i, who, lines) => (x) => {
   return [...S(who, ...lines), ['flag', BELL_TALKS[i]]];
 };
 const bellTalk1 = talk(0, 'パン屋のおじさん', ['朝早く、パンをやいていたら、教会のほうで「カラン」と一回だけ、かねの音がしたんだ。', 'まどから見たら、黒いかげが、北西のほうへ飛んでいったよ。', 'そういえば、きのうシスターが、かねをぴかぴかにみがいていたっけ。']);
-const bellTalk2 = talk(1, '町の男の子', ['カラスのクロは、きらきらした物が大すきなんだ。', 'ぼくのビー玉も、この前、持っていかれちゃった。\nでも、クロはいいやつなんだよ！']);
+const bellTalk2 = talk(1, '町の男の子', ['カラスのクロは、きらきらした物が大好きなんだ。', 'ぼくのビー玉も、この前、持っていかれちゃった。\nでも、クロはいいやつなんだよ！']);
 const bellTalk3 = talk(2, '畑のおばあさん', ['赤い土？それなら、町の北西のすみの、大きな木の下だけね。', 'あの木には、カラスが巣を作っているのよ。']);
 const bellTalk4 = talk(3, '夜の門番', ['夜のあいだ、町の門は、ずっとしめていたよ。', '外から人が入ってきたことは、一度もなかったな。']);
 const bellCrow = (x) => {
@@ -711,12 +711,12 @@ const bellCrow = (x) => {
 };
 
 // ───────────── 5. 鉱山トロッコの線路 ─────────────
-const GEN = '年よりの鉱夫ゲン';
+const GEN = '年寄りの鉱夫ゲン';
 const fixedN = (x) => RAIL_FIX.filter((k) => x.flag(k)).length;
 export const RAIL_PUZZLES = [
   { look: '線路をとめる大きなくぎ（犬くぎ）が、ぬけてしまっている。', ask: 'どうやって直す？', opts: ['ハンマーで、くぎを打ちなおす', 'ひもで、しばっておく', 'そのままにしておく'], ans: 0, why: 'それじゃあ、トロッコが通ると、すぐに外れてしまう。' },
   { look: '2本のレールの間が、少し広がってしまっている。', ask: 'どうやって直す？', opts: ['ゲージで、はばをはかって元にもどす', '目で見て、だいたいでもどす', 'レールを1本だけにする'], ans: 0, why: 'はばが少しでもちがうと、トロッコが落ちてしまう。\nきちんと、はかろう。' },
-  { look: 'レールの下の「まくら木」が、くさってボロボロだ。', ask: 'どうやって直す？', opts: ['新しいまくら木に、とりかえる', 'くさった所に、石をつめる', 'レールの上に、板をのせる'], ans: 0, why: 'それでは、トロッコの重さを、ささえられない。' },
+  { look: 'レールの下の「枕木」が、くさってボロボロだ。', ask: 'どうやって直す？', opts: ['新しい枕木に、とりかえる', 'くさった所に、石をつめる', 'レールの上に、板をのせる'], ans: 0, why: 'それでは、トロッコの重さを、ささえられない。' },
 ];
 const railMiner = (x) => {
   const pro = proOf(x, Q.rail);
@@ -725,7 +725,7 @@ const railMiner = (x) => {
   if (x.flag(FQ.railRide)) {
     return [
       ...S(GEN, 'なんと…線路の先に、小べやが！', 'そこに、金のきっぷと、金のトロッコがあったじゃと…？'),
-      ...S(GEN, '…親方は、いつも言うておった。', '「線路は、人と人をつなぐもの。いちばんの宝は、それを直す仲間じゃ」と。'),
+      ...S(GEN, '…親方は、いつも言うておった。', '「線路は、人と人をつなぐもの。一番の宝は、それを直す仲間じゃ」と。'),
       ...S(GEN, '金のきっぷも、金のトロッコも、おぬしたちが持っておるべきじゃ。', '親方も、きっと、よろこんでおるわい。'),
       ['item', 'fq_gold_ticket', 1],
       ...vehicleSteps('gold_trolley'),
@@ -789,7 +789,7 @@ const railCartBack = () => [
     [],
   ]],
 ];
-const railNote = () => N('古い手紙だ。', '「この線路を直して、ここまで来た者へ。」', '「ここには、わしらの宝、金のきっぷと金のトロッコをのこしておく。」', '「線路は、人と人をつなぐもの。\nいちばんの宝は、いっしょに線路を直す仲間じゃ。」\n――カナトコ鉱山の親方より');
+const railNote = () => N('古い手紙だ。', '「この線路を直して、ここまで来た者へ。」', '「ここには、わしらの宝、金のきっぷと金のトロッコをのこしておく。」', '「線路は、人と人をつなぐもの。\n一番の宝は、いっしょに線路を直す仲間じゃ。」\n――カナトコ鉱山の親方より');
 
 // ───────────── ルミナの町の お仕事いらい板（第1部クリアの あと）─────────────
 // はり紙を えらぶと: たのみごとの 中み・できそうな 職業（系統の 名前 ぜんぶ）・会う 人と 場所・ごほうび。読みおわると 一らんに もどる
@@ -825,7 +825,7 @@ function jobPages(q) {
   }
   const out = [];
   for (let i = 0; i < lines.length; i += 2) out.push(`【解決できそうな職業】${i ? '（続き）' : ''}\n${lines.slice(i, i + 2).join('\n')}`);
-  out.push('（その職業の人が、パーティーにひとりいればだいじょうぶ）');
+  out.push('（その職業の人が、パーティーに一人いればだいじょうぶ）');
   return N(...out);
 }
 // 第76回: はり紙を 文だけで 読む 形（今は 大きな まど〈boardPaper〉で 見せる。テストで 中みを たしかめる のに のこす）
@@ -861,7 +861,7 @@ function boardMenu(x, page = 0) {
   opts.push('やめる');
   acts.push([]);
   info.push('');
-  return [['choice', `どのはり紙を読む？${pages > 1 ? `（${page + 1}/${pages}ページ）` : ''}`, opts, acts, info]];
+  return [['choice', `どの張り紙を読む？${pages > 1 ? `（${page + 1}/${pages}ページ）` : ''}`, opts, acts, info]];
 }
 // 第65回 D2: はり紙を 読んだ あと「受ける？」（受けると 地図の しるし・クエストの 画面に 出る）・受けている ものは「やめる？」
 // やめると 受けた しるしと 始めた しるし（start）を けす。とちゅうまでの ことは おぼえていて、また 受けると 続きから
@@ -876,7 +876,7 @@ function boardTake(x, q, back) {
   const take = takeFlag(q);
   if (boardTaken((k) => x.flag(k), q)) {
     return [paperChoice(x, q, 'このいらいを、やめる？', ['いらいをやめる', 'つづける'], [
-      [['unflag', take], ['unflag', q.start], ['sync'], ...N(`「${q.name}」をやめた。\n（とちゅうまでのことは覚えている。また受けると、続きから）`), ...back],
+      [['unflag', take], ['unflag', q.start], ['sync'], ...N(`「${q.name}」をやめた。\n（途中までのことは覚えている。また受けると、続きから）`), ...back],
       back,
     ])];
   }
@@ -902,11 +902,11 @@ export function boardPaper(x, q) {
 }
 function questBoard(x) {
   // 第1部クリアの 前: けいじ板は 立っているが、はり紙は まだ ない
-  if (!x.flag(FQ_OPEN)) return N('〜 お仕事いらい板 〜\nまだ、はり紙は1まいもはられていない。', '（世界が平和になったころ、各地からたのみごとがとどくらしい。\n第1部をクリアしたら、また見にこよう）');
+  if (!x.flag(FQ_OPEN)) return N('〜 お仕事いらい板 〜\nまだ、張り紙は1まいもはられていない。', '（世界が平和になったころ、各地からたのみごとがとどくらしい。\n第1部をクリアしたら、また見にこよう）');
   const papers = boardList(x);
   const left = papers.filter((q) => !x.flag(q.done)).length;
   return [
-    ...N('〜 お仕事いらい板 〜\n各地からとどいた、たのみごとのはり紙がはってある。', left ? `（はり紙は${papers.length}まい。まだすんでいないのは${left}まい）` : '（全部のたのまれごとが、すんでいる！）'),
+    ...N('〜 お仕事いらい板 〜\n各地からとどいた、たのみごとの張り紙がはってある。', left ? `（張り紙は${papers.length}まい。まだすんでいないのは${left}まい）` : '（全部のたのまれごとが、すんでいる！）'),
     ...boardMenu(x),
   ];
 }

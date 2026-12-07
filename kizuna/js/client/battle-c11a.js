@@ -5,10 +5,10 @@
 // ・仲間の まど: 時計を 持って いる 人の 名前の 横に「時計 5」の しるし（あと 2 いかは 赤）
 // ・え: 船長が にげる え（コマ 2・3）・船長の 頭の 上に 時計の しるし（船長が 持って いる 時）・目を 回して いる 星
 // ・コマンド: 時計を 持って いる 人に だけ、いちばん 上に「時計を投げる」（あと ○ の 文字）。1回で 決定（えらぶ まどは ない）
-import { C11A_CAPTAIN, C11A_STARS, CAPTAIN_SHORT } from '../shared/data/monsters-c11a.js?v=d60d64b3ee65';
-import { TOKEI_NAGE } from '../shared/data/abilities-c11a.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
-import { playC11aBite, playC11aClock } from './render/battlefx-c11a.js?v=d60d64b3ee65';
+import { C11A_CAPTAIN, C11A_STARS, CAPTAIN_SHORT } from '../shared/data/monsters-c11a.js?v=5fb965d8d3bd';
+import { TOKEI_NAGE } from '../shared/data/abilities-c11a.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
+import { playC11aBite, playC11aClock } from './render/battlefx-c11a.js?v=5fb965d8d3bd';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C11A_OWN_TELE = [C11A_CAPTAIN, ...C11A_STARS];
@@ -95,7 +95,7 @@ export function c11aHtml(foes = [], allies = [], me = null) {
     }
     const held = clocks.filter((k) => k.wound && k.holder === me);
     if (cap.dizzy11 > 0) {
-      tx = `${CAPTAIN_SHORT}が目を回している！今だ、いっせいにこうげき！`;
+      tx = `${CAPTAIN_SHORT}が目を回している！今だ、一斉に攻撃！`;
       cls += ' good';
     } else if (cap.anchor11 && cap.anchorAim11) {
       tx = cap.anchorAim11 === me ? '「いかりなげ」があなたに来る！「防御」でふせげる' : `「いかりなげ」が${nameOf(cap.anchorAim11)}に来る！「防御」でふせげる`;
@@ -257,7 +257,7 @@ export function c11aPresent(scene, ev) {
   if (ev.c11aFang && !ev.c11aFang.guard) scene.shake?.(700, 8);
   const me = myId(scene);
   const say = [
-    ev.c11aBite?.cap && [(t) => good(t, 'sparkle'), 'ガブッ！サメが船長にかみついた！今だ、こうげき！'],
+    ev.c11aBite?.cap && [(t) => good(t, 'sparkle'), 'ガブッ！サメが船長にかみついた！今だ、攻撃！'],
     ev.c11aBite && !ev.c11aBite.cap && [warn, ev.c11aBite.guard ? 'ガブッ！サメにかまれた…（身を守って、こらえた！）' : 'ガブッ！サメにかまれた…！'],
     ev.c11aThrow && [warn, ev.c11aThrow.to === me ? `時計が、あなたに投げられた！（あと${ev.c11aThrow.n}）` : `時計が投げられた！（あと${ev.c11aThrow.n}）`],
     ev.c11aPass?.ok && [(t) => good(t, 'sparkle'), '時計を、船長に投げ返した！'],
@@ -295,7 +295,7 @@ export function c11aStatus(s, a) {
   if (!b) return;
   b.textContent = `時計${a.clock11}`;
   b.classList.toggle('hot', a.clock11 <= 2);
-  b.title = `目ざまし時計（あと${a.clock11}）`;
+  b.title = `目覚まし時計（あと${a.clock11}）`;
 }
 
 // ───────────── コマンド（client/battle-c9b.js の c9bCmdItems・c9bCmdPick）─────────────

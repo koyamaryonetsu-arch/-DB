@@ -13,7 +13,7 @@ export const POWDER_ITEMS = {
   [POWDER_ID]: {
     name: '仲間の粉', type: 'use', price: 100, target: 'self', battle: false, field: true,
     effect: { type: 'befriendBoost', mult: POWDER.mult, battles: POWDER.battles },
-    desc: `ふりかけると、魔物が仲間になりやすくなる（${POWDER.mult}倍・${POWDER.battles}回の戦い）。ボスやひみつのダンジョンの魔物には効かない。`,
+    desc: `ふりかけると、魔物が仲間になりやすくなる（${POWDER.mult}倍・${POWDER.battles}回の戦い）。ボスや秘密のダンジョンの魔物には効かない。`,
   },
 };
 export const POWDER_KANA = {

@@ -12,49 +12,49 @@
 //   ['teleport', 'map', x, y, 'dir']  ['spawn', 'map', x, y]  ['chapter', 'だい1しょう', 'サブタイトル']
 //
 // x（じょうほう）: x.name x.flag('f') x.has('item') x.count('item') x.kills('monster') x.quest('key')
-import { POS } from '../maps/index.js?v=d60d64b3ee65';
-import { PLACES } from '../maps/overworld.js?v=d60d64b3ee65';
-import { abilityLabel } from '../ability-label.js?v=d60d64b3ee65';
-import { learnedAbilities, comboUnlocked, hiraAllowed, hiraRelated, partyJobSet } from '../stats.js?v=d60d64b3ee65';
-import { HIRAMEKI, hiraRatio } from './hirameki.js?v=d60d64b3ee65';
-import { CH2_STEPS, CH2_STORY_SCRIPTS, CH2_SCRIPTS } from './story-ch2.js?v=d60d64b3ee65';
-import { CH3_STEPS, CH3_STORY_SCRIPTS, CH3_SCRIPTS, elderCh3 } from './story-ch3.js?v=d60d64b3ee65';
-import { CH4_STEPS, CH4_STORY_SCRIPTS, CH4_SCRIPTS, elderCh4 } from './story-ch4.js?v=d60d64b3ee65';
-import { CH5_STEPS, CH5_STORY_SCRIPTS, CH5_SCRIPTS, CH5_TOWN_LINES, elderCh5 } from './story-ch5.js?v=d60d64b3ee65';
+import { POS } from '../maps/index.js?v=5fb965d8d3bd';
+import { PLACES } from '../maps/overworld.js?v=5fb965d8d3bd';
+import { abilityLabel } from '../ability-label.js?v=5fb965d8d3bd';
+import { learnedAbilities, comboUnlocked, hiraAllowed, hiraRelated, partyJobSet } from '../stats.js?v=5fb965d8d3bd';
+import { HIRAMEKI, hiraRatio } from './hirameki.js?v=5fb965d8d3bd';
+import { CH2_STEPS, CH2_STORY_SCRIPTS, CH2_SCRIPTS } from './story-ch2.js?v=5fb965d8d3bd';
+import { CH3_STEPS, CH3_STORY_SCRIPTS, CH3_SCRIPTS, elderCh3 } from './story-ch3.js?v=5fb965d8d3bd';
+import { CH4_STEPS, CH4_STORY_SCRIPTS, CH4_SCRIPTS, elderCh4 } from './story-ch4.js?v=5fb965d8d3bd';
+import { CH5_STEPS, CH5_STORY_SCRIPTS, CH5_SCRIPTS, CH5_TOWN_LINES, elderCh5 } from './story-ch5.js?v=5fb965d8d3bd';
 // 第2部 第6章「時の砂時計」Step 1・2（story-ch6.js）
-import { CH6_STEPS, applyCh6 } from './story-ch6.js?v=d60d64b3ee65';
+import { CH6_STEPS, applyCh6 } from './story-ch6.js?v=5fb965d8d3bd';
 // 第2部 第7章 第1幕「緑の王国」Step 1・2（story-c7.js）
-import { CH7_STEPS, applyCh7 } from './story-c7.js?v=d60d64b3ee65';
+import { CH7_STEPS, applyCh7 } from './story-c7.js?v=5fb965d8d3bd';
 // 第2部 第8章 第1幕「月の王宮のうらぎり」Step 1・2（story-c8.js）
-import { CH8_STEPS, applyCh8 } from './story-c8.js?v=d60d64b3ee65';
+import { CH8_STEPS, applyCh8 } from './story-c8.js?v=5fb965d8d3bd';
 // 第3部 第1章「おちてきた星の子」（story-c9.js。第90回 Z班の 下じき。今は 何も つながない）
-import { CH9_STEPS, applyCh9 } from './story-c9.js?v=d60d64b3ee65';
-import { wrapC9cdGrave } from './sidequests-c9cd.js?v=d60d64b3ee65';
+import { CH9_STEPS, applyCh9 } from './story-c9.js?v=5fb965d8d3bd';
+import { wrapC9cdGrave } from './sidequests-c9cd.js?v=5fb965d8d3bd';
 // 第94回 A班: 第3部 第2章「七つの星の音」（story-c10.js）
-import { CH10_STEPS, applyCh10 } from './story-c10.js?v=d60d64b3ee65';
+import { CH10_STEPS, applyCh10 } from './story-c10.js?v=5fb965d8d3bd';
 // 第100回 A班: 第3部 第3章「星の海」（story-c11.js）
-import { CH11_STEPS, applyCh11 } from './story-c11.js?v=d60d64b3ee65';
-import { TM_SCRIPTS, TM_STORY_SCRIPTS } from './story-tm.js?v=d60d64b3ee65';
-import { SD_SCRIPTS } from './story-secret.js?v=d60d64b3ee65';
-import { CASINO_SCRIPTS } from './story-casino.js?v=d60d64b3ee65';
-import { innSteps } from './inn.js?v=d60d64b3ee65';
-import { NIGHT_SCRIPTS } from './night.js?v=d60d64b3ee65';
-import { skyScripts } from './sky.js?v=d60d64b3ee65';
-import { FACILITY_SCRIPTS } from './facilities.js?v=d60d64b3ee65';
-import { wagonEventSteps } from './wagon.js?v=d60d64b3ee65';
-import { JOB_GREET } from './job-talk.js?v=d60d64b3ee65';
-import { LAB_SCRIPTS, LAB_STORY_SCRIPTS } from './story-lab.js?v=d60d64b3ee65';
-import { QUEST_SCRIPTS, QUEST_STORY_SCRIPTS, wrapSideQuests } from './sidequests.js?v=d60d64b3ee65';
+import { CH11_STEPS, applyCh11 } from './story-c11.js?v=5fb965d8d3bd';
+import { TM_SCRIPTS, TM_STORY_SCRIPTS } from './story-tm.js?v=5fb965d8d3bd';
+import { SD_SCRIPTS } from './story-secret.js?v=5fb965d8d3bd';
+import { CASINO_SCRIPTS } from './story-casino.js?v=5fb965d8d3bd';
+import { innSteps } from './inn.js?v=5fb965d8d3bd';
+import { NIGHT_SCRIPTS } from './night.js?v=5fb965d8d3bd';
+import { skyScripts } from './sky.js?v=5fb965d8d3bd';
+import { FACILITY_SCRIPTS } from './facilities.js?v=5fb965d8d3bd';
+import { wagonEventSteps } from './wagon.js?v=5fb965d8d3bd';
+import { JOB_GREET } from './job-talk.js?v=5fb965d8d3bd';
+import { LAB_SCRIPTS, LAB_STORY_SCRIPTS } from './story-lab.js?v=5fb965d8d3bd';
+import { QUEST_SCRIPTS, QUEST_STORY_SCRIPTS, wrapSideQuests } from './sidequests.js?v=5fb965d8d3bd';
 // 第37回 A: サファラ闘技場（しょりは world/arena.js）
-import { ARENA_SCRIPTS, ARENA_STORY_SCRIPTS } from './story-arena.js?v=d60d64b3ee65';
+import { ARENA_SCRIPTS, ARENA_STORY_SCRIPTS } from './story-arena.js?v=5fb965d8d3bd';
 // 第67回 A班: モンスター闘技場の 人（story-monarena-a.js）
-import { MONARENA_A_SCRIPTS } from './story-monarena-a.js?v=d60d64b3ee65';
-import { TRIAL_SCRIPTS } from './story-trials.js?v=d60d64b3ee65';
+import { MONARENA_A_SCRIPTS } from './story-monarena-a.js?v=5fb965d8d3bd';
+import { TRIAL_SCRIPTS } from './story-trials.js?v=5fb965d8d3bd';
 // 第88回 G4班: 作品の ガチャガチャ・竜神の ほこら
-import { GACHA_R88_SCRIPTS } from '../world/gacha-r88.js?v=d60d64b3ee65';
+import { GACHA_R88_SCRIPTS } from '../world/gacha-r88.js?v=5fb965d8d3bd';
 // 第88回 G3班: まぼろしの回廊の とびら（story-rivals-r88.js）
-import { RIVAL_SCRIPTS } from './story-rivals-r88.js?v=d60d64b3ee65';
-import { applyTownHints } from './secret-hints.js?v=d60d64b3ee65';
+import { RIVAL_SCRIPTS } from './story-rivals-r88.js?v=5fb965d8d3bd';
+import { applyTownHints } from './secret-hints.js?v=5fb965d8d3bd';
 
 const V = (x, y) => [PLACES.village.x + x + 0.5, PLACES.village.y + y + 0.5];
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -85,8 +85,8 @@ export const SCRIPTS = {
     ['bgm', null],
     ['fade', 'out'],
     ...N(
-      '昔々、この世界はおそろしい魔王に飲みこまれそうになった。',
-      'その時、「きずなの紋章」を持つ勇者たちが現れ、\n力を合わせて魔王をふういんしたという…',
+      '昔々、この世界はおそろしい魔王に飲み込まれそうになった。',
+      'その時、「きずなの紋章」を持つ勇者たちが現れ、\n力を合わせて魔王を封印したという…',
       'それから1000年の時が流れた――',
     ),
     ['chapter', '序章', 'ホシフル村の祭り'],
@@ -198,7 +198,7 @@ export const SCRIPTS = {
   },
 
   carpenter: (x) => {
-    if (x.flag('bridge_fixed')) return S('大工ガンテツ', '橋は完ぺきじゃ！わしの仕事にまちがいはない！');
+    if (x.flag('bridge_fixed')) return S('大工ガンテツ', '橋は完璧じゃ！わしの仕事にまちがいはない！');
     if (x.has('spirit_wood')) {
       return [
         ...S('大工ガンテツ', 'おお！それはまさしくせいれいの木！よくぞ持ってきた！', 'よし、任せておけ！橋はわしがすぐに直してやる！'),
@@ -216,12 +216,12 @@ export const SCRIPTS = {
     if (!x.flag('c1_mayor')) return S('大工ガンテツ', 'おう、わしは大工のガンテツ。\n今はいそがしいんじゃ。またな。');
     return [
       ...S('大工ガンテツ', '町長から聞いたぞ。橋を直してほしいんじゃろ？',
-        'じゃが、あの橋を直すには「せいれいの木」という\n特別な材木がいるんじゃ。',
-        'せいれいの木は町の東の「ささやきの森」のおくに生えておる。',
+        'じゃが、あの橋を直すには「精霊の木」という\n特別な材木がいるんじゃ。',
+        '精霊の木は町の東の「ささやきの森」のおくに生えておる。',
         '…ところが最近、森の主が暴れだして、だれも近づけんのじゃ。',
-        'もし、せいれいの木を手に入れたら持ってきてくれ！'),
+        'もし、精霊の木を手に入れたら持ってきてくれ！'),
       ['flag', 'c1_wood_quest'],
-      ['objective', 'ささやきの森（町の東）のおくでせいれいの木を手に入れよう'],
+      ['objective', 'ささやきの森（町の東）のおくで精霊の木を手に入れよう'],
     ];
   },
 
@@ -239,7 +239,7 @@ export const SCRIPTS = {
         ...S('トレント', '…ソノ紋章…ナツカシイ…\nキズナノ力ヲ…大切ニ……'),
         ...bondAwaken('トレント', 'mori'),
         ['flag', 'c1_treant'],
-        ['objective', 'ルミナの町の大工ガンテツにせいれいの木を届けよう'],
+        ['objective', 'ルミナの町の大工ガンテツに精霊の木を届けよう'],
       ],
       N('（レベル5くらいになってから、いどもう。\n一人の時はルミナの町の酒場で仲間を連れてくると心強いぞ）'),
     ]],
@@ -291,7 +291,7 @@ export const SCRIPTS = {
 
   boss_event: (x) => [
     ['bgm', null],
-    ...N('おくのさいだんに、黒い光がうずまいている…'),
+    ...N('おくの祭壇に、黒い光がうずまいている…'),
     ['actor', 'zarba', { sprite: 'zarba', x: 24, y: 3.6, dir: 'down' }],
     ...S('ザルバ', '来たか…紋章の子よ。だが、もうおそい！', '守り星の石の力で…今、まじゅうが目覚める！'),
     ['shake'], ['flash'], ['sfx', 'rumble'],
@@ -301,7 +301,7 @@ export const SCRIPTS = {
     ['remove', 'zarba'],
     ['battle', 'goldoon'],
     ['hideNpc', 'boss_rock'],
-    ...N('ゴルドーンの体がくずれ落ちていく…', 'がれきの中から守り星の石が転がり出た！'),
+    ...N('ゴルドーンの体が崩れ落ちていく…', 'がれきの中から守り星の石が転がり出た！'),
     ['item', 'guardian_stone', 1],
     ['actor', 'zarba', { sprite: 'zarba', x: 24, y: 3.6, dir: 'down' }],
     ...S('ザルバ', 'ば、ばかな…ゴルドーンが…！', '…フン、今日のところは引いてやろう。\nだが覚えておけ。',
@@ -327,7 +327,7 @@ export const SCRIPTS = {
   v_woman: (x) => S('おくさん', '困ったら自分の家のベッドで休むといいわ。\nHPもMPも全部回復するわよ。'),
   star_stone: (x) => {
     if (!x.flag('p_attack')) return N('守り星の石が優しくかがやいている。');
-    if (!x.flag('c1_clear')) return N('さいだんには何もない…', '守り星の石を取りもどさなければ。');
+    if (!x.flag('c1_clear')) return N('祭壇には何もない…', '守り星の石を取り戻さなければ。');
     // 第3章: 風の笛を もらうと 北の 空を 指して 光る
     if (x.flag('sky_flute') && !x.flag('c3_start')) return N('守り星の石が、北の空を指すように光っている…！', '（ホシミばあちゃんに、話を聞いてみよう）');
     if (x.flag('c3_clear')) return N('守り星の石が、遠くの守り星たちと\nひびき合うように、かがやいている。');
@@ -340,7 +340,7 @@ export const SCRIPTS = {
     'メニューの「仲間」から、遊んでいる家族をパーティーにさそえるよ。',
     '家族がいない時は、酒場で家族のキャラを「サポート仲間」として連れていけるんだ。'),
   t_kid: (x) => S('子ども', '知ってる？同じ技を何回も使っていると、\n新しい技を「ひらめく」ことがあるんだって！', '神殿のひらめきの賢者さまがくわしいよ！'),
-  t_lady: (x) => S('おばさん', 'ルミナの町へようこそ。', '真ん中のふんすいの近くに「けいじ板」があるのよ。\n家族にメッセージを残せるわ。'),
+  t_lady: (x) => S('おばさん', 'ルミナの町へようこそ。', '真ん中のふんすいの近くに「掲示板」があるのよ。\n家族にメッセージを残せるわ。'),
   t_oldman: (x) => S('物知りじいさん', '昔、勇者たちは5つの守り星を守るために旅をしたそうじゃ…',
     '戦いで仲間が続けて攻撃すると「れんけい」が起こる。\n炎と風を続けると…ふふ、試してみなされ。'),
   t_drinker: (x) => S('よっぱらい', 'ういっく…東の洞窟には\n岩の魔物がねむってるってうわさだぜ…ひっく'),
@@ -371,13 +371,13 @@ export const SCRIPTS = {
     // 第1章の あと: 馬車を もらう（data/wagon.js）
     ...(x.c?.flags?.c1_clear && !x.c.wagon ? wagonEventSteps() : []),
     ...S('酒場のマスター', 'いらっしゃい！ここは仲間の酒場だ。', '家族のキャラクターや、旅の仲間を「サポート仲間」として\n連れていけるよ。',
-      ...(x.flag('monster_bond') ? ['モンスターの仲間が育ったら「配合」もできるぞ。\n親の技を受けついだ子が生まれるんだ。'] : [])),
+      ...(x.flag('monster_bond') ? ['モンスターの仲間が育ったら「配合」もできるぞ。\n親の技を受け継いだ子が生まれるんだ。'] : [])),
     ['tavern'],
   ],
   board: (x) => [['board']],
   star_granny: (x) => [
     ...S('星集めのおばあさん', 'おや、いらっしゃい。私は星のかけらを集めているんだよ。',
-      '世界のあちこちの「きらきら」やつぼの中にある星のかけらを\n持ってきてくれたら、すてきなものと取りかえてあげよう。'),
+      '世界のあちこちの「きらきら」やつぼの中にある星のかけらを\n持ってきてくれたら、すてきなものと取り替えてあげよう。'),
     ['starTrade'],
   ],
   sage: (x) => sageHints(x),
@@ -391,7 +391,7 @@ export const SCRIPTS = {
         ['item', 'bandana', 1], ['gold', 50], ['flag', 'q_mike_done'],
       ];
     }
-    if (x.flag('q_mike_start')) return S('リリ', 'ミケ…だいじょうぶかなあ…\n星見の丘の方に行ったと思うの…');
+    if (x.flag('q_mike_start')) return S('リリ', 'ミケ…大丈夫かなあ…\n星見の丘の方に行ったと思うの…');
     return [
       ...S('リリ', 'ねえ…うちのねこのミケを見なかった？\n昨日から帰ってこないの…', '星見の丘の方へ歩いていくのを見た人がいるんだって…'),
       ['choice', 'ミケを探してあげる？', ['はい', 'いいえ'], [
@@ -460,9 +460,9 @@ function bondAwaken(speaker, where) {
     ['crest'],
     ['sfx', 'sparkle'],
     ['flash'],
-    ...N('{name}の手のこうの紋章が優しく光った！', '紋章の力「魔物の心」に目覚めた！',
+    ...N('{name}の手の甲の紋章が優しく光った！', '紋章の力「魔物の心」に目覚めた！',
       '倒した魔物が時々起き上がって\n仲間になりたがるようになった！',
-      '（仲間になった魔物はパーティーがいっぱいの時は\nルミナの町の酒場で待っているよ。酒場でいつでも入れかえられる）'),
+      '（仲間になった魔物はパーティーがいっぱいの時は\nルミナの町の酒場で待っているよ。酒場でいつでも入れ替えられる）'),
     ['flag', 'monster_bond'],
   ];
 }
@@ -489,7 +489,7 @@ function festival(x) {
     ...S('ホシミばあちゃん', '星空よ…今年も村を守りたまえ…', '{name}、星の花を守り星の石にささげておくれ。'),
     ['sfx', 'sparkle'],
     ['flash'],
-    ...N('{name}が星の花をささげると…\n守り星の石がまばゆくかがやいた！', '{name}の手のこうに不思議な模様がうかび上がった！'),
+    ...N('{name}が星の花をささげると…\n守り星の石がまばゆくかがやいた！', '{name}の手の甲に不思議な模様が浮かび上がった！'),
     ...S('ホシミばあちゃん', 'こ、これは…！「きずなの紋章」…！\nまさか伝説の…'),
     ['bgm', null],
     ['shake'], ['flash'], ['sfx', 'thunder'],
@@ -523,7 +523,7 @@ function festival(x) {
     ...N('――翌朝。'),
     ...S('ホシミばあちゃん', '…夕べは大変じゃったね。\nルカはしばらく休めばだいじょうぶじゃ。',
       '{name}、お前の手の紋章…\nそれは伝説の「きずなの紋章」じゃ。',
-      '1000年前、魔王をふういんした勇者たちも\n同じ紋章を持っていたという。',
+      '1000年前、魔王を封印した勇者たちも\n同じ紋章を持っていたという。',
       '紋章を持つ者は、仲間と心を通わせるほど強くなる…\nそう伝えられておる。',
       '守り星の石がなければ、村の守りは弱まる一方じゃ。',
       'ザルバは東の「なげきの洞窟」へ向かったらしい。\nじゃが東へわたる橋はこないだの嵐で落ちてしもうた。',
@@ -552,7 +552,7 @@ function ending(x) {
     ['fade', 'in'],
     ['sfx', 'sparkle'],
     ['flash'],
-    ...N('守り星の石が村のさいだんで再びかがやき始めた！'),
+    ...N('守り星の石が村の祭壇で再びかがやき始めた！'),
     ['actor', 'luca_c', { sprite: 'luca', x: V(16, 16)[0], y: V(16, 16)[1], dir: 'up' }],
     ['move', 'luca_c', [V(17, 14)]],
     ...S('ルカ', '{name}！やったな！\nおれももうすっかり元気だぜ！'),
@@ -597,7 +597,7 @@ function sageHints(x) {
     .sort((a, b) => b.r - a.r);
   for (const e of near.slice(0, 1)) {
     const names = Object.keys(HIRAMEKI[e.id].from).map((k) => (k === '@atk' ? 'ふつうの攻撃' : `「${abilityLabel(k, c)}」`)).join('と');
-    hints.push(e.r >= 1 ? `おぬしの${names}…もう十分に使いこんでおる。\n次に使った時、何かひらめくかもしれんぞ。` : `おぬしの${names}…なかなか使いこんでおるな。\nもっと使えば、新しい技をひらめくじゃろう。`);
+    hints.push(e.r >= 1 ? `おぬしの${names}…もう十分に使い込んでおる。\n次に使った時、何かひらめくかもしれんぞ。` : `おぬしの${names}…なかなか使い込んでおるな。\nもっと使えば、新しい技をひらめくじゃろう。`);
   }
   // 掛け合わせ技の ヒントは、今の パーティーの 職業に 関係する ものだけ（stats.js の hiraRelated）
   const jobSet = partyJobSet(x.partyChars ? x.partyChars() : [c]);
@@ -607,8 +607,8 @@ function sageHints(x) {
   }
   const lines = [
     ...S('ひらめきの賢者', 'ほっほっほ。わしはひらめきの賢者。',
-      '同じ技を何回も使いこむと、戦いの中で\n新しい技を「ひらめく」ことがある。',
-      'ちがう職業の技を両方使いこめば「掛け合わせ技」もひらめく。\nじゃが、元になった職業を合わせ持つ上級職にならねば、ひらめかん。',
+      '同じ技を何回も使い込むと、戦いの中で\n新しい技を「ひらめく」ことがある。',
+      'ちがう職業の技を両方使い込めば「掛け合わせ技」もひらめく。\nじゃが、元になった職業を合わせ持つ上級職にならねば、ひらめかん。',
       '例えば大地斬とメラの魔法剣なら、戦士と魔法使いを合わせた魔法戦士じゃ。'),
   ];
   const have = [...learned].filter((id) => HIRAMEKI[id]);

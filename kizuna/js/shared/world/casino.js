@@ -9,23 +9,23 @@
 //   c.medalsGiven  … メダル王に わたした 数
 //   c.medalRewards … もらった ごほうび { 5: true, 10: true, … }
 //   c.prizeSeen    … 第50回 D3: 景品の NEW の しるしの ため 見た 品（world/prizes-r50.js）
-import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
-import { addItem } from '../stats.js?v=d60d64b3ee65';
+import { ITEMS } from '../data/items.js?v=5fb965d8d3bd';
+import { addItem } from '../stats.js?v=5fb965d8d3bd';
 import {
   COIN_PRICE, COIN_MAX, COIN_BUY_MAX, COIN_PACKS, coinsOf, SLOT_BETS, REELS, slotLine, slotPay,
   POKER_BETS, JOKER, DOUBLE_MAX, evalPoker, doubleOutcome, PRIZES, prizesFor, MEDAL_REWARDS,
   medalsFound, medalsGiven, medalsHeld, medalRewardOpen,
-} from '../data/casino.js?v=d60d64b3ee65';
+} from '../data/casino.js?v=5fb965d8d3bd';
 // 第50回 D3: 景品の NEW の しるし・なかま・乗り物券の かさなり・メダル王の お話で ふえる ごほうび
-import { casinoPrizeShelf, prizeBlock, prizeHave, medalRewardRows, medalFresh } from './prizes-r50.js?v=d60d64b3ee65';
-import { MEDAL_SPOTS, MEDAL_SPOT_BY_ID, medalSparkleId } from '../maps/casino.js?v=d60d64b3ee65';
-import { MAPS, tileAt, condOk } from '../maps/index.js?v=d60d64b3ee65';
-import { T } from '../tiles.js?v=d60d64b3ee65';
+import { casinoPrizeShelf, prizeBlock, prizeHave, medalRewardRows, medalFresh } from './prizes-r50.js?v=5fb965d8d3bd';
+import { MEDAL_SPOTS, MEDAL_SPOT_BY_ID, medalSparkleId } from '../maps/casino.js?v=5fb965d8d3bd';
+import { MAPS, tileAt, condOk } from '../maps/index.js?v=5fb965d8d3bd';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
 // 第37回 B: ルーレット・すごろく場・宝の地図の 段で ふえる 景品
-import { ROULETTE_CHIPS, ROULETTE_MAX_TOTAL, normBets, roulettePayout } from '../data/roulette.js?v=d60d64b3ee65';
-import { tierInfo } from '../data/casino-tier.js?v=d60d64b3ee65';
-import { sugorokuInfo, sugorokuAction } from './sugoroku.js?v=d60d64b3ee65';
-import { SUGOROKU_MAP } from '../data/sugoroku.js?v=d60d64b3ee65';
+import { ROULETTE_CHIPS, ROULETTE_MAX_TOTAL, normBets, roulettePayout } from '../data/roulette.js?v=5fb965d8d3bd';
+import { tierInfo } from '../data/casino-tier.js?v=5fb965d8d3bd';
+import { sugorokuInfo, sugorokuAction } from './sugoroku.js?v=5fb965d8d3bd';
+import { SUGOROKU_MAP } from '../data/sugoroku.js?v=5fb965d8d3bd';
 
 // 見つけた 光る 場所は もう 光らない（sparkles の 時こくを ずっと 先に）
 export const MEDAL_TAKEN_AT = 9e15;
@@ -127,7 +127,7 @@ export function casinoAction(world, s, msg) {
     }
     case 'pokerDeal': {
       if (!want('poker')) return reply(false, '');
-      if (s.poker && ['hold', 'pick'].includes(s.poker.stage)) return reply(false, '勝負のとちゅうです');
+      if (s.poker && ['hold', 'pick'].includes(s.poker.stage)) return reply(false, '勝負の途中です');
       const bet = msg.bet;
       if (!POKER_BETS.includes(bet)) return reply(false, 'その枚数はかけられません');
       if (coins < bet) return reply(false, 'コインが足りません');
@@ -274,7 +274,7 @@ function takeMedal(world, s, spotId) {
     for (const sid of p.members) if (sid !== s.id) world.send(world.sessions.get(sid), { t: 'toast', text: `${c.name}が小さなメダルを見つけた！` });
   }
   const lines = [];
-  if (first) lines.push('小さなメダルは、世界中にかくされている不思議なメダル。\nメダル王という王さまが集めているらしい。');
+  if (first) lines.push('小さなメダルは、世界中にかくされている不思議なメダル。\nメダル王という王様が集めているらしい。');
   lines.push(`持っている小さなメダル: ${medalsHeld(c)}枚${medalsGiven(c) ? `（メダル王にわたした数: ${medalsGiven(c)}枚）` : ''}`);
   return lines.map((l) => ['say', null, l]);
 }
@@ -300,7 +300,7 @@ export function medalSearchSteps(world, s, tx, ty) {
     [T.FOUNTAIN]: 'ふんすいの底で何かが光っている…\nなんと、小さなメダルを見つけた！',
     [T.BED]: 'ベッドの下を調べた。\nなんと、小さなメダルを見つけた！',
   }[tile];
-  const names = { [T.POT]: 'つぼ', [T.BARREL]: 'たる', [T.SHELF]: 'たな', [T.BOOKSHELF]: '本だな', [T.CRATE]: '箱' };
+  const names = { [T.POT]: 'つぼ', [T.BARREL]: 'たる', [T.SHELF]: 'たな', [T.BOOKSHELF]: '本棚', [T.CRATE]: '箱' };
   const text = found || `${c.name}は${names[tile] || 'それ'}を調べた。\nなんと、小さなメダルを見つけた！`;
   return [['sfx', 'key'], ['say', null, text], ...takeMedal(world, s, sp.id)];
 }

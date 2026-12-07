@@ -8,9 +8,9 @@
 // ・王都の 東の 門の 先: 王家のピラミッドと オベリスク（Step 4。昼の 12時ごろ、オベリスクの 影が とびらを さす）
 // ・王都の 南の 門の 先: 南の 砂嵐（Step 5。道の ところは 大臣ザイードを たおすと 弱まる）→ 南の砂ばく → 砂の港ドゥナへの 谷
 //   （谷は 砂の海賊が 木の さくで とざしている。ドゥナの 町は Step 6 から）
-import { T, TILE_INFO, parseRows } from '../tiles.js?v=d60d64b3ee65';
-import { fbm, hash2 } from '../rng.js?v=d60d64b3ee65';
-import { HAMIL_ROWS, SAFARA_ROWS } from './south-rows.js?v=d60d64b3ee65';
+import { T, TILE_INFO, parseRows } from '../tiles.js?v=5fb965d8d3bd';
+import { fbm, hash2 } from '../rng.js?v=5fb965d8d3bd';
+import { HAMIL_ROWS, SAFARA_ROWS } from './south-rows.js?v=5fb965d8d3bd';
 
 export const SOUTH_W = 144;
 export const SOUTH_H = 144;
@@ -336,9 +336,9 @@ export function southAreaName(x, y) {
   if (Math.abs(x - SOUTH_POS.canal.x) <= 4 && Math.abs(y - SOUTH_POS.canal.y) <= 4) return 'かれた地下水路';
   if (inRect(x, y, PYRAMID, 2) || inRect(x, y, PYRAMID_PLAZA)) return PYRAMID.name;
   if (inRect(x, y, DUNA_VALLEY)) return DUNA_VALLEY.name;
-  if (y >= SOUTH_STORM_Y[0]) return y <= SOUTH_STORM_Y[1] ? '南の砂嵐のかべ' : '南の砂ばく';
-  if (y > STORM_Y[1] && x >= SAF.x + SAF.w) return '王家の墓の砂ばく';
-  if (y > STORM_Y[1]) return 'サファラの砂ばく';
+  if (y >= SOUTH_STORM_Y[0]) return y <= SOUTH_STORM_Y[1] ? '南の砂嵐のかべ' : '南の砂漠';
+  if (y > STORM_Y[1] && x >= SAF.x + SAF.w) return '王家の墓の砂漠';
+  if (y > STORM_Y[1]) return 'サファラの砂漠';
   if (y >= 54) return '砂嵐のかべ';
   return 'コガネ砂丘';
 }

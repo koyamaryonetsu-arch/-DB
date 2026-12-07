@@ -10,10 +10,10 @@
 //    大地の下の 3か所で ざいりょう（大きなキノコのかさ・水しょうのかけら・光るこけのたね）を 集める → みんなで 作って 大王に わたす
 // 2. まいごの、もぐら兵 … 大王の さわぎの 時、にげて まいごに なった 小さな もぐら兵。暗くて 動けない →
 //    帰り道の こけ石を、もぐら兵に 近い 方から じゅんばんに ともす（明かりが つながると 歩ける）→ 隊長の もとへ
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { openSpot } from './labyrinth.js?v=d60d64b3ee65';
-import { C9B, C9B_MAP } from './c9b-flags.js?v=d60d64b3ee65';
-import { attachWorkQuests9 } from './work-quests9.js?v=d60d64b3ee65';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { openSpot } from './labyrinth.js?v=5fb965d8d3bd';
+import { C9B, C9B_MAP } from './c9b-flags.js?v=5fb965d8d3bd';
+import { attachWorkQuests9 } from './work-quests9.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない。引っこしコードの ため 短く）─────────────
 export const C9BD_OPEN = C9B.act2;
@@ -42,7 +42,7 @@ const C9BD_NPCS = [
   ...LAMP9_SPOTS.map((p, i) => [`c9bd_l${i + 1}`, 'きらりと光る物', 'mon:c9ad_glint', `c9bd_l${i + 1}`, p.x, p.y, { show: { all: [OPEN, LAMP9.start], not: [LAMP9_GOT[i]] }, fixed: true }]),
   // 2. まいごの、もぐら兵: 隊長・まいごの もぐら兵（帰るまで）・帰って きた もぐら兵・こけ石（ともす 前 ／ ともった あと）
   ['c9bd_m_host', 'もぐら兵の隊長ドドン', 'c9b_mole', 'c9bd_m_host', MOLE9_CAPTAIN.x, MOLE9_CAPTAIN.y, { show: SHOWN, fixed: true }],
-  ['c9bd_m_lost', 'まいごのもぐら兵ポコ', 'c9b_mole', 'c9bd_m_lost', MOLE9_LOST.x, MOLE9_LOST.y, { show: { all: [OPEN], not: [MOLE9.done] }, fixed: true }],
+  ['c9bd_m_lost', '迷子のもぐら兵ポコ', 'c9b_mole', 'c9bd_m_lost', MOLE9_LOST.x, MOLE9_LOST.y, { show: { all: [OPEN], not: [MOLE9.done] }, fixed: true }],
   ['c9bd_m_home', 'もぐら兵ポコ', 'c9b_mole', 'c9bd_m_home', MOLE9_HOME.x, MOLE9_HOME.y, { show: { all: [OPEN, MOLE9.done] }, fixed: true }],
   ...MOLE9_STONES.map((p, i) => [`c9bd_st${i + 1}`, '古いこけ石', 'mon:c9bd_stone', `c9bd_st${i + 1}`, p.x, p.y, { show: { all: [OPEN], not: [MOLE9_LIT[i]] }, fixed: true }]),
   ...MOLE9_STONES.map((p, i) => [`c9bd_sl${i + 1}`, '光るこけ石', 'mon:c9bd_stone_lit', `c9bd_sl${i + 1}`, p.x, p.y, { show: { all: [OPEN, MOLE9_LIT[i]] }, fixed: true }]),

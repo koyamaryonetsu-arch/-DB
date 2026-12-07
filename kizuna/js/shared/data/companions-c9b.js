@@ -12,7 +12,7 @@ export const FRIENDS_C9B = {
     growth: { hp: 1.15, mp: 0.5, str: 1.2, def: 1.4, agi: 0.6, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm9u_cr_pinch'], [9, 'sukara'], [14, 'm9u_cr_shell'], [20, 'm9u_cr_bubble']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'すいしょうのこうらのカニ。仲間になると、こうらのすいしょうを、毎日ていねいにみがいている。',
+    note: '水晶のこうらのカニ。仲間になると、こうらの水晶を、毎日丁寧にみがいている。',
   },
   c9b_kinoko: {
     rate: 1 / 10, mix: ['slime'], names: ['ヒカリタケ', 'ポワン', 'アカリ', 'キノピカ'],
@@ -33,7 +33,7 @@ export const FRIENDS_C9B = {
     growth: { hp: 1.35, mp: 0.5, str: 1.3, def: 1.15, agi: 0.75, mag: 0.55, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm9u_mz_wrap'], [9, 'sukara'], [14, 'm9u_mz_dust'], [20, 'm9u_mz_dig']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '暗やみの大きなミミズ。仲間になると、明るいところにも、少しずつなれてきた。',
+    note: '暗闇の大きなミミズ。仲間になると、明るいところにも、少しずつなれてきた。',
   },
   c9b_mole_spear: {
     rate: 1 / 14, mix: ['beast'], names: ['モグヤリ', 'ツンツン', 'ヘイタイ', 'モグスケ'],

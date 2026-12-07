@@ -6,19 +6,19 @@
 //   自分で入れてみる: ふくろの 物を 1つずつ えらぶ（2つ 入れたら「これで、れん金する」）。はずれは もどってくる
 //   中に 何か 入っている 間は「あと〇歩ほど」を 出す（レシピは 見られる）
 // できあがりの 知らせは サーバーから（world/alchemy.js の finishPot。トースト）
-import { sourcesFlow } from './sources.js?v=d60d64b3ee65';
-import { GEAR_FX, fxBlock, fxText, fxShort, fxListOf, fxRange, fxStars, fxSlots, fxMatsOf } from '../../shared/data/gear-fx.js?v=d60d64b3ee65';
-import { el, esc } from './dom.js?v=d60d64b3ee65';
-import { Counter, itemInfo, myTeam } from './counter.js?v=d60d64b3ee65';
-import { request } from './shop.js?v=d60d64b3ee65';
-import { itemCount } from '../../shared/stats.js?v=d60d64b3ee65';
-import { rareNameHtml } from './rarity.js?v=d60d64b3ee65';
-import { ITEMS, baseItemId, sortItemIds, SLOT_NAMES } from '../../shared/data/items.js?v=d60d64b3ee65';
-import { UPGRADE_TYPES } from '../../shared/data/items-forge.js?v=d60d64b3ee65';
-import { setForgeViewer, maxPlus, isShopForge } from '../../shared/data/forge.js?v=d60d64b3ee65';
+import { sourcesFlow } from './sources.js?v=5fb965d8d3bd';
+import { GEAR_FX, fxBlock, fxText, fxShort, fxListOf, fxRange, fxStars, fxSlots, fxMatsOf } from '../../shared/data/gear-fx.js?v=5fb965d8d3bd';
+import { el, esc } from './dom.js?v=5fb965d8d3bd';
+import { Counter, itemInfo, myTeam } from './counter.js?v=5fb965d8d3bd';
+import { request } from './shop.js?v=5fb965d8d3bd';
+import { itemCount } from '../../shared/stats.js?v=5fb965d8d3bd';
+import { rareNameHtml } from './rarity.js?v=5fb965d8d3bd';
+import { ITEMS, baseItemId, sortItemIds, SLOT_NAMES } from '../../shared/data/items.js?v=5fb965d8d3bd';
+import { UPGRADE_TYPES } from '../../shared/data/items-forge.js?v=5fb965d8d3bd';
+import { setForgeViewer, maxPlus, isShopForge } from '../../shared/data/forge.js?v=5fb965d8d3bd';
 import {
   ALCHEMY_POT, RECIPE_BY_ID, MERGE_RECIPE, CAP_UP_MAX, LB_MAX, limitMerge, hasPot, knownRecipes, recipeLack, pickIngredients, insText, capUp, potSteps,
-} from '../../shared/data/alchemy.js?v=d60d64b3ee65';
+} from '../../shared/data/alchemy.js?v=5fb965d8d3bd';
 
 // きたえる 回数を 見る 人を 自分の キャラに（道具の 説明・かじ屋の 画面。data/forge.js）
 export function bindAlchemy(game) {
@@ -49,7 +49,7 @@ export function alchemyRow(c) {
   if (!hasPot(c)) return null;
   ensureCss();
   const busy = !!c.alchemy?.pot;
-  return { html: `${esc(ITEMS[ALCHEMY_POT].name)}<span class="tag pot">${busy ? 'れん金中' : '大事'}</span>`, label: ITEMS[ALCHEMY_POT].name, value: ALCHEMY_POT, key: true, pot: true };
+  return { html: `${esc(ITEMS[ALCHEMY_POT].name)}<span class="tag pot">${busy ? '錬金中' : '大事'}</span>`, label: ITEMS[ALCHEMY_POT].name, value: ALCHEMY_POT, key: true, pot: true };
 }
 
 const nameOf = (id) => ITEMS[id]?.name || id;
@@ -57,13 +57,13 @@ const nameOf = (id) => ITEMS[id]?.name || id;
 // かまの 中の ようす（info の まど）
 function potBox(game, pot) {
   const box = el('div', { class: 'al-pot' });
-  box.append(el('div', { class: 'hd', text: 'れん金がまの中' }));
+  box.append(el('div', { class: 'hd', text: '錬金がまの中' }));
   box.append(el('div', { class: 'al-slots' }, ...(pot.ins || []).map((id) => el('span', { class: 'al-slot', text: nameOf(id) }))));
   box.append(el('div', { html: `できる物: ${pot.known ? rareNameHtml(pot.out) : '？？？'}` }));
-  if (pot.lb) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}が限界とっぱする（★${pot.lb}）` }));
+  if (pot.lb) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}が限界突破する（★${pot.lb}）` }));
   else if (pot.merge) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}のきたえられる回数が1ふえる` }));
   box.append(el('div', { class: 'al-steps', text: `あと${pot.left}歩ほど` }));
-  box.append(el('div', { class: 'small muted', text: '歩いていると完成する。' }), el('div', { class: 'small muted', text: '（できたら知らせが出て、ふくろに入る）' }));
+  box.append(el('div', { class: 'small muted', text: '歩いていると完成する。' }), el('div', { class: 'small muted', text: '（できたら知らせが出て、袋に入る）' }));
   return box;
 }
 
@@ -114,7 +114,7 @@ function mergeChoices(game) {
 export async function alchemyUI(game) {
   ensureCss();
   bindAlchemy(game);
-  const ct = new Counter(game, { title: 'れん金がま', keeper: 'れん金がま', cls: 'alchemy-panel' });
+  const ct = new Counter(game, { title: '錬金がま', keeper: '錬金がま', cls: 'alchemy-panel' });
   // 画面の 間は フィールドを 歩かない（えらぶ まどが ない すきまも）
   const hold = { onNav: () => {}, pad: true };
   game.input.push(hold);
@@ -133,14 +133,14 @@ async function potLoop(game, ct) {
     if (ct.closed) return;
     const pot = st.pot || null;
     ct.info(pot ? potBox(game, pot) : el('div', { class: 'detail', text: '装備や道具を2〜3こ入れて歩くと、新しい物ができる。\n同じ武具を2つ入れると、きたえられる回数がふえる。' }));
-    await ct.say(line || (pot ? `れん金がまの中で、${pot.known ? nameOf(pot.out) : '何か'}ができるのを待っている。\nあと${pot.left}歩ほど歩こう。` : 'れん金がまに、何を入れる？'), { narr: true });
+    await ct.say(line || (pot ? `錬金がまの中で、${pot.known ? nameOf(pot.out) : '何か'}ができるのを待っている。\nあと${pot.left}歩ほど歩こう。` : '錬金がまに、何を入れる？'), { narr: true });
     const known = knownRecipes(game.me);
     const cmd = await ct.pick([
       { label: pot ? 'レシピを見る' : 'レシピから作る', value: 'recipe', right: `${known.length + 1}こ` },
       { label: '自分で入れてみる', value: 'try', disabled: !!pot },
       { label: '装備に効果をつける', value: 'enchant' },
       { label: 'やめる', value: 'exit' },
-    ], { back: null, onMove: (x) => { if (x?.value === 'try') ct.info(el('div', { class: 'detail', text: 'ふくろの物を2〜3こ入れてみる。\nうまくいけば、新しいレシピになる。\n（はずれは入れられない）' })); else if (x?.value === 'enchant') ct.info(el('div', { class: 'detail', text: ENCHANT_HELP })); else if (pot) ct.info(potBox(game, pot)); } });
+    ], { back: null, onMove: (x) => { if (x?.value === 'try') ct.info(el('div', { class: 'detail', text: '袋の物を2〜3こ入れてみる。\nうまくいけば、新しいレシピになる。\n（はずれは入れられない）' })); else if (x?.value === 'enchant') ct.info(el('div', { class: 'detail', text: ENCHANT_HELP })); else if (pot) ct.info(potBox(game, pot)); } });
     if (ct.closed || !cmd || cmd.value === 'exit') return;
     if (cmd.value === 'enchant') {
       await enchantLoop(game, ct);
@@ -154,7 +154,7 @@ async function potLoop(game, ct) {
 }
 
 // ───── 第64回 ⑥c・第65回: 装備に 効果を つける（data/gear-fx.js。すぐ できる。効果は ランダム）─────
-const ENCHANT_HELP = '装備（★2から）に、素材で効果をつける。\n効果のしゅるいと強さは、入れてみるまでわからない。レア度が高いほど強い効果が出やすい。\n同じ効果が出ると強くなる。限界とっぱすると、効果を2つつけられる。';
+const ENCHANT_HELP = '装備（★2から）に、素材で効果をつける。\n効果のしゅるいと強さは、入れてみるまでわからない。レア度が高いほど強い効果が出やすい。\n同じ効果が出ると強くなる。限界突破すると、効果を2つつけられる。';
 const SLOT_ORDER = ['weapon', 'armor', 'shield', 'head'];
 async function enchantLoop(game, ct) {
   const team = myTeam(game);
@@ -209,7 +209,7 @@ async function enchantLoop(game, ct) {
   if (res.ok && res.fxChoose) {
     const now = res.fxNow || [];
     await ct.say(`生まれた力：${fxText(res.fxRoll.k, res.fxRoll.v)}\nどうする？`, { narr: true });
-    const rows = [...now.map((x, i) => ({ label: `${GEAR_FX[x.k]?.name || ''}+${x.v}と入れかえる`, value: i })), { label: '前のままにする', value: -1 }];
+    const rows = [...now.map((x, i) => ({ label: `${GEAR_FX[x.k]?.name || ''}+${x.v}と入れ替える`, value: i })), { label: '前のままにする', value: -1 }];
     const p = await ct.pick(rows, { back: null, list: false, onMove: (x) => ct.info(el('div', { class: 'detail', text: x && x.value >= 0 ? `今：${fxText(now[x.value].k, now[x.value].v)}\n→ ${fxText(res.fxRoll.k, res.fxRoll.v)}` : '生まれた力は消えて、今の効果のまま' })) });
     const r2 = await request(game, { kind: 'alchemy', action: 'enchantPick', replace: p ? p.value : -1 });
     if (ct.closed) return;
@@ -252,7 +252,7 @@ async function recipeLoop(game, ct, busy) {
     const pick = await ct.pick(rows, {
       start: Math.min(idx, rows.length - 1),
       onMove: (x) => ct.info(!x ? null : x.value === MERGE_RECIPE
-        ? el('div', { class: 'detail', text: `同じ武具（武器・よろい・たて・頭）を2つ入れると、きたえられる回数が1ふえる。\n（1つの装備で${CAP_UP_MAX}回まで。レア度は変わらない。きたえた回数が多いほうが残る）\n${CAP_UP_MAX}回ふやしたあとは、上限まできたえた物を2つ入れると限界とっぱ（★${LB_MAX}まで）。` })
+        ? el('div', { class: 'detail', text: `同じ武具（武器・よろい・たて・頭）を2つ入れると、きたえられる回数が1ふえる。\n（1つの装備で${CAP_UP_MAX}回まで。レア度は変わらない。きたえた回数が多いほうが残る）\n${CAP_UP_MAX}回ふやしたあとは、上限まできたえた物を2つ入れると限界突破（★${LB_MAX}まで）。` })
         : recipeBox(game, x.value)),
     });
     if (ct.closed || !pick) return false;
@@ -286,10 +286,10 @@ function mergeInfo(game, m) {
   if (info) box.append(info);
   const top = maxPlus(m.base, game.me);
   const note = m.lb
-    ? `限界とっぱ（★${m.lb}）！${m.lb === 1 ? '\nれん金の効果を2つつけられるようになる。' : '\nもう1回きたえたぶん強くなる。'}`
-    : m.why === 'capMax' ? `回数はもうふやせない。\n上限（+${top}）まできたえた物を2つ入れると、限界とっぱできる。`
-      : m.why === 'lbMax' ? `もう★${LB_MAX}まで限界とっぱしている。`
-        : m.why === 'rebirth' ? '生まれ変わる武器は、限界とっぱできない。' : '';
+    ? `限界突破（★${m.lb}）！${m.lb === 1 ? '\n錬金の効果を2つつけられるようになる。' : '\nもう1回きたえたぶん強くなる。'}`
+    : m.why === 'capMax' ? `回数はもうふやせない。\n上限（+${top}）まできたえた物を2つ入れると、限界突破できる。`
+      : m.why === 'lbMax' ? `もう★${LB_MAX}まで限界突破している。`
+        : m.why === 'rebirth' ? '生まれ変わる武器は、限界突破できない。' : '';
   if (note) box.append(el('div', { class: 'detail', text: note }));
   return box;
 }
@@ -314,7 +314,7 @@ async function mergeLoop(game, ct) {
     const m = list[pick.value];
     const top = maxPlus(m.base, game.me);
     const yes = await ct.ask(m.lb
-      ? `${insText(m.ids)}を入れる？\n（${nameOf(m.ids[0])}が限界とっぱして、${nameOf(m.out)}になる）`
+      ? `${insText(m.ids)}を入れる？\n（${nameOf(m.ids[0])}が限界突破して、${nameOf(m.out)}になる）`
       : `${insText(m.ids)}を入れる？\n（${nameOf(m.base)}は+${top}→+${top + 1}まできたえられるようになる）`);
     if (ct.closed) return false;
     if (yes === 0 && await put(game, ct, m.ids)) return true;
@@ -336,7 +336,7 @@ async function tryLoop(game, ct) {
     const bag = sortItemIds((game.me.items || []).filter((e) => e.n - (used.get(e.id) || 0) > 0 && ITEMS[e.id] && ITEMS[e.id].type !== 'key').map((e) => e.id), 'type');
     const count = (id) => ((game.me.items || []).find((e) => e.id === id)?.n || 0) - (used.get(id) || 0);
     const rows = [];
-    if (slots.length >= 2) rows.push({ value: '#go', html: '<span class="gold">これで、れん金する</span>' });
+    if (slots.length >= 2) rows.push({ value: '#go', html: '<span class="gold">これで、錬金する</span>' });
     if (slots.length) rows.push({ value: '#undo', label: '1つもどす' });
     if (slots.length < 3) for (const id of bag) rows.push({ value: id, html: ITEMS[id].type === 'mat' ? `${esc(nameOf(id))}<span class="tag mat">素材</span>` : rareNameHtml(id), right: `×${count(id)}` });
     ct.info(slotsBox(slots));

@@ -6,7 +6,7 @@
 //   from … その 職業の 技を 使った 回数
 //   強さは その 職業の 同じくらいの MPの 技と おなじくらい。anim は 前から ある エフェクト か battlefx-r83b.js
 // ・id は hi_ で はじめる
-import { GHOST } from './abilities-r83b.js?v=d60d64b3ee65';
+import { GHOST } from './abilities-r83b.js?v=5fb965d8d3bd';
 
 const sk = (job, o) => ({ kind: 'skill', job, hirameki: true, ...o });
 
@@ -21,13 +21,13 @@ export const HIRA_R83B_ABILITIES = {
   hi_nb_nagi: sk('nube', {
     name: 'おにの手・なぎはらい', kana: 'おにのてなぎはらい', mp: 16, target: 'enemies',
     effect: { type: 'phys', mult: 1.2, vsRace: GHOST, oni: true },
-    desc: '大きくしたおにの手で、横にはらう。敵全体にダメージ。ゆうれい・アンデッド・悪魔には、とても強い。', cast: '{a}の、おにの手・なぎはらい！', anim: 'r83b_oni',
+    desc: '大きくしたおにの手で、横にはらう。敵全体にダメージ。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}の、おにの手・なぎはらい！', anim: 'r83b_oni',
   }),
   // おにの手のじごく先生: 生徒みんなの 思いを のせた 一発
   hi_js_zenryoku: sk('jigoku_sensei', {
     name: '全力の先生パンチ', kana: 'ぜんりょくのせんせいぱんち', mp: 26, target: 'enemy',
     effect: { type: 'phys', mult: 3.6, critBonus: 0.1, vsRace: GHOST, oni: true },
-    desc: '生徒みんなの思いをのせて、おにの手で思いきり打つ。敵1体に大ダメージ。会心も出やすい。ゆうれい・アンデッド・悪魔には、とても強い。', cast: '{a}「みんなの思い、とどけ！」', anim: 'r83b_renda',
+    desc: '生徒みんなの思いをのせて、おにの手で思い切り打つ。敵1体に大ダメージ。会心も出やすい。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}「みんなの思い、とどけ！」', anim: 'r83b_renda',
   }),
 };
 

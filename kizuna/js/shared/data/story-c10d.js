@@ -12,20 +12,20 @@
 import {
   C10D, C10D_ACT3, C10D_GATES, C10D_WELLS, C10D_BLESS, C10D_BLESS_NAMES, C10D_PED, C10D_MAP, C10D_BATTLE, C10D_GATE_BATTLES,
   C10D_BOSS_MON, C10D_MON, C10D_MIRROR_NAME, C10D_MIRROR_SHORT, C10D_TRACKS, NOTE_DO,
-} from '../maps/c10d-flags.js?v=d60d64b3ee65';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=d60d64b3ee65';
-import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=d60d64b3ee65';
-import { C9D_TRACKS } from '../maps/c9d-flags.js?v=d60d64b3ee65';
+} from '../maps/c10d-flags.js?v=5fb965d8d3bd';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=5fb965d8d3bd';
+import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=5fb965d8d3bd';
+import { C9D_TRACKS } from '../maps/c9d-flags.js?v=5fb965d8d3bd';
 import {
   STAIR1_POS, STAIR2_POS, STAIR3_POS, SUMMIT_POS, TOWER1_GOLD10D, TOP_SKYSTAIR10D, HILL_SPOT10D, HILL_BRIDGE10D, HILL_STATUES10D,
   PED_DO10D, PED8_10D,
-} from '../maps/c10d-rows.js?v=d60d64b3ee65';
-import { PEDESTALS9C } from '../maps/c9c.js?v=d60d64b3ee65';
-import { MONSTERS } from './monsters.js?v=d60d64b3ee65';
-import { mergeBossHints } from './boss-hints.js?v=d60d64b3ee65';
-import { SHOPS } from './shops.js?v=d60d64b3ee65';
-import { C10D_SHOP_ADD } from './items-c10d.js?v=d60d64b3ee65';
-import { SHOP10C_CRATER } from './story-c10c.js?v=d60d64b3ee65';
+} from '../maps/c10d-rows.js?v=5fb965d8d3bd';
+import { PEDESTALS9C } from '../maps/c9c.js?v=5fb965d8d3bd';
+import { MONSTERS } from './monsters.js?v=5fb965d8d3bd';
+import { mergeBossHints } from './boss-hints.js?v=5fb965d8d3bd';
+import { SHOPS } from './shops.js?v=5fb965d8d3bd';
+import { C10D_SHOP_ADD } from './items-c10d.js?v=5fb965d8d3bd';
+import { SHOP10C_CRATER } from './story-c10c.js?v=5fb965d8d3bd';
 // 星の いずみ・門の しくみは world.c10d（world/c10d-steps.js の C10D_API。data から world を 読まない）
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -39,12 +39,12 @@ const TOP = 'star_tower_top';
 
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ）─────
 export const C10D_OBJ = {
-  start: 'ながれ星のくぼ地で、星の音さを鳴らそう',
+  start: '流れ星の窪地で、星の音さを鳴らそう',
   tower: 'ホシフル村の北（上）の、星の塔へ。1階の金色に光るゆかに乗って、てっぺんへ',
   stairs: '星の階段：門の番人に勝って、上へ。星のいずみは、ひとつだけ',
   summit: '星の階段の、いただきへ',
   hill: 'ホシフル村の東門の先の、星見の丘へ行こう',
-  place: 'ながれ星のくぼ地の、金の台に、星の音を置こう',
+  place: '流れ星の窪地の、金の台に、星の音を置こう',
   act4: '第3部　第3章へ（続きはアップデートで！）',
 };
 export function objective10d(has) {
@@ -217,7 +217,7 @@ function mirrorScene() {
     ['wait', 600],
     ...S('？？？', '…ふむ。小さい。暗い。\n光の弱い者に、用はない。'),
     ['wait', 900],
-    ...N('少年は、何も言わず、立ちつくしている。'),
+    ...N('少年は、何も言わず、立ち尽くしている。'),
     ['wait', 900],
     ...S(C10D_MIRROR_NAME, 'われは、光をはかる鏡、ミラーレ。\nこの金の光は、もっとも、光る者のもの。'),
     ...S(MI, 'そなたらの光も、はかってやろう。\n…まあ、たいしたことは、なかろうがな。'),
@@ -232,7 +232,7 @@ function mirrorScene() {
     ...N('ピキ…ピキピキ…\n鏡に、大きな、ひびが入った。'),
     ...S(MI, '…なんと。\nはかりちがい、とは…。'),
     ['wait', 700],
-    ...S(MI, '…女王さまに、お知らせせねば。'),
+    ...S(MI, '…女王様に、お知らせせねば。'),
     ['move', 'mirror_m', [[O.x + 0.5, O.y - 7]]],
     ['remove', 'mirror_m'],
     ...N('鏡は、ふらふらと、空のさけめへ、帰っていった。\nさけめは、すうっと、とじた。'),
@@ -269,7 +269,7 @@ function noteDoSteps() {
     ...S(SP, '…歌えた。\nさいごまで。'),
     ['wait', 1000],
     ['sfx', 'sparkle'],
-    ...N('7つの音が、スピカの手から、空へ、うかび上がった。\n光は、遠くの、ミドリナ地方のほうへ、ながれていく…。'),
+    ...N('7つの音が、スピカの手から、空へ、浮かび上がった。\n光は、遠くの、ミドリナ地方のほうへ、ながれていく…。'),
     ...S(NO, '…あっちは、星見の丘か。\n行ってみよう。'),
     ['remove', 'spica_d'], ['guestHide', false],
     ['look', SUMMIT_POS.portal.x + 0.5, SUMMIT_POS.portal.y + 0.5],
@@ -297,7 +297,7 @@ function bridgeScene() {
     ...S(SP, '…ここ。'),
     ['wait', 1000],
     ['sfx', 'sparkle'],
-    ...N('スピカの手の中で、7つの星の音が、\nふわりと、うかび上がった。'),
+    ...N('スピカの手の中で、7つの星の音が、\nふわりと、浮かび上がった。'),
     // 曲（F班の c10d_bridge。54.5 秒・くり返さない）は はじまって 51.8 秒で ふしが 止まる。
     //   ここから スピカの ひとことまでの 間（wait）を 合わせて 52 秒 いじょうに して、ふしが 止まった あとに 言う（読む 時間の ぶん さらに おそく なる）
     ['bgm', C10D_TRACKS.bridge],
@@ -335,7 +335,7 @@ function bridgeScene() {
     ['remove', 'spica_b'], ['guestHide', false],
     ['flag', C10D.bridge], ['sync'],
     ['look'],
-    ...S(NO, '…くぼ地へ、もどろう。\n金の台が、待っている。'),
+    ...S(NO, '…窪地へ、もどろう。\n金の台が、待っている。'),
     objStep(),
     ['bgm', 'resume'],
   ];
@@ -420,7 +420,7 @@ export const CH10D_OBJECTIVE_TARGETS = {
 // ───── 仲間会話（party-talk.js。「はなす」の ヒント。どれも 9字 いじょう）─────
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH10D_OBJECTIVE_TALK = {
-  [C10D_OBJ.start]: T4('くぼ地で、星の音さを鳴らしてみよう。', 'くぼ地で、音さを鳴らそうぜ！',
+  [C10D_OBJ.start]: T4('窪地で、星の音さを鳴らしてみよう。', '窪地で、音さを鳴らそうぜ！',
     'さいごの星の音の場所、音さが教えてくれるかもしれません。', 'おんさを、ならそう！'),
   [C10D_OBJ.tower]: T4('星の塔の1階で、金色に光るゆかに乗ろう。', '星の塔だ！てっぺんまで、ひとっとびだぜ！',
     '1階の、2つの像の間のゆかが、光っているそうですよ。', 'きんいろのゆかに、のろう！'),
@@ -430,8 +430,8 @@ export const CH10D_OBJECTIVE_TALK = {
     '金色の光が、上で、待っていますよ。', 'いただきへ、いこう！'),
   [C10D_OBJ.hill]: T4('ミドリナ地方の、星見の丘へ行こう。', '星見の丘まで、ひとっ走りだぜ！',
     '7つの音の光が、星見の丘のほうへ、ながれていきましたね。', 'ほしみのおかへ、いこう！'),
-  [C10D_OBJ.place]: T4('くぼ地の、金の台に、星の音を置こう。', 'くぼ地へもどって、台に音を置こうぜ！',
-    'ながれ星のくぼ地の台が、待っていますよ。', 'だいに、おとを、おこう！'),
+  [C10D_OBJ.place]: T4('窪地の、金の台に、星の音を置こう。', '窪地へもどって、台に音を置こうぜ！',
+    '流れ星の窪地の台が、待っていますよ。', 'だいに、おとを、おこう！'),
   [C10D_OBJ.act4]: T4('第2章は、ここまで。続きは、アップデートを待とう。', '8つめの台、気になるな！',
     '第2章、おつかれさまでした。', 'つづきが、たのしみだね！'),
 };

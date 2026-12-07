@@ -1,115 +1,115 @@
 // フィールドの メニュー
-import { HAND_NAMES, handPref, nextHand } from './hand.js?v=d60d64b3ee65';
-import { layoutEditor, loadLayout, saveLayout } from './layout.js?v=d60d64b3ee65';
-import { fxText, fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=d60d64b3ee65';
+import { HAND_NAMES, handPref, nextHand } from './hand.js?v=5fb965d8d3bd';
+import { layoutEditor, loadLayout, saveLayout } from './layout.js?v=5fb965d8d3bd';
+import { fxText, fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=5fb965d8d3bd';
 // 第88回: 作品の 品の しるし（雷+5・使う。shared/gear-r88-view.js）
-import { r88Short } from '../../shared/gear-r88-view.js?v=d60d64b3ee65';
+import { r88Short } from '../../shared/gear-r88-view.js?v=5fb965d8d3bd';
 // 第88回 G2班: 形を かえる 武器（鋼金暗器。shared/gear-r88.js）
-import { shapeSource, shapeForms, shapeTarget } from '../../shared/gear-r88.js?v=d60d64b3ee65';
-import { el, ListMenu, toast, confirmBox, bar, esc, padScroll, scrollerOf, scrollStep, moreMark, tapOncePref, setTapOncePref } from './dom.js?v=d60d64b3ee65';
-import { ITEMS, SLOTS, SLOT_NAMES, ITEM_SORTS, sortItemIds, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=d60d64b3ee65';
+import { shapeSource, shapeForms, shapeTarget } from '../../shared/gear-r88.js?v=5fb965d8d3bd';
+import { el, ListMenu, toast, confirmBox, bar, esc, padScroll, scrollerOf, scrollStep, moreMark, tapOncePref, setTapOncePref } from './dom.js?v=5fb965d8d3bd';
+import { ITEMS, SLOTS, SLOT_NAMES, ITEM_SORTS, sortItemIds, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=5fb965d8d3bd';
 // 第106回: コントローラーの 操作を そろえた 時の CSS（道具の 場所の タブ など）
-import './r106-css.js?v=d60d64b3ee65';
+import './r106-css.js?v=5fb965d8d3bd';
 // 第107回: 覚えた技の 見方の タブ・ひらめき技の 色分け（docs/plan-r107-grid.md）
-import './r107-css.js?v=d60d64b3ee65';
+import './r107-css.js?v=5fb965d8d3bd';
 // 第114回 A1班: お気に入りの 数（.fav-count）
-import './r114-css.js?v=d60d64b3ee65';
-import { hiraRow, HIRA_LEGEND_HTML } from './hira-view.js?v=d60d64b3ee65';
-import { ABILITIES, ELEMENT_NAMES, ELEMENT_ORDER, abilityRole } from '../../shared/data/abilities.js?v=d60d64b3ee65';
+import './r114-css.js?v=5fb965d8d3bd';
+import { hiraRow, HIRA_LEGEND_HTML } from './hira-view.js?v=5fb965d8d3bd';
+import { ABILITIES, ELEMENT_NAMES, ELEMENT_ORDER, abilityRole } from '../../shared/data/abilities.js?v=5fb965d8d3bd';
 // 第33回: 技の 名前は 見ている キャラ むけ（男の子の 美少女戦士・セーラームーンは タキシード仮面ふう）
-import { abilityFor, dualForView } from '../../shared/ability-label.js?v=d60d64b3ee65';
+import { abilityFor, dualForView } from '../../shared/ability-label.js?v=5fb965d8d3bd';
 // 職業の 名前は その 人 むけ（男の子の 美少女戦士は「仮面のしんし」、セーラームーンは「タキシード仮面」。第33回）
-import { jobLabel } from '../../shared/job-label.js?v=d60d64b3ee65';
+import { jobLabel } from '../../shared/job-label.js?v=5fb965d8d3bd';
 // 第110回 P班: 職業レベルの ボーナスの 見せ方
-import { nowBonusBox } from './job-bonus-view.js?v=d60d64b3ee65';
-import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, turnSeconds } from '../../shared/battle.js?v=d60d64b3ee65';
-import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref } from '../prefs.js?v=d60d64b3ee65';
-import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js?v=d60d64b3ee65';
-import { computeStats, learnedAbilities, mpCost, penaltyFor, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js?v=d60d64b3ee65';
-import { HIRAMEKI } from '../../shared/data/hirameki.js?v=d60d64b3ee65';
-import { DUAL_TECHS, DUAL_ORDER, dualKnown, dualRelated, dualNeedText, dualNeedLabel } from '../../shared/data/dual.js?v=d60d64b3ee65';
-import { addDualCss } from '../render/dualfx.js?v=d60d64b3ee65';
-import { MONSTERS } from '../../shared/data/monsters.js?v=d60d64b3ee65';
+import { nowBonusBox } from './job-bonus-view.js?v=5fb965d8d3bd';
+import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, turnSeconds } from '../../shared/battle.js?v=5fb965d8d3bd';
+import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref } from '../prefs.js?v=5fb965d8d3bd';
+import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js?v=5fb965d8d3bd';
+import { computeStats, learnedAbilities, mpCost, penaltyFor, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js?v=5fb965d8d3bd';
+import { HIRAMEKI } from '../../shared/data/hirameki.js?v=5fb965d8d3bd';
+import { DUAL_TECHS, DUAL_ORDER, dualKnown, dualRelated, dualNeedText, dualNeedLabel } from '../../shared/data/dual.js?v=5fb965d8d3bd';
+import { addDualCss } from '../render/dualfx.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../../shared/data/monsters.js?v=5fb965d8d3bd';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=d60d64b3ee65';
-import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=d60d64b3ee65';
-import { monsterDrops } from '../../shared/data/loot.js?v=d60d64b3ee65';
-import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder } from '../../shared/data/companions.js?v=d60d64b3ee65';
+import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=5fb965d8d3bd';
+import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=5fb965d8d3bd';
+import { monsterDrops } from '../../shared/data/loot.js?v=5fb965d8d3bd';
+import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder } from '../../shared/data/companions.js?v=5fb965d8d3bd';
 // 第44回（ポケモン P1）: 進化の ヒント
-import { EVOLVE_FROM, evolveNote } from '../../shared/data/companions.js?v=d60d64b3ee65';
-import { TACTICS, tacticsItemHtml } from '../../shared/ai.js?v=d60d64b3ee65';
-import { PLACES } from '../../shared/maps/overworld.js?v=d60d64b3ee65';
-import { PAST_PLACES, pastVisited } from '../../shared/data/past-places.js?v=d60d64b3ee65';
-import { ruraPlaceTable, ruraShown, ruraCastOk } from '../../shared/data/rura-places.js?v=d60d64b3ee65';
-import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js?v=d60d64b3ee65';
-import { T, TILE_INFO } from '../../shared/tiles.js?v=d60d64b3ee65';
-import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js?v=d60d64b3ee65';
+import { EVOLVE_FROM, evolveNote } from '../../shared/data/companions.js?v=5fb965d8d3bd';
+import { TACTICS, tacticsItemHtml } from '../../shared/ai.js?v=5fb965d8d3bd';
+import { PLACES } from '../../shared/maps/overworld.js?v=5fb965d8d3bd';
+import { PAST_PLACES, pastVisited } from '../../shared/data/past-places.js?v=5fb965d8d3bd';
+import { ruraPlaceTable, ruraShown, ruraCastOk } from '../../shared/data/rura-places.js?v=5fb965d8d3bd';
+import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js?v=5fb965d8d3bd';
+import { T, TILE_INFO } from '../../shared/tiles.js?v=5fb965d8d3bd';
+import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js?v=5fb965d8d3bd';
 // 第71回: 命令の 一覧に 出さない 技（cmdOff）と オートで 使わない 技（autoOff）を 分けた
-import { cmdOffList } from '../../shared/cmd-off.js?v=d60d64b3ee65';
-import { FAV_MAX, FAV_FULL_TEXT, favApply, favFull } from '../../shared/favorites.js?v=d60d64b3ee65';
+import { cmdOffList } from '../../shared/cmd-off.js?v=5fb965d8d3bd';
+import { FAV_MAX, FAV_FULL_TEXT, favApply, favFull } from '../../shared/favorites.js?v=5fb965d8d3bd';
 // 第38回 C: 技の レベル（使った 回数で 1〜5。shared/buff-acts.js）
-import { skillLevel, skillLvLeft } from '../../shared/buff-acts.js?v=d60d64b3ee65';
-import '../battle-buffs.js?v=d60d64b3ee65';
-import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges, statChangesHtml, gearOwnStats, gearRowHtml, gearDetailHtml } from './info.js?v=d60d64b3ee65';
-import { bestEquipPlan, bestTeamOrder, gearChoices, sortGearChoices, GEAR_SORTS, gearScore } from '../../shared/equip-plan.js?v=d60d64b3ee65';
-import { shownEquip, lookChoices, LOOK_SLOTS, LOOK_NONE } from '../../shared/look-equip.js?v=d60d64b3ee65';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=d60d64b3ee65';
-import { previewCache } from '../render/hero.js?v=d60d64b3ee65';
-import { monsterCanvas } from '../render/monsters.js?v=d60d64b3ee65';
-import { mapIconCanvas, boardIconURL } from '../render/boards.js?v=d60d64b3ee65';
-import { medalItemRow, walletView } from './casino.js?v=d60d64b3ee65';
-import { compareTeam, whoItems } from './counter.js?v=d60d64b3ee65';
-import { faceURL } from '../field.js?v=d60d64b3ee65';
-import { partyRows } from './hud.js?v=d60d64b3ee65';
-import { questMarks, questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js?v=d60d64b3ee65';
-import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js?v=d60d64b3ee65';
-import { difficultyOf, visibleMarks, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js?v=d60d64b3ee65';
-import { memberTalk, talkFor } from '../../shared/data/party-talk.js?v=d60d64b3ee65';
-import { treasureRows, treasureDetail, openTreasureMap } from './treasure.js?v=d60d64b3ee65';
-import { rareNameHtml } from './rarity.js?v=d60d64b3ee65';
+import { skillLevel, skillLvLeft } from '../../shared/buff-acts.js?v=5fb965d8d3bd';
+import '../battle-buffs.js?v=5fb965d8d3bd';
+import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges, statChangesHtml, gearOwnStats, gearRowHtml, gearDetailHtml } from './info.js?v=5fb965d8d3bd';
+import { bestEquipPlan, bestTeamOrder, gearChoices, sortGearChoices, GEAR_SORTS, gearScore } from '../../shared/equip-plan.js?v=5fb965d8d3bd';
+import { shownEquip, lookChoices, LOOK_SLOTS, LOOK_NONE } from '../../shared/look-equip.js?v=5fb965d8d3bd';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=5fb965d8d3bd';
+import { previewCache } from '../render/hero.js?v=5fb965d8d3bd';
+import { monsterCanvas } from '../render/monsters.js?v=5fb965d8d3bd';
+import { mapIconCanvas, boardIconURL } from '../render/boards.js?v=5fb965d8d3bd';
+import { medalItemRow, walletView } from './casino.js?v=5fb965d8d3bd';
+import { compareTeam, whoItems } from './counter.js?v=5fb965d8d3bd';
+import { faceURL } from '../field.js?v=5fb965d8d3bd';
+import { partyRows } from './hud.js?v=5fb965d8d3bd';
+import { questMarks, questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js?v=5fb965d8d3bd';
+import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js?v=5fb965d8d3bd';
+import { difficultyOf, visibleMarks, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js?v=5fb965d8d3bd';
+import { memberTalk, talkFor } from '../../shared/data/party-talk.js?v=5fb965d8d3bd';
+import { treasureRows, treasureDetail, openTreasureMap } from './treasure.js?v=5fb965d8d3bd';
+import { rareNameHtml } from './rarity.js?v=5fb965d8d3bd';
 // 第76回: もとの 強さ（きたえる 前）と 大きな くらべる まど
-import { gearOwnBase, hasBoost, baseStronger } from '../../shared/gear-base.js?v=d60d64b3ee65';
-import { equipCompareHtml, EQC_VIEWS } from './equip-compare.js?v=d60d64b3ee65';
-import { themeHex } from '../render/themes.js?v=d60d64b3ee65';
-import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js?v=d60d64b3ee65';
-import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js?v=d60d64b3ee65';
-import { readErrLog, errLogText, clearErrLog } from '../errlog.js?v=d60d64b3ee65';
-import { fieldUsableAbilities, splitFieldAbilities } from '../../shared/fieldskills.js?v=d60d64b3ee65';
+import { gearOwnBase, hasBoost, baseStronger } from '../../shared/gear-base.js?v=5fb965d8d3bd';
+import { equipCompareHtml, EQC_VIEWS } from './equip-compare.js?v=5fb965d8d3bd';
+import { themeHex } from '../render/themes.js?v=5fb965d8d3bd';
+import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js?v=5fb965d8d3bd';
+import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js?v=5fb965d8d3bd';
+import { readErrLog, errLogText, clearErrLog } from '../errlog.js?v=5fb965d8d3bd';
+import { fieldUsableAbilities, splitFieldAbilities } from '../../shared/fieldskills.js?v=5fb965d8d3bd';
 // 第69回: 技の ならび（弱い じゅん）・お気に入りの ならびかえ
-import { sortByStdPower, favSection, mergeSectionOrder, moveInGrid } from '../../shared/skill-sort.js?v=d60d64b3ee65';
+import { sortByStdPower, favSection, mergeSectionOrder, moveInGrid } from '../../shared/skill-sort.js?v=5fb965d8d3bd';
 // 第71回 E: 覚えた技の 2つの 見方（種類で見る・職業で見る）
-import { LEARN_VIEWS, LEARN_SECS, learnedKindTabs, learnedJobTabs, pickLearnTab, nextLearnTab } from '../../shared/skill-view.js?v=d60d64b3ee65';
-import { MENU_VIEWS, SIMPLE_NOTE, menuSimple, menuViewOf, simpleLearnGroups } from '../../shared/menu-view.js?v=d60d64b3ee65';
-import './r69-css.js?v=d60d64b3ee65';
+import { LEARN_VIEWS, LEARN_SECS, learnedKindTabs, learnedJobTabs, pickLearnTab, nextLearnTab } from '../../shared/skill-view.js?v=5fb965d8d3bd';
+import { MENU_VIEWS, SIMPLE_NOTE, menuSimple, menuViewOf, simpleLearnGroups } from '../../shared/menu-view.js?v=5fb965d8d3bd';
+import './r69-css.js?v=5fb965d8d3bd';
 // 第111回 A班: 作戦の 技の 画面の タブ・全部使う／全部使わない の CSS
-import './r111-css.js?v=d60d64b3ee65';
-import { alchemyRow, alchemyUI, bindAlchemy } from './alchemy.js?v=d60d64b3ee65';
-import './r35-css.js?v=d60d64b3ee65';
-import { newsView } from './news.js?v=d60d64b3ee65';
+import './r111-css.js?v=5fb965d8d3bd';
+import { alchemyRow, alchemyUI, bindAlchemy } from './alchemy.js?v=5fb965d8d3bd';
+import './r35-css.js?v=5fb965d8d3bd';
+import { newsView } from './news.js?v=5fb965d8d3bd';
 // 第77回 D: 音楽を聞く（ui/soundtest.js）
-import { openSoundTest } from './soundtest.js?v=d60d64b3ee65';
+import { openSoundTest } from './soundtest.js?v=5fb965d8d3bd';
 // 第50回 N4: 困っている人（ui/subquest-hints.js）
-import { askSection, askView } from './subquest-hints.js?v=d60d64b3ee65';
-import { hasNewAsk, availableSubQuests } from '../../shared/data/subquest-hints.js?v=d60d64b3ee65';
-import { hasUnreadNews } from '../../shared/data/news.js?v=d60d64b3ee65';
-import { vehicleMenuView } from './vehicles.js?v=d60d64b3ee65';
+import { askSection, askView } from './subquest-hints.js?v=5fb965d8d3bd';
+import { hasNewAsk, availableSubQuests } from '../../shared/data/subquest-hints.js?v=5fb965d8d3bd';
+import { hasUnreadNews } from '../../shared/data/news.js?v=5fb965d8d3bd';
+import { vehicleMenuView } from './vehicles.js?v=5fb965d8d3bd';
 // 第38回 B: 職業の試練（職業レベルの 上限・しょうごう・修行の とちゅう）
-import { jobLevelText, trialStatusBox, trialQuestBox } from './job-trials.js?v=d60d64b3ee65';
+import { jobLevelText, trialStatusBox, trialQuestBox } from './job-trials.js?v=5fb965d8d3bd';
 // 第50回 N6: 家族に 道具を あげる（ui/gift.js）
-import { canGift, giftFlow } from './gift.js?v=d60d64b3ee65';
+import { canGift, giftFlow } from './gift.js?v=5fb965d8d3bd';
 // 第50回 N3: 大事な物の すぐ使う ボタン（data/quick-item.js）
-import { quickItemOf, quickUseOf, quickList, quickLabel, QUICK_PADS, quickPadOf, quickPadName } from '../../shared/data/quick-item.js?v=d60d64b3ee65';
-import { openStampEditor } from './stamps.js?v=d60d64b3ee65';
+import { quickItemOf, quickUseOf, quickList, quickLabel, QUICK_PADS, quickPadOf, quickPadName } from '../../shared/data/quick-item.js?v=5fb965d8d3bd';
+import { openStampEditor } from './stamps.js?v=5fb965d8d3bd';
 // 第51回 B: 家族のけいじ板（ui/family-board.js）
-import { familyBoardView, hasBoardUnread } from './family-board.js?v=d60d64b3ee65';
+import { familyBoardView, hasBoardUnread } from './family-board.js?v=5fb965d8d3bd';
 // 第51回 F: 幻の書（ui/phantom-book.js）
-import { phantomBookView } from './phantom-book.js?v=d60d64b3ee65';
+import { phantomBookView } from './phantom-book.js?v=5fb965d8d3bd';
 // 第78回: 冒険のしおり（ui/shiori.js。入口は MAIN・preview・select の 3か所だけ）
-import { shioriPreview, openShiori } from './shiori.js?v=d60d64b3ee65';
+import { shioriPreview, openShiori } from './shiori.js?v=5fb965d8d3bd';
 // 第78回 3-10: 家族ミッション（ui/missions.js。入口は MAIN・open・preview・select の 4か所だけ）
-import { missionsPreview, openMissions, prefetchMissions } from './missions.js?v=d60d64b3ee65';
+import { missionsPreview, openMissions, prefetchMissions } from './missions.js?v=5fb965d8d3bd';
 // 第103回 A班: ミニマップに アルゴルが 今 いる 台（client/c11c-view.js）
-import { drawC11cMini } from '../c11c-view.js?v=d60d64b3ee65';
+import { drawC11cMini } from '../c11c-view.js?v=5fb965d8d3bd';
 
 // 見た目装備の せつめい
 const LOOK_HELP = '見た目だけを、持っている装備に変える（強さは変わらない）\n職業で装備できない物も選べる。「装備なし」も選べる';
@@ -147,13 +147,13 @@ const MAIN = [
   // 第35回: お知らせ（ui/news.js。まだ 読んでいない 物が あると ●）
   { label: 'お知らせ', value: 'news' },
   // 第51回 B: 家族のけいじ板（まだ 見ていない 知らせが あると ●）
-  { label: 'けいじ板', value: 'fboard' },
+  { label: '掲示板', value: 'fboard' },
   { label: '設定', value: 'settings' },
   { label: '終わる', value: 'quit' },
 ];
 
 // 第35回: 道具の 分類の タブ（メニューの 道具）
-const ITEM_TABS = [['use', '消もう品'], ['equip', '装備品'], ['key', '大事な物'], ['mat', '素材'], ['tmap', '宝の地図']];
+const ITEM_TABS = [['use', '消耗品'], ['equip', '装備品'], ['key', '大事な物'], ['mat', '素材'], ['tmap', '宝の地図']];
 const GEAR_TYPES = new Set(['weapon', 'armor', 'shield', 'head', 'acc']);
 // 一覧の 行（itemsList の items）が どの タブか
 export function itemTabOf(row) {
@@ -1021,7 +1021,7 @@ export class FieldMenu {
       el('div', { class: 'tabs' }, ...SKILL_TABS.map(([id, label]) => (id === 'list' && !simple ? learnTab() : el('button', { class: `btn ${mode === id ? 'sel' : ''}`, text: label, onclick: () => go(id) })))),
       // 第106回: コントローラーは L・R（左右は 1画面）
       // 第107回: 2れつの 表（お気に入り）は 上下で 同じ れつ・左右で となり（はしで 1画面）
-      active ? el('div', { class: 'tab-hint', text: g.input.pad?.on ? `コントローラー：L・Rでタブ・${mode === 'fav' ? PAD_GRID_HINT : '左右で1画面'}` : '◀ ▶（左右）でタブを切りかえ' }) : null);
+      active ? el('div', { class: 'tab-hint', text: g.input.pad?.on ? `コントローラー：L・Rでタブ・${mode === 'fav' ? PAD_GRID_HINT : '左右で1画面'}` : '◀ ▶（左右）でタブを切り替え' }) : null);
     box.append(head);
     if (simple) {
       this.favGrab = null;
@@ -1296,7 +1296,7 @@ export class FieldMenu {
           }
         }
         box.append(el('div', { class: grab ? 'small muted' : 'detail', text: grab
-          ? `「${abilityFor(grab.ids[grab.pos], c).name}」をつかんでいる。${touch ? '▲▼◀▶で動かして「おく」。ほかの技をタップすると、そこと入れかわる。' : '十字キーで動かして、決定でおく。Bでやめる（元にもどる）。'}`
+          ? `「${abilityFor(grab.ids[grab.pos], c).name}」をつかんでいる。${touch ? '▲▼◀▶で動かして「おく」。ほかの技をタップすると、そこと入れ替わる。' : '十字キーで動かして、決定でおく。Bでやめる（元にもどる）。'}`
           : simple ? '戦いで呪文・特技を開くと、はじめにこの並びで出る（呪文と特技に分かれる）。選ぶと「お気に入りからはずす」を選べる。'
             : '戦いで呪文・特技を開くと、はじめにこの並びで出る（呪文と特技に分かれる）。選ぶと「動かす」「はずす」「命令の一覧に出さない」を選べる。動かすと、つかんだ技を十字キーで動かせる。' }));
       } else if (favs.length) {
@@ -1327,7 +1327,7 @@ export class FieldMenu {
         };
       }));
       if (!shownDual.length) box.append(el('div', { class: 'muted', text: '今のパーティーで出せそうな合体技は、まだない。' }));
-      box.append(el('div', { class: 'detail', text: (hiddenDual > 0 ? `今のパーティーの職業に関係する合体技だけ出している（ほかにあと${hiddenDual}こ）。\n` : '') + '合体技は、2人・3人・4人でいっしょに出す技。出せるかは、今ついている職業で決まる。出す人みんなの番を使う。自分のゲージがたまった時に「合体技」から選んでおく。いっしょに出す仲間のゲージがたまっていればすぐ、まだの時は「よやく」して、みんなのゲージがたまった時にいっしょに出す（先にたまった仲間は、ほかの仲間を待つ）。\nよやくで待っている間にダメージを受けると、その人のゲージは半分からやり直し。どんな効果かは、一度使うまでわからない。家族のキャラと出す時は、相手の画面に「参加する？」と出る。' }));
+      box.append(el('div', { class: 'detail', text: (hiddenDual > 0 ? `今のパーティーの職業に関係する合体技だけ出している（ほかにあと${hiddenDual}こ）。\n` : '') + '合体技は、2人・3人・4人でいっしょに出す技。出せるかは、今ついている職業で決まる。出す人みんなの番を使う。自分のゲージがたまった時に「合体技」から選んでおく。いっしょに出す仲間のゲージがたまっていればすぐ、まだの時は「予約」して、みんなのゲージがたまった時にいっしょに出す（先にたまった仲間は、ほかの仲間を待つ）。\n予約で待っている間にダメージを受けると、その人のゲージは半分からやり直し。どんな効果かは、一度使うまでわからない。家族のキャラと出す時は、相手の画面に「参加する？」と出る。' }));
       return box;
     }
     // 第69回: 弱い じゅん（ダメージ・回復の 量。職業の ほせい なし。shared/skill-sort.js）
@@ -1395,11 +1395,11 @@ export class FieldMenu {
       // 第106回: コントローラーは L・R で 上の タブ・L2・R2 で 種類（職業）・左右で 1画面
       // 第107回: L・R の 上の タブに 見方も 入った。左右は となり（はしで 1画面）
       if (g.input.pad?.on) head.append(el('div', { class: 'tab-hint pad-hint', text: `コントローラー：L・Rで上のタブと見方・L2・R2で種類・Yで見方・${PAD_GRID_HINT}` }));
-      else if (!touch) head.append(el('div', { class: 'tab-hint', text: 'L・R（Q・E）で種類・Yで見方・◀ ▶（左右のはし）で上のタブを切りかえ' }));
+      else if (!touch) head.append(el('div', { class: 'tab-hint', text: 'L・R（Q・E）で種類・Yで見方・◀ ▶（左右のはし）で上のタブを切り替え' }));
       // 選んでいる 種類（職業）の タブが 見えるように（横に ながい とき）
       requestAnimationFrame(() => subBar.querySelector('.btn.sel')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
     } else if (g.input.pad?.on) head.append(el('div', { class: 'tab-hint pad-hint', text: `今の職業の技が先（強い技が上）・L・Rで上のタブ・${PAD_GRID_HINT}` }));
-    else if (!touch) head.append(el('div', { class: 'tab-hint', text: '今の職業の技が先（強い技が上）・◀ ▶（左右のはし）で上のタブを切りかえ' }));
+    else if (!touch) head.append(el('div', { class: 'tab-hint', text: '今の職業の技が先（強い技が上）・◀ ▶（左右のはし）で上のタブを切り替え' }));
     // 技の わく: ★ … お気に入り / かくす … 命令の 一覧に 出さない（わくも 点線）/ 他 … 今の 職業 いがいの 技
     const favSet = new Set(c.favorites || []);
     const row = (id) => {
@@ -1424,7 +1424,7 @@ export class FieldMenu {
     const lvLine = (id) => {
       const n = c.skillUse?.[id] || 0;
       const left = skillLvLeft(n);
-      return `技Lv${skillLevel(c.skillUse, id)}（使った回数: ${n}回${left === null ? '・いちばん上' : `・つぎのLvまであと${left}回`}）`;
+      return `技Lv${skillLevel(c.skillUse, id)}（使った回数: ${n}回${left === null ? '・一番上' : `・つぎのLvまであと${left}回`}）`;
     };
     // えらんでいる 技の せつめい（お気に入りの まどと おなじ。skillCardInfo）
     const info = el('div', { class: 'fav-info lv-info' });
@@ -1648,14 +1648,14 @@ export class FieldMenu {
     const m = this.mkSub({
       items,
       onMove: (it) => {
-        if (it.value === '__best') detail.textContent = 'ふくろの中から、攻撃力・守備力がいちばん上がる武器・よろい・たて・かぶとを選ぶ（アクセサリーはそのまま）\n何が何に変わるかを見てから、決められる';
+        if (it.value === '__best') detail.textContent = '袋の中から、攻撃力・守備力が一番上がる武器・よろい・たて・かぶとを選ぶ（アクセサリーはそのまま）\n何が何に変わるかを見てから、決められる';
         else if (it.value === '__look') detail.textContent = LOOK_HELP;
-        else if (it.value === '__shape') detail.textContent = '武器の形をかえる。その職業が持てる形だけ選べる（きたえた回数・れん金の効果はそのまま）';
+        else if (it.value === '__shape') detail.textContent = '武器の形をかえる。その職業が持てる形だけ選べる（きたえた回数・錬金の効果はそのまま）';
         else {
           const eid = c.equip?.[it.value];
           // 第64回 ⑥c: れん金で つけた 効果（data/gear-fx.js）
           const fl = eid ? fxListOf(c, eid) : [];
-          detail.textContent = eid ? `E ${ITEMS[eid].name}（装備している）${fl.length ? `\nれん金の効果：${fl.map((x) => fxText(x.k, x.v)).join('・')}` : ''}\n${itemDetail(eid, mons, c)}` : '';
+          detail.textContent = eid ? `E ${ITEMS[eid].name}（装備している）${fl.length ? `\n錬金の効果：${fl.map((x) => fxText(x.k, x.v)).join('・')}` : ''}\n${itemDetail(eid, mons, c)}` : '';
         }
       },
       onSelect: async (it) => {
@@ -1699,7 +1699,7 @@ export class FieldMenu {
       return { label: `${it.form}（${cat}）${now ? '　今の形' : can ? '' : '　持てない'}`, value: f, disabled: now || !can };
     });
     rows.push({ label: 'やめる', value: null });
-    const note = { text: worn ? `今：${cur.name}` : `ふくろの${cur.name}を、選んだ形にして装備する`, cls: 'muted' };
+    const note = { text: worn ? `今：${cur.name}` : `袋の${cur.name}を、選んだ形にして装備する`, cls: 'muted' };
     const pick = await this.pick(`${cur.name.split('・')[0]}の形をかえる`, rows, { note });
     if (!pick) return false;
     const r = await this.menuCall({ t: 'menu', action: 'shapeShift', who, to: pick });
@@ -1758,7 +1758,7 @@ export class FieldMenu {
       ...keys.map((k) => el('button', { class: `btn ${k === mode ? 'on' : ''}`, 'data-k': k, text: GEAR_SORTS[k], onclick: (e) => { e.stopPropagation(); setMode(k, m); } })),
       // 左右の キー（スマホは ウインドウの 十字キー）でも 切りかえられる
       // 第106回: コントローラーは L・R（左右は 1画面）
-      g.input.pad?.on ? el('span', { class: 'tab-hint', text: 'L・Rで切りかえ' }) : !g.input.touch || g.input.padOn ? el('span', { class: 'tab-hint', text: '◀▶で切りかえ' }) : null)) : null;
+      g.input.pad?.on ? el('span', { class: 'tab-hint', text: 'L・Rで切り替え' }) : !g.input.touch || g.input.padOn ? el('span', { class: 'tab-hint', text: '◀▶で切り替え' }) : null)) : null;
     const onSide = head ? (d, m) => setMode(keys[(keys.indexOf(mode) + d + keys.length) % keys.length], m) : null;
     // 第64回: くらべる まど（今の 装備 → えらんでいる 物。どちらも 装備 そのものの 強さ）
     // 第76回: 大きな まどに（よこ画面は 右・たて画面は 下）。今の 強さと もとの 強さ・同じだけ きたえると（client/ui/equip-compare.js）
@@ -1798,8 +1798,8 @@ export class FieldMenu {
       const body = el('div', { class: 'eq-swap-body' },
         el('div', { text: `${c.name}：${cur ? ITEMS[cur].name : 'なし'} → ${ITEMS[id].name}` }),
         el('div', { text: `${m.char.name}：${ITEMS[id].name} → ${back ? ITEMS[cur].name : 'なし'}` }),
-        ...(cur && !back ? [el('div', { class: 'muted small', text: `（${ITEMS[cur].name}は${m.char.name}には装備できないので、ふくろにしまう）` })] : []));
-      const ok = await this.pick(`${m.char.name}が装備している。\n装備を入れかえる？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], { body, cls: 'eq-swap-pop' });
+        ...(cur && !back ? [el('div', { class: 'muted small', text: `（${ITEMS[cur].name}は${m.char.name}には装備できないので、袋にしまう）` })] : []));
+      const ok = await this.pick(`${m.char.name}が装備している。\n装備を入れ替える？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], { body, cls: 'eq-swap-pop' });
       if (ok !== 'yes') return false;
       g.net.send({ t: 'menu', action: 'swapEquip', slot, who, from: m.key });
       return true;
@@ -2065,13 +2065,13 @@ export class FieldMenu {
     }
     box.append(...rows);
     if (!active) {
-      box.append(el('div', { class: 'detail', text: `遊んでいる家族をパーティーにさそえる。仲間はルミナの町の酒場で探したり入れかえたりできる。\n近くにいる仲間はいっしょに戦う。はなれている仲間も、戦っている場所へかけつけると、とちゅうから参加できる。\n「ならびを変える」で順番を変えられる（先頭ほど敵にねらわれやすい）。${g.me.wagon ? '\n「総入れかえ」で、戦う仲間（1〜4番目）と馬車の仲間（5〜8番目）をまとめて決められる。' : ''}` }));
+      box.append(el('div', { class: 'detail', text: `遊んでいる家族をパーティーにさそえる。仲間はルミナの町の酒場で探したり入れ替えたりできる。\n近くにいる仲間はいっしょに戦う。はなれている仲間も、戦っている場所へかけつけると、途中から参加できる。\n「ならびを変える」で順番を変えられる（先頭ほど敵にねらわれやすい）。${g.me.wagon ? '\n「総入れ替え」で、戦う仲間（1〜4番目）と馬車の仲間（5〜8番目）をまとめて決められる。' : ''}` }));
       return box;
     }
     const acts = [];
     // 総入れかえ（1〜4番目が 戦う 仲間、5〜8番目が 馬車。ui/wagon.js）
     const mates = (g.me.partyKeys || []).length + (g.me.wagonKeys || []).length;
-    if (g.me.wagon && (iAmLeader || !p) && mates) acts.push({ label: '総入れかえ', value: { a: 'arrange' } });
+    if (g.me.wagon && (iAmLeader || !p) && mates) acts.push({ label: '総入れ替え', value: { a: 'arrange' } });
     if (iAmLeader && (p?.supports?.length || 0) >= 1) acts.push({ label: 'ならびを変える', value: { a: 'order' } });
     if (g.me.wagon) acts.push({ label: '馬車', value: { a: 'wagon' } });
     const others = (g.players || []).filter((x) => x.sid !== g.sid && x.partyId !== p?.id && !x.away);
@@ -2090,7 +2090,7 @@ export class FieldMenu {
         if (v.a === 'wagon') return this.pushView(() => wagonMenuView(this, true));
         if (v.a === 'arrange') {
           if (!wagonHereClient(g)) {
-            toast('馬車は入り口で待っている。\n（洞窟や塔の中では乗りかえられない）');
+            toast('馬車は入り口で待っている。\n（洞窟や塔の中では乗り換えられない）');
             this.sfx('buzz');
             return;
           }
@@ -2195,7 +2195,7 @@ export class FieldMenu {
       if (s.bred) join.append(el('span', { class: 'good', text: '★配合で生んだ' }));
       // 第53回 D: 配合で 生んだ 色ちがい（図鑑の color_<しゅるい>）
       const colors = Object.keys(VARIANT_KINDS).filter((k) => s.raw[`color_${k}`] > 0);
-      if (colors.length) join.append(el('span', { class: 'good', text: `★色ちがい：${colors.map((k) => VARIANT_KINDS[k].prefix).join('・')}` }));
+      if (colors.length) join.append(el('span', { class: 'good', text: `★色違い：${colors.map((k) => VARIANT_KINDS[k].prefix).join('・')}` }));
       const notes = [
         tier && hint ? `配合でも生まれる（${hint}）` : '',
         // 森の主の あとの 夢（魔物の心）より 前
@@ -2271,7 +2271,7 @@ export class FieldMenu {
     items.push({ label: `戦いの初めからオート：${bs.auto ? 'ON' : 'OFF'}`, value: { toggle: 'auto' } });
     if (!active) {
       for (const it of items) box.append(el('div', { text: it.label }));
-      box.append(el('div', { class: 'detail', text: '仲間やオートのときの戦い方を決める。オートで使わない技・命令の一覧に出さない技も選べる（自分も仲間も）。\n仲間を「めいれいさせろ」にすると、仲間のコマンドも自分で選べる。' }));
+      box.append(el('div', { class: 'detail', text: '仲間やオートのときの戦い方を決める。オートで使わない技・命令の一覧に出さない技も選べる（自分も仲間も）。\n仲間を「命令させろ」にすると、仲間のコマンドも自分で選べる。' }));
       return box;
     }
     const m = this.mkSub({
@@ -2306,7 +2306,7 @@ export class FieldMenu {
         this.redraw();
       },
     });
-    box.append(m.root, el('div', { class: 'detail', text: `${Object.values(TACTICS).map((x) => `${x.name}: ${x.desc}`).join('\n')}\n技の選び方は2つある。\n・「オートで使う技を選ぶ」…オートや作戦で戦う時に、使わない技を決める（技の一覧からは消えない）。\n・「命令で出す技を選ぶ」…自分で命令する時（主人公・「めいれいさせろ」の仲間）に、技の一覧に出さない技を決める（オートでは使うことがある）。\nどちらも、フィールドで使う時は出る。` }));
+    box.append(m.root, el('div', { class: 'detail', text: `${Object.values(TACTICS).map((x) => `${x.name}: ${x.desc}`).join('\n')}\n技の選び方は2つある。\n・「オートで使う技を選ぶ」…オートや作戦で戦う時に、使わない技を決める（技の一覧からは消えない）。\n・「命令で出す技を選ぶ」…自分で命令する時（主人公・「命令させろ」の仲間）に、技の一覧に出さない技を決める（オートでは使うことがある）。\nどちらも、フィールドで使う時は出る。` }));
     return box;
   }
 
@@ -2420,7 +2420,7 @@ export class FieldMenu {
       { label: W.all, value: '__allOn', right: 'すべて', cls: 'off-all', disabled: !offCount(ids) },
       { label: W.none, value: '__allOff', right: 'すべて', cls: 'off-all', disabled: offCount(ids) === ids.length },
       { header: true, label: '種類ごと', cls: 'off-hdr' },
-      { label: '種類を選んで切りかえる', value: '__kind', right: '▶', cls: 'off-all' },
+      { label: '種類を選んで切り替える', value: '__kind', right: '▶', cls: 'off-all' },
       ...(cur === every ? [] : [
         { label: `このタブを${W.all}`, value: '__tabOn', right: cur.label, cls: 'off-all off-tab', disabled: !offCount(shown) },
         { label: `このタブを${W.none}`, value: '__tabOff', right: cur.label, cls: 'off-all off-tab', disabled: offCount(shown) === shown.length },
@@ -2478,10 +2478,10 @@ export class FieldMenu {
       },
     });
     // 操作の ヒント（コントローラー・キーボード・タッチ）
-    const hint = el('div', { class: 'tab-hint', text: g.input.pad?.on ? 'コントローラー：L・Rでタブ・Yで見方・左右で1画面' : g.input.touch ? 'タブ・見方のボタンをタップ' : '◀ ▶（左右）でタブ・Yキーで見方を切りかえ' });
+    const hint = el('div', { class: 'tab-hint', text: g.input.pad?.on ? 'コントローラー：L・Rでタブ・Yで見方・左右で1画面' : g.input.touch ? 'タブ・見方のボタンをタップ' : '◀ ▶（左右）でタブ・Yキーで見方を切り替え' });
     box.append(tabBar, hint, m.root, el('div', { class: 'detail', text: cmd
-      ? `選ぶたびに「出す／出さない」が切りかわる。\n「出さない」にした技は、自分で命令する時（主人公・「めいれいさせろ」の仲間）に、戦いの技の一覧に出ない。オートで使うかは「オートで使う技を選ぶ」で決める。フィールドで使う時は出る。\n呪文・技のメニューで技を選んでも切りかえられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切りかえる」は選んだ種類の技、「このタブを…」は右に出ているタブの技。`
-      : `選ぶたびに「使う／使わない」が切りかわる。\n「使わない」にした技は、オートや作戦で戦う時に使わない。自分で命令する時の技の一覧には出る（出さない技は「命令で出す技を選ぶ」で決める）。戦いの技の一覧でも切りかえられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切りかえる」は選んだ種類の技、「このタブを…」は右に出ているタブの技。` }));
+      ? `選ぶたびに「出す／出さない」が切り替わる。\n「出さない」にした技は、自分で命令する時（主人公・「命令させろ」の仲間）に、戦いの技の一覧に出ない。オートで使うかは「オートで使う技を選ぶ」で決める。フィールドで使う時は出る。\n呪文・技のメニューで技を選んでも切り替えられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切り替える」は選んだ種類の技、「このタブを…」は右に出ているタブの技。`
+      : `選ぶたびに「使う／使わない」が切り替わる。\n「使わない」にした技は、オートや作戦で戦う時に使わない。自分で命令する時の技の一覧には出る（出さない技は「命令で出す技を選ぶ」で決める）。戦いの技の一覧でも切り替えられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切り替える」は選んだ種類の技、「このタブを…」は右に出ているタブの技。` }));
     requestAnimationFrame(() => tabBar.querySelector('.btn.sel')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
     return box;
   }
@@ -2598,8 +2598,8 @@ export class FieldMenu {
       box.append(el('div', {
         class: 'detail',
         text: g.input.touch
-          ? '操作: 画面の左側（左手用は右側、片手は下の半分）をさわるとそこにスティックが出る（指を動かして移動）。「ボタンのならび」で、たて持ちの時のボタンの場所を変えられる。「走る」ボタンで走る／歩くを切りかえ。Aで話す・決定、Bでメニュー。メニューは右上の「✕ 閉じる」か、外をタップで閉じる\nメニューやお店などのウインドウは、直接タップするほかに、十字キー（▲▼◀▶）とA・Bでも選べる（「ウインドウの十字キー」で出さないこともできる）\n戦いの呪文・特技は、はじめにお気に入りが出る。上の札をタップすると「ほかの技」とその種類が出る。技の一覧の左右のはしの◀▶で、次の（前の）技のまとまりへ\n戦いの作戦は、コマンドの「作戦」か、味方のつよさのまどをタップで変えられる（ターンは使わない。コントローラーはSELECT・STARTでも）'
-          : `操作: 矢印/WASDで移動、Shiftをおしながらで走る、Z/Enterで話す・決定、X/Escでメニュー・もどる、Mでマップ、Cでチャット${quickList(c).length ? `、Tで${quickLabel(quickItemOf(c)) || '大事な物'}（すぐ使う）` : ''}\n戦いの呪文・特技: はじめにお気に入りが出る。Q・E（コントローラーのL・R）でお気に入り・ほかの技の種類を切りかえ。左右は、列のはしでおすと次の（前の）技のまとまりへ\n戦いの作戦: コマンドの「作戦」・Mキー（コントローラーはSELECT・START）・味方のつよさのまどをクリックで変えられる（ターンは使わない）`,
+          ? '操作: 画面の左側（左手用は右側、片手は下の半分）をさわるとそこにスティックが出る（指を動かして移動）。「ボタンのならび」で、たて持ちの時のボタンの場所を変えられる。「走る」ボタンで走る／歩くを切り替え。Aで話す・決定、Bでメニュー。メニューは右上の「✕ 閉じる」か、外をタップで閉じる\nメニューやお店などのウインドウは、直接タップするほかに、十字キー（▲▼◀▶）とA・Bでも選べる（「ウインドウの十字キー」で出さないこともできる）\n戦いの呪文・特技は、はじめにお気に入りが出る。上の札をタップすると「ほかの技」とその種類が出る。技の一覧の左右のはしの◀▶で、次の（前の）技のまとまりへ\n戦いの作戦は、コマンドの「作戦」か、味方のつよさのまどをタップで変えられる（ターンは使わない。コントローラーはSELECT・STARTでも）'
+          : `操作: 矢印/WASDで移動、Shiftをおしながらで走る、Z/Enterで話す・決定、X/Escでメニュー・もどる、Mでマップ、Cでチャット${quickList(c).length ? `、Tで${quickLabel(quickItemOf(c)) || '大事な物'}（すぐ使う）` : ''}\n戦いの呪文・特技: はじめにお気に入りが出る。Q・E（コントローラーのL・R）でお気に入り・ほかの技の種類を切り替え。左右は、列のはしでおすと次の（前の）技のまとまりへ\n戦いの作戦: コマンドの「作戦」・Mキー（コントローラーはSELECT・START）・味方のつよさのまどをクリックで変えられる（ターンは使わない）`,
       }));
       return box;
     }
@@ -2727,7 +2727,7 @@ export class FieldMenu {
       },
     });
     const foeNote = `敵の強さをハード（1.2倍）・ベリーハード（1.5倍）・スーパーハード（2倍）にすると、魔物のHP・MP・攻撃・守り・素早さ・魔力がその倍になる（もらえる経験値・ゴールド・落とす物は同じ）。パーティーでは、リーダーの設定で戦う。${lead ? `\n今は${lead.name}の設定で戦っている：${foeName(leadRate || 1)}` : ''}`;
-    box.append(m.root, el('div', { class: 'detail', text: `ゲームの難しさ: 目的地のしるしを「出さない」にすると、地図のしるしと仲間の「行き先は〇〇のほう」が出なくなる。経験値を0.75倍・0.5倍・0.25倍・0.1倍にすると、レベルが上がりにくくなる（仲間・馬車の仲間も同じ）。\n${foeNote}\nウェイトをONにすると、コマンドを選ぶ間は戦いの時間が止まる（じっくり考えたい人におすすめ）\n「タップ1回で決定」がOFFの時は、道具や呪文などの一覧は、1回目のタップで選んで、同じ所をもう1回タップで決定（スクロールを指で止めても決まらない）。ONにすると、1回のタップで決定\n音楽の音を「前の音」にすると、前までの音楽の鳴り方にもどる。音の重さを「かるい」にすると、音のひびきと重ねを止めて、スマホが軽くなる。まわりの音は、町のざわめきや波・風の音（新しい音の時だけ）\nメニューの表示を「かんたん」にすると、呪文・技の画面がかんたんになる（覚えた技は、今の職業の技が先で強い技が上。お気に入りのならびかえと、命令の一覧に出さない技の切りかえは出さない。前に決めたことは、そのまま戦いで使われる）。キャラごとに決められる` +(quickList(c).length ? '\n大事な物のボタン: 時の砂時計などを、画面の右上のボタン（使える場所だけ出る）・コントローラーのボタン・キーボードのTで、すぐ使える。「道具」の「大事な物」からも選べる' : '') + (g.input.touch ? '\n画面が消えると家族との通信がとぎれやすいので「画面を消さない」はONがおすすめ' : '') }));
+    box.append(m.root, el('div', { class: 'detail', text: `ゲームの難しさ: 目的地のしるしを「出さない」にすると、地図のしるしと仲間の「行き先は〇〇のほう」が出なくなる。経験値を0.75倍・0.5倍・0.25倍・0.1倍にすると、レベルが上がりにくくなる（仲間・馬車の仲間も同じ）。\n${foeNote}\nウェイトをONにすると、コマンドを選ぶ間は戦いの時間が止まる（じっくり考えたい人におすすめ）\n「タップ1回で決定」がOFFの時は、道具や呪文などの一覧は、1回目のタップで選んで、同じ所をもう1回タップで決定（スクロールを指で止めても決まらない）。ONにすると、1回のタップで決定\n音楽の音を「前の音」にすると、前までの音楽の鳴り方にもどる。音の重さを「かるい」にすると、音のひびきと重ねを止めて、スマホが軽くなる。まわりの音は、町のざわめきや波・風の音（新しい音の時だけ）\nメニューの表示を「簡単」にすると、呪文・技の画面が簡単になる（覚えた技は、今の職業の技が先で強い技が上。お気に入りのならびかえと、命令の一覧に出さない技の切り替えは出さない。前に決めたことは、そのまま戦いで使われる）。キャラごとに決められる` +(quickList(c).length ? '\n大事な物のボタン: 時の砂時計などを、画面の右上のボタン（使える場所だけ出る）・コントローラーのボタン・キーボードのTで、すぐ使える。「道具」の「大事な物」からも選べる' : '') + (g.input.touch ? '\n画面が消えると家族との通信がとぎれやすいので「画面を消さない」はONがおすすめ' : '') }));
     return box;
   }
 

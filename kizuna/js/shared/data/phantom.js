@@ -36,10 +36,10 @@
 //   counter     … カウンターの かまえの 技（今 ある 反撃の 構え stance・飛竜しょう天は・れい丸・しょう天は）
 //                 （かまえを 使った 回数。カウンターが 決まった 回数では ない ＝ 自分が 使った 技の 回数だけで 数える きまりの まま）
 //   sakusen     … 作戦の 技（軍師の 技: 作戦を立てる・強化ふうじ・太極図・守りの旗・軍師の号令・先読みの策・ほう神計画・みんなでとなえる）
-import { ABILITIES, abilityRole } from './abilities.js?v=d60d64b3ee65';
-import { JOBS, JOB_MAX_LEVEL, PHANTOM_ORDER, JOB_HINTS } from './jobs.js?v=d60d64b3ee65';
-import { jobLabel } from '../job-label.js?v=d60d64b3ee65';
-import { kizunaMap } from './kizuna.js?v=d60d64b3ee65';
+import { ABILITIES, abilityRole } from './abilities.js?v=5fb965d8d3bd';
+import { JOBS, JOB_MAX_LEVEL, PHANTOM_ORDER, JOB_HINTS } from './jobs.js?v=5fb965d8d3bd';
+import { jobLabel } from '../job-label.js?v=5fb965d8d3bd';
+import { kizunaMap } from './kizuna.js?v=5fb965d8d3bd';
 
 export const PHANTOM_TAGS = ['gomu', 'thunderSpell', 'kame', 'hinokami', 'ninjutsu', 'support', 'deduce', 'healSpell', 'attackSpell',
   'sword', 'debuff', 'train', 'pitch', 'sun', 'rain', 'thunder',
@@ -78,7 +78,7 @@ export const PHANTOM_JOBS = {
     conds: [{ use: ['support'], goal: 1500, text: '補助の技を1500回使う' }, { stat: 'heal', goal: 50000, text: '回復量の合計5万' }],
   },
   detective_king: {
-    name: '名探てい王', masters: ['meitantei', 'oshiri_tantei'],
+    name: '名探偵王', masters: ['meitantei', 'oshiri_tantei'],
     conds: [{ use: ['deduce'], goal: 500, text: '推理・調べる技を500回使う' }, { stat: 'dmg', goal: 100000, text: 'あたえたダメージの合計10万' }],
   },
   galaxy_queen: {
@@ -90,7 +90,7 @@ export const PHANTOM_JOBS = {
     conds: [{ use: ['attackSpell'], goal: 1000, text: '攻撃の呪文を1000回使う' }, { stat: 'dmgSpell', goal: 500000, text: '呪文のダメージの合計50万' }],
   },
   sword_saint: {
-    name: '天下無そうの剣聖', masters: ['hiten', 'abarenbo_shogun'],
+    name: '天下無双の剣聖', masters: ['hiten', 'abarenbo_shogun'],
     conds: [{ use: ['sword'], goal: 1000, text: '剣の技を1000回使う' }, { stat: 'crit', goal: 300, text: '会心の一撃を300回出す' }],
   },
   cosmic_okan: {
@@ -98,7 +98,7 @@ export const PHANTOM_JOBS = {
     conds: [{ use: ['debuff'], goal: 1000, text: '敵を弱くする技（しかるなど）を1000回使う' }, { stat: 'heal', goal: 50000, text: '回復量の合計5万' }],
   },
   chaos_creator: {
-    name: 'はかいと創造の神', masters: ['hakaishin', 'creator'],
+    name: '破壊と創造の神', masters: ['hakaishin', 'creator'],
     conds: [{ stat: 'big5000', goal: 50, text: '1回で5000以上のダメージを50回あたえる' }],
   },
   dream_stadium: {
@@ -115,12 +115,12 @@ export const PHANTOM_JOBS = {
     conds: [{ use: ['fist'], goal: 1000, text: '素手の技を1000回使う' }, { use: ['counter'], goal: 200, text: 'カウンターのかまえの技を200回使う' }],
   },
   chaos_gunshi: {
-    name: '混とんの大軍師', masters: ['doramata', 'hoshin_gunshi'],
+    name: '混沌の大軍師', masters: ['doramata', 'hoshin_gunshi'],
     conds: [{ use: ['attackSpell'], goal: 500, text: '攻撃の呪文を500回使う' }, { use: ['sakusen'], goal: 500, text: '作戦の技を500回使う' }, { stat: 'dmgSpell', goal: 400000, text: '呪文のダメージの合計40万' }],
   },
   // 第86回 A班（docs/plan-r86-phantom-a.md。タグの きめ方は 下の tagsOf の さいご）
   yokai_bridge: {
-    name: '人とようかいのかけ橋', masters: ['bakuryuha', 'jigoku_sensei'],
+    name: '人と妖怪の架け橋', masters: ['bakuryuha', 'jigoku_sensei'],
     conds: [{ use: ['kabau'], goal: 500, text: 'かばう・守る技を500回使う' }, { use: ['yokai'], goal: 500, text: 'つめ・風・おにの手の技を500回使う' }],
   },
   ryujin_kenshi: {

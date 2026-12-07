@@ -66,11 +66,11 @@ export const MONSTERS_C8R = {
   // ── 4つの つばさ（Lv89〜91）──
   // 時のたましい: 時のはざまを ただよう、むらさきの たましい（よみの 海底神殿の 青火のたましいの 時の かげ。色がえ）
   toki_soul: {
-    name: '時のたましい', lv: 89, hp: 2300, mp: 320, str: 250, def: 236, agi: 252, mag: 420, exp: 4800, gold: 1600,
+    name: '時の魂', lv: 89, hp: 2300, mp: 320, str: 250, def: 236, agi: 252, mag: 420, exp: 4800, gold: 1600,
     race: 'spirit', size: 'm', flying: true, hit: 'claw', region: 6, art: 'blue_soul', tint: { hueTo: 280, sat: 0.9, light: 1.05 },
     resist: { light: 1.35, dark: 0.4, fire: 0.8, ice: 1.0, wind: 1.0, bolt: 1.0, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_hat', 80] },
     actions: [{ w: 3, id: 'm8n_ts_flame' }, { w: 2, id: 'm8n_ts_slow', cond: 'notRecent:m8n_ts_slow' }, { w: 1, id: 'm8n_ts_drain' }, { w: 1, id: 'attack' }],
-    desc: '時のはざまをただよう、むらさきのたましい。むかし見た青い火に、にている。光がよく効く。',
+    desc: '時のはざまをただよう、むらさきの魂。むかし見た青い火に、にている。光がよく効く。',
   },
   // 時かげスカラベ: 時の すなを まとった スカラベの かげ（月の王宮の 月のスカラベの 時の かげ。色がえ）
   kage_scarab: {
@@ -86,7 +86,7 @@ export const MONSTERS_C8R = {
     race: 'spirit', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { fire: 1.35, wind: 0.8, ice: 1.0, bolt: 1.0, light: 1.0, dark: 0.8, poison: 0.3, sleep: 0.4, confuse: 0.4 }, drops: { common: ['moon_drop', 18], rare: ['c7i_snow_shield', 80] },
     actions: [{ w: 3, id: 'm8n_tm_powder' }, { w: 2, id: 'm8n_tm_bite', cond: 'notRecent:m8n_tm_bite' }, { w: 1, id: 'm8n_tm_flutter', cond: 'notRecent:m8n_tm_flutter' }, { w: 1, id: 'attack' }],
-    desc: 'とけいの文字ばんのもようの、はねを持つ大きなガ。時間をかじって、ねむくする粉をまく。炎がよく効く。',
+    desc: '時計の文字ばんの模様の、はねを持つ大きなガ。時間をかじって、ねむくする粉をまく。炎がよく効く。',
   },
 
   // ── 最後の 回廊（Lv92〜94）──
@@ -96,15 +96,15 @@ export const MONSTERS_C8R = {
     race: 'dragon', size: 'm', hit: 'bite', region: 6,
     resist: { ice: 1.35, fire: 0.9, bolt: 1.0, wind: 1.0, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.5, confuse: 0.5 }, drops: { common: ['holy_water', 12], rare: ['c7i_snow_mail', 80] },
     actions: [{ w: 3, id: 'm8n_cw_chomp' }, { w: 2, id: 'm8n_cw_tick', cond: 'notRecent:m8n_cw_tick' }, { w: 1, id: 'm8n_cw_tail', cond: 'notRecent:m8n_cw_tail' }, { w: 1, id: 'attack' }],
-    desc: 'おなかの中で、とけいがチクタク鳴っている大きなワニ。音がすると、もうすぐそばにいる。氷がよく効く。',
+    desc: 'おなかの中で、時計がチクタク鳴っている大きなワニ。音がすると、もうすぐそばにいる。氷がよく効く。',
   },
   // すなどけいの騎士: すなどけいの 体の、中が からっぽの よろい。めったに 見ない
   sand_knight: {
-    name: 'すなどけいの騎士', lv: 93, hp: 2600, mp: 200, str: 350, def: 340, agi: 210, mag: 240, exp: 5300, gold: 1760,
+    name: '砂時計の騎士', lv: 93, hp: 2600, mp: 200, str: 350, def: 340, agi: 210, mag: 240, exp: 5300, gold: 1760,
     race: 'undead', size: 'l', hit: 'slash', region: 6,
     resist: { light: 1.35, blast: 1.2, dark: 0.6, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, poison: 0, sleep: 0, confuse: 0.3 }, drops: { common: ['elf_drink', 30], rare: ['c7i_snow_sword', 80] },
     actions: [{ w: 3, id: 'm8n_sk_slash' }, { w: 2, id: 'm8n_sk_sand', cond: 'notRecent:m8n_sk_sand' }, { w: 1, id: 'm8n_sk_turn', cond: 'notRecent:m8n_sk_turn' }, { w: 1, id: 'attack' }],
-    desc: 'すなどけいの体をした、中がからっぽのよろい。すなが落ちきるまで、たたかいをやめない。めったに姿を見せない。光がよく効く。',
+    desc: '砂時計の体をした、中がからっぽのよろい。すなが落ちきるまで、たたかいをやめない。めったに姿を見せない。光がよく効く。',
   },
 
   // ── 追いかけて くる 時の門番フリーゾン（広間に 3回）──
@@ -119,7 +119,7 @@ export const MONSTERS_C8R = {
     resist: { ...BOSS_STATUS, light: 1.15, dark: 0.7, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0 },
     c8r: { kind: 'gate', form: 1, leaveAt: 0.6, leaveActs: 6 },
     actions: [{ w: 3, id: 'm8g_finger' }, { w: 2, id: 'm8g_tail' }, { w: 1, id: 'm8g_glare', cond: 'notRecent:m8g_glare' }, { w: 1, id: 'attack' }],
-    desc: '時のはざまの門番。ていねいな言葉で、人を見くだす。小さな体で、空にうかぶ乗り物にすわっている。',
+    desc: '時のはざまの門番。丁寧な言葉で、人を見下す。小さな体で、空にうかぶ乗り物にすわっている。',
   },
   [C8_GATE2]: {
     name: GATE_NAME, short: 'フリーゾン', lv: 91, hp: 72000, mp: 6000, str: 1330, def: 310, agi: 230, mag: 940, exp: 0, gold: 0,
@@ -144,7 +144,7 @@ export const MONSTERS_C8R = {
       help: { every: 2, who: ['karim', 'kai', 'minamo', 'rion'] },
     },
     actions: [{ w: 3, id: 'm8g_finger' }, { w: 2, id: 'm8g_horn' }, { w: 2, id: 'm8g_tail' }, { w: 1, id: 'm8g_glare', cond: 'notRecent:m8g_glare' }],
-    desc: '時の門番フリーゾンの、3つ目のすがた。頭がうしろに長くのびた。弱い者を見くだす心が、いちばん強いすがた。',
+    desc: '時の門番フリーゾンの、3つ目のすがた。頭がうしろに長くのびた。弱い者を見下す心が、一番強いすがた。',
   },
 
   // ── Step 8 の さいご: ソリトゥスの 本当の すがた（第8章 クリア・第2部 完。Lv95。3だん）──
@@ -196,12 +196,12 @@ export const C8R_HIDDEN = {
   },
   // 氷のつばさの 心の ためし: 見くだす影（リオンと 1対1。門番の え の かげ）
   [C8_SHADOW]: {
-    name: '見くだす影', lv: 90, hp: 18000, mp: 999, str: 720, def: 280, agi: 220, mag: 700, exp: 20000, gold: 6000,
+    name: '見下す影', lv: 90, hp: 18000, mp: 999, str: 720, def: 280, agi: 220, mag: 700, exp: 20000, gold: 6000,
     race: 'demon', size: 'xl', boss: true, turns: 1, speed: 0.95, hit: 'claw', noBefriend: true, art: C8_GATE1, artScale: 0.5, tint: { hueTo: 260, sat: 0.25, light: 0.45 },
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 1.0, bolt: 1.0, wind: 1.0, light: 1.2, dark: 0.6 },
     c8r: { kind: 'duel', big: { every: 3, mult: 1.9 }, courage: 3, power: 2.2 },
     drops: {}, actions: [{ w: 3, id: 'm8d_slash' }, { w: 2, id: 'm8d_mock', cond: 'notRecent:m8d_mock' }],
-    desc: 'リオンの心の中の、見くだす影。「おまえなんか、ひとりでは何もできない」と言う。',
+    desc: 'リオンの心の中の、見下す影。「おまえなんか、一人では何もできない」と言う。',
   },
 };
 

@@ -37,7 +37,7 @@ export const MONSTERS_RARE = {
     resist: { fire: 0.6, wind: 0.8, ice: 1.3, sleep: 0.5 },
     drops: { common: ['moonherb', 8], rare: ['dragon_axe', 64] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_dragon_dive' }, { w: 1, id: 'm_fire_breath' }, { w: 1, id: 'kabutowari' }],
-    desc: '小さな竜にまたがり、大きなオノをふるう竜の騎兵。空高くまい上がり、急降下してくる。',
+    desc: '小さな竜にまたがり、大きなオノをふるう竜の騎兵。空高く舞い上がり、急降下してくる。',
   },
   ikazuchi_tiger: {
     name: 'いかずちタイガー', lv: 15, hp: 132, mp: 20, str: 58, def: 33, agi: 46, mag: 24, exp: 90, gold: 54,
@@ -45,7 +45,7 @@ export const MONSTERS_RARE = {
     resist: { bolt: 0.2, wind: 0.8, ice: 1.3, paralyze: 0.3 },
     drops: { common: ['herb', 6], rare: ['seed_agi', 96] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_thunder_fang' }, { w: 1, id: 'm_thunder' }, { w: 1, id: 'm_pounce' }],
-    desc: 'いなずまのもようの、白く大きな虎。夜の島にあらわれ、雷のような速さで飛びかかる。',
+    desc: '稲妻の模様の、白く大きな虎。夜の島にあらわれ、雷のような速さで飛びかかる。',
   },
   great_dragon: {
     name: 'ヴァルドラゴン', lv: 19, hp: 320, mp: 60, str: 70, def: 52, agi: 26, mag: 44, exp: 190, gold: 150,
@@ -89,7 +89,7 @@ export const FRIENDS_RARE = {
     growth: { hp: 1.15, mp: 0.6, str: 1.35, def: 1.0, agi: 1.5, mag: 0.8, heal: 0.6 },
     learn: [[1, 'm_bite'], [4, 'm_pounce'], [8, 'm_thunder'], [12, 'mouko'], [16, 'm_thunder_fang'], [21, 'gh_ikazuchi'], [27, 'mk_raiden']],
     gear: { weapons: ['claw'], armor: ['cloth', 'gi'], shield: false, head: 'helm' },
-    note: 'いなずまのような白い虎。とても素早く、雷の技を覚える。ツメ・服・道着・かぶとを装備できる。',
+    note: '稲妻のような白い虎。とても素早く、雷の技を覚える。ツメ・服・道着・かぶとを装備できる。',
   },
   great_dragon: {
     rate: 1 / 48, names: ['ヴァル', 'エメル', 'ジェイド', 'ガイア'],
@@ -128,8 +128,8 @@ export const RARE_ABILITIES = {
   },
   m_dragon_dive: {
     name: 'ドラゴンダイブ', kana: 'どらごんだいぶ', kind: 'monster', mp: 6, target: 'enemy',
-    effect: { type: 'phys', mult: 1.9, acc: 0.9 }, cast: '{a}は竜と共に空高くまい上がり、急降下してオノをふり下ろした！', anim: 'gigabreak',
-    desc: '空高くまい上がり、急降下して大きな一撃。少し外れやすい。',
+    effect: { type: 'phys', mult: 1.9, acc: 0.9 }, cast: '{a}は竜と共に空高く舞い上がり、急降下してオノをふり下ろした！', anim: 'gigabreak',
+    desc: '空高く舞い上がり、急降下して大きな一撃。少し外れやすい。',
   },
   m_thunder_fang: {
     name: 'いかずちのキバ', kana: 'いかずちのきば', kind: 'monster', mp: 5, target: 'enemy',
@@ -153,7 +153,7 @@ export const RARE_ABILITIES = {
 export const RARE_ITEMS = {
   dragon_axe: {
     name: '竜のオノ', type: 'weapon', rank: 5, star: true, cat: 'axe', atk: 48, bonus: { agi: -3 }, price: 0, sell: 1600,
-    desc: 'アックスライダーがごくまれに落とす、竜のうろこを打ちこんだ大きなオノ。とても重いが、威力はばつぐん。',
+    desc: 'アックスライダーがごくまれに落とす、竜のうろこを打ち込んだ大きなオノ。とても重いが、威力はばつぐん。',
   },
   dragon_eye: {
     name: '竜のひとみ', type: 'acc', rank: 5, star: true, bonus: { str: 5, def: 5, mag: 5 }, resist: { fire: 0.8 }, price: 0, sell: 1200,

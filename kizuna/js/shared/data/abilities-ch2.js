@@ -12,8 +12,8 @@ export const CH2_ABILITIES = {
   },
   m_shell_guard: {
     name: 'からにこもる', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.6, dur: 30 }, cast: '{a}は貝がらの中にこもった！', anim: 'guard',
-    desc: '貝がらにこもって守備力を上げる。',
+    effect: { type: 'buff', stat: 'def', mult: 1.6, dur: 30 }, cast: '{a}は貝殻の中にこもった！', anim: 'guard',
+    desc: '貝殻にこもって守備力を上げる。',
   },
   m_coil: {
     name: 'しめつける', kind: 'monster', mp: 3, target: 'enemy',
@@ -38,7 +38,7 @@ export const CH2_ABILITIES = {
   m_ghost_laugh: {
     name: 'ぶきみにわらう', kind: 'monster', target: 'enemies',
     effect: { type: 'debuff', stat: 'def', mult: 0.85, dur: 20 }, cast: '{a}はぶきみにわらった！体がふるえて守りが弱くなる！', anim: 'debuff',
-    desc: 'ぶきみなわらい声で敵の守備力を下げる。',
+    desc: 'ぶきみな笑い声で敵の守備力を下げる。',
   },
   m_thunder: {
     name: '雷', kind: 'monster', mp: 5, target: 'enemy',
@@ -46,9 +46,9 @@ export const CH2_ABILITIES = {
     desc: '雷を落として敵1体をうつ。',
   },
   m_storm_wing: {
-    name: '嵐のつばさ', kind: 'monster', mp: 6, target: 'enemies',
+    name: '嵐の翼', kind: 'monster', mp: 6, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [14, 20], thr: 99 }, cast: '{a}は大きなつばさで嵐をおこした！', anim: 'wind2',
-    desc: 'つばさで嵐をおこし、敵みんなをきりさく。',
+    desc: '翼で嵐をおこし、敵みんなをきりさく。',
   },
   m_coral_punch: {
     name: 'サンゴのこぶし', kind: 'monster', mp: 2, target: 'enemy',
@@ -67,7 +67,7 @@ export const CH2_ABILITIES = {
   },
   m_ink: {
     name: 'すみをはく', kind: 'monster', target: 'enemies',
-    effect: { type: 'status', status: 'blind', chance: 0.4, turns: [2, 3] }, cast: '{a}はまっ黒なすみをはいた！', anim: 'dark1',
+    effect: { type: 'status', status: 'blind', chance: 0.4, turns: [2, 3] }, cast: '{a}は真っ黒なすみをはいた！', anim: 'dark1',
     desc: 'すみをはいて、敵みんなにまぼろしを見せる。',
   },
   m_squeeze: {
@@ -79,8 +79,8 @@ export const CH2_ABILITIES = {
     effect: { type: 'telegraph', next: 'm_maelstrom' }, cast: '{a}のまわりで、水が大きくうずをまき始めた！', anim: 'charge',
   },
   m_maelstrom: {
-    name: '大うずしお', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', element: 'water', mult: 1.2, ignoreDef: 0.3 }, cast: '{a}の大うずしお！はげしい水が敵をのみこむ！', anim: 'wind2',
+    name: '大渦潮', kind: 'monster', target: 'enemies',
+    effect: { type: 'phys', element: 'water', mult: 1.2, ignoreDef: 0.3 }, cast: '{a}の大渦潮！はげしい水が敵をのみこむ！', anim: 'wind2',
     desc: '大きなうずしおで敵みんなに大ダメージ。',
   },
   // ── 嵐の将軍ストルム ──

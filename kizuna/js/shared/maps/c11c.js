@@ -6,20 +6,20 @@
 //   ※ 幕が 閉じて いる 間は c11c_start が 立たないので、月の都は 今の まま（場面の マスは 何も しない）
 // ・map.c11c … { floor: 1〜3, peds: [{ x, y, c, fences, bridges, cards }], fences: [{ c, cells }], bridges: [{ cells }], cards: [{ cells, x0, x1, y0, y1, back, speed }], arrive, up }
 //   （world/c11c-steps.js・client/c11c-view.js が 読む）。さくの とびらの しるしは '@cf<番号>'・橋は '@lb<番号>'（その 人の パーティーの アルゴルと 家族の 台。セーブしない）
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { parseRows16 } from './past.js?v=d60d64b3ee65';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d60d64b3ee65';
-import { SHOPS } from '../data/shops.js?v=d60d64b3ee65';
-import { c11cChest, C11C_BACK_ADD } from '../data/items-c11c.js?v=d60d64b3ee65';
-import { finishGates11a } from './c11a.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { parseRows16 } from './past.js?v=5fb965d8d3bd';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=5fb965d8d3bd';
+import { SHOPS } from '../data/shops.js?v=5fb965d8d3bd';
+import { c11cChest, C11C_BACK_ADD } from '../data/items-c11c.js?v=5fb965d8d3bd';
+import { finishGates11a } from './c11a.js?v=5fb965d8d3bd';
 import {
   C11C, C11C_ACT0, C11C_MAP, C11C_MAP_IDS, C11C_TRACKS, C11C_TABLE, C11C_FRONT, C11C_BACK, C11C_ALGOL_SPRITE, C11C_ALGOL_NAME,
   C11C_TRIO, C11C_TRIO_SPRITES,
-} from './c11c-flags.js?v=d60d64b3ee65';
+} from './c11c-flags.js?v=5fb965d8d3bd';
 import {
   HALL_ROWS11C, REST_ROWS11C, DOOR_ROWS11C, CHESTS11C, HALL_POS11C, REST_POS11C, DOOR_POS11C, CARDS11C, SCENES11C, CITY_POS11C, C11C_RANGE,
-} from './c11c-rows.js?v=d60d64b3ee65';
+} from './c11c-rows.js?v=5fb965d8d3bd';
 
 export const CH11C_MAPS = [...C11C_MAP_IDS];
 
@@ -128,7 +128,7 @@ const trig = (m, id, R, show) => m.triggers.push({ id, x: R.x, y: R.y, w: R.w, h
 const putChests = (m, list) => { for (const c of list) m.chests.push({ id: c.id, x: c.x, y: c.y, ...chestOf11c(c.id) }); };
 
 // ───── はかりの 回ろう ─────
-const HALL_NAMES = { 1: 'はかりの回ろう　1階', 2: 'はかりの回ろう　2階', 3: 'はかりの回ろう　3階' };
+const HALL_NAMES = { 1: 'はかりの回廊　1階', 2: 'はかりの回廊　2階', 3: 'はかりの回廊　3階' };
 function buildHall(n) {
   const rows = HALL_ROWS11C[n];
   const t = parseRows16(rows, HALL_LEGEND);
@@ -167,7 +167,7 @@ function buildHall(n) {
 // ───── ひと休みの 部屋 ─────
 function buildRest() {
   const t = parseRows16(REST_ROWS11C, { ...HALL_LEGEND, '.': T.C11C_REST_FLOOR, $: T.C11C_REST_FLOOR });
-  const m = base(C11C_MAP.rest, 'はかりの回ろう　ひと休みの部屋', 'dungeon', t, { bgm: C11C_TRACKS.rest, indoor: true, c11cAlgol: true, bg2d: '#140e0c', sky3d: { bg: '#1a120e', fog: 0x2a1a14 } });
+  const m = base(C11C_MAP.rest, 'はかりの回廊　一休みの部屋', 'dungeon', t, { bgm: C11C_TRACKS.rest, indoor: true, c11cAlgol: true, bg2d: '#140e0c', sky3d: { bg: '#1a120e', fog: 0x2a1a14 } });
   const P = REST_POS11C;
   putChests(m, CHESTS11C.rest);
   warp(m, P.down, C11C_MAP.hall2, HALL_POS11C[2].back, 'down');

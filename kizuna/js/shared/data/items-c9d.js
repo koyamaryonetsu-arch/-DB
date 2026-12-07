@@ -32,7 +32,7 @@ const TK = { src: 'c9d' };
 const TREASURE = {
   // ふたごの道 1階
   c9dt_echo_hat: { ...H(false, 4, K.c2), ...TK, name: 'こだまのぼうし', bonus: { hp: 50, mag: 16, heal: 14 }, resist: { wind: 0.8 }, desc: '耳のところが、ラッパのようにひらいたぼうし。小さな声も、よく聞こえる。風に強い。' },
-  c9dt_twin_shield: { ...S(4, K.c4), ...TK, name: 'ふたご星のたて', bonus: { hp: 52 }, resist: { light: 0.85, dark: 0.85 }, desc: 'ならんだ2つの星がかがやく、まるいたて。光と闇に少し強い。' },
+  c9dt_twin_shield: { ...S(4, K.c4), ...TK, name: '双子星のたて', bonus: { hp: 52 }, resist: { light: 0.85, dark: 0.85 }, desc: 'ならんだ2つの星がかがやく、まるいたて。光と闇に少し強い。' },
   // ふたごの道 2階
   c9dt_valley_gi: { ...A('gi', 4, K.c6), ...TK, name: '谷風の道着', bonus: { agi: 16, str: 12 }, resist: { wind: 0.85 }, desc: '深い谷をふきぬける風のように、かるい道着。素早さと力が上がる。風に少し強い。' },
   c9dt_sleep_mail: { ...A('heavy', 4, K.c8), ...TK, name: 'ねむり星のよろい', bonus: { hp: 56, agi: -2 }, resist: { dark: 0.8, confuse: 0.8 }, desc: '灰色の石のように、しずかに光るよろい。闇に強く、混乱しにくい。' },

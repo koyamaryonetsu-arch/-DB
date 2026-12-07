@@ -6,21 +6,21 @@
 // ・今: 雲から出てきた島（海の 底が 空へ うかんだ 所）の 貝の もようの 石の とびら（c8_temple の あと 開く → 海底神殿のあと）
 //   時をこえる手紙を 見つける 所（今の 西の風見の小島・根の島）
 // だいほんは data/story-c8b.js・data/sidequests-c8b.js
-import { T, TILE_INFO } from '../tiles.js?v=d60d64b3ee65';
-import { hash2 } from '../rng.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { K5 } from './kumoi.js?v=d60d64b3ee65';
-import { VILLAGE } from './c7s-flags.js?v=d60d64b3ee65';
-import { C7S_POS } from './c7s-sea.js?v=d60d64b3ee65';
+import { T, TILE_INFO } from '../tiles.js?v=5fb965d8d3bd';
+import { hash2 } from '../rng.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { K5 } from './kumoi.js?v=5fb965d8d3bd';
+import { VILLAGE } from './c7s-flags.js?v=5fb965d8d3bd';
+import { C7S_POS } from './c7s-sea.js?v=5fb965d8d3bd';
 import {
   C8B, ARRIVE8B, ENTRY8B, CALM8B, LETTER8B, LETTER8B_SIDE, C7S_SEA_ID, KUMOI_ID, SHOAL8B, ENTRANCE8B, SHOAL_CUR_IN, SHOAL_CUR_OUT,
-} from './c8b-flags.js?v=d60d64b3ee65';
-import { c8bArrive, c8bMapId } from './c8b-temple.js?v=d60d64b3ee65';
+} from './c8b-flags.js?v=5fb965d8d3bd';
+import { c8bArrive, c8bMapId } from './c8b-temple.js?v=5fb965d8d3bd';
 
 const inRect = (x, y, r, pad = 0) => x >= r.x - pad && y >= r.y - pad && x < r.x + r.w + pad && y < r.y + r.h + pad;
 const shoalD = (x, y) => ((x + 0.5 - SHOAL8B.cx) / SHOAL8B.rx) ** 2 + ((y + 0.5 - SHOAL8B.cy) / SHOAL8B.ry) ** 2;
 export const inShoal8b = (x, y) => shoalD(x, y) < 1;
-export const SHOAL8B_NAME = 'うずしおの岩場';
+export const SHOAL8B_NAME = '渦潮の岩場';
 
 // 時をこえる手紙の 場所（千年前で うめる 所と 今で 見つける 所は おなじ 座標）
 //   1 … かもめの小島（今の 西の風見の小島）/ 2 … 大木の島（今の 根の島）
@@ -88,7 +88,7 @@ function addPast(m) {
   // かんばん（大木の島の 西の はし）
   const sg = { x: C8B_SEA_POS.rootWest.x + 1, y: C8B_SEA_POS.rootWest.y - 1 };
   if (!TILE_INFO[m.tiles[sg.y * m.w + sg.x]]?.solid) {
-    m.signs.push({ x: sg.x, y: sg.y, text: '流木の札だ。\n「← しおの流れにのると、うずしおの岩場へ」' });
+    m.signs.push({ x: sg.x, y: sg.y, text: '流木の札だ。\n「← しおの流れにのると、渦潮の岩場へ」' });
     m.tiles[sg.y * m.w + sg.x] = T.SIGN;
   }
   // うずしおの岩場の 名前・魔物は 出ない

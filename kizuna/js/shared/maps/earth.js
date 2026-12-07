@@ -8,10 +8,10 @@
 //   谷へ 落ちたら もとに もどす 石板で はじめの 場所へ（倉庫番の ように もどせなく ならない）。位置は フラグ（c5_e<階>_g<番>）
 // ・みちびきの糸・リレミトは 使える（1階の 入口 → 根の島）。魔物は 1〜4階 t5_earth_up・5〜8階 t5_earth_low（B が 作る。plan-ch5.md の 16）
 // クモイ地方の 根の島（外がわ）は maps/kumoi.js（この ファイルの EARTH_OUT を 使う）。だいほんは data/story-earth.js
-import { T, parseRows } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { EARTH_ROWS, EARTH_W, EARTH_H, EARTH_OX, EARTH_OY } from './earth-rows.js?v=d60d64b3ee65';
-import { EARTH_TREASURE } from '../data/items-earth.js?v=d60d64b3ee65';
+import { T, parseRows } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { EARTH_ROWS, EARTH_W, EARTH_H, EARTH_OX, EARTH_OY } from './earth-rows.js?v=5fb965d8d3bd';
+import { EARTH_TREASURE } from '../data/items-earth.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 物語の すすみぐあい（data/story-ch5.js の CH5_STEPS の c5_nocto の うしろ。plan-ch5.md の 16 の 名前の 約束）
@@ -40,7 +40,7 @@ export const earthMapId = (n) => `earth_${n}f`;
 export const EARTH_MAPS = Array.from({ length: EARTH_FLOORS }, (_, i) => earthMapId(i + 1));
 export const EARTH_NAMES = ['', ...Array.from({ length: EARTH_FLOORS }, (_, i) => `大地の神殿　${i + 1}階`)];
 // 階の 見どころ（地図・テスト・README）
-export const EARTH_SIGHTS = ['', '根の道の初めて', '根の道を2本つなぐ', '土の守り手', '2つに分かれる道', '休み所と近道', '根の道とゴーレム', '大地のこどう', '大地の守り星の祭だん'];
+export const EARTH_SIGHTS = ['', '根の道の初めて', '根の道を2本つなぐ', '土の守り手', '2つに分かれる道', '休み所と近道', '根の道とゴーレム', '大地のこどう', '大地の守り星の祭壇'];
 export const EARTH_REST = 5;
 export const EARTH_BOSS = 8;
 export const TREMOR_FLOOR = 7;
@@ -214,8 +214,8 @@ export function earthChests(n) {
 const SIGNS0 = {
   1: [{ x: 17, y: 13, text: '石の文字ばんに、こう書いてある。\n「大地の神殿。\n根は、大地の守り星の光をすって、島々を空にささえる。\n根の水がめに水をそそげば、根は道をつくる」' }],
   2: [{ x: 2, y: 8, text: '石の文字ばんに、こう書いてある。\n「根は、水をわけあう。\nひとつがのびれば、ひとつがちぢむ」' }],
-  3: [{ x: 2, y: 6, text: '石の文字ばんに、こう書いてある。\n「土の守り手は、石板の声にしたがい、前へ一歩ずつ歩む。\n守り手は、ふり返らない」' }],
-  4: [{ x: 10, y: 14, text: '石の文字ばんに、こう書いてある。\n「左右の道のおくに、ふむ石あり。\n2つが同時にしずむ時、根のとびらは開く。\nひとりで来た者は、友にたのめ」' }],
+  3: [{ x: 2, y: 6, text: '石の文字ばんに、こう書いてある。\n「土の守り手は、石板の声にしたがい、前へ一歩ずつ歩む。\n守り手は、振り返らない」' }],
+  4: [{ x: 10, y: 14, text: '石の文字ばんに、こう書いてある。\n「左右の道のおくに、ふむ石あり。\n2つが同時にしずむ時、根のとびらは開く。\n一人で来た者は、友にたのめ」' }],
   6: [{ x: 2, y: 7, text: '石の文字ばんに、こう書いてある。\n「根がちぢめば、上のものは下へ落ちる。\n落ちた守り手は、下の階で、道をささえる」' }],
   7: [{ x: 2, y: 13, text: '石の文字ばんに、こう書いてある。\n「大地は、ときどき、こどうする。\nふるえを感じたら、足を止めよ」' }],
 };

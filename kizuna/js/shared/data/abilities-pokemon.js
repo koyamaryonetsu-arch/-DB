@@ -67,7 +67,7 @@ export const POKEMON_ABILITIES = {
   pk_surf: {
     name: 'なみのり', kana: 'なみのり', kind: 'monster', mp: 10, target: 'enemies',
     effect: { type: 'magic', element: 'water', base: [70, 88], thr: 50 },
-    desc: '大きな波を起こして、敵全体をおし流す。', cast: '{a}は大きな波に乗った！なみのり！', anim: 'pk_hydro',
+    desc: '大きな波を起こして、敵全体を押し流す。', cast: '{a}は大きな波に乗った！なみのり！', anim: 'pk_hydro',
   },
   pk_hydropump: {
     name: 'ハイドロポンプ', kana: 'はいどろぽんぷ', kind: 'monster', mp: 16, target: 'enemy',
@@ -84,7 +84,7 @@ export const POKEMON_ABILITIES = {
   pk_vinewhip: {
     name: 'つるのムチ', kana: 'つるのむち', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.35 },
-    desc: 'せなかからのびるつるで、敵1体を打つ。', cast: '{a}のつるのムチ！', anim: 'pk_leaf',
+    desc: '背中からのびるつるで、敵1体を打つ。', cast: '{a}のつるのムチ！', anim: 'pk_leaf',
   },
   pk_razorleaf: {
     name: 'はっぱカッター', kana: 'はっぱかったー', kind: 'monster', mp: 7, target: 'enemies',
@@ -99,12 +99,12 @@ export const POKEMON_ABILITIES = {
   pk_solarbeam: {
     name: 'ソーラービーム', kana: 'そーらーびーむ', kind: 'monster', mp: 16, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [150, 180], thr: 80 },
-    desc: 'お日さまの光を集めて、光の線をうち出す。敵1体にとても大きなダメージ。', cast: '{a}は光を集めた…！ソーラービーム！', anim: 'pk_solar',
+    desc: 'お日様の光を集めて、光の線をうち出す。敵1体にとても大きなダメージ。', cast: '{a}は光を集めた…！ソーラービーム！', anim: 'pk_solar',
   },
   pk_synthesis: {
     name: 'こうごうせい', kana: 'こうごうせい', kind: 'monster', mp: 8, target: 'self', role: 'heal',
     effect: { type: 'heal', base: [120, 150], thr: 40 },
-    desc: 'お日さまの光をあびて、自分のHPを回復する。', cast: '{a}は光をあびて、元気をとりもどした！', anim: 'heal1',
+    desc: 'お日様の光をあびて、自分のHPを回復する。', cast: '{a}は光をあびて、元気をとりもどした！', anim: 'heal1',
   },
 
   // ───────────── ノーマル・あく・ゴースト・エスパー ─────────────
@@ -121,7 +121,7 @@ export const POKEMON_ABILITIES = {
   pk_gigaimpact: {
     name: 'ギガインパクト', kana: 'ぎがいんぱくと', kind: 'monster', mp: 18, target: 'enemy',
     effect: { type: 'phys', mult: 2.6 },
-    desc: '体じゅうの力をこめて、敵1体に思いきりぶつかる。とても大きなダメージ。', cast: '{a}のギガインパクト！', anim: 'pk_bodyslam',
+    desc: '体じゅうの力をこめて、敵1体に思い切りぶつかる。とても大きなダメージ。', cast: '{a}のギガインパクト！', anim: 'pk_bodyslam',
   },
   pk_rest: {
     name: 'ねむる', kana: 'ねむる', kind: 'monster', mp: 8, target: 'self', role: 'heal',
@@ -141,12 +141,12 @@ export const POKEMON_ABILITIES = {
   pk_hypnosis: {
     name: 'さいみんじゅつ', kana: 'さいみんじゅつ', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'status', status: 'sleep', chance: 0.55, turns: [1, 2] },
-    desc: 'ふしぎな動きで、敵1体をねむらせる。', cast: '{a}のさいみんじゅつ！', anim: 'sleep',
+    desc: '不思議な動きで、敵1体をねむらせる。', cast: '{a}のさいみんじゅつ！', anim: 'sleep',
   },
   pk_confuseray: {
     name: 'あやしいひかり', kana: 'あやしいひかり', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'status', status: 'confuse', chance: 0.6, turns: [1, 3] },
-    desc: 'ふしぎな光を見せて、敵1体を混乱させる。', cast: '{a}の体があやしく光った！', anim: 'dance',
+    desc: '不思議な光を見せて、敵1体を混乱させる。', cast: '{a}の体があやしく光った！', anim: 'dance',
   },
   pk_moonlight: {
     name: 'つきのひかり', kana: 'つきのひかり', kind: 'monster', mp: 8, target: 'self', role: 'heal',
@@ -156,7 +156,7 @@ export const POKEMON_ABILITIES = {
   pk_psychic: {
     name: 'サイコキネシス', kana: 'さいこきねしす', kind: 'monster', mp: 10, target: 'enemy',
     effect: { type: 'magic', base: [110, 130], thr: 60 },
-    desc: 'ふしぎな力で、敵1体に大きなダメージ。', cast: '{a}のサイコキネシス！', anim: 'pk_psychic',
+    desc: '不思議な力で、敵1体に大きなダメージ。', cast: '{a}のサイコキネシス！', anim: 'pk_psychic',
   },
 };
 

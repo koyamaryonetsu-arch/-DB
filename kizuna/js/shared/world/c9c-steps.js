@@ -6,13 +6,13 @@
 //   いっしょに 歩いて いる 家族（ついて いく 人）も つれて いく（ふきぬけ・台・あなの 上には 置かない）
 // ・階を かわると 向きは ふつうに もどる（placeSession。だいほん・全めつ・ワープ でも）
 // ・回線が 切れて もどった 時: 場所と 向きが 食いちがったら（その 向きでは 立てない 所）、その 階で さいごに ふんだ 台（なければ 階の 着いた 所）へ
-import { MAPS, effectiveTile, isBlocked, canStand } from '../maps/index.js?v=d60d64b3ee65';
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { PYR_C_POS, RIVER_POS } from '../maps/c9c-rows.js?v=d60d64b3ee65';
-import { isPyrC, isShaftTile, isPadTile, shaftDest, flipOf } from '../maps/c9c-flip.js?v=d60d64b3ee65';
-import { C9C, C9C_MAP } from '../maps/c9c-flags.js?v=d60d64b3ee65';
-import { partyOf } from './party.js?v=d60d64b3ee65';
-import { runScript } from './scripts.js?v=d60d64b3ee65';
+import { MAPS, effectiveTile, isBlocked, canStand } from '../maps/index.js?v=5fb965d8d3bd';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { PYR_C_POS, RIVER_POS } from '../maps/c9c-rows.js?v=5fb965d8d3bd';
+import { isPyrC, isShaftTile, isPadTile, shaftDest, flipOf } from '../maps/c9c-flip.js?v=5fb965d8d3bd';
+import { C9C, C9C_MAP } from '../maps/c9c-flags.js?v=5fb965d8d3bd';
+import { partyOf } from './party.js?v=5fb965d8d3bd';
+import { runScript } from './scripts.js?v=5fb965d8d3bd';
 
 // 着いた 時の 場面（その 階に はじめて 来た）
 const ARRIVE = { [C9C_MAP.p2]: [C9C.p2, 'c9c_p2_in'], [C9C_MAP.p3]: [C9C.p3, 'c9c_p3_in'], [C9C_MAP.p4]: [C9C.p4, 'c9c_p4_in'] };
@@ -111,7 +111,7 @@ export function c9cOnPlay(world, s) {
 export function c9cChestSteps(world, s, chest) {
   if (!chest?.c9cSide) return null;
   const flip = flipOf(s.char);
-  if (chest.c9cSide === 'ceil' && !flip) return [['say', null, '天じょうに、さかさまの宝箱が、はりついている。\n手が、とどかない…。（さかさになれば、取れそうだ）']];
+  if (chest.c9cSide === 'ceil' && !flip) return [['say', null, '天井に、さかさまの宝箱が、はりついている。\n手が、とどかない…。（さかさになれば、取れそうだ）']];
   if (chest.c9cSide === 'floor' && flip) return [['say', null, 'ずっと下のゆかに、宝箱が見える。\n手が、とどかない…。（ふつうの向きにもどれば、取れそうだ）']];
   return null;
 }

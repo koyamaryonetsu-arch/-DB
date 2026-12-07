@@ -53,9 +53,9 @@ export const HIRA_R66E2_ABILITIES = {
   }),
   // さいきくすお: いん石ストップ・ちょっと本気の念力
   hi_ksu_inseki: sk('saiki', {
-    name: 'いん石ストップ', kana: 'いんせきすとっぷ', mp: 20, target: 'allies', role: 'sup',
+    name: '隕石ストップ', kana: 'いんせきすとっぷ', mp: 20, target: 'allies', role: 'sup',
     effect: { type: 'buff', stat: 'def', mult: 1.4, dur: 40 },
-    desc: '空から落ちてきたいん石も、念力でそっと止める。仲間全員の守備力が上がる。', cast: '{a}「…やれやれ、また止めなきゃいけないのか」', anim: 'guard',
+    desc: '空から落ちてきた隕石も、念力でそっと止める。仲間全員の守備力が上がる。', cast: '{a}「…やれやれ、また止めなきゃいけないのか」', anim: 'guard',
   }),
   hi_ksu_honki: sk('saiki', {
     name: 'ちょっと本気の念力', kana: 'ちょっとほんきのねんりき', mp: 22, target: 'enemy',

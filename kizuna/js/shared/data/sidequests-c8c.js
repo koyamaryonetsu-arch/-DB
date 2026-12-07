@@ -5,11 +5,11 @@
 //   （3 … ようさい 5階の まほうの じょうの とびらの 手紙は 物語の なぞとき。data/story-c8c.js。ごほうびは 3つめ）
 // ・見つけた 時に 1回だけ ごほうび（B の C8C_LETTER_REWARDS）。人と 場所は maps/c8c-field.js
 // クエストの 画面・地図の しるし・「はなす」の ヒントは sidequests-c7.js の c7SubQuests・c7DoneQuests から（c8cSubQuests・c8cDoneQuests）
-import { C8C, LETTER8C, LETTER8C_SIDE } from '../maps/c8c-flags.js?v=d60d64b3ee65';
-import { LETTER8C_ASKERS, LETTER8C_PLACES, LETTER8C_NOW_PLACES } from '../maps/c8c-field.js?v=d60d64b3ee65';
-import { ITEMS } from './items.js?v=d60d64b3ee65';
+import { C8C, LETTER8C, LETTER8C_SIDE } from '../maps/c8c-flags.js?v=5fb965d8d3bd';
+import { LETTER8C_ASKERS, LETTER8C_PLACES, LETTER8C_NOW_PLACES } from '../maps/c8c-field.js?v=5fb965d8d3bd';
+import { ITEMS } from './items.js?v=5fb965d8d3bd';
 // 手紙の ごほうび（B の data/items-c8c.js の C8C_LETTER_REWARDS。まとめる 時に './items-c8c.js' から）
-import { C8C_LETTER_REWARDS } from './items-c8c.js?v=d60d64b3ee65';
+import { C8C_LETTER_REWARDS } from './items-c8c.js?v=5fb965d8d3bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -35,9 +35,9 @@ const ASK = {
   },
   2: {
     who: '森のきこり',
-    hello: ['よう、旅の人。わしは、この森のきこりだ。', '木を1本切ったら、どんぐりを1つ植える。\nそれが、わしの、じまんの、きまりでな。', '…千年先の森は、どのくらい大きくなっとるかのう。\n先の世の人に、手紙をのこしたい。手つだってくれるか？'],
+    hello: ['よう、旅の人。わしは、この森のきこりだ。', '木を1本切ったら、どんぐりを1つ植える。\nそれが、わしの、自慢の、きまりでな。', '…千年先の森は、どのくらい大きくなっとるかのう。\n先の世の人に、手紙をのこしたい。手伝ってくれるか？'],
     thanks: '千年先の森が、うんと、大きくなっていますように。',
-    letter: ['「千年先の、この森に来た人へ。」', '「わしは、木を1本切ったら、どんぐりを1つ植えてきた。\n千年たったら、どのくらいの森に、なっているかのう。」', '「その森の木かげで、ひと休みしておくれ。――森のきこりより」'],
+    letter: ['「千年先の、この森に来た人へ。」', '「わしは、木を1本切ったら、どんぐりを1つ植えてきた。\n千年たったら、どのくらいの森に、なっているかのう。」', '「その森の木陰で、一休みしておくれ。――森のきこりより」'],
     now: '…ここは、今のささやきの森の入口。\n見上げると、千年分の大きな木が、空いっぱいに、葉をひろげている。',
   },
 };
@@ -51,7 +51,7 @@ function askSteps(x, k) {
   return [
     ...S(A.who, ...A.hello),
     ['choice', 'いっしょに手紙をうめる？', ['いっしょに行く', 'あとで'], [
-      [...S(A.who, 'ほんとう！？\nありがとう！'), ...N('{name}も、手紙のすみに、ひとこと書きそえた。\n「千年先の、この場所で、また会おう」'), ['flag', LETTER8C.start(k)], ['sync']],
+      [...S(A.who, 'ほんとう！？\nありがとう！'), ...N('{name}も、手紙のすみに、一言書き添えた。\n「千年先の、この場所で、また会おう」'), ['flag', LETTER8C.start(k)], ['sync']],
       [...S(A.who, 'そっか…。\n気がむいたら、声をかけてね。')],
     ]],
   ];
@@ -60,7 +60,7 @@ function burySteps(x, k) {
   const A = ASK[k];
   if (!x.flag(LETTER8C.start(k)) || x.flag(LETTER8C.bury(k))) return [];
   return [
-    ...N('やわらかい土だ。', 'ここなら、ずっと先まで、だれにも、ほり返されなさそうだ。'),
+    ...N('やわらかい土だ。', 'ここなら、ずっと先まで、だれにも、掘り返されなさそうだ。'),
     ['choice', '時をこえる手紙をうめる？', ['うめる', 'やめる'], [
       [
         ['sfx', 'dig'], ['fade', 'out'], ['wait', 500], ['fade', 'in'],
@@ -91,7 +91,7 @@ function digSteps(x, k) {
         ...N('つぼのそこに、千年分の時の光をすった品が、いっしょに入っていた！'),
         ...reward.map(([id, n]) => ['item', id, n]),
         ['flag', LETTER8C.found(k)], ['sync'],
-        ...(left ? N(`（千年前のミドリナ地方の、より道の手紙は、あと${left}通）`) : N('（千年前のミドリナ地方の、より道の時をこえる手紙を、全部見つけた！）')),
+        ...(left ? N(`（千年前のミドリナ地方の、寄り道の手紙は、あと${left}通）`) : N('（千年前のミドリナ地方の、寄り道の時をこえる手紙を、全部見つけた！）')),
       ],
       [],
     ]],

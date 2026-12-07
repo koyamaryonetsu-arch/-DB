@@ -30,15 +30,15 @@
 //   完全オートは 投げない（かまれ つづけて 勝てない）
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数で 合わせる（few・solo・monK）は 第2章 第1幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { C11A_STARS, C11A_HEAD, C11A_CHEST, C11A_TAIL, C11A_CAPTAIN, SHARK_NAME, CAPTAIN_SHORT } from './data/monsters-c11a.js?v=d60d64b3ee65';
-import { TOKEI_NAGE } from './data/abilities-c11a.js?v=d60d64b3ee65';
-import { C11A_B as C11A } from './maps/c11a-flags.js?v=d60d64b3ee65';
-import { SONG } from './data/abilities-c9d.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
-import { atbRate } from './battle.js?v=d60d64b3ee65';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { C11A_STARS, C11A_HEAD, C11A_CHEST, C11A_TAIL, C11A_CAPTAIN, SHARK_NAME, CAPTAIN_SHORT } from './data/monsters-c11a.js?v=5fb965d8d3bd';
+import { TOKEI_NAGE } from './data/abilities-c11a.js?v=5fb965d8d3bd';
+import { C11A_B as C11A } from './maps/c11a-flags.js?v=5fb965d8d3bd';
+import { SONG } from './data/abilities-c9d.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
+import { atbRate } from './battle.js?v=5fb965d8d3bd';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=5fb965d8d3bd';
 
 export { TOKEI_NAGE };
 export const FANG = 'm11b_fang';
@@ -145,7 +145,7 @@ function setupBeast(b, stars, lines) {
   const rv = c11aConf(C11A_HEAD, b).revive > 0;
   lines.push(
     '夜空の星座が、光の線でつながって…大きなけもののすがたになって、下りてきた！',
-    rv ? '（3つの星が、光の線でつながっている…。1つだけたおしても、だいじょうぶかな…？）' : '（あたま・むね・しっぽの、3つの星だ！あたまが、うなったら、かみつきに気をつけよう）',
+    rv ? '（3つの星が、光の線でつながっている…。1つだけたおしても、大丈夫かな…？）' : '（あたま・むね・しっぽの、3つの星だ！あたまが、うなったら、かみつきに気をつけよう）',
   );
 }
 
@@ -171,7 +171,7 @@ function setupPirate(b, cap, lines) {
     `${cap.name}「門を通る者からは、光をいただく。それが、おれさまの仕事だ！」`,
     'チク、タク、チク、タク…。どこからか、時計の音が近づいてくる…。',
     `${CAPTAIN_SHORT}「ひっ…！こ、こんな時計、いらん！」`,
-    `${CAPTAIN_SHORT}は、目ざまし時計を、${t.name}に投げつけた！（チク・タク　あと${k.n}）`,
+    `${CAPTAIN_SHORT}は、目覚まし時計を、${t.name}に投げつけた！（チク・タク　あと${k.n}）`,
     cf.bite.ally >= 0.5
       ? `（時計が0になった時に持っていると、${SHARK_NAME}にかまれる…！）`
       : `（「時計を投げる」で、${CAPTAIN_SHORT}に投げ返そう！0になった時に${CAPTAIN_SHORT}が持っていると、${SHARK_NAME}にかまれて、目を回す！）`,
@@ -201,7 +201,7 @@ export function c11GlowStar(b, ev) {
   if (!(dmg > 0) || !t.alive) return null;
   t.hp = Math.max(0, t.hp - dmg);
   const lines = post(ev);
-  lines.push(`スピカの「ながれ星」！小さな星が、${t.name}にふりそそいだ！${t.name}に${dmg}のダメージ！`);
+  lines.push(`スピカの「流れ星」！小さな星が、${t.name}にふりそそいだ！${t.name}に${dmg}のダメージ！`);
   ev.results = ev.results || [];
   ev.results.push({ id: t.id, dmg, element: 'light' });
   ev.upd.push(t);
@@ -361,7 +361,7 @@ function bite(b, k, ev, but = null) {
   if (k.holder === 'cap') {
     st.capBites++;
     const dmg = Math.max(1, Math.round(cap.maxHp * cf.bite.cap));
-    lines.push(`チク、タク…ジリリリリ！海の中から${SHARK_NAME}がとび出して、${CAPTAIN_SHORT}にガブリとかみついた！`);
+    lines.push(`チク、タク…ジリリリリ！海の中から${SHARK_NAME}が飛び出して、${CAPTAIN_SHORT}にガブリとかみついた！`);
     if (dmg >= cap.hp) {
       cap.hp = 1;
       bossDown(b, cap, ev);
@@ -369,7 +369,7 @@ function bite(b, k, ev, but = null) {
     }
     cap.hp -= dmg;
     (ev.results = ev.results || []).push({ id: cap.id, dmg });
-    lines.push(`${CAPTAIN_SHORT}に${dmg}のダメージ！`, `${CAPTAIN_SHORT}「ひいぃぃっ！」…目を回している！（今なら、こうげきがよく通る！）`);
+    lines.push(`${CAPTAIN_SHORT}に${dmg}のダメージ！`, `${CAPTAIN_SHORT}「ひいぃぃっ！」…目を回している！（今なら、攻撃がよく通る！）`);
     st.dizzy = Math.max(st.dizzy, cf.bite.dizzy);
     st.anchorReady = false;
     st.anchorAim = null;
@@ -388,7 +388,7 @@ function bite(b, k, ev, but = null) {
     const guard = !!t.defending;
     if (guard) st.biteGuards++;
     const dmg = Math.max(1, Math.round(t.maxHp * cf.bite.ally * (guard ? cf.bite.guardCut : 1)));
-    lines.push(`チク、タク…ジリリリリ！海の中から${SHARK_NAME}がとび出して、${t.name}にガブリとかみついた！`);
+    lines.push(`チク、タク…ジリリリリ！海の中から${SHARK_NAME}が飛び出して、${t.name}にガブリとかみついた！`);
     if (guard) lines.push(`${t.name}は、身を守っていた！`);
     // サメの かみつきは 守りや 作戦に よらない（最大HPの わりあい。防御で 半分）
     const real = Math.min(t.hp, dmg);
@@ -402,7 +402,7 @@ function bite(b, k, ev, but = null) {
   }
   k.aim = pickAim(b, but);
   const aim = b.get(k.aim);
-  lines.push(`${SHARK_NAME}は、時計をぺっとはき出した。${CAPTAIN_SHORT}が、それを拾った…！${aim ? `（つぎは、${aim.name}に投げるつもりだ！）` : ''}`);
+  lines.push(`${SHARK_NAME}は、時計をぺっと吐き出した。${CAPTAIN_SHORT}が、それを拾った…！${aim ? `（つぎは、${aim.name}に投げるつもりだ！）` : ''}`);
 }
 // 船長が 時計を 投げる 相手（つぎの 番が いちばん 遠い 人を ねらう ことが 多い。時計を 持って いない 人から）
 //   第101回 見直し: 時計は「えらんで いる 人」（人が 動かす 仲間 … b.humans()）に 投げる。人が みんな たおれて いる・
@@ -521,7 +521,7 @@ function pirateTurn(b, c, ev, stuck) {
     const k = { no: 1, holder: 'cap', n: startCount(b) + cf.twoPlus, wound: false, aim: pickAim(b) };
     st.clocks.push(k);
     const aim = b.get(k.aim);
-    ev.lines.push(`${CAPTAIN_SHORT}「ぐぬぬ…こうなったら、時計を2つだ！」`, `${CAPTAIN_SHORT}は、2つめの目ざまし時計を取り出した！${aim ? `（つぎは、${aim.name}に投げるつもりだ！）` : ''}`);
+    ev.lines.push(`${CAPTAIN_SHORT}「ぐぬぬ…こうなったら、時計を2つだ！」`, `${CAPTAIN_SHORT}は、2つめの目覚まし時計を取り出した！${aim ? `（つぎは、${aim.name}に投げるつもりだ！）` : ''}`);
     ev.c11aTwo = { id: c.id };
     ev.warn = true;
   }
@@ -550,7 +550,7 @@ function spitOut(b, ev) {
     if (k.holder != null) continue;
     Object.assign(k, { holder: 'cap', n: startCount(b), wound: false, aim: pickAim(b) });
     const aim = b.get(k.aim);
-    ev.lines.push(`${SHARK_NAME}が、時計をぺっとはき出した。${CAPTAIN_SHORT}は、ふらふらしながら、それを拾った…。${aim ? `（つぎは、${aim.name}に投げるつもりだ！）` : ''}`);
+    ev.lines.push(`${SHARK_NAME}が、時計をぺっと吐き出した。${CAPTAIN_SHORT}は、ふらふらしながら、それを拾った…。${aim ? `（つぎは、${aim.name}に投げるつもりだ！）` : ''}`);
     ev.c11aSpit = { aim: k.aim };
   }
 }
@@ -564,7 +564,7 @@ export function c11aEffect(b, c, a, eff, ev) {
     case 'c11aThrow': throwClock(b, c, ev); return true;
     case 'c11aAnchor': anchor(b, c, ev); return true;
     case 'c11aDizzy': {
-      ev.lines.push(`${CAPTAIN_SHORT}は、目を回して、ふらふらしている…。（今のうちだ！こうげきが、よく通る！）`);
+      ev.lines.push(`${CAPTAIN_SHORT}は、目を回して、ふらふらしている…。（今のうちだ！攻撃が、よく通る！）`);
       ev.c11aDizzy = { id: c.id, left: b.c11a?.dizzy || 0 };
       ev.upd.push(c);
       return true;
@@ -634,7 +634,7 @@ function pass(b, c, ev) {
   if (early) st.early++;
   k.holder = 'cap';
   k.aim = pickAim(b, c.id);
-  ev.lines.push(`${c.name}は、目ざまし時計を、${cap?.name || '船長'}に投げ返した！（チク・タク　あと${Math.max(0, k.n - (st.freeze > 0 ? 0 : 1))}）`);
+  ev.lines.push(`${c.name}は、目覚まし時計を、${cap?.name || '船長'}に投げ返した！（チク・タク　あと${Math.max(0, k.n - (st.freeze > 0 ? 0 : 1))}）`);
   post(ev).push(`${CAPTAIN_SHORT}「わ、わわっ！？」`);
   ev.c11aPass = { id: c.id, ok: true, no: k.no, n: k.n, aim: k.aim, early };
   ev.upd.push(c);
@@ -661,7 +661,7 @@ function throwClock(b, c, ev, inline = false) {
   k.fresh = true;
   st.throws++;
   if (!inline) ev.fx = { type: 'ability', anim: 'c11p_throw', actor: c.id, targets: [t.id], side: 'enemy' };
-  ev.lines.push(`${CAPTAIN_SHORT}は、目ざまし時計を、${t.name}に投げつけた！（チク・タク　あと${k.n}）`);
+  ev.lines.push(`${CAPTAIN_SHORT}は、目覚まし時計を、${t.name}に投げつけた！（チク・タク　あと${k.n}）`);
   ev.c11aThrow = { id: c.id, to: t.id, no: k.no, n: k.n };
   ev.warn = true;
   ev.upd.push(c, t);

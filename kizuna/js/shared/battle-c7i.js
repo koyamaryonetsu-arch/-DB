@@ -20,16 +20,16 @@
 // ・知っている 人（シミュレーター tools/sim-ch7.mjs。b.knowsCh6）: のろい・いきの 前に 身を 守る（b.c6NoGuard … しない）／
 //   いばらのかべが ある 間は かべを 先に こわす（炎の 技が あれば 炎。b.c7iNoThorn … しない）／
 //   ねらわれたら、ブーメランの 前に 身を 守って はね返す（b.c7iNoGuardAim … しない）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { C7_WITCH, C7_THORN, C7_SHADOW, DRAGON_ACTIONS } from './data/monsters-c7i.js?v=d60d64b3ee65';
-import { BUFF_ACTS } from './buff-acts.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { C7_WITCH, C7_THORN, C7_SHADOW, DRAGON_ACTIONS } from './data/monsters-c7i.js?v=5fb965d8d3bd';
+import { BUFF_ACTS } from './buff-acts.js?v=5fb965d8d3bd';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
-import { AUTO_GUARD } from './battle-ch6.js?v=d60d64b3ee65';
+import { atbRate } from './battle.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
+import { AUTO_GUARD } from './battle-ch6.js?v=5fb965d8d3bd';
 // 第2部 第8章 第1幕: オウムのイアゴン（オウムがえし）・大臣ジャハール（さいみんじゅつ → とぐろ → ランプ）。battle-c8a.js
-import { setupC8a, c8aTurnStart, c8aEffect, c8aPlan, c8aPub, c8aDamage, c8aKill } from './battle-c8a.js?v=d60d64b3ee65';
+import { setupC8a, c8aTurnStart, c8aEffect, c8aPlan, c8aPub, c8aDamage, c8aKill } from './battle-c8a.js?v=5fb965d8d3bd';
 
 export { C7_WITCH, C7_THORN, C7_SHADOW };
 export const CURSE = 'm7m_curse';
@@ -81,11 +81,11 @@ export function setupC7i(b) {
       e.c7mal = { dragon: false, left: witchConf(e).curse.every, down: 0, curses: 0, breaths: 0, breaks: 0, burnt: false };
       // がめんへ（pub）: いばらのかべも 魔女の ようすを 見る
       for (const s of b.enemies) if (isThorn(s)) s.c7m = e.c7mal;
-      lines.push(`${e.name}の前に、黒いいばらのかべが、ぐんぐんのびていく…！`, '（いばらのかべがある間は、魔女にダメージがとどきにくい。炎でよくもえそうだ…！）');
+      lines.push(`${e.name}の前に、黒いいばらのかべが、ぐんぐんのびていく…！`, '（茨のかべがある間は、魔女にダメージがとどきにくい。炎でよくもえそうだ…！）');
     }
     if (conf.kind === 'shade') {
       e.c7shade = { left: aimEvery(e), aims: [], lead: 0, daze: false, marks: 0, throws: 0, reflects: 0, hits: 0 };
-      lines.push(`${e.name}が、黒いブーメランを、くるくる回している…`, '（ねらわれた人は、身を守ると、ブーメランをはね返せそうだ…！）');
+      lines.push(`${e.name}が、黒いブーメランを、くるくる回している…`, '（ねらわれた人は、身を守ると、ブーメランを跳ね返せそうだ…！）');
     }
   }
   if (lines.length) b.emit({ t: 'msg', lines, dur: 1300 });
@@ -114,10 +114,10 @@ function witchTurn(b, c, ev, stuck) {
       th.atb = 0;
       const k = b.killed.lastIndexOf(th.species);
       if (k >= 0) b.killed.splice(k, 1);
-      ev.lines.push(`${c.name}の前に、また、いばらのかべがのびてきた…！`);
+      ev.lines.push(`${c.name}の前に、また、茨のかべがのびてきた…！`);
       ev.c7iRegrow = { id: c.id, thorn: th.id };
       ev.upd.push(th);
-    } else ev.lines.push(`（いばらが、また、のびようとしている…あと${w.down}回）`);
+    } else ev.lines.push(`（茨が、また、のびようとしている…あと${w.down}回）`);
   }
   if (c.telegraph) return;
   if (!w.dragon) {
@@ -131,7 +131,7 @@ function witchTurn(b, c, ev, stuck) {
       if (!stuck) c.telegraph = CURSE;
     } else {
       w.left--;
-      if (w.left === 1) ev.lines.push(`${c.name}の糸車が、からからと回り出した…！`, '（次にマレフィナが動くと、百年ねむりののろい…！身を守れ！）');
+      if (w.left === 1) ev.lines.push(`${c.name}の糸車が、からからと回り出した…！`, '（次にマレフィナが動くと、百年ねむりの呪い…！身を守れ！）');
       ev.c7iCurse = { id: c.id, left: w.left, every: wc.curse.every };
     }
     ev.upd.push(c);
@@ -189,7 +189,7 @@ function shadeTurn(b, c, ev, stuck) {
     s.left = aimEvery(c);
     s.marks++;
     const names = picks.map((x) => x.name).join('と');
-    ev.lines.push(`${c.name}の黒いひとみが、${names}をとらえた…！`, `（${names}がねらわれた！ブーメランが来る前に身を守ると、はね返せる！）`);
+    ev.lines.push(`${c.name}の黒いひとみが、${names}をとらえた…！`, `（${names}がねらわれた！ブーメランが来る前に身を守ると、跳ね返せる！）`);
     ev.c7iMark = { id: c.id, who: s.aims.slice(), lead: s.lead };
     ev.warn = true;
     ev.upd.push(c, ...picks);
@@ -228,7 +228,7 @@ function curse(b, c, ev) {
     }
     if (b.tryStatus(c, t, { status: 'sleep', chance: 1, turns: wc.curse.turns, quiet: true }, ev)) slept.push(t);
   }
-  if (safe.length) ev.lines.push(`${safe.map((x) => x.name).join('と')}は、身を守って、のろいをはね返した！`);
+  if (safe.length) ev.lines.push(`${safe.map((x) => x.name).join('と')}は、身を守って、呪いを跳ね返した！`);
   if (w) w.curses++;
   ev.c7iSleep = { id: c.id, slept: slept.map((x) => x.id), safe: safe.map((x) => x.id) };
   ev.warn = true;
@@ -248,7 +248,7 @@ function transform(b, c, ev) {
   c.atk = Math.round(c.atk * (wc.dragon.atk ?? 1));
   c.speed = (c.speed || 1) * (wc.dragon.speed ?? 1);
   ev.fx = { type: 'ability', anim: 'a7m_transform', actor: c.id, targets: [c.id], side: 'enemy' };
-  ev.lines.push('マレフィナの体を、みどりのほのおがつつみこんだ…！', 'マレフィナは、大きな黒い竜に姿をかえた！');
+  ev.lines.push('マレフィナの体を、みどりの炎がつつみこんだ…！', 'マレフィナは、大きな黒い竜に姿をかえた！');
   const th = thornOf(b);
   if (th?.alive) {
     th.alive = false;
@@ -305,7 +305,7 @@ function throwAt(b, c, ev) {
     if (!c.alive) break;
     if (t.defending) {
       back.push(t);
-      ev.lines.push(`${t.name}は、身を守って、かげブーメランをはね返した！`);
+      ev.lines.push(`${t.name}は、身を守って、かげブーメランを跳ね返した！`);
       const dmg = Math.max(1, Math.round(c.maxHp * (sc.reflect ?? 0.05)));
       b.damage(t, c, dmg, ev, { element: 'phys' });
       reflected++;
@@ -328,7 +328,7 @@ function throwAt(b, c, ev) {
     // ふらつく: 次の 番は 動けない・守りが 下がる
     if (s && sc.daze) s.daze = true;
     c.debuffs.def = { mult: sc.stagger ?? 0.8, lv: 1, left: BUFF_ACTS };
-    (ev.postLines = ev.postLines || []).push(`${c.name}は、はね返されたブーメランに当たって、ふらついた！（守りが下がった）`);
+    (ev.postLines = ev.postLines || []).push(`${c.name}は、跳ね返されたブーメランに当たって、ふらついた！（守りが下がった）`);
   }
   ev.c7iThrow = { id: c.id, back: back.map((x) => x.id), hit: hit.map((x) => x.id) };
   ev.warn = !!hit.length;
@@ -350,7 +350,7 @@ export function c7iDamage(b, c, t, dmg, info, ev) {
     dmg = Math.max(1, Math.round(dmg * wc.thorn.cut));
     if (!ev.c7iCut) {
       ev.c7iCut = true;
-      (ev.postLines = ev.postLines || []).push('いばらのかべにはばまれて、ダメージが小さくなった…！');
+      (ev.postLines = ev.postLines || []).push('茨のかべにはばまれて、ダメージが小さくなった…！');
     }
   }
   const floor = Math.ceil(t.maxHp * wc.p2At) - 1;

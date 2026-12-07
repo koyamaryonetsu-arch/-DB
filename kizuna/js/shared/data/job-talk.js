@@ -14,13 +14,13 @@ export function jobAskText(jobName, mate = null) {
 
 // 第33回: 職業に ついた ときの ひとこと（1行。新しい 職業だけ。ない 職業は 何も 足さない）
 export const JOB_SAY = {
-  magician: '「タネも仕かけもございません！」',
+  magician: '「タネも仕掛けもございません！」',
   kaito: '「予告状は、もうとどけたよ」',
   kaito_kid: '「レディース・エーン・ジェントルメーン！」',
   wizard_student: '「入学のしるしに、つえをもらった！」',
   harry: '「おでこのきずが、ちくっといたんだ…」',
   homeroom_3b: '「さあ、授業を始めますよ」',
-  alchemist: '「両手を合わせて…れん成！」',
+  alchemist: '「両手を合わせて…錬成！」',
   state_alchemist: '「国のしるし、銀時計をもらった！」',
   fullmetal: '「だれがチビだって！？」',
   sailor_soldier: '「メイクアップ！」',
@@ -46,7 +46,7 @@ export const JOB_SAY = {
   cosmic_okan: '「宇宙のはてまで、見てるからね！」',
   chaos_creator: '「こわして、作る。それが世界だ」',
   dream_stadium: '「スタジアム行き、まもなく発車します！」',
-  weather_god: '「あしたの天気は、わたしが決める！」',
+  weather_god: '「明日の天気は、わたしが決める！」',
   // 第51回 C1（幻の職業）
   pirate_king: '「海賊王に、おれはなった！」',
   super_hero: '「雷と気、両方まとめて解き放つ！」',
@@ -71,7 +71,7 @@ export const JOB_SAY = {
   // 第66回 E1班
   koan_zero: '「この国は、ぼくが守る」',
   hyper_rescue: '「助けをまつ人の所へ、すぐ行くぞ！」',
-  top_streamer: '「登録者、1000万人とっぱ！」',
+  top_streamer: '「登録者、1000万人突破！」',
   triple_face: '「ぼくには、顔が3つある」',
   hikeshi_god: '「どんな火事も、まかせとけ！」',
   world_streamer: '「世界のみんな、見てるー？」',
@@ -95,12 +95,12 @@ Object.assign(JOB_SAY, {
   hanyo_boy: '「へっ、おれのつめをなめるなよ！」',
   tessaiga_user: '「この刀、おれにしかぬけねえ！」',
   inuyasha: '「行くぜ、鉄さいが！」',
-  bakuryuha: '「まとめて、はね返してやる！」',
+  bakuryuha: '「まとめて、跳ね返してやる！」',
 });
 // 第82回 B班: YAIBA の 系統（jobs-r82b.js）
 Object.assign(JOB_SAY, {
   samurai_kid: '「天下一のサムライになるぞ！」',
-  raijin_sword: '「雷神けんよ、力をかせ！」',
+  raijin_sword: '「雷神剣よ、力をかせ！」',
   yaiba: '「どの玉で切ってやろうか！」',
   ryujin_samurai: '「7つの玉が、そろったぞ！」',
 });
@@ -108,7 +108,7 @@ Object.assign(JOB_SAY, {
 Object.assign(JOB_SAY, {
   elem_teacher: '「わたしの生徒は、わたしが守る！」',
   nube: '「おにの手よ、生徒を守れ！」',
-  jigoku_sensei: '「先生は、ぜったい負けない！」',
+  jigoku_sensei: '「先生は、絶対負けない！」',
 });
 // 第83回 A班: 封神演義の 系統（jobs-r83a.js）
 Object.assign(JOB_SAY, {
@@ -121,7 +121,7 @@ Object.assign(JOB_SAY, {
 Object.assign(JOB_SAY, {
   musabetsu_student: '「無差別格闘流は、なんでもありだ！」',
   ranma: '「水でもお湯でも、かかってこい！」',
-  hiryu_master: '「竜巻よ、空までまい上がれ！」',
+  hiryu_master: '「竜巻よ、空まで舞い上がれ！」',
 });
 // 第84回 A班: 幽☆遊☆白書の 系統（jobs-r84a.js）
 Object.assign(JOB_SAY, {
@@ -150,11 +150,11 @@ Object.assign(JOB_SAY, {
 
 // 第86回 A班: 幻の職業 2つ（jobs-r86a.js）
 Object.assign(JOB_SAY, {
-  yokai_bridge: '「人もようかいも、おれが守ってやる！」',
+  yokai_bridge: '「人も妖怪も、おれが守ってやる！」',
   ryujin_kenshi: '「雷の竜、火の竜、力をかしてくれ！」',
 });
 // 第98回: きずなの職業（data/jobs-r98-*.js の say。一覧は kizuna.js）
-import { kizunaMap } from './kizuna.js?v=d60d64b3ee65';
+import { kizunaMap } from './kizuna.js?v=5fb965d8d3bd';
 Object.assign(JOB_SAY, kizunaMap('say'));
 // 男の子（look.body が 1 で ない）の ときの ひとこと（タキシード仮面ふう。shared/ability-label.js）
 export const JOB_SAY_MASC = {

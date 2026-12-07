@@ -5,9 +5,9 @@
 // ・時間は ms（エフェクトの 時計。たたかいの 速さは Effects.tempo が かけるので、ここでは 気に しない）
 // ・へんじ（return）は「あたる 時間（ms）」。つぎの えんしゅつを その 時間に あわせて ならべられる
 // つかいかたは docs/plan-r48-fx-engine.md の「エンジンの使い方」。
-import { makeCanvas, hexToRgb } from './pixel.js?v=d60d64b3ee65';
+import { makeCanvas, hexToRgb } from './pixel.js?v=5fb965d8d3bd';
 // 第72回: 竜の紋章の かたち（ためる オーラ crest）
-import { drawDragonCrest, crestSimple } from './crest-shapes.js?v=d60d64b3ee65';
+import { drawDragonCrest, crestSimple } from './crest-shapes.js?v=5fb965d8d3bd';
 
 const TAU = Math.PI * 2;
 export const rnd = (a, b) => a + Math.random() * (b - a);

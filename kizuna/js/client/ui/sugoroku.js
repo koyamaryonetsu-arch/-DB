@@ -6,25 +6,25 @@
 //   十字キー・A・B: ボタンを えらぶ（ui/padnav.js）。A で 決定・B で 閉じる（ことばは A・B・タップで すすむ）
 // 第50回 D2: 豪華な えんしゅつ（render/sugoroku.js）・すごろくの 音（sfx-sugoroku.js）・あたらしい マス（ルーレット・宝探し・
 //   すごろく商人・おみやげ・応援・落とし穴）・ゴールの 景品を 1つずつ 見せる。うごいて いる ときに タップ／A で 早おくり
-import { el } from './dom.js?v=d60d64b3ee65';
-import { itemInfo } from './counter.js?v=d60d64b3ee65';
-import { request } from './shop.js?v=d60d64b3ee65';
-import { padNav } from './padnav.js?v=d60d64b3ee65';
-import { CasinoCounter, casinoShell, fmt, sendClose, helpBox } from './casino.js?v=d60d64b3ee65';
-import { celebrate, stopFx } from './casino-fx.js?v=d60d64b3ee65';
-import { boardIconURL } from '../render/boards.js?v=d60d64b3ee65';
-import { iconURL, symbolURL } from '../render/casino.js?v=d60d64b3ee65';
-import { SgBoardView, SQ_LOOK, dieURL } from '../render/sugoroku.js?v=d60d64b3ee65';
-import { sgSound } from '../sfx-sugoroku.js?v=d60d64b3ee65';
-import { rareNameHtml } from './rarity.js?v=d60d64b3ee65';
-import { monsterCanvas } from '../render/monsters.js?v=d60d64b3ee65';
-import { playerSprite } from '../field.js?v=d60d64b3ee65';
-import { shownEquip } from '../../shared/look-equip.js?v=d60d64b3ee65';
-import { ITEMS } from '../../shared/data/items.js?v=d60d64b3ee65';
-import { MONSTERS } from '../../shared/data/monsters.js?v=d60d64b3ee65';
-import { itemCount } from '../../shared/stats.js?v=d60d64b3ee65';
-import { coinsOf, medalsHeld } from '../../shared/data/casino.js?v=d60d64b3ee65';
-import { BOARD_BY_ID, DICE, TICKET_ITEM, SQ_NAME, squareText, WHEEL } from '../../shared/data/sugoroku.js?v=d60d64b3ee65';
+import { el } from './dom.js?v=5fb965d8d3bd';
+import { itemInfo } from './counter.js?v=5fb965d8d3bd';
+import { request } from './shop.js?v=5fb965d8d3bd';
+import { padNav } from './padnav.js?v=5fb965d8d3bd';
+import { CasinoCounter, casinoShell, fmt, sendClose, helpBox } from './casino.js?v=5fb965d8d3bd';
+import { celebrate, stopFx } from './casino-fx.js?v=5fb965d8d3bd';
+import { boardIconURL } from '../render/boards.js?v=5fb965d8d3bd';
+import { iconURL, symbolURL } from '../render/casino.js?v=5fb965d8d3bd';
+import { SgBoardView, SQ_LOOK, dieURL } from '../render/sugoroku.js?v=5fb965d8d3bd';
+import { sgSound } from '../sfx-sugoroku.js?v=5fb965d8d3bd';
+import { rareNameHtml } from './rarity.js?v=5fb965d8d3bd';
+import { monsterCanvas } from '../render/monsters.js?v=5fb965d8d3bd';
+import { playerSprite } from '../field.js?v=5fb965d8d3bd';
+import { shownEquip } from '../../shared/look-equip.js?v=5fb965d8d3bd';
+import { ITEMS } from '../../shared/data/items.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../../shared/data/monsters.js?v=5fb965d8d3bd';
+import { itemCount } from '../../shared/stats.js?v=5fb965d8d3bd';
+import { coinsOf, medalsHeld } from '../../shared/data/casino.js?v=5fb965d8d3bd';
+import { BOARD_BY_ID, DICE, TICKET_ITEM, SQ_NAME, squareText, WHEEL } from '../../shared/data/sugoroku.js?v=5fb965d8d3bd';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const DIR = (b, from, to) => {
@@ -186,7 +186,7 @@ async function howTo(ct) {
     'さいころをふれる回数には、かぎりがあります。\nなくなると、そこでおしまい。それまでに手に入れた物は持って帰れます。',
     'マスには、ゴールド・道具・宿屋・わな・前へ／後ろへ・？？？などがあります。\n？？？は、止まった時のおたのしみ！',
     '宝の地図をたくさんクリアすると、大きなすごろくがあらわれます。\n分かれ道・戦い・ワープ・スイッチ・ボス・宝部屋・お店…\n上のすごろくほど、しかけもいっぱい！',
-    'ボーナスチャンス・ルーレット・宝探し・すごろく商人・\n魔物のおみやげ・家族のおうえん・落とし穴の下の地下の道…\nたのしいマスもたくさん！ゴールの景品もすごいですよ。',
+    'ボーナスチャンス・ルーレット・宝探し・すごろく商人・\n魔物のおみやげ・家族の応援・落とし穴の下の地下の道…\nたのしいマスもたくさん！ゴールの景品もすごいですよ。',
     'うごいているときに画面をタップするか、Aボタンをおすと、\nはやおくりできます。',
     '戦いのマスでは、本当に魔物と戦います。\n負けるとすごろくは終わりですが、お金はへりません。',
   ];
@@ -593,12 +593,12 @@ function boardScreen(game, info) {
       const s = summary;
       extra.innerHTML = '';
       const L = [];
-      const why = { goal: 'ゴール！', rolls: 'さいころがなくなった', lose: '力つきた', quit: 'とちゅうでやめた' }[s.reason] || '';
+      const why = { goal: 'ゴール！', rolls: 'さいころがなくなった', lose: '力尽きた', quit: 'とちゅうでやめた' }[s.reason] || '';
       L.push(el('div', { class: 'gold sg-sumhead', text: `けっか: ${why}` }));
       L.push(el('div', { text: `ゴールド +${fmt(s.gold)}G${s.coins ? `／コイン +${fmt(s.coins)}枚` : ''}` }));
       for (const [id, n] of s.got || []) L.push(el('div', { class: s.prizes?.includes(id) ? 'gold' : '', text: `${ITEMS[id]?.name || id}${n > 1 ? ` ×${n}` : ''}` }));
       extra.append(el('div', { class: 'sg-sum scroll' }, ...L));
-      setMsg(s.reason === 'goal' ? 'おめでとう！\n景品はふくろに入れておいたよ。' : 'おつかれさま！\n手に入れた物は、ふくろに入っているよ。');
+      setMsg(s.reason === 'goal' ? 'おめでとう！\n景品は袋に入れておいたよ。' : 'おつかれさま！\n手に入れた物は、袋に入っているよ。');
       renderHud();
       renderControls();
     };

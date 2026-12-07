@@ -17,9 +17,9 @@
 // ■ オート（ai.js の decideAlly から r82bPlan）: 弱点が 分かって いれば その 玉に・分からなければ 雷の まま・
 //   雷の 天気なら 雷（天気の 倍率も 数える）。かみなり雲は 味方の 天気が ない ときだけ（天候の 職業の 天気を 上書きしない）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { ELEMENT_NAMES } from './data/abilities.js?v=d60d64b3ee65';
-import { weatherMult, WEATHER_UP } from './battle-weather.js?v=d60d64b3ee65';
-import { YB_TAMAGAE_ATB } from './data/abilities-r82b.js?v=d60d64b3ee65';
+import { ELEMENT_NAMES } from './data/abilities.js?v=5fb965d8d3bd';
+import { weatherMult, WEATHER_UP } from './battle-weather.js?v=5fb965d8d3bd';
+import { YB_TAMAGAE_ATB } from './data/abilities-r82b.js?v=5fb965d8d3bd';
 
 // 玉の 表（ならびは 玉がえの メニューの じゅん）。金色の玉は 七つ玉の 1回と きょだい化だけ（玉がえでは えらばない）
 export const TAMA = {
@@ -81,7 +81,7 @@ export function r82bPhys(b, c, a, cmd, ev, powMult, targets) {
       ts = all;
       target = 'enemies';
       rest.mult = (rest.mult ?? 1) * KYODAI_SPREAD;
-      ev.lines.push('きょだい化した大きな刀が、敵全体にとどいた！');
+      ev.lines.push('巨大化した大きな刀が、敵全体にとどいた！');
     }
   }
   if (yb === 'strike') return strike(b, c, { ...a, target }, rest, balls || [], weakBonus || 1, ev, powMult, ts, again);
@@ -116,7 +116,7 @@ const ballOk = (t, el) => (t.resist?.[el] ?? 1) !== 0 && t.arArmor !== el;
 // 四つ玉斬り・七つ玉: 玉の 属性で 1回ずつ
 function strike(b, c, a, eff, balls, weakBonus, ev, powMult, ts, again = null) {
   ev.fx = { type: 'ability', anim: a.anim, actor: c.id, targets: ts.map((t) => t.id), side: c.side, element: balls[0], balls };
-  ev.lines.push(`${balls.map((el) => TAMA[el]?.mark || '').join('・')}の玉を、つぎつぎにはめかえて切りつけた！`);
+  ev.lines.push(`${balls.map((el) => TAMA[el]?.mark || '').join('・')}の玉を、次々にはめかえて切りつけた！`);
   const { hits, ...one } = eff;
   let weak = 0;
   const skipped = new Set();
@@ -173,7 +173,7 @@ export function r82bEffect(b, c, a, eff, ev, cmd) {
     }
     case 'kyodai': {
       c.kyodai = { left: eff.left || 4 };
-      ev.lines.push(`${c.name}は、きょだい化した！剣の技が、敵全体にとどく！`);
+      ev.lines.push(`${c.name}は、巨大化した！剣の技が、敵全体にとどく！`);
       ev.upd.push(c);
       return true;
     }

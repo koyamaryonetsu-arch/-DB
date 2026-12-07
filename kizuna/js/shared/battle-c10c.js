@@ -25,16 +25,16 @@
 //   HPが end（3わり）に なると 戦いが 終わる（ひざを つく。たおれない。経験値と 品は もらえる）
 //   自動の 仲間は、人が えらんで いる 時は 味方を 強く する 技を ひかえる（完全オートは ふだん どおり 使って 食べられる）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の c10Pick。魔物の 仲間は 半人ぶん・仲間なしの 2人／3人は bare）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { DUAL_TECHS } from './data/dual.js?v=d60d64b3ee65';
-import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=d60d64b3ee65';
-import { UTSURU } from './data/abilities-c10c.js?v=d60d64b3ee65';
-import { C10C_B as C10C } from './maps/c10c-flags.js?v=d60d64b3ee65';
-import { TERU } from './data/abilities-c9b.js?v=d60d64b3ee65';
-import { SONG } from './data/abilities-c9d.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { DUAL_TECHS } from './data/dual.js?v=5fb965d8d3bd';
+import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=5fb965d8d3bd';
+import { UTSURU } from './data/abilities-c10c.js?v=5fb965d8d3bd';
+import { C10C_B as C10C } from './maps/c10c-flags.js?v=5fb965d8d3bd';
+import { TERU } from './data/abilities-c9b.js?v=5fb965d8d3bd';
+import { SONG } from './data/abilities-c9d.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=5fb965d8d3bd';
 
 export { UTSURU };
 export const BOLT = 'm10k_bolt';
@@ -47,7 +47,7 @@ export const STILL = 'm10y_still';
 export const REWARD_LIT = 4;
 export const AUTO_EVERY = 3;
 // 石の 名前（左から）
-export const STONE_NAMES = ['左', 'まん中', '右'];
+export const STONE_NAMES = ['左', '真ん中', '右'];
 export const STONES = 3;
 
 const prim = (a) => (a?.effect?.type === 'multi' ? a.effect.parts?.[0] || {} : a?.effect || {});
@@ -168,9 +168,9 @@ function setupColonel(b, m, lines) {
     if (cf.move && !a.abilities.includes(UTSURU)) a.abilities = [UTSURU, ...a.abilities];
   });
   lines.push(
-    `${m.name}「ようこそ、空のいせきへ。むらさきの光の玉は、わが一族が、いただく。」`,
-    `${m.name}「この雷の石ばんの力、とくと見たまえ。」`,
-    cf.move ? '（足もとには、3つのうき石…！光った石には、雷が落ちるらしい。「うつる」で、ほかの石へにげよう！）' : '（足もとには、3つのうき石…！光った石には、雷が落ちるらしい。「防御」でそなえよう！）',
+    `${m.name}「ようこそ、空の遺跡へ。むらさきの光の玉は、わが一族が、いただく。」`,
+    `${m.name}「この雷の石板の力、とくと見たまえ。」`,
+    cf.move ? '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「うつる」で、ほかの石へにげよう！）' : '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「防御」でそなえよう！）',
   );
 }
 function setupAlgol(b, m, lines) {
@@ -184,7 +184,7 @@ function setupAlgol(b, m, lines) {
   b.c10c = { kind: 'algol', id: m.id, won: false, eats: 0, eaten: 0, healed: 0, veils: 0, clears: 0, rings: 0, blasts: 0, blastGuards: 0, stills: 0 };
   lines.push(
     `${m.name}「…返さない。これは、ぼくに、いる物だ。」`,
-    `${m.name}「きみたちの光も、ぜんぶ、もらう。」`,
+    `${m.name}「きみたちの光も、全部、もらう。」`,
     cf.eat.heal > 0 || cf.eat.atkUp > 0 ? '（アルゴルは、こちらの光を食べるらしい…！強くなる技を使うと、食べられてしまうかも…）' : '（アルゴルが音をかざしたら、大きな音が来る！「防御」か、スピカの「星のうた」で止めよう）',
   );
 }
@@ -226,7 +226,7 @@ export function c10cAfter(b, c, ev) {
   if (ev.c9bTeru && k.veil > 0) {
     k.veil = 0;
     st.clears++;
-    post(ev).push('スピカの光で、やみのとばりが、すうっとはれた！（こうげきが、また通る！）');
+    post(ev).push('スピカの光で、やみのとばりが、すうっとはれた！（攻撃が、また通る！）');
     ev.c10yClear = { id: m.id };
     ev.upd.push(m);
   }
@@ -308,7 +308,7 @@ function lightUp(b, c, ev, cf) {
   }
   for (const i of picked) S[i].lit = true;
   const names = picked.sort((x, y) => x - y).map(stoneName).join('と');
-  ev.lines.push(`${c.name}の石ばんが、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, cf.move ? `（次に、${names}へ、雷が落ちる！「うつる」で、光っていない石へにげよう！）` : `（次に、${names}へ、雷が落ちる！そこにいる人は「防御」でそなえよう！）`);
+  ev.lines.push(`${c.name}の石板が、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, cf.move ? `（次に、${names}へ、雷が落ちる！「うつる」で、光っていない石へにげよう！）` : `（次に、${names}へ、雷が落ちる！そこにいる人は「防御」でそなえよう！）`);
   // 石を くずす 前ぶれ（光って いない 石。くずれて いる 石が ない 時）
   if (st.crackAim === null && c.c10k.warns % cf.crack.every === 0 && !S.some((s) => s.broken > 0)) {
     const cand = S.map((s, i) => (s.lit ? -1 : i)).filter((i) => i >= 0);
@@ -417,7 +417,7 @@ function move(b, c, ev) {
   ev.lines.push(`${c.name}は、${stoneName(to)}へ、ぴょんととびうつった！`);
   if (S[to].lit) ev.lines.push(`（でも、${stoneName(to)}も光っている…！）`);
   else if (litStones(b).length) ev.lines.push('（光っていない石だ。雷は当たらない！）');
-  if (tightOf(b, c)) ev.lines.push(`${stoneName(to)}が、せまい！（3人いじょういると、こうげきが半分になる）`);
+  if (tightOf(b, c)) ev.lines.push(`${stoneName(to)}が、せまい！（3人以上いると、攻撃が半分になる）`);
   ev.c10kMove = { id: c.id, from, to, ok: true };
   ev.upd.push(...b.allies.filter((x) => x.alive), m);
 }
@@ -445,8 +445,8 @@ function bolt(b, c, ev) {
     k.weak = true;
     st.misses++;
     ev.lines.length = 0;
-    ev.lines.push(dazzled ? `スピカの光がまぶしくて、${c.name}の雷は、あさっての方へ落ちた！` : '大いなずまは、だれもいない石に落ちた！');
-    post(ev).push(`${c.name}「な、なぜだ…！」`, `（${c.name}は、うろたえている！今なら、こうげきがよく通る！）`);
+    ev.lines.push(dazzled ? `スピカの光がまぶしくて、${c.name}の雷は、あさっての方へ落ちた！` : '大稲妻は、だれもいない石に落ちた！');
+    post(ev).push(`${c.name}「な、なぜだ…！」`, `（${c.name}は、うろたえている！今なら、攻撃がよく通る！）`);
     ev.c10kMiss = { id: c.id, dazzled };
     ev.warn = true;
   } else {
@@ -487,7 +487,7 @@ function nearStone(b, i) {
 }
 function why(b, c, ev) {
   const k = c.c10k;
-  ev.lines.push(`${c.name}は、石ばんを、ぶんぶんふっている…（休んでいる！）`);
+  ev.lines.push(`${c.name}は、石板を、ぶんぶんふっている…（休んでいる！）`);
   if (k) k.weakEnd = true;
   ev.c10kWhy = { id: c.id };
   ev.upd.push(c);
@@ -543,7 +543,7 @@ function veil(b, c, ev) {
   k.veil = cf.veil.turns;
   st.veils++;
   ev.fx = { type: 'ability', anim: 'c10y_veil', actor: c.id, targets: b.aliveAllies().map((x) => x.id), side: 'enemy' };
-  post(ev).push(cf.veil.k < 1 ? '（暗くて、こうげきが半分しか通らない…！スピカの「てらす」なら、はらえるかも…！）' : '（やみのとばりが、ゆらゆらしている…）');
+  post(ev).push(cf.veil.k < 1 ? '（暗くて、攻撃が半分しか通らない…！スピカの「てらす」なら、はらえるかも…！）' : '（やみのとばりが、ゆらゆらしている…）');
   ev.c10yVeil = { id: c.id, turns: k.veil };
   ev.warn = true;
   ev.upd.push(c);
@@ -599,7 +599,7 @@ export function c10cDamage(b, c, t, dmg, info, ev) {
     dmg = Math.max(1, Math.round(dmg * cf.veil.k));
     if (ev && !ev.c10yVeilHit) {
       ev.c10yVeilHit = true;
-      post(ev).push('（やみのとばりで、こうげきが半分しか通らない…）');
+      post(ev).push('（やみのとばりで、攻撃が半分しか通らない…）');
     }
   }
   if (t.id !== st.id || !t.c10y) return dmg;
@@ -622,7 +622,7 @@ function bossDown(b, c, ev) {
     st.crackAim = null;
     if (ev) {
       post(ev).push(
-        `${c.name}の石ばんが、ぷすん…と、光らなくなった。`,
+        `${c.name}の石板が、ぷすん…と、光らなくなった。`,
         `${c.name}「…ば、ばかな。この私が、こんな子どもたちに…。」`,
         `${c.name}は、ぼうしをおさえて、しょんぼりと、すわりこんだ。`,
       );

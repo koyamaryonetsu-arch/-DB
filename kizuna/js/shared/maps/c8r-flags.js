@@ -18,7 +18,7 @@ export const C8R = {
 // ───── つばさごとの しるし（順は 自由。ためしを クリアすると つく。家族で 同時）─────
 export const WINGS = ['moon', 'fire', 'iron', 'ice'];
 export const WING_MARK = { moon: 'c8w_moon', fire: 'c8w_fire', iron: 'c8w_iron', ice: 'c8w_ice' };
-export const WING_NAME = { moon: '月のつばさ', fire: '青火のつばさ', iron: 'くろがねのつばさ', ice: '氷のつばさ' };
+export const WING_NAME = { moon: '月の翼', fire: '青火の翼', iron: 'くろがねのつばさ', ice: '氷の翼' };
 // その つばさの 勇者（ゲストの id・名前）
 export const WING_HERO = { moon: 'karim', fire: 'kai', iron: 'minamo', ice: 'rion' };
 export const HERO_NAME = { karim: 'カリム', kai: 'カイ', minamo: 'ミナモ', rion: 'リオン' };

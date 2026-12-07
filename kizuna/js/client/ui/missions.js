@@ -3,12 +3,12 @@
 //   ・画面を 大きく 使う まど 1まい（冒険のしおりと おなじ 考え。たて画面は 1列、よこ画面・PC は 2〜3列）
 //   ・キーボード・ゲームパッド（上下左右・決定・もどる）・タップの どれでも（dom.js の ListMenu）
 //   ・ひとりで遊ぶサイトでは「家族サーバーでいっしょに遊ぶと進みます」だけ（エラーに しない）
-import { el, ListMenu, esc, toast } from './dom.js?v=d60d64b3ee65';
-import './r78-mission-css.js?v=d60d64b3ee65';
-import { request } from './syncui.js?v=d60d64b3ee65';
+import { el, ListMenu, esc, toast } from './dom.js?v=5fb965d8d3bd';
+import './r78-mission-css.js?v=5fb965d8d3bd';
+import { request } from './syncui.js?v=5fb965d8d3bd';
 
 const OFFLINE_TEXT = '家族サーバーでいっしょに遊ぶと進みます';
-const HOW = '人間のキャラが2人いじょう、同じパーティーで遊んだ時だけ進む。ひとりの時は進まない。';
+const HOW = '人間のキャラが2人以上、同じパーティーで遊んだ時だけ進む。一人の時は進まない。';
 
 // サーバーに 聞く（ひとりモードでも この ブラウザの 世界が { offline: true } と こたえる）
 export async function fetchMissions(g, msg = { action: 'view' }) {
@@ -30,7 +30,7 @@ const rewardText = (r) => `${r.gold}G・${r.items.map((x) => `${x.name}×${x.n}`
 const pct = (a, b) => Math.round(Math.max(0, Math.min(1, b ? a / b : 0)) * 100);
 
 function missionHtml(x) {
-  const st = x.done ? (x.got ? '<span class="ms-tag got">受けとりずみ</span>' : '<span class="ms-tag ok">達成！</span>') : '';
+  const st = x.done ? (x.got ? '<span class="ms-tag got">受け取りずみ</span>' : '<span class="ms-tag ok">達成！</span>') : '';
   return `<div class="ms-top"><span class="ms-text">${esc(x.text)}</span>${st}</div>`
     + `<div class="ms-bar ${x.done ? 'done' : ''}"><i style="width:${pct(x.now, x.need)}%"></i></div>`
     + `<div class="ms-sub"><span class="ms-num">${x.now}/${x.need}</span>${x.mine ? `<span class="ms-mine">自分も${x.mine}</span>` : ''}</div>`
@@ -115,7 +115,7 @@ export function openMissions(menu) {
     function mainItems() {
       const items = [];
       if (!data) {
-        items.push({ html: '<div class="ms-note">読みこんでいます…</div>', value: null, cls: 'ms-wide' });
+        items.push({ html: '<div class="ms-note">読み込んでいます…</div>', value: null, cls: 'ms-wide' });
         return items;
       }
       if (data.timeout) {
@@ -123,19 +123,19 @@ export function openMissions(menu) {
         return items;
       }
       if (data.offline) {
-        items.push({ html: `<div class="ms-off">${esc(OFFLINE_TEXT)}</div><div class="ms-note">${esc(HOW)}\nこのサイトはひとりで遊ぶサイトなので、ミッションは進まない。</div>`, value: { act: 'close' }, cls: 'ms-wide' });
+        items.push({ html: `<div class="ms-off">${esc(OFFLINE_TEXT)}</div><div class="ms-note">${esc(HOW)}\nこのサイトは一人で遊ぶサイトなので、ミッションは進まない。</div>`, value: { act: 'close' }, cls: 'ms-wide' });
         return items;
       }
       const w = data.week;
       items.push({ header: true, label: `今週のミッション（のこり${w.days}日）` });
       w.list.forEach((x, i) => items.push({ html: missionHtml(x), value: { act: 'info', i }, cls: `ms-card ${x.done ? 'done' : ''}` }));
       items.push({ header: true, label: 'ごほうび' });
-      if (w.claim) items.push({ html: `<div class="ms-big">ごほうびを受けとる（${w.claim}こ）</div>`, value: { act: 'claim', which: 'cur' }, cls: 'ms-claim' });
-      else items.push({ html: `<div class="ms-note">${esc(w.joined ? 'ミッションを達成すると、ここで受けとれる。' : 'この週に、家族といっしょに遊ぶと受けとれる。')}</div>`, value: { act: 'info' }, cls: 'ms-info' });
-      if (data.prev?.claim) items.push({ html: `<div class="ms-big">先週のごほうびを受けとる（${data.prev.claim}こ）</div><div class="ms-note">先週の分は、今週のうちに受けとろう。</div>`, value: { act: 'claim', which: 'prev' }, cls: 'ms-claim' });
+      if (w.claim) items.push({ html: `<div class="ms-big">ごほうびを受け取る（${w.claim}こ）</div>`, value: { act: 'claim', which: 'cur' }, cls: 'ms-claim' });
+      else items.push({ html: `<div class="ms-note">${esc(w.joined ? 'ミッションを達成すると、ここで受け取れる。' : 'この週に、家族といっしょに遊ぶと受け取れる。')}</div>`, value: { act: 'info' }, cls: 'ms-info' });
+      if (data.prev?.claim) items.push({ html: `<div class="ms-big">先週のごほうびを受け取る（${data.prev.claim}こ）</div><div class="ms-note">先週の分は、今週のうちに受けとろう。</div>`, value: { act: 'claim', which: 'prev' }, cls: 'ms-claim' });
       items.push({ header: true, label: 'しょうごう・スタンプ' });
       const me = data.me;
-      const nx = me.next ? `つぎは、3つとも達成した週があと${me.next.left}週で「${me.next.title}」` : 'しょうごうを、全部集めた！';
+      const nx = me.next ? `つぎは、3つとも達成した週があと${me.next.left}週で「${me.next.title}」` : '称号を、全部集めた！';
       items.push({
         html: `<div class="ms-big">${esc(me.title ? `しょうごう：${me.title}` : 'しょうごう：なし')}</div><div class="ms-note">3つとも達成した週：${me.full}週\n${esc(nx)}${me.titles.length ? '\n選ぶと、つけるしょうごうを変えられる。' : ''}</div>`,
         value: me.titles.length ? { act: 'wear' } : { act: 'info' }, cls: 'ms-info',

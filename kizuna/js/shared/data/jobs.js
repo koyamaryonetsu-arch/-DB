@@ -15,54 +15,54 @@
 // 職業レベルは「たたかいに かった かず」で あがる（けいけんちとは べつ）。
 // 1回の こうどうで おわって しまう（ワンパンチの）たたかいは、しゅぎょうが はんぶんしか すすまない。
 
-import { applyField27Learn } from './abilities-field27.js?v=d60d64b3ee65';
-import { JOB_TAGS } from './job-tags.js?v=d60d64b3ee65';
+import { applyField27Learn } from './abilities-field27.js?v=5fb965d8d3bd';
+import { JOB_TAGS } from './job-tags.js?v=5fb965d8d3bd';
 // 第51回 W: 気象予報士 → お天気キャスター → 天候をあやつる者（jobs-weather.js）
-import { WEATHER_JOBS } from './jobs-weather.js?v=d60d64b3ee65';
+import { WEATHER_JOBS } from './jobs-weather.js?v=5fb965d8d3bd';
 // 第51回 C3: 幻の職業（宇宙一のおかん・はかいと創造の神・夢のスタジアム鉄道・天候の神。jobs-phantom-c.js）
-import { PHANTOM_JOBS_C, PHANTOM_HINTS_C } from './jobs-phantom-c.js?v=d60d64b3ee65';
+import { PHANTOM_JOBS_C, PHANTOM_HINTS_C } from './jobs-phantom-c.js?v=5fb965d8d3bd';
 // 第51回 C1: 幻の職業（海賊王・伝説の超勇者・日の火影・天才しせつ管理者AI）
-import { PHANTOM_JOBS_A } from './jobs-phantom-a.js?v=d60d64b3ee65';
+import { PHANTOM_JOBS_A } from './jobs-phantom-a.js?v=5fb965d8d3bd';
 // 第51回 C2: 幻の職業（名探てい王・銀河の女王・大魔導王・天下むそうの剣聖）
-import { PHANTOM_JOBS_B } from './jobs-phantom-b.js?v=d60d64b3ee65';
+import { PHANTOM_JOBS_B } from './jobs-phantom-b.js?v=5fb965d8d3bd';
 // 第66回: 伝説の職業（A〜D班。docs/plan-r66-legend.md）
-import { LEGEND_R66A_JOBS, LEGEND_R66A_ORDER } from './jobs-legend-r66a.js?v=d60d64b3ee65';
-import { LEGEND_R66A_HINTS } from './jobs-legend-r66a.js?v=d60d64b3ee65';
-import { LEGEND_R66B_JOBS, LEGEND_R66B_ORDER } from './jobs-legend-r66b.js?v=d60d64b3ee65';
-import { LEGEND_R66C_JOBS, LEGEND_R66C_ORDER } from './jobs-legend-r66c.js?v=d60d64b3ee65';
-import { LEGEND_R66D_JOBS, LEGEND_R66D_ORDER } from './jobs-legend-r66d.js?v=d60d64b3ee65';
-import { JOBS_R66E1, SUPER_R66E1_ORDER, LEGEND_R66E1_ORDER } from './jobs-r66e1.js?v=d60d64b3ee65';
-import { JOBS_R66E2, SUPER_R66E2_ORDER, LEGEND_R66E2_ORDER } from './jobs-r66e2.js?v=d60d64b3ee65';
+import { LEGEND_R66A_JOBS, LEGEND_R66A_ORDER } from './jobs-legend-r66a.js?v=5fb965d8d3bd';
+import { LEGEND_R66A_HINTS } from './jobs-legend-r66a.js?v=5fb965d8d3bd';
+import { LEGEND_R66B_JOBS, LEGEND_R66B_ORDER } from './jobs-legend-r66b.js?v=5fb965d8d3bd';
+import { LEGEND_R66C_JOBS, LEGEND_R66C_ORDER } from './jobs-legend-r66c.js?v=5fb965d8d3bd';
+import { LEGEND_R66D_JOBS, LEGEND_R66D_ORDER } from './jobs-legend-r66d.js?v=5fb965d8d3bd';
+import { JOBS_R66E1, SUPER_R66E1_ORDER, LEGEND_R66E1_ORDER } from './jobs-r66e1.js?v=5fb965d8d3bd';
+import { JOBS_R66E2, SUPER_R66E2_ORDER, LEGEND_R66E2_ORDER } from './jobs-r66e2.js?v=5fb965d8d3bd';
 // 第66回 B班: 伝説の職業の 神殿の うわさ（jobs-legend-r66b.js）
-import { LEGEND_R66B_HINTS } from './jobs-legend-r66b.js?v=d60d64b3ee65';
+import { LEGEND_R66B_HINTS } from './jobs-legend-r66b.js?v=5fb965d8d3bd';
 // 第66回 C班の 伝説の職業の 神殿の うわさ
-import { LEGEND_R66C_HINTS } from './jobs-legend-r66c.js?v=d60d64b3ee65';
-import { LEGEND_R66D_HINTS } from './jobs-legend-r66d.js?v=d60d64b3ee65';
+import { LEGEND_R66C_HINTS } from './jobs-legend-r66c.js?v=5fb965d8d3bd';
+import { LEGEND_R66D_HINTS } from './jobs-legend-r66d.js?v=5fb965d8d3bd';
 // 第66回 E1班の 神殿の うわさ（jobs-r66e1.js）
-import { HINTS_R66E1 } from './jobs-r66e1.js?v=d60d64b3ee65';
-import { HINTS_R66E2 } from './jobs-r66e2.js?v=d60d64b3ee65';
+import { HINTS_R66E1 } from './jobs-r66e1.js?v=5fb965d8d3bd';
+import { HINTS_R66E2 } from './jobs-r66e2.js?v=5fb965d8d3bd';
 // 第82回 A: 犬夜叉の 系統（半ようの少年 → 鉄さいがの使い手 → 犬夜しゃ → ばくりゅうはの大よう。jobs-r82a.js）
-import { JOBS_R82A, BASE_R82A_ORDER, ADV_R82A_ORDER, SUPER_R82A_ORDER, LEGEND_R82A_ORDER, HINTS_R82A } from './jobs-r82a.js?v=d60d64b3ee65';
+import { JOBS_R82A, BASE_R82A_ORDER, ADV_R82A_ORDER, SUPER_R82A_ORDER, LEGEND_R82A_ORDER, HINTS_R82A } from './jobs-r82a.js?v=5fb965d8d3bd';
 // 第82回 B班: YAIBA の 系統（サムライ小ぞう → 雷神けんの剣士 → ヤイバ → 竜神けんのサムライ。jobs-r82b.js）
-import { JOBS_R82B, R82B_ORDERS, HINTS_R82B } from './jobs-r82b.js?v=d60d64b3ee65';
+import { JOBS_R82B, R82B_ORDERS, HINTS_R82B } from './jobs-r82b.js?v=5fb965d8d3bd';
 // 第83回 B班: ぬ〜べ〜の 系統（小学校の先生 → れい能力教師ぬ〜べ〜 → おにの手のじごく先生。jobs-r83b.js）
-import { JOBS_R83B, R83B_ORDERS, HINTS_R83B } from './jobs-r83b.js?v=d60d64b3ee65';
+import { JOBS_R83B, R83B_ORDERS, HINTS_R83B } from './jobs-r83b.js?v=5fb965d8d3bd';
 // 第83回 A班: 封神演義の 系統（つりをする道士 → せん人界の道士 → 太公望 → ほう神の大軍師。jobs-r83a.js）
-import { JOBS_R83A, R83A_ORDERS, HINTS_R83A } from './jobs-r83a.js?v=d60d64b3ee65';
+import { JOBS_R83A, R83A_ORDERS, HINTS_R83A } from './jobs-r83a.js?v=5fb965d8d3bd';
 // 第84回 B班: らんま1/2 の 系統（無差別格闘流の門下生 → 早おとめ乱馬 → 飛竜しょう天はの達人。jobs-r84b.js）
-import { JOBS_R84B, R84B_ORDERS, HINTS_R84B } from './jobs-r84b.js?v=d60d64b3ee65';
+import { JOBS_R84B, R84B_ORDERS, HINTS_R84B } from './jobs-r84b.js?v=5fb965d8d3bd';
 // 第84回 A班: 幽☆遊☆白書の 系統（ふりょう → れい界探てい → うら飯ゆう助 → 魔界の王の子。jobs-r84a.js）
-import { JOBS_R84A, R84A_ORDERS, HINTS_R84A } from './jobs-r84a.js?v=d60d64b3ee65';
+import { JOBS_R84A, R84A_ORDERS, HINTS_R84A } from './jobs-r84a.js?v=5fb965d8d3bd';
 // 第85回 B班: 烈火の炎の 系統（忍者 → 炎術士 → 八竜の炎術士・烈火。jobs-r85b.js）
-import { JOBS_R85B, R85B_ORDERS, HINTS_R85B } from './jobs-r85b.js?v=d60d64b3ee65';
+import { JOBS_R85B, R85B_ORDERS, HINTS_R85B } from './jobs-r85b.js?v=5fb965d8d3bd';
 // 第85回 A班: スレイヤーズの 系統（大食いの旅の魔道士 → 天才美少女魔道士リナ → ドラまた。jobs-r85a.js）
-import { JOBS_R85A, R85A_ORDERS, HINTS_R85A } from './jobs-r85a.js?v=d60d64b3ee65';
+import { JOBS_R85A, R85A_ORDERS, HINTS_R85A } from './jobs-r85a.js?v=5fb965d8d3bd';
 // 第86回 B班: 幻の職業「天下一の格闘王」「混とんの大軍師」（jobs-r86b.js）
-import { JOBS_R86B, R86B_JOBS, HINTS_R86B } from './jobs-r86b.js?v=d60d64b3ee65';
+import { JOBS_R86B, R86B_JOBS, HINTS_R86B } from './jobs-r86b.js?v=5fb965d8d3bd';
 // 第86回 A班: 幻の職業 人とようかいのかけ橋・竜神の剣士（jobs-r86a.js）
-import { JOBS_R86A, R86A_PHANTOM, HINTS_R86A } from './jobs-r86a.js?v=d60d64b3ee65';
+import { JOBS_R86A, R86A_PHANTOM, HINTS_R86A } from './jobs-r86a.js?v=5fb965d8d3bd';
 // 第98回: きずなの職業（1つ 1ファイル。一覧は kizuna.js。docs/plan-kizuna-jobs.md）
-import { KIZUNA, KIZUNA_IDS, kizunaMap } from './kizuna.js?v=d60d64b3ee65';
+import { KIZUNA, KIZUNA_IDS, kizunaMap } from './kizuna.js?v=5fb965d8d3bd';
 export const JOB_MAX_LEVEL = 10;
 // ワンパンチで おわった（なかまの 1回めの こうどうで かった）たたかいの しゅぎょうの わりあい。ほかの たたかいは まるごと 1回ぶん
 export const JOB_EASY_RATE = 0.5;
@@ -95,7 +95,7 @@ export const JOBS = {
   },
   priest: {
     id: 'priest', name: '僧侶', kana: 'そうりょ', short: '僧侶', tier: 0, family: 'magic', color: '#5aa0d8',
-    desc: '回復の呪文「ホイミ」で仲間を助ける。パーティーの命づな。',
+    desc: '回復の呪文「ホイミ」で仲間を助ける。パーティーの命綱。',
     mods: { hp: 0.95, mp: 1.2, str: 0.85, def: 1.0, agi: 0.95, mag: 0.8, heal: 1.45 },
     weapons: ['staff', 'spear'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { heal: 1, mp: 0.6 },
@@ -212,7 +212,7 @@ export const JOBS = {
   },
   pirate: {
     id: 'pirate', name: '海賊', kana: 'かいぞく', short: '海賊', tier: 1, req: ['warrior', 'performer'], family: 'phys', color: '#2a8aa8',
-    desc: '海のあらくれ者。「海賊斬り」や「うずしお」で暴れ回り、うたげの歌で仲間を盛り上げる。お宝探しが得意で、戦いで手に入るお金がふえる。',
+    desc: '海の荒くれ者。「海賊斬り」や「渦潮」で暴れ回り、うたげの歌で仲間を盛り上げる。お宝探しが得意で、戦いで手に入るお金がふえる。',
     mods: { hp: 1.3, mp: 0.7, str: 1.3, def: 1.15, agi: 1.1, mag: 0.8, heal: 0.8 },
     weapons: ['sword', 'axe', 'dagger', 'whip'], shield: true, armor: ['cloth', 'heavy', 'gi'], helm: true,
     perLv: { hp: 1, str: 0.5 },
@@ -271,7 +271,7 @@ export const JOBS = {
   },
   samurai: {
     id: 'samurai', name: 'サムライ', kana: 'さむらい', short: 'サム', tier: 1, req: ['warrior', 'monk'], family: 'phys', color: '#7a2a2a',
-    desc: '刀の道をきわめる武士。居合斬りで会心をねらい、みね打ちで敵をたおさずに止められる。ぜに投げはお金を使う大技。',
+    desc: '刀の道をきわめる武士。居合斬りで会心をねらい、峰打ちで敵をたおさずに止められる。ぜに投げはお金を使う大技。',
     mods: { hp: 1.25, mp: 0.6, str: 1.45, def: 1.1, agi: 1.25, mag: 0.5, heal: 0.6 },
     weapons: ['sword', 'spear', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: true,
     perLv: { str: 1, agi: 0.5 },
@@ -288,7 +288,7 @@ export const JOBS = {
   },
   major_leaguer: {
     id: 'major_leaguer', name: 'メジャーリーガー', kana: 'めじゃーりーがー', short: 'メジ', tier: 1, req: ['ballplayer'], family: 'phys', color: '#2a5ab8',
-    desc: '海の向こうの大リーグで活やくする選手。160キロの球とグランドスラムで敵をおどろかせる。',
+    desc: '海の向こうの大リーグで活躍する選手。160キロの球とグランドスラムで敵をおどろかせる。',
     mods: { hp: 1.3, mp: 0.7, str: 1.4, def: 1.1, agi: 1.3, mag: 0.7, heal: 0.9 },
     weapons: ['bat', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: true,
     perLv: { str: 1, agi: 0.5 },
@@ -298,7 +298,7 @@ export const JOBS = {
   // ───────────── 超級職（上級職を マスターすると なれる） ─────────────
   dragon_knight: {
     id: 'dragon_knight', name: '竜の騎士', kana: 'りゅうのきし', short: '竜騎', tier: 2, req: ['battlemaster', 'magic_knight'], family: 'phys', color: '#2aa06a',
-    desc: '伝説の竜の力を受けついだ戦士。竜闘気をまとい、ギガブレイクとドルオーラを放つ。',
+    desc: '伝説の竜の力を受け継いだ戦士。竜闘気をまとい、ギガブレイクとドルオーラを放つ。',
     mods: { hp: 1.45, mp: 0.9, str: 1.5, def: 1.35, agi: 1.25, mag: 1.15, heal: 0.8 },
     weapons: ['sword', 'spear', 'axe', 'claw', 'none'], shield: true, armor: ['cloth', 'heavy', 'gi', 'robe'], helm: true,
     perLv: { str: 1, def: 0.5, hp: 1 },
@@ -314,7 +314,7 @@ export const JOBS = {
   },
   high_priest: {
     id: 'high_priest', name: '大神官', kana: 'だいしんかん', short: '大神', tier: 2, req: ['sage', 'paladin'], family: 'magic', color: '#f4e08a',
-    desc: '神に選ばれた、いやし手の頂点。ザオリクとベホマズンでパーティーを守りぬく。',
+    desc: '神に選ばれた、いやし手の頂点。ザオリクとベホマズンでパーティーを守り抜く。',
     mods: { hp: 1.1, mp: 1.6, str: 0.8, def: 1.15, agi: 1.0, mag: 1.0, heal: 1.75 },
     weapons: ['staff', 'spear'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { heal: 1, mp: 1 },
@@ -330,7 +330,7 @@ export const JOBS = {
   },
   summoner: {
     id: 'summoner', name: '天地雷鳴士', kana: 'てんちらいめいし', short: '天地', tier: 2, req: ['fortune', 'sage'], family: 'magic', color: '#6ab8e8',
-    desc: '天地のせいれい「げんま」を呼び出して戦う。最後にはジゴスパークを覚える。',
+    desc: '天地の精霊「げんま」を呼び出して戦う。最後にはジゴスパークを覚える。',
     mods: { hp: 1.0, mp: 1.6, str: 0.8, def: 1.0, agi: 1.1, mag: 1.6, heal: 1.3 },
     weapons: ['staff', 'fan', 'whip'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, heal: 0.5 },
@@ -346,7 +346,7 @@ export const JOBS = {
   },
   guardian: {
     id: 'guardian', name: 'ガーディアン', kana: 'がーでぃあん', short: 'ガー', tier: 2, req: ['paladin', 'pirate'], family: 'phys', color: '#8a9ab8',
-    desc: '仲間のたてとなる守りの頂点。「不動のようさい」でみんなを守る。',
+    desc: '仲間のたてとなる守りの頂点。「不動の要塞」でみんなを守る。',
     mods: { hp: 1.6, mp: 0.8, str: 1.15, def: 1.75, agi: 0.8, mag: 0.6, heal: 1.1 },
     weapons: ['spear', 'sword', 'axe'], shield: true, armor: ['cloth', 'heavy'], helm: true,
     perLv: { def: 1, hp: 2 },
@@ -428,7 +428,7 @@ export const JOBS = {
   },
   middleschooler: {
     id: 'middleschooler', name: '中学生', kana: 'ちゅうがくせい', short: '中学', tier: 1, req: ['schoolkid'], family: 'tech', color: '#3a4a7a',
-    desc: '部活にテストに大いそがしの中学生。特訓で強くなり、合唱コンクールで仲間をいやす。職業レベルが上がりやすい。',
+    desc: '部活にテストに大忙しの中学生。特訓で強くなり、合唱コンクールで仲間をいやす。職業レベルが上がりやすい。',
     mods: { hp: 1.1, mp: 1.0, str: 1.15, def: 1.0, agi: 1.3, mag: 1.0, heal: 1.0 },
     weapons: ['sword', 'staff', 'bat', 'boomerang', 'none'], shield: true, armor: ['cloth', 'gi', 'robe'], helm: true,
     perLv: { str: 0.5, agi: 0.5 },
@@ -437,7 +437,7 @@ export const JOBS = {
   },
   highschooler: {
     id: 'highschooler', name: '高校生', kana: 'こうこうせい', short: '高校', tier: 2, req: ['middleschooler'], family: 'tech', color: '#4a7ad0',
-    desc: '青春まっただ中の高校生。青春アタックで敵を打ちくだき、文化祭で仲間をもり上げる。何でもこなせる、学校の職業の頂点。',
+    desc: '青春まっただ中の高校生。青春アタックで敵を打ち砕き、文化祭で仲間をもり上げる。何でもこなせる、学校の職業の頂点。',
     mods: { hp: 1.4, mp: 1.2, str: 1.35, def: 1.25, agi: 1.45, mag: 1.0, heal: 1.2 },
     weapons: ['sword', 'staff', 'bat', 'boomerang', 'none'], shield: true, armor: ['cloth', 'gi', 'robe'], helm: true,
     perLv: { hp: 1, str: 0.5, agi: 0.5, def: 0.5 },
@@ -495,7 +495,7 @@ export const JOBS = {
   // ───────────── スーパースターの 先（体で なれる 職業が ちがう） ─────────────
   fruit_idol: {
     id: 'fruit_idol', name: 'フルーツジッパー', kana: 'ふるーつじっぱー', short: 'フル', tier: 2, req: ['superstar'], body: 1, family: 'magic', color: '#ff6aa8',
-    desc: '女性だけがなれる、フルーツみたいにカラフルでかわいいアイドル。ミックスジュースでみんなをいやし、フルーツバスケットで敵を大さわぎさせる。',
+    desc: '女性だけがなれる、フルーツみたいにカラフルでかわいいアイドル。ミックスジュースでみんなをいやし、フルーツバスケットで敵を大騒ぎさせる。',
     mods: { hp: 1.05, mp: 1.45, str: 0.85, def: 1.0, agi: 1.45, mag: 1.35, heal: 1.45 },
     weapons: ['fan', 'whip', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { heal: 0.5, agi: 0.5, mp: 0.5 },
@@ -515,7 +515,7 @@ export const JOBS = {
   // ───────────── 鉄道の 職業（鉄道員 → 運転士 → 京急の運転士） ─────────────
   train_driver: {
     id: 'train_driver', name: '運転士', kana: 'うんてんし', short: '運転', tier: 1, req: ['railman'], family: 'phys', color: '#3a5a9a',
-    desc: '白い手ぶくろで電車を動かす運転士。警笛で敵をおどろかせ、連結した車両で体当たりする。安全運転で仲間も守る。',
+    desc: '白い手袋で電車を動かす運転士。警笛で敵をおどろかせ、連結した車両で体当たりする。安全運転で仲間も守る。',
     mods: { hp: 1.3, mp: 0.9, str: 1.25, def: 1.3, agi: 1.1, mag: 0.75, heal: 0.95 },
     weapons: ['fan', 'staff', 'spear', 'none'], shield: true, armor: ['cloth', 'heavy'], helm: true,
     perLv: { hp: 1, def: 0.5, str: 0.5 },
@@ -637,7 +637,7 @@ export const JOBS = {
   // ニート → 中二病 → ダ天使
   neet: {
     id: 'neet', name: 'ニート', kana: 'にーと', short: 'ニート', tier: 0, family: 'tech', color: '#7a8aa0',
-    desc: '家でゴロゴロしているのが大すき。まくら投げやネットの知識で戦う。何もしていないようで、職業レベルがとても上がりやすい。',
+    desc: '家でゴロゴロしているのが大好き。まくら投げやネットの知識で戦う。何もしていないようで、職業レベルがとても上がりやすい。',
     mods: { hp: 0.95, mp: 1.0, str: 0.9, def: 0.9, agi: 0.9, mag: 1.0, heal: 0.95 },
     weapons: ['fan', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { hp: 1, mp: 0.5 },
@@ -649,7 +649,7 @@ export const JOBS = {
   },
   chuuni: {
     id: 'chuuni', name: '中二病', kana: 'ちゅうにびょう', short: '中二', tier: 1, req: ['neet'], family: 'magic', color: '#3a1a3a',
-    desc: '自分には特別な力があると信じている。ふう印されし右手やしっ黒の炎（本人いわく）で戦う。思いこみの力で、本当に魔力が強い。',
+    desc: '自分には特別な力があると信じている。封印されし右手や漆黒の炎（本人いわく）で戦う。思いこみの力で、本当に魔力が強い。',
     mods: { hp: 0.95, mp: 1.25, str: 1.05, def: 0.85, agi: 1.15, mag: 1.35, heal: 0.8 },
     weapons: ['sword', 'staff', 'fan'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 0.5, mp: 0.5 },
@@ -667,7 +667,7 @@ export const JOBS = {
   // サイヤ人 → スーパーサイヤ人 → スーパーサイヤ人2 → スーパーサイヤ人3（伝説の職業）
   saiyan: {
     id: 'saiyan', name: 'サイヤ人', kana: 'さいやじん', short: 'サイヤ', tier: 0, family: 'phys', color: '#2a3a8a',
-    desc: '戦いが大すきな戦闘民族。気だんやかめはめ波で戦う。きたえるほど強くなり、いつか金色にかがやくという。',
+    desc: '戦いが大好きな戦闘民族。気だんやかめはめ波で戦う。きたえるほど強くなり、いつか金色にかがやくという。',
     mods: { hp: 1.15, mp: 1.0, str: 1.25, def: 1.0, agi: 1.2, mag: 0.4, heal: 0.4 },
     weapons: ['claw', 'none'], shield: false, armor: ['gi', 'cloth'], helm: false,
     perLv: { str: 0.5, hp: 1 },
@@ -678,7 +678,7 @@ export const JOBS = {
   },
   super_saiyan: {
     id: 'super_saiyan', name: 'スーパーサイヤ人', kana: 'すーぱーさいやじん', short: 'SS', tier: 1, req: ['saiyan'], family: 'phys', color: '#e8c020',
-    desc: 'サイヤ人がいかりで目ざめた、金色のすがた。かみがさか立ち、力も速さもはね上がる。',
+    desc: 'サイヤ人がいかりで目覚めた、金色のすがた。かみがさか立ち、力も速さもはね上がる。',
     mods: { hp: 1.3, mp: 0.9, str: 1.45, def: 1.15, agi: 1.35, mag: 0.55, heal: 0.55 },
     weapons: ['claw', 'none'], shield: false, armor: ['gi', 'cloth'], helm: false,
     perLv: { str: 1, agi: 0.5 },
@@ -725,7 +725,7 @@ export const JOBS = {
   // 海賊 → ゴム人間 → ニカ（伝説の職業）
   rubber: {
     id: 'rubber', name: 'ゴム人間', kana: 'ごむにんげん', short: 'ゴム', tier: 2, req: ['pirate'], family: 'phys', color: '#d83a2a',
-    desc: '体がゴムのようにのびる海賊。のびるうででパンチをくり出し、ギア2で速く、ギア3で大きくなる。ゴムなので雷が効かない。',
+    desc: '体がゴムのようにのびる海賊。のびるうででパンチを繰り出し、ギア2で速く、ギア3で大きくなる。ゴムなので雷が効かない。',
     mods: { hp: 1.5, mp: 0.8, str: 1.55, def: 1.3, agi: 1.35, mag: 0.6, heal: 0.7 },
     weapons: ['none', 'claw'], shield: false, armor: ['cloth', 'gi'], helm: true,
     perLv: { hp: 1.5, str: 1 },
@@ -734,7 +734,7 @@ export const JOBS = {
   },
   nika: {
     id: 'nika', name: 'ニカ', kana: 'にか', short: 'ニカ', tier: 3, req: ['rubber'], reqSuper: 1, family: 'phys', color: '#f8f0e0',
-    desc: '太陽の神ニカの力が目ざめた、ゴム人間の最後のすがた。ゴム人間と、ほかの超級職を1つきわめた者だけがなれる。何でも自由自在、雷もつかんで投げる。',
+    desc: '太陽の神ニカの力が目覚めた、ゴム人間の最後のすがた。ゴム人間と、ほかの超級職を1つきわめた者だけがなれる。何でも自由自在、雷もつかんで投げる。',
     mods: { hp: 1.65, mp: 1.1, str: 1.7, def: 1.4, agi: 1.6, mag: 1.0, heal: 1.1 },
     weapons: ['none', 'claw'], shield: false, armor: ['cloth', 'gi'], helm: true,
     perLv: { hp: 1.5, str: 1, agi: 0.5 },
@@ -745,7 +745,7 @@ export const JOBS = {
   // ユーチューバー → 人気配信者
   youtuber: {
     id: 'youtuber', name: 'ユーチューバー', kana: 'ゆーちゅーばー', short: 'ユーチ', tier: 0, family: 'tech', color: '#e83a3a',
-    desc: '動画で人気者をめざす。自どり棒で戦い、生配信のおうえんや、つりサムネ、炎上（！）で戦いをもり上げる。戦いで手に入るお金が少しふえる。',
+    desc: '動画で人気者をめざす。自どり棒で戦い、生配信の応援や、つりサムネ、炎上（！）で戦いをもり上げる。戦いで手に入るお金が少しふえる。',
     mods: { hp: 0.95, mp: 1.1, str: 0.95, def: 0.9, agi: 1.1, mag: 1.05, heal: 1.0 },
     weapons: ['staff', 'fan', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mp: 0.5, agi: 0.3 },
@@ -768,7 +768,7 @@ export const JOBS = {
   // ゲーマー → プロゲーマー
   gamer: {
     id: 'gamer', name: 'ゲーマー', kana: 'げーまー', short: 'ゲーム', tier: 0, family: 'tech', color: '#3ac080',
-    desc: 'ゲームが大すき。ボタン連打やバグ技で戦い、ハメ技で敵を動けなくする。素早さと反射神経は、だれにも負けない。',
+    desc: 'ゲームが大好き。ボタン連打やバグ技で戦い、ハメ技で敵を動けなくする。素早さと反射神経は、だれにも負けない。',
     mods: { hp: 0.9, mp: 1.05, str: 1.0, def: 0.85, agi: 1.25, mag: 1.0, heal: 0.9 },
     weapons: ['boomerang', 'dagger', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { agi: 0.5, mp: 0.3 },
@@ -811,7 +811,7 @@ export const JOBS = {
   },
   saikyo_okan: {
     id: 'saikyo_okan', name: '最強のおかん', kana: 'さいきょうのおかん', short: '最強', tier: 1, req: ['okan'], family: 'tech', color: '#c8a020',
-    desc: 'だれも勝てない、最強のおかん。おかんの雷とスリッパで敵をたおし、おかわり自由のごはんとおかんの愛で、仲間を守りぬく。',
+    desc: 'だれも勝てない、最強のおかん。おかんの雷とスリッパで敵をたおし、おかわり自由のごはんとおかんの愛で、仲間を守り抜く。',
     mods: { hp: 1.2, mp: 1.05, str: 1.1, def: 1.1, agi: 1.0, mag: 1.0, heal: 1.35 },
     weapons: ['staff', 'axe', 'fan', 'none'], shield: true, armor: ['cloth', 'robe'], helm: true,
     perLv: { hp: 1, heal: 1 },
@@ -820,7 +820,7 @@ export const JOBS = {
 
   // 会社員 → 社ちく → ブラックきぎょうの星（HPが 少ないほど 強い）
   shachiku: {
-    id: 'shachiku', name: '社ちく', kana: 'しゃちく', short: '社ちく', tier: 1, req: ['salaryman'], family: 'tech', color: '#5a5a6a',
+    id: 'shachiku', name: '社畜', kana: 'しゃちく', short: '社畜', tier: 1, req: ['salaryman'], family: 'tech', color: '#5a5a6a',
     desc: '会社のために、毎日おそくまで働く。つかれればつかれるほど力が出て、HPが少ないほど攻撃が強くなる。サービス残業で、すぐにもう一度行動できる。',
     mods: { hp: 1.3, mp: 0.85, str: 1.2, def: 1.15, agi: 1.0, mag: 0.8, heal: 0.9 },
     weapons: ['dagger', 'staff', 'fan', 'axe', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
@@ -830,7 +830,7 @@ export const JOBS = {
   },
   black_star: {
     id: 'black_star', name: 'ブラックきぎょうの星', kana: 'ぶらっくきぎょうのほし', short: 'ブラ星', tier: 2, req: ['shachiku'], family: 'tech', color: '#3a1a1a',
-    desc: '休みの日も会社にとまりこむ、社ちくの中の社ちく。HPが少ないほど、攻撃がとても強くなる。ネクタイのはちまきがトレードマーク。',
+    desc: '休みの日も会社にとまりこむ、社畜の中の社畜。HPが少ないほど、攻撃がとても強くなる。ネクタイのはちまきがトレードマーク。',
     mods: { hp: 1.5, mp: 0.95, str: 1.45, def: 1.3, agi: 1.15, mag: 0.85, heal: 1.0 },
     weapons: ['dagger', 'staff', 'fan', 'axe', 'none'], shield: true, armor: ['cloth', 'robe', 'heavy'], helm: false,
     perLv: { hp: 2, str: 1 },
@@ -841,7 +841,7 @@ export const JOBS = {
   // 天才しせつ管理者（伝説の職業。ryonetsu と、ほかの 超級職を 1つ きわめた 者）
   facility_genius: {
     id: 'facility_genius', name: '天才しせつ管理者', kana: 'てんさいしせつかんりしゃ', short: '天才', tier: 3, req: ['ryonetsu'], reqSuper: 1, family: 'tech', color: '#20a8c8',
-    desc: '建物のすべてを見守る、天才のしせつ管理者。ryonetsuと、ほかの超級職を1つきわめた者だけがなれる。敵の大技の予兆を見ぬいて、仲間みんなが受けるダメージを小さくする。戦いで手に入るお金もとてもふえる。',
+    desc: '建物のすべてを見守る、天才のしせつ管理者。ryonetsuと、ほかの超級職を1つきわめた者だけがなれる。敵の大技の予兆を見抜いて、仲間みんなが受けるダメージを小さくする。戦いで手に入るお金もとてもふえる。',
     mods: { hp: 1.5, mp: 1.45, str: 1.2, def: 1.4, agi: 1.2, mag: 1.45, heal: 1.5 },
     weapons: ['axe', 'dagger', 'staff'], shield: true, armor: ['cloth', 'heavy', 'robe'], helm: true,
     perLv: { hp: 1.5, mag: 1, heal: 1 },
@@ -852,8 +852,8 @@ export const JOBS = {
 
   // はかい神（伝説の職業。魔王と ゴッドハンドを きわめた 者）
   hakaishin: {
-    id: 'hakaishin', name: 'はかい神', kana: 'はかいしん', short: 'はかい', tier: 3, req: ['maou', 'god_hand'], family: 'phys', color: '#6a2a8a',
-    desc: 'すべてをはかいする神。魔王とゴッドハンドをきわめた者だけがなれる。「はかい」で敵を消し去り、はかい玉で何もかもふきとばす。気まぐれで、よく昼ねをする。',
+    id: 'hakaishin', name: '破壊神', kana: 'はかいしん', short: 'はかい', tier: 3, req: ['maou', 'god_hand'], family: 'phys', color: '#6a2a8a',
+    desc: 'すべてを破壊する神。魔王とゴッドハンドをきわめた者だけがなれる。「破壊」で敵を消し去り、破壊玉で何もかもふきとばす。気まぐれで、よく昼ねをする。',
     mods: { hp: 1.85, mp: 1.35, str: 1.6, def: 1.55, agi: 1.55, mag: 1.45, heal: 0.85 },
     weapons: ['none', 'claw', 'axe'], shield: false, armor: ['cloth', 'gi', 'robe'], helm: true,
     perLv: { hp: 2, str: 1.5, agi: 0.5 },
@@ -864,7 +864,7 @@ export const JOBS = {
   // 楽天カードマン（上級職。会社員＋旅芸人）
   rakuten_cardman: {
     id: 'rakuten_cardman', name: '楽天カードマン', kana: 'らくてんかーどまん', short: '楽天', tier: 1, req: ['salaryman', 'performer'], family: 'tech', color: '#bf0000',
-    desc: '「楽天カード！」のかけ声でおなじみの、赤い全身タイツのヒーロー。カードを投げて戦い、ポイントバックでお金もためる。戦いで手に入るお金がふえる。会社員と旅芸人をきわめるとなれる。',
+    desc: '「楽天カード！」の掛け声でおなじみの、赤い全身タイツのヒーロー。カードを投げて戦い、ポイントバックでお金もためる。戦いで手に入るお金がふえる。会社員と旅芸人をきわめるとなれる。',
     mods: { hp: 1.15, mp: 1.0, str: 1.15, def: 1.05, agi: 1.25, mag: 1.0, heal: 1.0 },
     weapons: ['fan', 'dagger', 'staff', 'none'], shield: true, armor: ['cloth', 'gi'], helm: false,
     perLv: { agi: 0.5, mp: 0.5 },
@@ -891,7 +891,7 @@ export const JOBS = {
   },
   hinokami: {
     id: 'hinokami', name: '日の呼吸の使い手', kana: 'ひのこきゅうのつかいて', short: '日の呼吸', tier: 3, req: ['enbashira'], reqSuper: 1, family: 'phys', color: '#c8302a',
-    desc: 'すべての呼吸のはじまり、日の呼吸を受けついだ剣士。炎柱と、ほかの超級職を1つきわめた者だけがなれる。ヒノカミ神楽を、夜明けまでおどりつづける。',
+    desc: 'すべての呼吸のはじまり、日の呼吸を受け継いだ剣士。炎柱と、ほかの超級職を1つきわめた者だけがなれる。ヒノカミ神楽を、夜明けまでおどりつづける。',
     mods: { hp: 1.6, mp: 1.1, str: 1.85, def: 1.4, agi: 1.7, mag: 0.95, heal: 1.0 },
     weapons: ['sword', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 1.5, agi: 1, hp: 1 },
@@ -901,7 +901,7 @@ export const JOBS = {
   // スパイ（基本職）→ 殺し屋（上級職）→ 黒の組織（超級職）
   spy: {
     id: 'spy', name: 'スパイ', kana: 'すぱい', short: 'スパイ', tier: 0, family: 'tech', color: '#3a3a4e',
-    desc: 'ひみつの任務をこなすスパイ。変装で身をかくし、ナイフや道具で戦う。敵の持ち物をぬすむのも得意。きわめると殺し屋になれる。',
+    desc: '秘密の任務をこなすスパイ。変装で身をかくし、ナイフや道具で戦う。敵の持ち物をぬすむのも得意。きわめると殺し屋になれる。',
     mods: { hp: 0.95, mp: 0.95, str: 1.05, def: 0.85, agi: 1.4, mag: 0.95, heal: 0.85 },
     weapons: ['dagger', 'whip', 'boomerang', 'none'], shield: false, armor: ['cloth', 'gi'], helm: true,
     perLv: { agi: 1 },
@@ -909,7 +909,7 @@ export const JOBS = {
   },
   assassin: {
     id: 'assassin', name: '殺し屋', kana: 'ころしや', short: '殺し屋', tier: 1, req: ['spy'], family: 'tech', color: '#1e1e24',
-    desc: 'ねらった相手は、のがさない。急所をねらう一げきで、敵を一度にたおしてしまうこともある。気配を消すのも得意。スパイをきわめるとなれる。',
+    desc: 'ねらった相手は、のがさない。急所をねらう一撃で、敵を一度にたおしてしまうこともある。気配を消すのも得意。スパイをきわめるとなれる。',
     mods: { hp: 1.05, mp: 0.8, str: 1.4, def: 0.9, agi: 1.55, mag: 0.7, heal: 0.65 },
     weapons: ['dagger', 'sword', 'whip', 'none'], shield: false, armor: ['cloth', 'gi'], helm: true,
     perLv: { str: 0.5, agi: 1 },
@@ -917,7 +917,7 @@ export const JOBS = {
   },
   black_org: {
     id: 'black_org', name: '黒の組織', kana: 'くろのそしき', short: '黒組', tier: 2, req: ['assassin'], family: 'tech', color: '#101014',
-    desc: 'コードネームでよび合う、なぞの組織の一員。黒いコートと黒いぼうしで正体をかくし、闇の中で動く。ふしぎな薬で、敵の体を小さくしてしまう。',
+    desc: 'コードネームでよび合う、なぞの組織の一員。黒いコートと黒いぼうしで正体をかくし、闇の中で動く。不思議な薬で、敵の体を小さくしてしまう。',
     mods: { hp: 1.35, mp: 1.05, str: 1.5, def: 1.15, agi: 1.5, mag: 1.05, heal: 0.75 },
     weapons: ['dagger', 'sword', 'whip', 'none'], shield: false, armor: ['cloth', 'gi', 'robe'], helm: true,
     perLv: { str: 1, agi: 0.5 },
@@ -927,7 +927,7 @@ export const JOBS = {
   // 超能力者（上級職。魔法使い＋小学生）
   esper: {
     id: 'esper', name: '超能力者', kana: 'ちょうのうりょくしゃ', short: '超能力', tier: 1, req: ['mage', 'schoolkid'], family: 'magic', color: '#8a4ad8',
-    desc: 'ふしぎな力を持つ超能力者。スプーンをまげたり、物を宙にうかせたり、未来を予知して身をかわしたりする。魔法使いと小学生をきわめるとなれる。',
+    desc: '不思議な力を持つ超能力者。スプーンをまげたり、物を宙にうかせたり、未来を予知して身をかわしたりする。魔法使いと小学生をきわめるとなれる。',
     mods: { hp: 0.95, mp: 1.35, str: 0.8, def: 0.9, agi: 1.2, mag: 1.45, heal: 0.95 },
     weapons: ['staff', 'dagger', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 0.5, mp: 0.5 },
@@ -936,24 +936,24 @@ export const JOBS = {
 
   // 少年探てい団（基本職）→ おしり探てい（上級職）→ 名探てい（上級職）
   shonen_tantei: {
-    id: 'shonen_tantei', name: '少年探てい団', kana: 'しょうねんたんていだん', short: '探てい団', tier: 0, family: 'tech', color: '#3a7ad8',
-    desc: '子どもたちの探てい団。探てい団バッジで連らくを取り合い、みんなで推理してなぞを解く。サッカーボールもけるよ。きわめるとおしり探ていになれる。',
+    id: 'shonen_tantei', name: '少年探偵団', kana: 'しょうねんたんていだん', short: '探偵団', tier: 0, family: 'tech', color: '#3a7ad8',
+    desc: '子どもたちの探偵団。探偵団バッジで連絡を取り合い、みんなで推理してなぞを解く。サッカーボールもけるよ。きわめるとおしり探偵になれる。',
     mods: { hp: 0.95, mp: 1.0, str: 0.95, def: 0.9, agi: 1.3, mag: 1.0, heal: 1.0 },
     weapons: ['staff', 'boomerang', 'none'], shield: false, armor: ['cloth', 'gi'], helm: true,
     perLv: { agi: 0.5, mp: 0.4 },
     learn: [[1, 'tn_ball'], [2, 'tn_kikikomi'], [3, 'tn_suiri'], [4, 'tn_badge'], [6, 'tn_jitensha'], [10, 'shonen_tantei_sig']],
   },
   oshiri_tantei: {
-    id: 'oshiri_tantei', name: 'おしり探てい', kana: 'おしりたんてい', short: 'おしり', tier: 1, req: ['shonen_tantei'], family: 'magic', color: '#b8784a',
-    desc: '顔がおしりの形をした、ププッとわらう名探てい。においで手がかりをかぎつけ、敵の弱点を見ぬく。ピンチの時は、ていねいにことわってから、おならで解決！',
+    id: 'oshiri_tantei', name: 'おしり探偵', kana: 'おしりたんてい', short: 'おしり', tier: 1, req: ['shonen_tantei'], family: 'magic', color: '#b8784a',
+    desc: '顔がおしりの形をした、ププッとわらう名探偵。においで手掛かりをかぎつけ、敵の弱点を見抜く。ピンチの時は、丁寧にことわってから、おならで解決！',
     mods: { hp: 1.1, mp: 1.1, str: 1.0, def: 1.0, agi: 1.15, mag: 1.2, heal: 1.05 },
     weapons: ['staff', 'dagger', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 0.5, mp: 0.5 },
     learn: [[1, 'os_suiri'], [2, 'os_kunkun'], [3, 'os_pupu'], [5, 'os_brown'], [7, 'os_oyatsu'], [10, 'oshiri_tantei_sig']],
   },
   meitantei: {
-    id: 'meitantei', name: '名探てい', kana: 'めいたんてい', short: '名探てい', tier: 2, req: ['oshiri_tantei'], family: 'magic', color: '#2a4aa8',
-    desc: '見た目は子ども、頭脳は大人の名探てい。ふき矢の時計で敵をねむらせ、キック力が上がるくつでボールをけりこむ。どんななぞも、推理で解き明かす。おしり探ていをきわめるとなれる。',
+    id: 'meitantei', name: '名探偵', kana: 'めいたんてい', short: '名探偵', tier: 2, req: ['oshiri_tantei'], family: 'magic', color: '#2a4aa8',
+    desc: '見た目は子ども、頭脳は大人の名探偵。吹き矢の時計で敵をねむらせ、キック力が上がるくつでボールをけりこむ。どんななぞも、推理で解き明かす。おしり探偵をきわめるとなれる。',
     mods: { hp: 1.05, mp: 1.25, str: 1.05, def: 0.95, agi: 1.25, mag: 1.35, heal: 1.0 },
     weapons: ['boomerang', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 0.5, agi: 0.5 },
@@ -974,7 +974,7 @@ export const JOBS = {
   // ネコ型ロボット（基本職）→ 耳無しネコ型ロボット（上級職）→ ドラえもん（超級職）
   neko_robot: {
     id: 'neko_robot', name: 'ネコ型ロボット', kana: 'ねこがたろぼっと', short: 'ネコロボ', tier: 0, family: 'tech', color: '#e8c040',
-    desc: '未来から来たネコ型ロボット。どら焼きが大すきで、おなかのポケットから、いろいろな物を出す（たまにガラクタ）。きわめると…なにかが起こるらしい。',
+    desc: '未来から来たネコ型ロボット。どら焼きが大好きで、おなかのポケットから、いろいろな物を出す（たまにガラクタ）。きわめると…なにかが起こるらしい。',
     mods: { hp: 1.1, mp: 1.05, str: 1.0, def: 1.1, agi: 0.9, mag: 1.0, heal: 1.0 },
     weapons: ['staff', 'boomerang', 'none'], shield: true, armor: ['cloth'], helm: false,
     perLv: { hp: 1, mp: 0.4 },
@@ -990,7 +990,7 @@ export const JOBS = {
   },
   doraemon: {
     id: 'doraemon', name: 'ドラえもん', kana: 'どらえもん', short: 'ドラ', tier: 2, req: ['mimi_robot'], family: 'tech', color: '#1a9ae8',
-    desc: '22世紀から来たネコ型ロボット。4次元ポケットから、ふしぎなひみつ道具を出して、みんなを助ける。あわてると、とんでもない道具を出してしまう。',
+    desc: '22世紀から来たネコ型ロボット。4次元ポケットから、不思議なひみつ道具を出して、みんなを助ける。あわてると、とんでもない道具を出してしまう。',
     mods: { hp: 1.35, mp: 1.4, str: 1.15, def: 1.3, agi: 1.0, mag: 1.3, heal: 1.3 },
     weapons: ['staff', 'boomerang', 'none'], shield: true, armor: ['cloth'], helm: false,
     perLv: { hp: 1, mp: 0.5, heal: 0.5 },
@@ -1001,7 +1001,7 @@ export const JOBS = {
   // カッパ（基本職）→ はなかっぱ（上級職）→ はなかっぱ（筋肉ニンニク）（超級職）
   kappa: {
     id: 'kappa', name: 'カッパ', kana: 'かっぱ', short: 'カッパ', tier: 0, family: 'phys', color: '#4ab84a',
-    desc: '川にすむ、頭にお皿をのせたカッパ。すもうとキュウリが大すき。お皿をぬらすと元気が出る。きわめると、頭に花がさくらしい。',
+    desc: '川にすむ、頭にお皿をのせたカッパ。すもうとキュウリが大好き。お皿をぬらすと元気が出る。きわめると、頭に花がさくらしい。',
     mods: { hp: 1.15, mp: 0.85, str: 1.15, def: 1.05, agi: 1.1, mag: 0.85, heal: 0.95 },
     weapons: ['claw', 'spear', 'none'], shield: false, armor: ['cloth', 'gi'], helm: true,
     perLv: { hp: 1, str: 0.4 },
@@ -1017,7 +1017,7 @@ export const JOBS = {
   },
   kinniku_kappa: {
     id: 'kinniku_kappa', name: 'はなかっぱ（筋肉ニンニク）', kana: 'はなかっぱきんにくにんにく', short: '筋肉', tier: 2, req: ['hanakappa'], family: 'phys', color: '#d8c87a',
-    desc: 'ニンニクを食べて、頭にニンニクの花がさいたはなかっぱ。体がムキムキの筋肉になって、力がとても強くなる。プロテインも大すき。',
+    desc: 'ニンニクを食べて、頭にニンニクの花がさいたはなかっぱ。体がムキムキの筋肉になって、力がとても強くなる。プロテインも大好き。',
     mods: { hp: 1.55, mp: 0.85, str: 1.7, def: 1.35, agi: 1.15, mag: 0.7, heal: 0.9 },
     weapons: ['claw', 'axe', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: false,
     perLv: { str: 1, hp: 1 },
@@ -1027,7 +1027,7 @@ export const JOBS = {
   // 忍者 → 木の葉の忍び（超級職）→ 七代目火影（伝説の職業）
   konoha: {
     id: 'konoha', name: '木の葉の忍び', kana: 'このはのしのび', short: '木の葉', tier: 2, req: ['ninja'], family: 'tech', color: '#e8803a',
-    desc: '木の葉の里の忍び。あきらめないど根性で、影分身とらせん丸をあやつる。夢は、里でいちばんの忍びになること。',
+    desc: '木の葉の里の忍び。あきらめないど根性で、影分身とらせん丸をあやつる。夢は、里で一番の忍びになること。',
     mods: { hp: 1.45, mp: 1.15, str: 1.45, def: 1.15, agi: 1.65, mag: 1.0, heal: 0.85 },
     weapons: ['dagger', 'claw', 'boomerang', 'none'], shield: false, armor: ['cloth', 'gi'], helm: true,
     perLv: { agi: 1, str: 0.5 },
@@ -1045,7 +1045,7 @@ export const JOBS = {
   // ───────────── 2026年10月（第27回）: 将軍 → 暴れんぼう将軍（伝説の職業。技は abilities-jobs7.js） ─────────────
   // 「坊」は 小学校で ならわない 漢字なので「暴れんぼう将軍」
   abarenbo_shogun: {
-    id: 'abarenbo_shogun', name: '暴れんぼう将軍', kana: 'あばれんぼうしょうぐん', short: '上様', tier: 3, req: ['shogun'], reqSuper: 1, family: 'phys', color: '#2c4a9c',
+    id: 'abarenbo_shogun', name: '暴れん坊将軍', kana: 'あばれんぼうしょうぐん', short: '上様', tier: 3, req: ['shogun'], reqSuper: 1, family: 'phys', color: '#2c4a9c',
     desc: 'ふだんは町で気ままにくらす、なぞのおさむらいさん。じつは天下の将軍さま。将軍と、ほかの超級職を1つきわめた者だけがなれる。悪いやつは「成敗！」。',
     mods: { hp: 1.65, mp: 1.05, str: 1.85, def: 1.5, agi: 1.5, mag: 0.85, heal: 1.0 },
     weapons: ['sword', 'spear', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: true,
@@ -1057,22 +1057,22 @@ export const JOBS = {
   // 「抜・斎・緋・継」は 小学校で ならわない 漢字なので ひらがな（第26回の「探てい」と おなじ）
   rurouni: {
     id: 'rurouni', name: 'るろうに剣士', kana: 'るろうにけんし', short: 'るろうに', tier: 0, family: 'phys', color: '#c8304a',
-    desc: 'ほおに十字のきずがある、旅の剣士。刀のはが反対がわについた「逆ば刀」で、だれもきずつけずに悪いやつをこらしめる。口ぐせは「〜でござる」。きわめると人斬りばっ刀さいになれる。',
+    desc: 'ほおに十字のきずがある、旅の剣士。刀のはが反対側についた「逆ば刀」で、だれもきずつけずに悪いやつをこらしめる。口癖は「〜でござる」。きわめると人斬り抜刀さいになれる。',
     mods: { hp: 1.05, mp: 0.8, str: 1.25, def: 0.95, agi: 1.35, mag: 0.4, heal: 0.75 },
     weapons: ['sword', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { agi: 0.8, str: 0.5 },
     learn: [[1, 'rr_battou'], [2, 'rr_oro'], [3, 'rr_doryu'], [5, 'rr_ryukan'], [7, 'rr_sentaku'], [10, 'rurouni_sig']],
   },
   hitokiri: {
-    id: 'hitokiri', name: '人斬りばっ刀さい', kana: 'ひときりばっとうさい', short: '人斬り', tier: 1, req: ['rurouni'], family: 'phys', color: '#3a3048',
-    desc: 'むかし、目にもとまらぬばっ刀術で、おそれられた剣士。気配を消して、するどい一太刀をふるう。攻撃力と素早さはとても高いが、守りはうすい。るろうに剣士をきわめるとなれる。',
+    id: 'hitokiri', name: '人斬り抜刀さい', kana: 'ひときりばっとうさい', short: '人斬り', tier: 1, req: ['rurouni'], family: 'phys', color: '#3a3048',
+    desc: 'むかし、目にもとまらぬ抜刀術で、おそれられた剣士。気配を消して、するどい一太刀をふるう。攻撃力と素早さはとても高いが、守りはうすい。るろうに剣士をきわめるとなれる。',
     mods: { hp: 1.1, mp: 0.95, str: 1.5, def: 0.9, agi: 1.55, mag: 0.4, heal: 0.4 },
     weapons: ['sword', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 1, agi: 0.5 },
     learn: [[1, 'htk_ryusho'], [2, 'htk_kenki'], [3, 'htk_soryu'], [5, 'htk_yamiyo'], [7, 'htk_ryumei'], [10, 'hitokiri_sig']],
   },
   himura: {
-    id: 'himura', name: 'ひ村ばっ刀さい', kana: 'ひむらばっとうさい', short: 'ひ村', tier: 2, req: ['hitokiri'], family: 'phys', color: '#a01c2c',
+    id: 'himura', name: 'ひ村抜刀さい', kana: 'ひむらばっとうさい', short: 'ひ村', tier: 2, req: ['hitokiri'], family: 'phys', color: '#a01c2c',
     desc: '仲間を守るためだけに刀をぬくと決めた、落ち着いた剣士。赤い着物で、心をしずめて剣をふるう。飛天御剣流の大技、九頭竜閃を使いこなす。',
     mods: { hp: 1.45, mp: 0.9, str: 1.6, def: 1.2, agi: 1.6, mag: 0.7, heal: 0.95 },
     weapons: ['sword', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
@@ -1080,8 +1080,8 @@ export const JOBS = {
     learn: [[1, 'hm_hiryu'], [2, 'hm_fusatsu'], [3, 'hm_arashi'], [5, 'hm_ocha'], [7, 'hm_tsumuji'], [10, 'himura_sig']],
   },
   hiten: {
-    id: 'hiten', name: '飛天御剣流けい承者', kana: 'ひてんみつるぎりゅうけいしょうしゃ', short: '飛天', tier: 3, req: ['himura'], reqSuper: 1, family: 'phys', color: '#8a9ab8',
-    desc: '飛天御剣流のおく義を受けついだ剣士。白いマントをはおる。ひ村ばっ刀さいと、ほかの超級職を1つきわめた者だけがなれる。おく義「天かける竜のひらめき」は、だれにも止められない。',
+    id: 'hiten', name: '飛天御剣流継承者', kana: 'ひてんみつるぎりゅうけいしょうしゃ', short: '飛天', tier: 3, req: ['himura'], reqSuper: 1, family: 'phys', color: '#8a9ab8',
+    desc: '飛天御剣流の奥義を受け継いだ剣士。白いマントをはおる。ひ村抜刀さいと、ほかの超級職を1つきわめた者だけがなれる。奥義「天かける竜のひらめき」は、だれにも止められない。',
     mods: { hp: 1.6, mp: 1.05, str: 1.85, def: 1.4, agi: 1.8, mag: 0.9, heal: 1.0 },
     weapons: ['sword', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi', 'robe'], helm: false,
     perLv: { str: 1.5, agi: 1.5, hp: 0.5 },
@@ -1093,7 +1093,7 @@ export const JOBS = {
   // 手品師（基本職）→ かいとう（上級職。手品師＋スパイ）→ かいとうキッド（超級職）
   magician: {
     id: 'magician', name: '手品師', kana: 'てじなし', short: '手品', tier: 0, family: 'tech', color: '#7a3ac8',
-    desc: 'タネも仕かけもない（？）マジックで、みんなをおどろかせる。トランプやハトで戦い、助手の仲間を元気にする。素早くて器用。スパイといっしょにきわめると、かいとうになれる。',
+    desc: 'タネも仕掛けもない（？）マジックで、みんなをおどろかせる。トランプやハトで戦い、助手の仲間を元気にする。素早くて器用。スパイといっしょにきわめると、怪盗になれる。',
     mods: { hp: 0.95, mp: 1.05, str: 0.9, def: 0.85, agi: 1.3, mag: 1.05, heal: 0.9 },
     weapons: ['staff', 'dagger', 'fan', 'none'], shield: false, armor: ['cloth', 'robe'], helm: true,
     perLv: { agi: 0.5, mag: 0.5 },
@@ -1101,15 +1101,15 @@ export const JOBS = {
   },
   kaito: {
     id: 'kaito', name: 'かいとう', kana: 'かいとう', short: 'かいとう', tier: 1, req: ['magician', 'spy'], family: 'tech', color: '#e8ecf4',
-    desc: '予告状をとどけて、ねらったお宝をかならずいただく、なぞのどろぼう。トランプじゅうと変装と、ハンググライダーで、だれにもつかまらない。手品師とスパイをきわめるとなれる。',
+    desc: '予告状をとどけて、ねらったお宝をかならずいただく、なぞの泥棒。トランプじゅうと変装と、ハンググライダーで、だれにもつかまらない。手品師とスパイをきわめるとなれる。',
     mods: { hp: 1.1, mp: 1.0, str: 1.25, def: 1.0, agi: 1.45, mag: 0.95, heal: 0.9 },
     weapons: ['dagger', 'staff', 'fan', 'none'], shield: false, armor: ['cloth', 'robe'], helm: true,
     perLv: { agi: 1, str: 0.5 },
     learn: [[1, 'kt_card'], [2, 'kt_yokoku'], [3, 'kt_surikae'], [5, 'kt_hensou'], [7, 'kt_glider'], [10, 'kaito_sig']],
   },
   kaito_kid: {
-    id: 'kaito_kid', name: 'かいとうキッド', kana: 'かいとうきっど', short: 'キッド', tier: 2, req: ['kaito'], family: 'tech', color: '#f4f6ff',
-    desc: '月夜にあらわれる、白いシルクハットと白いマントの大どろぼう。片目のモノクルが光る。トランプじゅうとハトとけむり玉で、だれにも正体を知られない。',
+    id: 'kaito_kid', name: '怪盗キッド', kana: 'かいとうきっど', short: 'キッド', tier: 2, req: ['kaito'], family: 'tech', color: '#f4f6ff',
+    desc: '月夜にあらわれる、白いシルクハットと白いマントの大泥棒。片目のモノクルが光る。トランプじゅうとハトとけむり玉で、だれにも正体を知られない。',
     mods: { hp: 1.3, mp: 1.2, str: 1.45, def: 1.1, agi: 1.65, mag: 1.1, heal: 1.0 },
     weapons: ['dagger', 'staff', 'fan', 'none'], shield: false, armor: ['cloth', 'robe'], helm: true,
     perLv: { agi: 1, str: 0.5, mag: 0.5 },
@@ -1127,7 +1127,7 @@ export const JOBS = {
   },
   harry: {
     id: 'harry', name: 'ハリーポッター', kana: 'はりーぽったー', short: 'ハリー', tier: 2, req: ['wizard_student'], family: 'magic', color: '#9a1a2a',
-    desc: 'おでこにいなずまのきずがある、丸めがねの魔法使いの少年。ほうきに乗るのがとくいで、守護の呪文で仲間を守る。まだ生徒なので、のびざかり。',
+    desc: 'おでこに稲妻のきずがある、丸めがねの魔法使いの少年。ほうきに乗るのが得意で、守護の呪文で仲間を守る。まだ生徒なので、のびざかり。',
     mods: { hp: 1.15, mp: 1.4, str: 1.0, def: 1.05, agi: 1.5, mag: 1.55, heal: 1.15 },
     weapons: ['staff', 'dagger', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, agi: 0.5, mp: 0.5 },
@@ -1148,24 +1148,24 @@ export const JOBS = {
   // れん金術師（基本職）→ 国家れん金術師（上級職）→ はがねのれん金術師（超級職）
   // この 系統の 人が パーティーに いると、れん金がまの 歩数が 半分（data/alchemy.js の POT_FAST_JOBS）
   alchemist: {
-    id: 'alchemist', name: 'れん金術師', kana: 'れんきんじゅつし', short: 'れん金', tier: 0, family: 'magic', color: '#3a6ab8',
-    desc: '地面や物にふれて、形を作りかえる「れん成」の使い手。石のとげで戦い、土のかべで仲間を守る。パーティーにいると、れん金がまの完成までの歩数が半分になる。きわめると国家れん金術師になれる。',
+    id: 'alchemist', name: '錬金術師', kana: 'れんきんじゅつし', short: '錬金', tier: 0, family: 'magic', color: '#3a6ab8',
+    desc: '地面や物にふれて、形を作り替える「錬成」の使い手。石のとげで戦い、土のかべで仲間を守る。パーティーにいると、錬金がまの完成までの歩数が半分になる。きわめると国家錬金術師になれる。',
     mods: { hp: 1.0, mp: 1.1, str: 1.0, def: 1.05, agi: 0.95, mag: 1.15, heal: 0.95 },
     weapons: ['staff', 'spear', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 0.5, def: 0.5 },
     learn: [[1, 'al_toge'], [2, 'al_kabe'], [3, 'al_bunkai'], [5, 'al_bakuhatsu'], [7, 'al_kusuri'], [10, 'alchemist_sig']],
   },
   state_alchemist: {
-    id: 'state_alchemist', name: '国家れん金術師', kana: 'こっかれんきんじゅつし', short: '国家れん金', tier: 1, req: ['alchemist'], family: 'magic', color: '#2a4a8a',
-    desc: '国にみとめられた、うでのいいれん金術師。しるしの銀時計を持つ。指を鳴らしてほのおを出し、石のとりでで仲間を守る。パーティーにいると、れん金がまの歩数が半分。れん金術師をきわめるとなれる。',
+    id: 'state_alchemist', name: '国家錬金術師', kana: 'こっかれんきんじゅつし', short: '国家錬金', tier: 1, req: ['alchemist'], family: 'magic', color: '#2a4a8a',
+    desc: '国にみとめられた、うでのいい錬金術師。しるしの銀時計を持つ。指を鳴らしてほのおを出し、石のとりでで仲間を守る。パーティーにいると、錬金がまの歩数が半分。錬金術師をきわめるとなれる。',
     mods: { hp: 1.15, mp: 1.2, str: 1.15, def: 1.15, agi: 1.0, mag: 1.3, heal: 1.0 },
     weapons: ['staff', 'spear', 'none'], shield: true, armor: ['cloth', 'robe', 'heavy'], helm: false,
     perLv: { mag: 0.5, def: 0.5, hp: 0.5 },
     learn: [[1, 'sl_tsuchi'], [2, 'sl_gin'], [3, 'sl_yubi'], [5, 'sl_toride'], [7, 'sl_hashira'], [10, 'state_alchemist_sig']],
   },
   fullmetal: {
-    id: 'fullmetal', name: 'はがねのれん金術師', kana: 'はがねのれんきんじゅつし', short: 'はがね', tier: 2, req: ['state_alchemist'], family: 'phys', color: '#c83a2a',
-    desc: '右うでと左足が、はがねの機械でできたれん金術師。赤いコートで、両手を合わせるだけでれん成できる。大地からやりをつき出す。パーティーにいると、れん金がまの歩数が半分。',
+    id: 'fullmetal', name: '鋼の錬金術師', kana: 'はがねのれんきんじゅつし', short: 'はがね', tier: 2, req: ['state_alchemist'], family: 'phys', color: '#c83a2a',
+    desc: '右腕と左足が、鋼の機械でできた錬金術師。赤いコートで、両手を合わせるだけで錬成できる。大地からやりを突き出す。パーティーにいると、錬金がまの歩数が半分。',
     mods: { hp: 1.45, mp: 1.25, str: 1.5, def: 1.4, agi: 1.35, mag: 1.0, heal: 0.85 },
     weapons: ['spear', 'claw', 'sword', 'none'], shield: false, armor: ['cloth', 'gi', 'robe'], helm: false,
     perLv: { str: 1, def: 1 },
@@ -1184,9 +1184,9 @@ export const JOBS = {
   },
   sailor_moon: {
     id: 'sailor_moon', name: 'セーラームーン', kana: 'せーらーむーん', short: 'ムーン', tier: 2, req: ['sailor_soldier'], family: 'magic', color: '#ff7ab8',
-    desc: 'お団子頭の、月のプリンセス。月の光の必殺技で敵をたおし、銀水しょうのいのりで仲間を生き返らせる。',
+    desc: 'お団子頭の、月のプリンセス。月の光の必殺技で敵をたおし、銀水晶のいのりで仲間を生き返らせる。',
     masc: {
-      name: 'タキシード仮面', short: 'タキシード', kana: 'たきしーどかめん', desc: 'シルクハットに白い仮面の、月夜のしんし。バラとステッキの必殺技で敵をたおし、銀水しょうのいのりで仲間を生き返らせる。',
+      name: 'タキシード仮面', short: 'タキシード', kana: 'たきしーどかめん', desc: 'シルクハットに白い仮面の、月夜のしんし。バラとステッキの必殺技で敵をたおし、銀水晶のいのりで仲間を生き返らせる。',
       hint: '仮面のしんしをきわめると、月夜にあらわれる、あのなぞの仮面の男になれるらしい…',
     },
     mods: { hp: 1.25, mp: 1.45, str: 1.0, def: 1.05, agi: 1.45, mag: 1.4, heal: 1.4 },
@@ -1213,8 +1213,8 @@ export const JOBS = {
   // 雪の女王 → 第5のせいれい（雪の女王と ほかの 超級職 1つ）。風・火・水・大地の 4つの せいれいを つなぐ 5つめの せいれい
   // 名前・説明は 男の子も おなじ（見た目だけ hero-r41b.js の R41B_MASC）
   fifth_spirit: {
-    id: 'fifth_spirit', name: '第5のせいれい', kana: 'だいごのせいれい', short: 'せいれい', tier: 3, req: ['snow_queen'], reqSuper: 1, family: 'magic', color: '#e4f6ff',
-    desc: '風・火・水・大地、4つのせいれいをつなぐ、5つめのせいれい。氷の魔法をきわめ、ほかの超級職も1つきわめた者だけがなれる。4つのせいれいの力を、氷と光で1つにする。',
+    id: 'fifth_spirit', name: '第5の精霊', kana: 'だいごのせいれい', short: 'せいれい', tier: 3, req: ['snow_queen'], reqSuper: 1, family: 'magic', color: '#e4f6ff',
+    desc: '風・火・水・大地、4つの精霊をつなぐ、5つめの精霊。氷の魔法をきわめ、ほかの超級職も1つきわめた者だけがなれる。4つの精霊の力を、氷と光で1つにする。',
     mods: { hp: 1.4, mp: 1.7, str: 0.95, def: 1.3, agi: 1.45, mag: 1.75, heal: 1.4 },
     weapons: ['staff', 'fan', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, mp: 1, agi: 0.5 },
@@ -1225,7 +1225,7 @@ export const JOBS = {
   // 竜の騎士 → 竜魔人（竜の騎士と ほかの 超級職 1つ）。竜と 魔と 人、すべての 力を 目ざめさせた すがた
   ryumajin: {
     id: 'ryumajin', name: '竜魔人', kana: 'りゅうまじん', short: '竜魔', tier: 3, req: ['dragon_knight'], reqSuper: 1, family: 'phys', color: '#2e5e8a',
-    desc: '竜の騎士が、竜と魔と人の力をすべて目ざめさせた、最強のすがた。竜の騎士と、ほかの超級職を1つきわめた者だけがなれる。両手の竜の紋章と竜闘気で、魔法剣と大きな光の波をはなつ。',
+    desc: '竜の騎士が、竜と魔と人の力をすべて目覚めさせた、最強のすがた。竜の騎士と、ほかの超級職を1つきわめた者だけがなれる。両手の竜の紋章と竜闘気で、魔法剣と大きな光の波をはなつ。',
     mods: { hp: 1.7, mp: 1.1, str: 1.85, def: 1.5, agi: 1.45, mag: 1.35, heal: 0.85 },
     weapons: ['sword', 'spear', 'axe', 'claw', 'none'], shield: true, armor: ['cloth', 'heavy', 'gi', 'robe'], helm: true,
     perLv: { str: 1.5, hp: 1.5, mag: 0.5 },
@@ -1235,10 +1235,10 @@ export const JOBS = {
   // 男の子は タキシード仮面の 先の「キング・エンディミオン」（masc。見た目 hero-r40.js の R40_MASC・技は ability-label.js）
   neo_queen: {
     id: 'neo_queen', name: 'ネオ・クイーン・セレニティ', kana: 'ねおくいーんせれにてぃ', short: 'クイーン', tier: 3, req: ['sailor_moon'], reqSuper: 1, family: 'magic', color: '#c8b4f0',
-    desc: '未来の都をおさめる、やさしい月の女王。セーラームーンと、ほかの超級職を1つきわめた者だけがなれる。銀水しょうの光で仲間をいやして守り、月の王国の力で敵をしずめる。',
+    desc: '未来の都をおさめる、やさしい月の女王。セーラームーンと、ほかの超級職を1つきわめた者だけがなれる。銀水晶の光で仲間をいやして守り、月の王国の力で敵をしずめる。',
     masc: {
       name: 'キング・エンディミオン', short: 'キング', kana: 'きんぐえんでぃみおん',
-      desc: '未来の都をおさめる、地球の王。タキシード仮面と、ほかの超級職を1つきわめた者だけがなれる。黄金のクリスタルと王の剣で、仲間をいやして守りぬく。',
+      desc: '未来の都をおさめる、地球の王。タキシード仮面と、ほかの超級職を1つきわめた者だけがなれる。黄金のクリスタルと王の剣で、仲間をいやして守り抜く。',
       hint: 'タキシード仮面と、ほかの超級職を1つきわめた者は、未来の都の王になれるらしい…',
     },
     mods: { hp: 1.45, mp: 1.65, str: 0.95, def: 1.25, agi: 1.4, mag: 1.6, heal: 1.65 },
@@ -1261,7 +1261,7 @@ export const JOBS = {
   // 二刀流スター → 野球界の殿堂入り（二刀流スターと ほかの 超級職 1つ）。野球の 歴史に 名を のこした 名選手
   hall_of_fame: {
     id: 'hall_of_fame', name: '野球界の殿堂入り', kana: 'やきゅうかいのでんどういり', short: '殿堂入り', tier: 3, req: ['nitoryu'], reqSuper: 1, family: 'phys', color: '#d6a02e',
-    desc: '野球の歴史に名をのこした、伝説の名選手。二刀流スターと、ほかの超級職を1つきわめた者だけがなれる。予告ホームランに消える魔球、仲間との円じんで、チームを勝利にみちびく。',
+    desc: '野球の歴史に名をのこした、伝説の名選手。二刀流スターと、ほかの超級職を1つきわめた者だけがなれる。予告ホームランに消える魔球、仲間との円陣で、チームを勝利にみちびく。',
     mods: { hp: 1.7, mp: 1.2, str: 1.85, def: 1.45, agi: 1.6, mag: 1.0, heal: 1.05 },
     weapons: ['bat', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: true,
     perLv: { str: 1.5, agi: 1, hp: 0.5 },
@@ -1288,7 +1288,7 @@ export const JOBS = {
     desc: 'じっとしていられない、元気いっぱいのおひめさま。火の玉を投げ、キノコで大きくなり、こうらをけって敵全体をけちらす。ももの姫をきわめるとなれる。',
     masc: {
       name: 'ひげおやじ', short: 'ひげ', kana: 'ひげおやじ',
-      desc: '鼻の下のりっぱなひげがじまんの、たよれる配管工。火の玉を投げ、キノコで大きくなり、こうらをけって敵全体をけちらす。配管工をきわめるとなれる。',
+      desc: '鼻の下の立派なひげが自慢の、たよれる配管工。火の玉を投げ、キノコで大きくなり、こうらをけって敵全体をけちらす。配管工をきわめるとなれる。',
     },
     mods: { hp: 1.2, mp: 0.95, str: 1.4, def: 1.05, agi: 1.4, mag: 0.85, heal: 0.9 },
     weapons: ['axe', 'boomerang', 'none'], shield: false, armor: ['cloth', 'gi', 'robe'], helm: true,
@@ -1297,10 +1297,10 @@ export const JOBS = {
   },
   mario: {
     id: 'mario', name: 'ピーチ', kana: 'ぴーち', short: 'ピーチ', tier: 2, req: ['mustache'], family: 'phys', color: '#ff8ab8',
-    desc: 'キノコの国をおさめる、ピンクのドレスのおひめさま。スターで光りかがやき、ヒップドロップで敵を気ぜつさせ、スーパースターラッシュで敵全体をとびこえる。',
+    desc: 'キノコの国をおさめる、ピンクのドレスのおひめさま。スターで光り輝き、ヒップドロップで敵を気絶させ、スーパースターラッシュで敵全体をとびこえる。',
     masc: {
       name: 'マリオ', short: 'マリオ', kana: 'まりお',
-      desc: '赤いぼうしと青いつなぎの、世界一有名なひげの配管工。スターで光りかがやき、ヒップドロップで敵を気ぜつさせ、スーパースターラッシュで敵全体をとびこえる。',
+      desc: '赤いぼうしと青いつなぎの、世界一有名なひげの配管工。スターで光り輝き、ヒップドロップで敵を気絶させ、スーパースターラッシュで敵全体をとびこえる。',
       hint: 'ひげおやじをきわめた男の人は、伝説の配管工になれるらしい…',
     },
     mods: { hp: 1.45, mp: 1.1, str: 1.6, def: 1.25, agi: 1.55, mag: 1.0, heal: 1.0 },
@@ -1503,11 +1503,11 @@ export function jobBodyOk(id, look) {
 
 // 神殿の うわさ（まだ ひみつの 超級職。もとの 職業を はじめた 人に だけ、名前を ださずに 聞こえる）
 export const JOB_HINTS = {
-  dragon_knight: '剣と呪文、両方をきわめた戦士には、伝説の竜の力が目ざめるらしい…',
+  dragon_knight: '剣と呪文、両方をきわめた戦士には、伝説の竜の力が目覚めるらしい…',
   archmage: '呪文と魔法の剣をきわめた者だけが、消滅の呪文を使えるらしい…',
   high_priest: '回復の呪文と聖なる守りをきわめた者は、神に選ばれるらしい…',
   god_hand: '戦いの達人が聖なるこぶしもきわめると、神のこぶしを手にするらしい…',
-  summoner: 'タロットと呪文をきわめた者は、天地のせいれいを呼べるらしい…',
+  summoner: 'タロットと呪文をきわめた者は、天地の精霊を呼べるらしい…',
   magic_swordsman: '魔法の剣と忍びのわざをきわめると、闇の剣が使えるらしい…',
   guardian: '聖なる騎士と海の男、2つの道をきわめると、守りの頂点に立てるらしい…',
   hero: '3つの上級職をきわめた者だけが、本当の勇者になれるらしい…',
@@ -1516,7 +1516,7 @@ export const JOB_HINTS = {
   sword_master: 'たくさんの剣の道をきわめた者は、剣聖とよばれるらしい…',
   shogun: 'サムライと忍びをしたがえる者は、天下人になれるらしい…',
   shacho: '部長をきわめると、ついに会社のトップになれるらしい…',
-  nitoryu: '海の向こうで大活やくした選手は、投げても打っても世界一になれるらしい…',
+  nitoryu: '海の向こうで大活躍した選手は、投げても打っても世界一になれるらしい…',
   highschooler: '中学生をきわめると、青春いっぱいの高校に進めるらしい…',
   career: '国家公務員をきわめたエリートは、国を動かす仕事につけるらしい…',
   fruit_idol: 'スーパースターをきわめた女性は、フルーツのようにカラフルなアイドルになれるらしい…',
@@ -1528,39 +1528,39 @@ export const JOB_HINTS = {
   daikenja: '賢者をきわめた者は、さらにその先の、大いなる賢者になれるらしい…',
   loto_hero: '勇者と、ほかの2つの超級職をきわめた者は、伝説の勇者の名をつげるらしい…',
   datenshi: '中二病をきわめると、天から落ちた天使になれるらしい…',
-  ss2: 'スーパーサイヤ人をきわめると、いなずまをまとった、さらに上のすがたになれるらしい…',
+  ss2: 'スーパーサイヤ人をきわめると、稲妻をまとった、さらに上のすがたになれるらしい…',
   ryonetsu: '設備屋をきわめると、空調と省エネのプロフェッショナル集団の一員になれるらしい…',
-  rubber: '海賊をきわめた者が、ふしぎな実を食べると、体がゴムのようにのびるらしい…',
+  rubber: '海賊をきわめた者が、不思議な実を食べると、体がゴムのようにのびるらしい…',
   ss3: 'スーパーサイヤ人2と、ほかの超級職を1つきわめた者は、長い金色のかみのすがたになれるらしい…',
-  nika: 'ゴム人間と、ほかの超級職を1つきわめた者には、太陽の神の力が目ざめるらしい…',
+  nika: 'ゴム人間と、ほかの超級職を1つきわめた者には、太陽の神の力が目覚めるらしい…',
   maou: '勇者とダ天使、光とやみの両方をきわめた者は、すべての魔物の王になるらしい…',
-  black_star: '社ちくをきわめた者は、休みの日も会社にいる、伝説の社員になれるらしい…',
+  black_star: '社畜をきわめた者は、休みの日も会社にいる、伝説の社員になれるらしい…',
   facility_genius: 'ryonetsuと、ほかの超級職を1つきわめた者は、建物のすべてを見守る天才になれるらしい…',
-  hakaishin: '魔王とゴッドハンドをきわめた者は、すべてをはかいする神になれるらしい…',
+  hakaishin: '魔王とゴッドハンドをきわめた者は、すべてを破壊する神になれるらしい…',
   enbashira: 'きさつ隊をきわめた剣士は、炎のように燃える柱になれるらしい…',
-  hinokami: '炎柱と、ほかの超級職を1つきわめた者は、すべての呼吸のはじまりを受けつげるらしい…',
+  hinokami: '炎柱と、ほかの超級職を1つきわめた者は、すべての呼吸のはじまりを受け継げるらしい…',
   black_org: '殺し屋をきわめた者には、黒いコートのなぞの組織から、さそいが来るらしい…',
   doraemon: '耳無しネコ型ロボットをきわめると、22世紀からやって来た、あのロボットになれるらしい…',
   kinniku_kappa: 'はなかっぱをきわめて、ニンニクを食べると、筋肉がムキムキになるらしい…',
   konoha: '忍者をきわめた者は、木の葉の里の忍びになれるらしい…',
   hokage: '木の葉の忍びと、ほかの超級職を1つきわめた者は、里の長になれるらしい…',
   abarenbo_shogun: '将軍と、ほかの超級職を1つきわめた者は、白い馬で町を走る、あの上様になれるらしい…',
-  himura: '人斬りばっ刀さいをきわめた剣士は、心をしずめて、仲間を守る剣を手にするらしい…',
-  hiten: 'ひ村ばっ刀さいと、ほかの超級職を1つきわめた者は、飛天御剣流のおく義を受けつげるらしい…',
+  himura: '人斬り抜刀さいをきわめた剣士は、心をしずめて、仲間を守る剣を手にするらしい…',
+  hiten: 'ひ村抜刀さいと、ほかの超級職を1つきわめた者は、飛天御剣流の奥義を受け継げるらしい…',
   // 第33回
-  kaito_kid: 'かいとうをきわめた者は、月夜にあらわれる白いマントの大どろぼうになれるらしい…',
-  harry: '魔法学校の生徒をきわめると、おでこにいなずまのきずがある、あの少年になれるらしい…',
-  fullmetal: '国家れん金術師をきわめた者は、両手を合わせるだけでれん成できるらしい…',
-  sailor_moon: '美少女戦士をきわめると、月のプリンセスの力が目ざめるらしい…',
+  kaito_kid: '怪盗をきわめた者は、月夜にあらわれる白いマントの大泥棒になれるらしい…',
+  harry: '魔法学校の生徒をきわめると、おでこに稲妻のきずがある、あの少年になれるらしい…',
+  fullmetal: '国家錬金術師をきわめた者は、両手を合わせるだけで錬成できるらしい…',
+  sailor_moon: '美少女戦士をきわめると、月のプリンセスの力が目覚めるらしい…',
   homeroom_3b: '高校生と地方公務員、学校と町の両方をきわめた者は、熱血先生として3年B組を受けもてるらしい…',
   // 第40回
   ryumajin: '竜の騎士と、ほかの超級職を1つきわめた者は、竜と魔と人、すべての力を1つにできるらしい…',
   neo_queen: 'セーラームーンと、ほかの超級職を1つきわめた者は、未来の都の女王になれるらしい…',
   // 第41回 B
   snow_queen: '賢者とスーパースター、両方をきわめた女の人は、氷と雪の国の女王になれるらしい…',
-  fifth_spirit: '氷と雪の国をおさめる者が、ほかの超級職も1つきわめると、4つのせいれいをつなぐ、5つめのせいれいになれるらしい…',
+  fifth_spirit: '氷と雪の国をおさめる者が、ほかの超級職も1つきわめると、4つの精霊をつなぐ、5つめの精霊になれるらしい…',
   // 第41回 A
-  keikyu_president: '京急の運転士と、ほかの超級職を1つきわめた者は、赤い電車の会社のいちばん上に立てるらしい…',
+  keikyu_president: '京急の運転士と、ほかの超級職を1つきわめた者は、赤い電車の会社の一番上に立てるらしい…',
   hall_of_fame: '二刀流スターと、ほかの超級職を1つきわめた者は、野球の歴史に名をのこせるらしい…',
   // 第43回（男の子は masc.hint）
   mario: 'おてんば姫をきわめた女の人は、キノコの国をおさめるおひめさまになれるらしい…',
@@ -1569,17 +1569,17 @@ export const JOB_HINTS = {
   super_hero: 'ロトの勇者が、金色のかみの戦士の力もきわめて、雷の呪文とかめはめ波をうちつづけると、伝説をこえる勇者になれるらしい…',
   sun_hokage: '日の呼吸と火影、2つの道をきわめて、ヒノカミ神楽と忍術をみがきつづけた者は、日の光をまとう火影になれるらしい…',
   facility_ai: '建物を見守る天才が、ものを作る力もきわめて、仲間を何度も助けつづけると、建物のすべてを動かす頭脳になれるらしい…',
-  detective_king: '名探ていとおしり探てい、2つの探ていの道をきわめて、推理をかさねた者は、探ていの王になれるらしい…',
-  galaxy_queen: '月の女王と5つめのせいれい、2つの光をきわめて、回復の呪文をとなえつづけた者は、星の海をおさめる女王になれるらしい…',
-  grand_magus: '大魔道士と、いなずまのきずの少年、2つの魔法の道をきわめて、攻撃の呪文をうちつづけた者は、魔法の王になれるらしい…',
+  detective_king: '名探偵とおしり探偵、2つの探偵の道をきわめて、推理をかさねた者は、探偵の王になれるらしい…',
+  galaxy_queen: '月の女王と5つめの精霊、2つの光をきわめて、回復の呪文をとなえつづけた者は、星の海をおさめる女王になれるらしい…',
+  grand_magus: '大魔道士と、稲妻のきずの少年、2つの魔法の道をきわめて、攻撃の呪文をうちつづけた者は、魔法の王になれるらしい…',
   sword_saint: '飛天御剣流と上様の剣、2つの剣をきわめて、会心の一撃をかさねた者は、天下一の剣聖になれるらしい…',
   cosmic_okan: '最強のおかんが、熱血先生の道もきわめて、しかりつづけると、宇宙一のおかんになれるらしい…',
-  chaos_creator: 'はかい神と、ものを作る者、2つの道をきわめて、とてつもない一撃を何度も出した者は、はかいと創造の神になれるらしい…',
+  chaos_creator: '破壊神と、ものを作る者、2つの道をきわめて、とてつもない一撃を何度も出した者は、破壊と創造の神になれるらしい…',
   dream_stadium: '赤い電車の社長と野球の殿堂入り、2つの道をきわめて、電車と速球をみがいた者は、夢の球場へ走る電車になれるらしい…',
   weather_god: '天気をあやつる者と天地雷鳴士、2つの道をきわめて、晴れと雨とかみなりを使いこなした者は、天気の神になれるらしい…',
   // 第51回 W
   tenkou_tsukai: 'お天気キャスターをきわめた者は、空そのものをあやつれるらしい…',
-  meitantei: 'おしりで事件を解く探ていをきわめた者は、どんななぞも見ぬく名探ていになれるらしい…',
+  meitantei: 'おしりで事件を解く探偵をきわめた者は、どんななぞも見抜く名探偵になれるらしい…',
 };
 // 第51回 C3 の 幻の職業の うわさ（jobs-phantom-c.js）
 Object.assign(JOB_HINTS, PHANTOM_HINTS_C);

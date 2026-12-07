@@ -7,19 +7,19 @@
 // ・コマンド: 女王 … いちばん 上に「手をつなぐ」→ だれと つなぐ？（スピカ・味方・ひとりの 時は アルゴル）／「八つの音」（八つめの 音の あと。のこりの 回数）
 //   中ボス … 今 ある「音を鳴らす」（第2章 第4幕の 6つの 音の まど）と「よびかける」（第2幕の まど）を そのまま 出す（前に いる 方の コマンドが 上）
 // ・えんしゅつ: 手を つなぐ 光の 線（味方の まどの 間）・八つめの 音の 場面（女王の 戦いの 中。サーバーの 文を じゅんに 出す。曲が かわる）
-import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from '../shared/data/monsters-c11d.js?v=d60d64b3ee65';
-import { HOLD, EIGHT } from '../shared/data/abilities-c11d.js?v=d60d64b3ee65';
-import { C11D_CMD_B, C11D_TRACKS_B } from '../shared/maps/c11d-flags.js?v=d60d64b3ee65';
-import { C10D_MIRARE } from '../shared/data/monsters-c10d.js?v=d60d64b3ee65';
-import { C11B_OBORO } from '../shared/data/monsters-c11b.js?v=d60d64b3ee65';
-import { NOTE_COLORS } from '../shared/battle-c10d.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
-import { c10dCmdItems, c10dNoteMenu } from './battle-c10d.js?v=d60d64b3ee65';
-import { c11bCmdItems, c11bCmdPick } from './battle-c11b.js?v=d60d64b3ee65';
-import { TRAP_LABEL } from './battle-earth.js?v=d60d64b3ee65';
-import { EIGHT_CSS } from './render/battlefx-c11d.js?v=d60d64b3ee65';
+import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from '../shared/data/monsters-c11d.js?v=5fb965d8d3bd';
+import { HOLD, EIGHT } from '../shared/data/abilities-c11d.js?v=5fb965d8d3bd';
+import { C11D_CMD_B, C11D_TRACKS_B } from '../shared/maps/c11d-flags.js?v=5fb965d8d3bd';
+import { C10D_MIRARE } from '../shared/data/monsters-c10d.js?v=5fb965d8d3bd';
+import { C11B_OBORO } from '../shared/data/monsters-c11b.js?v=5fb965d8d3bd';
+import { NOTE_COLORS } from '../shared/battle-c10d.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
+import { c10dCmdItems, c10dNoteMenu } from './battle-c10d.js?v=5fb965d8d3bd';
+import { c11bCmdItems, c11bCmdPick } from './battle-c11b.js?v=5fb965d8d3bd';
+import { TRAP_LABEL } from './battle-earth.js?v=5fb965d8d3bd';
+import { EIGHT_CSS } from './render/battlefx-c11d.js?v=5fb965d8d3bd';
 // 八つめの 音の 場面の 絵（A班の 小さな 光・8つめの 台。render/c11d-npc-art.js）
-import { paintC11dSpecial } from './render/c11d-npc-art.js?v=d60d64b3ee65';
+import { paintC11dSpecial } from './render/c11d-npc-art.js?v=5fb965d8d3bd';
 
 export const C11D_CMD = C11D_CMD_B;
 // ながされた 人の 名前の 下の しるし（client/battle-earth.js の 地われと おなじ data-trap）
@@ -37,7 +37,7 @@ export const C11D_SFX = {
 };
 // 輪の 色（shared/battle-c11d.js の RING_COLORS と 同じ ならび）
 export const RING_CSS = ['#ffd84a', '#7ad8ff', '#ff8ad0', '#9aff8a'];
-export const RING_NAME = ['金', '水色', 'もも色', 'わかば色'];
+export const RING_NAME = ['金', '水色', '桃色', 'わかば色'];
 const isMirror = (c) => c?.species === C11D_MIRROR;
 const isMoon = (c) => c?.species === C11D_MOON;
 const isDuo = (c) => isMirror(c) || isMoon(c);
@@ -173,10 +173,10 @@ export function c11dHtml(foes = [], allies = [], me = null) {
   if (mech && mn) rows += `<div class="row">スピカの思い出：<b>${'●'.repeat(left)}${'○'.repeat(max - left)}</b>（あと${left}）</div>`;
   let tx;
   if (!mech) {
-    tx = front?.swap11d ? `もうすぐ入れかわる！次は${isMirror(front) ? MOON_SHORT : MIRROR_SHORT}が前に出る。` : '2人に、こうげきしよう！';
+    tx = front?.swap11d ? `もうすぐ入れ替わる！次は${isMirror(front) ? MOON_SHORT : MIRROR_SHORT}が前に出る。` : '2人に、こうげきしよう！';
     if (front?.swap11d) cls += ' warn';
   } else if (front?.swap11d) {
-    tx = `もうすぐ入れかわる！次は${isMirror(front) ? MOON_SHORT : MIRROR_SHORT}が前に出る。`;
+    tx = `もうすぐ入れ替わる！次は${isMirror(front) ? MOON_SHORT : MIRROR_SHORT}が前に出る。`;
     cls += ' warn';
   } else if (mn?.robe11b) {
     tx = 'わすれの衣が来る！「よびかける」で、スピカの名前をよぼう！';
@@ -261,7 +261,7 @@ export function c11dDraw(scene, x, m, c, px, py, w, h, base) {
   const ty = portrait() ? py + h * 0.6 : py + h + 4;
   if (isDuo(c)) {
     // 前・うしろの しるしは え の 下（PC の 右上の まどと かさならない）
-    tag(x, px + w / 2, ty, c.front11d ? (c.swap11d ? '前→入れかわる！' : '前') : 'うしろ', base, c.front11d ? '#3a1a00' : '#20184a', c.front11d ? '#ffd060' : '#c8c0e8', 56);
+    tag(x, px + w / 2, ty, c.front11d ? (c.swap11d ? '前→入れ替わる！' : '前') : 'うしろ', base, c.front11d ? '#3a1a00' : '#20184a', c.front11d ? '#ffd060' : '#c8c0e8', 56);
     if (isMirror(c) && c.front11d && (c.veil10 || []).length) tag(x, px + w / 2, ty + 11, `まく：${NOTE_COLORS[c.veil10[0]]?.name || ''}（${NOTE_COLORS[c.veil10[0]]?.note || ''}）`, base, NOTE_COLORS[c.veil10[0]]?.css || '#ccc', inkOf(c.veil10[0]), 64);
     if (isMoon(c) && c.robe11b) tag(x, px + w / 2, ty + 11, 'わすれの衣！よびかけよう', base, '#3a1a00', '#ffd060', 104);
   } else if (isQueen(c)) {
@@ -394,7 +394,7 @@ export function c11dPresent(scene, ev) {
     ev.c11dSong && [(t) => good(t, 'sparkle'), '八つの音のうた！みんな回復した！'],
     // 中ボス
     ev.c11dTaken && [warn, 'スピカが、つれていかれてしまった…'],
-    ev.c11dKnee && [(t) => good(t, 'sparkle'), `もう入れかわらない！${ev.c11dKnee.front === 'mirror' ? MIRROR_SHORT : MOON_SHORT}だけが前に！`],
+    ev.c11dKnee && [(t) => good(t, 'sparkle'), `もう入れ替わらない！${ev.c11dKnee.front === 'mirror' ? MIRROR_SHORT : MOON_SHORT}だけが前に！`],
     ev.c11dSwap && [warn, !(ev.c11dSwap.veil || []).length && ev.c11dSwap.front === 'mirror' ? `${MIRROR_SHORT}が前に！` : ev.c11dSwap.front === 'mirror' ? `${MIRROR_SHORT}が前に！まくの色を見て「音を鳴らす」！` : ev.c11dSwap.mech === false ? `${MOON_SHORT}が前に！` : `${MOON_SHORT}が前に！「よびかける」で、思い出を守ろう！`],
     ev.c11dBreak && [(t) => good(t, 'sparkle'), `${MIRROR_SHORT}のまくが、われた！`],
     ev.c11dCall?.ok && [(t) => good(t, 'sparkle'), `スピカの思い出が、もどった！（あと${ev.c11dCall.left}）`],

@@ -15,7 +15,7 @@ export const JOB_ABILITIES = {
   js_asobu: {
     name: '遊ぶ', kana: 'あそぶ', kind: 'skill', job: 'jester', mp: 0, target: 'self',
     effect: { type: 'random', options: ['js_p_otedama', 'js_p_hirune', 'js_p_shiritori', 'js_p_dance', 'js_p_ishikeri', 'js_p_hirameki'] },
-    desc: '思いっきり遊ぶ。何が起こるかはお楽しみ。たまにすごいことが起きる。', cast: '{a}は遊び始めた！', anim: 'dance',
+    desc: '思一気り遊ぶ。何が起こるかはお楽しみ。たまにすごいことが起きる。', cast: '{a}は遊び始めた！', anim: 'dance',
   },
   js_gag: {
     name: 'ギャグ', kana: 'ぎゃぐ', kind: 'skill', job: 'jester', mp: 3, target: 'group',
@@ -83,8 +83,8 @@ export const JOB_ABILITIES = {
     effect: { type: 'magic', element: 'light', base: [30, 45], thr: 20 }, desc: '', cast: '{a}は遊びの中ですごい技をひらめいた！', anim: 'meteor',
   },
   js_m_heal: {
-    name: 'みんなで大わらい', kana: 'みんなでおおわらい', kind: 'skill', mp: 0, target: 'allies', hidden: true,
-    effect: { type: 'heal', base: [90, 120], thr: 40 }, desc: '', cast: 'みんなで大わらい！仲間全員が元気いっぱいになった！', anim: 'heal2',
+    name: 'みんなで大笑い', kana: 'みんなでおおわらい', kind: 'skill', mp: 0, target: 'allies', hidden: true,
+    effect: { type: 'heal', base: [90, 120], thr: 40 }, desc: '', cast: 'みんなで大笑い！仲間全員が元気いっぱいになった！', anim: 'heal2',
   },
   js_m_star: {
     name: '流れ星', kana: 'ながれぼし', kind: 'skill', mp: 0, target: 'enemies', hidden: true,
@@ -103,7 +103,7 @@ export const JOB_ABILITIES = {
   sm_meishi: {
     name: 'めいしわたし', kana: 'めいしわたし', kind: 'skill', job: 'salaryman', mp: 2, target: 'enemy',
     effect: { type: 'debuff', stat: 'def', mult: 0.85, dur: 30, chance: 0.8 },
-    desc: 'ていねいにめいしを差し出す。相手はゆだんして、守備力が下がる。', cast: '{a}はめいしを差し出した！「いつもお世話になっております」', anim: 'cards',
+    desc: '丁寧にめいしを差し出す。相手はゆだんして、守備力が下がる。', cast: '{a}はめいしを差し出した！「いつもお世話になっております」', anim: 'cards',
   },
   sm_horenso: {
     name: '報連相', kana: 'ほうれんそう', kind: 'skill', job: 'salaryman', mp: 5, target: 'allies',
@@ -136,9 +136,9 @@ export const JOB_ABILITIES = {
     desc: 'みんなでかんぱい！仲間全員のHPが回復する。（中身はジュースです）', cast: '「かんぱーい！」{a}たちは楽しく飲み会をした！', anim: 'heal_dance',
   },
   sm_eigyo: {
-    name: '飛びこみ営業', kana: 'とびこみえいぎょう', kind: 'skill', job: 'salaryman', mp: 4, target: 'enemy',
+    name: '飛び込み営業', kana: 'とびこみえいぎょう', kind: 'skill', job: 'salaryman', mp: 4, target: 'enemy',
     effect: { type: 'phys', mult: 1.8, acc: 0.9 },
-    desc: 'アポなしで飛びこむ体当たり。', cast: '{a}の飛びこみ営業！「ごあいさつにうかがいました！」', anim: 'tackle',
+    desc: 'アポなしで飛び込む体当たり。', cast: '{a}の飛び込み営業！「ごあいさつにうかがいました！」', anim: 'tackle',
   },
   sm_bonus: {
     name: 'ボーナス支給', kana: 'ぼーなすしきゅう', kind: 'skill', job: 'salaryman', mp: 12, target: 'allies',
@@ -170,7 +170,7 @@ export const JOB_ABILITIES = {
   id_center: {
     name: 'センター', kana: 'せんたー', kind: 'skill', job: 'idol', mp: 5, target: 'self',
     effect: { type: 'cover', all: true, dur: 20, defMult: 1.25 },
-    desc: 'ステージのまん中に立って、仲間全員への攻撃を代わりに受ける。守備力も上がる。', cast: '{a}がセンターに立った！', anim: 'guard',
+    desc: 'ステージの真ん中に立って、仲間全員への攻撃を代わりに受ける。守備力も上がる。', cast: '{a}がセンターに立った！', anim: 'guard',
   },
   id_penlight: {
     name: 'ペンライトの海', kana: 'ぺんらいとのうみ', kind: 'skill', job: 'idol', mp: 7, target: 'allies',
@@ -249,7 +249,7 @@ export const JOB_ABILITIES = {
   rw_shuuden: {
     name: '終電', kana: 'しゅうでん', kind: 'skill', job: 'railman', mp: 14, target: 'enemies',
     effect: { type: 'phys', mult: 1.7 },
-    desc: '「乗りおくれるな！」最終電車が敵全体をはねとばす。', cast: '最終電車が、ものすごいいきおいで走ってきた！', anim: 'train',
+    desc: '「乗り遅れるな！」最終電車が敵全体をはねとばす。', cast: '最終電車が、ものすごいいきおいで走ってきた！', anim: 'train',
   },
 
   // ───────────── プロ野球選手 ─────────────
@@ -274,14 +274,14 @@ export const JOB_ABILITIES = {
     desc: 'すきをついて走り、敵の持ち物をぬすむ。1体から1回だけ。', cast: '{a}はとうるいをしかけた！', anim: 'slash_fast',
   },
   bb_ouenka: {
-    name: 'おうえん歌', kana: 'おうえんか', kind: 'skill', job: 'ballplayer', mp: 5, target: 'allies',
+    name: '応援歌', kana: 'おうえんか', kind: 'skill', job: 'ballplayer', mp: 5, target: 'allies',
     effect: { type: 'buff', stat: 'atk', mult: 1.15, dur: 30 },
-    desc: 'ファンのおうえん歌がひびく。仲間全員の攻撃力が少し上がる。', cast: 'スタンドから、おうえん歌が聞こえてきた！', anim: 'dance',
+    desc: 'ファンの応援歌がひびく。仲間全員の攻撃力が少し上がる。', cast: 'スタンドから、応援歌が聞こえてきた！', anim: 'dance',
   },
   bb_headslide: {
     name: 'ヘッドスライディング', kana: 'へっどすらいでぃんぐ', kind: 'skill', job: 'ballplayer', mp: 4, target: 'enemy',
     effect: { type: 'phys', mult: 2.0, recoil: 0.1 },
-    desc: '頭から飛びこむ体当たり。自分も少しダメージを受ける。', cast: '{a}のヘッドスライディング！', anim: 'tackle',
+    desc: '頭から飛び込む体当たり。自分も少しダメージを受ける。', cast: '{a}のヘッドスライディング！', anim: 'tackle',
   },
   bb_homerun: {
     name: 'ホームラン', kana: 'ほーむらん', kind: 'skill', job: 'ballplayer', mp: 6, target: 'enemy', weapon: 'bat',
@@ -306,14 +306,14 @@ export const JOB_ABILITIES = {
     desc: '目にもとまらぬ一太刀。会心の一撃がとても出やすい。', cast: '{a}の居合斬り！', anim: 'slash_fast', sword: true,
   },
   sa_mineuchi: {
-    name: 'みね打ち', kana: 'みねうち', kind: 'skill', job: 'samurai', mp: 2, target: 'enemy', weapon: 'blade',
+    name: '峰打ち', kana: 'みねうち', kind: 'skill', job: 'samurai', mp: 2, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 1.6, nonLethal: true },
-    desc: '刀のみねで打つ。強いが、敵をたおさずにHPを1のこす。', cast: '{a}のみね打ち！', anim: 'slash_heavy', sword: true,
+    desc: '刀のみねで打つ。強いが、敵をたおさずにHPを1のこす。', cast: '{a}の峰打ち！', anim: 'slash_heavy', sword: true,
   },
   sa_tsubame: {
-    name: 'つばめ返し', kana: 'つばめがえし', kind: 'skill', job: 'samurai', mp: 6, target: 'enemy', weapon: 'blade',
+    name: '燕返し', kana: 'つばめがえし', kind: 'skill', job: 'samurai', mp: 6, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 1.1, hits: 2 },
-    desc: 'つばめのように返す刀で、2回続けて斬る。', cast: '{a}のつばめ返し！', anim: 'slash_multi', sword: true,
+    desc: 'つばめのように返す刀で、2回続けて斬る。', cast: '{a}の燕返し！', anim: 'slash_multi', sword: true,
   },
   sa_zeni: {
     name: 'ぜに投げ', kana: 'ぜになげ', kind: 'skill', job: 'samurai', mp: 0, target: 'enemies',
@@ -323,7 +323,7 @@ export const JOB_ABILITIES = {
   sa_ittou: {
     name: '一刀両断', kana: 'いっとうりょうだん', kind: 'skill', job: 'samurai', mp: 12, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 3.0, acc: 0.9, ignoreDef: 0.3 },
-    desc: '心をこめた、いのちがけの一太刀。敵1体に大ダメージ。', cast: '{a}の一刀両断！', anim: 'cross_slash', sword: true,
+    desc: '心をこめた、命がけの一太刀。敵1体に大ダメージ。', cast: '{a}の一刀両断！', anim: 'cross_slash', sword: true,
   },
 
   // ───────────── 部長 ─────────────
@@ -372,12 +372,12 @@ export const JOB_ABILITIES = {
   ml_grandslam: {
     name: 'グランドスラム', kana: 'ぐらんどすらむ', kind: 'skill', job: 'major_leaguer', mp: 12, target: 'enemies', weapon: 'bat',
     effect: { type: 'phys', mult: 1.3, hits: 4, random: true },
-    desc: '満るいのホームラン！4回、敵にランダムで当たる。', cast: 'カキーン！{a}のグランドスラム！', anim: 'bat_swing',
+    desc: '満塁のホームラン！4回、敵にランダムで当たる。', cast: 'カキーン！{a}のグランドスラム！', anim: 'bat_swing',
   },
   ml_worldseries: {
     name: 'ワールドシリーズ', kana: 'わーるどしりーず', kind: 'skill', job: 'major_leaguer', mp: 14, target: 'allies',
     effect: { type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.2, dur: 40 },
-    desc: '世界一をかけた大ぶたい。仲間全員の攻撃力・守備力・素早さが上がる。', cast: 'ワールドシリーズが始まった！みんなの力がみなぎる！', anim: 'warcry',
+    desc: '世界一をかけた大舞台。仲間全員の攻撃力・守備力・素早さが上がる。', cast: 'ワールドシリーズが始まった！みんなの力がみなぎる！', anim: 'warcry',
   },
 
   // ───────────── ソードマスター ─────────────
@@ -389,7 +389,7 @@ export const JOB_ABILITIES = {
   swm_haken: {
     name: '破剣・よろいくだき', kana: 'はけん・よろいくだき', kind: 'skill', job: 'sword_master', mp: 6, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 1.7, debuff: { stat: 'def', mult: 0.6, dur: 40, chance: 1 } },
-    desc: '敵のよろいごと打ちくだく剣。守備力を大きく下げる。', cast: '{a}の破剣・よろいくだき！', anim: 'gigabreak', sword: true,
+    desc: '敵のよろいごと打ち砕く剣。守備力を大きく下げる。', cast: '{a}の破剣・よろいくだき！', anim: 'gigabreak', sword: true,
   },
   swm_ankoku: {
     name: '暗黒剣・命吸い', kana: 'あんこくけん・いのちすい', kind: 'skill', job: 'sword_master', mp: 8, target: 'enemy', weapon: 'blade',

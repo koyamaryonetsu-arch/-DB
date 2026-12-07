@@ -20,9 +20,9 @@
 // battle.js から よぶ: r83bTurnStart（行動の はじめ）・r83bCover（resolveTarget）・r83bEffect（applyAbility）・r83bPhysMult（calcPhys）・
 //   r83bMagicMult（calcMagic）・r83bDamage（damage の はじめ）・r83bPub（pub）
 // ai.js から よぶ: r83bPlan（オートの 動き）
-import { JOBS } from './data/jobs.js?v=d60d64b3ee65';
+import { JOBS } from './data/jobs.js?v=5fb965d8d3bd';
 // 受ける ダメージを へらしすぎない 下限（軍師の 系統と おなじ 数。第83回 A班）
-import { CUT_FLOOR } from './battle-r83a.js?v=d60d64b3ee65';
+import { CUT_FLOOR } from './battle-r83a.js?v=5fb965d8d3bd';
 
 export const ONI_STEP = 0.15;
 export const ONI_DRAIN = 0.06;
@@ -54,7 +54,7 @@ const pctText = (c) => `${Math.round(oniPct(c) * 100)}%`;
 function seal(c, ev, line) {
   if (!c.oni) return false;
   delete c.oni;
-  ev.lines.push(line || `${c.name}は、おにの手をふういんしなおした。`);
+  ev.lines.push(line || `${c.name}は、おにの手を封印しなおした。`);
   ev.oniOff = c.id;
   ev.upd.push(c);
   return true;
@@ -73,14 +73,14 @@ export function r83bTurnStart(b, c, ev) {
   if (c.oni.awake > 0) {
     c.oni.awake--;
     c.oni.lv = maxSteps(c);
-    ev.lines.push(c.oni.awake > 0 ? `${c.name}のおにの手が、まっ赤にもえている！（のこり${c.oni.awake + 1}回）` : `${c.name}のおにの手が、まっ赤にもえている！（最後の1回）`);
+    ev.lines.push(c.oni.awake > 0 ? `${c.name}のおにの手が、真っ赤にもえている！（のこり${c.oni.awake + 1}回）` : `${c.name}のおにの手が、真っ赤にもえている！（最後の1回）`);
     ev.oniUp = c.id;
     ev.upd.push(c);
     return;
   }
   // あぶない: HP を へらさず ふういんに もどす
   if (c.hp <= c.maxHp * ONI_SAFE) {
-    seal(c, ev, `${c.name}のおにの手が、ふういんにもどった！（HPがあぶない）`);
+    seal(c, ev, `${c.name}のおにの手が、封印にもどった！（HPがあぶない）`);
     return;
   }
   c.oni.lv = Math.min(maxSteps(c), c.oni.lv + 1);
@@ -106,7 +106,7 @@ export function r83bEffect(b, c, a, eff, ev, targets) {
         return true;
       }
       c.oni = { lv: 1, awake: 0, max: eff.max || 0.6 };
-      ev.lines.push(`おにの手のふういんがとけた！（物理の攻撃+${pctText(c)}。番ごとに強くなるが、HPがへっていく）`);
+      ev.lines.push(`おにの手の封印がとけた！（物理の攻撃+${pctText(c)}。番ごとに強くなるが、HPがへっていく）`);
       ev.oniOn = c.id;
       ev.upd.push(c);
       return true;
@@ -116,13 +116,13 @@ export function r83bEffect(b, c, a, eff, ev, targets) {
       if (!c.oni) c.oni = { lv: 1, awake: 0, max: 0.6 };
       c.oni.awake = eff.turns || 3;
       c.oni.lv = maxSteps(c);
-      ev.lines.push(`おにの手が目ざめた！（${c.oni.awake}回の番の間、物理の攻撃+${pctText(c)}で、HPがへらない）`);
+      ev.lines.push(`おにの手が目覚めた！（${c.oni.awake}回の番の間、物理の攻撃+${pctText(c)}で、HPがへらない）`);
       ev.oniOn = c.id;
       ev.upd.push(c);
       return true;
     }
     case 'oniSeal': {
-      if (c.side === 'ally') seal(c, ev, `${c.name}のおにの手は、力を出しきって、ふういんにもどった。`);
+      if (c.side === 'ally') seal(c, ev, `${c.name}のおにの手は、力を出しきって、封印にもどった。`);
       return true;
     }
     case 'teShield': {
@@ -250,7 +250,8 @@ export function r83bPlan(b, c, foes, mine, allies, hard = false) {
   }
   // 6) ゆうれい・アンデッド・悪魔が いたら: おふだ・おにの手（その 種類に 強い 技の うち、いちばん 大きい ダメージ）
   const ghosts = foes.filter((f) => GHOST_RACES.includes(f.race));
-  const strong = ghosts.length ? mine.filter(({ a }) => ['enemy', 'enemies'].includes(a.target) && GHOST_RACES.some((r) => prim(a).vsRace?.[r] > 1)) : [];
+  // 第114回 A2班: マスター技の「種族に 強い」（idn.races。data/master-r114.js）も その 種類に 強い 技
+  const strong = ghosts.length ? mine.filter(({ a }) => ['enemy', 'enemies'].includes(a.target) && GHOST_RACES.some((r) => prim(a).vsRace?.[r] > 1 || (prim(a).idn?.scene === 'race' && prim(a).idn.races?.includes(r)))) : [];
   if (strong.length && b.rng.chance(0.75)) {
     const t = ghosts.slice().sort((x, y) => x.hp - y.hp)[0];
     const est = ({ a }) => {

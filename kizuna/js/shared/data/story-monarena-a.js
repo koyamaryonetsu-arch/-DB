@@ -31,8 +31,8 @@ const desk = (mode, who, hello) => (x) => (x.flag(MONARENA_BOND_FLAG)
   : notYet(who));
 
 export const MONARENA_A_SCRIPTS = {
-  monarena_desk: desk('rank', 'ランク戦の受付', 'ようこそ、モンスター闘技場へ！\nランク戦は、休みなしの3連戦。\n自分が育てた魔物4ひきで、ちょうせんだ！'),
-  monarena_family: desk('family', '家族対戦の係', 'ここでは、家族が登録したチームと戦えるよ。\n相手が遊んでいない時でも、だいじょうぶ！'),
+  monarena_desk: desk('rank', 'ランク戦の受付', 'ようこそ、モンスター闘技場へ！\nランク戦は、休みなしの3連戦。\n自分が育てた魔物4ひきで、挑戦だ！'),
+  monarena_family: desk('family', '家族対戦の係', 'ここでは、家族が登録したチームと戦えるよ。\n相手が遊んでいない時でも、大丈夫！'),
   monarena_reg: desk('reg', 'チーム登録の係', '自分のチームを登録しておくと、\n家族が、いつでもきみのチームと戦えるようになるよ。'),
   // 戦いの 場で けいこを している 子と 魔物（monster_bond の あと）
   monarena_trainer: () => S('魔物使いのタクト',

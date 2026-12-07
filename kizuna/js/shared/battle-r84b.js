@@ -30,9 +30,9 @@
 //   r84bTaunt（敵の 行動が きまった あと）
 // ai.js から よぶ: r84bPlan（オートの 動き）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=d60d64b3ee65';
-import { R84B_FORM_ATB } from './data/abilities-r84b.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
+import { JOBS } from './data/jobs.js?v=5fb965d8d3bd';
+import { R84B_FORM_ATB } from './data/abilities-r84b.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
 
 export const R84B_LINE = ['musabetsu_student', 'ranma', 'hiryu_master'];
 // すがたの 表（ならびは メニューの じゅん）
@@ -272,7 +272,7 @@ export function r84bTurnStart(b, c, ev) {
     if (wx !== c.r84bWx) {
       c.r84bWx = wx;
       if (wx === 'rain') setForm(c, 'mizu', ev, `${c.name}は、雨にぬれて、水のすがたになった！`);
-      else if (wx === 'sun') setForm(c, 'oyu', ev, `${c.name}は、お日さまにあたためられて、お湯のすがたになった！`);
+      else if (wx === 'sun') setForm(c, 'oyu', ev, `${c.name}は、お日様にあたためられて、お湯のすがたになった！`);
     }
   }
 }
@@ -301,7 +301,7 @@ export function r84bDamage(b, c, t, dmg, info, ev) {
   if (isOyu(t)) d *= 1 - formPct(t) * GUARD_RATE;
   if (formPct(t) > 0 && t.alive) {
     if (info?.element === 'water') setForm(t, 'mizu', ev, `${t.name}は、水をあびて、水のすがたになった！`);
-    else if (info?.element === 'fire') setForm(t, 'oyu', ev, `${t.name}は、ほのおであたためられて、お湯のすがたになった！`);
+    else if (info?.element === 'fire') setForm(t, 'oyu', ev, `${t.name}は、炎であたためられて、お湯のすがたになった！`);
   }
   if (t.stance?.kind === 'hiryu' && t.alive) {
     ev.r84bHiryu = ev.r84bHiryu || [];

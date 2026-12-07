@@ -14,24 +14,24 @@
 import {
   C10B, C10B_ACT1, C10B_BLUE, C10B_WHITE, C10B_BONUS, C10B_PED, C10B_MAP, C10B_BATTLE, C10B_BOSS_MON, C10B_BLUE_BOSS_NAME,
   C10B_WHITE_BOSS_NAME, C10B_WHITE_SHORT, C10B_TRACKS, C10B_WATER_NAMES, NOTE_SO, NOTE_LA,
-} from '../maps/c10b-flags.js?v=d60d64b3ee65';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=d60d64b3ee65';
-import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=d60d64b3ee65';
-import { C9D_TRACKS } from '../maps/c9d-flags.js?v=d60d64b3ee65';
-import { RIVER_POS } from '../maps/c9c-rows.js?v=d60d64b3ee65';
-import { C9C_MAP } from '../maps/c9c-flags.js?v=d60d64b3ee65';
+} from '../maps/c10b-flags.js?v=5fb965d8d3bd';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=5fb965d8d3bd';
+import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=5fb965d8d3bd';
+import { C9D_TRACKS } from '../maps/c9d-flags.js?v=5fb965d8d3bd';
+import { RIVER_POS } from '../maps/c9c-rows.js?v=5fb965d8d3bd';
+import { C9C_MAP } from '../maps/c9c-flags.js?v=5fb965d8d3bd';
 import {
   BLUE1_POS, BLUE2_POS, WHITE1_POS, WHITE3_POS, HALL_ARRIVE10B, LAKE_STAIRS10B, SHORE_STAIRS10B, PED_SO10B, PED_LA10B,
-} from '../maps/c10b-rows.js?v=d60d64b3ee65';
-import { PEDESTALS9C } from '../maps/c9c.js?v=d60d64b3ee65';
+} from '../maps/c10b-rows.js?v=5fb965d8d3bd';
+import { PEDESTALS9C } from '../maps/c9c.js?v=5fb965d8d3bd';
 // 水の 高さ・見はりの しくみは world.c10b（world/c10b-steps.js の C10B_API。data から world を 読まない）
 const waterOf10b = (world, s) => world.c10b.waterOf(world, s);
 const setWater10b = (world, s, L) => world.c10b.setWater(world, s, L);
 const sleepOwls10b = (world, s) => world.c10b.sleepOwls(world, s);
-import { MONSTERS } from './monsters.js?v=d60d64b3ee65';
-import { mergeBossHints } from './boss-hints.js?v=d60d64b3ee65';
-import { SHOPS } from './shops.js?v=d60d64b3ee65';
-import { C10B_SHOP_ADD } from './items-c10b.js?v=d60d64b3ee65';
+import { MONSTERS } from './monsters.js?v=5fb965d8d3bd';
+import { mergeBossHints } from './boss-hints.js?v=5fb965d8d3bd';
+import { SHOPS } from './shops.js?v=5fb965d8d3bd';
+import { C10B_SHOP_ADD } from './items-c10b.js?v=5fb965d8d3bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -43,16 +43,16 @@ const showMon = (id) => (MONSTERS[id] ? [['showMon', id]] : []);
 
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ。すきな じゅんなので 2行）─────
 export const C10B_OBJ = {
-  start: 'ながれ星のくぼ地で、星の音さを鳴らそう',
+  start: '流れ星の窪地で、星の音さを鳴らそう',
   blue0: '青：ヒカリゴケの里から、いかだで東（右）のピラミッドの岸へ。岸のいかだ乗り場で「青い流れ」をえらぼう',
   blue1: '青：かねで水の高さをかえて、湖の底と、高い岸のとびらへ',
   blueKey: '青：水を上げて、高い岸のおくのとびらへ',
   blueOrb: '青：かれた間の、青い光の玉へ',
-  white0: '白：竜守りの村の西（左）の、白銀の湖へ。夜に、まん中の小島の光る階段へ（宿で夜まで休める）',
-  white1: '白：見はりに見つからないように、氷の下の道のおくへ',
+  white0: '白：竜守りの村の西（左）の、白銀の湖へ。夜に、真ん中の小島の光る階段へ（宿で夜まで休める）',
+  white1: '白：見張りに見つからないように、氷の下の道のおくへ',
   white2: '白：氷の下の道の、いちばんおくの、月の間へ',
   whiteOrb: '白：月の間の、白い光の玉へ',
-  place: 'ながれ星のくぼ地の、青と白の台に、星の音を置こう',
+  place: '流れ星の窪地の、青と白の台に、星の音を置こう',
   act2: '第3部　第2章　第3幕へ（続きはアップデートで！）',
 };
 export function blueLine10b(has) {
@@ -101,7 +101,7 @@ function forkScene(title) {
     ...N('――キイィン…！\n星の音さが、すんだ音で、ふるえた。'),
     ['wait', 600],
     ['sfx', 'sparkle'],
-    ...N('青い光のすじが、南の空へ…\n砂ばくの、ずっと下のほうへ、のびていく。'),
+    ...N('青い光のすじが、南の空へ…\n砂漠の、ずっと下のほうへ、のびていく。'),
     ['wait', 500],
     ['sfx', 'sparkle'],
     ...N('白い光のすじは、北へ。\nシロガネ地方の、こおった湖のほうへ。'),
@@ -109,7 +109,7 @@ function forkScene(title) {
     ['remove', 'spica_f'], ['guestHide', false],
     ['look'],
     ...title(),
-    ...S(NO, '青は、南の砂ばくの下。\nピラミッドの岸から、いかだで行けそうだな。'),
+    ...S(NO, '青は、南の砂漠の下。\nピラミッドの岸から、いかだで行けそうだな。'),
     ...S(NO, '白は、北の白銀の湖か。\n…夜にしか、ひらかない道かもしれない。'),
     ...S(NO, 'どちらを先にしても、いい。\n家族で、手分けをしても、いいな。'),
     ['flag', C10B.start], ['sync'],
@@ -132,7 +132,7 @@ function blueGo(x) {
     ['bgm', C10B_TRACKS.blue],
     ['look', E.x + 0.5, E.y - 6],
     ...N('いかだは、広い、広い、地下の湖に出た。'),
-    ...N('天じょうに…うらがえしの水鏡が、ゆらゆら、ゆれている。'),
+    ...N('天井に…うらがえしの水鏡が、ゆらゆら、ゆれている。'),
     ...S(NO, '…あれは、砂の底の神殿の、水鏡か？\nここは、そのうらがわ、なのか。'),
     ...S(SP, '…水の音が、きこえる。\nひくい音、たかい音…。'),
     ['look', BLUE1_POS.bells[0].x + 0.5, BLUE1_POS.bells[0].y + 0.5],
@@ -241,7 +241,7 @@ function noteSoSteps() {
     ['item', NOTE_SO, 1],
     ['wait', 500],
     ['sfx', 'heal'],
-    ...N('こぽ…こぽこぽ…\n光の玉があった所から、水が、わき出した！\n広間に、水が、もどっていく…。'),
+    ...N('こぽ…こぽこぽ…\n光の玉があった所から、水が、湧き出した！\n広間に、水が、もどっていく…。'),
     ['flag', C10B_BLUE.note], ['sync'],
     ['bgm', C9D_TRACKS.song],
     ['wait', 600],
@@ -251,8 +251,8 @@ function noteSoSteps() {
     ...N(`${SP}の歌が、ひとふし、ふえた。\n${SP}の光が、少し、強くなった！`),
     ['remove', 'spica_b'], ['guestHide', false],
     ['look'],
-    ...S(NO, 'わき水が、上へ、つながっているな…。\nうかんで、出てみるか？'),
-    ['choice', 'わき水に、とびこむ？', ['とびこむ', 'やめる'], [toHall(), N('（わき水からは、いつでも、上へ出られる）')]],
+    ...S(NO, '湧き水が、上へ、つながっているな…。\nうかんで、出てみるか？'),
+    ['choice', '湧き水に、とびこむ？', ['とびこむ', 'やめる'], [toHall(), N('（湧き水からは、いつでも、上へ出られる）')]],
     objStep(),
     ['bgm', 'resume'],
   ];
@@ -265,8 +265,8 @@ function toHall() {
     ['fade', 'out'],
     ['teleport', H.map, H.x + 0.5, H.y + 0.5, 'down'],
     ['fade', 'in'],
-    ...N('ざぶん…！\n水面に、うき上がると…'),
-    ...N('そこは、見おぼえのある、水鏡の広間だった。\nむかし、モルガナが、いた所だ。'),
+    ...N('ざぶん…！\n水面に、浮き上がると…'),
+    ...N('そこは、見覚えのある、水鏡の広間だった。\nむかし、モルガナが、いた所だ。'),
     ...S(NO, 'なるほどな。水鏡の、うらとおもて、か。'),
     ...N('（水鏡をしらべると、かれた間へ、もどれる）'),
   ];
@@ -282,7 +282,7 @@ function addMirrorDive(old) {
     if (!x.flag(C10B_BLUE.note)) return old ? old(x) : [];
     const O = BLUE2_POS.orb;
     return [
-      ...N('水鏡のおくに、かれた間の、わき水が見える。'),
+      ...N('水鏡のおくに、かれた間の、湧き水が見える。'),
       ['choice', '水鏡に、もぐる？', ['もぐる', 'やめる'], [
         [['sfx', 'wind'], ['fade', 'out'], ['teleport', C10B_MAP.blue2, O.x + 0.5, O.y - 0.5, 'up'], ['fade', 'in'], ...N('水鏡をぬけて、かれた間に出た。')],
         old ? old(x) : [],
@@ -294,13 +294,13 @@ function addMirrorDive(old) {
 // ───── おまけ（白の 音で こおる うず・青の 音で とける 氷の かべ）─────
 const whirlSteps = (x) => (x.flag(C10B_BONUS.blue) ? [] : x.flag(C10B_WHITE.note)
   ? [
-    ...N('うずまく水だ。まん中の台に、宝箱が見える。'),
+    ...N('うずまく水だ。真ん中の台に、宝箱が見える。'),
     ['choice', '白の星の音を、ひびかせる？', ['ひびかせる', 'やめる'], [
       [['sfx', 'spell'], ['flash'], ...N('――ラ…♪\nうずが、ぴしぴしと、こおっていく…！\n氷の橋が、できた！'), ['flag', C10B_BONUS.blue], ['sync']],
       [],
     ]],
   ]
-  : N('うずまく水だ。まん中の台に、宝箱が見える。\n…つめたい、しずかな音が、あれば、こおりそうだ。'));
+  : N('うずまく水だ。真ん中の台に、宝箱が見える。\n…つめたい、しずかな音が、あれば、こおりそうだ。'));
 const meltSteps = (x) => (x.flag(C10B_BONUS.white) ? [] : x.flag(C10B_BLUE.note)
   ? [
     ...N('ぶあつい、氷のかべだ。\nおくに、何か、光っている。'),
@@ -317,18 +317,18 @@ function lakeNight() {
   return [
     ['bgm', C10B_TRACKS.night],
     ['look', St.x + 0.5, St.y + 0.5],
-    ...N('夜の湖…。\n足もとの氷が、ガラスのように、すきとおっていく。'),
+    ...N('夜の湖…。\n足元の氷が、ガラスのように、すきとおっていく。'),
     ...N('氷の下に…\n光の階段が、ずっと下まで、つづいている。'),
     ...S(SP, '…白い光、この下から。\nしずかに、しずかに、呼んでる。'),
-    ...S(NO, '夜のあいだだけ、ひらく道、か。\n下には、何かが、見はっているかもしれない。そっと行こう。'),
+    ...S(NO, '夜のあいだだけ、ひらく道、か。\n下には、何かが、見張っているかもしれない。そっと行こう。'),
     ['look'],
     ['bgm', 'resume'],
   ];
 }
 const lakeSign = (x) => (x.night
-  ? N('立てふだが、ぼうっと光っている。\n「夜こそ、道ひらく」\n…となりの氷の下に、光の階段が見える！')
+  ? N('立て札が、ぼうっと光っている。\n「夜こそ、道ひらく」\n…となりの氷の下に、光の階段が見える！')
   : [
-    ...N('立てふだが、かすかに光っている。\n「夜に来るべし」'),
+    ...N('立て札が、かすかに光っている。\n「夜に来るべし」'),
     ...S(NO, '夜になると、何か、おきるのか。\n宿で、夜まで休んでから、また来よう。'),
   ]);
 
@@ -340,7 +340,7 @@ function whiteInScene() {
     ['look', O.x + 0.5, O.y - 5],
     ...N('氷の下は、青白く、しんとしている…。\n頭の上で、こおった湖が、ぎしぎし、きしむ。'),
     ...N('氷の柱の上に…\n大きな目のフクロウが、とまっている。'),
-    ...S(NO, '…見はりだな。\n見つかると、さわがれそうだ。'),
+    ...S(NO, '…見張りだな。\n見つかると、さわがれそうだ。'),
     ...S(NO, 'よく見ろ。あのフクロウ、ぼくらが歩くと、\n4歩ごとに、首を、くるっと、まわしている。'),
     ...S(NO, '止まっていれば、フクロウも、止まる。\nあわてずに、うすく光るマスを、よけて進もう。'),
     ...S(SP, '…雪の山の中なら、見つからない。\nつるつるの氷は、すべって、一気に、ぬけられる。'),
@@ -365,8 +365,8 @@ const leverSteps = () => [
     [['sfx', 'hammer'], ['call', async (run) => {
       const ok = sleepOwls10b(run.world, run.init);
       await run.runSteps(ok
-        ? N('カラカラ…ポロン♪\nやさしい、こもりうたのような音が、ひびいた。\nこの道の、見はりのフクロウが、ねむった！')
-        : N('こもりうたの音が、ひびいている。\n見はりのフクロウは、もう、ねむっている。'));
+        ? N('カラカラ…ポロン♪\nやさしい、こもりうたのような音が、ひびいた。\nこの道の、見張りのフクロウが、ねむった！')
+        : N('こもりうたの音が、ひびいている。\n見張りのフクロウは、もう、ねむっている。'));
     }]],
     [],
   ]],
@@ -380,12 +380,12 @@ function owlScene() {
   return [
     ['bgm', null],
     ['look', bx, by],
-    ...N('氷の天じょうから、月の光が、さしこんでいる…。'),
+    ...N('氷の天井から、月の光が、さしこんでいる…。'),
     ...N('白い光の玉の前に…\n白い羽のマントの、だれかが、立っている。'),
-    ...S('？？？', 'ごきげんよう。\nこんな夜ふけに、お客さまとは。'),
+    ...S('？？？', 'ごきげんよう。\nこんな夜更けに、お客様とは。'),
     ...S(C10B_WHITE_BOSS_NAME, 'わたくし、かいとうシロフクロウ。\n月の夜に、光るものを、いただく者。'),
     ...S(SP, '…その光、星の音。\nわたしたちが、さがしてるの。'),
-    ...S(OWL, 'ふふ。では、見やぶれますかな？\n本物の、わたくしを。'),
+    ...S(OWL, 'ふふ。では、見破れますかな？\n本物の、わたくしを。'),
     ['sfx', 'spell'], ['flash'],
     ...N('シロフクロウが、3人に、ふえた！'),
     ...S(NO, '…どれかが本物、か。\nよく見ていろ。'),
@@ -556,14 +556,14 @@ const LINE_TALK = {
   [C10B_OBJ.white1]: T4('フクロウは4歩ごとに向きをかえる。光るマスをよけよう。', 'そーっと行こうぜ、そーっとな！',
     '雪の山の中なら、見つかりませんよ。あわてずに。', 'しーっ、しずかに、すすもう！'),
   [C10B_OBJ.white2]: T4('氷の下の道の、いちばんおくへ。月の光が見えるはずだ。', 'もう少しだ！おくまで行こうぜ！',
-    'おくのレバーで、見はりをねむらせられるそうです。', 'つきのへやへ、いこう！'),
+    'おくのレバーで、見張りをねむらせられるそうです。', 'つきのへやへ、いこう！'),
   [C10B_OBJ.whiteOrb]: T4('月の間の、白い光の玉へ行こう。', '白い玉だ！取りに行こうぜ！',
     '月の間のおくに、白い光が見えます。', 'しろいひかりの、たまだ！'),
-  [C10B_OBJ.place]: T4('くぼ地の、青と白の台に、星の音を置こう。', 'くぼ地へもどって、台に音を置こうぜ！',
-    'ながれ星のくぼ地の台が、待っていますよ。', 'だいに、おとを、おこう！'),
+  [C10B_OBJ.place]: T4('窪地の、青と白の台に、星の音を置こう。', '窪地へもどって、台に音を置こうぜ！',
+    '流れ星の窪地の台が、待っていますよ。', 'だいに、おとを、おこう！'),
   [C10B_OBJ.act2]: T4('第2幕は、ここまで。続きは、アップデートを待とう。', 'のこりの星の音も、楽しみだな！',
     '第2章の第2幕、おつかれさまでした。', 'つづきが、たのしみだね！'),
-  [C10B_OBJ.start]: T4('くぼ地で、星の音さを鳴らしてみよう。', 'くぼ地で、音さを鳴らそうぜ！',
+  [C10B_OBJ.start]: T4('窪地で、星の音さを鳴らしてみよう。', '窪地で、音さを鳴らそうぜ！',
     'のこりの星の音の場所、音さが教えてくれるかもしれません。', 'おんさを、ならそう！'),
 };
 export const CH10B_OBJECTIVE_TALK = Object.fromEntries(C10B_OBJ_ALL.map((t) => [t, LINE_TALK[t.split('\n')[0]]]));

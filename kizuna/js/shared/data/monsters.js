@@ -11,68 +11,68 @@
 const ROCK_RESIST = { fire: 0.5, ice: 0.7, wind: 0.6, blast: 1.5, poison: 0, sleep: 0, confuse: 0.3, paralyze: 0.2 };
 const METAL_RESIST = { fire: 0, ice: 0, wind: 0, blast: 0, bolt: 0, light: 0, dark: 0, void: 0.5, sleep: 0, poison: 0, confuse: 0, blind: 0, silence: 0, paralyze: 0, debuff: 0 };
 
-import { MONSTERS_CH2 } from './monsters-ch2.js?v=d60d64b3ee65';
-import { MONSTERS_TM } from './monsters-tm.js?v=d60d64b3ee65';
-import { NIGHT_MONSTERS } from './night.js?v=d60d64b3ee65';
-import { MONSTERS_RARE } from './monsters-rare.js?v=d60d64b3ee65';
-import { MONSTERS_CH3 } from './monsters-ch3.js?v=d60d64b3ee65';
-import { MONSTERS_CH4 } from './monsters-ch4.js?v=d60d64b3ee65';
-import { MONSTERS_R23 } from './monsters-r23.js?v=d60d64b3ee65';
+import { MONSTERS_CH2 } from './monsters-ch2.js?v=5fb965d8d3bd';
+import { MONSTERS_TM } from './monsters-tm.js?v=5fb965d8d3bd';
+import { NIGHT_MONSTERS } from './night.js?v=5fb965d8d3bd';
+import { MONSTERS_RARE } from './monsters-rare.js?v=5fb965d8d3bd';
+import { MONSTERS_CH3 } from './monsters-ch3.js?v=5fb965d8d3bd';
+import { MONSTERS_CH4 } from './monsters-ch4.js?v=5fb965d8d3bd';
+import { MONSTERS_R23 } from './monsters-r23.js?v=5fb965d8d3bd';
 // 第4章 Step 7「砂の底の神殿とモルガナ」（monsters-temple.js）
-import { MONSTERS_TEMPLE } from './monsters-temple.js?v=d60d64b3ee65';
-import { MONSTERS_LAB } from './monsters-lab.js?v=d60d64b3ee65';
+import { MONSTERS_TEMPLE } from './monsters-temple.js?v=5fb965d8d3bd';
+import { MONSTERS_LAB } from './monsters-lab.js?v=5fb965d8d3bd';
 // 第37回 A: サファラ闘技場の 王者（数えない 形）
-import { addArenaHidden } from './monsters-arena.js?v=d60d64b3ee65';
+import { addArenaHidden } from './monsters-arena.js?v=5fb965d8d3bd';
 // 第38回 B: 職業の試練の 師しょうのまぼろし（数えない 形）
-import { addTrialHidden } from './monsters-trial.js?v=d60d64b3ee65';
-import { addRivalHidden } from './rivals-r88.js?v=d60d64b3ee65';
-import { MONSTERS_CH5 } from './monsters-ch5.js?v=d60d64b3ee65';
-import { MONSTERS_KUMOI, addGaiaParts } from './monsters-kumoi.js?v=d60d64b3ee65';
-import { MONSTERS_HOSHIYOMI } from './monsters-hoshiyomi.js?v=d60d64b3ee65';
-import { MONSTERS_EARTH, addEarthHidden } from './monsters-earth.js?v=d60d64b3ee65';
-import { MONSTERS_FINAL } from './monsters-final.js?v=d60d64b3ee65';
-import { MONSTERS_PHANTOM, addPhantomHidden } from './monsters-phantom.js?v=d60d64b3ee65';
-import { MONSTERS_PAST } from './monsters-past.js?v=d60d64b3ee65';
-import { MONSTERS_ROAD } from './monsters-road.js?v=d60d64b3ee65';
-import { MONSTERS_TOKEI } from './monsters-tokei.js?v=d60d64b3ee65';
-import { MONSTERS_TOKEI6, addTokei6Hidden } from './monsters-tokei6.js?v=d60d64b3ee65';
-import { MONSTERS_C7, addC7Hidden } from './monsters-c7.js?v=d60d64b3ee65';
-import { MONSTERS_C7S } from './monsters-c7s.js?v=d60d64b3ee65';
-import { MONSTERS_C7I, addC7iHidden } from './monsters-c7i.js?v=d60d64b3ee65';
-import { MONSTERS_C8A, addC8aHidden } from './monsters-c8a.js?v=d60d64b3ee65';
-import { MONSTERS_C8B } from './monsters-c8b.js?v=d60d64b3ee65';
-import { MONSTERS_C8C, addC8cHidden } from './monsters-c8c.js?v=d60d64b3ee65';
-import { MONSTERS_C8R, addC8rHidden } from './monsters-c8r.js?v=d60d64b3ee65';
-import { MONSTERS_C9A, addC9aHidden } from './monsters-c9a.js?v=d60d64b3ee65';
-import { MONSTERS_C9B, addC9bHidden } from './monsters-c9b.js?v=d60d64b3ee65';
-import { MONSTERS_C9C } from './monsters-c9c.js?v=d60d64b3ee65';
-import { MONSTERS_C9D } from './monsters-c9d.js?v=d60d64b3ee65';
-import { MONSTERS_C10A } from './monsters-c10a.js?v=d60d64b3ee65';
+import { addTrialHidden } from './monsters-trial.js?v=5fb965d8d3bd';
+import { addRivalHidden } from './rivals-r88.js?v=5fb965d8d3bd';
+import { MONSTERS_CH5 } from './monsters-ch5.js?v=5fb965d8d3bd';
+import { MONSTERS_KUMOI, addGaiaParts } from './monsters-kumoi.js?v=5fb965d8d3bd';
+import { MONSTERS_HOSHIYOMI } from './monsters-hoshiyomi.js?v=5fb965d8d3bd';
+import { MONSTERS_EARTH, addEarthHidden } from './monsters-earth.js?v=5fb965d8d3bd';
+import { MONSTERS_FINAL } from './monsters-final.js?v=5fb965d8d3bd';
+import { MONSTERS_PHANTOM, addPhantomHidden } from './monsters-phantom.js?v=5fb965d8d3bd';
+import { MONSTERS_PAST } from './monsters-past.js?v=5fb965d8d3bd';
+import { MONSTERS_ROAD } from './monsters-road.js?v=5fb965d8d3bd';
+import { MONSTERS_TOKEI } from './monsters-tokei.js?v=5fb965d8d3bd';
+import { MONSTERS_TOKEI6, addTokei6Hidden } from './monsters-tokei6.js?v=5fb965d8d3bd';
+import { MONSTERS_C7, addC7Hidden } from './monsters-c7.js?v=5fb965d8d3bd';
+import { MONSTERS_C7S } from './monsters-c7s.js?v=5fb965d8d3bd';
+import { MONSTERS_C7I, addC7iHidden } from './monsters-c7i.js?v=5fb965d8d3bd';
+import { MONSTERS_C8A, addC8aHidden } from './monsters-c8a.js?v=5fb965d8d3bd';
+import { MONSTERS_C8B } from './monsters-c8b.js?v=5fb965d8d3bd';
+import { MONSTERS_C8C, addC8cHidden } from './monsters-c8c.js?v=5fb965d8d3bd';
+import { MONSTERS_C8R, addC8rHidden } from './monsters-c8r.js?v=5fb965d8d3bd';
+import { MONSTERS_C9A, addC9aHidden } from './monsters-c9a.js?v=5fb965d8d3bd';
+import { MONSTERS_C9B, addC9bHidden } from './monsters-c9b.js?v=5fb965d8d3bd';
+import { MONSTERS_C9C } from './monsters-c9c.js?v=5fb965d8d3bd';
+import { MONSTERS_C9D } from './monsters-c9d.js?v=5fb965d8d3bd';
+import { MONSTERS_C10A } from './monsters-c10a.js?v=5fb965d8d3bd';
 // 第95回 B班: 第3部 第2章 第2幕「青と白」（monsters-c10b.js）
-import { MONSTERS_C10B } from './monsters-c10b.js?v=d60d64b3ee65';
+import { MONSTERS_C10B } from './monsters-c10b.js?v=5fb965d8d3bd';
 // 第97回 B班: 第3部 第2章 第3幕「紫と、うばわれた音」（monsters-c10c.js）
-import { MONSTERS_C10C } from './monsters-c10c.js?v=d60d64b3ee65';
+import { MONSTERS_C10C } from './monsters-c10c.js?v=5fb965d8d3bd';
 // 第99回 B班: 第3部 第2章 第4幕「金の音と、星の橋」（monsters-c10d.js）
-import { MONSTERS_C10D } from './monsters-c10d.js?v=d60d64b3ee65';
+import { MONSTERS_C10D } from './monsters-c10d.js?v=5fb965d8d3bd';
 // 第101回 B班: 第3部 第3章 第1幕「星の船と、星座の島」（monsters-c11a.js）
-import { MONSTERS_C11A } from './monsters-c11a.js?v=d60d64b3ee65';
+import { MONSTERS_C11A } from './monsters-c11a.js?v=5fb965d8d3bd';
 // 第102回 B班: 第3部 第3章 第2幕「月の都と、名前のランプ」（monsters-c11b.js）
-import { MONSTERS_C11B } from './monsters-c11b.js?v=d60d64b3ee65';
+import { MONSTERS_C11B } from './monsters-c11b.js?v=5fb965d8d3bd';
 // 第103回 B班: 第3部 第3章 第3幕「はかりの回ろうと、ふたつの光」（monsters-c11c.js）
-import { MONSTERS_C11C } from './monsters-c11c.js?v=d60d64b3ee65';
+import { MONSTERS_C11C } from './monsters-c11c.js?v=5fb965d8d3bd';
 // 第104回 B班: 第3部 第3章 第4幕「かがやきの女王と、八つめの音」（monsters-c11d.js）
-import { MONSTERS_C11D } from './monsters-c11d.js?v=d60d64b3ee65';
-import { MONSTERS_BOSS } from './monsters-boss.js?v=d60d64b3ee65';
+import { MONSTERS_C11D } from './monsters-c11d.js?v=5fb965d8d3bd';
+import { MONSTERS_BOSS } from './monsters-boss.js?v=5fb965d8d3bd';
 // 第44回（ポケモン P1）: ポケモンの 魔物（配合と 進化で 生まれる。monsters-pokemon.js）
-import { MONSTERS_POKEMON } from './monsters-pokemon.js?v=d60d64b3ee65';
+import { MONSTERS_POKEMON } from './monsters-pokemon.js?v=5fb965d8d3bd';
 // 第45回（ドラクエふう D1）: ドラクエふうの 魔物（配合で 生まれる。monsters-dqm.js）
-import { MONSTERS_DQM } from './monsters-dqm.js?v=d60d64b3ee65';
+import { MONSTERS_DQM } from './monsters-dqm.js?v=5fb965d8d3bd';
 // 第50回 D3: 景品で しか 会えない 魔物（monsters-prize.js）
-import { MONSTERS_PRIZE } from './monsters-prize.js?v=d60d64b3ee65';
+import { MONSTERS_PRIZE } from './monsters-prize.js?v=5fb965d8d3bd';
 // 第47回: 水の 属性（きまりで つける。data/water.js）
-import { applyWater } from './water.js?v=d60d64b3ee65';
+import { applyWater } from './water.js?v=5fb965d8d3bd';
 // 第110回 T班: 第3部の ボス 25戦の 数字（新しい 物さし。boss-r110.js）
-import { applyBossR110Monsters } from './boss-r110.js?v=d60d64b3ee65';
+import { applyBossR110Monsters } from './boss-r110.js?v=5fb965d8d3bd';
 
 export const MONSTERS = {
   pururin: {
@@ -139,7 +139,7 @@ export const MONSTERS = {
     name: 'ランプの精', lv: 6, hp: 25, mp: 24, str: 17, def: 9, agi: 14, mag: 18, exp: 13, gold: 16,
     race: 'spirit', size: 's', resist: { fire: 0.3, ice: 1.5 }, drops: { common: ['magic_water', 32], rare: ['flame_whip', 128] },
     actions: [{ w: 2, id: 'mera' }, { w: 1, id: 'gira' }, { w: 1, id: 'attack' }],
-    desc: '古いランプに宿った炎のせいれい。',
+    desc: '古いランプに宿った炎の精霊。',
   },
   hedoron: {
     name: 'ヘドロン', lv: 6, hp: 37, str: 24, def: 15, agi: 7, exp: 13, gold: 10,
@@ -207,7 +207,7 @@ export const MONSTERS = {
     name: 'キングぷるりん', lv: 18, hp: 220, mp: 40, str: 60, def: 50, agi: 22, mag: 40, exp: 0, gold: 0, breedOnly: true,
     race: 'slime', size: 'l', resist: { fire: 0.8, ice: 0.8, bolt: 1.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_king_press' }],
-    desc: 'ぷるりんたちの王さま。大きな体でのしかかる。',
+    desc: 'ぷるりんたちの王様。大きな体でのしかかる。',
   },
   fuwari: {
     name: 'ふわりん', lv: 12, hp: 90, mp: 60, str: 35, def: 30, agi: 38, mag: 40, exp: 0, gold: 0, breedOnly: true,

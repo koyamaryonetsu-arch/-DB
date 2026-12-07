@@ -6,21 +6,21 @@
 //   ※ 幕が 閉じて いる 間は c11b_start が 立たないので、星の海は 今の まま（きりで ふさがって いる）
 // ・map.c11b … { pair: くみの 番号（0 町・1〜3 塔）, side: 0 おもて・1 うら, other: もう 片方の マップ, floors, lamps, bridges }
 //   （world/c11b-steps.js・client/c11b-view.js が 読む）
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { parseRows16 } from './past.js?v=d60d64b3ee65';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d60d64b3ee65';
-import { SHOPS } from '../data/shops.js?v=d60d64b3ee65';
-import { c11bChest, C11B_FRONT_ARMS, C11B_BACK_TOOLS, C11B_BACK_FINDS } from '../data/items-c11b.js?v=d60d64b3ee65';
-import { SEA_PLACES } from './ch2.js?v=d60d64b3ee65';
-import { finishGates11a } from './c11a.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { parseRows16 } from './past.js?v=5fb965d8d3bd';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=5fb965d8d3bd';
+import { SHOPS } from '../data/shops.js?v=5fb965d8d3bd';
+import { c11bChest, C11B_FRONT_ARMS, C11B_BACK_TOOLS, C11B_BACK_FINDS } from '../data/items-c11b.js?v=5fb965d8d3bd';
+import { SEA_PLACES } from './ch2.js?v=5fb965d8d3bd';
+import { finishGates11a } from './c11a.js?v=5fb965d8d3bd';
 import {
   C11B, C11B_ACT0, C11B_MAP, C11B_MAP_IDS, C11B_TRACKS, C11B_TABLE, C11B_PLACE, C11B_PAIRS,
-} from './c11b-flags.js?v=d60d64b3ee65';
+} from './c11b-flags.js?v=5fb965d8d3bd';
 import {
   CITY_ROWS11B, CITY_CHESTS11B, CITY_POS11B, CITY_RECT11B, TOWER_ROWS11B, TOWER_CHESTS11B, TOWER_FLOORS11B, TOWER_LAMPS11B, TOWER_BRIDGES11B,
   TOWER_POS11B, TOWER3_SCENES11B, SEA_MOON11B, SEA_MOON_PIER11B, SEA_MOON_OUT11B, SEA_NORTH_CUR11B, SEA_SCENE0_11B,
-} from './c11b-rows.js?v=d60d64b3ee65';
+} from './c11b-rows.js?v=5fb965d8d3bd';
 
 export const CH11B_MAPS = [...C11B_MAP_IDS];
 
@@ -32,7 +32,7 @@ export const chestOf11b = (id) => chestFn11b(id) || {};
 export const SHOP11B = { arms: 'c11b_arms', tools: 'c11b_tools', back: 'c11b_back_shop' };
 if (!SHOPS[SHOP11B.arms]) SHOPS[SHOP11B.arms] = { name: '月の都の武具屋', kind: 'armor', keeper: '武具屋', hello: 'いらっしゃいませ。\n月の都の、上等な品でございます。', items: [...C11B_FRONT_ARMS] };
 if (!SHOPS[SHOP11B.tools]) SHOPS[SHOP11B.tools] = { name: '月の都の道具屋', kind: 'item', keeper: '道具屋', hello: 'いらっしゃいませ。\nお代は、きちんと、いただきます。', items: [...C11B_BACK_TOOLS] };
-if (!SHOPS[SHOP11B.back]) SHOPS[SHOP11B.back] = { name: 'うらの町の小さな店', kind: 'item', keeper: 'うらの店主', hello: 'いらっしゃい！\nうらの町の、ほり出し物だよ。', items: [...C11B_BACK_TOOLS, ...C11B_BACK_FINDS] };
+if (!SHOPS[SHOP11B.back]) SHOPS[SHOP11B.back] = { name: 'うらの町の小さな店', kind: 'item', keeper: 'うらの店主', hello: 'いらっしゃい！\nうらの町の、掘り出し物だよ。', items: [...C11B_BACK_TOOLS, ...C11B_BACK_FINDS] };
 export function setShopItems11b(id, items) { if (SHOPS[id]) SHOPS[id].items = [...items]; }
 
 const tableOr = (t, safe) => (ENCOUNTER_TABLES[t] ? t : safe);
@@ -79,7 +79,7 @@ function buildCity(side) {
     c11bCity: true,
   });
   const P = CITY_POS11B;
-  m.areaName = (x, y) => (y <= 25 ? `月の都　${SIDE_NAMES[side]}の${side ? 'うら道' : '細道'}` : name);
+  m.areaName = (x, y) => (y <= 25 ? `月の都　${SIDE_NAMES[side]}の${side ? '裏道' : '細道'}` : name);
   for (const c of CITY_CHESTS11B.filter((q) => q.side === side)) m.chests.push({ id: c.id, x: c.x, y: c.y, ...chestOf11b(c.id) });
   if (side === 0) {
     // はとば（ふむと 星の海へ）・名前の 塔の 入口

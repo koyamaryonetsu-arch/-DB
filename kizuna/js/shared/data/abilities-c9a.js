@@ -13,9 +13,9 @@ export const C9A_ABILITIES = {
     desc: '光るキバで、1人に大きなダメージ。',
   },
   m9n_wf_dash: {
-    name: 'ながれ星ダッシュ', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.62 }, cast: '{a}が、ながれ星のように、走りぬけた！', anim: 'c9n_dash',
-    desc: 'ながれ星のように走って、敵みんなにダメージ。',
+    name: '流れ星ダッシュ', kind: 'monster', mp: 3, target: 'enemies',
+    effect: { type: 'phys', mult: 0.62 }, cast: '{a}が、流れ星のように、走り抜けた！', anim: 'c9n_dash',
+    desc: '流れ星のように走って、敵みんなにダメージ。',
   },
   m9n_wf_howl: {
     name: '星ふるとおぼえ', kind: 'monster', mp: 2, target: 'self',
@@ -57,13 +57,13 @@ export const C9A_ABILITIES = {
   // ── くらやみ虫 ──
   m9n_ym_bite: {
     name: 'くらやみのアゴ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.42 }, cast: '{a}が、暗やみから、{t}にかみついた！', anim: 'c9n_bite',
-    desc: '暗やみからかみついて、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.42 }, cast: '{a}が、暗闇から、{t}にかみついた！', anim: 'c9n_bite',
+    desc: '暗闇からかみついて、1人に大きなダメージ。',
   },
   m9n_ym_dust: {
-    name: 'くらやみの粉', kind: 'monster', mp: 3, target: 'enemies',
+    name: '暗闇の粉', kind: 'monster', mp: 3, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.5 }, { type: 'status', status: 'blind', chance: 0.25, turns: [2, 3] }] },
-    cast: '{a}が、まっ黒な粉を、ばさばさとまいた！', anim: 'c9n_dust',
+    cast: '{a}が、真っ黒な粉を、ばさばさとまいた！', anim: 'c9n_dust',
     desc: '黒い粉で、敵みんなにダメージ。目がくらむことがある。',
   },
   m9n_ym_drain: {
@@ -79,7 +79,7 @@ export const C9A_ABILITIES = {
   },
   m9n_kd_moss: {
     name: 'こけのじゅうたん', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'debuff', stat: 'agi', mult: 0.8, chance: 0.45 }, cast: '{a}が、足もとに、ふかふかのこけを広げた！', anim: 'c9n_moss',
+    effect: { type: 'debuff', stat: 'agi', mult: 0.8, chance: 0.45 }, cast: '{a}が、足元に、ふかふかのこけを広げた！', anim: 'c9n_moss',
     desc: '敵みんなの素早さを、下げることがある。',
   },
   m9n_kd_glow: {
@@ -112,17 +112,17 @@ export const C9A_ABILITIES = {
   },
   m9t_hose: {
     name: 'ぐるぐるホース', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'phys', mult: 0.62 }, cast: '{a}の長いホースが、ぐるぐるとふり回された！', anim: 'c9t_hose',
-    desc: '長いホースをふり回して、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.62 }, cast: '{a}の長いホースが、ぐるぐると振り回された！', anim: 'c9t_hose',
+    desc: '長いホースを振り回して、敵みんなにダメージ。',
   },
   m9t_bomb: {
     name: 'びっくりばくだん', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [330, 360], thr: 99, element: 'fire' }, cast: 'ボヤッチ「ポチッとね、でございマス！」\n{a}から、ばくだんが、ぽんぽんとび出した！', anim: 'c9t_bomb',
-    desc: 'ばくだんで、敵みんなに炎のダメージ。',
+    effect: { type: 'magic', base: [330, 360], thr: 99, element: 'fire' }, cast: 'ボヤッチ「ポチッとね、でございマス！」\n{a}から、爆弾が、ぽんぽん飛び出した！', anim: 'c9t_bomb',
+    desc: '爆弾で、敵みんなに炎のダメージ。',
   },
   m9t_pochi: {
     name: 'ビリビリこうせん', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'magic', base: [520, 560], thr: 99, element: 'bolt' }, cast: 'キラジョ「さあ、やっちゃいなさい！」\nボヤッチ「ポチッとね！」\n{a}の頭から、ビリビリ光線がとび出した！', anim: 'c9t_beam',
+    effect: { type: 'magic', base: [520, 560], thr: 99, element: 'bolt' }, cast: 'キラジョ「さあ、やっちゃいなさい！」\nボヤッチ「ポチッとね！」\n{a}の頭から、ビリビリ光線が飛び出した！', anim: 'c9t_beam',
     desc: 'ビリビリ光線で、1人に雷の大ダメージ。',
   },
   m9t_aim: {
@@ -133,7 +133,7 @@ export const C9A_ABILITIES = {
   m9t_suck: {
     name: '星すいこみ', kind: 'monster', target: 'enemies',
     effect: { type: 'c9tSuck' }, cast: 'ボヤッチ「すいこみ、スイッチ・オーン！」\n{a}が、ゴオオオッと、すいこみ始めた！', anim: 'c9t_suck',
-    desc: '星の子の光をすいこむ。だれかが身を守ると、代わりに受けとめる。',
+    desc: '星の子の光をすいこむ。だれかが身を守ると、代わりに受け止める。',
   },
   m9t_rest: {
     name: 'プスプス', kind: 'monster', target: 'self',
@@ -148,9 +148,9 @@ export const C9A_ABILITIES = {
 
   // ── 幕の ボス: ホシモリ ──
   m9h_wing: {
-    name: 'ふくろうの石のはね', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3 }, cast: '{a}が、石のつばさで、{t}を打った！', anim: 'c9h_wing',
-    desc: '石のつばさで、1人に大きなダメージ。',
+    name: '袋うの石のはね', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'phys', mult: 1.3 }, cast: '{a}が、石の翼で、{t}を打った！', anim: 'c9h_wing',
+    desc: '石の翼で、1人に大きなダメージ。',
   },
   m9h_hoot: {
     name: 'ホウホウのこえ', kind: 'monster', mp: 0, target: 'enemies',

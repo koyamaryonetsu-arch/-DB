@@ -9,11 +9,11 @@
 // ・バナー: 聞き耳・オウムがえしの 前ぶれ・はね返された／しっぱい／さいみんじゅつの 前ぶれ・あやつられた・つえを こわした／
 //   変身（コブラ・魔人）・とぐろ・かみつかれた・いちげき・からぶり／魔力の 前ぶれ・魔力・ランプに すいこまれた・出てきた
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音（client/battle-c7i.js から client/battle-ch4.js・client/battle.js に まぜる）
-import { C8_PET, C8_JAFAR } from '../shared/data/monsters-c8a.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
-import { el } from './ui/dom.js?v=d60d64b3ee65';
+import { C8_PET, C8_JAFAR } from '../shared/data/monsters-c8a.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
+import { el } from './ui/dom.js?v=5fb965d8d3bd';
 // 第2部 第8章 第2幕: ペイニックと パニクル・よみの王ハデロスの がめん（battle-c8b.js）
-import { C8B_OWN_TELE, c8bSprite, c8bDraw, c8bPresent } from './battle-c8b.js?v=d60d64b3ee65';
+import { C8B_OWN_TELE, c8bSprite, c8bDraw, c8bPresent } from './battle-c8b.js?v=5fb965d8d3bd';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c7i.js の C7I_OWN_TELE に まぜる）
 export const C8A_OWN_TELE = [C8_PET, C8_JAFAR, ...C8B_OWN_TELE];
@@ -254,7 +254,7 @@ export function c8aPresent(scene, ev, fx, anim, actor) {
   if (ev.c8aEcho) {
     if (ev.c8aEcho.n) {
       scene.shake?.(800, 8);
-      scene.banner(`オウムがえし…！覚えた呪文が${ev.c8aEcho.n}つ、はね返ってきた！`, 'danger');
+      scene.banner(`オウムがえし…！覚えた呪文が${ev.c8aEcho.n}つ、跳ね返ってきた！`, 'danger');
     } else {
       g.audio.sfx('sparkle');
       scene.banner('イアゴンは何も覚えていない！目をまわした！', 'combo');

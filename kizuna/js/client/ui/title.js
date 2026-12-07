@@ -1,16 +1,16 @@
 // タイトル・ログイン・キャラクターえらび・キャラクターづくり
-import { padNav } from './padnav.js?v=d60d64b3ee65';
-import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=d60d64b3ee65';
-import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=d60d64b3ee65';
-import { jobLabel, jobFor } from '../../shared/job-label.js?v=d60d64b3ee65';
-import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=d60d64b3ee65';
-import { previewCache } from '../render/hero.js?v=d60d64b3ee65';
-import { playerSprite } from '../field.js?v=d60d64b3ee65';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=d60d64b3ee65';
-import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=d60d64b3ee65';
-import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=d60d64b3ee65';
-import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=d60d64b3ee65';
-import { shownEquip } from '../../shared/look-equip.js?v=d60d64b3ee65';
+import { padNav } from './padnav.js?v=5fb965d8d3bd';
+import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=5fb965d8d3bd';
+import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=5fb965d8d3bd';
+import { jobLabel, jobFor } from '../../shared/job-label.js?v=5fb965d8d3bd';
+import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=5fb965d8d3bd';
+import { previewCache } from '../render/hero.js?v=5fb965d8d3bd';
+import { playerSprite } from '../field.js?v=5fb965d8d3bd';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=5fb965d8d3bd';
+import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=5fb965d8d3bd';
+import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=5fb965d8d3bd';
+import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=5fb965d8d3bd';
+import { shownEquip } from '../../shared/look-equip.js?v=5fb965d8d3bd';
 
 function clearUI() {
   document.getElementById('ui').innerHTML = '';
@@ -53,14 +53,14 @@ export function saveWhere(game) {
   if (game.net.mode === 'server') return { short: `家族サーバー: ${game.net.family || ''}`, long: `家族サーバー「${game.net.family || 'わが家'}」につながっています`, place: `家族サーバー「${game.net.family || 'わが家'}」` };
   const st = game.net.local?.cloud;
   const state = st?.state || 'off';
-  if (state === 'loading' || state === 'asking') return { short: '☁ セーブを読みこみ中…', long: 'ひとりで遊ぶモード（セーブを読みこみ中…）', place: 'ひとりで遊ぶモード' };
-  if (state === 'on') return { short: '☁ claude.aiにセーブ（ブラウザを閉じても消えません）', long: 'ひとりで遊ぶモード（claude.aiにセーブ）', place: 'ひとりで遊ぶモード（claude.aiにセーブ）' };
-  if (state === 'error') return { short: '☁ 今はclaude.aiにセーブできていません（このブラウザには残っています）', long: 'ひとりで遊ぶモード（claude.aiにセーブ）', place: 'ひとりで遊ぶモード（claude.aiにセーブ）', warn: true };
+  if (state === 'loading' || state === 'asking') return { short: '☁ セーブを読み込み中…', long: '一人で遊ぶモード（セーブを読み込み中…）', place: '一人で遊ぶモード' };
+  if (state === 'on') return { short: '☁ claude.aiにセーブ（ブラウザを閉じても消えません）', long: '一人で遊ぶモード（claude.aiにセーブ）', place: '一人で遊ぶモード（claude.aiにセーブ）' };
+  if (state === 'error') return { short: '☁ 今はclaude.aiにセーブできていません（このブラウザには残っています）', long: '一人で遊ぶモード（claude.aiにセーブ）', place: '一人で遊ぶモード（claude.aiにセーブ）', warn: true };
   if (st?.inViewer) {
     const why = state === 'readonly' ? '見るだけの共有なので、claude.aiにはセーブできません。' : 'claude.aiにセーブできないので、';
-    return { short: `このブラウザだけにセーブ（${why}ブラウザを閉じると消えることがあります）`, long: 'ひとりで遊ぶモード（このブラウザだけにセーブ）', place: 'このブラウザ（ひとりで遊ぶモード）', warn: true };
+    return { short: `このブラウザだけにセーブ（${why}ブラウザを閉じると消えることがあります）`, long: '一人で遊ぶモード（このブラウザだけにセーブ）', place: 'このブラウザ（一人で遊ぶモード）', warn: true };
   }
-  return { short: 'このブラウザのセーブ', long: 'ひとりで遊ぶモード（このブラウザにセーブ）', place: 'このブラウザ（ひとりで遊ぶモード）' };
+  return { short: 'このブラウザのセーブ', long: '一人で遊ぶモード（このブラウザにセーブ）', place: 'このブラウザ（一人で遊ぶモード）' };
 }
 
 // いまの 版（ひとりで遊ぶサイト・家族サーバー）
@@ -78,7 +78,7 @@ export function showLoading(game) {
   const asking = game.net.local?.cloud?.state === 'asking';
   ui.append(el('div', { class: 'panel center-panel', style: { width: 'min(90vw, 460px)' } },
     el('div', { class: 'win col' },
-      el('div', { class: 'gold', text: asking ? '☁ クラウドセーブの確認' : '☁ セーブを読みこんでいます…' }),
+      el('div', { class: 'gold', text: asking ? '☁ クラウドセーブの確認' : '☁ セーブを読み込んでいます…' }),
       el('div', { class: 'small', text: asking ? 'claude.aiの画面に出ている確認で「許可」を選ぶと、ブラウザを閉じてもセーブが消えなくなります。' : '少しお待ちください。' }))));
 }
 
@@ -101,7 +101,7 @@ export function showTitle(game) {
       home.textContent = up ? '家族サーバーで遊ぶ（動いています）' : '家族サーバー（今はお休み中）';
       home.classList.toggle('down', !up);
       if (!up) {
-        homeNote.textContent = '家族サーバーのPCが動いていないみたい。「▶ 始める」でひとりで遊べます（あとで家族サーバーに合わせられます）';
+        homeNote.textContent = '家族サーバーのPCが動いていないみたい。「▶ 始める」で一人で遊べます（あとで家族サーバーに合わせられます）';
         homeNote.className = 'small warn';
       }
     });
@@ -178,7 +178,7 @@ export function showSelect(game, chars) {
     el('span', { class: 'small muted', text: chars.length ? 'カードを選ぶ（矢印キーでも動かせる）' : 'まずはキャラクターを作ろう' }),
     el('span', { class: 'row', style: { gap: '0.4em', flexWrap: 'wrap' } },
       ...syncButtons(game, () => cleanup()),
-      el('button', { class: 'btn', text: '引っこしコード', onclick: () => { cleanup(); showTransfer(game, chars); } }),
+      el('button', { class: 'btn', text: '引っ越しコード', onclick: () => { cleanup(); showTransfer(game, chars); } }),
       chars.length ? el('button', { class: 'btn danger', text: 'キャラを消す', onclick: () => delFlow() }) : null));
   wrap.append(head, list, foot);
   ui.append(wrap);
@@ -239,7 +239,7 @@ function syncButtons(game, cleanup) {
   };
   if (game.net.mode === 'server') {
     return [
-      el('button', { class: 'btn', text: '📱 ひとりで遊ぶサイトへ', onclick: go(goSite) }),
+      el('button', { class: 'btn', text: '📱 一人で遊ぶサイトへ', onclick: go(goSite) }),
       el('button', { class: 'btn', text: '🔄 スマホと合わせる', onclick: go(roundTrip) }),
     ];
   }
@@ -326,12 +326,12 @@ function fileButton(game, r) {
     const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
     // ファイルの 名前は 英数字だけ（日本語だと「download」に なって しまう ブラウザが ある）
     const name = `kizuna-${String(r.id || 'chara').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24)}-${ymd}.txt`;
-    const text = `きずなの紋章の引っこしコード（${r.name}）\n「② コードから連れてくる」→「ファイルから読む」で、このファイルを選んでね。\n\n${r.code}\n`;
+    const text = `きずなの紋章の引っ越しコード（${r.name}）\n「② コードから連れてくる」→「ファイルから読む」で、このファイルを選んでね。\n\n${r.code}\n`;
     const blob = new Blob([text], { type: 'text/plain' });
     try {
       const f = new File([blob], name, { type: 'text/plain' });
       if (navigator.canShare?.({ files: [f] }) && navigator.share) {
-        await navigator.share({ files: [f], title: `${r.name}の引っこしコード` });
+        await navigator.share({ files: [f], title: `${r.name}の引っ越しコード` });
         toast('ファイルを出しました');
         return;
       }
@@ -358,7 +358,7 @@ export function showTransfer(game, chars) {
   const box = el('div', { class: 'win scroll', style: { maxHeight: 'calc(88vh - var(--pad-h))' } });
   const body = el('div', { class: 'col', style: { gap: '0.6em' } });
   const close = el('button', { class: 'btn closebtn', text: '✕ 閉じる', 'aria-label': '閉じる' });
-  const head = el('div', { class: 'svc-head', style: { marginBottom: '0.3em' } }, el('span', { class: 'gold', text: '引っこしコード' }), close);
+  const head = el('div', { class: 'svc-head', style: { marginBottom: '0.3em' } }, el('span', { class: 'gold', text: '引っ越しコード' }), close);
   box.append(head, body);
   wrap.append(box);
   ui.append(wrap);
@@ -375,14 +375,14 @@ export function showTransfer(game, chars) {
     body.innerHTML = '';
     body.append(
       el('div', { class: 'small', text: `キャラクターを、べつの場所へ連れていけます。\n今いる場所: ${where}` }),
-      el('div', { class: 'detail', text: 'れい: 家族サーバーの電源がないときに、スマホの「ひとりで遊ぶモード」で進めたキャラを、あとで家族サーバーに連れてくる。\n書き出したあとは、連れていった先で続きを遊んでね（両方で遊ぶと、あとで進んだほうのデータになります）。' }),
+      el('div', { class: 'detail', text: 'れい: 家族サーバーの電源がないときに、スマホの「一人で遊ぶモード」で進めたキャラを、あとで家族サーバーに連れてくる。\n書き出したあとは、連れていった先で続きを遊んでね（両方で遊ぶと、あとで進んだほうのデータになります）。' }),
       el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } },
         el('button', { class: 'btn primary', text: '① キャラを書き出す', disabled: !chars.length, onclick: pickExport }),
         el('button', { class: 'btn primary', text: '② コードから連れてくる', onclick: importView })),
       game.net.mode === 'server'
         ? el('div', { class: 'col', style: { gap: '0.3em' } },
-          el('div', { class: 'small', text: 'PCがついていない時も、スマホだけで遊べる「ひとりで遊ぶサイト」があります。ここから開くと、この家族サーバーのアドレスを覚えるので、あとで1タップで連れてこられます。' }),
-          el('div', { class: 'row' }, el('button', { class: 'btn', text: '📱 ひとりで遊ぶサイトを開く', onclick: () => goTo(game, linkToSite(game.net.site || DEFAULT_SITE, { server: siteServerAddress(game.net) })) })))
+          el('div', { class: 'small', text: 'PCがついていない時も、スマホだけで遊べる「一人で遊ぶサイト」があります。ここから開くと、この家族サーバーのアドレスを覚えるので、あとで1タップで連れてこられます。' }),
+          el('div', { class: 'row' }, el('button', { class: 'btn', text: '📱 一人で遊ぶサイトを開く', onclick: () => goTo(game, linkToSite(game.net.site || DEFAULT_SITE, { server: siteServerAddress(game.net) })) })))
         : null);
   };
 
@@ -441,7 +441,7 @@ export function showTransfer(game, chars) {
       const { ta, btn } = copyBox(r.code, 'コピーする', `コピーしました！　${pasteHelp}\n（同じスマホなら、そのまま連れていく先をブラウザで開いて、はりつけるだけ）`);
       codeRows.push(ta, el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } }, btn, fileButton(game, r), el('button', { class: 'btn', text: '← もどる', onclick: top })));
     } else {
-      codeRows.push(el('div', { class: 'warn', text: `コードが長いので、${parts.length}つに分けました。LINEでは1つずつ送ってね（どのじゅんばんで、はりつけてもだいじょうぶ）。` }));
+      codeRows.push(el('div', { class: 'warn', text: `コードが長いので、${parts.length}つに分けました。LINEでは1つずつ送ってね（どの順番で、はりつけても大丈夫）。` }));
       parts.forEach((part, i) => {
         const { ta, btn } = copyBox(part, `${i + 1}つめをコピー`, `${i + 1}つめをコピーしました！　送ったら、つぎのコードもコピーしてね。全部そろうと、むこうで読めます。`);
         codeRows.push(el('div', { class: 'col', style: { gap: '0.3em' } }, el('div', { class: 'small gold', text: `${i + 1}つめ（${parts.length}つのうち）` }), ta, el('div', { class: 'row' }, btn)));
@@ -453,7 +453,7 @@ export function showTransfer(game, chars) {
     // 1タップで 連れていく（リンクで 開くと、むこうで「連れてきますか？」と 聞かれる）
     const jump = [];
     if (game.net.mode === 'server') {
-      jump.push(el('button', { class: 'btn primary', text: '📱 ひとりで遊ぶサイトへ連れていく', onclick: () => goTo(game, linkToSite(game.net.site || DEFAULT_SITE, { code: r.code, server: siteServerAddress(game.net) })) }));
+      jump.push(el('button', { class: 'btn primary', text: '📱 一人で遊ぶサイトへ連れていく', onclick: () => goTo(game, linkToSite(game.net.site || DEFAULT_SITE, { code: r.code, server: siteServerAddress(game.net) })) }));
     } else {
       const toServer = async () => {
         let server = familyServer();
@@ -475,18 +475,18 @@ export function showTransfer(game, chars) {
       } }));
     }
     body.append(
-      el('div', { class: 'gold', text: `${r.name}の引っこしコード` }),
-      el('div', { class: 'small', text: '連れていく先の「だれで遊ぶ？」→「引っこしコード」→「② コードから連れてくる」で、このコードをはりつけてください。' }),
+      el('div', { class: 'gold', text: `${r.name}の引っ越しコード` }),
+      el('div', { class: 'small', text: '連れていく先の「だれで遊ぶ？」→「引っ越しコード」→「② コードから連れてくる」で、このコードをはりつけてください。' }),
       el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } }, ...jump),
-      el('div', { class: 'small muted', text: game.net.mode === 'server' ? '同じスマホなら、このボタンだけでOK（ひとりで遊ぶサイトが開いて、連れていくか聞かれます）。' : '家に帰ってPCがついていれば、このボタンだけでOK（家族サーバーが開いて、連れていくか聞かれます）。' }),
+      el('div', { class: 'small muted', text: game.net.mode === 'server' ? '同じスマホなら、このボタンだけでOK（一人で遊ぶサイトが開いて、連れていくか聞かれます）。' : '家に帰ってPCがついていれば、このボタンだけでOK（家族サーバーが開いて、連れていくか聞かれます）。' }),
       ...codeRows,
       hint,
-      el('div', { class: 'detail', text: `コードの長さ: ${r.code.length}文字。${send}\n全部コピーしてね（とちゅうで切れると読めません）。「ファイルで出す」でとっておくと、もしものときのバックアップにもなります。` }));
+      el('div', { class: 'detail', text: `コードの長さ: ${r.code.length}文字。${send}\n全部コピーしてね（途中で切れると読めません）。「ファイルで出す」でとっておくと、もしものときのバックアップにもなります。` }));
   };
 
   const importView = () => {
     body.innerHTML = '';
-    const ta = el('textarea', { class: 'textin codearea', rows: '5', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', placeholder: 'ここに引っこしコードをはりつける（KIZUNA-…）' });
+    const ta = el('textarea', { class: 'textin codearea', rows: '5', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', placeholder: 'ここに引っ越しコードをはりつける（KIZUNA-…）' });
     const go = el('button', { class: 'btn primary', text: '連れてくる' });
     const msg = el('div', { class: 'small' });
     // 第78回: 分けた コード（KIZUNA-5-P1/2-…）は、そろうまで ここに ためる（どの じゅんでも よい）
@@ -532,7 +532,7 @@ export function showTransfer(game, chars) {
       }
       go.disabled = true;
       msg.className = 'small';
-      msg.textContent = '読みこんでいます…';
+      msg.textContent = '読み込んでいます…';
       const r = await request(game, { t: 'importChar', code: all }, 'importResult');
       go.disabled = false;
       msg.textContent = r.text || '';
@@ -552,7 +552,7 @@ export function showTransfer(game, chars) {
       file.value = '';
       if (!f) return;
       if (f.size > 2000000) {
-        msg.textContent = 'ファイルが大きすぎます。引っこしコードのファイルを選んでね';
+        msg.textContent = 'ファイルが大きすぎます。引っ越しコードのファイルを選んでね';
         msg.className = 'small warn';
         return;
       }
@@ -563,7 +563,7 @@ export function showTransfer(game, chars) {
         text = '';
       }
       if (!text.includes('KIZUNA-')) {
-        msg.textContent = 'このファイルには、引っこしコードが入っていないみたい';
+        msg.textContent = 'このファイルには、引っ越しコードが入っていないみたい';
         msg.className = 'small warn';
         game.audio.sfx('buzz');
         return;
@@ -573,13 +573,13 @@ export function showTransfer(game, chars) {
     });
     const fromFile = el('button', { class: 'btn', text: '📄 ファイルから読む', onclick: () => file.click() });
     body.append(
-      el('div', { class: 'small', text: `書き出したコードを、ここにはりつけてね。キャラクターが「${where}」にやってきます。\niPhone・iPad: わくの中を長おし →「ペースト」\nいくつかに分かれたコードは、1つずつはりつけて「連れてくる」をおしてね（どのじゅんばんでもOK）。` }),
+      el('div', { class: 'small', text: `書き出したコードを、ここにはりつけてね。キャラクターが「${where}」にやってきます。\niPhone・iPad: わくの中を長おし →「ペースト」\nいくつかに分かれたコードは、1つずつはりつけて「連れてくる」をおしてね（どの順番でもOK）。` }),
       ta,
       gotBox,
       el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } }, go, fromFile, reset, el('button', { class: 'btn', text: '← もどる', onclick: top })),
       file,
       msg,
-      el('div', { class: 'detail', text: 'もういるキャラクターのコードなら、コードのほうが後で遊んだデータのときだけ入れかえます。' }));
+      el('div', { class: 'detail', text: 'もういるキャラクターのコードなら、コードのほうが後で遊んだデータのときだけ入れ替えます。' }));
     setTimeout(() => ta.focus(), 50);
   };
   top();
@@ -673,14 +673,14 @@ export function showCreate(game) {
       jester: '何が起こるかな？', salaryman: 'チームを支える', idol: 'みんなの人気者', railman: '時間に正確', ballplayer: 'かっとばせ！',
       schoolkid: 'のびざかり！', civil_local: '町を守る', cook: '食べて元気に', parttimer: '何でもこなす',
       neet: 'のびしろ無限大', saiyan: '戦闘民族', youtuber: '動画で人気者', gamer: 'ゲームの達人', okan: 'みんなのおかん',
-      spy: 'ひみつの任務', shonen_tantei: 'なぞを解く', neko_robot: '未来から来た', kappa: 'すもうが得意',
+      spy: '秘密の任務', shonen_tantei: 'なぞを解く', neko_robot: '未来から来た', kappa: 'すもうが得意',
       rurouni: '旅の剣士でござる',
-      magician: 'タネも仕かけもない', alchemist: '形を作りかえる',
+      magician: 'タネも仕掛けもない', alchemist: '形を作り替える',
       plumber: 'ジャンプが得意',
       kishou: '明日の天気を当てる',
-      hanyo_boy: 'つめとようかいの血',
+      hanyo_boy: 'つめと妖怪の血',
       samurai_kid: '天下一のサムライになる',
-      fishing_doshi: 'のんびりつりが大すき',
+      fishing_doshi: 'のんびりつりが大好き',
       furyo: 'けんかっ早いが仲間思い',
     }[j] }));
     b.addEventListener('click', () => {
@@ -707,7 +707,7 @@ export function showCreate(game) {
         row('体', bodyOpt),
         row('かみがた', hairOpt),
         row('かみの色', hairCol, nameOf(HAIR_COLORS, 'hcol')),
-        row('目もと', faceOpt),
+        row('目元', faceOpt),
         row('はだの色', skinOpt, nameOf(SKIN_TONES, 'tone')),
         row('服の色', clothOpt),
         row('最初の職業（後で転職できる）', jobsEl),

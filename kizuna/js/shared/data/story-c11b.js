@@ -12,14 +12,14 @@
 //   もとの 昔話の 言葉（かぐや姫・竹・おじいさん おばあさん）は 使わない。ボスの 名前は maps/c11b-flags.js を 読む
 import {
   C11B, C11B_ACT0, C11B_MAP, C11B_BATTLE, C11B_BOSS_MON, C11B_TRACKS, C11B_OBORO_NAME, C11B_OBORO_SHORT, C11B_KEEPER_NAME, NAME_LAMP,
-} from '../maps/c11b-flags.js?v=d60d64b3ee65';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=d60d64b3ee65';
-import { SEA_GATE11A } from '../maps/c11a-rows.js?v=d60d64b3ee65';
-import { CITY_POS11B, TOWER_POS11B, SEA_MOON_PIER11B } from '../maps/c11b-rows.js?v=d60d64b3ee65';
-import { MONSTERS } from './monsters.js?v=d60d64b3ee65';
-import { mergeBossHints } from './boss-hints.js?v=d60d64b3ee65';
-import { innSteps } from './inn.js?v=d60d64b3ee65';
-import { SHOP11B } from '../maps/c11b.js?v=d60d64b3ee65';
+} from '../maps/c11b-flags.js?v=5fb965d8d3bd';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=5fb965d8d3bd';
+import { SEA_GATE11A } from '../maps/c11a-rows.js?v=5fb965d8d3bd';
+import { CITY_POS11B, TOWER_POS11B, SEA_MOON_PIER11B } from '../maps/c11b-rows.js?v=5fb965d8d3bd';
+import { MONSTERS } from './monsters.js?v=5fb965d8d3bd';
+import { mergeBossHints } from './boss-hints.js?v=5fb965d8d3bd';
+import { innSteps } from './inn.js?v=5fb965d8d3bd';
+import { SHOP11B } from '../maps/c11b.js?v=5fb965d8d3bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -39,8 +39,8 @@ export const C11B_OBJ = {
   start: '星の船で、星座の門をくぐって北（上）へ。月の都をめざそう',
   city: '星の海の北の、月の都へ。はとばから、上がろう',
   hotaru: '月の都の広場へ。すみにいる小さな星の子に、ついていこう',
-  tomo: '月かげの戸から、うらの町へ。町の東（右）の、ランプ守のトモシビに会おう',
-  tower: 'うら道から、名前の塔へ。おもてと、うらを、行き来しよう',
+  tomo: '月影の戸から、うらの町へ。町の東（右）の、ランプ守のトモシビに会おう',
+  tower: '裏道から、名前の塔へ。おもてと、うらを、行き来しよう',
   top: '名前の塔の、いちばん上へ',
   shelf: '塔の上の、ランプのたなを、しらべよう',
   terrace: '塔の上の、テラスへ',
@@ -96,7 +96,7 @@ function cityScene() {
   return [
     ['bgm', null],
     ['look', H.x + 0.5, H.y - 3],
-    ...N('白い石だたみの、明るい町。\nどの家の窓にも、きちんと、明かりが、ともっている。'),
+    ...N('白い石畳の、明るい町。\nどの家の窓にも、きちんと、明かりが、ともっている。'),
     ['bgm', C11B_TRACKS.front],
     ['actor', 'lady_m', { sprite: 'c11b_folkF1', x: H.x - 1.5, y: H.y - 3, dir: 'down' }],
     ...S('都の人', 'あら。\n…下の世界の方ですか。'),
@@ -105,7 +105,7 @@ function cityScene() {
     ['remove', 'lady_m'],
     ...S(NO, '…ていねいだが、どこか、つめたいな。'),
     ['look', C.gate.x + 0.5, C.gate.y + 2],
-    ...N('町の北に、大きな門。\n天びんの形の、かざりが、ついている。'),
+    ...N('町の北に、大きな門。\n天秤の形の、かざりが、ついている。'),
     ...S(GUARD, '光のはかりの前です。\nお通しできません。'),
     ...S(NO, '光のはかり…？'),
     // M2 名前の 広場
@@ -113,7 +113,7 @@ function cityScene() {
     ['look', C.plaza.x + 0.5, C.plaza.y - 1],
     ['bgm', C11B_TRACKS.plaza],
     ['wait', 2700],
-    ...N('町のまん中の、広場。\n小さなランプが、ずらりと、ならんでいる。'),
+    ...N('町の真ん中の、広場。\n小さなランプが、ずらりと、ならんでいる。'),
     ...N('ランプの下に、ひとつずつ、名前が書いてある。\n都の星、みんなの、名前のランプだ。'),
     ['guestHide', true],
     ['actor', 'spica_m', { sprite: 'c9a_spica', x: C.hook.x + 0.5, y: C.hook.y + 1.6, dir: 'up' }],
@@ -129,7 +129,7 @@ function cityScene() {
     ['flag', C11B.plaza], ['sync'],
     ['look', C.hotaru.x + 0.5, C.hotaru.y],
     ...S('？？？', 'ねえ、こっち、こっち！'),
-    ...N('広場のすみで、小さな星の子が、手まねきしている。'),
+    ...N('広場のすみで、小さな星の子が、手招きしている。'),
     ['remove', 'spica_m'], ['guestHide', false],
     ['look'],
     objStep(),
@@ -144,14 +144,14 @@ const hotaruTalk = (x) => {
     return [
       ...S(HOT, 'わたし、ホタル。\nあなたたち、下の世界から、来たんでしょ？'),
       ...S(HOT, 'ここは、おもての町。\n…わたしたちの町は、うらに、あるの。'),
-      ...S(HOT, '地面の、三日月のしるしが、「月かげの戸」。\n上に乗って、しらべると…同じ場所の、うらの町に出るの！'),
+      ...S(HOT, '地面の、三日月のしるしが、「月影の戸」。\n上に乗って、しらべると…同じ場所の、うらの町に出るの！'),
       ...S(HOT, 'おもてで、通れない所も、うらなら、通れたりするよ。\nその、はんたいも！'),
       ...S(HOT, 'さきに、行ってるね！'),
       ...S(NO, '三日月のしるしに乗って、しらべる、か。'),
     ];
   }
   if (!x.flag(C11B.rule)) return S(HOT, 'トモシビじいちゃんは、あっちの、ランプの家だよ！');
-  if (!x.flag(C11B.lamp)) return S(HOT, 'うら道も、塔の中も、おもてと、うらを、行ったり来たり！\nまよったら、わたしが、次の場所を、光らせるね！');
+  if (!x.flag(C11B.lamp)) return S(HOT, '裏道も、塔の中も、おもてと、うらを、行ったり来たり！\nまよったら、わたしが、次の場所を、光らせるね！');
   if (!x.flag(C11B.act2)) return S(HOT, `${SP}おねえちゃん、名前、もどったんだね！`);
   return S(HOT, 'また、あそびに、来てね！\nうらの町は、いつでも、あいてるよ！');
 };
@@ -175,13 +175,13 @@ function ruleSteps() {
     ['wait', 1000],
     ...S(TOMO, '……。'),
     ...S(TOMO, '消された名前のランプは、名前の塔に、しまってある。\nおまえさんのも、きっと。'),
-    ...S(TOMO, '塔へは、うら道を、行くといい。\n入口の、がらくたを、どけておいてやろう。'),
+    ...S(TOMO, '塔へは、裏道を、行くといい。\n入口の、がらくたを、どけておいてやろう。'),
     ['sfx', 'step'],
     ['flag', C11B.rule], ['sync'],
     ['look', C.rule.x + 0.5, C.rule.y + 1],
-    ...N('うら道の入口の、がらくたが、どけられた！'),
+    ...N('裏道の入口の、がらくたが、どけられた！'),
     ['look'],
-    ...S(HOT, 'うら道は、おもてと、うらを、行ったり来たり！\nまよったら、わたしが、次の場所を、光らせてあげる！'),
+    ...S(HOT, '裏道は、おもてと、うらを、行ったり来たり！\nまよったら、わたしが、次の場所を、光らせてあげる！'),
     ...S(NO, 'よし。名前の塔へ、行こう。'),
   ];
 }
@@ -195,7 +195,7 @@ function backScene() {
     ['bgm', C11B_TRACKS.back],
     ['flag', C11B.back], ['sync'],
     ...S(HOT, 'ようこそ、うらの町へ！\nここには、光の弱い星が、くらしてるの。'),
-    ...S('うらの町の人', 'おや、ホタルの友だちかい？\nゆっくり、しておいき！'),
+    ...S('うらの町の人', 'おや、ホタルの友達かい？\nゆっくり、しておいき！'),
     ...S(HOT, 'ランプ守の、トモシビじいちゃんに、会って！\n何でも、知ってるから！'),
     ['look', T0.x + 0.5, T0.y + 1],
     ...ruleSteps(),
@@ -207,10 +207,10 @@ function backScene() {
 const tomoTalk = (x) => {
   if (!x.flag(C11B.back)) return S(TOMO, 'ほう、お客さんかい。');
   if (!x.flag(C11B.rule)) return [...ruleSteps(), objStep()];
-  if (!x.flag(C11B.tower)) return S(TOMO, '名前の塔は、うら道の、ずっと北じゃ。\nおもてと、うらを、うまく、行き来するのじゃぞ。');
+  if (!x.flag(C11B.tower)) return S(TOMO, '名前の塔は、裏道の、ずっと北じゃ。\nおもてと、うらを、うまく、行き来するのじゃぞ。');
   if (!x.flag(C11B.lamp)) return S(TOMO, '塔の中にも、おもてと、うらが、ある。\n光のゆかと、ランプを、よく見るのじゃ。');
   if (!x.flag(C11B.act2)) return S(TOMO, 'テラスで、何か、あったのかい？');
-  return S(TOMO, `…お母さまに、会いにいくのじゃな。\n${SP}よ、名前のランプを、なくすでないぞ。`);
+  return S(TOMO, `…お母様に、会いにいくのじゃな。\n${SP}よ、名前のランプを、なくすでないぞ。`);
 };
 
 // ───── T1 名前の 塔 ─────
@@ -265,7 +265,7 @@ function shelfSteps() {
     ...S(SP, '……。'),
     ...S(TOMO, '…この、しるしは。'),
     ['wait', 900],
-    ...S(TOMO, 'この子は……\n女王さまの、ひとりむすめじゃ。'),
+    ...S(TOMO, 'この子は……\n女王様の、ひとりむすめじゃ。'),
     ['wait', 1000],
     ...S(NO, `${SP}が…？`),
     ...N(`${SP}が、ランプに、そっと、ふれた。`),
@@ -333,7 +333,7 @@ function endSteps(act2Obj) {
     ['actor', 'spica_e', { sprite: 'c9a_spica', x: P.x + 0.5, y: P.y + 0.4, dir: 'up' }],
     ...S(SP, '……。'),
     ['wait', 900],
-    ...S(SP, 'わたし、お母さまに、会いにいく。'),
+    ...S(SP, 'わたし、お母様に、会いにいく。'),
     ...S(NO, '…ああ。\nいっしょに、行こう。'),
     ...N('けれど、町の北の、はかりの門は、とじたまま…。'),
     ['wait', 800],
@@ -361,8 +361,8 @@ const FOLK_F = [
 ];
 const FOLK_B = [
   ['うらの町の人', 'おもての人は、すましてばかりさ。\nこっちは、にぎやかで、楽しいよ！'],
-  ['うらの町の子ども', 'ホタルは、うら道の、名人なんだ！\nぼくも、まけないぞ！'],
-  ['うらの町の人', 'とまり木の島の、ヨイさん？\nむかし、こっちで、いっしょに、くらしてたよ。元気かい？'],
+  ['うらの町の子ども', 'ホタルは、裏道の、名人なんだ！\nぼくも、まけないぞ！'],
+  ['うらの町の人', '止まり木の島の、ヨイさん？\nむかし、こっちで、いっしょに、くらしてたよ。元気かい？'],
   ['うらの町の人', '光が弱くたって、ちょうちんが、あれば、明るいのさ！'],
 ];
 const guardTalk = (x) => (x.flag(C11B.act2)
@@ -384,12 +384,12 @@ export function c11bScripts(title, open, act2Obj = C11B_OBJ.act2) {
     c11b_hotaru: hotaruTalk,
     c11b_tomoshibi: tomoTalk,
     c11b_guard: guardTalk,
-    c11b_scalegate: (x) => [...N('天びんの、かざりのついた、大きな門。\nかたく、とじている。'), ...guardTalk(x)],
+    c11b_scalegate: (x) => [...N('天秤の、かざりのついた、大きな門。\nかたく、とじている。'), ...guardTalk(x)],
     c11b_hook: (x) => (x.flag(C11B.lamp)
       ? N('ランプのない、かぎ。\n…ここに、ランプを、かけるのは、まだ先だ。')
       : N('ランプのない、かぎ。\n名前のふだは、すりきれて、読めない。')),
     c11b_lamps: () => N('都の星の、名前のランプ。\nどれも、きちんと、光っている。'),
-    c11b_rubble: (x) => (x.flag(C11B.rule) ? [] : N('がらくたが、つみ上がっている。\n（うら道の入口らしい）')),
+    c11b_rubble: (x) => (x.flag(C11B.rule) ? [] : N('がらくたが、つみ上がっている。\n（裏道の入口らしい）')),
     c11b_shelf: (x) => (x.flag(C11B.lamp)
       ? N('火の消えた、名前のランプ。\n…いつか、みんなの火も、もどるだろうか。')
       : N('火の消えた、ランプが、ならんでいる。')),
@@ -426,7 +426,7 @@ export const CH11B_OBJECTIVE_TALK = {
     '門のむこうに、何があるのでしょう。', 'もんの、むこうへ！'),
   [C11B_OBJ.city]: T4('三日月の形の都が、北に見える。はとばから、上がろう。', '月の都に、上陸だぜ！',
     '星の流れに乗ると、早く着けそうですね。', 'つきの、みやこへ！'),
-  [C11B_OBJ.hotaru]: T4('広場のすみの、小さな星の子が、手まねきしていた。', 'あのちびっ子に、ついていこうぜ！',
+  [C11B_OBJ.hotaru]: T4('広場のすみの、小さな星の子が、手招きしていた。', 'あのちびっ子に、ついていこうぜ！',
     'あの子は、何か、知っているみたいです。', 'ほしのこに、ついていこう！'),
   [C11B_OBJ.tomo]: T4('うらの町の、ランプ守に、話を聞こう。', 'ランプ守のじいちゃんに、会いに行こうぜ！',
     'ランプの家に、トモシビさんが、いるそうです。', 'トモシビに、あいにいこう！'),

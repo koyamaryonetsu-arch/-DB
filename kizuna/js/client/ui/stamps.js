@@ -2,10 +2,10 @@
 //   ばしょ（1〜12）を えらぶ →「ことばを選ぶ」（なかまわけの 一覧）・「自分で書く」・ひとつ前へ／うしろへ・はずす
 //   「もとにもどす」で はじめの スタンプへ。かえる たびに サーバーへ おくる（menuAction の 'stamps'）
 //   タッチ・マウス・キーボード・コントローラー どれでも（ListMenu・askText・confirmBox）
-import { el, ListMenu, askText, confirmBox } from './dom.js?v=d60d64b3ee65';
+import { el, ListMenu, askText, confirmBox } from './dom.js?v=5fb965d8d3bd';
 import {
   STAMP_SLOTS, STAMP_LEN, stampPresetsOf, DEFAULT_STAMPS, stampsOf, cleanStampText, putStamp, dropStamp, moveStamp,
-} from '../../shared/data/stamps.js?v=d60d64b3ee65';
+} from '../../shared/data/stamps.js?v=5fb965d8d3bd';
 
 const Z = 8; // メニューの えらぶ まど（4・5）より 前、たしかめる まど（20）より うしろ
 
@@ -106,7 +106,7 @@ export function openStampEditor(g) {
       }
       const i = v;
       const now = list[i];
-      const opts = [{ label: 'ことばを選ぶ', value: 'preset' }, { label: '自分で書く', value: 'write' }];
+      const opts = [{ label: '言葉を選ぶ', value: 'preset' }, { label: '自分で書く', value: 'write' }];
       if (now) {
         opts.push({ label: 'ひとつ前へ', value: 'up', disabled: i === 0 },
           { label: 'ひとつうしろへ', value: 'down', disabled: i >= list.length - 1 },
@@ -118,7 +118,7 @@ export function openStampEditor(g) {
         const s = await pickPreset(g, now);
         if (s) save(putStamp(list, i, s));
       } else if (what === 'write') {
-        const s = cleanStampText(await askText(g.input, { title: `スタンプのことば（${STAMP_LEN}文字まで）`, max: STAMP_LEN, initial: now || '', placeholder: 'がんばろう！' }) || '');
+        const s = cleanStampText(await askText(g.input, { title: `スタンプの言葉（${STAMP_LEN}文字まで）`, max: STAMP_LEN, initial: now || '', placeholder: 'がんばろう！' }) || '');
         if (s) save(putStamp(list, i, s));
         // 決めた Enter が この まどの 決定に ならないように、すこし まってから もどる
         await new Promise((r) => setTimeout(r, 80));

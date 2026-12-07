@@ -3,27 +3,27 @@
 //       more: 物語が すすむと ふえる 品物 [{ show: { all: [フラグ] }, items: [...], hello }]（show の 書き方は NPC と おなじ。hello が あれば あいさつも かわる）
 
 // 第50回 D3: 星のかけらの こうかんの ふえた ぶん（data/prizes-r50.js）
-import { STAR_TRADES_R50 } from './prizes-r50.js?v=d60d64b3ee65';
-import { SHOPS_CH2 } from './items-ch2.js?v=d60d64b3ee65';
-import { NIGHT_SHOPS } from './night.js?v=d60d64b3ee65';
-import { SHOPS_CH3, CH3_GUESTS } from './items-ch3.js?v=d60d64b3ee65';
-import { SHOPS_CH4 } from './items-ch4.js?v=d60d64b3ee65';
-import { POWDER_ID, POWDER_SHOPS } from './friend-powder.js?v=d60d64b3ee65';
-import { LURE_ITEM, FIELD27_SHOPS } from './abilities-field27.js?v=d60d64b3ee65';
-import { R33_SHOP_ADD } from './items-r33.js?v=d60d64b3ee65';
-import { SHOPS_KUMOI } from './shops-kumoi.js?v=d60d64b3ee65';
-import { SHOPS_HOSHIYOMI } from './shops-hoshiyomi.js?v=d60d64b3ee65';
-import { SHOPS_EARTH } from './shops-earth.js?v=d60d64b3ee65';
+import { STAR_TRADES_R50 } from './prizes-r50.js?v=5fb965d8d3bd';
+import { SHOPS_CH2 } from './items-ch2.js?v=5fb965d8d3bd';
+import { NIGHT_SHOPS } from './night.js?v=5fb965d8d3bd';
+import { SHOPS_CH3, CH3_GUESTS } from './items-ch3.js?v=5fb965d8d3bd';
+import { SHOPS_CH4 } from './items-ch4.js?v=5fb965d8d3bd';
+import { POWDER_ID, POWDER_SHOPS } from './friend-powder.js?v=5fb965d8d3bd';
+import { LURE_ITEM, FIELD27_SHOPS } from './abilities-field27.js?v=5fb965d8d3bd';
+import { R33_SHOP_ADD } from './items-r33.js?v=5fb965d8d3bd';
+import { SHOPS_KUMOI } from './shops-kumoi.js?v=5fb965d8d3bd';
+import { SHOPS_HOSHIYOMI } from './shops-hoshiyomi.js?v=5fb965d8d3bd';
+import { SHOPS_EARTH } from './shops-earth.js?v=5fb965d8d3bd';
 // 第2部 第6章: 千年前の ホシフルの里の 店（shops-past.js）・ゲストの ミナモ（companions-past.js）
-import { SHOPS_PAST } from './shops-past.js?v=d60d64b3ee65';
+import { SHOPS_PAST } from './shops-past.js?v=5fb965d8d3bd';
 // 第81回: 全滅で へる お金が 少なく なる アクセサリー（items-r81.js）
-import { addR81Shops } from './items-r81.js?v=d60d64b3ee65';
+import { addR81Shops } from './items-r81.js?v=5fb965d8d3bd';
 // 第88回 G4班: 作品の はじめの 品（data/gacha-r88.js）
-import { addR88Shops } from './gacha-r88.js?v=d60d64b3ee65';
-import { MINAMO_GUEST } from './companions-past.js?v=d60d64b3ee65';
-import { RION_GUEST } from './companions-tokei.js?v=d60d64b3ee65';
-import { KARIM_GUEST } from './companions-c7.js?v=d60d64b3ee65';
-import { KAI_GUEST } from './companions-c7s.js?v=d60d64b3ee65';
+import { addR88Shops } from './gacha-r88.js?v=5fb965d8d3bd';
+import { MINAMO_GUEST } from './companions-past.js?v=5fb965d8d3bd';
+import { RION_GUEST } from './companions-tokei.js?v=5fb965d8d3bd';
+import { KARIM_GUEST } from './companions-c7.js?v=5fb965d8d3bd';
+import { KAI_GUEST } from './companions-c7s.js?v=5fb965d8d3bd';
 
 export const SHOPS = {
   village: {
@@ -151,11 +151,11 @@ export const CURE_PRICE = 10;
 
 // 酒場の サポートなかま（家族の キャラクターも ここに ならぶ）
 export const NPC_SUPPORTS = [
-  { id: 'npc_gard', name: 'ガルド', job: 'warrior', look: { body: 0, hair: 2, hairColor: 3, skin: 1, color: 0 }, tactics: 'balanced', desc: '力じまんの戦士。仲間を守るのが得意。' },
+  { id: 'npc_gard', name: 'ガルド', job: 'warrior', look: { body: 0, hair: 2, hairColor: 3, skin: 1, color: 0 }, tactics: 'balanced', desc: '力自慢の戦士。仲間を守るのが得意。' },
   { id: 'npc_mina', name: 'ミーナ', job: 'priest', look: { body: 1, hair: 1, hairColor: 1, skin: 0, color: 4 }, tactics: 'heal', desc: '優しい僧侶。回復を任せて安心。' },
   { id: 'npc_poporo', name: 'ポポロ', job: 'mage', look: { body: 0, hair: 0, hairColor: 5, skin: 0, color: 3 }, tactics: 'balanced', desc: '元気な魔法使いの子ども。メラが大好き。' },
-  { id: 'npc_rin', name: 'リン', job: 'monk', look: { body: 1, hair: 3, hairColor: 0, skin: 1, color: 1 }, tactics: 'aggressive', desc: '素早い武闘家。真っ先に飛びこんでいく。' },
-  { id: 'npc_tina', name: 'ティナ', job: 'performer', look: { body: 1, hair: 2, hairColor: 6, skin: 0, color: 2 }, tactics: 'balanced', desc: '旅のおどり子。ピオリムでみんなを速くする。' },
+  { id: 'npc_rin', name: 'リン', job: 'monk', look: { body: 1, hair: 3, hairColor: 0, skin: 1, color: 1 }, tactics: 'aggressive', desc: '素早い武闘家。真っ先に飛び込んでいく。' },
+  { id: 'npc_tina', name: 'ティナ', job: 'performer', look: { body: 1, hair: 2, hairColor: 6, skin: 0, color: 2 }, tactics: 'balanced', desc: '旅の踊り子。ピオリムでみんなを速くする。' },
   { id: 'npc_luca', name: 'ルカ', job: 'monk', look: { body: 0, hair: 2, hairColor: 2, skin: 1, color: 5 }, tactics: 'aggressive', desc: 'ホシフル村の幼なじみ。いっしょに旅をしたくてうずうずしている。', unlock: 'c1_clear' },
 ];
 

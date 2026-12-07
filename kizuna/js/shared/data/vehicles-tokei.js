@@ -6,5 +6,5 @@
 // ・A が 台本の さいごで わたす（data/fq-common.js の vehicleSteps('zenmai_horse')。パーティーの みんなが もらえる）
 // ・絵は client/render/vehicle-tokei.js（addTokeiVehicleArt）
 export const TOKEI_VEHICLES = {
-  zenmai_horse: { name: 'ぜんまい馬', price: 9800, jobs: [], gift: true, past: true, desc: 'ゼンマイのからくりを、トキネが「よい心」にもどした馬。せなかのねじが回ると、カタカタ走る。千年前でも乗れる。' },
+  zenmai_horse: { name: 'ぜんまい馬', price: 9800, jobs: [], gift: true, past: true, desc: 'ゼンマイのからくりを、トキネが「よい心」にもどした馬。背中のねじが回ると、カタカタ走る。千年前でも乗れる。' },
 };

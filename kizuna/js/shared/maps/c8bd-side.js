@@ -7,9 +7,9 @@
 //
 // 1. 赤ちゃんウミガメの、初めての海 … ナギの島の 南の はま（ウミガメ見守りの 女の子・おばあさん・漁師の 男の子）→ すな山
 // 2. ナギの村の、かくれんぼ … 村の 大通り（おにの 子ども）→ 村の 3か所に かくれた 子ども
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { openSpot } from './labyrinth.js?v=d60d64b3ee65';
-import { VILLAGE } from './c7s-flags.js?v=d60d64b3ee65';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { openSpot } from './labyrinth.js?v=5fb965d8d3bd';
+import { VILLAGE } from './c7s-flags.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 第8章 第2幕の「千年前の 海に 着いた」（A班の 物語の フラグ。docs/plan-ch8.md の 6-2）
@@ -36,7 +36,7 @@ const C8BD_NPCS = [
   ...HIDE_SPOTS.map(([x, y], i) => [`c8bd_hide_k${i + 1}`, ['かくれた男の子', 'かくれた女の子', 'かくれた小さな子'][i], ['c7s_kid', 'c7s_girl', 'c7s_kid'][i], `c8bd_hide_k${i + 1}`, x, y,
     { show: { all: [OPEN, HIDE8.start], not: [HIDE8_FOUND[i]] }, fixed: true }]),
   // 1. ウミガメの すな山（受けた あと）・見守りの 女の子・おばあさん・漁師の 男の子
-  ['c8bd_turtle_nest', 'ウミガメのすな山', 'mon:c8bd_nest', 'c8bd_turtle_nest', NEST_SPOT.x, NEST_SPOT.y, { show: { all: [OPEN, TURTLE8.start] }, fixed: true }],
+  ['c8bd_turtle_nest', 'ウミガメの砂山', 'mon:c8bd_nest', 'c8bd_turtle_nest', NEST_SPOT.x, NEST_SPOT.y, { show: { all: [OPEN, TURTLE8.start] }, fixed: true }],
   ['c8bd_turtle_host', 'ウミガメ見守りの女の子ミオ', 'c7s_girl', 'c8bd_turtle_host', 60, 38, { show: SHOWN }],
   ['c8bd_turtle_v1', 'ウミガメ見守りのおばあさん', 'c7s_oldwoman', 'c8bd_turtle_v1', 63, 37, { show: SHOWN }],
   ['c8bd_turtle_v2', '漁師の男の子', 'c7s_kid', 'c8bd_turtle_v2', 53, 38, { show: SHOWN, wander: 1 }],

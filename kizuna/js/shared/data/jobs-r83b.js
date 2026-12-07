@@ -24,8 +24,8 @@ export const JOBS_R83B = {
     learn: [[1, 'et_kokuban'], [2, 'et_kabau'], [3, 'et_hoken'], [5, 'et_shukudai'], [7, 'et_ofuda'], [10, 'elem_teacher_sig']],
   },
   nube: {
-    id: 'nube', name: 'れい能力教師ぬ〜べ〜', kana: 'れいのうりょくきょうしぬーべー', short: 'ぬ〜べ〜', tier: 2, req: ['elem_teacher'], family: 'phys', color: '#2a2a3a',
-    desc: '左手の黒い手ぶくろに、強い「おにの手」をふういんしている先生。おにの手を出すと、番が来るたびに強くなるが、自分のHPがへっていく。弱った仲間への攻撃を、自分からかばうことがある。ゆうれいや悪魔にとても強い。',
+    id: 'nube', name: '霊能力教師ぬ〜べ〜', kana: 'れいのうりょくきょうしぬーべー', short: 'ぬ〜べ〜', tier: 2, req: ['elem_teacher'], family: 'phys', color: '#2a2a3a',
+    desc: '左手の黒い手袋に、強い「おにの手」を封印している先生。おにの手を出すと、番が来るたびに強くなるが、自分のHPがへっていく。弱った仲間への攻撃を、自分からかばうことがある。幽霊や悪魔にとても強い。',
     mods: { hp: 1.5, mp: 1.1, str: 1.35, def: 1.4, agi: 0.95, mag: 1.0, heal: 1.1 },
     weapons: ['staff', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { hp: 1, str: 1, def: 0.5 },
@@ -33,7 +33,7 @@ export const JOBS_R83B = {
     learn: [[1, 'nb_onite'], [2, 'nb_kannon'], [3, 'nb_dasu'], [5, 'nb_reisui'], [7, 'nb_youki'], [10, 'nube_sig']],
   },
   jigoku_sensei: {
-    id: 'jigoku_sensei', name: 'おにの手のじごく先生', kana: 'おにのてのじごくせんせい', short: 'じごく先生', tier: 3, req: ['nube'], reqSuper: 1, family: 'phys', color: '#6a1a2a',
+    id: 'jigoku_sensei', name: 'おにの手の地獄先生', kana: 'おにのてのじごくせんせい', short: '地獄先生', tier: 3, req: ['nube'], reqSuper: 1, family: 'phys', color: '#6a1a2a',
     desc: 'おにの手の力を、生徒を守るためだけに使いこなす先生。ぬ〜べ〜と、ほかの超級職を1つきわめた者だけがなれる。弱った仲間を、ほとんどいつもかばう。おにの手は、もっと強くなる。',
     mods: { hp: 1.75, mp: 1.25, str: 1.55, def: 1.6, agi: 1.05, mag: 1.2, heal: 1.2 },
     weapons: ['staff', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
@@ -45,6 +45,6 @@ export const JOBS_R83B = {
 
 // 神殿の うわさ（jobs.js の JOB_HINTS に まぜる。もとの 職業を はじめた 人に だけ、名前を ださずに 聞こえる）
 export const HINTS_R83B = {
-  nube: '小学校の先生をきわめると、左手に黒い手ぶくろをした、あの先生になれるらしい…',
+  nube: '小学校の先生をきわめると、左手に黒い手袋をした、あの先生になれるらしい…',
   jigoku_sensei: 'ぬ〜べ〜と、ほかの超級職を1つきわめた先生は、おにの手を自分のものにできるらしい…',
 };

@@ -14,14 +14,14 @@
 //   覚えている 技は うつした 人と おなじ。強さは MIRROR_RATE ばい）。技は 仲間の オートの AI（ai.js の decideAlly）で えらぶ
 // ・シミュレーター（tools/sim.js）: b.knowsTemple … しかけを 知っている 人（大波の 前に 身を 守る・おなじ 呪文を つづけない・
 //   水の衣に 雷の 技・水のろうを こわす）。b.templeNaive … 知らない 人（光っていても 呪文・大波でも 身を 守らない）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=5fb965d8d3bd';
 // わらべ歌の フラグ（物語の データ。読むだけ）
-import { SONG_FLAGS } from './maps/ch4.js?v=d60d64b3ee65';
-import { decideAlly } from './ai.js?v=d60d64b3ee65';
+import { SONG_FLAGS } from './maps/ch4.js?v=5fb965d8d3bd';
+import { decideAlly } from './ai.js?v=5fb965d8d3bd';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=d60d64b3ee65';
-import { mirageSync } from './battle-ch4.js?v=d60d64b3ee65';
+import { atbRate, pub } from './battle.js?v=5fb965d8d3bd';
+import { mirageSync } from './battle-ch4.js?v=5fb965d8d3bd';
 
 export const UTSUSHIMI = 'utsushimi';
 export const PRISON = 'water_prison';
@@ -204,7 +204,7 @@ export function templeEffect(b, c, a, eff, ev, targets) {
       c.reflect = { kind: eff.kind || 'glow' };
       ev.fx = { type: 'reflect', actor: c.id, kind: c.reflect.kind };
       ev.warn = true;
-      ev.lines.push('（今、呪文をとなえると、はね返されそうだ…！）');
+      ev.lines.push('（今、呪文をとなえると、跳ね返されそうだ…！）');
       endTurn(b, c, ev);
       ev.upd.push(c);
       return true;
@@ -327,7 +327,7 @@ export function reflectSpell(b, c, a, cmd, ev, powMult, targets) {
   const keep = targets.filter((t) => !back.some((x) => x.t === t));
   if (keep.length) b.applyAbility(c, a, cmd, ev, powMult, keep);
   const { t: t0, why } = back[0];
-  ev.lines.push(why === 'copy' ? '鏡写し！呪文ははね返された！' : `${t0.name}の${why === 'scale' ? 'うろこ' : '体'}が光り、呪文をはね返した！`);
+  ev.lines.push(why === 'copy' ? '鏡写し！呪文は跳ね返された！' : `${t0.name}の${why === 'scale' ? 'うろこ' : '体'}が光り、呪文を跳ね返した！`);
   ev.reflected = back.map((x) => x.t.id);
   const hit = new Set([...(ev.fx?.targets || []), ...back.map((x) => x.t.id), c.id]);
   bounce(b, c, a, ev, powMult);

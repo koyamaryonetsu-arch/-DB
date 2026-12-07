@@ -17,12 +17,12 @@
 //   南へ 風の道（w9）が 開く。根の島から 北へ 風の道（w10）で 帰れる（竜でも 行ける）。神殿の 入口は 根が からみついていて、長ソラネの 話（c5_root）で ほどける。
 //   影の城が うかぶと（c5_castle）: 雲の 海の まん中に 影の城（まだ 入れない）・西の 船着き場の 風の道（w1）が とぎれる・しずんでいた 小島が 1つ 出てくる・
 //   空が 夕ぐれの 色に（map.dusk）・曲が kumoi_dusk に。根の島の 魔物は t5_root（B）
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { hash2, fbm } from '../rng.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { SEA_PLACES } from './ch2.js?v=d60d64b3ee65';
-import { buildRuinMaps, RUIN_OUT } from './sink-ruin.js?v=d60d64b3ee65';
-import { EARTH_OUT, HANONO_GATHER_NPCS, K7 } from './earth.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { hash2, fbm } from '../rng.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { SEA_PLACES } from './ch2.js?v=5fb965d8d3bd';
+import { buildRuinMaps, RUIN_OUT } from './sink-ruin.js?v=5fb965d8d3bd';
+import { EARTH_OUT, HANONO_GATHER_NPCS, K7 } from './earth.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 物語の すすみぐあい（data/story-ch5.js の CH5_STEPS の c5_sky の うしろ。plan-ch5.md の 13 の 名前の 約束）
@@ -38,7 +38,7 @@ export const KUMOI_H = 60;
 export const KUMOI_ISLES = {
   hanono: { cx: 58, cy: 30, rx: 13, ry: 11, name: 'ハネノの島' },
   vane1: { cx: 34, cy: 30, rx: 4, ry: 4, name: '風見の小島' },
-  treasure: { cx: 34, cy: 12, rx: 3, ry: 3, name: '小さなうき島' },
+  treasure: { cx: 34, cy: 12, rx: 3, ry: 3, name: '小さな浮島' },
   vane2: { cx: 18, cy: 16, rx: 4, ry: 4, name: '西の風見の小島' },
   sink: { cx: 16, cy: 44, rx: 9, ry: 7, name: 'しずみゆく島' },
   // 雲から 出てきた 島（守り星の かけらで しずみが 少し 止まると〈c5_shard〉雲の 中から 出てくる）
@@ -317,13 +317,13 @@ const KUMOI_CHESTS = [
 export const KUMOI_DUSK = { flag: K7.castle, color: 'rgba(120, 44, 70, 0.24)' };
 const KUMOI_SIGNS = [
   { ...KUMOI_POS.sign, text: 'ここはハネノの島。\n↑ ハネノの町\n← 西の船着き場から、風の道で風見の小島へ' },
-  { ...KUMOI_POS.sinkSign, text: 'しずみゆく島。\n古い神殿の入口は、神殿の南がわ。\n（島がかたむいて、とびらがゆがんでいる…）' },
+  { ...KUMOI_POS.sinkSign, text: 'しずみゆく島。\n古い神殿の入口は、神殿の南側。\n（島がかたむいて、とびらがゆがんでいる…）' },
   // 第5章 Step 5
   { ...KUMOI_POS.starSign, text: 'ここは星読みの里。\n↑ 里の門\n→ 東の風の道で、西の風見の小島の南へ' },
   { ...KUMOI_POS.roadSign, text: '↑ 北の雲の向こうに、星読みの里があるという。\n（風見の石を回すと、北へ風の道が開くらしい）' },
   // 第5章 Step 6・7
   { ...KUMOI_POS.rootRoadSign, text: '↓ 南の雲の下に、島々をささえる「根の島」がある。\n（風見の石を回すと、南へ風の道が開くらしい）' },
-  { ...KUMOI_POS.rootSign, text: 'ここは根の島。\n島々をささえる大きな根が、雲の海の下までのびている。\n↑ 大地の神殿（入口は、古い石がこいの南がわ）\n↑ 北の風の道で、ハネノの島へ' },
+  { ...KUMOI_POS.rootSign, text: 'ここは根の島。\n島々をささえる大きな根が、雲の海の下までのびている。\n↑ 大地の神殿（入口は、古い石がこいの南側）\n↑ 北の風の道で、ハネノの島へ' },
 ];
 
 function kumoiField() {
@@ -472,7 +472,7 @@ const HN_NPCS = [
   npc('pipi', 'ピピ', at(HANONO_POS.pipi), 'pipi', 'c5_pipi', { dir: 'right', show: { not: [K7.root] } }),
   // 宿屋・教会・武器と防具の店・道具屋（カウンターの 向こう）
   npc('c5_h_inn', '宿屋のおかみ', [HH.inn.x + 4, HH.inn.y + 1], 'hanebito_f', 'c5_inn_hanono', { dir: 'down' }),
-  npc('c5_h_priest', '神父さま', [HH.church.door, HH.church.y + 2], 'hanebito_priest', 'church', { dir: 'down' }),
+  npc('c5_h_priest', '神父様', [HH.church.door, HH.church.y + 2], 'hanebito_priest', 'church', { dir: 'down' }),
   npc('c5_h_weapon', '武器屋のハネビト', [HH.arms.x + 3, HH.arms.y + 1], 'hanebito_m', 'c5_shop_hw', { dir: 'down' }),
   npc('c5_h_armor', '防具屋のハネビト', [HH.arms.x + 6, HH.arms.y + 1], 'hanebito_f2', 'c5_shop_ha', { dir: 'down' }),
   npc('c5_h_item', '道具屋のおじいさん', [HH.item.x + 4, HH.item.y + 1], 'hanebito_old', 'c5_shop_hi', { dir: 'down' }),

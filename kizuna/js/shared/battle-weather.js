@@ -21,7 +21,7 @@ export const WEATHER_DOWN = 0.7;
 // かけた 側の 行動の 回数（turns を 書かない とき）
 export const WEATHER_TURNS = 10;
 export const WEATHER_KINDS = {
-  sun: { name: '晴れ', up: ['fire', 'light'], down: ['water', 'ice'], line: '空が、からりと晴れわたった！' },
+  sun: { name: '晴れ', up: ['fire', 'light'], down: ['water', 'ice'], line: '空が、からりと晴れ渡った！' },
   rain: { name: '雨', up: ['water'], down: ['fire'], heal: 1.25, line: '空が雲におおわれ、ざあざあと雨がふりだした！' },
   thunder: { name: 'かみなり', up: ['bolt', 'wind'], down: [], line: '空に黒い雲がうずまき、ゴロゴロとかみなりが鳴りだした！' },
 };

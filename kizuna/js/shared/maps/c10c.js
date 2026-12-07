@@ -8,23 +8,23 @@
 // ・音の 橋は とびらの しるし '@br<すき間の 番号>:<色>'（world.js の hasFlagFn・client/field.js の hasFlag。パーティーで 同じ・セーブしない）
 // ・ベルトの 向きは レバーの フラグ（c10c_lv_red・c10c_lv_blue。リーダーの フラグ ＝ パーティーで 同じ・セーブする）
 // ・「行った 所」の 記録は 6まいとも 取らない（map.noExplore）
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { parseRows16 } from './past.js?v=d60d64b3ee65';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { parseRows16 } from './past.js?v=5fb965d8d3bd';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=5fb965d8d3bd';
 import {
   ISLES1_ROWS, ISLES1_POS, ISLES1_SPANS, ISLES2_ROWS, ISLES2_POS, ISLES2_SPANS, ISLES3_ROWS, ISLES3_POS,
   FORT1_ROWS, FORT1_POS, FORT2_ROWS, FORT2_POS, FORT3_ROWS, FORT3_POS, cells10c,
   KUMOI_VORTEX10C, KUMOI_LAND10C, KUMOI_BACK10C, UNDER_BACKDOOR10C, UNDER_LAND10C, PED_SI10C,
-} from './c10c-rows.js?v=d60d64b3ee65';
+} from './c10c-rows.js?v=5fb965d8d3bd';
 import {
   C10C, C10C_ACT2, C10C_LEVER, C10C_PED, C10C_MAP, C10C_MAP_IDS, C10C_TABLE, C10C_CHEST_IDS, C10C_TRACKS, C10C_BRIDGE_COLORS,
   C10C_COLONEL_NAME, C10C_ALGOL_NAME,
-} from './c10c-flags.js?v=d60d64b3ee65';
-import { PEDESTALS9C } from './c9c.js?v=d60d64b3ee65';
-import { CRATER_FORK10A } from './c10a-rows.js?v=d60d64b3ee65';
-import { ALGOL } from './c9c-flags.js?v=d60d64b3ee65';
-import { c10cChest } from '../data/items-c10c.js?v=d60d64b3ee65';
+} from './c10c-flags.js?v=5fb965d8d3bd';
+import { PEDESTALS9C } from './c9c.js?v=5fb965d8d3bd';
+import { CRATER_FORK10A } from './c10a-rows.js?v=5fb965d8d3bd';
+import { ALGOL } from './c9c-flags.js?v=5fb965d8d3bd';
+import { c10cChest } from '../data/items-c10c.js?v=5fb965d8d3bd';
 
 export const CH10C_MAPS = [...C10C_MAP_IDS];
 
@@ -108,7 +108,7 @@ function buildIsles1() {
   const m = skyMap(C10C_MAP.isles1, '空の小島', ISLES1_ROWS, ISLES1_SPANS);
   chestsFrom(m, ISLES1_ROWS, C10C_CHEST_IDS.isles.slice(0, 2));
   // 立てふだ（橋の 石の きまり）
-  m.npcs.push(npc('c10c_sign1', '立てふだ', [P.sign.x, P.sign.y], 'c9a_signpost', 'c10c_sign1', { dir: 'down' }));
+  m.npcs.push(npc('c10c_sign1', '立て札', [P.sign.x, P.sign.y], 'c9a_signpost', 'c10c_sign1', { dir: 'down' }));
   warp(m, P.up, C10C_MAP.isles2, ISLES2_POS.entry, 'up');
   m.areaName = (x, y) => (y <= 7 ? '空の小島　北のはし' : '空の小島');
   return m;
@@ -187,7 +187,7 @@ function buildFort1() {
   const A = P.arrive;
   m.triggers.push({ id: 'c10c_fort_in', x: A.x, y: A.y, w: A.w, h: A.h, script: 'c10c_fort_in', show: { not: [C10C.fortIn] } });
   m.npcs.push(hintNpc('c10c_hint_f1a', 'kirajo', P.hint1), hintNpc('c10c_hint_f1b', 'boyacchi', P.hint2));
-  m.areaName = (x, y) => (y >= 19 ? '少年のとりで　うら口' : y <= 3 ? '少年のとりで　上の部屋' : '少年のとりで　ベルトの工場');
+  m.areaName = (x, y) => (y >= 19 ? '少年のとりで　裏口' : y <= 3 ? '少年のとりで　上の部屋' : '少年のとりで　ベルトの工場');
   return m;
 }
 function buildFort2() {

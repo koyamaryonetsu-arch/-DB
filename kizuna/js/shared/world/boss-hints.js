@@ -10,12 +10,12 @@
 //   3. リーダー（ひとりの 時は 自分）は「もう一度いどむ／あとにする」を えらぶ。もう一度 … ボスの 台本が 始まる マスの 手前へ
 //      （いっしょに 戦って、同じ 所で 目を 覚ました 家族も いっしょに）。行き先が 分からない 戦いは えらぶ 文を 出さない
 //   全滅の 決まり（お金が 半分・いのりの場所で 回復）は かえない
-import { BOSS_HINTS, BOSS_RETRY, BOSS_HINT_WHO, HINT_SPEAKER, bossHintAt, PART3_BATTLE, BASIC_JOB_LV, PARTY_NOTE, PARTY_NOTE_MAX } from '../data/boss-hints.js?v=d60d64b3ee65';
-import { c9Life } from '../battle-c9a.js?v=d60d64b3ee65';
-import { JOBS } from '../data/jobs.js?v=d60d64b3ee65';
-import { MAPS, canStand, isBlocked } from '../maps/index.js?v=d60d64b3ee65';
-import { runSteps } from './scripts.js?v=d60d64b3ee65';
-import { partyOf } from './party.js?v=d60d64b3ee65';
+import { BOSS_HINTS, BOSS_RETRY, BOSS_HINT_WHO, HINT_SPEAKER, bossHintAt, PART3_BATTLE, BASIC_JOB_LV, PARTY_NOTE, PARTY_NOTE_MAX } from '../data/boss-hints.js?v=5fb965d8d3bd';
+import { c9Life } from '../battle-c9a.js?v=5fb965d8d3bd';
+import { JOBS } from '../data/jobs.js?v=5fb965d8d3bd';
+import { MAPS, canStand, isBlocked } from '../maps/index.js?v=5fb965d8d3bd';
+import { runSteps } from './scripts.js?v=5fb965d8d3bd';
+import { partyOf } from './party.js?v=5fb965d8d3bd';
 
 const LOSS_MAX = 9;
 
@@ -192,7 +192,7 @@ export function bossHintSteps(h, dest) {
   }
   steps.push(['choice', 'どうする？', ['もう一度いどむ', 'あとにする'], [
     [['call', (run) => retryNow(run, h)]],
-    [['say', h.who, 'じゅんびを整えてから、また行こうね。\n（ヒントは、冒険のしおりの「物語」でも見られるよ）']],
+    [['say', h.who, '準備を整えてから、また行こうね。\n（ヒントは、冒険のしおりの「物語」でも見られるよ）']],
   ]]);
   return steps;
 }

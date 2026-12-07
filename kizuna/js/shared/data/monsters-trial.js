@@ -7,29 +7,29 @@ const STATUS = { sleep: 0.15, poison: 0.3, confuse: 0.15, blind: 0.3, silence: 0
 
 export const TRIAL_MONSTERS = {
   trial_phantom1: {
-    name: '師しょうのまぼろし', lv: 50, hp: 15500, mp: 999, str: 200, def: 130, agi: 92, mag: 190, dmgRate: 0.55, exp: 9000, gold: 0,
+    name: '師匠のまぼろし', lv: 50, hp: 15500, mp: 999, str: 200, def: 130, agi: 92, mag: 190, dmgRate: 0.55, exp: 9000, gold: 0,
     race: 'human', size: 'm', boss: true, turns: 2, speed: 0.7, hit: 'slash', art: 'utsushimi',
     resist: { ...STATUS },
     actions: [{ w: 1, id: 'attack' }],
-    phases: [{ hpBelow: 0.4, msg: ['師しょうのまぼろしの目が、するどく光った！', '「ここからが、本当の試練だ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
-    desc: '職業の試練で戦う、師しょうのまぼろし。その職業の技を使ってくる。',
+    phases: [{ hpBelow: 0.4, msg: ['師匠のまぼろしの目が、するどく光った！', '「ここからが、本当の試練だ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
+    desc: '職業の試練で戦う、師匠のまぼろし。その職業の技を使ってくる。',
   },
   trial_phantom2: {
-    name: '師しょうのまぼろし', lv: 58, hp: 23500, mp: 999, str: 230, def: 150, agi: 100, mag: 215, dmgRate: 0.55, exp: 16000, gold: 0,
+    name: '師匠のまぼろし', lv: 58, hp: 23500, mp: 999, str: 230, def: 150, agi: 100, mag: 215, dmgRate: 0.55, exp: 16000, gold: 0,
     race: 'human', size: 'm', boss: true, turns: 2, speed: 0.72, hit: 'slash', art: 'utsushimi',
     resist: { ...STATUS },
     actions: [{ w: 1, id: 'attack' }],
-    phases: [{ hpBelow: 0.4, msg: ['師しょうのまぼろしの体から、金色の気があふれ出した！', '「見事だ…！だが、まだ終わらぬ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
-    desc: '職業の試練で戦う、師しょうのまぼろし。その職業の技を使ってくる。',
+    phases: [{ hpBelow: 0.4, msg: ['師匠のまぼろしの体から、金色の気があふれ出した！', '「見事だ…！だが、まだ終わらぬ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
+    desc: '職業の試練で戦う、師匠のまぼろし。その職業の技を使ってくる。',
   },
   // 第65回 D1: 三の試練（Lv70。第7章の 家族 Lv72 くらい・完全オートで 勝てる。tools/sim-trial.mjs 3）
   trial_phantom3: {
-    name: '師しょうのまぼろし', lv: 70, hp: 36000, mp: 999, str: 272, def: 175, agi: 112, mag: 250, dmgRate: 0.55, exp: 30000, gold: 0,
+    name: '師匠のまぼろし', lv: 70, hp: 36000, mp: 999, str: 272, def: 175, agi: 112, mag: 250, dmgRate: 0.55, exp: 30000, gold: 0,
     race: 'human', size: 'm', boss: true, turns: 2, speed: 0.74, hit: 'slash', art: 'utsushimi',
     resist: { ...STATUS },
     actions: [{ w: 1, id: 'attack' }],
-    phases: [{ hpBelow: 0.4, msg: ['師しょうのまぼろしが、にじ色の光につつまれた！', '「その力、最後まで見せてみよ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
-    desc: '職業の試練で戦う、師しょうのまぼろし。その職業の技を使ってくる。',
+    phases: [{ hpBelow: 0.4, msg: ['師匠のまぼろしが、にじ色の光につつまれた！', '「その力、最後まで見せてみよ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
+    desc: '職業の試練で戦う、師匠のまぼろし。その職業の技を使ってくる。',
   },
 };
 

@@ -38,8 +38,8 @@ export const C9C_ABILITIES = {
   },
   m9c_gm_splash: {
     name: '川べのみずでっぽう', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [150, 168], thr: 99, element: 'ice' }, cast: '{a}が、つめたい川の水を、ぴゅーっとふき出した！', anim: 'c9c_splash',
-    desc: 'つめたい水をふき出して、1人に氷の大きなダメージ。',
+    effect: { type: 'magic', base: [150, 168], thr: 99, element: 'ice' }, cast: '{a}が、つめたい川の水を、ぴゅーっと吹き出した！', anim: 'c9c_splash',
+    desc: 'つめたい水を吹き出して、1人に氷の大きなダメージ。',
   },
   // ── さかさコウモリ ──
   m9c_bt_fang: {
@@ -54,7 +54,7 @@ export const C9C_ABILITIES = {
   },
   m9c_bt_swoop: {
     name: 'さかさまダイブ', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、ゆかから天じょうへ、さかさまにとびぬけた！', anim: 'c9c_swoop',
+    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、ゆかから天井へ、さかさまにとびぬけた！', anim: 'c9c_swoop',
     desc: 'とびぬけて、敵みんなにダメージ。',
   },
   // ── 砂時計ゴーレム ──
@@ -65,8 +65,8 @@ export const C9C_ABILITIES = {
   },
   m9c_gl_sand: {
     name: 'さらさらすなあらし', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.55 }, cast: '{a}の体から、砂がさらさらとふき出した！', anim: 'c9c_sandfall',
-    desc: '砂をふき出して、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.55 }, cast: '{a}の体から、砂がさらさらと吹き出した！', anim: 'c9c_sandfall',
+    desc: '砂を吹き出して、敵みんなにダメージ。',
   },
   m9c_gl_turn: {
     name: 'くるっとひっくり返り', kind: 'monster', mp: 2, target: 'self',
@@ -86,19 +86,19 @@ export const C9C_ABILITIES = {
   },
   m9c_sc_shine: {
     name: 'こがねの光', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'status', status: 'blind', chance: 0.2, turns: [2, 3] }, cast: '{a}のせなかが、ぴかーっと金色に光った！', anim: 'c9c_shine',
+    effect: { type: 'status', status: 'blind', chance: 0.2, turns: [2, 3] }, cast: '{a}の背中が、ぴかーっと金色に光った！', anim: 'c9c_shine',
     desc: '金色に光って、敵みんなの目をくらませることがある。',
   },
   // ── さかさミイラ ──
   m9c_mm_grab: {
     name: 'ほうたいつかみ', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.4 }, cast: '{a}の、上へなびくほうたいが、{t}をぐいっとつかんだ！', anim: 'c9c_grab',
-    desc: 'ほうたいでつかんで、1人に大きなダメージ。',
+    desc: '包帯でつかんで、1人に大きなダメージ。',
   },
   m9c_mm_bandage: {
     name: 'ぐるぐるほうたい', kind: 'monster', mp: 3, target: 'enemies',
     effect: { type: 'debuff', stat: 'agi', mult: 0.8, chance: 0.4 }, cast: '{a}のほうたいが、みんなにぐるぐるまきついた！', anim: 'c9c_bandage',
-    desc: 'ほうたいをまきつけて、敵みんなの素早さを下げることがある。',
+    desc: '包帯をまきつけて、敵みんなの素早さを下げることがある。',
   },
   m9c_mm_upside: {
     name: 'さかさまうらみ', kind: 'monster', mp: 4, target: 'enemy',
@@ -109,7 +109,7 @@ export const C9C_ABILITIES = {
   // ── 中ボス: なぞの番人 ナゾカケ ──
   m9z_claw: {
     name: '石のつめ', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3 }, cast: '{a}の、石のつめが、天じょうから{t}にふり下ろされた！', anim: 'c9z_claw',
+    effect: { type: 'phys', mult: 1.3 }, cast: '{a}の、石のつめが、天井から{t}にふり下ろされた！', anim: 'c9z_claw',
     desc: '石のつめで、1人に大きなダメージ。',
   },
   m9z_tail: {
@@ -120,10 +120,10 @@ export const C9C_ABILITIES = {
   m9z_gaze: {
     name: 'なぞめいた目', kind: 'monster', mp: 0, target: 'enemies',
     effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.4 }, cast: '{a}が、なぞめいた目で、みんなをじっと見下ろした…', anim: 'c9z_gaze',
-    desc: 'ふしぎな目で見つめて、敵みんなの攻撃力を下げることがある。',
+    desc: '不思議な目で見つめて、敵みんなの攻撃力を下げることがある。',
   },
   m9z_roar: {
-    name: 'ほえる石ぞう', kind: 'monster', mp: 0, target: 'enemies',
+    name: 'ほえる石像', kind: 'monster', mp: 0, target: 'enemies',
     effect: { type: 'magic', base: [380, 410], thr: 99, element: 'wind' }, cast: '{a}が、ゴオオオッと大きくほえた！', anim: 'c9z_roar',
     desc: '大きくほえて、敵みんなに風のダメージ。',
   },
@@ -140,7 +140,7 @@ export const C9C_ABILITIES = {
   m9z_rest: {
     name: 'うーむ、せいかい', kind: 'monster', target: 'self',
     effect: { type: 'c9zRest' }, cast: '{a}「…うーむ。せいかいだ。」', anim: 'c9z_rest',
-    desc: '答えを聞いて、考えこむ。何もしない。',
+    desc: '答えを聞いて、考え込む。何もしない。',
   },
 
   // ── 幕の ボス: ヒックリカエール2号 ──
@@ -151,8 +151,8 @@ export const C9C_ABILITIES = {
   },
   m9s_sandgun: {
     name: 'すなすなほうしゃ', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'phys', mult: 0.62 }, cast: 'ボヤッチ「すなすなほうしゃ、発しゃでございマス！」\n砂が、ザザーッとふき出した！', anim: 'c9s_sandgun',
-    desc: '砂をふき出して、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.62 }, cast: 'ボヤッチ「すなすなほうしゃ、発しゃでございマス！」\n砂が、ザザーッと吹き出した！', anim: 'c9s_sandgun',
+    desc: '砂を吹き出して、敵みんなにダメージ。',
   },
   m9s_drill: {
     name: 'ドリルぐるぐる', kind: 'monster', mp: 0, target: 'enemy',
@@ -162,12 +162,12 @@ export const C9C_ABILITIES = {
   m9s_empty: {
     name: '砂が落ちきった', kind: 'monster', target: 'self',
     effect: { type: 'c9sEmpty' }, cast: 'ボヤッチ「あ、あら？砂が…」', anim: 'c9s_empty',
-    desc: '砂が落ちきった。次に、大ばくはつする。',
+    desc: '砂が落ちきった。次に、大爆発する。',
   },
   m9s_boom: {
-    name: '大ばくはつ', kind: 'monster', target: 'enemies',
+    name: '大爆発', kind: 'monster', target: 'enemies',
     effect: { type: 'c9sBoom' }, cast: 'ドッカーーーン！！', anim: 'c9s_boom',
-    desc: 'メカが大ばくはつして、敵みんなに大ダメージ。身を守ると、へらせる。',
+    desc: 'メカが大爆発して、敵みんなに大ダメージ。身を守ると、へらせる。',
   },
   m9s_dizzy: {
     name: '目が回る〜', kind: 'monster', target: 'self',

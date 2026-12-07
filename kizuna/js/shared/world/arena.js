@@ -7,23 +7,23 @@
 //   とちゅうで かけつけた 家族（battles.js の joinBattle）も、次の 戦いから 3連戦の なかまに 入る（adopt）
 // ・かけ試合（かけ試合の 係。ひとりずつ）: 4ひきの 魔物の トーナメント。本物の 戦いの しくみで 戦わせる（betDuel）。
 //   オッズは 強さ（data/arena.js の winChances）から。けっかは 短い 戦いの ようす（client/ui/arena.js の arenaBoutUI）で 見せる
-import { Battle } from '../battle.js?v=d60d64b3ee65';
-import { decideMonster } from '../ai.js?v=d60d64b3ee65';
-import { enemyFixedScale } from '../battle.js?v=d60d64b3ee65';
-import { MONSTERS } from '../data/monsters.js?v=d60d64b3ee65';
-import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
-import { addItem } from '../stats.js?v=d60d64b3ee65';
-import { scaleEnemy } from '../data/treasure.js?v=d60d64b3ee65';
-import { startFixedBattle } from './battles.js?v=d60d64b3ee65';
-import { partyOf } from './party.js?v=d60d64b3ee65';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=d60d64b3ee65';
-import { ARENA_HOOKS } from '../data/story-arena.js?v=d60d64b3ee65';
+import { Battle } from '../battle.js?v=5fb965d8d3bd';
+import { decideMonster } from '../ai.js?v=5fb965d8d3bd';
+import { enemyFixedScale } from '../battle.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../data/monsters.js?v=5fb965d8d3bd';
+import { ITEMS } from '../data/items.js?v=5fb965d8d3bd';
+import { addItem } from '../stats.js?v=5fb965d8d3bd';
+import { scaleEnemy } from '../data/treasure.js?v=5fb965d8d3bd';
+import { startFixedBattle } from './battles.js?v=5fb965d8d3bd';
+import { partyOf } from './party.js?v=5fb965d8d3bd';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=5fb965d8d3bd';
+import { ARENA_HOOKS } from '../data/story-arena.js?v=5fb965d8d3bd';
 import {
   ARENA_RANKS, ARENA_LEGEND_RANK, ARENA_POS, ARENA_MAP, rankInfo, rankLabel, rankOpen, rankCleared, visibleRanks, noteClear, nextRepeatMedal, firstMedalId,
   wallRows, arenaRecord, BET_LV, BET_POOL, BET_AMOUNTS, BET_PAIRS, ODDS_TRIES, duelRate, winChances, oddsOf, payout,
-} from '../data/arena.js?v=d60d64b3ee65';
+} from '../data/arena.js?v=5fb965d8d3bd';
 // 第45回: 竜王のしるしを もらえるか（data/companions-dqm.js）
-import { dqKeyDue } from '../data/companions-dqm.js?v=d60d64b3ee65';
+import { dqKeyDue } from '../data/companions-dqm.js?v=5fb965d8d3bd';
 
 const say = (who, text) => ['say', who, text];
 const CLERK = '闘技場の受付';
@@ -69,18 +69,18 @@ function bestText(c) {
   // 第65回 C: ランク10・ランク8（伝説のチャンピオン）。第68回 C: ランク11。第74回 C: ランク12。第80回 C: ランク13（いちばん 上）
   if (best >= 13) return '時の大王者の砂時計まで、とめてしまった、闘技場の伝説が来てくれるとは…！';
   if (best >= 12) return '深海の大王者のあわまで、全部はじいた、闘技場の伝説が来てくれるとは…！';
-  if (best >= 11) return '白銀の大王者のこおりまでとかした、闘技場の伝説が来てくれるとは…！';
+  if (best >= 11) return '白銀の大王者の氷までとかした、闘技場の伝説が来てくれるとは…！';
   if (best >= 10) return '星の大王者に勝った、闘技場の大王者が来てくれるとは…！';
   if (best === ARENA_LEGEND_RANK) return '伝説のチャンピオンに勝った者が、また来てくれるとは…！';
-  return `${c.name}は、${rankLabel(best)}まで勝ちぬいているな。`;
+  return `${c.name}は、${rankLabel(best)}まで勝ち抜いているな。`;
 }
 
 function rulesSteps() {
   return [
-    say(CLERK, 'ランク1〜5は、だれでも出られる。\n1つ前のランクを勝ちぬくと、次のランクに出られるぞ。'),
-    say(CLERK, 'ランク5の上には「伝説の部」がある。\n世界のどこかで大きな戦いを乗りこえると、開くといううわさだ。'),
-    say(CLERK, '初めて勝ちぬくと、とくべつなごほうび！\n2回目からは、ゴールドと小さなメダルを1まいだ。'),
-    say(CLERK, 'そばにいる家族も、いっしょに戦える。\n勝ちぬくと、入口の「王者のかべ」に名前がきざまれるぞ。'),
+    say(CLERK, 'ランク1〜5は、だれでも出られる。\n1つ前のランクを勝ち抜くと、次のランクに出られるぞ。'),
+    say(CLERK, 'ランク5の上には「伝説の部」がある。\n世界のどこかで大きな戦いを乗り越えると、開くといううわさだ。'),
+    say(CLERK, '初めて勝ち抜くと、特別なごほうび！\n2回目からは、ゴールドと小さなメダルを1まいだ。'),
+    say(CLERK, 'そばにいる家族も、いっしょに戦える。\n勝ち抜くと、入口の「王者のかべ」に名前がきざまれるぞ。'),
     say(CLERK, '砂の闘技場では、モンスターのかけ試合もやっている。\nかけ試合の係に、話しかけてみな。'),
   ];
 }
@@ -108,7 +108,7 @@ async function rankConfirm(run, n) {
   const R = rankInfo(n);
   const o = rankOpen(n, ownerFlag(run), c);
   if (!o.ok) {
-    const text = o.why === 'prev' ? `${rankLabel(n)}に出るには、まず${rankLabel(n - 1)}を勝ちぬくんだ！` : `伝説の部は、まだ開いていないんだ…。\n${R.lockText || ''}`;
+    const text = o.why === 'prev' ? `${rankLabel(n)}に出るには、まず${rankLabel(n - 1)}を勝ち抜くんだ！` : `伝説の部は、まだ開いていないんだ…。\n${R.lockText || ''}`;
     await run.runSteps([say(CLERK, text)]);
     return;
   }
@@ -118,7 +118,7 @@ async function rankConfirm(run, n) {
     say(CLERK, `（${who}で出る。戦いの間に回復はできないぞ）`),
     ['choice', `${rankLabel(n)}にちょうせんする？`, ['ちょうせんする', 'やめる'], [
       [['call', (r) => runRank(r, n)]],
-      [say(CLERK, 'じゅんびができたら、また来な！')],
+      [say(CLERK, '準備ができたら、また来な！')],
     ]],
   ]);
 }
@@ -152,7 +152,7 @@ export async function runRank(run, n) {
   const names = () => run.everyone.map((m) => m.char.name);
   await run.runSteps([
     ['fade', 'out'], ['teleport', ARENA_MAP, P.x + 0.5, P.y + 0.5, 'up'], ['fade', 'in'],
-    say(CALLER, `さあ、${rankLabel(n)}のちょうせん者、\n${names().join('と')}の入場だ！`),
+    say(CALLER, `さあ、${rankLabel(n)}の挑戦者、\n${names().join('と')}の入場だ！`),
     ['sfx', 'encounter'],
   ]);
   for (let i = 0; i < 3; i++) {
@@ -169,7 +169,7 @@ export async function runRank(run, n) {
     if (res !== 'win') {
       if (res === 'lose') {
         await run.runSteps(backToDesk([
-          say(CLERK, `おつかれさん！\n${rankLabel(n)}は、第${i + 1}戦で力つきてしまったな。`),
+          say(CLERK, `おつかれさん！\n${rankLabel(n)}は、第${i + 1}戦で力尽きてしまったな。`),
           say(null, '受付の人が、手当てをしてくれた。\nHPとMPがもどった！（お金はへっていない）'),
           say(CLERK, `${R.hint}\nまたちょうせんしな！`),
         ]));
@@ -179,7 +179,7 @@ export async function runRank(run, n) {
     if (i < 2) run.batch.push(say(null, `第${i + 1}戦に勝った！\n（HPとMPは、回復しないまま…次の戦いへ！）`));
   }
   // 勝ちぬいた
-  run.batch.push(['sfx', 'win'], say(CALLER, `勝者、${names().join('と')}！\n${rankLabel(n)}、勝ちぬきだ！！`));
+  run.batch.push(['sfx', 'win'], say(CALLER, `勝者、${names().join('と')}！\n${rankLabel(n)}、勝ち抜きだ！！`));
   const lines = clearRewards(run, n);
   await run.runSteps([...lines, ...backToDesk([say(CLERK, clearText(n))])]);
 }
@@ -188,7 +188,7 @@ export async function runRank(run, n) {
 function clearText(n) {
   if (n >= 13) return 'あの時の大王者に、時をまきもどす間も、あたえないとは…！\nあんたたちの名前は、どの時代にも、とどろいているぞ！';
   if (n >= 12) return 'あの深海の大王者のあわのよろいを、やぶってしまうとは…！\nあんたたちの名前は、海の底まで、とどろいているぞ！';
-  if (n >= 11) return 'あの白銀の大王者のこおりを、とかしてしまうとは…！\nあんたたちこそ、闘技場の伝説の中の伝説だ！';
+  if (n >= 11) return 'あの白銀の大王者の氷を、とかしてしまうとは…！\nあんたたちこそ、闘技場の伝説の中の伝説だ！';
   if (n >= 10) return 'なんと、星の大王者にまで勝つとは…！\nあんたたちこそ、闘技場の大王者だ！';
   if (n === ARENA_LEGEND_RANK) return 'まさか、伝説のチャンピオンに勝つとは…！\nあんたたちこそ、本物の伝説だ！';
   return 'おめでとう！入口の「王者のかべ」にも、名前がきざまれたぞ！';
@@ -352,7 +352,7 @@ function shortLines(lines) {
 export async function betDesk(run) {
   const c = run.init.char;
   await run.runSteps([
-    say(BETMAN, 'ここは、モンスターのかけ試合！\n4ひきの魔物が戦って、最後まで勝ちのこる1ぴきを当てるんだ。'),
+    say(BETMAN, 'ここは、モンスターのかけ試合！\n4ひきの魔物が戦って、最後まで勝ち残る1ぴきを当てるんだ。'),
     ['choice', 'かけ試合をする？', ['かけ試合をする', 'きまりを聞く', 'やめる'], [
       [['call', betRound]],
       [

@@ -21,13 +21,13 @@
 //   勝つと メカは 止まり、だんしゃくは たおれない（しょんぼり）
 //   自動の 仲間（酒場の 人）は、スピカの 技が たまって いて 役に 立つ 番の 3回に 1回 使う（星のうた … カビが ある・てらす … かべが ある）
 // ・人数で 合わせる（few・solo・monK）は 第1章 第4幕と おなじ 数え方（魔物の 仲間は 半人ぶん）。仲間なしの 2人／3人は bare（c10Pick）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { C10R_TAMAGON, C10G_MOLD, DRILL_NAME, KABI_NAME } from './data/monsters-c10a.js?v=d60d64b3ee65';
-import { C10A_B as C10A } from './maps/c10a-flags.js?v=d60d64b3ee65';
-import { TERU } from './data/abilities-c9b.js?v=d60d64b3ee65';
-import { SONG } from './data/abilities-c9d.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { C10R_TAMAGON, C10G_MOLD, DRILL_NAME, KABI_NAME } from './data/monsters-c10a.js?v=5fb965d8d3bd';
+import { C10A_B as C10A } from './maps/c10a-flags.js?v=5fb965d8d3bd';
+import { TERU } from './data/abilities-c9b.js?v=5fb965d8d3bd';
+import { SONG } from './data/abilities-c9d.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
 
 export const DRILLUP = 'm10t_drillup';
 export const DRILL = 'm10t_drill';
@@ -146,7 +146,7 @@ export function setupC10a(b, lines) {
     lines.push(
       `${boss.name}「ごきげんよう。この大木は、わがはいの${KABI_NAME}が、いただいた。」`,
       `${boss.name}「ふっふっふ。じめじめは、すばらしい。」`,
-      cf.mist.on ? '（カビのきりに気をつけよう…！カビは、スピカの光に弱いかも…）' : '（HPが半分になると、大カビばくだんが来るぞ…！ふくらんだら「防御」でそなえよう）',
+      cf.mist.on ? '（カビのきりに気をつけよう…！カビは、スピカの光に弱いかも…）' : '（HPが半分になると、大カビ爆弾が来るぞ…！ふくらんだら「防御」でそなえよう）',
     );
   }
   // はじめから 人が えらぶのを 待つ（battle-tell.js）
@@ -233,7 +233,7 @@ function addHeat(b, x, d, ev) {
   const before = x.c10heat;
   x.c10heat = Math.max(0, Math.min(cf.heat.max, before + d));
   if (x.c10heat !== before) ev?.upd?.push(x);
-  if (d < 0 && before > 0) post(ev).push(`${x.name}は、水を飲んで、ひと休み。（あつさが下がった）`);
+  if (d < 0 && before > 0) post(ev).push(`${x.name}は、水を飲んで、一休み。（あつさが下がった）`);
   if (x.c10heat >= cf.heat.max) nobose(b, x, ev);
 }
 function nobose(b, x, ev) {
@@ -331,7 +331,7 @@ function moldTurn(b, c, ev, stuck) {
   k.acts++;
   if (!st.half && c.hp <= c.maxHp * 0.5) {
     st.half = true;
-    ev.lines.push(`${c.name}「ぐぬぬ…。ならば、とっておきの、じめじめじゃ！」`, cf.mist.on ? '（カビのきりが、ふえた…！大カビばくだんにも、気をつけよう！）' : '（大カビばくだんに、気をつけよう！）');
+    ev.lines.push(`${c.name}「ぐぬぬ…。ならば、とっておきの、じめじめじゃ！」`, cf.mist.on ? '（カビのきりが、ふえた…！大カビ爆弾にも、気をつけよう！）' : '（大カビ爆弾に、気をつけよう！）');
     ev.c10Half = { id: c.id };
     ev.warn = true;
   }
@@ -456,7 +456,7 @@ function bombUp(b, c, ev) {
   const cf = c10Conf(C10G_MOLD, b);
   k.bombReady = true;
   k.bombWait = cf.bomb.wait;
-  ev.lines.push('（もうすぐ、大カビばくだんが来る…！「防御」で身を守ろう！）');
+  ev.lines.push('（もうすぐ、大カビ爆弾が来る…！「防御」で身を守ろう！）');
   ev.c10BombUp = { id: c.id };
   ev.warn = true;
   ev.upd.push(c);
@@ -536,7 +536,7 @@ function bossDown(b, c, ev) {
       post(ev).push(
         `${DRILL_NAME}は、プスプスと、けむりをはいて、止まった…！`,
         `${c.name}「ぬぬぬ…！わしのドリルが…！」`,
-        `${c.name}「ええい、きょうのところは、引き上げじゃ！にげる用意じゃ〜！」`,
+        `${c.name}「ええい、今日のところは、引き上げじゃ！にげる用意じゃ〜！」`,
       );
     } else {
       post(ev).push(

@@ -34,15 +34,15 @@ const PIRATE = { sleep: 0.4, confuse: 0.4, blind: 0.5, poison: 0.5, paralyze: 0.
 export const ARENA_MONSTERS = {
   // ───── ランク1 ─────
   ar_fighter: {
-    name: '力じまんの戦士', lv: 37, hp: 4300, mp: 0, str: 150, def: 92, agi: 62, mag: 20, exp: 2600, gold: 900,
+    name: '力自慢の戦士', lv: 37, hp: 4300, mp: 0, str: 150, def: 92, agi: 62, mag: 20, exp: 2600, gold: 900,
     race: 'human', size: 'l', boss: true, turns: 1, speed: 1.15, hit: 'smash', art: 'arena_fighter',
     resist: { ...BOSS_STATUS, sleep: 0.3, confuse: 0.3, ice: 1.1 },
     actions: [
       { w: 3, id: 'attack' }, { w: 3, id: 'm_ar1_punch' }, { w: 1, id: 'm_ar1_flex', cond: 'notRecent:m_ar1_flex' },
       { w: 2, id: 'm_ar1_charge', cond: ['notRecent:m_ar1_charge', 'notRecent:m_ar1_bomb'] },
     ],
-    phases: [{ hpBelow: 0.4, msg: ['力じまんの戦士は、むねをドンとたたいた！', '「まだまだ、これからだ！」…動きが速くなった！'], speed: 1.25 }],
-    desc: 'サファラ闘技場のランク1の王者。自分の力が自まん。大きく息をすって力をためたら、次の番に「ばくれつかぶとわり」。身を守ろう。',
+    phases: [{ hpBelow: 0.4, msg: ['力自慢の戦士は、むねをドンとたたいた！', '「まだまだ、これからだ！」…動きが速くなった！'], speed: 1.25 }],
+    desc: 'サファラ闘技場のランク1の王者。自分の力が自慢。大きく息をすって力をためたら、次の番に「ばくれつかぶとわり」。身を守ろう。',
   },
 
   // ───── ランク2（砂嵐三兄弟。arena.team で 合体技の 数を 数える）─────
@@ -57,18 +57,18 @@ export const ARENA_MONSTERS = {
     desc: '砂嵐三兄弟の長男。口笛の合図で、3人の合体技「砂嵐トライアングル」。弟たちを先にたおすと、合体技が弱くなる。',
   },
   ar_pirate2: {
-    name: 'まん中のジュバ', lv: 40, hp: 1900, mp: 40, str: 140, def: 84, agi: 84, mag: 40, exp: 900, gold: 400,
+    name: '真ん中のジュバ', lv: 40, hp: 1900, mp: 40, str: 140, def: 84, agi: 84, mag: 40, exp: 900, gold: 400,
     race: 'human', size: 'm', speed: 1, hit: 'slash', art: 'arena_pirate_b', arena: { team: 'sand3' },
     resist: { ...PIRATE },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_ar2_slash' }, { w: 2, id: 'm_ar2_sand', cond: 'notRecent:m_ar2_sand' }],
-    desc: '砂嵐三兄弟の次男。砂かけがとくい。',
+    desc: '砂嵐三兄弟の次男。砂かけが得意。',
   },
   ar_pirate3: {
     name: 'ちびのジョバ', lv: 40, hp: 1600, mp: 40, str: 132, def: 78, agi: 100, mag: 40, exp: 800, gold: 400,
     race: 'human', size: 'm', speed: 1, hit: 'slash', art: 'arena_pirate_c', artScale: 0.88, arena: { team: 'sand3' },
     resist: { ...PIRATE },
     actions: [{ w: 4, id: 'attack' }, { w: 3, id: 'm_ar2_slash' }],
-    desc: '砂嵐三兄弟の三男。いちばん小さくて、いちばんすばしこい。',
+    desc: '砂嵐三兄弟の三男。一番小さくて、一番すばしこい。',
   },
 
   // ───── ランク3 ─────
@@ -80,8 +80,8 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'attack' }, { w: 3, id: 'm_ar3_fist' }, { w: 2, id: 'm_ar3_blaze', cond: 'notRecent:m_ar3_blaze' },
       { w: 3, id: 'm_ar3_glow', cond: 'notRecent:m_ar3_glow' },
     ],
-    phases: [{ hpBelow: 0.5, msg: ['ランプの大魔人は、ランプのけむりを大きくふき上げた！', '「おもしろい！もっと本気を見せてやろう！」'], turns: 2, speed: 0.75 }],
-    desc: 'サファラ闘技場のランク3の王者。金色のランプからあらわれる大魔人。体が金色に光ったら、次の番まで呪文をはね返す。光っている間は、武器や特技で戦おう。',
+    phases: [{ hpBelow: 0.5, msg: ['ランプの大魔人は、ランプのけむりを大きく吹き上げた！', '「おもしろい！もっと本気を見せてやろう！」'], turns: 2, speed: 0.75 }],
+    desc: 'サファラ闘技場のランク3の王者。金色のランプからあらわれる大魔人。体が金色に光ったら、次の番まで呪文を跳ね返す。光っている間は、武器や特技で戦おう。',
   },
   ar_lamp: {
     name: 'ランプの子分', lv: 42, hp: 800, mp: 120, str: 96, def: 86, agi: 76, mag: 120, exp: 500, gold: 200,
@@ -100,7 +100,7 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'attack' }, { w: 3, id: 'm_ar4_sun_slash' }, { w: 1, id: 'm_ar4_twin', cond: 'notRecent:m_ar4_twin' },
       { w: 9, id: 'm_ar4_sun_dance', cond: ['deadFriend:ar_moon', 'notRecent:m_ar4_sun_dance'] },
     ],
-    desc: 'ふたごの剣士の兄。ほのおの剣を使う。月の剣士ルナがたおれると、よみがえりのまいで生き返らせる。2人を同じころにたおそう。',
+    desc: '双子の剣士の兄。炎の剣を使う。月の剣士ルナがたおれると、よみがえりのまいで生き返らせる。2人を同じころにたおそう。',
   },
   ar_moon: {
     name: '月の剣士ルナ', lv: 46, hp: 2900, mp: 60, str: 156, def: 98, agi: 94, mag: 60, exp: 2400, gold: 1000,
@@ -110,7 +110,7 @@ export const ARENA_MONSTERS = {
       { w: 3, id: 'attack' }, { w: 3, id: 'm_ar4_moon_slash' }, { w: 1, id: 'm_ar4_twin', cond: 'notRecent:m_ar4_twin' },
       { w: 9, id: 'm_ar4_moon_dance', cond: ['deadFriend:ar_sun', 'notRecent:m_ar4_moon_dance'] },
     ],
-    desc: 'ふたごの剣士の妹。すばやい2回切り。太陽の剣士ソルがたおれると、よみがえりのまいで生き返らせる。',
+    desc: '双子の剣士の妹。すばやい2回切り。太陽の剣士ソルがたおれると、よみがえりのまいで生き返らせる。',
   },
 
   // ───── ランク5 ─────
@@ -127,7 +127,7 @@ export const ARENA_MONSTERS = {
       { hpBelow: 0.5, msg: ['闘技場の王者ガルムは、マントをぬぎすてた！', '「ここからが、王者の本気だ！」…攻撃力が上がった！'], buff: { atk: 1.15 } },
       { hpBelow: 0.25, msg: ['観客たちの声が、闘技場をゆらしている！', 'ガルムの動きが速くなった！'], speed: 1.2 },
     ],
-    desc: 'サファラ闘技場の王者。大剣を天にかかげたら1つめの前ぶれ、王者の気が集まったら2つめの前ぶれ。次の番に「王者の一撃」が来る。身を守ろう。',
+    desc: 'サファラ闘技場の王者。大剣を天にかかげたら1つめの前触れ、王者の気が集まったら2つめの前触れ。次の番に「王者の一撃」が来る。身を守ろう。',
   },
 
   // ───── ランク6（伝説の部）─────
@@ -187,7 +187,7 @@ export const ARENA_MONSTERS = {
     race: 'human', size: 'm', boss: true, turns: 1, speed: 1, hit: 'smash', art: 'arena_fighter_b', artScale: 0.92, arena: { team: 'legend' },
     resist: { ...BOSS_STATUS },
     actions: [{ w: 3, id: 'attack' }, { w: 4, id: 'm_ar8_fist' }],
-    desc: '伝説のチャンピオンの弟子。すばやいれんだがとくい。',
+    desc: '伝説のチャンピオンの弟子。すばやいれんだが得意。',
   },
   ar_disciple2: {
     name: '伝説の弟子カイ', lv: 56, hp: 7000, mp: 300, str: 222, def: 168, agi: 80, mag: 200, exp: 3000, gold: 1000,
@@ -208,8 +208,8 @@ export const ARENA_MONSTERS = {
       { w: 2, id: 'm_ar9_fire_inhale', cond: ['notRecent:m_ar9_fire_inhale', 'notRecent:m_ar9_fire_blast'] },
       { w: 9, id: 'm_ar9_fire_call', cond: ['deadFriend:ar_ice_drake', 'notRecent:m_ar9_fire_call'] },
     ],
-    phases: [{ hpBelow: 0.3, msg: ['炎の竜ヒートの体から、ほのおがふき上がった！', '「まだまだ、もえたりないぞ！」…動きが速くなった！'], speed: 1.15 }],
-    desc: '伝説の部、ランク9の王者。炎と氷の竜きょうだいの兄。大きく息をすったら、次の番に炎のブレス。氷がよく効く。氷の竜クールがたおれると、よびもどしの声で生き返らせる。',
+    phases: [{ hpBelow: 0.3, msg: ['炎の竜ヒートの体から、炎が吹き上がった！', '「まだまだ、もえたりないぞ！」…動きが速くなった！'], speed: 1.15 }],
+    desc: '伝説の部、ランク9の王者。炎と氷の竜兄弟の兄。大きく息をすったら、次の番に炎のブレス。氷がよく効く。氷の竜クールがたおれると、よびもどしの声で生き返らせる。',
   },
   ar_ice_drake: {
     name: '氷の竜クール', lv: 68, hp: 16500, mp: 400, str: 550, def: 220, agi: 140, mag: 400, exp: 22000, gold: 6000,
@@ -221,8 +221,8 @@ export const ARENA_MONSTERS = {
       { w: 2, id: 'm_ar9_ice_inhale', cond: ['notRecent:m_ar9_ice_inhale', 'notRecent:m_ar9_ice_blast'] },
       { w: 9, id: 'm_ar9_ice_call', cond: ['deadFriend:ar_fire_drake', 'notRecent:m_ar9_ice_call'] },
     ],
-    phases: [{ hpBelow: 0.3, msg: ['氷の竜クールのまわりに、ふぶきがうずをまいた！', '「お兄ちゃんには、負けないよ！」…動きが速くなった！'], speed: 1.15 }],
-    desc: '伝説の部、ランク9の王者。炎と氷の竜きょうだいの妹。大きく息をすったら、次の番に氷のブレス。炎がよく効く。炎の竜ヒートがたおれると、よびもどしの声で生き返らせる。',
+    phases: [{ hpBelow: 0.3, msg: ['氷の竜クールのまわりに、吹雪がうずをまいた！', '「お兄ちゃんには、負けないよ！」…動きが速くなった！'], speed: 1.15 }],
+    desc: '伝説の部、ランク9の王者。炎と氷の竜兄弟の妹。大きく息をすったら、次の番に氷のブレス。炎がよく効く。炎の竜ヒートがたおれると、よびもどしの声で生き返らせる。',
   },
 
   // ───── 第65回 C: ランク10（伝説の部。合体技の 組 'stars'・星の よろい）─────
@@ -244,18 +244,18 @@ export const ARENA_MONSTERS = {
     desc: '伝説の部、ランク10の王者。夜空のしし座からおりてきたという、金色の大王者。炎・氷・雷・風のよろいをまとい、同じ属性の攻撃はすいこんでしまう。弱点（炎⇔氷・雷⇔風）でくだこう。たてがみがかがやいたら、3人の合体技の合図。',
   },
   ar_altair: {
-    name: 'ひこ星のアルタ', lv: 74, hp: 8400, mp: 300, str: 550, def: 200, agi: 170, mag: 300, exp: 6000, gold: 2000,
+    name: '彦星のアルタ', lv: 74, hp: 8400, mp: 300, str: 550, def: 200, agi: 170, mag: 300, exp: 6000, gold: 2000,
     race: 'beast', size: 'm', boss: true, turns: 1, speed: 1, hit: 'bite', art: 'comet_bird', artScale: 1.25, tint: { hueTo: 210, sat: 1.2, light: 1.1 }, arena: { team: 'stars' },
     resist: { ...BOSS_STATUS, wind: 0.6, bolt: 1.2 },
     actions: [{ w: 3, id: 'attack' }, { w: 4, id: 'm_ar10_dive' }, { w: 2, id: 'm_ar10_gale', cond: 'notRecent:m_ar10_gale' }],
-    desc: '星の大王者の家来。わし座のひこ星。空からすばやくつっこんでくる。',
+    desc: '星の大王者の家来。わし座の彦星。空からすばやくつっこんでくる。',
   },
   ar_vega: {
-    name: 'おり姫のベガ', lv: 74, hp: 9400, mp: 600, str: 420, def: 240, agi: 120, mag: 500, exp: 6000, gold: 2000,
+    name: '織姫のベガ', lv: 74, hp: 9400, mp: 600, str: 420, def: 240, agi: 120, mag: 500, exp: 6000, gold: 2000,
     race: 'spirit', size: 'm', boss: true, turns: 1, speed: 1, hit: 'bash', art: 'foam_siren', artScale: 1.15, tint: { hueTo: 280, sat: 1.15, light: 1.12 }, arena: { team: 'stars' },
     resist: { ...BOSS_STATUS, light: 0.6, dark: 1.2 },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_ar10_song', cond: ['allyHurt', 'notRecent:m_ar10_song'] }, { w: 1, id: 'm_ar10_veil', cond: 'notRecent:m_ar10_veil' }],
-    desc: '星の大王者の家来。こと座のおり姫。歌で仲間を回復し、星のベールで守りを固める。',
+    desc: '星の大王者の家来。こと座の織姫。歌で仲間を回復し、星のベールで守りを固める。',
   },
 
   // ───── 第68回 C: ランク11（伝説の部。こおる・とける）─────
@@ -272,7 +272,7 @@ export const ARENA_MONSTERS = {
       { w: 2, id: 'm_ar11_inhale', cond: ['c5:arFrozen', 'notRecent:m_ar11_inhale', 'notRecent:m_ar11_blizzard'] },
     ],
     phases: [{ hpBelow: 0.35, msg: ['白銀の大王者ボレアスの毛が、ぎらぎらと銀色に光った！', '「おもしろい…！北の風は、まだやまぬ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
-    desc: '伝説の部、ランク11の王者。北のはての雪山から来た、白銀の毛の大王者。体がこおっている間は、炎いがいはほとんど効かない。炎でこおりをとかすと、大チャンス。こおった体で大きく息をすったら、次の番に大ふぶき。',
+    desc: '伝説の部、ランク11の王者。北のはての雪山から来た、白銀の毛の大王者。体がこおっている間は、炎いがいはほとんど効かない。炎で氷をとかすと、大チャンス。こおった体で大きく息をすったら、次の番に大吹雪。',
   },
   ar_snowman: {
     name: '雪だるまのコロン', lv: 82, hp: 9000, mp: 300, str: 600, def: 230, agi: 110, mag: 400, exp: 6000, gold: 2000,
@@ -305,7 +305,7 @@ export const ARENA_MONSTERS = {
       { w: 2, id: 'm_ar12_inhale', cond: ['c5:arBubbled', 'notRecent:m_ar12_inhale', 'notRecent:m_ar12_maelstrom'] },
     ],
     phases: [{ hpBelow: 0.35, msg: ['深海の大王者リヴァイアスのうろこが、青白く光りだした！', '「よくぞ、ここまで…！海の底の力を、見せてやろう！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
-    desc: '伝説の部、ランク12の王者。海のいちばん深い所から来た、青い大きな竜。体をあわのよろいでつつんでいる。あわは、どんな攻撃でも1回当たると1つはじける。全部はじけたら、大チャンス。あわの中で回り始めたら、次の番に大うずしお。あわが多いほど、うずは大きい。雷がよく効く。',
+    desc: '伝説の部、ランク12の王者。海の一番深い所から来た、青い大きな竜。体をあわのよろいでつつんでいる。あわは、どんな攻撃でも1回当たると1つはじける。全部はじけたら、大チャンス。あわの中で回り始めたら、次の番に大渦潮。あわが多いほど、うずは大きい。雷がよく効く。',
   },
   ar_bubble_crab: {
     name: 'あわふきガニのブクブ', lv: 88, hp: 10000, mp: 300, str: 640, def: 300, agi: 100, mag: 420, exp: 6500, gold: 2200,

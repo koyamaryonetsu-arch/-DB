@@ -13,7 +13,7 @@ export const CH4_ABILITIES = {
   },
   m_poison_sting: {
     name: '毒ばり', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.1, status: { status: 'poison', chance: 0.45 } }, cast: '{a}はしっぽの毒ばりをつき立てた！', anim: 'hit',
+    effect: { type: 'phys', mult: 1.1, status: { status: 'poison', chance: 0.45 } }, cast: '{a}はしっぽの毒ばりを突き立てた！', anim: 'hit',
     desc: 'しっぽの毒ばりでさす。毒にすることがある。',
   },
   m_scissor_combo: {
@@ -28,7 +28,7 @@ export const CH4_ABILITIES = {
   },
   m_vulture_dive: {
     name: '急降下', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 1.6, acc: 0.8 }, cast: '{a}は空高くまい上がり、急降下してきた！', anim: 'tackle',
+    effect: { type: 'phys', mult: 1.6, acc: 0.8 }, cast: '{a}は空高く舞い上がり、急降下してきた！', anim: 'tackle',
     desc: '空から急降下して体当たりする。当たると大きいが、よけやすい。',
   },
   m_sweet_scent: {
@@ -75,8 +75,8 @@ export const CH4_ABILITIES = {
   },
   m_poison_tail: {
     name: '毒のしっぽ', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7, status: { status: 'poison', chance: 0.5 } }, cast: '{a}は、毒のしっぽを大きくふり回した！', anim: 'hit_all',
-    desc: '毒のしっぽをふり回して、敵みんなを攻撃する。毒にすることがある。',
+    effect: { type: 'phys', mult: 0.7, status: { status: 'poison', chance: 0.5 } }, cast: '{a}は、毒のしっぽを大きく振り回した！', anim: 'hit_all',
+    desc: '毒のしっぽを振り回して、敵みんなを攻撃する。毒にすることがある。',
   },
   // ── かれた地下水路 ──
   m_tongue_sip: {
@@ -86,8 +86,8 @@ export const CH4_ABILITIES = {
   },
   m_frog_jump: {
     name: 'とびかかる', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.35, acc: 0.9 }, cast: '{a}は高くとび上がって、{t}にとびかかった！', anim: 'tackle',
-    desc: '高くとび上がって、体当たりする。',
+    effect: { type: 'phys', mult: 1.35, acc: 0.9 }, cast: '{a}は高く飛び上がって、{t}にとびかかった！', anim: 'tackle',
+    desc: '高く飛び上がって、体当たりする。',
   },
   m_dry_croak: {
     name: 'かすれた鳴き声', kind: 'monster', mp: 3, target: 'enemies',
@@ -98,7 +98,7 @@ export const CH4_ABILITIES = {
   m_mummy_bandage: {
     name: 'のろいのほうたい', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 0.9, status: { status: 'paralyze', chance: 0.18, turns: [1, 2] } }, cast: '{a}は、のろいのほうたいを{t}にまきつけた！', anim: 'hit',
-    desc: 'のろいのほうたいをまきつける。体がしびれて、動けなくなることがある。',
+    desc: '呪いの包帯をまきつける。体がしびれて、動けなくなることがある。',
   },
   m_mummy_grab: {
     name: 'しがみつく', kind: 'monster', mp: 2, target: 'enemy',
@@ -136,8 +136,8 @@ export const CH4_ABILITIES = {
     desc: '体をかためて、守りを上げる。',
   },
   m_genie_flame: {
-    name: '魔人のほのお', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [40, 52], thr: 99 }, cast: '{a}は、ランプのほのおを大きくふき出した！', anim: 'fire2',
+    name: '魔人の炎', kind: 'monster', mp: 8, target: 'enemies',
+    effect: { type: 'magic', element: 'fire', base: [40, 52], thr: 99 }, cast: '{a}は、ランプの炎を大きく吹き出した！', anim: 'fire2',
     desc: '大きなほのおで、敵みんなに炎のダメージ。',
   },
   m_genie_blaze: {
@@ -158,11 +158,11 @@ export const CH4_ABILITIES = {
   },
   m_anku_hand: {
     name: 'ミイラの手', kind: 'monster', target: 'enemy',
-    effect: { type: 'drainMp', amount: [10, 16] }, cast: '{a}のほうたいの手が、{t}の力をすい取った！', anim: 'dark1',
-    desc: 'ほうたいの手で、1人のMPをすう。',
+    effect: { type: 'drainMp', amount: [10, 16] }, cast: '{a}の包帯の手が、{t}の力をすい取った！', anim: 'dark1',
+    desc: '包帯の手で、1人のMPをすう。',
   },
   m_anku_curse_charge: {
-    name: '王の呪いの前ぶれ', kind: 'monster', target: 'self',
+    name: '王の呪いの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_anku_curse' }, cast: '{a}の目が、あやしく光り始めた…！\nまわりに、黒いもやがうずをまいている…！', anim: 'charge',
     desc: '次の番に「王の呪い」。毒消し草や、毒をふせぐ物で、そなえよう。',
   },
@@ -194,7 +194,7 @@ export const CH4_ABILITIES = {
   // 砂に もぐる（かんたんな 形: 前ぶれ → つぎの 番に 飛び出し。ねらえなく なるのは Step 6 の 砂クジラから）
   m_worm_dive: {
     name: '砂にもぐる', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_worm_burst' }, cast: '{a}は、砂の中にもぐった！\n足もとの砂が、もり上がっていく…！', anim: 'charge',
+    effect: { type: 'telegraph', next: 'm_worm_burst' }, cast: '{a}は、砂の中にもぐった！\n足元の砂が、もり上がっていく…！', anim: 'charge',
     desc: '砂の中にもぐる。次の番に、砂の中から飛び出してくる。',
   },
   m_worm_burst: {
@@ -204,7 +204,7 @@ export const CH4_ABILITIES = {
   },
   m_worm_spit: {
     name: '砂はき', kind: 'monster', mp: 2, target: 'enemies',
-    effect: { type: 'status', status: 'blind', chance: 0.3, turns: [2, 3] }, cast: '{a}は、口から砂をはき出した！', anim: 'breath',
+    effect: { type: 'status', status: 'blind', chance: 0.3, turns: [2, 3] }, cast: '{a}は、口から砂を吐き出した！', anim: 'breath',
     desc: '口から砂をはいて、敵みんなの目をくらませることがある。',
   },
   m_spirit_gust: {
@@ -213,7 +213,7 @@ export const CH4_ABILITIES = {
     desc: '砂つむじで、敵みんなに風のダメージ。',
   },
   m_spirit_dust: {
-    name: '目つぶし', kind: 'monster', mp: 3, target: 'enemy',
+    name: '目潰し', kind: 'monster', mp: 3, target: 'enemy',
     effect: { type: 'status', status: 'blind', chance: 0.6, turns: [2, 3] }, cast: '{a}は、{t}の顔に、砂をふきつけた！', anim: 'breath',
     desc: '砂をふきつけて、目をくらませる。',
   },
@@ -224,7 +224,7 @@ export const CH4_ABILITIES = {
   },
   m_dark_sting: {
     name: 'やみの毒ばり', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.2, status: { status: 'poison', chance: 0.55 } }, cast: '{a}は、黒く光る毒ばりをつき立てた！', anim: 'hit',
+    effect: { type: 'phys', mult: 1.2, status: { status: 'poison', chance: 0.55 } }, cast: '{a}は、黒く光る毒ばりを突き立てた！', anim: 'hit',
     desc: '黒い毒ばりでさす。毒にすることがある。',
   },
   m_dark_stance: {
@@ -246,14 +246,14 @@ export const CH4_ABILITIES = {
   },
   m_zaid_whisper: {
     name: 'あやしいささやき', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'status', status: 'confuse', chance: 0.5, turns: [1, 2] }, cast: '{a}は、{t}の耳もとで、あやしくささやいた…！', anim: 'debuff',
+    effect: { type: 'status', status: 'confuse', chance: 0.5, turns: [1, 2] }, cast: '{a}は、{t}の耳元で、あやしくささやいた…！', anim: 'debuff',
     desc: 'あやしいささやきで、混乱させることがある。',
   },
   // まぼろしを 作りなおす（分身が もどり、3人が 入れかわる。battle-ch4.js の mirageRemake）
   m_zaid_mirage: {
     name: 'まぼろしを作る', kind: 'monster', target: 'self',
     effect: { type: 'mirage' }, cast: '{a}は、あやしい呪文をとなえた…！', anim: 'none',
-    desc: 'まぼろしの分身を作り出す。3人が、すばやく入れかわる。',
+    desc: 'まぼろしの分身を作り出す。3人が、すばやく入れ替わる。',
   },
   // 月の鏡の 光で まぶしい 番（battle-ch4.js の mirageAction）
   m_mirage_dazzled: {
@@ -268,16 +268,16 @@ export const CH4_ABILITIES = {
   },
   m_demon_storm: {
     name: '砂嵐', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', base: [30, 38], thr: 99, status: { status: 'blind', chance: 0.45, turns: [2, 3] } }, cast: '{a}は、大きな口から、砂嵐をふき出した！', anim: 'sandstorm',
+    effect: { type: 'magic', base: [30, 38], thr: 99, status: { status: 'blind', chance: 0.45, turns: [2, 3] } }, cast: '{a}は、大きな口から、砂嵐を吹き出した！', anim: 'sandstorm',
     desc: '砂嵐で、敵みんなにダメージ。目をくらませることがある。',
   },
   m_demon_hand: {
     name: '砂の手', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'status', status: 'paralyze', chance: 0.7, turns: [1, 2] }, cast: '{a}の足もとから砂の手がのびて、{t}の足をつかんだ！', anim: 'quake',
+    effect: { type: 'status', status: 'paralyze', chance: 0.7, turns: [1, 2] }, cast: '{a}の足元から砂の手がのびて、{t}の足をつかんだ！', anim: 'quake',
     desc: '砂の手で足をつかんで、動けなくする。',
   },
   m_demon_vortex_charge: {
-    name: '砂の大うずの前ぶれ', kind: 'monster', target: 'self',
+    name: '砂の大うずの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_demon_vortex' }, cast: '{a}の体のまわりで、砂がうずをまき始めた…！', anim: 'charge',
     desc: '次の番に「砂の大うず」。身を守ろう。',
   },
@@ -300,7 +300,7 @@ export const CH4_ABILITIES = {
   },
   m_armor_sweep: {
     name: 'なぎはらい', kind: 'monster', mp: 2, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は、重い剣を大きくふり回した！', anim: 'hit_all',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は、重い剣を大きく振り回した！', anim: 'hit_all',
     desc: '重い剣で、敵みんなをなぎはらう。',
   },
   m_armor_guard: {
@@ -333,7 +333,7 @@ export const CH4_ABILITIES = {
   },
   m_whale_jump: {
     name: '大ジャンプ', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 1.4, ignoreDef: 0.3 }, cast: '{a}が、砂の中から飛び出した！\n大きな体が空高くまい上がり、すなかぜ号に落ちてくる！', anim: 'whale_jump',
+    effect: { type: 'phys', mult: 1.4, ignoreDef: 0.3 }, cast: '{a}が、砂の中から飛び出した！\n大きな体が空高く舞い上がり、すなかぜ号に落ちてくる！', anim: 'whale_jump',
     desc: '砂の中から飛び出して、敵みんなの上に落ちてくる。とても大きなダメージ。防御で半分になる。',
   },
 };

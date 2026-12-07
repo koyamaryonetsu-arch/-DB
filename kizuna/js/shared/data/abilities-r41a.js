@@ -19,12 +19,12 @@ export const R41A_ABILITIES = {
   kqp_gourei: {
     name: '出発進行の号令', kana: 'しゅっぱつしんこうのごうれい', kind: 'skill', job: 'keikyu_president', mp: 12, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'agi'], mult: 1.35, dur: 45 },
-    desc: '白い手ぶくろで、まっすぐ前をゆびさす。仲間全員の攻撃力と素早さが上がる。', cast: '{a}「出発、進行！」', anim: 'r41a_signal',
+    desc: '白い手袋で、まっすぐ前をゆびさす。仲間全員の攻撃力と素早さが上がる。', cast: '{a}「出発、進行！」', anim: 'r41a_signal',
   },
   kqp_tokkyu: {
     name: 'ノンストップ特急', kana: 'のんすとっぷとっきゅう', kind: 'skill', job: 'keikyu_president', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.1, ignoreDef: 0.3 },
-    desc: 'どの駅にも止まらない赤い特急が、まっすぐ走りぬける。敵1体に大ダメージ。守りの固い敵にもよく効く。', cast: '{a}の合図で、ノンストップ特急が走りぬけた！', anim: 'r41a_express',
+    desc: 'どの駅にも止まらない赤い特急が、まっすぐ走り抜ける。敵1体に大ダメージ。守りの固い敵にもよく効く。', cast: '{a}の合図で、ノンストップ特急が走り抜けた！', anim: 'r41a_express',
   },
   kqp_tenken: {
     name: '全線安全点検', kana: 'ぜんせんあんぜんてんけん', kind: 'skill', job: 'keikyu_president', mp: 20, target: 'allies', role: 'heal',
@@ -40,7 +40,7 @@ export const R41A_ABILITIES = {
         { type: 'buff', stat: 'def', mult: 1.35, dur: 40 },
       ],
     },
-    desc: '時こく表を、新しく作り直す。仲間全員の行動ゲージがたまり、守備力も上がる。', cast: '{a}は、新しい時こく表を発表した！', anim: 'r41a_timetable',
+    desc: '時刻表を、新しく作り直す。仲間全員の行動ゲージがたまり、守備力も上がる。', cast: '{a}は、新しい時刻表を発表した！', anim: 'r41a_timetable',
   },
   kqp_renketsu: {
     name: '12両の大連結', kana: 'じゅうにりょうのだいれんけつ', kind: 'skill', job: 'keikyu_president', mp: 22, target: 'enemies',
@@ -57,7 +57,7 @@ export const R41A_ABILITIES = {
         { type: 'buff', target: 'allies', stat: 'agi', mult: 1.25, dur: 30 },
       ],
     },
-    desc: '社長の合図で、全部の線路の赤い電車が一気に走りだす、京急の社長の最強の技。敵全体に大ダメージ。さらに、敵にランダムで4回、追いうちをかける。守りの固い敵にもよく効き、仲間全員の素早さも上がる。', cast: '{a}「全線、大快特で出発進行！」', anim: 'keikyu_president_sig',
+    desc: '社長の合図で、全部の線路の赤い電車が一気に走りだす、京急の社長の最強の技。敵全体に大ダメージ。さらに、敵にランダムで4回、追い打ちをかける。守りの固い敵にもよく効き、仲間全員の素早さも上がる。', cast: '{a}「全線、大快特で出発進行！」', anim: 'keikyu_president_sig',
   },
 
   // ───────────── 野球界の殿堂入り（伝説の職業。二刀流スター＋ほかの 超級職 1つ） ─────────────
@@ -69,23 +69,23 @@ export const R41A_ABILITIES = {
   hof_makyu: {
     name: '消える魔球', kana: 'きえるまきゅう', kind: 'skill', job: 'hall_of_fame', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.1, critBonus: 0.1 },
-    desc: 'とちゅうでふっと消える、伝説の魔球。敵1体に大ダメージ。会心も出やすい。', cast: '{a}の消える魔球！', anim: 'r41a_vanish',
+    desc: '途中でふっと消える、伝説の魔球。敵1体に大ダメージ。会心も出やすい。', cast: '{a}の消える魔球！', anim: 'r41a_vanish',
   },
   hof_enjin: {
-    name: '声出し円じん', kana: 'こえだしえんじん', kind: 'skill', job: 'hall_of_fame', mp: 20, target: 'allies', role: 'sup',
+    name: '声出し円陣', kana: 'こえだしえんじん', kind: 'skill', job: 'hall_of_fame', mp: 20, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [80, 100], thr: 50 }, { type: 'buff', stats: ['atk', 'def'], mult: 1.3, dur: 40 }] },
     desc: '仲間とまるくなって、大きな声を出す。仲間全員のHPを回復して、攻撃力と守備力も上がる。', cast: '{a}「さあ、いこう！」みんなの声がひとつになった！', anim: 'r41a_huddle',
   },
   hof_sanshin: {
-    name: '三者三しん', kana: 'さんしゃさんしん', kind: 'skill', job: 'hall_of_fame', mp: 18, target: 'enemies',
+    name: '三者三振', kana: 'さんしゃさんしん', kind: 'skill', job: 'hall_of_fame', mp: 18, target: 'enemies',
     effect: {
       type: 'multi',
       parts: [
         { type: 'phys', mult: 1.6 },
-        { type: 'atbSet', sub: 40, chance: 0.45, msg: '{t}は、空ぶり三しん！', failMsg: '{t}は、なんとかバットに当てた！' },
+        { type: 'atbSet', sub: 40, chance: 0.45, msg: '{t}は、空振り三振！', failMsg: '{t}は、なんとかバットに当てた！' },
       ],
     },
-    desc: 'うなる球で、つぎつぎに空ぶりをうばう。敵全体にダメージ。三しんして止まる敵もいる。', cast: '{a}の三者三しん！', anim: 'r41a_strikeout',
+    desc: 'うなる球で、次々に空振りをうばう。敵全体にダメージ。三振して止まる敵もいる。', cast: '{a}の三者三振！', anim: 'r41a_strikeout',
   },
   hof_allstar: {
     name: '夢のオールスター', kana: 'ゆめのおーるすたー', kind: 'skill', job: 'hall_of_fame', mp: 24, target: 'enemies',

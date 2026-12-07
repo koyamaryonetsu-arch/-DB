@@ -5,9 +5,9 @@
 // ・竜守りの村（まん中）… 北に 竜の試練の神殿と 竜の門（星竜山）。西に 白銀の湖と 氷の洞窟
 // ・東の 道（なだれで ふさがっている）… 鉱山の町カナトコ・北に 鉱山
 // ・カナトコの 南の トンネル（くずれている）… 温泉の里ユノハ・東に 炎の山
-import { T, parseRows } from '../tiles.js?v=d60d64b3ee65';
-import { fbm, hash2 } from '../rng.js?v=d60d64b3ee65';
-import { VILLAGE3_ROWS, KANATOKO_ROWS, YUNOHA_ROWS, TEMPLE_ROWS } from './north-rows.js?v=d60d64b3ee65';
+import { T, parseRows } from '../tiles.js?v=5fb965d8d3bd';
+import { fbm, hash2 } from '../rng.js?v=5fb965d8d3bd';
+import { VILLAGE3_ROWS, KANATOKO_ROWS, YUNOHA_ROWS, TEMPLE_ROWS } from './north-rows.js?v=5fb965d8d3bd';
 
 export const NORTH_W = 132;
 export const NORTH_H = 108;
@@ -332,9 +332,9 @@ export function northAreaName(x, y) {
   if (inRect(x, y, TEMPLE_AREA, 1)) return TEMPLE_AREA.name;
   if (inRect(x, y, LANDING_FIELD)) return LANDING_FIELD.name;
   if (lakeD(x, y) < 1.3) return '白銀の湖';
-  if (x < 15 && y < 22) return 'ひみつの温泉';
+  if (x < 15 && y < 22) return '秘密の温泉';
   const z = northZoneAt(x, y);
-  if (z === 'n_volcano') return volcD(x, y) < 1.6 ? '炎の山のふもと' : '湯けむりの谷';
+  if (z === 'n_volcano') return volcD(x, y) < 1.6 ? '炎の山のふもと' : '湯煙の谷';
   if (z === 'n_mine') return '鉱山への道';
   if (z === 'n_peak') return '星竜山のふもと';
   if (z === 'n_forest') return 'しずか雪の森';

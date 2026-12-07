@@ -26,14 +26,14 @@ export const PHANTOM_ABILITIES_A = {
     desc: '麦わらの旗を高くかかげる。仲間全員の攻撃力と守備力が上がり、悪いじょうたいも治って、MPも少し回復する。', cast: '{a}「おれたちの旗の下に、集まれ！」', anim: 'warcry',
   },
   pk_ichimi: {
-    name: '一味のいっせい攻撃', kana: 'いちみのいっせいこうげき', kind: 'skill', job: 'pirate_king', mp: 24, target: 'enemies', role: 'dmg',
+    name: '一味の一斉攻撃', kana: 'いちみのいっせいこうげき', kind: 'skill', job: 'pirate_king', mp: 24, target: 'enemies', role: 'dmg',
     effect: { type: 'phys', mult: 1.5, crew: 0.3 },
-    desc: '仲間みんなで、いっせいに敵全体へかかる。生きている仲間が多いほど強い（4人なら1.9倍）。', cast: '{a}「行くぞ、野ろうども！」', anim: 'gomu_punch',
+    desc: '仲間みんなで、一斉に敵全体へかかる。生きている仲間が多いほど強い（4人なら1.9倍）。', cast: '{a}「行くぞ、野郎ども！」', anim: 'gomu_punch',
   },
   pk_jiyuu: {
     name: '自由の技', kana: 'じゆうのわざ', kind: 'skill', job: 'pirate_king', mp: 28, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.6, element: 'light' }, LAUGH] },
-    desc: '何でも自由自在。敵全体をおもちゃのようにふり回し、おかしくて笑いが止まらなくする。光のダメージで、笑っている敵は動けない（ボスには効きにくい）。', cast: '{a}は、楽しそうに敵をふり回した！', anim: 'nika_drum',
+    desc: '何でも自由自在。敵全体をおもちゃのように振り回し、おかしくて笑いが止まらなくする。光のダメージで、笑っている敵は動けない（ボスには効きにくい）。', cast: '{a}は、楽しそうに敵を振り回した！', anim: 'nika_drum',
   },
   pk_utage: {
     name: '海賊王のうたげ', kana: 'かいぞくおうのうたげ', kind: 'skill', job: 'pirate_king', mp: 26, target: 'allies', role: 'heal',
@@ -53,7 +53,7 @@ export const PHANTOM_ABILITIES_A = {
   pirate_king_sig: {
     name: '自由の大船団', kana: 'じゆうのだいせんだん', kind: 'skill', job: 'pirate_king', mp: 42, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.4, element: 'light', crew: 0.3 }, { type: 'phys', mult: 1, hits: 4, random: true, element: 'light' }, LAUGH] },
-    desc: '海賊王の旗の下に、仲間と大船団がかけつける。敵全体に光の大ほう撃。生きている仲間が多いほど強く（4人なら1.9倍）、笑いころげた敵は動けない（ボスには効きにくい）。さらに、敵にランダムで4回、光の追いうちをかける。', cast: '{a}「海賊王に、おれはなった！」水平線から、大船団があらわれた！', anim: 'nika_drum',
+    desc: '海賊王の旗の下に、仲間と大船団がかけつける。敵全体に光の大砲撃。生きている仲間が多いほど強く（4人なら1.9倍）、笑いころげた敵は動けない（ボスには効きにくい）。さらに、敵にランダムで4回、光の追い打ちをかける。', cast: '{a}「海賊王に、おれはなった！」水平線から、大船団があらわれた！', anim: 'nika_drum',
   },
 
   // ───────────── 伝説の超勇者（ロトの勇者＋スーパーサイヤ人3） ─────────────
@@ -70,7 +70,7 @@ export const PHANTOM_ABILITIES_A = {
   sh_gigaslash: {
     name: 'ギガスラッシュ・超', kana: 'ぎがすらっしゅちょう', kind: 'skill', job: 'super_hero', mp: 24, target: 'enemies',
     effect: { type: 'phys', mult: 2.7, element: 'bolt' },
-    desc: '雷をまとった大きな剣のひと回りで、敵全体を切りさく。雷のダメージ。', cast: '{a}のギガスラッシュ！雷の輪が、敵をなぎはらう！', anim: 'gigabreak',
+    desc: '雷をまとった大きな剣の一回りで、敵全体を切りさく。雷のダメージ。', cast: '{a}のギガスラッシュ！雷の輪が、敵をなぎはらう！', anim: 'gigabreak',
   },
   sh_aura: {
     name: '勇者の金色のオーラ', kana: 'ゆうしゃのこんじきのおーら', kind: 'skill', job: 'super_hero', mp: 24, target: 'allies', role: 'sup',
@@ -90,12 +90,12 @@ export const PHANTOM_ABILITIES_A = {
   sh_rengeki: {
     name: '雷の超連げき', kana: 'かみなりのちょうれんげき', kind: 'skill', job: 'super_hero', mp: 26, target: 'enemies',
     effect: { type: 'phys', mult: 0.84, hits: 7, random: true, element: 'bolt' },
-    desc: 'しゅん間移動しながら、雷のこぶしを敵にランダムで7回。雷のダメージ。', cast: '{a}の姿が、雷のように消えた…！', anim: 'punch_multi',
+    desc: '瞬間移動しながら、雷のこぶしを敵にランダムで7回。雷のダメージ。', cast: '{a}の姿が、雷のように消えた…！', anim: 'punch_multi',
   },
   super_hero_sig: {
     name: 'かめはめデイン', kana: 'かめはめでいん', kind: 'skill', job: 'super_hero', mp: 44, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.8, element: 'bolt', ignoreDef: 0.3, ki: 0.45 }, { type: 'phys', mult: 0.85, hits: 4, random: true, element: 'bolt', ignoreDef: 0.3 }] },
-    desc: '雷をまとったかめはめ波で、敵全体をなぎはらう。雷のダメージ。「気をためる」でためた気1だんかいごとに、敵全体への攻撃がとても強くなる（3だんかいで2.35倍。使うと気は0にもどる）。さらに、敵にランダムで4回、雷の追いうちをかける。', cast: '{a}「か…め…は…め…デイーーン！！」', anim: 'kamehameha',
+    desc: '雷をまとったかめはめ波で、敵全体をなぎはらう。雷のダメージ。「気をためる」でためた気1だんかいごとに、敵全体への攻撃がとても強くなる（3だんかいで2.35倍。使うと気は0にもどる）。さらに、敵にランダムで4回、雷の追い打ちをかける。', cast: '{a}「か…め…は…め…デイーーン！！」', anim: 'kamehameha',
   },
 
   // ───────────── 日の火影（日の呼吸の使い手＋七代目火影） ─────────────
@@ -122,12 +122,12 @@ export const PHANTOM_ABILITIES_A = {
   sk_ishi: {
     name: '日と火の意志', kana: 'ひとひのいし', kind: 'skill', job: 'sun_hokage', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'atk', mult: 1.4, dur: 45 }, { type: 'cure', statuses: STATUS_ALL }, { type: 'mpHeal', base: [4, 6] }] },
-    desc: '受けつがれる日と火の意志。仲間全員の攻撃力がとても上がり、悪いじょうたいも治って、MPも少し回復する。', cast: '{a}「あきらめるな！夜明けは、かならず来る！」', anim: 'warcry',
+    desc: '受け継がれる日と火の意志。仲間全員の攻撃力がとても上がり、悪いじょうたいも治って、MPも少し回復する。', cast: '{a}「あきらめるな！夜明けは、かならず来る！」', anim: 'warcry',
   },
   sk_bijuu: {
     name: '太陽のびじゅう玉', kana: 'たいようのびじゅうだま', kind: 'skill', job: 'sun_hokage', mp: 30, target: 'enemies', role: 'dmg',
     effect: { type: 'magic', element: 'fire', base: [260, 300], thr: 95 },
-    desc: 'きつねの力と日の呼吸を集めた、太陽のような玉で、敵全体をやきはらう。炎のダメージ。', cast: '{a}の前に、まっ赤な太陽の玉が生まれた…！', anim: 'blast2',
+    desc: 'きつねの力と日の呼吸を集めた、太陽のような玉で、敵全体をやきはらう。炎のダメージ。', cast: '{a}の前に、真っ赤な太陽の玉が生まれた…！', anim: 'blast2',
   },
   sk_kekkai: {
     name: '火影の炎の結界', kana: 'ほかげのほのおのけっかい', kind: 'skill', job: 'sun_hokage', mp: 20, target: 'allies', role: 'sup',
@@ -137,7 +137,7 @@ export const PHANTOM_ABILITIES_A = {
   sun_hokage_sig: {
     name: '影分身・ヒノカミ神楽', kana: 'かげぶんしんひのかみかぐら', kind: 'skill', job: 'sun_hokage', mp: 46, target: 'enemies', role: 'dmg',
     effect: { type: 'phys', mult: 0.7, hits: 3, random: true, element: 'fire', dance: 2, make: 4, consume: true },
-    desc: '影分身を4人いじょう出して、みんなでヒノカミ神楽をまう。自分は3回、分身は1人2回ずつ、敵にランダムで炎の太刀をあびせる（分身はまい終わると消える）。炎のダメージ。', cast: '{a}「影分身の術！…ヒノカミ神楽！」分身たちが、いっせいにまい始めた…！', anim: 'hinokami_sig',
+    desc: '影分身を4人以上出して、みんなでヒノカミ神楽をまう。自分は3回、分身は1人2回ずつ、敵にランダムで炎の太刀をあびせる（分身はまい終わると消える）。炎のダメージ。', cast: '{a}「影分身の術！…ヒノカミ神楽！」分身たちが、一斉にまい始めた…！', anim: 'hinokami_sig',
   },
 
   // ───────────── 天才しせつ管理者AI（天才しせつ管理者＋クリエイター） ─────────────
@@ -154,12 +154,12 @@ export const PHANTOM_ABILITIES_A = {
   fa_kuuchou: {
     name: 'AI全館空調', kana: 'えーあいぜんかんくうちょう', kind: 'skill', job: 'facility_ai', mp: 24, target: 'allies', role: 'heal', field: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [180, 220], thr: 80 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'AIが、一人一人にいちばん快てきな空気をとどける。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}は、全館の空気を一人ずつ最適にした！', anim: 'aircon',
+    desc: 'AIが、一人一人に一番快適な空気をとどける。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}は、全館の空気を一人ずつ最適にした！', anim: 'aircon',
   },
   fa_shohou: {
-    name: 'AIの処方せん', kana: 'えーあいのしょほうせん', kind: 'skill', job: 'facility_ai', mp: 22, target: 'allies', role: 'heal',
+    name: 'AIの処方箋', kana: 'えーあいのしょほうせん', kind: 'skill', job: 'facility_ai', mp: 22, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'regen', base: [18, 22], thr: 50, dur: 30 }, { type: 'mpHeal', base: [4, 6] }, { type: 'buff', stat: 'mag', mult: 1.35, dur: 45 }] },
-    desc: '仲間の体調を調べて、一人ずつにぴったりのお薬を出す。HPがしばらく少しずつ回復し、MPも回復して、魔力も上がる。', cast: '{a}「みなさんの処方せんです。お大事に」', anim: 'heal_dance',
+    desc: '仲間の体調を調べて、一人ずつにぴったりのお薬を出す。HPがしばらく少しずつ回復し、MPも回復して、魔力も上がる。', cast: '{a}「みなさんの処方箋です。お大事に」', anim: 'heal_dance',
   },
   fa_demand: {
     name: 'AIデマンド制御', kana: 'えーあいでまんどせいぎょ', kind: 'skill', job: 'facility_ai', mp: 20, target: 'enemies', role: 'sup',
@@ -179,6 +179,6 @@ export const PHANTOM_ABILITIES_A = {
   facility_ai_sig: {
     name: '全館完全最適化', kana: 'ぜんかんかんぜんさいてきか', kind: 'skill', job: 'facility_ai', mp: 46, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'ice', base: [270, 310], thr: 100 }, { type: 'magic', element: 'ice', base: [40, 45], thr: 100, r85aHits: 3 }, { type: 'heal', target: 'allies', base: [140, 170], thr: 70 }, { type: 'mpHeal', target: 'allies', base: [10, 14] }, { type: 'buff', target: 'allies', stats: ['atk', 'mag'], mult: 1.35, dur: 45 }] },
-    desc: '建物も仲間も、すべてを完全に最適化する。敵全体に冷たい風のダメージ（さらに、敵にランダムで3回、冷たい風で追いうちをかける）、仲間全員のHPとMPを回復して、攻撃力と魔力も上げる。', cast: '{a}「全館、完全最適化。…終わりました」', anim: 'aircon',
+    desc: '建物も仲間も、すべてを完全に最適化する。敵全体に冷たい風のダメージ（さらに、敵にランダムで3回、冷たい風で追い打ちをかける）、仲間全員のHPとMPを回復して、攻撃力と魔力も上げる。', cast: '{a}「全館、完全最適化。…終わりました」', anim: 'aircon',
   },
 };

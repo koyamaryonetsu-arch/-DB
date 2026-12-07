@@ -42,9 +42,9 @@ export const C11A_ABILITIES = {
   },
   // ── ながれぼしトビウオ ──
   m11a_tb_jump: {
-    name: 'ながれ星ジャンプ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、船のへりからとび上がって、{t}にとびかかった！', anim: 'c11a_jump',
-    desc: 'とび上がって、1人に大きなダメージ。',
+    name: '流れ星ジャンプ', kind: 'monster', mp: 2, target: 'enemy',
+    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、船のへりから飛び上がって、{t}にとびかかった！', anim: 'c11a_jump',
+    desc: '飛び上がって、1人に大きなダメージ。',
   },
   m11a_tb_splash: {
     name: 'しぶきの星', kind: 'monster', mp: 3, target: 'enemy',
@@ -93,7 +93,7 @@ export const C11A_ABILITIES = {
   m11a_ow_gaze: {
     name: 'ほしよみのひとみ', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'magic', base: [104, 118], thr: 99, element: 'dark' }, cast: '{a}の大きなひとみが、星のようにまたたいた！', anim: 'c11a_gaze',
-    desc: 'ふしぎなひとみで、敵みんなに闇のダメージ。',
+    desc: '不思議なひとみで、敵みんなに闇のダメージ。',
   },
 
   // ── 星座のけもの（あたま・むね・しっぽの 3つの 星）──
@@ -123,9 +123,9 @@ export const C11A_ABILITIES = {
     desc: 'しっぽをふりまわして、敵みんなにダメージ。',
   },
   m11b_dust: {
-    name: '星くずのふぶき', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [260, 280], thr: 99, element: 'light' }, cast: '{a}から、星くずが、ふぶきのようにふきつけた！', anim: 'c11b_dust',
-    desc: '星くずのふぶきで、敵みんなに光のダメージ。',
+    name: '星くずの吹雪', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'magic', base: [260, 280], thr: 99, element: 'light' }, cast: '{a}から、星くずが、吹雪のようにふきつけた！', anim: 'c11b_dust',
+    desc: '星くずの吹雪で、敵みんなに光のダメージ。',
   },
 
   // ── 幕の ボス: いかり船長 ──
@@ -141,13 +141,13 @@ export const C11A_ABILITIES = {
   },
   m11p_brag: {
     name: 'いばる', kind: 'monster', target: 'self',
-    effect: { type: 'c11aBrag' }, cast: '{a}「おれさまは、星の海いちばんの船長だぞ！」', anim: 'c11p_brag',
+    effect: { type: 'c11aBrag' }, cast: '{a}「おれさまは、星の海一番の船長だぞ！」', anim: 'c11p_brag',
     desc: 'むねをはって、いばっている。何もしない。',
   },
   m11p_throw: {
     name: '時計なげ', kind: 'monster', target: 'enemy',
     effect: { type: 'c11aThrow' }, cast: '{a}「そ、そんなもの、いらん！」', anim: 'c11p_throw',
-    desc: '目ざまし時計を、だれかに投げつける。',
+    desc: '目覚まし時計を、だれかに投げつける。',
   },
   m11p_anchor: {
     name: 'いかりなげ', kind: 'monster', target: 'enemy',
@@ -164,7 +164,7 @@ export const C11A_ABILITIES = {
   //   cmdOnly … 特技の 一覧には 出さない（コマンドの いちばん 上の「時計を投げる」から。client/battle.js）
   [TOKEI_NAGE]: {
     name: '時計を投げる', kind: 'skill', mp: 0, target: 'self', noAuto: true, cmdOnly: true,
-    effect: { type: 'c11aPass' }, cast: '{a}は、目ざまし時計を投げた！', anim: 'c11a_pass',
-    desc: '持っている目ざまし時計を、船長に投げ返す。',
+    effect: { type: 'c11aPass' }, cast: '{a}は、目覚まし時計を投げた！', anim: 'c11a_pass',
+    desc: '持っている目覚まし時計を、船長に投げ返す。',
   },
 };

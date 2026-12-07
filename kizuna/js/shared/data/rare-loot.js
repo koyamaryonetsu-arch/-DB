@@ -4,9 +4,9 @@
 //   ・ふつうの 魔物 … その地方に 合った 装備を まれに（REGION_RARE_N 体に 1体。第32回 500。loot.js）
 //   ・ひみつのダンジョン … ここだけの ★4〜★5（深いほど 強い。20階から。休み所の ごほうび・魔物・番人。data/secret.js・loot.js）
 //   ・店の 品は レア度なし（0）
-import { ITEMS, baseItemId } from './items.js?v=d60d64b3ee65';
-import { MONSTERS } from './monsters.js?v=d60d64b3ee65';
-import { RARITY_OVERRIDE, defaultRarity, starsFor, isShopGear } from './items-rare.js?v=d60d64b3ee65';
+import { ITEMS, baseItemId } from './items.js?v=5fb965d8d3bd';
+import { MONSTERS } from './monsters.js?v=5fb965d8d3bd';
+import { RARITY_OVERRIDE, defaultRarity, starsFor, isShopGear } from './items-rare.js?v=5fb965d8d3bd';
 
 export const RARITY_MAX = 5;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -31,8 +31,8 @@ export const isShopItem = (id) => isShopGear(ITEMS[baseItemId(id)]);
 
 // めずらしさの 文（説明に 出す。店の 品は ''）。ネタバレに ならない ように「どこで」だけ
 const SRC_TEXT = {
-  tm: '宝の洞窟でしか手に入らない', boss: 'ボスからしか手に入らない', region: '魔物がまれに落とす', sd: 'ひみつのダンジョンでしか手に入らない',
-  alchemy: 'れん金でしか作れない', reborn: 'ふつうには手に入らない', ruin: '神殿の宝箱でしか手に入らない', memory: '迷宮の宝箱でしか手に入らない',
+  tm: '宝の洞窟でしか手に入らない', boss: 'ボスからしか手に入らない', region: '魔物がまれに落とす', sd: '秘密のダンジョンでしか手に入らない',
+  alchemy: '錬金でしか作れない', reborn: 'ふつうには手に入らない', ruin: '神殿の宝箱でしか手に入らない', memory: '迷宮の宝箱でしか手に入らない',
   // 第5章 Step 6・7（items-earth.js）: 大地の神殿の 宝箱・ボスが まれに 落とす 品（ノクトの紋章）・みんなが くれる 品
   earth: '大地の神殿の宝箱でしか手に入らない', bossrare: 'ボスがまれに落とす', gift: 'たくされた品（ほかでは手に入らない）',
   // 第5章 Step 8（items-castle.js）: 影の城の 宝箱・3人の まぼろしが かならず 落とす 品
@@ -56,7 +56,7 @@ const SRC_TEXT = {
   // 第2部 第8章 第2幕（items-c8b.js）: よみの 海底神殿の 宝箱
   c8b: 'よみの海底神殿の宝箱でしか手に入らない',
   // 第2部 第8章 第3幕（items-c8c.js）: くろがねの 空中ようさいの 宝箱
-  c8c: 'くろがねの空中ようさいの宝箱でしか手に入らない',
+  c8c: 'くろがねの空中要塞の宝箱でしか手に入らない',
   // 第2部 第8章 第4幕（items-c8r.js）: 時のはざまの 宝箱
   c8r: '時のはざまの宝箱でしか手に入らない',
   // 第3部 第1章 第1幕（items-c9a.js）: 星ふるえの森・星の石の地下道の 宝箱
@@ -66,7 +66,7 @@ const SRC_TEXT = {
   // 第3部 第1章 第3幕（items-c9c.js）: 地下の川・さかさのピラミッドの 宝箱
   c9c: 'さかさのピラミッドの宝箱でしか手に入らない',
   // 第3部 第1章 第4幕（items-c9d.js）: ふたごの道の 宝箱
-  c9d: 'ふたごの道の宝箱でしか手に入らない',
+  c9d: '双子の道の宝箱でしか手に入らない',
   // 第3部 第2章 第1幕（items-c10a.js）: 古い 道・根の国の 宝箱
   c10r: '炎の山の下の古い道の宝箱でしか手に入らない',
   c10g: '根の国の宝箱でしか手に入らない',
@@ -83,7 +83,7 @@ const SRC_TEXT = {
   // 第3部 第3章 第2幕（items-c11b.js）: 月の都・名前の 塔の 宝箱
   c11b: '月の都の宝箱でしか手に入らない',
   // 第3部 第3章 第3幕（items-c11c.js）: はかりの 回ろうの 宝箱
-  c11c: 'はかりの回ろうの宝箱でしか手に入らない',
+  c11c: 'はかりの回廊の宝箱でしか手に入らない',
   // 第3部 第3章 第4幕（items-c11d.js）: かがやきの 塔の 宝箱
   c11d: 'かがやきの塔の宝箱でしか手に入らない',
   // 第37回 B: カジノの 景品（宝の地図の 段で ふえる）・すごろくの ゴールや 宝箱
@@ -99,7 +99,7 @@ export function rareWhereText(id) {
   const it = ITEMS[baseItemId(id)];
   if (!it || !EQUIP_TYPES.includes(it.type) || isShopGear(it)) return '';
   if (SRC_TEXT[it.src]) return SRC_TEXT[it.src];
-  if (it.forge) return 'ふしぎなかじで作る';
+  if (it.forge) return '不思議な鍛冶で作る';
   return '店では買えない';
 }
 

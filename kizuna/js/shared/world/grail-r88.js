@@ -4,10 +4,10 @@
 //   タリスマンは なくならない（引きかえ では ない）。聖はいを 持って いない 時だけ もらえる（売ったら また もらえる）
 //   「持って いる」は そろいの 数え方と 同じ（ふくろ・預かり所・装備。shared/gear-r88.js の ownedIds）
 //   セーブの 形は かえない（持ち物から いつでも 数える）
-import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
-import { addItem } from '../stats.js?v=d60d64b3ee65';
-import { ownedIds } from '../gear-r88.js?v=d60d64b3ee65';
-import { TALISMANS, HOLY_GRAIL } from '../data/items-r88-sailormoon.js?v=d60d64b3ee65';
+import { ITEMS } from '../data/items.js?v=5fb965d8d3bd';
+import { addItem } from '../stats.js?v=5fb965d8d3bd';
+import { ownedIds } from '../gear-r88.js?v=5fb965d8d3bd';
+import { TALISMANS, HOLY_GRAIL } from '../data/items-r88-sailormoon.js?v=5fb965d8d3bd';
 
 export const talismansOf = (c) => {
   const own = ownedIds(c);
@@ -31,12 +31,12 @@ async function altarTalk(run) {
   const note = (t) => ['say', null, t];
   const st = grailState(c);
   if (st === 'have') {
-    return run.runSteps([note('すきとおった水しょうの台だ。\n湖の水が、月の光のように、きらきらとうつっている。'), note(`${c.name}の${ITEMS[HOLY_GRAIL].name}が、やさしく光った。`)]);
+    return run.runSteps([note('すきとおった水晶の台だ。\n湖の水が、月の光のように、きらきらとうつっている。'), note(`${c.name}の${ITEMS[HOLY_GRAIL].name}が、やさしく光った。`)]);
   }
   if (st === 'lack') {
     const n = talismansOf(c).length;
     return run.runSteps([
-      note('すきとおった水しょうの台だ。\n3つのくぼみがあって、剣・鏡・玉の形がきざまれている。'),
+      note('すきとおった水晶の台だ。\n3つのくぼみがあって、剣・鏡・玉の形がきざまれている。'),
       note(n ? `${c.name}の持っているタリスマンが、${n}つ、かすかに光った。\n（タリスマン ${n}/3）` : '「3つのタリスマンが、ここでめぐりあう」と書いてある。'),
     ]);
   }
@@ -44,11 +44,11 @@ async function altarTalk(run) {
   run.world.sendSelf(s);
   run.world.markDirty();
   return run.runSteps([
-    note('すきとおった水しょうの台だ。\n持っている3つのタリスマンが、いっせいに光り始めた！'),
+    note('すきとおった水晶の台だ。\n持っている3つのタリスマンが、一斉に光り始めた！'),
     ['sfx', 'sparkle'], ['flash'],
     note('剣と鏡と玉の光が、台の上で1つになっていく…！\n光の中から、金色のさかずきがあらわれた！'),
     ['sfx', 'key'],
-    note(`${c.name}は、${ITEMS[HOLY_GRAIL].name}を手に入れた！\n（タリスマンは、そのまま手もとにのこった）`),
+    note(`${c.name}は、${ITEMS[HOLY_GRAIL].name}を手に入れた！\n（タリスマンは、そのまま手元にのこった）`),
   ]);
 }
 

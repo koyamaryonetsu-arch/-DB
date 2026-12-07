@@ -4,7 +4,7 @@
 export const ITEMS_CH4 = {
   sand_cloak: {
     name: '砂よけのマント', type: 'acc', rank: 6, bonus: { def: 6 }, resist: { blind: 0.5 }, price: 2200,
-    desc: '砂ばくの旅人がはおる、うすいマント。砂かけやマヌーサで、目をくらまされにくくなる。',
+    desc: '砂漠の旅人がはおる、うすいマント。砂かけやマヌーサで、目をくらまされにくくなる。',
   },
   // よろい大サソリが 落とす（Step 2）
   scorpion_brooch: {
@@ -14,17 +14,17 @@ export const ITEMS_CH4 = {
 
   // ───── ランク6「魔法」: 王都サファラの 武器と防具の店（Step 3）─────
   shamshir: { name: 'シャムシール', type: 'weapon', rank: 6, cat: 'sword', atk: 50, price: 3600, desc: '三日月のようにそった、砂の国の剣。軽くて、よく切れる。' },
-  battle_axe: { name: 'バトルアックス', type: 'weapon', rank: 6, cat: 'axe', atk: 57, bonus: { agi: -3 }, price: 3900, desc: '両がわに大きなはのついた、重いオノ。一撃が強い。' },
+  battle_axe: { name: 'バトルアックス', type: 'weapon', rank: 6, cat: 'axe', atk: 57, bonus: { agi: -3 }, price: 3900, desc: '両側に大きなはのついた、重いオノ。一撃が強い。' },
   jambiya: { name: 'ジャンビーヤ', type: 'weapon', rank: 6, cat: 'dagger', atk: 36, bonus: { agi: 5 }, price: 2700, desc: 'くの字にまがった、砂の国の短剣。素早くふるえる。' },
   sand_lance: { name: '砂竜のやり', type: 'weapon', rank: 6, cat: 'spear', atk: 46, price: 3400, desc: '砂竜のキバを先に付けた、長いやり。' },
-  tiger_claw: { name: 'タイガークロー', type: 'weapon', rank: 6, cat: 'claw', atk: 45, bonus: { agi: 3 }, price: 3300, desc: '砂ばくのトラのツメのように、するどいツメ。' },
-  snake_whip: { name: 'ヘビ皮のムチ', type: 'weapon', rank: 6, cat: 'whip', atk: 43, price: 3300, desc: '砂ばくの大ヘビの皮であんだ、長いムチ。' },
+  tiger_claw: { name: 'タイガークロー', type: 'weapon', rank: 6, cat: 'claw', atk: 45, bonus: { agi: 3 }, price: 3300, desc: '砂漠のトラのツメのように、するどいツメ。' },
+  snake_whip: { name: 'ヘビ皮のムチ', type: 'weapon', rank: 6, cat: 'whip', atk: 43, price: 3300, desc: '砂漠の大ヘビの皮であんだ、長いムチ。' },
   oasis_staff: { name: 'オアシスのつえ', type: 'weapon', rank: 6, cat: 'staff', atk: 18, bonus: { mag: 22, heal: 12 }, price: 3200, desc: 'オアシスの水のような、青い玉がついたつえ。呪文の力が上がる。' },
   sandwind_fan: { name: '砂風のおうぎ', type: 'weapon', rank: 6, cat: 'fan', atk: 33, bonus: { agi: 8 }, price: 2900, desc: 'ふると、さらさらと砂の音がする、まいのおうぎ。' },
   crescent_boomerang: { name: '三日月のブーメラン', type: 'weapon', rank: 6, cat: 'boomerang', atk: 32, price: 3400, desc: '三日月の形をした、よく飛ぶブーメラン。' },
   palm_bat: { name: 'ヤシの木のバット', type: 'weapon', rank: 6, cat: 'bat', atk: 48, bonus: { agi: 2 }, price: 3300, desc: '大きなヤシの木からけずり出した、よくしなるバット。' },
   sand_mail: { name: '砂のよろい', type: 'armor', rank: 6, armorType: 'heavy', def: 46, bonus: { agi: -2 }, resist: { blind: 0.8 }, price: 3900, desc: '砂色の金属でできた、かたいよろい。砂かけに少し強い。' },
-  desert_garb: { name: '砂の衣', type: 'armor', rank: 6, armorType: 'cloth', def: 27, resist: { blind: 0.8 }, price: 2800, desc: '砂ばくの旅人が着る、うすい衣。だれでも装備でき、砂かけに少し強い。' },
+  desert_garb: { name: '砂の衣', type: 'armor', rank: 6, armorType: 'cloth', def: 27, resist: { blind: 0.8 }, price: 2800, desc: '砂漠の旅人が着る、うすい衣。だれでも装備でき、砂かけに少し強い。' },
   moon_robe: { name: '月のローブ', type: 'armor', rank: 6, armorType: 'robe', def: 30, bonus: { mag: 7, heal: 6 }, price: 3200, desc: '月の光のように白いローブ。魔力が上がる。' },
   sandstorm_gi: { name: '砂嵐の道着', type: 'armor', rank: 6, armorType: 'gi', def: 33, bonus: { agi: 8 }, price: 3200, desc: '砂嵐の中でも動きやすい道着。' },
   crescent_shield: { name: '三日月のたて', type: 'shield', rank: 6, def: 27, price: 2900, desc: '三日月のかざりがついた、金属のたて。' },
@@ -45,12 +45,12 @@ export const ITEMS_CH4 = {
   // のろいの宝（4階の かくしべや）: とても 強いが、とると ピラミッドの 外に 出るまで 魔物が ふえる（world/pyramid.js）
   royal_gold_sword: {
     name: '王家の黄金の剣', type: 'weapon', rank: 7, star: true, cat: 'sword', atk: 64, price: 0, sell: 2400,
-    desc: 'ピラミッドのかくしべやにねむっていた、のろいの宝。とても強い剣だが、ぬいた者のまわりに、ピラミッドの魔物がよってくるという。（のろいは、ピラミッドの外に出るととける）',
+    desc: 'ピラミッドのかくしべやにねむっていた、呪いの宝。とても強い剣だが、ぬいた者のまわりに、ピラミッドの魔物がよってくるという。（呪いは、ピラミッドの外に出るととける）',
   },
   // ミイラの王アンクが 落とす（ボスの 品。1人 1つ）
   royal_bracelet: {
-    name: '王家のうでわ', type: 'acc', rank: 6, unique: true, bonus: { def: 10, mag: 10 }, resist: { paralyze: 0.5, blind: 0.6 }, price: 0, sell: 900,
-    desc: 'ミイラの王アンクが身につけていた、金のうでわ。守りと魔力が上がり、マヒとマヌーサにかかりにくくなる。',
+    name: '王家の腕輪', type: 'acc', rank: 6, unique: true, bonus: { def: 10, mag: 10 }, resist: { paralyze: 0.5, blind: 0.6 }, price: 0, sell: 900,
+    desc: 'ミイラの王アンクが身につけていた、金の腕輪。守りと魔力が上がり、マヒとマヌーサにかかりにくくなる。',
   },
 
   // ───── 夜の 宮殿（Step 5）─────
@@ -68,7 +68,7 @@ export const ITEMS_CH4 = {
   // （みんなの MPを 少し 回復。shared/battle-ch4.js の equipUse）
   majin_lamp: {
     name: '魔神のランプ', type: 'acc', rank: 6, unique: true, bonus: { mag: 8, def: 6 }, resist: { blind: 0.7 }, price: 0, sell: 1000,
-    equipUse: { base: [16, 24], msg: 'ランプから、青いけむりがふき出した…！\nみんなの体に、ふしぎな力がしみこんでいく！' },
+    equipUse: { base: [16, 24], msg: 'ランプから、青いけむりが吹き出した…！\nみんなの体に、不思議な力がしみこんでいく！' },
     desc: '砂の魔神ザイードがのこした、古い金のランプ。装備していると、戦いの「道具」から使えて、みんなのMPを少し回復する（1回の戦いで1回）。魔力と守りも上がる。',
   },
 
@@ -108,8 +108,8 @@ export const ITEMS_CH4 = {
   platinum_boomerang: { name: 'プラチナブーメラン', type: 'weapon', rank: 7, cat: 'boomerang', atk: 39, price: 6000, desc: 'プラチナでできた、よく飛ぶブーメラン。' },
   anchor_bat: { name: 'いかりのバット', type: 'weapon', rank: 7, cat: 'bat', atk: 58, bonus: { agi: 2 }, price: 5900, desc: '船のいかりの形をした、重いバット。' },
   platinum_mail: { name: 'プラチナメイル', type: 'armor', rank: 7, armorType: 'heavy', def: 56, bonus: { agi: -2 }, price: 6900, desc: '白銀にかがやくプラチナのよろい。' },
-  pearl_robe: { name: 'しんじゅのローブ', type: 'armor', rank: 7, armorType: 'robe', def: 37, bonus: { mag: 9, heal: 8 }, price: 5600, desc: 'しんじゅのつぶをぬいこんだローブ。魔力が上がる。' },
-  stream_gi: { name: '水流の道着', type: 'armor', rank: 7, armorType: 'gi', def: 40, bonus: { agi: 10 }, price: 5600, desc: '水の流れのもようの道着。とても動きやすい。' },
+  pearl_robe: { name: 'しんじゅのローブ', type: 'armor', rank: 7, armorType: 'robe', def: 37, bonus: { mag: 9, heal: 8 }, price: 5600, desc: '真珠のつぶをぬいこんだローブ。魔力が上がる。' },
+  stream_gi: { name: '水流の道着', type: 'armor', rank: 7, armorType: 'gi', def: 40, bonus: { agi: 10 }, price: 5600, desc: '水の流れの模様の道着。とても動きやすい。' },
   platinum_shield: { name: 'プラチナシールド', type: 'shield', rank: 7, def: 33, price: 5200, desc: 'プラチナの大きなたて。' },
   platinum_helm: { name: 'プラチナヘルム', type: 'head', rank: 7, helm: true, def: 20, price: 4200, desc: 'プラチナのかぶと。戦士などが装備できる。' },
   pirate_hat: { name: '海賊のぼうし', type: 'head', rank: 7, def: 13, bonus: { agi: 2 }, resist: { blind: 0.9 }, price: 2600, desc: '砂の海賊がかぶる、つばの広いぼうし。だれでも装備できる。' },
@@ -148,7 +148,7 @@ export const SHOPS_CH4 = {
     name: 'ハミルのよろず屋',
     kind: 'general',
     keeper: 'よろず屋のおじさん',
-    hello: 'いらっしゃい。水がへって、品物も少なくなっちまったが…\n砂ばくの旅のそなえなら、ここでそろうよ。',
+    hello: 'いらっしゃい。水がへって、品物も少なくなっちまったが…\n砂漠の旅のそなえなら、ここでそろうよ。',
     items: ['herb', 'antidote', 'moonherb', 'holy_water', 'return_wing', 'guide_thread', 'sand_cloak'],
   },
   // 王都サファラ（Step 3）: 武器と防具の店（ランク6）・市場の 道具屋の 屋台
@@ -163,7 +163,7 @@ export const SHOPS_CH4 = {
     name: 'サファラの防具屋',
     kind: 'armor',
     keeper: '防具屋のおねえさん',
-    hello: 'いらっしゃいませ。\n砂ばくの旅には、砂に強い防具がおすすめよ。\nどれになさいます？',
+    hello: 'いらっしゃいませ。\n砂漠の旅には、砂に強い防具がおすすめよ。\nどれになさいます？',
     items: ['sand_mail', 'desert_garb', 'moon_robe', 'sandstorm_gi', 'crescent_shield', 'sand_helm', 'turban', 'sand_cloak'],
   },
   safara_item: {

@@ -58,7 +58,7 @@ export const MONSTERS_R23 = {
     name: 'つららソウ', lv: 20, hp: 140, mp: 40, str: 56, def: 40, agi: 24, mag: 50, exp: 86, gold: 44,
     race: 'plant', size: 'm', resist: { ice: 0.3, fire: 1.6, wind: 0.8 }, drops: { common: ['moonherb', 10], rare: ['seed_mag', 144] },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'm_ice_bloom' }, { w: 1, id: 'hyado' }],
-    desc: '雪の下でさく、つららの花びらの植物。こおった花びらを、ふぶきのようにまき散らす。',
+    desc: '雪の下でさく、つららの花びらの植物。こおった花びらを、吹雪のようにまき散らす。',
   },
   hoseki_game: {
     name: 'ほうせきガメ', lv: 23, hp: 230, mp: 20, str: 70, def: 76, agi: 16, mag: 36, exp: 128, gold: 90,
@@ -84,19 +84,19 @@ export const MONSTERS_R23 = {
     name: 'さけびマンドラ', lv: 16, hp: 120, mp: 40, str: 50, def: 36, agi: 30, mag: 40, exp: 0, gold: 0, breedOnly: true,
     race: 'plant', size: 's', resist: { fire: 1.4, wind: 0.8, sleep: 0.3, confuse: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_scream' }],
-    desc: '土の中からぬけ出した、根っこの魔物。大声でさけんで、相手の体をしびれさせる。',
+    desc: '土の中から抜け出した、根っこの魔物。大声でさけんで、相手の体をしびれさせる。',
   },
   kiraboshi: {
     name: 'きらぼし', lv: 18, hp: 110, mp: 70, str: 40, def: 36, agi: 50, mag: 56, exp: 0, gold: 0, breedOnly: true,
     race: 'spirit', size: 's', flying: true, resist: { light: 0.3, dark: 1.5, ice: 0.8 },
     actions: [{ w: 2, id: 'm_star_dust' }, { w: 1, id: 'attack' }],
-    desc: '流れ星のかけらから生まれた、小さな星のせいれい。きらきらの粉をまいて、闇をはらう。',
+    desc: '流れ星のかけらから生まれた、小さな星の精霊。きらきらの粉をまいて、闇をはらう。',
   },
   mimic: {
     name: 'ばけばこ', lv: 19, hp: 150, mp: 40, str: 66, def: 52, agi: 34, mag: 40, exp: 0, gold: 0, breedOnly: true,
     race: 'material', size: 'm', resist: { light: 1.3, dark: 0.6, poison: 0, sleep: 0.3, confuse: 0.3 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'm_mimic_bite' }, { w: 1, id: 'm_pot_suck' }],
-    desc: '宝箱のふりをして、旅人を待ちぶせる魔物。ふたの中には、するどいキバがならんでいる。',
+    desc: '宝箱のふりをして、旅人を待ち伏せる魔物。ふたの中には、するどいキバがならんでいる。',
   },
   pururin_tower: {
     name: 'ぷるりんタワー', lv: 20, hp: 230, mp: 30, str: 62, def: 48, agi: 20, mag: 30, exp: 0, gold: 0, breedOnly: true,
@@ -120,13 +120,13 @@ export const MONSTERS_R23 = {
     name: 'ガーゴイル', lv: 24, hp: 210, mp: 30, str: 76, def: 60, agi: 44, mag: 40, exp: 0, gold: 0, breedOnly: true,
     race: 'demon', size: 'm', flying: true, resist: { dark: 0.5, light: 1.4, blast: 1.2, poison: 0, paralyze: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_stone_wing' }],
-    desc: '神殿の屋根を守っていた石の悪魔。夜になると動き出し、石のつばさで急降下する。',
+    desc: '神殿の屋根を守っていた石の悪魔。夜になると動き出し、石の翼で急降下する。',
   },
   aurora_spirit: {
     name: 'オーロラの精', lv: 27, hp: 200, mp: 120, str: 60, def: 50, agi: 60, mag: 90, exp: 0, gold: 0, breedOnly: true,
     race: 'spirit', size: 'm', flying: true, resist: { ice: 0.3, bolt: 0.6, fire: 1.3, dark: 1.3 },
     actions: [{ w: 2, id: 'm_aurora' }, { w: 1, id: 'attack' }],
-    desc: '北の夜空をまう、オーロラのせいれい。七色の光のカーテンで、すべてをこおらせる。',
+    desc: '北の夜空をまう、オーロラの精霊。七色の光のカーテンで、すべてをこおらせる。',
   },
   bone_dragon: {
     name: 'ほねドラゴン', lv: 30, hp: 300, mp: 40, str: 92, def: 64, agi: 34, mag: 50, exp: 0, gold: 0, breedOnly: true,
@@ -144,7 +144,7 @@ export const MONSTERS_R23 = {
     name: 'ぎんいろキング', lv: 32, hp: 120, mp: 60, str: 90, def: 255, agi: 60, mag: 60, exp: 0, gold: 0, breedOnly: true,
     race: 'slime', size: 'l', resist: { fire: 0, ice: 0, wind: 0, blast: 0, bolt: 0, light: 0, dark: 0, sleep: 0, poison: 0, confuse: 0 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_silver_flash' }],
-    desc: '銀色にかがやく、大きなぷるりんの王さま。とても固く、どんな呪文もはね返しそう。',
+    desc: '銀色にかがやく、大きなぷるりんの王様。とても固く、どんな呪文も跳ね返しそう。',
   },
   elder_treant: {
     name: '長老トレント', lv: 32, hp: 360, mp: 80, str: 90, def: 80, agi: 20, mag: 70, exp: 0, gold: 0, breedOnly: true,
@@ -174,7 +174,7 @@ export const MONSTERS_R23 = {
     name: 'いかずちドラゴン', lv: 38, hp: 420, mp: 80, str: 110, def: 80, agi: 50, mag: 80, exp: 0, gold: 0, breedOnly: true,
     race: 'dragon', size: 'l', resist: { bolt: 0.2, wind: 0.6, fire: 0.7, ice: 1.2, paralyze: 0.2, sleep: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'm_thunder_breath' }],
-    desc: '雷雲をまとう、大きな青い竜。つばさを広げると、空いっぱいにいなずまが走る。',
+    desc: '雷雲をまとう、大きな青い竜。翼を広げると、空いっぱいに稲妻が走る。',
   },
 };
 
@@ -227,7 +227,7 @@ export const FRIENDS_R23 = {
     growth: { hp: 1.15, mp: 0.7, str: 0.95, def: 1.4, agi: 0.6, mag: 0.8, heal: 0.8 },
     learn: [[1, 'm_shell_spin'], [4, 'm_shell_guard'], [8, 'm_splash'], [12, 'sukuruto'], [16, 'm_tidal'], [21, 'gd_wall']],
     gear: { weapons: [], head: false },
-    note: '固い貝がらの中に入って身を守る。水の技も使う。',
+    note: '固い貝殻の中に入って身を守る。水の技も使う。',
   },
   tsurara_sou: {
     rate: 1 / 14, names: ['ヒョウカ', 'ユキバナ', 'こおりばな', 'ツララ'],
@@ -266,7 +266,7 @@ export const FRIENDS_R23 = {
     rate: 0, breedOnly: true, names: ['キラリ', 'ほしこ', 'スピカ', 'ながれぼし'],
     growth: { hp: 0.85, mp: 1.25, str: 0.7, def: 0.85, agi: 1.3, mag: 1.3, heal: 1.1 },
     learn: [[1, 'm_star_dust'], [4, 'hoimi'], [8, 'piorimu'], [12, 'io'], [16, 'behoimi'], [20, 'iora'], [26, 'm_star_breath']],
-    note: '星のせいれい。光の技と回復の呪文を覚える。',
+    note: '星の精霊。光の技と回復の呪文を覚える。',
   },
   mimic: {
     rate: 0, breedOnly: true, names: ['バケバコ', 'たからん', 'パクパク', 'ミミ'],
@@ -329,7 +329,7 @@ export const FRIENDS_R23 = {
     learn: [[1, 'm_king_press'], [4, 'merami'], [8, 'm_silver_flash'], [13, 'behoimi'], [18, 'iora'], [24, 'sg_behoma'], [30, 'merazoma']],
     resist: { sleep: 0.5, poison: 0.3, confuse: 0.5, paralyze: 0.5 },
     gear: { head: false },
-    note: '銀色の王さま。とても固くて素早い。',
+    note: '銀色の王様。とても固くて素早い。',
   },
   elder_treant: {
     rate: 0, breedOnly: true, recipeOnly: true, names: ['ちょうろう', 'オオキ', 'モリノヌシ', 'じゅかい'],
@@ -441,8 +441,8 @@ export const R23_ABILITIES = {
   },
   m_tower_crash: {
     name: 'タワーくずし', kana: 'たわーくずし', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'phys', mult: 1.05 }, cast: '{a}はぐらりとかたむいて、敵みんなの上にくずれ落ちた！', anim: 'quake',
-    desc: 'タワーごとくずれ落ちて、敵みんなにのしかかる。',
+    effect: { type: 'phys', mult: 1.05 }, cast: '{a}はぐらりとかたむいて、敵みんなの上に崩れ落ちた！', anim: 'quake',
+    desc: 'タワーごと崩れ落ちて、敵みんなにのしかかる。',
   },
   m_silver_flash: {
     name: '銀のきらめき', kana: 'ぎんのきらめき', kind: 'monster', mp: 12, target: 'enemies',
@@ -450,7 +450,7 @@ export const R23_ABILITIES = {
     desc: '銀色のかがやきで、敵みんなに光のダメージ。',
   },
   m_scream: {
-    name: 'さけび声', kana: 'さけびごえ', kind: 'monster', mp: 5, target: 'enemies',
+    name: '叫び声', kana: 'さけびごえ', kind: 'monster', mp: 5, target: 'enemies',
     effect: { type: 'status', status: 'paralyze', chance: 0.2, turns: [1, 2] }, cast: '{a}は耳をつんざく大声でさけんだ！', anim: 'warcry',
     desc: '大声でさけび、敵みんなをマヒさせることがある。',
   },
@@ -470,9 +470,9 @@ export const R23_ABILITIES = {
     desc: 'きらきらの星くずで、敵みんなに光のダメージ。',
   },
   m_stone_wing: {
-    name: '石のつばさ', kana: 'いしのつばさ', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'phys', mult: 1.6, acc: 0.9 }, cast: '{a}は空高くまい上がり、石のつばさで急降下した！', anim: 'gigabreak',
-    desc: '急降下して、石のつばさでたたきつける。少し外れやすい。',
+    name: '石の翼', kana: 'いしのつばさ', kind: 'monster', mp: 4, target: 'enemy',
+    effect: { type: 'phys', mult: 1.6, acc: 0.9 }, cast: '{a}は空高く舞い上がり、石の翼で急降下した！', anim: 'gigabreak',
+    desc: '急降下して、石の翼でたたきつける。少し外れやすい。',
   },
   m_arcane_burst: {
     name: '闇の大魔道', kana: 'やみのだいまどう', kind: 'monster', mp: 14, target: 'enemies',
@@ -496,7 +496,7 @@ export const R23_ABILITIES = {
   },
   m_gold_punch: {
     name: '黄金のこぶし', kana: 'おうごんのこぶし', kind: 'monster', mp: 6, target: 'enemy',
-    effect: { type: 'phys', mult: 2.0, acc: 0.9 }, cast: '{a}は黄金のこぶしを、思いきりふり下ろした！', anim: 'slash_heavy',
+    effect: { type: 'phys', mult: 2.0, acc: 0.9 }, cast: '{a}は黄金のこぶしを、思い切りふり下ろした！', anim: 'slash_heavy',
     desc: '黄金のこぶしで、敵1体に大ダメージ。少し外れやすい。',
   },
   m_fairy_breath: {
@@ -506,11 +506,11 @@ export const R23_ABILITIES = {
   },
   m_thunder_breath: {
     name: 'いかずちの息', kana: 'いかずちのいき', kind: 'monster', mp: 16, target: 'enemies',
-    effect: { type: 'magic', element: 'bolt', base: [84, 102], thr: 30, breath: true }, cast: '{a}はいかずちの息をはいた！空がまっ白に光る！', anim: 'bolt2',
-    desc: 'いなずまの息で、敵みんなに雷の大ダメージ。',
+    effect: { type: 'magic', element: 'bolt', base: [84, 102], thr: 30, breath: true }, cast: '{a}はいかずちの息をはいた！空が真っ白に光る！', anim: 'bolt2',
+    desc: '稲妻の息で、敵みんなに雷の大ダメージ。',
   },
   m_pegasus_wing: {
-    name: '天馬のつばさ', kana: 'てんまのつばさ', kind: 'monster', mp: 12, target: 'enemies',
+    name: '天馬の翼', kana: 'てんまのつばさ', kind: 'monster', mp: 12, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [58, 72], thr: 99 }, cast: '{a}が大きくはばたくと、つむじ風がまき起こった！', anim: 'wind2',
     desc: '大きなつばさで風を起こし、敵みんなに風のダメージ。',
   },

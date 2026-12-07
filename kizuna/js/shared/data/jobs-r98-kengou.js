@@ -12,18 +12,18 @@ const SWORD = ['sword']; // 条件の タグ（剣の 技。名前に 剣・斬�
 
 export const KIZUNA_KENGOU = {
   job: {
-    id: 'tenka_kengou', name: '天下無そうの剣ごう', kana: 'てんかむそうのけんごう', short: '剣ごう', tier: 4, req: ['ryujin_samurai', 'hiten'], family: 'phys', color: '#2a8ac8',
-    desc: '7つの玉を1本の刀にやどし、神のような速さでふるう剣ごう。竜神けんのサムライと飛天御剣流けい承者をきわめ、剣と雷の技をたくさん使った者だけがなれる。弱点をつくと、目にもとまらないもう一太刀が出る。',
+    id: 'tenka_kengou', name: '天下無双の剣豪', kana: 'てんかむそうのけんごう', short: '剣豪', tier: 4, req: ['ryujin_samurai', 'hiten'], family: 'phys', color: '#2a8ac8',
+    desc: '7つの玉を1本の刀にやどし、神のような速さでふるう剣豪。竜神けんのサムライと飛天御剣流継承者をきわめ、剣と雷の技をたくさん使った者だけがなれる。弱点をつくと、目にもとまらないもう一太刀が出る。',
     mods: { hp: 2.05, mp: 1.55, str: 1.75, def: 1.75, agi: 1.7, mag: 0.9, heal: 1.15 },
     weapons: ['sword', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi', 'robe'], helm: false,
     perLv: { str: 1.5, agi: 1.5, hp: 0.5 },
     learn: [[1, 'kg_shinsoku'], [2, 'kg_tamagae'], [3, 'kg_futatachi'], [4, 'kg_mantle'], [5, 'kg_tatsumaki'], [6, 'kg_yomi'], [7, 'kg_ikari'], [8, 'kg_kuzuryu'], [10, 'tenka_kengou_sig']],
   },
   phantom: {
-    name: '天下無そうの剣ごう', masters: ['ryujin_samurai', 'hiten'],
+    name: '天下無双の剣豪', masters: ['ryujin_samurai', 'hiten'],
     conds: [{ use: ['sword'], goal: 1000, text: '剣の技を1000回使う' }, { use: ['bolt'], goal: 300, text: '雷の技を300回使う' }, { stat: 'crit', goal: 300, text: '会心の一撃を300回出す' }],
   },
-  hint: '7つの玉をそろえたサムライと、飛天御剣流のおく義を受けついだ剣士。2人の道をきわめた者は、どんな敵の弱点も、目にもとまらない速さで切れるらしい…',
+  hint: '7つの玉をそろえたサムライと、飛天御剣流の奥義を受け継いだ剣士。2人の道をきわめた者は、どんな敵の弱点も、目にもとまらない速さで切れるらしい…',
 
   // 技（MP は 幻の 技なので 0.65倍で 使う）
   abilities: {
@@ -46,7 +46,7 @@ export const KIZUNA_KENGOU = {
     kg_ikari: {
       name: '雷神の神速ぎり', kana: 'らいじんのしんそくぎり', kind: 'skill', job: 'tenka_kengou', mp: 20, target: 'enemies', phantomTags: SWORD,
       effect: { type: 'phys', mult: 1.6, element: 'bolt', yb: 'fix', thunderMult: 1.5 },
-      desc: '雷神のいかりを刀にまとって、雷のような速さで敵全体を切りぬける。雷のダメージ。味方の雷の天気だと、1.5倍になる。', cast: '{a}「雷神よ、刀に力を！」', anim: 'r82b_bolt',
+      desc: '雷神のいかりを刀にまとって、雷のような速さで敵全体を切り抜ける。雷のダメージ。味方の雷の天気だと、1.5倍になる。', cast: '{a}「雷神よ、刀に力を！」', anim: 'r82b_bolt',
     },
     // ── 飛天御剣流けい承者から（神速・マント・先読み・九頭竜）──
     kg_shinsoku: {
@@ -67,7 +67,7 @@ export const KIZUNA_KENGOU = {
     kg_kuzuryu: {
       name: '九頭竜閃・玉', kana: 'くずりゅうせんたま', kind: 'skill', job: 'tenka_kengou', mp: 24, target: 'enemy', phantomTags: SWORD,
       effect: { type: 'phys', mult: 0.42, hits: 9, yb: 'tama' },
-      desc: '9つの方向から、同時に打ちこむ大技。敵1体を9回切る。今の玉の属性のダメージ。', cast: '{a}の飛天御剣流！九頭竜閃！', anim: 'himura_sig',
+      desc: '9つの方向から、同時に打ち込む大技。敵1体を9回切る。今の玉の属性のダメージ。', cast: '{a}の飛天御剣流！九頭竜閃！', anim: 'himura_sig',
     },
     // ── かけ合わせの 技（看板）: 7つの 玉を 神速で はめかえて 切る。弱点の 玉で 切ると 強く、弱点に 当たれば はやい もう 一太刀 ──
     tenka_kengou_sig: {
@@ -81,14 +81,14 @@ export const KIZUNA_KENGOU = {
       hi_kengou: {
         name: '竜のひらめき・二の太刀', kana: 'りゅうのひらめきにのたち', kind: 'skill', job: 'tenka_kengou', hirameki: true, mp: 22, target: 'enemies', phantomTags: SWORD,
         effect: { type: 'phys', mult: 1.7, yb: 'tama', weakSlash: 0.8, weakAtb: 40 },
-        desc: '今の玉の力で、敵全体を神速で切りぬける。今の玉の属性のダメージ。弱点の敵がいると、すかさずはやいもう一太刀が出る。', cast: '{a}の剣が、竜のようにひらめいた！', anim: 'kizuna_issen',
+        desc: '今の玉の力で、敵全体を神速で切り抜ける。今の玉の属性のダメージ。弱点の敵がいると、すかさずはやいもう一太刀が出る。', cast: '{a}の剣が、竜のようにひらめいた！', anim: 'kizuna_issen',
       },
     },
     conds: { hi_kengou: { from: { kg_shinsoku: 10, kg_futatachi: 6 } } },
   },
   tags: ['sword', 'bolt', 'wind', 'master'], // 剣・雷神・竜巻閃・2つの 道を きわめた（剣の 組は 第98回の わりふりで K2班が この 1つだけ）
   say: '「玉も剣も、目にもとまらないぞ！」',
-  trial: '弱いところを見ぬく目こそ、いちばんの剣だ。',
+  trial: '弱いところを見抜く目こそ、一番の剣だ。',
   vehicle: { id: 'tenkakeru_ryu', v: { name: '七つ玉の天かける竜', price: 28500, jobs: ['tenka_kengou'], phantom: true, desc: '白と青の長い体の竜。まわりを7つの玉がくるくる回り、さくらの花びらをまきあげて、空をかける。' } },
   // 職業の試練の まぼろしの 強さ（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均）
   trialAdj: [0.98, 0.84, 1.11],

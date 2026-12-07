@@ -17,7 +17,7 @@ export const FRIENDS_C8A = {
     growth: { hp: 1.05, mp: 0.55, str: 1.25, def: 1.05, agi: 0.95, mag: 0.55, heal: 0.5 },
     learn: [[1, 'm_swing'], [4, 'm8n_pg_slash'], [9, 'sukara'], [14, 'm8n_pg_rush'], [20, 'm8n_pg_guard']],
     gear: { weapons: ['sword'], armor: ['heavy', 'cloth'], shield: true, head: 'helm' },
-    note: '大臣にあやつられていた、王宮の衛兵。仲間になると、夜も目をこすりながら、みんなのねどこを見はってくれる。',
+    note: '大臣にあやつられていた、王宮の衛兵。仲間になると、夜も目をこすりながら、みんなのねどこを見張ってくれる。',
   },
   // 植物 E（1/11）
   sanbo: {
@@ -33,7 +33,7 @@ export const FRIENDS_C8A = {
     growth: { hp: 1.0, mp: 0.6, str: 1.2, def: 0.95, agi: 1.15, mag: 0.6, heal: 0.5 },
     learn: [[1, 'm_bite'], [4, 'm8n_cb_bite'], [9, 'baikiruto'], [14, 'm8n_cb_jump'], [20, 'm8n_cb_glare']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'つぼの中からとび出すへび。仲間になると、お気に入りのつぼの中で、まるくなってねむる。',
+    note: 'つぼの中から飛び出すへび。仲間になると、お気に入りのつぼの中で、まるくなってねむる。',
   },
   // せいれい C（1/16）
   lamp_smoke: {
@@ -49,7 +49,7 @@ export const FRIENDS_C8A = {
     growth: { hp: 0.95, mp: 0.95, str: 1.1, def: 1.2, agi: 1.15, mag: 1.0, heal: 0.6 },
     learn: [[1, 'm_bite'], [4, 'm8n_ms_beam'], [9, 'sukara'], [14, 'm8n_ms_split'], [20, 'm8n_ms_shine']],
     gear: { weapons: [], armor: ['heavy'], shield: false, head: false },
-    note: '月の光で銀色にかがやくスカラベ。仲間になると、まい晩、2つにわれて、どちらが先に帰るか、きょうそうしている。',
+    note: '月の光で銀色にかがやくスカラベ。仲間になると、毎晩、2つにわれて、どちらが先に帰るか、きょうそうしている。',
   },
 };
 

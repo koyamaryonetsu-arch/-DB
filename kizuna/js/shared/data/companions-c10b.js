@@ -20,7 +20,7 @@ export const FRIENDS_C10B = {
     growth: { hp: 1.2, mp: 0.5, str: 1.2, def: 1.35, agi: 0.75, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm10b_cr_pinch'], [9, 'sukara'], [14, 'm10b_cr_guard'], [20, 'm10b_cr_sand']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'うら砂ガニ。仲間になると、砂の中から、きれいな貝がらをさがしてくれる。',
+    note: 'うら砂ガニ。仲間になると、砂の中から、きれいな貝殻をさがしてくれる。',
   },
   c10b_fish: {
     rate: 1 / 14, mix: ['dragon'], names: ['シズクン', 'ピチャ', 'ウオスケ', 'プカリ'],
@@ -41,7 +41,7 @@ export const FRIENDS_C10B = {
     growth: { hp: 1.0, mp: 1.0, str: 1.15, def: 0.95, agi: 1.3, mag: 0.8, heal: 0.6 },
     learn: [[1, 'm_bite'], [4, 'm10b_ow_claw'], [9, 'baikiruto'], [14, 'm10b_ow_glare'], [20, 'm10b_ow_blow']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'つららフクロウ。仲間になると、夜のあいだ、ずっと見はりをしてくれる。',
+    note: 'つららフクロウ。仲間になると、夜のあいだ、ずっと見張りをしてくれる。',
   },
   c10b_wolf: {
     rank: 'D', rate: 1 / 24, mix: ['dragon'], names: ['ユキアカリ', 'ツキゲ', 'シロガネ', 'ハヤテ'],

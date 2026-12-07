@@ -3,11 +3,11 @@
 //   まねられて いる 人の まどに「まねられている」の しるし（noctoMarks）。まねた ときは 短い バナー
 // ・きずなくだき: 前ぶれの 間は 影の まわりに むらさきの わ（noctoDraw）と バナー。よやくを くだかれた・守りぬいた ときも バナー
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音
-import { heroCanvas } from './render/hero.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
-import { equipKey } from './render/chars.js?v=d60d64b3ee65';
-import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=d60d64b3ee65';
-import { el } from './ui/dom.js?v=d60d64b3ee65';
+import { heroCanvas } from './render/hero.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
+import { equipKey } from './render/chars.js?v=5fb965d8d3bd';
+import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=5fb965d8d3bd';
+import { el } from './ui/dom.js?v=5fb965d8d3bd';
 
 const NOCTO = 'nocto_shadow';
 export const NOCTO_SCREEN_ANIMS = ['ns_dark', 'ns_bond_break', 'soul_chill', 'soul_joy', 'homun_blades', 'stardust_shine', 'owl_wind', 'agent_smoke', 'ghost_song'];
@@ -141,13 +141,13 @@ export function noctoPresent(scene, ev, fx, anim, actor) {
   }
   if (fx.type === 'telegraph' && actor?.species === NOCTO) {
     g.audio.sfx('warn');
-    scene.banner('！きずなくだきの前ぶれ！身を守れ！', 'danger');
+    scene.banner('！きずなくだきの前触れ！身を守れ！', 'danger');
   }
   if (ev.nsBond) {
-    if (ev.nsBond.broke) scene.banner('合体技のよやくが、くだかれた…！', 'danger');
+    if (ev.nsBond.broke) scene.banner('合体技の予約が、くだかれた…！', 'danger');
     else if (ev.nsBond.guarded.length) {
       g.audio.sfx('sparkle');
-      scene.banner('きずなを守りぬいた！', 'combo');
+      scene.banner('きずなを守り抜いた！', 'combo');
     }
   }
   noctoMarks(scene);

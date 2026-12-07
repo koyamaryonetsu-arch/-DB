@@ -5,10 +5,10 @@
 // ・うけとる とき: 両方が おぼえている いちばん 新しい 版を「わかれる まえ」に して merge.js で まとめる
 //   → 家族サーバーで 遊んだ ぶんも、スマホで ひとりで 遊んだ ぶんも なくならない
 // ・「わかれる まえ」が わからない とき（はじめて 合わせる キャラ など）は、両方の 多い ほうを とる
-import { SAVE_VERSION, upgradeSave } from './save.js?v=d60d64b3ee65';
-import { pack, unpack, hash, validId, CHAR_MAX } from './transfer.js?v=d60d64b3ee65';
-import { mergeChars, canon, charTime } from './merge.js?v=d60d64b3ee65';
-import { dropGoneFamily } from '../data/wagon.js?v=d60d64b3ee65';
+import { SAVE_VERSION, upgradeSave } from './save.js?v=5fb965d8d3bd';
+import { pack, unpack, hash, validId, CHAR_MAX } from './transfer.js?v=5fb965d8d3bd';
+import { mergeChars, canon, charTime } from './merge.js?v=5fb965d8d3bd';
+import { dropGoneFamily } from '../data/wagon.js?v=5fb965d8d3bd';
 
 const PREFIX = 'KIZUNA-S1-';
 export const SYNC_MAX = 1500000;
@@ -45,9 +45,9 @@ export function decodeSync(text) {
   try {
     json = unpack(rest.slice(9));
   } catch {
-    return { ok: false, reason: 'データがとちゅうで切れているみたい' };
+    return { ok: false, reason: 'データが途中で切れているみたい' };
   }
-  if (hash(json) !== rest.slice(0, 8)) return { ok: false, reason: 'データがとちゅうで切れているみたい' };
+  if (hash(json) !== rest.slice(0, 8)) return { ok: false, reason: 'データが途中で切れているみたい' };
   try {
     const data = JSON.parse(json);
     if (!isObj(data) || !Array.isArray(data.chars)) return { ok: false, reason: 'データがこわれているみたい' };

@@ -70,7 +70,7 @@ export const MONSTERS_HOSHIYOMI = {
     race: 'spirit', size: 'm', region: 6,
     resist: { light: 1.35, dark: 0.2, bolt: 0.9, poison: 0, sleep: 0.3, confuse: 0.5, blind: 0.3 }, drops: { common: ['herb', 5], rare: ['seed_agi', 120] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_shade_step' }, { w: 2, id: 'm_shade_melt', cond: 'notRecent:m_shade_melt' }],
-    desc: '足もとの影が、ひとりで歩きだしたもの。影をふまれると、体が動かなくなる。光がよく効く。',
+    desc: '足元の影が、一人で歩きだしたもの。影をふまれると、体が動かなくなる。光がよく効く。',
   },
 
   // ── ノクトの思い出の迷宮（4〜6階）──
@@ -80,7 +80,7 @@ export const MONSTERS_HOSHIYOMI = {
     race: 'undead', size: 'm', flying: true, region: 6,
     resist: { light: 1.6, dark: 0.2, ice: 0.4, fire: 1.1, poison: 0, sleep: 0, confuse: 0.4, blind: 0.5 }, drops: { common: ['magic_water', 10], rare: ['seed_mag', 108] },
     actions: [{ w: 3, id: 'm_soul_kiss' }, { w: 2, id: 'm_soul_chill', cond: 'notRecent:m_soul_chill' }, { w: 2, id: 'm_soul_joy', cond: 'notRecent:m_soul_joy' }, { w: 1, id: 'attack' }],
-    desc: 'ぼろぼろのマントをまとった、顔の見えないかげ。近づくと、こおりつくようにさむくなり、しあわせな気持ちがすいとられていく。光がとてもよく効く。',
+    desc: 'ぼろぼろのマントをまとった、顔の見えないかげ。近づくと、凍りつくようにさむくなり、しあわせな気持ちがすいとられていく。光がとてもよく効く。',
   },
   // ひとがたの影: 人の 形を まねた 影。赤い 石の 力で キズが ふさがる
   homunculus_shade: {
@@ -109,7 +109,7 @@ export const MONSTERS_HOSHIYOMI = {
     phases: [
       { hpBelow: 0.5, msg: ['ノクトの影が、こい闇をまとった！', 'ノクトの影の攻撃力が上がった！'], buff: { atk: 1.15 } },
     ],
-    desc: '思い出の迷宮のいちばん下にいる、ノクトの影。向き合った人のすがたと職業をまねて、同じ技を使う。合体技をしようとすると、つながる手をこわしにくる。',
+    desc: '思い出の迷宮の一番下にいる、ノクトの影。向き合った人のすがたと職業をまねて、同じ技を使う。合体技をしようとすると、つながる手をこわしにくる。',
   },
 };
 

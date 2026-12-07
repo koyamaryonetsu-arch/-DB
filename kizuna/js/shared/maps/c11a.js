@@ -7,22 +7,22 @@
 //   風の海の 灯台島 … レンズが うつした 星座（c11a_lens の 間だけ）/
 //   星見の丘（overworld）… こぎ出す 場面の マス（c11a_chart から）・橋の たもとの 乗り場（c11a_launch から）
 // ・星座の 星と 線は map.c11aCons（world/c11a-steps.js・client/c11a-view.js が 読む）。線は 空の 上（通れない マス）に 画面が かく
-import { T, TILE_INFO } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { parseRows16 } from './past.js?v=d60d64b3ee65';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d60d64b3ee65';
+import { T, TILE_INFO } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { parseRows16 } from './past.js?v=5fb965d8d3bd';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=5fb965d8d3bd';
 import {
   C11A, C11A_ACT0, C11A_LIGHTS, C11A_LENS, C11A_CON, C11A_MAP, C11A_MAP_IDS, C11A_CHEST_IDS, C11A_TRACKS, C11A_TABLE, C11A_PLACE,
-} from './c11a-flags.js?v=d60d64b3ee65';
+} from './c11a-flags.js?v=5fb965d8d3bd';
 import {
   SEA_ROWS, SEA_Y0, ISLES11A, SEA_DOCK11A, SEA_BRIDGE11A, SEA_ARRIVE11A, SEA_GATE11A, SEA_GATE_SCENE11A, CURRENTS11A,
   isleRows11a, ISLE1_CONS, ISLE2_CONS, ISLE3_CONS, ISLE_POS11A, PERCH_ROWS, PERCH_POS11A, LENS11A, LENS_LAND11A,
   HILL_SCENE11A, HILL_DOCK11A, HILL_BACK11A, CRATER_SCENE11A, cells11a,
-} from './c11a-rows.js?v=d60d64b3ee65';
-import { CONSTELLATIONS11A } from '../data/constellations-c11a.js?v=d60d64b3ee65';
-import { SEA_PLACES } from './ch2.js?v=d60d64b3ee65';
-import { c11aChest, C11A_PERCH_ARMS, C11A_PERCH_TOOLS } from '../data/items-c11a.js?v=d60d64b3ee65';
-import { SHOPS } from '../data/shops.js?v=d60d64b3ee65';
+} from './c11a-rows.js?v=5fb965d8d3bd';
+import { CONSTELLATIONS11A } from '../data/constellations-c11a.js?v=5fb965d8d3bd';
+import { SEA_PLACES } from './ch2.js?v=5fb965d8d3bd';
+import { c11aChest, C11A_PERCH_ARMS, C11A_PERCH_TOOLS } from '../data/items-c11a.js?v=5fb965d8d3bd';
+import { SHOPS } from '../data/shops.js?v=5fb965d8d3bd';
 
 export const CH11A_MAPS = [...C11A_MAP_IDS];
 
@@ -32,8 +32,8 @@ export const setChestOf11a = (fn) => { chestFn11a = fn; };
 export const chestOf11a = (id) => chestFn11a(id) || {};
 // とまり木の島の 店（B班の 品の ならび C11A_PERCH_ARMS・C11A_PERCH_TOOLS で 2つ 作る。武具屋 c11a_perch_arms・道具屋 c11a_perch_tools）
 export const SHOP11A = { arms: 'c11a_perch_arms', tools: 'c11a_perch_tools' };
-if (!SHOPS[SHOP11A.arms]) SHOPS[SHOP11A.arms] = { name: 'とまり木の島の武具屋', kind: 'armor', keeper: '星のかけら屋', hello: 'いらっしゃい。\n星の海の、かるくて、じょうぶな防具だよ。', items: [...C11A_PERCH_ARMS] };
-if (!SHOPS[SHOP11A.tools]) SHOPS[SHOP11A.tools] = { name: 'とまり木の島の道具屋', kind: 'item', keeper: '星のかけら屋', hello: 'いらっしゃい。\n旅の道具も、そろえておくれ。', items: [...C11A_PERCH_TOOLS] };
+if (!SHOPS[SHOP11A.arms]) SHOPS[SHOP11A.arms] = { name: '止まり木の島の武具屋', kind: 'armor', keeper: '星のかけら屋', hello: 'いらっしゃい。\n星の海の、かるくて、じょうぶな防具だよ。', items: [...C11A_PERCH_ARMS] };
+if (!SHOPS[SHOP11A.tools]) SHOPS[SHOP11A.tools] = { name: '止まり木の島の道具屋', kind: 'item', keeper: '星のかけら屋', hello: 'いらっしゃい。\n旅の道具も、そろえておくれ。', items: [...C11A_PERCH_TOOLS] };
 let perchShop11a = SHOP11A.arms;
 export const setPerchShop11a = (id) => { perchShop11a = id; };
 export const perchShopOf11a = () => perchShop11a;
@@ -128,7 +128,7 @@ const ISLE_LEGEND = {
   ' ': T.C11A_SKY, '.': T.C11A_GROUND, ':': T.C11A_GRASS, '%': T.C11A_RIM, '*': T.C11A_STAR, L: T.C11A_LIGHT, D: T.C11A_DOCK,
   c: T.C11A_GROUND, T: T.C11A_TREE, S: T.C11A_TABLET,
 };
-export const ISLE_NAMES11A = { 1: 'うさぎの島', 2: 'ながれ星の島', 3: 'ふたご星の島' };
+export const ISLE_NAMES11A = { 1: 'うさぎの島', 2: '流れ星の島', 3: '双子星の島' };
 const ISLE_CONS = { 1: ISLE1_CONS, 2: ISLE2_CONS, 3: ISLE3_CONS };
 const ISLE_CHESTS = { 1: C11A_CHEST_IDS.slice(0, 3), 2: C11A_CHEST_IDS.slice(3, 5), 3: C11A_CHEST_IDS.slice(5, 7) };
 function buildIsle(n) {
@@ -171,7 +171,7 @@ const PERCH_LEGEND = {
 };
 function buildPerch() {
   const t = parseRows16(PERCH_ROWS, PERCH_LEGEND);
-  const m = base(C11A_MAP.perch, 'とまり木の島', 'town', t, { bgm: C11A_TRACKS.perch, c11aSky: true, c11aPerch: true });
+  const m = base(C11A_MAP.perch, '止まり木の島', 'town', t, { bgm: C11A_TRACKS.perch, c11aSky: true, c11aPerch: true });
   const P = PERCH_POS11A;
   warp(m, P.dock, C11A_MAP.sea, ISLES11A.perch.sea, 'down');
   m.npcs.push(npc('c11a_yoi', 'おばあさん星のヨイ', [P.yoi.x, P.yoi.y], 'c11a_yoi', 'c11a_yoi', { dir: 'down' }));
@@ -236,6 +236,6 @@ export function attachC11a(maps) {
   attachCrater(maps);
   // ルーラ（行った 所）: とまり木の島（着くと おぼえる）
   const P = PERCH_POS11A;
-  SEA_PLACES[C11A_PLACE] = { name: 'とまり木の島', map: C11A_MAP.perch, x: P.arrive.x, y: P.arrive.y, rect: [1, 1, 24, 17] };
+  SEA_PLACES[C11A_PLACE] = { name: '止まり木の島', map: C11A_MAP.perch, x: P.arrive.x, y: P.arrive.y, rect: [1, 1, 24, 17] };
 }
 export { C11A_MAP };

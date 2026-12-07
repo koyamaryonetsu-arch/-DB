@@ -14,14 +14,14 @@ export const HIRA_JOB_ABILITIES = {
   hi_kakushi_bouchou: {
     name: 'かくし包丁', kana: 'かくしぼうちょう', kind: 'skill', job: 'cook', mp: 4, target: 'enemy', hirameki: true,
     effect: { type: 'phys', mult: 1.7, ignoreDef: 0.4 },
-    desc: '見えないところに包丁を入れる、料理人のひみつのわざ。固い敵1体にもよく効く。',
+    desc: '見えないところに包丁を入れる、料理人の秘密のわざ。固い敵1体にもよく効く。',
     cast: '{a}は、見えないところにすっと包丁を入れた！', anim: 'slash_fast',
   },
   hi_daikaryoku: {
     name: '大火力いため', kana: 'だいかりょくいため', kind: 'skill', job: 'cook', mp: 6, target: 'enemies', hirameki: true,
     effect: { type: 'magic', element: 'fire', base: [20, 28], thr: 20 },
-    desc: '中華なべを強火であおって、炎を大きくふき上げる。敵全体に炎のダメージ。',
-    cast: '{a}は中華なべを大きくあおった！炎がふき上がる！', anim: 'fire_wave',
+    desc: '中華なべを強火であおって、炎を大きく吹き上げる。敵全体に炎のダメージ。',
+    cast: '{a}は中華なべを大きくあおった！炎が吹き上がる！', anim: 'fire_wave',
   },
   hi_okashi_no_ie: {
     name: 'おかしの家', kana: 'おかしのいえ', kind: 'skill', job: 'patissier', mp: 10, target: 'allies', hirameki: true,
@@ -45,7 +45,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_shachoushou: {
     name: '社長賞', kana: 'しゃちょうしょう', kind: 'skill', job: 'seishain', mp: 9, target: 'allies', hirameki: true,
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def'], mult: 1.2, dur: 35 }, { type: 'mpHeal', base: [1, 2] }] },
-    desc: 'チームの大活やくが社長に表しょうされた！仲間全員の攻撃力と守備力が上がり、MPも少し回復する。',
+    desc: 'チームの大活躍が社長に表彰された！仲間全員の攻撃力と守備力が上がり、MPも少し回復する。',
     cast: '「このチームに、社長賞をおくります！」', anim: 'warcry',
   },
   // ───────────── お笑い芸人（M-1王者） ─────────────
@@ -56,16 +56,16 @@ export const HIRA_JOB_ABILITIES = {
     cast: '{a}「そうそう、これがまた…って、なんでやねん！」', anim: 'hit',
   },
   hi_tendon: {
-    name: '天どん', kana: 'てんどん', kind: 'skill', job: 'comedian', mp: 7, target: 'enemies', hirameki: true,
+    name: '天丼', kana: 'てんどん', kind: 'skill', job: 'comedian', mp: 7, target: 'enemies', hirameki: true,
     effect: { type: 'phys', mult: 0.55, hits: 4, random: true },
-    desc: '同じボケを何回もくり返して、じわじわ笑わせる。4回、敵にランダムで攻撃する。',
-    cast: '{a}は、さっきと同じボケをもう一度くり返した！', anim: 'laugh',
+    desc: '同じボケを何回も繰り返して、じわじわ笑わせる。4回、敵にランダムで攻撃する。',
+    cast: '{a}は、さっきと同じボケをもう一度繰り返した！', anim: 'laugh',
   },
   // ───────────── 大賢者 ─────────────
   hi_giragureido: {
     name: 'ギラグレイド', kana: 'ぎらぐれいど', kind: 'spell', job: 'daikenja', mp: 20, target: 'enemies', hirameki: true,
     effect: { type: 'magic', element: 'fire', base: [120, 145], thr: 80 },
-    desc: '大地をさくほどの、いちばん強い閃光の呪文。敵全体に炎のダメージ。',
+    desc: '大地をさくほどの、一番強い閃光の呪文。敵全体に炎のダメージ。',
     cast: '{a}はギラグレイドをとなえた！大地に光の線が走る！', anim: 'fire3',
   },
   hi_dorumadon: {
@@ -103,7 +103,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_eternal_blizzard: {
     name: 'エターナルフォースブリザード', kana: 'えたーなるふぉーすぶりざーど', kind: 'spell', job: 'chuuni', mp: 12, target: 'enemies', hirameki: true,
     effect: { type: 'magic', element: 'ice', base: [66, 84], thr: 55, status: { status: 'paralyze', chance: 0.15, turns: [1, 2], quiet: true } },
-    desc: '一しゅんで全てをこおらせる、さいきょうの技（と、本人は思っている）。敵全体に氷のダメージ。こおりついて動けなくなることがある。',
+    desc: '一瞬で全てをこおらせる、さいきょうの技（と、本人は思っている）。敵全体に氷のダメージ。凍りついて動けなくなることがある。',
     cast: '{a}「くらえ…エターナルフォースブリザード！」', anim: 'blizzard',
   },
   // ───────────── サイヤ人（スーパーサイヤ人・2・3） ─────────────
@@ -122,7 +122,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_bigbang_kame: {
     name: 'ビッグバンかめはめ波', kana: 'びっぐばんかめはめは', kind: 'skill', job: 'super_saiyan', mp: 16, target: 'enemies', hirameki: true,
     effect: { type: 'phys', mult: 1.8 },
-    desc: 'ビッグバンアタックとかめはめ波を合わせた大技。敵全体を気の光で包みこむ。',
+    desc: 'ビッグバンアタックとかめはめ波を合わせた大技。敵全体を気の光で包み込む。',
     cast: '{a}「ビッグバン…かめはめ波ーっ！」', anim: 'kamehameha',
   },
   // ───────────── 設備屋（ryonetsu・天才しせつ管理者） ─────────────
@@ -133,10 +133,10 @@ export const HIRA_JOB_ABILITIES = {
     cast: '{a}は真空ポンプのスイッチを入れた！', anim: 'wind2',
   },
   hi_yukadanbou: {
-    name: 'ゆか暖ぼう', kana: 'ゆかだんぼう', kind: 'skill', job: 'setsubiya', mp: 8, target: 'allies', hirameki: true,
+    name: 'ゆか暖房', kana: 'ゆかだんぼう', kind: 'skill', job: 'setsubiya', mp: 8, target: 'allies', hirameki: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [30, 40], thr: 25 }, { type: 'regen', base: [6, 8], thr: 20, dur: 20 }] },
     desc: '足元からぽかぽか。仲間全員のHPを回復して、しばらくの間、じわじわ回復する。',
-    cast: '{a}はゆか暖ぼうのスイッチを入れた！足元がぽかぽかしてきた！', anim: 'heal_dance',
+    cast: '{a}はゆか暖房のスイッチを入れた！足元がぽかぽかしてきた！', anim: 'heal_dance',
   },
   hi_inverter: {
     name: 'インバーター制御', kana: 'いんばーたーせいぎょ', kind: 'skill', job: 'ryonetsu', mp: 12, target: 'allies', hirameki: true,
@@ -148,7 +148,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_gomu_muchi: {
     name: 'ゴムゴムのムチ', kana: 'ごむごむのむち', kind: 'skill', job: 'rubber', mp: 9, target: 'enemies', hirameki: true,
     effect: { type: 'phys', mult: 1.15 },
-    desc: '足をのばして、ムチのように横にふり回す。敵全体をまとめてけりとばす。',
+    desc: '足をのばして、ムチのように横に振り回す。敵全体をまとめてけりとばす。',
     cast: '{a}「ゴムゴムの…ムチ！」', anim: 'whip',
   },
   hi_gear4: {
@@ -159,10 +159,10 @@ export const HIRA_JOB_ABILITIES = {
   },
   // ───────────── ユーチューバー（人気配信者） ─────────────
   hi_kyuujoushou: {
-    name: '急上しょう1位', kana: 'きゅうじょうしょういちい', kind: 'skill', job: 'youtuber', mp: 5, target: 'allies', hirameki: true,
+    name: '急上昇1位', kana: 'きゅうじょうしょういちい', kind: 'skill', job: 'youtuber', mp: 5, target: 'allies', hirameki: true,
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'atk', mult: 1.15, dur: 30 }, { type: 'mpHeal', base: [1, 1] }] },
-    desc: '動画が急上しょうランキング1位に！仲間全員の攻撃力が上がり、MPも少し回復する。',
-    cast: '「急上しょう1位、ありがとうございます！」', anim: 'superchat',
+    desc: '動画が急上昇ランキング1位に！仲間全員の攻撃力が上がり、MPも少し回復する。',
+    cast: '「急上昇1位、ありがとうございます！」', anim: 'superchat',
   },
   hi_buzz: {
     name: 'バズり動画', kana: 'ばずりどうが', kind: 'skill', job: 'youtuber', mp: 7, target: 'enemies', hirameki: true,
@@ -198,7 +198,7 @@ export const HIRA_JOB_ABILITIES = {
   },
   // ───────────── おかん（最強のおかん） ─────────────
   hi_idobata: {
-    name: '井戸ばた会議', kana: 'いどばたかいぎ', kind: 'skill', job: 'okan', mp: 5, target: 'enemies', hirameki: true,
+    name: '井戸端会議', kana: 'いどばたかいぎ', kind: 'skill', job: 'okan', mp: 5, target: 'enemies', hirameki: true,
     effect: { type: 'atbSet', sub: 35, chance: 0.55, msg: '{t}は、長話にまきこまれて動けない！', failMsg: '{t}は、そっと立ち去った。' },
     desc: 'おかんたちの長い長い立ち話。敵全体が話にまきこまれて、動きがおそくなることがある。',
     cast: '{a}「ちょっと聞いて〜！」', anim: 'laugh',
@@ -232,7 +232,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_pudding: {
     name: 'プリンのうらみ', kana: 'ぷりんのうらみ', kind: 'skill', job: 'hakaishin', mp: 20, target: 'enemies', hirameki: true,
     effect: { type: 'phys', mult: 1.8, ignoreDef: 0.3 },
-    desc: '楽しみにしていたプリンを食べられた、はかい神のいかり。敵全体に大きなダメージ。',
+    desc: '楽しみにしていたプリンを食べられた、破壊神のいかり。敵全体に大きなダメージ。',
     cast: '{a}「わたしのプリンを食べたのは、だれだ…！」', anim: 'maou_dark',
   },
 };

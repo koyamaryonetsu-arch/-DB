@@ -16,7 +16,7 @@
 // ・水に 強い 装備は 作らない（第47回の 4つだけの きまり。test/water-r47.test.js）
 // ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる
 // id の 先頭: c11bt_（宝箱）・c11bs_（おもての 店）・c11bf_（うらの ほり出し物）・c11bb_（ボス）
-import { C7_SHOP_TOOLS } from './items-c7.js?v=d60d64b3ee65';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=5fb965d8d3bd';
 
 // 強さの めやす（items-c11a.js と おなじ。ランク 0〜10）
 const CLOTH = [0, 5, 10, 14, 17, 22, 27, 33, 39, 46, 54];
@@ -45,17 +45,17 @@ const SHOP = {
 // ───── うらの 町の ほり出し物（おもての 品と 同じ 強さ。少し 安い）─────
 const FIND = {
   c11bf_coat: { ...A('cloth', 0, SK.mid), name: 'ランプ守のコート', price: 36800, bonus: { hp: 24, heal: 8 }, desc: 'うらの町のランプ守が、むかし着ていたコート。HPと回復の力が少し上がる。' },
-  c11bf_hood: { ...H(false, 0, SK.mid), name: 'うら町のずきん', price: 37200, bonus: { agi: 8 }, desc: 'うらの町で人気の、あたたかいずきん。素早さが少し上がる。' },
+  c11bf_hood: { ...H(false, 0, SK.mid), name: '裏町のずきん', price: 37200, bonus: { agi: 8 }, desc: 'うらの町で人気の、あたたかいずきん。素早さが少し上がる。' },
 };
 
 const TD = { src: 'c11b' };
 const TREASURE = {
   // 塔への 道の うら
-  c11bt_back_robe: { ...A('robe', 4, K.c2), ...TD, name: 'うら町のローブ', bonus: { mag: 24, heal: 15 }, resist: { dark: 0.85, ice: 0.9 }, desc: 'うらの町の、あたたかい明かりの色のローブ。魔力と回復の力が上がる。闇に少し強い。' },
+  c11bt_back_robe: { ...A('robe', 4, K.c2), ...TD, name: '裏町のローブ', bonus: { mag: 24, heal: 15 }, resist: { dark: 0.85, ice: 0.9 }, desc: 'うらの町の、あたたかい明かりの色のローブ。魔力と回復の力が上がる。闇に少し強い。' },
   // 塔 2階の うら
   c11bt_tower_mail: { ...A('heavy', 4, K.c5), ...TD, name: '名前の塔のよろい', bonus: { hp: 64, def: 12 }, resist: { light: 0.85, ice: 0.9 }, desc: 'たくさんの名前がほられた、よろい。HPと守りが上がる。光に少し強い。' },
   // 塔の 上の テラスの 前
-  c11bt_moon_shield: { ...S(4, K.c8), ...TD, name: '月かげのたて', bonus: { hp: 64, def: 10 }, resist: { dark: 0.85, light: 0.9 }, desc: '月の光と、かげの両方をうつす、ふしぎなたて。HPと守りが上がる。闇に少し強い。' },
+  c11bt_moon_shield: { ...S(4, K.c8), ...TD, name: '月影のたて', bonus: { hp: 64, def: 10 }, resist: { dark: 0.85, light: 0.9 }, desc: '月の光と、かげの両方をうつす、ふしぎなたて。HPと守りが上がる。闇に少し強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────

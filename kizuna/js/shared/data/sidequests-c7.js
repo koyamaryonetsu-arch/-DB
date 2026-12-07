@@ -6,35 +6,35 @@
 //   （4 … 神殿 5階の 番人の 手紙は 物語の なぞとき。data/story-c7.js）
 // ・見つけた 時に 1回だけ ごほうび（B の C7_LETTER_REWARDS）。人と 場所は maps/c7-field.js
 // クエストの 画面・地図の しるし・「はなす」の ヒントは sidequests-ch6.js の ch6SubQuests・ch6DoneQuests から（c7SubQuests・c7DoneQuests）
-import { C7, LETTER, LETTER_SIDE } from '../maps/c7-flags.js?v=d60d64b3ee65';
-import { LETTER_ASKERS, LETTER_PLACES, LETTER_NOW_PLACES } from '../maps/c7-field.js?v=d60d64b3ee65';
-import { ITEMS } from './items.js?v=d60d64b3ee65';
+import { C7, LETTER, LETTER_SIDE } from '../maps/c7-flags.js?v=5fb965d8d3bd';
+import { LETTER_ASKERS, LETTER_PLACES, LETTER_NOW_PLACES } from '../maps/c7-field.js?v=5fb965d8d3bd';
+import { ITEMS } from './items.js?v=5fb965d8d3bd';
 // 手紙の ごほうび（B の data/items-c7.js の C7_LETTER_REWARDS。まとめる 時に './items-c7.js' から）
-import { C7_LETTER_REWARDS } from './items-c7.js?v=d60d64b3ee65';
+import { C7_LETTER_REWARDS } from './items-c7.js?v=5fb965d8d3bd';
 // 第2幕の 時をこえる手紙（海の 地方。sidequests-c7s.js）も ここから クエストの 画面へ
-import { c7sSubQuests, c7sDoneQuests } from './sidequests-c7s.js?v=d60d64b3ee65';
+import { c7sSubQuests, c7sDoneQuests } from './sidequests-c7s.js?v=5fb965d8d3bd';
 // 第3幕の 時をこえる手紙（雪の 地方。sidequests-c7i.js）も ここから クエストの 画面へ
-import { c7iSubQuests, c7iDoneQuests } from './sidequests-c7i.js?v=d60d64b3ee65';
+import { c7iSubQuests, c7iDoneQuests } from './sidequests-c7i.js?v=5fb965d8d3bd';
 // 第73回 D班: 第8章 第1幕の 千年前の 緑の王国の より道 2つ（sidequests-c8d.js）も ここから クエストの 画面と だいほんへ
-import { c8dSubQuests, c8dDoneQuests, applyC8dSide } from './sidequests-c8d.js?v=d60d64b3ee65';
+import { c8dSubQuests, c8dDoneQuests, applyC8dSide } from './sidequests-c8d.js?v=5fb965d8d3bd';
 // 第8章 第1幕の 時をこえる手紙（緑の王国の まわり。sidequests-c8a.js）も ここから
-import { c8aSubQuests, c8aDoneQuests } from './sidequests-c8a.js?v=d60d64b3ee65';
+import { c8aSubQuests, c8aDoneQuests } from './sidequests-c8a.js?v=5fb965d8d3bd';
 // 第74回 D班: 第8章 第2幕の 千年前の クモイの 海の より道 2つ（sidequests-c8bd.js）も ここから クエストの 画面と だいほんへ
-import { c8bdSubQuests, c8bdDoneQuests, applyC8bdSide } from './sidequests-c8bd.js?v=d60d64b3ee65';
+import { c8bdSubQuests, c8bdDoneQuests, applyC8bdSide } from './sidequests-c8bd.js?v=5fb965d8d3bd';
 // 第8章 第2幕の 時をこえる手紙（千年前の クモイの 海。sidequests-c8b.js）も ここから
-import { c8bSubQuests, c8bDoneQuests } from './sidequests-c8b.js?v=d60d64b3ee65';
+import { c8bSubQuests, c8bDoneQuests } from './sidequests-c8b.js?v=5fb965d8d3bd';
 // 第75回 D班: 第8章 第3幕の 千年前の ミドリナの より道 2つ（sidequests-c8cd.js）も ここから クエストの 画面と だいほんへ
-import { c8cdSubQuests, c8cdDoneQuests, applyC8cdSide } from './sidequests-c8cd.js?v=d60d64b3ee65';
+import { c8cdSubQuests, c8cdDoneQuests, applyC8cdSide } from './sidequests-c8cd.js?v=5fb965d8d3bd';
 // 第80回 D班: 第8章 第4幕の より道「時をこえる手紙の、さいごの1通」（sidequests-c8rd.js。今の ホシフル村）も ここから
-import { c8rdSubQuests, c8rdDoneQuests, applyC8rdSide } from './sidequests-c8rd.js?v=d60d64b3ee65';
+import { c8rdSubQuests, c8rdDoneQuests, applyC8rdSide } from './sidequests-c8rd.js?v=5fb965d8d3bd';
 // 第90回 D班: 第3部 第1章 第1幕の より道「星ふるえで、まいごになった物」（sidequests-c9ad.js。今の ルミナ・ホシフル村）も ここから
-import { c9adSubQuests, c9adDoneQuests, applyC9adSide } from './sidequests-c9ad.js?v=d60d64b3ee65';
+import { c9adSubQuests, c9adDoneQuests, applyC9adSide } from './sidequests-c9ad.js?v=5fb965d8d3bd';
 // 第92回 D班: 第3部 第1章 第2幕の あとの より道「大王の、大きなランタン」「まいごの、もぐら兵」（sidequests-c9bd.js。大地の下）も ここから
-import { c9bdSubQuests, c9bdDoneQuests, applyC9bdSide } from './sidequests-c9bd.js?v=d60d64b3ee65';
+import { c9bdSubQuests, c9bdDoneQuests, applyC9bdSide } from './sidequests-c9bd.js?v=5fb965d8d3bd';
 // 第94回 D班: 第3部 第1章 第3幕・第4幕の あとの より道「ながされた、おもちゃのいかだ」「ムウとムウムウの、あそび道具」（sidequests-c9cd.js。地下の川・くぼ地）も ここから
-import { c9cdSubQuests, c9cdDoneQuests, applyC9cdSide } from './sidequests-c9cd.js?v=d60d64b3ee65';
+import { c9cdSubQuests, c9cdDoneQuests, applyC9cdSide } from './sidequests-c9cd.js?v=5fb965d8d3bd';
 // 第8章 第3幕の 時をこえる手紙（千年前の ミドリナ地方。sidequests-c8c.js）も ここから
-import { c8cSubQuests, c8cDoneQuests } from './sidequests-c8c.js?v=d60d64b3ee65';
+import { c8cSubQuests, c8cDoneQuests } from './sidequests-c8c.js?v=5fb965d8d3bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -53,24 +53,24 @@ export function letterReward(k) {
 const ASK = {
   1: {
     who: '王国の子ども',
-    hello: ['ねえねえ、旅の人！', 'ぼく、千年先の子どもに、手紙を書いたんだ。\nこの市場の石の下に、うめておきたいんだけど…\nひとりだと、ちょっとこわくて。'],
+    hello: ['ねえねえ、旅の人！', 'ぼく、千年先の子どもに、手紙を書いたんだ。\nこの市場の石の下に、うめておきたいんだけど…\n一人だと、ちょっとこわくて。'],
     thanks: '千年先の子ども、読んでくれるかなあ。',
     letter: ['「千年先の子どもへ。」', '「ぼくの国には、きれいな川と、大きな森があるよ。\n市場には、湖の魚と、森の木の実がならんでいるんだ。」', '「そっちの国には、何がある？\nいつか、教えてね。」'],
     now: 'となりで、今の市場の子どもが、目をまるくしている…。\n「千年前の子どもの手紙！？\n…川と森の国だったんだ、ここ！」',
   },
   2: {
     who: '湖の漁師',
-    hello: ['よう、旅の人。', 'この湖はな、王国のみんなの水がめなんだ。\n…でも、いつか、水がへる日が来るかもしれねえ。', 'その時の人たちに、ひとこと、のこしておきてえんだ。\nいっしょに、湖のほとりにうめてくれねえか？'],
-    thanks: 'これで、千年先の湖も、だいじにしてもらえるかもな。',
-    letter: ['「未来の、この湖のそばにすむ人へ。」', '「水は、だいじに分け合うんだぞ。\nそうすりゃ、どんなに小さくなっても、湖は、みんなを守ってくれる。」', '「――湖の漁師より」'],
+    hello: ['よう、旅の人。', 'この湖はな、王国のみんなの水がめなんだ。\n…でも、いつか、水がへる日が来るかもしれねえ。', 'その時の人たちに、一言、のこしておきてえんだ。\nいっしょに、湖のほとりにうめてくれねえか？'],
+    thanks: 'これで、千年先の湖も、大事にしてもらえるかもな。',
+    letter: ['「未来の、この湖のそばにすむ人へ。」', '「水は、大事に分け合うんだぞ。\nそうすりゃ、どんなに小さくなっても、湖は、みんなを守ってくれる。」', '「――湖の漁師より」'],
     now: '…ここは、今のハミルの村。\n千年前の大きな湖は、小さなオアシスになって、今も村を守っている。',
   },
   3: {
     who: '王女ナディア',
-    hello: ['あなたたちが、未来から来た旅の人？', 'わたし、ずっと先の、わたしの子どもたちに、手紙をのこしたいの。\nこの国を、ずっと守っていってほしいから。', 'お城の庭の、いちばん好きな場所にうめたいの。\n…いっしょに来てくれる？'],
+    hello: ['あなたたちが、未来から来た旅の人？', 'わたし、ずっと先の、わたしの子どもたちに、手紙をのこしたいの。\nこの国を、ずっと守っていってほしいから。', 'お城の庭の、一番好きな場所にうめたいの。\n…いっしょに来てくれる？'],
     thanks: 'ありがとう。\n…千年先のわたしの子どもたち、元気だといいな。',
     letter: ['「千年先の、わたしの子どもたちへ。」', '「この国の宝は、黄金でも、宝石でもありません。\n水を分け合う、やさしい心です。」', '「どんなにかわいた日が来ても、\nその心だけは、なくさないでね。――ナディア」'],
-    now: '千年のあいだ、宮殿の中庭の土の中で、手紙はずっとねむっていた…。\n（今のサファラの女王さまにも、伝えてあげたくなった）',
+    now: '千年のあいだ、宮殿の中庭の土の中で、手紙はずっとねむっていた…。\n（今のサファラの女王様にも、伝えてあげたくなった）',
   },
 };
 
@@ -83,7 +83,7 @@ function askSteps(x, k, base) {
   return [
     ...S(A.who, ...A.hello),
     ['choice', 'いっしょに手紙をうめる？', ['いっしょに行く', 'あとで'], [
-      [...S(A.who, 'ほんとう！？\nありがとう！'), ...N('{name}も、手紙のすみに、ひとこと書きそえた。\n「千年先の、この場所で、また会おう」'), ['flag', LETTER.start(k)], ['sync']],
+      [...S(A.who, 'ほんとう！？\nありがとう！'), ...N('{name}も、手紙のすみに、一言書き添えた。\n「千年先の、この場所で、また会おう」'), ['flag', LETTER.start(k)], ['sync']],
       [...S(A.who, 'そっか…。\n気がむいたら、声をかけてね。')],
     ]],
   ];
@@ -92,7 +92,7 @@ function burySteps(x, k) {
   const A = ASK[k];
   if (!x.flag(LETTER.start(k)) || x.flag(LETTER.bury(k))) return [];
   return [
-    ...N('やわらかい土だ。', 'ここなら、ずっと先まで、だれにもほり返されなさそうだ。'),
+    ...N('やわらかい土だ。', 'ここなら、ずっと先まで、だれにも掘り返されなさそうだ。'),
     ['choice', '時をこえる手紙をうめる？', ['うめる', 'やめる'], [
       [
         ['sfx', 'step'], ['fade', 'out'], ['wait', 500], ['fade', 'in'],
@@ -123,7 +123,7 @@ function digSteps(x, k) {
         ...N('つつのそこに、千年分の時の光をすった品が、いっしょに入っていた！'),
         ...reward.map(([id, n]) => ['item', id, n]),
         ['flag', LETTER.found(k)], ['sync'],
-        ...(left ? N(`（より道の手紙は、あと${left}通）`) : N('（より道の時をこえる手紙を、全部見つけた！）')),
+        ...(left ? N(`（寄り道の手紙は、あと${left}通）`) : N('（寄り道の時をこえる手紙を、全部見つけた！）')),
       ],
       [],
     ]],

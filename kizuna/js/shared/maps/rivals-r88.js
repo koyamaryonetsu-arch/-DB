@@ -6,13 +6,13 @@
 //   とびらを 調べると だいほん 'rival_door_<作品>'（data/story-rivals-r88.js）
 // ・とびらの 中 … 1つの 部屋の 形を 使い回して、作品ごとに ゆかと かべを かえる（ROOM_STYLES）。戦いの 前に 家族で 入る（world/rivals-r88.js）
 // ・attachRivalHall(maps) で 今の マップに 足す（ほかの マップの ファイルは かえない）
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { PLACES } from './overworld.js?v=d60d64b3ee65';
-import { RIVAL_DOORS, doorFlag } from '../data/rivals-r88.js?v=d60d64b3ee65';
-import { workName } from '../data/works.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { PLACES } from './overworld.js?v=5fb965d8d3bd';
+import { RIVAL_DOORS, doorFlag } from '../data/rivals-r88.js?v=5fb965d8d3bd';
+import { workName } from '../data/works.js?v=5fb965d8d3bd';
 
 export const HALL_ID = 'rival_hall';
-export const HALL_NAME = 'まぼろしの回ろう';
+export const HALL_NAME = 'まぼろしの回廊';
 export const roomId = (work) => `rival_room_${work}`;
 // 町の 星の神殿の 下り階段（番人 TW(27, 7) の となり）
 const TX = PLACES.town.x, TY = PLACES.town.y;

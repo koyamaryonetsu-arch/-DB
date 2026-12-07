@@ -5,13 +5,13 @@
 // ・家族サーバーを 開いた とき … ときどき サイトへ ちょっと 行って、スマホの データを 持って もどってくる
 //   （家族サーバーで 遊ぶ まえに、ひとりで 進めた ぶんが かならず 家族サーバーに 入る）
 // どちらで 遊んだ ぶんも なくならない ように、合わせかたは shared/world/sync.js・merge.js
-import { padNav } from './padnav.js?v=d60d64b3ee65';
-import { el, toast, confirmBox, askText } from './dom.js?v=d60d64b3ee65';
-import { downReason, DOWN_TEXT } from '../downreason.js?v=d60d64b3ee65';
+import { padNav } from './padnav.js?v=5fb965d8d3bd';
+import { el, toast, confirmBox, askText } from './dom.js?v=5fb965d8d3bd';
+import { downReason, DOWN_TEXT } from '../downreason.js?v=5fb965d8d3bd';
 import {
   DEFAULT_SITE, familyServer, setFamilyServer, normalizeServer, serverAddress, siteServerAddress, isHomeAddress, takeAskServer,
   pendingSync, clearPendingSync, syncLink, mineIds, rememberMine,
-} from '../links.js?v=d60d64b3ee65';
+} from '../links.js?v=5fb965d8d3bd';
 
 const LINKED_KEY = 'kizuna_site_linked';
 const TRIP_KEY = 'kizuna_trip_at';
@@ -114,9 +114,9 @@ export function showServerDown(game, on) {
   const box = el('div', { class: 'win server-down col' },
     el('div', { class: 'gold', text: '家族サーバーにつながりません' }),
     why,
-    el('div', { class: 'small', text: 'PCが使えない時は、ひとりで遊ぶサイトで遊べます（あとで家族サーバーに合わせられます）。' }),
+    el('div', { class: 'small', text: 'PCが使えない時は、一人で遊ぶサイトで遊べます（あとで家族サーバーに合わせられます）。' }),
     el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } },
-      el('a', { class: 'btn primary', href: site, text: '📱 ひとりで遊ぶサイトへ' }),
+      el('a', { class: 'btn primary', href: site, text: '📱 一人で遊ぶサイトへ' }),
       el('button', { class: 'btn', text: 'もう一度つなぐ', onclick: () => location.reload() })),
     el('div', { class: 'small muted', text: site }));
   document.getElementById('app').append(box);
@@ -247,7 +247,7 @@ export async function maybeRoundTrip(game) {
 // サイトへ ちょっと 行って、スマホの データを 持って もどる（家族サーバーの キャラも スマホに 保存）
 export async function roundTrip(game) {
   store.set(TRIP_KEY, String(Date.now()));
-  overlay('このスマホの「ひとりで遊ぶサイト」のデータを取りに行きます。すぐにもどります…');
+  overlay('このスマホの「一人で遊ぶサイト」のデータを取りに行きます。すぐにもどります…');
   const ids = mineIds();
   const out = ids.length ? await request(game, { t: 'syncOut', ids }, 'syncPayload', 20000) : { text: '' };
   location.assign(syncLink(siteBase(game), { text: out.text || '', back: serverAddress(game.net) }));
@@ -264,7 +264,7 @@ export async function goSite(game) {
     if (!pick) return false;
     ids = rememberMine(pick);
   }
-  overlay('このスマホで遊んだキャラを持って、ひとりで遊ぶサイトへ行きます…');
+  overlay('このスマホで遊んだキャラを持って、一人で遊ぶサイトへ行きます…');
   const out = await request(game, { t: 'syncOut', ids }, 'syncPayload', 20000);
   location.assign(syncLink(siteBase(game), { text: out.text || '', server: siteServerAddress(game.net) }));
   return true;
@@ -297,7 +297,7 @@ function pickChars(game) {
     const h = padNav(box, { sound: (x) => game.audio.sfx(x), onB: () => done(null) });
     game.input.push(h);
     box.append(row,
-      el('div', { class: 'small muted', text: '選んだキャラが、このスマホの「ひとりで遊ぶサイト」にも保存されます。' }),
+      el('div', { class: 'small muted', text: '選んだキャラが、このスマホの「一人で遊ぶサイト」にも保存されます。' }),
       el('div', { class: 'row', style: { gap: '0.5em' } },
         el('button', { class: 'btn primary', text: '持っていく', onclick: () => done([...picked]) }),
         el('button', { class: 'btn', text: 'やめる', onclick: () => done(null) })));

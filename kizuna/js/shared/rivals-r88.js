@@ -1,14 +1,14 @@
 // 第88回 G3班: まぼろしの回ろうの きまり（持ち物で とびらが 開くか・とびらの まどの 中み・冒険のしおり）
 //   データは data/rivals-r88.js。サーバー（world/rivals-r88.js）・冒険のしおり（world/shiori.js）・画面（client/ui/rivals-r88.js）が 使う
 //   持ち物の 数え方は G1 の そろいの own と おなじ（shared/gear-r88.js の ownedIds: ふくろ・預かり所・装備。同じ 品は 1つ）
-import { ITEMS } from './data/items.js?v=d60d64b3ee65';
-import { ownedIds } from './gear-r88.js?v=d60d64b3ee65';
-import { workName } from './data/works.js?v=d60d64b3ee65';
-import { RIVAL_DOORS, DOOR_NEED, rivalsOf, rivalWon, rivalOpen, rivalMembers, doorOf, doorFlag, doorWorks } from './data/rivals-r88.js?v=d60d64b3ee65';
-import { rivalToday, dailyRivalOf, weekdayOf, WEEKDAY_NAMES } from './data/rivals-r88.js?v=d60d64b3ee65'; // G16班: 曜日で かわる ジムリーダー
-import { GEAR_SETS } from './data/gear-sets.js?v=d60d64b3ee65'; // G15班: 竜王のひ孫の じょうけん（ロトの装備 5つ）
+import { ITEMS } from './data/items.js?v=5fb965d8d3bd';
+import { ownedIds } from './gear-r88.js?v=5fb965d8d3bd';
+import { workName } from './data/works.js?v=5fb965d8d3bd';
+import { RIVAL_DOORS, DOOR_NEED, rivalsOf, rivalWon, rivalOpen, rivalMembers, doorOf, doorFlag, doorWorks } from './data/rivals-r88.js?v=5fb965d8d3bd';
+import { rivalToday, dailyRivalOf, weekdayOf, WEEKDAY_NAMES } from './data/rivals-r88.js?v=5fb965d8d3bd'; // G16班: 曜日で かわる ジムリーダー
+import { GEAR_SETS } from './data/gear-sets.js?v=5fb965d8d3bd'; // G15班: 竜王のひ孫の じょうけん（ロトの装備 5つ）
 
-export const HALL_NAME = 'まぼろしの回ろう';
+export const HALL_NAME = 'まぼろしの回廊';
 
 // その 作品の 品を いくつ 持って いるか（G11班: 2作品を まとめた とびら〈コナン・快と〉は 2作品の 合計）
 export function workOwned(c, work) {
@@ -99,7 +99,7 @@ export function rivalTrack(c) {
     id: 'rival', name: HALL_NAME, now: items.reduce((s, x) => s + Number(x.right.split('/')[0]), 0),
     total: RIVAL_DOORS.reduce((s, d) => s + rivalsOf(d.work).length, 0), unit: '人',
     where: 'ルミナの町の星の神殿（試練の番人のとなりの階段）',
-    note: `星の神殿に、まぼろしの回ろうがある。\n作品の品を${DOOR_NEED}つ集めると、その作品のとびらが開く。\nライバルのまぼろしに勝つと、その人の品がもらえる。`,
+    note: `星の神殿に、まぼろしの回廊がある。\n作品の品を${DOOR_NEED}つ集めると、その作品のとびらが開く。\nライバルのまぼろしに勝つと、その人の品がもらえる。`,
     items,
   };
 }
@@ -109,14 +109,14 @@ export function rivalRec(c, now = Date.now()) {
     if (!doorOpen(c, d.work)) continue;
     // G16班: 曜日の ライバル（ジムリーダー）は その 日の 人・前の 人に 勝って いる 人だけ
     const nx = rivalsOf(d.work).find((r) => !rivalWon(c, r.id) && (r.day === undefined || (rivalToday(r, now) && rivalOpen(c, r.id))));
-    if (nx && !rivalNeedLack(c, nx)) return { text: `まぼろしの回ろうで、${doorName(d.work)}の${nx.name}にちょうせんできます`, where: 'ルミナの町の星の神殿' };
+    if (nx && !rivalNeedLack(c, nx)) return { text: `まぼろしの回廊で、${doorName(d.work)}の${nx.name}に挑戦できます`, where: 'ルミナの町の星の神殿' };
   }
   // G6班: 勝った 人の ごほうびに、あとから 品が 足された（太極図の巻物）。もう一度 勝つと もらえる
   for (const d of RIVAL_DOORS) {
     if (!doorOpen(c, d.work)) continue;
     for (const r of rivalsOf(d.work)) {
       const add = rivalWon(c, r.id) ? (r.added || []).filter((id) => missingRewards(c, r).includes(id)) : [];
-      if (add.length) return { text: `まぼろしの回ろうで、${r.name}にもう一度勝つと、${add.map(itemName).join('と')}がもらえます`, where: 'ルミナの町の星の神殿' };
+      if (add.length) return { text: `まぼろしの回廊で、${r.name}にもう一度勝つと、${add.map(itemName).join('と')}がもらえます`, where: 'ルミナの町の星の神殿' };
     }
   }
   return null;

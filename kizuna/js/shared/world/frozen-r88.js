@@ -4,10 +4,10 @@
 //   しるしは なくならない（引きかえ では ない）。1人 1回（もらった 記録は キャラの flags の FIFTH_FLAG。売っても もう もらえない）
 //   「持って いる」は そろいの 数え方と 同じ（ふくろ・預かり所・装備。shared/gear-r88.js の ownedIds）
 //   聖はいの 水しょうの台（world/grail-r88.js）と 同じ 形
-import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
-import { addItem } from '../stats.js?v=d60d64b3ee65';
-import { ownedIds } from '../gear-r88.js?v=d60d64b3ee65';
-import { SPIRIT_MARKS, FIFTH_DRESS, FIFTH_FLAG } from '../data/items-r88-frozen.js?v=d60d64b3ee65';
+import { ITEMS } from '../data/items.js?v=5fb965d8d3bd';
+import { addItem } from '../stats.js?v=5fb965d8d3bd';
+import { ownedIds } from '../gear-r88.js?v=5fb965d8d3bd';
+import { SPIRIT_MARKS, FIFTH_DRESS, FIFTH_FLAG } from '../data/items-r88-frozen.js?v=5fb965d8d3bd';
 
 export const marksOf = (c) => {
   const own = ownedIds(c);
@@ -42,19 +42,19 @@ async function altarTalk(run) {
     const got = SPIRIT_MARKS.map((id, i) => (have.includes(id) ? MARK_NAME[i] : null)).filter(Boolean);
     return run.runSteps([
       note('こおった湖のほとりの、氷の石の台だ。\n風・火・水・大地の、4つのしるしがきざまれている。'),
-      note(got.length ? `${c.name}の持っている${got.join('と')}のしるしが、かすかに光った。\n（せいれいのしるし ${got.length}/4）` : '「4つのせいれいがそろう時、5つめの声が聞こえる」と書いてある。'),
+      note(got.length ? `${c.name}の持っている${got.join('と')}のしるしが、かすかに光った。\n（精霊のしるし ${got.length}/4）` : '「4つの精霊がそろう時、5つめの声が聞こえる」と書いてある。'),
     ]);
   }
   grantDress(c);
   run.world.sendSelf(s);
   run.world.markDirty();
   return run.runSteps([
-    note('こおった湖のほとりの、氷の石の台だ。\n持っている4つのしるしが、いっせいに光り始めた！'),
+    note('こおった湖のほとりの、氷の石の台だ。\n持っている4つのしるしが、一斉に光り始めた！'),
     ['sfx', 'sparkle'], ['flash'],
     note('風・火・水・大地の光が、台の上で1つになっていく…！\nどこからか、やさしい歌声が聞こえる…'),
-    note('まん中に、5つめのしるしがうかび上がった！\n光の中から、白くかがやくドレスがあらわれた！'),
+    note('真ん中に、5つめのしるしが浮かび上がった！\n光の中から、白くかがやくドレスがあらわれた！'),
     ['sfx', 'key'],
-    note(`${c.name}は、${ITEMS[FIFTH_DRESS].name}を手に入れた！\n（4つのしるしは、そのまま手もとにのこった）`),
+    note(`${c.name}は、${ITEMS[FIFTH_DRESS].name}を手に入れた！\n（4つのしるしは、そのまま手元にのこった）`),
   ]);
 }
 

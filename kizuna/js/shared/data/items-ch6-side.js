@@ -34,7 +34,7 @@ export const CH6_SIDE_ITEMS = {
   c6s_feast: {
     name: '星祭りのごちそう', type: 'use', price: 900, target: 'allies', battle: true, field: false,
     effect: { type: 'heal', base: [180, 200], fixed: true },
-    desc: '千年前の初めての星祭りのごちそうを、今のコックが作りなおした料理。戦いの中で、仲間みんなのHPを190ほど回復する。',
+    desc: '千年前の初めての星祭りのごちそうを、今のコックが作り直した料理。戦いの中で、仲間みんなのHPを190ほど回復する。',
   },
 };
 export const CH6_SIDE_KANA = {

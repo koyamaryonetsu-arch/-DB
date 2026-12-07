@@ -3,9 +3,9 @@
 //   ・ボスの 品（1人 1つ）・ふしぎな 力の ある 品・装備している 物は できない
 //   ・もらえる 素材は きたえる ときと 同じ しゅるい（data/forge.js の upgradeMat）。ランク・レア度・+の 数で ふえる
 //   ・バランス: 分解で もらえる 素材は、その 装備を 作る（レシピ）・きたえる のに 使う 素材より 少ない（テストで たしかめる）
-import { ITEMS } from './items.js?v=d60d64b3ee65';
-import { RECIPES, upgradeMat } from './forge.js?v=d60d64b3ee65';
-import { isShopGear } from './items-rare.js?v=d60d64b3ee65';
+import { ITEMS } from './items.js?v=5fb965d8d3bd';
+import { RECIPES, upgradeMat } from './forge.js?v=5fb965d8d3bd';
+import { isShopGear } from './items-rare.js?v=5fb965d8d3bd';
 
 const EQUIP_TYPES = ['weapon', 'armor', 'shield', 'head', 'acc'];
 const RECIPE_OF = new Map(RECIPES.map((r) => [r.id, r]));
@@ -17,7 +17,7 @@ export function salvageBlock(id) {
   const base = ITEMS[it.base || id] || it;
   if (isShopGear(base)) return '店の品（★1）は、分解しても素材にならないんだ。\n売ってしまうといい。';
   if (base.unique || base.boss) return 'それは大事な品だ。分解はやめておこう。';
-  if (base.perk || base.equipUse) return 'ふしぎな力のある品だ。分解はやめておこう。';
+  if (base.perk || base.equipUse) return '不思議な力のある品だ。分解はやめておこう。';
   // 第88回: 作品の 伝説の 品・「使う」品（data/items-r88-*.js）
   if (base.work && (base.grade === 'den' || base.use)) return '作品の力がやどる大事な品だ。分解はやめておこう。';
   return null;

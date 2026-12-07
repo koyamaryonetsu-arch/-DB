@@ -20,32 +20,32 @@
 // ・ふつうの オート（家族が「オート」に した とき）: しくみを 使わない（防御も 明かりを わけるも えらばない ＝ 今の 自動の 動き）
 // ・知っている 人（シミュレーター tools/sim-ch9.mjs。b.knowsCh9 'know'）: 3人組 … 前ぶれで 1人が 防御・のこりは すいこみ口／
 //   ためし … ともしびが 消えた 仲間に 明かりを わける・いぶきで ねらわれた 人は 身を 守る。'blind'（知らない 人）は たまに 気づく だけ
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { SHARE } from './data/abilities-c9a.js?v=d60d64b3ee65';
-import { C9A_NOZZLE } from './data/monsters-c9a.js?v=d60d64b3ee65';
-import { C9A } from './maps/c9a-flags.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { SHARE } from './data/abilities-c9a.js?v=5fb965d8d3bd';
+import { C9A_NOZZLE } from './data/monsters-c9a.js?v=5fb965d8d3bd';
+import { C9A } from './maps/c9a-flags.js?v=5fb965d8d3bd';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { pub, atbRate } from './battle.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
+import { pub, atbRate } from './battle.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
 // 第3部 第1章 第2幕: スピカの てらす・デデドン大王（battle-c9b.js）
-import { setupC9b, addTeru, teruPub, c9bGlow, c9bTurnStart, c9bEffect, c9bDamage, c9bKill, c9bPlan, c9bPub, c9bTell } from './battle-c9b.js?v=d60d64b3ee65';
+import { setupC9b, addTeru, teruPub, c9bGlow, c9bTurnStart, c9bEffect, c9bDamage, c9bKill, c9bPlan, c9bPub, c9bTell } from './battle-c9b.js?v=5fb965d8d3bd';
 // 第3部 第2章 第1幕: あつさ・カビ・スピカの ごほうび（battle-c10a.js）
-import { c10aAfter, c10GlowHeal, c10aAllyPub, someoneChooses } from './battle-c10a.js?v=d60d64b3ee65';
+import { c10aAfter, c10GlowHeal, c10aAllyPub, someoneChooses } from './battle-c10a.js?v=5fb965d8d3bd';
 // 第3部 第2章 第2幕: 水の めもり・本物が 動いた・てらす（battle-c10b.js）
-import { c10bAfter } from './battle-c10b.js?v=d60d64b3ee65';
+import { c10bAfter } from './battle-c10b.js?v=5fb965d8d3bd';
 // 第3部 第2章 第3幕: てらす（まぶしい・とばりが 消える）・星のうた（音が 止まる）・うき石（battle-c10c.js）
-import { c10cAfter, c10cAllyPub } from './battle-c10c.js?v=d60d64b3ee65';
+import { c10cAfter, c10cAllyPub } from './battle-c10c.js?v=5fb965d8d3bd';
 // 第3部 第2章 第4幕: てらす（うつし身が 消える）・星のうた（まくが 1色 へる）・まくを まとい直す・しるし・金の 音の ごほうび（battle-c10d.js）
-import { c10dAfter, c10dAllyPub, c10GlowStart } from './battle-c10d.js?v=d60d64b3ee65';
+import { c10dAfter, c10dAllyPub, c10GlowStart } from './battle-c10d.js?v=5fb965d8d3bd';
 // 第3部 第3章 第1幕: 時計の 数・サメ・星が よみがえる・スピカの ながれ星（battle-c11a.js）
-import { c11aAfter, c11aAllyPub, c11GlowStar } from './battle-c11a.js?v=d60d64b3ee65';
+import { c11aAfter, c11aAllyPub, c11GlowStar } from './battle-c11a.js?v=5fb965d8d3bd';
 // 第3部 第3章 第2幕: スピカの わすれ・天人・わすれの じょうたい・スピカの 名前をよぶ声（battle-c11b.js）
-import { c11bAfter, c11bAllyPub, c11bGlowCall } from './battle-c11b.js?v=d60d64b3ee65';
+import { c11bAfter, c11bAllyPub, c11bGlowCall } from './battle-c11b.js?v=5fb965d8d3bd';
 // 第3部 第3章 第3幕: メカの こわれた 体・てらした カード・へいたい・スピカの ふたりの光（battle-c11c.js）
-import { c11cAfter, c11cAllyPub, c11cGlowTwin } from './battle-c11c.js?v=d60d64b3ee65';
+import { c11cAfter, c11cAllyPub, c11cGlowTwin } from './battle-c11c.js?v=5fb965d8d3bd';
 // 第3部 第3章 第4幕: 輪・八つめの 音・スピカの 輪の 光・八つの音のうた（battle-c11d.js）
-import { c11dAfter, c11dAllyPub, c11dGlowRing, c11dGlowEight } from './battle-c11d.js?v=d60d64b3ee65';
+import { c11dAfter, c11dAllyPub, c11dGlowRing, c11dGlowEight } from './battle-c11d.js?v=5fb965d8d3bd';
 
 export { SHARE };
 export const AIM = 'm9t_aim';
@@ -490,7 +490,7 @@ function suck(b, c, ev) {
   const g = guardOf(b);
   if (g) {
     t.guards++;
-    ev.lines.push(`${g.name}が、星の子の前に立って、すいこみを受けとめた！`);
+    ev.lines.push(`${g.name}が、星の子の前に立って、すいこみを受け止めた！`);
     ev.fx = { type: 'ability', anim: 'c9t_suck', actor: c.id, targets: [g.id], side: 'enemy' };
     // 人が 動かす キャラ（家族の キャラ）が 受けとめる ときは、人数で 合わせる（few.guard）
     b.physHit(c, g, { mult: tc.suck.mult * (g.kind === 'player' ? tc.guard : 1), acc: 9 }, ev, 'phys');
@@ -566,7 +566,7 @@ function darkCheck(b, ev, but = null) {
   if (!trialConf(h, b).lose) {
     if (ev && !h.c9h.darkSaid) {
       h.c9h.darkSaid = true;
-      post(ev).push('あたりが、まっくらになってしまった…。（ともしびがつくまで、夜明けは近づかない。スピカの光を待とう）');
+      post(ev).push('あたりが、真っ暗になってしまった…。（ともしびがつくまで、夜明けは近づかない。スピカの光を待とう）');
     }
     return;
   }

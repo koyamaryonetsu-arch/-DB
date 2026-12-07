@@ -15,12 +15,12 @@
 // ・砂に もぐる（Step 6 の 砂クジラ）: 技の 効果 { type: 'burrow', next: '<とび出す 技>' }。
 //   「砂の中に もぐった！」→ つぎの 自分の 番まで ねらえない（味方の 攻撃・呪文・特技の 的に ならない。全体の 呪文も 当たらない）。
 //   ゲージが たまってくると「砂が もり上がった…！」（前ぶれ。身を 守る じかん）→ つぎの 番に 出てきて とび出す 技（ai.js の telegraph）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ITEMS } from './data/items.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { DUAL_TECHS } from './data/dual.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ITEMS } from './data/items.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { DUAL_TECHS } from './data/dual.js?v=5fb965d8d3bd';
 // こうどうゲージの はやさ（battle.js。たがいに よびあうが、つかうのは たたかいの 中だけ）
-import { atbRate } from './battle.js?v=d60d64b3ee65';
+import { atbRate } from './battle.js?v=5fb965d8d3bd';
 
 export const MIRROR_ID = 'moon_mirror';
 const LETTERS = 'ABCDEFGH';
@@ -99,7 +99,7 @@ function laugh(b, c, ev) {
   };
   ev.postLines = ev.postLines || [];
   if (!ev.laughAt) {
-    ev.postLines.push(`どこからか、${MONSTERS[b.mirage.species].laughBy || 'わらい声'}がひびく…「フハハハ…！」`);
+    ev.postLines.push(`どこからか、${MONSTERS[b.mirage.species].laughBy || '笑い声'}がひびく…「フハハハ…！」`);
     ev.laughAt = {};
   }
   if (ev.laughAt[who.id] === undefined) {
@@ -121,7 +121,7 @@ function mirageHeal(b, real, conf, ev) {
   const name = MONSTERS[b.mirage.species].name;
   const text = ev.mirageHeal > 0 ? `${name}のキズが、${ev.mirageHeal}回復した…！` : `${name}は、キズひとつない…。`;
   if (ev.healAt === undefined) {
-    ev.postLines.push(`どこからか、${conf.laughBy || 'わらい声'}がひびく…「ふふふ…」`);
+    ev.postLines.push(`どこからか、${conf.laughBy || '笑い声'}がひびく…「ふふふ…」`);
     ev.healAt = ev.postLines.length;
     ev.postLines.push(text);
   } else ev.postLines[ev.healAt] = text;
@@ -200,7 +200,7 @@ export function mirageRemake(b, c, ev) {
     x.letter = LETTERS[i];
     x.name = x.baseName + x.letter;
   });
-  ev.lines.push(`${MONSTERS[M.species].name}は、まぼろしを作り出した！`, `${group.length}人の${MONSTERS[M.species].name}が、すばやく入れかわった…！`);
+  ev.lines.push(`${MONSTERS[M.species].name}は、まぼろしを作り出した！`, `${group.length}人の${MONSTERS[M.species].name}が、すばやく入れ替わった…！`);
   ev.fx = { type: 'ability', anim: 'mirage', actor: c.id, targets: group.map((x) => x.id), side: c.side, mirage: true };
   ev.warn = true;
   for (const x of group) ev.upd.push(x);

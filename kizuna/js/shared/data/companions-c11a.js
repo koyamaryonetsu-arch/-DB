@@ -13,7 +13,7 @@ export const FRIENDS_C11A = {
     growth: { hp: 1.1, mp: 0.6, str: 1.1, def: 1.1, agi: 0.85, mag: 0.6, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm11a_jl_sting'], [9, 'hoimi'], [14, 'sukara'], [20, 'm11a_jl_flash']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ほしのうみクラゲ。仲間になると、夜の水あびのとき、かさをぴかぴか光らせてくれる。',
+    note: 'ほしのうみクラゲ。仲間になると、夜の水浴びのとき、かさをぴかぴか光らせてくれる。',
   },
   c11a_comet: {
     rate: 1 / 12, mix: ['dragon'], names: ['ホウキ', 'スイセイ', 'シッポボシ', 'ピュー'],
@@ -27,7 +27,7 @@ export const FRIENDS_C11A = {
     growth: { hp: 1.05, mp: 0.5, str: 1.2, def: 1.0, agi: 1.2, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm11a_ry_glide'], [9, 'baikiruto'], [14, 'sukara'], [20, 'm11a_ry_wave']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'あまのがわエイ。仲間になると、星の海のおさんぽに、せなかへ乗せてくれる。',
+    note: 'あまのがわエイ。仲間になると、星の海のおさんぽに、背中へ乗せてくれる。',
   },
   c11a_tobi: {
     rate: 1 / 10, mix: ['beast'], names: ['トビボシ', 'ピョンウオ', 'ナガレ', 'ハネスケ'],
@@ -55,14 +55,14 @@ export const FRIENDS_C11A = {
     growth: { hp: 0.95, mp: 1.3, str: 0.7, def: 0.95, agi: 1.05, mag: 1.45, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm11a_ws_thread'], [9, 'hoimi'], [14, 'behoimi'], [20, 'm11a_ws_tie']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ほしつなぎ。仲間になると、光の糸で、まいごにならないように道しるべを作ってくれる。',
+    note: 'ほしつなぎ。仲間になると、光の糸で、迷子にならないように道しるべを作ってくれる。',
   },
   c11a_owl: {
     rate: 1 / 24, mix: ['undead'], names: ['ヨルホウ', 'ミミズク', 'ホシミ', 'フクスケ'],
     growth: { hp: 1.0, mp: 1.2, str: 0.8, def: 0.95, agi: 1.1, mag: 1.35, heal: 0.6 },
     learn: [[1, 'm_bite'], [4, 'm11a_ow_swoop'], [9, 'hoimi'], [14, 'behoimi'], [20, 'm11a_ow_gaze']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'しまのよるフクロウ。仲間になると、夜のあいだ、ずっと見はりをしてくれる。',
+    note: 'しまのよるフクロウ。仲間になると、夜のあいだ、ずっと見張りをしてくれる。',
   },
 };
 

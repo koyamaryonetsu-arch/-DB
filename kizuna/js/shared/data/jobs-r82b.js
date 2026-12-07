@@ -10,16 +10,16 @@
 
 export const JOBS_R82B = {
   samurai_kid: {
-    id: 'samurai_kid', name: 'サムライ小ぞう', kana: 'さむらいこぞう', short: '小ぞう', tier: 0, family: 'phys', color: '#e0782a',
-    desc: '「天下一のサムライになる！」が口ぐせの、元気いっぱいの男の子。木刀をふり回して、まっすぐ前へつっこむ。おなかがすくと力が出ない。きわめると雷神けんの剣士になれる。',
+    id: 'samurai_kid', name: 'サムライ小僧', kana: 'さむらいこぞう', short: '小僧', tier: 0, family: 'phys', color: '#e0782a',
+    desc: '「天下一のサムライになる！」が口癖の、元気いっぱいの男の子。木刀を振り回して、まっすぐ前へつっこむ。おなかがすくと力が出ない。きわめると雷神剣の剣士になれる。',
     mods: { hp: 1.1, mp: 0.75, str: 1.3, def: 1.0, agi: 1.25, mag: 0.4, heal: 0.65 },
     weapons: ['sword', 'bat', 'none'], shield: false, armor: ['cloth', 'gi'], helm: true,
     perLv: { str: 0.5, agi: 0.8 },
     learn: [[1, 'kk_men'], [2, 'kk_harahetta'], [3, 'kk_kazaguruma'], [5, 'kk_mushaburui'], [7, 'kk_kabuto'], [10, 'samurai_kid_sig']],
   },
   raijin_sword: {
-    id: 'raijin_sword', name: '雷神けんの剣士', kana: 'らいじんけんのけんし', short: '雷神けん', tier: 1, req: ['samurai_kid'], family: 'phys', color: '#e8c020',
-    desc: 'かみなりの力をやどす刀「雷神けん」に、えらばれた剣士。刀に雷の玉がはまっていて、剣の技がみんな雷になる。サムライ小ぞうをきわめるとなれる。',
+    id: 'raijin_sword', name: '雷神剣の剣士', kana: 'らいじんけんのけんし', short: '雷神剣', tier: 1, req: ['samurai_kid'], family: 'phys', color: '#e8c020',
+    desc: 'かみなりの力をやどす刀「雷神剣」に、えらばれた剣士。刀に雷の玉がはまっていて、剣の技がみんな雷になる。サムライ小僧をきわめるとなれる。',
     mods: { hp: 1.1, mp: 0.95, str: 1.45, def: 1.0, agi: 1.4, mag: 0.55, heal: 0.5 },
     weapons: ['sword', 'none'], shield: false, armor: ['cloth', 'gi'], helm: true,
     perLv: { str: 1, agi: 0.5 },
@@ -27,7 +27,7 @@ export const JOBS_R82B = {
   },
   yaiba: {
     id: 'yaiba', name: 'ヤイバ', kana: 'やいば', short: 'ヤイバ', tier: 2, req: ['raijin_sword'], family: 'phys', color: '#2a6ad8',
-    desc: '雷・火・水・氷の玉を、刀にはめかえて戦う少年剣士。玉をかえると、剣の技の属性がかわる。どんな敵の弱点もつける。雷の天気だと、もっと強い。雷神けんの剣士をきわめるとなれる。',
+    desc: '雷・火・水・氷の玉を、刀にはめかえて戦う少年剣士。玉をかえると、剣の技の属性がかわる。どんな敵の弱点もつける。雷の天気だと、もっと強い。雷神剣の剣士をきわめるとなれる。',
     mods: { hp: 1.35, mp: 0.9, str: 1.65, def: 1.15, agi: 1.55, mag: 0.85, heal: 0.9 },
     weapons: ['sword', 'none'], shield: false, armor: ['cloth', 'gi'], helm: true,
     perLv: { str: 1, agi: 1 },
@@ -49,6 +49,6 @@ export const R82B_JOBS = R82B_ORDERS.flat();
 
 // 神殿の うわさ（超級職・伝説）
 export const HINTS_R82B = {
-  yaiba: '雷神けんの剣士をきわめた者は、いろいろな玉を刀にはめて戦えるらしい…',
+  yaiba: '雷神剣の剣士をきわめた者は、いろいろな玉を刀にはめて戦えるらしい…',
   ryujin_samurai: 'ヤイバと、ほかの超級職を1つきわめた者は、7つの玉をそろえて竜神けんをふるえるらしい…',
 };

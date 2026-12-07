@@ -4,15 +4,15 @@
 //   お金: 100・1000・10000ゴールド・全部・金額を入れる → 「〇〇ゴールドですね。よろしいですか？」
 //   道具: ふくろ（預かり所）の 品物を えらぶ → いくつ？ → 預ける（引き出す）
 // 全滅すると 持っている お金は 半分に なるが、預けた お金は へらない
-import { el, esc, askText } from './dom.js?v=d60d64b3ee65';
-import { Counter } from './counter.js?v=d60d64b3ee65';
-import { request } from './shop.js?v=d60d64b3ee65';
-import { itemStats, rankText } from './info.js?v=d60d64b3ee65';
-import { ITEMS } from '../../shared/data/items.js?v=d60d64b3ee65';
-import { itemCount } from '../../shared/stats.js?v=d60d64b3ee65';
-import { BANK_KINDS, BANK_STACK, BANK_GOLD_MAX } from '../../shared/data/facilities.js?v=d60d64b3ee65';
-import { bankGold, bankCount, BAG_STACK } from '../../shared/world/bank.js?v=d60d64b3ee65';
-import { boardIconURL } from '../render/boards.js?v=d60d64b3ee65';
+import { el, esc, askText } from './dom.js?v=5fb965d8d3bd';
+import { Counter } from './counter.js?v=5fb965d8d3bd';
+import { request } from './shop.js?v=5fb965d8d3bd';
+import { itemStats, rankText } from './info.js?v=5fb965d8d3bd';
+import { ITEMS } from '../../shared/data/items.js?v=5fb965d8d3bd';
+import { itemCount } from '../../shared/stats.js?v=5fb965d8d3bd';
+import { BANK_KINDS, BANK_STACK, BANK_GOLD_MAX } from '../../shared/data/facilities.js?v=5fb965d8d3bd';
+import { bankGold, bankCount, BAG_STACK } from '../../shared/world/bank.js?v=5fb965d8d3bd';
+import { boardIconURL } from '../render/boards.js?v=5fb965d8d3bd';
 
 const AGAIN = 'ほかにもご用はありますか？';
 
@@ -37,8 +37,8 @@ function summary(game, hint = '') {
 const HINTS = {
   depositGold: '持っているお金を預ける。\n預けたお金は、全滅してもへらない。',
   withdrawGold: '預けたお金を引き出す。\nどこの預かり所でも引き出せる。',
-  depositItem: 'ふくろの道具や装備を預ける。\n1種類99個まで、全部で60種類までお預かりできる。',
-  withdrawItem: '預けた道具を、ふくろにもどす。',
+  depositItem: '袋の道具や装備を預ける。\n1種類99個まで、全部で60種類までお預かりできる。',
+  withdrawItem: '預けた道具を、袋にもどす。',
   exit: '',
 };
 
@@ -150,7 +150,7 @@ async function itemLoop(game, ct, deposit) {
     const room = deposit ? BANK_STACK - bankCount(me, it.value) : BAG_STACK - itemCount(me, it.value);
     const max = Math.min(have, room);
     if (max <= 0) {
-      await ct.say(deposit ? `${d.name}は、${BANK_STACK}個までしかお預かりできません。` : `${d.name}は、ふくろに${BAG_STACK}個までしか入りません。`);
+      await ct.say(deposit ? `${d.name}は、${BANK_STACK}個までしかお預かりできません。` : `${d.name}は、袋に${BAG_STACK}個までしか入りません。`);
       await ct.tap(1800);
       line = AGAIN_I;
       continue;

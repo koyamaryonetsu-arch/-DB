@@ -21,7 +21,7 @@ export const HIRA_R66C_ABILITIES = {
         { type: 'status', status: 'blind', chance: 0.45, turns: [2, 3] },
       ],
     },
-    desc: 'カメラのフラッシュが、いっせいに光る。敵全体に光のダメージ。目がくらむ敵もいる。', cast: 'パシャパシャ！{a}の記者会見が始まった！', anim: 'holy',
+    desc: 'カメラのフラッシュが、一斉に光る。敵全体に光のダメージ。目がくらむ敵もいる。', cast: 'パシャパシャ！{a}の記者会見が始まった！', anim: 'holy',
   }),
   hi_sor_kunizukuri: sk('souri', {
     name: '笑顔の国づくり', kana: 'えがおのくにづくり', mp: 26, target: 'allies', role: 'heal',
@@ -32,7 +32,7 @@ export const HIRA_R66C_ABILITIES = {
   hi_kch_yuutai: sk('kaichou', {
     name: '株主ゆうたい', kana: 'かぶぬしゆうたい', mp: 24, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [100, 125], thr: 50 }, { type: 'mpHeal', base: [8, 12] }] },
-    desc: 'いつもおうえんしてくれるみんなに、おれいのプレゼント。仲間全員のHPとMPを回復する。', cast: '{a}「いつもありがとう。おれいの品だよ」', anim: 'coins',
+    desc: 'いつも応援してくれるみんなに、おれいのプレゼント。仲間全員のHPとMPを回復する。', cast: '{a}「いつもありがとう。おれいの品だよ」', anim: 'coins',
   }),
   hi_kch_golf: sk('kaichou', {
     name: '純金のゴルフスイング', kana: 'じゅんきんのごるふすいんぐ', mp: 20, target: 'enemy',
@@ -60,10 +60,10 @@ export const HIRA_R66C_ABILITIES = {
         { type: 'atbSet', sub: 40, chance: 0.45, msg: '{t}は、わなにかかって動けない！', failMsg: '{t}は、わなに気がついた！' },
       ],
     },
-    desc: '組織がしかけた、ひみつのわな。敵全体に闇のダメージ。わなにかかって、行動がおくれる敵もいる。', cast: '{a}「…もう、手は打ってあるよ」', anim: 'dark1',
+    desc: '組織がしかけた、秘密のわな。敵全体に闇のダメージ。わなにかかって、行動がおくれる敵もいる。', cast: '{a}「…もう、手は打ってあるよ」', anim: 'dark1',
   }),
   hi_ano_kemuri: sk('ano_kata', {
-    name: 'ふしぎな黒いけむり', kana: 'ふしぎなくろいけむり', mp: 20, target: 'enemies', role: 'sup',
+    name: '不思議な黒いけむり', kana: 'ふしぎなくろいけむり', mp: 20, target: 'enemies', role: 'sup',
     effect: {
       type: 'multi',
       parts: [
@@ -71,7 +71,7 @@ export const HIRA_R66C_ABILITIES = {
         { type: 'status', status: 'blind', chance: 0.45, turns: [2, 3] },
       ],
     },
-    desc: 'もくもくと黒いけむりがたちこめる。敵全体の守備力が下がり、目がくらむ敵もいる。', cast: '{a}のまわりから、黒いけむりがわき出した…', anim: 'dark1',
+    desc: 'もくもくと黒いけむりがたちこめる。敵全体の守備力が下がり、目がくらむ敵もいる。', cast: '{a}のまわりから、黒いけむりが湧き出した…', anim: 'dark1',
   }),
 };
 

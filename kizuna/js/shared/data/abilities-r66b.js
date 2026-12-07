@@ -54,7 +54,7 @@ export const R66B_ABILITIES = {
   nk_ribbon: {
     name: 'キラキラ流れ星', kana: 'きらきらながれぼし', kind: 'skill', job: 'new_kawaii', mp: 24, target: 'enemies',
     effect: { type: 'magic', element: 'light', base: [125, 150], thr: 75 },
-    desc: 'リボンをつけた流れ星が、つぎつぎにふってくる。敵全体に光の大ダメージ。', cast: '{a}が空を指さすと、キラキラの流れ星がふってきた！', anim: 'meteor',
+    desc: 'リボンをつけた流れ星が、次々にふってくる。敵全体に光の大ダメージ。', cast: '{a}が空を指さすと、キラキラの流れ星がふってきた！', anim: 'meteor',
   },
   new_kawaii_sig: {
     name: '世界一かわいいライブ', kana: 'せかいいちかわいいらいぶ', kind: 'skill', job: 'new_kawaii', mp: 42, target: 'enemies',
@@ -65,7 +65,7 @@ export const R66B_ABILITIES = {
         { type: 'buff', target: 'allies', stats: ['atk', 'mag'], mult: 1.25, dur: 30 },
       ],
     },
-    desc: 'ピンクのライトとハートがあふれる、ニューカワイイの最強のライブ。敵全体に光の大ダメージ。仲間全員の攻撃力と魔力も上がる。', cast: '{a}「世界でいちばんかわいいライブ、始めます！」', anim: 'new_kawaii_sig',
+    desc: 'ピンクのライトとハートがあふれる、ニューカワイイの最強のライブ。敵全体に光の大ダメージ。仲間全員の攻撃力と魔力も上がる。', cast: '{a}「世界で一番かわいいライブ、始めます！」', anim: 'new_kawaii_sig',
   },
 
   // ───────────── SMAP（伝説の職業。星の歌姫 か アラシ。男性だけ） ─────────────
@@ -113,12 +113,12 @@ export const R66B_ABILITIES = {
 
   // ───────────── 大御所（伝説の職業。M-1王者＋ほかの 超級職 1つ） ─────────────
   og_hitokoto: {
-    name: '大御所のひとこと', kana: 'おおごしょのひとこと', kind: 'skill', job: 'oogosho', mp: 12, target: 'enemy',
+    name: '大御所の一言', kana: 'おおごしょのひとこと', kind: 'skill', job: 'oogosho', mp: 12, target: 'enemy',
     effect: {
       type: 'multi',
       parts: [
         { type: 'magic', base: [135, 160], thr: 70 },
-        { type: 'atbSet', sub: 35, chance: 0.6, msg: '{t}は、思わずふき出した！', failMsg: '{t}は、ぐっとこらえた！' },
+        { type: 'atbSet', sub: 35, chance: 0.6, msg: '{t}は、思わず吹き出した！', failMsg: '{t}は、ぐっとこらえた！' },
       ],
     },
     desc: 'ぼそっと言ったひとことが、ずしんとひびく。敵1体に大ダメージ。笑って動きがおそくなることもある。', cast: '{a}「…まあ、そういうことやな」', anim: 'r66b_laugh',
@@ -181,12 +181,12 @@ export const R66B_ABILITIES = {
   fc_houchou: {
     name: '黄金の包丁さばき', kana: 'おうごんのほうちょうさばき', kind: 'skill', job: 'five_star_chef', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 0.85, hits: 4, critBonus: 0.1 },
-    desc: '金色にかがやく包丁で、目にもとまらぬ早わざ。敵1体に4回切りつけ、会心が出やすい。', cast: '{a}の黄金の包丁さばき！', anim: 'slash_multi',
+    desc: '金色にかがやく包丁で、目にもとまらぬ早業。敵1体に4回切りつけ、会心が出やすい。', cast: '{a}の黄金の包丁さばき！', anim: 'slash_multi',
   },
   fc_flambe: {
     name: '炎のフランベ', kana: 'ほのおのふらんべ', kind: 'skill', job: 'five_star_chef', mp: 18, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [110, 130], thr: 70 },
-    desc: 'フライパンから、ぼわっと大きな炎が上がる。敵全体に炎のダメージ。', cast: '{a}のフランベ！炎がまい上がった！', anim: 'fire_tornado',
+    desc: 'フライパンから、ぼわっと大きな炎が上がる。敵全体に炎のダメージ。', cast: '{a}のフランベ！炎が舞い上がった！', anim: 'fire_tornado',
   },
   fc_soup: {
     name: 'ぽかぽかスープ', kana: 'ぽかぽかすーぷ', kind: 'skill', job: 'five_star_chef', mp: 18, target: 'allies', role: 'heal',
@@ -196,7 +196,7 @@ export const R66B_ABILITIES = {
   fc_main: {
     name: 'とくべつメインディッシュ', kana: 'とくべつめいんでぃっしゅ', kind: 'skill', job: 'five_star_chef', mp: 26, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [130, 160], thr: 70 }, { type: 'buff', stats: ['atk', 'mag'], mult: 1.3, dur: 40 }] },
-    desc: 'この日のためのとくべつなメインディッシュ。仲間全員のHPを大きく回復して、攻撃力と魔力も上がる。', cast: '{a}「本日のメインディッシュでございます」', anim: 'r66b_dish',
+    desc: 'この日のための特別なメインディッシュ。仲間全員のHPを大きく回復して、攻撃力と魔力も上がる。', cast: '{a}「本日のメインディッシュでございます」', anim: 'r66b_dish',
   },
   fc_dessert: {
     name: 'ごほうびデザート', kana: 'ごほうびでざーと', kind: 'skill', job: 'five_star_chef', mp: 20, target: 'allies', role: 'sup',

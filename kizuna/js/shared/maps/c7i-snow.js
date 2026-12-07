@@ -8,23 +8,23 @@
 // ・時の砂時計（world/time-glass.js）: north ⇔ c7i_snow（timePair）。カイが 仲間に なった あと、トキネの 話を 聞くと 使える（c7_snow。map.timeSpot）
 // ・時をこえる手紙（data/sidequests-c7i.js）: 千年前で うめる 所と、今の おなじ 座標で 見つける 所（白雪の里・白銀の湖の 岸・湯けむりの谷）
 // だいほんは data/story-c7i.js
-import { T, TILE_INFO } from '../tiles.js?v=d60d64b3ee65';
-import { hash2 } from '../rng.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { parseRows16, wideTiles } from './past.js?v=d60d64b3ee65';
-import { NORTH_PLACES, NORTH_POS, NORTH_ARRIVE, LAKE3, northWeatherAt } from './north.js?v=d60d64b3ee65';
-import { VILLAGE7I_ROWS, VILLAGE7I_SPOTS, VILLAGE7I_ROOFS } from './c7i-village-rows.js?v=d60d64b3ee65';
+import { T, TILE_INFO } from '../tiles.js?v=5fb965d8d3bd';
+import { hash2 } from '../rng.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { parseRows16, wideTiles } from './past.js?v=5fb965d8d3bd';
+import { NORTH_PLACES, NORTH_POS, NORTH_ARRIVE, LAKE3, northWeatherAt } from './north.js?v=5fb965d8d3bd';
+import { VILLAGE7I_ROWS, VILLAGE7I_SPOTS, VILLAGE7I_ROOFS } from './c7i-village-rows.js?v=5fb965d8d3bd';
 import {
   C7I, ARRIVE7I, C7I_SNOW, PRESENT_SNOW, VILLAGE7I, CASTLE_WALL, CASTLE_DOOR, THORNS, WITCH_ZONE, WITCH_POS, LETTER7I, LETTER7I_SIDE,
-} from './c7i-flags.js?v=d60d64b3ee65';
-import { c7icArrive } from './c7i-castle.js?v=d60d64b3ee65';
+} from './c7i-flags.js?v=5fb965d8d3bd';
+import { c7icArrive } from './c7i-castle.js?v=5fb965d8d3bd';
 
 export const C7I_SNOW_NAME = '千年前のシロガネ地方';
 const VIL = NORTH_PLACES.dragon_village, KAN = NORTH_PLACES.kanatoko, YUN = NORTH_PLACES.yunoha;
 const V = (x, y) => ({ x: VILLAGE7I.x + x, y: VILLAGE7I.y + y });
 const inRect = (x, y, r, pad = 0) => x >= r.x - pad && y >= r.y - pad && x < r.x + r.w + pad && y < r.y + r.h + pad;
 // 千年前の 名前（湯けむりの谷 … 今の 温泉の里ユノハ・雪のひろ野 … 今の 鉱山の町カナトコ）
-export const VALLEY7I = { ...YUN, name: '湯けむりの谷' };
+export const VALLEY7I = { ...YUN, name: '湯煙の谷' };
 export const FIELD7I = { ...KAN, name: '雪のひろ野' };
 
 // ───────────── だいじな 場所 ─────────────
@@ -43,7 +43,7 @@ export const C7I_POS = {
 export const LETTER7I_SPOTS = { 1: { x: 60, y: 55 }, 2: { x: 43, y: 56 }, 3: { x: 101, y: 85 } };
 // たのむ 人（千年前）
 export const LETTER7I_ASKERS = { 1: 'c7i_kid', 2: 'c7i_fisher', 3: 'c7i_traveler' };
-export const LETTER7I_PLACES = { 1: '白雪の里', 2: '白銀の湖の岸', 3: '湯けむりの谷' };
+export const LETTER7I_PLACES = { 1: '白雪の里', 2: '白銀の湖の岸', 3: '湯煙の谷' };
 export const LETTER7I_NOW_PLACES = { 1: '竜守りの村の広場', 2: '白銀の湖の岸', 3: '温泉の里ユノハ' };
 
 // ───────────── 千年前の シロガネ地方を 今の 地図から 作る ─────────────
@@ -130,9 +130,9 @@ function snowNpcs() {
     npc('c7i_kai', 'カイ', at(C7I_POS.kai), 'kai', 'c7i_kai', { dir: 'up', show: { all: [C7I.frost], not: [C7I.witch] } }),
     // 白銀の湖の 漁師（時をこえる手紙 2）・湯けむりの谷の 旅人（時をこえる手紙 3）
     npc('c7i_fisher', '湖の若い漁師', [41, 57], 'snow_m', 'c7i_fisher', { dir: 'left' }),
-    npc('c7i_traveler', '湯けむりの旅人', [99, 85], 'onsen_m', 'c7i_traveler', { dir: 'right' }),
+    npc('c7i_traveler', '湯煙の旅人', [99, 85], 'onsen_m', 'c7i_traveler', { dir: 'right' }),
     // 城の 前の いばらの魔女（中ボス。B の きまった 戦い c7_witch。大きな 人の え）
-    npc('c7i_witch_npc', 'いばらの魔女', [WITCH_POS.x, WITCH_POS.y], 'c7i_witch_npc', 'c7i_witch_event', { big: true, show: { not: [C7I.witch] } }),
+    npc('c7i_witch_npc', '茨の魔女', [WITCH_POS.x, WITCH_POS.y], 'c7i_witch_npc', 'c7i_witch_event', { big: true, show: { not: [C7I.witch] } }),
   ];
 }
 

@@ -29,13 +29,13 @@ export const MONSTERS_DQM = {
     name: 'ローズクイーン', lv: 40, hp: 520, mp: 90, str: 130, def: 90, agi: 86, mag: 120,
     race: 'plant', size: 'm', hit: 'slash', resist: { fire: 1.4, ice: 1.2, poison: 0.3, confuse: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_rose_whip' }, { w: 1, id: 'dq_rose_charm', cond: 'notRecent:dq_rose_charm' }, { w: 1, id: 'dq_rose_storm' }],
-    desc: '大きな赤いバラの花から生まれた、ばらの女王。うつくしいすがたにみとれていると、いばらのムチがとんでくる。',
+    desc: '大きな赤いバラの花から生まれた、ばらの女王。うつくしいすがたにみとれていると、茨のムチがとんでくる。',
   }),
   yggdra_child: mon({
-    name: 'せかいじゅの子', lv: 55, hp: 1100, mp: 160, str: 150, def: 170, agi: 60, mag: 180,
+    name: '世界じゅの子', lv: 55, hp: 1100, mp: 160, str: 150, def: 170, agi: 60, mag: 180,
     race: 'plant', size: 'l', hit: 'smash', resist: { fire: 1.3, poison: 0.2, sleep: 0.3, light: 0.6 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'og_plant_whip' }, { w: 1, id: 'dq_world_tree', cond: 'notRecent:dq_world_tree' }],
-    desc: '世界のまん中に立つという、大きな木の子ども。その葉っぱには、死んだ者も生き返らせる力があるという。',
+    desc: '世界の真ん中に立つという、大きな木の子ども。その葉っぱには、死んだ者も生き返らせる力があるという。',
   }),
   // ───── ゾンビ系 ─────
   lantern_ghost: mon({
@@ -48,27 +48,27 @@ export const MONSTERS_DQM = {
     name: 'がいこつ王', lv: 56, hp: 1150, mp: 120, str: 200, def: 150, agi: 80, mag: 130,
     race: 'undead', size: 'l', hit: 'slash', resist: { dark: 0.3, light: 1.5, poison: 0, sleep: 0.3, paralyze: 0.4 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_darkslash' }, { w: 1, id: 'dq_bone_king', cond: 'notRecent:dq_bone_king' }, { w: 1, id: 'chikaratame', cond: 'notRecent:chikaratame' }],
-    desc: 'ほねの国の王さま。ぼろぼろのマントと、金のかんむり。ひと声で、地面からほねの兵たちがおき上がる。',
+    desc: 'ほねの国の王様。ぼろぼろのマントと、金のかんむり。ひと声で、地面からほねの兵たちがおき上がる。',
   }),
   // ───── せいれい系 ─────
   koyomi_spirit: mon({
     name: 'こよみのせいれい', lv: 56, hp: 980, mp: 200, str: 120, def: 120, agi: 110, mag: 200,
     race: 'spirit', size: 'm', flying: true, hit: 'magic', resist: { fire: 0.7, ice: 0.7, wind: 0.7, light: 0.7, sleep: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_winter_snow' }, { w: 1, id: 'dq_seasons', cond: 'notRecent:dq_seasons' }, { w: 1, id: 'dq_spring_breeze', cond: 'allyHurt' }],
-    desc: '春・夏・秋・冬をめぐらせる、こよみのせいれい。手にした本をめくるたびに、まわりの季節がかわる。',
+    desc: '春・夏・秋・冬をめぐらせる、こよみの精霊。手にした本をめくるたびに、まわりの季節がかわる。',
   }),
   // ───── 物質系 ─────
   killer_karakuri: mon({
     name: 'キラーからくり', lv: 42, hp: 560, mp: 40, str: 160, def: 140, agi: 90, mag: 20, turns: 2,
     race: 'material', size: 'm', hit: 'slash', resist: { bolt: 1.4, poison: 0, sleep: 0, confuse: 0.3, ice: 0.8 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_killer_slash' }, { w: 1, id: 'dq_killer_arrow' }],
-    desc: '古い王国が作った、戦いのためのからくり兵。4本の足で走り、剣と弓で、1回に2度こうげきしてくる。',
+    desc: '古い王国が作った、戦いのためのからくり兵。4本の足で走り、剣と弓で、1回に2度攻撃してくる。',
   }),
   hitokui_box: mon({
     name: 'ひとくい箱', lv: 34, hp: 380, mp: 40, str: 130, def: 100, agi: 70, mag: 40,
     race: 'material', size: 'm', hit: 'bite', resist: { poison: 0, sleep: 0.5, bolt: 1.2 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_chomp' }, { w: 1, id: 'm_pot_suck' }],
-    desc: '宝箱のふりをして、旅人を待ちぶせる魔物。ばけばこよりずっと大きな口で、会心のかみつきをねらってくる。',
+    desc: '宝箱のふりをして、旅人を待ち伏せる魔物。ばけばこよりずっと大きな口で、会心のかみつきをねらってくる。',
   }),
   // ───── 悪魔系 ─────
   petit_devil: mon({
@@ -82,6 +82,6 @@ export const MONSTERS_DQM = {
     name: '竜王のまご', lv: 58, hp: 1050, mp: 180, str: 170, def: 140, agi: 100, mag: 180,
     race: 'dragon', size: 'm', hit: 'magic', resist: { fire: 0.4, dark: 0.5, ice: 0.8, sleep: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_dark_breath' }, { w: 1, id: 'dq_dragon_lord', cond: 'notRecent:dq_dragon_lord' }],
-    desc: '大むかしの竜王の、まご。まだ小さいが、おこると大きな竜のすがたにかわり、ものすごい炎をはく。',
+    desc: '大昔の竜王の、まご。まだ小さいが、おこると大きな竜のすがたにかわり、ものすごい炎をはく。',
   }),
 };

@@ -15,19 +15,19 @@
 // 戦いの マス・ボスの マスは ほんとうの 戦い（world/battles.js の startFixedBattle）。
 //   すごろく場の 受付の だいほん（SG_HOOKS.desk）が、まどを とじて 戦い → 終わったら また まどを 開く。盤の ようすは そのまま
 //   負けると その すごろくは おわり（お金は へらない。その場で 元気に なる: encounters の loseOk）
-import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
-import { addItem, removeItem, itemCount, computeStats, fullHeal } from '../stats.js?v=d60d64b3ee65';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=d60d64b3ee65';
+import { ITEMS } from '../data/items.js?v=5fb965d8d3bd';
+import { addItem, removeItem, itemCount, computeStats, fullHeal } from '../stats.js?v=5fb965d8d3bd';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=5fb965d8d3bd';
 import {
   BOARDS, BOARD_BY_ID, nextOptions, DICE, DICE_MAX, TICKET_ITEM, TICKET_COINS, MEDAL_TICKETS, TICKET_BUY_MAX,
   TRAP_TEXT, SG_HOOKS, MOVE_TYPES, SQ_NAME, SUGOROKU_MAP, WHEEL, SG_COINS, SALE_RATE,
-} from '../data/sugoroku.js?v=d60d64b3ee65';
-import { MONSTERS } from '../data/monsters.js?v=d60d64b3ee65';
-import { tierInfo, casinoTier } from '../data/casino-tier.js?v=d60d64b3ee65';
-import { coinsOf, COIN_MAX, medalsHeld, medalsSpent } from '../data/casino.js?v=d60d64b3ee65';
-import { partyOf } from './party.js?v=d60d64b3ee65';
-import { startFixedBattle } from './battles.js?v=d60d64b3ee65';
-import { casinoOpen } from './casino.js?v=d60d64b3ee65';
+} from '../data/sugoroku.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../data/monsters.js?v=5fb965d8d3bd';
+import { tierInfo, casinoTier } from '../data/casino-tier.js?v=5fb965d8d3bd';
+import { coinsOf, COIN_MAX, medalsHeld, medalsSpent } from '../data/casino.js?v=5fb965d8d3bd';
+import { partyOf } from './party.js?v=5fb965d8d3bd';
+import { startFixedBattle } from './battles.js?v=5fb965d8d3bd';
+import { casinoOpen } from './casino.js?v=5fb965d8d3bd';
 
 const GOLD_MAX = 9999999;
 const TRAIL_MAX = 80;
@@ -273,7 +273,7 @@ function land(ctx, moved = false) {
   switch (sq.t) {
     case 'goal': return finish(ctx, 'goal');
     case 'start': case 'none': case 'star':
-      ctx.say(sq.t === 'none' ? 'ひと休みのマス。\nのんびり、ひと休み…' : sq.t === 'start' ? 'スタートのマスにもどってきた。' : 'きらきら光るマスだ。');
+      ctx.say(sq.t === 'none' ? '一休みのマス。\nのんびり、一休み…' : sq.t === 'start' ? 'スタートのマスにもどってきた。' : 'きらきら光るマスだ。');
       break;
     case 'gold': {
       const n = gainGold(ctx, rng.int(b.gold[0], b.gold[1]) * m);
@@ -331,7 +331,7 @@ function land(ctx, moved = false) {
       return jump(ctx, sq.to, 'climb');
     case 'inn':
       for (const ch of teamChars(ctx.world, ctx.s)) fullHeal(ch);
-      ctx.say('宿屋のマス！\nひと休みして、みんな元気になった！', 'heal');
+      ctx.say('宿屋のマス！\n一休みして、みんな元気になった！', 'heal');
       break;
     case 'trap': {
       // 前へ・ワープで 来た ときは、もう 動かない わなだけ（落とし穴 → とげ）。うごきが くりかえさない
@@ -345,7 +345,7 @@ function land(ctx, moved = false) {
       ctx.say(`後ろへ${sq.n}マス…`);
       return walkBack(ctx, sq.n);
     case 'warp':
-      ctx.say('ワープのマス！\nふしぎな光につつまれた…！', 'warp');
+      ctx.say('ワープのマス！\n不思議な光につつまれた…！', 'warp');
       return jump(ctx, sq.to, 'warp');
     case 'event': return event(ctx, moved);
     case 'battle': return startBattlePending(ctx, null);
@@ -357,7 +357,7 @@ function land(ctx, moved = false) {
       return startBattlePending(ctx, sq.boss);
     case 'switch':
       run.sw = run.sw ? 0 : 1;
-      ctx.say('スイッチのマス！\nガチャン…どこかで道が切りかわった！', 'key');
+      ctx.say('スイッチのマス！\nガチャン…どこかで道が切り替わった！', 'key');
       ctx.ops.push({ op: 'switch', sw: run.sw });
       break;
     case 'dice': gainDie(ctx, (b.dice || ['double'])[rng.int(0, (b.dice || ['double']).length - 1)]); break;
@@ -376,7 +376,7 @@ function land(ctx, moved = false) {
     }
     case 'dragon':
       run.pending = { kind: 'dragon', options: (Array.isArray(sq.to) ? sq.to : [sq.to]).filter((i) => Number.isInteger(i)) };
-      ctx.say('竜の背のマス！\n大きな竜が、せなかに乗せてくれるという。\nどこへ連れていってもらう？');
+      ctx.say('竜の背のマス！\n大きな竜が、背中に乗せてくれるという。\nどこへ連れていってもらう？');
       return 'pending';
     case 'sand':
       run.rolls += 2;
@@ -412,7 +412,7 @@ function trap(ctx, kind) {
         ctx.c.gold -= n;
         run.gold -= n;
         ctx.say(`${TRAP_TEXT.thief}\n（${fmt(n)}ゴールドへった）`, 'buzz');
-      } else ctx.say('わなだ！どろぼうがあらわれた！\nでも、ぬすまれる物は何もなかった。');
+      } else ctx.say('わなだ！泥棒があらわれた！\nでも、ぬすまれる物は何もなかった。');
       break;
     }
     case 'pit':
@@ -439,7 +439,7 @@ function event(ctx, moved = false) {
     }
     case 'item': {
       const id = weighted(rng, b.chest && rng.chance(0.4) ? b.chest : b.items);
-      ctx.say(`？？？のマス！\n道ばたに${ITEMS[id].name}${(ctx.mult || 1) > 1 ? 'が2こ' : 'が'}落ちていた！`, 'item');
+      ctx.say(`？？？のマス！\n道端に${ITEMS[id].name}${(ctx.mult || 1) > 1 ? 'が2こ' : 'が'}落ちていた！`, 'item');
       gainItem(ctx, id, ctx.mult || 1);
       break;
     }
@@ -485,10 +485,10 @@ function event(ctx, moved = false) {
     case 'warp': {
       const to = aheadSquare(b, run, rng.int(2, 6));
       if (to === run.pos) {
-        ctx.say('？？？のマス！\nふしぎな光が…すぐに消えてしまった。');
+        ctx.say('？？？のマス！\n不思議な光が…すぐに消えてしまった。');
         break;
       }
-      ctx.say('？？？のマス！\nふしぎな光につつまれて、前のマスへ飛ばされた！', 'warp');
+      ctx.say('？？？のマス！\n不思議な光につつまれて、前のマスへ飛ばされた！', 'warp');
       return jump(ctx, to, 'warp');
     }
     case 'ticket':
@@ -607,7 +607,7 @@ function cheer(ctx) {
   const names = Object.values(world.data?.characters || {}).filter((x) => x && x !== c && x.id !== c.id && typeof x.name === 'string' && x.name).map((x) => x.name);
   const who = names.length ? names[rng.int(0, names.length - 1)] : 'すごろく場のみんな';
   ctx.ops.push({ op: 'cheer', name: who });
-  const head = `家族のおうえんのマス！\n${who}の声がとどいた！「がんばれー！」`;
+  const head = `家族の応援のマス！\n${who}の声がとどいた！「がんばれー！」`;
   const kind = weighted(rng, [['roll', 2], ['heal', 1.5], ['gold', 1.5], ['coins', 1]]);
   if (kind === 'roll') {
     run.rolls += 1;
@@ -731,7 +731,7 @@ function finish(ctx, reason) {
     }
     if (goal.stars && b.stars.length && run.stars.length >= b.stars.length) {
       const sid = weighted(rng, goal.stars.pool);
-      ctx.say(`星のかけらが${b.stars.length}つ光りかがやいた！\nおまけの景品、${ITEMS[sid].name}を手に入れた！`, 'jackpot');
+      ctx.say(`星のかけらが${b.stars.length}つ光り輝いた！\nおまけの景品、${ITEMS[sid].name}を手に入れた！`, 'jackpot');
       if (gainItem(ctx, sid)) { prizes.push(sid); reveal.push({ id: sid, tag: 'stars' }); }
       if (goal.stars.extra && gainItem(ctx, goal.stars.extra)) {
         ctx.say(`さらに、${ITEMS[goal.stars.extra].name}も手に入れた！`, 'item');
@@ -743,7 +743,7 @@ function finish(ctx, reason) {
   } else if (reason === 'rolls') {
     ctx.say('さいころをふれる回数がなくなった…\nすごろくは、ここでおしまい。');
   } else if (reason === 'lose') {
-    ctx.say('力つきてしまった…\nすごろくは、ここでおしまい。\n（お金はへらない）');
+    ctx.say('力尽きてしまった…\nすごろくは、ここでおしまい。\n（お金はへらない）');
   } else {
     ctx.say('すごろくをやめた。\n手に入れた物は、そのまま持って帰れる。');
   }

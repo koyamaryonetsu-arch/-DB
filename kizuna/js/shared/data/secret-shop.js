@@ -4,15 +4,15 @@
 //   ・ここでしか 買えない 回復薬（items-secret.js）を 運しだいで 2〜3こ
 //   品ぞろえは その ちょうせんの seed と 階で きまる（いっしょに 入った 家族は おなじ 店）
 //   店の 画面は ふつうの お店（client/ui/shop.js）。レア装備は 店の ねだんが ない ので prices で わたす（world/services.js）
-import { ITEMS } from './items.js?v=d60d64b3ee65';
-import { SHOPS } from './shops.js?v=d60d64b3ee65';
-import { rareIds } from './rare-loot.js?v=d60d64b3ee65';
-import { SD_POTIONS } from './items-secret.js?v=d60d64b3ee65';
-import { makeRng } from '../rng.js?v=d60d64b3ee65';
-import { sdFloorSeed } from './secret.js?v=d60d64b3ee65';
+import { ITEMS } from './items.js?v=5fb965d8d3bd';
+import { SHOPS } from './shops.js?v=5fb965d8d3bd';
+import { rareIds } from './rare-loot.js?v=5fb965d8d3bd';
+import { SD_POTIONS } from './items-secret.js?v=5fb965d8d3bd';
+import { makeRng } from '../rng.js?v=5fb965d8d3bd';
+import { sdFloorSeed } from './secret.js?v=5fb965d8d3bd';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-export const SD_SHOP_KEEPER = 'ふしぎな商人';
+export const SD_SHOP_KEEPER = '不思議な商人';
 export const SD_SHOP_GEAR = 3;
 
 // 装備の ランク（6階 2・16階 4・24階 5・32階 6・40階 7・48階から 8）と レア度の 出やすさ（15階まで ★2 が多い・35階から ★3 が多い）
@@ -56,7 +56,7 @@ export function ensureSdShop(f, seed) {
   // 数えない 形で 入れる（Object.keys(SHOPS) の「町の 店」の 一覧には 出ない。SHOPS[id] は ふつうに 引ける）
   Object.defineProperty(SHOPS, id, {
     value: {
-      name: `地下${f}階のふしぎな店`, kind: 'general', keeper: SD_SHOP_KEEPER, items, prices,
+      name: `地下${f}階の不思議な店`, kind: 'general', keeper: SD_SHOP_KEEPER, items, prices,
       hello: 'ひっひっひ…よく来たね。\nここでしか買えない品が、そろっているよ。',
     },
     enumerable: false, configurable: true, writable: true,

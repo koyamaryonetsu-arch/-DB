@@ -36,9 +36,9 @@ export const MONSTERS_ROAD = {
     name: 'ひなたの星ひつじ', lv: 61, hp: 1880, mp: 100, str: 262, def: 214, agi: 92, mag: 160, exp: 1800, gold: 780,
     race: 'beast', size: 'l', hit: 'bash', region: 6,
     resist: { dark: 1.3, light: 0.6, fire: 0.8, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 108] },
-    c6tod: { when: 'day', buff: { atk: 1.15, def: 1.25 }, msg: 'お日さまの光をあびて、ひなたの星ひつじの金の毛が、ふわりとかがやいた！' },
+    c6tod: { when: 'day', buff: { atk: 1.15, def: 1.25 }, msg: 'お日様の光をあびて、ひなたの星ひつじの金の毛が、ふわりとかがやいた！' },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm6_sr_horn' }, { w: 2, id: 'm6_sr_rush', cond: 'notRecent:m6_sr_rush' }, { w: 2, id: 'm6_sr_wool', cond: ['allyHurt', 'notRecent:m6_sr_wool'] }],
-    desc: '金色の毛の、大きなひつじ。昼はお日さまの光で、毛がかたくなる。キズはひだまりの毛でなおす。闇がよく効く。',
+    desc: '金色の毛の、大きなひつじ。昼はお日様の光で、毛がかたくなる。キズはひだまりの毛でなおす。闇がよく効く。',
   },
   // 星くずモグラ: 空から 落ちた 星くずを ほる モグラ
   dust_mole: {
@@ -63,9 +63,9 @@ export const MONSTERS_ROAD = {
     name: '星座ガニ', lv: 63, hp: 2080, mp: 100, str: 284, def: 232, agi: 84, mag: 160, exp: 1880, gold: 800,
     race: 'beast', size: 'l', hit: 'claw', region: 6,
     resist: { bolt: 1.35, ice: 0.8, fire: 0.8, poison: 0.4, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 120] },
-    c6tod: { when: 'day', buff: { def: 1.25 }, msg: 'お日さまの光をあびて、星座ガニのこうらが、ぎらりと光った！' },
+    c6tod: { when: 'day', buff: { def: 1.25 }, msg: 'お日様の光をあびて、星座ガニのこうらが、ぎらりと光った！' },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm6_cb_pinch' }, { w: 2, id: 'm6_cb_foam', cond: 'notRecent:m6_cb_foam' }, { w: 1, id: 'm6_cb_shell', cond: 'notRecent:m6_cb_shell' }],
-    desc: 'こうらに星座のもようがある、大きなカニ。昼は、こうらがとてもかたくなる。雷がよく効く。',
+    desc: 'こうらに星座の模様がある、大きなカニ。昼は、こうらがとてもかたくなる。雷がよく効く。',
   },
   // 時わすれフクロウ: 夜の 古道の 見はり番。目を 見ると 時を わすれる
   toki_owl: {
@@ -74,15 +74,15 @@ export const MONSTERS_ROAD = {
     resist: { fire: 1.3, wind: 0.7, dark: 0.7, poison: 0.5, sleep: 0, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 108] },
     c6tod: { when: 'night', buff: { atk: 1.2, agi: 1.2 }, msg: '夜空の星座が光って、時わすれフクロウの目が、金色にかがやいた！' },
     actions: [{ w: 3, id: 'm6_no_talon' }, { w: 2, id: 'm6_no_eye', cond: 'notRecent:m6_no_eye' }, { w: 2, id: 'm6_no_song', cond: 'notRecent:m6_no_song' }, { w: 2, id: 'attack' }],
-    desc: '夜の古道を見はる、大きなフクロウ。その目を見ると、時をわすれてねむってしまう。夜は強い。炎がよく効く。',
+    desc: '夜の古道を見張る、大きなフクロウ。その目を見ると、時をわすれてねむってしまう。夜は強い。炎がよく効く。',
   },
   // ふたご星の精: 光の 顔と 闇の 顔を もつ、ふたごの 星の 精
   twin_star: {
-    name: 'ふたご星の精', lv: 63, hp: 1240, mp: 220, str: 200, def: 166, agi: 156, mag: 244, exp: 1860, gold: 800,
+    name: '双子星の精', lv: 63, hp: 1240, mp: 220, str: 200, def: 166, agi: 156, mag: 244, exp: 1860, gold: 800,
     race: 'spirit', size: 'm', flying: true, region: 6,
     resist: { ice: 1.35, light: 0.7, dark: 0.7, poison: 0, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 108] },
     actions: [{ w: 3, id: 'm6_ts_twin' }, { w: 2, id: 'm6_ts_spark', cond: 'notRecent:m6_ts_spark' }, { w: 2, id: 'm6_ts_swap', cond: ['allyHurt', 'notRecent:m6_ts_swap'] }, { w: 1, id: 'attack' }],
-    desc: '光の顔と闇の顔をもつ、ふたごの星の精。2つの光をいっしょにうつ。仲間のキズもなおす。氷がよく効く。',
+    desc: '光の顔と闇の顔をもつ、双子の星の精。2つの光をいっしょにうつ。仲間のキズもなおす。氷がよく効く。',
   },
   // 星くずドラゴン: 星くずを 食べて 大きく なった 小さな 竜
   dust_drake: {
@@ -128,7 +128,7 @@ export const MONSTERS_ROAD = {
       { hpBelow: 0.5, msg: ['ペンデュラ「…まだまだ、時はわたしのものよ！」', '攻撃力が上がった！'], buff: { atk: 1.12 } },
       { hpBelow: 0.2, msg: ['ペンデュラのぼうしの時計に、ひびが入った！', '守りが弱くなった！'], debuff: { def: 0.75 } },
     ],
-    desc: '影の時計師ゼンマイの2番目の家来。大きな時のふりこを持つ魔女。ふりこが左の間はみんなが速く、右の間は魔女が速い。まん中で「時止め」の前ぶれ。ねらわれた人は身を守ろう。右のはしで大ふりこ。そのときも身を守ろう。',
+    desc: '影の時計師ゼンマイの2番目の家来。大きな時のふりこを持つ魔女。ふりこが左の間はみんなが速く、右の間は魔女が速い。真ん中で「時止め」の前触れ。ねらわれた人は身を守ろう。右のはしで大ふりこ。そのときも身を守ろう。',
   },
 };
 

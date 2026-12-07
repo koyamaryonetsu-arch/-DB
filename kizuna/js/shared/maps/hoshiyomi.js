@@ -5,12 +5,12 @@
 //   南の 門（3マス）を ふむと クモイ地方の 星読みの里の 島へ もどる
 // ・ノクトの 思い出の 迷宮（memory_1f〜memory_6f）は maps/memory.js
 // だいほんは data/story-hoshiyomi.js
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { hash2, fbm } from '../rng.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { SEA_PLACES } from './ch2.js?v=d60d64b3ee65';
-import { KUMOI_POS } from './kumoi.js?v=d60d64b3ee65';
-import { buildMemoryMaps } from './memory.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { hash2, fbm } from '../rng.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { SEA_PLACES } from './ch2.js?v=5fb965d8d3bd';
+import { KUMOI_POS } from './kumoi.js?v=5fb965d8d3bd';
+import { buildMemoryMaps } from './memory.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 物語の すすみぐあい（data/story-ch5.js の CH5_STEPS の c5_shard の うしろ。plan-ch5.md の 14 の 名前の 約束）
@@ -137,7 +137,7 @@ const HY_NPCS = [
   npc('elder_hy', 'ホシミばあちゃん', at(HOSHIYOMI_POS.grandma), 'elder', 'c5_y_grandma', { dir: 'left', show: { all: [K6.grandma], not: ['c5_castle'] } }),
   // 宿屋・教会・よろず屋（カウンターの 向こう）
   npc('c5_y_inn', '宿屋のおかみ', [HH.inn.x + 3, HH.inn.y + 1], 'hoshi_f', 'c5_inn_hoshiyomi', { dir: 'down' }),
-  npc('c5_y_priest', '神父さま', [HH.church.door, HH.church.y + 2], 'priest', 'church', { dir: 'down' }),
+  npc('c5_y_priest', '神父様', [HH.church.door, HH.church.y + 2], 'priest', 'church', { dir: 'down' }),
   npc('c5_y_weapon', '武器屋の星読み', [HH.shop.x + 2, HH.shop.y + 1], 'hoshi_m', 'c5_shop_yw', { dir: 'down' }),
   npc('c5_y_armor', '防具屋の星読み', [HH.shop.x + 4, HH.shop.y + 1], 'hoshi_f', 'c5_shop_ya', { dir: 'down' }),
   npc('c5_y_item', '道具屋のおばあさん', [HH.shop.x + 5, HH.shop.y + 1], 'hoshi_old', 'c5_shop_yi', { dir: 'down' }),

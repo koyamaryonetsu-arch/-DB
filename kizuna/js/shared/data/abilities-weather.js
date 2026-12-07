@@ -31,17 +31,17 @@ export const WEATHER_ABILITIES = {
   ks_hinata: {
     name: 'ひなたぼっこ', kana: 'ひなたぼっこ', kind: 'skill', job: 'kishou', mp: 3, target: 'ally', role: 'heal', weather: 'sun',
     effect: { type: 'heal', base: [24, 32], thr: 12 },
-    desc: '雲のすき間から、暖かい日ざしをとどける。仲間1人のHPを回復する。', cast: '{a}「{t}のところだけ、晴れ間が出ます！」', anim: 'heal1',
+    desc: '雲のすき間から、暖かい日差しをとどける。仲間1人のHPを回復する。', cast: '{a}「{t}のところだけ、晴れ間が出ます！」', anim: 'heal1',
   },
   ks_yohou: {
     name: '明日の天気予報', kana: 'あしたのてんきよほう', kind: 'skill', job: 'kishou', mp: 5, target: 'allies', role: 'sup',
     effect: { type: 'buff', stat: 'agi', mult: 1.12, dur: 30 },
-    desc: '天気がわかれば、じゅんびもばっちり。仲間全員の素早さが少し上がる。', cast: '{a}「明日の天気をお知らせします！」', anim: 'buff',
+    desc: '天気がわかれば、準備もばっちり。仲間全員の素早さが少し上がる。', cast: '{a}「明日の天気をお知らせします！」', anim: 'buff',
   },
   ks_manatsubi: {
     name: '真夏日', kana: 'まなつび', kind: 'skill', job: 'kishou', mp: 5, target: 'enemy', weather: 'sun',
     effect: { type: 'magic', element: 'fire', base: [34, 44], thr: 30 },
-    desc: 'じりじりてりつける、夏の日ざしを集める。敵1体に炎のダメージ。', cast: '{a}「今日は30度をこえる真夏日です！」', anim: 'fire1',
+    desc: 'じりじりてりつける、夏の日差しを集める。敵1体に炎のダメージ。', cast: '{a}「今日は30度をこえる真夏日です！」', anim: 'fire1',
   },
   ks_raiu: {
     name: '雷雨', kana: 'らいう', kind: 'skill', job: 'kishou', mp: 8, target: 'enemies', weather: 'thunder',
@@ -72,9 +72,9 @@ export const WEATHER_ABILITIES = {
     desc: '「おでかけには、かさを持って行きましょう」。大きなかさで仲間を守る。仲間全員の守備力が上がる。', cast: '{a}「みなさん、かさをわすれずに！」', anim: 'guard',
   },
   oc_hizashi: {
-    name: 'ぽかぽか日ざし', kana: 'ぽかぽかひざし', kind: 'skill', job: 'otenki_caster', mp: 8, target: 'allies', role: 'heal', weather: 'sun',
+    name: 'ぽかぽか日差し', kana: 'ぽかぽかひざし', kind: 'skill', job: 'otenki_caster', mp: 8, target: 'allies', role: 'heal', weather: 'sun',
     effect: { type: 'heal', base: [40, 52], thr: 35 },
-    desc: '雲がすっと消えて、暖かい日ざしがみんなをつつむ。仲間全員のHPを回復する。', cast: '{a}「午後からは、晴れてぽかぽかです！」', anim: 'heal2',
+    desc: '雲がすっと消えて、暖かい日差しがみんなをつつむ。仲間全員のHPを回復する。', cast: '{a}「午後からは、晴れてぽかぽかです！」', anim: 'heal2',
   },
   oc_atari: {
     name: '予報ズバリ的中', kana: 'よほうずばりてきちゅう', kind: 'skill', job: 'otenki_caster', mp: 6, target: 'ally', role: 'sup',
@@ -89,10 +89,10 @@ export const WEATHER_ABILITIES = {
   oc_moushobi: {
     name: '猛暑日', kana: 'もうしょび', kind: 'skill', job: 'otenki_caster', mp: 8, target: 'group', weather: 'sun',
     effect: { type: 'magic', element: 'fire', base: [48, 58], thr: 50 },
-    desc: '35度をこえる、とても暑い日ざし。同じ種類の敵全部に炎のダメージ。', cast: '{a}「今日は猛暑日！水分をとりましょう！」', anim: 'fire2',
+    desc: '35度をこえる、とても暑い日差し。同じ種類の敵全部に炎のダメージ。', cast: '{a}「今日は猛暑日！水分をとりましょう！」', anim: 'fire2',
   },
   otenki_caster_sig: {
-    name: 'らい雨前線の生中けい', kana: 'らいうぜんせんのなまちゅうけい', kind: 'skill', job: 'otenki_caster', mp: 18, target: 'enemies', weather: 'thunder',
+    name: '雷雨前線の生中けい', kana: 'らいうぜんせんのなまちゅうけい', kind: 'skill', job: 'otenki_caster', mp: 18, target: 'enemies', weather: 'thunder',
     effect: {
       type: 'multi',
       parts: [
@@ -131,14 +131,14 @@ export const WEATHER_ABILITIES = {
     desc: '海の上で大きくそだてた台風を、そのままつれてくる。敵全体に風のダメージ。風にとばされて止まる敵もいる。', cast: '{a}「台風、上陸します！」', anim: 'wind2',
   },
   tt_niji: {
-    name: 'にじのかけ橋', kana: 'にじのかけはし', kind: 'skill', job: 'tenkou_tsukai', mp: 18, target: 'allies', role: 'sup', weather: 'sun',
+    name: 'にじの架け橋', kana: 'にじのかけはし', kind: 'skill', job: 'tenkou_tsukai', mp: 18, target: 'allies', role: 'sup', weather: 'sun',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def', 'mag'], mult: 1.2, dur: 40 }, { type: 'cure', statuses: STATUS_ALL }] },
     desc: '雨上がりの空に、大きなにじをかける。仲間全員の攻撃力・守備力・魔力が上がり、悪いじょうたいも治る。', cast: '{a}「雨上がりには…ほら、にじが出ました！」', anim: 'buff',
   },
   tt_gouu: {
-    name: 'ゲリラごう雨', kana: 'げりらごうう', kind: 'skill', job: 'tenkou_tsukai', mp: 16, target: 'enemies', weather: 'rain', setWeather: 'rain',
+    name: 'ゲリラ豪雨', kana: 'げりらごうう', kind: 'skill', job: 'tenkou_tsukai', mp: 16, target: 'enemies', weather: 'rain', setWeather: 'rain',
     effect: { type: 'magic', element: 'water', base: [92, 110], thr: 65 },
-    desc: '急に黒い雲がわいて、たきのような雨がふる。敵全体に水の大ダメージ。', cast: '{a}が空をにらむと、まっ黒な雲がわいてきた！', anim: 'water',
+    desc: '急に黒い雲がわいて、たきのような雨がふる。敵全体に水の大ダメージ。', cast: '{a}が空をにらむと、真っ黒な雲がわいてきた！', anim: 'water',
   },
   tt_sanrenpatsu: {
     name: 'かみなり三れん発', kana: 'かみなりさんれんぱつ', kind: 'skill', job: 'tenkou_tsukai', mp: 20, target: 'enemies', weather: 'thunder', setWeather: 'thunder',

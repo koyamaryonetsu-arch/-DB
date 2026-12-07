@@ -12,11 +12,11 @@
 //   線を 引いた まま だれも いなく なっても（地面へ おりた）、線は 消える
 // ・やり直した 回数: 3回 … スピカが 始める 星を 光らせる / 6回 … 次に 進む 線を 1本ずつ 光らせる（snap の c11a）
 // ■ 回線が 切れて もどった 時: 星座の 上（星・線の 上）なら その 星座の 地面へ
-import { MAPS, canStand, standSpot } from '../maps/index.js?v=d60d64b3ee65';
-import { C11A_HELP_START, C11A_HELP_LINE } from '../maps/c11a-flags.js?v=d60d64b3ee65';
-import { CON_DIRS, lineFrom11a, landOf11a, movesFrom11a, fullMask11a, solveFrom11a, solve11a, lineCells11a } from '../data/constellations-c11a.js?v=d60d64b3ee65';
-import { SCRIPTS } from '../data/story.js?v=d60d64b3ee65';
-import { ScriptRun, scriptCtx, runSteps } from './scripts.js?v=d60d64b3ee65';
+import { MAPS, canStand, standSpot } from '../maps/index.js?v=5fb965d8d3bd';
+import { C11A_HELP_START, C11A_HELP_LINE } from '../maps/c11a-flags.js?v=5fb965d8d3bd';
+import { CON_DIRS, lineFrom11a, landOf11a, movesFrom11a, fullMask11a, solveFrom11a, solve11a, lineCells11a } from '../data/constellations-c11a.js?v=5fb965d8d3bd';
+import { SCRIPTS } from '../data/story.js?v=5fb965d8d3bd';
+import { ScriptRun, scriptCtx, runSteps } from './scripts.js?v=5fb965d8d3bd';
 
 const SP = 'スピカ';
 const RIDE_SPEED = 3.4; // うかんで 進む はやさ（マス/びょう）
@@ -78,7 +78,7 @@ function go(world, s, con, i, dir) {
   const L = lineFrom11a(con, i, dir);
   if (!L) return false;
   if (L.blocked) {
-    world.send(s, { t: 'toast', sfx: 'buzz', text: 'ながれ星の線だ。\n矢じるしの向きにしか、進めない！' });
+    world.send(s, { t: 'toast', sfx: 'buzz', text: '流れ星の線だ。\n矢印の向きにしか、進めない！' });
     return true;
   }
   const st = stOf(world, s, con);
@@ -108,7 +108,7 @@ function arrive(world, s, con) {
   const [x, y] = con.stars[land];
   world.placeSession(s, s.map, x + 0.5, y + 0.5, s.dir, true);
   s.c11aLast = { map: s.map, con: con.id, i: land };
-  if (land !== R.to) world.send(s, { t: 'toast', sfx: 'spell', text: 'ふたご星だ！\nもう片方の星から、出てきた！' });
+  if (land !== R.to) world.send(s, { t: 'toast', sfx: 'spell', text: '双子星だ！\nもう片方の星から、出てきた！' });
   evaluate(world, s, con);
 }
 // 星座が できたか・だれも 進めないか・だれも いないか

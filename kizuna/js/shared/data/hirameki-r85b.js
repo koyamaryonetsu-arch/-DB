@@ -4,7 +4,7 @@
 //   from … その 道の 技を 使った 回数
 //   強さは その 職業の 同じくらいの MPの 技と おなじくらい
 // ・id は hi_ で はじめる。炎の 技は 晴れの 天気で ×1.3（R85B_FIRE に 足す）
-import { R85B_FIRE } from './abilities-r85b.js?v=d60d64b3ee65';
+import { R85B_FIRE } from './abilities-r85b.js?v=5fb965d8d3bd';
 
 const sk = (job, o) => ({ kind: 'skill', job, hirameki: true, ...o });
 
@@ -19,7 +19,7 @@ export const HIRA_R85B_ABILITIES = {
   hi_ryuken: sk('rekka', {
     name: '火竜のこぶし', kana: 'かりゅうのこぶし', mp: 20, target: 'enemy',
     effect: { type: 'phys', mult: 3.7, element: 'fire' },
-    desc: '火竜の炎を右うでに集めて、敵1体を思いきりなぐる。炎のとても大きなダメージ。', cast: '{a}「くらえ、火竜のこぶし！」', anim: 'r85b_kiba',
+    desc: '火竜の炎を右腕に集めて、敵1体を思い切りなぐる。炎のとても大きなダメージ。', cast: '{a}「くらえ、火竜のこぶし！」', anim: 'r85b_kiba',
   }),
 };
 for (const id of Object.keys(HIRA_R85B_ABILITIES)) R85B_FIRE.add(id);

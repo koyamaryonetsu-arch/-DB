@@ -17,9 +17,9 @@ export const HIRA_PHANTOM_C_ABILITIES = {
   }),
   // はかいと創造の神: こわして すぐ 作りなおす 2回の こぶし
   hi_cc_nirengeki: sk('chaos_creator', {
-    name: 'はかいと創造の二連げき', kana: 'はかいとそうぞうのにれんげき', mp: 22, target: 'enemy',
+    name: '破壊と創造の二連げき', kana: 'はかいとそうぞうのにれんげき', mp: 22, target: 'enemy',
     effect: { type: 'phys', mult: 2.0, hits: 2, ignoreDef: 0.2 },
-    desc: '左手でこわし、右手で作りなおす。敵1体に2回、大ダメージ。守りの固い敵にもよく効く。', cast: '{a}「こわして…作る！」', anim: 'hakai',
+    desc: '左手でこわし、右手で作り直す。敵1体に2回、大ダメージ。守りの固い敵にもよく効く。', cast: '{a}「こわして…作る！」', anim: 'hakai',
   }),
   // 夢のスタジアム鉄道: 場外ホームランが 3本
   hi_ds_jougai: sk('dream_stadium', {

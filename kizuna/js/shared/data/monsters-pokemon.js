@@ -31,7 +31,7 @@ export const MONSTERS_POKEMON = {
     name: 'ヒトカゲ', lv: 14, hp: 130, mp: 30, str: 52, def: 40, agi: 44, mag: 40,
     race: 'dragon', size: 's', hit: 'bite', resist: { fire: 0.5, ice: 0.8 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'pk_ember' }],
-    desc: 'しっぽの先に、ほのおがともっているトカゲの魔物。ほのおが元気よくもえているのは、元気なしるし。',
+    desc: 'しっぽの先に、炎がともっているトカゲの魔物。炎が元気よくもえているのは、元気なしるし。',
   }),
   charmeleon: mon({
     name: 'リザード', lv: 30, hp: 300, mp: 50, str: 100, def: 70, agi: 70, mag: 72,
@@ -56,7 +56,7 @@ export const MONSTERS_POKEMON = {
     name: 'カメール', lv: 30, hp: 320, mp: 50, str: 86, def: 110, agi: 60, mag: 76,
     race: 'material', size: 'm', hit: 'bite', resist: { fire: 0.5, ice: 0.4, bolt: 1.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'pk_surf' }, { w: 1, id: 'm_harden', cond: 'notRecent:m_harden' }],
-    desc: 'ゼニガメが進化したすがた。ふさふさの毛のはえた耳と、しっぽがじまん。長生きのしるしといわれる。',
+    desc: 'ゼニガメが進化したすがた。ふさふさの毛のはえた耳と、しっぽが自慢。長生きのしるしといわれる。',
   }),
   blastoise: mon({
     name: 'カメックス', lv: 48, hp: 820, mp: 90, str: 150, def: 190, agi: 70, mag: 140,
@@ -69,32 +69,32 @@ export const MONSTERS_POKEMON = {
     name: 'フシギダネ', lv: 13, hp: 140, mp: 40, str: 44, def: 46, agi: 36, mag: 44,
     race: 'plant', size: 's', hit: 'bite', resist: { fire: 1.5, ice: 1.3, wind: 1.3, bolt: 0.7, poison: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'pk_vinewhip' }, { w: 1, id: 'pk_sleeppowder' }],
-    desc: 'せなかに大きなたねをせおった魔物。たねはお日さまの光をあびて、少しずつ大きくなる。',
+    desc: '背中に大きなたねをせおった魔物。たねはお日様の光をあびて、少しずつ大きくなる。',
   }),
   ivysaur: mon({
     name: 'フシギソウ', lv: 30, hp: 330, mp: 70, str: 88, def: 86, agi: 60, mag: 84,
     race: 'plant', size: 'm', hit: 'bite', resist: { fire: 1.5, ice: 1.3, wind: 1.3, bolt: 0.6, poison: 0.4 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'pk_razorleaf' }, { w: 1, id: 'pk_sleeppowder' }],
-    desc: 'フシギダネが進化したすがた。せなかのつぼみがふくらんで、あまいかおりがただよう。',
+    desc: 'フシギダネが進化したすがた。背中のつぼみがふくらんで、あまいかおりがただよう。',
   }),
   venusaur: mon({
     name: 'フシギバナ', lv: 48, hp: 840, mp: 110, str: 150, def: 150, agi: 70, mag: 160,
     race: 'plant', size: 'l', hit: 'bite', resist: { fire: 1.4, ice: 1.2, wind: 1.2, bolt: 0.5, poison: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'pk_solarbeam' }, { w: 1, id: 'pk_razorleaf' }, { w: 1, id: 'pk_sleeppowder', cond: 'notRecent:pk_sleeppowder' }],
-    desc: 'フシギソウが進化したすがた。せなかの大きな花が、お日さまの光を集めて、光の線をうち出す。',
+    desc: 'フシギソウが進化したすがた。背中の大きな花が、お日様の光を集めて、光の線をうち出す。',
   }),
   // ───── イーブイと 石で 進化した すがた ─────
   eevee: mon({
     name: 'イーブイ', lv: 16, hp: 140, mp: 40, str: 50, def: 44, agi: 52, mag: 44,
     race: 'beast', size: 's', hit: 'bite', resist: {},
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'pk_quickattack' }, { w: 1, id: 'pk_swift' }],
-    desc: 'ふわふわの毛の、小さなけものの魔物。ふしぎな石の力で、いろいろなすがたに進化するという。',
+    desc: 'ふわふわの毛の、小さなけものの魔物。不思議な石の力で、いろいろなすがたに進化するという。',
   }),
   flareon: mon({
     name: 'ブースター', lv: 34, hp: 340, mp: 60, str: 128, def: 80, agi: 76, mag: 90,
     race: 'beast', size: 'm', hit: 'bite', resist: { fire: 0.3, ice: 0.8 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'pk_flamethrower' }, { w: 1, id: 'm_bite' }],
-    desc: 'ほのおのいしで進化した、イーブイのすがた。体の中で、ほのおがもえている。',
+    desc: '炎のいしで進化した、イーブイのすがた。体の中で、炎がもえている。',
   }),
   vaporeon: mon({
     name: 'シャワーズ', lv: 34, hp: 440, mp: 70, str: 84, def: 80, agi: 70, mag: 96,
@@ -125,7 +125,7 @@ export const MONSTERS_POKEMON = {
     name: 'ゲンガー', lv: 34, hp: 300, mp: 100, str: 70, def: 70, agi: 110, mag: 130,
     race: 'undead', size: 'm', flying: true, hit: 'bite', resist: { dark: 0.5, light: 1.6, poison: 0, sleep: 0.5 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'pk_shadowball' }, { w: 1, id: 'pk_hypnosis' }],
-    desc: '影の中にひそむ、いたずら好きのゆうれいの魔物。くらい夜に、ニヤリとわらってあらわれる。',
+    desc: '影の中にひそむ、いたずら好きの幽霊の魔物。くらい夜に、ニヤリとわらってあらわれる。',
   }),
   // ───── まぼろし ─────
   mew: mon({

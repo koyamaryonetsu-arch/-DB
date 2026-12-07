@@ -8,10 +8,10 @@
 // ・中ボスの しるし: 大かんそうの 前ぶれ・砂の体・ぬすむの ねらい・シャッフルの 前ぶれ
 // ・勝った あと: ゲッコーは びしょぬれで しょんぼり・シロフクロウは おじぎ（え の コマ 2・3。たおれても 消えない）
 // ・コマンド: ゲッコーの 戦いは いちばん 上に「水の音を鳴らす」（水が 0 の 時は「今だ！」）
-import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from '../shared/data/monsters-c10b.js?v=d60d64b3ee65';
-import { MIZUOTO } from '../shared/data/abilities-c10b.js?v=d60d64b3ee65';
-import { OWL_POS } from '../shared/battle-c10b.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
+import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from '../shared/data/monsters-c10b.js?v=5fb965d8d3bd';
+import { MIZUOTO } from '../shared/data/abilities-c10b.js?v=5fb965d8d3bd';
+import { OWL_POS } from '../shared/battle-c10b.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C10B_OWN_TELE = [C10B_GECKO, C10B_OWL, C10B_OWL_FAKE];
@@ -99,9 +99,9 @@ export function c10bHtml(c, o = {}) {
   } else if (isOwl(c) && c.c10Kind === 'owl') {
     cls += ' owl';
     const lit = o.lit;
-    row = lit ? `本物：<b>${esc(lit)}</b>${o.see ? '（光っている）' : '（スピカの光）'}` : o.mixed ? '本物：？（入れかわった）' : o.moved ? `さいごに動いた：<b>${esc(o.moved)}</b>` : '本物：？';
+    row = lit ? `本物：<b>${esc(lit)}</b>${o.see ? '（光っている）' : '（スピカの光）'}` : o.mixed ? '本物：？（入れ替わった）' : o.moved ? `さいごに動いた：<b>${esc(o.moved)}</b>` : '本物：？';
     const aim = c.owlSteal ? (o.allies || []).find((a) => a.id === c.owlSteal) : null;
-    if (c.c10Down) { tx = 'シロフクロウが、おじぎをした！'; cls += ' good'; } else if (aim) { tx = `ぬすむが来る！ねらいは${aim.name}。「防御」でふせごう`; cls += ' warn'; } else if (c.owlShuffle) { tx = '次に入れかわる！今のうちに本物をたたこう'; cls += ' warn'; } else if (lit) { tx = '光っているのが本物だ！'; cls += ' good'; } else if (o.mixed || !o.moved) tx = '次に動くのを待とう。スピカのてらすで本物が光る';
+    if (c.c10Down) { tx = 'シロフクロウが、おじぎをした！'; cls += ' good'; } else if (aim) { tx = `ぬすむが来る！ねらいは${aim.name}。「防御」でふせごう`; cls += ' warn'; } else if (c.owlShuffle) { tx = '次に入れ替わる！今のうちに本物をたたこう'; cls += ' warn'; } else if (lit) { tx = '光っているのが本物だ！'; cls += ' good'; } else if (o.mixed || !o.moved) tx = '次に動くのを待とう。スピカのてらすで本物が光る';
     else tx = '動いたのが本物！にせものをなぐると、からかわれるぞ';
   } else return { html: '', cls };
   return { html: `<div class="row">${row}</div><div class="tx">${esc(tx)}</div>`, cls };
@@ -219,9 +219,9 @@ export function c10bPresent(scene, ev) {
     ev.c10xRing && ev.c10xRing.water >= 2 && ev.c10xRing.before < 2 && [(t) => good(t, 'sparkle'), 'ゲッコーがぬれた！こうげきが通る！'],
     ev.c10xWet && ev.c10xWet.water === 2 && [(t) => good(t, 'sparkle'), 'ゲッコーがぬれた！こうげきが通る！'],
     ev.c10oStealUp && [warn, `！ぬすむが来る…ねらいは${nm(ev.c10oStealUp.aim)}！「防御」でふせごう！`],
-    ev.c10oShuffleUp && [warn, `！${nm(ev.c10oShuffleUp.id)}が本物！次に入れかわる…！`],
+    ev.c10oShuffleUp && [warn, `！${nm(ev.c10oShuffleUp.id)}が本物！次に入れ替わる…！`],
     ev.c10oHalf && [warn, 'シロフクロウが4人になった！'],
-    ev.c10oShuffle && [warn, '入れかわった！次に動くのを待とう…'],
+    ev.c10oShuffle && [warn, '入れ替わった！次に動くのを待とう…'],
     ev.c10oLit && [(t) => good(t, 'sparkle'), `スピカの光で、${nm(ev.c10oLit.id)}が光った！あれが本物！`],
     ev.c10oTease && [warn, 'すりぬけた！それは、まぼろしだった…'],
     ev.c10oSteal && !ev.c10oSteal.blocked && ev.c10oSteal.got > 0 && [warn, 'よい効果を、ぬすまれた…！'],

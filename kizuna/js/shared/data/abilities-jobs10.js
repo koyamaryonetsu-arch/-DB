@@ -20,12 +20,12 @@ export const JOB10_ABILITIES = {
   rm_monshou: {
     name: '両手の竜の紋章', kana: 'りょうてのりゅうのもんしょう', kind: 'skill', job: 'ryumajin', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'mag'], mult: 1.5, dur: 45 },
-    desc: '右手と左手に、竜の紋章がうかび上がる。自分の攻撃力と魔力がとても上がる。', cast: '{a}の両手に、竜の紋章がかがやいた！', anim: 'r40_crest',
+    desc: '右手と左手に、竜の紋章が浮かび上がる。自分の攻撃力と魔力がとても上がる。', cast: '{a}の両手に、竜の紋章がかがやいた！', anim: 'r40_crest',
   },
   rm_mahouken: {
-    name: 'いなずまの魔法剣', kana: 'いなずまのまほうけん', kind: 'skill', job: 'ryumajin', mp: 14, target: 'enemy',
+    name: '稲妻の魔法剣', kana: 'いなずまのまほうけん', kind: 'skill', job: 'ryumajin', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.1, element: 'bolt', critBonus: 0.1 },
-    desc: '剣にいなずまの呪文をこめて、そのまま切りおろす魔法剣。敵1体に雷の大ダメージ。会心も出やすい。', cast: '{a}は、剣にいなずまをよびこんだ…！', anim: 'r40_magic_sword',
+    desc: '剣に稲妻の呪文をこめて、そのまま切りおろす魔法剣。敵1体に雷の大ダメージ。会心も出やすい。', cast: '{a}は、剣に稲妻をよびこんだ…！', anim: 'r40_magic_sword',
   },
   rm_otakebi: {
     name: '竜魔のおたけび', kana: 'りゅうまのおたけび', kind: 'skill', job: 'ryumajin', mp: 14, target: 'enemies', role: 'sup',
@@ -51,15 +51,15 @@ export const JOB10_ABILITIES = {
   ryumajin_sig: {
     name: '竜魔の大波動', kana: 'りゅうまのだいはどう', kind: 'skill', job: 'ryumajin', mp: 42, target: 'enemies', spellLike: true,
     effect: { type: 'magic', element: 'void', base: [225, 265], thr: 95 },
-    desc: '両手の竜の紋章に竜闘気を集めて、大きな光の波動にしてはなつ、竜魔人の最強の技。敵全体に大ダメージ。どんな敵にも効く。', cast: '{a}は両手をつき出した…！竜魔の大波動！', anim: 'ryumajin_sig',
+    desc: '両手の竜の紋章に竜闘気を集めて、大きな光の波動にしてはなつ、竜魔人の最強の技。敵全体に大ダメージ。どんな敵にも効く。', cast: '{a}は両手を突き出した…！竜魔の大波動！', anim: 'ryumajin_sig',
   },
 
   // ───────────── ネオ・クイーン・セレニティ（伝説の職業。セーラームーン＋ほかの 超級職 1つ） ─────────────
   // 男の子（look.body が 1 で ない）は キング・エンディミオン: masc の 名前・セリフ・説明・えんしゅつ
   nq_hikari: {
-    name: '銀水しょうの光', kana: 'ぎんずいしょうのひかり', kind: 'skill', job: 'neo_queen', mp: 12, target: 'enemy',
+    name: '銀水晶の光', kana: 'ぎんずいしょうのひかり', kind: 'skill', job: 'neo_queen', mp: 12, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [125, 150], thr: 70 },
-    desc: '銀水しょうから、まっすぐな銀色の光をはなつ。敵1体に光の大ダメージ。', cast: '{a}は、銀水しょうを高くかかげた！', anim: 'r40_crystal',
+    desc: '銀水晶から、まっすぐな銀色の光をはなつ。敵1体に光の大ダメージ。', cast: '{a}は、銀水晶を高くかかげた！', anim: 'r40_crystal',
     masc: { name: '王の剣の光', kana: 'おうのけんのひかり', cast: '{a}は、王の剣を高くかかげた！', desc: '王の剣から、まっすぐな金色の光をはなつ。敵1体に光の大ダメージ。' },
   },
   nq_kekkai: {
@@ -74,10 +74,10 @@ export const JOB10_ABILITIES = {
     masc: { name: '地球の王のいやし', kana: 'ちきゅうのおうのいやし', cast: '{a}「みんな、もうだいじょうぶだ」', desc: '地球の王のやさしい光が、みんなをつつむ。仲間全員のHPを大きく回復して、悪いじょうたいも治す。' },
   },
   nq_fukkatsu: {
-    name: 'よみがえりの銀水しょう', kana: 'よみがえりのぎんずいしょう', kind: 'skill', job: 'neo_queen', mp: 22, target: 'deadAlly', role: 'heal',
+    name: 'よみがえりの銀水晶', kana: 'よみがえりのぎんずいしょう', kind: 'skill', job: 'neo_queen', mp: 22, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 1 },
-    desc: '銀水しょうの力を、ひとりにそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、銀水しょうに心をこめた…', anim: 'revive',
-    masc: { name: 'よみがえりの黄金クリスタル', kana: 'よみがえりのおうごんくりすたる', cast: '{a}は、黄金のクリスタルに心をこめた…', desc: '地球の黄金のクリスタルの力を、ひとりにそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。' },
+    desc: '銀水晶の力を、一人にそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、銀水晶に心をこめた…', anim: 'revive',
+    masc: { name: 'よみがえりの黄金クリスタル', kana: 'よみがえりのおうごんくりすたる', cast: '{a}は、黄金のクリスタルに心をこめた…', desc: '地球の黄金のクリスタルの力を、一人にそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。' },
   },
   nq_shizume: {
     name: 'やすらぎの月光', kana: 'やすらぎのげっこう', kind: 'skill', job: 'neo_queen', mp: 20, target: 'enemies',
@@ -99,7 +99,7 @@ export const JOB10_ABILITIES = {
         { type: 'heal', target: 'allies', base: [70, 90], thr: 50 },
       ],
     },
-    desc: '銀水しょうの力をすべてときはなち、むかしの月の王国のかがやきをよみがえらせる。敵全体に光の大ダメージ。仲間全員のHPも回復する。', cast: '{a}「銀水しょうよ、月の王国の光を！」', anim: 'neo_queen_sig',
+    desc: '銀水晶の力をすべてときはなち、むかしの月の王国のかがやきをよみがえらせる。敵全体に光の大ダメージ。仲間全員のHPも回復する。', cast: '{a}「銀水晶よ、月の王国の光を！」', anim: 'neo_queen_sig',
     masc: { name: 'ゴールデン・クリスタル', kana: 'ごーるでんくりすたる', cast: '{a}「地球の黄金のクリスタルよ、力を！」', desc: '地球の王の黄金のクリスタルが、大地をつつむ光をはなつ。敵全体に光の大ダメージ。仲間全員のHPも回復する。', anim: 'r40_king_sig' },
   },
 };

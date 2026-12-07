@@ -44,9 +44,9 @@ const SHOP = {
 const TD = { src: 'c11d' };
 const TREASURE = {
   // 塔 1階の おく
-  c11dt_prism_gi: { ...A('gi', 4, K.c2), ...TD, name: 'プリズムの道着', bonus: { agi: 23, str: 15 }, resist: { light: 0.85, blind: 0.7 }, desc: 'にじ色に光る、かるい道着。素早さと力が上がる。光と目つぶしに少し強い。' },
+  c11dt_prism_gi: { ...A('gi', 4, K.c2), ...TD, name: 'プリズムの道着', bonus: { agi: 23, str: 15 }, resist: { light: 0.85, blind: 0.7 }, desc: 'にじ色に光る、かるい道着。素早さと力が上がる。光と目潰しに少し強い。' },
   // 塔 2階の うら
-  c11dt_moon_robe: { ...A('robe', 4, K.c4), ...TD, name: '月かげのローブ', bonus: { mag: 26, heal: 16 }, resist: { dark: 0.85, confuse: 0.8 }, desc: '月のかげの色をした、しずかなローブ。魔力と回復の力が上がる。闇に少し強い。' },
+  c11dt_moon_robe: { ...A('robe', 4, K.c4), ...TD, name: '月影のローブ', bonus: { mag: 26, heal: 16 }, resist: { dark: 0.85, confuse: 0.8 }, desc: '月のかげの色をした、しずかなローブ。魔力と回復の力が上がる。闇に少し強い。' },
   // 塔 3階の かげの 台の むこう
   c11dt_shadow_shield: { ...S(4, K.c6), ...TD, name: 'かげぼしのたて', bonus: { def: 12, hp: 30 }, resist: { light: 0.85, dark: 0.85 }, desc: 'となりにならぶ、かげの星をかたどったたて。守りとHPが上がる。光と闇に少し強い。' },
   // 玉座の 間の 前（第3部で いちばん 強い 品）
@@ -73,7 +73,7 @@ export const NOTE_EIGHT = 'note_eight';
 const KEY = {
   [NOTE_EIGHT]: {
     name: '八つめの音', type: 'key',
-    desc: 'くぼ地の8つめの台から、のぼってきた、小さな光。耳をすますと、やさしい音がする。',
+    desc: '窪地の8つめの台から、のぼってきた、小さな光。耳をすますと、やさしい音がする。',
   },
 };
 

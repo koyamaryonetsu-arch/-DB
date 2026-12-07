@@ -28,15 +28,15 @@
 //   r86aStore（damage の さいご）・r86aResolve（行動の おわり）・r86aPub（pub）
 // ai.js から よぶ: r86aPlan（オート。この 2つの 職業の 技だけを 見る）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=d60d64b3ee65';
-import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=d60d64b3ee65';
-import { TAMA_BY_JOB, tamaOf, tamaScore } from './battle-r82b.js?v=d60d64b3ee65';
-import { oniPct, protectRate, SELF_SAFE, WEAK_AT } from './battle-r83b.js?v=d60d64b3ee65';
-import { CUT_FLOOR } from './battle-r83a.js?v=d60d64b3ee65';
-import { weatherMult } from './battle-weather.js?v=d60d64b3ee65';
-import { BUFF_ACTS } from './buff-acts.js?v=d60d64b3ee65';
-import { mpCost } from './stats.js?v=d60d64b3ee65';
-import { ryuSetOf, ryuMp } from './battle-r85b.js?v=d60d64b3ee65';
+import { JOBS } from './data/jobs.js?v=5fb965d8d3bd';
+import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=5fb965d8d3bd';
+import { TAMA_BY_JOB, tamaOf, tamaScore } from './battle-r82b.js?v=5fb965d8d3bd';
+import { oniPct, protectRate, SELF_SAFE, WEAK_AT } from './battle-r83b.js?v=5fb965d8d3bd';
+import { CUT_FLOOR } from './battle-r83a.js?v=5fb965d8d3bd';
+import { weatherMult } from './battle-weather.js?v=5fb965d8d3bd';
+import { BUFF_ACTS } from './buff-acts.js?v=5fb965d8d3bd';
+import { mpCost } from './stats.js?v=5fb965d8d3bd';
+import { ryuSetOf, ryuMp } from './battle-r85b.js?v=5fb965d8d3bd';
 
 export const R86A_JOBS = ['yokai_bridge', 'ryujin_kenshi'];
 // かばって 受けた ダメージの うち ためる わりあい・ためられる 上限（最大HPの 何倍）・1体に のせられる 上限（自分の 物理の 何倍）
@@ -112,7 +112,7 @@ export function r86aEffect(b, c, a, eff, ev, targets, powMult = 1) {
       if (c.side !== 'ally') return true;
       c.r86aKizuna = { mult: eff.mult || 1.5, left: eff.acts || 4 };
       const over = r86aOther(c) >= c.r86aKizuna.mult;
-      ev.lines.push(`ようかいの力と、おにの手の力が、きずなでひとつになった！（${c.r86aKizuna.left}回の行動の間、物理の攻撃がとても強くなる）`);
+      ev.lines.push(`妖怪の力と、おにの手の力が、きずなでひとつになった！（${c.r86aKizuna.left}回の行動の間、物理の攻撃がとても強くなる）`);
       if (over) ev.lines.push('（今の力の方が強いので、強い方がそのまま出る）');
       ev.r86aKizuna = c.id;
       ev.upd.push(c);
@@ -159,7 +159,7 @@ function burst(b, c, g, ev) {
   const foes = b.sideOf(c, false).filter((x) => x.alive);
   if (!foes.length) return;
   const tame = c.r86aTame || 0;
-  ev.lines.push(tame > 0 ? `${c.name}の${g.name}！受けとめた力を、大きな風にして返した！` : `${c.name}の${g.name}！きずなの風が、敵をつつみこむ！`);
+  ev.lines.push(tame > 0 ? `${c.name}の${g.name}！受け止めた力を、大きな風にして返した！` : `${c.name}の${g.name}！きずなの風が、敵をつつみこむ！`);
   ev.r86aBurst = { by: c.id, targets: foes.map((f) => f.id), tame };
   for (const f of foes) {
     const res = b.calcPhys(c, f, { mult: g.swing }, g.pow, 'wind');
@@ -260,7 +260,7 @@ export function r86aDamage(b, c, t, dmg, info, ev) {
   // 人とようかいのきずな: 仲間の ぶんを かわりに 受ける
   const g = b.allies.find((x) => x !== t && x.alive && !x.fled && x.r86aGuard && !busy(x));
   if (g && Math.round(dmg * g.r86aGuard.take) < g.hp) {
-    lineOnce(ev, 'r86aAllMsg', `${g.name}が、仲間のぶんの攻撃も受けとめた！`);
+    lineOnce(ev, 'r86aAllMsg', `${g.name}が、仲間のぶんの攻撃も受け止めた！`);
     (ev.r86aCovers = ev.r86aCovers || []).push({ by: g.id, to: t.id });
     b.damage(c, g, dmg, ev, { ...info, r86aCovered: true });
     return null;
@@ -299,7 +299,7 @@ export function r86aStore(b, c, t, dmg, info, ev) {
   if (t.r86aTame > before) {
     ev.r86aStored = ev.r86aStored || {};
     ev.r86aStored[t.id] = t.r86aTame;
-    lineOnce(ev, `r86aStoreMsg${t.id}`, `${t.name}は、受けとめた力をためた！（ためた力${t.r86aTame}）`);
+    lineOnce(ev, `r86aStoreMsg${t.id}`, `${t.name}は、受け止めた力をためた！（ためた力${t.r86aTame}）`);
     ev.upd.push(t);
   }
 }

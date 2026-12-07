@@ -12,11 +12,11 @@
 // 進化で かわるのは しゅぞく だけ: レベル・＋・受けついだ 強さ（bonus）・受けついだ 技・種・追いつき・血統・ランクの しるしは そのまま。
 //   名前は、まだ もとの しゅぞくの 名前（ヒトカゲ・はじめの 名前の 一覧）の ときだけ 新しい しゅぞくの 名前に。
 //   新しい すがたで 装備できない 物は ふくろへ。HP・MP は 満タンに。図鑑に のる
-import { MONSTERS } from '../data/monsters.js?v=d60d64b3ee65';
-import { ITEMS, SLOTS } from '../data/items.js?v=d60d64b3ee65';
-import { MONSTER_FRIENDS, levelEvolveTo, stoneEvolveTo } from '../data/companions.js?v=d60d64b3ee65';
-import { addItem, removeItem, canEquipMonster, fullHeal } from '../stats.js?v=d60d64b3ee65';
-import { ensureCompanions, partyOf } from './party.js?v=d60d64b3ee65';
+import { MONSTERS } from '../data/monsters.js?v=5fb965d8d3bd';
+import { ITEMS, SLOTS } from '../data/items.js?v=5fb965d8d3bd';
+import { MONSTER_FRIENDS, levelEvolveTo, stoneEvolveTo } from '../data/companions.js?v=5fb965d8d3bd';
+import { addItem, removeItem, canEquipMonster, fullHeal } from '../stats.js?v=5fb965d8d3bd';
+import { ensureCompanions, partyOf } from './party.js?v=5fb965d8d3bd';
 
 // 進化した あとの 名前（もとの しゅぞくの 名前の ままなら 新しい しゅぞくの 名前。自分で つけた 名前は そのまま）
 export function evolvedName(name, from, to) {
@@ -89,7 +89,7 @@ export function evolveAskSteps(e) {
   ];
 }
 
-const stowText = (ids) => (ids.length ? `\n（${ids.map((id) => ITEMS[id]?.name || id).join('と')}は装備できないので、ふくろにしまった）` : '');
+const stowText = (ids) => (ids.length ? `\n（${ids.map((id) => ITEMS[id]?.name || id).join('と')}は装備できないので、袋にしまった）` : '');
 
 // 家族の パーティーの ほかの 人に 知らせる（えらぶ 文は 出さない）
 function tellParty(world, s, text) {

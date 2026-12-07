@@ -9,10 +9,10 @@
 // ・バナー: 魔法じん・でっかくなあれの 前ぶれ・でっかくなった・魔法じんが 消えた・ちびカメック・ほうき／
 //   ヒップドロップの 前ぶれ・ヒップドロップ・かけらが 光る・ギガ・ギガほのおの 前ぶれ・ギガほのお・オノが かたむいた・橋が おちた・また ギガの 前ぶれ
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音（client/battle-ch4.js・client/battle.js に まぜる）
-import { C8_KAMEK, C8_BOWSER } from '../shared/data/monsters-c8c.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
+import { C8_KAMEK, C8_BOWSER } from '../shared/data/monsters-c8c.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
 // 第2部 第8章 第4幕: 時の門番フリーゾン・心の ためし・ソリトゥスの がめん（battle-c8r.js）
-import { C8R_OWN_TELE, c8rSprite, c8rDraw, c8rPresent } from './battle-c8r.js?v=d60d64b3ee65';
+import { C8R_OWN_TELE, c8rSprite, c8rDraw, c8rPresent } from './battle-c8r.js?v=5fb965d8d3bd';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8b.js の C8B_OWN_TELE に まぜる）
 export const C8C_OWN_TELE = [C8_KAMEK, C8_BOWSER, ...C8R_OWN_TELE];
@@ -193,7 +193,7 @@ export function c8cDraw(scene, x, m, c, px, py, w, h, base) {
   // 子分（魔法じん）
   if (c.aimed) {
     circle(x, px, py, w, h, base, T);
-    tag(x, px + w / 2, Math.max(8, py - 4), '魔法じん', base, '#2a1040', '#ffb0f0', 36);
+    tag(x, px + w / 2, Math.max(8, py - 4), '魔法陣', base, '#2a1040', '#ffb0f0', 36);
     tag(x, px + w / 2, py + h * 0.82, '×2', base, '#1a2a10', '#c8ff8a', 22);
   }
   // クッパード
@@ -222,7 +222,7 @@ export function c8cPresent(scene, ev, fx, anim, actor) {
   // マジカメック
   if (ev.c8cAim) {
     g.audio.sfx('warn');
-    scene.banner(`！${nameOf(ev.c8cAim.who)}に魔法じん…先にたおせ！`, 'danger');
+    scene.banner(`！${nameOf(ev.c8cAim.who)}に魔法陣…先にたおせ！`, 'danger');
   }
   if (ev.c8cGrowLeft?.left === 1 && !ev.c8cAim) {
     g.audio.sfx('warn');
@@ -234,11 +234,11 @@ export function c8cPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8cAimGone) {
     g.audio.sfx('crit');
-    scene.banner('魔法じんが消えた！魔法はから回りするぞ！', 'combo');
+    scene.banner('魔法陣が消えた！魔法は空回りするぞ！', 'combo');
   }
   if (ev.c8cFizzle) {
     g.audio.sfx('sparkle');
-    scene.banner(`魔法がはね返った！ちびカメック！今ならダメージ${ev.c8cFizzle.k ?? 2}倍！`, 'combo');
+    scene.banner(`魔法が跳ね返った！ちびカメック！今ならダメージ${ev.c8cFizzle.k ?? 2}倍！`, 'combo');
   }
   if (ev.c8cBroom) {
     scene.shake?.(600, 6);
@@ -263,7 +263,7 @@ export function c8cPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c8cFireLeft?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に、ギガほのお…！身を守るか、オノをたたけ！', 'danger');
+    scene.banner('！次に、ギガ炎…！身を守るか、オノをたたけ！', 'danger');
   }
   if (ev.c8cGigaFire) {
     scene.shake?.(1000, 10);

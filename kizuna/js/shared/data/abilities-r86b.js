@@ -21,24 +21,24 @@
 export const R86B_ABILITIES = {
   // ───────────── 天下一の格闘王（魔界の王の子 ＋ 飛竜しょう天はの達人。れい丸 8発） ─────────────
   tkk_reigan: {
-    name: '天下一のれい丸', kana: 'てんかいちのれいがん', kind: 'skill', job: 'tenkaichi_king', mp: 10, target: 'enemy', role: 'dmg',
+    name: '天下一の霊丸', kana: 'てんかいちのれいがん', kind: 'skill', job: 'tenkaichi_king', mp: 10, target: 'enemy', role: 'dmg',
     effect: { type: 'phys', mult: 4.4, rei: { use: 1 } },
-    desc: '指先に、ありったけのれい気を集めてうつ。れい丸を1発使う。敵1体にとても大きなダメージ。', cast: '{a}「くらえ、れい丸！」', anim: 'r86b_reigan',
+    desc: '指先に、ありったけの霊気を集めてうつ。霊丸を1発使う。敵1体にとても大きなダメージ。', cast: '{a}「くらえ、霊丸！」', anim: 'r86b_reigan',
   },
   tkk_kaburu: {
-    name: '水とお湯の早がわり', kana: 'みずとおゆのはやがわり', kind: 'skill', job: 'tenkaichi_king', mp: 2, target: 'self', role: 'sup',
+    name: '水とお湯の早変わり', kana: 'みずとおゆのはやがわり', kind: 'skill', job: 'tenkaichi_king', mp: 2, target: 'self', role: 'sup',
     effect: { type: 'r84bForm' },
     desc: '水をかぶると素早くよけやすい水のすがたに、お湯をかぶると力と守りの強いお湯のすがたになる。すぐに次の番が来る。', cast: '{a}は、目にもとまらぬ速さでかぶった！', anim: 'r84b_form',
   },
   tkk_mikiri: {
     name: '見切りのかまえ', kana: 'みきりのかまえ', kind: 'skill', job: 'tenkaichi_king', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'stance', stance: 'counter', mult: 2.2, ignoreDef: 0.2 },
-    desc: '相手の動きを見切るかまえ。次の自分の番までに、自分をなぐってきた敵に強いこぶしを返す。カウンターが決まると、れい丸が1発もどる。', cast: '{a}は、しずかに相手の動きを見ている…', anim: 'r86b_mikiri',
+    desc: '相手の動きを見切るかまえ。次の自分の番までに、自分をなぐってきた敵に強いこぶしを返す。カウンターが決まると、霊丸が1発もどる。', cast: '{a}は、しずかに相手の動きを見ている…', anim: 'r86b_mikiri',
   },
   tkk_amaguri: {
     name: 'あまぐり・れい光けん', kana: 'あまぐりれいこうけん', kind: 'skill', job: 'tenkaichi_king', mp: 16, target: 'enemy', role: 'dmg',
     effect: { type: 'phys', mult: 0.55, hits: 9, r84b: 'te' },
-    desc: 'れい気で光るこぶしを、目にもとまらぬ速さで9回打ちこむ。水のすがたなら、もっと手数がふえる。', cast: '{a}のあまぐり・れい光けん！', anim: 'r86b_rush',
+    desc: '霊気で光るこぶしを、目にもとまらぬ速さで9回打ち込む。水のすがたなら、もっと手数がふえる。', cast: '{a}のあまぐり・れい光けん！', anim: 'r86b_rush',
   },
   tkk_kakehiki: {
     name: '天下一のかけひき', kana: 'てんかいちのかけひき', kind: 'skill', job: 'tenkaichi_king', mp: 12, target: 'enemies', role: 'sup',
@@ -46,39 +46,39 @@ export const R86B_ABILITIES = {
     desc: '「天下一は、ここにいるぞ！」と、敵全体をおこらせる。敵の攻撃力が少し上がるが、守備力が大きく下がる。おこった敵は自分をねらいやすくなるので、カウンターで返そう。', cast: '{a}「天下一は、ここにいるぞ！かかってこい！」', anim: 'r84b_tease',
   },
   tkk_sandan: {
-    name: 'れい丸・天下のさんだん', kana: 'れいがんてんかのさんだん', kind: 'skill', job: 'tenkaichi_king', mp: 22, target: 'enemies', role: 'dmg',
+    name: '霊丸・天下のさんだん', kana: 'れいがんてんかのさんだん', kind: 'skill', job: 'tenkaichi_king', mp: 22, target: 'enemies', role: 'dmg',
     effect: { type: 'phys', mult: 2.7, rei: { use: 2 } },
-    desc: 'れい丸を空中ではじけさせて、光の雨をふらせる。れい丸を2発使う。敵全体に大ダメージ。', cast: '{a}「れい丸・天下のさんだん！」', anim: 'r86b_shotgun',
+    desc: '霊丸を空中ではじけさせて、光の雨をふらせる。霊丸を2発使う。敵全体に大ダメージ。', cast: '{a}「霊丸・天下のさんだん！」', anim: 'r86b_shotgun',
   },
   tkk_touki: {
     name: '天下一のとう気', kana: 'てんかいちのとうき', kind: 'skill', job: 'tenkaichi_king', mp: 20, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'r84aCharge', add: 2 }, { type: 'heal', base: [130, 160], thr: 60 }] },
-    desc: '体じゅうの気を、ゆっくりねり上げる。れい丸が2発もどって、HPも回復する。', cast: '{a}は、しずかにとう気をねっている…', anim: 'r86b_charge',
+    desc: '体じゅうの気を、ゆっくりねり上げる。霊丸が2発もどって、HPも回復する。', cast: '{a}は、しずかにとう気をねっている…', anim: 'r86b_charge',
   },
   tenkaichi_king_sig: {
-    name: 'れい丸・しょう天は', kana: 'れいがんしょうてんは', kind: 'skill', job: 'tenkaichi_king', mp: 32, target: 'enemies', role: 'dmg',
+    name: '霊丸・昇天破', kana: 'れいがんしょうてんは', kind: 'skill', job: 'tenkaichi_king', mp: 32, target: 'enemies', role: 'dmg',
     effect: { type: 'r86bReiHiryu', mult: 2.4, vsBuff: 0.25, water: 1.4, swing: 0.9, rei: 2, reiAdd: 1.0 },
-    desc: 'うずをまくようにかまえて、次の自分の番まで待つ。敵の攻撃を受けると、竜巻にれい丸を2発のせて、敵全体にやり返す。れい丸がたりないときは、ふつうの飛竜しょう天はになる。敵が強くなっているほど、水のすがたなら、もっと強い。', cast: '{a}は、指先を光らせて、うずをまくようにかまえた…！', anim: 'tenkaichi_king_sig',
+    desc: 'うずをまくようにかまえて、次の自分の番まで待つ。敵の攻撃を受けると、竜巻に霊丸を2発のせて、敵全体にやり返す。霊丸がたりないときは、ふつうの飛竜昇天破になる。敵が強くなっているほど、水のすがたなら、もっと強い。', cast: '{a}は、指先を光らせて、うずをまくようにかまえた…！', anim: 'tenkaichi_king_sig',
   },
 
   // ───────────── 混とんの大軍師（ドラまた ＋ ほう神の大軍師） ─────────────
   kon_sakusen: {
-    name: '混とんの作戦', kana: 'こんとんのさくせん', kind: 'skill', job: 'chaos_gunshi', mp: 6, target: 'self', role: 'sup',
+    name: '混沌の作戦', kana: 'こんとんのさくせん', kind: 'skill', job: 'chaos_gunshi', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'r83aSakusen' },
     desc: '「攻め」「守り」「速攻」、または4つ目の「大魔法の時間」の作戦を立てる。大魔法の時間は、となえている仲間の受けるダメージが下がり、となえてうつ呪文が強くなる。作戦は、自分がたおれるか、作戦をかえるまで、ずっと効く。', cast: '{a}「よし、ここは大魔法でいこう！」', anim: 'r86b_plan',
   },
   kon_tonaeru: {
-    name: '混とんのとなえ', kana: 'こんとんのとなえ', kind: 'skill', spellLike: true, job: 'chaos_gunshi', mp: 4, target: 'self', role: 'sup',
+    name: '混沌のとなえ', kana: 'こんとんのとなえ', kind: 'skill', spellLike: true, job: 'chaos_gunshi', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'r85aChant' },
-    desc: 'じっくり呪文をとなえる。自分は「となえている」になり、いちばん強い呪文がうてる。ふつうの呪文をうつと、その呪文が強くなる。半分の確率で早口になり、すぐに動ける。3回動くと消える。', cast: '{a}は、白と黒の光の中で、呪文をとなえ始めた…', anim: 'r86b_chant',
+    desc: 'じっくり呪文をとなえる。自分は「となえている」になり、一番強い呪文がうてる。ふつうの呪文をうつと、その呪文が強くなる。半分の確率で早口になり、すぐに動ける。3回動くと消える。', cast: '{a}は、白と黒の光の中で、呪文をとなえ始めた…', anim: 'r86b_chant',
   },
   kon_dashin: {
     name: '打神べん・爆風', kana: 'だしんべんばくふう', kind: 'spell', job: 'chaos_gunshi', mp: 18, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [128, 148], thr: 90 },
-    desc: '風のむちに、ばくはつの呪文をのせてふる。敵全体に風の大ダメージ。', cast: '{a}「打神べん・爆風！」', anim: 'r86b_whip',
+    desc: '風のむちに、爆発の呪文をのせてふる。敵全体に風の大ダメージ。', cast: '{a}「打神べん・爆風！」', anim: 'r86b_whip',
   },
   kon_ragna: {
-    name: '混とんのやいば', kana: 'こんとんのやいば', kind: 'spell', job: 'chaos_gunshi', mp: 34, target: 'enemy',
+    name: '混沌のやいば', kana: 'こんとんのやいば', kind: 'spell', job: 'chaos_gunshi', mp: 34, target: 'enemy',
     effect: { type: 'magic', element: 'dark', base: [440, 500], thr: 92, r85aBig: true, r85aPierce: true },
     desc: '先に「となえる」と使える、白と黒の光のやいば。敵1体に、闇の特大のダメージ。敵の守りをむしする。うつと、となえた力は消える。', cast: '{a}「白と黒のあいだに生まれしやいばよ…！」', anim: 'r86b_blade',
   },
@@ -90,12 +90,12 @@ export const R86B_ABILITIES = {
   kon_dragslave: {
     name: 'ドラグ・スレイブ・大風', kana: 'どらぐすれいぶたいふう', kind: 'spell', job: 'chaos_gunshi', mp: 38, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [290, 322], thr: 88, r85aBig: true },
-    desc: '先に「となえる」と使える、大風をまきこんだ大ばくはつ。敵全体に特大のダメージ。うつと、となえた力は消える。', cast: '{a}「たそがれよりも暗きもの、大風とともに…ドラグ・スレイブ！」', anim: 'r86b_dragslave',
+    desc: '先に「となえる」と使える、大風をまきこんだ大爆発。敵全体に特大のダメージ。うつと、となえた力は消える。', cast: '{a}「たそがれよりも暗きもの、大風とともに…ドラグ・スレイブ！」', anim: 'r86b_dragslave',
   },
   kon_minna: {
     name: 'みんなでとなえる', kana: 'みんなでとなえる', kind: 'skill', spellLike: true, job: 'chaos_gunshi', mp: 26, target: 'allies', role: 'sup',
     effect: { type: 'r86bChantAll' },
-    desc: '軍師の号令で、仲間全員がいっしょに呪文をとなえる。仲間全員が「となえている」になる。いちばん強い呪文がうてたり、ふつうの呪文が強くなったりする。大魔法の時間なら、受けるダメージも下がる。', cast: '{a}「みんな、声を合わせて！」', anim: 'r86b_minna',
+    desc: '軍師の号令で、仲間全員がいっしょに呪文をとなえる。仲間全員が「となえている」になる。一番強い呪文がうてたり、ふつうの呪文が強くなったりする。大魔法の時間なら、受けるダメージも下がる。', cast: '{a}「みんな、声を合わせて！」', anim: 'r86b_minna',
   },
   chaos_gunshi_sig: {
     name: '太極・ギガ・スレイブ', kana: 'たいきょくぎがすれいぶ', kind: 'spell', job: 'chaos_gunshi', mp: 46, target: 'enemies',

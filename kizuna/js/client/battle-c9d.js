@@ -6,9 +6,9 @@
 // ・ムウ: 画面の 上の まどに 2体の HPの 線（同じくらいに けずる ため）と 今 どう すると よいか。分かれる 前は 出さない
 //   ばたんきゅう（え の コマ 2・3。たおれても 消えない）・勝つと すわりこむ（コマ 4・5）・おかしビームの ねらい・いっしょに ドーン・ぷんぷん
 // ・おかし: 仲間の まどを ピンクに（c9dStatus。client/battle-c9a.js の c9aStatus から）
-import { C9D_MU, C9D_MUMU } from '../shared/data/monsters-c9d.js?v=d60d64b3ee65';
-import { SONG } from '../shared/data/abilities-c9d.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
+import { C9D_MU, C9D_MUMU } from '../shared/data/monsters-c9d.js?v=5fb965d8d3bd';
+import { SONG } from '../shared/data/abilities-c9d.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C9D_OWN_TELE = [C9D_MU, C9D_MUMU];
@@ -115,7 +115,7 @@ export function muHtml(list) {
     tx = `今だ！${MU_LABEL[up[0].species]}もたおそう！`;
     cls += ' warn';
   } else if (up.length === 2 && up.every((c) => c.muTired)) {
-    tx = '2体ともへとへと！今だ、いっきにたおそう！';
+    tx = '2体ともへとへと！今だ、一気にたおそう！';
     cls += ' warn';
   } else if (up.some((c) => c.muTired)) tx = `${MU_LABEL[up.find((c) => c.muTired).species]}はへとへと。もう片方も、へとへとにしよう`;
   else if (mad) tx = `${MU_LABEL[mad.species]}がおこっている！HPの多い方をけずろう`;
@@ -227,10 +227,10 @@ export function c9dPresent(scene, ev) {
   if (ev.c9mSplit) { scene.shake?.(400, 4); warn(pt(ev.c9mSplit.wake === false ? 'ムウが2体に分かれた！2体とも、たおそう！' : 'ムウが2体に分かれた！同じくらいにけずろう！', 'ムウが2体に分かれた！')); }
   if (ev.c9mKO) good(pt(`${nm(ev.c9mKO.id)}がばたんきゅう！${nm(ev.c9mKO.by)}はへとへとで起こせない！`, `${nm(ev.c9mKO.id)}がばたんきゅう！`));
   if (ev.c9mWake) warn(pt('すぐ起こされた…！2体とも、へとへとにしてから、たおそう！', 'すぐ起こされた…！'));
-  if (ev.c9mAngry) warn(pt('仲間はずれは、いやだ！HPの多い方がおこった！', '仲間はずれは、いやだ！'));
+  if (ev.c9mAngry) warn(pt('仲間外れは、いやだ！HPの多い方がおこった！', '仲間外れは、いやだ！'));
   if (ev.c9mBeamUp) warn(pt(`！おかしビームが来る…ねらいは${nm(ev.c9mBeamUp.aim)}！防御で守ろう！`, `ねらいは${nm(ev.c9mBeamUp.aim)}！防御！`));
   if (ev.c9mBeam) {
-    if (ev.c9mBeam.blocked) good(pt('防御で、おかしビームをはね返した！', 'はね返した！'), 'sparkle');
+    if (ev.c9mBeam.blocked) good(pt('防御で、おかしビームを跳ね返した！', '跳ね返した！'), 'sparkle');
     else warn(pt(`${nm(ev.c9mBeam.to)}がおかしにされた！スピカの星のうたでなおそう！`, `${nm(ev.c9mBeam.to)}がおかしに！`));
   }
   if (ev.c9mDoonUp) warn(pt('！いっしょにドーンが来る！「防御」でそなえよう！', 'ドーンが来る！防御！'));

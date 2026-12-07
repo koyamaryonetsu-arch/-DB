@@ -26,9 +26,9 @@
 //   r85aAfter（行動の あと・身を 守る）・r85aDamage（damage）・r85aPub（pub）
 // ai.js から よぶ: r85aLocked（canUse）・r85aPlan（オートの 動き）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { mpCost, weaponOk } from './stats.js?v=d60d64b3ee65';
+import { JOBS } from './data/jobs.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { mpCost, weaponOk } from './stats.js?v=5fb965d8d3bd';
 
 export const R85A_LINE = ['tabi_madoshi', 'lina', 'doramata'];
 // となえて いられる 行動の 回数・ふつうの 呪文の 倍・早口の 行動ゲージ
@@ -167,7 +167,7 @@ export function r85aEffect(b, c, a, eff, ev) {
   ev.r85aChant = c.id;
   ev.upd.push(c);
   if (again) ev.lines.push(`${c.name}は、もう一度となえなおした。`);
-  ev.lines.push('（となえている：いちばん強い呪文がうてる。ふつうの呪文なら強くなる）');
+  ev.lines.push('（となえている：一番強い呪文がうてる。ふつうの呪文なら強くなる）');
   // 早口（ドラまた）: すぐに もう 1回 動ける
   const hk = JOBS[c.job]?.passive?.hayakuchi;
   if (hk && b.rng.chance(hk)) {

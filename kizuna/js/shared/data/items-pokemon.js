@@ -12,15 +12,15 @@ const STONE = (o) => ({ type: 'use', price: 0, sell: 250, target: 'ally', field:
 export const POKEMON_ITEMS = {
   fire_stone: STONE({
     name: 'ほのおのいし', effect: { type: 'evoStone' },
-    desc: '中でほのおがゆらめく、赤い石。イーブイに使うと、ブースターに進化する。',
+    desc: '中で炎がゆらめく、赤い石。イーブイに使うと、ブースターに進化する。',
   }),
   water_stone: STONE({
     name: 'みずのいし', effect: { type: 'evoStone' },
-    desc: '水のもようがうかぶ、青い石。イーブイに使うと、シャワーズに進化する。',
+    desc: '水の模様がうかぶ、青い石。イーブイに使うと、シャワーズに進化する。',
   }),
   thunder_stone: STONE({
     name: 'かみなりのいし', effect: { type: 'evoStone' },
-    desc: 'いなずまのもようの、黄色い石。イーブイに使うと、サンダースに進化する。',
+    desc: '稲妻の模様の、黄色い石。イーブイに使うと、サンダースに進化する。',
   }),
   moon_stone: STONE({
     name: 'つきのいし', effect: { type: 'evoStone' },
@@ -28,11 +28,11 @@ export const POKEMON_ITEMS = {
   }),
   everstone: {
     name: 'かわらずのいし', type: 'acc', rank: 2, price: 0, sell: 150, monsterOnly: true,
-    desc: '持っていると、すがたがかわらない、ふしぎな石。魔物だけが装備できる。装備しているあいだは、レベルが上がっても進化しない。',
+    desc: '持っていると、すがたがかわらない、不思議な石。魔物だけが装備できる。装備しているあいだは、レベルが上がっても進化しない。',
   },
   mew_gene: {
     name: 'ふしぎないでんし', type: 'key',
-    desc: 'ひみつのダンジョンのおくで見つけた、ふしぎな光のつぶ。進化したポケモン2ひきと配合すると、何かが生まれるという。',
+    desc: '秘密のダンジョンのおくで見つけた、不思議な光のつぶ。進化したポケモン2ひきと配合すると、何かが生まれるという。',
   },
 };
 

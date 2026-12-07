@@ -28,8 +28,8 @@ export const ROAD_ABILITIES = {
     desc: '金色のツノで、1人に大きなダメージ。',
   },
   m6_sr_rush: {
-    name: '太陽のとっしん', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は、まぶしく光りながら、みんなにとっしんした！', anim: 'a6r_rush',
+    name: '太陽の突進', kind: 'monster', mp: 4, target: 'enemies',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は、まぶしく光りながら、みんなに突進した！', anim: 'a6r_rush',
     desc: '光りながらとっしんして、敵みんなにダメージ。',
   },
   m6_sr_wool: {
@@ -105,7 +105,7 @@ export const ROAD_ABILITIES = {
   m6_no_song: {
     name: '時わすれの歌', kind: 'monster', mp: 5, target: 'enemies',
     effect: { type: 'debuff', stat: 'agi', mult: 0.75, chance: 0.5 }, cast: '{a}は、ホウ、ホウ…と、ゆっくり歌いだした…\n時の流れが、のろくなっていく…', anim: 'a6r_song',
-    desc: 'ふしぎな歌で、敵みんなの素早さを下げることがある。',
+    desc: '不思議な歌で、敵みんなの素早さを下げることがある。',
   },
 
   // ── ふたご星の精 ──
@@ -151,8 +151,8 @@ export const ROAD_ABILITIES = {
   },
   m6_se_wing: {
     name: 'よるのつばさ', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [150, 172], thr: 99 }, cast: '{a}は、夜の色のつばさを、大きくはばたかせた！', anim: 'a6r_nwing',
-    desc: 'つばさの風で、敵みんなにダメージ。',
+    effect: { type: 'magic', element: 'wind', base: [150, 172], thr: 99 }, cast: '{a}は、夜の色の翼を、大きくはばたかせた！', anim: 'a6r_nwing',
+    desc: '翼の風で、敵みんなにダメージ。',
   },
   m6_se_dust: {
     name: 'ほしくずのはね', kind: 'monster', mp: 8, target: 'enemies',
@@ -173,18 +173,18 @@ export const ROAD_ABILITIES = {
   },
   m6_se_eat: {
     name: '星くい', kind: 'monster', target: 'self',
-    effect: { type: 'seEat' }, cast: '{a}は、道しるべの星を、ぱくりと飲みこんだ！', anim: 'a6r_eat',
+    effect: { type: 'seEat' }, cast: '{a}は、道しるべの星を、ぱくりと飲み込んだ！', anim: 'a6r_eat',
     desc: '道しるべの星を食べて、HPを回復し、力を上げる。',
   },
   // 星が ぜんぶ なくなった あと: 夜を まとう（前ぶれ）→ よぞらのはばたき（身を 守ると 半分）
   m6_se_dark_charge: {
     name: '夜をまとう', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm6_se_dark' }, cast: '{a}のつばさが、まっくらな夜の色にそまっていく…！', anim: 'a6r_dark_charge',
+    effect: { type: 'telegraph', next: 'm6_se_dark' }, cast: '{a}の翼が、真っ暗な夜の色にそまっていく…！', anim: 'a6r_dark_charge',
     desc: '次の番に「よぞらのはばたき」。身を守ろう。',
   },
   m6_se_dark: {
     name: 'よぞらのはばたき', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 1.3, ignoreDef: 0.3 }, cast: '{a}のよぞらのはばたき！\nまっくらな夜の風が、みんなをのみこむ！', anim: 'a6r_dark',
+    effect: { type: 'phys', mult: 1.3, ignoreDef: 0.3 }, cast: '{a}のよぞらのはばたき！\n真っ暗な夜の風が、みんなをのみこむ！', anim: 'a6r_dark',
     desc: '夜の風で、敵みんなにとても大きなダメージ。身を守ると半分になる。',
   },
 
@@ -202,8 +202,8 @@ export const ROAD_ABILITIES = {
   m6_pd_tick: {
     name: 'チクタクののろい', kind: 'monster', mp: 8, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [130, 150], thr: 99 }, { type: 'debuff', stat: 'agi', mult: 0.75, chance: 0.5 }] },
-    cast: '{a}のふりこが、チク、タク、と鳴りひびいた…\nのろいの音が、みんなの体にしみこむ…！', anim: 'a6r_tick',
-    desc: 'のろいの音で、敵みんなにダメージ。素早さが下がることがある。',
+    cast: '{a}のふりこが、チク、タク、と鳴り響いた…\n呪いの音が、みんなの体にしみこむ…！', anim: 'a6r_tick',
+    desc: '呪いの音で、敵みんなにダメージ。素早さが下がることがある。',
   },
   m6_pd_twist: {
     name: 'ねじれ時計', kind: 'monster', mp: 6, target: 'enemies',
@@ -212,8 +212,8 @@ export const ROAD_ABILITIES = {
   },
   // ふりこが まん中に 来た: 時止めの 前ぶれ（ねらう 人は battle-road.js が きめる）→ 次の 番に 時止め
   m6_pd_stop_charge: {
-    name: 'ふりこがまん中に', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm6_pd_stop' }, cast: '{a}のふりこが、まん中で、ぴたりと止まった…！\nチク…タク…チク…', anim: 'a6r_stop_charge',
+    name: 'ふりこが真ん中に', kind: 'monster', target: 'self',
+    effect: { type: 'telegraph', next: 'm6_pd_stop' }, cast: '{a}のふりこが、真ん中で、ぴたりと止まった…！\nチク…タク…チク…', anim: 'a6r_stop_charge',
     desc: '次の番に「時止め」。ねらわれた人は、身を守れば止まらない。',
   },
   m6_pd_stop: {
@@ -223,7 +223,7 @@ export const ROAD_ABILITIES = {
   },
   // ふりこが 右の はしに 来た: 大ふりこの 前ぶれ → 次の 番に 大ふりこ（身を 守ると 半分）
   m6_pd_big_charge: {
-    name: 'ふりこを高くふり上げる', kind: 'monster', target: 'self',
+    name: 'ふりこを高く振り上げる', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm6_pd_big' }, cast: '{a}のふりこが、右のはしで、高く高くふり上がった…！', anim: 'a6r_big_charge',
     desc: '次の番に「大ふりこ」。身を守ろう。',
   },

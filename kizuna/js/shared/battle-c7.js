@@ -16,16 +16,16 @@
 //   （battle-ch6.js の AUTO_GUARD。ほかの ボスと おなじ。b.c6Naive … しない 人）
 // ・知っている 人（シミュレーター tools/sim-ch7.mjs。b.knowsCh6）: 大うずしお・大合唱の 前に 身を 守る（b.c6NoGuard … しない）／
 //   ウツボは HP の 多い ほうを ねらって 2ひきを いっしょに へらす（b.c7NoSplit … しない）／声が 貝に 入ったら 貝を こわす（b.c7NoShell … しない）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { C7_GATE, C7_GATE_B, C7_TEMPLE, C7_SHELL } from './data/monsters-c7.js?v=d60d64b3ee65';
-import { BUFF_ACTS } from './buff-acts.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { C7_GATE, C7_GATE_B, C7_TEMPLE, C7_SHELL } from './data/monsters-c7.js?v=5fb965d8d3bd';
+import { BUFF_ACTS } from './buff-acts.js?v=5fb965d8d3bd';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
-import { AUTO_GUARD } from './battle-ch6.js?v=d60d64b3ee65';
+import { atbRate } from './battle.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
+import { AUTO_GUARD } from './battle-ch6.js?v=5fb965d8d3bd';
 // 第2部 第7章 第2幕: ジョリーホック号（しおの満ち引き）・ホック船長（板わたり）。battle-c7s.js
-import { setupC7s, c7sTurnStart, c7sEffect, c7sPlan, c7sPub, c7sDamage, c7sKill } from './battle-c7s.js?v=d60d64b3ee65';
+import { setupC7s, c7sTurnStart, c7sEffect, c7sPlan, c7sPub, c7sDamage, c7sKill } from './battle-c7s.js?v=5fb965d8d3bd';
 
 export { C7_GATE, C7_GATE_B, C7_TEMPLE, C7_SHELL };
 export const SWIRL = 'm7g_swirl';
@@ -113,8 +113,8 @@ function twinTurn(b, c, ev, stuck) {
     if (!stuck) c.telegraph = SWIRL;
   } else {
     tw.left--;
-    ev.lines.push(tw.left > 1 ? `2ひきのいきが、合ってきた…（大うずしおまで、あと${tw.left}）` : '2ひきが、ぐるぐると回る速さを上げた…！');
-    if (tw.left === 1) ev.lines.push('（次にどちらかが動くと、ふたごの大うずしお…！身を守れ！）');
+    ev.lines.push(tw.left > 1 ? `2ひきのいきが、合ってきた…（大渦潮まで、あと${tw.left}）` : '2ひきが、ぐるぐると回る速さを上げた…！');
+    if (tw.left === 1) ev.lines.push('（次にどちらかが動くと、双子の大渦潮…！身を守れ！）');
     ev.c7Sync = { id: c.id, left: tw.left, max: tw.max };
   }
   ev.upd.push(c, p);

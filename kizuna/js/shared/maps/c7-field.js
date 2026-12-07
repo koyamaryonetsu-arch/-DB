@@ -8,16 +8,16 @@
 // ・時の砂時計（world/time-glass.js）: south ⇔ c7_field（timePair）。第6章クリアの あと、トキネの 話を 聞くと 使える（c7_start。map.timeSpot）
 // ・時をこえる手紙（data/sidequests-c7.js）: 千年前で うめる 所と、今の おなじ 座標で 見つける 所（王国の 市場・湖の ほとり・お城の 庭）
 // だいほんは data/story-c7.js
-import { T, TILE_INFO } from '../tiles.js?v=d60d64b3ee65';
-import { fbm, hash2 } from '../rng.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { parseRows16, wideTiles } from './past.js?v=d60d64b3ee65';
-import { SOUTH_PLACES, OASIS_CAMP, SOUTH_ARRIVE, PYRAMID, PYRAMID_PLAZA } from './south.js?v=d60d64b3ee65';
-import { KINGDOM_ROWS } from './c7-kingdom-rows.js?v=d60d64b3ee65';
+import { T, TILE_INFO } from '../tiles.js?v=5fb965d8d3bd';
+import { fbm, hash2 } from '../rng.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { parseRows16, wideTiles } from './past.js?v=5fb965d8d3bd';
+import { SOUTH_PLACES, OASIS_CAMP, SOUTH_ARRIVE, PYRAMID, PYRAMID_PLAZA } from './south.js?v=5fb965d8d3bd';
+import { KINGDOM_ROWS } from './c7-kingdom-rows.js?v=5fb965d8d3bd';
 import {
   C7, ARRIVE7, C7_FIELD, PRESENT_FIELD, KINGDOM, TEMPLE_WALL, TEMPLE_DOOR, TEMPLE_YARD, GATE_BOSS, LETTER, LETTER_SIDE, c7tMapId,
-} from './c7-flags.js?v=d60d64b3ee65';
-import { c7tArrive } from './c7-temple.js?v=d60d64b3ee65';
+} from './c7-flags.js?v=5fb965d8d3bd';
+import { c7tArrive } from './c7-temple.js?v=5fb965d8d3bd';
 
 export const C7_FIELD_NAME = '千年前のコガネ地方';
 const HAM = SOUTH_PLACES.hamil;
@@ -273,7 +273,7 @@ function buildField(maps) {
   m.actions.push({ x: C7_POS.font.x, y: C7_POS.font.y, script: 'c7_font' }, { x: C7_POS.font.x + 1, y: C7_POS.font.y, script: 'c7_font' });
   for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 3; dx++) m.actions.push({ ...K(24 + dx, 17 + dy), script: 'c7_fountain' });
   // かんばん・お店の かんばん
-  m.signs.push({ x: KINGDOM.x + 27, y: KINGDOM.y - 2, text: '石の柱に、水のもようがきざまれている。\n「緑の王国　水と森にまもられた国」' });
+  m.signs.push({ x: KINGDOM.x + 27, y: KINGDOM.y - 2, text: '石の柱に、水の模様がきざまれている。\n「緑の王国　水と森にまもられた国」' });
   m.signs.push({ x: TEMPLE_YARD.x + 1, y: TEMPLE_YARD.y + TEMPLE_YARD.h - 1, text: '古い石の札だ。\n「みどりの水の神殿　水の守り星を、まつる所」' });
   for (const s of m.signs) m.tiles[s.y * m.w + s.x] = T.SIGN;
   const NB = ([x, y], kind, name) => ({ x: KINGDOM.x + x, y: KINGDOM.y + y, kind, name });

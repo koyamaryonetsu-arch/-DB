@@ -36,7 +36,7 @@ const TREASURE = {
   p6r_road_mail: { ...A('heavy', 4, K.field), src: 'past', name: '古道の旅のよろい', bonus: { hp: 44, agi: -2 }, resist: { wind: 0.8, blast: 0.85 }, desc: 'むかしの旅人が、星めぐりの古道を歩いたときのよろい。風に強く、爆発に少し強い。' },
   // ── 星めぐりの古道（1階が 上。深い 階ほど 強い）──
   // 1階
-  p6r_starlight_ring: { ...C(), ...ROAD, name: '星かげの指輪', bonus: { agi: 14, hp: 40, mag: 10 }, resist: { dark: 0.8, sleep: 0.7 }, desc: '夜空の星のかげをとじこめた指輪。だれでも装備でき、素早さとHPが上がる。闇に強い。' },
+  p6r_starlight_ring: { ...C(), ...ROAD, name: '星影の指輪', bonus: { agi: 14, hp: 40, mag: 10 }, resist: { dark: 0.8, sleep: 0.7 }, desc: '夜空の星のかげをとじこめた指輪。だれでも装備でき、素早さとHPが上がる。闇に強い。' },
   p6r_dust_boomerang: { ...W('boomerang', 4, K[1]), ...ROAD, name: '星くずのブーメラン', bonus: { agi: 8 }, onHit: { status: 'blind', chance: 0.1 }, desc: '星くずをかためた、きらきらのブーメラン。敵全体に当たり、ときどきまぼろしを見せる。' },
   // 2階
   p6r_sunwool_mantle: { ...A('cloth', 4, K[2]), ...ROAD, name: 'ひなたの毛のマント', bonus: { agi: 10, hp: 30 }, resist: { ice: 0.8, dark: 0.85 }, desc: 'ひなたの星ひつじの金の毛でおったマント。だれでも装備でき、氷に強い。' },
@@ -51,14 +51,14 @@ const TREASURE = {
   p6r_crab_shield: { ...S(4, K[5]), ...ROAD, name: '星座ガニのたて', bonus: { hp: 30 }, resist: { ice: 0.8, bolt: 0.85 }, desc: '星座ガニのこうらでつくったたて。氷に強く、雷に少し強い。' },
   p6r_warp_whip: { ...W('whip', 4, K[5]), ...ROAD, name: 'ゆがみのムチ', bonus: { agi: 10 }, onHit: { status: 'confuse', chance: 0.1 }, desc: 'ぐにゃりとゆがんで見えるムチ。ときどき敵を混乱させる。' },
   // 6階
-  p6r_twin_gi: { ...A('gi', 4, K[6]), ...ROAD, name: 'ふたご星の道着', bonus: { agi: 18, str: 8 }, resist: { light: 0.85, dark: 0.85 }, desc: '光と闇の2色の道着。とても動きやすく、光と闇に少し強い。' },
+  p6r_twin_gi: { ...A('gi', 4, K[6]), ...ROAD, name: '双子星の道着', bonus: { agi: 18, str: 8 }, resist: { light: 0.85, dark: 0.85 }, desc: '光と闇の2色の道着。とても動きやすく、光と闇に少し強い。' },
   p6r_drake_axe: { ...W('axe', 4, K[6]), ...ROAD, name: '星くず竜のオノ', bonus: { str: 10, agi: -2 }, resist: { fire: 0.85 }, desc: '星くずドラゴンのうろこでつくった、大きなオノ。炎に少し強い。' },
   // 7階
   p6r_night_helm: { ...H(true, 4, K[7]), ...ROAD, name: 'よぞらのかぶと', bonus: { hp: 30, def: 6 }, resist: { dark: 0.75, sleep: 0.6 }, desc: '夜空のようにこい青のかぶと。闇に強く、ねむりにくい。戦士などが装備できる。' },
-  p6r_owl_bat: { ...W('bat', 4, K[7]), ...ROAD, name: '時わすれのバット', bonus: { str: 8, agi: 4 }, crit: 0.05, desc: 'フクロウのはねのもようのバット。会心が出やすい。' },
+  p6r_owl_bat: { ...W('bat', 4, K[7]), ...ROAD, name: '時わすれのバット', bonus: { str: 8, agi: 4 }, crit: 0.05, desc: 'フクロウのはねの模様のバット。会心が出やすい。' },
   // 8階（いちばん おくの 前の 休み所）
-  p6r_road_bangle: { ...C(), ...ROAD, name: '星めぐりのうでわ', bonus: { str: 12, hp: 44, def: 8, agi: 8 }, resist: { paralyze: 0.6, dark: 0.85 }, desc: '星めぐりの古道を歩ききった人に、星がおくるといううでわ。だれでも装備でき、力とHPが上がる。' },
-  p6r_road_sword: { ...W('sword', 4, K[8]), ...ROAD, name: '星めぐりの剣', bonus: { str: 12, agi: 8 }, resist: { dark: 0.7, light: 0.85 }, desc: '星めぐりの古道のいちばんおくにねむっていた剣。闇に強く、光に少し強い。' },
+  p6r_road_bangle: { ...C(), ...ROAD, name: '星めぐりの腕輪', bonus: { str: 12, hp: 44, def: 8, agi: 8 }, resist: { paralyze: 0.6, dark: 0.85 }, desc: '星めぐりの古道を歩ききった人に、星がおくるといううでわ。だれでも装備でき、力とHPが上がる。' },
+  p6r_road_sword: { ...W('sword', 4, K[8]), ...ROAD, name: '星めぐりの剣', bonus: { str: 12, agi: 8 }, resist: { dark: 0.7, light: 0.85 }, desc: '星めぐりの古道の一番おくにねむっていた剣。闇に強く、光に少し強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────

@@ -4,14 +4,14 @@
 // ・さいだん … 7つ ない 時は 光る 数と、ドラゴンレーダーを 持って いれば まだの 地方。7つ ある 時は「シェンロンを よぶ？」
 //   → 空が くらく なり シェンロンが 出る → 作品を えらぶ → 品を えらぶ（もどれる）→ ねがいが かなう → 玉は 空へ とびちる
 //   作品・品の まどで「やめる」を えらぶと、何も かわらない（玉は なくならない）
-import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
-import { workName } from '../data/works.js?v=d60d64b3ee65';
-import { addItem, removeItem } from '../stats.js?v=d60d64b3ee65';
+import { ITEMS } from '../data/items.js?v=5fb965d8d3bd';
+import { workName } from '../data/works.js?v=5fb965d8d3bd';
+import { addItem, removeItem } from '../stats.js?v=5fb965d8d3bd';
 import {
   DB_PLACES, dbChestId, dbChestScript, SHENRON, DRAGON_BALLS, ballsHeld, ballsAll, hasRadar, radarAreas,
   wishWaitLeft, wishWaitDays, wishWorks, wishItems, grantWish, WISH_WAIT_DAYS,
-} from '../data/shenron-r88.js?v=d60d64b3ee65';
-import { gachaOwned } from '../data/gacha-r88.js?v=d60d64b3ee65';
+} from '../data/shenron-r88.js?v=5fb965d8d3bd';
+import { gachaOwned } from '../data/gacha-r88.js?v=5fb965d8d3bd';
 
 const SHENRON_NAME = 'シェンロン';
 const note = (t) => ['say', null, t];
@@ -36,7 +36,7 @@ function ballChest(p) {
     return run.runSteps([
       ['sfx', 'chest'], ['chestOpen', id],
       note(`${c.name}は宝箱を開けた！\n${ITEMS[p.item].name}を手に入れた！`),
-      ...(ballsAll(c) ? [note('ドラゴンボールが7つそろった！\n玉が、いっせいにぴかぴか光っている…！')] : []),
+      ...(ballsAll(c) ? [note('ドラゴンボールが7つそろった！\n玉が、一斉にぴかぴか光っている…！')] : []),
     ]);
   };
 }
@@ -46,7 +46,7 @@ async function altarTalk(run) {
   const c = run.init.char;
   const n = ballsHeld(c);
   if (n < DRAGON_BALLS.length) {
-    const steps = [note('石のさいだんだ。\n7つのくぼみのまわりに、長い竜がまきついた絵がきざまれている。')];
+    const steps = [note('石の祭壇だ。\n7つのくぼみのまわりに、長い竜がまきついた絵がきざまれている。')];
     steps.push(note(n ? `${c.name}の持っているドラゴンボールが、${n}つ、かすかに光った。\n（ドラゴンボール ${n}/7）` : '「7つの玉をそろえし者の、ねがいを1つかなえる」と書いてある。'));
     const left = wishWaitLeft(c, run.world.now());
     if (left > 0) steps.push(note(`ドラゴンボールは、石になってねむっている。\nまた集められるのは、${wishWaitDays(left)}日くらいあとだ。`));
@@ -57,7 +57,7 @@ async function altarTalk(run) {
     return run.runSteps(steps);
   }
   return run.runSteps([
-    note('石のさいだんだ。\n7つのくぼみに、ドラゴンボールが、いっせいに光り始めた！'),
+    note('石の祭壇だ。\n7つのくぼみに、ドラゴンボールが、一斉に光り始めた！'),
     ['choice', 'シェンロンをよびますか？', ['よぶ', 'やめる'], [
       [['call', summon]],
       [note('ドラゴンボールの光が、しずかに消えた。')],
@@ -101,7 +101,7 @@ async function pickWork(run) {
   return run.runSteps([
     ['choice', 'どの物語の品をねがう？', [...opts, 'やめる'], [
       ...works.map((w) => [['call', (r) => pickItem(r, w)]]),
-      [...farewell('ねがいはないのか…。では、さらばだ。'), note('ドラゴンボールは、さいだんの上にのこっている。')],
+      [...farewell('ねがいはないのか…。では、さらばだ。'), note('ドラゴンボールは、祭壇の上にのこっている。')],
     ], [...info, 'ねがいをやめる（ドラゴンボールはなくならない）']],
   ]);
 }
@@ -135,7 +135,7 @@ async function wish(run, id) {
     ['sfx', 'key'], ['flash'],
     note(`${c.name}は、${ITEMS[id].name}を手に入れた！`),
     ...farewell('ねがいはかなえてやった。\nでは、さらばだ…。'),
-    note(`7つのドラゴンボールは、空高くまい上がり、\n世界のあちこちへとびちっていった…。\n（${WISH_WAIT_DAYS}日たつと、また宝箱から見つかる）`),
+    note(`7つのドラゴンボールは、空高く舞い上がり、\n世界のあちこちへとびちっていった…。\n（${WISH_WAIT_DAYS}日たつと、また宝箱から見つかる）`),
   ]);
 }
 

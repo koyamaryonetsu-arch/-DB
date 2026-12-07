@@ -85,7 +85,7 @@ export const FRIENDS_BOSS = {
     growth: { hp: 1.4, mp: 1.15, str: 1.5, def: 1.25, agi: 1.25, mag: 1.35, heal: 0.7 },
     learn: [[1, 'm_darkslash'], [4, 'm_homun_claw'], [9, 'm_soul_chill'], [14, 'm_homun_blades'], [20, 'm_soul_joy'], [26, 'm_homun_stone']],
     gear: { weapons: ['sword', 'claw', 'dagger'], armor: ['cloth', 'heavy'], shield: false },
-    note: 'ボス級。影のつるぎと、こおりつく闇で戦う。',
+    note: 'ボス級。影のつるぎと、凍りつく闇で戦う。',
     // ランク配合（S × S）では 生まれない。ノクトの影の 品が いる（companions.js の breedCandidates）
     materialOnly: true,
   }),

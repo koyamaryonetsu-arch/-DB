@@ -24,7 +24,7 @@ export const LEGEND_R66B_JOBS = {
   // 星の歌姫 か アラシ → SMAP（男性だけ）。5人の 歌で 仲間 みんなを 強く する
   smap: {
     id: 'smap', name: 'SMAP', kana: 'すまっぷ', short: 'SMAP', tier: 3, req: ['star_diva'], reqAlt: [['storm_idol']], body: 0, family: 'magic', color: '#2a6ae0',
-    desc: '5人の歌声で日本中を元気にした、伝説の国民的アイドル。星の歌姫かアラシをきわめた男性だけがなれる。5人の歌で仲間全員を強くして、いなずまのステージで敵をけちらす。',
+    desc: '5人の歌声で日本中を元気にした、伝説の国民的アイドル。星の歌姫かアラシをきわめた男性だけがなれる。5人の歌で仲間全員を強くして、稲妻のステージで敵をけちらす。',
     mods: { hp: 1.6, mp: 1.5, str: 1.2, def: 1.3, agi: 1.55, mag: 1.45, heal: 1.3 },
     weapons: ['fan', 'whip', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, hp: 1, agi: 1 },
@@ -34,7 +34,7 @@ export const LEGEND_R66B_JOBS = {
   // M-1王者 → 大御所（M-1王者と ほかの 超級職 1つ）。お笑い界の トップ
   oogosho: {
     id: 'oogosho', name: '大御所', kana: 'おおごしょ', short: '大御所', tier: 3, req: ['m1_champion'], reqSuper: 1, family: 'tech', color: '#c8901e',
-    desc: 'だれもが頭を下げる、お笑い界のトップ。M-1王者と、ほかの超級職を1つきわめた者だけがなれる。ひとことで敵を笑わせて動けなくし、ボケで大こんらんさせる。',
+    desc: 'だれもが頭を下げる、お笑い界のトップ。M-1王者と、ほかの超級職を1つきわめた者だけがなれる。一言で敵を笑わせて動けなくし、ボケで大混乱させる。',
     mods: { hp: 1.55, mp: 1.5, str: 1.25, def: 1.35, agi: 1.55, mag: 1.55, heal: 1.15 },
     weapons: ['fan', 'staff', 'whip', 'boomerang', 'none'], shield: false, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { mag: 1, agi: 1, mp: 1 },
@@ -44,7 +44,7 @@ export const LEGEND_R66B_JOBS = {
   // 三ツ星シェフ → 五つ星シェフ（三ツ星シェフと ほかの 超級職 1つ）。戦いの 中で 料理を 出す
   five_star_chef: {
     id: 'five_star_chef', name: '五つ星シェフ', kana: 'いつつぼししぇふ', short: '五つ星', tier: 3, req: ['star_chef'], reqSuper: 1, family: 'tech', color: '#f0b428',
-    desc: '星が5つもついた、世界でいちばんのレストランのシェフ。三ツ星シェフと、ほかの超級職を1つきわめた者だけがなれる。戦いの中でも料理を出して、仲間全員を回復して強くする。',
+    desc: '星が5つもついた、世界で一番のレストランのシェフ。三ツ星シェフと、ほかの超級職を1つきわめた者だけがなれる。戦いの中でも料理を出して、仲間全員を回復して強くする。',
     mods: { hp: 1.6, mp: 1.45, str: 1.5, def: 1.3, agi: 1.3, mag: 1.25, heal: 1.55 },
     weapons: ['dagger', 'axe', 'fan', 'staff', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { hp: 1, heal: 1, str: 1 },

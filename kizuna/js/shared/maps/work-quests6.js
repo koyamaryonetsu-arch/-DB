@@ -11,8 +11,8 @@
 // 30. 嵐の島の、ゴロゴロかみなり雲（ゴム人間の 系統。風の海の 嵐の島）
 // 31. 星竜山のふもとの、まいごのちび竜（竜の騎士の 系統。シロガネ地方の 星竜山のふもと）
 // 32. 雪原の広場の、てんてこまいラーメン（木の葉の忍びの 系統。シロガネ地方の 雪原の広場）
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { openSpot } from './labyrinth.js?v=d60d64b3ee65';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { openSpot } from './labyrinth.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 第8章 第3幕の「千年前の ミドリナに 着いた」（A班の 物語の フラグ。docs/plan-ch8.md の 8-2）
@@ -51,13 +51,13 @@ const WORK6_NPCS = [
   ['fq_thd_smile', 'にこにこ雲', 'mon:fq_smile_cloud', 'fq_thd_smile', 'sea', CLOUD_SPOT.x, CLOUD_SPOT.y, { show: after(WQ6.thdGuard), fixed: true }],
   ['fq_thd_host', '漁師のおかみさんシオ', 'fq_fisher_wife', 'fq_thd_host', 'sea', 73, 54, { show: SHOWN }],
   ['fq_thd_v1', '漁師の男の子タク', 'fq_fisher_boy', 'fq_thd_v1', 'sea', 70, 51, { show: SHOWN, wander: 1 }],
-  ['fq_thd_v2', '年よりの漁師', 'fisher', 'fq_thd_v2', 'sea', 78, 55, { show: SHOWN }],
+  ['fq_thd_v2', '年寄りの漁師', 'fisher', 'fq_thd_v2', 'sea', 78, 55, { show: SHOWN }],
   ['fq_thd_v3', '天気見のおばあさん', 'fq_weather_granny', 'fq_thd_v3', 'sea', 83, 54, { show: SHOWN }],
   // 31. 星竜山のふもと: ちび竜（帰るまで）・竜守りの 見習い・竜守りの おばあさん・旅の かりゅうど・竜守りの 村の 子ども
-  ['fq_drg_baby', 'まいごのちび竜', 'mon:chibi_dragon', 'fq_drg_baby', 'north', BABY_SPOT.x, BABY_SPOT.y, { show: until(WQ6.drgHome), fixed: true }],
+  ['fq_drg_baby', '迷子のちび竜', 'mon:chibi_dragon', 'fq_drg_baby', 'north', BABY_SPOT.x, BABY_SPOT.y, { show: until(WQ6.drgHome), fixed: true }],
   ['fq_drg_host', '竜守りの見習いアオイ', 'fq_dragon_girl', 'fq_drg_host', 'north', 50, 35, { show: SHOWN }],
   ['fq_drg_v1', '竜守りのおばあさん', 'fq_dragon_granny', 'fq_drg_v1', 'north', 47, 35, { show: SHOWN }],
-  ['fq_drg_v2', '旅のかりゅうど', 'fq_hunter', 'fq_drg_v2', 'north', 58, 33, { show: SHOWN }],
+  ['fq_drg_v2', '旅の狩人', 'fq_hunter', 'fq_drg_v2', 'north', 58, 33, { show: SHOWN }],
   ['fq_drg_v3', '竜守りの村の子どもヒナタ', 'snow_kid', 'fq_drg_v3', 'north', 52, 38, { show: SHOWN, wander: 1 }],
   // 32. 雪原の広場: ラーメンの 屋台・屋台の おやじ・むすめ・常連の 船乗り・忍者ごっこの 男の子・（すんだ あと）ならぶ お客さん
   ['fq_rmn_stall', 'ラーメンの屋台', 'mon:fq_ramen_stall', 'fq_rmn_stall', 'north', STALL_SPOT.x, STALL_SPOT.y, { show: SHOWN, fixed: true }],

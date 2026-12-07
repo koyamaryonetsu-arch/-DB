@@ -1,9 +1,9 @@
 // 第51回 F: メニューの「幻の書」（12の 幻の職業の 条件と すすみぐあい。shared/data/phantom.js の phantomBook）
 //   はじめは ？？？。きわめておく 職業の どちらかを きわめると、名前・きわめておく 職業（✔）・条件の メーターが 見える
 //   一覧（上）と えらんだ 物の 中み（下）。十字キーの 上下で えらぶ・左右で 中みを スクロール。タッチでも おなじ
-import { el } from './dom.js?v=d60d64b3ee65';
-import { phantomBook, bigNum, PHANTOM_JOBS } from '../../shared/data/phantom.js?v=d60d64b3ee65';
-import { JOB_HINTS } from '../../shared/data/jobs.js?v=d60d64b3ee65';
+import { el } from './dom.js?v=5fb965d8d3bd';
+import { phantomBook, bigNum, PHANTOM_JOBS } from '../../shared/data/phantom.js?v=5fb965d8d3bd';
+import { JOB_HINTS } from '../../shared/data/jobs.js?v=5fb965d8d3bd';
 
 const CSS = `
 .pb-view .pb-row .l { white-space: normal; }
@@ -52,7 +52,7 @@ function detailOf(r, c) {
   const box = el('div');
   if (!r.known) {
     box.append(el('div', { class: 'pb-name', text: '？？？' }),
-      el('div', { class: 'pb-pre', text: 'まだだれも知らない、幻の職業。\nきわめておく職業の、どちらかをきわめると、名前と条件がここに書きこまれる。' }));
+      el('div', { class: 'pb-pre', text: 'まだだれも知らない、幻の職業。\nきわめておく職業の、どちらかをきわめると、名前と条件がここに書き込まれる。' }));
     // うわさ（きわめておく 職業を はじめた ときだけ。名前は 出さない）
     if (JOB_HINTS[r.id] && PHANTOM_JOBS[r.id]?.masters.some((m) => c?.jobs?.[m])) box.append(el('div', { class: 'pb-hint', text: `うわさ：${JOB_HINTS[r.id]}` }));
     return box;

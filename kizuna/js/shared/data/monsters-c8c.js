@@ -59,7 +59,7 @@ export const MONSTERS_C8C = {
     race: 'spirit', size: 's', flying: true, hit: 'claw', region: 6, art: 'fire_imp', artScale: 1.0, tint: { hueTo: 28, sat: 1.1, light: 1.18 },
     resist: { fire: 0.3, ice: 1.35, wind: 1.0, bolt: 1.0, light: 1.0, dark: 0.9, poison: 0.3, sleep: 0.5, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_robe', 80] },
     actions: [{ w: 3, id: 'm8n_mb_hop' }, { w: 2, id: 'm8n_mb_magma', cond: 'notRecent:m8n_mb_magma' }, { w: 1, id: 'm8n_mb_bounce', cond: 'notRecent:m8n_mb_bounce' }, { w: 1, id: 'attack' }],
-    desc: 'ようさいのマグマのかまから、ぴょーんととび出す火の玉。あつくて、さわれない。氷がよく効く。',
+    desc: '要塞のマグマのかまから、ぴょーんと飛び出す火の玉。あつくて、さわれない。氷がよく効く。',
   },
   // トンカチブロス: トンカチを 次々に なげる カメの 兄弟（マリオの ハンマーブロスが もと）
   tonkachi_bro: {
@@ -67,7 +67,7 @@ export const MONSTERS_C8C = {
     race: 'dragon', size: 'm', hit: 'bash', region: 6,
     resist: { bolt: 1.3, fire: 1.0, ice: 1.0, wind: 1.0, dark: 1.0, light: 1.0, poison: 0.5, sleep: 0.5, confuse: 0.6 }, drops: { common: ['toku_herb', 10], rare: ['c7i_snow_helm', 80] },
     actions: [{ w: 3, id: 'm8n_tb_throw' }, { w: 2, id: 'm8n_tb_jump', cond: 'notRecent:m8n_tb_jump' }, { w: 1, id: 'm8n_tb_rain', cond: 'notRecent:m8n_tb_rain' }, { w: 1, id: 'attack' }],
-    desc: 'トンカチを、次々になげてくるカメの兄弟。ぴょんぴょんはねながら、こちらのようすを見ている。雷がよく効く。',
+    desc: 'トンカチを、次々になげてくるカメの兄弟。ぴょんぴょんはねながら、こちらの様子を見ている。雷がよく効く。',
   },
   // ブリキクッパ: せなかの ゼンマイで 走る、大魔王の おもちゃ（マリオの メカクッパが もと）
   buriki_koopa: {
@@ -75,7 +75,7 @@ export const MONSTERS_C8C = {
     race: 'dragon', size: 's', hit: 'bite', region: 6,
     resist: { bolt: 1.4, fire: 0.8, ice: 1.0, wind: 1.0, dark: 1.0, light: 1.0, poison: 0, sleep: 0, confuse: 0.4 }, drops: { common: ['holy_water', 12], rare: ['c7i_snow_mail', 80] },
     actions: [{ w: 3, id: 'm8n_bk_bite' }, { w: 2, id: 'm8n_bk_dash', cond: 'notRecent:m8n_bk_dash' }, { w: 1, id: 'm8n_bk_wind', cond: 'notRecent:m8n_bk_wind' }, { w: 1, id: 'attack' }],
-    desc: 'せなかのゼンマイで、カタカタ走る大魔王のおもちゃ。何でもガブガブかじる。ゼンマイが切れると止まる。雷がよく効く。',
+    desc: '背中のゼンマイで、カタカタ走る大魔王のおもちゃ。何でもガブガブかじる。ゼンマイが切れると止まる。雷がよく効く。',
   },
 
   // ── くろがねの 空中ようさい 5〜8階（Lv88〜90）──
@@ -85,7 +85,7 @@ export const MONSTERS_C8C = {
     race: 'material', size: 'm', flying: true, hit: 'bash', region: 6,
     resist: { blast: 1.35, fire: 0.8, ice: 0.8, bolt: 1.0, wind: 1.0, dark: 1.0, light: 1.0, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['moon_drop', 18], rare: ['c7i_snow_gi', 80] },
     actions: [{ w: 3, id: 'm8n_ds_drop' }, { w: 2, id: 'm8n_ds_quake', cond: 'notRecent:m8n_ds_quake' }, { w: 1, id: 'm8n_ds_glare', cond: 'notRecent:m8n_ds_glare' }, { w: 1, id: 'attack' }],
-    desc: '天井から、ドッシーンとおちてくる石のかたまり。いつも、おこった顔をしている。ばくはつがよく効く。',
+    desc: '天井から、ドッシーンとおちてくる石のかたまり。いつも、おこった顔をしている。爆発がよく効く。',
   },
   // ドデカキラー: ようさいの 大ほうから とんでくる、とても 大きな 黒い たま（マリオの マグナムキラーが もと。キラーの 絵の 色がえ・大きい）。めったに 見ない
   dodeka_killer: {
@@ -93,7 +93,7 @@ export const MONSTERS_C8C = {
     race: 'material', size: 'l', flying: true, hit: 'bash', region: 6, art: 'killer', artScale: 1.45, tint: { hueTo: 230, sat: 0.35, light: 0.8 },
     resist: { bolt: 1.35, fire: 0.9, ice: 1.0, wind: 1.0, dark: 0.8, light: 1.0, poison: 0, sleep: 0, confuse: 0.3 }, drops: { common: ['elf_drink', 30], rare: ['c7i_snow_dagger', 80] },
     actions: [{ w: 3, id: 'm8n_dk_rush' }, { w: 2, id: 'm8n_dk_boom', cond: 'notRecent:m8n_dk_boom' }, { w: 1, id: 'm8n_dk_aim', cond: 'notRecent:m8n_dk_aim' }, { w: 1, id: 'attack' }],
-    desc: 'ようさいの大ほうから、まっすぐとんでくる大きな黒いたま。キラーの何ばいも大きい。めったに姿を見せない。雷がよく効く。',
+    desc: '要塞の大砲から、まっすぐとんでくる大きな黒いたま。キラーの何ばいも大きい。めったに姿を見せない。雷がよく効く。',
   },
 
   // ── Step 5 の さいご: マジカメック（中ボス。Lv88。子分 2ひきと いっしょ）──
@@ -140,9 +140,9 @@ export const MONSTERS_C8C = {
     },
     actions: BOWSER_ACTIONS,
     phases: [
-      { hpBelow: 0.2, msg: ['クッパードが、ほえた！「ワガハイは、ぜったいに、負けんのだー！」', 'クッパードの攻撃力が上がった！'], buff: { atk: 1.05 } },
+      { hpBelow: 0.2, msg: ['クッパードが、ほえた！「ワガハイは、絶対に、負けんのだー！」', 'クッパードの攻撃力が上がった！'], buff: { atk: 1.05 } },
     ],
-    desc: '千年前の、空の大魔王。くろがねの空中ようさいの王さま。いばりんぼで、ちょっとそそっかしい。黒い星のかけらの力で、ギガクッパードになる。',
+    desc: '千年前の、空の大魔王。くろがねの空中要塞の王様。いばりんぼで、ちょっとそそっかしい。黒い星のかけらの力で、ギガクッパードになる。',
   },
 };
 
@@ -154,7 +154,7 @@ export const C8C_HIDDEN = {
     race: 'material', size: 'm', speed: 0.001, hit: 'bash', noBefriend: true, c8axe: true,
     resist: { ...PART_RESIST, fire: 1.0, ice: 1.0, bolt: 1.0, wind: 1.0, light: 1.0, dark: 1.0 },
     drops: {}, actions: [{ w: 1, id: 'm8b_axe_wait' }],
-    desc: 'ようさいの大橋をささえる、大きなオノ。ぶきで3回たたくと、橋がおちる。呪文では動かない。',
+    desc: '要塞の大橋をささえる、大きなオノ。ぶきで3回たたくと、橋がおちる。呪文では動かない。',
   },
 };
 

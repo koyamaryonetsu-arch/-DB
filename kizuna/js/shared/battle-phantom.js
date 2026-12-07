@@ -14,15 +14,15 @@
 //                             （2だん。battle-temple.js の 大波と おなじ。身を 守ると 半分）。前ぶれで 水かさは 0 に もどる。
 //                             水の衣を 雷で はじくと 水かさが tide.down 下がる
 // ・オートの 仲間（ふつう）は 何も かわらない。シミュレーター（tools/sim-phantom.mjs）の 知っている 人（b.knowsPhantom）は phantomPlan
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { PHANTOM_STORM, PHANTOM_IGNIA, PHANTOM_MORGANA, PHANTOM_SOLDIER, PHANTOM_FLAME } from './data/monsters-phantom.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { PHANTOM_STORM, PHANTOM_IGNIA, PHANTOM_MORGANA, PHANTOM_SOLDIER, PHANTOM_FLAME } from './data/monsters-phantom.js?v=5fb965d8d3bd';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=d60d64b3ee65';
-import { templeEffect } from './battle-temple.js?v=d60d64b3ee65';
-import { mirrorPlan } from './battle-ch4.js?v=d60d64b3ee65';
-import { bestHit } from './battle-earth.js?v=d60d64b3ee65';
-import { actKind, dodgeCmd } from './battle-ch5.js?v=d60d64b3ee65';
+import { atbRate, pub } from './battle.js?v=5fb965d8d3bd';
+import { templeEffect } from './battle-temple.js?v=5fb965d8d3bd';
+import { mirrorPlan } from './battle-ch4.js?v=5fb965d8d3bd';
+import { bestHit } from './battle-earth.js?v=5fb965d8d3bd';
+import { actKind, dodgeCmd } from './battle-ch5.js?v=5fb965d8d3bd';
 
 export { PHANTOM_STORM, PHANTOM_IGNIA, PHANTOM_MORGANA, PHANTOM_SOLDIER, PHANTOM_FLAME };
 export const WALL = 'm_ps_wall';
@@ -108,7 +108,7 @@ export function phantomEffect(b, c, a, eff, ev, targets = []) {
 function wallOn(b, c, ev) {
   const conf = confOf(c)?.wall || {};
   c.windWall = { left: conf.acts ?? 2 };
-  ev.lines.push('（物理の攻撃は、風のかべにはね返されそうだ…！呪文なら、とどくはず…！）');
+  ev.lines.push('（物理の攻撃は、風のかべに跳ね返されそうだ…！呪文なら、とどくはず…！）');
   ev.fx = { type: 'psWall', anim: 'ps_wall', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.psWall = c.id;
   ev.warn = true;
@@ -137,7 +137,7 @@ function inferno(b, c, eff, ev) {
   const fl = flamesOf(b);
   for (const x of fl) vanish(b, x, ev);
   const fuel = fl.length;
-  if (fuel) ev.lines.push(fuel > 1 ? `かげ火のまぼろし${fuel}体が、炎のつばさにすいこまれた！` : 'かげ火のまぼろしが、炎のつばさにすいこまれた！', '大炎のいきおいが、ますます強くなった！');
+  if (fuel) ev.lines.push(fuel > 1 ? `かげ火のまぼろし${fuel}体が、炎の翼にすいこまれた！` : 'かげ火のまぼろしが、炎の翼にすいこまれた！', '大炎のいきおいが、ますます強くなった！');
   else ev.lines.push('（かげ火がいないので、大炎のいきおいは弱い…！）');
   const mult = (eff.mult ?? 1.25) * (1 + (conf.per ?? 0.45) * fuel);
   const targets = b.aliveAllies();
@@ -194,7 +194,7 @@ export function phantomDamage(b, c, t, dmg, info, ev) {
       ev.lines.push('風のかべに、はばまれた！');
       const who = b.get(c.id) || c;
       if (who.alive) {
-        ev.lines.push(`風のかべが、${who.name}をはね返した！`);
+        ev.lines.push(`風のかべが、${who.name}を跳ね返した！`);
         b.damage(t, who, Math.max(1, Math.round(who.maxHp * (conf.back ?? 0.12))), ev, { element: 'wind' });
       }
     }

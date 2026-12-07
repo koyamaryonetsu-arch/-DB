@@ -5,7 +5,7 @@
 // opts.noon … 「昼まで休む」も えらべる 宿屋（王都サファラ。ピラミッドの 日時計の とびらを 長く 待たなくて いい ように）
 //   昼 … 「はい（朝まで）」「いいえ」「夜まで休む」「昼まで休む」 / 夜 … 「はい（朝まで）」「いいえ」「昼まで休む」
 export function innSteps(keeper, price, x = null, opts = {}) {
-  const hello = ['say', keeper, `旅人の宿屋へようこそ。\nひと晩${price}ゴールドですが、おとまりになりますか？`];
+  const hello = ['say', keeper, `旅人の宿屋へようこそ。\n一晩${price}ゴールドですが、おとまりになりますか？`];
   const stay = [['inn', price, keeper]];
   const no = [['say', keeper, 'またのおこしをお待ちしております。']];
   const noon = [['inn', price, keeper, 'noon']];

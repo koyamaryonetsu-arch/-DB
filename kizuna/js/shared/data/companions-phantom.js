@@ -11,7 +11,7 @@ export const FRIENDS_PHANTOM = {
     growth: { hp: 0.95, mp: 0.9, str: 1.1, def: 0.9, agi: 1.3, mag: 1.0, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm_gc_dive'], [9, 'm_gc_feather'], [14, 'baikiruto'], [20, 'm_gc_wing']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: 'hat' },
-    note: '黒い雲をまとった大きなカラス。仲間になると、風のつばさであおいでくれる。',
+    note: '黒い雲をまとった大きなカラス。仲間になると、風の翼であおいでくれる。',
   },
   mill_keeper: {
     rate: 1 / 20, names: ['クルクル', 'フウシャ', 'ミル', 'ぐるん'],
@@ -32,7 +32,7 @@ export const FRIENDS_PHANTOM = {
     growth: { hp: 1.05, mp: 0.6, str: 1.2, def: 0.95, agi: 1.15, mag: 0.85, heal: 0.55 },
     learn: [[1, 'm_tackle'], [4, 'm_ew_fang'], [9, 'm_ew_howl'], [14, 'gira'], [20, 'm_ew_breath']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'もえる毛なみのオオカミ。仲間になると、あたたかい。',
+    note: 'もえる毛並みのオオカミ。仲間になると、あたたかい。',
   },
   candle_ghost: {
     rate: 1 / 16, names: ['ロウソ', 'ポッ', 'ともしび', 'ゆらり'],

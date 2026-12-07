@@ -24,7 +24,7 @@ export const FRIENDS_CH5 = {
     growth: { hp: 0.85, mp: 1.2, str: 0.7, def: 0.8, agi: 1.35, mag: 1.3, heal: 0.75 },
     learn: [[1, 'bagi'], [4, 'm_wind_cut'], [8, 'piorimu'], [13, 'm_tower_gust'], [19, 'bagima']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '塔をふきあがるつむじ風。風の呪文がとくい。',
+    note: '塔をふきあがるつむじ風。風の呪文が得意。',
   },
   star_jelly: {
     rate: 1 / 14, names: ['ホシクラ', 'キララ', 'ミルキー', 'ぷかり'],

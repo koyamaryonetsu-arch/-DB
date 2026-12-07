@@ -20,12 +20,12 @@ export const C11B_ABILITIES = {
   // ── ろじうらぼうし ──
   m11m_kg_trip: {
     name: 'かげふみ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4 }, cast: '{a}が、{t}の足もとのかげを、ぎゅっとふんだ！', anim: 'c11m_trip',
-    desc: '足もとのかげをふんで、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.4 }, cast: '{a}が、{t}の足元のかげを、ぎゅっとふんだ！', anim: 'c11m_trip',
+    desc: '足元のかげをふんで、1人に大きなダメージ。',
   },
   m11m_kg_hide: {
     name: 'ろじうらかくれ', kind: 'monster', mp: 3, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、うら道のかげに、すうっととけこんだ！', anim: 'c11m_hide',
+    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、裏道のかげに、すうっととけこんだ！', anim: 'c11m_hide',
     desc: 'かげにとけこんで、自分の守りを上げる。',
   },
   // ── やねのつきみネコ ──

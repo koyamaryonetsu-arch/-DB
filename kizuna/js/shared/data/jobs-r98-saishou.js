@@ -10,7 +10,7 @@
 export const KIZUNA_SAISHOU = {
   job: {
     id: 'kuni_saishou', name: '国を動かす名さいしょう', kana: 'くにをうごかすめいさいしょう', short: 'さいしょう', tier: 4, req: ['hoshin_gunshi', 'souri'], family: 'magic', color: '#2a3a8a',
-    desc: '作戦と会議で国を動かす、伝説の大臣。ほう神の大軍師と総理大臣をきわめ、作戦と補助の技をたくさん使った者だけがなれる。立てた作戦は仲間全員に長く効き、ながーい会議で敵の番をおくらせる。',
+    desc: '作戦と会議で国を動かす、伝説の大臣。封神の大軍師と総理大臣をきわめ、作戦と補助の技をたくさん使った者だけがなれる。立てた作戦は仲間全員に長く効き、ながーい会議で敵の番をおくらせる。',
     mods: { hp: 1.5, mp: 2.2, str: 0.95, def: 1.55, agi: 1.45, mag: 1.7, heal: 1.7 },
     weapons: ['staff', 'whip', 'fan', 'dagger', 'none'], shield: true, armor: ['cloth', 'robe', 'heavy'], helm: true,
     perLv: { mag: 1, mp: 1, agi: 0.5 },
@@ -23,7 +23,7 @@ export const KIZUNA_SAISHOU = {
     name: '国を動かす名さいしょう', masters: ['hoshin_gunshi', 'souri'],
     conds: [{ use: ['sakusen'], goal: 500, text: '作戦の技を500回使う' }, { use: ['support'], goal: 800, text: '補助の技を800回使う' }, { stat: 'dmg', goal: 100000, text: 'あたえたダメージの合計10万' }],
   },
-  hint: '大きな戦いをみちびいた大軍師と、国のいちばん上に立つリーダー。2人の道をきわめて作戦を立てつづけた者は、国を動かせるらしい…',
+  hint: '大きな戦いをみちびいた大軍師と、国の一番上に立つリーダー。2人の道をきわめて作戦を立てつづけた者は、国を動かせるらしい…',
 
   // 技（MP は 幻の 技なので 0.65倍で 使う）
   abilities: {
@@ -42,7 +42,7 @@ export const KIZUNA_SAISHOU = {
     msj_saki: {
       name: '先読みの答弁', kana: 'さきよみのとうべん', kind: 'skill', job: 'kuni_saishou', mp: 12, target: 'self', role: 'sup',
       effect: { type: 'r83aSaki' },
-      desc: '敵の大技を先に読んで、答えを用意しておく。次の自分の番まで、前ぶれのある大技で、仲間全員が受けるダメージが半分になる。', cast: '{a}「そのご質問は、もう読んでおります」', anim: 'r83a_saki',
+      desc: '敵の大技を先に読んで、答えを用意しておく。次の自分の番まで、前触れのある大技で、仲間全員が受けるダメージが半分になる。', cast: '{a}「そのご質問は、もう読んでおります」', anim: 'r83a_saki',
     },
     msj_taikyoku: {
       name: 'ふうじの太極図', kana: 'ふうじのたいきょくず', kind: 'skill', job: 'kuni_saishou', mp: 22, target: 'enemies', role: 'sup',
@@ -61,7 +61,7 @@ export const KIZUNA_SAISHOU = {
         type: 'multi',
         parts: [
           { type: 'magic', base: [90, 110], thr: 60 },
-          { type: 'atbSet', sub: 45, chance: 0.6, msg: '{t}は、会議が長すぎて、番がおくれた！', failMsg: '{t}は、会議をこっそりぬけ出した！' },
+          { type: 'atbSet', sub: 45, chance: 0.6, msg: '{t}は、会議が長すぎて、番がおくれた！', failMsg: '{t}は、会議をこっそり抜け出した！' },
         ],
       },
       desc: '敵を会議によんで、とても長い話をする。敵全体にダメージ。会議が長すぎて、番がおくれる敵もいる（ボスには効きにくい）。', cast: '{a}「えー、では、会議を始めます。まず一つ目の議題は…」', anim: 'debuff',
@@ -80,7 +80,7 @@ export const KIZUNA_SAISHOU = {
           { type: 'buff', stat: 'def', mult: 1.3, dur: 40 },
         ],
       },
-      desc: '世界じゅうのリーダーと、かたく手を組む。仲間全員の行動ゲージがたまり、守備力も上がる。', cast: '{a}は、世界のリーダーたちと、がっちりあく手した！', anim: 'r66c_speech',
+      desc: '世界じゅうのリーダーと、かたく手を組む。仲間全員の行動ゲージがたまり、守備力も上がる。', cast: '{a}は、世界のリーダーたちと、がっちり握手した！', anim: 'r66c_speech',
     },
     // ── かけ合わせの 技（看板）: 大会議で 敵の 番を おくらせ、ほう神計画で 作戦の 効き目を 長く 2倍に、仲間は すぐ 動ける ──
     kuni_saishou_sig: {
@@ -89,7 +89,7 @@ export const KIZUNA_SAISHOU = {
         type: 'multi',
         parts: [
           { type: 'magic', element: 'light', base: [215, 250], thr: 100 },
-          { type: 'atbSet', sub: 50, chance: 0.7, msg: '{t}は、大会議にまきこまれて、番がおくれた！', failMsg: '{t}は、大会議をぬけ出した！' },
+          { type: 'atbSet', sub: 50, chance: 0.7, msg: '{t}は、大会議にまきこまれて、番がおくれた！', failMsg: '{t}は、大会議を抜け出した！' },
           { type: 'r83aKeikaku', target: 'allies', left: 5 },
         ],
       },
@@ -110,7 +110,7 @@ export const KIZUNA_SAISHOU = {
   tags: ['work', 'master', 'wind', 'magic'], // 国の 仕事・みんなを ひきいる・打神べんの 風・軍師の ふしぎな 力（炎・剣・こぶしの 組は いっぱい なので つけない）
   say: '「会議で決めて、国を動かします！」',
   trial: '作戦は、みんなのために長く使え。',
-  vehicle: { id: 'kin_kaba', v: { name: '金の空飛ぶ大カバ', price: 27500, jobs: ['kuni_saishou'], phantom: true, desc: '金のふさかざりをつけた、大きな空飛ぶカバ。せなかに会議のつくえと、作戦の旗がのっている。' } },
+  vehicle: { id: 'kin_kaba', v: { name: '金の空飛ぶ大カバ', price: 27500, jobs: ['kuni_saishou'], phantom: true, desc: '金のふさかざりをつけた、大きな空飛ぶカバ。背中に会議のつくえと、作戦の旗がのっている。' } },
   // 職業の試練の まぼろしの 強さ（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均）
   trialAdj: [1.0, 1.05, 1.1],
   work: 'houshin',

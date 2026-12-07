@@ -13,17 +13,17 @@
 import {
   C11A, C11A_ACT0, C11A_LIGHTS, C11A_LENS, C11A_CON, C11A_CON_IDS, C11A_ISLE_CONS, C11A_MAP, C11A_BATTLE, C11A_BOSS_MON, C11A_TRACKS,
   C11A_CAPTAIN_NAME, C11A_CAPTAIN_SHORT, C11A_SHARK_NAME, C11A_BEAST_NAME, STAR_CHART, STAR_SHIP,
-} from '../maps/c11a-flags.js?v=d60d64b3ee65';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=d60d64b3ee65';
+} from '../maps/c11a-flags.js?v=5fb965d8d3bd';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=5fb965d8d3bd';
 import {
   SEA_ARRIVE11A, SEA_GATE11A, SEA_GATE_SCENE11A, ISLES11A, ISLE_POS11A, PERCH_POS11A, LENS11A, HILL_DOCK11A, SEA_DOCK11A,
-} from '../maps/c11a-rows.js?v=d60d64b3ee65';
-import { CONSTELLATIONS11A } from './constellations-c11a.js?v=d60d64b3ee65';
-import { MONSTERS } from './monsters.js?v=d60d64b3ee65';
-import { mergeBossHints } from './boss-hints.js?v=d60d64b3ee65';
-import { innSteps } from './inn.js?v=d60d64b3ee65';
-import { SEA_POS } from '../maps/sea.js?v=d60d64b3ee65';
-import { perchShopOf11a, SHOP11A } from '../maps/c11a.js?v=d60d64b3ee65';
+} from '../maps/c11a-rows.js?v=5fb965d8d3bd';
+import { CONSTELLATIONS11A } from './constellations-c11a.js?v=5fb965d8d3bd';
+import { MONSTERS } from './monsters.js?v=5fb965d8d3bd';
+import { mergeBossHints } from './boss-hints.js?v=5fb965d8d3bd';
+import { innSteps } from './inn.js?v=5fb965d8d3bd';
+import { SEA_POS } from '../maps/sea.js?v=5fb965d8d3bd';
+import { perchShopOf11a, SHOP11A } from '../maps/c11a.js?v=5fb965d8d3bd';
 // 星座の しくみは world.c11a（world/c11a-steps.js の C11A_API。data から world を 読まない）
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -39,16 +39,16 @@ const SEA = C11A_MAP.sea;
 
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ）─────
 export const C11A_OBJ = {
-  start: 'ながれ星のくぼ地で、ガンツと話そう',
+  start: '流れ星の窪地で、ガンツと話そう',
   lens: 'カモメ港から北東（右上）の、灯台島へ。灯台守に、レンズのことを聞こう',
   lensPlay: '灯台島：ゆかにうつった星座を、ひとふでで、つなごう',
   hill: 'ホシフル村の東門の先の、星見の丘へ。橋のたもとの星の船に乗って、こぎ出そう',
-  sea: '星の海を、船で進もう。まずは、まん中の小さな島へ',
+  sea: '星の海を、船で進もう。まずは、真ん中の小さな島へ',
   isles3: '星座の島で、星座をつないで、島の明かりをともそう（あと3つ）',
   isles2: '星座の島で、星座をつないで、島の明かりをともそう（あと2つ）',
   isles1: '星座の島で、星座をつないで、島の明かりをともそう（あと1つ）',
   beast: '3つめの明かりの島で、動きだした星座に勝とう',
-  gate: 'とまり木の島から北（上）へ。星の海の、星座の門まで行こう',
+  gate: '止まり木の島から北（上）へ。星の海の、星座の門まで行こう',
   act1: '第3部　第3章　第2幕へ（続きはアップデートで！）',
 };
 const lightsOf = (has) => C11A_LIGHTS.filter((f) => has(f)).length;
@@ -80,7 +80,7 @@ function shipScene(title) {
     ...N('8つめの台は、空っぽのまま。\nだれも、何も、言わない…。'),
     ['wait', 600],
     ...S(GANTZ, '…なあ。\n橋が足りないなら、先は、船で行けばいい。'),
-    ...S(GANTZ, 'じつはな。くぼ地のみんなで、ずっと、こっそり作ってたんだ。\n…見てくれ！'),
+    ...S(GANTZ, 'じつはな。窪地のみんなで、ずっと、こっそり作ってたんだ。\n…見てくれ！'),
     ['sfx', 'sparkle'], ['flash'],
     ['actor', 'ship_s', { sprite: 'c11a_starship', x: cx + 0.5, y: cy - 2.2, dir: 'down' }],
     ...N('星のかけらを、つなぎ合わせた船だ。\n7色の光のほが、ふわりと、ゆれている。'),
@@ -177,14 +177,14 @@ function launchScene() {
     ['teleport', SEA, SEA_ARRIVE11A.x + 0.5, SEA_ARRIVE11A.y + 0.5, 'up'],
     ['fade', 'in'],
     ['look', SEA_ARRIVE11A.x + 0.5, SEA_ARRIVE11A.y - 3],
-    ...N('見わたすかぎりの、星の海…。\n足の下には、雲と、小さな地上が、見える。'),
+    ...N('見渡すかぎりの、星の海…。\n足の下には、雲と、小さな地上が、見える。'),
     ['actor', 'spica_b2', { sprite: 'c9a_spica', x: SEA_DOCK11A.x + 0.5, y: SEA_DOCK11A.y + 0.5, dir: 'up' }],
     ...S(SP, '……。'),
     ['wait', 700],
     ...S(SP, '…このにおい、知ってる。'),
     ['remove', 'spica_b2'], ['guestHide', false],
     ...S(NO, '見ろ、海の中に、光の流れがある。\n乗ると、止まる所まで、運ばれそうだ。'),
-    ...S(NO, '星のすなの、あさい所は、船では、通れないな。\nまずは、まん中の、小さな島へ行ってみよう。'),
+    ...S(NO, '星のすなの、あさい所は、船では、通れないな。\nまずは、真ん中の、小さな島へ行ってみよう。'),
     ['look'],
     // こぎ出す 曲の さいごの 和音（22 秒から）と 星の海の 曲の はじめの 和音は 同じ（変ホ長調）
     ['bgm', C11A_TRACKS.sea],
@@ -200,7 +200,7 @@ function perchScene() {
     ['look', Y0.x + 0.5, Y0.y + 2],
     ...S('？？？', 'おや…。\nめずらしいね。地上の子かい。'),
     ['bgm', C11A_TRACKS.perch],
-    ...S(YOI, 'わしは、ヨイ。\nここは、とまり木の島。光の弱い星が、羽を休める所さ。'),
+    ...S(YOI, 'わしは、ヨイ。\nここは、止まり木の島。光の弱い星が、羽を休める所さ。'),
     ...S(YOI, '星の海にはね、明るい星と、暗い星が、いるのさ。'),
     ...S(YOI, '明るい星は、門のむこう。\nわしらは、こっちで、しずかに、くらしているよ。'),
     ['wait', 500],
@@ -240,8 +240,8 @@ const FOLK_TALK = [
 // ───── 星座の 島（石ぶみ・明かり）─────
 const TABLET = {
   1: ['石ぶみに、こう書いてある。\n「星から星へ、ひとふでで。同じ線は、1回だけ」'],
-  2: ['石ぶみに、こう書いてある。\n「ながれ星の線は、矢じるしの向きにしか、進めない」'],
-  3: ['石ぶみに、こう書いてある。\n「ふたご星は、ひとつ。片方に入ると、もう片方から出る」'],
+  2: ['石ぶみに、こう書いてある。\n「流れ星の線は、矢印の向きにしか、進めない」'],
+  3: ['石ぶみに、こう書いてある。\n「双子星は、ひとつ。片方に入ると、もう片方から出る」'],
 };
 const lightSteps = (n) => (x) => {
   if (x.flag(C11A_LIGHTS[n - 1])) return N('島の明かりが、やさしく、ともっている。');
@@ -285,7 +285,7 @@ function islandLightSteps(isle, after) {
     ['sfx', 'spell'],
     ['flag', C11A_LIGHTS[isle - 1]], ['sync'],
     ['flash'],
-    ...N('2つの星座の光が、島のまん中へ、ながれこんで…\n島の明かりが、ぽうっと、ともった！'),
+    ...N('2つの星座の光が、島の真ん中へ、ながれこんで…\n島の明かりが、ぽうっと、ともった！'),
     ...(after < 3 ? S(NO, `明かりは、これで、${after}つ。\nあと、${3 - after}つだ。`) : S(SP, '…3つ、そろった。\n門が、よんでる…？')),
     ['look'],
   ];
@@ -335,7 +335,7 @@ function pirateScene(act1Obj) {
     ['bgm', C11A_TRACKS.pirate],
     ...S(C11A_CAPTAIN_NAME, 'まてまてーい！\n門を通る者からは、光をいただく。'),
     ...S(CAP, 'それが、おれさまの、仕事だ！\nさあ、その光を、おいていけ！'),
-    ...S(NO, '…海ぞくか。'),
+    ...S(NO, '…海賊か。'),
     ['wait', 700],
     ['sfx', 'step'],
     ...N('……チク、タク。\nチク、タク…。'),
@@ -453,7 +453,7 @@ const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 const ISLE_TALK = T4('星座は、どの星から始めるかが、大事だ。だめなら、やり直そう。', '星から星へ、ひとっとびだぜ！',
   '線のはしが1本だけの星から、始めるといいかもしれません。', 'せいざを、つなごう！');
 export const CH11A_OBJECTIVE_TALK = {
-  [C11A_OBJ.start]: T4('くぼ地のガンツが、何か、話したそうだった。', 'ガンツのところへ、行こうぜ！',
+  [C11A_OBJ.start]: T4('窪地のガンツが、何か、話したそうだった。', 'ガンツのところへ、行こうぜ！',
     'ガンツさんたちが、何か作っていたみたいですよ。', 'ガンツに、あいにいこう！'),
   [C11A_OBJ.lens]: T4('灯台島へは、ホシフル村の南のさんばしから、船で行ける。', '灯台島まで、ひとっ走りだぜ！',
     '灯台のレンズは、夜空の星座をうつすそうですよ。', 'とうだいへ、いこう！'),
@@ -462,14 +462,14 @@ export const CH11A_OBJECTIVE_TALK = {
   [C11A_OBJ.hill]: T4('星見の丘の、橋のたもとで、船が待っている。', 'いよいよ、空の海だぜ！',
     'ガンツさんが、船をはこんでくれているはずです。', 'ほしみのおかへ、いこう！'),
   [C11A_OBJ.sea]: T4('光の流れは、一方通行だ。乗る前に、行き先を見よう。', '流れに乗って、ひとっとびだ！',
-    'まん中の小さな島に、だれかが住んでいるみたいです。', 'まんなかの、しまへ！'),
+    '真ん中の小さな島に、だれかが住んでいるみたいです。', 'まんなかの、しまへ！'),
   [C11A_OBJ.isles3]: ISLE_TALK,
   [C11A_OBJ.isles2]: ISLE_TALK,
   [C11A_OBJ.isles1]: ISLE_TALK,
   [C11A_OBJ.beast]: T4('3つめの明かりの島で、星座が、動きだした。', 'あのけもの、ぶっとばしてやろうぜ！',
     '明かりのそばへ、もどってみましょう。', 'けものに、かとう！'),
   [C11A_OBJ.gate]: T4('3つの明かりが、そろった。北の門へ行こう。', '門まで、全速力だぜ！',
-    '星の流れを、乗りついで、北へ行きましょう。', 'ほしの、もんへ、いこう！'),
+    '星の流れを、乗り継いで、北へ行きましょう。', 'ほしの、もんへ、いこう！'),
   [C11A_OBJ.act1]: T4('第1幕は、ここまで。続きは、アップデートを待とう。', '月の都、気になるな！',
     '第1幕、おつかれさまでした。', 'つづきが、たのしみだね！'),
 };

@@ -1,8 +1,8 @@
 // きずなの紋章 ― はじまり
-import { Net } from './client/net.js?v=d60d64b3ee65';
-import { Game } from './client/game.js?v=d60d64b3ee65';
-import { readLinkHash } from './client/links.js?v=d60d64b3ee65';
-import { syncOnSite, confirmAskedServer } from './client/ui/syncui.js?v=d60d64b3ee65';
+import { Net } from './client/net.js?v=5fb965d8d3bd';
+import { Game } from './client/game.js?v=5fb965d8d3bd';
+import { readLinkHash } from './client/links.js?v=5fb965d8d3bd';
+import { syncOnSite, confirmAskedServer } from './client/ui/syncui.js?v=5fb965d8d3bd';
 
 async function boot() {
   // 「連れていく」リンクで 開いた とき（#kizuna=…&server=…）
@@ -24,5 +24,5 @@ async function boot() {
 boot().catch((e) => {
   console.error(e);
   document.getElementById('boot')?.remove();
-  document.body.insertAdjacentHTML('beforeend', `<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;background:#05071a;padding:2em;text-align:center">読みこみに失敗しました。<br>ページを読みこみ直してね。<br><small>${String(e.message || e)}</small></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;background:#05071a;padding:2em;text-align:center">読み込みに失敗しました。<br>ページを読み込み直してね。<br><small>${String(e.message || e)}</small></div>`);
 });

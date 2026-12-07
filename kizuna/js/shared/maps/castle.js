@@ -9,13 +9,13 @@
 // ・炎の 柱（a・b）は 時間で かわるがわる ふき上がる（'@fireA'・'@fireB'。world/clock.js の timeFlag）
 // ・みちびきの糸・リレミトは 使える（1階の 城の 門 → 影の城の 前の 小島）。魔物は B8 の 出現表（plan-ch5.md の 17）
 // クモイ地方の 影の城の 前の 小島から 城の 門への 風の道（c5_croad の あと）も ここで たす（attachCastle）。だいほんは data/story-castle.js
-import { T, parseRows } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { CASTLE_ROWS, CASTLE_W, CASTLE_H, CASTLE_OX, CASTLE_OY } from './castle-rows.js?v=d60d64b3ee65';
-import { KUMOI_POS } from './kumoi.js?v=d60d64b3ee65';
-import { K7 } from './earth.js?v=d60d64b3ee65';
-import { CASTLE_TREASURE } from '../data/items-castle.js?v=d60d64b3ee65';
-import { CASTLE_TOP_ARRIVE } from './castle-top.js?v=d60d64b3ee65';
+import { T, parseRows } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { CASTLE_ROWS, CASTLE_W, CASTLE_H, CASTLE_OX, CASTLE_OY } from './castle-rows.js?v=5fb965d8d3bd';
+import { KUMOI_POS } from './kumoi.js?v=5fb965d8d3bd';
+import { K7 } from './earth.js?v=5fb965d8d3bd';
+import { CASTLE_TREASURE } from '../data/items-castle.js?v=5fb965d8d3bd';
+import { CASTLE_TOP_ARRIVE } from './castle-top.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 物語の すすみぐあい（data/story-ch5.js の CH5_STEPS の c5_gather の うしろ。plan-ch5.md の 17 の 名前の 約束）
@@ -55,7 +55,7 @@ export const CASTLE_MAPS = Array.from({ length: CASTLE_FLOORS }, (_, i) => castl
 export const CASTLE_TOP = 'castle_top'; // てっぺん（A9）
 export const CASTLE_NAMES = ['', ...Array.from({ length: CASTLE_FLOORS }, (_, i) => `影の城　${i + 1}階`)];
 // 階の 見どころ（地図・テスト・README）
-export const CASTLE_SIGHTS = ['', 'ふういんのとびらと光の門', '風の流れ', '風車', '嵐のまぼろし', '炎の柱', '氷の像', '炎の大門', '炎のまぼろし', '水の高さ', '流れるゆか', '水車', '水鏡のまぼろし'];
+export const CASTLE_SIGHTS = ['', '封印のとびらと光の門', '風の流れ', '風車', '嵐のまぼろし', '炎の柱', '氷の像', '炎の大門', '炎のまぼろし', '水の高さ', '流れるゆか', '水車', '水鏡のまぼろし'];
 export const CASTLE_REST = [4, 8];
 export const castleSection = (n) => (n <= 4 ? 'wind' : n <= 8 ? 'fire' : 'water');
 export const castleTable = (n) => `t5_castle_${castleSection(n)}`;
@@ -221,13 +221,13 @@ export function castleChests(n) {
 }
 
 const SIGNS0 = {
-  1: [{ x: 10, y: 10, text: '黒い石に、文字がきざまれている。\n「この城の門は、ひとりぼっちの心で、とざされている。\n歌を知る者だけが、ふういんをとく」' }],
+  1: [{ x: 10, y: 10, text: '黒い石に、文字がきざまれている。\n「この城の門は、ひとりぼっちの心で、とざされている。\n歌を知る者だけが、封印をとく」' }],
   2: [{ x: 2, y: 8, text: '黒い石に、文字がきざまれている。\n「風は、曲がり角で、向きを変える。\n風見の石の声を聞け」' }],
-  3: [{ x: 10, y: 10, text: '黒い石に、文字がきざまれている。\n「2つの風車が、同時に回る時、風の窓はとじる。\nひとりで来た者は、友にたのめ」' }],
-  5: [{ x: 24, y: 10, text: '黒い石に、文字がきざまれている。\n「炎の柱は、かわるがわる、ふき上がる。\nあせらず、炎の止まる時を待て」' }],
+  3: [{ x: 10, y: 10, text: '黒い石に、文字がきざまれている。\n「2つの風車が、同時に回る時、風の窓はとじる。\n一人で来た者は、友にたのめ」' }],
+  5: [{ x: 24, y: 10, text: '黒い石に、文字がきざまれている。\n「炎の柱は、かわるがわる、吹き上がる。\nあせらず、炎の止まる時を待て」' }],
   6: [{ x: 13, y: 15, text: '黒い石に、文字がきざまれている。\n「氷の像は、向いた方へ、つめたい息をはく。\n息は、空いた所をこえて、まっすぐにとどく」' }],
-  7: [{ x: 9, y: 11, text: '黒い石に、文字がきざまれている。\n「2つの氷の像に、同時に手をかざせ。\n炎の大門は、2つの息で、こおりつく」' }],
-  9: [{ x: 8, y: 13, text: '黒い石に、文字がきざまれている。\n「ハンドルを回せば、水は、上・中・下と、高さを変える。\nうく板は上で、とび石は中で、ふかい底は下で」' }],
+  7: [{ x: 9, y: 11, text: '黒い石に、文字がきざまれている。\n「2つの氷の像に、同時に手をかざせ。\n炎の大門は、2つの息で、凍りつく」' }],
+  9: [{ x: 8, y: 13, text: '黒い石に、文字がきざまれている。\n「ハンドルを回せば、水は、上・中・下と、高さを変える。\nうく板は上で、飛び石は中で、ふかい底は下で」' }],
   10: [{ x: 6, y: 16, text: '黒い石に、文字がきざまれている。\n「流れるゆかは、レバーで、向きを変える」' }],
   11: [{ x: 9, y: 12, text: '黒い石に、文字がきざまれている。\n「2つの水車を、同時に回せば、水のとびらはひらく」' }],
 };

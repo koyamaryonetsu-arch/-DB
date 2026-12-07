@@ -7,7 +7,7 @@
 //   ・ブラックロッド（品の atkMag）… 攻撃魔力が 高いほど ふつうの 攻撃が 強い
 //   ・まじんのかなづち（品の atkAcc）… ふつうの 攻撃が 外れやすい（会心は 品の crit）
 //   どれも 戦いの 中だけ（セーブしない）。battle.js は import しない（battle.js・battle-gearfx.js から よばれる）
-import { ITEMS, baseItemId } from './data/items.js?v=d60d64b3ee65';
+import { ITEMS, baseItemId } from './data/items.js?v=5fb965d8d3bd';
 
 // はね返った 呪文の 強さ（となえた 敵に 当たる。1回で たおれて しまわない ように、さいだいHPの MIRROR_CAP まで）
 export const MIRROR_MULT = 1;
@@ -38,7 +38,7 @@ export function r88dqEffect(b, c, a, eff, ev, targets, powMult = 1) {
     for (const t of targets.length ? targets : [c]) {
       if (!t?.alive) continue;
       t.r88Mirror = true;
-      ev.lines.push(`${t.name}の前に、呪文をはね返す光のかべができた！`);
+      ev.lines.push(`${t.name}の前に、呪文を跳ね返す光のかべができた！`);
       if (!ev.upd.includes(t)) ev.upd.push(t);
     }
     return true;
@@ -68,7 +68,7 @@ export function r88MirrorSpell(b, c, a, cmd, ev, powMult, targets) {
   const keep = targets.filter((t) => !back.includes(t));
   if (keep.length) b.applyAbility(c, a, cmd, ev, powMult, keep);
   const t0 = back[0];
-  ev.lines.push(`${t0.name}の光のかべが、呪文をはね返した！`);
+  ev.lines.push(`${t0.name}の光のかべが、呪文を跳ね返した！`);
   bounce(b, c, a, ev, powMult);
   const hit = new Set([...(ev.fx?.targets || []), ...back.map((t) => t.id), c.id]);
   ev.fx = { ...(ev.fx || {}), type: 'ability', anim: a.anim, actor: c.id, targets: [...hit], side: c.side, element: prim(a).element, reflect: t0.id };
@@ -90,7 +90,7 @@ function bounce(b, c, a, ev, powMult) {
     else b.tryStatus(c, c, e, ev, powMult);
     return;
   }
-  ev.lines.push('はね返った呪文は、光になって消えた。');
+  ev.lines.push('跳ね返った呪文は、光になって消えた。');
 }
 
 // ───────────── ふつうの 攻撃（battle-gearfx.js の attackMods・battle.js の case 'attack'）─────────────

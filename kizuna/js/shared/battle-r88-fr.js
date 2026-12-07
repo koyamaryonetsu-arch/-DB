@@ -6,8 +6,8 @@
 //       戦いの はじめの 仲間で、組の ちがう 品を べつべつの 2人が つけて いると、つけて いる 2人だけ その 段の 強さ
 //       （party は 全員・pair は つけた 人だけ。battle.js の constructor で applyPartySets の あとに よぶ）
 //   どれも 戦いの 中だけ（セーブしない）。battle.js は import しない（battle.js から よばれる）
-import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=d60d64b3ee65';
-import { ITEMS, baseItemId } from './data/items.js?v=d60d64b3ee65';
+import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=5fb965d8d3bd';
+import { ITEMS, baseItemId } from './data/items.js?v=5fb965d8d3bd';
 
 // 攻撃魔力（強化・弱化を かけた 今の 数。battle.js の effMag と 同じ 式）
 export function magNow(c) {
@@ -23,21 +23,21 @@ export function r88frEffect(b, c, a, eff, ev, targets) {
   for (const t of targets) {
     if (!t?.alive || t.fled) continue;
     if (t.boss) {
-      ev.lines.push(`しかし${t.name}は大きすぎて、てんびんにのせられない！`);
+      ev.lines.push(`しかし${t.name}は大きすぎて、天秤にのせられない！`);
       continue;
     }
     const mine = magNow(c), its = magNow(t);
-    ev.lines.push(`てんびんに、${c.name}と${t.name}の魔力がのった…！`);
+    ev.lines.push(`天秤に、${c.name}と${t.name}の魔力がのった…！`);
     if (mine > its) {
       if (t.side === 'enemy') {
         b.queue = b.queue.filter((q) => q.id !== t.id);
         t.queued = false;
       }
       t.atb = 0;
-      ev.lines.push(`てんびんが${c.name}の方へかたむいた！\n${t.name}は、1回動けない！`);
+      ev.lines.push(`天秤が${c.name}の方へかたむいた！\n${t.name}は、1回動けない！`);
       if (!ev.upd.includes(t)) ev.upd.push(t);
     } else {
-      ev.lines.push(`${t.name}の魔力の方が重い…。てんびんは、ぴくりとも動かない。`);
+      ev.lines.push(`${t.name}の魔力の方が重い…。天秤は、ぴくりとも動かない。`);
     }
   }
   return true;

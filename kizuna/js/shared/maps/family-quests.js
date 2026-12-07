@@ -10,15 +10,15 @@
 //  3. カナトコの料理大会（鉱山の町カナトコの 広場・町の 北の 雪原の きのこ・南の 道の モグラ）
 //  4. ルミナの町の、消えた教会のかね（ルミナの町の 教会の まわり・北西の すみの 大きな 木）
 //  5. 鉱山トロッコの線路（鉱山の町カナトコの 北の 古い 鉱山 → だれも 知らない 小べや）
-import { T, TILE_INFO } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { grid, room, stamp } from './fq-kit.js?v=d60d64b3ee65';
+import { T, TILE_INFO } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { grid, room, stamp } from './fq-kit.js?v=5fb965d8d3bd';
 // 第41回: ふえた 6つの たのまれごとの 人と へや（maps/work-quests.js）
-import { attachWorkQuests } from './work-quests.js?v=d60d64b3ee65';
-import { PLACES } from './overworld.js?v=d60d64b3ee65';
-import { NORTH_PLACES } from './north.js?v=d60d64b3ee65';
-import { SOUTH_PLACES } from './south.js?v=d60d64b3ee65';
-import { openSpot } from './labyrinth.js?v=d60d64b3ee65';
+import { attachWorkQuests } from './work-quests.js?v=5fb965d8d3bd';
+import { PLACES } from './overworld.js?v=5fb965d8d3bd';
+import { NORTH_PLACES } from './north.js?v=5fb965d8d3bd';
+import { SOUTH_PLACES } from './south.js?v=5fb965d8d3bd';
+import { openSpot } from './labyrinth.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const FQ_OPEN = 'c5_clear'; // 第1部クリアで たのみたい 人が 立つ
@@ -45,7 +45,7 @@ export const FQ = {
 // かん気の ダンパー（4つ。開けると フラグ）と 客席の ゾーン（空気の よごれ）
 export const DAMPERS = [
   { n: 1, flag: 'fq_dmp1', zone: '前の席' },
-  { n: 2, flag: 'fq_dmp2', zone: 'まん中の席' },
+  { n: 2, flag: 'fq_dmp2', zone: '真ん中の席' },
   { n: 3, flag: 'fq_dmp3', zone: 'うしろの席' },
   { n: 4, flag: 'fq_dmp4', zone: 'ぶたい' },
 ];
@@ -202,9 +202,9 @@ function theaterMaps() {
       npc('fq_th_manager', '劇場の支配人', P.manager, 'fq_manager', 'fq_th_manager', { dir: 'down' }),
       npc('fq_th_clerk', '切ぷ売りのお姉さん', P.clerk, 'woman', 'fq_th_clerk', { dir: 'down' }),
       npc('fq_th_lobbyguest', '帰りかけのお客さん', [14, 7], 'oldman', 'fq_th_lobbyguest', { show: { not: [FQ.acShow] }, wander: 1 }),
-      npc('fq_th_fan', '劇場が大すきな女の子', [3, 7], 'girl', 'fq_th_fan', { wander: 1 }),
+      npc('fq_th_fan', '劇場が大好きな女の子', [3, 7], 'girl', 'fq_th_fan', { wander: 1 }),
     ],
-    signs: [{ x: P.poster[0], y: P.poster[1], text: '〜 省エネのポスター 〜\n冷ぼうは、ひやしすぎないで26度くらいに。\n設定を1度上げるだけで、電気を1わりくらいへらせます。\n（サファラ劇場）' }],
+    signs: [{ x: P.poster[0], y: P.poster[1], text: '〜 省エネのポスター 〜\n冷房は、ひやしすぎないで26度くらいに。\n設定を1度上げるだけで、電気を1わりくらいへらせます。\n（サファラ劇場）' }],
     warps: [
       { x: 8, y: 9, to: exitTo }, { x: 9, y: 9, to: exitTo },
       { x: 8, y: 1, to: { map: 'fq_th_hall', x: P.hallIn.x, y: P.hallIn.y, dir: 'up' } },
@@ -216,8 +216,8 @@ function theaterMaps() {
   out.fq_th_hall = room('fq_th_hall', 'サファラ劇場　客席', HALL_ROWS, {
     bgm: 'safara', roof: 'red',
     npcs: [
-      npc('fq_th_vent_a', 'ふき出し口', P.ventA, 'mon:fq_vent', 'fq_th_vent', { dir: 'right' }),
-      npc('fq_th_vent_b', 'ふき出し口', P.ventB, 'mon:fq_vent', 'fq_th_vent', { dir: 'left' }),
+      npc('fq_th_vent_a', '吹き出し口', P.ventA, 'mon:fq_vent', 'fq_th_vent', { dir: 'right' }),
+      npc('fq_th_vent_b', '吹き出し口', P.ventB, 'mon:fq_vent', 'fq_th_vent', { dir: 'left' }),
       npc('fq_th_meter', '空気のよごれメーター', P.meter, 'mon:fq_meter', 'fq_th_meter', { dir: 'left' }),
       npc('fq_th_hot1', '暑そうなお客さん', [4, 6], 'merchant', 'fq_th_hot', { show: { not: [FQ.acShow] }, dir: 'up' }),
       npc('fq_th_hot2', '暑そうなお客さん', [15, 9], 'woman', 'fq_th_hot', { show: { not: [FQ.acShow] }, dir: 'up' }),
@@ -302,7 +302,7 @@ const TOWN_NPCS = [
   ['fq_th_line2', '劇場にならぶ人', 'boy', 'fq_th_line', 'south', SAF, 2, 38, { show: opened(FQ.acDone), fixed: true }],
   // 2. ユノハ: 町の 人の 声（4人）
   ['fq_shop_v1', '旅人のケン', 'merchant', 'fq_shop_voice1', 'north', YUN, 13, 19, { show: SHOWN, wander: 1 }],
-  ['fq_shop_v2', '湯あがりのおばさん', 'woman', 'fq_shop_voice2', 'north', YUN, 10, 11, { show: SHOWN }],
+  ['fq_shop_v2', '湯上がりのおばさん', 'woman', 'fq_shop_voice2', 'north', YUN, 10, 11, { show: SHOWN }],
   ['fq_shop_v3', 'ユノハの男の子', 'boy', 'fq_shop_voice3', 'north', YUN, 18, 9, { show: SHOWN, wander: 1 }],
   ['fq_shop_v4', '行商のおじさん', 'oldman', 'fq_shop_voice4', 'north', YUN, 21, 19, { show: SHOWN }],
   // 3. カナトコ: 大会の 係・しんさいん・ミルク売り・うわさの 町の 人・雪の 下の きのこ・岩しおを かかえた モグラ
@@ -328,7 +328,7 @@ const TOWN_NPCS = [
   ['fq_bell_w4', '夜の門番', 'guard', 'fq_bell_talk4', 'overworld', TW, 24, 34, { show: opened(FQ.bellStart) }],
   ['fq_bell_crow', 'カラスのクロ', 'mon:fq_crow', 'fq_bell_crow', 'overworld', TW, 2, 1, { show: { all: [FQ_OPEN, FQ.bellSolved], not: [FQ.bellGot] }, fixed: true }],
   // 5. カナトコ: 古い 鉱山の 前の 年よりの 鉱夫
-  ['fq_rail_miner', '年よりの鉱夫ゲン', 'fq_old_miner', 'fq_rail_miner', 'north', KAN, 14, 2, { show: SHOWN }],
+  ['fq_rail_miner', '年寄りの鉱夫ゲン', 'fq_old_miner', 'fq_rail_miner', 'north', KAN, 14, 2, { show: SHOWN }],
 ];
 
 // maps/index.js の buildMaps から（ほかの マップが そろった あと・finishMap の 前）

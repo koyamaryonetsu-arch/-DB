@@ -17,7 +17,7 @@
 export const VEHICLES = {
   // ───── ふつうの 乗り物（いつでも 売っている） ─────
   kickboard: { name: 'キックボード', price: 150, desc: '足でけって進む、小さな板。' },
-  unicycle: { name: '一輪車', price: 200, desc: '車輪が1つだけ。うまく乗れたら、ちょっとじまん。' },
+  unicycle: { name: '一輪車', price: 200, desc: '車輪が1つだけ。うまく乗れたら、ちょっと自慢。' },
   bicycle: { name: '自転車', price: 400, desc: 'ベルのついた、青い自転車。' },
   horse: { name: '茶色の馬', price: 1200, desc: 'よく走る、元気な馬。' },
   carpet: { name: '空飛ぶじゅうたん', price: 5000, desc: '地面の少し上を、ふわりと飛ぶじゅうたん。' },
@@ -47,7 +47,7 @@ export const VEHICLES = {
   food_cart: { name: '屋台', price: 1600, jobs: ['cook', 'patissier', 'star_chef'], desc: 'のれんのかかった、車輪つきの屋台。' },
   delivery_bike: { name: '出前バイク', price: 1400, jobs: ['parttimer', 'seishain', 'tatakiage'], desc: 'うしろに、出前の箱をつんだバイク。' },
   roll_chair: { name: 'キャスターつきのいす', price: 300, jobs: ['neet'], desc: '部屋から出なくても、どこへでも行ける…？' },
-  dark_wings: { name: '闇のつばさ', price: 3300, jobs: ['chuuni', 'datenshi'], desc: '黒い羽がまう、闇のつばさ。' },
+  dark_wings: { name: '闇の翼', price: 3300, jobs: ['chuuni', 'datenshi'], desc: '黒い羽がまう、闇の翼。' },
   bukujutsu: { name: 'ぶくう術', price: 4000, jobs: ['saiyan', 'super_saiyan', 'ss2', 'ss3'], desc: '気をまとって、空を飛ぶ術。' },
   drone: { name: '大きなドローン', price: 2400, jobs: ['youtuber', 'streamer', 'creator', 'facility_ai', 'top_streamer', 'world_streamer'], desc: 'カメラつきの、人を乗せて飛ぶドローン。' },
   kart: { name: 'レーシングカート', price: 2000, jobs: ['gamer', 'pro_gamer', 'plumber', 'mustache', 'mario'], desc: 'ゲームの中から出てきたような、みどりのカート。' },
@@ -58,8 +58,8 @@ export const VEHICLES = {
   lotus: { name: 'ハスの葉', price: 1200, jobs: ['kappa', 'hanakappa', 'kinniku_kappa', 'kappa_king'], desc: '水の上でも、地面の上でもすべる大きな葉。' },
   sakura_dash: { name: '桜の風', price: 2600, jobs: ['rurouni', 'hitokiri', 'himura', 'hiten', 'sword_saint'], desc: '桜の花びらをまきあげて、風のように走る。' },
   glider: { name: '白いハンググライダー', price: 3600, jobs: ['magician', 'kaito', 'kaito_kid', 'gekka'], desc: '月夜ににあう、白いつばさ。' },
-  rock_cart: { name: 'れん成の石車', price: 2400, jobs: ['alchemist', 'state_alchemist', 'fullmetal', 'truth_gate'], desc: '地面の石をれん成して作った車。' },
-  baby_dragon: { name: '子どもの竜', price: 5000, jobs: ['magic_knight', 'dragon_knight', 'magic_swordsman', 'ryumajin'], desc: 'せなかに乗せてくれる、みどりの竜の子。' },
+  rock_cart: { name: '錬成の石車', price: 2400, jobs: ['alchemist', 'state_alchemist', 'fullmetal', 'truth_gate'], desc: '地面の石を錬成して作った車。' },
+  baby_dragon: { name: '子どもの竜', price: 5000, jobs: ['magic_knight', 'dragon_knight', 'magic_swordsman', 'ryumajin'], desc: '背中に乗せてくれる、みどりの竜の子。' },
   pirate_cart: { name: '車輪つきの海賊船', price: 3000, jobs: ['pirate', 'guardian', 'pirate_king'], desc: '陸の上でも走れる、小さな海賊船。' },
   gomu_rocket: { name: 'ゴムのロケット', price: 4000, jobs: ['rubber', 'nika', 'pirate_king'], desc: 'うでをのばして、びよーんと前へとぶ。' },
   ninja_dash: { name: '忍び走り', price: 2800, jobs: ['ninja', 'konoha', 'hokage', 'sun_hokage'], desc: 'うでを後ろにのばして、風より速く走る。' },
@@ -79,11 +79,11 @@ export const VEHICLES = {
 };
 
 // 第39回 C: たのまれごとで しか もらえない 乗り物（data/vehicles-family.js）
-import { FAMILY_VEHICLES } from './vehicles-family.js?v=d60d64b3ee65'; Object.assign(VEHICLES, FAMILY_VEHICLES);
+import { FAMILY_VEHICLES } from './vehicles-family.js?v=5fb965d8d3bd'; Object.assign(VEHICLES, FAMILY_VEHICLES);
 // 第50回 D3: 景品の 乗り物券で しか もらえない 乗り物（data/vehicles-prize.js）
-import { PRIZE_VEHICLES } from './vehicles-prize.js?v=d60d64b3ee65'; Object.assign(VEHICLES, PRIZE_VEHICLES);
+import { PRIZE_VEHICLES } from './vehicles-prize.js?v=5fb965d8d3bd'; Object.assign(VEHICLES, PRIZE_VEHICLES);
 // 第2部 第6章 Step 6: 千年前でも 乗れる ぜんまい馬（data/vehicles-tokei.js。past: true）
-import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=d60d64b3ee65'; Object.assign(VEHICLES, TOKEI_VEHICLES);
+import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=5fb965d8d3bd'; Object.assign(VEHICLES, TOKEI_VEHICLES);
 // 第66回 B班: 伝説の職業も もとの 職業の 乗り物に（オープンカー・スワンボート・屋台）
 VEHICLES.open_car.jobs.push('new_kawaii', 'smap'); VEHICLES.swan_boat.jobs.push('oogosho'); VEHICLES.food_cart.jobs.push('five_star_chef');
 // 第66回 A: 伝説の職業（jobs-legend-r66a.js）も もとの 超級職の 乗り物に 乗れる
@@ -103,35 +103,35 @@ VEHICLES.kart.jobs.push('esports_king', 'game_god');
 VEHICLES.flying_card.jobs.push('gold_cardman', 'black_cardman');
 VEHICLES.psy_float.jobs.push('psychicer', 'saiki');
 // 第82回 B班: YAIBA の 系統の 乗り物（大きな トラ。絵は client/render/vehicle-r82b.js）
-VEHICLES.big_tiger = { name: '大きなトラ', price: 4200, jobs: ['samurai_kid', 'raijin_sword', 'yaiba', 'ryujin_samurai'], desc: 'しまもようの大きなトラ。せなかに乗せて、山道もぐんぐん走る。' };
+VEHICLES.big_tiger = { name: '大きなトラ', price: 4200, jobs: ['samurai_kid', 'raijin_sword', 'yaiba', 'ryujin_samurai'], desc: 'しまもようの大きなトラ。背中に乗せて、山道もぐんぐん走る。' };
 // 第79回: 幻の職業の 乗り物（data/vehicles-phantom.js。その 幻の職業に なった 人の たなに だけ。20000〜30000G）
-import { PHANTOM_VEHICLES } from './vehicles-phantom.js?v=d60d64b3ee65'; Object.assign(VEHICLES, PHANTOM_VEHICLES);
+import { PHANTOM_VEHICLES } from './vehicles-phantom.js?v=5fb965d8d3bd'; Object.assign(VEHICLES, PHANTOM_VEHICLES);
 // 第82回 A: 犬夜叉の 系統の 乗り物（しっぽが 2本の 大きな ねこ。足もとに ほのお。絵は client/render/vehicle-r82a.js）
-VEHICLES.twin_cat = { name: '二またの大ねこ', price: 5200, jobs: ['hanyo_boy', 'tessaiga_user', 'inuyasha', 'bakuryuha'], desc: 'しっぽが2本ある、大きなねこ。足もとのほのおで、空もかける。' };
+VEHICLES.twin_cat = { name: '二またの大ねこ', price: 5200, jobs: ['hanyo_boy', 'tessaiga_user', 'inuyasha', 'bakuryuha'], desc: 'しっぽが2本ある、大きなねこ。足元の炎で、空もかける。' };
 // 第83回 B班: ぬ〜べ〜の 系統の 乗り物（古い 先生の 自転車。絵は client/render/vehicle-r83b.js）
 VEHICLES.teacher_bike = { name: 'がたがたの先生の自転車', price: 1800, jobs: ['elem_teacher', 'nube', 'jigoku_sensei'], desc: '先生が毎朝のってくる、古い自転車。がたがたゆれるが、まだまだ走る。' };
 // 第83回 A班: 封神演義の 系統の 乗り物（空飛ぶ カバ。絵は client/render/vehicle-r83a.js）
 VEHICLES.sky_hippo = { name: '空飛ぶカバ', price: 4800, jobs: ['fishing_doshi', 'sennin_doshi', 'taikobo', 'hoshin_gunshi'], desc: 'ふわふわと空にうかぶ、白くてまるいカバ。のんびり屋だけど、たよりになる。' };
 // 第84回 B班: らんま1/2 の 系統の 乗り物（パンダ。絵は client/render/vehicle-r84b.js）
-VEHICLES.panda = { name: 'パンダ', price: 4600, jobs: ['musabetsu_student', 'ranma', 'hiryu_master'], desc: '白と黒の、大きなパンダ。のっしのっしと歩き、ときどき「がんばれ」のかんばんを出す。' };
+VEHICLES.panda = { name: 'パンダ', price: 4600, jobs: ['musabetsu_student', 'ranma', 'hiryu_master'], desc: '白と黒の、大きなパンダ。のっしのっしと歩き、ときどき「がんばれ」の看板を出す。' };
 // 第84回 A班: 幽☆遊☆白書の 系統の 乗り物（青い れい界の 鳥。絵は client/render/vehicle-r84a.js）
-VEHICLES.rei_bird = { name: '青いれい界の鳥', price: 5000, jobs: ['furyo', 'reikai_tantei', 'yusuke', 'makai_prince'], desc: 'たまごから生まれた、青くて大きな鳥。「ぷう」と鳴いて、空を高くとぶ。' };
+VEHICLES.rei_bird = { name: '青い霊界の鳥', price: 5000, jobs: ['furyo', 'reikai_tantei', 'yusuke', 'makai_prince'], desc: '卵から生まれた、青くて大きな鳥。「ぷう」と鳴いて、空を高くとぶ。' };
 // 第85回 B班: 烈火の炎の 系統の 乗り物（火竜。長い 体が うねる 竜。絵は client/render/vehicle-r85b.js）
-VEHICLES.fire_dragon = { name: '火竜', price: 5400, jobs: ['enjutsushi', 'rekka'], desc: '長い体をうねらせて、空をおよぐ火竜。せなかにのると、ほんのりぽかぽかする。' };
+VEHICLES.fire_dragon = { name: '火竜', price: 5400, jobs: ['enjutsushi', 'rekka'], desc: '長い体をうねらせて、空をおよぐ火竜。背中にのると、ほんのりぽかぽかする。' };
 // 第85回 A班: スレイヤーズの 系統の 乗り物（子どもの 竜が ひく ごちそうの 荷車。絵は client/render/vehicle-r85a.js）
-VEHICLES.feast_cart = { name: 'ごちそうの荷車', price: 4400, jobs: ['tabi_madoshi', 'lina', 'doramata'], desc: '子どもの竜がひく、ごちそうをつんだ荷車。旅のとちゅうでも、いつでも食べられる。' };
+VEHICLES.feast_cart = { name: 'ごちそうの荷車', price: 4400, jobs: ['tabi_madoshi', 'lina', 'doramata'], desc: '子どもの竜がひく、ごちそうをつんだ荷車。旅の途中でも、いつでも食べられる。' };
 // 第86回 B班: 幻の職業の 乗り物（その 幻の職業に なった 人の たなに だけ。絵は client/render/vehicle-r86b.js。data/vehicles-phantom.js と おなじ きまり）
-VEHICLES.tenka_ring = { name: '武術会のリング', price: 26000, jobs: ['tenkaichi_king'], phantom: true, desc: '4人の力もちがかつぐ、武術会のリング。4すみのはたが、風でゆれる。' };
+VEHICLES.tenka_ring = { name: '武術会のリング', price: 26000, jobs: ['tenkaichi_king'], phantom: true, desc: '4人の力持ちがかつぐ、武術会のリング。4すみのはたが、風でゆれる。' };
 VEHICLES.hippo_stage = { name: '空飛ぶカバの軍師台', price: 27000, jobs: ['chaos_gunshi'], phantom: true, desc: '空飛ぶカバがせおう、軍師の台。白と黒のはたと、作戦の地図がのっている。' };
 // 第86回 A班: 幻の職業 2つの 乗り物（大きな白い犬・雷と炎の二ひきの竜。その 幻の職業に なった 人の たなに だけ。絵は client/render/vehicle-r86a.js）
-import { R86A_VEHICLES } from './jobs-r86a.js?v=d60d64b3ee65'; Object.assign(VEHICLES, R86A_VEHICLES);
+import { R86A_VEHICLES } from './jobs-r86a.js?v=5fb965d8d3bd'; Object.assign(VEHICLES, R86A_VEHICLES);
 //   もとの 2つの 職業の 乗り物にも 乗れる（ほかの 幻の職業と おなじ。二またの大ねこ・先生の自転車／大きなトラ・火竜）
 VEHICLES.twin_cat.jobs.push('yokai_bridge');
 VEHICLES.teacher_bike.jobs.push('yokai_bridge');
 VEHICLES.big_tiger.jobs.push('ryujin_kenshi');
 VEHICLES.fire_dragon.jobs.push('ryujin_kenshi');
 // 第98回: きずなの職業の 幻の 乗り物（data/jobs-r98-*.js の vehicle。絵は client/render/kizuna-*.js）と、もとの 2つの 職業の 乗り物
-import { KIZUNA_VEHICLES } from './kizuna.js?v=d60d64b3ee65'; Object.assign(VEHICLES, KIZUNA_VEHICLES);
+import { KIZUNA_VEHICLES } from './kizuna.js?v=5fb965d8d3bd'; Object.assign(VEHICLES, KIZUNA_VEHICLES);
 VEHICLES.fire_dragon.jobs.push('kuuchou_master', 'hachiryu_hokage');
 VEHICLES.kei_truck.jobs.push('kuuchou_master');
 VEHICLES.ninja_dash.jobs.push('hachiryu_hokage');

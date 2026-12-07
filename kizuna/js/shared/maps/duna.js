@@ -4,11 +4,11 @@
 // ・sand_castle1・sand_castle2（ダンジョン）… 砂の古城（バルガの 試練。1階に 2つの スイッチを 同時に ふむ しかけ、2階に 船の かじ）
 // ・sand_sea（フィールド・sailable）… 砂の海。すなかぜ号で 砂の 上を すすむ（第2章の 風の海と おなじ しくみ。maps/index.js の sailTile）。
 //   まん中に 砂クジラの ねどこ（砂の うず）。東の はしは まだ 砂嵐（モルガナを たおすまで）
-import { T, parseRows } from '../tiles.js?v=d60d64b3ee65';
-import { fbm, hash2 } from '../rng.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { DUNA_TOWN_ROWS, CASTLE1_ROWS, CASTLE2_ROWS } from './duna-rows.js?v=d60d64b3ee65';
-import { DUNA_GATE } from './south.js?v=d60d64b3ee65';
+import { T, parseRows } from '../tiles.js?v=5fb965d8d3bd';
+import { fbm, hash2 } from '../rng.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { DUNA_TOWN_ROWS, CASTLE1_ROWS, CASTLE2_ROWS } from './duna-rows.js?v=5fb965d8d3bd';
+import { DUNA_GATE } from './south.js?v=5fb965d8d3bd';
 
 const inRect = (x, y, r, pad = 0) => x >= r.x - pad && y >= r.y - pad && x < r.x + r.w + pad && y < r.y + r.h + pad;
 
@@ -249,14 +249,14 @@ export const DUNA_NPCS = [
   npc('c4_d_east', '見張りの海賊', [TW.x + TW.w, TW.y + 6], 'sand_pirate', 'c4_d_east', { dir: 'down' }),
   // 宿屋・教会・道具屋
   npc('c4_d_inn', '宿屋のおかみ', at(D(4, 4)), 'pirate_f', 'c4_inn_duna', { dir: 'down' }),
-  npc('c4_d_priest', '神父さま', at(D(14, 4)), 'desert_priest', 'church', { dir: 'down' }),
+  npc('c4_d_priest', '神父様', at(D(14, 4)), 'desert_priest', 'church', { dir: 'down' }),
   npc('c4_d_shop', '道具屋のおやじ', at(D(25, 3)), 'pirate_old', 'c4_shop_duna', { dir: 'down' }),
   // Step 7: 第4章クリアの あと、道具屋の となりで ランク7の 武器と 防具を 売る
   npc('c4_d_arms', '武器と防具の海賊', at(D(26, 3)), 'pirate_mate', 'c4_arms_duna', { dir: 'down', show: { all: [CLEAR4_FLAG] } }),
   // 海賊の たまり場・広場・船大工の 小屋・港
   npc('c4_d_hall1', '海賊のガブ', at(D(33, 4)), 'sand_pirate', 'c4_d_hall1', { dir: 'right' }),
   npc('c4_d_hall2', '海賊のミーシャ', at(D(36, 5)), 'sand_pirate2', 'c4_d_hall2', { dir: 'left' }),
-  npc('c4_d_oldman', '年よりの海賊', at(D(13, 12)), 'pirate_old', 'c4_d_oldman', { wander: 1 }),
+  npc('c4_d_oldman', '年寄りの海賊', at(D(13, 12)), 'pirate_old', 'c4_d_oldman', { wander: 1 }),
   npc('c4_d_kid', '海賊の子ども', at(D(18, 10)), 'pirate_kid', 'c4_d_kid', { wander: 2, show: DAY }),
   npc('c4_d_wright', '船大工のドック', at(D(5, 12)), 'shipwright', 'c4_d_wright', { dir: 'down' }),
   npc('c4_d_mate', '副長のガロ', at(D(22, 17)), 'pirate_mate', 'c4_d_mate', { dir: 'down' }),
@@ -350,7 +350,7 @@ function castle() {
       { id: 'sc1_e', x: 27, y: 10, gold: 2600 },
       { id: 'sc1_hall', x: 3, y: 17, item: 'moonherb', n: 3 },
     ],
-    signs: [{ ...C.sign1, text: '石のかべに、古い文字がきざまれている。\n「ふたつの石の板を、同時にふむべし。\nひとりで開くこと、かなわず。友と心を合わせよ」' }],
+    signs: [{ ...C.sign1, text: '石のかべに、古い文字がきざまれている。\n「ふたつの石の板を、同時にふむべし。\n一人で開くこと、かなわず。友と心を合わせよ」' }],
     warps: [
       { x: C.exit1.x, y: C.exit1.y, to: { map: 'duna', x: DUNA_POS.castleDoor.x + 0.5, y: DUNA_POS.castleDoor.y + 1.6, dir: 'down' } },
       { x: C.up1.x, y: C.up1.y, to: { map: 'sand_castle2', x: C.down2.x + 0.5, y: C.down2.y - 0.6, dir: 'up' } },

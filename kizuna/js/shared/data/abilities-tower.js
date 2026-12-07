@@ -5,9 +5,9 @@ export const TOWER_ABILITIES = {
   // ── 1〜4階（石の塔）──
   // 石のガーゴイル
   m_garg_dive: {
-    name: '石のつばさ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45, acc: 0.9 }, cast: '{a}は、石のつばさを広げて、{t}にまいおりてきた！', anim: 'garg_dive',
-    desc: '石のつばさで、空から1人におそいかかる。',
+    name: '石の翼', kind: 'monster', mp: 2, target: 'enemy',
+    effect: { type: 'phys', mult: 1.45, acc: 0.9 }, cast: '{a}は、石の翼を広げて、{t}にまいおりてきた！', anim: 'garg_dive',
+    desc: '石の翼で、空から1人におそいかかる。',
   },
   m_stone_skin: {
     name: '石の体', kind: 'monster', target: 'self',
@@ -33,7 +33,7 @@ export const TOWER_ABILITIES = {
   // 塔のつむじ風
   m_tower_gust: {
     name: 'ふきあげる風', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [40, 50], thr: 99 }, cast: '{a}は、塔のかいだんを、ごうっとふき上がった！', anim: 'tower_gust',
+    effect: { type: 'magic', element: 'wind', base: [40, 50], thr: 99 }, cast: '{a}は、塔の階段を、ごうっと吹き上がった！', anim: 'tower_gust',
     desc: '下からふきあげる風で、敵みんなにダメージ。',
   },
   m_wind_cut: {
@@ -62,7 +62,7 @@ export const TOWER_ABILITIES = {
   },
   m_comet_tail: {
     name: 'ほうき星のしっぽ', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [36, 46], thr: 99 }, cast: '{a}は、もえる星のしっぽを、ぐるりとふり回した！', anim: 'comet_tail',
+    effect: { type: 'magic', element: 'fire', base: [36, 46], thr: 99 }, cast: '{a}は、もえる星のしっぽを、ぐるりと振り回した！', anim: 'comet_tail',
     desc: 'もえる星のしっぽで、敵みんなにダメージ。',
   },
   // 星見の目玉
@@ -72,7 +72,7 @@ export const TOWER_ABILITIES = {
     desc: '大きな目から光線を出して、1人にダメージ。',
   },
   m_eye_seal: {
-    name: '呪文を見やぶる', kind: 'monster', mp: 4, target: 'enemy',
+    name: '呪文を見破る', kind: 'monster', mp: 4, target: 'enemy',
     effect: { type: 'status', status: 'silence', chance: 0.4, turns: [2, 3] }, cast: '{a}は、{t}の口もとを、じっと見つめた…！', anim: 'eye_gaze',
     desc: 'じっと見つめて、呪文をふうじることがある。',
   },
@@ -82,12 +82,12 @@ export const TOWER_ABILITIES = {
   m_argos_gaze: {
     name: '見通しの目', kind: 'monster', target: 'enemy',
     effect: { type: 'foresee' }, cast: '{a}の3つの目が、ぎょろりと動いた…！', anim: 'foresee',
-    desc: '3つの目で、だれかの次の行動の種類を読む。読まれた種類の行動をそのまま使うと、かわされたり、はね返されたりする。行動を変えれば外れる。',
+    desc: '3つの目で、だれかの次の行動の種類を読む。読まれた種類の行動をそのまま使うと、かわされたり、跳ね返されたりする。行動を変えれば外れる。',
   },
   m_argos_starlight: {
     name: '星の光', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'light', base: [46, 56], thr: 99 }, cast: '{a}の体の星もようが、いっせいに光った！\n星の光が、みんなをつらぬく！', anim: 'star_light',
-    desc: '体の星もようを光らせて、敵みんなにダメージ。',
+    effect: { type: 'magic', element: 'light', base: [46, 56], thr: 99 }, cast: '{a}の体の星模様が、一斉に光った！\n星の光が、みんなをつらぬく！', anim: 'star_light',
+    desc: '体の星模様を光らせて、敵みんなにダメージ。',
   },
   m_argos_gravity: {
     name: '重力', kind: 'monster', mp: 4, target: 'enemy',
@@ -107,7 +107,7 @@ export const TOWER_ABILITIES = {
   },
   // 前ぶれ「目に 星の光が 集まり始めた」→ つぎの 番に 星のさばき（物理・守り5わりむし・身を 守ると 半分）
   m_argos_charge: {
-    name: '星のさばきの前ぶれ', kind: 'monster', target: 'self',
+    name: '星のさばきの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_argos_judge' }, cast: '{a}の3つの目に、星の光が集まり始めた…！\n塔のてっぺんが、ふるえている…！', anim: 'judge_charge',
     desc: '次の番に「星のさばき」。身を守ろう。',
   },

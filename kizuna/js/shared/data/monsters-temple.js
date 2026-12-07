@@ -56,7 +56,7 @@ export const MONSTERS_TEMPLE = {
     race: 'material', size: 'm', hit: 'slash',
     resist: { bolt: 1.3, blast: 1.25, light: 0.8, poison: 0, sleep: 0.2, confuse: 0.4, blind: 0.5 }, drops: { common: ['silver_shard', 10], rare: ['seed_def', 120] },
     actions: [{ w: 4, id: 'attack' }, { w: 2, id: 'm_mirror_blade' }, { w: 3, id: 'm_knight_glow', cond: ['notRecent:m_knight_glow', 't:noReflect'] }],
-    desc: '鏡の間を守る、鏡のよろいの騎士。守りがとてもかたい。体がまぶしく光ったら、次の番まで呪文をはね返す。光っている時は、武器で戦おう。',
+    desc: '鏡の間を守る、鏡のよろいの騎士。守りがとてもかたい。体がまぶしく光ったら、次の番まで呪文を跳ね返す。光っている時は、武器で戦おう。',
   },
   // まどわしの鏡: うかぶ 手鏡。まどわしの 光（混乱）。光ると 呪文を はね返す
   trick_mirror: {
@@ -67,7 +67,7 @@ export const MONSTERS_TEMPLE = {
       { w: 3, id: 'm_mirror_beam' }, { w: 2, id: 'm_trick_light', cond: 'notRecent:m_trick_light' }, { w: 2, id: 'attack' },
       { w: 2, id: 'm_mirror_glow', cond: ['notRecent:m_mirror_glow', 't:noReflect'] },
     ],
-    desc: '鏡の間をふわふわとうかぶ、ふしぎな手鏡。あやしい光で、敵をまどわせる。体が光ったら、次の番まで呪文をはね返す。',
+    desc: '鏡の間をふわふわとうかぶ、不思議な手鏡。あやしい光で、敵をまどわせる。体が光ったら、次の番まで呪文を跳ね返す。',
   },
   // ── 水のろう（地下3階）: ろうの 前の 番人（きまった 戦い prison_guards の 2体）──
   prison_guard: {
@@ -111,7 +111,7 @@ export const MONSTERS_TEMPLE = {
     // cycle・mirror … 本物の 行動の かず（2回行動なので、3ターンで 6）
     mirage: {
       cycle: 6, mirror: 6, heal: 0.012, cloneAtk: 0.5, cloneActions: [{ w: 1, id: 'attack' }],
-      remake: 'm_morgana_mirage', dazzled: 'm_morgana_dazzled', laughBy: 'モルガナのわらい声',
+      remake: 'm_morgana_mirage', dazzled: 'm_morgana_dazzled', laughBy: 'モルガナの笑い声',
       downMsg: 'まぼろしの分身も、水になって消えていった…！',
       intro: ['モルガナのすがたが、3人にふえた！', '（どれが本物…？よく見ると、何かがちがうような…）'],
     },
@@ -122,7 +122,7 @@ export const MONSTERS_TEMPLE = {
       { w: 2, id: 'm_morgana_song', cond: 'notRecent:m_morgana_song' }, { w: 2, id: 'm_morgana_heal', cond: ['hpBelow:0.6', 'notRecent:m_morgana_heal'], limit: 2 },
       { w: 4, id: 'm_morgana_veil_charge', cond: ['t:noVeil', 'notRecent:m_morgana_veil_charge'] },
     ],
-    desc: '四ツ影の3人目、水鏡の魔人。水の衣をまとい、まぼろしの分身をつれている。水の衣は雷で破れる。同じ呪文を続けて使うと、鏡写しではね返される。分身に当てると、モルガナのキズがいえてしまう。',
+    desc: '四ツ影の3人目、水鏡の魔人。水の衣をまとい、まぼろしの分身をつれている。水の衣は雷で破れる。同じ呪文を続けて使うと、鏡写しで跳ね返される。分身に当てると、モルガナのキズがいえてしまう。',
   },
   // 水鏡の魔人モルガナ（真の すがた）: 鏡の うろこを もつ 大きな 水の 竜。2回行動。
   // 大波: 「水がうずをまいている…！」→「うずが大きくなっていく…！」→ つぎの 番に 大波（みんなに とても 大きい。防御で 半分）。
@@ -144,7 +144,7 @@ export const MONSTERS_TEMPLE = {
       { hpBelow: 0.5, msg: ['モルガナのうろこが、あやしく青く光った！', 'モルガナの攻撃力が上がった！'], buff: { atk: 1.25 } },
       { hpBelow: 0.2, msg: ['モルガナのうろこが、ぼろぼろとはがれ落ちていく…！', 'モルガナの守備力が下がった！'], debuff: { def: 0.7 } },
     ],
-    desc: '水鏡の魔人モルガナの本当のすがた。鏡のうろこをもつ、大きな水の竜。「水がうずをまいている」と、大波の前ぶれ。身を守ろう。水のろうは攻撃すればこわせる。うろこが光ったら、次の番まで呪文をはね返す。雷がよく効き、炎・氷・闇は効きにくい。',
+    desc: '水鏡の魔人モルガナの本当のすがた。鏡のうろこをもつ、大きな水の竜。「水がうずをまいている」と、大波の前触れ。身を守ろう。水のろうは攻撃すればこわせる。うろこが光ったら、次の番まで呪文を跳ね返す。雷がよく効き、炎・氷・闇は効きにくい。',
   },
 };
 

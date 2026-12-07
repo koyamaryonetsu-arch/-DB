@@ -4,9 +4,9 @@
 //   ・物語（今の 部・章・幕と つぎの 目標）／おすすめ（3つまで）／のこって いる こと（しくみごとの 数と 棒）
 //   ・えらぶと くわしい 一覧（のこって いる 物の 名前と 場所）。もどるで もとの 場所に もどる
 //   ・キーボード・ゲームパッド（上下左右・決定・もどる）・タップの どれでも（dom.js の ListMenu）
-import { el, ListMenu, esc } from './dom.js?v=d60d64b3ee65';
-import './r78-shiori-css.js?v=d60d64b3ee65';
-import { shioriOf, trackCount, trackRate } from '../../shared/world/shiori.js?v=d60d64b3ee65';
+import { el, ListMenu, esc } from './dom.js?v=5fb965d8d3bd';
+import './r78-shiori-css.js?v=5fb965d8d3bd';
+import { shioriOf, trackCount, trackRate } from '../../shared/world/shiori.js?v=5fb965d8d3bd';
 
 const NL = (s) => esc(s).replace(/\n/g, '<br>');
 const whereHtml = (w) => (w ? `<div class="sh-where">${esc(w)}</div>` : '');
@@ -25,7 +25,7 @@ function storyHtml(st) {
 }
 
 function recHtml(r) {
-  const tag = r.kind === 'story' ? '物語' : 'より道';
+  const tag = r.kind === 'story' ? '物語' : '寄り道';
   return `<span class="sh-rec-tag">${tag}</span><span class="sh-rec-text">${esc(r.text)}</span>${whereHtml(r.where)}`;
 }
 
@@ -135,10 +135,10 @@ export function openShiori(menu) {
         if (t2) top.append(el('div', { class: 'sh-note', text: t2 }));
         if (st.objective) top.append(el('div', { class: 'sh-note', text: `つぎの目標：${st.objective}` }));
         if (st.where) top.append(el('div', { class: 'sh-where', text: `場所：${st.where}` }));
-        if (st.hint) top.append(el('div', { class: 'sh-hint', text: `仲間のひとこと：${st.hint}` }));
+        if (st.hint) top.append(el('div', { class: 'sh-hint', text: `仲間の一言：${st.hint}` }));
         // 第80回 E班: ボスに 負けた 時に 出た ヒント（勝つと 消える）
         for (const b of st.bossHints || []) b.hints.forEach((h, i) => top.append(el('div', { class: 'sh-hint', text: `ボスのヒント${i + 1}：${h}` })));
-        if (st.end) top.append(el('div', { class: 'sh-note', text: '物語の続きは、アップデートを待とう。それまでは、より道やいらいを楽しもう！' }));
+        if (st.end) top.append(el('div', { class: 'sh-note', text: '物語の続きは、アップデートを待とう。それまでは、寄り道やいらいを楽しもう！' }));
       } else {
         const t = data.tracks.find((x) => x.id === go);
         if (!t) return showMain();

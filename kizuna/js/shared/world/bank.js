@@ -3,9 +3,9 @@
 // c.bank = { gold, items: [{ id, n }] } … ない ときも ある（はじめて 預けた ときに できる）
 // ・どこの 預かり所でも おなじ 中み（キャラごと）
 // ・全滅すると 持っている お金が 半分に なる（はしたは 切りすて）。預けた お金は へらない
-import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
-import { BANKS, BANK_GOLD_MAX, BANK_KINDS, BANK_STACK } from '../data/facilities.js?v=d60d64b3ee65';
-import { addItem, removeItem, itemCount } from '../stats.js?v=d60d64b3ee65';
+import { ITEMS } from '../data/items.js?v=5fb965d8d3bd';
+import { BANKS, BANK_GOLD_MAX, BANK_KINDS, BANK_STACK } from '../data/facilities.js?v=5fb965d8d3bd';
+import { addItem, removeItem, itemCount } from '../stats.js?v=5fb965d8d3bd';
 
 // ふくろに 入る 1しゅるいの 数（stats.js の addItem と おなじ）
 export const BAG_STACK = 99;
@@ -94,7 +94,7 @@ export function bankAction(world, s, msg, reply) {
       if (!it || !cur) return reply(false, 'それはお預かりしていないようですね。');
       if (qty <= 0) return reply(false, 'いくつ引き出しますか？');
       if (qty > cur) return reply(false, `${it.name}は、${cur}個しかお預かりしていません。`);
-      if (itemCount(c, msg.id) + qty > BAG_STACK) return reply(false, `${it.name}は、ふくろに${BAG_STACK}個までしか入りません。`);
+      if (itemCount(c, msg.id) + qty > BAG_STACK) return reply(false, `${it.name}は、袋に${BAG_STACK}個までしか入りません。`);
       const b = bankOf(c);
       const e = b.items.find((x) => x.id === msg.id);
       e.n -= qty;

@@ -49,7 +49,7 @@ export const PHANTOM_ABILITIES_C = {
   co_kaji: {
     name: '宇宙の家事全力', kana: 'うちゅうのかじぜんりょく', kind: 'skill', job: 'cosmic_okan', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.35, dur: 45 },
-    desc: 'せんたくもそうじも料理も、光の速さで終わらせる。仲間全員の攻撃力・守備力・素早さが上がる。', cast: '{a}は、宇宙一の速さで家事を終わらせた！', anim: 'buff',
+    desc: 'せんたくも掃除も料理も、光の速さで終わらせる。仲間全員の攻撃力・守備力・素早さが上がる。', cast: '{a}は、宇宙一の速さで家事を終わらせた！', anim: 'buff',
   },
   cosmic_okan_sig: {
     name: '宇宙一のカミナリ', kana: 'うちゅういちのかみなり', kind: 'skill', job: 'cosmic_okan', mp: 46, target: 'enemies',
@@ -73,30 +73,30 @@ export const PHANTOM_ABILITIES_C = {
   cc_tsukurikae: {
     name: '装備つくりかえ', kana: 'そうびつくりかえ', kind: 'skill', job: 'chaos_creator', mp: 18, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [60, 75], thr: 50 }, { type: 'regear', mult: 1.4 }] },
-    desc: '仲間全員の装備を、その場で新しく作りかえる。それぞれ、何かの力が大きく上がる（何が上がるかは運しだい）。キズも少し回復する。', cast: '{a}「古いものはこわして…新しく作る！」', anim: 'buff',
+    desc: '仲間全員の装備を、その場で新しく作り替える。それぞれ、何かの力が大きく上がる（何が上がるかは運しだい）。キズも少し回復する。', cast: '{a}「古いものはこわして…新しく作る！」', anim: 'buff',
   },
   cc_kowashite: {
     name: 'こわしてつくる', kana: 'こわしてつくる', kind: 'skill', job: 'chaos_creator', mp: 20, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.5 }, { type: 'regear', target: 'self', mult: 1.3 }] },
-    desc: '敵全体をこぶしでこわし、そのかけらで自分の装備を作りかえる。敵全体にダメージ。自分の何かの力が上がる。', cast: '{a}「こわれた物は、作りなおせばいい」', anim: 'hit_all',
+    desc: '敵全体をこぶしでこわし、そのかけらで自分の装備を作り替える。敵全体にダメージ。自分の何かの力が上がる。', cast: '{a}「こわれた物は、作り直せばいい」', anim: 'hit_all',
   },
   cc_mu: {
     name: '無にかえす光', kana: 'むにかえすひかり', kind: 'skill', job: 'chaos_creator', mp: 26, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'void', base: [175, 205], thr: 80 }, { type: 'erase', below: 0.2 }] },
-    desc: '何もかもを消す、まっ白な光。敵全体に消滅のダメージ。HPが2わりより少なくなった敵は、消えてしまう（ボスとメタルは消えない）。', cast: '{a}「すべて、最初からやりなおしだ」', anim: 'void',
+    desc: '何もかもを消す、真っ白な光。敵全体に消滅のダメージ。HPが2わりより少なくなった敵は、消えてしまう（ボスとメタルは消えない）。', cast: '{a}「すべて、最初からやりなおしだ」', anim: 'void',
   },
   cc_sagyoudai: {
     name: '創造神の作業台', kana: 'そうぞうしんのさぎょうだい', kind: 'skill', job: 'chaos_creator', mp: 26, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [150, 175], thr: 60 }, { type: 'regear', mult: 1.35 }] },
-    desc: '大きな作業台で、仲間の体と装備をまとめて作りなおす。仲間全員のHPを大きく回復して、それぞれの装備も新しくなる。', cast: '{a}は、光る作業台の前で、カンカンとつちをふるった！', anim: 'heal2',
+    desc: '大きな作業台で、仲間の体と装備をまとめて作り直す。仲間全員のHPを大きく回復して、それぞれの装備も新しくなる。', cast: '{a}は、光る作業台の前で、カンカンとつちをふるった！', anim: 'heal2',
   },
   cc_dama: {
-    name: 'はかいと創造の玉', kana: 'はかいとそうぞうのたま', kind: 'skill', job: 'chaos_creator', mp: 30, target: 'enemies',
+    name: '破壊と創造の玉', kana: 'はかいとそうぞうのたま', kind: 'skill', job: 'chaos_creator', mp: 30, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [240, 280], thr: 90 },
-    desc: 'すべてをこわし、そのあとに新しい星を生む、ふしぎな玉。敵全体に炎の大ダメージ。', cast: '{a}の手の上で、こわす力と作る力が1つの玉になった！', anim: 'fire3',
+    desc: 'すべてをこわし、そのあとに新しい星を生む、不思議な玉。敵全体に炎の大ダメージ。', cast: '{a}の手の上で、こわす力と作る力が1つの玉になった！', anim: 'fire3',
   },
   cc_rule: {
-    name: '世界のルール書きかえ', kana: 'せかいのるーるかきかえ', kind: 'skill', job: 'chaos_creator', mp: 24, target: 'enemies', role: 'sup',
+    name: '世界のルール書き換え', kana: 'せかいのるーるかきかえ', kind: 'skill', job: 'chaos_creator', mp: 24, target: 'enemies', role: 'sup',
     effect: {
       type: 'multi',
       parts: [
@@ -105,10 +105,10 @@ export const PHANTOM_ABILITIES_C = {
         { type: 'debuff', stat: 'atk', mult: 0.8, dur: 40, chance: 0.85 },
       ],
     },
-    desc: '世界のルールを書きかえる。敵全体の強くなる効果を消して、守備力と攻撃力も下げる。', cast: '{a}は、世界の決まりを書きかえた！', anim: 'debuff',
+    desc: '世界のルールを書き換える。敵全体の強くなる効果を消して、守備力と攻撃力も下げる。', cast: '{a}は、世界の決まりを書き換えた！', anim: 'debuff',
   },
   chaos_creator_sig: {
-    name: 'はかいと創造のビッグバン', kana: 'はかいとそうぞうのびっぐばん', kind: 'skill', job: 'chaos_creator', mp: 48, target: 'enemies', spellLike: true,
+    name: '破壊と創造のビッグバン', kana: 'はかいとそうぞうのびっぐばん', kind: 'skill', job: 'chaos_creator', mp: 48, target: 'enemies', spellLike: true,
     effect: {
       type: 'multi',
       parts: [
@@ -117,7 +117,7 @@ export const PHANTOM_ABILITIES_C = {
         { type: 'regear', target: 'allies', mult: 1.4 },
       ],
     },
-    desc: '世界をいちどこわして、新しく作りなおす、はかいと創造の神の最強の技。敵全体に消滅の大ダメージ。弱った敵は消えてしまい（ボスとメタルは消えない）、仲間全員の装備も新しく作りかわる。', cast: '{a}「はかい…そして、創造！」まっ白な光の中で、新しい世界が生まれた！', anim: 'void',
+    desc: '世界をいちどこわして、新しく作り直す、破壊と創造の神の最強の技。敵全体に消滅の大ダメージ。弱った敵は消えてしまい（ボスとメタルは消えない）、仲間全員の装備も新しく作りかわる。', cast: '{a}「破壊…そして、創造！」真っ白な光の中で、新しい世界が生まれた！', anim: 'void',
   },
 
   // ───────────── 夢のスタジアム鉄道（京急の社長＋野球界の殿堂入り） ─────────────
@@ -156,7 +156,7 @@ export const PHANTOM_ABILITIES_C = {
         { type: 'crowd', target: 'self', add: 1 },
       ],
     },
-    desc: '通過する電車のかげにかくれて、魔球が消える。敵1体に大ダメージ。止まることもある。観客が多いほど強く、観客もふえる。', cast: '電車が通りすぎると…球が消えた！？', anim: 'ball',
+    desc: '通過する電車のかげにかくれて、魔球が消える。敵1体に大ダメージ。止まることもある。観客が多いほど強く、観客もふえる。', cast: '電車が通り過ぎると…球が消えた！？', anim: 'ball',
   },
   ds_lucky7: {
     name: 'ラッキーセブン', kana: 'らっきーせぶん', kind: 'skill', job: 'dream_stadium', mp: 26, target: 'allies', role: 'sup',
@@ -168,12 +168,12 @@ export const PHANTOM_ABILITIES_C = {
         { type: 'crowd', target: 'self', add: 2 },
       ],
     },
-    desc: 'ラッキーセブンの7回、風船がいっせいに空へ。仲間全員のHPを回復して、すぐ動けるようにする。観客も大きくふえる。', cast: 'ラッキーセブン！色とりどりの風船が空にまい上がった！', anim: 'warcry',
+    desc: 'ラッキーセブンの7回、風船が一斉に空へ。仲間全員のHPを回復して、すぐ動けるようにする。観客も大きくふえる。', cast: 'ラッキーセブン！色とりどりの風船が空に舞い上がった！', anim: 'warcry',
   },
   dream_stadium_sig: {
     name: '満員御礼スタジアム特急', kana: 'まんいんおんれいすたじあむとっきゅう', kind: 'skill', job: 'dream_stadium', mp: 46, target: 'enemies', crowd: 0.12,
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 3.2, ignoreDef: 0.3 }, { type: 'phys', mult: 0.7, hits: 4, random: true, ignoreDef: 0.3 }, { type: 'crowd', target: 'self', spend: true }] },
-    desc: '満員の観客電車が、スタジアムごと敵につっこむ、夢のスタジアム鉄道の最強の技。敵全体に大ダメージ。さらに、敵にランダムで4回、追いうちをかける。守りの固い敵にもよく効き、観客が多いほどとても強い（観客はみんな帰っていく）。', cast: '{a}「満員御礼！スタジアムごと、出発進行！」', anim: 'train',
+    desc: '満員の観客電車が、スタジアムごと敵につっこむ、夢のスタジアム鉄道の最強の技。敵全体に大ダメージ。さらに、敵にランダムで4回、追い打ちをかける。守りの固い敵にもよく効き、観客が多いほどとても強い（観客はみんな帰っていく）。', cast: '{a}「満員御礼！スタジアムごと、出発進行！」', anim: 'train',
   },
 
   // ───────────── 天候の神（天候をあやつる者＋天地雷鳴士） ─────────────
@@ -198,19 +198,19 @@ export const PHANTOM_ABILITIES_C = {
     desc: 'ぎらぎらの太陽を、敵の上にもう1つ作る。敵全体に炎の大ダメージ。晴れの日はもっと強い。', cast: '{a}「太陽よ、もう1つ！」', anim: 'fire3',
   },
   wg_gouu: {
-    name: '天の大ごう雨', kana: 'てんのだいごうう', kind: 'skill', job: 'weather_god', mp: 22, target: 'enemies', weather: 'rain',
+    name: '天の大豪雨', kana: 'てんのだいごうう', kind: 'skill', job: 'weather_god', mp: 22, target: 'enemies', weather: 'rain',
     effect: { type: 'magic', element: 'water', base: [170, 200], thr: 75 },
-    desc: 'たきのような大雨で、敵全体をおし流す。水の大ダメージ。雨の日はもっと強い。', cast: '{a}の合図で、空からたきのような雨が！', anim: 'water',
+    desc: 'たきのような大雨で、敵全体を押し流す。水の大ダメージ。雨の日はもっと強い。', cast: '{a}の合図で、空からたきのような雨が！', anim: 'water',
   },
   wg_raitei: {
     name: '天のいかずち', kana: 'てんのいかずち', kind: 'skill', job: 'weather_god', mp: 24, target: 'enemy', weather: 'thunder',
     effect: { type: 'magic', element: 'bolt', base: [290, 330], thr: 85 },
-    desc: '天のいちばん高い所から、ふとい雷を1本落とす。敵1体に雷のとても大きなダメージ。かみなりの日はもっと強い。', cast: '{a}「天のいかずちよ！」', anim: 'bolt2',
+    desc: '天の一番高い所から、ふとい雷を1本落とす。敵1体に雷のとても大きなダメージ。かみなりの日はもっと強い。', cast: '{a}「天のいかずちよ！」', anim: 'bolt2',
   },
   wg_niji: {
-    name: 'にじのかけ橋', kana: 'にじのかけはし', kind: 'skill', job: 'weather_god', mp: 28, target: 'allies', role: 'heal',
+    name: 'にじの架け橋', kana: 'にじのかけはし', kind: 'skill', job: 'weather_god', mp: 28, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [150, 180], thr: 70 }, { type: 'cure', statuses: STATUS_ALL }, { type: 'buff', stat: 'def', mult: 1.3, dur: 40 }] },
-    desc: '空に大きなにじをかける。仲間全員のHPを大きく回復して、悪いじょうたいを治し、守備力も上がる。', cast: '空に、7色のにじのかけ橋がかかった！', anim: 'heal_ring',
+    desc: '空に大きなにじをかける。仲間全員のHPを大きく回復して、悪いじょうたいを治し、守備力も上がる。', cast: '空に、7色のにじの架け橋がかかった！', anim: 'heal_ring',
   },
   weather_god_sig: {
     name: '天候反転', kana: 'てんこうはんてん', kind: 'skill', job: 'weather_god', mp: 48, target: 'enemies', spellLike: true,
@@ -221,6 +221,6 @@ export const PHANTOM_ABILITIES_C = {
         { type: 'weatherStrike', base: [200, 235], thr: 100, turns: 14, first: 'thunder' },
       ],
     },
-    desc: '空をひっくり返して、天気を思いのままにかえる、天候の神の最強の技。敵全体に光と天気の力の大ダメージ。敵の天気なら、うばいとって強さを入れかえる。晴れ→雨→かみなりの順にかわる。', cast: '{a}「空よ、ひっくり返れ！」', anim: 'meteor',
+    desc: '空をひっくり返して、天気を思いのままにかえる、天候の神の最強の技。敵全体に光と天気の力の大ダメージ。敵の天気なら、うばいとって強さを入れ替える。晴れ→雨→かみなりの順にかわる。', cast: '{a}「空よ、ひっくり返れ！」', anim: 'meteor',
   },
 };

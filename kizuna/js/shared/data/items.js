@@ -8,60 +8,60 @@
 // unique: 1人 1つの 品（ボスが 落とす 物）。データを 合わせる ときに ふえすぎない
 // rarity: レア度 0〜5（★の 数。items-rare.js の assignRarity が つける。店の 品は 0）
 
-import { ITEMS_CH2 } from './items-ch2.js?v=d60d64b3ee65';
-import { ITEMS_TM } from './items-tm.js?v=d60d64b3ee65';
-import { NIGHT_ITEMS, NIGHT_ITEM_KANA } from './night.js?v=d60d64b3ee65';
-import { SKY_ITEMS, SKY_ITEM_KANA } from './sky.js?v=d60d64b3ee65';
-import { ITEMS_FORGE, FORGE_KANA, addUpgradeItems } from './items-forge.js?v=d60d64b3ee65';
-import { ITEMS_CASINO, CASINO_KANA } from './items-casino.js?v=d60d64b3ee65';
-import { RARE_ITEMS, RARE_ITEM_KANA } from './monsters-rare.js?v=d60d64b3ee65';
-import { ESCAPE_ITEMS, ESCAPE_KANA } from './escape.js?v=d60d64b3ee65';
-import { ITEMS_CH3, CH3_ITEM_KANA } from './items-ch3.js?v=d60d64b3ee65';
-import { ITEMS_CH4, CH4_ITEM_KANA } from './items-ch4.js?v=d60d64b3ee65';
-import { ITEMS_TEMPLE, TEMPLE_ITEM_KANA } from './items-temple.js?v=d60d64b3ee65';
-import { ITEMS_LAB, LAB_ITEM_KANA } from './items-lab.js?v=d60d64b3ee65';
-import { ITEMS_TOWER, TOWER_ITEM_KANA } from './items-tower.js?v=d60d64b3ee65';
-import { ITEMS_KUMOI, KUMOI_ITEM_KANA } from './items-kumoi.js?v=d60d64b3ee65';
-import { ITEMS_HOSHIYOMI, HOSHIYOMI_ITEM_KANA } from './items-hoshiyomi.js?v=d60d64b3ee65';
-import { ITEMS_EARTH, EARTH_ITEM_KANA } from './items-earth.js?v=d60d64b3ee65';
-import { ITEMS_FINAL, FINAL_ITEM_KANA } from './items-final.js?v=d60d64b3ee65';
-import { ITEMS_PAST, PAST_ITEM_KANA } from './items-past.js?v=d60d64b3ee65';
-import { ITEMS_ROAD, ROAD_ITEM_KANA } from './items-road.js?v=d60d64b3ee65';
-import { ITEMS_TOKEI, TOKEI_ITEM_KANA } from './items-tokei.js?v=d60d64b3ee65';
-import { ITEMS_TOKEI6, TOKEI6_ITEM_KANA } from './items-tokei6.js?v=d60d64b3ee65';
-import { ITEMS_C7, C7_ITEM_KANA } from './items-c7.js?v=d60d64b3ee65';
-import { ITEMS_C7S, C7S_ITEM_KANA } from './items-c7s.js?v=d60d64b3ee65';
-import { ITEMS_C7I, C7I_ITEM_KANA } from './items-c7i.js?v=d60d64b3ee65';
-import { ITEMS_C8A, C8A_ITEM_KANA } from './items-c8a.js?v=d60d64b3ee65';
-import { ITEMS_C8B, C8B_ITEM_KANA } from './items-c8b.js?v=d60d64b3ee65';
-import { ITEMS_C8C, C8C_ITEM_KANA } from './items-c8c.js?v=d60d64b3ee65';
-import { ITEMS_C8R, C8R_ITEM_KANA } from './items-c8r.js?v=d60d64b3ee65';
-import { ITEMS_C9A, C9A_ITEM_KANA } from './items-c9a.js?v=d60d64b3ee65';
-import { ITEMS_C9B, C9B_ITEM_KANA } from './items-c9b.js?v=d60d64b3ee65';
-import { ITEMS_C9C, C9C_ITEM_KANA } from './items-c9c.js?v=d60d64b3ee65';
-import { ITEMS_C9D, C9D_ITEM_KANA } from './items-c9d.js?v=d60d64b3ee65';
-import { ITEMS_C10A, C10A_ITEM_KANA } from './items-c10a.js?v=d60d64b3ee65';
+import { ITEMS_CH2 } from './items-ch2.js?v=5fb965d8d3bd';
+import { ITEMS_TM } from './items-tm.js?v=5fb965d8d3bd';
+import { NIGHT_ITEMS, NIGHT_ITEM_KANA } from './night.js?v=5fb965d8d3bd';
+import { SKY_ITEMS, SKY_ITEM_KANA } from './sky.js?v=5fb965d8d3bd';
+import { ITEMS_FORGE, FORGE_KANA, addUpgradeItems } from './items-forge.js?v=5fb965d8d3bd';
+import { ITEMS_CASINO, CASINO_KANA } from './items-casino.js?v=5fb965d8d3bd';
+import { RARE_ITEMS, RARE_ITEM_KANA } from './monsters-rare.js?v=5fb965d8d3bd';
+import { ESCAPE_ITEMS, ESCAPE_KANA } from './escape.js?v=5fb965d8d3bd';
+import { ITEMS_CH3, CH3_ITEM_KANA } from './items-ch3.js?v=5fb965d8d3bd';
+import { ITEMS_CH4, CH4_ITEM_KANA } from './items-ch4.js?v=5fb965d8d3bd';
+import { ITEMS_TEMPLE, TEMPLE_ITEM_KANA } from './items-temple.js?v=5fb965d8d3bd';
+import { ITEMS_LAB, LAB_ITEM_KANA } from './items-lab.js?v=5fb965d8d3bd';
+import { ITEMS_TOWER, TOWER_ITEM_KANA } from './items-tower.js?v=5fb965d8d3bd';
+import { ITEMS_KUMOI, KUMOI_ITEM_KANA } from './items-kumoi.js?v=5fb965d8d3bd';
+import { ITEMS_HOSHIYOMI, HOSHIYOMI_ITEM_KANA } from './items-hoshiyomi.js?v=5fb965d8d3bd';
+import { ITEMS_EARTH, EARTH_ITEM_KANA } from './items-earth.js?v=5fb965d8d3bd';
+import { ITEMS_FINAL, FINAL_ITEM_KANA } from './items-final.js?v=5fb965d8d3bd';
+import { ITEMS_PAST, PAST_ITEM_KANA } from './items-past.js?v=5fb965d8d3bd';
+import { ITEMS_ROAD, ROAD_ITEM_KANA } from './items-road.js?v=5fb965d8d3bd';
+import { ITEMS_TOKEI, TOKEI_ITEM_KANA } from './items-tokei.js?v=5fb965d8d3bd';
+import { ITEMS_TOKEI6, TOKEI6_ITEM_KANA } from './items-tokei6.js?v=5fb965d8d3bd';
+import { ITEMS_C7, C7_ITEM_KANA } from './items-c7.js?v=5fb965d8d3bd';
+import { ITEMS_C7S, C7S_ITEM_KANA } from './items-c7s.js?v=5fb965d8d3bd';
+import { ITEMS_C7I, C7I_ITEM_KANA } from './items-c7i.js?v=5fb965d8d3bd';
+import { ITEMS_C8A, C8A_ITEM_KANA } from './items-c8a.js?v=5fb965d8d3bd';
+import { ITEMS_C8B, C8B_ITEM_KANA } from './items-c8b.js?v=5fb965d8d3bd';
+import { ITEMS_C8C, C8C_ITEM_KANA } from './items-c8c.js?v=5fb965d8d3bd';
+import { ITEMS_C8R, C8R_ITEM_KANA } from './items-c8r.js?v=5fb965d8d3bd';
+import { ITEMS_C9A, C9A_ITEM_KANA } from './items-c9a.js?v=5fb965d8d3bd';
+import { ITEMS_C9B, C9B_ITEM_KANA } from './items-c9b.js?v=5fb965d8d3bd';
+import { ITEMS_C9C, C9C_ITEM_KANA } from './items-c9c.js?v=5fb965d8d3bd';
+import { ITEMS_C9D, C9D_ITEM_KANA } from './items-c9d.js?v=5fb965d8d3bd';
+import { ITEMS_C10A, C10A_ITEM_KANA } from './items-c10a.js?v=5fb965d8d3bd';
 // 第95回 B班: 第3部 第2章 第2幕（items-c10b.js）
-import { ITEMS_C10B, C10B_ITEM_KANA } from './items-c10b.js?v=d60d64b3ee65';
+import { ITEMS_C10B, C10B_ITEM_KANA } from './items-c10b.js?v=5fb965d8d3bd';
 // 第97回 B班: 第3部 第2章 第3幕（items-c10c.js）
-import { ITEMS_C10C, C10C_ITEM_KANA } from './items-c10c.js?v=d60d64b3ee65';
+import { ITEMS_C10C, C10C_ITEM_KANA } from './items-c10c.js?v=5fb965d8d3bd';
 // 第99回 B班: 第3部 第2章 第4幕（items-c10d.js）
-import { ITEMS_C10D, C10D_ITEM_KANA } from './items-c10d.js?v=d60d64b3ee65';
+import { ITEMS_C10D, C10D_ITEM_KANA } from './items-c10d.js?v=5fb965d8d3bd';
 // 第101回 B班: 第3部 第3章 第1幕（items-c11a.js）
-import { ITEMS_C11A, C11A_ITEM_KANA } from './items-c11a.js?v=d60d64b3ee65';
+import { ITEMS_C11A, C11A_ITEM_KANA } from './items-c11a.js?v=5fb965d8d3bd';
 // 第102回 B班: 第3部 第3章 第2幕（items-c11b.js）
-import { ITEMS_C11B, C11B_ITEM_KANA } from './items-c11b.js?v=d60d64b3ee65';
+import { ITEMS_C11B, C11B_ITEM_KANA } from './items-c11b.js?v=5fb965d8d3bd';
 // 第103回 B班: 第3部 第3章 第3幕（items-c11c.js）
-import { ITEMS_C11C, C11C_ITEM_KANA } from './items-c11c.js?v=d60d64b3ee65';
+import { ITEMS_C11C, C11C_ITEM_KANA } from './items-c11c.js?v=5fb965d8d3bd';
 // 第104回 B班: 第3部 第3章 第4幕（items-c11d.js）
-import { ITEMS_C11D, C11D_ITEM_KANA } from './items-c11d.js?v=d60d64b3ee65';
-import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js?v=d60d64b3ee65';
+import { ITEMS_C11D, C11D_ITEM_KANA } from './items-c11d.js?v=5fb965d8d3bd';
+import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js?v=5fb965d8d3bd';
 // 第37回 A: サファラ闘技場の ごほうび
-import { ITEMS_ARENA, ARENA_ITEM_KANA } from './items-arena.js?v=d60d64b3ee65';
-import { POWDER_ITEMS, POWDER_KANA } from './friend-powder.js?v=d60d64b3ee65';
-import { FIELD27_ITEMS, FIELD27_KANA } from './abilities-field27.js?v=d60d64b3ee65';
-import { RARE_GEAR, RARE_GEAR_KANA, assignRarity } from './items-rare.js?v=d60d64b3ee65';
-import { applyGearLooks } from './gear-looks.js?v=d60d64b3ee65';
+import { ITEMS_ARENA, ARENA_ITEM_KANA } from './items-arena.js?v=5fb965d8d3bd';
+import { POWDER_ITEMS, POWDER_KANA } from './friend-powder.js?v=5fb965d8d3bd';
+import { FIELD27_ITEMS, FIELD27_KANA } from './abilities-field27.js?v=5fb965d8d3bd';
+import { RARE_GEAR, RARE_GEAR_KANA, assignRarity } from './items-rare.js?v=5fb965d8d3bd';
+import { applyGearLooks } from './gear-looks.js?v=5fb965d8d3bd';
 
 export const ITEMS = {
   // ───── つかう どうぐ ─────
@@ -155,55 +155,55 @@ export const ITEMS = {
   thorn_whip: { name: '茨のムチ', type: 'weapon', rank: 3, cat: 'whip', atk: 18, price: 460, desc: 'トゲの付いたムチ。' },
   flame_whip: { name: '炎のムチ', type: 'weapon', rank: 3, star: true, cat: 'whip', atk: 22, bonus: { mag: 4 }, price: 0, sell: 520, desc: '炎をまとったムチ。ランプの精がごくまれに持っている。' },
   feather_fan: { name: '羽のおうぎ', type: 'weapon', rank: 1, cat: 'fan', atk: 7, bonus: { agi: 3 }, price: 70, desc: '軽い羽のおうぎ。' },
-  dancer_fan: { name: 'おどり子のおうぎ', type: 'weapon', rank: 3, cat: 'fan', atk: 14, bonus: { agi: 5 }, price: 360, desc: 'おどり子が使う美しいおうぎ。' },
+  dancer_fan: { name: '踊り子のおうぎ', type: 'weapon', rank: 3, cat: 'fan', atk: 14, bonus: { agi: 5 }, price: 360, desc: '踊り子が使う美しいおうぎ。' },
   // 新しい 職業の ぶき
-  harisen: { name: 'ハリセン', type: 'weapon', rank: 1, cat: 'fan', atk: 5, bonus: { agi: 2 }, price: 40, desc: '紙でできたおうぎ。たたくといい音がする。遊び人のあいぼう。' },
-  signal_flag: { name: '手旗', type: 'weapon', rank: 1, cat: 'fan', atk: 6, bonus: { def: 2 }, price: 50, desc: '合図に使う旗。鉄道員のあいぼう。' },
+  harisen: { name: 'ハリセン', type: 'weapon', rank: 1, cat: 'fan', atk: 5, bonus: { agi: 2 }, price: 40, desc: '紙でできたおうぎ。たたくといい音がする。遊び人の相棒。' },
+  signal_flag: { name: '手旗', type: 'weapon', rank: 1, cat: 'fan', atk: 6, bonus: { def: 2 }, price: 50, desc: '合図に使う旗。鉄道員の相棒。' },
   ballpen: { name: 'ボールペン', type: 'weapon', rank: 1, cat: 'dagger', atk: 6, bonus: { mag: 2 }, price: 30, desc: '会社員には、なくてはならない道具。ペンは剣よりも強し？' },
   penlight: { name: 'ペンライト', type: 'weapon', rank: 2, cat: 'staff', atk: 7, bonus: { heal: 5, agi: 2 }, price: 160, desc: 'キラキラ光るライト。ふると仲間が元気になる。' },
   wood_bat: { name: '木のバット', type: 'weapon', rank: 1, cat: 'bat', atk: 8, price: 60, desc: '木でできたバット。よくしなる。' },
   bamboo_bat: { name: '竹のバット', type: 'weapon', rank: 2, cat: 'bat', atk: 13, price: 170, desc: '竹を何まいも重ねたバット。軽くてふりやすい。' },
   metal_bat: { name: '金属バット', type: 'weapon', rank: 3, cat: 'bat', atk: 19, price: 380, desc: 'カキーンといい音がするバット。' },
   legend_bat: { name: 'ホームランバット', type: 'weapon', rank: 4, cat: 'bat', atk: 31, bonus: { agi: 3 }, price: 1300, desc: '海の男たちが使う、よく飛ぶバット。当たれば場外ホームラン！' },
-  katana: { name: '刀', type: 'weapon', rank: 3, cat: 'sword', atk: 24, bonus: { agi: 2 }, price: 760, desc: 'よく切れる刀。サムライのたましい。' },
+  katana: { name: '刀', type: 'weapon', rank: 3, cat: 'sword', atk: 24, bonus: { agi: 2 }, price: 760, desc: 'よく切れる刀。サムライの魂。' },
   // 料理・仕事・お笑いの 職業の ぶき（2026年10月）
-  kitchen_knife: { name: '包丁', type: 'weapon', rank: 1, cat: 'dagger', atk: 9, bonus: { heal: 2 }, price: 80, desc: 'よく切れる包丁。料理人のあいぼう。' },
+  kitchen_knife: { name: '包丁', type: 'weapon', rank: 1, cat: 'dagger', atk: 9, bonus: { heal: 2 }, price: 80, desc: 'よく切れる包丁。料理人の相棒。' },
   ladle: { name: 'おたま', type: 'weapon', rank: 1, cat: 'staff', atk: 5, bonus: { heal: 5 }, price: 50, desc: 'スープをすくうおたま。料理人の大切な道具。' },
   mop: { name: 'モップ', type: 'weapon', rank: 1, cat: 'staff', atk: 6, bonus: { agi: 2 }, price: 40, desc: 'ゆかをぴかぴかにするモップ。アルバイトのあいぼう。' },
   frying_pan: { name: 'フライパン', type: 'weapon', rank: 2, cat: 'axe', atk: 15, bonus: { def: 2 }, price: 220, desc: 'ふりまわすと「カーン！」といい音がするフライパン。' },
   deck_brush: { name: 'デッキブラシ', type: 'weapon', rank: 3, cat: 'staff', atk: 11, bonus: { agi: 3, def: 2 }, price: 400, desc: '長い手の付いた、じょうぶなブラシ。' },
-  whisk: { name: 'あわだて器', type: 'weapon', rank: 3, cat: 'fan', atk: 15, bonus: { agi: 4, heal: 4 }, price: 480, desc: 'クリームをあわだてる道具。パティシエのあいぼう。' },
-  center_mic: { name: 'センターマイク', type: 'weapon', rank: 3, cat: 'staff', atk: 11, bonus: { mag: 6, agi: 2 }, price: 450, desc: 'まんざいのまん中に立つマイク。お笑い芸人のあいぼう。' },
+  whisk: { name: 'あわだて器', type: 'weapon', rank: 3, cat: 'fan', atk: 15, bonus: { agi: 4, heal: 4 }, price: 480, desc: 'クリームをあわだてる道具。パティシエの相棒。' },
+  center_mic: { name: 'センターマイク', type: 'weapon', rank: 3, cat: 'staff', atk: 11, bonus: { mag: 6, agi: 2 }, price: 450, desc: 'まんざいの真ん中に立つマイク。お笑い芸人の相棒。' },
   chinese_wok: { name: '中華なべ', type: 'weapon', rank: 4, cat: 'axe', atk: 30, bonus: { def: 4 }, price: 1400, desc: '大きな鉄のなべ。重いが、たてにもなる。' },
   gold_mic: { name: '金のマイク', type: 'weapon', rank: 5, cat: 'staff', atk: 16, bonus: { mag: 14, agi: 4 }, price: 2400, desc: '金色にかがやくマイク。話すとみんなが聞き入る。' },
-  chef_knife: { name: '三ツ星の包丁', type: 'weapon', rank: 6, cat: 'dagger', atk: 36, bonus: { agi: 3, heal: 8 }, price: 3600, desc: '世界一のシェフが使う包丁。金色の手もとがかがやく。' },
+  chef_knife: { name: '三ツ星の包丁', type: 'weapon', rank: 6, cat: 'dagger', atk: 36, bonus: { agi: 3, heal: 8 }, price: 3600, desc: '世界一のシェフが使う包丁。金色の手元がかがやく。' },
   // ニート・ユーチューバー・ゲーマー・サイヤ人・中二病・設備屋・ゴム人間などの 道具（2026年10月 第21回）
-  pillow: { name: 'まくら', type: 'weapon', rank: 1, cat: 'fan', atk: 4, bonus: { heal: 3, hp: 5 }, price: 30, desc: 'ふかふかのまくら。投げてよし、ねてよし。ニートのあいぼう。' },
-  selfie_stick: { name: '自どり棒', type: 'weapon', rank: 1, cat: 'staff', atk: 6, bonus: { mag: 2 }, price: 60, desc: 'スマホをつけてのばす棒。ユーチューバーのあいぼう。' },
-  game_controller: { name: 'ゲームのコントローラー', type: 'weapon', rank: 1, cat: 'boomerang', atk: 4, bonus: { agi: 3 }, price: 100, desc: 'コードの付いたコントローラー。ふり回して投げると、敵全体に当たる。ゲーマーのあいぼう。' },
+  pillow: { name: 'まくら', type: 'weapon', rank: 1, cat: 'fan', atk: 4, bonus: { heal: 3, hp: 5 }, price: 30, desc: 'ふかふかのまくら。投げてよし、ねてよし。ニートの相棒。' },
+  selfie_stick: { name: '自どり棒', type: 'weapon', rank: 1, cat: 'staff', atk: 6, bonus: { mag: 2 }, price: 60, desc: 'スマホをつけてのばす棒。ユーチューバーの相棒。' },
+  game_controller: { name: 'ゲームのコントローラー', type: 'weapon', rank: 1, cat: 'boomerang', atk: 4, bonus: { agi: 3 }, price: 100, desc: 'コードの付いたコントローラー。振り回して投げると、敵全体に当たる。ゲーマーの相棒。' },
   battle_suit: { name: 'サイヤ人の戦闘服', type: 'armor', rank: 1, armorType: 'gi', def: 6, bonus: { agi: 1 }, price: 120, desc: 'かたの部分がじょうぶな、よくのびる戦闘服。サイヤ人の正装。' },
-  chuuni_bokken: { name: 'ふう印の木刀', type: 'weapon', rank: 2, cat: 'sword', atk: 13, bonus: { mag: 4 }, price: 260, desc: 'ふう印の紙と包帯をまいた木刀。本人いわく、やみの力がふう印されている。' },
+  chuuni_bokken: { name: '封印の木刀', type: 'weapon', rank: 2, cat: 'sword', atk: 13, bonus: { mag: 4 }, price: 260, desc: '封印の紙と包帯をまいた木刀。本人いわく、やみの力が封印されている。' },
   monkey_wrench: { name: 'モンキーレンチ', type: 'weapon', rank: 3, cat: 'axe', atk: 22, bonus: { def: 2 }, price: 520, desc: 'ねじの大きさに合わせて口が開く、仕事道具のレンチ。' },
-  gaming_keyboard: { name: 'ゲーミングキーボード', type: 'weapon', rank: 4, cat: 'axe', atk: 28, bonus: { agi: 5 }, price: 1300, desc: 'にじ色に光るキーボード。ふり回すと、キーが飛び散る。' },
+  gaming_keyboard: { name: 'ゲーミングキーボード', type: 'weapon', rank: 4, cat: 'axe', atk: 28, bonus: { agi: 5 }, price: 1300, desc: 'にじ色に光るキーボード。振り回すと、キーが飛び散る。' },
   gold_button: { name: '金の記念たて', type: 'shield', rank: 5, def: 18, bonus: { mag: 4, heal: 4 }, price: 1800, desc: '登録者100万人の記念にもらった、金色にかがやくたて。' },
-  straw_hat: { name: '麦わらぼうし', type: 'head', rank: 4, def: 6, bonus: { agi: 3, hp: 10 }, price: 600, desc: '赤いリボンの麦わらぼうし。かぶると、なぜか元気がわいてくる。だれでも装備できる。' },
+  straw_hat: { name: '麦わら帽子', type: 'head', rank: 4, def: 6, bonus: { agi: 3, hp: 10 }, price: 600, desc: '赤いリボンの麦わら帽子。かぶると、なぜか元気がわいてくる。だれでも装備できる。' },
   pipe_wrench: { name: 'パイプレンチ', type: 'weapon', rank: 6, cat: 'axe', atk: 54, bonus: { def: 4 }, price: 3800, desc: '太い配管もがっちりつかむ、赤い大きなレンチ。' },
   dark_feather_staff: { name: '黒い羽根のつえ', type: 'weapon', rank: 6, cat: 'staff', atk: 17, bonus: { mag: 24, agi: 3 }, price: 3400, desc: '黒い羽根とむらさきの宝石のつえ。呪文の力が大きく上がる。' },
   // おかん・最強のおかんの 道具（2026年10月 第22回）
   slipper: { name: 'スリッパ', type: 'weapon', rank: 4, cat: 'fan', atk: 22, bonus: { agi: 4, heal: 2 }, price: 850, desc: 'おかんのピンクのスリッパ。はたくと、スパーンといい音がする。' },
   // 第26回の 職業の 道具（スパイ・少年探てい団・ネコ型ロボット・カッパの はじめの 装備と、きさつ隊・木の葉の忍び・ドラえもんらしい 品）
-  mushimegane: { name: '虫めがね', type: 'weapon', rank: 1, cat: 'staff', atk: 5, bonus: { mag: 3, agi: 1 }, price: 50, desc: '小さな手がかりも見のがさない虫めがね。探てい団のあいぼう。' },
+  mushimegane: { name: '虫眼鏡', type: 'weapon', rank: 1, cat: 'staff', atk: 5, bonus: { mag: 3, agi: 1 }, price: 50, desc: '小さな手掛かりも見逃さない虫眼鏡。探偵団の相棒。' },
   spy_glasses: { name: 'スパイのサングラス', type: 'head', rank: 1, def: 2, bonus: { agi: 3 }, price: 60, desc: '目の動きをかくす、黒いサングラス。スパイには、かかせない品。' },
   kappa_sara: { name: 'カッパのお皿', type: 'head', rank: 1, def: 3, bonus: { hp: 8 }, price: 50, desc: '頭にのせるお皿。いつも水でぬらしておこう。' },
   neko_suzu: { name: 'ネコのすず', type: 'acc', rank: 1, bonus: { hp: 6, agi: 2 }, price: 80, desc: '首につける、金色のすず。チリンといい音がする。' },
   nichirin: { name: '日輪刀', type: 'weapon', rank: 4, cat: 'sword', atk: 30, bonus: { agi: 3 }, price: 1300, desc: '太陽に一番近い山の鉄で作った刀。持ち主によって色が変わる。' },
   kunai: { name: 'クナイ', type: 'weapon', rank: 5, cat: 'dagger', atk: 30, bonus: { agi: 5 }, price: 1700, desc: '忍びが使う、投げてもよし、切ってもよしの小刀。' },
   // 第29回: るろうに剣士の はじめの 装備（刀の はが 反対がわに ついた 刀。「刃」は 習わない 字なので「逆ば刀」）
-  sakabatou: { name: '逆ば刀', type: 'weapon', rank: 1, cat: 'sword', atk: 7, bonus: { agi: 2 }, price: 90, desc: '刀のはが、反対がわについたふしぎな刀。切れないけれど、悪いやつはしっかりこらしめる。' },
+  sakabatou: { name: '逆ば刀', type: 'weapon', rank: 1, cat: 'sword', atk: 7, bonus: { agi: 2 }, price: 90, desc: '刀のはが、反対側についたふしぎな刀。切れないけれど、悪いやつはしっかりこらしめる。' },
   takecopter: { name: 'タケコプター', type: 'acc', rank: 5, bonus: { agi: 12, def: 2 }, price: 1900, desc: '頭につける小さなプロペラ。体が軽くなって、素早く動ける。' },
   leopard_shirt: { name: 'ヒョウがらの服', type: 'armor', rank: 5, armorType: 'cloth', def: 21, bonus: { agi: 3, hp: 15 }, price: 1600, desc: 'ヒョウがらの、はでな服。着ると、なぜか強気になれる。' },
   // ブーメラン（ふつうの 攻撃で 敵全体に 当たる。何体にも 当たる ぶん、同じ ランクの 剣より 攻撃力は 低い）
-  wood_boomerang: { name: '木のブーメラン', type: 'weapon', rank: 1, cat: 'boomerang', atk: 5, price: 120, upMat: 'wind_feather', desc: '投げると敵全体に当たって、手もとにもどってくる木のブーメラン。' },
+  wood_boomerang: { name: '木のブーメラン', type: 'weapon', rank: 1, cat: 'boomerang', atk: 5, price: 120, upMat: 'wind_feather', desc: '投げると敵全体に当たって、手元にもどってくる木のブーメラン。' },
   iron_boomerang: { name: '鉄のブーメラン', type: 'weapon', rank: 3, cat: 'boomerang', atk: 13, price: 620, desc: '重みのある鉄のブーメラン。敵全体をなぎはらって、もどってくる。' },
   silver_boomerang: { name: '銀のブーメラン', type: 'weapon', rank: 4, cat: 'boomerang', atk: 19, price: 1250, desc: '銀でつくった、よく飛ぶブーメラン。' },
   // はがねの ブーメランは 第3章の 店で 売る（店の 品ぞろえは 第3章で 足す）
@@ -222,7 +222,7 @@ export const ITEMS = {
   holy_robe: { name: '聖なるローブ', type: 'armor', rank: 3, armorType: 'robe', def: 12, bonus: { heal: 6 }, price: 360, desc: 'いやしの力が宿るローブ。' },
   martial_gi: { name: '武道着', type: 'armor', rank: 2, armorType: 'gi', def: 9, bonus: { agi: 2 }, price: 150, desc: '動きやすい武闘家の服。' },
   dragon_gi: { name: '竜の道着', type: 'armor', rank: 3, armorType: 'gi', def: 15, bonus: { agi: 4 }, price: 480, desc: '竜のししゅうがある道着。' },
-  star_mail: { name: '星のよろい', type: 'armor', rank: 3, star: true, armorType: 'cloth', def: 18, bonus: { agi: 3, mag: 3 }, price: 0, sell: 700, desc: '星の布を織りこんだ不思議なよろい。だれでも装備できる。' },
+  star_mail: { name: '星のよろい', type: 'armor', rank: 3, star: true, armorType: 'cloth', def: 18, bonus: { agi: 3, mag: 3 }, price: 0, sell: 700, desc: '星の布を織り込んだ不思議なよろい。だれでも装備できる。' },
 
   // ───── たて ─────
   leather_shield: { name: '皮のたて', type: 'shield', rank: 1, def: 4, price: 50, desc: '皮でできたたて。' },
@@ -244,12 +244,12 @@ export const ITEMS = {
   star_charm: { name: '星のお守り', type: 'acc', rank: 2, bonus: { hp: 10, mp: 5 }, resist: { sleep: 0.5, poison: 0.5 }, price: 0, sell: 200, desc: 'ねむりと毒にかかりにくくなるお守り。' },
   mage_earring: { name: '魔法のイヤリング', type: 'acc', rank: 2, bonus: { mp: 8, mag: 2 }, price: 0, sell: 200, desc: 'MPと魔力が上がるイヤリング。' },
   // ボスが かならず 落とす 物（1人 1つ）
-  forest_necklace: { name: '森の首かざり', type: 'acc', rank: 2, unique: true, bonus: { hp: 15, heal: 4 }, resist: { poison: 0.5 }, price: 0, sell: 150, desc: 'ダークトレントが落とした木の実の首かざり。HPと回復魔力が上がり、毒にかかりにくい。' },
-  rock_bangle: { name: '岩のうでわ', type: 'acc', rank: 3, unique: true, bonus: { def: 6, str: 4 }, price: 0, sell: 250, desc: 'ゴルドーンの体からけずり出したうでわ。力と身の守りが上がる。' },
+  forest_necklace: { name: '森の首飾り', type: 'acc', rank: 2, unique: true, bonus: { hp: 15, heal: 4 }, resist: { poison: 0.5 }, price: 0, sell: 150, desc: 'ダークトレントが落とした木の実の首飾り。HPと回復魔力が上がり、毒にかかりにくい。' },
+  rock_bangle: { name: '岩の腕輪', type: 'acc', rank: 3, unique: true, bonus: { def: 6, str: 4 }, price: 0, sell: 250, desc: 'ゴルドーンの体からけずり出したうでわ。力と身の守りが上がる。' },
 
   // ───── だいじなもの ─────
   star_flower: { name: '星の花', type: 'key', desc: '星見の丘にさく、星の光を吸った花。' },
-  spirit_wood: { name: 'せいれいの木', type: 'key', desc: '森の主からもらった不思議な材木。' },
+  spirit_wood: { name: '精霊の木', type: 'key', desc: '森の主からもらった不思議な材木。' },
   cave_key: { name: '洞窟のカギ', type: 'key', desc: 'なげきの洞窟のおくのとびらを開くカギ。' },
   guardian_stone: { name: '守り星の石', type: 'key', desc: 'ホシフル村を守ってきた星の石。ヒビが入っている。' },
   mike_bell: { name: 'ミケのすず', type: 'key', desc: '迷子のねこミケの首輪に付いていたすず。' },
@@ -258,7 +258,7 @@ Object.assign(ITEMS, ITEMS_CH2, ITEMS_TM);
 // 夜の 品物（night.js）・空の 旅（sky.js）
 Object.assign(ITEMS, NIGHT_ITEMS, SKY_ITEMS);
 // 第6章 Step 1・2（A）の 大事な物: 時の砂時計・星の木のなえ・星のしずく（items-ch6-key.js）
-import { CH6_KEY_ITEMS, CH6_KEY_KANA } from './items-ch6-key.js?v=d60d64b3ee65'; Object.assign(ITEMS, CH6_KEY_ITEMS);
+import { CH6_KEY_ITEMS, CH6_KEY_KANA } from './items-ch6-key.js?v=5fb965d8d3bd'; Object.assign(ITEMS, CH6_KEY_ITEMS);
 // ふしぎなかじの 素材と 作れる 装備（items-forge.js）
 Object.assign(ITEMS, ITEMS_FORGE);
 // カジノの 景品・メダル王の ごほうび（items-casino.js）
@@ -342,31 +342,31 @@ Object.assign(ITEMS, POWDER_ITEMS);
 // 魔物よせの笛（abilities-field27.js）
 Object.assign(ITEMS, FIELD27_ITEMS);
 // 第31回: しあわせのぼうし・こうふくのくつ（items-r31.js）
-import { ITEMS_R31, R31_ITEM_KANA } from './items-r31.js?v=d60d64b3ee65'; Object.assign(ITEMS, ITEMS_R31);
+import { ITEMS_R31, R31_ITEM_KANA } from './items-r31.js?v=5fb965d8d3bd'; Object.assign(ITEMS, ITEMS_R31);
 // 第32回: ひみつのダンジョンの お店だけの 回復薬（items-secret.js）
-import { SD_POTIONS, SD_POTION_KANA } from './items-secret.js?v=d60d64b3ee65'; Object.assign(ITEMS, SD_POTIONS);
+import { SD_POTIONS, SD_POTION_KANA } from './items-secret.js?v=5fb965d8d3bd'; Object.assign(ITEMS, SD_POTIONS);
 // 第31回: レア装備（items-rare.js）と、すべての 装備の レア度（★1〜★5。店の 品は 0）
 Object.assign(ITEMS, RARE_GEAR);
 // 第32回: れん金がまの 品・生まれ変わりの 武器（items-alchemy.js）
-import { ALCHEMY_ITEMS, ALCHEMY_KANA } from './items-alchemy.js?v=d60d64b3ee65'; Object.assign(ITEMS, ALCHEMY_ITEMS);
+import { ALCHEMY_ITEMS, ALCHEMY_KANA } from './items-alchemy.js?v=5fb965d8d3bd'; Object.assign(ITEMS, ALCHEMY_ITEMS);
 // 第33回: 11の 職業の 装備（items-r33.js。店の 品と レア装備）
-import { ITEMS_R33, R33_ITEM_KANA } from './items-r33.js?v=d60d64b3ee65'; Object.assign(ITEMS, ITEMS_R33);
+import { ITEMS_R33, R33_ITEM_KANA } from './items-r33.js?v=5fb965d8d3bd'; Object.assign(ITEMS, ITEMS_R33);
 // 第39回 C・第41回: お仕事いらい板の たのまれごとの ★5の アクセサリーと 大事な物（items-family.js）
-import { FAMILY_ITEMS, FAMILY_ITEM_KANA } from './items-family.js?v=d60d64b3ee65'; Object.assign(ITEMS, FAMILY_ITEMS);
+import { FAMILY_ITEMS, FAMILY_ITEM_KANA } from './items-family.js?v=5fb965d8d3bd'; Object.assign(ITEMS, FAMILY_ITEMS);
 // 第44回（ポケモン P1）: 進化の 石・かわらずのいし・ふしぎないでんし（items-pokemon.js）
-import { POKEMON_ITEMS, POKEMON_ITEM_KANA } from './items-pokemon.js?v=d60d64b3ee65'; Object.assign(ITEMS, POKEMON_ITEMS);
+import { POKEMON_ITEMS, POKEMON_ITEM_KANA } from './items-pokemon.js?v=5fb965d8d3bd'; Object.assign(ITEMS, POKEMON_ITEMS);
 // 第45回（ドラクエふう D1）: 四季のこよみ・竜王のしるし（素材配合の 大事な物。items-dqm.js）
-import { DQM_ITEMS, DQM_ITEM_KANA } from './items-dqm.js?v=d60d64b3ee65'; Object.assign(ITEMS, DQM_ITEMS);
+import { DQM_ITEMS, DQM_ITEM_KANA } from './items-dqm.js?v=5fb965d8d3bd'; Object.assign(ITEMS, DQM_ITEMS);
 // 第53回 D: 色の石（配合で 色ちがいの 子。breed-mix.js）
-import { MIX_ITEMS, MIX_ITEM_KANA } from './breed-mix.js?v=d60d64b3ee65'; Object.assign(ITEMS, MIX_ITEMS);
+import { MIX_ITEMS, MIX_ITEM_KANA } from './breed-mix.js?v=5fb965d8d3bd'; Object.assign(ITEMS, MIX_ITEMS);
 // 第50回 D3: 景品の 品（カジノ・小さなメダル・星のかけら。items-prize-r50.js）
-import { ITEMS_PRIZE_R50, PRIZE_R50_KANA } from './items-prize-r50.js?v=d60d64b3ee65'; Object.assign(ITEMS, ITEMS_PRIZE_R50);
+import { ITEMS_PRIZE_R50, PRIZE_R50_KANA } from './items-prize-r50.js?v=5fb965d8d3bd'; Object.assign(ITEMS, ITEMS_PRIZE_R50);
 // 第65回 D1: かじ屋の ランク6〜10の 装備・れん金の 第6章・第7章の 品（items-craft-r65.js）
-import { ITEMS_CRAFT_R65, CRAFT_R65_KANA } from './items-craft-r65.js?v=d60d64b3ee65'; Object.assign(ITEMS, ITEMS_CRAFT_R65);
+import { ITEMS_CRAFT_R65, CRAFT_R65_KANA } from './items-craft-r65.js?v=5fb965d8d3bd'; Object.assign(ITEMS, ITEMS_CRAFT_R65);
 // 第81回: 全滅で へる お金が 少なく なる アクセサリー（items-r81.js）
-import { ITEMS_R81, R81_ITEM_KANA } from './items-r81.js?v=d60d64b3ee65'; Object.assign(ITEMS, ITEMS_R81);
+import { ITEMS_R81, R81_ITEM_KANA } from './items-r81.js?v=5fb965d8d3bd'; Object.assign(ITEMS, ITEMS_R81);
 // 第88回: 作品を 思い出す 装備（items-r88.js）。伝説の 数字は その 種類の いちばん 強い 品に 合わせる（fitR88Legends。新しい 品は この 行より 上に）
-import { ITEMS_R88, R88_ITEM_KANA, fitR88Legends } from './items-r88.js?v=d60d64b3ee65'; Object.assign(ITEMS, ITEMS_R88); fitR88Legends(ITEMS);
+import { ITEMS_R88, R88_ITEM_KANA, fitR88Legends } from './items-r88.js?v=5fb965d8d3bd'; Object.assign(ITEMS, ITEMS_R88); fitR88Legends(ITEMS);
 assignRarity(ITEMS);
 // 第38回 D: 見た目の 武器と 盾の 形（look。gear-looks.js）
 applyGearLooks(ITEMS);
@@ -385,7 +385,7 @@ export const EQUIP_RANKS = [
   { rank: 2, name: '銅と石', where: '第1章のルミナの町', sword: 12, cloth: 10 },
   { rank: 3, name: '鉄', where: '第1章のルミナの町（森の主を助けたあと）', sword: 20, cloth: 14 },
   { rank: 4, name: '銀と海', where: '第2章のカモメ港', sword: 30, cloth: 17 },
-  { rank: 5, name: 'はがね', where: '第3章の鉱山の町カナトコ（鉱山を取りもどすと品ぞろえがふえる）', sword: 40, cloth: 22 },
+  { rank: 5, name: 'はがね', where: '第3章の鉱山の町カナトコ（鉱山を取り戻すと品ぞろえがふえる）', sword: 40, cloth: 22 },
   { rank: 6, name: '魔法', where: '第4章の王都サファラ', sword: 50, cloth: 27 },
   { rank: 7, name: 'プラチナ', where: '第4章の砂の港ドゥナ（第4章クリアのあと）', sword: 61, cloth: 33 },
   { rank: 8, name: '光', where: '第5章の雲の上の町ハネノ', sword: 72, cloth: 39 },

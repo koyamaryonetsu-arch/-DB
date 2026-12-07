@@ -25,7 +25,7 @@ export const HIRA_R66B_ABILITIES = {
   hi_sm_dynamite: sk('smap', {
     name: 'ダイナマイト', kana: 'だいなまいと', mp: 24, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [130, 155], thr: 75 },
-    desc: 'ばくはつするようなダンスで、ステージがもえ上がる。敵全体に爆発のダメージ。', cast: '{a}のダイナマイトなダンス！', anim: 'blast2',
+    desc: '爆発するようなダンスで、ステージがもえ上がる。敵全体に爆発のダメージ。', cast: '{a}のダイナマイトなダンス！', anim: 'blast2',
   }),
   hi_sm_five: sk('smap', {
     name: '5つのハート', kana: 'いつつのはーと', mp: 24, target: 'allies', role: 'heal',

@@ -21,16 +21,16 @@
 //   小おに … 相談の 間は いちばん 大きい 1回の 攻撃を 1ぴきに 当てる（b.c8bNoPlot … しない）・パニックの 小おにを ねらう・2ひきの HP を
 //     そろえて へらす（HP の 多い ほうを ねらう。b.c8bNoOrder … しない）・大がったいの 前に 身を 守る（b.c6NoGuard）
 //   ハデロス … けいやくの 間は 炎を 当てる（b.c8bNoBurn）・ふん火の 前ぶれに 氷を 当てる（b.c8bNoChill）・大ふん火の 前に 身を 守る（b.c6NoGuard）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { C8_PAIN, C8_PANIC, C8_HADES, HADES_BLUE, HADES_RED, RED_ACTIONS } from './data/monsters-c8b.js?v=d60d64b3ee65';
-import { BUFF_ACTS } from './buff-acts.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { C8_PAIN, C8_PANIC, C8_HADES, HADES_BLUE, HADES_RED, RED_ACTIONS } from './data/monsters-c8b.js?v=5fb965d8d3bd';
+import { BUFF_ACTS } from './buff-acts.js?v=5fb965d8d3bd';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
-import { AUTO_GUARD } from './battle-ch6.js?v=d60d64b3ee65';
+import { atbRate } from './battle.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
+import { AUTO_GUARD } from './battle-ch6.js?v=5fb965d8d3bd';
 // 第2部 第8章 第3幕: マジカメック（でっかくなあれ）・初代大魔王クッパード（ギガクッパード・橋のオノ）。battle-c8c.js
-import { setupC8c, c8cTurnStart, c8cEffect, c8cPlan, c8cPub, c8cDamage, c8cKill } from './battle-c8c.js?v=d60d64b3ee65';
+import { setupC8c, c8cTurnStart, c8cEffect, c8cPlan, c8cPub, c8cDamage, c8cKill } from './battle-c8c.js?v=5fb965d8d3bd';
 
 export { C8_PAIN, C8_PANIC, C8_HADES };
 export const FUSE = 'm8i_fuse';
@@ -110,7 +110,7 @@ export function setupC8b(b) {
     }
     if (conf.kind === 'hades') {
       e.c8hd = { form: 1, left: hadesConf(e).contract.every, contract: null, hot: false, cool: false, flicker: false, contracts: 0, burns: 0, souls: 0, erupts: 0, cools: 0 };
-      lines.push(`${e.name}「やあやあ、ようこそ、よみの国へ！ゆっくりしていきなよ。…ずーっとね！」`, '（ハデロスのかみの毛は、青い炎…！青い炎のときは、氷がよく効きそうだ…！）');
+      lines.push(`${e.name}「やあやあ、ようこそ、よみの国へ！ゆっくりしていきなよ。…ずーっとね！」`, '（ハデロスの髪の毛は、青い炎…！青い炎のときは、氷がよく効きそうだ…！）');
     }
   }
   if (imps) {
@@ -119,7 +119,7 @@ export function setupC8b(b) {
     b.c8imps = { left: ic.every, every: ic.every, plotAt: ic.plot, both: bothUp(b), quarrel: false, fuses: 0, quarrels: 0, panics: 0, rages: 0, solos: 0 };
     // がめんへ（pub）: 2ひきとも おなじ しるしを 見る
     for (const e of impsOf(b)) e.c8imp.s = b.c8imps;
-    lines.push('ペイニック「いくぞ、パニクル！」', 'パニクル「お、おう、ペイニック！」', '（2ひきが、ひそひそ相談を始めたら、強い一撃でじゃまをしよう…！）');
+    lines.push('ペイニック「いくぞ、パニクル！」', 'パニクル「お、おう、ペイニック！」', '（2ひきが、ひそひそ相談を始めたら、強い一撃で邪魔をしよう…！）');
   }
   if (lines.length) b.emit({ t: 'msg', lines, dur: 1300 });
   // 第8章 第3幕の ボス（battle-c8c.js）
@@ -155,8 +155,8 @@ function impTurn(b, c, ev, stuck) {
       return;
     }
     s.left--;
-    if (s.left === ic.plot) ev.lines.push('ペイニックとパニクルが、ひそひそ相談を始めた…', '（今、どちらかに強い一撃を当てれば、作戦をじゃまできそうだ…！）');
-    if (s.left === 1) ev.lines.push('2ひきが、目を合わせて、にやりとわらった…！', '（次にどちらかが動くと、ばけばけ大がったい…！じゃまするか、身を守れ！）');
+    if (s.left === ic.plot) ev.lines.push('ペイニックとパニクルが、ひそひそ相談を始めた…', '（今、どちらかに強い一撃を当てれば、作戦を邪魔できそうだ…！）');
+    if (s.left === 1) ev.lines.push('2ひきが、目を合わせて、にやりとわらった…！', '（次にどちらかが動くと、ばけばけ大がったい…！邪魔するか、身を守れ！）');
     ev.c8bImpLeft = { id: c.id, left: s.left, every: s.every, plot: s.left <= ic.plot };
     ev.upd.push(...aliveImps(b));
     return;
@@ -180,7 +180,7 @@ function impTurn(b, c, ev, stuck) {
     if (!stuck) c.telegraph = SOLO;
   } else {
     me.left--;
-    if (me.left === 1) ev.lines.push(`${c.name}が、ぷくーっと大きくふくらみ始めた…！`, `（次に${c.name}が動くと、ひとりばけばけ…！身を守れ！）`);
+    if (me.left === 1) ev.lines.push(`${c.name}が、ぷくーっと大きくふくらみ始めた…！`, `（次に${c.name}が動くと、一人ばけばけ…！身を守れ！）`);
     ev.c8bSoloLeft = { id: c.id, left: me.left, every: soloEvery(c) };
   }
   ev.upd.push(c);
@@ -227,7 +227,7 @@ function hadesTurn(b, c, ev, stuck) {
       if (!stuck) c.telegraph = CONTRACT;
     } else {
       h.left--;
-      if (h.left === 1) ev.lines.push(`${c.name}が、ふところから、まき物をとり出した…`, '（次にハデロスが動くと、たましいのけいやく…！けいやくしょは、炎でもえるはずだ！）');
+      if (h.left === 1) ev.lines.push(`${c.name}が、ふところから、巻物を取り出した…`, '（次にハデロスが動くと、魂の契約…！契約しょは、炎でもえるはずだ！）');
       ev.c8bContractLeft = { id: c.id, left: h.left, every: hc.contract.every };
     }
     ev.upd.push(c);
@@ -240,8 +240,8 @@ function hadesTurn(b, c, ev, stuck) {
   } else {
     h.left--;
     const ca = hadesConf(c).erupt.chillAt;
-    if (h.left === ca && ca > 1) ev.lines.push(`${c.name}のかみの毛が、ぐんぐん高くなってきた…！`, '（もうすぐ、よみの大ふん火…！今のうちに、氷で頭をひやせ！）');
-    if (h.left === 1) ev.lines.push(`${c.name}のかみの毛が、ごうごうと、高くもえ上がった…！`, '（次にハデロスが動くと、よみの大ふん火…！氷で頭をひやすか、身を守れ！）');
+    if (h.left === ca && ca > 1) ev.lines.push(`${c.name}の髪の毛が、ぐんぐん高くなってきた…！`, '（もうすぐ、よみの大噴火…！今のうちに、氷で頭をひやせ！）');
+    if (h.left === 1) ev.lines.push(`${c.name}の髪の毛が、ごうごうと、高くもえ上がった…！`, '（次にハデロスが動くと、よみの大噴火…！氷で頭をひやすか、身を守れ！）');
     ev.c8bEruptLeft = { id: c.id, left: h.left, every: eruptEvery(c) };
   }
   ev.upd.push(c);
@@ -252,14 +252,14 @@ function drain(b, c, x, ev) {
   const h = c.c8hd;
   const hc = hadesConf(c).contract;
   const amt = Math.max(1, Math.round(x.maxHp * hc.drain));
-  ev.lines.push(`けいやくしょが、あやしく光った…！${x.name}のたましいが、すいとられていく…`);
+  ev.lines.push(`契約しょが、あやしく光った…！${x.name}の魂が、すいとられていく…`);
   const d = Math.min(amt, Math.max(0, x.hp - 1));
   if (d > 0) b.damage(c, x, d, ev, { element: 'dark' });
   const heal = Math.round(c.maxHp * hc.heal);
   c.hp = Math.min(c.maxHp, c.hp + heal);
   h.contract.left--;
   h.contract.drains++;
-  if (h.contract.left <= 0) post(ev).push(`（次にハデロスが動くと、${x.name}のたましいが、とられてしまう…！炎で、けいやくしょをもやせ！）`);
+  if (h.contract.left <= 0) post(ev).push(`（次にハデロスが動くと、${x.name}の魂が、とられてしまう…！炎で、契約しょをもやせ！）`);
   ev.c8bDrain = { id: c.id, who: x.id, left: h.contract.left, dmg: d };
   ev.upd.push(x);
 }
@@ -327,7 +327,7 @@ function quarrel(b, t, by, ev) {
   }
   const p = partnerOf(b, t);
   post(ev).push(
-    `${short(t)}「いてててっ！おい、${short(p)}！ちゃんと見はってろって言っただろ！」`,
+    `${short(t)}「いてててっ！おい、${short(p)}！ちゃんと見張ってろって言っただろ！」`,
     `${short(p)}「ええっ！？ぼくのせいじゃないよ！」`,
     '2ひきは、けんかを始めた！（次の番は、2ひきとも動けない！）',
   );
@@ -377,8 +377,8 @@ function contract(b, c, ev) {
   if (!x || !h) return;
   h.contract = { id: x.id, left: hc.contract.turns, drains: 0 };
   h.contracts++;
-  ev.lines.push(`${x.name}の前に、まき物のけいやくしょが、ふわりとうかんだ…！`, `けいやくしょが、${x.name}にぴたりとはりついた！`);
-  post(ev).push(`（ハデロスが動くたびに、${x.name}のHPがすいとられる…！ハデロスに炎を当てれば、けいやくしょがもえるはずだ！）`);
+  ev.lines.push(`${x.name}の前に、巻物の契約しょが、ふわりとうかんだ…！`, `けいやくしょが、${x.name}にぴたりとはりついた！`);
+  post(ev).push(`（ハデロスが動くたびに、${x.name}のHPがすいとられる…！ハデロスに炎を当てれば、契約しょがもえるはずだ！）`);
   ev.c8bContract = { id: c.id, who: x.id, turns: hc.contract.turns };
   ev.warn = true;
   ev.upd.push(c, x);
@@ -395,7 +395,7 @@ function soul(b, c, ev) {
   }
   ev.fx = { type: 'ability', anim: 'b8h_soul', actor: c.id, targets: x ? [x.id] : [], side: 'enemy' };
   if (!x) {
-    ev.lines.push('しかし、けいやくした人は、もういない！');
+    ev.lines.push('しかし、契約した人は、もういない！');
     return;
   }
   const dmg = x.hp;
@@ -425,11 +425,11 @@ function anger(b, c, ev) {
   c.atk = Math.round(c.atk * (hc.red.atk ?? 1));
   Object.assign(c.resist, HADES_RED);
   ev.fx = { type: 'ability', anim: 'b8h_anger', actor: c.id, targets: [c.id], side: 'enemy' };
-  ev.lines.push('ハデロスのかみの毛が、ボッ！と、まっ赤な炎になって、もえ上がった！', 'ハデロスは、カンカンにおこった！');
+  ev.lines.push('ハデロスの髪の毛が、ボッ！と、真っ赤な炎になって、もえ上がった！', 'ハデロスは、カンカンにおこった！');
   const x = bound(b, c);
   if (h.contract) {
     h.contract = null;
-    if (x) ev.lines.push(`赤い炎で、${x.name}のけいやくしょが、もえてしまった！`);
+    if (x) ev.lines.push(`赤い炎で、${x.name}の契約しょが、もえてしまった！`);
   }
   post(ev).push('（赤い炎のハデロスは、氷があまり効かない…！今度は、炎がよく効きそうだ！）');
   ev.c8bAnger = { id: c.id, freed: x?.id || null };
@@ -491,7 +491,7 @@ export function c8bDamage(b, c, t, dmg, info, ev) {
     // かみの毛が 赤く ちらちら（おこる 前ぶれ）
     if (!h.flicker && (t.hp - dmg) / t.maxHp < hc.p2At + 0.08) {
       h.flicker = true;
-      post(ev).push(`${t.name}のかみの毛の炎が、ちらちらと赤くなってきた…！（もうすぐ、おこりそうだ…！）`);
+      post(ev).push(`${t.name}の髪の毛の炎が、ちらちらと赤くなってきた…！（もうすぐ、おこりそうだ…！）`);
       ev.c8bFlicker = { id: t.id };
       ev.upd.push(t);
     }
@@ -508,7 +508,7 @@ function burn(b, h, c, ev) {
   hd.left = hadesConf(h).contract.every;
   hd.hot = true;
   hd.burns++;
-  post(ev).push(`${c.name}の炎が、けいやくしょに、もえうつった！`, x ? `${x.name}のけいやくしょが、もえてなくなった！` : 'けいやくしょが、もえてなくなった！', `${h.name}「あちちちっ！」（ハデロスは、あわてている！）`);
+  post(ev).push(`${c.name}の炎が、契約しょに、もえうつった！`, x ? `${x.name}のけいやくしょが、もえてなくなった！` : 'けいやくしょが、もえてなくなった！', `${h.name}「あちちちっ！」（ハデロスは、あわてている！）`);
   ev.c8bBurnt = { id: h.id, who: x?.id || null, by: c.id };
   ev.upd.push(h);
   if (x) ev.upd.push(x);
@@ -522,7 +522,7 @@ function chill(b, h, c, ev) {
   hd.cool = true;
   hd.cools++;
   if (h.telegraph === ERUPT) h.telegraph = null;
-  post(ev).push(`${c.name}の氷で、${h.name}の頭が、ひえひえになった！`, 'よみの大ふん火が、しゅうっとしぼんだ！（次の番は動けない！）');
+  post(ev).push(`${c.name}の氷で、${h.name}の頭が、ひえひえになった！`, 'よみの大噴火が、しゅうっとしぼんだ！（次の番は動けない！）');
   ev.c8bCool = { id: h.id, by: c.id };
   ev.upd.push(h);
 }

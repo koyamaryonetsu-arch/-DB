@@ -25,15 +25,15 @@
 //   勝つと 3人は 1人に もどり、ぼうしを 取って おじぎ（たおれない）
 //   自動の 仲間（酒場の 人・家族の 仲間）は、人が えらんで いる 時だけ、3回に 1回 本物を ねらう（魔物の 仲間は 毎回 … AUTO_EVERY_MON。のこりは でたらめ）。完全オートは みんな でたらめ（まぼろしを たたき続ける）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の c10Pick。魔物の 仲間は 半人ぶん・仲間なしの 2人／3人は bare）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { DUAL_TECHS } from './data/dual.js?v=d60d64b3ee65';
-import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from './data/monsters-c10b.js?v=d60d64b3ee65';
-import { MIZUOTO } from './data/abilities-c10b.js?v=d60d64b3ee65';
-import { C10B_B as C10B } from './maps/c10b-flags.js?v=d60d64b3ee65';
-import { TERU } from './data/abilities-c9b.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { DUAL_TECHS } from './data/dual.js?v=5fb965d8d3bd';
+import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from './data/monsters-c10b.js?v=5fb965d8d3bd';
+import { MIZUOTO } from './data/abilities-c10b.js?v=5fb965d8d3bd';
+import { C10B_B as C10B } from './maps/c10b-flags.js?v=5fb965d8d3bd';
+import { TERU } from './data/abilities-c9b.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=5fb965d8d3bd';
 
 export { MIZUOTO };
 export const STORM = 'm10x_storm';
@@ -46,7 +46,7 @@ export const REWARD_SONG = 4;
 export const AUTO_EVERY = 3;
 export const AUTO_EVERY_MON = 1;
 // 場所の 名前（左から）
-export const OWL_POS = { 3: ['左', 'まん中', '右'], 4: ['左はし', '左から2', '右から2', '右はし'] };
+export const OWL_POS = { 3: ['左', '真ん中', '右'], 4: ['左端', '左から2', '右から2', '右端'] };
 
 const prim = (a) => (a?.effect?.type === 'multi' ? a.effect.parts?.[0] || {} : a?.effect || {});
 const post = (ev) => (ev.postLines = ev.postLines || []);
@@ -121,7 +121,7 @@ function setupGecko(b, m, lines) {
   // 第110回 M班: water.on false … 「水の音を鳴らす」を 出さない
   if (cf.water.on) for (const a of b.allies) if (!a.abilities.includes(MIZUOTO)) a.abilities = [MIZUOTO, ...a.abilities];
   lines.push(
-    `${m.name}「おや、お客さまかな。ここの青い光の玉は、わが一族が、いただいた。」`,
+    `${m.name}「おや、お客様かな。ここの青い光の玉は、わが一族が、いただいた。」`,
     `${m.name}「水など、いらぬ。かわいた砂こそ、うつくしい。」`,
     cf.water.on ? '（あいつの体は、かわいた砂…！「水の音を鳴らす」で、広間に水をよぼう！）' : '（砂のステッキに、気をつけよう…！）',
   );
@@ -150,7 +150,7 @@ function setupOwl(b, owls, lines) {
   lines.push(
     `${OWL_NAME}「ごきげんよう。月の夜に、ようこそ。」`,
     `${OWL_NAME}「白い光の玉は、わたしがいただきます。…さて、本物は、どれでしょう？」`,
-    !cf.seeAll ? '（3人のうち、本物は1人だけ…！動いたのが本物だ。よく見よう！）' : '（光っているのが、本物だ！ぬすむ前ぶれで、ねらわれた人は「防御」で守ろう）',
+    !cf.seeAll ? '（3人のうち、本物は1人だけ…！動いたのが本物だ。よく見よう！）' : '（光っているのが、本物だ！ぬすむ前触れで、ねらわれた人は「防御」で守ろう）',
   );
 }
 function setFake(e, fake) {
@@ -346,7 +346,7 @@ function ring(b, c, ev) {
   b.c10b.rings++;
   ev.fx = { type: 'ability', anim: 'c10b_ring', actor: c.id, targets: [m.id], side: 'ally' };
   if (k.water === before) ev.lines.push('広間は、もう水でいっぱいだ…。');
-  else ev.lines.push('チリーン…と、すんだ音がひびいた。', `広間のゆかから、水がわき出てきた！（水 ${k.water}/${cf.water.max}）`);
+  else ev.lines.push('チリーン…と、すんだ音がひびいた。', `広間のゆかから、水が湧き出てきた！（水 ${k.water}/${cf.water.max}）`);
   if (k.water >= 2 && before < 2) ev.lines.push(`${m.name}は、びしょぬれになった！（こうげきが、よく通る！）`);
   if (k.water >= cf.water.max && before < cf.water.max) ev.lines.push(`${m.name}「…水が、多すぎる。」（気をつけて！）`);
   ev.c10xRing = { by: c.id, water: k.water, before };
@@ -358,7 +358,7 @@ function storm(b, c, ev) {
   const targets = b.aliveAllies();
   ev.fx = { type: 'ability', anim: 'c10x_storm', actor: c.id, targets: targets.map((x) => x.id), side: 'enemy' };
   for (const t of targets) b.physHit(c, t, { mult: cf.storm.mult, acc: 9 }, ev, 'phys');
-  ev.lines.push('（水がない間は、砂あらしがつづく…！「水の音を鳴らす」で、水をよぼう！）');
+  ev.lines.push('（水がない間は、砂嵐がつづく…！「水の音を鳴らす」で、水をよぼう！）');
   ev.c10xStorm = { id: c.id };
   ev.upd.push(c);
 }
@@ -410,7 +410,7 @@ function stopBig(b, m, ev) {
 function shuffleUp(b, c, ev) {
   const st = b.c10b;
   st.shuffleReady = true;
-  ev.lines.push(`${c.name}「さあ、よく見ていてくださいね。」羽のマントが、大きく広がった…！`, '（次に、シロフクロウたちが入れかわる…！今のうちに、本物をよく見ておこう！）');
+  ev.lines.push(`${c.name}「さあ、よく見ていてくださいね。」羽のマントが、大きく広がった…！`, '（次に、シロフクロウたちが入れ替わる…！今のうちに、本物をよく見ておこう！）');
   ev.c10oShuffleUp = { id: c.id, pos: c.c10oPos };
   ev.warn = true;
   ev.upd.push(c);
@@ -425,7 +425,7 @@ function shuffle(b, c, ev) {
   const to = vis[b.rng.int(0, vis.length - 1)];
   moveReal(b, c, to);
   ev.fx = { type: 'ability', anim: 'c10o_shuffle', actor: c.id, targets: vis.map((e) => e.id), side: 'enemy' };
-  ev.lines.push(`${vis.length}人のシロフクロウが、白い羽の中で、くるくると入れかわった！`);
+  ev.lines.push(`${vis.length}人のシロフクロウが、白い羽の中で、くるくると入れ替わった！`);
   if (litNow10b(b)) ev.lines.push(`スピカの光で、${to.name}が、まだかがやいている！`);
   else ev.lines.push('（どれが本物か、わからなくなった…！次に動くのを、待とう！）');
   ev.c10oShuffle = { n: vis.length };

@@ -13,14 +13,14 @@
 //   b の 画面には 敵と みかたを 入れかえた ようす（snapFor・evsFor）を 送る → b の 魔物が 下（みかた）に 出て コマンドを 選べる
 //   通信が とぎれた 人の 魔物は オートで 戦う。LIVE_AWAY_MS たっても もどらない・ぬけた 時は のこった 人の 勝ち（記録には のこさない）
 //   おわり: 勝ち負けを 2人の c.monArena.live[相手の id] に のこす（はじめて 勝った 時だけ 小さなメダル 1まい）。経験値・お金は なし
-import { MonArenaBattle, monFighterChar, monAllyInit, MON_EVEN_LV } from '../battle-monarena.js?v=d60d64b3ee65';
-import { normBattleSettings, pub } from '../battle.js?v=d60d64b3ee65';
-import { TACTICS, isTactic } from '../ai.js?v=d60d64b3ee65';
-import { MONSTERS } from '../data/monsters.js?v=d60d64b3ee65';
-import { MONARENA_OPEN_FLAG, setMonArena, monArenaRecord, noteLiveResult, monLiveMedalId } from '../data/monarena.js?v=d60d64b3ee65';
-import { monEntries, pickTeam } from './monarena.js?v=d60d64b3ee65';
-import { battleTactics } from './tactics.js?v=d60d64b3ee65';
-import { RESULT_MAX_MS } from './battles.js?v=d60d64b3ee65';
+import { MonArenaBattle, monFighterChar, monAllyInit, MON_EVEN_LV } from '../battle-monarena.js?v=5fb965d8d3bd';
+import { normBattleSettings, pub } from '../battle.js?v=5fb965d8d3bd';
+import { TACTICS, isTactic } from '../ai.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../data/monsters.js?v=5fb965d8d3bd';
+import { MONARENA_OPEN_FLAG, setMonArena, monArenaRecord, noteLiveResult, monLiveMedalId } from '../data/monarena.js?v=5fb965d8d3bd';
+import { monEntries, pickTeam } from './monarena.js?v=5fb965d8d3bd';
+import { battleTactics } from './tactics.js?v=5fb965d8d3bd';
+import { RESULT_MAX_MS } from './battles.js?v=5fb965d8d3bd';
 
 export const LIVE_MAP = 'monarena';
 export const LIVE_ASK_MS = 30000;
@@ -121,9 +121,9 @@ export function monLiveAction(world, s, msg) {
     case 'invite': {
       if (m) return no('今は、ほかの対戦の話をしているところだよ');
       const mw = whyNot(world, s);
-      if (mw) return no(mw === '闘技場にいない' ? '闘技場の中で申しこんでね' : mw === '魔物の仲間がいない' ? 'まだ戦える魔物がいないみたい' : '今は申しこめないよ');
+      if (mw) return no(mw === '闘技場にいない' ? '闘技場の中で申し込んでね' : mw === '魔物の仲間がいない' ? 'まだ戦える魔物がいないみたい' : '今は申し込めないよ');
       const t = world.sessions.get(String(msg.sid || ''));
-      if (!t || t === s || t.charId === s.charId) return no('その人には申しこめないよ');
+      if (!t || t === s || t.charId === s.charId) return no('その人には申し込めないよ');
       const why = whyNot(world, t);
       if (why) {
         const name = t.char?.name || '家族';
@@ -137,7 +137,7 @@ export function monLiveAction(world, s, msg) {
       store(world).set(id, nm);
       s.monLive = id;
       t.monLive = id;
-      ok(`${t.char.name}に申しこんだよ`, { me: matchInfo(world, nm, s) });
+      ok(`${t.char.name}に申し込んだよ`, { me: matchInfo(world, nm, s) });
       pushBoth(world, nm);
       return;
     }
@@ -146,12 +146,12 @@ export function monLiveAction(world, s, msg) {
       const r = roleOf(mine, s);
       if (mine.state === 'battle') return no('もう戦いが始まっているよ');
       const me = mine.names[r];
-      const t = mine.state === 'ask' ? `${me}が、申しこみをやめたよ` : `${me}が、対戦をやめたよ`;
+      const t = mine.state === 'ask' ? `${me}が、申し込みをやめたよ` : `${me}が、対戦をやめたよ`;
       endMatch(world, mine, r === 'a' ? '' : t, r === 'b' ? '' : t);
       return ok('対戦をやめたよ', { me: null });
     }
     case 'answer': {
-      if (!mine || mine.state !== 'ask' || roleOf(mine, s) !== 'b') return no('その申しこみは、もう終わっているみたい', { me: null });
+      if (!mine || mine.state !== 'ask' || roleOf(mine, s) !== 'b') return no('その申し込みは、もう終わっているみたい', { me: null });
       if (!msg.ok) {
         endMatch(world, mine, `${mine.names.b}は、今は対戦できないみたい`, '');
         return ok('ことわったよ', { me: null });
@@ -209,7 +209,7 @@ export function tickMonLive(world) {
     }
     const age = now - m.stAt;
     if (m.state === 'ask' && age > LIVE_ASK_MS) {
-      endMatch(world, m, `${m.names.b}から、へんじがなかったみたい`, `${m.names.a}からの申しこみは、時間切れになったよ`);
+      endMatch(world, m, `${m.names.b}から、へんじがなかったみたい`, `${m.names.a}からの申し込みは、時間切れになったよ`);
       continue;
     }
     if (m.state === 'pick' && age > LIVE_PICK_MS) {
@@ -224,7 +224,7 @@ export function tickMonLive(world) {
         continue;
       }
       if (age > LIVE_GO_MS) {
-        const t = '戦いのじゅんびが、うまくいかなかった…';
+        const t = '戦いの準備が、うまくいかなかった…';
         endMatch(world, m, t, t);
         continue;
       }

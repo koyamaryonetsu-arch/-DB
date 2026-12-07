@@ -9,23 +9,23 @@
 //   王宮の 大とびらの 前 … 大とびらの 中へ（場面 0 の マスは c11_act3 から。幕が 閉じて いる 間は 台本が から）/
 //   月の都（おもて）… アルゴルの ランプ（c11d_lamp）・開いた はかりの門・星の橋の はし・女王 たち（c11_act4）/
 //   星見の丘 … さいごまで かかった 星の橋（c11d_bridge）・月の都への 出入り口（c11_act4）/ ながれ星のくぼ地 … 光る 8つめの 台（c11_act4）
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { parseRows16 } from './past.js?v=d60d64b3ee65';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d60d64b3ee65';
-import { SHOPS } from '../data/shops.js?v=d60d64b3ee65';
-import { c11dChest, C11D_FRONT_ADD } from '../data/items-c11d.js?v=d60d64b3ee65';
-import { finishGates11a, placeCon11a } from './c11a.js?v=d60d64b3ee65';
-import { hallData11c, fenceFlag11c, C11C_FENCE_TILES } from './c11c.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { parseRows16 } from './past.js?v=5fb965d8d3bd';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=5fb965d8d3bd';
+import { SHOPS } from '../data/shops.js?v=5fb965d8d3bd';
+import { c11dChest, C11D_FRONT_ADD } from '../data/items-c11d.js?v=5fb965d8d3bd';
+import { finishGates11a, placeCon11a } from './c11a.js?v=5fb965d8d3bd';
+import { hallData11c, fenceFlag11c, C11C_FENCE_TILES } from './c11c.js?v=5fb965d8d3bd';
 import {
   C11D, C11D_ACT0, C11D_MAP, C11D_MAP_IDS, C11D_TRACKS, C11D_TABLE, C11D_PAIR, C11D_DOOR, C11D_FRONT, C11D_HILL, C11D_CRATER,
   C11D_QUEEN_NAME, C11D_MIRROR_NAME, C11D_OBORO_NAME, C11D_ACE_NAME, C11D_TOWER_MAPS,
-} from './c11d-flags.js?v=d60d64b3ee65';
+} from './c11d-flags.js?v=5fb965d8d3bd';
 import {
   SCALE_ROWS11D, SCALE_POS11D, CON11D, CON_AT11D, TOWER1_ROWS11D, TOWER1_POS11D, TOWER2_ROWS11D, TOWER2_CHESTS11D, TOWER2_FLOORS11D,
   TOWER2_POS11D, TOWER2_SECTIONS11D, TOWER3_ROWS11D, TOWER3_POS11D, TOWER4_ROWS11D, TOWER4_POS11D, THRONE_ROWS11D, THRONE_POS11D,
   CHESTS11D, SCENES11D, DOOR_IN11D, DOOR_BACK11D, CITY_POS11D, HILL_POS11D, PED8_11D,
-} from './c11d-rows.js?v=d60d64b3ee65';
+} from './c11d-rows.js?v=5fb965d8d3bd';
 
 export const CH11D_MAPS = [...C11D_MAP_IDS];
 
@@ -119,7 +119,7 @@ function buildTower2(side) {
   const t = parseRows16(rows, TOWER2_LEGEND[side]);
   const id = side ? C11D_MAP.tower2b : C11D_MAP.tower2;
   const floors = TOWER2_FLOORS11D.map((q) => ({ ...q }));
-  const m = base(id, `かがやきの塔　2階　月かげの間　${SIDE_NAMES[side]}`, 'dungeon', t, {
+  const m = base(id, `かがやきの塔　2階　月影の間　${SIDE_NAMES[side]}`, 'dungeon', t, {
     bgm: C11D_TRACKS.tower, indoor: false, c11dTower: 2,
     bg2d: side ? '#0c060e' : '#141836', sky3d: side ? { bg: '#120a16', fog: 0x1a0e1e } : { bg: '#1e2450', fog: 0x3a4a88 },
     c11b: { pair: C11D_PAIR, side, other: side ? C11D_MAP.tower2 : C11D_MAP.tower2b, floors, lamps: [], bridges: [], sections: TOWER2_SECTIONS11D,

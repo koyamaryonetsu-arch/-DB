@@ -35,7 +35,7 @@ export const MONSTERS_C7S = {
     race: 'dragon', size: 's', flying: true, hit: 'bite', region: 6, art: 'tobiuo', artScale: 1.1, tint: { hueTo: 4, sat: 1.15, light: 1.0 },
     resist: { bolt: 1.35, fire: 0.85, ice: 1.0, poison: 0.5, sleep: 0.6, confuse: 0.6 }, drops: { common: ['jou_herb', 10], rare: ['c7s_island_dagger', 80] },
     actions: [{ w: 3, id: 'm7s_pk_jump' }, { w: 2, id: 'm7s_pk_splash', cond: 'notRecent:m7s_pk_splash' }, { w: 1, id: 'attack' }],
-    desc: '海からピョーンととび出す、赤くてまるい魚。むれで、つぎつぎにとびかかってくる。雷がよく効く。',
+    desc: '海からピョーンと飛び出す、赤くてまるい魚。むれで、次々にとびかかってくる。雷がよく効く。',
   },
   // カロン: こうらを せおった ほねの カメ（マリオの 敵。がいこつ剣士の 絵の 色がえ）。たおれると バラバラに なるが、また 組み上がる
   karon: {
@@ -103,10 +103,10 @@ export const MONSTERS_C7S = {
       { w: 1, id: 'm7l_laugh', cond: 'notRecent:m7l_laugh' }, { w: 1, id: 'attack' },
     ],
     phases: [
-      { hpBelow: 0.5, msg: ['…チクタク…チクタク…', 'ホック船長「こ、この音は…！ワニのやつめ、ここまで来たのか！」', 'ホック船長は、あわててサーベルをふり回し始めた！', '（板わたりの号令が、はやくなった…！）'], buff: { atk: 1.1 }, addActions: [{ w: 2, id: 'm7l_frenzy', cond: 'notRecent:m7l_frenzy' }] },
+      { hpBelow: 0.5, msg: ['…チクタク…チクタク…', 'ホック船長「こ、この音は…！ワニのやつめ、ここまで来たのか！」', 'ホック船長は、あわててサーベルを振り回し始めた！', '（板わたりの号令が、はやくなった…！）'], buff: { atk: 1.1 }, addActions: [{ w: 2, id: 'm7l_frenzy', cond: 'notRecent:m7l_frenzy' }] },
       { hpBelow: 0.2, msg: ['灯台の下で、チクタクワニが、大きな口を開けて待っている…！', 'ホック船長の足が、ガクガクふるえている！守りが弱くなった！'], debuff: { def: 0.85 } },
     ],
-    desc: '千年前の海をあらす、海賊の船長。右手は金のかぎ。じゃまな者を「板わたり」で海へ落とし、大波をおこす。チクタクという時計の音が、大きらい。',
+    desc: '千年前の海をあらす、海賊の船長。右手は金のかぎ。邪魔な者を「板わたり」で海へ落とし、大波をおこす。チクタクという時計の音が、大嫌い。',
   },
 };
 

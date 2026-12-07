@@ -17,7 +17,7 @@ export const MONSTERS_CH3 = {
     name: 'こおりオオカミ', lv: 20, hp: 142, str: 66, def: 36, agi: 46, exp: 88, gold: 42,
     race: 'beast', size: 'm', hit: 'bite', resist: { ice: 0.4, fire: 1.4 }, drops: { common: ['herb', 8], rare: ['fire_claw', 64] },
     actions: [{ w: 4, id: 'attack' }, { w: 2, id: 'm_bite' }, { w: 2, id: 'm_frost_breath' }, { w: 1, id: 'm_frost_howl', cond: 'callHelp' }],
-    desc: 'つららのようなたてがみの、白いオオカミ。こおりの息で、えものの足を止める。',
+    desc: 'つららのようなたてがみの、白いオオカミ。氷の息で、えものの足を止める。',
   },
   snowman: {
     name: 'ゆきだるまん', lv: 20, hp: 168, mp: 20, str: 60, def: 46, agi: 14, mag: 36, exp: 90, gold: 45,
@@ -35,13 +35,13 @@ export const MONSTERS_CH3 = {
     name: 'つららコウモリ', lv: 19, hp: 104, str: 56, def: 30, agi: 52, exp: 76, gold: 36,
     race: 'beast', size: 's', flying: true, hit: 'bite', resist: { ice: 0.3, fire: 1.3, wind: 1.2 }, drops: { common: ['herb', 8], rare: ['seed_agi', 192] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_icicle_dive' }, { w: 1, id: 'm_drain' }],
-    desc: 'つららのつばさをもつコウモリ。天井から、つららのように落ちてくる。',
+    desc: 'つららの翼をもつコウモリ。天井から、つららのように落ちてくる。',
   },
   snow_wisp: {
     name: 'ゆきんこ', lv: 20, hp: 112, mp: 60, str: 42, def: 34, agi: 40, mag: 56, exp: 86, gold: 44,
     race: 'spirit', size: 's', resist: { ice: 0, fire: 1.5, sleep: 0.3 }, drops: { common: ['magic_water', 24], rare: ['seed_mag', 144] },
     actions: [{ w: 3, id: 'hyado' }, { w: 2, id: 'm_snow_flurry' }, { w: 2, id: 'attack' }, { w: 1, id: 'rariho', cond: 'notRecent:rariho' }],
-    desc: '雪のみのを着た、小さな雪のせいれい。いたずらで、ふぶきをおこす。',
+    desc: '雪のみのを着た、小さな雪の精霊。いたずらで、吹雪をおこす。',
   },
   // ── 湖・氷の洞窟 ──
   penguin_knight: {
@@ -60,7 +60,7 @@ export const MONSTERS_CH3 = {
     name: 'キバセイウチ', lv: 22, hp: 246, mp: 20, str: 76, def: 44, agi: 18, mag: 30, exp: 122, gold: 55,
     race: 'beast', size: 'l', resist: { ice: 0.5, bolt: 1.3, fire: 1.1 }, drops: { common: ['moonherb', 8], rare: ['seed_hp', 96] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_tusk' }, { w: 1, id: 'm_tidal' }],
-    desc: '長いキバのセイウチ。キバをつき立てて、氷ごとえものをつきさす。',
+    desc: '長いキバのセイウチ。キバを突き立てて、氷ごとえものをつきさす。',
   },
   // ── 鉱山 ──
   mole_miner: {
@@ -79,26 +79,26 @@ export const MONSTERS_CH3 = {
     name: 'トロッコおばけ', lv: 23, hp: 204, mp: 30, str: 74, def: 50, agi: 34, mag: 40, exp: 114, gold: 64,
     race: 'undead', size: 'm', resist: { light: 1.5, dark: 0.5, poison: 0, bolt: 1.2 }, drops: { common: ['smoke_ball', 10], rare: ['hammer_axe', 96] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_cart_rush' }, { w: 1, id: 'm_ghost_laugh' }],
-    desc: 'すてられたトロッコに、ゆうれいがとりついた。夜な夜な、レールの上を走り回る。',
+    desc: 'すてられたトロッコに、幽霊がとりついた。夜な夜な、レールの上を走り回る。',
   },
   fire_imp: {
     name: '火こぞう', lv: 23, hp: 134, mp: 60, str: 52, def: 36, agi: 44, mag: 62, exp: 108, gold: 58,
     race: 'spirit', size: 's', resist: { fire: 0.2, ice: 1.5 }, drops: { common: ['magic_water', 20], rare: ['seed_mag', 144] },
     actions: [{ w: 3, id: 'm_fire_spark' }, { w: 2, id: 'gira' }, { w: 2, id: 'attack' }, { w: 1, id: 'm_dance' }],
-    desc: 'ほのおのくせっ毛の、いたずらこぞう。イグニアの手下になって、鉱山で火の玉をとばしている。',
+    desc: '炎のくせっ毛の、いたずらこぞう。イグニアの手下になって、鉱山で火の玉をとばしている。',
   },
   // ── 炎の山 ──
   lava_lizard: {
     name: 'マグマトカゲ', lv: 24, hp: 236, mp: 30, str: 78, def: 56, agi: 28, mag: 40, exp: 118, gold: 62,
     race: 'dragon', size: 'm', resist: { fire: 0.1, ice: 1.5 }, drops: { common: ['herb', 6], rare: ['seed_hp', 144] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_lava_spit' }, { w: 2, id: 'm_tail_whip' }],
-    desc: 'ようがんの中でもへいきな、黒と赤のトカゲ。ひびの間から、マグマが光っている。',
+    desc: '溶岩の中でもへいきな、黒と赤のトカゲ。ひびの間から、マグマが光っている。',
   },
   fire_hound: {
     name: 'ファイアハウンド', lv: 25, hp: 214, str: 82, def: 46, agi: 54, mag: 44, exp: 126, gold: 64,
     race: 'beast', size: 'm', hit: 'bite', resist: { fire: 0.2, ice: 1.4 }, drops: { common: ['beast_fang', 4], rare: ['fire_claw', 48] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_bite' }, { w: 2, id: 'm_flame_breath' }],
-    desc: '炎をまとった黒い犬。火の山をかけ回り、炎の息をはく。',
+    desc: '炎をまとった黒い犬。火の山を駆け回り、炎の息をはく。',
   },
   magma_slime: {
     name: 'マグマぷるりん', lv: 24, hp: 176, mp: 40, str: 66, def: 52, agi: 26, mag: 50, exp: 112, gold: 58,
@@ -110,7 +110,7 @@ export const MONSTERS_CH3 = {
     name: 'ひばなドリ', lv: 24, hp: 152, str: 68, def: 38, agi: 58, mag: 48, exp: 110, gold: 56,
     race: 'beast', size: 's', flying: true, resist: { fire: 0.2, ice: 1.4, wind: 1.2 }, drops: { common: ['wind_feather', 8], rare: ['seed_agi', 144] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_dive' }, { w: 2, id: 'm_spark_wing' }],
-    desc: '火の粉のつばさの小鳥。とびまわると、あたりに火の粉がまいちる。',
+    desc: '火の粉の翼の小鳥。とびまわると、あたりに火の粉がまいちる。',
   },
   obsidian_knight: {
     name: '黒曜の騎士', lv: 26, hp: 330, mp: 20, str: 88, def: 72, agi: 26, mag: 30, exp: 162, gold: 82,
@@ -129,19 +129,19 @@ export const MONSTERS_CH3 = {
     name: '星ワイバーン', lv: 28, hp: 310, mp: 40, str: 90, def: 58, agi: 50, mag: 56, exp: 178, gold: 86,
     race: 'dragon', size: 'l', flying: true, resist: { wind: 0.6, ice: 0.8, fire: 0.8, bolt: 1.3 }, drops: { common: ['moonherb', 6], rare: ['frost_lance', 64] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_dragon_dive' }, { w: 2, id: 'm_star_breath' }, { w: 1, id: 'm_dragon_claw' }],
-    desc: 'つばさに星のもようがある、こい青のワイバーン。夜空のような息をはく。',
+    desc: '翼に星の模様がある、こい青のワイバーン。夜空のような息をはく。',
   },
   shadow_flame: {
     name: 'かげ火', lv: 25, hp: 152, mp: 60, str: 52, def: 40, agi: 46, mag: 70, exp: 120, gold: 60,
     race: 'undead', size: 's', resist: { fire: 0.2, dark: 0.3, light: 1.6, ice: 1.3, poison: 0 }, drops: { common: ['magic_water', 16], rare: ['seed_mag', 96] },
     actions: [{ w: 3, id: 'm_shadow_fire' }, { w: 2, id: 'm_dark_bolt' }, { w: 1, id: 'attack' }, { w: 1, id: 'manusa', cond: 'notRecent:manusa' }],
-    desc: 'むらさき色にゆらめく、目のある炎。炎の魔女イグニアの手下。',
+    desc: '紫色にゆらめく、目のある炎。炎の魔女イグニアの手下。',
   },
   frost_drake: {
     name: 'フロストドレイク', lv: 27, hp: 302, mp: 30, str: 86, def: 56, agi: 36, mag: 50, exp: 166, gold: 78,
     race: 'dragon', size: 'l', resist: { ice: 0.2, fire: 1.4 }, drops: { common: ['moonherb', 6], rare: ['frost_lance', 48] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_blizzard_breath' }, { w: 1, id: 'm_dragon_claw' }, { w: 1, id: 'm_tail_whip' }],
-    desc: '白と水色の、わかい竜。こおりつく息をはいて、山を守っている。',
+    desc: '白と水色の、わかい竜。凍りつく息をはいて、山を守っている。',
   },
 
   // ── ボス ──
@@ -171,7 +171,7 @@ export const MONSTERS_CH3 = {
       { hpBelow: 0.6, msg: ['マグマゴーレムの体から、マグマがしたたり落ちた！', 'マグマぷるりんが生まれた！'], summon: ['magma_slime', 'magma_slime'] },
       { hpBelow: 0.25, msg: ['マグマゴーレムの体が、まっかにもえ上がった！', '攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_lava_burst' }] },
     ],
-    desc: '鉱山のおくで炎の石を集めていた、イグニアの手下のゴーレム。息を吸いこんだら、岩なだれが来る。',
+    desc: '鉱山のおくで炎の石を集めていた、イグニアの手下のゴーレム。息を吸い込んだら、岩なだれが来る。',
   },
   flame_knight: {
     name: '炎の騎士フレアード', lv: 25, hp: 4400, mp: 60, str: 88, def: 56, agi: 40, mag: 60, exp: 5200, gold: 2200,
@@ -225,9 +225,9 @@ export const MONSTERS_CH3 = {
     ],
     phases: [
       { hpBelow: 0.5, msg: ['イグニア「この炎で…山ごと、もやしつくしてあげる！」'], buff: { atk: 1.15 }, addActions: [{ w: 1, id: 'm_inferno_charge', cond: 'notRecent:m_inferno_charge' }] },
-      { hpBelow: 0.2, msg: ['イグニアの炎のつばさが、ゆらぎ始めた…！', '守りが弱くなった！'], debuff: { def: 0.75 } },
+      { hpBelow: 0.2, msg: ['イグニアの炎の翼が、ゆらぎ始めた…！', '守りが弱くなった！'], debuff: { def: 0.75 } },
     ],
-    desc: '炎と一つになった、イグニアの本当のすがた。炎のつばさを広げたら、すべてをやく大炎が来る。',
+    desc: '炎と一つになった、イグニアの本当のすがた。炎の翼を広げたら、すべてをやく大炎が来る。',
   },
 };
 

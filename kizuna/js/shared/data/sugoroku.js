@@ -23,7 +23,7 @@
 export const SQ = {
   O: { t: 'start', name: 'スタート' },
   Z: { t: 'goal', name: 'ゴール' },
-  '.': { t: 'none', name: 'ひと休み' },
+  '.': { t: 'none', name: '一休み' },
   G: { t: 'gold', name: 'ゴールド' },
   I: { t: 'item', name: '道具' },
   H: { t: 'inn', name: '宿屋' },
@@ -49,7 +49,7 @@ export const SQ = {
   Q: { t: 'hunt', name: '宝探し' },
   N: { t: 'merchant', name: 'すごろく商人' },
   Y: { t: 'gift', name: '魔物のおみやげ' },
-  A: { t: 'cheer', name: '家族のおうえん' },
+  A: { t: 'cheer', name: '家族の応援' },
   J: { t: 'hole', name: '落とし穴' },
   E: { t: 'ladder', name: 'はしご' },
 };
@@ -133,8 +133,8 @@ export const BOARDS_SRC = [
     },
   },
   {
-    id: 'b1', tier: 1, name: '砂ばくのすごろく', theme: 'desert', tickets: 1, rolls: 9, lv: 26,
-    desc: '30マスあまりの砂ばく。分かれ道・戦い・宝箱・ルーレット・宝探しのマスがある。',
+    id: 'b1', tier: 1, name: '砂漠のすごろく', theme: 'desert', tickets: 1, rolls: 9, lv: 26,
+    desc: '30マスあまりの砂漠。分かれ道・戦い・宝箱・ルーレット・宝探しのマスがある。',
     lanes: [
       { id: 'a', at: [0, 0], dirs: 'RRRRRRDDLLLLLLDDRRRRRRDDLLLLLL', sq: 'OGI?+CTUIXHGYFIXQTC?AXIHBGC?XGZ' },
       // 魔物の 近道（戦いの マス 1つで 6マス 近い）
@@ -164,7 +164,7 @@ export const BOARDS_SRC = [
   },
   {
     id: 'b2', tier: 2, name: '空のすごろく', theme: 'sky', tickets: 2, rolls: 12, lv: 34,
-    desc: '雲の上のすごろく。ワープの雲・スイッチで変わる道・とくべつなさいころ・すごろく商人。',
+    desc: '雲の上のすごろく。ワープの雲・スイッチで変わる道・特別なさいころ・すごろく商人。',
     lanes: [
       { id: 'a', at: [0, 0], dirs: 'RRRRRRRDDLLLLLLLDDRRRRRRRDDLLLLLLLDDRRRRRRR', sq: 'OGI?SDUCXWYHI?QTXFGC?ADXNGIH+XCW?TBDSXIGWC?Z' },
       // 雲の より道（1マス 遠い かわりに 宝箱）
@@ -242,7 +242,7 @@ export const BOARDS_SRC = [
   },
   {
     id: 'b4', tier: 4, name: '伝説のすごろく', theme: 'legend', tickets: 3, rolls: 19, lv: 46,
-    desc: 'いちばん大きな伝説のすごろく。2ひきのボス・星のかけら・竜の背・時の砂・金のさいころ。ゴールの景品は★5。',
+    desc: '一番大きな伝説のすごろく。2ひきのボス・星のかけら・竜の背・時の砂・金のさいころ。ゴールの景品は★5。',
     lanes: [
       { id: 'a', at: [0, 0], dirs: 'RRRRRRRRRDDLLLLLLLLLDDRRRRRRRRRDDLLLLLLLLLDDRRRRRRRRRDDLLLLLLLLLDDRRRR', sq: 'OGI?DC+*XLUHM?PYXICTGW?XQCINS*XLHKAC?IXJMWTD*XGRC?LGIXHGC?X+PMXCYHK?*CZ' },
       // 魔物の 近道（星のかけらを 1つ 通らない）
@@ -388,7 +388,7 @@ export function squareText(board, s) {
   switch (s.t) {
     case 'start': return 'スタート。ここから出発！';
     case 'goal': return 'ゴール！大きな景品がもらえる。';
-    case 'none': return 'ひと休みのマス。何もおこらない。';
+    case 'none': return '一休みのマス。何もおこらない。';
     case 'gold': return 'ゴールドがもらえる。';
     case 'item': return '道具がもらえる。';
     case 'inn': return '宿屋のマス。みんなのHPとMPが回復する。';
@@ -399,7 +399,7 @@ export function squareText(board, s) {
     case 'event': return '何がおこるかは、止まった時のおたのしみ！';
     case 'battle': return '魔物と戦う。勝つとゴールドがもらえる。負けるとすごろくは終わり。';
     case 'chest': return '宝箱のマス。よい品が入っている。';
-    case 'switch': return 'スイッチのマス。止まると、道が切りかわる。';
+    case 'switch': return 'スイッチのマス。止まると、道が切り替わる。';
     case 'dice': return 'とくべつなさいころがもらえる。';
     case 'slot': return 'スロットのマス。そろうとごほうび！';
     case 'boss': return `ボスのマス（${board.bosses?.[s.boss]?.name || 'ボス'}）。ここで止まり、戦う。勝つと大きなごほうび。`;
@@ -413,7 +413,7 @@ export function squareText(board, s) {
     case 'hunt': return '宝探しのマス。3つの宝箱から1つ選ぶ。からっぽの箱もあるかも…？';
     case 'merchant': return 'すごろく商人のマス。めずらしい品が、なんと半額！';
     case 'gift': return '魔物のおみやげのマス。仲よしの魔物が、何かくれる。';
-    case 'cheer': return '家族のおうえんのマス。家族の声がとどいて、いいことがある！';
+    case 'cheer': return '家族の応援のマス。家族の声がとどいて、いいことがある！';
     case 'hole': return '落とし穴のマス。止まると、地下の道へ落ちる。地下には宝がいっぱい！';
     case 'ladder': return 'はしごのマス。ここで止まり、地上へのぼる。';
     default: return '';
@@ -428,7 +428,7 @@ export const TRAP_TEXT = {
   hurt: 'わなだ！とげが飛び出した！\nみんなは少しダメージを受けた。',
   rest: 'わなだ！足がすべって、さいころを1つ落としてしまった…\n（さいころをふれる回数が1回へった）',
   pit: 'わなだ！落とし穴に落ちた！\n3マスもどされた…',
-  poison: 'わなだ！毒のきりがふき出した！\nみんなは毒にかかった。',
+  poison: 'わなだ！毒のきりが吹き出した！\nみんなは毒にかかった。',
   thief: 'わなだ！どろぼうがあらわれて、ゴールドをぬすんでいった…',
 };
 

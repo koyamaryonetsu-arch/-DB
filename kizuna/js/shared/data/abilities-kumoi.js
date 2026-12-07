@@ -38,13 +38,13 @@ export const KUMOI_ABILITIES = {
   // かみなりぐも
   m_puff_bolt: {
     name: 'いなずま', kind: 'monster', mp: 5, target: 'enemy',
-    effect: { type: 'magic', element: 'bolt', base: [72, 88], thr: 99 }, cast: '{a}がゴロゴロ鳴って、{t}にいなずまがおちた！', anim: 'puff_bolt',
-    desc: '1人にいなずまをおとす。',
+    effect: { type: 'magic', element: 'bolt', base: [72, 88], thr: 99 }, cast: '{a}がゴロゴロ鳴って、{t}に稲妻がおちた！', anim: 'puff_bolt',
+    desc: '1人に稲妻をおとす。',
   },
   m_puff_rain: {
     name: 'かみなりの雨', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'bolt', base: [40, 50], thr: 99 }, cast: '{a}が大きくふくらんで、いなずまの雨がふりそそいだ！', anim: 'thunder_rain',
-    desc: 'いなずまの雨をふらせて、敵みんなにダメージ。',
+    effect: { type: 'magic', element: 'bolt', base: [40, 50], thr: 99 }, cast: '{a}が大きくふくらんで、稲妻の雨がふりそそいだ！', anim: 'thunder_rain',
+    desc: '稲妻の雨をふらせて、敵みんなにダメージ。',
   },
   m_puff_charge: {
     name: '雷をためる', kind: 'monster', target: 'self',
@@ -66,7 +66,7 @@ export const KUMOI_ABILITIES = {
   // ── しずみゆく島の 古い神殿 ──
   // 石の守り手
   m_keeper_stomp: {
-    name: '大地の足ぶみ', kind: 'monster', mp: 4, target: 'enemies',
+    name: '大地の足踏み', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'phys', mult: 0.85, ignoreDef: 0.15 }, cast: '{a}は、石の足で大地をふみならした！\n神殿が、ぐらぐらゆれる！', anim: 'stomp',
     desc: '大地をふみならして、敵みんなにダメージ。',
   },
@@ -104,15 +104,15 @@ export const KUMOI_ABILITIES = {
     desc: '土のやりで、1人をつく。',
   },
   m_haniwa_song: {
-    name: 'ふしぎな歌', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'status', status: 'confuse', chance: 0.25, turns: [1, 2] }, cast: '{a}は、ぽっかりあいた口で、ふしぎな歌を歌った…', anim: 'haniwa_song',
-    desc: 'ふしぎな歌で、敵みんなを混乱させることがある。',
+    name: '不思議な歌', kind: 'monster', mp: 5, target: 'enemies',
+    effect: { type: 'status', status: 'confuse', chance: 0.25, turns: [1, 2] }, cast: '{a}は、ぽっかりあいた口で、不思議な歌を歌った…', anim: 'haniwa_song',
+    desc: '不思議な歌で、敵みんなを混乱させることがある。',
   },
   // 雲間のゆうれい
   m_wraith_chill: {
     name: 'つめたい手', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'magic', element: 'ice', base: [96, 114], thr: 99 }, cast: '{a}は、つめたい手で{t}にふれた！', anim: 'wraith_chill',
-    desc: 'こおりのようにつめたい手で、1人にダメージ。',
+    desc: '氷のようにつめたい手で、1人にダメージ。',
   },
   m_wraith_mist: {
     name: '雲のきり', kind: 'monster', mp: 6, target: 'enemies',
@@ -121,7 +121,7 @@ export const KUMOI_ABILITIES = {
   },
   // 雷雲ワイバーン
   m_wyvern_dive: {
-    name: 'つばさの急降下', kind: 'monster', mp: 2, target: 'enemy',
+    name: '翼の急降下', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.5, acc: 0.9 }, cast: '{a}は、雷雲の上から{t}にとびかかった！', anim: 'wyvern_dive',
     desc: '空の上から、1人にとびかかる。',
   },
@@ -150,7 +150,7 @@ export const KUMOI_ABILITIES = {
   },
   // 前ぶれ「大あごを 大きく 開けた」→ つぎの 番に 大地のみこみ（みんなに 物理。守りを 半分 むし。身を 守ると 半分）
   m_gaia_maw: {
-    name: '大地のみこみの前ぶれ', kind: 'monster', target: 'self',
+    name: '大地のみこみの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_gaia_devour' }, cast: '{a}が、大あごを大きく開けた…！\n島の土が、すいこまれていく…！', anim: 'maw_charge',
     desc: '次の番に「大地のみこみ」。身を守ろう。',
   },
@@ -172,7 +172,7 @@ export const KUMOI_ABILITIES = {
   },
   // 前ぶれ「とぐろを まいた」→ つぎの 番に 大地ゆるがし
   m_gaia_rumble: {
-    name: '大地ゆるがしの前ぶれ', kind: 'monster', target: 'self',
+    name: '大地ゆるがしの前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_gaia_quake' }, cast: '{a}が、体を大きくとぐろにまいた…！\n島が、ゆれ始めた…！', anim: 'rumble_charge',
     desc: '次の番に「大地ゆるがし」。身を守ろう。',
   },
@@ -194,7 +194,7 @@ export const KUMOI_ABILITIES = {
   },
   // 前ぶれ「毒ばりが むらさきに 光った」→ つぎの 番に 毒ばりの雨（ばらばらに 6回）
   m_gaia_needle_charge: {
-    name: '毒ばりの雨の前ぶれ', kind: 'monster', target: 'self',
+    name: '毒ばりの雨の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_gaia_needles' }, cast: '{a}の先の毒ばりが、むらさきに光り始めた…！', anim: 'needle_charge',
     desc: '次の番に「毒ばりの雨」。身を守ろう。',
   },

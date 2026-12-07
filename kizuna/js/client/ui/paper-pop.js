@@ -3,9 +3,9 @@
 //     { name, paper, town, where, who, job, jobs: [系統の 職業の 名前], has, pro, rewards: [{ kind, id, name, n }], gold, medals, state, ask }
 //   下の 大きな ボタン（うける／やめる など）で えらぶ。キーボード・ゲームパッド（左右・上下・決定・もどる）・タッチで うごく。
 //   見ている だけの 人（spectator）は 少しの 間 はり紙を 見せて とじる
-import { el, ListMenu, esc } from './dom.js?v=d60d64b3ee65';
-import { rareNameHtml } from './rarity.js?v=d60d64b3ee65';
-import { ITEMS } from '../../shared/data/items.js?v=d60d64b3ee65';
+import { el, ListMenu, esc } from './dom.js?v=5fb965d8d3bd';
+import { rareNameHtml } from './rarity.js?v=5fb965d8d3bd';
+import { ITEMS } from '../../shared/data/items.js?v=5fb965d8d3bd';
 
 const KIND_NAMES = { acc: 'アクセサリー', vehicle: '乗り物', goods: '道具・素材' };
 const KIND_ICONS = { acc: '◆', vehicle: '▶', goods: '●' };
@@ -28,7 +28,7 @@ export function paperBody(p) {
   const jobs = section('pp-job', '解決できそうな職業',
     el('div', { class: 'pp-jobline' }, el('span', { class: 'pp-jobname', text: `${p.job}の系統` }), has),
     el('div', { class: 'pp-chips' }, ...(p.jobs || []).map((n) => el('span', { class: 'pp-chip', text: n }))),
-    el('div', { class: 'pp-note', text: p.has ? 'この職業の人が、パーティーにいる。だいじょうぶ！' : 'この職業の人が、パーティーにひとりいればだいじょうぶ（酒場の仲間や、家族の仲間でもいいよ）' }));
+    el('div', { class: 'pp-note', text: p.has ? 'この職業の人が、パーティーにいる。大丈夫！' : 'この職業の人が、パーティーに一人いればだいじょうぶ（酒場の仲間や、家族の仲間でもいいよ）' }));
   const rows = (p.rewards || []).map((r) => {
     const name = r.kind === 'vehicle' || !ITEMS[r.id] ? esc(r.name) : rareNameHtml(r.id, r.name);
     return el('li', { class: `pp-rw ${r.kind}` },
@@ -68,7 +68,7 @@ export function paperPop(sp, p, options, spectator, who) {
     // 見ている だけ: 「〜が読んでいます」。決定・もどる か 少し たつと とじる
     const watchH = { onNav: (a) => { if (a === 'a' || a === 'b') finish(0); } };
     if (spectator) {
-      box.append(el('div', { class: 'pp-q muted', text: `（${who || '仲間'}が、はり紙を読んでいます…）` }));
+      box.append(el('div', { class: 'pp-q muted', text: `（${who || '仲間'}が、張り紙を読んでいます…）` }));
       document.getElementById('ui').append(box);
       g.input.push(watchH);
       timer = setTimeout(() => finish(0), 6000);

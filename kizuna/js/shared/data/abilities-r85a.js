@@ -31,17 +31,17 @@ export const R85A_ABILITIES = {
   tm_lighting: {
     name: 'ライティング', kana: 'らいてぃんぐ', kind: 'spell', job: 'tabi_madoshi', mp: 5, target: 'enemies', role: 'sup',
     effect: { type: 'status', status: 'blind', chance: 0.45, turns: [2, 3] },
-    desc: 'まぶしい光の玉をうかべる。敵全体が、ときどき目つぶしになる。', cast: '{a}「ライティング！」', anim: 'r85a_light',
+    desc: 'まぶしい光の玉をうかべる。敵全体が、ときどき目潰しになる。', cast: '{a}「ライティング！」', anim: 'r85a_light',
   },
   tm_digbolt: {
     name: 'ディグ・ボルト', kana: 'でぃぐぼると', kind: 'spell', job: 'tabi_madoshi', mp: 7, target: 'enemy',
     effect: { type: 'magic', element: 'bolt', base: [80, 94], thr: 50 },
-    desc: 'いなずまを指先から放つ。敵1体に雷のダメージ。', cast: '{a}「ディグ・ボルト！」', anim: 'r85a_bolt',
+    desc: '稲妻を指先から放つ。敵1体に雷のダメージ。', cast: '{a}「ディグ・ボルト！」', anim: 'r85a_bolt',
   },
   tm_touzoku: {
-    name: 'とう賊たいじ', kana: 'とうぞくたいじ', kind: 'spell', job: 'tabi_madoshi', mp: 10, target: 'enemies',
+    name: '盗賊たいじ', kana: 'とうぞくたいじ', kind: 'spell', job: 'tabi_madoshi', mp: 10, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [34, 42], thr: 45, r85aGold: 0.5 },
-    desc: 'わるいとう賊をこらしめる、いつもの呪文。敵全体に炎のダメージ。当てた敵の持っているお金を、少しいただく。', cast: '{a}「わるい子には、おしおきよ！」', anim: 'r85a_touzoku',
+    desc: 'わるい盗賊をこらしめる、いつもの呪文。敵全体に炎のダメージ。当てた敵の持っているお金を、少しいただく。', cast: '{a}「わるい子には、おしおきよ！」', anim: 'r85a_touzoku',
     masc: { cast: '{a}「わるいやつには、おしおきだ！」' },
   },
   tabi_madoshi_sig: {
@@ -59,7 +59,7 @@ export const R85A_ABILITIES = {
   ln_tonaeru: {
     name: 'となえる', kana: 'となえる', kind: 'skill', spellLike: true, job: 'lina', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'r85aChant' },
-    desc: 'じっくり呪文をとなえる。自分は「となえている」になり、ドラグ・スレイブなどの、いちばん強い呪文がうてる。ふつうの呪文をうつと、その呪文が強くなる。3回動くと消える。', cast: '{a}は、しずかに呪文をとなえ始めた…', anim: 'r85a_chant',
+    desc: 'じっくり呪文をとなえる。自分は「となえている」になり、ドラグ・スレイブなどの、一番強い呪文がうてる。ふつうの呪文をうつと、その呪文が強くなる。3回動くと消える。', cast: '{a}は、しずかに呪文をとなえ始めた…', anim: 'r85a_chant',
   },
   ln_blam: {
     name: 'ブラム・ブレイザー', kana: 'ぶらむぶれいざー', kind: 'spell', job: 'lina', mp: 12, target: 'group',
@@ -69,7 +69,7 @@ export const R85A_ABILITIES = {
   ln_raywing: {
     name: 'レイ・ウイング', kana: 'れいういんぐ', kind: 'skill', job: 'lina', mp: 8, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'agi', mult: 1.3, dur: 40 }, { type: 'buff', stat: 'eva', add: 0.15, dur: 30 }] },
-    desc: '風のからをまとって、空をとぶ。自分の素早さが上がり、よけやすくなる。', cast: '{a}「レイ・ウイング！」ふわりとうかび上がった！', anim: 'r85a_wing',
+    desc: '風のからをまとって、空をとぶ。自分の素早さが上がり、よけやすくなる。', cast: '{a}「レイ・ウイング！」ふわりと浮かび上がった！', anim: 'r85a_wing',
   },
   ln_recovery: {
     name: 'リカバリィ', kana: 'りかばりぃ', kind: 'spell', job: 'lina', mp: 10, target: 'ally', role: 'heal',

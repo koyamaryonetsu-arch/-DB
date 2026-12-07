@@ -17,7 +17,7 @@
 // ・水に 強い 装備は 作らない（第47回の 4つだけの きまり。test/water-r47.test.js）
 // ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる
 // id の 先頭: c11at_（宝箱）・c11as_（店）・c11ab_（ボス）
-import { C7_SHOP_TOOLS } from './items-c7.js?v=d60d64b3ee65';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=5fb965d8d3bd';
 
 // 強さの めやす（items-c10d.js と おなじ。ランク 0〜10）
 const CLOTH = [0, 5, 10, 14, 17, 22, 27, 33, 39, 46, 54];
@@ -40,14 +40,14 @@ const SHOP = {
   c11as_mail: { ...A('heavy', 0, SK.lo), name: '星の海のよろい', price: 52400, bonus: { hp: 28 }, desc: '星の海のしずくで、青くそめたよろい。HPが少し上がる。' },
   c11as_robe: { ...A('robe', 0, SK.mid), name: '星の海のローブ', price: 50800, bonus: { mag: 10 }, desc: '星の海の夜空の色の、ローブ。魔力が少し上がる。' },
   c11as_gi: { ...A('gi', 0, SK.mid), name: '星の海の道着', price: 50200, bonus: { agi: 11 }, desc: 'しおかぜのように、かるい道着。素早さが少し上がる。' },
-  c11as_shield: { ...S(0, SK.mid), name: 'とまり木のたて', price: 49000, desc: 'とまり木の島の、古い木でできたたて。' },
+  c11as_shield: { ...S(0, SK.mid), name: '止まり木のたて', price: 49000, desc: '止まり木の島の、古い木でできたたて。' },
   c11as_helm: { ...H(true, 0, SK.hi), name: '星の海のかぶと', price: 49600, desc: '星の形のかざりがついた、青いかぶと。' },
 };
 
 const TD = { src: 'c11a' };
 const TREASURE = {
   // 星座の 島 2
-  c11at_isle_mail: { ...A('heavy', 4, K.c4), ...TD, name: '星座の島のよろい', bonus: { hp: 62, def: 12 }, resist: { light: 0.85, ice: 0.9 }, desc: '星座の線のもようが光る、よろい。HPと守りが上がる。光に少し強い。' },
+  c11at_isle_mail: { ...A('heavy', 4, K.c4), ...TD, name: '星座の島のよろい', bonus: { hp: 62, def: 12 }, resist: { light: 0.85, ice: 0.9 }, desc: '星座の線の模様が光る、よろい。HPと守りが上がる。光に少し強い。' },
   // 星座の 島 3
   c11at_isle_robe: { ...A('robe', 4, K.c6), ...TD, name: 'ひとふでのローブ', bonus: { mag: 23, heal: 15 }, resist: { light: 0.85, dark: 0.9 }, desc: '1本の光の糸で、ひとふでにおったローブ。魔力と回復の力が上がる。光に少し強い。' },
   // 星座の門の 前
@@ -79,7 +79,7 @@ const KEY = {
   },
   [STAR_SHIP]: {
     name: '星の船', type: 'key',
-    desc: 'くぼ地の職人たちが、星のかけらで作った船。7つの音で、星の海をすすむ。',
+    desc: '窪地の職人たちが、星のかけらで作った船。7つの音で、星の海をすすむ。',
   },
 };
 

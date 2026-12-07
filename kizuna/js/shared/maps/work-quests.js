@@ -10,26 +10,26 @@
 //  9. ハネノの町の名物動画（ユーチューバーの 系統。ハネノの町の 見晴らし台・広場）
 // 10. 湯けむり宿の大そうじ（おかんの 系統。ユノハの 宿屋の 2階。べつの 小さな マップ）
 // 11. 王都のお祭りの手品ショー（手品師の 系統。王都サファラの 南の 広場・宿屋）
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { NORTH_PLACES } from './north.js?v=d60d64b3ee65';
-import { SOUTH_PLACES } from './south.js?v=d60d64b3ee65';
-import { PORT } from './sea.js?v=d60d64b3ee65';
-import { openSpot } from './labyrinth.js?v=d60d64b3ee65';
-import { room } from './fq-kit.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { NORTH_PLACES } from './north.js?v=5fb965d8d3bd';
+import { SOUTH_PLACES } from './south.js?v=5fb965d8d3bd';
+import { PORT } from './sea.js?v=5fb965d8d3bd';
+import { openSpot } from './labyrinth.js?v=5fb965d8d3bd';
+import { room } from './fq-kit.js?v=5fb965d8d3bd';
 // 第65回 D2: たのまれごと 12〜17 の 人（maps/work-quests2.js）
-import { attachWorkQuests2 } from './work-quests2.js?v=d60d64b3ee65';
+import { attachWorkQuests2 } from './work-quests2.js?v=5fb965d8d3bd';
 // 第68回 D班: たのまれごと 18〜23 の 人（maps/work-quests3.js）
-import { attachWorkQuests3 } from './work-quests3.js?v=d60d64b3ee65';
+import { attachWorkQuests3 } from './work-quests3.js?v=5fb965d8d3bd';
 // 第73回 D班: たのまれごと 24〜26 の 人（maps/work-quests4.js）
-import { attachWorkQuests4 } from './work-quests4.js?v=d60d64b3ee65';
-import { attachWorkQuests5 } from './work-quests5.js?v=d60d64b3ee65';
+import { attachWorkQuests4 } from './work-quests4.js?v=5fb965d8d3bd';
+import { attachWorkQuests5 } from './work-quests5.js?v=5fb965d8d3bd';
 // 第75回 D班: たのまれごと 30〜32 の 人（maps/work-quests6.js）
-import { attachWorkQuests6 } from './work-quests6.js?v=d60d64b3ee65';
+import { attachWorkQuests6 } from './work-quests6.js?v=5fb965d8d3bd';
 // 第80回 D班: たのまれごと 33〜35 の 人（maps/work-quests7.js）
-import { attachWorkQuests7 } from './work-quests7.js?v=d60d64b3ee65';
+import { attachWorkQuests7 } from './work-quests7.js?v=5fb965d8d3bd';
 // 第90回 D班: たのまれごと 36〜38 の 人（maps/work-quests8.js）
-import { attachWorkQuests8 } from './work-quests8.js?v=d60d64b3ee65';
+import { attachWorkQuests8 } from './work-quests8.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const WQ_OPEN = 'c5_clear'; // 第1部クリアで たのみたい 人が 立つ（maps/family-quests.js の FQ_OPEN と おなじ）
@@ -132,7 +132,7 @@ const WORK_NPCS = [
   ['fq_stage_tailor', '仕立て屋のおばあさん', 'elder', 'fq_stage_tailor', 'duna', Z, 20, 32, { show: SHOWN }],
   ['fq_stage_v1', '船乗りのおじさん', 'fq_sailor', 'fq_stage_voice1', 'duna', Z, 40, 32, { show: SHOWN }],
   ['fq_stage_v2', '港の女の子', 'girl', 'fq_stage_voice2', 'duna', Z, 31, 28, { show: SHOWN, wander: 1 }],
-  ['fq_stage_v3', '年よりの漁師', 'oldman', 'fq_stage_voice3', 'duna', Z, 45, 32, { show: SHOWN }],
+  ['fq_stage_v3', '年寄りの漁師', 'oldman', 'fq_stage_voice3', 'duna', Z, 45, 32, { show: SHOWN }],
   ...[[24, 27, 'woman'], [26, 28, 'boy'], [29, 28, 'merchant'], [31, 26, 'girl'], [33, 27, 'fq_sailor']].map(([x, y, look], i) => [`fq_stage_fan${i + 1}`, 'ステージのお客さん', look, 'fq_stage_fan', 'duna', Z, x, y, { show: opened(WQ.stageDone), dir: 'up' }]),
   // 7. ハミル: 役場の 人・こわれた 橋（西の 岸の 見えない しらべる 所。ぶつかると 話せる）・村の 人の 声・橋が できた あとの 水くみの 人
   ['fq_bridge_officer', '村の役場のサミール', 'fq_officer', 'fq_bridge_officer', 'south', Z, 27, 35, { show: SHOWN }],
@@ -155,7 +155,7 @@ const WORK_NPCS = [
   ...[[18, 19, 'bard'], [21, 22, 'woman'], [27, 21, 'merchant'], [24, 24, 'girl']].map(([x, y, look], i) => [`fq_video_tour${i + 1}`, '動画を見た旅人', look, 'fq_video_tour', 'hanono', Z, x, y, { show: opened(WQ.videoDone), wander: 1 }]),
   // 11. サファラ: お祭りの 係・ぶたい・宿屋の 手品師・屋台の おじさん（トランプ）・白い ハト・あとの お客さん
   ['fq_magic_host', 'お祭りの係ファリダ', 'fq_festival', 'fq_magic_host', 'south', Z, 36, 101, { show: SHOWN }],
-  ['fq_magic_stage', 'お祭りのぶたい', 'mon:fq_magic_stage', 'fq_magic_stage', 'south', Z, 34, 100, { show: SHOWN, fixed: true }],
+  ['fq_magic_stage', 'お祭りの舞台', 'mon:fq_magic_stage', 'fq_magic_stage', 'south', Z, 34, 100, { show: SHOWN, fixed: true }],
   ['fq_magic_man', '手品師のマジーロ', 'fq_magician', 'fq_magic_man', 'south', SAF, 7, 4, { show: SHOWN }],
   ['fq_magic_vendor', '屋台のおじさん', 'merchant', 'fq_magic_vendor', 'south', Z, 47, 102, { show: SHOWN }],
   ['fq_magic_dove', '白いハト', 'mon:fq_dove', 'fq_magic_dove', 'south', Z, 44, 100, { show: { all: [OPEN, WQ.magicStart], not: [WQ.magicDove, WQ.magicDone] }, solid: false }],

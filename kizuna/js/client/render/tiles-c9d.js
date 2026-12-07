@@ -6,9 +6,9 @@
 // ・星のはかば: 地面（480）/ 小さな くぼみと ねむる 星（481。2コマ。かすかに またたく）/ 大きな くぼみ（482）/ まわりの 岩（483）/ 古い 石の 文字（484）
 // どれも テーマで 色を かえない（暗い ので もとの 色の まま）
 // (p, v, f) … Painter / ちがい / アニメの コマ
-import { T } from '../../shared/tiles.js?v=d60d64b3ee65';
-import { prand } from './pixel.js?v=d60d64b3ee65';
-import { THEME_PARTS } from './tiles-castle.js?v=d60d64b3ee65';
+import { T } from '../../shared/tiles.js?v=5fb965d8d3bd';
+import { prand } from './pixel.js?v=5fb965d8d3bd';
+import { THEME_PARTS } from './tiles-castle.js?v=5fb965d8d3bd';
 
 const RK = { d: '#08060e', b: '#16121f', l: '#262036', hl: '#3c3456' };
 const FL = { d: '#221e30', b: '#302a42', l: '#3e3856', hl: '#5a5276' };

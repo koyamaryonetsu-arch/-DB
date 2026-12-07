@@ -13,10 +13,10 @@
 //
 // 42. 地下の川の、大なまず（サムライ小ぞうの 流れ。むしゃぶるい・ハラへった・めん！ → 大なまずと 子分の ガマと 戦う）
 // 43. ピラミッドの岸の、夜なかのゴーン（無差別格闘流の 流れ。水をかぶる・かわしてける → つりばしヤギと 戦う → どげざ）
-import { S, N, proOf, need } from './fq-common.js?v=d60d64b3ee65';
-import { rewardSteps } from './sidequests-work2.js?v=d60d64b3ee65';
-import { quiz } from './sidequests-work9.js?v=d60d64b3ee65';
-import { WQ10, WQ10_OPEN } from '../maps/work-quests10.js?v=d60d64b3ee65';
+import { S, N, proOf, need } from './fq-common.js?v=5fb965d8d3bd';
+import { rewardSteps } from './sidequests-work2.js?v=5fb965d8d3bd';
+import { quiz } from './sidequests-work9.js?v=5fb965d8d3bd';
+import { WQ10, WQ10_OPEN } from '../maps/work-quests10.js?v=5fb965d8d3bd';
 
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
 // 戦い（パーティー全員で 見る。WORK10_STORY_SCRIPTS）
@@ -31,7 +31,7 @@ const voiceOf = (start, done) => (who, lines, before, after) => (x) => {
 // ───────────── たのまれごとの 一らん（お仕事いらい板の はり紙にも 出る）─────────────
 // open … はり紙が 出る・人が 立つ フラグ、legend … 流れの 先の 伝説の 職業
 export const WORK10_QUESTS = [
-  { id: 'namazu', name: '地下の川の、大なまず', done: WQ10.namazuDone, roots: ['samurai_kid'], job: 'サムライ小ぞう', legend: 'ryujin_samurai', town: '地下の川', open: [WQ10_OPEN.namazu],
+  { id: 'namazu', name: '地下の川の、大なまず', done: WQ10.namazuDone, roots: ['samurai_kid'], job: 'サムライ小僧', legend: 'ryujin_samurai', town: '地下の川', open: [WQ10_OPEN.namazu],
     start: WQ10.namazuStart, who: 'いかだ番のおじさんザブン', npc: 'fq_namazu_host', where: '地下の川の、川の始めの岸（ヒカリゴケの里の船着き場から、いかだで）',
     paper: '川の始めのよどみに、大なまずが、すみつきました！\nいかだが、ひっくり返されます。元気なサムライさん、来てください！',
     reward: { gold: 3500, medals: 3, goods: [['seed_agi', 3], ['land_shard', 5], ['toku_herb', 3]] } },
@@ -65,7 +65,7 @@ export const NAMAZU_PLAN = [
 ];
 const namazuRaid = [
   ['sfx', 'rumble'], ['shake'],
-  ...N('ザッパーン！', '大なまずが、子分のガマを、ひきつれて、岸にとび上がってきた！'),
+  ...N('ザッパーン！', '大なまずが、子分のガマを、ひきつれて、岸に飛び上がってきた！'),
   ...S('大なまず', 'ナマ…ナマ…！\nわしのよどみで、さわぐのは、だれだー！'),
   ...fight('c9c_namazu', 'fq_namazu'),
   ...N('大なまずは、目を回して、ぷかぁ…と、うかんだ。', '…それから、ぺこりと、ひげを下げて、よどみのおくへ、すうっと、しずんでいった。'),
@@ -80,7 +80,7 @@ const namazuScene = (pro) => [
 ];
 const namazuHost = (x) => {
   if (x.flag(WQ10.namazuDone)) return S(ZABUN, '大なまずは、よどみのおくで、おとなしくしているよ。', 'いかだも、今日は、すいすいだ！');
-  if (!x.flag(WQ10_OPEN.namazu)) return S(ZABUN, 'おれは、いかだ番のザブン。', 'いかだの乗りおりは、足もとに、気をつけてな。');
+  if (!x.flag(WQ10_OPEN.namazu)) return S(ZABUN, 'おれは、いかだ番のザブン。', 'いかだの乗りおりは、足元に、気をつけてな。');
   if (x.flag(WQ10.namazuStart)) return S(ZABUN, 'ひっくり返ったいかだは、岸の南のすみだ。', 'ウキじいさんと、ナミにも、話を聞いてみてくれ。\nほら、元気の出る、おにぎりも、持っていきな！');
   const pro = proOf(x, Q.namazu);
   return [
@@ -117,14 +117,14 @@ export const GONG_PLAN = [
     ask: 'すばしこい、かげ。\nどうやって、追いかける？', opts: ['お湯をかぶって、力強いすがたで、岩かべごと、たたきわる', '水をかぶって、すばやい水のすがたで、追いかける', '大声で「まてー！」と、よびとめる'],
     ans: 1,
     miss: ['…いや、もろい岩かべが、岸ごと、くずれてしまう！', '…いや、かげは、止まらない。'],
-    yes: 'ざぶん！\n水のすがたなら、だれにも、負けない！', done: ['ぴょん、ぴょん、ぴょん！', '岩から岩へ、かげを、追いつめた！'] },
-  { pre: N('かげが、ふり向いた。\n…角のある、ヤギだ！', 'ヤギは、頭を、ぐっと低くした…！'),
+    yes: 'ざぶん！\n水のすがたなら、だれにも、負けない！', done: ['ぴょん、ぴょん、ぴょん！', '岩から岩へ、かげを、追い詰めた！'] },
+  { pre: N('かげが、振り向いた。\n…角のある、ヤギだ！', 'ヤギは、頭を、ぐっと低くした…！'),
     ask: 'ヤギの頭つきが、くる！\nどうする？', opts: ['正面から、がっちり、受け止める', 'ひらりとかわして、けり返す', '背中を向けて、にげる'],
     ans: 1,
     miss: ['…いや、ふっとばされてしまう！', '…いや、ヤギの方が、ずっと速い。'],
     yes: 'ひらり！\n…かわしてける！' },
   { pre: N('ヤギたちは、目を回して、すわりこんだ。', '…それから、しょんぼりと、ひびきの石を、見つめている。'),
-    ask: 'しょんぼりした、ヤギたち。\nどうする？', opts: ['もう二度と来るなと、追いはらう', 'ひびきの石を、こっそり、かくす', 'どげざして、いきなりけったことを、あやまる'],
+    ask: 'しょんぼりした、ヤギたち。\nどうする？', opts: ['もう二度と来るなと、追い払う', 'ひびきの石を、こっそり、かくす', 'どげざして、いきなりけったことを、あやまる'],
     ans: 2,
     miss: ['…いや、それでは、ヤギたちが、かわいそうだ。', '…いや、ひびきの石は、大事な石だ。'],
     forgive: '…ううん。\nまずは、ちゃんと、あやまろう。',
@@ -139,7 +139,7 @@ const gongRaid = [
 const gongScene = (pro) => [
   ['sfx', 'sparkle'],
   ...S('つりばしヤギたち', 'メエ…？\n（ヤギたちは、ぺろりと、手をなめた）'),
-  ...S(DOBO, 'やっぱりな。\nふたごの道のつりばしも、ヤギが通ると、ゴーンと鳴るらしい。あいつら、あの音が、好きなだけなんじゃ。'),
+  ...S(DOBO, 'やっぱりな。\n双子の道のつりばしも、ヤギが通ると、ゴーンと鳴るらしい。あいつら、あの音が、好きなだけなんじゃ。'),
   ...S(TAPUN, 'なあんだ、音が、好きだったのかい。', 'じゃあ、この古いなべを、くいに、つるしてあげよう。\n昼の間なら、いくら鳴らしても、いいよ！'),
   ...N('カーン！\nヤギたちは、うれしそうに、なべに、頭つきをした。'),
   ...S(pro.name, 'これで、夜は、みんな、ぐっすりだな。\n…ふう、どげざは、なれてるけど、ヤギには、初めてだぜ。'),

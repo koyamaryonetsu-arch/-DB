@@ -6,12 +6,12 @@
 //   影の まわりに 白い 光の わ（ブーメランまでの 数）
 // ・バナー: のろいの 前ぶれ・ねむった・はね返した／かべを こわした・また はえた／変身・いきの 前ぶれ・いき／ねらった・ブーメランの 前ぶれ・はね返した・当たった
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音（client/battle-c7s.js から client/battle-ch4.js・client/battle.js に まぜる）
-import { C7_WITCH, C7_SHADOW } from '../shared/data/monsters-c7i.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
-import { el } from './ui/dom.js?v=d60d64b3ee65';
+import { C7_WITCH, C7_SHADOW } from '../shared/data/monsters-c7i.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
+import { el } from './ui/dom.js?v=5fb965d8d3bd';
 // 第2部 第8章 第1幕: オウムのイアゴン・大臣ジャハール（コブラ・魔人）の がめん（battle-c8a.js）
 //   （大技・味方の まど・音の 表は client/battle-ch4.js・client/battle.js が じかに まぜる）
-import { C8A_OWN_TELE, c8aSprite, c8aDraw, c8aPresent } from './battle-c8a.js?v=d60d64b3ee65';
+import { C8A_OWN_TELE, c8aSprite, c8aDraw, c8aPresent } from './battle-c8a.js?v=5fb965d8d3bd';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c7s.js の C7S_OWN_TELE に まぜる）
 export const C7I_OWN_TELE = [C7_WITCH, C7_SHADOW, ...C8A_OWN_TELE];
@@ -192,17 +192,17 @@ export function c7iPresent(scene, ev, fx, anim, actor) {
   const names = (ids) => (ids || []).map(nameOf).filter(Boolean).join('と');
   if (ev.c7iCurse?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に百年ねむりののろい…！身を守れ！', 'danger');
+    scene.banner('！次に百年ねむりの呪い…！身を守れ！', 'danger');
   }
   if (ev.c7iSleep) {
     if (ev.c7iSleep.safe?.length && !ev.c7iSleep.slept?.length) {
       g.audio.sfx('sparkle');
-      scene.banner('みんな、のろいをはね返した！', 'combo');
-    } else scene.banner(ev.c7iSleep.slept?.length ? `${names(ev.c7iSleep.slept)}がねむってしまった…！` : 'のろいは、だれにも効かなかった！', ev.c7iSleep.slept?.length ? 'danger' : 'combo');
+      scene.banner('みんな、呪いを跳ね返した！', 'combo');
+    } else scene.banner(ev.c7iSleep.slept?.length ? `${names(ev.c7iSleep.slept)}がねむってしまった…！` : '呪いは、だれにも効かなかった！', ev.c7iSleep.slept?.length ? 'danger' : 'combo');
   }
   if (ev.c7iBreak) {
     g.audio.sfx('crit');
-    scene.banner('いばらのかべをこわした！今なら魔女にダメージがとどく！', 'combo');
+    scene.banner('茨のかべをこわした！今なら魔女にダメージがとどく！', 'combo');
   }
   if (ev.c7iRegrow) scene.banner('また、いばらのかべがのびてきた…！', 'danger');
   if (ev.c7iDragon) {
@@ -219,7 +219,7 @@ export function c7iPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c7iMark) {
     g.audio.sfx('warn');
-    scene.banner(`！${names(ev.c7iMark.who)}がねらわれた！身を守ると、はね返せる！`, 'danger');
+    scene.banner(`！${names(ev.c7iMark.who)}がねらわれた！身を守ると、跳ね返せる！`, 'danger');
   }
   if (ev.c7iAimLeft?.lead === 1) {
     g.audio.sfx('warn');
@@ -228,7 +228,7 @@ export function c7iPresent(scene, ev, fx, anim, actor) {
   if (ev.c7iThrow) {
     if (ev.c7iThrow.back?.length) {
       g.audio.sfx('crit');
-      scene.banner(ev.c7iThrow.hit?.length ? `${names(ev.c7iThrow.back)}がはね返した！（${names(ev.c7iThrow.hit)}には当たった…）` : `${names(ev.c7iThrow.back)}がブーメランをはね返した！`, ev.c7iThrow.hit?.length ? 'danger' : 'combo');
+      scene.banner(ev.c7iThrow.hit?.length ? `${names(ev.c7iThrow.back)}が跳ね返した！（${names(ev.c7iThrow.hit)}には当たった…）` : `${names(ev.c7iThrow.back)}がブーメランを跳ね返した！`, ev.c7iThrow.hit?.length ? 'danger' : 'combo');
     } else {
       scene.shake?.(700, 7);
       scene.banner('かげブーメランが当たった…！', 'danger');

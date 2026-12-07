@@ -7,9 +7,9 @@
 //   スイトール1号 … そうじきの 形の メカに 3人組（キラジョ・ボヤッチ・ズラッカ）が 乗る。ホースは 右へ（となりの すいこみ口へ）
 //   ホシモリ … 石の ふくろう。コマ 0・1 … ためし / 2・3 … 夜明けに しずかに うなずく（client/battle-c9a.js の c9aSprite が pub の hmWin で えらぶ）
 // ・すいこみ口 … ボスの しかけの 部ひん（ふつうの こまかさ）
-import { fit, spark, bez } from './ch3-draw.js?v=d60d64b3ee65';
+import { fit, spark, bez } from './ch3-draw.js?v=5fb965d8d3bd';
 // 第3部 第1章 第2幕（c9b-art.js）
-import { addC9bArt } from './c9b-art.js?v=d60d64b3ee65';
+import { addC9bArt } from './c9b-art.js?v=5fb965d8d3bd';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

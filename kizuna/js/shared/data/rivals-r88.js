@@ -63,23 +63,23 @@ export const RIVALS = [
   {
     id: 'h_chou', work: 'houshin', n: 1, name: 'ちょう公明', lv: 80, job: 'magic_swordsman', look: L(0, 'wavy', 'blonde', 4),
     use: 'r88_kinkosen', reward: ['r88_kinkosen'], words: 'ノーブルに、美しく戦おうではないか！',
-    sig: { name: '七色の竜のあらし', el: 'fire', anim: 'r83a_fire', charge: '{a}が金こうせんを大きく開いた！\n七色の竜が、空でうずを巻き始めた…！', cast: '{a}の金こうせんから、七色の竜がいっせいにおそいかかった！' },
+    sig: { name: '七色の竜の嵐', el: 'fire', anim: 'r83a_fire', charge: '{a}が金こうせんを大きく開いた！\n七色の竜が、空でうずを巻き始めた…！', cast: '{a}の金こうせんから、七色の竜が一斉におそいかかった！' },
     tune: { hp: 0.85, dmg: 1 },
   },
   {
     id: 'h_dakki', work: 'houshin', n: 2, name: 'だっき', lv: 80, job: 'star_diva', look: L(1, 'hime', 'black', 6, 'fair', 'calm'),
     use: 'r88_keisei', reward: ['r88_keisei'], words: 'あら、かわいいお客さん。少しあそんであげるわ。',
-    sig: { name: '羽衣のまどわしの光', el: 'dark', anim: 'dark1', charge: '{a}の羽衣が、ふしぎな色にゆらめき始めた…！', cast: '{a}の羽衣から、まどわしの光があふれ出した！' },
+    sig: { name: '羽衣のまどわしの光', el: 'dark', anim: 'dark1', charge: '{a}の羽衣が、不思議な色にゆらめき始めた…！', cast: '{a}の羽衣から、まどわしの光があふれ出した！' },
     tune: { hp: 0.92, dmg: 1 },
   },
   {
     id: 'h_bunchu', work: 'houshin', n: 3, name: '聞仲', lv: 82, job: 'monster_master', look: L(0, 'long', 'black', 3, 'light', 'sharp'),
     use: 'r88_kinben', reward: ['r88_kinben'], words: '国を守るためなら、わたしは何度でも立ちはだかる。',
-    sig: { name: '禁べん・千里打ち', at: 0.8, after: 3, anim: 'r83a_whip', charge: '{a}が禁べんを、天高くふり上げた！\nムチが、遠くの空までのびていく…！', cast: '{a}の禁べんが、雨のようにふりそそいだ！' },
+    sig: { name: '禁べん・千里打ち', at: 0.8, after: 3, anim: 'r83a_whip', charge: '{a}が禁べんを、天高く振り上げた！\nムチが、遠くの空までのびていく…！', cast: '{a}の禁べんが、雨のようにふりそそいだ！' },
     tune: { hp: 1.07, dmg: 1 },
   },
   {
-    id: 'h_sansen', work: 'houshin', n: 4, name: '三人の大せん人', lv: 84,
+    id: 'h_sansen', work: 'houshin', n: 4, name: '三人の大仙人', lv: 84,
     members: [
       { name: '元始天尊', job: 'daikenja', look: L(0, 'bald', 'white', 7, 'light', 'calm') },
       { name: '通天教主', job: 'archmage', look: L(0, 'long', 'silver', 3, 'fair', 'sharp') },
@@ -87,7 +87,7 @@ export const RIVALS = [
     ],
     // G6班（設計書 7-2）: 太極図の巻物（太上老君の 品）も。もう 勝って いる 人は、もう一度 勝つと 持って いない 分だけ もらえる
     //   added … あとから 足した ごほうび（勝ちずみの 人に しおりの おすすめで 知らせる。shared/rivals-r88.js の rivalRec）
-    use: 'r88_banko', reward: ['r88_banko', 'r88_rokkon', 'r88_taikyoku'], added: ['r88_taikyoku'], words: 'せん人界の三人が、そなたらの力を見とどけよう。',
+    use: 'r88_banko', reward: ['r88_banko', 'r88_rokkon', 'r88_taikyoku'], added: ['r88_taikyoku'], words: '仙人界の三人が、そなたらの力を見届けよう。',
     sig: { name: 'ばん古ばんの大重力', anim: 'debuff', charge: '{a}が、ばん古ばんの旗を大きくかかげた！\nまわりが、ずしりと重くなっていく…！', cast: '{a}のばん古ばんから、大地をゆらす重力がおしよせた！' },
     tune: { hp: 0.83, dmg: 1 },
   },
@@ -107,7 +107,7 @@ export const RIVALS = [
       { name: 'カエル男', job: 'kinniku_kappa', look: L(0, 'bald', 'green', 2, 'light', 'round') },
     ],
     use: 'r88_saber', reward: ['r88_saber', 'r88_snake_spear', 'r88_frog_axe'], words: 'おれたち八おにを、たおせるものか！',
-    sig: { name: 'こうもりの大急こう', anim: 'slash_heavy', charge: '{a}が、天じょうまでまい上がった！\nつばさを大きく広げている…！', cast: '{a}が、目にもとまらぬ速さでおそいかかった！' },
+    sig: { name: 'こうもりの大急こう', anim: 'slash_heavy', charge: '{a}が、天井まで舞い上がった！\n翼を大きく広げている…！', cast: '{a}が、目にもとまらぬ速さでおそいかかった！' },
     tune: { hp: 0.8, dmg: 1 },
   },
   {
@@ -131,7 +131,7 @@ export const RIVALS = [
   {
     id: 'y_oni', work: 'yaiba', n: 5, name: 'おに丸', lv: 66, job: 'magic_swordsman', look: L(0, 'spiky', 'black', 0, 'light', 'sharp'),
     use: 'r88_fujin_sword', reward: ['r88_fujin_sword'], words: 'ふん、また会ったな。今日こそ決着をつけるぞ！',
-    sig: { name: '風神剣・大竜まき', el: 'wind', anim: 'r82b_slash', charge: '{a}が風神剣をかかげた！\nまわりの風が、ごうごうとうなり始めた…！', cast: '{a}の風神剣から、大きな竜まきがまき起こった！' },
+    sig: { name: '風神剣・大竜巻', el: 'wind', anim: 'r82b_slash', charge: '{a}が風神剣をかかげた！\nまわりの風が、ごうごうとうなり始めた…！', cast: '{a}の風神剣から、大きな竜巻がまき起こった！' },
     tune: { hp: 1.5, dmg: 1 },
   },
   {
@@ -145,7 +145,7 @@ export const RIVALS = [
   {
     id: 's_naga', work: 'slayers', n: 1, name: 'ナーガ', lv: 60, job: 'archmage', look: L(1, 'long', 'black', 3, 'fair', 'smile'),
     use: 'r88_naga_spike', reward: ['r88_naga_spike'], words: 'おーっほっほっほ！このナーガさまが相手よ！',
-    sig: { name: 'トゲのかたあて大とっしん', anim: 'laugh', charge: '{a}が、高らかに笑い始めた！\nトゲのかたあてが、きらりと光る…！', cast: '{a}が、笑いながらトゲのかたあてで体当たりしてきた！' },
+    sig: { name: 'トゲのかたあて大突進', anim: 'laugh', charge: '{a}が、高らかに笑い始めた！\nトゲのかたあてが、きらりと光る…！', cast: '{a}が、笑いながらトゲのかたあてで体当たりしてきた！' },
     tune: { hp: 1.37, dmg: 1 },
   },
   {
@@ -156,8 +156,8 @@ export const RIVALS = [
   },
   {
     id: 's_xellos', work: 'slayers', n: 3, name: 'ゼロス', lv: 80, job: 'datenshi', look: L(0, 'bob', 'purple', 3, 'fair', 'smile'),
-    use: 'r88_demonblood', reward: ['r88_demonblood'], words: 'それは、ひみつです。さあ、始めましょうか。',
-    sig: { name: '魔血玉の闇のうず', el: 'dark', anim: 'dark1', charge: '{a}が、にこにこしながらつえをかかげた…！\n4つの玉が、ふしぎな色に光り始めた…！', cast: '{a}のまわりから、闇のうずがおしよせた！' },
+    use: 'r88_demonblood', reward: ['r88_demonblood'], words: 'それは、秘密です。さあ、始めましょうか。',
+    sig: { name: '魔血玉の闇のうず', el: 'dark', anim: 'dark1', charge: '{a}が、にこにこしながらつえをかかげた…！\n4つの玉が、不思議な色に光り始めた…！', cast: '{a}のまわりから、闇のうずがおしよせた！' },
     tune: { hp: 0.96, dmg: 1 },
   },
   {
@@ -167,13 +167,13 @@ export const RIVALS = [
       { name: 'シーリウス', job: 'magic_swordsman', look: L(0, 'short', 'blonde', 1, 'fair', 'calm') },
     ],
     use: 'r88_bodigar', reward: ['r88_bodigar', 'r88_nezard'], words: '異界の魔王の武器の力、見せてあげよう。',
-    sig: { name: 'ボーディガーの大地われ', anim: 'quake', charge: '{a}が、大きなつちを高くふり上げた！\n地面が、ぐらぐらゆれ始めた…！', cast: '{a}のボーディガーが、大地をたたきわった！' },
+    sig: { name: 'ボーディガーの大地割れ', anim: 'quake', charge: '{a}が、大きなつちを高く振り上げた！\n地面が、ぐらぐらゆれ始めた…！', cast: '{a}のボーディガーが、大地をたたきわった！' },
     tune: { hp: 0.76, dmg: 1 },
   },
   {
     id: 's_shabra', work: 'slayers', n: 5, name: '赤い目の魔王', lv: 100, job: 'grand_magus', look: L(0, 'long', 'red', 0, 'fair', 'sharp'), bg: 'castle_fire',
     use: 'r88_gorun', reward: ['r88_gorun'], words: 'よくぞ来た。光の剣の持ち主にふさわしいか、見せてもらおう。',
-    sig: { name: '赤い目の魔王の大火', el: 'fire', anim: 'fire3', charge: '{a}の赤い目が、ぎらりと光った！\nまわりが、まっ赤にそまっていく…！', cast: '{a}から、赤い炎の大波がおしよせた！' },
+    sig: { name: '赤い目の魔王の大火', el: 'fire', anim: 'fire3', charge: '{a}の赤い目が、ぎらりと光った！\nまわりが、真っ赤にそまっていく…！', cast: '{a}から、赤い炎の大波がおしよせた！' },
     tune: { hp: 0.56, dmg: 1 },
   },
 
@@ -181,7 +181,7 @@ export const RIVALS = [
   {
     id: 'r_mokuren', work: 'rekka', n: 1, name: '木れん', lv: 60, job: 'monster_master', look: L(0, 'bob', 'green', 2, 'light', 'smile'),
     use: 'r88_kodama', reward: ['r88_kodama'], words: 'ぼくの木は、どこまでものびるよ！',
-    sig: { name: '木だまの大きな根', anim: 'r83a_whip', charge: '{a}の体から、木の根がのび始めた！\n根が、ぐんぐん大きくなっていく…！', cast: '{a}の木の根が、いっせいにおそいかかった！' },
+    sig: { name: '木だまの大きな根', anim: 'r83a_whip', charge: '{a}の体から、木の根がのび始めた！\n根が、ぐんぐん大きくなっていく…！', cast: '{a}の木の根が、一斉におそいかかった！' },
     tune: { hp: 1.4, dmg: 1 },
   },
   {
@@ -204,7 +204,7 @@ export const RIVALS = [
   },
   {
     id: 'r_raiha', work: 'rekka', n: 5, name: '雷は', lv: 100, job: 'summoner', look: L(0, 'long', 'blonde', 4, 'fair', 'calm'), bg: 'arena',
-    use: 'r88_raijin', reward: ['r88_raijin'], words: 'いい戦いにしましょう。手かげんはしませんよ。',
+    use: 'r88_raijin', reward: ['r88_raijin'], words: 'いい戦いにしましょう。手加減はしませんよ。',
     sig: { name: '雷神・百のいかずち', el: 'bolt', anim: 'r88_raijin', charge: '{a}の雷神が、ばちばちと光り始めた！\n空いっぱいに、雷の力が集まっていく…！', cast: '{a}の雷神から、百のいかずちがふりそそいだ！' },
     tune: { hp: 0.72, dmg: 1 },
   },
@@ -219,7 +219,7 @@ export const RIVALS = [
   {
     id: 'iy_kouga', work: 'inuyasha', n: 2, name: 'こうが', lv: 62, job: 'god_hand', look: L(0, 'pony', 'black', 4, 'tan', 'brave'),
     use: 'r88_iy_goraishi', reward: ['r88_iy_goraishi'], words: 'おれの足の速さに、ついてこられるか！',
-    sig: { name: '五雷指・いなずまのツメ', el: 'bolt', anim: 'bolt2', charge: '{a}のツメが、ばちばちと光り始めた！\nつむじ風のように走り回っている…！', cast: '{a}の五雷指から、いなずまがほとばしった！' },
+    sig: { name: '五雷指・稲妻のツメ', el: 'bolt', anim: 'bolt2', charge: '{a}のツメが、ばちばちと光り始めた！\nつむじ風のように走り回っている…！', cast: '{a}の五雷指から、稲妻がほとばしった！' },
     tune: { hp: 1.19, dmg: 1 },
   },
   {
@@ -229,7 +229,7 @@ export const RIVALS = [
       { name: 'じゃこつ', job: 'sword_master', look: L(0, 'long', 'black', 6, 'fair', 'smile') },
     ],
     use: 'r88_iy_banryu', reward: ['r88_iy_banryu', 'r88_iy_jakotsu'], words: 'おれたち七人隊の、うでを見せてやる！',
-    sig: { name: 'ばん竜・大竜雷せん', el: 'bolt', anim: 'bolt2', charge: '{a}が、大きなほこを空につき上げた！\n空に、雷の力が集まっていく…！', cast: '{a}のばん竜から、雷がいっせいに落ちてきた！' },
+    sig: { name: 'ばん竜・大竜雷せん', el: 'bolt', anim: 'bolt2', charge: '{a}が、大きなほこを空に突き上げた！\n空に、雷の力が集まっていく…！', cast: '{a}のばん竜から、雷が一斉に落ちてきた！' },
     tune: { hp: 0.81, dmg: 1 },
   },
   {
@@ -241,7 +241,7 @@ export const RIVALS = [
   {
     id: 'iy_sessho2', work: 'inuyasha', n: 5, name: '本気のせっしょう丸', lv: 100, job: 'sword_master', look: L(0, 'long', 'silver', 7, 'fair', 'sharp'), bg: 'hoshiyomi',
     use: 'r88_iy_bakusaiga', reward: ['r88_iy_bakusaiga'], words: 'わたし自身の刀で、相手をしてやろう。',
-    sig: { name: '爆さいが・くずれる光', at: 0.8, after: 3, anim: 'r88_bakusai', charge: '{a}の左うでから、みどりの光の刀が生まれた…！\nまわりの空気が、ぴりぴりとふるえている…！', cast: '{a}が爆さいがをふりぬくと、光がつぎつぎとはじけた！' },
+    sig: { name: '爆さいが・くずれる光', at: 0.8, after: 3, anim: 'r88_bakusai', charge: '{a}の左うでから、みどりの光の刀が生まれた…！\nまわりの空気が、ぴりぴりとふるえている…！', cast: '{a}が爆さいがをふりぬくと、光が次々とはじけた！' },
     tune: { hp: 0.33, dmg: 1 },
   },
 
@@ -253,7 +253,7 @@ export const RIVALS = [
       { name: 'くらま', job: 'monster_master', look: L(0, 'long', 'red', 6, 'fair', 'calm') },
       { name: 'ごうき', job: 'god_hand', look: L(0, 'buzz', 'blue', 2, 'tan', 'sharp') },
     ],
-    use: 'r88_yh_goma', reward: ['r88_yh_goma', 'r88_yh_ankoku', 'r88_yh_gakidama'], words: 'れい界の秘宝は、かんたんにはわたさない。',
+    use: 'r88_yh_goma', reward: ['r88_yh_goma', 'r88_yh_ankoku', 'r88_yh_gakidama'], words: '霊界の秘宝は、簡単にはわたさない。',
     sig: { name: '降魔の剣・闇切り', el: 'dark', anim: 'dark_slash', charge: '{a}が、降魔の剣をかまえた…！\n剣が、黒い光をすいこんでいく…！', cast: '{a}の降魔の剣が、闇のやいばをはなった！' },
     tune: { hp: 1.05, dmg: 1 },
   },
@@ -264,7 +264,7 @@ export const RIVALS = [
       { name: '黒もも太ろう', job: 'guardian', look: L(0, 'short', 'black', 0, 'light', 'brave') },
     ],
     use: 'r88_yh_makoku', reward: ['r88_yh_makoku', 'r88_yh_kibidango'], words: '昔話のヒーローは、わたしたちだ！',
-    sig: { name: '魔こく鳴斬剣・なきさけぶ刀', el: 'dark', anim: 'dark_slash', charge: '{a}が刀をふると、ふしぎななき声がひびき始めた…！\n声が、どんどん大きくなっていく…！', cast: '{a}の刀から、なき声のようなやいばがとんできた！' },
+    sig: { name: '魔こく鳴斬剣・なきさけぶ刀', el: 'dark', anim: 'dark_slash', charge: '{a}が刀をふると、不思議ななき声がひびき始めた…！\n声が、どんどん大きくなっていく…！', cast: '{a}の刀から、なき声のようなやいばがとんできた！' },
     tune: { hp: 0.81, dmg: 1 },
   },
   {
@@ -282,7 +282,7 @@ export const RIVALS = [
   {
     id: 'yh_genkai', work: 'yuhaku', n: 5, name: '幻海', lv: 100, job: 'yusuke', look: L(1, 'short', 'pink', 1, 'light', 'calm'), bg: 'temple3',
     use: 'r88_yh_reikou', reward: ['r88_yh_reikou'], words: 'わたしの修行は、きびしいよ。',
-    sig: { name: 'れい光はどう・大はどう', el: 'light', anim: 'r88_reikou', charge: '{a}の両手に、青白い光が集まっていく…！\nれい力が、どんどん大きくなっていく…！', cast: '{a}の両手から、大きな光のはどうがはなたれた！' },
+    sig: { name: 'れい光波動・大はどう', el: 'light', anim: 'r88_reikou', charge: '{a}の両手に、青白い光が集まっていく…！\n霊力が、どんどん大きくなっていく…！', cast: '{a}の両手から、大きな光のはどうがはなたれた！' },
     tune: { hp: 0.63, dmg: 1 },
   },
   ...g8Rivals(), // G8班: らんま1/2・じごく先生ぬ〜べ〜（ファイルの さいご）
@@ -300,7 +300,7 @@ export const RIVALS = [
 ];
 
 // その 作品の 職業の 家族が いる 時の ひとこと（rv.same が ない とき）
-export const SAME_WORDS = 'ほう、同じ道を行く者か。ならば、手かげんはせぬぞ。';
+export const SAME_WORDS = 'ほう、同じ道を行く者か。ならば、手加減はせぬぞ。';
 // 大技の 前ぶれ（ほかの 時の at・after。rv.sig に 書けば その 人だけ かわる）
 export const SIG_AT = 0.6;
 export const SIG_AFTER = 5;
@@ -380,7 +380,7 @@ export function rivalAbilities() {
     const s = rv.sig;
     if (!s) continue;
     out[sigChargeId(rv.id)] = {
-      name: `${s.name}の前ぶれ`, kind: 'monster', target: 'self',
+      name: `${s.name}の前触れ`, kind: 'monster', target: 'self',
       effect: { type: 'telegraph', next: sigId(rv.id) }, cast: `${s.charge}\n（次の番に大技が来る！身を守ろう）`, anim: 'charge',
       desc: `次の番に「${s.name}」。身を守ろう。`,
     };
@@ -402,7 +402,7 @@ const phantom = (lv, hp, str, def, agi, mag, speed, exp) => ({
   resist: { ...STATUS },
   actions: [{ w: 1, id: 'attack' }],
   phases: [{ hpBelow: 0.35, msg: ['まぼろしの体から、するどい気があふれ出した！', '…攻撃力が上がった！'], buff: { atk: 1.12 } }],
-  desc: 'まぼろしの回ろうで戦う、ライバルのまぼろし。職業の技と、自分の品の大技を使ってくる。',
+  desc: 'まぼろしの回廊で戦う、ライバルのまぼろし。職業の技と、自分の品の大技を使ってくる。',
 });
 export const RIVAL_MONSTERS = {
   rival_phantom60: phantom(60, 25500, 237, 154, 102, 221, 0.72, 12000),
@@ -450,7 +450,7 @@ function g8Rivals() {
     {
       id: 'rm_ryoga', work: 'ranma', n: 3, name: '良が', lv: 64, job: 'guardian', look: L(0, 'wild', 'black', 3, 'tan', 'brave'),
       use: 'r88_rm_bangasa', reward: ['r88_rm_bangasa'], words: 'ここはどこだ…？まあいい、勝負だ！',
-      sig: { name: '番がさ・大地くだき', anim: 'quake', charge: '{a}が、重い番がさを高くふり上げた！\n地面に、ひびが走っていく…！', cast: '{a}の番がさが、地面ごと打ちくだいた！' },
+      sig: { name: '番がさ・大地くだき', anim: 'quake', charge: '{a}が、重い番がさを高く振り上げた！\n地面に、ひびが走っていく…！', cast: '{a}の番がさが、地面ごと打ち砕いた！' },
       tune: { hp: 1.43, dmg: 1 },
     },
     {
@@ -461,22 +461,22 @@ function g8Rivals() {
     },
     {
       id: 'rm_cologne', work: 'ranma', n: 5, name: 'コロン', lv: 80, job: 'daikenja', look: L(1, 'long', 'white', 6, 'light', 'calm'),
-      use: 'r88_rm_kaen', reward: ['r88_rm_kaen', 'r88_rm_hanten'], words: 'ほう、わかいの。女けつ族の長の力、見せてやろうかの。',
+      use: 'r88_rm_kaen', reward: ['r88_rm_kaen', 'r88_rm_hanten'], words: 'ほう、わかいの。女傑族の長の力、見せてやろうかの。',
       same: 'ほう、むこどのと同じ道の者か。ならば、えんりょはせんぞ。',
-      sig: { name: '火炎じょう・竜の大炎', el: 'fire', anim: 'r88_kaen', charge: '{a}が、火炎じょうで地面をとんとついた！\nつえの竜が、ゆっくりと口を開いていく…！', cast: '{a}の火炎じょうの竜が、大きな炎をはき出した！' },
+      sig: { name: '火炎上・竜の大炎', el: 'fire', anim: 'r88_kaen', charge: '{a}が、火炎上で地面をとんとついた！\nつえの竜が、ゆっくりと口を開いていく…！', cast: '{a}の火炎上の竜が、大きな炎を吐き出した！' },
       tune: { hp: 0.98, dmg: 1 },
     },
     // ── じごく先生ぬ〜べ〜（名品・ふつうを くれる 人は Lv60 ごろ・さいごの おにの手の おには 伝説で Lv100）──
     {
       id: 'nb_izuna', work: 'nube', n: 1, name: 'いずな', lv: 60, job: 'monster_master', look: L(1, 'pony', 'brown', 5, 'fair', 'smile'),
       use: 'r88_nb_kuda', reward: ['r88_nb_kuda'], words: 'うちの管ぎつねは、なんでもお見通しやで！',
-      sig: { name: '管ぎつね・百ぴき行進', at: 0.8, after: 3, anim: 'r83a_fire', charge: '{a}が、竹づつのふたをぽんと開けた！\n小さなきつねが、つぎつぎに顔を出す…！', cast: '{a}の竹づつから、管ぎつねがどっととび出した！' },
+      sig: { name: '管ぎつね・百ぴき行進', at: 0.8, after: 3, anim: 'r83a_fire', charge: '{a}が、竹筒のふたをぽんと開けた！\n小さなきつねが、次々に顔を出す…！', cast: '{a}の竹筒から、管ぎつねがどっと飛び出した！' },
       tune: { hp: 1.39, dmg: 1 },
     },
     {
       id: 'nb_yukime', work: 'nube', n: 2, name: 'ゆきめ', lv: 62, job: 'snow_queen', look: L(1, 'long', 'silver', 1, 'fair', 'calm'),
       use: 'r88_nb_kimono', reward: ['r88_nb_kimono'], words: 'わたしの雪、とってもつめたいですよ。',
-      sig: { name: '雪女の大ふぶき', el: 'ice', anim: 'blizzard', charge: '{a}のまわりに、雪がまい始めた！\nあたりが、白くこおっていく…！', cast: '{a}から、大きなふぶきがふきつけた！' },
+      sig: { name: '雪女の大吹雪', el: 'ice', anim: 'blizzard', charge: '{a}のまわりに、雪がまい始めた！\nあたりが、白くこおっていく…！', cast: '{a}から、大きなふぶきがふきつけた！' },
       tune: { hp: 1.02, dmg: 1 },
     },
     {
@@ -488,13 +488,13 @@ function g8Rivals() {
     {
       id: 'nb_minki', work: 'nube', n: 4, name: 'みんき', lv: 66, job: 'datenshi', look: L(1, 'twin', 'red', 0, 'fair', 'smile'),
       use: 'r88_nb_yoroi', reward: ['r88_nb_yoroi'], words: 'お兄ちゃんのために、わたしもがんばるんだから！',
-      sig: { name: 'おにのよろい・空からの一げき', anim: 'slash_heavy', charge: '{a}が、つばさを広げて天じょうまでまい上がった！\nぐんぐん速さをましていく…！', cast: '{a}が、空からまっすぐにおりてきた！' },
+      sig: { name: 'おにのよろい・空からの一撃', anim: 'slash_heavy', charge: '{a}が、翼を広げて天井まで舞い上がった！\nぐんぐん速さをましていく…！', cast: '{a}が、空からまっすぐにおりてきた！' },
       tune: { hp: 1.43, dmg: 1 },
     },
     {
       id: 'nb_haki', work: 'nube', n: 5, name: 'おにの手のおに', lv: 100, job: 'jigoku_sensei', look: L(0, 'wild', 'red', 0, 'tan', 'sharp'),
       use: 'r88_nb_onite', reward: ['r88_nb_onite'], words: 'ふん、先生の手の中はたいくつでな。少しあばれさせてもらうぞ！',
-      same: 'ほう、おまえも手ぶくろの先生か。おもしろい、力くらべだ！',
+      same: 'ほう、おまえも手袋の先生か。おもしろい、力くらべだ！',
       sig: { name: 'おにの手・大きなこぶし', anim: 'r88_onite', charge: '{a}の大きな手が、赤くかがやき始めた！\nこぶしに、ものすごい力が集まっていく…！', cast: '{a}の大きなこぶしが、ふりおろされた！' },
       tune: { hp: 0.5, dmg: 1 },
     },
@@ -517,7 +517,7 @@ function g10Rivals() {
     {
       id: 'nr_zabuza', work: 'naruto', n: 1, name: '再不斬', lv: 60, job: 'magic_swordsman', look: L(0, 'buzz', 'black', 0, 'light', 'sharp'), bg: 'swamp',
       use: 'r88_nr_kubikiri', reward: ['r88_nr_kubikiri'], words: 'きりの里の大刀、受けてみるか？',
-      sig: { name: '断刀・かくれ切り', anim: 'slash_heavy', charge: '{a}のまわりに、白いもやが立ちこめた！\n大きな刀のかげが、ゆらりと動く…！', cast: '{a}が、もやの中から大きな刀をふりぬいた！' },
+      sig: { name: '断刀・かくれ切り', anim: 'slash_heavy', charge: '{a}のまわりに、白いもやが立ち込めた！\n大きな刀のかげが、ゆらりと動く…！', cast: '{a}が、もやの中から大きな刀をふりぬいた！' },
       tune: { hp: 1.18, dmg: 1 },
     },
     {
@@ -533,13 +533,13 @@ function g10Rivals() {
         { name: '銀角', job: 'archmage', look: L(0, 'wild', 'silver', 3, 'tan', 'smile') },
       ],
       use: 'r88_nr_basho', reward: ['r88_nr_basho', 'r88_nr_benihyoutan'], words: 'おれたち兄弟の宝具、見せてやるぜ！',
-      sig: { name: 'ばしょうせん・大あらし', el: 'wind', anim: 'r88_basho', charge: '{a}が、大きなうちわをふりかぶった！\n炎と雷と風が、うちわに集まっていく…！', cast: '{a}のばしょうせんから、大あらしがふき出した！' },
+      sig: { name: 'ばしょうせん・大嵐', el: 'wind', anim: 'r88_basho', charge: '{a}が、大きなうちわをふりかぶった！\n炎と雷と風が、うちわに集まっていく…！', cast: '{a}のばしょうせんから、大嵐が吹き出した！' },
       tune: { hp: 0.82, dmg: 1 },
     },
     {
       id: 'nr_minato', work: 'naruto', n: 4, name: '四代目火影', lv: 84, job: 'konoha', look: L(0, 'spiky', 'blonde', 7, 'fair', 'calm'),
       use: 'r88_nr_hiraishin', reward: ['r88_nr_hiraishin'], words: '里を守る火影の速さ、見せてあげよう。',
-      sig: { name: '飛雷神・一しゅんの光', el: 'bolt', anim: 'slash_multi', charge: '{a}が、三つまたのクナイをあちこちに投げた！\nクナイのしるしが、光り始めた…！', cast: '{a}が、光のようにクナイからクナイへとびうつった！' },
+      sig: { name: '飛雷神・一瞬の光', el: 'bolt', anim: 'slash_multi', charge: '{a}が、三つまたのクナイをあちこちに投げた！\nクナイのしるしが、光り始めた…！', cast: '{a}が、光のようにクナイからクナイへとびうつった！' },
       tune: { hp: 0.85, dmg: 1 },
     },
     {
@@ -565,13 +565,13 @@ function g10Rivals() {
     {
       id: 'km_tengen', work: 'kimetsu', n: 3, name: '宇ずい天元', lv: 64, job: 'konoha', look: L(0, 'long', 'white', 4, 'fair', 'smile'),
       use: 'r88_km_oto', reward: ['r88_km_oto'], words: 'はでにいくぜ！ついてこられるか？',
-      sig: { name: '音の呼吸・とどろき', el: 'fire', anim: 'blast2', charge: '{a}が、火薬玉をばらまいた！\n二本の刀を、大きくかまえる…！', cast: '{a}の刀が火薬玉をたたき、ばくはつがとどろいた！' },
+      sig: { name: '音の呼吸・とどろき', el: 'fire', anim: 'blast2', charge: '{a}が、火薬玉をばらまいた！\n二本の刀を、大きくかまえる…！', cast: '{a}の刀が火薬玉をたたき、爆発がとどろいた！' },
       tune: { hp: 1.21, dmg: 1 },
     },
     {
       id: 'km_himejima', work: 'kimetsu', n: 4, name: 'ひめじま', lv: 80, job: 'god_hand', look: L(0, 'bald', 'black', 3, 'tan', 'calm'),
       use: 'r88_km_tekkyu', reward: ['r88_km_tekkyu'], words: 'なむあみだぶつ…。さあ、けいこを始めよう。',
-      sig: { name: '岩の呼吸・岩くだき', anim: 'quake', charge: '{a}が、くさりの鉄球を回し始めた！\nくさりが、うなりを上げる…！', cast: '{a}の鉄球が、地面ごと打ちくだいた！' },
+      sig: { name: '岩の呼吸・岩くだき', anim: 'quake', charge: '{a}が、くさりの鉄球を回し始めた！\nくさりが、うなりを上げる…！', cast: '{a}の鉄球が、地面ごと打ち砕いた！' },
       tune: { hp: 0.82, dmg: 1 },
     },
     {
@@ -606,7 +606,7 @@ function g9Rivals() {
       id: 'db_vegeta', work: 'dragonball', n: 2, name: 'ベジータ', lv: 62, job: 'super_saiyan', look: L(0, 'spiky', 'black', 2, 'light', 'sharp'),
       use: 'r88_db_scouter', reward: ['r88_db_scouter', 'r88_db_suit'], words: 'ふん、サイヤ人の王子の力を見せてやる！',
       same: 'ほう、きさまもサイヤ人か。だが、王子はこのおれだ！',
-      sig: { name: 'ギャリックほう', at: 0.8, after: 3, el: 'light', anim: 'kamehameha', charge: '{a}が、両手を体の前でかまえた！\nむらさき色の気が、ぐんぐん大きくなっていく…！', cast: '{a}の両手から、大きな気の光線がはなたれた！' },
+      sig: { name: 'ギャリックほう', at: 0.8, after: 3, el: 'light', anim: 'kamehameha', charge: '{a}が、両手を体の前でかまえた！\n紫色の気が、ぐんぐん大きくなっていく…！', cast: '{a}の両手から、大きな気の光線がはなたれた！' },
       tune: { hp: 1.29, dmg: 1 },
     },
     {
@@ -617,21 +617,21 @@ function g9Rivals() {
     },
     {
       id: 'db_beerus', work: 'dragonball', n: 4, name: 'ビルス', lv: 66, job: 'archmage', look: L(0, 'bald', 'purple', 5, 'fair', 'calm'),
-      use: 'r88_db_beerus', reward: ['r88_db_beerus'], words: 'ふあぁ…。おいしい物を持ってきたら、手かげんしてあげるよ。',
-      sig: { name: 'はかいの玉', anim: 'hakai', charge: '{a}が、指先を空に向けた！\n小さな光の玉が、どんどん大きくなっていく…！', cast: '{a}の光の玉が、まっすぐ落ちてきた！' },
+      use: 'r88_db_beerus', reward: ['r88_db_beerus'], words: 'ふあぁ…。おいしい物を持ってきたら、手加減してあげるよ。',
+      sig: { name: '破壊の玉', anim: 'hakai', charge: '{a}が、指先を空に向けた！\n小さな光の玉が、どんどん大きくなっていく…！', cast: '{a}の光の玉が、まっすぐ落ちてきた！' },
       tune: { hp: 1.59, dmg: 1 },
     },
     {
       id: 'db_whis', work: 'dragonball', n: 5, name: 'ウイス', lv: 100, job: 'daikenja', look: L(0, 'long', 'white', 5, 'fair', 'smile'), bg: 'kumoi',
       use: 'r88_db_whis', reward: ['r88_db_whis'], words: 'ほっほっほ。では、少しだけ修行の相手をしましょうか。',
-      sig: { name: '天使のつえ・光のうず', el: 'light', anim: 'r88_whis', charge: '{a}が、つえで地面をこつんとついた！\nつえの玉が、ふしぎな光を集めていく…！', cast: '{a}のつえから、光のうずがあふれ出した！' },
+      sig: { name: '天使のつえ・光のうず', el: 'light', anim: 'r88_whis', charge: '{a}が、つえで地面をこつんとついた！\nつえの玉が、不思議な光を集めていく…！', cast: '{a}のつえから、光のうずがあふれ出した！' },
       tune: { hp: 0.81, dmg: 1 },
     },
     // ── ワンピース（名品を くれる 人は Lv60 ごろ・伝説の 黒刀・夜は Lv80・さいごの カイドウは Lv100）──
     {
       id: 'op_crocodile', work: 'onepiece', n: 1, name: 'クロコダイル', lv: 60, job: 'magic_swordsman', look: L(0, 'slick', 'black', 3, 'light', 'sharp'),
       use: 'r88_op_claw', reward: ['r88_op_claw'], words: 'クハハハ！砂の力、見せてやろう。',
-      sig: { name: '砂あらし', el: 'wind', anim: 'wind2', charge: '{a}が、右手を地面につけた！\nまわりの砂が、うずを巻いて集まっていく…！', cast: '{a}の砂あらしが、ごうごうとふきあれた！' },
+      sig: { name: '砂嵐', el: 'wind', anim: 'wind2', charge: '{a}が、右手を地面につけた！\nまわりの砂が、うずを巻いて集まっていく…！', cast: '{a}の砂嵐が、ごうごうとふきあれた！' },
       tune: { hp: 1.2, dmg: 1 },
     },
     {
@@ -650,7 +650,7 @@ function g9Rivals() {
       id: 'op_mihawk', work: 'onepiece', n: 4, name: 'ミホーク', lv: 80, job: 'sword_master', look: L(0, 'slick', 'black', 0, 'light', 'sharp'),
       use: 'r88_op_yoru', reward: ['r88_op_yoru'], words: '世界一の剣、見せてやろう。かかってこい。',
       same: 'ほう、海の者か。その心意気、見せてみろ。',
-      sig: { name: '黒刀・大ざん', at: 0.8, after: 3, hit: 1.3, anim: 'slash_heavy', charge: '{a}が、せなかの大きな黒い刀に手をかけた…！\nするどい気配が、あたりをつつむ…！', cast: '{a}の黒刀から、大きな切りかえしがとんできた！' },
+      sig: { name: '黒刀・大ざん', at: 0.8, after: 3, hit: 1.3, anim: 'slash_heavy', charge: '{a}が、背中の大きな黒い刀に手をかけた…！\nするどい気配が、あたりをつつむ…！', cast: '{a}の黒刀から、大きな切り替えしがとんできた！' },
       tune: { hp: 0.27, dmg: 1.2 },
     },
     {
@@ -672,7 +672,7 @@ function g11Doors() {
   return [
     { work: 'kenshin', mark: 'r88_kenshin', bg: 'plains_east', room: 'wood', jobs: ['rurouni', 'hitokiri', 'himura', 'hiten'] },
     {
-      work: 'conan', works: ['conan', 'kaito'], name: 'コナン・快と', mark: 'r88_conan', bg: 'village_night', room: 'stone',
+      work: 'conan', works: ['conan', 'kaito'], name: 'コナン・快斗', mark: 'r88_conan', bg: 'village_night', room: 'stone',
       jobs: ['shonen_tantei', 'meitantei', 'detective_king', 'koan_zero', 'triple_face', 'black_org', 'ano_kata', 'magician', 'kaito', 'kaito_kid', 'gekka'],
     },
   ];
@@ -682,14 +682,14 @@ function g11Rivals() {
     // ── るろうに剣心（名品を くれる 人は Lv60 ごろ・伝説の 無限じんは Lv80・さいごの 比古清十ろうは Lv100）──
     {
       id: 'ks_aoshi', work: 'kenshin', n: 1, name: 'しのもりあおし', lv: 60, job: 'ninja', look: L(0, 'short', 'black', 3, 'fair', 'sharp'),
-      use: 'r88_ks_kodachi', reward: ['r88_ks_kodachi'], words: '御庭番衆の御頭として、手かげんはしない。',
+      use: 'r88_ks_kodachi', reward: ['r88_ks_kodachi'], words: '御庭番衆の御頭として、手加減はしない。',
       sig: { name: '小太刀二刀・回天けんぶ', anim: 'slash_multi', charge: '{a}が、2本の小太刀をさか手にかまえた！\nするどい気配が、うずを巻いていく…！', cast: '{a}の小太刀が、うずのように回りながらおそいかかった！' },
       tune: { hp: 1.63, dmg: 1 },
     },
     {
       id: 'ks_sojiro', work: 'kenshin', n: 2, name: 'せた宗次ろう', lv: 62, job: 'hitokiri', look: L(0, 'short', 'black', 1, 'fair', 'smile'),
       use: 'r88_ks_kikuichi', reward: ['r88_ks_kikuichi'], words: 'あはは。ぼく、ちょっと速いですよ。',
-      sig: { name: 'しゅく地の一太刀', anim: 'slash_fast', charge: '{a}が、にこにこしたまま、とんとんと足ぶみを始めた…！\n足音が、だんだん聞こえなくなっていく…！', cast: '{a}が消えた…と思ったしゅん間、一太刀がとどいた！' },
+      sig: { name: 'しゅく地の一太刀', anim: 'slash_fast', charge: '{a}が、にこにこしたまま、とんとんと足踏みを始めた…！\n足音が、だんだん聞こえなくなっていく…！', cast: '{a}が消えた…と思った瞬間、一太刀がとどいた！' },
       tune: { hp: 1.46, dmg: 1 },
     },
     {
@@ -701,14 +701,14 @@ function g11Rivals() {
     {
       id: 'ks_shishio', work: 'kenshin', n: 4, name: 'ししお真実', lv: 80, job: 'enjutsushi', look: L(0, 'bald', 'black', 0, 'light', 'sharp'), bg: 'castle_fire',
       use: 'r88_ks_mugen', reward: ['r88_ks_mugen'], words: 'この国のてっぺんを取るのは、おれだ。',
-      sig: { name: '紅れんかいな・大火', el: 'fire', anim: 'r88_guren', charge: '{a}が、無限じんを地面にこすりつけた！\n火花がとびちり、刀が赤く燃え上がる…！', cast: '{a}の燃える手から、大きな火の玉がはじけた！' },
+      sig: { name: '紅蓮かいな・大火', el: 'fire', anim: 'r88_guren', charge: '{a}が、無限じんを地面にこすりつけた！\n火花がとびちり、刀が赤く燃え上がる…！', cast: '{a}の燃える手から、大きな火の玉がはじけた！' },
       tune: { hp: 0.72, dmg: 1 },
     },
     {
       id: 'ks_hiko', work: 'kenshin', n: 5, name: '比古清十ろう', lv: 100, job: 'magic_swordsman', look: L(0, 'long', 'black', 7, 'tan', 'calm'), bg: 'peak',
       use: 'r88_ks_fuyutsuki', reward: ['r88_ks_mantle', 'r88_ks_fuyutsuki'], words: 'ばか弟子の仲間か。少し、見てやろう。',
-      same: 'ほう、飛天の剣を学ぶ者か。ならば、手かげんはせん。',
-      sig: { name: '師しょうの九つの竜の一げき', anim: 'slash_multi', charge: '{a}が、白いマントをばさりとぬぎすてた！\nまわりの空気が、ずしりと重くなっていく…！', cast: '{a}の刀から、九つの竜のような一げきが、同時におそいかかった！' },
+      same: 'ほう、飛天の剣を学ぶ者か。ならば、手加減はせん。',
+      sig: { name: '師匠の九つの竜の一撃', anim: 'slash_multi', charge: '{a}が、白いマントをばさりとぬぎすてた！\nまわりの空気が、ずしりと重くなっていく…！', cast: '{a}の刀から、九つの竜のような一撃が、同時におそいかかった！' },
       tune: { hp: 0.65, dmg: 1 },
     },
     // ── コナン・快と（名品・ふつうを くれる 人は Lv60 ごろ・さいごの 月夜の キッドは 伝説の パンドラで Lv100）──
@@ -721,7 +721,7 @@ function g11Rivals() {
     {
       id: 'kt_hakuba', work: 'conan', n: 2, name: '白馬探', lv: 62, job: 'meitantei', look: L(0, 'wavy', 'blonde', 7, 'fair', 'calm'),
       use: 'r88_kt_watch', reward: ['r88_kt_watch'], words: 'ぼくの推理に、まちがいはありません。',
-      sig: { name: 'ワトソンの急こう', anim: 'slash_fast', charge: '{a}が、かいちゅう時計をぱちんと開いた！\n空の上で、タカが大きく回っている…！', cast: '{a}の合図で、タカのワトソンがいっせいにまいおりた！' },
+      sig: { name: 'ワトソンの急こう', anim: 'slash_fast', charge: '{a}が、懐中時計をぱちんと開いた！\n空の上で、タカが大きく回っている…！', cast: '{a}の合図で、タカのワトソンが一斉にまいおりた！' },
       tune: { hp: 1.41, dmg: 1 },
     },
     {
@@ -731,17 +731,17 @@ function g11Rivals() {
       tune: { hp: 1.16, dmg: 1 },
     },
     {
-      id: 'kt_kid', work: 'conan', n: 4, name: 'かいとうキッド', lv: 66, job: 'kaito_kid', look: L(0, 'short', 'white', 7, 'fair', 'smile'),
+      id: 'kt_kid', work: 'conan', n: 4, name: '怪盗キッド', lv: 66, job: 'kaito_kid', look: L(0, 'short', 'white', 7, 'fair', 'smile'),
       use: 'r88_kt_card', reward: ['r88_kt_card', 'r88_kt_suit'], words: 'こんばんは。今夜のショーへ、ようこそ。',
       same: 'おや、同じ手品の道の方ですか。では、マジック勝負といきましょう。',
       sig: { name: 'トランプのあらし', anim: 'r88_kid', charge: '{a}が、パチンと指を鳴らした！\nシルクハットから、トランプがどんどんあふれ出す…！', cast: '{a}のトランプじゅうから、トランプのあらしがふきあれた！' },
       tune: { hp: 1.25, dmg: 1 },
     },
     {
-      id: 'kt_kidmoon', work: 'conan', n: 5, name: '月夜のかいとうキッド', lv: 100, job: 'gekka', look: L(0, 'short', 'white', 7, 'fair', 'smile'), bg: 'tower_top',
-      use: 'r88_kt_pandora', reward: ['r88_kt_pandora'], words: '月が出ましたね。さあ、さいごのマジックです。',
+      id: 'kt_kidmoon', work: 'conan', n: 5, name: '月夜の怪盗キッド', lv: 100, job: 'gekka', look: L(0, 'short', 'white', 7, 'fair', 'smile'), bg: 'tower_top',
+      use: 'r88_kt_pandora', reward: ['r88_kt_pandora'], words: '月が出ましたね。さあ、最後のマジックです。',
       same: 'おや、同じ手品の道の方ですか。では、マジック勝負といきましょう。',
-      sig: { name: '満月のイリュージョン', el: 'light', anim: 'r88_kid', charge: '{a}が、大きな宝石を月にかざした！\n宝石の中で、赤い光がゆらめく…！', cast: '{a}のマントがひるがえり、月の光がいっせいにふりそそいだ！' },
+      sig: { name: '満月のイリュージョン', el: 'light', anim: 'r88_kid', charge: '{a}が、大きな宝石を月にかざした！\n宝石の中で、赤い光がゆらめく…！', cast: '{a}のマントがひるがえり、月の光が一斉にふりそそいだ！' },
       tune: { hp: 0.4, dmg: 1 },
     },
   ];
@@ -763,7 +763,7 @@ function g12Rivals() {
     {
       id: 'dr_nobita', work: 'doraemon', n: 1, name: 'のび太', lv: 60, job: 'kaito_kid', look: L(0, 'short', 'black', 4, 'light', 'round'),
       use: 'r88_dr_shock', reward: ['r88_dr_shock'], words: 'あやとりとうつのだけは、だれにも負けないぞ！',
-      sig: { name: 'ショックガン・早うち', anim: 'bolt2', charge: '{a}が、めがねをくいっと上げた…！\nショックガンを、すっとかまえる…！', cast: '{a}のショックガンから、光線がつぎつぎとんできた！' },
+      sig: { name: 'ショックガン・早うち', anim: 'bolt2', charge: '{a}が、めがねをくいっと上げた…！\nショックガンを、すっとかまえる…！', cast: '{a}のショックガンから、光線が次々とんできた！' },
       tune: { hp: 1.05, dmg: 1 },
     },
     {
@@ -774,28 +774,28 @@ function g12Rivals() {
     },
     {
       id: 'dr_suneo', work: 'doraemon', n: 3, name: 'スネ夫', lv: 64, job: 'kaito_kid', look: L(0, 'slick', 'black', 5, 'light', 'smile'),
-      use: 'r88_dr_houdai', reward: ['r88_dr_houdai'], words: 'ぼくの無敵ほう台は、未来のデパートで買ったんだぞ！',
-      sig: { name: '無敵ほう台・発射', el: 'blast', anim: 'blast2', charge: '{a}が、こっちを指さした！\nほう台が、くるりとこちらを向く…！', cast: '{a}「発射！」ほう台の玉が、まっすぐとんできた！' },
+      use: 'r88_dr_houdai', reward: ['r88_dr_houdai'], words: 'ぼくの無敵砲台は、未来のデパートで買ったんだぞ！',
+      sig: { name: '無敵砲台・発射', el: 'blast', anim: 'blast2', charge: '{a}が、こっちを指さした！\n砲台が、くるりとこちらを向く…！', cast: '{a}「発射！」砲台の玉が、まっすぐとんできた！' },
       tune: { hp: 1.18, dmg: 1 },
     },
     {
       id: 'dr_dorami', work: 'doraemon', n: 4, name: 'ドラミ', lv: 66, job: 'daikenja', look: L(1, 'bald', 'blonde', 4, 'fair', 'smile'),
-      use: 'r88_dr_ribbon', reward: ['r88_dr_ribbon', 'r88_dr_melonpan'], words: 'お兄ちゃんの友だち？わたしもテストするわね！',
-      sig: { name: 'ひみつ道具・大そうじ', anim: 'wind2', charge: '{a}が、ポケットに手を入れた！\n大きな道具が、出てきそうだ…！', cast: '{a}の道具から、つむじ風がふき出した！' },
+      use: 'r88_dr_ribbon', reward: ['r88_dr_ribbon', 'r88_dr_melonpan'], words: 'お兄ちゃんの友達？わたしもテストするわね！',
+      sig: { name: 'ひみつ道具・大掃除', anim: 'wind2', charge: '{a}が、ポケットに手を入れた！\n大きな道具が、出てきそうだ…！', cast: '{a}の道具から、つむじ風が吹き出した！' },
       tune: { hp: 1.46, dmg: 1 },
     },
     {
       id: 'dr_dora', work: 'doraemon', n: 5, name: 'ドラえもんのまぼろし', lv: 100, job: 'doraemon', look: L(0, 'bald', 'blue', 1, 'fair', 'round'), bg: 'kumoi',
       use: 'r88_dr_moshimo', reward: ['r88_dr_moshimo'], words: 'ひみつ道具のテストだよ。ぼくに勝てるかな？',
       same: 'きみもネコ型ロボットなの？どら焼き、すき？',
-      sig: { name: 'もしもの大あらし', el: 'wind', anim: 'r88_moshimo', charge: '{a}が、ポケットから電話ボックスを出した！\n「もしも、ここが大あらしだったら…」', cast: '{a}の言葉どおり、大あらしがまき起こった！' },
+      sig: { name: 'もしもの大嵐', el: 'wind', anim: 'r88_moshimo', charge: '{a}が、ポケットから電話ボックスを出した！\n「もしも、ここが大嵐だったら…」', cast: '{a}の言葉どおり、大嵐がまき起こった！' },
       tune: { hp: 0.83, dmg: 1 },
     },
     // ── セーラームーン（名品を くれる 人は Lv60 ごろ・サイレンス・グレイブは 伝説で Lv80・さいごの ギャラクシアは Lv100）──
     {
       id: 'sm_beryl', work: 'sailormoon', n: 1, name: 'クイン・ベリル', lv: 60, job: 'archmage', look: L(1, 'long', 'red', 3, 'fair', 'sharp'),
       use: 'r88_sm_beryl', reward: ['r88_sm_beryl'], words: 'わらわの闇の力、思い知るがよい！',
-      sig: { name: '黒水しょうの闇', el: 'dark', anim: 'dark1', charge: '{a}のつえの黒い水しょうが、あやしく光り始めた…！', cast: '{a}のつえから、黒い光があふれ出した！' },
+      sig: { name: '黒水晶の闇', el: 'dark', anim: 'dark1', charge: '{a}のつえの黒い水晶が、あやしく光り始めた…！', cast: '{a}のつえから、黒い光があふれ出した！' },
       tune: { hp: 1.39, dmg: 1 },
     },
     {
@@ -805,7 +805,7 @@ function g12Rivals() {
         { name: 'ベルチェ', job: 'snow_queen', look: L(1, 'wavy', 'blue', 1, 'fair', 'calm') },
       ],
       use: 'r88_sm_pierce', reward: ['r88_sm_pierce'], words: 'わたしたち姉妹に、勝てるかしら？',
-      sig: { name: '姉妹の黒い光', el: 'dark', anim: 'dark1', charge: '{a}たちが、手をつないで輪になった！\n黒い水しょうのピアスが、光り始めた…！', cast: '{a}たちの黒い光が、いっせいにおそいかかった！' },
+      sig: { name: '姉妹の黒い光', el: 'dark', anim: 'dark1', charge: '{a}たちが、手をつないで輪になった！\n黒い水晶のピアスが、光り始めた…！', cast: '{a}たちの黒い光が、一斉におそいかかった！' },
       tune: { hp: 0.8, dmg: 0.8 },
     },
     {
@@ -822,12 +822,12 @@ function g12Rivals() {
     {
       id: 'sm_saturn', work: 'sailormoon', n: 4, name: 'サターン', lv: 80, job: 'monster_master', look: L(1, 'bob', 'black', 3, 'fair', 'calm'),
       use: 'r88_sm_glaive', reward: ['r88_sm_glaive'], words: '…あなたたちの力、たしかめさせて。',
-      sig: { name: 'サイレンス・グレイブ・ふり下ろし', el: 'dark', anim: 'dark_slash', at: 0.8, after: 3, hit: 1.3, charge: '{a}が、大きなグレイブを高くかかげた…！\nあたりが、しんと静まりかえる…！', cast: '{a}のグレイブが、しずかにふり下ろされた！' },
+      sig: { name: 'サイレンス・グレイブ・ふり下ろし', el: 'dark', anim: 'dark_slash', at: 0.8, after: 3, hit: 1.3, charge: '{a}が、大きなグレイブを高くかかげた…！\nあたりが、しんと静まり返る…！', cast: '{a}のグレイブが、しずかにふり下ろされた！' },
       tune: { hp: 1.02, dmg: 1 },
     },
     {
       id: 'sm_galaxia', work: 'sailormoon', n: 5, name: 'ギャラクシア', lv: 100, job: 'grand_magus', look: L(1, 'long', 'orange', 4, 'tan', 'sharp'), bg: 'rift_moon',
-      use: 'r88_sm_bracelet', reward: ['r88_sm_bracelet'], words: '銀河でいちばんの力、見せてあげよう。',
+      use: 'r88_sm_bracelet', reward: ['r88_sm_bracelet'], words: '銀河で一番の力、見せてあげよう。',
       sig: { name: '銀河の大はどう', el: 'light', anim: 'holy', charge: '{a}の金のブレスレットが、まぶしく光り始めた！\n星の光が、どんどん集まっていく…！', cast: '{a}から、銀河の光の大きな波がおしよせた！' },
       tune: { hp: 0.56, dmg: 1 },
     },
@@ -851,8 +851,8 @@ function g14Rivals() {
     // ── 鋼のれん金術師（名品を くれる 人は Lv60 ごろ・発火布の マスタングは 伝説で Lv80・さいごの 大総統は Lv100）──
     {
       id: 'hg_scar', work: 'hagaren', n: 1, name: 'スカー', lv: 60, job: 'god_hand', look: L(0, 'buzz', 'white', 0, 'brown', 'sharp'), bg: 'desert',
-      use: 'r88_hg_scar', reward: ['r88_hg_scar'], words: '…れん金術師か。手かげんはしない。',
-      sig: { name: '分解のれん金術', anim: 'blast2', charge: '{a}が、もようのある右うでを大きくかまえた！\nうでのもようが、青く光り始めた…！', cast: '{a}の右うでから、分解の光がはじけた！' },
+      use: 'r88_hg_scar', reward: ['r88_hg_scar'], words: '…錬金術師か。手加減はしない。',
+      sig: { name: '分解の錬金術', anim: 'blast2', charge: '{a}が、模様のある右腕を大きくかまえた！\nうでの模様が、青く光り始めた…！', cast: '{a}の右腕から、分解の光がはじけた！' },
       tune: { hp: 1.12, dmg: 1 },
     },
     {
@@ -862,20 +862,20 @@ function g14Rivals() {
         { name: 'ラスト', job: 'magic_swordsman', look: L(1, 'long', 'black', 7, 'fair', 'calm') },
       ],
       use: 'r88_hg_hoko', reward: ['r88_hg_tate', 'r88_hg_hoko'], words: '最強のたてと、最強のほこ。どっちが上か、ためしてみな。',
-      sig: { name: 'たてとほこの大こうげき', anim: 'slash_multi', charge: '{a}たちが、たてとツメをかまえた！\nツメが、ぐんぐんのびていく…！', cast: '{a}たちの、のびるツメがいっせいにおそいかかった！' },
+      sig: { name: 'たてとほこの大攻撃', anim: 'slash_multi', charge: '{a}たちが、たてとツメをかまえた！\nツメが、ぐんぐんのびていく…！', cast: '{a}たちの、のびるツメがいっせいにおそいかかった！' },
       tune: { hp: 1.18, dmg: 0.8 },
     },
     {
       id: 'hg_olivier', work: 'hagaren', n: 3, name: 'オリヴィエ', lv: 64, job: 'sword_master', look: L(1, 'long', 'blonde', 1, 'fair', 'sharp'), bg: 'snowfield',
       use: 'r88_hg_meito', reward: ['r88_hg_meito'], words: '北のとりでは、弱い者を通さない。',
-      sig: { name: '名刀・北のふぶき', el: 'ice', anim: 'slash_fast', at: 0.8, after: 3, hit: 1.3, charge: '{a}が、家に伝わる名刀をすらりとぬいた！\nつめたい風が、ふき始めた…！', cast: '{a}の名刀が、ふぶきのようにひらめいた！' },
+      sig: { name: '名刀・北の吹雪', el: 'ice', anim: 'slash_fast', at: 0.8, after: 3, hit: 1.3, charge: '{a}が、家に伝わる名刀をすらりとぬいた！\nつめたい風が、ふき始めた…！', cast: '{a}の名刀が、吹雪のようにひらめいた！' },
       tune: { hp: 0.42, dmg: 1.2 },
     },
     {
       id: 'hg_mustang', work: 'hagaren', n: 4, name: 'マスタング', lv: 80, job: 'state_alchemist', look: L(0, 'short', 'black', 1, 'light', 'sharp'),
       use: 'r88_hg_hakka', reward: ['r88_hg_hakka'], words: '指をならせば、それで終わりだ。',
-      same: 'ほう、同じ国家れん金術師か。手かげんはしないぞ。',
-      sig: { name: 'まっ赤な大ほのお', el: 'fire', anim: 'r88_snap', charge: '{a}が、白い手ぶくろの指をこすり合わせた！\n火花が、ちりちりと光る…！', cast: '{a}が指を鳴らすと、大きな炎がふき上がった！' },
+      same: 'ほう、同じ国家錬金術師か。手加減はしないぞ。',
+      sig: { name: '真っ赤な大炎', el: 'fire', anim: 'r88_snap', charge: '{a}が、白い手袋の指をこすり合わせた！\n火花が、ちりちりと光る…！', cast: '{a}が指を鳴らすと、大きな炎が吹き上がった！' },
       tune: { hp: 1.14, dmg: 1 },
     },
     {
@@ -888,19 +888,19 @@ function g14Rivals() {
     {
       id: 'fz_marshmallow', work: 'frozen', n: 1, name: 'マシュマロウ', lv: 60, job: 'guardian', look: L(0, 'bald', 'white', 7, 'fair', 'round'), bg: 'ice_cave',
       use: 'r88_fz_claw', reward: ['r88_fz_claw'], words: 'ここから先は、入っちゃだめ！',
-      sig: { name: '雪の大男のふみつけ', el: 'ice', anim: 'blizzard', charge: '{a}が、大きくいきをすいこんだ！\nまわりの雪が、ぐんぐん集まっていく…！', cast: '{a}が足をふみならすと、ふぶきがおしよせた！' },
+      sig: { name: '雪の大男のふみつけ', el: 'ice', anim: 'blizzard', charge: '{a}が、大きくいきをすいこんだ！\nまわりの雪が、ぐんぐん集まっていく…！', cast: '{a}が足をふみならすと、吹雪がおしよせた！' },
       tune: { hp: 1.27, dmg: 1 },
     },
     {
       id: 'fz_hans', work: 'frozen', n: 2, name: 'ハンス', lv: 62, job: 'magic_swordsman', look: L(0, 'short', 'auburn', 5, 'fair', 'smile'),
       use: 'r88_fz_hans', reward: ['r88_fz_hans'], words: 'ぼくは南の島の王子。よろしくね。',
-      sig: { name: '王子の剣・ふり下ろし', anim: 'slash_heavy', charge: '{a}が、にっこりわらって剣をぬいた…！\n剣を、高くふり上げる…！', cast: '{a}の剣が、いきおいよくふり下ろされた！' },
+      sig: { name: '王子の剣・ふり下ろし', anim: 'slash_heavy', charge: '{a}が、にっこりわらって剣をぬいた…！\n剣を、高く振り上げる…！', cast: '{a}の剣が、いきおいよくふり下ろされた！' },
       tune: { hp: 1.25, dmg: 1 },
     },
     {
       id: 'fz_bruni', work: 'frozen', n: 3, name: 'ブルーニ', lv: 64, job: 'enjutsushi', look: L(0, 'bald', 'aqua', 5, 'fair', 'round'), bg: 'forest',
       use: 'r88_fz_bruni', reward: ['r88_fz_bruni'], words: '（小さなサラマンダーが、ぺろりと舌を出した）',
-      sig: { name: '森をかけるむらさきの炎', el: 'fire', anim: 'fire_wave', charge: '{a}の体が、青くかがやき始めた！\n森の中を、ぐるぐる走り回る…！', cast: '{a}の走ったあとから、炎がいっせいにふき上がった！' },
+      sig: { name: '森をかけるむらさきの炎', el: 'fire', anim: 'fire_wave', charge: '{a}の体が、青くかがやき始めた！\n森の中を、ぐるぐる走り回る…！', cast: '{a}の走ったあとから、炎が一斉に吹き上がった！' },
       tune: { hp: 1.16, dmg: 1 },
     },
     {
@@ -911,8 +911,8 @@ function g14Rivals() {
     },
     {
       id: 'fz_giant', work: 'frozen', n: 5, name: 'アース・ジャイアント', lv: 100, job: 'god_hand', look: L(0, 'bald', 'gray', 6, 'brown', 'calm'), bg: 'summit',
-      use: 'r88_fz_rock', reward: ['r88_fz_rock'], words: '（岩のきょ人が、ゆっくりと目を開けた…）',
-      sig: { name: '大地のきょ人の大岩', anim: 'quake', charge: '{a}が、大きな岩を持ち上げた！\n地面が、ぐらぐらゆれ始めた…！', cast: '{a}の大岩が、ずしんと投げつけられた！' },
+      use: 'r88_fz_rock', reward: ['r88_fz_rock'], words: '（岩の巨人が、ゆっくりと目を開けた…）',
+      sig: { name: '大地の巨人の大岩', anim: 'quake', charge: '{a}が、大きな岩を持ち上げた！\n地面が、ぐらぐらゆれ始めた…！', cast: '{a}の大岩が、ずしんと投げつけられた！' },
       tune: { hp: 0.63, dmg: 1 },
     },
   ];
@@ -946,14 +946,14 @@ function g15Rivals() {
     {
       id: 'da_hyunckel', work: 'dai', n: 2, name: 'ヒュンケル', lv: 62, job: 'magic_swordsman', look: L(0, 'short', 'silver', 3, 'fair', 'sharp'), bg: 'cave',
       use: 'r88_da_makenarmor', reward: ['r88_da_makenarmor'], words: 'よろいの魔剣の力、見せてやろう。',
-      same: 'ほう、同じ竜の力を持つ者か。手かげんはしない。',
-      sig: { name: 'よろいの魔剣・大うずまきづき', anim: 'slash_heavy', charge: '{a}が、よろいの魔剣を体の前でかまえた！\n剣の先に、うずまく力が集まっていく…！', cast: '{a}の魔剣が、うずを巻いてつき進んだ！' },
+      same: 'ほう、同じ竜の力を持つ者か。手加減はしない。',
+      sig: { name: 'よろいの魔剣・大うずまきづき', anim: 'slash_heavy', charge: '{a}が、よろいの魔剣を体の前でかまえた！\n剣の先に、うずまく力が集まっていく…！', cast: '{a}の魔剣が、うずを巻いて突き進んだ！' },
       tune: { hp: 1.24, dmg: 1 },
     },
     {
       id: 'da_laharl', work: 'dai', n: 3, name: 'ラーハルト', lv: 64, job: 'sword_master', look: L(0, 'short', 'blonde', 1, 'tan', 'sharp'),
       use: 'r88_da_masou', reward: ['r88_da_masou'], words: 'おれの速さに、ついてこられるか。',
-      sig: { name: 'よろいの魔そう・千本づき', anim: 'slash_fast', at: 0.8, after: 3, hit: 1.3, charge: '{a}が、すっと魔そうをかまえた…！\n足もとの風が、ぴたりと止まった…！', cast: '{a}の魔そうが、目にもとまらぬ速さで、何本もつきささった！' },
+      sig: { name: 'よろいの魔そう・千本づき', anim: 'slash_fast', at: 0.8, after: 3, hit: 1.3, charge: '{a}が、すっと魔そうをかまえた…！\n足元の風が、ぴたりと止まった…！', cast: '{a}の魔そうが、目にもとまらぬ速さで、何本もつきささった！' },
       tune: { hp: 0.5, dmg: 1.2 },
     },
     {
@@ -967,19 +967,19 @@ function g15Rivals() {
     {
       id: 'da_killvearn', work: 'dai_maou', n: 1, name: 'キルバーン', lv: 60, job: 'kaito_kid', look: L(0, 'slick', 'black', 0, 'fair', 'smile'),
       use: 'r88_da_fue', reward: ['r88_da_fue'], words: 'ウフフ…ゲームを始めようか。',
-      sig: { name: 'ふしぎな笛の音', anim: 'debuff', charge: '{a}が、笛をそっと口にあてた…！\nふしぎな音が、少しずつ大きくなる…！', cast: '{a}の笛の音が、あたりいっぱいにひびきわたった！' },
+      sig: { name: '不思議な笛の音', anim: 'debuff', charge: '{a}が、笛をそっと口にあてた…！\n不思議な音が、少しずつ大きくなる…！', cast: '{a}の笛の音が、あたりいっぱいにひびきわたった！' },
       tune: { hp: 1.05, dmg: 1 },
     },
     {
       id: 'da_sigma', work: 'dai_maou', n: 2, name: 'シグマ', lv: 80, job: 'guardian', look: L(0, 'buzz', 'silver', 6, 'light', 'calm'),
       use: 'r88_da_shahal', reward: ['r88_da_shahal'], words: '親衛騎団のシグマ。いざ、しょう負！',
-      sig: { name: 'シャハルの鏡・光のはね返し', el: 'light', anim: 'r88_mirror', charge: '{a}が、シャハルの鏡を高くかかげた！\n鏡に、まぶしい光が集まっていく…！', cast: '{a}の鏡から、集めた光がいっせいにはね返された！' },
+      sig: { name: 'シャハルの鏡・光の跳ね返し', el: 'light', anim: 'r88_mirror', charge: '{a}が、シャハルの鏡を高くかかげた！\n鏡に、まぶしい光が集まっていく…！', cast: '{a}の鏡から、集めた光が一斉に跳ね返された！' },
       tune: { hp: 0.94, dmg: 1 },
     },
     {
       id: 'da_hadlar', work: 'dai_maou', n: 3, name: 'ハドラー', lv: 82, job: 'magic_swordsman', look: L(0, 'wild', 'white', 0, 'brown', 'sharp'),
       use: 'r88_da_hasha', reward: ['r88_da_hellclaw', 'r88_da_hasha'], words: 'おれは、ほこりをかけて戦う！',
-      sig: { name: 'うでの剣の大ばく炎', el: 'fire', anim: 'r88_kaen', charge: '{a}が、うでの剣に黒いほのおをまとわせた！\nほのおが、どんどん大きくなる…！', cast: '{a}がうでの剣をふりぬくと、ほのおが大きくはじけた！' },
+      sig: { name: 'うでの剣の大ばく炎', el: 'fire', anim: 'r88_kaen', charge: '{a}が、うでの剣に黒いほのおをまとわせた！\n炎が、どんどん大きくなる…！', cast: '{a}がうでの剣をふりぬくと、炎が大きくはじけた！' },
       tune: { hp: 0.9, dmg: 1 },
     },
     {
@@ -991,23 +991,23 @@ function g15Rivals() {
     {
       id: 'da_vearn', work: 'dai_maou', n: 5, name: '大魔王バーン', lv: 100, job: 'maou', look: L(0, 'long', 'white', 0, 'fair', 'calm'), bg: 'castle_fire',
       use: 'r88_da_kouma', reward: ['r88_da_kouma', 'r88_da_kigan'], words: '余の前に、よくぞ来た。少しあそんでやろう。',
-      same: 'ほう、魔王を名のる者か。おもしろい。',
-      sig: { name: '光魔のつえ・大きな光のかべ', anim: 'r88_raikou', charge: '{a}が、光魔のつえをしずかにかまえた…！\nつえに、ものすごい魔力が流れこんでいく…！', cast: '{a}の光魔のつえから、大きな光のかべがおしよせた！' },
+      same: 'ほう、魔王を名乗る者か。おもしろい。',
+      sig: { name: '光魔のつえ・大きな光のかべ', anim: 'r88_raikou', charge: '{a}が、光魔のつえをしずかにかまえた…！\nつえに、ものすごい魔力が流れ込んでいく…！', cast: '{a}の光魔のつえから、大きな光のかべがおしよせた！' },
       tune: { hp: 0.52, dmg: 1 },
     },
     // ── ドラゴンクエスト（竜王 Lv60・デスピサロ Lv80・ゾーマと 竜王のひ孫は Lv100）──
     {
       id: 'dq_ryuou', work: 'dq', n: 1, name: '竜王', lv: 60, job: 'dragon_knight', look: L(0, 'long', 'purple', 6, 'fair', 'sharp'), bg: 'castle_fire',
       use: 'r88_dq_hikaritama', reward: ['r88_dq_hikaritama'], words: 'よくぞ来た、勇者よ。わしが王の中の王、竜王だ。',
-      same: 'ほう、ロトの名をつぐ者か。ならば、手かげんはせぬぞ。',
-      sig: { name: '竜王のはげしいほのお', el: 'fire', anim: 'fire_wave', charge: '{a}が、大きくいきをすいこんだ！\nのどのおくが、赤く光っている…！', cast: '{a}が、はげしいほのおをはき出した！' },
+      same: 'ほう、ロトの名をつぐ者か。ならば、手加減はせぬぞ。',
+      sig: { name: '竜王のはげしいほのお', el: 'fire', anim: 'fire_wave', charge: '{a}が、大きくいきをすいこんだ！\nのどのおくが、赤く光っている…！', cast: '{a}が、はげしいほのおを吐き出した！' },
       tune: { hp: 1.12, dmg: 1 },
     },
     {
       // メインの 決定（ロトの装備は ライバルと ガチャで だれでも そろう）: ドムドーラで ロトのよろいを 守って いる きし
       id: 'dq_akuma', work: 'dq', n: 2, name: 'あくまのきし', lv: 80, job: 'paladin', look: L(0, 'buzz', 'gray', 3, 'light', 'sharp'), bg: 'cave',
       use: 'r88_dq_roto_armor', reward: ['r88_dq_roto_armor'], words: 'このよろいは、わたさぬぞ！',
-      sig: { name: 'あくまのきしの大ぶり', anim: 'slash_heavy', at: 0.8, after: 3, hit: 1.3, charge: '{a}が、大きなオノをゆっくりふりかぶった！\nよろいが、ぎしぎしと鳴っている…！', cast: '{a}のオノが、うなりを上げてふり下ろされた！' },
+      sig: { name: '悪魔のきしの大ぶり', anim: 'slash_heavy', at: 0.8, after: 3, hit: 1.3, charge: '{a}が、大きなオノをゆっくりふりかぶった！\nよろいが、ぎしぎしと鳴っている…！', cast: '{a}のオノが、うなりを上げてふり下ろされた！' },
       tune: { hp: 0.96, dmg: 1 },
     },
     {
@@ -1019,15 +1019,15 @@ function g15Rivals() {
     {
       id: 'dq_zoma', work: 'dq', n: 4, name: 'ゾーマ', lv: 100, job: 'archmage', look: L(0, 'long', 'white', 7, 'fair', 'calm'), bg: 'rift_moon',
       use: 'r88_dq_roto_sword', reward: ['r88_dq_roto_sword', 'r88_dq_roto_shield'], words: 'なにゆえ、もがき生きるのか。',
-      sig: { name: '闇の衣のこごえるいき', el: 'ice', anim: 'blizzard', at: 0.8, after: 3, hit: 1.3, charge: '{a}が、闇の衣を大きく広げた！\nあたりが、しんとひえていく…！', cast: '{a}から、すべてをこおらせるいきがはき出された！' },
+      sig: { name: '闇の衣のこごえるいき', el: 'ice', anim: 'blizzard', at: 0.8, after: 3, hit: 1.3, charge: '{a}が、闇の衣を大きく広げた！\nあたりが、しんとひえていく…！', cast: '{a}から、すべてをこおらせるいきが吐き出された！' },
       tune: { hp: 0.93, dmg: 1 },
     },
     {
       id: 'dq_hiko', work: 'dq', n: 5, name: '竜王のひ孫', lv: 100, job: 'ryumajin', look: L(0, 'short', 'purple', 6, 'fair', 'smile'), bg: 'castle_fire',
       // needSet … この 組の 品を n こ 持って いる 人だけ ちょうせん できる（shared/rivals-r88.js の rivalNeedLack）
-      needSet: { set: 'roto', n: 5, text: 'ロトの装備を5つそろえると、ちょうせんできる' },
+      needSet: { set: 'roto', n: 5, text: 'ロトの装備を5つそろえると、挑戦できる' },
       use: 'r88_dq_ryuken', reward: ['r88_dq_ryuken'], words: 'ロトの装備の勇者よ、ひいおじいさんにかわって、手合わせだ！',
-      sig: { name: '竜のひ孫のほのお', el: 'fire', anim: 'fire_wave', at: 0.8, after: 3, hit: 1.3, charge: '{a}の体が、竜のすがたにかわっていく…！\n大きなつばさが、広がった…！', cast: '{a}が、竜のほのおをいっぱいにはき出した！' },
+      sig: { name: '竜のひ孫の炎', el: 'fire', anim: 'fire_wave', at: 0.8, after: 3, hit: 1.3, charge: '{a}の体が、竜のすがたにかわっていく…！\n大きなつばさが、広がった…！', cast: '{a}が、竜の炎をいっぱいに吐き出した！' },
       tune: { hp: 0.5, dmg: 1.2 },
     },
   ];
@@ -1050,8 +1050,8 @@ function g13Rivals() {
     {
       id: 'hp_draco', work: 'harrypotter', n: 1, name: 'ドラコ', lv: 60, job: 'wizard_student', look: L(0, 'slick', 'blonde', 3, 'fair', 'sharp'),
       use: 'r88_hp_hawthorn', reward: ['r88_hp_hawthorn'], words: 'ぼくのほうが上だって、見せてやる！',
-      same: 'きみも魔法学校の生徒か。決とうだ！',
-      sig: { name: 'サンザシのつえ・決とうの呪文', anim: 'bolt2', charge: '{a}が、つえをまっすぐかまえた…！\n「決とうだ！」', cast: '{a}のつえから、するどい光がつぎつぎとんできた！' },
+      same: 'きみも魔法学校の生徒か。決闘だ！',
+      sig: { name: 'サンザシのつえ・決闘の呪文', anim: 'bolt2', charge: '{a}が、つえをまっすぐかまえた…！\n「決闘だ！」', cast: '{a}のつえから、するどい光が次々とんできた！' },
       tune: { hp: 1.72, dmg: 1 },
     },
     {
@@ -1061,7 +1061,7 @@ function g13Rivals() {
         { name: 'ジョージ', job: 'major_leaguer', look: L(0, 'short', 'red', 4, 'light', 'brave') },
       ],
       use: 'r88_hp_club', reward: ['r88_hp_club'], words: 'クィディッチの練習相手、たのむぜ！',
-      sig: { name: 'ふたごのブラッジャー打ち', anim: 'blast2', charge: '{a}が、こん棒を大きくふりかぶった！\n2つの玉が、こっちをねらっている…！', cast: '{a}の打った玉が、2つまとめてとんできた！' },
+      sig: { name: '双子のブラッジャー打ち', anim: 'blast2', charge: '{a}が、こん棒を大きくふりかぶった！\n2つの玉が、こっちをねらっている…！', cast: '{a}の打った玉が、2つまとめてとんできた！' },
       tune: { hp: 1.22, dmg: 0.8 },
     },
     {
@@ -1073,7 +1073,7 @@ function g13Rivals() {
     {
       id: 'hp_basilisk', work: 'harrypotter', n: 4, name: '毒の大へび', lv: 80, job: 'monster_master', look: L(0, 'bald', 'green', 2, 'tan', 'sharp'), bg: 'sea_cave',
       use: 'r88_hp_gsword', reward: ['r88_hp_gsword'], words: 'シャーッ…………',
-      same: 'シャーッ！（ゆう気のある者のにおいがする…）',
+      same: 'シャーッ！（勇気のある者のにおいがする…）',
       sig: { name: '大へびのしっぽ', anim: 'quake', at: 0.8, after: 3, charge: '{a}が、長い体をぐるりとまいた…！\n大きなしっぽが、持ち上がっていく…！', cast: '{a}の大きなしっぽが、いきおいよくふり下ろされた！' },
       tune: { hp: 1.02, dmg: 1 },
     },
@@ -1087,13 +1087,13 @@ function g13Rivals() {
     // ── マリオ（名品を くれる 人は Lv60 ごろ・さいごの 星の世界のクッパは 伝説で Lv100）──
     {
       id: 'mr_noko', work: 'mario', n: 1, name: 'ノコノコ', lv: 60, job: 'guardian', look: L(0, 'bald', 'green', 2, 'light', 'round'),
-      use: 'r88_mr_spiny', reward: ['r88_mr_spiny'], words: 'こうらレースなら、ぜったい1位だよ！',
-      sig: { name: 'トゲゾーこうら・大ばくはつ', el: 'blast', anim: 'blast2', charge: '{a}が、とげとげの青いこうらを取り出した！\nこうらが、ぶるぶるふるえている…！', cast: '{a}のトゲゾーこうらが、空からまっすぐおちてきた！' },
+      use: 'r88_mr_spiny', reward: ['r88_mr_spiny'], words: 'こうらレースなら、絶対1位だよ！',
+      sig: { name: 'トゲゾーこうら・大爆発', el: 'blast', anim: 'blast2', charge: '{a}が、とげとげの青いこうらを取り出した！\nこうらが、ぶるぶるふるえている…！', cast: '{a}のトゲゾーこうらが、空からまっすぐおちてきた！' },
       tune: { hp: 1.28, dmg: 1 },
     },
     {
       id: 'mr_wario', work: 'mario', n: 2, name: 'ワリオ', lv: 62, job: 'mustache', look: L(0, 'short', 'brown', 5, 'light', 'brave'),
-      use: 'r88_mr_garlic', reward: ['r88_mr_garlic'], words: 'ガハハ！お宝は、ぜんぶいただきだ！',
+      use: 'r88_mr_garlic', reward: ['r88_mr_garlic'], words: 'ガハハ！お宝は、全部いただきだ！',
       same: 'お、ひげ仲間か？でも、お宝はわたさないぞ！',
       sig: { name: 'ニンニクパワー・体当たり', anim: 'quake', charge: '{a}が、ニンニクをむしゃむしゃ食べた！\n体が、むくむく大きくなっていく…！', cast: '{a}が、ものすごいいきおいで体当たりしてきた！' },
       tune: { hp: 1.43, dmg: 1 },
@@ -1107,12 +1107,12 @@ function g13Rivals() {
     {
       id: 'mr_bowser', work: 'mario', n: 4, name: 'クッパ', lv: 66, job: 'enjutsushi', look: L(0, 'wild', 'red', 4, 'tan', 'brave'), bg: 'castle_fire',
       use: 'r88_mr_bshell', reward: ['r88_mr_bshell'], words: 'ガハハ！このクッパさまに勝てるかな？',
-      sig: { name: 'クッパの火の息', el: 'fire', anim: 'fire3', charge: '{a}が、大きくいきをすいこんだ！\n口のおくが、まっ赤に光っている…！', cast: '{a}の口から、ごうごうと火がふき出した！' },
+      sig: { name: 'クッパの火の息', el: 'fire', anim: 'fire3', charge: '{a}が、大きくいきをすいこんだ！\n口のおくが、真っ赤に光っている…！', cast: '{a}の口から、ごうごうと火が吹き出した！' },
       tune: { hp: 1.2, dmg: 1 },
     },
     {
       id: 'mr_gbowser', work: 'mario', n: 5, name: '星の世界のクッパ', lv: 100, job: 'maou', look: L(0, 'wild', 'orange', 4, 'tan', 'brave'), bg: 'hoshimichi',
-      use: 'r88_mr_grand', reward: ['r88_mr_grand'], words: 'こんどこそ、星の世界はワガハイのものだ！',
+      use: 'r88_mr_grand', reward: ['r88_mr_grand'], words: '今度こそ、星の世界はワガハイのものだ！',
       same: 'またおまえか、ひげの配管工め！',
       sig: { name: 'ギガクッパの大じしん', anim: 'quake', charge: '{a}が、星をのみこんで大きくなっていく…！\nあしもとが、ぐらぐらゆれ始めた…！', cast: '{a}が、大きな足で星の地面をふみならした！' },
       tune: { hp: 0.52, dmg: 1 },
@@ -1165,12 +1165,12 @@ function g16Rivals() {
         { name: 'コジロウ', job: 'tamer', look: L(0, 'short', 'blue', 7, 'fair', 'smile') },
       ],
       use: 'r88_pk_uniform', reward: ['r88_pk_uniform', 'r88_pk_koban'], words: 'なんだかんだと聞かれたら、答えてあげるが世のなさけ！',
-      sig: { name: 'わるい団の大作戦', anim: 'blast2', charge: '{a}が、大きなメカのスイッチに手をかけた！\n「今日こそ、うまくいくはず！」…！', cast: '{a}のメカが、どかーんと大ばく発した！' },
+      sig: { name: 'わるい団の大作戦', anim: 'blast2', charge: '{a}が、大きなメカのスイッチに手をかけた！\n「今日こそ、うまくいくはず！」…！', cast: '{a}のメカが、どかーんと大爆発した！' },
       tune: { hp: 1.17, dmg: 1 },
     },
     gym(2, 1, 'pk_takeshi', 'タケシ', 62, 'guardian', L(0, 'spiky', 'brown', 3, 'tan', 'calm'), 'r88_pk_b_gray',
       { name: 'いわなだれ', anim: 'quake', charge: '{a}が、大きな岩をいくつも持ち上げた！\nごろごろと、地面がゆれ始めた…！', cast: '{a}の岩が、なだれのようにおしよせた！' },
-      { tune: { hp: 1.34, dmg: 1 }, bg: 'cave', words: 'かたい石のような、がまん強さで行くぞ！' }),
+      { tune: { hp: 1.34, dmg: 1 }, bg: 'cave', words: 'かたい石のような、我慢強さで行くぞ！' }),
     gym(3, 2, 'pk_kasumi', 'カスミ', 64, 'snow_queen', L(1, 'pony', 'orange', 1, 'fair', 'smile'), 'r88_pk_b_blue',
       { name: 'ハイドロポンプ', el: 'ice', anim: 'blizzard', charge: '{a}のまわりに、水のうずが集まっていく！\n水しぶきが、どんどん高く上がる…！', cast: '{a}から、ものすごい水がいきおいよくはなたれた！' },
       { tune: { hp: 1.12, dmg: 1 }, bg: 'sea', words: 'おてんば人魚の、水の力を見せてあげる！' }),
@@ -1184,10 +1184,10 @@ function g16Rivals() {
       { name: 'どくどくのきり', anim: 'dark1', charge: '{a}が、すっとすがたを消した…！\nむらさきのきりが、ただよい始めた…！', cast: '{a}のどくのきりが、あたりいっぱいに広がった！' },
       { tune: { hp: 2.03, dmg: 1 }, bg: 'swamp', words: 'しのびの技、見切れるかな？' }),
     gym(7, 6, 'pk_natsume', 'ナツメ', 72, 'psychicer', L(1, 'long', 'black', 3, 'fair', 'calm'), 'r88_pk_b_gold',
-      { name: 'サイコキネシス', anim: 'debuff', charge: '{a}の目が、ふしぎな光をおびた…！\nまわりの物が、ふわりとうき上がる…！', cast: '{a}のふしぎな力が、みんなをもち上げてゆさぶった！' },
+      { name: 'サイコキネシス', anim: 'debuff', charge: '{a}の目が、不思議な光をおびた…！\nまわりの物が、ふわりと浮き上がる…！', cast: '{a}の不思議な力が、みんなを持ち上げてゆさぶった！' },
       { tune: { hp: 1.65, dmg: 1 }, bg: 'palace_night', words: 'あなたが来ることは、わかっていたわ。' }),
     gym(8, 0, 'pk_katsura', 'カツラ', 74, 'enjutsushi', L(0, 'bald', 'white', 0, 'light', 'smile'), 'r88_pk_b_crimson',
-      { name: 'だいもんじ', el: 'fire', anim: 'fire3', charge: '{a}が、大きくむねをはった！\n「クイズ！ほのおに強いのは？」…！', cast: '{a}から、大の字の大きなほのおがはなたれた！' },
+      { name: 'だいもんじ', el: 'fire', anim: 'fire3', charge: '{a}が、大きくむねをはった！\n「クイズ！炎に強いのは？」…！', cast: '{a}から、大の字の大きなほのおがはなたれた！' },
       { tune: { hp: 1.48, dmg: 1 }, bg: 'volcano', words: 'うおーっす！もえるクイズと勝負だ！' }),
     {
       id: 'pk_sakaki', work: 'pokemon', n: 9, name: 'サカキ', lv: 80, job: 'god_hand', look: L(0, 'slick', 'black', 0, 'light', 'sharp'), bg: 'cave',
@@ -1235,39 +1235,39 @@ function g19Rivals() {
     {
       id: 'sf_yuri', work: 'spyfamily', n: 2, name: 'ユーリ', lv: 64, job: 'magic_swordsman', look: L(0, 'short', 'black', 0, 'fair', 'sharp'), bg: 'palace_night',
       use: 'r88_sf_cap', reward: ['r88_sf_cap'], words: '姉さんに近づく者は、ぼくがしらべる！',
-      sig: { name: '秘密けいさつの取りしらべ', anim: 'slash_fast', charge: '{a}が、ぼうしをぐっとかぶり直した！\n「姉さんのために…！」', cast: '{a}の、すばやいれんぞくこうげき！' },
+      sig: { name: '秘密けいさつの取り調べ', anim: 'slash_fast', charge: '{a}が、ぼうしをぐっとかぶり直した！\n「姉さんのために…！」', cast: '{a}の、すばやいれんぞくこうげき！' },
       tune: { hp: 1.34, dmg: 1 },
     },
     {
       id: 'sf_fiona', work: 'spyfamily', n: 3, name: 'フィオナ〈よとばり〉', lv: 70, job: 'major_leaguer', look: L(1, 'long', 'silver', 0, 'fair', 'calm'), bg: 'arena',
-      use: 'r88_sf_racket', reward: ['r88_sf_racket'], words: '……先ぱいのとなりは、わたしの場所です。',
+      use: 'r88_sf_racket', reward: ['r88_sf_racket'], words: '……先輩のとなりは、わたしの場所です。',
       sig: { name: 'ものすごいサーブ', anim: 'blast2', charge: '{a}が、テニスのボールを高くなげ上げた…！\nラケットを、大きくふりかぶる…！', cast: '{a}のサーブが、ものすごい速さでとんできた！' },
       tune: { hp: 1.56, dmg: 1 },
     },
     {
       id: 'sf_twilight', work: 'spyfamily', n: 4, name: '〈たそがれ〉', lv: 90, job: 'kaito_kid', look: L(0, 'short', 'blonde', 0, 'fair', 'calm'),
-      use: 'r88_sf_mask', reward: ['r88_sf_mask'], words: 'これも、せかいの平和のためだ。',
-      same: 'ほう、同じスパイの道か。手かげんはしない。',
+      use: 'r88_sf_mask', reward: ['r88_sf_mask'], words: 'これも、世界の平和のためだ。',
+      same: 'ほう、同じスパイの道か。手加減はしない。',
       sig: { name: '変装からのふいうち', anim: 'slash_multi', at: 0.8, after: 3, charge: '{a}のすがたが、ふっと消えた…！\nどこかで、マスクをかぶり直す音がする…！', cast: 'べつの人に変装した{a}が、うしろからおそいかかった！' },
       tune: { hp: 0.9, dmg: 1 },
     },
     {
-      id: 'sf_thorn', work: 'spyfamily', n: 5, name: '〈いばら姫〉', lv: 100, job: 'ninja', look: L(1, 'long', 'black', 0, 'fair', 'calm'), bg: 'palace_night',
+      id: 'sf_thorn', work: 'spyfamily', n: 5, name: '〈茨姫〉', lv: 100, job: 'ninja', look: L(1, 'long', 'black', 0, 'fair', 'calm'), bg: 'palace_night',
       use: 'r88_sf_stiletto', reward: ['r88_sf_stiletto'], words: 'あの…お相手を、つとめさせていただきます。',
-      sig: { name: '金のはなびらのまい・いばら', anim: 'r88_ibara', at: 0.8, after: 3, charge: '{a}が、2本の金色のスティレットをさか手にかまえた…！\nまわりの空気が、しんとしずまる…！', cast: '{a}のスティレットが、はなびらのようにまいおどった！' },
+      sig: { name: '金のはなびらのまい・茨', anim: 'r88_ibara', at: 0.8, after: 3, charge: '{a}が、2本の金色のスティレットをさか手にかまえた…！\nまわりの空気が、しんとしずまる…！', cast: '{a}のスティレットが、はなびらのようにまいおどった！' },
       tune: { hp: 1.06, dmg: 1 },
     },
     // ── オリジナル（中二病のかげ Lv60・落ちた天使のかげ Lv80・空の神 Lv100・さいごの 剣神のかげ Lv100）──
     {
       id: 'or_chuuni', work: 'original', n: 1, name: '中二病のかげ', lv: 60, job: 'chuuni', look: L(0, 'spiky', 'black', 6, 'fair', 'sharp'), bg: 'village_night',
-      use: 'r88_or_maken', reward: ['r88_or_maken'], words: 'われこそは、しっ黒のやみの王…！（と、自分で言う）',
-      sig: { name: 'しっ黒の魔剣・ファイナルやみ', el: 'dark', anim: 'chuuni_flame', charge: '{a}「くっ…右手がうずく…！みんな、はなれていろ…！」\n黒い気が、ぐるぐるうずまく…！', cast: '{a}「くらえ、しっ黒の魔剣・ファイナルやみ！」' },
+      use: 'r88_or_maken', reward: ['r88_or_maken'], words: 'われこそは、漆黒のやみの王…！（と、自分で言う）',
+      sig: { name: '漆黒の魔剣・ファイナルやみ', el: 'dark', anim: 'chuuni_flame', charge: '{a}「くっ…右手がうずく…！みんな、はなれていろ…！」\n黒い気が、ぐるぐるうずまく…！', cast: '{a}「くらえ、漆黒の魔剣・ファイナルやみ！」' },
       tune: { hp: 1.56, dmg: 1 },
     },
     {
       id: 'or_datenshi', work: 'original', n: 2, name: '落ちた天使のかげ', lv: 80, job: 'datenshi', look: L(1, 'long', 'purple', 6, 'fair', 'calm'),
       use: 'r88_or_keiyaku', reward: ['r88_or_keiyaku'], words: '天から落ちたこの身…あなたに分かるかしら。',
-      sig: { name: '禁断のけい約・黒い光', el: 'dark', anim: 'dark_wings', charge: '{a}が、古い紙をかかげた…！\nせなかに、黒いつばさが広がっていく…！', cast: '{a}の黒い光が、空からふりそそいだ！' },
+      sig: { name: '禁断の契約・黒い光', el: 'dark', anim: 'dark_wings', charge: '{a}が、古い紙をかかげた…！\n背中に、黒いつばさが広がっていく…！', cast: '{a}の黒い光が、空からふりそそいだ！' },
       tune: { hp: 0.97, dmg: 1 },
     },
     {
@@ -1295,11 +1295,11 @@ function g19Rivals() {
 function g18Doors() {
   return [
     {
-      work: 'hanakappa', works: ['hanakappa', 'oshiri'], name: 'はなかっぱ・おしり探てい', mark: 'r88_kids', bg: 'grass', room: 'wood',
+      work: 'hanakappa', works: ['hanakappa', 'oshiri'], name: 'はなかっぱ・おしり探偵', mark: 'r88_kids', bg: 'grass', room: 'wood',
       jobs: ['kappa', 'hanakappa', 'kinniku_kappa', 'kappa_king', 'shonen_tantei', 'oshiri_tantei'],
     },
     {
-      work: 'abarenbo', works: ['abarenbo', 'class3b'], name: '暴れんぼう将軍・3年B組', mark: 'r88_jidai', bg: 'plains_east', room: 'wood',
+      work: 'abarenbo', works: ['abarenbo', 'class3b'], name: '暴れん坊将軍・3年B組', mark: 'r88_jidai', bg: 'plains_east', room: 'wood',
       jobs: ['shogun', 'abarenbo_shogun', 'sword_saint', 'homeroom_3b', 'cosmic_okan'],
     },
   ];
@@ -1313,7 +1313,7 @@ function g18Rivals() {
     {
       id: 'hk_garizo', work: 'hanakappa', n: 1, name: 'がりぞー', lv: 60, job: 'ninja', look: GARI, bg: 'forest',
       use: 'r88_hk_megane', reward: ['r88_hk_megane'], words: 'ちょう兵衛さまのために、がんばるぞー！',
-      sig: { name: 'ガリガリだっしゅ', anim: 'slash_fast', charge: '{a}が、メガネをくいっと上げた！\nその場の足ぶみが、どんどん速くなる…！', cast: '{a}が、ものすごい速さでつっこんできた！' },
+      sig: { name: 'ガリガリだっしゅ', anim: 'slash_fast', charge: '{a}が、メガネをくいっと上げた！\nその場の足踏みが、どんどん速くなる…！', cast: '{a}が、ものすごい速さでつっこんできた！' },
       tune: { hp: 1.63, dmg: 1 },
     },
     {
@@ -1325,8 +1325,8 @@ function g18Rivals() {
     {
       id: 'os_kaitou', work: 'hanakappa', n: 3, name: 'かいとうU', lv: 80, job: 'kaito', look: KU, bg: 'village_night',
       use: 'r88_os_hensou', reward: ['r88_os_hensou'], words: 'こんばんは。今夜のお宝は、いただきますよ。',
-      same: 'おや、名探ていのお仲間ですか。では、なぞときで勝負です。',
-      sig: { name: '変装の早がわり', anim: 'slash_multi', charge: '{a}が、マントでさっと体をかくした！\nだれかに化けて、すぐそばまで近づいてくる…！', cast: '{a}の早がわりから、いっせいにおそいかかった！' },
+      same: 'おや、名探偵のお仲間ですか。では、なぞときで勝負です。',
+      sig: { name: '変装の早変わり', anim: 'slash_multi', charge: '{a}が、マントでさっと体をかくした！\nだれかに化けて、すぐそばまで近づいてくる…！', cast: '{a}の早変わりから、一斉におそいかかった！' },
       tune: { hp: 1.04, dmg: 1 },
     },
     {
@@ -1340,21 +1340,21 @@ function g18Rivals() {
       tune: { hp: 1.03, dmg: 1 },
     },
     {
-      id: 'os_kaitou_moon', work: 'hanakappa', n: 5, name: '満月のかいとうU', lv: 100, job: 'triple_face', look: KU, bg: 'tower_top',
+      id: 'os_kaitou_moon', work: 'hanakappa', n: 5, name: '満月の怪盗U', lv: 100, job: 'triple_face', look: KU, bg: 'tower_top',
       use: 'r88_os_michishirube', reward: ['r88_os_michishirube'], words: '満月の夜は、わたしの時間です。さあ、ショーの始まり！',
-      same: 'おや、名探ていのお仲間ですか。では、なぞときで勝負です。',
+      same: 'おや、名探偵のお仲間ですか。では、なぞときで勝負です。',
       sig: { at: 0.8, after: 3, name: '風のみちしるべ・大せんぷう', el: 'wind', anim: 'r88_fujin', charge: '{a}が、青く光る石を満月にかざした！\n空とぶ島の風が、ごうごうと集まっていく…！', cast: '{a}のまわりから、大きな風がふきあれた！' },
       tune: { hp: 0.39, dmg: 1 },
     },
     // ── 暴れんぼう将軍・3年B組（名品を くれる 人は Lv60〜70・さいごの 上様は Lv80。伝説の 品は ない）──
     {
-      id: 'ab_daikan', work: 'abarenbo', n: 1, name: '悪代官と用心ぼう', lv: 60, bg: 'village_night',
+      id: 'ab_daikan', work: 'abarenbo', n: 1, name: '悪代官と用心棒', lv: 60, bg: 'village_night',
       members: [
         { name: '悪代官', job: 'shacho', look: L(0, 'bald', 'black', 3, 'light', 'sharp') },
-        { name: '用心ぼう', job: 'samurai', look: L(0, 'long', 'black', 0, 'tan', 'sharp') },
+        { name: '用心棒', job: 'samurai', look: L(0, 'long', 'black', 0, 'tan', 'sharp') },
       ],
       use: 'r88_ab_shinobi', reward: ['r88_ab_shinobi'], words: 'ふっふっふ。この町は、わしらのものじゃ！',
-      sig: { name: '用心ぼうの大立ち回り', anim: 'slash_heavy', charge: '{a}が「先生、おねがいしますぞ！」と声をかけた！\n用心ぼうが、ゆっくりと刀をぬいた…！', cast: '{a}の合図で、用心ぼうの刀が大きくふりぬかれた！' },
+      sig: { name: '用心棒の大立ち回り', anim: 'slash_heavy', charge: '{a}が「先生、おねがいしますぞ！」と声をかけた！\n用心棒が、ゆっくりと刀をぬいた…！', cast: '{a}の合図で、用心棒の刀が大きくふりぬかれた！' },
       tune: { hp: 1.07, dmg: 1 },
     },
     {
@@ -1367,14 +1367,14 @@ function g18Rivals() {
     {
       id: 'ab_oyadama', work: 'abarenbo', n: 3, name: '悪代官の親玉', lv: 70, job: 'sword_master', look: L(0, 'slick', 'white', 3, 'light', 'sharp'), bg: 'palace_night',
       use: 'r88_ab_ougi', reward: ['r88_ab_ougi'], words: 'えーい、であえ、であえ！',
-      sig: { at: 0.8, after: 3, name: '親玉の大号令', anim: 'slash_multi', charge: '{a}が、大きな声で家来をよび集めた！\n「であえ、であえーっ！」…！', cast: '{a}の家来たちが、いっせいにおそいかかった！' },
+      sig: { at: 0.8, after: 3, name: '親玉の大号令', anim: 'slash_multi', charge: '{a}が、大きな声で家来をよび集めた！\n「であえ、であえーっ！」…！', cast: '{a}の家来たちが、一斉におそいかかった！' },
       tune: { hp: 0.87, dmg: 1 },
     },
     {
       id: 'ab_uesama', work: 'abarenbo', n: 4, name: '上様', lv: 80, job: 'abarenbo_shogun', look: L(0, 'slick', 'black', 4, 'light', 'brave'), bg: 'sea',
       use: 'r88_ab_meito', reward: ['r88_ab_meito'], words: '余の顔を、見わすれたか！',
-      same: 'ほう、同じ上様の道を行く者か。ならば、手かげんはせぬぞ。',
-      sig: { name: '成敗のみねうち', anim: 'slash_heavy', charge: '{a}が、刀をくるりとかえした！\n「みねうちじゃ、安心いたせ」…！', cast: '{a}のみねうちが、つぎつぎと決まった！' },
+      same: 'ほう、同じ上様の道を行く者か。ならば、手加減はせぬぞ。',
+      sig: { name: '成敗のみねうち', anim: 'slash_heavy', charge: '{a}が、刀をくるりとかえした！\n「みねうちじゃ、安心いたせ」…！', cast: '{a}のみねうちが、次々と決まった！' },
       tune: { hp: 0.39, dmg: 1 },
     },
   ];
@@ -1400,9 +1400,9 @@ function g17Rivals() {
     },
     {
       id: 'fr_aura', work: 'frieren', n: 2, name: 'アウラ', lv: 80, job: 'monster_master', look: L(1, 'braid', 'pink', 6, 'fair', 'smile'), bg: 'grass',
-      use: 'r88_fr_tenbin', reward: ['r88_fr_tenbin'], words: 'わたしのてんびんに、魔力をのせてごらんなさい。',
-      same: 'あら、千年の魔法使い？…てんびんにのせるのは、やめておこうかしら。',
-      sig: { name: 'てんびんの大きなかたむき', el: 'dark', anim: 'r88_tenbin', charge: '{a}が、金のてんびんを高くかかげた！\nてんびんが、ゆっくりとかたむいていく…！', cast: '{a}のてんびんが、ガクンと大きくかたむいた！' },
+      use: 'r88_fr_tenbin', reward: ['r88_fr_tenbin'], words: 'わたしの天秤に、魔力をのせてごらんなさい。',
+      same: 'あら、千年の魔法使い？…天秤にのせるのは、やめておこうかしら。',
+      sig: { name: '天秤の大きなかたむき', el: 'dark', anim: 'r88_tenbin', charge: '{a}が、金の天秤を高くかかげた！\n天秤が、ゆっくりとかたむいていく…！', cast: '{a}の天秤が、ガクンと大きくかたむいた！' },
       tune: { hp: 1.05, dmg: 1 },
     },
     {
@@ -1413,16 +1413,16 @@ function g17Rivals() {
     },
     {
       id: 'fr_copy', work: 'frieren', n: 4, name: 'フリーレンのふくせい体', lv: 100, job: 'sennen_mage', look: L(1, 'twin', 'silver', 7, 'fair', 'calm'), bg: 'temple3',
-      use: 'r88_fr_staff', reward: ['r88_fr_staff'], words: '水鏡の魔物が作った写しだよ。手かげんは、しないよ。',
+      use: 'r88_fr_staff', reward: ['r88_fr_staff'], words: '水鏡の魔物が作った写しだよ。手加減は、しないよ。',
       same: '千年の魔法使いが2人…。どっちが本物か、たしかめよう。',
-      sig: { name: '千年の魔法のいっせいうち', anim: 'r66a_beam', charge: '{a}が、つえをしずかにかまえた…！\nまわりに、光の玉がいくつもうかんでいく…！', cast: '{a}の光の魔法が、雨のようにふりそそいだ！' },
+      sig: { name: '千年の魔法の一斉うち', anim: 'r66a_beam', charge: '{a}が、つえをしずかにかまえた…！\nまわりに、光の玉がいくつもうかんでいく…！', cast: '{a}の光の魔法が、雨のようにふりそそいだ！' },
       tune: { hp: 0.6, dmg: 1 },
     },
     // ── さいきくすお（海藤 Lv60・はいろ Lv62・照橋 Lv64・さいごの 兄の空助は Lv100）──
     {
       id: 'sk_kaido', work: 'saiki', n: 1, name: 'かいどう', lv: 60, job: 'datenshi', look: L(0, 'short', 'black', 0, 'light', 'sharp'), bg: 'village_night',
-      use: 'r88_sk_houtai', reward: ['r88_sk_houtai'], words: 'われこそは「しっ黒のつばさ」！右手がうずく…！',
-      sig: { name: 'しっ黒のつばさ・右手のふういん', el: 'dark', anim: 'dark1', charge: '{a}が、右手の包帯をおさえた！\n「くっ…右手の力が、あばれだす…！」', cast: '{a}「ダークネス・フレイム！」\n…右手から、それっぽい光が出た！' },
+      use: 'r88_sk_houtai', reward: ['r88_sk_houtai'], words: 'われこそは「漆黒の翼」！右手がうずく…！',
+      sig: { name: '漆黒の翼・右手の封印', el: 'dark', anim: 'dark1', charge: '{a}が、右手の包帯をおさえた！\n「くっ…右手の力が、あばれだす…！」', cast: '{a}「ダークネス・フレイム！」\n…右手から、それっぽい光が出た！' },
       tune: { hp: 1.25, dmg: 1 },
     },
     {

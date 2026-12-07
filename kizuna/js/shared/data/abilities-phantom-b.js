@@ -17,7 +17,7 @@ export const PHANTOM_ABILITIES_B = {
   tk_suiri: {
     name: '王の推理', kana: 'おうのすいり', kind: 'skill', job: 'detective_king', mp: 10, target: 'enemy',
     effect: { type: 'deduce', base: [140, 165], thr: 75 },
-    desc: 'どんな小さな手がかりも見のがさない、王の推理。敵1体の弱点を見ぬいて、その属性で大きなダメージ（弱点がなければ、ふつうの攻撃）。', cast: '{a}「…なるほど、そういうことか」', anim: 'ox_tk_suiri',
+    desc: 'どんな小さな手掛かりも見逃さない、王の推理。敵1体の弱点を見抜いて、その属性で大きなダメージ（弱点がなければ、ふつうの攻撃）。', cast: '{a}「…なるほど、そういうことか」', anim: 'ox_tk_suiri',
   },
   tk_yomi: {
     name: '先読みの推理', kana: 'さきよみのすいり', kind: 'skill', job: 'detective_king', mp: 14, target: 'enemy',
@@ -25,14 +25,14 @@ export const PHANTOM_ABILITIES_B = {
     desc: '敵1体の弱点をついて、次の行動を先に読む。読まれた敵が動こうとすると、その行動をつぶして反撃する（ボスは、つぶせないこともある）。', cast: '{a}「次にきみがすることは…もう分かっている」', anim: 'ox_tk_yomi',
   },
   tk_megane: {
-    name: '王の虫めがね', kana: 'おうのむしめがね', kind: 'skill', job: 'detective_king', mp: 12, target: 'enemies', role: 'sup',
+    name: '王の虫眼鏡', kana: 'おうのむしめがね', kind: 'skill', job: 'detective_king', mp: 12, target: 'enemies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'scan' }, { type: 'debuff', stat: 'def', mult: 0.7, dur: 40, chance: 0.9 }] },
-    desc: '金の虫めがねで、敵全体をすみずみまで調べる。弱点と効かない属性が全部分かり、守備力も下がる。', cast: '{a}は、金の虫めがねをのぞきこんだ…', anim: 'ox_tk_megane',
+    desc: '金の虫眼鏡で、敵全体をすみずみまで調べる。弱点と効かない属性が全部分かり、守備力も下がる。', cast: '{a}は、金の虫眼鏡をのぞきこんだ…', anim: 'ox_tk_megane',
   },
   tk_trick: {
-    name: 'トリックを見やぶる', kana: 'とりっくをみやぶる', kind: 'skill', job: 'detective_king', mp: 16, target: 'enemies',
+    name: 'トリックを見破る', kana: 'とりっくをみやぶる', kind: 'skill', job: 'detective_king', mp: 16, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'light', base: [110, 130], thr: 70 }, { type: 'dispel' }] },
-    desc: '敵のしかけたトリックを、すべて見やぶる。敵全体に光のダメージ。強くなっていた力も消す。', cast: '{a}「そのトリック、見やぶったよ！」', anim: 'ox_tk_trick',
+    desc: '敵のしかけたトリックを、すべて見破る。敵全体に光のダメージ。強くなっていた力も消す。', cast: '{a}「そのトリック、見破ったよ！」', anim: 'ox_tk_trick',
   },
   tk_alibi: {
     name: 'アリバイくずし', kana: 'ありばいくずし', kind: 'skill', job: 'detective_king', mp: 22, target: 'enemies', role: 'sup',
@@ -42,7 +42,7 @@ export const PHANTOM_ABILITIES_B = {
   tk_shoot: {
     name: '王のスーパーシュート', kana: 'おうのすーぱーしゅーと', kind: 'skill', job: 'detective_king', mp: 16, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'blast', base: [165, 190], thr: 80 }, { type: 'atbSet', sub: 45, chance: 0.5, msg: '{t}は、目を回している！', failMsg: '{t}は、ふみとどまった！' }] },
-    desc: '推理の力をこめたボールを、思いきりけりこむ。敵1体に大ダメージ。目を回して止まることもある。', cast: '{a}は、光るボールを高くけり上げた！', anim: 'ox_tk_shoot',
+    desc: '推理の力をこめたボールを、思い切りけりこむ。敵1体に大ダメージ。目を回して止まることもある。', cast: '{a}は、光るボールを高くけり上げた！', anim: 'ox_tk_shoot',
   },
   tk_show: {
     name: '推理ショーのはじまり', kana: 'すいりしょーのはじまり', kind: 'skill', job: 'detective_king', mp: 22, target: 'allies', role: 'sup',
@@ -50,9 +50,9 @@ export const PHANTOM_ABILITIES_B = {
     desc: 'さあ、推理ショーのはじまりだ。仲間全員の攻撃力と魔力と素早さが上がる。', cast: '{a}「みなさん、お集まりいただけましたね」', anim: 'ox_tk_show',
   },
   detective_king_sig: {
-    name: '真実を見ぬく王の目', kana: 'しんじつをみぬくおうのめ', kind: 'skill', job: 'detective_king', mp: 46, target: 'enemies',
+    name: '真実を見抜く王の目', kana: 'しんじつをみぬくおうのめ', kind: 'skill', job: 'detective_king', mp: 46, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'deduce', base: [235, 270], thr: 95 }, { type: 'yomi', mult: 2.2, chance: 0.7 }] },
-    desc: 'すべてのなぞを見とおす、名探てい王の最強の技。敵全体それぞれの弱点で大ダメージ。そのうえ次の行動まで読み、動こうとした敵をつぶして反撃する。', cast: '{a}「真実は、この目がすべて見ぬいた！」', anim: 'ox_detective_king_sig',
+    desc: 'すべてのなぞを見通す、名探偵王の最強の技。敵全体それぞれの弱点で大ダメージ。そのうえ次の行動まで読み、動こうとした敵をつぶして反撃する。', cast: '{a}「真実は、この目がすべて見抜いた！」', anim: 'ox_detective_king_sig',
   },
 
   // ───────────── 銀河の女王（ネオ・クイーン・セレニティ＋第5のせいれい。男の子は 銀河の王） ─────────────
@@ -79,7 +79,7 @@ export const PHANTOM_ABILITIES_B = {
   gq_fukkatsu: {
     name: 'よみがえりの星', kana: 'よみがえりのほし', kind: 'spell', job: 'galaxy_queen', mp: 26, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 1 },
-    desc: '生まれたばかりの星の光を、ひとりにそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、小さな星を両手でつつんだ…', anim: 'ox_gq_fukkatsu',
+    desc: '生まれたばかりの星の光を、一人にそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、小さな星を両手でつつんだ…', anim: 'ox_gq_fukkatsu',
   },
   gq_amanogawa: {
     name: '天の川のゆりかご', kana: 'あまのがわのゆりかご', kind: 'spell', job: 'galaxy_queen', mp: 32, target: 'allies', role: 'heal',
@@ -125,22 +125,22 @@ export const PHANTOM_ABILITIES_B = {
   gm_mana: {
     name: '魔力の大いずみ', kana: 'まりょくのおおいずみ', kind: 'skill', job: 'grand_magus', mp: 2, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'mpHeal', base: [25, 35] }, { type: 'buff', stat: 'mag', mult: 1.3, dur: 40 }] },
-    desc: '足もとに、魔力の大きないずみがわき出る。自分のMPを回復して、魔力も上がる。', cast: '{a}の足もとから、青い魔力がわき出した！', anim: 'ox_gm_mana',
+    desc: '足元に、魔力の大きないずみが湧き出る。自分のMPを回復して、魔力も上がる。', cast: '{a}の足元から、青い魔力が湧き出した！', anim: 'ox_gm_mana',
   },
   gm_niju: {
     name: '二重呪文の構え', kana: 'にじゅうじゅもんのかまえ', kind: 'skill', job: 'grand_magus', mp: 16, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'mag', mult: 1.3, dur: 40 }, { type: 'twinCast', n: 2, mult: 0.6 }] },
-    desc: '両手に、2つの魔法じんをうかべる。自分の魔力が上がり、次の攻撃の呪文2回は、それぞれもう1度出る。', cast: '{a}の両手に、2つの魔法じんがうかんだ！', anim: 'ox_gm_niju',
+    desc: '両手に、2つの魔法陣をうかべる。自分の魔力が上がり、次の攻撃の呪文2回は、それぞれもう1度出る。', cast: '{a}の両手に、2つの魔法陣がうかんだ！', anim: 'ox_gm_niju',
   },
   gm_raifuu: {
-    name: 'いなずまと大風の二重呪文', kana: 'いなずまとおおかぜのにじゅうじゅもん', kind: 'spell', job: 'grand_magus', mp: 22, target: 'enemies',
+    name: '稲妻と大風の二重呪文', kana: 'いなずまとおおかぜのにじゅうじゅもん', kind: 'spell', job: 'grand_magus', mp: 22, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'bolt', base: [95, 112], thr: 75 }, { type: 'magic', element: 'wind', base: [95, 112], thr: 75 }] },
-    desc: 'いなずまの呪文と大風の呪文を、同時にとなえる。いなずまをまきこんだ大風が、敵全体をおそう。', cast: '{a}は、両手を空に向けた…いなずまと大風だ！', anim: 'ox_gm_raifuu',
+    desc: '稲妻の呪文と大風の呪文を、同時にとなえる。稲妻をまきこんだ大風が、敵全体をおそう。', cast: '{a}は、両手を空に向けた…稲妻と大風だ！', anim: 'ox_gm_raifuu',
   },
   gm_shugo: {
     name: '王の守護の呪文', kana: 'おうのしゅごのじゅもん', kind: 'spell', job: 'grand_magus', mp: 24, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['def', 'mag'], mult: 1.35, dur: 45 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'つえの先から、光の大きなけものがかけ出して、仲間を守る。仲間全員の守備力と魔力が上がり、悪いじょうたいも治る。', cast: '{a}「エクスペクト・パトローナム！」', anim: 'ox_gm_shugo',
+    desc: 'つえの先から、光の大きなけものが駆け出して、仲間を守る。仲間全員の守備力と魔力が上がり、悪いじょうたいも治る。', cast: '{a}「エクスペクト・パトローナム！」', anim: 'ox_gm_shugo',
   },
   gm_medroa: {
     name: 'ダブルメドローア', kana: 'だぶるめどろーあ', kind: 'spell', job: 'grand_magus', mp: 34, target: 'enemy',
@@ -172,9 +172,9 @@ export const PHANTOM_ABILITIES_B = {
     desc: 'しずかな水のように、心をすみきらせる。自分の攻撃力と素早さがとても上がり、剣気も1だん高まる。', cast: '{a}は目をとじて、しずかに息をととのえた…', anim: 'ox_ks_kokoro',
   },
   ks_tsubame: {
-    name: '天のつばめ返し', kana: 'てんのつばめがえし', kind: 'skill', job: 'sword_saint', mp: 14, target: 'enemy', sword: true,
+    name: '天の燕返し', kana: 'てんのつばめがえし', kind: 'skill', job: 'sword_saint', mp: 14, target: 'enemy', sword: true,
     effect: { type: 'phys', mult: 1.95, hits: 2, critBonus: 0.2 },
-    desc: 'とぶつばめも切りおとす、行って返す2回の太刀。敵1体を2回切る。会心も出やすい。', cast: '{a}の、天のつばめ返し！', anim: 'ox_ks_tsubame',
+    desc: 'とぶつばめも切りおとす、行って返す2回の太刀。敵1体を2回切る。会心も出やすい。', cast: '{a}の、天の燕返し！', anim: 'ox_ks_tsubame',
   },
   ks_kenki: {
     name: '剣気の高まり', kana: 'けんきのたかまり', kind: 'skill', job: 'sword_saint', mp: 16, target: 'self', role: 'sup',

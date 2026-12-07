@@ -3,8 +3,8 @@
 //   中ボス（星座のけもの）は 2だん・幕の ボス（いかり船長）は 3だん
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ
 //   ここで mergeBossHints を よぶ（encounters-c11a.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=d60d64b3ee65';
-import { C11A_BATTLE_B as C11A_BATTLE } from '../maps/c11a-flags.js?v=d60d64b3ee65';
+import { mergeBossHints } from './boss-hints.js?v=5fb965d8d3bd';
+import { C11A_BATTLE_B as C11A_BATTLE } from '../maps/c11a-flags.js?v=5fb965d8d3bd';
 
 export const C11A_HINT_WHO = 'ノクト';
 export const C11A_BOSS_HINTS = {
@@ -16,7 +16,7 @@ export const C11A_BOSS_HINTS = {
   [C11A_BATTLE.pirate]: [
     'あの時計は、船長に投げ返せるぞ。持っていても、少しかまれるだけだ。',
     '「時計を投げる」で返して、0の時に船長が持っていれば、サメが船長をかむ。',
-    '船長が目を回したら、いっせいにこうげきだ。いかりが来たら「防御」しろ。',
+    '船長が目を回したら、一斉に攻撃だ。いかりが来たら「防御」しろ。',
   ],
 };
 

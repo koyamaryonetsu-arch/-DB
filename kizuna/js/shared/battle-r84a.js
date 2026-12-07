@@ -28,9 +28,9 @@
 //   ・れい丸が 0 に なったら、強い 敵なら れい力をためる（とう気をねる）・ほかは こぶしの 技
 //   ・たおれた 仲間が いれば 仲間のために
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { mpCost } from './stats.js?v=d60d64b3ee65';
+import { JOBS } from './data/jobs.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { mpCost } from './stats.js?v=5fb965d8d3bd';
 
 export const R84A_LINE = ['furyo', 'reikai_tantei', 'yusuke', 'makai_prince'];
 // 段ごとの れい丸の 数（[基本職, 上級職, 超級職, 伝説]）・ほかの 職業に 転職した あと
@@ -78,8 +78,8 @@ export function reiOk(c, a) {
 export function reiReason(c, a) {
   if (reiOk(c, a)) return null;
   const left = reiLeft(c);
-  if (!reiMax(c)) return 'れい丸をうてない';
-  return left <= 0 ? 'れい丸がもうない' : `れい丸が${reiNeed(a)}発いる（のこり${left}発）`;
+  if (!reiMax(c)) return '霊丸をうてない';
+  return left <= 0 ? '霊丸がもうない' : `霊丸が${reiNeed(a)}発いる（のこり${left}発）`;
 }
 
 // ───────────── れい丸の 技（battle.js の applyAbility の 'phys' の はじめ） ─────────────
@@ -89,7 +89,7 @@ export function r84aPhys(b, c, a, cmd, ev, powMult, targets) {
   const need = reiNeed(a);
   if (have < need) {
     // 命令を 出した あとで 足りなく なった（ふつうは validate・canUse で えらべない）。MP は 返す
-    ev.lines.push('しかし、れい丸がもうない！');
+    ev.lines.push('しかし、霊丸がもうない！');
     if (c.side === 'ally' && ev.ability) c.mp = Math.min(c.maxMp, c.mp + mpCost(c.penChar, ev.ability));
     ev.upd.push(c);
     return;
@@ -104,7 +104,7 @@ export function r84aPhys(b, c, a, cmd, ev, powMult, targets) {
   if (rei.low) rest.mult = (rest.mult ?? 1) * reiLowMult(c, rei, have);
   b.applyAbility(c, { ...a, effect: rest }, cmd, ev, powMult, targets);
   if (ev.fx) ev.fx.rei = shots;
-  ev.lines.push(`（れい丸を${shots}発うった。のこり${c.r84aRei}発）`);
+  ev.lines.push(`（霊丸を${shots}発うった。のこり${c.r84aRei}発）`);
   ev.upd.push(c);
 }
 
@@ -155,13 +155,13 @@ export function r84aEffect(b, c, a, eff, ev) {
     case 'r84aCharge': {
       const max = reiMax(c);
       if (!max) {
-        ev.lines.push('しかし、れい丸はうてない…');
+        ev.lines.push('しかし、霊丸はうてない…');
         return true;
       }
       const before = reiLeft(c);
       c.r84aRei = Math.min(max, before + (eff.add || 1));
       const got = c.r84aRei - before;
-      ev.lines.push(got > 0 ? `れい丸が${got}発もどった！（のこり${c.r84aRei}発）` : `れい丸は、もういっぱいだ！（${max}発）`);
+      ev.lines.push(got > 0 ? `霊丸が${got}発もどった！（のこり${c.r84aRei}発）` : `霊丸は、もういっぱいだ！（${max}発）`);
       ev.upd.push(c);
       return true;
     }

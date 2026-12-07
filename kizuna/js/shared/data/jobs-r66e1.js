@@ -13,7 +13,7 @@ export const JOBS_R66E1 = {
   // ───────────── 警察官＋忍者 → 公安ゼロ（超級職） ─────────────
   koan_zero: {
     id: 'koan_zero', name: '公安ゼロ', kana: 'こうあんぜろ', short: '公安', tier: 2, req: ['police', 'ninja'], family: 'phys', color: '#4a5468',
-    desc: '国の平和をかげから守る、ひみつのチームの警察官。警察官と忍者をきわめるとなれる。すがたを変えて敵を調べて弱らせ、目にもとまらないボクシングで動きを止める。',
+    desc: '国の平和をかげから守る、秘密のチームの警察官。警察官と忍者をきわめるとなれる。すがたを変えて敵を調べて弱らせ、目にもとまらないボクシングで動きを止める。',
     mods: { hp: 1.35, mp: 1.0, str: 1.55, def: 1.2, agi: 1.65, mag: 1.0, heal: 0.75 },
     weapons: ['claw', 'dagger', 'staff', 'sword', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: true,
     perLv: { agi: 1, str: 0.5 },
@@ -22,7 +22,7 @@ export const JOBS_R66E1 = {
   // ───────────── 消防士＋パラディン → ハイパーレスキュー（超級職） ─────────────
   hyper_rescue: {
     id: 'hyper_rescue', name: 'ハイパーレスキュー', kana: 'はいぱーれすきゅー', short: 'レスキュー', tier: 2, req: ['firefighter', 'paladin'], family: 'phys', color: '#e8662a',
-    desc: 'どんな大きな事故にもかけつける、とくべつな救助隊。消防士とパラディンをきわめるとなれる。体をはって仲間を守って助け出し、水で敵全体をうつ。炎にとても強い。',
+    desc: 'どんな大きな事故にもかけつける、特別な救助隊。消防士とパラディンをきわめるとなれる。体をはって仲間を守って助け出し、水で敵全体をうつ。炎にとても強い。',
     mods: { hp: 1.55, mp: 1.0, str: 1.35, def: 1.45, agi: 1.0, mag: 0.7, heal: 1.4 },
     weapons: ['axe', 'spear', 'staff', 'sword', 'none'], shield: true, armor: ['cloth', 'heavy'], helm: true,
     perLv: { hp: 1.5, def: 0.5, heal: 0.5 },
@@ -32,7 +32,7 @@ export const JOBS_R66E1 = {
   // ───────────── 人気配信者＋スーパースター → 登録者1000万人（超級職） ─────────────
   top_streamer: {
     id: 'top_streamer', name: '登録者1000万人', kana: 'とうろくしゃいっせんまんにん', short: '1000万人', tier: 2, req: ['streamer', 'superstar'], family: 'tech', color: '#e83a8a',
-    desc: '登録者が1000万人をこえた、大人気の配信者。人気配信者とスーパースターをきわめるとなれる。見ている人の声えんで強くなり、コメントの嵐で敵全体をおし流す。戦いで手に入るお金もふえる。',
+    desc: '登録者が1000万人をこえた、大人気の配信者。人気配信者とスーパースターをきわめるとなれる。見ている人の声援で強くなり、コメントの嵐で敵全体を押し流す。戦いで手に入るお金もふえる。',
     mods: { hp: 1.15, mp: 1.45, str: 1.0, def: 1.05, agi: 1.4, mag: 1.45, heal: 1.2 },
     weapons: ['staff', 'fan', 'whip', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, mp: 0.5, agi: 0.3 },
@@ -43,7 +43,7 @@ export const JOBS_R66E1 = {
   // ───────────── 公安ゼロ → トリプルフェイス（伝説の職業。公安ゼロ＋ほかの 超級職 1つ） ─────────────
   triple_face: {
     id: 'triple_face', name: 'トリプルフェイス', kana: 'とりぷるふぇいす', short: 'トリプル', tier: 3, req: ['koan_zero'], reqSuper: 1, family: 'phys', color: '#2e3a5a',
-    desc: '探てい・なぞの組織の一員・警察官、3つの顔をもつ伝説の警察官。公安ゼロと、ほかの超級職を1つきわめた者だけがなれる。すがたを変えて敵を調べて弱らせ、目にもとまらないボクシングで決める。',
+    desc: '探偵・なぞの組織の一員・警察官、3つの顔をもつ伝説の警察官。公安ゼロと、ほかの超級職を1つきわめた者だけがなれる。すがたを変えて敵を調べて弱らせ、目にもとまらないボクシングで決める。',
     mods: { hp: 1.65, mp: 1.25, str: 1.75, def: 1.45, agi: 1.85, mag: 1.0, heal: 0.9 },
     weapons: ['claw', 'dagger', 'staff', 'sword', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: true,
     perLv: { agi: 1.5, str: 1, hp: 0.5 },
@@ -52,7 +52,7 @@ export const JOBS_R66E1 = {
   // ───────────── ハイパーレスキュー → 火消しの神（伝説の職業。ハイパーレスキュー＋ほかの 超級職 1つ） ─────────────
   hikeshi_god: {
     id: 'hikeshi_god', name: '火消しの神', kana: 'ひけしのかみ', short: '火消し神', tier: 3, req: ['hyper_rescue'], reqSuper: 1, family: 'phys', color: '#c8282a',
-    desc: 'どんな大火事もしずめる、火消しの神さま。ハイパーレスキューと、ほかの超級職を1つきわめた者だけがなれる。まといをふって仲間をはげまし、たおれた仲間を助け出し、大水で敵全体をおし流す。炎はほとんど効かない。',
+    desc: 'どんな大火事もしずめる、火消しの神様。ハイパーレスキューと、ほかの超級職を1つきわめた者だけがなれる。まといをふって仲間をはげまし、たおれた仲間を助け出し、大水で敵全体を押し流す。炎はほとんど効かない。',
     mods: { hp: 1.8, mp: 1.2, str: 1.6, def: 1.65, agi: 1.1, mag: 0.85, heal: 1.55 },
     weapons: ['axe', 'spear', 'staff', 'sword', 'none'], shield: true, armor: ['cloth', 'heavy'], helm: true,
     perLv: { hp: 2, def: 1, heal: 0.5 },
@@ -62,7 +62,7 @@ export const JOBS_R66E1 = {
   // ───────────── 登録者1000万人 → 世界一の配信者（伝説の職業。登録者1000万人＋ほかの 超級職 1つ） ─────────────
   world_streamer: {
     id: 'world_streamer', name: '世界一の配信者', kana: 'せかいいちのはいしんしゃ', short: '世界一', tier: 3, req: ['top_streamer'], reqSuper: 1, family: 'tech', color: '#d8a020',
-    desc: '世界中の人が見ている、世界一の配信者。登録者1000万人と、ほかの超級職を1つきわめた者だけがなれる。世界中の声えんで自分も仲間もどんどん強くなり、コメントの大嵐で敵全体をのみこむ。戦いで手に入るお金もふえる。',
+    desc: '世界中の人が見ている、世界一の配信者。登録者1000万人と、ほかの超級職を1つきわめた者だけがなれる。世界中の声援で自分も仲間もどんどん強くなり、コメントの大嵐で敵全体をのみこむ。戦いで手に入るお金もふえる。',
     mods: { hp: 1.4, mp: 1.65, str: 1.1, def: 1.2, agi: 1.6, mag: 1.65, heal: 1.25 },
     weapons: ['staff', 'fan', 'whip', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1.5, mp: 1, agi: 0.5 },
@@ -74,9 +74,9 @@ export const JOBS_R66E1 = {
 // 神殿の うわさ（jobs.js の JOB_HINTS に まぜる。もとの 職業を はじめた 人に だけ、名前を ださずに 聞こえる）
 export const HINTS_R66E1 = {
   koan_zero: '警察官と忍者、両方をきわめた者は、国をかげから守るひみつのチームに入れるらしい…',
-  hyper_rescue: '消防士とパラディン、両方をきわめた者は、とくべつな救助隊に入れるらしい…',
+  hyper_rescue: '消防士とパラディン、両方をきわめた者は、特別な救助隊に入れるらしい…',
   top_streamer: '人気配信者とスーパースター、両方をきわめた者は、登録者がもっともっとふえるらしい…',
   triple_face: '公安ゼロと、ほかの超級職を1つきわめた者は、3つの顔をもつ警察官になれるらしい…',
-  hikeshi_god: 'ハイパーレスキューと、ほかの超級職を1つきわめた者は、火消しの神さまになれるらしい…',
+  hikeshi_god: 'ハイパーレスキューと、ほかの超級職を1つきわめた者は、火消しの神様になれるらしい…',
   world_streamer: '登録者1000万人と、ほかの超級職を1つきわめた者は、世界中の人に見てもらえるらしい…',
 };

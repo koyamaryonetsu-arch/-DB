@@ -14,12 +14,12 @@ export const C9D_ABILITIES = {
   },
   m9d_tw_echo: {
     name: 'こだまがえし', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [96, 110], thr: 99, element: 'wind' }, cast: '{a}が「ヤッホー！」とさけぶと、こだまが、はね返ってきた！', anim: 'c9d_echo',
-    desc: 'こだまをはね返して、敵みんなに風のダメージ。',
+    effect: { type: 'magic', base: [96, 110], thr: 99, element: 'wind' }, cast: '{a}が「ヤッホー！」とさけぶと、こだまが、跳ね返ってきた！', anim: 'c9d_echo',
+    desc: 'こだまを跳ね返して、敵みんなに風のダメージ。',
   },
   m9d_tw_hum: {
     name: 'ふたごのはなうた', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'status', status: 'confuse', chance: 0.14, turns: [1, 2] }, cast: '{a}が、ふたりで、ずれたはなうたを歌い出した…', anim: 'c9d_hum',
+    effect: { type: 'status', status: 'confuse', chance: 0.14, turns: [1, 2] }, cast: '{a}が、二人で、ずれたはなうたを歌い出した…', anim: 'c9d_hum',
     desc: '敵みんなを、混乱させることがある。',
   },
   // ── 谷わたりグモ ──
@@ -41,7 +41,7 @@ export const C9D_ABILITIES = {
   // ── 星あかりのガ ──
   m9d_mt_wing: {
     name: '星のはばたき', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.34 }, cast: '{a}が、星もようのはねで、{t}をはたいた！', anim: 'c9d_wing',
+    effect: { type: 'phys', mult: 1.34 }, cast: '{a}が、星模様のはねで、{t}をはたいた！', anim: 'c9d_wing',
     desc: 'はねではたいて、1人に大きなダメージ。',
   },
   m9d_mt_dust: {
@@ -50,7 +50,7 @@ export const C9D_ABILITIES = {
     desc: '光るこなで、敵みんなをねむらせることがある。',
   },
   m9d_mt_light: {
-    name: '星あかりのまい', kind: 'monster', mp: 4, target: 'enemies',
+    name: '星明かりのまい', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'magic', base: [100, 114], thr: 99, element: 'light' }, cast: '{a}が、くるくるまうと、星の光が、ちらばった！', anim: 'c9d_mlight',
     desc: '星の光をちらして、敵みんなに光のダメージ。',
   },
@@ -73,8 +73,8 @@ export const C9D_ABILITIES = {
   // ── かげぼうしネコ ──
   m9d_kg_claw: {
     name: 'かげのつめ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4 }, cast: '暗やみから、{a}のつめが、{t}にのびてきた！', anim: 'c9d_kclaw',
-    desc: '暗やみからひっかいて、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.4 }, cast: '暗闇から、{a}のつめが、{t}にのびてきた！', anim: 'c9d_kclaw',
+    desc: '暗闇からひっかいて、1人に大きなダメージ。',
   },
   m9d_kg_shadow: {
     name: 'かげふみ', kind: 'monster', mp: 3, target: 'enemies',
@@ -83,7 +83,7 @@ export const C9D_ABILITIES = {
   },
   m9d_kg_eyes: {
     name: 'ひかる目', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'magic', base: [150, 168], thr: 99, element: 'dark' }, cast: '暗やみの中で、{a}の目が、ぎらりと光った！', anim: 'c9d_eyes',
+    effect: { type: 'magic', base: [150, 168], thr: 99, element: 'dark' }, cast: '暗闇の中で、{a}の目が、ぎらりと光った！', anim: 'c9d_eyes',
     desc: '光る目でにらんで、1人に闇の大きなダメージ。',
   },
 

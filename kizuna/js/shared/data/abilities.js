@@ -17,125 +17,125 @@
 // 名前の一部は「ダイの大冒険」「ロトの紋章」へのオマージュです。
 // 上級職・超級職の 技は abilities-adv.js（さいごに まぜる）
 
-import { ADV_ABILITIES } from './abilities-adv.js?v=d60d64b3ee65';
-import { CH2_ABILITIES } from './abilities-ch2.js?v=d60d64b3ee65';
-import { JOB_ABILITIES } from './abilities-jobs.js?v=d60d64b3ee65';
-import { HIRA_ABILITIES } from './hirameki.js?v=d60d64b3ee65';
-import { TRAVEL_ABILITIES } from './sky.js?v=d60d64b3ee65';
-import { RARE_ABILITIES } from './monsters-rare.js?v=d60d64b3ee65';
-import { R23_ABILITIES } from './monsters-r23.js?v=d60d64b3ee65';
-import { JOB2_ABILITIES } from './abilities-jobs2.js?v=d60d64b3ee65';
-import { CH3_ABILITIES } from './abilities-ch3.js?v=d60d64b3ee65';
-import { CH4_ABILITIES } from './abilities-ch4.js?v=d60d64b3ee65';
-import { TEMPLE_ABILITIES } from './abilities-temple.js?v=d60d64b3ee65';
-import { LAB_ABILITIES } from './abilities-lab.js?v=d60d64b3ee65';
+import { ADV_ABILITIES } from './abilities-adv.js?v=5fb965d8d3bd';
+import { CH2_ABILITIES } from './abilities-ch2.js?v=5fb965d8d3bd';
+import { JOB_ABILITIES } from './abilities-jobs.js?v=5fb965d8d3bd';
+import { HIRA_ABILITIES } from './hirameki.js?v=5fb965d8d3bd';
+import { TRAVEL_ABILITIES } from './sky.js?v=5fb965d8d3bd';
+import { RARE_ABILITIES } from './monsters-rare.js?v=5fb965d8d3bd';
+import { R23_ABILITIES } from './monsters-r23.js?v=5fb965d8d3bd';
+import { JOB2_ABILITIES } from './abilities-jobs2.js?v=5fb965d8d3bd';
+import { CH3_ABILITIES } from './abilities-ch3.js?v=5fb965d8d3bd';
+import { CH4_ABILITIES } from './abilities-ch4.js?v=5fb965d8d3bd';
+import { TEMPLE_ABILITIES } from './abilities-temple.js?v=5fb965d8d3bd';
+import { LAB_ABILITIES } from './abilities-lab.js?v=5fb965d8d3bd';
 // 第37回 A: サファラ闘技場の 王者の 技
-import { ARENA_ABILITIES } from './abilities-arena.js?v=d60d64b3ee65';
-import { TOWER_ABILITIES } from './abilities-tower.js?v=d60d64b3ee65';
-import { KUMOI_ABILITIES } from './abilities-kumoi.js?v=d60d64b3ee65';
-import { HOSHIYOMI_ABILITIES } from './abilities-hoshiyomi.js?v=d60d64b3ee65';
-import { EARTH_ABILITIES } from './abilities-earth.js?v=d60d64b3ee65';
-import { FINAL_ABILITIES } from './abilities-final.js?v=d60d64b3ee65';
-import { PHANTOM_ABILITIES } from './abilities-phantom.js?v=d60d64b3ee65';
-import { PAST_ABILITIES } from './abilities-past.js?v=d60d64b3ee65';
-import { ROAD_ABILITIES } from './abilities-road.js?v=d60d64b3ee65';
-import { TOKEI_ABILITIES } from './abilities-tokei.js?v=d60d64b3ee65';
-import { TOKEI6_ABILITIES, addZenBy } from './abilities-tokei6.js?v=d60d64b3ee65';
-import { C7_ABILITIES } from './abilities-c7.js?v=d60d64b3ee65';
-import { C7S_ABILITIES } from './abilities-c7s.js?v=d60d64b3ee65';
-import { C7I_ABILITIES } from './abilities-c7i.js?v=d60d64b3ee65';
-import { C8A_ABILITIES } from './abilities-c8a.js?v=d60d64b3ee65';
-import { C8B_ABILITIES } from './abilities-c8b.js?v=d60d64b3ee65';
-import { C8C_ABILITIES } from './abilities-c8c.js?v=d60d64b3ee65';
-import { C8R_ABILITIES } from './abilities-c8r.js?v=d60d64b3ee65';
-import { C9A_ABILITIES } from './abilities-c9a.js?v=d60d64b3ee65';
-import { C9B_ABILITIES } from './abilities-c9b.js?v=d60d64b3ee65';
-import { C9C_ABILITIES } from './abilities-c9c.js?v=d60d64b3ee65';
-import { C9D_ABILITIES } from './abilities-c9d.js?v=d60d64b3ee65';
-import { C10A_ABILITIES } from './abilities-c10a.js?v=d60d64b3ee65';
+import { ARENA_ABILITIES } from './abilities-arena.js?v=5fb965d8d3bd';
+import { TOWER_ABILITIES } from './abilities-tower.js?v=5fb965d8d3bd';
+import { KUMOI_ABILITIES } from './abilities-kumoi.js?v=5fb965d8d3bd';
+import { HOSHIYOMI_ABILITIES } from './abilities-hoshiyomi.js?v=5fb965d8d3bd';
+import { EARTH_ABILITIES } from './abilities-earth.js?v=5fb965d8d3bd';
+import { FINAL_ABILITIES } from './abilities-final.js?v=5fb965d8d3bd';
+import { PHANTOM_ABILITIES } from './abilities-phantom.js?v=5fb965d8d3bd';
+import { PAST_ABILITIES } from './abilities-past.js?v=5fb965d8d3bd';
+import { ROAD_ABILITIES } from './abilities-road.js?v=5fb965d8d3bd';
+import { TOKEI_ABILITIES } from './abilities-tokei.js?v=5fb965d8d3bd';
+import { TOKEI6_ABILITIES, addZenBy } from './abilities-tokei6.js?v=5fb965d8d3bd';
+import { C7_ABILITIES } from './abilities-c7.js?v=5fb965d8d3bd';
+import { C7S_ABILITIES } from './abilities-c7s.js?v=5fb965d8d3bd';
+import { C7I_ABILITIES } from './abilities-c7i.js?v=5fb965d8d3bd';
+import { C8A_ABILITIES } from './abilities-c8a.js?v=5fb965d8d3bd';
+import { C8B_ABILITIES } from './abilities-c8b.js?v=5fb965d8d3bd';
+import { C8C_ABILITIES } from './abilities-c8c.js?v=5fb965d8d3bd';
+import { C8R_ABILITIES } from './abilities-c8r.js?v=5fb965d8d3bd';
+import { C9A_ABILITIES } from './abilities-c9a.js?v=5fb965d8d3bd';
+import { C9B_ABILITIES } from './abilities-c9b.js?v=5fb965d8d3bd';
+import { C9C_ABILITIES } from './abilities-c9c.js?v=5fb965d8d3bd';
+import { C9D_ABILITIES } from './abilities-c9d.js?v=5fb965d8d3bd';
+import { C10A_ABILITIES } from './abilities-c10a.js?v=5fb965d8d3bd';
 // 第95回 B班: 第3部 第2章 第2幕（abilities-c10b.js）
-import { C10B_ABILITIES } from './abilities-c10b.js?v=d60d64b3ee65';
+import { C10B_ABILITIES } from './abilities-c10b.js?v=5fb965d8d3bd';
 // 第97回 B班: 第3部 第2章 第3幕（abilities-c10c.js）
-import { C10C_ABILITIES } from './abilities-c10c.js?v=d60d64b3ee65';
+import { C10C_ABILITIES } from './abilities-c10c.js?v=5fb965d8d3bd';
 // 第99回 B班: 第3部 第2章 第4幕（abilities-c10d.js）
-import { C10D_ABILITIES } from './abilities-c10d.js?v=d60d64b3ee65';
+import { C10D_ABILITIES } from './abilities-c10d.js?v=5fb965d8d3bd';
 // 第101回 B班: 第3部 第3章 第1幕（abilities-c11a.js）
-import { C11A_ABILITIES } from './abilities-c11a.js?v=d60d64b3ee65';
+import { C11A_ABILITIES } from './abilities-c11a.js?v=5fb965d8d3bd';
 // 第102回 B班: 第3部 第3章 第2幕（abilities-c11b.js）
-import { C11B_ABILITIES } from './abilities-c11b.js?v=d60d64b3ee65';
+import { C11B_ABILITIES } from './abilities-c11b.js?v=5fb965d8d3bd';
 // 第103回 B班: 第3部 第3章 第3幕（abilities-c11c.js）
-import { C11C_ABILITIES } from './abilities-c11c.js?v=d60d64b3ee65';
+import { C11C_ABILITIES } from './abilities-c11c.js?v=5fb965d8d3bd';
 // 第104回 B班: 第3部 第3章 第4幕（abilities-c11d.js）
-import { C11D_ABILITIES } from './abilities-c11d.js?v=d60d64b3ee65';
-import { JOB3_ABILITIES } from './abilities-jobs3.js?v=d60d64b3ee65';
-import { JOB4_ABILITIES } from './abilities-jobs4.js?v=d60d64b3ee65';
+import { C11D_ABILITIES } from './abilities-c11d.js?v=5fb965d8d3bd';
+import { JOB3_ABILITIES } from './abilities-jobs3.js?v=5fb965d8d3bd';
+import { JOB4_ABILITIES } from './abilities-jobs4.js?v=5fb965d8d3bd';
 // 2026年10月（第22回）の 新しい 職業の 技（おかん・社ちく・天才しせつ管理者・はかい神 など）
-import { JOB5_ABILITIES } from './abilities-jobs5.js?v=d60d64b3ee65';
+import { JOB5_ABILITIES } from './abilities-jobs5.js?v=5fb965d8d3bd';
 // 2026年10月（第26回）の 新しい 職業の 技（楽天カードマン・きさつ隊・スパイ・探てい・ネコ型ロボット・カッパ・木の葉の忍び など）
-import { JOB6_ABILITIES } from './abilities-jobs6.js?v=d60d64b3ee65';
-import { FIELD27_ABILITIES } from './abilities-field27.js?v=d60d64b3ee65';
+import { JOB6_ABILITIES } from './abilities-jobs6.js?v=5fb965d8d3bd';
+import { FIELD27_ABILITIES } from './abilities-field27.js?v=5fb965d8d3bd';
 // 2026年10月（第27回）の 新しい 職業の 技（暴れんぼう将軍）
-import { JOB7_ABILITIES } from './abilities-jobs7.js?v=d60d64b3ee65';
+import { JOB7_ABILITIES } from './abilities-jobs7.js?v=5fb965d8d3bd';
 // 2026年10月（第29回）の 新しい 職業の 技（るろうに剣士 → 人斬りばっ刀さい → ひ村ばっ刀さい → 飛天御剣流けい承者）
-import { JOB8_ABILITIES } from './abilities-jobs8.js?v=d60d64b3ee65';
+import { JOB8_ABILITIES } from './abilities-jobs8.js?v=5fb965d8d3bd';
 // 2026年10月（第33回）の 新しい 職業の 技（手品師・かいとう・魔法学校・3年B組の担任・れん金術師・美少女戦士 など 11）
-import { JOB9_ABILITIES } from './abilities-jobs9.js?v=d60d64b3ee65';
+import { JOB9_ABILITIES } from './abilities-jobs9.js?v=5fb965d8d3bd';
 // 2026年10月（第40回）の 2つの 伝説の 職業の 技（竜魔人・ネオ・クイーン・セレニティ）
-import { JOB10_ABILITIES } from './abilities-jobs10.js?v=d60d64b3ee65';
+import { JOB10_ABILITIES } from './abilities-jobs10.js?v=5fb965d8d3bd';
 // 2026年10月（第41回 B）の 雪の女王・第5のせいれいの 技
-import { R41B_ABILITIES } from './abilities-r41b.js?v=d60d64b3ee65';
+import { R41B_ABILITIES } from './abilities-r41b.js?v=5fb965d8d3bd';
 // 2026年10月（第41回 A）の 2つの 伝説の 職業の 技（京急の社長・野球界の殿堂入り）
-import { R41A_ABILITIES } from './abilities-r41a.js?v=d60d64b3ee65';
+import { R41A_ABILITIES } from './abilities-r41a.js?v=5fb965d8d3bd';
 // 2026年10月（第43回 B）の 魔物の 系統の 奥義（Lv30・45・60）
-import { OUGI_ABILITIES } from './abilities-ougi.js?v=d60d64b3ee65';
+import { OUGI_ABILITIES } from './abilities-ougi.js?v=5fb965d8d3bd';
 // 2026年10月（第43回）の 配管工 → ひげおやじ → マリオ（ももの姫 → おてんば姫 → ピーチ）の 技
-import { R43J_ABILITIES } from './abilities-r43j.js?v=d60d64b3ee65';
+import { R43J_ABILITIES } from './abilities-r43j.js?v=5fb965d8d3bd';
 // 第44回（ポケモン P1）の ポケモンの 魔物の 技（abilities-pokemon.js）
-import { POKEMON_ABILITIES } from './abilities-pokemon.js?v=d60d64b3ee65';
+import { POKEMON_ABILITIES } from './abilities-pokemon.js?v=5fb965d8d3bd';
 // 第45回（ドラクエふう D1）の ドラクエふうの 魔物の 技（abilities-dqm.js）
-import { DQM_ABILITIES } from './abilities-dqm.js?v=d60d64b3ee65';
+import { DQM_ABILITIES } from './abilities-dqm.js?v=5fb965d8d3bd';
 // 第51回 W: 気象予報士 → お天気キャスター → 天候をあやつる者の 技（abilities-weather.js）
-import { WEATHER_ABILITIES } from './abilities-weather.js?v=d60d64b3ee65';
+import { WEATHER_ABILITIES } from './abilities-weather.js?v=5fb965d8d3bd';
 // 第51回 C3 の 幻の職業（宇宙一のおかん・はかいと創造の神・夢のスタジアム鉄道・天候の神）の 技（abilities-phantom-c.js）
-import { PHANTOM_ABILITIES_C } from './abilities-phantom-c.js?v=d60d64b3ee65';
+import { PHANTOM_ABILITIES_C } from './abilities-phantom-c.js?v=5fb965d8d3bd';
 // 第51回 C1 の 幻の職業（海賊王・伝説の超勇者・日の火影・天才しせつ管理者AI）の 技（abilities-phantom-a.js）
-import { PHANTOM_ABILITIES_A } from './abilities-phantom-a.js?v=d60d64b3ee65';
+import { PHANTOM_ABILITIES_A } from './abilities-phantom-a.js?v=5fb965d8d3bd';
 // 第51回 C2: 幻の職業（名探てい王・銀河の女王・大魔導王・天下むそうの剣聖）の 技
-import { PHANTOM_ABILITIES_B } from './abilities-phantom-b.js?v=d60d64b3ee65';
+import { PHANTOM_ABILITIES_B } from './abilities-phantom-b.js?v=5fb965d8d3bd';
 // 第66回 B班: 伝説の職業（ニューカワイイ・SMAP・大御所・五つ星シェフ）の 技（abilities-r66b.js）
-import { R66B_ABILITIES } from './abilities-r66b.js?v=d60d64b3ee65';
+import { R66B_ABILITIES } from './abilities-r66b.js?v=5fb965d8d3bd';
 // 第66回 A: 4つの 伝説の 職業（守りの神・光と闇の剣神・ポケモンマスター・千年の大魔法使い）の 技（abilities-r66a.js）
-import { R66A_ABILITIES } from './abilities-r66a.js?v=d60d64b3ee65';
+import { R66A_ABILITIES } from './abilities-r66a.js?v=5fb965d8d3bd';
 // 第66回 C班: 伝説の職業（総理大臣・会長・働き方改革の星・あの方）の 技（abilities-r66c.js）
-import { R66C_ABILITIES } from './abilities-r66c.js?v=d60d64b3ee65';
+import { R66C_ABILITIES } from './abilities-r66c.js?v=5fb965d8d3bd';
 // 第66回 D班: 伝説の職業（月下のき術師・のぶドラ・かっぱの大王・真理のとびらをひらく者・ロゼッタ）の 技
-import { R66D_ABILITIES } from './abilities-r66d.js?v=d60d64b3ee65';
+import { R66D_ABILITIES } from './abilities-r66d.js?v=5fb965d8d3bd';
 // 第66回 E1班: 公安ゼロ・トリプルフェイス・ハイパーレスキュー・火消しの神・登録者1000万人・世界一の配信者の 技（abilities-r66e1.js）
-import { R66E1_ABILITIES } from './abilities-r66e1.js?v=d60d64b3ee65';
+import { R66E1_ABILITIES } from './abilities-r66e1.js?v=5fb965d8d3bd';
 // 第66回 E2: eスポーツ世界王者・ゲームの神・楽天ゴールド／ブラックカードマン・サイキッカー・さいきくすおの 技（abilities-r66e2.js）
-import { R66E2_ABILITIES } from './abilities-r66e2.js?v=d60d64b3ee65';
+import { R66E2_ABILITIES } from './abilities-r66e2.js?v=5fb965d8d3bd';
 // 第82回 A: 犬夜叉の 系統の 技（abilities-r82a.js）
-import { R82A_ABILITIES } from './abilities-r82a.js?v=d60d64b3ee65';
+import { R82A_ABILITIES } from './abilities-r82a.js?v=5fb965d8d3bd';
 // 第82回 B班: YAIBA の 系統の 技（abilities-r82b.js）
-import { R82B_ABILITIES } from './abilities-r82b.js?v=d60d64b3ee65';
+import { R82B_ABILITIES } from './abilities-r82b.js?v=5fb965d8d3bd';
 // 第83回 B班: ぬ〜べ〜の 系統の 技（abilities-r83b.js）
-import { R83B_ABILITIES } from './abilities-r83b.js?v=d60d64b3ee65';
+import { R83B_ABILITIES } from './abilities-r83b.js?v=5fb965d8d3bd';
 // 第83回 A班: 封神演義の 系統の 技（abilities-r83a.js）
-import { R83A_ABILITIES } from './abilities-r83a.js?v=d60d64b3ee65';
+import { R83A_ABILITIES } from './abilities-r83a.js?v=5fb965d8d3bd';
 // 第84回 B班: らんま1/2 の 系統の 技（abilities-r84b.js）
-import { R84B_ABILITIES } from './abilities-r84b.js?v=d60d64b3ee65';
+import { R84B_ABILITIES } from './abilities-r84b.js?v=5fb965d8d3bd';
 // 第84回 A班: 幽☆遊☆白書の 系統の 技（abilities-r84a.js）
-import { R84A_ABILITIES } from './abilities-r84a.js?v=d60d64b3ee65';
+import { R84A_ABILITIES } from './abilities-r84a.js?v=5fb965d8d3bd';
 // 第85回 B班: 烈火の炎の 系統の 技（abilities-r85b.js）
-import { R85B_ABILITIES } from './abilities-r85b.js?v=d60d64b3ee65';
+import { R85B_ABILITIES } from './abilities-r85b.js?v=5fb965d8d3bd';
 // 第85回 A班: スレイヤーズの 系統の 技（abilities-r85a.js）
-import { R85A_ABILITIES } from './abilities-r85a.js?v=d60d64b3ee65';
+import { R85A_ABILITIES } from './abilities-r85a.js?v=5fb965d8d3bd';
 // 第86回 B班: 天下一の格闘王・混とんの大軍師の 技（abilities-r86b.js）
-import { R86B_ABILITIES } from './abilities-r86b.js?v=d60d64b3ee65';
+import { R86B_ABILITIES } from './abilities-r86b.js?v=5fb965d8d3bd';
 // 第86回 A班: 幻の職業 人とようかいのかけ橋・竜神の剣士の 技（abilities-r86a.js）
-import { R86A_ABILITIES } from './abilities-r86a.js?v=d60d64b3ee65';
+import { R86A_ABILITIES } from './abilities-r86a.js?v=5fb965d8d3bd';
 // 第98回: きずなの職業の 技（1つ 1ファイル。一覧は kizuna.js）
-import { KIZUNA_ABILITIES } from './kizuna.js?v=d60d64b3ee65';
+import { KIZUNA_ABILITIES } from './kizuna.js?v=5fb965d8d3bd';
 
 export const ABILITIES = {
   // ───────────── 戦士 ─────────────
@@ -172,7 +172,7 @@ export const ABILITIES = {
   kuuretsu: {
     name: '空裂斬', kana: 'くうれつざん', kind: 'skill', job: 'warrior', mp: 4, target: 'enemy', weapon: 'blade',
     effect: { type: 'phys', mult: 1.2, ignoreDef: 0.6, vsRace: { spirit: 2.0, undead: 1.8 } },
-    desc: '心の目で敵のかくを切る。ゆうれいや魔族にとても強い。',
+    desc: '心の目で敵のかくを切る。幽霊や魔族にとても強い。',
     cast: '{a}の空裂斬！', anim: 'slash_light', sword: true,
   },
   majingiri: {
@@ -188,10 +188,10 @@ export const ABILITIES = {
     cast: '{a}のつるぎのまい！', anim: 'slash_multi', sword: true,
   },
   tamashii: {
-    name: 'たましいの一撃', kana: 'たましいのいちげき', kind: 'skill', job: 'warrior', mp: 6, target: 'enemy',
+    name: '魂の一撃', kana: 'たましいのいちげき', kind: 'skill', job: 'warrior', mp: 6, target: 'enemy',
     effect: { type: 'phys', mult: 2.4 },
-    desc: '戦士のたましいをこめた必殺の一撃。',
-    cast: '{a}はたましいをこめて切りかかった！', anim: 'slash_heavy',
+    desc: '戦士の魂をこめた必殺の一撃。',
+    cast: '{a}は魂をこめて切りかかった！', anim: 'slash_heavy',
   },
 
   // ───────────── 武闘家 ─────────────
@@ -334,7 +334,7 @@ export const ABILITIES = {
   gira: {
     name: 'ギラ', kana: 'ぎら', kind: 'spell', job: 'mage', mp: 4, target: 'group',
     effect: { type: 'magic', element: 'fire', base: [12, 18], thr: 18 },
-    desc: '閃熱で同じ種類の敵を焼きはらう。',
+    desc: '閃熱で同じ種類の敵を焼き払う。',
     cast: '{a}はギラを唱えた！', anim: 'fire_wave', attackSpell: true,
   },
   rukani: {
@@ -382,7 +382,7 @@ export const ABILITIES = {
   merazoma: {
     name: 'メラゾーマ', kana: 'めらぞーま', kind: 'spell', job: 'mage', mp: 12, target: 'enemy',
     effect: { type: 'magic', element: 'fire', base: [140, 170], thr: 80 },
-    desc: 'きょだいな火の玉をぶつける。',
+    desc: '巨大な火の玉をぶつける。',
     cast: '{a}はメラゾーマを唱えた！', anim: 'fire3', attackSpell: true,
   },
 
@@ -424,10 +424,10 @@ export const ABILITIES = {
     cast: '{a}のナイフジャグリング！', anim: 'slash_multi',
   },
   ouen: {
-    name: 'おうえんの歌', kana: 'おうえんのうた', kind: 'skill', job: 'performer', mp: 4, target: 'allies',
+    name: '応援の歌', kana: 'おうえんのうた', kind: 'skill', job: 'performer', mp: 4, target: 'allies',
     effect: { type: 'buff', stat: 'atk', mult: 1.15, dur: 30 },
     desc: '元気な歌で、仲間全員の攻撃力を少し上げる。',
-    cast: '{a}はおうえんの歌を歌った！', anim: 'dance',
+    cast: '{a}は応援の歌を歌った！', anim: 'dance',
   },
   tatakai_uta: {
     name: '戦いの歌', kana: 'たたかいのうた', kind: 'skill', job: 'performer', mp: 8, target: 'allies',
@@ -460,7 +460,7 @@ export const ABILITIES = {
   kaen_senpu: {
     name: '火炎旋風', kana: 'かえんせんぷう', kind: 'combo', requires: ['gira', 'bagi'], mp: 7, target: 'enemies', spellLike: true,
     effect: { type: 'magic', element: 'fire', base: [24, 32], thr: 24 },
-    desc: 'ギラの炎をバギの風で巻き上げる。敵全体を焼きはらう。',
+    desc: 'ギラの炎をバギの風で巻き上げる。敵全体を焼き払う。',
     cast: '{a}はギラとバギを掛け合わせた！火炎旋風！', anim: 'fire_tornado',
   },
   nioudachi: {
@@ -589,7 +589,7 @@ export const ABILITIES = {
   },
   m_gust: {
     name: '風を起こす', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [6, 10], thr: 99 }, cast: '{a}はつばさで激しい風を起こした！', anim: 'wind1',
+    effect: { type: 'magic', element: 'wind', base: [6, 10], thr: 99 }, cast: '{a}は翼で激しい風を起こした！', anim: 'wind1',
     desc: '激しい風で敵みんなにダメージ。',
   },
   m_pinch: {
@@ -603,9 +603,9 @@ export const ABILITIES = {
     desc: '体を固くして守備力を上げる。',
   },
   m_swing: {
-    name: '剣をふり回す', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3, acc: 0.85 }, cast: '{a}は剣をめちゃくちゃにふり回した！', anim: 'hit',
-    desc: '剣をふり回す。威力は高いが外れやすい。',
+    name: '剣を振り回す', kind: 'monster', mp: 3, target: 'enemy',
+    effect: { type: 'phys', mult: 1.3, acc: 0.85 }, cast: '{a}は剣をめちゃくちゃに振り回した！', anim: 'hit',
+    desc: '剣を振り回す。威力は高いが外れやすい。',
   },
   m_boulder: {
     name: '岩投げ', kind: 'monster', mp: 3, target: 'enemy',
@@ -614,8 +614,8 @@ export const ABILITIES = {
   },
   m_branch_whip: {
     name: '枝のむち', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は枝をむちのようにふり回した！', anim: 'hit_all',
-    desc: '枝をむちのようにふり回し、敵全体を打つ。',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は枝をむちのように振り回した！', anim: 'hit_all',
+    desc: '枝をむちのように振り回し、敵全体を打つ。',
   },
   m_pollen: {
     name: 'ねむりの花粉', kind: 'monster', mp: 5, target: 'enemies',
@@ -637,16 +637,16 @@ export const ABILITIES = {
   },
   m_stomp: {
     name: '地ならし', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'phys', mult: 0.65 }, cast: '{a}は地面をふみ鳴らした！大地がゆれる！', anim: 'quake',
-    desc: '地面をふみ鳴らして敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.65 }, cast: '{a}は地面を踏み鳴らした！大地がゆれる！', anim: 'quake',
+    desc: '地面を踏み鳴らして敵みんなにダメージ。',
   },
   m_inhale: {
-    name: '息を吸いこむ', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_avalanche' }, cast: '{a}は大きく息を吸いこんだ！', anim: 'charge',
+    name: '息を吸い込む', kind: 'monster', target: 'self',
+    effect: { type: 'telegraph', next: 'm_avalanche' }, cast: '{a}は大きく息を吸い込んだ！', anim: 'charge',
   },
   m_avalanche: {
     name: '岩なだれ', kind: 'monster', mp: 12, target: 'enemies',
-    effect: { type: 'phys', mult: 1.25, ignoreDef: 0.3 }, cast: '{a}の岩なだれ！きょだいな岩が降り注ぐ！', anim: 'quake',
+    effect: { type: 'phys', mult: 1.25, ignoreDef: 0.3 }, cast: '{a}の岩なだれ！巨大な岩が降り注ぐ！', anim: 'quake',
     desc: '岩なだれで敵みんなに大きなダメージ。',
   },
   m_summon_rocks: {
@@ -830,14 +830,17 @@ Object.assign(ABILITIES, R86A_ABILITIES);
 // 第98回: きずなの職業（kizuna.js の 一覧の ぜんぶ）
 Object.assign(ABILITIES, KIZUNA_ABILITIES);
 // 第88回: 装備を「使う」と 出る かくし技（abilities-r88.js。hidden）
-import { R88_ABILITIES } from './abilities-r88.js?v=d60d64b3ee65';
+import { R88_ABILITIES } from './abilities-r88.js?v=5fb965d8d3bd';
 Object.assign(ABILITIES, R88_ABILITIES);
 // 第88回 G3班: まぼろしの回廊の ライバルの 大技と 前ぶれ（data/rivals-r88.js）
-import { rivalAbilities } from './rivals-r88.js?v=d60d64b3ee65';
+import { rivalAbilities } from './rivals-r88.js?v=5fb965d8d3bd';
 Object.assign(ABILITIES, rivalAbilities());
 // 第110回 T班: 第3部の ボスの 技の 数を かさねる（新しい 物さし。boss-r110.js）
-import { applyBossR110Abilities } from './boss-r110.js?v=d60d64b3ee65';
+import { applyBossR110Abilities } from './boss-r110.js?v=5fb965d8d3bd';
 applyBossR110Abilities(ABILITIES);
+// 第114回 A2班: 超級職の マスター技 52こ の 型・場面・数・説明を かさねる（master-r114.js）
+import { applyMasterR114 } from './master-r114.js?v=5fb965d8d3bd';
+applyMasterR114(ABILITIES);
 
 // 攻撃呪文かどうか（魔法剣で使える）
 export function isAttackSpell(id) {
@@ -882,7 +885,7 @@ export function abilityTypeText(a) {
 export const TEAM_COMBOS = [
   { a: 'fire', b: 'ice', name: '対消滅', kana: 'ついしょうめつ', mult: 0.8, element: 'void', desc: '炎と氷がぶつかり、全てを消し去る光が生まれた！' },
   { a: 'fire', b: 'wind', name: '火炎旋風', kana: 'かえんせんぷう', mult: 0.5, element: 'fire', all: true, desc: '炎が風に乗ってうずを巻いた！' },
-  { a: 'ice', b: 'wind', name: 'ブリザード', kana: 'ぶりざーど', mult: 0.5, element: 'ice', all: true, desc: '氷が風に乗り、ふぶきがふきあれた！' },
+  { a: 'ice', b: 'wind', name: 'ブリザード', kana: 'ぶりざーど', mult: 0.5, element: 'ice', all: true, desc: '氷が風に乗り、吹雪がふきあれた！' },
   { a: 'fire', b: 'blast', name: '大爆炎', kana: 'だいばくえん', mult: 0.6, element: 'blast', all: true, desc: '炎が爆発し、大きな爆炎が上がった！' },
   { a: 'phys', b: 'wind', name: '真空斬り', kana: 'しんくうぎり', mult: 0.5, element: 'wind', desc: '風がやいばを追いかけ、真空の傷を刻んだ！' },
 ];

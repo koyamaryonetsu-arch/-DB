@@ -12,13 +12,13 @@
 //   （ソリトゥスの 第2段階「きずなを 食べる」の 前ぶれ。docs/plan-ch5.md の 13）
 // ・オートの 仲間（ふつう）は 何も かわらない。シミュレーター（tools/sim-nocto.mjs）の 知っている 人（b.knowsNocto）は、
 //   前ぶれの あと 合体技の 組の 人・先に 番が 来る 人が 身を 守り、まねられた 人は 攻撃の かわりに 回復・強くする 技・防御
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { NOCTO } from './data/monsters-hoshiyomi.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { NOCTO } from './data/monsters-hoshiyomi.js?v=5fb965d8d3bd';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=d60d64b3ee65';
-import { mirrorSkillOk, mirrorDecide } from './battle-temple.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
+import { atbRate } from './battle.js?v=5fb965d8d3bd';
+import { mirrorSkillOk, mirrorDecide } from './battle-temple.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
 
 export { NOCTO };
 export const MIMIC = 'm_ns_mimic';
@@ -154,7 +154,7 @@ function bondBreak(b, c, ev) {
 // 合体技の よやくの 組を しらべる: 組の だれかが 身を 守って いれば 守れる。守れないと くだく（ev.nsBond）。
 // 第5章 Step 9 の ノクト（本気）の ひとりぼっちの合体技・ソリトゥスの きずなを食べる も 使う（battle-earth.js・battle-final.js）
 // broken … くだかれた ときの ことば（組の 名前の あと）
-export function crushBonds(b, ev, broken = 'の合体技のよやくが、くだかれた！') {
+export function crushBonds(b, ev, broken = 'の合体技の予約が、くだかれた！') {
   const names = (ms) => ms.map((x) => x.name).join('と');
   let broke = 0;
   const guarded = [];
@@ -162,7 +162,7 @@ export function crushBonds(b, ev, broken = 'の合体技のよやくが、くだ
     const g = tm.members.find((x) => x.alive && x.defending);
     if (g) {
       guarded.push(g.id);
-      ev.lines.push(`${g.name}が身を守り、${names(tm.members)}のきずなを守りぬいた！`);
+      ev.lines.push(`${g.name}が身を守り、${names(tm.members)}のきずなを守り抜いた！`);
       continue;
     }
     breakTeam(b, tm, ev);

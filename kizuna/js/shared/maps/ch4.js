@@ -1,21 +1,21 @@
 // 第4章「砂の海にしずむ星」の マップ
 // コガネ地方（フィールド）・北の古井戸・かれた地下水路（Step 2）・王都サファラと 宮殿の地下水路（Step 3）・王家のピラミッド（Step 4）
 // 村や ダンジョンの 形は south-rows.js・pyramid-rows.js（1文字 = 1マス）
-import { T, TILE_INFO, parseRows } from '../tiles.js?v=d60d64b3ee65';
-import { makeRng } from '../rng.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { SEA_PLACES } from './ch2.js?v=d60d64b3ee65';
+import { T, TILE_INFO, parseRows } from '../tiles.js?v=5fb965d8d3bd';
+import { makeRng } from '../rng.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { SEA_PLACES } from './ch2.js?v=5fb965d8d3bd';
 import {
   buildSouth, southZoneAt, southAreaName, southWeatherAt, southBgmAt, SOUTH_PLACES, SOUTH_POS, SOUTH_LANDING, LANDING_BEACH, OASIS2, OASIS_CAMP,
   STORM_Y, STORM_FLAG, SAFARA_POS, PALACE_HALL, PYRAMID, PYRAMID_PLAZA, PYRAMID_POS, PYRAMID_FLAG,
   SOUTH_STORM_Y, SOUTH_STORM_FLAG, DUNA_GATE, DUNA_VALLEY,
-} from './south.js?v=d60d64b3ee65';
-import { HAMIL_ROWS, WELL_ROWS, CANAL1_ROWS, CANAL2_ROWS, CANAL3_ROWS, PALACE_CANAL_ROWS } from './south-rows.js?v=d60d64b3ee65';
-import { PYR1_ROWS, PYR_B1_ROWS, PYR2_ROWS, PYR3_ROWS, PYR4_ROWS } from './pyramid-rows.js?v=d60d64b3ee65';
+} from './south.js?v=5fb965d8d3bd';
+import { HAMIL_ROWS, WELL_ROWS, CANAL1_ROWS, CANAL2_ROWS, CANAL3_ROWS, PALACE_CANAL_ROWS } from './south-rows.js?v=5fb965d8d3bd';
+import { PYR1_ROWS, PYR_B1_ROWS, PYR2_ROWS, PYR3_ROWS, PYR4_ROWS } from './pyramid-rows.js?v=5fb965d8d3bd';
 // Step 6: 砂の港ドゥナ・砂の古城・砂の海（maps/duna.js）
-import { buildDunaMaps, DUNA_FLAG, DUNA_POS, DUNA_TOWN, DUNA_VALLEY_EXIT } from './duna.js?v=d60d64b3ee65';
+import { buildDunaMaps, DUNA_FLAG, DUNA_POS, DUNA_TOWN, DUNA_VALLEY_EXIT } from './duna.js?v=5fb965d8d3bd';
 // Step 7: 砂の底の神殿（maps/temple.js）
-import { buildTempleMaps, TEMPLE_MAPS, STAR_FLAG, CLEAR4_FLAG } from './temple.js?v=d60d64b3ee65';
+import { buildTempleMaps, TEMPLE_MAPS, STAR_FLAG, CLEAR4_FLAG } from './temple.js?v=5fb965d8d3bd';
 
 const HAM = SOUTH_PLACES.hamil;
 const H = (x, y) => [HAM.x + x, HAM.y + y];
@@ -119,7 +119,7 @@ export const SOUTH_SPARKLE_LOOT = {
 const SOUTH_NPCS = [
   // オアシスの村ハミル
   npc('nadim', '村長ナディム', H(6, 4), 'desert_elder', 'c4_nadim'),
-  npc('c4_h_priest', '神父さま', H(23, 4), 'desert_priest', 'church'),
+  npc('c4_h_priest', '神父様', H(23, 4), 'desert_priest', 'church'),
   npc('c4_h_inn', '宿屋のおかみ', H(3, 11), 'desert_f', 'c4_inn_hamil'),
   npc('c4_h_shop', 'よろず屋のおじさん', H(24, 11), 'desert_merchant', 'c4_shop_hamil'),
   // アミの お母さん（アミが 帰るまでは 北の 門で 待っている）
@@ -129,7 +129,7 @@ const SOUTH_NPCS = [
   npc('c4_h_guard', '村の見張り', H(28, 8), 'desert_m', 'c4_h_guard', { dir: 'left' }),
   npc('c4_h_oldman', '物知りのおじいさん', H(12, 8), 'desert_m2', 'c4_h_oldman', { wander: 1 }),
   npc('c4_h_woman', '水くみのおくさん', H(20, 15), 'desert_f', 'c4_h_woman', { dir: 'left' }),
-  npc('c4_h_kid', 'アミの友だちのカリム', H(10, 20), 'desert_kid', 'c4_h_kid', { wander: 1, show: { not: ['@night'] } }),
+  npc('c4_h_kid', 'アミの友達のカリム', H(10, 20), 'desert_kid', 'c4_h_kid', { wander: 1, show: { not: ['@night'] } }),
   npc('c4_h_man', '井戸ほりのおじさん', H(17, 21), 'desert_m', 'c4_h_man', { dir: 'up' }),
   // 夜だけ: 広場で 月を 見る 旅人（夜の 砂ばくの 魔物の 話）
   npc('c4_n_watcher', '月を見る旅人', H(15, 16), 'caravan', 'c4_n_watcher', { show: { all: ['@night'] }, dir: 'up' }),
@@ -156,7 +156,7 @@ const SOUTH_NPCS = [
   // 宿屋・教会
   npc('c4_s_inn', '宿屋の主人', S(4, 5), 'desert_merchant', 'c4_inn_safara', { dir: 'down' }),
   npc('c4_s_innguest', '旅の商人', S(9, 6), 'caravan', 'c4_s_innguest', { dir: 'left' }),
-  npc('c4_s_priest', '神父さま', S(17, 3), 'desert_priest', 'church', { dir: 'down' }),
+  npc('c4_s_priest', '神父様', S(17, 3), 'desert_priest', 'church', { dir: 'down' }),
   // 市場の 屋台（店の 人は カウンターの 北）・武器と防具の店
   npc('c4_s_fruit', 'くだもの売り', S(30, 3), 'desert_merchant', 'c4_s_fruit', { dir: 'down' }),
   npc('c4_s_item', '道具屋のおばさん', S(35, 3), 'desert_f', 'c4_shop_safara_item', { dir: 'down' }),
@@ -188,7 +188,7 @@ const SOUTH_NPCS = [
   // 学者ハサンの 家・闘技場
   npc('hassan', '学者ハサン', S(41, 19), 'hassan', 'c4_hassan', { dir: 'down' }),
   npc('c4_s_arena', '闘技場の受付', S(43, 30), 'arena_clerk', 'c4_s_arena', { dir: 'left', show: { not: [CLEAR4_FLAG] } }),
-  npc('c4_s_fighter', '力じまんの戦士', S(41, 27), 'fighter', 'c4_s_fighter', { wander: 1 }),
+  npc('c4_s_fighter', '力自慢の戦士', S(41, 27), 'fighter', 'c4_s_fighter', { wander: 1 }),
   // 第37回 A: 第4章クリアの あとは 大会が はじまる（受付〈ランク戦〉・砂の 闘技場の かけ試合の 係・観客。data/story-arena.js）
   npc('arena_desk', '闘技場の受付', S(43, 30), 'arena_clerk', 'arena_desk', { dir: 'left', show: { all: [CLEAR4_FLAG] } }),
   npc('arena_bet', 'かけ試合の係', S(48, 28), 'caravan', 'arena_bet', { dir: 'left', show: { all: [CLEAR4_FLAG] } }),
@@ -231,11 +231,11 @@ const SOUTH_SIGNS = [
   { x: 69, y: 12, text: 'ここはコガネ地方の北の海辺。\n↙ オアシスの村ハミル\n↘ 小さなオアシス' },
   { x: HAM.x + HAM.w + 2, y: HAM.y + 7, text: 'オアシスの村ハミル' },
   { x: SOUTH_POS.well.x + 3, y: SOUTH_POS.well.y + 3, text: '北の古井戸\n（水がかれて、今はだれも使っていない）' },
-  { x: 34, y: 56, text: 'この先、砂嵐のかべ。\n風がおさまるまで、通りぬけることはできない。' },
+  { x: 34, y: 56, text: 'この先、砂嵐のかべ。\n風がおさまるまで、通り抜けることはできない。' },
   { x: CANAL_DOOR.x - 3, y: CANAL_DOOR.y + 1, text: '王国の地下水路\n（王都サファラから、ハミルの村へ水を運ぶ水路）' },
   // 王都サファラ（Step 3）
   { x: 34, y: 66, text: '↓ 王都サファラ' },
-  { x: SAF.x + 21, y: SAF.y - 1, text: 'ここは王都サファラ。\n砂の国の女王さまがおられる、水の都。' },
+  { x: SAF.x + 21, y: SAF.y - 1, text: 'ここは王都サファラ。\n砂の国の女王様がおられる、水の都。' },
   { x: SAF.x + 8, y: SAF.y + 33, text: '宮殿の地下水路\n（宮殿の水を町へ流していた水路。\n　水がかれて、今は使われていない）' },
   { x: SAF.x + 40, y: SAF.y + 33, text: 'サファラ闘技場\n「水がもどるまで、大会はお休みします」' },
   // 王家のピラミッド（Step 4）
@@ -277,7 +277,7 @@ const SOUTH_LABELS = [
   { name: PYRAMID.name, x: PYRAMID.x, y: PYRAMID.y, w: PYRAMID.w, h: PYRAMID.h },
   // Step 5
   { name: '南の砂嵐', x: 8, y: SOUTH_STORM_Y[0] - 1, w: 80, h: SOUTH_STORM_Y[1] - SOUTH_STORM_Y[0] + 3 },
-  { name: '南の砂ばく', x: 50, y: SOUTH_STORM_Y[1] + 3, w: 36, h: 9 },
+  { name: '南の砂漠', x: 50, y: SOUTH_STORM_Y[1] + 3, w: 36, h: 9 },
   { name: DUNA_VALLEY.name, x: DUNA_VALLEY.x, y: DUNA_VALLEY.y, w: DUNA_VALLEY.w, h: DUNA_VALLEY.h },
 ];
 
@@ -670,7 +670,7 @@ function pyramid() {
     noSpells: true,
     npcs: [
       // 昔の 探検家の ゆうれい（入り口で 呪文の ことを 教えてくれる）
-      npc('pyr_ghost', '探検家のゆうれい', [7, 18], 'explorer_ghost', 'c4_pyr_ghost', { dir: 'down' }),
+      npc('pyr_ghost', '探検家の幽霊', [7, 18], 'explorer_ghost', 'c4_pyr_ghost', { dir: 'down' }),
       npc('pyr_pot2', '金色のつぼ', [24, 12], 'gold_pot', 'c4_pyr_pot2', { show: { not: [PYR_POTS.pot2] }, dir: 'down' }),
     ],
     chests: [
@@ -694,7 +694,7 @@ function pyramid() {
       { id: 'py3_a', x: 2, y: 11, item: 'revive_flower', n: 2 },
       { id: 'py3_b', x: 31, y: 2, item: 'star_shard', n: 3 },
     ],
-    signs: [{ x: 2, y: 21, text: '石の文字ばんに、こう書いてある。\n「流れる砂は、矢じるしのむきへ人を運ぶ。\n砂の行き先を目でたどり、のる流れを選べ」' }],
+    signs: [{ x: 2, y: 21, text: '石の文字ばんに、こう書いてある。\n「流れる砂は、矢印のむきへ人を運ぶ。\n砂の行き先を目でたどり、のる流れを選べ」' }],
     warps: [
       { x: st.down3.x, y: st.down3.y, to: toward(st.up2, 'pyramid2', 1) },
       { x: st.up3.x, y: st.up3.y, to: toward(st.down4, 'pyramid4', -1, 'up') },

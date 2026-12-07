@@ -1,8 +1,8 @@
 // カジノの 景品と メダル王の ごほうび（items.js で まぜる）
 // ・どれも 店では 買えない（price: 0）。売ると 少しだけ（コインで 買うより ずっと 安い）
 // ・ランク4〜5（第2章の カモメ港の 品より 少し 強い）。40枚・50枚の ごほうびは これからの 章の ランク6
-import { ITEMS_CASINO_R37, CASINO_R37_KANA } from './items-casino-r37.js?v=d60d64b3ee65';
-import { ITEMS_SUGOROKU_R50, SUGOROKU_R50_KANA } from './items-sugoroku-r50.js?v=d60d64b3ee65';
+import { ITEMS_CASINO_R37, CASINO_R37_KANA } from './items-casino-r37.js?v=5fb965d8d3bd';
+import { ITEMS_SUGOROKU_R50, SUGOROKU_R50_KANA } from './items-sugoroku-r50.js?v=5fb965d8d3bd';
 
 export const ITEMS_CASINO = {
   // ───── カジノの 景品 ─────
@@ -12,7 +12,7 @@ export const ITEMS_CASINO = {
   },
   starry_cloak: {
     name: '星空のマント', type: 'armor', rank: 5, star: true, armorType: 'cloth', def: 21, bonus: { agi: 4, mag: 4 }, resist: { sleep: 0.5 }, price: 0, sell: 500,
-    desc: '夜空のもようのマント。だれでも装備できる。素早さと魔力が上がり、ねむりにかかりにくい。',
+    desc: '夜空の模様のマント。だれでも装備できる。素早さと魔力が上がり、ねむりにかかりにくい。',
   },
   hayabusa_sword: {
     name: 'はやぶさの剣', type: 'weapon', rank: 5, star: true, cat: 'sword', atk: 33, bonus: { agi: 12 }, price: 0, sell: 600,
@@ -52,7 +52,7 @@ export const ITEMS_CASINO = {
   // ───── だいじな もの（数は c.medalSpots で 数える。メニューの 表示に 使う）─────
   small_medal: {
     name: '小さなメダル', type: 'key',
-    desc: '星のもようがきざまれた小さなメダル。世界中にかくされていて、メダル王が集めている。',
+    desc: '星の模様がきざまれた小さなメダル。世界中にかくされていて、メダル王が集めている。',
   },
 };
 

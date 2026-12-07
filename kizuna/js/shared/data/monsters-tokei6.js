@@ -29,11 +29,11 @@ export const MONSTERS_TOKEI6 = {
   // ── 時計塔 6〜10階（ゆうれい・精・からくり・草。Lv66〜68）──
   // 時計ゆうれい: 顔が かいちゅう時計の ゆうれい。ぼろの マントと くさりを ひきずる
   tokei_ghost: {
-    name: '時計ゆうれい', lv: 67, hp: 1720, mp: 200, str: 240, def: 200, agi: 160, mag: 300, exp: 2150, gold: 860,
+    name: '時計幽霊', lv: 67, hp: 1720, mp: 200, str: 240, def: 200, agi: 160, mag: 300, exp: 2150, gold: 860,
     race: 'undead', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { light: 1.4, dark: 0.3, ice: 0.8, fire: 1.1, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['p6_kodai_robe', 80] },
     actions: [{ w: 3, id: 'm6z_gh_touch' }, { w: 2, id: 'm6z_gh_wail', cond: 'notRecent:m6z_gh_wail' }, { w: 2, id: 'm6z_gh_steal', cond: 'notRecent:m6z_gh_steal' }, { w: 1, id: 'attack' }],
-    desc: '顔がかいちゅう時計のゆうれい。止まった時計塔を、くさりを引きずってさまよう。時をうばって、動きをおそくする。光がよく効く。',
+    desc: '顔が懐中時計の幽霊。止まった時計塔を、くさりを引きずってさまよう。時をうばって、動きをおそくする。光がよく効く。',
   },
   // かねの精: 小さな 金の かねの 中に すむ 精。かねを ゆらして 仲間を いやす
   bell_sprite: {
@@ -65,15 +65,15 @@ export const MONSTERS_TOKEI6 = {
     race: 'plant', size: 'm', hit: 'bash', region: 6,
     resist: { fire: 1.4, ice: 0.9, wind: 0.8, bolt: 0.8, poison: 0.3, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['p6_kodai_whip', 80] },
     actions: [{ w: 3, id: 'm6z_zf_whip' }, { w: 2, id: 'm6z_zf_spring', cond: 'notRecent:m6z_zf_spring' }, { w: 2, id: 'm6z_zf_spore', cond: 'notRecent:m6z_zf_spore' }, { w: 1, id: 'attack' }],
-    desc: 'くるくるまいたわか葉の草。まいたわか葉を、ばねのようにびよーんとのばしてたたく。ほうしでねむらせる。炎がよく効く。',
+    desc: 'くるくるまいた若葉の草。まいた若葉を、ばねのようにびよーんとのばしてたたく。ほうしでねむらせる。炎がよく効く。',
   },
   // ねじまき小あくま: せなかに ねじまきの かぎが ささった 小さな あくま（小あくまの 絵の 色がえ）
   wind_devil: {
-    name: 'ねじまき小あくま', lv: 66, hp: 1550, mp: 200, str: 244, def: 182, agi: 192, mag: 290, exp: 2000, gold: 860,
+    name: 'ねじまき小悪魔', lv: 66, hp: 1550, mp: 200, str: 244, def: 182, agi: 192, mag: 290, exp: 2000, gold: 860,
     race: 'demon', size: 's', flying: true, hit: 'claw', region: 6, art: 'koakuma', artScale: 1.15, tint: { hueTo: 38, sat: 0.9, light: 1.0 },
     resist: { light: 1.35, dark: 0.5, fire: 0.9, poison: 0.4, sleep: 0.4, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['p6_kodai_fan', 80] },
     actions: [{ w: 3, id: 'm6z_wd_key' }, { w: 2, id: 'm6z_wd_dark', cond: 'notRecent:m6z_wd_dark' }, { w: 1, id: 'm6z_wd_wind', cond: 'notRecent:m6z_wd_wind' }, { w: 1, id: 'attack' }],
-    desc: 'せなかにねじまきのかぎがささった、小さなあくま。仲間のねじをまいて、力を上げる。光がよく効く。',
+    desc: '背中にねじまきのかぎがささった、小さなあくま。仲間のねじをまいて、力を上げる。光がよく効く。',
   },
   // からくりがいこつ: 歯車と ばねで うごく ほねの 兵（がいこつの 絵の 色がえ）。1回だけ くみ上がって 起き上がる
   clock_bones: {
@@ -118,7 +118,7 @@ export const MONSTERS_TOKEI6 = {
       { hpBelow: 0.5, msg: ['ゼンマイ「…よかろう。時計塔の心臓を、動かしてやる…！」', '文字ばんの針が、ギリ…ギリ…と動き出した！'], addActions: [{ w: 2, id: 'm6z_zm_twin', cond: 'notRecent:m6z_zm_twin' }] },
       { hpBelow: 0.2, msg: ['ゼンマイのぜんまいが、のびきり始めた…！', '守りが弱くなった！'], debuff: { def: 0.8 } },
     ],
-    desc: '影の時計師。止まった時計塔のあるじ。家来たちの力を、じゅんばんに使ってくる。本気になると、文字ばんの針が動くたびに進み、12時で「時の大ほうかい」。まわりの歯車を弱点でこわすと、針がもどる。',
+    desc: '影の時計師。止まった時計塔のあるじ。家来たちの力を、順番に使ってくる。本気になると、文字ばんの針が動くたびに進み、12時で「時の大ほうかい」。まわりの歯車を弱点でこわすと、針がもどる。',
   },
 };
 
@@ -133,12 +133,12 @@ const SPAR = (lv, hp, str, def, agi, extra) => ({
   name: 'リオン', lv, hp, mp: 400, str, def, agi, mag: 160, exp: lv * 120, gold: 0,
   race: 'human', size: 'm', boss: true, turns: 1, speed: 1, hit: 'slash', noBefriend: true, person: 'rion', drops: {},
   resist: { ...SPAR_STATUS, light: 0.85, dark: 1.1 },
-  desc: '最初の紋章の勇者。千年前の泉の里で、剣のけいこをしている。けいこでも、手かげんはしない。',
+  desc: '最初の紋章の勇者。千年前の泉の里で、剣のけいこをしている。けいこでも、手加減はしない。',
   ...extra,
 });
 export const TOKEI6_HIDDEN = {
   // ゼンマイの まわりの 歯車（2だんめ。弱点 ちがいの 3つ）
-  [ZEN_GEARS.ice]: { ...GEAR('ほのおの歯車', 'ice', 8, 1.05), desc: 'ゼンマイのまわりで回る、赤い歯車。氷でしかこわれにくい。' },
+  [ZEN_GEARS.ice]: { ...GEAR('炎の歯車', 'ice', 8, 1.05), desc: 'ゼンマイのまわりで回る、赤い歯車。氷でしかこわれにくい。' },
   [ZEN_GEARS.bolt]: { ...GEAR('水の歯車', 'bolt', 205, 1.0), desc: 'ゼンマイのまわりで回る、青い歯車。雷でしかこわれにくい。' },
   [ZEN_GEARS.light]: { ...GEAR('影の歯車', 'light', 285, 0.8), desc: 'ゼンマイのまわりで回る、むらさきの歯車。光でしかこわれにくい。' },
   // リオンの けいこ（1人で 戦う。だんだん 強く なる）

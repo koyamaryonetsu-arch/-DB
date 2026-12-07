@@ -14,18 +14,18 @@
 // ※ 第1部・第2部の ひみつに ふれる せりふは 書かない。カイは 出さない。少年の わけは まだ 書かない。もとの 作品の 名前・せりふは 使わない
 import {
   C9C, C9C_ACT2, C9C_MAP, C9C_BATTLE, C9C_BOSS_MON, C9C_RIDDLE_NAME, C9C_MECHA_NAME, C9C_TRACKS, NOTE_MI, ALGOL_NAME, C9C_SONG_REVERSED,
-} from '../maps/c9c-flags.js?v=d60d64b3ee65';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=d60d64b3ee65';
-import { UNDER_RAFT } from '../maps/c9b-flags.js?v=d60d64b3ee65';
-import { UNDER_POS } from '../maps/c9b-rows.js?v=d60d64b3ee65';
-import { RIVER_POS, PYR_C_POS } from '../maps/c9c-rows.js?v=d60d64b3ee65';
-import { C9C_SEEN, C9C_BUTTONS, C9C_BUTTON_FLAGS, PEDESTALS9C, PED_MI, PYR_B1_STAIRS9C } from '../maps/c9c.js?v=d60d64b3ee65';
-import { TRIO9A } from './story-c9a.js?v=d60d64b3ee65';
-import { MONSTERS } from './monsters.js?v=d60d64b3ee65';
-import { SHOPS } from './shops.js?v=d60d64b3ee65';
-import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=d60d64b3ee65';
-import { C9C_SHOP_ADD } from './items-c9c.js?v=d60d64b3ee65';
-import { mergeBossHints } from './boss-hints.js?v=d60d64b3ee65';
+} from '../maps/c9c-flags.js?v=5fb965d8d3bd';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=5fb965d8d3bd';
+import { UNDER_RAFT } from '../maps/c9b-flags.js?v=5fb965d8d3bd';
+import { UNDER_POS } from '../maps/c9b-rows.js?v=5fb965d8d3bd';
+import { RIVER_POS, PYR_C_POS } from '../maps/c9c-rows.js?v=5fb965d8d3bd';
+import { C9C_SEEN, C9C_BUTTONS, C9C_BUTTON_FLAGS, PEDESTALS9C, PED_MI, PYR_B1_STAIRS9C } from '../maps/c9c.js?v=5fb965d8d3bd';
+import { TRIO9A } from './story-c9a.js?v=5fb965d8d3bd';
+import { MONSTERS } from './monsters.js?v=5fb965d8d3bd';
+import { SHOPS } from './shops.js?v=5fb965d8d3bd';
+import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=5fb965d8d3bd';
+import { C9C_SHOP_ADD } from './items-c9c.js?v=5fb965d8d3bd';
+import { mergeBossHints } from './boss-hints.js?v=5fb965d8d3bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -36,7 +36,7 @@ const KEEP = C9C_RIDDLE_NAME;
 // きまった 戦いの はじめの 魔物（B班の 魔物が ある 時だけ 見せる）
 const showMon = (id) => (MONSTERS[id] ? [['showMon', id]] : []);
 // わらべ歌（第4章の 王都サファラの 子どもたちの 歌）
-const SONG_LINE = { sun: '♪お日さまのぼって', sand: '♪砂がまう', moon: '♪お月さまがねむったら', star: '♪お星さまがひかるよ' };
+const SONG_LINE = { sun: '♪お日様のぼって', sand: '♪砂がまう', moon: '♪お月さまがねむったら', star: '♪お星さまがひかるよ' };
 
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ）─────
 export const C9C_OBJ = {
@@ -45,11 +45,11 @@ export const C9C_OBJ = {
   river: '川の東のはしの、さかさのピラミッドへ。さかさの台で、上の階へ「落ちて」いこう',
   p2: '2階のおくの、なぞの番人のところへ行こう',
   riddle: 'さかさになって、2階のふきぬけから、上の階へ上ろう',
-  p3: '3階のふきぬけから、いちばん上の階へ上ろう',
+  p3: '3階のふきぬけから、一番上の階へ上ろう',
   p4: '大広間の歌のボタンを、わらべ歌の「さかさのじゅん」におそう',
   song: '大広間の南の、音の間へ入ろう',
   trio2: '音の間の、黄色い光の玉に、ふれてみよう',
-  note1: 'ながれ星のくぼ地へもどろう（音の間のおくの階段から、地上へ出られる）',
+  note1: '流れ星の窪地へもどろう（音の間のおくの階段から、地上へ出られる）',
   act3: '第3部　第1章　第4幕へ（続きはアップデートで！）',
 };
 
@@ -72,7 +72,7 @@ function ferryStart(title) {
     ['teleport', C9C_MAP.river, R.x + 0.5, R.y + 0.5, 'right'],
     ['fade', 'in'],
     ...N('いかだが、すうっと、暗い川へ出た…。'),
-    ...S(SP, '…まっくら。\nでも、わたしの光で、少し見える。'),
+    ...S(SP, '…真っ暗。\nでも、わたしの光で、少し見える。'),
     ...N('（川の流れに乗ると、いかだは止まらない。\n広い所で止まったら、行き先を歩いて選ぼう）'),
   ];
 }
@@ -99,10 +99,10 @@ function ferryMenu(x, here) {
 function townScene() {
   const T = RIVER_POS.town;
   return [
-    ...N('川が、大きな空どうに出た…。'),
+    ...N('川が、大きな空洞に出た…。'),
     ['look', T.x + 6.5, T.y - 2.5],
     ['wait', 400],
-    ...N('見上げると――\n天じょうに、さかさまの家が、ずらりと、ならんでいる！'),
+    ...N('見上げると――\n天井に、さかさまの家が、ずらりと、ならんでいる！'),
     ...N('屋根が下で、えんとつが下。\nまどには、ぽつり、ぽつりと、あたたかい明かり…。'),
     ...S('ノクト', '…人が、住んでいるのか。'),
     ...S(SP, '…さかさまの、町…。\nだれか、こっちを、見てる…？'),
@@ -119,14 +119,14 @@ function shoreScene() {
     ...N('いかだが、岸に着いた。'),
     ['look', G.x + 0.5, G.y - 1.5],
     ['wait', 400],
-    ...N('目の前の天じょうから、金色の、大きな三角の先が、ぶら下がっている…！'),
+    ...N('目の前の天井から、金色の、大きな三角の先が、ぶら下がっている…！'),
     ...S('ノクト', '…ピラミッドの、先っぽだ。\nコガネ地方のピラミッドの、ずっと下に、こんな物が…。'),
     ...S(SP, '…さかさまの、ピラミッド…。'),
     ['sfx', 'sparkle'], ['flash'],
     ...N('――キイィン…！\n星の音さが、強く、こたえている！'),
     ...S(SP, '…この中。\n星の音が、ある…。'),
     ['look'],
-    ...N('岸のすみに、いかだをつなぐ、立てふだがある。\n（ここから、ヒカリゴケの里へ、すぐにもどれそうだ）'),
+    ...N('岸のすみに、いかだをつなぐ、立て札がある。\n（ここから、ヒカリゴケの里へ、すぐにもどれそうだ）'),
     ['flag', C9C.river], ['unflag', C9C_SEEN.town], ['sync'],
     ['objective', C9C_OBJ.river],
     ['bgm', 'resume'],
@@ -138,7 +138,7 @@ const STONE_TEXT = N('入口の石に、文字がきざまれている。\n「�
 function p1Scene() {
   return [
     ...N('さかさのピラミッドの中に、入った…。'),
-    ...N('まん中に、大きなあな。\n砂が、たきのように、下へ、下へと、落ちている。'),
+    ...N('真ん中に、大きなあな。\n砂が、たきのように、下へ、下へと、落ちている。'),
     ...S('ノクト', '…あれは、ふきぬけだな。\nふつうに入れば、下へ落ちる。…外の岸へ、もどってしまうだろう。'),
     ...S(SP, '…あそこの台、光ってる。\nふむと、何か、起きそう…。'),
     ...S('ノクト', '「さかさの国では、上は下、下は上」…。\nさかさになって、あなに入れば…上へ、「落ちる」のかもしれん。'),
@@ -150,7 +150,7 @@ function p2In() {
   return [
     ...N('砂といっしょに、上へ、上へと「落ちて」…\n2階のゆかに、ころりと着いた！'),
     ...S(SP, '…ほんとに、上に、落ちた…！'),
-    ...S('ノクト', 'この階は、ゆかのあなと、天じょうの石が、じゃまをしている。\n台を、うまく、ふみ分けて進め。'),
+    ...S('ノクト', 'この階は、ゆかのあなと、天井の石が、邪魔をしている。\n台を、うまく、踏み分けて進め。'),
     ...S('ノクト', '…おくに、何かが、すわっている気配がする。'),
     ['flag', C9C.p2], ['sync'],
     ['objective', C9C_OBJ.p2],
@@ -158,7 +158,7 @@ function p2In() {
 }
 function p3In() {
   return [
-    ...N('3階に、着いた。\n足もとの砂が、さらさらと、流れている。'),
+    ...N('3階に、着いた。\n足元の砂が、さらさらと、流れている。'),
     ...S('ノクト', '…流れる砂か。\nさかさになると、流れも、さかさになるようだな。'),
     ['sfx', 'rumble'], ['shake'],
     ...S('？？？の声', 'ズラッカ、もっと、ほりなさい！\n星の音は、この下よ！'),
@@ -171,7 +171,7 @@ function p3In() {
 }
 function p4In() {
   return [
-    ...N('いちばん上の階に、着いた。'),
+    ...N('一番上の階に、着いた。'),
     ...N('大きな広間に、石のボタンが、4つ。\n…どこかで見たような、ならびだ。'),
     ...S('ノクト', '…コガネ地方のピラミッドの、歌のボタンの大広間と、同じ形だ。\nただし、ここは、さかさま。'),
     ...S(SP, '…歌も、さかさま…？'),
@@ -184,7 +184,7 @@ function p4In() {
 function riddleScene() {
   return [
     ['bgm', null],
-    ...N('おくのへやの天じょうに、何かが、さかさに、すわっている…。'),
+    ...N('おくのへやの天井に、何かが、さかさに、すわっている…。'),
     ...N('石でできた、大きなけもの。\nライオンの体に、人の顔。じっと、こちらを見下ろして…いや、見上げている。'),
     ...S('？？？', 'ほう…。\nさかさの国に、旅人とは、めずらしい。'),
     ...S(KEEP, 'わしは、なぞの番人、ナゾカケ。\nここを通りたくば、わしのなぞに、答えてみよ。'),
@@ -212,7 +212,7 @@ const keeperSteps = (x) => (x.flag(C9C.riddle)
 const tabletSteps = () => [
   ...N('石の板に、古い文字が、4行。'),
   ...N(`「${SONG_LINE.sun}\n${SONG_LINE.sand}\n${SONG_LINE.moon}\n${SONG_LINE.star}」`),
-  ...N('…板のいちばん下に、小さく、さかさの字で、こう書いてある。\n「さかさの国では、歌も、さかさに」'),
+  ...N('…板の一番下に、小さく、さかさの字で、こう書いてある。\n「さかさの国では、歌も、さかさに」'),
 ];
 const fountSteps = () => [
   ...N('回復のいずみだ。\nさかさまなのに、水が、ちゃんと、たまっている…。'),
@@ -235,13 +235,13 @@ function buttonSteps(x, key) {
     return [
       ...N(`${b.name}のボタンを、おした…。`),
       ['sfx', 'rumble'], ['shake'],
-      ...N('ガコン！\n足もとのゆかが、くるりと、ひっくり返った！'),
+      ...N('ガコン！\n足元のゆかが、くるりと、ひっくり返った！'),
       ...C9C_BUTTON_FLAGS.map((f) => ['unflag', f]), ['sync'],
       ['fade', 'out'],
       ['teleport', C9C_MAP.p3, D.x + 0.5, D.y + 0.5, 'down'],
       ['fade', 'in'],
       ...N('…3階に、落ちてしまった。'),
-      ...S('ノクト', '…じゅんばんを、まちがえたか。\nわらべ歌を、さかさに。…もう一度だ。'),
+      ...S('ノクト', '…順番を、まちがえたか。\nわらべ歌を、さかさに。…もう一度だ。'),
     ];
   }
   const steps = [['sfx', 'select'], ['flag', b.flag], ['sync'], ...N(`${b.name}のボタンを、おした。\nボタンが、光った！`)];
@@ -267,14 +267,14 @@ function trio2Scene() {
     ['bgm', null],
     ...N('音の間に、入ると…'),
     ['look', O.x + 0.5, O.y + 0.5],
-    ...N('へやのまん中に、黄色い光の玉が、ふわりと、うかんでいる。'),
+    ...N('へやの真ん中に、黄色い光の玉が、ふわりと、うかんでいる。'),
     ...S(SP, '…あれ。\n星の音…！'),
     ['sfx', 'rumble'], ['shake'],
-    ...N('ガラガラガラッ！\n天じょうが、くずれて――'),
+    ...N('ガラガラガラッ！\n天井が、くずれて――'),
     ['actor', 'kirajo_t', { sprite: 'c9a_kirajo', x: top.x - 1.2, y: top.y + 1, dir: 'down' }],
     ['actor', 'boya_t', { sprite: 'c9a_boyacchi', x: top.x, y: top.y + 1.4, dir: 'down' }],
     ['actor', 'zura_t', { sprite: 'c9a_zurakka', x: top.x + 1.2, y: top.y + 1, dir: 'down' }],
-    ...N('3つの人かげが、どすん、どすん、どすーん！'),
+    ...N('3つの人影が、どすん、どすん、どすーん！'),
     ...S(TRIO9A.boss, 'いたたた…。\n…あら？　また、あんたたち！'),
     ...S(TRIO9A.mecha, 'ピラミッドのゆかを、ほって、ほって…\nさかさまの、こっちに、落ちてきたで、まんねん。'),
     ...S(TRIO9A.power, 'ほったの…\nぜんぶ、おれだぜ…。'),
@@ -308,7 +308,7 @@ function algolScene() {
     ['bgm', C9C_TRACKS.algol],
     ['actor', 'algol_t', { sprite: 'algol', x: ox + 2.5, y: oy - 3.5, dir: 'down' }],
     ['move', 'algol_t', [[ox + 2.5, oy - 1.2]]],
-    ...N('暗い三日月に乗った、ひとりの少年が、ゆっくりと、下りてきた。'),
+    ...N('暗い三日月に乗った、一人の少年が、ゆっくりと、下りてきた。'),
     ...S('？？？', '……。'),
     ...N('少年が、こわれたメカに、手をかざすと――\nメカの中の光が、すうっと、少年の手に、すいこまれていった。'),
     ...S(TRIO9A.boss, 'ア、アルゴルさま〜！'),
@@ -329,7 +329,7 @@ function algolScene() {
     ...S(TRIO9A.boss, 'ま、まってくださ〜い、アルゴルさま〜！'),
     ...S(TRIO9A.power, 'おいてかないで…くれだぜ…。'),
     ['remove', 'kirajo_t'], ['remove', 'boya_t'], ['remove', 'zura_t'],
-    ...N('3人組も、あわてて、天じょうのあなを、のぼっていった。'),
+    ...N('3人組も、あわてて、天井のあなを、のぼっていった。'),
     ...S('ノクト', '…アルゴル、と言ったか。\nあいつも、星の音を、集めているのか…。'),
     ...noteScene(),
     ['remove', 'spica_n'],
@@ -355,7 +355,7 @@ function noteScene() {
     ...N('へやのおくに、下りの階段が、あらわれた。'),
     ...S('ノクト', '…この下は、知っている所だな。\nコガネ地方のピラミッドの、ミイラのへやの、すみに出るはずだ。'),
     ['look'],
-    ...S('ノクト', 'くぼ地へ、もどろう。\n職人たちに、知らせてやろう。'),
+    ...S('ノクト', '窪地へ、もどろう。\n職人たちに、知らせてやろう。'),
     ['objective', C9C_OBJ.note1],
     ['bgm', 'resume'],
   ];
@@ -370,9 +370,9 @@ function craterScene(act3End = C9C_OBJ.act3) {
   const P = PEDESTALS9C[PED_MI];
   return [
     ['bgm', null],
-    ...N('ながれ星のくぼ地に、もどってくると…'),
+    ...N('流れ星の窪地に、もどってくると…'),
     ['look', P.x + 0.5, P.y + 0.5],
-    ...N('ながれ星の石のむこうに、7つの、小さな石の台が、ならんでいる！'),
+    ...N('流れ星の石のむこうに、7つの、小さな石の台が、ならんでいる！'),
     ...S('武具屋のガンツ', 'よう、おかえり！\n職人みんなで、作ったんだ。「音の台」だぜ。'),
     ...S('宿屋のミルテ', '星の音を、ひとつずつ、ここに、おいていけるように。\n色は、7つ。'),
     ...S(SP, '…ド、レ、ミ…。\nこれは、ミの台。…黄色。'),
@@ -381,7 +381,7 @@ function craterScene(act3End = C9C_OBJ.act3) {
     ...N('――ミ…。\n台が、黄色く光った！'),
     ['flag', C9C.act3], ['sync'],
     ...S('武具屋のガンツ', 'こいつは、すげえ！\nよーし、おれも、もっといい品を、仕入れておくぜ！'),
-    ...N('（くぼ地の武具屋に、新しい品が、ならんだ）'),
+    ...N('（窪地の武具屋に、新しい品が、ならんだ）'),
     ['look'],
     ['chapter', '第1章　第3幕　さかさのピラミッド', 'クリア！'],
     ...S('ノクト', '星の音は、あと6つ。\n…アルゴルも、ねらっている。'),
@@ -398,7 +398,7 @@ const pedSteps = (x) => (x.flag(C9C.act3)
 // ───── くぼ地の 武具屋（幕の クリアの あと 品が 4つ ふえる。品は B班の data/items-c9c.js の C9C_SHOP_ADD）─────
 const SHOP9C_CRATER = 'c9c_crater';
 if (!SHOPS[SHOP9C_CRATER]) {
-  SHOPS[SHOP9C_CRATER] = { name: 'くぼ地の武具屋', kind: 'arms', keeper: '武具屋のガンツ', hello: 'いらっしゃい！\n星の音のおかげで、いい品が入ったぜ。', items: [...C9B_SHOP_WEAPONS, ...C9B_SHOP_ARMOR, ...C9C_SHOP_ADD] };
+  SHOPS[SHOP9C_CRATER] = { name: '窪地の武具屋', kind: 'arms', keeper: '武具屋のガンツ', hello: 'いらっしゃい！\n星の音のおかげで、いい品が入ったぜ。', items: [...C9B_SHOP_WEAPONS, ...C9B_SHOP_ARMOR, ...C9C_SHOP_ADD] };
 }
 export const C9C_SHOPS = { crater: SHOP9C_CRATER };
 
@@ -451,23 +451,23 @@ const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH9C_OBJECTIVE_TALK = {
   [C9C_OBJ.start]: T4('ヒカリゴケの里の船着き場で、番人に話そう。', 'いかだで、川下りだ！行こうぜ！',
     '船着き場の番人さんに、話してみましょう。', 'いかだに、のろう！'),
-  [C9C_OBJ.raftGo]: T4('広い所で止まったら、行き先を選ぼう。', 'わき道にも、何かありそうだな！',
+  [C9C_OBJ.raftGo]: T4('広い所で止まったら、行き先を選ぼう。', '脇道にも、何かありそうだな！',
     '流れに乗っている間は、いかだは止まらないそうです。', 'かわくだり、たのしい！'),
   [C9C_OBJ.river]: T4('さかさの台をふんで、ふきぬけへ。上へ落ちるはずだ。', 'さかさまになって、上へ落ちるぞ！',
     'ふつうの向きで、ふきぬけに入ると、下へ落ちます。', 'さかさまに、なろう！'),
-  [C9C_OBJ.p2]: T4('あなと石を、台でふみ分けて、おくへ進もう。', '台を、ふんで、ふんで、ふみまくるぞ！',
+  [C9C_OBJ.p2]: T4('あなと石を、台で踏み分けて、おくへ進もう。', '台を、ふんで、ふんで、ふみまくるぞ！',
     'さかさの時は、あなの上を歩けて、石はかべになります。', 'おくへ、すすもう！'),
   [C9C_OBJ.riddle]: T4('さかさになって、ふきぬけへ。さくは開いたはずだ。', '上の階へ、どーんと落ちるぞ！',
     '番人のおくの台で、さかさになれそうです。', 'うえのかいへ、いこう！'),
   [C9C_OBJ.p3]: T4('流れる砂は、さかさになると、逆に流れる。', '砂に乗って、ひとっとびだ！',
     'いずみと、石の板も、見ておきましょう。', 'ながれるすなに、のろう！'),
   [C9C_OBJ.p4]: T4('わらべ歌を、さかさに。星、月、砂、太陽の順だ。', 'ボタンを、さかさの順で、おすんだな！',
-    'お日さま、砂、お月さま、お星さま…の、反対ですね。', 'ほし、つき、すな、たいよう！'),
+    'お日様、砂、お月さま、お星さま…の、反対ですね。', 'ほし、つき、すな、たいよう！'),
   [C9C_OBJ.song]: T4('とびらが開いた。南の音の間へ入ろう。', '音の間だ！行くぜ！',
     'おくから、星の音が、聞こえます。', 'おとのまへ、いこう！'),
   [C9C_OBJ.trio2]: T4('黄色い光の玉に、ふれてみよう。', '光の玉を、取りに行こうぜ！',
     'スピカさんに、光の玉を、とどけましょう。', 'ひかりのたまに、さわろう！'),
-  [C9C_OBJ.note1]: T4('音の間のおくの階段から、地上へ出て、くぼ地へ。', 'くぼ地へ、帰ろうぜ！',
+  [C9C_OBJ.note1]: T4('音の間のおくの階段から、地上へ出て、窪地へ。', '窪地へ、帰ろうぜ！',
     '職人さんたちが、待っていますよ。', 'くぼちへ、かえろう！'),
   [C9C_OBJ.act3]: T4('第3幕は、ここまで。続きは、アップデートを待とう。', '次の星の音も、楽しみだな！',
     '第3幕、おつかれさまでした。', 'つづきが、たのしみ！'),

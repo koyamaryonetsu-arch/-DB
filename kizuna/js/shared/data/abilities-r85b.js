@@ -34,14 +34,14 @@ export const RYU = {
     short: '炎のむち（同じ種類の敵をしばって、番をおくらせる）', line: '三の竜「ほむら」！炎のむちが、しゅるりとのびる！',
   },
   setsuna: {
-    tag: 'せん光', name: 'せつな', mp: 8, target: 'enemies', color: '#fff4a0', color2: '#ffffff', role: 'sup', anim: 'r85b_setsuna',
+    tag: '閃光', name: 'せつな', mp: 8, target: 'enemies', color: '#fff4a0', color2: '#ffffff', role: 'sup', anim: 'r85b_setsuna',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.5, element: 'fire' }, { type: 'status', status: 'blind', chance: 0.4, turns: [2, 3] }] },
-    short: 'せん光（敵全体が、ときどき目つぶしに）', line: '四の竜「せつな」！まぶしいせん光が、ぱっと光った！',
+    short: '閃光（敵全体が、ときどき目潰しに）', line: '四の竜「せつな」！まぶしい閃光が、ぱっと光った！',
   },
   madoka: {
     tag: 'けっかい', name: 'まどか', mp: 14, target: 'allies', color: '#ffb02a', color2: '#fff0b0', role: 'sup', anim: 'r85b_madoka', legend: true,
     effect: { type: 'r85bMadoka', cut: 0.3, left: 4 },
-    short: '炎のけっかい（仲間全員の受けるダメージがへる）', line: '五の竜「まどか」！まるい炎のけっかいが、仲間をつつむ！',
+    short: '炎の結界（仲間全員の受けるダメージがへる）', line: '五の竜「まどか」！まるい炎の結界が、仲間をつつむ！',
   },
   rui: {
     tag: 'まぼろし', name: 'るい', mp: 12, target: 'allies', color: '#b06ae8', color2: '#e8c8ff', role: 'sup', anim: 'r85b_rui', legend: true,
@@ -67,7 +67,7 @@ export const R85B_ABILITIES = {
   ej_ryu: {
     name: '火竜をよぶ', kana: 'かりゅうをよぶ', kind: 'skill', job: 'enjutsushi', mp: 7, target: 'self', role: 'dmg',
     effect: { type: 'r85bRyu', set: 'four', pow: 1 },
-    desc: '体にやどした火竜を1ぴきよび出す。なだれ・さいは・ほむら・せつなの4ひきから、自分で選ぶ。火竜ごとに、やくめとMPがちがう。', cast: '{a}は、右うでに炎をともした…！', anim: 'r85b_call',
+    desc: '体にやどした火竜を1ぴき呼び出す。なだれ・さいは・ほむら・せつなの4ひきから、自分で選ぶ。火竜ごとに、やくめとMPがちがう。', cast: '{a}は、右腕に炎をともした…！', anim: 'r85b_call',
   },
   ej_hanabi: {
     name: '花火玉', kana: 'はなびだま', kind: 'skill', job: 'enjutsushi', mp: 6, target: 'group',
@@ -82,7 +82,7 @@ export const R85B_ABILITIES = {
   ej_kaina: {
     name: '炎のうで', kana: 'ほのおのうで', kind: 'skill', job: 'enjutsushi', mp: 8, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'mag'], mult: 1.3, dur: 40 },
-    desc: '右うでのこてに、炎をまとわせる。自分の攻撃力と魔力が上がる。', cast: '{a}の右うでが、ごうっともえ上がった！', anim: 'r85b_kaina',
+    desc: '右腕のこてに、炎をまとわせる。自分の攻撃力と魔力が上がる。', cast: '{a}の右腕が、ごうっともえ上がった！', anim: 'r85b_kaina',
   },
   ej_shuriken: {
     name: '手裏剣の雨', kana: 'しゅりけんのあめ', kind: 'skill', job: 'enjutsushi', mp: 10, target: 'enemies',
@@ -99,7 +99,7 @@ export const R85B_ABILITIES = {
   rk_ryu: {
     name: '火竜をよぶ・八竜', kana: 'かりゅうをよぶはちりゅう', kind: 'skill', job: 'rekka', mp: 7, target: 'self', role: 'dmg',
     effect: { type: 'r85bRyu', set: 'eight', pow: 1.15 },
-    desc: '8ひきの火竜から、1ぴきを選んでよび出す。攻め・じゃま・けっかい・まぼろし・光線・不死鳥と、なんでもできる。火竜ごとに、MPがちがう。', cast: '{a}の右うでに、竜の印がうかび上がった…！', anim: 'r85b_call',
+    desc: '8ひきの火竜から、1ぴきを選んで呼び出す。攻め・邪魔・結界・まぼろし・光線・不死鳥と、なんでもできる。火竜ごとに、MPがちがう。', cast: '{a}の右腕に、竜の印が浮かび上がった…！', anim: 'r85b_call',
   },
   rk_hime: {
     name: '姫を守る忍び', kana: 'ひめをまもるしのび', kind: 'skill', job: 'rekka', mp: 8, target: 'ally', role: 'sup',
@@ -114,17 +114,17 @@ export const R85B_ABILITIES = {
   rk_renpatsu: {
     name: '花火・大れんぱつ', kana: 'はなびだいれんぱつ', kind: 'skill', job: 'rekka', mp: 18, target: 'enemies',
     effect: { type: 'phys', mult: 0.56, hits: 6, random: true, element: 'fire' },
-    desc: '大きな花火をつぎつぎにうち上げて、敵に、ばらばらに6回当てる。炎のダメージ。', cast: '{a}「たまや〜！」花火が、空いっぱいにさいた！', anim: 'r85b_hanabi',
+    desc: '大きな花火を次々にうち上げて、敵に、ばらばらに6回当てる。炎のダメージ。', cast: '{a}「たまや〜！」花火が、空いっぱいにさいた！', anim: 'r85b_hanabi',
   },
   rk_mezame: {
-    name: '火影の目ざめ', kana: 'ほかげのめざめ', kind: 'skill', job: 'rekka', mp: 16, target: 'self', role: 'sup',
+    name: '火影の目覚め', kana: 'ほかげのめざめ', kind: 'skill', job: 'rekka', mp: 16, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.4, dur: 45 }, { type: 'heal', base: [110, 135], thr: 50 }] },
-    desc: '炎術士の一族「火影」の力が目ざめる。自分の攻撃力・守備力・素早さが大きく上がり、HPも回復する。', cast: '{a}の体から、まっ赤な炎がふき上がった！', anim: 'r85b_kaina',
+    desc: '炎術士の一族「火影」の力が目覚める。自分の攻撃力・守備力・素早さが大きく上がり、HPも回復する。', cast: '{a}の体から、真っ赤な炎が吹き上がった！', anim: 'r85b_kaina',
   },
   rekka_sig: {
     name: '八竜・同時しょうかん', kana: 'はちりゅうどうじしょうかん', kind: 'skill', job: 'rekka', mp: 38, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 2.4, element: 'fire' }, { type: 'phys', mult: 0.35, hits: 4, random: true, element: 'fire' }, { type: 'heal', target: 'allies', base: [50, 65], thr: 40 }] },
-    desc: '8ひきの火竜を、いっぺんによび出す。敵全体に炎のとても大きなダメージ。さらに、敵にランダムで4回、火竜が追いうちをかける。不死鳥の炎で、仲間全員のHPも少し回復する。', cast: '{a}「八竜、みんな来い！」', anim: 'rekka_sig',
+    desc: '8ひきの火竜を、いっぺんに呼び出す。敵全体に炎のとても大きなダメージ。さらに、敵にランダムで4回、火竜が追い打ちをかける。不死鳥の炎で、仲間全員のHPも少し回復する。', cast: '{a}「八竜、みんな来い！」', anim: 'rekka_sig',
   },
 };
 

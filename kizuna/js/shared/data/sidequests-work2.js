@@ -14,11 +14,11 @@
 // 15. カモメ港の魔物サーカス（魔物使いの 系統）
 // 16. ハネノの町のお笑い大会（お笑い芸人の 系統）
 // 17. ドゥナのからくりゲーム（ゲーマーの 系統。ゲーム機の バグで いたずらゴブリンと 軽い 戦い）
-import { medalSteps } from './story-lab.js?v=d60d64b3ee65';
-import { S, N, proOf, need, vehicleSteps, cnt, firstMissing } from './fq-common.js?v=d60d64b3ee65';
+import { medalSteps } from './story-lab.js?v=5fb965d8d3bd';
+import { S, N, proOf, need, vehicleSteps, cnt, firstMissing } from './fq-common.js?v=5fb965d8d3bd';
 import {
   WQ2, WQ2_OPEN, WX_SIGNS, STUDY_KIDS, STUDY_LOOKS, STUDY_PLANS, ROCK_VOICES, CIRCUS_LOOKS, CIRCUS_CARE, OWARAI_VOICES, OWARAI_BOKE, GAME_VOICES, GAME_FIX,
-} from '../maps/work-quests2.js?v=d60d64b3ee65';
+} from '../maps/work-quests2.js?v=5fb965d8d3bd';
 
 const all = (x, list) => list.every((k) => x.flag(k));
 const nOf = (x, list) => list.filter((k) => x.flag(k)).length;
@@ -46,12 +46,12 @@ function chain(x, pro, list, flags, retry, after) {
 
 // ───────────── たのまれごとの 一らん（お仕事いらい板の はり紙にも 出る）─────────────
 export const WORK2_QUESTS = [
-  { id: 'weather', name: '星読みの里の、星まつりの天気', done: WQ2.wxDone, roots: ['kishou'], job: '気象予報士', town: '星読みの里',
-    start: WQ2.wxStart, who: '星まつりの係のアルデ', npc: 'fq_wx_host', where: '星読みの里の、よろず屋の東',
-    paper: '雲の海の天気がくるくるかわって、星まつりの夜が決められません。\n空を読める人、来てください。',
+  { id: 'weather', name: '星読みの里の、星祭りの天気', done: WQ2.wxDone, roots: ['kishou'], job: '気象予報士', town: '星読みの里',
+    start: WQ2.wxStart, who: '星祭りの係のアルデ', npc: 'fq_wx_host', where: '星読みの里の、よろず屋の東',
+    paper: '雲の海の天気がくるくるかわって、星祭りの夜が決められません。\n空を読める人、来てください。',
     reward: { vehicle: 'weather_balloon', gold: 3000, medals: 2, goods: [['cloud_cotton', 5], ['star_shard', 3]] } },
   { id: 'study', name: 'ホシフル村の自由研究', done: WQ2.studyDone, roots: ['schoolkid'], job: '小学生', town: 'ホシフル村',
-    start: WQ2.studyStart, who: '村の子どものハルト', npc: 'fq_study_k1', where: 'ホシフル村の西がわの、木のそば',
+    start: WQ2.studyStart, who: '村の子どものハルト', npc: 'fq_study_k1', where: 'ホシフル村の西側の、木のそば',
     paper: '自由研究の発表会が近いのに、テーマが決まらないよ！\nいっしょに考えてくれる小学生、ぼしゅう中！',
     reward: { gold: 2000, medals: 3, goods: [['seed_mag', 3], ['star_nut', 1]] } },
   { id: 'rock', name: '竜守りの村の大岩', done: WQ2.rockDone, roots: ['saiyan'], job: 'サイヤ人', town: '竜守りの村',
@@ -64,7 +64,7 @@ export const WORK2_QUESTS = [
     reward: { item: 'fq_friend_bell', gold: 3000, medals: 2, goods: [['magic_water', 3]] } },
   { id: 'owarai', name: 'ハネノの町のお笑い大会', done: WQ2.owaraiDone, roots: ['comedian'], job: 'お笑い芸人', town: 'ハネノの町',
     start: WQ2.owaraiStart, who: '若手芸人のソラマメ', npc: 'fq_owarai_boke', where: 'ハネノの町の南西',
-    paper: 'お笑い大会の日に、相方の声が出なくなった！\nいっしょにぶたいに立ってくれる芸人さん、急ぎでおねがい！',
+    paper: 'お笑い大会の日に、相方の声が出なくなった！\nいっしょに舞台に立ってくれる芸人さん、急ぎでおねがい！',
     reward: { gold: 3000, medals: 2, goods: [['gold_nut', 1], ['seed_hp', 3]] } },
   { id: 'game', name: 'ドゥナのからくりゲーム', done: WQ2.gameDone, roots: ['gamer'], job: 'ゲーマー', town: '砂の港ドゥナ',
     start: WQ2.gameStart, who: 'からくり屋のギアン', npc: 'fq_game_maker', where: '砂の港ドゥナの南の通りの西のはし',
@@ -74,20 +74,20 @@ export const WORK2_QUESTS = [
 const Q = Object.fromEntries(WORK2_QUESTS.map((q) => [q.id, q]));
 
 // ───────────── 12. 星読みの里の、星まつりの天気 ─────────────
-const ALDE = '星まつりの係のアルデ';
-export const WX_DAYS = ['今夜', 'あしたの夜', 'あさっての夜'];
+const ALDE = '星祭りの係のアルデ';
+export const WX_DAYS = ['今夜', '明日の夜', 'あさっての夜'];
 export const WX_DAY_ANSWER = 2;
-export const WX_NOTICE = ['「晴れるけど、夜は冷えるよ。あったかい上着を持ってきてね」', '「ぜったいに、ぜったいに晴れます！」', '「天気は分からないので、来たい人だけ来てね」'];
+export const WX_NOTICE = ['「晴れるけど、夜は冷えるよ。あったかい上着を持ってきてね」', '「絶対に、絶対に晴れます！」', '「天気は分からないので、来たい人だけ来てね」'];
 export const WX_NOTICE_ANSWER = 0;
 function wxFest(pro) {
   return [
     ['fade', 'out'], ['bgm', 'festival'], ['wait', 700], ['fade', 'in'],
     ...N('…あさっての夕方。', '西の空が、まっかな夕焼けにそまった。'),
     ['fade', 'out'], ['wait', 600], ['fade', 'in'],
-    ...N('その夜。雲ひとつない空に、流れ星が、ひとつ、ふたつ…', '数えきれないほどの流れ星が、雲の海の上にふりそそいだ！'),
+    ...N('その夜。雲ひとつない空に、流れ星が、ひとつ、ふたつ…', '数え切れないほどの流れ星が、雲の海の上にふりそそいだ！'),
     ['sfx', 'sparkle'],
     ...S(ALDE, '晴れた…！本当に、晴れたね！', 'みんな、上着を持ってきてくれたから、だれもかぜをひかずにすんだよ。'),
-    ...S(pro.name, '雲と、風と、むかしからの言いつたえ。\n空のしるしを集めると、明日の天気が見えてくるんだ。'),
+    ...S(pro.name, '雲と、風と、むかしからの言い伝え。\n空のしるしを集めると、明日の天気が見えてくるんだ。'),
     ...S(ALDE, '星を読む里に、空を読む人が来てくれるなんてね！', 'これは、里のみんなからのお礼。\n雲と風を見ながら空を行く、お天気の気球だよ！'),
     ...rewardSteps(Q.weather),
     ['bgm', 'resume'],
@@ -96,15 +96,15 @@ function wxFest(pro) {
 function wxForecast(x, pro) {
   const again = S(ALDE, 'うーん…。もう一度、空のしるしを思い出してみて！');
   const notice = ['choice', '里のみんなに、何と知らせる？', WX_NOTICE, WX_NOTICE.map((_, i) => (i !== WX_NOTICE_ANSWER
-    ? [...S(pro.name, i === 1 ? '…いや、天気よほうに「ぜったい」はない。\nもしもの時のことも、伝えないと。' : '…それでは、だれも来てくれない。\nよほうは、みんなが動けるように伝えるものだ。'), ...again]
+    ? [...S(pro.name, i === 1 ? '…いや、天気よほうに「絶対」はない。\nもしもの時のことも、伝えないと。' : '…それでは、だれも来てくれない。\nよほうは、みんなが動けるように伝えるものだ。'), ...again]
     : [...S(pro.name, '晴れるけど、夜は冷える。\nあったかい上着を、わすれずにね！'), ...wxFest(pro)]))];
-  if (x.flag(WQ2.wxDay)) return [...S(pro.name, '星まつりは、あさっての夜。\nあとは、みんなへの知らせ方だ。'), notice];
+  if (x.flag(WQ2.wxDay)) return [...S(pro.name, '星祭りは、あさっての夜。\nあとは、みんなへの知らせ方だ。'), notice];
   return [
-    ...S(pro.name, '雲・風・言いつたえ。3つのしるしから、星まつりの夜を決めよう。'),
-    ['choice', '星まつりは、いつの夜にする？', WX_DAYS, WX_DAYS.map((_, i) => (i !== WX_DAY_ANSWER
-      ? [...S(pro.name, i === 0 ? '…いや、うろこ雲と月のかさは、雨が近いしるしだ。\n今夜は、くもってしまう。' : '…いや、西からの風に乗って、雨雲はあしたの夜、ちょうど里の上に来る。'), ...again]
+    ...S(pro.name, '雲・風・言い伝え。3つのしるしから、星祭りの夜を決めよう。'),
+    ['choice', '星祭りは、いつの夜にする？', WX_DAYS, WX_DAYS.map((_, i) => (i !== WX_DAY_ANSWER
+      ? [...S(pro.name, i === 0 ? '…いや、うろこ雲と月のかさは、雨が近いしるしだ。\n今夜は、くもってしまう。' : '…いや、西からの風に乗って、雨雲は明日の夜、ちょうど里の上に来る。'), ...again]
       : [
-        ...S(pro.name, 'うろこ雲と月のかさは、雨が近いしるし。\nでも、風は西から東へ。雨雲は、あしたのうちに通りすぎる。', 'あさっての夕方は、きっと夕焼け。\n「夕焼けの次の日は、晴れ」…あさっての夜だ！'),
+        ...S(pro.name, 'うろこ雲と月のかさは、雨が近いしるし。\nでも、風は西から東へ。雨雲は、明日のうちに通り過ぎる。', 'あさっての夕方は、きっと夕焼け。\n「夕焼けの次の日は、晴れ」…あさっての夜だ！'),
         ['flag', WQ2.wxDay],
         notice,
       ]))],
@@ -112,18 +112,18 @@ function wxForecast(x, pro) {
 }
 const wxHost = (x) => {
   const pro = proOf(x, Q.weather);
-  if (x.flag(WQ2.wxDone)) return S(ALDE, 'あの夜の流れ星、里のみんなで見られたよ。', '次の星まつりの夜も、空を読みに来てね！');
-  if (!x.flag(WQ2_OPEN)) return S(ALDE, '星読みの里では、流れ星の夜に、星まつりをするんだよ。');
+  if (x.flag(WQ2.wxDone)) return S(ALDE, 'あの夜の流れ星、里のみんなで見られたよ。', '次の星祭りの夜も、空を読みに来てね！');
+  if (!x.flag(WQ2_OPEN)) return S(ALDE, '星読みの里では、流れ星の夜に、星祭りをするんだよ。');
   if (x.flag(WQ2.wxStart)) {
-    if (!all(x, WX_SIGNS)) return S(ALDE, `空のしるしは、今${nOf(x, WX_SIGNS)}つ。`, '北西の見晴らしの雲見のおじいさん・東の風見の女の子・西の言いつたえのおばあさんに、話を聞いてみて。');
+    if (!all(x, WX_SIGNS)) return S(ALDE, `空のしるしは、今${nOf(x, WX_SIGNS)}つ。`, '北西の見晴らしの雲見のおじいさん・東の風見の女の子・西の言い伝えのおばあさんに、話を聞いてみて。');
     if (!pro) return [...S(ALDE, 'しるしは、そろったね！', 'でも…これで、どの夜が晴れるのか…。'), ...need(Q.weather)];
-    return [...S(ALDE, 'しるしは、そろったね！\nさあ、星まつりの夜を決めよう！'), ...wxForecast(x, pro)];
+    return [...S(ALDE, 'しるしは、そろったね！\nさあ、星祭りの夜を決めよう！'), ...wxForecast(x, pro)];
   }
   return [
-    ...S(ALDE, 'わたしは、星まつりの係のアルデ。', '星まつりは、里のみんなで流れ星を見るおまつり。\nでも、雲の海の天気は、くるくるかわって…\n去年も、おととしも、雨だったんだ。'),
-    ...(pro ? S(ALDE, `${pro.name}さんは、天気をよほうする人だよね？\nおねがい、星まつりの夜を決めて！`) : S(ALDE, '星は読めても、雲は読めない…。\n空の天気を読める人が、いてくれたらなあ。')),
-    ...accept('星まつりの夜を、いっしょに決める？', [
-      ...S(ALDE, 'ありがとう！', 'まずは、空のしるしを集めよう。\n北西の見晴らしの雲見のおじいさん・東の風見の女の子・西の言いつたえのおばあさんに、話を聞いてみて！'),
+    ...S(ALDE, 'わたしは、星祭りの係のアルデ。', '星祭りは、里のみんなで流れ星を見るおまつり。\nでも、雲の海の天気は、くるくるかわって…\n去年も、おととしも、雨だったんだ。'),
+    ...(pro ? S(ALDE, `${pro.name}さんは、天気をよほうする人だよね？\nおねがい、星祭りの夜を決めて！`) : S(ALDE, '星は読めても、雲は読めない…。\n空の天気を読める人が、いてくれたらなあ。')),
+    ...accept('星祭りの夜を、いっしょに決める？', [
+      ...S(ALDE, 'ありがとう！', 'まずは、空のしるしを集めよう。\n北西の見晴らしの雲見のおじいさん・東の風見の女の子・西の言い伝えのおばあさんに、話を聞いてみて！'),
     ], S(ALDE, 'そっか…。'), WQ2.wxStart),
   ];
 };
@@ -148,32 +148,32 @@ const wxV1 = (x) => {
     ...wxV1Talk(x),
   ];
 };
-const wxV2 = wxSign(1, '風見の女の子', ['風見のはたは、毎日、西から東へなびいてるよ。', '雲も、いつも西から東へ流れていくの。'], ['風見のはたを見るのが、わたしの仕事なんだ！'], '星まつり、楽しかったね！');
-const wxV3 = wxSign(2, '言いつたえのおばあさん', ['里の言いつたえじゃ。「うろこ雲と月のかさは、雨のまえぶれ」', 'それから、「夕焼けの次の日は、晴れ」。\n星読みと同じくらい、むかしからのちえじゃよ。'], ['星を読むのも、空を読むのも、よく見ることから始まるんじゃ。'], '言いつたえは、本当じゃったろう？ほっほっ。');
+const wxV2 = wxSign(1, '風見の女の子', ['風見のはたは、毎日、西から東へなびいてるよ。', '雲も、いつも西から東へ流れていくの。'], ['風見のはたを見るのが、わたしの仕事なんだ！'], '星祭り、楽しかったね！');
+const wxV3 = wxSign(2, '言い伝えのおばあさん', ['里の言い伝えじゃ。「うろこ雲と月のかさは、雨のまえぶれ」', 'それから、「夕焼けの次の日は、晴れ」。\n星読みと同じくらい、むかしからのちえじゃよ。'], ['星を読むのも、空を読むのも、よく見ることから始まるんじゃ。'], '言い伝えは、本当じゃったろう？ほっほっ。');
 
 // ───────────── 13. ホシフル村の自由研究 ─────────────
 const HARUTO = '村の子どものハルト';
 const MIO = '村の子どものミオ';
 const GEN = '村の子どものゲン';
 export const STUDY_PLAN = [
-  { who: HARUTO, ask: 'ありの好きな物を、どうやって調べる？', opts: ['さとう・しお・パンくずを、同じきょりに置いてくらべる', 'ありの巣を、ほり返してみる', '図かんを、そのまま写す'], ans: 0,
+  { who: HARUTO, ask: 'ありの好きな物を、どうやって調べる？', opts: ['さとう・しお・パンくずを、同じきょりに置いてくらべる', 'ありの巣を、掘り返してみる', '図鑑を、そのまま写す'], ans: 0,
     miss: ['…いや、巣をこわしたら、ありがかわいそうだ。', '…いや、写すだけでは、自分で調べたことにならない。'], yes: 'さとう・しお・パンくずを、同じきょりに置いて、どこに行列ができるか、くらべてみよう！' },
   { who: MIO, ask: 'アサガオのつるを、どう記録する？', opts: ['気が向いた日だけ見る', 'つるを、まっすぐにのばしてみる', '毎日同じ時間に、のびた長さと巻く向きを絵にかく'], ans: 2,
     miss: ['…いや、とびとびだと、かわり方が分からない。', '…いや、それではアサガオが、かれてしまう。'], yes: '毎日同じ時間に、のびた長さと、巻く向きを絵にかこう！' },
-  { who: GEN, ask: 'かげの長さがかわるのは、なぜ？', opts: ['かげが、つかれて短くなる', '「お日さまの高さがかわるから」と予想して、朝・昼・夕方にはかる', '地面が、のびたりちぢんだりする'], ans: 1,
+  { who: GEN, ask: 'かげの長さがかわるのは、なぜ？', opts: ['かげが、つかれて短くなる', '「お日様の高さがかわるから」と予想して、朝・昼・夕方にはかる', '地面が、のびたりちぢんだりする'], ans: 1,
     miss: ['…いや、かげは、つかれたりしないよ。', '…いや、地面は、のびちぢみしないよ。'], yes: 'まず予想を立てて、朝・昼・夕方にかげの長さをはかって、たしかめよう！' },
 ].map((P, i) => ({ ...P, pre: S(P.who, ['ぼくの、ありの研究は？', 'わたしの、アサガオの研究は？', 'ぼくの、かげの研究は？'][i]) }));
 const studyShow = (pro) => [
   ['fade', 'out'], ['wait', 600], ['fade', 'in'],
   ...N('それから1週間。3人は、毎日、調べて、記録して…', '…そして、自由研究の発表会の日！'),
   ['fade', 'out'], ['bgm', 'festival'], ['wait', 600], ['fade', 'in'],
-  ...S(HARUTO, 'ありは、しおより、パンくずより、さとうに行列を作りました！\nありは、あまい物が大すきです！'),
+  ...S(HARUTO, 'ありは、しおより、パンくずより、さとうに行列を作りました！\nありは、あまい物が大好きです！'),
   ...S(MIO, 'アサガオのつるは、毎日、上から見て、左回りに巻いてのびました！'),
-  ...S(GEN, 'かげは、お日さまが高い昼に、いちばん短くなりました！\n予想が、当たりました！'),
-  ...N('村の人たちから、大きなはく手が起こった！'),
+  ...S(GEN, 'かげは、お日様が高い昼に、一番短くなりました！\n予想が、当たりました！'),
+  ...N('村の人たちから、大きな拍手が起こった！'),
   ['sfx', 'sparkle'],
   ...S(HARUTO, `${pro.name}、ありがとう！\n大人に教えてもらうより、ずっと楽しかった！`),
-  ...S(pro.name, '自分で「ふしぎ」を見つけて、予想して、たしかめる。\nそれが、研究なんだね！'),
+  ...S(pro.name, '自分で「不思議」を見つけて、予想して、たしかめる。\nそれが、研究なんだね！'),
   ...S(HARUTO, 'これ、発表会のごほうびのおすそわけ！\nかしこくなる種と、星の木の実だよ！'),
   ...rewardSteps(Q.study),
   ['bgm', 'resume'],
@@ -181,15 +181,15 @@ const studyShow = (pro) => [
 const studyHost = (x) => {
   const pro = proOf(x, Q.study);
   if (x.flag(WQ2.studyDone)) return S(HARUTO, '次は、ありの巣のトンネルを調べるんだ！', '研究って、やめられないね！');
-  if (!x.flag(WQ2_OPEN)) return S(HARUTO, 'ぼく、ハルト！ありを見るのが大すきなんだ。');
+  if (!x.flag(WQ2_OPEN)) return S(HARUTO, 'ぼく、ハルト！ありを見るのが大好きなんだ。');
   if (x.flag(WQ2.studyStart)) {
     if (!all(x, STUDY_KIDS) || !all(x, STUDY_LOOKS)) {
       const left = [!all(x, STUDY_KIDS) && `ミオとゲンの話（今は${nOf(x, STUDY_KIDS)}人）`, !all(x, STUDY_LOOKS) && `研究するものを見る（今は${nOf(x, STUDY_LOOKS)}つ）`].filter(Boolean);
-      return S(HARUTO, `${left.join('・')}…。`, '木の根もとのあり・ミオの家のかべのアサガオ・守り星の石のかげ。\nいっしょに見に行こうよ！');
+      return S(HARUTO, `${left.join('・')}…。`, '木の根元のあり・ミオの家のかべのアサガオ・守り星の石のかげ。\nいっしょに見に行こうよ！');
     }
-    if (!pro) return [...S(HARUTO, '3人の「ふしぎ」は、そろったね！', 'でも、どうやって調べればいいのかな…。\n大人に聞くと、全部やってくれちゃうし…。'), ...need(Q.study)];
+    if (!pro) return [...S(HARUTO, '3人の「不思議」は、そろったね！', 'でも、どうやって調べればいいのかな…。\n大人に聞くと、全部やってくれちゃうし…。'), ...need(Q.study)];
     return [
-      ...S(HARUTO, '3人の「ふしぎ」は、そろったね！', 'さあ、どうやって調べるか、いっしょに考えよう！'),
+      ...S(HARUTO, '3人の「不思議」は、そろったね！', 'さあ、どうやって調べるか、いっしょに考えよう！'),
       ...chain(x, pro, STUDY_PLAN, STUDY_PLANS, S(HARUTO, 'うーん…。もう一度、考えてみよう！'), studyShow(pro)),
     ];
   }
@@ -198,9 +198,9 @@ const studyHost = (x) => {
     ...S(HARUTO, '大人に聞いたら、全部やってくれちゃって。\nそれじゃ、大人の研究だよね…。'),
     ...(pro ? S(HARUTO, `あっ！${pro.name}って、小学生？\nおねがい、いっしょに考えて！`) : S(HARUTO, '同じ小学生の目で、いっしょに考えてくれる人がいたらなあ…。')),
     ...accept('自由研究を、いっしょに考える？', [
-      ...S(HARUTO, 'やったあ！', 'ぼくの「ふしぎ」はね、ありって、何が好きなんだろう？ってこと。\n木の根もとに、いつも行列ができてるんだ。'),
+      ...S(HARUTO, 'やったあ！', 'ぼくの「不思議」はね、ありって、何が好きなんだろう？ってこと。\n木の根元に、いつも行列ができてるんだ。'),
       ['flag', STUDY_KIDS[0]],
-      ...S(HARUTO, 'ミオとゲンの「ふしぎ」も、聞いてあげて！\nそれから、村の中を、いっしょに見てまわろう！'),
+      ...S(HARUTO, 'ミオとゲンの「不思議」も、聞いてあげて！\nそれから、村の中を、いっしょに見てまわろう！'),
     ], S(HARUTO, 'そっか…。'), WQ2.studyStart),
   ];
 };
@@ -211,21 +211,21 @@ const studyKid = (i, who, lines, before, after) => (x) => {
   return [...S(who, ...lines), ['flag', STUDY_KIDS[i]]];
 };
 const studyKid2 = studyKid(1, MIO, ['わたしの家のかべのアサガオ、つるがぐるぐる巻いて、のびていくの。', 'どっち向きに巻くのかな？毎日、ちがうのかな？'], ['アサガオの花、きれいでしょ！'], 'アサガオの研究、先生にほめられたよ！');
-const studyKid3 = studyKid(2, GEN, ['守り星の石のかげって、朝は長くて、昼は短いんだ。', 'なんでだろう？夕方は、どうなるのかな？'], ['かげふみ、しようよ！'], 'かげって、お日さまと仲よしなんだね！');
+const studyKid3 = studyKid(2, GEN, ['守り星の石のかげって、朝は長くて、昼は短いんだ。', 'なんでだろう？夕方は、どうなるのかな？'], ['かげふみ、しようよ！'], 'かげって、お日様と仲よしなんだね！');
 const studyLook = (i, plain, lines) => (x) => {
   if (!x.flag(WQ2.studyStart) || x.flag(WQ2.studyDone)) return N(plain);
   if (x.flag(STUDY_LOOKS[i])) return N(plain, '（もう、よく見た）');
-  return [...N(...lines), ['flag', STUDY_LOOKS[i]], ...N('（「ふしぎ」を、よく見た！）')];
+  return [...N(...lines), ['flag', STUDY_LOOKS[i]], ...N('（「不思議」を、よく見た！）')];
 };
-const studyO1 = studyLook(0, '木の根もとに、ありの巣のあなが開いている。', ['木の根もとから、ありが1れつになって、出たり入ったりしている。', '小さなかけらを、せっせと巣へ運んでいるみたいだ…。']);
+const studyO1 = studyLook(0, '木の根元に、ありの巣のあなが開いている。', ['木の根元から、ありが1れつになって、出たり入ったりしている。', '小さなかけらを、せっせと巣へ運んでいるみたいだ…。']);
 const studyO2 = studyLook(1, '家のかべを、アサガオのつるがのぼっている。', ['アサガオのつるが、ぼうに、ぐるぐると巻きついている。', 'きのうより、少しのびているみたいだ…。']);
-const studyO3 = studyLook(2, '守り星の石が、地面にかげを落としている。', ['守り星の石のかげが、地面にのびている。', 'お日さまが動くと、かげの長さも、少しずつかわっていく…。']);
+const studyO3 = studyLook(2, '守り星の石が、地面にかげを落としている。', ['守り星の石のかげが、地面にのびている。', 'お日様が動くと、かげの長さも、少しずつかわっていく…。']);
 
 // ───────────── 14. 竜守りの村の大岩 ─────────────
 const GONZA = '木こりのゴンザ';
-export const ROCK_HOW = ['思いきり、けとばす', '気をためて、両手でそっと持ち上げる', '気功波で、こなごなにふきとばす'];
+export const ROCK_HOW = ['思い切り、けとばす', '気をためて、両手でそっと持ち上げる', '気功波で、こなごなにふきとばす'];
 export const ROCK_HOW_ANSWER = 1;
-export const ROCK_WHERE = ['村の広場のまん中', '空高く、なげ上げる', '村の外の、だれも通らない谷の底に、そっと置く'];
+export const ROCK_WHERE = ['村の広場の真ん中', '空高く、なげ上げる', '村の外の、だれも通らない谷の底に、そっと置く'];
 export const ROCK_WHERE_ANSWER = 2;
 const rockTry = (pro) => {
   const back = [...N('大岩を、そっと元の場所におろした。'), ...S(pro.name, '村の人の話を、思い出そう…。')];
@@ -237,7 +237,7 @@ const rockTry = (pro) => {
         ['sfx', 'rumble'],
         ...N(`${pro.name}は、体じゅうに気をためた…！`, '金色の光が、ふわっと広がる。\n…大岩が、ゆっくりと持ち上がった！'),
         ['choice', '持ち上げた大岩を、どこに置く？', ROCK_WHERE, ROCK_WHERE.map((__, k) => (k !== ROCK_WHERE_ANSWER
-          ? [...S(pro.name, k === 0 ? '…いや、広場のまん中では、子どもたちが遊べなくなる。' : '…いや、空になげたら、いつか落ちてくる。あぶない！'), ...back]
+          ? [...S(pro.name, k === 0 ? '…いや、広場の真ん中では、子どもたちが遊べなくなる。' : '…いや、空になげたら、いつか落ちてくる。あぶない！'), ...back]
           : [
             ['fade', 'out'], ['sfx', 'wind'], ['wait', 700], ['flag', WQ2.rockLift], ['sync'], ['fade', 'in'],
             ...N(`${pro.name}は、大岩をかかえて、ひょいっと村の外へ…`, 'だれも通らない谷の底に、そうっと置いた。\n音ひとつ、立てなかった！'),
@@ -252,16 +252,16 @@ const rockHost = (x) => {
   if (!x.flag(WQ2_OPEN)) return S(GONZA, 'わしは、木こりのゴンザ。', '山の木を切って、村へ運ぶのが仕事じゃ。');
   if (x.flag(WQ2.rockLift)) {
     return [
-      ...S(GONZA, 'なんと…！あの大岩を、ひとりで…！', 'しかも、音も立てず、だれのじゃまにもならん所へ…。\n力だけでなく、心まで強い人じゃのう！'),
+      ...S(GONZA, 'なんと…！あの大岩を、一人で…！', 'しかも、音も立てず、だれの邪魔にもならん所へ…。\n力だけでなく、心まで強い人じゃのう！'),
       ['fade', 'out'], ['sfx', 'sparkle'], ['wait', 600], ['fade', 'in'],
       ...N('その時、空から、金色に光る雲が、ふわりとおりてきた…！'),
       ...S(GONZA, 'これは、竜守りの村に伝わる、金色の雲じゃ！\n強くて、やさしい人のところへ、おりてくるという…。'),
-      ...S(GONZA, 'それから、これは村からのお礼じゃ。\n山でほり出した、銀のかけらと、星の鉄じゃよ。'),
+      ...S(GONZA, 'それから、これは村からのお礼じゃ。\n山で掘り出した、銀のかけらと、星の鉄じゃよ。'),
       ...rewardSteps(Q.rock),
     ];
   }
   if (x.flag(WQ2.rockStart)) {
-    const left = [!x.flag(WQ2.rockLook) && '大岩のようすを見る', !all(x, ROCK_VOICES) && `村の人の話を聞く（今は${nOf(x, ROCK_VOICES)}人）`].filter(Boolean);
+    const left = [!x.flag(WQ2.rockLook) && '大岩の様子を見る', !all(x, ROCK_VOICES) && `村の人の話を聞く（今は${nOf(x, ROCK_VOICES)}人）`].filter(Boolean);
     if (left.length) return S(GONZA, `${left.join('・')}…。`, '大岩は、村の東のはしの小道じゃ。\n竜の像の守り人と、そり遊びの子どもにも、話を聞いておくれ。');
     return S(GONZA, 'みんなの話も、聞いてくれたな。', 'あとは、あの大岩を動かせる者が、いるかどうかじゃ…。\n大岩の前で、ためしてみておくれ。');
   }
@@ -271,7 +271,7 @@ const rockHost = (x) => {
     ...S(GONZA, 'あの道は、わしが山から木を運ぶ道。\n子どもたちの、そり遊びの坂へも続いておる。'),
     ...(pro ? S(GONZA, `…おまえさんの、その金色に光る気…\n${pro.name}は、サイヤ人じゃな？たのむ、力をかしてくれ！`) : S(GONZA, 'とてつもない力のある者でなければ、とても動かせん…。')),
     ...accept('大岩をどける手伝いをする？', [
-      ...S(GONZA, 'ありがたい！', 'まずは、大岩のようすを見てきておくれ。\nそれから、村の者にも話を聞いてくれんか。\nどこへ動かすかは、大事じゃからな。'),
+      ...S(GONZA, 'ありがたい！', 'まずは、大岩の様子を見てきておくれ。\nそれから、村の者にも話を聞いてくれんか。\nどこへ動かすかは、大事じゃからな。'),
     ], S(GONZA, 'そうか…。'), WQ2.rockStart),
   ];
 };
@@ -290,7 +290,7 @@ const rockBoulder = (x) => {
   };
   if (x.flag(WQ2.rockSnow)) return [...look, ...tail()];
   return [
-    ...N('大岩を調べようとすると…', '岩のかげの雪の中から、ゆきだるまんたちが、とび出してきた！'),
+    ...N('大岩を調べようとすると…', '岩のかげの雪の中から、ゆきだるまんたちが、飛び出してきた！'),
     ['showMon', 'snowman'],
     ['bgm', null],
     ['battle', 'fq_snowmen'],
@@ -315,14 +315,14 @@ const PIERRE = 'サーカスの団長ピエール';
 const CIRCUS_MON = ['サーカスのぷるりん', 'サーカスのこうもりん', 'サーカスのちびドラゴン'];
 export const CIRCUS_CARE_PLAN = [
   { look: ['ぷるりんは、ぐったりしている。\n体がかわいて、しわしわだ…。', 'まわりには、しょっぱい海の風がふいている…。'],
-    ask: 'ぷるりんに、何をしてあげる？', opts: ['しょっぱい海の水をかける', 'お日さまに当てて、かわかす', '井戸のきれいな水を、少しずつかける'], ans: 2,
-    miss: ['…いや、しょっぱい水では、よけいにかわいてしまう。', '…いや、お日さまに当てたら、もっとかわいてしまう。'], yes: '井戸のきれいな水を、少しずつ…。', done: 'ぷるりんは、ぷるんぷるん！\nつやつやの体で、元気にはねている！' },
+    ask: 'ぷるりんに、何をしてあげる？', opts: ['しょっぱい海の水をかける', 'お日様に当てて、かわかす', '井戸のきれいな水を、少しずつかける'], ans: 2,
+    miss: ['…いや、しょっぱい水では、よけいにかわいてしまう。', '…いや、お日様に当てたら、もっとかわいてしまう。'], yes: '井戸のきれいな水を、少しずつ…。', done: 'ぷるりんは、ぷるんぷるん！\nつやつやの体で、元気にはねている！' },
   { look: ['こうもりんは、昼間なのに、目をしょぼしょぼさせている。', 'あたりが明るすぎて、ねむれないみたいだ…。'],
     ask: 'こうもりんに、何をしてあげる？', opts: ['テントのおくを暗くして、ねかせてあげる', '大きな音で、起こしてあげる', 'えさを、たくさん食べさせる'], ans: 0,
-    miss: ['…いや、ねむいのに起こしたら、かわいそうだ。', '…いや、おなかがすいているわけでは、なさそうだ。'], yes: 'テントのおくを、暗くしてあげよう…。', done: 'こうもりんは、ぐっすりねむって…\n目がさめると、くるくる元気にとび回った！' },
+    miss: ['…いや、ねむいのに起こしたら、かわいそうだ。', '…いや、おなかがすいているわけでは、なさそうだ。'], yes: 'テントのおくを、暗くしてあげよう…。', done: 'こうもりんは、ぐっすりねむって…\n目がさめると、くるくる元気に飛び回った！' },
   { look: ['ちびドラゴンは、知らない人が多くて、ぶるぶるふるえている。', '近づくと、ぴゅっと、箱のかげにかくれてしまった…。'],
     ask: 'ちびドラゴンに、どうする？', opts: ['だっこして、つれてくる', 'しゃがんで目の高さを合わせ、やさしく声をかけて待つ', '大声で、名前をよぶ'], ans: 1,
-    miss: ['…いや、むりにだっこしたら、もっとこわがってしまう。', '…いや、大声を出したら、びっくりしてしまう。'], yes: 'しゃがんで、目の高さを合わせて…「だいじょうぶだよ」。', done: 'ちびドラゴンは、そっと出てきて…\nすりすりと、ほおをすりよせてきた！' },
+    miss: ['…いや、むりにだっこしたら、もっとこわがってしまう。', '…いや、大声を出したら、びっくりしてしまう。'], yes: 'しゃがんで、目の高さを合わせて…「大丈夫だよ」。', done: 'ちびドラゴンは、そっと出てきて…\nすりすりと、ほおをすりよせてきた！' },
 ];
 const circusMon = (i) => (x) => {
   const P = CIRCUS_CARE_PLAN[i];
@@ -335,28 +335,28 @@ const circusMon = (i) => (x) => {
   return [
     ...N(...P.look), ...seen,
     ['choice', P.ask, P.opts, P.opts.map((_, j) => (j !== P.ans
-      ? [...S(pro.name, P.miss[j < P.ans ? j : j - 1]), ...S(pro.name, 'もう一度、ようすを見て考えよう。')]
+      ? [...S(pro.name, P.miss[j < P.ans ? j : j - 1]), ...S(pro.name, 'もう一度、様子を見て考えよう。')]
       : [...S(pro.name, P.yes), ['flag', CIRCUS_CARE[i]], ['sfx', 'heal'], ...N(P.done),
         ['if', (c) => CIRCUS_CARE.every((f) => c.flag(f)), S(pro.name, 'これで、3びきとも元気になった！\n団長さんに知らせよう。'), []]]))],
   ];
 };
 const circusBoss = (x) => {
   const pro = proOf(x, Q.circus);
-  if (x.flag(WQ2.circusDone)) return S(PIERRE, 'あのショーのおかげで、カモメ港でも、サーカスが大人気です！', '魔物たちも、あなたのことが大すきですよ！');
+  if (x.flag(WQ2.circusDone)) return S(PIERRE, 'あのショーのおかげで、カモメ港でも、サーカスが大人気です！', '魔物たちも、あなたのことが大好きですよ！');
   if (!x.flag(WQ2_OPEN)) return S(PIERRE, 'ようこそ、旅の魔物サーカスへ！');
   if (x.flag(WQ2.circusStart)) {
     if (!all(x, CIRCUS_CARE)) {
       const n = cnt((k) => x.flag(k), CIRCUS_CARE);
-      return [...S(PIERRE, `元気になった魔物は、今${n}ひき。`, 'ぷるりん・こうもりん・ちびドラゴンのようすを、見てあげてください。'), ...(pro ? [] : N(`（${Q.circus.job}の人がいると、お世話のしかたが分かる）`))];
+      return [...S(PIERRE, `元気になった魔物は、今${n}ひき。`, 'ぷるりん・こうもりん・ちびドラゴンの様子を、見てあげてください。'), ...(pro ? [] : N(`（${Q.circus.job}の人がいると、お世話のしかたが分かる）`))];
     }
     return [
       ...S(PIERRE, 'みんな、元気いっぱい！\nさあ、今夜のショーの始まりです！'),
       ['fade', 'out'], ['bgm', 'festival'], ['wait', 700], ['fade', 'in'],
       ...N('すなはまに、港の人がたくさん集まった…。', 'ぷるりんの、ぷるぷる大ジャンプ！\nこうもりんの、くるくる空中ダンス！\nちびドラゴンの、ちっちゃな火の玉で、花火！'),
       ['sfx', 'sparkle'],
-      ...N('港じゅうから、大きなはく手と、わらい声！'),
+      ...N('港じゅうから、大きな拍手と、笑い声！'),
       ...S(PIERRE, '大成功です…！', '魔物の気持ちが分かると、魔物も、こんなに楽しそうなんですね。'),
-      ...S(pro ? pro.name : '{name}', '魔物にも、ひとりひとり、気持ちがあるんだ。\nよく見て、よりそってあげれば、ちゃんと伝わるよ。'),
+      ...S(pro ? pro.name : '{name}', '魔物にも、一人一人、気持ちがあるんだ。\nよく見て、よりそってあげれば、ちゃんと伝わるよ。'),
       ...S(PIERRE, 'これは、サーカスに代々伝わる、なかよしの金のすず。\n魔物と心を通わせる人に、ぴったりです！'),
       ...rewardSteps(Q.circus),
       ['bgm', 'resume'],
@@ -366,7 +366,7 @@ const circusBoss = (x) => {
     ...S(PIERRE, 'ようこそ！わたしは、旅の魔物サーカスの団長、ピエール。', 'ところが、カモメ港に着いてから、魔物たちが、すっかり元気をなくして…\n今夜のショーが、開けないのです。'),
     ...(pro ? S(PIERRE, `おや、${pro.name}さんは魔物使いですね！\n魔物の気持ちが分かる方だ！どうか、助けてください！`) : S(PIERRE, '魔物の気持ちが分かる人が、いてくれたら…。')),
     ...accept('魔物たちを、元気にする手伝いをする？', [
-      ...S(PIERRE, 'ありがとうございます！', 'ぷるりん・こうもりん・ちびドラゴンのようすを、見てあげてください。\nみんな、このすなはまにいます。'),
+      ...S(PIERRE, 'ありがとうございます！', 'ぷるりん・こうもりん・ちびドラゴンの様子を、見てあげてください。\nみんな、このすなはまにいます。'),
     ], S(PIERRE, 'そうですか…。'), WQ2.circusStart),
   ];
 };
@@ -378,12 +378,12 @@ export const OWARAI_NETA = [
   { boke: 'ハネノの町は雲の上やから、ベッドから落ちたら、雲の海まで、まっさかさまや〜！',
     ask: 'どうツッコむ？', opts: ['（何も言わずに、しばらく待つ）', '「落ちる前に、羽でとべるやろ！」', '「そんなことを言う人は、ばかだ」'], ans: 1,
     miss: ['…間があいて、お客さんが、しーんとしてしまった。', '…お客さんが、こまった顔をしている。人をばかにすると、笑えない。'] },
-  { boke: 'この前、雲わたあめを食べすぎて、体がふわふわ、うき上がってもうた！',
+  { boke: 'この前、雲わたあめを食べすぎて、体がふわふわ、浮き上がってもうた！',
     ask: 'どうツッコむ？', opts: ['「うくかい！それ、ただのおなかいっぱいや！」', '「…で、それがどうしたの？」', '「おもしろくないよ」'], ans: 0,
     miss: ['…お客さんが、首をかしげている。', '…相方を、しょんぼりさせてしまった。'] },
   { boke: 'ほな最後に、ハネノ名物、風の歌を歌います。\n♪ビュー、ビュー…ハックション！',
     ask: 'どうツッコむ？', opts: ['「くしゃみかい！」…と言って、10びょう待つ', '「つまらない」とおこる', '「歌ちゃうやん！くしゃみやん！かぜひいてんのは、相方のほうや！」'], ans: 2,
-    miss: ['…間があいて、さめてしまった。', '…ぶたいが、気まずい空気になってしまった。'] },
+    miss: ['…間があいて、さめてしまった。', '…舞台が、気まずい空気になってしまった。'] },
 ].map((P) => ({ ...P, pre: S(MAME, P.boke) }));
 const owaraiLive = (pro) => [
   ...N('最後のツッコミで、会場は、大ばくしょう！', 'お客さんが、おなかをかかえて笑っている！'),
@@ -391,34 +391,34 @@ const owaraiLive = (pro) => [
   ...S(MAMETA, '（客席から、紙をかかげている）\n「ゆうしょう、まちがいなしや！」'),
   ...N('…雲の上お笑い大会は、「ふわふわコンビ」の、ゆうしょう！'),
   ...S(MAME, 'あんたのツッコミ、さいこうやった！', 'すぐ・短く・やさしく。人をばかにせんでも、こんなに笑えるんやな！'),
-  ...S(pro.name, 'みんなが、にっこりできるのが、いちばんのお笑いだからね！'),
-  ...S(MAME, 'これは、ゆうしょうのしょう品の、おすそわけや！'),
+  ...S(pro.name, 'みんなが、にっこりできるのが、一番のお笑いだからね！'),
+  ...S(MAME, 'これは、ゆうしょうの賞品の、おすそわけや！'),
   ['takeItem', 'fq_neta_note', 1],
   ...rewardSteps(Q.owarai),
   ['bgm', 'resume'],
 ];
 const owaraiBoke = (x) => {
   const pro = proOf(x, Q.owarai);
-  if (x.flag(WQ2.owaraiDone)) return S(MAME, 'マメタの声も、すっかりもどったで！', 'また、いっしょにぶたいに立ってな！');
+  if (x.flag(WQ2.owaraiDone)) return S(MAME, 'マメタの声も、すっかりもどったで！', 'また、いっしょに舞台に立ってな！');
   if (!x.flag(WQ2_OPEN)) return S(MAME, 'まいど！ぼく、若手芸人のソラマメです！');
   if (x.flag(WQ2.owaraiStart)) {
     if (!x.has('fq_neta_note') || !all(x, OWARAI_VOICES)) {
       const left = [!x.has('fq_neta_note') && 'マメタのネタ帳', !all(x, OWARAI_VOICES) && `町の人の好きなお笑い（今は${nOf(x, OWARAI_VOICES)}人）`].filter(Boolean);
-      return S(MAME, `じゅんびは、あと少し！\n${left.join('・')}。`, 'マメタは、町の北西の宿屋の近くにおるで。');
+      return S(MAME, `準備は、あと少し！\n${left.join('・')}。`, 'マメタは、町の北西の宿屋の近くにおるで。');
     }
     if (!pro) return [...S(MAME, 'じゅんびは、ばっちりや！', 'でも…ツッコミ役の芸人さんが、おらんと…。'), ...need(Q.owarai)];
     return [
-      ...S(MAME, 'じゅんびは、ばっちりや！\nさあ、雲の上お笑い大会、ぶたいの始まりや！'),
+      ...S(MAME, '準備は、ばっちりや！\nさあ、雲の上お笑い大会、舞台の始まりや！'),
       ['fade', 'out'], ['bgm', 'festival'], ['wait', 600], ['fade', 'in'],
       ...S(MAME, 'どうも〜、ふわふわコンビです！'),
-      ...chain(x, pro, OWARAI_NETA, OWARAI_BOKE, [...S(MAME, 'うーん、いまいちやったな…。', 'マメタのネタ帳と、町の人の話を、思い出して！\nもう一回、ぶたいに立とう！'), ['bgm', 'resume']], owaraiLive(pro)),
+      ...chain(x, pro, OWARAI_NETA, OWARAI_BOKE, [...S(MAME, 'うーん、いまいちやったな…。', 'マメタのネタ帳と、町の人の話を、思い出して！\nもう一回、舞台に立とう！'), ['bgm', 'resume']], owaraiLive(pro)),
     ];
   }
   return [
     ...S(MAME, 'まいど！ぼくら、お笑いコンビ「ふわふわコンビ」。\nぼくは、ボケのソラマメです！'),
     ...S(MAME, '今夜は、雲の上お笑い大会。\nでも、相方のマメタが、かぜで声が出なくなってもうて…。'),
     ...(pro ? S(MAME, `あっ、${pro.name}さん、お笑い芸人やろ？\nツッコミ、たのめへん？`) : S(MAME, 'かわりにツッコんでくれる芸人さん、おらんかなあ…。')),
-    ...accept('お笑い大会のぶたいに、いっしょに立つ？', [
+    ...accept('お笑い大会の舞台に、いっしょに立つ？', [
       ...S(MAME, 'ほんま！？ありがとう！', 'まずは、マメタからネタ帳をあずかってきて。\n町の北西の、宿屋の近くにおるわ。'),
       ...S(MAME, 'それから、町の人が、どんなお笑いが好きか、聞いてきてくれる？'),
     ], S(MAME, 'そっかあ…。'), WQ2.owaraiStart),
@@ -427,7 +427,7 @@ const owaraiBoke = (x) => {
 const owaraiPartner = (x) => {
   if (x.flag(WQ2.owaraiDone)) return S(MAMETA, 'あー、あー。声、もどったで！', 'ほんま、ありがとうな！');
   if (!x.flag(WQ2.owaraiStart)) return [...N(`${MAMETA}は、マスクをして、ゴホゴホせきをしている。`), ...S(MAMETA, '（声が出ないみたいだ…）')];
-  if (x.has('fq_neta_note')) return [...N(`${MAMETA}が、紙に何か書いて見せてくれた。`), ...S(MAMETA, '「ツッコミは、すぐ・短く・やさしく！\nおうえんしてるで！」')];
+  if (x.has('fq_neta_note')) return [...N(`${MAMETA}が、紙に何か書いて見せてくれた。`), ...S(MAMETA, '「ツッコミは、すぐ・短く・やさしく！\n応援してるで！」')];
   return [
     ...N(`${MAMETA}は、声が出ないので、紙に書いて見せてくれた。`),
     ...S(MAMETA, '「ソラマメのこと、たのんだで！\nこれ、ぼくらのネタ帳や」'),
@@ -437,7 +437,7 @@ const owaraiPartner = (x) => {
   ];
 };
 const owaraiVoice = (i, who, lines, before) => (x) => {
-  if (x.flag(WQ2.owaraiDone)) return S(who, 'お笑い大会、さいこうだったね！', 'まだ、思い出し笑いしちゃう！');
+  if (x.flag(WQ2.owaraiDone)) return S(who, 'お笑い大会、最高だったね！', 'まだ、思い出し笑いしちゃう！');
   if (!x.flag(WQ2.owaraiStart)) return S(who, ...before);
   return [...S(who, ...lines), ['flag', OWARAI_VOICES[i]]];
 };
@@ -452,7 +452,7 @@ export const GAME_PLAN = [
     miss: ['…いや、それでは、もっとすぐにやられてしまう。', '…いや、それでは、遊ぶところがなくなってしまう。'], yes: '最初はやさしく。遊びながら、少しずつうまくなれるように！' },
   { ask: 'かべの中に入れてしまうバグは？', opts: ['「ひみつのわざ」として、そのままにする', 'ゲーム機を、たたいて直す', 'かべにぶつかるように直して、何度もためしに遊んでたしかめる'], ans: 2,
     miss: ['…いや、出られなくなる子が、かわいそうだ。', '…いや、たたいても、からくりは直らない。'], yes: 'かべにぶつかるように直して、何度もためしに遊んでたしかめよう！' },
-  { ask: 'ゴールしたら、どうする？', opts: ['花火と「おめでとう！」を出して、次のステージへ', '何も言わずに、最初にもどる', '画面を、まっ暗にする'], ans: 0,
+  { ask: 'ゴールしたら、どうする？', opts: ['花火と「おめでとう！」を出して、次のステージへ', '何も言わずに、最初にもどる', '画面を、真っ暗にする'], ans: 0,
     miss: ['…いや、それでは、がんばったかいがない。', '…いや、こわれたと思われてしまう。'], yes: 'ゴールしたら、花火と「おめでとう！」。\nがんばったら、ちゃんとほめてもらえるように！' },
 ];
 const gamePlay = (pro) => [
@@ -462,7 +462,7 @@ const gamePlay = (pro) => [
   ...S('ゲームずきの少年', 'ゴールしたら、花火が上がった！\nよーし、次のステージだ！'),
   ['sfx', 'sparkle'],
   ...S(GEAN, '子どもたちが、あんなに楽しそうに…！', 'むずかしければいい、というものではなかったんじゃな。'),
-  ...S(pro.name, '遊ぶ人の気持ちになって、何度もためしてみる。\nそれが、おもしろいゲームの、ひみつだよ！'),
+  ...S(pro.name, '遊ぶ人の気持ちになって、何度もためしてみる。\nそれが、おもしろいゲームの、秘密だよ！'),
   ...S(GEAN, 'これは、わしが作った、名人の金のコントローラー。\nおぬしのような名人に、使ってほしい！', 'それから、からくりの部品も、持っていっておくれ。'),
   ...rewardSteps(Q.game),
 ];
@@ -496,7 +496,7 @@ const gameMachine = (x) => {
   const play = N('遊んでみると…', '最初のステージから、敵がとても強くて、すぐにやられてしまった…。\nゴールしても、何もおこらない…。');
   if (x.flag(WQ2.gameBug)) return play;
   return [
-    ...N('遊んでみると…', '画面が、ガガガッとみだれて…\nゲームの中から、いたずらゴブリンが、とび出してきた！（バグだ！）'),
+    ...N('遊んでみると…', '画面が、ガガガッとみだれて…\nゲームの中から、いたずらゴブリンが、飛び出してきた！（バグだ！）'),
     ['showMon', 'goblin'],
     ['bgm', null],
     ['battle', 'fq_bug'],
@@ -513,8 +513,8 @@ const gameVoice = (i, who, lines, before) => (x) => {
   return [...S(who, ...lines), ['flag', GAME_VOICES[i]]];
 };
 const gameV1 = gameVoice(0, '港の男の子', ['最初のステージで、すぐやられちゃうんだ。', '何回やっても、ぜんぜん先に進めない！'], ['からくりゲーム、むずかしすぎるよ〜。']);
-const gameV2 = gameVoice(1, '港の女の子', ['かべの中に、入りこめちゃう所があるの。', '入ったら、出られなくなっちゃった…。'], ['ゲーム、こわれてるのかなあ。']);
-const gameV3 = gameVoice(2, 'ゲームずきの少年', ['がんばってゴールしても、何もおこらないんだ。', '「おめでとう」ぐらい、ほしいよね。'], ['ぼく、ゲームが大すき！']);
+const gameV2 = gameVoice(1, '港の女の子', ['かべの中に、入り込めちゃう所があるの。', '入ったら、出られなくなっちゃった…。'], ['ゲーム、こわれてるのかなあ。']);
+const gameV3 = gameVoice(2, 'ゲームずきの少年', ['がんばってゴールしても、何もおこらないんだ。', '「おめでとう」ぐらい、ほしいよね。'], ['ぼく、ゲームが大好き！']);
 
 // ───────────── クエストの 画面・地図の しるし（data/sidequests-family.js の familySubQuests に たす）─────────────
 export function workSubQuests2(c, f, has) {
@@ -524,15 +524,15 @@ export function workSubQuests2(c, f, has) {
   // 12. 星まつりの 天気
   if (f(WQ2.wxStart) && !f(WQ2.wxDone)) {
     const W = 'fq_wx_host';
-    if (cnt(f, WX_SIGNS) < 3) q('weather', { who: W, find: `fq_wx_v${firstMissing(f, WX_SIGNS) + 1}`, ready: false, text: `空のしるし ${cnt(f, WX_SIGNS)}/3`, hint: '雲見のおじいさん（北西）・風見の女の子（東）・言いつたえのおばあさん（西）に、空のしるしを聞こう。' });
-    else q('weather', { who: W, ready: true, text: 'アルデと星まつりの夜を決めよう', hint: `雲・風・言いつたえを思い出して、晴れる夜を決めよう。まちがえても、やり直せる。${jobHint('weather')}` });
+    if (cnt(f, WX_SIGNS) < 3) q('weather', { who: W, find: `fq_wx_v${firstMissing(f, WX_SIGNS) + 1}`, ready: false, text: `空のしるし ${cnt(f, WX_SIGNS)}/3`, hint: '雲見のおじいさん（北西）・風見の女の子（東）・言い伝えのおばあさん（西）に、空のしるしを聞こう。' });
+    else q('weather', { who: W, ready: true, text: 'アルデと星祭りの夜を決めよう', hint: `雲・風・言い伝えを思い出して、晴れる夜を決めよう。まちがえても、やり直せる。${jobHint('weather')}` });
   }
   // 13. 自由研究
   if (f(WQ2.studyStart) && !f(WQ2.studyDone)) {
     const W = 'fq_study_k1';
-    if (cnt(f, STUDY_KIDS) < 3) q('study', { who: W, find: `fq_study_k${firstMissing(f, STUDY_KIDS) + 1}`, ready: false, text: `子どもの「ふしぎ」 ${cnt(f, STUDY_KIDS)}/3`, hint: 'ホシフル村のミオとゲンに、ふしぎに思っていることを聞こう。' });
-    else if (cnt(f, STUDY_LOOKS) < 3) q('study', { who: W, find: `fq_study_o${firstMissing(f, STUDY_LOOKS) + 1}`, ready: false, text: `研究するものを見る ${cnt(f, STUDY_LOOKS)}/3`, hint: '木の根もとのあり・家のかべのアサガオ・守り星の石のかげを、よく見よう。' });
-    else q('study', { who: W, ready: true, text: 'ハルトと調べ方を決めよう', hint: `3人の「ふしぎ」の、調べ方を決めよう。まちがえても、やり直せる。${jobHint('study')}` });
+    if (cnt(f, STUDY_KIDS) < 3) q('study', { who: W, find: `fq_study_k${firstMissing(f, STUDY_KIDS) + 1}`, ready: false, text: `子どもの「不思議」 ${cnt(f, STUDY_KIDS)}/3`, hint: 'ホシフル村のミオとゲンに、不思議に思っていることを聞こう。' });
+    else if (cnt(f, STUDY_LOOKS) < 3) q('study', { who: W, find: `fq_study_o${firstMissing(f, STUDY_LOOKS) + 1}`, ready: false, text: `研究するものを見る ${cnt(f, STUDY_LOOKS)}/3`, hint: '木の根元のあり・家のかべのアサガオ・守り星の石のかげを、よく見よう。' });
+    else q('study', { who: W, ready: true, text: 'ハルトと調べ方を決めよう', hint: `3人の「不思議」の、調べ方を決めよう。まちがえても、やり直せる。${jobHint('study')}` });
   }
   // 14. 大岩
   if (f(WQ2.rockStart) && !f(WQ2.rockDone)) {
@@ -546,7 +546,7 @@ export function workSubQuests2(c, f, has) {
   if (f(WQ2.circusStart) && !f(WQ2.circusDone)) {
     const W = 'fq_circus_boss';
     const n = cnt(f, CIRCUS_CARE);
-    if (n < 3) q('circus', { who: W, find: `fq_circus_m${firstMissing(f, CIRCUS_CARE) + 1}`, ready: false, text: `魔物のお世話 ${n}/3`, hint: `ぷるりん・こうもりん・ちびドラゴンのようすを見て、お世話をしよう。${jobHint('circus')}` });
+    if (n < 3) q('circus', { who: W, find: `fq_circus_m${firstMissing(f, CIRCUS_CARE) + 1}`, ready: false, text: `魔物のお世話 ${n}/3`, hint: `ぷるりん・こうもりん・ちびドラゴンの様子を見て、お世話をしよう。${jobHint('circus')}` });
     else q('circus', { who: W, ready: true, text: '団長にショーを開いてもらおう', hint: '3びきとも元気になった。団長のピエールに知らせよう。' });
   }
   // 16. お笑い大会
@@ -554,7 +554,7 @@ export function workSubQuests2(c, f, has) {
     const W = 'fq_owarai_boke';
     if (!has('fq_neta_note')) q('owarai', { who: W, find: 'fq_owarai_partner', ready: false, text: 'マメタのネタ帳をあずかろう', hint: 'ハネノの町の北西の、ツッコミ芸人のマメタに会おう。' });
     else if (cnt(f, OWARAI_VOICES) < 3) q('owarai', { who: W, find: `fq_owarai_v${firstMissing(f, OWARAI_VOICES) + 1}`, ready: false, text: `町の人の好きなお笑い ${cnt(f, OWARAI_VOICES)}/3`, hint: 'ハネノの町の人に、どんなお笑いが好きか聞こう。' });
-    else q('owarai', { who: W, ready: true, text: 'ソラマメとぶたいに立とう', hint: `ネタ帳と町の人の話を思い出して、ツッコミをえらぼう。まちがえても、やり直せる。${jobHint('owarai')}` });
+    else q('owarai', { who: W, ready: true, text: 'ソラマメと舞台に立とう', hint: `ネタ帳と町の人の話を思い出して、ツッコミをえらぼう。まちがえても、やり直せる。${jobHint('owarai')}` });
   }
   // 17. からくりゲーム
   if (f(WQ2.gameStart) && !f(WQ2.gameDone)) {

@@ -1,8 +1,8 @@
 // 第2章の マップ（風の海・海鳴りの洞窟・嵐の塔）
-import { T, parseRows } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { buildSea, makeSeaZone, seaAreaName, seaSparkles, SEA_POS, PORT, ISLES, ISLETS } from './sea.js?v=d60d64b3ee65';
-import { SEA_CAVE_ROWS, TOWER_1F_ROWS, TOWER_2F_ROWS, TOWER_3F_ROWS } from './ch2-rows.js?v=d60d64b3ee65';
+import { T, parseRows } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { buildSea, makeSeaZone, seaAreaName, seaSparkles, SEA_POS, PORT, ISLES, ISLETS } from './sea.js?v=5fb965d8d3bd';
+import { SEA_CAVE_ROWS, TOWER_1F_ROWS, TOWER_2F_ROWS, TOWER_3F_ROWS } from './ch2-rows.js?v=5fb965d8d3bd';
 
 const P = (x, y) => [PORT.x + x, PORT.y + y];
 
@@ -18,15 +18,15 @@ const PORT_NPCS = [
   npc('port_inn', '宿屋のおかみ', P(24, 4), 'woman', 'port_inn'),
   npc('port_arms', '武器と防具の店', P(4, 13), 'merchant', 'port_arms'),
   npc('port_items', '道具屋', P(4, 3), 'girl', 'port_items'),
-  npc('port_priest', '神父さま', P(24, 14), 'priest', 'port_church'),
-  npc('old_sailor', '年よりの船乗り', P(22, 10), 'old_sailor', 'old_sailor', { wander: 1 }),
+  npc('port_priest', '神父様', P(24, 14), 'priest', 'port_church'),
+  npc('old_sailor', '年寄りの船乗り', P(22, 10), 'old_sailor', 'old_sailor', { wander: 1 }),
   npc('fisher', '漁師', P(4, 19), 'fisher', 'fisher'),
   npc('sailor', '船乗り', P(27, 18), 'sailor', 'sailor', { wander: 1 }),
   npc('port_kid', '港の子ども', P(9, 10), 'boy', 'port_kid', { wander: 2 }),
   npc('mina', 'ミナ', P(18, 7), 'mina', 'mina', { wander: 1 }),
   // 預かり所（道具屋の おく）と かじ屋（武器と防具の店の おく）
   npc('port_banker', '預かり所のおじさん', P(8, 3), 'banker_m', 'bank_port'),
-  npc('port_smith', 'かじ屋の弟子', P(9, 13), 'apprentice', 'forge_port'),
+  npc('port_smith', '鍛冶屋の弟子', P(9, 13), 'apprentice', 'forge_port'),
   // 風の祭壇に もどった 守り星
   npc('wind_star', '風の守り星', [PORT.x + 15.5, PORT.y + 2], 'windstone', 'wind_altar', { solid: false, show: { all: ['c2_clear'] } }),
 ];
@@ -49,7 +49,7 @@ const SEA_BOARDS = [
   [P(26, 17), 'church', '教会'],
   [P(16, 16), 'harbor', '港長の家'],
   [P(4, 7), 'bank', '預かり所'],
-  [P(5, 17), 'smith', 'かじ屋'],
+  [P(5, 17), 'smith', '鍛冶屋'],
 ].map(([[x, y], kind, name]) => ({ x, y, kind, name }));
 
 const SEA_CHESTS = [

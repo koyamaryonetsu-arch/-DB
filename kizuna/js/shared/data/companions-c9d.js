@@ -13,7 +13,7 @@ export const FRIENDS_C9D = {
     growth: { hp: 0.95, mp: 1.2, str: 0.8, def: 0.9, agi: 1.15, mag: 1.4, heal: 0.9 },
     learn: [[1, 'm_tackle'], [4, 'm9d_tw_bump'], [9, 'hoimi'], [14, 'm9d_tw_hum'], [20, 'm9d_tw_echo']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'こだまのふたご。仲間になると、名前をよぶと、ふたりで返事をしてくれる。',
+    note: 'こだまの双子。仲間になると、名前をよぶと、二人で返事をしてくれる。',
   },
   c9d_spider: {
     rate: 1 / 11, mix: ['material'], names: ['タニワタ', 'イトハシ', 'ブランコ', 'クモスケ'],
@@ -27,7 +27,7 @@ export const FRIENDS_C9D = {
     growth: { hp: 1.0, mp: 1.05, str: 0.9, def: 0.9, agi: 1.15, mag: 1.15, heal: 0.8 },
     learn: [[1, 'm_bite'], [4, 'm9d_mt_wing'], [9, 'hoimi'], [14, 'm9d_mt_dust'], [20, 'm9d_mt_light']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '星あかりのガ。仲間になると、夜のたき火のまわりを、くるくるまってくれる。',
+    note: '星明かりのガ。仲間になると、夜のたき火のまわりを、くるくるまってくれる。',
   },
   c9d_goat: {
     rate: 1 / 24, mix: ['slime'], names: ['カラン', 'ヤギベル', 'ツリバシ', 'ピョンタ'],

@@ -5,7 +5,7 @@
 export const PHANTOM_ABILITIES = {
   // ── あらしガラス ──
   m_gc_wing: {
-    name: '風のつばさ', kind: 'monster', mp: 6, target: 'enemies',
+    name: '風の翼', kind: 'monster', mp: 6, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [70, 84], thr: 99 }, cast: '{a}は、大きなつばさで、はげしい風をおこした！', anim: 'gc_wing',
     desc: '大きなつばさで風をおこして、敵みんなにダメージ。',
   },
@@ -42,7 +42,7 @@ export const PHANTOM_ABILITIES = {
   // ── かまいたち ──
   m_ww_cut: {
     name: '風のやいば', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7, hits: 3, random: true, element: 'wind' }, cast: '{a}は、つむじ風になって、走りぬけた！\n見えない風のやいばが、おそいかかる！', anim: 'ww_cut',
+    effect: { type: 'phys', mult: 0.7, hits: 3, random: true, element: 'wind' }, cast: '{a}は、つむじ風になって、走り抜けた！\n見えない風のやいばが、おそいかかる！', anim: 'ww_cut',
     desc: '風のやいばで、だれかを3回切りつける。',
   },
   m_ww_dance: {
@@ -93,7 +93,7 @@ export const PHANTOM_ABILITIES = {
   },
   m_bk_wall: {
     name: '炎のかべ', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [76, 90], thr: 99 }, cast: '{a}が剣をつき立てると、黒い炎のかべが、まわりをつつんだ！', anim: 'bk_wall',
+    effect: { type: 'magic', element: 'fire', base: [76, 90], thr: 99 }, cast: '{a}が剣を突き立てると、黒い炎のかべが、まわりをつつんだ！', anim: 'bk_wall',
     desc: '黒い炎のかべで、敵みんなにダメージ。',
   },
 
@@ -112,7 +112,7 @@ export const PHANTOM_ABILITIES = {
   m_mj_glow: {
     name: '鏡の光', kind: 'monster', target: 'self',
     effect: { type: 'reflect', kind: 'glow' }, cast: '{a}の体が、鏡のように光り始めた！', anim: 'mj_glow',
-    desc: '体が光る。次の番まで、呪文をはね返す。',
+    desc: '体が光る。次の番まで、呪文を跳ね返す。',
   },
 
   // ── 水かげの大へび ──
@@ -129,7 +129,7 @@ export const PHANTOM_ABILITIES = {
   m_ss_tide: {
     name: 'うずしお', kind: 'monster', mp: 6, target: 'enemies',
     effect: { type: 'magic', element: 'water', base: [70, 84], thr: 99 }, cast: '{a}は、水路の水を、うずまかせた！', anim: 'ss_tide',
-    desc: 'うずしおで、敵みんなにダメージ。',
+    desc: '渦潮で、敵みんなにダメージ。',
   },
 
   // ── あわの歌姫 ──
@@ -175,7 +175,7 @@ export const PHANTOM_ABILITIES = {
   m_ps_wall: {
     name: '風のかべ', kind: 'monster', target: 'self',
     effect: { type: 'psWall' }, cast: '{a}のまわりを、ごうごうとうなる風のかべが、かこんだ！', anim: 'ps_wall',
-    desc: '風のかべをまとう。その間は、物理の攻撃がはね返される。呪文と合体技はとどく。',
+    desc: '風のかべをまとう。その間は、物理の攻撃が跳ね返される。呪文と合体技はとどく。',
   },
   // 嵐の兵の まぼろし
   m_pss_slash: {
@@ -204,12 +204,12 @@ export const PHANTOM_ABILITIES = {
   m_pi_call: {
     name: 'かげ火をよぶ', kind: 'monster', target: 'self',
     effect: { type: 'piCall' }, cast: '{a}は、ぱちんと指をならした！', anim: 'pi_call',
-    desc: 'かげ火のまぼろしをよび出す。大炎のときに、すいこまれる。',
+    desc: 'かげ火のまぼろしを呼び出す。大炎のときに、すいこまれる。',
   },
   // 大炎の 前ぶれ → 次の 番に 大炎（のこっている かげ火を すいこむ ほど 強い。身を 守ると 半分）
   m_pi_inferno_charge: {
     name: '大炎をためる', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_pi_inferno' }, cast: '{a}は、炎のつばさを大きく広げた！\nかげ火たちが、つばさにひきよせられていく…！', anim: 'pi_inferno_charge',
+    effect: { type: 'telegraph', next: 'm_pi_inferno' }, cast: '{a}は、炎の翼を大きく広げた！\nかげ火たちが、翼にひきよせられていく…！', anim: 'pi_inferno_charge',
     desc: '次の番に「大炎」。のこっているかげ火をすいこんで強くなる。かげ火をたおし、身を守ろう。',
   },
   m_pi_inferno: {
@@ -232,8 +232,8 @@ export const PHANTOM_ABILITIES = {
   },
   m_pm_whirl: {
     name: 'うずしお', kind: 'monster', mp: 10, target: 'group',
-    effect: { type: 'magic', element: 'water', base: [140, 162], thr: 99 }, cast: '{a}は、広間の水をうずまかせた！\nうずしおが、みんなをのみこむ！', anim: 'pm_whirl',
-    desc: 'うずしおで、敵みんなにダメージ。',
+    effect: { type: 'magic', element: 'water', base: [140, 162], thr: 99 }, cast: '{a}は、広間の水をうずまかせた！\n渦潮が、みんなをのみこむ！', anim: 'pm_whirl',
+    desc: '渦潮で、敵みんなにダメージ。',
   },
   // 分身も 使う（まぼろしの 分身は ふつうの 攻撃と これだけ）
   m_pm_splash: {
@@ -254,12 +254,12 @@ export const PHANTOM_ABILITIES = {
   },
   // 水かさが いっぱい（castle.tide.max）: 2だんの 前ぶれ → 大波（身を 守ると 半分。大波の あと 水かさは 0 に もどる）
   m_pm_wave_charge: {
-    name: '大波の前ぶれ', kind: 'monster', target: 'self',
+    name: '大波の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'pmWave', stage: 1, next: 'm_pm_wave_build' }, cast: '水かさが、いっぱいになった…！\n水がうずをまいている…！', anim: 'pm_wave_charge',
     desc: '2つあとの番に「大波」。身を守ろう。',
   },
   m_pm_wave_build: {
-    name: '大波の前ぶれ', kind: 'monster', target: 'self',
+    name: '大波の前触れ', kind: 'monster', target: 'self',
     effect: { type: 'wave', stage: 2, next: 'm_pm_wave' }, cast: '{a}のまわりで、水のうずが、どんどん大きくなっていく…！', anim: 'pm_wave_charge',
     desc: '次の番に「大波」。身を守ろう。',
   },

@@ -11,7 +11,7 @@ export const FRIENDS_EARTH = {
     growth: { hp: 0.9, mp: 1.05, str: 0.9, def: 1.0, agi: 1.4, mag: 1.0, heal: 0.75 },
     learn: [[1, 'm_tackle'], [4, 'm_rs_root'], [8, 'hoimi'], [13, 'm_rs_rattle'], [19, 'behoimi']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: 'hat' },
-    note: '木の根から生まれた、小さな森のせいれい。頭をからから鳴らして、ついてくる。',
+    note: '木の根から生まれた、小さな森の精霊。頭をからから鳴らして、ついてくる。',
   },
   sky_guard: {
     rate: 1 / 18, names: ['マモル', 'ロボ', 'テツ', 'そらまる'],

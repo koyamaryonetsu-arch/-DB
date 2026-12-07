@@ -12,7 +12,7 @@ export const HIRA_R82B_ABILITIES = {
   hi_raijin_tsuki: sk('raijin_sword', {
     name: '雷神づき', kana: 'らいじんづき', mp: 9, target: 'enemy',
     effect: { type: 'phys', mult: 2.6, element: 'bolt', yb: 'fix', ignoreDef: 0.15 },
-    desc: '雷をまとって、いなずまのように敵1体をまっすぐつく。雷のダメージ。守りの固い敵にも少し効く。', cast: '{a}の雷神づき！', anim: 'r82b_bolt',
+    desc: '雷をまとって、稲妻のように敵1体をまっすぐつく。雷のダメージ。守りの固い敵にも少し効く。', cast: '{a}の雷神づき！', anim: 'r82b_bolt',
   }),
   // ヤイバ: 雷光斬りと せんぷう剣を 1つに
   hi_raikou_senpu: sk('yaiba', {

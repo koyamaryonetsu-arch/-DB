@@ -11,14 +11,14 @@
 // ※ 大きな くぼみに おちた 星の 名前は 出さない・だれの くぼみかも 書かない。「ながされた」は スピカの 問いと 石の 文字だけ（だれが・なぜは 書かない）。
 //   第1部・第2部の ひみつに ふれる せりふは 書かない。カイは 出さない。少年の わけは 書かない。もとの 作品の 名前・せりふは 使わない
 // ※ しずかな 山: はかばの 場面は せりふを 少なく、間を 取る（['wait', …]）。こわがりすぎない・かなしすぎない
-import { C9D, C9D_ACT3, C9D_MAP, C9D_BATTLE, C9D_BOSS_MON, C9D_MU_NAME, C9D_MUMU_NAME, C9D_TRACKS } from '../maps/c9d-flags.js?v=d60d64b3ee65';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=d60d64b3ee65';
-import { ALGOL_NAME, C9C_MAP } from '../maps/c9c-flags.js?v=d60d64b3ee65';
-import { C9D_POS, SHORE_DOOR9D } from '../maps/c9d-rows.js?v=d60d64b3ee65';
-import { C9D_SEEN } from '../maps/c9d.js?v=d60d64b3ee65';
-import { PEDESTALS9C, PED_MI } from '../maps/c9c.js?v=d60d64b3ee65';
-import { MONSTERS } from './monsters.js?v=d60d64b3ee65';
-import { mergeBossHints } from './boss-hints.js?v=d60d64b3ee65';
+import { C9D, C9D_ACT3, C9D_MAP, C9D_BATTLE, C9D_BOSS_MON, C9D_MU_NAME, C9D_MUMU_NAME, C9D_TRACKS } from '../maps/c9d-flags.js?v=5fb965d8d3bd';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=5fb965d8d3bd';
+import { ALGOL_NAME, C9C_MAP } from '../maps/c9c-flags.js?v=5fb965d8d3bd';
+import { C9D_POS, SHORE_DOOR9D } from '../maps/c9d-rows.js?v=5fb965d8d3bd';
+import { C9D_SEEN } from '../maps/c9d.js?v=5fb965d8d3bd';
+import { PEDESTALS9C, PED_MI } from '../maps/c9c.js?v=5fb965d8d3bd';
+import { MONSTERS } from './monsters.js?v=5fb965d8d3bd';
+import { mergeBossHints } from './boss-hints.js?v=5fb965d8d3bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -31,12 +31,12 @@ const GP = C9D_POS.c9d_grave;
 
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ）─────
 export const C9D_OBJ = {
-  start: 'ながれ星のくぼ地の、黄色い音の台を見に行こう',
+  start: '流れ星の窪地の、黄色い音の台を見に行こう',
   song1: 'ヒカリゴケの里の船着き場から、いかだでピラミッドの岸へ。岸の北（上）の、ひびきのとびらを調べよう',
-  door: 'ふたごの道：ひびきの石を2つ同時に鳴らして、橋をかけよう',
-  g2: 'ふたごの道2階：石を鳴らして橋をかけ、北の出口へ行こう',
-  grave: '星のはかばの、まん中へ行ってみよう',
-  mu: 'はかばのおくの、大きなくぼみを見に行こう',
+  door: '双子の道：ひびきの石を2つ同時に鳴らして、橋をかけよう',
+  g2: '双子の道2階：石を鳴らして橋をかけ、北の出口へ行こう',
+  grave: '星の墓場の、真ん中へ行ってみよう',
+  mu: '墓場のおくの、大きなくぼみを見に行こう',
   act4: '第3部　第2章へ（続きはアップデートで！）',
 };
 
@@ -95,7 +95,7 @@ const doorExamine = () => N('大きな石のとびらだ。\n左右の、ひび�
 // とびらが 開いた（world/c9d-steps.js の checkOpen が つづけて 見せる）
 function doorOpen() {
   return [
-    ...S(SP, '…開いた。\n向こうは、まっ暗…。でも、行かなきゃ。'),
+    ...S(SP, '…開いた。\n向こうは、真っ暗…。でも、行かなきゃ。'),
     ['flag', C9D.door], ['unflag', C9D_SEEN.door], ['sync'],
     ['objective', C9D_OBJ.door],
   ];
@@ -105,11 +105,11 @@ function doorOpen() {
 function g1Scene() {
   return [
     ...N('とびらの先は、深い谷の、ふちだった…。'),
-    ...S(SP, '…まっくら。\nでも、わたしの光、前より、少し広い。'),
+    ...S(SP, '…真っ暗。\nでも、わたしの光、前より、少し広い。'),
     ...S('ノクト', '道が、左と右に、分かれているな。\n…間は、深い谷だ。'),
     ...S('ノクト', '左右の道の、ひびきの石を、同時に鳴らせば、橋がかかるのだろう。'),
-    ...S(SP, '…わたしが、片方で歌う。\nわたしからはなれると、まっ暗だから…気をつけて。'),
-    ...N('（ひとりの時は、スピカを石にのこして、もう片方の石へ。\n「スピカをよぶ」で、いつでも、もどってきてくれる）'),
+    ...S(SP, '…わたしが、片方で歌う。\nわたしからはなれると、真っ暗だから…気をつけて。'),
+    ...N('（一人の時は、スピカを石にのこして、もう片方の石へ。\n「スピカをよぶ」で、いつでも、もどってきてくれる）'),
     ['flag', C9D_SEEN.g1], ['sync'],
   ];
 }
@@ -128,7 +128,7 @@ function open5() {
 function g2Scene() {
   return [
     ...N('2階に、上がった。\n冷たい風が、谷の下から、ふいてくる…。'),
-    ...S('ノクト', '左の道の、とちゅうの石が2つ。\nおくの石は…3つ、あるようだ。'),
+    ...S('ノクト', '左の道の、途中の石が2つ。\nおくの石は…3つ、あるようだ。'),
     ...S(SP, '…3つ？\n音さの音、20びょう、ひびくから…。'),
     ...S('ノクト', 'ひとつは、スピカ。\n残りの2つは、続けて鳴らせば、間に合う。…こだまの、ように。'),
     ['flag', C9D.g2], ['sync'],
@@ -175,8 +175,8 @@ const sleeperSteps = () => [
   ]],
 ];
 const hollowSteps = (x) => (x.flag(C9D.hollow)
-  ? N('いちばん大きなくぼみ。\n…中は、からっぽだ。')
-  : N('いちばん大きなくぼみだ。\n中は…からっぽ。'));
+  ? N('一番大きなくぼみ。\n…中は、からっぽだ。')
+  : N('一番大きなくぼみだ。\n中は…からっぽ。'));
 
 // ───── 6・7 あそびたい魔人 ─────
 function muScene() {
@@ -185,7 +185,7 @@ function muScene() {
   return [
     ['bgm', null],
     ['look', mx, my],
-    ...N('はかばの、まん中で…\nだれかが、楽しそうに、何かをならべている。'),
+    ...N('墓場の、真ん中で…\nだれかが、楽しそうに、何かをならべている。'),
     ['actor', 'candy1', { sprite: 'c9d_candy', x: mx - 2, y: my + 0.6, dir: 'down' }],
     ['actor', 'candy2', { sprite: 'c9d_candy', x: mx - 1, y: my + 1.2, dir: 'down' }],
     ['actor', 'candy3', { sprite: 'c9d_candy', x: mx + 1.2, y: my + 1, dir: 'down' }],
@@ -223,7 +223,7 @@ function answerScene() {
     ...N('♪――'),
     ['wait', 1400],
     ['sfx', 'sparkle'], ['flash'],
-    ...N('ねむる星たちが、いっせいに…\nかすかに、かすかに、光った。'),
+    ...N('ねむる星たちが、一斉に…\nかすかに、かすかに、光った。'),
     ['wait', 1200],
     ...S(MU, '…みんな、おきてたの？'),
     ...S(SP, '…ねむってても、聞こえてる。\n歌も、声も。'),
@@ -249,7 +249,7 @@ function hollowScene(act4End = C9D_OBJ.act4) {
   return [
     ['bgm', null],
     ['look', hx, hy],
-    ...N('はかばの、いちばんおく。\nひときわ大きな、くぼみがある。'),
+    ...N('墓場の、一番おく。\nひときわ大きな、くぼみがある。'),
     ['wait', 800],
     ...N('中には…何もない。\nからっぽの、くぼみ。'),
     ['wait', 900],
@@ -269,7 +269,7 @@ function hollowScene(act4End = C9D_OBJ.act4) {
     ['wait', 900],
     ['look', R.x + 0.5, R.y + 0.5],
     ['actor', 'algol_h', { sprite: 'algol', x: R.x + 0.5, y: R.y + 0.6, dir: 'down' }],
-    ...N('…遠くの、岩の上。\nひとりの少年が、だまって、こちらを見ていた。'),
+    ...N('…遠くの、岩の上。\n一人の少年が、だまって、こちらを見ていた。'),
     ['wait', 1400],
     ...S(ALGOL_NAME, '……。'),
     ['wait', 900],
@@ -284,8 +284,8 @@ function hollowScene(act4End = C9D_OBJ.act4) {
     ['fade', 'out'],
     ['teleport', 'c9a_crater', 12.5, 12.5, 'up'],
     ['fade', 'in'],
-    ...N('…ながれ星のくぼ地に、もどってきた。\n黄色い台が、やさしく、光っている。'),
-    ...S(SP, '…のこりの音、ぜんぶ、集めたら…\nきっと、わかる。'),
+    ...N('…流れ星の窪地に、もどってきた。\n黄色い台が、やさしく、光っている。'),
+    ...S(SP, '…のこりの音、全部、集めたら…\nきっと、わかる。'),
     ...S(SP, '…{name}と、いっしょに。'),
     ['flag', C9D.act4],
     ['unflag', C9D_SEEN.g1],
@@ -338,7 +338,7 @@ export const CH9D_OBJECTIVE_TARGETS = {
 // ───── 仲間会話（party-talk.js。「はなす」の ヒント。どれも 9字 いじょう）─────
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH9D_OBJECTIVE_TALK = {
-  [C9D_OBJ.start]: T4('くぼ地の、黄色い音の台を、見に行こう。', 'くぼ地へ行こうぜ！スピカが、何か言いたそうだ！',
+  [C9D_OBJ.start]: T4('窪地の、黄色い音の台を、見に行こう。', '窪地へ行こうぜ！スピカが、何か言いたそうだ！',
     'スピカさん、黄色い台が、気になるみたいですね。', 'きいろいだいを、みにいこう！'),
   [C9D_OBJ.song1]: T4('いかだで、ピラミッドの岸へ。岩のかべに、とびらがあるはずだ。', 'いかだに乗って、ピラミッドの岸だ！',
     'ヒカリゴケの里の船着き場から、いかだで行けますよ。', 'いかだで、きしへ、いこう！'),
@@ -346,9 +346,9 @@ export const CH9D_OBJECTIVE_TALK = {
     '光るこけをふむと、暗い道が、少し明るくなります。', 'いしを、いっしょに、ならそう！'),
   [C9D_OBJ.g2]: T4('おくの石は3つ。音さの音は、20びょう、ひびく。', '音さで、2つ続けて、鳴らせばいいんだな！',
     'スピカさんを1つめに。2つめと3つめは、続けて鳴らしましょう。', 'みっつの、いしを、ならそう！'),
-  [C9D_OBJ.grave]: T4('しずかな場所だ。まん中へ、行ってみよう。', 'まん中に、だれか、いるみたいだぞ！',
+  [C9D_OBJ.grave]: T4('しずかな場所だ。真ん中へ、行ってみよう。', '真ん中に、だれか、いるみたいだぞ！',
     'みんな、ねむっています。そっと、歩きましょう。', 'しずかに、まんなかへ、いこう！'),
-  [C9D_OBJ.mu]: T4('はかばの、いちばんおくへ。大きなくぼみがある。', 'おくの、大きなくぼみを、見に行こうぜ！',
+  [C9D_OBJ.mu]: T4('墓場の、一番おくへ。大きなくぼみがある。', 'おくの、大きなくぼみを、見に行こうぜ！',
     'スピカさんが、おくを、じっと見ています。', 'おおきな、くぼみを、みにいこう！'),
   [C9D_OBJ.act4]: T4('第1章は、ここまで。続きは、アップデートを待とう。', '次の星の音も、楽しみだな！',
     '第1章、おつかれさまでした。', 'つづきが、たのしみだね！'),

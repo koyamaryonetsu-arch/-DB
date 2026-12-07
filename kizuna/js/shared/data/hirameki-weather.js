@@ -18,7 +18,7 @@ export const HIRA_WEATHER_ABILITIES = {
   hi_tenkiame: sk('tenkou_tsukai', {
     name: '天気雨', kana: 'てんきあめ', mp: 20, target: 'allies', role: 'heal', weather: 'rain',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [95, 115], thr: 60 }, { type: 'mpHeal', base: [4, 6] }] },
-    desc: '晴れているのに、きらきら光る雨がふる。仲間全員のHPを大きく回復して、MPも少し回復する。', cast: '{a}「お日さまが出ているのに…雨？」', anim: 'heal2',
+    desc: '晴れているのに、きらきら光る雨がふる。仲間全員のHPを大きく回復して、MPも少し回復する。', cast: '{a}「お日様が出ているのに…雨？」', anim: 'heal2',
   }),
 };
 

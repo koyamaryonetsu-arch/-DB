@@ -25,7 +25,7 @@ export const MONSTERS_TOKEI = {
     race: 'material', size: 'm', hit: 'bash', region: 6,
     resist: { bolt: 1.35, fire: 0.8, ice: 0.9, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 120] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm6t_cg_roll' }, { w: 2, id: 'm6t_cg_spin', cond: 'notRecent:m6t_cg_spin' }, { w: 1, id: 'm6t_cg_lock', cond: 'notRecent:m6t_cg_lock' }],
-    desc: '顔のある大きな歯車。止まった時計塔の中を、ごろごろころがって、体あたりしてくる。雷がよく効く。',
+    desc: '顔のある大きな歯車。止まった時計塔の中を、ごろごろころがって、体当たりしてくる。雷がよく効く。',
   },
   // びっくりばねばこ: ふたが あくと、ばねの 先の ピエロが とび出す 箱
   spring_box: {
@@ -33,7 +33,7 @@ export const MONSTERS_TOKEI = {
     race: 'demon', size: 'm', hit: 'bash', region: 6,
     resist: { fire: 1.3, dark: 0.7, ice: 0.9, poison: 0.4, sleep: 0.4, confuse: 0.2 }, drops: { common: ['magic_water', 12], rare: ['seed_agi', 108] },
     actions: [{ w: 3, id: 'm6t_sb_punch' }, { w: 2, id: 'm6t_sb_jump', cond: 'notRecent:m6t_sb_jump' }, { w: 2, id: 'm6t_sb_scare', cond: 'notRecent:m6t_sb_scare' }, { w: 2, id: 'attack' }],
-    desc: 'ふたがあくと、ばねの先のピエロが、びよーんととび出す箱。おどかして、混乱させる。炎がよく効く。',
+    desc: 'ふたがあくと、ばねの先のピエロが、びよーんと飛び出す箱。おどかして、混乱させる。炎がよく効く。',
   },
   // キラー: 大砲から まっすぐ とんでくる 黒い 弾。目と うで（マリオの 敵）
   killer: {
@@ -41,7 +41,7 @@ export const MONSTERS_TOKEI = {
     race: 'material', size: 'm', flying: true, hit: 'bash', region: 6,
     resist: { ice: 1.3, fire: 0.6, blast: 0.7, wind: 0.9, poison: 0, sleep: 0, confuse: 0.3 }, drops: { common: ['jou_herb', 10], rare: ['seed_str', 108] },
     actions: [{ w: 3, id: 'm6t_kl_rush' }, { w: 2, id: 'attack' }, { w: 1, id: 'm6t_kl_call', cond: ['callHelp', 'notRecent:m6t_kl_call'] }],
-    desc: 'たいほうから、まっすぐとんでくる黒いたま。とっしんがとても強い。たいほうのあいずで、仲間のキラーをよぶ。氷がよく効く。',
+    desc: 'たいほうから、まっすぐとんでくる黒いたま。突進がとても強い。たいほうのあいずで、仲間のキラーをよぶ。氷がよく効く。',
   },
 
   // ── 時計塔 5階: カリヨン（中ボス。ゼンマイの 3番目の 家来。Lv65）──

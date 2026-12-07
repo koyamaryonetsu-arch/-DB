@@ -1,7 +1,7 @@
 // 第88回 G1班: YAIBA の 品（docs/plan-r88-anime-gear.md の 2-2。26こ）
 //   刃の 剣（木刀 → 雷神剣 → 竜神剣 → は王剣 の 生まれ変わり。R88_REBIRTH_YAIBA）・おに丸の 剣・七つの玉 ＋ 竜神の玉・ほかの 人の 品
 //   品の 形は items-r88-kit.js。作品の しくみ（fx・use・reach・orb・set）は shared/gear-r88.js
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=d60d64b3ee65';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=5fb965d8d3bd';
 
 const Y = { work: 'yaiba' };
 
@@ -19,7 +19,7 @@ const GEAR = {
   r88_orb_fire: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '炎の玉', orb: { el: 'fire' }, bonus: { str: 6 }, desc: '火の山で見つかった玉。つけると、武器のふつうの攻撃が炎になる。' },
   r88_orb_water: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '水の玉', fx: [{ k: 'res_fire', v: 6 }], bonus: { hp: 20 }, desc: '湖の底の岩にあった玉。水をあやつり、炎のダメージをへらす。' },
   r88_orb_ice: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '氷の玉', orb: { el: 'ice' }, bonus: { str: 6 }, desc: '北の大地で見つかった玉。つけると、武器のふつうの攻撃が氷になる。' },
-  r88_orb_dark: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '闇の玉', orb: { el: 'dark' }, bonus: { str: 6 }, desc: '玉屋でふつうに売られていた、ふしぎな黒い玉。つけると、武器のふつうの攻撃が闇になる。' },
+  r88_orb_dark: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '闇の玉', orb: { el: 'dark' }, bonus: { str: 6 }, desc: '玉屋でふつうに売られていた、不思議な黒い玉。つけると、武器のふつうの攻撃が闇になる。' },
   r88_orb_gold: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '金の玉', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 6 }, desc: 'たぬきの化け玉。つけると、化けて敵の攻撃をかわしやすくなる。' },
   r88_orb_big: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '大の玉', bonus: { hp: 80, str: 8, agi: -10 }, desc: '大仏の中にあった玉。体が大きくなってHPがとても上がるが、素早さが下がる。' },
   r88_orb_tou: { ...acc('mei'), ...Y, set: 'seven_orbs', name: '当の玉', bonus: { mag: 14, mp: 12 }, desc: 'しゃべる玉。ほかの玉のありかを知っているらしい。魔力が上がる。' },
@@ -27,14 +27,14 @@ const GEAR = {
   // ───── ほかの 人の 品 ─────
   r88_monohoshi: { ...weapon('spear', 'mei'), ...Y, name: '物ほしざお', reach: 'group', bonus: { agi: 4 }, look: 'lance', desc: '剣の名人が使った、とても長い魔剣。ふつうの攻撃が、同じ種類の敵みんなにとどく。' },
   r88_kikuichi: { ...weapon('sword', 'mei'), ...Y, name: 'きく一文字', fx: [{ k: 'crit', v: 6 }], bonus: { agi: 6 }, look: 'katana', desc: '天才剣士が、殿様の前の試合で使った名刀。会心の一撃が出やすい。' },
-  r88_niten: { ...weapon('dagger', 'mei'), ...Y, name: '二天一流の二刀', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'dirk', desc: '二刀流の剣ごうの、大小2本の刀。ふつうの攻撃のあと、ときどきもう1回切りつける。' },
+  r88_niten: { ...weapon('dagger', 'mei'), ...Y, name: '二天一流の二刀', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'dirk', desc: '二刀流の剣豪の、大小2本の刀。ふつうの攻撃のあと、ときどきもう1回切りつける。' },
   r88_shinai: { ...weapon('bat', 'fu3'), ...Y, name: '竹刀', fx: [{ k: 'crit', v: 4 }], look: 'bamboo', desc: '剣道のけいこに使う竹の刀。会心の一撃が出やすい。' },
   r88_eyepatch: { ...acc('fu3'), ...Y, name: '眼帯', fx: [{ k: 'crit', v: 4 }], bonus: { str: 4 }, desc: 'かた目の剣士の眼帯。ねらいがさだまって、会心の一撃が出やすい。' },
   r88_snake_spear: { ...weapon('spear', 'mei'), ...Y, name: 'へび神のほこ', fx: [{ k: 'poison', v: 6 }], bonus: { str: 4 }, look: 'trident', desc: 'へびの神の力をもつ、三つまたのほこ。ときどき敵を毒にする。' },
   r88_frog_axe: { ...weapon('axe', 'fu3'), ...Y, name: 'カエル男のオノ', fx: [{ k: 'chase', v: 4 }], look: 'axe', desc: 'のびる舌といっしょに使うオノ。ふつうの攻撃のあと、ときどきもう1回攻撃する。' },
   r88_saber: { ...weapon('sword', 'mei'), ...Y, name: '西洋サーベル', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'saber', desc: '空をとぶ速さで切りつける、細身の西洋の剣。ふつうの攻撃のあと、ときどきもう1回攻撃する。' },
-  r88_kanabo: { ...weapon('bat', 'fu3'), ...Y, name: '金棒', fx: [{ k: 'crit', v: 4 }], bonus: { str: 4 }, look: 'spiked', desc: '大男のおぼうさんがふり回す、鉄のこん棒。会心の一撃が出やすい。' },
-  r88_iron_kasa: { ...shield('fu3'), ...Y, name: '鉄のかさ', fx: [{ k: 'def', v: 4 }], look: 'round', desc: '大どろぼうが使った、鉄でできたかさ。開くとたてになる。' },
+  r88_kanabo: { ...weapon('bat', 'fu3'), ...Y, name: '金棒', fx: [{ k: 'crit', v: 4 }], bonus: { str: 4 }, look: 'spiked', desc: '大男のおぼうさんが振り回す、鉄のこん棒。会心の一撃が出やすい。' },
+  r88_iron_kasa: { ...shield('fu3'), ...Y, name: '鉄のかさ', fx: [{ k: 'def', v: 4 }], look: 'round', desc: '大泥棒が使った、鉄でできたかさ。開くとたてになる。' },
   r88_kusanagi: { ...weapon('sword', 'den'), ...Y, name: 'クサナギ', fx: [{ k: 'el_light', v: 6 }], bonus: { str: 18, agi: 10 }, look: 'holy', desc: '大きなへびのしっぽにあたる島の先で見つかった、神話の剣。ふつうの攻撃が光になる。' },
 };
 // 木刀は 店の 品の 強さ（★1）。まだ どの 店にも ならべない

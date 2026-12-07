@@ -20,14 +20,14 @@
 // ・自動の 仲間（酒場の 人）は、なぞ 3つの うち 1つに 正しく 答える・砂が 少なく なる 3回の うち 1回 ひっくり返す（AUTO_EVERY。番ごとでは なく できごとごと）
 //   家族の キャラの「オート」と 魔物の 仲間は しない（完全オートは 勝てない まま）
 // ・人数で 合わせる（few・solo・monK）は 第2幕の 大王と おなじ 数え方（battle-c9b.js の kingPeople。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { ANSWER, FLIP } from './data/abilities-c9c.js?v=d60d64b3ee65';
-import { EASY, HARD, riddleText, answerText } from './data/riddles-c9c.js?v=d60d64b3ee65';
-import { C9C_NAZOKAKE, C9C_HIKKURI } from './data/monsters-c9c.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { ANSWER, FLIP } from './data/abilities-c9c.js?v=5fb965d8d3bd';
+import { EASY, HARD, riddleText, answerText } from './data/riddles-c9c.js?v=5fb965d8d3bd';
+import { C9C_NAZOKAKE, C9C_HIKKURI } from './data/monsters-c9c.js?v=5fb965d8d3bd';
 // 第101回 R1班: 人数で 合わせる 数の えらび方（solo → bare → few）は 第1章 みんなで 同じ
-import { pickPeople } from './battle-c9a.js?v=d60d64b3ee65';
-import { someoneChooses } from './battle-c10a.js?v=d60d64b3ee65';
+import { pickPeople } from './battle-c9a.js?v=5fb965d8d3bd';
+import { someoneChooses } from './battle-c10a.js?v=5fb965d8d3bd';
 
 export { ANSWER, FLIP };
 export const RIDDLE = 'm9z_riddle';
@@ -119,7 +119,7 @@ function setupRiddle(b, m, lines) {
   lines.push(
     `${m.name}「…ここを通りたくば、わがなぞに答えよ。」`,
     `${m.name}「答えられぬ者は、通さぬ。」`,
-    rc.guard < 1 ? '（なぞが出たら「こたえる」で答えよう！正かいすると、守りが消える…！）' : '（なぞが出たら「こたえる」で答えてみよう！正かいすると、ナゾカケが考えこむ…！）',
+    rc.guard < 1 ? '（なぞが出たら「こたえる」で答えよう！正解すると、守りが消える…！）' : '（なぞが出たら「こたえる」で答えてみよう！正解すると、ナゾカケが考え込む…！）',
   );
 }
 
@@ -224,7 +224,7 @@ export function c9cEffect(b, c, a, eff, ev) {
     }
     case 'c9zTimeout': timeout(b, c, ev); return true;
     case 'c9zRest': {
-      ev.lines.push(`${c.name}は、天じょうで、目をとじて考えこんでいる…`);
+      ev.lines.push(`${c.name}は、天井で、目をとじて考え込んでいる…`);
       ev.c9zRest = { id: c.id };
       return true;
     }
@@ -255,7 +255,7 @@ function timeout(b, c, ev) {
   if (ans) ev.lines.push(`${c.name}「答えは『${ans}』だ。」`);
   // 第110回 M班: timeout.mult 0 … 石の雨は ふらない（答えを 言って、次の なぞ）
   if (rc.timeout.mult > 0) {
-    ev.lines.push('天じょうから、石の雨がふってきた！');
+    ev.lines.push('天井から、石の雨がふってきた！');
     for (const t of targets) b.physHit(c, t, { mult: rc.timeout.mult * rc.timeoutK, acc: 9 }, ev, 'phys');
   } else ev.fx = { type: 'ability', anim: 'c9z_timeout', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.c9zTimeout = { id: c.id, answer: ans };
@@ -289,7 +289,7 @@ function answer(b, c, ev) {
     z.rest = riddleConf(n, b).rest;
     z.left = riddleConf(n, b).every;
     if (n.telegraph === TIMEOUT) n.telegraph = null;
-    ev.lines.push(`${n.name}「…むむっ。」`, riddleConf(n, b).guard < 1 ? 'なぞの守りが、消えた！今のうちだ！' : `${n.name}は、考えこんでいる…！今のうちだ！`);
+    ev.lines.push(`${n.name}「…むむっ。」`, riddleConf(n, b).guard < 1 ? 'なぞの守りが、消えた！今のうちだ！' : `${n.name}は、考え込んでいる…！今のうちだ！`);
     ev.fx = { type: 'ability', anim: 'c9c_answer', actor: c.id, targets: [c.id], side: 'ally' };
   } else {
     z.wrongs++;
@@ -363,7 +363,7 @@ function empty(b, c, ev) {
   if (!s) return;
   s.boomReady = true;
   s.grains = 0;
-  ev.lines.push('砂が、落ちきった！', `${TRIO9C.boss}「うそっ！もう！？」`, '（次に、メカが大ばくはつする…！「ひっくり返す」か「防御」で、そなえよう！）');
+  ev.lines.push('砂が、落ちきった！', `${TRIO9C.boss}「うそっ！もう！？」`, '（次に、メカが大爆発する…！「ひっくり返す」か「防御」で、そなえよう！）');
   ev.c9sEmpty = { id: c.id };
   ev.warn = true;
 }
@@ -487,7 +487,7 @@ export function c9cDamage(b, c, t, dmg, info, ev) {
 export function c9cKill(b, t, ev) {
   if (t?.c9z && ev) {
     clearRiddle(t);
-    post(ev).push(`${t.name}「…よくぞ。上へ行け。さかさの歌が、とびらを開く。」`, `${t.name}は、しずかに、天じょうの石にもどっていった…。`);
+    post(ev).push(`${t.name}「…よくぞ。上へ行け。さかさの歌が、とびらを開く。」`, `${t.name}は、しずかに、天井の石にもどっていった…。`);
     ev.c9zDown = { id: t.id };
   }
   if (t?.c9s && ev) {
@@ -497,7 +497,7 @@ export function c9cKill(b, t, ev) {
       `${TRIO9C.boss}「ちょっと${TRIO9C.mecha}！なんとかしなさいよ！」`,
       `${TRIO9C.mecha}「もう、さかさまで、むりでございマ〜ス！」`,
       `${TRIO9C.power}「にげるだっぺ〜！」`,
-      'ホシドロ一味は、メカからとび出して、すたこらにげていった…',
+      'ホシドロ一味は、メカから飛び出して、すたこらにげていった…',
     );
     ev.c9sDown = { id: t.id };
   }

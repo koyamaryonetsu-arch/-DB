@@ -42,7 +42,7 @@ export const MONSTERS_CH5 = {
     race: 'spirit', size: 's', flying: true,
     resist: { wind: 0.2, ice: 1.3, fire: 0.8, poison: 0, sleep: 0.4, confuse: 0.6 }, drops: { common: ['herb', 5], rare: ['seed_agi', 120] },
     actions: [{ w: 3, id: 'm_tower_gust', cond: 'notRecent:m_tower_gust' }, { w: 3, id: 'm_wind_cut' }, { w: 2, id: 'attack' }, { w: 1, id: 'piorimu', cond: 'notRecent:piorimu' }],
-    desc: '星の塔のかいだんを、下から上へふきあがるつむじ風。風のやいばをとばしてくる。氷がよく効く。',
+    desc: '星の塔の階段を、下から上へふきあがるつむじ風。風のやいばをとばしてくる。氷がよく効く。',
   },
 
   // ── 5〜8階（星空）──
@@ -70,7 +70,7 @@ export const MONSTERS_CH5 = {
     race: 'demon', size: 's', flying: true,
     resist: { light: 0.5, dark: 1.3, blast: 1.2, poison: 0.4, sleep: 0.5, confuse: 0.5, blind: 0 }, drops: { common: ['star_shard', 24], rare: ['seed_mag', 144] },
     actions: [{ w: 3, id: 'm_eye_beam' }, { w: 2, id: 'm_glare', cond: 'notRecent:m_glare' }, { w: 1, id: 'm_eye_seal', cond: 'notRecent:m_eye_seal' }, { w: 2, id: 'attack' }],
-    desc: '星の番人アルゴスの目からこぼれた、と言われる目玉の魔物。目から光線を出し、呪文を見やぶってふうじる。闇がよく効く。',
+    desc: '星の番人アルゴスの目からこぼれた、と言われる目玉の魔物。目から光線を出し、呪文を見破ってふうじる。闇がよく効く。',
   },
 
   // ── ボス（8階・塔の てっぺん）──
@@ -89,9 +89,9 @@ export const MONSTERS_CH5 = {
     ],
     phases: [
       { hpBelow: 0.45, msg: ['アルゴスの3つの目が、すべて大きく開いた！', '（これからは、2人の行動を同時に読んでくる…！）'] },
-      { hpBelow: 0.25, msg: ['アルゴスの体の星もようが、赤くかがやいた！', 'アルゴスの攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_argos_meteor', cond: 'notRecent:m_argos_meteor' }] },
+      { hpBelow: 0.25, msg: ['アルゴスの体の星模様が、赤くかがやいた！', 'アルゴスの攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_argos_meteor', cond: 'notRecent:m_argos_meteor' }] },
     ],
-    desc: '星の塔のてっぺんで「天のとばり」を守る、星の番人。3つの目で、次にだれが何をするかを見通す。目にじっと見られたら、読まれた種類（攻撃・呪文・回復・防御）とはちがう行動をしよう。目に星の光が集まったら「星のさばき」の前ぶれ。身を守ろう。雷がよく効き、光はほとんど効かない。',
+    desc: '星の塔のてっぺんで「天のとばり」を守る、星の番人。3つの目で、次にだれが何をするかを見通す。目にじっと見られたら、読まれた種類（攻撃・呪文・回復・防御）とはちがう行動をしよう。目に星の光が集まったら「星のさばき」の前触れ。身を守ろう。雷がよく効き、光はほとんど効かない。',
   },
 };
 

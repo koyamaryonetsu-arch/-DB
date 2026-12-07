@@ -14,7 +14,7 @@ const STATUS_ALL = ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'
 export const JOB8_ABILITIES = {
   // ───────────── るろうに剣士（基本職） ─────────────
   rr_battou: {
-    name: 'ばっ刀術', kana: 'ばっとうじゅつ', kind: 'skill', job: 'rurouni', mp: 2, target: 'enemy',
+    name: '抜刀術', kana: 'ばっとうじゅつ', kind: 'skill', job: 'rurouni', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.5, critBonus: 0.1 },
     desc: 'さやから目にもとまらぬ速さで刀をぬき、敵1体を打つ。会心が少し出やすい。', cast: '{a}は、目にもとまらぬ速さで刀をぬいた！', anim: 'slash_fast',
   },
@@ -26,12 +26,12 @@ export const JOB8_ABILITIES = {
   rr_doryu: {
     name: '土竜閃', kana: 'どりゅうせん', kind: 'skill', job: 'rurouni', mp: 5, target: 'enemies',
     effect: { type: 'phys', mult: 0.85 },
-    desc: '刀で地面を打ちくだき、飛びちる石つぶてで、敵全体を打つ。', cast: '{a}の飛天御剣流！土竜閃！', anim: 'quake',
+    desc: '刀で地面を打ち砕き、飛びちる石つぶてで、敵全体を打つ。', cast: '{a}の飛天御剣流！土竜閃！', anim: 'quake',
   },
   rr_ryukan: {
     name: '竜巻閃', kana: 'りゅうかんせん', kind: 'skill', job: 'rurouni', mp: 6, target: 'enemy',
     effect: { type: 'phys', mult: 2.0 },
-    desc: '体をくるりと回して敵の後ろへ回りこみ、回るいきおいのまま、敵1体を打つ。', cast: '{a}の飛天御剣流！竜巻閃！', anim: 'wind2',
+    desc: '体をくるりと回して敵の後ろへ回り込み、回るいきおいのまま、敵1体を打つ。', cast: '{a}の飛天御剣流！竜巻閃！', anim: 'wind2',
   },
   rr_sentaku: {
     name: 'おせんたくでござる', kana: 'おせんたくでござる', kind: 'skill', job: 'rurouni', mp: 7, target: 'allies', role: 'heal',
@@ -58,7 +58,7 @@ export const JOB8_ABILITIES = {
   htk_soryu: {
     name: 'そう竜閃', kana: 'そうりゅうせん', kind: 'skill', job: 'hitokiri', mp: 6, target: 'enemy',
     effect: { type: 'phys', mult: 1.15, hits: 2 },
-    desc: 'ばっ刀の一太刀のあとに、さやでもう一げき。敵1体を2回打つ。', cast: '{a}の飛天御剣流！そう竜閃！', anim: 'slash_fast',
+    desc: '抜刀の一太刀のあとに、さやでもう一撃。敵1体を2回打つ。', cast: '{a}の飛天御剣流！そう竜閃！', anim: 'slash_fast',
   },
   htk_yamiyo: {
     name: '闇夜の太刀', kana: 'やみよのたち', kind: 'skill', job: 'hitokiri', mp: 10, target: 'enemies',
@@ -101,7 +101,7 @@ export const JOB8_ABILITIES = {
   hm_ocha: {
     name: 'お茶にするでござる', kana: 'おちゃにするでござる', kind: 'skill', job: 'himura', mp: 14, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [90, 110], thr: 50 }, { type: 'mpHeal', base: [3, 5] }] },
-    desc: 'ひと休みして、みんなで、あったかいお茶を飲む。仲間全員のHPを回復して、MPも少し回復する。', cast: '{a}「まずは、お茶にするでござるよ」', anim: 'heal2',
+    desc: '一休みして、みんなで、あったかいお茶を飲む。仲間全員のHPを回復して、MPも少し回復する。', cast: '{a}「まずは、お茶にするでござるよ」', anim: 'heal2',
   },
   hm_tsumuji: {
     name: '竜巻閃・旋', kana: 'りゅうかんせんつむじ', kind: 'skill', job: 'himura', mp: 16, target: 'enemies',
@@ -133,7 +133,7 @@ export const JOB8_ABILITIES = {
   ht_ikiyou: {
     name: '生きようとする心', kana: 'いきようとするこころ', kind: 'skill', job: 'hiten', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [110, 135], thr: 50 }, { type: 'buff', stat: 'atk', mult: 1.35, dur: 40 }] },
-    desc: '生きようとする心が、何よりも強い力になる。仲間全員のHPを回復して、攻撃力も上がる。', cast: '{a}「生きようとする心こそが、いちばん強い力だ」', anim: 'heal2',
+    desc: '生きようとする心が、何よりも強い力になる。仲間全員のHPを回復して、攻撃力も上がる。', cast: '{a}「生きようとする心こそが、一番強い力だ」', anim: 'heal2',
   },
   ht_yomi: {
     name: '先を読む目', kana: 'さきをよむめ', kind: 'skill', job: 'hiten', mp: 14, target: 'enemies', role: 'sup',
@@ -149,6 +149,6 @@ export const JOB8_ABILITIES = {
   hiten_sig: {
     name: '天かける竜のひらめき', kana: 'あまかけるりゅうのひらめき', kind: 'skill', job: 'hiten', mp: 36, target: 'enemies',
     effect: { type: 'phys', mult: 1.6, hits: 2, critBonus: 0.2, ignoreDef: 0.2 },
-    desc: '飛天御剣流のおく義。神速をこえるばっ刀で真空を生み、すいよせた敵全体を2回切る。守りの固い敵にも効き、会心も出やすい。', cast: '{a}の飛天御剣流、おく義！天かける竜のひらめき！', anim: 'hiten_sig',
+    desc: '飛天御剣流の奥義。神速をこえる抜刀で真空を生み、すいよせた敵全体を2回切る。守りの固い敵にも効き、会心も出やすい。', cast: '{a}の飛天御剣流、奥義！天かける竜のひらめき！', anim: 'hiten_sig',
   },
 };

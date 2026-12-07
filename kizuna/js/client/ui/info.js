@@ -1,24 +1,24 @@
 // せつめい文を つくる
-import { ITEMS, SLOT_NAMES, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=d60d64b3ee65';
-import { abilityTypeText } from '../../shared/data/abilities.js?v=d60d64b3ee65';
-import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=d60d64b3ee65';
-import { JOBS, ALL_JOBS } from '../../shared/data/jobs.js?v=d60d64b3ee65';
-import { jobLabel } from '../../shared/job-label.js?v=d60d64b3ee65';
-import { MONSTERS } from '../../shared/data/monsters.js?v=d60d64b3ee65';
-import { MONSTER_FRIENDS } from '../../shared/data/companions.js?v=d60d64b3ee65';
-import { computeStats, canEquip, canEquipChar, canEquipMonster, monsterGear, penaltyFor, mpCost, comboJobNames, comboAllowed, jobPower } from '../../shared/stats.js?v=d60d64b3ee65';
-import { attackReach } from '../../shared/battle.js?v=d60d64b3ee65';
-import { maxPlus } from '../../shared/data/forge.js?v=d60d64b3ee65';
-import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=d60d64b3ee65';
-import { perkText } from '../../shared/data/items-r31.js?v=d60d64b3ee65';
-import { BUFF_MARKS } from '../../shared/buff-acts.js?v=d60d64b3ee65';
-import { starsOf, isShopItem, rareWhereText, traitText } from '../../shared/data/rare-loot.js?v=d60d64b3ee65';
+import { ITEMS, SLOT_NAMES, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=5fb965d8d3bd';
+import { abilityTypeText } from '../../shared/data/abilities.js?v=5fb965d8d3bd';
+import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=5fb965d8d3bd';
+import { JOBS, ALL_JOBS } from '../../shared/data/jobs.js?v=5fb965d8d3bd';
+import { jobLabel } from '../../shared/job-label.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../../shared/data/monsters.js?v=5fb965d8d3bd';
+import { MONSTER_FRIENDS } from '../../shared/data/companions.js?v=5fb965d8d3bd';
+import { computeStats, canEquip, canEquipChar, canEquipMonster, monsterGear, penaltyFor, mpCost, comboJobNames, comboAllowed, jobPower } from '../../shared/stats.js?v=5fb965d8d3bd';
+import { attackReach } from '../../shared/battle.js?v=5fb965d8d3bd';
+import { maxPlus } from '../../shared/data/forge.js?v=5fb965d8d3bd';
+import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=5fb965d8d3bd';
+import { perkText } from '../../shared/data/items-r31.js?v=5fb965d8d3bd';
+import { BUFF_MARKS } from '../../shared/buff-acts.js?v=5fb965d8d3bd';
+import { starsOf, isShopItem, rareWhereText, traitText } from '../../shared/data/rare-loot.js?v=5fb965d8d3bd';
 // 第76回: もとの 強さ（きたえる 前の 装備。shared/gear-base.js）
-import { GEAR_STAT_LABELS, gearOwn, gearBaseId } from '../../shared/gear-base.js?v=d60d64b3ee65';
+import { GEAR_STAT_LABELS, gearOwn, gearBaseId } from '../../shared/gear-base.js?v=5fb965d8d3bd';
 // 第88回: 作品の 品の せつめい（作品の力・使う・そろい・玉・とどく 広さ。shared/gear-r88-view.js）
-import { r88DetailLines, r88ReachText, r88Parts } from '../../shared/gear-r88-view.js?v=d60d64b3ee65';
+import { r88DetailLines, r88ReachText, r88Parts } from '../../shared/gear-r88-view.js?v=5fb965d8d3bd';
 // 第96回: れん金の 効果（装備の 紹介の「効果」）
-import { fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=d60d64b3ee65';
+import { fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=5fb965d8d3bd';
 
 const TARGET_NAMES = { enemy: '敵1体', group: '敵1グループ', enemies: '敵全体', ally: '味方1人', allies: '味方全員', self: '自分', deadAlly: '死んだ味方', deadAllies: '死んだ味方全員' };
 // 技の リストに つける みじかい しるし（1体・1人・自分は つけない）。a: 技（または 相手の しゅるい）
@@ -120,12 +120,12 @@ export function itemDetail(id, mons = null, who = null) {
   const w = whoCanEquip(id, mons, who);
   if (w) lines.push(w);
   // ふしぎなかじ
-  if (it.plus) lines.push(`ふしぎなかじで${it.plus}回きたえてある（+${it.plus}）`);
+  if (it.plus) lines.push(`不思議な鍛冶で${it.plus}回きたえてある（+${it.plus}）`);
   // きたえられる 回数（ランクで きまる。data/forge.js の maxPlus）。店で 買える 品（★1）は きたえられない（第35回）
   const top = maxPlus(id);
-  if (top && (it.plus || 0) < top) lines.push(`ふしぎなかじで+${top}まできたえられる`);
+  if (top && (it.plus || 0) < top) lines.push(`不思議な鍛冶で+${top}まできたえられる`);
   else if (!top && isShopItem(id) && ['weapon', 'armor', 'shield', 'head'].includes(it.type)) lines.push('店の品（★1）なので、きたえられない');
-  if (it.type === 'mat') lines.push('ふしぎなかじの素材（ルミナの町・カモメ港のかじ屋で使う）');
+  if (it.type === 'mat') lines.push('不思議な鍛冶の素材（ルミナの町・カモメ港の鍛冶屋で使う）');
   return lines.filter(Boolean).join('\n');
 }
 
@@ -169,7 +169,7 @@ export function gearSummary(id, { char = null, mons = null, who = null, can = nu
   const r88 = r88Parts(id, who || char);
   fx.push(...r88.fx);
   const alc = char ? fxShort(fxListOf(char, id)) : '';
-  if (alc) fx.push(`れん金：${alc}`);
+  if (alc) fx.push(`錬金：${alc}`);
   // くわしい 文（今までの 紹介。ものがたりの 文が 先）
   const more = [it.desc || ''];
   const b = gearBaseId(id);
@@ -180,9 +180,9 @@ export function gearSummary(id, { char = null, mons = null, who = null, can = nu
   more.push(...r88.more);
   const w = whoCanEquip(id, mons, who);
   if (w) more.push(w);
-  if (it.plus) more.push(`ふしぎなかじで${it.plus}回きたえてある（+${it.plus}）`);
+  if (it.plus) more.push(`不思議な鍛冶で${it.plus}回きたえてある（+${it.plus}）`);
   const top = maxPlus(id);
-  if (top && (it.plus || 0) < top) more.push(`ふしぎなかじで+${top}まできたえられる`);
+  if (top && (it.plus || 0) < top) more.push(`不思議な鍛冶で+${top}まできたえられる`);
   else if (!top && isShopItem(id) && ['weapon', 'armor', 'shield', 'head'].includes(it.type)) more.push('店の品（★1）なので、きたえられない');
   return { stats, rank, cat, can: canText, fx, more: more.filter(Boolean) };
 }
@@ -296,7 +296,7 @@ export function abilityDetail(id, char, { brief = false } = {}) {
     const jp = char ? jobPower(char, id) : 1;
     // 上位の 技（data/skill-ups.js）は もとの 技の 職業レベルの 威力を うけつぐ
     const base = abilityFor(SKILL_UPS[id], char);
-    if (jp > 1) lines.push(`${jobLabel(a.job, char)}Lv${char.jobs?.[a.job]?.lv || 1}：威力+${Math.round((jp - 1) * 100)}%${base ? `（${base.name}の上位の技。もとの技の強さを受けつぐ）` : ''}`);
+    if (jp > 1) lines.push(`${jobLabel(a.job, char)}Lv${char.jobs?.[a.job]?.lv || 1}：威力+${Math.round((jp - 1) * 100)}%${base ? `（${base.name}の上位の技。もとの技の強さを受け継ぐ）` : ''}`);
   }
   if (a.weapon === 'blade') lines.push('剣・短剣・オノが必要');
   if (a.weapon === 'fist') lines.push('ツメか素手で使う');

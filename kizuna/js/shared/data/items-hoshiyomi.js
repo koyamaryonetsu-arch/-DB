@@ -31,7 +31,7 @@ const SHOP = {
   hoshi_sword: { ...W('sword', 0), name: '星読みの剣', price: 9400, desc: '星読みの里で打たれた剣。刀身に、小さな星座がきざまれている。' },
   ryusei_axe: { ...W('axe', 0), name: '流星のオノ', bonus: { agi: -3 }, price: 9900, desc: '流れ星のように、ふり下ろすと光のすじを引く大きなオノ。' },
   stardust_dagger: { ...W('dagger', 0), name: '星くずの短剣', bonus: { agi: 8 }, price: 7000, desc: '星くずをまぜてきたえた、軽い短剣。' },
-  polaris_spear: { ...W('spear', 0), name: '北極星のやり', bonus: { agi: 2 }, price: 8700, desc: '旅人の目じるしの北極星のように、まっすぐのびるやり。' },
+  polaris_spear: { ...W('spear', 0), name: '北極星のやり', bonus: { agi: 2 }, price: 8700, desc: '旅人の目印の北極星のように、まっすぐのびるやり。' },
   starlight_claw: { ...W('claw', 0), name: '星明かりのツメ', bonus: { agi: 4 }, price: 8500, desc: '星明かりをうけて、青白く光るツメ。' },
   seiza_whip: { ...W('whip', 0), name: '星座のムチ', price: 8400, desc: '星と星をつなぐ線のような、長い銀のムチ。' },
   hoshi_staff: { ...W('staff', 0), name: '星読みのつえ', bonus: { mag: 35, heal: 20 }, price: 8400, desc: '星読みの人たちが使うつえ。先に小さな星がゆれている。' },
@@ -39,7 +39,7 @@ const SHOP = {
   comet_boomerang: { ...W('boomerang', 0), name: 'ほうき星のブーメラン', price: 8400, desc: 'ほうき星のように、光のすじを引いて飛ぶブーメラン。敵全体に当たる。' },
   tsukiyo_bat: { ...W('bat', 0), name: '月夜のバット', bonus: { agi: 2 }, price: 8400, desc: '月の光でみがいたバット。夜の空き地で、よくひびく。' },
   // 防具
-  hoshi_mail: { ...A('heavy', 0), name: '星読みのよろい', bonus: { agi: -2 }, price: 9900, desc: '星図のもようがうかぶ、こい青のよろい。' },
+  hoshi_mail: { ...A('heavy', 0), name: '星読みのよろい', bonus: { agi: -2 }, price: 9900, desc: '星図の模様がうかぶ、こい青のよろい。' },
   hoshizukiyo_mantle: { ...A('cloth', 0), name: '星月夜のマント', bonus: { agi: 4 }, price: 8100, desc: '星と月の夜空をうつしたマント。だれでも装備できる。' },
   hoshi_robe: { ...A('robe', 0), name: '星読みのローブ', bonus: { mag: 12, heal: 10 }, price: 8100, desc: '星読みの人たちが着るローブ。魔力が上がる。' },
   yokaze_gi: { ...A('gi', 0), name: '夜風の道着', bonus: { agi: 12 }, price: 8100, desc: '夜風のように軽い道着。とても動きやすい。' },
@@ -63,13 +63,13 @@ const MATS = {
 // ───── ノクトの思い出の迷宮の 宝箱（そこだけの 品。光と影・星読み・思い出）─────
 const MEM_GEAR = {
   // 1階（青）
-  mem_scarf: { ...C(2), ...MEM, name: 'ほしぞらのマフラー', bonus: { agi: 8, hp: 12 }, resist: { ice: 0.8 }, desc: '星空のもようをあんだ、あったかいマフラー。だれでも装備でき、氷に強い。' },
+  mem_scarf: { ...C(2), ...MEM, name: 'ほしぞらのマフラー', bonus: { agi: 8, hp: 12 }, resist: { ice: 0.8 }, desc: '星空の模様をあんだ、あったかいマフラー。だれでも装備でき、氷に強い。' },
   // 2階（青）
-  mem_moon_claw: { ...W('claw', 2), ...MEM, name: '月かげのツメ', bonus: { agi: 5 }, resist: { dark: 0.85 }, desc: '月の光と影を集めたツメ。闇に少し強い。' },
+  mem_moon_claw: { ...W('claw', 2), ...MEM, name: '月影のツメ', bonus: { agi: 5 }, resist: { dark: 0.85 }, desc: '月の光と影を集めたツメ。闇に少し強い。' },
   mem_shadow_fan: { ...W('fan', 2), ...MEM, name: '光と影のおうぎ', bonus: { agi: 8, mag: 6 }, resist: { light: 0.85, dark: 0.85 }, desc: '表は光、うらは影のおうぎ。光と闇に少し強い。' },
   // 3階（紫）
   mem_starmap_robe: { ...A('robe', 3), ...MEM, name: '星図のローブ', bonus: { mag: 14, heal: 12 }, resist: { confuse: 0.6 }, desc: '星読みの星図をししゅうしたローブ。魔力と回復の力が上がり、混乱しにくい。' },
-  mem_venus_staff: { ...W('staff', 3), ...MEM, name: '明けの明星のつえ', bonus: { mag: 38, heal: 14 }, mpRegen: 1, desc: '夜明け前にいちばん光る星をかたどったつえ。行動するたびに、MPが少し回復する。' },
+  mem_venus_staff: { ...W('staff', 3), ...MEM, name: '明けの明星のつえ', bonus: { mag: 38, heal: 14 }, mpRegen: 1, desc: '夜明け前に一番光る星をかたどったつえ。行動するたびに、MPが少し回復する。' },
   // 4階（紫）
   mem_shadowsew_dagger: { ...W('dagger', 3), ...MEM, name: '影ぬいの短剣', bonus: { agi: 8 }, onHit: { status: 'paralyze', chance: 0.12 }, desc: '影をぬいとめるという短剣。たたくと、ときどき敵が動けなくなる。' },
   mem_lamp_shield: { ...S(3), ...MEM, name: 'ともしびのたて', bonus: { hp: 20 }, resist: { dark: 0.8 }, desc: '小さなともしびがともる、あったかいたて。HPが上がり、闇に強い。' },

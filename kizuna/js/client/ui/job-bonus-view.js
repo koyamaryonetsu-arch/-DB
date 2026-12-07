@@ -3,10 +3,10 @@
 //   ・転職の 画面（bonusBox）: のびる 物・「この 職業に なったら」の 合計・次の 職業Lv・マスターしたら どの 職業でも 効く 分
 //   ・メニューの「強さ」（nowBonusBox）: 今 ついて いる ボーナスの 合計 だけを 1つの 一覧で（わけの 言葉は 出さない）
 //   スマホの たてでも 切れない ように 1つずつ 行を 分けて、行の 中は おり返す
-import { el } from './dom.js?v=d60d64b3ee65';
-import { JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js?v=d60d64b3ee65';
-import { jobLevelCap, jobTopCap } from '../../shared/data/job-trials.js?v=d60d64b3ee65';
-import { growthOf, jobBonus, nextGrant, masterBonus, bonusName, fmtBonus, fmtBonusList, capOf, HIDDEN, GROW_STATS, HIDDEN_KEYS } from '../../shared/job-bonus.js?v=d60d64b3ee65';
+import { el } from './dom.js?v=5fb965d8d3bd';
+import { JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js?v=5fb965d8d3bd';
+import { jobLevelCap, jobTopCap } from '../../shared/data/job-trials.js?v=5fb965d8d3bd';
+import { growthOf, jobBonus, nextGrant, masterBonus, bonusName, fmtBonus, fmtBonusList, capOf, HIDDEN, GROW_STATS, HIDDEN_KEYS } from '../../shared/job-bonus.js?v=5fb965d8d3bd';
 
 const CSS = `
 .jbv { margin: 0.5em 0; padding: 0.35em 0.5em; border: 1px dashed var(--muted, #888); border-radius: 6px; }

@@ -1,15 +1,15 @@
 // ふしぎなかじ屋（作る・きたえる）の そうさ
-import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
-import { FORGES } from '../data/facilities.js?v=d60d64b3ee65';
-import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=d60d64b3ee65';
-import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=d60d64b3ee65';
-import { partyOf } from './party.js?v=d60d64b3ee65';
-import { BAG_STACK } from './bank.js?v=d60d64b3ee65';
-import { forgePotGift } from './alchemy.js?v=d60d64b3ee65';
-import { salvageOf, salvageBlock } from '../data/salvage.js?v=d60d64b3ee65';
-import { LB_MAX } from '../data/items-forge.js?v=d60d64b3ee65';
+import { ITEMS } from '../data/items.js?v=5fb965d8d3bd';
+import { FORGES } from '../data/facilities.js?v=5fb965d8d3bd';
+import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=5fb965d8d3bd';
+import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=5fb965d8d3bd';
+import { partyOf } from './party.js?v=5fb965d8d3bd';
+import { BAG_STACK } from './bank.js?v=5fb965d8d3bd';
+import { forgePotGift } from './alchemy.js?v=5fb965d8d3bd';
+import { salvageOf, salvageBlock } from '../data/salvage.js?v=5fb965d8d3bd';
+import { LB_MAX } from '../data/items-forge.js?v=5fb965d8d3bd';
 // 第88回: 生まれ変わりの 条件（shared/gear-r88.js）
-import { rebirthNeedLack } from '../gear-r88.js?v=d60d64b3ee65';
+import { rebirthNeedLack } from '../gear-r88.js?v=5fb965d8d3bd';
 
 export function forgeInfo(world, s, place) {
   const f = FORGES[place] || FORGES.town;
@@ -47,10 +47,10 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
         const old = who.equip[it.type];
         equipItem(who, r.id, c);
         lines.push(`${who.name}は${it.name}を装備した！`);
-        if (old) lines.push(`${ITEMS[old]?.name || old}は、ふくろに入れた。`);
+        if (old) lines.push(`${ITEMS[old]?.name || old}は、袋に入れた。`);
         if (who !== c) world.sendParty(partyOf(world, s));
       } else {
-        lines.push(`${it.name}は、ふくろに入れた。`);
+        lines.push(`${it.name}は、袋に入れた。`);
       }
       return reply(true, lines.join('\n'), { made: r.id, equipped: !!who });
     }
@@ -61,7 +61,7 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
         // 第35回: 店で 買える 装備（★1）は きたえられない
         if (isShopForge(msg.id)) return reply(false, 'それは店で売っている品だな。\n店の品（★1）は、きたえられないんだ。');
         const top = maxPlus(msg.id, c);
-        if (top && (ITEMS[msg.id]?.lb || 0) >= LB_MAX) return reply(false, `それは、もう★${LB_MAX}まで限界とっぱしているな。\nこれ以上は、わしにもむりだ。`);
+        if (top && (ITEMS[msg.id]?.lb || 0) >= LB_MAX) return reply(false, `それは、もう★${LB_MAX}まで限界突破しているな。\nこれ以上は、わしにもむりだ。`);
         return reply(false, top ? `それは、これ以上きたえられないな。\n（その装備は+${top}まで。ランクが高い装備ほど、たくさんきたえられる）` : 'それは、きたえられないな。');
       }
       // who … 装備している 人（じぶん か じぶんの 仲間）。ない ときは ふくろの 品
@@ -94,7 +94,7 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
       // 生まれ変わり（かくし要素）
       if (cost.reborn) return reply(true, `カン！カン！カン！\n…なんと！\n${ITEMS[msg.id].name}は、${ITEMS[cost.to].name}に生まれ変わった！`, { upgraded: cost.to, who: msg.who || null, reborn: true, from: msg.id });
       // 第65回: 限界とっぱ
-      if (cost.limit) return reply(true, `カン！カン！…キィィン！\n${ITEMS[msg.id].name}は、限界をこえて\n${ITEMS[cost.to].name}になった！${cost.lb === 1 ? '\n（れん金の効果を2つつけられるようになった）' : ''}`, { upgraded: cost.to, who: msg.who || null, limit: cost.lb });
+      if (cost.limit) return reply(true, `カン！カン！…キィィン！\n${ITEMS[msg.id].name}は、限界をこえて\n${ITEMS[cost.to].name}になった！${cost.lb === 1 ? '\n（錬金の効果を2つつけられるようになった）' : ''}`, { upgraded: cost.to, who: msg.who || null, limit: cost.lb });
       return reply(true, `カン！カン！カン！\n${ITEMS[msg.id].name}は、${ITEMS[cost.to].name}になった！`, { upgraded: cost.to, who: msg.who || null });
     }
     // 第64回 ⑥b: 分解（ふくろの 装備 1つ → 素材。data/salvage.js）

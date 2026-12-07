@@ -9,22 +9,22 @@
 //   ながれ星のくぼ地 … 場面 0 の マス（c10_act1 から。幕が 開いて いる 時だけ 動く）・青と 白の 音の 台
 // ・水の 高さ（0 下・1 中・2 上）は とびらの しるし '@w0'・'@w1'・'@w2'（world.js の hasFlagFn・client/field.js の hasFlag）
 // ・「行った 所」の 記録は 5まいとも 取らない（map.noExplore）
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { parseRows16 } from './past.js?v=d60d64b3ee65';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { parseRows16 } from './past.js?v=5fb965d8d3bd';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=5fb965d8d3bd';
 import {
   BLUE1_ROWS, BLUE1_POS, BLUE2_ROWS, BLUE2_POS, WHITE1_ROWS, WHITE2_ROWS, WHITE3_ROWS, WHITE1_POS, WHITE2_POS, WHITE3_POS,
   WHITE1_OWLS, WHITE2_OWLS, WHITE1_ROOMS, WHITE2_ROOMS, cells10b, heightAt10b, HALL_ARRIVE10B, LAKE_STAIRS10B, LAKE_SIGN10B, LAKE_LAND10B,
   LAKE_SCENE10B, SHORE_STAIRS10B, PED_SO10B, PED_LA10B,
-} from './c10b-rows.js?v=d60d64b3ee65';
+} from './c10b-rows.js?v=5fb965d8d3bd';
 import {
   C10B, C10B_ACT1, C10B_BLUE, C10B_WHITE, C10B_BONUS, C10B_PED, C10B_MAP, C10B_MAP_IDS, C10B_TABLE, C10B_CHEST_IDS, C10B_TRACKS,
   C10B_BLUE_BOSS_NAME, C10B_WHITE_BOSS_NAME,
-} from './c10b-flags.js?v=d60d64b3ee65';
-import { PEDESTALS9C } from './c9c.js?v=d60d64b3ee65';
-import { CRATER_FORK10A } from './c10a-rows.js?v=d60d64b3ee65';
-import { c10bChest } from '../data/items-c10b.js?v=d60d64b3ee65';
+} from './c10b-flags.js?v=5fb965d8d3bd';
+import { PEDESTALS9C } from './c9c.js?v=5fb965d8d3bd';
+import { CRATER_FORK10A } from './c10a-rows.js?v=5fb965d8d3bd';
+import { c10bChest } from '../data/items-c10b.js?v=5fb965d8d3bd';
 
 export const CH10B_MAPS = [...C10B_MAP_IDS];
 
@@ -246,7 +246,7 @@ function attachLake(maps) {
   m.warps.push({ x: S.x, y: S.y, to: { map: C10B_MAP.white1, x: A.x + 0.5, y: A.y - 0.5, dir: 'up' }, show: { all: [C10B.start, '@night'] } });
   (m.links = m.links || []).push({ x: S.x, y: S.y, to: C10B_MAP.white1 });
   const G = LAKE_SIGN10B;
-  m.npcs.push(npc('c10b_lake_sign', '光る立てふだ', [G.x, G.y], 'c10b_sign', 'c10b_lake_sign', { dir: 'down', show: { all: [C10B.start], not: [C10B_WHITE.note] } }));
+  m.npcs.push(npc('c10b_lake_sign', '光る立て札', [G.x, G.y], 'c10b_sign', 'c10b_lake_sign', { dir: 'down', show: { all: [C10B.start], not: [C10B_WHITE.note] } }));
   const E = LAKE_SCENE10B;
   m.triggers.push({ id: 'c10b_lake_night', x: E.x, y: E.y, w: E.w, h: E.h, script: 'c10b_lake_night', show: { all: [C10B.start, '@night'], not: [C10B_WHITE.in] } });
   // 岸の 氷の 階段（白の 音の あと。月の 間へ）

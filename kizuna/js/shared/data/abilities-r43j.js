@@ -43,7 +43,7 @@ export const R43J_ABILITIES = {
   plumber_sig: {
     name: '三だんジャンプ', kana: 'さんだんじゃんぷ', kind: 'skill', job: 'plumber', mp: 10, target: 'enemies',
     effect: { type: 'phys', mult: 0.85, hits: 3, random: true },
-    desc: 'ジャンプ、ジャンプ、大ジャンプ！敵の頭をつぎつぎにふみつける。敵にランダムで3回当たる。', cast: '{a}「それっ、それっ、それーっ！」', anim: 'plumber_sig',
+    desc: 'ジャンプ、ジャンプ、大ジャンプ！敵の頭を次々にふみつける。敵にランダムで3回当たる。', cast: '{a}「それっ、それっ、それーっ！」', anim: 'plumber_sig',
   },
 
   // ───────────── ひげおやじ／おてんば姫（上級職。配管工を きわめる） ─────────────
@@ -60,7 +60,7 @@ export const R43J_ABILITIES = {
   mu_koura: {
     name: 'こうらなげ', kana: 'こうらなげ', kind: 'skill', job: 'mustache', mp: 7, target: 'enemies',
     effect: { type: 'phys', mult: 0.95 },
-    desc: '緑のこうらをけり出す。こうらは地面をすべって、敵全体にぶつかる。', cast: '{a}は、こうらを思いきりけった！', anim: 'r43j_shell',
+    desc: '緑のこうらをけり出す。こうらは地面をすべって、敵全体にぶつかる。', cast: '{a}は、こうらを思い切りけった！', anim: 'r43j_shell',
   },
   mu_pow: {
     name: 'POWブロック', kana: 'ぱうぶろっく', kind: 'skill', job: 'mustache', mp: 8, target: 'enemies',
@@ -81,7 +81,7 @@ export const R43J_ABILITIES = {
   mustache_sig: {
     name: 'ファイアフラワー', kana: 'ふぁいあふらわー', kind: 'skill', job: 'mustache', mp: 16, target: 'enemies',
     effect: { type: 'phys', element: 'fire', mult: 0.65, hits: 5, random: true },
-    desc: '大きな花の力をうけて、火の玉をつぎつぎに投げる。敵にランダムで5回、炎のダメージ。', cast: '{a}の服が、白と赤にかわった！', anim: 'mustache_sig',
+    desc: '大きな花の力をうけて、火の玉を次々に投げる。敵にランダムで5回、炎のダメージ。', cast: '{a}の服が、白と赤にかわった！', anim: 'mustache_sig',
   },
 
   // ───────────── マリオ／ピーチ（超級職。ひげおやじを きわめる） ─────────────
@@ -91,10 +91,10 @@ export const R43J_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'phys', mult: 2.8 },
-        { type: 'atbSet', sub: 45, chance: 0.35, msg: '{t}は、目を回して気ぜつした！', failMsg: '{t}は、ふみとどまった！' },
+        { type: 'atbSet', sub: 45, chance: 0.35, msg: '{t}は、目を回して気絶した！', failMsg: '{t}は、ふみとどまった！' },
       ],
     },
-    desc: '空中でくるりと回って、おしりから落ちる。敵1体に大きなダメージ。気ぜつして止まることもある。', cast: '{a}は、空中でくるりと回った…ドスン！', anim: 'r43j_hipdrop',
+    desc: '空中でくるりと回って、おしりから落ちる。敵1体に大きなダメージ。気絶して止まることもある。', cast: '{a}は、空中でくるりと回った…ドスン！', anim: 'r43j_hipdrop',
   },
   mr_star: {
     name: 'スター', kana: 'すたー', kind: 'skill', job: 'mario', mp: 14, target: 'self', role: 'sup',
@@ -104,7 +104,7 @@ export const R43J_ABILITIES = {
   mr_egg: {
     name: 'ヨッシーのたまご', kana: 'よっしーのたまご', kind: 'skill', job: 'mario', mp: 12, target: 'enemies',
     effect: { type: 'phys', mult: 1.3 },
-    desc: '緑のきょうりゅうをよんで、もようのあるたまごを投げてもらう。敵全体にダメージ。', cast: '{a}「ヨッシー、おねがい！」', anim: 'r43j_egg',
+    desc: '緑のきょうりゅうをよんで、模様のあるたまごを投げてもらう。敵全体にダメージ。', cast: '{a}「ヨッシー、おねがい！」', anim: 'r43j_egg',
   },
   mr_kinoko: {
     name: 'キノコ王国のおくりもの', kana: 'きのこおうこくのおくりもの', kind: 'skill', job: 'mario', mp: 18, target: 'allies', role: 'heal',
@@ -114,7 +114,7 @@ export const R43J_ABILITIES = {
   mr_kart: {
     name: 'カートでダッシュ', kana: 'かーとでだっしゅ', kind: 'skill', job: 'mario', mp: 16, target: 'allies', role: 'sup',
     effect: { type: 'buff', stat: 'agi', mult: 1.35, dur: 40 },
-    desc: 'みんなで小さなカートに乗って、いっせいに走り出す。仲間全員の素早さが上がる。', cast: '{a}「シートベルトをしめて、出発！」', anim: 'buff',
+    desc: 'みんなで小さなカートに乗って、一斉に走り出す。仲間全員の素早さが上がる。', cast: '{a}「シートベルトをしめて、出発！」', anim: 'buff',
   },
   mario_sig: {
     name: 'スーパースターラッシュ', kana: 'すーぱーすたーらっしゅ', kind: 'skill', job: 'mario', mp: 30, target: 'enemies',

@@ -23,16 +23,16 @@
 //   イアゴン … 聞き耳の 間は 呪文を 当てない（物理の 攻撃に かえる。b.c8aNoQuiet … しない）・オウムがえしの 前に（覚えて いれば）身を 守る（b.c6NoGuard）
 //   ジャハール … さいみんじゅつが 近い ときは つえを こわす（b.c8aNoStaff）・とぐろの 間は コブラを 攻撃しない（b.c8aNoCoil）・
 //     黒いランプを 先に こわす（b.c8aNoLamp）・むげんの魔力の 前に 身を 守る（b.c6NoGuard）
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { C8_PET, C8_JAFAR, C8_STAFF, C8_LAMP, COBRA_ACTIONS, GENIE_ACTIONS } from './data/monsters-c8a.js?v=d60d64b3ee65';
-import { BUFF_ACTS } from './buff-acts.js?v=d60d64b3ee65';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { C8_PET, C8_JAFAR, C8_STAFF, C8_LAMP, COBRA_ACTIONS, GENIE_ACTIONS } from './data/monsters-c8a.js?v=5fb965d8d3bd';
+import { BUFF_ACTS } from './buff-acts.js?v=5fb965d8d3bd';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=d60d64b3ee65';
-import { canUse } from './ai.js?v=d60d64b3ee65';
-import { AUTO_GUARD } from './battle-ch6.js?v=d60d64b3ee65';
+import { atbRate, pub } from './battle.js?v=5fb965d8d3bd';
+import { canUse } from './ai.js?v=5fb965d8d3bd';
+import { AUTO_GUARD } from './battle-ch6.js?v=5fb965d8d3bd';
 // 第2部 第8章 第2幕: ペイニックと パニクル（ばけばけ大作戦）・よみの王ハデロス（たましいのけいやく → おこった 赤い 炎）。battle-c8b.js
-import { setupC8b, c8bTurnStart, c8bEffect, c8bPlan, c8bPub, c8bDamage, c8bKill } from './battle-c8b.js?v=d60d64b3ee65';
+import { setupC8b, c8bTurnStart, c8bEffect, c8bPlan, c8bPub, c8bDamage, c8bKill } from './battle-c8b.js?v=5fb965d8d3bd';
 
 export { C8_PET, C8_JAFAR, C8_STAFF, C8_LAMP };
 export const ECHO = 'm8p_echo';
@@ -226,7 +226,7 @@ function vizierTurn(b, c, ev, stuck) {
       revivePart(b, lamp);
       ev.upd.push(lamp);
     }
-    ev.lines.push(`${c.name}が、ランプの中から、けむりといっしょにとび出してきた！`, '黒いランプに、また火がともった…！');
+    ev.lines.push(`${c.name}が、ランプの中から、けむりといっしょに飛び出してきた！`, '黒いランプに、また火がともった…！');
     ev.c8aOut = { id: c.id, lamp: lamp?.id || null };
     ev.warn = true;
   }
@@ -331,7 +331,7 @@ function echo(b, c, ev) {
   const k = 1 + (pc.echo.per ?? 0.5) * (words.length - 1);
   const targets = b.aliveAllies();
   ev.fx = { type: 'ability', anim: 'a8p_echo', actor: c.id, targets: targets.map((x) => x.id), side: 'enemy', element: last.el || undefined };
-  ev.lines.push(`${c.name}「${words.map((w) => w.name).join('！')}！」`, '覚えた呪文を、そっくりそのまま、はね返した！');
+  ev.lines.push(`${c.name}「${words.map((w) => w.name).join('！')}！」`, '覚えた呪文を、そっくりそのまま、跳ね返した！');
   magicAll(b, c, pc.echo.base, last.el, k, ev);
   if (p) p.echoes++;
   ev.c8aEcho = { id: c.id, n: words.length, el: last.el || null, names: words.map((w) => w.name) };
@@ -469,7 +469,7 @@ function toGenie(b, c, ev) {
       ev.joined = (ev.joined || []).concat(added.map(pub));
     }
   }
-  if (lamp) ev.lines.push('魔人のそばに、黒いランプがうかび上がった！');
+  if (lamp) ev.lines.push('魔人のそばに、黒いランプが浮かび上がった！');
   (ev.postLines = ev.postLines || []).push('（魔人の力は、あの黒いランプから来ているようだ…！ランプをこわすと、どうなる…？）');
   ev.c8aGenie = { id: c.id, lamp: lamp?.id || null };
   ev.warn = true;

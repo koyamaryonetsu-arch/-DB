@@ -5,11 +5,11 @@
 //         → 装備品なら「ここで装備していきますか？」→「どなたが装備しますか？」→「今までの〇〇は引き取りましょうか？」
 //   売る: 品物を えらぶ → いくつ？ →「〇〇ゴールドで引き取りましょう。よろしいですか？」はい／いいえ
 // 教会:  おいのりをする／生き返らせる／毒を治す／やめる（寄付の かくにん つき）
-import { rareNameHtml } from './rarity.js?v=d60d64b3ee65';
-import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js?v=d60d64b3ee65';
-import { ITEMS, sellPrice } from '../../shared/data/items.js?v=d60d64b3ee65';
-import { itemCount } from '../../shared/stats.js?v=d60d64b3ee65';
-import { boardIconURL } from '../render/boards.js?v=d60d64b3ee65';
+import { rareNameHtml } from './rarity.js?v=5fb965d8d3bd';
+import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js?v=5fb965d8d3bd';
+import { ITEMS, sellPrice } from '../../shared/data/items.js?v=5fb965d8d3bd';
+import { itemCount } from '../../shared/stats.js?v=5fb965d8d3bd';
+import { boardIconURL } from '../render/boards.js?v=5fb965d8d3bd';
 
 // サーバーの へんじを まつ
 export function request(game, msg) {
@@ -210,7 +210,7 @@ async function sellLoop(game, ct) {
 
 // ───────────── 教会 ─────────────
 export async function churchUI(game, data) {
-  const ct = new Counter(game, { title: data.title || '教会', keeper: data.keeper || '神父さま', icon: boardIconURL('church') });
+  const ct = new Counter(game, { title: data.title || '教会', keeper: data.keeper || '神父様', icon: boardIconURL('church') });
   let info = data;
   const AGAIN_C = 'ほかにも何かご用かな？';
   let line = 'おお、迷える子羊よ。神の家によくぞ来られた。\n今日はどんなご用かな？';
@@ -279,8 +279,8 @@ export async function churchUI(game, data) {
 function churchHint(action) {
   const text = {
     record: 'おいのりをすると、ここが「いのりの場所」になる。\n全員がたおれたときは、最後においのりした教会で目を覚ますよ。',
-    revive: '死んでしまった仲間を、寄付と引きかえに生き返らせてもらえる。',
-    cure: '毒にかかった仲間を、寄付と引きかえに治してもらえる。',
+    revive: '死んでしまった仲間を、寄付と引き換えに生き返らせてもらえる。',
+    cure: '毒にかかった仲間を、寄付と引き換えに治してもらえる。',
     exit: '',
   }[action];
   if (!text) return null;

@@ -2,10 +2,10 @@
 //   一覧は 見出しだけ（だれが・何を・いつ）。なりかた・覚えかたは その 行で「見る」を おした 時だけ 出る（ネタバレ よけ）
 //   まだ 見ていない 知らせが あると メニューに ●（キャラごとの c.boardSeen）。
 //   だれかの 知らせが のると、遊んでいる 人に 小さな 知らせ（戦いの 間は 戦いが おわってから）
-import { el, esc, toast } from './dom.js?v=d60d64b3ee65';
-import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=d60d64b3ee65';
+import { el, esc, toast } from './dom.js?v=5fb965d8d3bd';
+import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=5fb965d8d3bd';
 
-export const BOARD_TOAST = '家族のけいじ板に、\n新しい知らせがあります';
+export const BOARD_TOAST = '家族の掲示板に、\n新しい知らせがあります';
 const TOAST_GAP = 8000;
 
 function stateOf(g) {
@@ -106,7 +106,7 @@ export function familyBoardView(menu, active) {
   // ● は この 画面の 間は 出した まま（開いた 時の「見た 時こく」で 見る）
   const seenMe = { id: g.me?.id, boardSeen: g.me?.boardSeen || 0 };
   const m = menu.mkSub({
-    items: [{ label: '読みこみ中…', value: null, disabled: true }],
+    items: [{ label: '読み込み中…', value: null, disabled: true }],
     onSelect: (it) => {
       if (!it?.value) return;
       if (st.opened.has(it.value)) st.opened.delete(it.value);

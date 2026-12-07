@@ -4,20 +4,20 @@
 //   ・装備は「▲12」… 自分か 仲間が 装備すると いちばん 強くなる ぶん（くわしくは みぎの まどの くらべ）
 //   ・こうかんの えんしゅつ（きらきら ＋ ファンファーレ）。乱数・コインの 計算は サーバー（shared/world/casino.js）
 //   カジノの まどの 部品（CasinoCounter など）は ui/casino.js から（この ファイルは ui/casino.js が あとから 読む）
-import { el, esc } from './dom.js?v=d60d64b3ee65';
-import { itemInfo, compareTeam } from './counter.js?v=d60d64b3ee65';
-import { request } from './shop.js?v=d60d64b3ee65';
-import { boardIconURL } from '../render/boards.js?v=d60d64b3ee65';
-import { prizeIconURL } from '../render/prize-icons.js?v=d60d64b3ee65';
-import { monsterCanvas } from '../render/monsters.js?v=d60d64b3ee65';
-import { ITEMS } from '../../shared/data/items.js?v=d60d64b3ee65';
-import { MONSTERS } from '../../shared/data/monsters.js?v=d60d64b3ee65';
-import { MONSTER_FRIENDS, RACE_NAMES, rankOf } from '../../shared/data/companions.js?v=d60d64b3ee65';
-import { VEHICLES } from '../../shared/data/vehicles.js?v=d60d64b3ee65';
-import { itemCount } from '../../shared/stats.js?v=d60d64b3ee65';
-import { coinsOf, medalsHeld, medalsGiven } from '../../shared/data/casino.js?v=d60d64b3ee65';
-import { PRIZE_CATS, prizeCatOf } from '../../shared/data/prizes-r50.js?v=d60d64b3ee65';
-import { CasinoCounter, fmt, sendClose, ensureStyle } from './casino.js?v=d60d64b3ee65';
+import { el, esc } from './dom.js?v=5fb965d8d3bd';
+import { itemInfo, compareTeam } from './counter.js?v=5fb965d8d3bd';
+import { request } from './shop.js?v=5fb965d8d3bd';
+import { boardIconURL } from '../render/boards.js?v=5fb965d8d3bd';
+import { prizeIconURL } from '../render/prize-icons.js?v=5fb965d8d3bd';
+import { monsterCanvas } from '../render/monsters.js?v=5fb965d8d3bd';
+import { ITEMS } from '../../shared/data/items.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../../shared/data/monsters.js?v=5fb965d8d3bd';
+import { MONSTER_FRIENDS, RACE_NAMES, rankOf } from '../../shared/data/companions.js?v=5fb965d8d3bd';
+import { VEHICLES } from '../../shared/data/vehicles.js?v=5fb965d8d3bd';
+import { itemCount } from '../../shared/stats.js?v=5fb965d8d3bd';
+import { coinsOf, medalsHeld, medalsGiven } from '../../shared/data/casino.js?v=5fb965d8d3bd';
+import { PRIZE_CATS, prizeCatOf } from '../../shared/data/prizes-r50.js?v=5fb965d8d3bd';
+import { CasinoCounter, fmt, sendClose, ensureStyle } from './casino.js?v=5fb965d8d3bd';
 
 const itemsText = (items) => items.map(([id, n]) => `${ITEMS[id]?.name || id}${n > 1 ? `×${n}` : ''}`).join('と');
 const CAT_ORDER = ['gear', 'look', 'tool', 'monster'];
@@ -307,7 +307,7 @@ function medalSummary(game, info) {
   if (next) box.append(el('div', { class: 'detail', text: `次のごほうび: ${next.at}枚で「${itemsText(next.items)}」（${rewardLeft(game, given, next).text}）` }));
   else if (info.rewards?.some((x) => !x.got)) box.append(el('div', { class: 'detail', text: '旅が進むと、もらえるごほうびがふえる。' }));
   else box.append(el('div', { class: 'detail good', text: 'ごほうびは全部もらった！' }));
-  box.append(el('div', { class: 'detail', text: '小さなメダルは、つぼ・たる・本だな・井戸などを調べると見つかることがある。光っている地面や、宝箱に入っていることもある。' }));
+  box.append(el('div', { class: 'detail', text: '小さなメダルは、つぼ・たる・本棚・井戸などを調べると見つかることがある。光っている地面や、宝箱に入っていることもある。' }));
   return box;
 }
 

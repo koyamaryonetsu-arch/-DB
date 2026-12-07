@@ -8,10 +8,10 @@
 //   { type: 'crowd', add, spend }                        … 観客（夢のスタジアム鉄道）: 使った 人の 観客を ふやす（5まで）・spend で 使いきる
 //        技に crowd: 0.1 … 観客 1つに つき ダメージ ＋10%（phantomCDamage）
 //   天気（weather・weatherStrike）は battle-weather.js
-import { mirageHit } from './battle-ch4.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { weatherEffect, weatherDamage } from './battle-weather.js?v=d60d64b3ee65';
-import { stackBuff } from './battle.js?v=d60d64b3ee65';
+import { mirageHit } from './battle-ch4.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { weatherEffect, weatherDamage } from './battle-weather.js?v=5fb965d8d3bd';
+import { stackBuff } from './battle.js?v=5fb965d8d3bd';
 
 export const CROWD_MAX = 5;
 // 作りかえる 装備（え らぶのは 運しだい）
@@ -84,7 +84,7 @@ function regear(b, c, eff, ev, targets, powMult) {
   for (const t of targets) {
     if (!t.alive) continue;
     const g = b.rng.pick(REGEAR);
-    ev.lines.push(`${t.name}の${g.part}が、${g.name}に作りかえられた！`);
+    ev.lines.push(`${t.name}の${g.part}が、${g.name}に作り替えられた！`);
     b.applyBuff(c, t, { type: 'buff', stats: [g.stat], mult: eff.mult ?? 1.35 }, ev, powMult);
     (ev.regear = ev.regear || []).push({ id: t.id, stat: g.stat });
   }
@@ -94,7 +94,7 @@ function regear(b, c, eff, ev, targets, powMult) {
 // 観客: ふやす・使いきる
 function crowd(c, eff, ev) {
   if (eff.spend) {
-    if (c.crowd) ev.lines.push(`${c.crowd * 2}万人の観客が、いっせいに立ち上がった！`);
+    if (c.crowd) ev.lines.push(`${c.crowd * 2}万人の観客が、一斉に立ち上がった！`);
     c.crowd = 0;
     return true;
   }

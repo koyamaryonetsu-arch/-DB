@@ -13,7 +13,7 @@
 // ・ボスの 品（src: 'pastboss'）: ボスが かならず 1人 1つの アクセサリー（レア度 3）と、いちばん めずらしい 色（レア度 5）の 武器
 // ・時をこえる手紙の ごほうび（src: 'letter7'「時をこえる手紙でしか手に入らない」。第1幕と おなじ）: レア度 4・かけ算 1.64 ＋ 素材
 // ・水に 強い 装備は 作らない（第47回の 4つだけの きまり。test/water-r47.test.js）
-import { C7_SHOP_TOOLS } from './items-c7.js?v=d60d64b3ee65';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=5fb965d8d3bd';
 
 // 強さの めやす（items-c7.js と おなじ。ランク 0〜10）
 const SWORD = [0, 6, 12, 20, 30, 40, 50, 61, 72, 85, 100];
@@ -38,19 +38,19 @@ const SK = C7S_SHOP_K, K = C7S_K, LK = C7S_LETTER_K;
 
 // ───── カイの 島の 店（ランク10・★1）─────
 const SHOP = {
-  c7s_island_sword: { ...W('sword', 0, SK), name: '波の剣', price: 15400, desc: '波のもようがきざまれた剣。島の戦士たちが使う。' },
+  c7s_island_sword: { ...W('sword', 0, SK), name: '波の剣', price: 15400, desc: '波の模様がきざまれた剣。島の戦士たちが使う。' },
   c7s_island_spear: { ...W('spear', 0, SK), name: '海の男のやり', price: 14600, desc: '大きな魚をとる、長いやり。' },
   c7s_island_axe: { ...W('axe', 0, SK), name: '船大工のオノ', price: 14800, desc: '島の船大工が、船の木を切るのに使うオノ。' },
-  c7s_island_dagger: { ...W('dagger', 0, SK), name: '貝がらの短剣', price: 11800, desc: '大きな貝がらを、うすくけずった短剣。' },
+  c7s_island_dagger: { ...W('dagger', 0, SK), name: '貝殻の短剣', price: 11800, desc: '大きな貝殻を、うすくけずった短剣。' },
   c7s_island_boomerang: { ...W('boomerang', 0, SK), name: 'ヤシの木のブーメラン', price: 12200, desc: 'ヤシの木をけずったブーメラン。島の子どもたちのたからもの。' },
-  c7s_island_staff: { ...W('staff', 0, SK), name: '白しんじゅのつえ', price: 13000, bonus: { mag: 9, heal: 7 }, desc: '先に大きなしんじゅがついたつえ。魔力と回復の力が少し上がる。' },
+  c7s_island_staff: { ...W('staff', 0, SK), name: '白真珠のつえ', price: 13000, bonus: { mag: 9, heal: 7 }, desc: '先に大きなしんじゅがついたつえ。魔力と回復の力が少し上がる。' },
   c7s_island_fan: { ...W('fan', 0, SK), name: 'ヤシの葉のおうぎ', price: 12200, desc: '大きなヤシの葉のおうぎ。あおぐと、しおの香りの風。' },
   c7s_island_mail: { ...A('heavy', 0, SK), name: '島の戦士のよろい', bonus: { agi: -2 }, price: 16000, desc: 'かたい大きな貝をつないだ、島の戦士のよろい。' },
   c7s_island_robe: { ...A('robe', 0, SK), name: '海風のローブ', bonus: { mag: 7 }, price: 13800, desc: '海風のように、かるいローブ。魔力が少し上がる。' },
   c7s_island_gi: { ...A('gi', 0, SK), name: '島の子の道着', bonus: { agi: 3 }, price: 13400, desc: '島の子どもが、海で遊ぶ時に着る道着。素早さが少し上がる。' },
   c7s_island_shield: { ...S(0, SK), name: '大貝のたて', price: 12000, desc: '大きな二まい貝の、かたいからのたて。' },
   c7s_island_helm: { ...H(true, 0, SK), name: 'サメの歯のかぶと', price: 11400, desc: 'サメの歯でかざった、島の戦士のかぶと。' },
-  c7s_island_hat: { ...H(false, 0, SK), name: '大きな麦わらぼうし', price: 9800, desc: 'つばの広い、島の子の麦わらぼうし。お日さまも、へっちゃら。' },
+  c7s_island_hat: { ...H(false, 0, SK), name: '大きな麦わら帽子', price: 9800, desc: 'つばの広い、島の子の麦わら帽子。お日様も、へっちゃら。' },
 };
 
 const TK = { src: 'c7s' };
@@ -62,7 +62,7 @@ const TREASURE = {
   // 3階
   c7st_coral_dagger: { ...W('dagger', 4, K[3]), ...TK, name: 'さんごの短剣', bonus: { agi: 14 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: '赤いさんごをけずった短剣。ときどきマヒさせる。' },
   // 4階（休み所）
-  c7st_wave_robe: { ...A('robe', 4, K[4]), ...TK, name: '波もようのローブ', bonus: { mag: 18, heal: 12 }, resist: { fire: 0.8, bolt: 0.85 }, desc: '青い波のもようのローブ。炎に強く、雷に少し強い。' },
+  c7st_wave_robe: { ...A('robe', 4, K[4]), ...TK, name: '波模様のローブ', bonus: { mag: 18, heal: 12 }, resist: { fire: 0.8, bolt: 0.85 }, desc: '青い波の模様のローブ。炎に強く、雷に少し強い。' },
   // 5階
   c7st_beam_boomerang: { ...W('boomerang', 4, K[5]), ...TK, name: '灯台の光のブーメラン', bonus: { agi: 14, str: 8 }, resist: { dark: 0.85 }, desc: '灯台の光をあびて、ぴかぴか光るブーメラン。闇に少し強い。' },
   // 6階
@@ -102,7 +102,7 @@ const LETTER = {
   c7sl_shell_ring: { ...C(4), ...LT, name: '千年の貝の指輪', bonus: { hp: 42, str: 12, mag: 12, agi: 14, heal: 10 }, resist: { fire: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった貝の指輪。だれでも装備でき、すべての力が上がる。' },
   c7sl_sail_fan: { ...W('fan', 4, LK), ...LT, name: '船の旗のおうぎ', bonus: { mag: 12, agi: 10 }, resist: { wind: 0.8 }, desc: '千年前の船の旗を、そのままはった大きなおうぎ。風に強い。' },
   c7sl_tide_gi: { ...A('gi', 4, LK), ...LT, name: '満ち潮の道着', bonus: { str: 12, agi: 14, hp: 32 }, resist: { fire: 0.8, sleep: 0.6 }, desc: '満ち潮の時の海の色の道着。力と素早さが上がる。ねむりにくい。' },
-  c7sl_lamp_helm: { ...H(true, 4, LK), ...LT, name: '灯台守のかぶと', bonus: { hp: 40, def: 6 }, resist: { dark: 0.8, blind: 0.6 }, desc: '千年前の灯台守が、あらしの夜にかぶっていたかぶと。闇に強く、まぼろしにかかりにくい。' },
+  c7sl_lamp_helm: { ...H(true, 4, LK), ...LT, name: '灯台守のかぶと', bonus: { hp: 40, def: 6 }, resist: { dark: 0.8, blind: 0.6 }, desc: '千年前の灯台守が、嵐の夜にかぶっていたかぶと。闇に強く、まぼろしにかかりにくい。' },
 };
 
 for (const it of [...Object.values(TREASURE), ...Object.values(BOSS), ...Object.values(LETTER)]) {

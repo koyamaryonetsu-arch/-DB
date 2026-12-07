@@ -4,11 +4,11 @@
 // ・メダル王の城 … カモメ港の 東の 海に うかぶ 小さな 島。船で 行ける（第2章）
 // ・小さなメダル … 30枚。つぼ・たる・本だな・井戸など（調べる）、光っている 場所、洞窟・塔の 新しい 宝箱
 //   ここに ある ものは attachCasino(maps) で 今の マップに たす（ほかの マップの ファイルは かえない）
-import { T, parseRows } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { PORT } from './sea.js?v=d60d64b3ee65';
-import { SEA_PLACES } from './ch2.js?v=d60d64b3ee65';
-import { PLACES } from './overworld.js?v=d60d64b3ee65';
+import { T, parseRows } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { PORT } from './sea.js?v=5fb965d8d3bd';
+import { SEA_PLACES } from './ch2.js?v=5fb965d8d3bd';
+import { PLACES } from './overworld.js?v=5fb965d8d3bd';
 
 // ───────────── カジノの 中 ─────────────
 // C=カウンター（コイン・景品・ポーカーの 台）  l=ランプ  *=花  r=じゅうたん  S=たな  o=つぼ  O=たる  D=出口
@@ -198,7 +198,7 @@ export function buildCasinoMaps() {
     chests: [],
     signs: [
       { x: 4, y: 6, text: 'すごろく場へようこそ！\n受付で、すごろく券を使ってあそべます。\nさいころをふれる回数がなくなるか、ゴールしたらおしまい。' },
-      { x: 11, y: 6, text: '宝の地図を3こ・6こ・10こ・15こクリアすると、\n新しいすごろくがあらわれます。\n（はじまり→砂ばく→空→黄金→伝説）' },
+      { x: 11, y: 6, text: '宝の地図を3こ・6こ・10こ・15こクリアすると、\n新しいすごろくがあらわれます。\n（はじまり→砂漠→空→黄金→伝説）' },
     ],
     warps: [{ x: SUGOROKU_HALL_STAIRS.x, y: SUGOROKU_HALL_STAIRS.y, to: { map: 'casino', x: SUGOROKU_STAIRS.x + 0.5, y: SUGOROKU_STAIRS.y + 1.5, dir: 'down' } }],
     triggers: [], sparkles: [],

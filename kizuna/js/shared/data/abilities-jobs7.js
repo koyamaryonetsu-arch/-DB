@@ -10,7 +10,7 @@ const STATUS_ALL = ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'
 export const JOB7_ABILITIES = {
   // ───────────── 暴れんぼう将軍 ─────────────
   ab_mineuchi: {
-    name: 'みね打ちじゃ', kana: 'みねうちじゃ', kind: 'skill', job: 'abarenbo_shogun', mp: 12, target: 'enemy',
+    name: '峰打ちじゃ', kana: 'みねうちじゃ', kind: 'skill', job: 'abarenbo_shogun', mp: 12, target: 'enemy',
     effect: {
       type: 'multi',
       parts: [
@@ -18,7 +18,7 @@ export const JOB7_ABILITIES = {
         { type: 'atbSet', sub: 45, chance: 0.6, msg: '{t}は目を回して動けない！', failMsg: '{t}は、なんとか立ち上がった！' },
       ],
     },
-    desc: '刀のみねで、敵1体を強く打つ。たおさずにHPを1のこし、目を回して動きが止まることもある。', cast: '{a}「安心せい、みね打ちじゃ」', anim: 'slash_heavy',
+    desc: '刀のみねで、敵1体を強く打つ。たおさずにHPを1のこし、目を回して動きが止まることもある。', cast: '{a}「安心せい、峰打ちじゃ」', anim: 'slash_heavy',
   },
   ab_kao: {
     name: '余の顔を見忘れたか', kana: 'よのかおをみわすれたか', kind: 'skill', job: 'abarenbo_shogun', mp: 16, target: 'enemies', role: 'sup',

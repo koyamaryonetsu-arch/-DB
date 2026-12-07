@@ -6,13 +6,13 @@
 // 第112回 B班: 職業Lv が 上がって ふえた ボーナスを 出す（shared/job-bonus.js。docs/plan-r112-passive.md）
 //     「ボーナス：力+1%・会心の出やすさ+0.5%（戦士の時）」
 //     マスターした 時は ★の 知らせに「これからは、どの職業でも 力+5%・…」
-import { JOB_MAX_LEVEL } from '../data/jobs.js?v=d60d64b3ee65';
-import { grantSum, masterBonus, fmtBonusList } from '../job-bonus.js?v=d60d64b3ee65';
+import { JOB_MAX_LEVEL } from '../data/jobs.js?v=5fb965d8d3bd';
+import { grantSum, masterBonus, fmtBonusList } from '../job-bonus.js?v=5fb965d8d3bd';
 // 第38回 B: Lv15・Lv20（第65回: Lv25 も）の しょうごう・上限に なった ときの 試練の 知らせ（data/job-trials.js）
-import { titleFor, jobTopCap, jobLevelCap, TITLE_LEVELS } from '../data/job-trials.js?v=d60d64b3ee65';
-import { ABILITIES } from '../data/abilities.js?v=d60d64b3ee65';
-import { abilityFor } from '../ability-label.js?v=d60d64b3ee65';
-import { jobLabel } from '../job-label.js?v=d60d64b3ee65';
+import { titleFor, jobTopCap, jobLevelCap, TITLE_LEVELS } from '../data/job-trials.js?v=5fb965d8d3bd';
+import { ABILITIES } from '../data/abilities.js?v=5fb965d8d3bd';
+import { abilityFor } from '../ability-label.js?v=5fb965d8d3bd';
+import { jobLabel } from '../job-label.js?v=5fb965d8d3bd';
 
 export const GROW_STATS = ['maxHp', 'maxMp', 'str', 'def', 'agi', 'mag', 'heal'];
 const SHORT = { maxHp: 'HP', maxMp: 'MP', str: '力', def: '守り', agi: '素早さ', mag: '魔力', heal: '回復' };
@@ -76,7 +76,7 @@ export function growthSummary(name, ups = [], jups = [], who = null, opt = {}) {
     if (u.lv === JOB_MAX_LEVEL) notes.push(`★ ${name}は${jn(u.job)}をマスターした！${masterText[u.job] ? `\n${masterText[u.job]}` : ''}`);
     if (TITLE_LEVELS.includes(u.lv)) {
       const t = titleFor(u.job, u.lv, who);
-      if (t) notes.push(`★ ${name}は、しょうごう「${t}」を手に入れた！`);
+      if (t) notes.push(`★ ${name}は、称号「${t}」を手に入れた！`);
     }
     // 上限に なった（まだ 試練で 上げられる）: 試練の番人の 知らせ
     if (opt.self && who && u.lv >= JOB_MAX_LEVEL && u.lv < jobTopCap(u.job) && u.lv >= jobLevelCap(who, u.job)) {

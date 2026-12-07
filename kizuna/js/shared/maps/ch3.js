@@ -1,19 +1,19 @@
 // 第3章「星の竜がねむる山」の マップ
 // シロガネ地方（フィールド）・氷の洞窟・鉱山・炎の山・竜の試練の神殿・星竜山
 // 町や 村の 形は north-rows.js、ダンジョンの 形は ch3-rows.js（1文字 = 1マス）
-import { T, TILE_INFO, parseRows } from '../tiles.js?v=d60d64b3ee65';
-import { makeRng } from '../rng.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { SEA_PLACES } from './ch2.js?v=d60d64b3ee65';
+import { T, TILE_INFO, parseRows } from '../tiles.js?v=5fb965d8d3bd';
+import { makeRng } from '../rng.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { SEA_PLACES } from './ch2.js?v=5fb965d8d3bd';
 import {
   buildNorth, northZoneAt, northAreaName, northWeatherAt, northBgmAt, NORTH_PLACES, NORTH_POS, TEMPLE_AREA, LAKE3,
   DRAGON_GATE_Y, DRAGON_GATE_X, ROPE, LANDING_FIELD,
-} from './north.js?v=d60d64b3ee65';
+} from './north.js?v=5fb965d8d3bd';
 import {
   ICECAVE1_ROWS, ICECAVE2_ROWS, MINE1_ROWS, MINE2_ROWS, MINE3_ROWS, VOLCANO1_ROWS, VOLCANO2_ROWS, VOLCANO3_ROWS,
   TEMPLE_HALL_ROWS, TEMPLE_COURAGE_ROWS, TEMPLE_WISDOM_ROWS, TEMPLE_BOND_ROWS,
   PEAK1_ROWS, PEAK2_ROWS, PEAK3_ROWS, PEAK4_ROWS, PEAK5_ROWS, PEAK_TOP_ROWS,
-} from './ch3-rows.js?v=d60d64b3ee65';
+} from './ch3-rows.js?v=5fb965d8d3bd';
 
 const VIL = NORTH_PLACES.dragon_village, KAN = NORTH_PLACES.kanatoko, YUN = NORTH_PLACES.yunoha;
 const V = (x, y) => [VIL.x + x, VIL.y + y];
@@ -124,9 +124,9 @@ const NORTH_NPCS = [
   npc('c3_k_item', '道具屋のおかみ', K(4, 12), 'mine_wife', 'c3_shop_item', { dir: 'down' }),
   npc('c3_k_armor', '防具屋のおにいさん', K(28, 13), 'miner', 'c3_shop_armor', { dir: 'down' }),
   npc('c3_k_inn', '宿屋のおかみ', K(2, 20), 'mine_wife', 'c3_inn_kanatoko', { dir: 'right' }),
-  npc('c3_k_priest', '神父さま', K(17, 20), 'priest', 'church', { dir: 'down' }),
+  npc('c3_k_priest', '神父様', K(17, 20), 'priest', 'church', { dir: 'down' }),
   npc('c3_k_banker', '預かり所のおじさん', K(23, 19), 'banker_m', 'bank_kanatoko', { dir: 'down' }),
-  npc('tetsujii', 'かじ屋のテツジイ', K(29, 19), 'old_smith', 'c3_tetsujii', { dir: 'down' }),
+  npc('tetsujii', '鍛冶屋のテツジイ', K(29, 19), 'old_smith', 'c3_tetsujii', { dir: 'down' }),
   npc('c3_k_miner1', '鉱夫', K(9, 13), 'miner', 'c3_k_miner1', { wander: 2 }),
   npc('c3_k_miner2', '鉱夫', K(19, 7), 'miner2', 'c3_k_miner2'),
   npc('c3_k_wife', '鉱夫のおくさん', K(20, 17), 'mine_wife', 'c3_k_wife', { wander: 2 }),
@@ -150,11 +150,11 @@ const NORTH_NPCS = [
   npc('c3_y_monkey', '温泉のサル', Y(4, 11), 'monkey', 'c3_monkey', { solid: true }),
 
   // フィールド
-  npc('c3_landing_guide', '旅のかりゅうど', [62, 93], 'snow_hunter', 'c3_landing_guide', { wander: 1 }),
+  npc('c3_landing_guide', '旅の狩人', [62, 93], 'snow_hunter', 'c3_landing_guide', { wander: 1 }),
   npc('c3_fisher', '氷つりのおじさん', [41, 56], 'snow_m', 'c3_fisher', { dir: 'left' }),
   npc('fox', 'ユキマル', [P.fox.x, P.fox.y], 'fox', 'c3_fox', { show: { all: ['q_fox_start'], not: ['q_fox_found'] }, wander: 1 }),
-  npc('c3_hermit', 'ふしぎな老人', [P.spa.x + 4, P.spa.y - 4], 'snow_m', 'c3_hermit'),
-  npc('c3_spa_monkey', 'ひみつの温泉のサル', [P.spa.x + 1, P.spa.y + 1], 'monkey', 'c3_monkey', { solid: true }),
+  npc('c3_hermit', '不思議な老人', [P.spa.x + 4, P.spa.y - 4], 'snow_m', 'c3_hermit'),
+  npc('c3_spa_monkey', '秘密の温泉のサル', [P.spa.x + 1, P.spa.y + 1], 'monkey', 'c3_monkey', { solid: true }),
   npc('star_iron', '光る石', [P.crater.x, P.crater.y], 'night_glint', 'c3_star_iron', { show: { not: ['q_star_iron'] }, solid: false }),
   // なだれの そばで まっている ブリザマンモス（おとなしく なった あと）
   npc('mammoth_calm', 'ブリザマンモス', [84, 50], 'mon:blizzard_mammoth', 'c3_mammoth_calm', { show: { all: ['c3_mammoth'] }, big: true }),
@@ -178,11 +178,11 @@ const NORTH_CHESTS = [
 const NORTH_SIGNS = [
   { x: 62, y: 91, text: 'ここはシロガネ地方の雪原。\n↑ 竜守りの村' },
   { x: 45, y: 59, text: '← 白銀の湖・氷の洞窟\n（湖の氷はつるつる。すべりに注意！）' },
-  { x: 26, y: 47, text: '氷の洞窟\n（中は氷のゆか。一度すべり出すと止まれないぞ）' },
+  { x: 26, y: 47, text: '氷の洞窟\n（中は氷のゆか。一度滑り出すと止まれないぞ）' },
   { x: 62, y: 38, text: '↑ 竜の門（星竜山）\n← 竜の試練の神殿' },
   { x: 82, y: 56, text: '→ 鉱山の町カナトコ' },
   { x: 110, y: 62, text: '↓ 温泉の里ユノハ\n（トンネルをぬけた先）' },
-  { x: 28, y: 85, text: 'しずか雪の森\n（雪の上に、小さな足あとがつづいている…）' },
+  { x: 28, y: 85, text: 'しずか雪の森\n（雪の上に、小さな足跡がつづいている…）' },
   { x: 112, y: 33, text: 'カナトコ鉱山\n（関係者以外立ち入り禁止）' },
 ];
 
@@ -191,7 +191,7 @@ const NB = (x, y, kind, name) => ({ x, y, kind, name });
 const NORTH_BOARDS = [
   NB(...V(4, 22), 'inn', '宿屋'), NB(...V(27, 22), 'general', 'よろず屋'), NB(...V(24, 9), 'temple', '竜のほこら'),
   NB(...K(26, 7), 'weapon', '武器屋'), NB(...K(4, 16), 'item', '道具屋'), NB(...K(30, 16), 'armor', '防具屋'),
-  NB(...K(5, 22), 'inn', '宿屋（大浴場）'), NB(...K(16, 22), 'church', '教会'), NB(...K(23, 22), 'bank', '預かり所'), NB(...K(30, 22), 'smith', 'かじ屋'),
+  NB(...K(5, 22), 'inn', '宿屋（大浴場）'), NB(...K(16, 22), 'church', '教会'), NB(...K(23, 22), 'bank', '預かり所'), NB(...K(30, 22), 'smith', '鍛冶屋'),
   NB(...Y(19, 6), 'inn', '温泉宿'), NB(...Y(22, 14), 'item', '道具屋'), NB(...Y(5, 18), 'armor', '防具屋'),
 ];
 
@@ -523,7 +523,7 @@ function temple() {
     ],
     signs: [
       { x: 13, y: 1, text: '↑ 勇気の間\n「おそれを知る者こそ、まことの勇者なり」' },
-      { x: 1, y: 10, text: '← ちえの間\n「日と星の道すじを知る者よ、来たれ」' },
+      { x: 1, y: 10, text: '← ちえの間\n「日と星の道筋を知る者よ、来たれ」' },
       { x: 27, y: 10, text: '→ きずなの間\n「心を合わせし者たちよ、来たれ」' },
     ],
     warps: [
@@ -554,7 +554,7 @@ function temple() {
     bgm: 'temple', sky3d: { bg: '#141a33', fog: 0x101428 },
     altarScript: 'c3_wz_altar',
     chests: [{ id: 'tw_a', x: 2, y: 4, item: 'seed_mag', show: { all: ['c3_wisdom'] } }, { id: 'tw_b', x: 20, y: 4, item: 'sage_hat', show: { all: ['c3_wisdom'] } }],
-    signs: [{ x: 9, y: 18, text: '「日は東からのぼり、南の空を通って、西へしずむ。\n　夜には、北の空に動かぬ星がかがやく。\n　――日と星の道すじのとおりに、火をともせ」' }],
+    signs: [{ x: 9, y: 18, text: '「日は東からのぼり、南の空を通って、西へしずむ。\n　夜には、北の空に動かぬ星がかがやく。\n　――日と星の道筋のとおりに、火をともせ」' }],
     warps: [{ x: 11, y: 20, to: { map: 'dragon_temple', x: 1.6, y: 11.5, dir: 'right' } }],
     actions: Object.entries(WISDOM_BRAZIERS).map(([d, [x, y]]) => ({ x, y, script: `c3_wz_${d}` })),
     zoneAt: () => 'safe:trial',
@@ -574,7 +574,7 @@ function temple() {
 
 function peak() {
   const out = { bgm: 'temple', sky3d: { bg: '#c8d2e2', fog: 0xd8e0ec } };
-  const p1 = dungeon('peak1', '星竜山　ふぶきの道', PEAK1_ROWS, {
+  const p1 = dungeon('peak1', '星竜山　吹雪の道', PEAK1_ROWS, {
     ...out, weather: 'blizzard',
     chests: [{ id: 'p1_a', x: 3, y: 21, item: 'snow_hood' }, { id: 'p1_b', x: 30, y: 11, item: 'magic_water' }],
     warps: [
@@ -612,7 +612,7 @@ function peak() {
     bgmAt: (x, y) => (x >= 9 && y >= 8 && x < 25 && y < 17 ? 'snowtown' : 'temple'),
     zoneAt: () => 'safe:hut',
   });
-  const p4 = dungeon('peak4', '星竜山　すいしょうのほらあな', PEAK4_ROWS, {
+  const p4 = dungeon('peak4', '星竜山　水晶のほらあな', PEAK4_ROWS, {
     bgm: 'temple', theme: 'ice',
     chests: [{ id: 'p4_a', x: 3, y: 5, item: 'star_robe' }, { id: 'p4_b', x: 22, y: 12, item: 'magic_water', n: 2 }],
     warps: [

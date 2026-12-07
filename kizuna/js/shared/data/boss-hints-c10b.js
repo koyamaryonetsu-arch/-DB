@@ -2,8 +2,8 @@
 // C10B_BOSS_HINTS[戦いの id] = [1回目（ぼんやり）, 2回目（もう 少し）, 3回目（はっきり）]。言う 人は ノクト
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ
 //   ここで mergeBossHints を よぶ（encounters-c10b.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=d60d64b3ee65';
-import { C10B_BATTLE_B as C10B_BATTLE } from '../maps/c10b-flags.js?v=d60d64b3ee65';
+import { mergeBossHints } from './boss-hints.js?v=5fb965d8d3bd';
+import { C10B_BATTLE_B as C10B_BATTLE } from '../maps/c10b-flags.js?v=5fb965d8d3bd';
 
 export const C10B_HINT_WHO = 'ノクト';
 // 第110回 M班: しくみを へらした 形に 合わせた（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
@@ -16,7 +16,7 @@ export const C10B_BOSS_HINTS = {
   [C10B_BATTLE.white]: [
     '3人いるが、本物は1人だ。光っているのが、本物だ。',
     '光っているやつを、ねらえ。にせものは、すりぬけるぞ。',
-    'ぬすむの前ぶれで、ねらわれたら「防御」だ。',
+    'ぬすむの前触れで、ねらわれたら「防御」だ。',
   ],
 };
 

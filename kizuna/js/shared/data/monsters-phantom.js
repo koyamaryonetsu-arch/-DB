@@ -31,7 +31,7 @@ export const MONSTERS_PHANTOM = {
     race: 'beast', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { bolt: 1.35, wind: 0.3, ice: 1.1, dark: 0.8, poison: 0.6, sleep: 0.6, confuse: 0.6 }, drops: { common: ['jou_herb', 10], rare: ['seed_agi', 108] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_gc_wing', cond: 'notRecent:m_gc_wing' }, { w: 2, id: 'm_gc_dive' }, { w: 2, id: 'm_gc_feather' }],
-    desc: '黒い雲をまとった、大きなカラス。風のつばさで、みんなをあおぐ。かみなりの羽にさされると、体がしびれる。雷がよく効く。',
+    desc: '黒い雲をまとった、大きなカラス。風の翼で、みんなをあおぐ。かみなりの羽にさされると、体がしびれる。雷がよく効く。',
   },
   // 風車の番人: 影の城の 風車を 守る、石と 木の 番人。風車の はねの うでで なぎはらう
   mill_keeper: {
@@ -57,7 +57,7 @@ export const MONSTERS_PHANTOM = {
     race: 'beast', size: 'm', hit: 'bite', region: 6,
     resist: { fire: 0.1, ice: 1.4, wind: 1.1, poison: 0.6, sleep: 0.6, confuse: 0.6 }, drops: { common: ['jou_herb', 10], rare: ['seed_str', 108] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_ew_breath', cond: 'notRecent:m_ew_breath' }, { w: 2, id: 'm_ew_fang' }, { w: 1, id: 'm_ew_howl', cond: 'notRecent:m_ew_howl' }],
-    desc: 'もえる毛なみのオオカミ。火の粉のいきをはき、もえるキバでかみつく。氷がよく効く。',
+    desc: 'もえる毛並みのオオカミ。火の粉のいきをはき、もえるキバでかみつく。氷がよく効く。',
   },
   // ろうそくおばけ: 影の城の ろうそくの 火に やどった おばけ。とけた ろうで 足を とめる
   candle_ghost: {
@@ -69,7 +69,7 @@ export const MONSTERS_PHANTOM = {
   },
   // 黒ほのおの騎士: 黒い 炎を まとった よろいの 騎士。イグニアの 城を 守る
   blackflame_knight: {
-    name: '黒ほのおの騎士', lv: 53, hp: 1620, mp: 100, str: 232, def: 204, agi: 70, mag: 170, exp: 1400, gold: 660,
+    name: '黒炎の騎士', lv: 53, hp: 1620, mp: 100, str: 232, def: 204, agi: 70, mag: 170, exp: 1400, gold: 660,
     race: 'demon', size: 'l', hit: 'slash', region: 6,
     resist: { fire: 0.2, ice: 1.3, dark: 0.5, light: 1.1, poison: 0.3, sleep: 0.3, confuse: 0.3 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 108] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_bk_slash' }, { w: 2, id: 'm_bk_wall', cond: 'notRecent:m_bk_wall' }],
@@ -83,7 +83,7 @@ export const MONSTERS_PHANTOM = {
     race: 'slime', size: 'm', flying: true, region: 6,
     resist: { bolt: 1.4, ice: 0.6, fire: 0.6, light: 0.6, poison: 0, sleep: 0.4, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 108] },
     actions: [{ w: 3, id: 'm_mj_sting' }, { w: 2, id: 'm_mj_bubble', cond: 'notRecent:m_mj_bubble' }, { w: 2, id: 'attack' }, { w: 2, id: 'm_mj_glow', cond: ['notRecent:m_mj_glow', 't:noReflect'] }],
-    desc: '鏡のように光る、すきとおったくらげ。体が光ったら、次の番まで呪文をはね返す。しびれる手にも気をつけよう。雷がよく効く。',
+    desc: '鏡のように光る、すきとおったくらげ。体が光ったら、次の番まで呪文を跳ね返す。しびれる手にも気をつけよう。雷がよく効く。',
   },
   // 水かげの大へび: 水の 階の 水路に ひそむ 大きな へび
   shade_serpent: {
@@ -91,7 +91,7 @@ export const MONSTERS_PHANTOM = {
     race: 'dragon', size: 'l', hit: 'bite', region: 6,
     resist: { bolt: 1.3, ice: 0.5, fire: 0.6, poison: 0.3, sleep: 0.5, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_hp', 120] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_ss_bite' }, { w: 2, id: 'm_ss_coil', cond: 'notRecent:m_ss_coil' }, { w: 2, id: 'm_ss_tide', cond: 'notRecent:m_ss_tide' }],
-    desc: '水の階の水路にひそむ、大きなへび。かみつき、しめつけて、うずしおをおこす。雷がよく効く。',
+    desc: '水の階の水路にひそむ、大きなへび。かみつき、しめつけて、渦潮をおこす。雷がよく効く。',
   },
   // あわの歌姫: 水の あわから 生まれた 歌姫。ねむりの 歌と いやしの 歌を うたう
   foam_siren: {
@@ -126,7 +126,7 @@ export const MONSTERS_PHANTOM = {
         addActions: [{ w: 2, id: 'm_ps_tornado_charge', cond: ['notRecent:m_ps_tornado_charge', 'c5:psCalm'] }],
       },
     ],
-    desc: '影の城が写した、嵐の将軍ストルムのまぼろし。前よりずっと強い。マントがふくらんだら、大竜巻の前ぶれ。風のかべをまとうと、物理の攻撃ははね返される。そのときは呪文で戦おう。',
+    desc: '影の城が写した、嵐の将軍ストルムのまぼろし。前よりずっと強い。マントがふくらんだら、大竜巻の前触れ。風のかべをまとうと、物理の攻撃は跳ね返される。そのときは呪文で戦おう。',
   },
   // ── 8階: イグニアのまぼろし（炎の ふういんの とびらの 前）──
   // castle.fuel … 大炎の とき すいこむ かげ火 1体ごとに 大炎が この ぶん 強く なる（per）。call … 1回に よぶ かげ火の 数・max … いっしょに いる 数
@@ -147,9 +147,9 @@ export const MONSTERS_PHANTOM = {
     ],
     phases: [
       { hpBelow: 0.5, msg: ['イグニアのまぼろし「ふふ…この炎で、もやしつくしてあげる！」'], buff: { atk: 1.15 }, summon: [PHANTOM_FLAME, PHANTOM_FLAME] },
-      { hpBelow: 0.2, msg: ['イグニアのまぼろしの炎のつばさが、ゆらぎ始めた…！', '守りが弱くなった！'], debuff: { def: 0.75 } },
+      { hpBelow: 0.2, msg: ['イグニアのまぼろしの炎の翼が、ゆらぎ始めた…！', '守りが弱くなった！'], debuff: { def: 0.75 } },
     ],
-    desc: '影の城が写した、炎の魔女イグニアのまぼろし。かげ火をよび出す。つばさを広げたら大炎の前ぶれ。そのとき、のこっているかげ火をすいこんで、大炎が強くなる。かげ火は氷がよく効く。',
+    desc: '影の城が写した、炎の魔女イグニアのまぼろし。かげ火を呼び出す。翼を広げたら大炎の前触れ。そのとき、のこっているかげ火をすいこんで、大炎が強くなる。かげ火は氷がよく効く。',
   },
   // ── 12階: モルガナのまぼろし（水の ふういんの とびらの 前。3人の うち 1人が 本物）──
   // castle.tide … 水かさ（max … いっぱい・down … 水の衣を 雷で はじいた ときに 下がる ぶん）
@@ -161,7 +161,7 @@ export const MONSTERS_PHANTOM = {
     // まぶしいのは 1回だけ（第4章の モルガナより 強い）
     mirage: {
       cycle: 6, mirror: 10, heal: 0.006, cloneAtk: 0.6, cloneActions: [{ w: 2, id: 'attack' }, { w: 2, id: 'm_pm_splash' }],
-      remake: 'm_morgana_mirage', dazzled: 'm_pm_dazzled', laughBy: 'モルガナのまぼろしのわらい声',
+      remake: 'm_morgana_mirage', dazzled: 'm_pm_dazzled', laughBy: 'モルガナのまぼろしの笑い声',
       downMsg: 'まぼろしの分身も、水になって消えていった…！',
       intro: ['モルガナのまぼろしが、3人にふえた！', '（どれが本物…？よく見ると、何かがちがうような…）'],
     },
@@ -179,7 +179,7 @@ export const MONSTERS_PHANTOM = {
       { hpBelow: 0.5, msg: ['モルガナのまぼろしの目が、あやしく青く光った！', '攻撃力が上がった！'], buff: { atk: 1.15 } },
       { hpBelow: 0.2, msg: ['モルガナのまぼろしのすがたが、ゆらぎ始めた…！', '守りが弱くなった！'], debuff: { def: 0.75 } },
     ],
-    desc: '影の城が写した、水鏡の魔人モルガナのまぼろし。3人のうち1人が本物で、分身に当てるとキズがいえる。水の衣は雷で破れる。同じ呪文を続けると、はね返される。モルガナが動くたびに水かさが上がり、いっぱいになると大波。水の衣を雷ではじくと、水かさが下がる。',
+    desc: '影の城が写した、水鏡の魔人モルガナのまぼろし。3人のうち1人が本物で、分身に当てるとキズがいえる。水の衣は雷で破れる。同じ呪文を続けると、跳ね返される。モルガナが動くたびに水かさが上がり、いっぱいになると大波。水の衣を雷ではじくと、水かさが下がる。',
   },
 };
 
@@ -191,14 +191,14 @@ export const PHANTOM_HIDDEN = {
     race: 'demon', size: 'm', hit: 'slash', noBefriend: true, art: 'storm_soldier', tint: { hueTo: 196, sat: 0.55, light: 0.95 },
     resist: { ...BOSS_STATUS, wind: 0.4, bolt: 0.8, light: 1.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_pss_slash' }],
-    desc: 'ストルムのまぼろしがよび出した、嵐の兵のまぼろし。風のやいばで切りかかる。',
+    desc: 'ストルムのまぼろしが呼び出した、嵐の兵のまぼろし。風のやいばで切りかかる。',
   },
   [PHANTOM_FLAME]: {
     name: 'かげ火のまぼろし', lv: 52, hp: 1500, mp: 0, str: 220, def: 110, agi: 110, mag: 260, exp: 500, gold: 0,
     race: 'undead', size: 's', noBefriend: true, art: 'shadow_flame', tint: { hueTo: 292, sat: 0.9, light: 1.05 },
     resist: { ...BOSS_STATUS, fire: 0, dark: 0.3, light: 1.6, ice: 2 },
     actions: [{ w: 3, id: 'm_pf_fire' }, { w: 1, id: 'attack' }],
-    desc: 'イグニアのまぼろしがよび出した、むらさきのかげ火。大炎のときに、すいこまれてしまう。氷がとてもよく効く。',
+    desc: 'イグニアのまぼろしが呼び出した、むらさきのかげ火。大炎のときに、すいこまれてしまう。氷がとてもよく効く。',
   },
 };
 export function addPhantomHidden(table) {

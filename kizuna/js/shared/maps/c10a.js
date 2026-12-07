@@ -8,20 +8,20 @@
 //   ささやきの森の ひらけた 所（overworld）… 切りかぶの 近道（c10_note_fa から）
 //   ながれ星のくぼ地 … 場面 0 の マス（c9_act4 から。幕が 開いて いる 時だけ 動く）・赤と 緑の 音の 台（音を 置くと 光る）
 // ・「行った 所」の 記録は 5まいとも 取らない（map.noExplore。引っこしコードを のばさない）。地図は 全部 見える（c9dShowAll）
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { parseRows16 } from './past.js?v=d60d64b3ee65';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { parseRows16 } from './past.js?v=5fb965d8d3bd';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=5fb965d8d3bd';
 import {
   R1_ROWS, R2_ROWS, R3_ROWS, G1_ROWS, G2_ROWS, C10A_POS, cells10a, CRATER_STAIRS10A, CRATER_SCENE10A, UNDER_ROOT10A, STUMP10A,
   PED_RE10A, PED_FA10A, CRATER_FORK10A,
-} from './c10a-rows.js?v=d60d64b3ee65';
+} from './c10a-rows.js?v=5fb965d8d3bd';
 import {
   C10A, C10A_ACT4, C10A_RED, C10A_GREEN, C10A_BUDS, C10A_LEVERS, C10A_BONUS, C10A_PED, C10A_MAP, C10A_MAP_IDS, C10A_TABLE, C10A_CHEST_IDS,
   C10A_TRACKS, C10A_RED_BOSS_NAME, C10A_GREEN_BOSS_NAME,
-} from './c10a-flags.js?v=d60d64b3ee65';
-import { PEDESTALS9C } from './c9c.js?v=d60d64b3ee65';
-import { c10aChest } from '../data/items-c10a.js?v=d60d64b3ee65';
+} from './c10a-flags.js?v=5fb965d8d3bd';
+import { PEDESTALS9C } from './c9c.js?v=5fb965d8d3bd';
+import { c10aChest } from '../data/items-c10a.js?v=5fb965d8d3bd';
 
 export const CH10A_MAPS = [...C10A_MAP_IDS];
 
@@ -81,7 +81,7 @@ function buildR1() {
   const m = redMap(C10A_MAP.r1, '炎の山　古い道　1階', R1_ROWS, P, C10A_CHEST_IDS.red.slice(0, 2), C10A_TABLE.r1);
   warp(m, P.up, CRATER_STAIRS10A.map, below(CRATER_STAIRS10A), 'down');
   warp(m, P.down, C10A_MAP.r2, below(C10A_POS.c10r_2.up), 'down');
-  m.areaName = (x, y) => (y >= 18 && y <= 20 ? '炎の山　古い道　ようがんの川' : '炎の山　古い道　1階');
+  m.areaName = (x, y) => (y >= 18 && y <= 20 ? '炎の山　古い道　溶岩の川' : '炎の山　古い道　1階');
   return m;
 }
 function buildR2() {
@@ -176,7 +176,7 @@ function buildG1() {
   const I = P.iceBud;
   m.gates.push({ x: I.x, y: I.y, closed: T.C10A_ICEBUD, open: T.C10A_FIREBLOOM, flag: C10A_BONUS.green });
   m.actions.push({ x: I.x, y: I.y, script: 'c10g_icebud', show: { not: [C10A_BONUS.green] } });
-  m.areaName = (x, y) => (y >= 25 ? '根の国　下の原' : y >= 12 ? '根の国　まん中の原' : x <= 11 ? '根の国　西の高い台' : '根の国　上の段');
+  m.areaName = (x, y) => (y >= 25 ? '根の国　下の原' : y >= 12 ? '根の国　真ん中の原' : x <= 11 ? '根の国　西の高い台' : '根の国　上の段');
   return m;
 }
 function buildG2() {

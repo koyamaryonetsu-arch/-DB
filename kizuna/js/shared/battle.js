@@ -7,139 +7,141 @@
 //
 // サーバー（家族サーバー）でも ブラウザ（ひとりモード）でも おなじ コードが うごく
 
-import { makeRng } from './rng.js?v=d60d64b3ee65';
+import { makeRng } from './rng.js?v=5fb965d8d3bd';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
-import { colorMon } from './data/variants.js?v=d60d64b3ee65';
-import { ABILITIES, ELEMENT_ORDER, ELEMENT_NAMES } from './data/abilities.js?v=d60d64b3ee65';
+import { colorMon } from './data/variants.js?v=5fb965d8d3bd';
+import { ABILITIES, ELEMENT_ORDER, ELEMENT_NAMES } from './data/abilities.js?v=5fb965d8d3bd';
 // 第114回 A1班: お気に入りの 数（1セット 16こ）
-import { FAV_MAX } from './favorites.js?v=d60d64b3ee65';
+import { FAV_MAX } from './favorites.js?v=5fb965d8d3bd';
 // 推理（deduce）で ねらう 属性（第26回の 探ていの 技）
-import { deduceElement } from './data/abilities-jobs6.js?v=d60d64b3ee65';
-import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js?v=d60d64b3ee65';
+import { deduceElement } from './data/abilities-jobs6.js?v=5fb965d8d3bd';
+import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js?v=5fb965d8d3bd';
 // 合体技（2人・3人・4人。battle-dual.js）
-import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js?v=d60d64b3ee65';
-import { MONSTERS } from './data/monsters.js?v=d60d64b3ee65';
+import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js?v=5fb965d8d3bd';
+import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
 // 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
-import { eraOn, eraScale } from './data/era-r110.js?v=d60d64b3ee65';
-import { ITEMS } from './data/items.js?v=d60d64b3ee65';
-import { JOBS } from './data/jobs.js?v=d60d64b3ee65';
-import { computeStats, learnedAbilities, penaltyFor, mpCost, weaponOk, comboAllowed, hiraAllowed, battleAbilityOk } from './stats.js?v=d60d64b3ee65';
+import { eraOn, eraScale } from './data/era-r110.js?v=5fb965d8d3bd';
+import { ITEMS } from './data/items.js?v=5fb965d8d3bd';
+import { JOBS } from './data/jobs.js?v=5fb965d8d3bd';
+import { computeStats, learnedAbilities, penaltyFor, mpCost, weaponOk, comboAllowed, hiraAllowed, battleAbilityOk } from './stats.js?v=5fb965d8d3bd';
 // 第110回 P班: 職業レベルの ボーナスの 見えない 値（job-bonus.js）
-import { SPELL_CRIT_MULT } from './job-bonus.js?v=d60d64b3ee65';
-import { decideMonster, decideAlly } from './ai.js?v=d60d64b3ee65';
-import { ENEMY_RATES, strengthenEnemy } from './data/difficulty.js?v=d60d64b3ee65';
+import { SPELL_CRIT_MULT } from './job-bonus.js?v=5fb965d8d3bd';
+import { decideMonster, decideAlly } from './ai.js?v=5fb965d8d3bd';
+import { ENEMY_RATES, strengthenEnemy } from './data/difficulty.js?v=5fb965d8d3bd';
 // 第4章の しかけ（まぼろしの分身・月の鏡・そうびしたまま 使う 道具）
-import { setupMirage, mirageHit, mirageVanish, mirageDown, mirageSync, mirageRemake, ch4ItemCheck, ch4UseItem, mirrorSnap } from './battle-ch4.js?v=d60d64b3ee65';
-import { gearFxActor, gearAfterAttack, gearRegen, gearCounterNote, gearUseCheck, gearUse, attackMods } from './battle-gearfx.js?v=d60d64b3ee65';
+import { setupMirage, mirageHit, mirageVanish, mirageDown, mirageSync, mirageRemake, ch4ItemCheck, ch4UseItem, mirrorSnap } from './battle-ch4.js?v=5fb965d8d3bd';
+import { gearFxActor, gearAfterAttack, gearRegen, gearCounterNote, gearUseCheck, gearUse, attackMods } from './battle-gearfx.js?v=5fb965d8d3bd';
 // 第88回: 作品の 品の とどく 広さ・そろい（パーティー）（battle-r88.js）
-import { reachFor, falloffCat, multiAttackLine, applyPartySets } from './battle-r88.js?v=d60d64b3ee65';
+import { reachFor, falloffCat, multiAttackLine, applyPartySets } from './battle-r88.js?v=5fb965d8d3bd';
 // 第88回 G13班: ふんばる・百味ビーンズ・スーパースター（battle-r88.js）
-import { r88Endure, r88BattleStart, r88ActEnd, r88StatusBlock } from './battle-r88.js?v=d60d64b3ee65';
+import { r88Endure, r88BattleStart, r88ActEnd, r88StatusBlock } from './battle-r88.js?v=5fb965d8d3bd';
 // 第4章 Step 6 の 砂に もぐる（ねらえない。battle-ch4.js）
-import { burrowStart, burrowWarn, burrowBlock, hiddenFrom } from './battle-ch4.js?v=d60d64b3ee65';
-import { shownEquipKey } from './look-equip.js?v=d60d64b3ee65';
+import { burrowStart, burrowWarn, burrowBlock, hiddenFrom } from './battle-ch4.js?v=5fb965d8d3bd';
+import { shownEquipKey } from './look-equip.js?v=5fb965d8d3bd';
 // 第4章 Step 7 の 砂の底の神殿と モルガナ（呪文を はね返す・鏡写し・水の衣・大波・水のろう・水の守りの歌・鏡のうつし身。battle-temple.js）
-import { setupTemple, templeTurnStart, prisonTurn, reflectSpell, templeEffect, templeEst, templeDamage, templeKill, templePub, templeSnap } from './battle-temple.js?v=d60d64b3ee65';
+import { setupTemple, templeTurnStart, prisonTurn, reflectSpell, templeEffect, templeEst, templeDamage, templeKill, templePub, templeSnap } from './battle-temple.js?v=5fb965d8d3bd';
 // 第5章 Step 2 の 星の塔と 星の番人アルゴス（見通しの目。battle-ch5.js）
-import { towerTurnStart, foreseeCheck, towerEffect, towerKill, towerPub } from './battle-ch5.js?v=d60d64b3ee65';
+import { towerTurnStart, foreseeCheck, towerEffect, towerKill, towerPub } from './battle-ch5.js?v=5fb965d8d3bd';
 // 第5章 Step 4 の ガイアイーター（多部位の 戦い。battle-gaia.js）
-import { setupGaia, gaiaDamage } from './battle-gaia.js?v=d60d64b3ee65';
+import { setupGaia, gaiaDamage } from './battle-gaia.js?v=5fb965d8d3bd';
 // 第5章 Step 5 の ノクトの影（職業の まね・合体技の よやくを こわす。battle-nocto.js）
-import { setupNocto, noctoDamage } from './battle-nocto.js?v=d60d64b3ee65';
+import { setupNocto, noctoDamage } from './battle-nocto.js?v=5fb965d8d3bd';
 // 第5章 Step 6・7 の ノクト（1回目）と 大地の神殿の 魔物（地われ・手をのばす・HP半分で 終わる・まもる・おこる。battle-earth.js）
-import { setupEarth, earthDamage, earthStop, riftTurn, reachOk, reach } from './battle-earth.js?v=d60d64b3ee65';
+import { setupEarth, earthDamage, earthStop, riftTurn, reachOk, reach } from './battle-earth.js?v=5fb965d8d3bd';
 // 第5章 Step 9 の ノクト（本気）と 魔王ソリトゥス（3つの 段階・ひとりにする・よびかける・家族の きずな技。battle-final.js）
-import { setupFinal, finalDamage, finalPhase, finalCmdOk, finalCmd, aloneBlock } from './battle-final.js?v=d60d64b3ee65';
+import { setupFinal, finalDamage, finalPhase, finalCmdOk, finalCmd, aloneBlock } from './battle-final.js?v=5fb965d8d3bd';
 // 第5章 Step 8 の 影の城の 3人の まぼろし（はじめの ことば・水かさ・風のかべ。battle-phantom.js）
-import { setupPhantom, phantomDamage, phantomEst } from './battle-phantom.js?v=d60d64b3ee65';
+import { setupPhantom, phantomDamage, phantomEst } from './battle-phantom.js?v=5fb965d8d3bd';
 // 第2部 第6章 Step 1・2 の サンドクロック（砂が落ちきると…）・ギアドン（まき戻し）。battle-ch6.js
-import { setupCh6, ch6Damage } from './battle-ch6.js?v=d60d64b3ee65';
+import { setupCh6, ch6Damage } from './battle-ch6.js?v=5fb965d8d3bd';
 // 第2部 第6章 Step 6: ゼンマイの 2だんめ（歯車・文字ばんの 針。battle-tokei6.js）
-import { tokei6Phase } from './battle-tokei6.js?v=d60d64b3ee65';
+import { tokei6Phase } from './battle-tokei6.js?v=5fb965d8d3bd';
 // 第33回: 3年B組の担任は 学校の 仲間が いると 技が 強く なる（battle-r33.js）
-import { classmateMult } from './battle-r33.js?v=d60d64b3ee65';
+import { classmateMult } from './battle-r33.js?v=5fb965d8d3bd';
 // 第51回 C3: 幻の職業の しかる・消す・装備の 作りかえ・観客（battle-phantom-c.js）と 戦いの 天気（battle-weather.js）
-import { phantomCEffect, phantomCDamage } from './battle-phantom-c.js?v=d60d64b3ee65';
-import { weatherMult, weatherTick, weatherSnap, skillWeather } from './battle-weather.js?v=d60d64b3ee65';
+import { phantomCEffect, phantomCDamage } from './battle-phantom-c.js?v=5fb965d8d3bd';
+import { weatherMult, weatherTick, weatherSnap, skillWeather } from './battle-weather.js?v=5fb965d8d3bd';
 // 第66回 C班: 会長の 黄金のボディーガード（お金で 守る）・働き方改革の星の 定時の 回復（battle-r66c.js）
-import { goldGuard, r66cTurnStart } from './battle-r66c.js?v=d60d64b3ee65';
+import { goldGuard, r66cTurnStart } from './battle-r66c.js?v=5fb965d8d3bd';
 // 第37回 A: サファラ闘技場の 王者の しかけ（属性の よろい。battle-arena.js）
-import { setupArena, arenaDamage } from './battle-arena.js?v=d60d64b3ee65';
+import { setupArena, arenaDamage } from './battle-arena.js?v=5fb965d8d3bd';
 // 第33回: 男の子の 美少女戦士・セーラームーンは タキシード仮面ふうの 技の 名前・セリフ・えんしゅつ（強さは おなじ）
-import { abilityFor, isMasc, dualMasc } from './ability-label.js?v=d60d64b3ee65';
+import { abilityFor, isMasc, dualMasc } from './ability-label.js?v=5fb965d8d3bd';
 // 第48回: 大技（ax_〜）の 時間（ためて はなつ あいだ つぎの 行動を まつ。shared/ax-time.js）
-import { axMarkEvent } from './ax-time.js?v=d60d64b3ee65';
-import { DUAL_TECHS } from './data/dual.js?v=d60d64b3ee65';
+import { axMarkEvent } from './ax-time.js?v=5fb965d8d3bd';
+import { DUAL_TECHS } from './data/dual.js?v=5fb965d8d3bd';
 // 第38回 C: バフ・デバフ・かばう は 行動の 回数で 切れる・じわじわ回復は 行動の はじめに・技の レベル（buff-acts.js）
-import { BUFF_ACTS, renewLeft, leftOf, skillLevel, regenTimes, REGEN_BASE } from './buff-acts.js?v=d60d64b3ee65';
-export { BUFF_ACTS } from './buff-acts.js?v=d60d64b3ee65';
-import { bossDmgRate } from './data/boss-r38.js?v=d60d64b3ee65';
+import { BUFF_ACTS, renewLeft, leftOf, skillLevel, regenTimes, REGEN_BASE } from './buff-acts.js?v=5fb965d8d3bd';
+export { BUFF_ACTS } from './buff-acts.js?v=5fb965d8d3bd';
+import { bossDmgRate } from './data/boss-r38.js?v=5fb965d8d3bd';
 // 第50回 D4: 上の 職業の 技ほど 補助が 長く・2だんかい・回復が 多い（skill-tier.js。ev.tier に 入れて つかう）
-import { skillMods, evMods } from './skill-tier.js?v=d60d64b3ee65';
+import { skillMods, evMods } from './skill-tier.js?v=5fb965d8d3bd';
 // 第51回 F: 幻の職業の 記録（家族の キャラの 技の タグの 回数・ダメージ・回復・会心。c.feat → world/phantom.js の addFeats）
-import { abilityTags, newFeat, BIG_HIT } from './data/phantom.js?v=d60d64b3ee65';
+import { abilityTags, newFeat, BIG_HIT } from './data/phantom.js?v=5fb965d8d3bd';
 // 第51回 C1: 幻の職業の 物理の 技（仲間の 数・ためた 気・影分身で 強く なる。battle-phantom-a.js）
-import { phantomAPhys } from './battle-phantom-a.js?v=d60d64b3ee65';
+import { phantomAPhys } from './battle-phantom-a.js?v=5fb965d8d3bd';
 // 第51回 C2: 幻の職業の 先読み・バリア・二重呪文・剣気（battle-r51b.js）
-import { r51bEffect, r51bPerform, r51bAfterCast, barrierDamage, kenkiCrit, kenkiMult, kenkiGain, r51bPub } from './battle-r51b.js?v=d60d64b3ee65';
+import { r51bEffect, r51bPerform, r51bAfterCast, barrierDamage, kenkiCrit, kenkiMult, kenkiGain, r51bPub } from './battle-r51b.js?v=5fb965d8d3bd';
 // 第66回 A: ポケモンマスターの 仲間の 魔物と いっしょの 技（monPal。battle-r66a.js）
-import { r66aMonPal } from './battle-r66a.js?v=d60d64b3ee65';
+import { r66aMonPal } from './battle-r66a.js?v=5fb965d8d3bd';
 // 第72回: 元気玉（みんなの HPを 少しずつ 集める。battle-genki.js）
-import { genkiAct } from './battle-genki.js?v=d60d64b3ee65';
+import { genkiAct } from './battle-genki.js?v=5fb965d8d3bd';
 // 第66回 E2: セーブと ロード（ゲームの神）・楽天ポイント（楽天ゴールド・ブラックカードマン）。battle-r66e2.js
-import { r66e2Effect, cardPtMult } from './battle-r66e2.js?v=d60d64b3ee65';
+import { r66e2Effect, cardPtMult } from './battle-r66e2.js?v=5fb965d8d3bd';
 // 第82回 B班: YAIBA の 系統の 玉がえ・きょだい化・雷神の守り・四つ玉斬り（battle-r82b.js）
-import { r82bPhys, r82bEffect, r82bTurnStart, r82bElement, r82bDamage, r82bPub } from './battle-r82b.js?v=d60d64b3ee65';
-import { sameNameOff, cmdOffList } from './cmd-off.js?v=d60d64b3ee65';
+import { r82bPhys, r82bEffect, r82bTurnStart, r82bElement, r82bDamage, r82bPub } from './battle-r82b.js?v=5fb965d8d3bd';
+import { sameNameOff, cmdOffList } from './cmd-off.js?v=5fb965d8d3bd';
 // 第82回 A: 犬夜叉の 系統（ようかい化・おすわり！・風の技・ばくりゅうは。battle-r82a.js）
-import { r82aTurnStart, youkaiAuto, youkaiCmd, r82aEffect, r82aPhysMult, r82aDamage, r82aResolve, r82aPub } from './battle-r82a.js?v=d60d64b3ee65';
+import { r82aTurnStart, youkaiAuto, youkaiCmd, r82aEffect, r82aPhysMult, r82aDamage, r82aResolve, r82aPub } from './battle-r82a.js?v=5fb965d8d3bd';
 // 第83回 B班: ぬ〜べ〜の 系統（生徒を 守る・おにの手・おふだ・体をはって守る・生徒たちの声。battle-r83b.js）
-import { r83bTurnStart, r83bCover, r83bEffect, r83bPhysMult, r83bMagicMult, r83bDamage, r83bShieldCut, r83bPub } from './battle-r83b.js?v=d60d64b3ee65';
+import { r83bTurnStart, r83bCover, r83bEffect, r83bPhysMult, r83bMagicMult, r83bDamage, r83bShieldCut, r83bPub } from './battle-r83b.js?v=5fb965d8d3bd';
 // 第83回 A班: 封神演義の 系統（作戦・強化ふうじ・太極図・先読みの策・軍師の号令・ほう神計画。battle-r83a.js）
-import { r83aEffect, r83aTurnStart, r83aDamage, r83aBuffBlock, r83aSpeed, r83aPub } from './battle-r83a.js?v=d60d64b3ee65';
+import { r83aEffect, r83aTurnStart, r83aDamage, r83aBuffBlock, r83aSpeed, r83aPub } from './battle-r83a.js?v=5fb965d8d3bd';
 // 第84回 B班: らんま1/2 の 系統（水と お湯の すがた・飛竜しょう天は・かけひき・敵前だい逃亡・心の水。battle-r84b.js）
-import { r84bTurnStart, r84bPhys, r84bEffect, r84bPhysMult, r84bEva, r84bSpeed, r84bDamage, r84bResolve, r84bPub, r84bTaunt } from './battle-r84b.js?v=d60d64b3ee65';
+import { r84bTurnStart, r84bPhys, r84bEffect, r84bPhysMult, r84bEva, r84bSpeed, r84bDamage, r84bResolve, r84bPub, r84bTaunt } from './battle-r84b.js?v=5fb965d8d3bd';
 // 第84回 A班: 幽☆遊☆白書の 系統（れい丸の 数・1回だけ 立ち上がる・仲間のために。battle-r84a.js）
-import { r84aPhys, r84aPhysMult, r84aEffect, r84aTurnStart, r84aRise, r84aPub, reiOk, reiReason } from './battle-r84a.js?v=d60d64b3ee65';
+import { r84aPhys, r84aPhysMult, r84aEffect, r84aTurnStart, r84aRise, r84aPub, reiOk, reiReason } from './battle-r84a.js?v=5fb965d8d3bd';
 // 第85回 B班: 烈火の炎の 系統（火竜をよぶ・まどかの けっかい・るいの まぼろし・晴れで 炎が 強い・姫を守る忍び。battle-r85b.js）
-import { r85bTurnStart, r85bEffect, r85bEva, r85bDamage, r85bCut, r85bFloor, r85bPub } from './battle-r85b.js?v=d60d64b3ee65';
+import { r85bTurnStart, r85bEffect, r85bEva, r85bDamage, r85bCut, r85bFloor, r85bPub } from './battle-r85b.js?v=5fb965d8d3bd';
 // 第85回 A班: スレイヤーズの 系統（となえる・大砲の 呪文・ギガ・スレイブ・ラグナ・ブレード・とう賊たいじ・早口。battle-r85a.js）
-import { r85aLocked, r85aMagic, r85aEffect, r85aTurnStart, r85aAfter, r85aDamage, r85aPub, LOCK_REASON as R85A_LOCK } from './battle-r85a.js?v=d60d64b3ee65';
+import { r85aLocked, r85aMagic, r85aEffect, r85aTurnStart, r85aAfter, r85aDamage, r85aPub, LOCK_REASON as R85A_LOCK } from './battle-r85a.js?v=5fb965d8d3bd';
 // 第3部 第1章 第1幕: 星の子の ほのかな光（味方が みんな 動いた あと）・ともしび・がめんへ（battle-c9a.js）
-import { c9aAfter, c9aPub, c9aSnap, c9aHealMul } from './battle-c9a.js?v=d60d64b3ee65';
+import { c9aAfter, c9aPub, c9aSnap, c9aHealMul } from './battle-c9a.js?v=5fb965d8d3bd';
 // 第3部 第1章 第2幕: 暗い 所の 魔物の「見えにくい」（スピカの てらすで 消える。battle-c9b.js）
-import { c9bEva } from './battle-c9b.js?v=d60d64b3ee65';
+import { c9bEva } from './battle-c9b.js?v=5fb965d8d3bd';
 // 第3部 第1章 第4幕: おかし（動けない・受ける ダメージが ふえる。魔人ムウの おかしビーム。battle-c9d.js）
-import { c9dTaken, c9dIncap } from './battle-c9d.js?v=d60d64b3ee65';
+import { c9dTaken, c9dIncap } from './battle-c9d.js?v=5fb965d8d3bd';
 // 第3部 第2章 第1幕: のぼせた・きのこ・炎で あつく なる・カビで 回復が へる（battle-c10a.js）
-import { c10Stuck, c10aIncap, c10aTaken, c10aHealTo } from './battle-c10a.js?v=d60d64b3ee65';
+import { c10Stuck, c10aIncap, c10aTaken, c10aHealTo } from './battle-c10a.js?v=5fb965d8d3bd';
 // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（battle-tell.js）
-import { tellHold } from './battle-tell.js?v=d60d64b3ee65';
-import { isTalkEvent, talkBegin, talkAfter, talkHold, talkRead, talkJoin } from './battle-talk.js?v=d60d64b3ee65';
+import { tellHold } from './battle-tell.js?v=5fb965d8d3bd';
+import { isTalkEvent, talkBegin, talkAfter, talkHold, talkRead, talkJoin } from './battle-talk.js?v=5fb965d8d3bd';
 // 第86回 B班: 幻の職業 天下一の格闘王（れい丸・しょう天は・カウンターで れい丸が もどる）・混とんの大軍師（みんなでとなえる・太極・ギガ・スレイブ。battle-r86b.js）
-import { r86bEffect, r86bMagic, r86bResolve, r86bPub } from './battle-r86b.js?v=d60d64b3ee65';
+import { r86bEffect, r86bMagic, r86bResolve, r86bPub } from './battle-r86b.js?v=5fb965d8d3bd';
 // 第86回 A班: 幻の職業 2つ（人とようかいのかけ橋〈ためた力・自動で かばう・きずなの力・人とようかいのきずな〉・竜神の剣士〈2つの 属性の 剣〉。battle-r86a.js）
-import { r86aTurnStart, r86aCover, r86aEffect, r86aPhys, r86aElement, r86aPhysMult, r86aDamage, r86aMark, r86aCut, r86aStore, r86aResolve, r86aPub } from './battle-r86a.js?v=d60d64b3ee65';
+import { r86aTurnStart, r86aCover, r86aEffect, r86aPhys, r86aElement, r86aPhysMult, r86aDamage, r86aMark, r86aCut, r86aStore, r86aResolve, r86aPub } from './battle-r86a.js?v=5fb965d8d3bd';
 // 第88回 G3班: まぼろしの回廊の ライバルの 大技（battle-rival-fx-r88.js）
-import { rivalSigEffect } from './battle-rival-fx-r88.js?v=d60d64b3ee65';
+import { rivalSigEffect } from './battle-rival-fx-r88.js?v=5fb965d8d3bd';
 // 第88回 M1班: 魔王の ひらめき技 天地魔闘の構え（受ける ダメージ 半分・手刀の 反撃・とける 時に 火の 鳥）
-import { r88mTurnStart, r88mEffect, r88mMark, r88mCut, r88mNote, r88mResolve, r88mPub } from './battle-r88m.js?v=d60d64b3ee65';
+import { r88mTurnStart, r88mEffect, r88mMark, r88mCut, r88mNote, r88mResolve, r88mPub } from './battle-r88m.js?v=5fb965d8d3bd';
 // 第88回 G15班: 呪文を はね返す・動けなく する・光魔のつえ・まじんのかなづち（battle-r88-dq.js）
-import { r88dqEffect, r88MirrorSpell, r88dqAcc, r88dqAfterAttack } from './battle-r88-dq.js?v=d60d64b3ee65';
+import { r88dqEffect, r88MirrorSpell, r88dqAcc, r88dqAfterAttack } from './battle-r88-dq.js?v=5fb965d8d3bd';
 // 第88回 G17班: 服従のてんびん（魔力くらべ）・鏡れん華の そろい（2人だけ。battle-r88-fr.js）
-import { r88frEffect, applyPairSets } from './battle-r88-fr.js?v=d60d64b3ee65';
+import { r88frEffect, applyPairSets } from './battle-r88-fr.js?v=5fb965d8d3bd';
 // 第88回 G16班: オボンのみ・いのちのたま（battle-r88-pokemon.js）
-import { r88pkActEnd } from './battle-r88-pokemon.js?v=d60d64b3ee65';
+import { r88pkActEnd } from './battle-r88-pokemon.js?v=5fb965d8d3bd';
 // 第88回 G19班: 変装のマスク（battle-r88-g19.js）
-import { r88DodgeTake } from './battle-r88-g19.js?v=d60d64b3ee65';
+import { r88DodgeTake } from './battle-r88-g19.js?v=5fb965d8d3bd';
 // 第87回 A班: 呪文・回復の 魔力の 伸び（味方は 頭打ちの あとも 3分の 1 の 速さで のびる。pow-scale.js）
-import { powScaleFor } from './pow-scale.js?v=d60d64b3ee65';
+import { powScaleFor } from './pow-scale.js?v=5fb965d8d3bd';
+// 第114回 A2班: 技の 個性（型・場面）と 弱点の しるし（skill-identity.js・data/master-r114.js）
+import { typeMult, sceneMult, capScene, skillMark, wkToken } from './skill-identity.js?v=5fb965d8d3bd';
 
 // 第31回: きずなゲージ・きずな技（ミナデイン）は なくなった（ミナデインは 合体技に。data/dual.js の dt_minadein）
 // 合体技の 2人の 強さの 合わせかた（dualProxy）: 強い ほうの 強さ ＋ 弱い ほうの この わりあい
 export const DUAL_MIX = 0.5;
 // 合体技の 強さ・さそいを まつ 時間は battle-dual.js
-export { DUAL_POWER, DUAL_ASK_MS } from './battle-dual.js?v=d60d64b3ee65';
+export { DUAL_POWER, DUAL_ASK_MS } from './battle-dual.js?v=5fb965d8d3bd';
 const COMBO_WINDOW = 6000;
 const LETTERS = 'ABCDEFGH';
 
@@ -938,7 +940,7 @@ export class Battle {
       delete c.status[st];
       const msg = {
         blind: `${c.name}のまぼろしが消えた！`,
-        silence: `${c.name}の呪文のふういんが解けた！`,
+        silence: `${c.name}の呪文の封印が解けた！`,
       }[st];
       if (msg) ev.lines.push(msg);
     }
@@ -1006,7 +1008,7 @@ export class Battle {
           this.pendingEnd = { outcome: 'flee' };
         } else {
           this.fleeBonus += 0.12;
-          ev.lines.push('しかし回りこまれてしまった！');
+          ev.lines.push('しかし回り込まれてしまった！');
         }
         break;
       }
@@ -1035,6 +1037,8 @@ export class Battle {
             break;
           }
         }
+        // 第114回 A2班: 弱点の しるしの きろく（この 技で 当てた 敵の 種類。noteWk。ひらめいた 時は つけない）
+        if (c.side === 'ally') ev.wk = cmd.id;
         ev.lines.push(cast(a.cast || `{a}は${a.name}を使った！`, firstTarget));
         this.pushCoverMsg(ev);
         if (isSpell && this.noSpells) {
@@ -1066,6 +1070,8 @@ export class Battle {
         if (r88MirrorSpell(this, c, a, cmd, ev, pen.powMult, targets)) break;
         const pow = pen.powMult * classmateMult(this, c);
         this.applyAbility(c, a, cmd, ev, pow, targets);
+        // 第114回 A2班: 反動（次の 番が おそい・うでが いたむ。自分は たおれない）
+        this.idnRecoil(c, a, ev);
         // 第51回: 天候をあやつる者の 技は 空も かえる（battle-weather.js）
         skillWeather(this, c, a, ev);
         // 大魔導王の 二重呪文（battle-r51b.js）
@@ -1075,6 +1081,75 @@ export class Battle {
       default:
         ev.lines.push(`${c.name}は様子を見ている。`);
     }
+    // 第114回 A2班: 使った 回数（同じ 戦いで 使う たびに・つづけて 使う たびに）・はじめの 番（skill-identity.js の 場面）
+    if (c.side === 'ally') this.idnAfterAct(c, cmd.type === 'ability' ? cmd.id : `@${cmd.type}`);
+  }
+
+  // ───────────── 第114回 A2班: 技の 個性（型・場面）と 弱点の しるし（skill-identity.js）─────────────
+  // 型・場面の ある 技の しるし（味方の 技だけ。idnOff … 道具で 前の 計算と くらべる 時）
+  idnOf(c, eff) {
+    return c?.side === 'ally' && eff?.idn && this.idnOff !== true ? eff.idn : null;
+  }
+  // 型の ための ようす（生きて いる 仲間の 数）
+  idnState(c) {
+    return { allyN: this.sideOf(c, true).filter((x) => x.alive && !x.fled).length };
+  }
+  // 場面の 倍（idnOff === 'scene' … 場面を 見ない。物さしの「ふつうの 時」を はかる）
+  idnScene(c, t, idn, opts = {}) {
+    if (this.idnOff === 'scene') return 1;
+    const mates = this.sideOf(c, true).filter((x) => x !== c && !x.fled);
+    const allyLow = mates.length ? Math.min(...mates.map((x) => (x.alive && x.maxHp > 0 ? x.hp / x.maxHp : 0))) : 1;
+    const k = this.combo;
+    const chainOn = !!(k?.actor && k.actor !== c.id && this.time - k.time <= COMBO_WINDOW);
+    const s = { enemies: this.sideOf(c, false).filter((x) => x.alive && !x.fled).length, allyLow };
+    return sceneMult(s, c, t, idn, {
+      ...opts,
+      uses: c.idnUse?.[idn.key] || 0,
+      chain: c.idnLast === idn.key ? c.idnChain || 0 : 0,
+      first: !c.idnActed,
+      chainOn,
+      weatherUp: weatherMult(this, c.side, opts.element) > 1,
+    });
+  }
+  // 行動の あと: 使った 回数・つづけて 使った 回数・はじめの 番が すんだ
+  idnAfterAct(c, key) {
+    c.idnActed = true;
+    if (key && !key.startsWith('@')) {
+      c.idnUse = c.idnUse || {};
+      c.idnUse[key] = (c.idnUse[key] || 0) + 1;
+    }
+    c.idnChain = c.idnLast === key ? (c.idnChain || 0) + 1 : 1;
+    c.idnLast = key;
+  }
+  // 反動: slow … 次の 番が おそい／hurt … 最大HPの 1わり（HP は 1 より へらない）
+  idnRecoil(c, a, ev) {
+    const parts = a.effect?.type === 'multi' ? a.effect.parts || [] : [a.effect];
+    const rc = parts.find((p) => p?.idn?.recoil)?.idn?.recoil;
+    if (!rc || c.side !== 'ally' || !c.alive || !(ev.dealt > 0)) return;
+    if (rc === 'slow') {
+      ev.atbAfter = Math.min(ev.atbAfter ?? 0, -40);
+      ev.lines.push(`${c.name}の体が、小さくなってしまった…（次の番がおそくなる）`);
+    } else if (rc === 'hurt') {
+      const d = Math.min(c.hp - 1, Math.max(1, Math.round(c.maxHp * 0.1)));
+      if (d <= 0) return;
+      c.hp -= d;
+      (ev.results = ev.results || []).push({ id: c.id, dmg: d });
+      ev.lines.push(`${c.name}のうでが痛む…${d}のダメージを受けた！`);
+      ev.upd.push(c);
+    }
+  }
+  // 弱点の しるしの きろく: この 技で この 敵の 種類に 当てた（しるしが 出る 組だけ。もどりち: はじめて なら 1）
+  noteWk(c, t, ev) {
+    if (!ev?.wk || c?.side !== 'ally' || c.id !== ev.id || t?.side !== 'enemy' || !t.species || t.clone) return 0;
+    const a = ABILITIES[ev.wk];
+    const m = MONSTERS[t.species];
+    if (!a || !m) return 0;
+    if (!skillMark(a.effect, { resist: m.resist || {}, race: m.race, flying: !!m.flying, boss: !!t.boss })) return 0;
+    const tok = wkToken(t.species, ev.wk);
+    c.wkHit = c.wkHit || new Set();
+    if (c.wkHit.has(tok)) return 0;
+    c.wkHit.add(tok);
+    return 1;
   }
 
   // ムチ・ブーメランの ふつうの 攻撃（何体にも あたる。じゅんに ダメージが へる）
@@ -1400,13 +1475,13 @@ export class Battle {
           if (!t.alive || t.fled) continue;
           if (mirageHit(this, c, t, ev)) continue;
           if (t.boss || t.metal) {
-            ev.lines.push(fmtLine(eff.bossMsg || '{t}は、はかいの力にたえた！', c, t));
+            ev.lines.push(fmtLine(eff.bossMsg || '{t}は、破壊の力にたえた！', c, t));
             this.physHit(c, t, { mult: eff.bossMult || 2 }, ev, 'phys', powMult);
             continue;
           }
           const chance = (eff.chance ?? 0.7) * (t.resist?.destroy ?? 1) * Math.min(1, 0.6 + 0.4 * powMult);
           if (!this.rng.chance(chance)) {
-            ev.lines.push(fmtLine(eff.failMsg || 'しかし{t}は、はかいの力をはねかえした！', c, t));
+            ev.lines.push(fmtLine(eff.failMsg || 'しかし{t}は、破壊の力をはねかえした！', c, t));
             continue;
           }
           const d = t.hp;
@@ -1843,7 +1918,11 @@ export class Battle {
     // atkFrom: 'def' … 攻撃力と 守備力の まんなかで なぐる（ガーディアンの ようさいの一撃 など。守りが かたいほど 強い）
     const base0 = eff.atkFrom === 'def' ? (effAtk(c) + effDfn(c)) / 2 : effAtk(c);
     // HPが 少ないほど 強い（社ちく。gritMult）
-    const atk = base0 * (c.charge && c.charge > 1 ? c.charge : 1) * gritMult(c);
+    // 第114回 A2班: 型（何で 強く なるか）は 力の もとに かける（skill-identity.js）
+    const idn = this.idnOf(c, eff);
+    const grit = gritMult(c);
+    const tm = idn ? typeMult(c, idn, 'phys', grit, this.idnState(c)) : 1;
+    const atk = base0 * tm * (c.charge && c.charge > 1 ? c.charge : 1) * grit;
     if (!estimate && c.charge > 1) c.charge = 1;
     let dmg;
     if (crit) {
@@ -1867,6 +1946,8 @@ export class Battle {
     dmg *= r84aPhysMult(this, c, t, eff, estimate);
     // きずなの力（ようかい化・おにの手と 足さない。第86回 A。battle-r86a.js）
     dmg *= r86aPhysMult(c);
+    // 第114回 A2班: 場面（とくいな 場面。型 × 場面 は 2倍 まで）
+    if (idn) dmg *= capScene(tm, this.idnScene(c, t, idn, { crit, kind: 'phys', element }));
     if (eff.vsRace?.[t.race]) dmg *= eff.vsRace[t.race];
     if (eff.vsElement) for (const [el, m] of Object.entries(eff.vsElement)) if ((t.resist[el] ?? 1) < 1) dmg *= m;
     if (element && element !== 'phys') dmg *= (t.resist[element] ?? 1) * jbWeak(c, t, element);
@@ -1886,10 +1967,19 @@ export class Battle {
     // 魔力は バフ・デバフ（魔力が 上がる 技）も かかる
     const pow = eff.stat === 'heal' ? (c.healPow || 0) : effMag(c);
     const scale = powScaleFor(c, pow, eff);
-    let dmg = base * scale * powMult * enemyFixedScale(c) * gritMult(c);
+    const grit = gritMult(c);
+    let dmg = base * scale * powMult * enemyFixedScale(c) * grit;
+    // 第114回 A2班: 型と 場面（呪文は ダメージに かける。skill-identity.js）
+    const idn = this.idnOf(c, eff);
+    if (idn) {
+      const tm = typeMult(c, idn, 'magic', grit, this.idnState(c));
+      dmg *= tm * capScene(tm, this.idnScene(c, t, idn, { kind: 'magic', element: eff.element }));
+    }
     // 第83回 B班: 魔物の 種類に 強い 呪文（おふだ。battle-r83b.js）
     dmg *= r83bMagicMult(c, t, eff);
-    const r = eff.element ? (t.resist[eff.element] ?? 1) : 1;
+    let r = eff.element ? (t.resist[eff.element] ?? 1) : 1;
+    // 第114回 A2班: 呪文の「かたい 敵に 強い」は 属性の 耐性を 半分 むし
+    if (idn?.scene === 'pierce' && r < 1 && this.idnOff !== 'scene') r += (1 - r) / 2;
     dmg *= r * jbWeak(c, t, eff.element);
     if (t.defending) dmg *= 0.75;
     if (eff.breath && t.buffs.breath) dmg *= 0.5;
@@ -1905,7 +1995,7 @@ export class Battle {
     if (res.resisted || res.dmg === 0) {
       ev.lines.push(t.side === 'enemy' ? `しかし${t.name}には効かなかった！` : `${t.name}はダメージを受けない！`);
       ev.results = ev.results || [];
-      ev.results.push({ id: t.id, miss: true, element: eff.element, aff: this.noteTried(t, eff.element) || undefined });
+      ev.results.push({ id: t.id, miss: true, element: eff.element, aff: this.noteTried(t, eff.element) || undefined, wk: this.noteWk(c, t, ev) || undefined });
       return 0;
     }
     // 第110回 P班: 呪文の 会心（魔力の暴走。職業レベルの ボーナス。job-bonus.js）
@@ -2009,7 +2099,7 @@ export class Battle {
     if (info.nonLethal && dmg >= t.hp) {
       dmg = Math.max(0, t.hp - 1);
       if (dmg <= 0) {
-        ev.lines.push(`${c.name}は手かげんした。`);
+        ev.lines.push(`${c.name}は手加減した。`);
         ev.results.push({ id: t.id, dmg: 0 });
         return;
       }
@@ -2028,7 +2118,7 @@ export class Battle {
     const aff = this.noteTried(t, info.element);
     if (aff === 'weak') ev.lines.push('弱点をついた！');
     else if (aff === 'resist') ev.lines.push(`${t.name}には、あまり効いていない…`);
-    ev.results.push({ id: t.id, dmg, crit: !!info.crit, element: info.element, aff: aff || undefined });
+    ev.results.push({ id: t.id, dmg, crit: !!info.crit, element: info.element, aff: aff || undefined, wk: this.noteWk(c, t, ev) || undefined });
     ev.upd.push(t);
     ev.dealt = (ev.dealt || 0) + dmg;
     ev.lastTarget = t;
@@ -2071,7 +2161,7 @@ export class Battle {
     if (!g) return dmg;
     if (!ev.foreseen) {
       ev.foreseen = true;
-      ev.lines.push(`${g.name}は、大技の予兆を見ぬいていた！`);
+      ev.lines.push(`${g.name}は、大技の予兆を見抜いていた！`);
     }
     return Math.max(1, Math.round(dmg * JOBS[g.job].passive.foresee));
   }
@@ -2099,7 +2189,7 @@ export class Battle {
       t.revived = true;
       t.hp = Math.max(1, Math.round(t.maxHp * (rv.hp ?? 0.5)));
       t.status = {};
-      return [`${t.name}を倒した…と思ったら、ほうたいをまき直して起き上がった！`];
+      return [`${t.name}を倒した…と思ったら、包帯をまき直して起き上がった！`];
     }
     const blocked = rv && (rv.not || []).includes(element) ? [`${t.name}のほうたいが、${element === 'fire' ? 'もえつきた' : 'くずれさった'}！`] : [];
     t.alive = false;

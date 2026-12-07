@@ -44,10 +44,10 @@ export const R66C_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'magic', element: 'blast', base: [120, 145], thr: 70 },
-        { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、選挙のじゅんびでいそがしい！', failMsg: '{t}は、選挙に出なかった！' },
+        { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、選挙の準備でいそがしい！', failMsg: '{t}は、選挙に出なかった！' },
       ],
     },
-    desc: '「解散！」の一声で、国じゅうが大さわぎ。敵全体にダメージ。選挙のじゅんびで、行動がおくれる敵もいる。', cast: '{a}「ここに、解散を宣言します！」', anim: 'r66c_kaisan',
+    desc: '「解散！」の一声で、国じゅうが大騒ぎ。敵全体にダメージ。選挙の準備で、行動がおくれる敵もいる。', cast: '{a}「ここに、解散を宣言します！」', anim: 'r66c_kaisan',
   },
   sor_summit: {
     name: 'サミット', kana: 'さみっと', kind: 'skill', job: 'souri', mp: 20, target: 'allies', role: 'sup',
@@ -88,7 +88,7 @@ export const R66C_ABILITIES = {
     effect: {
       type: 'multi',
       parts: [
-        { type: 'atbSet', add: 35, msg: '{t}は、背すじがぴんとのびた！' },
+        { type: 'atbSet', add: 35, msg: '{t}は、背筋がぴんとのびた！' },
         { type: 'buff', stat: 'atk', mult: 1.4, dur: 40 },
       ],
     },
@@ -107,7 +107,7 @@ export const R66C_ABILITIES = {
   kch_group: {
     name: 'グループ会社大集合', kana: 'ぐるーぷがいしゃだいしゅうごう', kind: 'skill', job: 'kaichou', mp: 22, target: 'enemies',
     effect: { type: 'phys', mult: 0.75, hits: 5, random: true },
-    desc: 'グループの会社の社員たちが、いっせいにかけつける。敵全体に、ランダムで5回ぶつかる。', cast: '{a}「グループのみんな、集合！」', anim: 'r66c_group',
+    desc: 'グループの会社の社員たちが、一斉にかけつける。敵全体に、ランダムで5回ぶつかる。', cast: '{a}「グループのみんな、集合！」', anim: 'r66c_group',
   },
   kaichou_sig: {
     name: '黄金の大判ぶるまい', kana: 'おうごんのおおばんぶるまい', kind: 'skill', job: 'kaichou', mp: 42, target: 'enemies',
@@ -119,7 +119,7 @@ export const R66C_ABILITIES = {
         { type: 'buff', target: 'allies', stat: 'def', mult: 1.25, dur: 30 },
       ],
     },
-    desc: '金色の大判小判が、空からざくざくふりそそぐ、会長の最強の技。敵全体に大ダメージ。さらに、敵にランダムで4回、追いうちをかける。当てた敵のお金の一部が手に入り、仲間全員の守備力も上がる。', cast: '{a}「今日は、大ばんぶるまいだ！」', anim: 'kaichou_sig',
+    desc: '金色の大判小判が、空からざくざくふりそそぐ、会長の最強の技。敵全体に大ダメージ。さらに、敵にランダムで4回、追い打ちをかける。当てた敵のお金の一部が手に入り、仲間全員の守備力も上がる。', cast: '{a}「今日は、大盤振る舞いだ！」', anim: 'kaichou_sig',
   },
 
   // ───────────── 働き方改革の星（伝説の職業。ブラックきぎょうの星＋ほかの 超級職 1つ） ─────────────
@@ -141,7 +141,7 @@ export const R66C_ABILITIES = {
   hwk_telework: {
     name: 'テレワーク', kana: 'てれわーく', kind: 'skill', job: 'hatarakikata', mp: 12, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.5, dur: 40 }, { type: 'buff', stat: 'eva', add: 0.25, dur: 40 }] },
-    desc: '家から、画面ごしにお仕事。自分の守備力が上がり、敵の攻撃もかわしやすくなる。', cast: '{a}は、家からテレワークに切りかえた！', anim: 'buff',
+    desc: '家から、画面ごしにお仕事。自分の守備力が上がり、敵の攻撃もかわしやすくなる。', cast: '{a}は、家からテレワークに切り替えた！', anim: 'buff',
   },
   hwk_flex: {
     name: 'フレックスタイム', kana: 'ふれっくすたいむ', kind: 'skill', job: 'hatarakikata', mp: 18, target: 'allies', role: 'sup',
@@ -168,14 +168,14 @@ export const R66C_ABILITIES = {
         { type: 'heal', target: 'allies', base: [80, 100], thr: 40 },
       ],
     },
-    desc: 'みんなが笑顔で働ける、まっ白にかがやく会社の光。働き方改革の星の最強の技。敵全体に大ダメージ。仲間全員のHPも回復する。', cast: '{a}「みんなで定時に帰って、明日もがんばろう！」', anim: 'hatarakikata_sig',
+    desc: 'みんなが笑顔で働ける、真っ白にかがやく会社の光。働き方改革の星の最強の技。敵全体に大ダメージ。仲間全員のHPも回復する。', cast: '{a}「みんなで定時に帰って、明日もがんばろう！」', anim: 'hatarakikata_sig',
   },
 
   // ───────────── あの方（伝説の職業。黒の組織＋ほかの 超級職 1つ） ─────────────
   ano_mail: {
     name: 'なぞのメール', kana: 'なぞのめーる', kind: 'skill', job: 'ano_kata', mp: 10, target: 'enemies', role: 'sup',
     effect: { type: 'debuff', stat: 'agi', mult: 0.7, dur: 40, chance: 0.85 },
-    desc: 'あの方から、ひみつのメールがとどく。ふしぎな音がひびいて、敵全体の素早さが下がる。', cast: 'ピ・ポ・パ…♪{a}は、ひみつのメールを送った。', anim: 'r66c_mail',
+    desc: 'あの方から、秘密のメールがとどく。不思議な音がひびいて、敵全体の素早さが下がる。', cast: 'ピ・ポ・パ…♪{a}は、秘密のメールを送った。', anim: 'r66c_mail',
   },
   ano_karasu: {
     name: 'カラスの大群', kana: 'からすのたいぐん', kind: 'skill', job: 'ano_kata', mp: 14, target: 'enemies',
@@ -196,10 +196,10 @@ export const R66C_ABILITIES = {
   ano_shirei: {
     name: 'ボスの指令', kana: 'ぼすのしれい', kind: 'skill', job: 'ano_kata', mp: 14, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'agi'], mult: 1.35, dur: 45 },
-    desc: '組織のボスが、ひみつの指令を出す。仲間全員の攻撃力と素早さが上がる。', cast: '{a}「…指令だ。しっかりたのむよ」', anim: 'dark1',
+    desc: '組織のボスが、秘密の指令を出す。仲間全員の攻撃力と素早さが上がる。', cast: '{a}「…指令だ。しっかりたのむよ」', anim: 'dark1',
   },
   ano_shotai: {
-    name: '正体はひみつ', kana: 'しょうたいはひみつ', kind: 'skill', job: 'ano_kata', mp: 14, target: 'self', role: 'sup',
+    name: '正体は秘密', kana: 'しょうたいはひみつ', kind: 'skill', job: 'ano_kata', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'eva', add: 0.3, dur: 40 }, { type: 'buff', stat: 'agi', mult: 1.5, dur: 40 }] },
     desc: 'だれも顔を知らない。かげにかくれて、自分の素早さが上がり、敵の攻撃もかわしやすくなる。', cast: '{a}のすがたが、黒いかげにとけこんだ…', anim: 'r66c_shadow',
   },
@@ -212,7 +212,7 @@ export const R66C_ABILITIES = {
         { type: 'status', status: 'confuse', chance: 0.4, turns: [1, 3] },
       ],
     },
-    desc: '黒いかげが、そっとささやく。敵全体に闇のダメージ。こんらんする敵もいる。', cast: '{a}「…きみは、だれの味方かな？」', anim: 'r66c_shadow',
+    desc: '黒いかげが、そっとささやく。敵全体に闇のダメージ。混乱する敵もいる。', cast: '{a}「…きみは、だれの味方かな？」', anim: 'r66c_shadow',
   },
   ano_kata_sig: {
     name: '七つの子のメロディー', kana: 'ななつのこのめろでぃー', kind: 'skill', job: 'ano_kata', mp: 44, target: 'enemies',
@@ -223,6 +223,6 @@ export const R66C_ABILITIES = {
         { type: 'debuff', stat: 'atk', mult: 0.75, dur: 40, chance: 0.8 },
       ],
     },
-    desc: 'メールの音が「七つの子」のメロディーをかなでると、組織がいっせいに動き出す、あの方の最強の技。敵全体に闇の大ダメージ。敵の攻撃力も下がる。', cast: '♪からす、なぜなくの…{a}のメールが、闇にひびきわたった。', anim: 'ano_kata_sig',
+    desc: 'メールの音が「七つの子」のメロディーをかなでると、組織が一斉に動き出す、あの方の最強の技。敵全体に闇の大ダメージ。敵の攻撃力も下がる。', cast: '♪からす、なぜなくの…{a}のメールが、闇にひびきわたった。', anim: 'ano_kata_sig',
   },
 };

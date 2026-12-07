@@ -1,27 +1,27 @@
 // だいほん（イベント）を すすめる しくみ
-import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=d60d64b3ee65';
-import { ITEMS } from '../data/items.js?v=d60d64b3ee65';
-import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=d60d64b3ee65';
-import { startFixedBattle } from './battles.js?v=d60d64b3ee65';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=d60d64b3ee65';
-import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=d60d64b3ee65';
-import { sayFarewell } from './farewell.js?v=d60d64b3ee65';
+import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=5fb965d8d3bd';
+import { ITEMS } from '../data/items.js?v=5fb965d8d3bd';
+import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=5fb965d8d3bd';
+import { startFixedBattle } from './battles.js?v=5fb965d8d3bd';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=5fb965d8d3bd';
+import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=5fb965d8d3bd';
+import { sayFarewell } from './farewell.js?v=5fb965d8d3bd';
 // 第43回 C: 仲間が いっぱいの 時の えらぶ文・配合して あける・あずかり所へ 送る（world/farewell.js・world/storage.js）
-import { befriendFullSteps, rosterIsFull } from './farewell.js?v=d60d64b3ee65';
-import { depositMonster, storeText } from './storage.js?v=d60d64b3ee65';
-import { tavernInfo, ensureStorage } from './party.js?v=d60d64b3ee65';
-import { MONSTERS } from '../data/monsters.js?v=d60d64b3ee65';
-import { shareBefriend } from './recruit-share.js?v=d60d64b3ee65';
-import { openService } from './services.js?v=d60d64b3ee65';
-import { isNightFor, advanceClock, fracFor } from './clock.js?v=d60d64b3ee65';
-import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=d60d64b3ee65';
-import { GUESTS } from '../data/shops.js?v=d60d64b3ee65';
-import { unstickAll } from './hazards.js?v=d60d64b3ee65';
-import { MAPS, isBlocked } from '../maps/index.js?v=d60d64b3ee65';
+import { befriendFullSteps, rosterIsFull } from './farewell.js?v=5fb965d8d3bd';
+import { depositMonster, storeText } from './storage.js?v=5fb965d8d3bd';
+import { tavernInfo, ensureStorage } from './party.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../data/monsters.js?v=5fb965d8d3bd';
+import { shareBefriend } from './recruit-share.js?v=5fb965d8d3bd';
+import { openService } from './services.js?v=5fb965d8d3bd';
+import { isNightFor, advanceClock, fracFor } from './clock.js?v=5fb965d8d3bd';
+import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=5fb965d8d3bd';
+import { GUESTS } from '../data/shops.js?v=5fb965d8d3bd';
+import { unstickAll } from './hazards.js?v=5fb965d8d3bd';
+import { MAPS, isBlocked } from '../maps/index.js?v=5fb965d8d3bd';
 // 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
-import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=d60d64b3ee65';
+import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=5fb965d8d3bd';
 // 第89回: 宝の地図を えらんで いる 人（だいほんが 終わっても えらび おわるまで「えらんで いる」。world/tm-ask.js）
-import { tmHold } from './tm-ask.js?v=d60d64b3ee65';
+import { tmHold } from './tm-ask.js?v=5fb965d8d3bd';
 
 let runSeq = 1;
 
@@ -375,7 +375,7 @@ export class ScriptRun {
           const r = recruitNpc(w, this.owner, a[0], { force: true });
           if (r.ok) {
             this.batch.push(['sfx', 'join']);
-            this.say(r.joined ? `${r.name}が仲間に加わった！${r.where === 'wagon' ? `\n${r.name}は馬車に乗りこんだ。` : ''}` : `${r.name}が仲間になった！\n（今はルミナの町の酒場で待っている）`);
+            this.say(r.joined ? `${r.name}が仲間に加わった！${r.where === 'wagon' ? `\n${r.name}は馬車に乗り込んだ。` : ''}` : `${r.name}が仲間になった！\n（今はルミナの町の酒場で待っている）`);
           }
           break;
         }
@@ -408,10 +408,10 @@ export class ScriptRun {
           this.batch.push(['sfx', 'join']);
           if (r.where === 'wagon') {
             // パーティーが いっぱいで 馬車が あいていた（洞窟の 中では 馬車は 入り口で 待っている）
-            this.say(wagonHere(s.map) ? `${r.name}が仲間に加わった！\n${r.name}は馬車に乗りこんだ！` : `${r.name}が仲間に加わった！\n${r.name}は入り口で待つ馬車へ向かった！`);
+            this.say(wagonHere(s.map) ? `${r.name}が仲間に加わった！\n${r.name}は馬車に乗り込んだ！` : `${r.name}が仲間に加わった！\n${r.name}は入り口で待つ馬車へ向かった！`);
           } else if (r.joined) this.say(`${r.name}が仲間に加わった！`);
           else this.say(`${r.name}が仲間になった！\n${r.name}はルミナの町の酒場で待っている。`);
-          if (r.benchedName) this.say(`${r.benchedName}は酒場へもどった。${r.stowed?.length ? '\n（装備はふくろにしまった）' : ''}`);
+          if (r.benchedName) this.say(`${r.benchedName}は酒場へもどった。${r.stowed?.length ? '\n（装備は袋にしまった）' : ''}`);
           this.say(`（名前は酒場で変えられるよ）`);
           // 家族の パーティー: いっしょに 戦った 家族の 酒場にも 入る（world/recruit-share.js）
           const sh = shareBefriend(w, s, off.species, befriendLevel(), off.share);

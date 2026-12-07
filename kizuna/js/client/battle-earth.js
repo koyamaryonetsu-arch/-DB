@@ -4,7 +4,7 @@
 // ・かげぶんしん → 合体技の 前ぶれ: 前ぶれの 間は ノクトと 影たちの まわりに 赤むらさきの わ（earthDraw）と バナー。かまえを くずした・HP半分で 終わった ときも バナー
 // ・大地のダンゴムシ: おこると 目が 赤く 光る（だんかいで 大きく）。天空のまもり兵: かばっている 間は 青い わ
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音
-import { el } from './ui/dom.js?v=d60d64b3ee65';
+import { el } from './ui/dom.js?v=5fb965d8d3bd';
 
 const NOCTO1 = 'nocto_1';
 const CLONE = 'nocto_clone';
@@ -20,7 +20,7 @@ export const EARTH_SFX = {
   n1_combo: 'blast', n1c_claw: 'hit',
 };
 // alone … 第5章 Step 9 の ソリトゥスの「ひとりにする」（もどすのは「よびかける」。client/battle-final.js）
-export const TRAP_LABEL = { rift: '地われの中', swallow: 'のみこまれた', alone: 'ひとりぼっち' };
+export const TRAP_LABEL = { rift: '地割れの中', swallow: 'のみこまれた', alone: 'ひとりぼっち' };
 
 // ───────────── 地われ・のみこまれ の しるし ─────────────
 const CSS = `
@@ -78,7 +78,7 @@ export function earthReachPick(scene, a) {
   scene.showMenu(list.map((x) => ({ label: `${x.name}（${TRAP_LABEL[x.trap] || ''}）`, value: x.id })), (it) => scene.send({ type: 'reach', target: it.value }), () => scene.openCommand(), 'だれに手をのばす？');
   scene.targeting = { side: 'ally', done: (id) => scene.send({ type: 'reach', target: id }), dead: false };
 }
-export const REACH_INFO = '地われに落ちた仲間・のみこまれた仲間に手をのばして、すぐに助け出す。\n落ちている間は、動けず、回復も受けられない。';
+export const REACH_INFO = '地割れに落ちた仲間・のみこまれた仲間に手をのばして、すぐに助け出す。\n落ちている間は、動けず、回復も受けられない。';
 
 // ───────────── たたかいの え（client/battle-ch5.js の towerDraw から）─────────────
 export function earthDraw(scene, x, m, c, px, py, w, h, base) {
@@ -141,7 +141,7 @@ export function earthPresent(scene, ev, fx, anim, actor) {
   if (ev.n1Trap && ev.n1Trap.kind !== 'alone') {
     g.audio.sfx('warn');
     if (ev.n1Trap.kind !== 'swallow') scene.shake(420, 4);
-    scene.banner(`！${nameOf(ev.n1Trap.who)}が${ev.n1Trap.kind === 'swallow' ? 'のみこまれた' : '地われに落ちた'}！「手をのばす」で助けよう`, 'danger');
+    scene.banner(`！${nameOf(ev.n1Trap.who)}が${ev.n1Trap.kind === 'swallow' ? 'のみこまれた' : '地割れに落ちた'}！「手をのばす」で助けよう`, 'danger');
   }
   if (fx.type === 'n1Reach' || (ev.n1Free?.by && !ev.slCall)) {
     const who = ev.n1Free?.who || fx.targets?.[0];

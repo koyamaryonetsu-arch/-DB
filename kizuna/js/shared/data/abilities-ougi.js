@@ -19,7 +19,7 @@ export const OUGI_ABILITIES = {
   og_slime_dive: {
     name: 'ぷるぷる大ダイブ', kana: 'ぷるぷるだいだいぶ', kind: 'monster', ougi: 'slime', mp: 10, target: 'enemy',
     effect: { type: 'phys', mult: 2.3, acc: 0.95 },
-    desc: '高くとび上がって、ぷるぷるの体で思いきりぶつかる。敵1体に大きなダメージ。', cast: '{a}は高くとび上がった！ぷるぷる大ダイブ！', anim: 'tackle',
+    desc: '高く飛び上がって、ぷるぷるの体で思い切りぶつかる。敵1体に大きなダメージ。', cast: '{a}は高く飛び上がった！ぷるぷる大ダイブ！', anim: 'tackle',
   },
   og_slime_drop: {
     name: 'いやしのしずく', kana: 'いやしのしずく', kind: 'monster', ougi: 'slime', mp: 20, target: 'allies', role: 'heal',
@@ -32,10 +32,10 @@ export const OUGI_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'phys', mult: 1.6 },
-        { type: 'atbSet', sub: 30, chance: 0.35, msg: '{t}は、ぷるぷるの体にうもれて動けない！', failMsg: '{t}は、なんとかぬけ出した！' },
+        { type: 'atbSet', sub: 30, chance: 0.35, msg: '{t}は、ぷるぷるの体にうもれて動けない！', failMsg: '{t}は、なんとか抜け出した！' },
       ],
     },
-    desc: '仲間のスライムたちを呼び集めて、きょだいなスライムになってのしかかる、スライム系のおうぎ。敵全体に大ダメージ。うもれて動きが止まる敵もいる。', cast: 'スライムたちが、ぞろぞろやって来た…！{a}の、ぷるぷる大合体！', anim: 'quake',
+    desc: '仲間のスライムたちを呼び集めて、巨大なスライムになってのしかかる、スライム系のおうぎ。敵全体に大ダメージ。うもれて動きが止まる敵もいる。', cast: 'スライムたちが、ぞろぞろやって来た…！{a}の、ぷるぷる大合体！', anim: 'quake',
   },
 
   // ───────────── けもの系: するどい キバ・むれの おたけび・王者の ツメ ─────────────
@@ -59,7 +59,7 @@ export const OUGI_ABILITIES = {
   og_plant_whip: {
     name: 'どくばらのムチ', kana: 'どくばらのむち', kind: 'monster', ougi: 'plant', mp: 12, target: 'enemies',
     effect: { type: 'phys', mult: 1.0, status: { status: 'poison', chance: 0.5 } },
-    desc: 'トゲだらけのつるを、大きくふり回す。敵全体にダメージ。毒にすることもある。', cast: '{a}は、トゲだらけのつるをふり回した！', anim: 'slash_multi',
+    desc: 'トゲだらけのつるを、大きく振り回す。敵全体にダメージ。毒にすることもある。', cast: '{a}は、トゲだらけのつるを振り回した！', anim: 'slash_multi',
   },
   og_plant_grace: {
     name: '大森林のめぐみ', kana: 'だいしんりんのめぐみ', kind: 'monster', ougi: 'plant', mp: 18, target: 'allies', role: 'heal',
@@ -80,19 +80,19 @@ export const OUGI_ABILITIES = {
 
   // ───────────── せいれい系: せいれいの 風・魔力の いずみ・四つの せいれいの 力 ─────────────
   og_spirit_gale: {
-    name: 'せいれいのつむじ風', kana: 'せいれいのつむじかぜ', kind: 'monster', ougi: 'spirit', spellLike: true, mp: 12, target: 'enemies',
+    name: '精霊のつむじ風', kana: 'せいれいのつむじかぜ', kind: 'monster', ougi: 'spirit', spellLike: true, mp: 12, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [70, 90], thr: 60 },
-    desc: '風のせいれいを呼んで、大きなつむじ風をおこす。敵全体に風のダメージ。', cast: '{a}は、風のせいれいを呼んだ！', anim: 'wind2',
+    desc: '風の精霊を呼んで、大きなつむじ風をおこす。敵全体に風のダメージ。', cast: '{a}は、風の精霊を呼んだ！', anim: 'wind2',
   },
   og_spirit_spring: {
     name: '魔力のいずみ', kana: 'まりょくのいずみ', kind: 'monster', ougi: 'spirit', spellLike: true, mp: 16, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'mpHeal', base: [5, 8] }, { type: 'buff', stat: 'mag', mult: 1.25, dur: 40 }] },
-    desc: 'せいれいの国の、魔力のいずみをよびおこす。仲間全員のMPが少し回復して、魔力も上がる。', cast: '{a}のまわりに、青く光るいずみがわき出した！', anim: 'heal_dance',
+    desc: '精霊の国の、魔力のいずみをよびおこす。仲間全員のMPが少し回復して、魔力も上がる。', cast: '{a}のまわりに、青く光るいずみが湧き出した！', anim: 'heal_dance',
   },
   og_spirit_four: {
-    name: '四大せいれいの力', kana: 'しだいせいれいのちから', kind: 'monster', ougi: 'spirit', spellLike: true, mp: 28, target: 'enemies',
+    name: '四大精霊の力', kana: 'しだいせいれいのちから', kind: 'monster', ougi: 'spirit', spellLike: true, mp: 28, target: 'enemies',
     effect: { type: 'magic', element: 'void', base: [135, 160], thr: 80 },
-    desc: '火・水・風・土の四つのせいれいの力を、ひとつに合わせてはなつ、せいれい系のおうぎ。敵全体に大ダメージ。どんな敵にも効く。', cast: '火・水・風・土の光が、{a}の上でひとつになった…！', anim: 'blast2',
+    desc: '火・水・風・土の四つの精霊の力を、ひとつに合わせてはなつ、精霊系のおうぎ。敵全体に大ダメージ。どんな敵にも効く。', cast: '火・水・風・土の光が、{a}の上でひとつになった…！', anim: 'blast2',
   },
 
   // ───────────── 悪魔系: 黒い ほのお・悪魔の ささやき・魔界の とびら ─────────────
@@ -110,7 +110,7 @@ export const OUGI_ABILITIES = {
         { type: 'debuff', stat: 'def', mult: 0.8, dur: 30, chance: 0.75 },
       ],
     },
-    desc: '耳もとで、おそろしいことをささやく。敵全体の攻撃力と守備力を下げる。', cast: '{a}は、ひそひそと何かをささやいた…', anim: 'debuff',
+    desc: '耳元で、おそろしいことをささやく。敵全体の攻撃力と守備力を下げる。', cast: '{a}は、ひそひそと何かをささやいた…', anim: 'debuff',
   },
   og_demon_gate: {
     name: '魔界のとびら', kana: 'まかいのとびら', kind: 'monster', ougi: 'demon', spellLike: true, mp: 28, target: 'enemies',
@@ -127,7 +127,7 @@ export const OUGI_ABILITIES = {
   og_undead_rise: {
     name: 'よみがえりのおどり', kana: 'よみがえりのおどり', kind: 'monster', ougi: 'undead', mp: 26, target: 'deadAllies', role: 'heal',
     effect: { type: 'revive', hpRatio: 0.35 },
-    desc: '死んでもまたおき上がる、ふしぎなおどり。死んでしまった仲間みんなを生き返らせる（HPは少し）。', cast: '{a}は、カタカタとふしぎなおどりをおどった…！', anim: 'revive',
+    desc: '死んでもまたおき上がる、不思議なおどり。死んでしまった仲間みんなを生き返らせる（HPは少し）。', cast: '{a}は、カタカタとふしぎなおどりをおどった…！', anim: 'revive',
   },
   og_undead_march: {
     name: '死者の大行進', kana: 'ししゃのだいこうしん', kind: 'monster', ougi: 'undead', mp: 26, target: 'enemies',
@@ -137,9 +137,9 @@ export const OUGI_ABILITIES = {
 
   // ───────────── 物質系: ようさいの 体当たり・鉄の とりで・ギガントプレス ─────────────
   og_material_ram: {
-    name: 'ようさいの体当たり', kana: 'ようさいのたいあたり', kind: 'monster', ougi: 'material', mp: 10, target: 'enemy',
+    name: '要塞の体当たり', kana: 'ようさいのたいあたり', kind: 'monster', ougi: 'material', mp: 10, target: 'enemy',
     effect: { type: 'phys', mult: 2.4, atkFrom: 'def' },
-    desc: '固い体ごと、まっすぐぶつかる。敵1体に大きなダメージ。体が固いほど強い（攻撃力と守備力のまん中でなぐる）。', cast: '{a}は、ゴゴゴゴ…と動き出した！', anim: 'tackle',
+    desc: '固い体ごと、まっすぐぶつかる。敵1体に大きなダメージ。体が固いほど強い（攻撃力と守備力の真ん中でなぐる）。', cast: '{a}は、ゴゴゴゴ…と動き出した！', anim: 'tackle',
   },
   og_material_fort: {
     name: '鉄のとりで', kana: 'てつのとりで', kind: 'monster', ougi: 'material', mp: 16, target: 'allies', role: 'sup',
@@ -149,7 +149,7 @@ export const OUGI_ABILITIES = {
   og_material_press: {
     name: 'ギガントプレス', kana: 'ぎがんとぷれす', kind: 'monster', ougi: 'material', mp: 26, target: 'enemies',
     effect: { type: 'phys', mult: 1.7, atkFrom: 'def', ignoreDef: 0.3 },
-    desc: '山のように重い体で、空から落ちてくる、物質系のおうぎ。敵全体に大ダメージ。体が固いほど強く、守りの固い敵にもよく効く。', cast: '{a}は空高くうかび上がった…！ギガントプレス！', anim: 'quake',
+    desc: '山のように重い体で、空から落ちてくる、物質系のおうぎ。敵全体に大ダメージ。体が固いほど強く、守りの固い敵にもよく効く。', cast: '{a}は空高く浮かび上がった…！ギガントプレス！', anim: 'quake',
   },
 
   // ───────────── ドラゴン系: 火の いき・竜の 力・竜王の いき ─────────────
@@ -166,7 +166,7 @@ export const OUGI_ABILITIES = {
   og_dragon_king: {
     name: '竜王のいかり', kana: 'りゅうおうのいかり', kind: 'monster', ougi: 'dragon', mp: 30, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [150, 180], thr: 70, breath: true },
-    desc: '竜の王のいかりを、ほのおのうずにしてはき出す、ドラゴン系のおうぎ。敵全体に炎の大ダメージ。', cast: '{a}は大きくつばさを広げた…！竜王のいかり！', anim: 'fire_tornado',
+    desc: '竜の王のいかりを、炎のうずにして吐き出す、ドラゴン系のおうぎ。敵全体に炎の大ダメージ。', cast: '{a}は大きくつばさを広げた…！竜王のいかり！', anim: 'fire_tornado',
   },
 };
 

@@ -76,7 +76,7 @@ const CLEAR = {
 
 // ───── 時のまぼろしの 素材（1日1回）と、それで 作る れん金の 品 ─────
 const MAT = {
-  p6z_phantom_sand: { name: 'まぼろしの時の砂', type: 'mat', price: 0, sell: 400, desc: '止まった時の間の、時のまぼろしからもらえる、むらさき色の砂。れん金で、★5の品をもっと強くできる。' },
+  p6z_phantom_sand: { name: 'まぼろしの時の砂', type: 'mat', price: 0, sell: 400, desc: '止まった時の間の、時のまぼろしからもらえる、紫色の砂。錬金で、★5の品をもっと強くできる。' },
 };
 const ALCH = {
   p6z_toki_ring: { ...C(5), src: 'alchemy', name: '時のまぼろしの指輪', bonus: { hp: 60, str: 20, def: 16, mag: 20, agi: 20, heal: 14 }, resist: { dark: 0.7, paralyze: 0.6, sleep: 0.6 }, desc: 'まぼろしの時の砂を、指輪の形にかためたもの。だれでも装備でき、すべての力が上がる。' },

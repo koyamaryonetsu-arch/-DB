@@ -2,11 +2,11 @@
 // ・風の大鳥フウラ: カモメ港の 風のさいだんで「風の笛」を もらうと、フィールドで 呼べる（world/travel.js）
 // ・ルーラ: 魔法使い・賢者が 覚える。行った ことの ある 町へ 仲間と いっしょに 飛ぶ（洞窟や 塔の 中では 使えない）
 // ・第3章: シロガネ地方（北）へも 飛べる。星の竜アステルが 目覚めると（c3_dragon）竜に のって もっと はやく 飛べる
-import { OW_W, OW_H } from '../maps/overworld.js?v=d60d64b3ee65';
-import { SEA_W, SEA_H, PORT, SEA_POS } from '../maps/sea.js?v=d60d64b3ee65';
-import { NORTH_W, NORTH_H, NORTH_LANDING, NORTH_ARRIVE } from '../maps/north.js?v=d60d64b3ee65';
-import { SOUTH_W, SOUTH_H, SOUTH_LANDING, SOUTH_ARRIVE, SOUTH_SKY_ZAID } from '../maps/south.js?v=d60d64b3ee65';
-import { KUMOI_W, KUMOI_H, KUMOI_SKY, KUMOI_SKY2, KUMOI_ARRIVE } from '../maps/kumoi.js?v=d60d64b3ee65';
+import { OW_W, OW_H } from '../maps/overworld.js?v=5fb965d8d3bd';
+import { SEA_W, SEA_H, PORT, SEA_POS } from '../maps/sea.js?v=5fb965d8d3bd';
+import { NORTH_W, NORTH_H, NORTH_LANDING, NORTH_ARRIVE } from '../maps/north.js?v=5fb965d8d3bd';
+import { SOUTH_W, SOUTH_H, SOUTH_LANDING, SOUTH_ARRIVE, SOUTH_SKY_ZAID } from '../maps/south.js?v=5fb965d8d3bd';
+import { KUMOI_W, KUMOI_H, KUMOI_SKY, KUMOI_SKY2, KUMOI_ARRIVE } from '../maps/kumoi.js?v=5fb965d8d3bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -39,7 +39,7 @@ export const SKY_ITEMS = {
   // 第5章 Step 4: しずみゆく島の 古い 神殿の いちばん 下で 手に 入れる（data/story-kumoi.js）
   earth_shard: {
     name: '大地の守り星のかけら', type: 'key',
-    desc: '大地の守り星から欠けた、小さなかけら。しずみゆく島の古い神殿の、いちばん下にあった。にぎると、だれかの思い出が見えた気がする。',
+    desc: '大地の守り星から欠けた、小さなかけら。しずみゆく島の古い神殿の、一番下にあった。にぎると、だれかの思い出が見えた気がする。',
   },
   // 第5章 Step 5: 星読みの里で カナタに もらう（data/story-hoshiyomi.js）。思い出の 迷宮の ランプ台に 光を うつす
   star_lamp: {
@@ -70,7 +70,7 @@ export const SKY_ITEM_KANA = {
 };
 
 // ───── 目標 ─────
-export const SKY_HINT_OBJECTIVE = '風の守り星（カモメ港の風のさいだん）に、もう一度話しかけよう';
+export const SKY_HINT_OBJECTIVE = '風の守り星（カモメ港の風の祭壇）に、もう一度話しかけよう';
 export const SKY_OBJECTIVE = '風の笛で大鳥フウラを呼んで、空の旅に出よう（続きはアップデートで！）';
 // 第3章の 入り口（笛を もらった あと。story-ch3.js）
 export const C3_LEAD_OBJECTIVE = '守り星の石が光っている…！ホシフル村のホシミばあちゃんに会いに行こう';

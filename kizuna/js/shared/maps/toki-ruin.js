@@ -9,20 +9,20 @@
 //   千年前で おす 石像（今も その 場所に。今の 重りの ゆかに のると 今の とびらが 開く）・7階の 2つの 時代の ふむ石
 // ・4階は 休み所（時の いずみ）。みちびきの糸・リレミトは 使える（今の 階は 今の 外へ・千年前の 階は 千年前の 外へ）
 // ・魔物: 1〜4階 t6_ruin_up・5〜7階 t6_ruin_low（B が 作る。今も 千年前も）
-import { T } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { RUIN_ROWS, RUIN_W, RUIN_H, BOSS_ROWS } from './toki-ruin-rows.js?v=d60d64b3ee65';
-import { PAST_POS, RUIN_ARRIVE, parseRows16 } from './past.js?v=d60d64b3ee65';
-import { PAST_TREASURE, PAST_RUIN_FLOORS } from '../data/items-past.js?v=d60d64b3ee65';
+import { T } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { RUIN_ROWS, RUIN_W, RUIN_H, BOSS_ROWS } from './toki-ruin-rows.js?v=5fb965d8d3bd';
+import { PAST_POS, RUIN_ARRIVE, parseRows16 } from './past.js?v=5fb965d8d3bd';
+import { PAST_TREASURE, PAST_RUIN_FLOORS } from '../data/items-past.js?v=5fb965d8d3bd';
 
 export const RUIN_FLOORS = 7;
 export const RUIN_REST = 4;
 export const ruinMapId = (n, past = false) => `toki_ruin_${n}f${past ? '_past' : ''}`;
 export const RUIN_BOSS_ID = 'toki_ruin_boss';
 export const RUIN_MAPS = [...Array.from({ length: RUIN_FLOORS }, (_, i) => ruinMapId(i + 1)), ...Array.from({ length: RUIN_FLOORS }, (_, i) => ruinMapId(i + 1, true)), RUIN_BOSS_ID];
-export const ruinName = (n, past) => `${past ? '時の神殿' : '時のいせき'}　${n}階${past ? '（千年前）' : ''}`;
+export const ruinName = (n, past) => `${past ? '時の神殿' : '時の遺跡'}　${n}階${past ? '（千年前）' : ''}`;
 export const RUIN_BOSS_NAME = '時の神殿　番人の間（千年前）';
-export const RUIN_SIGHTS = ['', '切りかえの練習（とびらと、ゆかのあな）', '木の根の道と、根のかべ', '石像をおす', '休み所（時のいずみ）', '千年前のレバーと、今の根の道', '2つのレバーと根の道', '2つの時代で同時に'];
+export const RUIN_SIGHTS = ['', '切り替えの練習（とびらと、ゆかのあな）', '木の根の道と、根のかべ', '石像をおす', '休み所（時のいずみ）', '千年前のレバーと、今の根の道', '2つのレバーと根の道', '2つの時代で同時に'];
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const RF = (n) => `c6_rf${n}`; // その 階に 来た（目標が かわる。1階は c6_ruin と 同時）

@@ -25,15 +25,15 @@ export const R66E2_ABILITIES = {
   ek_guard: {
     name: 'ガードキャンセル', kana: 'がーどきゃんせる', kind: 'skill', job: 'esports_king', mp: 8, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.7 }, { type: 'buff', stat: 'def', mult: 1.35, dur: 30, target: 'self' }] },
-    desc: '守りの構えから、すぐに反げき。敵1体を攻撃して、自分の守備力も上がる。せめながら守るプロのわざ。', cast: '{a}はガードから、すかさず切りかえした！', anim: 'slash_fast',
+    desc: '守りの構えから、すぐに反撃。敵1体を攻撃して、自分の守備力も上がる。せめながら守るプロのわざ。', cast: '{a}はガードから、すかさず切り替えした！', anim: 'slash_fast',
   },
   ek_mahouken: {
     name: '魔法剣コンボ', kana: 'まほうけんこんぼ', kind: 'skill', job: 'esports_king', mp: 12, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.8, element: 'fire' }, { type: 'phys', mult: 0.8, element: 'ice' }, { type: 'phys', mult: 0.8, element: 'bolt' }] },
-    desc: '炎・氷・いなずまの魔法剣を、コンボでつなぐ。敵1体に3回、炎と氷と雷のダメージ。', cast: '{a}「炎！氷！いなずま！コンボだ！」', anim: 'mahouken',
+    desc: '炎・氷・稲妻の魔法剣を、コンボでつなぐ。敵1体に3回、炎と氷と雷のダメージ。', cast: '{a}「炎！氷！稲妻！コンボだ！」', anim: 'mahouken',
   },
   ek_bunseki: {
-    name: 'リプレイ分せき', kana: 'りぷれいぶんせき', kind: 'skill', job: 'esports_king', mp: 10, target: 'enemies',
+    name: 'リプレイ分析', kana: 'りぷれいぶんせき', kind: 'skill', job: 'esports_king', mp: 10, target: 'enemies',
     effect: { type: 'debuff', stat: 'def', mult: 0.8, dur: 30, chance: 0.75 },
     desc: '前の戦いのリプレイを見て、敵のすきを見つける。敵全体の守備力を下げる。', cast: '{a}「このすき、リプレイで見たよ」', anim: 'debuff',
   },
@@ -75,7 +75,7 @@ export const R66E2_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'phys', mult: 0.45, hits: 7 },
-        { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、コンボからぬけ出せない！', failMsg: '{t}は、コンボをぬけ出した！' },
+        { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、コンボから抜け出せない！', failMsg: '{t}は、コンボを抜け出した！' },
       ],
     },
     desc: '終わらないコンボで、敵1体に7回攻撃する。動きが止まることもある（ボスには効きにくい）。', cast: '{a}のコンボが、ずっとつながっていく！', anim: 'r66e2_combo',
@@ -83,17 +83,17 @@ export const R66E2_ABILITIES = {
   gg_guard: {
     name: 'パーフェクトガード', kana: 'ぱーふぇくとがーど', kind: 'skill', job: 'game_god', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['def', 'eva'], mult: 1.5, add: 0.3, dur: 30 },
-    desc: '攻撃が来るしゅん間に、ぴったりガードする。自分の守備力が上がり、攻撃をかわしやすくなる。', cast: '{a}「タイミング、ばっちり！」', anim: 'guard',
+    desc: '攻撃が来る瞬間に、ぴったりガードする。自分の守備力が上がり、攻撃をかわしやすくなる。', cast: '{a}「タイミング、ばっちり！」', anim: 'guard',
   },
   gg_command: {
     name: 'うらわざコマンド', kana: 'うらわざこまんど', kind: 'skill', job: 'game_god', mp: 24, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'agi'], mult: 1.3, dur: 40 }, { type: 'atbSet', add: 40 }] },
-    desc: '上上下下左右左右…ひみつのコマンドを入力する。仲間全員の攻撃力と素早さが上がり、すぐに動けるようになる。', cast: '{a}は、ひみつのコマンドを入力した！', anim: 'warcry',
+    desc: '上上下下左右左右…秘密のコマンドを入力する。仲間全員の攻撃力と素早さが上がり、すぐに動けるようになる。', cast: '{a}は、秘密のコマンドを入力した！', anim: 'warcry',
   },
   gg_pico: {
-    name: 'ピコピコ大ばくはつ', kana: 'ぴこぴこだいばくはつ', kind: 'skill', job: 'game_god', mp: 26, target: 'enemies',
+    name: 'ピコピコ大爆発', kana: 'ぴこぴこだいばくはつ', kind: 'skill', job: 'game_god', mp: 26, target: 'enemies',
     effect: { type: 'phys', mult: 1.55, element: 'blast' },
-    desc: 'ドット絵のばくだんを、画面いっぱいにおく。敵全体に爆発のダメージ。', cast: 'ピコピコピコ…ドカーン！', anim: 'blast2',
+    desc: 'ドット絵の爆弾を、画面いっぱいにおく。敵全体に爆発のダメージ。', cast: 'ピコピコピコ…ドカーン！', anim: 'blast2',
   },
   game_god_sig: {
     name: 'パーフェクトクリア', kana: 'ぱーふぇくとくりあ', kind: 'skill', job: 'game_god', mp: 42, target: 'enemies',
@@ -148,7 +148,7 @@ export const R66E2_ABILITIES = {
   bcm_concierge: {
     name: 'コンシェルジュにおまかせ', kana: 'こんしぇるじゅにおまかせ', kind: 'skill', job: 'black_cardman', mp: 22, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [95, 115], thr: 60 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'ブラックカードの、何でも手つだってくれる係の人をよぶ。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '係の人「何でもおまかせください！」', anim: 'heal2',
+    desc: 'ブラックカードの、何でも手伝ってくれる係の人をよぶ。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '係の人「何でもおまかせください！」', anim: 'heal2',
   },
   bcm_gobai: {
     name: 'ポイント5倍デー', kana: 'ぽいんとごばいでー', kind: 'skill', job: 'black_cardman', mp: 14, target: 'self', role: 'sup',
@@ -156,12 +156,12 @@ export const R66E2_ABILITIES = {
     desc: '今日はポイント5倍の日！自分の攻撃力と素早さが上がり、楽天ポイントが5たまる。', cast: '{a}「今日は、ポイント5倍デー！」', anim: 'coins',
   },
   bcm_lounge: {
-    name: 'ラウンジでひと休み', kana: 'らうんじでひとやすみ', kind: 'skill', job: 'black_cardman', mp: 18, target: 'allies', role: 'heal',
+    name: 'ラウンジで一休み', kana: 'らうんじでひとやすみ', kind: 'skill', job: 'black_cardman', mp: 18, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'regen', base: [20, 26], thr: 40, dur: 24 }, { type: 'mpHeal', base: [6, 10] }] },
-    desc: 'ブラックカードの人だけが入れる、しずかなラウンジでひと休み。仲間全員のMPが回復して、HPもしばらく少しずつ回復する。', cast: '{a}「ちょっと、ラウンジで休んでいこう」', anim: 'heal1',
+    desc: 'ブラックカードの人だけが入れる、しずかなラウンジで一休み。仲間全員のMPが回復して、HPもしばらく少しずつ回復する。', cast: '{a}「ちょっと、ラウンジで休んでいこう」', anim: 'heal1',
   },
   bcm_arashi: {
-    name: 'ブラックカードの大あらし', kana: 'ぶらっくかーどのおおあらし', kind: 'skill', job: 'black_cardman', mp: 24, target: 'enemies',
+    name: 'ブラックカードの大嵐', kana: 'ぶらっくかーどのおおあらし', kind: 'skill', job: 'black_cardman', mp: 24, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.74, hits: 6, random: true, ptScale: 0.04, points: 0.4 }, pt(1, BLACK_CAP)] },
     desc: '黒いカードを、うずのようにまき上げて、敵全体にふらせる。カードは敵にランダムで6回当たる。ポイントバックで、敵のお金の一部がもらえる。楽天ポイントが1たまる。', cast: '{a}のまわりで、黒いカードがうずをまいた！', anim: 'r66e2_card',
   },
@@ -173,7 +173,7 @@ export const R66E2_ABILITIES = {
   black_cardman_sig: {
     name: '楽天ブラックカード！', kana: 'らくてんぶらっくかーど', kind: 'skill', job: 'black_cardman', mp: 42, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.7, ptScale: 0.04, points: 1.0, ignoreDef: 0.2 }, { type: 'phys', mult: 0.8, hits: 4, random: true, ignoreDef: 0.2 }, pt(2, BLACK_CAP)] },
-    desc: '黒くかがやくカードで、敵全体をまとめて切りつける、ブラックカードマンの最強の技。楽天ポイントが多いほど強い。ポイントバックで、当てた敵のお金の一部がもらえて、ポイントも2たまる。さらに、敵にランダムで4回、追いうちをかける。', cast: '{a}「楽天ブラックカード！」', anim: 'black_cardman_sig',
+    desc: '黒くかがやくカードで、敵全体をまとめて切りつける、ブラックカードマンの最強の技。楽天ポイントが多いほど強い。ポイントバックで、当てた敵のお金の一部がもらえて、ポイントも2たまる。さらに、敵にランダムで4回、追い打ちをかける。', cast: '{a}「楽天ブラックカード！」', anim: 'black_cardman_sig',
   },
 
   // ───────────── サイキッカー（超級職。超能力者＋賢者） ─────────────
@@ -185,12 +185,12 @@ export const R66E2_ABILITIES = {
   psy_yomu: {
     name: '心を読む', kana: 'こころをよむ', kind: 'skill', job: 'psychicer', mp: 8, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [40, 50], thr: 40 }, { type: 'yomi', mult: 1.5, chance: 0.7 }] },
-    desc: '敵1体の心を読んで、ダメージをあたえる。読まれた敵が次に動こうとすると、先回りして止めて、反げきする（ボスには効きにくい）。', cast: '{a}「…きみが次に何をするか、聞こえるよ」', anim: 'void',
+    desc: '敵1体の心を読んで、ダメージをあたえる。読まれた敵が次に動こうとすると、先回りして止めて、反撃する（ボスには効きにくい）。', cast: '{a}「…きみが次に何をするか、聞こえるよ」', anim: 'void',
   },
   psy_teleport: {
     name: 'テレポートよけ', kana: 'てれぽーとよけ', kind: 'skill', job: 'psychicer', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['agi', 'eva'], mult: 1.3, add: 0.35, dur: 30 },
-    desc: '攻撃が当たる前に、しゅん間移動でよける。自分の素早さが上がり、攻撃をかわしやすくなる。', cast: '{a}のすがたが、ふっと消えた！', anim: 'buff',
+    desc: '攻撃が当たる前に、瞬間移動でよける。自分の素早さが上がり、攻撃をかわしやすくなる。', cast: '{a}のすがたが、ふっと消えた！', anim: 'buff',
   },
   psy_iyashi: {
     name: 'いやしの念', kana: 'いやしのねん', kind: 'skill', job: 'psychicer', mp: 12, target: 'allies', role: 'heal',
@@ -200,7 +200,7 @@ export const R66E2_ABILITIES = {
   psy_storm: {
     name: 'サイコストーム', kana: 'さいこすとーむ', kind: 'skill', job: 'psychicer', mp: 15, target: 'enemies',
     effect: { type: 'magic', base: [82, 98], thr: 60 },
-    desc: '見えない力のあらしで、敵全体をふり回す。', cast: '{a}のまわりで、見えない力がうずをまいた！', anim: 'r66e2_psy',
+    desc: '見えない力の嵐で、敵全体を振り回す。', cast: '{a}のまわりで、見えない力がうずをまいた！', anim: 'r66e2_psy',
   },
   psychicer_sig: {
     name: 'サイコキネシス・マックス', kana: 'さいこきねしすまっくす', kind: 'skill', job: 'psychicer', mp: 32, target: 'enemies',
@@ -211,7 +211,7 @@ export const R66E2_ABILITIES = {
         { type: 'atbSet', sub: 30, chance: 0.35, msg: '{t}は、宙にうかんだまま動けない！', failMsg: '{t}は、念力をふりはらった！' },
       ],
     },
-    desc: 'ありったけの念力で、敵全体を空高くもち上げて、地面にたたきつける。動きが止まる敵もいる（ボスには効きにくい）。', cast: '{a}「全部まとめて、うき上がれ！」', anim: 'psychicer_sig',
+    desc: 'ありったけの念力で、敵全体を空高くもち上げて、地面にたたきつける。動きが止まる敵もいる（ボスには効きにくい）。', cast: '{a}「全部まとめて、浮き上がれ！」', anim: 'psychicer_sig',
   },
 
   // ───────────── さいきくすお（伝説の職業。サイキッカー＋ほかの 超級職 1つ） ─────────────
@@ -221,14 +221,14 @@ export const R66E2_ABILITIES = {
     desc: '力をうんとおさえた、ちょっとだけの念力。それでも、敵1体に大ダメージ。', cast: '{a}「…ちょっとだけ、本当にちょっとだけだ」', anim: 'r66e2_psy',
   },
   ksu_teleport: {
-    name: 'しゅん間テレポート', kana: 'しゅんかんてれぽーと', kind: 'skill', job: 'saiki', mp: 10, target: 'self', role: 'sup',
+    name: '瞬間テレポート', kana: 'しゅんかんてれぽーと', kind: 'skill', job: 'saiki', mp: 10, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'eva', add: 0.35, dur: 30 }, { type: 'atbSet', add: 50 }] },
-    desc: '一しゅんで、べつの場所へテレポートする。自分が攻撃をかわしやすくなり、すぐにまた動ける。', cast: '{a}のすがたが消えて、すぐにあらわれた！', anim: 'buff',
+    desc: '一瞬で、べつの場所へテレポートする。自分が攻撃をかわしやすくなり、すぐにまた動ける。', cast: '{a}のすがたが消えて、すぐにあらわれた！', anim: 'buff',
   },
   ksu_telepathy: {
     name: 'テレパシー', kana: 'てれぱしー', kind: 'skill', job: 'saiki', mp: 20, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [70, 84], thr: 60 }, { type: 'yomi', mult: 1.2, chance: 0.6 }] },
-    desc: '敵全体の心の声を、全部聞いてしまう。敵全体にダメージ。読まれた敵が次に動こうとすると、先回りして止めて、反げきする（ボスには効きにくい）。', cast: '{a}「…みんな、考えていることがまる聞こえだ」', anim: 'void',
+    desc: '敵全体の心の声を、全部聞いてしまう。敵全体にダメージ。読まれた敵が次に動こうとすると、先回りして止めて、反撃する（ボスには効きにくい）。', cast: '{a}「…みんな、考えていることがまる聞こえだ」', anim: 'void',
   },
   ksu_seigyo: {
     name: '制御装置をはずす', kana: 'せいぎょそうちをはずす', kind: 'skill', job: 'saiki', mp: 8, target: 'self', role: 'sup',
@@ -246,9 +246,9 @@ export const R66E2_ABILITIES = {
     desc: 'こわれた物を元にもどす超能力で、みんなのキズももとどおり。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}が手をかざすと、みんなのキズが消えていく…', anim: 'r66e2_load',
   },
   ksu_arashi: {
-    name: 'ちょう能力のあらし', kana: 'ちょうのうりょくのあらし', kind: 'skill', job: 'saiki', mp: 22, target: 'enemies',
+    name: '超能力の嵐', kana: 'ちょうのうりょくのあらし', kind: 'skill', job: 'saiki', mp: 22, target: 'enemies',
     effect: { type: 'magic', base: [110, 130], thr: 75 },
-    desc: '念力もテレポートも全部まぜた、ちょう能力のあらし。敵全体にダメージ。', cast: '{a}「やれやれ…すぐに終わらせよう」', anim: 'r66e2_psy',
+    desc: '念力もテレポートも全部まぜた、超能力の嵐。敵全体にダメージ。', cast: '{a}「やれやれ…すぐに終わらせよう」', anim: 'r66e2_psy',
   },
   saiki_sig: {
     name: 'やれやれ、本気の超能力', kana: 'やれやれほんきのちょうのうりょく', kind: 'skill', job: 'saiki', mp: 42, target: 'enemies', spellLike: true,

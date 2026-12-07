@@ -4,11 +4,11 @@
 // ・水の衣（青く ゆらめく 水の まく）・水を まとい始めた（しずくが あつまる）・体が 光った（呪文を はね返す。白く 光る ◇）・
 //   大波の 前ぶれ（足もとの 水の うず）
 // ・バナー（はね返された・鏡写し・水の衣が はじけた・大波・水のろう）と、水の守りの歌の しるし
-import { heroCanvas } from './render/hero.js?v=d60d64b3ee65';
-import { monsterCanvas } from './render/monsters.js?v=d60d64b3ee65';
-import { equipKey } from './render/chars.js?v=d60d64b3ee65';
-import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=d60d64b3ee65';
-import { el } from './ui/dom.js?v=d60d64b3ee65';
+import { heroCanvas } from './render/hero.js?v=5fb965d8d3bd';
+import { monsterCanvas } from './render/monsters.js?v=5fb965d8d3bd';
+import { equipKey } from './render/chars.js?v=5fb965d8d3bd';
+import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=5fb965d8d3bd';
+import { el } from './ui/dom.js?v=5fb965d8d3bd';
 
 // 敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音（client/battle-ch4.js・client/battle.js で まぜる）
 export const TEMPLE_SCREEN_ANIMS = ['whirlpool', 'water_breath', 'big_wave', 'water_rain', 'siren_song'];
@@ -190,12 +190,12 @@ export function templePresent(scene, ev, fx, anim, actor) {
   if (fx.type === 'reflect' && fx.kind) {
     scene.fx.play('mirror_glow', at([fx.actor]));
     g.audio.sfx('warn');
-    scene.banner('！体が光った！呪文ははね返される', 'danger');
+    scene.banner('！体が光った！呪文は跳ね返される', 'danger');
   }
   if (fx.reflect) {
     scene.fx.play('reflect', at([fx.reflect]));
     g.audio.sfx('sparkle');
-    scene.banner(fx.copy ? '鏡写し！同じ呪文ははね返された！' : '呪文がはね返された！', 'danger');
+    scene.banner(fx.copy ? '鏡写し！同じ呪文は跳ね返された！' : '呪文が跳ね返された！', 'danger');
   }
   if (fx.type === 'veilCharge') {
     scene.fx.play('veil_charge', at([fx.actor]));

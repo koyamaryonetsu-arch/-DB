@@ -8,8 +8,8 @@
 //   ・START（9）でも 開く（まどが 何も ない 時・コマンドの まどが いちばん 上の 時。ほかの まどでは 今までどおり もどる）
 //   ・コントローラーが つながって いる 時は「オート」の 下に 小さく「SELECT／START：作戦」
 //   ・作戦を えらんだら、だれの 作戦を かえたかを 知らせる
-import { el, ListMenu, toast } from './ui/dom.js?v=d60d64b3ee65';
-import { TACTICS } from '../shared/ai.js?v=d60d64b3ee65';
+import { el, ListMenu, toast } from './ui/dom.js?v=5fb965d8d3bd';
+import { TACTICS } from '../shared/ai.js?v=5fb965d8d3bd';
 
 // コマンドの まどの「作戦」（battle.js の openCommand が 一覧の さいごに 入れる）
 export const TACTICS_CMD = Object.freeze({ label: '作戦', value: 'tactics', cls: 'k-tac', title: '作戦をかえる（ターンは使わない）' });
@@ -85,7 +85,7 @@ export function battlePadMenu(scene) {
     items.push({ label: `${x.name}の作戦`, right: now, value: { k: 'tac', id: x.id } });
   }
   const dualWait = [...scene.c.values()].find((x) => scene.mine.includes(x.id) && x.waitDual);
-  if (dualWait) items.push({ label: '合体技のよやくをやめる', value: { k: 'dual', id: dualWait.id } });
+  if (dualWait) items.push({ label: '合体技の予約をやめる', value: { k: 'dual', id: dualWait.id } });
   if (!items.length) return false;
   items.push({ label: 'とじる', value: null });
   const m = new ListMenu(scene.game.input, {

@@ -5,11 +5,11 @@
 //   （3 … 地下迷宮 5階の 月の 門の 手紙は 物語の なぞとき。data/story-c8.js。ごほうびは 3つめ）
 // ・見つけた 時に 1回だけ ごほうび（B の C8A_LETTER_REWARDS）。人と 場所は maps/c8a-field.js
 // クエストの 画面・地図の しるし・「はなす」の ヒントは sidequests-c7.js の c7SubQuests・c7DoneQuests から（c8aSubQuests・c8aDoneQuests）
-import { C8, LETTER8, LETTER8_SIDE } from '../maps/c8a-flags.js?v=d60d64b3ee65';
-import { LETTER8_ASKERS, LETTER8_PLACES, LETTER8_NOW_PLACES } from '../maps/c8a-field.js?v=d60d64b3ee65';
-import { ITEMS } from './items.js?v=d60d64b3ee65';
+import { C8, LETTER8, LETTER8_SIDE } from '../maps/c8a-flags.js?v=5fb965d8d3bd';
+import { LETTER8_ASKERS, LETTER8_PLACES, LETTER8_NOW_PLACES } from '../maps/c8a-field.js?v=5fb965d8d3bd';
+import { ITEMS } from './items.js?v=5fb965d8d3bd';
 // 手紙の ごほうび（B の data/items-c8a.js の C8A_LETTER_REWARDS。まとめる 時に './items-c8a.js' から）
-import { C8A_LETTER_REWARDS } from './items-c8a.js?v=d60d64b3ee65';
+import { C8A_LETTER_REWARDS } from './items-c8a.js?v=5fb965d8d3bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -28,17 +28,17 @@ export function letterReward8(k) {
 const ASK = {
   1: {
     who: '騎士の見習い',
-    hello: ['あ、紋章の人！カリム先ぱいと、いっしょなんですね。', 'ぼく、いつか、先ぱいみたいな騎士になりたくて…。\n千年先の騎士に、手紙を書いたんです。', 'この訓練場に、うめておきたいんですけど…\nいっしょに、うめてくれませんか？'],
+    hello: ['あ、紋章の人！カリム先輩と、いっしょなんですね。', 'ぼく、いつか、先輩みたいな騎士になりたくて…。\n千年先の騎士に、手紙を書いたんです。', 'この訓練場に、うめておきたいんですけど…\nいっしょに、うめてくれませんか？'],
     thanks: '千年先の騎士も、たてのけいこ、してるかなあ。',
-    letter: ['「千年先の、この場所でけいこをする人へ。」', '「たてを持つ手が、ふるえる日もあると思う。\nでも、うしろに守りたい人がいれば、足は、ちゃんと前に出るよ。」', '「…って、カリム先ぱいが言ってた。――騎士の見習いより」'],
+    letter: ['「千年先の、この場所でけいこをする人へ。」', '「たてを持つ手が、ふるえる日もあると思う。\nでも、うしろに守りたい人がいれば、足は、ちゃんと前に出るよ。」', '「…って、カリム先輩が言ってた。――騎士の見習いより」'],
     now: '…ここは、今の王都サファラの闘技場の前。\n千年たった今も、強くなりたい人たちが、毎日、あせを流している。',
   },
   2: {
     who: '王家の森の番人',
-    hello: ['やあ、旅の人。', 'わしは、この王家の森の番人じゃ。\nこの森の木は、王国が生まれた日に、初めの王さまが植えたものなのじゃよ。', '千年先も、この森は、ここにあるかのう。\n先の世の人へ、手紙をのこしたい。手つだってくださるか？'],
-    thanks: '千年先も、木かげで、だれかが休んでおるといいのう。',
+    hello: ['やあ、旅の人。', 'わしは、この王家の森の番人じゃ。\nこの森の木は、王国が生まれた日に、初めの王様が植えたものなのじゃよ。', '千年先も、この森は、ここにあるかのう。\n先の世の人へ、手紙をのこしたい。手伝ってくださるか？'],
+    thanks: '千年先も、木陰で、だれかが休んでおるといいのう。',
     letter: ['「千年先の、この場所に来た人へ。」', '「ここには、王家の森があった。\n木の実が、たくさんなって、鳥が、いつも歌っていた。」', '「森がなくなっても、ここが、だれかの休む場所でありますように。\n――王家の森の番人より」'],
-    now: '…ここは、今の王家のピラミッドの前の広場。\n森は、もうないけれど、旅の人たちが、オベリスクのかげで、ひと休みしている。',
+    now: '…ここは、今の王家のピラミッドの前の広場。\n森は、もうないけれど、旅の人たちが、オベリスクのかげで、一休みしている。',
   },
 };
 
@@ -51,7 +51,7 @@ function askSteps(x, k, base) {
   return [
     ...S(A.who, ...A.hello),
     ['choice', 'いっしょに手紙をうめる？', ['いっしょに行く', 'あとで'], [
-      [...S(A.who, 'ほんとう！？\nありがとう！'), ...N('{name}も、手紙のすみに、ひとこと書きそえた。\n「千年先の、この場所で、また会おう」'), ['flag', LETTER8.start(k)], ['sync']],
+      [...S(A.who, 'ほんとう！？\nありがとう！'), ...N('{name}も、手紙のすみに、一言書き添えた。\n「千年先の、この場所で、また会おう」'), ['flag', LETTER8.start(k)], ['sync']],
       [...S(A.who, 'そっか…。\n気がむいたら、声をかけてね。')],
     ]],
   ];
@@ -60,7 +60,7 @@ function burySteps(x, k) {
   const A = ASK[k];
   if (!x.flag(LETTER8.start(k)) || x.flag(LETTER8.bury(k))) return [];
   return [
-    ...N('やわらかい土だ。', 'ここなら、ずっと先まで、だれにもほり返されなさそうだ。'),
+    ...N('やわらかい土だ。', 'ここなら、ずっと先まで、だれにも掘り返されなさそうだ。'),
     ['choice', '時をこえる手紙をうめる？', ['うめる', 'やめる'], [
       [
         ['sfx', 'step'], ['fade', 'out'], ['wait', 500], ['fade', 'in'],
@@ -91,7 +91,7 @@ function digSteps(x, k) {
         ...N('つつのそこに、千年分の時の光をすった品が、いっしょに入っていた！'),
         ...reward.map(([id, n]) => ['item', id, n]),
         ['flag', LETTER8.found(k)], ['sync'],
-        ...(left ? N(`（緑の王国のまわりの、より道の手紙は、あと${left}通）`) : N('（緑の王国のまわりの、より道の時をこえる手紙を、全部見つけた！）')),
+        ...(left ? N(`（緑の王国のまわりの、寄り道の手紙は、あと${left}通）`) : N('（緑の王国のまわりの、寄り道の時をこえる手紙を、全部見つけた！）')),
       ],
       [],
     ]],

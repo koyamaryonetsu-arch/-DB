@@ -37,7 +37,7 @@ const TREASURE = {
   p6t_spring_hat: { ...H(false, 4, K[2]), ...TK, name: 'ぜんまいのぼうし', bonus: { hp: 24, agi: 10, mag: 8 }, resist: { sleep: 0.6 }, desc: 'てっぺんに小さなぜんまいがついたぼうし。だれでも装備でき、ねむりにくい。' },
   p6t_wind_dagger: { ...W('dagger', 4, K[2]), ...TK, name: 'ねじまきの短剣', bonus: { agi: 16 }, onHit: { status: 'paralyze', chance: 0.08 }, desc: 'ねじまきのかぎの形の短剣。ときどき敵の動きを止める。' },
   // 3階（休み所）
-  p6t_tower_robe: { ...A('robe', 4, K[3]), ...TK, name: '時計塔のローブ', bonus: { mag: 24, heal: 24 }, resist: { dark: 0.8, confuse: 0.6 }, desc: '時計塔の番人が着ていた、文字ばんのもようのローブ。魔力が上がり、混乱しにくい。' },
+  p6t_tower_robe: { ...A('robe', 4, K[3]), ...TK, name: '時計塔のローブ', bonus: { mag: 24, heal: 24 }, resist: { dark: 0.8, confuse: 0.6 }, desc: '時計塔の番人が着ていた、文字ばんの模様のローブ。魔力が上がり、混乱しにくい。' },
   p6t_cog_fan: { ...W('fan', 4, K[3]), ...TK, name: 'からくりのおうぎ', bonus: { agi: 18, mag: 12 }, resist: { bolt: 0.85 }, desc: '歯車のほねのおうぎ。ひらくと、カシャカシャと歯車が回る。' },
   // 4階
   p6t_dial_shield: { ...S(4, K[4]), ...TK, name: '文字ばんのたて', bonus: { hp: 32 }, resist: { bolt: 0.8, dark: 0.85 }, desc: '大時計の文字ばんでつくったたて。雷に強く、闇に少し強い。' },
@@ -81,7 +81,7 @@ export const TOWER_TREASURE_FLOORS = {
 export const TOKEI_DROPS = { carillon: ['p6t_bell_charm', 'p6t_bell_axe'] };
 
 // 第2部 第6章 Step 6: 時計塔 6〜10階の 宝箱・第6章クリアの 武器（名前の 約束 docs/plan-ch6.md の 17）。中みは items-tokei6.js
-export { TOKEI_TREASURE_HIGH, C6_CLEAR_WEAPONS, c6ClearPick, TOKEI6_DROPS } from './items-tokei6.js?v=d60d64b3ee65';
+export { TOKEI_TREASURE_HIGH, C6_CLEAR_WEAPONS, c6ClearPick, TOKEI6_DROPS } from './items-tokei6.js?v=5fb965d8d3bd';
 
 // 読みがな（あいうえお順の ならびかえ）
 export const TOKEI_ITEM_KANA = {

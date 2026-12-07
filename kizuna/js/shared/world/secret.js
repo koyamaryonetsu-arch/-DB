@@ -16,26 +16,26 @@
 //   ログインしなおしても 場所の ID に seed が のこる。前の 版の 'sd_<階>' に いた 人は、次の 階から 新しい seed
 // ・第79回: seed には「いっしょに 入る みんなが 行った ことの ある ダンジョン」の しるしも 入る（階の テーマ。data/secret-themes.js）
 // ・第79回: リレミト・みちびきの糸で 入口の 広間へ（secretEscape。全滅で もどる 時と おなじ あつかい）
-import { MAPS, isBlocked } from '../maps/index.js?v=d60d64b3ee65';
-import { fullHeal, addItem } from '../stats.js?v=d60d64b3ee65';
-import { MONSTERS } from '../data/monsters.js?v=d60d64b3ee65';
-import { SD_HOOKS } from '../data/story-secret.js?v=d60d64b3ee65';
-import { partyOf } from './party.js?v=d60d64b3ee65';
-import { SD_DOOR_OUT, GATE_ARRIVE, SD_INN_KEEPER } from '../maps/secret-dungeon.js?v=d60d64b3ee65';
+import { MAPS, isBlocked } from '../maps/index.js?v=5fb965d8d3bd';
+import { fullHeal, addItem } from '../stats.js?v=5fb965d8d3bd';
+import { MONSTERS } from '../data/monsters.js?v=5fb965d8d3bd';
+import { SD_HOOKS } from '../data/story-secret.js?v=5fb965d8d3bd';
+import { partyOf } from './party.js?v=5fb965d8d3bd';
+import { SD_DOOR_OUT, GATE_ARRIVE, SD_INN_KEEPER } from '../maps/secret-dungeon.js?v=5fb965d8d3bd';
 import {
   SD_GATE, SD_NAME, SD_OPEN_FLAG, sdFloorId, sdFloorOf, isSdFloorId, isRestFloor, isGuardFloor, sdGuardian, sdGuardEncounter,
   sdRecommendLv, sdBigReward, sdSmallReward, rewardText, sdMedalId, noteSdFloor, sdRecordOf, sdRecordText, sdBoardRows, sdBand,
   sdSaveOf, noteSdSave, sdStartFloors, sdStartText, sdRunSeedOf, newSdSeed, sdInnPrice, sdKeyRewards,
-} from '../data/secret.js?v=d60d64b3ee65';
-import { ensureSdShop } from '../data/secret-shop.js?v=d60d64b3ee65';
+} from '../data/secret.js?v=5fb965d8d3bd';
+import { ensureSdShop } from '../data/secret-shop.js?v=5fb965d8d3bd';
 // 第88回 G4班: 作品の 名品が まれに（data/gacha-r88.js）
-import { r88SdExtra } from '../data/gacha-r88.js?v=d60d64b3ee65';
+import { r88SdExtra } from '../data/gacha-r88.js?v=5fb965d8d3bd';
 import {
   SD_THEME, sdPartyMask, SD_CRAFTSMAN, SD_CRAFT_HELLO, SD_FAKE_STAIRS, SD_BOX_EMPTY, SD_BOX_JACK, SD_BOX_HIT, SD_TEA_LINES, SD_CART_LINE,
   SD_KOTATSU_LINE, sdDirText,
-} from '../data/secret-themes.js?v=d60d64b3ee65';
+} from '../data/secret-themes.js?v=5fb965d8d3bd';
 
-const GUIDE = 'ひみつのダンジョンの案内人';
+const GUIDE = '秘密のダンジョンの案内人';
 const FAIRY = '休み所のようせい';
 // その 階の 宿屋・お店（maps/secret-dungeon.js の sd.kind）
 const floorKind = (mapId) => MAPS[mapId]?.sd?.kind || null;
@@ -192,11 +192,11 @@ function arriveFloor(world, people, f, seed = 0) {
   const kind = floorKind(sdFloorId(f, seed));
   // 第79回: テーマの 階は その 名前（「スケート場の階」など）
   const th = SD_THEME[MAPS[sdFloorId(f, seed)]?.sd?.theme];
-  const here = kind === 'inn' ? '\nふしぎな宿屋がある！' : kind === 'shop' ? '\nふしぎな店がある！' : th ? `\n（${th.label}）` : '';
+  const here = kind === 'inn' ? '\n不思議な宿屋がある！' : kind === 'shop' ? '\n不思議な店がある！' : th ? `\n（${th.label}）` : '';
   for (const m of people) {
     const mid = runOf(m.char)?.mid;
     const isNew = news.includes(m);
-    world.send(m, { t: 'toast', text: `${SD_NAME}　地下${f}階${isNew ? '\n★新記録！' : mid ? '\n（とちゅうから来たので、今回は記録にならない）' : ''}${here}` });
+    world.send(m, { t: 'toast', text: `${SD_NAME}　地下${f}階${isNew ? '\n★新記録！' : mid ? '\n（途中から来たので、今回は記録にならない）' : ''}${here}` });
     world.sendSelf(m);
   }
   return news;
@@ -225,15 +225,15 @@ async function guideTalk(run) {
     '10階ごとの休み所では、強い番人が下り階段を守っておる。\nたおせば、HPとMPがすっかり回復するぞ。',
     '回復の泉はない。運がよければ、宿屋やお店だけの階に出会えるぞ。',
     'リレミトかみちびきの糸を使えば、この入口へもどってこられるぞ。\n帰り道の羽とルーラは使えん。',
-    '全滅しても、この入口にもどされる。でも、お金はへらんから安心せい。\nいちばん深く行けた階の記録も、ちゃんとのこるぞ。',
+    '全滅しても、この入口にもどされる。でも、お金はへらんから安心せい。\n一番深く行けた階の記録も、ちゃんとのこるぞ。',
     '階には、今までのダンジョンをまねたものがある。\n行ったことのあるダンジョンだけじゃがな。',
     'それから…ここの魔物は、なぜか仲間にならんのじゃ。',
-    'とちゅうの階から始めても、いちばん深く行けた階が、となりの「家族の記録の板」にのこるぞ。',
+    '途中の階から始めても、一番深く行けた階が、となりの「家族の記録の板」にのこるぞ。',
     'パーティーを組んで入れば、いっしょにいた家族みんなの記録になる。\n何階から始めるかはリーダーが決める。選べるのは、みんなが記録した階までじゃ。',
   );
   await run.runSteps([
     ...say(r.best > 0 ? `おお、${c.name}か。\n${c.name}の最高は、地下${r.best}階じゃったな。${r.save ? `\n地下${r.save}階まで記録してあるぞ。` : ''}` : `ようこそ、${SD_NAME}へ。\nわしは、このダンジョンの案内人じゃ。`),
-    ['choice', '何をする？', ['ちょうせんを始める', 'このダンジョンのこと', '記録の板を見る', 'またこんど'], [
+    ['choice', '何をする？', ['挑戦を始める', 'このダンジョンのこと', '記録の板を見る', 'またこんど'], [
       [['call', (x) => chooseStart(x, true)]],
       explain,
       [['call', boardOpen]],
@@ -310,7 +310,7 @@ async function startRun(run, f = 1) {
   arriveFloor(run.world, people, f, seed);
   if (f > 1) {
     const guard = isGuardFloor(f) ? `\n下り階段の前には、番人の${MONSTERS[sdGuardian(f)]?.name || '魔物'}がいる…。` : '';
-    await run.runSteps([['sfx', 'sparkle'], ['say', null, `地下${f}階の休み所から、ちょうせんを始めた！${guard}`]]);
+    await run.runSteps([['sfx', 'sparkle'], ['say', null, `地下${f}階の休み所から、挑戦を始めた！${guard}`]]);
   }
 }
 
@@ -339,7 +339,7 @@ async function downEvent(run) {
     // 番人を たおすと、いっしょに 戦った みんなの HPと MPが 全回復（第32回。5階ごとの 回復の泉の かわり）
     await run.runSteps([
       ['bgm', 'resume'], ['sfx', 'key'], ['say', null, `番人の${name}をたおした！\n下り階段への道が開いた！`],
-      ['flash'], ['heal'], ['sfx', 'heal'], ['say', null, 'ふしぎな光が、みんなをつつみこんだ…。\nHPとMPがすっかり回復した！'],
+      ['flash'], ['heal'], ['sfx', 'heal'], ['say', null, '不思議な光が、みんなをつつみこんだ…。\nHPとMPがすっかり回復した！'],
     ]);
     if (run.aborted) return;
   }
@@ -361,10 +361,10 @@ async function restTalk(run) {
   const f = sdFloorOf(run.init.map);
   if (!isRestFloor(f)) return;
   await run.runSteps([
-    ['say', FAIRY, `ここは地下${f}階の休み所。\n魔物は来ないから、ひと休みしていってね。`],
+    ['say', FAIRY, `ここは地下${f}階の休み所。\n魔物は来ないから、一休みしていってね。`],
     ['choice', 'どうする？', ['先へ進む', 'この階を記録して地上へもどる', 'やめる'], [
       [['call', downEvent]],
-      [['choice', `地上へもどると、今回のちょうせんはおしまい。\n地下${f}階を記録しておくと、次は入口の案内人に話して、この階から始められるよ。\nもどる？`, ['もどる', 'やめる'], [[['call', exitEvent]], []]]],
+      [['choice', `地上へもどると、今回の挑戦はおしまい。\n地下${f}階を記録しておくと、次は入口の案内人に話して、この階から始められるよ。\nもどる？`, ['もどる', 'やめる'], [[['call', exitEvent]], []]]],
       [['say', FAIRY, 'いってらっしゃい。むりはしないでね。']],
     ]],
   ]);
@@ -387,7 +387,7 @@ async function exitEvent(run) {
     const rec = sdRecordOf(m.char);
     const sv = saved.includes(m)
       ? (rec.save > f ? `地下${f}階を記録した！（記録は地下${rec.save}階まであるよ）` : `地下${f}階を記録した！`)
-      : '（とちゅうから来たので、記録できなかった）';
+      : '（途中から来たので、記録できなかった）';
     return `${m.char.name}: ${sv}\n最高は地下${rec.best}階。${sdStartText(rec.save)}`;
   });
   for (const m of people) world.sendSelf(m);
@@ -423,7 +423,7 @@ async function innTalk(run) {
     ]);
   };
   await run.runSteps([
-    ['choice', `${SD_INN_KEEPER}「ようこそ。\nひと休み${price}ゴールドで、HPとMPがすっかり回復するよ。休んでいくかい？」`, ['休む', 'やめる'], [
+    ['choice', `${SD_INN_KEEPER}「ようこそ。\n一休み${price}ゴールドで、HPとMPがすっかり回復するよ。休んでいくかい？」`, ['休む', 'やめる'], [
       [['call', stay]],
       [['say', SD_INN_KEEPER, '気をつけて行くんだよ。']],
     ]],
@@ -474,7 +474,7 @@ async function chestEvent(run) {
   }
   world.markDirty();
   if (!steps.length) {
-    await run.runSteps([['say', null, '宝箱はからっぽだ。\n（次のちょうせんで来ると、また何か入っているよ）']]);
+    await run.runSteps([['say', null, '宝箱はからっぽだ。\n（次の挑戦で来ると、また何か入っているよ）']]);
     return;
   }
   await run.runSteps([['sfx', 'chest'], ['say', null, 'ごほうびの宝箱を開けた！'], ...steps]);
@@ -497,7 +497,7 @@ const boxOpen = (kind) => async (run) => {
 };
 // 休けい中の 魔物（戦いに ならない）
 async function teaTalk(run) {
-  await run.runSteps([['say', '休けい中の魔物', SD_TEA_LINES[spotNo(run.init) % SD_TEA_LINES.length]]]);
+  await run.runSteps([['say', '休憩中の魔物', SD_TEA_LINES[spotNo(run.init) % SD_TEA_LINES.length]]]);
 }
 // まよいの職人（その 階の テーマの ひとこと）
 async function craftTalk(run) {

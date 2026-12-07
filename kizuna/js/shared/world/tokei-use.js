@@ -3,14 +3,14 @@
 // ・もう 読んだ 階は、しおりに のこった 短い ことばだけ（なんどでも）
 // ・時計塔の 外では 使えない
 // だいほんを はじめるので、だいほんの しくみ scripts.js を 読む（story-ch6c.js は ここを 読まない）
-import { MAPS } from '../maps/index.js?v=d60d64b3ee65';
-import { BM } from '../maps/tokei.js?v=d60d64b3ee65';
-import { hasKeyItem } from '../stats.js?v=d60d64b3ee65';
-import { ScriptRun } from './scripts.js?v=d60d64b3ee65';
-import { partyOf } from './party.js?v=d60d64b3ee65';
-import { TK_HINTS, BOOKMARK } from '../data/story-ch6c.js?v=d60d64b3ee65';
+import { MAPS } from '../maps/index.js?v=5fb965d8d3bd';
+import { BM } from '../maps/tokei.js?v=5fb965d8d3bd';
+import { hasKeyItem } from '../stats.js?v=5fb965d8d3bd';
+import { ScriptRun } from './scripts.js?v=5fb965d8d3bd';
+import { partyOf } from './party.js?v=5fb965d8d3bd';
+import { TK_HINTS, BOOKMARK } from '../data/story-ch6c.js?v=5fb965d8d3bd';
 // 第6章 Step 6: 6〜10階の ページ（story-ch6d.js）
-import { TK6_HINTS } from '../data/story-ch6d.js?v=d60d64b3ee65';
+import { TK6_HINTS } from '../data/story-ch6d.js?v=5fb965d8d3bd';
 
 const HINTS = { ...TK_HINTS, ...TK6_HINTS };
 
@@ -32,7 +32,7 @@ export function useBookmark(world, s, reply) {
     ? [['say', null, `星読みのしおりを開いた。\nしおりに、ミナモの星読みの言葉が、うすくのこっている…。\n「${hint.short}」`]]
     : [
       ['sfx', 'sparkle'], ['flash'],
-      ['say', null, '星読みのしおりを開いた。\n星の形のもようが、ぽうっと光った…！'],
+      ['say', null, '星読みのしおりを開いた。\n星の形の模様が、ぽうっと光った…！'],
       ...hint.full.map((l) => ['say', 'ミナモの声', l]),
       ['flag', BM(n)], ['sync'],
     ];

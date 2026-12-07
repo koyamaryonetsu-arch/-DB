@@ -36,26 +36,26 @@ const K = C9B_K, SK = C9B_SHOP_K;
 
 // ───── ながれ星のくぼ地の 武具屋（ランク10・★1）─────
 const SHOP = {
-  c9bs_sword: { ...W('sword', 0, SK.hi), name: '星くずの鉄の剣', price: 41600, desc: 'ながれ星の鉄をきたえた剣。くぼ地の武具屋の、いちばんのじまん。' },
-  c9bs_spear: { ...W('spear', 0, SK.mid), name: '星くずの鉄のやり', price: 39800, desc: 'ながれ星の鉄の、長いやり。' },
-  c9bs_axe: { ...W('axe', 0, SK.mid), name: '星くずの鉄のオノ', price: 40400, desc: 'ながれ星の鉄の、大きなオノ。' },
-  c9bs_staff: { ...W('staff', 0, SK.lo), name: '星くずのつえ', price: 36000, bonus: { mag: 12, heal: 10 }, desc: '先に、小さなながれ星のかけらがついたつえ。魔力と回復の力が少し上がる。' },
-  c9bs_mail: { ...A('heavy', 0, SK.hi), name: '星くずの鉄のよろい', bonus: { agi: -2 }, price: 43600, desc: 'ながれ星の鉄の板をつないだ、じょうぶなよろい。' },
+  c9bs_sword: { ...W('sword', 0, SK.hi), name: '星くずの鉄の剣', price: 41600, desc: '流れ星の鉄をきたえた剣。窪地の武具屋の、一番の自慢。' },
+  c9bs_spear: { ...W('spear', 0, SK.mid), name: '星くずの鉄のやり', price: 39800, desc: '流れ星の鉄の、長いやり。' },
+  c9bs_axe: { ...W('axe', 0, SK.mid), name: '星くずの鉄のオノ', price: 40400, desc: '流れ星の鉄の、大きなオノ。' },
+  c9bs_staff: { ...W('staff', 0, SK.lo), name: '星くずのつえ', price: 36000, bonus: { mag: 12, heal: 10 }, desc: '先に、小さな流れ星のかけらがついたつえ。魔力と回復の力が少し上がる。' },
+  c9bs_mail: { ...A('heavy', 0, SK.hi), name: '星くずの鉄のよろい', bonus: { agi: -2 }, price: 43600, desc: '流れ星の鉄の板をつないだ、じょうぶなよろい。' },
   c9bs_robe: { ...A('robe', 0, SK.mid), name: '星くずのローブ', bonus: { mag: 9 }, price: 38200, desc: '星くずをおりこんだ、ローブ。魔力が少し上がる。' },
-  c9bs_shield: { ...S(0, SK.mid), name: '星くずの鉄のたて', price: 35400, desc: 'ながれ星の鉄の、まるいたて。' },
-  c9bs_helm: { ...H(true, 0, SK.lo), name: '星くずの鉄のかぶと', price: 33800, desc: 'ながれ星の鉄の、かたいかぶと。' },
+  c9bs_shield: { ...S(0, SK.mid), name: '星くずの鉄のたて', price: 35400, desc: '流れ星の鉄の、まるいたて。' },
+  c9bs_helm: { ...H(true, 0, SK.lo), name: '星くずの鉄のかぶと', price: 33800, desc: '流れ星の鉄の、かたいかぶと。' },
 };
 
 const TK = { src: 'c9b' };
 const TREASURE = {
   // 大地の下（すいしょうの 野原）
-  c9bt_crystal_spear: { ...W('spear', 4, K.u2), ...TK, name: 'すいしょうのやり', bonus: { str: 18, agi: 12 }, resist: { ice: 0.85 }, desc: '大地の下のすいしょうをけずって作った、すきとおったやり。力と素早さが上がる。氷に少し強い。' },
+  c9bt_crystal_spear: { ...W('spear', 4, K.u2), ...TK, name: 'すいしょうのやり', bonus: { str: 18, agi: 12 }, resist: { ice: 0.85 }, desc: '大地の下の水晶をけずって作った、すきとおったやり。力と素早さが上がる。氷に少し強い。' },
   // 大地の下（光る こけの 原）
   c9bt_moss_hat: { ...H(false, 4, K.u4), ...TK, name: 'ヒカリゴケのぼうし', bonus: { hp: 48, mag: 14, heal: 12 }, resist: { dark: 0.8 }, desc: '光るこけを、ふんわりあんだぼうし。魔力と回復の力が上がる。闇に強い。' },
   // 大王の やしき（食料庫）
   c9bt_mole_axe: { ...W('axe', 4, K.h1), ...TK, name: 'もぐらの大オノ', bonus: { str: 22 }, resist: { fire: 0.85 }, desc: 'もぐらの兵隊が、トンネルをほるのに使う大きなオノ。力が上がる。炎に少し強い。' },
   // 大王の やしき（ごちそうの 間の 前）
-  c9bt_table_shield: { ...S(4, K.h3), ...TK, name: 'ごちそうの大皿のたて', bonus: { hp: 50 }, resist: { fire: 0.8, dark: 0.85 }, desc: '大王のテーブルの、いちばん大きな金の皿。たてにぴったり。炎に強く、闇に少し強い。' },
+  c9bt_table_shield: { ...S(4, K.h3), ...TK, name: 'ごちそうの大皿のたて', bonus: { hp: 50 }, resist: { fire: 0.8, dark: 0.85 }, desc: '大王のテーブルの、一番大きな金の皿。たてにぴったり。炎に強く、闇に少し強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────

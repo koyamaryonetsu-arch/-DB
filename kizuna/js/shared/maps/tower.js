@@ -11,10 +11,10 @@
 // ・みちびきの糸・リレミトは 使える（長いので。noEscape なし）。魔物は 1〜4階 t5_tower_low・5〜8階 t5_tower_high（B が 作る）
 // ・第38回 A: 1〜8階を 広げた（わき道・宝の 小べや・見晴らしの 広間。2階に 宝の 屋根うらへの 2つ目の 上り下りの ゆか）。
 //   形の 版は TOWER_LAYOUT（古い セーブで 階の 中に いた 人は その 階の 着く 所へ。world.js の layoutFix）
-import { T, parseRows } from '../tiles.js?v=d60d64b3ee65';
-import { npc } from './npc.js?v=d60d64b3ee65';
-import { PLACES } from './overworld.js?v=d60d64b3ee65';
-import { TOWER_ROWS, TOP_ROWS, STAR_ORDER, STAR_FAKE } from './tower-rows.js?v=d60d64b3ee65';
+import { T, parseRows } from '../tiles.js?v=5fb965d8d3bd';
+import { npc } from './npc.js?v=5fb965d8d3bd';
+import { PLACES } from './overworld.js?v=5fb965d8d3bd';
+import { TOWER_ROWS, TOP_ROWS, STAR_ORDER, STAR_FAKE } from './tower-rows.js?v=5fb965d8d3bd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 物語の すすみぐあい（data/story-ch5.js の CH5_STEPS。plan-ch5.md の 11 の 名前の 約束）
@@ -203,7 +203,7 @@ function towerMap(n, opts) {
 // ───────────── 階ごとの しかけ・宝箱・文字ばん ─────────────
 const SIGNS = {
   1: [{ x: 11, y: 17, text: '石の文字ばんに、こう書いてある。\n「星の塔。8つの階をこえ、てっぺんにて紋章をかかげよ。\n来た階は、星のエレベーターが覚えている」' }],
-  2: [{ x: 3, y: 10, text: '石の文字ばんに、こう書いてある。\n「上り下りのゆかは、重りのゆかと、つながっている。\nひとりがしずめば、ひとりがのぼる」' }],
+  2: [{ x: 3, y: 10, text: '石の文字ばんに、こう書いてある。\n「上り下りのゆかは、重りのゆかと、つながっている。\n一人がしずめば、一人がのぼる」' }],
   3: [{ x: 12, y: 15, text: '石の文字ばんに、こう書いてある。\n「風の窓から、強い風がふきこむ。\n風見の石を回せば、窓はとじる」' }],
   4: [{ x: 16, y: 17, text: '石の文字ばんに、こう書いてある。\n「ここは塔の休み所。星のいずみで、つかれをいやせ。\n上の星座のゆかは、夜にこそ、道を教える」' }],
   5: [{ x: 18, y: 17, text: '石の文字ばんに、こう書いてある。\n「竜の星座を、頭の星から、しっぽの星へ、じゅんにふめ。\n星図を見よ。夜の星は、自分の場所を光で教える」' }],

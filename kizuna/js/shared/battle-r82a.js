@@ -19,9 +19,9 @@
 // battle.js から よぶ: r82aTurnStart（executeNext の 行動の はじめ）・youkaiAuto（onReady）・youkaiCmd（行動を きめる 前）・
 //   r82aEffect（applyAbility の こうか）・r82aPhysMult（calcPhys）・r82aDamage（damage）・r82aResolve（行動の あと）・r82aPub（pub）
 // ai.js から よぶ: r82aPlan（オートの 動き）
-import { JOBS } from './data/jobs.js?v=d60d64b3ee65';
-import { ABILITIES } from './data/abilities.js?v=d60d64b3ee65';
-import { mpCost } from './stats.js?v=d60d64b3ee65';
+import { JOBS } from './data/jobs.js?v=5fb965d8d3bd';
+import { ABILITIES } from './data/abilities.js?v=5fb965d8d3bd';
+import { mpCost } from './stats.js?v=5fb965d8d3bd';
 
 export const YOUKAI_AT = 0.3;
 export const YOUKAI_OFF = 0.5;
@@ -60,8 +60,8 @@ function powerDown(c) {
 function enterYoukai(c, ev) {
   c.youkai = true;
   powerUp(c, youkaiRate(c) || 1.3);
-  ev.lines.push(`${c.name}の目が赤く光った！ようかいの血があばれだした！`);
-  ev.lines.push(`（${c.name}は、ようかい化して命令が聞こえない！）`);
+  ev.lines.push(`${c.name}の目が赤く光った！妖怪の血があばれだした！`);
+  ev.lines.push(`（${c.name}は、妖怪化して命令が聞こえない！）`);
   ev.youkaiOn = c.id;
   ev.upd.push(c);
 }
@@ -99,7 +99,7 @@ export function r82aTurnStart(b, c, ev) {
   if (!c.alive) return;
   // HP が 半分より 上に もどった（刀に もちかえる ことは 戦いの 中では ないが、念の ため）
   if (c.youkai && (c.hp > c.maxHp * YOUKAI_OFF || !clawHand(c))) {
-    exitYoukai(c, ev, `${c.name}のようかいの血が、しずまった。もとのすがたにもどった。`);
+    exitYoukai(c, ev, `${c.name}の妖怪の血が、しずまった。もとのすがたにもどった。`);
     c.youkaiCalm = Math.max(c.youkaiCalm || 0, 1);
   }
   if (youkaiReady(c)) enterYoukai(c, ev);
@@ -121,7 +121,7 @@ export function youkaiCmd(b, c, cmd, ev) {
   const foes = b.aliveEnemies().filter((f) => !f.burrow);
   if (!foes.length) return { type: 'defend' };
   const t = b.rng.pick(foes);
-  ev.lines.push(`${c.name}は、ようかいの血のままにあばれている！`);
+  ev.lines.push(`${c.name}は、妖怪の血のままにあばれている！`);
   ev.youkaiAct = c.id;
   // つめの 技（MP が たりる 物）を ときどき。いちばん 強い 物
   const claws = (c.abilities || []).filter((id) => {
@@ -149,7 +149,7 @@ export function r82aEffect(b, c, a, eff, ev, targets, powMult = 1) {
         if (!t.alive) continue;
         t.osuwari = true;
         ev.lines.push(`${t.name}は、ずどーん！と地面にめりこんだ！`);
-        exitYoukai(t, ev, `${t.name}のようかい化が、おさまった！`);
+        exitYoukai(t, ev, `${t.name}の妖怪化が、おさまった！`);
         if (youkaiRate(t)) t.youkaiCalm = Math.max(t.youkaiCalm || 0, OSUWARI_CALM);
         ev.lines.push(`（${t.name}が次に受けるダメージは、半分になる）`);
         ev.osuwari = t.id;
@@ -158,9 +158,9 @@ export function r82aEffect(b, c, a, eff, ev, targets, powMult = 1) {
       return true;
     }
     case 'youkaiCalm': {
-      exitYoukai(c, ev, `${c.name}のようかい化が、おさまった！`);
+      exitYoukai(c, ev, `${c.name}の妖怪化が、おさまった！`);
       c.youkaiCalm = Math.max(c.youkaiCalm || 0, eff.acts || 3);
-      ev.lines.push(`${c.name}は、しばらくようかい化しない。`);
+      ev.lines.push(`${c.name}は、しばらく妖怪化しない。`);
       ev.upd.push(c);
       return true;
     }
@@ -177,7 +177,7 @@ export function r82aEffect(b, c, a, eff, ev, targets, powMult = 1) {
     case 'bakuryu': {
       c.stance = { kind: 'bakuryu', ret: eff.ret ?? 1, cap: eff.cap ?? 3, swing: eff.swing ?? 0.8, phys: !!eff.phys, share: eff.share || 0, name: a.name, pow: Math.min(1, powMult || 1) };
       ev.fx = { type: 'ability', anim: a.anim, actor: c.id, targets: [c.id], side: c.side };
-      ev.lines.push(eff.phys ? '（敵の大技も、物理の大技も、待ちかまえている…！）' : '（敵の呪文・ブレス・大技を、待ちかまえている…！）');
+      ev.lines.push(eff.phys ? '（敵の大技も、物理の大技も、待ち構えている…！）' : '（敵の呪文・ブレス・大技を、待ち構えている…！）');
       ev.bakuryuSet = c.id;
       ev.upd.push(c);
       return true;
@@ -225,7 +225,7 @@ export function r82aDamage(b, c, t, dmg, info, ev) {
     d = Math.max(1, Math.round(d * BAKURYU_TAKE));
     if (!ev.bakuryuMsg) {
       ev.bakuryuMsg = true;
-      ev.lines.push(`${t.name}は、鉄さいがで敵の力を受けとめた！`);
+      ev.lines.push(`${t.name}は、鉄さいがで敵の力を受け止めた！`);
     }
   }
   if (t.osuwari) {
@@ -259,7 +259,7 @@ export function r82aResolve(b, ev) {
     const foes = b.sideOf(t, false).filter((x) => x.alive);
     ev.upd.push(t);
     if (!foes.length) continue;
-    ev.lines.push(`${t.name}の${st.name}！受けとめた力を風にまきこんで、はね返した！`);
+    ev.lines.push(`${t.name}の${st.name}！受け止めた力を風にまきこんで、跳ね返した！`);
     const ret = { by: t.id, targets: foes.map((f) => f.id) };
     for (const f of foes) {
       const d = bakuryuDamage(b, t, f, amount * (st.ret ?? 1) * b.rng.float(0.95, 1.05), st);
@@ -268,7 +268,7 @@ export function r82aResolve(b, ev) {
     (ev.bakuryuRet = ev.bakuryuRet || []).push(ret);
     // 第98回 K2班（百きの大将）: share … 返した 力が 仲間全員に のる（攻撃力が その 倍）
     if (st.share > 1) {
-      ev.lines.push('受けとめた力が、仲間みんなにものった！');
+      ev.lines.push('受け止めた力が、仲間みんなにものった！');
       for (const x of b.sideOf(t, true).filter((y) => y.alive)) b.applyBuff(t, x, { stat: 'atk', mult: st.share, dur: 40 }, ev, st.pow || 1);
       ev.bakuryuShare = t.id;
     }

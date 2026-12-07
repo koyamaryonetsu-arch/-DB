@@ -3,7 +3,7 @@
 //   ・月曜 0:00（日本時間）に 入れかわる。毎週 3つ。週の 番号を 種に えらぶ（家族サーバーの 全員が 同じ）
 //   ・ばつは なし。できなくても 何も へらない
 //   ・文字は 子ども向け（tools/kanji-check.mjs）。ボスの 名前・物語の 先は 書かない
-import { makeRng } from '../rng.js?v=d60d64b3ee65';
+import { makeRng } from '../rng.js?v=5fb965d8d3bd';
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 const JST_MS = 9 * 60 * 60 * 1000;
@@ -89,7 +89,7 @@ export function weekReward(i, level) {
 export const MILESTONES = [
   { n: 2, title: 'なかよしパーティー', stamp: 'いっしょだと楽しい！' },
   { n: 4, title: 'きずなの仲間', stamp: 'チームワーク！' },
-  { n: 8, title: '家族の星', stamp: '家族さいこう！' },
+  { n: 8, title: '家族の星', stamp: '家族最高！' },
   { n: 12, title: 'きずなの勇者たち', stamp: 'ミッション達成！' },
   { n: 20, title: '伝説の家族', stamp: 'ずっといっしょ！' },
 ];
