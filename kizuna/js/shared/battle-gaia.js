@@ -9,10 +9,10 @@
 // ・正しい じゅん … しっぽ → 体 → 頭（がめんに「ねらいめ」の しるし。client/battle-gaia.js）
 // ・オートの 仲間（ふつう）は 何も かわらない（いつもの ように ダメージの 多い 部位を ねらう。こうらや まもりは 見つもりに 入れない）。
 //   シミュレーター（tools/sim-gaia.mjs）の 知っている 人（b.knowsGaia）は、しっぽ → 体 → 頭の じゅんに ねらい、大技が 自分の 番より 先に 来る ときは 身を 守る
-import { MONSTERS } from './data/monsters.js?v=5fb965d8d3bd';
-import { GAIA, GAIA_BODY, GAIA_TAIL } from './data/monsters-kumoi.js?v=5fb965d8d3bd';
+import { MONSTERS } from './data/monsters.js?v=550ea6e09233';
+import { GAIA, GAIA_BODY, GAIA_TAIL } from './data/monsters-kumoi.js?v=550ea6e09233';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=5fb965d8d3bd';
+import { atbRate } from './battle.js?v=550ea6e09233';
 
 export { GAIA, GAIA_BODY, GAIA_TAIL };
 // 前ぶれの ある 大技（つぎの 番に 出る）

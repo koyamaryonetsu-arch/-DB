@@ -1,60 +1,60 @@
 // マップの ぜんたい（フィールド・どうくつ）と、そこに いる 人や たからばこ
-import { T, parseRows, TILE_INFO } from '../tiles.js?v=5fb965d8d3bd';
-import { makeRng, hash2 } from '../rng.js?v=5fb965d8d3bd';
-import { buildOverworld, PLACES, zoneAt, areaName, OW_W, OW_H, CAVE_ENTRANCE, FOREST_CLEARING, LAKE, SWAMP } from './overworld.js?v=5fb965d8d3bd';
-import { CAVE_B1_ROWS, CAVE_B2_ROWS } from './cave-rows.js?v=5fb965d8d3bd';
-import { npc } from './npc.js?v=5fb965d8d3bd';
-import { buildCh2Maps, SEA_PLACES } from './ch2.js?v=5fb965d8d3bd';
-import { buildTreasureFloor } from './treasure-cave.js?v=5fb965d8d3bd';
-import { buildSecretFloor, buildSecretMaps, SD_DOOR_NPCS, SD_DOOR_TRIGGERS, SD_DOOR_SIGNS } from './secret-dungeon.js?v=5fb965d8d3bd';
-import { addNightNpcs } from './night-npcs.js?v=5fb965d8d3bd';
+import { T, parseRows, TILE_INFO } from '../tiles.js?v=550ea6e09233';
+import { makeRng, hash2 } from '../rng.js?v=550ea6e09233';
+import { buildOverworld, PLACES, zoneAt, areaName, OW_W, OW_H, CAVE_ENTRANCE, FOREST_CLEARING, LAKE, SWAMP } from './overworld.js?v=550ea6e09233';
+import { CAVE_B1_ROWS, CAVE_B2_ROWS } from './cave-rows.js?v=550ea6e09233';
+import { npc } from './npc.js?v=550ea6e09233';
+import { buildCh2Maps, SEA_PLACES } from './ch2.js?v=550ea6e09233';
+import { buildTreasureFloor } from './treasure-cave.js?v=550ea6e09233';
+import { buildSecretFloor, buildSecretMaps, SD_DOOR_NPCS, SD_DOOR_TRIGGERS, SD_DOOR_SIGNS } from './secret-dungeon.js?v=550ea6e09233';
+import { addNightNpcs } from './night-npcs.js?v=550ea6e09233';
 // 第92回 D班: 第3部 第1章 第2幕の あとの より道と お仕事いらい 39〜41（大地の下に 人を 足す。maps/c9bd-side.js・maps/work-quests9.js）
-import { attachC9bdSide } from './c9bd-side.js?v=5fb965d8d3bd';
+import { attachC9bdSide } from './c9bd-side.js?v=550ea6e09233';
 // 第94回 D班: 第3部 第1章 第3幕・第4幕の あとの より道と お仕事いらい 42・43（大地の下・地下の川・くぼ地に 人を 足す。maps/c9cd-side.js・maps/work-quests10.js）
-import { attachC9cdSide } from './c9cd-side.js?v=5fb965d8d3bd';
-import { attachCasino } from './casino.js?v=5fb965d8d3bd';
-import { buildCh3Maps, ch3SearchMats, NORTH_SPARKLE_LOOT } from './ch3.js?v=5fb965d8d3bd';
-import { buildCh4Maps, ch4SearchMats, SOUTH_SPARKLE_LOOT } from './ch4.js?v=5fb965d8d3bd';
-import { attachLab } from './labyrinth.js?v=5fb965d8d3bd';
-import { attachTower } from './tower.js?v=5fb965d8d3bd';
-import { attachKumoi } from './kumoi.js?v=5fb965d8d3bd';
-import { attachHoshiyomi } from './hoshiyomi.js?v=5fb965d8d3bd';
-import { attachEarth } from './earth.js?v=5fb965d8d3bd';
-import { attachCastle } from './castle.js?v=5fb965d8d3bd';
-import { attachCastleTop } from './castle-top.js?v=5fb965d8d3bd';
-import { attachFamilyQuests } from './family-quests.js?v=5fb965d8d3bd';
+import { attachC9cdSide } from './c9cd-side.js?v=550ea6e09233';
+import { attachCasino } from './casino.js?v=550ea6e09233';
+import { buildCh3Maps, ch3SearchMats, NORTH_SPARKLE_LOOT } from './ch3.js?v=550ea6e09233';
+import { buildCh4Maps, ch4SearchMats, SOUTH_SPARKLE_LOOT } from './ch4.js?v=550ea6e09233';
+import { attachLab } from './labyrinth.js?v=550ea6e09233';
+import { attachTower } from './tower.js?v=550ea6e09233';
+import { attachKumoi } from './kumoi.js?v=550ea6e09233';
+import { attachHoshiyomi } from './hoshiyomi.js?v=550ea6e09233';
+import { attachEarth } from './earth.js?v=550ea6e09233';
+import { attachCastle } from './castle.js?v=550ea6e09233';
+import { attachCastleTop } from './castle-top.js?v=550ea6e09233';
+import { attachFamilyQuests } from './family-quests.js?v=550ea6e09233';
 // 第6章 Step 1・2（A）: 千年前の ミドリナ地方・時のほこら・時のいせき（maps/past.js・toki-shrine.js・toki-ruin.js）
-import { attachCh6 } from './ch6.js?v=5fb965d8d3bd';
+import { attachCh6 } from './ch6.js?v=550ea6e09233';
 // 第67回 A班: モンスター闘技場（ルミナの町の 東門の 外。maps/monarena-a.js）
-import { attachMonArena } from './monarena-a.js?v=5fb965d8d3bd';
+import { attachMonArena } from './monarena-a.js?v=550ea6e09233';
 // 第88回 G4班: 作品の ガチャガチャ（maps/gacha-r88.js）
-import { attachGachaR88 } from './gacha-r88.js?v=5fb965d8d3bd';
+import { attachGachaR88 } from './gacha-r88.js?v=550ea6e09233';
 // 第88回 G3班: まぼろしの回廊（ルミナの町の 星の神殿の 下。maps/rivals-r88.js）
-import { attachRivalHall } from './rivals-r88.js?v=5fb965d8d3bd';
+import { attachRivalHall } from './rivals-r88.js?v=550ea6e09233';
 // 第90回 A班: 第3部 第1章 第1幕「星ふるえの夜」（maps/c9a.js）
-import { attachC9a } from './c9a.js?v=5fb965d8d3bd';
+import { attachC9a } from './c9a.js?v=550ea6e09233';
 // 第91回 A班: 第3部 第1章 第2幕「鉱山の底の先」（maps/c9b.js）
-import { attachC9b } from './c9b.js?v=5fb965d8d3bd';
+import { attachC9b } from './c9b.js?v=550ea6e09233';
 // 第92回 A班: 第3部 第1章 第3幕「さかさのピラミッド」（maps/c9c.js）
-import { attachC9c } from './c9c.js?v=5fb965d8d3bd';
+import { attachC9c } from './c9c.js?v=550ea6e09233';
 // 第93回 A班: 第3部 第1章 第4幕「星のはかば」（maps/c9d.js）
-import { attachC9d } from './c9d.js?v=5fb965d8d3bd';
+import { attachC9d } from './c9d.js?v=550ea6e09233';
 // 第94回 A班: 第3部 第2章 第1幕「赤と緑」（maps/c10a.js）
-import { attachC10a } from './c10a.js?v=5fb965d8d3bd';
+import { attachC10a } from './c10a.js?v=550ea6e09233';
 // 第95回 A班: 第3部 第2章 第2幕「青と白」（maps/c10b.js）
-import { attachC10b } from './c10b.js?v=5fb965d8d3bd';
+import { attachC10b } from './c10b.js?v=550ea6e09233';
 // 第97回 A班: 第3部 第2章 第3幕「紫と、うばわれた音」（maps/c10c.js）
-import { attachC10c } from './c10c.js?v=5fb965d8d3bd';
+import { attachC10c } from './c10c.js?v=550ea6e09233';
 // 第99回 A班: 第3部 第2章 第4幕「金の音と、星の橋」（maps/c10d.js）
-import { attachC10d } from './c10d.js?v=5fb965d8d3bd';
+import { attachC10d } from './c10d.js?v=550ea6e09233';
 // 第100回 A班: 第3部 第3章 第1幕「星の船と、星座の島」（maps/c11a.js）
-import { attachC11a } from './c11a.js?v=5fb965d8d3bd';
+import { attachC11a } from './c11a.js?v=550ea6e09233';
 // 第102回 A班: 第3部 第3章 第2幕「月の都と、名前のランプ」（maps/c11b.js）
-import { attachC11b } from './c11b.js?v=5fb965d8d3bd';
+import { attachC11b } from './c11b.js?v=550ea6e09233';
 // 第103回 A班: 第3部 第3章 第3幕「はかりの回ろうと、ふたつの光」（maps/c11c.js）
-import { attachC11c } from './c11c.js?v=5fb965d8d3bd';
+import { attachC11c } from './c11c.js?v=550ea6e09233';
 // 第104回 A班: 第3部 第3章 第4幕「かがやきの女王と、八つめの音」（maps/c11d.js）
-import { attachC11d } from './c11d.js?v=5fb965d8d3bd';
+import { attachC11d } from './c11d.js?v=550ea6e09233';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];

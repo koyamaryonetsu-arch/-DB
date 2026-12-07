@@ -7,9 +7,9 @@
 //   作品の しるし・文字・こわい 物は かかない
 //
 // ざひょう: F（hero-gear.js の frame）… a: 手から ぶきの さきへ、b: よこ。o / outward: からだの そとがわの b の むき
-import { mat, ramp, TH } from './hero-raster.js?v=5fb965d8d3bd';
-import { metal, cloth, leather, gem, glow } from './hero-outfit.js?v=5fb965d8d3bd';
-import { ornate, sparkleList, FX_COL } from './hero-gear-looks.js?v=5fb965d8d3bd';
+import { mat, ramp, TH } from './hero-raster.js?v=550ea6e09233';
+import { metal, cloth, leather, gem, glow } from './hero-outfit.js?v=550ea6e09233';
+import { ornate, sparkleList, FX_COL } from './hero-gear-looks.js?v=550ea6e09233';
 
 // 剣の 形と オノの 形（gear-looks.js の WEAPON_LOOKS に 足した 名前と 同じ）
 export const R88A_SWORD = ['raijin', 'hikari', 'tessaiga', 'yoru', 'dai', 'shinma', 'roto', 'tenku', 'saber'];
