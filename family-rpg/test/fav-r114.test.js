@@ -289,7 +289,7 @@ test('戦いの 技選びの 画面（client/battle.js）: 札・L・R・タッ�
   assert.match(menu, /const back = \(\) => this\.abilityMenu\(ids, page, \{ value: it\.value, tab: cur\.id \}\);/);
   // 第106回の ボタンの 表（戦いの 技えらびの 行）は かえて いない
   const pad = fs.readFileSync(new URL('../docs/plan-r106-pad.md', import.meta.url), 'utf8');
-  assert.match(pad, /\| 呪文・特技（技選び） \| 種類のタブ（今までどおり） \|/);
+  assert.match(pad, /\| 呪文・特技（技え[ら]び） \| 種類のタブ（今までどおり） \|/);
 });
 
 test('メニューの お気に入り: 職業の 名前と 数（16個）・新しい 文', () => {

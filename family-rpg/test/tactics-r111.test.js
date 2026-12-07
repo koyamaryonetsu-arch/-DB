@@ -298,7 +298,7 @@ test('戦いの 技の 一覧の 画面: 印・せつめいの ボタン・L2・
   assert.match(src('js/client/ui/dom.js'), /if \(a === 'toggle'\) \{/);
   // L2・R2 は 戦いの 技えらびで ほかに 使って いない（第106回の 表）・Y は お気に入り・L・R は タブ
   const pad = fs.readFileSync(new URL('../docs/plan-r106-pad.md', import.meta.url), 'utf8');
-  assert.match(pad, /\| 呪文・特技（技選び） \| 種類のタブ（今までどおり） \| 1 画面（スクロールする時。上下は 1 つずつ） \| 技の説明 \| ― \|/);
+  assert.match(pad, /\| 呪文・特技（技え[ら]び） \| 種類のタブ（今までどおり） \| 1 画面（スクロールする時。上下は 1 つずつ） \| 技の説明 \| ― \|/);
   // 文字の きまり
   for (const t of [AUTO_OFF_TAG, autoKeyHint(false, true), autoKeyHint(false, false), autoKeyHint(true, false), 'オート×使わない', 'オート○使う']) {
     assert.equal(checkText(t).filter((p) => p.kind !== 'kana').length, 0, t);

@@ -466,7 +466,7 @@ test('台本の 決まり: くぼみの 星の 名前・だれの くぼみか�
   assert.ok(!/"カイ"|カイ[、。！]|ソリトゥス|トキネ|フリーゾン|ザルバ/.test(all), '第1部・第2部の 秘密に ふれない');
   assert.ok(!/殺|ころす|死ね|しね|死/.test(all), 'こわがらせすぎない');
   // 「ながされた」は スピカの 問いと 石の 文字だけ（だれが・なぜは 書かない）
-  const nag = all.match(/[^"]*ながされ[^"]*/g) || [];
+  const nag = all.match(/[^"]*流され[^"]*/g) || [];
   assert.ok(nag.length >= 2);
   for (const l of nag) assert.ok(/空から、流されたの|「空から、流された星」/.test(l), l);
   assert.ok(!/流した|流す|だれが|なぜ/.test(all.replace(/だれか/g, '')), 'だれが・なぜは 書かない');
