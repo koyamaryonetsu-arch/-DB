@@ -7,16 +7,16 @@
 //   反撃 … ふつうの 攻撃を された とき（gearCounterNote。反撃の構えと 同じ しくみ）
 //   みかわし … 物理の 当たりやすさ（calcPhys の eva に gearEva）
 //   イオの 力 … 「道具」の コマンドで id 'gear:weapon'（何回でも。MP は いらない）
-import { ABILITIES } from './data/abilities.js?v=550ea6e09233';
-import { ITEMS } from './data/items.js?v=550ea6e09233';
-import { gearFxTotals, gearUses, fxPower } from './data/gear-fx.js?v=550ea6e09233';
+import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
+import { ITEMS } from './data/items.js?v=2c05a166649e';
+import { gearFxTotals, gearUses, fxPower } from './data/gear-fx.js?v=2c05a166649e';
 // 第88回: 作品の 品の とどく 広さ・玉・1回だけの「使う」（battle-r88.js）
-import { r88Actor, orbMods, onceBlock, useHpCost, useAbilityOf, useWet } from './battle-r88.js?v=550ea6e09233';
-import { r88dqAtkMult } from './battle-r88-dq.js?v=550ea6e09233'; // 第88回 G15班
+import { r88Actor, orbMods, onceBlock, useHpCost, useAbilityOf, useWet } from './battle-r88.js?v=2c05a166649e';
+import { r88dqAtkMult } from './battle-r88-dq.js?v=2c05a166649e'; // 第88回 G15班
 // 第88回 G13班: 使った あと（スーパースター）
-import { r88AfterUse } from './battle-r88.js?v=550ea6e09233';
+import { r88AfterUse } from './battle-r88.js?v=2c05a166649e';
 // 第88回 G19班: 変装のマスク（battle-r88-g19.js）
-import { r88g19AfterUse } from './battle-r88-g19.js?v=550ea6e09233';
+import { r88g19AfterUse } from './battle-r88-g19.js?v=2c05a166649e';
 
 export const GEAR_USE_PREFIX = 'gear:';
 
@@ -43,6 +43,16 @@ export function attackMods(c, t) {
   for (const s of fxAll(c, (x) => x.race && x.kind.startsWith('slay_'))) if (t?.race === s.race) mult *= s.mult;
   mult *= r88dqAtkMult(c); // 第88回 G15班: 光魔のつえ（MP）・ブラックロッド（攻撃魔力）
   return { element, mult };
+}
+
+// 第115回: 弱点の しるしの ための ふつうの 攻撃の 属性と 種族に 強い 倍（attackMods と 同じ えらび方。相手で かわらない 倍は 入れない）
+//   { el, slay: { 種族: 倍 } }。どちらも ない 時は undefined（skill-identity.js の attackMult）
+export function atkWkOf(c) {
+  const el = fxAll(c, (x) => x.el && x.kind.startsWith('el_')).sort((a, b) => b.v - a.v)[0]?.el || orbMods(c)?.element || null;
+  let slay = null;
+  for (const s of fxAll(c, (x) => x.race && x.kind.startsWith('slay_'))) (slay = slay || {})[s.race] = (slay[s.race] || 1) * s.mult;
+  if (!el && !slay) return undefined;
+  return { ...(el ? { el } : {}), ...(slay ? { slay } : {}) };
 }
 
 // ふつうの 攻撃の あと（dmg … 与えた ダメージ。single … 1体への 攻撃。追撃は その 時だけ）

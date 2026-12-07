@@ -6,19 +6,19 @@
 //   自分で入れてみる: ふくろの 物を 1つずつ えらぶ（2つ 入れたら「これで、れん金する」）。はずれは もどってくる
 //   中に 何か 入っている 間は「あと〇歩ほど」を 出す（レシピは 見られる）
 // できあがりの 知らせは サーバーから（world/alchemy.js の finishPot。トースト）
-import { sourcesFlow } from './sources.js?v=550ea6e09233';
-import { GEAR_FX, fxBlock, fxText, fxShort, fxListOf, fxRange, fxStars, fxSlots, fxMatsOf } from '../../shared/data/gear-fx.js?v=550ea6e09233';
-import { el, esc } from './dom.js?v=550ea6e09233';
-import { Counter, itemInfo, myTeam } from './counter.js?v=550ea6e09233';
-import { request } from './shop.js?v=550ea6e09233';
-import { itemCount } from '../../shared/stats.js?v=550ea6e09233';
-import { rareNameHtml } from './rarity.js?v=550ea6e09233';
-import { ITEMS, baseItemId, sortItemIds, SLOT_NAMES } from '../../shared/data/items.js?v=550ea6e09233';
-import { UPGRADE_TYPES } from '../../shared/data/items-forge.js?v=550ea6e09233';
-import { setForgeViewer, maxPlus, isShopForge } from '../../shared/data/forge.js?v=550ea6e09233';
+import { sourcesFlow } from './sources.js?v=2c05a166649e';
+import { GEAR_FX, fxBlock, fxText, fxShort, fxListOf, fxRange, fxStars, fxSlots, fxMatsOf } from '../../shared/data/gear-fx.js?v=2c05a166649e';
+import { el, esc } from './dom.js?v=2c05a166649e';
+import { Counter, itemInfo, myTeam } from './counter.js?v=2c05a166649e';
+import { request } from './shop.js?v=2c05a166649e';
+import { itemCount } from '../../shared/stats.js?v=2c05a166649e';
+import { rareNameHtml } from './rarity.js?v=2c05a166649e';
+import { ITEMS, baseItemId, sortItemIds, SLOT_NAMES } from '../../shared/data/items.js?v=2c05a166649e';
+import { UPGRADE_TYPES } from '../../shared/data/items-forge.js?v=2c05a166649e';
+import { setForgeViewer, maxPlus, isShopForge } from '../../shared/data/forge.js?v=2c05a166649e';
 import {
   ALCHEMY_POT, RECIPE_BY_ID, MERGE_RECIPE, CAP_UP_MAX, LB_MAX, limitMerge, hasPot, knownRecipes, recipeLack, pickIngredients, insText, capUp, potSteps,
-} from '../../shared/data/alchemy.js?v=550ea6e09233';
+} from '../../shared/data/alchemy.js?v=2c05a166649e';
 
 // きたえる 回数を 見る 人を 自分の キャラに（道具の 説明・かじ屋の 画面。data/forge.js）
 export function bindAlchemy(game) {

@@ -4,28 +4,28 @@
 //   数は のこりの 行動の 回数（かかった 人が 行動するたびに 1 へる）。ずっと つづく ものは 数なし
 // css/style.css は ほかの 人も かえるので、CSS は ここで 入れる（r35-css.js と おなじ やりかた）
 //   .tag.slv … 技の レベルの 札（メニューの「呪文・技」・戦いの 技の 一覧。Lv5 は .max で 金色）
-import { el } from './ui/dom.js?v=550ea6e09233';
-import { buffMarks, regenMark, statusNames } from './ui/info.js?v=550ea6e09233';
+import { el } from './ui/dom.js?v=2c05a166649e';
+import { buffMarks, regenMark, statusNames } from './ui/info.js?v=2c05a166649e';
 // 第82回 A: ようかい化・大よう化・おすわり・ばくりゅうはの かまえの 札（battle-r82a.js）
-import { r82aMarks } from './battle-r82a.js?v=550ea6e09233';
+import { r82aMarks } from './battle-r82a.js?v=2c05a166649e';
 // 第82回 B班: 今の 玉・きょだい化・雷神の守りの 札（battle-r82b.js）
-import { r82bMarks } from './battle-r82b.js?v=550ea6e09233';
+import { r82bMarks } from './battle-r82b.js?v=2c05a166649e';
 // 第83回 B班: おにの手・かくせい・体をはって守る の 札（battle-r83b.js）
-import { r83bMarks } from './battle-r83b.js?v=550ea6e09233';
+import { r83bMarks } from './battle-r83b.js?v=2c05a166649e';
 // 第83回 A班: 作戦・先読み・守りの旗・強化ふうじの 札（battle-r83a.js）
-import { r83aMarks, paintPlanMarks } from './battle-r83a.js?v=550ea6e09233';
+import { r83aMarks, paintPlanMarks } from './battle-r83a.js?v=2c05a166649e';
 // 第84回 B班: 水と お湯の すがた・心の水・よけ・かまえ・いかりの 札（battle-r84b.js）
-import { r84bMarks, paintFormMarks } from './battle-r84b.js?v=550ea6e09233';
+import { r84bMarks, paintFormMarks } from './battle-r84b.js?v=2c05a166649e';
 // 第84回 A班: のこりの れい丸・仲間のために・立ち上がった あとの 力の 札（battle-r84a.js）
-import { r84aMarks } from './battle-r84a.js?v=550ea6e09233';
+import { r84aMarks } from './battle-r84a.js?v=2c05a166649e';
 // 第85回 B班: まどかの けっかい・るいの まぼろしの 札（battle-r85b.js）
-import { r85bMarks } from './battle-r85b.js?v=550ea6e09233';
+import { r85bMarks } from './battle-r85b.js?v=2c05a166649e';
 // 第85回 A班: となえて いる 札（battle-r85a.js）
-import { r85aMarks } from './battle-r85a.js?v=550ea6e09233';
+import { r85aMarks } from './battle-r85a.js?v=2c05a166649e';
 // 第86回 A班: ためた力・きずなの力・人とようかいのきずなの 札（battle-r86a.js）
-import { r86aMarks } from './battle-r86a.js?v=550ea6e09233';
+import { r86aMarks } from './battle-r86a.js?v=2c05a166649e';
 // 第88回 M1班: 天地魔闘の構えの 札（battle-r88m.js）
-import { r88mMarks } from './battle-r88m.js?v=550ea6e09233';
+import { r88mMarks } from './battle-r88m.js?v=2c05a166649e';
 
 const CSS = `
 .b-mem .sts .bm { display: inline-block; font-size: 0.92em; line-height: 1.15; padding: 0 0.25em; margin: 0 0.2em 0.1em 0; border-radius: 4px; white-space: nowrap; border: 1px solid currentColor; }
@@ -87,8 +87,9 @@ export function fillStatusRow(box, a) {
 }
 
 // 敵の 足もとの 札（x … キャンバス〈BW×BH の 大きさで かく〉、m … computeLayout の 1体、bottom … かいて よい 下の はし）
+//   第115回: below … 弱点の しるし（battle-wk.js）の ぶん 下げる・rows … 何行 まで（しるしが ある 時は 1行）
 const COLORS = { up: ['#3a2406', '#ffd66b'], dn: ['#0c1a3a', '#9ec4ff'], rg: ['#0a2a16', '#8ff0a8'], cv: ['#22103a', '#e8c8ff'] };
-export function drawEnemyMarks(x, m, c, bottom) {
+export function drawEnemyMarks(x, m, c, bottom, { below = 0, rows: maxRows = 2 } = {}) {
   if (!c.alive || c.dead > 0 || c.burrow) return;
   const marks = unitMarks(c);
   if (!marks.length) return;
@@ -110,7 +111,7 @@ export function drawEnemyMarks(x, m, c, bottom) {
   let used = 0, shown = 0;
   for (let i = 0; i < marks.length; i++) {
     if (rows[rows.length - 1].length && used + widths[i] > room) {
-      if (rows.length >= 2) break;
+      if (rows.length >= maxRows) break;
       rows.push([]);
       used = 0;
     }
@@ -119,7 +120,7 @@ export function drawEnemyMarks(x, m, c, bottom) {
     shown++;
   }
   const more = shown < marks.length;
-  const top = Math.min(bottom - h * rows.length - gap * (rows.length - 1), Math.round(m.y + m.h + 1.5));
+  const top = Math.min(bottom - h * rows.length - gap * (rows.length - 1), Math.round(m.y + m.h + 1.5 + below));
   rows.forEach((row, r) => {
     const last = r === rows.length - 1;
     const total = row.reduce((sum, i) => sum + widths[i] + gap, 0) - gap + (last && more ? 7 : 0);

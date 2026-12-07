@@ -7,12 +7,12 @@
 //              → うけると その場で 受付の まど（カウンター）が 開いて 4ひきを 選ぶ → 相手を 待つ → 戦い
 //   戦いの 画面は ふだんと おなじ（相手の 画面は サーバーが 敵と みかたを 入れかえて 送る。自分の 魔物が 下に 出る）
 //   サーバーからの 知らせ { t:'monLive', id, role, state:'ask'|'pick'|'go'|'battle'|'end', opp, even, meReady, oppReady, left, text } は game.js → onMonLive
-import { el, ListMenu, toast, CONFIRM_Z } from './dom.js?v=550ea6e09233';
-import { Counter } from './counter.js?v=550ea6e09233';
-import { request } from './shop.js?v=550ea6e09233';
-import { faceURL } from '../field.js?v=550ea6e09233';
-import { boardIconURL } from '../render/boards.js?v=550ea6e09233';
-import { MONARENA_EXTRA, monArenaPickTeam, monArenaTeamCards, monArenaCss } from './monarena.js?v=550ea6e09233';
+import { el, ListMenu, toast, CONFIRM_Z } from './dom.js?v=2c05a166649e';
+import { Counter } from './counter.js?v=2c05a166649e';
+import { request } from './shop.js?v=2c05a166649e';
+import { faceURL } from '../field.js?v=2c05a166649e';
+import { boardIconURL } from '../render/boards.js?v=2c05a166649e';
+import { MONARENA_EXTRA, monArenaPickTeam, monArenaTeamCards, monArenaCss } from './monarena.js?v=2c05a166649e';
 
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const evenText = (even) => (even ? 'レベルをそろえる' : 'そのままの強さ');

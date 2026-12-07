@@ -14,14 +14,14 @@
 // ・ふつうの オート: 大ほうかいが 自分の 番より 先に 来る とき、HPが へっていれば よく 身を 守る（battle-ch6.js の AUTO_GUARD）
 // ・リオンの けいこ（person: 'rion'）… 見た目を リオン（data/companions-tokei.js の RION_GUEST）に する（がめんは 人の 絵）
 // ・時のまぼろし（base … もとの ボス）… しかけは もとの まま。がめんと 技の 名前は もとの ボスで 見る（c.base）
-import { MONSTERS } from './data/monsters.js?v=550ea6e09233';
-import { ABILITIES } from './data/abilities.js?v=550ea6e09233';
-import { ZEN_GEARS } from './data/monsters-tokei6.js?v=550ea6e09233';
-import { RION_GUEST } from './data/companions-tokei.js?v=550ea6e09233';
+import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
+import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
+import { ZEN_GEARS } from './data/monsters-tokei6.js?v=2c05a166649e';
+import { RION_GUEST } from './data/companions-tokei.js?v=2c05a166649e';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=550ea6e09233';
-import { canUse } from './ai.js?v=550ea6e09233';
-import { applyTimes } from './battle-road.js?v=550ea6e09233';
+import { atbRate, pub } from './battle.js?v=2c05a166649e';
+import { canUse } from './ai.js?v=2c05a166649e';
+import { applyTimes } from './battle-road.js?v=2c05a166649e';
 
 export const COLLAPSE = 'm6z_zm_collapse';
 // しかけの おわりの 技（前ぶれ → 大技）。ID は battle-ch6.js・battle-road.js・battle-tokei.js と おなじ
