@@ -117,7 +117,7 @@ test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の �
   }
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・はり紙と 同じ', () => {
+test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK5_QUESTS.filter((x) => x.reward.item);
   assert.equal(accs.length, 1, '★5は 1つだけ');
   for (const qd of accs) {
@@ -168,7 +168,7 @@ test('海鳴りの小島の、かげぼうしどろぼう: 3人の話 → 岩か
 });
 
 // ───── 28. ハサミ団 ─────
-test('北の海辺の、ハサミ団: かくれ岩（用心棒と戦う・だれでも）・3人の話 →「あの方」になって近づき方・名のり方・命令（やり直し）→ しお作り団 → ごほうび。黒の組織がいないと話せない', async () => {
+test('北の海辺の、ハサミ団: かくれ岩（用心棒と戦う・だれでも）・3人の話 →「あの方」になって近づき方・名乗り方・命令（やり直し）→ しお作り団 → ごほうび。黒の組織がいないと話せない', async () => {
   const { bot, c } = await setup(742, { job: 'priest', flags: OPEN });
   const qd = W.gang;
   await talkTo(bot, 'fq_gang_host', [0]);
@@ -202,7 +202,7 @@ test('北の海辺の、ハサミ団: かくれ岩（用心棒と戦う・だれ
 });
 
 // ───── 29. ねむらない 氷の 像づくり ─────
-test('白銀の湖の、ねむらない氷の像づくり: 3人の話 → 親方と話す（やり直し）→ 休むと決める → 氷の像まつり → ごほうび。社ちくがいないと話せない', async () => {
+test('白銀の湖の、ねむらない氷の像づくり: 3人の話 → 親方と話す（やり直し）→ 休むと決める → 氷の像まつり → ごほうび。社畜がいないと話せない', async () => {
   const { bot, c } = await setup(743, { job: 'mage', flags: OPEN });
   const qd = W.ice;
   assert.ok(shows('fq_ice_block', c) && !shows('fq_ice_dragon', c));
@@ -215,7 +215,7 @@ test('白銀の湖の、ねむらない氷の像づくり: 3人の話 → 親方
   assert.ok(ICE_VOICES.every((k) => c.flags[k]) && q(c, qd.name).find === 'fq_ice_boss');
   const ans = ICE_PLAN.map((x) => x.ans);
   msgs = await talkTo(bot, 'fq_ice_boss', ans);
-  assert.ok(said(msgs, /社ちくの人が、パーティーに/) && !c.flags[ICE_STEPS[0]]);
+  assert.ok(said(msgs, /社畜の人が、パーティーに/) && !c.flags[ICE_STEPS[0]]);
   c.job = 'hatarakikata'; // 社ちく → ブラックきぎょうの星 → 働き方改革の星
   msgs = await talkTo(bot, 'fq_ice_boss', [ans[0], wrong(ans[1])]);
   assert.ok(c.flags[ICE_STEPS[0]] && !c.flags[ICE_STEPS[1]] && said(msgs, /休まんぞ/), '2つ目で まちがい');
@@ -258,7 +258,7 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
 });
 
 // ───── お仕事いらい板: 29まい・5ページ ─────
-test('お仕事いらい板: c8_abyss の 前は 26まい（5ページ）・あとは 29まい（5ページ。5ページ目は 25〜29 の 5まい）。5ページ目の はり紙を 読んで 受けると 地図に しるし', async () => {
+test('お仕事いらい板: c8_abyss の 前は 26まい（5ページ）・あとは 29まい（5ページ。5ページ目は 25〜29 の 5まい）。5ページ目の 張り紙を 読んで 受けると 地図に しるし', async () => {
   const before = { flag: (k) => KINGDOM.includes(k) };
   const after = { flag: (k) => OPEN.includes(k) };
   assert.equal(boardList(before).length, 26);
@@ -274,14 +274,14 @@ test('お仕事いらい板: c8_abyss の 前は 26まい（5ページ）・あ�
   // 1→2→3→4→5ページ（つぎ 6・6・6・6）→ 5ページ目の 5まい目（氷の 像。4）→ 読む →「うける？」はい（0）→ 5ページ目に もどる → やめる（6）
   const msgs = await talkTo(bot, 'fq_board', [6, 6, 6, 6, 4, 0, 6]);
   const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.ok(said(msgs, /はり紙は29まい/));
+  assert.ok(said(msgs, /張り紙は29まい/));
   assert.match(menus[3][1], /4\/5ページ/);
   assert.deepEqual(menus[3][2], [...FAMILY_QUESTS.slice(18, 24).map((x) => x.name), 'つぎのページへ', '前のページへ', 'やめる']);
   assert.match(menus[4][1], /5\/5ページ/);
   assert.deepEqual(menus[4][2], [...FAMILY_QUESTS.slice(24, 29).map((x) => x.name), '前のページへ', 'やめる']);
   assert.equal(menus[4][2].length, 7, '5まい＋前のページへ＋やめる');
   assert.equal(menus[4][3].length, menus[4][2].length, 'カーソルの せつめいも 同じ 数');
-  assert.match(menus[4][3][4], /^必要な職業：社ちくの系統（×いない）/);
+  assert.match(menus[4][3][4], /^必要な職業：社畜の系統（×いない）/);
   assert.ok(said(msgs, /ねないで、氷の像をけずりつづけて/) && said(msgs, /このいらいを、うける？/) && said(msgs, /を受けた！/));
   assert.ok(c.flags[takeFlag(qd)] && !c.flags[qd.start]);
   assert.match(menus[6][1], /5\/5ページ/, '読んだら 5ページ目に もどる');

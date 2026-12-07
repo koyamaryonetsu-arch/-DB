@@ -58,7 +58,7 @@ function realTurn(b, real) {
   return { cmd, ev };
 }
 
-test('大臣ザイード: 3体の うち 本物は 1体だけ（足もとに 影）。分身は おなじ 名前・おなじ HPに 見えるが、こうげきは 弱い', () => {
+test('大臣ザイード: 3体の うち 本物は 1体だけ（足元に 影）。分身は おなじ 名前・おなじ HPに 見えるが、こうげきは 弱い', () => {
   for (const seed of [1, 2, 3, 4, 5, 6]) {
     const { b, real, clones } = zaidBattle(seed);
     assert.equal(b.enemies.filter((e) => e.shade).length, 1, '影は 本物だけ');
@@ -157,7 +157,7 @@ test('月の鏡（道具）: 分身が ぜんぶ 消え、本物は つぎの �
   assert.deepEqual(b.validate(pr, { type: 'item', id: 'moon_mirror' }), { ok: true }, '3回 動いたら また 使える');
 });
 
-test('まぼろしは 本物が 3回 動くと もどる（1つ前の 番に 前ぶれ）。もどると 3人の ならびが 入れかわる', () => {
+test('まぼろしは 本物が 3回 動くと もどる（1つ前の 番に 前触れ）。もどると 3人の ならびが 入れ替わる', () => {
   const { b, real, clones } = zaidBattle(13);
   // 分身を 2体とも 消す（こうげきで）
   for (const x of clones) b.perform(b.allies[0], { type: 'attack', target: x.id }, evOf(b.allies[0]));
@@ -166,7 +166,7 @@ test('まぼろしは 本物が 3回 動くと もどる（1つ前の 番に 前
   const t1 = realTurn(b, real);
   assert.notEqual(t1.cmd.id, 'm_zaid_mirage');
   const t2 = realTurn(b, real);
-  assert.ok(t2.ev.lines.some((l) => l.includes('ゆらゆらとゆれ始めた')), '前ぶれ');
+  assert.ok(t2.ev.lines.some((l) => l.includes('ゆらゆらとゆれ始めた')), '前触れ');
   const t3 = realTurn(b, real);
   assert.equal(t3.cmd.id, 'm_zaid_mirage');
   assert.ok(clones.every((x) => x.alive && x.hp === real.hp), '分身が もどった');
@@ -190,7 +190,7 @@ test('まぼろしは 本物が 3回 動くと もどる（1つ前の 番に 前
   assert.ok(moved >= 5, `本物の 場所が かわる ${moved}/20`);
 });
 
-test('月の鏡で まぶしい 番は、まぼろしを 作りなおすのも おあずけ（つぎの 番）', () => {
+test('月の鏡で まぶしい 番は、まぼろしを 作り直すのも おあずけ（つぎの 番）', () => {
   const { b, real, clones } = zaidBattle(17);
   for (const x of clones) b.perform(b.allies[0], { type: 'attack', target: x.id }, evOf(b.allies[0]));
   realTurn(b, real);
@@ -228,7 +228,7 @@ test('オートの なかま: 知らない 人は 分身も ねらう。知っ�
   }
 });
 
-test('砂の魔神ザイード: 2回行動。氷・風が 弱点、炎・爆発が 効きにくい。砂の大うずは 前ぶれ つき。HP半分で いかる。魔神のランプを 落とす', () => {
+test('砂の魔神ザイード: 2回行動。氷・風が 弱点、炎・爆発が 効きにくい。砂の大うずは 前触れ つき。HP半分で いかる。魔神のランプを 落とす', () => {
   const m = MONSTERS.zaid_demon;
   assert.equal(m.lv, 36);
   assert.ok(m.boss && m.turns === 2 && m.size === 'xl');
@@ -464,7 +464,7 @@ test('南の 砂嵐: 大臣ザイードを たおすまで 通れない（道の
   for (const l of DUNA_LOOKOUTS) assert.ok(m.npcById[l.id] && after(l.x, l.y), l.id);
   assert.equal(m.zoneAt(DUNA_VALLEY.x + 2, DUNA_VALLEY.y + 1), 'safe:duna');
   assert.equal(m.zoneAt(P.southGate.x, SOUTH_STORM_Y[1] + 4), 's_sdesert');
-  assert.equal(m.areaName(P.southGate.x, SOUTH_STORM_Y[1] + 4), '南の砂ばく');
+  assert.equal(m.areaName(P.southGate.x, SOUTH_STORM_Y[1] + 4), '南の砂漠');
   assert.equal(m.areaName(DUNA_GATE.x, DUNA_GATE.y - 1), DUNA_VALLEY.name);
   // 南の 門の 門番
   assert.ok(m.npcById.c4_s_sgate);
@@ -576,7 +576,7 @@ test('家族で: 夜は リーダーの 時計。手伝いの 人が とびら�
 });
 
 // ───────────── 南の砂ばくの 魔物 ─────────────
-test('南の砂ばくの 魔物: サンドワーム・砂嵐の精（昼）・やみサソリ（夜）。Lv34〜36。出現表・背景・落とす物・図鑑・宝箱', () => {
+test('南の砂漠の 魔物: サンドワーム・砂嵐の精（昼）・やみサソリ（夜）。Lv34〜36。出現表・背景・落とす物・図鑑・宝箱', () => {
   const NEW = ['sand_worm', 'sandstorm_spirit', 'dark_scorpion'];
   for (const id of NEW) {
     const m = MONSTERS[id];

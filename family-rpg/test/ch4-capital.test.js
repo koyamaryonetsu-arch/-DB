@@ -107,7 +107,7 @@ test('王都サファラ: 砂嵐の 切れ目を ぬけて、道ぞいに 歩い
   assert.ok(after(STORM_GAP_X[0] + 1, STORM_Y[1] + 3), '砂嵐の 切れ目の 南');
   // 町の 中: 井戸・ふん水の まえ・宮殿の とびら・水の神殿・学者の家・闘技場・地下水路の 入り口・東の 門
   assert.ok(near(after, P.well.x, P.well.y), '町の 井戸');
-  assert.ok(near(after, P.fountain.x, P.fountain.y, 2), 'ふん水');
+  assert.ok(near(after, P.fountain.x, P.fountain.y, 2), '噴水');
   assert.ok(after(P.palaceDoor.x, P.palaceDoor.y), '宮殿の とびら');
   assert.ok(near(after, P.throne.x, P.throne.y), '王の間');
   assert.ok(after(P.throne.x, P.throne.y + 1), '玉座の 前（南）に 立てる');
@@ -198,7 +198,7 @@ test('王都の 人の ことば: 門番の 水の きまり・女王と 大臣�
   const gate = allSays(SCRIPTS.c4_capital_arrive(ctx(AFTER_SCORPION)));
   assert.ok(gate.includes('水は1人1日、コップ1ぱいまでだ'), '門番');
   assert.ok(gate.includes('長い行列'), '井戸の 行列');
-  assert.ok(gate.includes('からからにかわいている'), 'かれた ふん水');
+  assert.ok(gate.includes('からからにかわいている'), 'かれた 噴水');
   assert.ok(allSays(SCRIPTS.c4_s_gate(ctx(AFTER_SCORPION))).includes('コップ1ぱいまでだ'));
   // 女王ネフィは 何回 話しかけても 同じ 言葉だけ
   const queen = [...AFTER_SCORPION, 'c4_capital', 'c4_queen'];
@@ -207,7 +207,7 @@ test('王都の 人の ことば: 門番の 水の きまり・女王と 大臣�
     assert.deepEqual(sayOf(SCRIPTS.c4_zaid(ctx(fl))), [ZAID_LINE]);
   }
   assert.equal(NEFI_LINE, '水の守り星は、砂の海賊がぬすんだのです。');
-  assert.equal(ZAID_LINE, '女王さまはおつかれだ。下がれ。');
+  assert.equal(ZAID_LINE, '女王様はおつかれだ。下がれ。');
   // はじめて 会う ときも 女王は 同じ 言葉を くりかえす
   const first = SCRIPTS.c4_nefi(ctx([...AFTER_SCORPION, 'c4_capital']));
   assert.ok(sayOf(first).filter((l) => l === NEFI_LINE).length >= 2);
@@ -225,7 +225,7 @@ test('王都の 人の ことば: 門番の 水の きまり・女王と 大臣�
   assert.ok(allSays(SCRIPTS.c4_s_innguest(ctx(queen))).includes('大臣が来てから人がかわってしまった'));
   assert.ok(allSays(SCRIPTS.c4_s_rug(ctx(queen))).includes('砂の海賊'));
   const maid = SCRIPTS.c4_s_maid(ctx(queen));
-  assert.ok(allSays(maid).includes('夜になると、宮殿の中庭の水がめに、泣いている女王さまがうつるそうだ'), 'カギの うわさ');
+  assert.ok(allSays(maid).includes('夜になると、宮殿の中庭の水がめに、泣いている女王様がうつるそうだ'), 'カギの うわさ');
   assert.ok(maid.some((s) => s[0] === 'flag' && s[1] === 'c4_rumor'));
   assert.ok(maid.some((s) => s[0] === 'objective' && s[1] === C4_OBJ.rumor));
   // 女王に 会う 前は うわさを 話さない
@@ -294,7 +294,7 @@ test('中庭の 水がめ: 夜だけ 本当の 女王が うつる（昼は ヒ�
   assert.ok(text.includes('月の鏡で…わたしを…うつして…'));
   assert.ok(night.some((s) => s[0] === 'showMon' && s[1] === 'npc:nefi_mirror'), '水面の 女王');
   assert.ok(night.some((s) => s[0] === 'sfx' && s[1] === 'steps'), '足音');
-  assert.ok(night.some((s) => s[0] === 'actor' && s[2]?.sprite === 'zaid'), '大臣が 通りすぎる');
+  assert.ok(night.some((s) => s[0] === 'actor' && s[2]?.sprite === 'zaid'), '大臣が 通り過ぎる');
   assert.ok(night.some((s) => s[0] === 'actor' && s[2]?.sprite === 'zaid_demon'), '大臣の 影が 魔神の 形に');
   assert.ok(text.includes('サラとあそんだ日'), '絵日記');
   assert.ok(text.includes('あんたたち、王国の味方？\\n…ちがうなら、じゃましないで'), 'サラ');
@@ -335,7 +335,7 @@ test('学者ハサンと わらべ歌: なぞ（オベリスク）と 4人の �
     const done = st.some((s) => s[0] === 'flag' && s[1] === 'c4_song');
     assert.equal(done, got.length === 4, `${k}: ${got.length}人め`);
   }
-  assert.ok(allSays(SCRIPTS.c4_kid_sun(ctx(base))).includes('お日さま'));
+  assert.ok(allSays(SCRIPTS.c4_kid_sun(ctx(base))).includes('お日様'));
   assert.ok(allSays(SCRIPTS.c4_kid_sand(ctx(base))).includes('砂'));
   assert.ok(allSays(SCRIPTS.c4_kid_moon(ctx(base))).includes('お月さま'));
   assert.ok(allSays(SCRIPTS.c4_kid_star(ctx(base))).includes('お星さま'));
@@ -576,7 +576,7 @@ test('第4章 Step 3 を とおして あそべる: 王都 → 女王 → うわ
   await bot.examine(P.jar.x, P.jar.y);
   assert.ok(bot.flag('c4_fountain'), '本当の 女王を 見た');
   assert.ok(said(bot, '月の鏡で…わたしを…うつして…', from));
-  assert.ok(said(bot, '一しゅん、大きな魔神の形になった', from), '大臣の 影');
+  assert.ok(said(bot, '一瞬、大きな魔神の形になった', from), '大臣の 影');
   assert.ok(bot.flag('c4_sara_seen'), 'サラに 会った');
   assert.ok(said(bot, 'あんたたち、王国の味方？', from));
   assert.equal(c.objective, C4_OBJ.fountain);

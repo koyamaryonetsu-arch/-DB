@@ -224,7 +224,7 @@ test('全部使う・全部使わない: 今 見えて いる タブの 技（�
   assert.match(view, /role: 'tab'/);
 });
 
-test('戦いの 技の 一覧: オートで 使う／使わない を 切りかえ（すぐ AI に・キャラに のこる・戦いの 後も）。ほかの 人の キャラは だめ', { timeout: 60000 }, async () => {
+test('戦いの 技の 一覧: オートで 使う／使わない を 切り替え（すぐ AI に・キャラに のこる・戦いの 後も）。ほかの 人の キャラは だめ', { timeout: 60000 }, async () => {
   const { world, bot, c } = await hero(112);
   bot.send({ t: 'svc', kind: 'tavern', action: 'recruit', key: 'npc_gard' });
   bot.s.map = 'overworld';

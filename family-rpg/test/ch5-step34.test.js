@@ -289,7 +289,7 @@ test('クモイ地方の マップ: 雲の 海に うかぶ 島・しずむ 見�
   assert.ok(!kumoiStops([KUMOI_VANES.v1]).has(has1(door)), '石2を 回すまで しずみゆく島へは 行けない');
   assert.ok(!kumoiStops([KUMOI_VANES.v2]).has(has1(door)), '石2だけでは 行けない');
   assert.ok(kumoiStops(ALL_K).has(has1(door)), '2つ 回すと しずみゆく島の 神殿の 前へ');
-  assert.ok(kumoiStops([]).has('34,11') || near((x, y) => kumoiStops([]).has(`${x},${y}`), { x: 34, y: 11 }), '小さなうき島の 宝箱');
+  assert.ok(kumoiStops([]).has('34,11') || near((x, y) => kumoiStops([]).has(`${x},${y}`), { x: 34, y: 11 }), '小さな浮島の 宝箱');
   // どこへ 流されても、ハネノの島へ 帰れる（とじこめられない）
   for (const fl of [[], [KUMOI_VANES.v1], [KUMOI_VANES.v2], ALL_K]) {
     const all = kumoiStops(ALL_K);

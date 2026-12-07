@@ -132,7 +132,7 @@ test('覚えた技の まど → ★お気に入りに入れる: サーバーに
   await b2.login();
   b2.send({ t: 'play', id: cid });
   await b2.settle();
-  assert.ok(b2.char.favorites.includes(id), '読みこんだ あとも');
+  assert.ok(b2.char.favorites.includes(id), '読み込んだ あとも');
 });
 
 test('お気に入りが いっぱい（60こ）: まどの「★ お気に入りに入れる」は うすく・わけを 出す。サーバーも ことわって わけを 返す', async () => {
@@ -179,7 +179,7 @@ test('お気に入りを かえる 所（覚えた技・回復・回復以外・
   const b = src('js/client/battle.js');
   const tf = b.slice(b.indexOf('  toggleFav(a, id) {'), b.indexOf('  // keep: お気に入りを かえた ときなど'));
   assert.match(tf, /if \(on && favFull\(favs, new Set\(a\.abilities \|\| \[\]\)\)\) \{\s*toast\(FAV_FULL_TEXT\)/);
-  assert.match(tf, /this\.localFavs\.set\(a\.id, prev\)/, 'サーバーが ことわったら 手もとも もどす');
+  assert.match(tf, /this\.localFavs\.set\(a\.id, prev\)/, 'サーバーが ことわったら 手元も もどす');
   const sv = src('js/shared/world/services.js');
   assert.match(sv, /const r = favApply\(who\.favorites, id, msg\.op, new Set\(learnedAbilities\(who\)\)\);\s*if \(!r\.ok\) return reply\(false, r\.full \? FAV_FULL_TEXT : ''\);/);
   assert.doesNotMatch(sv, /favorites = list\.slice\(0, 30\)/);

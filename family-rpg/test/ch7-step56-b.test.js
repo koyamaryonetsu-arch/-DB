@@ -240,7 +240,7 @@ test('マレフィナ: いばらのかべが ある 間は ダメージが cut �
   assert.ok(MONSTERS[C7_THORN].resist.fire >= 2);
 });
 
-test('マレフィナ: curse 回 動くと 百年ねむりののろい … 身を 守って いない 人は ねむる・守って いる 人は はね返す', () => {
+test('マレフィナ: curse 回 動くと 百年ねむりののろい … 身を 守って いない 人は ねむる・守って いる 人は 跳ね返す', () => {
   const wc = witchConf({ species: C7_WITCH });
   const b = bossBattle('witch');
   const w = witchOf(b);
@@ -373,7 +373,7 @@ test('マレフィナ: 知っている 人は のろいの 前に 守り、か�
 });
 
 // ───────────── カイの影 ─────────────
-test('カイの影: every 回めに 1人を ねらう → lead 回 あとに かげブーメラン。身を 守って いれば はね返す（影に ダメージ・ふらふら）', () => {
+test('カイの影: every 回めに 1人を ねらう → lead 回 あとに かげブーメラン。身を 守って いれば 跳ね返す（影に ダメージ・ふらふら）', () => {
   const sc = shadeConf({ species: C7_SHADOW });
   const b = bossBattle('shadow');
   const s = b.enemies[0];
@@ -539,7 +539,7 @@ test('技の せつめい: 1文めだけで 何を するか わかる（スマ�
   }
 });
 
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの まん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set(Object.values(C7I_ABILITIES).map((a) => a.anim).filter((a) => /^a7[nmdh]_/.test(a)))];
   assert.ok(own.length >= 28, `${own.length}`);

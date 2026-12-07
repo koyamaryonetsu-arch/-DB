@@ -384,7 +384,7 @@ test('どの 順でも 4つの つばさを クリアできる: 門番は つば
 });
 
 // ───────────── サーバー: 浅せ・青い 火・追いかけっこ・星読みの なぞ ─────────────
-test('サーバー: 時の砂の 浅せを わたると 時代が 入れかわる・青い 火は 歩くと 消える（見えない 道の 上に いたら となりへ）', { timeout: 300000 }, async () => {
+test('サーバー: 時の砂の 浅せを わたると 時代が 入れ替わる・青い 火は 歩くと 消える（見えない 道の 上に いたら となりへ）', { timeout: 300000 }, async () => {
   const { bot, c } = await setup(781, 'c8_hall');
   const P = floorPos(FLOOR_SPECS.moon1.rows);
   const F = P.fords[0];
@@ -582,7 +582,7 @@ test('通しで: c8_bowser → トキネ → 時の さけめ → 時の広間�
   }
   assert.deepEqual(fought, ['c8_gate1', 'c8_gate2', 'c8_gatekeeper']);
   assert.ok(c.flags[C8R.wings1] && c.flags[C8R.wings2] && c.flags[C8R.wings3] && c.flags[C8R.wings4] && c.flags[C8R.gatekeeper]);
-  assert.ok(said(bot, '見くだす心…たしかに、いただいた'));
+  assert.ok(said(bot, '見下す心…たしかに、いただいた'));
   assert.equal(c.objective, C8R_OBJ.gatekeeper);
   // 大とびらの おくの 階段 → 最後の 回廊 1階（休み所）
   const U = HALL_POS.up;
@@ -606,7 +606,7 @@ test('通しで: c8_bowser → トキネ → 時の さけめ → 時の広間�
   assert.deepEqual(f2, ['c8_solitus']);
   assert.ok(c.flags[C8R.gather] && c.flags[WIN_SOL8R] && c.flags[SEAL8R] && c.flags[C8R.solitus]);
   for (const t of ['なつかしい顔が', 'ひとりにしない', 'カイのむねに、紋章が、初めて、光った', 'この星を、ひとりぼっちのさびしさから、救いに来る', 'ぼくたちが、はたしたよ', '4つの石の像', '時の砂時計の中へ', '第2部　千年の約束', 'つづく']) assert.ok(said(bot, t), t);
-  for (const t of ['ながれ星', 'おとされた']) assert.ok(!said(bot, t), `${t} は 入れない`);
+  for (const t of ['流れ星', 'おとされた']) assert.ok(!said(bot, t), `${t} は 入れない`);
   assert.equal(c.objective, C8R_OBJ.solitus);
   assert.deepEqual(c.guests, [], '4人は 千年前へ 帰った');
   assert.equal(bot.s.map, 'overworld', 'さいごは 今の ほしみの丘');

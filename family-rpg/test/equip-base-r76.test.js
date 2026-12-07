@@ -21,7 +21,7 @@ function warrior(weapon) {
   return c;
 }
 
-test('第76回: もとの 装備の id・きたえた 回数（ふつう・きたえた・★・れん金・アクセサリー）', () => {
+test('第76回: もとの 装備の id・きたえた 回数（ふつう・きたえた・★・錬金・アクセサリー）', () => {
   assert.equal(gearBaseId('tenku_sword'), 'tenku_sword');
   assert.equal(gearBaseId('storm_sword+4'), 'storm_sword');
   assert.equal(gearBaseId('ancient_blade+5_lb2'), 'ancient_blade');
@@ -49,7 +49,7 @@ test('第76回: もとの 装備の id・きたえた 回数（ふつう・き�
   assert.deepEqual(c.gearFx.tenku_sword, [{ k: 'atk', v: 4 }], 'もとの キャラは かえない');
 });
 
-test('第76回: 今の 強さと もとの 強さ（きたえ・★・れん金を ぬく）', () => {
+test('第76回: 今の 強さと もとの 強さ（きたえ・★・錬金を ぬく）', () => {
   const c = warrior('ancient_blade+5_lb2');
   c.gearFx = { ancient_blade: [{ k: 'atk', v: 4 }] };
   const now = gearOwn(c, 'weapon', 'ancient_blade+5_lb2').find((x) => x.k === 'atk').v;
@@ -154,7 +154,7 @@ test('第76回: 一覧の 行に「もと+68」・せつめいに もとの 強�
   assert.match(css, /grid-template-areas: "t t" "n c" "h c" "m c";/);
 });
 
-test('第76回: お仕事いらい板の はり紙は 大きな まど 1まい（中み・○いる／×いない・ごほうび・受ける／やめる）', () => {
+test('第76回: お仕事いらい板の 張り紙は 大きな まど 1まい（中み・○いる／×いない・ごほうび・受ける／やめる）', () => {
   const x = (flags = {}, job = 'neet') => ({ flag: (k) => !!flags[k], c: { job }, party: [] });
   for (const q of FAMILY_QUESTS) {
     const p = boardPaper(x(), q);

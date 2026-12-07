@@ -38,15 +38,15 @@ async function step(world, bot, x, y) {
 const tile = (bot) => [bot.map, Math.floor(bot.s.x), Math.floor(bot.s.y)];
 const warpOf = (map, x, y) => MAPS[map].warps.find((w) => w.x === x && w.y === y);
 
-test('第71回: なげきの洞窟（第1章）: 下りると 下の 階の 上り階だんの 上。1歩 おりて もどると 上の 階の 下り階だんの 上', async () => {
+test('第71回: なげきの洞窟（第1章）: 下りると 下の 階の 上り階段の 上。1歩 おりて もどると 上の 階の 下り階段の 上', async () => {
   const { world, bot } = await solo();
   // マップの データ（to）は これまで どおり（となりの マス）
   assert.deepEqual(warpOf('cave_b1', 43, 3).to, { map: 'cave_b2', x: 43.5, y: 32.6, dir: 'down' });
   assert.deepEqual(stairsPair('cave_b1', warpOf('cave_b1', 43, 3)), { x: 43.5, y: 31.5, tx: 43, ty: 31 });
   await put(world, bot, 'cave_b1', 43, 4);
   await step(world, bot, 43, 3);
-  assert.deepEqual(tile(bot), ['cave_b2', 43, 31], '下の 階の 上り階だんの 上');
-  assert.deepEqual([bot.x, bot.y], [43.5, 31.5], 'クライアントにも 階だんの 上と おしえる（setPos）');
+  assert.deepEqual(tile(bot), ['cave_b2', 43, 31], '下の 階の 上り階段の 上');
+  assert.deepEqual([bot.x, bot.y], [43.5, 31.5], 'クライアントにも 階段の 上と おしえる（setPos）');
   // そのまま まっても・同じ マスの 中で うごいても もどらない
   bot.send({ t: 'move', x: 43.3, y: 31.7, dir: 'left', moving: true, seq: bot.seq });
   await tickN(world, 5); await bot.settle();
@@ -55,7 +55,7 @@ test('第71回: なげきの洞窟（第1章）: 下りると 下の 階の 上�
   await step(world, bot, 43, 32);
   assert.deepEqual(tile(bot), ['cave_b2', 43, 32], 'おりても まだ 地下2階');
   await step(world, bot, 43, 31);
-  assert.deepEqual(tile(bot), ['cave_b1', 43, 3], '上の 階の 下り階だんの 上');
+  assert.deepEqual(tile(bot), ['cave_b1', 43, 3], '上の 階の 下り階段の 上');
   // また 1歩 おりて もどると 下へ
   await step(world, bot, 43, 4);
   assert.deepEqual(tile(bot), ['cave_b1', 43, 4]);
@@ -63,7 +63,7 @@ test('第71回: なげきの洞窟（第1章）: 下りると 下の 階の 上�
   assert.deepEqual(tile(bot), ['cave_b2', 43, 31]);
 });
 
-test('第71回: 洞窟の 入口・フィールドへの 出口は これまで どおり（階だんの 上に のらない）・みちびきの糸の 出口も 同じ', async () => {
+test('第71回: 洞窟の 入口・フィールドへの 出口は これまで どおり（階段の 上に のらない）・みちびきの糸の 出口も 同じ', async () => {
   const { world, bot } = await solo();
   // 洞窟の 外へ 出る ワープ（地下1階の 出口）は 階だんでは ない → to の まま
   const out = warpOf('cave_b1', 23, 34);
@@ -88,11 +88,11 @@ test('第71回: 星の塔（第5章）: 階に 入った ときの ことばは 
   const { world, bot, c } = await solo();
   const up = MAPS.star_tower_1f.warps.find((w) => w.to.map === 'star_tower_2f');
   const p = stairsPair('star_tower_1f', up);
-  assert.ok(p, '2階の 下り階だん');
+  assert.ok(p, '2階の 下り階段');
   assert.ok(!c.flags.c5_ev2);
   await put(world, bot, 'star_tower_1f', up.x, up.y + 1);
   await step(world, bot, up.x, up.y);
-  assert.deepEqual(tile(bot), ['star_tower_2f', p.tx, p.ty], '2階の 下り階だんの 上');
+  assert.deepEqual(tile(bot), ['star_tower_2f', p.tx, p.ty], '2階の 下り階段の 上');
   assert.ok(c.flags.c5_ev2, '「2階に 来た」の しかけは ついた ときに うごく');
   const runs = () => bot.msgs.filter((m) => m.t === 'script').length;
   const n0 = runs();
@@ -103,7 +103,7 @@ test('第71回: 星の塔（第5章）: 階に 入った ときの ことばは 
   assert.equal(runs(), n0, '2回 出ない');
 });
 
-test('第71回: 2マス はばの 階だん（カナトコ鉱山 第3章）: 横の 階だんの マスに 1歩 でも もどらない', async () => {
+test('第71回: 2マス はばの 階段（カナトコ鉱山 第3章）: 横の 階段の マスに 1歩 でも もどらない', async () => {
   const { world, bot } = await solo();
   const down = warpOf('mine2', 21, 2);
   const p = stairsPair('mine2', down);
@@ -113,13 +113,13 @@ test('第71回: 2マス はばの 階だん（カナトコ鉱山 第3章）: 横
   await step(world, bot, 21, 2);
   assert.deepEqual(tile(bot), ['mine3', 14, 21]);
   await step(world, bot, 15, 21);
-  assert.deepEqual(tile(bot), ['mine3', 15, 21], 'となりの 階だんの マスでも もどらない');
+  assert.deepEqual(tile(bot), ['mine3', 15, 21], 'となりの 階段の マスでも もどらない');
   await step(world, bot, 15, 20);
   await step(world, bot, 15, 21);
-  assert.deepEqual(tile(bot), ['mine2', 21, 2], 'おりてから ふむと 上へ（上の 階の 下り階だんの 上）');
+  assert.deepEqual(tile(bot), ['mine2', 21, 2], 'おりてから ふむと 上へ（上の 階の 下り階段の 上）');
 });
 
-test('第71回: 氷の竜の城（第7章）・時計塔（第6章）: とびらが とじている 時は これまで どおり、ひらくと 階だんの 上', () => {
+test('第71回: 氷の竜の城（第7章）・時計塔（第6章）: とびらが とじている 時は これまで どおり、ひらくと 階段の 上', () => {
   // 第7章: 氷の竜の城 1階 → 2階（階だんが すこし はなれている）
   const up = warpOf('c7i_castle_1f', 15, 1);
   const L = warpLanding('c7i_castle_1f', up, () => false);
@@ -129,14 +129,14 @@ test('第71回: 氷の竜の城（第7章）・時計塔（第6章）: とびら
   // 第6章: 時計塔 6階 → 5階（5階の 上り階だんは 時計の とびらが ひらくまで ない）
   const w6 = warpOf('tokei_6f', 8, 22);
   assert.equal(warpLanding('tokei_6f', w6, () => false).stair, false, 'とびらが とじている → これまでの つく マス');
-  assert.equal(warpLanding('tokei_6f', w6, () => true).stair, true, 'ひらいた → 階だんの 上');
+  assert.equal(warpLanding('tokei_6f', w6, () => true).stair, true, 'ひらいた → 階段の 上');
   // 第5章: 影の城 5階 → 4階（4階の 上り階だんは 封印の とびらの おく。とじこめない）
   const w5 = warpOf('castle_5f', 6, 17);
   assert.equal(warpLanding('castle_5f', w5, () => false).stair, false, '封印が とじている → これまでの つく マス');
   assert.equal(warpLanding('castle_5f', w5, () => true).stair, true);
 });
 
-test('第71回: どの 階だんも ついた 階だんから これまでの つく マスへ 歩ける（しかけの マップも とける まま）', () => {
+test('第71回: どの 階段も ついた 階段から これまでの つく マスへ 歩ける（しかけの マップも とける まま）', () => {
   let pairs = 0;
   const check = (id, w) => {
     const p = stairsPair(id, w);
@@ -146,15 +146,15 @@ test('第71回: どの 階だんも ついた 階だんから これまでの �
     for (const has of [() => true, () => false]) {
       const L = warpLanding(id, w, has);
       if (!L.stair) continue;
-      assert.ok(!isBlocked(dm, p.tx, p.ty, has), `${id}→${w.to.map} 階だんに 立てる`);
+      assert.ok(!isBlocked(dm, p.tx, p.ty, has), `${id}→${w.to.map} 階段に 立てる`);
       const n = stepsTo(dm, p.tx, p.ty, Math.floor(w.to.x), Math.floor(w.to.y), has);
-      assert.ok(n >= 0 && n <= 4, `${id}(${w.x},${w.y})→${w.to.map} 階だんから これまでの つく マスへ ${n}歩`);
+      assert.ok(n >= 0 && n <= 4, `${id}(${w.x},${w.y})→${w.to.map} 階段から これまでの つく マスへ ${n}歩`);
       // 行き先の 階だんは もとの マップへ もどる 階だん（ペア）
       assert.equal(dm.warpAt.get(p.ty * dm.w + p.tx).to.map, id);
     }
   };
   for (const [id, m] of Object.entries(MAPS)) for (const w of m.warps) if (stairsAt(m, w.x, w.y)) check(id, w);
-  assert.ok(pairs >= 280, `階だんの ペア ${pairs}`);
+  assert.ok(pairs >= 280, `階段の ペア ${pairs}`);
   // 宝の洞窟（その場で つくる マップ。どの 階だんも ペア）
   let tm = 0;
   for (const seed of [3, 77, 1234]) {
@@ -162,16 +162,16 @@ test('第71回: どの 階だんも ついた 階だんから これまでの �
     for (let f = 1; f <= caveInfo(seed, 5).floors; f++) {
       const id = floorMapId(spot, f);
       for (const w of MAPS[id].warps) {
-        assert.ok(stairsPair(id, w), `${id} の 階だんに ペア`);
+        assert.ok(stairsPair(id, w), `${id} の 階段に ペア`);
         tm++;
         check(id, w);
       }
     }
   }
-  assert.ok(tm >= 4, `宝の洞窟の 階だん ${tm}`);
+  assert.ok(tm >= 4, `宝の洞窟の 階段 ${tm}`);
 });
 
-test('第71回: 宝の洞窟: 下りて 上ると 上の 階の 下り階だんの 上', async () => {
+test('第71回: 宝の洞窟: 下りて 上ると 上の 階の 下り階段の 上', async () => {
   const { world, bot } = await solo();
   const spot = { seed: 77, lv: 5, map: 'overworld', x: 40, y: 40 };
   const id1 = floorMapId(spot, 1);
@@ -185,12 +185,12 @@ test('第71回: 宝の洞窟: 下りて 上ると 上の 階の 下り階だん�
     .find(([x, y]) => !isBlocked(MAPS[id1], x, y, () => true) && !MAPS[id1].warpAt.has(y * MAPS[id1].w + x));
   await step(world, bot, ...nb);
   await step(world, bot, down.x, down.y);
-  assert.deepEqual(tile(bot), [floorMapId(spot, 2), p.tx, p.ty], '地下2階の 上り階だんの 上');
+  assert.deepEqual(tile(bot), [floorMapId(spot, 2), p.tx, p.ty], '地下2階の 上り階段の 上');
   const back = stairsPair(floorMapId(spot, 2), MAPS[floorMapId(spot, 2)].warpAt.get(p.ty * MAPS[floorMapId(spot, 2)].w + p.tx));
-  assert.deepEqual([back.tx, back.ty], [down.x, down.y], 'もどると 地下1階の 下り階だん');
+  assert.deepEqual([back.tx, back.ty], [down.x, down.y], 'もどると 地下1階の 下り階段');
 });
 
-test('第71回: ついていく 家族は 階だんの 上に おかれない・リーダーと いっしょに 来る', async () => {
+test('第71回: ついていく 家族は 階段の 上に おかれない・リーダーと いっしょに 来る', async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(71), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');
@@ -208,10 +208,10 @@ test('第71回: ついていく 家族は 階だんの 上に おかれない・
   Y.follow = true;
   await step(world, papa, 43, 3);
   await tickN(world, 4); await yui.settle();
-  assert.deepEqual(tile(papa), ['cave_b2', 43, 31], 'リーダーは 階だんの 上');
+  assert.deepEqual(tile(papa), ['cave_b2', 43, 31], 'リーダーは 階段の 上');
   assert.equal(Y.map, 'cave_b2', 'ついてきた');
   const m = MAPS.cave_b2;
-  assert.ok(!m.warpAt.has(Math.floor(Y.y) * m.w + Math.floor(Y.x)), `家族は 階だんの 上では ない（${Y.x},${Y.y}）`);
+  assert.ok(!m.warpAt.has(Math.floor(Y.y) * m.w + Math.floor(Y.x)), `家族は 階段の 上では ない（${Y.x},${Y.y}）`);
   assert.ok(Math.hypot(Y.x - P.x, Y.y - P.y) <= 2.3, 'リーダーの そば');
   // ほかの 人の 画面にも 階だんの 上に 見える（いちの おしらせ）
   await tickN(world, 6);

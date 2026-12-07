@@ -204,7 +204,7 @@ test('ムウ: はじめは 1体（ムウムウは かくれて いる）・分�
   const m = muOf(b);
   const mm = mumuOf(b);
   assert.ok(m.alive && !mm.alive, 'はじめは 1体');
-  assert.equal(b.c9mu.tele, null, '前ぶれ なし');
+  assert.equal(b.c9mu.tele, null, '前触れ なし');
   assert.ok(b.c9sp && songOf(b), 'スピカと 星のうたは かならず');
   assert.equal(c9dPub(m, b).muStage, 0);
   assert.equal(c9dPub(mm, b).muHide, 1);
@@ -269,7 +269,7 @@ test('ムウ: 片方を たおしても、もう 片方が へとへと（最大
   assert.deepEqual(b.killed.filter((x) => x === C9D_MU || x === C9D_MUMU).sort(), [C9D_MU, C9D_MUMU].sort(), '経験値は 2体 1回ずつ');
 }));
 
-test('ムウ: 仲間はずれは いやだ（HPの 差が 大きいと 多い 方が おこって 攻撃 アップ）', () => {
+test('ムウ: 仲間外れは いやだ（HPの 差が 大きいと 多い 方が おこって 攻撃 アップ）', () => {
   const b = splitBattle();
   const m = muOf(b);
   const mm = mumuOf(b);
@@ -288,7 +288,7 @@ test('ムウ: 仲間はずれは いやだ（HPの 差が 大きいと 多い �
   assert.equal(m.atk, base);
 });
 
-test('ムウ: おかしビーム（前ぶれ → ねらいの 人 → 1回 あとに うつ）・身を 守ると ふせげる・おかしは 2回 動けない ＋ 受ける ダメージ 1.5倍・星のうたで なおる', () => {
+test('ムウ: おかしビーム（前触れ → ねらいの 人 → 1回 あとに うつ）・身を 守ると ふせげる・おかしは 2回 動けない ＋ 受ける ダメージ 1.5倍・星のうたで なおる', () => {
   const b = splitBattle({ seed: 5 });
   const m = muOf(b);
   const mc = muConf(m, b);
@@ -297,7 +297,7 @@ test('ムウ: おかしビーム（前ぶれ → ねらいの 人 → 1回 あ�
   assert.equal(up.tg, BEAMUP);
   const aim = m.c9m.beamAim;
   assert.ok(aim && up.c9mBeamUp.aim === aim);
-  assert.equal(b.c9mu.tele, 'beam', '前ぶれ中の しるし');
+  assert.equal(b.c9mu.tele, 'beam', '前触れ中の しるし');
   c9aAfter(b, b.allies[0], ev0());
   assert.equal(b.tell, 'beam', '待つ しくみ（battle-tell.js）の b.tell');
   assert.equal(c9dPub(m, b).muBeamAim, aim);
@@ -342,7 +342,7 @@ test('ムウ: おかしビーム（前ぶれ → ねらいの 人 → 1回 あ�
   assert.ok(!okashiOf(t2));
 });
 
-test('ムウ: いっしょに ドーン（2体 そろって いる 時・前ぶれ → 全体に 大きな ダメージ・身を 守ると へる）・片方が たおれると やめる', () => withOld(OLD9, () => {
+test('ムウ: いっしょに ドーン（2体 そろって いる 時・前触れ → 全体に 大きな ダメージ・身を 守ると へる）・片方が たおれると やめる', () => withOld(OLD9, () => {
   const b = splitBattle({ seed: 9 });
   const m = muOf(b);
   const mm = mumuOf(b);
@@ -351,7 +351,7 @@ test('ムウ: いっしょに ドーン（2体 そろって いる 時・前ぶ�
   const up = bossAct(b, m);
   assert.equal(up.tg, DOONUP);
   assert.equal(c9dPub(m, b).muDoon, 1);
-  assert.equal(b.c9mu.tele, 'doon', '前ぶれ中の しるし');
+  assert.equal(b.c9mu.tele, 'doon', '前触れ中の しるし');
   for (let i = 0; i < muConf(m, b).doon.wait; i++) assert.notEqual(bossAct(b, m).tg, DOON);
   const [g, n] = b.allies;
   g.defending = true;
@@ -441,7 +441,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2びょう・ブラウ�
   assert.equal(LV9.mu, 104);
 });
 
-test('前ぶれの 長さ: おかしビーム・ドーンの 前ぶれの 間は b.tell（待つ しくみ）・2びょうで えらぶ 人は 身を 守れる（ブラウザの 速さ）', { timeout: 600000 }, () => {
+test('前触れの 長さ: おかしビーム・ドーンの 前触れの 間は b.tell（待つ しくみ）・2びょうで えらぶ 人は 身を 守れる（ブラウザの 速さ）', { timeout: 600000 }, () => {
   const human = { legacy: true, react: 2000, speed: 0.85, textSpeed: 0.8 };
   const runs = [1, 2, 3, 4, 5, 6].map((s) => ch9Run('mu', LV9.mu, 'know', 7000 + s * 31, human));
   const beams = runs.reduce((s, r) => s + r.mBeams, 0);
@@ -492,13 +492,13 @@ test('負けた 時の ヒント: 3つ（ぼんやり → はっきり）・言�
 });
 
 // ───────────── 絵・背景 ─────────────
-test('絵: 新しい 絵は 3つ（こだまのふたご・つりばしヤギ・かげぼうしネコ）・2しゅは 色ちがい・ボスは 2倍の こまかさ（コマ 2・3 ばたんきゅう／4・5 すわりこむ）・背景 2つ', () => {
+test('絵: 新しい 絵は 3つ（こだまのふたご・つりばしヤギ・かげぼうしネコ）・2しゅは 色違い・ボスは 2倍の こまかさ（コマ 2・3 ばたんきゅう／4・5 すわりこむ）・背景 2つ', () => {
   const fresh = C9D_MINIONS.filter((sp) => MONSTER_ART[sp] && !MONSTER_ART[sp].base && !MONSTER_ART[sp].tint);
   assert.deepEqual(fresh, C9D_NEW_ART, '新しい 絵は 3しゅまで');
   assert.ok(fresh.length <= 3);
   for (const [sp, base] of Object.entries(C9D_RECOLOR_BASE)) {
     assert.ok(MONSTER_ART[base], base);
-    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色ちがい`);
+    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色違い`);
     assert.deepEqual(MONSTER_ART[sp].size, MONSTER_ART[base].size);
     assert.equal(MONSTERS[sp].race, MONSTERS[base].race, `${sp}: もとと おなじ 系統`);
   }
@@ -567,7 +567,7 @@ test('がめん: スピカの まどの 星のうた・コマンド「スピカ�
   const banners = [];
   const sc2 = { game: { audio: { sfx() {} } }, banner: (t) => banners.push(t), shake() {}, c: { get: () => ({ name: 'タロウ' }) } };
   for (const e of [{ c9mSplit: {} }, { c9mKO: { id: 'x', by: 'y' } }, { c9mWake: {} }, { c9mAngry: {} }, { c9mBeamUp: { aim: 'a0' } }, { c9mBeam: { blocked: true } }, { c9mBeam: { blocked: false, to: 'a0' } }, { c9mDoonUp: {} }, { c9mWin: {} }, { c9dSong: {} }, { c9Spica: { songReady: true } }]) c9dPresent(sc2, e);
-  for (const w of ['分かれた', 'ばたんきゅう', '起こされた', '仲間はずれ', 'おかしビーム', 'はね返した', 'おかしにされた', 'いっしょにドーン', 'すわりこんだ', '星のうた']) assert.ok(banners.some((t) => t.includes(w)), w);
+  for (const w of ['分かれた', 'ばたんきゅう', '起こされた', '仲間外れ', 'おかしビーム', '跳ね返した', 'おかしにされた', 'いっしょにドーン', 'すわりこんだ', '星のうた']) assert.ok(banners.some((t) => t.includes(w)), w);
   // えんしゅつ: 技の anim は ぜんぶ ある（battlefx-c8c.js から とどく）・大きく 出す 技・味方の まど・音
   const fx = new Proxy({}, { get: () => () => {} });
   const anims = [...new Set(Object.values(C9D_ABILITIES).map((a) => a.anim))];

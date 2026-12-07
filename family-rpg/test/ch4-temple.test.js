@@ -186,7 +186,7 @@ test('すすみぐあい: c4_whale →（c4_sara2）→ c4_temple → … → c4
   }
   // 「はなす」の ヒント: かべ画（上から下へ）・鏡の騎士・月の鏡・水の衣（雷）・鏡写し・大波
   assert.ok(talkFor(TEMPLE_OBJ.temple, 'self').includes('上から下へ') && talkFor(TEMPLE_OBJ.temple, 'kind').includes('かべ画'));
-  assert.ok(talkFor(TEMPLE_OBJ.tb2, 'self').includes('月の鏡') && talkFor(TEMPLE_OBJ.tb2, 'self').includes('はね返'));
+  assert.ok(talkFor(TEMPLE_OBJ.tb2, 'self').includes('月の鏡') && talkFor(TEMPLE_OBJ.tb2, 'self').includes('跳ね返'));
   for (const kind of ['self', 'kind']) {
     const t = talkFor(TEMPLE_OBJ.guards, kind);
     assert.ok(t.includes('雷') && t.includes('水') && t.includes('守'), `${kind}: ${t}`);
@@ -376,7 +376,7 @@ test('地下1階の レバー: しらべると 水の 高さが かわる。ま�
   assert.ok(said(bot, '上の水門がしまっていると、水は下へ流れないようだ'));
 });
 
-test('地下1階の 魔物: 水が 高い（上・中）ときは t_b1_wet、低い（下）ときは t_b1_dry。高さが かわると 魔物も 入れかわる', { timeout: 60000 }, async () => {
+test('地下1階の 魔物: 水が 高い（上・中）ときは t_b1_wet、低い（下）ときは t_b1_dry。高さが かわると 魔物も 入れ替わる', { timeout: 60000 }, async () => {
   const { world, bot, c } = await setup(7103, 'c4_temple', ['c4_sara2', 'c4_tb1_seen']);
   await place(bot, 'temple_b1', 4, 2);
   const m = MAPS.temple_b1;
@@ -394,7 +394,7 @@ test('地下1階の 魔物: 水が 高い（上・中）ときは t_b1_wet、低
   await place(bot, 'temple_b1', 3, 3);
   await examine(bot, B1_POS.levers.red.x, B1_POS.levers.red.y);
   assert.equal(waterLevel((f) => !!c.flags[f]), 'hi');
-  assert.ok(![...ms.symbols.values()].some((s) => s.table === 't_b1_dry' && !s.busy), '入れかわった');
+  assert.ok(![...ms.symbols.values()].some((s) => s.table === 't_b1_dry' && !s.busy), '入れ替わった');
   for (let i = 0; i < 40; i++) spawnSymbols(world, ms, 800, [bot.s]);
   assert.ok([...ms.symbols.values()].every((s) => s.table === 't_b1_wet'));
 });
@@ -422,7 +422,7 @@ test('鏡の間: 鏡の ゆかは 月の鏡で しらべると 本物の 道だ�
   await place(bot, 'temple_b2', fx, fy + 1);
   from = bot.msgs.length;
   await stepOn(bot, fx, fy);
-  assert.ok(said(bot, '足もとの鏡に、体がすいこまれた', from));
+  assert.ok(said(bot, '足元の鏡に、体がすいこまれた', from));
   assert.ok(Math.abs(bot.s.x - (S.x + 0.5)) < 0.01 && Math.abs(bot.s.y - (S.y + 0.5)) < 0.01, '手前へ もどされた');
   // 月の鏡で 本物の 道が 光る（光は、下から上へ）
   c.keyItems = keys;
@@ -510,7 +510,7 @@ test('水のろう: サラ「母さん！」・モルガナの 声 → ろうの
   const from = bot.msgs.length;
   await place(bot, 'temple_b3', B3_POS.mira.x, B3_POS.mira.y + 1);
   await talk(bot, 'mira_prison2');
-  assert.ok(said(bot, '雷', from) && said(bot, 'はね返される', from));
+  assert.ok(said(bot, '雷', from) && said(bot, '跳ね返される', from));
 });
 
 // ───────────── モルガナ ─────────────
@@ -529,7 +529,7 @@ test('モルガナの 台本: モルガナ → ミラの いのり（HP・MP ぜ
     const h = pr.find((s) => s[0] === 'heal');
     assert.ok(h && h.length === 1, '全回復');
   }
-  assert.ok(stepsOf(PRAYER_SONG).includes('水の守りの歌') && stepsOf(PRAYER_SONG).includes('♪お日さまのぼって'));
+  assert.ok(stepsOf(PRAYER_SONG).includes('水の守りの歌') && stepsOf(PRAYER_SONG).includes('♪お日様のぼって'));
   assert.ok(!stepsOf(PRAYER_PLAIN).includes('水の守りの歌'));
   assert.deepEqual(SONG_FLAGS4, SONG_FLAGS, 'わらべ歌の フラグ（Step 3）');
   // さいごの ことば（第5章の「えらばれなかった 紋章の子」）→ c4_morgana → 水の守り星（c4_star）
@@ -564,7 +564,7 @@ test('モルガナ: 負けたら 台本は 止まり、ボスの 前から や�
   assert.deepEqual(fought, ['morgana', 'morgana_true']);
   for (const f of TEMPLE_STEPS) assert.ok(c.flags[f], f);
   assert.ok(said(bot, MORGANA_LAST[1], from), 'さいごの ことば');
-  assert.ok(said(bot, '王都のふん水'.slice(0, 2), from) && said(bot, '緑がもどっていく', from) && said(bot, 'ふき上がった', from), '町の ようす');
+  assert.ok(said(bot, '王都の噴水'.slice(0, 2), from) && said(bot, '緑がもどっていく', from) && said(bot, '吹き上がった', from), '町の ようす');
   assert.ok(said(bot, '砂の海賊は、今日から王国の水の守り手だ！', from) && said(bot, 'また、いっしょに遊ぼうね', from) && said(bot, '大きくなったわね', from), '王宮');
   assert.ok(said(bot, '4つの守り星が光った。', from) && said(bot, '…残るは、大地の守り星。そして、最後の影。', from), 'アステル');
   assert.ok(said(bot, '「大地の守り星は、空にうかぶ島にある」', from), 'ネフィ');
@@ -576,20 +576,20 @@ test('モルガナ: 負けたら 台本は 止まり、ボスの 前から や�
 });
 
 // ───────────── エンディングの あと ─────────────
-test('エンディングの あと: 王都の ふん水・ハミルの オアシスの 緑・町の 人の ことば・水の神殿の ミラと 守り星', () => {
+test('エンディングの あと: 王都の 噴水・ハミルの オアシスの 緑・町の 人の ことば・水の神殿の ミラと 守り星', () => {
   const S = MAPS.south;
   const before = flagsOf(...UPTO('c4_morgana'));
   const after = flagsOf(...UPTO('c4_star'));
   const clear = flagsOf(...UPTO('c4_clear'));
   const F = SAFARA_POS.fountain;
   assert.equal(effectiveTile(S, F.x, F.y, (f) => !!before[f]), T.DRY_FOUNTAIN);
-  assert.equal(effectiveTile(S, F.x, F.y, (f) => !!after[f]), T.FULL_FOUNTAIN, 'ふん水が ふき上がる');
+  assert.equal(effectiveTile(S, F.x, F.y, (f) => !!after[f]), T.FULL_FOUNTAIN, '噴水が 吹き上がる');
   const HAM = SOUTH_PLACES.hamil;
   const greens = S.gates.filter((g) => g.flag === 'c4_star' && g.x >= HAM.x && g.x < HAM.x + HAM.w && g.y >= HAM.y && g.y < HAM.y + HAM.h);
   assert.ok(greens.length >= 20 && greens.some((g) => g.open === T.GRASS) && greens.some((g) => [T.FLOWERS, T.TOWN_FLOWERS].includes(g.open)), 'オアシスに 緑');
   // 町の 人の ことば
   const say = (id, flags) => stepsOf(SCRIPTS[id](ctx(flags)));
-  assert.ok(say('c4_s_fountain', after).includes('ふき上がっている') && !say('c4_s_fountain', before).includes('ふき上がっている'));
+  assert.ok(say('c4_s_fountain', after).includes('吹き上がっている') && !say('c4_s_fountain', before).includes('吹き上がっている'));
   assert.ok(say('c4_nadim', after).includes('緑がもどってきた'));
   assert.ok(say('c4_s_gate', after).includes('水のきまりは、もうおしまい'));
   assert.ok(say('c4_s_pedestal', clear).includes('水の守り星が、青くかがやいている'));
@@ -931,7 +931,7 @@ test('絵と 音: 神殿の タイル（2D は 16×16 を ぬる・水の 高さ
   assert.ok(TEMPLE_LIQUIDS[T.TW_HI].y > TEMPLE_LIQUIDS[T.TW_MID].y && TEMPLE_LIQUIDS[T.TW_MID].y > TEMPLE_LIQUIDS[T.TW_LO].y);
   assert.ok(TEMPLE_FLOOR_H[T.TW_BED] < TEMPLE_LIQUIDS[T.TW_HI].y && TEMPLE_FLOOR_H[T.TW_BED] > TEMPLE_LIQUIDS[T.TW_MID].y, '中の 底は「上」の 水の 下');
   assert.ok(TEMPLE_FLOOR_H[T.TW_BED_LO] < TEMPLE_LIQUIDS[T.TW_MID].y, 'ふかい 底は「中」の 水の 下');
-  assert.ok(TEMPLE_FLOOR_H[T.TW_STEP] > TEMPLE_LIQUIDS[T.TW_MID].y, 'とび石は「中」の 水の 上');
+  assert.ok(TEMPLE_FLOOR_H[T.TW_STEP] > TEMPLE_LIQUIDS[T.TW_MID].y, '飛び石は「中」の 水の 上');
   for (const id of [T.BIG_MIRROR, T.MURAL, T.AIR_WALL, T.FULL_FOUNTAIN]) assert.ok(templeBlockSpec(id, 0), TILE_INFO[id].name);
   for (const id of [T.LEVER_R, T.LEVER_B_ON, T.WATER_PRISON, T.CLAN_SHRINE]) assert.ok(TEMPLE_PROPS[id] && PROP_TILES.has(id), TILE_INFO[id].name);
   // 神殿の 色（青みどりの 石・青い 火）

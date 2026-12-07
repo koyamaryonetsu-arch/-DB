@@ -68,7 +68,7 @@ test('ランク: やせいで 仲間に なる 魔物は みんな 表（data/mo
   const wild = wildRecruits();
   assert.ok(wild.length >= 140, `${wild.length}`);
   for (const sp of wild) {
-    assert.ok(MONSTER_RANKS[sp], `${sp}: 表に ない（node tools/gen-monster-ranks.mjs で 作りなおす）`);
+    assert.ok(MONSTER_RANKS[sp], `${sp}: 表に ない（node tools/gen-monster-ranks.mjs で 作り直す）`);
     assert.equal(MONSTER_RANKS[sp], rankPoints(sp).rank, `${sp}: 表が 古い`);
     assert.equal(rankOf(sp, MONSTERS), MONSTER_RANKS[sp], sp);
   }

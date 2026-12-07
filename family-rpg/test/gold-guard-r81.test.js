@@ -269,7 +269,7 @@ test('もともと へらない 場面は そのまま（負けても よい 戦
   assert.ok(!ken.battles.at(-1).lines.some((l) => l.includes('おかげで')));
 });
 
-test('引っこしコード: つけていても ただの 品（新しい 項目なし）・もどすと そのまま', () => {
+test('引っ越しコード: つけていても ただの 品（新しい 項目なし）・もどすと そのまま', () => {
   const c = { id: 'k1', name: 'ケン', level: 30, job: 'warrior', flags: {}, items: [{ id: VAULT_ID, n: 1 }], equip: { acc: PURSE_ID }, gold: 100 };
   const code = exportCode(c, 1794488401253);
   const r = parseCode(code);

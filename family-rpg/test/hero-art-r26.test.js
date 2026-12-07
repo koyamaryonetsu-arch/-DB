@@ -150,8 +150,8 @@ test('第26回の 職業の 服: 服の しゅるい・ぼうし・羽織・も�
   assert.ok(O('rakuten_cardman').cape, 'カードマンの マント');
   assert.ok(O('neko_robot').mascot && O('doraemon').mascot, 'ロボットの おなかと すず');
   assert.ok(O('creator').apron && O('creator').drug26, 'ドラッグストアの エプロン');
-  assert.ok(O('meitantei').glasses, '名探ていの めがね');
-  assert.ok(O('shonen_tantei').badge26, '少年探てい団の バッジ');
+  assert.ok(O('meitantei').glasses, '名探偵の めがね');
+  assert.ok(O('shonen_tantei').badge26, '少年探偵団の バッジ');
   // ぼうし（布の服 か よろい なし の とき）
   const hat = (job, armor = 'cloth') => headOf(null, job, armor, O(job, armor))?.kind || null;
   const HAT = { rakuten_cardman: 'cowl', black_org: 'fedora26', konoha: 'hitai26', hokage: 'hitai26', neko_robot: 'robohood26', mimi_robot: 'robohood26', doraemon: 'robohood26', kappa: 'sara26', hanakappa: 'flower26', kinniku_kappa: 'garlic26', spy: null, kisatsu: null };

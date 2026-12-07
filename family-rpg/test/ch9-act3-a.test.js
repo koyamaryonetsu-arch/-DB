@@ -166,7 +166,7 @@ test('名前の 約束: マップ 5まい・タイル 447〜・宝箱の id・�
 });
 
 // ───────────── 幕が 閉じて いる 間・第4章の ピラミッド ─────────────
-test('幕を 開けた（PART3_ACT3_OPEN）: 第2幕 クリアの 目標・前の 文の なおし・船着き場の 番人（閉じた 形も のこる）・第4章の ピラミッドの 地下・くぼ地', () => {
+test('幕を 開けた（PART3_ACT3_OPEN）: 第2幕 クリアの 目標・前の 文の なおし・船着き場の 番人（閉じた 形も のこる）・第4章の ピラミッドの 地下・窪地', () => {
   assert.equal(PART3_ACT3_OPEN, true);
   assert.equal(act2ClearObjective(false), C9B_OBJ.act2);
   assert.equal(act2ClearObjective(true), C9C_OBJ.start);
@@ -206,7 +206,7 @@ test('幕を 開けた（PART3_ACT3_OPEN）: 第2幕 クリアの 目標・前�
 });
 
 // ───────────── いかだの 川下り ─────────────
-test('川下り: 流れに 乗って 川の 終わりへ・かじを 切る 所 3つ・わき道の 岸に 宝箱・行き止まりが ない・岩で 止まる', () => {
+test('川下り: 流れに 乗って 川の 終わりへ・かじを 切る 所 3つ・脇道の 岸に 宝箱・行き止まりが ない・岩で 止まる', () => {
   const m = MAPS.c9c_river;
   const has = () => false;
   const S = RIVER_POS.start, E = RIVER_POS.end;
@@ -305,7 +305,7 @@ test('さかさの 台と ふきぬけ: どの マスでも どちらの 向き�
 });
 
 // ───────────── サーバー: 向きは 人ごと・台・ふきぬけ・宝箱 ─────────────
-test('サーバー: 台で 向きが かわる（人ごと）・ふきぬけで 上へ 下へ・1階から 岸へ・天じょうの 宝箱・家族の 向き（snap）', async () => {
+test('サーバー: 台で 向きが かわる（人ごと）・ふきぬけで 上へ 下へ・1階から 岸へ・天井の 宝箱・家族の 向き（snap）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9201), rateLimit: false });
   const { bot } = await act2Player(world, 'ソラ', 'c9_river');
   const { bot: b2 } = await act2Player(world, 'ミナ', 'c9_river');
@@ -410,7 +410,7 @@ test('回線が 切れた 時: 場所と 向きを いっしょに おぼえる�
 });
 
 // ───────────── 通し（ひとりで c9_act2 → c9_act3）─────────────
-test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（ひとりで）→ 番人 → 歌 → 3人組 → 少年 → 星の音 → 地下の 階段 → くぼ地（c9_act3）', async () => {
+test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（ひとりで）→ 番人 → 歌 → 3人組 → 少年 → 星の音 → 地下の 階段 → 窪地（c9_act3）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9203), rateLimit: false });
   const { bot, c } = await act2Player(world, 'ソラ');
   c.objective = C9C_OBJ.start;
@@ -428,7 +428,7 @@ test('通し: 船着き場 → 川下り → ピラミッド 1〜4階（ひと�
   const path1 = pathTo(m, Math.floor(bot.s.x), Math.floor(bot.s.y), ch1.x - 1, ch1.y, () => false);
   for (const [x, y] of path1) await stepOn(bot, x, y, opts);
   await examine(bot, ch1.x, ch1.y, opts);
-  assert.ok(c.chests[C9C_CHEST_IDS.river[0]], 'わき道の 宝箱');
+  assert.ok(c.chests[C9C_CHEST_IDS.river[0]], '脇道の 宝箱');
   const S = RIVER_POS.shoreScene;
   const path2 = pathTo(m, Math.floor(bot.s.x), Math.floor(bot.s.y), S.x, S.y + 2, () => false);
   for (const [x, y] of path2) await stepOn(bot, x, y, opts);

@@ -97,7 +97,7 @@ test('地図に ある フィールドの 宝箱は 開けたら きえる（洞
   assert.ok(said().slice(b2).some((t) => /空っぽ/.test(t)), '洞窟の 宝箱は 空っぽで のこる');
 });
 
-test('きらきらは 足もとや ななめでも ひろえる（ひろった ものは じゃまに ならない）', async () => {
+test('きらきらは 足元や ななめでも ひろえる（ひろった ものは じゃまに ならない）', async () => {
   const { world, bot, c } = await hero();
   const sps = MAPS.overworld.sparkles.filter((x) => !x.medal);
   const sp = sps[0];
@@ -107,7 +107,7 @@ test('きらきらは 足もとや ななめでも ひろえる（ひろった �
   bot.s.y = sp.y + 0.5;
   bot.send({ t: 'interact', kind: 'tile', x: sp.x + 0.5, y: sp.y - 0.5 });
   await bot.settle();
-  assert.ok(c.sparkles?.[sp.id], '足もとの きらきらを ひろった');
+  assert.ok(c.sparkles?.[sp.id], '足元の きらきらを ひろった');
   assert.equal(c.items.reduce((s, e) => s + e.n, 0), n0 + 1);
   // ななめ前
   const sp2 = sps[1];

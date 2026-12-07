@@ -262,7 +262,7 @@ async function bossUntilWin(bot, which, first, again, { mode0 = 'know', max = 8,
     const v0 = bot.msgs.length;
     const o = { fought, bots, sent, realMode: (fid) => (fid === battle ? mode : 'know') };
     await (k === 0 ? first(o) : again(o));
-    assert.ok(fought.filter((f) => f === battle).length >= k + 1, `${battle} を 本当に 戦った（通りぬけない）`);
+    assert.ok(fought.filter((f) => f === battle).length >= k + 1, `${battle} を 本当に 戦った（通り抜けない）`);
     const won = !!bot.world.hasFlagFn(bot.s)(win);
     res.push(won ? 'win' : 'lose');
     if (!won && k === 0) { await tickN(bot.world, 40); await playReal(bot, R({ fought, bots, sent })); assert.ok(said(bot, BOSS_HINTS[battle][0].slice(0, 6), v0), 'ノクトの ヒント'); }
@@ -298,15 +298,15 @@ async function opening(bot, opts) {
   await walk(bot, P.pier.x, P.pier.y, opts);
   await walk(bot, PERCH_POS11A.arrive.x, PERCH_POS11A.arrive.y - 1, opts);
   assert.ok(c.flags[C11A.perch] && said(bot, 'ヨイ'));
-  assert.ok(c.visited?.[C11A_PLACE], 'ルーラで とまり木の島へ 行ける');
+  assert.ok(c.visited?.[C11A_PLACE], 'ルーラで 止まり木の島へ 行ける');
   await openChests(bot, C11A_MAP.perch, opts);
 }
 
 // 第101回（幕を 開けた 時）: 本体の 台本の まま（openAct を よばない）で、もう 第2章を クリアして いる 人の セーブが なおる
-test('幕が 開いた: もう 第2章を クリアした 人の セーブ（古い 目標の 文）は ログインで「ながれ星のくぼ地で、ガンツと話そう」に なおり、くぼ地の ガンツで 始まる・前の 人は かわらない', async () => {
+test('幕が 開いた: もう 第2章を クリアした 人の セーブ（古い 目標の 文）は ログインで「流れ星の窪地で、ガンツと話そう」に なおり、窪地の ガンツで 始まる・前の 人は かわらない', async () => {
   assert.equal(PART3_C11A_OPEN, true);
   assert.equal(act4ClearObjective(), C11A_OBJ.start);
-  assert.equal(C11A_OBJ.start, 'ながれ星のくぼ地で、ガンツと話そう');
+  assert.equal(C11A_OBJ.start, '流れ星の窪地で、ガンツと話そう');
   const world = fixedWorld(11131);
   // 本当の セーブと 同じく 風の笛（線の 外の フラグ）も 持って いる
   const done = await addPlayer(world, 'ソラ', 'c10_act4', [SKY_FLAG]);

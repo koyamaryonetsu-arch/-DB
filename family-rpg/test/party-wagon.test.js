@@ -227,7 +227,7 @@ test('家族の キャラ: たたかいの いれかえ（家族が 馬車へ・
 });
 
 // ───────────── セーブ・引っこし・データ合わせ ─────────────
-test('家族の キャラの 馬車の しるしは セーブ・引っこし・データ合わせで のこる（いない 人は はずす）', () => {
+test('家族の キャラの 馬車の しるしは セーブ・引っ越し・データ合わせで のこる（いない 人は はずす）', () => {
   const save = {
     version: 4,
     characters: {
@@ -297,7 +297,7 @@ async function eight(seed = 64) {
   return h;
 }
 
-test('総入れかえ（メニュー）: 1〜4番目が 戦う 仲間、5〜8番目が 馬車。自分は かならず 1〜4番目', { timeout: 60000 }, async () => {
+test('総入れ替え（メニュー）: 1〜4番目が 戦う 仲間、5〜8番目が 馬車。自分は かならず 1〜4番目', { timeout: 60000 }, async () => {
   const { world, ken, c, fam } = await eight();
   assert.deepEqual(c.partyKeys, ['npc_gard', 'npc_mina', 'npc_poporo']);
   const mon = c.companions.find((e) => e.kind === 'monster').key;
@@ -323,7 +323,7 @@ test('総入れかえ（メニュー）: 1〜4番目が 戦う 仲間、5〜8番
   // 4番目に 自分（1〜3番目に 仲間）
   let r = arrange(['npc_rin', fam, mon, 'self'], ['npc_tina', 'npc_gard', 'npc_mina', 'npc_poporo']);
   assert.ok(r.ok, r.text);
-  assert.match(r.text, /総入れかえ/);
+  assert.match(r.text, /総入れ替え/);
   assert.deepEqual(c.partyKeys, ['npc_rin', fam, mon]);
   assert.deepEqual(c.wagonKeys, ['npc_tina', 'npc_gard', 'npc_mina', 'npc_poporo']);
   assert.equal(c.selfPos, 3);
@@ -361,7 +361,7 @@ test('総入れかえ（メニュー）: 1〜4番目が 戦う 仲間、5〜8番
   assert.equal(world.parties.get(ken.s.partyId).supports[0].key, 'npc_tina');
 });
 
-test('総入れかえ（メニュー）: マルチでは リーダーだけ', { timeout: 60000 }, async () => {
+test('総入れ替え（メニュー）: マルチでは リーダーだけ', { timeout: 60000 }, async () => {
   const { mama, ken, c, mamaId } = await family(65);
   tavern(ken, { action: 'recruit', key: 'npc_gard' });
   mama.send({ t: 'play', id: mamaId });
@@ -379,7 +379,7 @@ test('総入れかえ（メニュー）: マルチでは リーダーだけ', { 
 });
 
 // ───────────── 総入れかえ（たたかい）─────────────
-test('総入れかえ（たたかい）: 戦う 仲間を まとめて えらびなおす（番は 1回・自分は そのまま）', { timeout: 60000 }, async () => {
+test('総入れ替え（たたかい）: 戦う 仲間を まとめて えらびなおす（番は 1回・自分は そのまま）', { timeout: 60000 }, async () => {
   const { world, ken, c, fam } = await eight(66);
   const mon = c.companions.find((e) => e.kind === 'monster').key;
   const ctx = fieldBattle(world, ken, ['golem']);
@@ -423,13 +423,13 @@ test('総入れかえ（たたかい）: 戦う 仲間を まとめて えらび
   assert.ok(names.includes('ミーナ') && names.includes('ママ') && names.includes('ティナ'));
   assert.ok(!names.includes('ガルド') && !names.includes('ポポロ'));
   assert.equal(b.allies.length, 4);
-  assert.deepEqual(c.partyKeys, [fam, 'npc_mina', 'npc_tina'], '入れかわった 場所に 入る');
+  assert.deepEqual(c.partyKeys, [fam, 'npc_mina', 'npc_tina'], '入れ替わった 場所に 入る');
   assert.deepEqual(c.wagonKeys, ['npc_rin', 'npc_poporo', 'npc_gard', mon], '出た 仲間は 馬車の 場所へ');
   assert.equal(c.companions.find((e) => e.key === 'npc_gard').char.hp, 0, '死んでいた ガルドは 馬車へ（HPは もどる）');
   await tickN(world, 1);
   const ev = ken.msgs.filter((m) => m.t === 'battleEv').flatMap((m) => m.evs).filter((e) => e.swap).pop();
   assert.equal(ev.swap.list.length, 2, '1つの できごとに 2人ぶん');
-  assert.ok(ev.lines.includes('ガルドは馬車に運びこまれた。'));
+  assert.ok(ev.lines.includes('ガルドは馬車に運び込まれた。'));
   assert.ok(ev.lines.some((l) => /ママとティナが馬車から飛び出した！|ティナとママが馬車から飛び出した！/.test(l)));
   assert.equal(ev.joined.length, 2);
   // 勝ったら そのまま
@@ -439,7 +439,7 @@ test('総入れかえ（たたかい）: 戦う 仲間を まとめて えらび
   assert.deepEqual(ken.party.wagon.map((x) => x.key), ['npc_rin', 'npc_poporo', 'npc_gard', mon]);
 });
 
-test('総入れかえ（たたかい）: あいている 場所にも 入れる・自分が 馬車に いる ときは できない', { timeout: 60000 }, async () => {
+test('総入れ替え（たたかい）: あいている 場所にも 入れる・自分が 馬車に いる ときは できない', { timeout: 60000 }, async () => {
   const { world, ken, c } = await family(67);
   for (const k of ['npc_gard', 'npc_mina', 'npc_rin']) tavern(ken, { action: 'recruit', key: k });
   menu(ken, { action: 'wagon', op: 'arrange', party: ['self', 'npc_gard'], wagon: ['npc_mina', 'npc_rin'] });
@@ -467,27 +467,27 @@ test('総入れかえ（たたかい）: あいている 場所にも 入れる�
   assert.ok(await readyUp(world, ctx, me2));
   n = rej();
   ken.send({ t: 'battle', actor: me2, cmd: { type: 'swap', all: ['npc_gard', 'npc_mina', 'npc_rin'] } });
-  assert.equal(rej(), n, 'ふえる 入れかえも できる');
+  assert.equal(rej(), n, 'ふえる 入れ替えも できる');
   assert.equal(b.allies.length, 4);
   assert.deepEqual(c.partyKeys, ['npc_gard', 'npc_mina', 'npc_rin']);
   assert.deepEqual(c.wagonKeys, []);
   await tickN(world, 1);
   const ev = ken.msgs.filter((m) => m.t === 'battleEv').flatMap((m) => m.evs).filter((e) => e.swap?.list).pop();
-  assert.deepEqual(ev.swap.list.map((x) => x.out), [null, null], '入れかわる 人は いない（ふえる）');
+  assert.deepEqual(ev.swap.list.map((x) => x.out), [null, null], '入れ替わる 人は いない（ふえる）');
 });
 
 // ───────────── 酒場と 馬車 ─────────────
-test('酒場: 新しい 仲間は パーティー → 馬車 → どちらも いっぱいなら 入れかわり（パーティーか 馬車の 人が 酒場へ）', { timeout: 60000 }, async () => {
+test('酒場: 新しい 仲間は パーティー → 馬車 → どちらも いっぱいなら 入れ替わり（パーティーか 馬車の 人が 酒場へ）', { timeout: 60000 }, async () => {
   const { ken, c, fam } = await family(68);
   for (const k of ['npc_gard', 'npc_mina', 'npc_poporo']) tavern(ken, { action: 'recruit', key: k });
   assert.deepEqual(c.partyKeys, ['npc_gard', 'npc_mina', 'npc_poporo']);
   let r = tavern(ken, { action: 'recruit', key: 'npc_rin' });
   assert.ok(r.ok);
-  assert.match(r.text, /馬車に乗りこんだ/);
+  assert.match(r.text, /馬車に乗り込んだ/);
   assert.deepEqual(c.wagonKeys, ['npc_rin']);
   r = tavern(ken, { action: 'join', key: fam });
   assert.ok(r.ok, r.text);
-  assert.match(r.text, /馬車に乗りこんだ/);
+  assert.match(r.text, /馬車に乗り込んだ/);
   tavern(ken, { action: 'recruit', key: 'npc_tina' });
   // 酒場で 待っている 仲間（まもの）も つれていく → 馬車
   addMonsterCompanion(ken.world, ken.s, 'pururin', 1, '__tavern');
@@ -591,7 +591,7 @@ test('仲間に なる まもの: パーティーが いっぱいなら 馬車�
   await ken.settle();
   const mon1 = c.companions.find((x) => x.kind === 'monster');
   assert.deepEqual(c.wagonKeys, [mon1.key], 'パーティーが いっぱいなので 馬車へ');
-  assert.ok(said(/馬車に乗りこんだ！/, n));
+  assert.ok(said(/馬車に乗り込んだ！/, n));
   assert.equal(choices(n).length, 1, '「仲間にしますか？」だけ（だれが 酒場へ は 聞かない）');
   // 洞窟の 中では 入り口の 馬車へ
   ken.s.map = 'cave_b1';
@@ -684,7 +684,7 @@ test('みちびきの糸: なげきの洞窟 地下2階 → 洞窟の 入り口�
   assert.equal(itemCount(c, ESCAPE_ITEM), 1);
 });
 
-test('みちびきの糸: 嵐の塔の 屋上・宝の洞窟・読みこみなおし・新しい 何階もの 洞窟', { timeout: 60000 }, async () => {
+test('みちびきの糸: 嵐の塔の 屋上・宝の洞窟・読み込みなおし・新しい 何階もの 洞窟', { timeout: 60000 }, async () => {
   const { world, ken, c } = await family(73);
   c.items.push({ id: ESCAPE_ITEM, n: 9 });
   const use = () => menu(ken, { action: 'useItem', id: ESCAPE_ITEM });

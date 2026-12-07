@@ -325,7 +325,7 @@ test('働き方改革の星: 定時で 休んで、自分の 番の たびに HP
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第66回 C班の ひらめき技: 4つの 職業に 2つずつ・データ・文字・その 職業の 技を 使いこむと ひらめく', () => {
+test('第66回 C班の ひらめき技: 4つの 職業に 2つずつ・データ・文字・その 職業の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R66C_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R66C).sort(), [...ids].sort());
   for (const j of NEW) assert.equal(ids.filter((id) => HIRA_R66C_ABILITIES[id].job === j).length, 2, j);

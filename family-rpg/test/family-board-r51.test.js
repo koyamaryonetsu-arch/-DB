@@ -108,7 +108,7 @@ test('セーブ・ロードで のこる。こわれた 物は 手直し', async
   const { data } = upgradeSave(bad);
   assert.equal(data.familyBoard.length, BOARD_MAX);
   assert.ok(data.familyBoard.every((e) => e.id && typeof e.title === 'string' && Number.isFinite(e.at) && typeof e.detail === 'string'));
-  assert.equal(data.characters[c.id].boardSeen, undefined, 'おかしな 時こくは けす');
+  assert.equal(data.characters[c.id].boardSeen, undefined, 'おかしな 時刻は けす');
   assert.deepEqual(upgradeSave({ characters: {} }).data.familyBoard, [], 'ない ときは 空');
   bad.familyBoard = 'こわれた';
   assert.deepEqual(cleanFamilyBoard(bad.familyBoard), []);

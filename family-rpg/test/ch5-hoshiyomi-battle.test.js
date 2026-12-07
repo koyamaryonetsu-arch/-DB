@@ -187,7 +187,7 @@ test('迷宮の 宝箱（MEMORY_TREASURE）: 1〜6階に 1〜2こ・そこだけ
   }
 });
 
-test('れん金: この章の 素材（星の砂・影のしずく）の レシピ 3つ。影のマント → 夜明けのマント・星読みのつえ → 星読みの大づえ', () => {
+test('錬金: この章の 素材（星の砂・影のしずく）の レシピ 3つ。影のマント → 夜明けのマント・星読みのつえ → 星読みの大づえ', () => {
   assert.equal(HOSHIYOMI_RECIPES.length, 3);
   for (const r of HOSHIYOMI_RECIPES) {
     assert.ok(RECIPES.includes(r), r.id);
@@ -299,7 +299,7 @@ test('見切り: まねられた 人の 攻撃は ダメージが 半分（こ�
 });
 
 // ───────────── たたかい: きずなくだき ─────────────
-test('前ぶれ: 合体技を 見た 影は、次に かならず「きずなくだき」の 前ぶれ。その 次の 番に きずなくだき（大技）', () => {
+test('前触れ: 合体技を 見た 影は、次に かならず「きずなくだき」の 前触れ。その 次の 番に きずなくだき（大技）', () => {
   const { b, m, a } = battle({ seed: 11 });
   m.nsActs = 0;
   // 合体技（ミナデイン）を 出した
@@ -337,7 +337,7 @@ test('きずなくだき: 合体技の よやくは、組の だれも 身を �
       assert.ok(a[0].waitDual, '守れた');
       assert.deepEqual(ev.nsBond.guarded, [a[2].id]);
       assert.equal(ev.nsBond.broke, 0);
-      assert.ok(has(ev, 'きずなを守りぬいた'));
+      assert.ok(has(ev, 'きずなを守り抜いた'));
       assert.equal(m.buffs.atk, atkBefore);
     } else {
       assert.equal(a[0].waitDual, null, 'くだかれた');
@@ -375,7 +375,7 @@ test('ならんで 出る のを まっている 合体技も くだかれる（
   assert.ok(a.every((x) => !x.queued && !x.dualWith && x.atb === 0));
 });
 
-test('オートの 仲間（ふつう）は 何も かわらない。知っている 人（knowsNocto）は 前ぶれで 身を 守り、まねられた 人は 攻撃の かわりに 回復・強くする 技・防御', () => {
+test('オートの 仲間（ふつう）は 何も かわらない。知っている 人（knowsNocto）は 前触れで 身を 守り、まねられた 人は 攻撃の かわりに 回復・強くする 技・防御', () => {
   const { b, m, a } = battle({ seed: 13 });
   const who = b.get(m.mimic.of);
   assert.equal(noctoPlan(b, who, () => ({ type: 'attack', target: m.id })), null, 'ふつうは かわらない');
@@ -515,7 +515,7 @@ test('絵: 戦いの 背景 3つ（星読みの里の 夜空・思い出の迷�
   for (const a of Object.keys(NOCTO_SFX)) assert.ok(own.includes(a), a);
 });
 
-test('がめん: きずなくだきの 前ぶれの 間だけ 影の まわりに わ。まねた・くだかれた・守りぬいた ときの バナー', () => {
+test('がめん: きずなくだきの 前触れの 間だけ 影の まわりに わ。まねた・くだかれた・守り抜いた ときの バナー', () => {
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
   const scene = { time: 100 };

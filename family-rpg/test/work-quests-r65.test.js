@@ -110,7 +110,7 @@ test('しくみ: 6つの 新しい たのまれごと（まだ 使っていな�
   for (const n of [...MAPS.hoshiyomi.npcs, ...MAPS.hanono.npcs]) if (WORK2_NPC_IDS.includes(n.id)) assert.ok(npcOpts(n.sprite), n.id);
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 2つだけ・乗り物は 2つ）・素材や 道具・ゴールド・小さなメダル・はり紙と 同じ', () => {
+test('ごほうび: 第64回の きまり（★5の アクセサリーは 2つだけ・乗り物は 2つ）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK2_QUESTS.filter((x) => x.reward.item);
   assert.ok(accs.length <= 2, '★5は 2つまで');
   for (const qd of accs) {
@@ -130,7 +130,7 @@ test('ごほうび: 第64回の きまり（★5の アクセサリーは 2つ�
 });
 
 // ───── 12. 星まつりの 天気 ─────
-test('星読みの里の、星まつりの天気: 空のしるし3つ（雲見の見晴らしでかみなりぐも）→ 夜を決める（やり直し）→ 知らせ方（やり直し）→ ごほうび。気象予報士がいないと決められない', async () => {
+test('星読みの里の、星祭りの天気: 空のしるし3つ（雲見の見晴らしでかみなりぐも）→ 夜を決める（やり直し）→ 知らせ方（やり直し）→ ごほうび。気象予報士がいないと決められない', async () => {
   const { bot, c } = await setup(651, { job: 'warrior' });
   const qd = W.weather;
   await talkTo(bot, 'fq_wx_host', [0]);

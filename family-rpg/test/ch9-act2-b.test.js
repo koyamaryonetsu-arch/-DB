@@ -172,7 +172,7 @@ test('てらす: リーダーが c9_act1 を 持つと 出る・ほのかな光 
 });
 
 // ───────────── デデドン大王: 皿の しくみ ─────────────
-test('大王: 3回 動くと 皿を じっと 見る（前ぶれに 皿の 名前）→ 次の 番で 食べる（にく・ケーキ・からいスープ）→ 3回 動くと 皿が もどる', () => {
+test('大王: 3回 動くと 皿を じっと 見る（前触れに 皿の 名前）→ 次の 番で 食べる（にく・ケーキ・からいスープ）→ 3回 動くと 皿が もどる', () => {
   const b = battle();
   const k = kingOf(b);
   assert.equal(dishesOf(b).length, 3);
@@ -252,7 +252,7 @@ test('大王: 食べる 前に 見て いる 皿を こわすと 食べられず
   assert.ok(r.stops >= 1, `止め ${r.stops}`);
 });
 
-test('大王: HPが 半分を 切ると 明かりを 食べて まっ暗（見て いる 皿が 出ない）→ てらすで 3回の 番の 間 見える', () => withOld(OLD9, () => {
+test('大王: HPが 半分を 切ると 明かりを 食べて 真っ暗（見て いる 皿が 出ない）→ てらすで 3回の 番の 間 見える', () => withOld(OLD9, () => {
   const b = battle();
   const k = kingOf(b);
   k.c9k.jumpLeft = 99;
@@ -264,7 +264,7 @@ test('大王: HPが 半分を 切ると 明かりを 食べて まっ暗（見�
   k.c9k.watchLeft = 1;
   const w = kingAct(b);
   assert.equal(w.tg, WATCH);
-  assert.equal(w.c9kWatch.dish, null, 'まっ暗: どの 皿か 出ない');
+  assert.equal(w.c9kWatch.dish, null, '真っ暗: どの 皿か 出ない');
   assert.ok(w.lines.some((l2) => l2.includes('何かを')));
   assert.equal(c9bPub(k).kWatch, '?');
   assert.ok(dishesOf(b).every((d) => c9bPub(d).dishWatched === 0 && c9bPub(d).dishDark === 1));
@@ -281,7 +281,7 @@ test('大王: HPが 半分を 切ると 明かりを 食べて まっ暗（見�
   assert.equal(kingVisible(b), false, '3回の 番で また 暗く なる');
 }));
 
-test('大王: 大ジャンプ（前ぶれ → 次の 番に 全体へ 大きな ダメージ。身を 守ると へる）', () => {
+test('大王: 大ジャンプ（前触れ → 次の 番に 全体へ 大きな ダメージ。身を 守ると へる）', () => {
   const b = battle({ seed: 11 });
   const k = kingOf(b);
   k.c9k.watchLeft = 99;
@@ -479,12 +479,12 @@ test('負けた 時の ヒント: 3つ（ぼんやり → はっきり）・言�
 });
 
 // ───────────── 絵 ─────────────
-test('絵: 新しい 絵は 2つの かき方（大ミミズ・もぐら兵）・3しゅは 色ちがい・大王は 2倍の こまかさ（すわる コマ）・皿 3つ・背景 2つ', () => {
+test('絵: 新しい 絵は 2つの かき方（大ミミズ・もぐら兵）・3しゅは 色違い・大王は 2倍の こまかさ（すわる コマ）・皿 3つ・背景 2つ', () => {
   const fresh = C9B_MINIONS.filter((sp) => MONSTER_ART[sp] && !MONSTER_ART[sp].base && !MONSTER_ART[sp].tint);
   assert.deepEqual(fresh, [C9B_MIMIZU, ...C9B_HALL_MON], '新しい 絵は 3しゅまで');
   for (const [sp, base] of Object.entries(C9B_RECOLOR_BASE)) {
     assert.ok(MONSTER_ART[base], base);
-    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色ちがい`);
+    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色違い`);
     assert.deepEqual(MONSTER_ART[sp].size, MONSTER_ART[base].size);
   }
   const g = new Proxy({ w: 100, h: 100 }, { get: (o, k) => (k in o ? o[k] : () => {}) });
@@ -503,7 +503,7 @@ test('絵: 新しい 絵は 2つの かき方（大ミミズ・もぐら兵）�
 });
 
 // ───────────── がめん ─────────────
-test('がめん: てらすの たまりぐあい・コマンド「スピカ：てらす」（いちばん 上）・大王と 皿の しるし・まっ暗・バナー・えんしゅつ', () => {
+test('がめん: てらすの たまりぐあい・コマンド「スピカ：てらす」（いちばん 上）・大王と 皿の しるし・真っ暗・バナー・えんしゅつ', () => {
   for (const id of C9B_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   assert.equal(teruText({ charge: 2, max: 4 }), 'てらす ◆◆◇◇');
   assert.equal(teruText({ charge: 4, max: 4 }), 'てらす OK');

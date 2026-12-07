@@ -145,12 +145,12 @@ test('しくみ: 3つの 新しい たのまれごと（まだ いらいの な�
     assert.ok(!MAPS[map].npcs.some((o) => o !== n && !(pair.has(o.id) && pair.has(n.id)) && Math.floor(o.x) === Math.floor(n.x) && Math.floor(o.y) === Math.floor(n.y)), `${id} は ほかの 人と かさならない`);
   }
   const flow = { flags: { [WQ9_OPEN]: true, [WQ9.wellDone]: true } };
-  assert.ok(shows('fq_well_flow', flow) && !shows('fq_well_rock', flow), 'わき出た あとは 1つだけ');
+  assert.ok(shows('fq_well_flow', flow) && !shows('fq_well_rock', flow), '湧き出た あとは 1つだけ');
   // 第3幕より 先の 物語・ひみつ・カイ・3人組は 書かない
   assert.ok(!/ピラミッド|ソリトゥス|カイ|3人組|さかさ|いかだ|川を下|川の先|星の子/.test(SRC), '物語の 先・ひみつ');
 });
 
-test('ごほうび: 第64回の きまり（★5の 装備なし・乗り物なし）・素材や 道具・ゴールド・小さなメダル・はり紙と 同じ', () => {
+test('ごほうび: 第64回の きまり（★5の 装備なし・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   for (const qd of WORK9_QUESTS) {
     const r = qd.reward;
     assert.ok(!r.item && !r.vehicle, `${qd.id}: ★5・乗り物なし`);
@@ -166,7 +166,7 @@ test('ごほうび: 第64回の きまり（★5の 装備なし・乗り物な�
 });
 
 // ───── 39. わき水 ─────
-test('大地の下の、かれたわき水: 受ける → 半ようの流れがいないと切れない → においで・風のきず・かばう（その場で やり直し・2回で はじめから）→ カニと戦う → わき出る → ごほうび（1回だけ）', async () => {
+test('大地の下の、かれた湧き水: 受ける → 半妖の流れがいないと切れない → においで・風のきず・かばう（その場で やり直し・2回で はじめから）→ カニと戦う → 湧き出る → ごほうび（1回だけ）', async () => {
   const { bot, c } = await setup(921, { job: 'priest', flags: OPEN });
   const qd = W.well;
   assert.ok(shows('fq_well_rock', c) && !shows('fq_well_flow', c));
@@ -176,21 +176,21 @@ test('大地の下の、かれたわき水: 受ける → 半ようの流れが�
   assert.ok(said(await talkTo(bot, 'fq_well_v1'), /しめった、こけのにおい/), '話は ヒント');
   const ans = WELL_PLAN.map((x) => x.ans);
   let msgs = await talkTo(bot, 'fq_well_rock', ans);
-  assert.ok(said(msgs, /半ようの少年の人が、パーティーに/) && !said(msgs, /どこを切る/) && !c.flags[qd.done]);
+  assert.ok(said(msgs, /半妖の少年の人が、パーティーに/) && !said(msgs, /どこを切る/) && !c.flags[qd.done]);
   c.job = 'bakuryuha'; // 半ようの少年 → … → ばくりゅうはの大よう
   msgs = await talkTo(bot, 'fq_well_rock', [wrong(ans[0]), wrong2(ans[0])]);
   assert.ok(said(msgs, /もう一度、考えてみよう/) && said(msgs, /思い出してから/) && !said(msgs, /どこを切る/) && !battled(msgs, ''), '2回 まちがえたら はじめから');
   c.job = 'inuyasha';
   msgs = await talkTo(bot, 'fq_well_rock', [ans[0], wrong(ans[1]), ans[1], ans[2]]);
   assert.ok(said(msgs, /鉄さいがの一ふり/) && said(msgs, /おれの後ろに/), '1回 まちがえても その場で やり直せる');
-  assert.ok(battled(msgs, 'fq_springcrab') && said(msgs, /わき水が、もどった/), 'カニと 戦って わき出た');
+  assert.ok(battled(msgs, 'fq_springcrab') && said(msgs, /湧き水が、もどった/), 'カニと 戦って 湧き出た');
   assert.ok(c.flags[qd.done] && !shows('fq_well_rock', c) && shows('fq_well_flow', c));
   assert.ok(labDoneQuests(c).includes(qd.name) && !q(c, qd.name));
   assert.ok(said(await talkTo(bot, 'fq_well_flow'), /こんこんと/));
   assert.ok(said(await talkTo(bot, 'fq_well_host'), /なかよし/));
 });
 
-test('わき水の ごほうび: 素材・道具・ゴールド・メダル。1回だけ（ひとりでも とける）', async () => {
+test('湧き水の ごほうび: 素材・道具・ゴールド・メダル。1回だけ（ひとりでも とける）', async () => {
   const { bot, c } = await setup(922, { job: 'hanyo_boy', flags: OPEN });
   const qd = W.well;
   await talkTo(bot, 'fq_well_host', [0]);
@@ -199,7 +199,7 @@ test('わき水の ごほうび: 素材・道具・ゴールド・メダル。1�
 });
 
 // ───── 40. キノコ畑 ─────
-test('ヒカリゴケの里の、キノコどろぼう: ライティング・待ちぶせ → コウモリと戦う → 分けあう（戦いの あとは まちがえても すすむ）→ ごほうび（1回だけ）。旅の魔道士の流れがいないと つかまえられない', async () => {
+test('ヒカリゴケの里の、キノコどろぼう: ライティング・待ち伏せ → コウモリと戦う → 分けあう（戦いの あとは まちがえても すすむ）→ ごほうび（1回だけ）。旅の魔道士の流れがいないと つかまえられない', async () => {
   const { bot, c } = await setup(923, { job: 'warrior', flags: OPEN });
   const qd = W.kinoko;
   await talkTo(bot, 'fq_kinoko_host', [0]);
@@ -209,7 +209,7 @@ test('ヒカリゴケの里の、キノコどろぼう: ライティング・待
   assert.ok(said(msgs, /大食いの旅の魔道士の人が、パーティーに/) && !battled(msgs, ''));
   c.job = 'doramata'; // 大食いの旅の魔道士 → … → ドラまた
   msgs = await talkTo(bot, 'fq_kinoko_field', [ans[0], 0, 1]);
-  assert.ok(said(msgs, /ライティング/) && !battled(msgs, '') && !c.flags[qd.done], '待ちぶせを 2回 まちがえたら はじめから（まだ 戦わない）');
+  assert.ok(said(msgs, /ライティング/) && !battled(msgs, '') && !c.flags[qd.done], '待ち伏せを 2回 まちがえたら はじめから（まだ 戦わない）');
   c.job = 'lina';
   msgs = await rewarded(c, qd, () => talkTo(bot, 'fq_kinoko_field', [ans[0], ans[1], 0, 1]), async () => {
     const m = await talkTo(bot, 'fq_kinoko_field');
@@ -221,7 +221,7 @@ test('ヒカリゴケの里の、キノコどろぼう: ライティング・待
 });
 
 // ───── 41. ゆうれいの 声 ─────
-test('大地の下の、ゆうれいの声: れい力をさぐる・正体を見ぬく・れい丸で ひもを うつ（戦いなし）→ ごほうび（1回だけ）。ふりょうの流れが いないと 見ぬけない', async () => {
+test('大地の下の、ゆうれいの声: 霊力をさぐる・正体を見抜く・霊丸で ひもを うつ（戦いなし）→ ごほうび（1回だけ）。ふりょうの流れが いないと 見抜けない', async () => {
   const { bot, c } = await setup(924, { job: 'mage', flags: OPEN });
   const qd = W.ghost;
   await talkTo(bot, 'fq_ghost_host', [0]);
@@ -235,7 +235,7 @@ test('大地の下の、ゆうれいの声: れい力をさぐる・正体を見
   c.job = 'reikai_tantei';
   await rewarded(c, qd, async () => {
     const m = await talkTo(bot, 'fq_ghost_spot', ans);
-    assert.ok(said(m, /れい丸！/) && said(m, /見回りのよびぶえ/) && !battled(m, ''));
+    assert.ok(said(m, /霊丸！/) && said(m, /見回りのよびぶえ/) && !battled(m, ''));
     return m;
   }, () => talkTo(bot, 'fq_ghost_host'));
   assert.ok(said(await talkTo(bot, 'fq_ghost_spot'), /しずかに/));
@@ -271,7 +271,7 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
 });
 
 // ───── お仕事いらい板: 41まい・7ページ ─────
-test('お仕事いらい板: c9_act2 の 前は 38まい（7ページ）・あとは 41まい（7ページ。7ページ目は 37〜41 の 5まい）。はり紙を 読んで 受けると 地図に しるし', async () => {
+test('お仕事いらい板: c9_act2 の 前は 38まい（7ページ）・あとは 41まい（7ページ。7ページ目は 37〜41 の 5まい）。張り紙を 読んで 受けると 地図に しるし', async () => {
   const before = { flag: (k) => BEFORE.includes(k) };
   const after = { flag: (k) => OPEN.includes(k) };
   assert.equal(boardList(before).length, 38);
@@ -286,7 +286,7 @@ test('お仕事いらい板: c9_act2 の 前は 38まい（7ページ）・あ�
   // 1→…→6ページ（つぎ 6 を 6回）→ 7ページ目の 5まい目（ゆうれい。4）→ 読む →「うける？」はい（0）→ 7ページ目に もどる → やめる（6）
   const msgs = await talkTo(bot, 'fq_board', [6, 6, 6, 6, 6, 6, 4, 0, 6]);
   const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.ok(said(msgs, /はり紙は41まい/));
+  assert.ok(said(msgs, /張り紙は41まい/));
   assert.match(menus[6][1], /7\/7ページ/);
   assert.deepEqual(menus[6][2], [...FAMILY_QUESTS.slice(36, 41).map((x) => x.name), '前のページへ', 'やめる']); // 第94回の 42・43 は c9_act3・c9_act4 の あとから
   assert.equal(menus[6][3].length, menus[6][2].length, 'カーソルの せつめいも 同じ 数');

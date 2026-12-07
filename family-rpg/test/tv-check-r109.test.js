@@ -160,12 +160,12 @@ test('第109回 index.html: 小さな script は ES5・module より 前・nomod
   for (const s of scripts) assert.deepEqual(nonEs5(s.code), [], `index.html の script${s.attrs}`);
   const guard = html.indexOf('kizunaBootReport = report');
   const mod = html.indexOf('<script type="module" src="js/main.js"></script>');
-  assert.ok(guard > 0 && mod > guard, '見はりの script は module より 前');
+  assert.ok(guard > 0 && mod > guard, '見張りの script は module より 前');
   assert.ok(scripts.some((s) => /\bnomodule\b/.test(s.attrs) && /古いため、遊べません/.test(s.code)));
   assert.match(html, /20000/);
   assert.match(html, /href="check\.html"/);
-  assert.match(html, /うまく読みこめませんでした/);
-  assert.match(html, /addEventListener\('error', onError, true\)/, 'script の 読みこみ エラーも ためる（とらえる 向き）');
+  assert.match(html, /うまく読み込めませんでした/);
+  assert.match(html, /addEventListener\('error', onError, true\)/, 'script の 読み込み エラーも ためる（とらえる 向き）');
   assert.match(html, /unhandledrejection/);
   // 始まった しるし（main.js）
   assert.match(read('public/js/main.js'), /getElementById\('boot'\)\?\.remove\(\);\n\s*window\.kizunaStarted = true;/);
@@ -175,7 +175,7 @@ test('第109回 index.html: 小さな script は ES5・module より 前・nomod
   assert.ok(stamped.indexOf('kizunaBootReport = report') < stamped.indexOf("'js/main.js?v=' + c.v"));
 });
 
-test('第109回 index.html: 見はりの script を にせの ページで 動かす（始まれば 何も 出ない・始まらなければ 20秒で わけ）', () => {
+test('第109回 index.html: 見張りの script を にせの ページで 動かす（始まれば 何も 出ない・始まらなければ 20秒で わけ）', () => {
   const html = read('public/index.html');
   const code = inlineScripts(html).find((s) => /kizunaBootReport = report/.test(s.code)).code;
   const run = ({ startAt = -1, err = null } = {}) => {
@@ -183,7 +183,7 @@ test('第109回 index.html: 見はりの script を にせの ページで 動�
     const timers = [];
     const listeners = {};
     const body = { kids: [], appendChild(x) { this.kids.push(x); x.parentNode = this; }, removeChild(x) { this.kids = this.kids.filter((k) => k !== x); } };
-    let boot = { style: {}, textContent: '読みこみ中…' };
+    let boot = { style: {}, textContent: '読み込み中…' };
     const doc = {
       body,
       getElementById: (id) => (id === 'boot' ? boot : null),
@@ -209,10 +209,10 @@ test('第109回 index.html: 見はりの script を にせの ページで 動�
   const b = run({ err: { target: { tagName: 'SCRIPT', src: 'https://x.example/kizuna/js/main.js?v=abc' } } });
   assert.equal(b.body.kids.length, 1);
   const box = b.body.kids[0].innerHTML;
-  assert.match(box, /うまく読みこめませんでした/);
-  assert.match(box, /読みこめないファイル: kizuna\/js\/main\.js（script）/);
+  assert.match(box, /うまく読み込めませんでした/);
+  assert.match(box, /読み込めないファイル: kizuna\/js\/main\.js（script）/);
   assert.match(box, /href="check\.html"/);
-  assert.deepEqual([...b.win.kizunaErrors], ['読みこめないファイル: kizuna/js/main.js（script）']);
+  assert.deepEqual([...b.win.kizunaErrors], ['読み込めないファイル: kizuna/js/main.js（script）']);
   // 古い ブラウザ（nomodule）: すぐに 出す
   const c = run({ startAt: 99 });
   c.win.kizunaBootReport('このブラウザは古いため、遊べません', true);

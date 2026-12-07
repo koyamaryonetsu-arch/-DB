@@ -212,7 +212,7 @@ test('ジョリーホック号: 満ち潮の しるしが 1つずつ へり、�
   assert.equal(pub(s).aground, tc.aground);
 });
 
-test('ジョリーホック号: のり上げて いる 間は 受ける ダメージが aground ばい・たるが ころがる だけ → low 回めで うき上がる。2だんめは 砲げきが はやい', () => {
+test('ジョリーホック号: のり上げて いる 間は 受ける ダメージが aground ばい・たるが ころがる だけ → low 回めで 浮き上がる。2だんめは 砲げきが はやい', () => {
   const tc = MONSTERS[C7_REEF].c7s.tide;
   const b = bossBattle('reef');
   const s = b.enemies[0];
@@ -473,7 +473,7 @@ test('技の せつめい: 1文めだけで 何を するか わかる（スマ�
   }
 });
 
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの まん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set(Object.values(C7S_ABILITIES).map((a) => a.anim).filter((a) => /^a7[srly]_/.test(a)))];
   assert.ok(own.length >= 25, `${own.length}`);

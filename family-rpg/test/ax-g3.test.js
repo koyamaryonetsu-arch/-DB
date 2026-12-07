@@ -129,7 +129,7 @@ test('第48回 G3: なかま技は 見た目が ちがう（竜巻閃 → 嵐 �
   assert.equal(tor('ax_ryukansen', 'rr_ryukan').length, 0, '竜巻閃は 回転の 輪だけ');
   assert.ok(tor('ax_ryukansen_arashi', 'hm_arashi').length >= 1, '嵐は 竜巻');
   const big = tor('ax_hiten_ootatsumaki', 'ht_ootatsu', THREE);
-  assert.ok(big.some((p) => p.r1 >= 70 && p.h >= 90), '大竜巻は 画面の まん中に 大きく');
+  assert.ok(big.some((p) => p.r1 >= 70 && p.h >= 90), '大竜巻は 画面の 真ん中に 大きく');
   assert.ok(tor('ax_ryukansen_tsumuji', 'hm_tsumuji', THREE).some((p) => p.x1 !== undefined), '旋は 敵から 敵へ うつる');
   assert.ok(tor('ax_ryukansen_kogarashi', 'hi_kogarashi').every((p) => p.style === 'cold' && p.leafCols), 'こがらしは 水色と 枯れ葉');
   // 竜つい閃: 真上から 1本 / 竜ついしょう閃: 上から ＋ 下から 上へ

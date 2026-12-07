@@ -143,7 +143,7 @@ async function muUntilWin(bot, { mode0 = 'auto', max = 6, fought = [], bots = []
   return res;
 }
 
-test('通し（本当の 戦い）: 黄の 台 → ひびきの とびら → ふたごの道（ふつうの 戦い・スピカと はなれた 戦い）→ はかば → 魔人（負ければ ヒント → もう一度）→ 大きな くぼみ → くぼ地（c9_act4）。宝箱 8こ', { timeout: 1500000 }, async () => {
+test('通し（本当の 戦い）: 黄の 台 → ひびきの とびら → ふたごの道（ふつうの 戦い・スピカと はなれた 戦い）→ はかば → 魔人（負ければ ヒント → もう一度）→ 大きな くぼみ → 窪地（c9_act4）。宝箱 8こ', { timeout: 1500000 }, async () => {
   assert.equal(PART3_ACT4_OPEN, true, '幕は 開いた');
   const { world, bot, c } = await family(9391);
   assert.equal(c.objective, C9D_OBJ.start);

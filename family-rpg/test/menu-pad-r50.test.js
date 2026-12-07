@@ -136,7 +136,7 @@ test('C: 強さ（くわしい 画面）・全員の 強さは padScroll を つ
   assert.match(all, /class: 'allstat-wrap'/);
 });
 
-test('C: 配合の ながれ（受けつぐ 技 → 名前 → たしかめ）は ListMenu と askText（A で 決まる）', () => {
+test('C: 配合の ながれ（受け継ぐ 技 → 名前 → たしかめ）は ListMenu と askText（A で 決まる）', () => {
   const s = src('js/client/ui/services.js');
   const b = s.slice(s.indexOf('const breedWith = async'), s.indexOf('const breedPick = async'));
   assert.match(b, /pickSkills\(pv\)/);

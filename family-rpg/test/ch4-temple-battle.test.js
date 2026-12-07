@@ -180,7 +180,7 @@ test('水の衣: はじめから まとう（分身も おなじ すがた）。
   assert.ok(Math.abs(iceVeil - iceBare / 2) <= 1, `${iceVeil} ≒ ${iceBare}/2`);
 });
 
-test('水の衣: 雷の ダメージで はじけとぶ（そのまま 当たる。分身も）→ 何回か 動くと 前ぶれ「水をまとい始めた…」→ つぎの 番に また まとう', () => {
+test('水の衣: 雷の ダメージで はじけとぶ（そのまま 当たる。分身も）→ 何回か 動くと 前触れ「水をまとい始めた…」→ つぎの 番に また まとう', () => {
   const { b, real, clones } = morganaBattle(5);
   const w = b.allies[0];
   const hp0 = real.hp;
@@ -204,8 +204,8 @@ test('水の衣: 雷の ダメージで はじけとぶ（そのまま 当たる
   assert.ok(e1.forceLast && e1.warn && e1.fx.type === 'veilCharge');
   assert.ok(!b.queue.some((q) => q.id === real.id));
   assert.ok(has(e1, '水をまとい始めた'));
-  assert.equal(pub(clones[1]).veilCharge, true, '分身も 前ぶれの すがた');
-  assert.equal(templeCond(b, real, 'noVeil'), false, '前ぶれの 間は もう 前ぶれしない');
+  assert.equal(pub(clones[1]).veilCharge, true, '分身も 前触れの すがた');
+  assert.equal(templeCond(b, real, 'noVeil'), false, '前触れの 間は もう 前触れしない');
   // つぎの 番: また まとう
   const cmd = decideMonster(b, real);
   assert.deepEqual(cmd, { type: 'ability', id: 'm_morgana_veil' });
@@ -251,7 +251,7 @@ test('モルガナの 分身: 当たると 消えて、わらいの かわりに
 });
 
 // ───────────── 鏡写し ─────────────
-test('鏡写し: おなじ 呪文を 2回 つづけて モルガナに 使うと、2回目は はね返される（となえた 人に 当たる。1回で たおれない 強さ）。ちがう 呪文なら 当たる', () => {
+test('鏡写し: おなじ 呪文を 2回 つづけて モルガナに 使うと、2回目は 跳ね返される（となえた 人に 当たる。1回で たおれない 強さ）。ちがう 呪文なら 当たる', () => {
   const { b, real } = morganaBattle(11);
   const mage = b.allies[2];
   b.mirage.clones.forEach((id) => { b.get(id).alive = false; });
@@ -262,7 +262,7 @@ test('鏡写し: おなじ 呪文を 2回 つづけて モルガナに 使うと
   assert.equal(real.lastSpell, 'hyado');
   const hp1 = real.hp, mhp = mage.hp, mmp = mage.mp;
   const e2 = act(b, mage, { type: 'ability', id: 'hyado', target: real.id });
-  assert.ok(has(e2, '鏡写し！呪文ははね返された！'));
+  assert.ok(has(e2, '鏡写し！呪文は跳ね返された！'));
   assert.equal(real.hp, hp1, 'モルガナには 当たらない');
   assert.ok(mage.hp < mhp, 'となえた 人に 当たる');
   assert.ok(mhp - mage.hp <= Math.round(mage.maxHp * REFLECT_CAP), 'さいだいHPの REFLECT_CAP まで');
@@ -285,7 +285,7 @@ test('鏡写し: おなじ 呪文を 2回 つづけて モルガナに 使うと
 });
 
 // ───────────── 鏡の騎士・鏡のうろこ（呪文を はね返す）─────────────
-test('鏡の騎士: 体が 光ると、つぎの 自分の 番まで 呪文を はね返す（物理は 当たる）。グループの 呪文は 光っていない 騎士には 当たる。光は つぎの 番で 消える', () => {
+test('鏡の騎士: 体が 光ると、つぎの 自分の 番まで 呪文を 跳ね返す（物理は 当たる）。グループの 呪文は 光っていない 騎士には 当たる。光は つぎの 番で 消える', () => {
   const b = battle(['mirror_knight', 'mirror_knight'], { seed: 13 });
   const [k1, k2] = b.enemies;
   const [w, , mage] = b.allies;
@@ -294,19 +294,19 @@ test('鏡の騎士: 体が 光ると、つぎの 自分の 番まで 呪文を �
   const e1 = act(b, k1, { type: 'ability', id: 'm_knight_glow' });
   assert.equal(k1.reflect.kind, 'glow');
   assert.ok(e1.forceLast && e1.warn && e1.fx.type === 'reflect');
-  assert.ok(has(e1, 'はね返されそうだ'));
+  assert.ok(has(e1, '跳ね返されそうだ'));
   assert.equal(pub(k1).reflect, 'glow');
   assert.equal(templeCond(b, k1, 'noReflect'), false);
   // 1体を ねらう 呪文
   const hp1 = k1.hp, mhp = mage.hp;
   const e2 = act(b, mage, { type: 'ability', id: 'hyado', target: k1.id });
   assert.equal(k1.hp, hp1);
-  assert.ok(mage.hp < mhp && has(e2, '鏡の騎士Aの体が光り、呪文をはね返した！'));
+  assert.ok(mage.hp < mhp && has(e2, '鏡の騎士Aの体が光り、呪文を跳ね返した！'));
   // グループの 呪文: 光っていない 騎士には 当たる。はね返るのは 1回
   const hp2 = k2.hp, mhp2 = mage.hp;
   const e3 = act(b, mage, { type: 'ability', id: 'hyadaruko', target: k2.id });
   assert.ok(k2.hp < hp2 && k1.hp === hp1 && mage.hp < mhp2);
-  assert.equal(e3.lines.filter((l) => l.includes('はね返した')).length, 1);
+  assert.equal(e3.lines.filter((l) => l.includes('跳ね返した')).length, 1);
   // 物理は 当たる
   let tries = 0;
   while (k1.hp === hp1 && tries++ < 8) act(b, w, { type: 'attack', target: k1.id });
@@ -329,7 +329,7 @@ test('鏡の騎士: ふつうの オートの 仲間は 光っている 敵に �
   assert.ok(used > 0, '知らない 人は 呪文を 使う');
 });
 
-test('鏡のうろこ（真の姿）: うろこが 光った つぎの 番だけ 呪文を はね返す。光った 番の のこりの 行動は とりやめ', () => {
+test('鏡のうろこ（真の姿）: うろこが 光った つぎの 番だけ 呪文を 跳ね返す。光った 番の のこりの 行動は とりやめ', () => {
   const b = battle(['morgana_true'], { boss: true, seed: 17 });
   const m = b.enemies[0];
   const mage = b.allies[2];
@@ -342,7 +342,7 @@ test('鏡のうろこ（真の姿）: うろこが 光った つぎの 番だけ
   const hp0 = m.hp;
   const e2 = act(b, mage, { type: 'ability', id: 'hyado', target: m.id });
   assert.equal(m.hp, hp0);
-  assert.ok(has(e2, 'うろこが光り、呪文をはね返した'));
+  assert.ok(has(e2, 'うろこが光り、呪文を跳ね返した'));
   templeTurnStart(b, m, evOf(m));
   assert.ok(!m.reflect);
   act(b, mage, { type: 'ability', id: 'merami', target: m.id });
@@ -744,7 +744,7 @@ test('絵: 神殿の 魔物・番人・うつし身・水のろう・モルガ�
   assert.ok(2 * (MONSTER_ART.prison_guard.size[0] + 8) <= BW - 12);
 });
 
-test('絵: 戦いの 背景 3つ（砂の底の神殿・鏡の間・水鏡の広間）と エフェクト（水の衣・はね返す・大波・水のろう・歌）', () => {
+test('絵: 戦いの 背景 3つ（砂の底の神殿・鏡の間・水鏡の広間）と エフェクト（水の衣・跳ね返す・大波・水のろう・歌）', () => {
   assert.deepEqual(Object.keys(TEMPLE_BG).sort(), ['mirror_hall', 'morgana_hall', 'sand_temple']);
   const calls = [];
   const ctx = new Proxy({}, {

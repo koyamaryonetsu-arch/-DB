@@ -92,7 +92,7 @@ test('第98回 K1: 親は 新しい 系統の 伝説 ＋ もとからの 流れ�
 });
 
 test('第98回 K1: なり方の 条件（今 ある タグと 数だけ・2つ きわめて 条件を みたすと なれる）', () => {
-  assert.equal(PHANTOM_TAGS.length, 23, 'タグは 足して いない（引っこしコードの 番号は そのまま）');
+  assert.equal(PHANTOM_TAGS.length, 23, 'タグは 足して いない（引っ越しコードの 番号は そのまま）');
   // 今の 16この 条件の 数の はんい
   const old = PHANTOM_ORDER.slice(0, 16).flatMap((id) => PHANTOM_JOBS[id].conds);
   for (const id of NEW) {
@@ -269,7 +269,7 @@ test('第98回 K1: オート（その 職業の 技を 持つ 人だけ・ガン
 });
 
 // ───────────── ほかの しくみ ─────────────
-test('第98回 K1: 両方の 流れ（お仕事いらい・ひみつの 部屋・まぼろしの回ろう〈烈火の炎〉）・幻の書・乗り物・試練', () => {
+test('第98回 K1: 両方の 流れ（お仕事いらい・ひみつの 部屋・まぼろしの回廊〈烈火の炎〉）・幻の書・乗り物・試練', () => {
   // お仕事いらい: 両方の 親の 流れの いらいを 引き受けられる
   const can = (j) => FAMILY_QUESTS.filter((q) => q.roots && jobLine(q.roots).has(j));
   const lineOf = (q, p) => q.roots.some((r) => jobAncestry(p).has(r) || r === p);
@@ -325,7 +325,7 @@ test('第98回 K1: 見た目（親の 2つの とくちょう）・漢字チェ�
   }
 });
 
-test('第98回 K1: 引っこしコード（いちばん 大きな セーブも 4通まで・36000文字いか）', { timeout: 120000 }, async () => {
+test('第98回 K1: 引っ越しコード（いちばん 大きな セーブも 4通まで・36000文字いか）', { timeout: 120000 }, async () => {
   const big = await biggestChar();
   for (const id of NEW) assert.ok(big.jobs[id], `${id} を 持つ`);
   const code = exportCode(big);

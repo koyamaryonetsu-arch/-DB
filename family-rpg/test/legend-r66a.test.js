@@ -312,7 +312,7 @@ test('第66回 A: 仲間の 魔物と いっしょの 技（monPal）は 仲間�
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第66回 A の ひらめき技: 4つの 職業に 2つずつ・データ・文字・その 職業の 技を 使いこむと ひらめく', () => {
+test('第66回 A の ひらめき技: 4つの 職業に 2つずつ・データ・文字・その 職業の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R66A_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R66A).sort(), [...ids].sort());
   for (const j of NEW) assert.equal(ids.filter((id) => HIRA_R66A_ABILITIES[id].job === j).length, 2, j);
@@ -367,7 +367,7 @@ test('第66回 A の ひらめき技: 4つの 職業に 2つずつ・データ�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと ─────────────
-test('第66回 A の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（まぼろしの 倍率 3つ・師しょうの ことば）・転職の ひとこと', () => {
+test('第66回 A の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（まぼろしの 倍率 3つ・師匠の ことば）・転職の ひとこと', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 3 && JOBS[j].tags.length <= 4, j);
     // もとの 超級職の タグを どれも 1つは うけつぐ

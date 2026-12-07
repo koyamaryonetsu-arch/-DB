@@ -116,7 +116,7 @@ test('お知らせ: 日付つき・id は 1つずつ・しくみの 紹介（ネ
   // 新しい 物ほど 上
   for (let i = 1; i < NEWS.length; i++) assert.ok(NEWS[i - 1].date >= NEWS[i].date, '日付の じゅん');
   const titles = NEWS.map((n) => n.title).join('・');
-  for (const w of ['配合', 'れん金がま', '合体技', 'ひみつのダンジョン', '宝の地図', 'カジノとメダル王', '馬車', '転職と職業レベル', 'ひらめき', 'お気に入り', '作戦', 'しあわせのぼうし']) assert.ok(titles.includes(w), w);
+  for (const w of ['配合', '錬金がま', '合体技', 'ひみつのダンジョン', '宝の地図', 'カジノとメダル王', '馬車', '転職と職業レベル', 'ひらめき', 'お気に入り', '作戦', 'しあわせのぼうし']) assert.ok(titles.includes(w), w);
   // 日付は「月/日」（いちばん 上の お知らせの 日付から）
   const [, mo, da] = NEWS[0].date.split('-').map(Number);
   assert.equal(newsDate(NEWS[0]), `${mo}/${da}`);
@@ -156,9 +156,9 @@ test('お知らせ: サーバーに 読んだ 記録（menu → newsRead。返�
 });
 
 // ───────────── 4. 道具の 分類 ─────────────
-test('道具の タブ: 消もう品・装備品・大事な物・素材・宝の地図（空の タブは 出さない・左右で かえる）', () => {
+test('道具の タブ: 消耗品・装備品・大事な物・素材・宝の地図（空の タブは 出さない・左右で かえる）', () => {
   const m = src('js/client/ui/menu.js');
-  assert.match(m, /const ITEM_TABS = \[\['use', '消もう品'\], \['equip', '装備品'\], \['key', '大事な物'\], \['mat', '素材'\], \['tmap', '宝の地図'\]\];/);
+  assert.match(m, /const ITEM_TABS = \[\['use', '消耗品'\], \['equip', '装備品'\], \['key', '大事な物'\], \['mat', '素材'\], \['tmap', '宝の地図'\]\];/);
   assert.match(m, /\.filter\(\(t\) => t\.list\.length\)/, '空の タブは 出さない');
   assert.match(m, /onSide: kinds\.length > 1 \? \(d\) => goTab/, '十字キーの 左右で タブ');
   // 使った・装備した あとは その 道具の タブに もどる（なくなった ときは 今の タブ）
@@ -178,10 +178,10 @@ test('道具の タブ: 消もう品・装備品・大事な物・素材・宝�
 });
 
 // ───────────── 5. れん金がまの ボタン ─────────────
-test('れん金がま: フィールドの 右の ボタン（大鳥・竜の ボタンと おなじ 列）。持っている 人だけ', () => {
+test('錬金がま: フィールドの 右の ボタン（大鳥・竜の ボタンと おなじ 列）。持っている 人だけ', () => {
   const h = src('js/client/ui/hud.js');
   assert.match(h, /const on = g\.state === 'field' && hasPot\(g\.me\);/);
-  assert.match(h, /class: 'win hud-btn hud-pot', text: 'れん金'/);
+  assert.match(h, /class: 'win hud-btn hud-pot', text: '錬金'/);
   assert.match(h, /this\.btns\.append\(this\.potBtn\)/, 'hud-btns（sky.js の 大鳥の ボタンと おなじ 所）');
   assert.match(h, /if \(g\.state !== 'field' \|\| g\.busy \|\| g\.menuOpen \|\| !hasPot\(g\.me\)\) return;/);
   assert.match(h, /alchemyUI\(g\)\.finally/);

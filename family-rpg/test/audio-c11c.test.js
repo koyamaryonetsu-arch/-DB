@@ -106,8 +106,8 @@ test('第103回 F: 6曲（約束の id）が 区切りで 書いて あり、ゲ
     assert.ok(!/アリス|ハート|トランプ|兵隊|へいたい|隊長|たいちょう|近衛|このえ|首|くび|はねよ|スペード|ダイヤ|クラブ|食べ|たべ|わけ|ひみつ|星の音|かげの台/.test(TRACK_NAMES[id]), `${id}: ネタバレ（この 幕） ${TRACK_NAMES[id]}`);
     assert.ok(tr.night && !Object.keys(tr.night).length, `${id}: 夜の 楽器の かえは しない`);
   }
-  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: くり返す`);
-  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: くり返さない`);
+  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
+  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: 繰り返さない`);
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
   assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c11c.js')), '漢字の しらべに 入って いる');
 });
@@ -229,7 +229,7 @@ test('第103回 F: 強拍で ぶつからない・にごらない（0こ）', ()
   }
 });
 
-test('第103回 F: 回ろうは pairStage で 低い 楽器（少年の 色）が 1つ 足される（ふし・形・調・テンポは 同じ）', () => {
+test('第103回 F: 回廊は pairStage で 低い 楽器（少年の 色）が 1つ 足される（ふし・形・調・テンポは 同じ）', () => {
   const tr = _TRACKS.c11c_hall;
   const c = compileTrack(tr);
   assert.deepEqual(PAIR_INTENSITY, [0, 1]);
@@ -269,7 +269,7 @@ test('第103回 F: 回ろうは pairStage で 低い 楽器（少年の 色）�
   assert.equal(pcOf(notesOf(c.segs.A2.parts[0]).at(-1)), 9, 'ラで おわる');
 });
 
-test('第103回 F: 画面の pairStage を 読む・回ろうの 曲の 時だけ 強さを 送る（ダンジョンでも・だんは 送らない）', () => {
+test('第103回 F: 画面の pairStage を 読む・回廊の 曲の 時だけ 強さを 送る（ダンジョンでも・だんは 送らない）', () => {
   assert.ok(FORM_KEYS0.includes('pairStage') && !FORM_KEYS.includes('pairStage'), 'addFormKey0');
   assert.equal(C11C_HALL_TRACK, 'c11c_hall');
   assert.equal(PAIR_STAGES, 2);
@@ -319,7 +319,7 @@ test('第103回 F: 画面の pairStage を 読む・回ろうの 曲の 時だ�
   assert.equal(r.log.filter((x) => x[0] === 'p').length, 0);
   // イベントの 曲でも 送る・ほかの 曲・ジングルの 間は 送らない
   assert.deepEqual(mk('c11b_front', 'c11b_front', { pairStage: 1 }, 'c11c_hall', 'field').log, [['i', 1]]);
-  assert.deepEqual(mk('c11c_rest', 'c11c_rest', { pairStage: 1 }, 'c11c_rest', 'field').log, [['i', 1]], 'ひと休みは ふつう');
+  assert.deepEqual(mk('c11c_rest', 'c11c_rest', { pairStage: 1 }, 'c11c_rest', 'field').log, [['i', 1]], '一休みは ふつう');
   assert.deepEqual(mk('c11c_hall2', 'c11c_hall', { pairStage: 1 }, 'c11c_join').log, [], 'ジングルの 間は さわらない');
   // ほかの しるしとは まざらない
   assert.equal(sideStageOf({ field: { pairStage: 1 } }), 0);
@@ -331,7 +331,7 @@ test('第103回 F: 画面の pairStage を 読む・回ろうの 曲の 時だ�
   assert.equal(boss({ pairStage: 0 }), 0);
 });
 
-test('第103回 F: ひと休みは 少年の ふしを 長さ 2ばいで やわらかく（笛・強い しるし なし）・さいごは ハ長調で 少し 明るく', () => {
+test('第103回 F: 一休みは 少年の ふしを 長さ 2ばいで やわらかく（笛・強い しるし なし）・さいごは ハ長調で 少し 明るく', () => {
   const tr = _TRACKS.c11c_rest;
   const c = compileTrack(tr);
   const algol = compileTrack(_TRACKS.c9c_algol);

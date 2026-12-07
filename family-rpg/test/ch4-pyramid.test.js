@@ -211,7 +211,7 @@ test('日時計の とびら: 王都の 宿屋で「昼まで休む」と、そ�
   await bot.settle();
   assert.equal(clockHour(fracFor(world, bot.s)), 6, '明け方に なった');
   let from = await tryDoor(bot);
-  assert.ok(!c.flags[PYRAMID_FLAG] && said(bot, 'お日さまが出ていないので', from), '明け方は 影が ない');
+  assert.ok(!c.flags[PYRAMID_FLAG] && said(bot, 'お日様が出ていないので', from), '明け方は 影が ない');
   clock.now += Math.round((hour(9) - REST_TO.morning) * DAY_MS);
   assert.equal(sunSide(fracFor(world, bot.s)), 'am', '朝の 9時ごろ');
   from = await tryDoor(bot);
@@ -219,7 +219,7 @@ test('日時計の とびら: 王都の 宿屋で「昼まで休む」と、そ�
   bot.send({ t: 'menu', action: 'useItem', id: 'dusk_bell' });
   await bot.settle();
   from = await tryDoor(bot);
-  assert.ok(!c.flags[PYRAMID_FLAG] && said(bot, 'お日さまが出ていないので', from), '夜も 影が ない');
+  assert.ok(!c.flags[PYRAMID_FLAG] && said(bot, 'お日様が出ていないので', from), '夜も 影が ない');
   // ハサンの ヒントも そのまま
   const steps = SCRIPTS.c4_hassan({ c: { name: 'ソラ' }, name: 'ソラ', clock: hour(12), flag: (f) => ['c4_hassan', 'c4_song', 'c4_fountain'].includes(f), has: () => false, count: () => 0 });
   assert.ok(JSON.stringify(steps).includes('昼の12時ごろに、オベリスクのまわりを調べてみなされ'));
@@ -348,7 +348,7 @@ test('2階: 呪文は サーバーが ことわる（フィールドでも 戦�
 });
 
 // ───────────── 3階: 流れる 砂と ありじごく ─────────────
-test('3階の 流れる 砂: 矢じるしの むきへ 流され、ありじごくに 入ると 2階の 小べやへ おちる', async () => {
+test('3階の 流れる 砂: 矢印の むきへ 流され、ありじごくに 入ると 2階の 小べやへ おちる', async () => {
   const m = MAPS.pyramid3;
   const none = () => false;
   // 流れる 砂は どれも 1マスの むき。ぐるっと まわる 流れは ない
@@ -385,7 +385,7 @@ test('3階の 流れる 砂: 矢じるしの むきへ 流され、ありじご�
   assert.ok(Math.abs(bot.x - PYR_LANDING.x) < 0.01 && Math.abs(bot.y - PYR_LANDING.y) < 0.01);
 });
 
-test('3階の 迷路: 流れに のって 4階への かいだんまで 行ける。レバーで 近道が 開く（入口 → まん中の へや → かいだんの へや）', () => {
+test('3階の 迷路: 流れに のって 4階への かいだんまで 行ける。レバーで 近道が 開く（入口 → 真ん中の へや → かいだんの へや）', () => {
   const m = MAPS.pyramid3;
   const start = [PYR_STAIRS.down3.x, PYR_STAIRS.down3.y - 1];
   const goal = [PYR_STAIRS.up3.x, PYR_STAIRS.up3.y + 1];
@@ -560,7 +560,7 @@ test('ミイラの王アンク: データ（Lv33・HP6500・2回行動・炎と�
   const ids = m.actions.map((a) => a.id);
   for (const id of ['attack', 'm_anku_hand', 'm_anku_curse_charge', 'm_anku_chant']) assert.ok(ids.includes(id), id);
   assert.equal(ABILITIES.m_anku_hand.effect.type, 'drainMp');
-  assert.equal(ABILITIES.m_anku_curse_charge.effect.type, 'telegraph', '王の呪いも 前ぶれが ある');
+  assert.equal(ABILITIES.m_anku_curse_charge.effect.type, 'telegraph', '王の呪いも 前触れが ある');
   assert.equal(ABILITIES.m_anku_curse.target, 'enemies');
   assert.equal(ABILITIES.m_anku_curse.effect.status, 'poison');
   assert.equal(ABILITIES.m_anku_curse.effect.also.status, 'blind', 'マヌーサ');
@@ -573,13 +573,13 @@ test('ミイラの王アンク: データ（Lv33・HP6500・2回行動・炎と�
   assert.deepEqual(p4.npcById.pyr_mirror.show, { all: ['c4_anku'], not: ['c4_mirror'] });
 });
 
-test('よみがえりの呪文: 前ぶれ → つぎの 番に たおれた 王のミイラ兵が 生き返る。となえて いる あいだに HPの 1わりの ダメージで 止まる', () => {
+test('よみがえりの呪文: 前触れ → つぎの 番に たおれた 王のミイラ兵が 生き返る。となえて いる あいだに HPの 1わりの ダメージで 止まる', () => {
   // 止めない ばあい
   const { b, anku, mummies } = ankuBattle(11);
   b.kill(mummies[0]);
   assert.ok(!mummies[0].alive);
   const ev = chant(b, anku);
-  assert.ok(ev.warn && ev.fx.type === 'telegraph' && ev.fx.chant, '前ぶれ');
+  assert.ok(ev.warn && ev.fx.type === 'telegraph' && ev.fx.chant, '前触れ');
   assert.ok(ev.lines.some((l) => l.includes('呪文を止められそうだ')), ev.lines.join('/'));
   // 第110回 T班: HP は 時代ごとの 倍率（data/era-r110.js）の あと。止める ダメージは その HP の 1わり（前は 6500 の 1わり ＝ 650）
   assert.ok(anku.chant && anku.chant.need === Math.round(anku.maxHp * 0.1));
@@ -675,7 +675,7 @@ test('第4章の 新しい 魔物: 王都のまわり・ピラミッドの 魔�
   }
   const used = new Set(Object.entries(ENCOUNTER_TABLES).filter(([k]) => k.startsWith('s_p')).flatMap(([, t]) => t.flatMap((e) => e.group.map((g) => g[0]))));
   for (const id of ['mummy_soldier', 'cursed_pot', 'sandstone_golem', 'lamp_genie']) assert.ok(used.has(id), `${id} は 出現表に いる`);
-  assert.ok(MONSTERS.lamp_genie.night, 'ランプの魔人は 夜の 砂ばく');
+  assert.ok(MONSTERS.lamp_genie.night, 'ランプの魔人は 夜の 砂漠');
 });
 
 // ───────────── 物語の すすみぐあい・目標 ─────────────
@@ -853,12 +853,12 @@ test('ピラミッドの 絵: 新しい タイルは ぜんぶ 16×16 を ぬる
   for (const name of Object.keys(PYRAMID_EXTRAS)) assert.equal(partOfExtra(name), 'none', name);
 });
 
-test('ピラミッドの 2.5D: だんだんの 山（まん中ほど 高い）・日時計の とびら・ボタンの 台・ひびの 入った かべ。オベリスク・つぼ・鏡・剣・ゆうれいの え', async () => {
+test('ピラミッドの 2.5D: だんだんの 山（真ん中ほど 高い）・日時計の とびら・ボタンの 台・ひびの 入った かべ。オベリスク・つぼ・鏡・剣・ゆうれいの え', async () => {
   const { blockSpec } = await import('../public/js/client/render/field3d.js');
   const { hasExtra, extraPainter } = await import('../public/js/client/render/tex3d.js');
   const { paintSpecial, npcOpts, paintHuman } = await import('../public/js/client/render/chars.js');
   const h = (x, y) => blockSpec(T.PYRAMID, x, y).h;
-  assert.ok(h(PYRAMID.x + 7, PYRAMID.y + 7) > h(PYRAMID.x + 3, PYRAMID.y + 7) && h(PYRAMID.x + 3, PYRAMID.y + 7) > h(PYRAMID.x, PYRAMID.y + 7), 'まん中ほど 高い');
+  assert.ok(h(PYRAMID.x + 7, PYRAMID.y + 7) > h(PYRAMID.x + 3, PYRAMID.y + 7) && h(PYRAMID.x + 3, PYRAMID.y + 7) > h(PYRAMID.x, PYRAMID.y + 7), '真ん中ほど 高い');
   assert.ok(h(PYRAMID.x + 7, PYRAMID.y + 7) > 3, 'てっぺんは 山より 高い');
   const door = blockSpec(T.PYR_DOOR, D.x, D.y);
   assert.equal(door.h, h(PYRAMID.x, PYRAMID.y), 'とびらは いちばん 下の だんと おなじ 高さ');

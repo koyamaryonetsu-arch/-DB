@@ -76,10 +76,10 @@ test('しくみ: 千年前の クモイの 海に 人を 足すだけ・c8_abyss
   }
 });
 
-test('赤ちゃんウミガメの、初めての海: 2人の話 → すな山で あかりと カモメ（やり直し）→ 海へ → ごほうび（だれでも・戦いなし）', async () => {
+test('赤ちゃんウミガメの、初めての海: 2人の話 → 砂山で あかりと カモメ（やり直し）→ 海へ → ごほうび（だれでも・戦いなし）', async () => {
   const { bot, c } = await setup(7411, { job: 'mage', flags: OPEN });
   const qd = Q.c8bd_turtle;
-  assert.ok(!shows('c8bd_turtle_nest', c), '受ける 前は すな山が ない');
+  assert.ok(!shows('c8bd_turtle_nest', c), '受ける 前は 砂山が ない');
   await talkTo(bot, 'c8bd_turtle_host', [0]);
   assert.ok(c.flags[TURTLE8.start] && shows('c8bd_turtle_nest', c));
   assert.equal(q(c, qd.name).find, 'c8bd_turtle_v1');

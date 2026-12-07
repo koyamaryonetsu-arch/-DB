@@ -175,7 +175,7 @@ test('門番 第1形態: 6回 動くと 去る（勝ち）・HP 6わりで 去�
   assert.ok(g2.hp > 0, 'のこりの HP は そのまま 見せる');
 });
 
-test('門番 第2形態: 見くだしの かまえ（受け流す）・ちがう 仲間 3人の つながる攻撃・合体技で くずれる・HP 半分で 去る', () => {
+test('門番 第2形態: 見下しの かまえ（受け流す）・ちがう 仲間 3人の つながる攻撃・合体技で くずれる・HP 半分で 去る', () => {
   const b = battle('gate2');
   const g = b.enemies[0];
   const [a, c, d] = b.allies;
@@ -272,7 +272,7 @@ test('かけつけ: 戦いに 入りきらない 勇者が、ボスが 2回 動�
 });
 
 // ───────────── 心の ためし ─────────────
-test('守りぬく: ともしび（動かない 味方）・やみの風は たおせない・夜明けで 勝ち・ともしびが 消えると 負け・ひとりなら 小おには 1ぴき', () => {
+test('守り抜く: ともしび（動かない 味方）・やみの風は たおせない・夜明けで 勝ち・ともしびが 消えると 負け・ひとりなら 小おには 1ぴき', () => {
   let b = battle('guard');
   const t = torchOf(b);
   const w = windOf(b);
@@ -314,7 +314,7 @@ test('守りぬく: ともしび（動かない 味方）・やみの風は た�
 });
 const windConf = (m) => ({ ...MONSTERS[m.species].c8r, gust: { every: 3, k: 0.45, ...(MONSTERS[m.species].c8r.gust || {}) }, torch: { hp: 3200, def: 160, ...(MONSTERS[m.species].c8r.torch || {}) } });
 
-test('一騎うち: リオン（いなければ ここで 作る）と 見くだす影・人の 家族が リオンを 動かす・ほかは おうえん（攻撃は おうえん〈力〉に）・ゆうきの一撃・リオンが たおれると 負け', () => {
+test('一騎打ち: リオン（いなければ ここで 作る）と 見下す影・人の 家族が リオンを 動かす・ほかは おうえん（攻撃は おうえん〈力〉に）・ゆうきの一撃・リオンが たおれると 負け', () => {
   const party = ch8Party('duel', 90);
   const allies = party.map((c, i) => ({ char: c, kind: i ? 'support' : 'player', controller: i ? null : 'p1', auto: false }));
   const b = new Battle({ rng: makeRng(5), boss: true, canFlee: false, allies, enemies: [C8_SHADOW] });
@@ -576,7 +576,7 @@ test('絵: 手下 3しゅ・門番 3まい（第3形態と 最終形態は コ�
   assert.equal(c8cSprite({ species: C8_GATE1 }, 0), null);
 });
 
-test('背景・エフェクト: 6つの 背景・技の anim は ぜんぶ ある・大技は がめんの まん中に 大きく・とくべつな つぶ', () => {
+test('背景・エフェクト: 6つの 背景・技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
   for (const id of ['rift_wing', 'rift_last', 'rift_hall', 'rift_moon', 'rift_ice', 'rift_core']) assert.ok(battleBgSpec(id), id);
   const fx = new Proxy({}, { get: () => () => {} });
   const anims = [...new Set(Object.values(C8R_ABILITIES).map((a) => a.anim).filter((a) => a !== 'none'))];

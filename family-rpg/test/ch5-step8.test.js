@@ -245,7 +245,7 @@ test('すすみぐあい: c5_gather → c5_croad・c5_cin・c5_seal1〜3（名�
   // ヒント: 2人の しかけ（ひとりでも）・氷の像・水の 高さ
   for (const k of ['f3', 'f7', 'f11']) assert.ok(talkFor(CASTLE_OBJ[k], 'self').includes('仲間') && talkFor(CASTLE_OBJ[k], 'self').includes('家族'), k);
   assert.ok(talkFor(CASTLE_OBJ.f6, 'self').includes('氷の像'));
-  assert.ok(talkFor(CASTLE_OBJ.f9, 'self').includes('とび石'));
+  assert.ok(talkFor(CASTLE_OBJ.f9, 'self').includes('飛び石'));
   assert.ok(talkFor(CASTLE_OBJ.cin, 'self').includes('いのりの歌'));
   // 地図の しるし（しかけは すんだら 消える）
   const mark = (obj, map, extra = []) => questMarks({ flags: flagsOf(...UPTO('c5_gather'), ...extra), objective: obj }, map).filter((m) => m.kind === 'main');
@@ -416,14 +416,14 @@ test('しかけ: どの じょうたいからも とじこめられない（ひ�
   for (const t of [[], ['@fireA']]) assert.ok(!flowReach(MAPS[castleMapId(5)], arriveCell(5), hasOf(new Set(t))).pits.has(`${CASTLE_POS[5].up[0].x},${CASTLE_POS[5].up[0].y}`));
 });
 
-test('炎の 柱（5階・7階）: A と B が 時間で かわるがわる ふき上がる（もえている 柱には 入れない）。6階の 氷の像の 息の 線', { timeout: 60000 }, async () => {
+test('炎の 柱（5階・7階）: A と B が 時間で かわるがわる 吹き上がる（もえている 柱には 入れない）。6階の 氷の像の 息の 線', { timeout: 60000 }, async () => {
   // 時間の しるし
   const fr = (ms) => (ms % DAY_MS) / DAY_MS;
   assert.equal(DAY_MS % FIRE_HALF, 0, '1日で きりかえが ずれない');
   assert.notEqual(firePhase(fr(0)), firePhase(fr(FIRE_HALF)));
   assert.equal(firePhase(fr(0)), firePhase(fr(FIRE_HALF * 2)));
   for (const ms of [0, 1000, FIRE_HALF, FIRE_HALF + 1200]) assert.notEqual(timeFlag('@fireA', fr(ms)), timeFlag('@fireB', fr(ms)), 'いつも どちらか だけ');
-  assert.ok(FIRE_HALF >= 2000, '通りぬける 時間が ある');
+  assert.ok(FIRE_HALF >= 2000, '通り抜ける 時間が ある');
   const m = MAPS[castleMapId(5)];
   // 西どなりが ゆかの 炎の 柱（そこから 入ってみる）
   const a = m.gates.find((g) => g.levels?.[0]?.[0] === '@fireA' && effectiveTile(m, g.x - 1, g.y, () => false) === T.CAVE_FLOOR), b = m.gates.find((g) => g.levels?.[0]?.[0] === '@fireB');
@@ -616,7 +616,7 @@ test('炎の階・水の階: 6階の 氷の像（しらべる・レバー。南 
     await examine(bot, h.x, h.y);
     assert.equal(waterLevel(has()), want, want);
   }
-  assert.ok(said(bot, 'とび石が、顔を出した') && said(bot, 'ふかい底が見えてきた') && said(bot, 'うく石の板が、うかび上がった'));
+  assert.ok(said(bot, '飛び石が、顔を出した') && said(bot, 'ふかい底が見えてきた') && said(bot, 'うく石の板が、浮かび上がった'));
   // 水の 高さで わたれる 所が かわる
   const cell = (ch) => { const rows = m9; void rows; return null; };
   void cell;

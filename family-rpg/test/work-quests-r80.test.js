@@ -144,7 +144,7 @@ test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つ�
   }
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・はり紙と 同じ', () => {
+test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK7_QUESTS.filter((x) => x.reward.item);
   assert.equal(accs.length, 1, '★5は 1つだけ');
   const sum = (b) => Object.values(b).reduce((s, v) => s + v, 0);
@@ -169,7 +169,7 @@ test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つ�
 });
 
 // ───── 33. おだいかん ─────
-test('小さなオアシスの、いばりんぼうおだいかん: 3人の話 → めやす箱・名のる（やり直し）→ 用心棒と戦う（1回だけ）→ 水くみ係 → ごほうび。将軍がいないと話をつけられない', async () => {
+test('小さなオアシスの、いばりんぼうおだいかん: 3人の話 → めやす箱・名乗る（やり直し）→ 用心棒と戦う（1回だけ）→ 水くみ係 → ごほうび。将軍がいないと話をつけられない', async () => {
   const { bot, c } = await setup(801, { job: 'warrior', flags: OPEN });
   const qd = W.oas;
   assert.ok(shows('fq_oas_fence', c));
@@ -189,7 +189,7 @@ test('小さなオアシスの、いばりんぼうおだいかん: 3人の話 �
   msgs = await talkTo(bot, 'fq_oas_daikan', [ans[0], wrong(ans[1])]);
   assert.ok(c.flags[OAS_STEPS[0]] && !c.flags[OAS_STEPS[1]] && !battled(msgs, 'fq_oasguard'), '2つ目で まちがい（まだ 戦わない）');
   msgs = await talkTo(bot, 'fq_oas_daikan', [ans[1], wrong(ans[2])]);
-  assert.ok(c.flags[OAS_STEPS[1]] && battled(msgs, 'fq_oasguard') && c.flags[WQ7.oasFight] && !c.flags[OAS_STEPS[2]] && said(msgs, /見わすれたか/), '名のって 用心棒と 戦った・3つ目で まちがい');
+  assert.ok(c.flags[OAS_STEPS[1]] && battled(msgs, 'fq_oasguard') && c.flags[WQ7.oasFight] && !c.flags[OAS_STEPS[2]] && said(msgs, /見わすれたか/), '名乗って 用心棒と 戦った・3つ目で まちがい');
   c.job = 'shogun';
   msgs = await talkTo(bot, 'fq_oas_daikan', [ans[2]]);
   assert.ok(!battled(msgs, 'fq_oasguard'), '2回目は 戦わない');
@@ -201,7 +201,7 @@ test('小さなオアシスの、いばりんぼうおだいかん: 3人の話 �
 });
 
 // ───── 34. 剣術道場 ─────
-test('東の平原の、小さな剣術道場: 3人の話 → さかば刀・人を守る剣・台所に立つ（やり直し）→ 弟子になる → ★5 → ごほうび。ひ村ばっ刀さいがいないと止められない（戦いなし）', async () => {
+test('東の平原の、小さな剣術道場: 3人の話 → さかば刀・人を守る剣・台所に立つ（やり直し）→ 弟子になる → ★5 → ごほうび。ひ村抜刀さいがいないと止められない（戦いなし）', async () => {
   const { bot, c } = await setup(802, { job: 'priest', flags: OPEN });
   const qd = W.dojo;
   await talkTo(bot, 'fq_dojo_host', [0]);
@@ -213,13 +213,13 @@ test('東の平原の、小さな剣術道場: 3人の話 → さかば刀・人
   assert.ok(DOJO_VOICES.every((k) => c.flags[k]) && q(c, qd.name).find === 'fq_dojo_rival');
   const ans = DOJO_PLAN.map((x) => x.ans);
   msgs = await talkTo(bot, 'fq_dojo_rival', ans);
-  assert.ok(said(msgs, /ひ村ばっ刀さいの人が、パーティーに/) && !c.flags[DOJO_STEPS[0]]);
+  assert.ok(said(msgs, /ひ村抜刀さいの人が、パーティーに/) && !c.flags[DOJO_STEPS[0]]);
   c.job = 'hiten'; // ひ村ばっ刀さい → 飛天御剣流けい承者
   msgs = await talkTo(bot, 'fq_dojo_rival', [ans[0], 1]);
   assert.ok(c.flags[DOJO_STEPS[0]] && !c.flags[DOJO_STEPS[1]] && said(msgs, /ぽかんと/), '2つ目で まちがい（おろ？）');
   c.job = 'himura';
   msgs = await talkTo(bot, 'fq_dojo_rival', [ans[1], 0]);
-  assert.ok(c.flags[DOJO_STEPS[1]] && !c.flags[DOJO_STEPS[2]] && said(msgs, /にがい/), '3つ目で まちがい（まっ黒こげを 食べる）');
+  assert.ok(c.flags[DOJO_STEPS[1]] && !c.flags[DOJO_STEPS[2]] && said(msgs, /にがい/), '3つ目で まちがい（真っ黒焦げを 食べる）');
   msgs = await talkTo(bot, 'fq_dojo_rival', [ans[2]]);
   assert.ok(c.flags[WQ7.dojoJoin] && said(msgs, /百倍うまい/) && !battled(msgs, ''));
   assert.ok(q(c, qd.name).ready && q(c, qd.name).who === 'fq_dojo_host');
@@ -257,7 +257,7 @@ test('炎の山のふもとの、お湯が出ない土管: 3人の話 → もぐ
   c.job = 'warrior';
   await rewarded(c, qd, () => talkTo(bot, 'fq_pipe_host'));
   assert.ok(shows('fq_pipe_plant', c), 'ひっこした パックンフラワー');
-  assert.ok(said(await talkTo(bot, 'fq_pipe_plant'), /植木ばち土管/));
+  assert.ok(said(await talkTo(bot, 'fq_pipe_plant'), /植木鉢土管/));
 });
 
 // ───── 地図の しるし・ヒント・困っている人 ─────
@@ -291,7 +291,7 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
 });
 
 // ───── お仕事いらい板: 35まい・6ページ ─────
-test('お仕事いらい板: c8_hall の 前は 32まい（6ページ）・あとは 35まい（6ページ。6ページ目は 31〜35 の 5まい）。6ページ目の はり紙を 読んで 受けると 地図に しるし', async () => {
+test('お仕事いらい板: c8_hall の 前は 32まい（6ページ）・あとは 35まい（6ページ。6ページ目は 31〜35 の 5まい）。6ページ目の 張り紙を 読んで 受けると 地図に しるし', async () => {
   const before = { flag: (k) => BEFORE.includes(k) };
   const after = { flag: (k) => OPEN.includes(k) };
   assert.equal(boardList(before).length, 32);
@@ -307,7 +307,7 @@ test('お仕事いらい板: c8_hall の 前は 32まい（6ページ）・あ�
   // 1→2→3→4→5→6ページ（つぎ 6・6・6・6・6）→ 6ページ目の 5まい目（土管。4）→ 読む →「うける？」はい（0）→ 6ページ目に もどる → やめる（6）
   const msgs = await talkTo(bot, 'fq_board', [6, 6, 6, 6, 6, 4, 0, 6]);
   const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.ok(said(msgs, /はり紙は35まい/));
+  assert.ok(said(msgs, /張り紙は35まい/));
   assert.match(menus[4][1], /5\/6ページ/);
   assert.deepEqual(menus[4][2], [...FAMILY_QUESTS.slice(24, 30).map((x) => x.name), 'つぎのページへ', '前のページへ', 'やめる']);
   assert.match(menus[5][1], /6\/6ページ/);
@@ -321,7 +321,7 @@ test('お仕事いらい板: c8_hall の 前は 32まい（6ページ）・あ�
   assert.equal(menus[7][2][4], `${qd.name}（受けている）`);
   // 大きな はり紙（第76回 paper-pop）の 中み
   const pop = menus[6].find((v) => v && typeof v === 'object' && !Array.isArray(v) && v.paper);
-  assert.ok(pop && pop.name === qd.name && pop.paper === qd.paper && pop.jobs.includes('ロゼッタ') && pop.gold === qd.reward.gold, '大きな はり紙');
+  assert.ok(pop && pop.name === qd.name && pop.paper === qd.paper && pop.jobs.includes('ロゼッタ') && pop.gold === qd.reward.gold, '大きな 張り紙');
   const e = q(c, qd.name);
   assert.ok(e && e.who === qd.npc && /ゴロウに会おう/.test(e.text) && e.hint.includes(qd.where), 'クエストの 画面');
   assert.ok(marked(), '受けたら 地図に しるし');

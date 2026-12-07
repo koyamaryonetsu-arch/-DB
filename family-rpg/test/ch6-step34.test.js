@@ -35,7 +35,7 @@ import { STAR_ITEM, STAR_STEPS, STAR_TEXT } from '../public/js/shared/world/star
 import { dungeonExit } from '../public/js/shared/world/escape.js';
 import { DAY_MS } from '../public/js/shared/world/clock.js';
 import { gainExp, expForLevel } from '../public/js/shared/stats.js';
-import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
+import { gameFiles, checkFile, checkText } from '../tools/kanji-check.mjs';
 import { Bot, tickN } from './helpers.js';
 
 const at = (frac) => 50 * DAY_MS + Math.round(frac * DAY_MS);
@@ -309,7 +309,7 @@ test('目標: c6_flow の あとの 目標・フラグごとの 目標・前の 
   const Q = HM_POS[5].catcher;
   assert.ok(mark(C6B_OBJ.hf5, hmMapId(5, true)).some((m) => m.x === Q.x && m.y === Q.y), '星受けの台（千年前）');
   assert.ok(!mark(C6B_OBJ.hf5, hmMapId(5, false)).some((m) => m.x === Q.x && m.y === Q.y), '今の 階には 出ない');
-  assert.ok(!mark(C6B_OBJ.hf5, hmMapId(5, true), [CATCH5]).some((m) => m.x === Q.x && m.y === Q.y), '受けとめたら 消える');
+  assert.ok(!mark(C6B_OBJ.hf5, hmMapId(5, true), [CATCH5]).some((m) => m.x === Q.x && m.y === Q.y), '受け止めたら 消える');
   const P1 = HM_POS[6].plate1, P2 = HM_POS[6].plate2;
   assert.ok(mark(C6B_OBJ.hf6, hmMapId(6, false)).some((m) => m.x === P1.x && m.y === P1.y) && mark(C6B_OBJ.hf6, hmMapId(6, true)).some((m) => m.x === P2.x && m.y === P2.y), '星の石');
   const K = MAPS.hoshiyomi.npcById.kanata;
@@ -480,7 +480,7 @@ test('過去で したことが 今に のこる: 2・7階の 石・3階の な�
   const [q1] = HM_POS[5].meteor, P = HM_POS[5].post;
   const h5 = (f) => f === CATCH5;
   assert.equal(effectiveTile(MAPS.hoshimichi_5f, q1.x, q1.y, () => false), T.METEOR);
-  assert.ok(!isBlocked(MAPS.hoshimichi_5f, q1.x, q1.y, h5), '星を 受けとめると 今は 通れる');
+  assert.ok(!isBlocked(MAPS.hoshimichi_5f, q1.x, q1.y, h5), '星を 受け止めると 今は 通れる');
   assert.equal(effectiveTile(MAPS.hoshimichi_5f, P.x, P.y, h5), T.STAR_POST, '光る 道しるべ');
   assert.ok(!isBlocked(MAPS.hoshimichi_5f_past, q1.x, q1.y, () => false), '千年前は まだ 空');
   assert.equal(MAPS.hoshimichi_5f_past.tiles[HM_POS[5].catcher.y * 40 + HM_POS[5].catcher.x], T.STAR_CATCH);
@@ -535,7 +535,7 @@ test('ミナモの 星読み: ミナモが いる ときだけ・しばらく �
 });
 
 // ───────────── ひとりで とく（サーバー。歩いて・時の砂時計で・しらべて）─────────────
-test('ひとりで とく: 2階（千年前で 谷を わたって 石を おす → 今で とびらを ぬける）・3階（なえ → 根の 橋）・5階（星読みで 星を 受けとめる）', { timeout: 300000 }, async () => {
+test('ひとりで とく: 2階（千年前で 谷を わたって 石を おす → 今で とびらを ぬける）・3階（なえ → 根の 橋）・5階（星読みで 星を 受け止める）', { timeout: 300000 }, async () => {
   const { bot, c } = await setup(6511, 'c6_road');
   // 2階: 今から 入る → 千年前へ → 谷を わたって 石の 東へ → おす → 今へ → くずれた とびら → 下りかいだん
   {
@@ -587,10 +587,10 @@ test('ひとりで とく: 2階（千年前で 谷を わたって 石を おす
     bot.choice = 0;
     const f0 = bot.msgs.length;
     await examine(bot, q.x, q.y);
-    assert.ok(!c.flags[CATCH5] && said(bot, '昼の空には、星が見えない', f0), '昼は 受けとめられない');
+    assert.ok(!c.flags[CATCH5] && said(bot, '昼の空には、星が見えない', f0), '昼は 受け止められない');
     await useStars(bot);
     await examine(bot, q.x, q.y);
-    assert.ok(c.flags[CATCH5], '星を 受けとめた');
+    assert.ok(c.flags[CATCH5], '星を 受け止めた');
     await walkTo(bot, 20, 10);
     await useGlass(bot);
     assert.equal(bot.s.map, hmMapId(5, false));
@@ -834,7 +834,7 @@ test('家族で: ミナモの 場面・社・鳥の 戦いは いっしょに。
 });
 
 // ───────────── より道（サブクエスト）─────────────
-test('より道: c6_flow の あとから。時のタイムカプセル 3つ（千年前で うめる → 今で ほる → ばあちゃん）', { timeout: 300000 }, async () => {
+test('寄り道: c6_flow の あとから。時のタイムカプセル 3つ（千年前で うめる → 今で ほる → ばあちゃん）', { timeout: 300000 }, async () => {
   // c6_flow の 前は たのまれない
   assert.equal(JSON.stringify(SCRIPTS.c6_p_vil2(ctx(flagsOf(...UPTO('c6_gear'))))).includes('うめたい'), false);
   const { world, bot, c } = await setup(6901, 'c6_flow');
@@ -875,7 +875,7 @@ test('より道: c6_flow の あとから。時のタイムカプセル 3つ（�
   assert.ok(!subQuests(c).some((q) => q.name.includes('タイムカプセル')), 'クエストの 画面から 消える');
 });
 
-test('より道: 千年前のレシピ（今の コック → 千年前の おくさん → 今の コック → 道具屋に 星祭りのごちそう）・ちびアステルのたからもの（きらきらの石 5つ → 今の アステル）', { timeout: 300000 }, async () => {
+test('寄り道: 千年前のレシピ（今の コック → 千年前の おくさん → 今の コック → 道具屋に 星祭りのごちそう）・ちびアステルのたからもの（きらきらの石 5つ → 今の アステル）', { timeout: 300000 }, async () => {
   const { bot, c } = await setup(6902, 'c6_flow');
   const items = (id) => (c.items || []).filter((i) => i.id === id).reduce((s, i) => s + i.n, 0);
   // レシピ
@@ -919,7 +919,7 @@ test('より道: 千年前のレシピ（今の コック → 千年前の お�
   assert.equal(CH6_SIDE_QUESTS.length, 6);
 });
 
-test('より道は 家族でも: ユイが 話しかけても リーダーの 世界で すすむ', { timeout: 120000 }, async () => {
+test('寄り道は 家族でも: ユイが 話しかけても リーダーの 世界で すすむ', { timeout: 120000 }, async () => {
   const { world, papa, yui, Pa, Y } = await family(6903, 'c6_flow');
   const ask = MAPS[PAST_ID].npcById.kotoha;
   world.placeSession(Pa, PAST_ID, Math.floor(ask.x) + 0.5, Math.floor(ask.y) + 1.5, 'up', true);
@@ -939,7 +939,7 @@ test('文字: 第6章 Step 3・4 の ファイルは 文字の ルールの チ�
   for (const f of gameFiles().filter((g) => mine.some((x) => g.endsWith(x)))) assert.deepEqual(checkFile(f).filter((r) => r.kind !== 'kana'), [], f);
   const all = JSON.stringify(Object.entries(SCRIPTS).filter(([k]) => k.startsWith('c6_')).map(([, fn]) => { try { return fn(ctx(flagsOf(...UPTO('c6_pendula')))); } catch { return []; } }));
   assert.ok(!/\d+さい|\d+年生/.test(all), '年を 言わない');
-  assert.ok(!/[祠跡苗扉苔]/.test(all), '使えない 漢字');
+  assert.deepEqual(checkText(all).filter((p) => p.kind === 'hard'), [], '使えない 漢字');
   assert.ok(all.includes('星読みの社'), '社は 使える 漢字');
 });
 

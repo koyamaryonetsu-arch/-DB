@@ -111,7 +111,7 @@ test('仲間の かくりつ: はじめての 仲間は 3倍・魔物使いや �
   assert.equal(BEFRIEND_CAP, 0.5);
 });
 
-test('仲間の粉: 道具屋で 売る（魔物の心に 目ざめた あと）。100G・10回・2倍', () => {
+test('仲間の粉: 道具屋で 売る（魔物の心に 目覚めた あと）。100G・10回・2倍', () => {
   const it = ITEMS[POWDER_ID];
   assert.ok(it && it.type === 'use' && it.field && !it.battle && it.price === 100, '道具');
   assert.match(it.desc, /2倍・10回の戦い/);
@@ -119,15 +119,15 @@ test('仲間の粉: 道具屋で 売る（魔物の心に 目ざめた あと）
   assert.deepEqual(POWDER, { mult: 2, battles: 10, max: 30 });
   for (const id of POWDER_SHOPS) {
     assert.ok(SHOPS[id] && SHOPS[id].kind === 'item', id);
-    assert.ok(!shopItems(SHOPS[id], () => false).includes(POWDER_ID), `${id}: 目ざめる 前は 売らない`);
-    assert.ok(shopItems(SHOPS[id], (f) => f === 'monster_bond').includes(POWDER_ID), `${id}: 目ざめた あと`);
+    assert.ok(!shopItems(SHOPS[id], () => false).includes(POWDER_ID), `${id}: 目覚める 前は 売らない`);
+    assert.ok(shopItems(SHOPS[id], (f) => f === 'monster_bond').includes(POWDER_ID), `${id}: 目覚めた あと`);
   }
   assert.equal(powderLabel({ befriendBoost: 7 }), '仲間の粉\nのこり7回');
   assert.equal(powderLabel({}), '');
   assert.equal(powderLeft({ befriendBoost: 99 }), POWDER.max);
 });
 
-test('仲間の粉: 使う → 2倍で 10回。ひみつのダンジョン・目ざめる 前は 使えない（道具は へらない）', { timeout: 60000 }, async () => {
+test('仲間の粉: 使う → 2倍で 10回。ひみつのダンジョン・目覚める 前は 使えない（道具は へらない）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo();
   c.items.push({ id: POWDER_ID, n: 4 });
   const use = () => { bot.send({ t: 'menu', action: 'useItem', id: POWDER_ID, ref: 'self' }); return lastMenu(bot); };

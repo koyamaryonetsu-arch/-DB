@@ -230,7 +230,7 @@ test('空の旅: 風の海の 南の はし ⇄ コガネ地方の 北の はし
   assert.deepEqual(regionsFrom('overworld', has(['c3_start'])), ['sea', 'north'], '第4章の 前は 南へ 行けない');
 });
 
-test('砂ばくの 夜: 夜は 月のゆうれいが うろうろ。昼は いない', { timeout: 120000 }, async () => {
+test('砂漠の 夜: 夜は 月のゆうれいが うろうろ。昼は いない', { timeout: 120000 }, async () => {
   const clock = { now: at(NIGHT) };
   const world = new GameWorld({ offline: true, rng: makeRng(44), rateLimit: false, now: () => clock.now });
   const bot = new Bot(world, 'ソラ');

@@ -81,7 +81,7 @@ function setup(mode, opts = {}) {
   return { proc, exited, count, notes, until, out: () => out };
 }
 
-test('見はり役: 本体が エラーで 止まったら もう一度 動かす。Ctrl + C では 動かさずに 終わる', { timeout: 30000 }, async () => {
+test('見張り役: 本体が エラーで 止まったら もう一度 動かす。Ctrl + C では 動かさずに 終わる', { timeout: 30000 }, async () => {
   const r = setup('crash-twice');
   await r.until(() => r.count() >= 3);
   await new Promise((res) => setTimeout(res, 400));
@@ -93,7 +93,7 @@ test('見はり役: 本体が エラーで 止まったら もう一度 動か�
   assert.equal(r.count(), 3, 'Ctrl + C の あとは 動かさない');
 });
 
-test('見はり役: ふつうに 終わった（0）・ポートの 取りあい（3）では もう一度 動かさない', { timeout: 30000 }, async () => {
+test('見張り役: ふつうに 終わった（0）・ポートの 取りあい（3）では もう一度 動かさない', { timeout: 30000 }, async () => {
   const a = setup('exit0');
   assert.equal(await a.exited, 0);
   assert.equal(a.count(), 1);
@@ -102,14 +102,14 @@ test('見はり役: ふつうに 終わった（0）・ポートの 取りあい
   assert.equal(b.count(), 1);
 });
 
-test('見はり役: 起動の とちゅうで 3回 続けて 止まったら あきらめて 理由を 出す', { timeout: 30000 }, async () => {
+test('見張り役: 起動の とちゅうで 3回 続けて 止まったら あきらめて 理由を 出す', { timeout: 30000 }, async () => {
   const r = setup('broken');
   assert.equal(await r.exited, 1);
   assert.equal(r.count(), 3);
   assert.match(r.out(), /家族サーバーを動かせませんでした/);
 });
 
-test('見はり役: 入れた ばかりの 新しい 版が 起動できない → 前の 版に もどして 動かす', { timeout: 30000 }, async () => {
+test('見張り役: 入れた ばかりの 新しい 版が 起動できない → 前の 版に もどして 動かす', { timeout: 30000 }, async () => {
   const r = setup('broken', { justUpdated: true, rollback: true });
   await r.until(() => r.count() >= 2);
   await new Promise((res) => setTimeout(res, 300));
@@ -119,13 +119,13 @@ test('見はり役: 入れた ばかりの 新しい 版が 起動できない �
   assert.equal(await r.exited, 0);
 });
 
-test('見はり役: 前の 版の 見はり役から 動かされた 新しい 版が 起動できない → 止まった コードで 終わる（前の 版が もどす）', { timeout: 30000 }, async () => {
+test('見張り役: 前の 版の 見張り役から 動かされた 新しい 版が 起動できない → 止まった コードで 終わる（前の 版が もどす）', { timeout: 30000 }, async () => {
   const r = setup('exit7', { justUpdated: true });
   assert.equal(await r.exited, 7);
   assert.equal(r.count(), 1);
 });
 
-test('見はり役: 本体の 文字は 見はり役を 通して 出る（黒い 画面を クリックしても 本体は 止まらない）', { timeout: 30000 }, async () => {
+test('見張り役: 本体の 文字は 見張り役を 通して 出る（黒い 画面を クリックしても 本体は 止まらない）', { timeout: 30000 }, async () => {
   const r = setup('say');
   await r.until(() => /hello-from-child/.test(r.out()) && /oops-from-child/.test(r.out()));
   r.proc.kill('SIGINT');

@@ -122,7 +122,7 @@ export const JOB6_ABILITIES = {
   eb_rengoku: {
     name: '九の型・れんごく', kana: 'くのかたれんごく', kind: 'skill', job: 'enbashira', mp: 26, target: 'enemy',
     effect: { type: 'phys', mult: 4.0, element: 'fire', ignoreDef: 0.25 },
-    desc: '炎の呼吸のおく義。すべてをかけた炎の一げきで、敵1体にとても大きなダメージ。炎のダメージ。', cast: '{a}の炎の呼吸、おく義！九の型・れんごく！', anim: 'fire_tornado',
+    desc: '炎の呼吸のおく義。すべてをかけた炎の一げきで、敵1体にとても大きなダメージ。炎のダメージ。', cast: '{a}の炎の呼吸、奥義！九の型・れんごく！', anim: 'fire_tornado',
   },
 
   // ───────────── 日の呼吸の使い手（伝説の職業。炎柱＋ほかの 超級職 1つ） ─────────────

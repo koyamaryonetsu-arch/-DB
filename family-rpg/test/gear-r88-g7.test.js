@@ -49,9 +49,9 @@ function fight(chars, enemies = ['rockman', 'rockman', 'pururin']) {
 const ev0 = () => ({ lines: [], upd: [] });
 
 // ───────────── 品 ─────────────
-test('G7: 品の 数（犬夜しゃ 32〈かけら 5つ〉＝ 36・ゆう☆遊☆白書 29）。作品・使う 技・入れない 品', () => {
-  assert.equal(WORKS.inuyasha.name, '犬夜しゃ');
-  assert.equal(WORKS.yuhaku.name, 'ゆう☆遊☆白書');
+test('G7: 品の 数（犬夜叉 32〈かけら 5つ〉＝ 36・幽☆遊☆白書 29）。作品・使う 技・入れない 品', () => {
+  assert.equal(WORKS.inuyasha.name, '犬夜叉');
+  assert.equal(WORKS.yuhaku.name, '幽☆遊☆白書');
   assert.equal(ids('inuyasha').length, 36);
   assert.equal(ids('yuhaku').length, 29);
   for (const id of [...ids('inuyasha'), ...ids('yuhaku')]) {
@@ -106,7 +106,7 @@ test('G7: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）', () => 
 });
 
 // ───────────── 生まれ変わり ─────────────
-test('G7: 鉄さいがの 7だん（さびついた刀 → 風のきず → ばくりゅうは → 赤 → 金ごうそうは → 竜りん → 黒い鉄さいが〈てんせいが〉）', () => {
+test('G7: 鉄さいがの 7だん（さびついた刀 → 風のきず → ばくりゅうは → 赤 → 金剛そうは → 竜りん → 黒い鉄さいが〈てんせいが〉）', () => {
   const line = ['r88_iy_sabi', 'r88_iy_kazenokizu', 'r88_iy_bakuryu', 'r88_iy_aka', 'r88_iy_kongou', 'r88_iy_ryurin', 'r88_iy_kuro'];
   assert.deepEqual(line.map((id) => ITEMS[id].grade), ['shop', 'mei', 'mei', 'mei', 'mei', 'den', 'den']);
   for (let i = 0; i < line.length - 1; i++) {
@@ -153,7 +153,7 @@ test('G7: 四こんの玉（かけら 5つ ＋ 竜りんか 黒い 鉄さいが�
   assert.ok(setTitles(c).some((t) => t.title === '四こんの玉を集めし者'));
 });
 
-test('G7: かじ屋で かけら → 四こんの玉', async () => {
+test('G7: 鍛冶屋で かけら → 四こんの玉', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(88), rateLimit: false });
   const bot = new Bot(world, 'ヒナ');
   await bot.login();
@@ -179,7 +179,7 @@ test('G7: かじ屋で かけら → 四こんの玉', async () => {
 });
 
 // ───────────── そろい ─────────────
-test('G7: 闇の三大秘宝（2つ 持って 1つ つけると 闇に強い・3つで しょう号）', () => {
+test('G7: 闇の三大秘宝（2つ 持って 1つ つけると 闇に強い・3つで 称号）', () => {
   assert.deepEqual(GEAR_SETS.yami_hihou.items, ['r88_yh_goma', 'r88_yh_ankoku', 'r88_yh_gakidama']);
   const c = hero();
   c.equip.weapon = 'r88_yh_goma';
@@ -196,7 +196,7 @@ test('G7: 闇の三大秘宝（2つ 持って 1つ つけると 闇に強い・3
 });
 
 // ───────────── とびらと ライバル ─────────────
-test('G7: とびら 2まい（犬夜しゃ・ゆう☆遊☆白書）。5人ずつ・弱い 順・さいごが Lv100', () => {
+test('G7: とびら 2まい（犬夜叉・幽☆遊☆白書）。5人ずつ・弱い 順・さいごが Lv100', () => {
   const di = RIVAL_DOORS.find((d) => d.work === 'inuyasha');
   const dy = RIVAL_DOORS.find((d) => d.work === 'yuhaku');
   assert.ok(di && dy);
@@ -280,7 +280,7 @@ test('G7: ガチャに 2作品が ならぶ。ライバル・伝説・生まれ�
   assert.ok(r88MeiAll().includes('r88_iy_hiraikotsu'), '宝の 入れ物の 名品にも');
 });
 
-test('G7: 試練の ごほうび（犬夜しゃ → 火ねずみの衣・ゆう助 → れいげきリング）・はじめの 品・宝の洞窟の 伝説', () => {
+test('G7: 試練の ごほうび（犬夜叉 → 火ねずみの衣・幽助 → れいげきリング）・はじめの 品・宝の洞窟の 伝説', () => {
   assert.equal(trialGiftOf('inuyasha'), 'r88_iy_hinezumi');
   assert.equal(trialGiftOf('yusuke'), 'r88_yh_ring');
   assert.ok(shopItems(SHOPS.village).includes('r88_iy_sabi'), 'さびついた刀は ホシフル村の よろず屋');

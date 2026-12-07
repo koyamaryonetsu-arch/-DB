@@ -268,7 +268,7 @@ test('白銀の大王者の しかけ: こおっている 間は 炎 いがい �
 });
 
 // ───────────── モンスター闘技場 ランクEX ─────────────
-test('モンスター闘技場 ランクEX: SSS の つぎ・第7章クリアで 開く・おすすめ Lv84・王者は 色ちがい・くりかえして 装備は もらえない', () => {
+test('モンスター闘技場 ランクEX: SSS の つぎ・第7章クリアで 開く・おすすめ Lv84・王者は 色違い・くりかえして 装備は もらえない', () => {
   assert.deepEqual(MONARENA_RANK_IDS.slice(7, 10), ['SS', 'SSS', 'EX']); // 第74回 C: この あとに EX2
   const R = monRankInfo('EX'), S3 = monRankInfo('SSS');
   assert.deepEqual([R.lv, R.need, R.legend], [84, 'c7_clear', true]);
@@ -278,7 +278,7 @@ test('モンスター闘技場 ランクEX: SSS の つぎ・第7章クリアで
   assert.equal(R.fights.length, 3);
   for (const f of R.fights.slice(0, 2)) for (const sp of f) assert.ok(MONSTERS_C7[sp] || MONSTERS_C7S[sp], `EX: ${sp} は 第7章の 魔物`);
   const champ = MONSTERS[monChampOf(R)];
-  assert.ok(champ?.variant && champ.noBefriend, '王者は 色ちがい');
+  assert.ok(champ?.variant && champ.noBefriend, '王者は 色違い');
   assert.ok(MONSTERS_C7[champ.variant.base] || MONSTERS_C7S[champ.variant.base]);
   noBad(champ.name);
   // ごほうび: SS・SSS と おなじ 形（色の石・限界の石・種）。装備は 入れない

@@ -58,7 +58,7 @@ test('ひみつのダンジョン: 休み所の ごほうびに 種は 出ない
   for (let i = 0; i < 4000; i++) assert.ok(!SEED.has(sdSmallReward(1 + (i % 120), rng).item));
 });
 
-test('れん金: 種は 作れない（材料には 使える）', () => {
+test('錬金: 種は 作れない（材料には 使える）', () => {
   for (const r of RECIPES) assert.ok(!SEED.has(r.out), `${r.id}: ${r.out}`);
   assert.ok(RECIPES.some((r) => r.ins.some((i) => SEED.has(i))), '材料には 使える');
 });

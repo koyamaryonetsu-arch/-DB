@@ -40,7 +40,7 @@ const TREE = { keikyu_president: ['京急の社長', 'keikyu_driver'], hall_of_f
 const SIG_NAMES = { keikyu_president: '全線大快特', hall_of_fame: '黄金のサヨナラホームラン' };
 const BOY = { body: 0 }, GIRL = { body: 1 };
 // 小学校で 習わない 字（ひらがなに した）
-const BAD = /[陣振援誇輝稲監督]/;
+const BAD = { test: (s) => checkText(s).some((p) => p.kind === 'mix' || p.kind === 'hard') };
 const SCOPE = { enemy: /敵1体/, enemies: /敵全体/, allies: /仲間全員/, self: /自分/ };
 const partsOf = (e) => (e.type === 'multi' ? e.parts : [e]);
 const lines = (e) => partsOf(e).flatMap((p) => [p.msg, p.failMsg]).filter(Boolean);
@@ -196,8 +196,8 @@ test('第41回 A の 技: 6こ・Lv10 が いちばん MP・看板の 技・攻�
   assert.ok(JOBS.keikyu_president.learn.filter(([, id]) => ['redtrain', 'r41a_express', 'keikyu_president_sig'].includes(ABILITIES[id].anim)).length >= 3, '社長: 赤い 電車の 技');
   assert.ok(partsOf(ABILITIES.keikyu_president_sig.effect).some((p) => p.type === 'buff' && p.target === 'allies'), '全線大快特: 仲間も 速く');
   assert.ok(has('hall_of_fame', (p) => p.type === 'buff' && (p.stats || []).includes('atk')) && ABILITIES.hof_yokoku.target === 'self', '殿堂入り: 予告ホームラン');
-  assert.ok(has('hall_of_fame', (p) => p.type === 'atbSet' && p.sub > 0), '殿堂入り: 三しん');
-  assert.ok(has('hall_of_fame', (p) => p.type === 'heal'), '殿堂入り: チームの 円じん');
+  assert.ok(has('hall_of_fame', (p) => p.type === 'atbSet' && p.sub > 0), '殿堂入り: 三振');
+  assert.ok(has('hall_of_fame', (p) => p.type === 'heal'), '殿堂入り: チームの 円陣');
   assert.ok(ABILITIES.hall_of_fame_sig.effect.ignoreDef > 0 && ABILITIES.hall_of_fame_sig.effect.critBonus > 0);
 });
 
@@ -232,7 +232,7 @@ test('第41回 A の 技は ぜんぶ たたかいで 使えて、攻撃技は �
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第41回 A の ひらめき技: 2つの 職業に 2つずつ・データ・文字・その 職業の 技を 使いこむと ひらめく', () => {
+test('第41回 A の ひらめき技: 2つの 職業に 2つずつ・データ・文字・その 職業の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R41A_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R41A).sort(), [...ids].sort());
   for (const j of NEW) assert.equal(ids.filter((id) => HIRA_R41A_ABILITIES[id].job === j).length, 2, j);
@@ -286,7 +286,7 @@ test('第41回 A の ひらめき技: 2つの 職業に 2つずつ・データ�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと ─────────────
-test('第41回 A の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（まぼろしの 倍率・師しょうの ことば）・転職の ひとこと', () => {
+test('第41回 A の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（まぼろしの 倍率・師匠の ことば）・転職の ひとこと', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 2 && JOBS[j].tags.length <= 4, j);
     for (const t of JOBS[TREE[j][1]].tags.filter((x) => x !== 'work' && x !== 'guard')) assert.ok(JOBS[j].tags.includes(t), `${j}: もとの 職業の タグ ${t}`);

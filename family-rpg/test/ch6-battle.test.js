@@ -223,7 +223,7 @@ test('出現表: どの 表も 今の 魔物が いる・数は 0〜3。階ご�
 });
 
 // ───────────── サンドクロック ─────────────
-test('サンドクロック: 動く たびに 砂が 落ちる → 落ちきると かならず 前ぶれ → 大砂流（身を 守ると 半分）。おわると 砂は いっぱい', () => {
+test('サンドクロック: 動く たびに 砂が 落ちる → 落ちきると かならず 前触れ → 大砂流（身を 守ると 半分）。おわると 砂は いっぱい', () => {
   const { b, m, a } = battle({ seed: 21 });
   m.hp = m.maxHp = 999999;
   const conf = MONSTERS[SAND_CLOCK].ch6.sand;
@@ -256,7 +256,7 @@ test('サンドクロック: 動く たびに 砂が 落ちる → 落ちきる�
   assert.ok(dmg(a[1]) < dmg(a[0]), `${dmg(a[1])} < ${dmg(a[0])}`);
 });
 
-test('サンドクロック: 氷を 当てると 砂が こおって もどる（1回の 行動で 1回）。前ぶれの 間に 氷を 当てると 大砂流は 止まる', () => {
+test('サンドクロック: 氷を 当てると 砂が こおって もどる（1回の 行動で 1回）。前触れの 間に 氷を 当てると 大砂流は 止まる', () => {
   const { b, m, a } = battle({ seed: 22 });
   m.hp = m.maxHp = 999999;
   const conf = MONSTERS[SAND_CLOCK].ch6.sand;
@@ -367,7 +367,7 @@ test('ギアドン: 覚えて いる 間に 雷を 2回（1回の 行動で 1回
   assert.equal(pub(m).gearRec, 0);
 });
 
-test('ギアドン: ギアプレスの 前ぶれ（覚えて いる 間は 出ない）・HPが へると 覚えるのが はやく なる', () => {
+test('ギアドン: ギアプレスの 前触れ（覚えて いる 間は 出ない）・HPが へると 覚えるのが はやく なる', () => {
   const { b, m } = battle({ seed: 33, enemies: [GEARDON] });
   const conf = MONSTERS[GEARDON].ch6.gear;
   const press = MONSTERS[GEARDON].actions.find((x) => x.id === 'm6_gd_press_charge');
@@ -546,7 +546,7 @@ test('宝箱（PAST_TREASURE）: 時のほこら 6・時のいせき 14・千年
   }
 });
 
-test('★の きまり・れん金・読みがな: ランク10は ★5（店の 品は ★1）。素材の レシピ 3つ', () => {
+test('★の きまり・錬金・読みがな: ランク10は ★5（店の 品は ★1）。素材の レシピ 3つ', () => {
   for (const [id, it] of Object.entries(ITEMS_PAST)) {
     if (!['weapon', 'armor', 'shield', 'head', 'acc'].includes(it.type)) continue;
     assert.equal(starsOf(id), it.price > 0 ? 1 : 5, id);
@@ -702,7 +702,7 @@ test('絵: 戦いの 背景 4つ と エフェクト（新しい 技 ぜんぶ�
   for (const a of Object.keys(CH6_SFX)) assert.ok(own.includes(a), a);
 });
 
-test('がめん: 砂の 目もり・大砂流の 前ぶれの うず・まきもどしの わと 雷の 目もり・バナー（前ぶれの バナーは 自分で）', () => {
+test('がめん: 砂の 目もり・大砂流の 前触れの うず・まきもどしの わと 雷の 目もり・バナー（前触れの バナーは 自分で）', () => {
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
   const scene = { time: 100 };
@@ -712,7 +712,7 @@ test('がめん: 砂の 目もり・大砂流の 前ぶれの うず・まきも
   const plain = draw(sc);
   assert.ok(plain > 0);
   sc.telegraph = true;
-  assert.ok(draw(sc) > plain, '前ぶれの うず');
+  assert.ok(draw(sc) > plain, '前触れの うず');
   const gd = { species: GEARDON, alive: true, gearRec: 0, gearLeft: 0, gearHits: 0, gearNeed: 2 };
   const g0 = draw(gd);
   gd.gearRec = 1;

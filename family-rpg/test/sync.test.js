@@ -135,7 +135,7 @@ test('合わせる: 送った データが とどかなかった ときも、つ
   assert.equal(server.data.characters[c.id].exp, 190, '100 + 50 + 40');
 });
 
-test('合わせる: はじめて 合わせる キャラ（前の 版で 引っこした など）は 多い ほうを とる', () => {
+test('合わせる: はじめて 合わせる キャラ（前の 版で 引っ越した など）は 多い ほうを とる', () => {
   const { server, site, sv, st } = worlds();
   const a = hero();
   gainExp(a, 300);

@@ -115,7 +115,7 @@ test('名前の 約束: マップ 3まい・タイル 427〜446・宝箱の id�
 });
 
 // ───────────── 第3章を 遊んで いる 人の 鉱山・第1幕の くぼ地 ─────────────
-test('第3章を 遊んで いる 人の カナトコ鉱山は かわらない（階段・鉱山の 人・場面が 見えない）・くぼ地の テントは 3つの まま', () => {
+test('第3章を 遊んで いる 人の カナトコ鉱山は かわらない（階段・鉱山の 人・場面が 見えない）・窪地の テントは 3つの まま', () => {
   const m = MAPS.mine3;
   const ch3 = (f) => UPTO('c3_mine').includes(f);
   const S = MINE_STAIRS9B;
@@ -142,7 +142,7 @@ test('第3章を 遊んで いる 人の カナトコ鉱山は かわらない�
 });
 
 // ───────────── 幕が 開く 前 ─────────────
-test('幕を 開ける 切りかえ（PART3_ACT2_OPEN）: 開く 前は くぼ地で 鳴らしても 何も 起きない・目標は 今の まま', () => {
+test('幕を 開ける 切り替え（PART3_ACT2_OPEN）: 開く 前は 窪地で 鳴らしても 何も 起きない・目標は 今の まま', () => {
   const a1 = flagsOf(...UPTO('c9_act1'));
   const x = ctx(a1, { has: (id) => id === STAR_FORK });
   // 開いて いない 台本は から・開いた 台本は 幕の はじまり
@@ -242,7 +242,7 @@ test('階段: 鉱山の さいおくの 下り 階段 ⇄ たてあなの 上り
 });
 
 // ───────────── 柱は どの じゅんでも・ひとりで 全部 ─────────────
-test('水しょうの 柱: どの じゅんでも・ひとりで 全部 ともせる・4本めで 店が 開く・5と 6で 門（村に 着いて から）', { timeout: 200000 }, async () => {
+test('水晶の 柱: どの じゅんでも・ひとりで 全部 ともせる・4本めで 店が 開く・5と 6で 門（村に 着いて から）', { timeout: 200000 }, async () => {
   for (const [seed, order] of [[9701, [0, 1, 2, 3, 4, 5]], [9702, [5, 4, 3, 2, 1, 0]], [9703, [2, 5, 0, 4, 1, 3]]]) {
     const world = new GameWorld({ offline: true, rng: makeRng(seed), rateLimit: false });
     const { bot, c } = await act1Player(world, 'ソラ', 'c9_under', [C9B_SHAFT_SEEN]);
@@ -254,7 +254,7 @@ test('水しょうの 柱: どの じゅんでも・ひとりで 全部 とも�
       if (c.flags[C9B_PILLARS[4]] && c.flags[C9B_PILLARS[5]] && !c.flags[C9B.village]) assert.ok(!c.flags[C9B.gate]);
     }
     assert.equal(pillarStage((f) => !!c.flags[f]), 6, `${order.join('')}: ひとりで 全部`);
-    assert.ok(said(bot, '6本の水しょうの柱に、全部、明かりがともった'));
+    assert.ok(said(bot, '6本の水晶の柱に、全部、明かりがともった'));
     // 村を 通ったら 着いた ことに なる（どの じゅんでも 村は 通る か ここで 入る）
     if (!c.flags[C9B.village]) await walkTo(bot, UNDER_POS.village.x + 9, UNDER_POS.village.y + 3);
     assert.ok(c.flags[C9B.village] && c.flags[C9B.gate], '門が 開く');
@@ -345,7 +345,7 @@ test('魔物: ふつうの 魔物は 柱の 明かりの 中だけ・大ミミ�
 });
 
 // ───────────── 通し ─────────────
-test('通し: 第1幕を クリアした セーブから くぼ地・鉱山・たてあな・大地の下・村・やしき・大王・同じ テーブル・船着き場まで（かりの 戦い）', { timeout: 300000 }, async () => {
+test('通し: 第1幕を クリアした セーブから 窪地・鉱山・たてあな・大地の下・村・やしき・大王・同じ テーブル・船着き場まで（かりの 戦い）', { timeout: 300000 }, async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9111), rateLimit: false });
   const { bot, c } = await act1Player(world, 'ソラ', 'c9_act1');
   const fought = [];

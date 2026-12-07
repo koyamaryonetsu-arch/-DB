@@ -87,9 +87,9 @@ const TREE = [
   ['wizard_student', '魔法学校の生徒', 1, ['schoolkid', 'mage']],
   ['harry', 'ハリーポッター', 2, ['wizard_student']],
   ['homeroom_3b', '3年B組の担任', 3, ['highschooler', 'civil_local']],
-  ['alchemist', 'れん金術師', 0],
-  ['state_alchemist', '国家れん金術師', 1, ['alchemist']],
-  ['fullmetal', 'はがねのれん金術師', 2, ['state_alchemist']],
+  ['alchemist', '錬金術師', 0],
+  ['state_alchemist', '国家錬金術師', 1, ['alchemist']],
+  ['fullmetal', '鋼の錬金術師', 2, ['state_alchemist']],
   ['sailor_soldier', '美少女戦士', 1, ['middleschooler', 'idol']],
   ['sailor_moon', 'セーラームーン', 2, ['sailor_soldier']],
 ];
@@ -98,13 +98,13 @@ const NEW = TREE.map(([id]) => id);
 const LEGEND_R66 = [...LEGEND_R66A_ORDER, ...LEGEND_R66B_ORDER, ...LEGEND_R66C_ORDER, ...LEGEND_R66D_ORDER];
 const SIG_NAMES = {
   magician: 'イリュージョン', kaito: '予告どおりにいただきます', kaito_kid: 'トランプじゅうの嵐', wizard_student: 'ステューピファイ', harry: '守護の呪文',
-  homeroom_3b: '愛のお説教', alchemist: '石の大男', state_alchemist: 'れん成大爆発', fullmetal: '大地のやり',
+  homeroom_3b: '愛のお説教', alchemist: '石の大男', state_alchemist: '錬成大爆発', fullmetal: '大地のやり',
   sailor_soldier: 'ムーン・ティアラ・アクション', sailor_moon: 'ムーン・プリンセス・ハレーション',
 };
 const NEW_DUAL = ['dt_tsukiyo', 'dt_reform', 'dt_moonlight', 'dt_hippogriff', 'dt_sotsugyou'];
 const NEW_HIRA = Object.keys(HIRA_R33_ABILITIES);
 // 小学校で 習わない 字（ひらがなに した）
-const BAD = /[怪盗錬銃晶換鹿刃]/;
+const BAD = { test: (s) => checkText(s).some((p) => p.kind === 'mix' || p.kind === 'hard') };
 const SCOPE = {
   enemy: /敵1体/, group: /同じ種類の敵/, enemies: /敵全体|敵にランダム/, ally: /仲間1人/, allies: /仲間全員/, self: /自分/, deadAlly: /仲間1人/,
 };
@@ -168,14 +168,14 @@ test('第33回の 職業: 職業の 木（id・名前・ランク・なる じ�
   assert.deepEqual(JOB_ORDER.slice(JOB_ORDER.indexOf('magician'), JOB_ORDER.indexOf('magician') + 2), ['magician', 'alchemist']);
   assert.equal(jobReqText('kaito'), '手品師Lv10＋スパイLv10');
   assert.equal(jobReqText('homeroom_3b'), '高校生Lv10＋地方公務員Lv10');
-  assert.equal(jobReqText('fullmetal'), '国家れん金術師Lv10');
+  assert.equal(jobReqText('fullmetal'), '国家錬金術師Lv10');
   const title = readFileSync(new URL('../public/js/client/ui/title.js', import.meta.url), 'utf8');
   for (const id of ['magician', 'alchemist']) assert.match(title, new RegExp(`${id}: '[^']+'`), `${id}: 作る 画面の ひとこと`);
   const services = readFileSync(new URL('../public/js/client/ui/services.js', import.meta.url), 'utf8');
   assert.ok(services.includes('${LEGEND_ORDER.length}こ'), '神殿の 伝説の 一覧（第66回から 数で 出す。LEGEND_ORDER に 入っていれば よい）');
 });
 
-test('第33回の 職業: なれる じゅんばん（手品師・れん金術師は はじめから・上級職・超級職・3年B組の担任）', () => {
+test('第33回の 職業: なれる じゅんばん（手品師・錬金術師は はじめから・上級職・超級職・3年B組の担任）', () => {
   for (const j of ['magician', 'alchemist']) {
     const c = newCharacter({ id: j, name: 'ケン', job: j });
     assert.equal(c.job, j, `${j} は はじめから えらべる`);
@@ -399,7 +399,7 @@ test('第33回の ひらめき技: 上級職より 上の 9つに 1つずつ（�
   assert.ok(!hiraRelated('hi_spiral', partyJobSet([{ job: 'warrior' }])));
 });
 
-test('第33回の ひらめき技は たたかいで 使えて、元の 技を 使いこむと ひらめく', () => {
+test('第33回の ひらめき技は たたかいで 使えて、元の 技を 使い込むと ひらめく', () => {
   let n = 0;
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
@@ -443,8 +443,8 @@ test('第33回の 合体技: 5こ（2人技4・3人技1。ぜんぶで 46こ）�
   assert.deepEqual(NEW_DUAL.map(dualSize), [2, 2, 2, 2, 3]);
   const ord = DUAL_ORDER.map(dualSize);
   assert.deepEqual(ord, [...ord].sort((a, b) => a - b));
-  assert.ok(pair('dt_tsukiyo', 'kaito_kid', 'meitantei') && pair('dt_tsukiyo', 'magician', 'shonen_tantei'), 'かいとう×探てい');
-  assert.ok(pair('dt_reform', 'fullmetal', 'setsubiya') && pair('dt_reform', 'alchemist', 'ryonetsu'), 'れん金×設備');
+  assert.ok(pair('dt_tsukiyo', 'kaito_kid', 'meitantei') && pair('dt_tsukiyo', 'magician', 'shonen_tantei'), 'かいとう×探偵');
+  assert.ok(pair('dt_reform', 'fullmetal', 'setsubiya') && pair('dt_reform', 'alchemist', 'ryonetsu'), '錬金×設備');
   assert.ok(pair('dt_moonlight', 'sailor_moon', 'idol') && pair('dt_moonlight', 'sailor_soldier', 'fruit_idol'), '美少女戦士×アイドル');
   assert.ok(pair('dt_hippogriff', 'harry', 'tamer') && pair('dt_hippogriff', 'wizard_student', 'monster_master'), '魔法学校×魔物使い');
   assert.ok(pair('dt_sotsugyou', 'homeroom_3b', 'schoolkid', 'highschooler', 'harry', 'sailor_moon'), '担任×学校の 子ども');
@@ -562,7 +562,7 @@ const svc = (bot, msg) => {
   return bot.msgs.filter((m) => m.t === 'svcRes').pop();
 };
 
-test('れん金がま: れん金術師の 系統が パーティーに いると、できあがるまでの 歩数が 半分', async () => {
+test('錬金がま: 錬金術師の 系統が パーティーに いると、できあがるまでの 歩数が 半分', async () => {
   // 第66回 D班: 伝説の職業の 真理のとびらをひらく者も
   assert.deepEqual(POT_FAST_JOBS, ['alchemist', 'state_alchemist', 'fullmetal', 'truth_gate']);
   assert.equal(POT_FAST_RATE, 2);
@@ -592,7 +592,7 @@ test('れん金がま: れん金術師の 系統が パーティーに いると
   p.supports.push({ key: 'x', kind: 'npc', char: { name: 'エド', job: 'fullmetal' } });
   assert.equal(potRate(o.world, o.bot.s), 2);
   alchemySteps(o.world, o.bot.s, 5);
-  assert.equal(o.c.alchemy.pot.left, full - 20, '仲間の はがねのれん金術師');
+  assert.equal(o.c.alchemy.pot.left, full - 20, '仲間の 鋼の錬金術師');
   // 魔物の 仲間（species）は 数えない
   p.supports.length = 0;
   p.supports.push({ key: 'y', kind: 'monster', char: { name: 'スラ', species: 'slime', job: 'alchemist' } });
@@ -645,7 +645,7 @@ test('転職の ひとこと: 新しい 職業は 2行目に ひとこと（は�
     textOk(s, j);
     assert.ok(s.length <= 24 && s.startsWith('「') && s.endsWith('」'), s);
   }
-  assert.equal(jobDoneText('ナナ', '手品師', [], 'magician'), 'ナナは手品師になった！\n「タネも仕かけもございません！」');
+  assert.equal(jobDoneText('ナナ', '手品師', [], 'magician'), 'ナナは手品師になった！\n「タネも仕掛けもございません！」');
   assert.equal(jobDoneText('ナナ', '戦士', [], 'warrior'), 'ナナは戦士になった！');
   assert.equal(jobDoneText('ナナ', '手品師', ['皮のたて'], 'magician'), 'ナナは手品師になった！\n（皮のたてを外した）');
   // サーバーの 返事

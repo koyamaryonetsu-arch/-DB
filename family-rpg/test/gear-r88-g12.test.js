@@ -159,14 +159,14 @@ test('G12: うさぎの スティックは 5だん（さいごは 伝説）・�
   assert.equal(REBIRTH[MOON_BROOCHES[1]].to, MOON_BROOCHES[2]);
   for (const id of MOON_BROOCHES.slice(0, 2)) {
     assert.equal(rebirthOf(id).at, 0);
-    assert.ok(canUpgrade(id, hero()), `${id}: かじ屋で きたえられる`);
+    assert.ok(canUpgrade(id, hero()), `${id}: 鍛冶屋で きたえられる`);
   }
   for (const id of [...MOON_STICKS.slice(1, 4), ...MOON_BROOCHES.slice(1)]) assert.equal(gachaBlock(id), 'rebirth', id);
   assert.equal(gachaBlock('r88_sm_stick5'), 'legend');
 });
 
 // ───────────── そろいと 聖はい ─────────────
-test('G12: 変身ペンは 4人で 1本ずつ つけると みんなの 攻撃魔力+12。タリスマンは 3つで しょう号', () => {
+test('G12: 変身ペンは 4人で 1本ずつ つけると みんなの 攻撃魔力+12。タリスマンは 3つで 称号', () => {
   const pens = GEAR_SETS.henshin_pen.items;
   assert.equal(pens.length, 4);
   for (const sid of ['henshin_pen', 'talisman']) for (const id of GEAR_SETS[sid].items) assert.equal(ITEMS[id].set, sid, id);
@@ -183,7 +183,7 @@ test('G12: 変身ペンは 4人で 1本ずつ つけると みんなの 攻撃�
   assert.ok(setTitles(c).some((t) => t.title === 'タリスマンの守り手'));
 });
 
-test('G12: 聖はい … タリスマン 3つを 持って 水しょうの台へ（タリスマンは のこる。持って いる 間は もう もらえない）', async () => {
+test('G12: 聖はい … タリスマン 3つを 持って 水晶の台へ（タリスマンは のこる。持って いる 間は もう もらえない）', async () => {
   const m = MAPS[GRAIL_ALTAR.map];
   const n = m.npcs.find((x) => x.id === 'r88_grail_altar');
   assert.ok(n && n.x === GRAIL_ALTAR.x && n.y === GRAIL_ALTAR.y);
@@ -290,7 +290,7 @@ test('G12: 試練の ごほうび（ドラえもん → ひらりマント・セ
 });
 
 // ───────────── セーブと 引っこし ─────────────
-test('G12: セーブと 引っこしコード（ライバル・品・きたえた スティック）', () => {
+test('G12: セーブと 引っ越しコード（ライバル・品・きたえた スティック）', () => {
   const c = hero('sailor_moon');
   c.rivals = { sm_outer: 1, dr_dora: 1 };
   for (const id of [...TALISMANS, HOLY_GRAIL, 'r88_dr_moshimo']) addItem(c, id, 1);

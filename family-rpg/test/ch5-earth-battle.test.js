@@ -256,7 +256,7 @@ test('みんなが くれる 品（GATHER_GIFTS）: ネフィ・サラ・バル�
   assert.ok(ITEMS[GATHER_GIFTS.mira].bonus.heal > ITEMS.et_spring_staff.bonus.heal);
 });
 
-test('れん金: この 章の 素材（大地の根・大地の光石）の レシピ 3つ。★4（迷宮の 宝箱）→ ★5', () => {
+test('錬金: この 章の 素材（大地の根・大地の光石）の レシピ 3つ。★4（迷宮の 宝箱）→ ★5', () => {
   assert.equal(EARTH_RECIPES.length, 3);
   for (const r of EARTH_RECIPES) {
     assert.ok(RECIPES.includes(r), r.id);
@@ -271,7 +271,7 @@ test('れん金: この 章の 素材（大地の根・大地の光石）の レ
     assert.equal(starsOf(r.out), 5, r.out);
     const k = ITEMS[r.out].type === 'weapon' ? 'atk' : 'def';
     assert.ok(ITEMS[r.out][k] > ITEMS[from][k], r.id);
-    assert.equal(rareWhereText(r.out), 'れん金でしか作れない');
+    assert.equal(rareWhereText(r.out), '錬金でしか作れない');
   }
 });
 
@@ -308,7 +308,7 @@ test('天空のきょ兵: 天空のまもり兵 × 物質系の S ＋ 大地の�
 });
 
 // ───────────── たたかい: 地われ・手をのばす ─────────────
-test('地われ: 1人が 落ちる（動けない・回復を 受けられない・ならんで いた 行動も なし）。がめんへ（status rift・trap）', () => {
+test('地割れ: 1人が 落ちる（動けない・回復を 受けられない・ならんで いた 行動も なし）。がめんへ（status rift・trap）', () => {
   const { b, m, a } = battle({ seed: 7 });
   const t = a[1];
   t.queued = true;
@@ -319,7 +319,7 @@ test('地われ: 1人が 落ちる（動けない・回復を 受けられない
   const x = who[0];
   assert.ok(x.status.rift && x.status.rift.kind === 'rift' && x.status.rift.turns === 3);
   assert.ok(!b.queue.some((q) => q.id === x.id) && !x.queued && !x.ready);
-  assert.ok(ev.n1Trap && ev.n1Trap.who === x.id && has(ev, '地われに落ちてしまった'));
+  assert.ok(ev.n1Trap && ev.n1Trap.who === x.id && has(ev, '地割れに落ちてしまった'));
   assert.equal(pub(x).trap, 'rift');
   assert.ok(pub(x).status.includes('rift'));
   // 動けない（番が 来ても とばされる）
@@ -390,7 +390,7 @@ test('オートの 仲間: だれかが 落ちて いたら、回復の あと�
   }
 });
 
-test('かおのない影の「のみこむ」: 地われと おなじ（手をのばすで もどる）。のみこんだ 影が たおれると、中の 人は 出てくる', () => {
+test('かおのない影の「のみこむ」: 地割れと おなじ（手をのばすで もどる）。のみこんだ 影が たおれると、中の 人は 出てくる', () => {
   const { b, m, a } = battle({ seed: 12, enemies: ['faceless_shade', 'sky_guard'], boss: false });
   for (let i = 0; i < 20 && !trappedAllies(b).length; i++) act(b, m, { type: 'ability', id: SWALLOW, target: a[i % 4].id });
   const x = trappedAllies(b)[0];
@@ -409,7 +409,7 @@ test('かおのない影の「のみこむ」: 地われと おなじ（手を�
 });
 
 // ───────────── たたかい: かげぶんしん・ひとりぼっちの合体技 ─────────────
-test('かげぶんしん: 影（ノクトの分身）が 2体。そろって ノクトが 1回 動くと かならず 前ぶれ → 次の 番に ひとりぼっちの合体技（大技）', () => {
+test('かげぶんしん: 影（ノクトの分身）が 2体。そろって ノクトが 1回 動くと かならず 前触れ → 次の 番に ひとりぼっちの合体技（大技）', () => {
   const { b, m } = battle({ seed: 13 });
   m.n1Acts = 0;
   const ev = act(b, m, { type: 'ability', id: CLONES });
@@ -457,7 +457,7 @@ test('ひとりぼっちの合体技: みんなに 大きい（身を 守ると 
   assert.ok(ev2.n1Break && has(ev2, '合体技は出せなかった'));
 });
 
-test('前ぶれの 間に 影を 1体 たおすと、かまえが くずれる（合体技は 出ない・ノクトの ゲージは 0 から・守備力が 下がる）', () => {
+test('前触れの 間に 影を 1体 たおすと、かまえが くずれる（合体技は 出ない・ノクトの ゲージは 0 から・守備力が 下がる）', () => {
   const { b, m, a } = battle({ seed: 14 });
   act(b, m, { type: 'ability', id: CLONES });
   m.n1CloneAt = -5;
@@ -477,7 +477,7 @@ test('前ぶれの 間に 影を 1体 たおすと、かまえが くずれる�
   assert.notEqual(decideMonster(b, m).id, COMBO);
 });
 
-test('地われは 合体技の よやくの 組の 人を ねらい、組の みんなの 手を ひきはなす（よやくは こわれ、ゲージは 0 から）', () => {
+test('地割れは 合体技の よやくの 組の 人を ねらい、組の みんなの 手を ひきはなす（よやくは こわれ、ゲージは 0 から）', () => {
   const { b, m, a } = battle({ seed: 15 });
   for (const x of a) { x.ready = false; x.atb = 30; }
   a[0].ready = true;
@@ -619,7 +619,7 @@ test('根っこのこびと: 1回 動いた あとは よく にげる（たお�
 });
 
 // ───────────── 知っている 人・シミュレーション ─────────────
-test('知っている 人（knowsNocto1）: 前ぶれの 間は いちばん HPの 少ない 影を ねらう・間に 合わない 人は 身を 守る。ふつうの オートは かわらない', () => {
+test('知っている 人（knowsNocto1）: 前触れの 間は いちばん HPの 少ない 影を ねらう・間に 合わない 人は 身を 守る。ふつうの オートは かわらない', () => {
   const { b, m, a } = battle({ seed: 25 });
   act(b, m, { type: 'ability', id: CLONES });
   m.telegraph = COMBO;
@@ -757,7 +757,7 @@ test('絵: 戦いの 背景 3つ（根の島・大地の神殿・深い 階）�
   for (const a of Object.keys(EARTH_SFX)) assert.ok(own.includes(a), a);
 });
 
-test('がめん: 合体技の 前ぶれの 間だけ ノクトと 影の まわりに わ・おこった ダンゴムシの 目・地われの しるし・「手をのばす」の コマンド・バナー', () => {
+test('がめん: 合体技の 前触れの 間だけ ノクトと 影の まわりに わ・おこった ダンゴムシの 目・地割れの しるし・「手をのばす」の コマンド・バナー', () => {
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
   const nocto = { species: NOCTO1, alive: true, telegraph: false };
@@ -770,7 +770,7 @@ test('がめん: 合体技の 前ぶれの 間だけ ノクトと 影の まわ�
   assert.ok(draw({ species: NOCTO_CLONE, alive: true }) > 0, '影にも わ');
   assert.equal(draw({ species: 'earth_pillbug', alive: true }), 0);
   assert.ok(draw({ species: 'earth_pillbug', alive: true, anger: 1 }) > 0, '赤い 目');
-  assert.ok(draw({ species: 'v_red_earth_pillbug', alive: true, anger: 2 }) > 0, '色ちがいも');
+  assert.ok(draw({ species: 'v_red_earth_pillbug', alive: true, anger: 2 }) > 0, '色違いも');
   // 地われの しるし・コマンド
   const box = () => ({ box: { classList: { set: new Set(), toggle(k, on) { if (on) this.set.add(k); else this.set.delete(k); } }, dataset: {} } });
   const boxes = new Map([['a0', box()], ['a1', box()]]);
@@ -778,7 +778,7 @@ test('がめん: 合体技の 前ぶれの 間だけ ノクトと 影の まわ�
   const banners = [];
   const sc = { game: { audio: { sfx() {} } }, banner: (t, k) => banners.push([t, k]), c: new Map(allies.map((y) => [y.id, y])), fx: { play() {} }, allies: () => allies, statusBoxes: boxes, shake() {}, allyFx() {} };
   earthMarks(sc);
-  assert.ok(boxes.get('a1').box.classList.set.has('n1-trap') && boxes.get('a1').box.dataset.trap === '地われの中');
+  assert.ok(boxes.get('a1').box.classList.set.has('n1-trap') && boxes.get('a1').box.dataset.trap === '地割れの中');
   assert.ok(!boxes.get('a0').box.classList.set.has('n1-trap'));
   assert.deepEqual(trappedOthers(sc, allies[0]).map((y) => y.id), ['a1']);
   assert.equal(earthReachItem(sc, allies[0]).value, 'reach');

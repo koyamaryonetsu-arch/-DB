@@ -33,7 +33,7 @@ const want = (c) => repairChar(JSON.parse(JSON.stringify(c)));
 test('ちぢめる しくみ: どんな バイトでも もとに もどる（下じき あり・なし）', () => {
   const rng = makeRng(78);
   const rand = new Uint8Array(3000).map(() => Math.floor(rng.next() * 256));
-  const samples = [new Uint8Array(0), enc('a'), enc('ソラの引っこし🌟'), enc('ab'.repeat(5000)), rand, enc(JSON.stringify(typical))];
+  const samples = [new Uint8Array(0), enc('a'), enc('ソラの引っ越し🌟'), enc('ab'.repeat(5000)), rand, enc(JSON.stringify(typical))];
   for (const s of samples) {
     for (const p of [undefined, PRIME]) {
       const z = cmPack(s, p);
@@ -43,7 +43,7 @@ test('ちぢめる しくみ: どんな バイトでも もとに もどる（�
   }
 });
 
-test('ちぢめる しくみ: 決まった 答え（しくみを かえると 前の コードが 読めなく なる ので 見はる）', () => {
+test('ちぢめる しくみ: 決まった 答え（しくみを かえると 前の コードが 読めなく なる ので 見張る）', () => {
   // 下じきは ぜったいに かえない
   assert.equal(crc32(PRIME), 'b194c6f9');
   assert.equal(PRIME_5.length, 69965);
@@ -71,7 +71,7 @@ test('base64url: 英数字と - _ だけ。もどる', () => {
 });
 
 // ───────────── 2. きりの マップ ─────────────
-test('きりの マップ: まるの まん中だけに して、ぴったり もどる。もどらない 形は null', () => {
+test('きりの マップ: まるの 真ん中だけに して、ぴったり もどる。もどらない 形は null', () => {
   const rng = makeRng(5).next;
   let n = 0;
   for (const id of ['overworld', 'cave_b1', 'village']) {
@@ -109,7 +109,7 @@ test('KIZUNA-5 の 形: きりの マップ・行った 所が もとどおり�
   c.explored.no_such_map = 'AAAA';
   const s = JSON.parse(JSON.stringify(slimChar5(c)));
   assert.equal(s.explored.overworld, c.explored.overworld, 'そのまま');
-  assert.ok(Object.values(s.explored).some((v) => typeof v?.e === 'string'), 'まるの まん中の 形');
+  assert.ok(Object.values(s.explored).some((v) => typeof v?.e === 'string'), 'まるの 真ん中の 形');
   assert.ok(Array.isArray(s.visited));
   const back = unslimChar5(s);
   assert.deepEqual(back.explored, c.explored);
@@ -131,7 +131,7 @@ for (const [name, c] of [['ふつうの セーブ', typical], ['いちばん 大
 
 test('KIZUNA-5: アプリが 入れた 空白・改行・見えない 空白や、前の 文が あっても 読める', () => {
   const code = exportCode(typical);
-  const messy = `ユイの引っこしコードです\n${code.slice(0, 100)}\n  ${code.slice(100, 3000)}​${code.slice(3000)}\n`;
+  const messy = `ユイの引っ越しコードです\n${code.slice(0, 100)}\n  ${code.slice(100, 3000)}​${code.slice(3000)}\n`;
   const r = parseCode(messy);
   assert.equal(r.ok, true, r.reason);
   assert.equal(r.char.name, typical.name);
@@ -152,7 +152,7 @@ test('KIZUNA-5: 切れた コードは「とちゅうで切れています」・
     assert.match(r.reason, /こわれて|切れて/);
   }
   assert.equal(parseCode('KIZUNA-5-zz').ok, false);
-  assert.equal(parseCode('hello').reason, '引っこしコードではないみたい');
+  assert.equal(parseCode('hello').reason, '引っ越しコードではないみたい');
   assert.equal(parseCode('').ok, false);
   // うしろに 文が ついて いても（長さは コードの 中に ある）
   assert.equal(parseCode(`${code}\nよろしくね`).ok, true);
@@ -189,7 +189,7 @@ test('分けた コード: LINE の 1通に 入る 長さ。どの じゅんで�
   const other = splitCode(exportCode(biggest, 1));
   const mix = parseCode([parts[0], other[1]].join('\n'));
   assert.equal(mix.ok, false);
-  assert.match(mix.reason, /ちがう引っこしコード/);
+  assert.match(mix.reason, /ちがう引っ越しコード/);
   assert.equal(joinParts('KIZUNA-5-abc').none, true);
 });
 
@@ -218,7 +218,7 @@ test('前の コード（KIZUNA-1〜4）も 読める', () => {
 
 // ───────────── 6. 見はり ─────────────
 // 魔物・技・道具・マップを 足すと、データから 作る「いちばん 大きな セーブ」も 大きく なる。上限に 近づく 前に ここで 分かる
-test('見はり: ふつうの セーブは LINE の 1通に よゆうを もって 入る・いちばん 大きな セーブも 4通まで', { timeout: 120000 }, () => {
+test('見張り: ふつうの セーブは LINE の 1通に よゆうを もって 入る・いちばん 大きな セーブも 4通まで', { timeout: 120000 }, () => {
   const rows = [];
   for (const [name, c] of [['ふつう', typical], ['いちばん大きい', biggest]]) {
     const v5 = exportCode(c);
@@ -238,7 +238,7 @@ test('見はり: ふつうの セーブは LINE の 1通に よゆうを もっ�
 
 // 第88回: 作品の 品を たくさん 持った ふつうの セーブ（作品の 品 40こ〈ふくろ・預かり所。きたえた 物・そろいの 品〉・ガチャの 回数・
 //   ライバルに 勝った 記録・玉の 宝箱の 記録）も、1通（LINE_MAX）に 入る。作品の 品 1こで 8文字 ほど ふえる（docs/plan-r78-transfer.md）
-test('見はり: 作品の 品を たくさん 持った ふつうの セーブも 1通に 入る', { timeout: 120000 }, async () => {
+test('見張り: 作品の 品を たくさん 持った ふつうの セーブも 1通に 入る', { timeout: 120000 }, async () => {
   const c = await typicalWorkChar(41, 40);
   const base = exportCode(await typicalWorkChar(41, 0));
   const code = exportCode(c);
@@ -296,7 +296,7 @@ test('見本の ふつうの セーブ: ゲームに 品が ふえても 長さ�
 
 // 第90回 T3班: 仲間の 空の 入れ物（読む ときの repairChar が 同じ 形に もどす 物）を はぶく ように した。
 //   行って もどると、書き出す 前に 同じ 直しを かけた 物と まったく 同じ
-test('仲間の 空の 入れ物: 書き出し → 読みこみ → 直しで、書き出す 前に 直した 物と 同じ（ふつう・いちばん 大きい）', { timeout: 120000 }, () => {
+test('仲間の 空の 入れ物: 書き出し → 読み込み → 直しで、書き出す 前に 直した 物と 同じ（ふつう・いちばん 大きい）', { timeout: 120000 }, () => {
   for (const c of [typical, biggest]) {
     const before = repairChar(JSON.parse(JSON.stringify(c)));
     const r = parseCode(exportCode(before));

@@ -501,8 +501,8 @@ test('青い 火の 柱（6階）: a と b は となりあわない・あいだ
       return !isBlocked(m, x, y, (f) => f === '@fireA') && !isBlocked(m, x, y, (f) => f === '@fireB') && !A.has(`${x},${y}`) && !B.has(`${x},${y}`);
     });
     assert.ok(wait, `(${p.x},${p.y}) の となりに 待てる ゆか`);
-    assert.equal(effectiveTile(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), T.C8B_GEYSER, 'ふき出している 時は 通れない');
-    assert.ok(!isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireB' : '@fireA')), 'ふき出していない 時は 通れる');
+    assert.equal(effectiveTile(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), T.C8B_GEYSER, '吹き出している 時は 通れない');
+    assert.ok(!isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireB' : '@fireA')), '吹き出していない 時は 通れる');
     assert.equal(NOW(6).tiles[p.y * 32 + p.x], T.CLOUD_SEA, '今の がわは 通路が くずれている');
   }
   const start = { x: 1, y: 15 };
@@ -736,7 +736,7 @@ test('通しで: c8_jafar → トキネ → 千年前の ナギの村（カイ�
   assert.deepEqual(f2, ['c8_hades']);
   assert.ok(c.flags[WIN8B] && c.flags[CALM8B] && c.flags[C8B.hades], 'c8_hades');
   assert.equal(c.objective, C8B_OBJ.hades);
-  for (const t of ['まっ赤', 'いかりの心', '黒い星のかけら', '持ち主のところへ', '約束だぜ', '第8章　第2幕クリア！', '今のほしみの丘で、待っているわね']) assert.ok(said(bot, t), t);
+  for (const t of ['真っ赤', 'いかりの心', '黒い星のかけら', '持ち主のところへ', '約束だぜ', '第8章　第2幕クリア！', '今のほしみの丘で、待っているわね']) assert.ok(said(bot, t), t);
   assert.ok(!c.guests.includes('kai8'), 'カイは 村に のこる');
   assert.equal(bot.s.map, SEA, 'さいごは ナギの村の 浜');
   assert.ok(MAPS[SEA].npcs.some((n) => n.id === 'c8b_miko_back' && condOk(n.show, (f) => !!c.flags[f])), 'みこが ほこらに もどった');

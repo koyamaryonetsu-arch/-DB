@@ -227,7 +227,7 @@ test('神殿の 宝箱（RUIN_TREASURE）: 1〜7階に 1〜2こ・そこだけ�
   assert.equal(rarityOf('tenku_sword'), 4);
 });
 
-test('空の レア: 雲の上の 魔物は まれに（500体に 1体）地方 6 の レア装備。れん金の レシピ 3つ（この章の 素材）', () => {
+test('空の レア: 雲の上の 魔物は まれに（500体に 1体）地方 6 の レア装備。錬金の レシピ 3つ（この章の 素材）', () => {
   const sky = regionRareList('cloud_sheep');
   assert.deepEqual(sky.slice().sort(), ['hayate_sword', 'nimbus_broom', 'wing_sandals']);
   for (const id of sky) assert.ok(rarityOf(id) >= 2 && ITEMS[id].region === 6, id);
@@ -336,7 +336,7 @@ test('土はこび: しっぽは 体と 頭の キズを ふさぐ（さいだ�
   assert.equal((ev3.results || []).find((r) => r.id === body2.id).heal, Math.round(body2.maxHp * 0.06));
 });
 
-test('前ぶれ: 頭は「大あごを大きく開けた」→ 次の 番に 大地のみこみ（みんな。身を 守ると 半分）。体・しっぽも 前ぶれの ある 大技', () => {
+test('前触れ: 頭は「大あごを大きく開けた」→ 次の 番に 大地のみこみ（みんな。身を 守ると 半分）。体・しっぽも 前触れの ある 大技', () => {
   const { b, head, w, p } = battle({ seed: 11 });
   const ev = act(b, head, { type: 'ability', id: 'm_gaia_maw' });
   assert.equal(head.telegraph, 'm_gaia_devour');

@@ -350,7 +350,7 @@ test('台本の きまり: 第1部・第2部の ひみつ・カイ・ソリト�
   assert.ok(text.includes('ごきげんよう') && text.includes('…負けました。\\n星の音は、あなたがたに。'), 'かいとうの せりふ（設計の とおり）');
 });
 
-test('閉じた 幕（PART3_C10B_OPEN）: くぼ地で 音さを 鳴らしても 始まらない・第1幕 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
+test('閉じた 幕（PART3_C10B_OPEN）: 窪地で 音さを 鳴らしても 始まらない・第1幕 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
   const a1 = flagsOf(...UPTO('c10_act1'));
   const closed = c10bScripts(c10bTitleSteps, false);
   assert.deepEqual(closed.c10b_fork_event(ctx(a1)), []);
@@ -398,7 +398,7 @@ test('目標は 2行（青・白）: 片方 終えたら のこりの 1行・2�
   assert.ok(CH10B_OBJECTIVE_TALK[C10B_OBJ.white0].kind.includes('夜まで休む'));
 });
 
-test('前の 章を 遊んで いる 人を こわさない: 白銀の湖・水鏡の広間・いかだ乗り場・くぼ地に 足したのは フラグで 出る 物だけ', () => {
+test('前の 章を 遊んで いる 人を こわさない: 白銀の湖・水鏡の広間・いかだ乗り場・窪地に 足したのは フラグで 出る 物だけ', () => {
   openAct();
   const none = () => false;
   const night = (f) => f === '@night';
@@ -410,7 +410,7 @@ test('前の 章を 遊んで いる 人を こわさない: 白銀の湖・水�
     for (const w of lake.warps.filter((v) => [`${S.x},${S.y}`, `${SH.x},${SH.y}`].includes(`${v.x},${v.y}`))) assert.ok(!condOk(w.show, has), 'ワープも 動かない');
   }
   assert.equal(effectiveTile(lake, S.x, S.y, (f) => f === 'c10b_start' || f === '@night' || f === NIGHT_STAIRS_FLAG), T.C10B_LIGHTSTAIRS, '夜と フラグで 光の 階段');
-  assert.ok(lake.npcs.filter((n) => n.id.startsWith('c10b')).every((n) => !condOk(n.show, night)), '立てふだは フラグの ない 人には 出ない');
+  assert.ok(lake.npcs.filter((n) => n.id.startsWith('c10b')).every((n) => !condOk(n.show, night)), '立て札は フラグの ない 人には 出ない');
   // 小島の 宝箱・湖の 岩は 今の まま
   assert.ok(lake.chests.some((c) => c.id === 'n_lake' && c.x === 24 && c.y === 60), '小島の 宝箱');
   assert.equal(lake.tiles[59 * lake.w + 25], T.SNOW);
@@ -466,7 +466,7 @@ test('水の 高さ: 3つの 高さ × ぜんぶの マスから、入口か 鐘
   assert.deepEqual([0, 1, 2].map((L) => map.warps.some((w) => w.x === D.x && w.y === D.y && condOk(w.show, waterHas(L)))), [false, true, false]);
   // 高い 岸からは 飛びこめる（下からは 上れない）
   assert.ok(!r[1].has(`${D.x},${D.y}`), '中の 時、下からは 高い 岸に 上れない');
-  assert.ok(blueReach(1, { x: 24, y: 4 }).has(`${D.to.x},${D.to.y}`), '中の 時、高い 岸から 水へ 飛びこめる');
+  assert.ok(blueReach(1, { x: 24, y: 4 }).has(`${D.to.x},${D.to.y}`), '中の 時、高い 岸から 水へ 飛び込める');
   // うずは 白の 音で こおる（おまけ）
   const W = BLUE1_POS.whirl[0];
   assert.equal(effectiveTile(map, W.x, W.y, waterHas(1)), T.C10B_WHIRL);
@@ -509,7 +509,7 @@ test('サーバー: 水の 高さは パーティーで 同じ・階に 入る�
   assert.ok(!world.c10bWater.has(B.bot.s.partyId) || waterOf10b(world, B.bot.s) === 1);
 });
 
-test('こっそり: 見はりの 見る マス・ひとりで ぜんぶ とける（入口 → 階段・宝箱・レバー・おまけ）・部屋の 入口は 見られて いない', () => {
+test('こっそり: 見張りの 見る マス・ひとりで ぜんぶ とける（入口 → 階段・宝箱・レバー・おまけ）・部屋の 入口は 見られて いない', () => {
   for (const id of C10B_SNEAK_MAPS) {
     const map = MAPS[id];
     for (const o of map.c10bOwls) {
@@ -541,14 +541,14 @@ test('こっそり: 見はりの 見る マス・ひとりで ぜんぶ とけ�
   // 見はりの 見る マスは 「何もしないと 通れない」所が ある（遊びに なって いる）
   const free1 = sneakPath(C10B_MAP.white1, s1, at(WHITE1_POS.down), { asleep: true });
   const real1 = sneakPath(C10B_MAP.white1, s1, at(WHITE1_POS.down));
-  assert.ok(real1.length > free1.length, `見はりが いると 遠回りか 待ち（${free1.length} → ${real1.length}）`);
+  assert.ok(real1.length > free1.length, `見張りが いると 遠回りか 待ち（${free1.length} → ${real1.length}）`);
   const s2b = { x: WHITE2_POS.up.x, y: WHITE2_POS.up.y - 1 };
   const free2 = sneakPath(C10B_MAP.white2, s2b, at(WHITE2_POS.down), { asleep: true });
   const real2 = sneakPath(C10B_MAP.white2, s2b, at(WHITE2_POS.down));
   assert.ok(real2.length > free2.length, `白 2 も（${free2.length} → ${real2.length}）`);
 });
 
-test('サーバー: 見つかると 部屋の 入口へ（見はりの 戦い）・うすい 氷 3回で けものが 起きる・3回で 見はりが へる・レバー・家族は べつ・回線が 切れた 時', async () => {
+test('サーバー: 見つかると 部屋の 入口へ（見張りの 戦い）・うすい 氷 3回で けものが 起きる・3回で 見張りが へる・レバー・家族は べつ・回線が 切れた 時', async () => {
   const world = fixedWorld(9512);
   const A = await act1Player(world, 'ソラ');
   const B = await act1Player(world, 'ミナ', 'mage');
@@ -565,7 +565,7 @@ test('サーバー: 見つかると 部屋の 入口へ（見はりの 戦い）
   A.bot.s.c10bSn = { map: map.id, steps: 0, noise: 0, last: [vx, vy + 1] };
   await stepOn(A.bot, vx, vy, { fought, bots: [B.bot] });
   assert.ok(said(A.bot, '見つかった'), '見つかった');
-  assert.ok(fought.includes(C10B_BATTLE.watch[0]), '見はりの 戦い');
+  assert.ok(fought.includes(C10B_BATTLE.watch[0]), '見張りの 戦い');
   assert.deepEqual([Math.floor(A.bot.s.x), Math.floor(A.bot.s.y)], [R0.ent.x, R0.ent.y], '部屋の 入口へ');
   assert.equal(caughtOf10b(world, A.bot.s), 1);
   assert.equal(caughtOf10b(world, B.bot.s), 0, 'ミナは その まま');
@@ -576,7 +576,7 @@ test('サーバー: 見つかると 部屋の 入口へ（見はりの 戦い）
     await stepOn(A.bot, vx, vy, { fought, bots: [B.bot] });
   }
   assert.equal(caughtOf10b(world, A.bot.s), 3);
-  assert.ok(said(A.bot, 'どこかへ、とんでいった'), '見はりが へった');
+  assert.ok(said(A.bot, 'どこかへ、とんでいった'), '見張りが へった');
   assert.ok(activeOwls10b(map, 3).length < map.c10bOwls.length);
   // うすい 氷 3回で けものが 起きる
   const W1 = WHITE1_POS;
@@ -604,7 +604,7 @@ test('サーバー: 見つかると 部屋の 入口へ（見はりの 戦い）
   A.bot.choice = 0;
   await examine(A.bot, W1.lever.x, W1.lever.y, { fought, bots: [B.bot] });
   assert.ok(said(A.bot, 'ねむった'));
-  assert.ok(c10bSnap(world, B.bot.s).sl, 'ミナの 見はりも ねむった');
+  assert.ok(c10bSnap(world, B.bot.s).sl, 'ミナの 見張りも ねむった');
   // 回線が 切れて もどった 時は その 部屋の 入口（場所を 見る だけ）
   const { c10bOnPlay } = await import('../public/js/shared/world/c10b-steps.js');
   const s = { map: map.id, x: 20.5, y: 12.5 };
@@ -616,7 +616,7 @@ test('サーバー: 見つかると 部屋の 入口へ（見はりの 戦い）
 });
 
 for (const order of ['blue', 'white']) {
-  test(`通し（ひとり・${order === 'blue' ? '青 → 白' : '白 → 青'}）: くぼ地 → ${order === 'blue' ? '水鏡の うら → 氷の 下' : '氷の 下 → 水鏡の うら'} → おまけ → 近道 → 台に 置く（c10_act2）`, async () => {
+  test(`通し（ひとり・${order === 'blue' ? '青 → 白' : '白 → 青'}）: 窪地 → ${order === 'blue' ? '水鏡の うら → 氷の 下' : '氷の 下 → 水鏡の うら'} → おまけ → 近道 → 台に 置く（c10_act2）`, async () => {
     const world = fixedWorld(order === 'blue' ? 9513 : 9514);
     world.c10bTestNight = (s) => setNight(world, s);
     const { bot, c } = await act1Player(world, 'ソラ');
@@ -692,14 +692,14 @@ for (const order of ['blue', 'white']) {
     await talkTo(bot, 'c9a_crater', 'c9c_ped6', 0, opts);
     assert.ok(c.flags[C10B.act2], '幕の クリア');
     assert.ok(!c.flags[C10B_PED.so] && !c.flags[C10B_PED.la], '小さな フラグは 消す');
-    assert.ok(said(bot, 'もっと、光りなさい'), 'スピカの 記おく');
+    assert.ok(said(bot, 'もっと、光りなさい'), 'スピカの 記憶');
     assert.ok(said(bot, '…あと、2つ。'), '少年');
     assert.equal(c.objective, C10B_OBJ.act2);
     assert.ok(!C10B_MAP_IDS.some((id) => c.explored?.[id]), '「行った 所」は 取らない');
   });
 }
 
-test('家族 2人: 青と 白に 分かれて 同時に（それぞれ 自分の 物語）・水と 見はりは 人ごと（パーティーごと）', async () => {
+test('家族 2人: 青と 白に 分かれて 同時に（それぞれ 自分の 物語）・水と 見張りは 人ごと（パーティーごと）', async () => {
   const world = fixedWorld(9515);
   world.c10bTestNight = (s) => setNight(world, s);
   const A = await act1Player(world, 'ソラ');

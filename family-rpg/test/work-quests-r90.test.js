@@ -129,7 +129,7 @@ test('しくみ: 3つの 新しい たのまれごと（新しい 流れの 職�
   assert.ok(shows('fq_glow_lit', lit) && !shows('fq_glow_fire', lit), 'ともった あとは 1つだけ');
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 36 の 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・はり紙と 同じ・入手先', () => {
+test('ごほうび: 第64回の きまり（★5の アクセサリーは 36 の 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ・入手先', () => {
   const accs = WORK8_QUESTS.filter((x) => x.reward.item);
   assert.deepEqual(accs.map((x) => x.id), ['kids'], '★5は 36 の 1つだけ');
   const sum = (b) => Object.values(b).reduce((s, v) => s + v, 0);
@@ -284,7 +284,7 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
 });
 
 // ───── お仕事いらい板: 38まい・7ページ ─────
-test('お仕事いらい板: c9_starfall の 前は 35まい（6ページ）・あとは 38まい（7ページ。7ページ目は 37・38 の 2まい）。7ページ目の はり紙を 読んで 受けると 地図に しるし', async () => {
+test('お仕事いらい板: c9_starfall の 前は 35まい（6ページ）・あとは 38まい（7ページ。7ページ目は 37・38 の 2まい）。7ページ目の 張り紙を 読んで 受けると 地図に しるし', async () => {
   const before = { flag: (k) => BEFORE.includes(k) };
   const after = { flag: (k) => OPEN.includes(k) };
   assert.equal(boardList(before).length, 35);
@@ -300,7 +300,7 @@ test('お仕事いらい板: c9_starfall の 前は 35まい（6ページ）・�
   // 1→…→6ページ（つぎ 6 を 5回）→ 6ページ目の つぎ（6）→ 7ページ目の 2まい目（道。1）→ 読む →「うける？」はい（0）→ 7ページ目に もどる → やめる（3）
   const msgs = await talkTo(bot, 'fq_board', [6, 6, 6, 6, 6, 6, 1, 0, 3]);
   const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.ok(said(msgs, /はり紙は38まい/));
+  assert.ok(said(msgs, /張り紙は38まい/));
   assert.match(menus[5][1], /6\/7ページ/);
   assert.deepEqual(menus[5][2], [...FAMILY_QUESTS.slice(30, 36).map((x) => x.name), 'つぎのページへ', '前のページへ', 'やめる']);
   assert.match(menus[6][1], /7\/7ページ/);
@@ -312,7 +312,7 @@ test('お仕事いらい板: c9_starfall の 前は 35まい（6ページ）・�
   assert.match(menus[8][1], /7\/7ページ/, '読んだら 7ページ目に もどる');
   assert.equal(menus[8][2][1], `${qd.name}（受けている）`);
   const pop = menus[7].find((v) => v && typeof v === 'object' && !Array.isArray(v) && v.paper);
-  assert.ok(pop && pop.name === qd.name && pop.paper === qd.paper && pop.jobs.includes('太公望') && pop.gold === qd.reward.gold, '大きな はり紙');
+  assert.ok(pop && pop.name === qd.name && pop.paper === qd.paper && pop.jobs.includes('太公望') && pop.gold === qd.reward.gold, '大きな 張り紙');
   const e = q(c, qd.name);
   assert.ok(e && e.who === qd.npc && /ガンテに会おう/.test(e.text) && e.hint.includes(qd.where), 'クエストの 画面');
   assert.ok(marked(), '受けたら 地図に しるし');

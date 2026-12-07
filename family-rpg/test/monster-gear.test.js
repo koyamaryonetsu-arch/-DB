@@ -83,7 +83,7 @@ test('装備: しゅぞくの けいで きまり、しゅぞくごとに うわ
   // ドラゴン: 武器は ツメ だけ。よろい・かぶとは よい
   assert.ok(canEquipMonster('great_dragon', 'iron_claw') && canEquipMonster('great_dragon', 'iron_armor') && canEquipMonster('great_dragon', 'iron_helm'));
   assert.ok(!canEquipMonster('great_dragon', 'iron_sword') && !canEquipMonster('great_dragon', 'iron_shield'));
-  assert.ok(!canEquipMonster('sea_serpent', 'iron_claw'), '海へびは 武器を もたない');
+  assert.ok(!canEquipMonster('sea_serpent', 'iron_claw'), '海蛇は 武器を もたない');
   // 虎は ツメと 道着・かぶと
   assert.ok(canEquipMonster('ikazuchi_tiger', 'shark_fang') && canEquipMonster('ikazuchi_tiger', 'wave_gi') && canEquipMonster('ikazuchi_tiger', 'iron_helm'));
   // うわがき: キングぷるりんは 頭に 何も つけない

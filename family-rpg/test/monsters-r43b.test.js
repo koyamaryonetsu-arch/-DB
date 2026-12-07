@@ -69,7 +69,7 @@ test('きまり: 親1ぴきあたり 4つ・あわせて 8つ', () => {
   assert.equal(BREED_INHERIT_TOTAL, 8);
 });
 
-test('受けつげる 技: 親ごとの 2つの 列。両方の 親が 知っている 技は A の 列に 1つだけ・子が 自分で 覚える 技・おうぎは 出さない', { timeout: 60000 }, async () => {
+test('受け継げる 技: 親ごとの 2つの 列。両方の 親が 知っている 技は A の 列に 1つだけ・子が 自分で 覚える 技・おうぎは 出さない', { timeout: 60000 }, async () => {
   const { A, B, child, ia, ib } = await parents();
   const sk = inheritableSkills(A, B, child);
   assert.ok(Array.isArray(sk.a) && Array.isArray(sk.b));
@@ -113,7 +113,7 @@ test('配合の まえの じょうほう: 2つの 列・おまかせ・親の �
   assert.equal(pv.auto.b.length, 4);
 });
 
-test('配合: { a, b } で 4＋4（8つ）受けつぐ。多すぎる ぶんは 親ごとに 4つまで。受けついだ 技は 子の 技（次の 配合でも 受けつげる）', { timeout: 60000 }, async () => {
+test('配合: { a, b } で 4＋4（8つ）受け継ぐ。多すぎる ぶんは 親ごとに 4つまで。受け継いだ 技は 子の 技（次の 配合でも 受け継げる）', { timeout: 60000 }, async () => {
   const { world, bot, c, A, B } = await parents();
   const pv = breedPreview(c, A.key, B.key);
   const want = { a: pv.skills.a.slice(0, 6), b: pv.skills.b.slice(0, 6) };
@@ -128,7 +128,7 @@ test('配合: { a, b } で 4＋4（8つ）受けつぐ。多すぎる ぶんは 
   gainExp(kid.char, expForLevel(12) - kid.char.exp);
   const other = addMonsterCompanion(world, bot.s, 'koumorin', 12);
   const sk = inheritableSkills(kid, companion(c, other.key));
-  for (const id of kid.char.inherit) assert.ok(sk.a.includes(id), `${id} を また 受けつげる`);
+  for (const id of kid.char.inherit) assert.ok(sk.a.includes(id), `${id} を また 受け継げる`);
 });
 
 test('配合: 前の 平らな ならびも 受ける（どちらの 親の 技かで わけて、親ごとに 4つまで）', { timeout: 60000 }, async () => {

@@ -44,7 +44,7 @@ function fight(chars, enemies = ['pururin', 'pururin', 'rockman'], seed = 88, bo
   return b;
 }
 
-test('G18: 品の 数（はなかっぱ 11・おしり探てい 10・暴れんぼう将軍 7・3年B組 7）。作品・読みがな・名前が かぶらない', () => {
+test('G18: 品の 数（はなかっぱ 11・おしり探偵 10・暴れん坊将軍 7・3年B組 7）。作品・読みがな・名前が かぶらない', () => {
   const want = { hanakappa: 11, oshiri: 10, abarenbo: 7, class3b: 7 };
   for (const [w, n] of Object.entries(want)) assert.equal(ids(w).length, n, w);
   assert.equal(Object.keys(ITEMS_R88_KIDS).length, 21);
@@ -77,7 +77,7 @@ test('G18: 品の 数（はなかっぱ 11・おしり探てい 10・暴れん�
   assert.ok(names.includes('ムキムキにんにく') && names.includes('かいとうUのマント') && names.includes('3年B組の出席ぼ'));
 });
 
-test('G18: 今 ある 品（カッパのお皿・熱血先生のジャージ・指し棒）は 作品の 品として 数える。チョークは 鋼のれん金術師の まま', () => {
+test('G18: 今 ある 品（カッパのお皿・熱血先生のジャージ・指し棒）は 作品の 品として 数える。チョークは 鋼の錬金術師の まま', () => {
   const want = { kappa_sara: 'hanakappa', nekketsu_jersey: 'class3b', pointer_stick: 'class3b' };
   for (const [id, w] of Object.entries(want)) {
     assert.equal(ITEMS[id].work, w, id);
@@ -130,14 +130,14 @@ test('G18: 頭のつぼみ（はなかっぱの 試練の ごほうび）→ 3�
   assert.ok(w.bonus.heal >= 60 && w.fx.some((f) => f.k === 'regen' && f.v >= 8));
 });
 
-test('G18: 名探ていのスーツの「使う」… しつれい、こかせていただきます（1グループを ねむらせる・1回・MPなし）。えんしゅつ', () => {
+test('G18: 名探偵のスーツの「使う」… しつれい、こかせていただきます（1グループを ねむらせる・1回・MPなし）。えんしゅつ', () => {
   const it = ITEMS.r88_os_suit;
   const a = ABILITIES[it.use.ability];
   assert.equal(a.target, 'group');
   assert.equal(a.effect.status, 'sleep');
   assert.ok(a.hidden && a.mp === 0 && !a.job);
   assert.equal(a.anim, 'r88_oshiri');
-  assert.notEqual(a.name, ABILITIES.oshiri_tantei_sig.name, 'おしり探ていの 技とは べつの 名前');
+  assert.notEqual(a.name, ABILITIES.oshiri_tantei_sig.name, 'おしり探偵の 技とは べつの 名前');
   assert.ok(canEquipChar(hero('oshiri_tantei'), 'r88_os_suit'));
   const c = hero('oshiri_tantei');
   c.equip.armor = 'r88_os_suit';
@@ -176,7 +176,7 @@ test('G18: 将軍の名刀は マヒの力（みねうち）・め組のまと�
   assert.ok(canEquipChar(hero('oshiri_tantei'), 'r88_os_stick'));
 });
 
-test('G18: とびら 2まい（はなかっぱ・おしり探てい／暴れんぼう将軍・3年B組。2作品の 品の 合計で 開く）と ライバル', () => {
+test('G18: とびら 2まい（はなかっぱ・おしり探偵／暴れん坊将軍・3年B組。2作品の 品の 合計で 開く）と ライバル', () => {
   const dk = RIVAL_DOORS.find((d) => d.work === 'hanakappa');
   const dj = RIVAL_DOORS.find((d) => d.work === 'abarenbo');
   assert.ok(dk && dj);
@@ -193,8 +193,8 @@ test('G18: とびら 2まい（はなかっぱ・おしり探てい／暴れん�
   }
   const L = hallLayout();
   assert.ok(L.doors.some((d) => d.work === 'hanakappa') && L.doors.some((d) => d.work === 'abarenbo'));
-  assert.ok(MAPS.rival_hall.boards.some((b) => b.name === 'はなかっぱ・おしり探ていのとびら'));
-  assert.ok(MAPS.rival_hall.boards.some((b) => b.name === '暴れんぼう将軍・3年B組のとびら'));
+  assert.ok(MAPS.rival_hall.boards.some((b) => b.name === 'はなかっぱ・おしり探偵のとびら'));
+  assert.ok(MAPS.rival_hall.boards.some((b) => b.name === '暴れん坊将軍・3年B組のとびら'));
   // 2作品の 品の 合計で 開く（カッパのお皿〈今 ある 品〉＋ おはぎ ＋ スイートポテト ＝ 3）
   const c = hero();
   c.items = [{ id: 'kappa_sara', n: 1 }, { id: 'r88_hk_ohagi', n: 1 }];
@@ -202,8 +202,8 @@ test('G18: とびら 2まい（はなかっぱ・おしり探てい／暴れん�
   assert.equal(doorOpen(c, 'hanakappa'), false);
   c.items.push({ id: 'r88_os_potato', n: 1 });
   assert.equal(doorOpen(c, 'hanakappa'), true);
-  assert.equal(rivalPaper(c, 'hanakappa').workName, 'はなかっぱ・おしり探てい');
-  assert.ok(rivalTrack(c).items.some((x) => x.name === 'はなかっぱ・おしり探ていのとびら'));
+  assert.equal(rivalPaper(c, 'hanakappa').workName, 'はなかっぱ・おしり探偵');
+  assert.ok(rivalTrack(c).items.some((x) => x.name === 'はなかっぱ・おしり探偵のとびら'));
   const j = hero();
   j.items = [{ id: 'pointer_stick', n: 1 }, { id: 'nekketsu_jersey', n: 1 }, { id: 'r88_ab_kura', n: 1 }];
   assert.equal(doorOpen(j, 'abarenbo'), true);
@@ -256,7 +256,7 @@ test('G18: ガチャガチャ（4作品が ならぶ。ライバル・伝説・�
   }
 });
 
-test('G18: 試練の ごほうび（はなかっぱ → 頭のつぼみ・おしり探てい → しん士のステッキ・暴れんぼう将軍 → 白い着流し・3年B組の担任 → 3年B組の出席ぼ）と はじめの 品', () => {
+test('G18: 試練の ごほうび（はなかっぱ → 頭のつぼみ・おしり探偵 → 紳士のステッキ・暴れん坊将軍 → 白い着流し・3年B組の担任 → 3年B組の出席ぼ）と はじめの 品', () => {
   const want = { hanakappa: 'r88_hk_tsubomi', oshiri_tantei: 'r88_os_stick', abarenbo_shogun: 'r88_ab_kinagashi', homeroom_3b: 'r88_3b_shusseki' };
   for (const [job, id] of Object.entries(want)) {
     assert.ok(JOBS[job], job);

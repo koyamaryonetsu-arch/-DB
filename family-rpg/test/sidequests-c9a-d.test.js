@@ -188,7 +188,7 @@ test('クエストの 画面・地図の しるし・困っている人（c9_sta
   const T = (s, id) => s.tracks.find((t) => t.id === id);
   const sOpen = shioriOf({ ...none, level: 96, job: 'warrior', jobs: {} });
   const sBefore = shioriOf({ flags: Object.fromEntries(BEFORE.map((f) => [f, true])), items: [], keyItems: [], level: 96, job: 'warrior', jobs: {} });
-  assert.equal(T(sOpen, 'side').total, T(sBefore, 'side').total + 1, 'より道が 1つ ふえる');
+  assert.equal(T(sOpen, 'side').total, T(sBefore, 'side').total + 1, '寄り道が 1つ ふえる');
   assert.ok(T(sOpen, 'side').items.some((x) => x.name === QD.name) && !T(sBefore, 'side').items.some((x) => x.name === QD.name));
   assert.equal(T(sOpen, 'board').total, 38);
   assert.equal(T(sBefore, 'board').total, 35);

@@ -205,12 +205,12 @@ async function gateUntilWin(bot, g, { mode0 = 'auto', max = 6, fought = [], bots
     bot.choice = 1; // ヒントの あとは「あとにする」（おどり場で 目を 覚ました まま）
     await go(bot, G.front.x + 1, G.front.y, o);
     bot.choice = 0;
-    assert.ok(fought.filter((f) => f === id).length >= k + 1, `${id} を 本当に 戦った（通りぬけない）`);
+    assert.ok(fought.filter((f) => f === id).length >= k + 1, `${id} を 本当に 戦った（通り抜けない）`);
     const won = !!bot.s.char.flags[C10D_GATES[g - 1]];
     res.push(won ? 'win' : 'lose');
     if (won) return res;
     assert.equal(bot.s.map, G.map);
-    assert.deepEqual(at(bot), [G.landing.x, G.landing.y], `${id} に 負けて おどり場で 目を 覚ます`);
+    assert.deepEqual(at(bot), [G.landing.x, G.landing.y], `${id} に 負けて 踊り場で 目を 覚ます`);
     assert.ok(said(bot, BOSS_HINTS[id][0].slice(0, 6), v0), 'ノクトの ヒント');
   }
   return res;
@@ -231,7 +231,7 @@ async function mirrorUntilWin(bot, { mode0 = 'auto', max = 6, fought = [], bots 
     await walk(bot, 12, 13, o);
     await walk(bot, 12, 12, o);
     bot.choice = 0;
-    assert.ok(fought.filter((f) => f === id).length >= k + 1, `${id} を 本当に 戦った（通りぬけない）`);
+    assert.ok(fought.filter((f) => f === id).length >= k + 1, `${id} を 本当に 戦った（通り抜けない）`);
     const won = !!bot.s.char.flags[C10D.mirror];
     res.push(won ? 'win' : 'lose');
     if (won) return res;
@@ -255,7 +255,7 @@ test('幕が 開いて いる（PART3_C10D_OPEN）: 第3幕 クリアの 目標�
   // 第3章 第1幕が 開いた: 第2章 クリアの 目標は 第3章の 表（CH11_PROGRESS）の 1か所だけ。前の 文は 表から ぬいた（知らない 文に なり なおる）
   assert.equal(PART3_C11A_OPEN, true);
   assert.equal(act4ClearObjective(), C11A_START_OBJ);
-  assert.equal(C11A_START_OBJ, 'ながれ星のくぼ地で、ガンツと話そう');
+  assert.equal(C11A_START_OBJ, '流れ星の窪地で、ガンツと話そう');
   assert.equal(C10D_OBJ.act4, '第3部　第3章へ（続きはアップデートで！）');
   assert.ok(!CH10_PROGRESS.some(([, t]) => t === C10D_OBJ.act4), '前の 文は 第2章の 表に ない');
   assert.ok(!(C10D_OBJ.act4 in CH10_OBJECTIVE_TARGETS) && !(C10D_OBJ.act4 in CH10_OBJECTIVE_TALK));
@@ -263,7 +263,7 @@ test('幕が 開いて いる（PART3_C10D_OPEN）: 第3幕 クリアの 目標�
   assert.deepEqual([...CH10_PROGRESS, ...CH11_PROGRESS].filter(([k]) => k === C10D.act4), [[C10D.act4, C11A_START_OBJ]], '第2章 クリアの 目標');
 });
 
-test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 星の塔 → 星の 階段（はじめは 完全オートで 門に 負ける・3回 負けて いずみが わく）→ 門 4つ → ミラーレ（同じ）→ 星の橋 → 金の 台（c10_act4）。宝箱 6こ・いずみ 3しゅ・帰って もどる', { timeout: 1700000 }, async () => withOld(OLD10, async () => {
+test('通し（本当の 戦い・家族の 仲間 3人）: 窪地 → 星の塔 → 星の 階段（はじめは 完全オートで 門に 負ける・3回 負けて いずみが わく）→ 門 4つ → ミラーレ（同じ）→ 星の橋 → 金の 台（c10_act4）。宝箱 6こ・いずみ 3しゅ・帰って もどる', { timeout: 1700000 }, async () => withOld(OLD10, async () => {
   const world = fixedWorld(9921);
   const { bot, c } = await player(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
   const fought = [];
@@ -332,7 +332,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 星の
   assert.ok(c.flags[C10D.mirror] && c.flags[C10D.note] && c.keyItems.includes('note_do'), `ミラーレに 勝つ → 金の 音（${r5.join(',')}）`);
   assert.ok((sent.get(SONG) || 0) + (sent.get(TERU) || 0) + (sent.get('defend') || 0) > 0, 'スピカの 星のうた・てらす・防御を 送った');
   assert.ok((sent.get(NARASU) || 0) > 0, '「音を鳴らす」を 画面と 同じ 形で 送った');
-  assert.ok(said(bot, '女王さまに、お知らせせねば') && said(bot, 'さいごの、ひとふしまで'));
+  assert.ok(said(bot, '女王様に、お知らせせねば') && said(bot, 'さいごの、ひとふしまで'));
   assert.equal(c.objective, C10D_OBJ.hill);
   for (const id of C10D_CHEST_IDS) assert.ok(c.chests[id], `宝箱 ${id}`);
   // 光の 出口 → B1 星見の丘 → E くぼ地の 金の 台
@@ -350,7 +350,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 星の
   assert.equal(c.objective, C11A_START_OBJ);
   assert.equal(storyPlace(c).label, '第3部 第2章 第4幕');
   assert.ok(storyPlace(c).cleared);
-  assert.ok(C10D_SHOP_ADD.every((id) => SHOPS.c10d_crater.items.includes(id)), 'くぼ地の 武具屋に 品が ふえた');
+  assert.ok(C10D_SHOP_ADD.every((id) => SHOPS.c10d_crater.items.includes(id)), '窪地の 武具屋に 品が ふえた');
   assert.deepEqual(fought.filter((f) => f !== 'field').filter((f, i, a) => a.indexOf(f) === i), [...C10D_GATES.map((_, i) => C10D_BATTLE[`gate${i + 1}`]), C10D_BATTLE.mirror]);
   console.log('# family', log.join(' '), [...sent].map(([k, v]) => `${k}:${v}`).join(' '));
 }));

@@ -230,7 +230,7 @@ async function bossUntilWin(bot, which, first, again, { mode0 = 'know', max = 8,
     const v0 = bot.msgs.length;
     const o = { fought, bots, sent, realMode: (fid) => (fid === battle ? mode : 'know'), onBattle: seen };
     await (k === 0 ? first(o) : again(o));
-    assert.ok(fought.filter((f) => f === battle).length >= k + 1, `${battle} を 本当に 戦った（通りぬけない）`);
+    assert.ok(fought.filter((f) => f === battle).length >= k + 1, `${battle} を 本当に 戦った（通り抜けない）`);
     const won = !!bot.world.hasFlagFn(bot.s)(win);
     res.push(won ? 'win' : 'lose');
     if (!won && k === 0) { await tickN(bot.world, 40); await playReal(bot, R({ fought, bots, sent })); assert.ok(said(bot, BOSS_HINTS[battle][0].slice(0, 6), v0), 'ノクトの ヒント'); }
@@ -297,12 +297,12 @@ test('幕が 開いた: もう 第2幕を クリアした 人の セーブ（古
   gear([A.c], 'mecha', 123);
   const fought = [];
   await towerGo(A.bot)({ fought, sent: new Map() });
-  assert.ok(A.c.flags[C11C.start] && said(A.bot, '第3幕　はかりの回ろうと、ふたつの光'));
+  assert.ok(A.c.flags[C11C.start] && said(A.bot, '第3幕　はかりの回廊と、ふたつの光'));
   assert.ok(fought.includes(C11C_BATTLE.mecha), 'メカと 本当に 戦った');
   assert.equal(storyPlace(A.c).label, '第3部 第3章 第3幕');
 });
 
-test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の 前 → バラバラン3号（本当に）→ アルゴルが いっしょ → 回ろう（魔物）1〜3階・ひと休み → 隊長（はじめ 完全オートで 負け → ヒント → アルゴルにたのむ で 勝ち）→ c11_act3', async () => withOld(OLD11C, async () => {
+test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の 前 → バラバラン3号（本当に）→ アルゴルが いっしょ → 回廊（魔物）1〜3階・一休み → 隊長（はじめ 完全オートで 負け → ヒント → アルゴルにたのむ で 勝ち）→ c11_act3', async () => withOld(OLD11C, async () => {
   // 第111回 A班: 家族の 仲間（バッチリがんばれ）の 動きが かわって、前の たね（11301）では 人が「アルゴルにたのむ」を 送る 前に
   //   自動の 仲間が たのんで 勝った ので、たねを かえた（docs/plan-r111-tactics.md）
   const world = fixedWorld(11321);

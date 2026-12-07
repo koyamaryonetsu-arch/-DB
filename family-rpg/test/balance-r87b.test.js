@@ -113,7 +113,7 @@ function power(job, lv, rank) {
   return out;
 }
 
-test('第87回 B: 名探てい・のぶドラは 能力は そのまま、魔力で うつ 技が 2つ いじょう（前より 弱く ならない・魔法の 職業を こえない）', () => {
+test('第87回 B: 名探偵・のぶドラは 能力は そのまま、魔力で うつ 技が 2つ いじょう（前より 弱く ならない・魔法の 職業を こえない）', () => {
   assert.deepEqual(JOBS.meitantei.mods, M(1.05, 1.25, 1.05, 0.95, 1.25, 1.35, 1.0));
   assert.deepEqual(JOBS.nobu_dora.mods, M(1.6, 1.6, 1.3, 1.5, 1.15, 1.5, 1.45));
   for (const id of ['meitantei', 'nobu_dora']) assert.ok(learns(id).filter(magicSkill).length >= 2, id);

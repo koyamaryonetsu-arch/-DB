@@ -125,7 +125,7 @@ test('第65回: 第64回の 形は 値3で のこる・へんな ものは す�
   assert.deepEqual(d.gearFx, { [SWORD]: [{ k: 'atk', v: FX_VMAX }] });
 });
 
-test('第65回: サーバー: 同じ 素材で ランダムに つく・いっぱいなら 入れかえ／前の まま', async () => {
+test('第65回: サーバー: 同じ 素材で ランダムに つく・いっぱいなら 入れ替え／前の まま', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(65), rateLimit: false });
   const bot = new Bot(world, 'モモ');
   await bot.login();
@@ -163,5 +163,5 @@ test('第65回: サーバー: 同じ 素材で ランダムに つく・いっ�
   }
   const roll = res().fxRoll;
   bot.send({ t: 'svc', kind: 'alchemy', action: 'enchantPick', replace: 0 });
-  assert.deepEqual(c.gearFx[SWORD][0], roll, '入れかえた');
+  assert.deepEqual(c.gearFx[SWORD][0], roll, '入れ替えた');
 });

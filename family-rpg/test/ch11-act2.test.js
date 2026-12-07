@@ -273,7 +273,7 @@ async function bossUntilWin(bot, which, first, again, { mode0 = 'know', max = 8,
     const v0 = bot.msgs.length;
     const o = { fought, bots, sent, realMode: (fid) => (fid === battle ? mode : 'know'), onBattle: seen };
     await (k === 0 ? first(o) : again(o));
-    assert.ok(fought.filter((f) => f === battle).length >= k + 1, `${battle} を 本当に 戦った（通りぬけない）`);
+    assert.ok(fought.filter((f) => f === battle).length >= k + 1, `${battle} を 本当に 戦った（通り抜けない）`);
     const won = !!bot.world.hasFlagFn(bot.s)(win);
     res.push(won ? 'win' : 'lose');
     if (!won && k === 0) { await tickN(bot.world, 40); await playReal(bot, R({ fought, bots, sent })); assert.ok(said(bot, BOSS_HINTS[battle][0].slice(0, 6), v0), 'ノクトの ヒント'); }
@@ -323,7 +323,7 @@ test('幕が 開いた: もう 第1幕を クリアした 人の セーブ（古
   assert.ok(txt.includes('星座の門は、開いている') && !txt.includes('アップデート'));
 });
 
-test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の都（おもて → うら）→ うら道（魔物）→ 塔 → 番人（本当に）→ スピカの ランプ → オボロ（はじめ 完全オートで つれて いかれて 負け → ヒント → よびかける で 勝ち）→ c11_act2', async () => withOld(OLD11B, async () => {
+test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の都（おもて → うら）→ 裏道（魔物）→ 塔 → 番人（本当に）→ スピカの ランプ → オボロ（はじめ 完全オートで つれて いかれて 負け → ヒント → よびかける で 勝ち）→ c11_act2', async () => withOld(OLD11B, async () => {
   const world = fixedWorld(11201);
   const { bot, c } = await player(world, 'ソラ', ['ミナ', 'リン', 'ガル']);
   const fought = [], sent = new Map();
@@ -350,7 +350,7 @@ test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の�
   assert.ok(ob >= resO.length && spica === ob, `オボロ戦には いつも スピカが いる（${spica}/${ob}）`);
   assert.ok((sent.get(YOBIKAKE) || 0) > 0, `「よびかける」を 画面と 同じ 形で 送った（${sent.get(YOBIKAKE)}）`);
   assert.ok(c.flags[C11B.oboro] && c.flags[C11B.act2]);
-  assert.ok(said(bot, 'わたし、お母さまに、会いにいく') && said(bot, '第2幕　クリア！'));
+  assert.ok(said(bot, 'わたし、お母様に、会いにいく') && said(bot, '第2幕　クリア！'));
   assert.equal(c.objective, act2ClearObjective()); // 第103回 A班: 第3幕が 開くと 第3幕の はじめの 目標
   assert.ok(storyPlace(c).cleared);
   // 店（B班の 品）・宝箱の 中み
@@ -432,7 +432,7 @@ test('家族 2人（＋仲間 2人）: 塔で おもてと うらに 分かれ�
   assert.equal(humans.size, 2, '2人とも オボロ戦に いる');
   assert.ok((sent.get(YOBIKAKE) || 0) > 0);
   assert.ok(A.c.flags[C11B.act2]);
-  assert.ok(said(B.bot, 'お母さまに、会いにいく'), 'なかまも おわりの 場面を 見た');
+  assert.ok(said(B.bot, 'お母様に、会いにいく'), 'なかまも おわりの 場面を 見た');
   console.log(`  2人: 番人 ${resK.join('→')}・オボロ ${resO.join('→')}`);
 });
 

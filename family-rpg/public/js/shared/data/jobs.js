@@ -1045,7 +1045,7 @@ export const JOBS = {
   // ───────────── 2026年10月（第27回）: 将軍 → 暴れんぼう将軍（伝説の職業。技は abilities-jobs7.js） ─────────────
   // 「坊」は 小学校で ならわない 漢字なので「暴れんぼう将軍」
   abarenbo_shogun: {
-    id: 'abarenbo_shogun', name: '暴れんぼう将軍', kana: 'あばれんぼうしょうぐん', short: '上様', tier: 3, req: ['shogun'], reqSuper: 1, family: 'phys', color: '#2c4a9c',
+    id: 'abarenbo_shogun', name: '暴れん坊将軍', kana: 'あばれんぼうしょうぐん', short: '上様', tier: 3, req: ['shogun'], reqSuper: 1, family: 'phys', color: '#2c4a9c',
     desc: 'ふだんは町で気ままにくらす、なぞのおさむらいさん。じつは天下の将軍さま。将軍と、ほかの超級職を1つきわめた者だけがなれる。悪いやつは「成敗！」。',
     mods: { hp: 1.65, mp: 1.05, str: 1.85, def: 1.5, agi: 1.5, mag: 0.85, heal: 1.0 },
     weapons: ['sword', 'spear', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: true,

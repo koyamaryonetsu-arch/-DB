@@ -36,9 +36,9 @@ import { checkText, gameFiles } from '../tools/kanji-check.mjs';
 
 const NEW = ['hanyo_boy', 'tessaiga_user', 'inuyasha', 'bakuryuha'];
 const TREE = {
-  hanyo_boy: ['半ようの少年', 0, undefined, undefined],
+  hanyo_boy: ['半妖の少年', 0, undefined, undefined],
   tessaiga_user: ['鉄さいがの使い手', 1, ['hanyo_boy'], undefined],
-  inuyasha: ['犬夜しゃ', 2, ['tessaiga_user'], undefined],
+  inuyasha: ['犬夜叉', 2, ['tessaiga_user'], undefined],
   bakuryuha: ['ばくりゅうはの大よう', 3, ['inuyasha'], 1],
 };
 const SUMS = { hanyo_boy: 6.4, tessaiga_user: 6.9, inuyasha: 8.3, bakuryuha: 9.55 };
@@ -94,11 +94,11 @@ test('第82回 A: 犬夜叉の 系統の 4つの 職業（基本職から 伝説
     assert.match(j.color, /^#[0-9a-f]{6}$/);
     if (tier >= 2) { assert.equal(JOB_HINTS[id], HINTS_R82A[id]); textOk(JOB_HINTS[id], id); }
   }
-  assert.equal(jobReqText('tessaiga_user'), '半ようの少年Lv10');
-  assert.equal(jobReqText('bakuryuha'), '犬夜しゃLv10＋ほかの超級職1つLv10');
+  assert.equal(jobReqText('tessaiga_user'), '半妖の少年Lv10');
+  assert.equal(jobReqText('bakuryuha'), '犬夜叉Lv10＋ほかの超級職1つLv10');
 });
 
-test('第82回 A: なれる じゅんばん（さいしょから 半ようの少年 → きわめると 次・伝説は ほかの 超級職も）', () => {
+test('第82回 A: なれる じゅんばん（さいしょから 半妖の少年 → きわめると 次・伝説は ほかの 超級職も）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'hanyo_boy' });
   assert.equal(c.job, 'hanyo_boy', 'はじめに えらべる 基本職');
   assert.deepEqual(c.equip, { ...STARTER_EQUIP.hanyo_boy });
@@ -119,7 +119,7 @@ test('第82回 A: なれる じゅんばん（さいしょから 半ようの少
   assert.ok(learnedAbilities(c).includes('bry_ryurin'));
 });
 
-test('第82回 A: 強さは 設計の 表の とおり・段の はんい・武器（つめと 刀）・ようかい化の 倍', () => {
+test('第82回 A: 強さは 設計の 表の とおり・段の はんい・武器（つめと 刀）・妖怪化の 倍', () => {
   for (const j of NEW) {
     const t = JOBS[j].tier;
     assert.ok(Math.abs(sum(j) - SUMS[j]) < 1e-9, `${j} ${sum(j)}`);
@@ -223,7 +223,7 @@ test('第82回 A: 技は ぜんぶ たたかいで 使えて、攻撃技は ダ�
 });
 
 // ───────────── ようかい化 ─────────────
-test('第82回 A ようかい化: つめで HP が 3わり いかに なると、命令を 聞かずに 力と 素早さが 上がって あばれる', () => {
+test('第82回 A 妖怪化: つめで HP が 3わり いかに なると、命令を 聞かずに 力と 素早さが 上がって あばれる', () => {
   for (const j of NEW) {
     const { b, me, m } = setup(j, { seed: 11 });
     m.abilities = []; // 仲間に 回復されない ように
@@ -248,7 +248,7 @@ test('第82回 A ようかい化: つめで HP が 3わり いかに なると�
     // みんなの 画面: pub の youkai と 札・コマンドの ところの ことば
     const p = pub(me);
     assert.equal(p.youkai, 1);
-    assert.deepEqual(r82aMarks(p).map((x) => x.text), ['ようかい化']);
+    assert.deepEqual(r82aMarks(p).map((x) => x.text), ['妖怪化']);
     assert.match(youkaiWaitText(p), /命令がとどかない/);
     textOk(youkaiWaitText(p), 'wait');
     // HP が 半分より 上に もどると もとに もどる
@@ -261,7 +261,7 @@ test('第82回 A ようかい化: つめで HP が 3わり いかに なると�
   }
 });
 
-test('第82回 A ようかい化: 刀を もって いる 間は ならない（命令できる まま）', () => {
+test('第82回 A 妖怪化: 刀を もって いる 間は ならない（命令できる まま）', () => {
   for (const j of NEW.slice(1)) {
     const { b, me } = setup(j, { seed: 12, weapon: 'iron_sword' });
     assert.equal(me.weaponCat, 'sword');
@@ -277,7 +277,7 @@ test('第82回 A ようかい化: 刀を もって いる 間は ならない（
   assert.equal(youkaiReady(me), false);
 });
 
-test('第82回 A おすわり！: ようかい化が おさまって、次の ダメージが 半分・しばらく ようかい化しない', () => {
+test('第82回 A おすわり！: 妖怪化が おさまって、次の ダメージが 半分・しばらく 妖怪化しない', () => {
   const { b, me, m } = setup('hanyo_boy', { seed: 13 });
   m.abilities = [];
   me.hp = Math.floor(me.maxHp * 0.2);
@@ -288,7 +288,7 @@ test('第82回 A おすわり！: ようかい化が おさまって、次の �
   b.queue.unshift({ id: m.id, cmd: { type: 'ability', id: 'hyb_osuwari', target: me.id }, last: false });
   const ev = runUntilAct(b, m.id);
   assert.ok(ev.lines.some((l) => l.includes('地面にめりこんだ')));
-  assert.ok(ev.lines.some((l) => l.includes('ようかい化が、おさまった')));
+  assert.ok(ev.lines.some((l) => l.includes('妖怪化が、おさまった')));
   for (const l of ev.lines) textOk(l, 'osuwari');
   assert.equal(!!me.youkai, false);
   assert.equal(me.osuwari, true);
@@ -307,7 +307,7 @@ test('第82回 A おすわり！: ようかい化が おさまって、次の �
   assert.ok(a1 && !a1.youkaiOn, 'おすわりの すぐ あとは ならない');
 });
 
-test('第82回 A 大よう化・せいぎょ: 3回の 行動の 間、命令できる まま ようかい化の 力（1.4倍。刀でも）', () => {
+test('第82回 A 大よう化・せいぎょ: 3回の 行動の 間、命令できる まま 妖怪化の 力（1.4倍。刀でも）', () => {
   assert.equal(ABILITIES.bry_daiyou.effect.mult, 1.4);
   const { b, me } = setup('bakuryuha', { seed: 14, weapon: 'iron_sword' });
   const atk0 = me.atk;
@@ -371,7 +371,7 @@ test('第82回 A ばくりゅうは: 敵の 呪文を 受けると 半分に し
   const hp1 = b.enemies.map((x) => x.hp);
   const ev = runUntilAct(b, e.id);
   for (const l of ev.lines) textOk(l, 'ret');
-  assert.ok(ev.lines.some((l) => l.includes('はね返した')), ev.lines.join('/'));
+  assert.ok(ev.lines.some((l) => l.includes('跳ね返した')), ev.lines.join('/'));
   assert.equal(ev.bakuryuRet?.length, 1);
   assert.ok(hp0 - me.hp > 0, '自分も 少し 受ける');
   const caps = b.enemies.map((x) => b.calcPhys(me, x, { mult: 3.0 }, 1, 'phys', true).dmg);
@@ -400,7 +400,7 @@ test('第82回 A ばくりゅうは: ふつうの 攻撃は 返さない・受�
   }
   {
     const { b, e } = bakuryuSetup('inuyasha', 'inuyasha_sig', { type: 'ability', id: PHYS }, 23);
-    assert.ok(!runUntilAct(b, e.id).bakuryuRet, '物理の 技は 犬夜しゃの ばくりゅうはでは 返さない');
+    assert.ok(!runUntilAct(b, e.id).bakuryuRet, '物理の 技は 犬夜叉の ばくりゅうはでは 返さない');
   }
   {
     const { b, e } = bakuryuSetup('bakuryuha', 'bakuryuha_sig', { type: 'ability', id: PHYS }, 24);
@@ -426,7 +426,7 @@ test('第82回 A ばくりゅうは: 返す ダメージの 上限（どんな�
   assert.ok(bakuryuDamage(b, me, f, 10, st) <= 10);
 });
 
-test('第82回 A オート: 前ぶれに ばくりゅうはの かまえ・敵が 多いと 風の技・つめで HP が へると おすわり', () => {
+test('第82回 A オート: 前触れに ばくりゅうはの かまえ・敵が 多いと 風の技・つめで HP が へると おすわり', () => {
   let bk = 0, wind = 0, osu = 0;
   for (let s = 1; s <= 20; s++) {
     const a = setup('inuyasha', { seed: s, weapon: 'iron_sword' });
@@ -537,7 +537,7 @@ test('第82回 A 絵: 4つの 職業（男女・4方向・はみ出さない・�
   }
   const Lk = { cloth: '#3f7fd0', skin: 0 };
   for (const j of NEW) assert.equal(outfitOf(Lk, j, 'cloth', false).kind, 'hakama');
-  assert.ok(!outfitOf(Lk, 'hanyo_boy', 'cloth', false).sheath, '半ようの少年は 刀を もたない');
+  assert.ok(!outfitOf(Lk, 'hanyo_boy', 'cloth', false).sheath, '半妖の少年は 刀を もたない');
   for (const j of NEW.slice(1)) assert.ok(outfitOf(Lk, j, 'cloth', false).sheath, `${j}: こしに 鉄さいが`);
   assert.ok(outfitOf(Lk, 'bakuryuha', 'cloth', false).cape, '伝説は 白い 毛皮の マント');
   // 犬の 耳: 銀の かみの 上に 耳の 分だけ 高く なる（いつもの ロングと くらべる）
@@ -590,7 +590,7 @@ test('第82回 A えんしゅつ: 看板の 技・技の えんしゅつ・ば�
 });
 
 // ───────────── 2つの 系統が 同じ パーティー（第82回 A・B） ─────────────
-test('第82回 A と B: 犬夜しゃの 系統と YAIBA の 系統が 同じ 戦いに いても、ようかい化・ばくりゅうは・玉がえ・四つ玉斬りが おたがいを こわさない', () => {
+test('第82回 A と B: 犬夜叉の 系統と YAIBA の 系統が 同じ 戦いに いても、妖怪化・ばくりゅうは・玉がえ・四つ玉斬りが おたがいを こわさない', () => {
   const mk = (id, name, job, weapon) => {
     const c = newCharacter({ id, name, job: 'warrior' });
     gainExp(c, expForLevel(50));
@@ -622,9 +622,9 @@ test('第82回 A と B: 犬夜しゃの 系統と YAIBA の 系統が 同じ 戦
     for (const l of tg.lines) textOk(l, 'tamagae');
     const evs = [];
     for (let i = 0; i < 400 && !evs.some((e) => e.t === 'act' && e.id === inu.id); i++) evs.push(...b.tick(50));
-    assert.equal(inu.youkai, true, 'ようかい化');
-    assert.ok(!evs.some((e) => e.t === 'ready' && e.id === inu.id), '犬夜しゃの 系統には コマンドが 出ない');
-    assert.equal(!!yb.youkai, false, 'ヤイバは ようかい化しない');
+    assert.equal(inu.youkai, true, '妖怪化');
+    assert.ok(!evs.some((e) => e.t === 'ready' && e.id === inu.id), '犬夜叉の 系統には コマンドが 出ない');
+    assert.equal(!!yb.youkai, false, 'ヤイバは 妖怪化しない');
     const sig = cmdOf(b, yb, { type: 'ability', id: 'yaiba_sig', target: b.enemies[0].id }, 's2');
     assert.ok(sig.results.filter((r) => r.dmg > 0).length >= 3, '四つ玉斬り');
     assert.equal(yb.tama, 'fire', '玉は のこる');

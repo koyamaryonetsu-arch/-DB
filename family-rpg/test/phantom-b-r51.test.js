@@ -150,7 +150,7 @@ const use = (b, me, id, target) => {
   return runUntil(b, me.id).find((e) => e.id === me.id);
 };
 
-test('第51回 C2: 先読み（名探てい王）: 読まれた 敵は 次の 行動を つぶされ、反撃を うける', () => {
+test('第51回 C2: 先読み（名探偵王）: 読まれた 敵は 次の 行動を つぶされ、反撃を うける', () => {
   const { b, me } = setup('detective_king');
   const e = b.enemies[0];
   const ev = use(b, me, 'tk_yomi', e.id);

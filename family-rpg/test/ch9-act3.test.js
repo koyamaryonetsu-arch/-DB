@@ -130,7 +130,7 @@ async function bossUntilWin(bot, id, enter, { mode0 = 'know', max = 5, fought = 
   return res;
 }
 
-test('通し（本当の 戦い）: 船着き場 → 川下り → ピラミッド 1〜4階 → ナゾカケ（負ければ ヒント → もう一度）→ 歌 → ヒックリカエール2号 → 少年 → 星の音 → くぼ地（c9_act3）。宝箱 11こ', { timeout: 1200000 }, async () => {
+test('通し（本当の 戦い）: 船着き場 → 川下り → ピラミッド 1〜4階 → ナゾカケ（負ければ ヒント → もう一度）→ 歌 → ヒックリカエール2号 → 少年 → 星の音 → 窪地（c9_act3）。宝箱 11こ', { timeout: 1200000 }, async () => {
   assert.equal(PART3_ACT3_OPEN, true, '幕は 開いた');
   const { world, bot, c } = await family(9291);
   assert.equal(c.objective, act2ClearObjective());
@@ -283,7 +283,7 @@ let SCRIPTS_ARMORER = () => [];
 const { SCRIPTS } = await import('../public/js/shared/data/story.js');
 SCRIPTS_ARMORER = (c) => SCRIPTS.c9b_armorer({ flag: (f) => !!c.flags[f], has: () => false });
 
-test('家族 2人: 向きは 人ごと（台を ふんだ 人だけ）・いっしょに ナゾカケと 戦って 勝つ・天じょうの 宝箱は さかさの 人が 取る', { timeout: 900000 }, async () => {
+test('家族 2人: 向きは 人ごと（台を ふんだ 人だけ）・いっしょに ナゾカケと 戦って 勝つ・天井の 宝箱は さかさの 人が 取る', { timeout: 900000 }, async () => {
   // ソラ（リーダー）・ミク（もう 1人の 家族）・パーティーに 入れた 家族の キャラ 2人
   const world = fixedWorld(9292);
   const ids = [];

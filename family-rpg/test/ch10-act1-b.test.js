@@ -72,7 +72,7 @@ const foe = (b, m, id = null) => {
 const quiet = (m) => { m.actions = [{ w: 1, id: 'm_nothing' }]; };
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（13-6）: フラグ・レバー・おまけ・マップ・決まった 戦い・魔物の id・出る 表・宝箱・だいじな 物・曲・幕の 切りかえ', () => {
+test('名前の 約束（13-6）: フラグ・レバー・おまけ・マップ・決まった 戦い・魔物の id・出る 表・宝箱・だいじな 物・曲・幕の 切り替え', () => {
   assert.deepEqual(C10A, {
     start: 'c10_start', rStairs: 'c10_r_stairs', rBoss: 'c10_r_boss', redRun: 'c10_red_run', noteRe: 'c10_note_re',
     gRoot: 'c10_g_root', gBoss: 'c10_g_boss', noteFa: 'c10_note_fa', act1: 'c10_act1',
@@ -229,7 +229,7 @@ test('タマゴン: あつさ（こうげき・特技・じゅもん ＋1・強�
 }));
 const c10aPubAlly = (a) => ({ heat10: a.c10heat, kabi10: a.c10kabi });
 
-test('タマゴン: メカの あつさ（動く たびに ＋1・炎 ＋1・氷 −1）・6 で オーバーヒート（次の 番は 止まる・受ける ダメージ 1.5倍・0 に）・冷きゃく水・ドリルの 全体攻撃（前ぶれ → b.tell・防御で へる）・勝つと メカが 止まる（たおれない）', () => {
+test('タマゴン: メカの あつさ（動く たびに ＋1・炎 ＋1・氷 −1）・6 で オーバーヒート（次の 番は 止まる・受ける ダメージ 1.5倍・0 に）・冷却水・ドリルの 全体攻撃（前触れ → b.tell・防御で へる）・勝つと メカが 止まる（たおれない）', () => {
   const b = battle();
   const m = c10Boss(b);
   quiet(m);
@@ -459,7 +459,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知�
 });
 
 // ───────────── 品 ─────────────
-test('品: 赤 6こ・緑 6こ・おまけ 2こ（★5 は 赤 2つ k 2.26〜2.28・緑 2つ k 2.28〜2.30・おまけ 1つずつ・のこりは 素材か 道具）・中ボスの 品・だいじな 物・くぼ地の 武具屋に 足す 品 4つ（k 2.16〜2.18）', () => {
+test('品: 赤 6こ・緑 6こ・おまけ 2こ（★5 は 赤 2つ k 2.26〜2.28・緑 2つ k 2.28〜2.30・おまけ 1つずつ・のこりは 素材か 道具）・中ボスの 品・だいじな 物・窪地の 武具屋に 足す 品 4つ（k 2.16〜2.18）', () => {
   const gear = [...C10A_GEAR_CHESTS.red, ...C10A_GEAR_CHESTS.green, ...C10A_GEAR_CHESTS.bonus];
   assert.equal(gear.length, 6);
   for (const [id, [item, n]] of Object.entries(C10A_TREASURE)) {
@@ -497,7 +497,7 @@ test('品: 赤 6こ・緑 6こ・おまけ 2こ（★5 は 赤 2つ k 2.26〜2.2
 test('負けた 時の ヒント: 3つずつ（ぼんやり → はっきり）・言う 人は ノクト・13-5 の 文', () => {
   assert.equal(C10A_HINT_WHO, 'ノクト');
   // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
-  assert.deepEqual(C10A_BOSS_HINTS.c10r_boss, ['ドリルがうなったら、全体攻撃が来るぞ。', 'ドリルの前ぶれで「防御」だ。', 'あのメカは、あつくなると止まる。炎を当てると、早く止まるぞ。']);
+  assert.deepEqual(C10A_BOSS_HINTS.c10r_boss, ['ドリルがうなったら、全体攻撃が来るぞ。', 'ドリルの前触れで「防御」だ。', 'あのメカは、あつくなると止まる。炎を当てると、早く止まるぞ。']);
   assert.deepEqual(C10A_BOSS_HINTS.c10g_boss, ['HPが半分になると、大カビばくだんが来るぞ。', 'ばくだんがふくらんだら「防御」だ。', '回復をわすれずに、たたみかけろ。スピカの星のうたも、使えるぞ。']);
   for (const id of Object.keys(C10A_BOSS_HINTS)) {
     assert.deepEqual(BOSS_HINTS[id], C10A_BOSS_HINTS[id]);
@@ -507,13 +507,13 @@ test('負けた 時の ヒント: 3つずつ（ぼんやり → はっきり）�
 });
 
 // ───────────── 絵・背景 ─────────────
-test('絵: 新しい 絵は 4つまで・4しゅは 色ちがい・中ボスは 2倍の こまかさ（コマ 2・3 は メカが 止まる）・背景 4つ', () => {
+test('絵: 新しい 絵は 4つまで・4しゅは 色違い・中ボスは 2倍の こまかさ（コマ 2・3 は メカが 止まる）・背景 4つ', () => {
   const fresh = C10A_MINIONS.filter((sp) => MONSTER_ART[sp] && !MONSTER_ART[sp].base && !MONSTER_ART[sp].tint);
   assert.deepEqual(fresh, C10A_NEW_ART);
   assert.ok(fresh.length <= 4);
   for (const [sp, base] of Object.entries(C10A_RECOLOR_BASE)) {
     assert.ok(MONSTER_ART[base], base);
-    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色ちがい`);
+    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色違い`);
     assert.deepEqual(MONSTER_ART[sp].size, MONSTER_ART[base].size);
     assert.equal(MONSTERS[sp].race, MONSTERS[base].race, `${sp}: もとと おなじ 系統`);
   }
@@ -572,7 +572,7 @@ test('がめん: 仲間の まどの あつさ・カビの めもり・画面の
   const banners = [];
   const sc2 = { game: { audio: { sfx() {} } }, banner: (t) => banners.push(t), shake() {}, enemies: () => [tm], c: { get: () => ({ name: 'タロウ' }) } };
   for (const e of [{ c10Nobose: ['a0'] }, { c10OverHeat: {} }, { c10Iced: {} }, { c10DrillUp: {} }, { c10Cool: {} }, { c10Mist: { ids: ['a0'], kinoko: ['a0'] } }, { c10Clean: { teru: true } }, { c10Half: {} }, { c10BombUp: {} }, { c10Down: { id: 'x' } }]) c10aPresent(sc2, e);
-  for (const w of ['のぼせた', 'オーバーヒート', 'ひえて', 'ドリル', '冷きゃく水', 'きのこ', 'カビとかべ', 'ふえた', '大カビばくだん', '止まった']) assert.ok(banners.some((t) => t.includes(w)), w);
+  for (const w of ['のぼせた', 'オーバーヒート', 'ひえて', 'ドリル', '冷却水', 'きのこ', 'カビとかべ', 'ふえた', '大カビばくだん', '止まった']) assert.ok(banners.some((t) => t.includes(w)), w);
   // コマンドの せつめい（新しい コマンドは ない）
   assert.ok(c10aCmdInfo({ enemies: () => [tm], allies: () => [] }, { name: 'タロウ', heat10: 4, heatMax10: 5 }).includes('防御'));
   assert.equal(c10aCmdInfo({ enemies: () => [tm], allies: () => [] }, { name: 'タロウ', heat10: 1, heatMax10: 5 }), '');

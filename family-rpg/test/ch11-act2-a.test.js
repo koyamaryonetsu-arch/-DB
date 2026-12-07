@@ -210,10 +210,10 @@ test('台本の きまり: 明かすのは きまりと スピカが だれか �
   assert.ok(end.includes('c11b_shadow') && end.includes('そのやり方じゃ、門は開かないよ'));
   assert.equal(says.filter((s) => s[1] === '？？？' && s[2].includes('門')).length >= 1, true);
   // スピカは 自分で 決める・オボロは たおれない（引く）・題の 画面
-  assert.ok(end.includes('わたし、お母さまに、会いにいく') && end.includes('光のはかりの日に、また') && end.includes('第2幕　クリア！'));
+  assert.ok(end.includes('わたし、お母様に、会いにいく') && end.includes('光のはかりの日に、また') && end.includes('第2幕　クリア！'));
   assert.ok(end.includes(C11B_OBORO_NAME) && C11B_OBORO_SHORT === 'オボロ', 'ボスの 名前は c11b-flags.js');
   assert.ok(end.includes('下の世界のことは、すべて、おわすれください'));
-  assert.ok(JSON.stringify(story[5]).includes(C11B_KEEPER_NAME) && JSON.stringify(story[5]).includes('女王さまの、ひとりむすめじゃ'));
+  assert.ok(JSON.stringify(story[5]).includes(C11B_KEEPER_NAME) && JSON.stringify(story[5]).includes('女王様の、ひとりむすめじゃ'));
   assert.ok(JSON.stringify(story[0]).includes(C11B_TITLE.act) && C11B_TITLE.act === '第2幕　月の都と、名前のランプ', '題の 画面');
   const city = JSON.stringify(story[1]);
   assert.ok(city.includes('下の世界の方は、光が、うすいですね') && city.includes('光のはかりの前です。\\nお通しできません') && city.includes('…ここ、知ってる') && city.includes('でも…ない'));
@@ -302,7 +302,7 @@ test('前の 章を こわさない: 星の海に 足したのは 門の むこ�
   assert.ok(!condOk(pir.show, hasOf(UPTO(C11B_ACT0))));
 });
 
-test('おもてと うらの 形が 同じ: 同じ 大きさ・まわりの かべ・月かげの 戸の 場所・もとの 形の かべ', () => {
+test('おもてと うらの 形が 同じ: 同じ 大きさ・まわりの かべ・月影の 戸の 場所・もとの 形の かべ', () => {
   const ROWS = [CITY_ROWS11B, TOWER_ROWS11B[1], TOWER_ROWS11B[2], TOWER_ROWS11B[3]];
   C11B_PAIRS.forEach(([fid, bid], n) => {
     const F = MAPS[fid], B = MAPS[bid];
@@ -370,7 +370,7 @@ test('どの 区切りも とける・行き止まりが ない（道さがし�
   assert.ok(MAPS.c11b_front.warps.some((w) => w.to.map === 'c11_sea' && Math.floor(w.to.x) === SEA_MOON_OUT11B.x && Math.floor(w.to.y) === SEA_MOON_OUT11B.y));
 });
 
-test('サーバー: 月かげの 戸（乗って A で 同じ 場所の もう 片方・ついていく 仲間も）・光の ゆか・ランプと かげの 橋・橋が 消えたら よける', async () => {
+test('サーバー: 月影の 戸（乗って A で 同じ 場所の もう 片方・ついていく 仲間も）・光の ゆか・ランプと かげの 橋・橋が 消えたら よける', async () => {
   const world = fixedWorld(11201);
   const { bot, c } = await act0Player(world, 'ソラ', C11B.tower);
   const D = CITY_POS11B.door;
@@ -516,7 +516,7 @@ test('サーバー: 回線が 切れて すぐ もどる（同じ セッショ�
   assert.ok(A.c.flags.c11b_d1, 'あけた とびらは そのまま（セーブ）');
 });
 
-test('通し（ひとり）: 星座の門の むこう → 月の都（おもて → うら）→ うら道 → 名前の 塔 1〜3階 → 番人 → スピカの ランプ → オボロ → c11_act2', async () => {
+test('通し（ひとり）: 星座の門の むこう → 月の都（おもて → うら）→ 裏道 → 名前の 塔 1〜3階 → 番人 → スピカの ランプ → オボロ → c11_act2', async () => {
   const world = fixedWorld(11205);
   const { bot, c } = await act0Player(world, 'ソラ', C11B_ACT0);
   const fought = [];
@@ -546,7 +546,7 @@ test('通し（ひとり）: 星座の門の むこう → 月の都（おもて
   assert.equal(c.objective, C11B_OBJ.hotaru);
   // M3 ホタル → 月かげの 戸 → U1
   await talkTo(bot, C11B_MAP.front, 'c11b_hotaru', 0, o);
-  assert.ok(said(bot, '月かげの戸'));
+  assert.ok(said(bot, '月影の戸'));
   const D = CITY_POS11B.door;
   await place(bot, C11B_MAP.front, D.x, D.y, 'up', o);
   await examine(bot, D.x, D.y - 1, o);
@@ -554,7 +554,7 @@ test('通し（ひとり）: 星座の門の むこう → 月の都（おもて
   await stepOn(bot, D.x, D.y - 1, o);
   assert.ok(c.flags[C11B.back] && c.flags[C11B.rule] && said(bot, '光のはかり'));
   assert.equal(c.objective, C11B_OBJ.tower);
-  assert.ok(!isBlocked(MAPS.c11b_back, CITY_POS11B.rule.x, CITY_POS11B.rule.y, world.hasFlagFn(bot.s)), 'うら道の 入口が あいた');
+  assert.ok(!isBlocked(MAPS.c11b_back, CITY_POS11B.rule.x, CITY_POS11B.rule.y, world.hasFlagFn(bot.s)), '裏道の 入口が あいた');
   // D1 うら道（区切り 1〜3）
   await walkTo(bot, CITY_POS11B.rule.x, CITY_POS11B.rule.y + 1, o);
   for (const id of ['c1', 'c2', 'c3']) await runPath(bot, SEC[id], o);
@@ -588,7 +588,7 @@ test('通し（ひとり）: 星座の門の むこう → 月の都（おもて
 });
 
 // ───────────── 第102回 C1班: 1マス はばの 道の 曲がりかど（スマホの スティック）─────────────
-test('かど: うら道・塔への 道・塔の 中の 1マス はばの 曲がりかどは 内がわを 広げた（同じ 形の きまりの まま）・かどで すべる（スティックが ななめでも まがれる。第102回 M1班から みんなの 歩き方）', async () => {
+test('かど: 裏道・塔への 道・塔の 中の 1マス はばの 曲がり角は 内がわを 広げた（同じ 形の きまりの まま）・かどで すべる（スティックが ななめでも まがれる。第102回 M1班から みんなの 歩き方）', async () => {
   const { Field } = await import('../public/js/client/field.js');
   const { walkStep } = await import('../public/js/client/walk.js');
   const ALL = () => true;
@@ -597,7 +597,7 @@ test('かど: うら道・塔への 道・塔の 中の 1マス はばの 曲が
   // 1) 広げた マス（もとの 形の 文字。道と 同じ 文字 … おもて／うらの どちらで 通れるかは かわらない）
   const city = CITY_ROWS11B;
   for (const [x, y] of [[18, 3], [11, 9], [19, 16], [9, 23], [17, 15], [19, 15]]) assert.equal(city[y][x], 'b', `おもての 細道 ${x},${y}`);
-  for (const [x, y] of [[25, 5], [26, 13], [29, 18], [29, 21], [27, 25]]) assert.equal(city[y][x], 'f', `うら道 ${x},${y}`);
+  for (const [x, y] of [[25, 5], [26, 13], [29, 18], [29, 21], [27, 25]]) assert.equal(city[y][x], 'f', `裏道 ${x},${y}`);
   assert.equal(TOWER_ROWS11B[1][14][3], '.');
   assert.equal(TOWER_ROWS11B[1][7][19], 'f');
   assert.equal(TOWER_ROWS11B[3][20][4], '.');

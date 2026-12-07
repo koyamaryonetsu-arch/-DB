@@ -43,10 +43,10 @@ const NEW = ['musabetsu_student', 'ranma', 'hiryu_master'];
 // [名前, 段, なり方]
 const TREE = {
   musabetsu_student: ['無差別格闘流の門下生', 1, ['monk', 'jester']],
-  ranma: ['早おとめ乱馬', 2, ['musabetsu_student']],
-  hiryu_master: ['飛竜しょう天はの達人', 3, ['ranma']],
+  ranma: ['早乙女乱馬', 2, ['musabetsu_student']],
+  hiryu_master: ['飛竜昇天破の達人', 3, ['ranma']],
 };
-const SIG_NAMES = { musabetsu_student: '無差別格闘流・乱れ打ち', ranma: '飛竜しょう天は', hiryu_master: '飛竜こうりんだん' };
+const SIG_NAMES = { musabetsu_student: '無差別格闘流・乱れ打ち', ranma: '飛竜昇天破', hiryu_master: '飛竜こうりんだん' };
 const SUM_RANGE = { 1: [6.65, 8.0], 2: [7.75, 9.05], 3: [9.3, 10.2] };
 const BOY = { body: 0 };
 const SCARY = /殺|死ね|ころす|ころし|血/;
@@ -126,7 +126,7 @@ test('第84回 B の 職業: 上級職・超級職・伝説の 3だん（武闘�
   }
   assert.deepEqual(R84B_ORDERS[0], [], '基本職は ない（今の 職業から 枝分かれ）');
   assert.equal(jobReqText('musabetsu_student'), '武闘家Lv10＋遊び人Lv10');
-  assert.equal(jobReqText('hiryu_master'), '早おとめ乱馬Lv10＋ほかの超級職1つLv10');
+  assert.equal(jobReqText('hiryu_master'), '早乙女乱馬Lv10＋ほかの超級職1つLv10');
   const files = gameFiles();
   for (const f of ['jobs-r84b.js', 'abilities-r84b.js', 'hirameki-r84b.js', 'shared/battle-r84b.js', 'client/battle-r84b.js']) assert.ok(files.some((p) => p.endsWith(f)), f);
 });
@@ -199,7 +199,7 @@ test('第84回 B の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
   assert.deepEqual([...mine].sort(), Object.keys(R84B_ABILITIES).sort());
   // 設計の 技の 名前（10-2 の 表。かえた 名前は docs/plan-r84-jobs-b.md）
   assert.deepEqual(JOBS.musabetsu_student.learn.map(([, id]) => ABILITIES[id].name), ['あまぐりけん', '水をかぶる／お湯をかぶる', 'どげざ', 'かわしてける', 'おさげキック', '無差別格闘流・乱れ打ち']);
-  assert.deepEqual(JOBS.ranma.learn.map(([, id]) => ABILITIES[id].name), ['火中あまぐりけん', 'かけひき', '自信の気だん', 'こっそりいただき', 'パンダのおやじ', '飛竜しょう天は']);
+  assert.deepEqual(JOBS.ranma.learn.map(([, id]) => ABILITIES[id].name), ['火中あまぐりけん', 'かけひき', '自信の気だん', 'こっそりいただき', 'パンダのおやじ', '飛竜昇天破']);
   assert.deepEqual(JOBS.hiryu_master.learn.map(([, id]) => ABILITIES[id].name), ['自信の気だん・極', '敵前だい逃亡', '心の水', 'あまぐりけん・千手', 'かけひき・極', '飛竜こうりんだん']);
   // 手数: 5回・7回・12回（水の すがたで ふえる）
   assert.deepEqual(['ms_amaguri', 'rm_kachuu', 'hr_senju'].map((id) => [ABILITIES[id].effect.hits, ABILITIES[id].effect.r84b]), [[5, 'te'], [7, 'te'], [12, 'te']]);
@@ -270,7 +270,7 @@ test('第84回 B の すがた: 段で 上がる 量・ほかの 職業に か�
   assert.equal(formOf(s2.me), 'oyu');
 });
 
-test('第84回 B の すがた: 水 ＝ 速い・よけやすい（上限・前ぶれの 大技は よけられない）／お湯 ＝ 物理が 強い・受ける ダメージが へる', () => {
+test('第84回 B の すがた: 水 ＝ 速い・よけやすい（上限・前触れの 大技は よけられない）／お湯 ＝ 物理が 強い・受ける ダメージが へる', () => {
   const { b, me } = setup('hiryu_master');
   const foe = b.enemies[0];
   const sp0 = speedMult(me);
@@ -280,7 +280,7 @@ test('第84回 B の すがた: 水 ＝ 速い・よけやすい（上限・前�
   assert.equal(r84bEva(b, foe, me), EVA_CAP, 'よけやすさは 上限まで');
   assert.ok(EVA_CAP <= 0.2);
   b.cur = { big: true };
-  assert.equal(r84bEva(b, foe, me), 0, '前ぶれの ある 大技は よけられない');
+  assert.equal(r84bEva(b, foe, me), 0, '前触れの ある 大技は よけられない');
   b.cur = null;
   assert.equal(r84bEva(b, me, me), 0);
   const hit = (form) => {
@@ -332,7 +332,7 @@ test('第84回 B の すがた: 勝手に かわる（雨・水の 攻撃 → �
   me.r84bForm = 'mizu';
   const act2 = use(b, me, { type: 'ability', id: 'ms_amaguri' });
   assert.equal(formOf(me), 'oyu');
-  assert.ok(act2.lines.some((l) => l.includes('お日さま')));
+  assert.ok(act2.lines.some((l) => l.includes('お日様')));
   // すがたを 持たない 人は かわらない
   const w = setup('god_hand');
   w.b.damage(w.b.enemies[0], w.me, 10, { lines: [], upd: [], results: [] }, { element: 'water' });
@@ -412,7 +412,7 @@ test('第84回 B の 強化の 数: ふつうの 強化・力ため・かけひ�
   assert.ok(hiryuMult(st, { job: 'ranma', abilities: [], r84bForm: 'mizu' }, { buffs: { a: { left: 1 }, b: { left: 1 }, c: { left: 1 }, d: { left: 1 }, e: { left: 1 } } }) <= 1.5 * 2 * 1.2 + 1e-9, '上限');
 });
 
-test('第84回 B の 飛竜しょう天は: かまえ → 攻撃を 受けると 風で 敵全体へ・強化した 敵ほど 強い・水で さらに・来なければ 弱い 一ふり', () => {
+test('第84回 B の 飛竜昇天破: かまえ → 攻撃を 受けると 風で 敵全体へ・強化した 敵ほど 強い・水で さらに・来なければ 弱い 一ふり', () => {
   const counter = ({ form = null, anger = false, seed = 11 } = {}) => {
     const { b, me } = setup('ranma', { seed, enemies: ['rockman', 'rockman'], act: 'm_attack' });
     if (form) me.r84bForm = form;
@@ -430,7 +430,7 @@ test('第84回 B の 飛竜しょう天は: かまえ → 攻撃を 受けると
   const plain = counter();
   assert.ok(plain.a.r84bHiryuRet?.length, `やり返した: ${plain.a.lines}`);
   assert.deepEqual(plain.a.r84bHiryuRet[0].targets.sort(), plain.b.enemies.map((e) => e.id).sort(), '敵全体');
-  assert.ok(plain.a.lines.some((l) => l.includes('飛竜しょう天は')));
+  assert.ok(plain.a.lines.some((l) => l.includes('飛竜昇天破')));
   assert.equal(plain.me.stance, null, 'やり返すのは 1回');
   const sum = (r) => r.a.results.filter((x) => x.dmg > 0 && r.b.get(x.id)?.side === 'enemy').reduce((s, x) => s + x.dmg, 0);
   // 守り下げなしで くらべる（かけひきの 守り下げは べつ）: おこって いる 敵ほど 強い
@@ -525,7 +525,7 @@ test('第84回 B の どげざ・敵前だい逃亡: 敵の 番が おくれる�
   assert.ok(me);
 });
 
-test('第84回 B の オート: はじめに すがた（ボス ＝ お湯・ざこ ＝ 水）・前ぶれや 強化に 飛竜しょう天は・敵が 多い 時は 手数', () => {
+test('第84回 B の オート: はじめに すがた（ボス ＝ お湯・ざこ ＝ 水）・前触れや 強化に 飛竜昇天破・敵が 多い 時は 手数', () => {
   const auto = (job, { boss = false, n = 3, tele = false, buffs = false, form = null, seed = 1 } = {}) => {
     const { b, c, me } = setup(job, { seed, enemies: Array(n).fill('rockman') });
     me.abilities = learnedAbilities(c);
@@ -551,11 +551,11 @@ test('第84回 B の オート: はじめに すがた（ボス ＝ お湯・ざ
     if (auto('ranma', { n: 1, tele: true, form: 'oyu', seed: s, boss: true }).id === 'ranma_sig') hiryu++;
     if (auto('hiryu_master', { n: 4, form: 'mizu', seed: s }).id === 'hr_senju') te++;
   }
-  assert.ok(hiryu >= 3, `前ぶれに 飛竜しょう天は ${hiryu}`);
+  assert.ok(hiryu >= 3, `前触れに 飛竜昇天破 ${hiryu}`);
   assert.ok(te >= 4, `敵が 多い 時は 手数 ${te}`);
   let buffed = 0;
   for (let s = 1; s <= 20; s++) if (auto('ranma', { n: 1, buffs: true, form: 'oyu', seed: s }).id === 'ranma_sig') buffed++;
-  assert.ok(buffed >= 5, `強化した 敵に 飛竜しょう天は ${buffed}`);
+  assert.ok(buffed >= 5, `強化した 敵に 飛竜昇天破 ${buffed}`);
   // この 系統の 技を 持たない 職業の オートは かわらない（運を 使わない）
   const a = setup('god_hand', { seed: 9 });
   const b = setup('god_hand', { seed: 9 });
@@ -563,7 +563,7 @@ test('第84回 B の オート: はじめに すがた（ボス ＝ お湯・ざ
 });
 
 // ───────────── ひらめき・合体技・試練・ひとこと・乗り物 ─────────────
-test('第84回 B の ひらめき技: 3つの 職業に 1つずつ・データ・文字・使いこむと ひらめく', () => {
+test('第84回 B の ひらめき技: 3つの 職業に 1つずつ・データ・文字・使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R84B_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R84B).sort(), [...ids].sort());
   assert.deepEqual(NEW.map((j) => ids.filter((id) => HIRA_R84B_ABILITIES[id].job === j).length), [1, 1, 1]);

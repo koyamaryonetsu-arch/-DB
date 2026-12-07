@@ -109,7 +109,7 @@ test('時計: サーバーが きめて、パーティーの なかまは リー
   await papa.settle();
   await kid.settle();
   const enter = kid.msgs.find((m) => m.t === 'enter');
-  assert.equal(enter.serverTime, clock.now, 'はいった ときに サーバーの 時こくを おくる');
+  assert.equal(enter.serverTime, clock.now, 'はいった ときに サーバーの 時刻を おくる');
   // パパの パーティーは 夜（宿屋で 夜まで 休んだ）、ユイは 昼
   papa.s.char.timeShift = restShift(clock.now, 0, 'night');
   assert.ok(isNightFor(world, papa.s) && !isNightFor(world, kid.s), 'べつべつの パーティーは べつべつの 時計');
@@ -424,7 +424,7 @@ test('大鳥: とべるのは とんでいる ときだけ。空では 出入り
   const { world, bot } = await flyer();
   const ow = MAPS.overworld;
   const e = edgeOfWalkable(ow);
-  assert.ok(e, '水ぎわ');
+  assert.ok(e, '水際');
   world.placeSession(bot.s, 'overworld', e.x + 0.5, e.y + 0.5, 'right', true);
   // 歩いて 水の 上へは 行けない（サーバーが もどす）
   const n0 = bot.msgs.length;

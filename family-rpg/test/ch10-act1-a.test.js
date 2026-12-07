@@ -221,7 +221,7 @@ test('名前の 約束: マップ 5まい・タイル 491〜・宝箱の id・�
   for (const k of ['note_re', 'note_fa']) assert.equal(ITEMS[k]?.type, 'key', k);
 });
 
-test('閉じた 幕（PART3_C10A_OPEN）: くぼ地で 音さを 鳴らしても 始まらない・第1章 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
+test('閉じた 幕（PART3_C10A_OPEN）: 窪地で 音さを 鳴らしても 始まらない・第1章 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
   const a4 = flagsOf(...UPTO('c9_act4'));
   const closed = c10aScripts(c10TitleSteps, false);
   assert.deepEqual(closed.c10_fork_event(ctx(a4)), []);
@@ -280,7 +280,7 @@ test('目標は 2行（赤・緑）: 片方 終えたら のこりの 1行・2�
   if (PART3_C10A_OPEN) assert.ok(storyNext(c).where.includes('／'), '2つの 行き先');
 });
 
-test('前の 章を 遊んで いる 人を こわさない: 火口・大地の下・ささやきの森・くぼ地に 足したのは フラグで 出る 物だけ', () => {
+test('前の 章を 遊んで いる 人を こわさない: 火口・大地の下・ささやきの森・窪地に 足したのは フラグで 出る 物だけ', () => {
   const old = (f) => !String(f).startsWith('c10_');
   const allOld = (f) => old(f); // 前の 章の フラグは ぜんぶ ある（c10 は ない）
   const none = () => false;
@@ -438,7 +438,7 @@ test('サーバー: 溶岩は 3びょうに 1だん・場面と メニューで 
   assert.ok(!MAPS.c10r_2.noEscape);
 });
 
-test('根の国: つぼみを さかせないと 先へ 行けない・さかせると つる・葉・きのこで 道が できる・見はらし台・おまけの こおった つぼみ', () => {
+test('根の国: つぼみを さかせないと 先へ 行けない・さかせると つる・葉・きのこで 道が できる・見晴らし台・おまけの こおった つぼみ', () => {
   const g1 = MAPS.c10g_1, g2 = MAPS.c10g_2;
   const P1 = C10A_POS.c10g_1, P2 = C10A_POS.c10g_2;
   const s1 = { x: P1.south.x, y: P1.south.y - 1 };
@@ -461,7 +461,7 @@ test('根の国: つぼみを さかせないと 先へ 行けない・さかせ
       assert.ok(w && w.to.map === m.id && !condOk(w.show, () => false) && condOk(w.show, hasOf([C10A_BUDS[s.bud - 1]])), `${m.id} きのこ`);
       assert.ok(!m.warpAt.has(Math.floor(w.to.y) * m.w + Math.floor(w.to.x)) && !isBlocked(m, Math.floor(w.to.x), Math.floor(w.to.y), () => true));
       const top = reach(m, Math.floor(w.to.x), Math.floor(w.to.y), () => true);
-      assert.ok(D4.some(([dx, dy]) => top.has((P.lookout.y + dy) * m.w + P.lookout.x + dx)), `${m.id} 見はらし台に 行ける`);
+      assert.ok(D4.some(([dx, dy]) => top.has((P.lookout.y + dy) * m.w + P.lookout.x + dx)), `${m.id} 見晴らし台に 行ける`);
       assert.ok(top.has(s.back.y * m.w + s.back.x), `${m.id} とびおりる きのこ`);
     }
   }
@@ -499,7 +499,7 @@ test('スピカの歌: 赤・緑の 音を 手に 入れると 1ふしずつ ふ
 });
 
 for (const order of ['red', 'green']) {
-  test(`通し（ひとり・${order === 'red' ? '赤 → 緑' : '緑 → 赤'}）: くぼ地 → ${order === 'red' ? '赤の 道（溶岩に 追われる）→ 緑の 道' : '緑の 道 → 赤の 道'} → おまけ → 台に 置く（c10_act1）`, async () => {
+  test(`通し（ひとり・${order === 'red' ? '赤 → 緑' : '緑 → 赤'}）: 窪地 → ${order === 'red' ? '赤の 道（溶岩に 追われる）→ 緑の 道' : '緑の 道 → 赤の 道'} → おまけ → 台に 置く（c10_act1）`, async () => {
     const world = fixedWorld(order === 'red' ? 9411 : 9412);
     const { bot, c } = await act4Player(world, 'ソラ');
     const fought = [];
@@ -551,7 +551,7 @@ for (const order of ['red', 'green']) {
     await go(bot, H.x, H.y, opts);
     assert.equal(bot.s.map, 'overworld', 'うろから ささやきの森へ');
     await go(bot, STUMP10A.x, STUMP10A.y, opts);
-    assert.equal(bot.s.map, C10A_MAP.g2, '切りかぶから 大木へ');
+    assert.equal(bot.s.map, C10A_MAP.g2, '切り株から 大木へ');
     // E くぼ地の 台
     await talkTo(bot, 'c9a_crater', 'c9c_ped1', 0, opts);
     assert.ok(c.flags[C10A_PED.re], '赤の 台');
@@ -559,7 +559,7 @@ for (const order of ['red', 'green']) {
     await talkTo(bot, 'c9a_crater', 'c9c_ped4', 0, opts);
     assert.ok(c.flags[C10A.act1], '幕の クリア');
     assert.ok(!c.flags[C10A_PED.re] && !c.flags[C10A_PED.fa], '小さな フラグは 消す');
-    assert.ok(said(bot, '光の町'), 'スピカの 記おく');
+    assert.ok(said(bot, '光の町'), 'スピカの 記憶');
     assert.equal(c.objective, C10A_OBJ.act1);
     // くぼ地の 武具屋に 品が 4つ ふえた
     const shop = JSON.stringify(SCRIPTS.c9b_armorer(ctx(c.flags)));

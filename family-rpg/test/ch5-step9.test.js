@@ -208,7 +208,7 @@ test('すすみぐあい: c5_seal3 → c5_top → c5_nocto2 → c5_solitus → c
   assert.ok(mark(TOP_OBJ.top, CASTLE_TOP_ID, ['c5_top']).some((m) => m.x === TOP_POS.font.x && m.y === TOP_POS.font.y), 'いずみ');
   assert.ok(!mark(TOP_OBJ.top, CASTLE_TOP_ID, ['c5_top', FONT_FLAG]).some((m) => m.x === TOP_POS.font.x && m.y === TOP_POS.font.y), '休んだら 消える');
   assert.ok(mark(TOP_OBJ.top, CASTLE_TOP_ID, ['c5_top']).some((m) => m.x === TOP_POS.nocto.x && m.y === TOP_POS.nocto.y), 'ノクト');
-  assert.ok(mark(TOP_OBJ.solitus, CASTLE_TOP_ID).some((m) => m.x === TOP_POS.altar.x && m.y === TOP_POS.altar.y), '祭だん');
+  assert.ok(mark(TOP_OBJ.solitus, CASTLE_TOP_ID).some((m) => m.x === TOP_POS.altar.x && m.y === TOP_POS.altar.y), '祭壇');
   assert.equal(TOP_OBJ.endA, TOP_OBJ.solitus, 'エンディングの とちゅうは おなじ 文');
   assert.ok(mark(TOP_OBJ.solitus, 'hanono').some((m) => m.x === HANONO_POS.sorane.x && m.y === HANONO_POS.sorane.y), 'ハネノの 長ソラネ');
   assert.ok(mark(TOP_OBJ.solitus, 'overworld').some((m) => m.x === MAPS.overworld.npcById.elder.x), 'ホシフル村の ばあちゃん');
@@ -219,7 +219,7 @@ test('すすみぐあい: c5_seal3 → c5_top → c5_nocto2 → c5_solitus → c
 });
 
 // ───────────── マップ ─────────────
-test('星のない広間: 12階から 着く ところ・いずみ・ノクト・祭だんへ 行ける。下りかいだん・糸で 外へ。魔物は 出ない。ソリトゥスの あと 星が もどる', () => {
+test('星のない広間: 12階から 着く ところ・いずみ・ノクト・祭壇へ 行ける。下りかいだん・糸で 外へ。魔物は 出ない。ソリトゥスの あと 星が もどる', () => {
   const m = MAPS[CASTLE_TOP_ID];
   assert.ok(m && m.kind === 'dungeon' && !m.indoor, 'ダンジョン（糸・リレミトが 使える）');
   assert.equal(m.w, TOP_ROWS[0].length);
@@ -229,7 +229,7 @@ test('星のない広間: 12階から 着く ところ・いずみ・ノクト�
   assert.ok(m.triggers.some((t) => t.script === 'c5_ct_arrive' && ax >= t.x && ax < t.x + t.w && ay - 1 >= t.y && ay - 1 < t.y + t.h), '着いて 1歩で ことば');
   const r = reach(CASTLE_TOP_ID, [ax, ay], []);
   assert.ok(near(r, TOP_POS.font), 'いずみ');
-  assert.ok(near(r, TOP_POS.altar), '祭だん');
+  assert.ok(near(r, TOP_POS.altar), '祭壇');
   assert.ok(near(r, TOP_POS.nocto), 'ノクト');
   for (let x = 0; x < m.w; x++) assert.ok(!r(x, T9.y - 1) || m.triggers.some((t) => t.script === 'c5_ct_nocto' && x >= t.x && x < t.x + t.w), `大広間に 入る トリガーを よけて 通れない（${x}）`);
   const tr = m.triggers.find((t) => t.script === 'c5_ct_nocto');
@@ -357,7 +357,7 @@ test('ことばの かわり: 思い出の かけら 6つ・ピピの 手紙を 
   }
 });
 
-test('負けた とき: ノクトに 負けたら すすまない。ソリトゥスに 負けたら c5_nocto2 の まま → 祭だんを しらべると ソリトゥスから', { timeout: 200000 }, async () => {
+test('負けた とき: ノクトに 負けたら すすまない。ソリトゥスに 負けたら c5_nocto2 の まま → 祭壇を しらべると ソリトゥスから', { timeout: 200000 }, async () => {
   {
     const { bot, c } = await setup(9301);
     const fought = [];
@@ -462,7 +462,7 @@ test('とちゅうで 切れても だいじょうぶ: てっぺん・ハネノ�
       await place(b2, CASTLE_TOP_ID, A.x, A.y + 1);
       const fa = b2.msgs.length;
       await examine(b2, A.x, A.y);
-      assert.ok(!said(b2, '帰る場所は、ここにある', fa) && said(b2, '第1部　完', fa) && c.flags.c5_clear, '祭だんで ホシフル村から');
+      assert.ok(!said(b2, '帰る場所は、ここにある', fa) && said(b2, '第1部　完', fa) && c.flags.c5_clear, '祭壇で ホシフル村から');
       continue;
     }
     const E = MAPS.overworld.npcById.elder;
@@ -534,7 +534,7 @@ test('家族で: さそわれた 家族も いっしょに 戦って、いっし
 });
 
 // ───────────── クリアの あと ─────────────
-test('クリアの あと: ノクトが 酒場で 仲間に・町の 人の ことば（ホシフル村・クモイ地方・ハネノ・星読みの里）・集まった 人は 帰る・ピピが 飛ぶ・夕ぐれが 晴れる', { timeout: 60000 }, async () => {
+test('クリアの あと: ノクトが 酒場で 仲間に・町の 人の ことば（ホシフル村・クモイ地方・ハネノ・星読みの里）・集まった 人は 帰る・ピピが 飛ぶ・夕暮れが 晴れる', { timeout: 60000 }, async () => {
   // 酒場の ノクト（B9 の NOCTO_COMPANION に unlock c5_clear）
   assert.ok(NPC_SUPPORTS.some((n) => n.id === NOCTO_COMPANION.id && n.unlock === 'c5_clear'), '酒場に ならぶ しるし');
   assert.equal(NOCTO_SUPPORT.name, 'ノクト');
@@ -621,8 +621,8 @@ test('絵と 音: 広間の タイル（2D は 16×16 を ぬる・2.5D）・広
   }
   for (const id of TOP_KEEP_COLOR) assert.equal(partOfTile(id), 'none');
   assert.ok(isAnimated(T.STARLESS_ALTAR));
-  assert.notEqual(paintTile(T.STARLESS_ALTAR, 0, 0, 0).px.join(), paintTile(T.STARLESS_ALTAR, 0, 1, 0).px.join(), '祭だんの もやが ゆれる');
-  assert.ok(TOP_PROPS[T.STARLESS_ALTAR] && PROP_TILES.has(T.STARLESS_ALTAR), '2.5D の 祭だん');
+  assert.notEqual(paintTile(T.STARLESS_ALTAR, 0, 0, 0).px.join(), paintTile(T.STARLESS_ALTAR, 0, 1, 0).px.join(), '祭壇の もやが ゆれる');
+  assert.ok(TOP_PROPS[T.STARLESS_ALTAR] && PROP_TILES.has(T.STARLESS_ALTAR), '2.5D の 祭壇');
   // マップの タイルは ぜんぶ 絵が ある
   const m = MAPS[CASTLE_TOP_ID];
   const tiles = new Set(m.tiles);

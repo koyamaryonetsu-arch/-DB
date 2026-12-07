@@ -100,7 +100,7 @@ Object.assign(WORKS, {
 Object.assign(WORKS, {
   hanakappa: { name: 'はなかっぱ', trialGift: { hanakappa: 'r88_hk_tsubomi' } },
   oshiri: { name: 'おしり探偵', trialGift: { oshiri_tantei: 'r88_os_stick' } },
-  abarenbo: { name: '暴れんぼう将軍', trialGift: { abarenbo_shogun: 'r88_ab_kinagashi' } },
+  abarenbo: { name: '暴れん坊将軍', trialGift: { abarenbo_shogun: 'r88_ab_kinagashi' } },
   class3b: { name: '3年B組', trialGift: { homeroom_3b: 'r88_3b_shusseki' } },
 });
 

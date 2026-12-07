@@ -349,7 +349,7 @@ test('時の大王者: 知っている 人は 砂時計が さかさまの 間 �
 });
 
 // ───────────── モンスター闘技場 ランクEX3 ─────────────
-test('モンスター闘技場 ランクEX3: EX2 の つぎ・第8章クリアで 開く・おすすめ Lv96・王者は 色ちがい・くりかえして 装備は もらえない', () => {
+test('モンスター闘技場 ランクEX3: EX2 の つぎ・第8章クリアで 開く・おすすめ Lv96・王者は 色違い・くりかえして 装備は もらえない', () => {
   assert.deepEqual(MONARENA_RANK_IDS.slice(-3), ['EX', 'EX2', 'EX3']);
   const R = monRankInfo('EX3'), EX2 = monRankInfo('EX2');
   assert.deepEqual([R.lv, R.need, R.legend], [96, 'c8_solitus', true]);
@@ -359,7 +359,7 @@ test('モンスター闘技場 ランクEX3: EX2 の つぎ・第8章クリア�
   assert.equal(R.fights.length, 3);
   for (const f of R.fights.slice(0, 2)) for (const sp of f) assert.ok(MONSTERS_C8B[sp] || MONSTERS_C8C[sp], `EX3: ${sp} は 第8章 第2幕・第3幕の 魔物`);
   const champ = MONSTERS[monChampOf(R)];
-  assert.ok(champ?.variant && champ.noBefriend, '王者は 色ちがい');
+  assert.ok(champ?.variant && champ.noBefriend, '王者は 色違い');
   assert.ok(MONSTERS_C8B[champ.variant.base] || MONSTERS_C8C[champ.variant.base]);
   noBad(champ.name);
   assert.ok(R.hint.includes(champ.name), 'ヒントは 王者の 名前で');

@@ -99,7 +99,7 @@ async function finishBattle(world, bots, ctx, max = 20000) {
 }
 
 // ───────────── 申しこみ ─────────────
-test('一覧: 闘技場に いる 家族だけ。申しこめない わけ', async () => {
+test('一覧: 闘技場に いる 家族だけ。申し込めない わけ', async () => {
   const { world } = await makeWorld(1);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ');
@@ -120,7 +120,7 @@ test('一覧: 闘技場に いる 家族だけ。申しこめない わけ', asy
   assert.equal(live(C.bot, { op: 'invite', sid: A.bot.s.id }).ok, false);
 });
 
-test('申しこみ → ことわる: 申しこんだ 人に 知らせ。もう一度 申しこめる', async () => {
+test('申し込み → ことわる: 申し込んだ 人に 知らせ。もう一度 申し込める', async () => {
   const { world } = await makeWorld(2);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ');
@@ -145,7 +145,7 @@ test('申しこみ → ことわる: 申しこんだ 人に 知らせ。もう�
   assert.equal(live(A.bot, { op: 'invite', sid: B.bot.s.id }).ok, true);
 });
 
-test('時間切れ・やめる（申しこみの 間・チームを 選ぶ 間）・闘技場を はなれる', async () => {
+test('時間切れ・やめる（申し込みの 間・チームを 選ぶ 間）・闘技場を はなれる', async () => {
   const { world, clock } = await makeWorld(3);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ');
@@ -161,8 +161,8 @@ test('時間切れ・やめる（申しこみの 間・チームを 選ぶ 間�
   live(A.bot, { op: 'invite', sid: B.bot.s.id });
   const id = lastPush(B.bot).id;
   assert.equal(live(A.bot, { op: 'cancel', id }).ok, true);
-  assert.match(lastPush(B.bot).text, /ソラが、申しこみをやめたよ/);
-  assert.equal(live(B.bot, { op: 'answer', id, ok: true }).ok, false, 'おわった 申しこみは うけられない');
+  assert.match(lastPush(B.bot).text, /ソラが、申し込みをやめたよ/);
+  assert.equal(live(B.bot, { op: 'answer', id, ok: true }).ok, false, 'おわった 申し込みは うけられない');
   // うけた あとで やめる（チームを 選ぶ 間）
   live(A.bot, { op: 'invite', sid: B.bot.s.id });
   const id2 = lastPush(B.bot).id;
@@ -217,7 +217,7 @@ test('チーム: まちがった チームは だめ・選びなおし（unready
 });
 
 // ───────────── 戦い ─────────────
-test('戦い: a は ふつうの 見え方・b は 敵と みかたを 入れかえた 見え方。おたがいの コマンドと 作戦の AI', async () => {
+test('戦い: a は ふつうの 見え方・b は 敵と みかたを 入れ替えた 見え方。おたがいの コマンドと 作戦の AI', async () => {
   const { world } = await makeWorld(5);
   const A = await player(world, 'ソラ', { manual: 1, lv: 20 });
   const B = await player(world, 'ユイ', { manual: 2, mons: ['wolf', 'frog', 'fuwari', 'dark_bat'], lv: 20 });
@@ -384,7 +384,7 @@ test('ウェイト: b が コマンドを えらんでいる 間も 止まる。
   await finishBattle(world, [A.bot, B.bot], ctx);
 });
 
-test('通信が とぎれた: しばらくは オート・もどれば つづき（b は 入れかえた 見え方）・もどらなければ のこった 人の 勝ち（記録なし）', async () => {
+test('通信が とぎれた: しばらくは オート・もどれば つづき（b は 入れ替えた 見え方）・もどらなければ のこった 人の 勝ち（記録なし）', async () => {
   const { world, clock } = await makeWorld(8);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ', { manual: 2 });
@@ -484,7 +484,7 @@ test('記録の 手直し: live は のこる・こわれた ものは けす', 
   assert.deepEqual(monArenaRecord(c).live.y, { w: 2, l: 0, first: true });
 });
 
-test('画面: その場の 対戦を 受付に つなぐ・game.js が 知らせを 受けとる・漢字', () => {
+test('画面: その場の 対戦を 受付に つなぐ・game.js が 知らせを 受け取る・漢字', () => {
   const ui = readFileSync(new URL('../public/js/client/ui/monarena-live.js', import.meta.url), 'utf8');
   assert.match(ui, /MONARENA_EXTRA\.push\(/);
   assert.match(ui, /value: 'live'/);

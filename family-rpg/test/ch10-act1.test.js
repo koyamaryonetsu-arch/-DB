@@ -240,7 +240,7 @@ async function bonusAndEnd(bot, opts) {
   assert.equal(c.objective, act1ClearObjective());
   assert.equal(storyPlace(c).label, '第3部 第2章 第1幕');
   assert.ok(storyPlace(c).cleared);
-  assert.ok(C10A_SHOP_ADD.every((id) => SHOPS.c10a_crater.items.includes(id)), 'くぼ地の 武具屋に 品が ふえた');
+  assert.ok(C10A_SHOP_ADD.every((id) => SHOPS.c10a_crater.items.includes(id)), '窪地の 武具屋に 品が ふえた');
 }
 
 test('幕が 開いて いる（PART3_C10A_OPEN）: 第1章 クリアの 目標は 第2章の はじまり', () => {
@@ -250,7 +250,7 @@ test('幕が 開いて いる（PART3_C10A_OPEN）: 第1章 クリアの 目標�
 });
 
 for (const order of ['red', 'green']) {
-  test(`通し（本当の 戦い・${order === 'red' ? '赤 → 緑' : '緑 → 赤'}）: くぼ地 → ${order === 'red' ? '赤 → 緑' : '緑 → 赤'} → おまけ → 台（c10_act1）。宝箱 14こ`, { timeout: 1500000 }, async () => withOld(OLD10, async () => {
+  test(`通し（本当の 戦い・${order === 'red' ? '赤 → 緑' : '緑 → 赤'}）: 窪地 → ${order === 'red' ? '赤 → 緑' : '緑 → 赤'} → おまけ → 台（c10_act1）。宝箱 14こ`, { timeout: 1500000 }, async () => withOld(OLD10, async () => {
     // 第111回 A班: 赤の たね 9421 → 9423（作戦の 見直しで 9421 では はじめの 完全オートが 科学者に 勝った。9423〜9429 は 負ける。
     //   この テストは 負けた あとの ヒントと やり直しを 見る。docs/plan-r111-tactics.md）
     const world = fixedWorld(order === 'red' ? 9423 : 9422);

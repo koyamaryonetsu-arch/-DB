@@ -184,7 +184,7 @@ test('1体ずつ きめた もの: ポケモンは タイプの とおり・第6
   }
 });
 
-test('色ちがいは もとの 魔物の 水を うけつぐ', () => {
+test('色違いは もとの 魔物の 水を うけつぐ', () => {
   for (const [base, kind] of [['gear_beetle', 'red'], ['chrono_knight', 'clock'], ['sand_slime', 'dark'], ['marine_slime', 'gold'], ['snowman', 'shadow'], ['lamp', 'dark']]) {
     const id = registerVariant(base, kind);
     assert.equal(id, variantId(base, kind));

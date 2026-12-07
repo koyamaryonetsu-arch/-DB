@@ -38,7 +38,7 @@ import { BOOK_TEXT } from '../public/js/shared/world/tokei-use.js';
 import { dungeonExit } from '../public/js/shared/world/escape.js';
 import { DAY_MS, FIRE_HALF } from '../public/js/shared/world/clock.js';
 import { gainExp, expForLevel } from '../public/js/shared/stats.js';
-import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
+import { gameFiles, checkFile, checkText } from '../tools/kanji-check.mjs';
 import { Bot, tickN } from './helpers.js';
 
 const at = (frac) => 50 * DAY_MS + Math.round(frac * DAY_MS);
@@ -508,8 +508,8 @@ test('時計塔: どの 階も ひとりで とける（針の 橋・ドッス�
     const hub = `past:${C.cx},${C.cy + 1}`;
     for (let h = 0; h < 12; h++) {
       const st = [HOUR(n, h)];
-      assert.equal(tkSolve(n, { levers: false, start: st }).cells.has(hub), h === C.enter, `${n}階 ${h}時: まん中の 台へ`);
-      assert.equal(tkSolve(n, { levers: false, start: st, from: { era: 'past', x: C.cx, y: C.cy + 1 } }).goals.length > 0, h === C.goal, `${n}階 ${h}時: まん中の 台から 先へ`);
+      assert.equal(tkSolve(n, { levers: false, start: st }).cells.has(hub), h === C.enter, `${n}階 ${h}時: 真ん中の 台へ`);
+      assert.equal(tkSolve(n, { levers: false, start: st, from: { era: 'past', x: C.cx, y: C.cy + 1 } }).goals.length > 0, h === C.goal, `${n}階 ${h}時: 真ん中の 台から 先へ`);
     }
   }
   // 2階・4階: 止まった 水を 歩かないと 行けない
@@ -584,12 +584,12 @@ test('ドッスン（落ちてくる 石）: a と b は となりあわない�
   frozenPhase(5);
 });
 
-test('止まった 部屋: 歩数で 止まりが 切れる（止まった 水の 上が 近道・まわり道では 間に 合わない）。止まった 魔物は 通れない', () => {
+test('止まった 部屋: 歩数で 止まりが 切れる（止まった 水の 上が 近道・回り道では 間に 合わない）。止まった 魔物は 通れない', () => {
   for (const n of [2, 4]) {
     const r = stopPath(n);
     const dry = stopPath(n, false);
     assert.ok(r.best <= STOP_STEPS[n], `${n}階: 止まった 水の 上なら 間に 合う（${r.best}/${STOP_STEPS[n]}）`);
-    assert.ok(dry.best > STOP_STEPS[n], `${n}階: まわり道では 間に 合わない（${dry.best}）`);
+    assert.ok(dry.best > STOP_STEPS[n], `${n}階: 回り道では 間に 合わない（${dry.best}）`);
     assert.equal(r.room.steps, STOP_STEPS[n]);
     assert.ok(MAPS[tkMapId(n)].zoneAt(r.entry.x, r.entry.y).startsWith('safe'), '止まった 部屋は 魔物が 出ない');
   }
@@ -600,7 +600,7 @@ test('止まった 部屋: 歩数で 止まりが 切れる（止まった 水�
 });
 
 // ───────────── 大時計の 針（サーバー）─────────────
-test('1階の 大時計（ひとりで）: スイッチで 針を 6時 → まん中の 台 → 2時 → 上の 階へ。針の 上に 人が いる ときは 回らない', { timeout: 200000 }, async () => {
+test('1階の 大時計（ひとりで）: スイッチで 針を 6時 → 真ん中の 台 → 2時 → 上の 階へ。針の 上に 人が いる ときは 回らない', { timeout: 200000 }, async () => {
   const { bot, c } = await setup(7101, 'c6_tower');
   const C = CLOCKS[1];
   const [lx, ly] = C.levers[0];
@@ -614,7 +614,7 @@ test('1階の 大時計（ひとりで）: スイッチで 針を 6時 → ま�
   // 針の 橋を わたって まん中の 台へ
   const hub = { x: C.cx, y: C.cy + 1 };
   await walkTo(bot, hub.x, hub.y);
-  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [hub.x, hub.y], 'まん中の 台');
+  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [hub.x, hub.y], '真ん中の 台');
   // 2時（+3 +3 +1 +1）
   for (const ch of [1, 1, 0, 0]) { bot.choice = ch; await examine(bot, C.cx, C.cy); }
   assert.equal(hourOf(1, (f) => !!c.flags[f]), 2, '2時');
@@ -636,7 +636,7 @@ test('1階の 大時計（ひとりで）: スイッチで 針を 6時 → ま�
 });
 
 // ───────────── 止まった 部屋（サーバー）─────────────
-test('2階（ひとりで）: ドッスンを 待って 通る・止まった 部屋は まわり道だと 入口へ もどされる・止まった 水の 上なら ぬけられる', { timeout: 200000 }, async () => {
+test('2階（ひとりで）: ドッスンを 待って 通る・止まった 部屋は 回り道だと 入口へ もどされる・止まった 水の 上なら ぬけられる', { timeout: 200000 }, async () => {
   const { bot, clock } = await setup(7201, 'c6_tower', { extra: [TF(2)] });
   const a = tkArrive(2);
   await place(bot, 'tokei_2f', Math.floor(a.x), Math.floor(a.y));
@@ -654,7 +654,7 @@ test('2階（ひとりで）: ドッスンを 待って 通る・止まった �
     if (Math.floor(bot.s.y) === E.y && Math.floor(bot.s.x) === E.x) break;
   }
   assert.ok(toasted(bot, '止まった部屋だ', f0), 'はじまりの 知らせ');
-  assert.ok(toasted(bot, '部屋の入口にもどされて', f0), 'まわり道は 入口へ');
+  assert.ok(toasted(bot, '部屋の入口にもどされて', f0), '回り道は 入口へ');
   assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [E.x, E.y]);
   // 止まった 水の 上を 通る 近道
   const wet = [[20, 10], [20, 9]];
@@ -668,7 +668,7 @@ test('2階（ひとりで）: ドッスンを 待って 通る・止まった �
   assert.equal(bot.s.map, 'tokei_3f', '3階へ');
 });
 
-test('4階（ひとりで）: 止まった 部屋の おくの スイッチで 6時（止まりが 切れて 入口へ）→ 6時の ふち → まん中の 台で 3時 → 上の 階へ', { timeout: 200000 }, async () => {
+test('4階（ひとりで）: 止まった 部屋の おくの スイッチで 6時（止まりが 切れて 入口へ）→ 6時の ふち → 真ん中の 台で 3時 → 上の 階へ', { timeout: 200000 }, async () => {
   const { bot, c } = await setup(7401, 'c6_tower', { extra: [TF(2), TF(3), TURN3, TF(4)] });
   const a = tkArrive(4);
   await place(bot, 'tokei_4f', Math.floor(a.x), Math.floor(a.y));
@@ -687,7 +687,7 @@ test('4階（ひとりで）: 止まった 部屋の おくの スイッチで 6
   assert.ok(toasted(bot, '部屋の入口にもどされて', f0) || Math.floor(bot.s.y) >= E.y, '止まった 部屋を 出た');
   const C = CLOCKS[4];
   await walkTo(bot, C.cx, C.cy + 1);
-  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [C.cx, C.cy + 1], 'まん中の 台');
+  assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [C.cx, C.cy + 1], '真ん中の 台');
   for (const ch of [1, 1, 1]) { bot.choice = ch; await examine(bot, C.cx, C.cy); }
   assert.equal(hourOf(4, (f) => !!c.flags[f]), 3, '3時');
   const up = TK_POS[4].up;
@@ -990,7 +990,7 @@ test('星読みの しおり: 時計塔の 中で その 階の ヒント（1回
 });
 
 // ───────────── より道 ─────────────
-test('より道「トキネの砂時計のかざり」: c6_kanata の あとから。12こ（しるしは つぎの 1つ）・6こで ★5・12こで 砂時計が きれいに', { timeout: 300000 }, async () => {
+test('寄り道「トキネの砂時計のかざり」: c6_kanata の あとから。12こ（しるしは つぎの 1つ）・6こで ★5・12こで 砂時計が きれいに', { timeout: 300000 }, async () => {
   assert.equal(ORN_SPOTS.length, 12);
   assert.equal(ORN_NEED, 6);
   // 場所: どれも その マップで 歩ける 所。今と 千年前の 両方に ある
@@ -1031,7 +1031,7 @@ test('より道「トキネの砂時計のかざり」: c6_kanata の あとか�
   assert.ok(sideQuestHint(half)?.includes('砂時計のかざり'));
 });
 
-test('より道は 家族でも: ユイが 拾っても リーダーの 世界で すすむ', { timeout: 120000 }, async () => {
+test('寄り道は 家族でも: ユイが 拾っても リーダーの 世界で すすむ', { timeout: 120000 }, async () => {
   const { world, papa, yui, Pa, Y } = await family(7962, 'c6_kanata', [ORN.start]);
   const p = ORN_SPOTS[0];
   world.placeSession(Pa, p.map, p.x + 0.5, p.y + 1.5, 'up', true);
@@ -1050,7 +1050,7 @@ test('文字: 第6章 Step 5 の ファイルは 文字の ルールの チェ�
   for (const f of gameFiles().filter((g) => mine.some((x) => g.endsWith(x)))) assert.deepEqual(checkFile(f).filter((r) => r.kind !== 'kana'), [], f);
   const all = JSON.stringify(Object.entries(SCRIPTS).filter(([k]) => k.startsWith('c6_t') || k.startsWith('c6_orn') || k.startsWith('c6_c')).map(([, fn]) => { try { return fn(ctx(flagsOf(...UPTO('c6_bell')))); } catch { return []; } }));
   assert.ok(!/\d+さい|\d+年生/.test(all), '年を 言わない');
-  assert.ok(!/[鐘扉押渡祈]/.test(all), '使えない 漢字');
+  assert.deepEqual(checkText(all).filter((p) => p.kind === 'hard'), [], '使えない 漢字');
 });
 
 test('絵と 音: 時計塔の タイル（2D は 16×16 を ぬる・2.5D）・テーマ・人の え・時計塔の 曲', async () => {

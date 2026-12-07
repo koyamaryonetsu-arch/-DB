@@ -30,7 +30,7 @@ function mockCtx() {
   return x;
 }
 
-test('竜の紋章: まん中の たての ひし形（下が 長い）・左右 たいしょうの つの・つばさ・かぎ', () => {
+test('竜の紋章: 真ん中の たての ひし形（下が 長い）・左右 たいしょうの つの・つばさ・かぎ', () => {
   const P = DRAGON_PARTS;
   for (const pts of [P.gem, ...P.horns, ...P.wings, ...P.barbs]) assert.ok(all(pts));
   const g = box([P.gem]);
@@ -55,7 +55,7 @@ test('ロトの紋章: 上に ひろげた つばさ（4まいの はね）・�
   const tips = R.filter((p, i) => i > 0 && i < R.length - 1 && p[1] < R[i - 1][1] && p[1] < R[i + 1][1]);
   assert.equal(tips.length, 4, JSON.stringify(tips));
   assert.equal(P.tail.length, 3, 'しっぽは 3まい');
-  assert.ok(box(P.tail).y1 >= 0.99, 'しっぽは 下の まん中で とがる');
+  assert.ok(box(P.tail).y1 >= 0.99, 'しっぽは 下の 真ん中で とがる');
   assert.ok(all(ROTO_SIL) && ROTO_SIL.length > 30);
   assert.match(src('crest-shapes.js'), /#e8303a/, 'むねの 赤い 石');
 });
@@ -87,7 +87,7 @@ test('エフェクト: g4Crest・g4Loto・j8crest が 新しい かたちで か
   for (const f of ['axfx-g4-fine.js', 'battlefx-jobs8.js', 'axkit.js', 'hero-r40.js', 'hero-outfit.js']) assert.match(src(f), /crest-shapes\.js/, f);
 });
 
-test('ドット: ひたいと 手の こうの 竜の紋章は 左右 たいしょうで、まん中に 赤', () => {
+test('ドット: ひたいと 手の こうの 竜の紋章は 左右 たいしょうで、真ん中に 赤', () => {
   for (const [k, rows] of Object.entries(DRAGON_STAMP)) {
     for (const r of rows) assert.equal(r, [...r].reverse().join(''), `${k}: ${r}`);
     assert.ok(rows.some((r) => /[Rr]/.test(r)), `${k} 赤`);

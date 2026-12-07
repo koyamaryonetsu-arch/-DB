@@ -42,7 +42,7 @@ const shopBest = (it) => Math.max(0, ...pool(it).filter((x) => x.price > 0 && !(
 const starBest = (it) => Math.max(0, ...pool(it).filter((x) => !(x.price > 0) && !x.forge && x.rarity >= 2).map((x) => x[mainKey(it)] || 0));
 
 // ───────────── かじ屋の「作る」 ─────────────
-test('かじ屋: ランク6〜10の レシピ。武器は いろいろな 種類・よろい・たて・頭。店では 売っていない', () => {
+test('鍛冶屋: ランク6〜10の レシピ。武器は いろいろな 種類・よろい・たて・頭。店では 売っていない', () => {
   const shopAll = new Set(Object.values(SHOPS).flatMap((sh) => shopItems(sh, () => true)));
   const byRank = new Map();
   for (const r of FORGE_R65_RECIPES) {
@@ -52,7 +52,7 @@ test('かじ屋: ランク6〜10の レシピ。武器は いろいろな 種類
     assert.ok(GEAR.includes(it.type), `${r.id}: 武器・よろい・たて・頭`);
     assert.ok(it.forge && it.rarity === 1 && !(it.price > 0) && !shopAll.has(r.id), `${r.id}: 店では 売っていない`);
     assert.ok(it.rank >= 6 && it.rank <= 10, r.id);
-    assert.equal(rareWhereText(r.id), 'ふしぎなかじで作る');
+    assert.equal(rareWhereText(r.id), 'ふしぎな鍛冶で作る');
     assert.ok(it.desc && CRAFT_R65_KANA[r.id] && !/[一-龯]/.test(itemKana(r.id)), `${r.id}: せつめい・読み`);
     assert.ok(ITEMS[`${r.id}+1`], `${r.id}: きたえられる`);
     assert.equal(maxPlus(r.id, {}), it.rank >= 7 ? 5 : 4);
@@ -69,7 +69,7 @@ test('かじ屋: ランク6〜10の レシピ。武器は いろいろな 種類
   assert.equal(starsFor(ITEMS.f10k_river_sword), 5);
 });
 
-test('かじ屋: 強さは その ころの 店の 品より 少し 上・★の 品（宝箱・ボス）より 上には ならない', () => {
+test('鍛冶屋: 強さは その ころの 店の 品より 少し 上・★の 品（宝箱・ボス）より 上には ならない', () => {
   for (const r of FORGE_R65_RECIPES) {
     const it = ITEMS[r.id];
     const v = it[mainKey(it)];
@@ -85,7 +85,7 @@ test('かじ屋: 強さは その ころの 店の 品より 少し 上・★の
   assert.ok(ITEMS.f10k_river_sword.atk < ITEMS.c7t_temple_sword.atk, '神殿の 宝箱の 剣より 弱い');
 });
 
-test('かじ屋: 作って 売っても もうからない・分解は 素材の 半分まで・素材は 魔物が 落とす（入手先が わかる）', () => {
+test('鍛冶屋: 作って 売っても もうからない・分解は 素材の 半分まで・素材は 魔物が 落とす（入手先が わかる）', () => {
   for (const r of FORGE_R65_RECIPES) {
     const cost = r.gold + r.mats.reduce((a, [m, n]) => a + sellPrice(m) * n, 0);
     assert.ok(sellPrice(r.id) < cost, `${r.id}: 売り値 ${sellPrice(r.id)} < ${cost}`);
@@ -110,7 +110,7 @@ test('かじ屋: 作って 売っても もうからない・分解は 素材の
   assert.ok(uses(10, ['p6_time_sand', 'p6_old_gear']));
 });
 
-test('かじ屋: 物語の しるしで 作れる ように なる（ランク6 第3章クリア 〜 第7章 カリム）', () => {
+test('鍛冶屋: 物語の しるしで 作れる ように なる（ランク6 第3章クリア 〜 第7章 カリム）', () => {
   assert.deepEqual(FORGE_R65_OPEN, { 6: 'c3_clear', 7: 'c4_duna', 8: 'c4_clear', 9: 'c5_castle', 10: 'c6_past' });
   for (const [rk, f] of Object.entries(FORGE_R65_OPEN)) assert.equal(RECIPE_OPEN[rk], f);
   const ids = (flags) => openRecipes((f) => flags.includes(f)).map((r) => r.id);
@@ -140,7 +140,7 @@ const svc = (bot, msg) => {
   return lastSvc(bot);
 };
 
-test('かじ屋（サーバー）: 千年前の 里の あとで ランク10・カリムの あとで 第7章の 品が 作れる', async () => {
+test('鍛冶屋（サーバー）: 千年前の 里の あとで ランク10・カリムの あとで 第7章の 品が 作れる', async () => {
   const { bot, c } = await solo();
   c.gold = 60000;
   for (const [m, n] of [['p6_time_sand', 30], ['silver_shard', 20], ['iron_shard', 30], ['magic_water', 5], ['star_shard', 10]]) addItem(c, m, n);
@@ -167,7 +167,7 @@ test('かじ屋（サーバー）: 千年前の 里の あとで ランク10・�
 });
 
 // ───────────── れん金 ─────────────
-test('れん金: 第6章（c6_start）・第7章（c7_start）の レシピ。組み合わせは かぶらない・作って 売っても もうからない', () => {
+test('錬金: 第6章（c6_start）・第7章（c7_start）の レシピ。組み合わせは かぶらない・作って 売っても もうからない', () => {
   assert.equal(TIER_FLAG[6], 'c6_start');
   assert.equal(TIER_FLAG[7], 'c7_start');
   for (const t of [6, 7]) {
@@ -175,7 +175,7 @@ test('れん金: 第6章（c6_start）・第7章（c7_start）の レシピ。�
     assert.ok(list.length >= 5 && list.length <= 8, `第${t}章 ${list.length}こ`);
     assert.ok(list.some((r) => ITEMS[r.out].type === 'use'), `第${t}章: よく効く 道具`);
     assert.ok(list.some((r) => ITEMS[r.out].type === 'acc'), `第${t}章: アクセサリー`);
-    assert.ok(list.some((r) => GEAR.includes(ITEMS[r.out].type) && ITEMS[r.out].src === 'alchemy'), `第${t}章: れん金でしか 作れない ★装備`);
+    assert.ok(list.some((r) => GEAR.includes(ITEMS[r.out].type) && ITEMS[r.out].src === 'alchemy'), `第${t}章: 錬金でしか 作れない ★装備`);
   }
   const keys = new Map(RECIPES.map((r) => [[...r.ins].sort().join('|'), r.id]));
   assert.equal(keys.size, RECIPES.length, '組み合わせは かぶらない');
@@ -189,11 +189,11 @@ test('れん金: 第6章（c6_start）・第7章（c7_start）の レシピ。�
     const cost = r.ins.reduce((a, id) => a + Math.max(sellPrice(id), ITEMS[id].price || 0), 0);
     assert.ok(sellPrice(r.out) <= cost * 1.6 + 20, `${r.id}: ${sellPrice(r.out)} / ${cost}`);
     // 材料は 第6章・第7章で 手に入る（店か 魔物）
-    for (const id of r.ins) assert.ok(itemSources(id).length || RECIPES.some((x) => x.out === id), `${r.id}: ${id} の 入手先（または れん金で 作れる）`);
+    for (const id of r.ins) assert.ok(itemSources(id).length || RECIPES.some((x) => x.out === id), `${r.id}: ${id} の 入手先（または 錬金で 作れる）`);
   }
 });
 
-test('れん金: ★装備・アクセサリーは その章の 宝箱より 少し 弱い（とくせい つき）', () => {
+test('錬金: ★装備・アクセサリーは その章の 宝箱より 少し 弱い（とくせい つき）', () => {
   for (const r of ALCH_R65_RECIPES) {
     const it = ITEMS[r.out];
     if (it.type === 'use') {
@@ -210,7 +210,7 @@ test('れん金: ★装備・アクセサリーは その章の 宝箱より 少
   }
 });
 
-test('れん金: 新しい 章の レシピは その章まで 進んだ 人だけ。本だな・メモ・親方で わかる（早い 章から）', () => {
+test('錬金: 新しい 章の レシピは その章まで 進んだ 人だけ。本棚・メモ・親方で わかる（早い 章から）', () => {
   const c = newCharacter({ id: 'a1', name: 'ソラ', job: 'warrior', look: {} });
   c.keyItems = [ALCHEMY_POT];
   const flags = (c2) => (f) => !!c2.flags?.[f];
@@ -227,10 +227,10 @@ test('れん金: 新しい 章の レシピは その章まで 進んだ 人だ�
   const world = { rng: makeRng(3), sendSelf() {}, markDirty() {} };
   const s = { char: c };
   const steps = alchemyShelf(world, s, 'c7:1:1');
-  assert.ok(steps, '本だなで わかる');
+  assert.ok(steps, '本棚で わかる');
   const got = knownRecipes(c).at(-1);
   assert.equal(RECIPE_BY_ID[got].tier, 6, '早い 章（第6章）から');
-  assert.equal(alchemyShelf(world, s, 'c7:1:1'), null, '同じ 本だなは 1回');
+  assert.equal(alchemyShelf(world, s, 'c7:1:1'), null, '同じ 本棚は 1回');
   // メモ
   addItem(c, 'alchemy_memo', 1);
   let res = null;
@@ -241,7 +241,7 @@ test('れん金: 新しい 章の レシピは その章まで 進んだ 人だ�
   c.alchemy.known = RECIPES.filter((r) => r.tier <= 5 || r.reborn).map((r) => r.id);
   const w2 = { ...world, rng: makeRng(4) };
   const tip = forgePotGift(w2, s, 'town');
-  assert.ok(tip.tip && /れん金のコツ/.test(tip.tip), JSON.stringify(tip));
+  assert.ok(tip.tip && /錬金のコツ/.test(tip.tip), JSON.stringify(tip));
   assert.ok(ALCH_R65_KEEPER.includes(knownRecipes(c).at(-1)));
   // ぜんぶ 知ると もう わからない
   c.alchemy.known = RECIPES.map((r) => r.id);

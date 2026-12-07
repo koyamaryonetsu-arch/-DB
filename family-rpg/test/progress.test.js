@@ -24,7 +24,7 @@ test('フラグから 今の 目標が わかる', () => {
   assert.equal(objectiveFromFlags({ flags: flags('p_start', 'c1_cave'), chests: { b2_key: true } }), 'カギで、おくのとびらを開けよう');
   assert.equal(objectiveFromFlags({ flags: flags('c1_cave', 'c1_door'), chests: { b2_key: true } }), 'おくの部屋へ進もう（泉で回復してから行こう）');
   assert.equal(objectiveFromFlags({ flags: flags('c1_clear') }), CH1_CLEAR_OBJECTIVE);
-  assert.equal(objectiveFromFlags({ flags: flags('c1_clear', 'c2_start', 'c2_ship', 'c2_port_seen', 'c2_port') }), '南の小島の「海鳴りの洞窟」で、光の玉を取りもどそう');
+  assert.equal(objectiveFromFlags({ flags: flags('c1_clear', 'c2_start', 'c2_ship', 'c2_port_seen', 'c2_port') }), '南の小島の「海鳴りの洞窟」で、光の玉を取り戻そう');
   // 風の笛を もらったら 第3章の 入り口（ホシミばあちゃん）。むかしの 文も 知っている 文の まま
   assert.equal(objectiveFromFlags({ flags: flags('c2_clear', SKY_FLAG) }), C3_LEAD_OBJECTIVE);
   assert.ok(KNOWN_OBJECTIVES.has(SKY_OBJECTIVE));
@@ -42,7 +42,7 @@ test('古い 文・からっぽの 目標だけ なおす（今の 文は その
   assert.equal(now.objective, '北のルミナの町へ行き、町長に会おう');
 });
 
-test('セーブを 読みこむと 古い 目標が なおる', async () => {
+test('セーブを 読み込むと 古い 目標が なおる', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(3), rateLimit: false });
   const bot = new Bot(world, 'ユイ');
   await bot.login();

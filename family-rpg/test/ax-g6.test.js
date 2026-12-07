@@ -54,15 +54,15 @@ test('第48回 G6: 守護の呪文は 銀色の 牡鹿が 敵ぜんぶを かけ
   }
 });
 
-test('第48回 G6: 大地のやりは 陣なし（両手 パン！）、ほかの れん成は 陣が ある', () => {
+test('第48回 G6: 大地のやりは 陣なし（両手 パン！）、ほかの 錬成は 陣が ある', () => {
   const yari = collect('ax_daichi_yari', THREE, { ability: 'fullmetal_sig' });
-  assert.equal(yari.all.filter((p) => p.kind === 'g6Circ' || p.kind === 'axGlyph' || (p.kind === 'axAura' && p.style === 'glyph')).length, 0, 'れん成陣の つぶ なし');
+  assert.equal(yari.all.filter((p) => p.kind === 'g6Circ' || p.kind === 'axGlyph' || (p.kind === 'axAura' && p.style === 'glyph')).length, 0, '錬成陣の つぶ なし');
   assert.equal(AX_TIME_G6.ax_daichi_yari.charge.kind, 'generic');
   assert.ok(yari.release.filter((p) => p.kind === 'g6Spike' && p.form === 'spear').length === 3, '的ごとに 巨大な やり');
   for (const a of ['ax_ishi_toge', 'ax_ishi_hashira', 'ax_toge_mori', 'ax_rensei_daibakuhatsu']) assert.ok(collect(a).release.some((p) => p.kind === 'g6Circ'), `${a} は 陣`);
 });
 
-test('第48回 G6: れん成の なかまは とげが ふえて 大きく なる', () => {
+test('第48回 G6: 錬成の なかまは とげが ふえて 大きく なる', () => {
   const sp = (a) => collect(a).release.filter((p) => p.kind === 'g6Spike');
   const toge = sp('ax_ishi_toge'), hashira = sp('ax_ishi_hashira'), mori = sp('ax_toge_mori'), yari = sp('ax_daichi_yari');
   assert.equal(toge.length, 3, '石のとげは 3本');
@@ -104,7 +104,7 @@ test('第48回 G6: 怪盗キッドの しるし（白い グライダー・ハ�
   assert.ok(sprs(collect('ax_surikae').release, 'rose').length === 1, '白い バラ');
 });
 
-test('第48回 G6: 焔の錬金術は 白い 手ぶくろで 指を ならして から 炎', () => {
+test('第48回 G6: 焔の錬金術は 白い 手袋で 指を ならして から 炎', () => {
   for (const a of ['ax_yubi_pacchin', 'ax_honoo_ouzu']) {
     const { release } = collect(a);
     const g = sprs(release, 'glove');

@@ -244,7 +244,7 @@ test('第66回 E1班の 技: 6〜7こ・Lv10 が いちばん MP・看板の 技
     assert.ok(has(j, (p) => p.type === 'scan') && has(j, (p) => p.type === 'debuff'), `${j}: 調べて 弱らせる`);
     assert.ok(has(j, (p) => p.type === 'phys' && p.hits >= 3), `${j}: 速い 連打`);
   }
-  assert.ok(['探てい', 'なぞの組織', '警察官'].every((w) => JOBS.triple_face.learn.some(([, id]) => ABILITIES[id].name.includes(w))), '3つの 顔');
+  assert.ok(['探偵', 'なぞの組織', '警察官'].every((w) => JOBS.triple_face.learn.some(([, id]) => ABILITIES[id].name.includes(w))), '3つの 顔');
   // 火消しの神・ハイパーレスキュー: 助け出す・水で 敵全体
   for (const j of ['hyper_rescue', 'hikeshi_god']) {
     assert.ok(has(j, (p) => p.type === 'revive'), `${j}: 助け出す`);
@@ -254,7 +254,7 @@ test('第66回 E1班の 技: 6〜7こ・Lv10 が いちばん MP・看板の 技
   }
   // 世界一の配信者・登録者1000万人: 声えんで 強く なる・コメントの 嵐で 敵全体
   for (const j of ['top_streamer', 'world_streamer']) {
-    assert.ok(has(j, (p) => p.type === 'buff' && (p.stats || []).includes('mag')), `${j}: 声えんで 強く`);
+    assert.ok(has(j, (p) => p.type === 'buff' && (p.stats || []).includes('mag')), `${j}: 声援で 強く`);
     assert.ok(JOBS[j].learn.some(([, id]) => ABILITIES[id].target === 'enemies' && ABILITIES[id].name.includes('コメント')), `${j}: コメントで 敵全体`);
   }
   assert.ok(ABILITIES.world_streamer_sig.name.includes('嵐'));
@@ -308,7 +308,7 @@ test('第66回 E1班の 技は ぜんぶ たたかいで 使えて、攻撃技�
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第66回 E1班の ひらめき技: 6つの 職業に 1つずつ・データ・文字・その 職業の 技を 使いこむと ひらめく', () => {
+test('第66回 E1班の ひらめき技: 6つの 職業に 1つずつ・データ・文字・その 職業の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R66E1_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R66E1).sort(), [...ids].sort());
   for (const j of NEW) assert.equal(ids.filter((id) => HIRA_R66E1_ABILITIES[id].job === j).length, 1, j);

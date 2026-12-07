@@ -96,7 +96,7 @@ test('敵の強さ: とちゅうで 来た 魔物も おなじ 倍（仲間を�
   assertScaled(b3.enemies[1], eraBase('wolf'), 1, 'ふつう');
 });
 
-test('敵の強さ: まぼろしの 分身も 本物と おなじ HP（ダメージの あとも・作りなおしても）。分身の 攻撃は 本物より 弱い まま', () => {
+test('敵の強さ: まぼろしの 分身も 本物と おなじ HP（ダメージの あとも・作り直しても）。分身の 攻撃は 本物より 弱い まま', () => {
   const evOf = (c) => ({ t: 'act', id: c.id, lines: [], upd: [], fx: null });
   for (const r of [1.2, 1.5, 2]) {
     const b = new Battle({ rng: makeRng(13), allies: PARTY().map((c) => ({ char: c, kind: 'support', auto: true })), enemies: ['zaid_minister', 'zaid_minister', 'zaid_minister'], boss: true, canFlee: false, enemyRate: r });
@@ -128,10 +128,10 @@ test('敵の強さ: まぼろしの 分身も 本物と おなじ HP（ダメー
       b.cur = null;
       made = cmd.id === MONSTERS.zaid_minister.mirage.remake;
     }
-    assert.ok(made, 'まぼろしを 作りなおした');
+    assert.ok(made, 'まぼろしを 作り直した');
     for (const x of clones) {
       assert.ok(x.alive);
-      assert.equal(x.hp, real.hp, '作りなおした 分身も 本物と おなじ HP');
+      assert.equal(x.hp, real.hp, '作り直した 分身も 本物と おなじ HP');
       assert.equal(x.maxHp, real.maxHp);
     }
   }

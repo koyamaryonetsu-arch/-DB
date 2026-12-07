@@ -169,7 +169,7 @@ test('なぞの たね: さかさ言葉 20こ いじょう（ひらがな 3〜6�
 });
 
 // ───────────── ナゾカケ ─────────────
-test('ナゾカケ: 3回 動くと なぞ（画面の 上に 出つづける）・なぞの守り（3わり）・ゆっくり 動く・こたえる 正かいで 守りが 消えて 1回 休む', () => withOld(OLD9, () => {
+test('ナゾカケ: 3回 動くと なぞ（画面の 上に 出つづける）・なぞの守り（3わり）・ゆっくり 動く・こたえる 正解で 守りが 消えて 1回 休む', () => withOld(OLD9, () => {
   const b = battle(C9C_BATTLE.riddle);
   const n = nazoOf(b);
   assert.ok(b.c9sp, 'スピカは かならず 出る');
@@ -306,7 +306,7 @@ test('メカ: 砂の めもり 6つぶ・動く たびに 1つぶ・0 で「落�
   assert.equal(s.boomReady, false);
 });
 
-test('メカ: ひっくり返す … 2つぶ いかで 目が回る（1回 休み・1.5倍）・3つぶ いじょうは まだ早い（反げき・休まない）・落ちきっても まにあう・HP 半分で 砂を 足す（2つぶずつ）・ポチッとね', () => withOld(OLD9, () => {
+test('メカ: ひっくり返す … 2つぶ いかで 目が回る（1回 休み・1.5倍）・3つぶ いじょうは まだ早い（反撃・休まない）・落ちきっても まにあう・HP 半分で 砂を 足す（2つぶずつ）・ポチッとね', () => withOld(OLD9, () => {
   const b = battle(C9C_BATTLE.trio2, { seed: 5 });
   const m = mechaOf9c(b);
   const s = m.c9s;
@@ -316,7 +316,7 @@ test('メカ: ひっくり返す … 2つぶ いかで 目が回る（1回 休�
   const hp0 = a0.hp;
   const e = act(b, a0, { type: 'ability', id: FLIP });
   assert.equal(e.c9sFlip.dizzy, false);
-  assert.ok(a0.hp < hp0, '反げき');
+  assert.ok(a0.hp < hp0, '反撃');
   assert.equal(s.grains, 6);
   assert.equal(s.dizzy, 0);
   assert.notEqual(bossAct(b, m).tg, DIZZY, '休まない');
@@ -470,7 +470,7 @@ test('時間切れまでの 本当の 時間: なぞが 出てから 時間切�
 });
 
 // ───────────── 品 ─────────────
-test('品: 宝箱 11こ（★5 は 4つ・k 2.18〜2.22。のこりは 素材か 道具）・ボスの 品・くぼ地の 武具屋に 足す 品 4つ（k 2.10〜2.12）・星の音・読みがな・前の 章の 店に まざらない', () => {
+test('品: 宝箱 11こ（★5 は 4つ・k 2.18〜2.22。のこりは 素材か 道具）・ボスの 品・窪地の 武具屋に 足す 品 4つ（k 2.10〜2.12）・星の音・読みがな・前の 章の 店に まざらない', () => {
   assert.equal(Object.keys(C9C_TREASURE).length, 11);
   assert.equal(C9C_GEAR_CHESTS.length, 4);
   for (const [id, [item, n]] of Object.entries(C9C_TREASURE)) {
@@ -525,13 +525,13 @@ test('負けた 時の ヒント: 3つ（ぼんやり → はっきり）・言�
 });
 
 // ───────────── 絵・背景 ─────────────
-test('絵: 新しい 絵は 2つ（大なまず・砂時計ゴーレム）・4しゅは 色ちがい・ボスは 2倍の こまかさ（メカは 目を 回す コマ 2・3）・背景 3つ', () => {
+test('絵: 新しい 絵は 2つ（大なまず・砂時計ゴーレム）・4しゅは 色違い・ボスは 2倍の こまかさ（メカは 目を 回す コマ 2・3）・背景 3つ', () => {
   const fresh = C9C_MINIONS.filter((sp) => MONSTER_ART[sp] && !MONSTER_ART[sp].base && !MONSTER_ART[sp].tint);
   assert.deepEqual(fresh, C9C_NEW_ART, '新しい 絵は 3しゅまで');
   assert.ok(fresh.length <= 3);
   for (const [sp, base] of Object.entries(C9C_RECOLOR_BASE)) {
     assert.ok(MONSTER_ART[base], base);
-    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色ちがい`);
+    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色違い`);
     assert.deepEqual(MONSTER_ART[sp].size, MONSTER_ART[base].size);
     assert.equal(MONSTERS[sp].race, MONSTERS[base].race, `${sp}: もとと おなじ 系統`);
   }

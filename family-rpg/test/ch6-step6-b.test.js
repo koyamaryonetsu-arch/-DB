@@ -114,7 +114,7 @@ test('ゼンマイ 1だんめ: 砂 → まきもどし → ふりこ → かね 
   assert.equal(abilityFor('m6_sc_fall', { species: 'toki_ph_zenmai', base: 'zenmai' }).cast, ABILITIES.m6_sc_fall.by.zenmai.cast);
 });
 
-test('ゼンマイ 1だんめ: 砂は 氷で もどらない（前ぶれの 間に 氷で 止めると 次の しかけへ）', () => {
+test('ゼンマイ 1だんめ: 砂は 氷で もどらない（前触れの 間に 氷で 止めると 次の しかけへ）', () => {
   const { b, z } = zenBattle(5);
   z.sand.lv = 1;
   turn(b, z);
@@ -372,7 +372,7 @@ test('第6章クリアの 武器: 職業の なかまごとの 4しゅ ＋ 幻�
   }
 });
 
-test('時のまぼろしの 素材と れん金: まぼろしの時の砂 → ★5の 指輪・お守り', () => {
+test('時のまぼろしの 素材と 錬金: まぼろしの時の砂 → ★5の 指輪・お守り', () => {
   const { id, n } = TOKI_PHANTOM_REWARD;
   assert.ok(ITEMS[id] && ITEMS[id].type === 'mat' && n >= 1);
   for (const r of TOKEI6_RECIPES) {
@@ -435,7 +435,7 @@ test('リオンの けいこ: 3回 だんだん 強く・リオンの すがた�
 });
 
 // ───────────── 時のまぼろし ─────────────
-test('時のまぼろし: 1日ごとに 第6章の ボスの どれか（もとの しかけ・強い）。勝つと 1日1回 素材・はじめての 勝ちは けいじ板', { timeout: 180000 }, async () => {
+test('時のまぼろし: 1日ごとに 第6章の ボスの どれか（もとの しかけ・強い）。勝つと 1日1回 素材・はじめての 勝ちは 掲示板', { timeout: 180000 }, async () => {
   const days = new Set();
   for (let d = 0; d < 6; d++) days.add(tokiPhantomBase(d * 86400000 + 1000));
   assert.equal(days.size, TOKI_PHANTOM_BASES.length);
@@ -509,7 +509,7 @@ test('絵: 新しい 魔物 4しゅ・ゼンマイ・歯車（パレット・大
   for (const id of Object.values(ZEN_GEARS)) assert.equal(MONSTERS[id].art, 'zen_gear');
 });
 
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの まん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set(Object.values(TOKEI6_ABILITIES).map((a) => a.anim).filter((a) => a !== 'none' && !a.startsWith('a6t_'))), 'a6z_bell'];
   for (const a of own) {

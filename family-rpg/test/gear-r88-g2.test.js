@@ -47,7 +47,7 @@ const ev0 = () => ({ lines: [], upd: [] });
 const dep = { canEquip: canEquipChar, addItem, removeItem, equip: equipItem };
 
 // ───────────── 品の 数 ─────────────
-test('第88回 G2: 品の 数（ほう神演義 7＋38・スレイヤーズ 28・烈火の炎 38〈鋼金暗器は 5つの 形で 1つ〉）', () => {
+test('第88回 G2: 品の 数（封神演義 7＋38・スレイヤーズ 28・烈火の炎 38〈鋼金暗器は 5つの 形で 1つ〉）', () => {
   assert.equal(ids('houshin').length, 45);
   assert.equal(ids('slayers').length, 28);
   assert.equal(ids('rekka').length, 42);
@@ -130,7 +130,7 @@ test('第88回 G2: 雷神（使うと 敵全体に 雷・HPが 少し へる。H
 });
 
 // ───────────── 形を かえる 武器 ─────────────
-test('第88回 G2: 鋼金暗器の 形がえ（種類が かわる・きたえた 回数と れん金が のこる・持てない 形は えらべない）', () => {
+test('第88回 G2: 鋼金暗器の 形がえ（種類が かわる・きたえた 回数と 錬金が のこる・持てない 形は えらべない）', () => {
   const forms = shapeForms('r88_kougon_kiba');
   assert.deepEqual(forms, KOUGON_FORMS.map((f) => f.id));
   assert.deepEqual(forms.map((id) => ITEMS[id].cat), ['spear', 'whip', 'dagger', 'boomerang', 'boomerang']);
@@ -152,7 +152,7 @@ test('第88回 G2: 鋼金暗器の 形がえ（種類が かわる・きたえ�
   assert.ok(r.ok, r.text);
   assert.equal(c.equip.weapon, 'r88_kougon_mika+5');
   assert.equal(ITEMS[c.equip.weapon].cat, 'boomerang');
-  assert.deepEqual(fxListOf(c, c.equip.weapon), [{ k: 'crit', v: 4 }], 'れん金の 効果が のこる');
+  assert.deepEqual(fxListOf(c, c.equip.weapon), [{ k: 'crit', v: 4 }], '錬金の 効果が のこる');
   assert.equal(c.gearFx.r88_kougon_kiwami, undefined);
   assert.equal(gearFxTotals(c).chase, 7 + 1, '生まれつきの 追撃（きたえた 分 +1）');
   // 戦いでも ブーメラン（敵全体に とどく）
@@ -218,7 +218,7 @@ test('第88回 G2: 形がえは メニューから（サーバーの shapeShift�
 });
 
 // ───────────── そろい ─────────────
-test('第88回 G2: そろい（なたの宝貝・黄天化の剣・影界玉と光界玉・えん水と氷魔えん・石ちゅうと鉄丸）', () => {
+test('第88回 G2: そろい（なたの宝貝・黄天化の剣・影界玉と光界玉・えん水と氷魔えん・石柱と鉄丸）', () => {
   for (const sid of ['nataku', 'kotenka', 'jutenkun', 'igai_maou', 'rekka_fujin_raijin', 'eikai_kokai', 'enzui_hyoma', 'sekichu_tetsugan', 'shinryo']) {
     assert.ok(GEAR_SETS[sid], sid);
     for (const id of GEAR_SETS[sid].items) assert.equal(ITEMS[id].set, sid, `${sid}: ${id}`);
@@ -311,7 +311,7 @@ test('第88回 G2: 生まれ変わり（風のツメ → 風神・打神べん �
   assert.equal(canUpgrade('r88_demonblood', null), false, 'ほかの アクセも きたえられない まま');
 });
 
-test('第88回 G2: かじ屋で オリハルコンの像 → 賢者の石', async () => {
+test('第88回 G2: 鍛冶屋で オリハルコンの像 → 賢者の石', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(88), rateLimit: false });
   const bot = new Bot(world, 'ヒナ');
   await bot.login();

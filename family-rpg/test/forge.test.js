@@ -203,7 +203,7 @@ test('全滅: マルチプレイでは それぞれ 自分の 持っている �
 });
 
 // ───────────── 作る ─────────────
-test('ふしぎなかじ: レシピは ランク2〜10（第65回 D1: 6〜10）・店では 売っていない・物語で ふえる', () => {
+test('ふしぎな鍛冶: レシピは ランク2〜10（第65回 D1: 6〜10）・店では 売っていない・物語で ふえる', () => {
   const ranks = new Set();
   const shopAll = new Set(Object.values(SHOPS).flatMap((sh) => shopItems(sh, () => true)));
   for (const r of RECIPES) {
@@ -230,7 +230,7 @@ test('ふしぎなかじ: レシピは ランク2〜10（第65回 D1: 6〜10）�
   assert.deepEqual(Object.keys(RECIPE_OPEN).map(Number), [2, 3, 4, 5, 6, 7, 8, 9, 10]);
 });
 
-test('ふしぎなかじ: 作ると 素材と ゴールドが へり、装備が ふくろに 入る（すぐに 装備も できる）', async () => {
+test('ふしぎな鍛冶: 作ると 素材と ゴールドが へり、装備が ふくろに 入る（すぐに 装備も できる）', async () => {
   const { bot, c } = await solo('monk');
   c.gold = 1000;
   c.items = [{ id: 'beast_fang', n: 7 }];
@@ -337,7 +337,7 @@ test('きたえる: きたえられる 回数は ランクで きまる（ラン
   const r5 = Object.keys(ITEMS).find((id) => ITEMS[id].type === 'weapon' && ITEMS[id].rank === 5 && !ITEMS[id].base && !(ITEMS[id].price > 0));
   assert.equal(maxPlus(r5), 4);
   assert.ok(ITEMS[upgradeId(r5, 4)], `${r5}+4`);
-  assert.ok(ITEMS[upgradeId(r5, 4 + CAP_UP_MAX)], 'れん金で ふやす ぶんも ある');
+  assert.ok(ITEMS[upgradeId(r5, 4 + CAP_UP_MAX)], '錬金で ふやす ぶんも ある');
   assert.equal(ITEMS[upgradeId(r5, 5 + CAP_UP_MAX)], undefined);
   const c4 = upgradeCost(upgradeId(r5, 3));
   assert.equal(c4.to, upgradeId(r5, 4));
@@ -553,7 +553,7 @@ test('合わせる: 両方で 預けた お金と 道具が 足される', () =>
   assert.equal(itemCount(m3, 'iron_sword+2'), 1);
 });
 
-test('引っこしコード・家族サーバーと スマホ: 預かり所も いっしょに', () => {
+test('引っ越しコード・家族サーバーと スマホ: 預かり所も いっしょに', () => {
   const c = newCharacter({ id: 'sora', name: 'ソラ', job: 'warrior' });
   c.bank = { gold: 1234, items: [{ id: 'iron_sword+3', n: 1 }, { id: 'unknown_future_item', n: 2 }] };
   c.equip.weapon = 'iron_sword+2';
@@ -585,7 +585,7 @@ test('引っこしコード・家族サーバーと スマホ: 預かり所も �
 });
 
 // ───────────── 町と 港 ─────────────
-test('預かり所・かじ屋: ルミナの町と カモメ港に いて、話しかけると カウンターが ひらく', async () => {
+test('預かり所・鍛冶屋: ルミナの町と カモメ港に いて、話しかけると カウンターが ひらく', async () => {
   const ids = MAPS.overworld.npcs.map((n) => n.id).concat(MAPS.sea.npcs.map((n) => n.id));
   for (const id of ['town_banker', 'town_smith', 'port_banker', 'port_smith']) assert.ok(ids.includes(id), id);
   for (const n of [...MAPS.overworld.npcs, ...MAPS.sea.npcs]) assert.ok(SCRIPTS[n.script], n.script);

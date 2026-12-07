@@ -102,7 +102,7 @@ test('第48回 G1: ドラえもん・はなかっぱの 道具と 花', () => {
   assert.ok(props('ax_dorayaki', ALLY1).includes('dorayaki'));
   assert.ok(props('ax_manmaru_zutsuki').includes('robo'));
   assert.ok(props('ax_kuukihou').includes('cannon'));
-  assert.ok(kinds(seen('ax_kuukihou'), 'g1Air').length === 3, '空気ほうの 輪 3つ');
+  assert.ok(kinds(seen('ax_kuukihou'), 'g1Air').length === 3, '空気泡の 輪 3つ');
   assert.ok(props('ax_chikyu_hakai_bakudan', THREE).includes('bomb'));
   assert.ok(kinds(seen('ax_chikyu_hakai_bakudan', THREE), 'g1Boom').length >= 1, 'マンガの 爆発');
   assert.ok(props('ax_suzu_no_ne', THREE).includes('bell'));

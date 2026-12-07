@@ -354,7 +354,7 @@ test('小鬼: かたほうが たおれると のこった ほうは パニッ�
   assert.equal(monsterDrops(C8_PANIC).length, 0);
 });
 
-test('小鬼: 知っている 人は 相談に 大きな 一撃・パニックを ねらう・前ぶれで 守る。ふつうの オートは HPが へっていれば よく 守る', () => {
+test('小鬼: 知っている 人は 相談に 大きな 一撃・パニックを ねらう・前触れで 守る。ふつうの オートは HPが へっていれば よく 守る', () => {
   const b = bossBattle('imps');
   const [pa, pn] = impsOfB(b);
   b.knowsCh6 = true;
@@ -471,7 +471,7 @@ test('ハデロス: けいやくの 間に 炎を 当てると けいやくし�
   assert.ok(fires() < fire);
 });
 
-test('ハデロス: HP が へると かみが 赤く ちらちら（前ぶれ）→ p2At で 止まる → おこった 赤い 炎（弱点が ひっくりかえる・けいやくしょは もえる）', () => {
+test('ハデロス: HP が へると かみが 赤く ちらちら（前触れ）→ p2At で 止まる → おこった 赤い 炎（弱点が ひっくりかえる・けいやくしょは もえる）', () => {
   const hc = hadesConf({ species: C8_HADES });
   const b = bossBattle('hades');
   const h = hadesOf(b);
@@ -501,7 +501,7 @@ test('ハデロス: HP が へると かみが 赤く ちらちら（前ぶれ�
   assert.equal(hp - h.hp, 1000);
 });
 
-test('ハデロス（赤い 炎）: every 回で よみの大ふん火（守ると へる）。前ぶれの 間に 氷を 当てると 頭が ひえて しぼむ', () => {
+test('ハデロス（赤い 炎）: every 回で よみの大噴火（守ると へる）。前触れの 間に 氷を 当てると 頭が ひえて しぼむ', () => {
   const hc = hadesConf({ species: C8_HADES });
   const toRed = (seed) => {
     const b = bossBattle('hades', seed);
@@ -529,7 +529,7 @@ test('ハデロス（赤い 炎）: every 回で よみの大ふん火（守る�
   // 氷で ひえる（前ぶれの 間だけ）
   const { b, h } = toRed(4);
   const hero = b.allies[0];
-  assert.ok(!hit(b, hero, h, 300, 'ice').c8bCool, '前ぶれで ない ときは ひえない');
+  assert.ok(!hit(b, hero, h, 300, 'ice').c8bCool, '前触れで ない ときは ひえない');
   h.c8hd.left = 1;
   assert.ok(!hit(b, hero, h, 300, 'fire').c8bCool);
   const ev = hit(b, hero, h, 300, 'ice');
@@ -639,7 +639,7 @@ test('技の せつめい: 1文めだけで 何を するか わかる（スマ�
   }
 });
 
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの まん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set(Object.values(C8B_ABILITIES).map((a) => a.anim).filter((a) => /^b8[nih]_/.test(a)))];
   assert.ok(own.length >= 36, `${own.length}`);
@@ -660,7 +660,7 @@ test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの
   assert.equal(C8A_FINE.c8bghost, C8B_FINE.c8bghost);
 });
 
-test('がめん: ばけばけ・けいやく・ふん火の しるし・ひそひそ・けんか・あたふた・カンカン・ちらちら・けいやくされた 人の まど・バナー', () => {
+test('がめん: ばけばけ・けいやく・噴火の しるし・ひそひそ・けんか・あたふた・カンカン・ちらちら・けいやくされた 人の まど・バナー', () => {
   for (const id of C8B_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id) && C8A_OWN_TELE.includes(id), id);
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });

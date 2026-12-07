@@ -1299,7 +1299,7 @@ function g18Doors() {
       jobs: ['kappa', 'hanakappa', 'kinniku_kappa', 'kappa_king', 'shonen_tantei', 'oshiri_tantei'],
     },
     {
-      work: 'abarenbo', works: ['abarenbo', 'class3b'], name: '暴れんぼう将軍・3年B組', mark: 'r88_jidai', bg: 'plains_east', room: 'wood',
+      work: 'abarenbo', works: ['abarenbo', 'class3b'], name: '暴れん坊将軍・3年B組', mark: 'r88_jidai', bg: 'plains_east', room: 'wood',
       jobs: ['shogun', 'abarenbo_shogun', 'sword_saint', 'homeroom_3b', 'cosmic_okan'],
     },
   ];

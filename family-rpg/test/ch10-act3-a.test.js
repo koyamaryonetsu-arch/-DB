@@ -315,7 +315,7 @@ test('台本の きまり: 第1部・第2部の ひみつ・カイ・ソリト�
   assert.ok(text.includes('ぜんぶ、逆を言ってる'));
 });
 
-test('閉じた 幕（PART3_C10C_OPEN）: くぼ地で 音さを 鳴らしても 始まらない・第2幕 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
+test('閉じた 幕（PART3_C10C_OPEN）: 窪地で 音さを 鳴らしても 始まらない・第2幕 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
   const a2 = flagsOf(...UPTO('c10_act2'));
   const closed = c10cScripts(c10cTitleSteps, false);
   assert.deepEqual(closed.c10c_fork_event(ctx(a2)), []);
@@ -361,7 +361,7 @@ test('目標: 一本道の 目標・すすみぐあいから なおせる・行�
   }
 });
 
-test('前の 章を 遊んで いる 人を こわさない: クモイ地方・大地の下・くぼ地に 足したのは フラグで 出る 物だけ・足した とびらには open の タイル', () => {
+test('前の 章を 遊んで いる 人を こわさない: クモイ地方・大地の下・窪地に 足したのは フラグで 出る 物だけ・足した とびらには open の タイル', () => {
   openAct();
   const k = MAPS.kumoi, u = MAPS.c9b_under;
   const V = KUMOI_VORTEX10C, B = UNDER_BACKDOOR10C;
@@ -369,7 +369,7 @@ test('前の 章を 遊んで いる 人を こわさない: クモイ地方・�
     assert.equal(effectiveTile(k, V.x, V.y, has), T.CLOUD_SEA, '光の うずは 出ない（雲の 海の まま）');
     assert.ok(isBlocked(k, V.x, V.y, has));
     assert.ok(k.actions.filter((a) => a.script === 'c10c_vortex').every((a) => !condOk(a.show, has)));
-    assert.equal(effectiveTile(u, B.x, B.y, has), T.C9B_ROCK, 'うら口は 出ない（岩の まま）');
+    assert.equal(effectiveTile(u, B.x, B.y, has), T.C9B_ROCK, '裏口は 出ない（岩の まま）');
     for (const w of u.warps.filter((v) => v.x === B.x && v.y === B.y)) assert.ok(!condOk(w.show, has), 'ワープも 動かない');
   }
   assert.equal(effectiveTile(k, V.x, V.y, hasOf(['c10c_start'])), T.C10C_VORTEX);
@@ -380,7 +380,7 @@ test('前の 章を 遊んで いる 人を こわさない: クモイ地方・�
   assert.equal(Math.abs(KUMOI_LAND10C.x - V.x) + Math.abs(KUMOI_LAND10C.y - V.y), 1);
   // うら口の 前は 大地の下の 道から 歩いて 行ける
   const r = reachFrom(u, hasOf([...UPTO('c10_act2'), 'c10c_trio']), { x: 9, y: 8 });
-  assert.ok(r.has(key(UNDER_LAND10C.x, UNDER_LAND10C.y)), 'うら口の 前へ 歩ける');
+  assert.ok(r.has(key(UNDER_LAND10C.x, UNDER_LAND10C.y)), '裏口の 前へ 歩ける');
   // 足した とびらには open の タイルが ある
   for (const id of ['kumoi', 'c9b_under', ...C10C_MAP_IDS]) for (const g of MAPS[id].gates.filter((x) => x.flag || x.levels)) assert.ok(TILE_INFO[g.open], `${id} ${g.x},${g.y} の open`);
   // くぼ地の むらさきの 台は 前の 台本へ
@@ -612,7 +612,7 @@ test('サーバー: レバーは パーティーで 同じ（リーダーの フ
   assert.deepEqual([Math.floor(A.bot.s.x), Math.floor(A.bot.s.y)], [4, 10], '箱が ひっこんで 通れる');
 });
 
-test('通し（ひとり）: くぼ地 → クモイの 光の うず → 空の 小島（橋）→ うかぶ いせき → うばわれる → 3人組 → うら口 → ベルトの 工場 → 少年の 間 → 台（c10_act3）', async () => {
+test('通し（ひとり）: 窪地 → クモイの 光の うず → 空の 小島（橋）→ うかぶ いせき → うばわれる → 3人組 → 裏口 → ベルトの 工場 → 少年の 間 → 台（c10_act3）', async () => {
   const world = fixedWorld(9714);
   const { bot, c } = await act2Player(world, 'ソラ');
   const fought = [];
@@ -667,8 +667,8 @@ test('通し（ひとり）: くぼ地 → クモイの 光の うず → 空の
   assert.ok(fought.includes(C10C_BATTLE.colonel), 'たいさの 戦い');
   assert.ok(c.flags[C10C.colonel] && c.flags[C10C.stolen] && c.flags[C10C.trio]);
   assert.ok(said(bot, '…まって！'), 'スピカ');
-  assert.ok(said(bot, 'とりでの、うら口、知ってるわよ'), '3人組');
-  assert.equal(bot.s.map, 'c9a_crater', 'くぼ地へ もどった');
+  assert.ok(said(bot, 'とりでの、裏口、知ってるわよ'), '3人組');
+  assert.equal(bot.s.map, 'c9a_crater', '窪地へ もどった');
   assert.equal(c.objective, C10C_OBJ.trio);
   assert.ok(!(c.keyItems || []).includes('note_si'), 'むらさきの 音は うばわれた');
   // F1 大地の下の うら口 → F2 ベルトの 工場
@@ -707,7 +707,7 @@ test('通し（ひとり）: くぼ地 → クモイの 光の うず → 空の
   assert.ok(c.flags[C10C.act3], '幕の クリア');
   assert.ok(!c.flags[C10C_PED.si], '小さな フラグは 消す');
   assert.ok(said(bot, '6つの台が、いっしょに、光った'));
-  assert.ok(said(bot, '小さな、暗い星'), 'スピカの 記おく');
+  assert.ok(said(bot, '小さな、暗い星'), 'スピカの 記憶');
   assert.equal(c.objective, C10C_OBJ.act3);
   assert.ok(MAPS.c9a_crater.npcs.find((n) => n.id === 'c10_ped_si_on2' && condOk(n.show, (f) => !!c.flags[f])), '光った 台');
   assert.ok(!C10C_MAP_IDS.some((id) => c.explored?.[id]), '「行った 所」は 取らない');

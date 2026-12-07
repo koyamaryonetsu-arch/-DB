@@ -225,7 +225,7 @@ test('ほんとうに 配合: ヒトカゲが 生まれる（Lv1・追いつき�
 });
 
 // ───────────── レベルで 進化 ─────────────
-test('レベルで 進化: 戦いで Lv25 → けっかの あとで「…おや？」→ みまもる → リザード（レベル・＋・受けついだ 物は そのまま）', { timeout: 60000 }, async () => {
+test('レベルで 進化: 戦いで Lv25 → けっかの あとで「…おや？」→ みまもる → リザード（レベル・＋・受け継いだ 物は そのまま）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(2, 40);
   const e = join(world, bot, 'charmander', 24);
   const ch = e.char;
@@ -534,7 +534,7 @@ test('図鑑: 進化の 前と 後は となり（ヒトカゲ → リザード 
 });
 
 // ───────────── セーブ ─────────────
-test('セーブ: 進化の 用意（evolveTo）・進化した しゅぞく・ふしぎないでんしが のこる（読みなおし・引っこしコード）', { timeout: 60000 }, async () => {
+test('セーブ: 進化の 用意（evolveTo）・進化した しゅぞく・ふしぎないでんしが のこる（読みなおし・引っ越しコード）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(9);
   const e = join(world, bot, 'bulbasaur', 24);
   toLevel(e.char, 25);

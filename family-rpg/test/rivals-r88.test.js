@@ -113,7 +113,7 @@ const examine = (bot, work = 'yaiba') => {
 };
 
 // ───────────── データ ─────────────
-test('データ: とびらは 作品ごと（ほう神演義・YAIBA・スレイヤーズ・烈火の炎）。ライバルは 作品の 中で じゅん番。ごほうびの 品・大技・まぼろしが ある', () => {
+test('データ: とびらは 作品ごと（封神演義・YAIBA・スレイヤーズ・烈火の炎）。ライバルは 作品の 中で じゅん番。ごほうびの 品・大技・まぼろしが ある', () => {
   assert.deepEqual(RIVAL_DOORS.map((d) => d.work).slice(0, 4), ['houshin', 'yaiba', 'slayers', 'rekka']); // G7班から あとの とびらは それぞれの テスト
   // G14班: 伝説を ライバル いがいで もらう 作品（アナと雪の女王 … 第5のせいれいのドレスは 氷の石の台）も、さいごの 人は Lv100 ごろ
   const DEN_ELSEWHERE = new Set(['frozen']);
@@ -175,7 +175,7 @@ test('データ: 名前・文は 使える 漢字だけ（新しい ファイル
 });
 
 // ───────────── 場所 ─────────────
-test('場所: 星の神殿の 試練の番人の となりに 下り階段 → 回ろう（とびらと 作品の しるし）・とびらの 中の 部屋', () => {
+test('場所: 星の神殿の 試練の番人の となりに 下り階段 → 回廊（とびらと 作品の しるし）・とびらの 中の 部屋', () => {
   const ow = MAPS.overworld;
   assert.equal(HALL_STAIRS.x, PLACES.town.x + 28);
   assert.equal(HALL_STAIRS.y, PLACES.town.y + 7);
@@ -185,7 +185,7 @@ test('場所: 星の神殿の 試練の番人の となりに 下り階段 → �
   const warp = ow.warps.find((w) => w.x === HALL_STAIRS.x && w.y === HALL_STAIRS.y);
   assert.equal(warp.to.map, HALL_ID);
   const hall = MAPS[HALL_ID];
-  assert.equal(hall.name, 'まぼろしの回ろう');
+  assert.equal(hall.name, 'まぼろしの回廊');
   assert.ok(hall.warps.some((w) => w.to.map === 'overworld'), '階段で もどれる');
   const L = hallLayout();
   assert.equal(L.doors.length, RIVAL_DOORS.length, 'とびらは データから ならぶ');
@@ -208,7 +208,7 @@ test('場所: 星の神殿の 試練の番人の となりに 下り階段 → �
   assert.ok(hallLayout(RIVAL_DOORS.length + 2).w > L.w);
 });
 
-test('場所: 町の 階段を おりると 回ろうへ。入ると とびらの 光が 持ち物に 合う', async () => {
+test('場所: 町の 階段を おりると 回廊へ。入ると とびらの 光が 持ち物に 合う', async () => {
   const { world, bot, c } = await setup(3);
   giveYaiba(c);
   world.placeSession(bot.s, 'overworld', HALL_STAIRS.x + 0.5, HALL_STAIRS.y + 1.6, 'up', true);
@@ -217,7 +217,7 @@ test('場所: 町の 階段を おりると 回ろうへ。入ると とびら�
   await bot.settle();
   assert.equal(bot.s.map, HALL_ID);
   assert.equal(c.flags[doorFlag('yaiba')], true, 'YAIBA の とびらが 光る');
-  assert.ok(!c.flags[doorFlag('houshin')], 'ほう神演義の とびらは 光らない');
+  assert.ok(!c.flags[doorFlag('houshin')], '封神演義の とびらは 光らない');
   assert.equal(bot.char.flags[doorFlag('yaiba')], true, '画面にも とどく');
 });
 
@@ -307,7 +307,7 @@ test('勝つと 品を もらう（3つ くれる 人は 3つ）。2回めは �
   assert.equal(rivalWon(c, 'y_hakki'), true);
   assert.ok(said(bot, '八おにのまぼろしに勝った', from));
   assert.ok(said(bot, '西洋サーベルを手に入れた', from));
-  assert.equal(bot.s.map, HALL_ID, '回ろうに もどる');
+  assert.equal(bot.s.map, HALL_ID, '回廊に もどる');
   assert.ok(Math.hypot(bot.s.x - doorFront('yaiba').x, bot.s.y - doorFront('yaiba').y) < 1.5, 'とびらの 前');
   assert.ok(!bot.s.busy);
   // もう一度 八おに（ボタンは つぎの 人が 先 → 2つめ）
@@ -322,7 +322,7 @@ test('勝つと 品を もらう（3つ くれる 人は 3つ）。2回めは �
   assert.ok(said(bot, 'もう持っている', from));
 });
 
-test('負けても お金は へらない・回ろうで 立ち上がる。何回でも ちょうせん できる', async () => {
+test('負けても お金は へらない・回廊で 立ち上がる。何回でも ちょうせん できる', async () => {
   const { bot, c } = await setup(9);
   giveYaiba(c);
   await toHall(bot);
@@ -399,7 +399,7 @@ function rivalBattle(id, seed = 1) {
   return b;
 }
 
-test('戦い: ライバルは 借りた 職業の 技 ＋ 自分の 品の 大技を 1回（前ぶれの つぎの 番）', () => {
+test('戦い: ライバルは 借りた 職業の 技 ＋ 自分の 品の 大技を 1回（前触れの つぎの 番）', () => {
   const b = rivalBattle('h_shinkou');
   const [m] = setupRivalPhantom(b, RIVAL_BY_ID.h_shinkou);
   assert.equal(m.name, '申公ひょう');
@@ -417,10 +417,10 @@ test('戦い: ライバルは 借りた 職業の 技 ＋ 自分の 品の 大�
   }
   const sig = order.filter((x) => x === sigId('h_shinkou')).length;
   const charge = order.filter((x) => x === sigChargeId('h_shinkou')).length;
-  assert.equal(charge, 1, `前ぶれは 1回 ${order.join(',')}`);
+  assert.equal(charge, 1, `前触れは 1回 ${order.join(',')}`);
   assert.equal(sig, 1, '大技は 1回');
   const i = order.indexOf(sigChargeId('h_shinkou'));
-  assert.equal(order[i + 1], sigId('h_shinkou'), '前ぶれの つぎの 番に 大技');
+  assert.equal(order[i + 1], sigId('h_shinkou'), '前触れの つぎの 番に 大技');
   assert.ok(order.filter((x) => !/^r88r_/.test(x)).length > 4, `ほかの 番は ふつうの 攻撃と 職業の 技 ${order.join(',')}`);
 });
 
@@ -453,7 +453,7 @@ test('戦い: その 作品の 職業の 家族が いると ひとことが か
 });
 
 // ───────────── セーブ・引っこし ─────────────
-test('セーブ: 勝った 記録は 1人ずつ（rivals）。ととのえる・家族の セーブを 合わせる・引っこしコードで 運べる', () => {
+test('セーブ: 勝った 記録は 1人ずつ（rivals）。ととのえる・家族の セーブを 合わせる・引っ越しコードで 運べる', () => {
   const c = newCharacter({ id: 'u1', name: 'ユイ', job: 'warrior', look: {} });
   giveRivalRewards([c], RIVAL_BY_ID.y_hakki);
   giveRivalRewards([c], RIVAL_BY_ID.h_chou);
@@ -482,13 +482,13 @@ test('セーブ: 勝った 記録は 1人ずつ（rivals）。ととのえる・
 });
 
 // ───────────── しおり・番人 ─────────────
-test('しおり: まぼろしの回ろうの 1行（品を 持つと 出る）。ちょうせん できる 時は おすすめ', () => {
+test('しおり: まぼろしの回廊の 1行（品を 持つと 出る）。ちょうせん できる 時は おすすめ', () => {
   const c = newCharacter({ id: 'a', name: 'ア', job: 'warrior', look: {} });
   assert.equal(rivalTrack(c), null, '何も 知らない 人には 出さない');
   assert.ok(TRACK_IDS.includes('rival'));
   c.items.push({ id: 'r88_bokuto', n: 1 });
   const t = rivalTrack(c);
-  assert.ok(t.note.includes('星の神殿に、まぼろしの回ろうがある'));
+  assert.ok(t.note.includes('星の神殿に、まぼろしの回廊がある'));
   assert.equal(t.items.length, RIVAL_DOORS.length);
   assert.ok(t.items.find((x) => x.name === 'YAIBAのとびら').where.includes('あと2つ'));
   giveYaiba(c);
@@ -498,7 +498,7 @@ test('しおり: まぼろしの回ろうの 1行（品を 持つと 出る）�
   assert.ok(sc.recs.some((r) => r.go === 'rival') || sc.recs.length >= 3, JSON.stringify(sc.recs));
 });
 
-test('試練の番人: 回ろうの 案内を はじめの 1回だけ（今の 試練の 話は そのまま）', async () => {
+test('試練の番人: 回廊の 案内を はじめの 1回だけ（今の 試練の 話は そのまま）', async () => {
   const { world, bot, c } = await setup(11);
   const KEEPER = { x: PLACES.town.x + 27, y: PLACES.town.y + 7 };
   world.placeSession(bot.s, 'overworld', KEEPER.x + 0.5, KEEPER.y + 1.5, 'up', true);
@@ -508,7 +508,7 @@ test('試練の番人: 回ろうの 案内を はじめの 1回だけ（今の �
   bot.send({ t: 'interact', kind: 'npc', id: 'trial_keeper' });
   await play(bot);
   assert.ok(said(bot, 'わしは試練の番人', from), '試練の 話は そのまま');
-  assert.ok(said(bot, 'まぼろしの回ろう', from));
+  assert.ok(said(bot, 'まぼろしの回廊', from));
   assert.equal(c.flags.r88hall_seen, true);
   from = bot.msgs.length;
   choices(bot, [1]);
@@ -535,7 +535,7 @@ test('G5: スレイヤーズ・烈火の炎の とびら（5人ずつ・弱い �
       const last = rv === list[list.length - 1];
       assert.equal(rivalTier(rv.lv), last ? 100 : den ? 80 : 60, `${rv.id}: Lv${rv.lv}`);
       assert.ok(rv.tune && rv.tune.hp > 0, `${rv.id}: tools/sim-rival.mjs で 合わせた`);
-      assert.ok(rv.sig?.charge && rv.sig?.cast, `${rv.id}: 大技の 前ぶれ`);
+      assert.ok(rv.sig?.charge && rv.sig?.cast, `${rv.id}: 大技の 前触れ`);
     }
   }
   // 借りる 職業（ゼロス ＝ 闇・雷は ＝ 雷）
@@ -580,7 +580,7 @@ test('G5: 新しい とびらは 品を 3つで 開く。前の 人に 勝つと
   assert.equal(nextRival(c, 'rekka').id, 'r_kai');
 });
 
-test('G5: 回ろうに とびらが 4まい（スレイヤーズ・烈火の炎の しるしつき）。まどに ライバルの ならび', async () => {
+test('G5: 回廊に とびらが 4まい（スレイヤーズ・烈火の炎の しるしつき）。まどに ライバルの ならび', async () => {
   const L = hallLayout();
   assert.deepEqual(L.doors.map((d) => d.work).slice(0, 4), ['houshin', 'yaiba', 'slayers', 'rekka']);
   assert.deepEqual(L.doors.map((d) => d.mark).slice(0, 4), ['r88_houshin', 'r88_yaiba', 'r88_slayers', 'r88_rekka']);
@@ -596,7 +596,7 @@ test('G5: 回ろうに とびらが 4まい（スレイヤーズ・烈火の炎�
   assert.ok(said(bot, '木だま', from), 'もらえる 品');
 });
 
-test('G5: 新しい ライバルも 大技を 1回（前ぶれの つぎの 番）', () => {
+test('G5: 新しい ライバルも 大技を 1回（前触れの つぎの 番）', () => {
   for (const id of ['s_xellos', 'r_raiha']) {
     const b = rivalBattle(id);
     const [m] = setupRivalPhantom(b, RIVAL_BY_ID[id]);
@@ -611,12 +611,12 @@ test('G5: 新しい ライバルも 大技を 1回（前ぶれの つぎの 番�
     }
     assert.equal(order.filter((x) => x === sigId(id)).length, 1, `${id}: 大技は 1回`);
     const i = order.indexOf(sigChargeId(id));
-    assert.equal(order[i + 1], sigId(id), `${id}: 前ぶれの つぎの 番に 大技`);
+    assert.equal(order[i + 1], sigId(id), `${id}: 前触れの つぎの 番に 大技`);
   }
 });
 
 // ───────────── G6班: 太極図の巻物（設計書 7-2）─────────────
-test('G6: 三人の大せん人に 勝つと ばん古ばん・六こんばん・太極図の巻物の 3つ', () => {
+test('G6: 三人の大仙人に 勝つと ばん古ばん・六こんばん・太極図の巻物の 3つ', () => {
   const c = newCharacter({ id: 'g6a', name: 'ア', job: 'warrior', look: {} });
   const rv = RIVAL_BY_ID.h_sansen;
   assert.equal(ITEMS.r88_taikyoku.name, '太極図の巻物');
@@ -643,7 +643,7 @@ test('G6: もう 勝って いる 人は、もう一度 勝つと 持って い�
   assert.match(rivalRec(c).text, /申公ひょう/);
   markRivalWin(c, 'h_shinkou');
   c.items.push({ id: 'r88_raikoben', n: 1 });
-  assert.match(rivalRec(c)?.text || '', /三人の大せん人にもう一度勝つと、太極図の巻物がもらえます/);
+  assert.match(rivalRec(c)?.text || '', /三人の大仙人にもう一度勝つと、太極図の巻物がもらえます/);
   // もう一度 勝つ
   const gold = c.gold;
   const lines = giveRivalRewards([c], RIVAL_BY_ID.h_sansen);

@@ -49,12 +49,12 @@ const stance = (b, boss) => {
   return ev;
 };
 
-test('反撃の構え: 前ぶれが 出て、物理で こうげきすると 反撃される（呪文・防御は 反撃なし）', () => {
+test('反撃の構え: 前触れが 出て、物理で こうげきすると 反撃される（呪文・防御は 反撃なし）', () => {
   const { b, boss, w, m } = scorpionBattle();
   const ev = stance(b, boss);
   assert.equal(boss.stance?.kind, 'counter');
   assert.equal(ev.fx.type, 'stance');
-  assert.ok(ev.warn, '前ぶれ');
+  assert.ok(ev.warn, '前触れ');
   assert.ok(ev.lines.some((l) => l.includes('反撃')), ev.lines.join('/'));
   assert.equal(b.snapshot().combatants?.find?.((c) => c.id === boss.id)?.stance ?? 'counter', 'counter');
   // 物理: なぐると やりかえされる
@@ -201,7 +201,7 @@ function stuckNodes(nodes, s0) {
 const leversOf = (m) => m.gates.filter((g) => g.closed === T.LEVER).map((g) => ({ x: g.x, y: g.y, flag: g.flag }));
 const at = (st, x, y) => st.pos[0] === x && st.pos[1] === y;
 
-test('地下水路 1階: レバーで たまり水が 入れかわる。階段へ 行けて、どこからでも 入り口へ もどれる', () => {
+test('地下水路 1階: レバーで たまり水が 入れ替わる。階段へ 行けて、どこからでも 入り口へ もどれる', () => {
   const m = MAPS.canal1;
   const s0 = [14, 20];
   assert.deepEqual(leversOf(m).map((l) => l.flag), [CANAL_LEVERS.c1]);
@@ -270,7 +270,7 @@ test('フィールド: 地下水路の 入り口は 村長に たのまれると
     assert.equal(effectiveTile(m, HAM.x + x, HAM.y + y, () => false), T.DIRT);
     assert.equal(effectiveTile(m, HAM.x + x, HAM.y + y, hasOf(['c4_scorpion'])), T.WATER);
   }));
-  assert.ok(n >= 16, `水ぎわ ${n}マス`);
+  assert.ok(n >= 16, `水際 ${n}マス`);
   // 水が もどっても 村の 門・家・お店へ 行ける（道を ふさがない）
   const after = [...all, 'c4_scorpion'];
   const r2 = slideReach(m, [Math.floor(SOUTH_ARRIVE.x), Math.floor(SOUTH_ARRIVE.y)], hasOf(after), (x, y) => isBlocked(m, x, y, hasOf(after)));
@@ -389,7 +389,7 @@ test('第4章 Step 2: 目標・仲間会話・地図の しるし。むかしの
   assert.equal(objectiveFromFlags({ flags: { c4_ami: true, c4_canal: true } }), C4_OBJ.canal);
   assert.equal(objectiveFromFlags({ flags: { c4_canal: true, c4_scorpion: true } }), C4_OBJ.scorpion);
   // Step 1 の さいごの 文の まま セーブした 人
-  const old = { flags: Object.fromEntries(STORY_STEPS.slice(0, STORY_STEPS.indexOf('c4_ami') + 1).map((f) => [f, true])), objective: '第4章の続きはアップデートで！（それまで砂ばくを旅して、強くなっておこう）' };
+  const old = { flags: Object.fromEntries(STORY_STEPS.slice(0, STORY_STEPS.indexOf('c4_ami') + 1).map((f) => [f, true])), objective: '第4章の続きはアップデートで！（それまで砂漠を旅して、強くなっておこう）' };
   assert.ok(repairObjective(old));
   assert.equal(old.objective, C4_OBJ.ami);
   assert.deepEqual(CH4_STEPS.slice(6, 8), ['c4_canal', 'c4_scorpion']);

@@ -88,7 +88,7 @@ async function play(bot, { plan = () => 'win', max = 60000 } = {}) {
 }
 
 // ───────────── データ ─────────────
-test('ランクのデータ: F〜S と 伝説の部 SS・SSS、3連戦、王者は色ちがい、ごほうびの品がある', () => {
+test('ランクのデータ: F〜S と 伝説の部 SS・SSS、3連戦、王者は色違い、ごほうびの品がある', () => {
   assert.deepEqual(MONARENA_RANK_IDS, ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS', 'EX', 'EX2', 'EX3']); // 第68回 C: EX・第74回 C: EX2・第80回 C: EX3
   assert.equal(monRankInfo('F').need, 'monster_bond');
   let lv = 0;
@@ -97,7 +97,7 @@ test('ランクのデータ: F〜S と 伝説の部 SS・SSS、3連戦、王者�
     lv = R.lv;
     assert.equal(R.fights.length, 3, R.rank);
     for (const f of R.fights) for (const sp of f) assert.ok(MONSTERS[sp], `${R.rank} ${sp}`);
-    assert.ok(MONSTERS[monChampOf(R)].variant, `${R.rank} 王者は 色ちがい`);
+    assert.ok(MONSTERS[monChampOf(R)].variant, `${R.rank} 王者は 色違い`);
     for (const [id, n] of R.first.items) assert.ok(ITEMS[id] && n > 0, `${R.rank} ${id}`);
     assert.ok(R.first.medals > 0 && R.repeatGold > 0);
     assert.ok(R.hint && R.title);
@@ -228,7 +228,7 @@ test('ランク戦: 魔物だけの 3連戦（人は 戦わない）・戦いの
   assert.equal(itemCount(c, 'seed_hp'), 1);
   assert.equal(itemCount(c, 'friend_powder'), 1);
   assert.ok(c.medalSpots.monarena_F_1);
-  assert.match(said(bot, from), /勝ちぬきだ/);
+  assert.match(said(bot, from), /勝ち抜きだ/);
   assert.equal(bot.s.busy, null);
   // 2回目: ゴールドだけ（F は メダルなし）
   const g = c.gold;
@@ -269,7 +269,7 @@ test('負けた: お金は へらない・ゲームオーバーに ならない�
   assert.equal(bot.s.map, map);
   assert.equal(bot.s.x, x);
   assert.ok(!monArenaRecord(c).r.F);
-  assert.match(said(bot, from), /第2戦で力つきて/);
+  assert.match(said(bot, from), /第2戦で力尽きて/);
   assert.equal(bot.s.busy, null);
   assert.ok(c.companions[0].char.hp > 0);
 });
@@ -343,7 +343,7 @@ test('だいほんの 画面（ui）の 中から よんでも、とじた あ�
   const r = svc(bot, { action: 'rank', rank: 'F', team: [keys[0]] });
   assert.equal(r.ok, true);
   assert.equal(world.battles.size, 0, '画面を とじるまで はじめない');
-  assert.equal(svc(bot, { action: 'rank', rank: 'F', team: [keys[0]] }).ok, false, '2回は 申しこめない');
+  assert.equal(svc(bot, { action: 'rank', rank: 'F', team: [keys[0]] }).ok, false, '2回は 申し込めない');
   const fought = await play(bot);
   assert.equal(fought.length, 3);
   assert.ok(after);
@@ -554,7 +554,7 @@ test('ゲームの 文字: 新しい ファイルも 調べる・使えない �
   }
 });
 
-test('画面: まだ とうろく されていない 色ちがいの ID も 引ける（家族の 色ちがいの 仲間が 敵の がわに 出る 時）', async () => {
+test('画面: まだ とうろく されていない 色違いの ID も 引ける（家族の 色違いの 仲間が 敵の がわに 出る 時）', async () => {
   const { ensureVariantId } = await import('../public/js/shared/data/variants.js');
   delete MONSTERS.v_gold_crow;
   assert.equal(MONSTERS.v_gold_crow, undefined);

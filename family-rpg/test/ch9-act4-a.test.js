@@ -359,7 +359,7 @@ test('家族 2人: 左右の 石を 音さで 鳴らせば 開く（スピカは
   assert.ok(world.worldFlags(other.bot.s).c9_echo2, '2人で 開いた');
 });
 
-test('通し（ひとり）: 黄の 台 → ひびきの とびら → ふたごの道 1〜2階（こだま）→ はかば → 魔人 → 大きな くぼみ → くぼ地（c9_act4）', async () => {
+test('通し（ひとり）: 黄の 台 → ひびきの とびら → ふたごの道 1〜2階（こだま）→ はかば → 魔人 → 大きな くぼみ → 窪地（c9_act4）', async () => {
   const world = fixedWorld(9304);
   const { bot, c } = await act3Player(world, 'ソラ');
   const fought = [];

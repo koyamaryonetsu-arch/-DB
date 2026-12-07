@@ -62,7 +62,7 @@ test('cmdOff: まだ ない 人は autoOff を そのまま（第69回の 決め
   assert.deepEqual(fixCmdOff({ autoOff: ['mera'] }).cmdOff, ['mera']);
 });
 
-test('cmdOff: 切りかえ（同じ 名前の 技も いっしょ・覚えていない 技は だめ）', () => {
+test('cmdOff: 切り替え（同じ 名前の 技も いっしょ・覚えていない 技は だめ）', () => {
   const learned = ['hp_zaoriku', 'dz_zaoriku', 'hoimi'];
   assert.equal(ABILITIES.hp_zaoriku.name, ABILITIES.dz_zaoriku.name);
   assert.deepEqual(toggleOffList([], learned, 'off', 'hp_zaoriku').sort(), ['dz_zaoriku', 'hp_zaoriku']);

@@ -79,8 +79,8 @@ test('第92回 F: 6曲（約束の id）が 区切りで 書いて あり、ゲ�
     assert.ok(!/\s/.test(TRACK_NAMES[id]), `${id}: スペース なし`);
     assert.ok(Number.isFinite(TRACK_TRIM[id]) && Math.abs(TRACK_TRIM[id]) <= 3, `${id}: 大きさの そろえ ${TRACK_TRIM[id]}`);
   }
-  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: くり返す`);
-  assert.equal(_TRACKS.c9c_note.once, true, '星の音の 曲は くり返さない');
+  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
+  assert.equal(_TRACKS.c9c_note.once, true, '星の音の 曲は 繰り返さない');
   // ボスの 名前（ナゾカケ・ヒックリカエール）や 少年の 名前は 出さない
   for (const id of IDS) assert.ok(!/ナゾカケ|ヒックリ|アルゴル|ホシドロ/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');

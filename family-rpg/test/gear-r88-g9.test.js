@@ -193,7 +193,7 @@ test('G9: 天候棒の 使うは、天候の 職業が 持つと 今の 天気�
 });
 
 // ───────────── そろい ─────────────
-test('G9: そろい（ドラゴンボール 7つで しょう号・ポタラは 2人で・三刀流は 3本で 追撃）', () => {
+test('G9: そろい（ドラゴンボール 7つで 称号・ポタラは 2人で・三刀流は 3本で 追撃）', () => {
   assert.deepEqual(GEAR_SETS.dragon_balls.items, DRAGON_BALLS);
   for (const sid of ['dragon_balls', 'potara', 'santoryu']) for (const id of GEAR_SETS[sid].items) assert.equal(ITEMS[id].set, sid, id);
   const c = hero('warrior');
@@ -416,7 +416,7 @@ test('G9: 試練の ごほうび（スーパーサイヤ人3 → せん豆のふ
 });
 
 // ───────────── セーブと 引っこし ─────────────
-test('G9: セーブと 引っこしコード（玉の 宝箱・ねがいの 記録・ライバル・品）', () => {
+test('G9: セーブと 引っ越しコード（玉の 宝箱・ねがいの 記録・ライバル・品）', () => {
   const c = hero('kishou');
   c.chests = { [dbChestId(DB_PLACES[0])]: true, [dbChestId(DB_PLACES[4])]: true };
   c.flags = { ...(c.flags || {}), [WISH_AT_FLAG]: 1800000000000, [WISH_N_FLAG]: 2 };

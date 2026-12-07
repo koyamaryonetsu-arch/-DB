@@ -107,7 +107,7 @@ const hold = (b, a, choice) => act(b, a, { type: 'ability', id: HOLD, choice });
 const allText = (ev) => [...(ev?.lines || []), ...(ev?.postLines || [])].join('\n');
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（20-6）: フラグ・マップ・決まった 戦い・魔物の id・宝箱・だいじな 物・コマンド・曲・幕の 切りかえ（maps/c11d-flags.js。かりの c11d-names-b.js は 合わせた 時に 消した）', () => {
+test('名前の 約束（20-6）: フラグ・マップ・決まった 戦い・魔物の id・宝箱・だいじな 物・コマンド・曲・幕の 切り替え（maps/c11d-flags.js。かりの c11d-names-b.js は 合わせた 時に 消した）', () => {
   assert.deepEqual(C11D, {
     act3: 'c11_act3', start: 'c11d_start', t1: 'c11d_t1', t2: 'c11d_t2', t3: 'c11d_t3', t4: 'c11d_t4', duo: 'c11d_duo', queen: 'c11d_queen', lamp: 'c11d_lamp', bridge: 'c11d_bridge', act4: 'c11_act4',
   });
@@ -135,7 +135,7 @@ test('名前の 約束（20-6）: フラグ・マップ・決まった 戦い・
 });
 
 // ───────────── 塔の 魔物 ─────────────
-test('塔の 魔物 7しゅ: Lv124〜126・仲間に なる・今の 素材・ランク・落とす 品・新しい 絵は 4しゅまで ＋ 色ちがい', () => {
+test('塔の 魔物 7しゅ: Lv124〜126・仲間に なる・今の 素材・ランク・落とす 品・新しい 絵は 4しゅまで ＋ 色違い', () => {
   assert.equal(C11D_MINIONS.length, 7);
   const kinds = (z) => new Set(ENCOUNTERS_C11D[z].flatMap((r) => r.group.map((g) => g[0])));
   for (const sp of C11D_TOWER1_MON) assert.ok(kinds('t11d_tower1').has(sp), sp);
@@ -162,7 +162,7 @@ test('塔の 魔物 7しゅ: Lv124〜126・仲間に なる・今の 素材・�
   }
   assert.ok(C11D_NEW_ART.length <= 4, '新しい 絵は 4しゅまで');
   assert.equal(Object.keys(C11D_RECOLOR_BASE).length + C11D_NEW_ART.length, 7);
-  for (const [sp, base] of Object.entries(C11D_RECOLOR_BASE)) assert.ok(MONSTER_ART[base] && MONSTER_ART[sp].tint && String(MONSTER_ART[sp].size) === String(MONSTER_ART[base].size), `${sp} は ${base} の 色ちがい`);
+  for (const [sp, base] of Object.entries(C11D_RECOLOR_BASE)) assert.ok(MONSTER_ART[base] && MONSTER_ART[sp].tint && String(MONSTER_ART[sp].size) === String(MONSTER_ART[base].size), `${sp} は ${base} の 色違い`);
 });
 
 // ───────────── 鏡と月の使い ─────────────
@@ -211,7 +211,7 @@ test('鏡と月の使い: 前に 出て いる 方の しくみだけ・ミラ�
   assert.equal(c11dPub(mn, b).front11d, 0);
 }));
 
-test('鏡と月の使い: 3回の 番ごとに 入れかわる（前ぶれ）・オボロが 前の 時は わすれの衣（前ぶれ → 次の 番）・よびかける で もどる・思い出が ぜんぶ 消えると 負け・ミラーレが 前に もどると 新しい まく', () => withOld(OLD11D, () => {
+test('鏡と月の使い: 3回の 番ごとに 入れ替わる（前触れ）・オボロが 前の 時は わすれの衣（前触れ → 次の 番）・よびかける で もどる・思い出が ぜんぶ 消えると 負け・ミラーレが 前に もどると 新しい まく', () => withOld(OLD11D, () => {
   const b = battle({ id: C11D_BATTLE.duo });
   big(b);
   const ms = duoOf(b, 'mirror');
@@ -223,7 +223,7 @@ test('鏡と月の使い: 3回の 番ごとに 入れかわる（前ぶれ）・
   // ミラーレが 3回 動くと 前ぶれ → 次の 番で 入れかわる
   let warn = null;
   for (let i = 0; i < cf.swap; i++) { const ev = foe(b, ms); if (ev.c11dSwapUp) warn = ev; }
-  assert.ok(warn && b.c11d.swapReady, '入れかわる 前ぶれ');
+  assert.ok(warn && b.c11d.swapReady, '入れ替わる 前触れ');
   assert.equal(c11dTell(b), 'swap');
   assert.equal(c11dPub(ms, b).swap11d, 1);
   const sw = foe(b, ms);
@@ -232,7 +232,7 @@ test('鏡と月の使い: 3回の 番ごとに 入れかわる（前ぶれ）・
   assert.ok(allText(sw).includes('前に出てきた'));
   // オボロ: 前に 出た はじめの 番に 前ぶれ → 次の 番に 衣
   const r0 = foe(b, mn);
-  assert.ok(r0.c11dRobeUp && b.c11d.robeReady, '衣の 前ぶれ');
+  assert.ok(r0.c11dRobeUp && b.c11d.robeReady, '衣の 前触れ');
   assert.equal(c11dTell(b), 'robe');
   const r1 = foe(b, mn);
   assert.ok(r1.c11dRobe && b.c11d.forget === 1, 'スピカの 思い出 −1');
@@ -264,7 +264,7 @@ test('鏡と月の使い: 3回の 番ごとに 入れかわる（前ぶれ）・
   assert.ok(ev.c11dTaken && lose.c11d.lost && lose.pendingEnd?.outcome === 'lose', 'つれていかれて 負け');
 }));
 
-test('鏡と月の使い: HPが 1に なった 方は ひざを つく（もう 入れかわらない）・2人 とも ひざを つくと 勝ち（2人 とも 引く ＝ たおれない）・落とす 品', () => {
+test('鏡と月の使い: HPが 1に なった 方は ひざを つく（もう 入れ替わらない）・2人 とも ひざを つくと 勝ち（2人 とも 引く ＝ たおれない）・落とす 品', () => {
   const b = battle({ id: C11D_BATTLE.duo });
   big(b);
   const ms = duoOf(b, 'mirror');
@@ -348,7 +348,7 @@ test('手をつなぐ: 自分と えらんだ 相手が つながる（女王の
   assert.equal(c11dAllyPub(b.allies[0], b).ring11d.c, c11dAllyPub(b.allies[1], b).ring11d.c, '同じ 輪は 同じ 色');
 });
 
-test('光の はかり: いちばん HPの わりあいが 低い 人を はかる（前ぶれ … だれが はかられるか）・つないで いれば ながされない・つないで いなければ ながされる（自分の 番 2回 戦いの 外 → もどると HP 半分）', () => withOld(OLD11D, () => {
+test('光の はかり: いちばん HPの わりあいが 低い 人を はかる（前触れ … だれが はかられるか）・つないで いれば ながされない・つないで いなければ ながされる（自分の 番 2回 戦いの 外 → もどると HP 半分）', () => withOld(OLD11D, () => {
   const b = battle();
   big(b);
   const q = queenOf(b);
@@ -360,7 +360,7 @@ test('光の はかり: いちばん HPの わりあいが 低い 人を はか�
   const cf = c11dConf(C11D_QUEEN, b);
   let up = null;
   for (let i = 0; i < cf.measure.first && !up; i++) { const ev = foe(b, q); if (ev.c11dMeasureUp) up = ev; }
-  assert.ok(up && b.c11d.measureReady, '前ぶれ');
+  assert.ok(up && b.c11d.measureReady, '前触れ');
   assert.equal(up.c11dMeasureUp.aim, a2.id, 'いちばん 弱って いる 人');
   assert.equal(c11dTell(b), 'measure');
   assert.equal(c11dPub(q, b).measure11d, a2.id);
@@ -400,7 +400,7 @@ test('光の はかり: いちばん HPの わりあいが 低い 人を はか�
   assert.ok(allText(held).includes('手が、はなれない'));
 }));
 
-test('かがやき: 前ぶれ → つないで いない 人に 大きな ダメージ・つないで いる 人には 小さな ダメージ（防御で へる）', () => withOld(OLD11D, () => {
+test('かがやき: 前触れ → つないで いない 人に 大きな ダメージ・つないで いる 人には 小さな ダメージ（防御で へる）', () => withOld(OLD11D, () => {
   const b = battle();
   const q = queenOf(b);
   q.hp = q.maxHp = 1e7;
@@ -749,7 +749,7 @@ test('物語の きまり（20-1）: 戦いの 文に カイ・ソリトゥス�
 });
 
 // ───────────── 絵・背景・えんしゅつ ─────────────
-test('絵: 塔の 魔物（新しい 4つ・色ちがい 3つ）・女王（2倍の こまかさ・コマ 2・3 … 手を 下ろす）・中ボスは 今 ある え・背景 3つ・えんしゅつ', () => {
+test('絵: 塔の 魔物（新しい 4つ・色違い 3つ）・女王（2倍の こまかさ・コマ 2・3 … 手を 下ろす）・中ボスは 今 ある え・背景 3つ・えんしゅつ', () => {
   for (const sp of C11D_NEW_ART) {
     const d = MONSTER_ART[sp];
     assert.ok(d && !d.tint && d.size.every((v) => v >= 20 && v <= 72), sp);
@@ -781,7 +781,7 @@ test('絵: 塔の 魔物（新しい 4つ・色ちがい 3つ）・女王（2倍
   }
   for (const a of C11D_SCREEN_ANIMS) assert.ok(anims.includes(a), a);
   for (const [a, v] of Object.entries(C11D_ALLY_FX)) assert.equal(CH4_ALLY_FX[a], v, a);
-  for (const sp of C11D_OWN_TELE) assert.ok(CH6_OWN_TELE.has(sp), `${sp}: 前ぶれの バナーを 自分で 出す`);
+  for (const sp of C11D_OWN_TELE) assert.ok(CH6_OWN_TELE.has(sp), `${sp}: 前触れの バナーを 自分で 出す`);
   assert.equal(allyAnimFor({ type: 'ability', types: ['c11dHold'] }) ?? 'buff', 'buff');
   assert.equal(TRAP_LABEL.c11dswept, 'ながされた');
   // 技の 名前（コマンド）

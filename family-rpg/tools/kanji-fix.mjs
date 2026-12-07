@@ -1,11 +1,12 @@
 // 第114回 B: ゲームの 文の まぜ書きを なおす（tools/kanji-mix.mjs の 表で）
 // JS の 文字列（'…' "…" `…`）と HTML の 文字だけを かえる。コメント・正規表現・kana: の よみがなは かえない。
-// マスター技（超級職〈tier: 2〉の 職業Lv10 で 覚える 技）の 中みは かえない（A2班が 書く）。
+// マスター技（超級職〈tier: 2〉の 職業Lv10 で 覚える 技）の 説明（desc）は かえない（A2班が 書く）。
 // 使い方:
 //   node tools/kanji-fix.mjs              … 見るだけ（かわる 数）
 //   node tools/kanji-fix.mjs --write      … ファイルを 書きかえる
 //   node tools/kanji-fix.mjs --pairs x.txt … 表の かわりに「まぜ書き 正しい」の 行の ファイルを 使う
-import { readFileSync, writeFileSync } from 'node:fs';
+//   node tools/kanji-fix.mjs --tests      … test/ の 文字列と 正規表現を なおす（ゲームの 文に 合わせる。text.test.js は のぞく）
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { relative, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gameFiles, fixMix } from './kanji-check.mjs';
@@ -21,7 +22,7 @@ async function masterSkillIds() {
 }
 
 // JS の 文字列の 場所（[start, end) の 中み）を 取り出す。テンプレートの ${…} の 中は コードとして 読む
-export function stringRanges(src) {
+export function stringRanges(src, opts = {}) {
   const out = [];
   let i = 0;
   const n = src.length;
@@ -67,6 +68,7 @@ export function stringRanges(src) {
     if (c === '`') { readTemplate(); prev = 'x'; continue; }
     if (c === '/' && regexOk()) {
       i++;
+      const rs = i;
       let cls = false;
       while (i < n && (cls || src[i] !== '/')) {
         if (src[i] === '\\') { i += 2; continue; }
@@ -75,6 +77,7 @@ export function stringRanges(src) {
         else if (src[i] === '\n') break;
         i++;
       }
+      if (opts.regex) out.push([rs, i]);
       i++;
       prev = 'x';
       continue;
@@ -107,8 +110,10 @@ function skipRanges(src, ids) {
   return out;
 }
 
-export function fixSource(src, fix, skip = []) {
-  const ranges = stringRanges(src).filter(([s, e]) => e > s && !skip.some(([a, b]) => s >= a && s < b));
+export function fixSource(src, fix, skip = [], opts = {}) {
+  // skip の 中の desc: の 文字列（マスター技の 説明）は かえない
+  const inSkip = (s) => skip.some(([a, b]) => s >= a && s < b) && /\bdesc\s*:\s*$/.test(src.slice(Math.max(0, s - 12), s - 1));
+  const ranges = stringRanges(src, opts).filter(([s, e]) => e > s && !inSkip(s));
   let out = '';
   let last = 0;
   let count = 0;
@@ -156,9 +161,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   }
   const ids = await masterSkillIds();
   let total = 0;
-  for (const f of gameFiles()) {
+  const tests = args.includes('--tests');
+  const files = tests
+    ? readdirSync(join(ROOT, 'test')).filter((f) => /\.(test\.)?js$/.test(f) && f !== 'text.test.js').map((f) => join(ROOT, 'test', f))
+    : gameFiles();
+  for (const f of files) {
     const src = readFileSync(f, 'utf8');
-    const r = f.endsWith('.html') ? fixHtml(src, fix) : fixSource(src, fix, skipRanges(src, ids));
+    const r = f.endsWith('.html') ? fixHtml(src, fix) : fixSource(src, fix, tests ? [] : skipRanges(src, ids), { regex: tests });
     if (!r.count) continue;
     total += r.count;
     console.log(`${r.count}\t${relative(ROOT, f)}`);

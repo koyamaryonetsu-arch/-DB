@@ -269,7 +269,7 @@ test('★の きまり: 影の城の 品は ぜんぶ ランク10（テストの
   }
 });
 
-test('れん金: 影の城の 素材の レシピ 3つ。★5（大地の神殿の 宝箱）→ もっと 強い ★5', () => {
+test('錬金: 影の城の 素材の レシピ 3つ。★5（大地の神殿の 宝箱）→ もっと 強い ★5', () => {
   assert.equal(CASTLE_RECIPES.length, 3);
   for (const r of CASTLE_RECIPES) {
     assert.ok(RECIPES.includes(r), r.id);
@@ -281,12 +281,12 @@ test('れん金: 影の城の 素材の レシピ 3つ。★5（大地の神殿�
     assert.equal(starsOf(r.out), 5);
     const k = ITEMS[r.out].type === 'weapon' ? 'atk' : 'def';
     assert.ok(ITEMS[r.out][k] > ITEMS[from][k], r.id);
-    assert.equal(rareWhereText(r.out), 'れん金でしか作れない');
+    assert.equal(rareWhereText(r.out), '錬金でしか作れない');
   }
 });
 
 // ───────────── ストルムのまぼろし ─────────────
-test('風のかべ: まとうと 物理の 攻撃は はばまれて 少しだけ・当てた 人に 風の はね返し。呪文は そのまま。ストルムが 3回 動くと 消える', () => {
+test('風のかべ: まとうと 物理の 攻撃は はばまれて 少しだけ・当てた 人に 風の 跳ね返し。呪文は そのまま。ストルムが 3回 動くと 消える', () => {
   const { b, m, a } = battle({ seed: 11 });
   m.hp = m.maxHp = 999999;
   const ev = act(b, m, { type: 'ability', id: WALL });
@@ -298,7 +298,7 @@ test('風のかべ: まとうと 物理の 攻撃は はばまれて 少しだ�
   const e1 = evOf(a[0]);
   b.damage(a[0], m, 1000, e1, { element: 'phys', phys: true });
   assert.equal(dmgTo(e1, m), Math.round(1000 * conf.cut));
-  assert.ok(e1.psBounce && has(e1, 'はね返した'));
+  assert.ok(e1.psBounce && has(e1, '跳ね返した'));
   assert.equal(hp0 - a[0].hp, Math.min(hp0, Math.round(a[0].maxHp * conf.back)));
   // 呪文（物理で ない）・合体技は そのまま
   const e2 = evOf(a[2]);
@@ -328,7 +328,7 @@ test('風のかべ: まとうと 物理の 攻撃は はばまれて 少しだ�
   }
 });
 
-test('ストルムのまぼろし: 竜巻の 前ぶれ → 大竜巻（みんなに 物理の 大技・身を 守ると 半分）。嵐の兵を 2回 よぶ・たおれると 兵も 消える', () => {
+test('ストルムのまぼろし: 竜巻の 前触れ → 大竜巻（みんなに 物理の 大技・身を 守ると 半分）。嵐の兵を 2回 よぶ・たおれると 兵も 消える', () => {
   const { b, m, a } = battle({ seed: 12 });
   act(b, m, { type: 'ability', id: 'm_ps_tornado_charge' });
   assert.equal(m.telegraph, TORNADO);
@@ -392,7 +392,7 @@ test('かげ火の力: かげ火を よぶ（4体まで）。大炎は のこっ
 });
 
 // ───────────── モルガナのまぼろし ─────────────
-test('水かさ: 本物が 動く たびに 上がる（分身は 上げない）。いっぱいで かならず 大波の 前ぶれ（2だん）→ 大波。水の衣を 雷で はじくと 下がる', () => {
+test('水かさ: 本物が 動く たびに 上がる（分身は 上げない）。いっぱいで かならず 大波の 前触れ（2だん）→ 大波。水の衣を 雷で はじくと 下がる', () => {
   const { b, a } = battle({ seed: 15, enemies: [PHANTOM_MORGANA, PHANTOM_MORGANA, PHANTOM_MORGANA] });
   const real = b.get(b.mirage.real);
   const clone = b.enemies.find((e) => e.clone);
@@ -413,7 +413,7 @@ test('水かさ: 本物が 動く たびに 上がる（分身は 上げない�
   const cmd = decideMonster(b, real);
   assert.equal(cmd.id, WAVE_CHARGE);
   const ev = act(b, real, cmd);
-  assert.equal(b.pmTide.lv, 0, '前ぶれで 水かさは 0 に もどる');
+  assert.equal(b.pmTide.lv, 0, '前触れで 水かさは 0 に もどる');
   assert.equal(real.waveStage, 1);
   assert.ok(ev.pmTide?.full && ev.fx?.type === 'wave');
   // 2だん目 → 大波（身を 守ると 半分）
@@ -640,7 +640,7 @@ test('絵: 戦いの 背景 3つ（風の階・炎の階・水の階）と エ�
   for (const a of Object.keys(PHANTOM_SFX)) assert.ok(own.includes(a), a);
 });
 
-test('がめん: まぼろしの ざんぞう・風のかべの わ・大炎の 前ぶれの すじ・水かさ（1人めだけ）・バナー', () => {
+test('がめん: まぼろしの ざんぞう・風のかべの わ・大炎の 前触れの すじ・水かさ（1人めだけ）・バナー', () => {
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
   const storm = { id: 'e1', species: PHANTOM_STORM, alive: true };

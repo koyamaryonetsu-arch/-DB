@@ -142,11 +142,11 @@ test('第20〜22回の 職業には どれも ひらめき技が あり、合体
   const jobsOf = (id, side) => new Set(DUAL_TECHS[id].need[side].map((k) => ABILITIES[k]?.job).filter(Boolean));
   const pair = (id, a, b) => (jobsOf(id, 0).has(a) && jobsOf(id, 1).has(b)) || (jobsOf(id, 0).has(b) && jobsOf(id, 1).has(a));
   assert.ok(pair('dt_gomu_kame', 'saiyan', 'rubber'), 'サイヤ人×ゴム人間');
-  assert.ok(pair('dt_bentou', 'okan', 'shachiku'), 'おかん×社ちく');
+  assert.ok(pair('dt_bentou', 'okan', 'shachiku'), 'おかん×社畜');
   assert.ok(pair('dt_zenkan', 'ryonetsu', 'facility_genius'), 'ryonetsu×天才しせつ管理者');
   assert.ok(pair('dt_hametsu', 'maou', 'hakaishin'), '魔王×はかい神');
   assert.ok(pair('dt_gyouretsu', 'cook', 'parttimer'), '料理人×アルバイト');
-  assert.ok(pair('dt_tsukin_rush', 'railman', 'shachiku'), '鉄道員×社ちく');
+  assert.ok(pair('dt_tsukin_rush', 'railman', 'shachiku'), '鉄道員×社畜');
   assert.ok(pair('dt_hataraki', 'okan', 'neet'), 'おかん×ニート');
   // 第26回: 3人技（ユーチューバー×ゲーマー×アイドル の 大コラボ配信・警察官×消防士 の ウーウーカンカンピーポー）
   const has = (id, side, j) => jobsOf(id, side).has(j);
@@ -201,7 +201,7 @@ test('第23回の ひらめき技は ぜんぶ たたかいで 使える', () =>
   assert.equal(used, NEW_HIRA.length);
 });
 
-test('第23回の ひらめき技は、元の 技を 使いこむと たたかいの 中で ひらめく', () => {
+test('第23回の ひらめき技は、元の 技を 使い込むと たたかいの 中で ひらめく', () => {
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
     const from = HIRAMEKI[id].from;
@@ -279,7 +279,7 @@ test('第23回の 合体技は ぜんぶ たたかいで 出せる（2人の MP�
   const sk = { id: 'b', name: 'たなか', job: 'shachiku', alive: true, abilities: ['sk_tsukin'], mp: 20, ready: true, statuses: [] };
   assert.ok(dualOptions(okan, [sk], weaponOk).some((o) => o.id === 'dt_bentou'));
   assert.ok(dualOptions(sk, [okan], weaponOk).some((o) => o.id === 'dt_bentou'));
-  assert.ok(!dualOptions(okan, [{ ...sk, job: 'warrior', abilities: ['daichi', 'sk_tsukin'] }], weaponOk).some((o) => o.id === 'dt_bentou'), '社ちくの 技を 覚えていても 戦士では 出ない');
+  assert.ok(!dualOptions(okan, [{ ...sk, job: 'warrior', abilities: ['daichi', 'sk_tsukin'] }], weaponOk).some((o) => o.id === 'dt_bentou'), '社畜の 技を 覚えていても 戦士では 出ない');
 });
 
 test('パーティーに 関係する ひらめき技だけ 出す（ひらめいた 技は いつも 出す）', () => {
@@ -323,7 +323,7 @@ test('パーティーに 関係する ひらめき技だけ 出す（ひらめ�
 test('パーティーに 関係する 合体技だけ 出す', () => {
   const set = partyJobSet([{ job: 'okan' }, { job: 'shachiku' }]);
   const shown = DUAL_ORDER.filter((id) => dualRelated(id, set));
-  assert.ok(shown.includes('dt_bentou'), 'おかん×社ちく');
+  assert.ok(shown.includes('dt_bentou'), 'おかん×社畜');
   assert.ok(shown.includes('dt_jugyo_sankan') === false, '学校の 技が ないので 授業参観は 出さない');
   for (const id of ['dt_gomu_kame', 'dt_taishoumetsu', 'dt_hametsu']) assert.ok(!shown.includes(id), id);
   assert.ok(shown.length < DUAL_ORDER.length / 3, `出すのは 少しだけ ${shown.length}`);

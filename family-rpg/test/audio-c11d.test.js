@@ -113,11 +113,11 @@ test('第104回 F: 8曲（約束の id）が 区切りで 書いて あり、ゲ
     assert.ok(!/オボロ|おぼろ|朧|かぐや|竹|たけ|姫|ひめ|女王|じょおう|王女|むすめ|娘|わすれ|忘|むかえ|迎|天人|てんにん|衣|ころも|はかり|ながされ|流され|使い|番人|ばんにん|アルゴル|少年|ソリトゥス|カイ|ミラーレ|鏡|8つ|八つ|やっつ|足りない|たりない|ない$/.test(name), `${id}: ネタバレ ${name}`);
     assert.ok(!/アリス|ハート|トランプ|兵隊|へいたい|隊長|たいちょう|近衛|このえ|首|くび|はねよ|スペード|ダイヤ|クラブ|食べ|たべ|わけ|ひみつ|星の音|かげの台/.test(name), `${id}: ネタバレ（前の 幕） ${name}`);
     // この 幕の きまり（20-1）: 女王・ボスの 名前・カイ・ソリトゥス・第1部と 第2部の ひみつ・八つめ・「完」・トキネ・勇者・手放す 光の 正体
-    assert.ok(!/ポラリス|北極|王さま|王様|ひとりぼっち|ひとり|のこった|残った|第1部|第2部|第3部|完|おわり|さいご|最後|エンディング|トキネ|勇者|像|八|８|ノクト|スピカ|魔王|勝|負け|たおす|倒/.test(name), `${id}: ネタバレ（この 幕） ${name}`);
+    assert.ok(!/ポラリス|北極|王様|王様|ひとりぼっち|ひとり|のこった|残った|第1部|第2部|第3部|完|おわり|さいご|最後|エンディング|トキネ|勇者|像|八|８|ノクト|スピカ|魔王|勝|負け|たおす|倒/.test(name), `${id}: ネタバレ（この 幕） ${name}`);
     assert.ok(tr.night && !Object.keys(tr.night).length, `${id}: 夜の 楽器の かえは しない`);
   }
-  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: くり返す`);
-  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: くり返さない`);
+  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
+  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: 繰り返さない`);
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
   assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c11d.js')), '漢字の しらべに 入って いる');
 });
@@ -268,7 +268,7 @@ test('第104回 F: 塔は towerStage（階 1〜4）で その 階の 幕の 楽�
   const hdr = hall.parts.findIndex((p) => p.drums);
   const hallBar = timeline(hall.segs.A.parts[hdr]).filter((e) => e.t < 16 && e.drum).map((e) => [e.drum, e.t]);
   const mine = c.parts.findIndex((p) => p.drums && p.minI === 0.75);
-  assert.deepEqual(timeline(c.segs.A.parts[mine]).filter((e) => e.t < 16 && e.drum).map((e) => [e.drum, e.t]), hallBar, '回ろうの こちこち');
+  assert.deepEqual(timeline(c.segs.A.parts[mine]).filter((e) => e.t < 16 && e.drum).map((e) => [e.drum, e.t]), hallBar, '回廊の こちこち');
   assert.deepEqual(timeline(parseNotes(TOWER_HALL_DR)).filter((e) => e.drum).map((e) => e.drum), ['R', 'sh', 'sh', 'R', 'sh', 'sh']);
   // 4 階: スピカの歌の 1ふしめの 頭 2小節が 笛で B の 5・6小節め
   assert.deepEqual(TOWER_SONG, C9D_SONG.phrases[0].slice(0, 2));
@@ -410,7 +410,7 @@ test('第104回 F: 中ボスは 鏡の ふし（オルガン）と 月の 使い
     const dr = c.parts.findIndex((p) => p.drums);
     for (let k = 0; k < 4; k++) {
       const fill = timeline(c.segs[nm].parts[dr]).filter((e) => e.drum && e.t >= (k * 4 + 3) * 16 && e.t < (k * 4 + 4) * 16);
-      assert.ok(fill.filter((e) => ['t', 'th', 'tl', 's'].includes(e.drum)).length >= 5, `${nm} ${k}: 前ぶれ`);
+      assert.ok(fill.filter((e) => ['t', 'th', 'tl', 's'].includes(e.drum)).length >= 5, `${nm} ${k}: 前触れ`);
     }
   }
   // 鏡の 小節は 3拍子 → 4拍子（さいごの 音を のばす。音の じゅんは そのまま）
@@ -541,7 +541,7 @@ test('第104回 F: 女王（後半）は スピカの歌 7ふし（c9d_song と 
   assert.equal(battleBgm({ snapBgm: 'c11d_queen2', mapId: 'c11d_throne', has: (x) => !!_TRACKS[x] }), 'c11d_queen2');
 });
 
-test('第104回 F: お祭りは おもて通りの ふしと うら通りの ふしが いっしょに 鳴る（たがいの うら返し）・ランプが ぜんぶ ともる', () => {
+test('第104回 F: お祭りは 表通りの ふしと 裏通りの ふしが いっしょに 鳴る（たがいの うら返し）・ランプが ぜんぶ ともる', () => {
   const c = compileTrack(_TRACKS.c11d_lamps);
   const fl = partOf(c, 'flute');
   assert.equal(c.parts[0].inst, 'pluck', 'おもての 楽器（琴）');

@@ -42,11 +42,11 @@ const NEW = ['fishing_doshi', 'sennin_doshi', 'taikobo', 'hoshin_gunshi'];
 // [名前, 段, なり方]
 const TREE = {
   fishing_doshi: ['つりをする道士', 0, undefined],
-  sennin_doshi: ['せん人界の道士', 1, ['fishing_doshi']],
+  sennin_doshi: ['仙人界の道士', 1, ['fishing_doshi']],
   taikobo: ['太公望', 2, ['sennin_doshi']],
-  hoshin_gunshi: ['ほう神の大軍師', 3, ['taikobo']],
+  hoshin_gunshi: ['封神の大軍師', 3, ['taikobo']],
 };
-const SIG_NAMES = { fishing_doshi: '大物がつれた！', sennin_doshi: '打神べん・大風', taikobo: '太極図', hoshin_gunshi: 'ほう神計画' };
+const SIG_NAMES = { fishing_doshi: '大物がつれた！', sennin_doshi: '打神べん・大風', taikobo: '太極図', hoshin_gunshi: '封神計画' };
 const SUM_RANGE = [[6.05, 7.35], [6.65, 8.0], [7.75, 9.05], [9.3, 10.2]];
 const BOY = { body: 0 };
 const SCARY = /殺|死ね|ころす|ころし|血/;
@@ -136,7 +136,7 @@ test('第83回 A の 職業: 4だん（基本職から 伝説まで）・なら�
   assert.equal(newCharacter({ id: 'a', name: 'a', job: 'fishing_doshi' }).job, 'fishing_doshi');
   assert.equal(STARTER_EQUIP.fishing_doshi.weapon, null, 'はじめは 素手（つりざおを 手に もつ 見た目）');
   const title = readFileSync(new URL('../public/js/client/ui/title.js', import.meta.url), 'utf8');
-  assert.match(title, /fishing_doshi: 'のんびりつりが大すき'/);
+  assert.match(title, /fishing_doshi: 'のんびりつりが大好き'/);
   const files = gameFiles();
   for (const f of ['jobs-r83a.js', 'abilities-r83a.js', 'hirameki-r83a.js', 'shared/battle-r83a.js', 'client/battle-r83a.js']) assert.ok(files.some((p) => p.endsWith(f)), f);
 });
@@ -215,9 +215,9 @@ test('第83回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・Lv10 �
   assert.deepEqual([...mine, ...hidden].sort(), Object.keys(R83A_ABILITIES).sort());
   // 設計の 技の 名前（9-1 の 表。かえた 名前は docs/plan-r83-jobs-a.md）
   assert.deepEqual(JOBS.fishing_doshi.learn.map(([, id]) => ABILITIES[id].name), ['つりざおアタック', 'のんびりつり', '風のおふだ', 'なまけるふり', 'はったり', '大物がつれた！']);
-  assert.deepEqual(JOBS.sennin_doshi.learn.map(([, id]) => ABILITIES[id].name), ['打神べん', '作戦を立てる', '火竜ひょう', 'せん人のもも', '強化ふうじ', '打神べん・大風']);
+  assert.deepEqual(JOBS.sennin_doshi.learn.map(([, id]) => ABILITIES[id].name), ['打神べん', '作戦を立てる', '火竜ひょう', '仙人のもも', '強化ふうじ', '打神べん・大風']);
   assert.deepEqual(JOBS.taikobo.learn.map(([, id]) => ABILITIES[id].name), ['風のやいば・二れん', 'スープーに乗る', '守りの旗', 'はかりごと', 'もものえん', '太極図']);
-  assert.deepEqual(JOBS.hoshin_gunshi.learn.map(([, id]) => ABILITIES[id].name), ['打神べん・天', '軍師の号令', '先読みの策', 'せん人の大えん', 'ほう神', 'ほう神計画']);
+  assert.deepEqual(JOBS.hoshin_gunshi.learn.map(([, id]) => ABILITIES[id].name), ['打神べん・天', '軍師の号令', '先読みの策', '仙人の大えん', '封神', '封神計画']);
   assert.deepEqual(ABILITIES.fishing_doshi_sig.effect.options.slice().sort(), ['fd_catch_boot', 'fd_catch_box', 'fd_catch_fish', 'fd_catch_fish']);
 });
 
@@ -322,7 +322,7 @@ test('第83回 A の 作戦: 速攻は 番が 早い・軍師が 2人でも 1つ
   assert.ok(!b.allies.some((a) => pub(a).r83aPlan), '札も 消える');
 });
 
-test('第83回 A の ほう神計画・軍師の号令: 作戦の 効き目が 2倍（3回）・仲間が すぐ 動ける・自分には かけない', () => {
+test('第83回 A の 封神計画・軍師の号令: 作戦の 効き目が 2倍（3回）・仲間が すぐ 動ける・自分には かけない', () => {
   const { b, me } = setup('hoshin_gunshi', { mates: ['warrior', 'mage'], boss: true });
   const [, w, m] = b.allies;
   use(b, me, { type: 'ability', id: 'sd_sakusen', sakusen: 'seme' });
@@ -380,7 +380,7 @@ test('第83回 A の 強化ふうじ・太極図: ふつうの 強化を 消し�
   assert.equal(e1.buffs.atk, undefined);
   assert.equal(e1.charge, 1);
   assert.ok(e1.buffs.def && e1.buffs.eva, 'ずっと つづく 強化は のこす');
-  assert.ok(e1.telegraph && e1.stance, '前ぶれ・かまえは のこす');
+  assert.ok(e1.telegraph && e1.stance, '前触れ・かまえは のこす');
   assert.equal(e1.r83aSeal.left, 3);
   assert.deepEqual(r83aMarks(pub(e1)).map((m) => m.text), ['ふうじ3']);
   // ふうじの 間は 強化できない（バフ・力ため）
@@ -432,7 +432,7 @@ test('第83回 A の 強化ふうじ: 第6〜8章の ボスの しかけ（形�
 });
 
 // ───────────── 先読みの策・守りの旗 ─────────────
-test('第83回 A の 先読みの策: 前ぶれの ある 大技だけ 仲間全員 半分・身を 守ると 合わせても 下げすぎない・次の 番で 消える', () => {
+test('第83回 A の 先読みの策: 前触れの ある 大技だけ 仲間全員 半分・身を 守ると 合わせても 下げすぎない・次の 番で 消える', () => {
   const { b, me } = setup('hoshin_gunshi', { mates: ['warrior'] });
   const w = b.allies[1];
   const act = use(b, me, { type: 'ability', id: 'hg_sakiyomi' });
@@ -440,7 +440,7 @@ test('第83回 A の 先読みの策: 前ぶれの ある 大技だけ 仲間全
   assert.ok(me.r83aSaki);
   assert.deepEqual(r83aMarks(pub(me)).map((m) => m.text), ['先読み']);
   const e = b.enemies[0];
-  assert.equal(r83aDamage(b, e, w, 100, {}, { lines: [], upd: [], big: true }), 50, '前ぶれの 大技は 半分');
+  assert.equal(r83aDamage(b, e, w, 100, {}, { lines: [], upd: [], big: true }), 50, '前触れの 大技は 半分');
   assert.equal(r83aDamage(b, e, w, 100, {}, ev0()), 100, 'ふつうの 攻撃は そのまま');
   w.defending = true;
   assert.equal(r83aDamage(b, e, w, 100, {}, { lines: [], upd: [], big: true }), Math.round(100 * CUT_FLOOR.defending), '身を 守って いる 人は 下げすぎない');
@@ -464,7 +464,7 @@ test('第83回 A の 先読みの策: 前ぶれの ある 大技だけ 仲間全
   assert.equal(r83aDamage(h.b, h.b.enemies[0], hw, 100, {}, ev0()), 100, '1回だけ');
 });
 
-test('第83回 A の ほう神: 敵の HP が 少ないほど 大きい・たおすと 仲間全員の MP が 回復', () => {
+test('第83回 A の 封神: 敵の HP が 少ないほど 大きい・たおすと 仲間全員の MP が 回復', () => {
   const dmgAt = (ratio) => {
     const { b, me } = setup('hoshin_gunshi', { seed: 5 });
     b.enemies[0].hp = Math.round(b.enemies[0].maxHp * ratio);
@@ -480,7 +480,7 @@ test('第83回 A の ほう神: 敵の HP が 少ないほど 大きい・たお
 });
 
 // ───────────── オート ─────────────
-test('第83回 A の オート: 作戦（ボスは 守り・ふつうは 攻め）・前ぶれに 先読みの策・敵の 強化に 太極図や 強化ふうじ', () => {
+test('第83回 A の オート: 作戦（ボスは 守り・ふつうは 攻め）・前触れに 先読みの策・敵の 強化に 太極図や 強化ふうじ', () => {
   const plan = (s) => r83aPlan(s.b, s.me, s.b.aliveEnemies(), learnedAbilities(s.c).map((id) => ({ id, a: ABILITIES[id] })), s.b.aliveAllies(), fightWeight(s.b));
   const boss = setup('hoshin_gunshi', { boss: true, mates: ['warrior'] });
   assert.deepEqual(plan(boss), { type: 'ability', id: 'sd_sakusen', sakusen: 'mamori' });
@@ -504,7 +504,7 @@ test('第83回 A の オート: 作戦（ボスは 守り・ふつうは 攻め�
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第83回 A の ひらめき技: 4つの 職業に 1つずつ・データ・文字・その 道の 技を 使いこむと ひらめく', () => {
+test('第83回 A の ひらめき技: 4つの 職業に 1つずつ・データ・文字・その 道の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R83A_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R83A).sort(), [...ids].sort());
   assert.deepEqual(NEW.map((j) => ids.filter((id) => HIRA_R83A_ABILITIES[id].job === j).length), [1, 1, 1, 1]);

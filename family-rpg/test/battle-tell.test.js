@@ -47,13 +47,13 @@ function run(b, ms, step = 100) {
   return evs;
 }
 
-test('前ぶれの 間は 人の まどが 開いて いると 敵の ゲージが 止まる（味方の ゲージは 進む）・しるし { t: hold }', () => {
+test('前触れの 間は 人の まどが 開いて いると 敵の ゲージが 止まる（味方の ゲージは 進む）・しるし { t: hold }', () => {
   const b = battle('trio');
   const m = mechaOf(b);
   const ev = { lines: [], upd: [], results: [], fx: null };
   c9aEffect(b, m, ABILITIES[AIM], ABILITIES[AIM].effect, ev);
   c9aAfter(b, m, ev);
-  assert.equal(b.tell, 'suck', 'すいこみ口が 向いた ＝ 前ぶれ');
+  assert.equal(b.tell, 'suck', 'すいこみ口が 向いた ＝ 前触れ');
   lowFoes(b);
   openWindow(b);
   const helper = b.allies[1];
@@ -96,7 +96,7 @@ test('1つの まどに つき 待つのは 20びょうまで（席を はなれ
   assert.ok(foeAtb(b).every((v) => v === 0), '新しい まどは また 待つ');
 });
 
-test('ふつうの 戦い（前ぶれの しるしが ない）では 待たない', () => {
+test('ふつうの 戦い（前触れの しるしが ない）では 待たない', () => {
   const b = battle('trio', { enemies: ['c9a_star_wolf'] });
   assert.ok(!b.tell);
   lowFoes(b);
@@ -112,7 +112,7 @@ test('ふつうの 戦い（前ぶれの しるしが ない）では 待たな�
   lowFoes(b2);
   openWindow(b2);
   run(b2, 500);
-  assert.ok(foeAtb(b2).every((v) => v === 0), '第1章の ボスは 前ぶれが なくても 待つ');
+  assert.ok(foeAtb(b2).every((v) => v === 0), '第1章の ボスは 前触れが なくても 待つ');
 });
 
 test('オートの 味方・自動の 仲間だけの ときは 待たない・ウェイトの 設定とは べつ', () => {
@@ -137,7 +137,7 @@ test('オートの 味方・自動の 仲間だけの ときは 待たない・�
   assert.equal(h.tellMs || 0, 0, 'ウェイトで 止まって いる 間は 20びょうを 数えない');
 });
 
-test('第3部 第1章の ボス 5体の 前ぶれの しるし（c9Tell）: 出て いる 間だけ', () => {
+test('第3部 第1章の ボス 5体の 前触れの しるし（c9Tell）: 出て いる 間だけ', () => {
   // 3人組: すいこみ口が 星の子を 向いた 間
   // 第101回 R1班: 前ぶれが ない 間は 'wait'（ずっと 待つ 形。ボスが 生きて いる 間）
   const t = battle('trio');
@@ -156,7 +156,7 @@ test('第3部 第1章の ボス 5体の 前ぶれの しるし（c9Tell）: 出�
   kg.c9k.watch = aliveDishes(k)[0].id;
   assert.equal(c9Tell(k), 'watch');
   kg.c9k.dark = true;
-  assert.equal(c9Tell(k), 'wait', 'まっ暗で 見えない 皿は 前ぶれに ならない（答えが わからない。待つ のは ふだんと 同じ）');
+  assert.equal(c9Tell(k), 'wait', '真っ暗で 見えない 皿は 前触れに ならない（答えが わからない。待つ のは ふだんと 同じ）');
   kg.c9k.jumpReady = true;
   assert.equal(c9Tell(k), 'jump');
   // ナゾカケ: なぞが 出て いる 間
@@ -171,7 +171,7 @@ test('第3部 第1章の ボス 5体の 前ぶれの しるし（c9Tell）: 出�
   mc.c9s.grains = sandConf(mc, s).dizzyAt;
   assert.equal(c9Tell(s), 'sand');
   mc.c9s.dizzy = 2;
-  assert.equal(c9Tell(s), 'wait', '目を 回して いる 間は 前ぶれで ない（待つ のは ふだんと 同じ）');
+  assert.equal(c9Tell(s), 'wait', '目を 回して いる 間は 前触れで ない（待つ のは ふだんと 同じ）');
   mc.c9s.dizzy = 0;
   mc.c9s.grains = 6;
   mc.c9s.pochiAim = s.allies[0].id;
@@ -189,7 +189,7 @@ test('戦いの 中で しるしが 立って 消える（行動の あとに �
 });
 
 // 第101回 R1班: 第1章の しくみの ある ボス 6つも、人が えらぶ 間 ずっと 待つ（b.tellAll。第2章・第3章と 同じ）
-test('第1章の ボス 6つ: 人が えらんで いる 間は 敵の ゲージも 味方の ゲージも 進まない（前ぶれが なくても）・完全オートは 待たない', () => {
+test('第1章の ボス 6つ: 人が えらんで いる 間は 敵の ゲージも 味方の ゲージも 進まない（前触れが なくても）・完全オートは 待たない', () => {
   for (const boss of ['trio', 'trial', 'king', 'riddle', 'trio2', 'mu']) {
     const b = battle(boss);
     assert.equal(b.tellAll, true, `${boss}: tellAll`);

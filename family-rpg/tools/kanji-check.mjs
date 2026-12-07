@@ -175,9 +175,12 @@ export function checkText(s, opts = {}) {
   const problems = [];
   const hard = [...new Set([...s].filter((ch) => isKanji(ch) && !EASY.has(ch)))];
   if (hard.length) problems.push({ kind: 'hard', detail: hard.join('') });
-  if (!PENDING_TEXTS.has(s)) for (const r of MIX_RULES) {
+  // マスター技の 待ちの 文（PENDING_TEXTS）は、まぜ書きを 見る 前に のぞく（ほかの 文と つないで あっても）
+  let m = s;
+  for (const p of PENDING_TEXTS) if (m.includes(p)) m = m.split(p).join('\n');
+  for (const r of MIX_RULES) {
     r.re.lastIndex = 0;
-    if (r.re.test(s)) problems.push({ kind: 'mix', detail: `${r.mix}→${r.fix}` });
+    if (r.re.test(m)) problems.push({ kind: 'mix', detail: `${r.mix}→${r.fix}` });
   }
   if (/[぀-ヿ一-鿿！？…、。」』）] +[぀-ヿ一-鿿「『（]/.test(s)) problems.push({ kind: 'space', detail: '' });
   for (const [re, w, k] of MUST_WORDS) if (re.test(s)) problems.push({ kind: 'kana', detail: `${w}→${k}` });

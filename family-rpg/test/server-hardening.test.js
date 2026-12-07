@@ -37,7 +37,7 @@ function rawRequest(port, lines) {
   });
 }
 
-test('家族サーバー: インターネットの 見まわりツールの へんな アクセスでも 止まらない', { timeout: 60000 }, async () => {
+test('家族サーバー: インターネットの 見回りツールの へんな アクセスでも 止まらない', { timeout: 60000 }, async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-hard-'));
   const port = await freePort();
   const proc = spawn(process.execPath, ['server/index.js'], {

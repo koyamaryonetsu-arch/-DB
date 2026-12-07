@@ -250,7 +250,7 @@ test('絵: 新しい 絵 3しゅ・のこり 2しゅは 今の 絵の 色がえ�
 });
 
 // ───────────── マジカメック ─────────────
-test('マジカメック: 動く たびに しるしが へる → 子分に 魔法じん（前ぶれ）→ でっかくなあれ（デカ〜。HP・攻撃力が 上がり みんなを ふみつける）', () => {
+test('マジカメック: 動く たびに しるしが へる → 子分に 魔法陣（前触れ）→ でっかくなあれ（デカ〜。HP・攻撃力が 上がり みんなを ふみつける）', () => {
   const b = bossBattle('kamek');
   const k = kamekOfB(b);
   const kc = kamekConf(k);
@@ -288,7 +288,7 @@ test('マジカメック: 動く たびに しるしが へる → 子分に 魔
   assert.equal(k.c8km.left, growEvery(k));
 });
 
-test('マジカメック: 魔法じんの 子分を 先に たおすと から回り → ちびカメック（ダメージ ×tiny.k）→ 子分を よぶ', () => {
+test('マジカメック: 魔法陣の 子分を 先に たおすと 空回り → ちびカメック（ダメージ ×tiny.k）→ 子分を よぶ', () => {
   const b = bossBattle('kamek');
   const k = kamekOfB(b);
   const kc = kamekConf(k);
@@ -297,7 +297,7 @@ test('マジカメック: 魔法じんの 子分を 先に たおすと から�
   const ev = hit(b, hero, t, t.hp + 10);
   assert.ok(!t.alive && ev.c8cAimGone);
   turn(b, k);
-  assert.equal(k.telegraph, FIZZLE, 'から回り');
+  assert.equal(k.telegraph, FIZZLE, '空回り');
   k.telegraph = null;
   const fe = effect(b, k, FIZZLE);
   assert.ok(fe.c8cFizzle && k.c8km.tiny > 0 && !k.c8km.aim);
@@ -323,7 +323,7 @@ test('マジカメック: 魔法じんの 子分を 先に たおすと から�
   assert.equal(monsterDrops(C8_KAMEK).filter((x) => x.kind === 'boss').length, 1);
 });
 
-test('マジカメック: HP が へると ほうきに のる（コマ 2・3・魔法が はやく なる）。知っている 人は 魔法じんの 子分を ねらう', () => {
+test('マジカメック: HP が へると ほうきに のる（コマ 2・3・魔法が はやく なる）。知っている 人は 魔法陣の 子分を ねらう', () => {
   const b = bossBattle('kamek');
   const k = kamekOfB(b);
   const kc = kamekConf(k);
@@ -573,7 +573,7 @@ test('技の せつめい: 1文めだけで 何を するか わかる（スマ�
   }
 });
 
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの まん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set(Object.values(C8C_ABILITIES).map((a) => a.anim).filter((a) => /^c8[nkw]_/.test(a)))];
   assert.ok(own.length >= 34, `${own.length}`);
@@ -594,7 +594,7 @@ test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの
   assert.equal(C8B_FINE.c8cring, C8C_FINE.c8cring);
 });
 
-test('がめん: でっかくなあれ・ヒップドロップ・ギガほのお・オノの しるし・魔法じん・ちびカメック・かけら・ぐるぐる・バナー', () => {
+test('がめん: でっかくなあれ・ヒップドロップ・ギガほのお・オノの しるし・魔法陣・ちびカメック・かけら・ぐるぐる・バナー', () => {
   for (const id of C8C_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id) && C8B_OWN_TELE.includes(id), id);
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });

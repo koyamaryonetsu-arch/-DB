@@ -101,8 +101,8 @@ test('第93回 F: 5曲（約束の id）が 区切りで 書いて あり、ゲ�
     // ボスの 名前・少年・はかばの 先の 話（くぼみ・ながされた）は 出さない
     assert.ok(!/ムウ|魔人|アルゴル|くぼみ|ながさ|流さ/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
   }
-  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: くり返す`);
-  assert.equal(_TRACKS.c9d_end.once, true, '第1章の おわりは くり返さない');
+  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
+  assert.equal(_TRACKS.c9d_end.once, true, '第1章の おわりは 繰り返さない');
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
 });
 
@@ -360,7 +360,7 @@ test('第93回 F: スピカの歌は 7つの ふし・songStage の 数だけ �
     assert.deepEqual(f.form, songForm(n));
     assert.equal(f.form.filter((x) => x.startsWith('s')).length, n);
     assert.equal(f.form.length, 8);
-    assert.equal(f.loopFrom, 1, 'くり返しは 1ふしめから');
+    assert.equal(f.loopFrom, 1, '繰り返しは 1ふしめから');
   }
   assert.deepEqual(tr.form, songForm(1), 'この 幕は 1ふしめ だけ');
   for (const ph of tr.phases) assert.deepEqual([ph.transpose, ph.tempo], [0, 1]);

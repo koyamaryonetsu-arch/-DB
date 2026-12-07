@@ -60,7 +60,7 @@ test('第22回の 職業: ならびと なる じょうけん', () => {
   assert.deepEqual(JOBS.hakaishin.req, ['maou', 'god_hand']);
   assert.equal(JOBS.facility_genius.name, '天才しせつ管理者');
   assert.equal(JOBS.hakaishin.name, 'はかい神');
-  assert.equal(JOBS.shachiku.name, '社ちく');
+  assert.equal(JOBS.shachiku.name, '社畜');
   assert.equal(JOBS.black_star.name, 'ブラックきぎょうの星');
   assert.match(jobReqText('facility_genius'), /ryonetsuLv10＋ほかの超級職1つLv10/);
   assert.match(jobReqText('hakaishin'), /魔王Lv10＋ゴッドハンドLv10/);
@@ -78,7 +78,7 @@ test('第22回の 職業: ならびと なる じょうけん', () => {
   master(s, 'salaryman');
   assert.equal(jobUnlocked(s, 'shachiku'), true);
   master(s, 'shachiku');
-  assert.equal(jobKnown(s, 'black_star'), true, '社ちくを きわめると うわさ');
+  assert.equal(jobKnown(s, 'black_star'), true, '社畜を きわめると うわさ');
   assert.equal(jobUnlocked(s, 'black_star'), true);
   // 天才しせつ管理者: ryonetsu と ほかの 超級職 1つ
   const g = newCharacter({ id: 'g', name: 'こやま', job: 'salaryman' });
@@ -153,7 +153,7 @@ test('第22回の 職業: 技の 数・ねらい・文字・強さの かたむ�
   }
 });
 
-test('社ちく: HPが 少ないほど 攻撃が 強い（ほかの 職業は かわらない）', () => {
+test('社畜: HPが 少ないほど 攻撃が 強い（ほかの 職業は かわらない）', () => {
   const { b, me } = setup('shachiku', ['rockman']);
   const e = b.enemies[0];
   const full = b.calcPhys(me, e, { mult: 2 }, 1, 'phys', true).dmg;
@@ -263,7 +263,7 @@ test('予兆保全: 天才しせつ管理者が いると 敵の 大技の ダ�
   assert.equal(hit(false).dmg, 100, 'ふつうの 技は そのまま');
   const r = hit(true);
   assert.equal(r.dmg, 60, '大技は 6わり');
-  assert.ok(r.ev.lines.some((l) => l.includes('予兆を見ぬいていた')), r.ev.lines.join(' / '));
+  assert.ok(r.ev.lines.some((l) => l.includes('予兆を見抜いていた')), r.ev.lines.join(' / '));
   // 天才しせつ管理者が たおれていると へらない
   const g = b.allies[0];
   g.alive = false;

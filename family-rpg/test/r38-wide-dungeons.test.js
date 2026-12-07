@@ -72,7 +72,7 @@ test('広さ: どの 階も 歩ける マスが 前の 1.5倍 いじょう 2.2�
   }
 });
 
-test('わき道の 宝箱: 階ごとに 1〜3こ ふえた。id は かさならない・ゆかの 上・しかけを といた 世界で 手が とどく', () => {
+test('脇道の 宝箱: 階ごとに 1〜3こ ふえた。id は かさならない・ゆかの 上・しかけを といた 世界で 手が とどく', () => {
   const ids = new Set();
   for (const [kind, n, id] of FLOORS) {
     const m = MAPS[id];
@@ -83,7 +83,7 @@ test('わき道の 宝箱: 階ごとに 1〜3こ ふえた。id は かさなら
       assert.ok(ch.gold > 0 || ch.item, ch.id);
     }
     const added = m.chests.filter((ch) => /^t5_\dc|^t5_\dd|^t5_\de|^[rm]5_\dx[1-9]/.test(ch.id)).length;
-    assert.ok(added >= 1 && added <= 3, `${id}: わき道の 宝箱 ${added}`);
+    assert.ok(added >= 1 && added <= 3, `${id}: 脇道の 宝箱 ${added}`);
     void kind;
     void n;
   }
@@ -222,7 +222,7 @@ test('しなくても よい しかけ（迷宮 3階）: 2つ目の ランプ台
   assert.ok(SCRIPTS.c5_mlamp_3_2);
 });
 
-test('わき道は しかけを こえない: 新しい へやを 通っても、しかけを とく 前に 先へ 行けない（塔・神殿・迷宮）', () => {
+test('脇道は しかけを こえない: 新しい へやを 通っても、しかけを とく 前に 先へ 行けない（塔・神殿・迷宮）', () => {
   // 塔: しかけの ある 階は、しかけを といて いない 世界では 上りかいだんへ 行けない（2つ目の ゆかを 上げても かわらない）
   const optional = Object.values(LIFTS).filter((L) => L.optional).map((L) => L.flag);
   for (const n of [2, 5, 7, 8]) {

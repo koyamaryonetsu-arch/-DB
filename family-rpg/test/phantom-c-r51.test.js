@@ -217,7 +217,7 @@ test('第51回 C3: まっさらに消す は 弱った 敵を 消す（ボス・
 test('第51回 C3: 装備つくりかえ は 仲間 1人に 1つ、新しい 装備で 何かの 力が 上がる', () => {
   const b = setup(['chaos_creator', 'warrior', 'priest']);
   const ev = act(b, b.allies[0], { type: 'ability', id: 'cc_tsukurikae' });
-  assert.equal(ev.lines.filter((l) => l.includes('作りかえられた')).length, 3, ev.lines.join('/'));
+  assert.equal(ev.lines.filter((l) => l.includes('作り替えられた')).length, 3, ev.lines.join('/'));
   assert.equal(ev.regear.length, 3);
   for (const a of b.allies) {
     const r = ev.regear.find((x) => x.id === a.id);
@@ -297,7 +297,7 @@ test('第51回 C3: 戦いの 中の 天気（技で かわる・ダメージと 
   assert.equal(b.weather.kind, 'sun');
   assert.equal(b.weather.side, 'ally');
   assert.equal(b.weather.left, 12);
-  assert.ok(ev.lines.some((l) => l.includes('晴れわたった')), ev.lines.join('/'));
+  assert.ok(ev.lines.some((l) => l.includes('晴れ渡った')), ev.lines.join('/'));
   assert.deepEqual(b.snapshot().weather, { kind: 'sun', side: 'ally', left: 12 });
   // 味方の 炎は 1.3倍・敵の 水は 0.7倍（damage の 中）
   const hp0 = foe.hp;

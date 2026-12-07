@@ -163,7 +163,7 @@ test('G17: 服従のてんびん … 魔力が 相手より 上なら 敵1体が
 });
 
 // ───────────── 鏡れん華の指輪と うでわ ─────────────
-test('G17: 鏡れん華の指輪と うでわ … 2人が 1つずつ つけると、2人だけ 最大HP+60（1人・同じ 品だけ・ほかの 人は 上がらない）', () => {
+test('G17: 鏡蓮華の指輪と うでわ … 2人が 1つずつ つけると、2人だけ 最大HP+60（1人・同じ 品だけ・ほかの 人は 上がらない）', () => {
   assert.deepEqual(GEAR_SETS.kagami_renge.items, KAGAMI_RENGE);
   for (const id of KAGAMI_RENGE) {
     assert.equal(ITEMS[id].set, 'kagami_renge', id);
@@ -269,7 +269,7 @@ test('G17: とびら 2まいと ライバル（4人ずつ・弱い 順・さい�
   assert.equal(RIVAL_BY_ID.fr_copy.job, 'sennen_mage', 'ふくせい体は 千年の大魔法使いの 技');
   assert.ok(RIVAL_BY_ID.fr_copy.name.includes('ふくせい体'));
   assert.ok(RIVAL_BY_ID.sk_teruhashi.words.includes('おっふ'));
-  assert.ok(RIVAL_BY_ID.sk_kaido.words.includes('しっ黒のつばさ'));
+  assert.ok(RIVAL_BY_ID.sk_kaido.words.includes('漆黒のつばさ'));
 });
 
 test('G17: とびらは その 作品の 品 3つで 開く', () => {
@@ -315,7 +315,7 @@ test('G17: 試練の ごほうび（千年の大魔法使い → 花畑を出す
 });
 
 // ───────────── セーブと 引っこし ─────────────
-test('G17: セーブと 引っこしコード（ライバル・品）', () => {
+test('G17: セーブと 引っ越しコード（ライバル・品）', () => {
   const c = hero('saiki', 90);
   c.rivals = { fr_aura: 1, sk_kusuke: 1 };
   for (const id of [TENBIN, ...KAGAMI_RENGE, 'r88_fr_sekirin', HERO_SWORD]) addItem(c, id, 1);

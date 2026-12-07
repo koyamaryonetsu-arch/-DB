@@ -101,7 +101,7 @@ test('カジノ: カジノの 外では 何も できない（サーバーが �
   assert.equal(openService(world, bot.s, 'casino', 'slot1'), null, '外では まどが 開かない');
 });
 
-test('スロット: 役と 倍率（まん中の 列）。店の もうけは 少し', () => {
+test('スロット: 役と 倍率（真ん中の 列）。店の もうけは 少し', () => {
   assert.equal(slotPay(['seven', 'seven', 'seven']).mult, 250);
   assert.equal(slotPay(['bar', 'bar', 'bar']).id, 'bar3');
   assert.equal(slotPay(['cherry', 'cherry', 'cherry']).id, 'cherry3');
@@ -201,7 +201,7 @@ test('ポーカー: おまかせで 遊ぶと 少しだけ 店が 勝つ（シ�
   assert.equal(POKER_HANDS.at(-1).id, 'none');
 });
 
-test('ポーカー: 配る → 取りかえる → ダブルアップ（勝ち・引き分け・負け）の コイン', async () => {
+test('ポーカー: 配る → 取り替える → ダブルアップ（勝ち・引き分け・負け）の コイン', async () => {
   const { bot, c, open, act } = await gambler(77);
   c.coins = 1000;
   open('poker');

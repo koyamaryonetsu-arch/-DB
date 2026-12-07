@@ -96,8 +96,8 @@ test('第99回 F: 5曲（約束の id）が 区切りで 書いて あり、ゲ�
     assert.ok(!/ミラーレ|白雪|しらゆき|女王|止ま|とま|足りな|たりな|アルゴル|少年|かがやきの使い|ソリトゥス|8つ|八つ|やっつ/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
     assert.ok(tr.night && !Object.keys(tr.night).length, `${id}: 夜の 楽器の かえは しない`);
   }
-  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: くり返す`);
-  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: くり返さない`);
+  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
+  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: 繰り返さない`);
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
   assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c10d.js')), '漢字の しらべに 入って いる');
 });
@@ -336,7 +336,7 @@ test('第99回 F: 色ガラスの門は 短く きびきび・ガラスの き�
   const pcs = [2, 4, 5, 7, 9, 11];
   for (let k = 0; k < 6; k++) {
     assert.equal(at(k * 16) % 12, pcs[k], `${k + 1}小節め の 頭`);
-    assert.equal(at(k * 16 + 8) % 12, pcs[k], `${k + 1}小節め の まん中`);
+    assert.equal(at(k * 16 + 8) % 12, pcs[k], `${k + 1}小節め の 真ん中`);
   }
   // 7小節めで 6つを 一気に かけ上がる
   assert.deepEqual(lineNotes([C10D_LINES.gateC[6]]).slice(0, 6).map((m) => m % 12), pcs);

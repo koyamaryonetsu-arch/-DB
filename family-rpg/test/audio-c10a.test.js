@@ -102,8 +102,8 @@ test('第94回 F: 6曲（約束の id）が 区切りで 書いて あり、ゲ�
     // 中ボスの 名前・もとの 作品・少年の 名前は 出さない
     assert.ok(!/タマゴン|ドリル|モルド|カビ|だんしゃく|科学者|エッグ|バイキン|アルゴル|ソリトゥス/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
   }
-  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: くり返す`);
-  assert.equal(_TRACKS.c10_fork.once, true, '2つの 方向の 場面は くり返さない');
+  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
+  assert.equal(_TRACKS.c10_fork.once, true, '2つの 方向の 場面は 繰り返さない');
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
 });
 

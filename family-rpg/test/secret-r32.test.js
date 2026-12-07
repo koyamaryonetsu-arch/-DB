@@ -488,7 +488,7 @@ test('強さ: 上限なし（50階 Lv50前後・90階 Lv90前後・200階 Lv200�
 });
 
 // ───────────── 色ちがい ─────────────
-test('色ちがい: makeVariant・registerVariant（図鑑の 数・Object.keys には 出ない）。絵は もとの 魔物の 絵に 色', () => {
+test('色違い: makeVariant・registerVariant（図鑑の 数・Object.keys には 出ない）。絵は もとの 魔物の 絵に 色', () => {
   const n0 = Object.keys(MONSTERS).length;
   const id = registerVariant('frost_wolf', 'dark');
   assert.equal(id, variantId('frost_wolf', 'dark'));
@@ -506,7 +506,7 @@ test('色ちがい: makeVariant・registerVariant（図鑑の 数・Object.keys 
   assert.ok(MONSTER_ART[v.art], '絵は もとの 魔物の 絵');
   assert.equal(makeVariant('no_such', 'dark'), null);
   assert.equal(makeVariant('frost_wolf', 'no_kind'), null);
-  assert.equal(makeVariant(id, 'gold'), null, '色ちがいの 色ちがいは 作らない');
+  assert.equal(makeVariant(id, 'gold'), null, '色違いの 色違いは 作らない');
   // 戦い・落とす 物・仲間
   const e = enemyFromSpecies(id);
   assert.equal(e.name, v.name);
@@ -524,7 +524,7 @@ test('色ちがい: makeVariant・registerVariant（図鑑の 数・Object.keys 
   }
 });
 
-test('色ちがい: 40階から まざる（深いほど 多い・強い しゅるいも）。とうろく ずみ・絵が ある・強い', () => {
+test('色違い: 40階から まざる（深いほど 多い・強い しゅるいも）。とうろく ずみ・絵が ある・強い', () => {
   assert.equal(SD_VARIANT_FROM, 40);
   const vShare = (f) => {
     const t = ENCOUNTER_TABLES[ensureSdTable(f)];

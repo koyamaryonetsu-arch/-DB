@@ -316,7 +316,7 @@ test('オクタリア: every 回めに 声うばいの歌（呪文の 多い 人
   assert.equal(voicesOf(b, w), 1);
 });
 
-test('オクタリア: 声の貝を こわすと 声が もどり、魔女は よろめく（前ぶれも とりやめ）。regrow 回 動くと また できる。2だんめは はやい', () => {
+test('オクタリア: 声の貝を こわすと 声が もどり、魔女は よろめく（前触れも とりやめ）。regrow 回 動くと また できる。2だんめは はやい', () => {
   const wc = MONSTERS[C7_TEMPLE].c7.witch;
   const b = bossBattle('temple');
   const w = b.enemies.find((e) => e.witch);
@@ -462,7 +462,7 @@ test('ボスの 品・時をこえる手紙の ごほうび・緑の王国の �
 });
 
 // ───────────── エフェクト・がめん ─────────────
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの まん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set(Object.values(C7_ABILITIES).map((a) => a.anim).filter((a) => a.startsWith('a7')))];
   assert.ok(own.length >= 25);

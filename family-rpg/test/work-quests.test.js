@@ -104,9 +104,9 @@ test('しくみ: 6つの 新しい たのまれごと・職業の系統（転職
   for (const id of ['fq_bridge_broken', 'fq_inn_closet']) assert.ok(STORY_SCRIPTS.has(id), id);
 });
 
-test('マップ: ユノハの宿屋の2階（階だんで行き来）・ハミルの池のこわれた橋（直すと わたれる）・人は立てる所', () => {
+test('マップ: ユノハの宿屋の2階（階段で行き来）・ハミルの池のこわれた橋（直すと わたれる）・人は立てる所', () => {
   const north = MAPS.north;
-  assert.equal(north.tiles[INN_STAIRS.y * north.w + INN_STAIRS.x], T.STAIRS_UP, '宿屋の 1階の 上り階だん');
+  assert.equal(north.tiles[INN_STAIRS.y * north.w + INN_STAIRS.x], T.STAIRS_UP, '宿屋の 1階の 上り階段');
   assert.equal(MAPS.north.areaName(INN_STAIRS.x, INN_STAIRS.y).includes('ユノハ'), true);
   const m = MAPS.fq_inn2;
   assert.ok(m && Object.keys(m.spawnCounts).length === 0);
@@ -234,7 +234,7 @@ test('カモメ港の子ども野球チーム: 3人のなやみ → 練習を決
 });
 
 // ───── 9. 名物動画 ─────
-test('ハネノの町の名物動画: 名物を3つさつえい → 動画の組み立て（最初・まん中・最後。まちがえてもやり直し）→ 旅人が来る → ごほうび。ユーチューバーがいないと作れない', async () => {
+test('ハネノの町の名物動画: 名物を3つさつえい → 動画の組み立て（最初・真ん中・最後。まちがえてもやり直し）→ 旅人が来る → ごほうび。ユーチューバーがいないと作れない', async () => {
   const { bot, c } = await setup(414, { job: 'mage' });
   const qd = W.video;
   await talkTo(bot, 'fq_video_guide', [0]);
@@ -253,7 +253,7 @@ test('ハネノの町の名物動画: 名物を3つさつえい → 動画の組
   msgs = await talkTo(bot, 'fq_video_guide', [wrong(parts[0])]);
   assert.ok(!c.flags[VIDEO_STEPS[0]] && said(msgs, /組み立て直して/), '最初で まちがい');
   msgs = await talkTo(bot, 'fq_video_guide', [parts[0], parts[1], wrong(parts[2])]);
-  assert.ok(c.flags[VIDEO_STEPS[1]] && !c.flags[VIDEO_STEPS[2]], '最後で まちがい（まん中までは 決まったまま）');
+  assert.ok(c.flags[VIDEO_STEPS[1]] && !c.flags[VIDEO_STEPS[2]], '最後で まちがい（真ん中までは 決まったまま）');
   await rewarded(bot, c, qd, async () => {
     msgs = await talkTo(bot, 'fq_video_guide', [parts[2]]);
   });
@@ -261,7 +261,7 @@ test('ハネノの町の名物動画: 名物を3つさつえい → 動画の組
 });
 
 // ───── 10. 宿の 大そうじ ─────
-test('湯けむり宿の大そうじ: まど・コンロ・物置のたな（つららコウモリ）をそうじ（まちがえてもやり直し）・子どもの話 → ごはん（やり直し）→ ごほうび。おかんがいないとそうじできない', async () => {
+test('湯煙宿の大そうじ: まど・コンロ・物置のたな（つららコウモリ）をそうじ（まちがえてもやり直し）・子どもの話 → ごはん（やり直し）→ ごほうび。おかんがいないとそうじできない', async () => {
   const { bot, c } = await setup(415, { job: 'warrior' });
   const qd = W.inn;
   await talkTo(bot, 'fq_inn_okami', [0]);
@@ -310,7 +310,7 @@ test('王都のお祭りの手品ショー: シルクハット・トランプ・
   await talkTo(bot, 'fq_magic_dove', [1]);
   assert.ok(!c.keyItems.includes('fq_dove'));
   await talkTo(bot, 'fq_magic_dove', [0]);
-  assert.ok(c.keyItems.includes('fq_dove') && !condOk(npcAnywhere('fq_magic_dove').n.show, (f) => !!c.flags[f]), 'ハトを だき上げた');
+  assert.ok(c.keyItems.includes('fq_dove') && !condOk(npcAnywhere('fq_magic_dove').n.show, (f) => !!c.flags[f]), 'ハトを 抱き上げた');
   assert.equal(q(c, qd.name).ready, true);
   // 手品の じゅんばんの えらび方（のこりの 中の 番号）
   const pick = (order) => { const out = []; const left = MAGIC_TRICKS.map((_, i) => i); for (const i of order) { out.push(left.indexOf(i)); left.splice(left.indexOf(i), 1); } return out; };
@@ -328,7 +328,7 @@ test('王都のお祭りの手品ショー: シルクハット・トランプ・
 });
 
 // ───── お仕事いらい板（2ページ目）─────
-test('お仕事いらい板: 17まいの はり紙は 3ページ（ページ送り）・2ページ目に 第41回の はり紙・読むと その ページに もどる', async () => {
+test('お仕事いらい板: 17まいの 張り紙は 3ページ（ページ送り）・2ページ目に 第41回の 張り紙・読むと その ページに もどる', async () => {
   assert.equal(BOARD_PAGE, 6);
   assert.equal(boardPages({ flag: (k) => k === 'c5_clear' }), 3); // 第68回: カリムの 前（23まい ぜんぶは 4ページ）
   for (const qd of WORK_QUESTS) {
@@ -347,8 +347,8 @@ test('お仕事いらい板: 17まいの はり紙は 3ページ（ページ送�
   assert.equal(menus.length, 5);
   assert.match(menus[1][1], /2\/3ページ/);
   assert.deepEqual(menus[1][2], [...FAMILY_QUESTS.slice(6, 12).map((x) => x.name + (x.id === 'inn' ? '（受けている）' : x.id === 'ball' ? '（すんだ）' : '')), 'つぎのページへ', '前のページへ', 'やめる']);
-  assert.ok(said(msgs, /こしをいためて/), '宿の はり紙を 読んだ');
-  assert.match(menus[2][1], /やめる？/, '受けている はり紙は「やめる？」');
+  assert.ok(said(msgs, /こしをいためて/), '宿の 張り紙を 読んだ');
+  assert.match(menus[2][1], /やめる？/, '受けている 張り紙は「やめる？」');
   assert.ok(c.flags[WQ.innStart], 'つづける なら そのまま');
   assert.match(menus[3][1], /2\/3ページ/, '読んだら 2ページ目に もどる');
   assert.match(menus[4][1], /1\/3ページ/);

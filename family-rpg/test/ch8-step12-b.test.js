@@ -275,7 +275,7 @@ test('イアゴン: オウムがえしは おぼえた 数だけ 強い（身を
     for (const x of b.allies) x.defending = guard;
     const ev = effect(b, p, ECHO);
     assert.equal(ev.c8aEcho.n, n);
-    assert.equal(p.c8par.words.length, 0, 'はね返すと わすれる');
+    assert.equal(p.c8par.words.length, 0, '跳ね返すと わすれる');
     assert.equal(p.c8par.left, pc.every);
     return dmgOf(ev);
   };
@@ -633,7 +633,7 @@ test('技の せつめい: 1文めだけで 何を するか わかる（スマ�
   }
 });
 
-test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの まん中に 大きく・とくべつな つぶ', () => {
+test('エフェクト: 技の anim は ぜんぶ ある・大技は がめんの 真ん中に 大きく・とくべつな つぶ', () => {
   const fx = new Proxy({}, { get: () => () => {} });
   const own = [...new Set([...Object.values(C8A_ABILITIES).map((a) => a.anim), 'a8c_whiff', 'a8j_genie'].filter((a) => /^a8[npjcg]_/.test(a)))];
   assert.ok(own.length >= 36, `${own.length}`);

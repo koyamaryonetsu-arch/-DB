@@ -129,7 +129,7 @@ test('名前の 約束: マップ 5まい・タイル 621〜660・宝箱の id�
   // 曲（17-5 の 表）
   const sc = (id, ...fl) => JSON.stringify(SCRIPTS[id](ctx(flagsOf(...fl))));
   assert.ok(sc('c11a_launch_event', 'c11a_chart').includes('"c11a_launch"'), 'こぎ出す 曲');
-  assert.ok(sc('c11a_perch_event', 'c11a_launch').includes('"c11a_perch"'), 'とまり木の島の 曲');
+  assert.ok(sc('c11a_perch_event', 'c11a_launch').includes('"c11a_perch"'), '止まり木の島の 曲');
   assert.ok(sc('c11a_done_c11a_con1a').includes('"c11a_const"'), '星座が できた 曲');
   assert.ok(sc('c11a_beast_event', ...C11A_LIGHTS).includes('"c11a_beast"'), '中ボスの 曲');
   assert.ok(sc('c11a_pirate_event', ...C11A_LIGHTS, 'c11a_beast').includes('"c11a_pirate"'), '船長の 曲');
@@ -187,7 +187,7 @@ test('台本の きまり: 明かす じゅん（女王・きまり・ながす 
   assert.ok(pir.includes('にげていった'), '船長は たおれない（にげる）');
 });
 
-test('閉じた 幕（PART3_C11A_OPEN）: くぼ地で ガンツと 話しても 始まらない・第2章 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
+test('閉じた 幕（PART3_C11A_OPEN）: 窪地で ガンツと 話しても 始まらない・第2章 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
   const a4 = flagsOf(...UPTO('c10_act4'));
   const closed = c11aScripts(c11aTitleSteps, false, { gantz: () => [['shop', 'x']] });
   assert.deepEqual(closed.c11a_ship_event(ctx(a4)), []);
@@ -250,7 +250,7 @@ test('目標: すすみぐあいから なおせる（明かりは すきな じ
   }
 });
 
-test('前の 章を 遊んで いる 人を こわさない: 灯台島・星見の丘・くぼ地に 足したのは フラグで 出る 物だけ', () => {
+test('前の 章を 遊んで いる 人を こわさない: 灯台島・星見の丘・窪地に 足したのは フラグで 出る 物だけ', () => {
   openAct();
   const sea = MAPS.sea, ow = MAPS.overworld, cr = MAPS.c9a_crater;
   for (const has of [() => false, hasOf(UPTO('c10_act4'))]) {
@@ -349,7 +349,7 @@ test('ひとふで書きの 星座: 7つとも ひとふでで とける（島�
     if (D.isle) assert.ok(con.entries.some((s) => !goodStarts11a(con, [s]).length), `${id}: まちがった 入口も ある（どの 星から 始めるかも なぞ）`);
   }
   // 島ごとの きまり
-  for (const id of C11A_ISLE_CONS[2]) assert.ok(CONSTELLATIONS11A[id].lines.some((l) => l[2]), `${id} に ながれ星の 線`);
+  for (const id of C11A_ISLE_CONS[2]) assert.ok(CONSTELLATIONS11A[id].lines.some((l) => l[2]), `${id} に 流れ星の 線`);
   for (const id of C11A_ISLE_CONS[3]) assert.ok(CONSTELLATIONS11A[id].twins.length, `${id} に ふたご星`);
   for (const id of C11A_ISLE_CONS[1]) assert.equal(CONSTELLATIONS11A[id].rule, CON_RULE.basic);
   // ながれ星の 線を 無視すると、とき方が かわる（きまりが 効いて いる）・ふたご星を 無視すると とけない 星座が ある
@@ -358,7 +358,7 @@ test('ひとふで書きの 星座: 7つとも ひとふでで とける（島�
   assert.ok(C11A_ISLE_CONS[3].every((id) => !solve11a({ ...CONSTELLATIONS11A[id], twins: [] }, CONSTELLATIONS11A[id].stars.map((_, i) => i))), 'ふたご星が ないと とけない');
 });
 
-test('サーバー: 星の 上で 線の 向き → うかんで 次の 星へ・同じ 線は 1回・ながれ星の 線・ふたご星・行けなく なったら やり直し・「やり直す」・助け（3回・6回）', async () => {
+test('サーバー: 星の 上で 線の 向き → うかんで 次の 星へ・同じ 線は 1回・流れ星の 線・ふたご星・行けなく なったら やり直し・「やり直す」・助け（3回・6回）', async () => {
   const world = fixedWorld(11001);
   const { bot, c } = await act0Player(world, 'ソラ');
   Object.assign(c.flags, flagsOf(...UPTO('c11a_perch')));
@@ -419,7 +419,7 @@ test('サーバー: 星の 上で 線の 向き → うかんで 次の 星へ�
   await stepOn(bot, c2.stars[2][0], c2.stars[2][1]);
   n0 = bot.msgs.length;
   await goDir(bot, 'left');
-  assert.ok(bot.msgs.slice(n0).some((m) => m.t === 'toast' && m.text.includes('矢じるしの向きにしか')));
+  assert.ok(bot.msgs.slice(n0).some((m) => m.t === 'toast' && m.text.includes('矢印の向きにしか')));
   assert.equal(conState11a(world, bot.s, c2)?.used || 0, 0);
   // ふたご星: 島 3 の ねこ（星 1 から 下へ → 星 3 に 着くと ふたごの 星 4 から 出る）
   const c3 = conOn('c11a_isle3', C11A_CON.con3a);
@@ -506,7 +506,7 @@ test('サーバー: 回線が 切れて すぐ もどる（同じ セッショ�
   assert.deepEqual([Math.floor(A2.s.x), Math.floor(A2.s.y)], [con.land.x, con.land.y], '星座の 地面へ');
 });
 
-test('通し（ひとり）: くぼ地 → 灯台島の レンズの 星座 → 星見の丘 → 星の海 → とまり木の島 → 島 3つ（けもの）→ 星座の門の 船長 → c11_act1', async () => {
+test('通し（ひとり）: 窪地 → 灯台島の レンズの 星座 → 星見の丘 → 星の海 → 止まり木の島 → 島 3つ（けもの）→ 星座の門の 船長 → c11_act1', async () => {
   const world = fixedWorld(11004);
   const { bot, c } = await act0Player(world, 'ソラ');
   const fought = [];

@@ -197,7 +197,7 @@ function openGrass(map) {
   return null;
 }
 
-test('見た目装備: セーブ・読みこみ・引っこしコードで のこる。こわれた 形は なおす', async () => {
+test('見た目装備: セーブ・読み込み・引っ越しコードで のこる。こわれた 形は なおす', async () => {
   const { world, bot, c } = await hero('warrior');
   addItem(c, 'oak_staff', 1);
   look(bot, 'weapon', 'oak_staff');

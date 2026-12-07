@@ -119,7 +119,7 @@ test('ドラクエふう 11しゅ: 名前の 約束（しゅぞくID・名前・
   assert.equal(monsterLevelCap({ species: 'ryuou_grandson', ranked: 1, level: 1, plus: 5 }, MONSTERS), 135);
 });
 
-test('強さ（Lv60・＋10・装備なし）: B 1000〜1100・A 1150〜1250・S 1250〜1350（SS より 下）。S の まん中は 人の 1.1倍まで', () => {
+test('強さ（Lv60・＋10・装備なし）: B 1000〜1100・A 1150〜1250・S 1250〜1350（SS より 下）。S の 真ん中は 人の 1.1倍まで', () => {
   const band = { C: [930, 1000], B: [1000, 1100], A: [1150, 1250], S: [1250, 1350] };
   for (const sp of IDS) {
     const p = power(sp);
@@ -128,7 +128,7 @@ test('強さ（Lv60・＋10・装備なし）: B 1000〜1100・A 1150〜1250・S
   }
   const ss = Object.keys(MONSTER_FRIENDS).filter((sp) => MONSTER_FRIENDS[sp].rank === 'SS' && MONSTERS[sp]).map((sp) => power(sp));
   const maxS = Math.max(...IDS.filter((sp) => DQM[sp][2] === 'S').map((sp) => power(sp)));
-  assert.ok(maxS < median(ss) * 1.05, `S ${Math.round(maxS)} は SS（まん中 ${Math.round(median(ss))}）より 上に ならない`);
+  assert.ok(maxS < median(ss) * 1.05, `S ${Math.round(maxS)} は SS（真ん中 ${Math.round(median(ss))}）より 上に ならない`);
   // ランク S の まん中（test/monsters-r43a.test.js と おなじ）
   const S = Object.keys(MONSTER_FRIENDS).filter((sp) => MONSTERS[sp] && MONSTER_FRIENDS[sp].rank !== 'SS' && rankOf(sp, MONSTERS) === 'S').map((sp) => power(sp));
   assert.ok(median(S) <= 1088 * 1.1, `S ${median(S)}`);
@@ -388,14 +388,14 @@ test('四季のこよみ: ひみつのダンジョン 地下40階の 休み所�
   assert.ok(!hasKeyItem(c, 'koyomi_book'));
 });
 
-test('竜王のしるし: 闘技場の 伝説の部 ランク8 を 勝ちぬくと（1人 1つ。前に 勝ちぬいた 人も 次に 勝ちぬいた 時）。ドラゴン 2ひきと 配合 → 竜王のまご', { timeout: 60000 }, async () => {
+test('竜王のしるし: 闘技場の 伝説の部 ランク8 を 勝ち抜くと（1人 1つ。前に 勝ち抜いた 人も 次に 勝ち抜いた 時）。ドラゴン 2ひきと 配合 → 竜王のまご', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(8, 60);
   const run = { world, everyone: [bot.s] };
   // ランク7 では もらえない
   clearRewards(run, 7);
   assert.ok(!hasKeyItem(c, 'ryuou_seal'));
   let lines = clearRewards(run, 8);
-  assert.ok(hasKeyItem(c, 'ryuou_seal'), 'はじめて 勝ちぬいた');
+  assert.ok(hasKeyItem(c, 'ryuou_seal'), 'はじめて 勝ち抜いた');
   assert.ok(lines.some((st) => st[0] === 'say' && /竜王のしるしを手に入れた/.test(st[2])));
   assert.ok(c.items.some((e) => e.id === 'ar_legend_belt'), '前からの ごほうびも');
   // 持っている あいだは 2回目でも ふえない（文も 出ない）
@@ -463,7 +463,7 @@ test('図鑑: 近い 魔物の すぐ うしろ（キングぷるりん → ぷ�
 });
 
 // ───────────── セーブ ─────────────
-test('セーブ: ドラクエふうの 仲間・大事な物が のこる（読みなおし・引っこしコード）', { timeout: 60000 }, async () => {
+test('セーブ: ドラクエふうの 仲間・大事な物が のこる（読みなおし・引っ越しコード）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(9);
   const keys = [];
   for (const sp of ['gold_pururin', 'killer_karakuri', 'yggdra_child']) {

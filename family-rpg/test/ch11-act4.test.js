@@ -269,7 +269,7 @@ async function bossUntilWin(bot, which, first, again, { mode0 = 'know', max = 8,
     const v0 = bot.msgs.length;
     const o = { fought, bots, sent, realMode: (fid) => (fid === battle ? mode : 'know'), onBattle: seen };
     await (k === 0 ? first(o) : again(o));
-    assert.ok(fought.filter((f) => f === battle).length >= k + 1, `${battle} を 本当に 戦った（通りぬけない）`);
+    assert.ok(fought.filter((f) => f === battle).length >= k + 1, `${battle} を 本当に 戦った（通り抜けない）`);
     const won = !!bot.world.hasFlagFn(bot.s)(win);
     res.push(won ? 'win' : 'lose');
     if (!won && k === 0) {

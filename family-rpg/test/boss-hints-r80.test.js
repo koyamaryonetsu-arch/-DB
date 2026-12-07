@@ -88,7 +88,7 @@ function walkTo(map, x, y, tr) {
   return false;
 }
 
-test('もう一度いどむ 行き先: ボスの 台本が 始まる マスの 手前（ボスと 反対がわ）で、立てて、マスまで 歩ける', () => {
+test('もう一度いどむ 行き先: ボスの 台本が 始まる マスの 手前（ボスと 反対側）で、立てて、マスまで 歩ける', () => {
   for (const id of TARGETS) {
     assert.ok(BOSS_RETRY[id], id);
     const t = retryTrigger(id, null);
@@ -101,7 +101,7 @@ test('もう一度いどむ 行き先: ボスの 台本が 始まる マスの �
     assert.ok(!(tx >= tr.x && ty >= tr.y && tx < tr.x + tr.w && ty < tr.y + tr.h), `${id}: マスの 外`);
     assert.ok(walkTo(map, tx, ty, tr), `${id}: マスまで 歩ける`);
     const npc = (map.npcs || []).find((n) => n.script === t.sc);
-    if (npc) assert.ok((npc.y < tr.y) === (ty >= tr.y + tr.h), `${id}: ボスと 反対がわ`);
+    if (npc) assert.ok((npc.y < tr.y) === (ty >= tr.y + tr.h), `${id}: ボスと 反対側`);
   }
   // 行き先が 分からない 戦いは null（「あとにする」だけ）
   assert.equal(retrySpot('treant', 'overworld'), null);
@@ -124,7 +124,7 @@ test('ほかの 表を まぜられる（第4幕は B班の data/boss-hints-c8r.
   assert.equal(BOSS_HINTS[id], before);
 });
 
-test('引っこしコードが 長く ならない（ふだんは 項目が ない・負けて いる 間だけ 少し）', () => {
+test('引っ越しコードが 長く ならない（ふだんは 項目が ない・負けて いる 間だけ 少し）', () => {
   const c = { id: 'k1', name: 'ケン', level: 90, job: 'hero', flags: { c8_hades: true }, items: [], gold: 100 };
   const plain = exportCode(c, 1794488401253).length;
   const lost = exportCode({ ...c, bossLoss: { c8_bowser: 3 } }, 1794488401253).length;

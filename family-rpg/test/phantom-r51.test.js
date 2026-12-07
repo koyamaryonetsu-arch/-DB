@@ -82,7 +82,7 @@ test('きわめておく 職業の id は 今の 職業（天候をあやつる�
   }
   assert.equal(JOBS.archmage.name, '大魔道士');
   assert.equal(JOBS.summoner.name, '天地雷鳴士');
-  assert.equal(JOBS.oshiri_tantei.name, 'おしり探てい');
+  assert.equal(JOBS.oshiri_tantei.name, 'おしり探偵');
 });
 
 test('条件の 表: 数は 家族が えらんだ まま', () => {
@@ -329,7 +329,7 @@ test('戦いの おわりで キャラの c.feats に 足す（自分と 人の 
   // 掲示板が ない・こわれていても 止まらない
   delete world.boardPost;
   c.jobs.hiten = { lv: JOB_MAX_LEVEL, b: 999 };
-  assert.equal(phantomAfterBattle(world, c).length, 2, '天下無そうの剣聖・天下無そうの剣ごう（第98回 K2班: 飛天御剣流けい承者を きわめると 2つ）');
+  assert.equal(phantomAfterBattle(world, c).length, 2, '天下無双の剣聖・天下無双の剣豪（第98回 K2班: 飛天御剣流継承者を きわめると 2つ）');
   world.boardPost = () => { throw new Error('x'); };
   c.jobs.creator = { lv: JOB_MAX_LEVEL, b: 999 };
   assert.equal(phantomAfterBattle(world, c).length, 2, '天才しせつ管理者AI・はかいと創造の神');
@@ -395,7 +395,7 @@ const FULL = () => ({
   dmg: 987654321, dmgSpell: 87654321, dmgFire: 7654321, heal: 6543210, crit: 54321, big5000: 4321, rv: 4095, ok: 4095,
 });
 
-test('引っこしコード: 記録が もとどおり（KIZUNA-2・KIZUNA-3 の みじかい 形）', () => {
+test('引っ越しコード: 記録が もとどおり（KIZUNA-2・KIZUNA-3 の みじかい 形）', () => {
   const c = hero('t1', 'warrior');
   c.feats = toFeats(FULL());
   const s = packFeats(c.feats);
@@ -414,7 +414,7 @@ test('引っこしコード: 記録が もとどおり（KIZUNA-2・KIZUNA-3 の
   assert.deepEqual(back.feats, c.feats);
 });
 
-test('引っこしコード: 仲間 40人と 記録 いっぱいでも LINE の 1回（入らない ときは KIZUNA-4。読むと もとどおり）', async () => {
+test('引っ越しコード: 仲間 40人と 記録 いっぱいでも LINE の 1回（入らない ときは KIZUNA-4。読むと もとどおり）', async () => {
   const { world, bot, c } = await solo(27);
   c.flags.monster_bond = true;
   for (const f of STORY_STEPS) c.flags[f] = true;

@@ -25,7 +25,7 @@ function pillars7() {
   return out;
 }
 
-test('7階: 炎が ふき上がった 柱の 上に いても、となりの マスへ 出ていける（新しく 入る かべ・柱は とおれない）', () => {
+test('7階: 炎が 吹き上がった 柱の 上に いても、となりの マスへ 出ていける（新しく 入る かべ・柱は とおれない）', () => {
   const map = MAPS[castleMapId(7)];
   const a = pillars7().find((p) => p.ch === 'a');
   const fire = new Set(['@fireA']);
@@ -35,7 +35,7 @@ test('7階: 炎が ふき上がった 柱の 上に いても、となりの マ
     hasFlag: () => false, chestGone: () => false,
   });
   const has = (fl) => f.gateFlag(fl);
-  assert.ok(isBlocked(map, a.x, a.y, has), 'a の 柱が ふき上がっている');
+  assert.ok(isBlocked(map, a.x, a.y, has), 'a の 柱が 吹き上がっている');
   // 通路の 東西の どちらかは ゆか（待つ マス）
   const exits = [[1, 0], [-1, 0]].filter(([dx]) => !isBlocked(map, a.x + dx, a.y, has));
   assert.ok(exits.length >= 1, '柱の となりに ゆか');

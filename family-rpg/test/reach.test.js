@@ -209,7 +209,7 @@ test('ブーメラン: 敵 全体に あたり、左から じゅんに 弱く�
   assert.equal(ev2.results.length, 4);
 });
 
-test('ブーメラン: 1体あたりは 剣より 弱い（いちばん 前の 敵でも 同じ ランクの 剣より 攻撃力が ひくい）', () => {
+test('ブーメラン: 1体当たりは 剣より 弱い（いちばん 前の 敵でも 同じ ランクの 剣より 攻撃力が ひくい）', () => {
   const swords = Object.values(ITEMS).filter((it) => it.type === 'weapon' && it.cat === 'sword' && !it.star);
   for (const [id, it] of Object.entries(ITEMS)) {
     if (it.cat !== 'boomerang') continue;
@@ -284,7 +284,7 @@ test('呪文・技の 対象: せつめいと 対象が あっている', () => 
   for (const id of ['am_begiragon', 'hp_bagimuta', 'nj_fuujin']) assert.equal(ABILITIES[id].target, 'group', id);
 });
 
-test('呪文・技の 対象: おなじ 職業・おなじ くらいの 技なら 全体・グループの ほうが 1体あたり 弱い', () => {
+test('呪文・技の 対象: おなじ 職業・おなじ くらいの 技なら 全体・グループの ほうが 1体当たり 弱い', () => {
   // 物理技は 倍率、呪文は きほんの ダメージで くらべる（物理と 呪文は べつべつ）
   const per = (a) => (a.effect.type === 'phys' ? (a.effect.mult ?? 1) : (a.effect.base[0] + a.effect.base[1]) / 2) * (a.effect.hits || 1);
   const byJob = {};

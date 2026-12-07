@@ -115,7 +115,7 @@ test('乗り物屋: ルミナの町に 店の人と かんばん。話しかけ�
   assert.equal(map.tiles[(npc.y + 3) * map.w + npc.x], T.STONE_PATH);
 });
 
-test('乗り物屋: サーバーで 買う → 乗る → メニューで 乗りかえ・乗らない', async () => {
+test('乗り物屋: サーバーで 買う → 乗る → メニューで 乗り換え・乗らない', async () => {
   const { world, bot, c } = await player();
   c.gold = 3000;
   // 店に 入らずに 買おうと しても だめ

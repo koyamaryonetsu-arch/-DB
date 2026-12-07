@@ -135,7 +135,7 @@ test('しくみ: 今の マップに 人と 物を 足すだけ・はかばに�
     assert.ok(p.x >= b.x && p.y >= b.y && p.x < b.x + b.w && p.y < b.y + b.h, `${i + 1}つめの 岸`);
     assert.ok(!RIVER_POS.chests.some((c) => c.x === p.x && c.y === p.y));
   });
-  assert.equal(TOY9_AT, 2, 'おもちゃは 3つめ（北の わき道）の 岸');
+  assert.equal(TOY9_AT, 2, 'おもちゃは 3つめ（北の 脇道）の 岸');
   // 前は 受けられない
   for (const qd of C9CD_SIDE_QUESTS) {
     const before = qd.id === 'c9cd_toy' ? BEFORE3 : BEFORE4;
@@ -147,7 +147,7 @@ test('しくみ: 今の マップに 人と 物を 足すだけ・はかばに�
   assert.ok(!/ソリトゥス|カイ|くぼみ|アルゴル|少年|星の子|空から|c10_|炎の山|ささやき|ながされたの/.test(SRC), '物語の 先・ひみつ');
 });
 
-test('道を ふさがない: 川下りで わき道の 岸 3つの 物の となりに 着ける（宝箱にも）・里の 子・くぼ地の 職人と 星わたに とどく・前から ある 人と 出口にも とどく', () => {
+test('道を ふさがない: 川下りで 脇道の 岸 3つの 物の となりに 着ける（宝箱にも）・里の 子・窪地の 職人と 星わたに とどく・前から ある 人と 出口にも とどく', () => {
   for (const flags of [OPEN3, [...OPEN3, TOY9.start], [...OPEN4, TOY9.start, TOY9.got, BALL9.start]]) {
     const has = (f) => flags.includes(f);
     // 地下の川: 川の はじめから 流されて・歩いて
@@ -173,7 +173,7 @@ test('道を ふさがない: 川下りで わき道の 岸 3つの 物の と�
   }
 });
 
-test('ながされた、おもちゃのいかだ: 受ける → いかだ番の 道すじ → ちがう 岸には ちがう 物 → 北の わき道の 岸で 見つける → プカに 返す → ごほうび（1回だけ）', async () => {
+test('ながされた、おもちゃのいかだ: 受ける → いかだ番の 道筋 → ちがう 岸には ちがう 物 → 北の 脇道の 岸で 見つける → プカに 返す → ごほうび（1回だけ）', async () => {
   const { bot, c } = await setup(946, { job: 'mage', flags: OPEN3 });
   const qd = QD.c9cd_toy;
   for (const id of ['c9cd_t1', 'c9cd_t2', 'c9cd_t3']) assert.ok(!shows(id, c), '受ける 前は 岸に 何も ない');
@@ -247,8 +247,8 @@ test('ごほうびは 少し（装備なし）・クエストの 画面・地図
   assert.equal(q(got, QD.c9cd_ball.name).find, 'c9cd_w2');
   // しおり: c9_act3 の あと 1つ・c9_act4 の あと もう 1つ より道が ふえる
   const side = (L) => shioriOf({ ...fl(L), items: [], keyItems: [], jobs: {}, kills: {} }).tracks.find((t) => t.id === 'side');
-  assert.equal(side(OPEN3).total - side(BEFORE3).total, 1, 'しおりの より道（第3幕の あと）');
-  assert.equal(side(OPEN4).total - side(BEFORE4).total, 1, 'しおりの より道（第4幕の あと）');
+  assert.equal(side(OPEN3).total - side(BEFORE3).total, 1, 'しおりの 寄り道（第3幕の あと）');
+  assert.equal(side(OPEN4).total - side(BEFORE4).total, 1, 'しおりの 寄り道（第4幕の あと）');
   // 漢字
   const files = ['shared/data/sidequests-c9cd.js', 'shared/maps/c9cd-side.js'].map((f) => gameFiles().find((g) => g.endsWith('/public/js/' + f)));
   assert.ok(files.every(Boolean), 'gameFiles() に 入っている');

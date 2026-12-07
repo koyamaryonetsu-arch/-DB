@@ -280,7 +280,7 @@ function startApp(root, home, gh, port) {
   return { proc, exited, waitFor, out: () => out };
 }
 
-test('自動更新: 古い 見はり役からでも 新しい 版で 動き、本体が 止まっても 自動で もう一度 動く', { timeout: 60000, skip: process.platform === 'win32' }, async () => {
+test('自動更新: 古い 見張り役からでも 新しい 版で 動き、本体が 止まっても 自動で もう一度 動く', { timeout: 60000, skip: process.platform === 'win32' }, async () => {
   const { home, root } = tmpApp({});
   copyApp(root);
   const newIndex = fs.readFileSync(path.join(root, 'server/index.js'));
@@ -311,7 +311,7 @@ test('自動更新: 古い 見はり役からでも 新しい 版で 動き、�
   assert.ok(!descendants(run.proc.pid).length);
 });
 
-test('自動更新: 古い 見はり役から 入れた 新しい 版が こわれていたら、前の 版に もどして 動く', { timeout: 60000, skip: process.platform === 'win32' }, async () => {
+test('自動更新: 古い 見張り役から 入れた 新しい 版が こわれていたら、前の 版に もどして 動く', { timeout: 60000, skip: process.platform === 'win32' }, async () => {
   const { home, root } = tmpApp({});
   copyApp(root);
   const newIndex = fs.readFileSync(path.join(root, 'server/index.js'));

@@ -43,7 +43,7 @@ export function kizunaBoot(c) {
         if (m.t === 'kz-ack') wait(c.idle || 8000);
         else if (m.t === 'kz-progress') {
           wait(c.idle || 8000);
-          if (m.total > 0) show('読みこみ中（' + Math.min(99, Math.floor((m.done / m.total) * 100)) + '%）');
+          if (m.total > 0) show('読み込み中（' + Math.min(99, Math.floor((m.done / m.total) * 100)) + '%）');
         } else if (m.t === 'kz-done') { mark.how = m.off ? 'off' : m.ok ? 'pack' : 'fail'; start(); }
       };
       // 古い SW（この しくみが ない）だと 返事が 来ないので、すぐに あきらめる

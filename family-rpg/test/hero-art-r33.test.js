@@ -156,8 +156,8 @@ test('第33回の 職業の 服: 服の しゅるい・マント・シルクハ�
   assert.ok(jobBody('harry').glasses33 && jobBody('harry').bolt33, 'まるめがねと いなずまの きず');
   assert.equal(jobBody('kaito').monocle33, 'plain');
   assert.equal(jobBody('kaito_kid').monocle33, 'clover');
-  assert.equal(O('fullmetal', 'iron_armor').sleeveR?.mech, true, '機械の 右うでは よろいでも のこる');
-  assert.ok(O('alchemist', 'iron_armor').handMark && O('state_alchemist').handMark, 'れん金の 円の 手ぶくろ');
+  assert.equal(O('fullmetal', 'iron_armor').sleeveR?.mech, true, '機械の 右腕は よろいでも のこる');
+  assert.ok(O('alchemist', 'iron_armor').handMark && O('state_alchemist').handMark, '錬金の 円の 手袋');
   // 古い え（chars.js）でも 職業の 服（戦士の 服に ならない）
   const warrior = lookToOpts({}, 'warrior', ',cloth,,');
   for (const job of JOBS11) {
@@ -219,7 +219,7 @@ test('第33回 男の子の 美少女戦士・セーラームーン: タキシ�
     const M = O(job, 'cloth', false);
     assert.equal(M.kind, 'suit', `${job} 男性の 服`);
     assert.equal(M.spec.bow, '#141018', `${job} 黒い 蝶ネクタイ`);
-    assert.ok(M.cape && M.r33.drape && M.glove, `${job} マントと 手ぶくろ`);
+    assert.ok(M.cape && M.r33.drape && M.glove, `${job} マントと 手袋`);
     assert.ok(!M.skirt && !M.r33.bow, `${job} スカートと セーラーの リボンは ない`);
     assert.equal(M.body.mask33, true, `${job} 仮面`);
     assert.equal(M.body.prop, 'rose33', `${job} バラ`);

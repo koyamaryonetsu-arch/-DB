@@ -112,7 +112,7 @@ test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の �
   }
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・はり紙と 同じ', () => {
+test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK4_QUESTS.filter((x) => x.reward.item);
   assert.equal(accs.length, 1, '★5は 1つだけ');
   for (const qd of accs) {
@@ -136,7 +136,7 @@ test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つ�
 });
 
 // ───── 24. われた湯船 ─────
-test('ひみつの温泉の、われた湯船: 白い岩（岩もぐら）・3人の話 → 材料・形・しあげ（やり直し）→ 湯船 → ごほうび。れん金術師がいないと作りかえられない', async () => {
+test('ひみつの温泉の、われた湯船: 白い岩（岩もぐら）・3人の話 → 材料・形・しあげ（やり直し）→ 湯船 → ごほうび。錬金術師がいないと作り替えられない', async () => {
   const { bot, c } = await setup(731, { job: 'warrior', flags: OPEN });
   const qd = W.spa;
   await talkTo(bot, 'fq_spa_host', [0]);
@@ -153,7 +153,7 @@ test('ひみつの温泉の、われた湯船: 白い岩（岩もぐら）・3�
   assert.ok(SPA_VOICES.every((k) => c.flags[k]) && q(c, qd.name).ready);
   const ans = SPA_PLAN.map((x) => x.ans);
   msgs = await talkTo(bot, 'fq_spa_host', ans);
-  assert.ok(said(msgs, /れん金術師の人が、パーティーに/) && !c.flags[SPA_STEPS[0]]);
+  assert.ok(said(msgs, /錬金術師の人が、パーティーに/) && !c.flags[SPA_STEPS[0]]);
   c.job = 'truth_gate'; // れん金術師 → … → 真理のとびらをひらく者
   msgs = await talkTo(bot, 'fq_spa_host', [wrong(ans[0])]);
   assert.ok(!c.flags[SPA_STEPS[0]] && said(msgs, /もう一度、思い出して/), '1つ目の まちがい');
@@ -239,7 +239,7 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
 });
 
 // ───── お仕事いらい板: 26まい・5ページ ─────
-test('お仕事いらい板: c8_kingdom の 前は 23まい（4ページ）・あとは 26まい（5ページ）。5ページ目の はり紙を 読んで 受けると 地図に しるし', async () => {
+test('お仕事いらい板: c8_kingdom の 前は 23まい（4ページ）・あとは 26まい（5ページ）。5ページ目の 張り紙を 読んで 受けると 地図に しるし', async () => {
   const before = { flag: (k) => KARIM.includes(k) };
   const after = { flag: (k) => OPEN.includes(k) };
   assert.equal(boardList(before).length, 23);
@@ -255,7 +255,7 @@ test('お仕事いらい板: c8_kingdom の 前は 23まい（4ページ）・�
   // 1→2→3→4→5ページ（つぎ 6・6・6・6）→ 5ページ目の 1まい目（雲の下。0）→ 読む →「うける？」はい（0）→ 5ページ目に もどる → やめる（3）
   const msgs = await talkTo(bot, 'fq_board', [6, 6, 6, 6, 0, 0, 3]);
   const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.ok(said(msgs, /はり紙は26まい/));
+  assert.ok(said(msgs, /張り紙は26まい/));
   assert.match(menus[3][1], /4\/5ページ/);
   assert.deepEqual(menus[3][2], [...FAMILY_QUESTS.slice(18, 24).map((x) => x.name), 'つぎのページへ', '前のページへ', 'やめる']);
   assert.match(menus[4][1], /5\/5ページ/);

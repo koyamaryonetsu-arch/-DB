@@ -318,7 +318,7 @@ export const ADV_ABILITIES = {
   dk_doruora: {
     name: 'ドルオーラ', kana: 'どるおーら', kind: 'skill', job: 'dragon_knight', mp: 28, target: 'enemy', spellLike: true,
     effect: { type: 'magic', element: 'void', base: [300, 360], thr: 80 },
-    desc: '竜闘気を両手のひらに集めて放つ、竜の騎士最強の技。', cast: '{a}は両手をつき出した…！ドルオーラ！', anim: 'dragon_beam',
+    desc: '竜闘気を両手のひらに集めて放つ、竜の騎士最強の技。', cast: '{a}は両手を突き出した…！ドルオーラ！', anim: 'dragon_beam',
   },
 
   // ───────────── 大魔道士 ─────────────

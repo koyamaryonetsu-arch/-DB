@@ -52,7 +52,7 @@ test('第4章の 2D の 絵: 8しゅるいの タイルに 絵が あり、16×1
   }
   // ちがい（v）で 絵が かわる
   const a = paintTile(T.DESERT, 0).px.join(), b = paintTile(T.DESERT, 1).px.join();
-  assert.notEqual(a, b, '砂ばくの ちがい');
+  assert.notEqual(a, b, '砂漠の ちがい');
 });
 
 test('第4章の マップで つかう タイルは ぜんぶ 絵が ある（まっくろに ならない。砂嵐の あとの タイルも）', () => {
@@ -121,11 +121,11 @@ test('砂丘: となりの 砂丘と さかいで おなじ 高さ（つなぎ�
           // 東の さかい
           const e = duneShape(m, 16, k);
           if (x + 1 < 7 && grid[y][x + 1]) assert.ok(Math.abs(e - duneShape(mask(x + 1, y), 0, k)) < 1e-9, `東 ${x},${y} k${k}`);
-          else assert.ok(e < 1e-9, `東は 砂ばく ${x},${y}`);
+          else assert.ok(e < 1e-9, `東は 砂漠 ${x},${y}`);
           // 南の さかい
           const s = duneShape(m, k, 16);
           if (y + 1 < 7 && grid[y + 1][x]) assert.ok(Math.abs(s - duneShape(mask(x, y + 1), k, 0)) < 1e-9, `南 ${x},${y} k${k}`);
-          else assert.ok(s < 1e-9, `南は 砂ばく ${x},${y}`);
+          else assert.ok(s < 1e-9, `南は 砂漠 ${x},${y}`);
         }
       }
     }
@@ -344,7 +344,7 @@ function withFakeDocument(fn) {
   try { return fn(calls); } finally { if (had) globalThis.document = prev; else delete globalThis.document; }
 }
 
-test('戦いの 背景: 砂ばく（昼・夜）・砂の 洞窟・海辺・地下水路の 広間。出現表の 背景は ぜんぶ ある', () => {
+test('戦いの 背景: 砂漠（昼・夜）・砂の 洞窟・海辺・地下水路の 広間。出現表の 背景は ぜんぶ ある', () => {
   for (const id of ['desert', 'desert_night', 'sand_cave', 'beach', 'beach_night', 'canal']) assert.ok(battleBgSpec(id), id);
   // 地下水路の 出現表（s_canal・s_canal2）と ボス戦は 地下水路の 広間
   assert.equal(ZONE_BG_CH4.s_canal, 'canal');

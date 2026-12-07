@@ -212,7 +212,7 @@ test('星の子: 世界で 作る 戦い（world/battles.js の makeBattle）は
 });
 
 // ───────────── 中ボス ─────────────
-test('中ボス「3人組と スイトール1号」: 3回 動くと すいこみ口を 向ける（前ぶれ）→ 次に すいこむ。防御の 人が 前に 立つ・守れないと 光が へり メカが 強く なる', () => withOld(OLD9, () => {
+test('中ボス「3人組と スイトール1号」: 3回 動くと すいこみ口を 向ける（前触れ）→ 次に すいこむ。防御の 人が 前に 立つ・守れないと 光が へり メカが 強く なる', () => withOld(OLD9, () => {
   const b = battle('trio');
   const m = mechaOf(b);
   const n = nozzleOf(b);
@@ -317,7 +317,7 @@ test('中ボス: すいこみ口を こわすと すいこみが 止まり、メ
 }));
 
 // ───────────── ボス ─────────────
-test('ボス「ホシモリの ともしびの ためし」: 全員に ともしび・やみの いぶき（前ぶれ・ねらう 人）で 消える・身を 守ると 消えない・消えた 人は ダメージと 回復が 半分', () => withOld(OLD9, () => {
+test('ボス「ホシモリの ともしびの ためし」: 全員に ともしび・やみの いぶき（前触れ・ねらう 人）で 消える・身を 守ると 消えない・消えた 人は ダメージと 回復が 半分', () => withOld(OLD9, () => {
   const b = battle('trial');
   const h = hoshimoriOf(b);
   assert.ok(h && b.c9sp);
@@ -337,7 +337,7 @@ test('ボス「ホシモリの ともしびの ためし」: 全員に ともし
   assert.equal(ev.c9hDawn.dawn, 1);
   // 第101回 R1班 2便: 4人も はじめから 2人を ねらう（two 0.25 → 0。ずっと 待つ 形 … b.tellAll で 身を 守りやすく なった ぶん）
   assert.equal(trialConf(h, b).two, 0);
-  assert.equal(ev.c9hWarn.ids.length, 2, '前ぶれ・ねらう 人は 2人');
+  assert.equal(ev.c9hWarn.ids.length, 2, '前触れ・ねらう 人は 2人');
   assert.ok(ev.lines.some((l) => l.includes('大きく息をすいこんだ')));
   // ここから 先は 1人の いぶきで たしかめる
   h.c9h.aim = [ev.c9hWarn.ids[0]];
@@ -671,7 +671,7 @@ function battleP(which, kinds, { seed = 3 } = {}) {
   return new Battle({ rng: makeRng(seed), boss: true, canFlee: false, allies, enemies: groupOf(C9A_BATTLE[which]) });
 }
 
-test('人数で 合わせる: 家族の キャラの 数（1〜5。いない 戦いは 4人）で すいこみ口の HP・受けとめる ダメージ・すいこむまでの 間・夜明けの めもり・いぶきの 間', () => {
+test('人数で 合わせる: 家族の キャラの 数（1〜5。いない 戦いは 4人）で すいこみ口の HP・受け止める ダメージ・すいこむまでの 間・夜明けの めもり・いぶきの 間', () => {
   const P = ['player'];
   const S = 'support';
   // 数え方

@@ -73,7 +73,7 @@ test('第98回 K2: 2つの きずなの職業（tier 4・req 2つ・幻の は�
   }
   // 名前: 家族の 案の まま（小学校で ならわない「鬼」「豪」だけ かな）
   assert.equal(JOBS.hyakki_taishou.name, '百きの大将');
-  assert.equal(JOBS.tenka_kengou.name, '天下無そうの剣ごう');
+  assert.equal(JOBS.tenka_kengou.name, '天下無双の剣豪');
   // 剣・こぶしの 組（第98回の わりふり）: 剣ごうに 剣を 1つだけ・百きの大将には 剣も こぶしも つけない
   assert.deepEqual(JOB_TAGS.tenka_kengou.filter((t) => t === 'sword' || t === 'fist'), ['sword']);
   assert.deepEqual(JOB_TAGS.hyakki_taishou.filter((t) => t === 'sword' || t === 'fist'), []);
@@ -95,7 +95,7 @@ test('第98回 K2: 親は 新しい 系統の 伝説 ＋ もとからの 流れ�
 });
 
 test('第98回 K2: なり方の 条件（今 ある タグと 数だけ・2つ きわめて 条件を みたすと なれる）', () => {
-  assert.equal(PHANTOM_TAGS.length, 23, 'タグは 足して いない（引っこしコードの 番号は そのまま）');
+  assert.equal(PHANTOM_TAGS.length, 23, 'タグは 足して いない（引っ越しコードの 番号は そのまま）');
   const old = PHANTOM_ORDER.slice(0, 16).flatMap((id) => PHANTOM_JOBS[id].conds);
   for (const id of NEW) {
     for (const cd of PHANTOM_JOBS[id].conds) {
@@ -236,7 +236,7 @@ test('第98回 K2: 百きのばくりゅうは（ばくりゅうはの しくみ
     assert.ok(u.stance.share > 1);
     const ev = { ...ev0(), big: true };
     b.damage(e, u, 400, ev, { phys: true });
-    assert.ok(ev.bakuryu?.length, '受けとめた');
+    assert.ok(ev.bakuryu?.length, '受け止めた');
     r82aResolve(b, ev);
     assert.ok(ev.results.some((r) => r.id === e.id && r.dmg > 0), '風で 返した');
     assert.ok(ev.lines.some((l) => l.includes('仲間みんなにものった')), ev.lines.join('/'));
@@ -296,7 +296,7 @@ test('第98回 K2: 弱点の もう 一太刀（属性斬り・二の太刀 ＝ 
   assert.equal(hits(ev, e), 1);
 });
 
-test('第98回 K2: 玉がえ（剣ごうは 6つの 玉・転職した あとも 神速の玉がえを 覚えて いれば 6つ）', () => {
+test('第98回 K2: 玉がえ（剣豪は 6つの 玉・転職した あとも 神速の玉がえを 覚えて いれば 6つ）', () => {
   assert.deepEqual(tamaSet({ job: 'tenka_kengou', abilities: [] }), TAMA_ORDER);
   assert.deepEqual(tamaSet({ job: 'warrior', abilities: ['kg_tamagae'] }), TAMA_ORDER);
   assert.deepEqual(tamaSet({ job: 'warrior', abilities: [] }), []);
@@ -351,7 +351,7 @@ test('第98回 K2: オート（その 職業の 技を 持つ 人だけ・ガン
 });
 
 // ───────────── ほかの しくみ ─────────────
-test('第98回 K2: 両方の 流れ（お仕事いらい・まぼろしの回ろう〈新しい 系統の 作品〉）・幻の書・乗り物・試練', () => {
+test('第98回 K2: 両方の 流れ（お仕事いらい・まぼろしの回廊〈新しい 系統の 作品〉）・幻の書・乗り物・試練', () => {
   const can = (j) => FAMILY_QUESTS.filter((q) => q.roots && jobLine(q.roots).has(j));
   for (const id of NEW) {
     const qs = can(id);
@@ -406,7 +406,7 @@ test('第98回 K2: 見た目（親の 2つの とくちょう）・漢字チェ�
   }
 });
 
-test('第98回 K2: 引っこしコード（いちばん 大きな セーブも 4通まで・36000文字いか）', { timeout: 120000 }, async () => {
+test('第98回 K2: 引っ越しコード（いちばん 大きな セーブも 4通まで・36000文字いか）', { timeout: 120000 }, async () => {
   const big = await biggestChar();
   for (const id of NEW) assert.ok(big.jobs[id], `${id} を 持つ`);
   const code = exportCode(big);

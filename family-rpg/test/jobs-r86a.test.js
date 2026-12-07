@@ -176,7 +176,7 @@ test('第86回 A: 技（16こ ＋ ひらめき 2こ）の 文字・名前が か
 
 // ───────────── なり方・条件の 数え方 ─────────────
 test('第86回 A: 条件の タグ（かばう・守る／つめ・風・おにの手／雷／火竜）と 数え方', () => {
-  assert.deepEqual(PHANTOM_TAGS.slice(-4), ['kabau', 'yokai', 'bolt', 'karyu'], '前の タグの 番号（引っこしコード）は かわらない');
+  assert.deepEqual(PHANTOM_TAGS.slice(-4), ['kabau', 'yokai', 'bolt', 'karyu'], '前の タグの 番号（引っ越しコード）は かわらない');
   const has = (id, t) => assert.ok(abilityTags(id).includes(t), `${id} は ${t}`);
   const not = (id, t) => assert.ok(!abilityTags(id).includes(t), `${id} は ${t} で ない`);
   for (const id of ['kabau', 'tsg_kabau', 'bry_chikai', 'elem_teacher_sig', 'rk_hime', 'sukara', 'kb_kabau', 'kb_chikai', 'yokai_bridge_sig']) has(id, 'kabau');
@@ -188,7 +188,7 @@ test('第86回 A: 条件の タグ（かばう・守る／つめ・風・おに�
   for (const id of ['ej_ryu', 'enjutsushi_sig', 'rk_ryu', 'rk_kiba', 'rekka_sig', 'hi_ryuken', 'rs_ryu', 'ryujin_kenshi_sig']) has(id, 'karyu');
   for (const id of ['rk_hime', 'rk_renpatsu', 'ry_tachi']) not(id, 'karyu');
   // 条件の 文
-  assert.equal(phantomCondText('yokai_bridge'), 'ばくりゅうはの大ようとおにの手のじごく先生をきわめる。かばう・守る技を500回使う。つめ・風・おにの手の技を500回使う');
+  assert.equal(phantomCondText('yokai_bridge'), 'ばくりゅうはの大ようとおにの手の地獄先生をきわめる。かばう・守る技を500回使う。つめ・風・おにの手の技を500回使う');
   assert.equal(phantomCondText('ryujin_kenshi'), '竜神けんのサムライと八竜の炎術士・烈火をきわめる。雷の技を300回使う。火竜の技を300回使う。あたえたダメージの合計30万');
   // 引っこしコードの みじかい 形に 入る（新しい タグも 番号で）
   const f = { use: { kabau: 500, yokai: 12, bolt: 300, karyu: 7 }, dmg: 300000 };
@@ -246,7 +246,7 @@ test('第86回 A: なり方（2つを きわめて 条件を みたす）・幻�
 });
 
 // ───────────── 人とようかいのかけ橋 ─────────────
-test('第86回 A かけ橋: かばって 受けた ダメージの 半分を ためる（上限）・次の 攻撃に のせる・うつと 0', () => {
+test('第86回 A 架け橋: かばって 受けた ダメージの 半分を ためる（上限）・次の 攻撃に のせる・うつと 0', () => {
   const { b } = setup(['yokai_bridge', 'warrior']);
   const [kb, w] = b.allies;
   const foe = b.enemies[0];
@@ -299,7 +299,7 @@ test('第86回 A かけ橋: かばって 受けた ダメージの 半分を た
   assert.equal(ev3.r86aTameHit.length, 3);
 });
 
-test('第86回 A かけ橋: 弱った 仲間を 自動で かばう（8わり）。じごく先生も いる 時は 1人だけ', () => {
+test('第86回 A 架け橋: 弱った 仲間を 自動で かばう（8わり）。地獄先生も いる 時は 1人だけ', () => {
   const { b } = setup(['yokai_bridge', 'warrior'], { seed: 3 });
   const [kb, w] = b.allies;
   const foe = b.enemies[0];
@@ -335,7 +335,7 @@ test('第86回 A かけ橋: 弱った 仲間を 自動で かばう（8わり）
   assert.equal(covers.length, 1, ev5.lines.join('/'));
 });
 
-test('第86回 A かけ橋: きずなの力（命令できる・HP は へらない・ようかい化や おにの手と 足し算に しない）', () => {
+test('第86回 A 架け橋: きずなの力（命令できる・HP は へらない・妖怪化や おにの手と 足し算に しない）', () => {
   const { b } = setup(['yokai_bridge']);
   const kb = b.allies[0];
   const foe = b.enemies[0];
@@ -363,7 +363,7 @@ test('第86回 A かけ橋: きずなの力（命令できる・HP は へらな
   assert.ok(!kb.youkai);
 });
 
-test('第86回 A かけ橋: 人とようかいのきずな（1だん目 みんなを かばう → 2だん目 ためた力の 風）・下限 0.45倍', () => {
+test('第86回 A 架け橋: 人とようかいのきずな（1だん目 みんなを かばう → 2だん目 ためた力の 風）・下限 0.45倍', () => {
   const { b } = setup(['yokai_bridge', 'warrior', 'priest'], { enemies: ['rockman', 'rockman'] });
   const [kb, w, p] = b.allies;
   const [foe, foe2] = b.enemies;
@@ -479,7 +479,7 @@ test('第86回 A 竜神の剣士: 火竜は 4ひき（攻め 2・守り 1・生�
 });
 
 // ───────────── オート ─────────────
-test('第86回 A オート: 前ぶれに 人とようかいのきずな・ボスで 自分の 技・ほかの 職業の オートは かわらない', () => {
+test('第86回 A オート: 前触れに 人とようかいのきずな・ボスで 自分の 技・ほかの 職業の オートは かわらない', () => {
   const { b } = setup(['yokai_bridge', 'ryujin_kenshi', 'warrior'], { enemies: ['rockman'] });
   const [kb, rs, w] = b.allies;
   const foe = b.enemies[0];
@@ -503,7 +503,7 @@ test('第86回 A オート: 前ぶれに 人とようかいのきずな・ボス
 });
 
 // ───────────── まぜた パーティー ─────────────
-test('第86回 A まぜた パーティー: もとの 伝説（ばくりゅうは・じごく先生・竜神けん・烈火）・軍師・らんま・ゆう助と オートで 戦って こわれない', () => {
+test('第86回 A まぜた パーティー: もとの 伝説（ばくりゅうは・地獄先生・竜神けん・烈火）・軍師・らんま・幽助と オートで 戦って こわれない', () => {
   for (const jobs of [['yokai_bridge', 'bakuryuha', 'jigoku_sensei', 'hoshin_gunshi'], ['ryujin_kenshi', 'ryujin_samurai', 'rekka', 'hiryu_master'], ['yokai_bridge', 'ryujin_kenshi', 'makai_prince', 'rekka']]) {
     const { b, chars } = setup(jobs, { enemies: ['rockman', 'rockman', 'rockman'], act: 'attack', mp: 400 });
     b.allies.forEach((x, i) => { x.abilities = learnedAbilities(chars[i]); x.controller = null; x.auto = true; });
@@ -524,7 +524,7 @@ const inspect = (img) => {
   return n;
 };
 const key = (img) => Buffer.from(img.rgba).toString('base64');
-test('第86回 A 絵: 2つの 職業（男女・4つの 向き・ちがう え・もとの 伝説と ちがう）・白い かみと 黒い 手ぶくろ・左右の こて', () => {
+test('第86回 A 絵: 2つの 職業（男女・4つの 向き・ちがう え・もとの 伝説と ちがう）・白い かみと 黒い 手袋・左右の こて', () => {
   assert.deepEqual(LOOK_JOBS, NEW);
   for (const j of NEW) assert.ok(R86A_OUTFIT[j] && R86A_BODY[j] && R86A_OLD_LOOK[j], j);
   for (const job of NEW) {
@@ -541,7 +541,7 @@ test('第86回 A 絵: 2つの 職業（男女・4つの 向き・ちがう え�
     }
   }
   assert.equal(jobBody('yokai_bridge').hcol, 'inugin', '白い かみ');
-  assert.equal(jobBody('yokai_bridge').hand83, 'oni', '先生の 黒い 手ぶくろ');
+  assert.equal(jobBody('yokai_bridge').hand83, 'oni', '先生の 黒い 手袋');
   assert.equal(R86A_OUTFIT.yokai_bridge.main, '#d0202c', '赤い 着物');
   assert.ok(jobBody('ryujin_kenshi').kote86);
   for (const a of ['kizuna86', 'raien86']) assert.ok(AURA86A[a].cols && AURA86A[a].cols2, a);

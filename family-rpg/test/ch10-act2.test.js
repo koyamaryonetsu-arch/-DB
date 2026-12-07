@@ -267,7 +267,7 @@ async function blueRoad(bot, opts, log, { boss = true } = {}) {
   assert.equal(r[0], 'lose', '完全オートでは 砂の しんしに 勝てない');
   assert.ok(c.flags[C10B_BLUE.boss], `砂の しんしに 勝つ（${r.join(',')}）`);
   assert.ok(c.flags[C10B_BLUE.note] && (c.keyItems || []).includes('note_so'));
-  assert.equal(bot.s.map, 'temple_hall', 'わき水から 水鏡の 広間へ');
+  assert.equal(bot.s.map, 'temple_hall', '湧き水から 水鏡の 広間へ');
   await place(bot, C10B_MAP.blue2, 13, 10, 'up', opts);
   await openChests(bot, C10B_MAP.blue2, opts);
 }
@@ -327,10 +327,10 @@ async function bonusAndEnd(bot, opts) {
   await talkTo(bot, 'c9a_crater', 'c9c_ped5', 0, opts);
   await talkTo(bot, 'c9a_crater', 'c9c_ped6', 0, opts);
   assert.ok(c.flags[C10B.act2], '幕の クリア');
-  assert.equal(c.objective, act2ClearObjective(), '第2幕 クリアの あとの 目標（第97回: 第3幕が 開いた あとは「くぼ地で 音さを」）');
+  assert.equal(c.objective, act2ClearObjective(), '第2幕 クリアの あとの 目標（第97回: 第3幕が 開いた あとは「窪地で 音さを」）');
   assert.equal(storyPlace(c).label, '第3部 第2章 第2幕');
   assert.ok(storyPlace(c).cleared);
-  assert.ok(C10B_SHOP_ADD.every((id) => SHOPS.c10b_crater.items.includes(id)), 'くぼ地の 武具屋に 品が ふえた');
+  assert.ok(C10B_SHOP_ADD.every((id) => SHOPS.c10b_crater.items.includes(id)), '窪地の 武具屋に 品が ふえた');
 }
 function nightFor(world) {
   world.c10bNight = (s) => {
@@ -346,7 +346,7 @@ test('幕が 開いて いる（PART3_C10B_OPEN）: 第1幕 クリアの 目標�
 });
 
 for (const order of ['blue', 'white']) {
-  test(`通し（本当の 戦い・${order === 'blue' ? '青 → 白' : '白 → 青'}）: くぼ地 → ${order === 'blue' ? '青 → 白' : '白 → 青'} → おまけ → 台（c10_act2）。宝箱 14こ`, { timeout: 1500000 }, async () => withOld(OLD10, async () => {
+  test(`通し（本当の 戦い・${order === 'blue' ? '青 → 白' : '白 → 青'}）: 窪地 → ${order === 'blue' ? '青 → 白' : '白 → 青'} → おまけ → 台（c10_act2）。宝箱 14こ`, { timeout: 1500000 }, async () => withOld(OLD10, async () => {
     const world = fixedWorld(order === 'blue' ? 9521 : 9522);
     nightFor(world);
     const { bot, c } = await family(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);

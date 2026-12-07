@@ -227,7 +227,7 @@ test('家族サーバー: セーブは ホームの kizuna-save に 作られる
 });
 
 // ───────────── 引っこしコード ─────────────
-test('引っこしコード: ちぢめる しくみは どんな 文字でも もとに もどる', () => {
+test('引っ越しコード: ちぢめる しくみは どんな 文字でも もとに もどる', () => {
   const rng = makeRng(21);
   const samples = ['', 'a', 'aa', 'aaa', 'abababababab', 'ソラ', '🐉ドラゴン🐉', '{"a":1}'];
   for (let t = 0; t < 150; t++) {
@@ -240,10 +240,10 @@ test('引っこしコード: ちぢめる しくみは どんな 文字でも �
     samples.push(s);
   }
   for (const s of samples) assert.equal(unpack(pack(s)), s);
-  assert.match(pack('ソラの引っこし'), /^[A-Za-z0-9_-]*$/, '英数字と - _ だけ');
+  assert.match(pack('ソラの引っ越し'), /^[A-Za-z0-9_-]*$/, '英数字と - _ だけ');
 });
 
-test('引っこしコード: 仲間が いっぱいの キャラでも LINE で 1回で 送れる 長さ', async () => {
+test('引っ越しコード: 仲間が いっぱいの キャラでも LINE で 1回で 送れる 長さ', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(1), rateLimit: false });
   const bot = new Bot(world, 'ソラ');
   await bot.login();
@@ -275,7 +275,7 @@ test('引っこしコード: 仲間が いっぱいの キャラでも LINE で 
   assert.equal(r.char.level, 40);
 });
 
-test('引っこしコード: 前の 版の コード（KIZUNA-1）も 読める', () => {
+test('引っ越しコード: 前の 版の コード（KIZUNA-1）も 読める', () => {
   const c = upgradeSave(oldSave()).data.characters.c_old;
   const json = JSON.stringify({ v: 2, at: 5, char: c });
   let h = 0x811c9dc5;
@@ -289,7 +289,7 @@ test('引っこしコード: 前の 版の コード（KIZUNA-1）も 読める'
 });
 
 // 第78回: 今の KIZUNA-5 と、前の 版の KIZUNA-2（exportCodeV4）の どちらも
-for (const [make, prefix] of [[exportCode, 'KIZUNA-5-'], [exportCodeV4, 'KIZUNA-2-']]) test(`引っこしコード: 書き出して 読みこめる。切れた コードは 読まない（${prefix}）`, () => {
+for (const [make, prefix] of [[exportCode, 'KIZUNA-5-'], [exportCodeV4, 'KIZUNA-2-']]) test(`引っ越しコード: 書き出して 読み込める。切れた コードは 読まない（${prefix}）`, () => {
   const c = upgradeSave(oldSave()).data.characters.c_old;
   const code = make(c);
   assert.ok(code.startsWith(prefix));
@@ -308,7 +308,7 @@ for (const [make, prefix] of [[exportCode, 'KIZUNA-5-'], [exportCodeV4, 'KIZUNA-
   assert.equal(parseCode('').ok, false);
 });
 
-test('引っこしコード: 新しい キャラは くわわり、おなじ キャラは 後に 遊んだ ほうに なる', () => {
+test('引っ越しコード: 新しい キャラは くわわり、おなじ キャラは 後に 遊んだ ほうに なる', () => {
   const src = upgradeSave(oldSave()).data.characters.c_old;
   const data = upgradeSave({ version: 2, characters: {} }).data;
   let r = importChar(data, src);
@@ -334,7 +334,7 @@ test('引っこしコード: 新しい キャラは くわわり、おなじ キ
   assert.equal(importChar(data, { ...src, lastPlayed: 999999 }, { online: () => true }).ok, false);
 });
 
-test('引っこしコード: おかしな コードでも こわれない', async () => {
+test('引っ越しコード: おかしな コードでも こわれない', async () => {
   const src = upgradeSave(oldSave()).data.characters.c_old;
   // ID が '__proto__' の コードは 読まない
   const evil = exportCode({ ...src, id: '__proto__' });
@@ -358,7 +358,7 @@ test('引っこしコード: おかしな コードでも こわれない', asyn
   assert.ok(bot.x > 0 && bot.x < 9999 && bot.y > 0, 'マップの 外なら はじまりの 場所');
 });
 
-test('引っこしコード: ひとりモードで 遊んだ キャラを 家族サーバーに 連れてきて いっしょに 遊べる', async () => {
+test('引っ越しコード: ひとりモードで 遊んだ キャラを 家族サーバーに 連れてきて いっしょに 遊べる', async () => {
   // ひとりモード（ブラウザ）
   const solo = new GameWorld({ offline: true, rng: makeRng(11), rateLimit: false });
   const kid = new Bot(solo, 'ユイ');

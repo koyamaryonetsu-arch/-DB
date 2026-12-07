@@ -43,18 +43,18 @@ import { checkText } from '../tools/kanji-check.mjs';
 
 const NEW = ['gekka', 'nobu_dora', 'kappa_king', 'truth_gate', 'rosetta'];
 const TREE = {
-  gekka: ['月下のき術師', 'kaito_kid'], nobu_dora: ['のぶドラ', 'doraemon'], kappa_king: ['かっぱの大王', 'kinniku_kappa'],
+  gekka: ['月下の奇術師', 'kaito_kid'], nobu_dora: ['のぶドラ', 'doraemon'], kappa_king: ['かっぱの大王', 'kinniku_kappa'],
   truth_gate: ['真理のとびらをひらく者', 'fullmetal'], rosetta: ['ロゼッタ', 'mario'],
 };
 const SIG_NAMES = {
   gekka: '月下のロイヤルストレートフラッシュ', nobu_dora: 'ひみつ道具大行進', kappa_king: '大王の大パッカーン',
-  truth_gate: '真理のとびら・大れん成', rosetta: '流星群とチコの大行進',
+  truth_gate: '真理のとびら・大錬成', rosetta: '流星群とチコの大行進',
 };
 // 第66回の ほかの 班の 職業（くらべる 時は 前から ある 伝説だけ）
 const R66 = new Set([...LEGEND_R66A_ORDER, ...LEGEND_R66B_ORDER, ...LEGEND_R66C_ORDER, ...LEGEND_R66D_ORDER]);
 const BOY = { body: 0 }, GIRL = { body: 1 };
 // 小学校で 習わない 字（かなに した）
-const BAD = /[扉奇宵郎突避刃砲帆与依]/;
+const BAD = { test: (s) => checkText(s).some((p) => p.kind === 'mix' || p.kind === 'hard') };
 const SCOPE = { enemy: /敵1体/, enemies: /敵全体/, allies: /仲間全員/, self: /自分/ };
 const partsOf = (e) => (e.type === 'multi' ? e.parts : [e]);
 const lines = (e) => partsOf(e).flatMap((p) => [p.msg, p.failMsg]).filter(Boolean);
@@ -119,15 +119,15 @@ test('第66回 D班の 職業: 5つの 伝説の職業（もとの 超級職の 
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
   assert.equal(jobReqText('gekka'), 'かいとうキッドLv10＋ほかの超級職1つLv10');
   assert.equal(jobReqText('kappa_king'), 'はなかっぱ（筋肉ニンニク）Lv10＋ほかの超級職1つLv10');
-  assert.equal(jobReqText('truth_gate'), 'はがねのれん金術師Lv10＋ほかの超級職1つLv10');
+  assert.equal(jobReqText('truth_gate'), '鋼の錬金術師Lv10＋ほかの超級職1つLv10');
   // ロゼッタは 星の 乗り物（ほうき星）にも 乗れる
   assert.ok(VEHICLES.shooting_star.jobs.includes('rosetta'));
   // 真理のとびらをひらく者も れん金がまが 速い（はがねのれん金術師の 先）
   assert.ok(POT_FAST_JOBS.includes('truth_gate'));
-  assert.match(JOBS.truth_gate.desc, /れん金がま/);
+  assert.match(JOBS.truth_gate.desc, /錬金がま/);
 });
 
-test('第66回 D班の 職業: ロゼッタは 男の子だと ギャラクシーマリオ（名前・うわさ・ひとこと・師しょうの ことば・看板の 技）。ほかは 男女 おなじ', () => {
+test('第66回 D班の 職業: ロゼッタは 男の子だと ギャラクシーマリオ（名前・うわさ・ひとこと・師匠の ことば・看板の 技）。ほかは 男女 おなじ', () => {
   const R = JOBS.rosetta;
   assert.equal(jobLabel('rosetta', { job: 'rosetta', look: GIRL }), 'ロゼッタ');
   assert.equal(jobLabel('rosetta', { job: 'rosetta', look: BOY }), 'ギャラクシーマリオ');
@@ -253,12 +253,12 @@ test('第66回 D班の 技: 7つ（Lv1〜10）・Lv10 が いちばん MP・看�
   // 職業の 味（家族の ねがい）
   const has = (j, f) => JOBS[j].learn.some(([, id]) => partsOf(ABILITIES[id].effect).some(f));
   const evaSelf = (j) => JOBS[j].learn.some(([, id]) => ABILITIES[id].target === 'self' && partsOf(ABILITIES[id].effect).some((p) => p.stat === 'eva'));
-  assert.ok(evaSelf('gekka'), 'き術師: すがたを 消して かわす');
-  assert.ok(JOBS.gekka.learn.filter(([, id]) => /トランプ/.test(ABILITIES[id].name + ABILITIES[id].desc)).length >= 3, 'き術師: トランプの 技');
+  assert.ok(evaSelf('gekka'), '奇術師: すがたを 消して かわす');
+  assert.ok(JOBS.gekka.learn.filter(([, id]) => /トランプ/.test(ABILITIES[id].name + ABILITIES[id].desc)).length >= 3, '奇術師: トランプの 技');
   assert.ok(JOBS.nobu_dora.learn.every(([, id]) => /〜！|ひみつ道具/.test(ABILITIES[id].cast + ABILITIES[id].desc)), 'のぶドラ: ひみつ道具を 出す');
   assert.ok(has('kappa_king', (p) => p.type === 'phys' && p.mult >= 3.2), '大王: 大きな はり手');
   assert.ok(JOBS.kappa_king.learn.filter(([, id]) => /花/.test(ABILITIES[id].name + ABILITIES[id].cast)).length >= 3, '大王: 頭の 花');
-  assert.ok(JOBS.truth_gate.learn.filter(([, id]) => /れん成|手を合わせ/.test(ABILITIES[id].name + ABILITIES[id].desc + ABILITIES[id].cast)).length >= 5, '真理: 手を 合わせて 作りかえる');
+  assert.ok(JOBS.truth_gate.learn.filter(([, id]) => /錬成|手を合わせ/.test(ABILITIES[id].name + ABILITIES[id].desc + ABILITIES[id].cast)).length >= 5, '真理: 手を 合わせて 作り替える');
   assert.ok(has('truth_gate', (p) => p.type === 'barrier'), '真理: とりでの かべ');
   assert.ok(JOBS.rosetta.learn.filter(([, id]) => /チコ|流れ星|星/.test(ABILITIES[id].name + ABILITIES[id].desc)).length >= 5, 'ロゼッタ: 流れ星と チコ');
 });
@@ -294,7 +294,7 @@ test('第66回 D班の 技は ぜんぶ たたかいで 使えて、攻撃技は
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第66回 D班の ひらめき技: 5つの 職業に 2つずつ・データ・文字・その 職業の 技を 使いこむと ひらめく', () => {
+test('第66回 D班の ひらめき技: 5つの 職業に 2つずつ・データ・文字・その 職業の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R66D_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R66D).sort(), [...ids].sort());
   for (const j of NEW) assert.equal(ids.filter((id) => HIRA_R66D_ABILITIES[id].job === j).length, 2, j);
@@ -348,13 +348,13 @@ test('第66回 D班の ひらめき技: 5つの 職業に 2つずつ・データ
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと ─────────────
-test('第66回 D班の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（まぼろしの 倍率・師しょうの ことば）・転職の ひとこと', () => {
+test('第66回 D班の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（まぼろしの 倍率・師匠の ことば）・転職の ひとこと', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 2 && JOBS[j].tags.length <= 4, j);
     const fromTags = JOBS[TREE[j][1]].tags.filter((x) => x !== 'work' && x !== 'guard');
     // もとの 職業の タグを のこす（ロゼッタは べつの 人なので 師しょう だけ）
     assert.ok(fromTags.filter((t) => JOBS[j].tags.includes(t)).length >= (j === 'rosetta' ? 1 : 2), `${j}: もとの 職業の タグ`);
-    assert.ok(JOBS[j].tags.includes('master') || j === 'gekka', `${j}: 師しょう`);
+    assert.ok(JOBS[j].tags.includes('master') || j === 'gekka', `${j}: 師匠`);
     const n = Object.values(DUAL_TECHS).filter((t) => t.need.some((list) => !ANY_GROUPS.has(list) && groupJobs(list).has(j))).length;
     assert.ok(n >= 3, `${JOBS[j].name} の 合体技 ${n}こ`);
     // 職業の試練（一・二・三の試練の 倍率）
@@ -381,7 +381,7 @@ test('第66回 D班の 職業: タグで 合体技に 入れる（3つ いじょ
   textOk(TRIAL_WORDS_MASC.rosetta, 'rosetta masc');
   assert.equal(trialWords('rosetta', { look: BOY }), TRIAL_WORDS_MASC.rosetta);
   assert.equal(trialWords('rosetta', { look: GIRL }), TRIAL_WORDS.rosetta);
-  assert.equal(masterName('rosetta', { job: 'rosetta', look: BOY }), 'ギャラクシーマリオの師しょう');
+  assert.equal(masterName('rosetta', { job: 'rosetta', look: BOY }), 'ギャラクシーマリオの師匠');
 });
 
 // ───────────── 絵 ─────────────

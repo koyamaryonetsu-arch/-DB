@@ -80,7 +80,7 @@ test('塔の 魔物: Lv40〜43 の 新しい 魔物 6しゅ（石の塔 3・星�
   assert.equal(ABILITIES.m_clock_stance.effect.type, 'stance');
 });
 
-test('アルゴスの データ: Lv44・2回行動・ボス。見通しの目・星の光（みんな）・重力（素早さダウン）・前ぶれの ある 星のさばき・段階 2つ', () => {
+test('アルゴスの データ: Lv44・2回行動・ボス。見通しの目・星の光（みんな）・重力（素早さダウン）・前触れの ある 星のさばき・段階 2つ', () => {
   const a = MONSTERS.argos;
   assert.equal(a.name, '星の番人アルゴス');
   assert.ok(a.boss && a.turns === 2 && a.size === 'xl');
@@ -265,7 +265,7 @@ test('読まれた 種類の まま（攻撃）: アルゴスが かわして �
   assert.equal(argos.hp, hp0);
 });
 
-test('読まれた 種類の まま（呪文）: MPを はらって はね返される（さいだいHPの きまった わりあいまで）。回復は かき消される。道具は へらない', () => {
+test('読まれた 種類の まま（呪文）: MPを はらって 跳ね返される（さいだいHPの きまった わりあいまで）。回復は かき消される。道具は へらない', () => {
   const used = [];
   const { b, argos, m, p } = battle({ seed: 12, hooks: { consumeItem: (c, id) => { used.push(id); return true; }, hasItem: () => true } });
   gaze(b, argos, m);
@@ -273,7 +273,7 @@ test('読まれた 種類の まま（呪文）: MPを はらって はね返さ
   const ev = act(b, m, { type: 'ability', id: 'merazoma', target: argos.id });
   assert.equal(argos.hp, hp0, 'アルゴスには 当たらない');
   assert.ok(m.mp < mp0, 'MPは へる');
-  assert.ok(has(ev, '呪文をはね返した'));
+  assert.ok(has(ev, '呪文を跳ね返した'));
   assert.ok(m.hp < mhp);
   assert.ok(mhp - m.hp <= Math.round(m.maxHp * MONSTERS.argos.foresee.cap), 'さいだいHPの cap まで');
   // 回復: かき消される
@@ -292,7 +292,7 @@ test('読まれた 種類の まま（呪文）: MPを はらって はね返さ
   assert.deepEqual(used, [], '道具は へらない');
 });
 
-test('読まれた 種類の まま（防御）: 守りを 見ぬかれて 身を 守れず、守備力が 下がる', () => {
+test('読まれた 種類の まま（防御）: 守りを 見抜かれて 身を 守れず、守備力が 下がる', () => {
   const { b, argos, w } = battle({ seed: 13 });
   act(b, w, { type: 'defend' });
   gaze(b, argos, w);
@@ -301,7 +301,7 @@ test('読まれた 種類の まま（防御）: 守りを 見ぬかれて 身�
   const ev = act(b, w, { type: 'defend' });
   assert.equal(w.defending, false);
   assert.ok(w.debuffs.def, '守備力が 下がる');
-  assert.ok(has(ev, '守りのすきを見ぬいていた'));
+  assert.ok(has(ev, '守りのすきを見抜いていた'));
 });
 
 test('行動を 変えれば 外れる: ふつうに 当たり、アルゴスの 目が くらむ（こうどうゲージが へる）', () => {
@@ -367,10 +367,10 @@ test('人が えらぶ 防御: 読まれて いれば じゅんばんに なら�
   assert.ok(b.queue.some((q) => q.id === w.id && q.cmd.type === 'defend'), 'ならべる');
   b.queue = b.queue.filter((q) => q.id === w.id);
   b.executeNext();
-  assert.equal(w.defending, false, '見ぬかれた');
+  assert.equal(w.defending, false, '見抜かれた');
 });
 
-test('前ぶれ: 目に 星の光が 集まる → 次の 番に 星のさばき（みんなに 大きい。身を 守ると 半分）', () => {
+test('前触れ: 目に 星の光が 集まる → 次の 番に 星のさばき（みんなに 大きい。身を 守ると 半分）', () => {
   const { b, argos, w } = battle({ seed: 18 });
   const ev = act(b, argos, { type: 'ability', id: 'm_argos_charge' });
   assert.equal(argos.telegraph, JUDGE);

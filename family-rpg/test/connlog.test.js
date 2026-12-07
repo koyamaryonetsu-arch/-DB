@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createConnLog, maskIp, watchStalls, stallText, CONN_LOG } from '../server/connlog.js';
 
-test('つながりの きろく: ファイルに 時こくつきで 書く。同じ ことは 1分に 1回まで。大きく なったら うつす', () => {
+test('つながりの きろく: ファイルに 時刻つきで 書く。同じ ことは 1分に 1回まで。大きく なったら うつす', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-conn-'));
   let t = Date.UTC(2026, 9, 20, 3, 0, 0);
   const log = createConnLog(dir, { now: () => t, maxBytes: 400 });

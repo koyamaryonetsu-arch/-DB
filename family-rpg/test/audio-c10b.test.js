@@ -94,8 +94,8 @@ test('第95回 F: 6曲（約束の id）が 区切りで 書いて あり、ゲ�
     assert.ok(!/ゲッコー|トカゲ|しんし|クロコ|フクロウ|かい盗|怪盗|キッド|シロ|アルゴル|ソリトゥス|モルガナ/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
     assert.ok(tr.night && !Object.keys(tr.night).length, `${id}: 夜の 楽器の かえは しない`);
   }
-  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: くり返す`);
-  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: くり返さない`);
+  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
+  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: 繰り返さない`);
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
 });
 

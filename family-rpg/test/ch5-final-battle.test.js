@@ -174,7 +174,7 @@ test('仲間の ノクト（NOCTO_COMPANION）: 魔剣士・前の 戦いに ち
 });
 
 // ───────────── ノクト（本気）─────────────
-test('ノクト（本気）: はじめに だれかを まねる・影 2体 → 合体技の 前ぶれ → 合体技は 合体技の よやくも くだく（組の だれかが 身を 守れば 守れる）', () => {
+test('ノクト（本気）: はじめに だれかを まねる・影 2体 → 合体技の 前触れ → 合体技は 合体技の よやくも くだく（組の だれかが 身を 守れば 守れる）', () => {
   for (const guard of [false, true]) {
     const { b, m, a } = battle(NOCTO2, { seed: 21 });
     assert.ok(m.mimic && a.some((x) => x.nsMimicked), 'はじめに まねる');
@@ -183,7 +183,7 @@ test('ノクト（本気）: はじめに だれかを まねる・影 2体 → 
     m.n1Acts = (m.n1CloneAt || 0) + 2;
     m.recent = [];
     const cmd = decideMonster(b, m);
-    assert.equal(cmd.id, COMBO_READY, '影が そろうと かならず 前ぶれ');
+    assert.equal(cmd.id, COMBO_READY, '影が そろうと かならず 前触れ');
     act(b, m, cmd);
     assert.equal(m.telegraph, COMBO);
     for (const x of a) { x.ready = false; x.atb = 30; }
@@ -195,8 +195,8 @@ test('ノクト（本気）: はじめに だれかを まねる・影 2体 → 
     const ev = act(b, m, { type: 'ability', id: COMBO });
     assert.ok(ev.n1Combo);
     if (guard) {
-      assert.ok(a[0].waitDual, '守りぬいた');
-      assert.ok(has(ev, 'きずなを守りぬいた'));
+      assert.ok(a[0].waitDual, '守り抜いた');
+      assert.ok(has(ev, 'きずなを守り抜いた'));
     } else {
       assert.equal(a[0].waitDual, null, 'くだかれた');
       assert.ok(has(ev, 'ひとりぼっちの合体技にくだかれた'));
@@ -330,7 +330,7 @@ test('段階: 1回の 攻撃で 2つ とばない・第2段階で 背景が ひ�
   assert.ok(!m.alive && b.killed.includes(SOLITUS));
 });
 
-test('きずなを食べる（第2段階から）: 前ぶれは かならず 来る。身を 守ると よやくも 強くなる 力も 守れて ダメージ 半分。守らないと 食べられて ソリトゥスが 回復', () => {
+test('きずなを食べる（第2段階から）: 前触れは かならず 来る。身を 守ると よやくも 強くなる 力も 守れて ダメージ 半分。守らないと 食べられて ソリトゥスが 回復', () => {
   const { b, m, a } = battle(SOLITUS, { seed: 42 });
   const conf = MONSTERS[SOLITUS].solitus;
   hpTo(b, a[0], m, conf.p2 - 0.03);
@@ -431,7 +431,7 @@ test('家族の きずな技を だれが おす: オートの 仲間は たま�
   }
 });
 
-test('終わらない夜（第3段階）: night.every 回 動くと 前ぶれ → みんなに 大きい 闇。身を 守ると 半分。知っている 人は 間に あわない とき 身を 守る', () => {
+test('終わらない夜（第3段階）: night.every 回 動くと 前触れ → みんなに 大きい 闇。身を 守ると 半分。知っている 人は 間に あわない とき 身を 守る', () => {
   const { b, m, a } = battle(SOLITUS, { seed: 53 });
   const conf = MONSTERS[SOLITUS].solitus;
   hpTo(b, a[0], m, conf.p2 - 0.03);
@@ -583,7 +583,7 @@ test('絵: 背景 2つ（星のない広間・ひとりぼっちの闇）と エ
   assert.ok(FINAL_OWN_TELE.has(NOCTO2) && FINAL_OWN_TELE.has(SOLITUS));
 });
 
-test('がめん: ひとりぼっちの しるし・「よびかける」は いちばん 上（手をのばすは 出ない）・家族の きずな技の ボタン・前ぶれの わ・バナー', () => {
+test('がめん: ひとりぼっちの しるし・「よびかける」は いちばん 上（手をのばすは 出ない）・家族の きずな技の ボタン・前触れの わ・バナー', () => {
   const box = () => ({ box: { classList: { set: new Set(), add(k) { this.set.add(k); }, toggle(k, on) { if (on) this.set.add(k); else this.set.delete(k); } }, dataset: {} } });
   const boxes = new Map([['a0', box()], ['a1', box()], ['a4', box()]]);
   const allies = [{ id: 'a0', name: 'ケン', alive: true, side: 'ally' }, { id: 'a1', name: 'ミカ', alive: true, side: 'ally', trap: ALONE }, { id: 'a4', name: 'ノクト', alive: true, side: 'ally', n2Guest: true }];

@@ -502,7 +502,7 @@ test('宝の地図: 宝箱の 中みは 地図の レベルに あわせる（�
   assert.ok(n > 0);
 });
 
-test('宝の地図（第33回）: 地図が いっぱいでも、主を たおした 洞窟の 地図は 入れかえない（主が また あらわれない）', { timeout: 120000 }, async () => {
+test('宝の地図（第33回）: 地図が いっぱいでも、主を たおした 洞窟の 地図は 入れ替えない（主が また あらわれない）', { timeout: 120000 }, async () => {
   const { world, bot, c } = await hero(23);
   strong(c);
   const tm = grantTreasureMap(world, c, { lv: 2 });

@@ -109,7 +109,7 @@ test('通し（本当の 戦い）: 第2部 クリア → 星祭り → 森 → 
   // ノクトの ヒント →「もう一度いどむ」（えらぶ 0）→ くぼ地の 手前
   assert.ok(said(bot, 'ノクト', v0));
   assert.ok(said(bot, BOSS_HINTS.c9a_trio[0].slice(0, 8), v0), 'ヒントの 1つめ');
-  assert.equal(bot.s.map, C9A_MAP.crater, 'くぼ地の 手前へ');
+  assert.equal(bot.s.map, C9A_MAP.crater, '窪地の 手前へ');
   assert.ok(Math.floor(bot.s.y) > C.scene.y + C.scene.h - 1);
   // もう一度（しくみを 知って 戦う）
   const v1 = bot.msgs.length;

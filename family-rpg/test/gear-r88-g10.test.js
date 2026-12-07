@@ -144,7 +144,7 @@ test('G10: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）。え�
   for (const o of ABILITIES[ITEMS.r88_nr_basho.use.ability].effect.options) assert.equal(ABILITIES[o].anim, 'r88_basho');
 });
 
-test('G10: そろい（忍刀七人衆・六道せん人の宝具・とつかの剣とやたの鏡・柱の刀）', () => {
+test('G10: そろい（忍刀七人衆・六道仙人の宝具・とつかの剣とやたの鏡・柱の刀）', () => {
   assert.equal(GEAR_SETS.shinobi7.items.length, 7);
   assert.equal(GEAR_SETS.rikudo_hougu.items.length, 5);
   assert.deepEqual(GEAR_SETS.totsuka_yata.items, ['r88_nr_totsuka', 'r88_nr_yata']);
@@ -230,7 +230,7 @@ test('G10: ガチャガチャ（2作品が ならぶ。ライバル・伝説・�
   assert.ok(TM_R88_DEN.includes('r88_nr_shakujo'));
 });
 
-test('G10: 試練の ごほうび（木の葉の忍び → 初代火影の首かざり・炎柱 → 日の耳かざり）と はじめの 品（木の葉の手裏剣）', () => {
+test('G10: 試練の ごほうび（木の葉の忍び → 初代火影の首飾り・炎柱 → 日の耳飾り）と はじめの 品（木の葉の手裏剣）', () => {
   assert.equal(trialGiftOf('konoha'), 'r88_nr_kubikazari');
   assert.equal(trialGiftOf('enbashira'), 'r88_km_mimikazari');
   assert.equal(gachaBlock('r88_nr_kubikazari'), 'trial');

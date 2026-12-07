@@ -33,9 +33,9 @@ const TREE = [
   ['assassin', '殺し屋', 1, ['spy']],
   ['black_org', '黒の組織', 2, ['assassin']],
   ['esper', '超能力者', 1, ['mage', 'schoolkid']],
-  ['shonen_tantei', '少年探てい団', 0],
-  ['oshiri_tantei', 'おしり探てい', 1, ['shonen_tantei']],
-  ['meitantei', '名探てい', 2, ['oshiri_tantei']], // 第64回: 超級職に
+  ['shonen_tantei', '少年探偵団', 0],
+  ['oshiri_tantei', 'おしり探偵', 1, ['shonen_tantei']],
+  ['meitantei', '名探偵', 2, ['oshiri_tantei']], // 第64回: 超級職に
   ['creator', 'クリエイター', 1, ['parttimer', 'priest']],
   ['neko_robot', 'ネコ型ロボット', 0],
   ['mimi_robot', '耳無しネコ型ロボット', 1, ['neko_robot']],
@@ -92,7 +92,7 @@ test('第26回の 職業: 職業の 木（id・名前・ランク・なる じ�
   assert.match(jobReqText('rakuten_cardman'), /会社員Lv10＋旅芸人Lv10/);
   assert.match(jobReqText('hinokami'), /炎柱Lv10＋ほかの超級職1つLv10/);
   assert.match(jobReqText('hokage'), /木の葉の忍びLv10＋ほかの超級職1つLv10/);
-  assert.match(jobReqText('meitantei'), /おしり探ていLv10/);
+  assert.match(jobReqText('meitantei'), /おしり探偵Lv10/);
 });
 
 test('第26回の 職業: なれる じゅんばん（基本職は はじめから・上級職・超級職・伝説）', () => {
@@ -106,8 +106,8 @@ test('第26回の 職業: なれる じゅんばん（基本職は はじめか�
   assert.equal(jobUnlocked(t, 'oshiri_tantei'), false);
   master(t, 'shonen_tantei');
   assert.equal(jobUnlocked(t, 'oshiri_tantei'), true);
-  assert.equal(jobUnlocked(t, 'meitantei'), false, 'おしり探ていを きわめないと なれない');
-  assert.equal(jobKnown(t, 'meitantei'), false, '超級職なので おしり探ていを きわめるまで ひみつ');
+  assert.equal(jobUnlocked(t, 'meitantei'), false, 'おしり探偵を きわめないと なれない');
+  assert.equal(jobKnown(t, 'meitantei'), false, '超級職なので おしり探偵を きわめるまで ひみつ');
   master(t, 'oshiri_tantei');
   assert.equal(jobKnown(t, 'meitantei'), true);
   assert.equal(jobUnlocked(t, 'meitantei'), true);
@@ -430,7 +430,7 @@ test('第26回の 職業の 技は ぜんぶ たたかいで 使える', () => {
   assert.ok(used >= 110, `使った 技 ${used}`);
 });
 
-test('はじめの 装備（スパイ・少年探てい団・ネコ型ロボット・カッパ）と 新しい 道具', () => {
+test('はじめの 装備（スパイ・少年探偵団・ネコ型ロボット・カッパ）と 新しい 道具', () => {
   const want = {
     spy: { weapon: 'bronze_knife', head: 'spy_glasses' },
     shonen_tantei: { weapon: 'mushimegane' },

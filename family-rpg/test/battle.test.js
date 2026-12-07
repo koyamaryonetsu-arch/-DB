@@ -129,7 +129,7 @@ test('魔法剣で こうげきできる（魔法戦士 だけ。戦士の ま�
   assert.ok(act, 'メラ大地斬');
 });
 
-test('ボスの ためこみ（いきを すいこむ）の あとは すぐに 大わざが こない', () => {
+test('ボスの ためこみ（いきを すいこむ）の あとは すぐに 大技が こない', () => {
   const party = ['warrior', 'priest', 'mage', 'monk'].map((j) => char(j, 11, 8, j));
   const b = new Battle({ rng: makeRng(5), allies: party.map((c) => ({ char: c, auto: true, kind: 'support' })), enemies: ['goldoon'], boss: true, canFlee: false });
   const boss = b.enemies[0];
@@ -138,7 +138,7 @@ test('ボスの ためこみ（いきを すいこむ）の あとは すぐに 
   let avalancheAt = null;
   for (let t = 0; t < 60000 && !b.over; t += 50) {
     for (const e of b.tick(50)) {
-      if (e.t === 'act' && e.id === boss.id && e.name === '息を吸いこむ' && inhaleAt === null) inhaleAt = b.time;
+      if (e.t === 'act' && e.id === boss.id && e.name === '息を吸い込む' && inhaleAt === null) inhaleAt = b.time;
       if (e.t === 'act' && e.id === boss.id && e.name === '岩なだれ' && avalancheAt === null) avalancheAt = b.time;
     }
     if (avalancheAt !== null) break;

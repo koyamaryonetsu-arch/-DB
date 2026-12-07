@@ -42,8 +42,8 @@ import { checkText, gameFiles } from '../tools/kanji-check.mjs';
 const NEW = ['samurai_kid', 'raijin_sword', 'yaiba', 'ryujin_samurai'];
 // [名前, 段, なり方]
 const TREE = {
-  samurai_kid: ['サムライ小ぞう', 0, undefined],
-  raijin_sword: ['雷神けんの剣士', 1, ['samurai_kid']],
+  samurai_kid: ['サムライ小僧', 0, undefined],
+  raijin_sword: ['雷神剣の剣士', 1, ['samurai_kid']],
   yaiba: ['ヤイバ', 2, ['raijin_sword']],
   ryujin_samurai: ['竜神けんのサムライ', 3, ['yaiba']],
 };
@@ -121,7 +121,7 @@ test('第82回 B の 職業: 4だん（基本職から 伝説まで）・なら�
       textOk(JOB_HINTS[id], id);
     }
   }
-  assert.equal(jobReqText('raijin_sword'), 'サムライ小ぞうLv10');
+  assert.equal(jobReqText('raijin_sword'), 'サムライ小僧Lv10');
   assert.equal(jobReqText('ryujin_samurai'), 'ヤイバLv10＋ほかの超級職1つLv10');
   // 基本職は はじめから えらべる（今の 基本職と おなじ 所）・木刀（木の剣）
   // 第83回 A班: つりをする道士（基本職）が あとに 足されたので「おわり」では なく「入って いる」
@@ -297,10 +297,10 @@ test('第82回 B の 玉: 玉がえで 剣の 技の 属性が かわる・す�
   assert.equal(pub(b2.allies[0]).tama, 'bolt');
 });
 
-test('第82回 B の 玉: 段で ちがう（小ぞうは 属性なし・雷神けんの剣士は 雷・ほかの 職業でも 覚えた 技）', () => {
+test('第82回 B の 玉: 段で ちがう（小僧は 属性なし・雷神剣の剣士は 雷・ほかの 職業でも 覚えた 技）', () => {
   {
     const { b, me } = setup('samurai_kid');
-    assert.equal(pub(me).tama, undefined, '小ぞうは 玉なし');
+    assert.equal(pub(me).tama, undefined, '小僧は 玉なし');
     const act = use(b, me, { type: 'ability', id: 'kk_men' });
     assert.equal(act.fx.element, undefined);
   }
@@ -308,7 +308,7 @@ test('第82回 B の 玉: 段で ちがう（小ぞうは 属性なし・雷神�
     const { b, me } = setup('raijin_sword');
     assert.equal(pub(me).tama, 'bolt');
     const act = use(b, me, { type: 'ability', id: 'kk_men', tama: 'fire' });
-    assert.equal(act.fx.element, 'bolt', '雷神けんの剣士の めん！は 雷');
+    assert.equal(act.fx.element, 'bolt', '雷神剣の剣士の めん！は 雷');
     assert.ok(!me.abilities.includes('yb_tamagae'));
   }
   {
@@ -436,7 +436,7 @@ test('第82回 B の オート: 弱点が 分かって いれば その 玉・�
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第82回 B の ひらめき技: 上級職 1・超級職 1・伝説 2・データ・文字・その 道の 技を 使いこむと ひらめく', () => {
+test('第82回 B の ひらめき技: 上級職 1・超級職 1・伝説 2・データ・文字・その 道の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R82B_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R82B).sort(), [...ids].sort());
   assert.deepEqual(NEW.map((j) => ids.filter((id) => HIRA_R82B_ABILITIES[id].job === j).length), [0, 1, 1, 2]);

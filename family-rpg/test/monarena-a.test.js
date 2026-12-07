@@ -135,11 +135,11 @@ test('第67回 A: チーム … 持っている 魔物だけ・4ひきまで・�
   assert.deepEqual(initialTeam({ monsters: [] }), []);
 });
 
-test('第67回 A: チーム … 入れる・入れかえ・はずす・1つ前へ', () => {
+test('第67回 A: チーム … 入れる・入れ替え・はずす・1つ前へ', () => {
   const t = ['a', 'b', 'c'];
   assert.deepEqual(placeInSlot(t, 3, 'd'), ['a', 'b', 'c', 'd'], 'あいている わくに 入れる');
-  assert.deepEqual(placeInSlot(t, 1, 'd'), ['a', 'd', 'c'], '入れかえ（はずれた 魔物は ぬける）');
-  assert.deepEqual(placeInSlot(t, 0, 'c'), ['c', 'b', 'a'], 'チームの 中どうしは 場所の 入れかえ');
+  assert.deepEqual(placeInSlot(t, 1, 'd'), ['a', 'd', 'c'], '入れ替え（はずれた 魔物は ぬける）');
+  assert.deepEqual(placeInSlot(t, 0, 'c'), ['c', 'b', 'a'], 'チームの 中どうしは 場所の 入れ替え');
   assert.deepEqual(placeInSlot(t, 3, 'a'), ['b', 'c', 'a'], 'あきに チームの 魔物 → うしろへ');
   assert.deepEqual(placeInSlot(['a', 'b', 'c', 'd'], 4, 'e'), ['a', 'b', 'c', 'd'], '5ひきめは 入らない');
   assert.deepEqual(t, ['a', 'b', 'c'], 'もとの ならびは かえない');

@@ -304,7 +304,7 @@ test('深海の大王者の しかけ: あわが ある 間は 1回 当たるご
 });
 
 // ───────────── モンスター闘技場 ランクEX2 ─────────────
-test('モンスター闘技場 ランクEX2: EX の つぎ・第8章 第2幕クリアで 開く・おすすめ Lv88・王者は 色ちがい・くりかえして 装備は もらえない', () => {
+test('モンスター闘技場 ランクEX2: EX の つぎ・第8章 第2幕クリアで 開く・おすすめ Lv88・王者は 色違い・くりかえして 装備は もらえない', () => {
   assert.deepEqual(MONARENA_RANK_IDS.slice(-3, -1), ['EX', 'EX2']); // 第80回 C: EX3（test/tiers-r80.test.js）
   const R = monRankInfo('EX2'), EX = monRankInfo('EX');
   assert.deepEqual([R.lv, R.need, R.legend], [88, 'c8_hades', true]);
@@ -314,7 +314,7 @@ test('モンスター闘技場 ランクEX2: EX の つぎ・第8章 第2幕ク�
   assert.equal(R.fights.length, 3);
   for (const f of R.fights.slice(0, 2)) for (const sp of f) assert.ok(MONSTERS_C8A[sp] || MONSTERS_C7I[sp], `EX2: ${sp} は 第8章 第1幕・第7章 第3幕の 魔物`);
   const champ = MONSTERS[monChampOf(R)];
-  assert.ok(champ?.variant && champ.noBefriend, '王者は 色ちがい');
+  assert.ok(champ?.variant && champ.noBefriend, '王者は 色違い');
   assert.ok(MONSTERS_C8A[champ.variant.base]);
   noBad(champ.name);
   // ごほうび: SS・SSS・EX と おなじ 形（色の石・限界の石・種）。装備は 入れない

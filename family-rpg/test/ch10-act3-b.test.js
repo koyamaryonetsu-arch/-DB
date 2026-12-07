@@ -84,7 +84,7 @@ const quiet = (m) => { m.actions = [{ w: 1, id: 'm_nothing' }]; };
 const big = (b) => { for (const a of b.allies) { a.hp = a.maxHp = 99999; } };
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（15-4）: フラグ・レバー・台・マップ・決まった 戦い・魔物の id・出る 表・宝箱・だいじな 物・曲・幕の 切りかえ（maps/c10c-flags.js。かりの 置き場 c10c-names-b.js は A班が 合わせる 時に 消した）', () => {
+test('名前の 約束（15-4）: フラグ・レバー・台・マップ・決まった 戦い・魔物の id・出る 表・宝箱・だいじな 物・曲・幕の 切り替え（maps/c10c-flags.js。かりの 置き場 c10c-names-b.js は A班が 合わせる 時に 消した）', () => {
   assert.deepEqual(C10C, {
     act2: 'c10_act2', start: 'c10c_start', isles2: 'c10c_isles2', colonel: 'c10c_colonel', stolen: 'c10c_stolen', trio: 'c10c_trio',
     fortIn: 'c10c_fort_in', fort2: 'c10c_fort2', algol: 'c10c_algol', noteSi: 'c10_note_si', act3: 'c10_act3',
@@ -203,7 +203,7 @@ test('スピカの ごほうび: 紫の 音（c10_note_si）で てらすの 明
 }));
 
 // ───────────── たいさ ─────────────
-test('たいさ: 3つの うき石（はじめは 自動で 分かれる）・前ぶれで 石が 1つ（HP 半分から 2つ）光る・雷は 光った 石の 人だけ・うつる（行き先を えらぶ）・ずっと 待つ（tellAll）', () => {
+test('たいさ: 3つの うき石（はじめは 自動で 分かれる）・前触れで 石が 1つ（HP 半分から 2つ）光る・雷は 光った 石の 人だけ・うつる（行き先を えらぶ）・ずっと 待つ（tellAll）', () => {
   const b = battle();
   const m = colonelOf(b);
   assert.equal(m.species, C10C_COLONEL);
@@ -212,9 +212,9 @@ test('たいさ: 3つの うき石（はじめは 自動で 分かれる）・�
   big(b);
   assert.equal(b.tellAll, true);
   assert.equal(c10cTell(b), 'colonel', 'いつも 人が えらぶのを 待つ');
-  assert.deepEqual(b.allies.map((a) => a.c10stone), [0, 1, 2, 0], 'はじめは 左・まん中・右・左');
-  assert.deepEqual(STONE_NAMES, ['左', 'まん中', '右']);
-  assert.equal(battle({ kinds: ['player'] }).allies[0].c10stone, 1, 'ひとりは まん中');
+  assert.deepEqual(b.allies.map((a) => a.c10stone), [0, 1, 2, 0], 'はじめは 左・真ん中・右・左');
+  assert.deepEqual(STONE_NAMES, ['左', '真ん中', '右']);
+  assert.equal(battle({ kinds: ['player'] }).allies[0].c10stone, 1, 'ひとりは 真ん中');
   // 前ぶれの 番: 石が 1つ 光る
   const e1 = foe(b, m);
   assert.ok(e1.c10kLit, e1.lines.join('/'));
@@ -302,7 +302,7 @@ test('たいさ: 同じ 石に 3人 いじょうで「せまい！」（与え�
   const ec = foe(b, m, BOLT);
   assert.ok(ec.c10kCrack, ec.lines.join('/'));
   assert.equal(b.c10c.stones[2].broken, 2);
-  assert.ok(b.allies.every((a) => a.c10stone === 1), 'となり（まん中）へ');
+  assert.ok(b.allies.every((a) => a.c10stone === 1), 'となり（真ん中）へ');
   assert.equal(c10cPub(m).stones[2].broken, 1);
   assert.equal(act(b, a0, { type: 'ability', id: UTSURU, choice: 2 }).c10kMove.ok, false, 'くずれた 石には うつれない');
   foe(b, m); // 休む（雷が 外れた）
@@ -322,7 +322,7 @@ test('たいさ: 同じ 石に 3人 いじょうで「せまい！」（与え�
 }));
 
 // ───────────── アルゴル ─────────────
-test('アルゴル: 3回 動く ごとに 光を 食べる（よい 効果を ぜんぶ … 食べた 数 × 4% 回復・攻撃 上がる）・やみの とばり（半分・てらすで 消える）・星の音（前ぶれ → 全体・防御で へる）・星のうたで 止まる・HP 3わりで 終わる', () => withOld(OLD10, () => {
+test('アルゴル: 3回 動く ごとに 光を 食べる（よい 効果を ぜんぶ … 食べた 数 × 4% 回復・攻撃 上がる）・やみの とばり（半分・てらすで 消える）・星の音（前触れ → 全体・防御で へる）・星のうたで 止まる・HP 3わりで 終わる', () => withOld(OLD10, () => {
   const b = battle({ boss: 'algol' });
   const m = algolOf(b);
   assert.equal(m.species, C10C_ALGOL);
@@ -498,7 +498,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知�
 });
 
 // ───────────── 品 ─────────────
-test('品: 空 6こ・とりで 6こ（★5 は 空 2つ k 2.34〜2.36・とりで 2つ k 2.36〜2.38・のこりは 素材か 道具）・ボスの 品・だいじな 物・くぼ地の 武具屋に 足す 品 4つ（k 2.24〜2.26）', () => {
+test('品: 空 6こ・とりで 6こ（★5 は 空 2つ k 2.34〜2.36・とりで 2つ k 2.36〜2.38・のこりは 素材か 道具）・ボスの 品・だいじな 物・窪地の 武具屋に 足す 品 4つ（k 2.24〜2.26）', () => {
   const gear = [...C10C_GEAR_CHESTS.isles, ...C10C_GEAR_CHESTS.fort];
   assert.equal(gear.length, 4);
   for (const [id, [item, n]] of Object.entries(C10C_TREASURE)) {
@@ -545,13 +545,13 @@ test('負けた 時の ヒント: 3つずつ（ぼんやり → はっきり）�
 });
 
 // ───────────── 絵・背景 ─────────────
-test('絵: 新しい 絵は 4つまで・5しゅは 色ちがい・ボスは 2倍の こまかさ（コマ 2・3 は しょんぼり・ひざを つく）・背景 4つ', () => {
+test('絵: 新しい 絵は 4つまで・5しゅは 色違い・ボスは 2倍の こまかさ（コマ 2・3 は しょんぼり・ひざを つく）・背景 4つ', () => {
   const fresh = C10C_MINIONS.filter((sp) => MONSTER_ART[sp] && !MONSTER_ART[sp].base && !MONSTER_ART[sp].tint);
   assert.deepEqual(fresh.sort(), [...C10C_NEW_ART].sort());
   assert.ok(fresh.length <= 4);
   for (const [sp, base] of Object.entries(C10C_RECOLOR_BASE)) {
     assert.ok(MONSTER_ART[base], base);
-    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色ちがい`);
+    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色違い`);
     assert.deepEqual(MONSTER_ART[sp].size, MONSTER_ART[base].size);
     assert.equal(MONSTERS[sp].race, MONSTERS[base].race, `${sp}: もとと おなじ 系統`);
   }
@@ -598,7 +598,7 @@ test('もとの 作品の 名前・しるし・決まり文句を 使わない�
   assert.equal(MONSTERS[C10C_COLONEL].name, 'たいさムスカリ');
   assert.equal(MONSTERS[C10C_ALGOL].name, 'アルゴル');
   // 見た目は 設計の とおり（むらさきの 軍服・丸い ゴーグル・花の しるしの ぼうし・雷の 石ばん ／ 銀の かみ・こい 色の マント・ひたいの 灰色の 星）
-  for (const w of ['むらさきの軍服', '丸いゴーグル', '花のしるし', '石ばん']) assert.ok(MONSTERS[C10C_COLONEL].desc.includes(w), w);
+  for (const w of ['むらさきの軍服', '丸いゴーグル', '花のしるし', '石板']) assert.ok(MONSTERS[C10C_COLONEL].desc.includes(w), w);
   for (const w of ['銀のかみ', 'マント', '灰色の星']) assert.ok(MONSTERS[C10C_ALGOL].desc.includes(w), w);
 });
 
@@ -613,7 +613,7 @@ test('がめん: 画面の 上の まど・うき石の まど（3つの 石と 
   assert.ok(c10cHtml({ ...col, dazzle: 1 }).html.includes('まぶしい'));
   const st = stonesHtml(col, allies, 'a0');
   assert.equal((st.match(/class="st/g) || []).length, 3, '3つの 石');
-  assert.ok(st.includes('左の石') && st.includes('まん中の石') && st.includes('右の石'));
+  assert.ok(st.includes('左の石') && st.includes('真ん中の石') && st.includes('右の石'));
   assert.ok(st.includes('class="st lit"') && st.includes('光っている'), '光る 石が わかる');
   assert.ok(st.includes('タロウ') && st.includes('ハナ') && st.includes('ジロウ'), 'だれが どこ');
   assert.ok(st.includes('くずれた') && st.includes('ひび'));

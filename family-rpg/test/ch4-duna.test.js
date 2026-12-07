@@ -129,7 +129,7 @@ test('砂クジラ: もぐっている 間も ほかの 敵（砂ザメ）は �
   }
 });
 
-test('砂クジラ: ゲージが たまると「砂がもり上がった…！」（前ぶれ）→ つぎの 番に 出てきて 大ジャンプ（みんなに 大きい。防御で 半分）', () => {
+test('砂クジラ: ゲージが たまると「砂がもり上がった…！」（前触れ）→ つぎの 番に 出てきて 大ジャンプ（みんなに 大きい。防御で 半分）', () => {
   const { b, whale } = whaleBattle(7);
   dive(b, whale);
   // まだ 前ぶれは ない
@@ -142,7 +142,7 @@ test('砂クジラ: ゲージが たまると「砂がもり上がった…！�
   b.advance(1);
   const evs = b.flush();
   const warn = evs.find((e) => e.t === 'msg' && e.lines?.some((l) => l.includes('砂がもり上がった')));
-  assert.ok(warn, '前ぶれの ことば');
+  assert.ok(warn, '前触れの ことば');
   assert.equal(warn.fx.type, 'burrowRise');
   assert.ok(warn.warn && warn.dur > 0 && b.lock > 0);
   assert.equal(warn.upd[0].burrow, 2, 'がめんへ: 砂が もり上がった');
@@ -208,7 +208,7 @@ test('砂クジラの データ: Lv37・2回行動・おそい。雷・氷が �
   assert.deepEqual(enc.group, [['sand_whale', 1, 1]]);
 });
 
-test('オートの 仲間: ねらえる 敵が いなければ 身を 守る。知っている 人（b.knowsBurrow）は とび出す 前に 身を 守り、知らない 人（b.ignoreBurrow）は 空ぶり', () => {
+test('オートの 仲間: ねらえる 敵が いなければ 身を 守る。知っている 人（b.knowsBurrow）は 飛び出す 前に 身を 守り、知らない 人（b.ignoreBurrow）は 空振り', () => {
   const { b, whale } = whaleBattle(11);
   const [w] = b.allies;
   dive(b, whale);
@@ -227,10 +227,10 @@ test('オートの 仲間: ねらえる 敵が いなければ 身を 守る。�
   const early = decideAlly(b2.b, w2);
   assert.notEqual(early.type, 'defend');
   b2.whale.burrow.warned = true;
-  assert.equal(decideAlly(b2.b, w2).type, 'defend', '前ぶれの あとは 身を 守る');
+  assert.equal(decideAlly(b2.b, w2).type, 'defend', '前触れの あとは 身を 守る');
   b2.whale.burrow.warned = false;
   b2.whale.atb = 99;
-  assert.equal(decideAlly(b2.b, w2).type, 'defend', 'つぎの 自分の 番より 先に とび出す');
+  assert.equal(decideAlly(b2.b, w2).type, 'defend', 'つぎの 自分の 番より 先に 飛び出す');
 });
 
 test('シミュレーション（tools/sim.js ch4whale）: サラを 入れた 5人。知っている 人の ほうが 勝ちやすい', () => {
@@ -291,7 +291,7 @@ test('すすみぐあい: c4_letter → c4_duna → c4_sara →（c4_castle_gate
   assert.ok(mark(C4_OBJ.castlegate, 'sand_castle1').length, '2階への かいだん');
   assert.ok(mark(C4_OBJ.ship, 'duna').some((m) => m.x === Math.floor(DUNA_POS.ship.x)), 'すなかぜ号');
   assert.ok(mark(C4_OBJ.ship, 'sand_sea').some((m) => m.x === SANDSEA_POS.nest.x && m.y === SANDSEA_POS.nest.y), 'クジラのねどこ');
-  assert.ok(mark(C4_OBJ.ship, 'south').length, '南の砂ばくからも 道しるべ');
+  assert.ok(mark(C4_OBJ.ship, 'south').length, '南の砂漠からも 道しるべ');
   // だいじなもの・パーティー全員で 見る だいほん
   assert.equal(ITEMS.ship_rudder.type, 'key');
   for (const id of ['c4_duna_arrive', 'c4_barga', 'c4_castle_plate', 'c4_rudder_event', 'c4_sand_ship', 'c4_whale_event', 'c4_d_lookout']) assert.ok(STORY_SCRIPTS.has(id), id);
@@ -377,7 +377,7 @@ test('マップ: 谷の 門（c4_duna）→ ドゥナの 谷 → 町。東の �
   assert.ok(d0(DUNA_POS.gate.x, DUNA_POS.gate.y), '町の 北の 門');
   assert.ok(d0(DUNA_POS.barga.x, DUNA_POS.barga.y + 2), 'バルガの 机の 前');
   assert.ok(d0(Math.floor(DUNA_POS.ship.x), Math.floor(DUNA_POS.ship.y) - 1), 'さんばしの 先');
-  assert.ok(M.warps.some((w) => w.to.map === 'south' && w.y === 0), '谷を 上ると 南の砂ばくへ');
+  assert.ok(M.warps.some((w) => w.to.map === 'south' && w.y === 0), '谷を 上ると 南の砂漠へ');
   // 東の 門（サラが 仲間に なるまで カギ）・砂の古城の 入り口
   for (const g of DUNA_EAST_GATE) {
     assert.equal(effectiveTile(M, g.x, g.y, (fl) => post.includes(fl)), T.LOCKED_DOOR);
@@ -399,7 +399,7 @@ test('マップ: 谷の 門（c4_duna）→ ドゥナの 谷 → 町。東の �
   assert.ok(!isBlocked(M, Math.floor(wd.x), Math.floor(wd.y), () => false) && d0(Math.floor(wd.x), Math.floor(wd.y)));
 });
 
-test('マップ: 砂の古城（1階の 2つの 石の 板で 鉄の こうしが 開く → 2階の たからべや）と 砂の海（すなかぜ号。まん中に ねどこの 砂の うず）', () => {
+test('マップ: 砂の古城（1階の 2つの 石の 板で 鉄の こうしが 開く → 2階の たからべや）と 砂の海（すなかぜ号。真ん中に ねどこの 砂の うず）', () => {
   const C1 = MAPS.sand_castle1, C2 = MAPS.sand_castle2, SEA = MAPS.sand_sea;
   assert.equal(C1.kind, 'dungeon');
   assert.equal(C1.theme, 'castle');
@@ -498,7 +498,7 @@ test('2つの 石の 板（ひとり）: サラが もう1つを ふんでくれ
     step(bot, px, py);
     await bot.settle();
     assert.ok(c.flags[CASTLE_GATE_FLAG]);
-    assert.ok(said(bot, 'ガルドが、反対がわの石の板に乗った', from));
+    assert.ok(said(bot, 'ガルドが、反対側の石の板に乗った', from));
   }
   // だれも いない
   {
@@ -737,7 +737,7 @@ test('絵と 音: 砂ザメ・古城のよろい・砂クジラの え（砂ザ�
   assert.notEqual(paintTile(T.SAND_SEA, 1, 0, 1).px.join(), paintTile(T.SAND_SEA, 1, 0, 0).px.join(), '岸');
   const r = prepareMap(MAPS.sand_sea);
   const N = SANDSEA_POS.nest;
-  assert.equal(r.variant[N.y * MAPS.sand_sea.w + N.x], 0x88, 'うずの まん中');
+  assert.equal(r.variant[N.y * MAPS.sand_sea.w + N.x], 0x88, 'うずの 真ん中');
   for (const id of DUNA_MAPS) {
     const m = MAPS[id];
     const ids = new Set(m.tiles);

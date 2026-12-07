@@ -122,7 +122,7 @@ test('馬車: パーティー ⇄ 馬車 ⇄ 酒場（装備・ならび・い�
   assert.deepEqual(c.partyKeys, ['npc_mina', 'npc_poporo', 'npc_tina']);
   assert.equal(setPartyOrder(world, bot.s, ['npc_mina', 'self', 'npc_poporo', 'npc_tina']).ok, true);
   bot.send({ t: 'menu', action: 'wagon', op: 'out', key: 'npc_gard' });
-  assert.equal(bot.msgs.filter((m) => m.t === 'menuRes').pop().ok, false, 'いっぱいの ときは 入れかわる 人が いる');
+  assert.equal(bot.msgs.filter((m) => m.t === 'menuRes').pop().ok, false, 'いっぱいの ときは 入れ替わる 人が いる');
   bot.send({ t: 'menu', action: 'wagon', op: 'out', key: 'npc_gard', with: 'npc_poporo' });
   assert.deepEqual(c.partyKeys, ['npc_mina', 'npc_gard', 'npc_tina'], 'ポポロの 場所に ガルド');
   assert.deepEqual(c.wagonKeys, ['npc_poporo', 'npc_rin'], 'ポポロは 馬車の ガルドの 席へ');
@@ -152,13 +152,13 @@ test('馬車: パーティー ⇄ 馬車 ⇄ 酒場（装備・ならび・い�
   assert.equal(full.ok, false);
   assert.ok(full.full);
   bot.send({ t: 'svc', kind: 'tavern', action: 'toWagon', key: mons[2], swap: 'npc_poporo' });
-  assert.ok(c.wagonKeys.includes(mons[2]) && !c.wagonKeys.includes('npc_poporo'), '入れかわって 酒場へ');
+  assert.ok(c.wagonKeys.includes(mons[2]) && !c.wagonKeys.includes('npc_poporo'), '入れ替わって 酒場へ');
   // 別れた モンスターは 馬車からも いなくなる
   bot.send({ t: 'svc', kind: 'tavern', action: 'release', key: mons[2] });
   assert.ok(!c.wagonKeys.includes(mons[2]));
 });
 
-test('馬車: 洞窟の 中では 乗りかえられない', { timeout: 60000 }, async () => {
+test('馬車: 洞窟の 中では 乗り換えられない', { timeout: 60000 }, async () => {
   const { bot, c } = await withWagon(22);
   assert.equal(wagonHere('overworld'), true);
   assert.equal(wagonHere('sea'), true);
@@ -254,13 +254,13 @@ test('馬車: たたかいの「いれかえ」（番を 使う・死んだ 仲�
   assert.equal(rinA.slot, gardA.slot, 'おなじ 場所に 入る');
   assert.equal(b.allies.length, 4);
   assert.equal(c.companions.find((e) => e.key === 'npc_gard').char.hp, 0, 'HPは もどる');
-  assert.deepEqual(c.partyKeys, ['npc_rin', 'npc_mina', 'npc_poporo'], 'パーティーと 馬車が 入れかわる');
+  assert.deepEqual(c.partyKeys, ['npc_rin', 'npc_mina', 'npc_poporo'], 'パーティーと 馬車が 入れ替わる');
   assert.deepEqual(c.wagonKeys, ['npc_gard', 'npc_tina']);
   await tickN(world, 1);
   const ev = bot.msgs.filter((m) => m.t === 'battleEv').flatMap((m) => m.evs).find((e) => e.swap);
   assert.ok(ev, 'いれかえの できごと');
   assert.ok(ev.lines.includes('リンが馬車から飛び出した！'));
-  assert.ok(ev.lines.includes('ガルドは馬車に運びこまれた。'));
+  assert.ok(ev.lines.includes('ガルドは馬車に運び込まれた。'));
   // 死んでいる 人は 馬車から 出られない
   assert.ok(await readyUp(world, ctx, me));
   n = rej();
@@ -427,7 +427,7 @@ test('馬車: つなぎなおしても いれかえた 戦いが つづく（う
   assert.deepEqual(pc.wagonKeys, ['npc_rin']);
 });
 
-test('馬車: セーブ・引っこしコード・データ合わせで 馬車の 仲間を ととのえる', () => {
+test('馬車: セーブ・引っ越しコード・データ合わせで 馬車の 仲間を ととのえる', () => {
   // cleanWagon
   const c = {
     id: 'me', wagon: true, partyKeys: ['a'], wagonKeys: ['a', 'b', 'b', 'gone', 'fam:me', 'fam:x', 'c', 'd', 'e', 'f', 7],

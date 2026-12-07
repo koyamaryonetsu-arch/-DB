@@ -139,7 +139,7 @@ test('G13: ふんばる（緑の1UPキノコ）… たおれる ダメージで 
   assert.ok(!foe.alive, '敵は 持たない');
 });
 
-test('G13: 死の 秘宝 … 1人で 3つ（武器・よろい・アクセ）つけると ふんばる。2つでは ふんばらない。3つ 持つと しょう号', () => {
+test('G13: 死の 秘宝 … 1人で 3つ（武器・よろい・アクセ）つけると ふんばる。2つでは ふんばらない。3つ 持つと 称号', () => {
   assert.deepEqual(GEAR_SETS.deathly_hallows.items, DEATHLY_HALLOWS);
   for (const id of DEATHLY_HALLOWS) assert.equal(ITEMS[id].set, 'deathly_hallows', id);
   assert.deepEqual(DEATHLY_HALLOWS.map((id) => ITEMS[id].type), ['weapon', 'armor', 'acc'], '部位が かぶらない');
@@ -173,7 +173,7 @@ test('G13: 死の 秘宝 … 1人で 3つ（武器・よろい・アクセ）つ
   assert.ok(setTitles(d).some((t) => t.title === '死の秘宝の主'));
 });
 
-test('G13: ホグワーツの 4つの 品 … 2つ・4つで しょう号', () => {
+test('G13: ホグワーツの 4つの 品 … 2つ・4つで 称号', () => {
   assert.deepEqual(GEAR_SETS.hogwarts4.items, HOGWARTS4);
   for (const id of HOGWARTS4) assert.equal(ITEMS[id].set, 'hogwarts4', id);
   const c = hero();
@@ -358,7 +358,7 @@ test('G13: 試練の ごほうび（ハリーポッター → ひいらぎのつ
 });
 
 // ───────────── セーブと 引っこし ─────────────
-test('G13: セーブと 引っこしコード（ライバル・品・死の 秘宝）', () => {
+test('G13: セーブと 引っ越しコード（ライバル・品・死の 秘宝）', () => {
   const c = hero('harry');
   c.rivals = { hp_voldemort: 1, mr_gbowser: 1 };
   for (const id of ['r88_hp_yew', 'r88_mr_grand', 'r88_mr_1up', ...HOGWARTS4]) addItem(c, id, 1);

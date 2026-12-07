@@ -39,7 +39,7 @@ const SIG_NAMES = { ryumajin: '竜魔の大波動', neo_queen: 'よみがえる�
 const BOY = { body: 0 }, GIRL = { body: 1 };
 const boy = { job: 'neo_queen', look: BOY }, girl = { job: 'neo_queen', look: GIRL };
 // 小学校で 習わない 字（ひらがなに した）
-const BAD = /[双祈浄輝翼晶跡奇咆哮]/;
+const BAD = { test: (s) => checkText(s).some((p) => p.kind === 'mix' || p.kind === 'hard') };
 const SCOPE = { enemy: /敵1体/, enemies: /敵全体/, allies: /仲間全員/, self: /自分/, deadAlly: /仲間1人/ };
 const partsOf = (e) => (e.type === 'multi' ? e.parts : [e]);
 const lines = (e) => partsOf(e).flatMap((p) => [p.msg, p.failMsg]).filter(Boolean);
@@ -216,7 +216,7 @@ test('第40回の 技は ぜんぶ たたかいで 使えて、攻撃技は ダ�
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第40回の ひらめき技: 2つの 職業に 2つずつ・データ・文字・その 職業の 技を 使いこむと ひらめく', () => {
+test('第40回の ひらめき技: 2つの 職業に 2つずつ・データ・文字・その 職業の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R40_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R40).sort(), [...ids].sort());
   for (const j of NEW) assert.equal(ids.filter((id) => HIRA_R40_ABILITIES[id].job === j).length, 2, j);
@@ -270,7 +270,7 @@ test('第40回の ひらめき技: 2つの 職業に 2つずつ・データ・�
 });
 
 // ───────────── 合体技・職業の試練・転職の ひとこと ─────────────
-test('第40回の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（まぼろしの 倍率・師しょうの ことば）・転職の ひとこと', () => {
+test('第40回の 職業: タグで 合体技に 入れる（3つ いじょう）・職業の試練（まぼろしの 倍率・師匠の ことば）・転職の ひとこと', () => {
   for (const j of NEW) {
     assert.ok(JOBS[j].tags.length >= 2 && JOBS[j].tags.length <= 4, j);
     const n = Object.values(DUAL_TECHS).filter((t) => t.need.some((list) => !ANY_GROUPS.has(list) && groupJobs(list).has(j))).length;
@@ -294,7 +294,7 @@ test('第40回の 職業: タグで 合体技に 入れる（3つ いじょう�
   assert.equal(trialWords('neo_queen', boy), TRIAL_WORDS_MASC.neo_queen);
   assert.ok(jobDoneText('ユウ', 'キング・エンディミオン', [], 'neo_queen', true).endsWith(JOB_SAY_MASC.neo_queen));
   textOk(JOB_SAY_MASC.neo_queen, 'masc');
-  assert.equal(masterName('neo_queen', boy), 'キング・エンディミオンの師しょう');
+  assert.equal(masterName('neo_queen', boy), 'キング・エンディミオンの師匠');
 });
 
 // ───────────── 男の子の ネオ・クイーン・セレニティ ─────────────
@@ -365,7 +365,7 @@ test('第40回の 絵: 2つの 職業（男女・4方向・はみ出さない・
   // ネオ・クイーン・セレニティ（女の子）: 足もとまでの 白い ドレス・銀の おだんご・三日月・はね・つえ
   const Q = outfitOf(Lk, 'neo_queen', 'cloth', true);
   assert.equal(Q.kind, 'dress');
-  assert.ok(Q.skirt.y1 >= 39, '足もとまでの ドレス');
+  assert.ok(Q.skirt.y1 >= 39, '足元までの ドレス');
   assert.ok(Q.wings && Q.body.crescent40 && Q.body.prop === 'scepter40');
   assert.equal(Q.body.hair, 'moon33');
   assert.equal(jobBody('neo_queen'), R40_BODY.neo_queen);

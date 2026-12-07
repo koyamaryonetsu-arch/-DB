@@ -97,11 +97,11 @@ test('第101回 F: 7曲（約束の id）が 区切りで 書いて あり、ゲ
     assert.ok(!/\s/.test(TRACK_NAMES[id]), `${id}: スペース なし`);
     assert.ok(Number.isFinite(TRACK_TRIM[id]) && Math.abs(TRACK_TRIM[id]) <= 3, `${id}: 大きさの そろえ ${TRACK_TRIM[id]}`);
     // ボスの 名前・もとの お話・ボスの しかけ・この 幕で 言わない ことは 出さない
-    assert.ok(!/ピーター|パン|フック|ワニ|わに|サメ|さめ|ザメ|船長|せんちょう|海ぞく|かいぞく|チクタク|チク・タク|時計|とけい|けもの|かがやき|使い|アルゴル|少年|女王|月の都|ソリトゥス|ヨイ|門|8つ|八つ|やっつ/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
+    assert.ok(!/ピーター|パン|フック|ワニ|わに|サメ|さめ|ザメ|船長|せんちょう|海賊|かいぞく|チクタク|チク・タク|時計|とけい|けもの|かがやき|使い|アルゴル|少年|女王|月の都|ソリトゥス|ヨイ|門|8つ|八つ|やっつ/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
     assert.ok(tr.night && !Object.keys(tr.night).length, `${id}: 夜の 楽器の かえは しない`);
   }
-  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: くり返す`);
-  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: くり返さない`);
+  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
+  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: 繰り返さない`);
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
   assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c11a.js')), '漢字の しらべに 入って いる');
 });
@@ -338,7 +338,7 @@ test('第101回 F: 画面の conStage を 読む・その 曲の 時だけ 強�
   assert.equal(boss({ conStage: 0 }), 0);
 });
 
-test('第101回 F: とまり木のランプは 3拍子の 小さな ワルツ・長調・ランプの ベルは ときどき', () => {
+test('第101回 F: 止まり木のランプは 3拍子の 小さな ワルツ・長調・ランプの ベルは ときどき', () => {
   const tr = _TRACKS.c11a_perch;
   const c = compileTrack(tr);
   assert.equal(c.bar, 12);
@@ -412,7 +412,7 @@ test('第101回 F: 空へこぎ出せは 7つの 音で 動き出し、スピカ
   assert.equal(Math.round(midiOf(lastPad.f)) % 12 === 3 || Math.round(midiOf(lastPad.f)) % 12 === 7 || Math.round(midiOf(lastPad.f)) % 12 === 10, true);
 });
 
-test('第101回 F: またたく三つの星は 3つの 音を くり返す（強い 拍は 休み）・3つの 星の ふし', () => {
+test('第101回 F: またたく三つの星は 3つの 音を 繰り返す（強い 拍は 休み）・3つの 星の ふし', () => {
   const tr = _TRACKS.c11a_beast;
   const c = compileTrack(tr);
   const bell = c.parts.findIndex((p) => p.inst === 'bell');

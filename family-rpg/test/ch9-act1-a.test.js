@@ -55,7 +55,7 @@ test('名前の 約束: マップ 6まい・タイル 407〜・宝箱の id・�
     assert.ok(isPart3Map(id, m), `${id} は 第3部の マップ`);
   }
   assert.equal(MAPS.c9a_forest.name, '星ふるえの森');
-  assert.equal(MAPS.c9a_crater.name, 'ながれ星のくぼ地');
+  assert.equal(MAPS.c9a_crater.name, '流れ星の窪地');
   for (let n = 1; n <= 4; n++) assert.equal(MAPS[`c9a_b${n}`].name, `星の石の地下道　地下${n}階`);
   // タイル（407 から。とって おいた 407〜426 の 中・かさならない）
   const ids = Object.entries(T).filter(([k]) => k.startsWith('C9A_')).map(([, v]) => v).sort((a, b) => a - b);
@@ -93,7 +93,7 @@ test('名前の 約束: マップ 6まい・タイル 407〜・宝箱の id・�
   for (const n of [1, 2, 3, 4]) {
     const m = MAPS[`c9a_b${n}`];
     assert.deepEqual(Object.keys(m.spawnCounts), [C9A_TABLE[`b${n}`]], `地下${n}階`);
-    assert.ok(!m.tableFor, 'かりの 表の 入れかえは ない');
+    assert.ok(!m.tableFor, 'かりの 表の 入れ替えは ない');
   }
   assert.equal(MAPS.c9a_forest.tableFor, undefined);
   // 地下4階の ためしの 間（とびらの 先）は 魔物が 出ない
@@ -156,7 +156,7 @@ test('第1章を 遊んで いる 人の 世界地図は かわらない（道�
 });
 
 // ───────────── 光の輪（計算）─────────────
-test('光の輪: こけを ふむと 光る・みなもとに つながると ずっと・つながらない こけは 24歩で 消える・水しょうと とびら', () => {
+test('光の輪: こけを ふむと 光る・みなもとに つながると ずっと・つながらない こけは 24歩で 消える・水晶と とびら', () => {
   const info = MAPS.c9a_b1.c9a;
   const P = cavePos(1);
   const k = (x, y) => y * info.w + x;
@@ -238,12 +238,12 @@ test('星の石の地下道: どの 階も ひとりで 入口から 出口へ�
   assert.ok(!run(10), '10歩で 消える なら つながらない（もどれば また 光る）');
 });
 
-test('星ふるえの森: 入口から くぼ地への 出口まで 歩ける・たおれた 木で 前の 道は ふさがる・かけらと 宝箱に とどく', () => {
+test('星ふるえの森: 入口から 窪地への 出口まで 歩ける・たおれた 木で 前の 道は ふさがる・かけらと 宝箱に とどく', () => {
   const m = MAPS.c9a_forest;
   const P = FOREST_POS9A;
   const has = () => false;
   const path = pathTo(m, P.arrive.x, P.arrive.y, P.north.x, P.north.y, has);
-  assert.ok(path, 'くぼ地への 出口へ');
+  assert.ok(path, '窪地への 出口へ');
   for (const s of P.shards) assert.ok(pathTo(m, P.arrive.x, P.arrive.y, s.x, s.y, has), `かけら ${s.x},${s.y}`);
   for (const c of P.chests) assert.ok(D4.some(([dx, dy]) => pathTo(m, P.arrive.x, P.arrive.y, c.x + dx, c.y + dy, has)), `宝箱 ${c.x},${c.y}`);
   // たおれた 木を のぞくと もっと 近い（前の 道は ふさがって いる）
@@ -324,7 +324,7 @@ test('目標・行き先・仲間の ひとこと・しおり（第3部 第1章 
   assert.equal(of(...UPTO('c9_fork')), C9A_OBJ.fork);
   // 第91回: 第2幕が 開いた（PART3_ACT2_OPEN）。第1幕 クリアの 目標は 第2幕の はじまりに。前の「第2幕へ（続きはアップデートで！）」は なおる 文
   assert.equal(of(...UPTO('c9_act1')), act1ClearObjective());
-  assert.equal(act1ClearObjective(), 'ながれ星のくぼ地で、星の音さを鳴らしてみよう');
+  assert.equal(act1ClearObjective(), '流れ星の窪地で、星の音さを鳴らしてみよう');
   assert.ok(/アップデート/.test(C9A_OBJ.act1) && C9A_OBJ.act1.includes('第3部'));
   // 地図の しるし（したくの 間は 星の花・ちょうちん・子ども。すんだ 物は 出ない）
   const c = { flags: flagsOf(...P2, C9A.festival, C9A_PREP_ASK, C9A_LAMPS[0]), objective: C9A_OBJ.ask };
@@ -370,7 +370,7 @@ test('祭りの したく: 3つは どの じゅんでも・3つ そろうと �
 });
 
 // ───────────── 通し（第2部を クリアした セーブから c9_act1 まで）─────────────
-test('通し: 第2部を クリアした セーブから 1年ぶりの 朝・したく・夜・森・くぼ地・階段・地下道 4階・ためし・星の音さ・職人まで', { timeout: 300000 }, async () => {
+test('通し: 第2部を クリアした セーブから 1年ぶりの 朝・したく・夜・森・窪地・階段・地下道 4階・ためし・星の音さ・職人まで', { timeout: 300000 }, async () => {
   const { world, bot, c } = await setup(9101);
   const fought = [];
   // 1 村に 入ると ルカ
@@ -599,7 +599,7 @@ test('ひみつの 部屋: 先生の 流れ（地下2階の 黒板の とびら�
 });
 
 // ───────────── 負けた 時・とちゅうで 切れた 時 ─────────────
-test('負けた 時: 3人組は くぼ地の 手前から・ためしは とびらの 前から やり直せる（ヒントは ノクト）', async () => {
+test('負けた 時: 3人組は 窪地の 手前から・ためしは とびらの 前から やり直せる（ヒントは ノクト）', async () => {
   const { world, bot, c } = await setup(9404, 'c9_trio', [C9A_FOREST_IN]);
   delete c.flags[C9A.trio];
   delete c.flags[C9A.child];
@@ -614,7 +614,7 @@ test('負けた 時: 3人組は くぼ地の 手前から・ためしは とび�
   if (BOSS_HINTS.c9a_trio) assert.equal(c.bossLoss?.c9a_trio, 1);
   const has = (f) => !!c.flags[f];
   const d = retrySpot('c9a_trio', bot.s.map, has);
-  assert.ok(d && d.map === C9A_MAP.crater && d.y > C.scene.y + C.scene.h - 1, 'くぼ地の 手前');
+  assert.ok(d && d.map === C9A_MAP.crater && d.y > C.scene.y + C.scene.h - 1, '窪地の 手前');
   // もう一度: 星の子の 場面は とばして 3人組だけ
   const again = JSON.stringify(SCRIPTS.c9a_child_event(ctx(c.flags)));
   assert.ok(again.includes('c9a_trio') && !again.includes('光る子ども'));

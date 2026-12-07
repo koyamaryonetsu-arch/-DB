@@ -293,14 +293,14 @@ test('第70回: 酒場の 画面（作れる魔物から選ぶ・ランクが下
 });
 
 // 第71回: 作れる 魔物の 絵（家族の ねがい「名前だけじゃなく、イラストも 見せて」）
-test('第71回: さがし表の 絵: 子は 絵（見た ことが ない 子は かげ）・親は 色ちがいの 色も', async () => {
+test('第71回: さがし表の 絵: 子は 絵（見た ことが ない 子は かげ）・親は 色違いの 色も', async () => {
   assert.deepEqual(kidArt({ sp: 'wolf', unseen: false }), { mon: 'wolf', hidden: false });
   assert.deepEqual(kidArt({ sp: 'wolf', unseen: true }), { mon: 'wolf', hidden: true }, '図鑑に ない 子は かげ（いつもの きまり）');
   assert.equal(kidArt(null), null);
   assert.equal(parentArt({ name: '？' }), null, 'しゅぞくが わからない 親は 絵なし');
   assert.equal(parentArt({ species: 'wolf' }).mon, 'wolf');
   const col = parentArt({ species: 'wolf', color: 'gold' });
-  assert.equal(col.mon, colorMon('wolf', 'gold'), '色ちがいの 親は その 色で');
+  assert.equal(col.mon, colorMon('wolf', 'gold'), '色違いの 親は その 色で');
   assert.notEqual(col.mon, 'wolf');
   // サーバーの へんじの 親には しゅぞくと 色が ある（絵を 出せる）・子の 一覧には sp と unseen
   const { bot, c } = await solo(71);
@@ -312,7 +312,7 @@ test('第71回: さがし表の 絵: 子は 絵（見た ことが ない 子は
   for (const k of f.kids) assert.ok(MONSTERS[kidArt(k).mon], `${k.sp} の 絵`);
   const ps = Object.values(f.parents);
   for (const p of ps) assert.ok(MONSTERS[parentArt(p)?.mon], `${p.name} の 絵`);
-  assert.ok(ps.some((p) => p.color === 'gold' && parentArt(p).mon === colorMon('pururin', 'gold')), '色ちがいの 親');
+  assert.ok(ps.some((p) => p.color === 'gold' && parentArt(p).mon === colorMon('pururin', 'gold')), '色違いの 親');
   // 画面: 子の 行は 大きめの 絵（find-kid）・組の 行は 親の 絵（pface）・みほんは 大きく（find-pv）
   const src = readFileSync(new URL('../public/js/client/ui/services.js', import.meta.url), 'utf8');
   assert.match(src, /face: artFace\(kidArt\(k\)\), value: `kid:\$\{k\.sp\}`, cls: 'find-kid'/);

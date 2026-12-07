@@ -114,7 +114,7 @@ test('鉄道の 職業: たたかいでの 効き目（警笛・がんじょう�
   b.allies[1].atb = 0;
   ev = act(b, { type: 'ability', id: 'kq_daiya' });
   assert.ok(b.allies[1].atb >= 50 || b.allies[1].ready, `なかまの ゲージ ${b.allies[1].atb}`);
-  assert.ok(ev.lines.some((l) => l.includes('おくれを取りもどした')));
+  assert.ok(ev.lines.some((l) => l.includes('おくれを取り戻した')));
   // 赤い快特: 敵全体に ダメージ
   ({ b } = setup('keikyu_driver', ['rockman', 'skeleton']));
   for (const e of b.enemies) e.hp = e.maxHp = 99999;
@@ -129,7 +129,7 @@ test('鉄道の 職業: 連携技に まざる（鉄道員の技・守りの技�
   assert.ok(ids(dualOptions(driver, [papa], weaponOk)).includes('dt_tsukin_rush'), '通勤ラッシュ');
 });
 
-test('鉄道の 職業: 主人公の え（白い 手ぶくろ・京急は 赤い ぼうしの おび。はみ出さず、それぞれ ちがう）', () => {
+test('鉄道の 職業: 主人公の え（白い 手袋・京急は 赤い ぼうしの おび。はみ出さず、それぞれ ちがう）', () => {
   for (const job of RAIL) {
     for (const body of [0, 1]) {
       for (const dir of DIRS) {

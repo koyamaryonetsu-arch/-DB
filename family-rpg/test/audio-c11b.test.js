@@ -105,8 +105,8 @@ test('第102回 F: 7曲（約束の id）が 区切りで 書いて あり、ゲ
     assert.ok(!/オボロ|おぼろ|朧|かぐや|竹|たけ|姫|ひめ|女王|じょおう|王女|むすめ|娘|わすれ|忘|むかえ|迎|天人|てんにん|衣|ころも|はかり|ながされ|流され|使い|番人|ばんにん|アルゴル|少年|ソリトゥス|カイ|ミラーレ|鏡|8つ|八つ|やっつ|足りない|たりない|ない$/.test(TRACK_NAMES[id]), `${id}: ネタバレ ${TRACK_NAMES[id]}`);
     assert.ok(tr.night && !Object.keys(tr.night).length, `${id}: 夜の 楽器の かえは しない`);
   }
-  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: くり返す`);
-  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: くり返さない`);
+  for (const id of LOOPED) assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
+  for (const id of ONCE) assert.equal(_TRACKS[id].once, true, `${id}: 繰り返さない`);
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が かさならない');
   assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c11b.js')), '漢字の しらべに 入って いる');
 });
@@ -233,7 +233,7 @@ test('第102回 F: 強拍で ぶつからない・にごらない（0こ）', ()
   }
 });
 
-test('第102回 F: おもて通りは 上品で きっちり（琴の ような はじく 音・笙の ような のばし・リムは 2拍めと 4拍め・長調）', () => {
+test('第102回 F: 表通りは 上品で きっちり（琴の ような はじく 音・笙の ような のばし・リムは 2拍めと 4拍め・長調）', () => {
   const tr = _TRACKS.c11b_front;
   const c = compileTrack(tr);
   assert.equal(c.parts[0].inst, 'pluck', '琴の ような ふし');
@@ -255,7 +255,7 @@ test('第102回 F: おもて通りは 上品で きっちり（琴の ような 
   assert.equal(pcOf(notesOf(c.segs.A.parts[0])[0]), 2, 'レから');
 });
 
-test('第102回 F: うら通りは おもての ふしを 鏡で うら返した 形（上がり下がりが 逆・長さは 同じ・ニ長調 → ロ短調・和音も 鏡）', () => {
+test('第102回 F: 裏通りは おもての ふしを 鏡で うら返した 形（上がり下がりが 逆・長さは 同じ・ニ長調 → ロ短調・和音も 鏡）', () => {
   const front = compileTrack(_TRACKS.c11b_front);
   const back = compileTrack(_TRACKS.c11b_back);
   assert.equal(MIRROR_SUM % 12, 8, '鏡の 中心は ミ（と シb）');
@@ -458,7 +458,7 @@ test('第102回 F: ひかってかげっては 4小節ごとに 明るい（イ�
     assert.ok(avg(mel.filter((e) => e.t < 64)) > avg(mel.filter((e) => e.t >= 64)) + 2, `${nm}: 明るい 方が 高い`);
     // かわる 前の 小節は フィル（前ぶれ。16分か タム）
     const dr = timeline(s.parts[c.parts.findIndex((p) => p.drums)]);
-    for (const b0 of [48, 112]) assert.ok(dr.some((e) => e.t >= b0 && e.t < b0 + 16 && ['t', 'th', 'tl'].includes(e.drum)), `${nm} ${b0}: 前ぶれ`);
+    for (const b0 of [48, 112]) assert.ok(dr.some((e) => e.t >= b0 && e.t < b0 + 16 && ['t', 'th', 'tl'].includes(e.drum)), `${nm} ${b0}: 前触れ`);
   }
   assert.equal(blocks, 8);
   // きびきび: 速い・ピンチは 16分

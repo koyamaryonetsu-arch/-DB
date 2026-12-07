@@ -126,7 +126,7 @@ test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・
 
 // ───────────── 第2部を クリアした セーブ ─────────────
 test('第2部を クリアした セーブ: 目標は 第3部の はじまりに（PART3_OPEN。第90回 A・B を 合わせた 時）・前の 文は なおる', () => {
-  assert.equal(PART3_OPEN, true, '第1幕が できたので 入れかえた');
+  assert.equal(PART3_OPEN, true, '第1幕が できたので 入れ替えた');
   assert.equal(PART2_END_OBJ, P2_END);
   assert.equal(C8R_OBJ.solitus, C9_OBJ.start);
   assert.equal(OLD_C8_OBJ.solitus, P2_END, '前の 版の 文に 回した');
@@ -154,7 +154,7 @@ test('第2部を クリアした セーブ: 目標は 第3部の はじまりに
   for (const [, t] of CH9_PROGRESS) assert.ok(KNOWN_OBJECTIVES.has(t) && CH9_OBJECTIVE_TARGETS[t] && CH9_OBJECTIVE_TALK[t], t);
 });
 
-test('目標の 文の 入れかえの しくみ（PART3_OPEN を true に した 時の 文）', () => {
+test('目標の 文の 入れ替えの しくみ（PART3_OPEN を true に した 時の 文）', () => {
   assert.equal(part2ClearObjective(false), P2_END);
   assert.equal(part2ClearObjective(true), 'ホシフル村の星祭りに行こう（ホシミばあちゃんが呼んでいる）');
   assert.equal(C9_OBJ.start, 'ホシフル村の星祭りに行こう（ホシミばあちゃんが呼んでいる）');

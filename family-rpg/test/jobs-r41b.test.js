@@ -44,7 +44,7 @@ const SIG_NAMES = { snow_queen: '氷の城の大ふぶき', fifth_spirit: 'せ�
 const BOY = { body: 0 }, GIRL = { body: 1 };
 const boy = { job: 'snow_queen', look: BOY }, girl = { job: 'snow_queen', look: GIRL };
 // 小学校で 習わない 字（ひらがなに した）
-const BAD = /[霊巨晶凍姫結晶]/;
+const BAD = { test: (s) => checkText(s).some((p) => p.kind === 'mix' || p.kind === 'hard') };
 const SCOPE = { enemy: /敵1体/, enemies: /敵全体/, allies: /仲間全員/, self: /自分/, deadAlly: /仲間1人/ };
 const partsOf = (e) => (e.type === 'multi' ? e.parts : [e]);
 const lines = (e) => partsOf(e).flatMap((p) => [p.msg, p.failMsg]).filter(Boolean);
@@ -249,7 +249,7 @@ test('第41回 B の 技は ぜんぶ たたかいで 使えて、攻撃技は �
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第41回 B の ひらめき技: 雪の女王 1つ・第5のせいれい 2つ・データ・文字・その 職業の 技を 使いこむと ひらめく', () => {
+test('第41回 B の ひらめき技: 雪の女王 1つ・第5のせいれい 2つ・データ・文字・その 職業の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R41B_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R41B).sort(), [...ids].sort());
   assert.equal(ids.filter((id) => HIRA_R41B_ABILITIES[id].job === 'snow_queen').length, 1);
@@ -331,7 +331,7 @@ test('第41回 B の 職業: タグで 合体技に 入れる（3つ いじょ�
   assert.ok(jobDoneText('ユウ', '雪の王', [], 'snow_queen', true).endsWith(JOB_SAY_MASC.snow_queen));
   textOk(JOB_SAY_MASC.snow_queen, 'masc');
   textOk(TRIAL_WORDS_MASC.snow_queen, 'masc');
-  assert.equal(masterName('snow_queen', boy), '雪の王の師しょう');
+  assert.equal(masterName('snow_queen', boy), '雪の王の師匠');
   // 乗り物: 水の馬（絵も ある）
   const v = VEHICLES.water_horse;
   assert.ok(v && v.name === '水の馬');
@@ -394,7 +394,7 @@ test('第41回 B の 絵: 2つの 職業（男女・4方向・はみ出さない
   // 雪の女王（女の子）: 足もとまでの 水色の ドレス・すける マント・白っぽい 金の かた三つ編み・雪の けっしょう
   const Q = outfitOf(Lk, 'snow_queen', 'cloth', true);
   assert.equal(Q.kind, 'dress');
-  assert.ok(Q.skirt.y1 >= 39, '足もとまでの ドレス');
+  assert.ok(Q.skirt.y1 >= 39, '足元までの ドレス');
   assert.ok(Q.cape && Q.cape.len >= 38, '長い マント');
   assert.equal(Q.body.hair, 'braid');
   assert.equal(Q.body.hcol, 'r41bplat');

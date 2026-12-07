@@ -98,7 +98,7 @@ test('stampImports: from・import()・import \'…\' の 相対パスに ?v= を
   assert.match(html, /css\/fonts\.css\?v=V1/);
 });
 
-test('client の 中に、文書からの 相対パスで JS を 読む 所が ない（?v= が つかない 読みこみが ない）', () => {
+test('client の 中に、文書からの 相対パスで JS を 読む 所が ない（?v= が つかない 読み込みが ない）', () => {
   const files = [];
   const walk = (d) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -498,7 +498,7 @@ function runBoot({ secure = true, controller = null, search = '', nopackLS = fal
   const appended = [];
   const listeners = {};
   const channels = [];
-  const box = { textContent: '読みこみ中…' };
+  const box = { textContent: '読み込み中…' };
   const win = {
     isSecureContext: secure,
     MessageChannel: class { constructor() { this.port1 = {}; this.port2 = {}; channels.push(this); } },
@@ -551,7 +551,7 @@ test('起動の しくみ: 進みぐあいを 出し、できたら 1回だけ �
   await tick(45);
   assert.equal(c.appended.length, 0, 'ack の あとは 長めに まつ');
   c.reply({ t: 'kz-progress', done: 42, total: 100 });
-  assert.equal(c.box.textContent, '読みこみ中（42%）');
+  assert.equal(c.box.textContent, '読み込み中（42%）');
   c.reply({ t: 'kz-done', ok: true });
   assert.equal(c.appended.length, 1);
   assert.equal(c.mark.how, 'pack');

@@ -45,7 +45,7 @@ function collect(anim, pts, opts = {}) {
 }
 const shapes = (list) => list.filter((p) => p.kind === 'o7Obj').map((p) => p.shape);
 
-test('第51回 o7: 海賊王の 大船団は 海賊船 3せき・大ほうの たま・敵ごとに 笑い顔、自由の技も 笑い顔と ワハハ', () => {
+test('第51回 o7: 海賊王の 大船団は 海賊船 3せき・大砲の たま・敵ごとに 笑い顔、自由の技も 笑い顔と ワハハ', () => {
   const sig = collect('ox_pk_sig', THREE);
   const s = shapes(sig);
   assert.ok(s.filter((x) => x === 'ship').length >= 3);

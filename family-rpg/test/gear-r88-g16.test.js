@@ -141,7 +141,7 @@ test('G16: ボール … からのモンスターボール → スーパーボ�
 });
 
 // ───────────── ジムバッジ ─────────────
-test('G16: ジムバッジ 8つ … 1つずつ 小さな 力・持って いる 数で しょう号', () => {
+test('G16: ジムバッジ 8つ … 1つずつ 小さな 力・持って いる 数で 称号', () => {
   assert.deepEqual(GEAR_SETS.gym_badge.items, GYM_BADGES);
   for (const id of GYM_BADGES) assert.equal(ITEMS[id].set, 'gym_badge', id);
   const c = hero();
@@ -501,7 +501,7 @@ test('G16: 試練の ごほうび … ポケモンマスター → サトシの�
 });
 
 // ───────────── セーブと 引っこし ─────────────
-test('G16: セーブと 引っこしコード（ライバル・バッジ・ボール）', () => {
+test('G16: セーブと 引っ越しコード（ライバル・バッジ・ボール）', () => {
   const c = hero('poke_master', 90);
   c.rivals = { pk_rocket: 1, pk_takeshi: 1, pk_matis: 1, pk_wataru: 1 };
   for (const id of [...GYM_BADGES, 'r88_pk_koban']) addItem(c, id, 1);

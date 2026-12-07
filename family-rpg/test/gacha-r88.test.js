@@ -171,7 +171,7 @@ test('ガチャ: まだ 持って いない 品だけが 出る（同じ 品は 
   for (let i = 0; i < 4; i++) assert.notEqual(gachaSpin(d, 'yaiba', makeRng(30 + i)).got.id, id);
 });
 
-test('ガチャ: のこりが なくなるまで 回すと 全部 そろう。どの 作品も 品の 数 × 20000G（YAIBA 10万G・スレイヤーズ 32万G・烈火の炎 62万G・ほう神演義 70万G）', () => {
+test('ガチャ: のこりが なくなるまで 回すと 全部 そろう。どの 作品も 品の 数 × 20000G（YAIBA 10万G・スレイヤーズ 32万G・烈火の炎 62万G・封神演義 70万G）', () => {
   const want = { yaiba: 100000, slayers: 320000, rekka: 620000, houshin: 700000, inuyasha: 380000, yuhaku: 360000, ranma: 520000, nube: 320000, naruto: 540000, kimetsu: 500000, dragonball: 360000, onepiece: 540000, kenshin: 380000, conan: 380000, kaito: 140000, doraemon: 480000, sailormoon: 460000, hagaren: 340000, frozen: 340000, dai: 260000, dq: 340000, harrypotter: 580000, mario: 520000, pokemon: 400000, spyfamily: 220000, original: 320000, hanakappa: 120000, oshiri: 140000, abarenbo: 60000, class3b: 80000, frieren: 240000, saiki: 160000 }; // G17班: フリーレン・さいきくすお // G18班: はなかっぱ・おしり探てい・暴れんぼう将軍・3年B組 / // G19班: SPY×FAMILY・オリジナル / G16班: ポケモン / // G13班: ハリー・ポッター・マリオ / // G15班: ダイの大冒険・ドラゴンクエスト // G11班: るろうに剣心・コナン・快と // G8班: らんま1/2・ぬ〜べ〜 / G10班: ナルト・きめつのやいば / G9班: ドラゴンボール・ワンピース / G12班: ドラえもん・セーラームーン
   for (const w of gachaWorks()) {
     const p = gachaPool(w);
@@ -394,7 +394,7 @@ test('七つの玉: 7つの 場所に 1つずつ。宝箱は 歩いて 行ける
   assert.ok(reachable(top, HOKORA.x, HOKORA.y));
 });
 
-test('七つの玉: 宝箱は キャラごとに 1回。7つ そろえて ほこらで 竜神の玉と 引きかえ（7つは なくなる）', async () => {
+test('七つの玉: 宝箱は キャラごとに 1回。7つ そろえて ほこらで 竜神の玉と 引き換え（7つは なくなる）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(9), rateLimit: false });
   const { bot, c } = await player(world, 'ソラ');
   for (const p of ORB_PLACES) {
@@ -422,7 +422,7 @@ test('七つの玉: 宝箱は キャラごとに 1回。7つ そろえて ほこ
   assert.equal(itemCount(c, RYUJIN_ORB), 1);
 });
 
-test('七つの玉: 6つでは 引きかえられない。「やめる」も できる', async () => {
+test('七つの玉: 6つでは 引き換えられない。「やめる」も できる', async () => {
   const c = freshChar();
   for (const id of SEVEN_ORBS.slice(0, 6)) addItem(c, id, 1);
   assert.equal(hokoraExchange(c), false);
@@ -593,7 +593,7 @@ test('しおり: 店の 人に 話すと「作品のガチャガチャ」、う�
   assert.equal(o.items.filter((x) => x.name === '？？？').length, 6, 'まだの 玉は 名前を 出さない');
 });
 
-test('セーブと 引っこしコード: ガチャの 回数・玉の 宝箱・もらった しるしが もどる', () => {
+test('セーブと 引っ越しコード: ガチャの 回数・玉の 宝箱・もらった しるしが もどる', () => {
   const c = freshChar();
   c.gacha = { yaiba: 7 };
   c.chests[orbChestId(ORB_PLACES[0])] = true;

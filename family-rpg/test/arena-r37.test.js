@@ -190,7 +190,7 @@ test('闘技場は 第4章クリアの あとに 開く（受付・門・かん�
   assert.deepEqual(act.show, { all: ['c4_clear'] });
 });
 
-test('ランクの 開きかた: 1つ前を 勝ちぬくと 次へ・伝説の部は 第5章の 進みで', () => {
+test('ランクの 開きかた: 1つ前を 勝ち抜くと 次へ・伝説の部は 第5章の 進みで', () => {
   const c = { flags: {} };
   const flags = new Set(UPTO('c4_clear'));
   const flag = (f) => flags.has(f);
@@ -273,7 +273,7 @@ test('ランク戦に 負けても お金は へらない。受付の 前で HP�
   choices(bot, [0, 1]);
   const f2 = await talk(bot, 'arena_desk');
   assert.equal(f2.length, 0);
-  assert.ok(said(bot, 'まずはランク1を勝ちぬくんだ', from2) || said(bot, 'まずランク1を勝ちぬくんだ', from2));
+  assert.ok(said(bot, 'まずはランク1を勝ち抜くんだ', from2) || said(bot, 'まずランク1を勝ち抜くんだ', from2));
   assert.equal(c.gold, goldAfter);
 });
 

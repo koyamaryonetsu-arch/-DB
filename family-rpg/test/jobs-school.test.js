@@ -223,7 +223,7 @@ test('体で なれる 職業: サーバーでも ことわる（自分・酒場
   assert.equal(mina.char.job, 'fruit_idol');
 });
 
-test('体で なれない 職業に なっていたら、読みこみの ときに もとの 職業に もどす', () => {
+test('体で なれない 職業に なっていたら、読み込みの ときに もとの 職業に もどす', () => {
   const c = person(1, 'idol');
   master(c, 'idol', 'superstar');
   c.job = 'storm_idol';
@@ -375,7 +375,7 @@ test('たたかい: 新しい 技の 効き目（窓口対応・予算会議・�
   assert.ok(withV >= plain * 1.4, `炎の 敵に ${withV} / ふつう ${plain}`);
   lamp.hp = lamp.maxHp = 99999;
   act(b, { type: 'ability', id: 'ff_housui', target: lamp.id });
-  assert.ok(lamp.hp < 99999, '水びたし');
+  assert.ok(lamp.hp < 99999, '水浸し');
   // バナナのかわ: 効くと 敵全体の ゲージが 60 へる
   ({ b } = setup('fruit_idol', ['rockman', 'skeleton'], { lucky: true }));
   for (const e of b.enemies) e.atb = 95;

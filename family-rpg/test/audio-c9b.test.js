@@ -266,7 +266,7 @@ test('第91回 F: 村・やしき・大王の 曲の 形', () => {
   const leadA = hall.segs.A.parts[0].filter((e) => e.f);
   assert.ok(leadA.filter((e) => e.stac).length / leadA.length >= 0.8, 'ぬき足');
   const hdr = hall.parts.findIndex((p) => p.drums);
-  assert.ok(hall.segs.B.parts[hdr].filter((e) => e.drum).every((e) => e.drum === 'tl' || e.drum === 't' || e.drum === 'th'), '心ぞう');
+  assert.ok(hall.segs.B.parts[hdr].filter((e) => e.drum).every((e) => e.drum === 'tl' || e.drum === 't' || e.drum === 'th'), '心臓');
   // 大王: ブラスの ふし・ハ短調・低い ベース（ド 2）・ピンチは 主音（ド）から・ボスの だんは ふつう（HP 半分で 上がる）
   const king = compileTrack(_TRACKS.c9b_king);
   assert.equal(king.parts[0].inst, 'brass');

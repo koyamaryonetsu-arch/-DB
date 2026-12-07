@@ -642,7 +642,7 @@ test('通しで: c7_clear → トキネ → 千年前の 緑の王国（カリ�
   for (const t of ['ランプの中へ', 'くらい心を', 'ソリトゥス', '約束だ', '第8章　第1幕クリア！', '今のほしみの丘で、待っているわね']) assert.ok(said(bot, t), t);
   assert.ok(!c.guests.includes('karim'), 'カリムは 王国に のこる');
   assert.equal(bot.s.map, FIELD, 'さいごは 緑の城の 王の間');
-  assert.ok(MAPS[FIELD].npcs.some((n) => n.id === 'c8a_king_back' && condOk(n.show, (f) => !!c.flags[f])), '王さまが お城に もどった');
+  assert.ok(MAPS[FIELD].npcs.some((n) => n.id === 'c8a_king_back' && condOk(n.show, (f) => !!c.flags[f])), '王様が お城に もどった');
   // もう一度 話しても すすまない
   const n = bot.msgs.length;
   await place(bot, FIELD, C8A_FIELD_POS.hall.x, C8A_FIELD_POS.hall.y);
@@ -651,7 +651,7 @@ test('通しで: c7_clear → トキネ → 千年前の 緑の王国（カリ�
   void world;
 });
 
-test('負けた 時・とちゅうで 切れた 時: イアゴン・ジャハールに 負けたら すすまない・さいごの 場面は 広間・ランプ・王さまで 続き', { timeout: 200000 }, async () => {
+test('負けた 時・とちゅうで 切れた 時: イアゴン・ジャハールに 負けたら すすまない・さいごの 場面は 広間・ランプ・王様で 続き', { timeout: 200000 }, async () => {
   {
     const { bot, c } = await setup(8301, 'c8_moon', { extra: [PF8(4), NADIA4] });
     await place(bot, c8aMapId(4), 15, 10);

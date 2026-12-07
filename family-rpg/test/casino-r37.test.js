@@ -153,7 +153,7 @@ test('景品: 段ごとに ふえる（めずらしい 種・★3〜★5）。�
 });
 
 // ───────────── ルーレット ─────────────
-test('ルーレット: 0〜36・赤18・黒18・円ばんの ならび', () => {
+test('ルーレット: 0〜36・赤18・黒18・円盤の ならび', () => {
   assert.equal(ROULETTE_N, 37);
   assert.equal(new Set(WHEEL).size, 37);
   assert.deepEqual([...WHEEL].sort((a, b) => a - b), [...Array(37).keys()]);
@@ -371,7 +371,7 @@ test('すごろく: 段より 上の 盤は あそべない。券を 使って �
   c.tmClears = 0;
   let ui = open();
   assert.deepEqual(ui.boards.map((b) => b.open), [true, false, false, false, false]);
-  assert.equal(ui.boards[1].left, 3, '砂ばくまで あと3こ');
+  assert.equal(ui.boards[1].left, 3, '砂漠まで あと3こ');
   assert.equal(act({ action: 'sgStart', board: 'b1' }).ok, false, 'まだ あそべない');
   assert.equal(act({ action: 'sgStart', board: 'zz' }).ok, false);
   c.tmClears = 15;
@@ -653,7 +653,7 @@ test('すごろく: ねむって・つなぎなおしても つづきから（�
   assert.ok(!JSON.stringify(ui2).includes('gold_nut'));
 });
 
-test('すごろく場: カジノの 階だんから 行ける。人と かんばん・ルーレットの 台', () => {
+test('すごろく場: カジノの 階段から 行ける。人と かんばん・ルーレットの 台', () => {
   const casino = MAPS.casino;
   assert.equal(tileAt(casino, SUGOROKU_STAIRS.x, SUGOROKU_STAIRS.y), T.STAIRS_DOWN);
   assert.equal(casino.warpAt.get(SUGOROKU_STAIRS.y * casino.w + SUGOROKU_STAIRS.x).to.map, 'sugoroku_hall');

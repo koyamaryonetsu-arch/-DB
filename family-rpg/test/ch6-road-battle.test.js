@@ -136,7 +136,7 @@ test('昼と 夜: 星座の 魔物は その 時間なら たたかいの はじ
   assert.ok(n.e.toki_owl.buffs.agi && !n.e.sun_ram.buffs.def && !n.e.crab_star.buffs.def);
   assert.ok(d.e.sun_ram.buffs.def && d.e.crab_star.buffs.def && !d.e.star_wolf.buffs.atk && !d.e.toki_owl.buffs.agi);
   assert.ok(n.msg.some((l) => l.includes('夜空の星座が光って')) && n.msg.some((l) => l.includes('夜は、力が強くなる')));
-  assert.ok(d.msg.some((l) => l.includes('お日さまの光')) && d.msg.some((l) => l.includes('昼は、力が強くなる')));
+  assert.ok(d.msg.some((l) => l.includes('お日様の光')) && d.msg.some((l) => l.includes('昼は、力が強くなる')));
   // 夜は ゲージが すこし 速い（素早さの バフ）
   assert.ok(atbRate(n.e.star_wolf) > atbRate(d.e.star_wolf));
   // hooks が ない とき（シミュレーターの ふつう）は 昼
@@ -181,7 +181,7 @@ test('出現表: どの 表も 今の 魔物が いる・数は 0〜3。上と �
 });
 
 // ───────────── 星くいのよる鳥 ─────────────
-test('星くいのよる鳥: every 回 動くと かならず 星を ねらう（前ぶれ）→ 星くい（星が へる・HPが もどる・力が 上がる）', () => {
+test('星くいのよる鳥: every 回 動くと かならず 星を ねらう（前触れ）→ 星くい（星が へる・HPが もどる・力が 上がる）', () => {
   const { b, m } = battle({ seed: 21 });
   const conf = MONSTERS[STAR_EATER].ch6.stars;
   assert.deepEqual([m.stars.left, m.stars.max], [conf.n, conf.n]);
@@ -267,7 +267,7 @@ test('星くいのよる鳥: 星が ぜんぶ なくなると 夜をまとう �
 test('ペンデュラ: 時のふりこが 1回ごとに ゆれる。左の 間は 味方が 速く 魔女が おそい・右の 間は その 逆（ゲージの 速さ）', () => {
   const { b, m, a } = battle({ seed: 31, enemies: [PENDULA] });
   const conf = MONSTERS[PENDULA].ch6.pend;
-  assert.equal(m.pend.pos, -conf.reach, 'はじめは 左はし');
+  assert.equal(m.pend.pos, -conf.reach, 'はじめは 左端');
   assert.equal(pub(m).pendPos, -conf.reach);
   assert.equal(a[0].tmul, conf.ally[0]);
   assert.equal(m.tmul, conf.boss[0]);
@@ -291,7 +291,7 @@ test('ペンデュラ: 時のふりこが 1回ごとに ゆれる。左の 間�
   assert.equal(ev.pdSwing.side, 1);
 });
 
-test('ペンデュラ: まん中で 時止めの 前ぶれ（いちばん ゲージの たまった 人）→ 時止め（ゲージが 0 で 止まる）→ ふりこが はしから もどり始めると 動き出す', () => {
+test('ペンデュラ: 真ん中で 時止めの 前触れ（いちばん ゲージの たまった 人）→ 時止め（ゲージが 0 で 止まる）→ ふりこが はしから もどり始めると 動き出す', () => {
   const { b, m, a } = battle({ seed: 32, enemies: [PENDULA] });
   const conf = MONSTERS[PENDULA].ch6.pend;
   for (const x of a) x.hp = x.maxHp = 99999;
@@ -307,7 +307,7 @@ test('ペンデュラ: まん中で 時止めの 前ぶれ（いちばん ゲー
   assert.equal(ev.pdAim.target, a[2].id);
   assert.equal(pub(m).pendTarget, a[2].id);
   assert.ok(has(ev, `${a[2].name}は、身を守れば止まらない`));
-  assert.equal(a[0].tmul, 1, 'まん中は ふつうの 速さ');
+  assert.equal(a[0].tmul, 1, '真ん中は ふつうの 速さ');
   // 時止め
   const ev2 = bossAct(b, m, AI);
   assert.equal(ev2.ability, STOP);
@@ -323,7 +323,7 @@ test('ペンデュラ: まん中で 時止めの 前ぶれ（いちばん ゲー
     if (e.pdFree) free = e;
   }
   assert.ok(free && free.pdFree.includes(a[2].id) && has(free, 'また動き出した'));
-  assert.equal(m.pend.pos, conf.reach - 1, 'ふりこが 右はしから もどり始めた');
+  assert.equal(m.pend.pos, conf.reach - 1, 'ふりこが 右端から もどり始めた');
   assert.equal(a[2].tstop, 0);
   assert.ok(atbRate(a[2]) > 0);
   assert.deepEqual(pub(m).pendFrozen, []);
@@ -342,7 +342,7 @@ test('ペンデュラ: 時止めで ねらわれた 人が 身を 守ってい�
   assert.ok(has(ev, '時止めを、はねかえした'));
 });
 
-test('ペンデュラ: 右はしで 大ふりこの 前ぶれ → 大ふりこ（みんなに 物理。身を 守ると 半分）', () => {
+test('ペンデュラ: 右端で 大ふりこの 前触れ → 大ふりこ（みんなに 物理。身を 守ると 半分）', () => {
   // かわされない 戦いを さがす（せんしと そうりょの 両方に 当たる）
   const hit = (seed) => {
     const t = battle({ seed, enemies: [PENDULA] });
@@ -628,7 +628,7 @@ test('絵: 戦いの 背景 2つ と エフェクト（新しい 技 ぜんぶ�
   for (const a of Object.keys(ROAD_SFX)) assert.ok(own.includes(a), a);
 });
 
-test('がめん: 道しるべの 星（ねらう 星は 赤い わ）・時のふりこの 目もり・バナー（前ぶれの バナーは 自分で）', () => {
+test('がめん: 道しるべの 星（ねらう 星は 赤い わ）・時のふりこの 目もり・バナー（前触れの バナーは 自分で）', () => {
   const drawn = [];
   const x = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...args) => drawn.push(k)), set: (o, k, v) => { o[k] = v; return true; } });
   const scene = { time: 100 };

@@ -102,7 +102,7 @@ const holderOf = (b, i = 0) => b.c11a.clocks[i].holder;
 const allText = (ev) => [...(ev?.lines || []), ...(ev?.postLines || [])].join('\n');
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（17-5）: フラグ・星座の しるし・マップ・決まった 戦い・魔物の id・宝箱・だいじな 物・コマンド・曲・幕の 切りかえ（maps/c11a-flags.js。B の 形の 名前）', () => {
+test('名前の 約束（17-5）: フラグ・星座の しるし・マップ・決まった 戦い・魔物の id・宝箱・だいじな 物・コマンド・曲・幕の 切り替え（maps/c11a-flags.js。B の 形の 名前）', () => {
   assert.deepEqual(C11A, {
     act4: 'c10_act4', start: 'c11a_start', chart: 'c11a_chart', launch: 'c11a_launch', perch: 'c11a_perch',
     light1: 'c11a_light1', light2: 'c11a_light2', light3: 'c11a_light3', beast: 'c11a_beast', pirate: 'c11a_pirate', act1: 'c11_act1',
@@ -133,7 +133,7 @@ test('名前の 約束（17-5）: フラグ・星座の しるし・マップ・
 });
 
 // ───────────── 海と 島の 魔物 ─────────────
-test('海と 島の 魔物 8しゅ: Lv118〜120・仲間に なる・今の 素材・ランク・落とす 品の きまり・出る 表（海 4しゅ・島 4しゅ）・新しい 絵 2しゅ ＋ 色ちがい 6しゅ', () => {
+test('海と 島の 魔物 8しゅ: Lv118〜120・仲間に なる・今の 素材・ランク・落とす 品の きまり・出る 表（海 4しゅ・島 4しゅ）・新しい 絵 2しゅ ＋ 色違い 6しゅ', () => {
   assert.equal(C11A_MINIONS.length, 8);
   const sea = new Set(ENCOUNTERS_C11A.t11a_sea.flatMap((r) => r.group.map((g) => g[0])));
   assert.deepEqual([...sea].sort(), [...C11A_SEA_MON].sort());
@@ -163,7 +163,7 @@ test('海と 島の 魔物 8しゅ: Lv118〜120・仲間に なる・今の 素�
   assert.equal(C11A_NEW_ART.length, 2);
   assert.ok(C11A_NEW_ART.length <= 4, '新しい 絵は 4しゅまで');
   assert.equal(Object.keys(C11A_RECOLOR_BASE).length + C11A_NEW_ART.length, 8);
-  for (const [sp, base] of Object.entries(C11A_RECOLOR_BASE)) assert.ok(MONSTER_ART[base] && MONSTER_ART[sp].tint, `${sp} は ${base} の 色ちがい`);
+  for (const [sp, base] of Object.entries(C11A_RECOLOR_BASE)) assert.ok(MONSTER_ART[base] && MONSTER_ART[sp].tint, `${sp} は ${base} の 色違い`);
   // 星の海らしい 名前（星の くらげ・ほうき星の 魚）
   assert.ok(MONSTERS.c11a_jelly.name.includes('クラゲ') && MONSTERS.c11a_comet.name.includes('ほうきぼし'));
 });
@@ -195,7 +195,7 @@ test('星座のけもの: 3つの 星（あたま・むね・しっぽ ＝ 3体�
     if (ev.c11aWarn) assert.equal(c11aTell(b), 'revive', 'よみがえる 前は 人を 待つ');
     if (ev.c11aRevive) revived = ev;
   }
-  assert.ok(warned, '前ぶれの 文');
+  assert.ok(warned, '前触れの 文');
   assert.ok(revived && tail.alive && tail.hp === Math.round(tail.maxHp * 0.5), `HP ${tail.hp}`);
   assert.equal(b.c11a.revives, 1);
   // よみがえると けものの 光が 強く なる（3つの 星の 与える ダメージ）
@@ -220,7 +220,7 @@ test('星座のけもの: 3つの 星（あたま・むね・しっぽ ＝ 3体�
   for (const sp of C11A_STARS) assert.equal(b.killed.filter((x) => x === sp).length, 1, sp);
 }));
 
-test('星座のけもの: 星ごとの 役わり … あたま（前ぶれ → 大きな かみつき・防御で へる）・むね（仲間の 星を 回復）・しっぽ（全体攻撃）', () => {
+test('星座のけもの: 星ごとの 役わり … あたま（前触れ → 大きな かみつき・防御で へる）・むね（仲間の 星を 回復）・しっぽ（全体攻撃）', () => {
   assert.equal(MONSTERS[C11A_HEAD].c11a.role, 'head');
   assert.equal(MONSTERS[C11A_CHEST].c11a.role, 'chest');
   assert.equal(MONSTERS[C11A_TAIL].c11a.role, 'tail');
@@ -231,7 +231,7 @@ test('星座のけもの: 星ごとの 役わり … あたま（前ぶれ → �
   head.c11s.roarLeft = 1;
   quiet(head);
   const ev = foe(b, head);
-  assert.ok(ev.c11aRoar && head.c11s.roarReady, '前ぶれ（ふつうに 動きながら）');
+  assert.ok(ev.c11aRoar && head.c11s.roarReady, '前触れ（ふつうに 動きながら）');
   assert.equal(c11aTell(b), 'fang');
   const aim = b.get(head.c11s.aim);
   // ねらわれた 人が 防御 → へる
@@ -326,7 +326,7 @@ test('いかり船長: はじめに 時計を 味方の 1人へ（数は 動く 
   assert.equal(10000 - holder.hp, Math.round(10000 * cf.bite.ally * cf.bite.guardCut));
   assert.ok(allText(ev).includes('チクタクザメ'));
   assert.equal(k.holder, 'cap', '時計は 船長の 手に');
-  assert.ok(!k.wound && k.aim, 'ねじを まき直すまで 数は へらない・つぎに 投げる 相手（前ぶれ）');
+  assert.ok(!k.wound && k.aim, 'ねじを まき直すまで 数は へらない・つぎに 投げる 相手（前触れ）');
   const n0 = k.n;
   nop(b, other);
   assert.equal(k.n, n0);
@@ -340,7 +340,7 @@ test('いかり船長: はじめに 時計を 味方の 1人へ（数は 動く 
   assert.equal(10000 - h2.hp, Math.round(10000 * cf.bite.ally));
 });
 
-test('時計を投げる: 持って いる 人だけ（番を 使う）・船長は 自分の 番に 投げ返す（前ぶれで きめた 相手。投げた 番は 数が へらない）・0 で 船長が かまれると 目を 回す（2回の 番・受ける ダメージが ふえる）', () => withOld(OLD11A, () => {
+test('時計を投げる: 持って いる 人だけ（番を 使う）・船長は 自分の 番に 投げ返す（前触れで きめた 相手。投げた 番は 数が へらない）・0 で 船長が かまれると 目を 回す（2回の 番・受ける ダメージが ふえる）', () => withOld(OLD11A, () => {
   const b = battle();
   big(b);
   const cap = captainOf(b);
@@ -358,7 +358,7 @@ test('時計を投げる: 持って いる 人だけ（番を 使う）・船長
   assert.ok(ev.c11aPass?.ok);
   assert.equal(k.holder, 'cap');
   assert.equal(k.n, 5);
-  assert.ok(k.aim && b.get(k.aim)?.side === 'ally', 'つぎに 投げる 相手（前ぶれ）');
+  assert.ok(k.aim && b.get(k.aim)?.side === 'ally', 'つぎに 投げる 相手（前触れ）');
   assert.equal(c11aPub(cap, b).clocks11[0].aim, k.aim);
   // 船長の 番: 投げ返す（その 番は 数が へらない）
   const aim = k.aim;
@@ -384,7 +384,7 @@ test('時計を投げる: 持って いる 人だけ（番を 使う）・船長
   assert.ok(d1.c11aDizzy, '目を 回す');
   assert.equal(b.c11a.dizzy, 1);
   const d2 = foe(b, cap);
-  assert.ok(d2.c11aDizzy && d2.c11aSpit, 'はき出す');
+  assert.ok(d2.c11aDizzy && d2.c11aSpit, '吐き出す');
   assert.equal(k.holder, 'cap');
   assert.equal(b.c11a.dizzy, 0);
   const hard = hitOnce();
@@ -393,7 +393,7 @@ test('時計を投げる: 持って いる 人だけ（番を 使う）・船長
   assert.equal(c11aTell(b), 'pirate');
 }));
 
-test('いかり船長: いかりなげ（前ぶれ → 次の 番。時計を 持つ 人を ねらう ことが 多い・防御で ふせげる・当たると 番が おそく なる）・HP 半分で 時計が 2つ（ひとりは 1つ）・星のうたで 数が 止まる・勝つと にげる', () => withOld(OLD11A, () => {
+test('いかり船長: いかりなげ（前触れ → 次の 番。時計を 持つ 人を ねらう ことが 多い・防御で ふせげる・当たると 番が おそく なる）・HP 半分で 時計が 2つ（ひとりは 1つ）・星のうたで 数が 止まる・勝つと にげる', () => withOld(OLD11A, () => {
   const b = battle();
   big(b);
   const cap = captainOf(b);
@@ -588,7 +588,7 @@ test('人数で 合わせる: 仲間なしの 少ない パーティー（味方
   }
 });
 
-test('スピカの ごほうび: この 幕の クリア（c11_act1）で 技「ながれ星」… ほのかな光 2回に 1回、いちばん HPが 多い 敵に 小さな ながれ星（前の 6つの ごほうびと 合わせて きく）', () => withOld(OLD11A, () => {
+test('スピカの ごほうび: この 幕の クリア（c11_act1）で 技「流れ星」… ほのかな光 2回に 1回、いちばん HPが 多い 敵に 小さな 流れ星（前の 6つの ごほうびと 合わせて きく）', () => withOld(OLD11A, () => {
   const ALL7 = { ...ALL6, [C11A.act1]: true };
   const plain = battle({ enemies: ['c11a_crab', 'c11a_ram'], flags: ALL6 });
   const star = battle({ enemies: ['c11a_crab', 'c11a_ram'], flags: ALL7 });
@@ -606,10 +606,10 @@ test('スピカの ごほうび: この 幕の クリア（c11_act1）で 技「
   assert.equal(star.c9sp.glows, 2);
   assert.equal(STAR_EVERY, 2);
   const top = star.enemies.slice().sort((x, y) => hp0[star.enemies.indexOf(y)] - hp0[star.enemies.indexOf(x)])[0];
-  assert.ok(ev.c9Spica?.star, 'ながれ星');
+  assert.ok(ev.c9Spica?.star, '流れ星');
   assert.equal(ev.c9Spica.star.to, top.id, 'いちばん HPが 多い 敵');
   assert.equal(ev.c9Spica.star.dmg, Math.round(top.maxHp * STAR_RATE));
-  assert.ok(allText(ev).includes('ながれ星'));
+  assert.ok(allText(ev).includes('流れ星'));
   // ボスの しかけ（船長は かたい）も きく
   const pb = battle({ flags: ALL7 });
   const cap = captainOf(pb);
@@ -643,7 +643,7 @@ test('強さ: 人が できる 動き（2秒・5秒）で 知って いる 人�
 });
 
 // ───────────── 品 ─────────────
-test('品: 宝箱 8こ（★5 は 3つ k 2.42〜2.46・のこりは 素材か 道具）・とまり木の島の 店（防具 5つ k 2.32〜2.34）・ボスの 品・だいじな 物（中みの ない 星図・星の船）・武器は 作らない', () => {
+test('品: 宝箱 8こ（★5 は 3つ k 2.42〜2.46・のこりは 素材か 道具）・止まり木の島の 店（防具 5つ k 2.32〜2.34）・ボスの 品・だいじな 物（中みの ない 星図・星の船）・武器は 作らない', () => {
   // k は 前の 幕から 同じ はばで 上げる（★5 2.38〜2.42 → 2.42〜2.46・店 2.28〜2.30 → 2.32〜2.34）
   const step = C10D_SHOP_K.lo - C10C_SHOP_K.lo;
   assert.ok(Math.abs(C11A_SHOP_K.lo - C10D_SHOP_K.lo - step) < 1e-9 && Math.abs(C11A_SHOP_K.hi - C10D_SHOP_K.hi - step) < 1e-9);
@@ -721,7 +721,7 @@ test('絵: 新しい 絵（ほうきぼしウオ・ほしつなぎ）・星座�
   assert.equal(FIXED_C11A[C11A_BATTLE.pirate].bg, 'c11a_gate');
 });
 
-test('もとの お話の 名前・絵・せりふを 使わない（ピーター・パンの 海ぞくの 船長と ワニ … かぎの 手・ワニ は 出さない）', () => {
+test('もとの お話の 名前・絵・せりふを 使わない（ピーター・パンの 海賊の 船長と ワニ … かぎの 手・ワニ は 出さない）', () => {
   const BAD = ['フック', 'ピーター', 'ワニ', 'わに', 'スミー', 'ネバーランド', 'ティンカー', 'かぎの手', 'かぎづめ', 'チクタクワニ', 'ホック', 'Hook', 'Peter'];
   const files = ['public/js/shared/data/monsters-c11a.js', 'public/js/shared/data/abilities-c11a.js', 'public/js/shared/data/items-c11a.js', 'public/js/shared/data/boss-hints-c11a.js',
     'public/js/shared/data/companions-c11a.js', 'public/js/shared/battle-c11a.js', 'public/js/client/battle-c11a.js'];
@@ -753,7 +753,7 @@ test('がめん: 大きな 知らせは 1つずつ（前の 知らせを 消す�
   assert.ok(/\.b-banner\.c11a-bn \{ white-space: normal; width: 94%/.test(src), '折り返す');
 });
 
-test('本物の 流れ（tools/real-boss.mjs）: けもの・船長も 回る（かんたんな 人 … 時計を投げる・前ぶれで 防御・回復・強い こうげき）', { timeout: 600000 }, async () => {
+test('本物の 流れ（tools/real-boss.mjs）: けもの・船長も 回る（かんたんな 人 … 時計を投げる・前触れで 防御・回復・強い こうげき）', { timeout: 600000 }, async () => {
   const { realRun } = await import('../tools/real-boss.mjs');
   const prev = process.env.HUMAN;
   process.env.HUMAN = 'easy';

@@ -51,7 +51,7 @@ const SUM_RANGE = { 2: [7.75, 9.05], 3: [9.3, 10.2] };
 const BOY = { body: 0 };
 const SCARY = /殺|死ね|ころす|ころし|血/;
 const KANJI = /[一-鿿]/;
-const SCOPE = { enemy: /敵1体/, enemies: /敵|ばらばら/, group: /同じ種類の敵/, allies: /仲間全員/, ally: /仲間1人/, self: /自分|火竜|よび出す/ };
+const SCOPE = { enemy: /敵1体/, enemies: /敵|ばらばら/, group: /同じ種類の敵/, allies: /仲間全員/, ally: /仲間1人/, self: /自分|火竜|呼び出す/ };
 const partsOf = (e) => (e.type === 'multi' ? e.parts : [e]);
 const textOk = (s, what) => assert.deepEqual(checkText(s), [], `${what}: ${s}`);
 const master = (c, ...jobs) => { for (const j of jobs) c.jobs[j] = { lv: JOB_MAX_LEVEL, b: 999 }; };
@@ -195,7 +195,7 @@ test('第85回 B の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
   assert.deepEqual([...mine].sort(), Object.keys(R85B_ABILITIES).sort());
   // 設計の 技の 名前（10-4 の 表。かえた 名前は docs/plan-r85-jobs-b.md）
   assert.deepEqual(JOBS.enjutsushi.learn.map(([, id]) => ABILITIES[id].name), ['火竜をよぶ', '花火玉', '忍びのかくれ身', '炎のうで', '手裏剣の雨', '火竜・二ひき同時']);
-  assert.deepEqual(JOBS.rekka.learn.map(([, id]) => ABILITIES[id].name), ['火竜をよぶ・八竜', '姫を守る忍び', '火竜のきば', '花火・大れんぱつ', '火影の目ざめ', '八竜・同時しょうかん']);
+  assert.deepEqual(JOBS.rekka.learn.map(([, id]) => ABILITIES[id].name), ['火竜をよぶ・八竜', '姫を守る忍び', '火竜のきば', '花火・大れんぱつ', '火影の目覚め', '八竜・同時しょうかん']);
   // 火竜の 表: 8ひき（はじめの 4ひきは 炎術士）・名前は かな・それぞれ ちがう 色・MP・せつめい
   assert.deepEqual(RYU_ORDER, ['nadare', 'saiha', 'homura', 'setsuna', 'madoka', 'rui', 'kokuu', 'resshin']);
   assert.deepEqual(RYU_SET.four, ['nadare', 'saiha', 'homura', 'setsuna']);
@@ -369,7 +369,7 @@ test('第85回 B の 晴れ: この 系統の 炎の 技は ×1.3（味方の �
   assert.ok(R85B_FIRE.has('rk_kiba') && R85B_FIRE.has('hi_ryuken') && !R85B_FIRE.has('eb_shiranui'));
 });
 
-test('第85回 B の まどか・るい: 受ける ダメージが へる（作戦と 重ねても 下限）・よけやすい（今の よけと 合わせて 上限・前ぶれの 大技は よけられない）', () => {
+test('第85回 B の まどか・るい: 受ける ダメージが へる（作戦と 重ねても 下限）・よけやすい（今の よけと 合わせて 上限・前触れの 大技は よけられない）', () => {
   const { b, me } = setup('rekka', { mates: ['hoshin_gunshi', 'hiryu_master'] });
   const [, gu, ra] = b.allies;
   const foe = b.enemies[0];
@@ -408,12 +408,12 @@ test('第85回 B の まどか・るい: 受ける ダメージが へる（作�
   assert.equal(r85bEva(b, me, ra), 0, '仲間からは よけない');
   ra.buffs = {}; delete ra.r84bDodge; ra.r84bForm = 'oyu';
   b.cur = { big: true };
-  assert.equal(r85bEva(b, foe, ra), 0, '前ぶれの 大技は よけられない');
+  assert.equal(r85bEva(b, foe, ra), 0, '前触れの 大技は よけられない');
   b.cur = null;
   assert.ok(EVA_TOTAL <= 0.6);
 });
 
-test('第85回 B の ほむら・せつな・姫を守る忍び: 番が おくれる（ボスは 効きにくい）・目つぶし・かばう ＋ 守り', () => {
+test('第85回 B の ほむら・せつな・姫を守る忍び: 番が おくれる（ボスは 効きにくい）・目潰し・かばう ＋ 守り', () => {
   // ほむら: 同じ 種類の 敵の 番が おくれる。ボスは 今の きまりで 効きにくい（atbSet の chance 半分・下がり方も 半分）
   let slowed = 0, bossSlowed = 0;
   for (let seed = 1; seed <= 20; seed++) {
@@ -435,7 +435,7 @@ test('第85回 B の ほむら・せつな・姫を守る忍び: 番が おく�
     use(b, me, { type: 'ability', id: 'ej_ryu', ryu: 'setsuna' });
     blind += b.enemies.filter((e) => e.status.blind).length;
   }
-  assert.ok(blind > 0 && blind < 30, `目つぶし ${blind}/30`);
+  assert.ok(blind > 0 && blind < 30, `目潰し ${blind}/30`);
   // 姫を守る忍び: 仲間 1人を かばう ＋ 自分の 守備力
   const { b, me } = setup('rekka', { mates: ['priest'], act: 'attack' });
   const hime = b.allies[1];
@@ -446,7 +446,7 @@ test('第85回 B の ほむら・せつな・姫を守る忍び: 番が おく�
   assert.equal(b.coverRedirect(hime), me, 'かばう');
 });
 
-test('第85回 B の オート: たおれた 仲間 ＝ れっしん・前ぶれ ＝ まどか・ボス ＝ こくう／さいは・敵が 多い ＝ なだれ・強い 敵 1体 ＝ ほむら・この 系統の 技だけ', () => {
+test('第85回 B の オート: たおれた 仲間 ＝ れっしん・前触れ ＝ まどか・ボス ＝ こくう／さいは・敵が 多い ＝ なだれ・強い 敵 1体 ＝ ほむら・この 系統の 技だけ', () => {
   const plan = (s) => {
     const foes = s.b.aliveEnemies();
     const mine = s.me.abilities.map((id) => ({ id, a: ABILITIES[id] }));
@@ -513,7 +513,7 @@ test('第85回 B: キャラにも セーブにも 項目を 足さない（戦�
 });
 
 // ───────────── ひらめき・タグ・試練・乗り物 ─────────────
-test('第85回 B の ひらめき技: 2つの 職業に 1つずつ・データ・文字・使いこむと ひらめく', () => {
+test('第85回 B の ひらめき技: 2つの 職業に 1つずつ・データ・文字・使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R85B_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R85B).sort(), [...ids].sort());
   assert.deepEqual(NEW.map((j) => ids.filter((id) => HIRA_R85B_ABILITIES[id].job === j).length), [1, 1]);
@@ -608,7 +608,7 @@ function inspect(img) {
   return { n, edge };
 }
 
-test('第85回 B の 絵: 2つの 職業（男女・4方向・はみ出さない・ちがう え・忍者と ちがう）・右うでの こて・炎の オーラ・古い え', () => {
+test('第85回 B の 絵: 2つの 職業（男女・4方向・はみ出さない・ちがう え・忍者と ちがう）・右腕の こて・炎の オーラ・古い え', () => {
   assert.deepEqual(LOOK_JOBS, NEW);
   for (const j of NEW) assert.ok(R85B_OUTFIT[j] && R85B_BODY[j] && R85B_OLD_LOOK[j], j);
   for (const job of NEW) {
@@ -627,7 +627,7 @@ test('第85回 B の 絵: 2つの 職業（男女・4方向・はみ出さない
     }
     const O = outfitOf({ cloth: '#3f7fd0', skin: 0 }, job, 'cloth', false);
     assert.equal(O.kind, 'gi');
-    assert.ok(jobBody(job).kote85, '右うでの こて');
+    assert.ok(jobBody(job).kote85, '右腕の こて');
     for (const body of [0, 1]) {
       const o = lookToOpts({ body }, job, ',cloth,,');
       assert.ok(o.outfit, job);

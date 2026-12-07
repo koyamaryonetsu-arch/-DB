@@ -177,7 +177,7 @@ test('第51回 C1 の 技: 伝説の 技より 強い（看板の 技・単体�
   assert.ok(partsOf(ph('fa_kuuchou'))[0].base[0] > partsOf(ph('fg_kuuchou'))[0].base[0]);
 });
 
-test('第51回 C1 の ひらめき技: 1つの 職業に 1つ・その 職業の 技を 使いこむと ひらめく・えんしゅつ o7', () => {
+test('第51回 C1 の ひらめき技: 1つの 職業に 1つ・その 職業の 技を 使い込むと ひらめく・えんしゅつ o7', () => {
   for (const id of NEW) {
     const own = Object.keys(HIRA_PHANTOM_A_ABILITIES).filter((h) => HIRA_PHANTOM_A_ABILITIES[h].job === id);
     assert.equal(own.length, 1, id);

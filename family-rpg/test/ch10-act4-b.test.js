@@ -85,7 +85,7 @@ const ring = (b, a, color) => act(b, a, { type: 'ability', id: NARASU, choice: c
 const hitOnce = (b, a, t) => { const hp = t.hp; act(b, a, { type: 'attack', target: t.id }); return hp - t.hp; };
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（16-4）: フラグ・いずみ・台・ちからの 水・マップ・決まった 戦い・魔物の id・宝箱・だいじな 物・曲・幕の 切りかえ（maps/c10d-flags.js。かりの 置き場は 消した）', () => {
+test('名前の 約束（16-4）: フラグ・いずみ・台・ちからの 水・マップ・決まった 戦い・魔物の id・宝箱・だいじな 物・曲・幕の 切り替え（maps/c10d-flags.js。かりの 置き場は 消した）', () => {
   assert.deepEqual(C10D, {
     act3: 'c10_act3', start: 'c10d_start', top: 'c10d_top', gate1: 'c10d_gate1', gate2: 'c10d_gate2', gate3: 'c10d_gate3', gate4: 'c10d_gate4',
     mirror: 'c10d_mirror', noteDo: 'c10_note_do', bridge: 'c10d_bridge', act4: 'c10_act4',
@@ -119,7 +119,7 @@ test('名前の 約束（16-4）: フラグ・いずみ・台・ちからの 水
 });
 
 // ───────────── 門の 番人 ─────────────
-test('門の 番人: 4つ（Lv115〜117）・1体 → 2体 → 色が かわる ＋ 色を うつす → 小さい 3体・仲間に ならない・落とす 品の きまり・新しい 絵 2しゅ ＋ 色ちがい', () => {
+test('門の 番人: 4つ（Lv115〜117）・1体 → 2体 → 色が かわる ＋ 色を うつす → 小さい 3体・仲間に ならない・落とす 品の きまり・新しい 絵 2しゅ ＋ 色違い', () => {
   assert.deepEqual(C10D_GUARDS.map((sp) => MONSTERS[sp].lv), [115, 116, 116, 117]);
   for (const sp of C10D_GUARDS) {
     const m = MONSTERS[sp];
@@ -282,7 +282,7 @@ test('ミラーレ: 2色の まく（2わり）・2色とも 鳴らすと われ
   assert.ok(!m.c10v.colors.includes(c1) && !m.c10v.colors.includes(c2), 'べつの 2色');
 });
 
-test('ミラーレ: 光を はかる（前ぶれ → いちばん HPが 多い 人へ・防御で へる）・うつし身（HP 半分・味方の すがたと 技 1つ・てらすで 消える）・星のうた（1色 へる）・勝つと ひび（たおれない）', () => withOld(OLD10, () => {
+test('ミラーレ: 光を はかる（前触れ → いちばん HPが 多い 人へ・防御で へる）・うつし身（HP 半分・味方の すがたと 技 1つ・てらすで 消える）・星のうた（1色 へる）・勝つと ひび（たおれない）', () => withOld(OLD10, () => {
   const b = battle({ id: C10D_BATTLE.mirror, seed: 5 });
   const m = mirrorOf10d(b);
   quiet(m);
@@ -292,7 +292,7 @@ test('ミラーレ: 光を はかる（前ぶれ → いちばん HPが 多い �
   const cf = c10dConf(C10D_MIRARE, b);
   let up = null;
   for (let i = 0; i < 6 && !up; i++) up = foe(b, m)?.c10dMeasureUp;
-  assert.ok(up, '光を はかるの 前ぶれ');
+  assert.ok(up, '光を はかるの 前触れ');
   assert.equal(c10dTell(b), 'measure');
   const aim = b.get(up.aim);
   assert.equal(aim.hp, Math.max(...b.aliveAllies().map((x) => x.hp)), 'いちばん HPが 多い 人');
@@ -532,7 +532,7 @@ test('連戦 ぜんたい（はかる 道具）: 門 4つと ボスを HP と MP
 });
 
 // ───────────── 品 ─────────────
-test('品: 宝箱 6こ（★5 は 3つ k 2.38〜2.42・のこりは 素材か 道具）・ボスの 品・だいじな 物・くぼ地の 武具屋に 足す 品 4つ（k 2.28〜2.30）・武器は 作らない', () => {
+test('品: 宝箱 6こ（★5 は 3つ k 2.38〜2.42・のこりは 素材か 道具）・ボスの 品・だいじな 物・窪地の 武具屋に 足す 品 4つ（k 2.28〜2.30）・武器は 作らない', () => {
   assert.equal(C10D_GEAR_CHESTS.length, 3);
   for (const [id, [item, n]] of Object.entries(C10D_TREASURE)) {
     const it = ITEMS[item];
@@ -570,7 +570,7 @@ test('負けた 時の ヒント: ボスは 3だん（16-3 の 文）・門の �
   assert.deepEqual(C10D_BOSS_HINTS.c10d_mirror, [
     'あの鏡、色のまくで、こうげきを少しはじいているぞ。',
     '「音を鳴らす」で、まくと同じ色の音を鳴らすと、まくがわれる。2色とも、だ。',
-    '光をはかる前ぶれは「防御」だ。スピカの星のうたで、まくの色がへる。',
+    '光をはかる前触れは「防御」だ。スピカの星のうたで、まくの色がへる。',
   ]);
   for (const id of Object.keys(C10D_BOSS_HINTS)) {
     assert.deepEqual(BOSS_HINTS[id], C10D_BOSS_HINTS[id]);
@@ -584,7 +584,7 @@ test('負けた 時の ヒント: ボスは 3だん（16-3 の 文）・門の �
 });
 
 // ───────────── 絵・背景 ─────────────
-test('絵: 門の 番人は 新しい 絵 2しゅ ＋ 色ちがい・体の 色 ＝ まくの 色（6色の え）・ボスは 2倍の こまかさ（コマ 2・3 は ひび）・背景 2つ', () => {
+test('絵: 門の 番人は 新しい 絵 2しゅ ＋ 色違い・体の 色 ＝ まくの 色（6色の え）・ボスは 2倍の こまかさ（コマ 2・3 は ひび）・背景 2つ', () => {
   for (const sp of C10D_GUARDS) {
     assert.ok(MONSTER_ART[sp], sp);
     for (const id of Object.keys(C10D_VEIL_ART)) assert.ok(MONSTER_ART[`${sp}~${id}`], `${sp}~${id}`);

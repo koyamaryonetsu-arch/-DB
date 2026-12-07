@@ -39,7 +39,7 @@ test('第48回 G2: らせん丸は 発射から 命中まで 玉が 敵の 方�
     const t = pts[0];
     const d0 = Math.hypot(kf(ball.keys, 0)[0] - t.x, kf(ball.keys, 0)[1] - t.y);
     const dh = Math.hypot(kf(ball.keys, T.release)[0] - t.x, kf(ball.keys, T.release)[1] - t.y);
-    assert.ok(d0 > 40, `はじめは 手もと（${d0}）`);
+    assert.ok(d0 > 40, `はじめは 手元（${d0}）`);
     assert.ok(dh < 2, `あたる ときは 的（${dh}）`);
     // あたってから うずが 大きく えぐる
     assert.ok(kf(ball.keys, T.release + 300)[2] > kf(ball.keys, T.release)[2] * 1.8);

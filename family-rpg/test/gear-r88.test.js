@@ -127,11 +127,11 @@ test('第88回: 強さ（伝説 ＝ ★5・その 種類の 今 いちばん 強
 });
 
 // ───────────── 生まれつきの 効果 ─────────────
-test('第88回: 生まれつきの 効果（れん金と 同じ 計算・わくを へらさない・消えない・どの 部位でも）', () => {
+test('第88回: 生まれつきの 効果（錬金と 同じ 計算・わくを へらさない・消えない・どの 部位でも）', () => {
   const c = hero();
   c.equip.weapon = 'r88_raijin_sword';
   assert.equal(gearFxTotals(c).el_bolt, 5);
-  assert.deepEqual(fxListOf(c, 'r88_raijin_sword'), [], 'れん金の わくは 空の まま');
+  assert.deepEqual(fxListOf(c, 'r88_raijin_sword'), [], '錬金の わくは 空の まま');
   assert.equal(fxSlots(c, 'r88_raijin_sword'), 1);
   // れん金の 効果と いっしょに 効く（同じ 効果は 足す）
   c.gearFx = { r88_raijin_sword: [{ k: 'el_bolt', v: 3 }, { k: 'chase', v: 2 }].slice(0, 1) };
@@ -267,7 +267,7 @@ test('第88回: 玉（つけた 人の 武器の ふつうの 攻撃に 属性�
 });
 
 // ───────────── そろい ─────────────
-test('第88回: そろい wear（1人が つけた 数）・own（持って いる 数で しょう号）', () => {
+test('第88回: そろい wear（1人が つけた 数）・own（持って いる 数で 称号）', () => {
   const c = hero('taikobo', 70);
   c.items = [];
   const base = computeStats(c);
@@ -361,7 +361,7 @@ test('第88回: 生まれ変わり（木刀 → 雷神剣 → 竜神剣〈竜神
   assert.ok(r88DetailLines('r88_raijin_sword', c).some((l) => l === '生まれ変わる条件：竜神の玉を持っていること'));
 });
 
-test('第88回: かじ屋で 生まれ変わる（条件が なければ できない・あれば できる）', async () => {
+test('第88回: 鍛冶屋で 生まれ変わる（条件が なければ できない・あれば できる）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(88), rateLimit: false });
   const bot = new Bot(world, 'ヒナ');
   await bot.login();

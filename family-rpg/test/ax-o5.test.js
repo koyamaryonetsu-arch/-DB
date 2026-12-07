@@ -101,7 +101,7 @@ test('第49回 O5: 味方に かける 技は 味方の ところで 光る・�
   void THREE;
 });
 
-test('第49回 O5: 背景は うすく 一しゅん（a 0.35・0.6s まで）・画面の 色は 使わない', () => {
+test('第49回 O5: 背景は うすく 一瞬（a 0.35・0.6s まで）・画面の 色は 使わない', () => {
   for (const anim of Object.keys(AX_TIME_O5)) {
     const parts = snap(anim, axDef(anim).party ? ALLY1 : ONE);
     for (const p of parts.filter((q) => q.kind === 'o5Bg')) {

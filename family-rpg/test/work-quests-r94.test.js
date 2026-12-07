@@ -141,7 +141,7 @@ test('しくみ: 2つの 新しい たのまれごと（さいごの 2系統）�
   assert.ok(!/ソリトゥス|カイ|くぼみ|アルゴル|少年|星の子|空から|c10_|炎の山|ささやき/.test(SRC), '物語の 先・ひみつ');
 });
 
-test('ごほうび: 第64回の きまり（★5の 装備なし・乗り物なし）・素材や 道具・ゴールド・小さなメダル・はり紙と 同じ', () => {
+test('ごほうび: 第64回の きまり（★5の 装備なし・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   for (const qd of WORK10_QUESTS) {
     const r = qd.reward;
     assert.ok(!r.item && !r.vehicle, `${qd.id}: ★5・乗り物なし`);
@@ -157,7 +157,7 @@ test('ごほうび: 第64回の きまり（★5の 装備なし・乗り物な�
 });
 
 // ───── 42. 大なまず ─────
-test('地下の川の、大なまず: 受ける → サムライ小ぞうの流れがいないと こらしめられない → むしゃぶるい・ハラへった・めん！（その場で やり直し・2回で はじめから）→ 大なまずと 戦う → ごほうび（1回だけ）', async () => {
+test('地下の川の、大なまず: 受ける → サムライ小僧の流れがいないと こらしめられない → むしゃぶるい・ハラへった・めん！（その場で やり直し・2回で はじめから）→ 大なまずと 戦う → ごほうび（1回だけ）', async () => {
   const { bot, c } = await setup(941, { job: 'priest', flags: OPEN3 });
   const qd = W.namazu;
   assert.ok(said(await talkTo(bot, 'fq_namazu_v1'), /何十年/), '受ける 前は ふだんの ことば');
@@ -168,7 +168,7 @@ test('地下の川の、大なまず: 受ける → サムライ小ぞうの流�
   assert.ok(said(await talkTo(bot, 'fq_namazu_v2'), /わくわくしてふるえる/), '話は ヒント');
   const ans = NAMAZU_PLAN.map((x) => x.ans);
   let msgs = await talkTo(bot, 'fq_namazu_spot', ans);
-  assert.ok(said(msgs, /サムライ小ぞうの人が、パーティーに/) && !said(msgs, /どうやって、こらしめる/) && !c.flags[qd.done]);
+  assert.ok(said(msgs, /サムライ小僧の人が、パーティーに/) && !said(msgs, /どうやって、こらしめる/) && !c.flags[qd.done]);
   c.job = 'ryujin_samurai'; // サムライ小ぞう → … → 竜神けんのサムライ
   msgs = await talkTo(bot, 'fq_namazu_spot', [wrong(ans[0]), wrong2(ans[0])]);
   assert.ok(said(msgs, /もう一度、考えてみよう/) && said(msgs, /思い出してから/) && !said(msgs, /力が出ない/) && !battled(msgs, ''), '2回 まちがえたら はじめから');
@@ -181,7 +181,7 @@ test('地下の川の、大なまず: 受ける → サムライ小ぞうの流�
   assert.ok(said(await talkTo(bot, 'fq_namazu_host'), /すいすい/));
 });
 
-test('大なまずの ごほうび: 素材・道具・ゴールド・メダル。1回だけ（サムライ小ぞう ひとりでも とける）', async () => {
+test('大なまずの ごほうび: 素材・道具・ゴールド・メダル。1回だけ（サムライ小僧 ひとりでも とける）', async () => {
   const { bot, c } = await setup(942, { job: 'samurai_kid', flags: OPEN3 });
   await talkTo(bot, 'fq_namazu_host', [0]);
   await rewarded(c, W.namazu, () => talkTo(bot, 'fq_namazu_spot', NAMAZU_PLAN.map((x) => x.ans)), () => talkTo(bot, 'fq_namazu_host'));
@@ -219,7 +219,7 @@ test('夜なかのゴーンの ごほうび: 無差別格闘流の門下生 ひ�
 });
 
 // ───── 道を ふさがない ─────
-test('道を ふさがない: 川の はじめの 岸の 人・物を 置いても、さんばし・里への 出口・立てふだに 行ける。ピラミッドの 岸の とびら・ひびきの石・ピラミッドの 入口にも 行ける', () => {
+test('道を ふさがない: 川の はじめの 岸の 人・物を 置いても、さんばし・里への 出口・立て札に 行ける。ピラミッドの 岸の とびら・ひびきの石・ピラミッドの 入口にも 行ける', () => {
   const m = MAPS.c9c_river;
   for (const flags of [OPEN3, OPEN4, [...OPEN4, ...Object.values(WQ10)]]) {
     const has = (f) => flags.includes(f);
@@ -246,7 +246,7 @@ test('道を ふさがない: 川の はじめの 岸の 人・物を 置いて�
     const a = walk(RIVER_POS.startDock.x + 2, RIVER_POS.startDock.y);
     assert.ok(a.has(`${RIVER_POS.startDock.x},${RIVER_POS.startDock.y}`), '里への 出口');
     assert.ok(a.has(`${RIVER_POS.start.x},${RIVER_POS.start.y}`), '川の はじめの ゆるい所');
-    assert.ok(near(a, RIVER_POS.startPost.x, RIVER_POS.startPost.y), '立てふだ');
+    assert.ok(near(a, RIVER_POS.startPost.x, RIVER_POS.startPost.y), '立て札');
     // ピラミッドの 岸: 入口・立てふだ・とびらの 前・ひびきの石・石の 文字・いらいの 人と 物
     const b = walk(RIVER_POS.shore.x + 1, RIVER_POS.shore.y + 5);
     assert.ok(b.has(`${RIVER_POS.gate.x},${RIVER_POS.gate.y}`), 'ピラミッドの 入口');
@@ -285,7 +285,7 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
 });
 
 // ───── お仕事いらい板: 43まい・8ページ ─────
-test('お仕事いらい板: c9_act3 の 前は 41まい（7ページ）・あとは 42まい（7ページ）・c9_act4 の あとは 43まい（8ページ。8ページ目は 43 の 1まい）。はり紙を 読んで 受けると 地図に しるし', async () => {
+test('お仕事いらい板: c9_act3 の 前は 41まい（7ページ）・あとは 42まい（7ページ）・c9_act4 の あとは 43まい（8ページ。8ページ目は 43 の 1まい）。張り紙を 読んで 受けると 地図に しるし', async () => {
   const at = (L) => ({ flag: (k) => L.includes(k) });
   assert.deepEqual([BEFORE3, OPEN3, BEFORE4, OPEN4].map((L) => [boardList(at(L)).length, boardPages(at(L))]), [[41, 7], [42, 7], [42, 7], [43, 8]]);
   assert.equal(boardPages(), 8);
@@ -297,7 +297,7 @@ test('お仕事いらい板: c9_act3 の 前は 41まい（7ページ）・あ�
   // 1→…→7ページ（つぎ 6 を 7回）→ 8ページ目の 1まい目（ゴーン。0）→ 読む →「うける？」はい（0）→ 8ページ目に もどる → やめる（2）
   const msgs = await talkTo(bot, 'fq_board', [6, 6, 6, 6, 6, 6, 6, 0, 0, 2]);
   const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.ok(said(msgs, /はり紙は43まい/));
+  assert.ok(said(msgs, /張り紙は43まい/));
   assert.match(menus[6][1], /7\/8ページ/);
   assert.deepEqual(menus[6][2].slice(0, 6), FAMILY_QUESTS.slice(36, 42).map((x) => x.name));
   assert.match(menus[7][1], /8\/8ページ/);

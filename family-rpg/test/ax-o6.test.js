@@ -54,7 +54,7 @@ test('第49回 O6: ツッコミは ハリセン・ダーツは 的・タロッ�
   assert.ok(props('ox_sekai_yuushou').has('trophy') && props('ox_yuushou_no_toki').has('trophy'));
 });
 
-test('第49回 O6: 金だらいは 4回 どんどん 大きく（天どん）', () => {
+test('第49回 O6: 金だらいは 4回 どんどん 大きく（天丼）', () => {
   const tubs = collect('ox_tendon', ONE).filter((p) => p.prop === 'tarai').map((p) => p.s);
   assert.equal(tubs.length, 4);
   for (let i = 1; i < 4; i++) assert.ok(tubs[i] > tubs[i - 1]);

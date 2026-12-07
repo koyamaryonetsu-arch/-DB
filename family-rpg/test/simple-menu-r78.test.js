@@ -98,7 +98,7 @@ test('サーバーの settings: menuView を キャラに 入れる。ほかの 
   assert.equal('menuView' in c, false);
 });
 
-test('引っこしコード: くわしい（ふだん）は コードに 入らない。かんたん は 入って もどる（transfer.js は そのまま）', () => {
+test('引っ越しコード: くわしい（ふだん）は コードに 入らない。かんたん は 入って もどる（transfer.js は そのまま）', () => {
   const c = newCharacter({ id: 'abc123', name: 'ユウ', job: 'warrior' });
   const full = parseCode(exportCode(c, 1));
   assert.equal(full.ok, true);
@@ -114,7 +114,7 @@ test('引っこしコード: くわしい（ふだん）は コードに 入ら�
 });
 
 // ───────────── かくす だけ（データは かわらない） ─────────────
-test('かんたん に しても autoOff・cmdOff・お気に入りの ならびは かわらない。戦いの 人も おなじ。くわしい に もどすと 元どおり', async () => {
+test('かんたん に しても autoOff・cmdOff・お気に入りの ならびは かわらない。戦いの 人も おなじ。くわしい に もどすと 元通り', async () => {
   const { bot, c } = await hero('mage', 20);
   const learned = learnedAbilities(c).filter((id) => !ABILITIES[id].fieldOnly);
   assert.ok(learned.length >= 4);

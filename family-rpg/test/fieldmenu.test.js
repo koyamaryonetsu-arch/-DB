@@ -132,7 +132,7 @@ test('目標の しるし: メインの 行き先と たのまれごとの 報�
   const b2 = questMarks(c, 'cave_b2', '洞窟のおくへ進もう（地下2階にカギがあるらしい）');
   assert.ok(b2.some((m) => m.kind === 'main' && !m.via && m.x === 6 && m.y === 26));
   // 海へは 船で
-  const sea = questMarks(c, 'overworld', '南の小島の「海鳴りの洞窟」で、光の玉を取りもどそう');
+  const sea = questMarks(c, 'overworld', '南の小島の「海鳴りの洞窟」で、光の玉を取り戻そう');
   assert.ok(sea.some((m) => m.kind === 'main' && m.via), JSON.stringify(sea));
   // たのまれごと
   const q = subQuests({ flags: { q_wolf_start: 1 }, kills: { wolf: 5 }, quests: { wolfBase: 0 }, items: [] });

@@ -37,7 +37,7 @@ import { dungeonExit } from '../public/js/shared/world/escape.js';
 import { canCall } from '../public/js/shared/world/travel.js';
 import { DAY_MS } from '../public/js/shared/world/clock.js';
 import { gainExp, expForLevel } from '../public/js/shared/stats.js';
-import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
+import { gameFiles, checkFile, checkText } from '../tools/kanji-check.mjs';
 import { Bot, tickN } from './helpers.js';
 
 const at = (frac) => 50 * DAY_MS + Math.round(frac * DAY_MS);
@@ -990,7 +990,7 @@ test('文字: 第6章の ファイルは 文字の ルールの チェックに 
   for (const f of gameFiles().filter((g) => mine.some((x) => g.endsWith(x)))) assert.deepEqual(checkFile(f).filter((r) => r.kind !== 'kana'), [], f);
   const all = JSON.stringify(Object.entries(SCRIPTS).filter(([k]) => k.startsWith('c6_')).map(([, fn]) => { try { return fn(ctx(flagsOf(...UPTO('c6_rion')))); } catch { return []; } }));
   assert.ok(!/\d+さい|\d+年生/.test(all), '年を 言わない');
-  assert.ok(!/[祠跡苗扉]/.test(all), '使えない 漢字（ほこら・いせき・なえ・とびら）');
+  assert.deepEqual(checkText(all).filter((p) => p.kind === 'hard'), [], '使えない 漢字（ほこら・いせき・なえ・とびら）');
 });
 
 test('絵と 音: 第6章の タイル（2D は 16×16 を ぬる・2.5D）・テーマ（2D も 2.5D も）・人の え・6きょく', async () => {

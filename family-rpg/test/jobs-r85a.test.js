@@ -232,7 +232,7 @@ test('第85回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
   }
   assert.deepEqual([...mine].sort(), Object.keys(R85A_ABILITIES).sort());
   // 設計の 技の 名前（10-3 の 表。かえた 名前は docs/plan-r85-jobs-a.md）
-  assert.deepEqual(JOBS.tabi_madoshi.learn.map(([, id]) => ABILITIES[id].name), ['ファイアーボール', '大もり定食', 'ライティング', 'ディグ・ボルト', 'とう賊たいじ', 'フレア・アロー']);
+  assert.deepEqual(JOBS.tabi_madoshi.learn.map(([, id]) => ABILITIES[id].name), ['ファイアーボール', '大もり定食', 'ライティング', 'ディグ・ボルト', '盗賊たいじ', 'フレア・アロー']);
   assert.deepEqual(JOBS.lina.learn.map(([, id]) => ABILITIES[id].name), ['エルメキア・ランス', 'となえる', 'ブラム・ブレイザー', 'レイ・ウイング', 'リカバリィ', 'ドラグ・スレイブ']);
   assert.deepEqual(JOBS.doramata.learn.map(([, id]) => ABILITIES[id].name), ['ゼラス・ブリッド', 'ぞうふくの石', 'ラグナ・ブレード', '特もり定食', 'ドラゴンもまたいで通る', 'ギガ・スレイブ']);
   // 大砲の 呪文（となえて から）は 3つ。今の どの 呪文より 強い（ギガ・スレイブは MP しだい）
@@ -246,7 +246,7 @@ test('第85回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
     assert.ok(mid(a) > Math.max(...same.map(([, o]) => mid(o))), `${a.name} は 今の どの 呪文より 強い`);
   }
   // 「盗ぞくいじめ」は やさしい 名前（いじめる と 言わない）
-  assert.equal(ABILITIES.tm_touzoku.name, 'とう賊たいじ');
+  assert.equal(ABILITIES.tm_touzoku.name, '盗賊たいじ');
   // 定食は MP が いらない（大もり）か 少し（特もり）・オートの ふつうの 回復には 入れない
   assert.equal(ABILITIES.tm_oomori.mp, 0);
   for (const id of ['tm_oomori', 'dr_tokumori']) {
@@ -478,7 +478,7 @@ test('第85回 A の ラグナ・ブレード: 敵1体に 特大・ききにく�
   assert.equal(t.form, 'x');
 });
 
-test('第85回 A の フレア・アロー・とう賊たいじ・ドラゴンもまたいで通る', () => {
+test('第85回 A の フレア・アロー・盗賊たいじ・ドラゴンもまたいで通る', () => {
   // フレア・アロー: ばらばらの 敵に 4本
   const { b, me } = setup('tabi_madoshi', { enemies: ['rockman', 'rockman', 'rockman'] });
   const fa = use(b, me, { type: 'ability', id: 'tabi_madoshi_sig' });
@@ -504,7 +504,7 @@ test('第85回 A の フレア・アロー・とう賊たいじ・ドラゴン�
 });
 
 // ───────────── オート ─────────────
-test('第85回 A の オート: ボスには となえる → 大砲・ざこには ふつうの 呪文・前ぶれの 時は となえない・MP が 少ないと 定食・ほかの 職業は かわらない', () => {
+test('第85回 A の オート: ボスには となえる → 大砲・ざこには ふつうの 呪文・前触れの 時は となえない・MP が 少ないと 定食・ほかの 職業は かわらない', () => {
   const pick = (job, o = {}, fn = () => {}) => {
     const s = setup(job, { seed: 11, ...o });
     s.me.abilities = learnedAbilities(s.c);
@@ -549,7 +549,7 @@ test('第85回 A の オート: ボスには となえる → 大砲・ざこに
 });
 
 // ───────────── ひらめき・合体技・試練・ひとこと・乗り物 ─────────────
-test('第85回 A の ひらめき技: 3つの 職業に 1つずつ・データ・文字・使いこむと ひらめく', () => {
+test('第85回 A の ひらめき技: 3つの 職業に 1つずつ・データ・文字・使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R85A_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R85A).sort(), [...ids].sort());
   assert.deepEqual(NEW.map((j) => ids.filter((id) => HIRA_R85A_ABILITIES[id].job === j).length), [1, 1, 1]);
@@ -724,7 +724,7 @@ test('第85回 A の えんしゅつ: 看板の 技・大事な 技（光の 輪
 });
 
 // ───────────── 新しい 系統どうしが 同じ パーティー（第83回 A班 軍師・第84回 A班 幽☆遊☆白書・第84回 B班 らんま・第85回 A班） ─────────────
-test('第85回 A の まぜた パーティー: 軍師の 作戦・号令・れい丸・らんまの すがたと、となえる・大砲が おたがいを こわさない', () => {
+test('第85回 A の まぜた パーティー: 軍師の 作戦・号令・霊丸・らんまの すがたと、となえる・大砲が おたがいを こわさない', () => {
   const mk = (id, job) => {
     const c = newCharacter({ id, name: id, job: 'mage' });
     gainExp(c, expForLevel(60));
@@ -766,7 +766,7 @@ test('第85回 A の まぜた パーティー: 軍師の 作戦・号令・れ�
   assert.equal(reiLeft(yu), rei0 - 1);
   assert.ok(dr.r85aChant, 'ほかの 人の 技では となえは 消えない');
   assert.equal(pub(yu).r85aChant, 0);
-  assert.ok(pub(yu).r84aRei && !pub(dr).r84aRei, 'れい丸の 数は ゆう助だけ');
+  assert.ok(pub(yu).r84aRei && !pub(dr).r84aRei, '霊丸の 数は 幽助だけ');
   assert.ok(dmgOf(use(b, dr, { type: 'ability', id: 'dr_ragna' })) > 0);
   // らんまの すがたは かわらない・らんまは となえる 札を 持たない
   use(b, ra, { type: 'ability', id: 'ms_mizu', form: 'mizu' });

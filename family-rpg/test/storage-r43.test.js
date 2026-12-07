@@ -446,7 +446,7 @@ test('古い セーブ（storage が ない）は 空。知らない 魔物は �
   assert.ok(c.monsterSeq > 3);
 });
 
-test('引っこしコード: あずかり所の 魔物も のる（KIZUNA-2 も 3 も 5 も）', { timeout: 60000 }, async () => {
+test('引っ越しコード: あずかり所の 魔物も のる（KIZUNA-2 も 3 も 5 も）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await solo(13);
   fill(c, 6);
   for (const e of c.companions.slice(0, 3)) assert.ok(depositMonster(world, bot.s, e.key).ok);

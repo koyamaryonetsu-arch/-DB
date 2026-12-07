@@ -57,12 +57,12 @@ const useGear = (b, me, slot) => {
 };
 
 // ───────────── 品 ─────────────
-test('G14: 品の 数（鋼のれん金術師 26・アナと雪の女王 25）。今 ある 品にも 作品（チョークは れん金術師の 品。強さ・値段は そのまま）', () => {
+test('G14: 品の 数（鋼の錬金術師 26・アナと雪の女王 25）。今 ある 品にも 作品（チョークは 錬金術師の 品。強さ・値段は そのまま）', () => {
   assert.equal(Object.keys(ITEMS_R88_HAGAREN).length, 26);
   assert.equal(Object.keys(ITEMS_R88_FROZEN).length, 25);
   assert.equal(newIds('hagaren').length, 26);
   assert.equal(newIds('frozen').length, 25);
-  assert.equal(WORKS.hagaren.name, '鋼のれん金術師');
+  assert.equal(WORKS.hagaren.name, '鋼の錬金術師');
   assert.equal(WORKS.frozen.name, 'アナと雪の女王');
   assert.deepEqual(ids('hagaren').filter((id) => ITEMS[id].src !== 'r88').sort(), ['automail_arm', 'chalk', 'philosopher_stone']);
   assert.deepEqual(ids('frozen').filter((id) => ITEMS[id].src !== 'r88').sort(), ['c7it_queen_robe', 'snowqueen_shield', 'tmd_snow_queen_ring']);
@@ -157,7 +157,7 @@ test('G14: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）。顔�
 });
 
 // ───────────── 発火布の手ぶくろと 雨 ─────────────
-test('G14: 発火布の手ぶくろ … 晴れなら 敵全体に 炎。雨の 時は しめって 火が 出ない（1回は へらない。雨が やめば 使える）', () => {
+test('G14: 発火布の手袋 … 晴れなら 敵全体に 炎。雨の 時は しめって 火が 出ない（1回は へらない。雨が やめば 使える）', () => {
   // 晴れ（天気なし も 同じ）
   for (const kind of ['sun', null]) {
     const c = hero('warrior');
@@ -200,7 +200,7 @@ test('G14: 発火布の手ぶくろ … 晴れなら 敵全体に 炎。雨の �
 });
 
 // ───────────── そろいと 第5のせいれいのドレス ─────────────
-test('G14: 4つの せいれいの しるしは 1人が 4つ 持つと しょう号「第5のせいれい」', () => {
+test('G14: 4つの せいれいの しるしは 1人が 4つ 持つと 称号「第5のせいれい」', () => {
   assert.deepEqual(GEAR_SETS.frozen_spirits.items, SPIRIT_MARKS);
   for (const id of SPIRIT_MARKS) {
     assert.equal(ITEMS[id].set, 'frozen_spirits', id);
@@ -318,7 +318,7 @@ test('G14: ガチャガチャ（2作品が ならぶ。ライバル・伝説・�
   for (const id of SPIRIT_MARKS) assert.ok(pf.all.includes(id), id);
 });
 
-test('G14: 試練の ごほうび（はがねのれん金術師 → 赤いコート・雪の女王 → 氷のドレス）', () => {
+test('G14: 試練の ごほうび（鋼の錬金術師 → 赤いコート・雪の女王 → 氷のドレス）', () => {
   assert.equal(trialGiftOf('fullmetal'), 'r88_hg_coat');
   assert.equal(trialGiftOf('snow_queen'), 'r88_fz_icedress');
   assert.equal(ITEMS.r88_hg_coat.name, '赤いコート');
@@ -330,7 +330,7 @@ test('G14: 試練の ごほうび（はがねのれん金術師 → 赤いコー
 });
 
 // ───────────── セーブと 引っこし ─────────────
-test('G14: セーブと 引っこしコード（ライバル・品・ドレスを もらった 記録）', () => {
+test('G14: セーブと 引っ越しコード（ライバル・品・ドレスを もらった 記録）', () => {
   const c = hero('snow_queen');
   c.rivals = { hg_greed: 1, fz_giant: 1 };
   for (const id of [...SPIRIT_MARKS, 'r88_hg_tate', 'r88_hg_hoko', 'r88_hg_hakka']) addItem(c, id, 1);

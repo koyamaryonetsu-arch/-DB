@@ -127,12 +127,12 @@ test('マップ: 劇場（ロビー・客席・機械室・屋上）・おみや
 });
 
 // ───── 1. 劇場の空調 ─────
-test('劇場の空調をなおせ: ふき出し口 → 空調機（フィルター）→ 室外機（すなぼこりの魔物）→ 満席 → かん気（ダンパー）→ 省エネの温度 → ごほうび。職業のしばり（仲間も数える・馬車は数えない）', async () => {
+test('劇場の空調をなおせ: 吹き出し口 → 空調機（フィルター）→ 室外機（すなぼこりの魔物）→ 満席 → かん気（ダンパー）→ 省エネの温度 → ごほうび。職業のしばり（仲間も数える・馬車は数えない）', async () => {
   const { world, bot, c } = await setup(391);
   let msgs = await talkTo(bot, 'fq_th_manager', [0]);
   assert.ok(c.flags[FQ.acStart]);
   assert.ok(said(msgs, /空調のことにくわしい仲間/), '設備屋が いない 時の ことば');
-  assert.equal(q(c, '劇場の空調をなおせ').find, 'fq_th_vent_a', '地図の しるし: ふき出し口');
+  assert.equal(q(c, '劇場の空調をなおせ').find, 'fq_th_vent_a', '地図の しるし: 吹き出し口');
   // ふき出し口は だれでも 調べられる
   msgs = await talkTo(bot, 'fq_th_vent_a');
   assert.ok(c.flags[FQ.acVent] && said(msgs, NEED));
@@ -303,24 +303,24 @@ test('カナトコの料理大会: うわさ → 材料3つ（きらきら・魔
 });
 
 // ───── 4. 消えた教会のかね ─────
-test('ルミナの町の、消えた教会のかね: 手がかり3つ・話4人 → だれが・なぜ（まちがえても聞きなおせる）→ カラスのクロ → かねがひびく', async () => {
+test('ルミナの町の、消えた教会のかね: 手掛かり3つ・話4人 → だれが・なぜ（まちがえても聞きなおせる）→ カラスのクロ → かねがひびく', async () => {
   const { bot, c } = await setup(395, { job: 'warrior' });
   await talkTo(bot, 'fq_bell_sister', [0]);
   assert.ok(c.flags[FQ.bellStart]);
   assert.equal(q(c, 'ルミナの町の、消えた教会のかね').find, 'fq_bell_stand');
   // 手がかりが そろう 前は まだ
   let msgs = await talkTo(bot, 'fq_bell_sister');
-  assert.ok(said(msgs, /手がかりは、あと3つ/) && !c.flags[FQ.bellSolved]);
+  assert.ok(said(msgs, /手掛かりは、あと3つ/) && !c.flags[FQ.bellSolved]);
   for (const id of ['fq_bell_stand', 'fq_bell_feather', 'fq_bell_mud', 'fq_bell_w1', 'fq_bell_w2', 'fq_bell_w3', 'fq_bell_w4']) await talkTo(bot, id);
   assert.ok(BELL_CLUES.every((k) => c.flags[k]) && BELL_TALKS.every((k) => c.flags[k]));
   assert.equal(q(c, 'ルミナの町の、消えた教会のかね').ready, true);
   // 警察官・探ていの 系統が いないと 見ぬけない
   msgs = await talkTo(bot, 'fq_bell_sister', BELL_ANSWER);
-  assert.ok(said(msgs, /警察官か探ていの人が、パーティーに/) && !c.flags[FQ.bellSolved]);
+  assert.ok(said(msgs, /警察官か探偵の人が、パーティーに/) && !c.flags[FQ.bellSolved]);
   c.job = 'oshiri_tantei'; // 少年探てい団 → おしり探てい
   // まちがい（だれ・なぜ）→ もう一度
   msgs = await talkTo(bot, 'fq_bell_sister', [0]);
-  assert.ok(said(msgs, /手がかりと合わないみたい/) && !c.flags[FQ.bellSolved]);
+  assert.ok(said(msgs, /手掛かりと合わないみたい/) && !c.flags[FQ.bellSolved]);
   await talkTo(bot, 'fq_bell_sister', [BELL_ANSWER[0], 1]);
   assert.ok(!c.flags[FQ.bellSolved], BELL_WHY[1]);
   await talkTo(bot, 'fq_bell_sister', BELL_ANSWER);
@@ -421,7 +421,7 @@ test('クエストの画面・地図のしるし・「はなす」のヒント',
   // サファラの 町では 劇場の 入り口に しるし（中の 人への 道しるべ）
   const marks = questMarks(c, 'south', '');
   assert.ok(marks.some((m) => m.label === '劇場の空調をなおせ' && m.via && THEATER_DOOR.some((d) => d.x === m.x && d.y === m.y)), '劇場の 入り口');
-  assert.ok(questMarks(c, 'fq_th_hall', '').some((m) => m.label === '劇場の空調をなおせ' && !m.via), '客席の ふき出し口');
+  assert.ok(questMarks(c, 'fq_th_hall', '').some((m) => m.label === '劇場の空調をなおせ' && !m.via), '客席の 吹き出し口');
   assert.match(sideQuestHint(c), /劇場の空調をなおせ/);
   // ぜんぶ 受けると 5つ ならぶ
   const all = { flags: { c5_clear: true, [FQ.acStart]: true, [FQ.shopStart]: true, [FQ.cookStart]: true, [FQ.bellStart]: true, [FQ.railStart]: true }, items: [], keyItems: [] };
@@ -448,7 +448,7 @@ test('戦い: 第1部クリアのころ（Lv55〜58）の 4人なら 完全オ�
 });
 
 // ───── 絵 ─────
-test('絵: 劇場の設備（ふき出し口・メーター・空調機・室外機・ダンパー・かんしばん）・かねの台・カラス・こわれた線路と 人の みため', () => {
+test('絵: 劇場の設備（吹き出し口・メーター・空調機・室外機・ダンパー・かんしばん）・かねの台・カラス・こわれた線路と 人の みため', () => {
   const props = new Set();
   for (const m of Object.values(MAPS)) for (const n of m.npcs) if (n.id.startsWith('fq_')) {
     if (n.sprite.startsWith('mon:')) props.add(n.sprite.slice(4));
@@ -482,10 +482,10 @@ test('文字: 新しい ゲームの 文字は 小学校で習う漢字だけ・
 });
 
 // ───── ルミナの町の たのまれごとの 掲示板 ─────
-test('掲示板: ルミナの町の広場に いつも 立つ・はり紙に 中み・職業・会う人・ごほうび', async () => {
+test('掲示板: ルミナの町の広場に いつも 立つ・張り紙に 中み・職業・会う人・ごほうび', async () => {
   const hit = npcAnywhere('fq_board');
   assert.ok(hit && hit.map === 'overworld', 'ルミナの町（フィールドの中の町）');
-  assert.ok(condOk(hit.n.show, () => false), '第1部クリアの前から 立っている（はり紙は まだ ない）');
+  assert.ok(condOk(hit.n.show, () => false), '第1部クリアの前から 立っている（張り紙は まだ ない）');
   assert.ok(MONSTER_ART.fq_board, '掲示板の絵');
   // ごほうびの 一らんは 本当の ごほうびと 同じ
   // （第41回の 6つは だいほんが reward(Q.<id>) で 一らんの ごほうびを そのまま 使う。work-quests.test.js で 本当に もらえるかを 見る）
@@ -500,11 +500,11 @@ test('掲示板: ルミナの町の広場に いつも 立つ・はり紙に 中
   // 1まい目（劇場）を 読んで、「受ける？」に いいえ、一らんに もどって、やめる（1ページ目は 6まい＋つぎのページへ＋やめる）
   const msgs = await talkTo(bot, 'fq_board', [0, 1, 7]);
   assert.ok(said(msgs, /お仕事いらい板/));
-  assert.ok(said(msgs, /はり紙は17まい。まだすんでいないのは17まい/));
+  assert.ok(said(msgs, /張り紙は17まい。まだすんでいないのは17まい/));
   assert.ok(said(msgs, /劇場が暑くて/));
   // 第76回: はり紙は 大きな まど 1まい（choice の 5つ目に 中み。sidequests-family.js の boardPaper）
   const paper = msgs.flatMap((m) => (m.t === 'script' ? m.steps : [])).find((st) => st[0] === 'choice' && st[4])?.[4];
-  assert.ok(paper, 'はり紙の 中み');
+  assert.ok(paper, '張り紙の 中み');
   assert.deepEqual(paper.jobs.slice(0, 3), ['設備屋', 'ryonetsu', '天才しせつ管理者'], '系統の 職業 ぜんぶ');
   assert.ok(paper.where.includes('サファラ劇場の中') && paper.who === '支配人ラシード');
   assert.deepEqual(paper.rewards.map((r) => `${r.name}:${r.kind}`), ['空調名人のバッジ:acc', '高所作業車:vehicle']);
@@ -539,10 +539,10 @@ test('掲示板: 職業の 系統が 長くても 1行20文字・1ページ2行�
   }
 });
 
-test('掲示板: 第1部クリアの前に 読むと「まだ はり紙が ない」（はり紙の 一らんは 出ない）', async () => {
+test('掲示板: 第1部クリアの前に 読むと「まだ 張り紙が ない」（張り紙の 一らんは 出ない）', async () => {
   const { bot } = await setup(392, { flags: ['c4_clear', 'c3_clear', 'c2_clear', 'c1_clear'] });
   const msgs = await talkTo(bot, 'fq_board');
-  assert.ok(said(msgs, /まだ、はり紙は1まいもはられていない/));
+  assert.ok(said(msgs, /まだ、張り紙は1まいもはられていない/));
   assert.ok(said(msgs, /第1部をクリアしたら/));
   assert.ok(!msgs.some((m) => m.t === 'script' && m.steps.some((st) => st[0] === 'choice')), '一らんは 出ない');
 });

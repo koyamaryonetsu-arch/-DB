@@ -40,7 +40,7 @@ test('同じ 名前の 技: 1つを 使わない に すると、戦いでは �
   }
 });
 
-test('同じ 名前の 技: 作戦の 画面で 切りかえると、同じ 名前の 技も いっしょに かわる（サーバー）', async () => {
+test('同じ 名前の 技: 作戦の 画面で 切り替えると、同じ 名前の 技も いっしょに かわる（サーバー）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(7), rateLimit: false });
   const bot = new Bot(world, 'テスト');
   await bot.login();

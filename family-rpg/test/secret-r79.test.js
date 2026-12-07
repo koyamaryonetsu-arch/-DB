@@ -259,7 +259,7 @@ test('テーマの 表: 12こ いじょう。だれにでも 出る テーマと
   assert.equal(new Set(gated.map((t) => t.bit)).size, gated.length);
   for (const t of SD_THEMES) {
     assert.ok(t.label && t.shape && t.craft, t.id);
-    for (const s of t.signs) assert.ok(s.length <= 24, `短い 立てふだ: ${s}`);
+    for (const s of t.signs) assert.ok(s.length <= 24, `短い 立て札: ${s}`);
   }
   // フラグは 物語で 本当に たつ もの
   const all = new Set(STORY_STEPS);
@@ -393,7 +393,7 @@ test('ネタバレを さける（家族）: いっしょに 入る みんなが
 });
 
 // ───────────── 3. どの 階も 行ける ─────────────
-test('どの 階も: 着いた 所から 下り階段へ 行ける（氷・流れる ゆか・落とし穴 こみ。どこで 止まっても）。人・立てふだ・宝箱に 話せる', { timeout: 300000 }, () => {
+test('どの 階も: 着いた 所から 下り階段へ 行ける（氷・流れる ゆか・落とし穴 こみ。どこで 止まっても）。人・立て札・宝箱に 話せる', { timeout: 300000 }, () => {
   const runs = [
     { mask: SD_THEME_ALL, r: 1, upto: SD_MAX },
     { mask: 0, r: 7, upto: 200 },
@@ -468,7 +468,7 @@ test('しかけの きまり（sdReach）: 氷は すべる・流れる ゆか�
   assert.equal(r.goal, false, '穴を こえられない');
 });
 
-test('テーマの しかけ: にせものの 階段・宝箱（当たりは 階段の むき・中みは なし）・休けい中の 魔物・まよいの職人', { timeout: 60000 }, async () => {
+test('テーマの しかけ: にせものの 階段・宝箱（当たりは 階段の むき・中みは なし）・休憩中の 魔物・まよいの職人', { timeout: 60000 }, async () => {
   const { bot, c } = await hero(85);
   // 階段だらけ・宝箱だらけ・休けい中・作りかけ の 階を さがす（mask 0）
   const find = (id) => {
@@ -522,7 +522,7 @@ test('テーマの しかけ: にせものの 階段・宝箱（当たりは 階
   assert.ok(tea);
   const mon = tea.npcs.find((n) => n.script === 'sd_tea');
   assert.ok(mon.sprite.startsWith('mon:'));
-  assert.equal(tea.zoneAt(mon.x, mon.y), 'safe:sd', '休けいの へやは 魔物が 出ない');
+  assert.equal(tea.zoneAt(mon.x, mon.y), 'safe:sd', '休憩の へやは 魔物が 出ない');
   await place(bot, tea.id, mon.x + 0.5, mon.y + 1.5);
   from = bot.msgs.length;
   bot.talk(mon.id);

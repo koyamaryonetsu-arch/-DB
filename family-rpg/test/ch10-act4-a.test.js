@@ -216,12 +216,12 @@ test('台本の きまり: 第1部・第2部の ひみつ・カイ・ソリト�
   // 女王は 鏡の ひとことだけ（だれかは 書かない）
   const says = JSON.parse(JSON.stringify(scenes)).flat(1).filter((s) => Array.isArray(s) && s[0] === 'say');
   const queen = says.filter((s) => String(s[2]).includes('女王'));
-  assert.deepEqual(queen.map((s) => [s[1], s[2]]), [['ミラーレ', '…女王さまに、お知らせせねば。']]);
+  assert.deepEqual(queen.map((s) => [s[1], s[2]]), [['ミラーレ', '…女王様に、お知らせせねば。']]);
   // 鏡は「光の弱い者に、用はない」
   assert.ok(says.some((s) => String(s[2]).includes('光の弱い者に、用はない')));
   // 少年は 何も 言わない（わけを 書かない）
   assert.deepEqual(says.filter((s) => s[1] === 'アルゴル'), []);
-  assert.ok(text.includes('何も言わず、立ちつくしている'));
+  assert.ok(text.includes('何も言わず、立ち尽くしている'));
   // 像は 光る だけ（名前・ことば なし）
   const bridge = JSON.stringify(scenes[7]);
   assert.ok(bridge.includes('4つの像が、しずかに、光った'));
@@ -234,7 +234,7 @@ test('台本の きまり: 第1部・第2部の ひみつ・カイ・ソリト�
   assert.ok(text.includes('ひびが入った') && text.includes('空のさけめへ、帰っていった'));
 });
 
-test('閉じた 幕（PART3_C10D_OPEN）: くぼ地で 音さを 鳴らしても 始まらない・第3幕 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
+test('閉じた 幕（PART3_C10D_OPEN）: 窪地で 音さを 鳴らしても 始まらない・第3幕 クリアの 目標は 今の まま・幕を 開けた 形も ためす', () => {
   const a3 = flagsOf(...UPTO('c10_act3'));
   const closed = c10dScripts(c10dTitleSteps, false);
   assert.deepEqual(closed.c10d_fork_event(ctx(a3)), []);
@@ -279,7 +279,7 @@ test('目標: 一本道の 目標・すすみぐあいから なおせる・行�
   }
 });
 
-test('前の 章を 遊んで いる 人を こわさない: 星の塔・星見の丘・くぼ地に 足したのは フラグで 出る 物だけ・足した とびらには open の タイル', () => {
+test('前の 章を 遊んで いる 人を こわさない: 星の塔・星見の丘・窪地に 足したのは フラグで 出る 物だけ・足した とびらには open の タイル', () => {
   openAct();
   const f1 = MAPS.star_tower_1f, top = MAPS.star_tower_top, ow = MAPS.overworld, cr = MAPS.c9a_crater;
   for (const has of [() => false, hasOf(UPTO('c10_act3'))]) {
@@ -302,7 +302,7 @@ test('前の 章を 遊んで いる 人を こわさない: 星の塔・星見�
   assert.deepEqual([HILL_BRIDGE10D.x, HILL_BRIDGE10D.y], [63, 78]);
   // てっぺんの 祭だんは 今の まま（第4幕の 前）
   assert.deepEqual(SCRIPTS.c5_altar(ctx(flagsOf(...UPTO('c10_act3')))), SCRIPTS.c5_altar(ctx(flagsOf(...UPTO('c5_sky')))));
-  assert.ok(JSON.stringify(SCRIPTS.c5_altar(ctx(flagsOf(...UPTO('c10_act3'), 'c10d_start')))).includes('光の、階段だ'), '祭だんで 音さ');
+  assert.ok(JSON.stringify(SCRIPTS.c5_altar(ctx(flagsOf(...UPTO('c10_act3'), 'c10d_start')))).includes('光の、階段だ'), '祭壇で 音さ');
   // 着く 所は どの すすみぐあいでも 立てる（ワープの マスでは ない）
   for (const [m, p] of [[top, TOP_ARRIVE10D], [top, TOP_BACK10D], [f1, TOWER1_BACK10D]]) {
     for (const has of [() => false, () => true]) assert.ok(canStand(m, p.x + 0.5, p.y + 0.5, has), `${m.id} ${p.x},${p.y}`);
@@ -327,7 +327,7 @@ test('前の 章を 遊んで いる 人を こわさない: 星の塔・星見�
   assert.ok(condOk(hill.show, hasOf(['c10_note_do'])) && !condOk(hill.show, hasOf(['c10_note_do', 'c10d_bridge'])));
 });
 
-test('星の 階段: 一本道・門は 番人に 勝つまで 通れない・開いた 門は 開いた まま・いずみは おどり場に・宝箱に とどく・着く 所', () => {
+test('星の 階段: 一本道・門は 番人に 勝つまで 通れない・開いた 門は 開いた まま・いずみは 踊り場に・宝箱に とどく・着く 所', () => {
   const ups = { [C10D_MAP.stair1]: STAIR1_POS, [C10D_MAP.stair2]: STAIR2_POS, [C10D_MAP.stair3]: STAIR3_POS };
   let wellNo = 0;
   for (const id of C10D_STAIR_MAPS) {
@@ -352,8 +352,8 @@ test('星の 階段: 一本道・門は 番人に 勝つまで 通れない・�
     // おどり場（負けた 時に 目を 覚ます 所）は 立てて、その 門の 前へ 歩ける
     for (const G of P.gates) {
       const has = hasOf(C10D_GATES.slice(0, G.g - 1));
-      for (const h of [has, () => true]) assert.ok(canStand(map, G.landing.x + 0.5, G.landing.y + 0.5, h), `${id} おどり場 ${G.g}`);
-      assert.ok(reachFrom(map, has, G.landing).has(key(G.front.x, G.front.y)), `${id} おどり場 ${G.g} から 門の 前へ`);
+      for (const h of [has, () => true]) assert.ok(canStand(map, G.landing.x + 0.5, G.landing.y + 0.5, h), `${id} 踊り場 ${G.g}`);
+      assert.ok(reachFrom(map, has, G.landing).has(key(G.front.x, G.front.y)), `${id} 踊り場 ${G.g} から 門の 前へ`);
       // いずみ g は 門 g の 前の おどり場に ある
       const w = P.wells[P.gates.indexOf(G)];
       assert.ok(nextTo(reachFrom(map, has, G.landing), w), `いずみ ${G.g} は 門 ${G.g} の 前`);
@@ -377,7 +377,7 @@ test('星の 階段: 一本道・門は 番人に 勝つまで 通れない・�
   for (const id of C10D_MAP_IDS) assert.ok(MAPS[id].tiles.includes(T.CLOUD_SEA) && TILE_INFO[T.CLOUD_SEA].solid);
 });
 
-test('サーバー: 星の いずみ（リーダーが えらぶ・パーティーで 1つ・おどり場ごとに 1回きり・ほかの 人には 何を えらんだか）', async () => {
+test('サーバー: 星の いずみ（リーダーが えらぶ・パーティーで 1つ・踊り場ごとに 1回きり・ほかの 人には 何を えらんだか）', async () => {
   const world = fixedWorld(9911);
   const { A, B, oA, oB } = await party2(world);
   for (const P of [A, B]) Object.assign(P.c.flags, flagsOf('c10d_start', 'c10d_top'));
@@ -422,7 +422,7 @@ test('サーバー: 星の いずみ（リーダーが えらぶ・パーティ�
   assert.ok(!A.c.flags.c10d_well4);
 });
 
-test('サーバー: 門の 番人に 負けると その 門の 前の おどり場から・3回 負けると いずみが もう 一度 だけ わく・いただきは 入口から', async () => withOld(OLD10, async () => {
+test('サーバー: 門の 番人に 負けると その 門の 前の 踊り場から・3回 負けると いずみが もう 一度 だけ わく・いただきは 入口から', async () => withOld(OLD10, async () => {
   const world = fixedWorld(9912);
   const { bot, c } = await act3Player(world, 'ソラ');
   Object.assign(c.flags, flagsOf('c10d_start', 'c10d_top', 'c10d_gate1', 'c10d_well2'));
@@ -436,7 +436,7 @@ test('サーバー: 門の 番人に 負けると その 門の 前の おどり
     bot.choice = 0;
     assert.ok(said(bot, '1人ずつ、たおしていけ'), `${n}回め: ノクトの ヒント（第110回 M班: 新しい 文）`);
     assert.equal(bot.s.map, C10D_MAP.stair2);
-    assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [G2.landing.x, G2.landing.y], `${n}回め: おどり場で 目を 覚ます`);
+    assert.deepEqual([Math.floor(bot.s.x), Math.floor(bot.s.y)], [G2.landing.x, G2.landing.y], `${n}回め: 踊り場で 目を 覚ます`);
     assert.equal(c.hp, computeStats(c).maxHp, 'HP は 全滅の きまり（全部 回復）');
     assert.ok(!c.flags.c10d_gate2);
     assert.equal(lossOf10d(world, bot.s, 2).n, n);
@@ -471,7 +471,7 @@ test('サーバー: 門の 番人に 負けると その 門の 前の おどり
   assert.ok(!c.flags.c10d_mirror);
 }));
 
-test('サーバー: 回線が 切れて すぐ もどる（同じ セッションを ひきつぐ）→ 次の 門の 前の おどり場・開いた 門は 開いた まま', async () => {
+test('サーバー: 回線が 切れて すぐ もどる（同じ セッションを ひきつぐ）→ 次の 門の 前の 踊り場・開いた 門は 開いた まま', async () => {
   const world = fixedWorld(9913, { offline: false, checkPassword: () => true });
   const A = await act3Player(world, 'ソラ');
   Object.assign(A.c.flags, flagsOf('c10d_start', 'c10d_top', 'c10d_gate1', 'c10d_gate2'));
@@ -487,11 +487,11 @@ test('サーバー: 回線が 切れて すぐ もどる（同じ セッショ�
   assert.ok(A2.resumed, '同じ セッションを ひきついだ');
   assert.equal(A2.s.map, C10D_MAP.stair2);
   const G3 = GATE_INFO10D[3];
-  assert.deepEqual([Math.floor(A2.s.x), Math.floor(A2.s.y)], [G3.landing.x, G3.landing.y], '門 3 の 前の おどり場');
+  assert.deepEqual([Math.floor(A2.s.x), Math.floor(A2.s.y)], [G3.landing.x, G3.landing.y], '門 3 の 前の 踊り場');
   assert.ok(!isBlocked(MAPS[C10D_MAP.stair2], GATE_INFO10D[2].x, GATE_INFO10D[2].y, world.hasFlagFn(A2.s)), '門 2 は 開いた まま');
 });
 
-test('通し（ひとり）: くぼ地 → 星の塔の 金色の ゆか → てっぺん → 星の 階段（門 4つ・いずみ）→ いただきの 鏡 → 金の 音 → 星見の丘の 星の橋 → 金の 台（c10_act4）', async () => {
+test('通し（ひとり）: 窪地 → 星の塔の 金色の ゆか → てっぺん → 星の 階段（門 4つ・いずみ）→ いただきの 鏡 → 金の 音 → 星見の丘の 星の橋 → 金の 台（c10_act4）', async () => {
   const world = fixedWorld(9914);
   const { bot, c } = await act3Player(world, 'ソラ');
   const fought = [];
@@ -538,7 +538,7 @@ test('通し（ひとり）: くぼ地 → 星の塔の 金色の ゆか → て
   assert.ok(fought.includes(C10D_BATTLE.mirror), '鏡の 戦い');
   assert.ok(c.flags[C10D.mirror] && c.flags[C10D.note] && (c.keyItems || []).includes('note_do'), '金の 音');
   assert.ok(said(bot, '光の弱い者に、用はない'));
-  assert.ok(said(bot, '女王さまに、お知らせせねば'));
+  assert.ok(said(bot, '女王様に、お知らせせねば'));
   assert.ok(said(bot, 'さいごの、ひとふしまで'), '7ふしの 歌');
   assert.equal(c.objective, C10D_OBJ.hill);
   assert.deepEqual(fought.filter((f) => f !== 'field'), [...C10D_GATE_BATTLES, C10D_BATTLE.mirror], '決まった 戦いは 5つ');
@@ -562,7 +562,7 @@ test('通し（ひとり）: くぼ地 → 星の塔の 金色の ゆか → て
   assert.ok(said(bot, '7つの台が、全部、光った'));
   assert.ok(said(bot, '台は、7つ、作ったはず'));
   assert.equal(c.objective, act4ClearObjective());
-  assert.equal(c.objective, C11A_START_OBJ, '第3章 第1幕が 開いて いる: ながれ星のくぼ地で、ガンツと話そう');
+  assert.equal(c.objective, C11A_START_OBJ, '第3章 第1幕が 開いて いる: 流れ星の窪地で、ガンツと話そう');
   const has = (f) => !!c.flags[f];
   assert.ok(MAPS.c9a_crater.npcs.find((n) => n.id === 'c10_ped_do_on2' && condOk(n.show, has)), '光った 金の 台');
   assert.ok(MAPS.c9a_crater.npcs.find((n) => n.id === 'c10d_ped8' && condOk(n.show, has)), '8つめの 台');

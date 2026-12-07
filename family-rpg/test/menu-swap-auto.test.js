@@ -22,7 +22,7 @@ async function hero(job = 'warrior', level = 20) {
 }
 const lastMenu = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 
-test('装備の 入れかえ: 仲間が 装備している 物を もらい、自分の 物を わたす', async () => {
+test('装備の 入れ替え: 仲間が 装備している 物を もらい、自分の 物を わたす', async () => {
   const { world, bot, s } = await hero('warrior');
   recruitNpc(world, s, 'npc_gard', { force: true });
   const me = s.char;
@@ -33,7 +33,7 @@ test('装備の 入れかえ: 仲間が 装備している 物を もらい、�
   assert.equal(lastMenu(bot).ok, true, lastMenu(bot).text);
   assert.equal(me.equip.weapon, 'iron_sword');
   assert.equal(gard.equip.weapon, 'wood_sword');
-  assert.match(lastMenu(bot).text, /入れかえた/);
+  assert.match(lastMenu(bot).text, /入れ替えた/);
   // 仲間の 側から（仲間が 自分の 物を もらう）
   bot.send({ t: 'menu', action: 'swapEquip', slot: 'weapon', who: 'npc_gard', from: 'self' });
   assert.equal(lastMenu(bot).ok, true, lastMenu(bot).text);
@@ -41,7 +41,7 @@ test('装備の 入れかえ: 仲間が 装備している 物を もらい、�
   assert.equal(me.equip.weapon, 'wood_sword');
 });
 
-test('装備の 入れかえ: 自分が なにも 装備していない ときは もらうだけ。相手が 装備できない 物は ふくろへ', async () => {
+test('装備の 入れ替え: 自分が なにも 装備していない ときは もらうだけ。相手が 装備できない 物は ふくろへ', async () => {
   const { world, bot, s } = await hero('warrior');
   recruitNpc(world, s, 'npc_gard', { force: true });
   recruitNpc(world, s, 'npc_mina', { force: true });
@@ -75,7 +75,7 @@ test('装備の 入れかえ: 自分が なにも 装備していない とき�
   assert.equal(mina.equip.weapon, 'oak_staff');
 });
 
-test('装備の 入れかえ: 装備できない 物・おなじ 人・知らない 人は ことわる', async () => {
+test('装備の 入れ替え: 装備できない 物・おなじ 人・知らない 人は ことわる', async () => {
   const { world, bot, s } = await hero('mage');
   recruitNpc(world, s, 'npc_gard', { force: true });
   const me = s.char;

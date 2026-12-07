@@ -44,7 +44,7 @@ async function setup(seed) {
   return { world, ken, c, kinds: { support: 'npc_gard', monster: mon, family: 'fam:' + mamaId } };
 }
 
-test('入れかえの くみあわせ: 3しゅるいの 仲間 × パーティー・馬車・酒場 × メニュー・酒場・たたかい', { timeout: 120000 }, async () => {
+test('入れ替えの くみあわせ: 3しゅるいの 仲間 × パーティー・馬車・酒場 × メニュー・酒場・たたかい', { timeout: 120000 }, async () => {
   const fails = [];
   let seed = 80;
   for (const [kind, key0] of Object.entries({ support: 0, monster: 0, family: 0 })) {
@@ -71,15 +71,15 @@ test('入れかえの くみあわせ: 3しゅるいの 仲間 × パーティ�
     // パーティーが いっぱいの ときの 入れかえ（パーティーの K ⇄ 馬車の 仲間）
     fill(['npc_mina', 'npc_poporo']);
     tav({ action: 'toWagon', key: 'npc_rin' });
-    step('パーティー⇄馬車 入れかえ（メニュー・K が 馬車へ）', () => menu({ action: 'wagon', op: 'out', key: 'npc_rin', with: K }), 'wagon');
-    step('馬車⇄パーティー 入れかえ（メニュー・K が パーティーへ）', () => menu({ action: 'wagon', op: 'out', key: K, with: 'npc_rin' }), 'party');
-    step('パーティー⇄馬車 入れかえ（酒場・K が 馬車へ）', () => tav({ action: 'fromWagon', key: 'npc_rin', swap: K }), 'wagon');
-    step('馬車⇄パーティー 入れかえ（酒場・K が パーティーへ）', () => tav({ action: 'fromWagon', key: K, swap: 'npc_rin' }), 'party');
+    step('パーティー⇄馬車 入れ替え（メニュー・K が 馬車へ）', () => menu({ action: 'wagon', op: 'out', key: 'npc_rin', with: K }), 'wagon');
+    step('馬車⇄パーティー 入れ替え（メニュー・K が パーティーへ）', () => menu({ action: 'wagon', op: 'out', key: K, with: 'npc_rin' }), 'party');
+    step('パーティー⇄馬車 入れ替え（酒場・K が 馬車へ）', () => tav({ action: 'fromWagon', key: 'npc_rin', swap: K }), 'wagon');
+    step('馬車⇄パーティー 入れ替え（酒場・K が パーティーへ）', () => tav({ action: 'fromWagon', key: K, swap: 'npc_rin' }), 'party');
     // 馬車 → 酒場 → 馬車、パーティー → 酒場
     tav({ action: 'toWagon', key: K, swap: null });
     step('馬車→酒場（酒場）', () => tav({ action: 'wagonWait', key: K }), 'tavern');
     step('酒場→馬車（酒場）', () => tav({ action: 'toWagon', key: K }), 'wagon');
-    step('総入れかえ（メニュー・K を 1番目）', () => menu({ action: 'wagon', op: 'arrange', party: [K, 'self', 'npc_mina', 'npc_poporo'], wagon: c.wagonKeys.filter((k) => k !== K).concat(c.partyKeys.filter((k) => ![K, 'npc_mina', 'npc_poporo'].includes(k))) }), 'party');
+    step('総入れ替え（メニュー・K を 1番目）', () => menu({ action: 'wagon', op: 'arrange', party: [K, 'self', 'npc_mina', 'npc_poporo'], wagon: c.wagonKeys.filter((k) => k !== K).concat(c.partyKeys.filter((k) => ![K, 'npc_mina', 'npc_poporo'].includes(k))) }), 'party');
     step('パーティー→酒場（酒場）', () => tav({ action: 'wait', key: K }), 'tavern');
     // パーティーが いっぱい → 酒場から つれていくと 馬車へ
     tav({ action: 'join', key: 'npc_tina' });
@@ -100,7 +100,7 @@ test('入れかえの くみあわせ: 3しゅるいの 仲間 × パーティ�
     step('たたかい→馬車（いれかえ）', () => ken.send({ t: 'battle', actor: me, cmd: { type: 'swap', out: actorOf(K)?.id, key: back } }), 'wagon');
     await ready();
     const seats = ctx.battle.allies.filter((a) => ctx.actorMap[a.id]?.type === 'support').map((a) => ctx.actorMap[a.id].key);
-    step('馬車→たたかい（総入れかえ）', () => ken.send({ t: 'battle', actor: me, cmd: { type: 'swap', all: [K, ...seats.slice(1)] } }), 'party');
+    step('馬車→たたかい（総入れ替え）', () => ken.send({ t: 'battle', actor: me, cmd: { type: 'swap', all: [K, ...seats.slice(1)] } }), 'party');
     for (const a of ctx.battle.allies) if (a.controller === ken.s.id) ken.send({ t: 'battle', actor: a.id, auto: true });
     for (const e of ctx.battle.enemies) { e.hp = 0; e.alive = false; ctx.battle.killed.push(e.species); }
     ctx.battle.checkEnd();
@@ -111,5 +111,5 @@ test('入れかえの くみあわせ: 3しゅるいの 仲間 × パーティ�
     // かさならない（パーティーと 馬車に 2回 いない）
     if (c.partyKeys.includes(K) && c.wagonKeys.includes(K)) fails.push(`${kind}: パーティーと 馬車の 両方に いる`);
   }
-  assert.deepEqual(fails, [], `できなかった 入れかえ:\n${fails.join('\n')}`);
+  assert.deepEqual(fails, [], `できなかった 入れ替え:\n${fails.join('\n')}`);
 });

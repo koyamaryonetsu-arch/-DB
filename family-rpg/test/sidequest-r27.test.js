@@ -352,7 +352,7 @@ test('見どころ: 地下2階は2つの石のスイッチでとびら、地下5
   assert.ok(STORY_SCRIPTS.has('lab_guards') && STORY_SCRIPTS.has('lab_dragon'), 'パーティー みんなで 見る');
 });
 
-test('ボス: ねむれる古竜オルドラ（前ぶれのある大技・反撃の構え）。かならずアクセサリーを落とす。たおすとうろこと宝箱', async () => {
+test('ボス: ねむれる古竜オルドラ（前触れのある大技・反撃の構え）。かならずアクセサリーを落とす。たおすとうろこと宝箱', async () => {
   const d = MONSTERS.old_dragon;
   assert.ok(d.boss && d.lv >= 45 && d.lv <= 50);
   const ids = d.actions.map((a) => a.id);
@@ -411,7 +411,7 @@ test('たのまれごと: 10こ。第1〜4章の町と大迷宮に人がいて�
   }
   const area = (id) => { const { map, n } = npcAnywhere(id); return MAPS[map].areaName?.(Math.floor(n.x), Math.floor(n.y)) || MAPS[map].name; };
   assert.equal(area('q_flower_girl'), 'ルミナの町');
-  assert.equal(area('q_camel'), 'コガネ砂丘', '迷子のラクダは 村の 外の 砂ばく');
+  assert.equal(area('q_camel'), 'コガネ砂丘', '迷子のラクダは 村の 外の 砂漠');
   assert.equal(area('q_vguard'), 'ホシフル村');
   assert.match(area('q_riddle'), /ユノハ/);
   assert.match(area('q_fisher'), /カモメ港/);

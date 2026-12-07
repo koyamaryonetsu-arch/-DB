@@ -93,7 +93,7 @@ const nop = (b, a) => act(b, a, { type: 'defend' });
 const allText = (ev) => [...(ev?.lines || []), ...(ev?.postLines || [])].join('\n');
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（18-5）: フラグ・とびらの しるし・マップ・決まった 戦い・魔物の id・宝箱・だいじな 物・コマンド・曲・幕の 切りかえ（maps/c11b-flags.js。かりの data/c11b-names-b.js は 消した）', () => {
+test('名前の 約束（18-5）: フラグ・とびらの しるし・マップ・決まった 戦い・魔物の id・宝箱・だいじな 物・コマンド・曲・幕の 切り替え（maps/c11b-flags.js。かりの data/c11b-names-b.js は 消した）', () => {
   assert.deepEqual(C11B, {
     act1: 'c11_act1', start: 'c11b_start', plaza: 'c11b_plaza', back: 'c11b_back', rule: 'c11b_rule', tower: 'c11b_tower',
     keeper: 'c11b_keeper', lamp: 'c11b_lamp', oboro: 'c11b_oboro', act2: 'c11_act2',
@@ -123,7 +123,7 @@ test('名前の 約束（18-5）: フラグ・とびらの しるし・マップ
 });
 
 // ───────────── うら道と 塔の 魔物 ─────────────
-test('うら道と 塔の 魔物 7しゅ: Lv120〜122・仲間に なる・今の 素材・ランク・落とす 品・出る 表は おもてと うらで 分ける・新しい 絵 3しゅ ＋ 色ちがい 4しゅ', () => {
+test('裏道と 塔の 魔物 7しゅ: Lv120〜122・仲間に なる・今の 素材・ランク・落とす 品・出る 表は おもてと うらで 分ける・新しい 絵 3しゅ ＋ 色違い 4しゅ', () => {
   assert.equal(C11B_MINIONS.length, 7);
   const kinds = (z) => new Set(ENCOUNTERS_C11B[z].flatMap((r) => r.group.map((g) => g[0])));
   for (const sp of C11B_ALLEY_MON) assert.ok(kinds('t11b_alley').has(sp), sp);
@@ -148,7 +148,7 @@ test('うら道と 塔の 魔物 7しゅ: Lv120〜122・仲間に なる・今�
   }
   assert.ok(C11B_NEW_ART.length <= 4, '新しい 絵は 4しゅまで');
   assert.equal(Object.keys(C11B_RECOLOR_BASE).length + C11B_NEW_ART.length, 7);
-  for (const [sp, base] of Object.entries(C11B_RECOLOR_BASE)) assert.ok(MONSTER_ART[base] && MONSTER_ART[sp].tint, `${sp} は ${base} の 色ちがい`);
+  for (const [sp, base] of Object.entries(C11B_RECOLOR_BASE)) assert.ok(MONSTER_ART[base] && MONSTER_ART[sp].tint, `${sp} は ${base} の 色違い`);
   // 月の都らしい 名前（月・ランプ・かげ・名前）。月の うさぎは 出さない
   const names = C11B_MINIONS.map((sp) => MONSTERS[sp].name).join('');
   for (const w of ['つき', 'ランプ', 'ろじうら', 'わすれ']) assert.ok(names.includes(w), w);
@@ -203,7 +203,7 @@ test('ランプの番人: 明るい 間は 物理が 3わり・暗い 間は 呪
   sage.abilities = keep;
 }));
 
-test('ランプの番人: every 回 動く ごとに 前ぶれ（ランプが ちらちら・名前の 横に しるし）→ 次の 番で 明かりが かわる ＋ 全体攻撃（防御で へる）', () => {
+test('ランプの番人: every 回 動く ごとに 前触れ（ランプが ちらちら・名前の 横に しるし）→ 次の 番で 明かりが かわる ＋ 全体攻撃（防御で へる）', () => {
   const b = battle({ id: C11B_BATTLE.keeper });
   const k = keeperOf(b);
   quiet(k);
@@ -214,8 +214,8 @@ test('ランプの番人: every 回 動く ごとに 前ぶれ（ランプが �
     const ev = foe(b, k);
     if (ev.c11bWarn) warned = ev;
   }
-  assert.ok(warned && allText(warned).includes('ちらちら'), '前ぶれ');
-  assert.equal(c11bTell(b), 'lamp', '前ぶれの 間は 人を 待つ');
+  assert.ok(warned && allText(warned).includes('ちらちら'), '前触れ');
+  assert.equal(c11bTell(b), 'lamp', '前触れの 間は 人を 待つ');
   assert.equal(c11bPub(k).lampWarn11b, 1);
   assert.equal(c11bPub(k).lamp11b, 'light');
   // ひとりだけ 防御
@@ -234,7 +234,7 @@ test('ランプの番人: every 回 動く ごとに 前ぶれ（ランプが �
 });
 
 // ───────────── よびかける と オボロ ─────────────
-test('月のむかえ オボロ: わすれの衣（前ぶれ → 次の 番）で スピカの わすれ ＋1・「よびかける」を スピカに … −1・画面に 大きく「スピカの思い出　あと ○」', () => {
+test('月のむかえ オボロ: わすれの衣（前触れ → 次の 番）で スピカの わすれ ＋1・「よびかける」を スピカに … −1・画面に 大きく「スピカの思い出　あと ○」', () => {
   assert.equal(OBORO_NAME, '月のむかえオボロ');
   assert.equal(MONSTERS[C11B_OBORO].lv, 122);
   assert.equal(TENNIN_NAME, '天人');
@@ -249,7 +249,7 @@ test('月のむかえ オボロ: わすれの衣（前ぶれ → 次の 番）�
   // 前ぶれが 出るまで オボロを 動かす
   let up = null;
   for (let i = 0; i < 6 && !up; i++) { const ev = foe(b, o); if (ev.c11bRobeUp) up = ev; }
-  assert.ok(up && allText(up).includes('衣'), '前ぶれ');
+  assert.ok(up && allText(up).includes('衣'), '前触れ');
   assert.equal(c11bTell(b), 'robe');
   assert.equal(c11bPub(o).robe11b, 1);
   const ev = foe(b, o);
@@ -298,7 +298,7 @@ test('わすれが 3 で スピカが つれて いかれて 負け（全滅と 
   assert.equal(typeof partyNote(C11B_BATTLE.oboro, b.allies, b), 'string');
 }));
 
-test('わすれの光（前ぶれ → 次の 番・全体）: 当たった 人は 呪文か 特技を 2回の 番の 間 えらべない・防御で ふせげる・ほかの 人の よびかけで すぐ 治る・星のうたで みんな 治る', () => withOld(OLD11B, () => {
+test('わすれの光（前触れ → 次の 番・全体）: 当たった 人は 呪文か 特技を 2回の 番の 間 えらべない・防御で ふせげる・ほかの 人の よびかけで すぐ 治る・星のうたで みんな 治る', () => withOld(OLD11B, () => {
   const b = battle();
   big(b);
   const o = oboroOf(b);
@@ -345,7 +345,7 @@ test('わすれの光（前ぶれ → 次の 番・全体）: 当たった 人�
   assert.ok(b.allies.every((a) => !a.c11f), 'みんな 治る');
 }));
 
-test('天人: いる 間は オボロが かたい（受ける ダメージ 5わり）・たおしても オボロが back 回 動くと もどる（1回 前に 前ぶれ）・ひとりの 時は 天人 1体', () => withOld(OLD11B, () => {
+test('天人: いる 間は オボロが かたい（受ける ダメージ 5わり）・たおしても オボロが back 回 動くと もどる（1回 前に 前触れ）・ひとりの 時は 天人 1体', () => withOld(OLD11B, () => {
   const b = battle();
   big(b);
   const o = oboroOf(b);
@@ -376,7 +376,7 @@ test('天人: いる 間は オボロが かたい（受ける ダメージ 5わ
     if (ev.c11bBackSoon) soon = true;
     if (ev.c11bBack) back++;
   }
-  assert.ok(soon, '前ぶれ');
+  assert.ok(soon, '前触れ');
   assert.equal(tenninUp(b).length, 2, 'もどった');
   assert.ok(back >= 1);
   // ひとり（仲間 なし）
@@ -385,11 +385,11 @@ test('天人: いる 間は オボロが かたい（受ける ダメージ 5わ
   assert.equal(c11bConf(C11B_OBORO, solo).robe.every, 6, 'ひとりの 時は 衣が おそい');
 }));
 
-test('見直し（2回め）: 天人は 全体の 技を 受けにくい（3わり）・オボロも 全体の 技は 少し・スピカの わすれが 1 いじょうの 間は オボロが かたい・はじめの 動きで 衣の 前ぶれ・知って いる 人は わすれ 1 で よびかける', () => withOld(OLD11B, () => {
+test('見直し（2回め）: 天人は 全体の 技を 受けにくい（3わり）・オボロも 全体の 技は 少し・スピカの わすれが 1 いじょうの 間は オボロが かたい・はじめの 動きで 衣の 前触れ・知って いる 人は わすれ 1 で よびかける', () => withOld(OLD11B, () => {
   const cf = c11bConf(C11B_OBORO, battle());
   assert.equal(cf.aoeK, 0.3);
   assert.ok(cf.aoeBoss < 1 && cf.forgetK === 0.5);
-  assert.equal(cf.robe.first, 1, 'はじめの 動きで 前ぶれ');
+  assert.equal(cf.robe.first, 1, 'はじめの 動きで 前触れ');
   // 全体の 技（的が 2つ いじょう）と 1体の 技で くらべる（同じ ダメージを 通す）
   const b = battle({ auto: false });
   const o = oboroOf(b);
@@ -422,7 +422,7 @@ test('見直し（2回め）: 天人は 全体の 技を 受けにくい（3わ�
   assert.deepEqual(c11bPlan(k, k.allies[0], () => ({ type: 'attack' }), bestHit), { type: 'ability', id: YOBIKAKE, choice: SPICA });
 }));
 
-test('オボロ: HPが 半分を 切ると、衣を かけた あと つづけて もう 1回（すぐ 次の 前ぶれ）・勝つと オボロは たおれず 引く（HP 1）', () => withOld(OLD11B, () => {
+test('オボロ: HPが 半分を 切ると、衣を かけた あと つづけて もう 1回（すぐ 次の 前触れ）・勝つと オボロは たおれず 引く（HP 1）', () => withOld(OLD11B, () => {
   let twice = 0;
   for (const seed of [1, 2, 3, 4, 5, 6]) {
     const b = battle({ seed });
@@ -449,7 +449,7 @@ test('オボロ: HPが 半分を 切ると、衣を かけた あと つづけ�
   assert.ok(allText(ev).includes('引いていった'));
 }));
 
-test('自動の 仲間: 人が えらんで いる 時だけ、わすれが 2 いじょうで 3回に 1回 よびかける（完全オートは よびかけない）・知って いる 人は わすれ 2 で 必ず よびかける・光の 前ぶれで 防御', () => {
+test('自動の 仲間: 人が えらんで いる 時だけ、わすれが 2 いじょうで 3回に 1回 よびかける（完全オートは よびかけない）・知って いる 人は わすれ 2 で 必ず よびかける・光の 前触れで 防御', () => {
   assert.equal(AUTO_EVERY, 3);
   const b = battle({ kinds: ['player', 'support', 'support', 'support'], auto: false });
   const st = b.c11b;
@@ -539,7 +539,7 @@ test('強さ: 知って いる 人は 勝てる（2秒と 5秒で 勝率が 同�
 });
 
 // ───────────── 見直し（3回め・ひとりだけ）─────────────
-test('見直し（3回め）: ひとりだけの 表（solo）… 番人は 合わない 方も 6わり・明かりが 早く かわる・前ぶれを 見ないと 波が 重い・ほかの 組の 数は かわらない・ひとりでも 勝てる', { timeout: 1200000 }, () => withOld(OLD11B, () => {
+test('見直し（3回め）: ひとりだけの 表（solo）… 番人は 合わない 方も 6わり・明かりが 早く かわる・前触れを 見ないと 波が 重い・ほかの 組の 数は かわらない・ひとりでも 勝てる', { timeout: 1200000 }, () => withOld(OLD11B, () => {
   const kp = MONSTERS[C11B_KEEPER].c11b;
   const ob = MONSTERS[C11B_OBORO].c11b;
   assert.deepEqual(kp.solo, { hp: 0.75, atk: 0.61, spd: 0.75, every: 4, cut: 0.6, wave: 2.1 });
@@ -640,12 +640,12 @@ test('本物の 流れ（tools/real-boss.mjs）: 番人・オボロも 回る・
 }));
 
 // ───────────── スピカの ごほうび ─────────────
-test('スピカの ごほうび: この 幕の クリア（c11_act2）で 技「名前をよぶ声」… 戦いで 1回だけ、たおれた 仲間の 名前を よんで 生き返らせる（前の ごほうび〈ながれ星 など〉と 合わせて きく）', () => {
+test('スピカの ごほうび: この 幕の クリア（c11_act2）で 技「名前をよぶ声」… 戦いで 1回だけ、たおれた 仲間の 名前を よんで 生き返らせる（前の ごほうび〈流れ星 など〉と 合わせて きく）', () => {
   const ALL8 = { ...ALL7, [C11B.act2]: true };
   const plain = battle({ enemies: ['c11b_moth', 'c11b_kage'], flags: ALL7 });
   const named = battle({ enemies: ['c11b_moth', 'c11b_kage'], flags: ALL8 });
   assert.ok(!plain.c11rew?.call);
-  assert.ok(named.c11rew?.call && named.c11rew?.star, 'ながれ星も きく');
+  assert.ok(named.c11rew?.call && named.c11rew?.star, '流れ星も きく');
   assert.ok(named.c10rew?.glowStart, '前の ごほうびも きく');
   for (const e of named.enemies) quiet(e);
   const fallen = named.allies[2];
@@ -667,7 +667,7 @@ test('スピカの ごほうび: この 幕の クリア（c11_act2）で 技「
 });
 
 // ───────────── 品 ─────────────
-test('品: 宝箱 8こ（★5 は 3つ k 2.46〜2.50・のこりは 素材か 道具）・おもての 町の 店（防具 5つ k 2.36〜2.38）・うらの 町の 店（道具・少し 安い ほり出し物）・ボスの 品・名前のランプ・武器は 作らない', () => {
+test('品: 宝箱 8こ（★5 は 3つ k 2.46〜2.50・のこりは 素材か 道具）・おもての 町の 店（防具 5つ k 2.36〜2.38）・うらの 町の 店（道具・少し 安い 掘り出し物）・ボスの 品・名前のランプ・武器は 作らない', () => {
   // k は 前の 幕から 同じ はばで 上げる（★5 2.42〜2.46 → 2.46〜2.50・店 2.32〜2.34 → 2.36〜2.38）
   const step = 0.04;
   assert.deepEqual(Object.values(C11B_K), [2.46, 2.48, 2.5]);
@@ -781,12 +781,12 @@ test('絵: 新しい 絵（ネコ・ランプ・雲）・ボス（番人・オ�
   playC11bCall(fx, { x: 10, y: 10 }, { x: 50, y: 50 });
   for (const a of C11B_SCREEN_ANIMS) assert.ok(anims.includes(a), a);
   for (const [a, v] of Object.entries(C11B_ALLY_FX)) assert.equal(CH4_ALLY_FX[a], v, a);
-  for (const sp of C11B_OWN_TELE) assert.ok(CH6_OWN_TELE.has(sp), `${sp}: 前ぶれの バナーを 自分で 出す`);
+  for (const sp of C11B_OWN_TELE) assert.ok(CH6_OWN_TELE.has(sp), `${sp}: 前触れの バナーを 自分で 出す`);
   assert.equal(allyAnimFor({ type: 'ability', types: ['c11bCall'] }) ?? 'buff', 'buff');
 });
 
 // ───────────── がめん ─────────────
-test('がめん: 上の まど（スピカの思い出・天人・前ぶれ／番人の 明るい・暗い）・仲間の まどの わすれの しるし・バナー（1つずつ）・コマンド「よびかける」→ だれに？（スピカ・味方）・コマンドの 行き先・よびかけた 音・曲の ピンチ', () => {
+test('がめん: 上の まど（スピカの思い出・天人・前触れ／番人の 明るい・暗い）・仲間の まどの わすれの しるし・バナー（1つずつ）・コマンド「よびかける」→ だれに？（スピカ・味方）・コマンドの 行き先・よびかけた 音・曲の ピンチ', () => {
   // 番人の まど
   const kl = c11bHtml([{ species: C11B_KEEPER, alive: true, lamp11b: 'light', lampWarn11b: 0 }], [], null);
   assert.ok(kl.html.includes('明るい') && kl.html.includes('呪文が効く'), kl.html);

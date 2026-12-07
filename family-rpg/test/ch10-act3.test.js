@@ -302,7 +302,7 @@ async function bossUntilWin(bot, which, { mode0 = 'auto', max = 6, fought = [], 
       await walk(bot, 12, 13, o);
       await walk(bot, 12, 12, o);
     }
-    assert.ok(fought.filter((f) => f === battle).length >= k + 1, `${battle} を 本当に 戦った（通りぬけない）`);
+    assert.ok(fought.filter((f) => f === battle).length >= k + 1, `${battle} を 本当に 戦った（通り抜けない）`);
     const won = !!bot.s.char.flags[win];
     res.push(won ? 'win' : 'lose');
     if (!won) assert.ok(said(bot, BOSS_HINTS[battle][0].slice(0, 6), v0) || k > 0, 'ノクトの ヒント');
@@ -377,7 +377,7 @@ async function fortRoad(bot, opts, log) {
   const c = bot.s.char;
   await warpTo(bot, 'c9b_under', UNDER_LAND10C.x, UNDER_LAND10C.y, opts, 'right');
   await walk(bot, UNDER_BACKDOOR10C.x, UNDER_BACKDOOR10C.y, opts);
-  assert.equal(bot.s.map, C10C_MAP.fort1, 'うら口から とりでへ');
+  assert.equal(bot.s.map, C10C_MAP.fort1, '裏口から とりでへ');
   assert.ok(c.flags[C10C.fortIn]);
   await fortGo(bot, (x, y) => x === 13 && y === 11, opts);
   log.push(await fieldFight(bot, opts));
@@ -399,7 +399,7 @@ test('幕が 開いて いる（PART3_C10C_OPEN）: 第2幕 クリアの 目標�
   assert.ok(CH10_PROGRESS.some(([, t]) => t === act3ClearObjective()));
 });
 
-test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 空 → たいさ（はじめは 完全オートで 負ける）→ うばわれる → 3人組 → とりで → 少年（同じ）→ 台（c10_act3）。宝箱 12こ', { timeout: 1700000 }, async () => withOld(OLD10, async () => {
+test('通し（本当の 戦い・家族の 仲間 3人）: 窪地 → 空 → たいさ（はじめは 完全オートで 負ける）→ うばわれる → 3人組 → とりで → 少年（同じ）→ 台（c10_act3）。宝箱 12こ', { timeout: 1700000 }, async () => withOld(OLD10, async () => {
   const world = fixedWorld(9721);
   const { bot, c } = await player(world, 'ソラ', ['パパ', 'ミク', 'ユイ']);
   const fought = [];
@@ -412,7 +412,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 空 �
   assert.equal(r1[0], 'lose', 'はじめの 完全オートでは たいさに 勝てない');
   assert.ok(c.flags[C10C.colonel] && c.flags[C10C.stolen] && c.flags[C10C.trio], `たいさに 勝つ → うばわれる → 3人組（${r1.join(',')}）`);
   assert.ok((sent.get(UTSURU) || 0) > 0, '「うつる」を 画面と 同じ 形で 送った');
-  assert.ok(said(bot, 'とりでの、うら口、知ってるわよ'));
+  assert.ok(said(bot, 'とりでの、裏口、知ってるわよ'));
   assert.equal(bot.s.map, 'c9a_crater');
   await fortRoad(bot, opts, log);
   const r2 = await bossUntilWin(bot, 'algol', opts);
@@ -431,7 +431,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: くぼ地 → 空 �
   assert.equal(c.objective, act3ClearObjective()); // 第99回 A班: 第4幕が 開いた ので 第4幕の はじまり
   assert.equal(storyPlace(c).label, '第3部 第2章 第3幕');
   assert.ok(storyPlace(c).cleared);
-  assert.ok(C10C_SHOP_ADD.every((id) => SHOPS.c10c_crater.items.includes(id)), 'くぼ地の 武具屋に 品が ふえた');
+  assert.ok(C10C_SHOP_ADD.every((id) => SHOPS.c10c_crater.items.includes(id)), '窪地の 武具屋に 品が ふえた');
 }));
 
 test('ひとり（仲間なし）: 2つの ボスに 知って いる 動きで いどむ（何度でも やり直せる）・橋と ベルトは ひとりで とける', { timeout: 1700000 }, async () => {

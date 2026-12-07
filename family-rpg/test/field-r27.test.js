@@ -165,7 +165,7 @@ test('酒場の ならび: 仲間に なった順・種類順（人が 先・図
   assert.equal(list[0].key, 'a', 'もとの ならびは かえない');
 });
 
-test('引っこしコード: 仲間 40人（いっぱい）でも LINE で 1回（KIZUNA-3）。読むと もとどおり', async () => {
+test('引っ越しコード: 仲間 40人（いっぱい）でも LINE で 1回（KIZUNA-3）。読むと もとどおり', async () => {
   const { world, bot, c } = await solo(2);
   c.flags.monster_bond = true;
   for (const f of STORY_STEPS) c.flags[f] = true;

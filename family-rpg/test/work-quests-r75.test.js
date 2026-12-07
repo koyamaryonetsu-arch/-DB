@@ -118,7 +118,7 @@ test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つ�
   }
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・はり紙と 同じ', () => {
+test('ごほうび: 第64回の きまり（★5の アクセサリーは 1つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK6_QUESTS.filter((x) => x.reward.item);
   assert.equal(accs.length, 1, '★5は 1つだけ');
   for (const qd of accs) {
@@ -256,7 +256,7 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
 });
 
 // ───── お仕事いらい板: 32まい・6ページ ─────
-test('お仕事いらい板: c8_spring の 前は 29まい（5ページ）・あとは 32まい（6ページ。6ページ目は 31・32 の 2まい）。6ページ目の はり紙を 読んで 受けると 地図に しるし', async () => {
+test('お仕事いらい板: c8_spring の 前は 29まい（5ページ）・あとは 32まい（6ページ。6ページ目は 31・32 の 2まい）。6ページ目の 張り紙を 読んで 受けると 地図に しるし', async () => {
   const before = { flag: (k) => ABYSS.includes(k) };
   const after = { flag: (k) => OPEN.includes(k) };
   assert.equal(boardList(before).length, 29);
@@ -272,7 +272,7 @@ test('お仕事いらい板: c8_spring の 前は 29まい（5ページ）・あ
   // 1→2→3→4→5→6ページ（つぎ 6・6・6・6・6）→ 6ページ目の 2まい目（ラーメン。1）→ 読む →「うける？」はい（0）→ 6ページ目に もどる → やめる（3）
   const msgs = await talkTo(bot, 'fq_board', [6, 6, 6, 6, 6, 1, 0, 3]);
   const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.ok(said(msgs, /はり紙は32まい/));
+  assert.ok(said(msgs, /張り紙は32まい/));
   assert.match(menus[4][1], /5\/6ページ/);
   assert.deepEqual(menus[4][2], [...FAMILY_QUESTS.slice(24, 30).map((x) => x.name), 'つぎのページへ', '前のページへ', 'やめる']);
   assert.match(menus[5][1], /6\/6ページ/);

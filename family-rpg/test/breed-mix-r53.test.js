@@ -174,9 +174,9 @@ test('D: 色の石 … 手に入る 所（カジノの 景品・宝の洞窟の 
   assert.ok(found, '宝の洞窟の 宝箱');
 });
 
-test('D: 色の石で 色ちがいの 仲間（色の石は 配合できた 時だけ なくなる）。強さ・属性・図鑑・セーブ・引っこしコード', { timeout: 60000 }, async () => {
+test('D: 色の石で 色違いの 仲間（色の石は 配合できた 時だけ なくなる）。強さ・属性・図鑑・セーブ・引っ越しコード', { timeout: 60000 }, async () => {
   assert.deepEqual(colorKinds('water_dragon'), ['dark', 'shadow', 'red', 'gold']);
-  assert.deepEqual(colorKinds('frost_drake'), [], '色ちがいが ない 魔物');
+  assert.deepEqual(colorKinds('frost_drake'), [], '色違いが ない 魔物');
   assert.equal(colorMon('water_dragon', 'red'), variantId('water_dragon', 'red'));
   assert.equal(colorMon('water_dragon', '__proto__'), 'water_dragon');
   assert.equal(colorMon(null, 'red'), undefined);
@@ -213,7 +213,7 @@ test('D: 色の石で 色ちがいの 仲間（色の石は 配合できた 時�
   const plain = computeStats({ ...e.char, color: undefined });
   const red = computeStats(e.char);
   assert.ok(red.maxHp > plain.maxHp && red.str > plain.str, `${red.maxHp} > ${plain.maxHp}`);
-  assert.ok(red.maxHp < plain.maxHp * VARIANT_KINDS.red.k.hp, 'もとの 色ちがいより 弱め');
+  assert.ok(red.maxHp < plain.maxHp * VARIANT_KINDS.red.k.hp, 'もとの 色違いより 弱め');
   assert.ok((red.resist.fire ?? 1) <= 0.5 && (red.resist.ice ?? 1) >= 1.25, JSON.stringify(red.resist));
   assert.deepEqual(computeStats({ ...e.char, color: '__proto__' }).maxHp, plain.maxHp, 'へんな color は ふつう');
   // 酒場・戦いの 絵

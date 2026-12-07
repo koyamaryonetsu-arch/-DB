@@ -64,7 +64,7 @@ test('第35回 ★（強さ）: 店の 品は ★1。店では 買えない 品�
   assert.equal(rareWhereText('iron_sword'), '');
   assert.equal(rareWhereText('kusanagi'), 'ひみつのダンジョンでしか手に入らない');
   assert.equal(rareWhereText('kagutsuchi'), '宝の洞窟でしか手に入らない');
-  assert.equal(rareWhereText('flame_sword'), 'ふしぎなかじで作る');
+  assert.equal(rareWhereText('flame_sword'), 'ふしぎな鍛冶で作る');
   assert.equal(rareWhereText('stardust_sword'), '店では買えない');
   assert.equal(rareWhereText('akagane_sword'), 'ふつうには手に入らない');
   const d = itemDetail('kusanagi');

@@ -21,7 +21,7 @@ const blockHOf = (idAt) => (x, y) => {
   return s && !s.gate ? s.h : null;
 };
 
-test('第82回: ▲▼ の 目じるしは 出さない（階段・くさり・縄ばしご）。立体の 形は のこす', () => {
+test('第82回: ▲▼ の 目印は 出さない（階段・くさり・縄ばしご）。立体の 形は のこす', () => {
   // きまりの 表: 行き来する 所だけ 立体の 形。目じるし・足もとの 光の 項目は ない
   assert.equal(TOUCH_LOOK.move.solid, true);
   for (const k of ['chest', 'door', 'gimmick']) assert.equal(TOUCH_LOOK[k].solid, false, k);
@@ -30,7 +30,7 @@ test('第82回: ▲▼ の 目じるしは 出さない（階段・くさり・�
   for (const k of ['drawMark', 'drawMarkGlow', 'collectMarks', 'markKind', 'markBob', 'marksShown', 'nearMark', 'MARK_LIFT', 'MARK_COLOR']) assert.equal(mark3d[k], undefined, k);
   const f3 = readFileSync(new URL('../public/js/client/render/field3d.js', import.meta.url), 'utf8');
   const fl = readFileSync(new URL('../public/js/client/field.js', import.meta.url), 'utf8');
-  assert.ok(!/drawMarks|drawMark\b|collectMarks|this\.marks/.test(f3), 'field3d に 目じるしは ない');
+  assert.ok(!/drawMarks|drawMark\b|collectMarks|this\.marks/.test(f3), 'field3d に 目印は ない');
   assert.ok(!/drawMarks/.test(fl), 'field.js から よばない');
   // かわりの ひかえめな 見え方: 段の てまえの ふちを すこし 明るく・下りの 穴に 細い 明るい ふち
   assert.ok(STAIR_EDGE.lit > 1 && STAIR_EDGE.lit <= 1.4);

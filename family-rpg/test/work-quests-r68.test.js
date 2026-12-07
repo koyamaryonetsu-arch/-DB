@@ -118,7 +118,7 @@ test('しくみ: 6つの 新しい たのまれごと（第66回の 新しい �
   for (const n of MAPS.hoshiyomi.npcs) if (WORK3_NPC_IDS.includes(n.id)) assert.ok(npcOpts(n.sprite), n.id);
 });
 
-test('ごほうび: 第64回の きまり（★5の アクセサリーは 2つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・はり紙と 同じ', () => {
+test('ごほうび: 第64回の きまり（★5の アクセサリーは 2つだけ・乗り物なし）・素材や 道具・ゴールド・小さなメダル・張り紙と 同じ', () => {
   const accs = WORK3_QUESTS.filter((x) => x.reward.item);
   assert.equal(accs.length, 2, '★5は 2つだけ');
   for (const qd of accs) {
@@ -164,7 +164,7 @@ test('ルミナの町の、みんなの広場会議: 3人のねがい → 会議
 });
 
 // ───── 19. けっこん式の ごちそう ─────
-test('オアシスの村の、けっこん式のごちそう: お客さん3人の話 → 3つの料理（やり直し）→ けっこん式 → ごほうび。三ツ星シェフがいないと作れない', async () => {
+test('オアシスの村の、結婚式のごちそう: お客さん3人の話 → 3つの料理（やり直し）→ 結婚式 → ごほうび。三ツ星シェフがいないと作れない', async () => {
   const { bot, c } = await setup(682, { job: 'priest', flags: OPEN });
   const qd = W.chef;
   await talkTo(bot, 'fq_feast_host', [0]);
@@ -182,7 +182,7 @@ test('オアシスの村の、けっこん式のごちそう: お客さん3人�
 });
 
 // ───── 20. ドジな見習い ─────
-test('星読みの里の、ドジな見習い: 師しょうと引き出し（ゆがみの精）・里の人の話 → ひみつ道具3つ（やり直し）→ テスト → ごほうび。ネコ型ロボットがいないと道具が出せない', async () => {
+test('星読みの里の、ドジな見習い: 師匠と引き出し（ゆがみの精）・里の人の話 → ひみつ道具3つ（やり直し）→ テスト → ごほうび。ネコ型ロボットがいないと道具が出せない', async () => {
   const { bot, c } = await setup(683, { job: 'mage', flags: OPEN });
   const qd = W.dora;
   await talkTo(bot, 'fq_dora_host', [0]);
@@ -298,7 +298,7 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
 });
 
 // ───── お仕事いらい板: 23まい・4ページ ─────
-test('お仕事いらい板: カリムの 前は 17まい（3ページ）・あとは 23まい（4ページ）。4ページ目の はり紙を 読んで 受けると 地図に しるし', async () => {
+test('お仕事いらい板: カリムの 前は 17まい（3ページ）・あとは 23まい（4ページ）。4ページ目の 張り紙を 読んで 受けると 地図に しるし', async () => {
   const before = { flag: (k) => CLEAR.includes(k) };
   const after = { flag: (k) => OPEN.includes(k) };
   assert.equal(boardList(before).length, 17);
@@ -311,7 +311,7 @@ test('お仕事いらい板: カリムの 前は 17まい（3ページ）・あ�
     const { bot } = await setup(687);
     const msgs = await talkTo(bot, 'fq_board', [6, 6, 8]);
     const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-    assert.ok(said(msgs, /はり紙は17まい/));
+    assert.ok(said(msgs, /張り紙は17まい/));
     assert.match(menus[2][1], /3\/3ページ/);
     assert.deepEqual(menus[2][2], [...FAMILY_QUESTS.slice(12, 17).map((x) => x.name), '前のページへ', 'やめる']);
   }
@@ -323,7 +323,7 @@ test('お仕事いらい板: カリムの 前は 17まい（3ページ）・あ�
   // 1→2→3→4ページ（つぎ 6・6・6）→ 4ページ目の 3まい目（火事。2）→ 読む →「うける？」はい（0）→ 4ページ目に もどる → やめる（6）
   const msgs = await talkTo(bot, 'fq_board', [6, 6, 6, 2, 0, 6]);
   const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.ok(said(msgs, /はり紙は23まい/));
+  assert.ok(said(msgs, /張り紙は23まい/));
   assert.match(menus[2][1], /3\/4ページ/);
   assert.deepEqual(menus[2][2], [...FAMILY_QUESTS.slice(12, 18).map((x) => x.name), 'つぎのページへ', '前のページへ', 'やめる']);
   assert.match(menus[3][1], /4\/4ページ/);

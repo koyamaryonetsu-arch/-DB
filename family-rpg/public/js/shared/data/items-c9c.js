@@ -38,7 +38,7 @@ const K = C9C_K, SK = C9C_SHOP_K;
 // ───── ながれ星のくぼ地の 武具屋に 足す 品（ランク10・★1。星の音を 手に 入れた あと）─────
 const SHOP = {
   c9cs_dagger: { ...W('dagger', 0, SK.lo), name: '流れ星の短剣', price: 36800, bonus: { agi: 8 }, desc: '流れ星の鉄をうすくきたえた短剣。素早さが少し上がる。' },
-  c9cs_boomerang: { ...W('boomerang', 0, SK.mid), name: '流れ星のブーメラン', price: 37600, desc: '流れ星の鉄の、よくもどってくるブーメラン。' },
+  c9cs_boomerang: { ...W('boomerang', 0, SK.mid), name: '流れ星の鉄ブーメラン', price: 37600, desc: '流れ星の鉄の、よくもどってくるブーメラン。' },
   c9cs_gi: { ...A('gi', 0, SK.mid), name: '流れ星の道着', price: 39400, bonus: { agi: 6 }, desc: '流れ星の糸でぬった、動きやすい道着。素早さが少し上がる。' },
   c9cs_hat: { ...H(false, 0, SK.hi), name: '流れ星のぼうし', price: 34600, bonus: { mag: 8 }, desc: '流れ星の形のかざりがついた、ぼうし。魔力が少し上がる。' },
 };
@@ -126,7 +126,7 @@ export const C9C_SHOP_ADD = [...C9C_SHOP_WEAPONS, ...C9C_SHOP_ARMOR];
 
 // 読みがな（あいうえお順の ならびかえ）
 export const C9C_ITEM_KANA = {
-  c9cs_dagger: 'ながれぼしのたんけん', c9cs_boomerang: 'ながれぼしのぶーめらん', c9cs_gi: 'ながれぼしのどうぎ', c9cs_hat: 'ながれぼしのぼうし',
+  c9cs_dagger: 'ながれぼしのたんけん', c9cs_boomerang: 'ながれぼしのてつぶーめらん', c9cs_gi: 'ながれぼしのどうぎ', c9cs_hat: 'ながれぼしのぼうし',
   c9ct_river_whip: 'ちかのかわのむち', c9ct_scarab_gi: 'こがねすからべのどうぎ', c9ct_upside_helm: 'さかさおうのかぶと', c9ct_star_robe: 'さかさのほしのろーぶ',
   c9cb_riddle_charm: 'なぞのばんにんのくびかざり', c9cb_riddle_boomerang: 'なぞなぞぶーめらん', c9cb_trio_goggles: 'ほしどろいちみのごーぐる', c9cb_sand_dagger: 'すなどけいのたんけん',
   [NOTE_MI]: 'ほしのおとみ',

@@ -226,12 +226,12 @@ test('第88回 M1: だれにも 攻撃されなければ 火の 鳥は 出ない
   assert.equal(h1 - m2.hp, 1000);
 });
 
-test('第88回 M1: オートは 敵の 大技の 前ぶれが ある 時だけ・試練の まぼろしと 鏡の うつし身は 使わない', () => {
+test('第88回 M1: オートは 敵の 大技の 前触れが ある 時だけ・試練の まぼろしと 鏡の うつし身は 使わない', () => {
   const b = setup();
   const me = b.allies[0];
   const mine = [{ id: 'hi_tenchi_matou', a: ABILITIES.hi_tenchi_matou }];
   b.rng = makeRng(1);
-  assert.equal(r88mPlan(b, me, b.enemies, mine), null, '前ぶれ なし');
+  assert.equal(r88mPlan(b, me, b.enemies, mine), null, '前触れ なし');
   b.enemies[0].telegraph = 'm_nothing';
   let used = 0;
   for (let i = 0; i < 200; i++) if (r88mPlan(b, me, b.enemies, mine)) used++;

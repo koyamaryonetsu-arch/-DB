@@ -44,7 +44,7 @@ test('町の 人: 第1〜5章に 3つ以上ずつ。いる 人の だいほん�
   }
 });
 
-test('ヒントの 中み: 職業・れん金・生まれ変わり・配合が ぜんぶ ある。生まれ変わりの 5つの もとの 武器に それぞれ ヒント', () => {
+test('ヒントの 中み: 職業・錬金・生まれ変わり・配合が ぜんぶ ある。生まれ変わりの 5つの もとの 武器に それぞれ ヒント', () => {
   for (const kind of ['job', 'alchemy', 'reborn', 'breed']) assert.ok(TOWN_HINTS.some((h) => h.kind === kind), kind);
   for (const x of REBIRTH_START) {
     const name = ITEMS[x.from].name;
@@ -53,20 +53,20 @@ test('ヒントの 中み: 職業・れん金・生まれ変わり・配合が �
   // 答えを そのまま 言わない（「れん金がま」と「材料 ぜんぶの 名前」を 1つの 文で 言わない）
   for (const x of REBIRTH_START) {
     const names = [x.from, x.mat, 'star_shard'].map((id) => ITEMS[id].name);
-    for (const t of allText()) assert.ok(!names.every((n) => t.includes(n)) || !t.includes('れん金がま'), t);
+    for (const t of allText()) assert.ok(!names.every((n) => t.includes(n)) || !t.includes('錬金がま'), t);
   }
   // ネタバレ（第5章の 物語）に ふれない
   for (const t of allText()) assert.ok(!/ノクト|ソリトゥス/.test(t), t);
 });
 
-test('本だな: 本だなの ある マップだけ。同じ 本だなは いつも 同じ 本。物が 入っていない 本だな・調べた あとで 読める', async () => {
+test('本棚: 本棚の ある マップだけ。同じ 本棚は いつも 同じ 本。物が 入っていない 本棚・調べた あとで 読める', async () => {
   for (const [mid, list] of Object.entries(SHELF_HINTS)) {
     const m = MAPS[mid];
     assert.ok(m, mid);
     assert.ok(list.length, mid);
     let n = 0;
     for (let i = 0; i < m.tiles.length; i++) if (m.tiles[i] === T.BOOKSHELF) n++;
-    assert.ok(n > 0, `${mid} に 本だな`);
+    assert.ok(n > 0, `${mid} に 本棚`);
   }
   assert.equal(shelfHint('overworld', 37, 25), shelfHint('overworld', 37, 25));
   assert.equal(shelfHint('cave_b1', 1, 1), null);

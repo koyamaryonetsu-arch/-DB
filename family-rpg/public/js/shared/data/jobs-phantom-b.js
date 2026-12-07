@@ -42,7 +42,7 @@ export const PHANTOM_JOBS_B = {
   },
   sword_saint: {
     id: 'sword_saint', name: '天下むそうの剣聖', kana: 'てんかむそうのけんせい', short: '剣聖', tier: 4, req: ['hiten', 'abarenbo_shogun'], family: 'phys', color: '#c8d0e0',
-    desc: '天下にならぶ者のない、剣の道の頂点。飛天御剣流継承者と暴れんぼう将軍をきわめ、剣の技と会心の一撃をたくさん出した者だけがなれる。会心の一撃が出るたびに、剣気がどんどん強くなる。',
+    desc: '天下にならぶ者のない、剣の道の頂点。飛天御剣流継承者と暴れん坊将軍をきわめ、剣の技と会心の一撃をたくさん出した者だけがなれる。会心の一撃が出るたびに、剣気がどんどん強くなる。',
     mods: { hp: 1.85, mp: 1.2, str: 2.1, def: 1.65, agi: 2.0, mag: 1.0, heal: 1.1 },
     weapons: ['sword', 'spear', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: true,
     perLv: { str: 1.5, agi: 1.5, hp: 1 },

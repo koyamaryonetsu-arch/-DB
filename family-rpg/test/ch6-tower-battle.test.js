@@ -133,7 +133,7 @@ test('魔物: 新しい 絵の 魔物は 3しゅ ＋ カリヨン（4しゅ ま�
   assert.equal(ABILITIES[BELL].effect.type, 'crBell');
 });
 
-test('色ちがい: 時のいせきの からくりの 魔物の「ぜんまい」（新しい しゅるい clock）と ゴールドころがり歯車。仲間に ならない・絵が ある', () => {
+test('色違い: 時のいせきの からくりの 魔物の「ぜんまい」（新しい しゅるい clock）と ゴールドころがり歯車。仲間に ならない・絵が ある', () => {
   assert.ok(VARIANT_KINDS.clock && VARIANT_KINDS.clock.prefix === 'ぜんまい' && VARIANT_KINDS.clock.exp > 1);
   const kinds = TOKEI_VARIANTS.map((v) => variantOf(v));
   assert.deepEqual(kinds.map((k) => k.base), ['chrono_knight', 'clock_spider', 'pendulum_bat', 'gear_beetle', 'cog_roller']);
@@ -148,7 +148,7 @@ test('色ちがい: 時のいせきの からくりの 魔物の「ぜんまい�
   assert.equal(MONSTERS[TOKEI_VARIANTS[0]].name, 'ぜんまいときの守り手');
 });
 
-test('仲間: 新しい 3しゅは 仲間に なる（1/14〜1/24・系統配合の 子には ならない）。ランクの 表に 入っている（作りなおした）', () => {
+test('仲間: 新しい 3しゅは 仲間に なる（1/14〜1/24・系統配合の 子には ならない）。ランクの 表に 入っている（作り直した）', () => {
   for (const id of NEW) {
     const f = MONSTER_FRIENDS[id];
     assert.equal(f, FRIENDS_TOKEI[id], id);
@@ -170,7 +170,7 @@ test('仲間: 新しい 3しゅは 仲間に なる（1/14〜1/24・系統配合
   assert.ok(MONSTER_FRIENDS.killer.rate > 0);
 });
 
-test('出現表: 数は 0〜3・新しい 魔物と 色ちがいが 出る・カリヨンは 出ない・ならびが がめんに 入る', () => {
+test('出現表: 数は 0〜3・新しい 魔物と 色違いが 出る・カリヨンは 出ない・ならびが がめんに 入る', () => {
   const sps = new Set(ENCOUNTERS_TOKEI.t6_tower_low.flatMap((e) => e.group.map(([sp]) => sp)));
   for (const e of ENCOUNTERS_TOKEI.t6_tower_low) {
     assert.ok(e.w > 0);
@@ -200,7 +200,7 @@ test('時のかね: しるしは 4つ。カリヨンが 1回 動くと 1つ へ�
   assert.equal(m.bell.left, 1);
   assert.equal(e3.tkBell.left, 1);
   assert.ok(has(e3, '次にカリヨンが動くと、時のかねが鳴る'));
-  assert.ok(!m.telegraph, '前ぶれでは ない（しるしで 分かる）');
+  assert.ok(!m.telegraph, '前触れでは ない（しるしで 分かる）');
   const e4 = bossAct(b, m, AI);
   assert.equal(e4.ability, BELL);
   assert.ok(e4.tkRing && has(e4, '時のかねの音'));

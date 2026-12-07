@@ -287,7 +287,7 @@ test('名前の 約束（plan-ch8.md の 8-2）: 物語の すすみ・マップ
       assert.equal(m.timePair, c8cMapId(n, true));
       assert.equal(NOW(n).timePair, c8cMapId(n));
       assert.deepEqual([m.w, m.h], [NOW(n).w, NOW(n).h], 'おなじ 大きさ');
-      assert.ok(NOW(n).name.startsWith('空中ようさいの残がい'));
+      assert.ok(NOW(n).name.startsWith('空中ようさいの残骸'));
       assert.ok(NOW(n).warps.some((w) => w.x === C8C_POS[n].down.x && w.y === C8C_POS[n].down.y), `今の ${n}階の 下への かいだん`);
       assert.equal(NOW(n).warps.some((w) => w.x === C8C_POS[n].up.x && w.y === C8C_POS[n].up.y), n < 7, `今の ${n}階の 上への かいだん`);
     } else assert.equal(m.timeBlock, 'boss', '8階は 千年前だけ');
@@ -304,10 +304,10 @@ test('名前の 約束（plan-ch8.md の 8-2）: 物語の すすみ・マップ
   }
   assert.equal(effectiveTile(MAPS[FIELD], E.x, E.y, (f) => f === C8C.spring), T.C8C_ANCHOR, '泉の里の 場面の あとは いかり');
   assert.equal(effectiveTile(MAPS[FIELD], E.x, E.y, () => true), T.C8C_CHAIN, 'のぼれる くさり');
-  assert.equal(effectiveTile(MAPS[OW], E.x, E.y, (f) => f === C8C.sky), T.C8C_WRECKDOOR, '今は 残がいの 出入り口');
+  assert.equal(effectiveTile(MAPS[OW], E.x, E.y, (f) => f === C8C.sky), T.C8C_WRECKDOOR, '今は 残骸の 出入り口');
   assert.equal(effectiveTile(MAPS[OW], E.x, E.y, () => true), T.C8C_HATCH);
   for (const [x, y] of WRECK8C) {
-    assert.equal(effectiveTile(MAPS[OW], x, y, (f) => f === C8C.sky), T.C8C_WRECK, '残がいの 鉄の 板');
+    assert.equal(effectiveTile(MAPS[OW], x, y, (f) => f === C8C.sky), T.C8C_WRECK, '残骸の 鉄の 板');
     assert.notEqual(effectiveTile(MAPS[OW], x, y, () => false), T.C8C_WRECK, '第3幕の 前は 森の まま');
   }
   assert.equal(PAST(1).warpAt.get(C8C_POS[1].down.y * 32 + C8C_POS[1].down.x).to.map, FIELD);
@@ -449,7 +449,7 @@ test('くろがねの空中ようさい: どの 階も ひとりで 上へ 行�
   // 6階: ゆげの 時間が かわるのを 待たないと 通れない（下の テストでも）
 });
 
-test('ようさいの しかけと 今の 残がい: 千年前で 動かすと 今の 板・すべる むきが かわる・千年前は 空・木の 根と かべの すきま', () => {
+test('ようさいの しかけと 今の 残骸: 千年前で 動かすと 今の 板・すべる むきが かわる・千年前は 空・木の 根と かべの すきま', () => {
   for (const n of PUZZLE) {
     const P = C8C_POS[n];
     assert.ok(P.devices.length >= 1 && P.links.length >= 1, `${n}階の しかけと 板`);
@@ -552,8 +552,8 @@ test('ゆげの 通路（6階）: a と b は となりあわない・あいだ�
       return !isBlocked(m, x, y, (f) => f === '@fireA') && !isBlocked(m, x, y, (f) => f === '@fireB') && !A.has(`${x},${y}`) && !B.has(`${x},${y}`);
     });
     assert.ok(wait, `(${p.x},${p.y}) の となりに 待てる ゆか`);
-    assert.equal(effectiveTile(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), T.C8C_STEAM, 'ふき出している 時は 通れない');
-    assert.ok(!isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireB' : '@fireA')), 'ふき出していない 時は 通れる');
+    assert.equal(effectiveTile(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), T.C8C_STEAM, '吹き出している 時は 通れない');
+    assert.ok(!isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireB' : '@fireA')), '吹き出していない 時は 通れる');
     assert.equal(NOW(6).tiles[p.y * 32 + p.x], T.C8C_CRUSH, '今の がわは 通路が つぶれている');
   }
   // 北西の へやから 北東の へやへ、ずっと 同じ 時間では 通れない
@@ -601,7 +601,7 @@ test('かいだん（第71回）: 上ると 上の 階の 下への かいだん
   }
 });
 
-test('千年前の ミドリナ地方と 今: 泉の里・森の いかり・残がい・手紙の 場所に 歩いて 行ける（時の砂時計で 来られる）・リオンと ミナモは 第3幕の あいだ 里に いない', () => {
+test('千年前の ミドリナ地方と 今: 泉の里・森の いかり・残骸・手紙の 場所に 歩いて 行ける（時の砂時計で 来られる）・リオンと ミナモは 第3幕の あいだ 里に いない', () => {
   const F = MAPS[FIELD], O = MAPS[OW];
   const E = ENTRANCE8C;
   for (const m of [F, O]) assert.ok(timeArea(m)[(E.y + 1) * m.w + E.x], `${m.id}: 出入り口の 下に 歩いて 行ける`);
@@ -691,7 +691,7 @@ test('通しで: c8_hades → トキネ → 千年前の 泉の里（ミナモ�
   await talk(bot, 'tokine_c6');
   assert.ok(c.flags[C8C.sky] && c.objective === C8C_OBJ.sky, 'c8_sky');
   assert.ok(said(bot, 'ミドリナ地方の、空の上から'), 'トキネ: ふるさとの 空');
-  assert.ok(isBlocked(MAPS[OW], ENTRANCE8C.x, ENTRANCE8C.y, (f) => !!c.flags[f]), '今の 残がいは まだ しまっている');
+  assert.ok(isBlocked(MAPS[OW], ENTRANCE8C.x, ENTRANCE8C.y, (f) => !!c.flags[f]), '今の 残骸は まだ しまっている');
   // 今の ルミナの町の 東の 門の 外で 砂時計 → 千年前
   const G = C8C_FIELD_POS.glass;
   await place(bot, OW, G.x, G.y);
@@ -718,7 +718,7 @@ test('通しで: c8_hades → トキネ → 千年前の 泉の里（ミナモ�
   await stepOn(bot, A1.x, A1.y - 1);
   await stepOn(bot, A1.x, A1.y);
   assert.ok(c.flags[C8C.fortress] && c.objective === C8C_OBJ.fortress, 'c8_fortress');
-  assert.ok(!isBlocked(MAPS[OW], E.x, E.y, (f) => !!c.flags[f]), '今の 森の 残がいの 出入り口も 開いた');
+  assert.ok(!isBlocked(MAPS[OW], E.x, E.y, (f) => !!c.flags[f]), '今の 森の 残骸の 出入り口も 開いた');
   // 4階（しかけは 上の テストで）: 休み所で ポコ → 北の 広間で マジカメック
   for (const f of [PF8C(2), PF8C(3)]) c.flags[f] = true;
   const A4 = C8C_POS[4].arrive;
@@ -913,7 +913,7 @@ test('文字: 第8章 第3幕の ファイルは 文字の ルールの チェ�
   const tok = JSON.stringify(SCRIPTS.c6_tokine(ctx(flagsOf(...UPTO('c8_hades')))));
   for (const s of [all, end, tok]) {
     assert.ok(!/なかま/.test(s), 'なかま → 仲間');
-    assert.ok(!/フリーザ|門番|見くだす|回廊|ソリトゥスの本当|第1部の人/.test(s), '第4幕より 先の 中みは 書かない');
+    assert.ok(!/フリーザ|門番|見下す|回廊|ソリトゥスの本当|第1部の人/.test(s), '第4幕より 先の 中みは 書かない');
     assert.ok(!/カイの心|カイの影|ひそんで.*カイ/.test(s), 'カイの ひみつには ふれない');
   }
   assert.ok(end.includes('ひとりじめの心') && end.includes('ふういんの日は、あした。') && end.includes('かけらは、時のはざまへ') && end.includes('第4幕へ'));

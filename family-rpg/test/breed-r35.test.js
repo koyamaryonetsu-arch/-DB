@@ -249,7 +249,7 @@ test('ほんとうに 配合: 4体配合で ガイアイーター（新生配合
     assert.equal(kid.species, 'gaia_larva');
     assert.ok(kid.char.plus >= 5, '新生配合で ＋が 大きい');
     assert.deepEqual(kid.char.lineage.p, ['gaia_larva', 'gaia_larva']);
-    assert.ok(kid.char.bonus.str > 0, '受けついだ 能力');
+    assert.ok(kid.char.bonus.str > 0, '受け継いだ 能力');
     kid.char.level = 12;
     return kid;
   };

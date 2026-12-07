@@ -372,7 +372,7 @@ test('MPせつやく: ボスでは のこりの MP を 戦いの 長さに な�
   assert.ok(full < c.maxMp, 'はじめから 少しは 使える');
 });
 
-test('知らない 作戦の キー・古い セーブ: こわれずに バッチリがんばれ（引っこしコードも そのまま）', () => {
+test('知らない 作戦の キー・古い セーブ: こわれずに バッチリがんばれ（引っ越しコードも そのまま）', () => {
   for (const k of ['zzz', undefined, null, '', 'constructor', '__proto__']) {
     const { b, c } = mk({ abilities: ['merazoma'] });
     c.tactics = k;

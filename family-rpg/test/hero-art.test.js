@@ -52,7 +52,7 @@ test('主人公の え: すべての かみがたを 4方向で かけて、上�
   }
 });
 
-test('主人公の え: かみの色・はだの色・目もとで えが かわる', () => {
+test('主人公の え: かみの色・はだの色・目元で えが かわる', () => {
   const base = paintHero({ style: 'short', hcol: 'black', tone: 'light', face: 'std' }, 'warrior', '', 'down', 0, 4).rgba;
   const diff = (l) => {
     const o = paintHero({ style: 'short', hcol: 'black', tone: 'light', face: 'std', ...l }, 'warrior', '', 'down', 0, 4).rgba;

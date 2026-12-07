@@ -263,7 +263,7 @@ test('試練: 名前・ことばは 職業ごと（49の 職業に みじかい 
   assert.equal(trialUseCount('hero', { hr_gigadein: 3 }, {}), 0);
 });
 
-test('試練: 受ける → 修行（今の 職業の 時だけ）→ 師しょうのまぼろしに 勝つ → 上限。二の試練は Lv15 から', () => {
+test('試練: 受ける → 修行（今の 職業の 時だけ）→ 師匠のまぼろしに 勝つ → 上限。二の試練は Lv15 から', () => {
   const c = heroChar(9);
   assert.equal(trialState(c).why, 'lv');
   assert.equal(acceptTrial(c), null);
@@ -313,7 +313,7 @@ test('試練: 受ける → 修行（今の 職業の 時だけ）→ 師しょ�
   assert.equal(acceptTrial(w), null);
 });
 
-test('師しょうのまぼろし: その 職業の 技を 使う 相手（鏡のうつし身の しくみ）。一は Lv50・二は Lv58・三は Lv70', () => {
+test('師匠のまぼろし: その 職業の 技を 使う 相手（鏡のうつし身の しくみ）。一は Lv50・二は Lv58・三は Lv70', () => {
   for (const n of [1, 2, 3]) {
     const enc = FIXED_ENCOUNTERS[TRIALS[n - 1].enc];
     assert.ok(enc && enc.loseOk && enc.canFlee === false && enc.boss, `試練${n}`);
@@ -403,7 +403,7 @@ test('番人: 基本職では 受けられない・Lv10 前は まだ・Lv10 で
   choices(bot, [0]);
   await talk(bot);
   assert.ok(said(bot, '勇者の一の試練を受ける？', from));
-  assert.ok(said(bot, '勇者の師しょう', from));
+  assert.ok(said(bot, '勇者の師匠', from));
   assert.equal(c.jobs.hero.tq, 1);
   assert.equal(bot.char.jobs.hero.tq, 1, '画面にも とどく');
   from = bot.msgs.length;
@@ -495,7 +495,7 @@ test('メニュー: 職業レベルの 字・試練の とちゅう（強さ と
   assert.ok(src('js/client/ui/services.js').includes('★Lv${lv}'));
 });
 
-test('師しょうのまぼろし: 負けても お金は へらない・その場で 立ち上がる → 勝つと 上限が 15 に', async () => {
+test('師匠のまぼろし: 負けても お金は へらない・その場で 立ち上がる → 勝つと 上限が 15 に', async () => {
   const { world, bot, c } = await setup(4);
   acceptTrial(c, 'hero');
   addTrialUses(c, 'hero', 30);
@@ -532,7 +532,7 @@ test('師しょうのまぼろし: 負けても お金は へらない・その�
   assert.deepEqual(ups.map((u) => u.lv), [11]);
 });
 
-test('家族: 試練は ひとりずつ（自分の 職業）。師しょうのまぼろしには そばの 家族も 入る（上限が 上がるのは 受けた 人だけ）', async () => {
+test('家族: 試練は ひとりずつ（自分の 職業）。師匠のまぼろしには そばの 家族も 入る（上限が 上がるのは 受けた 人だけ）', async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(41), checkPassword: () => true, rateLimit: false });
   const a = await setup(0, { name: 'パパ', world });
   const y = await setup(0, { name: 'ユイ', world, job: 'daikenja', lv: 10 });

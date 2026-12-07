@@ -340,7 +340,7 @@ test('クモイ地方: ハネノの 南の「根の島」。風見の石4で 南
   assert.equal(c.objective, EARTH_OBJ.etemple);
 });
 
-test('影の城が うかぶと（c5_castle）: クモイ地方の まん中に 城（まだ 入れない）・西の 風の道が とぎれる・小島が 出てくる・夕ぐれの 色・曲 kumoi_dusk。どこからでも ハネノの島へ 帰れる', () => {
+test('影の城が うかぶと（c5_castle）: クモイ地方の 真ん中に 城（まだ 入れない）・西の 風の道が とぎれる・小島が 出てくる・夕暮れの 色・曲 kumoi_dusk。どこからでも ハネノの島へ 帰れる', () => {
   const m = MAPS.kumoi;
   const has = (f) => f === K7.castle;
   const cs = m.npcs.find((n) => n.id === 'shadow_castle');
@@ -695,7 +695,7 @@ test('大地の こどう（7階）: 歩くと ときどき 地面が ふるえ�
   const hp0 = c.hp;
   let from = bot.msgs.length;
   for (; i < T7.every; i++) await stepOn(bot, path[i].x, path[i].y);
-  assert.ok(toast(bot, '地面が、ふるえ始めた', from), `${T7.every}歩で 前ぶれ`);
+  assert.ok(toast(bot, '地面が、ふるえ始めた', from), `${T7.every}歩で 前触れ`);
   assert.equal(c.hp, hp0);
   // そのまま 歩きつづけると 落石
   from = bot.msgs.length;
@@ -751,7 +751,7 @@ test('ノクト（1回目）の 台本: showMon → bgm → battle（nocto_1）�
     assert.equal(!!c.flags[LETTER_FLAG], letter, 'わたした しるし（第6幕で 使う）');
     assert.equal(bot.s.map, 'kumoi', '神殿の 外へ');
     assert.ok(Math.abs(bot.s.x - EARTH_OUT.outside.x) < 2 && Math.abs(bot.s.y - EARTH_OUT.outside.y) < 2);
-    assert.ok(said(bot, '黒い城が、ゆっくりと、うかび上がってくる', from) && said(bot, 'kumoi_dusk', from));
+    assert.ok(said(bot, '黒い城が、ゆっくりと、浮かび上がってくる', from) && said(bot, 'kumoi_dusk', from));
     assert.equal(c.objective, EARTH_OBJ.castle);
   }
   // とちゅうで 切れた とき（c5_nocto1 の あと、城が うかぶ 前）は 祭だんで 城の 場面から
@@ -781,7 +781,7 @@ test('みんなが 集まる（ハネノ）: 7人と 話すと 1人ずつ 力を
   assert.deepEqual(SCRIPTS.c5_shop_ha(ctx(after)), [['shop', 'hanono9_armor']]);
   assert.deepEqual(SCRIPTS.c5_shop_hi(ctx(after)), [['shop', 'hanono9_item']]);
   assert.deepEqual(SCRIPTS.c5_shop_hw(ctx(flagsOf(...UPTO('c5_nocto1')))), [['shop', 'hanono_weapon']]);
-  assert.ok(JSON.stringify(SCRIPTS.c5_inn_hanono(ctx(after))).includes('ひと晩60ゴールド'), '宿屋が やすく');
+  assert.ok(JSON.stringify(SCRIPTS.c5_inn_hanono(ctx(after))).includes('一晩60ゴールド'), '宿屋が やすく');
   // 7人と 話す
   const { bot, c } = await setup(9001, 'c5_castle');
   const n0 = (id) => c.items.filter((i) => i.id === id).reduce((s, i) => s + (i.n || 0), 0);

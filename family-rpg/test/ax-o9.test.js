@@ -59,7 +59,7 @@ test('第51回 o9: おかんの しかる 技は ぎざぎざの ふきだし、
   assert.ok(firstParts('ox_o9_seiza_hansei', ONE, { ability: 'co_hansei' }).some((p) => p.kind === 'o9Zabuton'));
 });
 
-test('第51回 o9: はかいと創造の神は 消しゴムで 消して、装備を 作りかえる', () => {
+test('第51回 o9: はかいと創造の神は 消しゴムで 消して、装備を 作り替える', () => {
   const kesu = firstParts('ox_o9_massara', ONE, { ability: 'cc_kesu' });
   assert.ok(kesu.some((p) => p.kind === 'o9Erase'), '消しゴム');
   const make = firstParts('ox_o9_tsukurikae', ALLY4, { ability: 'cc_tsukurikae', n: 4 });
@@ -84,7 +84,7 @@ test('第51回 o9: 夢のスタジアム鉄道は 電車が はしから はし�
   assert.ok(firstParts('ox_o9_stand_wave', ALLY4, { ability: 'ds_wave', n: 4 }).some((p) => p.kind === 'o9Crowd' && p.wave > 0));
 });
 
-test('第51回 o9: 天候の神は 天気ごとの 空（晴れの 太陽・雨の すじ・かみなり雲）、看板は 3つの 天気が 入れかわる', () => {
+test('第51回 o9: 天候の神は 天気ごとの 空（晴れの 太陽・雨の すじ・かみなり雲）、看板は 3つの 天気が 入れ替わる', () => {
   assert.ok(firstParts('ox_o9_nippon_bare', ALLY4, { ability: 'wg_hare', n: 4 }).some((p) => p.kind === 'o9Sun'), '太陽');
   assert.ok(firstParts('ox_o9_megumi_ame', ALLY4, { ability: 'wg_ame', n: 4 }).some((p) => p.kind === 'o9Rain'), '雨');
   assert.ok(firstParts('ox_o9_ikazuchi_sora', THREE, { ability: 'wg_kaminari', n: 3 }).some((p) => p.kind === 'o9Cloud' && p.v === 'dark'), 'かみなり雲');

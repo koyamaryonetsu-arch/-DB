@@ -386,7 +386,7 @@ test('時の砂時計: 今の コガネ地方 ⇔ 千年前（c7_start から）
   // 千年前は 川と 森・湖（今の 砂ばくの 形を のこす）
   const fTiles = new Set(F.tiles);
   for (const t of [T.WATER, T.TREE, T.BRIDGE_H, T.DIRT, T.MOUNTAIN]) assert.ok(fTiles.has(t), TILE_INFO[t].name);
-  assert.ok(!fTiles.has(T.DESERT) && !fTiles.has(T.DUNE) && !fTiles.has(T.SANDSTORM), '砂ばくは ない');
+  assert.ok(!fTiles.has(T.DESERT) && !fTiles.has(T.DUNE) && !fTiles.has(T.SANDSTORM), '砂漠は ない');
   assert.equal(F.tiles[Math.floor(LAKE7.y) * F.w + Math.floor(LAKE7.x)], T.DEEP, '今の オアシスの 場所は 湖');
   // サーバー: 王都の 北で 使う → 千年前の おなじ 座標 → もどる
   const { world, bot, c } = await setup(7101, 'c6_clear');
@@ -461,7 +461,7 @@ test('みどりの水の神殿: どの 階も ひとりで 下へ 行ける・�
   for (const n of C7T_REST) assert.ok(MAPS[c7tMapId(n)].actions.some((a) => a.script === 'c7_tfont'), `${n}階の いずみ`);
 });
 
-test('ふき上げる 水（7階）: a と b は となりあわない・あいだに どちらの 時間でも ふさがらない 待てる ゆか・待たないと 通れない', () => {
+test('吹き上げる 水（7階）: a と b は となりあわない・あいだに どちらの 時間でも ふさがらない 待てる ゆか・待たないと 通れない', () => {
   const P = C7T_POS[7];
   const m = MAPS[c7tMapId(7)];
   assert.ok(P.spoutA.length >= 4 && P.spoutB.length >= 4);
@@ -476,7 +476,7 @@ test('ふき上げる 水（7階）: a と b は となりあわない・あい�
       return !isBlocked(m, x, y, (f) => f === '@fireA') && !isBlocked(m, x, y, (f) => f === '@fireB') && !A.has(`${x},${y}`) && !B.has(`${x},${y}`);
     });
     assert.ok(wait, `(${p.x},${p.y}) の となりに 待てる ゆか`);
-    assert.ok(isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), 'ふき上げる 時は 通れない');
+    assert.ok(isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), '吹き上げる 時は 通れない');
     assert.ok(!isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireB' : '@fireA')), '休んでいる 時は 通れる');
   }
   // 時間が 止まった まま（待たない）では 通れない
@@ -606,7 +606,7 @@ test('通しで: c6_clear → トキネ → 千年前の コガネ地方 → 緑
   await place(bot, 'overworld', Math.floor(tok.x), Math.floor(tok.y) + 1);
   await talk(bot, 'tokine_c6');
   assert.ok(c.flags[C7.start] && c.objective === C7_OBJ.start, 'c7_start');
-  assert.ok(!c.flags.c6_orn_start, 'かざりの より道は そのあと');
+  assert.ok(!c.flags.c6_orn_start, 'かざりの 寄り道は そのあと');
   // 今の コガネ地方の 王都の 北で 砂時計 → 千年前
   await place(bot, PRESENT_FIELD, 40, 80);
   await useGlass(bot);
@@ -654,7 +654,7 @@ test('通しで: c6_clear → トキネ → 千年前の コガネ地方 → 緑
   void world;
 });
 
-test('負けた 時・とちゅうで 切れた 時: 門番・オクタリアに 負けたら すすまない・さいごの 場面は 台座か 王さまで 続き', { timeout: 200000 }, async () => {
+test('負けた 時・とちゅうで 切れた 時: 門番・オクタリアに 負けたら すすまない・さいごの 場面は 台座か 王様で 続き', { timeout: 200000 }, async () => {
   {
     const { bot, c } = await setup(7501, 'c7_kingdom');
     await place(bot, C7_FIELD, GATE_BOSS.x, TEMPLE_YARD.y + TEMPLE_YARD.h + 1);

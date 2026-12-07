@@ -43,9 +43,9 @@ const ORDERS = [JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER];
 // 家族と きめた 職業の 木（id・ゲームで 出る 名前・ランク・なる じょうけん）
 const TREE = [
   ['rurouni', 'るろうに剣士', 0],
-  ['hitokiri', '人斬りばっ刀さい', 1, ['rurouni']],
-  ['himura', 'ひ村ばっ刀さい', 2, ['hitokiri']],
-  ['hiten', '飛天御剣流けい承者', 3, ['himura'], 1],
+  ['hitokiri', '人斬り抜刀さい', 1, ['rurouni']],
+  ['himura', 'ひ村抜刀さい', 2, ['hitokiri']],
+  ['hiten', '飛天御剣流継承者', 3, ['himura'], 1],
 ];
 const NEW = TREE.map(([id]) => id);
 const SIG_NAMES = { rurouni: '竜つい閃', hitokiri: '竜巣閃', himura: '九頭竜閃', hiten: '天かける竜のひらめき' };
@@ -100,14 +100,14 @@ test('第29回の 職業: 職業の 木（id・名前・ランク・なる じ�
     for (const s of [j.name, j.desc, j.short, JOB_HINTS[id] || '']) assert.deepEqual(checkText(s), [], `${id}: ${s}`);
     assert.deepEqual(checkText(j.kana).filter((p) => p.kind !== 'kana'), [], `${id} kana`);
     // 習わない 字（抜・斎・緋・継・龍）は 使わない
-    assert.ok(!/[抜斎緋継龍]/.test(j.name + j.desc + (JOB_HINTS[id] || '')), id);
+    assert.ok(!checkText(j.name + j.desc + (JOB_HINTS[id] || '')).some((p) => p.kind === 'mix' || p.kind === 'hard'), id);
   }
   // 基本職は さいごに、伝説は ほかの 伝説と 同じ 形（○○Lv10＋ほかの超級職1つLv10）
   // 第33回: 手品師・れん金術師が さらに あとに ならぶ（るろうに剣士は 第26回の 職業の すぐ あと）
   assert.equal(JOB_ORDER[JOB_ORDER.indexOf('kappa') + 1], 'rurouni');
   assert.match(jobReqText('hitokiri'), /^るろうに剣士Lv10$/);
-  assert.match(jobReqText('himura'), /^人斬りばっ刀さいLv10$/);
-  assert.match(jobReqText('hiten'), /^ひ村ばっ刀さいLv10＋ほかの超級職1つLv10$/);
+  assert.match(jobReqText('himura'), /^人斬り抜刀さいLv10$/);
+  assert.match(jobReqText('hiten'), /^ひ村抜刀さいLv10＋ほかの超級職1つLv10$/);
   const title = readFileSync(new URL('../public/js/client/ui/title.js', import.meta.url), 'utf8');
   assert.match(title, /rurouni: '[^']+'/, '作る画面の ひとこと');
   const services = readFileSync(new URL('../public/js/client/ui/services.js', import.meta.url), 'utf8');
@@ -120,7 +120,7 @@ test('第29回の 職業: なれる じゅんばん（るろうに剣士は は�
   assert.equal(jobUnlocked(c, 'hitokiri'), false);
   master(c, 'rurouni');
   assert.equal(jobUnlocked(c, 'hitokiri'), true);
-  assert.equal(jobKnown(c, 'himura'), false, 'ひ村ばっ刀さいは まだ ひみつ');
+  assert.equal(jobKnown(c, 'himura'), false, 'ひ村抜刀さいは まだ ひみつ');
   master(c, 'hitokiri');
   assert.equal(jobKnown(c, 'himura'), true, '人斬りを きわめると うわさ');
   assert.equal(jobUnlocked(c, 'himura'), true);
@@ -197,7 +197,7 @@ test('第29回の 技: 5〜6こ・Lv10 が いちばん MP・看板の 技・攻
       assert.match(a.desc, SCOPE[a.target], `${id}: ${a.desc}`);
       for (const s of [a.name, a.desc, a.cast, ...lines(a.effect)]) assert.deepEqual(checkText(s), [], `${id}: ${s}`);
       assert.deepEqual(checkText(a.kana).filter((p) => p.kind !== 'kana'), [], `${id} kana`);
-      assert.ok(!/[抜斎緋継龍槌翔刃]/.test(a.name + a.desc + a.cast), id);
+      assert.ok(!checkText(a.name + a.desc + a.cast).some((p) => p.kind === 'mix' || p.kind === 'hard'), id);
       assert.equal(names.get(a.name).length, 1, `${a.name} が かぶる`);
       // 補助は ランクの 上限まで・敵を 止める 技は かならずは 効かない
       for (const p of partsOf(a.effect)) {
@@ -286,7 +286,7 @@ test('第29回の ひらめき技: 上級職より 上の 3つに 1〜2こ・そ
   assert.ok(!hiraRelated('hi_shin_kuzu', partyJobSet([{ job: 'warrior' }])));
 });
 
-test('第29回の ひらめき技は たたかいで 使えて、元の 技を 使いこむと ひらめく', () => {
+test('第29回の ひらめき技は たたかいで 使えて、元の 技を 使い込むと ひらめく', () => {
   let n = 0;
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
@@ -359,7 +359,7 @@ test('第29回の 合体技: 4つの 職業の 技が 今の 組（剣・回復�
   const ord = DUAL_ORDER.map(dualSize);
   assert.deepEqual(ord, [...ord].sort((a, b) => a - b));
   const pair = (id, a) => DUAL_TECHS[id].need.some((_, g) => jobsOf(id, g).has(a));
-  assert.ok(pair('dt_sanken', 'hiten') && pair('dt_sanken', 'abarenbo_shogun') && pair('dt_sanken', 'samurai'), '飛天×暴れんぼう将軍×サムライ');
+  assert.ok(pair('dt_sanken', 'hiten') && pair('dt_sanken', 'abarenbo_shogun') && pair('dt_sanken', 'samurai'), '飛天×暴れん坊将軍×サムライ');
   assert.ok(pair('dt_sentaku_biyori', 'rurouni') && pair('dt_sentaku_biyori', 'okan'), 'るろうに剣士×おかん');
   assert.ok(dualRelated('dt_sanken', partyJobSet([{ job: 'hiten' }, { job: 'abarenbo_shogun' }, { job: 'samurai' }])));
   assert.ok(!dualRelated('dt_sanken', partyJobSet([{ job: 'warrior' }, { job: 'priest' }])));

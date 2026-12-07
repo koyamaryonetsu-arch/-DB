@@ -37,8 +37,8 @@ test('第57回: リーダーに ついていく 家族は 出入り口の 上に
   await tickN(world, 10); await papa.settle(); await yui.settle();
   assert.equal(Y.map, 'sugoroku_hall', 'ついてきた');
   const onWarp = MAPS.sugoroku_hall.warps.some((w) => w.x === Math.floor(Y.x) && w.y === Math.floor(Y.y));
-  assert.ok(!onWarp, `階だんの 上では ない（${Y.x},${Y.y}）`);
+  assert.ok(!onWarp, `階段の 上では ない（${Y.x},${Y.y}）`);
   await yui.walkTo(SUGOROKU_HALL_STAIRS.x, SUGOROKU_HALL_STAIRS.y);
   await tickN(world, 10); await yui.settle();
-  assert.equal(Y.map, 'casino', 'ユイは 自分で 階だんを 上って 出られる');
+  assert.equal(Y.map, 'casino', 'ユイは 自分で 階段を 上って 出られる');
 });

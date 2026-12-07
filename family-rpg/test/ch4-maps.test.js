@@ -165,7 +165,7 @@ test('コガネ地方: ルーラ・帰り道の羽で ハミルへ 行ける（�
   assert.deepEqual([rx, ry, rw, rh], [HAM.x, HAM.y, HAM.w, HAM.h], '村に 入ると 行ったことに なる');
 });
 
-test('砂ばく: 夜だけ 月のゆうれいが 出る（昼の 出現表には 出ない）', () => {
+test('砂漠: 夜だけ 月のゆうれいが 出る（昼の 出現表には 出ない）', () => {
   const species = (table) => (ENCOUNTER_TABLES[table] || []).flatMap((e) => e.group.map((g) => g[0]));
   const dayZones = ['s_coast', 's_dune', 's_oasis', 's_well'];
   for (const z of dayZones) assert.ok(!species(z).includes('moon_ghost'), `${z}: 昼は 出ない`);

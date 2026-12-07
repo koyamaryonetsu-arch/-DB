@@ -316,7 +316,7 @@ export const JOB3_ABILITIES = {
   m1_yuushou: {
     name: '優勝の時', kana: 'ゆうしょうのとき', kind: 'skill', job: 'm1_champion', mp: 28, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'light', base: [150, 180], thr: 80 }, { type: 'heal', target: 'allies', base: [75, 95], thr: 60 }] },
-    desc: '優勝のかがやき！敵全体に光のダメージをあたえ、仲間全員のHPも回復する。', cast: '{a}の優勝が決まった！金色の紙ふぶきが会場をつつむ！', anim: 'meteor',
+    desc: '優勝のかがやき！敵全体に光のダメージをあたえ、仲間全員のHPも回復する。', cast: '{a}の優勝が決まった！金色の紙吹雪が会場をつつむ！', anim: 'meteor',
   },
 
   // ───────────── 大賢者（超級職） ─────────────

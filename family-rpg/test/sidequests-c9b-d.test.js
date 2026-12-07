@@ -110,7 +110,7 @@ test('しくみ: 大地の下に 人を 足すだけ・c9_act2 の あとから�
   assert.ok(!/ピラミッド|ソリトゥス|カイ|3人組|さかさ|いかだ|川を下|川の先|星の子/.test(SRC), '物語の 先・ひみつ');
 });
 
-test('道を ふさがない: 柱が 1本も ともって いなくても、大地の下の 着いた 所から より道と いらいの 人・物に とどく（こけ石が ともった あとも）', () => {
+test('道を ふさがない: 柱が 1本も ともって いなくても、大地の下の 着いた 所から 寄り道と いらいの 人・物に とどく（こけ石が ともった あとも）', () => {
   const A = UNDER_POS.arrive;
   const ids = [...C9BD_NPC_IDS, ...WORK9_NPC_IDS];
   for (const flags of [OPEN, [...OPEN, LAMP9.start, MOLE9.start], [...OPEN, MOLE9.start, ...MOLE9_LIT, MOLE9.done], [...OPEN, ...C9B_PILLARS]]) {
@@ -197,7 +197,7 @@ test('ごほうびは 少し（装備なし）・クエストの 画面・地図
   assert.equal(q(got, QD.c9bd_mole.name).find, 'c9bd_st2');
   // しおり: c9_act2 の あと より道が 2つ ふえる
   const side = (c) => shioriOf({ ...c, items: [], keyItems: [], jobs: {}, kills: {} }).tracks.find((t) => t.id === 'side');
-  assert.equal(side(open).total - side(before).total, 2, 'しおりの より道');
+  assert.equal(side(open).total - side(before).total, 2, 'しおりの 寄り道');
   // 漢字
   const files = ['shared/data/sidequests-c9bd.js', 'shared/maps/c9bd-side.js'].map((f) => gameFiles().find((g) => g.endsWith('/public/js/' + f)));
   assert.ok(files.every(Boolean), 'gameFiles() に 入っている');

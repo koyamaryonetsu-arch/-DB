@@ -27,7 +27,7 @@ const MON = Date.UTC(2026, 10, 15, 15, 0, 0);
 const FIELD = { x: PLACES.village.x + 40, y: PLACES.village.y + 12 };
 
 // ───────────── 1. 週の きまり ─────────────
-test('週: 日本時間の 月曜 0:00 で 入れかわる・のこりの 日数', () => {
+test('週: 日本時間の 月曜 0:00 で 入れ替わる・のこりの 日数', () => {
   const jst = new Date(MON + 9 * HOUR);
   assert.equal(jst.getUTCDay(), 1, '月よう日');
   assert.equal(jst.getUTCHours(), 0);
@@ -157,7 +157,7 @@ test('数える: 2人が 同じ パーティーで 勝つと 進む・ひとり�
   assert.ok(!('missions' in pc));
 });
 
-test('達成: 家族 みんなに 知らせる・ごほうびは 1回だけ・いっしょに 遊んで いない 人は 受けとれない', { timeout: 60000 }, async () => {
+test('達成: 家族 みんなに 知らせる・ごほうびは 1回だけ・いっしょに 遊んで いない 人は 受け取れない', { timeout: 60000 }, async () => {
   const clock = { t: MON + 10 * HOUR };
   const { world, bots: [papa, kid, sora] } = await family(clock, 3);
   const w = ensureWeek(world);
@@ -172,7 +172,7 @@ test('達成: 家族 みんなに 知らせる・ごほうびは 1回だけ・�
   const toast = sora.msgs.find((m) => m.t === 'toast' && /家族ミッション達成/.test(m.text));
   assert.ok(toast, 'パーティーに いない 家族にも 知らせる');
   assert.ok(sora.msgs.some((m) => m.t === 'chat' && m.from === '家族ミッション'), 'チャットにも');
-  assert.ok(world.data.familyBoard.some((e) => e.kind === 'mission'), '家族のけいじ板にも');
+  assert.ok(world.data.familyBoard.some((e) => e.kind === 'mission'), '家族の掲示板にも');
   // 受けとる（パパ）
   const pc = world.data.characters[papa.char.id];
   const g0 = pc.gold;
@@ -260,7 +260,7 @@ test('週を またぐ: 新しい 3つ・先週の ごほうびは 次の 週の
   assert.deepEqual(w2.prog, [0, 0, 0]);
   const v = view(world, papa);
   assert.equal(v.prev.no, w.no);
-  assert.equal(v.prev.claim, 1, '先週の 分を 受けとれる');
+  assert.equal(v.prev.claim, 1, '先週の 分を 受け取れる');
   assert.equal(v.week.claim, 0);
   assert.equal(v.record.hist.at(-1).d, 1);
   assert.equal(missionClaim(world, pc, 'prev').ok, true);
@@ -339,7 +339,7 @@ test('しょうごう・スタンプ: 3つとも 達成した 週の 合計（�
   assert.deepEqual(earnedOf({}).length, 0);
 });
 
-test('引っこしコード: ふだんの キャラには 家族ミッションの 項目が ない（コードが 長く ならない）', async () => {
+test('引っ越しコード: ふだんの キャラには 家族ミッションの 項目が ない（コードが 長く ならない）', async () => {
   const clock = { t: MON + 10 * HOUR };
   const { world, bots: [papa, kid] } = await family(clock);
   joinParty(papa, kid);

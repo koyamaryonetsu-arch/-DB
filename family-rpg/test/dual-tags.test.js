@@ -54,7 +54,7 @@ const OLD = {
   dt_gyouretsu: '行列のできる店', dt_zenkan: '全館リニューアル', dt_hametsu: 'カラミティはかい玉', dt_hikari_yami: '光と闇', dt_delta: 'デルタストライク', dt_jump: 'せーのでジャンプ',
   dt_uukanpi: 'ウーウーカンカンピーポー', dt_oosouji: '大そうじ大作戦', dt_ogori: '部長のおごりだ！', dt_dai_collab: '大コラボ配信', dt_zenin: '全員集合', dt_kazoku_kaigi: '家族会議',
   dt_finale: 'グランドフィナーレ', dt_minadein: 'ミナデイン', dt_hannin: 'おまえが犯人だ！', dt_nantoka: 'なんとかしてよ〜！', dt_kyuuri_zushi: 'キュウリずし', dt_point10: 'ポイント10倍デー',
-  dt_nichirin: '日輪の大ほのお', dt_nenriki_meteor: 'ねん力メテオ', dt_okusuri: 'おくすり手帳', dt_megumi: 'め組の大立ち回り', dt_hakkeyoi: 'はっけよい、のこった！', dt_nazo: 'なぞはすべて解けた！',
+  dt_nichirin: '日輪の大ほのお', dt_nenriki_meteor: '念力メテオ', dt_okusuri: 'おくすり手帳', dt_megumi: 'め組の大立ち回り', dt_hakkeyoi: 'はっけよい、のこった！', dt_nazo: 'なぞはすべて解けた！',
   dt_sentaku_biyori: 'せんたく日和でござる', dt_sanken: '天下無敵の三剣士', dt_beast_cross: 'ビーストクロス', dt_circus: '大サーカス', dt_wild_rush: 'ワイルドラッシュ', dt_tsukiyo: '月夜のかけひき',
   dt_reform: '一晩で大リフォーム', dt_moonlight: 'ムーンライト・ステージ', dt_hippogriff: 'ヒッポグリフの空の旅', dt_sotsugyou: '旅立ちの日に',
 };
@@ -73,7 +73,7 @@ test('合体技の 数: 2人技 30〜40・3人技 10〜15・4人技 5 くらい�
   assert.ok(NEW.length >= 10, `新しい 技 ${NEW.length}`);
   // 家族の 例（docs/idea-r35.md の J。炎と氷・光と闇は 前からの 対消滅・光と闇が その 組）
   const has = (nm) => DUAL_ORDER.some((id) => DUAL_TECHS[id].name === nm);
-  for (const nm of ['三剣士の大一番', '大空のさんぽ', '変身ヒーロー大集合', '師弟の一げき', '永遠のライバル', '忍びの影分身', '町のお祭り', 'ひみつ道具とれん金']) assert.ok(has(nm), nm);
+  for (const nm of ['三剣士の大一番', '大空のさんぽ', '変身ヒーロー大集合', '師弟の一撃', '永遠のライバル', '忍びの影分身', '町のお祭り', 'ひみつ道具と錬金']) assert.ok(has(nm), nm);
   // 新しい 技は ぜんぶ タグの 組（作品を またぐ）・えんしゅつは 今ある 型
   for (const id of NEW) {
     assert.ok(DUAL_TECHS[id].need.every(isTagGroup), `${id}: タグの 組`);
@@ -132,7 +132,7 @@ test('「誰でも」は ミナデインだけ・同じ 組の 合体技は 2つ
   assert.ok(can('dt_rival', ['meitantei', 'kaito_kid']) && can('dt_rival', ['hero', 'maou']), 'ライバル');
   assert.ok(can('dt_shitei', ['homeroom_3b', 'schoolkid']) && can('dt_shitei', ['hokage', 'wizard_student']), '師弟');
   assert.ok(can('dt_kagebunshin', ['ninja', 'spy']), '忍び');
-  assert.ok(can('dt_himitsu_rensei', ['doraemon', 'alchemist']) && can('dt_himitsu_rensei', ['ryonetsu', 'fullmetal']), '機械×れん金');
+  assert.ok(can('dt_himitsu_rensei', ['doraemon', 'alchemist']) && can('dt_himitsu_rensei', ['ryonetsu', 'fullmetal']), '機械×錬金');
   assert.ok(can('dt_sanken_ooichiban', ['samurai', 'rurouni', 'kisatsu']), '三剣士');
   assert.ok(can('dt_henshin_hero', ['sailor_moon', 'super_saiyan', 'nika']), '変身');
   assert.ok(can('dt_omatsuri', ['star_chef', 'idol', 'shacho']), 'お祭り');

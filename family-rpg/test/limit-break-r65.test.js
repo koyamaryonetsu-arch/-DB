@@ -37,7 +37,7 @@ test('第65回 限界とっぱ: 装備が ある・名前に ★・1回 きた�
   assert.equal(fxSlots({}, lbId(SWORD, lim, 1)), 2);
 });
 
-test('第65回 限界とっぱ: かじ屋（上限まで → 限界の石。★3 まで。★の まま きたえられる）', () => {
+test('第65回 限界とっぱ: 鍛冶屋（上限まで → 限界の石。★3 まで。★の まま きたえられる）', () => {
   const c = char();
   const lim = maxPlus(SWORD, c);
   assert.ok(lim > 0);
@@ -62,7 +62,7 @@ test('第65回 限界とっぱ: かじ屋（上限まで → 限界の石。★3
   assert.equal(canLimitBreak(shop, c), false);
 });
 
-test('第65回 限界とっぱ: れん金がま（回数を ぜんぶ ふやした あと、上限まで きたえた 物 2つ）', () => {
+test('第65回 限界とっぱ: 錬金がま（回数を ぜんぶ ふやした あと、上限まで きたえた 物 2つ）', () => {
   const lim = upgradeLimit(ITEMS[SWORD]);
   const top = lim + CAP_UP_MAX;
   // 回数を ふやす うちは 今まで どおり
@@ -124,7 +124,7 @@ const svc = (bot, msg) => {
   return bot.msgs.filter((m) => m.t === 'svcRes').pop();
 };
 
-test('第65回 限界とっぱ: かじ屋で 装備している 物を ★1 に（強く なる・効果 2つ）', async () => {
+test('第65回 限界とっぱ: 鍛冶屋で 装備している 物を ★1 に（強く なる・効果 2つ）', async () => {
   const { bot, c } = await solo();
   const lim = upgradeLimit(ITEMS.flame_sword);
   const top = upgradeId('flame_sword', lim);
@@ -145,7 +145,7 @@ test('第65回 限界とっぱ: かじ屋で 装備している 物を ★1 に�
   assert.match(no.text, /素材が足りない/);
 });
 
-test('第65回 限界とっぱ: れん金がまで 上限まで きたえた 同じ 物 2つ → ★1', async () => {
+test('第65回 限界とっぱ: 錬金がまで 上限まで きたえた 同じ 物 2つ → ★1', async () => {
   const { world, bot, c } = await solo();
   addItem(c, ALCHEMY_POT, 1);
   c.flags[POT_FLAG] = true;

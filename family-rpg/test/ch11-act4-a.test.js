@@ -272,7 +272,7 @@ test('台本の きまり（20-1）: カイ・ソリトゥス・第1部と 第2�
   assert.ok(!JSON.stringify(story).includes('"tokine') && !JSON.stringify(story).includes('c8r_statue'), 'トキネ・像の すがたは 出さない（像は 光 だけ）');
   // 女王は 悪者に しない: たおれない・さいごは「……おかえりなさい」・きまりを 守る わけ（20-2）
   const all = JSON.stringify(story);
-  for (const w of ['きまりは、だれにも、同じです', 'ついて来なさい', '消えかけた、長い夜', 'いちばん光る星を、まん中に', '全部、おぼえています', 'わすれない、ためです',
+  for (const w of ['きまりは、だれにも、同じです', 'ついて来なさい', '消えかけた、長い夜', 'いちばん光る星を、真ん中に', '全部、おぼえています', 'わすれない、ためです',
     'むすめだけを助けることは、できません', 'みんなを、助けて。', '手を、下ろした', 'つないだ光は、\\nこんなに、明るいのですね', '……おかえりなさい。',
     '名前のランプを、ともす日', '…うそつけ。', 'ほんとだよ。', 'さいごまで、かかった', '橋の、番人に、なる', '…にぎやかに、なるな。', C11D_END_TITLE, C11D_TITLE.act]) {
     assert.ok(all.includes(w), `台本に「${w}」`);
@@ -297,7 +297,7 @@ test('台本の きまり（20-1）: カイ・ソリトゥス・第1部と 第2�
   assert.ok(sayCount(story[0]) <= 30, `場面 0: ${sayCount(story[0])}`);
 });
 
-test('閉じた 幕（PART3_C11D_OPEN）: 第3幕 クリアの あとも 何も かわらない（目標・大とびら・月の都・丘・くぼ地）・幕を 開けた 形も ためす', () => {
+test('閉じた 幕（PART3_C11D_OPEN）: 第3幕 クリアの あとも 何も かわらない（目標・大とびら・月の都・丘・窪地）・幕を 開けた 形も ためす', () => {
   const a3 = flagsOf(...UPTO(C11D_ACT0));
   const has3 = (f) => !!a3[f];
   const closed = c11dScripts(c11dTitleSteps, false, SCRIPTS);
@@ -380,7 +380,7 @@ test('目標: すすみぐあいから なおせる・行き先と ひとこと�
   assert.ok(ace.includes(act3ClearObjective()));
 });
 
-test('前の 章を こわさない: 足したのは フラグで 出る 物だけ（大とびらの 前・月の都・星見の丘・くぼ地）', () => {
+test('前の 章を こわさない: 足したのは フラグで 出る 物だけ（大とびらの 前・月の都・星見の丘・窪地）', () => {
   const add = (m) => [...m.triggers.filter((t) => /^c11d_/.test(t.script)), ...m.npcs.filter((n) => /^c11d_/.test(n.id)), ...m.warps.filter((w) => w.to.map.startsWith('c11d_') || (m.id === 'c11b_front' && w.to.map === 'overworld') || (m.id === 'overworld' && w.to.map === 'c11b_front'))];
   const door = MAPS.c11c_door;
   assert.deepEqual(add(door).map((q) => q.script || q.to.map), ['c11d_start_event', 'c11d_scale', 'c11d_scale']);
@@ -450,7 +450,7 @@ test('どの 階も とける・行き止まりが ない（道さがし）・�
   for (const k of ['tower4', 'throne', 'scale']) for (let y = 0; y < M(k).h; y++) for (let x = 0; x < M(k).w; x++) assert.ok(zone(M(k), x, y).startsWith('safe'), `${k} は 出ない`);
 });
 
-test('かど: 1マス はばの 道の 曲がりかどが ない（しかけが 開いても とじても）', () => {
+test('かど: 1マス はばの 道の 曲がり角が ない（しかけが 開いても とじても）', () => {
   const left = [];
   for (const id of C11D_MAP_IDS) {
     const m = MAPS[id];
@@ -666,7 +666,7 @@ test('通し（ひとり）: 大とびら → はかりの 広間（女王）→
   assert.equal(bot.s.map, C11D_MAP.tower2);
   // 2階（おもてと うら）
   await stepOn(bot, TOWER2_POS11D.arrive.x, TOWER2_POS11D.arrive.y - 1, o);
-  assert.ok(said(bot, '月かげの間'));
+  assert.ok(said(bot, '月影の間'));
   await runMoon(bot, o);
   assert.equal(bot.s.map, C11D_MAP.tower3);
   // 3階（かげの 台）

@@ -376,7 +376,7 @@ test('目標: 第1幕クリアの セーブは 新しい 目標に なおる・�
   assert.ok(mark(C7S_OBJ.lf6, c7slMapId(6, true)).some((m) => m.x === P6.plate1.x && m.y === P6.plate1.y), '6階の 今の 石');
   assert.ok(!mark(C7S_OBJ.lf6, c7slMapId(6), [OPEN6S]).some((m) => m.x === P6.plate2.x && m.y === P6.plate2.y), '開いたら 消える');
   const Cb = C7SL_POS[5].cabinet;
-  assert.ok(mark(C7S_OBJ.l4bury, c7slMapId(5, true)).some((m) => m.x === Cb.x && m.y === Cb.y), '今の 戸だな');
+  assert.ok(mark(C7S_OBJ.l4bury, c7slMapId(5, true)).some((m) => m.x === Cb.x && m.y === Cb.y), '今の 戸棚');
   assert.ok(mark(C7S_OBJ.sea, PRESENT_SEA).length, '今の クモイ地方');
   assert.ok(mark(C7_OBJ.karim, 'overworld').length, '今の トキネ');
 });
@@ -574,7 +574,7 @@ test('大波（7階）: a と b は となりあわない・あいだに どち�
 });
 
 // ───────────── サーバーで: 5階（時をこえる手紙）・6階 ─────────────
-test('サーバー: 5階 灯台守の 手紙を 千年前の 戸だなに → 今の 戸だなで 読むと からくりの とびらが 開く', { timeout: 200000 }, async () => {
+test('サーバー: 5階 灯台守の 手紙を 千年前の 戸棚に → 今の 戸棚で 読むと からくりの とびらが 開く', { timeout: 200000 }, async () => {
   const { bot, c } = await setup(7221, 'c7_lamp', { extra: [LF7(2), LF7(3), LF7(4), LF7(5)] });
   const P5 = C7SL_POS[5];
   const Cb = P5.cabinet, Kd = P5.kdoor;
@@ -602,7 +602,7 @@ test('サーバー: 5階 灯台守の 手紙を 千年前の 戸だなに → �
   await useGlass(bot);
   bot.choice = 0;
   await examine(bot, Cb.x, Cb.y);
-  assert.ok(c.flags[LETTER7S.bury(LETTER7S_LIGHT)] && !c.keyItems.includes(KEEPER_LETTER), '戸だなに 入れた');
+  assert.ok(c.flags[LETTER7S.bury(LETTER7S_LIGHT)] && !c.keyItems.includes(KEEPER_LETTER), '戸棚に 入れた');
   await useGlass(bot);
   f0 = bot.msgs.length;
   await examine(bot, Cb.x, Cb.y);

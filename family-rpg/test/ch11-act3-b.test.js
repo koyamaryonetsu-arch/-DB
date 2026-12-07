@@ -94,7 +94,7 @@ const lay = (b) => foe(b, aceOf(b));
 const layBack = (b) => { b.c11c.lays = Math.max(1, b.c11c.lays); return lay(b); };
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（19-5）: フラグ・マップ・決まった 戦い・魔物の id・宝箱・コマンド・曲・幕の 切りかえ（かりの data/c11c-names-b.js）', () => {
+test('名前の 約束（19-5）: フラグ・マップ・決まった 戦い・魔物の id・宝箱・コマンド・曲・幕の 切り替え（かりの data/c11c-names-b.js）', () => {
   assert.deepEqual(C11C, {
     act2: 'c11_act2', start: 'c11c_start', mecha: 'c11c_mecha', join: 'c11c_join', h1: 'c11c_h1', h2: 'c11c_h2', rest: 'c11c_rest', h3: 'c11c_h3', ace: 'c11c_ace', act3: 'c11_act3',
   });
@@ -117,7 +117,7 @@ test('名前の 約束（19-5）: フラグ・マップ・決まった 戦い・
 });
 
 // ───────────── 回ろうの 魔物 ─────────────
-test('回ろうの 魔物 7しゅ: Lv122〜124・仲間に なる・今の 素材・ランク・落とす 品・トランプの へいたい（月・星・ほうき星・太陽）・新しい 絵は 4しゅまで ＋ 色ちがい', () => {
+test('回廊の 魔物 7しゅ: Lv122〜124・仲間に なる・今の 素材・ランク・落とす 品・トランプの へいたい（月・星・ほうき星・太陽）・新しい 絵は 4しゅまで ＋ 色違い', () => {
   assert.equal(C11C_MINIONS.length, 7);
   const kinds = (z) => new Set(ENCOUNTERS_C11C[z].flatMap((r) => r.group.map((g) => g[0])));
   for (const sp of C11C_HALL1_MON) assert.ok(kinds('t11c_hall1').has(sp), sp);
@@ -144,7 +144,7 @@ test('回ろうの 魔物 7しゅ: Lv122〜124・仲間に なる・今の 素�
   }
   assert.ok(C11C_NEW_ART.length <= 4, '新しい 絵は 4しゅまで');
   assert.equal(Object.keys(C11C_RECOLOR_BASE).length + C11C_NEW_ART.length, 7);
-  for (const [sp, base] of Object.entries(C11C_RECOLOR_BASE)) assert.ok(MONSTER_ART[base] && MONSTER_ART[sp].tint && String(MONSTER_ART[sp].size) === String(MONSTER_ART[base].size), `${sp} は ${base} の 色ちがい`);
+  for (const [sp, base] of Object.entries(C11C_RECOLOR_BASE)) assert.ok(MONSTER_ART[base] && MONSTER_ART[sp].tint && String(MONSTER_ART[sp].size) === String(MONSTER_ART[base].size), `${sp} は ${base} の 色違い`);
   // トランプの へいたい: マークは 月・星・ほうき星・太陽
   const names = C11C_CARD_MON.map((sp) => MONSTERS[sp].name);
   for (const w of ['つき', 'ほし', 'ほうきぼし', 'たいよう']) assert.ok(names.some((n) => n.startsWith(w) && n.includes('トランプへい')), w);
@@ -174,18 +174,18 @@ test('バラバラン3号: 3つの 体（あたま・うで・あし）・人が
   assert.ok(!arm.alive && ev.c11cBreak?.role === 'arm', JSON.stringify(ev.c11cBreak));
   assert.ok(allText(ev).includes('ロケットパンチが、出なくなった'), allText(ev));
   b.c11c.rocketReady = true;
-  assert.notEqual(c11cTell(b), 'rocket', 'こわれた うでの 前ぶれは ない');
+  assert.notEqual(c11cTell(b), 'rocket', 'こわれた うでの 前触れは ない');
   // 3つ とも こわすと 勝ち（3人組が にげる）
   head.hp = 1; leg.hp = 1;
   act(b, hero, { type: 'attack', target: head.id });
   const ev2 = act(b, hero, { type: 'attack', target: leg.id });
   assert.ok(b.c11c.won && ev2.c11cMechaDown, '勝ち');
-  assert.ok(allText(ev2).includes('キラジョ') && allText(ev2).includes('ボヤッチ') && allText(ev2).includes('ズラッカ'), '3人組の かけ声');
+  assert.ok(allText(ev2).includes('キラジョ') && allText(ev2).includes('ボヤッチ') && allText(ev2).includes('ズラッカ'), '3人組の 掛け声');
   for (let i = 0; i < 200 && !b.over; i++) b.tick(50);
   assert.equal(b.result.outcome, 'win');
 }));
 
-test('バラバラン3号: うでは ロケットパンチの 前ぶれ（ねらいの 人）→ 次の うでの 番・防御で へる／あたまは 3回の 番ごとに こわれた 所を 直す（前ぶれ）・あたまを こわすと 直せない', () => withOld(OLD11C, () => {
+test('バラバラン3号: うでは ロケットパンチの 前触れ（ねらいの 人）→ 次の うでの 番・防御で へる／あたまは 3回の 番ごとに こわれた 所を 直す（前触れ）・あたまを こわすと 直せない', () => withOld(OLD11C, () => {
   const b = battle({ id: C11C_BATTLE.mecha });
   big(b);
   const [head, arm, leg] = ['head', 'arm', 'leg'].map((r) => partOf(b, r));
@@ -193,7 +193,7 @@ test('バラバラン3号: うでは ロケットパンチの 前ぶれ（ねら
   // ロケットパンチの 前ぶれ（うでが 動く ごとに 数える）
   let up = null;
   for (let i = 0; i < 6 && !up; i++) { const ev = foe(b, arm); if (ev.c11cRocketUp) up = ev; }
-  assert.ok(up, '前ぶれ');
+  assert.ok(up, '前触れ');
   const aim = b.get(up.c11cRocketUp.aim);
   assert.equal(c11cTell(b), 'rocket');
   assert.equal(c11cPub(arm).rocket11c, aim.id);
@@ -218,7 +218,7 @@ test('バラバラン3号: うでは ロケットパンチの 前ぶれ（ねら
   assert.ok(!leg.alive);
   let fx = null;
   for (let i = 0; i < 6 && !fx; i++) { const e = foe(b, head); if (e.c11cFixUp) fx = e; }
-  assert.ok(fx && c11cTell(b) === 'fix' && c11cPub(head).fix11c === 1, '直す 前ぶれ');
+  assert.ok(fx && c11cTell(b) === 'fix' && c11cPub(head).fix11c === 1, '直す 前触れ');
   const ev3 = foe(b, head);
   assert.ok(ev3.c11cFix && leg.alive && leg.hp === leg.maxHp, '直った');
   // あたまを こわすと 直せない
@@ -366,7 +366,7 @@ test('てらす で 全部 おもて・アルゴルにたのむ で えらんだ
   assert.ok(ace.hp > hp0);
 }));
 
-test('へいたい: 全体の 技は 受けにくい・たおしても 隊長が back 回 動くと もどる（1回 前に 前ぶれ）・ひとりの 時は へいたい 1体・カード 2まい／勝つと 隊長は たおれず カードに もどって ちらばる', () => withOld(OLD11C, () => {
+test('へいたい: 全体の 技は 受けにくい・たおしても 隊長が back 回 動くと もどる（1回 前に 前触れ）・ひとりの 時は へいたい 1体・カード 2まい／勝つと 隊長は たおれず カードに もどって ちらばる', () => withOld(OLD11C, () => {
   const b = battle();
   big(b);
   for (const g of guardsOf(b)) quiet(g);
@@ -539,7 +539,7 @@ test('スピカの ごほうび: この 幕の クリア（c11_act3）で 技「
   const plain = battle({ enemies: ['c11c_tmoon', 'c11c_tstar'], flags: ALL8 });
   const twin = battle({ enemies: ['c11c_tmoon', 'c11c_tstar'], flags: ALL9 });
   assert.ok(!plain.c11rew?.twin);
-  assert.ok(twin.c11rew?.twin && twin.c11rew?.call && twin.c11rew?.star, '名前をよぶ声・ながれ星も きく');
+  assert.ok(twin.c11rew?.twin && twin.c11rew?.call && twin.c11rew?.star, '名前をよぶ声・流れ星も きく');
   assert.ok(twin.c10rew?.glowStart, '前の ごほうびも きく');
   for (const e of twin.enemies) quiet(e);
   const [a0, a1] = twin.allies;
@@ -569,7 +569,7 @@ test('品: 宝箱 8こ（★5 は 3つ k 2.50〜2.54・のこりは 素材か �
     const it = ITEMS[c.item];
     if (C11C_GEAR_CHESTS.includes(id)) {
       assert.ok(['armor', 'shield', 'head'].includes(it.type) && it.rarity === 4 && it.src === 'c11c', id);
-      assert.equal(rareWhereText(c.item), 'はかりの回ろうの宝箱でしか手に入らない');
+      assert.equal(rareWhereText(c.item), 'はかりの回廊の宝箱でしか手に入らない');
     } else assert.ok(it.type !== 'weapon' && !['armor', 'shield', 'head', 'acc'].includes(it.type), `${id}: 素材か 道具`);
   }
   assert.equal(c11cChest('nope'), null);
@@ -660,7 +660,7 @@ test('絵: トランプの へいたい（マークちがい）・てんびん�
   }
   for (const a of C11C_SCREEN_ANIMS) assert.ok(anims.includes(a), a);
   for (const [a, v] of Object.entries(C11C_ALLY_FX)) assert.equal(CH4_ALLY_FX[a], v, a);
-  for (const sp of C11C_OWN_TELE) assert.ok(CH6_OWN_TELE.has(sp), `${sp}: 前ぶれの バナーを 自分で 出す`);
+  for (const sp of C11C_OWN_TELE) assert.ok(CH6_OWN_TELE.has(sp), `${sp}: 前触れの バナーを 自分で 出す`);
   assert.equal(allyAnimFor({ type: 'ability', types: ['c11cEat'] }) ?? 'buff', 'buff');
   for (const s of ['moon', 'star', 'comet', 'sun']) assert.ok(suitSvg(s).startsWith('<svg'), s);
   // カードを めくる 音（効果音の 道。tone が ない 時は cursor）

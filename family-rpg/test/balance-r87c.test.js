@@ -97,7 +97,7 @@ test('r87c: 職業の いちばん 強い 技（合体技の 強さの もと）
   }
 });
 
-test('r87c: 看板の 追いうちは 敵に ランダム（敵が 多い 時の 強さは 前と 同じ）・看板の MP は かわらない', () => {
+test('r87c: 看板の 追い打ちは 敵に ランダム（敵が 多い 時の 強さは 前と 同じ）・看板の MP は かわらない', () => {
   const MP = { sy_bigbang: 12, alchemist_sig: 12, jh_zenkoku: 14, dv_saikou: 15, sg_tenka: 18, kq_kaitoku: 20, go_gear3: 22, gold_cardman_sig: 30,
     keikyu_president_sig: 40, kenshin_sig: 42, kaichou_sig: 42, black_cardman_sig: 42, hiryu_master_sig: 28, rekka_sig: 38, pirate_king_sig: 42,
     super_hero_sig: 44, facility_ai_sig: 46, dream_stadium_sig: 46 };
@@ -107,7 +107,7 @@ test('r87c: 看板の 追いうちは 敵に ランダム（敵が 多い 時の
     assert.equal(a.target, 'enemies', a.name);
     const ps = parts(a.effect);
     const extra = ps.filter((p) => p.random || p.r85aHits);
-    assert.equal(extra.length, 1, `${a.name}: 追いうちが 1つ`);
+    assert.equal(extra.length, 1, `${a.name}: 追い打ちが 1つ`);
     // 全体に 当たる もとの 部分は のこって いる
     assert.ok(ps.some((p) => (p.type === 'phys' || p.type === 'magic') && !p.random && !p.r85aHits), `${a.name}: 敵全体の 部分`);
     const n = extra[0].hits || extra[0].r85aHits;
@@ -115,7 +115,7 @@ test('r87c: 看板の 追いうちは 敵に ランダム（敵が 多い 時の
   }
 });
 
-test('r87c: 追いうちは 1体の 時 ぜんぶ その 敵に 当たる（戦いで たしかめる）', () => {
+test('r87c: 追い打ちは 1体の 時 ぜんぶ その 敵に 当たる（戦いで たしかめる）', () => {
   const c = jobChar('pirate_king', 90, 12);
   const b = new Battle({ rng: makeRng(7), allies: [{ char: c }], enemies: ['rockman'], canFlee: false });
   const e = b.enemies[0]; e.hp = e.maxHp = 9999999; e.resist = {};

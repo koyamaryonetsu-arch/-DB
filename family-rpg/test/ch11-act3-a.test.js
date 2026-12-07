@@ -135,7 +135,7 @@ test('名前の 約束: マップ 5まい・タイル 701〜740・宝箱の id�
   const sc = (id, ...fl) => JSON.stringify(S[id](ctx(flagsOf(...fl))));
   assert.ok(sc('c11c_start_event', C11C_ACT0).includes(`"${C11C_TRACKS.mecha}"`), '中ボスの 曲');
   assert.ok(sc('c11c_start_event', C11C_ACT0).includes(`"${C11C_TRACKS.join}"`), 'アルゴルが いっしょに（短い 曲）');
-  assert.ok(sc('c11c_rest_event', C11C.h1).includes(`"${C11C_TRACKS.rest}"`), 'ひと休みの 曲');
+  assert.ok(sc('c11c_rest_event', C11C.h1).includes(`"${C11C_TRACKS.rest}"`), '一休みの 曲');
   assert.ok(sc('c11c_door_event', C11C.rest).includes(`"${C11C_TRACKS.ace}"`), 'ボスの 曲');
   assert.ok(sc('c11c_door_event', C11C.rest).includes(`"${C11C_TRACKS.door}"`), '大とびらが 開く 曲');
   // 字の きまり（使えない 漢字 0・スペース 0）。新しい ファイルは gameFiles() に ある
@@ -192,15 +192,15 @@ test('台本の きまり: 明かすのは アルゴルの わけ まで・女�
   // アルゴルの わけ（ひと休みの 部屋）
   const rest = JSON.stringify(story[5]);
   for (const w of ['…ぼくも、光の、弱い星だ。', 'ながされた星の光を、食べて、線の上に、いた', '食べた光は、すぐに、消える', '…これが、ほんとうの、ぼくの光だ', '…きれい。', '…うそつけ。',
-    'アルゴルさまの光が、すきなんでまんねん', '自分で「会いにいく」って、決めたのを、見た', 'ぼくの光で、はかりの前に、立ちたい']) assert.ok(rest.includes(w), `ひと休み: ${w}`);
+    'アルゴルさまの光が、すきなんでまんねん', '自分で「会いにいく」って、決めたのを、見た', 'ぼくの光で、はかりの前に、立ちたい']) assert.ok(rest.includes(w), `一休み: ${w}`);
   // 0 と J1: 屋根から 下りる・下の道・3人組の かんちがい・いっしょに 行こう
   const s0 = JSON.stringify(story[0]);
   for (const w of ['はかりの門は、光の強い者しか、通さない', '…下の道なら、知ってる。', 'アルゴルさまを、かえせ〜！', '…ばか。', 'ぼくが、たのんだんだ', '…いっしょに、行こう。', C11C_TITLE.act]) assert.ok(s0.includes(w), `場面 0: ${w}`);
   assert.ok(s0.indexOf(C11C_TITLE.act) < s0.indexOf('"battle"'), '題の 画面は 中ボスの 前');
-  assert.equal(C11C_TITLE.act, '第3幕　はかりの回ろうと、ふたつの光');
+  assert.equal(C11C_TITLE.act, '第3幕　はかりの回廊と、ふたつの光');
   assert.ok(s0.includes(C11C_MECHA_NAME), 'メカの 名前は c11c-flags.js');
   // D1・E: 隊長の ことば・カードに もどる（たおれない）・かね・3人組の おべんとう・クリアの 題
-  for (const w of ['はかりの日に、はかられぬ者は、通さぬ。', 'カードのよろいが、ばらばらと、ほどけて', 'かねが、鳴りひびく', 'おべんとう、わすれてまっせ〜！', '第3幕　クリア！', C11C_ACE_NAME]) {
+  for (const w of ['はかりの日に、はかられぬ者は、通さぬ。', 'カードのよろいが、ばらばらと、ほどけて', 'かねが、鳴り響く', 'おべんとう、わすれてまっせ〜！', '第3幕　クリア！', C11C_ACE_NAME]) {
     assert.ok(end.includes(w), `大とびら: ${w}`);
   }
   assert.ok(C11C_ACE_SHORT && end.includes(C11C_ACE_SHORT));
@@ -246,7 +246,7 @@ test('閉じた 幕（PART3_C11C_OPEN）: 第2幕 クリアの あとも 何も 
   assert.equal(storyPlace({ flags: a2 }).label, '第3部 第3章 第2幕', '始まる 前は 第2幕 の まま');
   const sp = storyPlace({ flags: flagsOf(...UPTO(C11C.start)) });
   assert.equal(sp.label, '第3部 第3章 第3幕');
-  assert.equal(sp.actTitle, 'はかりの回ろうと、ふたつの光');
+  assert.equal(sp.actTitle, 'はかりの回廊と、ふたつの光');
 });
 
 test('目標: すすみぐあいから なおせる・行き先と ひとこと・第2幕 クリアの 目標の つなぎ', () => {
@@ -360,7 +360,7 @@ test('どの 階も とける・行き止まりが ない（道さがし）・�
   assert.ok(solve11c(H(1), { x: 20, y: 10 }, D1), 'アルゴルが 黄の 台に いれば もどれる');
 });
 
-test('かど: 1マス はばの 道の 曲がりかどが ない（さくが 開いても とじても・橋が あっても なくても）', () => {
+test('かど: 1マス はばの 道の 曲がり角が ない（さくが 開いても とじても・橋が あっても なくても）', () => {
   const left = [];
   for (const id of C11C_MAP_IDS) {
     const m = MAPS[id];
@@ -382,7 +382,7 @@ test('かど: 1マス はばの 道の 曲がりかどが ない（さくが 開
   }
 });
 
-test('サーバー: かげの 台で A（アルゴルが 来て さくを 食べる・べつの 台へ うつる・同じ 台で もどる）・よびもどす（となり・はなれて たずねる）・光の 橋・見はりの カード', async () => {
+test('サーバー: かげの 台で A（アルゴルが 来て さくを 食べる・べつの 台へ うつる・同じ 台で もどる）・よびもどす（となり・はなれて たずねる）・光の 橋・見張りの カード', async () => {
   const world = fixedWorld(11301);
   const { bot } = await act0Player(world, 'ソラ', C11C.join);
   const m1 = H(1), C = m1.c11c;
@@ -472,7 +472,7 @@ test('サーバー: かげの 台で A（アルゴルが 来て さくを 食べ
   st.pos = K.y1 - 0.2; st.dir = 1;
   await tickN(world, 1);
   assert.deepEqual(tile(bot.s), [K.back.x, K.back.y], '入口に もどされた');
-  assert.ok(toasts(bot).some((t) => t.includes('見はりのカードに、見つかった')));
+  assert.ok(toasts(bot).some((t) => t.includes('見張りのカードに、見つかった')));
 });
 
 test('助け（3人組の 声）: 同じ 階で アルゴルの 台が かわらない まま 長く 歩くと、次の 台が 光る・台を かえると 数えなおし・通った 階は 出ない', async () => {
@@ -586,7 +586,7 @@ test('サーバー: 回線が 切れて すぐ もどる（同じ セッショ�
   assert.equal(algolPed11c(world, A2.s), -1);
 });
 
-test('通し（ひとり）: 名前の 塔の 前 → メカ 3号 → アルゴルが いっしょに → うらの 町の 古い 戸 → 回ろう 1〜3階（ひと休み）→ 大とびら → 隊長 → c11_act3', async () => {
+test('通し（ひとり）: 名前の 塔の 前 → メカ 3号 → アルゴルが いっしょに → うらの 町の 古い 戸 → 回廊 1〜3階（一休み）→ 大とびら → 隊長 → c11_act3', async () => {
   const world = fixedWorld(11305);
   const { bot, c } = await act0Player(world, 'ソラ', C11C_ACT0);
   const fought = [];
@@ -628,7 +628,7 @@ test('通し（ひとり）: 名前の 塔の 前 → メカ 3号 → アルゴ�
   await stepOn(bot, 9, 1, o);
   assert.equal(bot.s.map, C11C_MAP.hall3);
   await stepOn(bot, HALL_POS11C[3].arrive.x + 1, HALL_POS11C[3].arrive.y, o);
-  assert.ok(said(bot, '見はりのカードだ'));
+  assert.ok(said(bot, '見張りのカードだ'));
   // H3（見はりの カード・よびもどして 橋）
   await runHall(bot, 3, o);
   assert.equal(bot.s.map, C11C_MAP.door);

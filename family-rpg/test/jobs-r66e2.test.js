@@ -125,7 +125,7 @@ test('第66回 E2 の 職業: 超級職 3つ・伝説の職業 3つ。名前・�
     // 乗り物は もとの 職業と おなじ（レーシングカート・空飛ぶカード・念力ふわり）
     assert.ok(Object.values(VEHICLES).some((v) => v.jobs?.includes(id) && v.jobs.includes(FROM[id])), `${id} の 乗り物`);
   }
-  assert.ok(!/[楠雄]/.test(JOBS.saiki.name), '習わない 字は かな');
+  assert.deepEqual(checkText(JOBS.saiki.name).filter((p) => p.kind !== 'kana'), [], 'まぜ書きなし');
   assert.equal(jobReqText('esports_king'), 'プロゲーマーLv10＋魔法戦士Lv10');
   assert.equal(jobReqText('gold_cardman'), '楽天カードマンLv10＋部長Lv10');
   assert.equal(jobReqText('psychicer'), '超能力者Lv10＋賢者Lv10');
@@ -370,7 +370,7 @@ test('第66回 E2 の しかけ: 心を読む（先読み）・テレパシー�
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第66回 E2 の ひらめき技: 超級職に 1つ・伝説に 2つ・データ・文字・その 職業の 技を 使いこむと ひらめく', () => {
+test('第66回 E2 の ひらめき技: 超級職に 1つ・伝説に 2つ・データ・文字・その 職業の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R66E2_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R66E2).sort(), [...ids].sort());
   for (const j of NEW) assert.equal(ids.filter((id) => HIRA_R66E2_ABILITIES[id].job === j).length, SUPERS.includes(j) ? 1 : 2, j);
@@ -431,7 +431,7 @@ test('第66回 E2 の 職業: タグで 合体技に 入れる（3つ いじょ�
     assert.ok(Array.isArray(adj) && adj.length === 3 && adj.every((v) => v >= 0.3 && v <= 4), `${j}: ${adj}`);
     assert.ok(phantomSkills(j).length >= 4, `${j}: まぼろしの 技`);
     textOk(TRIAL_WORDS[j], j);
-    assert.ok(TRIAL_WORDS[j].length <= 32, `${j}: 師しょうの ことばは みじかく`);
+    assert.ok(TRIAL_WORDS[j].length <= 32, `${j}: 師匠の ことばは みじかく`);
     textOk(masterName(j), j);
     // 転職の ひとこと（男の子 むけは ない）
     const s = JOB_SAY[j];

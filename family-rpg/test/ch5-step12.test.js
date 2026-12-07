@@ -318,7 +318,7 @@ test('マップ: 星の塔 8階と てっぺん。かいだんの つながり�
   const ow = MAPS.overworld;
   const door = ow.warps.find((w) => w.x === TOWER_OUT.door.x && w.y === TOWER_OUT.door.y);
   assert.equal(door.to.map, towerMapId(1));
-  assert.ok(door.noMark, '宝の地図の 目じるしには しない');
+  assert.ok(door.noMark, '宝の地図の 目印には しない');
   assert.ok(isBlocked(ow, TOWER_OUT.door.x, TOWER_OUT.door.y, () => false), 'とびらは しまっている');
   assert.ok(!isBlocked(ow, TOWER_OUT.door.x, TOWER_OUT.door.y, (f) => f === DOOR_FLAG), '紋章で 開く');
   const fake = { char: { dungeonFrom: null }, map: towerMapId(8) };
@@ -496,7 +496,7 @@ test('しかけ: 風の 窓（3階・6階）。風見の石を 回すまで 先�
   const k = (p) => `${p.x},${p.y + 1}`;
   assert.ok(!stops(m3, arrive(3), []).has(k(up3)), '風が ふいていると 北の へやへ 行けない');
   assert.ok(!stops(m3, arrive(3), [VANES.f3a.flag]).has(k(up3)), '下の 風だけ 止めても まだ');
-  assert.ok(stops(m3, arrive(3), [VANES.f3a.flag]).has(`${VANES.f3b.x + 1},${VANES.f3b.y}`), '下の 風を 止めると まん中の へやの 風見の石へ');
+  assert.ok(stops(m3, arrive(3), [VANES.f3a.flag]).has(`${VANES.f3b.x + 1},${VANES.f3b.y}`), '下の 風を 止めると 真ん中の へやの 風見の石へ');
   assert.ok(stops(m3, arrive(3), [VANES.f3a.flag, VANES.f3b.flag]).has(k(up3)), '2つ 止めると 北の へやへ');
   // 風の 窓は しまる・風の マスは ゆかに なる
   const win = m3.gates.find((g) => g.closed === T.WIND_WINDOW && g.flag === VANES.f3a.flag);

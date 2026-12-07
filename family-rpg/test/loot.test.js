@@ -164,7 +164,7 @@ test('セーブの ひきつぎ: もう たおした ボスの 品を わたす�
   c.flags = { c1_treant: true, c1_boss: true, c2_kraken: true };
   c.equip.acc = 'rock_bangle';
   const up = upgradeSave({ version: 3, characters: { [c.id]: c } }).data.characters[c.id];
-  assert.equal(itemCount(up, 'forest_necklace'), 1, '森の首かざり');
+  assert.equal(itemCount(up, 'forest_necklace'), 1, '森の首飾り');
   assert.equal(itemCount(up, 'deep_ring'), 1, '深海の指輪');
   assert.equal(itemCount(up, 'rock_bangle'), 0, '装備して いるので ふやさない');
   assert.equal(up.equip.acc, 'rock_bangle');

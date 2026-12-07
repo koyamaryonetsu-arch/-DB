@@ -39,7 +39,7 @@ function firstTalk(b) {
   return t[t.length - 1];
 }
 
-test('見分け方: せりふ（名前「…」）の 知らせは 会話・攻撃の 結果が ある 物・1行の かけ声の 行動は 攻撃', () => {
+test('見分け方: せりふ（名前「…」）の 知らせは 会話・攻撃の 結果が ある 物・1行の 掛け声の 行動は 攻撃', () => {
   assert.ok(isSpeechLine('女王「きまりは、だれにも同じです。」'));
   assert.ok(isSpeechLine('「勇者だよ！もう、ひとりじゃないよ！」'));
   assert.ok(!isSpeechLine('（「手をつなぐ」で、仲間とつながろう！）'));

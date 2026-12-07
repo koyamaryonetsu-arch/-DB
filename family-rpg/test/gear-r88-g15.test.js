@@ -246,7 +246,7 @@ test('G15: 使う 品は ぜんぶ 戦いで 動く（1回・MPなし）。顔�
   assert.equal(ABILITIES[ITEMS.r88_da_namida.use.ability].anim, 'r88_namida');
 });
 
-test('G15: シャハルの鏡・天空のたて … 次に 受ける 呪文 1回を はね返す（同じ 作り。2回めは とどく）', () => {
+test('G15: シャハルの鏡・天空のたて … 次に 受ける 呪文 1回を 跳ね返す（同じ 作り。2回めは とどく）', () => {
   for (const shieldId of ['r88_da_shahal', 'r88_dq_tenku_shield']) {
     assert.deepEqual(ABILITIES[ITEMS[shieldId].use.ability].effect, { type: 'r88dq', kind: 'mirror' });
     const c = hero('warrior');
@@ -261,9 +261,9 @@ test('G15: シャハルの鏡・天空のたて … 次に 受ける 呪文 1回
     const fhp = foe.hp;
     const ev = { lines: [], upd: [] };
     b.perform(foe, { type: 'ability', id: 'merazoma', target: me.id }, ev);
-    assert.equal(me.hp, hp, `${shieldId}: はね返した 人は ダメージを 受けない`);
+    assert.equal(me.hp, hp, `${shieldId}: 跳ね返した 人は ダメージを 受けない`);
     assert.ok(foe.hp < fhp, `${shieldId}: となえた 敵に 当たる`);
-    assert.ok(ev.lines.join('').includes('はね返した'), ev.lines.join('/'));
+    assert.ok(ev.lines.join('').includes('跳ね返した'), ev.lines.join('/'));
     assert.equal(ev.fx.reflect, me.id);
     assert.ok(!me.r88Mirror, '1回で 消える');
     // 2回めは とどく
@@ -472,7 +472,7 @@ test('G15: 試練の ごほうび（竜の騎士 → アバンのしるし・青
 });
 
 // ───────────── セーブと 引っこし ─────────────
-test('G15: セーブと 引っこしコード（ライバル・品）', () => {
+test('G15: セーブと 引っ越しコード（ライバル・品）', () => {
   const c = hero('loto_hero', 90);
   c.rivals = { da_vearn: 1, dq_hiko: 1 };
   for (const id of [...ROTO_GEAR, 'r88_dq_ryuken', 'r88_da_kouma', 'r88_da_kigan']) addItem(c, id, 1);

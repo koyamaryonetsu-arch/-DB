@@ -122,7 +122,7 @@ test('G19: その 職業が 装備 できる（オリジナルの 品は 中二�
 });
 
 // ───────────── そろい ─────────────
-test('G19: ステラ … 星（ステラ）を 持って いて、SPY×FAMILYの 品を 8つ いじょう 持つと しょう号「こうていの学徒」', () => {
+test('G19: ステラ … 星（ステラ）を 持って いて、SPY×FAMILYの 品を 8つ いじょう 持つと 称号「こうていの学徒」', () => {
   const set = GEAR_SETS.imperial_scholar;
   assert.deepEqual([...set.items].sort(), ids('spyfamily').sort());
   for (const id of set.items) assert.equal(ITEMS[id].set, 'imperial_scholar', id);
@@ -141,7 +141,7 @@ test('G19: ステラ … 星（ステラ）を 持って いて、SPY×FAMILYの
   assert.ok(!has(d), '7つでは まだ');
   // 星 ＋ 7つ（8つ。預かり所・装備でも よい）→ しょう号
   d.bank = { gold: 0, items: [{ id: others[6], n: 1 }] };
-  assert.ok(has(d), '8つで しょう号');
+  assert.ok(has(d), '8つで 称号');
   d.items = d.items.filter((x) => x.id !== STELLA);
   d.equip.acc = STELLA;
   assert.ok(has(d), '星は 装備して いても よい');
@@ -318,7 +318,7 @@ test('G19: 試練の ごほうび（ダ天使 → われた天使の輪・剣神
 });
 
 // ───────────── セーブと 引っこし ─────────────
-test('G19: セーブと 引っこしコード（ライバル・品）', () => {
+test('G19: セーブと 引っ越しコード（ライバル・品）', () => {
   const c = hero('spy');
   c.rivals = { sf_thorn: 1, or_kenshin: 1 };
   for (const id of ['r88_sf_stiletto', 'r88_or_white', 'r88_or_black', STELLA]) addItem(c, id, 1);

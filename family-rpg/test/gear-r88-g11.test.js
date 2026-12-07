@@ -52,8 +52,8 @@ test('G11: 品の 数（るろうに剣心 27・コナン 22・快と 12）。�
   assert.equal(Object.keys(ITEMS_R88_CONAN).length, 22);
   assert.equal(Object.keys(ITEMS_R88_KAITO).length, 12);
   assert.equal(WORKS.kenshin.name, 'るろうに剣心');
-  assert.equal(WORKS.conan.name, '名探ていコナン');
-  assert.equal(WORKS.kaito.name, 'まじっく快と');
+  assert.equal(WORKS.conan.name, '名探偵コナン');
+  assert.equal(WORKS.kaito.name, 'まじっく快斗');
   for (const id of ALL()) {
     const it = ITEMS[id];
     assert.equal(it.src, 'r88', id);
@@ -78,7 +78,7 @@ test('G11: 品の 数（るろうに剣心 27・コナン 22・快と 12）。�
   }
 });
 
-test('G11: 今 ある 品（逆ば刀・名工の逆ば刀・虫めがね・名探ていのステッキ・マジックステッキ など）は 作品の 品として 数える。強さ・手に入れ方は そのまま', () => {
+test('G11: 今 ある 品（逆ば刀・名工の逆ば刀・虫眼鏡・名探偵のステッキ・マジックステッキ など）は 作品の 品として 数える。強さ・手に入れ方は そのまま', () => {
   const want = {
     sakabatou: ['kenshin', 7, 90], master_sakabatou: ['kenshin', 66, 0],
     mushimegane: ['conan', 5, 50], spy_glasses: ['conan', null, 60], detective_cane: ['conan', null, 0], spy_pen: ['conan', null, 0], fq_detective_glass: ['conan', null, 0],
@@ -101,8 +101,8 @@ test('G11: 今 ある 品（逆ば刀・名工の逆ば刀・虫めがね・名�
   assert.equal(doorOpen(c, 'kenshin'), false);
   c.items.push({ id: 'r88_ks_gyunabe', n: 1 });
   assert.equal(doorOpen(c, 'kenshin'), true);
-  assert.ok(r88DetailLines('magic_wand', c).join('\n').includes('作品：まじっく快と'));
-  assert.ok(r88DetailLines('mushimegane', c).join('\n').includes('作品：名探ていコナン'));
+  assert.ok(r88DetailLines('magic_wand', c).join('\n').includes('作品：まじっく快斗'));
+  assert.ok(r88DetailLines('mushimegane', c).join('\n').includes('作品：名探偵コナン'));
 });
 
 test('G11: 逆ば刀（店の 品）→ 1回 きたえると 名工の逆ば刀。名工の逆ば刀は 今の まま 限界とっぱ できる', () => {
@@ -194,7 +194,7 @@ test('G11: とびら 2まい（るろうに剣心・コナンと快と〈2作品
   // 回ろうに ならぶ・かんばんの 名前
   const L = hallLayout();
   assert.ok(L.doors.some((d) => d.work === 'conan') && L.doors.some((d) => d.work === 'kenshin'));
-  assert.ok(MAPS.rival_hall.boards.some((b) => b.name === 'コナン・快とのとびら'));
+  assert.ok(MAPS.rival_hall.boards.some((b) => b.name === 'コナン・快斗のとびら'));
   // 2作品の 品の 合計で 開く（コナン 1 ＋ 快と 2 ＝ 3）
   const c = hero();
   c.items = [{ id: 'r88_cn_unaju', n: 1 }, { id: 'r88_kt_hato', n: 1 }];
@@ -204,9 +204,9 @@ test('G11: とびら 2まい（るろうに剣心・コナンと快と〈2作品
   assert.equal(workOwned(c, 'conan'), 3);
   assert.equal(doorOpen(c, 'conan'), true);
   const paper = rivalPaper(c, 'conan');
-  assert.equal(paper.workName, 'コナン・快と');
+  assert.equal(paper.workName, 'コナン・快斗');
   assert.equal(paper.own, 3);
-  assert.ok(rivalTrack(c).items.some((x) => x.name === 'コナン・快とのとびら'));
+  assert.ok(rivalTrack(c).items.some((x) => x.name === 'コナン・快斗のとびら'));
   // ライバル
   const k = rivalsOf('kenshin');
   assert.deepEqual(k.map((x) => x.id), ['ks_aoshi', 'ks_sojiro', 'ks_enishi', 'ks_shishio', 'ks_hiko']);
@@ -256,7 +256,7 @@ test('G11: ガチャガチャ（3作品が ならぶ。ライバル・伝説・�
   assert.ok(gachaPool('conan').mei.includes('r88_cn_kuro'));
 });
 
-test('G11: 試練の ごほうび（ひ村ばっ刀さい → 赤い着物・名探てい → うで時計型ますいじゅう・かいとうキッド → モノクル）と はじめの 品（神谷道場の竹刀）', () => {
+test('G11: 試練の ごほうび（ひ村抜刀さい → 赤い着物・名探偵 → 腕時計型ますいじゅう・かいとうキッド → モノクル）と はじめの 品（神谷道場の竹刀）', () => {
   assert.equal(trialGiftOf('himura'), 'r88_ks_kimono');
   assert.equal(trialGiftOf('meitantei'), 'r88_cn_masui');
   assert.equal(trialGiftOf('kaito_kid'), 'r88_kt_monocle');

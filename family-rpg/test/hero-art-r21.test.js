@@ -29,7 +29,7 @@ const STUB = {
   dark_feather_staff: { name: '黒い羽根の杖', type: 'weapon', cat: 'staff', rank: 5, atk: 36 },
   battle_suit: { name: '戦闘服', type: 'armor', armorType: 'gi', rank: 4, def: 24 },
   gold_button: { name: '金の盾', type: 'shield', rank: 5, def: 20 },
-  straw_hat: { name: '麦わらぼうし', type: 'head', rank: 1, def: 2 },
+  straw_hat: { name: '麦わら帽子', type: 'head', rank: 1, def: 2 },
 };
 const OLD_IDS = new Set(Object.keys(ITEMS));
 for (const [id, it] of Object.entries(STUB)) if (!ITEMS[id]) ITEMS[id] = it;
@@ -215,7 +215,7 @@ test('第21回の ぶき: 名前で わかる 道具は その かたち。い�
   }
 });
 
-test('第21回の たて・ぼうし・よろい: 金の盾・麦わらぼうし・戦闘服', () => {
+test('第21回の たて・ぼうし・よろい: 金の盾・麦わら帽子・戦闘服', () => {
   assert.equal(shieldOf('gold_button').kind, 'plaque');
   const Lk = { cloth: '#3f7fd0', skin: 0 };
   const O = outfitOf(Lk, 'warrior', 'cloth', false);

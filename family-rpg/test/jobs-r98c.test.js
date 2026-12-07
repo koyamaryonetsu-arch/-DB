@@ -227,7 +227,7 @@ const use = (b, u, id, extra = {}) => {
   return ev;
 };
 
-test('第98回 K3: 名さいしょうの 作戦（攻め・守り・速攻を 25%）・大会議（敵の 番が おくれる・ほう神計画が 5回・仲間が すぐ 動く）・ながーい会議', () => {
+test('第98回 K3: 名さいしょうの 作戦（攻め・守り・速攻を 25%）・大会議（敵の 番が おくれる・封神計画が 5回・仲間が すぐ 動く）・ながーい会議', () => {
   const me = mk('kuni_saishou');
   const pals = [mk('pta_kaichou'), Object.assign(mk('pta_kaichou'), { id: 'p2' })];
   const b = new Battle({ rng: makeRng(4), allies: [{ char: me }, ...pals.map((char) => ({ char }))], enemies: ['rockman', 'rockman'], canFlee: false });
@@ -259,7 +259,7 @@ test('第98回 K3: 名さいしょうの 作戦（攻め・守り・速攻を 25
   assert.ok(late > 0);
 });
 
-test('第98回 K3: PTA会長は 弱った 仲間を かばう（じごく先生と おなじ）・看板で げんこつ ＋ 攻撃を 下げる ＋ みんなを かばう ＋ 回復・おしかり', () => {
+test('第98回 K3: PTA会長は 弱った 仲間を かばう（地獄先生と おなじ）・看板で げんこつ ＋ 攻撃を 下げる ＋ みんなを かばう ＋ 回復・おしかり', () => {
   const me = mk('pta_kaichou');
   const pal = mk('kuni_saishou');
   const b = new Battle({ rng: makeRng(6), allies: [{ char: me }, { char: pal }], enemies: ['rockman'], canFlee: false });
@@ -327,7 +327,7 @@ test('第98回 K3: オート（その 職業の 技を 持つ 人だけ・ボス
 });
 
 // ───────────── ほかの しくみ ─────────────
-test('第98回 K3: 両方の 流れ（お仕事いらい）・まぼろしの回ろう（新しい 系統の 方の 作品）・幻の書・乗り物・試練', () => {
+test('第98回 K3: 両方の 流れ（お仕事いらい）・まぼろしの回廊（新しい 系統の 方の 作品）・幻の書・乗り物・試練', () => {
   const can = (j) => FAMILY_QUESTS.filter((q) => q.roots && jobLine(q.roots).has(j));
   const lineOf = (q, p) => q.roots.some((r) => jobAncestry(p).has(r) || r === p);
   for (const id of NEW) {
@@ -384,7 +384,7 @@ test('第98回 K3: 見た目（親の 2つの とくちょう）・漢字チェ�
   }
 });
 
-test('第98回 K3: 引っこしコード（いちばん 大きな セーブも 4通まで・36000文字いか）', { timeout: 120000 }, async () => {
+test('第98回 K3: 引っ越しコード（いちばん 大きな セーブも 4通まで・36000文字いか）', { timeout: 120000 }, async () => {
   const big = await biggestChar();
   for (const id of NEW) assert.ok(big.jobs[id], `${id} を 持つ`);
   const code = exportCode(big);

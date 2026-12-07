@@ -104,9 +104,9 @@ export const R84A_ABILITIES = {
     desc: 'こぶしの連打を、敵にランダムで5回打ち込む。', cast: '{a}のばくれつけん！', anim: 'r84a_rush',
   },
   yusuke_sig: {
-    name: 'れい丸・最大出力', kana: 'れいがんさいだいしゅつりょく', kind: 'skill', job: 'yusuke', mp: 22, target: 'enemy', role: 'dmg',
+    name: '霊丸・最大出力', kana: 'れいがんさいだいしゅつりょく', kind: 'skill', job: 'yusuke', mp: 22, target: 'enemy', role: 'dmg',
     effect: { type: 'phys', mult: 8.6, ignoreDef: 0.3, rei: { use: 2 } },
-    desc: 'れい丸を2発使う。2発分の力を、ひとつにまとめた大きな光の玉。敵1体にとても大きなダメージ。守りが固い敵にも強い。', cast: '{a}「これが、おれの全部だ！れい丸・最大出力！」', anim: 'yusuke_sig',
+    desc: 'れい丸を2発使う。2発分の力を、ひとつにまとめた大きな光の玉。敵1体にとても大きなダメージ。守りが固い敵にも強い。', cast: '{a}「これが、おれの全部だ！霊丸・最大出力！」', anim: 'yusuke_sig',
   },
 
   // ───────────── 魔界の王の子（伝説。れい丸 6発） ─────────────

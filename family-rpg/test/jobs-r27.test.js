@@ -76,10 +76,10 @@ const runUntilAct = (b, id) => {
 };
 
 // ───────────── 暴れんぼう将軍 ─────────────
-test('暴れんぼう将軍: 将軍の 上の 伝説の職業（将軍＋ほかの 超級職 1つ）・名前・神殿の うわさ', () => {
+test('暴れん坊将軍: 将軍の 上の 伝説の職業（将軍＋ほかの 超級職 1つ）・名前・神殿の うわさ', () => {
   const j = JOBS.abarenbo_shogun;
   assert.equal(j.id, 'abarenbo_shogun');
-  assert.equal(j.name, '暴れんぼう将軍', '「坊」は 小学校で 習わない ので ひらがな');
+  assert.equal(j.name, '暴れん坊将軍', '原作の 書き方');
   assert.equal(j.tier, 3);
   assert.deepEqual(j.req, ['shogun']);
   assert.equal(j.reqSuper, 1);
@@ -101,7 +101,7 @@ test('暴れんぼう将軍: 将軍の 上の 伝説の職業（将軍＋ほか�
   assert.ok(learnedAbilities(c).includes('ab_mineuchi'));
 });
 
-test('暴れんぼう将軍: 強さは 今の 伝説の職業と 同じ くらい・技 6こ（攻撃技 3こ）・看板の 技「成敗！」', () => {
+test('暴れん坊将軍: 強さは 今の 伝説の職業と 同じ くらい・技 6こ（攻撃技 3こ）・看板の 技「成敗！」', () => {
   const sum = (x) => Object.values(JOBS[x].mods).reduce((a, b) => a + b, 0);
   const legends = LEGEND_ORDER.filter((x) => x !== 'abarenbo_shogun').map(sum);
   const sup = SUPER_ORDER.map(sum);
@@ -117,7 +117,7 @@ test('暴れんぼう将軍: 強さは 今の 伝説の職業と 同じ くら�
   const mps = learn.map(([, id]) => ABILITIES[id].mp);
   assert.equal(Math.max(...mps), mps[mps.length - 1]);
   assert.ok(learn.filter(([, id]) => abilityRole(ABILITIES[id]) === 'dmg').length >= 3, '攻撃技');
-  for (const n of ['みね打ちじゃ', '余の顔を見忘れたか', '成敗！']) assert.ok(learn.some(([, id]) => ABILITIES[id].name === n), n);
+  for (const n of ['峰打ちじゃ', '余の顔を見忘れたか', '成敗！']) assert.ok(learn.some(([, id]) => ABILITIES[id].name === n), n);
   const names = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!a.hidden) names.set(a.name, [...(names.get(a.name) || []), id]);
   for (const [, id] of learn) {
@@ -134,7 +134,7 @@ test('暴れんぼう将軍: 強さは 今の 伝説の職業と 同じ くら�
   }
 });
 
-test('暴れんぼう将軍: 技は ぜんぶ たたかいで 使える・みね打ちじゃ は たおさない・オートでも こわれない', () => {
+test('暴れん坊将軍: 技は ぜんぶ たたかいで 使える・峰打ちじゃ は たおさない・オートでも こわれない', () => {
   let n = 0;
   for (const [, id] of JOBS.abarenbo_shogun.learn) {
     const { b, me, m } = setup('abarenbo_shogun', { seed: ++n });
@@ -167,7 +167,7 @@ test('暴れんぼう将軍: 技は ぜんぶ たたかいで 使える・みね
   }
 });
 
-test('暴れんぼう将軍の みため: はかまに こんの 羽織・家もん・ちょんまげ・せんす（4つの むき）', () => {
+test('暴れん坊将軍の みため: はかまに こんの 羽織・家もん・ちょんまげ・せんす（4つの むき）', () => {
   const look = { body: 0, style: 'short', hcol: 'black', tone: 'light', color: 0 };
   const O = outfitOf({ ...look, cloth: '#888888' }, 'abarenbo_shogun', 'cloth', false);
   assert.equal(O.kind, 'hakama');
@@ -298,7 +298,7 @@ test('第27回の ひらめき技: データ・文字・ねらい・前から �
   }
 });
 
-test('第27回の ひらめき技は ぜんぶ たたかいで 使えて、元の 技を 使いこむと ひらめく', () => {
+test('第27回の ひらめき技は ぜんぶ たたかいで 使えて、元の 技を 使い込むと ひらめく', () => {
   let n = 0;
   for (const id of NEW_HIRA) {
     const a = ABILITIES[id];
@@ -373,11 +373,11 @@ test('第27回の 合体技: 10こ（2人・3人・4人）・ぜんぶで 35こ 
   }
   assert.ok(withOld >= NEW_DUAL.length - 1, `前からの 職業と ${withOld}こ`);
   const pair = (id, a, b) => DUAL_TECHS[id].need.some((_, g) => jobsOf(id, g).has(a)) && DUAL_TECHS[id].need.some((_, g) => jobsOf(id, g).has(b));
-  assert.ok(pair('dt_hannin', 'meitantei', 'black_org'), '名探てい×黒の組織');
+  assert.ok(pair('dt_hannin', 'meitantei', 'black_org'), '名探偵×黒の組織');
   assert.ok(pair('dt_nantoka', 'doraemon', 'neet'), 'ドラえもん×ニート');
   assert.ok(pair('dt_kyuuri_zushi', 'kappa', 'cook'), 'カッパ×料理人');
   assert.ok(pair('dt_point10', 'rakuten_cardman', 'okan'), '楽天カードマン×おかん');
-  assert.ok(pair('dt_megumi', 'abarenbo_shogun', 'samurai') && pair('dt_megumi', 'ninja', 'abarenbo_shogun'), '暴れんぼう将軍×サムライ×忍者');
+  assert.ok(pair('dt_megumi', 'abarenbo_shogun', 'samurai') && pair('dt_megumi', 'ninja', 'abarenbo_shogun'), '暴れん坊将軍×サムライ×忍者');
   assert.equal(DUAL_TECHS.dt_hannin.name, 'おまえが犯人だ！');
   assert.equal(DUAL_TECHS.dt_megumi.name, 'め組の大立ち回り');
   // 新しい 職業は どれも、新しい 合体技の どれかに 出てくる（暴れんぼう将軍も）

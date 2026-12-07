@@ -39,7 +39,7 @@ import { recruitNpc } from '../public/js/shared/world/party.js';
 import { dungeonExit } from '../public/js/shared/world/escape.js';
 import { DAY_MS, FIRE_HALF } from '../public/js/shared/world/clock.js';
 import { gainExp, expForLevel, hiraProgress } from '../public/js/shared/stats.js';
-import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
+import { gameFiles, checkFile, checkText } from '../tools/kanji-check.mjs';
 import { Bot, tickN } from './helpers.js';
 
 const at = (frac) => 50 * DAY_MS + Math.round(frac * DAY_MS);
@@ -463,7 +463,7 @@ test('時計塔 6〜10階: どの 階も ひとりで とける。しかけを �
   const C = CLOCKS[7];
   for (let h = 0; h < 12; h++) {
     const st = [HOUR(7, h)];
-    assert.equal(thSolve(7, { levers: false, start: st, from: { era: 'past', x: C.cx, y: C.cy + 1 } }).goals.length > 0, h === C.goal, `7階 ${h}時: まん中の 台から 先へ`);
+    assert.equal(thSolve(7, { levers: false, start: st, from: { era: 'past', x: C.cx, y: C.cy + 1 } }).goals.length > 0, h === C.goal, `7階 ${h}時: 真ん中の 台から 先へ`);
   }
   // 8階: ひとりで おもりを 使わないと わたれない・家族が ハンドルに 立てば わたれる・止めれば 行き来できる
   assert.equal(thSolve(8, { weight: false }).goals.length, 0, '8階: ひとりで おもり なし');
@@ -481,7 +481,7 @@ test('時計塔 6〜10階: どの 階も ひとりで とける。しかけを �
   assert.ok(chest9, '9階: 止まった 部屋の 中の 宝箱');
   const besideChest = (r) => [...r.cells].some((k) => D4.some(([dx, dy]) => k === `past:${chest9.x + dx},${chest9.y + dy}`));
   assert.ok(besideChest(thSolve(9)), '止まった 水の 上なら とどく');
-  assert.ok(!besideChest(thSolve(9, { water: false })), 'まわり道では 止まりが 切れる');
+  assert.ok(!besideChest(thSolve(9, { water: false })), '回り道では 止まりが 切れる');
   // 宝箱は どこかから 行ける（しかけを ぜんぶ 使って）
   for (const n of TH_FLOORS) {
     const cells = new Set([...thSolve(n, n === 10 ? { start: [C6D.zenmai], goal: 'upper' } : {}).cells, ...thSolve(n, { start: [LOCK8, C6D.zenmai] }).cells]);
@@ -575,7 +575,7 @@ test('6階（ひとりで）: 島の 時の すきま → 今の 星の塔 6階 
 });
 
 // ───────────── サーバー: 7階 ─────────────
-test('7階（ひとりで）: ふりこを 待って 通る → 針を 6時 → まん中の 台で 9時 → 西の ふりこ → 上へ', { timeout: 200000 }, async () => {
+test('7階（ひとりで）: ふりこを 待って 通る → 針を 6時 → 真ん中の 台で 9時 → 西の ふりこ → 上へ', { timeout: 200000 }, async () => {
   const { bot, c, clock } = await setup(8701, 'c6_heart', { extra: [TF(6)] });
   const a = thArrive(7);
   await place(bot, 'tokei_7f', Math.floor(a.x), Math.floor(a.y));
@@ -722,7 +722,7 @@ test('通しで: 10階 ゼンマイ（c6_zenmai）→ 大時計が 星の 光に
   await walkTo(bot, H.x + 1, H.y + 1);
   const f1 = bot.msgs.length;
   await talk(bot, 'zenmai_horse_npc');
-  assert.ok(said(bot, 'まん中の宝箱を開けてみて', f1) && !c.flags[C6D.clear], '宝箱が 先');
+  assert.ok(said(bot, '真ん中の宝箱を開けてみて', f1) && !c.flags[C6D.clear], '宝箱が 先');
   // 宝箱（職業で 使える ★5 から 1つ）
   const list = clearWeaponList(c);
   assert.ok(list.length >= 1 && list.length <= 6);
@@ -854,7 +854,7 @@ test('止まった時の間（クリアの あと）: 時の かがみで 時の
 });
 
 // ───────────── より道: リオンの剣のけいこ ─────────────
-test('より道「リオンの剣のけいこ」: クリアの あと 泉の里で。1人で 3回・勝つと ひらめき技の ヒント（けいじ板）・負けても よい', { timeout: 300000 }, async () => {
+test('寄り道「リオンの剣のけいこ」: クリアの あと 泉の里で。1人で 3回・勝つと ひらめき技の ヒント（掲示板）・負けても よい', { timeout: 300000 }, async () => {
   const { world, bot, c } = await setup(9401, 'c6_clear');
   const R = MAPS[PAST_ID].npcById.rion_spar;
   // 仲間を 1人 つれていても、けいこは 1人
@@ -883,7 +883,7 @@ test('より道「リオンの剣のけいこ」: クリアの あと 泉の里�
   assert.ok(c.flags[RS.done] && labDoneQuests(c).includes('リオンの剣のけいこ'));
   assert.ok(!subQuests(c).some((q) => q.name === 'リオンの剣のけいこ'), 'クエストの 画面から 消える');
   const posts = (world.data.familyBoard || []).slice(before);
-  assert.ok(posts.length >= 1 && posts.every((e) => e.kind === 'hirameki' && e.charId === c.id && e.title.includes('リオン')), 'けいじ板');
+  assert.ok(posts.length >= 1 && posts.every((e) => e.kind === 'hirameki' && e.charId === c.id && e.title.includes('リオン')), '掲示板');
   const f0 = bot.msgs.length;
   await talk(bot, 'rion_spar', { fought });
   assert.ok(fought.length === 4 && said(bot, '毎日、剣のけいこ', f0), '3回の あとは 話だけ');
@@ -929,7 +929,7 @@ test('文字: 第6章 Step 6 の ファイルは 文字の ルールの チェ�
   for (const f of gameFiles().filter((g) => mine.some((x) => g.endsWith(x)))) assert.deepEqual(checkFile(f).filter((r) => r.kind !== 'kana'), [], f);
   const flags = flagsOf(...UPTO('c6_zenmai'), TF(6), TF(7), TF(8), TF(9), TF(10));
   const all = JSON.stringify(Object.entries(SCRIPTS).filter(([k]) => /^c6_(t|zenmai|rion_spar|toki)/.test(k)).map(([, fn]) => { try { return fn(ctx(flags)); } catch { return []; } }));
-  assert.ok(!/[鐘扉押渡祈刃錘]/.test(all), '使えない 漢字');
+  assert.deepEqual(checkText(all).filter((p) => p.kind === 'hard'), [], '使えない 漢字');
   assert.ok(!/なかま/.test(all), 'なかま → 仲間');
 });
 

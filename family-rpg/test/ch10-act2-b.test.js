@@ -80,7 +80,7 @@ const quiet = (m) => { m.actions = [{ w: 1, id: 'm_nothing' }]; };
 const big = (b) => { for (const a of b.allies) { a.hp = a.maxHp = 99999; } };
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束（14-4）: フラグ・おまけ・台・マップ・決まった 戦い・魔物の id・出る 表・宝箱・だいじな 物・曲・幕の 切りかえ（かりの 置き場 c10b-names-b.js）', () => {
+test('名前の 約束（14-4）: フラグ・おまけ・台・マップ・決まった 戦い・魔物の id・出る 表・宝箱・だいじな 物・曲・幕の 切り替え（かりの 置き場 c10b-names-b.js）', () => {
   assert.deepEqual(C10B, {
     start: 'c10b_start', blueIn: 'c10b_blue_in', blueKey: 'c10b_blue_key', blueBoss: 'c10b_blue_boss', noteSo: 'c10_note_so',
     whiteIn: 'c10b_white_in', white2: 'c10b_white2', whiteBoss: 'c10b_white_boss', noteLa: 'c10_note_la', act2: 'c10_act2',
@@ -110,7 +110,7 @@ test('名前の 約束（14-4）: フラグ・おまけ・台・マップ・決�
 });
 
 // ───────────── ふつうの 魔物 ─────────────
-test('ふつうの 魔物 7しゅ: 青 4しゅ Lv109〜110・白の 見はり 3しゅ Lv111〜112・仲間に なる・今の 素材・今 ある 系統・ランク・出る 表と 見はりの 戦い', () => {
+test('ふつうの 魔物 7しゅ: 青 4しゅ Lv109〜110・白の 見張り 3しゅ Lv111〜112・仲間に なる・今の 素材・今 ある 系統・ランク・出る 表と 見張りの 戦い', () => {
   assert.equal(C10B_BLUE_MON.length, 4);
   assert.equal(C10B_WHITE_MON.length, 3);
   const races = new Set(Object.entries(MONSTERS).filter(([id]) => !MONSTERS_C10B[id]).map(([, m]) => m.race));
@@ -149,7 +149,7 @@ test('ふつうの 魔物 7しゅ: 青 4しゅ Lv109〜110・白の 見はり 3�
   for (const t of Object.keys(ZONE_BG_C10B)) assert.equal(ZONE_BG[t], ZONE_BG_C10B[t]);
 });
 
-test('ふつうの 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 青の 表は 90秒 いない・見はりの 戦いは 120秒 いない', { timeout: 600000 }, () => {
+test('ふつうの 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの 酒場の 仲間 3人で 青の 表は 90秒 いない・見張りの 戦いは 120秒 いない', { timeout: 600000 }, () => {
   for (const t of Object.keys(ENCOUNTERS_C10B)) {
     const r = tableLength(t, 12);
     assert.equal(r.win, 1, t);
@@ -192,7 +192,7 @@ test('スピカの ごほうび: 青の 音（c10_note_so）で 星のうた 5�
 }));
 
 // ───────────── ゲッコー ─────────────
-test('ゲッコー: 水の めもり（はじめ 2・3回に 2回 かわく）・0 で 砂の体（1わり）と 砂あらし・2 いじょうで ぬれた（1.3倍・雷は さらに）・水の音を鳴らす（＋2・さい大 3）・水や 氷の 技で ＋1', () => withOld(OLD10, () => {
+test('ゲッコー: 水の めもり（はじめ 2・3回に 2回 かわく）・0 で 砂の体（1わり）と 砂嵐・2 いじょうで ぬれた（1.3倍・雷は さらに）・水の音を鳴らす（＋2・さい大 3）・水や 氷の 技で ＋1', () => withOld(OLD10, () => {
   const b = battle();
   const m = geckoOf(b);
   assert.equal(m.species, C10B_GECKO);
@@ -235,7 +235,7 @@ test('ゲッコー: 水の めもり（はじめ 2・3回に 2回 かわく）�
   assert.ok(ABILITIES[STORM] && ABILITIES[DRY]);
 }));
 
-test('ゲッコー: めもり 3 で 大かんそうの 前ぶれ（b.tell）→ 次の 番に 水 0 ＋ 全体の 大ダメージ（防御で へる）・前ぶれの 間に 雷か 氷で 止まる（水は 2）・勝つと びしょぬれ（たおれない）', () => withOld(OLD10, () => {
+test('ゲッコー: めもり 3 で 大かんそうの 前触れ（b.tell）→ 次の 番に 水 0 ＋ 全体の 大ダメージ（防御で へる）・前触れの 間に 雷か 氷で 止まる（水は 2）・勝つと びしょぬれ（たおれない）', () => withOld(OLD10, () => {
   const b = battle();
   const m = geckoOf(b);
   quiet(m);
@@ -282,14 +282,14 @@ test('ゲッコー: めもり 3 で 大かんそうの 前ぶれ（b.tell）→ 
 }));
 
 // ───────────── シロフクロウ ─────────────
-test('シロフクロウ: はじめ 3人（左・まん中・右）・本物 1人だけが 動く・動くと 場所が わかる・まぼろしを ねらうと からかいの羽・全体攻撃は 本物に 半分（まぼろしの HPは へらない）・がめんでは 見分けられない', () => withOld(OLD10, () => {
+test('シロフクロウ: はじめ 3人（左・真ん中・右）・本物 1人だけが 動く・動くと 場所が わかる・まぼろしを ねらうと からかいの羽・全体攻撃は 本物に 半分（まぼろしの HPは へらない）・がめんでは 見分けられない', () => withOld(OLD10, () => {
   const b = battle({ boss: 'owl' });
   const owls = owlsOf(b);
   assert.equal(owls.length, 4);
   const vis = owlVisible(b);
   assert.equal(vis.length, 3);
-  assert.deepEqual(vis.map((e) => e.name), ['左のシロフクロウ', 'まん中のシロフクロウ', '右のシロフクロウ']);
-  assert.deepEqual(OWL_POS[3], ['左', 'まん中', '右']);
+  assert.deepEqual(vis.map((e) => e.name), ['左のシロフクロウ', '真ん中のシロフクロウ', '右のシロフクロウ']);
+  assert.deepEqual(OWL_POS[3], ['左', '真ん中', '右']);
   const real = owlReal(b);
   assert.ok(vis.includes(real));
   for (const e of vis) assert.equal(!!e.c10oFake, e !== real);
@@ -336,7 +336,7 @@ test('シロフクロウ: はじめ 3人（左・まん中・右）・本物 1�
   assert.equal(aimedAt(b, a0, real), true);
 }));
 
-test('シロフクロウ: 2回 動く ごとに シャッフル（前ぶれ → 入れかわる・見えない）・てらすで 本物が 光る（シャッフルしても）・HP 半分で 4人（毎回 シャッフル）・ぬすむ（防御で ふせげる）・勝つと 1人に もどって おじぎ', () => withOld(OLD10, () => {
+test('シロフクロウ: 2回 動く ごとに シャッフル（前触れ → 入れ替わる・見えない）・てらすで 本物が 光る（シャッフルしても）・HP 半分で 4人（毎回 シャッフル）・ぬすむ（防御で ふせげる）・勝つと 1人に もどって おじぎ', () => withOld(OLD10, () => {
   const b = battle({ boss: 'owl', seed: 7 });
   const st = b.c10b;
   const cf = c10bConf(C10B_OWL, b);
@@ -351,7 +351,7 @@ test('シロフクロウ: 2回 動く ごとに シャッフル（前ぶれ → 
   assert.equal(c10bPub(r0).owlShuffle, 1);
   const es = foe(b, r0);
   assert.ok(es.c10oShuffle && !st.shuffleReady, es.lines.join('/'));
-  assert.equal(st.seen, null, '入れかわると わからない');
+  assert.equal(st.seen, null, '入れ替わると わからない');
   const r1 = owlReal(b);
   assert.ok(owlVisible(b).includes(r1) && !r1.c10oFake && r1.tmul === undefined);
   for (const e of owlVisible(b)) if (e !== r1) assert.ok(e.c10oFake && e.tmul === 0);
@@ -371,7 +371,7 @@ test('シロフクロウ: 2回 動く ごとに シャッフル（前ぶれ → 
   st.shuffleReady = false;
   const eh = foe(b, r2);
   assert.ok(eh.c10oHalf && owlVisible(b).length === 4, eh.lines.join('/'));
-  assert.deepEqual(owlVisible(b).map((e) => e.name), ['左はしのシロフクロウ', '左から2のシロフクロウ', '右から2のシロフクロウ', '右はしのシロフクロウ']);
+  assert.deepEqual(owlVisible(b).map((e) => e.name), ['左端のシロフクロウ', '左から2のシロフクロウ', '右から2のシロフクロウ', '右端のシロフクロウ']);
   assert.ok(eh.c10oShuffleUp, '毎回 シャッフル');
   // ぬすむ: 前ぶれ（ねらう 人）→ 防御で ふせげる・防御しないと よい 効果を ぬすまれる
   st.shuffleReady = false;
@@ -507,7 +507,7 @@ test('強さ: 人が できる 動き（えらぶ 時間 2秒・5秒）で 知�
 });
 
 // ───────────── 品 ─────────────
-test('品: 青 6こ・白 6こ・おまけ 2こ（★5 は 青 2つ k 2.30〜2.32・白 2つ k 2.32〜2.34・おまけ 1つずつ・のこりは 素材か 道具）・中ボスの 品・だいじな 物・くぼ地の 武具屋に 足す 品 4つ（k 2.20〜2.22）', () => {
+test('品: 青 6こ・白 6こ・おまけ 2こ（★5 は 青 2つ k 2.30〜2.32・白 2つ k 2.32〜2.34・おまけ 1つずつ・のこりは 素材か 道具）・中ボスの 品・だいじな 物・窪地の 武具屋に 足す 品 4つ（k 2.20〜2.22）', () => {
   const gear = [...C10B_GEAR_CHESTS.blue, ...C10B_GEAR_CHESTS.white, ...C10B_GEAR_CHESTS.bonus];
   assert.equal(gear.length, 6);
   for (const [id, [item, n]] of Object.entries(C10B_TREASURE)) {
@@ -548,7 +548,7 @@ test('負けた 時の ヒント: 3つずつ（ぼんやり → はっきり）�
   assert.equal(C10B_HINT_WHO, 'ノクト');
   // 第110回 M班: しくみを へらした 形の 文（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
   assert.deepEqual(C10B_BOSS_HINTS.c10b_gecko, ['砂のステッキと、しっぽに気をつけろ。', '回復をわすれずに、強いわざで、たたみかけろ。', '1人で行くな。仲間もつれて来い。']);
-  assert.deepEqual(C10B_BOSS_HINTS.c10b_owl, ['3人いるが、本物は1人だ。光っているのが、本物だ。', '光っているやつを、ねらえ。にせものは、すりぬけるぞ。', 'ぬすむの前ぶれで、ねらわれたら「防御」だ。']);
+  assert.deepEqual(C10B_BOSS_HINTS.c10b_owl, ['3人いるが、本物は1人だ。光っているのが、本物だ。', '光っているやつを、ねらえ。にせものは、すりぬけるぞ。', 'ぬすむの前触れで、ねらわれたら「防御」だ。']);
   for (const id of Object.keys(C10B_BOSS_HINTS)) {
     assert.deepEqual(BOSS_HINTS[id], C10B_BOSS_HINTS[id]);
     assert.equal(BOSS_HINT_WHO[id], 'ノクト');
@@ -557,13 +557,13 @@ test('負けた 時の ヒント: 3つずつ（ぼんやり → はっきり）�
 });
 
 // ───────────── 絵・背景 ─────────────
-test('絵: 新しい 絵は 4つまで・5しゅは 色ちがい・中ボスは 2倍の こまかさ（コマ 2・3 は びしょぬれ・おじぎ）・まぼろしも おなじ え・背景 4つ', () => {
+test('絵: 新しい 絵は 4つまで・5しゅは 色違い・中ボスは 2倍の こまかさ（コマ 2・3 は びしょぬれ・おじぎ）・まぼろしも おなじ え・背景 4つ', () => {
   const fresh = C10B_MINIONS.filter((sp) => MONSTER_ART[sp] && !MONSTER_ART[sp].base && !MONSTER_ART[sp].tint);
   assert.deepEqual(fresh, C10B_NEW_ART);
   assert.ok(fresh.length <= 4);
   for (const [sp, base] of Object.entries(C10B_RECOLOR_BASE)) {
     assert.ok(MONSTER_ART[base], base);
-    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色ちがい`);
+    assert.ok(MONSTER_ART[sp].tint, `${sp}: 色違い`);
     assert.deepEqual(MONSTER_ART[sp].size, MONSTER_ART[base].size);
     assert.equal(MONSTERS[sp].race, MONSTERS[base].race, `${sp}: もとと おなじ 系統`);
   }
@@ -610,11 +610,11 @@ test('がめん: 画面の 上の まど（水の めもり・本物の 場所�
   assert.ok(c10bHtml({ ...gk, water: 3, big: 1 }).html.includes('大かんそう'));
   const ow = { species: C10B_OWL, alive: true, c10Kind: 'owl', owlPos: 0, owlN: 3 };
   assert.ok(c10bHtml(ow, { moved: '左' }).html.includes('さいごに動いた'));
-  assert.ok(c10bHtml(ow, { mixed: true }).html.includes('入れかわった'));
-  assert.ok(c10bHtml(ow, { lit: 'まん中' }).html.includes('まん中'));
+  assert.ok(c10bHtml(ow, { mixed: true }).html.includes('入れ替わった'));
+  assert.ok(c10bHtml(ow, { lit: '真ん中' }).html.includes('真ん中'));
   assert.ok(c10bHtml({ ...ow, owlSteal: 'a0' }, { allies: [{ id: 'a0', name: 'タロウ' }] }).html.includes('タロウ'));
   assert.equal(c10bHtml({ species: 'c10b_crab', alive: true }).html, '');
-  assert.deepEqual([posName(0, 3), posName(1, 3), posName(2, 3), posName(3, 4)], ['左', 'まん中', '右', '右はし']);
+  assert.deepEqual([posName(0, 3), posName(1, 3), posName(2, 3), posName(3, 4)], ['左', '真ん中', '右', '右端']);
   // え: 勝った あとは コマ 2・3（消えない）
   for (const sp of [C10B_GECKO, C10B_OWL, C10B_OWL_FAKE]) {
     const down = { species: sp, alive: true, c10Down: 1, dead: 1 };
@@ -630,7 +630,7 @@ test('がめん: 画面の 上の まど（水の めもり・本物の 場所�
   const banners = [];
   const sc2 = { game: { audio: { sfx() {} } }, banner: (t) => banners.push(t), shake() {}, enemies: () => [gk], c: { get: () => ({ name: 'タロウ' }) } };
   for (const e of [{ c10xDryUp: {} }, { c10xStop: {} }, { c10xSand: {} }, { c10xRing: { water: 2, before: 0 } }, { c10oStealUp: { aim: 'a0' } }, { c10oShuffleUp: { id: 'e1' } }, { c10oHalf: {} }, { c10oShuffle: {} }, { c10oLit: { id: 'e1' } }, { c10oTease: {} }, { c10oSteal: { blocked: true } }, { c10oMoved: { pos: 0, n: 3, name: '左のシロフクロウ' } }, { c10bDown: { id: 'x', kind: 'owl' } }]) c10bPresent(sc2, e);
-  for (const w of ['大かんそう', '止めた', '水がなくなった', 'ぬれた', 'ぬすむ', '入れかわる', '4人', '入れかわった', '光った', 'まぼろし', 'ふせいだ', '動いた', 'おじぎ']) assert.ok(banners.some((t) => t.includes(w)), w);
+  for (const w of ['大かんそう', '止めた', '水がなくなった', 'ぬれた', 'ぬすむ', '入れ替わる', '4人', '入れ替わった', '光った', 'まぼろし', 'ふせいだ', '動いた', 'おじぎ']) assert.ok(banners.some((t) => t.includes(w)), w);
   // コマンド「水の音を鳴らす」（ゲッコーの 戦いだけ）
   const me = { id: 'a0', name: 'タロウ', abilities: [MIZUOTO] };
   const ci = c10bCmdItems({ enemies: () => [gk] }, me);

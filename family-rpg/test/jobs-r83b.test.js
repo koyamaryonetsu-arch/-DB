@@ -37,8 +37,8 @@ import { checkText, gameFiles } from '../tools/kanji-check.mjs';
 const NEW = ['elem_teacher', 'nube', 'jigoku_sensei'];
 const TREE = {
   elem_teacher: ['小学校の先生', 1, ['civil_local', 'schoolkid'], undefined],
-  nube: ['れい能力教師ぬ〜べ〜', 2, ['elem_teacher'], undefined],
-  jigoku_sensei: ['おにの手のじごく先生', 3, ['nube'], 1],
+  nube: ['霊能力教師ぬ〜べ〜', 2, ['elem_teacher'], undefined],
+  jigoku_sensei: ['おにの手の地獄先生', 3, ['nube'], 1],
 };
 const SUMS = { elem_teacher: 7.2, nube: 8.4, jigoku_sensei: 9.6 };
 const RANGE = [[6.05, 7.35], [6.65, 8.0], [7.75, 9.05], [9.3, 10.2]];
@@ -100,10 +100,10 @@ test('第83回 B: ぬ〜べ〜の 系統の 3つの 職業（上級職から 伝
   }
   assert.equal(jobReqText('elem_teacher'), '地方公務員Lv10＋小学生Lv10');
   assert.equal(jobReqText('nube'), '小学校の先生Lv10');
-  assert.equal(jobReqText('jigoku_sensei'), 'れい能力教師ぬ〜べ〜Lv10＋ほかの超級職1つLv10');
+  assert.equal(jobReqText('jigoku_sensei'), '霊能力教師ぬ〜べ〜Lv10＋ほかの超級職1つLv10');
 });
 
-test('第83回 B: なれる じゅんばん（地方公務員と 小学生 → 先生 → ぬ〜べ〜 → ほかの 超級職も きわめて じごく先生）', () => {
+test('第83回 B: なれる じゅんばん（地方公務員と 小学生 → 先生 → ぬ〜べ〜 → ほかの 超級職も きわめて 地獄先生）', () => {
   const c = newCharacter({ id: 'k', name: 'ケン', job: 'civil_local' });
   assert.equal(jobUnlocked(c, 'elem_teacher'), false);
   master(c, 'civil_local');
@@ -230,7 +230,7 @@ test('第83回 B おにの手: 出すと +15%・自分の 番ごとに +15% と 
   assert.equal(r83bPhysMult(me), 1);
 });
 
-test('第83回 B おにの手: じごく先生は 90% まで・HP で たおれない（あぶない 時は 自動で ふういん）・かくせい・最大出力', () => {
+test('第83回 B おにの手: 地獄先生は 90% まで・HP で たおれない（あぶない 時は 自動で ふういん）・かくせい・最大出力', () => {
   const { b, me } = setup('jigoku_sensei', { seed: 4 });
   actNow(b, me, { type: 'ability', id: 'nb_dasu' });
   for (let k = 0; k < 6; k++) actNow(b, me, { type: 'defend' });
@@ -273,7 +273,7 @@ test('第83回 B おにの手: じごく先生は 90% まで・HP で たおれ�
 });
 
 // ───────────── 生徒を 守る ─────────────
-test('第83回 B 生徒を 守る: 弱った 仲間への 1人の 攻撃を 自動で かばう（じごく先生 8わり・ぬ〜べ〜 5わり・先生は しない）・元気な 仲間は かばわない', () => {
+test('第83回 B 生徒を 守る: 弱った 仲間への 1人の 攻撃を 自動で かばう（地獄先生 8わり・ぬ〜べ〜 5わり・先生は しない）・元気な 仲間は かばわない', () => {
   const count = (job, weakHp, myHp = 1) => {
     let n = 0;
     for (let s = 1; s <= 30; s++) {
@@ -293,7 +293,7 @@ test('第83回 B 生徒を 守る: 弱った 仲間への 1人の 攻撃を 自�
   };
   const js = count('jigoku_sensei', 0.25);
   const nb = count('nube', 0.25);
-  assert.ok(js >= 18 && js <= 30, `じごく先生 ${js}/30`);
+  assert.ok(js >= 18 && js <= 30, `地獄先生 ${js}/30`);
   assert.ok(nb >= 8 && nb <= 23, `ぬ〜べ〜 ${nb}/30`);
   assert.ok(js > nb);
   assert.equal(count('elem_teacher', 0.25), 0, '上級職は 自動で かばわない');
@@ -502,7 +502,7 @@ function inspect(img) {
   }
   return { n, edge };
 }
-test('第83回 B 絵: 3つの 職業（男女・4方向・はみ出さない・もとの 職業と ちがう）・先生の 服・左手の 黒い 手ぶくろ・古い え', () => {
+test('第83回 B 絵: 3つの 職業（男女・4方向・はみ出さない・もとの 職業と ちがう）・先生の 服・左手の 黒い 手袋・古い え', () => {
   assert.deepEqual(ART_JOBS, NEW);
   for (const j of NEW) {
     assert.ok(R83B_OUTFIT[j] && R83B_BODY[j] && R83B_OLD_LOOK[j], j);
@@ -523,7 +523,7 @@ test('第83回 B 絵: 3つの 職業（男女・4方向・はみ出さない・�
   }
   const Lk = { cloth: '#3f7fd0', skin: 0 };
   for (const j of NEW) assert.equal(outfitOf(Lk, j, 'cloth', false).kind, 'suit', `${j}: 先生の 服`);
-  assert.equal(jobBody('elem_teacher').hand83, undefined, '先生は まだ 手ぶくろ なし');
+  assert.equal(jobBody('elem_teacher').hand83, undefined, '先生は まだ 手袋 なし');
   assert.equal(jobBody('nube').hand83, 'black');
   assert.equal(jobBody('jigoku_sensei').hand83, 'oni');
   assert.ok(outfitOf(Lk, 'jigoku_sensei', 'cloth', false).cape, '伝説は えんじの マント');
@@ -534,7 +534,7 @@ test('第83回 B 絵: 3つの 職業（男女・4方向・はみ出さない・�
   delete R83B_BODY.nube.hand83;
   const bare = paintHero({ body: 0, style: 'short', hcol: 'brown' }, 'nube', undefined, 'down', 0, 8);
   R83B_BODY.nube.hand83 = saved;
-  assert.ok(dark(nb) > dark(bare), `手ぶくろ ${dark(nb)} > ${dark(bare)}`);
+  assert.ok(dark(nb) > dark(bare), `手袋 ${dark(nb)} > ${dark(bare)}`);
 });
 
 // ───────────── えんしゅつ・画面 ─────────────
@@ -595,7 +595,7 @@ test('第83回 B: おにの手・かばう は 戦いの 中だけ（キャラ�
 });
 
 // ───────────── 2つの 系統が 同じ パーティー（第83回 A・B） ─────────────
-test('第83回 A と B: 軍師（ほう神の大軍師）と じごく先生が 同じ 戦いに いても、作戦・おにの手・自動で かばう・体をはって守る が おたがいを こわさない', async () => {
+test('第83回 A と B: 軍師（封神の大軍師）と 地獄先生が 同じ 戦いに いても、作戦・おにの手・自動で かばう・体をはって守る が おたがいを こわさない', async () => {
   const { activePlan, CUT_FLOOR } = await import('../public/js/shared/battle-r83a.js');
   const mk = (id, name, job) => {
     const c = newCharacter({ id, name, job: 'warrior' });

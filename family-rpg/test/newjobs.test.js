@@ -183,7 +183,7 @@ test('定時ダッシュ: かならず 逃げられる（逃げられない 戦�
   assert.ok(ev.lines.includes('しかし逃げられない！'));
 });
 
-test('みね打ち: たおさずに HP を 1 のこす', () => {
+test('峰打ち: たおさずに HP を 1 のこす', () => {
   const b = battle(hero('samurai', 'katana', 40), ['pururin'], { lucky: true });
   const t = b.enemies[0];
   act(b, { type: 'ability', id: 'sa_mineuchi', target: t.id });

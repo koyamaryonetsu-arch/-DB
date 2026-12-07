@@ -50,7 +50,7 @@ const SIG_NAMES = { plumber: '三だんジャンプ', mustache: 'ファイアフ
 const BOY = { body: 0 }, GIRL = { body: 1 };
 const boy = (job = 'plumber') => ({ job, look: BOY }), girl = (job = 'plumber') => ({ job, look: GIRL });
 // 小学校で 習わない 字（かなに した）
-const BAD = /[桃髭冠恐蹴跳踏甲羅虹]/;
+const BAD = { test: (s) => checkText(s).some((p) => p.kind === 'mix' || p.kind === 'hard') };
 const SCOPE = { enemy: /敵1体/, enemies: /敵全体|敵にランダム/, allies: /仲間全員/, self: /自分/, ally: /仲間1人/, deadAlly: /仲間1人/ };
 const partsOf = (e) => (e.type === 'multi' ? e.parts : [e]);
 const lines = (e) => partsOf(e).flatMap((p) => [p.msg, p.failMsg]).filter(Boolean);
@@ -226,7 +226,7 @@ test('第43回の 技: 6こ・Lv10 が いちばん MP・看板の 技・プラ�
   assert.ok(partsOf(A('mu_kinoko').effect).some((p) => p.type === 'buff' && p.stat === 'atk') && partsOf(A('mu_kinoko').effect).some((p) => p.type === 'heal'));
   assert.equal(A('mu_koura').target, 'enemies');
   assert.ok(partsOf(A('mr_star').effect).some((p) => p.type === 'buff' && p.stat === 'def' && p.mult >= 1.5), 'スター: とても 強い 守り');
-  assert.ok(partsOf(A('mr_hip').effect).some((p) => p.type === 'atbSet'), 'ヒップドロップ: ときどき 気ぜつ');
+  assert.ok(partsOf(A('mr_hip').effect).some((p) => p.type === 'atbSet'), 'ヒップドロップ: ときどき 気絶');
   assert.ok(A('mario_sig').effect.hits >= 3 && !A('mario_sig').effect.random, 'スーパースターラッシュ: 敵全体に 連続ジャンプ');
 });
 
@@ -267,7 +267,7 @@ test('第43回の 技は ぜんぶ たたかいで 使えて、攻撃技は ダ�
 });
 
 // ───────────── ひらめき技 ─────────────
-test('第43回の ひらめき技: ひげおやじ 1つ・マリオ 1つ・データ・文字・その 職業の 技を 使いこむと ひらめく', () => {
+test('第43回の ひらめき技: ひげおやじ 1つ・マリオ 1つ・データ・文字・その 職業の 技を 使い込むと ひらめく', () => {
   const ids = Object.keys(HIRA_R43J_ABILITIES);
   assert.deepEqual(Object.keys(HIRAMEKI_R43J).sort(), [...ids].sort());
   assert.deepEqual(ids.map((id) => HIRA_R43J_ABILITIES[id].job).sort(), ['mario', 'mustache']);
@@ -333,8 +333,8 @@ test('第43回の 職業: タグで 合体技に 入れる（3つ いじょう�
   textOk(TRIAL_WORDS_MASC.mario, 'trial');
   assert.equal(trialWords('mario', boy('mario')), TRIAL_WORDS_MASC.mario);
   assert.equal(trialWords('mario', girl('mario')), TRIAL_WORDS.mario);
-  assert.equal(masterName('mario', boy('mario')), 'マリオの師しょう');
-  assert.equal(masterName('mario', girl('mario')), 'ピーチの師しょう');
+  assert.equal(masterName('mario', boy('mario')), 'マリオの師匠');
+  assert.equal(masterName('mario', girl('mario')), 'ピーチの師匠');
   // 乗り物: ヨッシー（超級職で。絵も ある）
   const v = VEHICLES.yoshi;
   assert.ok(v && v.name === 'ヨッシー' && v.price > 0);
@@ -393,7 +393,7 @@ test('第43回の 絵: 3つの 職業（男女・4方向・はみ出さない・
     assert.equal(H.kind, 'cap43j');
     assert.equal(H.c, '#d8202c');
     assert.equal(!!jobBody(j, false).stache43j, j !== 'plumber', `${j}: ひげ`);
-    assert.equal(!!M.glove, j !== 'plumber', `${j}: 白い 手ぶくろ`);
+    assert.equal(!!M.glove, j !== 'plumber', `${j}: 白い 手袋`);
   }
   assert.ok(outfitOf(Lk, 'mario', 'cloth', false).cape, 'マリオの マント');
   assert.equal(jobBody('mario', false).aura, 'star43j');
@@ -408,7 +408,7 @@ test('第43回の 絵: 3つの 職業（男女・4方向・はみ出さない・
     assert.ok(R43J_HAIR.r43jblond);
     assert.ok(!F.r43j?.overall);
   }
-  assert.ok(outfitOf(Lk, 'mario', 'cloth', true).skirt.y1 >= 39, 'ピーチは 足もとまでの ドレス');
+  assert.ok(outfitOf(Lk, 'mario', 'cloth', true).skirt.y1 >= 39, 'ピーチは 足元までの ドレス');
   assert.ok(outfitOf(Lk, 'mario', 'cloth', true).skirt.y1 > outfitOf(Lk, 'plumber', 'cloth', true).skirt.y1);
   assert.equal(headOf(null, 'mario', 'cloth', outfitOf(Lk, 'mario', 'cloth', true)).kind, 'crown43j');
   assert.equal(headOf(null, 'plumber', 'cloth', outfitOf(Lk, 'plumber', 'cloth', true)).kind, 'tiara');
