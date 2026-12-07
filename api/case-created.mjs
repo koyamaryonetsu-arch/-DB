@@ -103,6 +103,14 @@ async function sbDeleteReturning(pathAndQuery) {
 // 同じ案件への複数更新は1行にマージ（内容/社内用メモは改行連結、日付等は最新で上書き）。
 // 「新規登録」の通知を1回だけ送る（同じ案件は二度送らない）。送ったら new_notified_at に印
 async function sendNewCaseNotice(c) {
+  // 菱熱工業がアプリで登録した案件（initial_report_kubun＝'登録'）は、LINE の新規登録の通知を出さない。送った扱いの印だけ付ける（2026-12-07）
+  if (c.initial_report_kubun === '登録') {
+    if (Object.prototype.hasOwnProperty.call(c, 'new_notified_at') && !c.new_notified_at) {
+      try { await sbPatch(`cases?id=eq.${encodeURIComponent(String(c.id))}`, { new_notified_at: new Date().toISOString() }); }
+      catch (e) { console.error('new_notified_at の記録に失敗', e); }
+    }
+    return { skipped: 'registered by ryonetsu' };
+  }
   if (await isDuplicateNotification(`NEW:${c.id}`)) return { skipped: 'duplicate' };
   let aiAdvice = '';
   if (isRepairCase(c)) {

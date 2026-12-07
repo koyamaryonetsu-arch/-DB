@@ -1969,16 +1969,20 @@
     A: 'A工事のため、デベロッパー様へご報告をお願いいたします。',
     B: 'B工事のため、進め方を本社様と協議いたします。',
     C: '調査日程を調整しております。確定出来次第、ヘルプデスクからのメールで追ってご連絡いたします。',
-    '他社': '既存の保守会社様にて対応いただく案件と判断いたしました。'
+    '他社': '既存の保守会社様にて対応いただく案件と判断いたしました。',
+    'なし': '内容を確認し、対応を進めております。日程などが決まり次第、追ってご連絡いたします。'   // 区分判定の要らない案件（2026-12-07）
   };
-  const irKubunLabel = (k) => k === '他社' ? '他社案件' : k + '工事';
-  function irSubject(c) { return `【菱熱工業】${shortTheaterName(c.theater) || c.theater} ${c.title || c.category || 'ご依頼の件'} 初動対応・区分判定のご報告`; }
+  // 'なし'＝区分判定なしで初動報告 / '登録'＝菱熱工業がアプリで登録した案件（登録したこと自体が初動報告。2026-12-07）
+  const irKubunLabel = (k) => k === '他社' ? '他社案件' : k === 'なし' ? '区分判定なし' : k === '登録' ? '菱熱工業が登録' : k + '工事';
+  function irSubject(c, k) { return `【菱熱工業】${shortTheaterName(c.theater) || c.theater} ${c.title || c.category || 'ご依頼の件'} ${k === 'なし' ? '初動対応のご報告' : '初動対応・区分判定のご報告'}`; }
   function irBody(c, k) {
-    const lines = [`${c.company} ご担当者様`, '', 'いつもお世話になっております。菱熱工業です。', '下記のご依頼について、初動対応・区分判定をご報告いたします。', '',
+    const lines = [`${c.company} ご担当者様`, '', 'いつもお世話になっております。菱熱工業です。', `下記のご依頼について、${k === 'なし' ? '初動対応' : '初動対応・区分判定'}をご報告いたします。`, '',
       `■ 劇場: ${c.theater || ''}`];
     if (c.title) lines.push(`■ 案件名: ${c.title}`);
-    lines.push(`■ 内容: ${String(c.content || '').replace(/\s*\n\s*/g, ' ')}`, '', `■ 区分: ${irKubunLabel(k)}`, `→ ${IR_KUBUN[k]}`, '',
-      'ご不明な点は、このメールにそのままご返信ください。', '菱熱工業株式会社');
+    lines.push(`■ 内容: ${String(c.content || '').replace(/\s*\n\s*/g, ' ')}`, '');
+    if (k === 'なし') lines.push(`■ 対応: ${IR_KUBUN[k]}`, '');
+    else lines.push(`■ 区分: ${irKubunLabel(k)}`, `→ ${IR_KUBUN[k]}`, '');
+    lines.push('ご不明な点は、このメールにそのままご返信ください。', '菱熱工業株式会社');
     return lines.join('\n');
   }
   function pendingInitialReports() { return cases.filter((c) => needsInitialReport(c)).sort((a, b) => String(a.receivedDate).localeCompare(String(b.receivedDate))); }
@@ -2003,7 +2007,7 @@
           <tr><th>受付日</th><td>${escapeHtml(c.receivedDate || '')}</td></tr>
           <tr><th>案件名</th><td>${escapeHtml(c.title || '')}</td></tr>
           <tr><th>内容</th><td class="ir-content">${escapeHtml(c.content || '')}</td></tr></table>
-        <div class="ir-kubun">区分: ${['A', 'B', 'C', '他社'].map((x) => `<label><input type="radio" name="irK" value="${x}"> ${x === '他社' ? '他社案件（既存の保守会社が対応）' : x + '工事'}</label>`).join('')}</div>
+        <div class="ir-kubun">区分: ${['A', 'B', 'C', '他社', 'なし'].map((x) => `<label><input type="radio" name="irK" value="${x}"> ${x === '他社' ? '他社案件（既存の保守会社が対応）' : x === 'なし' ? '区分判定なし（初動報告だけ）' : x + '工事'}</label>`).join('')}</div>
         <p class="ms-note ir-to">${escapeHtml(to)}</p>
         <textarea id="irBody" rows="12" class="ir-body" placeholder="区分を選ぶと、送る文が出ます（直せます）"></textarea>
       </div><div class="kt-dlg-foot">
@@ -2036,12 +2040,13 @@
         const btn = ov.querySelector('[data-irsend]'); btn.disabled = true; btn.textContent = '送っています…';
         try {
           if (caseMailSupported && store.mode === 'supabase') {
-            const { error } = await sb.from('case_mail_events').insert({ case_id: String(c.id), kind: 'initial_report', detail: JSON.stringify({ subject: irSubject(c), body, kubun: k }) });
+            const { error } = await sb.from('case_mail_events').insert({ case_id: String(c.id), kind: 'initial_report', detail: JSON.stringify({ subject: irSubject(c, k), body, kubun: k }) });
             if (error) throw error;
           }
           c.initialReportAt = new Date().toISOString(); c.initialReportKubun = k; c.initialReportBy = currentUserName();
           if (k === 'C') c.surveyAdjusting = !c.surveyDate;
           else if (k === '他社') c.statusOverride = '他社対応';   // 既存の保守会社が対応。保守会社名・金額は編集画面の「🏢 他社案件」で
+          else if (k === 'なし') { /* 区分判定なし: ステータスは今のまま（自動） */ }
           else if (!c.statusOverride) c.statusOverride = '客先対応中';   // A・B: 劇場側の答え待ち（TOHO には「協議中」）
           c.updatedAt = new Date().toISOString();
           await persistCase(c);
@@ -2085,7 +2090,8 @@
     row.classList.toggle('hidden', !show);
     if (!show) return;
     const fmt = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getMonth() + 1}/${d.getDate()}`; };
-    $('irState').textContent = c.initialReportAt ? `✅ 報告済み（${irKubunLabel(c.initialReportKubun)}・${fmt(c.initialReportAt)}・${c.initialReportBy || ''}）`
+    $('irState').textContent = c.initialReportKubun === '登録' && c.initialReportAt ? `✅ 菱熱工業が登録（登録が初動報告・${fmt(c.initialReportAt)}・${c.initialReportBy || ''}）`
+      : c.initialReportAt ? `✅ 報告済み（${irKubunLabel(c.initialReportKubun)}・${fmt(c.initialReportAt)}・${c.initialReportBy || ''}）`
       : (needsInitialReport(c) ? '⚠ まだ（自動登録の TOHO 案件なので必須）' : '（自動登録の案件ではないので必須ではありません）');
     $('irOpenBtn').classList.toggle('hidden', !!c.initialReportAt);
     $('irOpenBtn').onclick = () => { closeModal(); openInitialReport(c); };
@@ -8502,6 +8508,10 @@
         if (!go) return;          // 登録を中止（入力内容はそのまま残る）
         data.dupSuspectId = dup.id; // 登録するが印を付けて後から確認できるようにする
       }
+    }
+    // 菱熱工業がアプリで登録した案件は、登録したこと自体が初動報告（初動報告は要らない・LINE の新規登録の通知も出さない。2026-12-07）
+    if (!prev && initialReportSupported && realPrivileged(currentUser) && !data.initialReportAt) {
+      data.initialReportAt = new Date().toISOString(); data.initialReportKubun = '登録'; data.initialReportBy = currentUserName();
     }
     // 日程調整中フラグ（自動ステータス）: 作業開始日が0ならON、それ以外はOFF
     data.scheduleAdjusting = scheduleAdjusting;
