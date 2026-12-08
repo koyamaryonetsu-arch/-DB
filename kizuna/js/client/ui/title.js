@@ -1,16 +1,16 @@
 // タイトル・ログイン・キャラクターえらび・キャラクターづくり
-import { padNav } from './padnav.js?v=655e26869e4b';
-import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=655e26869e4b';
-import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=655e26869e4b';
-import { jobLabel, jobFor } from '../../shared/job-label.js?v=655e26869e4b';
-import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=655e26869e4b';
-import { previewCache } from '../render/hero.js?v=655e26869e4b';
-import { playerSprite } from '../field.js?v=655e26869e4b';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=655e26869e4b';
-import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=655e26869e4b';
-import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=655e26869e4b';
-import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=655e26869e4b';
-import { shownEquip } from '../../shared/look-equip.js?v=655e26869e4b';
+import { padNav } from './padnav.js?v=d4149c201fa3';
+import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=d4149c201fa3';
+import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=d4149c201fa3';
+import { jobLabel, jobFor } from '../../shared/job-label.js?v=d4149c201fa3';
+import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=d4149c201fa3';
+import { previewCache } from '../render/hero.js?v=d4149c201fa3';
+import { playerSprite } from '../field.js?v=d4149c201fa3';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=d4149c201fa3';
+import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=d4149c201fa3';
+import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=d4149c201fa3';
+import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=d4149c201fa3';
+import { shownEquip } from '../../shared/look-equip.js?v=d4149c201fa3';
 
 function clearUI() {
   document.getElementById('ui').innerHTML = '';
@@ -489,7 +489,7 @@ export function showTransfer(game, chars) {
     const ta = el('textarea', { class: 'textin codearea', rows: '5', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', placeholder: 'ここに引っ越しコードをはりつける（KIZUNA-…）' });
     const go = el('button', { class: 'btn primary', text: '連れてくる' });
     const msg = el('div', { class: 'small' });
-    // 第78回: 分けた コード（KIZUNA-5-P1/2-…）は、そろうまで ここに ためる（どの じゅんでも よい）
+    // 第78回: 分けた コード（KIZUNA-6-P1/2-…。前の 版の KIZUNA-5-P… も）は、そろうまで ここに ためる（どの じゅんでも よい）
     let got = '';
     const gotBox = el('div', { class: 'small gold' });
     const reset = el('button', { class: 'btn', text: 'やり直す', style: { display: 'none' } });

@@ -10,14 +10,14 @@
 // ・10階: 時計塔の心臓（かべ一面の 大時計・影の時計師ゼンマイ zenmai。B）→ c6_zenmai → 大時計の 下の とびら → てっぺんの 小べや
 // ・てっぺん: ★5の 武器の 宝箱（C6_CLEAR_WEAPONS。B）・止まった からくりの 馬（ぜんまい馬）→ さいごの 場面 → c6_clear
 // ・魔物: 6〜10階 t6_tower_high（B）。休み所・しかけの まわり・ボスの 広間・てっぺんは 出ない
-import { T } from '../tiles.js?v=655e26869e4b';
-import { npc } from './npc.js?v=655e26869e4b';
-import { TH_ROWS, TH_W, TH_H, TH6_W, TH6_H, TOP_W, TOP_H } from './tokei-high-rows.js?v=655e26869e4b';
-import { parseRows16, PAST_ID, PAST_POS } from './past.js?v=655e26869e4b';
-import { towerMapId } from './tower.js?v=655e26869e4b';
-import { C6C, TF, TK_POS, tkMapId, handGates, CLOCKS, MURAL_NEW_AT } from './tokei.js?v=655e26869e4b';
+import { T } from '../tiles.js?v=d4149c201fa3';
+import { npc } from './npc.js?v=d4149c201fa3';
+import { TH_ROWS, TH_W, TH_H, TH6_W, TH6_H, TOP_W, TOP_H } from './tokei-high-rows.js?v=d4149c201fa3';
+import { parseRows16, PAST_ID, PAST_POS } from './past.js?v=d4149c201fa3';
+import { towerMapId } from './tower.js?v=d4149c201fa3';
+import { C6C, TF, TK_POS, tkMapId, handGates, CLOCKS, MURAL_NEW_AT } from './tokei.js?v=d4149c201fa3';
 // 宝箱の 中み（B の data/items-tokei.js の TOKEI_TREASURE_HIGH。まとめる 時に '../data/items-tokei.js' から）
-import { TOKEI_TREASURE_HIGH } from '../data/items-tokei.js?v=655e26869e4b';
+import { TOKEI_TREASURE_HIGH } from '../data/items-tokei.js?v=d4149c201fa3';
 
 export const TH_FLOORS = [6, 7, 8, 9, 10];
 export const TH_REST = [6, 9];

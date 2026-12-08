@@ -23,13 +23,13 @@
 // battle.js から よぶ: r86bEffect（switch）・r86bMagic（'magic' の はじめ）・r86bResolve（行動の あと）・r86bPub（pub）
 // ai.js から よぶ: r86bPlan（オートの 動き。この 2つの 職業の 技だけを 見る）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=655e26869e4b';
-import { ABILITIES } from './data/abilities.js?v=655e26869e4b';
-import { mpCost, weaponOk } from './stats.js?v=655e26869e4b';
-import { reiLeft, reiMax } from './battle-r84a.js?v=655e26869e4b';
-import { boostCount, hiryuMult, HIRYU_MP_BACK } from './battle-r84b.js?v=655e26869e4b';
-import { activePlan, r83aDispel, normalBuffs } from './battle-r83a.js?v=655e26869e4b';
-import { chanting, CHANT_LEFT, HAYAKUCHI_ATB, GIGA_PER, GIGA_BOSS, GIGA_CAP, ENEMY_BIG } from './battle-r85a.js?v=655e26869e4b';
+import { JOBS } from './data/jobs.js?v=d4149c201fa3';
+import { ABILITIES } from './data/abilities.js?v=d4149c201fa3';
+import { mpCost, weaponOk } from './stats.js?v=d4149c201fa3';
+import { reiLeft, reiMax } from './battle-r84a.js?v=d4149c201fa3';
+import { boostCount, hiryuMult, HIRYU_MP_BACK } from './battle-r84b.js?v=d4149c201fa3';
+import { activePlan, r83aDispel, normalBuffs } from './battle-r83a.js?v=d4149c201fa3';
+import { chanting, CHANT_LEFT, HAYAKUCHI_ATB, GIGA_PER, GIGA_BOSS, GIGA_CAP, ENEMY_BIG } from './battle-r85a.js?v=d4149c201fa3';
 
 export const R86B_JOBS = ['tenkaichi_king', 'chaos_gunshi'];
 // カウンターが 決まった 時に もどる れい丸の 数

@@ -6,9 +6,9 @@
 //   赤・青の レバー（573〜576）/ 箱の 山（577）/ おし出される 箱（578。2コマ）/ 光の びんの たな（579）/ 少年の 間の ゆか（580）/
 //   うら口（581）/ 光の 出口（582。2コマ）
 // どれも テーマで 色を かえない
-import { T } from '../../shared/tiles.js?v=655e26869e4b';
-import { prand } from './pixel.js?v=655e26869e4b';
-import { THEME_PARTS } from './tiles-castle.js?v=655e26869e4b';
+import { T } from '../../shared/tiles.js?v=d4149c201fa3';
+import { prand } from './pixel.js?v=d4149c201fa3';
+import { THEME_PARTS } from './tiles-castle.js?v=d4149c201fa3';
 
 const GR = { d: '#4a7a3a', b: '#7ab05a', l: '#9ac87a', hl: '#d0f0a8' }; // 小島の 草
 const RU = { d: '#7a7090', b: '#b8b0c8', l: '#d0c8dc', hl: '#f0ecf8' }; // いせきの 石

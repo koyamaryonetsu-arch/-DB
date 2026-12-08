@@ -1,10 +1,10 @@
 // 第38回 B: 職業の試練の がめん（メニューの「強さ」の 職業レベル・しょうごう、「クエスト」の 受けられる 試練）
 // 第118回 K6: 修行の 段（技を 使った 回数）は なくした ので、回数を 数える 行も なくした
 // きまりは shared/data/job-trials.js。試練の番人の 話は shared/world/job-trials.js
-import { el } from './dom.js?v=655e26869e4b';
-import { JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js?v=655e26869e4b';
-import { jobProgress } from '../../shared/stats.js?v=655e26869e4b';
-import { trialState, trialName, jobTitle, jobTopCap, PHANTOM_NAME } from '../../shared/data/job-trials.js?v=655e26869e4b';
+import { el } from './dom.js?v=d4149c201fa3';
+import { JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js?v=d4149c201fa3';
+import { jobProgress } from '../../shared/stats.js?v=d4149c201fa3';
+import { trialState, trialName, jobTitle, jobTopCap, PHANTOM_NAME } from '../../shared/data/job-trials.js?v=d4149c201fa3';
 
 // 職業レベルの 右の 字（「Lv7（あと12回）」「Lv10 ★マスター」「Lv12/15（あと40回）」「Lv15 ★上限」「Lv25 ★きわめた」）
 export function jobLevelText(c, j) {

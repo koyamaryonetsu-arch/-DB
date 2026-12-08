@@ -2,11 +2,11 @@
 //   入手先は shared/item-sources.js（魔物は 出る 場所・ダンジョンの 名前。図鑑で 見て いない 魔物は ？？？で 場所だけ）
 //   魔物を えらぶと game.hunt に 入れる。フィールドの その 魔物（いっしょに いる 群れも）が 赤く 光る（field.js）
 //   素材が 手に入るか、ボタンの「やめる」で おわる（HuntButton）
-import { el, esc, toast } from './dom.js?v=655e26869e4b';
-import { ITEMS } from '../../shared/data/items.js?v=655e26869e4b';
-import { MONSTERS } from '../../shared/data/monsters.js?v=655e26869e4b';
-import { itemCount } from '../../shared/stats.js?v=655e26869e4b';
-import { itemSources, sourceText } from '../../shared/item-sources.js?v=655e26869e4b';
+import { el, esc, toast } from './dom.js?v=d4149c201fa3';
+import { ITEMS } from '../../shared/data/items.js?v=d4149c201fa3';
+import { MONSTERS } from '../../shared/data/monsters.js?v=d4149c201fa3';
+import { itemCount } from '../../shared/stats.js?v=d4149c201fa3';
+import { itemSources, sourceText } from '../../shared/item-sources.js?v=d4149c201fa3';
 
 const nameOf = (id) => ITEMS[id]?.name || id;
 const seenBy = (c) => (sp) => !!c?.bestiary?.[sp];
