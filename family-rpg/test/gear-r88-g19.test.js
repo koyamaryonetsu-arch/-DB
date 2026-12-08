@@ -52,6 +52,7 @@ const useGear = (b, me, slot) => {
 };
 
 // ───────────── 品 ─────────────
+// 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（orig。data/gacha-copy.js）は もとの 品と 同じ 名前 なので 名前・強さの くらべから のぞく
 test('G19: 品の 数（SPY×FAMILY 16・オリジナル 24）。名前は 今 ある 品・技と かぶらない。本物の 銃は ない', () => {
   assert.equal(Object.keys(ITEMS_R88_SPYFAMILY).length, 16);
   assert.equal(Object.keys(ITEMS_R88_ORIGINAL).length, 24);
@@ -67,7 +68,7 @@ test('G19: 品の 数（SPY×FAMILY 16・オリジナル 24）。名前は 今 �
     assert.ok(!/銃|じゅう|ピストル|殺/.test(it.name + it.desc), `${id}: こわい 言い方・銃は 書かない`);
   }
   const mine = new Set(mineAll());
-  const others = new Set(Object.entries(ITEMS).filter(([id, it]) => !it.base && !mine.has(id)).map(([, it]) => it.name));
+  const others = new Set(Object.entries(ITEMS).filter(([id, it]) => !it.base && !it.orig && !mine.has(id)).map(([, it]) => it.name));
   const abNames = new Set(Object.entries(ABILITIES).filter(([id]) => !/^r88u_(sf|or)_/.test(id)).map(([, a]) => a.name));
   const names = [...mine].map((id) => ITEMS[id].name);
   assert.equal(new Set(names).size, names.length);

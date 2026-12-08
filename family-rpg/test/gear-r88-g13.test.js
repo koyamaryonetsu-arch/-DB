@@ -59,6 +59,7 @@ const lethal = (b, t) => {
 };
 
 // ───────────── 品 ─────────────
+// 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（orig。data/gacha-copy.js）は もとの 品と 同じ 名前 なので 名前・強さの くらべから のぞく
 test('G13: 品の 数（ハリー・ポッター 36・マリオ 34）。今 ある 品にも 作品（強さ・値段・手に入れ方は そのまま）', () => {
   assert.equal(Object.keys(ITEMS_R88_HARRYPOTTER).length, 36);
   assert.equal(Object.keys(ITEMS_R88_MARIO).length, 34);
@@ -80,7 +81,7 @@ test('G13: 品の 数（ハリー・ポッター 36・マリオ 34）。今 あ�
   }
   // 名前が かぶらない（今 ある 品・技とも。2作品の 中でも）
   const mine = new Set(MINE());
-  const others = new Set(Object.entries(ITEMS).filter(([id, it]) => !it.base && !mine.has(id)).map(([, it]) => it.name));
+  const others = new Set(Object.entries(ITEMS).filter(([id, it]) => !it.base && !it.orig && !mine.has(id)).map(([, it]) => it.name));
   const abNames = new Set(Object.entries(ABILITIES).filter(([id]) => !/^r88u_(hp|mr)_/.test(id)).map(([, a]) => a.name));
   const names = [...mine].map((id) => ITEMS[id].name);
   assert.equal(new Set(names).size, names.length);

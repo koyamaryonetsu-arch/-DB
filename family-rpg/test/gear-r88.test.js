@@ -48,6 +48,7 @@ function fight(chars, enemies = ['rockman'], { lucky = false } = {}) {
 const ev0 = () => ({ lines: [], upd: [] });
 
 // ───────────── データ ─────────────
+// 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（orig。data/gacha-copy.js）は もとの 品と 同じ 名前 なので 名前・強さの くらべから のぞく
 test('第88回: 品の データ（YAIBA 26・スーパー宝貝 7・作品・効果・使う・そろい・読みがな）', () => {
   const yaiba = R88_IDS.filter((id) => ITEMS[id].work === 'yaiba');
   const houshin = R88_IDS.filter((id) => ITEMS[id].work === 'houshin');
@@ -81,7 +82,7 @@ test('第88回: 品の データ（YAIBA 26・スーパー宝貝 7・作品・�
 test('第88回: 名前が 今 ある 品・技と かぶらない', () => {
   const r88 = new Set(R88_IDS);
   const itemNames = new Map();
-  for (const [id, it] of Object.entries(ITEMS)) if (!it.base && !r88.has(id)) itemNames.set(it.name, id);
+  for (const [id, it] of Object.entries(ITEMS)) if (!it.base && !it.orig && !r88.has(id)) itemNames.set(it.name, id);
   const abNames = new Map();
   for (const [id, a] of Object.entries(ABILITIES)) if (!id.startsWith('r88u_')) abNames.set(a.name, id);
   const seen = new Set();
@@ -110,10 +111,10 @@ test('第88回: 強さ（伝説 ＝ ★5・その 種類の 今 一番 強い �
   }
   // 伝説の アクセは 今 いちばん 強い アクセと ならぶ（よい 力の 合計が 8わり〜1.1倍）
   const bsum = (it) => Object.values(it.bonus || {}).reduce((t, v) => t + Math.max(0, v), 0);
-  const topAcc = Math.max(...Object.values(ITEMS).filter((it) => it.type === 'acc' && !it.base && !it.work).map(bsum));
+  const topAcc = Math.max(...Object.values(ITEMS).filter((it) => it.type === 'acc' && !it.base && !it.work && !it.orig).map(bsum));
   for (const id of R88_IDS) if (ITEMS[id].grade === 'den' && ITEMS[id].type === 'acc') assert.ok(bsum(ITEMS[id]) >= topAcc * 0.8 && bsum(ITEMS[id]) <= topAcc * 1.1, `${id}: ${bsum(ITEMS[id])} / ${topAcc}`);
   // 雷公べんは ムチで いちばん（同じ 数字の 品は あっても 上は ない）
-  const whips = Object.values(ITEMS).filter((it) => !it.base && it.type === 'weapon' && it.cat === 'whip');
+  const whips = Object.values(ITEMS).filter((it) => !it.base && !it.orig && it.type === 'weapon' && it.cat === 'whip');
   assert.equal(Math.max(...whips.map((it) => it.atk)), ITEMS.r88_raikoben.atk);
   // 店の 品（木刀）は 店の 強さ・売っていない
   assert.ok(ITEMS.r88_bokuto.price > 0 && ITEMS.r88_bokuto.rank === 1);

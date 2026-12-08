@@ -106,6 +106,11 @@ test('名前の 約束: マップ 6まい・タイル 407〜・宝箱の id・�
   const all = C9A_MAP_IDS.flatMap((id) => MAPS[id].chests.filter((c) => /^c9a_/.test(c.id)));
   assert.equal(all.length, 13);
   for (const c of all) {
+    // 第117回 G1班: 装備だった 宝箱は お金・素材など（もとの 中みは was。data/chest-swap.js）
+    if (c.was) {
+      assert.equal(c.was, c9aChest(c.id).item, c.id);
+      continue;
+    }
     assert.deepEqual({ item: c.item, n: c.n }, c9aChest(c.id), c.id);
     assert.ok(ITEMS[c.item], `${c.id}: ${c.item}`);
   }

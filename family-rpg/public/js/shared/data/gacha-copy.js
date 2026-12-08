@@ -3,7 +3,7 @@
 //   ・今 持って いる 品は その まま（セーブに ある もとの id は もとの 強さ）。新しく 引いた・もらった 品だけ 新しい id（＝ 写しの 品）に する
 //   ・写しの 品の id … 「もとの id_k ランク」（例 r88_ln_sword_k6）。ランクは その 時の 店の いちばん よい 品の ランク（shopRankNow）を
 //     COPY_RANKS で まるめた 物（もとの 品の ランクより 上には しない）。だから 写しの 数は 1つの 品に 2〜5こ
-//   ・のこす 物: 名前・見た目（look）・作品（work）・格（grade）・図鑑（もとの 品を 持って いる と 数える。gear-r88.js の ownedIds）
+//   ・のこす 物: 名前・見た目（look）・格（grade）・作品の 名前（copyWork）・図鑑（もとの 品を 持って いる と 数える。gear-r88.js の ownedIds）
 //   ・強さ: 攻撃力・守備力は その ランクの 店の 品（data/items.js の EQUIP_RANKS の 剣・服 × 武器の 種類）まで。
 //           ボーナス（力・素早さ など）は 同じ わりあいで 小さく。戦いの 強さに なる 物（作品の 力 fx・使う use・とどく reach・玉 orb・
 //           たいせい resist・会心 crit・そろい set・ほかの 戦いの しかけ）は つけない。鍛えられない（noForge）・わくも ない
@@ -25,7 +25,8 @@ const SELL = [0, 60, 150, 300, 600, 1000, 1500, 2100, 2800, 3600, 4500];
 const sword = (r) => EQUIP_RANKS[r - 1]?.sword || 0;
 const cloth = (r) => EQUIP_RANKS[r - 1]?.cloth || 0;
 // 写しに のこす 戦いで ない 物
-const KEEP_KEYS = ['name', 'type', 'cat', 'armorType', 'helm', 'look', 'work', 'grade', 'shape', 'form'];
+//   作品（work）・形（shape）は 写しに 持たせない（作品の 品の 数え方・ガチャの 中み・形がえ は もとの 品だけ。作品の 名前は copyWork）
+const KEEP_KEYS = ['name', 'type', 'cat', 'armorType', 'helm', 'look', 'grade'];
 
 // その 人の 今の 店の いちばん よい 品の ランク（data/forge.js の RECIPE_OPEN ＝ 店の 品ぞろえと 同じ ころの しるし）
 export function shopRankNow(c) {
@@ -47,6 +48,7 @@ export function makeCopyItem(orig, r) {
   const o = ITEMS[orig];
   const it = { src: 'r88', orig, noForge: true, gacha: false, rank: r, rarity: o.rarity, price: 0 };
   for (const k of KEEP_KEYS) if (o[k] !== undefined) it[k] = o[k];
+  if (o.work) it.copyWork = o.work;
   const k = Math.min(1, sword(r) / Math.max(1, sword(o.rank || 10)));
   if (o.type === 'weapon') it.atk = Math.min(o.atk || 0, Math.round(sword(r) * (CAT_K[o.cat] ?? 1)));
   else if (o.type === 'armor') it.def = Math.min(o.def || 0, Math.round(cloth(r) * (ARMOR_K[o.armorType] ?? 1)));

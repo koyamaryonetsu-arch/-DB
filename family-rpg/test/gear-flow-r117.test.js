@@ -72,7 +72,7 @@ test('宝箱: 中みは お金・素材・たね・小さな メダル（いつ�
   for (const { mapId, ch } of storyChests().filter(({ ch: x }) => x.was)) {
     const rank = Math.max(1, Math.min(10, ITEMS[ch.was].rank || 1));
     // もう一度 決めても 同じ
-    assert.deepEqual(swapOf({ ...ch, item: ch.was, gold: undefined, medal: undefined }), ch.gold ? { gold: ch.gold } : ch.medal ? { medal: true } : { item: ch.item, n: ch.n || 1 }, ch.id);
+    assert.deepEqual(swapOf({ ...ch, item: ch.was, gold: undefined, medal: undefined }, { field: MAPS[mapId].kind === 'field' }), ch.gold ? { gold: ch.gold } : ch.medal ? { medal: true } : { item: ch.item, n: ch.n || 1 }, ch.id);
     if (ch.gold) {
       kinds.gold++;
       assert.ok(ch.gold >= 50 && ch.gold <= sellPrice(ch.was) * 1.5 + 100, `${ch.id}: ${ch.gold}`);
@@ -91,6 +91,8 @@ test('宝箱: 中みは お金・素材・たね・小さな メダル（いつ�
     }
   }
   for (const [k, n] of Object.entries(kinds)) assert.ok(n > 10, `${k}: ${n}`);
+  // フィールドの マップ（大陸・海）に メダルの 宝箱は おかない
+  assert.ok(!storyChests().some(({ mapId, ch }) => ch.was && ch.medal && MAPS[mapId].kind === 'field'));
   // 後の 章ほど お金が 多い
   const g = (r) => storyChests().filter(({ ch }) => ch.gold && ch.was && ITEMS[ch.was].rank === r).map(({ ch }) => ch.gold);
   assert.ok(Math.min(...g(10)) > Math.max(...g(2)));
@@ -313,7 +315,7 @@ test('ガチャの 新しい 品: 写しの 強さは その ランクの 店の
       assert.equal(it.orig, orig);
       assert.equal(it.name, ITEMS[orig].name, '名前は 同じ');
       assert.equal(it.look, ITEMS[orig].look, '見た目は 同じ');
-      assert.equal(it.work, ITEMS[orig].work);
+      assert.equal(it.copyWork, ITEMS[orig].work); assert.equal(it.work, undefined, '作品の 品の 数には 入らない');
       for (const k of ['fx', 'use', 'reach', 'orb', 'resist', 'crit', 'set', 'onHit', 'mpRegen']) assert.equal(it[k], undefined, `${id}: ${k}`);
       assert.ok(it.noForge && !ITEMS[upgradeId(id, 1)] && upgradeCost(id) === null, `${id}: 鍛えられない`);
       const shop = EQUIP_RANKS[r - 1];

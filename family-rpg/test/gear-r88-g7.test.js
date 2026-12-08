@@ -49,6 +49,7 @@ function fight(chars, enemies = ['rockman', 'rockman', 'pururin']) {
 const ev0 = () => ({ lines: [], upd: [] });
 
 // ───────────── 品 ─────────────
+// 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（orig。data/gacha-copy.js）は もとの 品と 同じ 名前 なので 名前・強さの くらべから のぞく
 test('G7: 品の 数（犬夜叉 32〈かけら 5つ〉＝ 36・幽☆遊☆白書 29）。作品・使う 技・入れない 品', () => {
   assert.equal(WORKS.inuyasha.name, '犬夜叉');
   assert.equal(WORKS.yuhaku.name, '幽☆遊☆白書');
@@ -63,7 +64,7 @@ test('G7: 品の 数（犬夜叉 32〈かけら 5つ〉＝ 36・幽☆遊☆白�
   for (const n of ['霧骨', 'むこつ', '銀骨', 'ぎんこつ', '凶骨', 'きょうこつ', '赤子', '白夜', '煉骨', 'れんこつ', 'イチガキ']) assert.ok(!names.some((x) => x?.includes(n)), n);
   // 名前は かぶらない（作品の 中・ほかの 作品・今の 品と 技）
   const all = new Map();
-  for (const [id, it] of Object.entries(ITEMS)) if (!it.base && !ids('inuyasha').includes(id) && !ids('yuhaku').includes(id)) all.set(it.name, id);
+  for (const [id, it] of Object.entries(ITEMS)) if (!it.base && !it.orig && !ids('inuyasha').includes(id) && !ids('yuhaku').includes(id)) all.set(it.name, id);
   const ab = new Set(Object.entries(ABILITIES).filter(([k]) => !k.startsWith('r88u_')).map(([, a]) => a.name));
   const seen = new Set();
   for (const id of [...ids('inuyasha'), ...ids('yuhaku')]) {
@@ -252,7 +253,8 @@ test('G7: とびらは 品を 3つで 開く。勝つと 品（七人隊は 2つ
   assert.equal(doorOpen(c, 'yuhaku'), true);
   giveRivalRewards([c], RIVAL_BY_ID.iy_shichinin);
   giveRivalRewards([c], RIVAL_BY_ID.yh_hihou);
-  for (const id of ['r88_iy_banryu', 'r88_iy_jakotsu', 'r88_yh_goma', 'r88_yh_ankoku', 'r88_yh_gakidama']) assert.ok(c.items.some((e) => e.id === id), id);
+  // 第117回 G1班: もらうのは 写し（もとの 品は orig。data/gacha-copy.js）
+  for (const id of ['r88_iy_banryu', 'r88_iy_jakotsu', 'r88_yh_goma', 'r88_yh_ankoku', 'r88_yh_gakidama']) assert.ok(c.items.some((e) => (ITEMS[e.id]?.orig || e.id) === id), id);
 });
 
 // ───────────── 手に入れ方 ─────────────

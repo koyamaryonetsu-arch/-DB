@@ -52,6 +52,7 @@ const useGear = (b, me, slot, target) => {
 };
 
 // ───────────── 品 ─────────────
+// 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（orig。data/gacha-copy.js）は もとの 品と 同じ 名前 なので 名前・強さの くらべから のぞく
 test('G17: 品の 数（フリーレン 18・斉木楠雄 14）・作品の 名前・名前が かぶらない', () => {
   assert.equal(Object.keys(ITEMS_R88_FRIEREN).length, 18);
   assert.equal(Object.keys(ITEMS_R88_SAIKI).length, 14);
@@ -67,7 +68,7 @@ test('G17: 品の 数（フリーレン 18・斉木楠雄 14）・作品の 名�
   }
   // 名前が かぶらない（今 ある 品・技とも。2作品の 中でも）
   const mine = new Set(mineAll());
-  const others = new Set(Object.entries(ITEMS).filter(([id, it]) => !it.base && !mine.has(id)).map(([, it]) => it.name));
+  const others = new Set(Object.entries(ITEMS).filter(([id, it]) => !it.base && !it.orig && !mine.has(id)).map(([, it]) => it.name));
   const abNames = new Set(Object.entries(ABILITIES).filter(([id]) => !/^r88u_(fr|sk)_/.test(id)).map(([, a]) => a.name));
   const names = [...mine].map((id) => ITEMS[id].name);
   assert.equal(new Set(names).size, names.length);

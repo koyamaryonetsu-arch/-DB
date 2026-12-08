@@ -318,7 +318,7 @@ test('ガチャ: 店の 人に 話して 画面を 開いてから 回す。家�
   assert.ok(a.c.flags.r88_gacha_seen);
   const r = spin(a);
   assert.equal(r.ok, true, r.text);
-  assert.ok(r.got && ITEMS[r.got.id].work === 'yaiba');
+  assert.ok(r.got && ITEMS[r.got.orig].work === 'yaiba' && ITEMS[r.got.id].copyWork === 'yaiba');
   assert.equal(a.c.gold, 100000 - GACHA_PRICE);
   assert.ok(ownsR88(a.c, r.got.orig));
   // ミオは かわらない（画面も 開いて いない）

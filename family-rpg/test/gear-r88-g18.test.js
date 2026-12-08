@@ -44,6 +44,7 @@ function fight(chars, enemies = ['pururin', 'pururin', 'rockman'], seed = 88, bo
   return b;
 }
 
+// 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（orig。data/gacha-copy.js）は もとの 品と 同じ 名前 なので 名前・強さの くらべから のぞく
 test('G18: 品の 数（はなかっぱ 11・おしりたんてい 10・暴れん坊将軍 7・3年B組 7）。作品・読みがな・名前が かぶらない', () => {
   const want = { hanakappa: 11, oshiri: 10, abarenbo: 7, class3b: 7 };
   for (const [w, n] of Object.entries(want)) assert.equal(ids(w).length, n, w);
@@ -66,7 +67,7 @@ test('G18: 品の 数（はなかっぱ 11・おしりたんてい 10・暴れ�
   const names = ALL().map((id) => ITEMS[id].name);
   assert.equal(new Set(names).size, names.length);
   const others = new Map();
-  for (const [id, it] of Object.entries(ITEMS)) if (!it.base && !ALL().includes(id)) others.set(it.name, id);
+  for (const [id, it] of Object.entries(ITEMS)) if (!it.base && !it.orig && !ALL().includes(id)) others.set(it.name, id);
   const abs = new Set(Object.entries(ABILITIES).filter(([id]) => !id.startsWith('r88u_')).map(([, a]) => a.name));
   for (const n of names) {
     assert.ok(!others.has(n), `${n}: ${others.get(n)}`);

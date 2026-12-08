@@ -507,6 +507,8 @@ export function itemKana(id) {
   // きたえた 装備は もとの 装備の 読み ＋ 回数（鉄の剣 → 鉄の剣+1 の じゅん）
   const up = ITEMS[id];
   if (up?.base && ITEMS[up.base]) return `${itemKana(up.base)}+${up.plus}`;
+  // 第117回 G1班: ガチャ・まぼろしの 回ろうの 写しは もとの 品の 読み
+  if (up?.orig && ITEMS[up.orig]) return itemKana(up.orig);
   const k = ITEM_KANA[id];
   if (k) return k;
   // カタカナ → ひらがな（「ー」は そのまま）

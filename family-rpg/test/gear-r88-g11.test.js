@@ -44,6 +44,7 @@ function fight(chars) {
   return b;
 }
 
+// 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（orig。data/gacha-copy.js）は もとの 品と 同じ 名前 なので 名前・強さの くらべから のぞく
 test('G11: 品の 数（るろうに剣心 27・コナン 22・快と 12）。作品・読みがな・入れない 品・名前が かぶらない', () => {
   assert.equal(ids('kenshin').length, 27);
   assert.equal(ids('conan').length, 22);
@@ -70,7 +71,7 @@ test('G11: 品の 数（るろうに剣心 27・コナン 22・快と 12）。�
   assert.equal(new Set(names).size, names.length);
   // 今 ある 品・技と かぶらない（YAIBA の 竹刀・きく一文字、博士の 発明の 技 など）
   const others = new Map();
-  for (const [id, it] of Object.entries(ITEMS)) if (!it.base && !ALL().includes(id)) others.set(it.name, id);
+  for (const [id, it] of Object.entries(ITEMS)) if (!it.base && !it.orig && !ALL().includes(id)) others.set(it.name, id);
   const abs = new Set(Object.entries(ABILITIES).filter(([id]) => !id.startsWith('r88u_')).map(([, a]) => a.name));
   for (const n of names) {
     assert.ok(!others.has(n), `${n}: ${others.get(n)}`);
@@ -105,18 +106,20 @@ test('G11: 今 ある 品（逆ば刀・名工の逆ば刀・虫眼鏡・名探�
   assert.ok(r88DetailLines('mushimegane', c).join('\n').includes('作品：名探偵コナン'));
 });
 
-test('G11: 逆ば刀（店の 品）→ 1回 鍛えると 名工の逆ば刀。名工の逆ば刀は 今の まま 限界突破 できる', () => {
+test('G11: 逆ば刀（店の 品）→ 1回 鍛えると 名工の逆ば刀。第117回: 名工の逆ば刀も 限界突破は ない（上限で おしまい）', () => {
   assert.equal(REBIRTH.sakabatou.to, 'master_sakabatou');
   const rb = rebirthOf('sakabatou');
   assert.ok(rb && rb.at === 0);
   const cost = upgradeCost('sakabatou', hero('rurouni'));
   assert.ok(cost?.reborn);
   assert.equal(cost.to, 'master_sakabatou');
-  // 名工の逆ば刀は 生まれ変わりの 先でも 限界とっぱ できる（lbOk。前から ある 品の きまりの まま）
+  // 名工の逆ば刀は 生まれ変わりの 先でも 限界とっぱ できた（lbOk）→ 第117回 G1班: 限界突破は 新しくは できない
   let id = 'master_sakabatou';
   const c = hero('himura');
-  while (upgradeCost(id, c) && !upgradeCost(id, c).limit) id = upgradeCost(id, c).to;
-  assert.ok(canLimitBreak(id, c), id);
+  while (upgradeCost(id, c)) id = upgradeCost(id, c).to;
+  assert.equal(id, 'master_sakabatou+' + ITEMS[id].plus);
+  assert.ok(ITEMS[id].plus >= 1);
+  assert.equal(canLimitBreak(id, c), false, id);
   // 売っても もうからない（90G ＋ 6000G より 売り値が 下）
   assert.ok(ITEMS.master_sakabatou.sell < ITEMS.sakabatou.price + REBIRTH.sakabatou.gold);
   for (const job of ['rurouni', 'hitokiri', 'himura', 'hiten']) for (const x of ['sakabatou', 'master_sakabatou', 'r88_ks_fuyutsuki', 'r88_ks_mugen']) assert.ok(canEquipChar(hero(job), x), `${job}: ${x}`);

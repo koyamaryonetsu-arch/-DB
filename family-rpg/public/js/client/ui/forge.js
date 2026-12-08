@@ -533,7 +533,9 @@ async function fxOne(game, ct, cand) {
     if (!p) return null;
     slot = p.value;
   }
-  const mats = fxMatsFor(cand.id);
+  // 持って いる 素材（入れられる 数）を 先に
+  const enough = (m) => itemCount(game.me, m.mat) >= fxSlotCost(cand.id, m.mat).mats[0][1];
+  const mats = fxMatsFor(cand.id).sort((a, b) => enough(b) - enough(a));
   const v = fxSlotV(cand.id);
   await ct.say(`わく${slot + 1}に、どの素材を入れる？\n（素材で効果が決まる）`);
   const rows = mats.map((m, i) => {
@@ -550,9 +552,10 @@ async function fxOne(game, ct, cand) {
   });
   const info = (i) => {
     const m = mats[i];
-    const box = slotsBox(game, cand, slot, { k: m.k, v });
-    box.append(el('div', { class: 'small', text: `${ITEMS[m.mat].name}を入れると：${GEAR_FX[m.k].desc}` }));
     const block = fxSlotBlock(cand.char, cand.id, slot, m.mat);
+    // 入れられない 時は 前と 後を 見せない（わくの 今の ようす だけ）
+    const box = slotsBox(game, cand, slot, block ? null : { k: m.k, v });
+    box.append(el('div', { class: 'small', text: `${ITEMS[m.mat].name}を入れると：${GEAR_FX[m.k].desc}` }));
     if (block) box.append(el('div', { class: 'small dis', text: block }));
     box.append(costBlock(game, fxSlotCost(cand.id, m.mat)));
     return box;

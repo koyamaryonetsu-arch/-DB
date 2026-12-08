@@ -60,6 +60,7 @@ const useGear = (b, me, slot) => {
 };
 
 // ───────────── 品 ─────────────
+// 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（orig。data/gacha-copy.js）は もとの 品と 同じ 名前 なので 名前・強さの くらべから のぞく
 test('G16: 品の 数（39）・今 ある 進化の 石 4つも 作品の 品（強さ・手に入れ方は そのまま）', () => {
   assert.equal(WORKS.pokemon.name, 'ポケモン');
   assert.equal(Object.keys(ITEMS_R88_POKEMON).length, 39);
@@ -83,7 +84,7 @@ test('G16: 品の 数（39）・今 ある 進化の 石 4つも 作品の 品�
 
 test('G16: 名前が かぶらない（今 ある 品・技とも）。ボールは ポケモンマスターの 技と べつ。せいなる灰は 聖はいと まぎれない', () => {
   const my = new Set(mine());
-  const others = new Set(Object.entries(ITEMS).filter(([id, it]) => !it.base && !my.has(id)).map(([, it]) => it.name));
+  const others = new Set(Object.entries(ITEMS).filter(([id, it]) => !it.base && !it.orig && !my.has(id)).map(([, it]) => it.name));
   const abNames = new Set(Object.entries(ABILITIES).filter(([id]) => !/^r88u_pk_/.test(id)).map(([, a]) => a.name));
   const names = [...my].map((id) => ITEMS[id].name);
   assert.equal(new Set(names).size, names.length);

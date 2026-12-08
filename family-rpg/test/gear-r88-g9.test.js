@@ -55,6 +55,7 @@ const useGear = (b, me, slot) => {
 };
 
 // ───────────── 品 ─────────────
+// 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（orig。data/gacha-copy.js）は もとの 品と 同じ 名前 なので 名前・強さの くらべから のぞく
 test('G9: 品の 数（ドラゴンボール 35・ワンピース 39）。今 ある 品にも 作品（強さ・値段は そのまま）', () => {
   assert.equal(Object.keys(ITEMS_R88_DRAGONBALL).length, 35);
   assert.equal(Object.keys(ITEMS_R88_ONEPIECE).length, 39);
@@ -78,7 +79,7 @@ test('G9: 品の 数（ドラゴンボール 35・ワンピース 39）。今 �
   }
   // 名前が かぶらない（今 ある 品・技とも。2作品の 中でも）
   const mine = new Set([...newIds('dragonball'), ...newIds('onepiece')]);
-  const others = new Set(Object.entries(ITEMS).filter(([id, it]) => !it.base && !mine.has(id)).map(([, it]) => it.name));
+  const others = new Set(Object.entries(ITEMS).filter(([id, it]) => !it.base && !it.orig && !mine.has(id)).map(([, it]) => it.name));
   const abNames = new Set(Object.entries(ABILITIES).filter(([id]) => !/^r88u_(db|op)_/.test(id)).map(([, a]) => a.name));
   const names = [...mine].map((id) => ITEMS[id].name);
   assert.equal(new Set(names).size, names.length);
