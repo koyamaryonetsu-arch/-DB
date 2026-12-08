@@ -22,7 +22,8 @@ export async function fetchMissions(g, msg = { action: 'view' }) {
 //   とどいた 時に 見本を 出して いれば かきなおす
 export function prefetchMissions(menu) {
   fetchMissions(menu.game).then(() => {
-    if (menu.root && menu.current === 'mission' && menu.menu?.active) menu.preview('mission');
+    // 第118回 M1: 家族ミッションは メニューの「冒険」の 中（一覧の 下の 見本を かきなおす）
+    if (menu.root && menu.grpMenu?.active && menu.grpMenu.current?.value === 'mission') menu.grpMenu.onMove?.(menu.grpMenu.current, menu.grpMenu.idx);
   }).catch(() => {});
 }
 

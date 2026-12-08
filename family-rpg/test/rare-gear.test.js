@@ -35,8 +35,9 @@ test('レア度: どの 装備にも 0〜5。店の 品は 0・★の 品は 2�
   assert.equal(rarityOf('stardust_sword'), 2);
   assert.equal(rarityOf('kusanagi+2'), rarityOf('kusanagi'));
   assert.equal(rarityOf('herb'), 0);
-  assert.equal(rankText('kusanagi'), '強さ ★★★★（ランク8）');
-  assert.equal(rankText('iron_sword'), '強さ ★（ランク3）');
+  // 第118回 K8: 画面には ★だけ（「（ランク8）」は 出さない）
+  assert.equal(rankText('kusanagi'), '強さ ★★★★');
+  assert.equal(rankText('iron_sword'), '強さ ★');
 });
 
 test('第35回 ★（強さ）: 店の 品は ★1。店では 買えない 品は ランクで ★2〜★5。★と ランクが 逆さまに ならない', () => {
@@ -68,7 +69,8 @@ test('第35回 ★（強さ）: 店の 品は ★1。店では 買えない 品�
   assert.equal(rareWhereText('stardust_sword'), '店では買えない');
   assert.equal(rareWhereText('akagane_sword'), '普通には手に入らない');
   const d = itemDetail('kusanagi');
-  assert.match(d, /強さ ★★★★（ランク8）/);
+  assert.match(d, /強さ ★★★★/);
+  assert.doesNotMatch(d, /（ランク/, '第118回 K8: ランクの 数は 出さない');
   assert.match(d, /秘密のダンジョンでしか手に入らない/);
   assert.match(itemDetail('iron_sword'), /店の品（★1）なので、鍛えられない/);
   assert.doesNotMatch(itemDetail('power_ring'), /鍛えられない/, 'アクセサリーは もともと 鍛えない');

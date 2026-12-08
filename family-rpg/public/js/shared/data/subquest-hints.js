@@ -195,7 +195,7 @@ export function askToastText(list) {
   if (!list.length) return '';
   const places = [...new Set(list.map((q) => q.place))];
   const where = places.length > 1 ? `${places[0]}などで` : `${places[0]}で`;
-  return `${where}、だれかが困っているようです\n（メニューの「クエスト」で見られます）`;
+  return `${where}、だれかが困っているようです\n（メニューの「冒険」→「困っている人」で見られます）`;
 }
 
 // ───────────── 地図の しるし（クエストの 画面で えらんだ 人。この 画面だけの もの）─────────────

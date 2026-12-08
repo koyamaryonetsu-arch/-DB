@@ -140,7 +140,7 @@ export function usePrizeItem(world, s, id, target, reply) {
       if (c.vehicles.includes(eff.vehicle)) return reply(false, `${v.name}は、もう持っている。`);
       removeItem(c, id, 1);
       c.vehicles.push(eff.vehicle);
-      return reply(true, `${used}\n${v.name}を手に入れた！\n（メニューの「乗り物」で選ぶと、走る時に乗れる）`);
+      return reply(true, `${used}\n${v.name}を手に入れた！\n（メニューの「道具」→「乗り物」で選ぶと、走る時に乗れる）`);
     }
     case 'prizeMonster': {
       const r = grantPrizeMonster(world, s, eff.species);

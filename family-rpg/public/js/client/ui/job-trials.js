@@ -1,9 +1,9 @@
-// 第38回 B: 職業の試練の がめん（メニューの「強さ」の 職業レベル・しょうごう、「クエスト」の 試練の とちゅう）
+// 第38回 B: 職業の試練の がめん（メニューの「強さ」の 職業レベル・しょうごう、「クエスト」の 受けられる 試練）
+// 第118回 K6: 修行の 段（技を 使った 回数）は なくした ので、回数を 数える 行も なくした
 // きまりは shared/data/job-trials.js。試練の番人の 話は shared/world/job-trials.js
 import { el } from './dom.js';
-import { JOBS, ALL_JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js';
+import { JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js';
 import { jobProgress } from '../../shared/stats.js';
-import { jobLabel } from '../../shared/job-label.js';
 import { trialState, trialName, jobTitle, jobTopCap, PHANTOM_NAME } from '../../shared/data/job-trials.js';
 
 // 職業レベルの 右の 字（「Lv7（あと12回）」「Lv10 ★マスター」「Lv12/15（あと40回）」「Lv15 ★上限」「Lv25 ★きわめた」）
@@ -15,26 +15,21 @@ export function jobLevelText(c, j) {
   return { text: lv >= jobTopCap(j) ? `Lv${lv} ★極めた` : `Lv${lv} ★上限`, cls: 'gold' };
 }
 
-// 試練の 1行（受けている・受けられる。ない ときは null）
+// 試練の 1行（今の 職業で 受けられる。ない ときは null）
+// 第118回 K6: 受けられる ＝ すぐ 師匠のまぼろしと 戦える（前の「修行 12/30回」の 行は なくした）
 export function trialRow(c, j) {
   const st = trialState(c, j);
-  if (st.active) {
-    const name = trialName(j, st.active.n, c);
-    if (st.ready) return { name, text: `${PHANTOM_NAME}と戦える！（試練の番人へ）`, ready: true };
-    return { name, text: `修行 ${st.count}/${st.need}回${j === c.job ? '' : `（${jobLabel(j, c)}の時だけ）`}`, ready: false };
-  }
-  if (j === c.job && st.canTake) return { name: trialName(j, st.next.n, c), text: '受けられる（星の神殿の試練の番人）', ready: true };
+  if (j === c.job && st.canTake) return { name: trialName(j, st.next.n, c), text: `${PHANTOM_NAME}と戦える！（星の神殿の試練の番人へ）`, ready: true };
   return null;
 }
 
-// 試練の 行（今の 職業を 先に。受けている ものと、今の 職業で 受けられる もの）
+// 試練の 行（今の 職業で 受けられる もの）
 export function trialRows(c) {
-  if (!c || c.species) return [];
-  const jobs = [c.job, ...ALL_JOBS.filter((j) => j !== c.job && c.jobs?.[j]?.tq)];
-  return jobs.map((j) => trialRow(c, j)).filter(Boolean);
+  if (!c || c.species || !c.job) return [];
+  return [trialRow(c, c.job)].filter(Boolean);
 }
 
-// メニューの「強さ」: しょうごう（Lv15・20・25）と 試練の とちゅう
+// メニューの「強さ」: しょうごう（Lv15・20・25）と 受けられる 試練
 // self … 自分の キャラ（仲間は 試練を 受けられない ので しょうごうだけ）
 export function trialStatusBox(c, self = true) {
   if (!c || c.species || !JOBS[c.job]) return null;

@@ -54,7 +54,7 @@ export function vehicleSteps(id) {
         if (!c.vehicles.includes(id)) c.vehicles.push(id);
       }
       run.world.markDirty();
-      run.say(`${run.who()}は${v.name}をもらった！\n（メニューの「乗り物」で、走る時に乗れる）`);
+      run.say(`${run.who()}は${v.name}をもらった！\n（メニューの「道具」→「乗り物」で、走る時に乗れる）`);
     }],
     ['sfx', 'key'],
   ];

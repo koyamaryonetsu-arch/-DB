@@ -174,7 +174,8 @@ export class ListMenu {
     // スクロールを 指で 止めた タップ・なぞった あとの タップは なにも しない
     if (tapStopped(this.root, e)) return;
     const moved = this.idx !== i;
-    if (this.list && !ListMenu.tapOnce) {
+    // 第118回 M9: tap1 の 行（神殿の 段の 見出し など、ひらく／とじる だけの 行）は 一覧の まどでも 1回で 決定
+    if (this.list && !ListMenu.tapOnce && !it.tap1) {
       // 同じ 行を もう1回 → 決定。1回め（ちがう 行）→ カーソルを 合わせる だけ
       if (this.armed === i && !moved) {
         this.disarm();

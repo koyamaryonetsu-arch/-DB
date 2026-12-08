@@ -290,12 +290,14 @@ test('三の試練（番人）: 第6章クリアの 前は 受けられない �
   assert.equal(c.jobs.hero.tq, undefined);
   c.flags.c6_clear = true;
   from = bot.msgs.length;
-  choices(bot, [0]);
+  // 第118回 K6: 修行の 段は なくした。受けられる 人は すぐ「師匠のまぼろしと戦う？」（ここでは「やめる」）
+  choices(bot, [1]);
   await settleTalk(bot);
-  assert.ok(said(bot, '勇者の三の試練を受ける？', from));
+  assert.ok(said(bot, '勇者の三の試練を受けるか？', from));
+  assert.ok(said(bot, '師匠のまぼろしと戦う？', from));
   assert.ok(said(bot, 'Lv25', from));
-  assert.equal(c.jobs.hero.tq, 3);
-  assert.equal(c.jobs.hero.tn, 0);
+  assert.equal(c.jobs.hero.tq, undefined, '受ける だけの しるしは もう ない');
+  assert.equal(c.jobs.hero.tn, undefined);
 });
 
 // ───────────── 文 ─────────────

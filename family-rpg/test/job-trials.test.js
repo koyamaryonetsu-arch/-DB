@@ -1,6 +1,7 @@
 // 第38回 B: 超級職からの 職業レベルの 上限と 職業の試練（docs/plan-r38.md の B）
-// 上限（Lv10 → 一の試練 15 → 二の試練 20 → 三の試練 25〈第65回 D1〉）・Lv11〜 の 強さ（得意な 数値が +1〜2）・しょうごう・試練の番人・修行（技を 使って 勝つ）・
-// 師しょうのまぼろし（勝ち・負け・家族も いっしょ）・メニューの とちゅうの 数・古い セーブ・データの 合わせ方
+// 上限（Lv10 → 一の試練 15 → 二の試練 20 → 三の試練 25〈第65回 D1〉）・Lv11〜 の 強さ（得意な 数値が +1〜2）・しょうごう・試練の番人・
+// 師しょうのまぼろし（勝ち・負け・家族も いっしょ）・メニューの 行・古い セーブ・データの 合わせ方
+// 第118回 K6: 「修行（技を 30回・60回 使って 勝つ）」の 段は なくした。試練は 師匠のまぼろしと 戦う だけ（とちゅうの 人は すんだ あつかい）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,8 +18,9 @@ import {
 } from '../public/js/shared/data/jobs.js';
 import {
   TRIALS, trialJob, jobLevelCap, jobCapOf, jobTopCap, titleFor, jobTitle, trialName, trialState,
-  acceptTrial, addTrialUses, clearTrial, trialSkills, trialUseCount, repairTrialInfo, mergeTrialInfo, TRIAL_WORDS, trialWords, PHANTOM_NAME,
+  clearTrial, repairTrialInfo, mergeTrialInfo, TRIAL_WORDS, trialWords, PHANTOM_NAME,
 } from '../public/js/shared/data/job-trials.js';
+import * as JT from '../public/js/shared/data/job-trials.js';
 import { setupTrialPhantom, phantomSkills } from '../public/js/shared/battle-trial.js';
 // 第110回 P班: 職業レベルの ボーナス
 import { jobGrants } from '../public/js/shared/job-bonus.js';
@@ -109,7 +111,8 @@ async function setup(seed = 1, { name = 'ソラ', world = null, job = 'hero', lv
 test('上限: 基本職・上級職は Lv10 のまま。超級職・伝説の職業は 一の試練で 15・二の試練で 20・三の試練で 25', () => {
   assert.equal(JOB_MAX_LEVEL, 10, 'マスターは Lv10 のまま');
   assert.equal(JOB_TOP_LEVEL, 25);
-  assert.deepEqual(TRIALS.map((T) => [T.needLv, T.cap, T.uses, T.lv]), [[10, 15, 30, 50], [15, 20, 60, 58], [20, 25, 100, 70]]);
+  assert.deepEqual(TRIALS.map((T) => [T.needLv, T.cap, T.lv]), [[10, 15, 50], [15, 20, 58], [20, 25, 70]]);
+  assert.ok(TRIALS.every((T) => T.uses === undefined), '第118回 K6: 修行の 回数は ない');
   assert.equal(TRIALS[2].flag, 'c6_clear', '三の試練は 第6章クリアの あと');
   for (const j of [...JOB_ORDER, ...ADVANCED_ORDER]) {
     assert.equal(trialJob(j), false, j);
@@ -249,49 +252,35 @@ test('称号: Lv15「熟練の〇〇」・Lv20「伝説の〇〇」（伝説の�
 });
 
 // ───────────── 試練の きまり ─────────────
-test('試練: 名前・言葉は 職業ごと（49の 職業に 短い 言葉）・修行で 数える 技', () => {
+test('試練: 名前・言葉は 職業ごと（49の 職業に 短い 言葉）。第118回 K6: 修行で 数える しくみは ない', () => {
   assert.equal(trialName('hero', 1), '勇者の一の試練');
   assert.equal(trialName('daikenja', 2), '大賢者の二の試練');
   for (const j of [...SUPER_ORDER, ...LEGEND_ORDER]) {
     assert.ok(TRIAL_WORDS[j], `${j}: 言葉`);
     assert.ok(TRIAL_WORDS[j].length <= 32, `${j}: 短く`);
-    const set = trialSkills(j);
-    assert.ok(set.size >= 4, `${j}: 技 ${[...set]}`);
-    for (const [, a] of JOBS[j].learn) if (!ABILITIES[a].fieldOnly) assert.ok(set.has(a), `${j}: ${a}`);
   }
   assert.notEqual(trialWords('sailor_moon', { look: { body: 0 } }), trialWords('sailor_moon', { look: { body: 1 } }));
-  assert.equal(trialUseCount('hero', { hr_gigadein: 3, mera: 1 }, { hr_gigadein: 7, hr_inori: 2, mera: 9, '@atk': 30 }), 6, '勇者の 技だけ');
-  assert.equal(trialUseCount('hero', { hr_gigadein: 3 }, {}), 0);
+  // 第118回 K6: 修行（技を 使った 回数を 数える・受ける だけの 段）の しくみは なくした
+  for (const k of ['trialSkills', 'trialUseCount', 'addTrialUses', 'acceptTrial']) assert.equal(JT[k], undefined, k);
+  assert.ok(!src('js/shared/world/battles.js').includes('addTrialUses'), '戦いの あとに 修行を 数えない');
 });
 
-test('試練: 受ける → 修行（今の 職業の 時だけ）→ 師匠のまぼろしに 勝つ → 上限。二の試練は Lv15 から', () => {
+test('試練: 受けられる → すぐ 師匠のまぼろしに 勝つ → 上限（第118回 K6: 修行の 段は ない）。二の試練は Lv15 から', () => {
   const c = heroChar(9);
   assert.equal(trialState(c).why, 'lv');
-  assert.equal(acceptTrial(c), null);
+  assert.equal(clearTrial(c, 'hero'), null, 'Lv10 の 前は クリアできない');
   c.jobs.hero.lv = 10;
   let st = trialState(c);
   assert.ok(st.canTake);
   assert.equal(st.next.n, 1);
-  assert.equal(acceptTrial(c).n, 1);
-  assert.deepEqual([c.jobs.hero.tq, c.jobs.hero.tn], [1, 0]);
-  assert.equal(clearTrial(c, 'hero'), null, '修行の 前は クリアできない');
-  assert.equal(addTrialUses(c, 'hero', 12).to, 12);
-  c.job = 'warrior';
-  c.jobs.warrior = { lv: 1, b: 0 };
-  assert.equal(addTrialUses(c, 'hero', 5), null, 'ほかの 職業の 時は 数えない');
-  c.job = 'hero';
-  const r = addTrialUses(c, 'hero', 40);
-  assert.deepEqual([r.to, r.need, r.done], [30, 30, true]);
-  assert.equal(addTrialUses(c, 'hero', 1), null, '終わったら もう 数えない');
-  st = trialState(c);
-  assert.ok(st.ready && st.active.n === 1);
+  assert.equal(st.active, undefined, '「受けている とちゅう」は ない');
   assert.deepEqual(clearTrial(c, 'hero').cap, 15);
   assert.deepEqual(c.jobs.hero, { lv: 10, b: jobBattlesForLevel(9, 2), tr: 1 }, '試練の 項目は tr だけ 残る');
   st = trialState(c);
   assert.equal(st.why, 'lv', '二の試練は Lv15 から');
+  assert.equal(clearTrial(c, 'hero'), null);
   c.jobs.hero.lv = 15;
-  assert.equal(acceptTrial(c).n, 2);
-  addTrialUses(c, 'hero', 60);
+  assert.equal(trialState(c).next.n, 2);
   assert.equal(clearTrial(c, 'hero').cap, 20);
   // 三の試練（第65回 D1）: Lv20 から・第6章クリアの あと
   st = trialState(c);
@@ -300,18 +289,17 @@ test('試練: 受ける → 修行（今の 職業の 時だけ）→ 師匠の�
   st = trialState(c);
   assert.equal(st.why, 'story', '第6章クリアの 前は 受けられない');
   assert.equal(st.canTake, false);
-  assert.equal(acceptTrial(c), null);
+  assert.equal(clearTrial(c, 'hero'), null);
   c.flags = { ...(c.flags || {}), c6_clear: true };
   assert.ok(trialState(c).canTake);
-  assert.equal(acceptTrial(c).n, 3);
-  assert.equal(addTrialUses(c, 'hero', 150).need, 100);
   assert.equal(clearTrial(c, 'hero').cap, 25);
   assert.ok(trialState(c).all);
+  assert.equal(clearTrial(c, 'hero'), null, 'ぜんぶ 越えたら もう ない');
   // 基本職・上級職は 受けられない
   const w = newCharacter({ id: 'w', name: 'w', job: 'warrior', look: {} });
   w.jobs.warrior.lv = 10;
   assert.equal(trialState(w).why, 'tier');
-  assert.equal(acceptTrial(w), null);
+  assert.equal(clearTrial(w, 'warrior'), null);
 });
 
 test('師匠のまぼろし: その 職業の 技を 使う 相手（鏡のうつし身の しくみ）。一は Lv50・二は Lv58・三は Lv70', () => {
@@ -388,7 +376,7 @@ test('試練の番人: 星の神殿（ルミナの町）に いる。一人ず�
   assert.ok(src('js/client/render/chars.js').includes('trial_keeper:'), '見た目');
 });
 
-test('番人: 基本職では 受けられない・Lv10 前は まだ・Lv10 で 受ける → 途中の 数を 話す', async () => {
+test('番人: 基本職では 受けられない・Lv10 前は まだ・Lv10 で すぐ「師匠のまぼろしと戦う？」（第118回 K6: 修行の 段は ない）', async () => {
   const { bot, c } = await setup(2, { job: 'warrior', lv: 10 });
   let from = bot.msgs.length;
   await talk(bot);
@@ -401,25 +389,25 @@ test('番人: 基本職では 受けられない・Lv10 前は まだ・Lv10 で
   assert.ok(said(bot, '勇者の一の試練は、勇者の職業レベルが', from), allText(bot, from).slice(0, 400));
   c.jobs.hero = { lv: 10, b: jobBattlesForLevel(10, 2) };
   from = bot.msgs.length;
-  choices(bot, [0]);
-  await talk(bot);
-  assert.ok(said(bot, '勇者の一の試練を受ける？', from));
-  assert.ok(said(bot, '勇者の師匠', from));
-  assert.equal(c.jobs.hero.tq, 1);
-  assert.equal(bot.char.jobs.hero.tq, 1, '画面にも 届く');
-  from = bot.msgs.length;
-  await talk(bot);
-  assert.ok(said(bot, 'あと30回', from));
   // 「やめる」
-  delete c.jobs.hero.tq;
+  choices(bot, [1]);
+  const fought = await talk(bot);
+  assert.equal(fought.length, 0, 'やめたら 戦わない');
+  assert.ok(said(bot, '勇者の一の試練を受けるか？', from));
+  assert.ok(said(bot, '師匠のまぼろしと戦う？', from));
+  assert.ok(said(bot, '勇者の師匠', from));
+  assert.ok(!allText(bot, from).includes('修行'), '修行の 話は ない');
+  assert.equal(c.jobs.hero.tq, undefined);
+  assert.equal(c.jobs.hero.tr, undefined);
+  // もう一度 話しても 同じ（すぐ 戦える）
+  from = bot.msgs.length;
   choices(bot, [1]);
   await talk(bot);
-  assert.equal(c.jobs.hero.tq, undefined);
+  assert.ok(said(bot, '師匠のまぼろしと戦う？', from));
 });
 
-test('修行: 勝った 戦いで 今の 職業の 技を 使った 回数を 数える（負け・ほかの 技は 数えない）。途中の 数が 結果に 出る', async () => {
+test('第118回 K6: 勝った 戦いで 技を 使っても 修行の 数は 数えない・結果に 修行の 行は 出ない', async () => {
   const { world, bot, c } = await setup(3);
-  acceptTrial(c, 'hero');
   // 戦い 1回（だいほんの 外で きまった 戦いを はじめて、技を 使った 回数を たしてから 勝つ・負ける）
   const fight = async (how, add) => {
     let done = false;
@@ -441,33 +429,26 @@ test('修行: 勝った 戦いで 今の 職業の 技を 使った 回数を �
     bot.s.busy = null;
     bot.flushQueue();
   };
-  let from = bot.msgs.length;
+  const from = bot.msgs.length;
   await fight('win', { hr_gigadein: 4, hr_gigaslash: 3, mera: 5, '@atk': 9 });
-  assert.equal(c.jobs.hero.tn, 7);
+  assert.equal(c.jobs.hero.tn, undefined);
+  assert.equal(c.jobs.hero.tq, undefined);
   const end = bot.msgs.slice(from).filter((m) => m.t === 'battleEnd').pop();
-  assert.ok(end.lines.some((l) => l.includes('勇者の一の試練：修行 7/30回')), end.lines.join('\n'));
-  await fight('lose', { hr_gigadein: 10 });
-  assert.equal(c.jobs.hero.tn, 7, '負けた 戦いは 数えない');
-  fullHeal(c);
-  from = bot.msgs.length;
-  await fight('win', { hr_gigadein: 40 });
-  assert.equal(c.jobs.hero.tn, 30);
-  const end2 = bot.msgs.slice(from).filter((m) => m.t === 'battleEnd').pop();
-  assert.ok(end2.lines.some((l) => l.includes('修行をやりとげた')), end2.lines.join('\n'));
-  // メニューの「強さ」・「クエスト」の 行（client/ui/job-trials.js）
+  assert.ok(end && !end.lines.some((l) => l.includes('試練')), end?.lines.join('\n'));
+  assert.equal(c.skillUse.hr_gigadein, 4, '技を 使った 回数の 記録は 残る（ひらめき・幻の 職業の 条件）');
+  // メニューの「強さ」・「クエスト」の 行（client/ui/job-trials.js）: すぐ 戦える
   const rows = trialRows(c);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].name, '勇者の一の試練');
   assert.ok(rows[0].ready && rows[0].text.includes(PHANTOM_NAME));
 });
 
-test('メニュー: 職業レベルの 字・試練の 途中（強さ と クエスト）', () => {
+test('メニュー: 職業レベルの 字・受けられる 試練（強さ と クエスト）', () => {
   const c = heroChar(10);
   assert.deepEqual(jobLevelText(c, 'hero'), { text: 'Lv10 ★マスター', cls: 'gold' });
-  assert.equal(trialRows(c)[0].text, '受けられる（星の神殿の試練の番人）');
-  acceptTrial(c);
-  addTrialUses(c, 'hero', 12);
-  assert.equal(trialRows(c)[0].text, '修行 12/30回');
+  // 第118回 K6: 受けられる ＝ すぐ 師匠のまぼろしと 戦える（前の「修行 12/30回」の 行は ない）
+  assert.equal(trialRows(c)[0].text, `${PHANTOM_NAME}と戦える！（星の神殿の試練の番人へ）`);
+  assert.ok(trialRows(c)[0].ready);
   c.jobs.hero = { lv: 12, b: jobBattlesForLevel(12, 2), tr: 1 };
   assert.match(jobLevelText(c, 'hero').text, /^Lv12\/15（あと\d+回）$/);
   c.jobs.hero.lv = 15;
@@ -483,12 +464,11 @@ test('メニュー: 職業レベルの 字・試練の 途中（強さ と ク�
   const w = newCharacter({ id: 'w', name: 'w', job: 'warrior', look: {} });
   w.jobs.warrior = { lv: 7, b: jobBattlesForLevel(7, 0) };
   assert.match(jobLevelText(w, 'warrior').text, /^Lv7（あと\d+回）$/);
-  // 受けている 試練は ほかの 職業の 時も 出る
+  // 試練は 今の 職業だけ（ほかの 職業の 時は 出ない。第118回 K6: 受けている とちゅうは ない）
   const h = heroChar(10);
-  acceptTrial(h);
   h.job = 'warrior';
   h.jobs.warrior = { lv: 3, b: 0 };
-  assert.equal(trialRows(h)[0].text, '修行 0/30回（勇者の時だけ）');
+  assert.deepEqual(trialRows(h), []);
   // menu.js・services.js が 使っている（JOB_MAX_LEVEL の「Lv10 ★マスター」を そのまま 出さない）
   const menu = src('js/client/ui/menu.js');
   assert.ok(menu.includes('jobLevelText(c, j)') && menu.includes('trialStatusBox(c') && menu.includes('trialQuestBox(c)'));
@@ -498,8 +478,6 @@ test('メニュー: 職業レベルの 字・試練の 途中（強さ と ク�
 
 test('師匠のまぼろし: 負けても お金は へらない・その場で 立ち上がる → 勝つと 上限が 15 に', async () => {
   const { world, bot, c } = await setup(4);
-  acceptTrial(c, 'hero');
-  addTrialUses(c, 'hero', 30);
   const gold = c.gold;
   let from = bot.msgs.length;
   choices(bot, [0]);
@@ -515,7 +493,7 @@ test('師匠のまぼろし: 負けても お金は へらない・その場で 
   assert.equal(bot.s.map, 'overworld');
   assert.ok(Math.hypot(bot.s.x - (KEEPER.x + 0.5), bot.s.y - (KEEPER.y + 1.5)) < 1, '神殿に いる まま');
   assert.equal(c.jobs.hero.tr, undefined);
-  assert.equal(trialState(c).ready, true, 'もう一度 戦える');
+  assert.equal(trialState(c).canTake, true, 'もう一度 戦える');
   assert.ok(said(bot, 'お金はへっていない', from));
   // 勝つ
   from = bot.msgs.length;
@@ -546,10 +524,7 @@ test('家族: 試練は 一人ずつ（自分の 職業）。師匠のまぼろ�
   world.placeSession(yui.s, 'overworld', KEEPER.x - 0.5, KEEPER.y + 1.5, 'up', true);
   await papa.settle();
   await yui.settle();
-  // ユイは 自分の 試練（大賢者）を 受けている。パパの 試練とは べつ
-  acceptTrial(Y, 'daikenja');
-  acceptTrial(P, 'hero');
-  addTrialUses(P, 'hero', 30);
+  // ユイは 自分の 試練（大賢者）を 受けられる。パパの 試練とは べつ
   const yExp = Y.exp;
   const from = yui.msgs.length;
   choices(papa, [0]);
@@ -560,15 +535,16 @@ test('家族: 試練は 一人ずつ（自分の 職業）。師匠のまぼろ�
   assert.equal(fought[0].enemies[0].job, 'hero', 'まぼろしは パパの 職業');
   assert.equal(P.jobs.hero.tr, 1);
   assert.equal(Y.jobs.daikenja.tr, undefined, 'ユイの 上限は 変わらない');
-  assert.equal(Y.jobs.daikenja.tq, 1);
+  assert.equal(trialState(Y, 'daikenja').canTake, true, 'ユイは 自分の 試練を まだ 受けられる');
   assert.ok(Y.exp > yExp, 'ユイも 経験値は もらえる');
   assert.ok(said(yui, '一緒に戦ってくれる', from) || said(papa, '一緒に戦ってくれる'));
   assert.ok(!yui.s.busy && !papa.s.busy, '2人とも うごける');
-  // ユイが 話すと ユイの 試練（大賢者）の 話
+  // ユイが 話すと ユイの 試練（大賢者）の 話（ここでは「やめる」）
   const f2 = yui.msgs.length;
+  choices(yui, [1]);
   yui.send({ t: 'interact', kind: 'npc', id: 'trial_keeper' });
   await play(yui, { others: [papa] });
-  assert.ok(said(yui, '大賢者の一の試練の、修行の途中', f2));
+  assert.ok(said(yui, '大賢者の一の試練を受けるか？', f2));
 });
 
 test('家族: 途中から かけつけた 家族も 入れる（戦いの あと うごける）', async () => {
@@ -585,8 +561,6 @@ test('家族: 途中から かけつけた 家族も 入れる（戦いの あ�
   world.placeSession(yui.s, 'overworld', KEEPER.x + 0.5, KEEPER.y + 14.5, 'up', true);
   await papa.settle();
   await yui.settle();
-  acceptTrial(P, 'hero');
-  addTrialUses(P, 'hero', 30);
   choices(papa, [0]);
   papa.send({ t: 'interact', kind: 'npc', id: 'trial_keeper' });
   for (let i = 0; i < 400 && !world.battles.size; i++) {
@@ -615,7 +589,8 @@ test('古い セーブ: 試練の 項目が ない・へんな 数でも 読め�
   c.jobs.maou = { lv: 30, b: 1, tr: 'x' };
   c.jobs.nika = { lv: 22, b: 1, tr: 2 };
   repairChar(c, 'h1');
-  assert.deepEqual(c.jobs.hero, { lv: 10, b: 247, tq: 1, tn: 30 });
+  assert.deepEqual(c.jobs.hero, { lv: 10, b: 247 }, '第118回 K6: 修行の とちゅう（tq・tn）は すてる');
+  assert.ok(trialState(c, 'hero').canTake, '修行が すんだ あつかい（すぐ 戦える）');
   assert.deepEqual(c.jobs.warrior, { lv: 10, b: 999 }, '基本職は Lv10 まで・試練の 項目は ない');
   assert.deepEqual(c.jobs.daikenja, { lv: 13, b: 999, tr: 1 }, 'Lv10 より 上なら 一の試練は 越えた ことに');
   assert.deepEqual(c.jobs.god_hand, { lv: 10, b: 99 }, '受けられない 試練は けす');
@@ -640,10 +615,11 @@ test('古い セーブ: 試練の 項目が ない・へんな 数でも 読め�
   assert.equal(repairTrialInfo('hero', null), null);
 });
 
-test('合わせる: クリアした 試練は 多い ほう・修行は 多い ほう・レベルは 上限まで（一人で遊ぶサイトと 家族サーバー）', () => {
+test('合わせる: クリアした 試練は 多い ほう・レベルは 上限まで（一人で遊ぶサイトと 家族サーバー）', () => {
   assert.deepEqual(mergeTrialInfo('hero', { tr: 1 }, { tq: 1, tn: 20 }), { tr: 1 }, 'クリアした ほうが 勝つ');
-  assert.deepEqual(mergeTrialInfo('hero', { tq: 1, tn: 12 }, { tq: 1, tn: 20 }), { tq: 1, tn: 20 });
-  assert.deepEqual(mergeTrialInfo('hero', { tq: 1, tn: 12 }, {}), { tq: 1, tn: 12 });
+  // 第118回 K6: 修行の とちゅう（tq・tn）は 合わせない
+  assert.deepEqual(mergeTrialInfo('hero', { tq: 1, tn: 12 }, { tq: 1, tn: 20 }), {});
+  assert.deepEqual(mergeTrialInfo('hero', { tq: 1, tn: 12 }, {}), {});
   assert.deepEqual(mergeTrialInfo('warrior', { tr: 1 }, {}), {});
   const base = heroChar(10);
   base.lastPlayed = 1;
