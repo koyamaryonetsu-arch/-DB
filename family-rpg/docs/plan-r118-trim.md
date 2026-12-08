@@ -362,3 +362,23 @@ R2 の M5 で、家族で いっしょ（マルチ）の 時も リーダーの 
 - 新しい テスト: `test/battle-cursor-r119.test.js`（にせの DOM で 本物の BattleScene の openCommand・abilityMenu を 動かす。
   次の 番・★と ほかの技・次の 戦い・キャラごと・使わない・MP 0・タブが 消えた・こわれた 記おく・きまりの 関数・
   もうすぐの きまりが メニューと 同じ・黄色の 行と 説明の 1行・CSS）。
+
+## R9の 実装メモ（作戦の「使う技を選ぶ」の 職業で見るを なくした）
+
+家族の 答え（2026-12-08）: 作戦の「使う技を選ぶ」の 画面の「種類で見る・職業で見る」の 切りかえの「職業で見る」を なくす（種類ごとの 一覧 だけ）。R6（呪文・技の 画面）と 同じ やり方に そろえた。
+
+- client/ui/menu.js の skillOffView: 上の 見方の ボタン（.off-viewbtn）・Y の 切りかえ（onY）・setView・ヒントの「Yで見方」「見方のボタン」を けした。
+  上の タブは いつも「全て」と 種類ごと（呪文・回復 など。learnedKindTabs）。L・R・左右・Q・E・タップ で タブを かえるのは そのまま。
+  ヒントは「コントローラー：L・Rでタブ・左右で1画面」「タブのボタンをタップ」「◀ ▶（左右）でタブを切り替え」。
+- 全部使う／全部使わない・種類を選んで切り替える・このタブを全部使う／使わない・1つずつ は そのまま。
+- 記録（FieldMenu の this.offState。メニューの 中で おぼえる 物）: 前の view が のこって いたら すてる。タブが 職業の タブ（job:…）なら「全て」に（種類で見る に）。種類の タブは のこる。
+- 見方の しくみは もう どこでも 使わない ので、shared/skill-view.js の learnedJobTabs・LEARN_VIEWS を けした（のこりは learnedKindTabs・LEARN_SECS・pickLearnTab・nextLearnTab）。
+  r111-css.js の .off-viewbtn の CSS も けした。menu-view.js・kanji-check.mjs の コメントも 合わせた。
+- 戦いの 画面・news.js は さわって いない。
+
+### テスト
+- test/menu-r119.test.js に 2つ 足した: 作戦の 使う技を選ぶ に 見方の 字・ボタンが ない・タブは 全て と 種類ごと・Y で かわらない・L・R で となりの 種類（このタブ も 出る）・ヒントの 文／
+  前の 記録（view: 'job'・tab: 'job:mage'）は 種類で見る の「全て」に・種類の タブ（spell:heal）は のこる。文字の チェックに skill-view.js も。
+- 合わせて 直した: tactics-r111（見方の 行 → タブは [every, ...kindTabs]・onY が ない）・skill-menu-r71（LEARN_VIEWS・learnedJobTabs が ない。
+  前の「職業で見る」の テストは「いくつもの 職業の 技・ひらめきも 種類ごとの タブの どこかに 出る」に 直した）。
+- ブラウザ（Playwright・PC 1280x800・スマホ 390x844）: 作戦 → 自分 → 使う技を選ぶ。見方の ボタン・字 なし、タブは 全て＋種類 11こ、Y で かわらない、E・タップで となりの タブ。エラー 0。

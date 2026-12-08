@@ -213,19 +213,20 @@ test('全部使う・全部使わない: 今 見えて いる タブの 技（�
   bot.send({ t: 'menu', action: 'autoSkill', key: 'self', op: 'offMany', ids: 'x' });
   assert.equal(lastRes(bot).ok, false);
   // メニューの 画面（追加の 注文）: 2つの 段 … ① 全部の技（全部使う・全部使わない）② 種類ごと（種類を えらんで・このタブ）。
-  //   見方は 種類で見る・職業で見る（職業で見る の 時も 種類を えらべる）。タブの 名前を 右に 出す
+  //   タブの 名前を 右に 出す。第119回 R9: 見方（種類で見る・職業で見る）は なくした（タブは いつも 全て と 種類ごと）
   const m = src('js/client/ui/menu.js');
   const view = m.slice(m.indexOf('  skillOffView(key'), m.indexOf('  // ───── クエスト ─────'));
   const order = ["label: '全部の技'", "value: '__allOn'", "value: '__allOff'", "label: '種類ごと'", "value: '__kind'", "value: '__tabOn'", "value: '__tabOff'", 'label: `1つずつ（${cur.label}）`'].map((w) => view.indexOf(w));
   assert.ok(order.every((x, i) => x > 0 && (i === 0 || x > order[i - 1])), `じゅん ${order}`);
   assert.match(view, /right: cur\.label, cls: 'off-all off-tab'/);
   assert.match(view, /learnedKindTabs\(ids, \{ abs, job: c\.job \}\)/);
-  assert.match(view, /stt\.view === 'job' \? learnedJobTabs\(c, ids\) : kindTabs/);
-  assert.match(view, /\.\.\.kindTabs\.map\(\(t\) => \(\{ label: t\.label, value: t\.key, right: tally\(t\.ids\) \}\)\)/, '種類の 一覧は 見方に よらない');
+  assert.match(view, /const tabs = \[every, \.\.\.kindTabs\];/);
+  assert.doesNotMatch(view, /learnedJobTabs|LEARN_VIEWS|stt\.view ===/);
+  assert.match(view, /\.\.\.kindTabs\.map\(\(t\) => \(\{ label: t\.label, value: t\.key, right: tally\(t\.ids\) \}\)\)/, '種類の 一覧は 今の タブに よらない');
   assert.match(view, /op: on \? 'onMany' : 'offMany', ids: list/);
   assert.match(view, /onSide: goTab,/);
   assert.match(view, /onTab: goTab,/);
-  assert.match(view, /onY: \(\) => setView/);
+  assert.doesNotMatch(view, /onY: \(\) => setView/, 'Y の 見方の 切りかえは ない');
   assert.match(view, /role: 'tab'/);
 });
 

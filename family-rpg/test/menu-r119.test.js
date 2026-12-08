@@ -1,6 +1,7 @@
 // 第119回 R6: 家族の 声（2026-12-08）
 //   「メニュー表記が、さっぱりしすぎ」→ メインメニューを 第118回 M1 の 9こ から 前の 19こに もどした
 //   「職業と種類の切り分けが非常にやりづらい。職業はいらない」→ 呪文・技の 画面の「職業で見る」を なくした（種類ごとの 一覧 だけ）
+// 第119回 R9（家族の 答え 2026-12-08）: 作戦の「使う技を選ぶ」の 画面の「職業で見る」も なくした（種類ごとの 一覧 だけ）
 // docs/plan-r118-trim.md の「R6の 実装メモ」。メニューは にせの DOM で うごかす
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -261,8 +262,82 @@ test('前に「職業で見る」を えらんで いた 機械は 種類で見�
   assert.deepEqual(fm.learnPref(), {});
 });
 
+// ───── 第119回 R9: 作戦の「使う技を選ぶ」 ─────
+// 作戦 → 自分 → 使う技を選ぶ の 画面を 開く
+async function openOffView(fm, g) {
+  fm.select('tactics');
+  assert.ok(!fm.menu.active, '作戦の 画面');
+  g.input.emit('a'); // 自分（オートのとき）
+  await tick();
+  g.input.emit('down'); // 使う技を選ぶ
+  g.input.emit('a');
+  await tick();
+  const box = fm.main.children.find((e) => hasCls(e, 'off-view'));
+  assert.ok(box, '使う技を選ぶ の 画面');
+  return box;
+}
+const tabTexts = (box) => all(box).filter((e) => e.attrs.role === 'tab').map((e) => e.textContent);
+
+test('作戦の 使う技を選ぶ: 「職業で見る」は ない。上の タブは 全て と 種類ごと（呪文・回復 など）だけ・Y でも かわらない', async () => {
+  const me = hero();
+  const g = fakeGame(me);
+  const fm = new FieldMenu(g);
+  g.menu = fm;
+  fm.open();
+  const box = await openOffView(fm, g);
+  const ts = texts(box).join('\n');
+  assert.ok(!/職業で見る|種類で見る|見方/.test(ts), '見方の 字（ボタン・ヒント）は 出さない');
+  assert.ok(!all(box).some((e) => hasCls(e, 'off-viewbtn')), '見方の ボタンは ない');
+  const tabs = tabTexts(box);
+  assert.equal(tabs[0], '全て');
+  assert.ok(tabs.length > 3, tabs.join(','));
+  assert.ok(tabs.slice(1).every((t) => /^(呪文|特技)・/.test(t)), `種類ごとの タブ だけ: ${tabs.join(',')}`);
+  // 全部使う／全部使わない・種類ごと は そのまま
+  const vals = fm.sub.items.map((x) => x.value);
+  for (const v of ['__allOn', '__allOff', '__kind']) assert.ok(vals.includes(v), v);
+  // Y を おしても 見方は かわらない（つくりなおさない）
+  g.input.emit('y');
+  const box2 = fm.main.children.find((e) => hasCls(e, 'off-view'));
+  assert.deepEqual(tabTexts(box2), tabs);
+  assert.deepEqual(fm.offState.auto, { tab: 'every' }, '見方は おぼえない');
+  // L・R（タブ）で となりの 種類へ。このタブ も 出る
+  fm.sub.onTab(1);
+  const box3 = fm.main.children.find((e) => hasCls(e, 'off-view'));
+  assert.equal(fm.offState.auto.tab.split(':').length, 2);
+  assert.ok(fm.sub.items.some((x) => x.value === '__tabOn') && fm.sub.items.some((x) => x.value === '__tabOff'), 'このタブを…');
+  assert.equal(all(box3).find((e) => e.attrs.role === 'tab' && hasCls(e, 'sel'))?.textContent, tabs[1]);
+  fm.close();
+  // ヒントの 文（コントローラー・タッチ・キーボード）にも 見方は ない
+  const m = src('public/js/client/ui/menu.js');
+  const view = m.slice(m.indexOf('  skillOffView(key'), m.indexOf('  // ───── クエスト ─────'));
+  const code = view.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
+  assert.ok(!/職業で見る|種類で見る|見方|learnedJobTabs|LEARN_VIEWS|onY:|setView/.test(code));
+  assert.match(code, /'コントローラー：L・Rでタブ・左右で1画面' : g\.input\.touch \? 'タブのボタンをタップ' : '◀ ▶（左右）でタブを切り替え'/);
+});
+
+test('作戦の 使う技を選ぶ: 前に「職業で見る」を えらんで いた 人は 種類で見る に（見方と 職業の タブは すてる。種類の タブは のこる）', async () => {
+  const me = hero();
+  const g = fakeGame(me);
+  const fm = new FieldMenu(g);
+  g.menu = fm;
+  fm.offState = { auto: { view: 'job', tab: 'job:mage' } };
+  fm.open();
+  let box = await openOffView(fm, g);
+  assert.deepEqual(fm.offState.auto, { tab: 'every' });
+  assert.ok(!/職業で見る/.test(texts(box).join('\n')));
+  assert.ok(tabTexts(box).slice(1).every((t) => /^(呪文|特技)・/.test(t)));
+  fm.close();
+  // 種類で見る の 時の タブは そのまま
+  fm.offState = { auto: { view: 'kind', tab: 'spell:heal' } };
+  fm.open();
+  box = await openOffView(fm, g);
+  assert.deepEqual(fm.offState.auto, { tab: 'spell:heal' });
+  assert.equal(all(box).find((e) => e.attrs.role === 'tab' && hasCls(e, 'sel'))?.textContent, '呪文・回復');
+  fm.close();
+});
+
 test('画面の 文字（使えない 漢字・文の 中の 空白）', () => {
-  for (const f of ['public/js/client/ui/menu.js', 'public/js/client/ui/r107-css.js', 'public/js/client/ui/family-board.js', 'public/js/client/ui/vehicles.js']) {
+  for (const f of ['public/js/client/ui/menu.js', 'public/js/client/ui/r107-css.js', 'public/js/client/ui/family-board.js', 'public/js/client/ui/vehicles.js', 'public/js/shared/skill-view.js']) {
     const p = new URL(`../${f}`, import.meta.url).pathname;
     assert.deepEqual(checkFile(p).filter((x) => x.kind !== 'kana'), [], f);
   }

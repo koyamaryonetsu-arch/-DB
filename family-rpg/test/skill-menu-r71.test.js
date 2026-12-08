@@ -4,13 +4,15 @@
 //   C. 「オートで使う技」（autoOff）と「命令で出す技」（cmdOff）を 分けた。前の autoOff は cmdOff に うつす
 //   D. メニューの 合体技の 名前は ふつうの 技と おなじ 大きさ
 //   E. 覚えた技: 2列の わく・種類で見る／職業で見る・L・R で タブ・Y で 見方。えらんだ あとも カーソルは おなじ 技
+//      （第119回 R6・R9 で「職業で見る」は 呪文・技・作戦の 画面から なくし、learnedJobTabs・LEARN_VIEWS も けした。種類ごとの タブ だけ）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { JOB_MAX_LEVEL } from '../public/js/shared/data/jobs.js';
 import { cmdOffList, migrateCmdOff, migrateCmdOffAll, fixCmdOff, sameNameOff, toggleOffList } from '../public/js/shared/cmd-off.js';
-import { learnedKindTabs, learnedJobTabs, pickLearnTab, nextLearnTab, LEARN_VIEWS } from '../public/js/shared/skill-view.js';
+import * as skillView from '../public/js/shared/skill-view.js';
+const { learnedKindTabs, pickLearnTab, nextLearnTab } = skillView;
 import { favSection, sortByStdPower } from '../public/js/shared/skill-sort.js';
 import { Battle, allyFromCharacter, pub } from '../public/js/shared/battle.js';
 import { decideAlly } from '../public/js/shared/ai.js';
@@ -280,10 +282,14 @@ test('覚えた技（種類で見る）: 呪文 → 特技、中は 戦いと �
   assert.equal(pickLearnTab(tabs, null), tabs[0]);
   assert.equal(nextLearnTab(tabs, tabs[0].key, -1), tabs[tabs.length - 1]);
   assert.equal(nextLearnTab(tabs, tabs[0].key, 1), tabs[1]);
-  assert.deepEqual(Object.values(LEARN_VIEWS), ['種類で見る', '職業で見る']);
+  // 第119回 R9: 見方の 名前（種類で見る・職業で見る）は もう ない
+  assert.equal(skillView.LEARN_VIEWS, undefined);
 });
 
-test('覚えた技（職業で見る）: 今の 職業が 先・あとは 職業の じゅん・ひらめきは「そのほか」。1つの 技は 1つの タブ', () => {
+// 第119回 R9（家族の 答え「職業で見る を なくす」）: 作戦の 画面からも なくし、learnedJobTabs は けした。
+//   いくつもの 職業で 覚えた 技・ひらめきも、種類ごとの タブの どこかに 出る（前は 職業で見る の 職業の タブ・「そのほか」に 出た）
+test('覚えた技（職業で見る は ない）: いくつもの 職業の 技・ひらめきも 種類ごとの タブの どこかに。弱い じゅん', () => {
+  assert.equal(skillView.learnedJobTabs, undefined, 'learnedJobTabs は けした');
   const c = newCharacter({ id: 'p', name: 'テスト', look: {}, job: 'warrior' });
   gainExp(c, expForLevel(40) - c.exp);
   c.jobs.mage = { lv: JOB_MAX_LEVEL, b: 999 };
@@ -292,18 +298,13 @@ test('覚えた技（職業で見る）: 今の 職業が 先・あとは 職業
   const hira = Object.keys(ABILITIES).find((id) => ABILITIES[id].hirameki && !learnedAbilities(c).includes(id));
   c.hirameki = [hira];
   const ids = learnedAbilities(c);
-  const tabs = learnedJobTabs(c, ids);
-  assert.equal(tabs[0].id, 'warrior', '今の 職業が 先');
-  assert.equal(tabs[tabs.length - 1].id, 'other');
-  assert.ok(tabs[tabs.length - 1].ids.includes(hira));
-  assert.ok(tabs.some((t) => t.id === 'mage') && tabs.some((t) => t.id === 'priest'));
-  const flat = tabs.flatMap((t) => t.ids);
-  assert.equal(flat.length, new Set(flat).size, 'かさならない');
-  assert.deepEqual([...flat].sort(), [...ids].sort());
+  assert.ok(ids.includes(hira));
+  const abs = (id) => abilityFor(id, c);
+  const tabs = learnedKindTabs(ids, { abs, job: c.job });
+  assert.ok(!tabs.some((t) => String(t.key).startsWith('job:') && t.id !== 'job'), '職業の タブ（job:mage など）は ない');
+  const flat = new Set(tabs.filter((t) => t.id !== 'job').flatMap((t) => t.ids));
+  assert.deepEqual([...flat].sort(), [...ids].sort(), 'ぜんぶの 技（ひらめきも）が どこかに');
   for (const t of tabs) assert.deepEqual(t.ids, sortByStdPower(t.ids));
-  // 魔物は「そのほか」だけ
-  const mon = learnedJobTabs({ species: 'slime' }, ['mera']);
-  assert.deepEqual(mon.map((t) => t.id), ['other']);
 });
 
 // 第119回 R6（家族の 声「職業はいらない」）: 呪文・技の 画面の 見方（職業で見る）と Y の 切りかえは なくした（種類で見る だけ）
