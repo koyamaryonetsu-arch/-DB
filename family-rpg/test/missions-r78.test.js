@@ -421,9 +421,8 @@ test('ネタバレ: 一緒に 倒した ボスは、見て いる キャラが �
 
 test('画面: メニューの 入口・文字の決まり・しおりと おなじ 大きさの 窓', () => {
   const menu = fs.readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
-  // 第118回 M1: 入口は メニューの「冒険」の 中（MENU_GROUPS）。見本は 一覧の 下（previewNode）
-  assert.ok(menu.includes("{ label: '家族ミッション', value: 'mission', note:"));
-  assert.ok(menu.includes("case 'mission': box.append(missionsPreview(this))"));
+  assert.ok(menu.includes("{ label: '家族ミッション', value: 'mission' }"));
+  assert.ok(menu.includes("case 'mission': this.main.append(missionsPreview(this))"));
   assert.ok(menu.includes('openMissions(this)'));
   const css = fs.readFileSync(new URL('../public/js/client/ui/r78-mission-css.js', import.meta.url), 'utf8');
   assert.ok(css.includes('overflow-x: hidden'));

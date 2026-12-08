@@ -306,12 +306,14 @@ test('覚えた技（職業で見る）: 今の 職業が 先・あとは 職業
   assert.deepEqual(mon.map((t) => t.id), ['other']);
 });
 
-test('覚えた技（画面）: 2列の わく・L・R で タブ・Y で 見方・選んだ あとも カーソルは おなじ 技（つくりなおしは reSkills）', () => {
+// 第119回 R6（家族の 声「職業はいらない」）: 呪文・技の 画面の 見方（職業で見る）と Y の 切りかえは なくした（種類で見る だけ）
+test('覚えた技（画面）: 2列の わく・L・R で タブ・見方の 切りかえは ない・選んだ あとも カーソルは おなじ 技（つくりなおしは reSkills）', () => {
   const m = src('js/client/ui/menu.js');
   const sk = m.slice(m.indexOf('  skillsView(active, who'), m.indexOf('  sendFavOrder('));
   assert.match(sk, /m\.root\.classList\.add\('fav-grid', 'learn-grid'\)/);
   assert.match(sk, /onLR: \(d\) => goTab\(nextLearnTab\(tabs, cur\.key, d\)\)/);
-  assert.match(sk, /onY: \(\) => setView\(view === 'job' \? 'kind' : 'job'\)/);
+  assert.doesNotMatch(sk, /onY: \(\) => setView|learnedJobTabs|LEARN_VIEWS/);
+  assert.match(sk, /const view = 'kind';/);
   assert.match(sk, /localStorage|learnPref\(\)/);
   // カーソル: おぼえた 技から はじめる
   assert.match(sk, /this\.skFocus = \{ who, mode, id: it\.value \}/);
@@ -324,4 +326,6 @@ test('覚えた技（画面）: 2列の わく・L・R で タブ・Y で 見方
   const lp = m.slice(m.indexOf('  learnPref() {'), m.indexOf('  sendFavOrder('));
   assert.match(lp, /try \{/);
   assert.match(lp, /kizuna_learnview/);
+  // 前に「職業で見る」を おぼえて いた 機械は、読んだ 時に view を すてる（種類で見る に）
+  assert.match(lp, /delete v\.view;/);
 });

@@ -1,5 +1,5 @@
 // 第107回: 呪文・技の 画面の コントローラー操作と ひらめき技の 見せ方（docs/plan-r107-grid.md）
-//   1. L・R で 7つの タブ（覚えた技〈種類で見る〉→ 覚えた技〈職業で見る〉→ 回復 → 回復以外 → お気に入り → ひらめき → 合体技）
+//   1. L・R で 6つの タブ（覚えた技 → 回復 → 回復以外 → お気に入り → ひらめき → 合体技）。第119回 R6 で 覚えた技の 見方（職業で見る）を なくした（前は 7つ）
 //   2. 2れつ いじょうで スクロールする 表（覚えた技・お気に入り・戦いの 技えらび など）: 上下 … 同じ れつ・左右 … となり・
 //      左はしで 左 … 1画面 上・右はしで 右 … 1画面 下（同じ れつ。はしの 行で とまる）
 //   3. お気に入りを つかんで 動かす 時: 上下 … 上・下の 行と 入れかえ・左右 … となりと 入れかえ
@@ -100,9 +100,10 @@ function layout(m, { rowH = 30, view = 4, cols = 1 } = {}) {
 const inputVia = (via) => ({ via, push() {}, pop() {}, stack: [], pad: { on: via === 'pad' } });
 const rows = (n) => Array.from({ length: n }, (_, i) => ({ label: `行${i}`, value: i }));
 
-// ───────────── 1. L・R で 7つの タブ ─────────────
-test('呪文・技の 上の タブの じゅん: 覚えた技（種類）→ 覚えた技（職業）→ 回復 → 回復以外 → お気に入り → ひらめき → 合体技（簡単表示は 見方なしの 6つ）', () => {
-  assert.deepEqual(skillTopKeys(false), ['list:kind', 'list:job', 'heal', 'other', 'fav', 'combo', 'dual']);
+// ───────────── 1. L・R で 6つの タブ ─────────────
+// 第119回 R6（家族の 声「職業はいらない」）: 覚えた技の 見方（種類で見る・職業で見る）を なくした。くわしい・かんたん どちらも 6つ
+test('呪文・技の 上の タブの じゅん: 覚えた技 → 回復 → 回復以外 → お気に入り → ひらめき → 合体技（簡単表示も 同じ 6つ）', () => {
+  assert.deepEqual(skillTopKeys(false), ['list', 'heal', 'other', 'fav', 'combo', 'dual']);
   assert.deepEqual(skillTopKeys(true), ['list', 'heal', 'other', 'fav', 'combo', 'dual']);
 });
 
@@ -115,10 +116,7 @@ function fakeMenu(c, via = 'pad') {
   fm.views = [];
   fm.focusSub = (node) => { fm.node = node; fm.views.push(fm.topKey()); };
   fm.reSkills = () => fm.focusSub(fm.skillsView(true, 'self'));
-  fm.topKey = () => {
-    const v = fm.learnPref().view === 'job' ? 'job' : 'kind';
-    return fm.skillMode === 'list' ? `list:${v}` : fm.skillMode;
-  };
+  fm.topKey = () => fm.skillMode;
   return fm;
 }
 const heroChar = () => ({
@@ -127,79 +125,67 @@ const heroChar = () => ({
   skillUse: { daichi: 15, mera: 15, seiken: 10, hoimi: 3 }, hirameki: ['kaen_senpu'], favorites: [], equip: {}, seeds: {}, flags: {},
 });
 
-test('L・R（コントローラー）: 7つを じゅんに 回る（はしから 反対の はしへ）。見方は 覚えた技の タブの 中で 変わる', async () => {
+test('L・R（コントローラー）: 6つを じゅんに 回る（はしから 反対の はしへ）。覚えた技は 種類ごとの 一覧 だけ', async () => {
   await withDom(() => {
     const c = heroChar();
     const fm = fakeMenu(c);
     fm.skillMode = 'list';
     fm.focusSub(fm.skillsView(true, 'self'));
-    assert.equal(fm.views[0], 'list:kind');
-    for (let i = 0; i < 7; i++) fm.sub.nav('r');
-    assert.deepEqual(fm.views, ['list:kind', 'list:job', 'heal', 'other', 'fav', 'combo', 'dual', 'list:kind']);
+    assert.equal(fm.views[0], 'list');
+    for (let i = 0; i < 6; i++) fm.sub.nav('r');
+    assert.deepEqual(fm.views, ['list', 'heal', 'other', 'fav', 'combo', 'dual', 'list']);
     fm.sub.nav('l');
     assert.equal(fm.views.at(-1), 'dual', 'L … 1つ もどる（はしから 反対の はしへ）');
     fm.sub.nav('r');
-    fm.sub.nav('r');
-    assert.equal(fm.views.at(-1), 'list:job');
-    // 覚えた技（職業で見る）の 時は 下の 帯も 職業で見る
-    assert.equal(fm.node.querySelector('.lv-now').textContent, '職業で見る');
-    fm.sub.nav('l');
-    assert.equal(fm.views.at(-1), 'list:kind');
-    assert.equal(fm.node.querySelector('.lv-now').textContent, '種類で見る');
-    // L2・R2 は 今までどおり 種類（職業）の タブ（上の タブは かえない）
+    assert.equal(fm.views.at(-1), 'list');
+    // 見方の 名前（種類で見る・職業で見る）は 出さない。呪文・特技の ボタンと 種類の タブ
+    assert.equal(fm.node.querySelector('.lv-now'), null);
+    assert.deepEqual(fm.node.querySelectorAll('.lv-s').map((b) => b.textContent), ['呪文', '特技']);
+    // L2・R2 は 今までどおり 種類の タブ（上の タブは かえない）
     const before = fm.views.length;
     fm.sub.nav('r2');
-    assert.equal(fm.views.at(-1), 'list:kind');
+    assert.equal(fm.views.at(-1), 'list');
     assert.ok(fm.views.length > before, '種類の タブが 変わって つくりなおし');
-    // Y で 見方（今のまま）
+    // Y は もう 見方を かえない（つくりなおさない）
+    const n = fm.views.length;
     fm.sub.nav('y');
-    assert.equal(fm.views.at(-1), 'list:job');
+    assert.equal(fm.views.length, n);
   });
 });
 
-test('上の タブ: 「覚えた技」の 中に 見方の 2つ（種類・職業）。タップ・クリックでも 7つを 選べる', async () => {
+test('上の タブ: 6つの ボタン（覚えた技の 中に 見方の ボタンは ない）。タップ・クリックでも 選べる', async () => {
   await withDom(() => {
     const c = heroChar();
     const fm = fakeMenu(c, 'touch');
     fm.skillMode = 'heal';
     fm.focusSub(fm.skillsView(true, 'self'));
     const head = () => fm.node.querySelector('.sk-head');
-    const group = head().querySelector('.sk-learn-tab');
-    assert.ok(group, '覚えた技の タブの まとまり');
-    assert.equal(group.getAttribute('role'), 'group');
-    const vs = group.querySelectorAll('.slt-v');
-    assert.deepEqual(vs.map((b) => b.textContent), ['種類', '職業']);
-    assert.ok(!group.classList.contains('sel'), '回復の 時は 覚えた技は 選んで いない');
-    vs[1].click();
-    assert.equal(fm.views.at(-1), 'list:job', '「職業」を おすと 覚えた技（職業で見る）');
-    const g2 = head().querySelector('.sk-learn-tab');
-    assert.ok(g2.classList.contains('sel'));
-    assert.deepEqual(g2.querySelectorAll('.slt-v').map((b) => b.classList.contains('sel')), [false, true]);
-    g2.querySelectorAll('.slt-v')[0].click();
-    assert.equal(fm.views.at(-1), 'list:kind');
-    // ほかの タブ（6つの ボタン と 1つの まとまり ＝ 7つ）
+    assert.equal(head().querySelector('.sk-learn-tab'), null, '見方の まとまりは ない');
+    assert.equal(head().querySelectorAll('.slt-v').length, 0);
     const tops = [...head().children[0].children];
-    assert.equal(tops.length, 6);
-    assert.equal(vs.length + tops.filter((b) => !b.classList.contains('sk-learn-tab')).length, 7, '見方の 2つ＋ほかの 5つ');
-    tops.find((b) => b.textContent === 'ひらめき').click();
+    assert.deepEqual(tops.map((b) => b.textContent), ['覚えた技', '回復', '回復以外', 'お気に入り', 'ひらめき', '合体技']);
+    tops[0].click();
+    assert.equal(fm.views.at(-1), 'list');
+    const t2 = [...head().children[0].children];
+    assert.ok(t2[0].classList.contains('sel'));
+    t2.find((b) => b.textContent === 'ひらめき').click();
     assert.equal(fm.views.at(-1), 'combo');
-    // 見方の ボタンは 上の タブへ うつした（下の 帯は 今の 見方の 名前だけ）
     fm.skillMode = 'list';
     fm.focusSub(fm.skillsView(true, 'self'));
     assert.equal(fm.node.querySelectorAll('.lv-v').length, 0);
   });
 });
 
-test('キーボード: ◀ ▶（左右の はし）の 上の タブも 同じ 7つ・Q・E は 今までどおり 種類', async () => {
+test('キーボード: ◀ ▶（左右の はし）の 上の タブも 同じ 6つ・Q・E は 今までどおり 種類', async () => {
   await withDom(() => {
     const c = heroChar();
     const fm = fakeMenu(c, 'key');
     fm.skillMode = 'heal';
     fm.focusSub(fm.skillsView(true, 'self'));
     fm.sub.nav('left');
-    assert.equal(fm.views.at(-1), 'list:job', '回復の 左は 覚えた技（職業で見る）');
+    assert.equal(fm.views.at(-1), 'list', '回復の 左は 覚えた技');
     fm.sub.nav('l');
-    assert.equal(fm.views.at(-1), 'list:job', 'Q（L）は 種類（職業）の タブ（上の タブは かえない）');
+    assert.equal(fm.views.at(-1), 'list', 'Q（L）は 種類の タブ（上の タブは かえない）');
   });
 });
 
@@ -211,7 +197,7 @@ test('簡単表示: 見方の タブは 出さない（6つ）', async () => {
     fm.focusSub(fm.skillsView(true, 'self'));
     assert.equal(fm.node.querySelector('.sk-learn-tab'), null);
     for (let i = 0; i < 6; i++) fm.sub.nav('r');
-    assert.deepEqual(fm.views, ['list:kind', 'heal', 'other', 'fav', 'combo', 'dual', 'list:kind']);
+    assert.deepEqual(fm.views, ['list', 'heal', 'other', 'fav', 'combo', 'dual', 'list']);
   });
 });
 
@@ -432,10 +418,12 @@ test('ひらめきの タブ（画面）: 色の 見方の 1行・行の クラ�
 });
 
 // ───────────── ヒント・文字 ─────────────
-test('ヒント: 呪文・技の L・R に 見方も・2れつの 表は 左右で となり（はしで 1画面）', () => {
+test('ヒント: 呪文・技の L・R は 上の タブ（第119回 R6: 見方は なくした）・2れつの 表は 左右で となり（はしで 1画面）', () => {
   const m = src('js/client/ui/menu.js');
   assert.match(m, /const PAD_GRID_HINT = '左右でとなり（はしで1画面）';/);
-  assert.match(m, /text: `コントローラー：L・Rで上のタブと見方・L2・R2で種類・Yで見方・\$\{PAD_GRID_HINT\}`/);
+  assert.match(m, /text: `コントローラー：L・Rで上のタブ・L2・R2で種類・\$\{PAD_GRID_HINT\}`/);
+  const sk = m.slice(m.indexOf('  skillsView('), m.indexOf('  stickInfo(box, info) {'));
+  assert.ok(sk.length > 1000 && !/Yで見方|と見方/.test(sk), '呪文・技の 画面に 見方の ヒントは 出さない');
   assert.match(m, /`コントローラー：L・Rでタブ・\$\{mode === 'fav' \? PAD_GRID_HINT : '左右で1画面'\}`/);
   assert.match(m, /`今の職業の技が先（強い技が上）・L・Rで上のタブ・\$\{PAD_GRID_HINT\}`/);
   const b = src('js/client/ui/skillinfo.js');

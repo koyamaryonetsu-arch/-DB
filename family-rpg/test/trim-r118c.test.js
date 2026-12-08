@@ -1,5 +1,5 @@
 // 第118回 R3（メニュー）: docs/plan-r118-trim.md の M1・M9・K8・K6（R3の 実装メモ）
-//   M1 … メインメニュー 19こ → 9こ（冒険・設定 の 中に 前の 項目。中の 画面は そのまま。●は 冒険・設定 にも 中にも）
+//   M1 … メインメニュー 19こ → 9こ。第119回 R6（家族の 声「メニュー表記が、さっぱりしすぎ」）で 前の 19この 形に もどした。下の M1 の テストは もどした 形を 見る
 //   M9 … 星の神殿の 転職の 一覧を 段ごとに たたむ（shared/job-tier-view.js）
 //   K8 … 装備の「（ランク7）」を 画面から 消して ★だけ（client/ui/info.js の rankText）
 //   K6 … 職業の 試練の「修行（技を 30回・60回 使う）」の 段を なくす（shared/data/job-trials.js）
@@ -80,7 +80,7 @@ const texts = (e) => [e.textContent, ...(e.children || []).flatMap((k) => (k ins
 const src = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
 const { ListMenu } = await import('../public/js/client/ui/dom.js');
-const { FieldMenu, MAIN, MENU_GROUPS, menuGroupOf } = await import('../public/js/client/ui/menu.js');
+const { FieldMenu, MAIN, skillTopKeys } = await import('../public/js/client/ui/menu.js');
 const { newCharacter } = await import('../public/js/shared/stats.js');
 const { JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER, PHANTOM_LIVE, jobBattlesForLevel } = await import('../public/js/shared/data/jobs.js');
 const { KIZUNA_IDS } = await import('../public/js/shared/data/kizuna.js');
@@ -131,102 +131,61 @@ function hero() {
 const items = (lm) => lm.items.filter((x) => !x.header);
 const labels = (lm) => items(lm).map((x) => x.label);
 
-// ───────────── M1 ─────────────
-test('M1: メインメニューは 9こ（話す・呪文と技・道具・装備・強さ・作戦・仲間・冒険・設定）。冒険・設定の 中みも 決まった じゅん', () => {
-  assert.deepEqual(MAIN.map((x) => x.label), ['話す', '呪文と技', '道具', '装備', '強さ', '作戦', '仲間', '冒険', '設定']);
-  assert.deepEqual(MENU_GROUPS.adventure.map((x) => x.label), ['マップ', 'クエスト', '冒険のしおり', '困っている人', '家族ミッション', '図鑑', '幻の書']);
-  assert.deepEqual(MENU_GROUPS.system.map((x) => x.label), ['ゲームの設定', 'お知らせ', '家族の掲示板', '終わる']);
-  for (const list of Object.values(MENU_GROUPS)) for (const it of list) assert.ok(it.note, `${it.label}: 見本の ひとこと`);
-});
-
-test('M1: 前の メインメニューの 19この 項目は 全部 どこかに ある（抜けが ない）。行き先の 表も docs に ある', () => {
+// ───────────── M1（第119回 R6 で 前の 19この 形に もどした）─────────────
+test('M1（R6で もどした）: メインメニューは 前の 19こ（同じ 名前・同じ ならび）。冒険・設定の 中の 一覧は ない', () => {
+  assert.deepEqual(MAIN.map((x) => [x.label, x.value]), OLD_MAIN);
   const m = src('public/js/client/ui/menu.js');
-  const doc = src('docs/plan-r118-trim.md');
-  const memo = doc.slice(doc.indexOf('R3の 実装メモ'));
-  assert.ok(memo.length > 100, 'docs の R3の 実装メモ');
-  const where = {};
-  for (const [label, v] of OLD_MAIN) {
-    if (MAIN.some((x) => x.value === v)) where[v] = 'main';
-    else if (menuGroupOf(v)) where[v] = menuGroupOf(v);
-    else if (v === 'fullheal') where[v] = m.includes("const FULLHEAL = '__fullheal';") && m.includes('if (it.value === FULLHEAL) return doFull();') ? 'skills' : '';
-    else if (v === 'vehicle') where[v] = m.includes("['veh', '乗り物']") && m.includes('vehicleMenuView(this, true, { onSide: sideTab, onTab: sideTab })') ? 'items' : '';
-    assert.ok(where[v], `${label}（${v}）の 行き先`);
-    // 表に 前の 名前が ある
-    assert.ok(memo.includes(`| ${label} |`), `docs の 表に ${label}`);
-  }
-  assert.deepEqual(Object.values(where).filter((x) => x === 'main').length, 7);
-  // 困っている人は 新しい 入口（前は クエストの 中）
-  assert.equal(menuGroupOf('ask'), 'adventure');
+  for (const gone of ['MENU_GROUPS', 'groupView(', 'groupSelect(', "value: 'adventure'", "value: 'system'", "['veh', '乗り物']", '__fullheal']) assert.ok(!m.includes(gone), gone);
+  assert.ok(!m.includes("import './r118-css.js'"), 'メニューは r118-css.js を 読まない（神殿の 段の CSS は services.js）');
 });
 
-test('M1: 冒険を 選ぶ → 中の 一覧（上下・A で 入る・B で もどる）。図鑑 → B で 冒険の 一覧に もどる（カーソルも 図鑑）', async () => {
+test('M1（R6で もどした）: docs の 表の M1 の 行に「家族の 声で もどした」・R6の 実装メモ', () => {
+  const doc = src('docs/plan-r118-trim.md');
+  assert.match(doc, /\| M1 [^\n]*家族の 声で もどした（2026-12-08）/);
+  assert.ok(doc.includes('R6の 実装メモ（M1 を もどした・職業で見るを なくした）'));
+});
+
+test('M1（R6で もどした）: 図鑑を 選ぶ（上下・A）→ B で メインメニューに もどる（カーソルも 図鑑）', async () => {
   const me = hero();
   const g = fakeGame(me);
   const fm = new FieldMenu(g);
   g.menu = fm;
   fm.open();
-  assert.deepEqual(labels(fm.menu), MAIN.map((x) => x.label));
-  // 冒険 へ（下へ 7つ・A）
-  for (let i = 0; i < 7; i++) g.input.emit('down');
-  assert.equal(fm.current, 'adventure');
-  assert.ok(texts(fm.main).some((t) => t.includes('冒険のしおり')), '右の 見本に 中の 項目');
+  assert.deepEqual(labels(fm.menu), OLD_MAIN.map(([l]) => l));
+  // 図鑑 へ（下へ 9つ・A）
+  for (let i = 0; i < 9; i++) g.input.emit('down');
+  assert.equal(fm.current, 'zukan');
   g.input.emit('a');
-  assert.equal(fm.sub, fm.grpMenu);
-  assert.deepEqual(labels(fm.sub), MENU_GROUPS.adventure.map((x) => x.label));
-  assert.equal(fm.titleText.textContent, '冒険');
-  // 下の 見本は カーソルの 項目（マップ → クエスト）
-  assert.ok(texts(fm.main).some((t) => t.includes('探検した場所の地図')));
-  g.input.emit('down');
-  assert.ok(texts(fm.main).some((t) => t.includes('今の目標')), 'クエストの 見本');
-  // 図鑑（下へ 4つ）→ A
-  for (let i = 0; i < 4; i++) g.input.emit('down');
-  assert.equal(fm.sub.current.value, 'zukan');
-  g.input.emit('a');
-  assert.notEqual(fm.sub, fm.grpMenu, '図鑑の 画面');
-  assert.equal(fm.titleText.textContent, '冒険・図鑑');
-  // B → 冒険の 一覧（カーソルは 図鑑）
-  g.input.emit('b');
-  assert.equal(fm.sub, fm.grpMenu);
-  assert.equal(fm.sub.current.value, 'zukan');
-  assert.equal(fm.titleText.textContent, '冒険');
-  // B → メインメニュー（冒険）
+  assert.ok(!fm.menu.active, '図鑑の 画面');
+  assert.equal(fm.titleText.textContent, '図鑑');
   g.input.emit('b');
   assert.ok(fm.menu.active);
-  assert.equal(fm.menu.current.value, 'adventure');
+  assert.equal(fm.menu.current.value, 'zukan');
   fm.close();
 });
 
-test('M1: 設定 → ゲームの設定・お知らせ（読むと ● が 消える）・終わる（はい で タイトルへ）。タッチでも 1回で 入る', async () => {
+test('M1（R6で もどした）: お知らせの ●は メインメニューの「お知らせ」に（読むと 消える）・設定・終わる（はい で タイトルへ）。タッチでも 1回で 入る', async () => {
   const me = hero();
   const g = fakeGame(me);
   g.input.touch = true;
   const fm = new FieldMenu(g);
   g.menu = fm;
   fm.open();
-  // まだ 読んで いない お知らせ → 設定 に ●（中の お知らせ にも）
-  const sysRow = () => fm.menu.items.find((x) => x.value === 'system');
-  assert.ok(NEWS.length && /has-new/.test(sysRow().cls || ''), '設定に ●');
-  assert.ok(!/has-new/.test(fm.menu.items.find((x) => x.value === 'adventure').cls || ''));
-  // タップで 設定
-  fm.menu.tap(fm.menu.items.indexOf(sysRow()));
-  assert.equal(fm.sub, fm.grpMenu);
-  assert.deepEqual(labels(fm.sub), ['ゲームの設定', 'お知らせ', '家族の掲示板', '終わる']);
-  const newsRow = fm.sub.items.find((x) => x.value === 'news');
-  assert.match(newsRow.cls, /has-new/);
-  // お知らせ（タップ 1回で 入る）→ 読んだ 記録・● が 消える
-  fm.sub.tap(fm.sub.items.indexOf(newsRow));
+  const row = (v) => fm.menu.items.find((x) => x.value === v);
+  assert.ok(NEWS.length && /has-new/.test(row('news').cls || ''), 'お知らせに ●');
+  assert.ok(!/has-new/.test(row('settings').cls || ''), '設定には ●を 出さない');
+  fm.menu.tap(fm.menu.items.indexOf(row('news')));
   assert.ok(g.sent.some((m) => m.action === 'newsRead'));
-  assert.ok(!/has-new/.test(sysRow().cls || ''), '設定の ● が 消える');
-  assert.equal(fm.titleText.textContent, '設定・お知らせ');
+  assert.ok(!/has-new/.test(row('news').cls || ''), 'お知らせの ● が 消える');
+  assert.equal(fm.titleText.textContent, 'お知らせ');
   fm.titleBack();
-  assert.equal(fm.sub, fm.grpMenu);
-  assert.ok(!/has-new/.test(fm.sub.items.find((x) => x.value === 'news').cls || ''));
-  // ゲームの設定
-  fm.sub.tap(0);
+  assert.ok(fm.menu.active);
+  // 設定
+  fm.menu.tap(fm.menu.items.indexOf(row('settings')));
   assert.ok(texts(fm.main).some((t) => /戦いの速さ|文字の速さ/.test(t)), '設定の 画面');
   fm.back();
   // 終わる → はい
-  fm.sub.tap(3);
+  fm.menu.tap(fm.menu.items.indexOf(row('quit')));
   await new Promise((r) => setTimeout(r, 0));
   g.input.emit('a');
   await new Promise((r) => setTimeout(r, 0));
@@ -234,72 +193,60 @@ test('M1: 設定 → ゲームの設定・お知らせ（読むと ● が 消�
   assert.equal(fm.root, null, 'メニューは とじる');
 });
 
-test('M1: 困っている人の ●は 冒険と 中の 項目に。呪文と技の「回復」の いちばん 上は まんたん（選ぶと 呪文で・道具で）', async () => {
+test('M1（R6で もどした）: 困っている人の ●は「クエスト」・けいじ板の ●は「掲示板」。まんたんは メインメニュー（選ぶと 呪文で・道具で）。回復の タブに まんたんの 行は ない', async () => {
+  const m = src('public/js/client/ui/menu.js');
+  assert.match(m, /\(it\.value === 'quest' && hasNewAsk\(g\.me\)\)/);
+  assert.match(m, /\(it\.value === 'fboard' && hasBoardUnread\(g\)\)/);
+  assert.match(src('public/js/client/ui/family-board.js'), /if \(it\.value !== 'fboard'\) return;/, 'けいじ板の 知らせは メインメニューの「掲示板」の ●');
   const me = hero();
   const g = fakeGame(me);
   const fm = new FieldMenu(g);
   g.menu = fm;
   fm.open();
-  // ●の きまり（isNew）
-  fm.seenNew.clear();
-  const m = src('public/js/client/ui/menu.js');
-  assert.match(m, /if \(v === 'ask'\) return hasNewAsk\(g\.me\);/);
-  assert.match(m, /if \(MENU_GROUPS\[v\]\) return MENU_GROUPS\[v\]\.some\(\(it\) => this\.isNew\(it\.value\)\);/);
-  assert.match(src('public/js/client/ui/family-board.js'), /g\.menu\.markNew\?\.\(\)/, 'けいじ板の 知らせも 設定の ●へ');
-  // 呪文と技 → 回復の タブ
-  fm.skillMode = 'heal';
-  fm.select('skills');
-  const first = items(fm.sub)[0];
-  assert.equal(first.value, '__fullheal');
-  assert.match(first.html, /まんたん/);
-  g.input.emit('a');
+  fm.select('fullheal');
   await new Promise((r) => setTimeout(r, 0));
   // 小さな まど（呪文で・道具で・やめる）→ 呪文で
   g.input.emit('a');
   await new Promise((r) => setTimeout(r, 0));
   assert.ok(g.sent.some((x) => x.action === 'fullHeal' && x.mode === 'spell'), JSON.stringify(g.sent));
+  assert.ok(fm.menu.active, 'メインメニューに もどる');
+  // 呪文・技 → 回復の タブ（まんたんの 行は ない）
+  fm.skillMode = 'heal';
+  fm.select('skills');
+  assert.ok(!items(fm.sub).some((x) => x.value === '__fullheal'));
   fm.close();
 });
 
-test('M1: 道具の「乗り物」の タブ（持って いる 時だけ）。中は 乗り物の 画面 そのまま・左右で ほかの タブへ', () => {
+test('M1（R6で もどした）: 乗り物は メインメニューの「乗り物」（道具に 乗り物の タブは ない）', () => {
   const me = hero();
   me.items = [{ id: 'herb', n: 3 }];
+  me.vehicles = ['kickboard'];
   const g = fakeGame(me);
   const fm = new FieldMenu(g);
   g.menu = fm;
   fm.open();
   fm.select('items');
   assert.equal(fm.itemTab, 'use');
-  g.input.emit('right');
-  assert.equal(fm.itemTab, 'use', '乗り物が ない 時は タブ 1つ（消耗品だけ）');
-  fm.back();
-  assert.ok(fm.menu.active, 'B で メインメニュー');
-  me.vehicles = ['kickboard'];
-  fm.select('items');
-  // 左で 乗り物の タブ（消耗品 → いちばん うしろ）
   g.input.emit('left');
-  assert.equal(fm.itemTab, 'veh');
+  assert.equal(fm.itemTab, 'use', '乗り物を 持って いても タブは 消耗品だけ');
+  fm.back();
+  fm.select('vehicle');
   assert.deepEqual(fm.sub.items.filter((x) => !x.header).map((x) => x.value), ['__none', 'kickboard'], '乗り物の 画面（乗らない・持って いる 乗り物）');
-  // 選ぶと 乗り物を かえる（サーバーへ）
   g.input.emit('down');
   g.input.emit('a');
   assert.ok(g.sent.some((m) => m.action === 'vehicle' && m.id === 'kickboard'), JSON.stringify(g.sent.slice(-3)));
-  // 右で 次の タブ（はじめに もどる）
-  fm.redraw();
-  g.input.emit('right');
-  assert.equal(fm.itemTab, 'use');
   fm.close();
 });
 
-test('M1: 「メニューの○○」の 文は 新しい 入口に（冒険・道具の 中）', () => {
+test('M1（R6で もどした）: 「メニューの○○」の 文は 前の 入口に（冒険・設定・道具の 中を 通らない）', () => {
   const files = ['public/js/shared/world/phantom.js', 'public/js/shared/world/shiori.js', 'public/js/shared/world/missions.js', 'public/js/shared/world/prizes-r50.js',
     'public/js/shared/data/fq-common.js', 'public/js/shared/data/story-ch6d.js', 'public/js/shared/data/subquest-hints.js', 'public/js/client/ui/prizes.js',
-    'public/js/client/ui/vehicles.js', 'public/js/client/ui/services.js', 'public/js/client/ui/subquest-hints.js'];
+    'public/js/client/ui/vehicles.js', 'public/js/client/ui/services.js', 'public/js/client/ui/subquest-hints.js', 'public/js/client/ui/family-board.js',
+    'public/js/shared/world/family-board.js', 'public/js/client/ui/menu.js'];
   const all = files.map(src).join('\n');
-  for (const old of ['メニューの「幻の書」', 'メニューの「乗り物」', 'メニューの「家族ミッション」', 'メニューの「図鑑」', 'メニューの「クエスト」で見られます', '「クエスト」を選ぶと、全部の人']) assert.ok(!all.includes(old), old);
-  assert.ok(all.includes('メニューの「冒険」→「幻の書」'));
-  assert.ok(all.includes('メニューの「道具」→「乗り物」'));
-  assert.ok(all.includes('メニューの「冒険」→「困っている人」'));
+  for (const gone of ['メニューの「冒険」', '「道具」→「乗り物」', '「設定」→「家族の掲示板」', '「困っている人」を選ぶと', '呪文と技']) assert.ok(!all.includes(gone), gone);
+  for (const back of ['メニューの「幻の書」', 'メニューの「乗り物」', 'メニューの「家族ミッション」', 'メニューの「図鑑」', '（メニューの「クエスト」で見られます）', '「クエスト」を選ぶと、全部の人', 'メニューの「呪文・技」の「合体技」']) assert.ok(all.includes(back), back);
+  assert.ok(skillTopKeys().length === 6);
 });
 
 // ───────────── M9 ─────────────
