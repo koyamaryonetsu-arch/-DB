@@ -172,7 +172,8 @@ test('転職の せりふ: 神官の あいさつは 1回（2行）・かくに�
   const svc = src('js/client/ui/services.js');
   assert.match(svc, /jobAskText\(jobLabel\(it\.value, c\)/);  // 第33回: 職業の 名前は 転職する 人 むけ（job-label.js）
   assert.match(svc, /転職しても今の職業のレベルは残る/);
-  assert.match(svc, /MPが増えたり威力が下がる/);
+  // 第118回 R1（K5）: 転職の ペナルティは なくした
+  assert.match(svc, /他の職業で覚えた技も、同じ威力・同じMPで使える。/);
 });
 
 test('転職の せりふ: サーバーの 返事は jobDoneText（外した 装備は 2つまで）', async () => {
