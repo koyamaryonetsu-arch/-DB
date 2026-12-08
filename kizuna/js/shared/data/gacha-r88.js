@@ -10,12 +10,14 @@
 //   入らない 物: 作品の 品で ない・伝説（den）・はじめの 品（shop）・生まれ変わりの 先（REBIRTH の to）・
 //   ライバルが くれる 品（7-1。data/rivals-r88.js の RIVALS の reward・addRivalGifts・品の rival: true）・そろいで もらう 品（R88_SET_GIFTS）・
 //   七つの玉（ORB_PLACES）・試練の ごほうび（trialGift）・品に gacha: false
-import { ITEMS } from './items.js?v=52700770c539';
-import { REBIRTH } from './items-alchemy.js?v=52700770c539';
-import { WORKS } from './works.js?v=52700770c539';
-import { RIVALS } from './rivals-r88.js?v=52700770c539';
-import { GEAR_SETS } from './gear-sets.js?v=52700770c539'; // G15班
-import { ownedIds } from '../gear-r88.js?v=52700770c539';
+import { ITEMS } from './items.js?v=71877288ec11';
+import { REBIRTH } from './items-alchemy.js?v=71877288ec11';
+import { WORKS } from './works.js?v=71877288ec11';
+import { RIVALS } from './rivals-r88.js?v=71877288ec11';
+import { GEAR_SETS } from './gear-sets.js?v=71877288ec11'; // G15班
+import { ownedIds } from '../gear-r88.js?v=71877288ec11';
+// 第117回 G1班: これから 引く・もらう 品は 写し（強さは 店の 品 くらい。data/gacha-copy.js）
+import { addCopyItems } from './gacha-copy.js?v=71877288ec11';
 
 // ───────────── ねだん・わりあい ─────────────
 // 1回の ねだん（ゴールド。どの 作品も 同じ）。わけは 設計書の「実装メモ（G4班）」
@@ -289,3 +291,8 @@ TM_R88_DEN.push('r88_pk_megaring', 'r88_pk_hai');
 // 第88回 G17班: 宝の洞窟の いちばん おく（TM_R88_DEN）に、ライバルの まぼろしでは 出ない 伝説を 足す（ほかの 係の 行と ぶつからない ように さいごに）
 //   フリーレン: 剣の里の勇者の剣（服従のてんびんは アウラ・頭の制御装置は 兄の 空助が くれる）
 TM_R88_DEN.push('r88_fr_yusha');
+
+// 第117回 G1班: ガチャの 品・ライバルの まぼろしの ごほうびの 写し（data/gacha-copy.js）を 作る（ファイルの さいご ＝ 品が ぜんぶ そろった あと）
+//   ガチャの 品は gachaPool と 同じ きまり（作品が ある・gachaBlock が null）。ITEMS を 1回だけ 見る（読みこみを 速く）
+addCopyItems([...Object.keys(ITEMS).filter((id) => ITEMS[id]?.work && WORKS[ITEMS[id].work] && !gachaBlock(id)), ...RIVALS.flatMap((r) => r?.reward || [])]);
+clearGachaCache();

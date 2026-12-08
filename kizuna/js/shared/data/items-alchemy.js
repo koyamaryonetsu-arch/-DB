@@ -28,21 +28,22 @@ const RB = { src: 'reborn' };
 export const ALCHEMY_POT = 'alchemy_pot';
 export const ALCHEMY_MEMO = 'alchemy_memo';
 const USE = {
-  alchemy_pot: { name: '錬金がま', type: 'key', desc: '装備や道具を2〜3こ入れて少し歩くと、新しい物ができる、不思議な大きいかま。メニューの「道具」の一番上から使う。' },
+  // 第117回 G1班: 錬金がまは なくした。かまは 思い出の 大事な物、メモは 売る 品
+  alchemy_pot: { name: '錬金がま', type: 'key', desc: '昔使っていた、不思議な大きいかま。今はもう使わない。\n（作る物は鍛冶屋の「作る」、効果は鍛冶屋の「効果」で）' },
   alchemy_memo: {
-    name: '錬金のメモ', type: 'use', price: 0, sell: 10, target: 'self', battle: false, field: true,
-    effect: { type: 'alchemyMemo' }, desc: '錬金がまの使い方が書いてあるメモ。読むと、錬金のレシピが1つわかる。',
+    name: '錬金のメモ', type: 'use', price: 0, sell: 30, target: 'self', battle: false, field: false,
+    desc: '錬金がまの使い方が書いてあるメモ。今はもう使わないが、店で売れる。',
   },
   jou_herb: {
-    name: '上薬草', type: 'use', price: 0, sell: 12, target: 'ally', battle: true, field: true,
+    name: '上薬草', type: 'use', price: 40, sell: 12, target: 'ally', battle: true, field: true,
     effect: { type: 'heal', base: [75, 90], fixed: true }, desc: '薬草を2つ合わせた、よく効く薬草。HPを80ほど回復する。',
   },
   toku_herb: {
-    name: '特薬草', type: 'use', price: 0, sell: 24, target: 'ally', battle: true, field: true,
+    name: '特薬草', type: 'use', price: 90, sell: 24, target: 'ally', battle: true, field: true,
     effect: { type: 'heal', base: [150, 180], fixed: true }, desc: '上薬草を2つ合わせた、とてもよく効く薬草。HPを160ほど回復する。',
   },
   panacea: {
-    name: '万能薬', type: 'use', price: 0, sell: 40, target: 'ally', battle: true, field: true,
+    name: '万能薬', type: 'use', price: 150, sell: 40, target: 'ally', battle: true, field: true,
     effect: { type: 'cure', statuses: ['poison', 'paralyze', 'sleep', 'confuse', 'blind', 'silence'] }, desc: 'どんな状態異常も治す薬。',
   },
   elf_drink: {

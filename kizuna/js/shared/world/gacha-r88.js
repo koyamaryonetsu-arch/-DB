@@ -6,20 +6,22 @@
 //   そろえる お金は 品の 数 × 1回の ねだん。売った・分解した 品は また 出る
 // ・竜神の ほこら … 七つの玉を ぜんぶ 持って くると「引きかえますか？」→ 7つが きえて 竜神の玉
 // ・試練の ごほうび … works.js の trialGift。一の試練を こえた 時（world/job-trials.js）と、もう こえて いる 人が 番人に 話した 時
-import { ITEMS, SLOTS, baseItemId } from '../data/items.js?v=52700770c539';
-import { WORKS, workName } from '../data/works.js?v=52700770c539';
-import { addItem, removeItem, itemCount } from '../stats.js?v=52700770c539';
-import { trialsCleared } from '../data/job-trials.js?v=52700770c539';
+import { ITEMS, SLOTS, baseItemId } from '../data/items.js?v=71877288ec11';
+import { WORKS, workName } from '../data/works.js?v=71877288ec11';
+import { addItem, removeItem, itemCount } from '../stats.js?v=71877288ec11';
+import { trialsCleared } from '../data/job-trials.js?v=71877288ec11';
 import {
   GACHA_PRICE, GACHA_PITY, GACHA_MEI_RATE, gachaWorks, gachaPool, gachaLeft, gachaPity, gachaOwned, rollGacha,
   ORB_PLACES, orbChestId, SEVEN_ORBS, RYUJIN_ORB, trialGiftOf, trialGiftFlag,
-} from '../data/gacha-r88.js?v=52700770c539';
+} from '../data/gacha-r88.js?v=71877288ec11';
 // 第88回 G9班: ドラゴンボールの 宝箱と 神龍の さいだん（world/shenron-r88.js。この ファイルの だいほんと いっしょに まぜる）
-import { SHENRON_SCRIPTS } from './shenron-r88.js?v=52700770c539';
+import { SHENRON_SCRIPTS } from './shenron-r88.js?v=71877288ec11';
+// 第117回 G1班: 引いた 品は 写し（強さは その 時の 店の 品 くらい。data/gacha-copy.js）
+import { copyIdFor } from '../data/gacha-copy.js?v=71877288ec11';
 // 第88回 G12班: 3つの タリスマンと 聖はいの 水しょうの台（world/grail-r88.js）
-import { GRAIL_SCRIPTS } from './grail-r88.js?v=52700770c539';
+import { GRAIL_SCRIPTS } from './grail-r88.js?v=71877288ec11';
 // 第88回 G14班: 第5のせいれいのドレスの 氷の石の台（world/frozen-r88.js）
-import { FROZEN_SCRIPTS } from './frozen-r88.js?v=52700770c539';
+import { FROZEN_SCRIPTS } from './frozen-r88.js?v=71877288ec11';
 
 const GOLD_MAX = 9999999;
 
@@ -72,11 +74,13 @@ export function gachaSpin(c, work, rng) {
   c.gacha = c.gacha && typeof c.gacha === 'object' && !Array.isArray(c.gacha) ? c.gacha : {};
   // 名品が もう のこって いない 時は 数えない（あとで 名品を 売って、また 出る ように なった 時に こわれない）
   c.gacha[work] = roll.tier === 'mei' ? 0 : left.mei.length ? Math.min(GACHA_PITY, pity + 1) : pity;
-  addItem(c, roll.id, 1);
+  // 第117回 G1班: わたすのは 写し（もとの id は 図鑑・のこりの 数で 使う）
+  const give = copyIdFor(c, roll.id);
+  addItem(c, give, 1);
   const rest = left.all.length - 1;
   const name = ITEMS[roll.id]?.name || roll.id;
   const text = rest ? `${name}を手に入れた！\n（残り${rest}こ）` : `${name}を手に入れた！`;
-  return { ok: true, text, got: { id: roll.id, name, tier: roll.tier, rest } };
+  return { ok: true, text, got: { id: give, orig: roll.id, name, tier: roll.tier, rest } };
 }
 
 // 画面を 開く（だいほんの 'call'。ほかの 画面と 同じく 一度 送ってから）

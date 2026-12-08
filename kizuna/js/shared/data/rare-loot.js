@@ -4,9 +4,9 @@
 //   ・ふつうの 魔物 … その地方に 合った 装備を まれに（REGION_RARE_N 体に 1体。第32回 500。loot.js）
 //   ・ひみつのダンジョン … ここだけの ★4〜★5（深いほど 強い。20階から。休み所の ごほうび・魔物・番人。data/secret.js・loot.js）
 //   ・店の 品は レア度なし（0）
-import { ITEMS, baseItemId } from './items.js?v=52700770c539';
-import { MONSTERS } from './monsters.js?v=52700770c539';
-import { RARITY_OVERRIDE, defaultRarity, starsFor, isShopGear } from './items-rare.js?v=52700770c539';
+import { ITEMS, baseItemId } from './items.js?v=71877288ec11';
+import { MONSTERS } from './monsters.js?v=71877288ec11';
+import { RARITY_OVERRIDE, defaultRarity, starsFor, isShopGear } from './items-rare.js?v=71877288ec11';
 
 export const RARITY_MAX = 5;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -97,9 +97,16 @@ const SRC_TEXT = {
   // 第117回 G2班: 職業ごとの ★5 の 武器（items-r117-job5.js）
   job5: '宝の地図の主からしか手に入らない',
 };
+// 第117回 G1班: 物語の 宝箱から 装備を 出さなく した（data/chest-swap.js）。宝箱 だけで 手に入った 品は「前は 〜に あった（今は 手に入らない）」
+//   錬金で 作って いた 品は 鍛冶屋の「作る」へ（data/alchemy-move.js）。材料が もう ない 物（GONE_ALCHEMY）は 今は 手に入らない
+export const GONE_CHEST_SRC = new Set(['ruin', 'memory', 'earth', 'castle', 'past', 'road', 'tokei', 'c7', 'c7s', 'c7i', 'c8a', 'c8b', 'c8c', 'c8r',
+  'c9a', 'c9b', 'c9c', 'c9d', 'c10r', 'c10g', 'c10b', 'c10w', 'c10i', 'c10f', 'c10d', 'c11a', 'c11b', 'c11c', 'c11d']);
+export const GONE_ALCHEMY = new Set(['et_alch_sword', 'et_alch_mail', 'cs_alch_sword', 'cs_alch_mail', 'cs_alch_crown', 'p6_alch_sword', 'p6_alch_mail']);
 export function rareWhereText(id) {
   const it = ITEMS[baseItemId(id)];
   if (!it || !EQUIP_TYPES.includes(it.type) || isShopGear(it)) return '';
+  if (GONE_CHEST_SRC.has(it.src) && SRC_TEXT[it.src]) return `前は${SRC_TEXT[it.src].replace('でしか手に入らない', '')}にあった品（今は手に入らない）`;
+  if (it.src === 'alchemy') return GONE_ALCHEMY.has(baseItemId(id)) ? '前は錬金で作った品（今は手に入らない）' : '不思議な鍛冶で作る';
   if (SRC_TEXT[it.src]) return SRC_TEXT[it.src];
   if (it.forge) return '不思議な鍛冶で作る';
   return '店では買えない';

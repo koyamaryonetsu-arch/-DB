@@ -7,18 +7,23 @@
 //            1回ごとに 攻撃力（守備力）が もとの 1わり（少なくても 1）上がる（items-forge.js の upgradedItem）
 //            素材と ゴールドは 回数が すすむほど ふえる。+3 からは 星のかけらも いる
 //            第32回: れん金がまで 同じ 武具を 2つ 合わせると、その 装備の きたえられる 回数が 1 ふえる（CAP_UP_MAX 回まで。c.alchemy.cap）
+//            第117回 G1班: 錬金がまを なくした ので 新しくは ふやせない（前に ふやした 回数は のこす。capUp）
 //            かくし要素: 生まれ変わる 武器（items-alchemy.js の REBIRTH）は 上限を こえて きたえられ、上限＋CAP_UP_MAX まで きたえて
 //            もう1回 きたえると 別の 武器に 生まれ変わる（風来のシレンの ように）
 //            第35回: 1だん目は れん金がまで「店の 武器＋素材」から 作る（items-alchemy.js の REBIRTH_START・data/alchemy.js）
 // バランス: 作った 物・きたえた 物を 売っても、かかった ゴールドと 素材より 高くは ならない（テストで たしかめる）
-import { ITEMS, sellPrice } from './items.js?v=52700770c539';
-import { UPGRADE_TYPES, upgradeId, upgradeLimit, addUpgradeItems, CAP_UP_MAX, LB_MAX, lbId } from './items-forge.js?v=52700770c539';
-import { isShopGear } from './items-rare.js?v=52700770c539';
-import { CH3_RECIPES } from './items-ch3.js?v=52700770c539';
-import { REBIRTH } from './items-alchemy.js?v=52700770c539';
-import { capUp } from './alchemy.js?v=52700770c539';
+// 第117回 G1班: 限界突破（★1〜★3）は 新しくは できない（今 ある ★の 品は その まま の 強さ）。
+//            +3 と +5 まで 鍛えると 効果の わくが 1つずつ 開く（data/forge-fx.js）。錬金がまの レシピは「作る」へ（data/alchemy-move.js）
+import { ITEMS, sellPrice } from './items.js?v=71877288ec11';
+import { UPGRADE_TYPES, upgradeId, upgradeLimit, addUpgradeItems, CAP_UP_MAX, LB_MAX, lbId } from './items-forge.js?v=71877288ec11';
+import { isShopGear } from './items-rare.js?v=71877288ec11';
+import { CH3_RECIPES } from './items-ch3.js?v=71877288ec11';
+import { REBIRTH } from './items-alchemy.js?v=71877288ec11';
+import { capUp } from './alchemy.js?v=71877288ec11';
 // 第65回 D1: ランク6〜10の レシピ（items-craft-r65.js）
-import { FORGE_R65_OPEN, FORGE_R65_RECIPES } from './items-craft-r65.js?v=52700770c539';
+import { FORGE_R65_OPEN, FORGE_R65_RECIPES } from './items-craft-r65.js?v=71877288ec11';
+// 第117回 G1班: 錬金がまの レシピを 鍛冶屋の「作る」へ（data/alchemy-move.js）
+import { movedForgeRecipes } from './alchemy-move.js?v=71877288ec11';
 
 // ほかの ファイルで あとから 足された 装備にも +1〜 を 作る（なんど よんでも おなじ）
 addUpgradeItems(ITEMS);
@@ -51,6 +56,8 @@ export const RECIPES = [
   // 第65回 D1: ランク6〜10（第3章クリア 〜 第7章）
   ...FORGE_R65_RECIPES,
 ];
+// 第117回 G1班: 錬金がまで 作って いた 物（道具・素材・★装備・生まれ変わりの 1だん目）。open … その 章に なったら。from … もとの 錬金の レシピ
+RECIPES.push(...movedForgeRecipes(new Set(RECIPES.map((r) => r.id))));
 
 export function recipeOf(id) {
   return RECIPES.find((r) => r.id === id) || null;
@@ -128,7 +135,9 @@ export function forgeTop(id, c = viewerChar()) {
 }
 
 // 第65回: 限界とっぱ（★1〜★3。items-forge.js の LB_MAX）
+//   第117回 G1班: 新しくは できない（家族が 決めた）。今 ある ★の 品（+5★1 など）は その まま の 強さで 使える。限界の石は 売る 品
 export const LIMIT_STONE = 'limit_stone';
+export const LIMIT_BREAK_OPEN = false;
 // 生まれ変わりの 武器（2だん目から）も 限界とっぱ しない（かくし要素の 道すじの まま）
 //   第88回 G11班: lbOk … 生まれ変わりの 先が 前から ある 品（名工の逆ば刀）の ときは、今の まま 限界とっぱ できる
 const REBORN_TO = new Set(Object.values(REBIRTH).filter((r) => !r.lbOk).map((r) => r.to));
@@ -137,6 +146,7 @@ export const lbOf = (id) => ITEMS[id]?.lb || 0;
 const nextId = (id, n) => lbId(ITEMS[id]?.base || id, n, lbOf(id));
 // 限界とっぱ できるか（上限まで きたえて ある・★が LB_MAX より 少ない・生まれ変わる 武器では ない）
 export function canLimitBreak(id, c = viewerChar()) {
+  if (!LIMIT_BREAK_OPEN) return false;
   const it = ITEMS[id];
   if (!it || !UPGRADE_TYPES.includes(it.type) || rebirthOf(id) || REBORN_TO.has(it.base || id)) return false;
   const top = maxPlus(id, c);

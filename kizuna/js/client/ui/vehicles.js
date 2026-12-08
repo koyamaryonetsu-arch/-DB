@@ -1,16 +1,16 @@
 // 乗り物屋（カウンター）と メニューの「乗り物」（第37回。きまりは shared/data/vehicles.js）
 //   乗り物屋: たなの 乗り物を えらぶと みぎに 見本（自分が 乗って くるくる 回る）→ 買う → 「さっそく乗る？」
 //   メニュー: 持っている 乗り物 と「乗らない」から えらぶ（走ると 乗る。速さは 同じ）
-import { el, esc } from './dom.js?v=52700770c539';
-import { Counter } from './counter.js?v=52700770c539';
-import { request } from './shop.js?v=52700770c539';
-import { boardIconURL } from '../render/boards.js?v=52700770c539';
-import { vehicleCanvas } from '../render/vehicle-art.js?v=52700770c539';
-import { heroLookKey } from '../render/hero.js?v=52700770c539';
-import { equipKey } from '../render/chars.js?v=52700770c539';
-import { playerSprite } from '../field.js?v=52700770c539';
-import { shownEquip } from '../../shared/look-equip.js?v=52700770c539';
-import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js?v=52700770c539';
+import { el, esc } from './dom.js?v=71877288ec11';
+import { Counter } from './counter.js?v=71877288ec11';
+import { request } from './shop.js?v=71877288ec11';
+import { boardIconURL } from '../render/boards.js?v=71877288ec11';
+import { vehicleCanvas } from '../render/vehicle-art.js?v=71877288ec11';
+import { heroLookKey } from '../render/hero.js?v=71877288ec11';
+import { equipKey } from '../render/chars.js?v=71877288ec11';
+import { playerSprite } from '../field.js?v=71877288ec11';
+import { shownEquip } from '../../shared/look-equip.js?v=71877288ec11';
+import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js?v=71877288ec11';
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const RIDE_NOTE = '走っている時だけ乗る（歩く時はいつもの絵）。速さは同じ。\n乗っている間は、仲間も一緒に乗っている。';

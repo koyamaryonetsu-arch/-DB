@@ -7,36 +7,34 @@
 //   ・まだ 開いて いない しくみは 出さない（数にも 入れない）。先の 章で 開く 物も 入れない
 //   ・ボスの 名前・物語の 先・かくれた 職業の じょうけんは 書かない。名前を 知らない 物は「？？？」
 //   ・物語の 幕の 名前は、その 幕の はじまりの 文字（ゲームの 中の chapter）を 見た あとだけ
-import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=52700770c539';
-import { OBJECTIVE_TALK } from '../data/party-talk.js?v=52700770c539';
-import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=52700770c539';
-import { jobLine } from '../data/fq-common.js?v=52700770c539';
-import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=52700770c539';
-import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=52700770c539';
-import { tmLvCap, tmTitle } from '../data/treasure.js?v=52700770c539';
-import { tmPlaceShort } from '../data/treasure-hint.js?v=52700770c539';
-import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=52700770c539';
-import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=52700770c539';
-import { phantomBook } from '../data/phantom.js?v=52700770c539';
-import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=52700770c539';
-import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=52700770c539';
-import { bestiaryOrder } from '../data/companions.js?v=52700770c539';
-import { MONSTERS } from '../data/monsters.js?v=52700770c539';
-import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=52700770c539';
-import { canLimitBreak, lbOf } from '../data/forge.js?v=52700770c539';
-import { LB_MAX } from '../data/items-forge.js?v=52700770c539';
-import { ITEMS } from '../data/items.js?v=52700770c539';
-import { MAPS, condOk } from '../maps/index.js?v=52700770c539';
-import { jobLabel } from '../job-label.js?v=52700770c539';
+import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=71877288ec11';
+import { OBJECTIVE_TALK } from '../data/party-talk.js?v=71877288ec11';
+import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=71877288ec11';
+import { jobLine } from '../data/fq-common.js?v=71877288ec11';
+import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=71877288ec11';
+import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=71877288ec11';
+import { tmLvCap, tmTitle } from '../data/treasure.js?v=71877288ec11';
+import { tmPlaceShort } from '../data/treasure-hint.js?v=71877288ec11';
+import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=71877288ec11';
+import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=71877288ec11';
+import { phantomBook } from '../data/phantom.js?v=71877288ec11';
+import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=71877288ec11';
+import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=71877288ec11';
+import { bestiaryOrder } from '../data/companions.js?v=71877288ec11';
+import { MONSTERS } from '../data/monsters.js?v=71877288ec11';
+import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=71877288ec11';
+import { ITEMS } from '../data/items.js?v=71877288ec11';
+import { MAPS, condOk } from '../maps/index.js?v=71877288ec11';
+import { jobLabel } from '../job-label.js?v=71877288ec11';
 // 第80回 E班: ボスに 負けた 時の ヒント（今までに 出た 物。物語の だんに 出す）
-import { bossHintsSeen } from '../data/boss-hints.js?v=52700770c539';
+import { bossHintsSeen } from '../data/boss-hints.js?v=71877288ec11';
 // 第88回 G4班: 作品の ガチャガチャ・七つの玉
-import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=52700770c539';
-import { workName } from '../data/works.js?v=52700770c539';
+import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=71877288ec11';
+import { workName } from '../data/works.js?v=71877288ec11';
 // 第88回 G9班: ドラゴンボール（data/shenron-r88.js）
-import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=52700770c539';
+import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=71877288ec11';
 // 第88回 G3班: まぼろしの回廊（shared/rivals-r88.js）
-import { rivalTrack, rivalRec } from '../rivals-r88.js?v=52700770c539';
+import { rivalTrack, rivalRec } from '../rivals-r88.js?v=71877288ec11';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -306,22 +304,9 @@ function phantomTrack(c) {
   };
 }
 
-// 限界とっぱ（上限まで きたえた 装備。持っている 物と 装備している 物）
-function ownedGear(c) {
-  const ids = [...(c?.items || []).map((e) => e?.id), ...Object.values(c?.equip || {})].filter((id) => ITEMS[id]);
-  return [...new Set(ids)];
-}
-function limitTrack(c) {
-  const list = ownedGear(c).filter((id) => lbOf(id) > 0 || canLimitBreak(id, c));
-  if (!list.length) return null;
-  const items = list.map((id) => {
-    const k = lbOf(id);
-    return { name: ITEMS[id].name, where: '', state: k >= LB_MAX ? 'done' : canLimitBreak(id, c) ? 'open' : 'now', right: `★${k}/${LB_MAX}` };
-  }).sort(byState);
-  return {
-    id: 'limit', name: '限界突破', now: list.reduce((s, id) => s + lbOf(id), 0), total: list.length * LB_MAX, unit: '★',
-    where: `${npcWhere('town_smith') || 'ルミナの町'}の鍛冶屋・錬金がま`, note: '上限まで鍛えた装備を、さらに★3まで強くできる。', items,
-  };
+// 限界とっぱ（第65回）… 第117回 G1班で 新しくは できなく した（家族が 決めた）ので、しおりにも 出さない（TRACK_IDS の 'limit' は 前の 設定の ため のこす）
+function limitTrack() {
+  return null;
 }
 
 // 魔物ずかん（メニューの 図鑑と おなじ 数え方）・仲間・配合
@@ -478,9 +463,7 @@ function sideRecs(c, tracks) {
   }
   const side = avail.filter((q) => !q.board);
   if (side.length) push('side', `困っている人が${side.length}人います`, side[0].place);
-  // 7. 限界とっぱ できる 装備
-  const lb = T.limit?.items.filter((x) => x.state === 'open').length || 0;
-  if (lb) push('limit', `限界突破できる装備が${lb}こあります`, T.limit.where);
+  // 7. 限界とっぱ（第117回 G1班で なくした）
   // 8. まだ ほって いない 宝の地図
   if (T.tmap?.items.length) push('tmap', `まだ宝をほっていない地図が${T.tmap.items.length}まいあります`, T.tmap.items[0].where);
   // 9. 今の 職業が もう 上がらない（試練も ない）

@@ -2,13 +2,12 @@
 // ・マップの じょうたい（monsters.js の mapState）に もつ。サーバーに 1つ（家族で 見る ものは おなじ。先に 開けた 人が もらう）
 // ・プレイヤーが その マップに いる ときだけ ふえる。開けられない まま 古く なった ものは べつの 場所へ
 // ・クライアントへは snap の fc（かわった ときだけ）
-import { MAPS, isBlocked } from '../maps/index.js?v=52700770c539';
-import { T } from '../tiles.js?v=52700770c539';
-import { ITEMS } from '../data/items.js?v=52700770c539';
-import { addItem } from '../stats.js?v=52700770c539';
-import { FIELD_CHEST_COUNT, FIELD_CHEST_RESPAWN_MS, FIELD_CHEST_LIFE_MS, fieldChestLoot } from '../data/fieldchests.js?v=52700770c539';
-import { alchemyMemoLoot } from './alchemy.js?v=52700770c539';
-import { chestMemo } from '../data/secret-hints.js?v=52700770c539';
+import { MAPS, isBlocked } from '../maps/index.js?v=71877288ec11';
+import { T } from '../tiles.js?v=71877288ec11';
+import { ITEMS } from '../data/items.js?v=71877288ec11';
+import { addItem } from '../stats.js?v=71877288ec11';
+import { FIELD_CHEST_COUNT, FIELD_CHEST_RESPAWN_MS, FIELD_CHEST_LIFE_MS, fieldChestLoot } from '../data/fieldchests.js?v=71877288ec11';
+import { chestMemo } from '../data/secret-hints.js?v=71877288ec11';
 
 const GROUND = new Set([T.GRASS, T.FLOWERS, T.TALLGRASS, T.FOREST_FLOOR, T.SAND, T.HILL, T.DIRT, T.SNOW, T.DEEP_SNOW, T.ASH, T.DESERT]);
 const SPACING = 10; // ほかの 宝箱との あいだ（マス）
@@ -150,8 +149,8 @@ export function openFieldChest(world, s, ms, fc) {
   ms.fchests.delete(fc.id);
   ms.fcVer++;
   ms.fcTimer = 0;
-  // れん金のメモ（かまを 持っている 人だけ。world/alchemy.js）
-  const loot = alchemyMemoLoot(c, world.rng) || fieldChestLoot(fc.zone, world.rng);
+  // 第117回 G1班: れん金のメモは もう 入らない（錬金がまを なくした）
+  const loot = fieldChestLoot(fc.zone, world.rng);
   c.fieldChests = (c.fieldChests || 0) + 1;
   world.markDirty();
   const steps = [['sfx', 'chest']];

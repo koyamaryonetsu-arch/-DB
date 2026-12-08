@@ -8,29 +8,40 @@
 //             ただし 生まれ変わりの もとに なる 店の 武器（銅の剣 など 5つ）は 出して、れん金がまの レシピを 見せる
 //             （第36回: かくさない。知らない 人には、本だな・メモ・親方で わかると 出す）
 //             →「〇〇にきたえるには〇〇がいる。きたえるか？」→ カン！カン！カン！
-import { sourcesFlow } from './sources.js?v=52700770c539';
-import { salvageOf } from '../../shared/data/salvage.js?v=52700770c539';
-import { el, esc } from './dom.js?v=52700770c539';
-import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=52700770c539';
-import { request } from './shop.js?v=52700770c539';
-import { rankText } from './info.js?v=52700770c539';
-import { rareNameHtml } from './rarity.js?v=52700770c539';
-import { ITEMS } from '../../shared/data/items.js?v=52700770c539';
-import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=52700770c539';
-import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=52700770c539';
+//   第117回 G1班: 錬金がまを なくした。限界突破は 新しくは できない。
+//   効果:     +3・+5 まで 鍛えた 装備の「効果の わく」に 素材を 入れる（data/forge-fx.js。素材で 効果が 決まる）
+//             だれの → どの 装備（わくの ようす）→ どの わく → どの 素材（つく 効果・いる 物）→「入れるか？」→ トン、トン…キラリ！
+import { sourcesFlow } from './sources.js?v=71877288ec11';
+import { salvageOf } from '../../shared/data/salvage.js?v=71877288ec11';
+import { el, esc } from './dom.js?v=71877288ec11';
+import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=71877288ec11';
+import { request } from './shop.js?v=71877288ec11';
+import { rankText } from './info.js?v=71877288ec11';
+import { rareNameHtml } from './rarity.js?v=71877288ec11';
+import { ITEMS } from '../../shared/data/items.js?v=71877288ec11';
+import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=71877288ec11';
+import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=71877288ec11';
 // 第88回: 生まれ変わりの 条件（竜神の玉を 持つ など。shared/gear-r88.js）
-import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=52700770c539';
-import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=52700770c539';
-import { hasPot, knowsRecipe, insText } from '../../shared/data/alchemy.js?v=52700770c539';
-import { bindAlchemy } from './alchemy.js?v=52700770c539';
-import { computeStats, itemCount } from '../../shared/stats.js?v=52700770c539';
-import { boardIconURL } from '../render/boards.js?v=52700770c539';
+import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=71877288ec11';
+import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=71877288ec11';
+import { setForgeViewer } from '../../shared/data/forge.js?v=71877288ec11';
+// 第117回 G1班: 効果の わく（shared/data/forge-fx.js）
+import { GEAR_FX, fxText, fxListOf, baseOf } from '../../shared/data/gear-fx.js?v=71877288ec11';
+import { FX_SLOT_PLUS, FX_SLOT_HELP, fxSlotCount, fxSlotsOpen, fxNextSlotPlus, fxMatsFor, fxSlotCost, fxSlotBlock, fxSlotV, fxPart } from '../../shared/data/forge-fx.js?v=71877288ec11';
+import { computeStats, itemCount } from '../../shared/stats.js?v=71877288ec11';
+import { boardIconURL } from '../render/boards.js?v=71877288ec11';
 
 const BONUS_NAMES = { str: '力', def: '身の守り', agi: '素早さ', mag: '攻撃魔力', heal: '回復魔力', hp: '最大HP', mp: '最大MP' };
 
+// きたえる 回数を 見る 人を 自分の キャラに（道具の 説明・かじ屋の 画面。shared/data/forge.js）
+export function bindForgeViewer(game) {
+  setForgeViewer(() => game.me || null);
+}
+
 const HINTS = {
-  craft: '素材とゴールドで、店では売っていない装備を作る。\n物語が進むと、作れる物が増える。',
-  upgrade: `店では買えない装備（★2から）を鍛える。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、鍛えられない。\n鍛えられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n錬金がまで同じ装備を2つ合わせると、回数が増える。\n上限まで鍛えると、限界の石で限界突破（★3まで）。`,
+  craft: '素材とゴールドで、店では売っていない物を作る。\n装備のほか、薬や素材も作れる。\n物語が進むと、作れる物が増える。',
+  upgrade: `店では買えない装備（★2から）を鍛える。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、鍛えられない。\n鍛えられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n+${FX_SLOT_PLUS[0]}と+${FX_SLOT_PLUS[1]}で、効果のわくが1つずつ開く。`,
+  fx: `${FX_SLOT_HELP}\n（今ついている効果は、そのまま）`,
   salvage: 'いらない装備（★2から）を分解して、素材にもどす。\n鍛える時に使う素材が手に入る。\n店の品（★1）・ボスの品・装備している物は分解できない。',
   exit: '',
 };
@@ -63,26 +74,17 @@ function costBlock(game, cost) {
 }
 
 export async function forgeUI(game, data) {
-  bindAlchemy(game);
+  bindForgeViewer(game);
+  ensureFxCss();
   const ct = new Counter(game, { title: data.name || '不思議な鍛冶屋', keeper: data.keeper || '鍛冶屋', icon: boardIconURL('smith') });
   let line = data.hello || 'ここは不思議な鍛冶屋だ。\n今日は何をする？';
-  // 第32回: れん金がまを もらう・れん金の コツを 教わる（world/alchemy.js の forgePotGift）
-  if (data.gift) {
-    await ct.say(data.gift);
-    await ct.tap();
-    game.audio.sfx('key');
-    await ct.say(data.giftNote, { narr: true });
-    await ct.tap();
-  } else if (data.tip) {
-    await ct.say(data.tip);
-    await ct.tap();
-  }
   while (!ct.closed) {
     await ct.say(line);
     ct.info(hint(HINTS.craft));
     const cmd = await ct.pick([
       { label: '作る', value: 'craft' },
       { label: '鍛える', value: 'upgrade' },
+      { label: '効果', value: 'fx' },
       { label: '分解する', value: 'salvage' },
       { label: 'やめる', value: 'exit' },
     ], { back: null, onMove: (x) => ct.info(hint(HINTS[x?.value])) });
@@ -90,6 +92,7 @@ export async function forgeUI(game, data) {
     if (!cmd || cmd.value === 'exit') break;
     if (cmd.value === 'craft') await craftLoop(game, ct, data);
     else if (cmd.value === 'salvage') await salvageLoop(game, ct);
+    else if (cmd.value === 'fx') await fxLoop(game, ct);
     else await upgradeLoop(game, ct);
     line = 'ほかに何かするか？';
   }
@@ -257,11 +260,8 @@ function upgradeBox(game, cand) {
     const to = ITEMS[x?.to]?.name || '？？？';
     box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: `${it.name} → ${to}` }), el('span', { class: 'rk', text: rankText(cand.id) })));
     if (cand.who) box.append(el('div', { class: 'small muted', text: `${cand.whoName}が装備している` }));
-    const how = !hasPot(game.me)
-      ? 'カモメ港へ行くと、どこかの鍛冶屋で「錬金がま」をもらえる。\nかまに入れると、生まれ変わるぞ。'
-      : knowsRecipe(game.me, x.id)
-        ? `錬金がまに「${insText([x.from, x.mat, 'star_shard'])}」を入れると、${to}に生まれ変わる！`
-        : '錬金がまで、星のかけらと何かを合わせると、生まれ変わる。\n作り方は、本棚・錬金のメモ・鍛冶屋の親方からわかるぞ。';
+    // 第117回 G1班: 錬金がまの かわりに 鍛冶屋の「作る」で（shared/data/alchemy-move.js）
+    const how = `「作る」で、${[x.from, x.mat, 'star_shard'].map((m) => ITEMS[m]?.name || m).join('と')}から、${to}が作れるぞ！\n（カモメ港に着いたころから）`;
     box.append(el('div', { class: 'small forge-reborn forge-seed', style: { whiteSpace: 'pre-line' }, text: `店の品なので、鍛えられない。\n…でも、${it.name}が、かすかに光っている。\n${how}` }));
     return box;
   }
@@ -270,7 +270,8 @@ function upgradeBox(game, cand) {
   box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: title }), el('span', { class: 'rk', text: rankText(cand.id) })));
   if (!cost) {
     if (cand.who) box.append(el('div', { class: 'small muted', text: `${cand.whoName}が装備している` }));
-    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上は鍛えられない。\n（この装備は+${maxPlus(cand.id)}まで。ランクが高い装備ほど、たくさん鍛えられる。錬金がまで同じ装備を2つ合わせると、増やせる）` : 'これは鍛えられない。' }));
+    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上は鍛えられない。\n（この装備は+${maxPlus(cand.id)}まで。ランクが高い装備ほど、たくさん鍛えられる）` : 'これは鍛えられない。' }));
+    box.append(slotLine(cand.id, cand.char));
     return box;
   }
   if (cost.reborn) {
@@ -283,10 +284,9 @@ function upgradeBox(game, cand) {
     box.append(costBlock(game, cost));
     return box;
   }
-  // きたえられる 回数（ランクで きまる ＋ れん金で ふやした 回数）。生まれ変わる 武器は 上限を こえても きたえられる
-  // 第65回: 上限まで きたえて ある → 限界とっぱ（★1〜★3）
-  if (cost.limit) box.append(el('div', { class: 'detail forge-reborn', text: `上限（+${it.plus || 0}）まで。限界の石で★${cost.lb}にできるぞ！\n${cost.lb === 1 ? '★1からは、錬金の効果を2つつけられる。' : 'もう1回鍛えたぶん強くなる。'}` }));
-  else box.append(el('div', { class: 'small muted forge-limit', text: cost.over
+  // きたえられる 回数（ランクで きまる ＋ 前に れん金で ふやした 回数）。生まれ変わる 武器は 上限を こえても きたえられる
+  //   第117回 G1班: 限界突破は 新しくは できない
+  box.append(el('div', { class: 'small muted forge-limit', text: cost.over
     ? `この装備は+${maxPlus(cand.id)}まで…のはずだが、\nまだ鍛えられそうだ。（今は+${it.plus || 0}）`
     : `この装備は+${maxPlus(cand.id)}まで鍛えられる。（今は+${it.plus || 0}）` }));
   const before = statLines(cand.id);
@@ -301,6 +301,8 @@ function upgradeBox(game, cand) {
       el('span', { class: `a ${a > bv ? 'up' : ''}`, text: signed(k, a) })));
   }
   box.append(tbl);
+  // 第117回 G1班: 効果の わく（+3・+5 で 開く）
+  box.append(slotLine(cand.id, cand.char, cost.n));
   // 装備している 人の 強さ
   if (cand.char) {
     const slot = it.type;
@@ -364,7 +366,7 @@ async function upgradeLoop(game, ct) {
         value: i,
         label: ITEMS[c.id].name,
         html: `${c.who ? '<span class="tag e">E</span>' : ''}${rareNameHtml(c.id)}${c.who ? `<span class="cnt">${esc(c.whoName)}</span>` : c.n > 1 ? `<span class="cnt">×${c.n}</span>` : ''}`,
-        right: c.seed ? '？？？' : cost ? (cost.reborn ? '？？？' : cost.limit ? `★${cost.lb}へ` : `+${cost.n}へ${cost.over ? '？' : ''}`) : '最大',
+        right: c.seed ? '？？？' : cost ? (cost.reborn ? '？？？' : `+${cost.n}へ${cost.over ? '？' : ''}`) : '最大',
         rightCls: !cost ? 'muted' : lack.ok ? 'gold' : 'dis',
         disabled: !canUpgrade(c.id),
       };
@@ -378,7 +380,7 @@ async function upgradeLoop(game, ct) {
     if (!cost) continue;
     const lack = lackOf(game.me, cost);
     if (!lack.ok) {
-      await ct.say(`${it.name}を${cost.reborn ? 'もう1回' : cost.limit ? `★${cost.lb}に` : `+${cost.n}に`}鍛えるには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\n${lack.mats.length ? '素材が足りないようだな。' : 'ゴールドが足りないようだな。'}`);
+      await ct.say(`${it.name}を${cost.reborn ? 'もう1回' : `+${cost.n}に`}鍛えるには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\n${lack.mats.length ? '素材が足りないようだな。' : 'ゴールドが足りないようだな。'}`);
       await ct.tap(2600);
       if (lack.mats.length) await sourcesFlow(game, ct, lack.mats); // 第64回 ⑥a: 入手先
       line = AGAIN;
@@ -386,7 +388,6 @@ async function upgradeLoop(game, ct) {
     }
     const yes = await ct.ask(cost.reborn
       ? `${it.name}をもう1回鍛えるには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\n…何かが起こりそうだ。鍛えるか？`
-      : cost.limit ? `${it.name}を限界突破（★${cost.lb}）するには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\n突破するか？`
       : `${it.name}を+${cost.n}に鍛えるには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\n鍛えるか？`);
     if (ct.closed) return;
     if (yes !== 0) {
@@ -416,4 +417,181 @@ async function upgradeLoop(game, ct) {
     await ct.tap(2600);
     line = `うむ、いい出来だ。\n${AGAIN}`;
   }
+}
+
+// ───────────── 第117回 G1班: 効果の わく（shared/data/forge-fx.js）─────────────
+const FX_CSS = `
+.forge-fx .fx-slots { display: flex; flex-direction: column; gap: 0.25em; margin: 0.3em 0; }
+.forge-fx .fx-slot { display: grid; grid-template-columns: auto 1fr; gap: 0 0.5em; align-items: baseline; border: 1px solid rgba(255, 214, 107, 0.55); border-radius: 6px; padding: 0.2em 0.5em; }
+.forge-fx .fx-slot .no { color: #ffd66b; white-space: nowrap; }
+.forge-fx .fx-slot.empty { border-style: dashed; color: var(--muted); }
+.forge-fx .fx-slot.shut { border-style: dotted; border-color: rgba(255, 255, 255, 0.25); color: var(--muted); }
+.forge-fx .fx-slot.pick { border-color: #8fe08f; box-shadow: 0 0 6px rgba(143, 224, 143, 0.45); }
+.forge-fx .fx-new { color: #8fe08f; }
+.forge-slot-line { color: #ffd66b; }
+`;
+let fxCss = false;
+function ensureFxCss() {
+  if (fxCss || typeof document === 'undefined') return;
+  fxCss = true;
+  document.head.append(el('style', { id: 'forge-fx-css', text: FX_CSS }));
+}
+
+const PART_NAME = { weapon: '武器', armor: '防具' };
+// 鍛える 画面の 1行（「効果のわく 1/2（+5で もう1つ）」）。next … これから 鍛える 回数（その 時に 開く なら 知らせる）
+function slotLine(id, char, next = null) {
+  const open = fxSlotsOpen(id);
+  const count = char ? fxSlotCount(char, id) : open;
+  const nxt = fxNextSlotPlus(id);
+  const fx = char ? fxListOf(char, id) : [];
+  let text = count ? `効果のわく：${count}つ${fx.length ? `（${fx.map((x) => `${GEAR_FX[x.k]?.short || ''}+${x.v}`).join('・')}）` : '（空き）'}` : '効果のわく：なし';
+  if (next && FX_SLOT_PLUS.includes(next)) text += `\n→ +${next}にすると、わくが1つ開く！`;
+  else if (nxt) text += `（+${nxt}で開く）`;
+  return el('div', { class: 'small forge-slot-line', style: { whiteSpace: 'pre-line' }, text });
+}
+
+// わくの ようす（info の まど）。pick … えらんで いる わくの 番号
+function slotsBox(game, cand, pick = -1, preview = null) {
+  const it = ITEMS[cand.id];
+  const box = el('div', { class: 'ct-item forge-fx' });
+  box.append(el('div', { class: 'hd' }, el('span', { html: rareNameHtml(cand.id) }), el('span', { class: 'rk', text: rankText(cand.id) })));
+  box.append(el('div', { class: 'small muted', text: `${cand.whoName}が装備している（${PART_NAME[fxPart(cand.id)] || ''}）` }));
+  const raw = Array.isArray(cand.char.gearFx?.[baseOf(cand.id)]) ? cand.char.gearFx[baseOf(cand.id)] : [];
+  const count = fxSlotCount(cand.char, cand.id);
+  const list = el('div', { class: 'fx-slots' });
+  for (let i = 0; i < FX_SLOT_PLUS.length; i++) {
+    const x = raw[i];
+    const shut = i >= count;
+    const cls = `fx-slot${shut ? ' shut' : x && GEAR_FX[x.k] ? '' : ' empty'}${i === pick ? ' pick' : ''}`;
+    let text = shut ? `+${FX_SLOT_PLUS[i]}まで鍛えると開く` : x && GEAR_FX[x.k] ? fxText(x.k, x.v) : '（空き）';
+    if (i === pick && preview) text = `${x && GEAR_FX[x.k] ? `${GEAR_FX[x.k].name} → ` : ''}${fxText(preview.k, preview.v)}`;
+    list.append(el('div', { class: cls }, el('span', { class: 'no', text: `わく${i + 1}` }), el('span', { class: i === pick && preview ? 'fx-new' : '', text })));
+  }
+  box.append(list);
+  box.append(el('div', { class: 'small muted', text: `入れた効果の強さ：+${fxSlotV(cand.id)}（★で決まる。鍛えると少し上がる）` }));
+  if (!count) box.append(el('div', { class: 'detail', text: `+${FX_SLOT_PLUS[0]}まで鍛えると、効果のわくが開く。（今は+${it.plus || 0}）` }));
+  return box;
+}
+
+// わくの ある 装備（いっしょに いる 人が 装備して いる 武器・よろい・たて・頭。わくが 1つも ない 物も 出す ＝ 何回で 開くか 見せる）
+function fxCandidates(game) {
+  const out = [];
+  for (const m of myTeam(game)) {
+    for (const slot of UPGRADE_TYPES) {
+      const id = m.char.equip?.[slot];
+      if (!id || !ITEMS[id] || !fxPart(id) || isShopForge(id)) continue;
+      out.push({ id, slot, who: m.key, whoName: m.name, char: m.char });
+    }
+  }
+  return out;
+}
+
+async function fxLoop(game, ct) {
+  let line = 'どの装備のわくに、素材を入れる？\n（装備している物だけ）';
+  let idx = 0;
+  const AGAIN = 'ほかに効果をつける物はあるか？';
+  while (!ct.closed) {
+    const list = fxCandidates(game);
+    if (!list.length) {
+      ct.list(null);
+      ct.info(el('div', { class: 'detail', text: HINTS.fx }));
+      await ct.say('おや？店では買えない装備（★2から）を、\n装備していないようだな。\n鍛えてわくを開けたら、また来てくれ。');
+      await ct.tap(2200);
+      return;
+    }
+    await ct.say(line);
+    const rows = list.map((c, i) => {
+      const n = fxSlotCount(c.char, c.id);
+      return {
+        value: i,
+        label: ITEMS[c.id].name,
+        html: `<span class="tag e">E</span>${rareNameHtml(c.id)}<span class="cnt">${esc(c.whoName)}</span>`,
+        right: n ? `わく${n}` : `+${FX_SLOT_PLUS[0]}で`,
+        rightCls: n ? 'gold' : 'dis',
+        disabled: !n,
+      };
+    });
+    const pick = await ct.pick(rows, { start: Math.min(idx, rows.length - 1), onMove: (x) => ct.info(x ? slotsBox(game, list[x.value]) : null) });
+    if (ct.closed || !pick) return;
+    idx = pick.value;
+    const r = await fxOne(game, ct, list[pick.value]);
+    if (r === 'close') return;
+    line = r || AGAIN;
+  }
+}
+
+// 1つの 装備: わくを えらぶ → 素材を えらぶ → 入れる
+async function fxOne(game, ct, cand) {
+  const count = fxSlotCount(cand.char, cand.id);
+  let slot = 0;
+  if (count > 1) {
+    await ct.say('どのわくに入れる？\n（入っている効果は、入れ替わる）');
+    const raw = cand.char.gearFx?.[baseOf(cand.id)] || [];
+    const rows = Array.from({ length: count }, (_, i) => ({ value: i, label: `わく${i + 1}`, right: raw[i] && GEAR_FX[raw[i].k] ? `${GEAR_FX[raw[i].k].short}+${raw[i].v}` : '空き', rightCls: raw[i] ? 'gold' : 'muted' }));
+    const p = await ct.pick(rows, { list: false, onMove: (x) => ct.info(slotsBox(game, cand, x ? x.value : -1)) });
+    if (ct.closed) return 'close';
+    if (!p) return null;
+    slot = p.value;
+  }
+  // 持って いる 素材（入れられる 数）を 先に
+  const enough = (m) => itemCount(game.me, m.mat) >= fxSlotCost(cand.id, m.mat).mats[0][1];
+  const mats = fxMatsFor(cand.id).sort((a, b) => enough(b) - enough(a));
+  await ct.say(`わく${slot + 1}に、どの素材を入れる？\n（素材で効果が決まる）`);
+  const rows = mats.map((m, i) => {
+    const cost = fxSlotCost(cand.id, m.mat);
+    const lack = lackOf(game.me, cost);
+    const block = fxSlotBlock(cand.char, cand.id, slot, m.mat);
+    return {
+      value: i,
+      label: ITEMS[m.mat].name,
+      html: `${esc(ITEMS[m.mat].name)}<span class="cnt">×${itemCount(game.me, m.mat)}</span>`,
+      right: GEAR_FX[m.k].name,
+      rightCls: block ? 'muted' : lack.ok ? 'gold' : 'dis',
+    };
+  });
+  const info = (i) => {
+    const m = mats[i];
+    const block = fxSlotBlock(cand.char, cand.id, slot, m.mat);
+    // 入れられない 時は 前と 後を 見せない（わくの 今の ようす だけ）
+    const box = slotsBox(game, cand, slot, block ? null : { k: m.k, v: fxSlotV(cand.id, m.mat) });
+    box.append(el('div', { class: 'small', text: `${ITEMS[m.mat].name}を入れると：${GEAR_FX[m.k].desc}` }));
+    if (block) box.append(el('div', { class: 'small dis', text: block }));
+    box.append(costBlock(game, fxSlotCost(cand.id, m.mat)));
+    return box;
+  };
+  const p = await ct.pick(rows, { onMove: (x) => ct.info(x ? info(x.value) : null) });
+  if (ct.closed) return 'close';
+  if (!p) return null;
+  const m = mats[p.value];
+  const cost = fxSlotCost(cand.id, m.mat);
+  const block = fxSlotBlock(cand.char, cand.id, slot, m.mat);
+  if (block) {
+    await ct.say(block);
+    await ct.tap(2000);
+    return null;
+  }
+  const lack = lackOf(game.me, cost);
+  if (!lack.ok) {
+    await ct.say(`わくに${ITEMS[m.mat].name}を入れるには、\n${matsText(cost.mats)}と${cost.gold}ゴールドがいる。\n${lack.mats.length ? '素材が足りないようだな。' : 'ゴールドが足りないようだな。'}`);
+    await ct.tap(2400);
+    if (lack.mats.length) await sourcesFlow(game, ct, lack.mats); // 第64回 ⑥a: 入手先
+    return null;
+  }
+  const yes = await ct.ask(`${cand.whoName}の${ITEMS[cand.id].name}のわく${slot + 1}に、\n${matsText(cost.mats)}と${cost.gold}ゴールドで、\n${fxText(m.k, fxSlotV(cand.id, m.mat))}をつけるか？`);
+  if (ct.closed) return 'close';
+  if (yes !== 0) return null;
+  game.audio.sfx('hammer');
+  const res = await request(game, { kind: 'forge', action: 'fx', who: cand.who, slot: cand.slot, index: slot, mat: m.mat });
+  ct.updGold();
+  if (!res.ok) {
+    await ct.say(res.text || 'おや？何かおかしいようだな。');
+    await ct.tap(2000);
+    return null;
+  }
+  setTimeout(() => game.audio.sfx('sparkle'), 600);
+  const next = fxCandidates(game).find((c) => c.id === cand.id && c.who === cand.who);
+  if (next) ct.info(slotsBox(game, next));
+  await ct.say(res.text, { narr: true });
+  await ct.tap(2600);
+  return 'いい光り方だ。\nほかに効果をつける物はあるか？';
 }

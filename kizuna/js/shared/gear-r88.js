@@ -10,10 +10,10 @@
 //   orb: { el, v? }  … アクセの 玉。武器の ふつうの 攻撃に その 属性（武器に 属性が あれば そちらが 先。v は 強さ。ない ときは 5）
 //   set: '組の id'   … そろい（data/gear-sets.js）
 // ここは ITEMS と 組の データだけを 見る（data/gear-fx.js が よぶので、gear-fx.js は import しない）
-import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=52700770c539';
-import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=52700770c539';
+import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=71877288ec11';
+import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=71877288ec11';
 // G9班: 生まれ変わりの 条件の ライバル（need.rivals）
-import { RIVAL_BY_ID } from './data/rivals-r88.js?v=52700770c539';
+import { RIVAL_BY_ID } from './data/rivals-r88.js?v=71877288ec11';
 // G9班: 天候の 職業（気象予報士〜天候の神）。天候棒の「使う」が 今の 天気で かわる（docs/plan-r88-anime-gear.md の 4-12）
 export const WEATHER_JOBS = new Set(['kishou', 'otenki_caster', 'tenkou_tsukai', 'weather_god']);
 
@@ -43,17 +43,28 @@ export function wornSetIds(char, setId) {
   return [...out];
 }
 // 持って いる 品（ふくろ・預かり所・装備。もとの id）
-export function ownedIds(char) {
+//   第117回 G1班: ガチャ・まぼろしの 回ろうの 写しの 品（ITEMS[id].orig。data/gacha-copy.js）は もとの 品を 持って いる と 数える（図鑑・とびら・ガチャの のこり）。
+//   copies: false … 写しを 数えない（そろいの 強さ。写しは 強さに ならない）
+export function ownedIds(char, { copies = true } = {}) {
   const out = new Set();
-  for (const e of Array.isArray(char?.items) ? char.items : []) if (e?.id && e.n > 0 && ITEMS[e.id]) out.add(baseItemId(e.id));
-  for (const e of Array.isArray(char?.bank?.items) ? char.bank.items : []) if (e?.id && e.n > 0 && ITEMS[e.id]) out.add(baseItemId(e.id));
-  for (const [, id] of equipped(char)) out.add(baseItemId(id));
+  const add = (id) => {
+    const it = ITEMS[id];
+    if (!it) return;
+    if (it.orig) {
+      if (copies) out.add(it.orig);
+      return;
+    }
+    out.add(baseItemId(id));
+  };
+  for (const e of Array.isArray(char?.items) ? char.items : []) if (e?.id && e.n > 0) add(e.id);
+  for (const e of Array.isArray(char?.bank?.items) ? char.bank.items : []) if (e?.id && e.n > 0) add(e.id);
+  for (const [, id] of equipped(char)) add(id);
   return out;
 }
 export function ownedSetIds(char, setId) {
   const set = GEAR_SETS[setId];
   if (!set) return [];
-  const own = ownedIds(char);
+  const own = ownedIds(char, { copies: false });
   return set.items.filter((id) => own.has(id));
 }
 // 数（rule: 'wear' | 'own'。party は battle-r88.js が 数える）
