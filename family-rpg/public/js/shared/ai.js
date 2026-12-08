@@ -28,7 +28,7 @@ import { tokeiQuiet } from './battle-tokei.js';
 // 第82回 A: 犬夜叉の 系統の オート（おすわり！・ばくりゅうはの かまえ・風の技。battle-r82a.js）
 import { r82aPlan } from './battle-r82a.js';
 // 第82回 B班: YAIBA の 系統の 玉がえ・かみなり雲・きょだい化（battle-r82b.js）
-import { r82bPlan } from './battle-r82b.js';
+import { r82bPlan, tamaBlock } from './battle-r82b.js';
 // 第83回 B班: ぬ〜べ〜の 系統の オート（おにの手を 出す・ふういんしなおす・かんのんきょう・おふだ。battle-r83b.js）
 import { r83bPlan, r83bSeal } from './battle-r83b.js';
 // 第83回 A班: 封神演義の 系統の 作戦・先読みの策・強化ふうじ・太極図・軍師の号令・ほう神計画（battle-r83a.js）
@@ -478,6 +478,8 @@ export function canUse(b, c, id) {
   if (!weaponOk(a, c.weaponCat)) return false;
   // 第84回 A班: れい丸が 足りない 技は 使えない（battle-r84a.js）
   if (!reiOk(c, a)) return false;
+  // 第119回 R8: 玉がえは YAIBA の 職業の 時 だけ（battle-r82b.js）
+  if (tamaBlock(c, a)) return false;
   // 第85回 A班: 大砲の 呪文は となえて いないと えらばない（battle-r85a.js）
   if (r85aLocked(c, a)) return false;
   return mpCost(c.penChar, id) <= c.mp;

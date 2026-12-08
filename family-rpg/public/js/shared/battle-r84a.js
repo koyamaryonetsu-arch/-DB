@@ -7,6 +7,8 @@
 //     戦いの はじめは まんたん（c.r84aRei が まだ ない ＝ まんたん）
 //   ・ほかの 職業に 転職した あと（覚えた 技は どの 職業でも 使える）: れい丸の 技を 1つでも 覚えて いれば 2発（OTHER_REI）。
 //     この 系統の ふりょうに もどった 時も 2発（覚えて いれば）
+//     第119回 R8: ほかの 職業では れい丸の 札は 1発でも うった 時 だけ 出す（いつも「霊丸2」が 出て いた。2発は 技の 決まり なので 残す。
+//     れい丸 なしで うち放題に すると 霊丸・最大出力 などが 強すぎる・使えなく すると「覚えた 技は どの 職業でも」に 合わない）
 //   ・「れい力をためる」で 1発・「とう気をねる」で 2発 もどる（上限まで。type 'r84aCharge'）
 //   ・のこりが 少ないほど 強い 技（rei.low。第98回 K4班 元ヤンのけいじ）: 威力が ×（1 ＋ low ×（最大 − のこり）÷（最大 − 1））。まんたんで ×1・のこり 1発で ×（1＋low）
 //   ・のこりを ぜんぶ うつ 技（rei.all）: うった 数で 強さが かわる（base ＋ per × 数 ／ hitsPer … 数 × hitsPer 回 当てる。upTo … うつ 数の 上限）。
@@ -47,6 +49,8 @@ const knowsRei = (c) => {
   return (c?.abilities || []).some((id) => reiIds.has(id));
 };
 
+// 第119回 R8: この 系統の 職業か（職業の データに れい丸の 数が ある 天下一の格闘王 なども 入る）
+export const reiLine = (c) => !!(JOBS[c?.job]?.reiMax || R84A_LINE.includes(c?.job));
 // 戦い 1回に 持てる れい丸の 数（c … 戦いの 人・pub）
 export function reiMax(c) {
   if (!c || c.mon) return 0;
@@ -214,7 +218,8 @@ export function r84aRise(b, t, ev) {
 export function r84aPub(c) {
   const out = {};
   const max = reiMax(c);
-  if (max) out.r84aRei = { n: reiLeft(c), max };
+  // 第119回 R8: other … 今の 職業が この 系統で ない（覚えた れい丸の 技の 2発）。札は 1発でも うった 時 だけ（client/battle-r84a.js）
+  if (max) out.r84aRei = { n: reiLeft(c), max, ...(reiLine(c) ? {} : { other: true }) };
   if (c.r84aNakama) out.r84aNakama = c.r84aNakama.left;
   if (c.r84aRise) out.r84aRise = c.r84aRise.left;
   if (riseOf(c)) out.r84aRose = !!c.r84aRose;

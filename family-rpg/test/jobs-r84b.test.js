@@ -19,7 +19,7 @@ import { JOB_SAY, JOB_SAY_MASC, jobDoneText } from '../public/js/shared/data/job
 import { TRIAL_WORDS, trialJob, masterName } from '../public/js/shared/data/job-trials.js';
 import { VEHICLES } from '../public/js/shared/data/vehicles.js';
 import { PHANTOM_ADJ, phantomSkills } from '../public/js/shared/battle-trial.js';
-import { FORMS, FORM_ORDER, FORM_PCT, OTHER_PCT, EVA_CAP, BOOST_CAP, START_FORM, formPct, formOf, boostCount, hiryuMult, r84bEva, r84bSpeed } from '../public/js/shared/battle-r84b.js';
+import { FORMS, FORM_ORDER, FORM_PCT, OTHER_PCT, EVA_CAP, BOOST_CAP, START_FORM, formPct, formCap, formOf, boostCount, hiryuMult, r84bEva, r84bSpeed } from '../public/js/shared/battle-r84b.js';
 import { setWeather } from '../public/js/shared/battle-weather.js';
 import { jobLabel } from '../public/js/shared/job-label.js';
 import { newCharacter, changeJob, jobUnlocked, jobKnown, gainExp, expForLevel, fullHeal, learnedAbilities, hiraAllowed } from '../public/js/shared/stats.js';
@@ -234,7 +234,7 @@ test('第84回 B の 技は 全部 戦いで 使えて、攻撃技は ダメー�
 });
 
 // ───────────── 水の すがた・お湯の すがた ─────────────
-test('第84回 B の 姿: 段で 上がる 量・ほかの 職業に 変わった あと・初めは お湯・キャラに 項目を 足さない', () => {
+test('第84回 B の 姿: 段で 上がる 量・ほかの 職業に 変わった あと（第119回: 使うまで 姿 なし）・初めは お湯・キャラに 項目を 足さない', () => {
   assert.deepEqual(FORM_ORDER, ['mizu', 'oyu']);
   for (const k of FORM_ORDER) {
     assert.equal(FORMS[k].name, k === 'mizu' ? '水の姿' : 'お湯の姿');
@@ -242,10 +242,13 @@ test('第84回 B の 姿: 段で 上がる 量・ほかの 職業に 変わっ�
   }
   assert.deepEqual(NEW.map((j) => formPct({ job: j, abilities: [] })), [0.15, 0.2, 0.25]);
   assert.deepEqual(FORM_PCT.slice(1), [0.15, 0.2, 0.25]);
-  // ほかの 職業: 水をかぶる を 覚えて いれば 上級職の 量
-  assert.equal(formPct({ job: 'warrior', abilities: ['ms_mizu'] }), OTHER_PCT);
+  // ほかの 職業: 水をかぶる を 覚えて いれば 上級職の 量（第119回 R8: 戦いの はじめは 姿 なし。水をかぶる／お湯をかぶる を 使った あとだけ）
+  assert.equal(formCap({ job: 'warrior', abilities: ['ms_mizu'] }), OTHER_PCT);
+  assert.equal(formPct({ job: 'warrior', abilities: ['ms_mizu'] }), 0, '使う 前は 姿 なし');
+  assert.equal(formPct({ job: 'warrior', abilities: ['ms_mizu'], r84bForm: 'mizu' }), OTHER_PCT);
   assert.equal(OTHER_PCT, 0.15);
   assert.equal(formPct({ job: 'warrior', abilities: ['ms_amaguri'] }), 0);
+  assert.equal(formCap({ job: 'warrior', abilities: ['ms_amaguri'] }), 0);
   assert.equal(formPct({ job: 'ranma', side: 'enemy', abilities: [] }), 0, '敵は 姿を 持たない');
   const { b, c, me } = setup('ranma');
   assert.equal(START_FORM, 'oyu');

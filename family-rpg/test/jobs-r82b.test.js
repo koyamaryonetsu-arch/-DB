@@ -249,7 +249,7 @@ test('第82回 B の 技は 全部 戦いで 使えて、攻撃技は ダメー�
 });
 
 // ───────────── 玉がえの しくみ ─────────────
-test('第82回 B の 玉: 段で 持てる 玉・ほかの 職業に 変わった あと・初めは 雷', () => {
+test('第82回 B の 玉: 段で 持てる 玉・ほかの 職業に 変わった あとは なし（第119回）・初めは 雷', () => {
   assert.deepEqual(TAMA_ORDER, ['bolt', 'fire', 'water', 'ice', 'wind', 'light']);
   for (const el of [...TAMA_ORDER, 'blast']) {
     assert.ok(TAMA[el]?.name && TAMA[el].mark && /^#[0-9a-f]{6}$/.test(TAMA[el].color), el);
@@ -259,10 +259,10 @@ test('第82回 B の 玉: 段で 持てる 玉・ほかの 職業に 変わっ�
   assert.deepEqual(tamaSet({ job: 'raijin_sword', abilities: [] }), ['bolt']);
   assert.deepEqual(tamaSet({ job: 'yaiba', abilities: [] }), ['bolt', 'fire', 'water', 'ice']);
   assert.deepEqual(tamaSet({ job: 'ryujin_samurai', abilities: [] }), TAMA_ORDER);
-  // ほかの 職業: 玉がえを 覚えて いれば 4つ（竜神けんのサムライの 技も 覚えて いれば 6つ）・覚えて いなければ 雷・この 系統の 技が なければ なし
-  assert.deepEqual(tamaSet({ job: 'warrior', abilities: ['yb_tamagae', 'yb_zokusei'] }), ['bolt', 'fire', 'water', 'ice']);
-  assert.deepEqual(tamaSet({ job: 'warrior', abilities: ['yb_tamagae', 'ry_tachi'] }), TAMA_ORDER);
-  assert.deepEqual(tamaSet({ job: 'warrior', abilities: ['kk_men', 'rj_raikou'] }), ['bolt']);
+  // 第119回 R8: ほかの 職業では 覚えた 技が あっても 玉は ない（前は 玉がえを 覚えて いれば 4つ・6つ、この 系統の 技だけなら 雷）
+  assert.deepEqual(tamaSet({ job: 'warrior', abilities: ['yb_tamagae', 'yb_zokusei'] }), []);
+  assert.deepEqual(tamaSet({ job: 'warrior', abilities: ['yb_tamagae', 'ry_tachi'] }), []);
+  assert.deepEqual(tamaSet({ job: 'warrior', abilities: ['kk_men', 'rj_raikou'] }), []);
   assert.deepEqual(tamaSet({ job: 'warrior', abilities: ['kk_men'] }), []);
   assert.deepEqual(tamaSet({ job: 'yaiba', mon: true }), [], '仲間の 魔物は 玉なし');
   assert.equal(tamaOf({ job: 'yaiba', abilities: [] }), 'bolt');
@@ -297,7 +297,7 @@ test('第82回 B の 玉: 玉がえで 剣の 技の 属性が 変わる・素�
   assert.equal(pub(b2.allies[0]).tama, 'bolt');
 });
 
-test('第82回 B の 玉: 段で ちがう（小僧は 属性なし・雷神剣の剣士は 雷・ほかの 職業でも 覚えた 技）', () => {
+test('第82回 B の 玉: 段で ちがう（小僧は 属性なし・雷神剣の剣士は 雷・ほかの 職業では 玉 なし〈第119回〉）', () => {
   {
     const { b, me } = setup('samurai_kid');
     assert.equal(pub(me).tama, undefined, '小僧は 玉なし');
@@ -312,12 +312,17 @@ test('第82回 B の 玉: 段で ちがう（小僧は 属性なし・雷神剣�
     assert.ok(!me.abilities.includes('yb_tamagae'));
   }
   {
-    // ヤイバを きわめて 戦士に: 玉がえを 覚えて いるので 4つの 玉
+    // ヤイバを きわめて 戦士に: 第119回 R8 から 玉は ない（札も 出ない・玉がえは えらべない・玉の 技は 属性なし）
     const { b, me } = setup('warrior', { extra: ['samurai_kid', 'raijin_sword', 'yaiba'] });
     assert.ok(me.abilities.includes('yb_tamagae'));
-    use(b, me, { type: 'ability', id: 'yb_tamagae', tama: 'ice' });
+    assert.equal(pub(me).tama, undefined, '戦士の 時は 雷玉の 札が 出ない');
+    assert.ok(readyUp(b, me));
+    const r = b.command(me.id, { type: 'ability', id: 'yb_tamagae', tama: 'ice' }, 's1');
+    assert.equal(r.ok, false, '玉がえは えらべない');
+    assert.match(r.reason, /YAIBA/);
     const act = use(b, me, { type: 'ability', id: 'yb_zokusei' });
-    assert.equal(act.fx.element, 'ice');
+    assert.equal(act.fx.element, undefined, '玉 なしの 形（属性なし）');
+    assert.ok(dmgOf(act) > 0);
   }
 });
 

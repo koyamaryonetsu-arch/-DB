@@ -80,6 +80,8 @@ import { skillMods, evMods } from './skill-tier.js';
 import { abilityTags, newFeat, BIG_HIT } from './data/phantom.js';
 // 第51回 C1: 幻の職業の 物理の 技（仲間の 数・ためた 気・影分身で 強く なる。battle-phantom-a.js）
 import { phantomAPhys } from './battle-phantom-a.js';
+// 第119回 R8: ためた 気で ドラゴンボールの 技 ぜんぶが 強く なる・気の 札（battle-ki.js）
+import { kiAbility, kiPub } from './battle-ki.js';
 // 第51回 C2: 幻の職業の 先読み・バリア・二重呪文・剣気（battle-r51b.js）
 import { r51bEffect, r51bPerform, r51bAfterCast, barrierDamage, kenkiCrit, kenkiMult, kenkiGain, r51bPub } from './battle-r51b.js';
 // 第66回 A: ポケモンマスターの 仲間の 魔物と いっしょの 技（monPal。battle-r66a.js）
@@ -89,7 +91,7 @@ import { genkiAct } from './battle-genki.js';
 // 第66回 E2: セーブと ロード（ゲームの神）・楽天ポイント（楽天ゴールド・ブラックカードマン）。battle-r66e2.js
 import { r66e2Effect, cardPtMult } from './battle-r66e2.js';
 // 第82回 B班: YAIBA の 系統の 玉がえ・きょだい化・雷神の守り・四つ玉斬り（battle-r82b.js）
-import { r82bPhys, r82bEffect, r82bTurnStart, r82bElement, r82bDamage, r82bPub } from './battle-r82b.js';
+import { r82bPhys, r82bEffect, r82bTurnStart, r82bElement, r82bDamage, r82bPub, tamaBlock } from './battle-r82b.js';
 import { sameNameOff, offList } from './cmd-off.js';
 // 第82回 A: 犬夜叉の 系統（ようかい化・おすわり！・風の技・ばくりゅうは。battle-r82a.js）
 import { r82aTurnStart, r82aEffect, r82aPhysMult, r82aDamage, r82aResolve, r82aPub } from './battle-r82a.js';
@@ -736,6 +738,8 @@ export class Battle {
         if (mpCost(c.penChar, cmd.id) > c.mp) return { ok: false, reason: 'MPが足りない' };
         // 第84回 A班: れい丸が 足りない（battle-r84a.js）
         if (!reiOk(c, a)) return { ok: false, reason: reiReason(c, a) };
+        // 第119回 R8: 玉がえは YAIBA の 職業の 時 だけ（battle-r82b.js）
+        if (tamaBlock(c, a)) return { ok: false, reason: tamaBlock(c, a) };
         return { ok: true };
       }
       case 'mahouken': {
@@ -1292,6 +1296,8 @@ export class Battle {
   }
 
   applyAbility(c, a, cmd, ev, powMult, givenTargets) {
+    // 第119回 R8: ためた 気（c.ki）が あれば ドラゴンボールの 攻撃の 技に のせる（battle-ki.js）
+    if (c.ki > 0) a = kiAbility(this, c, a, ev);
     const eff = a.effect;
     // 第3部 第1章 第3幕: こたえる の えらんだ 答え（cmd.choice。battle-c9c.js）
     this.curCmd = cmd;
@@ -2956,7 +2962,8 @@ export function pub(c) {
     atkWk: c.side === 'ally' ? atkWkOf(c) : undefined,
     pc: c.side === 'ally' ? c.penChar : undefined,
     // 今の 魔力・回復魔力（バフも 入れる）。技の せつめいで 今の 魔力での ダメージを 出す（第50回 N1。shared/skill-power.js）
-    pow: c.side === 'ally' ? { mag: Math.round(effMag(c)), heal: Math.round(c.healPow || 0) } : undefined,
+    //   第119回 R8: ki … ためた 気（技の せつめいの「気：2／3」。気を ためる 技を 覚えて いる 人だけ。battle-ki.js）
+    pow: c.side === 'ally' ? { mag: Math.round(effMag(c)), heal: Math.round(c.healPow || 0), ki: kiPub(c).ki } : undefined,
     favs: c.side === 'ally' ? c.favs : undefined,
     // 第71回: 命令の 一覧に 出さない 技（client/battle.js の openCommand）。第118回 R2: autoOff と 同じ 中み
     cmdOff: c.side === 'ally' && c.cmdOff?.length ? c.cmdOff : undefined,
@@ -2996,6 +3003,8 @@ export function pub(c) {
     ...r88mPub(c),
     // ともしび・スイトール1号・ホシモリの 夜明けの めもり（第3部 第1章 第1幕。battle-c9a.js）
     ...c9aPub(c),
+    // ためた 気・力ため（第119回 R8。battle-ki.js）
+    ...kiPub(c),
   };
 }
 

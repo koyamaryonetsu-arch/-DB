@@ -1,9 +1,9 @@
 // 第82回 B班: YAIBA の 系統の 戦いの 画面（shared/battle-r82b.js の 玉がえ）
 //   ・tamaMenu … 「玉がえ」を えらぶと、持てる 玉の 一覧（今の 玉に「今」）。えらぶと { type: 'ability', id, tama } を おくる
 //   ・r82bMarks … 仲間の まどの 小さな 札（今の 玉「雷玉」・きょだい化「きょだい3」・雷神の守り「雷守3」。battle-buffs.js の unitMarks）
-//     家族 みんなの 画面に 出る（pub の tama・kyodai・raiGuard）
+//     家族 みんなの 画面に 出る（pub の tama・kyodai・raiGuard）。第119回 R8: 玉の 札は 今の 職業が YAIBA の 系統の 時 だけ
 // css/style.css は ほかの 人も かえるので、CSS は ここで 入れる（battle-buffs.js と おなじ やりかた）
-import { TAMA, tamaSet, tamaOf } from '../shared/battle-r82b.js';
+import { TAMA, tamaSet, tamaOf, TAMA_NONE } from '../shared/battle-r82b.js';
 import { ELEMENT_NAMES } from '../shared/data/abilities.js';
 
 const CSS = `
@@ -38,7 +38,12 @@ export function tamaMenu(view, a, id, back) {
     right: ELEMENT_NAMES[el],
     value: el,
   }));
-  if (!items.length) return view.send({ type: 'ability', id });
+  // 第119回 R8: 玉は YAIBA の 職業の 時 だけ。ほかの 職業では えらばずに もどる（わけを 出す。サーバーも ことわる）
+  if (items.length < 2) {
+    back();
+    view.info(`【${TAMA_NONE}】`);
+    return;
+  }
   const start = Math.max(0, set.indexOf(cur));
   view.showMenu(items, (it) => view.send({ type: 'ability', id, tama: it.value }), back, 'どの玉をはめる？', (it) => {
     if (!it) return;

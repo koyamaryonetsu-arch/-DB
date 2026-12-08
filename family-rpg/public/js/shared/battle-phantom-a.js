@@ -16,7 +16,9 @@ import { JOBS } from './data/jobs.js';
 import { stackBuff } from './battle.js';
 import { BUFF_ACTS } from './buff-acts.js';
 
-export const KI_MAX = 3;
+// 第119回 R8: 気の 上限は data/ki-r119.js（ドラゴンボールの 技 ぜんぶに 効く。shared/battle-ki.js）
+import { KI_MAX } from './data/ki-r119.js';
+export { KI_MAX };
 export const CLONE_MAX = 6;
 // 自動最適化で 上げる じゅん
 export const OPT_STATS = ['atk', 'def', 'agi', 'mag'];
