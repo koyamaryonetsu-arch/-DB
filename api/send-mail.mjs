@@ -1,6 +1,6 @@
 // 通知メールを会社のメールサーバー（SMTP）から送る（2026-12-02）
 // GAS（CaseMail.gs）が「送る方法＝会社のメールサーバー」の時に呼ぶ。認証は x-flush-key = SUPABASE_SERVICE_ROLE_KEY（flush-notifications と同じ）
-//   POST { to:[], cc:[], subject, text, fromName, attachments:[{ filename, contentType, content(base64) }] } → { ok, messageId, from, accepted, rejected }
+//   POST { to:[], cc:[], subject, text, fromName, from（送り主・菱熱のアドレスだけ。2026-12-08）, attachments:[{ filename, contentType, content(base64) }] } → { ok, messageId, from, accepted, rejected }
 //   POST ?check=1 → ログインできるか確かめる（送らない）→ { ok, configured, from }
 // 必須 ENV（値は小山さんが Vercel に入れる）: SMTP_HOST / SMTP_USER / SMTP_PASS。任意: SMTP_PORT（既定 587）・SMTP_FROM（既定 SMTP_USER）
 // 設定が無い時は { ok:false, notConfigured:true } を返す（GAS は今まで通り Gmail で送る）
@@ -34,9 +34,12 @@ export default async function handler(req, res, deps) {
     const b = req.body || {};
     const to = [].concat(b.to || []).map((x) => String(x).trim()).filter(Boolean);
     if (!to.length) return res.status(400).json({ ok: false, error: '宛先がありません' });
-    const msg = buildMessage({ from: cfg.from, fromName: b.fromName || '菱熱工業', to, cc: b.cc || [], subject: b.subject || '', text: b.text || '', attachments: b.attachments || [] });
-    const r = await smtpSend(connect(cfg), { user: cfg.user, pass: cfg.pass }, { from: cfg.from, recipients: msg.recipients, raw: msg.raw });
-    return res.status(200).json({ ok: true, messageId: msg.messageId, from: cfg.from, accepted: r.accepted, rejected: r.rejected });
+    // 送り主は会社ごと（2026-12-08）: GAS が from を渡す。菱熱のアドレスだけ（Gmail の「他のアドレス」に登録が要る）。無い・違う時は SMTP_FROM
+    const want = String(b.from || '').trim().toLowerCase();
+    const from = /^[^\s@]+@ryonetsu(-ai)?\.com$/.test(want) ? want : cfg.from;
+    const msg = buildMessage({ from, fromName: b.fromName || '菱熱工業', to, cc: b.cc || [], subject: b.subject || '', text: b.text || '', attachments: b.attachments || [] });
+    const r = await smtpSend(connect(cfg), { user: cfg.user, pass: cfg.pass }, { from, recipients: msg.recipients, raw: msg.raw });
+    return res.status(200).json({ ok: true, messageId: msg.messageId, from, accepted: r.accepted, rejected: r.rejected });
   } catch (e) {
     console.error('SMTP 送信エラー', e);
     return res.status(200).json({ ok: false, error: String(e.message || e), from: cfg.from });
