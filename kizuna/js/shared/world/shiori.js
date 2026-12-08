@@ -7,34 +7,34 @@
 //   ・まだ 開いて いない しくみは 出さない（数にも 入れない）。先の 章で 開く 物も 入れない
 //   ・ボスの 名前・物語の 先・かくれた 職業の じょうけんは 書かない。名前を 知らない 物は「？？？」
 //   ・物語の 幕の 名前は、その 幕の はじまりの 文字（ゲームの 中の chapter）を 見た あとだけ
-import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=8d6ef8f81147';
-import { OBJECTIVE_TALK } from '../data/party-talk.js?v=8d6ef8f81147';
-import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=8d6ef8f81147';
-import { jobLine } from '../data/fq-common.js?v=8d6ef8f81147';
-import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=8d6ef8f81147';
-import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=8d6ef8f81147';
-import { tmLvCap, tmTitle } from '../data/treasure.js?v=8d6ef8f81147';
-import { tmPlaceShort } from '../data/treasure-hint.js?v=8d6ef8f81147';
-import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=8d6ef8f81147';
-import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=8d6ef8f81147';
-import { phantomBook } from '../data/phantom.js?v=8d6ef8f81147';
-import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=8d6ef8f81147';
-import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=8d6ef8f81147';
-import { bestiaryOrder } from '../data/companions.js?v=8d6ef8f81147';
-import { MONSTERS } from '../data/monsters.js?v=8d6ef8f81147';
-import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=8d6ef8f81147';
-import { ITEMS } from '../data/items.js?v=8d6ef8f81147';
-import { MAPS, condOk } from '../maps/index.js?v=8d6ef8f81147';
-import { jobLabel } from '../job-label.js?v=8d6ef8f81147';
+import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=108367d4f24c';
+import { OBJECTIVE_TALK } from '../data/party-talk.js?v=108367d4f24c';
+import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=108367d4f24c';
+import { jobLine } from '../data/fq-common.js?v=108367d4f24c';
+import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=108367d4f24c';
+import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=108367d4f24c';
+import { tmLvCap, tmTitle } from '../data/treasure.js?v=108367d4f24c';
+import { tmPlaceShort } from '../data/treasure-hint.js?v=108367d4f24c';
+import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=108367d4f24c';
+import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=108367d4f24c';
+import { phantomBook } from '../data/phantom.js?v=108367d4f24c';
+import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=108367d4f24c';
+import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=108367d4f24c';
+import { bestiaryOrder } from '../data/companions.js?v=108367d4f24c';
+import { MONSTERS } from '../data/monsters.js?v=108367d4f24c';
+import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=108367d4f24c';
+import { ITEMS } from '../data/items.js?v=108367d4f24c';
+import { MAPS, condOk } from '../maps/index.js?v=108367d4f24c';
+import { jobLabel } from '../job-label.js?v=108367d4f24c';
 // 第80回 E班: ボスに 負けた 時の ヒント（今までに 出た 物。物語の だんに 出す）
-import { bossHintsSeen } from '../data/boss-hints.js?v=8d6ef8f81147';
+import { bossHintsSeen } from '../data/boss-hints.js?v=108367d4f24c';
 // 第88回 G4班: 作品の ガチャガチャ・七つの玉
-import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=8d6ef8f81147';
-import { workName } from '../data/works.js?v=8d6ef8f81147';
+import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=108367d4f24c';
+import { workName } from '../data/works.js?v=108367d4f24c';
 // 第88回 G9班: ドラゴンボール（data/shenron-r88.js）
-import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=8d6ef8f81147';
+import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=108367d4f24c';
 // 第88回 G3班: まぼろしの回廊（shared/rivals-r88.js）
-import { rivalTrack, rivalRec } from '../rivals-r88.js?v=8d6ef8f81147';
+import { rivalTrack, rivalRec } from '../rivals-r88.js?v=108367d4f24c';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -301,7 +301,7 @@ function phantomTrack(c) {
     : { name: '？？？', where: '', state: 'unknown', right: '' })).sort(byState);
   return {
     id: 'phantom', name: '幻の職業', now: rows.filter((r) => r.got).length, total: rows.length, unit: 'こ',
-    where: `${npcWhere('priestess') || 'ルミナの町'}の神殿`, note: '詳しい条件は、メニューの「冒険」→「幻の書」で見られる。', items,
+    where: `${npcWhere('priestess') || 'ルミナの町'}の神殿`, note: '詳しい条件は、メニューの「幻の書」で見られる。', items,
   };
 }
 
@@ -325,7 +325,7 @@ function zukanTrack(c) {
     if (br) bred++;
   }
   return {
-    id: 'zukan', name: '魔物図鑑', now: seen, total: order.length, unit: 'しゅ', where: 'メニューの「冒険」→「図鑑」',
+    id: 'zukan', name: '魔物図鑑', now: seen, total: order.length, unit: 'しゅ', where: 'メニューの「図鑑」',
     note: `仲間にした魔物：${friend}しゅ\n配合で生んだ魔物：${bred}しゅ`, items: [],
     extra: [{ name: '仲間にした魔物', right: `${friend}しゅ` }, { name: '配合で生んだ魔物', right: `${bred}しゅ` }],
   };
@@ -402,7 +402,7 @@ function missionTrack(c, ctx) {
   if (!m || m.offline || !m.week) return null;
   const list = m.week.list || [];
   return {
-    id: 'mission', name: '家族ミッション', now: list.filter((x) => x.done).length, total: list.length, unit: 'つ', where: 'メニューの「冒険」→「家族ミッション」',
+    id: 'mission', name: '家族ミッション', now: list.filter((x) => x.done).length, total: list.length, unit: 'つ', where: 'メニューの「家族ミッション」',
     note: `今週のミッション（残り${m.week.days}日）。\n家族サーバーで、2人以上が一緒に遊ぶと進む。`,
     items: list.map((x) => ({ name: x.text, right: x.done ? '達成！' : `${x.now}/${x.need}`, state: x.done ? 'done' : 'now' })),
   };

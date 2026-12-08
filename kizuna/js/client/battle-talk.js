@@ -9,8 +9,8 @@
 // ・会話の 間（ほかの 人を 待つ 間も）は コマンドを えらべない（コマンドの まどに おおい・キーは 会話が うける）。
 //   ゲージの 見た目も 止まる。作戦の まど・オートの 切りかえは 使える
 // ・戦いの とちゅうの 場面（八つめの 音 など。SCENE_KEYS）も 同じ（場面の 絵は ボスの 画面の ファイルが 出す。scene.talkScene）
-import { el } from './ui/dom.js?v=8d6ef8f81147';
-import { talkLinesOf, talkLineMs } from '../shared/battle-talk.js?v=8d6ef8f81147';
+import { el } from './ui/dom.js?v=108367d4f24c';
+import { talkLinesOf, talkLineMs } from '../shared/battle-talk.js?v=108367d4f24c';
 
 // 1行を 出してから タップを うけつける までの 時間（2回 おしで とばさない）
 const TAP_GUARD_MS = 180;

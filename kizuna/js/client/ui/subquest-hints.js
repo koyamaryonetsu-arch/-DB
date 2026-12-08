@@ -1,8 +1,8 @@
 // 第50回 N4: 困っている人（まだ 受けていない たのまれごと。shared/data/subquest-hints.js）
 //   ・クエストの 画面に「困っている人」の 一らん（場所と 人と ひとこと）。「クエスト」を えらぶと 1人ずつ 見られて、地図に 黄色の しるし
 //   ・新しく 困っている人が 出たら 知らせ（1回だけ）。クエストの 画面を 見るまで メニューに ●
-import { el, toast } from './dom.js?v=8d6ef8f81147';
-import { availableSubQuests, newAsks, askLine, askJobNote, askToastText, setAskPin, askPin } from '../../shared/data/subquest-hints.js?v=8d6ef8f81147';
+import { el, toast } from './dom.js?v=108367d4f24c';
+import { availableSubQuests, newAsks, askLine, askJobNote, askToastText, setAskPin, askPin } from '../../shared/data/subquest-hints.js?v=108367d4f24c';
 
 const CSS = `
 .qdot.ask { background: #ffd84a; }
@@ -51,7 +51,7 @@ export function askSection(g) {
     box.append(el('div', { class: 'ah', text: `${q.hint}${askJobNote(q, c) ? `\n${askJobNote(q, c)}` : ''}` }));
   }
   const more = shown.length - PREVIEW_MAX;
-  box.append(el('div', { class: 'small muted', text: `${more > 0 ? `ほかに${more}人。` : ''}「困っている人」を選ぶと、全部の人が見られて、会いに行く人に地図の黄色のしるしをつけられる。` }));
+  box.append(el('div', { class: 'small muted', text: `${more > 0 ? `ほかに${more}人。` : ''}「クエスト」を選ぶと、全部の人が見られて、会いに行く人に地図の黄色のしるしをつけられる。` }));
   return box;
 }
 

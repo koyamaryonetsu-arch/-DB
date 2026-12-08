@@ -4,8 +4,8 @@
 //   ・転職（world/services.js の jobChange）で はじめて 幻の職業に なったら phantomGot
 //   ・掲示板は B 班の world.boardPost（ない ときは 何も しない）
 //   ・知らない タグ（あとの 版で ふえた もの）も けさずに のこす（world/save.js の やくそく）
-import { PHANTOM_TAGS, FEAT_STATS, PHANTOM_JOBS, newFeat, phantomSeen, phantomReady, phantomName, phantomCondText, phantomBook } from '../data/phantom.js?v=8d6ef8f81147';
-import { JOBS, PHANTOM_ORDER } from '../data/jobs.js?v=8d6ef8f81147';
+import { PHANTOM_TAGS, FEAT_STATS, PHANTOM_JOBS, newFeat, phantomSeen, phantomReady, phantomName, phantomCondText, phantomBook } from '../data/phantom.js?v=108367d4f24c';
+import { JOBS, PHANTOM_ORDER } from '../data/jobs.js?v=108367d4f24c';
 
 const CAP = 1e15;
 const int = (v) => (Number.isFinite(v) && v > 0 ? Math.min(CAP, Math.floor(v)) : 0);
@@ -123,7 +123,7 @@ export function phantomAfterBattle(world, c) {
     const name = phantomName(id, c);
     if (phantomSeen(c, id) && !hasBit(f.rv, id)) {
       f.rv = orBits(f.rv, bit(id));
-      notes.push(`☆ ${c.name}は、幻の職業「${name}」の条件を見つけた！（メニューの「冒険」→「幻の書」で見られる）`);
+      notes.push(`☆ ${c.name}は、幻の職業「${name}」の条件を見つけた！（メニューの「幻の書」で見られる）`);
       post(world, { kind: 'phantom_reveal', by: c.name, charId: c.id, job: id, text: `${c.name}が、幻の職業「${name}」の条件を見つけた！`, detail: phantomCondText(id, c) });
     }
     // なれるように なった（職業の データが ある ときだけ。転職できるので）

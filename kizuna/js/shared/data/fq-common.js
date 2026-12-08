@@ -1,10 +1,10 @@
 // お仕事いらい板の たのまれごとで 使う どうぐ（第39回 C の sidequests-family.js から 分けた。第41回）
 // ・職業の 系統（jobLine）・その 系統の 人（lineMember）・いない 時の ヒント（need）・乗り物を もらう（vehicleSteps）
 // ・sidequests-family.js（はじめの 5つ）と sidequests-work.js（第41回の 6つ）の どちらも ここを 使う
-import { JOBS, jobAncestry } from './jobs.js?v=8d6ef8f81147';
-import { FAMILY_VEHICLES } from './vehicles-family.js?v=8d6ef8f81147';
+import { JOBS, jobAncestry } from './jobs.js?v=108367d4f24c';
+import { FAMILY_VEHICLES } from './vehicles-family.js?v=108367d4f24c';
 // 第6章 Step 6: ぜんまい馬（vehicles-tokei.js）も おなじ 形で わたせる
-import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=8d6ef8f81147';
+import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=108367d4f24c';
 
 export const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 export const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -54,7 +54,7 @@ export function vehicleSteps(id) {
         if (!c.vehicles.includes(id)) c.vehicles.push(id);
       }
       run.world.markDirty();
-      run.say(`${run.who()}は${v.name}をもらった！\n（メニューの「道具」→「乗り物」で、走る時に乗れる）`);
+      run.say(`${run.who()}は${v.name}をもらった！\n（メニューの「乗り物」で、走る時に乗れる）`);
     }],
     ['sfx', 'key'],
   ];

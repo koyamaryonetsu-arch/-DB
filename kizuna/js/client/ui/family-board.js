@@ -1,9 +1,9 @@
-// 第51回 B: 家族のけいじ板（メニューの「設定」→「家族の掲示板」。サーバーの きまりは shared/world/family-board.js）
+// 第51回 B: 家族のけいじ板（メニューの「けいじ板」。サーバーの きまりは shared/world/family-board.js）
 //   一覧は 見出しだけ（だれが・何を・いつ）。なりかた・覚えかたは その 行で「見る」を おした 時だけ 出る（ネタバレ よけ）
 //   まだ 見ていない 知らせが あると メニューに ●（キャラごとの c.boardSeen）。
 //   だれかの 知らせが のると、遊んでいる 人に 小さな 知らせ（戦いの 間は 戦いが おわってから）
-import { el, esc, toast } from './dom.js?v=8d6ef8f81147';
-import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=8d6ef8f81147';
+import { el, esc, toast } from './dom.js?v=108367d4f24c';
+import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=108367d4f24c';
 
 export const BOARD_TOAST = '家族の掲示板に、\n新しい知らせがあります';
 const TOAST_GAP = 8000;
@@ -19,9 +19,15 @@ export function hasBoardUnread(g) {
 }
 
 // メニューが 開いていれば「家族のけいじ板」の ● を 今の ようすに
-// 第118回 M1: けいじ板は メニューの「設定」の 中。●は「設定」と 中の「家族の掲示板」に（menu.js の markNew）
 function markMenu(g) {
-  if (g.menu?.root) g.menu.markNew?.();
+  const lm = g.menu?.root && g.menu.menu;
+  if (!lm?.items) return;
+  const on = hasBoardUnread(g);
+  lm.items.forEach((it, i) => {
+    if (it.value !== 'fboard') return;
+    it.cls = on ? 'has-new' : '';
+    lm.root.children[i]?.classList.toggle('has-new', on);
+  });
 }
 
 // 小さな 知らせ（戦いの 間は おわってから。つづけて 来ても 1回）

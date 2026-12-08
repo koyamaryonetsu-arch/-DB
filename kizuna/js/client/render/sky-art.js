@@ -1,10 +1,10 @@
 // 空の 旅と 夜の 人の ドット絵（すべて オリジナル）
 // ・風の大鳥フウラ（ひとりで とぶ すがた・人を のせた すがた）
 // ・ゆうれいの 女の子・星見の丘で 光る もの
-import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas } from './pixel.js?v=8d6ef8f81147';
-import { paintHuman, npcOpts, CW, CH } from './chars.js?v=8d6ef8f81147';
-import { dragonCanvas } from './dragon-art.js?v=8d6ef8f81147';
-import { starDragonCanvas } from './ch5-dragon.js?v=8d6ef8f81147';
+import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas } from './pixel.js?v=108367d4f24c';
+import { paintHuman, npcOpts, CW, CH } from './chars.js?v=108367d4f24c';
+import { dragonCanvas } from './dragon-art.js?v=108367d4f24c';
+import { starDragonCanvas } from './ch5-dragon.js?v=108367d4f24c';
 
 const OUT = '#1b1330';
 export const BIRD_W = 44;
