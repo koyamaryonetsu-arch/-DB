@@ -23,8 +23,6 @@ import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.
 import { bestiaryOrder } from '../data/companions.js';
 import { MONSTERS } from '../data/monsters.js';
 import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js';
-import { canLimitBreak, lbOf } from '../data/forge.js';
-import { LB_MAX } from '../data/items-forge.js';
 import { ITEMS } from '../data/items.js';
 import { MAPS, condOk } from '../maps/index.js';
 import { jobLabel } from '../job-label.js';
@@ -306,22 +304,9 @@ function phantomTrack(c) {
   };
 }
 
-// 限界とっぱ（上限まで きたえた 装備。持っている 物と 装備している 物）
-function ownedGear(c) {
-  const ids = [...(c?.items || []).map((e) => e?.id), ...Object.values(c?.equip || {})].filter((id) => ITEMS[id]);
-  return [...new Set(ids)];
-}
-function limitTrack(c) {
-  const list = ownedGear(c).filter((id) => lbOf(id) > 0 || canLimitBreak(id, c));
-  if (!list.length) return null;
-  const items = list.map((id) => {
-    const k = lbOf(id);
-    return { name: ITEMS[id].name, where: '', state: k >= LB_MAX ? 'done' : canLimitBreak(id, c) ? 'open' : 'now', right: `★${k}/${LB_MAX}` };
-  }).sort(byState);
-  return {
-    id: 'limit', name: '限界突破', now: list.reduce((s, id) => s + lbOf(id), 0), total: list.length * LB_MAX, unit: '★',
-    where: `${npcWhere('town_smith') || 'ルミナの町'}の鍛冶屋・錬金がま`, note: '上限まで鍛えた装備を、さらに★3まで強くできる。', items,
-  };
+// 限界とっぱ（第65回）… 第117回 G1班で 新しくは できなく した（家族が 決めた）ので、しおりにも 出さない（TRACK_IDS の 'limit' は 前の 設定の ため のこす）
+function limitTrack() {
+  return null;
 }
 
 // 魔物ずかん（メニューの 図鑑と おなじ 数え方）・仲間・配合
@@ -478,9 +463,7 @@ function sideRecs(c, tracks) {
   }
   const side = avail.filter((q) => !q.board);
   if (side.length) push('side', `困っている人が${side.length}人います`, side[0].place);
-  // 7. 限界とっぱ できる 装備
-  const lb = T.limit?.items.filter((x) => x.state === 'open').length || 0;
-  if (lb) push('limit', `限界突破できる装備が${lb}こあります`, T.limit.where);
+  // 7. 限界とっぱ（第117回 G1班で なくした）
   // 8. まだ ほって いない 宝の地図
   if (T.tmap?.items.length) push('tmap', `まだ宝をほっていない地図が${T.tmap.items.length}まいあります`, T.tmap.items[0].where);
   // 9. 今の 職業が もう 上がらない（試練も ない）

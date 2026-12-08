@@ -19,7 +19,8 @@ export const ITEMS_FORGE = {
   pretty_shell: { name: 'きれいな貝殻', type: 'mat', price: 0, sell: 12, desc: '海辺で拾える、つやつやの貝殻。' },
   silver_shard: { name: '銀のかけら', type: 'mat', price: 0, sell: 30, desc: 'かがやく銀のかけら。強い装備を作るのに使う。' },
   // 第65回: 限界とっぱ（data/forge.js の upgradeCost。上限まで きたえた 装備を さらに ★1〜★3 に）
-  limit_stone: { name: '限界の石', type: 'mat', price: 0, sell: 150, desc: '上限まで鍛えた装備の、限界をこえさせるふしぎな石。鍛冶屋で使う。' },
+  //   第117回 G1班: 限界突破を なくした ので、売って お金に する 品（売り値を 上げた）
+  limit_stone: { name: '限界の石', type: 'mat', price: 0, sell: 1000, desc: '昔、鍛冶屋で装備の限界をこえさせた、不思議な石。今は使わないが、店で高く売れる。' },
   dragon_scale: { name: '竜のうろこ', type: 'mat', price: 0, sell: 50, desc: '海蛇が落とす、とてもかたい竜のうろこ。' },
 
   // ───── ふしぎなかじで 作る 装備（店では 売っていない）─────
@@ -66,8 +67,9 @@ export function rankLimit(it) {
   return UPGRADE_BY_RANK[rank];
 }
 // その 装備を 何回まで きたえられるか（きたえた 装備は もとの 装備の ランクで）。店で 買える 装備（★1）は 0
+//   第117回 G1班: ガチャ・まぼろしの 回ろうの 写しの 品（noForge。data/gacha-copy.js）も 0
 export function upgradeLimit(it) {
-  return isShopGear(it) ? 0 : rankLimit(it);
+  return isShopGear(it) || it?.noForge ? 0 : rankLimit(it);
 }
 // きたえられる 部位（アクセサリーは きたえられない）
 export const UPGRADE_TYPES = ['weapon', 'armor', 'shield', 'head'];
@@ -82,6 +84,7 @@ export function upgradeId(baseId, n) {
 //   かじ屋で 限界の石を 使うか、れん金がまで 上限まで きたえた 同じ 装備を 2つ 合わせると とっぱできる
 //   ・とっぱ 1回ごとに、もう1回 きたえた のと 同じ だけ 強く なる（+5★1 は +6 と 同じ 強さ）
 //   ・★1 から、れん金の 効果を 2つ つけられる（data/gear-fx.js の fxSlots）
+//   第117回 G1班: 新しくは できない（家族が 決めた）。前の セーブの ★の 品は その まま 作って おく（強さも その まま）
 //   ・id は「もとの id+回数_lb★の数」（sword+5_lb1）。れん金で 回数を ふやした あとも ★の まま きたえられる
 export const LB_MAX = 3;
 export function lbId(baseId, n, k) {
@@ -133,7 +136,7 @@ export function upgradedItem(baseId, base, n) {
 export const upgradeTop = (it) => Math.max(KEEP_MAX, rankLimit(it) + CAP_UP_MAX);
 export function addUpgradeItems(table) {
   for (const [id, it] of Object.entries(table)) {
-    if (!it || it.base || !UPGRADE_TYPES.includes(it.type)) continue;
+    if (!it || it.base || it.noForge || !UPGRADE_TYPES.includes(it.type)) continue;
     const top = upgradeTop(it);
     for (let n = 1; n <= top; n++) {
       const uid = upgradeId(id, n);

@@ -1,274 +1,42 @@
-// れん金がま（第32回 C）の うごき。きまりは data/alchemy.js
-//   forgePotGift … かじ屋で かまを もらう・親方が レシピを 1つ 教えて くれる（world/forge.js の forgeInfo）
-//   alchemyAction … かまの そうさ（svc の kind 'alchemy'。status・put）
-//   alchemySteps … 歩くと できあがりに 近づく（world.js の onMove。マスが かわった ときの 歩数）
-//   alchemyShelf … 本だなで れん金の 本を 読む（world.js の searchTile）
-//   useAlchemyMemo … れん金のメモを 使う（services.js の useItem）
-//   alchemyMemoLoot … フィールドの 宝箱に メモが 入っている ことが ある（world/fieldchests.js）
+// れん金がま（第32回 C）の のこり。きまりは data/alchemy.js
+//   第117回 G1班: 錬金がまを なくした（家族が 決めた。docs/plan-r117-now.md の「G の 決まり」2）
+//     ・かまを もらう・入れる・本だな・メモ・宝箱の メモ・効果を つける（ランダム）は ない
+//     ・作って いた 物は 鍛冶屋の「作る」・道具屋 へ（data/alchemy-move.js）。効果は 鍛冶屋の「効果の わく」（data/forge-fx.js）
+//     ・前の セーブの かまの 中みは、読みこむ 時に できあがった ことに して 袋に 入れる（finishOldPot。repairAlchemy から）
+//     ・前に ふやした 鍛える 回数（c.alchemy.cap）・覚えた レシピ（known）は その まま のこす（セーブの 形は かえない）
 //   repairAlchemy・mergeAlchemy … セーブを ととのえる・データ合わせ
-import { ITEMS, baseItemId } from '../data/items.js';
-import { addItem, removeItem, itemCount, ownsItem } from '../stats.js';
-import {
-  ALCHEMY_POT, ALCHEMY_MEMO, POT_FLAG, STARTER_RECIPES, KEEPER_RECIPES, MERGE_RECIPE, CAP_UP_MAX, LB_MAX, RECIPE_BY_ID,
-  hasPot, matchPot, learnableRecipes, knowsRecipe, insText, capUp, POT_FAST_JOBS, POT_FAST_RATE,
-} from '../data/alchemy.js';
-import { partyOf } from './party.js';
-import { GEAR_FX, fxBlock, fxMatsOf, rollFx, fxListOf, mergeFx, fxSlots, fxText } from '../data/gear-fx.js';
+import { ITEMS } from '../data/items.js';
+import { addItem, ownsItem } from '../stats.js';
+import { CAP_UP_MAX, RECIPE_BY_ID, MERGE_RECIPE, capUp } from '../data/alchemy.js';
 import { bossRareOf } from '../data/rare-loot.js';
 
-// 本だなの きろくの 数（多すぎる ときは 古い ものから わすれる）
+// 本だなの きろくの 数（前の セーブの 形を たもつ ため）
 const SHELF_MAX = 400;
 
 function rec(c) {
   if (!c.alchemy || typeof c.alchemy !== 'object' || Array.isArray(c.alchemy)) c.alchemy = {};
   return c.alchemy;
 }
-// レシピを 覚える（新しく 覚えたら true）
-export function learnRecipe(c, id) {
-  if (!RECIPE_BY_ID[id]) return false;
-  const a = rec(c);
-  if (!Array.isArray(a.known)) a.known = [];
-  if (a.known.includes(id)) return false;
-  a.known.push(id);
-  return true;
-}
-const ownFlags = (c) => (f) => !!c?.flags?.[f];
-// 同じ 章の 中から 1つ（早い 章を 先に）
-function pickLearnable(list, rng) {
-  if (!list.length) return null;
-  const t = list[0].tier;
-  const same = list.filter((r) => r.tier === t);
-  return rng ? rng.pick(same) : same[0];
-}
-const recipeLine = (r) => `「${insText(r.ins)}」で、${ITEMS[r.out].name}ができる`;
 
-// ───────────── かじ屋で もらう・教わる ─────────────
-// かまを もらう（カモメ港に 着いた あと。どの かじ屋でも）。もう 持っていれば、その 親方の レシピを 1つ 教わる
-// かえす: { gift?: もらった ときの 文, tip?: 教わった ときの 文 }
-export function forgePotGift(world, s, place) {
-  const c = s.char;
-  if (!c) return {};
-  if (!hasPot(c)) {
-    if (!c.flags?.[POT_FLAG]) return {};
-    addItem(c, ALCHEMY_POT, 1);
-    for (const id of STARTER_RECIPES) learnRecipe(c, id);
-    world.sendSelf(s);
-    world.markDirty();
-    return {
-      gift: 'おっと、そうだ。これを持っていけ。\n昔使っていた「錬金がま」だ。\n装備や道具を入れて歩くと、新しい物ができる。',
-      giftNote: `${c.name}は、錬金がまを手に入れた！\n（メニューの「道具」の一番上から使える）`,
-    };
-  }
-  // 第36回: 生まれ変わりの 武器の レシピを 先に
-  const list = learnableRecipes(c, ownFlags(c), KEEPER_RECIPES[place] || []);
-  const reborn = list.filter((x) => x.reborn);
-  const r = pickLearnable(reborn.length ? reborn : list, null);
-  if (!r) return {};
-  learnRecipe(c, r.id);
-  world.sendSelf(s);
-  world.markDirty();
-  return { tip: `そうだ、錬金のコツを1つ教えよう。\n${recipeLine(r)}ぞ。` };
+// 前の 錬金がま の そうさ（もう 使えない。古い 画面から 来た 時の こたえ）
+export function alchemyAction(world, s, msg, reply) {
+  return reply(false, '錬金がまは、もう使えない。\n（作る物は鍛冶屋の「作る」、効果は鍛冶屋の「効果」へ）');
 }
 
-// ───────────── れん金術師が いると 歩数が 半分（第33回） ─────────────
-// いっしょに 歩いている パーティー（自分・家族・仲間）で、れん金術師の 系統に 今 ついている 人（いなければ null）
-export function potHelper(world, s) {
-  const chars = [s?.char];
-  const p = world?.parties && s ? partyOf(world, s) : null;
-  if (p) {
-    for (const sid of p.members || []) chars.push(world.sessions?.get(sid)?.char);
-    for (const x of p.supports || []) chars.push(x?.char);
-  }
-  return chars.find((c) => c && !c.species && POT_FAST_JOBS.includes(c.job)) || null;
-}
-// 1歩で 何歩ぶん 進むか（れん金術師が いれば POT_FAST_RATE）
-export function potRate(world, s) {
-  return potHelper(world, s) ? POT_FAST_RATE : 1;
-}
-
-// ───────────── かまの そうさ ─────────────
-// 画面に 出す かまの ようす（できる 物の 名前は、知っている レシピ だけ）。rate … potRate（のこりの 歩数を その ぶん へらして 見せる）
-export function potView(c, rate = 1) {
+// 前の セーブの かまの 中みを できあがりに する（袋に 入れる。同じ 武具 2つ は 鍛える 回数も ふやす）。入れた 物の id か null
+export function finishOldPot(c) {
   const p = c?.alchemy?.pot;
-  if (!p || !ITEMS[p.out]) return null;
-  return { out: p.out, left: Math.max(1, Math.ceil(p.left / (rate || 1))), merge: p.merge || null, lb: p.lb || null, known: p.recipe === MERGE_RECIPE || knowsRecipe(c, p.recipe), ins: p.ins || [] };
-}
-
-// reply(ok, text, extra)
-export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {}) {
-  const c = s.char;
-  if (!hasPot(c)) return reply(false, '錬金がまを持っていない。');
-  switch (msg.action) {
-    case 'status': return reply(true, '', { pot: potView(c, potRate(world, s)) });
-    // 第64回 ⑥c・第65回: 装備に 効果を つける（すぐ できる。効果は ランダム。data/gear-fx.js）
-    case 'enchant': {
-      if (s.busy) return reply(false, '今はできない。');
-      const who = msg.who && msg.who !== 'self' ? ownChar(String(msg.who)) : c;
-      const slot = String(msg.slot || '');
-      if (!who) return reply(false, 'うまくいかなかった。');
-      const id = who.equip?.[slot];
-      if (!id) return reply(false, 'その場所には、何も装備していない。');
-      const block = fxBlock(id);
-      if (block) return reply(false, block);
-      const mats = fxMatsOf(id);
-      const lack = mats.filter(([m, n]) => itemCount(c, m) < n);
-      if (lack.length) return reply(false, `素材が足りない。\n（${lack.map(([m, n]) => `${ITEMS[m].name}があと${n - itemCount(c, m)}こ`).join('・')}）`, { lack: lack.map(([m, n]) => ({ id: m, need: n, have: itemCount(c, m) })) });
-      for (const [m, n] of mats) removeItem(c, m, n);
-      const base = baseItemId(id);
-      const roll = rollFx(world.rng, id);
-      const now = fxListOf(who, id);
-      const r = mergeFx(now, roll, fxSlots(who, id));
-      const head = `錬金がまが、不思議な光に包まれた…！\n${who.name}の${ITEMS[base].name}に、`;
-      if (r.kind === 'full') {
-        // いっぱい: 入れかえるか 前の ままか えらぶ（enchantPick）
-        rec(c).fxPending = { who: msg.who || 'self', slot, base, roll };
-        world.markDirty();
-        return reply(true, `${head}${fxText(roll.k, roll.v)}の力が生まれた！\n（効果はもういっぱい。入れ替えるか、前のままにするか選ぼう）`, { fxRoll: roll, fxNow: now, fxChoose: true });
-      }
-      if (!who.gearFx || typeof who.gearFx !== 'object') who.gearFx = {};
-      who.gearFx[base] = r.list;
-      if (who !== c) world.sendParty(partyOf(world, s));
-      world.markDirty();
-      const got = r.list.find((x) => x.k === roll.k);
-      const text = r.kind === 'up' ? `${GEAR_FX[roll.k].name}の力が重なった！\n${fxText(got.k, got.v)}（+${roll.v}）` : `${fxText(roll.k, roll.v)}の力が宿った！`;
-      return reply(true, head + text, { fxRoll: roll, fxNow: r.list, fxKind: r.kind });
-    }
-    // 第65回: 効果が いっぱいの とき: 入れかえる（replace … 入れかえる 効果の 番号）か 前の まま（-1）
-    case 'enchantPick': {
-      const p = c.alchemy?.fxPending;
-      if (!p) return reply(false, '選ぶ効果はない。');
-      delete c.alchemy.fxPending;
-      const who = p.who && p.who !== 'self' ? ownChar(String(p.who)) : c;
-      const id = who?.equip?.[p.slot];
-      if (!who || !id || baseItemId(id) !== p.base) return reply(false, '装備が変わったので、生まれた力は消えてしまった。');
-      const i = Number(msg.replace);
-      const list = fxListOf(who, id);
-      if (!Number.isInteger(i) || i < 0 || i >= list.length) {
-        world.markDirty();
-        return reply(true, `生まれた${GEAR_FX[p.roll.k].name}の力は消えた。\n（前の効果のまま）`, { fxNow: list });
-      }
-      const old = list[i];
-      list[i] = { ...p.roll };
-      if (!who.gearFx || typeof who.gearFx !== 'object') who.gearFx = {};
-      who.gearFx[p.base] = list;
-      if (who !== c) world.sendParty(partyOf(world, s));
-      world.markDirty();
-      return reply(true, `${GEAR_FX[old.k].name}の力が消えて、\n${fxText(p.roll.k, p.roll.v)}の力が宿った！`, { fxNow: list });
-    }
-    case 'put': {
-      if (s.busy) return reply(false, '今はできない。');
-      if (c.alchemy?.pot) return reply(false, '錬金がまの中では、まだ何かが完成するのを待っている。', { pot: potView(c, potRate(world, s)) });
-      const ids = Array.isArray(msg.ids) ? msg.ids.filter((x) => typeof x === 'string').slice(0, 4) : [];
-      if (ids.length < 2) return reply(false, '2つ以上入れよう。');
-      if (ids.length > 3) return reply(false, '入れられるのは3つまで。');
-      // ふくろに あるか（同じ 物を 2つ 入れる ときは 2つ いる）
-      const need = new Map();
-      for (const id of ids) need.set(id, (need.get(id) || 0) + 1);
-      for (const [id, n] of need) if (!ITEMS[id] || ITEMS[id].type === 'key' || itemCount(c, id) < n) return reply(false, '袋に入っていない物がある。');
-      const m = matchPot(ids, c);
-      if (!m.ok) {
-        if (m.why === 'shop') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は店の品（★1）なので、\n2つ合わせても、鍛えられる回数は増えない。\n（入れた物は、袋にもどした）`);
-        if (m.why === 'capMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もうこれ以上鍛えられる回数を増やせない。\n（増やせるのは${CAP_UP_MAX}回まで。\n上限まで鍛えた物を2つ入れると、限界突破できる）`);
-        if (m.why === 'lbMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もう★${LB_MAX}まで限界突破している。\n（入れた物は、袋にもどした）`);
-        if (m.why === 'rebirth') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、生まれ変わる武器なので、\n限界突破はできない。\n（入れた物は、袋にもどした）`);
-        return reply(false, `${insText(ids)}…\nこの組み合わせは、うまくいきそうにない。\n（入れた物は、袋にもどした）`);
-      }
-      for (const [id, n] of need) removeItem(c, id, n);
-      const known = m.recipe === MERGE_RECIPE || knowsRecipe(c, m.recipe);
-      rec(c).pot = { out: m.out, recipe: m.recipe, left: m.steps, ins: ids, ...(m.merge ? { merge: m.merge } : {}), ...(m.lb ? { lb: m.lb } : {}) };
-      const name = ITEMS[m.out].name;
-      // 第33回: れん金術師が いると 歩数が 半分
-      const helper = potHelper(world, s);
-      const rate = helper ? POT_FAST_RATE : 1;
-      const steps = Math.ceil(m.steps / rate);
-      let text;
-      if (m.lb) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、\n${ITEMS[m.merge].name}が限界突破する。（★${m.lb}）`;
-      else if (m.merge) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、\n${ITEMS[m.merge].name}の鍛えられる回数が増える。`;
-      else if (known) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、${name}ができる。`;
-      else text = `${insText(ids)}を、錬金がまに入れた！\n…うまくいきそうだ！\nあと${steps}歩ほど歩くと、何かができる。`;
-      if (helper) text += `\n（${helper.name}の錬金術で、歩数が半分！）`;
-      world.markDirty();
-      return reply(true, text, { pot: potView(c, rate), steps });
-    }
-    default: return reply(false, '');
-  }
-}
-
-// ───────────── 歩くと できあがる ─────────────
-// n … 前の マスから 何マス 動いたか（world.js の onMove）。空を 飛んでいる 間は 数えない
-export function alchemySteps(world, s, n) {
-  const c = s?.char;
-  const p = c?.alchemy?.pot;
-  if (!p || !(n > 0) || s.flying) return false;
-  // 第33回: れん金術師が パーティーに いると 1歩で 2歩ぶん
-  p.left = (Number(p.left) || 0) - n * potRate(world, s);
-  world.markDirty();
-  if (p.left > 0) return false;
-  finishPot(world, s);
-  return true;
-}
-
-// できあがり: ふくろに 入れて、知らせる
-export function finishPot(world, s) {
-  const c = s.char;
-  const p = c.alchemy?.pot;
   if (!p) return null;
   delete c.alchemy.pot;
-  const it = ITEMS[p.out];
-  if (!it) return null;
+  if (!ITEMS[p.out]) return null;
+  if (!Array.isArray(c.items)) c.items = [];
   addItem(c, p.out, 1);
-  let text;
-  if (p.lb) {
-    text = `錬金がまが、まばゆく光った…！\n${it.name}が完成した！\n限界突破！${p.lb === 1 ? '\n錬金の効果を2つつけられるようになった。' : ''}\n（袋に入れた）`;
-  } else if (p.merge) {
+  if (p.merge && !p.lb) {
     const a = rec(c);
     a.cap = a.cap && typeof a.cap === 'object' ? a.cap : {};
     a.cap[p.merge] = Math.min(CAP_UP_MAX, capUp(c, p.merge) + 1);
-    text = `錬金がまで\n${it.name}が完成した！\n${ITEMS[p.merge].name}は、鍛えられる回数が1増えた！\n（袋に入れた）`;
-  } else {
-    const fresh = learnRecipe(c, p.recipe);
-    text = `錬金がまで\n${it.name}が完成した！\n（袋に入れた）${fresh ? '\n新しいレシピを覚えた！' : ''}`;
   }
-  world.send(s, { t: 'toast', text, sfx: 'sparkle', afterBattle: true });
-  world.sendSelf(s);
-  world.markDirty();
-  return { out: p.out, text };
-}
-
-// ───────────── 本だな・メモ・宝箱 ─────────────
-// 本だなを 調べた（key: 'マップ:x:y'）。かまを 持っていて、まだ 読んでいない 本だなで、わかる レシピが あれば 1つ
-// かえす: runSteps に わたす steps か null（ふつうの 本だなと おなじ）
-export function alchemyShelf(world, s, key) {
-  const c = s.char;
-  if (!hasPot(c)) return null;
-  const a = rec(c);
-  if (!Array.isArray(a.shelves)) a.shelves = [];
-  if (a.shelves.includes(key)) return null;
-  const r = pickLearnable(learnableRecipes(c, ownFlags(c)), world.rng);
-  if (!r) return null;
-  a.shelves.push(key);
-  if (a.shelves.length > SHELF_MAX) a.shelves.splice(0, a.shelves.length - SHELF_MAX);
-  learnRecipe(c, r.id);
-  world.sendSelf(s);
-  world.markDirty();
-  return [['sfx', 'item'], ['say', null, `本棚に、錬金の本があった！\n${recipeLine(r)}らしい。\n新しいレシピを覚えた！`]];
-}
-
-// れん金のメモを 使う（わかる レシピが ない ときは へらない）
-export function useAlchemyMemo(world, s, id, reply) {
-  const c = s.char;
-  const r = pickLearnable(learnableRecipes(c, ownFlags(c)), world.rng);
-  if (!r) return reply(false, '錬金のメモを読んだ。\nでも、もう知っていることばかりだ。');
-  removeItem(c, id, 1);
-  learnRecipe(c, r.id);
-  return reply(true, `錬金のメモを読んだ。\n${recipeLine(r)}らしい！\n新しいレシピを覚えた！`);
-}
-
-// フィールドの 宝箱（かまを 持っていて、わかる レシピが 残っている 人だけ。6回に 1回）
-export const MEMO_CHEST_RATE = 1 / 6;
-export function alchemyMemoLoot(c, rng) {
-  if (!hasPot(c) || !learnableRecipes(c, ownFlags(c)).length) return null;
-  return rng.chance(MEMO_CHEST_RATE) ? { item: ALCHEMY_MEMO, n: 1 } : null;
+  return p.out;
 }
 
 // ───────────── セーブ ─────────────
@@ -287,8 +55,13 @@ export function repairAlchemy(c) {
         if (a.cap && typeof a.cap === 'object') for (const [id, n] of Object.entries(a.cap)) if (ITEMS[id] && Number.isInteger(n) && n > 0) cap[id] = Math.min(CAP_UP_MAX, n);
         a.cap = cap;
       }
+      // 第65回の 入れかえを えらぶ まち（もう ない）
+      delete a.fxPending;
       const p = a.pot;
       if (p !== undefined && (!p || typeof p !== 'object' || !ITEMS[p.out] || !Number.isFinite(p.left) || (p.recipe !== MERGE_RECIPE && !RECIPE_BY_ID[p.recipe]) || (p.merge && !ITEMS[p.merge]))) delete a.pot;
+      // 第117回 G1班: かまの 中みは できあがりに（人の キャラだけ）
+      if (a.pot && !c.species) finishOldPot(c);
+      else delete a.pot;
     }
   }
   // ボスの 品（人の キャラだけ。たおした ことが ある ボスで、まだ 持っていない 物）

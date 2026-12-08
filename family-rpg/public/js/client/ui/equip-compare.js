@@ -20,7 +20,7 @@ function subLine(c, id) {
   const f = forgeLabel(id);
   parts.push(f ? `鍛え ${f}` : '鍛えていない');
   const fx = fxShort(fxListOf(c, id));
-  if (fx) parts.push(`錬金 ${fx}`);
+  if (fx) parts.push(`わく ${fx}`);
   const w = r88Short(id);
   if (w) parts.push(`作品の力 ${w}`);
   const st = setLine(id, c);
@@ -73,5 +73,5 @@ export function equipCompareHtml(c, slot, cur, cand, view = 'all') {
 }
 
 function legend() {
-  return '<div class="eqc-legend">今＝鍛え・★・錬金をふくむ強さ　もと＝鍛える前の強さ</div>';
+  return '<div class="eqc-legend">今＝鍛え・★・わくの効果をふくむ強さ　もと＝鍛える前の強さ</div>';
 }

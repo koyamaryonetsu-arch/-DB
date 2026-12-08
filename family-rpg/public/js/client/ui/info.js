@@ -169,7 +169,7 @@ export function gearSummary(id, { char = null, mons = null, who = null, can = nu
   const r88 = r88Parts(id, who || char);
   fx.push(...r88.fx);
   const alc = char ? fxShort(fxListOf(char, id)) : '';
-  if (alc) fx.push(`錬金：${alc}`);
+  if (alc) fx.push(`わく：${alc}`); // 第117回 G1班: 鍛冶屋の 効果の わく（前の 錬金の 効果も）
   // くわしい 文（今までの 紹介。ものがたりの 文が 先）
   const more = [it.desc || ''];
   const b = gearBaseId(id);

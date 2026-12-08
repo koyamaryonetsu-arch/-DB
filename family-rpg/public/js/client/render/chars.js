@@ -3,7 +3,7 @@
 // 人は 32×42 で くみたてて、2ばいの 64×84 に して こまかく かきたす（res 4: せかいでは 16×21 の 大きさに かく）
 // どうぶつ・船は 16×21 など
 import { Painter, shade, mix, scale2x, outline2, rimShade } from './pixel.js';
-import { ITEMS, baseItemId } from '../../shared/data/items.js';
+import { ITEMS, baseItemId, lookBaseId } from '../../shared/data/items.js';
 import { STARTER_EQUIP } from '../../shared/stats.js';
 import { paintMiraPrison, paintWaterStar } from './temple-chars.js';
 import { LAB_NPC_LOOKS } from './lab-art.js';
@@ -464,7 +464,8 @@ export function lookToOpts(look = {}, job = 'warrior', eq = undefined) {
   const cloth = CLOTH[look.color ?? 0];
   // きたえた 装備（鉄の剣+2 など）は もとの 装備の みため
   const e0 = parseEquip(eq, job);
-  const e = { weapon: baseItemId(e0.weapon) || null, armor: baseItemId(e0.armor) || null, shield: baseItemId(e0.shield) || null, head: baseItemId(e0.head) || null };
+  // 第117回 G1班: 写しの 品（ガチャ・まぼろしの 回ろう）は もとの 品の 見た目（lookBaseId）
+  const e = { weapon: lookBaseId(e0.weapon) || null, armor: lookBaseId(e0.armor) || null, shield: lookBaseId(e0.shield) || null, head: lookBaseId(e0.head) || null };
   const res = (v) => (v === 'cloth' ? cloth : v);
   const o = {
     skin: SKIN[look.skin ?? 0],

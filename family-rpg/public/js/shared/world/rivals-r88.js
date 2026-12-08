@@ -12,6 +12,8 @@ import { rivalToday, WEEKDAY_NAMES } from '../data/rivals-r88.js'; // G16班: �
 import { ITEMS } from '../data/items.js';
 import { addItem } from '../stats.js';
 import { ownedIds } from '../gear-r88.js';
+// 第117回 G1班: これから もらう 品は 写し（強さは その 時の 店の 品 くらい。data/gacha-copy.js）
+import { copyIdFor } from '../data/gacha-copy.js';
 import { workOwned, doorLeft, refreshDoorFlags, rivalPaper, rivalButtons, rewardIds, HALL_NAME, doorName, doorGoods, rivalNeedLack, rivalNeedText } from '../rivals-r88.js';
 import { HALL_ID, roomId, ROOM_START, doorFront } from '../maps/rivals-r88.js';
 import { startFixedBattle, battleSessions } from './battles.js';
@@ -98,7 +100,7 @@ export function giveRivalRewards(chars, rv) {
         c.gold = (c.gold || 0) + gold;
         lines.push(`${c.name}は${ITEMS[id].name}をもう持っている。\n代わりに${gold}ゴールドをもらった。`);
       } else {
-        addItem(c, id, 1);
+        addItem(c, copyIdFor(c, id), 1);
         lines.push(`${c.name}は${ITEMS[id].name}を手に入れた！`);
       }
     }

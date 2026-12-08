@@ -4,8 +4,6 @@ import { computeStats } from '../../shared/stats.js';
 import { JOBS } from '../../shared/data/jobs.js';
 import { jobShort } from '../../shared/job-label.js';
 import { hasUnreadNews } from '../../shared/data/news.js';
-import { hasPot } from '../../shared/data/alchemy.js';
-import { alchemyUI } from './alchemy.js';
 import { renderMiniMap, openWorldMap } from './menu.js';
 import { makeCanvas } from '../render/pixel.js';
 import { ClockBadge } from './clock.js';
@@ -96,7 +94,6 @@ export class Hud {
       // 第50回 N4: 新しく 困っている人が いる 時も（クエストの 画面を 見るまで）
       if (hasNewAsk(this.game.me)) this.btns.firstChild?.classList.add('has-new');
       this.ask.update();
-      this.updatePotBtn();
     }
     const f = this.game.field;
     if (!f.map) return;
@@ -111,27 +108,7 @@ export class Hud {
     }
   }
 
-  // 第35回: れん金がまの ボタン（大鳥・竜の ボタンと おなじ 列。持っている 人だけ。ui/alchemy.js）
-  // はじめて いる ときに 作る（sky.js の ボタンの 下に ならぶ）
-  updatePotBtn() {
-    const g = this.game;
-    const on = g.state === 'field' && hasPot(g.me);
-    if (!on && !this.potBtn) return;
-    if (!this.potBtn) {
-      this.potBtn = el('button', { class: 'win hud-btn hud-pot', text: '錬金', onclick: () => this.openPot() });
-      this.btns.append(this.potBtn);
-    }
-    this.potBtn.hidden = !on;
-  }
-
-  openPot() {
-    const g = this.game;
-    if (g.state !== 'field' || g.busy || g.menuOpen || !hasPot(g.me)) return;
-    g.audio.sfx('confirm');
-    // 開いている 間は ほかの まど（「いっしょに乗る？」など）を 出さない
-    g.menuOpen = true;
-    alchemyUI(g).finally(() => { g.menuOpen = false; });
-  }
+  // 第35回の れん金がまの ボタンは 第117回 G1班で なくした（錬金がまを なくした）
 
   // 場所の なまえは 仲間の まどと かさならない ように（人数が 多い とき・たての 画面では 下へ ずらす）
   placeArea() {

@@ -95,9 +95,16 @@ const SRC_TEXT = {
   // 第88回: 作品を 思い出す 装備（data/items-r88-*.js。手に入れ方は あとの 回）
   r88: '普通には手に入らない',
 };
+// 第117回 G1班: 物語の 宝箱から 装備を 出さなく した（data/chest-swap.js）。宝箱 だけで 手に入った 品は「前は 〜に あった（今は 手に入らない）」
+//   錬金で 作って いた 品は 鍛冶屋の「作る」へ（data/alchemy-move.js）。材料が もう ない 物（GONE_ALCHEMY）は 今は 手に入らない
+export const GONE_CHEST_SRC = new Set(['ruin', 'memory', 'earth', 'castle', 'past', 'road', 'tokei', 'c7', 'c7s', 'c7i', 'c8a', 'c8b', 'c8c', 'c8r',
+  'c9a', 'c9b', 'c9c', 'c9d', 'c10r', 'c10g', 'c10b', 'c10w', 'c10i', 'c10f', 'c10d', 'c11a', 'c11b', 'c11c', 'c11d']);
+export const GONE_ALCHEMY = new Set(['et_alch_sword', 'et_alch_mail', 'cs_alch_sword', 'cs_alch_mail', 'cs_alch_crown', 'p6_alch_sword', 'p6_alch_mail']);
 export function rareWhereText(id) {
   const it = ITEMS[baseItemId(id)];
   if (!it || !EQUIP_TYPES.includes(it.type) || isShopGear(it)) return '';
+  if (GONE_CHEST_SRC.has(it.src) && SRC_TEXT[it.src]) return `前は${SRC_TEXT[it.src].replace('でしか手に入らない', '')}にあった品（今は手に入らない）`;
+  if (it.src === 'alchemy') return GONE_ALCHEMY.has(baseItemId(id)) ? '前は錬金で作った品（今は手に入らない）' : '不思議な鍛冶で作る';
   if (SRC_TEXT[it.src]) return SRC_TEXT[it.src];
   if (it.forge) return '不思議な鍛冶で作る';
   return '店では買えない';

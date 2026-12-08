@@ -16,6 +16,8 @@ import {
 } from '../data/gacha-r88.js';
 // 第88回 G9班: ドラゴンボールの 宝箱と 神龍の さいだん（world/shenron-r88.js。この ファイルの だいほんと いっしょに まぜる）
 import { SHENRON_SCRIPTS } from './shenron-r88.js';
+// 第117回 G1班: 引いた 品は 写し（強さは その 時の 店の 品 くらい。data/gacha-copy.js）
+import { copyIdFor } from '../data/gacha-copy.js';
 // 第88回 G12班: 3つの タリスマンと 聖はいの 水しょうの台（world/grail-r88.js）
 import { GRAIL_SCRIPTS } from './grail-r88.js';
 // 第88回 G14班: 第5のせいれいのドレスの 氷の石の台（world/frozen-r88.js）
@@ -72,11 +74,13 @@ export function gachaSpin(c, work, rng) {
   c.gacha = c.gacha && typeof c.gacha === 'object' && !Array.isArray(c.gacha) ? c.gacha : {};
   // 名品が もう のこって いない 時は 数えない（あとで 名品を 売って、また 出る ように なった 時に こわれない）
   c.gacha[work] = roll.tier === 'mei' ? 0 : left.mei.length ? Math.min(GACHA_PITY, pity + 1) : pity;
-  addItem(c, roll.id, 1);
+  // 第117回 G1班: わたすのは 写し（もとの id は 図鑑・のこりの 数で 使う）
+  const give = copyIdFor(c, roll.id);
+  addItem(c, give, 1);
   const rest = left.all.length - 1;
   const name = ITEMS[roll.id]?.name || roll.id;
   const text = rest ? `${name}を手に入れた！\n（残り${rest}こ）` : `${name}を手に入れた！`;
-  return { ok: true, text, got: { id: roll.id, name, tier: roll.tier, rest } };
+  return { ok: true, text, got: { id: give, orig: roll.id, name, tier: roll.tier, rest } };
 }
 
 // 画面を 開く（だいほんの 'call'。ほかの 画面と 同じく 一度 送ってから）

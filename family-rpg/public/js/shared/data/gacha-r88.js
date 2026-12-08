@@ -16,6 +16,8 @@ import { WORKS } from './works.js';
 import { RIVALS } from './rivals-r88.js';
 import { GEAR_SETS } from './gear-sets.js'; // G15班
 import { ownedIds } from '../gear-r88.js';
+// 第117回 G1班: これから 引く・もらう 品は 写し（強さは 店の 品 くらい。data/gacha-copy.js）
+import { addCopyItems } from './gacha-copy.js';
 
 // ───────────── ねだん・わりあい ─────────────
 // 1回の ねだん（ゴールド。どの 作品も 同じ）。わけは 設計書の「実装メモ（G4班）」
@@ -289,3 +291,6 @@ TM_R88_DEN.push('r88_pk_megaring', 'r88_pk_hai');
 // 第88回 G17班: 宝の洞窟の いちばん おく（TM_R88_DEN）に、ライバルの まぼろしでは 出ない 伝説を 足す（ほかの 係の 行と ぶつからない ように さいごに）
 //   フリーレン: 剣の里の勇者の剣（服従のてんびんは アウラ・頭の制御装置は 兄の 空助が くれる）
 TM_R88_DEN.push('r88_fr_yusha');
+
+// 第117回 G1班: ガチャの 品・ライバルの まぼろしの ごほうびの 写し（data/gacha-copy.js）を 作る（ファイルの さいご ＝ 品が ぜんぶ そろった あと）
+addCopyItems([...gachaWorks().flatMap((w) => gachaPool(w).all), ...RIVALS.flatMap((r) => r?.reward || [])]);

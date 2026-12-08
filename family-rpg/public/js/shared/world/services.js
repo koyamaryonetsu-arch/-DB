@@ -40,7 +40,7 @@ import { useStarSight } from './star-sight.js';
 import { useBookmark } from './tokei-use.js';
 import { bankInfo, bankAction } from './bank.js';
 import { forgeInfo, forgeAction } from './forge.js';
-import { alchemyAction, useAlchemyMemo } from './alchemy.js';
+import { alchemyAction } from './alchemy.js';
 import { FIELD27_EFFECTS, castField27, useAuraItem } from './field27.js';
 import { wagonChurch, wagonRefChar, wagonTavernAction, wagonMenuAction, wagonHere, wagonHealEntries, ownWagonEntries } from './wagon.js';
 import { casinoOpen, casinoAction } from './casino.js';
@@ -402,7 +402,7 @@ export function serviceAction(world, s, msg) {
     // 預かり所（bank.js）・ふしぎなかじ屋（forge.js）
     case 'bank': return bankAction(world, s, msg, reply);
     case 'forge': return forgeAction(world, s, msg, reply, { equipItem, ownChar });
-    // れん金がま（world/alchemy.js）
+    // れん金がま（第117回 G1班: もう 使えない。world/alchemy.js）
     case 'alchemy': return alchemyAction(world, s, msg, reply, { ownChar: (who) => ownChar(s, who) });
     default:
   }
@@ -536,8 +536,6 @@ export function menuAction(world, s, msg) {
       if (eff.type === 'repel' || eff.type === 'lure') return useAuraItem(world, s, msg.id, reply);
       // 仲間の粉（data/friend-powder.js）
       if (eff.type === 'befriendBoost') return usePowder(world, s, c, msg.id, reply);
-      // れん金のメモ（world/alchemy.js）
-      if (eff.type === 'alchemyMemo') return useAlchemyMemo(world, s, msg.id, reply);
       if (eff.type === 'warp') {
         // 第6章: 千年前では 使えない（行き先の 町が まだ ない。world/travel.js の PAST_WARP_TEXT）
         // 第59回: 「最後にお祈りしたところ」へは 千年前からも 飛べる

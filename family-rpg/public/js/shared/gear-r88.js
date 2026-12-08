@@ -43,17 +43,28 @@ export function wornSetIds(char, setId) {
   return [...out];
 }
 // 持って いる 品（ふくろ・預かり所・装備。もとの id）
-export function ownedIds(char) {
+//   第117回 G1班: ガチャ・まぼろしの 回ろうの 写しの 品（ITEMS[id].orig。data/gacha-copy.js）は もとの 品を 持って いる と 数える（図鑑・とびら・ガチャの のこり）。
+//   copies: false … 写しを 数えない（そろいの 強さ。写しは 強さに ならない）
+export function ownedIds(char, { copies = true } = {}) {
   const out = new Set();
-  for (const e of Array.isArray(char?.items) ? char.items : []) if (e?.id && e.n > 0 && ITEMS[e.id]) out.add(baseItemId(e.id));
-  for (const e of Array.isArray(char?.bank?.items) ? char.bank.items : []) if (e?.id && e.n > 0 && ITEMS[e.id]) out.add(baseItemId(e.id));
-  for (const [, id] of equipped(char)) out.add(baseItemId(id));
+  const add = (id) => {
+    const it = ITEMS[id];
+    if (!it) return;
+    if (it.orig) {
+      if (copies) out.add(it.orig);
+      return;
+    }
+    out.add(baseItemId(id));
+  };
+  for (const e of Array.isArray(char?.items) ? char.items : []) if (e?.id && e.n > 0) add(e.id);
+  for (const e of Array.isArray(char?.bank?.items) ? char.bank.items : []) if (e?.id && e.n > 0) add(e.id);
+  for (const [, id] of equipped(char)) add(id);
   return out;
 }
 export function ownedSetIds(char, setId) {
   const set = GEAR_SETS[setId];
   if (!set) return [];
-  const own = ownedIds(char);
+  const own = ownedIds(char, { copies: false });
   return set.items.filter((id) => own.has(id));
 }
 // 数（rule: 'wear' | 'own'。party は battle-r88.js が 数える）

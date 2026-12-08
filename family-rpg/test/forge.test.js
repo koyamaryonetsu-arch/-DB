@@ -206,7 +206,8 @@ test('全滅: マルチプレイでは それぞれ 自分の 持っている �
 test('不思議な鍛冶: レシピは ランク2〜10（第65回 D1: 6〜10）・店では 売っていない・物語で 増える', () => {
   const ranks = new Set();
   const shopAll = new Set(Object.values(SHOPS).flatMap((sh) => shopItems(sh, () => true)));
-  for (const r of RECIPES) {
+  // 第117回 G1班: 錬金がまの レシピを うつした 物（from）は 道具・素材も ある。下の 別の テスト（alchemy-move-r117）で たしかめる
+  for (const r of RECIPES.filter((x) => !x.from)) {
     const it = ITEMS[r.id];
     assert.ok(it, r.id);
     assert.ok(SLOTS.includes(it.type), `${r.id} は 装備`);
@@ -222,7 +223,7 @@ test('不思議な鍛冶: レシピは ランク2〜10（第65回 D1: 6〜10）�
   assert.deepEqual([...ranks].sort((a, b) => a - b), [2, 3, 4, 5, 6, 7, 8, 9, 10]);
   assert.ok(RECIPES.filter((r) => ITEMS[r.id].type === 'acc').length >= 2, 'アクセサリーも 作れる');
   assert.ok(RECIPES.length >= 10);
-  const open = (flags) => RECIPES.filter((r) => recipeOpen(r, (f) => flags.includes(f))).map((r) => ITEMS[r.id].rank);
+  const open = (flags) => RECIPES.filter((r) => !r.from && recipeOpen(r, (f) => flags.includes(f))).map((r) => ITEMS[r.id].rank);
   assert.ok(open([]).every((rk) => rk === 2));
   assert.ok(open(['c1_treant']).includes(3) && !open(['c1_treant']).includes(4));
   assert.ok(open(['c1_treant', 'c2_port', 'c2_clear']).includes(5));
@@ -291,6 +292,11 @@ test('鍛える: +1〜+3 で 攻撃力（守備力）が もとの 1わりずつ
   assert.equal(ITEMS['herb+1'], undefined);
   for (const [id, it] of Object.entries(ITEMS)) {
     if (it.base) continue;
+    // 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（noForge）は 鍛えられない（+1 も ない）
+    if (it.noForge) {
+      assert.equal(ITEMS[upgradeId(id, 1)], undefined, `${id}+1 は ない`);
+      continue;
+    }
     // ランクで きまる 回数＋れん金で ふやせる 回数（第32回 CAP_UP_MAX）まで（むかしの セーブの ため +3 までは どれにも ある）
     const top = UPGRADE_TYPES.includes(it.type) ? Math.max(3, rankLimit(it) + CAP_UP_MAX) : UPGRADE_MAX;
     if (UPGRADE_TYPES.includes(it.type)) assert.equal(ITEMS[upgradeId(id, top + 1)], undefined, `${id}+${top + 1} は ない`);
@@ -320,9 +326,10 @@ test('鍛える: 鍛えられる 回数は ランクで 決まる（ランク1 +
   assert.equal(ITEMS.fang_spear.rank, 2);
   assert.equal(maxPlus('fang_spear'), 2);
   assert.ok(canUpgrade('fang_spear+1'));
-  // 第65回: +2 で おしまい（そのあとは 限界の石で 限界とっぱ）
-  assert.equal(upgradeCost('fang_spear+2').limit, true, '+2 で おしまい');
-  assert.equal(upgradeCost('fang_spear+2').to, 'fang_spear+2_lb1');
+  // 第65回: +2 で おしまい（そのあとは 限界の石で 限界とっぱ）→ 第117回 G1班: 限界突破は 新しくは できない（★の 品は 前の セーブの ため のこる）
+  assert.equal(upgradeCost('fang_spear+2'), null, '+2 で おしまい');
+  assert.ok(!canUpgrade('fang_spear+2'));
+  assert.ok(ITEMS['fang_spear+2_lb1'], '前の セーブの 限界突破の 品は ある');
   // 第35回: 店で 買える 装備（★1）は きたえられない。むかしの セーブで きたえて あった 品（+1〜）も きえない（使えるが、これ以上は きたえられない）
   assert.equal(maxPlus('leather_hat'), 0);
   assert.ok(!canUpgrade('leather_hat'));
@@ -343,7 +350,7 @@ test('鍛える: 鍛えられる 回数は ランクで 決まる（ランク1 +
   assert.equal(c4.to, upgradeId(r5, 4));
   assert.ok(c4.gold > upgradeCost(upgradeId(r5, 2)).gold, '+4 は もっと 高い');
   assert.deepEqual(c4.mats.find(([m]) => m === 'star_shard'), ['star_shard', 3], '+4 には 星のかけら 3個（ランク4から 1個 増える）');
-  assert.equal(upgradeCost(upgradeId(r5, 4)).limit, true, '+4 で おしまい（第65回: あとは 限界突破）');
+  assert.equal(upgradeCost(upgradeId(r5, 4)), null, '+4 で おしまい（第117回: 限界突破は ない）');
   // ランク7の 物が あれば +5 まで
   const r7 = { name: 'テストの剣', type: 'weapon', rank: 7, cat: 'sword', atk: 61, price: 0, rarity: 3 };
   assert.equal(upgradeLimit(r7), 5);
@@ -355,7 +362,7 @@ test('鍛える: 素材と ゴールドは 回数が 進むほど 増える・+3
   const c1 = upgradeCost('flame_sword');
   const c2 = upgradeCost('flame_sword+1');
   const c3 = upgradeCost('flame_sword+2');
-  assert.equal(upgradeCost('flame_sword+3').limit, true, '+3 で おしまい（第65回: あとは 限界突破）');
+  assert.equal(upgradeCost('flame_sword+3'), null, '+3 で おしまい（第117回: 限界突破は ない）');
   assert.equal(c1.to, 'flame_sword+1');
   assert.equal(c3.to, 'flame_sword+3');
   assert.ok(c1.gold < c2.gold && c2.gold < c3.gold, `${c1.gold} < ${c2.gold} < ${c3.gold}`);

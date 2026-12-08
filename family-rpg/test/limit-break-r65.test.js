@@ -1,11 +1,13 @@
 // 第65回: 限界とっぱ（かじ屋で 限界の石・れん金がまで 上限まで きたえた 同じ 装備 2つ）
+// 第117回 G1班: 限界突破と「同じ 武具 2つで 鍛える 回数 +1」は なくした（家族が 決めた）。新しくは できない。
+//   前の セーブの ★の 品は その まま の 強さ（id も データも のこす）。限界の石は 売る 品
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { upgradeCost, canUpgrade, maxPlus, canLimitBreak, LIMIT_STONE, rebirthOf } from '../public/js/shared/data/forge.js';
 import { LB_MAX, lbId, upgradeId, upgradeLimit, CAP_UP_MAX } from '../public/js/shared/data/items-forge.js';
 import { matchPot, limitMerge } from '../public/js/shared/data/alchemy.js';
-import { fxSlots } from '../public/js/shared/data/gear-fx.js';
+import { fxSlotsOpen } from '../public/js/shared/data/forge-fx.js';
 import { isShopGear } from '../public/js/shared/data/items-rare.js';
 import { itemSources, sourceText } from '../public/js/shared/item-sources.js';
 import { chestLoot } from '../public/js/shared/data/treasure.js';
@@ -33,26 +35,22 @@ test('第65回 限界突破: 装備が ある・名前に ★・1回 鍛えた �
   }
   assert.ok(ITEMS[lbId(SWORD, lim + CAP_UP_MAX, LB_MAX)], '回数を 増やした あとも');
   assert.equal(ITEMS[lbId(SWORD, lim, LB_MAX + 1)], undefined);
-  assert.equal(fxSlots({}, upgradeId(SWORD, lim)), 1);
-  assert.equal(fxSlots({}, lbId(SWORD, lim, 1)), 2);
+  // 第117回 G1班: 効果の わくは +3 で 1つ・+5 で 2つ。前の ★の 品は 前と 同じく 2つ
+  assert.equal(fxSlotsOpen(upgradeId(SWORD, lim)), lim >= 5 ? 2 : lim >= 3 ? 1 : 0);
+  assert.equal(fxSlotsOpen(lbId(SWORD, lim, 1)), 2);
 });
 
-test('第65回 限界突破: 鍛冶屋（上限まで → 限界の石。★3 まで。★の まま 鍛えられる）', () => {
+test('第117回 限界突破: 鍛冶屋でも 新しくは できない（上限で おしまい。前の ★の 品は その まま。前に ふやした 回数は のこる）', () => {
   const c = char();
   const lim = maxPlus(SWORD, c);
   assert.ok(lim > 0);
-  assert.ok(!upgradeCost(upgradeId(SWORD, lim - 1), c)?.limit, '上限より 下は 普通に 鍛える');
+  assert.ok(upgradeCost(upgradeId(SWORD, lim - 1), c), '上限より 下は 普通に 鍛える');
   const top = upgradeId(SWORD, lim);
-  assert.ok(canLimitBreak(top, c) && canUpgrade(top, c));
-  const k1 = upgradeCost(top, c);
-  assert.equal(k1.limit, true);
-  assert.equal(k1.to, lbId(SWORD, lim, 1));
-  assert.deepEqual(k1.mats[0], [LIMIT_STONE, 1]);
-  const k3 = upgradeCost(lbId(SWORD, lim, 2), c);
-  assert.equal(k3.to, lbId(SWORD, lim, 3));
-  assert.deepEqual(k3.mats[0], [LIMIT_STONE, 3]);
-  assert.equal(upgradeCost(lbId(SWORD, lim, 3), c), null, '★3 で おわり');
-  // れん金で 回数を ふやした あとは ★の まま +1
+  assert.equal(canLimitBreak(top, c), false);
+  assert.equal(canUpgrade(top, c), false);
+  assert.equal(upgradeCost(top, c), null, '上限で おしまい');
+  for (let k = 1; k <= LB_MAX; k++) assert.equal(upgradeCost(lbId(SWORD, lim, k), c), null, `★${k} から 先も ない`);
+  // 前に れん金で 回数を ふやした 人は ★の まま +1（前の セーブの まま）
   const c1 = char(1);
   const up = upgradeCost(lbId(SWORD, lim, 2), c1);
   assert.equal(up.limit, undefined);
@@ -62,7 +60,7 @@ test('第65回 限界突破: 鍛冶屋（上限まで → 限界の石。★3 �
   assert.equal(canLimitBreak(shop, c), false);
 });
 
-test('第65回 限界突破: 錬金がま（回数を 全部 増やした あと、上限まで 鍛えた 物 2つ）', () => {
+test('第65回 限界突破: 錬金がまの 組み合わせの データ（もとの きまり。第117回 G1班から かまは 使えない ＝ 下の サーバーの テスト）', () => {
   const lim = upgradeLimit(ITEMS[SWORD]);
   const top = lim + CAP_UP_MAX;
   // 回数を ふやす うちは 今まで どおり
@@ -79,8 +77,10 @@ test('第65回 限界突破: 錬金がま（回数を 全部 増やした あと
   assert.equal(matchPot([upgradeId(SWORD, lim), lbId(SWORD, lim, 1)], char(0)).out, lbId(SWORD, lim, 1));
 });
 
-test('第65回 限界の石: 入手先（宝の地図 Lv30〜・闘技場 9・10・秘密のダンジョン 30階〜・第7章の ボス）', () => {
+test('第65回 限界の石: 入手先（宝の地図 Lv30〜・闘技場 9・10・秘密のダンジョン 30階〜・第7章の ボス）。第117回: 売る 品', () => {
   assert.equal(ITEMS[LIMIT_STONE].type, 'mat');
+  assert.ok(ITEMS[LIMIT_STONE].sell >= 1000, '店で 高く 売れる');
+  assert.match(ITEMS[LIMIT_STONE].desc, /今は使わない/);
   let got = 0;
   for (let i = 0; i < 400; i++) if (chestLoot(makeRng(i + 1), 32, 'bossA').item === LIMIT_STONE) got++;
   assert.ok(got > 60 && got < 200, `主の 宝箱 ${got}/400`);
@@ -106,7 +106,6 @@ test('第65回 限界突破: 漢字の 決まり', () => {
 
 // ───── サーバーの うごき（かじ屋・れん金がま）─────
 import { GameWorld } from '../public/js/shared/world/world.js';
-import { alchemySteps } from '../public/js/shared/world/alchemy.js';
 import { ALCHEMY_POT, POT_FLAG } from '../public/js/shared/data/alchemy.js';
 import { addItem, itemCount, computeStats } from '../public/js/shared/stats.js';
 import { Bot } from './helpers.js';
@@ -124,7 +123,7 @@ const svc = (bot, msg) => {
   return bot.msgs.filter((m) => m.t === 'svcRes').pop();
 };
 
-test('第65回 限界突破: 鍛冶屋で 装備している 物を ★1 に（強く なる・効果 2つ）', async () => {
+test('第117回 限界突破: 鍛冶屋で 上限の 物を 鍛えても ★に ならない（石も お金も へらない）。前の ★の 品は その まま 使える', async () => {
   const { bot, c } = await solo();
   const lim = upgradeLimit(ITEMS.flame_sword);
   const top = upgradeId('flame_sword', lim);
@@ -133,29 +132,34 @@ test('第65回 限界突破: 鍛冶屋で 装備している 物を ★1 に（�
   c.items = [{ id: LIMIT_STONE, n: 1 }, { id: 'star_shard', n: 3 }];
   const atk0 = computeStats(c).atk;
   const r = svc(bot, { kind: 'forge', action: 'upgrade', id: top, who: 'self' });
-  assert.equal(r.ok, true, r.text);
-  assert.match(r.text, /限界を越えて/);
-  assert.equal(c.equip.weapon, lbId('flame_sword', lim, 1));
-  assert.ok(computeStats(c).atk > atk0);
-  assert.equal(itemCount(c, LIMIT_STONE), 0);
-  assert.equal(fxSlots(c, c.equip.weapon), 2);
-  // 石が ない
-  const no = svc(bot, { kind: 'forge', action: 'upgrade', id: c.equip.weapon, who: 'self' });
+  assert.equal(r.ok, false, r.text);
+  assert.match(r.text, /これ以上鍛えられない/);
+  assert.equal(c.equip.weapon, top);
+  assert.equal(computeStats(c).atk, atk0);
+  assert.equal(itemCount(c, LIMIT_STONE), 1);
+  assert.equal(c.gold, 99999);
+  // 前の セーブの ★1（+3★1）は 前と 同じ 強さで 装備できる。鍛冶屋では「もう 限界突破して ある 品」
+  const old = lbId('flame_sword', lim, 1);
+  c.equip.weapon = old;
+  assert.equal(ITEMS[old].atk, ITEMS[upgradeId('flame_sword', lim + 1)]?.atk ?? ITEMS[old].atk);
+  assert.ok(computeStats(c).atk > atk0, '前の ★の 品は 強い まま');
+  const no = svc(bot, { kind: 'forge', action: 'upgrade', id: old, who: 'self' });
   assert.equal(no.ok, false);
-  assert.match(no.text, /素材が足りない/);
+  assert.match(no.text, /限界突破してある品/);
 });
 
-test('第65回 限界突破: 錬金がまで 上限まで 鍛えた 同じ 物 2つ → ★1', async () => {
-  const { world, bot, c } = await solo();
+test('第117回 限界突破: 錬金がまで 同じ 物 2つ も もう できない（袋の 物は そのまま）', async () => {
+  const { bot, c } = await solo();
   addItem(c, ALCHEMY_POT, 1);
   c.flags[POT_FLAG] = true;
   const top = upgradeLimit(ITEMS.flame_sword) + CAP_UP_MAX;
   c.alchemy = { ...(c.alchemy || {}), cap: { flame_sword: CAP_UP_MAX } };
   c.items.push({ id: upgradeId('flame_sword', top), n: 2 });
   const put = svc(bot, { kind: 'alchemy', action: 'put', ids: [upgradeId('flame_sword', top), upgradeId('flame_sword', top)] });
-  assert.equal(put.ok, true, put.text);
-  assert.match(put.text, /限界突破/);
-  alchemySteps(world, bot.s, 99);
-  assert.equal(itemCount(c, lbId('flame_sword', top, 1)), 1);
-  assert.equal(itemCount(c, upgradeId('flame_sword', top)), 0);
+  assert.equal(put.ok, false);
+  assert.match(put.text, /もう使えない/);
+  assert.equal(itemCount(c, upgradeId('flame_sword', top)), 2);
+  assert.equal(itemCount(c, lbId('flame_sword', top, 1)), 0);
+  // 前に ふやした 回数（cap）は のこる ＝ +top まで 鍛えた 品は その まま
+  assert.equal(maxPlus('flame_sword', c), top);
 });

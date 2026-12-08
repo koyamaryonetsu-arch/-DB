@@ -20,6 +20,7 @@ import { SHOPS_PAST } from './shops-past.js';
 import { addR81Shops } from './items-r81.js';
 // 第88回 G4班: 作品の はじめの 品（data/gacha-r88.js）
 import { addR88Shops } from './gacha-r88.js';
+import { addMovedShops } from './alchemy-move.js';
 import { MINAMO_GUEST } from './companions-past.js';
 import { RION_GUEST } from './companions-tokei.js';
 import { KARIM_GUEST } from './companions-c7.js';
@@ -89,6 +90,8 @@ Object.assign(SHOPS, SHOPS_PAST);
 addR81Shops(SHOPS);
 // 第88回 G4班: 作品の はじめの 品（木刀 など。data/gacha-r88.js。品が ふえても 自動で ならぶ）
 addR88Shops(SHOPS);
+// 第117回 G1班: 錬金がまで 作って いた 薬（上薬草・特薬草・万能薬）を 道具屋で（data/alchemy-move.js）
+addMovedShops(SHOPS);
 // 仲間の粉: 「魔物の心」に 目ざめた あと、町の 道具屋で 売る（friend-powder.js）
 for (const id of POWDER_SHOPS) if (SHOPS[id]) SHOPS[id].more = [...(SHOPS[id].more || []), { show: { all: ['monster_bond'] }, items: [POWDER_ID] }];
 // 魔物よせの笛: 町の 道具屋（abilities-field27.js）

@@ -83,7 +83,7 @@ import { MENU_VIEWS, SIMPLE_NOTE, menuSimple, menuViewOf, simpleLearnGroups } fr
 import './r69-css.js';
 // 第111回 A班: 作戦の 技の 画面の タブ・全部使う／全部使わない の CSS
 import './r111-css.js';
-import { alchemyRow, alchemyUI, bindAlchemy } from './alchemy.js';
+import { bindForgeViewer } from './forge.js';
 import './r35-css.js';
 import { newsView } from './news.js';
 // 第77回 D: 音楽を聞く（ui/soundtest.js）
@@ -194,7 +194,7 @@ const zukanOrder = () => bestiaryOrder(MONSTERS);
 export class FieldMenu {
   constructor(game) {
     this.game = game;
-    bindAlchemy(game); // きたえる 回数は 自分の れん金の きろくで（ui/alchemy.js）
+    bindForgeViewer(game); // きたえる 回数は 自分の きろくで（前に 錬金で ふやした 回数。ui/forge.js）
   }
 
   get sfx() { return (x) => this.game.audio.sfx(x); }
@@ -565,12 +565,10 @@ export class FieldMenu {
     const counts = new Map(c.items.map((e) => [e.id, e.n]));
     // 素材（ふしぎなかじで 使う）には しるし
     const items = sortItemIds(c.items.map((e) => e.id), mode).map((id) => ({ label: ITEMS[id].name, html: ITEMS[id].type === 'mat' ? `${esc(ITEMS[id].name)}<span class="tag mat">素材</span>` : rareNameHtml(id), right: `×${counts.get(id)}`, value: id }));
-    // れん金がま（第32回）は いちばん上（ui/alchemy.js）
-    const pot = alchemyRow(c);
-    if (pot) items.unshift(pot);
+    // 第117回 G1班: れん金がまの 行は なくした（かまは 大事な物の 思い出として のこる）
     // 第50回 N3: すぐ使う ボタンの 大事な物には「ボタン」の しるし
     const qk = quickItemOf(c);
-    for (const k of c.keyItems) if (!pot || k !== pot.value) items.push({ html: `${ITEMS[k].name}<span class="tag gold">大事</span>${k === qk ? '<span class="tag quick">ボタン</span>' : ''}`, value: k, key: true });
+    for (const k of c.keyItems) items.push({ html: `${ITEMS[k].name}<span class="tag gold">大事</span>${k === qk ? '<span class="tag quick">ボタン</span>' : ''}`, value: k, key: true });
     items.push(...treasureRows(c)); // 宝の地図
     const medal = medalItemRow(c);
     if (medal) items.push(medal);
@@ -689,10 +687,6 @@ export class FieldMenu {
       }
       backToList();
       return;
-    }
-    if (entry.pot) {
-      this.close();
-      return alchemyUI(g);
     }
     // 第6章: 時の砂時計（時代を 切りかえる。world/time-glass.js。使えない ときは サーバーの 知らせ）
     // 第6章 Step 3・4: ミナモの 星読み（menuUse: 'starSight'。world/star-sight.js）も おなじ 形
@@ -1650,12 +1644,12 @@ export class FieldMenu {
       onMove: (it) => {
         if (it.value === '__best') detail.textContent = '袋の中から、攻撃力・守備力が一番上がる武器・よろい・たて・かぶとを選ぶ（アクセサリーはそのまま）\n何が何に変わるかを見てから、決められる';
         else if (it.value === '__look') detail.textContent = LOOK_HELP;
-        else if (it.value === '__shape') detail.textContent = '武器の形を変える。その職業が持てる形だけ選べる（鍛えた回数・錬金の効果はそのまま）';
+        else if (it.value === '__shape') detail.textContent = '武器の形を変える。その職業が持てる形だけ選べる（鍛えた回数・わくの効果はそのまま）';
         else {
           const eid = c.equip?.[it.value];
           // 第64回 ⑥c: れん金で つけた 効果（data/gear-fx.js）
           const fl = eid ? fxListOf(c, eid) : [];
-          detail.textContent = eid ? `E ${ITEMS[eid].name}（装備している）${fl.length ? `\n錬金の効果：${fl.map((x) => fxText(x.k, x.v)).join('・')}` : ''}\n${itemDetail(eid, mons, c)}` : '';
+          detail.textContent = eid ? `E ${ITEMS[eid].name}（装備している）${fl.length ? `\nわくの効果：${fl.map((x) => fxText(x.k, x.v)).join('・')}` : ''}\n${itemDetail(eid, mons, c)}` : '';
         }
       },
       onSelect: async (it) => {

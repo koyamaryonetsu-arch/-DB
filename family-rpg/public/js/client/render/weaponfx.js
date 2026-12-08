@@ -2,7 +2,7 @@
 // ・ぶきの しゅるい（剣・オノ・やり…）で うごきが かわる
 // ・おなじ しゅるいでも ぶきごとに いろや しかけが かわる（そざい・ぞくせい）
 // ・ランクが 高いほど（★は もっと）はでに なる
-import { ITEMS, baseItemId } from '../../shared/data/items.js';
+import { ITEMS, lookBaseId } from '../../shared/data/items.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
 
 // ───────────── いろ ─────────────
@@ -188,7 +188,7 @@ const looks = new Map();
 // ぶきの みため（id が ない ときは しゅるいの ふつうの みため）
 export function weaponLook(id0, cat, mon = null) {
   // きたえた 武器（鉄の剣+2 など）は もとの 武器と おなじ エフェクト
-  const id = baseItemId(id0);
+  const id = lookBaseId(id0); // 第117回 G1班: 写しの 品は もとの 品の 見た目
   const key = `${id || ''}|${cat || ''}|${mon || ''}`;
   let L = looks.get(key);
   if (L) return L;

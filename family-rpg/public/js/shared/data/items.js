@@ -407,6 +407,10 @@ export const WEAPON_CAT_NAMES = {
 export function baseItemId(id) {
   return (id && ITEMS[id]?.base) || id;
 }
+// 第117回 G1班: 見た目の もとの 品（ガチャ・まぼろしの 回ろうの 写し〈data/gacha-copy.js の orig〉は もとの 品の 見た目。強さには 使わない）
+export function lookBaseId(id) {
+  return (id && ITEMS[id]?.orig) || baseItemId(id);
+}
 
 export function sellPrice(id) {
   const it = ITEMS[id];

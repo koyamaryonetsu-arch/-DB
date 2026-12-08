@@ -29,6 +29,9 @@ import { attachCh6 } from './ch6.js';
 import { attachMonArena } from './monarena-a.js';
 // 第88回 G4班: 作品の ガチャガチャ（maps/gacha-r88.js）
 import { attachGachaR88 } from './gacha-r88.js';
+// 第117回 G1班: メインストーリーの 宝箱の 装備を お金・素材・たね・小さな メダル に（data/chest-swap.js）
+import { swapStoryChests } from '../data/chest-swap.js';
+import { MEDAL_SPOT_BY_ID } from './casino.js';
 // 第88回 G3班: まぼろしの回廊（ルミナの町の 星の神殿の 下。maps/rivals-r88.js）
 import { attachRivalHall } from './rivals-r88.js';
 // 第90回 A班: 第3部 第1章 第1幕「星ふるえの夜」（maps/c9a.js）
@@ -393,6 +396,8 @@ function buildMaps() {
   attachC9bdSide(maps);
   // 第94回 D班: 第3幕・第4幕の あとの より道と お仕事いらい 42・43（地下の川・くぼ地が できた あと。maps/c9cd-side.js）
   attachC9cdSide(maps);
+  // 第117回 G1班: 物語の 宝箱から 装備を 出さない（宝の地図の 洞窟・ひみつのダンジョンは ここを 通らない）
+  swapStoryChests(maps, MEDAL_SPOT_BY_ID);
   for (const m of Object.values(maps)) finishMap(m);
   return maps;
 }

@@ -28,6 +28,7 @@ const CSS = `
 .gacha-panel .gc-name.on { opacity: 1; }
 .gacha-panel .gc-tag { font-size: var(--fs-small); margin-left: 0.3em; color: var(--muted); }
 .gacha-panel .gc-tag.mei { color: #f2c14e; }
+.gacha-panel .gc-note { color: #ffd66b; }
 @keyframes gc-drop { from { transform: translateY(-6em) rotate(-40deg); } to { transform: translateY(0) rotate(0); } }
 @keyframes gc-up { to { transform: translateY(-1.6em) rotate(-25deg); opacity: 0; } }
 @keyframes gc-down { to { transform: translateY(1.6em) rotate(15deg); opacity: 0; } }
@@ -48,6 +49,8 @@ function workBox(view, w) {
   const box = el('div', { class: 'gc-sum' });
   box.append(el('div', { class: 'gc-row' }, el('span', { class: 'gold', text: w ? w.name : 'ガチャガチャ' }), el('span', { class: 'gold', text: `1回 ${view.price}G` })));
   box.append(el('div', { class: 'small', text: `名品（★4）が出るのは${view.rate}%。\n${view.pity}回続けて名品が出ないと、次は必ず名品。\nまだ持っていない品だけが出る（同じ品は出ない）。` }));
+  // 第117回 G1班: これから 出る 品は 写し（見た目と 名前を 集める 品。強さは その 時の 店の 品 くらい。shared/data/gacha-copy.js）
+  box.append(el('div', { class: 'small gc-note', text: '出る品は、見た目と名前を集める品。\n強さは、その時の店の品くらい。' }));
   if (!w) return box;
   box.append(el('div', { class: 'gc-row small' }, el('span', { text: `持っている品 ${w.got}/${w.total}` }),
     el('span', { class: w.done ? 'gold' : '', text: w.done ? '全部そろった！' : `残り${w.rest}こ` })));

@@ -406,7 +406,9 @@ export function gameFiles() {
     // 第32回 B: ひみつのダンジョン（宿屋・お店の 階・お店だけの 回復薬）と 色ちがいの 魔物
     'public/js/shared/data/secret-shop.js', 'public/js/shared/data/items-secret.js', 'public/js/shared/data/variants.js',
     // 第32回 C: れん金がま・生まれ変わりの 武器
-    'public/js/shared/data/items-alchemy.js', 'public/js/shared/data/alchemy.js', 'public/js/shared/world/alchemy.js', 'public/js/client/ui/alchemy.js',
+    'public/js/shared/data/items-alchemy.js', 'public/js/shared/data/alchemy.js', 'public/js/shared/world/alchemy.js',
+    // 第117回 G1班: 宝箱の 中み・錬金の うつし先・効果の わく・ガチャの 写し（client/ui/alchemy.js は なくした）
+    'public/js/shared/data/chest-swap.js', 'public/js/shared/data/alchemy-move.js', 'public/js/shared/data/forge-fx.js', 'public/js/shared/data/gacha-copy.js',
     // 第33回: 11の 職業（技・ひらめき技・装備）
     'public/js/shared/data/abilities-jobs9.js', 'public/js/shared/data/hirameki-r33.js', 'public/js/shared/data/items-r33.js',
     // 第40回: 2つの 伝説の 職業（竜魔人・ネオ・クイーン・セレニティ）の 技・ひらめき技・えんしゅつ

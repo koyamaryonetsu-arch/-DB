@@ -108,14 +108,16 @@ test('ガチャ: 名品が 出ない まま 10回 回すと、次は 必ず 名�
     const r = gachaSpin(c, 'houshin', miss);
     assert.equal(r.ok, true, r.text);
     assert.equal(r.got.tier, 'fu', `${i}回め`);
-    assert.ok(!seen.has(r.got.id), `${i}回め: 同じ 品は 出ない`);
-    seen.add(r.got.id);
+    assert.ok(!seen.has(r.got.orig), `${i}回め: 同じ 品は 出ない`);
+    seen.add(r.got.orig);
     assert.equal(c.gacha.houshin, i);
   }
   assert.equal(gachaView(c).works[ix].left, 0);
   const r = gachaSpin(c, 'houshin', miss);
   assert.equal(r.got.tier, 'mei', '11回めは 必ず 名品');
-  assert.equal(r.got.id, gachaPool('houshin').mei[0]);
+  // 第117回 G1班: わたすのは 写し（got.id）。もとの 品は got.orig
+  assert.equal(r.got.orig, gachaPool('houshin').mei[0]);
+  assert.equal(ITEMS[r.got.id].orig, r.got.orig);
   assert.equal(c.gacha.houshin, 0, '名品で もどる');
   // ほかの キャラは べつの 数
   const d = freshChar();
@@ -154,21 +156,22 @@ test('ガチャ: まだ 持って いない 品だけが 出る（同じ 品は 
   const c = freshChar(100000);
   const r1 = gachaSpin(c, 'yaiba', fixedRng(false, 0));
   assert.equal(c.gold, 100000 - GACHA_PRICE);
-  const id = r1.got.id;
-  assert.equal(itemCount(c, id), 1);
+  const id = r1.got.orig;
+  assert.equal(itemCount(c, r1.got.id), 1, '袋には 写し');
+  assert.equal(itemCount(c, id), 0, 'もとの 品は 入らない');
   assert.equal(r1.got.rest, 4);
   assert.match(r1.text, /残り4こ/);
   assert.equal(r1.got.dup, undefined, '「同じ 品」の しくみは ない');
   assert.equal(r1.got.refund, undefined);
   const r2 = gachaSpin(c, 'yaiba', fixedRng(false, 0));
-  assert.notEqual(r2.got.id, id, '同じ 目でも ちがう 品');
+  assert.notEqual(r2.got.orig, id, '同じ 目でも ちがう 品');
   assert.equal(itemCount(c, r2.got.id), 1);
   assert.equal(c.gold, 100000 - 2 * GACHA_PRICE);
   // 預かり所に ある 品も「持って いる」→ 出ない
   const d = freshChar();
-  d.bank = { gold: 0, items: [{ id, n: 1 }] };
-  assert.ok(ownsR88(d, id));
-  for (let i = 0; i < 4; i++) assert.notEqual(gachaSpin(d, 'yaiba', makeRng(30 + i)).got.id, id);
+  d.bank = { gold: 0, items: [{ id: r1.got.id, n: 1 }] };
+  assert.ok(ownsR88(d, id), '写しを 持って いれば もとの 品を 持って いる');
+  for (let i = 0; i < 4; i++) assert.notEqual(gachaSpin(d, 'yaiba', makeRng(30 + i)).got.orig, id);
 });
 
 test('ガチャ: 残りが なくなるまで 回すと 全部 そろう。どの 作品も 品の 数 × 20000G（YAIBA 10万G・スレイヤーズ 32万G・烈火の炎 62万G・封神演義 70万G）', () => {
@@ -184,8 +187,8 @@ test('ガチャ: 残りが なくなるまで 回すと 全部 そろう。ど�
       while (!gachaDone(c, w)) {
         const r = gachaSpin(c, w, rng);
         assert.equal(r.ok, true, r.text);
-        assert.ok(!got.includes(r.got.id), `${w}: ${r.got.id} は 1回だけ`);
-        got.push(r.got.id);
+        assert.ok(!got.includes(r.got.orig), `${w}: ${r.got.orig} は 1回だけ`);
+        got.push(r.got.orig);
         rest--;
         assert.equal(r.got.rest, rest);
         assert.equal(gachaView(c).works.find((x) => x.id === w).rest, rest, 'まどの のこり');
@@ -228,7 +231,7 @@ test('ガチャ: 「持って いる」は 鍛えた 物・限界突破・装備
   assert.equal(gachaView(c).works[0].rest, p.all.length - 2);
   for (let i = 0; i < 3; i++) {
     const r = gachaSpin(c, 'yaiba', makeRng(70 + i));
-    assert.ok(!['r88_niten', 'r88_shinai'].includes(r.got.id), r.got.id);
+    assert.ok(!['r88_niten', 'r88_shinai'].includes(r.got.orig), r.got.orig);
   }
   assert.ok(gachaDone(c, 'yaiba'), 'のこり 3つで そろう');
   // 生まれ変わった 先: 風神を 持って いれば 風のツメも 持って いる（烈火の炎）
@@ -255,7 +258,7 @@ test('ガチャ: 「持って いる」は 鍛えた 物・限界突破・装備
   g.items = g.items.filter((x) => x.id !== 'r88_kanabo');
   assert.ok(!gachaDone(g, 'yaiba'));
   const r = gachaSpin(g, 'yaiba', makeRng(5));
-  assert.equal(r.got.id, 'r88_kanabo', '売った 品が また 出る');
+  assert.equal(r.got.orig, 'r88_kanabo', '売った 品が また 出る');
   assert.ok(gachaDone(g, 'yaiba'));
 });
 
@@ -317,7 +320,7 @@ test('ガチャ: 店の 人に 話して 画面を 開いてから 回す。家�
   assert.equal(r.ok, true, r.text);
   assert.ok(r.got && ITEMS[r.got.id].work === 'yaiba');
   assert.equal(a.c.gold, 100000 - GACHA_PRICE);
-  assert.ok(ownsR88(a.c, r.got.id));
+  assert.ok(ownsR88(a.c, r.got.orig));
   // ミオは かわらない（画面も 開いて いない）
   assert.equal(b.c.gold, 100000);
   assert.equal(spin(b).ok, false);
