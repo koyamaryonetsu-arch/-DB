@@ -1,19 +1,15 @@
 // 第71回 E: メニューの「覚えた技」の 見方（家族の ねがい「一覧だと見づらすぎる」。docs/plan-r69-skill-menu.md）
-//   2つの 見方を 切りかえる（client/ui/menu.js の skillsView。Y か 画面の ボタン）
-//   ・種類で見る: 呪文・特技 に わけて、その 中を 戦いの 技えらびと おなじ 種類（今の職業・攻撃1体・攻撃全体・回復・強くする・弱くする・そのほか）
-//   ・職業で見る: 覚えた 職業ごと（今の 職業が 先、あとは 職業の じゅん）。ひらめき・魔物の 技などは「そのほか」
-//   どちらも 中は 弱い じゅん（shared/skill-sort.js）。空の タブは 出さない。タブは L・R（Q・E）で じゅんに かえる
+//   種類ごとの タブ: 呪文・特技 に わけて、その 中を 戦いの 技えらびと おなじ 種類（今の職業・攻撃1体・攻撃全体・回復・強くする・弱くする・そのほか）
+//   中は 弱い じゅん（shared/skill-sort.js）。空の タブは 出さない。タブは L・R（Q・E）で じゅんに かえる
+//   使う 所: client/ui/menu.js の skillsView（呪文・技の 覚えた技）と skillOffView（作戦の 使う技を選ぶ）
+// 第119回 R6・R9（家族の 声「職業はいらない」）: 「職業で見る」（learnedJobTabs・LEARN_VIEWS）は 呪文・技・作戦の どちらの 画面からも なくし、ここからも けした
 // ここは 画面に よらない きまり（テスト: test/skill-menu-r71.test.js）
-import { ALL_JOBS, JOBS } from './data/jobs.js?v=14245798ac44';
-import { jobAbilities } from './stats.js?v=14245798ac44';
-import { skillTabs } from './skill-tabs.js?v=14245798ac44';
-import { sortByStdPower, favSection } from './skill-sort.js?v=14245798ac44';
-import { jobLabel } from './job-label.js?v=14245798ac44';
+import { skillTabs } from './skill-tabs.js?v=a5dfaa0fd71d';
+import { sortByStdPower, favSection } from './skill-sort.js?v=a5dfaa0fd71d';
 
-export const LEARN_VIEWS = { kind: '種類で見る', job: '職業で見る' };
 export const LEARN_SECS = [['spell', '呪文'], ['skill', '特技']];
 
-// 種類で見る: [{ key: 'spell:one', sec: 'spell', id, label, title, ids }]。呪文の タブが 先、つぎに 特技
+// 種類の タブ: [{ key: 'spell:one', sec: 'spell', id, label, title, ids }]。呪文の タブが 先、つぎに 特技
 //   abs: id → 技（男の子むけの 名前 など）。job: 今の 職業（「今の職業」の タブ）。★お気に入りの タブは 出さない（「お気に入り」の タブが ある）
 export function learnedKindTabs(ids, { abs, job } = {}) {
   const sorted = sortByStdPower(ids);
@@ -21,26 +17,6 @@ export function learnedKindTabs(ids, { abs, job } = {}) {
   return LEARN_SECS.flatMap(([k]) => skillTabs(sorted.filter((id) => secOf(id) === k), { abs, job })
     .filter((t) => t.id !== 'fav')
     .map((t) => ({ ...t, sec: k, key: `${k}:${t.id}` })));
-}
-
-// 職業で見る: [{ key: 'job:mage', id: 'mage', label, ids }]。今の 職業 → 職業の じゅん（ALL_JOBS）→ そのほか
-//   1つの 技を いくつもの 職業で 覚えた ときは 先の タブだけに 出す
-export function learnedJobTabs(char, ids) {
-  const sorted = sortByStdPower(ids);
-  const tabs = [];
-  const owner = new Map();
-  if (!char?.species) {
-    const has = (j) => JOBS[j] && char?.jobs?.[j];
-    const order = [char?.job, ...ALL_JOBS.filter((j) => j !== char?.job)].filter(has);
-    for (const j of order) for (const id of jobAbilities(char, j)) if (!owner.has(id)) owner.set(id, j);
-    for (const j of order) {
-      const list = sorted.filter((id) => owner.get(id) === j);
-      if (list.length) tabs.push({ key: `job:${j}`, id: j, label: jobLabel(j, char) || j, title: j === char.job ? '今の職業' : '', ids: list });
-    }
-  }
-  const rest = sorted.filter((id) => !owner.has(id));
-  if (rest.length) tabs.push({ key: 'job:other', id: 'other', label: 'そのほか', title: char?.species ? '' : 'ひらめき・ほかの技', ids: rest });
-  return tabs;
 }
 
 // 前に 見た タブ（なければ 1つめ）。kind の 見方で 前の タブが ない ときは おなじ 呪文・特技の 1つめ

@@ -6,8 +6,8 @@
 //
 // 保存: かんたん の 時だけ c.menuView = 'simple'。くわしい（ふだん）は 項目を 消す。
 //   → 引っこしコード（shared/world/transfer.js）は キャラを そのまま 入れるので、ふだんの 値は コードに 入らない（長く ならない）
-import { skillStdPower, skillStdMp } from './skill-sort.js?v=14245798ac44';
-import { ABILITIES } from './data/abilities.js?v=14245798ac44';
+import { skillStdPower, skillStdMp } from './skill-sort.js?v=a5dfaa0fd71d';
+import { ABILITIES } from './data/abilities.js?v=a5dfaa0fd71d';
 
 export const MENU_VIEWS = { full: '詳しい', simple: '簡単' };
 // 技の 画面の すみに 出す ひとこと
@@ -34,7 +34,7 @@ export function setMenuView(c, v) {
 
 // かんたん の 覚えた技: 強い じゅんの 1つの 一覧
 //   ダメージ・回復の ある 技が さき（強い じゅん）。その あと 強くする・弱くする・そのほか（MPの 多い じゅん）。おなじ 時は 覚えた じゅん
-//   （くわしい の「種類で見る／職業で見る」の 中は 弱い じゅん〈shared/skill-sort.js の sortByStdPower〉）
+//   （くわしい の 種類ごとの タブの 中は 弱い じゅん〈shared/skill-sort.js の sortByStdPower〉）
 export function simpleLearnOrder(ids) {
   const rows = (ids || []).map((id, i) => ({ id, i, known: !!ABILITIES[id], pow: skillStdPower(id), mp: skillStdMp(id) }));
   rows.sort((x, y) => {

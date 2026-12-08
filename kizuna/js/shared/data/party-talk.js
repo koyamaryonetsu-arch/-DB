@@ -5,18 +5,18 @@
 //     kid  … ポポロ（元気な 子ども）
 //   self … だれも いない ときの 主人公の ひとりごと
 // ・新しい 目標を 作ったら、ここにも 1つ 足す（ない ときは 目標の 文を そのまま 話す）
-import { MONSTERS } from './monsters.js?v=14245798ac44';
-import { C3_LEAD_OBJECTIVE } from './sky.js?v=14245798ac44';
-import { CH3_OBJECTIVE_TALK } from './story-ch3.js?v=14245798ac44';
-import { CH4_OBJECTIVE_TALK } from './story-ch4.js?v=14245798ac44';
-import { CH5_OBJECTIVE_TALK } from './story-ch5.js?v=14245798ac44';
-import { CH6_OBJECTIVE_TALK } from './story-ch6.js?v=14245798ac44';
-import { CH7_OBJECTIVE_TALK } from './story-c7.js?v=14245798ac44';
-import { CH8_OBJECTIVE_TALK } from './story-c8.js?v=14245798ac44';
-import { CH9_OBJECTIVE_TALK } from './story-c9.js?v=14245798ac44';
-import { CH10_OBJECTIVE_TALK } from './story-c10.js?v=14245798ac44';
-import { CH11_OBJECTIVE_TALK } from './story-c11.js?v=14245798ac44';
-import { nextPartyHint } from './secret-hints.js?v=14245798ac44';
+import { MONSTERS } from './monsters.js?v=a5dfaa0fd71d';
+import { C3_LEAD_OBJECTIVE } from './sky.js?v=a5dfaa0fd71d';
+import { CH3_OBJECTIVE_TALK } from './story-ch3.js?v=a5dfaa0fd71d';
+import { CH4_OBJECTIVE_TALK } from './story-ch4.js?v=a5dfaa0fd71d';
+import { CH5_OBJECTIVE_TALK } from './story-ch5.js?v=a5dfaa0fd71d';
+import { CH6_OBJECTIVE_TALK } from './story-ch6.js?v=a5dfaa0fd71d';
+import { CH7_OBJECTIVE_TALK } from './story-c7.js?v=a5dfaa0fd71d';
+import { CH8_OBJECTIVE_TALK } from './story-c8.js?v=a5dfaa0fd71d';
+import { CH9_OBJECTIVE_TALK } from './story-c9.js?v=a5dfaa0fd71d';
+import { CH10_OBJECTIVE_TALK } from './story-c10.js?v=a5dfaa0fd71d';
+import { CH11_OBJECTIVE_TALK } from './story-c11.js?v=a5dfaa0fd71d';
+import { nextPartyHint } from './secret-hints.js?v=a5dfaa0fd71d';
 
 // 仲間の key（NPC の id）→ 話し方
 export const TALK_STYLE = {

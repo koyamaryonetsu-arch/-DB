@@ -3,21 +3,21 @@
 //   2行め: 威力・効果の 目安（ふつうの 攻撃の 何倍・ダメージ・回復の 量・何が 上がるか）
 //   3行め: せつめい（data の desc）。職業レベル・上位の 技なども
 // 相手を えらぶ 前（敵が 1体・自分に かける・全体の 技でも）に 見える。client/battle.js の abilityMenu・itemMenu
-import { ABILITIES, abilityTypeText, abilityRole } from '../../shared/data/abilities.js?v=14245798ac44';
-import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=14245798ac44';
-import { ITEMS } from '../../shared/data/items.js?v=14245798ac44';
-import { JOBS } from '../../shared/data/jobs.js?v=14245798ac44';
-import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=14245798ac44';
-import { mpCost, jobPower, comboAllowed } from '../../shared/stats.js?v=14245798ac44';
-import { targetText, itemDetail } from './info.js?v=14245798ac44';
+import { ABILITIES, abilityTypeText, abilityRole } from '../../shared/data/abilities.js?v=a5dfaa0fd71d';
+import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=a5dfaa0fd71d';
+import { ITEMS } from '../../shared/data/items.js?v=a5dfaa0fd71d';
+import { JOBS } from '../../shared/data/jobs.js?v=a5dfaa0fd71d';
+import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=a5dfaa0fd71d';
+import { mpCost, jobPower, comboAllowed } from '../../shared/stats.js?v=a5dfaa0fd71d';
+import { targetText, itemDetail } from './info.js?v=a5dfaa0fd71d';
 // 第38回 C: バフ・デバフは 3回行動のあいだ。じわじわ回復は 技なら 4回・道具は 3回（第118回 R1。shared/buff-acts.js）
-import { REGEN_BASE, REGEN_SKILL } from '../../shared/buff-acts.js?v=14245798ac44';
+import { REGEN_BASE, REGEN_SKILL } from '../../shared/buff-acts.js?v=a5dfaa0fd71d';
 // 第50回 N1: 今の 魔力・回復魔力での 威力の 目安（shared/skill-power.js）
-import { powStats, powMults, partPower, partPowerText } from '../../shared/skill-power.js?v=14245798ac44';
+import { powStats, powMults, partPower, partPowerText } from '../../shared/skill-power.js?v=a5dfaa0fd71d';
 export { powStats };
 // 第50回 D4: 上の 職業の 技ほど 補助が 長く・2段階・回復が 多い（shared/skill-tier.js）。文は tierText だけで つくる
-import { skillMods, TIER_MODS } from '../../shared/skill-tier.js?v=14245798ac44';
-import { stackMult } from '../../shared/battle.js?v=14245798ac44';
+import { skillMods, TIER_MODS } from '../../shared/skill-tier.js?v=a5dfaa0fd71d';
+import { stackMult } from '../../shared/battle.js?v=a5dfaa0fd71d';
 
 const STAT = { atk: '攻撃力', def: '守備力', agi: '素早さ', mag: '魔力', heal: '回復魔力', eva: 'かわしやすさ', dfn: '守備力', hit: '命中' };
 const STATUS = { sleep: 'ねむり', paralyze: 'マヒ', confuse: '混乱', blind: 'まぼろし', silence: '呪文ふうじ', poison: '毒', stop: '動けない' };
