@@ -1,9 +1,9 @@
 // お店・転職・酒場・でんごんばん・ほしのかけら・きょうかい の がめん
-import { el, ListMenu, toast, askText, confirmBox, esc, markProgScroll } from './dom.js';
+import { el, ListMenu, toast, askText, confirmBox, esc } from './dom.js';
 // 第106回: 転職の「だれが転職する？」の 帯の CSS
 import './r106-css.js';
 import { ITEMS } from '../../shared/data/items.js';
-import { SUPER_ORDER, LEGEND_ORDER, TIER_NAMES, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobReqText, jobReqSets, jobBodyOk, BODY_NAMES, superMasteredCount } from '../../shared/data/jobs.js';
+import { SUPER_ORDER, LEGEND_ORDER, TIER_ORDERS, TIER_NAMES, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobReqText, jobReqSets, jobBodyOk, BODY_NAMES, superMasteredCount } from '../../shared/data/jobs.js';
 import { ABILITIES } from '../../shared/data/abilities.js';
 import { abilityFor } from '../../shared/ability-label.js';
 import { jobFor, jobLabel, jobHint } from '../../shared/job-label.js';
@@ -11,9 +11,6 @@ import { salonUI } from './salon.js';
 import { vehicleShopUI } from './vehicles.js';
 import { itemCount, learnedAbilities, jobUnlocked, jobProgress, jobKnown, jobMastered, canEquip } from '../../shared/stats.js';
 import { TRIALS } from '../../shared/data/job-trials.js';
-// 第118回 M9: 転職の 一覧を 段ごとに たたむ（shared/job-tier-view.js）
-import { templeTiers, tierOpenByDefault } from '../../shared/job-tier-view.js';
-import './r118-css.js';
 // 第110回 P班: 職業レベルの ボーナスの 見せ方
 import { bonusBox } from './job-bonus-view.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
@@ -125,6 +122,14 @@ function shell(title, extraCls = '') {
 }
 
 // ───────────── 転職 ─────────────
+// 第119回: 転職の せつめいの 終わりの 一言（左右で 一覧を 1画面・せつめいを スクロールする キー）
+//   コントローラー … 左右で 1画面・右スティックの 上下で せつめい／キーボード … ←→ で 1画面・Q・E で せつめい／タッチ … 十字キーの 左右で 1画面（せつめいは 指で）
+export function jobKeyNote(input) {
+  if (input?.pad?.on) return '（左右で一覧を1画面ずつ動かせる。右スティックの上下で、このせつめいをスクロールできる）';
+  if (!input?.touch) return '（十字キーの左右で一覧を1画面ずつ動かせる。Q・Eキーで、このせつめいをスクロールできる）';
+  return '（十字キーの左右で、一覧を1画面ずつ動かせる）';
+}
+
 function jobUI(game) {
   return new Promise((resolve) => {
     const s = shell('星の神殿 ― 転職', 'job-panel');
@@ -134,13 +139,6 @@ function jobUI(game) {
     s.body.append(side, main);
     // だれが 転職する？（じぶん と 酒場の なかま。モンスターは 転職できない）
     let who = 'self';
-    // 第118回 M9: ひらいた／とじた 段（人ごと。神殿を 出るまで おぼえる。選んで いない 段は tierOpenByDefault）
-    const opened = new Map();
-    const openOf = (k) => {
-      if (!opened.has(k)) opened.set(k, {});
-      return opened.get(k);
-    };
-    const tierInfo = {};
     const mates = () => (game.party?.supports || []).filter((x) => x.kind === 'npc' && x.owner === game.me.id);
     const target = () => {
       // 第65回: 幻の職業の やりこみの 記録（feats）も（幻の書と 同じ 数を 出す。前は 入れて いなくて 0 の ままだった）
@@ -167,7 +165,7 @@ function jobUI(game) {
       if (many) band.append(arrow(1), el('span', { class: 'jb-n', text: `${i + 1}/${list.length}` }));
       else band.append(el('div', { class: 'jb-note', text: '酒場の仲間をつれていると、仲間もここで転職できる' }));
       // コントローラーが つながって いる 時だけ 操作の ヒント
-      if (many && game.input.pad?.on) band.append(el('div', { class: 'jb-key', text: 'コントローラー：L・Rで人を変える・右スティックでせつめい' }));
+      if (many && game.input.pad?.on) band.append(el('div', { class: 'jb-key', text: 'コントローラー：L・Rで人を変える・左右で1画面・右スティックでせつめい' }));
     };
     // 人を かえる（カーソルは おなじ 職業の まま。せつめい・すがたは その 人の 物に）
     const nextWho = (d) => {
@@ -192,87 +190,53 @@ function jobUI(game) {
       const out = [];
       // 第106回: side … この 行では コントローラーの 左右も 人を かえる（dom.js の ListMenu）
       if (people().length > 1) out.push({ html: `だれが転職する？<b class="gold">◀ ${esc(c.name)} ▶</b>`, value: '__who', cls: 'job-who', side: true });
-      // 第118回 M9: 段ごとに たたむ。見出しを 選ぶと ひらく／とじる（左右でも。side）。今の 職業の 段と、
-      //   上級職より 上で まだ なった ことの ない「なれる」職業が ある 段は はじめから ひらく（shared/job-tier-view.js）
-      //   段の 中は なれる 職業が 上・🔒 が 下。作品の 職業の まとまりは 小さな 見出し
-      const op = openOf(who);
-      for (const t of templeTiers(c)) {
-        const isOpen = op[t.key] ?? tierOpenByDefault(t);
-        tierInfo[t.key] = t;
-        out.push({
-          html: `<span class="jt-mark">${isOpen ? '▼' : '▶'}</span>${esc(t.name)}${t.cur ? '<span class="tag jt-cur">今</span>' : ''}${t.key !== 'base' && t.fresh ? '<span class="tag good jt-new">なれる！</span>' : ''}`,
-          right: t.key === 'base' ? `${t.total}` : `なれる ${t.open}/${t.total}`,
-          value: `__tier:${t.key}`,
-          cls: `job-tier ${isOpen ? 'open' : ''}`,
-          side: true,
-          tap1: true,
-        });
-        if (!isOpen) continue;
-        for (const sec of t.sections) {
-          if (sec.work) out.push({ header: true, label: `${sec.name}の職業`, cls: 'job-work-h' });
-          for (const { id: j, ok } of sec.jobs) {
-            const lv = c.jobs?.[j]?.lv || 0;
-            out.push({
-              // 職業の 名前は 転職する 人 むけ（男の子の 美少女戦士は「仮面のしんし」。shared/job-label.js）
-              html: ok ? esc(jobLabel(j, c)) : `<span class="muted">🔒 ${esc(jobLabel(j, c))}</span>`,
-              // 第38回 B: 職業の試練で Lv10 より 上（★Lv12 など）
-              right: !ok ? '' : lv > JOB_MAX_LEVEL ? `★Lv${lv}` : lv >= JOB_MAX_LEVEL ? '★マスター' : lv ? `Lv${lv}` : '初めて',
-              rightCls: lv >= JOB_MAX_LEVEL ? 'gold' : '',
-              value: j,
-              disabled: !ok,
-              cls: `job-in ${j === c.job ? 'good' : ''}`,
-            });
-          }
-        }
+      TIER_ORDERS.forEach((all, tier) => {
+        // 体で なれない 職業（フルーツジッパー・アラシ）は 出さない
+        const order = all.filter((j) => jobBodyOk(j, c.look));
+        // 第51回: まだ 職業の ない ランク（幻の職業の データが ない とき）は 出さない
+        if (!order.length) return;
+        const open = order.filter((j) => jobUnlocked(c, j)).length;
+        out.push({ header: true, label: tier ? `${TIER_NAMES[tier]}（なれる ${open}/${order.length}）` : TIER_NAMES[tier] });
         // 超級職は ヒントが 出るまで ひみつ
-        if (t.secret) out.push({ html: `<span class="muted">？？？　×${t.secret}</span>`, right: 'ひみつ', value: '__secret', disabled: true, cls: 'job-in' });
-      }
+        const known = order.filter((j) => jobKnown(c, j));
+        const secret = order.length - known.length;
+        for (const j of known) {
+          const ok = jobUnlocked(c, j);
+          const lv = c.jobs?.[j]?.lv || 0;
+          out.push({
+            // 職業の 名前は 転職する 人 むけ（男の子の 美少女戦士は「仮面のしんし」。shared/job-label.js）
+            html: ok ? esc(jobLabel(j, c)) : `<span class="muted">🔒 ${esc(jobLabel(j, c))}</span>`,
+            // 第38回 B: 職業の試練で Lv10 より 上（★Lv12 など）
+            right: !ok ? '' : lv > JOB_MAX_LEVEL ? `★Lv${lv}` : lv >= JOB_MAX_LEVEL ? '★マスター' : lv ? `Lv${lv}` : '初めて',
+            rightCls: lv >= JOB_MAX_LEVEL ? 'gold' : '',
+            value: j,
+            disabled: !ok,
+            cls: j === c.job ? 'good' : '',
+          });
+        }
+        if (secret) out.push({ html: `<span class="muted">？？？　×${secret}</span>`, right: 'ひみつ', value: '__secret', disabled: true });
+      });
       return out;
     };
-    // 第118回 M9: 段の 見出しを ひらく／とじる（on … true ひらく・false とじる・undefined 入れかえ）。カーソルは 見出しの まま
-    const tierKey = (v) => (typeof v === 'string' && v.startsWith('__tier:') ? v.slice(7) : '');
-    const toggleTier = (k, on) => {
-      const t = tierInfo[k];
-      const op = openOf(who);
-      const now = op[k] ?? tierOpenByDefault(t);
-      const next = on === undefined ? !now : on;
-      if (next === now) return;
-      op[k] = next;
-      game.audio.sfx('cursor');
-      const items = render();
-      const at = items.findIndex((x) => x.value === `__tier:${k}`);
-      if (at >= 0) menu.idx = at;
-      menu.setItems(items, at >= 0);
-      showJob(`__tier:${k}`);
-      // ひらいた 時は 見出しを 一覧の 上に（中の 職業が 見える ように。プログラムの スクロールは タップの じゃまに しない）
-      if (next && at >= 0) {
-        markProgScroll();
-        menu.root.children[at]?.scrollIntoView?.({ block: 'start' });
-      }
-    };
-    const firstItems = render();
-    // はじめの カーソルは 今の 職業（なければ いちばん 上の 見出し）
-    const startAt = Math.max(0, firstItems.findIndex((x) => x.value === target()?.job));
     const menu = new ListMenu(game.input, {
-      items: firstItems,
-      start: startAt,
-      list: true, // 第96回: 一覧の まど（タップ 1回め … カーソル・同じ 行を もう1回 … 決定。dom.js）。段の 見出しは 1回で ひらく（tap1）
+      items: render(),
+      list: true, // 第96回: 一覧の まど（タップ 1回め … カーソル・同じ 行を もう1回 … 決定。dom.js）
       sound: (x) => game.audio.sfx(x),
       onMove: (it) => showJob(it.value === '__who' ? target().job : it.value),
-      // 左右で せつめいの まどを スクロール（覚える技を 最後まで 見られる）。だれの 行では 人を かえる
-      // 第106回: コントローラーは 右スティックの 上下で せつめい（preview）・L・R で 人（onTab）・左右は 1画面（だれの 行は 人）
-      // 第118回 M9: 段の 見出しでは 左 … とじる・右 … ひらく
+      // 第119回: 左右（十字キー・キーボードの ←→・コントローラーの 左右）で 一覧を 1画面 上・下へ（カーソルも いっしょに。
+      //   いちばん 上・下で 止まる。戦いの 技の 一覧〈第69回〉・コントローラーの 一らん〈第106回〉と 同じ pageJump）。だれの 行では 人を かえる
+      //   前は キーボードの 左右で せつめいの まどを スクロールして いた → キーボードは Q・E（onLR）で せつめい
+      // 第106回: コントローラーは 右スティックの 上下で せつめい（preview）・L・R で 人（onTab）
       onSide: (d) => {
         if (menu.current?.value === '__who') return nextWho(d);
-        const k = tierKey(menu.current?.value);
-        if (k) return toggleTier(k, d > 0);
-        main.scrollBy({ top: d * main.clientHeight * 0.7, behavior: 'smooth' });
+        menu.pageJump(d);
       },
       onTab: people().length > 1 ? (d) => nextWho(d) : null,
+      // 第119回: キーボードの Q・E（PageUp・PageDown）で せつめいの まどを スクロール（道具の 画面と 同じ。コントローラーの L・R は onTab が 先）
+      onLR: (d) => main.scrollBy({ top: d * main.clientHeight * 0.7, behavior: 'smooth' }),
       preview: main,
       onSelect: async (it) => {
         if (it.value === '__who') return nextWho(1);
-        if (tierKey(it.value)) return toggleTier(tierKey(it.value));
         const c = target();
         if (!c) return;
         if (it.value === c.job) {
@@ -290,13 +254,7 @@ function jobUI(game) {
           }
           toast(r.text || '');
           // なかまの じょうほうが とどくのを すこし まつ
-          setTimeout(() => {
-            const items = render();
-            const at = items.findIndex((x) => x.value === it.value);
-            if (at >= 0) menu.idx = at;
-            menu.setItems(items, at >= 0);
-            showJob(it.value);
-          }, 150);
+          setTimeout(() => { menu.setItems(render()); showJob(it.value); }, 150);
         }
         menu.focus();
       },
@@ -312,20 +270,6 @@ function jobUI(game) {
     side.append(menu.root);
     const showJob = (j) => {
       const c = target();
-      // 第118回 M9: 段の 見出し … その 段の ようす（なれる 数・ひらき方）
-      const tk = tierKey(j);
-      if (tk && c) {
-        const t = tierInfo[tk];
-        if (!t) return;
-        const isOpen = openOf(who)[tk] ?? tierOpenByDefault(t);
-        main.innerHTML = '';
-        main.append(el('h3', { text: t.name }), el('div', { class: 'detail', text: t.note }),
-          el('div', { class: 'small', text: `なれる職業 ${t.open}/${t.total}${t.secret ? `（秘密 ${t.secret}）` : ''}${t.key !== 'base' && t.fresh ? `\nまだなったことがない、なれる職業が${t.fresh}つある！` : ''}${t.cur ? `\n今の職業（${jobLabel(c.job, c)}）は、この中にある。` : ''}` }));
-        const works = t.sections.filter((x) => x.work).map((x) => x.name);
-        if (works.length) main.append(el('div', { class: 'small muted', text: `作品の職業：${works.join('・')}` }));
-        main.append(el('div', { class: 'small gold', text: game.input.pad?.on || !game.input.touch ? `${isOpen ? '選ぶか左で、閉じる' : '選ぶか右で、開く'}` : `${isOpen ? 'タップで、閉じる' : 'タップで、開く'}` }));
-        return;
-      }
       if (j === '__secret' && c) {
         main.innerHTML = '';
         main.append(el('h3', { text: '？？？' }), el('div', { class: 'small gold', text: TIER_NAMES.slice(2).join('・') }),
@@ -418,7 +362,7 @@ function jobUI(game) {
         bars.append(el('span', { text: n }), el('div', { class: 'b' }, el('i', { style: { width: `${Math.min(100, v / 1.5 * 100)}%` } })), el('span', { class: v > 1 ? 'up' : v < 1 ? 'down' : '', text: `${Math.round(v * 100)}%` }));
       }
       main.append(el('div', { class: 'small gold', text: '強さのかたむき' }), bars);
-      main.append(el('div', { class: 'detail', text: `職業レベルは戦いに勝つと上がる（最大${JOB_MAX_LEVEL}。超級職からは職業の試練で${JOB_TOP_LEVEL}まで）。職業ごとに別で、転職しても今の職業のレベルは残る。ただし、1回の攻撃で終わってしまう戦いでは、修行は半分しか進まない。\n基本職を2つマスターすると上級職、上級職をマスターすると超級職になれる（超級職は、上級職をマスターするとヒントが出る）。超級職を極めた先には、伝説の職業もある（ロトの勇者・ニカ・竜魔人・総理大臣・ポケモンマスターなど、${LEGEND_ORDER.length}こ。どの超級職も、伝説か幻の職業につながっている）。\nさらにその上には、幻の職業もある（2つの職業を極めて、やりこみの条件をみたすとなれる。メニューの「冒険」→「幻の書」で見られる）。\n呪文の掛け合わせは、元の職業を合わせ持つ上級職以上で使える。\n他の職業で覚えた技も、同じ威力・同じMPで使える。\n酒場の仲間もここで転職できる。\n${game.input.pad?.on ? '（右スティックの上下で、このせつめいをスクロールできる）' : '（十字キーの左右で、このせつめいをスクロールできる）'}` }));
+      main.append(el('div', { class: 'detail', text: `職業レベルは戦いに勝つと上がる（最大${JOB_MAX_LEVEL}。超級職からは職業の試練で${JOB_TOP_LEVEL}まで）。職業ごとに別で、転職しても今の職業のレベルは残る。ただし、1回の攻撃で終わってしまう戦いでは、修行は半分しか進まない。\n基本職を2つマスターすると上級職、上級職をマスターすると超級職になれる（超級職は、上級職をマスターするとヒントが出る）。超級職を極めた先には、伝説の職業もある（ロトの勇者・ニカ・竜魔人・総理大臣・ポケモンマスターなど、${LEGEND_ORDER.length}こ。どの超級職も、伝説か幻の職業につながっている）。\nさらにその上には、幻の職業もある（2つの職業を極めて、やりこみの条件をみたすとなれる。メニューの「冒険」→「幻の書」で見られる）。\n呪文の掛け合わせは、元の職業を合わせ持つ上級職以上で使える。\n他の職業で覚えた技も、同じ威力・同じMPで使える。\n酒場の仲間もここで転職できる。\n${jobKeyNote(game.input)}` }));
       // 下に つづく ときの しるし
       const more = el('div', { class: 'scroll-more', text: '▼ 下に続く' });
       main.append(more);

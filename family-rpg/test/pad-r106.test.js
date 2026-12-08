@@ -399,11 +399,13 @@ test('転職: 上の 帯「だれが転職する？ ◀ 名前 ▶」（タッ�
   assert.match(sv, /onclick: \(e\) => \{ e\.stopPropagation\(\); nextWho\(d\); \}/, 'タップ・クリックで 前・次');
   assert.match(sv, /'酒場の仲間をつれていると、仲間もここで転職できる'/, '一人の 時の 一言');
   assert.match(sv, /value: '__who', cls: 'job-who', side: true/, '一番 上の 行は 左右で 人（今の まま）');
-  assert.match(sv, /onTab: people\(\)\.length > 1 \? \(d\) => nextWho\(d\) : null,\n\s+preview: main,/);
+  // 第119回 R5: あいだに キーボードの Q・E（onLR）で せつめいを スクロールする 行が 入った
+  assert.match(sv, /onTab: people\(\)\.length > 1 \? \(d\) => nextWho\(d\) : null,\n.*\n\s+onLR: \(d\) => main\.scrollBy\(\{ top: d \* main\.clientHeight \* 0\.7, behavior: 'smooth' \}\),\n\s+preview: main,/);
   // 人を かえても カーソルは おなじ 職業・せつめいと すがたは その 人の 物
   assert.match(sv, /const at = keep \? items\.findIndex\(\(it\) => !it\.header && it\.value === keep\) : -1;/);
   assert.match(sv, /showJob\(v && v !== '__who' \? v : target\(\)\.job\);/);
-  assert.match(sv, /'（右スティックの上下で、このせつめいをスクロールできる）' : '（十字キーの左右で、このせつめいをスクロールできる）'/);
+  // 第119回 R5: 左右は 一覧の 1画面（キーボードも）。せつめいは 右スティック・キーボードの Q・E（jobKeyNote。test/temple-page-r119.test.js）
+  assert.match(sv, /if \(input\?\.pad\?\.on\) return '（左右で一覧を1画面ずつ動かせる。右スティックの上下で、このせつめいをスクロールできる）';/);
 });
 
 test('戦い: せつめいの 窓は 右スティック・技選びは L・R で タブ（今までどおり）', () => {
