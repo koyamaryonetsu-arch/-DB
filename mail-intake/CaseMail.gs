@@ -59,18 +59,26 @@ function cmApprovers_() {
   catch (e) { try { return cmGet_('notify_prefs?approver=eq.true&select=email,name,enabled,muted_case_ids'); } catch (e2) { return []; } }
 }
 // 会社ごとの設定（app_settings の company_mail）: { mail, approver, amount }。設定が無い会社は OFF（TOHO だけ最初から ON・3万円以上）
-var CM_COMPANY_DEFAULT_ = { 'TOHOシネマズ': { mail: true, approver: true, amount: 30000 } };
+var CM_COMPANY_DEFAULT_ = { 'TOHOシネマズ': { mail: true, approver: true, amount: 30000, sender: 'tc-hvac-desk@ryonetsu.com' } };
 var CM_COMPANY_MAIL_ = null;
 function cmCompanyCfg_(co) {
   if (CM_COMPANY_MAIL_ === null) {
     CM_COMPANY_MAIL_ = {};
     try { var r = cmGet_('app_settings?key=eq.company_mail&select=value'); if (r.length && r[0].value && typeof r[0].value === 'object') CM_COMPANY_MAIL_ = r[0].value; } catch (e) {}
   }
-  var v = { mail: false, approver: false, amount: 30000 }, d = CM_COMPANY_DEFAULT_[co] || {}, x = CM_COMPANY_MAIL_[co] || {};
-  ['mail', 'approver', 'amount'].forEach(function (k) { if (k in d) v[k] = d[k]; if (k in x) v[k] = x[k]; });
+  var v = { mail: false, approver: false, amount: 30000, sender: '' }, d = CM_COMPANY_DEFAULT_[co] || {}, x = CM_COMPANY_MAIL_[co] || {};
+  ['mail', 'approver', 'amount', 'sender'].forEach(function (k) { if (k in d) v[k] = d[k]; if (k in x) v[k] = x[k]; });
   v.mail = !!v.mail; v.approver = !!v.approver; v.amount = Number(v.amount) > 0 ? Number(v.amount) : 30000;
+  v.sender = String(v.sender || '').trim().toLowerCase();
   return v;
 }
+// 客先のアドレス（役職つき。role の列が無い時＝SETUP_ADDRESS_BOOK.sql の前は、役職なしで読む）
+function cmAccounts_() {
+  try { return cmGet_('customer_accounts?select=email,company,theater,person,role'); }
+  catch (e) { return cmGet_('customer_accounts?select=email,company,theater,person'); }
+}
+// 劇場の代表のアドレスか（役職が空か「劇場」。支配人・副支配人・社員には自動では送らない。2026-12-08）
+function cmIsTheaterRep_(a) { var r = String((a && a.role) || '').trim(); return !!(a && String(a.theater || '').trim()) && (r === '' || r === '劇場'); }
 // その案件で共有した人（通知の画面で菱熱が足した人。表が無い時は空）
 function cmExtras_(caseId) { try { return cmGet_('case_mail_extra?case_id=eq.' + cmEnc_(caseId) + '&select=email,name'); } catch (e) { return []; } }
 function cmEnc_(s) { return encodeURIComponent(String(s)); }
@@ -171,7 +179,7 @@ function caseMailRecipients_(c, accounts, approvers, extras) {
     seen[email] = 1; out.push({ email: email, why: why });
   }
   accounts.forEach(function (a) {
-    if (a.theater && c.theater && a.theater === c.theater) add(a.email, '劇場');
+    if (a.theater && c.theater && a.theater === c.theater && cmIsTheaterRep_(a)) add(a.email, '劇場');
   });
   // 担当者は、その案件の会社の人だけ（別の会社の同じ名字の人に送らない）
   String(c.tc_person || '').split(/[、,，\/／・]/).forEach(function (p) {
@@ -336,14 +344,16 @@ function cmSmtpCall_(payload, check) {
   if (res.getResponseCode() >= 300 || !j) return { ok: false, error: '送る API の返事がおかしい (' + res.getResponseCode() + ')' };
   return j;
 }
-function cmSendSmtp_(addrs, subject, body, opt) {
+function cmSendSmtp_(addrs, subject, body, opt, from) {
   var atts = [], size = 0;
   (opt.attachments || []).forEach(function (b) {
     var c = Utilities.base64Encode(b.getBytes()); size += c.length;
     atts.push({ filename: b.getName(), contentType: b.getContentType() || 'application/octet-stream', content: c });
   });
   if (size > CM_SMTP_MAX_B64_) return { ok: false, error: '添付が大きいので会社のメールサーバーでは送れない（' + Math.round(size / 1048576 * 10) / 10 + 'MB）' };
-  return cmSmtpCall_({ to: String(addrs).split(',').map(function (x) { return x.trim(); }).filter(Boolean), subject: subject, text: body, fromName: opt.name || CASE_MAIL_SENDER_NAME, attachments: atts });
+  var payload = { to: String(addrs).split(',').map(function (x) { return x.trim(); }).filter(Boolean), subject: subject, text: body, fromName: opt.name || CASE_MAIL_SENDER_NAME, attachments: atts };
+  if (from) payload.from = from;
+  return cmSmtpCall_(payload);
 }
 // Gmail の「1日に送れる数」を超えた時のエラーか
 function cmIsQuotaError_(e) { return /too many times|Service invoked too many|1 日|limit exceeded|quota/i.test(String(e && e.message || e)); }
@@ -371,10 +381,22 @@ function cmCleanupDrafts_() {
 }
 
 // 送る。settings.transport＝'smtp' の時は会社のメールサーバーから。できなかった時（設定なし・ログインできない・添付が大きい）は、この Gmail から送る（通知を落とさない）
+// 送る時の設定: 送り主は会社ごと（2026-12-08）。会社のメールサーバーの時は API に渡す（companyFrom）。
+//   Gmail から送る時は、その Gmail に「他のアドレス」として登録してあれば、そのアドレス。無ければ前の決まり（全体の送り主）
+function cmSendOpt_(c, settings, blobs) {
+  var snd = cmSender_(settings, '');
+  var opt = { name: CASE_MAIL_SENDER_NAME };
+  if (blobs) opt.attachments = blobs;
+  var cf = cmCompanyCfg_(c.company).sender;
+  if (cf) { opt.companyFrom = cf; if ((snd.aliases || []).indexOf(cf) !== -1) opt.from = cf; }
+  if (!opt.from && snd.from) opt.from = snd.from;
+  return opt;
+}
 function cmSend_(addrs, subject, body, opt, settings) {
+  var companyFrom = opt && opt.companyFrom; if (opt) delete opt.companyFrom;   // Gmail に知らない項目を渡さない
   if (settings && settings.transport === 'smtp') {
     var r1 = null;
-    try { r1 = cmSendSmtp_(addrs, subject, body, opt); } catch (e) { r1 = { ok: false, error: String(e) }; }
+    try { r1 = cmSendSmtp_(addrs, subject, body, opt, companyFrom); } catch (e) { r1 = { ok: false, error: String(e) }; }
     if (r1 && r1.ok) {
       cmSaveStatus_({ transport: 'smtp', smtp_ok: true, smtp_from: r1.from || '', smtp_error: '' });
       return { messageId: r1.messageId || '', threadId: '', from: r1.from || '', via: 'smtp' };
@@ -437,7 +459,7 @@ function sendCaseMailSamples() {
       meta: { purpose: 'work', for_date: ws, answers: { work: { start_date: ws, start_time: '22:00', end_date: ws, end_time: '23:30', place: '屋上 機械置場', content: c.title || '' }, headcount: 3 } } }], false, null],
     ['⑥作業申請書は申請不要の時', [{ kind: 'workapp' }], [{ kind: 'workapp', name: '', status: 'skip', meta: { purpose: 'survey', for_date: ws, skip_reason: '目視の確認だけで工具を使わないため' } }], false, null]
   ];
-  var realTo = caseMailRecipients_(c, cmGet_('customer_accounts?select=email,company,theater,person'), cmApprovers_(), cmExtras_(c.id));
+  var realTo = caseMailRecipients_(c, cmAccounts_(), cmApprovers_(), cmExtras_(c.id));
   var addrs = settings.testTo.join(','), snd = cmSender_(settings, ''), n = 0;
   S.forEach(function (x) {
     var ai = cmAiNotice_(cs, x[3], x[4] || '', x[1][0].kind === 'content' && !x[3]);
@@ -537,7 +559,7 @@ function sendInitialReport_(ev, settings) {
   if (settings.mode === 'off') { cmMarkEvents_([ev], '通知メールは止めている'); return 'skip'; }
   if (!cmCompanyCfg_(c.company).mail) { cmMarkEvents_([ev], (c.company || '会社なし') + ' は通知メールを送らない設定'); return 'skip'; }
   // テスト中（2026-11-20〜）: 全部の案件を、テストの宛先だけに送る（客先には送らない）
-  var realTo = caseMailRecipients_(c, cmGet_('customer_accounts?select=email,company,theater,person'), cmApprovers_(), cmExtras_(c.id));
+  var realTo = caseMailRecipients_(c, cmAccounts_(), cmApprovers_(), cmExtras_(c.id));
   var to = realTo, isTrial = settings.mode !== 'live';
   if (isTrial) {
     if (!settings.testTo.length) { cmMarkEvents_([ev], 'テスト中: テストの宛先が未設定のため送らず'); return 'skip'; }
@@ -548,9 +570,7 @@ function sendInitialReport_(ev, settings) {
   if (isTrial) body = '【テスト】これは初動報告のテストの送信です（客先には送っていません）。\n本番なら、次の宛先に届きます: ' +
     (realTo.length ? realTo.map(function (x) { return x.email + '（' + x.why + '）'; }).join('、') : '（まだ登録されていません）') + '\n────────────────\n\n' + body;
   var addrs = to.map(function (x) { return x.email; }).join(',');
-  var snd = cmSender_(settings, '');
-  var opt = { name: CASE_MAIL_SENDER_NAME };
-  if (snd.from) opt.from = snd.from;
+  var opt = cmSendOpt_(c, settings, null);
   var sent = cmSend_(addrs, subject, body, opt, settings);
   var mine = sent.via === 'smtp' ? '' : (sent.from || cmMyAddressFromSent_());
   cmMarkEvents_([ev], '初動報告を送った: ' + addrs);
@@ -574,7 +594,7 @@ function sendOneCaseMail_(caseId, evs, settings) {
   if (!cmCompanyCfg_(c.company).mail) { cmMarkEvents_(evs, (c.company || '会社なし') + ' は通知メールを送らない設定'); return 'skip'; }
   // テスト中（2026-11-20〜）: 全部の案件を、テストの宛先だけに送る（客先には送らない）
 
-  var accounts = cmGet_('customer_accounts?select=email,company,theater,person');
+  var accounts = cmAccounts_();
   var realTo = caseMailRecipients_(c, accounts, cmApprovers_(), cmExtras_(c.id));
   var to = realTo;
   var isTrial = settings.mode !== 'live';
@@ -622,9 +642,7 @@ function sendOneCaseMail_(caseId, evs, settings) {
       '\n────────────────\n\n' + body;
   }
   var addrs = to.map(function (x) { return x.email; }).join(',');
-  var snd = cmSender_(settings, '');
-  var opt = { name: CASE_MAIL_SENDER_NAME, attachments: blobs };
-  if (snd.from) opt.from = snd.from;
+  var opt = cmSendOpt_(c, settings, blobs);
   var sent = cmSend_(addrs, subject, body, opt, settings);
   var mine = sent.via === 'smtp' ? '' : (sent.from || cmMyAddressFromSent_());   // 送ったばかりの通知メールから、この Gmail のアドレスを読む
   snd.used = sent.via === 'smtp' ? sent.from : (snd.from || mine || CASE_MAIL_MINE_UNKNOWN);
