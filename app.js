@@ -1210,6 +1210,7 @@
   }
   function mailAskKinds(c) {
     if (!mailAskOn()) return null;
+    if (!companyMailCfg(c.company).mail) return null;   // 通知メールが OFF の会社は聞かない（2026-12-08）
     const id = String(c.id), base = MAIL_BASE.get(id), pend = MAIL_PENDING.get(id);
     const kinds = new Set(pend ? pend.kinds : []);
     if (!base) { if (c.content || c.workStartDate) kinds.add(c.content ? 'content' : 'work_start'); if (c.workStartDate) kinds.add('work_start'); }
@@ -1224,15 +1225,48 @@
     MAIL_BASE.set(id, { content: c.content || '', workStartDate: c.workStartDate || '' });
     return next;
   }
-  function mailAskDialog(msg, allowEdit) {
+  // c を渡すと、今の設定で届く人を出し、その案件だけ共有する人を足せる（2026-12-08）
+  function mailAskDialog(msg, allowEdit, c) {
     return new Promise((resolve) => {
       const ov = document.createElement('div'); ov.className = 'kt-ask-ov mail-ask-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-      ov.innerHTML = `<div class="kt-ask"><div class="kt-ask-msg">${escapeHtml(msg)}</div><div class="kt-ask-btns mail-ask-btns">
+      ov.innerHTML = `<div class="kt-ask mail-ask"><div class="kt-ask-msg">${escapeHtml(msg)}</div>
+        ${c ? `<div class="ma-to"><div class="ma-h">📬 通知が届く人（今の設定）</div><ul class="ma-list"><li class="sub">読み込み中…</li></ul>
+          <details class="ma-add"><summary>＋ ほかに共有したい人を足す（この案件だけ）</summary>
+            <div class="ma-add-f"><input type="text" class="tm-input" data-maname placeholder="名前（例: 山田）"><input type="email" class="tm-input" data-maemail placeholder="メールアドレス"><button type="button" data-maadd>足す</button></div>
+            <div class="ms-note">足した人には、この案件の通知メールだけが届きます（決裁者とは別）。✕ で外せます。</div></details></div>` : ''}
+        <div class="kt-ask-btns mail-ask-btns">
         <button type="button" data-mail="skip">通知しない</button>
         ${allowEdit ? '<button type="button" data-mail="edit">ほかの項目も直す（あとで聞く）</button>' : ''}
         <button type="button" class="kt-ask-yes primary" data-mail="send">📨 通知する</button></div></div>`;
       document.body.appendChild(ov);
-      ov.addEventListener('click', (e) => { const b = e.target.closest('[data-mail]'); if (b) { ov.remove(); resolve(b.dataset.mail); } });
+      const drawTo = async () => {
+        const ul = ov.querySelector('.ma-list'); if (!ul) return;
+        let r; try { r = await caseMailRecipientList(c); } catch (e) { ul.innerHTML = '<li class="sub">宛先を読めませんでした</li>'; return; }
+        const test = String(caseMailSettings.mode || 'test') !== 'live';
+        ul.innerHTML = (test ? `<li class="ma-test">🧪 テスト中: 実際に届くのはテストの宛先（${escapeHtml((caseMailSettings.test_to || []).join('、') || '未設定')}）だけです。下は本番の時に届く人です。</li>` : '') +
+          (r.list.map((x) => `<li><b>${escapeHtml(x.email)}</b>（${escapeHtml(x.why)}）${x.extra ? ` <button type="button" class="mini-btn" data-madel="${escapeHtml(x.email)}" title="この案件の共有から外す">✕</button>` : ''}</li>`).join('') ||
+            '<li class="sub">⚠ 届く人がいません（劇場・担当者のアドレスが未登録）。下で共有する人を足すか、客先アカウントにアドレスを入れてください。</li>');
+      };
+      if (c) drawTo();
+      ov.addEventListener('click', async (e) => {
+        const b = e.target.closest('[data-mail]'); if (b) { ov.remove(); resolve(b.dataset.mail); return; }
+        const del = e.target.closest('[data-madel]');
+        if (del) {
+          const { error } = await sb.from('case_mail_extra').delete().eq('case_id', String(c.id)).eq('email', del.dataset.madel);
+          if (error) { window.KARTE.say('外せませんでした: ' + error.message); return; }
+          drawTo(); return;
+        }
+        if (e.target.closest('[data-maadd]')) {
+          const name = ov.querySelector('[data-maname]').value.trim().replace(/(さん|様)$/, '');
+          const email = ov.querySelector('[data-maemail]').value.trim().toLowerCase();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { window.KARTE.say('メールアドレスを入れてください'); return; }
+          const { error } = await sb.from('case_mail_extra').upsert({ case_id: String(c.id), email, name, created_by: currentUserName() }, { onConflict: 'case_id,email' });
+          if (error) { window.KARTE.say('足せませんでした: ' + error.message + (/case_mail_extra/.test(error.message) ? '（SETUP_COMPANY_MAIL.sql をまだ実行していません）' : '')); return; }
+          ov.querySelector('[data-maname]').value = ''; ov.querySelector('[data-maemail]').value = '';
+          showToastLite(`${name || email} さんに、この案件の通知メールを共有します`);
+          drawTo();
+        }
+      });
       const y = ov.querySelector('[data-mail="send"]'); if (y) y.focus();
     });
   }
@@ -1248,7 +1282,7 @@
     const panelOpen = !$('modal').classList.contains('hidden') && cmCaseId === String(c.id);
     const msg = `${shortTheaterName(c.theater) || c.theater || ''}　${c.title || ''}\n${what}を保存しました。客先に通知メールを送りますか？\n` +
       `（「通知する」と5分後にまとめて送ります。${test ? 'いまはテスト中なので、テストの宛先にだけ届きます。' : ''}）`;
-    const ans = await mailAskDialog(msg, !fromClose);
+    const ans = await mailAskDialog(msg, !fromClose, c);
     pend.asking = false;
     if (ans === 'edit') {
       if (!panelOpen) openModal(c, 'full');
@@ -2581,17 +2615,20 @@
   }
   // 🗂 マスター編集（2026-11-20: 上のタブで分ける。設定は全部ここから）
   const MASTER_TABS = [
-    { k: 'staff', label: '👤 R担当者' }, { k: 'accounts', label: '📧 客先アカウント' }, { k: 'toho', label: '📋 TOHO の設定' },
-    { k: 'mail', label: '📨 メール通知' }, { k: 'theaters', label: '🏢 会社・劇場' }, { k: 'partners', label: '🤝 協力会社' }
+    { k: 'staff', label: '👤 R担当者' }, { k: 'accounts', label: '📧 客先アカウント' }, { k: 'cust', label: '🏢 客先ごとの設定' },
+    { k: 'acct', label: '🧾 請求・入金の列' }, { k: 'mail', label: '📨 メール通知' }, { k: 'theaters', label: '🏢 会社・劇場' }, { k: 'partners', label: '🤝 協力会社' }
   ];
-  let masterTab = (() => { try { return localStorage.getItem('masterTabV1') || 'staff'; } catch (e) { return 'staff'; } })();
+  // 2026-12-08: 「TOHO の設定」→「客先ごとの設定」（会社を選んで、通知メール・決裁者）と「請求・入金の列」に分けた
+  let masterTab = (() => { try { const t = localStorage.getItem('masterTabV1') || 'staff'; return t === 'toho' ? 'cust' : t; } catch (e) { return 'staff'; } })();
+  let mstCo = 'TOHOシネマズ';   // 「客先ごとの設定」で開いている会社
   // TOHO の客先担当者の候補: 案件の「TOHOシネマズ担当者」と客先アカウントの担当者名（敬称を除く・同じ人は1つ）
   // 人の名前でない言葉（担当者の欄に書かれていることがある）は候補に出さない（2026-11-20）
   const NOT_PERSON_RE = /劇場|テスト|支配人|本社|本部|担当|店長|スタッフ|事務|未定|不明|なし|無し|全員|各位|御中|管理|センター|会社|株式|シネマ|TOHO|toho/;
   // 字の違い（髙／高・﨑／崎 など）は同じ人として数える
   const ITAIJI = { '髙': '高', '﨑': '崎', '邊': '辺', '邉': '辺', '濵': '浜', '德': '徳', '櫻': '桜', '澤': '沢', '嶋': '島', '廣': '広', '冨': '富', '齋': '斎', '齊': '斉' };
   const personBase = (s) => String(s || '').replace(/[髙﨑邊邉濵德櫻澤嶋廣冨齋齊]/g, (c) => ITAIJI[c] || c);
-  function tohoPersonCands() {
+  function tohoPersonCands(co) {
+    co = co || WA_COMPANY;
     const m = new Map();
     const add = (name, email) => {
       const k = cmPersonKey(name); if (!k || k.length < 2 || /@/.test(k) || NOT_PERSON_RE.test(k)) return;
@@ -2603,8 +2640,8 @@
       cur.n++;
       if (hit && hit !== cur.name) { m.delete(hit); m.set(cur.name, cur); } else m.set(key, cur);
     };
-    (accountsCache || []).filter((a) => a.company === WA_COMPANY && a.person).forEach((a) => add(a.person, a.email));
-    cases.filter((c) => c.company === WA_COMPANY && c.tcPerson).forEach((c) => String(c.tcPerson).split(/[、,，\/／・]/).forEach((p) => add(p, '')));
+    (accountsCache || []).filter((a) => a.company === co && a.person).forEach((a) => add(a.person, a.email));
+    cases.filter((c) => c.company === co && c.tcPerson).forEach((c) => String(c.tcPerson).split(/[、,，\/／・]/).forEach((p) => add(p, '')));
     return [...m.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'ja'));
   }
   async function openMasterDialog(tab) {
@@ -2644,27 +2681,46 @@
             <td>${r.active === false ? '' : `<button type="button" class="mini-btn" data-sup="${escapeHtml(r.name)}" title="上へ">↑</button><button type="button" class="mini-btn" data-sdown="${escapeHtml(r.name)}" title="下へ">↓</button>`}</td></tr>`).join('')}
           </tbody></table>
           <div class="acct-add mst-add"><input type="text" id="mstName" class="tm-input" placeholder="足す人の名前（苗字）"><input type="email" id="mstEmail" class="tm-input" placeholder="メールアドレス"><button type="button" data-sadd>＋ 担当者を足す</button></div>`;
-      } else if (masterTab === 'toho') {
-        const ap = approverPref();
-        const cands = tohoPersonCands();
-        pane.innerHTML = `<h3 class="mst-h">📧 TOHO 本社の決裁者（見積り3万円以上の通知メール）</h3>
-          <p class="ms-note">見積り金額が3万円以上（税抜）の TOHO の案件は、担当がだれでも、この人に通知メールが届きます。異動・退職の時はここで変えてください。<br>
-          名前は、TOHO の案件の「TOHOシネマズ担当者」と客先アカウントの担当者名から選べます。メールアドレスを入れて「決裁者にする」を押すと、客先アカウント（会社 TOHOシネマズ・本社）にも登録します。</p>
-          <div class="mst-approver-now">今の決裁者: ${ap ? `<b>${escapeHtml(ap.name || '（名前なし）')}</b>　${escapeHtml(ap.email)}` : '<b>まだいません</b>'}</div>
-          <div class="acct-add mst-approver"><input type="text" id="mstApproverName" class="tm-input" list="mstApproverNames" placeholder="担当者名（例: 青木）" autocomplete="off">
+      } else if (masterTab === 'cust') {
+        if (companyNames().indexOf(mstCo) === -1) mstCo = companyNames().indexOf('TOHOシネマズ') !== -1 ? 'TOHOシネマズ' : (companyNames()[0] || '');
+        const co = mstCo, cfg = companyMailCfg(co), aps = approversOf(co), cands = tohoPersonCands(co);
+        const isToho = co === 'TOHOシネマズ';
+        pane.innerHTML = `<h3 class="mst-h">🏢 客先ごとの設定</h3>
+          <p class="ms-note">会社を選んで、その会社の案件の通知メールと決裁者を決めます。📨 が付いている会社は、通知メールが ON です。</p>
+          <div class="mst-cos">${companyNames().map((n) => `<button type="button" class="wa-chip${n === co ? ' mst-co-on' : ''}" data-mstco="${escapeHtml(n)}">${escapeHtml(n)}${companyMailCfg(n).mail ? ' 📨' : ''}</button>`).join('')}</div>
+          <h3 class="mst-h">📨 ${escapeHtml(co)} の通知メール</h3>
+          <label class="mst-sw"><input type="checkbox" data-cmmail${cfg.mail ? ' checked' : ''}> ${escapeHtml(co)} の案件の通知メールを送る（ON）</label>
+          <p class="ms-note">ON の時: 菱熱が案件を新しく登録した時・「内容」「作業開始日」を直した時に「通知しますか？」と聞き、「📨 通知する」で、劇場のアドレス・案件の担当者（${escapeHtml(co)}担当者）・決裁者・その案件で共有した人に送ります。<br>
+            OFF の時: この会社の案件は、通知メールを送らず、「通知しますか？」も聞きません。届く内容は「📨 メール通知」タブに書いてあります。</p>
+          <h3 class="mst-h">👔 ${escapeHtml(co)} の決裁者</h3>
+          <label class="mst-sw"><input type="checkbox" data-cmapr${cfg.approver ? ' checked' : ''}> 決裁者に通知する（ON）</label>
+          <div class="mst-amt">見積り金額（税抜）が <input type="text" class="tm-input mst-amount" data-cmamt inputmode="numeric" value="${escapeHtml(formatThousands(cfg.amount))}"> 円以上の案件を、決裁者に通知する</div>
+          <div class="mst-explain"><b>決裁者になるとどうなる？</b><ul>
+            <li>見積り金額（税抜）が上の金額以上の ${escapeHtml(co)} の案件は、劇場や担当がだれでも、決裁者にも通知メールが届きます（劇場・担当者に届くのと同じメール）。</li>
+            <li>上の金額より安い案件は、決裁者には届きません（その人が案件の担当者なら、担当者として届きます）。</li>
+            <li>決裁者がアプリにログインすると「🔔 通知設定」ボタンが出て、受け取る・止めるを自分で選べます（全体・案件ごと）。</li>
+            <li>決裁者のアドレスは、客先アカウント（${escapeHtml(co)}・劇場なし＝本社）にも登録します。ログインすると ${escapeHtml(co)} の全部の案件が見られます。</li>
+            <li>通知メールが OFF の会社・決裁者が OFF の時は、決裁者にも届きません。</li>
+            ${isToho ? '<li>TOHO の決裁番号が必要になる金額（3万円以上）は、TOHO だけの決まりで、この金額とは別です（変わりません）。</li>' : ''}</ul></div>
+          <table class="ms-table mst-aprs"><thead><tr><th>決裁者</th><th>メールアドレス</th><th>本人の設定</th><th></th></tr></thead><tbody>
+            ${aps.map((ap) => `<tr><td><b>${escapeHtml(ap.name || '（名前なし）')}</b></td><td>${escapeHtml(ap.email)}</td><td>${ap.enabled === false ? '🔕 止めている' : '🔔 受け取る'}</td>
+              <td><button type="button" class="mini-btn" data-mstnp="${escapeHtml(ap.email)}">🔔 通知設定を見る</button> <button type="button" class="mini-btn" data-mstaprdel="${escapeHtml(ap.email)}">決裁者から外す</button></td></tr>`).join('') || '<tr><td colspan="4" class="sub">まだいません</td></tr>'}
+          </tbody></table>
+          <div class="acct-add mst-approver"><input type="text" id="mstApproverName" class="tm-input" list="mstApproverNames" placeholder="名前（例: 青木）" autocomplete="off">
             <datalist id="mstApproverNames">${cands.map((p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.email || '')}</option>`).join('')}</datalist>
             <input type="email" id="mstApproverEmail" class="tm-input" placeholder="メールアドレス" autocomplete="off">
-            <button type="button" class="primary" data-mstapprover>決裁者にする</button>${ap ? `<button type="button" data-mstnp>🔔 ${escapeHtml(ap.name || '')} さんの通知設定を見る</button>` : ''}</div>
-          ${cands.length ? `<div class="mst-cands">${cands.slice(0, 30).map((p) => `<button type="button" class="wa-chip" data-mstpick="${escapeHtml(p.name)}" title="${escapeHtml(p.email || 'メールアドレスはまだ分かりません')}">${escapeHtml(p.name)}${p.email ? ' ✉' : ''}</button>`).join('')}</div>` : ''}
-          <h3 class="mst-h">🧾 請求書発行日・入金日の列を見せない客先の会社</h3>
-          <p class="ms-note">印を付けた会社の客先の画面には、請求書発行日・入金日の列と欄を出しません（案件の進み具合だけを見てもらう）。菱熱の画面は、各自が上の「請求・入金」で切り替えます。</p>
-          <div class="mst-acct">${companyNames().map((co) => `<label class="wa-chip"><input type="checkbox" data-mstacct="${escapeHtml(co)}"${hideAccounting.companies.indexOf(co) !== -1 ? ' checked' : ''}> ${escapeHtml(co)}</label>`).join('')}</div>
-          <h3 class="mst-h">🏢 他社案件の利率（他社が請け負った金額・税抜で決まる）</h3>
+            <button type="button" class="primary" data-mstapprover>＋ 決裁者に足す</button></div>
+          ${cands.length ? `<div class="ms-note">名前は、${escapeHtml(co)} の案件の担当者と客先アカウントの担当者名から選べます。</div><div class="mst-cands">${cands.slice(0, 30).map((p) => `<button type="button" class="wa-chip" data-mstpick="${escapeHtml(p.name)}" title="${escapeHtml(p.email || 'メールアドレスはまだ分かりません')}">${escapeHtml(p.name)}${p.email ? ' ✉' : ''}</button>`).join('')}</div>` : ''}
+          ${isToho ? `          <h3 class="mst-h">🏢 他社案件の利率（他社が請け負った金額・税抜で決まる）</h3>
           <p class="ms-note">他社案件の「利率」が空の時は、この段階で決まります。案件ごとに手で入れた利率があれば、そちらを使います。</p>
           <table class="ms-table mst-rates"><thead><tr><th>他社の金額（税抜）</th><th>利率</th></tr></thead><tbody>
             ${otherRates.map((t, i) => `<tr><td>${i === otherRates.length - 1 ? `${fmtAmount(otherRates[i - 1] ? otherRates[i - 1].under : 0)} 以上` : `<input type="text" class="tm-input mst-under" data-mstunder="${i}" value="${escapeHtml(formatThousands(t.under))}"> 円 未満`}</td>
               <td><input type="number" class="tm-input mst-rate" data-mstrate="${i}" min="0" max="100" step="0.1" value="${escapeHtml(t.rate)}"> %</td></tr>`).join('')}
-          </tbody></table>`;
+          </tbody></table>` : ''}`;
+      } else if (masterTab === 'acct') {
+        pane.innerHTML = `<h3 class="mst-h">🧾 請求書発行日・入金日の列を見せない客先の会社</h3>
+          <p class="ms-note">印を付けた会社の客先の画面には、請求書発行日・入金日の列と欄を出しません（案件の進み具合だけを見てもらう）。菱熱の画面は、各自が上の「請求・入金」で切り替えます。</p>
+          <div class="mst-acct">${companyNames().map((co) => `<label class="wa-chip"><input type="checkbox" data-mstacct="${escapeHtml(co)}"${hideAccounting.companies.indexOf(co) !== -1 ? ' checked' : ''}> ${escapeHtml(co)}</label>`).join('')}</div>`;
       } else if (masterTab === 'theaters') {
         pane.innerHTML = `<h3 class="mst-h">🏢 会社・🎬 劇場</h3>
           <p class="ms-note">会社・劇場の一覧は、客先マスターの画面で直します。新しい劇場は、案件の新規登録で一覧にない劇場を打った時にも登録できます。</p>
@@ -2693,7 +2749,7 @@
     };
     ov.addEventListener('input', (e) => {
       if (e.target.id !== 'mstApproverName') return;
-      const p = tohoPersonCands().find((x) => cmPersonMatch(x.name, e.target.value));
+      const p = tohoPersonCands(mstCo).find((x) => cmPersonMatch(x.name, e.target.value));
       const em = ov.querySelector('#mstApproverEmail');
       if (p && p.email && em && !em.value) em.value = p.email;
     });
@@ -2702,34 +2758,47 @@
       const tb = e.target.closest('[data-msttab]'); if (tb) { switchTab(tb.dataset.msttab); return; }
       if (e.target.closest('[data-opentm]')) { close(); openTheaterMasterModal(); return; }
       if (e.target.closest('[data-openpt]')) { close(); if (window.WORKAPP) window.WORKAPP.openPartners(); return; }
-      if (e.target.closest('[data-mstnp]')) { const ap = approverPref(); if (ap) { close(); openNotifyPrefs(ap.email); } return; }
+      const np = e.target.closest('[data-mstnp]'); if (np) { close(); openNotifyPrefs(np.dataset.mstnp); return; }
+      const cob = e.target.closest('[data-mstco]'); if (cob) { mstCo = cob.dataset.mstco; draw(); return; }
+      const adel = e.target.closest('[data-mstaprdel]');
+      if (adel) {
+        const ap = notifyPrefs.find((p) => String(p.email).toLowerCase() === adel.dataset.mstaprdel);
+        if (!ap || !(await K.ask(`${ap.name || ap.email} さんを、${mstCo} の決裁者から外します（客先アカウントはそのまま）。よろしいですか？`, { ok: '決裁者から外す', danger: true }))) return;
+        const { error } = await sb.from('notify_prefs').update({ approver: false, approver_company: '' }).eq('email', ap.email);
+        if (error) { K.say('保存できませんでした: ' + error.message + (/approver_company/.test(error.message) ? '（SETUP_COMPANY_MAIL.sql をまだ実行していません）' : '')); return; }
+        await loadTohoSettings(); draw(); showToastLite(`${ap.name || ap.email} さんを決裁者から外しました`); return;
+      }
       const pk = e.target.closest('[data-mstpick]');
       if (pk) {
-        const p = tohoPersonCands().find((x) => x.name === pk.dataset.mstpick);
+        const p = tohoPersonCands(mstCo).find((x) => x.name === pk.dataset.mstpick);
         ov.querySelector('#mstApproverName').value = pk.dataset.mstpick;
         ov.querySelector('#mstApproverEmail').value = (p && p.email) || '';
         if (!(p && p.email)) ov.querySelector('#mstApproverEmail').focus();
         return;
       }
       if (e.target.closest('[data-mstapprover]')) {
+        const co = mstCo, cfg = companyMailCfg(co);
         const name = cmPersonKey(ov.querySelector('#mstApproverName').value);
         const email = ov.querySelector('#mstApproverEmail').value.trim().toLowerCase();
         if (!name) { K.say('決裁者の名前を入れてください'); return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { K.say('決裁者のメールアドレスを入れてください'); return; }
         const acc = (accountsCache || []).find((a) => String(a.email).toLowerCase() === email);
-        if (acc && acc.company && acc.company !== WA_COMPANY) { K.say(`${email} は「${acc.company}」の客先アカウントです。TOHO の人のアドレスを入れてください。`); return; }
-        if (!(await K.ask(`見積り3万円以上の TOHO の案件の通知メールを、${name} さん（${email}）に送るようにします。\n客先アカウントにも「TOHOシネマズ・本社・${name}」で登録します。よろしいですか？`, { ok: '決裁者にする' }))) return;
+        if (acc && acc.company && acc.company !== co) { K.say(`${email} は「${acc.company}」の客先アカウントです。${co} の人のアドレスを入れてください。`); return; }
+        const ex = notifyPrefs.find((p) => String(p.email).toLowerCase() === email);
+        const exCo = approverCompanyOf(ex);
+        if (exCo === co) { K.say(`${name} さんは、もう ${co} の決裁者です`); return; }
+        if (!(await K.ask(`見積り ${formatThousands(cfg.amount)}円以上（税抜）の ${co} の案件の通知メールを、${name} さん（${email}）にも送るようにします。\n` +
+          (exCo ? `（今は ${exCo} の決裁者です。${co} の決裁者に変わります）\n` : '') + `客先アカウントにも「${co}・${acc && acc.theater ? acc.theater : '本社'}・${name}」で登録します。よろしいですか？`, { ok: '決裁者に足す' }))) return;
         try {
           // 客先アカウント: 無ければ足す（本社）。あれば担当者名だけ入れる（劇場はそのまま）
-          await store.saveAccounts([acc ? Object.assign({}, acc, { company: WA_COMPANY, person: name }) : { email, company: WA_COMPANY, theater: '', person: name, note: '本社の決裁者' }]);
+          await store.saveAccounts([acc ? Object.assign({}, acc, { company: co, person: name }) : { email, company: co, theater: '', person: name, note: '決裁者' }]);
           accountsCache = await store.fetchAccounts();
-          const { error: e1 } = await sb.from('notify_prefs').update({ approver: false }).eq('approver', true); if (e1) throw e1;
-          const ex = notifyPrefs.find((p) => String(p.email).toLowerCase() === email);
-          const { error: e2 } = ex ? await sb.from('notify_prefs').update({ approver: true, name }).eq('email', ex.email)
-            : await sb.from('notify_prefs').insert({ email, name, approver: true, enabled: true, muted_case_ids: [] });
+          const { error: e2 } = ex ? await sb.from('notify_prefs').update({ approver: true, approver_company: co, name }).eq('email', ex.email)
+            : await sb.from('notify_prefs').insert({ email, name, approver: true, approver_company: co, enabled: true, muted_case_ids: [] });
           if (e2) throw e2;
-          await loadTohoSettings(); draw(); showToastLite(`決裁者を ${name} さんにしました`);
-        } catch (err) { K.say('保存できませんでした: ' + (err.message || err)); }
+          ov.querySelector('#mstApproverName').value = ''; ov.querySelector('#mstApproverEmail').value = '';
+          await loadTohoSettings(); draw(); showToastLite(`${name} さんを ${co} の決裁者に足しました`);
+        } catch (err) { K.say('保存できませんでした: ' + (err.message || err) + (/approver_company/.test(String(err.message || err)) ? '（SETUP_COMPANY_MAIL.sql をまだ実行していません）' : '')); }
         return;
       }
       if (e.target.closest('[data-sadd]')) {
@@ -2753,6 +2822,20 @@
       }
     });
     ov.addEventListener('change', async (e) => {
+      if (e.target.closest('[data-cmmail],[data-cmapr],[data-cmamt]')) {
+        const co = mstCo, cur = companyMailCfg(co);
+        const next = { mail: !!ov.querySelector('[data-cmmail]').checked, approver: !!ov.querySelector('[data-cmapr]').checked, amount: cur.amount };
+        if (e.target.matches('[data-cmamt]')) {
+          const n = Number(String(e.target.value).replace(/[^\d]/g, ''));
+          if (!(n > 0)) { K.say('金額を入れてください（例: 30,000）'); e.target.value = formatThousands(cur.amount); return; }
+          next.amount = n;
+        }
+        if (e.target.matches('[data-cmmail]') && next.mail && !(await K.ask(`${co} の案件の通知メールを ON にします。\n客先アカウントに登録した劇場・担当者${next.approver ? '・決裁者' : ''}に、通知メールが届くようになります（テスト中は、テストの宛先だけ）。よろしいですか？`, { ok: 'ON にする' }))) { e.target.checked = false; return; }
+        if (!(await saveCompanyMail(co, next))) { draw(); return; }
+        draw();
+        showToastLite(e.target.matches('[data-cmamt]') ? `${co} の決裁者に届く金額を ${formatThousands(next.amount)}円以上にしました` : e.target.matches('[data-cmmail]') ? `${co} の通知メールを ${next.mail ? 'ON' : 'OFF'} にしました` : `${co} の決裁者への通知を ${next.approver ? 'ON' : 'OFF'} にしました`);
+        return;
+      }
       const hac = e.target.closest('[data-mstacct]');
       if (hac) {
         const set = new Set(hideAccounting.companies); if (hac.checked) set.add(hac.dataset.mstacct); else set.delete(hac.dataset.mstacct);
@@ -3018,6 +3101,30 @@
     return { addr, note };
   }
   // host を渡すと、マスター編集の「📨 メール通知」タブの中に出す（2026-11-20）。渡さない時はマスター編集をそのタブで開く
+  // 「📨 メール通知」タブの説明: 届く人・届く時・メールに書くこと（2026-12-08）
+  function mailGuideHtml() {
+    const on = companyNames().filter((n) => companyMailCfg(n).mail);
+    return `<h3 class="mst-h">📬 通知メールが届く人・届く時・書くこと</h3>
+      <div class="mst-explain">
+        <b>通知メールが ON の会社</b>: ${on.length ? on.map((n) => { const f = companyMailCfg(n); return `${escapeHtml(n)}（決裁者 ${f.approver ? formatThousands(f.amount) + '円以上' : 'OFF'}）`; }).join('、') : 'なし'}　<span class="ms-note">（「🏢 客先ごとの設定」で会社ごとに ON/OFF）</span>
+        <b>届く人</b><ul>
+          <li>劇場: その劇場の客先アカウントのアドレス</li>
+          <li>担当者: 案件の「○○担当者」と同じ名前の、同じ会社の客先アカウント（TOHO 担当など。今までどおり）</li>
+          <li>決裁者: 見積り金額（税抜）が、会社ごとに決めた金額以上の案件だけ（本人が「🔔 通知設定」で止めた案件は送らない）</li>
+          <li>共有した人: 「通知しますか？」の画面で、その案件に足した人（その案件だけ）</li></ul>
+        <b>届く時</b><ul>
+          <li>菱熱が案件を新しく登録した時・「内容」「作業開始日」を直した時に「通知しますか？」と聞き、「📨 通知する」を押した時（5分の間の直しは1通にまとめる）</li>
+          <li>見積書・作業申請書を案件に付けた時（書類を添付）</li>
+          <li>初動報告を送った時（TOHO）</li></ul>
+        <b>メールに書くこと</b><ul>
+          <li>件名:【菱熱工業】劇場名 案件名 のお知らせ（差出人の名前「菱熱工業」）</li>
+          <li>劇場・案件名・案件の内容（AI が客先向けに短くまとめる）</li>
+          <li>今回のお知らせ: 登録しました／内容で変わったこと（AI）／作業開始日／見積書・作業申請書（添付）</li>
+          <li>案件のページのリンク（見るにはログインが必要）</li>
+          <li>「このメールにそのまま返信してください（案件の記録に残ります）」</li></ul>
+        <div class="ms-note">社内用メモ・粗利・配分など、社内のことは書きません。テスト中は、件名と本文の頭に【テスト】と、本番なら届く人を書いて、テストの宛先だけに送ります。</div>
+      </div>`;
+  }
   async function openMailSettings(host) {
     const K = window.KARTE;
     if (!host) { openMasterDialog('mail'); return; }
@@ -3050,7 +3157,7 @@
       const snd = mailSenderText();
       const banner = m.mode === 'test'
         ? `<div class="ms-banner ms-test">🧪 <b>テスト中</b>です。客先にはメールを送りません。<br>全部の案件の通知を、<b>テストの宛先（${escapeHtml((m.test_to || []).join('、') || '未設定')}）</b>だけに送ります。メールの頭に「本番ならだれに届くか」を書きます。</div>`
-        : m.mode === 'live' ? '<div class="ms-banner ms-live">🟢 <b>本番</b>です。劇場・担当者・ベルの人に、通知メールを送ります。</div>'
+        : m.mode === 'live' ? '<div class="ms-banner ms-live">🟢 <b>本番</b>です。通知メールが ON の会社の、劇場・担当者・決裁者・案件で共有した人に送ります。</div>'
         : '<div class="ms-banner ms-off">⏸ <b>止めています</b>。通知メールは送りません。</div>';
       ov.innerHTML = `<h3 class="mst-h">📨 メール通知（客先・決裁者への通知メール）</h3>
           ${banner}
@@ -3064,7 +3171,8 @@
             <tr><th>テスト劇場</th><td><input type="text" id="msTestTheaters" class="tm-input" value="${escapeHtml((m.test_theaters || []).join('、'))}" placeholder="TOHOシネマズ テスト劇場"><div class="ms-note">テスト劇場の案件は、客先の画面に出しません（そのテスト劇場のアドレスで入った時だけ）。</div></td></tr>
             <tr><th>送り主にしたいアドレス</th><td><input type="text" id="msSender" class="tm-input" value="${escapeHtml(m.sender || '')}" placeholder="例: tc-hvac-desk@ryonetsu.com"><div class="ms-note">Gmail の「設定 → アカウント → 他のアドレスからメールを送信」に登録して確認が済むと、このアドレスで送ります。それまでは小山さんの Gmail から送ります。</div></td></tr>
           </table>
-          <div class="ms-save-row"><span class="ms-note">切り替えは5分以内に GAS に伝わります</span><button type="button" class="primary" data-mssave>保存</button></div>`;
+          <div class="ms-save-row"><span class="ms-note">切り替えは5分以内に GAS に伝わります</span><button type="button" class="primary" data-mssave>保存</button></div>
+          ${mailGuideHtml()}`;
     };
     draw();
     const ttCount = () => { const n = ov.querySelector('#msTtCount'); if (n) n.textContent = ttCollect().length; };
@@ -3150,8 +3258,9 @@
   async function loadTohoSettings() {
     if (store.mode !== 'supabase') return;
     try {
-      const { data } = await sb.from('app_settings').select('key,value').in('key', ['other_vendor_rates', 'hide_accounting']);
+      const { data } = await sb.from('app_settings').select('key,value').in('key', ['other_vendor_rates', 'hide_accounting', 'company_mail']);
       (data || []).forEach((r) => {
+        if (r.key === 'company_mail' && r.value && typeof r.value === 'object') companyMail = r.value;
         if (r.key === 'other_vendor_rates' && r.value && Array.isArray(r.value.tiers) && r.value.tiers.length) otherRates = r.value.tiers;
         if (r.key === 'hide_accounting' && r.value) hideAccounting = { companies: Array.isArray(r.value.companies) ? r.value.companies : [] };
       });
@@ -3160,7 +3269,25 @@
     applyAcctCols(); renderNotifyPrefBtn();
   }
   function myNotifyPref() { const em = String((currentUser && currentUser.email) || '').toLowerCase(); return notifyPrefs.find((p) => String(p.email).toLowerCase() === em) || null; }
-  function approverPref() { return notifyPrefs.find((p) => p.approver) || null; }
+  // ===== 客先ごとの通知メール・決裁者（2026-12-08） =====
+  //  app_settings の company_mail: { 会社: { mail: 通知メールを送る, approver: 決裁者に送る, amount: 決裁者に送る見積り金額（税抜・以上） } }
+  //  設定が無い会社は OFF（TOHO シネマズだけ、最初から ON・3万円以上）
+  let companyMail = {};
+  const COMPANY_MAIL_DEFAULT = { 'TOHOシネマズ': { mail: true, approver: true, amount: 30000 } };
+  function companyMailCfg(co) {
+    const v = Object.assign({ mail: false, approver: false, amount: 30000 }, COMPANY_MAIL_DEFAULT[co] || {}, companyMail[co] || {});
+    v.amount = Number(v.amount) > 0 ? Number(v.amount) : 30000;
+    return v;
+  }
+  async function saveCompanyMail(co, cfg) {
+    const v = Object.assign({}, companyMail, { [co]: { mail: !!cfg.mail, approver: !!cfg.approver, amount: Number(cfg.amount) || 30000 } });
+    const { error } = await sb.from('app_settings').upsert({ key: 'company_mail', value: v, updated_at: new Date().toISOString() });
+    if (error) { window.KARTE.say('保存できませんでした: ' + error.message); return false; }
+    companyMail = v; return true;
+  }
+  // 決裁者の会社（approver_company の列が無い時＝SQL の前は、今までどおり TOHO）
+  function approverCompanyOf(p) { return p && p.approver ? (p.approver_company || 'TOHOシネマズ') : ''; }
+  function approversOf(co) { return notifyPrefs.filter((p) => approverCompanyOf(p) === co); }
   // 請求書発行日・入金日の列: 客先は菱熱が会社ごとに決める／菱熱は各自（ブラウザごと）
   function acctHidden() {
     if (isPrivileged(currentUser)) { try { return localStorage.getItem('acctColsV1') === '0'; } catch (e) { return false; } }
@@ -3185,7 +3312,8 @@
     const ov = document.createElement('div'); ov.className = 'kt-overlay'; ov.id = 'npDlg';
     const muted = () => new Set((pref.muted_case_ids || []).map(String));
     const sel = new Set();
-    const list = () => cases.filter((c) => c.company === 'TOHOシネマズ' && Number(c.estimateAmount) >= APPROVAL_NO_AMOUNT && !TERMINAL_LIKE_STATUSES.has(statusOf(c)))
+    const npCo = approverCompanyOf(pref) || 'TOHOシネマズ', npAmt = companyMailCfg(npCo).amount, npYen = formatThousands(npAmt) + '円';
+    const list = () => cases.filter((c) => c.company === npCo && Number(c.estimateAmount) >= npAmt && !TERMINAL_LIKE_STATUSES.has(statusOf(c)))
       .sort((a, b) => String(b.receivedDate || '').localeCompare(String(a.receivedDate || '')));
     const save = async (patch, msg) => {
       const { error } = await sb.from('notify_prefs').update(patch).eq('email', pref.email);
@@ -3196,9 +3324,9 @@
       const m = muted(), L = list();
       ov.innerHTML = `<div class="kt-dialog kt-dialog-wide np-dlg"><div class="kt-dlg-head">🔔 通知設定 — ${escapeHtml(pref.name || pref.email)} さん<button type="button" class="close-btn" data-x>×</button></div>
         <div class="kt-dlg-body">
-          <p class="ms-note">見積り金額が3万円以上（税抜）の案件は、担当が劇場でも本社のほかの人でも、通知メールが ${escapeHtml(pref.name || '')} さん（${escapeHtml(pref.email)}）にも届きます。<br>
+          <p class="ms-note">見積り金額が${npYen}以上（税抜）の ${escapeHtml(npCo)} の案件は、担当が劇場でも本社のほかの人でも、通知メールが ${escapeHtml(pref.name || '')} さん（${escapeHtml(pref.email)}）にも届きます。<br>
             案件の担当者（本社のほかの人など）には、その人のアドレスにも届きます。</p>
-          <label class="np-all"><input type="checkbox" data-npall${pref.enabled !== false ? ' checked' : ''}> 3万円以上の案件の通知メールを受け取る（全体）</label>
+          <label class="np-all"><input type="checkbox" data-npall${pref.enabled !== false ? ' checked' : ''}> ${npYen}以上の案件の通知メールを受け取る（全体）</label>
           <div class="np-tools"><span class="ms-note">今の対象: ${L.length} 件（通知する ${L.filter((c) => !m.has(String(c.id))).length} 件）</span>
             <button type="button" data-npbulk="on"${sel.size ? '' : ' disabled'}>選んだ案件を通知する</button><button type="button" data-npbulk="off"${sel.size ? '' : ' disabled'}>選んだ案件を止める</button>
             <button type="button" data-npevery="on">全部 通知する</button><button type="button" data-npevery="off">全部 止める</button></div>
@@ -3206,7 +3334,7 @@
           ${L.map((c) => { const id = String(c.id), on = !m.has(id); return `<tr><td><input type="checkbox" data-npsel="${escapeHtml(id)}"${sel.has(id) ? ' checked' : ''}></td>
             <td><button type="button" class="np-sw ${on ? 'on' : 'off'}" data-nptoggle="${escapeHtml(id)}">${on ? '🔔 通知する' : '🔕 止めた'}</button></td>
             <td>${escapeHtml(shortTheaterName(c.theater))}</td><td>${escapeHtml(c.title || c.category || '')}</td><td>${fmtAmount(c.estimateAmount)}</td>
-            <td>${escapeHtml(statusDisplayLabel(statusOf(c)))}</td><td>${escapeHtml(fmtDateShort(c.receivedDate))}</td></tr>`; }).join('') || '<tr><td colspan="7" class="sub">3万円以上の案件はありません</td></tr>'}
+            <td>${escapeHtml(statusDisplayLabel(statusOf(c)))}</td><td>${escapeHtml(fmtDateShort(c.receivedDate))}</td></tr>`; }).join('') || `<tr><td colspan="7" class="sub">${npYen}以上の案件はありません</td></tr>`}
           </tbody></table></div>
         </div><div class="kt-dlg-foot"><span class="ms-note">変えた所はすぐ保存されます</span><button type="button" data-x>閉じる</button></div></div>`;
     };
@@ -4305,18 +4433,36 @@
   function cmDate(s) { const d = new Date(s); return isNaN(d) ? '' : `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
   // 通知メールの宛先（GAS の CaseMail.gs と同じ決まり）を、画面に出すために数える
   let cmLastToCount = -1;   // 本番の宛先の数（0 なら「宛先なし」の欄を出す）
-  async function caseMailRecipientsText(c) {
-    const { data: accs } = await sb.from('customer_accounts').select('email,company,theater,person');
+  // 本番で通知メールが届く人（GAS の caseMailRecipients_ と同じ決まり。2026-12-08 会社ごとの ON/OFF・決裁者は何人でも・案件ごとに共有した人）
+  //  → { on: その会社は通知メール ON か, list: [{ email, why, extra: 案件で共有した人 }] }
+  async function caseMailRecipientList(c) {
+    const cfg = companyMailCfg(c.company);
     const out = [], seen = new Set();
-    const add = (email, why) => { email = String(email || '').toLowerCase(); if (!email || /@ryonetsu(-ai)?\.com$/.test(email) || seen.has(email)) return; seen.add(email); out.push(`${email}（${why}）`); };
+    const add = (email, why, extra) => {
+      email = String(email || '').trim().toLowerCase();
+      if (!email || seen.has(email) || (!extra && /@ryonetsu(-ai)?\.com$/.test(email))) return;
+      seen.add(email); out.push({ email, why, extra: !!extra });
+    };
+    const { data: accs } = await sb.from('customer_accounts').select('email,company,theater,person');
     (accs || []).forEach((a) => { if (a.theater && a.theater === c.theater) add(a.email, '劇場'); });
     (accs || []).forEach((a) => { if (a.person && (!a.company || a.company === c.company) && cmPersonMatch(c.tcPerson, a.person)) add(a.email, '担当者'); });
-    // 見積り3万円以上（税抜）の TOHO の案件は、本社の決裁者にも（ベルは廃止 2026-11-19）
-    const ap = approverPref();
-    if (ap && c.company === 'TOHOシネマズ' && Number(c.estimateAmount) >= APPROVAL_NO_AMOUNT) {
-      const muted = Array.isArray(ap.muted_case_ids) && ap.muted_case_ids.map(String).indexOf(String(c.id)) !== -1;
-      if (ap.enabled !== false && !muted) add(ap.email, '本社の決裁者・3万円以上');
+    // 決裁者: 見積り金額（税抜）が会社ごとに決めた金額以上の案件（本人が止めた時・止めた案件は送らない）
+    if (cfg.approver && Number(c.estimateAmount) >= cfg.amount) {
+      approversOf(c.company).forEach((ap) => {
+        const muted = Array.isArray(ap.muted_case_ids) && ap.muted_case_ids.map(String).indexOf(String(c.id)) !== -1;
+        if (ap.enabled !== false && !muted) add(ap.email, `決裁者${ap.name ? '・' + ap.name : ''}・${formatThousands(cfg.amount)}円以上`);
+      });
     }
+    try {
+      const { data, error } = await sb.from('case_mail_extra').select('email,name').eq('case_id', String(c.id));
+      if (!error) (data || []).forEach((x) => add(x.email, `この案件で共有${x.name ? '・' + x.name : ''}`, true));
+    } catch (e) { /* 表がまだ無い（SETUP_COMPANY_MAIL.sql の前） */ }
+    return { on: cfg.mail, list: out };
+  }
+  async function caseMailRecipientsText(c) {
+    const r = await caseMailRecipientList(c);
+    if (!r.on) { cmLastToCount = -1; return `${c.company || 'この会社'} は通知メールを送らない設定です（🗂 マスター編集 →「🏢 客先ごとの設定」で ON にできます）`; }
+    const out = r.list.map((x) => `${x.email}（${x.why}）`);
     const mode = caseMailSettings.mode;
     cmLastToCount = out.length;
     const real = out.length ? out.join('、') : 'なし（劇場・担当者のアドレスが未登録）';
