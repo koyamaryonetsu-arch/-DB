@@ -202,10 +202,8 @@ test('第66回 B の 職業: ニューカワイイ・SMAP は 体で わかれ�
   }
   // 神殿の 一覧の じゅんばん（体で なれない 職業は ださない）
   const services = readFileSync(new URL('../public/js/client/ui/services.js', import.meta.url), 'utf8');
-  // 第118回 M9: 段ごとに たたむ 一覧は shared/job-tier-view.js（体で なれない 職業は 数にも 入れない）
-  assert.match(services, /templeTiers\(c\)/);
-  const tierView = readFileSync(new URL('../public/js/shared/job-tier-view.js', import.meta.url), 'utf8');
-  assert.match(tierView, /jobBodyOk\(j, c\?\.look\)/);
+  // 第119回 R5: 第118回 M9 の 段ごとに たたむ 一覧を やめて 前の 1つの 一覧に もどした
+  assert.match(services, /all\.filter\(\(j\) => jobBodyOk\(j, c\.look\)\)/);
   assert.match(services, /BODY_NAMES\[job\.body\]/);
   // 乗り物屋の たな（なった ことの ある 職業の 乗り物）
   const g = person(GIRL);

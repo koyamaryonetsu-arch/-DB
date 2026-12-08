@@ -811,8 +811,8 @@ export function gameFiles() {
     'public/js/shared/data/monsters-c11d.js', 'public/js/shared/data/abilities-c11d.js',
     'public/js/shared/data/encounters-c11d.js', 'public/js/shared/data/companions-c11d.js', 'public/js/shared/data/items-c11d.js', 'public/js/shared/data/boss-hints-c11d.js',
     'public/js/shared/battle-c11d.js', 'public/js/client/battle-c11d.js', 'public/js/client/render/c11d-art.js', 'public/js/client/render/c11d-bg.js', 'public/js/client/render/battlefx-c11d.js',
-    // 第118回 R3: 神殿の 段（shared/job-tier-view.js）・メニューの CSS（client/ui/r118-css.js）
-    'public/js/shared/job-tier-view.js', 'public/js/client/ui/r118-css.js',
+    // 第118回 R3: メニューの CSS（client/ui/r118-css.js。神殿の 段の shared/job-tier-view.js は 第119回 R5 で なくした）
+    'public/js/client/ui/r118-css.js',
   ];
   return list.map((f) => join(ROOT, f));
 }

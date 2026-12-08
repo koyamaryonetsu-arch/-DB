@@ -1,6 +1,6 @@
 // 第118回 R3（メニュー）: docs/plan-r118-trim.md の M1・M9・K8・K6（R3の 実装メモ）
 //   M1 … メインメニュー 19こ → 9こ（冒険・設定 の 中に 前の 項目。中の 画面は そのまま。●は 冒険・設定 にも 中にも）
-//   M9 … 星の神殿の 転職の 一覧を 段ごとに たたむ（shared/job-tier-view.js）
+//   M9 … 星の神殿の 転職の 一覧を 段ごとに たたむ（shared/job-tier-view.js）→ 第119回 R5 で 家族の 声により 前の 形に もどした
 //   K8 … 装備の「（ランク7）」を 画面から 消して ★だけ（client/ui/info.js の rankText）
 //   K6 … 職業の 試練の「修行（技を 30回・60回 使う）」の 段を なくす（shared/data/job-trials.js）
 // メニューは にせの DOM で うごかす（コントローラー・キーボードの 上下・A・B ＝ ListMenu の onNav、タッチ ＝ tap）
@@ -82,9 +82,7 @@ const src = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const { ListMenu } = await import('../public/js/client/ui/dom.js');
 const { FieldMenu, MAIN, MENU_GROUPS, menuGroupOf } = await import('../public/js/client/ui/menu.js');
 const { newCharacter } = await import('../public/js/shared/stats.js');
-const { JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER, PHANTOM_LIVE, jobBattlesForLevel } = await import('../public/js/shared/data/jobs.js');
-const { KIZUNA_IDS } = await import('../public/js/shared/data/kizuna.js');
-const { JOB_TIERS, templeTiers, tierOpenByDefault, jobWorkOf } = await import('../public/js/shared/job-tier-view.js');
+const { TIER_ORDERS, TIER_NAMES, jobBattlesForLevel } = await import('../public/js/shared/data/jobs.js');
 const { ITEMS } = await import('../public/js/shared/data/items.js');
 const { rankText, itemDetail, gearSummary } = await import('../public/js/client/ui/info.js');
 const JT = await import('../public/js/shared/data/job-trials.js');
@@ -303,66 +301,41 @@ test('M1: 「メニューの○○」の 文は 新しい 入口に（冒険・�
 });
 
 // ───────────── M9 ─────────────
-test('M9: 神殿の 段は 6つ（基本・上級・超級・伝説・幻・きずな）。きずなの職業は 幻の職業と 分ける。どの 職業も 1つの 段だけ', () => {
-  assert.deepEqual(JOB_TIERS.map((t) => t.name), ['基本職', '上級職', '超級職', '伝説の職業', '幻の職業', 'きずなの職業']);
-  const all = JOB_TIERS.flatMap((t) => t.ids);
-  assert.equal(new Set(all).size, all.length, 'かさならない');
-  assert.deepEqual([...all].sort(), [...JOB_ORDER, ...ADVANCED_ORDER, ...SUPER_ORDER, ...LEGEND_ORDER, ...PHANTOM_LIVE].sort());
-  assert.ok(JOB_TIERS[5].ids.length >= 1 && JOB_TIERS[5].ids.every((id) => KIZUNA_IDS.includes(id)));
-  assert.ok(JOB_TIERS[4].ids.every((id) => !KIZUNA_IDS.includes(id)));
-  // 作品の 職業の まとまり（犬夜叉・YAIBA など。works.js の 作品）
-  assert.equal(jobWorkOf('hanyo_boy'), 'inuyasha');
-  assert.equal(jobWorkOf('yaiba'), 'yaiba');
-  assert.equal(jobWorkOf('warrior'), '');
-});
-
-test('M9: はじめから ひらく 段 … 今の 職業の 段と、まだ なった ことの ない「なれる」職業が ある 上の 段。段の 中は なれる 職業が 上', () => {
-  const c = hero();
-  let ts = templeTiers(c);
-  const open = (t) => ts.filter(tierOpenByDefault).map((x) => x.key);
-  assert.deepEqual(open(ts), ['base'], 'はじめは 基本職だけ');
-  const base = ts.find((t) => t.key === 'base');
-  assert.ok(base.cur && base.open === base.total, '基本職は ぜんぶ なれる');
-  // 戦士と 武闘家を マスター → バトルマスター（上級職）に なれる
-  c.jobs.warrior = { lv: 10, b: jobBattlesForLevel(10, 0) };
-  c.jobs.monk = { lv: 10, b: jobBattlesForLevel(10, 0) };
-  ts = templeTiers(c);
-  const adv = ts.find((t) => t.key === 'adv');
-  assert.ok(adv.fresh >= 1, 'まだ なった ことの ない なれる 職業');
-  assert.deepEqual(open(ts), ['base', 'adv']);
-  // 段の 中: なれる 職業が 上・🔒 が 下
-  const jobs = adv.sections[0].jobs;
-  const firstLocked = jobs.findIndex((x) => !x.ok);
-  assert.ok(firstLocked > 0 && jobs.slice(firstLocked).every((x) => !x.ok));
-  assert.equal(jobs[0].id, 'battlemaster');
-  // 上級職に 転職 → 基本職は とじる（今の 職業の 段では ない・基本職は「新しく なれる」で ひらかない）
-  c.job = 'battlemaster';
-  c.jobs.battlemaster = { lv: 1, b: 0 };
-  ts = templeTiers(c);
-  assert.deepEqual(open(ts), ['adv']);
-  // 超級職は ヒントが 出るまで ひみつの 数
-  assert.ok(ts.find((t) => t.key === 'super').secret > 0);
-});
-
-test('M9: 神殿の 画面: 見出しを 選ぶと ひらく／とじる（A・左右・タップ 1回）。はじめの カーソルは 今の 職業', () => {
+// 第119回 R5: 家族の 声「転職時の職業一覧は前に戻して。見づらくなりました」で、段ごとに たたむ 形を やめて 前の 1つの 一覧に もどした。
+//   左右で 1画面 動く ことは test/temple-page-r119.test.js
+test('M9（第119回 R5 で もどした）: 神殿の 一覧は 前の 1つの 一覧。段の 名前は えらべない 見出し（TIER_ORDERS の じゅん）', () => {
+  assert.ok(!fs.existsSync(new URL('../public/js/shared/job-tier-view.js', import.meta.url)), '段の しくみ（job-tier-view.js）は ない');
   const s = src('public/js/client/ui/services.js');
-  assert.match(s, /templeTiers\(c\)/);
-  assert.match(s, /value: `__tier:\$\{t\.key\}`/);
-  assert.match(s, /side: true,\n\s+tap1: true,/);
-  assert.match(s, /if \(tierKey\(it\.value\)\) return toggleTier\(tierKey\(it\.value\)\);/);
-  assert.match(s, /if \(k\) return toggleTier\(k, d > 0\);/);
-  assert.match(s, /firstItems\.findIndex\(\(x\) => x\.value === target\(\)\?\.job\)/);
-  assert.match(s, /out\.push\(\{ header: true, label: `\$\{sec\.name\}の職業`, cls: 'job-work-h' \}\)/);
-  // tap1 の 行は 一覧の まどでも 1回で 決まる（dom.js）
+  assert.match(s, /TIER_ORDERS\.forEach\(\(all, tier\) => \{/);
+  assert.match(s, /out\.push\(\{ header: true, label: tier \? `\$\{TIER_NAMES\[tier\]\}（なれる \$\{open\}\/\$\{order\.length\}）` : TIER_NAMES\[tier\] \}\);/);
+  assert.doesNotMatch(s, /templeTiers|tierOpenByDefault|toggleTier|__tier|job-work-h/);
+  assert.equal(TIER_ORDERS.length, TIER_NAMES.length);
+});
+
+test('M9（もどした）: なれない 職業は 🔒・超級職より 上の 見た ことの ない 職業は ？？？（数だけ）。今の 職業は 色つき', () => {
+  const s = src('public/js/client/ui/services.js');
+  assert.match(s, /html: ok \? esc\(jobLabel\(j, c\)\) : `<span class="muted">🔒 \$\{esc\(jobLabel\(j, c\)\)\}<\/span>`,/);
+  assert.match(s, /if \(secret\) out\.push\(\{ html: `<span class="muted">？？？　×\$\{secret\}<\/span>`, right: 'ひみつ', value: '__secret', disabled: true \}\);/);
+  assert.match(s, /cls: j === c\.job \? 'good' : '',/);
+  // 段の CSS も ない（メニューの CSS は のこる）
+  const css = src('public/js/client/ui/r118-css.js');
+  assert.doesNotMatch(css, /job-tier|job-in|job-work-h/);
+  assert.match(css, /\.grp-view/);
+});
+
+test('M9（もどした）: 一覧の まどの タップは どの 行も 2回で 決定（tap1 は ない）。左右は 1画面（pageJump）', () => {
+  const s = src('public/js/client/ui/services.js');
+  assert.match(s, /if \(menu\.current\?\.value === '__who'\) return nextWho\(d\);\n\s+menu\.pageJump\(d\);/);
+  assert.doesNotMatch(src('public/js/client/ui/dom.js'), /it\.tap1/);
   let chosen = null;
   const input = fakeInput();
-  const lm = new ListMenu(input, { items: [{ label: 'a', value: 'a' }, { label: '▶ 上級職', value: '__tier:adv', tap1: true }], list: true, onSelect: (it) => { chosen = it.value; } });
+  const lm = new ListMenu(input, { items: [{ label: 'a', value: 'a' }, { label: '上級職', value: 'b', tap1: true }], list: true, onSelect: (it) => { chosen = it.value; } });
   lm.focus();
   lm.tap(1);
-  assert.equal(chosen, '__tier:adv', '見出しは 1回で');
-  chosen = null;
-  lm.tap(0);
-  assert.equal(chosen, null, 'ふつうの 行は 1回めは カーソルだけ');
+  assert.equal(chosen, null, '1回めは カーソルだけ（tap1 を つけても 同じ）');
+  assert.equal(lm.idx, 1);
+  lm.tap(1);
+  assert.equal(chosen, 'b', '同じ 行を もう1回で 決定');
   lm.blur();
 });
 
@@ -412,7 +385,7 @@ test('K6: 職業の 試練は 師匠のまぼろしと 戦う だけ。修行の
 
 test('文字: 新しい ファイルも 使える 漢字だけ（kanji-check）', () => {
   const files = gameFiles();
-  for (const f of ['shared/job-tier-view.js', 'client/ui/r118-css.js', 'client/ui/menu.js', 'client/ui/services.js', 'shared/data/job-trials.js', 'shared/world/job-trials.js']) {
+  for (const f of ['client/ui/r118-css.js', 'client/ui/menu.js', 'client/ui/services.js', 'shared/data/job-trials.js', 'shared/world/job-trials.js']) {
     const full = files.find((x) => x.endsWith(`/public/js/${f}`));
     assert.ok(full, `${f} は 漢字の チェックの 一覧に ある`);
     assert.deepEqual(checkFile(full), [], f);
