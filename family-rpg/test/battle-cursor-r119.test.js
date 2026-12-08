@@ -404,7 +404,7 @@ test('R7 カーソル: 画面の つなぎ（client/battle.js・battle-dual.js�
   const cmd = b.slice(b.indexOf('  openCommand() {'), b.indexOf('  // keep: { off }'));
   assert.match(cmd, /const cmdAt = cmdStart\(items, lastCmd\(a\)\);/);
   assert.match(cmd, /rememberCmd\(a, it\.value\);/);
-  assert.match(cmd, /\(it\) => this\.setWkPrev\(it\?\.value\), cmdAt\);/);
+  assert.match(cmd, /if \(cmdAt >= 0 && this\.menu\) \{\n      this\.menu\.idx = cmdAt;\n      this\.menu\.updateSel\(\);/);
   // 合体技・魔法剣 も 前の 技
   const d = src('public/js/client/battle-dual.js');
   assert.match(d, /v\.rememberPick\(me, 'dual', list\[0\]\.id\)/);

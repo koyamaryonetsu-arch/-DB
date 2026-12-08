@@ -791,7 +791,6 @@ export class BattleScene {
     // 第2部 第8章 第4幕: ソリトゥスに「よびかける」・「千年の約束」・一騎うちの「おうえん」（いちばん 上。battle-c8r.js）
     const c8r = c8rCmdItems(this, a);
     if (c8r.items.length) items.unshift(...c8r.items);
-    // 第119回 R7: 前に えらんだ コマンドに カーソル（キャラごと。battle-cursor.js）
     const cmdAt = cmdStart(items, lastCmd(a));
     this.showMenu(items, (it) => {
       rememberCmd(a, it.value);
@@ -814,7 +813,13 @@ export class BattleScene {
         case 'c8rcall': case 'c8rpromise': case 'c8rcheer0': case 'c8rcheer1': case 'c8rcheer2': case 'c9ashare': case 'c9bteru': case 'c9canswer': case 'c9cflip': case 'c9dsong': case 'c10dring': case 'c11apass': case 'c11bcall': case 'c11ceat': case 'c11dhold': case 'c11deight': case 'c10bring': case 'c10cmove': return c8rCmdPick(this, a, it.value);
         default: return finalCmdPick(this, a, it.value);
       }
-    }, null, this.noSpells ? `${a.name}はどうする？（ここでは呪文がふうじられている）` : `${a.name}はどうする？`, (it) => this.setWkPrev(it?.value), cmdAt);
+    }, null, this.noSpells ? `${a.name}はどうする？（ここでは呪文がふうじられている）` : `${a.name}はどうする？`, (it) => this.setWkPrev(it?.value));
+    // 第119回 R7: 前に えらんだ コマンドに カーソル（キャラごと。battle-cursor.js）
+    if (cmdAt >= 0 && this.menu) {
+      this.menu.idx = cmdAt;
+      this.menu.updateSel();
+      this.restoreScroll(this.menu, null);
+    }
     // 第115回: はじめの カーソル（ふつうは「戦う」）の しるしも 出す
     this.setWkPrev(this.menu?.current?.value);
     // 「手をのばす」が ある ときは せつめいも（battle-earth.js）
