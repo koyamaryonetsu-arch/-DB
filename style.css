@@ -2652,6 +2652,11 @@ tr.row-blue td.col-edit   { box-shadow: inset 6px 0 0 #2563eb; }
 .late-days.ex { background: #e2e8f0; color: #334155; }
 .fb-chip.warn-o { border-color: #fdba74; color: #c2410c; }
 .fb-chip.warn-o.on { background: #f97316; color: #fff; border-color: #f97316; }
+.fb-chip.warn-w { border-color: #c4b5fd; color: #6d28d9; }
+.fb-chip.warn-w.on { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+.fb-chip.warn-l { border-color: #fca5a5; color: #b91c1c; font-weight: 700; }
+.fb-chip.warn-l.on { background: #dc2626; color: #fff; border-color: #dc2626; }
+.late-days.w { color: #6d28d9; }
 .adj { font-size: 11px; font-weight: 700; color: #7c3aed; background: #f3e8ff; border-radius: 4px; padding: 1px 6px; }
 .status-調査日調整中 { background: #f3e8ff; color: #6b21a8; }
 /* 見積り中: 内容の文字だけ赤く点滅 */

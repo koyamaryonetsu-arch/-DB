@@ -539,6 +539,7 @@
       c.surveyAdjusting = !!r.survey_adjusting;
       c.dueExempt = !!r.due_exempt;
       c.dueExemptReason = r.due_exempt_reason || '';
+      c.scheduleAdjustingAt = r.schedule_adjusting_at || '';   // 日程調整中になった時刻（作業日の期日を数える。2026-12-08）
     } else {
       c.origin = ''; c.initialReportAt = ''; c.initialReportKubun = ''; c.initialReportBy = '';
       c.surveyAdjusting = !!r.survey_adjusting; c.dueExempt = false; c.dueExemptReason = '';
@@ -2119,6 +2120,24 @@
     if (st === '見積り中' && !c.dueExempt && businessDaysBetween(c.surveyDate, today) > DUE_DAYS) return 'row-red';
     return '';
   }
+  // 作業日が未定のまま遅れ（日程調整中になってから平日6日を過ぎても作業開始日が決まっていない。LINE の「今日が期日」と同じ数え方。2026-12-08）
+  const WORK_DUE_DAYS = 6;
+  function workLateDays(c) {
+    if (!c || !isPrivileged(currentUser) || !c.scheduleAdjustingAt || c.workStartDate) return 0;
+    if (!DELAY_CATEGORIES.has(c.category) || /繰越/.test([c.theater, c.title, c.content, c.estimateName].join(' '))) return 0;
+    if (statusOf(c) !== '日程調整中') return 0;
+    const base = jstDateOfIso(c.scheduleAdjustingAt);
+    const n = base ? businessDaysBetween(base, todayStr()) : 0;
+    return n > WORK_DUE_DAYS ? n : 0;
+  }
+  function jstDateOfIso(ts) { const d = new Date(ts); if (isNaN(d)) return ''; return new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10); }
+  // 遅れている案件（見積り遅れ・調査日未定・作業日未定）。「遅れ」ボタンと LINE のリンク（?late=1）で使う
+  function isLateCase(c) { const k = rowColorClass(c); return k === 'row-red' || k === 'row-orange' || workLateDays(c) > 0; }
+  function attentionMatch(c) {
+    if (attentionFilter === 'late') return isLateCase(c);
+    if (attentionFilter === 'work-late') return workLateDays(c) > 0;
+    return rowColorClass(c) === attentionFilter;
+  }
   function escapeHtml(s) {
     if (s == null) return '';
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -2420,7 +2439,7 @@
       }
       if (sf && statusOf(c) !== sf) return false;
       // ⑤ 注意ボタン（見積り遅れ／調査日未定）
-      if (!forChips && attentionFilter && rowColorClass(c) !== attentionFilter) return false;
+      if (!forChips && attentionFilter && !attentionMatch(c)) return false;
       // 「完了・取り下げ」の既定非表示は、ログイン時に seed する columnFilters['status'] で行う
       // （＝チェックボックスの状態＝表示、が常に一致する）。上の列フィルタのループで反映済み。
       if (!q) return true;
@@ -2480,9 +2499,13 @@
       const nR = base.filter((c) => rowColorClass(c) === 'row-red').length;
       const nY = base.filter((c) => rowColorClass(c) === 'row-yellow').length;
       const nO = base.filter((c) => rowColorClass(c) === 'row-orange').length;
+      const nW = base.filter((c) => workLateDays(c) > 0).length;
+      const nL = base.filter((c) => isLateCase(c)).length;
+      html += `<button type="button" class="fb-chip warn-l${attentionFilter === 'late' ? ' on' : ''}" data-attn="late" title="遅れている案件（見積り遅れ・調査日未定・作業日未定）をまとめて">⏰ 遅れ <i>${nL}</i></button>`;
       html += `<button type="button" class="fb-chip warn-r${attentionFilter === 'row-red' ? ' on' : ''}" data-attn="row-red" title="現調の翌日から平日3日を過ぎても見積りが出ていない案件（赤）">見積り遅れ <i>${nR}</i></button>`;
       html += `<button type="button" class="fb-chip warn-y${attentionFilter === 'row-yellow' ? ' on' : ''}" data-attn="row-yellow" title="初動対応・区分判定の報告がまだの案件（黄）">初動報告まだ <i>${nY}</i></button>`;
       html += `<button type="button" class="fb-chip warn-o${attentionFilter === 'row-orange' ? ' on' : ''}" data-attn="row-orange" title="初動報告（または受付）の翌日から平日3日を過ぎても調査日が決まっていない案件（オレンジ）">調査日未定 <i>${nO}</i></button>`;
+      html += `<button type="button" class="fb-chip warn-w${attentionFilter === 'work-late' ? ' on' : ''}" data-attn="work-late" title="日程調整中になってから平日6日を過ぎても作業開始日が決まっていない案件">作業日未定 <i>${nW}</i></button>`;
       html += '<span class="fb-chip-sep"></span>';
     }
     html += `<button type="button" class="fb-chip${!sf && !attentionFilter ? ' on' : ''}" data-chip-status="">すべて <i>${base.length}</i></button>`;
@@ -3587,6 +3610,8 @@
       return `<span class="late-days" title="現調の翌日から平日${n}日たっても見積りが出ていません（期日は平日${DUE_DAYS}日）">現調から${n}日</span>`;
     }
     if (cls === 'row-yellow') return '<span class="late-days y" title="初動対応・区分判定の報告がまだです">初動報告まだ</span>';
+    const wl = workLateDays(c);
+    if (wl) return `<span class="late-days w" title="日程調整中になってから平日${wl}日たっても作業開始日が決まっていません（期日は平日${WORK_DUE_DAYS}日）">日程調整から${wl}日</span>`;
     if (!cls && !c.surveyDate && DELAY_CATEGORIES.has(c.category) && ['見積り中', '見積り提出済', '作業中', '日程調整中'].indexOf(st) !== -1 && !/繰越/.test([c.theater, c.title, c.content, c.estimateName].join(' ')))
       return '<span class="late-days ex" title="ステータスは先に進んでいますが、調査日が入っていません。調査日を入れると、見積りの期日（赤）も分かります">調査日が空</span>';
     if (cls === 'row-orange') {
@@ -7574,6 +7599,7 @@
       store.fetchPersonalTasks().then((map) => { personalTasks = map || {}; updateTaskBadge(); }).catch(() => {});
     }
     maybeOpenCaseFromUrl();
+    maybeOpenLateFromUrl();
     refreshPendingBadge(); // 劇場情報 自動更新の未確認件数バッジ（菱熱のみ）
     refreshIntakeBadge();  // 登録確認（新規か更新か）の件数バッジ（菱熱のみ）
     maybeOpenIntakeFromUrl();
@@ -7586,8 +7612,22 @@
       if (isPrivileged(currentUser)) enterIntakeMode();
       params.delete('intake');
       const qs = params.toString();
-      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      window.history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     } catch (e) { /* noop */ }
+  }
+  // LINE の「もう遅れている案件」の「?late=1」付きURLで開いた時、全社・全担当で「⏰ 遅れ」に絞った一覧を出す（保存している絞り込みは変えない。2026-12-08）
+  function maybeOpenLateFromUrl() {
+    try {
+      const params = new URLSearchParams(location.search);
+      if (!params.get('late')) return;
+      params.delete('late');
+      const qs = params.toString();
+      window.history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      if (isPrivileged(currentUser)) {
+        companyFilter.clear(); rPersonFilter.clear(); $('statusFilter').value = ''; attentionFilter = 'late';
+        renderCompanyBar(); refresh();
+      }
+    } catch (e) { console.error('?late=1 で開けない', e); }
   }
   // LINE通知などの「?case=<id>」付きURLで開いた時、その案件の編集画面を直接開く
   function maybeOpenCaseFromUrl() {
@@ -7600,7 +7640,7 @@
       // 再描画・再読込で二重に開かないよう、URLから case パラメータだけ除去（他のパラメータは保持）
       params.delete('case');
       const qs = params.toString();
-      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      window.history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     } catch (e) { /* noop */ }
   }
   // タイトル横の R担当者 ボタン（全員＋各担当者）。クリックでその担当者の案件に絞る（AND）
