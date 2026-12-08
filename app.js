@@ -5360,6 +5360,17 @@
     tasks.length = 0;
     sorted.forEach((t) => tasks.push(t));
   }
+  // 「あいうえお順」ボタン用（個人タスク。2026-12-08）: 未完了が先・文の あいうえお順（ひらがな・カタカナは五十音。漢字は読みではなく文字の順）
+  const TASK_COLLATOR = new Intl.Collator('ja', { numeric: true, sensitivity: 'base' });
+  function sortTasksByText(tasks) {
+    const sorted = tasks.map((t, i) => i).sort((a, b) => {
+      const x = tasks[a], y = tasks[b];
+      if (!!x.done !== !!y.done) return x.done ? 1 : -1;
+      return TASK_COLLATOR.compare(String(x.text || '').trim(), String(y.text || '').trim()) || a - b;
+    }).map((i) => tasks[i]);
+    tasks.length = 0;
+    sorted.forEach((t) => tasks.push(t));
+  }
   // ドラッグでの並べ替え（from の位置のタスクを to の位置へ移す）
   function moveTaskInList(tasks, from, to) {
     if (from === to) return false;
@@ -8388,6 +8399,20 @@
     const tasks = activeTaskList(); if (!tasks) return;
     tasks.splice(Number(d.dataset.taskdel), 1);
     persistTaskModal(); renderTaskModalList();
+  });
+  // 個人タスクの並べ替え（表示している人ごとに並べ直して保存。そのあと手でつかんで動かすこともできる）
+  $('personTaskPanel').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-ptpsort]'); if (!b) return;
+    const persons = taskPersons();
+    if (!persons.length) { showToastLite('上の担当者ボタンで名前を選ぶと、その人の個人タスクを並べ替えます'); return; }
+    for (const p of persons) {
+      const tasks = personTasks(p); if (tasks.length < 2) continue;
+      if (b.dataset.ptpsort === 'due') sortTasksByDue(tasks); else sortTasksByText(tasks);
+      TASK_FREEZE.delete(tasks);
+      await savePersonTasks(p);
+    }
+    renderPersonTaskPanel();
+    showToastLite(b.dataset.ptpsort === 'due' ? '個人タスクを期日順にしました' : '個人タスクを あいうえお順にしました');
   });
   $('taskSortDueBtn').addEventListener('click', () => {
     const tasks = activeTaskList(); if (!tasks || tasks.length < 2) return;
