@@ -487,7 +487,7 @@ export function gameFiles() {
     'public/js/shared/skill-tabs.js', 'public/js/shared/data/news.js', 'public/js/client/ui/news.js', 'public/js/client/battle-pad.js', 'public/js/client/ui/padnav.js',
     // 第69回: 技の ならび（弱い じゅん）・お気に入りの ならびかえ・フィールドの 回復／回復以外・L・R で 種類
     'public/js/shared/skill-sort.js', 'public/js/shared/fieldskills.js', 'public/js/client/ui/r69-css.js', 'public/js/client/input.js',
-    // 第71回: 命令の 一覧に 出さない 技（cmdOff）・覚えた技の 見方（種類で見る・職業で見る）
+    // 第71回: 命令の 一覧に 出さない 技（cmdOff）・覚えた技の 種類ごとの タブ
     'public/js/shared/cmd-off.js', 'public/js/shared/skill-view.js',
     // 第111回 A班: 戦いの 中で 作戦・技の「オートで 使う／使わない」を かえる（返事の 文）
     'public/js/shared/world/tactics.js',

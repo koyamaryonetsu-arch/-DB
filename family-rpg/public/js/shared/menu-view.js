@@ -34,7 +34,7 @@ export function setMenuView(c, v) {
 
 // かんたん の 覚えた技: 強い じゅんの 1つの 一覧
 //   ダメージ・回復の ある 技が さき（強い じゅん）。その あと 強くする・弱くする・そのほか（MPの 多い じゅん）。おなじ 時は 覚えた じゅん
-//   （くわしい の「種類で見る／職業で見る」の 中は 弱い じゅん〈shared/skill-sort.js の sortByStdPower〉）
+//   （くわしい の 種類ごとの タブの 中は 弱い じゅん〈shared/skill-sort.js の sortByStdPower〉）
 export function simpleLearnOrder(ids) {
   const rows = (ids || []).map((id, i) => ({ id, i, known: !!ABILITIES[id], pow: skillStdPower(id), mp: skillStdMp(id) }));
   rows.sort((x, y) => {

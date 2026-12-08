@@ -79,7 +79,7 @@ import { fieldUsableAbilities, splitFieldAbilities } from '../../shared/fieldski
 // 第69回: 技の ならび（弱い じゅん）・お気に入りの ならびかえ
 import { sortByStdPower, favSection, mergeSectionOrder, moveInGrid } from '../../shared/skill-sort.js';
 // 第71回 E: 覚えた技の 2つの 見方（種類で見る・職業で見る）
-import { LEARN_VIEWS, LEARN_SECS, learnedKindTabs, learnedJobTabs, pickLearnTab, nextLearnTab } from '../../shared/skill-view.js';
+import { LEARN_SECS, learnedKindTabs, pickLearnTab, nextLearnTab } from '../../shared/skill-view.js';
 import { MENU_VIEWS, SIMPLE_NOTE, menuSimple, menuViewOf, simpleLearnGroups } from '../../shared/menu-view.js';
 import './r69-css.js';
 // 第111回 A班: 作戦の 技の 画面の タブ・全部使う／全部使わない の CSS
@@ -2296,10 +2296,11 @@ export class FieldMenu {
   // 第111回 A班（家族の 声「使う技・使わない技で 全部オン・全部オフ」「技の 種類ごとにも」）: 一覧の 上に 2つの 段の ボタン
   //   ① 全部の技 … 「全部使う」「全部使わない」（出す・出さない）。覚えた 技 ぜんぶ
   //   ② 種類ごと … 「種類を選んで切りかえる」（種類で見る の 分け方〈呪文・特技 × 攻撃1体・回復・強くする など。shared/skill-view.js の
-  //      learnedKindTabs〉の 一覧から えらぶ。職業で見る の 時も 使える）と、「このタブを全部使う」「このタブを全部使わない」
+  //      learnedKindTabs〉の 一覧から えらぶ）と、「このタブを全部使う」「このタブを全部使わない」
   //      （今 見えて いる タブ。右に タブの 名前を 出す）
-  //   その 下に 技 1つずつ。見方は 覚えた技と 同じ「種類で見る」「職業で見る」（Y・上の ボタン）。タブは L・R（コントローラー）・
-  //   左右（キーボード。コントローラーは 1画面）・Q・E・タップ。行は A・Enter・タップ
+  //   その 下に 技 1つずつ。タブは L・R（コントローラー）・左右（キーボード。コントローラーは 1画面）・Q・E・タップ。行は A・Enter・タップ
+  // 第119回 R9（家族の 答え 2026-12-08）: 見方の 切りかえ（種類で見る・職業で見る。上の ボタン・Y・ヒント）を なくした。
+  //   上の タブは いつも「全て」と 種類ごと（呪文・回復 など。R6 の 呪文・技の 画面と 同じ）
   skillOffView(key) {
     const g = this.game;
     const c = this.charOf(key) || g.me;
@@ -2331,11 +2332,16 @@ export class FieldMenu {
     // 種類の 分け方（覚えた技の 種類で見る と 同じ。名前は「呪文・回復」の ように）
     const secName = Object.fromEntries(LEARN_SECS);
     const kindTabs = learnedKindTabs(ids, { abs, job: c.job }).map((t) => ({ ...t, label: `${secName[t.sec]}・${t.label}` }));
-    // 見方（種類で見る・職業で見る）と タブ（いちばん 前は すべて）。画面ごとに おぼえる（this.offState）
+    // タブ（いちばん 前は すべて）。画面ごとに おぼえる（this.offState）
+    // 第119回 R9: 見方（view）は なくした。前に「職業で見る」だった 記録は view と 職業の タブ（job:…）を すてる（種類で見る に）
     this.offState = this.offState || {};
-    const stt = this.offState[kind] || (this.offState[kind] = { view: 'kind', tab: 'every' });
+    const stt = this.offState[kind] || (this.offState[kind] = { tab: 'every' });
+    if ('view' in stt || String(stt.tab).startsWith('job:')) {
+      delete stt.view;
+      if (String(stt.tab).startsWith('job:')) stt.tab = 'every';
+    }
     const every = { key: 'every', label: '全て', ids };
-    const tabs = [every, ...(stt.view === 'job' ? learnedJobTabs(c, ids) : kindTabs)];
+    const tabs = [every, ...kindTabs];
     const cur = tabs.find((t) => t.key === stt.tab) || every;
     const shown = cur.ids;
     const remake = () => {
@@ -2347,18 +2353,7 @@ export class FieldMenu {
       stt.tab = tabs[(i + d + tabs.length) % tabs.length].key;
       remake();
     };
-    const setView = (v) => {
-      if (v === stt.view) return;
-      stt.view = v;
-      stt.tab = 'every';
-      remake();
-    };
     const tabBar = el('div', { class: 'item-tabs', role: 'tablist' },
-      ...Object.entries(LEARN_VIEWS).map(([v, label]) => el('button', {
-        class: `btn off-viewbtn ${stt.view === v ? 'on' : ''}`,
-        text: label,
-        onclick: (e) => { e.stopPropagation(); setView(v); },
-      })),
       ...tabs.map((t) => el('button', {
         class: `btn ${t.key === cur.key ? 'sel' : ''}`,
         role: 'tab',
@@ -2416,14 +2411,12 @@ export class FieldMenu {
       items,
       onSide: goTab,
       onTab: goTab,
-      // Y（コントローラー・キーボード）… 見方（種類で見る ⇔ 職業で見る）
-      onY: () => setView(stt.view === 'job' ? 'kind' : 'job'),
       onSelect: async (it) => {
         const v = it.value;
         if (v === '__allOn' || v === '__allOff') applyMany(ids, v === '__allOn');
         else if (v === '__tabOn' || v === '__tabOff') applyMany(shown, v === '__tabOn');
         else if (v === '__kind') {
-          // 種類の 一覧から えらぶ → 全部使う／全部使わない（見方に よらない）
+          // 種類の 一覧から えらぶ → 全部使う／全部使わない（今の タブに よらない）
           this.sub.blur();
           const k = await this.pick('使うか、種類を選ぶ', [
             ...kindTabs.map((t) => ({ label: t.label, value: t.key, right: tally(t.ids) })),
@@ -2448,7 +2441,7 @@ export class FieldMenu {
       },
     });
     // 操作の ヒント（コントローラー・キーボード・タッチ）
-    const hint = el('div', { class: 'tab-hint', text: g.input.pad?.on ? 'コントローラー：L・Rでタブ・Yで見方・左右で1画面' : g.input.touch ? 'タブ・見方のボタンをタップ' : '◀ ▶（左右）でタブ・Yキーで見方を切り替え' });
+    const hint = el('div', { class: 'tab-hint', text: g.input.pad?.on ? 'コントローラー：L・Rでタブ・左右で1画面' : g.input.touch ? 'タブのボタンをタップ' : '◀ ▶（左右）でタブを切り替え' });
     box.append(tabBar, hint, m.root, el('div', { class: 'detail', text: `選ぶたびに「使う／使わない」が切り替わる。\n「使わない」にした技は、オートや作戦で戦う時も、自分で選ぶ時（主人公・「命令させろ」の仲間）の技の一覧にも出ない。フィールドで使う時は出る。\n「呪文・技」や、戦いの技の一覧でも切り替えられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切り替える」は選んだ種類の技、「このタブを…」は右に出ているタブの技。` }));
     requestAnimationFrame(() => tabBar.querySelector('.btn.sel')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
     return box;

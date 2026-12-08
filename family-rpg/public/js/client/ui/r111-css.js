@@ -11,10 +11,8 @@ const CSS = `
 /* 技の 一覧の 印（オートで 使わない 技） */
 .menu .tag.aoff { color: #ff9a8a; border-color: rgba(255, 154, 138, 0.7); }
 .b-cmd .menu .item.aoff { box-shadow: inset 3px 0 0 rgba(255, 154, 138, 0.75); }
-/* メニューの 作戦の 技の 画面: 見方の ボタン（種類で見る・職業で見る）と タブ、2つの 段（全部の技・種類ごと）と 1つずつ の 見出し */
+/* メニューの 作戦の 技の 画面: タブ、2つの 段（全部の技・種類ごと）と 1つずつ の 見出し（第119回 R9: 見方の ボタンは なくした） */
 .off-view .item-tabs { margin-bottom: 0.3em; }
-.off-view .item-tabs .off-viewbtn { border-style: dashed; }
-.off-view .item-tabs .off-viewbtn.on { border-style: solid; border-color: var(--accent); color: var(--accent); }
 .off-view .menu .item.off-all { color: var(--accent); }
 .off-view .menu .item.off-tab .r { color: #cfe6ff; }
 .off-view .menu .hdr.off-hdr { font-size: 0.8em; color: var(--muted); border-bottom: 1px solid rgba(255, 255, 255, 0.18); margin-top: 0.25em; }
