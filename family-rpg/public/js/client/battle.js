@@ -13,6 +13,8 @@ import { ensureVariantId } from '../shared/data/variants.js';
 import { mpCost, weaponOk, mahoukenOptions, comboAllowed, battleAbilityOk } from '../shared/stats.js';
 import { affinityOf, attackReach, spellSealed, SEALED_REASON, familyFight } from '../shared/battle.js';
 // 合体技（2人・3人・4人）の コマンド・さそい・えんしゅつ（battle-dual.js）
+import { lastCmd, rememberCmd, cmdStart, lastUsed, rememberUsed, usedTab, pickStart } from './battle-cursor.js';
+import { hiraSoonKeys, hiraSoonLine } from '../shared/hira-soon.js';
 import { myDualOptions, dualMenu, showInvite, askingName, waitText, onDualWait, onDualWaitEnd, onDualHold, onDualAnswer, onDualBreak, dualPre, dualFx } from './battle-dual.js';
 import { TACTICS, tacticsItemHtml } from '../shared/ai.js';
 import { faceURL } from './field.js';
@@ -789,7 +791,9 @@ export class BattleScene {
     // 第2部 第8章 第4幕: ソリトゥスに「よびかける」・「千年の約束」・一騎うちの「おうえん」（いちばん 上。battle-c8r.js）
     const c8r = c8rCmdItems(this, a);
     if (c8r.items.length) items.unshift(...c8r.items);
+    const cmdAt = cmdStart(items, lastCmd(a));
     this.showMenu(items, (it) => {
+      rememberCmd(a, it.value);
       switch (it.value) {
         case 'attack': {
           // ムチは グループ、ブーメランは 敵全体（えらばない）
@@ -810,6 +814,12 @@ export class BattleScene {
         default: return finalCmdPick(this, a, it.value);
       }
     }, null, this.noSpells ? `${a.name}はどうする？（ここでは呪文がふうじられている）` : `${a.name}はどうする？`, (it) => this.setWkPrev(it?.value));
+    // 第119回 R7: 前に えらんだ コマンドに カーソル（キャラごと。battle-cursor.js）
+    if (cmdAt >= 0 && this.menu) {
+      this.menu.idx = cmdAt;
+      this.menu.updateSel();
+      this.restoreScroll(this.menu, null);
+    }
     // 第115回: はじめの カーソル（ふつうは「戦う」）の しるしも 出す
     this.setWkPrev(this.menu?.current?.value);
     // 「手をのばす」が ある ときは せつめいも（battle-earth.js）
@@ -1025,6 +1035,8 @@ export class BattleScene {
     const weak = (ab) => abilityElements(ab).some((elm) => foes.some((e) => this.knownAffinity(e, elm) === 'weak'));
     const autoOff = new Set(this.autoOffOf(a));
     const favSet = new Set(this.favsOf(a));
+    // 第119回 R7: もうすぐ ひらめきそうな 技（名前を 黄色の 文字に・説明に 1行。shared/hira-soon.js）
+    const soon = hiraSoonKeys(a.hiraSoon);
     const row = (id, fav) => {
       const ab = abilityFor(id, a);
       const isMk = ab.effect.type === 'mahouken';
@@ -1042,24 +1054,27 @@ export class BattleScene {
       // 第118回 R2（M4）: 使わない 技（オートでも 命令でも 出ない）。一覧に 出るのは この 一覧を 開いた 後に 切りかえた 技 だけ
       const aoff = autoOff.has(id);
       return {
-        html: `${!fav && favSet.has(id) ? '<span class="favmk" title="お気に入り">★</span>' : ''}${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${ab.name}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
+        html: `${!fav && favSet.has(id) ? '<span class="favmk" title="お気に入り">★</span>' : ''}${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${soon.has(id) ? `<span class="hsoon">${ab.name}</span>` : ab.name}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
         right: isMk ? '▶' : `${cost}`,
         value: id,
-        cls: `k-${abilityRole(ab)}${fav ? ' fav' : ''}${aoff ? ' aoff' : ''}`,
+        cls: `k-${abilityRole(ab)}${fav ? ' fav' : ''}${aoff ? ' aoff' : ''}${soon.has(id) ? ' hsoon-row' : ''}`,
         fav: !!fav,
         disabled: noMp || sil || noRei || r85.off,
       };
     };
     const tabs = skillTabs(ids, { abs: (id) => abilityFor(id, a), job: pc.job, favs: this.favsOf(a) });
     // 第114回 A1班: はじめは お気に入り（ない 時は 前に 見た ほかの技の タブ）。出しなおし・相手を えらぶ 所から もどった 時は その タブ
-    const tab = keep?.tab && tabs.some((t) => t.id === keep.tab) ? keep.tab : battleStartTab(tabs, this.lastTab(a, page));
+    // 第119回 R7: 前に 技を 使った タブ・その 技から（次の 番・次の 戦いも。battle-cursor.js）
+    const used = keep ? null : lastUsed(a, page);
+    const tab = keep?.tab && tabs.some((t) => t.id === keep.tab) ? keep.tab : usedTab(tabs, used) || battleStartTab(tabs, this.lastTab(a, page));
     const cur = tabs.find((t) => t.id === tab) || { id: 'all', ids: [] };
     const items = cur.ids.map((id) => row(id, cur.id === 'fav'));
     // まえに えらんだ 技から はじめる（タブごと。リストの 見え方も その ときの まま）
     const key = `${page}/${cur.id}`;
     const last = keep ? keep.value : this.lastPick(a, key);
     const view = keep || this.lastScroll(a, key);
-    const start = last ? items.findIndex((it) => it.value === last) : -1;
+    // その 技が 消えた（使わない に した など）時は 前の 番号に 近い 行
+    const start = pickStart(items, last, used && used.tab === cur.id ? used.idx : -1);
     const detail = (it) => {
       // 第115回: 技に カーソルを 合わせた 時、敵の 絵の 下に 弱点の しるし（一覧の 文字には 出さない。battle-wk.js）
       this.setWkPrev(it && !it.header ? it.value : null);
@@ -1072,6 +1087,9 @@ export class BattleScene {
       const why = reiBlock(a, abilityFor(it.value, a));
       const txt = why ? `【${why}】${txt0}` : txt0;
       this.info(compact ? txt : favHint(txt, this.touchUi(), !!this.game.input.pad?.on));
+      // 第119回 R7: もうすぐ ひらめきそう！の 1行（黄色。回数は メニューと 同じ 形。shared/hira-soon.js）
+      const hs = soon.has(it.value) ? hiraSoonLine(a.hiraSoon, it.value, (k) => abilityFor(k, a)?.name) : '';
+      if (hs) this.infoEl.prepend(el('div', { class: 'ln small hsoon-ln', text: hs }));
       const on = this.favsOf(a).includes(it.value);
       this.infoEl.classList.add('hasfav');
       // 右上に うかべる（文は まわりを 回りこむ。css の .b-info .favwrap）
@@ -1108,6 +1126,7 @@ export class BattleScene {
     this.showMenu(items, (it) => {
       const ab = abilityFor(it.value, a);
       this.rememberPick(a, key, it.value);
+      rememberUsed(a, page, cur.id, it.value, items.indexOf(it));
       if (ab.effect.type === 'mahouken') return this.mahoukenMenu();
       // 相手を えらぶ 間も おなじ せつめい（「もう一度タップ」は もう いらない）
       this.info(battleSkillText(it.value, pc, { compact: this.compactInfo() }));
@@ -1273,12 +1292,17 @@ export class BattleScene {
     const opts = this.mahoukenOpts(a);
     const items = opts.map((o) => ({ label: o.name, right: `${o.mp}`, value: o, disabled: o.mp > a.mp || !weaponOk({ weapon: 'blade' }, a.weaponCat) }));
     if (!items.length) return toast('魔法剣にできる技がない');
+    // 第119回 R7: 前に えらんだ 魔法剣に カーソル（呪文と 剣技の くみあわせ。キャラごと）
+    const mkKey = (o) => `${o.spell}+${o.skill}`;
+    const last = this.lastPick(a, 'mahouken');
+    const start = last ? items.findIndex((x) => mkKey(x.value) === last) : -1;
     this.showMenu(items, (it) => {
+      this.rememberPick(a, 'mahouken', mkKey(it.value));
       this.pickEnemy((tid) => this.send({ type: 'mahouken', spell: it.value.spell, skill: it.value.skill, target: tid }), it.value.name, ABILITIES[it.value.spell]?.effect?.element, () => this.mahoukenMenu());
     }, () => this.openCommand(), '魔法剣（呪文×剣技）', (it) => {
       if (!it) return;
       this.info(`${ABILITIES[it.value.spell].name}の力を${ABILITIES[it.value.skill].name}に宿らせる。\nMP ${it.value.mp}（剣が必要）`);
-    });
+    }, start, start >= 0 ? this.lastScroll(a, 'mahouken') : null);
   }
 
   itemMenu() {
