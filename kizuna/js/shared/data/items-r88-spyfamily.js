@@ -7,7 +7,7 @@
 //   ・ステラの そろい（data/gear-sets.js の imperial_scholar）… 星（ステラ）を 持って いて、SPY×FAMILYの 品を 合わせて 8つ いじょう
 //     持つと しょう号「こうていの学徒」（同じ 品は 8こ 持てないので、表の「8つ」を この 形に した。メインの 設計）
 //   作品の 字は 使える 字に 直した（梟 → ふくろう・骨格 → こっかく・警察 → けいさつ。設計書の「実装メモ（G19班）」）
-import { weapon, armor, head, acc, priceUp } from './items-r88-kit.js?v=5d42602cea10';
+import { weapon, armor, head, acc, priceUp } from './items-r88-kit.js?v=1d8ae90d6d27';
 
 const S = { work: 'spyfamily', set: 'imperial_scholar' };
 
@@ -19,9 +19,9 @@ const GEAR = {
   // ───── ヨル〈いばら姫〉 ─────
   r88_sf_stiletto: { ...weapon('dagger', 'den'), ...S, name: 'スティレット', fx: [{ k: 'chase', v: 8 }], bonus: { agi: 10 }, use: { ability: 'r88u_sf_stiletto' }, look: 'stiletto', desc: '〈茨姫〉が両手にさか手で持つ、金色の細い短剣。2本で、普通の攻撃のあと、時々もう1回攻撃する。使うと、金色のスティレットが、はなびらのようにまう。' },
   r88_sf_dress: { ...armor('cloth', 'mei'), ...S, name: '茨姫の黒いドレス', bonus: { agi: 18 }, desc: '〈茨姫〉の、背中の大きく開いた黒いドレス。だれでも装備できる。素早さが大きく上がる。' },
-  r88_sf_hairpin: { ...head('fu3'), ...S, name: '金色の花のかみかざり', fx: [{ k: 'crit', v: 4 }], desc: '〈茨姫〉の、金色の花のかみかざり。会心の一撃が出やすい。' },
+  r88_sf_hairpin: { ...head('fu3'), ...S, name: '金色の花の髪飾り', fx: [{ k: 'crit', v: 4 }], desc: '〈茨姫〉の、金色の花の髪飾り。会心の一撃が出やすい。' },
   // ───── アーニャ ─────
-  r88_sf_horns: { ...head('mei'), ...S, name: 'つののかみかざり', fx: [{ k: 'evade', v: 6 }], desc: '人の心が読める女の子が、いつもつけている、つののようなかみかざり。敵の攻撃をかわしやすくなる。' },
+  r88_sf_horns: { ...head('mei'), ...S, name: 'つのの髪飾り', fx: [{ k: 'evade', v: 6 }], desc: '人の心が読める女の子が、いつもつけている、つののような髪飾り。敵の攻撃をかわしやすくなる。' },
   r88_sf_peanuts: { ...acc('fu3'), ...S, name: 'ピーナッツのふくろ', fx: [{ k: 'regen', v: 4 }], desc: 'アーニャの大好物、ピーナッツがいっぱい。行動するたびにHPが少し回復する。' },
   r88_sf_chimera: { ...acc('fu3'), ...S, name: 'キメラさん', fx: [{ k: 'guard_sleep', v: 4 }], desc: '家族になる前から、いつも一緒のぬいぐるみ。ねむりにかかりにくい。' },
   r88_sf_penguin: { ...acc('fu3'), ...S, name: 'ペンギンのぬいぐるみ', fx: [{ k: 'hp', v: 4 }], desc: '父のロイドからの贈り物の、ペンギンのぬいぐるみ。破れたところは、ロイドがぬい直した。最大HPが上がる。' },

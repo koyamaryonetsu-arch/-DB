@@ -6,7 +6,7 @@
 //   from … その 職業の 技を 使った 回数
 //   強さは その 職業の 同じくらいの MPの 技と おなじくらい。anim は 前から ある エフェクト か battlefx-r83b.js
 // ・id は hi_ で はじめる
-import { GHOST } from './abilities-r83b.js?v=5d42602cea10';
+import { GHOST } from './abilities-r83b.js?v=1d8ae90d6d27';
 
 const sk = (job, o) => ({ kind: 'skill', job, hirameki: true, ...o });
 

@@ -8,16 +8,16 @@
 // ・時の砂時計（world/time-glass.js）: south ⇔ c7_field（timePair）。第6章クリアの あと、トキネの 話を 聞くと 使える（c7_start。map.timeSpot）
 // ・時をこえる手紙（data/sidequests-c7.js）: 千年前で うめる 所と、今の おなじ 座標で 見つける 所（王国の 市場・湖の ほとり・お城の 庭）
 // だいほんは data/story-c7.js
-import { T, TILE_INFO } from '../tiles.js?v=5d42602cea10';
-import { fbm, hash2 } from '../rng.js?v=5d42602cea10';
-import { npc } from './npc.js?v=5d42602cea10';
-import { parseRows16, wideTiles } from './past.js?v=5d42602cea10';
-import { SOUTH_PLACES, OASIS_CAMP, SOUTH_ARRIVE, PYRAMID, PYRAMID_PLAZA } from './south.js?v=5d42602cea10';
-import { KINGDOM_ROWS } from './c7-kingdom-rows.js?v=5d42602cea10';
+import { T, TILE_INFO } from '../tiles.js?v=1d8ae90d6d27';
+import { fbm, hash2 } from '../rng.js?v=1d8ae90d6d27';
+import { npc } from './npc.js?v=1d8ae90d6d27';
+import { parseRows16, wideTiles } from './past.js?v=1d8ae90d6d27';
+import { SOUTH_PLACES, OASIS_CAMP, SOUTH_ARRIVE, PYRAMID, PYRAMID_PLAZA } from './south.js?v=1d8ae90d6d27';
+import { KINGDOM_ROWS } from './c7-kingdom-rows.js?v=1d8ae90d6d27';
 import {
   C7, ARRIVE7, C7_FIELD, PRESENT_FIELD, KINGDOM, TEMPLE_WALL, TEMPLE_DOOR, TEMPLE_YARD, GATE_BOSS, LETTER, LETTER_SIDE, c7tMapId,
-} from './c7-flags.js?v=5d42602cea10';
-import { c7tArrive } from './c7-temple.js?v=5d42602cea10';
+} from './c7-flags.js?v=1d8ae90d6d27';
+import { c7tArrive } from './c7-temple.js?v=1d8ae90d6d27';
 
 export const C7_FIELD_NAME = '千年前のコガネ地方';
 const HAM = SOUTH_PLACES.hamil;
@@ -277,7 +277,7 @@ function buildField(maps) {
   m.signs.push({ x: TEMPLE_YARD.x + 1, y: TEMPLE_YARD.y + TEMPLE_YARD.h - 1, text: '古い石の札だ。\n「緑の水の神殿　水の守り星を、まつる所」' });
   for (const s of m.signs) m.tiles[s.y * m.w + s.x] = T.SIGN;
   const NB = ([x, y], kind, name) => ({ x: KINGDOM.x + x, y: KINGDOM.y + y, kind, name });
-  m.boards.push(NB([7, 7], 'inn', '宿屋'), NB([44, 8], 'general', '王国の店'), NB([7, 15], 'temple', '水のいのりの間'), NB([26, 22], 'palace', '緑の城'));
+  m.boards.push(NB([7, 7], 'inn', '宿屋'), NB([44, 8], 'general', '王国の店'), NB([7, 15], 'temple', '水の祈りの間'), NB([26, 22], 'palace', '緑の城'));
   // フィールドの 小さな 宝箱（道具）
   m.chests.push({ id: 'c7_ow0', x: 12, y: 18, item: 'magic_water', n: 2 }, { id: 'c7_ow1', x: 104, y: 60, item: 'seed_hp', n: 1 }, { id: 'c7_ow2', x: 92, y: 110, item: 'revive_flower', n: 2 });
   // 時をこえる手紙: うめる 所（千年前。たのまれた あと・うめる まで）

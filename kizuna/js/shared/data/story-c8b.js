@@ -10,16 +10,16 @@
 //   → 8階 よみの王の 玉座の 間: よみの王ハデロス（きまった 戦い c8_hades。2だん。B）→ いかりの 心を とられて かけらが にげる・ハデロスは 元気を 返す
 //   → ナギの村の 浜で（c8_hades）→「第8章　第3幕へ（続きはアップデートで！）」
 // より道「時をこえる手紙」（千年前の クモイの 海の 2つ）は data/sidequests-c8b.js。魔物・きまった 戦い・品は B（plan-ch8.md の 6-2）。ゲストは カイ
-import { C8 } from '../maps/c8a-flags.js?v=5d42602cea10';
+import { C8 } from '../maps/c8a-flags.js?v=1d8ae90d6d27';
 import {
   C8B, ARRIVE8B, ENTRY8B, PF8B, MIKO8B, VOICE8B, WIN8B, CALM8B, FIRE8B, FIRE_LIMIT8B, LETTER8B, LETTER8B_TEMPLE, MIKO_LETTER8B, C7S_SEA_ID, KUMOI_ID, c8bMapId,
-} from '../maps/c8b-flags.js?v=5d42602cea10';
-import { C8B_POS } from '../maps/c8b-temple.js?v=5d42602cea10';
-import { C8B_SEA_POS } from '../maps/c8b-sea.js?v=5d42602cea10';
-import { MAPS } from '../maps/index.js?v=5d42602cea10';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=5d42602cea10';
-import { MONSTERS } from './monsters.js?v=5d42602cea10';
-import { applyC8bSide, letterReward8b } from './sidequests-c8b.js?v=5d42602cea10';
+} from '../maps/c8b-flags.js?v=1d8ae90d6d27';
+import { C8B_POS } from '../maps/c8b-temple.js?v=1d8ae90d6d27';
+import { C8B_SEA_POS } from '../maps/c8b-sea.js?v=1d8ae90d6d27';
+import { MAPS } from '../maps/index.js?v=1d8ae90d6d27';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=1d8ae90d6d27';
+import { MONSTERS } from './monsters.js?v=1d8ae90d6d27';
+import { applyC8bSide, letterReward8b } from './sidequests-c8b.js?v=1d8ae90d6d27';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -234,7 +234,7 @@ const MURAL = {
   1: (past) => (past ? N('かべ画だ。青い火の台と、光の中にうかぶ道の絵。', '「よみの火は、消えない火。その光の中に、よみの道はうかぶ」') : N('かべ画は、半分くずれている…。', '「千年たっても、火は、まだ、燃えている」')),
   2: () => N('かべ画だ。海の流れにのって、島へ渡る人の絵…。', '「流れは、行きはよいよい、帰りは島から」'),
   3: () => N('かべ画だ。小さな青い火が、台から台へ、とんでいく。', '「火種は1つ。火は、調べた台へ、うつる」'),
-  4: (past) => (past ? N('かべ画だ。海のほこらのみこが、海に向かって、いのっている。', '「しおは満ちて、また引く」') : N('かべ画だ。いのる人の絵が、うすくのこっている…。', '「祝いの言葉は、時を越える」')),
+  4: (past) => (past ? N('かべ画だ。海のほこらのみこが、海に向かって、祈っている。', '「しおは満ちて、また引く」') : N('かべ画だ。祈る人の絵が、うすくのこっている…。', '「祝いの言葉は、時を越える」')),
   5: () => N('かべ画だ。貝のとびらと、小さな貝の箱の絵…。', '「海の祝いの言葉は、千年たっても、とびらが覚えている」'),
   6: () => N('かべ画だ。ゆかから、青い火の柱が吹き出している。', '「火のやむ間を、1歩ずつ」'),
   7: () => N('かべ画だ。3つの台と、2つの青い火…。', '「火が足りない時は、後ろの火を、前へうつせ」'),

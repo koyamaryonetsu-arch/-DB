@@ -10,14 +10,14 @@
 //   （ネフィ・バルガ・ミラ・サラ … B の GATHER_GIFTS の 装備 / ルカ … 道具 / ユキナ … いのりの歌 / ばあちゃん … 星の石の かけら）
 //   → 7人 ぜんぶで ソラネ「影の城へ 行く 風の道を、ハネビト みんなで つくります」（c5_gather。「第5章の続きはアップデートで！」）
 // 根の島と 神殿の 魔物・きまった 戦い nocto_1・ランク9の 店の 品・神殿の 宝箱の 品・みんなの 装備は B（戦い・品）が 作る（plan-ch5.md の 16）
-import { KUMOI_POS, KUMOI_ROADS, KUMOI_VANES, HANONO_POS } from '../maps/kumoi.js?v=5d42602cea10';
+import { KUMOI_POS, KUMOI_ROADS, KUMOI_VANES, HANONO_POS } from '../maps/kumoi.js?v=1d8ae90d6d27';
 import {
   K7, EF, JAR, GOLEM_LOST, PIT_FLAG, LIFT_FLAG, DROP_FLAG, SWITCH_WAIT, DOOR4_FLAG, LETTER_FLAG, GATHER, GATHER_FLAG,
   EARTH_FLOORS, EARTH_POS, EARTH_GOLEMS, EARTH_OUT, EARTH_REST, golemState, golemCellKind, earthMapId,
-} from '../maps/earth.js?v=5d42602cea10';
-import { GATHER_GIFTS } from './items-earth.js?v=5d42602cea10';
+} from '../maps/earth.js?v=1d8ae90d6d27';
+import { GATHER_GIFTS } from './items-earth.js?v=1d8ae90d6d27';
 // Step 8: みんなと 話した あとの 長ソラネ（影の城への 風の道。story-castle.js）
-import { soraneCastle } from './story-castle.js?v=5d42602cea10';
+import { soraneCastle } from './story-castle.js?v=1d8ae90d6d27';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -474,7 +474,7 @@ const GIFT = {
     talk: [
       ...S('水のみこミラ', '{name}さん。'),
       ...S('水のみこミラ', '水の神殿で、わたしは長い間、一人で、水のろうの中にいました。', '…一人の時間は、心を、少しずつ、凍らせていくのです。'),
-      ...S('水のみこミラ', 'その子の心も、きっと、こごえているのでしょうね。', 'これを。\n水の守り星の、いのりをこめました。'),
+      ...S('水のみこミラ', 'その子の心も、きっと、こごえているのでしょうね。', 'これを。\n水の守り星の、祈りをこめました。'),
     ],
     give: () => [['item', GATHER_GIFTS.mira]],
     after: S('水のみこミラ', '凍った心をとかすのは、いつだって、だれかのぬくもり、なのです。', '…あなたたちなら、きっと。'),
@@ -493,7 +493,7 @@ const GIFT = {
   yukina: {
     talk: [
       ...S('ユキナ', '{name}さん…！\nアステルさまに乗せていただいて、来ちゃいました。'),
-      ...S('ユキナ', '竜のみこには、古くから伝わる、いのりの歌があります。', '闇に閉ざされたとびらも、この歌を聞けば、心を開くと言われています。'),
+      ...S('ユキナ', '竜のみこには、古くから伝わる、祈りの歌があります。', '闇に閉ざされたとびらも、この歌を聞けば、心を開くと言われています。'),
       ...S('ユキナ', '{name}さんに、教えますね。'),
       ['sfx', 'sparkle'],
       ...N('ユキナのすんだ歌声が、雲の上に、ひびいていく…。'),

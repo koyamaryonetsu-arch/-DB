@@ -1,8 +1,8 @@
 // ひとりモード: ブラウザの なかで サーバーを うごかす
 // セーブは このブラウザ（localStorage）と、claude.ai の アーティファクトの 中なら クラウド（cloudsave.js）の 両方に
-import { GameWorld } from '../shared/world/world.js?v=5d42602cea10';
-import { pruneEntries } from '../shared/world/sync.js?v=5d42602cea10';
-import { openCloud, adoptCloud } from './cloudsave.js?v=5d42602cea10';
+import { GameWorld } from '../shared/world/world.js?v=1d8ae90d6d27';
+import { pruneEntries } from '../shared/world/sync.js?v=1d8ae90d6d27';
+import { openCloud, adoptCloud } from './cloudsave.js?v=1d8ae90d6d27';
 
 const KEY = 'kizuna_offline_save_v1';
 const SYNC_KEY = 'kizuna_sync_v1';

@@ -308,12 +308,12 @@ export const PAST_ABILITIES = {
   // ── ゲストの ミナモ（星読みの むすめ。回復が とくい。data/companions-past.js の MINAMO_GUEST）──
   mm6_dew: {
     name: '星のしずく', kana: 'ほしのしずく', kind: 'spell', mp: 10, target: 'ally',
-    effect: { type: 'heal', base: [250, 290], thr: 60 }, cast: '{a}は、夜空にいのった。\n星のしずくが、{t}の上に降り注いだ！', anim: 'a6_dew',
+    effect: { type: 'heal', base: [250, 290], thr: 60 }, cast: '{a}は、夜空に祈った。\n星のしずくが、{t}の上に降り注いだ！', anim: 'a6_dew',
     desc: '星のしずくで、仲間1人のHPを大きく回復する。',
   },
   mm6_prayer: {
-    name: '星読みのいのり', kana: 'ほしよみのいのり', kind: 'spell', mp: 22, target: 'allies',
-    effect: { type: 'heal', base: [150, 180], thr: 60 }, cast: '{a}は、星読みのいのりをささげた！\n優しい星の光が、みんなを包む…', anim: 'a6_prayer',
+    name: '星読みの祈り', kana: 'ほしよみのいのり', kind: 'spell', mp: 22, target: 'allies',
+    effect: { type: 'heal', base: [150, 180], thr: 60 }, cast: '{a}は、星読みの祈りをささげた！\n優しい星の光が、みんなを包む…', anim: 'a6_prayer',
     desc: '星の光で、仲間みんなのHPを回復する。',
   },
   mm6_comet: {

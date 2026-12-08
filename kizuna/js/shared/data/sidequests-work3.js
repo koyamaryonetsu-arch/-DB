@@ -14,12 +14,12 @@
 // 21. 竜守りの村の、くしゃみ火事（消防士 → 火消しの神。まきおき場で 火こぞう・ひのこネズミと 軽い 戦い）
 // 22. ホシフル村の、思い出の花畑（大賢者 → 千年の大魔法使い。古い 宝箱が ひとくい箱で 軽い 戦い）
 // 23. 鏡の湖のかっぱずもう（カッパ → かっぱの大王）
-import { S, N, proOf, need, cnt, firstMissing } from './fq-common.js?v=5d42602cea10';
-import { rewardSteps } from './sidequests-work2.js?v=5d42602cea10';
+import { S, N, proOf, need, cnt, firstMissing } from './fq-common.js?v=1d8ae90d6d27';
+import { rewardSteps } from './sidequests-work2.js?v=1d8ae90d6d27';
 import {
   WQ3, WQ3_OPEN, VOTE_VOICES, VOTE_PLANS, FEAST_GUESTS, FEAST_DISHES, DORA_VOICES, DORA_TOOLS, FIRE_VOICES, FIRE_STEPS,
   FLOWER_VOICES, FLOWER_SPELLS, KAPPA_VOICES, KAPPA_TIPS,
-} from '../maps/work-quests3.js?v=5d42602cea10';
+} from '../maps/work-quests3.js?v=1d8ae90d6d27';
 
 const all = (x, list) => list.every((k) => x.flag(k));
 const nOf = (x, list) => list.filter((k) => x.flag(k)).length;
@@ -363,7 +363,7 @@ const flowerField = (pro) => [
   ...S(HANA, 'ああ…あの時と、同じ…。\n70年前と、何も変わらない…。'),
   ...S(HANA, 'あの魔法使いさん、「わたしは、千年も旅をしている」なんて言っていたっけ…。\nいつかまた、どこかで、会えるかしら。'),
   ...S(pro.name, 'きっと、どこかで、また花畑を出しているよ。\n人を笑顔にするのが、一番好きな魔法だから。'),
-  ...S(HANA, 'ありがとう…。\nこれは、あの時、魔法使いさんがくれた、花のかみかざり。', '今度は、あなたが持っていてね。'),
+  ...S(HANA, 'ありがとう…。\nこれは、あの時、魔法使いさんがくれた、花の髪飾り。', '今度は、あなたが持っていてね。'),
   ...rewardSteps(Q.flower),
 ];
 const flowerHost = (x) => {

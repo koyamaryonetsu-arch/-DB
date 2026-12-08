@@ -4,10 +4,10 @@
 //   タリスマンは なくならない（引きかえ では ない）。聖はいを 持って いない 時だけ もらえる（売ったら また もらえる）
 //   「持って いる」は そろいの 数え方と 同じ（ふくろ・預かり所・装備。shared/gear-r88.js の ownedIds）
 //   セーブの 形は かえない（持ち物から いつでも 数える）
-import { ITEMS } from '../data/items.js?v=5d42602cea10';
-import { addItem } from '../stats.js?v=5d42602cea10';
-import { ownedIds } from '../gear-r88.js?v=5d42602cea10';
-import { TALISMANS, HOLY_GRAIL } from '../data/items-r88-sailormoon.js?v=5d42602cea10';
+import { ITEMS } from '../data/items.js?v=1d8ae90d6d27';
+import { addItem } from '../stats.js?v=1d8ae90d6d27';
+import { ownedIds } from '../gear-r88.js?v=1d8ae90d6d27';
+import { TALISMANS, HOLY_GRAIL } from '../data/items-r88-sailormoon.js?v=1d8ae90d6d27';
 
 export const talismansOf = (c) => {
   const own = ownedIds(c);

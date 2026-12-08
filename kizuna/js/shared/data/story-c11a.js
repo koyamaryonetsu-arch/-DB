@@ -13,17 +13,17 @@
 import {
   C11A, C11A_ACT0, C11A_LIGHTS, C11A_LENS, C11A_CON, C11A_CON_IDS, C11A_ISLE_CONS, C11A_MAP, C11A_BATTLE, C11A_BOSS_MON, C11A_TRACKS,
   C11A_CAPTAIN_NAME, C11A_CAPTAIN_SHORT, C11A_SHARK_NAME, C11A_BEAST_NAME, STAR_CHART, STAR_SHIP,
-} from '../maps/c11a-flags.js?v=5d42602cea10';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=5d42602cea10';
+} from '../maps/c11a-flags.js?v=1d8ae90d6d27';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=1d8ae90d6d27';
 import {
   SEA_ARRIVE11A, SEA_GATE11A, SEA_GATE_SCENE11A, ISLES11A, ISLE_POS11A, PERCH_POS11A, LENS11A, HILL_DOCK11A, SEA_DOCK11A,
-} from '../maps/c11a-rows.js?v=5d42602cea10';
-import { CONSTELLATIONS11A } from './constellations-c11a.js?v=5d42602cea10';
-import { MONSTERS } from './monsters.js?v=5d42602cea10';
-import { mergeBossHints } from './boss-hints.js?v=5d42602cea10';
-import { innSteps } from './inn.js?v=5d42602cea10';
-import { SEA_POS } from '../maps/sea.js?v=5d42602cea10';
-import { perchShopOf11a, SHOP11A } from '../maps/c11a.js?v=5d42602cea10';
+} from '../maps/c11a-rows.js?v=1d8ae90d6d27';
+import { CONSTELLATIONS11A } from './constellations-c11a.js?v=1d8ae90d6d27';
+import { MONSTERS } from './monsters.js?v=1d8ae90d6d27';
+import { mergeBossHints } from './boss-hints.js?v=1d8ae90d6d27';
+import { innSteps } from './inn.js?v=1d8ae90d6d27';
+import { SEA_POS } from '../maps/sea.js?v=1d8ae90d6d27';
+import { perchShopOf11a, SHOP11A } from '../maps/c11a.js?v=1d8ae90d6d27';
 // 星座の しくみは world.c11a（world/c11a-steps.js の C11A_API。data から world を 読まない）
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -216,7 +216,7 @@ function perchScene() {
     ['wait', 900],
     ...S(SP, '……。'),
     ['wait', 600],
-    ...S(YOI, '宿と、店と、いのりの泉は、好きに、使っておくれ。'),
+    ...S(YOI, '宿と、店と、祈りの泉は、好きに、使っておくれ。'),
     ['flag', C11A.perch], ['sync'],
     ['look'],
     ...S(NO, '島は、西と、東と、北西か。\nすきな島から、行ってみよう。'),
@@ -415,7 +415,7 @@ export function c11aScripts(title, open, old = {}, act1Obj = C11A_OBJ.act1, act2
     c11a_inn: (x) => innSteps('宿屋のホタル', 300, x),
     c11a_shop: () => [['shop', perchShopOf11a()]],
     c11a_tools: () => [['shop', SHOP11A.tools]],
-    c11a_spring: () => [...N('いのりの泉だ。\nすんだ水が、星の光を、うつしている…。'), ['church']],
+    c11a_spring: () => [...N('祈りの泉だ。\nすんだ水が、星の光を、うつしている…。'), ['church']],
     lighthouse_keeper: keeperSteps(old.keeper),
   };
   FOLK_TALK.forEach(([who, line], i) => { out[`c11a_folk${i + 1}`] = () => S(who, line); });

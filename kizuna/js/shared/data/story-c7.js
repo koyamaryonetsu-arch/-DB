@@ -10,23 +10,23 @@
 // 作業中の 仮の データ（B の 物が まだ ない 時だけ たす。まとめる 時に この 行を けす）
 import {
   C7, ARRIVE7, TF7, LEVER3, OPEN6, WAIT6, WIN7, LETTER, LETTER_TEMPLE, MIKO_LETTER, C7_FIELD, PRESENT_FIELD, TEMPLE_DOOR, GATE_BOSS, c7tMapId,
-} from '../maps/c7-flags.js?v=5d42602cea10';
-import { C7_POS } from '../maps/c7-field.js?v=5d42602cea10';
-import { C7T_POS } from '../maps/c7-temple.js?v=5d42602cea10';
-import { MAPS } from '../maps/index.js?v=5d42602cea10';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=5d42602cea10';
-import { MONSTERS } from './monsters.js?v=5d42602cea10';
-import { SHOPS, GUESTS, NPC_SUPPORTS } from './shops.js?v=5d42602cea10';
-import { SHOPS_C7 } from './shops-c7.js?v=5d42602cea10';
-import { GLASS_TEXT } from '../world/time-glass.js?v=5d42602cea10';
-import { partyOf } from '../world/party.js?v=5d42602cea10';
-import { applyC7Side } from './sidequests-c7.js?v=5d42602cea10';
-import { innSteps } from './inn.js?v=5d42602cea10';
-import { C6D_OBJ } from './story-ch6d.js?v=5d42602cea10';
+} from '../maps/c7-flags.js?v=1d8ae90d6d27';
+import { C7_POS } from '../maps/c7-field.js?v=1d8ae90d6d27';
+import { C7T_POS } from '../maps/c7-temple.js?v=1d8ae90d6d27';
+import { MAPS } from '../maps/index.js?v=1d8ae90d6d27';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=1d8ae90d6d27';
+import { MONSTERS } from './monsters.js?v=1d8ae90d6d27';
+import { SHOPS, GUESTS, NPC_SUPPORTS } from './shops.js?v=1d8ae90d6d27';
+import { SHOPS_C7 } from './shops-c7.js?v=1d8ae90d6d27';
+import { GLASS_TEXT } from '../world/time-glass.js?v=1d8ae90d6d27';
+import { partyOf } from '../world/party.js?v=1d8ae90d6d27';
+import { applyC7Side } from './sidequests-c7.js?v=1d8ae90d6d27';
+import { innSteps } from './inn.js?v=1d8ae90d6d27';
+import { C6D_OBJ } from './story-ch6d.js?v=1d8ae90d6d27';
 // 第7章 第2幕「海の紋章」Step 3・4（story-c7s.js。カイ・千年前の クモイの 海・しずむ前の島の灯台）
-import { CH7S_STEPS, CH7S_OBJECTIVE_TARGETS, CH7S_OBJECTIVE_TALK, CH7S_PROGRESS, applyCh7s } from './story-c7s.js?v=5d42602cea10';
+import { CH7S_STEPS, CH7S_OBJECTIVE_TARGETS, CH7S_OBJECTIVE_TALK, CH7S_PROGRESS, applyCh7s } from './story-c7s.js?v=1d8ae90d6d27';
 // 第7章 第3幕「ひとりぼっちの星」Step 5・6（story-c7i.js。千年前の シロガネ地方・白雪の里・氷の竜の城・カイの影）
-import { CH7I_STEPS, CH7I_OBJECTIVE_TARGETS, CH7I_OBJECTIVE_TALK, CH7I_PROGRESS, applyCh7i } from './story-c7i.js?v=5d42602cea10';
+import { CH7I_STEPS, CH7I_OBJECTIVE_TARGETS, CH7I_OBJECTIVE_TALK, CH7I_PROGRESS, applyCh7i } from './story-c7i.js?v=1d8ae90d6d27';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -474,7 +474,7 @@ function kingSteps(x) {
   if (midEnding(x)) return castleEnding();
   if (x.flag(C7.karim)) return S('緑の王', '紋章の子らよ、よく来てくれた。', 'カリムは、元気にしておるか？\n…あの子のたては、きっと、そなたたちの時代でも、だれかを守っておるのじゃろうな。');
   if (x.flag(C7.gate)) return S('緑の王', '神殿のとびらが開いたか…！', 'オクタリアとやらは、神殿の奥におるはず。\nたのんだぞ、紋章の子らよ。');
-  if (x.flag(C7.kingdom)) return S('緑の王', '北の「緑の水の神殿」は、この国の水の始まりじゃ。', '王国の店や、水のいのりの間で、しっかり準備をしていくのじゃぞ。');
+  if (x.flag(C7.kingdom)) return S('緑の王', '北の「緑の水の神殿」は、この国の水の始まりじゃ。', '王国の店や、水の祈りの間で、しっかり準備をしていくのじゃぞ。');
   return S('緑の王', 'よくぞ来た、旅の人よ。');
 }
 const LINES = {
@@ -489,17 +489,17 @@ const LINES = {
   c7_armor: () => [['shop', 'c7_armor']],
   c7_item: () => [['shop', 'c7_item']],
   c7_priest: (x) => [
-    ...S('水の神官', x.flag(C7.karim) ? '水の守り星が、元の光を取り戻しました。\n…神殿のみこサラサも、あなたたちに感しゃしていましたよ。' : '水のいのりの間へ、ようこそ。', '旅の記録をしていきますか？'),
+    ...S('水の神官', x.flag(C7.karim) ? '水の守り星が、元の光を取り戻しました。\n…神殿のみこサラサも、あなたたちに感しゃしていましたよ。' : '水の祈りの間へ、ようこそ。', '旅の記録をしていきますか？'),
     ['church'],
   ],
-  c7_font: () => [...N('水のいのりの間の泉だ。', '透き通った水が、こんこんとわいている…。\n（ここで、旅の記録ができる）'), ['church']],
+  c7_font: () => [...N('水の祈りの間の泉だ。', '透き通った水が、こんこんとわいている…。\n（ここで、旅の記録ができる）'), ['church']],
   c7_fountain: (x) => (x.flag(C7.karim)
     ? N('お城の前の噴水だ。', '透き通った水が、日の光を受けて、きらきらと光っている。')
     : N('お城の前の噴水だ。', '…水が、ほんの少しだけ、にごっている。')),
   c7_temple_door: () => N('神殿の石のとびらだ。', '大きな影が、とびらの前に立ちはだかっていて、近づけない…。'),
   c7_town1: (x) => S('市場のおじさん', x.flag(C7.karim) ? '水がきれいになったら、魚も元気になったよ！\nさあ、買った買った！' : '湖の魚も、森の木の実も、この市場にそろってるよ。', '…でも、最近、水がにごっていてなあ。'),
   c7_town2: (x) => (x.flag(C7.karim) ? S('水くみのおばさん', 'ほら、見て！\n井戸の水が、透き通っているわ！') : S('水くみのおばさん', '井戸の水が、なんだか、にごっているのよ…。', '北の神殿で、何かあったのかしら。')),
-  c7_town3: () => S('王国のおじいさん', 'この国の水は、全部、北の神殿からわいておるんじゃ。', '神殿のみこさまが、水の守り星に、毎日いのってくださっておる。'),
+  c7_town3: () => S('王国のおじいさん', 'この国の水は、全部、北の神殿からわいておるんじゃ。', '神殿のみこさまが、水の守り星に、毎日祈ってくださっておる。'),
   c7_town4: () => S('旅の商人', 'わたしは、海の向こうから来た商人さ。', '海の上に、小さな島がたくさんあってね。\n…そこの子どもたちも、元気にしているかなあ。'),
   c7_town5: () => S('家のおくさん', 'カリムくん？\n真面目で、優しい子よ。', '毎朝、だれよりも早く起きて、たてのけいこをしているの。'),
   c7_town6: () => S('本の好きな人', 'この国の古い本に、こう書いてあるんだ。', '「ずっと先の世で、この国は砂にうもれる」…。\nまさかね。こんなに水がいっぱいなのに。'),

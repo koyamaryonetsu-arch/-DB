@@ -7,15 +7,15 @@
 //  3. ちびアステルのたからもの … 千年前の ちびアステルが きらきらの石を 集めている（千年前の フィールドで 5つ）→ わたす
 //     → 今の ほしみの丘に アステルが おりてくる「…思い出した」→ 星竜のうろこ（★5）
 // クエストの 画面・地図の しるし・「はなす」の ヒントは sidequests.js の labSubQuests・labDoneQuests から（ch6SubQuests・ch6DoneQuests）
-import { C6 } from '../maps/past.js?v=5d42602cea10';
-import { TC, RC, CT, TC_ASKERS, TC_NAMES, KIRA_SPOTS } from '../maps/ch6-side.js?v=5d42602cea10';
-import { SHOPS } from './shops.js?v=5d42602cea10';
+import { C6 } from '../maps/past.js?v=1d8ae90d6d27';
+import { TC, RC, CT, TC_ASKERS, TC_NAMES, KIRA_SPOTS } from '../maps/ch6-side.js?v=1d8ae90d6d27';
+import { SHOPS } from './shops.js?v=1d8ae90d6d27';
 // 第6章 Step 5（A）: トキネの砂時計のかざり（sidequests-ch6c.js。ここで まぜる）
-import { ch6cSubQuests, ch6cDoneQuests, applyCh6cSide } from './sidequests-ch6c.js?v=5d42602cea10';
+import { ch6cSubQuests, ch6cDoneQuests, applyCh6cSide } from './sidequests-ch6c.js?v=1d8ae90d6d27';
 // 第6章 Step 6（A）: リオンの剣のけいこ（sidequests-ch6d.js。だいほんは story-ch6d.js の applyCh6d で まぜる）
-import { ch6dSubQuests, ch6dDoneQuests } from './sidequests-ch6d.js?v=5d42602cea10';
+import { ch6dSubQuests, ch6dDoneQuests } from './sidequests-ch6d.js?v=1d8ae90d6d27';
 // 第7章 Step 1・2（A）: 時をこえる手紙（sidequests-c7.js。だいほんは story-c7.js の applyCh7 で まぜる）
-import { c7SubQuests, c7DoneQuests } from './sidequests-c7.js?v=5d42602cea10';
+import { c7SubQuests, c7DoneQuests } from './sidequests-c7.js?v=1d8ae90d6d27';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -35,7 +35,7 @@ if (SHOPS.item && !(SHOPS.item.more || []).some((m) => m.items.includes(FEAST)))
 const ASK = {
   1: { who: '里の子ども', thing: '木の実のからで作った、ぼくの宝物', place: 'たき火の南の、やわらかい土', thanks: 'ずっと先の子どもが、見つけてくれるかなあ。' },
   2: { who: '泉の里の子ども', thing: '泉の水で磨いた、丸い石と、ぼくの手紙', place: '泉の南東の、大きな石のそば', thanks: '千年たったら、ここも大きな町になってるかな？' },
-  3: { who: '社の見習いコトハ', thing: 'わたしが作った、星の形のかみかざり', place: '社の南西の、木のねもと', thanks: '星読みのおまじないも、かけておいたの。' },
+  3: { who: '社の見習いコトハ', thing: 'わたしが作った、星の形の髪飾り', place: '社の南西の、木のねもと', thanks: '星読みのおまじないも、かけておいたの。' },
 };
 function askSteps(x, k, base) {
   const A = ASK[k];
@@ -134,7 +134,7 @@ function springWifeSteps(x, base) {
   if (!x.flag(RC.start) || x.flag(RC.learn)) return base(x);
   return [
     ...S('泉の里のおくさん', 'あら、ごちそうの作り方？', 'ちょうど、初めての星祭りのごちそうを、考えていたところなのよ。'),
-    ...S('泉の里のおくさん', '星の木の実をつぶして、泉の水でこねて、たき火でこんがりやくの。', '…最後に、星にいのりながら、みんなで分けるのよ。'),
+    ...S('泉の里のおくさん', '星の木の実をつぶして、泉の水でこねて、たき火でこんがりやくの。', '…最後に、星に祈りながら、みんなで分けるのよ。'),
     ...S('泉の里のおくさん', '忘れないように、書いてあげるわね。'),
     ['item', 'c6s_old_recipe', 1],
     ['flag', RC.learn], ['sync'],

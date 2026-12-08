@@ -9,7 +9,7 @@
 //   ・今 ある 麦わらぼうしにも 作品を つけた（R88_TAG_ONEPIECE。強さ・手に入れ方は かえない）
 //   作品の 字は 使える 字に 直した（鬼 → おに・閻魔 → えんま・衝撃 → しょうげき・海楼石 → 海ろう石 など。設計書の「実装メモ（G9班）」）
 //   入れない 品: 古代兵器・フランキーの 武器（設計書 3-2）
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=5d42602cea10';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=1d8ae90d6d27';
 
 const O = { work: 'onepiece' };
 const Z = { work: 'onepiece', set: 'santoryu' };
@@ -48,7 +48,7 @@ const GEAR = {
   r88_op_yoru: { ...weapon('sword', 'den'), ...O, name: '黒刀・夜', fx: [{ k: 'crit', v: 8 }], bonus: { str: 20, agi: 6 }, look: 'yoru', desc: '世界一の剣士がせおう、十字の形の大きな黒い刀。剣の中で、一番の名刀。会心の一撃がとても出やすい。' },
   r88_op_murakumo: { ...weapon('spear', 'den'), ...O, name: 'むら雲切', reach: 'group', bonus: { str: 22, hp: 40 }, use: { ability: 'r88u_op_murakumo' }, look: 'halberd', desc: '白いひげの大海賊の、大きななぎなた。普通の攻撃が、同じ種類の敵みんなに届く。使うと、大地をゆらして敵全体を打つ。' },
   r88_op_hassaikai: { ...weapon('bat', 'den'), ...O, name: '八さいかい', fx: [{ k: 'el_bolt', v: 8 }], bonus: { str: 24, hp: 50 }, look: 'spiked', desc: '空を飛ぶ竜の大海賊の、トゲのついた金棒。ふり下ろすと、雷がとどろく。普通の攻撃が雷になる。' },
-  r88_op_griffon: { ...weapon('sword', 'mei'), ...O, name: 'グリフォン', fx: [{ k: 'crit', v: 6 }], bonus: { str: 4 }, look: 'scimitar', desc: '赤いかみの大海賊の、少しまがった刀。会心の一撃が出やすい。' },
+  r88_op_griffon: { ...weapon('sword', 'mei'), ...O, name: 'グリフォン', fx: [{ k: 'crit', v: 6 }], bonus: { str: 4 }, look: 'scimitar', desc: '赤い髪の大海賊の、少しまがった刀。会心の一撃が出やすい。' },
   r88_op_kikoku: { ...weapon('sword', 'mei'), ...O, name: 'きこく', reach: 'group', bonus: { str: 4 }, look: 'great', desc: '外科医と呼ばれる海賊の、とても長い大太刀。普通の攻撃が、同じ種類の敵みんなに届く。' },
   r88_op_napoleon: { ...weapon('sword', 'mei'), ...O, name: 'ナポレオン', fx: [{ k: 'chase', v: 6 }], bonus: { str: 6 }, look: 'great', desc: '大きなお母さん海賊のぼうしに入っている、しゃべる剣。大きな剣に変身する。時々もう1回攻撃する。' },
   r88_op_claw: { ...weapon('claw', 'mei'), ...O, name: 'クロコダイルのかぎづめ', fx: [{ k: 'poison', v: 6 }], bonus: { agi: 4 }, look: 'claw', desc: '砂の国をねらった海賊の、左手の金のかぎづめ。先に毒がある。時々敵を毒にする。' },

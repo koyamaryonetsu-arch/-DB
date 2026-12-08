@@ -10,7 +10,7 @@
 //   ・今 ある 魔法学校のローブ・ニワトコのつえ・とうめいマント・ニンバス2000・魔法学校のつえにも 作品を つけた（R88_TAG_HARRYPOTTER。強さ・手に入れ方は かえない）
 //   ・「賢者の石」は 鋼の錬金術師に 同じ 名前の 品が あるので 足さない
 //   作品の 字は 使える 字に 直した（杖 → つえ・柊 → ひいらぎ・吼え → ほえ・涙 → なみだ など。設計書の「実装メモ（G13班）」）
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=5d42602cea10';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=1d8ae90d6d27';
 
 const H = { work: 'harrypotter' };
 const HOG = { work: 'harrypotter', set: 'hogwarts4' };
@@ -33,13 +33,13 @@ const GEAR = {
   r88_hp_vine: { ...weapon('staff', 'mei'), ...H, name: 'ブドウの木のつえ', fx: [{ k: 'mana', v: 6 }], bonus: { mag: 12 }, look: 'oak', desc: 'ブドウの木に、ドラゴンの心臓の糸のしんが入ったつえ。勉強が大好きな女の子のつえ。攻撃が当たるとMPが回復する。' },
   r88_hp_ash: { ...weapon('staff', 'fu3'), ...H, name: 'トネリコのつえ', fx: [{ k: 'atk', v: 5 }], resist: { confuse: 1.2 }, look: 'oak', desc: '兄のおさがりのつえ。おれたところをテープでつないである。攻撃力が上がるが、呪文が自分に跳ね返ることがあり、混乱にかかりやすい。' },
   r88_hp_willow: { ...weapon('staff', 'fu3'), ...H, name: 'ヤナギのつえ', bonus: { mag: 12 }, look: 'oak', desc: 'ヤナギの木に、ユニコーンの毛のしんが入ったつえ。赤毛の男の子の2本目のつえ。攻撃魔力が上がる。' },
-  r88_hp_hawthorn: { ...weapon('staff', 'mei'), ...H, name: 'サンザシのつえ', fx: [{ k: 'crit', v: 6 }], bonus: { mag: 10 }, look: 'wizard', desc: 'サンザシの木に、ユニコーンの毛のしんが入ったつえ。金色のかみの、ライバルの男の子のつえ。会心の一撃が出やすい。' },
+  r88_hp_hawthorn: { ...weapon('staff', 'mei'), ...H, name: 'サンザシのつえ', fx: [{ k: 'crit', v: 6 }], bonus: { mag: 10 }, look: 'wizard', desc: 'サンザシの木に、ユニコーンの毛のしんが入ったつえ。金色の髪の、ライバルの男の子のつえ。会心の一撃が出やすい。' },
   r88_hp_yew: { ...weapon('staff', 'den'), ...H, name: 'イチイのつえ', fx: [{ k: 'el_dark', v: 8 }], bonus: { mag: 34, mp: 30 }, look: 'wand33', desc: 'イチイの木に、不死鳥の羽根のしんが入った、白くて長いつえ。少年のつえとは、同じ鳥の羽根を分けた兄弟のつえ。普通の攻撃が闇になる。' },
   r88_hp_umbrella: { ...weapon('staff', 'fu3'), ...H, name: 'ピンクのかさ', bonus: { str: 6, hp: 30 }, use: { ability: 'r88u_hp_pigtail' }, look: 'cane', desc: '森の番人の大男が、いつも持っているピンクのかさ。中に、おれたつえのかけらが隠してあるらしい。使うと、敵1体にぶたのしっぽをはやして、素早さを下げる。' },
   // ───── ホグワーツの 4つの 品・組分けぼうし ─────
   r88_hp_hat: { ...head('mei'), ...H, name: '組分けぼうし', bonus: { mag: 10, heal: 6 }, use: { ability: 'r88u_hp_hatsword' }, desc: '新入生をかぶらせて、4つのりょうに分ける、おしゃべりな古いぼうし。使うと、ぼうしの中から光る剣を引き抜いて、敵1体を切りつける。' },
   r88_hp_gsword: { ...weapon('sword', 'den'), ...HOG, name: 'グリフィンドールの銀の剣', fx: [{ k: 'poison', v: 8 }], bonus: { str: 20, agi: 10 }, look: 'holy', desc: '赤い宝石がはまった、勇気ある者の銀の剣。大へびの毒を吸い込んでいる。時々敵を毒にする。' },
-  r88_hp_diadem: { ...head('mei'), ...HOG, name: 'レイブンクローのかみかざり', bonus: { mag: 14 }, desc: 'かしこさをたいせつにするりょうの、青い宝石のかみかざり。攻撃魔力が上がる。' },
+  r88_hp_diadem: { ...head('mei'), ...HOG, name: 'レイブンクローの髪飾り', bonus: { mag: 14 }, desc: 'かしこさをたいせつにするりょうの、青い宝石の髪飾り。攻撃魔力が上がる。' },
   r88_hp_cup: { ...acc('mei'), ...HOG, name: 'ハッフルパフのカップ', fx: [{ k: 'regen', v: 6 }], desc: '優しさとがんばりをたいせつにするりょうの、アナグマの模様の金のカップ。行動するたびにHPが少し回復する。' },
   r88_hp_locket: { ...acc('mei'), ...HOG, name: 'スリザリンのロケット', bonus: { mag: 18 }, resist: { confuse: 1.3 }, desc: '大きな目標をめざすりょうの、へびの形のSがかざられた金のロケット。攻撃魔力が上がるが、混乱にかかりやすい。' },
   // ───── 死の 秘宝 ─────

@@ -138,9 +138,9 @@ export const MONSTERS_C8B = {
       { w: 3, id: 'm8h_bluefire' }, { w: 2, id: 'm8h_skull', cond: 'notRecent:m8h_skull' }, { w: 1, id: 'm8h_talk', cond: 'notRecent:m8h_talk' }, { w: 1, id: 'attack' },
     ],
     phases: [
-      { hpBelow: 0.2, msg: ['ハデロスの炎のかみが、ぼうぼうと、燃えさかる…！', 'よみの大噴火が、はやくなった…！'], buff: { atk: 1.04 } },
+      { hpBelow: 0.2, msg: ['ハデロスの炎の髪が、ぼうぼうと、燃えさかる…！', 'よみの大噴火が、はやくなった…！'], buff: { atk: 1.04 } },
     ],
-    desc: 'よみの国の王。青い炎のかみをした、おしゃべりな王様。おこると、髪の毛が赤くもえ上がり、弱点も変わる。',
+    desc: 'よみの国の王。青い炎の髪をした、おしゃべりな王様。おこると、髪の毛が赤くもえ上がり、弱点も変わる。',
   },
 };
 

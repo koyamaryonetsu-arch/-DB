@@ -1,21 +1,21 @@
 // 第4章「砂の海にしずむ星」の マップ
 // コガネ地方（フィールド）・北の古井戸・かれた地下水路（Step 2）・王都サファラと 宮殿の地下水路（Step 3）・王家のピラミッド（Step 4）
 // 村や ダンジョンの 形は south-rows.js・pyramid-rows.js（1文字 = 1マス）
-import { T, TILE_INFO, parseRows } from '../tiles.js?v=5d42602cea10';
-import { makeRng } from '../rng.js?v=5d42602cea10';
-import { npc } from './npc.js?v=5d42602cea10';
-import { SEA_PLACES } from './ch2.js?v=5d42602cea10';
+import { T, TILE_INFO, parseRows } from '../tiles.js?v=1d8ae90d6d27';
+import { makeRng } from '../rng.js?v=1d8ae90d6d27';
+import { npc } from './npc.js?v=1d8ae90d6d27';
+import { SEA_PLACES } from './ch2.js?v=1d8ae90d6d27';
 import {
   buildSouth, southZoneAt, southAreaName, southWeatherAt, southBgmAt, SOUTH_PLACES, SOUTH_POS, SOUTH_LANDING, LANDING_BEACH, OASIS2, OASIS_CAMP,
   STORM_Y, STORM_FLAG, SAFARA_POS, PALACE_HALL, PYRAMID, PYRAMID_PLAZA, PYRAMID_POS, PYRAMID_FLAG,
   SOUTH_STORM_Y, SOUTH_STORM_FLAG, DUNA_GATE, DUNA_VALLEY,
-} from './south.js?v=5d42602cea10';
-import { HAMIL_ROWS, WELL_ROWS, CANAL1_ROWS, CANAL2_ROWS, CANAL3_ROWS, PALACE_CANAL_ROWS } from './south-rows.js?v=5d42602cea10';
-import { PYR1_ROWS, PYR_B1_ROWS, PYR2_ROWS, PYR3_ROWS, PYR4_ROWS } from './pyramid-rows.js?v=5d42602cea10';
+} from './south.js?v=1d8ae90d6d27';
+import { HAMIL_ROWS, WELL_ROWS, CANAL1_ROWS, CANAL2_ROWS, CANAL3_ROWS, PALACE_CANAL_ROWS } from './south-rows.js?v=1d8ae90d6d27';
+import { PYR1_ROWS, PYR_B1_ROWS, PYR2_ROWS, PYR3_ROWS, PYR4_ROWS } from './pyramid-rows.js?v=1d8ae90d6d27';
 // Step 6: 砂の港ドゥナ・砂の古城・砂の海（maps/duna.js）
-import { buildDunaMaps, DUNA_FLAG, DUNA_POS, DUNA_TOWN, DUNA_VALLEY_EXIT } from './duna.js?v=5d42602cea10';
+import { buildDunaMaps, DUNA_FLAG, DUNA_POS, DUNA_TOWN, DUNA_VALLEY_EXIT } from './duna.js?v=1d8ae90d6d27';
 // Step 7: 砂の底の神殿（maps/temple.js）
-import { buildTempleMaps, TEMPLE_MAPS, STAR_FLAG, CLEAR4_FLAG } from './temple.js?v=5d42602cea10';
+import { buildTempleMaps, TEMPLE_MAPS, STAR_FLAG, CLEAR4_FLAG } from './temple.js?v=1d8ae90d6d27';
 
 const HAM = SOUTH_PLACES.hamil;
 const H = (x, y) => [HAM.x + x, HAM.y + y];
@@ -166,7 +166,7 @@ const SOUTH_NPCS = [
   npc('c4_s_armor', '防具屋のおねえさん', S(46, 4), 'desert_f2', 'c4_shop_safara_armor', { dir: 'down' }),
   // 水の神殿（守り星の 台座は からっぽ）
   npc('c4_s_apprentice', 'みこ見習いのリタ', S(8, 24), 'w_priestess', 'c4_s_apprentice', { dir: 'left' }),
-  npc('c4_s_pray', 'いのる女の人', S(5, 19), 'desert_f2', 'c4_s_pray', { dir: 'down' }),
+  npc('c4_s_pray', '祈る女の人', S(5, 19), 'desert_f2', 'c4_s_pray', { dir: 'down' }),
   // Step 7: 第4章クリアの あとは、水のみこミラが 水の神殿に もどり、台座に 水の守り星が かがやく
   npc('mira_temple', '水のみこミラ', S(5, 22), 'mira', 'c4_mira_temple', { dir: 'down', show: { all: [CLEAR4_FLAG] } }),
   npc('water_star_altar', '水の守り星', S(6, 24), 'water_star', 'c4_s_pedestal', { dir: 'down', solid: false, show: { all: [CLEAR4_FLAG] } }),

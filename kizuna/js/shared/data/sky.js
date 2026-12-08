@@ -2,11 +2,11 @@
 // ・風の大鳥フウラ: カモメ港の 風のさいだんで「風の笛」を もらうと、フィールドで 呼べる（world/travel.js）
 // ・ルーラ: 魔法使い・賢者が 覚える。行った ことの ある 町へ 仲間と いっしょに 飛ぶ（洞窟や 塔の 中では 使えない）
 // ・第3章: シロガネ地方（北）へも 飛べる。星の竜アステルが 目覚めると（c3_dragon）竜に のって もっと はやく 飛べる
-import { OW_W, OW_H } from '../maps/overworld.js?v=5d42602cea10';
-import { SEA_W, SEA_H, PORT, SEA_POS } from '../maps/sea.js?v=5d42602cea10';
-import { NORTH_W, NORTH_H, NORTH_LANDING, NORTH_ARRIVE } from '../maps/north.js?v=5d42602cea10';
-import { SOUTH_W, SOUTH_H, SOUTH_LANDING, SOUTH_ARRIVE, SOUTH_SKY_ZAID } from '../maps/south.js?v=5d42602cea10';
-import { KUMOI_W, KUMOI_H, KUMOI_SKY, KUMOI_SKY2, KUMOI_ARRIVE } from '../maps/kumoi.js?v=5d42602cea10';
+import { OW_W, OW_H } from '../maps/overworld.js?v=1d8ae90d6d27';
+import { SEA_W, SEA_H, PORT, SEA_POS } from '../maps/sea.js?v=1d8ae90d6d27';
+import { NORTH_W, NORTH_H, NORTH_LANDING, NORTH_ARRIVE } from '../maps/north.js?v=1d8ae90d6d27';
+import { SOUTH_W, SOUTH_H, SOUTH_LANDING, SOUTH_ARRIVE, SOUTH_SKY_ZAID } from '../maps/south.js?v=1d8ae90d6d27';
+import { KUMOI_W, KUMOI_H, KUMOI_SKY, KUMOI_SKY2, KUMOI_ARRIVE } from '../maps/kumoi.js?v=1d8ae90d6d27';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -52,8 +52,8 @@ export const SKY_ITEMS = {
     desc: 'ハネビトの子ピピが、ノクトにあてて書いた手紙。大きな字で、一生懸命に書いてある。ノクトに会ったら、わたしてあげよう。',
   },
   yukina_song: {
-    name: 'いのりの歌', type: 'key',
-    desc: '竜のみこユキナに教わった、古いいのりの歌。闇に閉ざされたとびらも、この歌を聞けば、心を開くという。',
+    name: '祈りの歌', type: 'key',
+    desc: '竜のみこユキナに教わった、古い祈りの歌。闇に閉ざされたとびらも、この歌を聞けば、心を開くという。',
   },
   hoshifuru_stone: {
     name: '星の石のかけら', type: 'key',

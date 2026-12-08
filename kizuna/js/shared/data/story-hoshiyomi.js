@@ -8,15 +8,15 @@
 // ・6階の ノクトの 影（きまった 戦い nocto_shadow。B）→ c5_nshadow → 水しょうの 前に もどると 本物の ノクト（c5_nocto。「第5章の続きはアップデートで！」）
 // ・思い出の かけらを 6つ 全部 拾っていると、ノクトの 影の さいごの 場面と、ノクトの ことばが かわる（第6幕でも MEMORY_SHARD_FLAGS を 使う）
 // 里の まわりと 迷宮の 魔物・きまった 戦い nocto_shadow・里の 店の 品・迷宮の 宝箱の 品は B（戦い・品）が 作る（plan-ch5.md の 14）
-import { K5, KUMOI_POS, KUMOI_ROADS, KUMOI_VANES } from '../maps/kumoi.js?v=5d42602cea10';
+import { K5, KUMOI_POS, KUMOI_ROADS, KUMOI_VANES } from '../maps/kumoi.js?v=1d8ae90d6d27';
 import {
   K6, HOSHIYOMI_POS, PRACTICE_ORDER, PRACTICE_FLAGS, PRACTICE_DONE, PRACTICE_PRIZE,
-} from '../maps/hoshiyomi.js?v=5d42602cea10';
+} from '../maps/hoshiyomi.js?v=1d8ae90d6d27';
 import {
   MEMORY_FLOORS, MEMORY_POS, MEMORY_REST, MEMORY_BOSS, MF, LAMP, MSHARD, MEMORY_SHARD_FLAGS, memoryShardCount, memoryShardsAll,
   memoryMapId, memoryArrive,
-} from '../maps/memory.js?v=5d42602cea10';
-import { innSteps } from './inn.js?v=5d42602cea10';
+} from '../maps/memory.js?v=1d8ae90d6d27';
+import { innSteps } from './inn.js?v=1d8ae90d6d27';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -175,7 +175,7 @@ function noctoScene() {
     ...N('…気がつくと、星読みの水晶の前に、もどっていた。'),
     ['actor', 'nocto_real', { sprite: 'nocto', x: C.x, y: C.y + 3, dir: 'up' }],
     ['sfx', 'dark'],
-    ...N('家の入口に、だれかが立っている…。', 'フードを外した、黒いかみの少年――。'),
+    ...N('家の入口に、だれかが立っている…。', 'フードを外した、黒い髪の少年――。'),
     ...S('ノクト', '…見たのか、ぼくの思い出を。'),
     ['if', all, [
       ...S('ノクト', '…ぼくの思い出を、全部…？'),
@@ -245,7 +245,7 @@ const MEM = {
     ...N('星祭りの夜の広場…。\n守り星の石の前に、小さな子どもたちが、ならんでいる。'),
     ...N('紋章のぎしきだ。\n一人ずつ、手の甲の紋章を、石にかざしていく。'),
     ...N('{name}の紋章が、優しく光った。\n大人たちが、手をたたいている…。'),
-    ...N('つぎは、黒いかみの、小さな男の子。', '……紋章は、光らなかった。'),
+    ...N('つぎは、黒い髪の、小さな男の子。', '……紋章は、光らなかった。'),
     ...S('村の大人', '…光らない…？\n同じ夜に生まれた子なのに…。', '選ばれなかった子じゃ…。'),
     ...S('小さなノクト', '…どうして…。', '…どうして、ぼくだけ…。'),
     ...N('（しずみゆく島の、守り星のかけらで見た思い出と、同じだ…）'),
@@ -391,7 +391,7 @@ export const HOSHIYOMI_SCRIPTS = {
     ? S('星読みの弟子', 'このところ、里の周りに、黒い服の男たちがうろついているんです。', '…だれかを、探しているようでした。\nお気をつけて。')
     : S('星読みの弟子', 'カナタさまの家は、里のおく。北の大きな家です。')),
   c5_y_old: (x) => (x.flag(K6.nocto)
-    ? S('星読みのおばあさん', 'カナタさまの家から、黒いかみの子が出ていくのを見たよ…。', 'さびしそうな目をした子だったねえ。')
+    ? S('星読みのおばあさん', 'カナタさまの家から、黒い髪の子が出ていくのを見たよ…。', 'さびしそうな目をした子だったねえ。')
     : S('星読みのおばあさん', 'この里ではね、生まれた子の星を読むのが、習わしなんじゃよ。', '星は、その子の明日を、そっと教えてくれるのさ。')),
   c5_y_man: () => S('星見の男', '星は、うそをつかない。', 'まちがえるのは、いつも、読む者の方なのさ。'),
   c5_y_woman: (x) => (x.flag(K6.grandma)

@@ -15,54 +15,54 @@
 // 職業レベルは「たたかいに かった かず」で あがる（けいけんちとは べつ）。
 // 1回の こうどうで おわって しまう（ワンパンチの）たたかいは、しゅぎょうが はんぶんしか すすまない。
 
-import { applyField27Learn } from './abilities-field27.js?v=5d42602cea10';
-import { JOB_TAGS } from './job-tags.js?v=5d42602cea10';
+import { applyField27Learn } from './abilities-field27.js?v=1d8ae90d6d27';
+import { JOB_TAGS } from './job-tags.js?v=1d8ae90d6d27';
 // 第51回 W: 気象予報士 → お天気キャスター → 天候をあやつる者（jobs-weather.js）
-import { WEATHER_JOBS } from './jobs-weather.js?v=5d42602cea10';
+import { WEATHER_JOBS } from './jobs-weather.js?v=1d8ae90d6d27';
 // 第51回 C3: 幻の職業（宇宙一のおかん・はかいと創造の神・夢のスタジアム鉄道・天候の神。jobs-phantom-c.js）
-import { PHANTOM_JOBS_C, PHANTOM_HINTS_C } from './jobs-phantom-c.js?v=5d42602cea10';
+import { PHANTOM_JOBS_C, PHANTOM_HINTS_C } from './jobs-phantom-c.js?v=1d8ae90d6d27';
 // 第51回 C1: 幻の職業（海賊王・伝説の超勇者・日の火影・天才しせつ管理者AI）
-import { PHANTOM_JOBS_A } from './jobs-phantom-a.js?v=5d42602cea10';
+import { PHANTOM_JOBS_A } from './jobs-phantom-a.js?v=1d8ae90d6d27';
 // 第51回 C2: 幻の職業（名探てい王・銀河の女王・大魔導王・天下むそうの剣聖）
-import { PHANTOM_JOBS_B } from './jobs-phantom-b.js?v=5d42602cea10';
+import { PHANTOM_JOBS_B } from './jobs-phantom-b.js?v=1d8ae90d6d27';
 // 第66回: 伝説の職業（A〜D班。docs/plan-r66-legend.md）
-import { LEGEND_R66A_JOBS, LEGEND_R66A_ORDER } from './jobs-legend-r66a.js?v=5d42602cea10';
-import { LEGEND_R66A_HINTS } from './jobs-legend-r66a.js?v=5d42602cea10';
-import { LEGEND_R66B_JOBS, LEGEND_R66B_ORDER } from './jobs-legend-r66b.js?v=5d42602cea10';
-import { LEGEND_R66C_JOBS, LEGEND_R66C_ORDER } from './jobs-legend-r66c.js?v=5d42602cea10';
-import { LEGEND_R66D_JOBS, LEGEND_R66D_ORDER } from './jobs-legend-r66d.js?v=5d42602cea10';
-import { JOBS_R66E1, SUPER_R66E1_ORDER, LEGEND_R66E1_ORDER } from './jobs-r66e1.js?v=5d42602cea10';
-import { JOBS_R66E2, SUPER_R66E2_ORDER, LEGEND_R66E2_ORDER } from './jobs-r66e2.js?v=5d42602cea10';
+import { LEGEND_R66A_JOBS, LEGEND_R66A_ORDER } from './jobs-legend-r66a.js?v=1d8ae90d6d27';
+import { LEGEND_R66A_HINTS } from './jobs-legend-r66a.js?v=1d8ae90d6d27';
+import { LEGEND_R66B_JOBS, LEGEND_R66B_ORDER } from './jobs-legend-r66b.js?v=1d8ae90d6d27';
+import { LEGEND_R66C_JOBS, LEGEND_R66C_ORDER } from './jobs-legend-r66c.js?v=1d8ae90d6d27';
+import { LEGEND_R66D_JOBS, LEGEND_R66D_ORDER } from './jobs-legend-r66d.js?v=1d8ae90d6d27';
+import { JOBS_R66E1, SUPER_R66E1_ORDER, LEGEND_R66E1_ORDER } from './jobs-r66e1.js?v=1d8ae90d6d27';
+import { JOBS_R66E2, SUPER_R66E2_ORDER, LEGEND_R66E2_ORDER } from './jobs-r66e2.js?v=1d8ae90d6d27';
 // 第66回 B班: 伝説の職業の 神殿の うわさ（jobs-legend-r66b.js）
-import { LEGEND_R66B_HINTS } from './jobs-legend-r66b.js?v=5d42602cea10';
+import { LEGEND_R66B_HINTS } from './jobs-legend-r66b.js?v=1d8ae90d6d27';
 // 第66回 C班の 伝説の職業の 神殿の うわさ
-import { LEGEND_R66C_HINTS } from './jobs-legend-r66c.js?v=5d42602cea10';
-import { LEGEND_R66D_HINTS } from './jobs-legend-r66d.js?v=5d42602cea10';
+import { LEGEND_R66C_HINTS } from './jobs-legend-r66c.js?v=1d8ae90d6d27';
+import { LEGEND_R66D_HINTS } from './jobs-legend-r66d.js?v=1d8ae90d6d27';
 // 第66回 E1班の 神殿の うわさ（jobs-r66e1.js）
-import { HINTS_R66E1 } from './jobs-r66e1.js?v=5d42602cea10';
-import { HINTS_R66E2 } from './jobs-r66e2.js?v=5d42602cea10';
+import { HINTS_R66E1 } from './jobs-r66e1.js?v=1d8ae90d6d27';
+import { HINTS_R66E2 } from './jobs-r66e2.js?v=1d8ae90d6d27';
 // 第82回 A: 犬夜叉の 系統（半ようの少年 → 鉄さいがの使い手 → 犬夜しゃ → ばくりゅうはの大よう。jobs-r82a.js）
-import { JOBS_R82A, BASE_R82A_ORDER, ADV_R82A_ORDER, SUPER_R82A_ORDER, LEGEND_R82A_ORDER, HINTS_R82A } from './jobs-r82a.js?v=5d42602cea10';
+import { JOBS_R82A, BASE_R82A_ORDER, ADV_R82A_ORDER, SUPER_R82A_ORDER, LEGEND_R82A_ORDER, HINTS_R82A } from './jobs-r82a.js?v=1d8ae90d6d27';
 // 第82回 B班: YAIBA の 系統（サムライ小ぞう → 雷神けんの剣士 → ヤイバ → 竜神けんのサムライ。jobs-r82b.js）
-import { JOBS_R82B, R82B_ORDERS, HINTS_R82B } from './jobs-r82b.js?v=5d42602cea10';
+import { JOBS_R82B, R82B_ORDERS, HINTS_R82B } from './jobs-r82b.js?v=1d8ae90d6d27';
 // 第83回 B班: ぬ〜べ〜の 系統（小学校の先生 → れい能力教師ぬ〜べ〜 → おにの手のじごく先生。jobs-r83b.js）
-import { JOBS_R83B, R83B_ORDERS, HINTS_R83B } from './jobs-r83b.js?v=5d42602cea10';
+import { JOBS_R83B, R83B_ORDERS, HINTS_R83B } from './jobs-r83b.js?v=1d8ae90d6d27';
 // 第83回 A班: 封神演義の 系統（つりをする道士 → せん人界の道士 → 太公望 → ほう神の大軍師。jobs-r83a.js）
-import { JOBS_R83A, R83A_ORDERS, HINTS_R83A } from './jobs-r83a.js?v=5d42602cea10';
+import { JOBS_R83A, R83A_ORDERS, HINTS_R83A } from './jobs-r83a.js?v=1d8ae90d6d27';
 // 第84回 B班: らんま1/2 の 系統（無差別格闘流の門下生 → 早おとめ乱馬 → 飛竜しょう天はの達人。jobs-r84b.js）
-import { JOBS_R84B, R84B_ORDERS, HINTS_R84B } from './jobs-r84b.js?v=5d42602cea10';
+import { JOBS_R84B, R84B_ORDERS, HINTS_R84B } from './jobs-r84b.js?v=1d8ae90d6d27';
 // 第84回 A班: 幽☆遊☆白書の 系統（ふりょう → れい界探てい → うら飯ゆう助 → 魔界の王の子。jobs-r84a.js）
-import { JOBS_R84A, R84A_ORDERS, HINTS_R84A } from './jobs-r84a.js?v=5d42602cea10';
+import { JOBS_R84A, R84A_ORDERS, HINTS_R84A } from './jobs-r84a.js?v=1d8ae90d6d27';
 // 第85回 B班: 烈火の炎の 系統（忍者 → 炎術士 → 八竜の炎術士・烈火。jobs-r85b.js）
-import { JOBS_R85B, R85B_ORDERS, HINTS_R85B } from './jobs-r85b.js?v=5d42602cea10';
+import { JOBS_R85B, R85B_ORDERS, HINTS_R85B } from './jobs-r85b.js?v=1d8ae90d6d27';
 // 第85回 A班: スレイヤーズの 系統（大食いの旅の魔道士 → 天才美少女魔道士リナ → ドラまた。jobs-r85a.js）
-import { JOBS_R85A, R85A_ORDERS, HINTS_R85A } from './jobs-r85a.js?v=5d42602cea10';
+import { JOBS_R85A, R85A_ORDERS, HINTS_R85A } from './jobs-r85a.js?v=1d8ae90d6d27';
 // 第86回 B班: 幻の職業「天下一の格闘王」「混とんの大軍師」（jobs-r86b.js）
-import { JOBS_R86B, R86B_JOBS, HINTS_R86B } from './jobs-r86b.js?v=5d42602cea10';
+import { JOBS_R86B, R86B_JOBS, HINTS_R86B } from './jobs-r86b.js?v=1d8ae90d6d27';
 // 第86回 A班: 幻の職業 人とようかいのかけ橋・竜神の剣士（jobs-r86a.js）
-import { JOBS_R86A, R86A_PHANTOM, HINTS_R86A } from './jobs-r86a.js?v=5d42602cea10';
+import { JOBS_R86A, R86A_PHANTOM, HINTS_R86A } from './jobs-r86a.js?v=1d8ae90d6d27';
 // 第98回: きずなの職業（1つ 1ファイル。一覧は kizuna.js。docs/plan-kizuna-jobs.md）
-import { KIZUNA, KIZUNA_IDS, kizunaMap } from './kizuna.js?v=5d42602cea10';
+import { KIZUNA, KIZUNA_IDS, kizunaMap } from './kizuna.js?v=1d8ae90d6d27';
 export const JOB_MAX_LEVEL = 10;
 // ワンパンチで おわった（なかまの 1回めの こうどうで かった）たたかいの しゅぎょうの わりあい。ほかの たたかいは まるごと 1回ぶん
 export const JOB_EASY_RATE = 0.5;
@@ -678,7 +678,7 @@ export const JOBS = {
   },
   super_saiyan: {
     id: 'super_saiyan', name: 'スーパーサイヤ人', kana: 'すーぱーさいやじん', short: 'SS', tier: 1, req: ['saiyan'], family: 'phys', color: '#e8c020',
-    desc: 'サイヤ人がいかりで目覚めた、金色の姿。かみがさか立ち、力も速さもはね上がる。',
+    desc: 'サイヤ人がいかりで目覚めた、金色の姿。髪がさか立ち、力も速さもはね上がる。',
     mods: { hp: 1.3, mp: 0.9, str: 1.45, def: 1.15, agi: 1.35, mag: 0.55, heal: 0.55 },
     weapons: ['claw', 'none'], shield: false, armor: ['gi', 'cloth'], helm: false,
     perLv: { str: 1, agi: 0.5 },
@@ -694,7 +694,7 @@ export const JOBS = {
   },
   ss3: {
     id: 'ss3', name: 'スーパーサイヤ人3', kana: 'すーぱーさいやじんすりー', short: 'SS3', tier: 3, req: ['ss2'], reqSuper: 1, family: 'phys', color: '#f8e060',
-    desc: '長い金色のかみの、最後の姿。スーパーサイヤ人2と、ほかの超級職を1つきわめた者だけがなれる。元気玉や竜拳で、どんな敵も打ちたおす。',
+    desc: '長い金色の髪の、最後の姿。スーパーサイヤ人2と、ほかの超級職を1つきわめた者だけがなれる。元気玉や竜拳で、どんな敵も打ちたおす。',
     mods: { hp: 1.6, mp: 1.0, str: 1.85, def: 1.4, agi: 1.7, mag: 0.95, heal: 0.8 },
     weapons: ['claw', 'none'], shield: false, armor: ['gi', 'cloth'], helm: false,
     perLv: { str: 1.5, agi: 1, hp: 1 },
@@ -1184,9 +1184,9 @@ export const JOBS = {
   },
   sailor_moon: {
     id: 'sailor_moon', name: 'セーラームーン', kana: 'せーらーむーん', short: 'ムーン', tier: 2, req: ['sailor_soldier'], family: 'magic', color: '#ff7ab8',
-    desc: 'お団子頭の、月のプリンセス。月の光の必殺技で敵を倒し、銀水晶のいのりで仲間を生き返らせる。',
+    desc: 'お団子頭の、月のプリンセス。月の光の必殺技で敵を倒し、銀水晶の祈りで仲間を生き返らせる。',
     masc: {
-      name: 'タキシード仮面', short: 'タキシード', kana: 'たきしーどかめん', desc: 'シルクハットに白い仮面の、月夜のしんし。バラとステッキの必殺技で敵を倒し、銀水晶のいのりで仲間を生き返らせる。',
+      name: 'タキシード仮面', short: 'タキシード', kana: 'たきしーどかめん', desc: 'シルクハットに白い仮面の、月夜のしんし。バラとステッキの必殺技で敵を倒し、銀水晶の祈りで仲間を生き返らせる。',
       hint: '仮面のしんしを極めると、月夜に現れる、あのなぞの仮面の男になれるらしい…',
     },
     mods: { hp: 1.25, mp: 1.45, str: 1.0, def: 1.05, agi: 1.45, mag: 1.4, heal: 1.4 },
@@ -1531,7 +1531,7 @@ export const JOB_HINTS = {
   ss2: 'スーパーサイヤ人を極めると、稲妻をまとった、さらに上の姿になれるらしい…',
   ryonetsu: '設備屋を極めると、空調と省エネのプロフェッショナル集団の一員になれるらしい…',
   rubber: '海賊を極めた者が、不思議な実を食べると、体がゴムのように伸びるらしい…',
-  ss3: 'スーパーサイヤ人2と、ほかの超級職を1つきわめた者は、長い金色のかみの姿になれるらしい…',
+  ss3: 'スーパーサイヤ人2と、ほかの超級職を1つきわめた者は、長い金色の髪の姿になれるらしい…',
   nika: 'ゴム人間と、ほかの超級職を1つきわめた者には、太陽の神の力が目覚めるらしい…',
   maou: '勇者とダ天使、光と闇の両方を極めた者は、全ての魔物の王になるらしい…',
   black_star: '社畜を極めた者は、休みの日も会社にいる、伝説の社員になれるらしい…',
@@ -1566,7 +1566,7 @@ export const JOB_HINTS = {
   mario: 'おてんば姫を極めた女の人は、キノコの国をおさめるおひめさまになれるらしい…',
   // 第51回: 幻の職業（きわめておく 職業を 1つでも はじめた 人に、名前を ださずに。数は 言わない。data/phantom.js の phantomRumors）
   pirate_king: 'ゴムの体で海をかけた者が、海賊の道も極めて、ゴムゴムの技を何百回も使うと、海の王になれるらしい…',
-  super_hero: 'ロトの勇者が、金色のかみの戦士の力も極めて、雷の呪文とかめはめ波をうちつづけると、伝説を越える勇者になれるらしい…',
+  super_hero: 'ロトの勇者が、金色の髪の戦士の力も極めて、雷の呪文とかめはめ波をうちつづけると、伝説を越える勇者になれるらしい…',
   sun_hokage: '日の呼吸と火影、2つの道を極めて、ヒノカミ神楽と忍術を磨きつづけた者は、日の光をまとう火影になれるらしい…',
   facility_ai: '建物を見守る天才が、ものを作る力も極めて、仲間を何度も助けつづけると、建物の全てを動かす頭脳になれるらしい…',
   detective_king: '名探偵とおしりたんてい、2つの探偵の道を極めて、推理を重ねた者は、探偵の王になれるらしい…',

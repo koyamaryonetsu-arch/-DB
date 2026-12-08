@@ -20,8 +20,8 @@ export const CH6_SIDE_ITEMS = {
     desc: '千年前のホシフルの里の子どもが埋めた、わらのお守り。千年分の星の力がたまっている。だれでも装備でき、HPと守りが上がる。',
   },
   c6s_star_hairpin: {
-    ...ACC, name: '星読みのかみかざり', bonus: { hp: 30, mag: 20, heal: 20, agi: 10 }, resist: { confuse: 0.6, light: 0.8 },
-    desc: '星読みの社の見習いが埋めた、星の形のかみかざり。千年たっても、ほのかに光っている。呪文と回復の力が上がる。',
+    ...ACC, name: '星読みの髪飾り', bonus: { hp: 30, mag: 20, heal: 20, agi: 10 }, resist: { confuse: 0.6, light: 0.8 },
+    desc: '星読みの社の見習いが埋めた、星の形の髪飾り。千年たっても、ほのかに光っている。呪文と回復の力が上がる。',
   },
   c6s_locket: {
     ...ACC, name: '時を越えたロケット', bonus: { hp: 56, str: 14, def: 14, mag: 14, agi: 14, heal: 14 }, resist: { dark: 0.8, blind: 0.7 },

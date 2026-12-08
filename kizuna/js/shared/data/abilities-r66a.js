@@ -28,7 +28,7 @@ export const R66A_ABILITIES = {
   gg_megumi: {
     name: '神のめぐみ', kana: 'かみのめぐみ', kind: 'spell', job: 'guard_god', mp: 22, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [150, 180], thr: 70 }, { type: 'regen', base: [18, 24], thr: 40, dur: 24 }] },
-    desc: '優しい光が、空からふりそそぐ。仲間全員のHPを回復して、しばらく少しずつ回復もする。', cast: '{a}はいのった。空から、優しい光が降り注ぐ！', anim: 'heal2',
+    desc: '優しい光が、空からふりそそぐ。仲間全員のHPを回復して、しばらく少しずつ回復もする。', cast: '{a}は祈った。空から、優しい光が降り注ぐ！', anim: 'heal2',
   },
   gg_hikari: {
     name: '光のとりで', kana: 'ひかりのとりで', kind: 'spell', job: 'guard_god', mp: 20, target: 'allies', role: 'sup',
@@ -36,9 +36,9 @@ export const R66A_ABILITIES = {
     desc: '光のかべで、仲間をすっぽりつつむ。仲間全員の守備力が上がり、悪いじょうたいも治す。', cast: '{a}の周りに、光のとりでがそびえ立った！', anim: 'holy',
   },
   gg_inochi: {
-    name: '命のいのり', kana: 'いのちのいのり', kind: 'spell', job: 'guard_god', mp: 30, target: 'deadAllies',
+    name: '命の祈り', kana: 'いのちのいのり', kind: 'spell', job: 'guard_god', mp: 30, target: 'deadAllies',
     effect: { type: 'revive', hpRatio: 0.6 },
-    desc: '守りの神のいのりで、倒れた仲間全員を生き返らせる。', cast: '{a}は、倒れた仲間のためにいのった！', anim: 'revive',
+    desc: '守りの神の祈りで、倒れた仲間全員を生き返らせる。', cast: '{a}は、倒れた仲間のために祈った！', anim: 'revive',
   },
   gg_ten: {
     name: '天のさばきの光', kana: 'てんのさばきのひかり', kind: 'spell', job: 'guard_god', mp: 24, target: 'enemies',

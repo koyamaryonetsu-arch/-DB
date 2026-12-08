@@ -11,11 +11,11 @@
 import {
   TEMPLE_LEVERS, WATER_FLAGS, waterLevel, waterFlagsFor, MIRROR_FLAG, KNIGHTS_FLAG, UTSUSHIMI_FLAG, SPRING_FLAG, GUARDS_FLAG,
   MORGANA_FLAG, STAR_FLAG, CLEAR4_FLAG, TEMPLE_FLAG, DOME_POS, B1_POS, B2_POS, B3_POS, HALL_POS,
-} from '../maps/temple.js?v=5d42602cea10';
-import { SANDSEA_POS, DUNA_POS, SARA2_FLAG } from '../maps/duna.js?v=5d42602cea10';
-import { SOUTH_PLACES, SAFARA_POS } from '../maps/south.js?v=5d42602cea10';
-import { NPC_SUPPORTS } from './shops.js?v=5d42602cea10';
-import { CH4_GUESTS } from './items-ch4.js?v=5d42602cea10';
+} from '../maps/temple.js?v=1d8ae90d6d27';
+import { SANDSEA_POS, DUNA_POS, SARA2_FLAG } from '../maps/duna.js?v=1d8ae90d6d27';
+import { SOUTH_PLACES, SAFARA_POS } from '../maps/south.js?v=1d8ae90d6d27';
+import { NPC_SUPPORTS } from './shops.js?v=1d8ae90d6d27';
+import { CH4_GUESTS } from './items-ch4.js?v=1d8ae90d6d27';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -177,10 +177,10 @@ export const PRAYER_SONG = [
   ...N('ミラの「水の守りの歌」が、神殿じゅうにひびきわたった！', 'みんなのHPとMPが、すっかり回復した！\n水の守りの力が、みんなの体を包み込んでいる…！'),
 ];
 export const PRAYER_PLAIN = [
-  ...N('そのとき――上の階から、いのりの声がひびいてきた…！'),
+  ...N('そのとき――上の階から、祈りの声がひびいてきた…！'),
   ...S('ミラの声', 'サラ…紋章の子らよ…。\n水の守り星よ、どうか、この子たちに力を…！'),
   ['sfx', 'heal'], ['flash'], ['heal'],
-  ...N('ミラのいのりが、みんなをつつみこんだ…！', 'みんなのHPとMPが、すっかり回復した！'),
+  ...N('ミラの祈りが、みんなを包み込んだ…！', 'みんなのHPとMPが、すっかり回復した！'),
 ];
 // モルガナの さいごの ことば（第5章の「えらばれなかった 紋章の子」を においわせる。17 で 決めた 文）
 export const MORGANA_LAST = ['…四ツ影は、もう1人だけ。\nでも、最後の1人は、わたくしたちとは、ちがう…。', 'あの子は、あなたたちと同じ…紋章を…'];
@@ -199,7 +199,7 @@ function morganaEvent() {
     ...S('水鏡の魔人モルガナ', 'この国の水と、水の守り星の力で、\n世界の全てをうつす、大きな水鏡を作っているの。',
       'この鏡が、全てをうつしたとき…\n「あのお方」を、よびもどせる。'),
     ...S('サラ', '母さんを…水のみこのミラを、返して！'),
-    ...S('水鏡の魔人モルガナ', 'あのみこなら、上のろうで、いのっているわ。\n水の守り星を、守ろうとしてね…。', 'あなたたちも、水鏡の中で、静かにねむりなさい。'),
+    ...S('水鏡の魔人モルガナ', 'あのみこなら、上のろうで、祈っているわ。\n水の守り星を、守ろうとしてね…。', 'あなたたちも、水鏡の中で、静かにねむりなさい。'),
     ['showMon', 'morgana'],
     ['sfx', 'dark'], ['flash'],
     ['showMon', null],
@@ -406,7 +406,7 @@ export const TEMPLE_SCRIPTS = {
       ...S('サラ', 'ここは、あたしたち一族のほこら。\n昔から、神殿を守る海賊が、ここで体を休めてきたんだって。'),
       ['flag', 'c4_shrine_seen'],
     ], []],
-    ['choice', 'ほこらでいのる？', ['いのる', 'やめる'], [
+    ['choice', 'ほこらで祈る？', ['祈る', 'やめる'], [
       [['fade', 'out'], ['sfx', 'heal'], ['heal'], ['wait', 700], ['fade', 'in'],
         ...N('青い火が、ふわりと大きくなった…。\nみんなのHPとMPが、すっかり回復した！'), ['church']],
       [],
@@ -543,7 +543,7 @@ export const TEMPLE_SCRIPTS = {
       ...S('サラ', '母さん…！よかった…生きてた…！'),
       ...S('水のみこミラ', '紋章の子らよ…。むすめを、ここまで…ありがとう。'),
       ...S('水のみこミラ', 'モルガナは、この下。\n水の守り星で、大きな鏡を作っているわ。'),
-      ...S('水のみこミラ', 'このろうは、モルガナの力で閉ざされているの。\nわたしは、ここから出られない…。', 'でも、ここからでも、いのりは届けられる。\nあなたたちが戦う時、わたしも、一緒にいのります。'),
+      ...S('水のみこミラ', 'このろうは、モルガナの力で閉ざされているの。\nわたしは、ここから出られない…。', 'でも、ここからでも、祈りは届けられる。\nあなたたちが戦う時、わたしも、一緒に祈ります。'),
       ...S('サラ', '…うん。待ってて、母さん。\nモルガナをやっつけて、すぐに迎えに来るから！'),
       ...N('（ろうの番人が倒れて、下へ続く水のまくが消えた！）'),
       ['look'],
@@ -552,7 +552,7 @@ export const TEMPLE_SCRIPTS = {
     ];
   },
   c4_mira_prison: (x) => (x.flag(GUARDS_FLAG)
-    ? S('水のみこミラ', 'モルガナは、この下の水鏡の広間…。', 'モルガナが水をまとっている時は、雷で、その水をはがせるはず…。\n同じ呪文ばかりつづけると、鏡に跳ね返されるわ。', 'あなたたちが戦う時、わたしも、いのりを届けます。')
+    ? S('水のみこミラ', 'モルガナは、この下の水鏡の広間…。', 'モルガナが水をまとっている時は、雷で、その水をはがせるはず…。\n同じ呪文ばかりつづけると、鏡に跳ね返されるわ。', 'あなたたちが戦う時、わたしも、祈りを届けます。')
     : N('水の柱の中で、青いころもの女の人が、目を閉じている…。')),
   c4_prison_curtain: () => N('水のまくが、行く手をふさいでいる…。', '（ろうの番人の力で、閉ざされているようだ）'),
   c4_prison_empty: () => N('空っぽの、水の柱のろうだ…。'),

@@ -368,9 +368,9 @@ export const JOB3_ABILITIES = {
     desc: 'ロトのしるしがかがやく。仲間全員の攻撃力・守備力・素早さが上がり、悪いじょうたいも治る。', cast: 'ロトのしるしが、まぶしくかがやいた！', anim: 'holy',
   },
   lt_inori: {
-    name: 'ロトのいのり', kana: 'ろとのいのり', kind: 'spell', job: 'loto_hero', mp: 24, target: 'allies', field: true,
+    name: 'ロトの祈り', kana: 'ろとのいのり', kind: 'spell', job: 'loto_hero', mp: 24, target: 'allies', field: true,
     effect: { type: 'heal', base: [175, 215], thr: 80 },
-    desc: '仲間全員のHPを、大きく回復する。', cast: '{a}はロトのいのりをささげた！', anim: 'heal2',
+    desc: '仲間全員のHPを、大きく回復する。', cast: '{a}はロトの祈りをささげた！', anim: 'heal2',
   },
   lt_gigacross: {
     name: 'ギガクロスブレイク', kana: 'ぎがくろすぶれいく', kind: 'skill', job: 'loto_hero', mp: 24, target: 'enemies',

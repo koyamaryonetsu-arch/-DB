@@ -8,28 +8,28 @@
 //   → 時のいせき（今）・時の神殿（千年前）の 7階（c6_ruin）→ 番人の 間で ゼンマイの 番兵 ギアドン（geardon。c6_gear）
 //   → 泉の里の 時が 動き出す・勇者の像が 今に もどる → 「第6章の続きはアップデートで！」（c6_flow。ミナモは はなれる）
 // 魔物・きまった 戦い（sand_clock・geardon）・品・ミナモの 強さは B（戦い・品）が 作る（plan-ch6.md の 9）
-import { MAPS } from '../maps/index.js?v=5d42602cea10';
-import { PLACES } from '../maps/overworld.js?v=5d42602cea10';
+import { MAPS } from '../maps/index.js?v=1d8ae90d6d27';
+import { PLACES } from '../maps/overworld.js?v=1d8ae90d6d27';
 import {
   C6, HOSHIYO_FLAG, DEW_FLAG, PLANT_FLAG, END_A6, CHIEF_FLAG, PAST_ID, PAST_POS, SPRING, HAMLET,
-} from '../maps/past.js?v=5d42602cea10';
-import { SHRINE_POS, SF, SAND_FLAG, shrineArrive, shrineMapId } from '../maps/toki-shrine.js?v=5d42602cea10';
+} from '../maps/past.js?v=1d8ae90d6d27';
+import { SHRINE_POS, SF, SAND_FLAG, shrineArrive, shrineMapId } from '../maps/toki-shrine.js?v=1d8ae90d6d27';
 import {
   RUIN_POS, RUIN_OBJS, RF, LEVER_FLAG, OPEN7, BOSS_SEEN, objIndex, objOn, ruinMapId, RUIN_BOSS_ID, RUIN_FLOORS, RUIN_REST,
-} from '../maps/toki-ruin.js?v=5d42602cea10';
-import { flipSand, shiftSteps } from '../world/time-glass.js?v=5d42602cea10';
-import { isNightFor, advanceClock } from '../world/clock.js?v=5d42602cea10';
-import { unstickAll } from '../world/hazards.js?v=5d42602cea10';
-import { partyOf } from '../world/party.js?v=5d42602cea10';
-import { TOP_OBJ } from './story-castle-top.js?v=5d42602cea10';
+} from '../maps/toki-ruin.js?v=1d8ae90d6d27';
+import { flipSand, shiftSteps } from '../world/time-glass.js?v=1d8ae90d6d27';
+import { isNightFor, advanceClock } from '../world/clock.js?v=1d8ae90d6d27';
+import { unstickAll } from '../world/hazards.js?v=1d8ae90d6d27';
+import { partyOf } from '../world/party.js?v=1d8ae90d6d27';
+import { TOP_OBJ } from './story-castle-top.js?v=1d8ae90d6d27';
 // 第6章 Step 3・4（story-ch6b.js）: 星読みの社・星めぐりの古道・ペンデュラ・今の カナタ（ここで まぜる）
 import {
   CH6B_STEPS, C6B_OBJ, CH6B_OBJECTIVE_TARGETS, CH6B_OBJECTIVE_TALK, CH6B_PROGRESS, applyCh6b, elderCh6b, ch6StaleObjective,
-} from './story-ch6b.js?v=5d42602cea10';
+} from './story-ch6b.js?v=1d8ae90d6d27';
 // 第6章 Step 5（story-ch6c.js）: 北の山の 止まった時計塔・リオン・カリヨン（ここで まぜる）
-import { CH6C_STEPS, CH6C_OBJECTIVE_TARGETS, CH6C_OBJECTIVE_TALK, CH6C_PROGRESS, applyCh6c } from './story-ch6c.js?v=5d42602cea10';
+import { CH6C_STEPS, CH6C_OBJECTIVE_TARGETS, CH6C_OBJECTIVE_TALK, CH6C_PROGRESS, applyCh6c } from './story-ch6c.js?v=1d8ae90d6d27';
 // 第6章 Step 6（story-ch6d.js）: 時計塔の 6〜10階・ゼンマイ・第6章クリア（ここで まぜる）
-import { CH6D_STEPS, CH6D_OBJECTIVE_TARGETS, CH6D_OBJECTIVE_TALK, CH6D_PROGRESS, applyCh6d } from './story-ch6d.js?v=5d42602cea10';
+import { CH6D_STEPS, CH6D_OBJECTIVE_TARGETS, CH6D_OBJECTIVE_TALK, CH6D_PROGRESS, applyCh6d } from './story-ch6d.js?v=1d8ae90d6d27';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -698,7 +698,7 @@ export const CH6_SCRIPTS = {
   c6_p_weapon: () => [['shop', 'past_weapon']],
   c6_p_armor: () => [['shop', 'past_armor']],
   c6_p_item: () => [['shop', 'past_item']],
-  c6_p_prayer: () => [...N('星の形が刻まれた、いのりの石だ。', '（ここで、旅の記録ができる）'), ['church']],
+  c6_p_prayer: () => [...N('星の形が刻まれた、祈りの石だ。', '（ここで、旅の記録ができる）'), ['church']],
   c6_p_vil1: (x) => S('里の男の人', x.flag(C6.flow) ? '泉の里から、お礼の品が届いたぞ！\nあっちの里も、元気になったんだな。' : '東の泉の里と、急に連絡がとれなくなってなあ…。\n何か、あったのかもしれん。'),
   c6_p_vil2: () => S('里の子ども', '星の竜が、森にいるんだって！\nまだ小さくて、空も飛べないんだって！'),
   c6_p_vil3: () => S('里のおばあさん', 'この里の名前はね、「星がふる里」から来ておるんじゃ。', 'いつか、この里も、大きな村になるかのう…。'),

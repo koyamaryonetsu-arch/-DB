@@ -11,22 +11,22 @@
 // より道「時をこえる手紙」（緑の王国の 2つ）は data/sidequests-c8a.js。魔物・きまった 戦い・品は B（plan-ch8.md の 5-2）。ゲストは カリム
 import {
   C8, ARRIVE8, ENTRY8, PF8, NADIA4, VOICE7, WIN8, KING8, MIRROR8, LETTER8, LETTER8_PALACE, NADIA_LETTER, C7_FIELD_ID, SOUTH_ID, STAIR8, c8aMapId,
-} from '../maps/c8a-flags.js?v=5d42602cea10';
-import { C7I } from '../maps/c7i-flags.js?v=5d42602cea10';
-import { C8A_POS, bridgeOf } from '../maps/c8a-palace.js?v=5d42602cea10';
-import { C8A_FIELD_POS } from '../maps/c8a-field.js?v=5d42602cea10';
-import { MAPS } from '../maps/index.js?v=5d42602cea10';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=5d42602cea10';
-import { MONSTERS } from './monsters.js?v=5d42602cea10';
-import { applyC8aSide, letterReward8 } from './sidequests-c8a.js?v=5d42602cea10';
+} from '../maps/c8a-flags.js?v=1d8ae90d6d27';
+import { C7I } from '../maps/c7i-flags.js?v=1d8ae90d6d27';
+import { C8A_POS, bridgeOf } from '../maps/c8a-palace.js?v=1d8ae90d6d27';
+import { C8A_FIELD_POS } from '../maps/c8a-field.js?v=1d8ae90d6d27';
+import { MAPS } from '../maps/index.js?v=1d8ae90d6d27';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=1d8ae90d6d27';
+import { MONSTERS } from './monsters.js?v=1d8ae90d6d27';
+import { applyC8aSide, letterReward8 } from './sidequests-c8a.js?v=1d8ae90d6d27';
 // 第2幕「よみの青い火」（Step 3・4。story-c8b.js）
-import { CH8B_STEPS, C8B_OBJ, CH8B_OBJECTIVE_TARGETS, CH8B_OBJECTIVE_TALK, CH8B_PROGRESS, applyCh8b } from './story-c8b.js?v=5d42602cea10';
+import { CH8B_STEPS, C8B_OBJ, CH8B_OBJECTIVE_TARGETS, CH8B_OBJECTIVE_TALK, CH8B_PROGRESS, applyCh8b } from './story-c8b.js?v=1d8ae90d6d27';
 // 第3幕「くろがねの空中要塞」（Step 5・6。story-c8c.js）
-import { CH8C_STEPS, C8C_OBJ, CH8C_OBJECTIVE_TARGETS, CH8C_OBJECTIVE_TALK, CH8C_PROGRESS, applyCh8c } from './story-c8c.js?v=5d42602cea10';
+import { CH8C_STEPS, C8C_OBJ, CH8C_OBJECTIVE_TARGETS, CH8C_OBJECTIVE_TALK, CH8C_PROGRESS, applyCh8c } from './story-c8c.js?v=1d8ae90d6d27';
 // 第4幕「時のはざま」（Step 7・8。story-c8r.js）
-import { CH8R_STEPS, C8R_OBJ, CH8R_OBJECTIVE_TARGETS, CH8R_OBJECTIVE_TALK, CH8R_PROGRESS, applyCh8r } from './story-c8r.js?v=5d42602cea10';
+import { CH8R_STEPS, C8R_OBJ, CH8R_OBJECTIVE_TARGETS, CH8R_OBJECTIVE_TALK, CH8R_PROGRESS, applyCh8r } from './story-c8r.js?v=1d8ae90d6d27';
 // 第3部の はじまりの 目標の 入れかえ（第90回 Z班）
-import { PART3_OPEN, PART2_END_OBJ } from './story-c9.js?v=5d42602cea10';
+import { PART3_OPEN, PART2_END_OBJ } from './story-c9.js?v=1d8ae90d6d27';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -366,7 +366,7 @@ function nadiaSteps(x) {
     ...S('王女ナディア', 'え？あなたたち、未来から来たの？', '…未来なら、砂の川は、かれているかも。\nでも、門は、きっと、しまったまま…。'),
     ...S('王女ナディア', 'そうだ！\n子守歌の最後の一行を、手紙に書くわ。', '門の横の「月の箱」に入れておけば、\n千年先まで、ちゃんと残るはず！'),
     ['sfx', 'item'],
-    ...N('ナディアは、かみかざりのペンで、さらさらと手紙を書いて、{name}にわたした。'),
+    ...N('ナディアは、髪飾りのペンで、さらさらと手紙を書いて、{name}にわたした。'),
     ['item', NADIA_LETTER, 1],
     ['flag', LETTER8.start(L)], ['sync'],
     ...S('カリム', 'ナディアの子守歌か…。\n小さいころ、よく、歌ってくれたっけ。'),

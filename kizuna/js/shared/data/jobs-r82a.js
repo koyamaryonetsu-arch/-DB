@@ -35,7 +35,7 @@ export const JOBS_R82A = {
   },
   inuyasha: {
     id: 'inuyasha', name: '犬夜叉', kana: 'いぬやしゃ', short: '犬夜叉', tier: 2, req: ['tessaiga_user'], family: 'phys', color: '#d0202c',
-    desc: '赤い着物に銀色のかみ、犬の耳の半妖の少年。鉄さいがをふるって、仲間を守りながら戦う。敵の大技を風に巻き込んで返す「ばくりゅうは」を使いこなす。',
+    desc: '赤い着物に銀色の髪、犬の耳の半妖の少年。鉄さいがをふるって、仲間を守りながら戦う。敵の大技を風に巻き込んで返す「ばくりゅうは」を使いこなす。',
     mods: { hp: 1.5, mp: 0.9, str: 1.7, def: 1.3, agi: 1.5, mag: 0.45, heal: 0.95 },
     weapons: ['sword', 'claw', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 1, hp: 1 },
@@ -55,6 +55,6 @@ export const JOBS_R82A = {
 
 // 神殿の うわさ（jobs.js の JOB_HINTS に まぜる。もとの 職業を はじめた 人に だけ、名前を ださずに 聞こえる）
 export const HINTS_R82A = {
-  inuyasha: '鉄さいがを極めた半妖は、銀色のかみと赤い着物の、あの少年になれるらしい…',
+  inuyasha: '鉄さいがを極めた半妖は、銀色の髪と赤い着物の、あの少年になれるらしい…',
   bakuryuha: '犬夜叉と、ほかの超級職を1つきわめた者は、妖怪の力を自分のものにできるらしい…',
 };

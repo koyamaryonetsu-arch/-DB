@@ -1,16 +1,16 @@
 // タイトル・ログイン・キャラクターえらび・キャラクターづくり
-import { padNav } from './padnav.js?v=5d42602cea10';
-import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=5d42602cea10';
-import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=5d42602cea10';
-import { jobLabel, jobFor } from '../../shared/job-label.js?v=5d42602cea10';
-import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=5d42602cea10';
-import { previewCache } from '../render/hero.js?v=5d42602cea10';
-import { playerSprite } from '../field.js?v=5d42602cea10';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=5d42602cea10';
-import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=5d42602cea10';
-import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=5d42602cea10';
-import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=5d42602cea10';
-import { shownEquip } from '../../shared/look-equip.js?v=5d42602cea10';
+import { padNav } from './padnav.js?v=1d8ae90d6d27';
+import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=1d8ae90d6d27';
+import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=1d8ae90d6d27';
+import { jobLabel, jobFor } from '../../shared/job-label.js?v=1d8ae90d6d27';
+import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=1d8ae90d6d27';
+import { previewCache } from '../render/hero.js?v=1d8ae90d6d27';
+import { playerSprite } from '../field.js?v=1d8ae90d6d27';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=1d8ae90d6d27';
+import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=1d8ae90d6d27';
+import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=1d8ae90d6d27';
+import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=1d8ae90d6d27';
+import { shownEquip } from '../../shared/look-equip.js?v=1d8ae90d6d27';
 
 function clearUI() {
   document.getElementById('ui').innerHTML = '';
@@ -652,7 +652,7 @@ export function showCreate(game) {
   };
   const bodyOpt = opts([0, 1], () => look.body, (v) => { look.body = v; }, (v) => el('button', { class: 'btn', text: v ? '女性' : '男性' }));
   const hairOpt = stepper(HAIR_STYLES, 'style');
-  const hairCol = swatches(HAIR_COLORS, 'hcol', 'かみの色');
+  const hairCol = swatches(HAIR_COLORS, 'hcol', '髪の色');
   const faceOpt = opts(FACES.map((x) => x.id), () => look.face, (v) => { look.face = v; }, (v) => el('button', { class: 'btn', text: FACE_BY_ID.get(v).name }));
   const skinOpt = swatches(SKIN_TONES, 'tone', 'はだの色');
   const clothOpt = opts(CLOTH_COLORS.map((_, i) => i), () => look.color, (v) => { look.color = v; }, (v) => el('button', { class: 'swatch', style: { background: CLOTH_COLORS[v] }, 'aria-label': '服の色' }));
@@ -706,7 +706,7 @@ export function showCreate(game) {
         row('名前', name),
         row('体', bodyOpt),
         row('髪型', hairOpt),
-        row('かみの色', hairCol, nameOf(HAIR_COLORS, 'hcol')),
+        row('髪の色', hairCol, nameOf(HAIR_COLORS, 'hcol')),
         row('目元', faceOpt),
         row('はだの色', skinOpt, nameOf(SKIN_TONES, 'tone')),
         row('服の色', clothOpt),

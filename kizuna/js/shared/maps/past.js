@@ -9,11 +9,11 @@
 // ・今の ミドリナ地方: ほしみの丘の 星の花の あった 所に 時のほこらの 入口（c6_start で 開く）・ルミナの町の 広場の はじまりの勇者の像
 //   （c6_start 〜 c6_flow の あいだ うすく 消えかける）・ルミナの町の 北の 時のいせき（今は 木の根と がれきに うもれている。c6_rion で 入れる）
 // だいほんは data/story-ch6.js
-import { T, parseRows, TILE_INFO, LEGEND } from '../tiles.js?v=5d42602cea10';
-import { fbm, hash2 } from '../rng.js?v=5d42602cea10';
-import { npc } from './npc.js?v=5d42602cea10';
-import { PLACES, BRIDGE_Y, LAKE, riverXAt } from './overworld.js?v=5d42602cea10';
-import { PAST_TREASURE } from '../data/items-past.js?v=5d42602cea10';
+import { T, parseRows, TILE_INFO, LEGEND } from '../tiles.js?v=1d8ae90d6d27';
+import { fbm, hash2 } from '../rng.js?v=1d8ae90d6d27';
+import { npc } from './npc.js?v=1d8ae90d6d27';
+import { PLACES, BRIDGE_Y, LAKE, riverXAt } from './overworld.js?v=1d8ae90d6d27';
+import { PAST_TREASURE } from '../data/items-past.js?v=1d8ae90d6d27';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 物語の すすみぐあい（data/story-ch6.js の CH6_STEPS。plan-ch6.md の 9 の 名前の 約束）
@@ -258,7 +258,7 @@ function pastNpcs() {
     npc('p_weapon', '武器屋のおじさん', [H(3, 11).x, H(3, 11).y], 'past_man', 'c6_p_weapon'),
     npc('p_armor', '防具屋のおばさん', [H(6, 11).x, H(6, 11).y], 'past_woman2', 'c6_p_armor'),
     npc('p_item', '道具屋のむすめ', [H(21, 11).x, H(21, 11).y], 'past_girl', 'c6_p_item'),
-    npc('p_prayer', 'いのりの石', [H(14, 7).x, H(14, 7).y], 'prayer_stone', 'c6_p_prayer'),
+    npc('p_prayer', '祈りの石', [H(14, 7).x, H(14, 7).y], 'prayer_stone', 'c6_p_prayer'),
     npc('p_vil1', '里の男の人', [H(9, 8).x, H(9, 8).y], 'past_man2', 'c6_p_vil1', { wander: 2 }),
     npc('p_vil2', '里の子ども', [H(15, 9).x, H(15, 9).y], 'past_kid', 'c6_p_vil2', { wander: 2 }),
     npc('p_vil3', '里のおばあさん', [H(10, 6).x, H(10, 6).y], 'past_granny', 'c6_p_vil3'),

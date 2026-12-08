@@ -1,27 +1,27 @@
 // だいほん（イベント）を すすめる しくみ
-import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=5d42602cea10';
-import { ITEMS } from '../data/items.js?v=5d42602cea10';
-import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=5d42602cea10';
-import { startFixedBattle } from './battles.js?v=5d42602cea10';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=5d42602cea10';
-import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=5d42602cea10';
-import { sayFarewell } from './farewell.js?v=5d42602cea10';
+import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=1d8ae90d6d27';
+import { ITEMS } from '../data/items.js?v=1d8ae90d6d27';
+import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=1d8ae90d6d27';
+import { startFixedBattle } from './battles.js?v=1d8ae90d6d27';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=1d8ae90d6d27';
+import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=1d8ae90d6d27';
+import { sayFarewell } from './farewell.js?v=1d8ae90d6d27';
 // 第43回 C: 仲間が いっぱいの 時の えらぶ文・配合して あける・あずかり所へ 送る（world/farewell.js・world/storage.js）
-import { befriendFullSteps, rosterIsFull } from './farewell.js?v=5d42602cea10';
-import { depositMonster, storeText } from './storage.js?v=5d42602cea10';
-import { tavernInfo, ensureStorage } from './party.js?v=5d42602cea10';
-import { MONSTERS } from '../data/monsters.js?v=5d42602cea10';
-import { shareBefriend } from './recruit-share.js?v=5d42602cea10';
-import { openService } from './services.js?v=5d42602cea10';
-import { isNightFor, advanceClock, fracFor } from './clock.js?v=5d42602cea10';
-import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=5d42602cea10';
-import { GUESTS } from '../data/shops.js?v=5d42602cea10';
-import { unstickAll } from './hazards.js?v=5d42602cea10';
-import { MAPS, isBlocked } from '../maps/index.js?v=5d42602cea10';
+import { befriendFullSteps, rosterIsFull } from './farewell.js?v=1d8ae90d6d27';
+import { depositMonster, storeText } from './storage.js?v=1d8ae90d6d27';
+import { tavernInfo, ensureStorage } from './party.js?v=1d8ae90d6d27';
+import { MONSTERS } from '../data/monsters.js?v=1d8ae90d6d27';
+import { shareBefriend } from './recruit-share.js?v=1d8ae90d6d27';
+import { openService } from './services.js?v=1d8ae90d6d27';
+import { isNightFor, advanceClock, fracFor } from './clock.js?v=1d8ae90d6d27';
+import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=1d8ae90d6d27';
+import { GUESTS } from '../data/shops.js?v=1d8ae90d6d27';
+import { unstickAll } from './hazards.js?v=1d8ae90d6d27';
+import { MAPS, isBlocked } from '../maps/index.js?v=1d8ae90d6d27';
 // 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
-import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=5d42602cea10';
+import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=1d8ae90d6d27';
 // 第89回: 宝の地図を えらんで いる 人（だいほんが 終わっても えらび おわるまで「えらんで いる」。world/tm-ask.js）
-import { tmHold } from './tm-ask.js?v=5d42602cea10';
+import { tmHold } from './tm-ask.js?v=1d8ae90d6d27';
 
 let runSeq = 1;
 

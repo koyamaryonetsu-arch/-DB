@@ -62,7 +62,7 @@ export const JOBS_R66E2 = {
   // さいきくすお（サイキッカー＋ほかの 超級職 1つ）: 何でも できる 超能力。めだたない ように 力を おさえている
   saiki: {
     id: 'saiki', name: '斉木楠雄', kana: 'さいきくすお', short: '楠雄', tier: 3, req: ['psychicer'], reqSuper: 1, family: 'magic', color: '#f07ab0',
-    desc: 'ピンクのかみに緑のメガネの高校生。念力もテレポートも、心を読むことも、何でもできる。でも、めだたないように、頭の制御装置でいつも力をおさえている。サイキッカーと、ほかの超級職を1つきわめるとなれる。',
+    desc: 'ピンクの髪に緑のメガネの高校生。念力もテレポートも、心を読むことも、何でもできる。でも、めだたないように、頭の制御装置でいつも力をおさえている。サイキッカーと、ほかの超級職を1つきわめるとなれる。',
     mods: { hp: 1.35, mp: 1.65, str: 1.1, def: 1.3, agi: 1.5, mag: 1.75, heal: 1.2 },
     weapons: ['staff', 'dagger', 'spear', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, mp: 1, agi: 0.5 },

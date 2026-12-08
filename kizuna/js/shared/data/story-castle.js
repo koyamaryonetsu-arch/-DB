@@ -7,12 +7,12 @@
 //   8階: 休み所・イグニアの まぼろし（phantom_ignia → c5_seal2）・ふういんの とびら3 / 12階: モルガナの まぼろし（phantom_morgana → c5_seal3）→ てっぺんへ（A9）
 // ・とびらを 開けるたびに、1階の 光の門が 1つずつ 光る（5階・9階・12階への 近道）
 // 影の城の 魔物・3人の まぼろしの 戦い・宝箱の 品は B8、てっぺん（castle_top）と ノクト（本気）・ソリトゥス・エンディングは A9（plan-ch5.md の 17）
-import { HANONO_POS } from '../maps/kumoi.js?v=5d42602cea10';
-import { K7 } from '../maps/earth.js?v=5d42602cea10';
+import { HANONO_POS } from '../maps/kumoi.js?v=1d8ae90d6d27';
+import { K7 } from '../maps/earth.js?v=1d8ae90d6d27';
 import {
   K8, CF, DOOR1_FLAG, VANE2_FLAG, PAIR, PAIR_FLOORS, STATUE_FLAG, WATER9, BELT10_FLAG, GATES, PHANTOMS, CASTLE_FLOORS, CASTLE_POS, CASTLE_ROAD,
   statueDir, nextStatueDir, waterLevel, nextWaterLevel, castleMapId, castleBgm, gateArrive,
-} from '../maps/castle.js?v=5d42602cea10';
+} from '../maps/castle.js?v=1d8ae90d6d27';
 // ※※ 仮（まとめる 時に 消す）: B8 の 戦いの データが まだ ない ときの 仮の 出現表・まぼろしの 戦い ※※
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -25,7 +25,7 @@ export const CASTLE_STEPS = [K8.croad, K8.cin, K8.seal1, K8.seal2, K8.seal3];
 // c5_gather の あとの 目標は story-earth.js の EARTH_OBJ.gather（前の「第5章の続きは…」の 文は story-ch5.js の OLD_C5_OBJ.gather）
 export const CASTLE_OBJ = {
   croad: 'ハネノの島の南西ののりばから、ハネビトの風の道で「影の城の前の小島」へ。小島の西の風にのって、影の城の門へ',
-  cin: '1階の奥の「封印のとびら」を調べよう。ユキナに教わった、いのりの歌が力になるかもしれない',
+  cin: '1階の奥の「封印のとびら」を調べよう。ユキナに教わった、祈りの歌が力になるかもしれない',
   door1: '影の城を、上へ上へ進もう（4階に休み所があるらしい）',
   // f2〜f12 は その 階に 来た しるし（c5_cf2〜c5_cf12）の あとの 目標
   f2: '2階。風の流れにのって、足場を渡ろう。北西の足場の風見の石で、曲がり角の風の向きが変わる',
@@ -73,7 +73,7 @@ function croadScene() {
     ['flag', K8.croad], ['sync'],
     ['look'],
     ...N('（ハネノの島の南西ののりばから、影の城の前の小島へ、風の道がつながった！）'),
-    ...S('長ソラネ', '小島の西からは、城の門へ、風が続いています。', '城の門は、闇の力で、封印されているはず…。\nユキナさんの、いのりの歌を、忘れないで。'),
+    ...S('長ソラネ', '小島の西からは、城の門へ、風が続いています。', '城の門は、闇の力で、封印されているはず…。\nユキナさんの、祈りの歌を、忘れないで。'),
     ...S('長ソラネ', '紋章の子よ。\n…ノクトを、つれて帰ってきてください。'),
     ['bgm', 'resume'],
     ['objective', OBJ.croad],
@@ -139,10 +139,10 @@ function door1Steps(x) {
   }
   return [
     ...head,
-    ...N('（ユキナに教わった、いのりの歌…。\n「闇に閉ざされたとびらも、この歌を聞けば、心を開く」…）'),
-    ['choice', 'いのりの歌を歌う？', ['歌う', 'やめる'], [
+    ...N('（ユキナに教わった、祈りの歌…。\n「闇に閉ざされたとびらも、この歌を聞けば、心を開く」…）'),
+    ['choice', '祈りの歌を歌う？', ['歌う', 'やめる'], [
       [['bgm', null], ['sfx', 'sparkle'],
-        ...N('{name}は、ユキナに教わった、いのりの歌を歌った…。', 'すんだ歌声が、黒い城の中に、ひびいていく…。'),
+        ...N('{name}は、ユキナに教わった、祈りの歌を歌った…。', 'すんだ歌声が、黒い城の中に、ひびいていく…。'),
         ['flash'], ['sfx', 'door'],
         ...N('黒いもんしょうが、すうっと光にとけて――', '封印のとびらが、ゆっくりと開いていく…！'),
         ['flag', DOOR1_FLAG], ['sync'],
@@ -490,9 +490,9 @@ export const CASTLE_OBJECTIVE_TALK = {
     kid: 'ハネビトさんたち、すごいね！白い風の道で、お城まで、びゅーん！',
   },
   [OBJ.cin]: {
-    self: '1階の奥の封印のとびらは、歌を知る者だけが開けられる。ユキナに教わった、いのりの歌を歌おう。',
+    self: '1階の奥の封印のとびらは、歌を知る者だけが開けられる。ユキナに教わった、祈りの歌を歌おう。',
     bold: 'とびらがあかねえなら、歌だ！ユキナの歌を、思い出せ！',
-    kind: 'ユキナさんのいのりの歌…。闇に閉ざされたとびらも、心を開くと言っていましたね。',
+    kind: 'ユキナさんの祈りの歌…。闇に閉ざされたとびらも、心を開くと言っていましたね。',
     kid: 'ユキナおねえちゃんの歌、歌ってみようよ！',
   },
   [OBJ.door1]: {

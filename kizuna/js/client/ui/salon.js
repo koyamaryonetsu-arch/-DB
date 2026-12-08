@@ -1,18 +1,18 @@
 // 美容室（ドラクエ風の カウンター）
 //   「どんなご用でしょう？」→ かみがた／かみの色／目もと／はだの色 を えらぶ（みぎに 大きな みほん。くるくる 回る）
 //   → 決める →「〇〇ゴールドになりますが、よろしいですか？」はい／いいえ → サーバーで たしかめて 変わる
-import { el, esc } from './dom.js?v=5d42602cea10';
-import { Counter } from './counter.js?v=5d42602cea10';
-import { request } from './shop.js?v=5d42602cea10';
-import { boardIconURL } from '../render/boards.js?v=5d42602cea10';
-import { previewCache } from '../render/hero.js?v=5d42602cea10';
-import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js?v=5d42602cea10';
-import { shownEquip } from '../../shared/look-equip.js?v=5d42602cea10';
+import { el, esc } from './dom.js?v=1d8ae90d6d27';
+import { Counter } from './counter.js?v=1d8ae90d6d27';
+import { request } from './shop.js?v=1d8ae90d6d27';
+import { boardIconURL } from '../render/boards.js?v=1d8ae90d6d27';
+import { previewCache } from '../render/hero.js?v=1d8ae90d6d27';
+import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js?v=1d8ae90d6d27';
+import { shownEquip } from '../../shared/look-equip.js?v=1d8ae90d6d27';
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const PARTS = [
   { key: 'style', label: '髪型', ask: 'どの髪型にしますか？', list: HAIR_STYLES, by: STYLE_BY_ID },
-  { key: 'hcol', label: 'かみの色', ask: 'どの色にしますか？', list: HAIR_COLORS, by: HCOL_BY_ID },
+  { key: 'hcol', label: '髪の色', ask: 'どの色にしますか？', list: HAIR_COLORS, by: HCOL_BY_ID },
   { key: 'face', label: '目元', ask: 'どんな目元にしますか？', list: FACES, by: FACE_BY_ID },
   { key: 'tone', label: 'はだの色', ask: 'はだの色は、どうしますか？', list: SKIN_TONES, by: TONE_BY_ID },
 ];
@@ -76,7 +76,7 @@ export async function salonUI(game, data) {
   let draft = current();
   const show = () => { pv.set(draft, current()); ct.info(pv.box); };
   show();
-  let line = data.hello || 'いらっしゃいませ！\n髪型や、かみの色を変えてみませんか？';
+  let line = data.hello || 'いらっしゃいませ！\n髪型や、髪の色を変えてみませんか？';
   let last = 0;
   while (!ct.closed) {
     await ct.say(line);
@@ -99,7 +99,7 @@ export async function salonUI(game, data) {
         line = 'ほかにも何かご用はありますか？';
         continue;
       }
-      const yes = await ct.ask(`髪型は「${nameOf(PARTS[0], ids.style)}」、かみの色は「${nameOf(PARTS[1], ids.hcol)}」ですね。\n${SALON_FEE}ゴールドになりますが、よろしいですか？`);
+      const yes = await ct.ask(`髪型は「${nameOf(PARTS[0], ids.style)}」、髪の色は「${nameOf(PARTS[1], ids.hcol)}」ですね。\n${SALON_FEE}ゴールドになりますが、よろしいですか？`);
       if (ct.closed) return;
       if (yes !== 0) { line = 'ほかにも何かご用はありますか？'; continue; }
       const res = await request(game, { kind: 'salon', look: { style: ids.style, hcol: ids.hcol, face: ids.face, tone: ids.tone } });

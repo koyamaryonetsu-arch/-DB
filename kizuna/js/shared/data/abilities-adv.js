@@ -219,9 +219,9 @@ export const ADV_ABILITIES = {
     desc: '氷のやいばで同じ種類の敵を凍りつかせる。', cast: '{a}はマヒャドを唱えた！', anim: 'ice2', attackSpell: true,
   },
   sg_inori: {
-    name: '賢者のいのり', kana: 'けんじゃのいのり', kind: 'spell', job: 'sage', mp: 18, target: 'allies', field: true,
+    name: '賢者の祈り', kana: 'けんじゃのいのり', kind: 'spell', job: 'sage', mp: 18, target: 'allies', field: true,
     effect: { type: 'heal', base: [95, 115], thr: 70 },
-    desc: '仲間全員のHPを100ほど回復する。', cast: '{a}は賢者のいのりをささげた！', anim: 'heal2',
+    desc: '仲間全員のHPを100ほど回復する。', cast: '{a}は賢者の祈りをささげた！', anim: 'heal2',
   },
 
   // ───────────── スーパースター ─────────────
@@ -350,9 +350,9 @@ export const ADV_ABILITIES = {
 
   // ───────────── 大神官 ─────────────
   hp_seinaru: {
-    name: '聖なるいのり', kana: 'せいなるいのり', kind: 'spell', job: 'high_priest', mp: 6, target: 'allies',
+    name: '聖なる祈り', kana: 'せいなるいのり', kind: 'spell', job: 'high_priest', mp: 6, target: 'allies',
     effect: { type: 'cure', statuses: ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'] },
-    desc: '仲間全員の毒・ねむり・マヒ・混乱などを全て治す。', cast: '{a}は聖なるいのりをささげた！', anim: 'heal1',
+    desc: '仲間全員の毒・ねむり・マヒ・混乱などを全て治す。', cast: '{a}は聖なる祈りをささげた！', anim: 'heal1',
   },
   hp_zaoriku: {
     name: 'ザオリク', kana: 'ざおりく', kind: 'spell', job: 'high_priest', mp: 20, target: 'deadAlly', field: true,
@@ -495,9 +495,9 @@ export const ADV_ABILITIES = {
     desc: '仲間とちかいを立てる。仲間全員の攻撃力と守備力が少し上がり、行動の順番も早く来る。', cast: '{a}は仲間とちかいを立てた！', anim: 'dance',
   },
   hr_inori: {
-    name: '勇者のいのり', kana: 'ゆうしゃのいのり', kind: 'spell', job: 'hero', mp: 20, target: 'allies', field: true,
+    name: '勇者の祈り', kana: 'ゆうしゃのいのり', kind: 'spell', job: 'hero', mp: 20, target: 'allies', field: true,
     effect: { type: 'heal', base: [130, 160], thr: 70 },
-    desc: '仲間全員のHPを大きく回復する。', cast: '{a}は勇者のいのりをささげた！', anim: 'heal2',
+    desc: '仲間全員のHPを大きく回復する。', cast: '{a}は勇者の祈りをささげた！', anim: 'heal2',
   },
   hr_gigadein: {
     name: 'ギガデイン', kana: 'ぎがでいん', kind: 'spell', job: 'hero', mp: 20, target: 'enemies',
