@@ -298,9 +298,9 @@ test('第98回 K2: 弱点の もう 一太刀（属性斬り・二の太刀 ＝ 
   assert.equal(hits(ev, e), 1);
 });
 
-test('第98回 K2: 玉がえ（剣豪は 6つの 玉・転職した あとも 神速の玉がえを 覚えて いれば 6つ）', () => {
+test('第98回 K2: 玉がえ（剣豪は 6つの 玉・第119回 R8: 転職した あとは 神速の玉がえを 覚えて いても 玉 なし）', () => {
   assert.deepEqual(tamaSet({ job: 'tenka_kengou', abilities: [] }), TAMA_ORDER);
-  assert.deepEqual(tamaSet({ job: 'warrior', abilities: ['kg_tamagae'] }), TAMA_ORDER);
+  assert.deepEqual(tamaSet({ job: 'warrior', abilities: ['kg_tamagae'] }), [], '第119回 R8: 玉は YAIBA の 職業の 時 だけ');
   assert.deepEqual(tamaSet({ job: 'warrior', abilities: [] }), []);
   const { b, e, u } = duel('tenka_kengou');
   const ev = ev0();

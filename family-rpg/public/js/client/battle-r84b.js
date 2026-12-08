@@ -4,7 +4,7 @@
 //   ・r84bMarks … 仲間の まどの 小さな 札（「水のすがた」「お湯のすがた」・心の水・よけ・かまえ）と 敵の 足もとの 札（おこった「いかり2」）。
 //     battle-buffs.js の unitMarks。家族 みんなの 画面に 出る（pub の r84bForm・r84bKokoro・r84bDodge・r84bIkari・stance）
 // css/style.css は ほかの 人も かえるので、CSS は ここで 入れる（battle-buffs.js と おなじ やりかた）
-import { FORMS, FORM_ORDER, formPct } from '../shared/battle-r84b.js';
+import { FORMS, FORM_ORDER, formCap } from '../shared/battle-r84b.js';
 
 const CSS = `
 .b-mem .sts .bm.fm { color: var(--fm, #5ab8ff); background: rgba(20, 20, 40, 0.55); font-weight: bold; }
@@ -39,7 +39,8 @@ export function paintFormMarks(box, a) {
 
 // 水をかぶる／お湯をかぶる の メニュー（view … client/battle.js の BattleScene、a … 自分の pub、id … 技、back … もどる）
 export function formMenu(view, a, id, back) {
-  const pct = Math.round(formPct(a) * 100);
+  // 第119回 R8: ほかの 職業では まだ すがたが ない 時も えらべる（formCap）
+  const pct = Math.round(formCap(a) * 100);
   if (!pct) return view.send({ type: 'ability', id });
   const cur = a.r84bForm;
   const items = FORM_ORDER.map((k) => ({

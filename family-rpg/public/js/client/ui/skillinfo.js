@@ -18,6 +18,8 @@ export { powStats };
 // 第50回 D4: 上の 職業の 技ほど 補助が 長く・2段階・回復が 多い（shared/skill-tier.js）。文は tierText だけで つくる
 import { skillMods, TIER_MODS } from '../../shared/skill-tier.js';
 import { stackMult } from '../../shared/battle.js';
+// 第119回 R8: ためた 気で 強く なる 技（data/ki-r119.js）
+import { kiSkill, KI_MAX } from '../../shared/data/ki-r119.js';
 
 const STAT = { atk: '攻撃力', def: '守備力', agi: '素早さ', mag: '魔力', heal: '回復魔力', eva: 'かわしやすさ', dfn: '守備力', hit: '命中' };
 const STATUS = { sleep: 'ねむり', paralyze: 'マヒ', confuse: '混乱', blind: 'まぼろし', silence: '呪文ふうじ', poison: '毒', stop: '動けない' };
@@ -148,6 +150,9 @@ export function battleSkillText(id, pc, { touch = false, who = pc, compact = fal
   const pw0 = partText(a.effect, pm, true, powStats(pc), skillMods(pc, id));
   const pw = compact && pw0 ? pw0.replace(/^今の[^で、]{1,8}で/, '') : pw0;
   if (pw) lines.push(`${role === 'dmg' ? '威力' : '効果'}：${pw}`);
+  // 第119回 R8: 戦いの 中で 気を ためる 技を 覚えて いる 人（pub の pow.ki）には、気で 強く なる 技に 今の 気の 数
+  const kiLine = kiInfoLine(a, pc);
+  if (kiLine) lines.push(kiLine);
   const notes = [];
   if (pm > 1 && role !== 'sup') notes.push(`職業レベルで威力+${Math.round((pm - 1) * 100)}%`);
   if (SKILL_UPS[id] && ABILITIES[SKILL_UPS[id]]) notes.push(`${abilityLabel(SKILL_UPS[id], who)}の上位の技`);
@@ -161,6 +166,13 @@ export function battleSkillText(id, pc, { touch = false, who = pc, compact = fal
   lines.push([a.desc || '', notes.length ? `（${notes.join('・')}）` : ''].filter(Boolean).join(''));
   if (touch) lines.push('▶もう一度タップで使う');
   return lines.filter(Boolean).join('\n');
+}
+
+// 第119回 R8: 「気：2／3（この技は気で強くなる）」（気を ためる 技を 覚えて いない 人・気で 強く ならない 技は ''）
+export function kiInfoLine(a, pc) {
+  const n = pc?.pow?.ki;
+  if (!Number.isFinite(n) || !kiSkill(a)) return '';
+  return `気：${n}／${KI_MAX}（この技は気で強くなる）`;
 }
 
 // せつめいの 1文め（「。」まで。かっこの 中の 「。」では 切らない）

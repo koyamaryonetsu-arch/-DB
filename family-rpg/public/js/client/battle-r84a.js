@@ -26,7 +26,8 @@ export function r84aMarks(a) {
   const out = [];
   if (!a?.alive) return out;
   const r = reiView(a);
-  if (r) out.push({ text: `霊丸${r.n}`, cls: r.n > 0 ? 'rei' : 'rei zero' });
+  // 第119回 R8: ほかの 職業（other）では まんたんの 間は 出さない（うった 時 だけ）
+  if (r && !(r.other && r.n >= r.max)) out.push({ text: `霊丸${r.n}`, cls: r.n > 0 ? 'rei' : 'rei zero' });
   if (a.r84aNakama) out.push({ text: `仲間${a.r84aNakama}`, cls: 'up' });
   if (a.r84aRise) out.push({ text: `本気${a.r84aRise}`, cls: 'up' });
   return out;

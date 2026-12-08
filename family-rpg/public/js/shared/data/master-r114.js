@@ -10,6 +10,8 @@
 export const MASTER_K = 1.2;
 // 第117回 S班: 伝説・幻・きずなの 技（data/skills-r117.js）も 同じ しくみで かさねる（setSkillsR117 で 別に もどせる）
 import { SKILLS_R117 } from './skills-r117.js';
+// 第119回 R8: ためた 気で 強く なる ドラゴンボールの 技は、さいごの 1行の 前に 気の 1文（data/ki-r119.js）
+import { kiNote } from './ki-r119.js';
 
 // 説明の「何で 強く なるか」
 export const TYPE_WORDS = {
@@ -174,7 +176,7 @@ function setOne(id, on) {
     const line = masterLine(id);
     a.effect = masterEffect(id, o.effect);
     // 第117回 S班: add … 今の 説明の うしろに 足す 1文（とくいな 場面の くわしい 所・反動）
-    a.desc = `${m.desc || o.desc}${m.add || ''}${line}`;
+    a.desc = `${m.desc || o.desc}${m.add || ''}${kiNote(a)}${line}`;
     a.idLine = line;
     if (a.masc && o.masc) a.masc.desc = `${m.masc || o.masc.desc || m.desc || o.desc}${m.add || ''}${line}`;
   } else {

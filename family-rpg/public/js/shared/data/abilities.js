@@ -841,6 +841,9 @@ applyBossR110Abilities(ABILITIES);
 // 第114回 A2班: 超級職の マスター技 52こ の 型・場面・数・説明を かさねる（master-r114.js）
 import { applyMasterR114 } from './master-r114.js';
 applyMasterR114(ABILITIES);
+// 第119回 R8: ドラゴンボールの 攻撃の 技の 説明に「ためた気があると強くなる」（data/ki-r119.js。上で 書き直した 技は setOne で 入れて ある）
+import { applyKiNotes } from './ki-r119.js';
+applyKiNotes(ABILITIES);
 
 // 攻撃呪文かどうか（魔法剣で使える）
 export function isAttackSpell(id) {
