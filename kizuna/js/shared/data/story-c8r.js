@@ -8,26 +8,26 @@
 //   → ソリトゥス（きまった 戦い c8_solitus。3だん。B）→ ふういんと 千年の約束 → 今の ほしみの丘（4人の 勇者の 像・トキネは 砂時計の 中へ）→ 第2部 完（c8_solitus）
 // 魔物・きまった 戦い・品・ゲストの 強さ・戦いの 中の えんしゅつは B（plan-ch8.md の 9-2）
 // 負けた 時の ヒント（B の 文・E の しくみ）。もう一度 いどむ 行き先は 台本の マス
-import { C8R_BOSS_HINTS } from './boss-hints-c8r.js?v=f8265e96c99a';
-import { mergeBossHints } from './boss-hints.js?v=f8265e96c99a';
-import { C8C } from '../maps/c8c-flags.js?v=f8265e96c99a';
+import { C8R_BOSS_HINTS } from './boss-hints-c8r.js?v=655e26869e4b';
+import { mergeBossHints } from './boss-hints.js?v=655e26869e4b';
+import { C8C } from '../maps/c8c-flags.js?v=655e26869e4b';
 import {
   C8R, WINGS, WING_MARK, WING_NAME, HERO_GUEST, wingCount, ARRIVE8R, GATE_DUE8R, WIN_GATE8R, CORE8R, WIN_SOL8R, SEAL8R, TRIAL_SEEN8R, FLOOR_SEEN8R,
   MIR8R, FIRE8R, DEV8R, CHASE8R, STAR8R, MISS8R, HALL_ID, NOW_FIELD_ID, lastMapId,
-} from '../maps/c8r-flags.js?v=f8265e96c99a';
-import { FLOOR_SPECS } from '../maps/c8r-wings.js?v=f8265e96c99a';
-import { floorPos } from '../maps/c8r-floor.js?v=f8265e96c99a';
-import { FIRE2_CHASE, FIRE2_CATCH } from '../maps/c8r-rows.js?v=f8265e96c99a';
-import { HALL_POS, HALL_DOORS, CORE_POS } from '../maps/c8r-hall.js?v=f8265e96c99a';
-import { RIFT8R, STATUES8R, HALL_ENTER8R } from '../maps/c8r-field.js?v=f8265e96c99a';
-import { TOKINE_SPOT } from '../maps/ch6c-side.js?v=f8265e96c99a';
-import { MAPS } from '../maps/index.js?v=f8265e96c99a';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=f8265e96c99a';
-import { MONSTERS } from './monsters.js?v=f8265e96c99a';
-import { shiftPeople } from '../world/time-glass.js?v=f8265e96c99a';
-import { lightFire8r } from '../world/c8r-steps.js?v=f8265e96c99a';
+} from '../maps/c8r-flags.js?v=655e26869e4b';
+import { FLOOR_SPECS } from '../maps/c8r-wings.js?v=655e26869e4b';
+import { floorPos } from '../maps/c8r-floor.js?v=655e26869e4b';
+import { FIRE2_CHASE, FIRE2_CATCH } from '../maps/c8r-rows.js?v=655e26869e4b';
+import { HALL_POS, HALL_DOORS, CORE_POS } from '../maps/c8r-hall.js?v=655e26869e4b';
+import { RIFT8R, STATUES8R, HALL_ENTER8R } from '../maps/c8r-field.js?v=655e26869e4b';
+import { TOKINE_SPOT } from '../maps/ch6c-side.js?v=655e26869e4b';
+import { MAPS } from '../maps/index.js?v=655e26869e4b';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=655e26869e4b';
+import { MONSTERS } from './monsters.js?v=655e26869e4b';
+import { shiftPeople } from '../world/time-glass.js?v=655e26869e4b';
+import { lightFire8r } from '../world/c8r-steps.js?v=655e26869e4b';
 // 第3部の はじまりの 目標（story-c9.js の PART3_OPEN で 入れかわる。第90回 Z班）
-import { part2ClearObjective, PART3_OPEN, C9_START_TALK, C9_START_TARGETS } from './story-c9.js?v=f8265e96c99a';
+import { part2ClearObjective, PART3_OPEN, C9_START_TALK, C9_START_TARGETS } from './story-c9.js?v=655e26869e4b';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

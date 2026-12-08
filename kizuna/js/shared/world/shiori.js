@@ -7,34 +7,34 @@
 //   ・まだ 開いて いない しくみは 出さない（数にも 入れない）。先の 章で 開く 物も 入れない
 //   ・ボスの 名前・物語の 先・かくれた 職業の じょうけんは 書かない。名前を 知らない 物は「？？？」
 //   ・物語の 幕の 名前は、その 幕の はじまりの 文字（ゲームの 中の chapter）を 見た あとだけ
-import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=f8265e96c99a';
-import { OBJECTIVE_TALK } from '../data/party-talk.js?v=f8265e96c99a';
-import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=f8265e96c99a';
-import { jobLine } from '../data/fq-common.js?v=f8265e96c99a';
-import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=f8265e96c99a';
-import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=f8265e96c99a';
-import { tmLvCap, tmTitle } from '../data/treasure.js?v=f8265e96c99a';
-import { tmPlaceShort } from '../data/treasure-hint.js?v=f8265e96c99a';
-import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=f8265e96c99a';
-import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=f8265e96c99a';
-import { phantomBook } from '../data/phantom.js?v=f8265e96c99a';
-import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=f8265e96c99a';
-import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=f8265e96c99a';
-import { bestiaryOrder } from '../data/companions.js?v=f8265e96c99a';
-import { MONSTERS } from '../data/monsters.js?v=f8265e96c99a';
-import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=f8265e96c99a';
-import { ITEMS } from '../data/items.js?v=f8265e96c99a';
-import { MAPS, condOk } from '../maps/index.js?v=f8265e96c99a';
-import { jobLabel } from '../job-label.js?v=f8265e96c99a';
+import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=655e26869e4b';
+import { OBJECTIVE_TALK } from '../data/party-talk.js?v=655e26869e4b';
+import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=655e26869e4b';
+import { jobLine } from '../data/fq-common.js?v=655e26869e4b';
+import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=655e26869e4b';
+import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=655e26869e4b';
+import { tmLvCap, tmTitle } from '../data/treasure.js?v=655e26869e4b';
+import { tmPlaceShort } from '../data/treasure-hint.js?v=655e26869e4b';
+import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=655e26869e4b';
+import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=655e26869e4b';
+import { phantomBook } from '../data/phantom.js?v=655e26869e4b';
+import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=655e26869e4b';
+import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=655e26869e4b';
+import { bestiaryOrder } from '../data/companions.js?v=655e26869e4b';
+import { MONSTERS } from '../data/monsters.js?v=655e26869e4b';
+import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=655e26869e4b';
+import { ITEMS } from '../data/items.js?v=655e26869e4b';
+import { MAPS, condOk } from '../maps/index.js?v=655e26869e4b';
+import { jobLabel } from '../job-label.js?v=655e26869e4b';
 // 第80回 E班: ボスに 負けた 時の ヒント（今までに 出た 物。物語の だんに 出す）
-import { bossHintsSeen } from '../data/boss-hints.js?v=f8265e96c99a';
+import { bossHintsSeen } from '../data/boss-hints.js?v=655e26869e4b';
 // 第88回 G4班: 作品の ガチャガチャ・七つの玉
-import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=f8265e96c99a';
-import { workName } from '../data/works.js?v=f8265e96c99a';
+import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=655e26869e4b';
+import { workName } from '../data/works.js?v=655e26869e4b';
 // 第88回 G9班: ドラゴンボール（data/shenron-r88.js）
-import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=f8265e96c99a';
+import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=655e26869e4b';
 // 第88回 G3班: まぼろしの回廊（shared/rivals-r88.js）
-import { rivalTrack, rivalRec } from '../rivals-r88.js?v=f8265e96c99a';
+import { rivalTrack, rivalRec } from '../rivals-r88.js?v=655e26869e4b';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';

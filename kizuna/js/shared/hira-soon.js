@@ -4,9 +4,9 @@
 //   どの ひらめき技を 見るかは 戦いで 本当に ひらめける 物（battle.js の rollHirameki と 同じ: hiraAllowed・ぶきが 合う）
 //   その ひらめき技の もとに なる 技（from の キー）が「ひらめきそうな 技」。普通の 攻撃は '@atk'
 //   サーバーの pub（battle.js）が { id, req: [[もとの 技, 回数, いる 回数], …] } の ならびを おくり、画面（client/battle.js）が 色と 説明の 1行に 使う
-import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=f8265e96c99a';
-import { ABILITIES } from './data/abilities.js?v=f8265e96c99a';
-import { hiraAllowed, weaponOk } from './stats.js?v=f8265e96c99a';
+import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=655e26869e4b';
+import { ABILITIES } from './data/abilities.js?v=655e26869e4b';
+import { hiraAllowed, weaponOk } from './stats.js?v=655e26869e4b';
 
 export const HIRA_SOON_TEXT = 'もうすぐひらめきそう！';
 

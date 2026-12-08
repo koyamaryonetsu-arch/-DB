@@ -3,9 +3,9 @@
 //   ・ボスの 品（1人 1つ）・ふしぎな 力の ある 品・装備している 物は できない
 //   ・もらえる 素材は きたえる ときと 同じ しゅるい（data/forge.js の upgradeMat）。ランク・レア度・+の 数で ふえる
 //   ・バランス: 分解で もらえる 素材は、その 装備を 作る（レシピ）・きたえる のに 使う 素材より 少ない（テストで たしかめる）
-import { ITEMS } from './items.js?v=f8265e96c99a';
-import { RECIPES, upgradeMat } from './forge.js?v=f8265e96c99a';
-import { isShopGear } from './items-rare.js?v=f8265e96c99a';
+import { ITEMS } from './items.js?v=655e26869e4b';
+import { RECIPES, upgradeMat } from './forge.js?v=655e26869e4b';
+import { isShopGear } from './items-rare.js?v=655e26869e4b';
 
 const EQUIP_TYPES = ['weapon', 'armor', 'shield', 'head', 'acc'];
 const RECIPE_OF = new Map(RECIPES.map((r) => [r.id, r]));

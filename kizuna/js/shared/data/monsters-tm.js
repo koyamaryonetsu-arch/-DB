@@ -5,7 +5,7 @@
 // tmPow … 地図 Lv8 からの 主の 強さの 上がりかた（data/treasure.js の tmBossPow。1 が ふつう。第32回）
 // 第117回 T班: 宝の地図 2.0 の 新しい 主 34しゅ（monsters-tm2.js）も ここで まぜる（10テーマ × 4 ＝ 40しゅ。data/tm-themes.js）
 //   前の 6しゅ（手下を よぶ・ためる 大技）は ひみつのダンジョンの 番人・すごろくの ボスにも 使って いるので そのまま
-import { MONSTERS_TM2 } from './monsters-tm2.js?v=f8265e96c99a';
+import { MONSTERS_TM2 } from './monsters-tm2.js?v=655e26869e4b';
 
 const BOSS_STATUS = { sleep: 0.1, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
 

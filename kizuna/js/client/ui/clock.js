@@ -1,7 +1,7 @@
 // 昼と 夜の 時計（ちずの よこの 小さな 丸。お日さま・お月さまが 空を うごく）
-import { el, toast } from './dom.js?v=f8265e96c99a';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=f8265e96c99a';
-import { phaseOf, darkness, PHASE_NAMES, clockHour } from '../../shared/world/clock.js?v=f8265e96c99a';
+import { el, toast } from './dom.js?v=655e26869e4b';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=655e26869e4b';
+import { phaseOf, darkness, PHASE_NAMES, clockHour } from '../../shared/world/clock.js?v=655e26869e4b';
 
 const S = 22;
 const mixHex = (a, b, t) => {

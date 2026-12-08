@@ -4,8 +4,8 @@
 //   使う 所: client/ui/menu.js の skillsView（呪文・技の 覚えた技）と skillOffView（作戦の 使う技を選ぶ）
 // 第119回 R6・R9（家族の 声「職業はいらない」）: 「職業で見る」（learnedJobTabs・LEARN_VIEWS）は 呪文・技・作戦の どちらの 画面からも なくし、ここからも けした
 // ここは 画面に よらない きまり（テスト: test/skill-menu-r71.test.js）
-import { skillTabs } from './skill-tabs.js?v=f8265e96c99a';
-import { sortByStdPower, favSection } from './skill-sort.js?v=f8265e96c99a';
+import { skillTabs } from './skill-tabs.js?v=655e26869e4b';
+import { sortByStdPower, favSection } from './skill-sort.js?v=655e26869e4b';
 
 export const LEARN_SECS = [['spell', '呪文'], ['skill', '特技']];
 

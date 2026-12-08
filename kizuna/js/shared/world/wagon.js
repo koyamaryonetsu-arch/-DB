@@ -1,22 +1,22 @@
 // 馬車（サーバーの きまり）: もらう・乗りかえ・総入れかえ・経験値の おすそわけ・たたかいでの いれかえ
 //   きまりの せつめいは data/wagon.js
-import { MAPS } from '../maps/index.js?v=f8265e96c99a';
-import { scaleExp } from '../data/difficulty.js?v=f8265e96c99a';
-import { COMPANION_SLOTS } from '../data/companions.js?v=f8265e96c99a';
-import { JOBS } from '../data/jobs.js?v=f8265e96c99a';
-import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=f8265e96c99a';
-import { computeStats, fullHeal } from '../stats.js?v=f8265e96c99a';
-import { pub } from '../battle.js?v=f8265e96c99a';
+import { MAPS } from '../maps/index.js?v=655e26869e4b';
+import { scaleExp } from '../data/difficulty.js?v=655e26869e4b';
+import { COMPANION_SLOTS } from '../data/companions.js?v=655e26869e4b';
+import { JOBS } from '../data/jobs.js?v=655e26869e4b';
+import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=655e26869e4b';
+import { computeStats, fullHeal } from '../stats.js?v=655e26869e4b';
+import { pub } from '../battle.js?v=655e26869e4b';
 import {
   partyOf, companionOf, ensureCompanions, stowGear, afterRosterChange, syncParty, nameOfKey, supportInfo,
   famCopy, humanCharIds, dropMissingFam, creditSupportOwner, PARTY_MAX, BATTLE_FILL,
-} from './party.js?v=f8265e96c99a';
+} from './party.js?v=655e26869e4b';
 // 第51回 B: 家族のけいじ板（入れかえで ぬけた 人の ひらめき技）
-import { boardHirameki } from './family-board.js?v=f8265e96c99a';
+import { boardHirameki } from './family-board.js?v=655e26869e4b';
 // 第51回 F: 幻の職業の 記録（馬車に もどる 自分の キャラの ぶん）
-import { addFeats } from './phantom.js?v=f8265e96c99a';
+import { addFeats } from './phantom.js?v=655e26869e4b';
 // 第114回 A1班: お気に入りの 系れつの 入れかえ
-import { favLearned } from '../favorites.js?v=f8265e96c99a';
+import { favLearned } from '../favorites.js?v=655e26869e4b';
 
 const fail = (reason, extra = {}) => ({ ok: false, reason, ...extra });
 const isFam = (k) => String(k || '').startsWith('fam:');

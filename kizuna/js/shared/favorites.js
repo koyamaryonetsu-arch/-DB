@@ -11,16 +11,40 @@
 //     まだ セットの ない 職業は「おすすめ」で うめる（favRecommend）
 //   ・上の 技を 覚えたら（stats.js の gainJobBattles・ひらめき）、同じ 系れつの 下の 技を 入れかえる（favLearned。skill-line.js）
 //   ・前の セーブ: 今の お気に入りが 今の 職業の セット（16こを こえて いたら 前から 16こ。world/save.js の repairChar → favRepair）
-import { ABILITIES, abilityRole, ELEMENT_ORDER } from './data/abilities.js?v=f8265e96c99a';
-import { JOBS } from './data/jobs.js?v=f8265e96c99a';
-import { skillStdPower } from './skill-sort.js?v=f8265e96c99a';
-import { effectTab } from './skill-tabs.js?v=f8265e96c99a';
-import { skillSupersedes, lineTops } from './skill-line.js?v=f8265e96c99a';
+//
+// 第120回 R10: 呪文と 技（特技）で 別々に 16こずつ（1セット 合わせて 32こ まで。docs/plan-r114-skills-kanji.md の「R10の 実装メモ」）
+//   ・どちらかは 戦いの 呪文／特技の 分け方（skill-sort.js の favSection。どちらでも ない 技は「技」の ほうで 数える）
+//   ・おまかせの ならび（favAutoOrder）: 呪文・技 それぞれの 中で 回復 → 強くする・弱くする → 攻撃1体 → 攻撃全体 → そのほか、
+//     同じ 種類の 中は 消費MP（もとの MP）の 少ない じゅん → 今の 一覧の じゅん（弱い じゅん。skill-sort.js）
+//   ・新しく 入れた 技は おまかせの きまりで いちばん 近い 位置（favInsertAt。おまかせの ままなら その 位置・ならびかえた 後も さいごに つけない）
+//   ・前の セーブ: 入って いた 技は 減らさない（呪文・技 それぞれ 16こ まで。ならびも そのまま）
+import { ABILITIES, abilityRole, ELEMENT_ORDER } from './data/abilities.js?v=655e26869e4b';
+import { JOBS } from './data/jobs.js?v=655e26869e4b';
+import { skillStdPower, skillStdMp, favSection } from './skill-sort.js?v=655e26869e4b';
+import { effectTab } from './skill-tabs.js?v=655e26869e4b';
+import { skillSupersedes, lineTops } from './skill-line.js?v=655e26869e4b';
 
+// 呪文・技 それぞれの 数（第120回 R10。前は 合わせて 16こ）
 export const FAV_MAX = 16;
+// 1セットの ぜんぶ（呪文 16 ＋ 技 16）
+export const FAV_TOTAL = FAV_MAX * 2;
 
-// いっぱいの ときの 知らせ（画面と サーバーで おなじ）
-export const FAV_FULL_TEXT = `お気に入りは1つの職業で${FAV_MAX}個まで。「お気に入り」のタブで、使わない技を外してから入れよう。`;
+// 呪文と 技の まとまり（id・見出しの 名前。戦いの ★お気に入り・メニューの お気に入りで おなじ）
+export const FAV_GROUPS = [['spell', '呪文'], ['skill', '技']];
+
+// その 技は 呪文か 技か（どちらでも ない 物〈なぞに答える など〉は 技で 数える）
+export function favGroup(id) {
+  return favSection(ABILITIES[id]) === 'spell' ? 'spell' : 'skill';
+}
+
+// いっぱいの ときの 知らせ（画面と サーバーで おなじ）。g: 'spell' | 'skill'
+export const FAV_FULL_TEXTS = {
+  spell: `呪文のお気に入りは${FAV_MAX}個まで。「お気に入り」のタブで、使わない呪文を外してから入れよう。`,
+  skill: `技のお気に入りは${FAV_MAX}個まで。「お気に入り」のタブで、使わない技を外してから入れよう。`,
+};
+export const favFullText = (id) => FAV_FULL_TEXTS[favGroup(id)];
+// 前からの 名前（技の ほうの 文）
+export const FAV_FULL_TEXT = FAV_FULL_TEXTS.skill;
 
 // 今の お気に入り（ある 技だけ・かさならない）
 export function favClean(cur) {
@@ -29,10 +53,92 @@ export function favClean(cur) {
   return out;
 }
 
+// その まとまりの 数
+export function favCount(list, g) {
+  return favClean(list).filter((x) => favGroup(x) === g).length;
+}
+
+// 呪文・技 それぞれ 16こ まで（こえた 分は 後ろを すてる。ならびは そのまま）
+export function favCap(list) {
+  const n = { spell: 0, skill: 0 };
+  return favClean(list).filter((x) => ++n[favGroup(x)] <= FAV_MAX);
+}
+
 // これ以上 入れられないか（learned: 覚えている 技の Set。あれば 覚えていない 技は 数えない）
-export function favFull(cur, learned = null) {
-  const list = favClean(cur);
-  return (learned ? list.filter((x) => learned.has(x)) : list).length >= FAV_MAX;
+//   第120回 R10: id … 入れたい 技（その 技の まとまりで 見る）。ない 時は 呪文・技 どちらも いっぱいか
+export function favFull(cur, learned = null, id = null) {
+  const list = favClean(cur).filter((x) => !learned || learned.has(x));
+  if (id) return favCount(list, favGroup(id)) >= FAV_MAX;
+  return favCount(list, 'spell') >= FAV_MAX && favCount(list, 'skill') >= FAV_MAX;
+}
+
+// ───── 第120回 R10: おまかせの ならび ─────
+// 種類の じゅん（戦いの タブと おなじ 決め方。skill-tabs.js の effectTab）
+const AUTO_RANK = { heal: 0, buff: 1, debuff: 1, one: 2, all: 3, other: 4 };
+export function favAutoRank(id) {
+  return AUTO_RANK[effectTab(ABILITIES[id])] ?? 4;
+}
+
+// おまかせの くらべ（小さい ほうが 前）。種類 → 消費MP → 今の 一覧の じゅん（ダメージ・回復の ある 技が 先・弱い じゅん）→ id
+export function favAutoCmp(x, y) {
+  const r = favAutoRank(x) - favAutoRank(y);
+  if (r) return r;
+  const m = skillStdMp(x) - skillStdMp(y);
+  if (m) return m;
+  const px = skillStdPower(x), py = skillStdPower(y);
+  if ((px > 0) !== (py > 0)) return px > 0 ? -1 : 1;
+  if (px !== py) return px - py;
+  return x < y ? -1 : x > y ? 1 : 0;
+}
+
+// おまかせの ならび（呪文 → 技。それぞれの 中は favAutoCmp）
+export function favAutoOrder(list) {
+  const l = favClean(list);
+  return ['spell', 'skill'].flatMap((g) => l.filter((x) => favGroup(x) === g).sort(favAutoCmp));
+}
+
+// おまかせの ならびか（ならびかえて いないか）
+export function favIsAuto(list) {
+  const l = favClean(list);
+  return ['spell', 'skill'].every((g) => {
+    const s = l.filter((x) => favGroup(x) === g);
+    return s.every((x, i) => i === 0 || favAutoCmp(s[i - 1], x) < 0);
+  });
+}
+
+// 新しい 技を 入れる 位置（同じ まとまりの 中の 何番め）
+//   お任せの きまりと くらべて、前後が 逆に なる 組が いちばん 少ない 所。同じ 時は となりに 同じ 種類（回復・強くする …）の 技が ある 所 → 前の ほう。
+//   お任せの ままなら お任せの 位置。並び替えた 後も いちばん 近い 所（さいごに つけない）
+export function favInsertAt(sec, id) {
+  const r = favAutoRank(id);
+  let best = 0, bestCost = Infinity;
+  for (let k = 0; k <= sec.length; k++) {
+    let cost = 0;
+    for (let i = 0; i < sec.length; i++) {
+      const c = favAutoCmp(sec[i], id);
+      if (i < k ? c > 0 : c < 0) cost += 2;
+    }
+    // となりに 同じ 種類が ない 時は 少しだけ 悪い（同じ 数の 時だけ 効く）
+    if (!(k > 0 && favAutoRank(sec[k - 1]) === r) && !(k < sec.length && favAutoRank(sec[k]) === r)) cost += 1;
+    if (cost < bestCost) {
+      best = k;
+      bestCost = cost;
+    }
+  }
+  return best;
+}
+
+// list に id を 入れた 新しい 配列（同じ まとまりの 技の 間の いちばん 近い 位置）
+export function favInsert(list, id) {
+  const l = favClean(list).filter((x) => x !== id);
+  const g = favGroup(id);
+  const sec = l.filter((x) => favGroup(x) === g);
+  const k = favInsertAt(sec, id);
+  if (k < sec.length) l.splice(l.indexOf(sec[k]), 0, id);
+  else if (sec.length) l.splice(l.indexOf(sec[sec.length - 1]) + 1, 0, id);
+  else if (g === 'spell') l.unshift(id);
+  else l.push(id);
+  return l;
 }
 
 // お気に入りを かえる（op: add・remove・up・down）。もどりち: { ok, list, full }
@@ -43,9 +149,12 @@ export function favApply(cur, id, op, learned = null) {
   const i = list.indexOf(id);
   if (op === 'add') {
     if (i >= 0) return { ok: true, list };
-    if (list.length >= FAV_MAX && learned) list = list.filter((x) => learned.has(x));
-    if (list.length >= FAV_MAX) return { ok: false, full: true, list: favClean(cur) };
-    list.push(id);
+    // 第120回 R10: 呪文・技 それぞれ 16こ。いっぱいの 時は その まとまりの 覚えて いない 技を すてる
+    const g = favGroup(id);
+    if (favCount(list, g) >= FAV_MAX && learned) list = list.filter((x) => favGroup(x) !== g || learned.has(x));
+    if (favCount(list, g) >= FAV_MAX) return { ok: false, full: true, list: favClean(cur) };
+    // 第120回 R10: おまかせの きまりで いちばん 近い 位置に（さいごに つけない）
+    list = favInsert(list, id);
   } else if (op === 'remove') {
     if (i >= 0) list.splice(i, 1);
   } else if (op === 'up' || op === 'down') {
@@ -61,13 +170,14 @@ export function favApply(cur, id, op, learned = null) {
 //   今の お気に入りは 今の 職業の セット（16こを こえたら 前から 16こ）。favSets は ある 時だけ（ない 職業の 物は 消す）
 export function favRepair(c) {
   if (!c || typeof c !== 'object' || c.species) return c;
-  if (c.favorites !== undefined) c.favorites = favClean(c.favorites).slice(0, FAV_MAX);
+  // 第120回 R10: 呪文・技 それぞれ 16こ まで（前の 合わせて 16こ の セーブは 減らない）
+  if (c.favorites !== undefined) c.favorites = favCap(c.favorites);
   if (c.favSets !== undefined) {
     const src = c.favSets && typeof c.favSets === 'object' && !Array.isArray(c.favSets) ? c.favSets : {};
     const out = {};
     for (const [jid, list] of Object.entries(src)) {
       if (!Object.prototype.hasOwnProperty.call(JOBS, jid) || jid === c.job) continue;
-      out[jid] = favClean(list).slice(0, FAV_MAX);
+      out[jid] = favCap(list);
     }
     if (Object.keys(out).length) c.favSets = out;
     else delete c.favSets;
@@ -88,9 +198,10 @@ export function favSetOf(c, jobId) {
 export function favSwitchJob(c, fromJob, toJob, recommend) {
   if (!c || c.species || !toJob || fromJob === toJob) return false;
   const sets = c.favSets && typeof c.favSets === 'object' && !Array.isArray(c.favSets) ? c.favSets : {};
-  if (fromJob && JOBS[fromJob]) sets[fromJob] = favClean(c.favorites).slice(0, FAV_MAX);
+  if (fromJob && JOBS[fromJob]) sets[fromJob] = favCap(c.favorites);
   const had = Array.isArray(sets[toJob]);
-  c.favorites = had ? favClean(sets[toJob]).slice(0, FAV_MAX) : favClean(recommend ? recommend() : []).slice(0, FAV_MAX);
+  // 第120回 R10: おすすめで うめた セットは おまかせの ならび
+  c.favorites = had ? favCap(sets[toJob]) : favAutoOrder(favCap(recommend ? recommend() : []));
   delete sets[toJob];
   if (Object.keys(sets).length) c.favSets = sets;
   else delete c.favSets;
@@ -107,6 +218,9 @@ export function favLearned(c, ids) {
   let changed = false;
   const fix = (list) => {
     if (!Array.isArray(list) || !list.length) return list;
+    // 第120回 R10: おまかせの ならびの ままの セットは、入れかえた 後も おまかせの ならびに
+    const auto = favIsAuto(list);
+    let mine = false;
     let out = list.slice();
     for (const h of news) {
       if (out.some((x) => skillSupersedes(x, h))) continue;
@@ -117,9 +231,9 @@ export function favLearned(c, ids) {
       const j = out.indexOf(lows[0]);
       if (out.includes(h)) out.splice(j, 1);
       else out[j] = h;
-      changed = true;
+      changed = mine = true;
     }
-    return out;
+    return auto && mine ? favAutoOrder(out) : out;
   };
   if (Array.isArray(c.favorites)) c.favorites = fix(c.favorites);
   if (c.favSets && typeof c.favSets === 'object') for (const k of Object.keys(c.favSets)) c.favSets[k] = fix(c.favSets[k]);

@@ -9,13 +9,13 @@
 // ・炎の 柱（a・b）は 時間で かわるがわる ふき上がる（'@fireA'・'@fireB'。world/clock.js の timeFlag）
 // ・みちびきの糸・リレミトは 使える（1階の 城の 門 → 影の城の 前の 小島）。魔物は B8 の 出現表（plan-ch5.md の 17）
 // クモイ地方の 影の城の 前の 小島から 城の 門への 風の道（c5_croad の あと）も ここで たす（attachCastle）。だいほんは data/story-castle.js
-import { T, parseRows } from '../tiles.js?v=f8265e96c99a';
-import { npc } from './npc.js?v=f8265e96c99a';
-import { CASTLE_ROWS, CASTLE_W, CASTLE_H, CASTLE_OX, CASTLE_OY } from './castle-rows.js?v=f8265e96c99a';
-import { KUMOI_POS } from './kumoi.js?v=f8265e96c99a';
-import { K7 } from './earth.js?v=f8265e96c99a';
-import { CASTLE_TREASURE } from '../data/items-castle.js?v=f8265e96c99a';
-import { CASTLE_TOP_ARRIVE } from './castle-top.js?v=f8265e96c99a';
+import { T, parseRows } from '../tiles.js?v=655e26869e4b';
+import { npc } from './npc.js?v=655e26869e4b';
+import { CASTLE_ROWS, CASTLE_W, CASTLE_H, CASTLE_OX, CASTLE_OY } from './castle-rows.js?v=655e26869e4b';
+import { KUMOI_POS } from './kumoi.js?v=655e26869e4b';
+import { K7 } from './earth.js?v=655e26869e4b';
+import { CASTLE_TREASURE } from '../data/items-castle.js?v=655e26869e4b';
+import { CASTLE_TOP_ARRIVE } from './castle-top.js?v=655e26869e4b';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 物語の すすみぐあい（data/story-ch5.js の CH5_STEPS の c5_gather の うしろ。plan-ch5.md の 17 の 名前の 約束）

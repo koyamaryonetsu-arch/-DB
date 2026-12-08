@@ -3,14 +3,14 @@
 // ・もう 読んだ 階は、しおりに のこった 短い ことばだけ（なんどでも）
 // ・時計塔の 外では 使えない
 // だいほんを はじめるので、だいほんの しくみ scripts.js を 読む（story-ch6c.js は ここを 読まない）
-import { MAPS } from '../maps/index.js?v=f8265e96c99a';
-import { BM } from '../maps/tokei.js?v=f8265e96c99a';
-import { hasKeyItem } from '../stats.js?v=f8265e96c99a';
-import { ScriptRun } from './scripts.js?v=f8265e96c99a';
-import { partyOf } from './party.js?v=f8265e96c99a';
-import { TK_HINTS, BOOKMARK } from '../data/story-ch6c.js?v=f8265e96c99a';
+import { MAPS } from '../maps/index.js?v=655e26869e4b';
+import { BM } from '../maps/tokei.js?v=655e26869e4b';
+import { hasKeyItem } from '../stats.js?v=655e26869e4b';
+import { ScriptRun } from './scripts.js?v=655e26869e4b';
+import { partyOf } from './party.js?v=655e26869e4b';
+import { TK_HINTS, BOOKMARK } from '../data/story-ch6c.js?v=655e26869e4b';
 // 第6章 Step 6: 6〜10階の ページ（story-ch6d.js）
-import { TK6_HINTS } from '../data/story-ch6d.js?v=f8265e96c99a';
+import { TK6_HINTS } from '../data/story-ch6d.js?v=655e26869e4b';
 
 const HINTS = { ...TK_HINTS, ...TK6_HINTS };
 

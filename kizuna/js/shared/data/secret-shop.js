@@ -4,12 +4,12 @@
 //   ・ここでしか 買えない 回復薬（items-secret.js）を 運しだいで 2〜3こ
 //   品ぞろえは その ちょうせんの seed と 階で きまる（いっしょに 入った 家族は おなじ 店）
 //   店の 画面は ふつうの お店（client/ui/shop.js）。レア装備は 店の ねだんが ない ので prices で わたす（world/services.js）
-import { ITEMS } from './items.js?v=f8265e96c99a';
-import { SHOPS } from './shops.js?v=f8265e96c99a';
-import { rareIds } from './rare-loot.js?v=f8265e96c99a';
-import { SD_POTIONS } from './items-secret.js?v=f8265e96c99a';
-import { makeRng } from '../rng.js?v=f8265e96c99a';
-import { sdFloorSeed } from './secret.js?v=f8265e96c99a';
+import { ITEMS } from './items.js?v=655e26869e4b';
+import { SHOPS } from './shops.js?v=655e26869e4b';
+import { rareIds } from './rare-loot.js?v=655e26869e4b';
+import { SD_POTIONS } from './items-secret.js?v=655e26869e4b';
+import { makeRng } from '../rng.js?v=655e26869e4b';
+import { sdFloorSeed } from './secret.js?v=655e26869e4b';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const SD_SHOP_KEEPER = '不思議な商人';

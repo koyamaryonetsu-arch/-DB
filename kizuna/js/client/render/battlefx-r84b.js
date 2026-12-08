@@ -21,7 +21,7 @@
 //  r84b_kokoro  心の水（しずかな 水の わ）
 //  ranma_sig    （上の 看板の技）
 // ・どれも 2.2びょう いないで おわる。あたる じかんは R84B_HIT（battle.js の HIT_DELAY に まぜる）
-import { PARTY_ANIMS } from './battlefx-jobs2.js?v=f8265e96c99a';
+import { PARTY_ANIMS } from './battlefx-jobs2.js?v=655e26869e4b';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 
