@@ -50,9 +50,9 @@ const TREASURE = {
   // さかさのピラミッド 2階（天じょうの 宝箱）
   c9ct_scarab_gi: { ...A('gi', 4, K.q3), ...TK, name: 'こがねスカラベの道着', bonus: { agi: 14, str: 10 }, resist: { dark: 0.85 }, desc: '金色の虫のはねのように、きらきら光る道着。素早さと力が上がる。闇に少し強い。' },
   // さかさのピラミッド 3階
-  c9ct_upside_helm: { ...H(true, 4, K.q6), ...TK, name: 'さかさ王のかぶと', bonus: { hp: 52, def: 10 }, resist: { wind: 0.85 }, desc: '天井にさかさにかざられていた、王様のかぶと。HPと守りが上がる。風に少し強い。' },
+  c9ct_upside_helm: { ...H(true, 4, K.q6), ...TK, name: '逆さ王のかぶと', bonus: { hp: 52, def: 10 }, resist: { wind: 0.85 }, desc: '天井に逆さにかざられていた、王様のかぶと。HPと守りが上がる。風に少し強い。' },
   // さかさのピラミッド 4階（さかさの 大広間）
-  c9ct_star_robe: { ...A('robe', 4, K.q8), ...TK, name: 'さかさの星のローブ', bonus: { mag: 18, heal: 14 }, resist: { light: 0.8, dark: 0.85 }, desc: '夜空の星が、下から上へ流れるもようのローブ。魔力と回復の力が上がる。光に強く、闇に少し強い。' },
+  c9ct_star_robe: { ...A('robe', 4, K.q8), ...TK, name: '逆さの星のローブ', bonus: { mag: 18, heal: 14 }, resist: { light: 0.8, dark: 0.85 }, desc: '夜空の星が、下から上へ流れるもようのローブ。魔力と回復の力が上がる。光に強く、闇に少し強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────
@@ -61,16 +61,16 @@ const BOSS = {
   // なぞの番人 ナゾカケ: 1人 1つの アクセサリーと、なぞなぞブーメラン（今までで いちばん 強い ブーメラン）
   c9cb_riddle_charm: {
     ...C(3), ...PB, boss: 'c9c_nazokake', unique: true, name: 'なぞの番人のくびかざり', bonus: { hp: 124, str: 33, def: 35, mag: 37, agi: 30, heal: 28 }, resist: { wind: 0.8, confuse: 0.6 },
-    desc: 'ナゾカケが、くびにさげていた石のくびかざり。だれでも装備でき、すべての力が大きく上がる。混乱しにくい。',
+    desc: 'ナゾカケが、くびにさげていた石のくびかざり。だれでも装備でき、全ての力が大きく上がる。混乱しにくい。',
   },
   c9cb_riddle_boomerang: {
     ...W('boomerang', 5, 2.06), ...PB, boss: 'c9c_nazokake', name: 'なぞなぞブーメラン', bonus: { agi: 18, mag: 10 }, crit: 0.02, resist: { wind: 0.85 },
-    desc: 'ナゾカケの、さかさの三角のブーメラン。今までのどのブーメランよりも強い。',
+    desc: 'ナゾカケの、逆さの三角のブーメラン。今までのどのブーメランよりも強い。',
   },
   // ヒックリカエール2号: 1人 1つの アクセサリーと、すなどけいの短剣（今までで いちばん 強い 短剣）
   c9cb_trio_goggles: {
     ...C(3), ...PB, boss: 'c9c_hikkuri', unique: true, name: 'ホシドロ一味のゴーグル', bonus: { hp: 130, str: 36, def: 32, mag: 33, agi: 32, heal: 24 }, resist: { bolt: 0.75, blind: 0.6 },
-    desc: 'ホシドロ一味が、メカの中でかけていたゴーグル。だれでも装備でき、すべての力が大きく上がる。雷に強い。',
+    desc: 'ホシドロ一味が、メカの中でかけていたゴーグル。だれでも装備でき、全ての力が大きく上がる。雷に強い。',
   },
   c9cb_sand_dagger: {
     ...W('dagger', 5, 2.08), ...PB, boss: 'c9c_hikkuri', name: '砂時計の短剣', bonus: { agi: 20, str: 12 }, crit: 0.03,

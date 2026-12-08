@@ -18,12 +18,12 @@
 //   LINE の 1通（LINE_MAX）を こえる ときは 2通、3通…に 分ける（splitCode）:
 //     KIZUNA-5-P1/2-<まとめの しるし 8もじ>-<きれはしの 文字数 36進>-<きれはし>  … どの じゅんで はりつけても、そろえば 読める
 // KIZUNA-1〜4 も ずっと 読める
-import { repairChar, upgradeSave, SAVE_VERSION } from './save.js?v=2c05a166649e';
-import { dropGoneFamily } from '../data/wagon.js?v=2c05a166649e';
-import { packFeats, unpackFeats } from './phantom.js?v=2c05a166649e';
-import { MAPS } from '../maps/index.js?v=2c05a166649e';
-import { cmPack, cmUnpack, toB64u, fromB64u, crc32, packExplored, unpackExplored } from './transfer-pack.js?v=2c05a166649e';
-import { PRIME_5 } from './transfer-prime.js?v=2c05a166649e';
+import { repairChar, upgradeSave, SAVE_VERSION } from './save.js?v=b4a0d7e779b4';
+import { dropGoneFamily } from '../data/wagon.js?v=b4a0d7e779b4';
+import { packFeats, unpackFeats } from './phantom.js?v=b4a0d7e779b4';
+import { MAPS } from '../maps/index.js?v=b4a0d7e779b4';
+import { cmPack, cmUnpack, toB64u, fromB64u, crc32, packExplored, unpackExplored } from './transfer-pack.js?v=b4a0d7e779b4';
+import { PRIME_5 } from './transfer-prime.js?v=b4a0d7e779b4';
 
 const PREFIX = 'KIZUNA-2-';
 const PREFIX_V1 = 'KIZUNA-1-';
@@ -449,9 +449,9 @@ function parseV5(code) {
   try {
     bytes = cmUnpack(fromB64u(data.slice(0, n)), 4000000, prime());
   } catch {
-    return { bad: 'コードがこわれているみたい（どこかの文字がかわっています）' };
+    return { bad: 'コードがこわれているみたい（どこかの文字が変わっています）' };
   }
-  if (crc32(bytes) !== m[1]) return { bad: 'コードがこわれているみたい（どこかの文字がかわっています）' };
+  if (crc32(bytes) !== m[1]) return { bad: 'コードがこわれているみたい（どこかの文字が変わっています）' };
   try {
     return { json: new TextDecoder('utf-8', { fatal: true }).decode(bytes) };
   } catch {

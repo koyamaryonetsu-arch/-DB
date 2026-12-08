@@ -14,14 +14,14 @@
 // ・ふつうの オート: 大ほうかいが 自分の 番より 先に 来る とき、HPが へっていれば よく 身を 守る（battle-ch6.js の AUTO_GUARD）
 // ・リオンの けいこ（person: 'rion'）… 見た目を リオン（data/companions-tokei.js の RION_GUEST）に する（がめんは 人の 絵）
 // ・時のまぼろし（base … もとの ボス）… しかけは もとの まま。がめんと 技の 名前は もとの ボスで 見る（c.base）
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { ZEN_GEARS } from './data/monsters-tokei6.js?v=2c05a166649e';
-import { RION_GUEST } from './data/companions-tokei.js?v=2c05a166649e';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { ZEN_GEARS } from './data/monsters-tokei6.js?v=b4a0d7e779b4';
+import { RION_GUEST } from './data/companions-tokei.js?v=b4a0d7e779b4';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=2c05a166649e';
-import { canUse } from './ai.js?v=2c05a166649e';
-import { applyTimes } from './battle-road.js?v=2c05a166649e';
+import { atbRate, pub } from './battle.js?v=b4a0d7e779b4';
+import { canUse } from './ai.js?v=b4a0d7e779b4';
+import { applyTimes } from './battle-road.js?v=b4a0d7e779b4';
 
 export const COLLAPSE = 'm6z_zm_collapse';
 // しかけの おわりの 技（前ぶれ → 大技）。ID は battle-ch6.js・battle-road.js・battle-tokei.js と おなじ
@@ -42,10 +42,10 @@ const handOf = (c) => ({ start: 1, max: 12, back: 3, revive: 6, warn: 10, ...(ze
 
 // しかけごとの はじめの ことば（家来の 名前で、何を すれば よいか 分かる ように）
 const STAGE_INTRO = {
-  sand: ['{a}のうしろに、大きな砂時計が浮かび上がった…！', '（サンドクロックの力…！砂が落ちきると大砂流。氷でこおらせよう！）'],
-  gear: ['{a}のむねで、大きな歯車が、ギリギリと回り始めた…！', '（ギアドンの力…！時を覚えたら、雷を2回当てて歯車をこわそう！）'],
-  pend: ['{a}のうしろで、大きなふりこが、ゆれ始めた…！', '（ペンデュラの力…！ねらわれた人と、大ふりこの前は、身を守ろう！）'],
-  bell: ['{a}の頭の上に、大きなかねがあらわれた…！', '（カリヨンの力…！かねが鳴る前に、身を守ろう！）'],
+  sand: ['{a}の後ろに、大きな砂時計が浮かび上がった…！', '（サンドクロックの力…！砂が落ちきると大砂流。氷で凍らせよう！）'],
+  gear: ['{a}の胸で、大きな歯車が、ギリギリと回り始めた…！', '（ギアドンの力…！時を覚えたら、雷を2回当てて歯車をこわそう！）'],
+  pend: ['{a}の後ろで、大きなふりこが、ゆれ始めた…！', '（ペンデュラの力…！ねらわれた人と、大ふりこの前は、身を守ろう！）'],
+  bell: ['{a}の頭の上に、大きなかねが現れた…！', '（カリヨンの力…！かねが鳴る前に、身を守ろう！）'],
 };
 const fmt = (s, c) => s.replaceAll('{a}', c.name);
 
@@ -67,7 +67,7 @@ export function setupTokei6(b) {
     if (zc) {
       e.zen = { phase: 1, idx: 0, st: null, armed: false, fire: false, recSeen: false, hand: 0, down: {}, collapses: 0, breaks: 0 };
       e.c6 = { kind: 'zen' };
-      lines.push(`${e.name}は、大きな時計の針を、しずかにかまえた…！`, '（家来たちの力を、順番に使ってくるようだ…！）');
+      lines.push(`${e.name}は、大きな時計の針を、静かに構えた…！`, '（家来たちの力を、順番に使ってくるようだ…！）');
       startStage(b, e, zc.order[0], lines);
     }
   }
@@ -194,7 +194,7 @@ export function tokei6Phase(b, t, ev) {
   for (const g of added) g.atb = 0;
   if (added.length) ev.joined = (ev.joined || []).concat(added.map(pub));
   ev.phaseLines = (ev.phaseLines || []).concat(
-    `${t.name}のまわりに、${added.length}つの歯車があらわれた！`,
+    `${t.name}の周りに、${added.length}つの歯車が現れた！`,
     `（${t.name}が動くたびに、針が1時間進む…12時で、時の大ほうかい…！）`,
     '（歯車は、弱点でこわせば、針がもどりそうだ…！炎の歯車は氷・水の歯車は雷・影の歯車は光）',
   );

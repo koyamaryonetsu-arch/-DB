@@ -21,7 +21,7 @@ export const R66C_ABILITIES = {
   sor_enzetsu: {
     name: '所信表明演説', kana: 'しょしんひょうめいえんぜつ', kind: 'skill', job: 'souri', mp: 12, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'mag'], mult: 1.35, dur: 45 },
-    desc: '国の進む道を、みんなの前で力強く話す。仲間全員の攻撃力と魔力が上がる。', cast: '{a}「みなさん、いっしょに前へ進みましょう！」', anim: 'r66c_speech',
+    desc: '国の進む道を、みんなの前で力強く話す。仲間全員の攻撃力と魔力が上がる。', cast: '{a}「みなさん、一緒に前へ進みましょう！」', anim: 'r66c_speech',
   },
   sor_kakugi: {
     name: '閣議決定', kana: 'かくぎけってい', kind: 'skill', job: 'souri', mp: 14, target: 'allies', role: 'sup',
@@ -36,7 +36,7 @@ export const R66C_ABILITIES = {
   sor_kyufu: {
     name: 'みんなに給付金', kana: 'みんなにきゅうふきん', kind: 'skill', job: 'souri', mp: 20, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [100, 125], thr: 50 }, { type: 'mpHeal', base: [6, 10] }] },
-    desc: '国から、みんなにお金をくばる。仲間全員のHPとMPを回復する。', cast: '{a}「みなさんに、給付金をおとどけします！」', anim: 'coins',
+    desc: '国から、みんなにお金を配る。仲間全員のHPとMPを回復する。', cast: '{a}「みなさんに、給付金をおとどけします！」', anim: 'coins',
   },
   sor_kaisan: {
     name: '解散総選挙', kana: 'かいさんそうせんきょ', kind: 'skill', job: 'souri', mp: 24, target: 'enemies',
@@ -44,10 +44,10 @@ export const R66C_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'magic', element: 'blast', base: [120, 145], thr: 70 },
-        { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、選挙の準備でいそがしい！', failMsg: '{t}は、選挙に出なかった！' },
+        { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、選挙の準備で忙しい！', failMsg: '{t}は、選挙に出なかった！' },
       ],
     },
-    desc: '「解散！」の一声で、国じゅうが大騒ぎ。敵全体にダメージ。選挙の準備で、行動がおくれる敵もいる。', cast: '{a}「ここに、解散を宣言します！」', anim: 'r66c_kaisan',
+    desc: '「解散！」の一声で、国じゅうが大騒ぎ。敵全体にダメージ。選挙の準備で、行動が遅れる敵もいる。', cast: '{a}「ここに、解散を宣言します！」', anim: 'r66c_kaisan',
   },
   sor_summit: {
     name: 'サミット', kana: 'さみっと', kind: 'skill', job: 'souri', mp: 20, target: 'allies', role: 'sup',
@@ -88,7 +88,7 @@ export const R66C_ABILITIES = {
     effect: {
       type: 'multi',
       parts: [
-        { type: 'atbSet', add: 35, msg: '{t}は、背筋がぴんとのびた！' },
+        { type: 'atbSet', add: 35, msg: '{t}は、背筋がぴんと伸びた！' },
         { type: 'buff', stat: 'atk', mult: 1.4, dur: 40 },
       ],
     },
@@ -175,12 +175,12 @@ export const R66C_ABILITIES = {
   ano_mail: {
     name: 'なぞのメール', kana: 'なぞのめーる', kind: 'skill', job: 'ano_kata', mp: 10, target: 'enemies', role: 'sup',
     effect: { type: 'debuff', stat: 'agi', mult: 0.7, dur: 40, chance: 0.85 },
-    desc: 'あの方から、秘密のメールがとどく。不思議な音がひびいて、敵全体の素早さが下がる。', cast: 'ピ・ポ・パ…♪{a}は、秘密のメールを送った。', anim: 'r66c_mail',
+    desc: 'あの方から、秘密のメールが届く。不思議な音がひびいて、敵全体の素早さが下がる。', cast: 'ピ・ポ・パ…♪{a}は、秘密のメールを送った。', anim: 'r66c_mail',
   },
   ano_karasu: {
     name: 'カラスの大群', kana: 'からすのたいぐん', kind: 'skill', job: 'ano_kata', mp: 14, target: 'enemies',
     effect: { type: 'phys', mult: 0.6, hits: 3, element: 'dark' },
-    desc: '黒いカラスがむれになって、敵全体を3回つつく。闇のダメージ。', cast: 'カア、カア…{a}のまわりに、黒いカラスがむらがった！', anim: 'r66c_crow',
+    desc: '黒いカラスがむれになって、敵全体を3回つつく。闇のダメージ。', cast: 'カア、カア…{a}の周りに、黒いカラスがむらがった！', anim: 'r66c_crow',
   },
   ano_kusuri: {
     name: 'なぞの黒い薬', kana: 'なぞのくろいくすり', kind: 'skill', job: 'ano_kata', mp: 16, target: 'enemy', role: 'sup',
@@ -201,7 +201,7 @@ export const R66C_ABILITIES = {
   ano_shotai: {
     name: '正体は秘密', kana: 'しょうたいはひみつ', kind: 'skill', job: 'ano_kata', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'eva', add: 0.3, dur: 40 }, { type: 'buff', stat: 'agi', mult: 1.5, dur: 40 }] },
-    desc: 'だれも顔を知らない。かげにかくれて、自分の素早さが上がり、敵の攻撃もかわしやすくなる。', cast: '{a}のすがたが、黒いかげにとけこんだ…', anim: 'r66c_shadow',
+    desc: 'だれも顔を知らない。かげにかくれて、自分の素早さが上がり、敵の攻撃もかわしやすくなる。', cast: '{a}の姿が、黒いかげに溶け込んだ…', anim: 'r66c_shadow',
   },
   ano_kage: {
     name: '黒いかげのささやき', kana: 'くろいかげのささやき', kind: 'skill', job: 'ano_kata', mp: 20, target: 'enemies',

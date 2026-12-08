@@ -28,7 +28,7 @@ export const MONSTERS_HOSHIYOMI = {
     race: 'demon', size: 'm', hit: 'slash', region: 6,
     resist: { bolt: 1.3, dark: 0.7, light: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.5, blind: 0.5 }, drops: { common: ['smoke_ball', 10], rare: ['seed_agi', 120] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_agent_shot' }, { w: 2, id: 'm_agent_smoke', cond: 'notRecent:m_agent_smoke' }, { w: 1, id: 'm_agent_drug', cond: 'notRecent:m_agent_drug' }],
-    desc: '黒い服に黒いぼうしの、あやしい男。だれかを探して、星読みの里のまわりをうろついている。雷がよく効く。',
+    desc: '黒い服に黒いぼうしの、あやしい男。だれかを探して、星読みの里の周りをうろついている。雷がよく効く。',
   },
   // 星読みフクロウ: 夜空を 見上げる 大きな フクロウ。星の まなざしで 混乱させる
   star_owl: {
@@ -44,7 +44,7 @@ export const MONSTERS_HOSHIYOMI = {
     race: 'slime', size: 's', region: 6,
     resist: { dark: 1.3, light: 0.4, ice: 0.8, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['herb', 5], rare: ['seed_def', 120] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_stardust_hop' }, { w: 2, id: 'm_stardust_shine', cond: 'notRecent:m_stardust_shine' }],
-    desc: '流れ星のかけらをすいこんだスライム。体の中で星くずがきらきら光る。闇がよく効く。',
+    desc: '流れ星のかけらを吸い込んだスライム。体の中で星くずがきらきら光る。闇がよく効く。',
   },
 
   // ── ノクトの思い出の迷宮（1〜3階）──
@@ -54,7 +54,7 @@ export const MONSTERS_HOSHIYOMI = {
     race: 'undead', size: 'm', flying: true, region: 6,
     resist: { light: 1.4, dark: 0.3, ice: 0.6, poison: 0, sleep: 0, confuse: 0.5 }, drops: { common: ['magic_water', 10], rare: ['seed_mag', 120] },
     actions: [{ w: 3, id: 'm_ghost_tear' }, { w: 2, id: 'm_ghost_cling' }, { w: 2, id: 'm_ghost_song', cond: 'notRecent:m_ghost_song' }, { w: 1, id: 'attack' }],
-    desc: 'ひとりぼっちのさびしさが、形になったゆうれい。だれかにしがみついて、はなれようとしない。光がよく効く。',
+    desc: 'ひとりぼっちのさびしさが、形になったゆうれい。だれかにしがみついて、離れようとしない。光がよく効く。',
   },
   // ひとりぼっちの人形: 思い出の 中に すてられた ぬいぐるみ。くるくる 回って ぶつかる
   lonely_doll: {
@@ -62,7 +62,7 @@ export const MONSTERS_HOSHIYOMI = {
     race: 'material', size: 's', hit: 'slash', region: 6,
     resist: { fire: 1.3, ice: 0.9, dark: 0.7, poison: 0, sleep: 0.5, confuse: 0.4 }, drops: { common: ['moonherb', 8], rare: ['seed_def', 120] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_doll_spin' }, { w: 1, id: 'm_doll_mend', cond: ['hpBelow:0.6', 'notRecent:m_doll_mend'] }, { w: 2, id: 'm_doll_stare', cond: 'notRecent:m_doll_stare' }],
-    desc: '思い出の中にわすれられた、ぬいぐるみの人形。だれかにだきしめてほしくて、くるくる回る。炎がよく効く。',
+    desc: '思い出の中に忘れられた、ぬいぐるみの人形。だれかにだきしめてほしくて、くるくる回る。炎がよく効く。',
   },
   // かげぼうし: 足もとの 影が ひとりで 歩きだした もの。影ふみで 動けなくする
   kage_boushi: {
@@ -80,7 +80,7 @@ export const MONSTERS_HOSHIYOMI = {
     race: 'undead', size: 'm', flying: true, region: 6,
     resist: { light: 1.6, dark: 0.2, ice: 0.4, fire: 1.1, poison: 0, sleep: 0, confuse: 0.4, blind: 0.5 }, drops: { common: ['magic_water', 10], rare: ['seed_mag', 108] },
     actions: [{ w: 3, id: 'm_soul_kiss' }, { w: 2, id: 'm_soul_chill', cond: 'notRecent:m_soul_chill' }, { w: 2, id: 'm_soul_joy', cond: 'notRecent:m_soul_joy' }, { w: 1, id: 'attack' }],
-    desc: 'ぼろぼろのマントをまとった、顔の見えないかげ。近づくと、凍りつくようにさむくなり、しあわせな気持ちがすいとられていく。光がとてもよく効く。',
+    desc: 'ぼろぼろのマントをまとった、顔の見えないかげ。近づくと、凍りつくように寒くなり、しあわせな気持ちが吸い取られていく。光がとてもよく効く。',
   },
   // ひとがたの影: 人の 形を まねた 影。赤い 石の 力で キズが ふさがる
   homunculus_shade: {
@@ -88,7 +88,7 @@ export const MONSTERS_HOSHIYOMI = {
     race: 'demon', size: 'm', hit: 'slash', region: 6,
     resist: { light: 1.3, dark: 0.3, fire: 0.9, poison: 0.3, sleep: 0.3, confuse: 0.3 }, drops: { common: ['jou_herb', 10], rare: ['seed_str', 108] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_homun_claw' }, { w: 2, id: 'm_homun_blades', cond: 'notRecent:m_homun_blades' }, { w: 1, id: 'm_homun_stone', cond: ['hpBelow:0.75', 'notRecent:m_homun_stone'] }],
-    desc: '人の形をまねて生まれた影。むねの赤い石の力で、キズがじわじわとふさがっていく。光がよく効く。',
+    desc: '人の形をまねて生まれた影。胸の赤い石の力で、キズがじわじわとふさがっていく。光がよく効く。',
   },
 
   // ── ボス（思い出の迷宮の いちばん 下）: ノクトの影 ──
@@ -109,7 +109,7 @@ export const MONSTERS_HOSHIYOMI = {
     phases: [
       { hpBelow: 0.5, msg: ['ノクトの影が、こい闇をまとった！', 'ノクトの影の攻撃力が上がった！'], buff: { atk: 1.15 } },
     ],
-    desc: '思い出の迷宮の一番下にいる、ノクトの影。向き合った人のすがたと職業をまねて、同じ技を使う。合体技をしようとすると、つながる手をこわしにくる。',
+    desc: '思い出の迷宮の一番下にいる、ノクトの影。向き合った人の姿と職業をまねて、同じ技を使う。合体技をしようとすると、つながる手をこわしにくる。',
   },
 };
 

@@ -8,9 +8,9 @@
 //
 // ルミナの 落とし物あずかり所 → 3人の 落とし物（ふえ・かみかざり・すず）を さがして 返す → 返す たびに「1年前の 星祭りの 思い出」→
 // さいごに ホシフル村の 北の 木に ひっかかった たこ（家族で 行くと かたぐるま。ひとりでも はしごで とれる）
-import { npc } from './npc.js?v=2c05a166649e';
-import { openSpot } from './labyrinth.js?v=2c05a166649e';
-import { C9A } from './c9a-flags.js?v=2c05a166649e';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { openSpot } from './labyrinth.js?v=b4a0d7e779b4';
+import { C9A } from './c9a-flags.js?v=b4a0d7e779b4';
 
 // ───────────── フラグ（セーブに のこるので かえない。引っこしコードの ため 短く）─────────────
 export const C9AD_OPEN = C9A.starfall;
@@ -35,7 +35,7 @@ const asked = (k) => ({ all: [OPEN, LOST9.start], not: [k] });
 // [id, 名前, 絵, だいほん, x, y, opts]（fixed … その いちに 置く。ほかは ちかくの あいた ゆかを さがす）
 const C9AD_NPCS = [
   // 落とし物あずかり所の おねえさん（ルミナの町）と 持ち主 4人
-  ['c9ad_host', '落とし物あずかり所のおねえさん', 'c9ad_clerk', 'c9ad_host', 56, 36, { show: SHOWN }],
+  ['c9ad_host', '落とし物預かり所のおねえさん', 'c9ad_clerk', 'c9ad_host', 56, 36, { show: SHOWN }],
   ['c9ad_o1', '笛ふきのおじいさん', 'c9ad_flute_elder', 'c9ad_o1', 64, 33, { show: SHOWN }],
   ['c9ad_o2', 'ルミナの女の子ノノ', 'c9ad_nono', 'c9ad_o2', 46, 48, { show: SHOWN }],
   ['c9ad_o3', '羊かいのおにいさん', 'c9ad_shepherd', 'c9ad_o3', 41, 94, { show: SHOWN }],

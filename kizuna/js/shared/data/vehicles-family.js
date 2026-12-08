@@ -7,15 +7,15 @@
 // ・もらう 時は data/sidequests-family.js の vehicleSteps（パーティーの みんなが もらえる）
 export const FAMILY_VEHICLES = {
   lift_truck: { name: '高所作業車', price: 9000, jobs: [], gift: true, desc: 'サファラ劇場の支配人がくれた、高い所の点検に使う車。台がぐーんと上がる。' },
-  rickshaw: { name: '湯煙の人力車', price: 7000, jobs: [], gift: true, desc: 'ユノハのおみやげ屋がくれた、赤い人力車。お客さんを乗せて温泉めぐり。' },
+  rickshaw: { name: '湯煙の人力車', price: 7000, jobs: [], gift: true, desc: 'ユノハのお土産屋がくれた、赤い人力車。お客さんを乗せて温泉めぐり。' },
   kitchen_car: { name: 'キッチンカー', price: 8000, jobs: [], gift: true, desc: '料理大会の優勝のごほうび。どこでも料理が作れる、黄色い車。' },
   patrol_car: { name: 'パトカー', price: 8500, jobs: [], gift: true, desc: 'ルミナの町の見回りに使う、白と黒の車。赤いランプが光る。' },
   gold_trolley: { name: '金のトロッコ', price: 9500, jobs: [], gift: true, desc: 'だれも知らない小べやにねむっていた、金色のトロッコ。線路がなくても走る…？' },
   // 第41回（data/sidequests-work.js）
   live_truck: { name: 'ライブトラック', price: 9000, jobs: [], gift: true, desc: 'ドゥナの港の世話役がくれた、荷台がステージのトラック。ライトがきらきら光る。' },
-  road_roller: { name: 'ロードローラー', price: 8000, jobs: [], gift: true, desc: 'ハミルの村の工事で使った、道をたいらにならす車。大きなローラーがゴロゴロ回る。' },
+  road_roller: { name: 'ロードローラー', price: 8000, jobs: [], gift: true, desc: 'ハミルの村の工事で使った、道を平らにならす車。大きなローラーがゴロゴロ回る。' },
   team_bus: { name: 'カモメキッズのチームバス', price: 8000, jobs: [], gift: true, desc: 'カモメ港の子ども野球チームのバス。白い車体に、青いカモメのマーク。' },
-  relay_car: { name: '放送車', price: 8500, jobs: [], gift: true, desc: 'やねに大きなアンテナがある、動画を世界にとどける車。' },
+  relay_car: { name: '放送車', price: 8500, jobs: [], gift: true, desc: 'やねに大きなアンテナがある、動画を世界に届ける車。' },
   big_cart: { name: '大きな買い物カート', price: 6000, jobs: [], gift: true, desc: 'ユノハの宿の大おかみがくれた、人が乗れるほど大きな買い物カート。' },
   silk_hat: { name: '大きなシルクハット', price: 9000, jobs: [], gift: true, desc: '手品師マジーロの舞台道具。人が乗れる大きなシルクハットが、ふわりとうかんで進む。' },
   // 第65回 D2（data/sidequests-work2.js）

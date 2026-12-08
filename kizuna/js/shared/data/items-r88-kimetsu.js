@@ -4,33 +4,33 @@
 //   ・柱 9人の 刀（そろい hashira9。持って いる 数で しょう号）。日輪刀は 持ち主の 呼吸で 色が かわる
 //   ・今 ある 日輪刀・炎の羽織 は こわさず、作品の 品として 数える（R88_TAG_KIMETSU。強さ・手に入れ方は かえない）
 //   ・入れない 品: 鬼の 血鬼術・本物の 銃（設計書 3-4）。こわい 名前は やさしく した
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=2c05a166649e';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=b4a0d7e779b4';
 
 const K = { work: 'kimetsu' };
 const H = { work: 'kimetsu', set: 'hashira9' };
 
 const GEAR = {
   // ───── 主人公の 刀（日輪刀から 生まれ変わる）─────
-  r88_km_tsuba: { ...weapon('sword', 'mei'), ...K, name: '炎のつばの黒い日輪刀', fx: [{ k: 'el_fire', v: 6 }], bonus: { str: 6, agi: 4 }, look: 'katana', desc: 'からくり人形の中から出てきた古い刀を、きたえ直した黒い日輪刀。炎の形のつばは、炎柱の弟からもらった物。ふつうの攻撃が炎になる。' },
-  r88_km_kakuto: { ...weapon('sword', 'den'), ...K, name: '赤く光る日輪刀', fx: [{ k: 'slay_demon', v: 8 }], bonus: { str: 20, agi: 10 }, use: { ability: 'r88u_km_kakuto' }, look: 'katana', desc: '強い思いで、真っ赤にそまった日輪刀。悪魔系の敵に大きなダメージ。使うと、赤い刀で敵1体に炎の一撃。' },
+  r88_km_tsuba: { ...weapon('sword', 'mei'), ...K, name: '炎のつばの黒い日輪刀', fx: [{ k: 'el_fire', v: 6 }], bonus: { str: 6, agi: 4 }, look: 'katana', desc: 'からくり人形の中から出てきた古い刀を、きたえ直した黒い日輪刀。炎の形のつばは、炎柱の弟からもらった物。普通の攻撃が炎になる。' },
+  r88_km_kakuto: { ...weapon('sword', 'den'), ...K, name: '赤く光る日輪刀', fx: [{ k: 'slay_demon', v: 8 }], bonus: { str: 20, agi: 10 }, use: { ability: 'r88u_km_kakuto' }, look: 'katana', desc: '強い思いで、真っ赤に染まった日輪刀。悪魔系の敵に大きなダメージ。使うと、赤い刀で敵1体に炎の一撃。' },
   // ───── 柱 9人の 刀（そろい）─────
-  r88_km_mizu: { ...weapon('sword', 'mei'), ...H, name: '水の日輪刀', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 6 }, look: 'katana', desc: '水柱の、青くすんだ日輪刀。しずかな水面のように、どんな攻撃もうけ流す。敵の攻撃をかわしやすくなる。' },
-  r88_km_honoo: { ...weapon('sword', 'mei'), ...H, name: '炎の日輪刀', fx: [{ k: 'el_fire', v: 6 }], bonus: { str: 6 }, look: 'katana', desc: '炎柱の、赤い日輪刀。つばも炎の形。心を燃やして戦う。ふつうの攻撃が炎になる。' },
-  r88_km_mushi: { ...weapon('dagger', 'mei'), ...H, name: '虫の日輪刀', fx: [{ k: 'poison', v: 6 }], bonus: { agi: 8 }, look: 'stiletto', desc: '虫柱の、細い日輪刀。先だけで、ちょうのように軽くつく。さやにしまう時に、薬を入れ替える。ときどき敵を毒にする。' },
-  r88_km_oto: { ...weapon('axe', 'mei'), ...H, name: '音の日輪刀', bonus: { str: 8 }, use: { ability: 'r88u_km_oto' }, look: 'crescent', desc: '音柱の、くさりでつないだ大きな二本の刀。とてもはで。使うと、火薬玉をまいて、同じ種類の敵みんなを、音と爆発でつつむ。' },
-  r88_km_koi: { ...weapon('whip', 'mei'), ...H, name: 'こいの日輪刀', reach: 'group', bonus: { agi: 6 }, look: 'whip', desc: 'こい柱の、うすくて長い桜色の日輪刀。ムチのようにしなる。ふつうの攻撃が、同じ種類の敵みんなにとどく。' },
+  r88_km_mizu: { ...weapon('sword', 'mei'), ...H, name: '水の日輪刀', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 6 }, look: 'katana', desc: '水柱の、青くすんだ日輪刀。静かな水面のように、どんな攻撃もうけ流す。敵の攻撃をかわしやすくなる。' },
+  r88_km_honoo: { ...weapon('sword', 'mei'), ...H, name: '炎の日輪刀', fx: [{ k: 'el_fire', v: 6 }], bonus: { str: 6 }, look: 'katana', desc: '炎柱の、赤い日輪刀。つばも炎の形。心を燃やして戦う。普通の攻撃が炎になる。' },
+  r88_km_mushi: { ...weapon('dagger', 'mei'), ...H, name: '虫の日輪刀', fx: [{ k: 'poison', v: 6 }], bonus: { agi: 8 }, look: 'stiletto', desc: '虫柱の、細い日輪刀。先だけで、ちょうのように軽くつく。さやにしまう時に、薬を入れ替える。時々敵を毒にする。' },
+  r88_km_oto: { ...weapon('axe', 'mei'), ...H, name: '音の日輪刀', bonus: { str: 8 }, use: { ability: 'r88u_km_oto' }, look: 'crescent', desc: '音柱の、くさりでつないだ大きな二本の刀。とてもはで。使うと、火薬玉をまいて、同じ種類の敵みんなを、音と爆発で包む。' },
+  r88_km_koi: { ...weapon('whip', 'mei'), ...H, name: 'こいの日輪刀', reach: 'group', bonus: { agi: 6 }, look: 'whip', desc: 'こい柱の、うすくて長い桜色の日輪刀。ムチのようにしなる。普通の攻撃が、同じ種類の敵みんなに届く。' },
   r88_km_hebi: { ...weapon('sword', 'mei'), ...H, name: 'へびの日輪刀', fx: [{ k: 'crit', v: 6 }], bonus: { agi: 4 }, look: 'scimitar', desc: 'へび柱の、へびのようにうねった日輪刀。思いがけない所から切りかかる。会心の一撃が出やすい。' },
-  r88_km_kaze: { ...weapon('sword', 'mei'), ...H, name: '風の日輪刀', fx: [{ k: 'el_wind', v: 6 }], bonus: { str: 6 }, look: 'katana', desc: '風柱の、緑の日輪刀。とげとげの模様が入っている。ふつうの攻撃が風になる。' },
-  r88_km_kasumi: { ...weapon('sword', 'mei'), ...H, name: 'かすみの日輪刀', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'katana', desc: 'かすみ柱の、白い日輪刀。かすみのように、すがたをつかませない。ときどきもう1回攻撃する。' },
-  r88_km_tekkyu: { ...weapon('axe', 'den'), ...H, name: 'くさりの鉄球と手オノ', reach: 'group', bonus: { str: 34, hp: 40, agi: -12 }, look: 'tekkyu', desc: '岩柱の、くさりでつないだ大きな鉄球と手オノ。柱の中で一番強い。ふつうの攻撃が同じ種類の敵みんなにとどき、力がとても上がるが、素早さが下がる。' },
+  r88_km_kaze: { ...weapon('sword', 'mei'), ...H, name: '風の日輪刀', fx: [{ k: 'el_wind', v: 6 }], bonus: { str: 6 }, look: 'katana', desc: '風柱の、緑の日輪刀。とげとげの模様が入っている。普通の攻撃が風になる。' },
+  r88_km_kasumi: { ...weapon('sword', 'mei'), ...H, name: 'かすみの日輪刀', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'katana', desc: 'かすみ柱の、白い日輪刀。かすみのように、姿をつかませない。時々もう1回攻撃する。' },
+  r88_km_tekkyu: { ...weapon('axe', 'den'), ...H, name: 'くさりの鉄球と手オノ', reach: 'group', bonus: { str: 34, hp: 40, agi: -12 }, look: 'tekkyu', desc: '岩柱の、くさりでつないだ大きな鉄球と手オノ。柱の中で一番強い。普通の攻撃が同じ種類の敵みんなに届き、力がとても上がるが、素早さが下がる。' },
   // ───── 仲間の 刀 ─────
-  r88_km_kaminari: { ...weapon('sword', 'mei'), ...K, name: '雷の日輪刀', fx: [{ k: 'el_bolt', v: 6 }], bonus: { agi: 8 }, look: 'katana', desc: '黄色に、稲妻の模様が入った日輪刀。ねむっている時ほど強い？ふつうの攻撃が雷になる。' },
-  r88_km_gizagiza: { ...weapon('dagger', 'mei'), ...K, name: 'ギザギザの二刀', fx: [{ k: 'chase', v: 6 }], bonus: { str: 6 }, look: 'kris', desc: 'いのししの少年が、自分で石でたたいてギザギザにした2本の刀。ときどきもう1回攻撃する。' },
+  r88_km_kaminari: { ...weapon('sword', 'mei'), ...K, name: '雷の日輪刀', fx: [{ k: 'el_bolt', v: 6 }], bonus: { agi: 8 }, look: 'katana', desc: '黄色に、稲妻の模様が入った日輪刀。ねむっている時ほど強い？普通の攻撃が雷になる。' },
+  r88_km_gizagiza: { ...weapon('dagger', 'mei'), ...K, name: 'ギザギザの二刀', fx: [{ k: 'chase', v: 6 }], bonus: { str: 6 }, look: 'kris', desc: 'いのししの少年が、自分で石でたたいてギザギザにした2本の刀。時々もう1回攻撃する。' },
   r88_km_hana: { ...weapon('sword', 'mei'), ...K, name: '花の日輪刀', fx: [{ k: 'crit', v: 6 }], bonus: { agi: 6 }, look: 'katana', desc: '桃色で、うめの花の形のつばがついた日輪刀。目がとてもよく、すきを見逃さない。会心の一撃が出やすい。' },
-  r88_km_iro: { ...weapon('sword', 'fu3'), ...K, name: '色のかわらない日輪刀', bonus: { str: 10, mag: -10 }, look: 'broad', desc: '呼吸が使えない剣士の、色のかわらない日輪刀。それでも、あきらめずに戦う。力が上がるが、魔力が下がる。' },
-  r88_km_hajimari: { ...weapon('sword', 'den'), ...K, name: '始まりの剣士の日輪刀', fx: [{ k: 'slay_demon', v: 8 }], bonus: { str: 22, agi: 12 }, look: 'katana', desc: 'すべての呼吸のはじまりの剣士の、黒い日輪刀。悪魔系の敵に大きなダメージ。' },
+  r88_km_iro: { ...weapon('sword', 'fu3'), ...K, name: '色の変わらない日輪刀', bonus: { str: 10, mag: -10 }, look: 'broad', desc: '呼吸が使えない剣士の、色の変わらない日輪刀。それでも、あきらめずに戦う。力が上がるが、魔力が下がる。' },
+  r88_km_hajimari: { ...weapon('sword', 'den'), ...K, name: '始まりの剣士の日輪刀', fx: [{ k: 'slay_demon', v: 8 }], bonus: { str: 22, agi: 12 }, look: 'katana', desc: '全ての呼吸の始まりの剣士の、黒い日輪刀。悪魔系の敵に大きなダメージ。' },
   // ───── 防具・小物 ─────
-  r88_km_karakuri: { ...acc('mei'), ...K, name: 'けいこのからくり人形', fx: [{ k: 'counter', v: 6 }], bonus: { str: 6 }, desc: '刀鍛冶の里の、6本のうでのからくり人形。けいこの相手をしてくれる。ときどきやりかえす。' },
+  r88_km_karakuri: { ...acc('mei'), ...K, name: 'けいこのからくり人形', fx: [{ k: 'counter', v: 6 }], bonus: { str: 6 }, desc: '刀鍛冶の里の、6本の腕のからくり人形。けいこの相手をしてくれる。時々やりかえす。' },
   r88_km_ichimatsu: { ...armor('cloth', 'fu3'), ...K, name: '市松模様の羽織', fx: [{ k: 'hp', v: 4 }], desc: '緑と黒の、四角いもようの羽織。だれでも装備できる。最大HPが上がる。' },
   r88_km_katami: { ...armor('cloth', 'fu3'), ...K, name: '片身がわりの羽織', fx: [{ k: 'def', v: 4 }], desc: '右と左で、ちがうもようの羽織。大切な2人の羽織を合わせて作った。守備力が上がる。' },
   r88_km_uroko: { ...armor('cloth', 'fu3'), ...K, name: 'うろこもようの黄色い羽織', bonus: { agi: 10 }, desc: '黄色に、三角のうろこの模様の羽織。育ての親のおじいさんとおそろい。素早さが上がる。' },
@@ -39,13 +39,13 @@ const GEAR = {
   r88_km_mimikazari: { ...acc('mei'), ...K, name: '日の耳飾り', fx: [{ k: 'res_fire', v: 6 }], bonus: { hp: 20 }, desc: '花札のような形の耳飾り。始まりの剣士から、家族へと受け継がれてきた。炎に強い。' },
   r88_km_kamikazari: { ...acc('fu3'), ...K, name: 'ちょうのかみかざり', fx: [{ k: 'guard_poison', v: 4 }], desc: 'ちょうの形のかみかざり。姉妹でおそろい。毒にかかりにくい。' },
   r88_km_inoshishi: { ...head('fu3'), ...K, name: 'いのししのかぶり物', bonus: { str: 8 }, desc: 'いのししの頭の形のかぶり物。かぶると、つい「つっこむ！」と走り出したくなる。力が上がる。' },
-  r88_km_tengu: { ...head('mei'), ...K, name: '天ぐのお面', fx: [{ k: 'evade', v: 6 }], desc: '赤い顔の天ぐのお面。やさしい顔をかくすために、育ての親がいつもつけている。敵の攻撃をかわしやすくなる。' },
+  r88_km_tengu: { ...head('mei'), ...K, name: '天ぐのお面', fx: [{ k: 'evade', v: 6 }], desc: '赤い顔の天ぐのお面。優しい顔を隠すために、育ての親がいつもつけている。敵の攻撃をかわしやすくなる。' },
   r88_km_yakuyoke: { ...head('fu3'), ...K, name: 'やくよけのお面', fx: [{ k: 'res_dark', v: 4 }], desc: '育ての親が、弟子のぶじをいのってほった、きつねのお面。闇に強い。' },
   r88_km_hyottoko: { ...head('fu3'), ...K, name: 'ひょっとこのお面', fx: [{ k: 'def', v: 4 }], desc: '刀鍛冶の人たちがつける、口をとがらせた顔のお面。守備力が上がる。' },
   r88_km_ensho: { ...acc('fu3'), ...K, name: '炎柱の書', fx: [{ k: 'res_fire', v: 4 }], desc: '代々の炎柱が書きのこした、古い本。炎に強い。' },
   r88_km_hako: { ...shield('mei'), ...K, name: 'きりくもすぎの箱', fx: [{ k: 'res_dark', v: 6 }], bonus: { hp: 20 }, look: 'tower', desc: 'とても軽い木で作って、うるしをぬった、せおう箱。中で、妹がねむっている。闇に強い。' },
-  r88_km_take: { ...acc('fu3'), ...K, name: '口にくわえた竹', fx: [{ k: 'guard_confuse', v: 4 }], desc: '妹がいつも口にくわえている、みじかい竹。心をしずめる。混乱にかかりにくい。' },
-  r88_km_fuji: { ...acc('fu3'), ...K, name: 'ふじの花', fx: [{ k: 'res_dark', v: 4 }], desc: 'わるいものがきらうという、紫色の花。闇に強い。' },
+  r88_km_take: { ...acc('fu3'), ...K, name: '口にくわえた竹', fx: [{ k: 'guard_confuse', v: 4 }], desc: '妹がいつも口にくわえている、短い竹。心を静める。混乱にかかりにくい。' },
+  r88_km_fuji: { ...acc('fu3'), ...K, name: 'ふじの花', fx: [{ k: 'res_dark', v: 4 }], desc: '悪いものがきらうという、紫色の花。闇に強い。' },
   r88_km_karasu: { ...acc('fu3'), ...K, name: 'かすがいがらす', bonus: { agi: 12 }, desc: 'きさつ隊の1人1人についている、話せるからす。つぎの行き先を、大きな声で教えてくれる。素早さが上がる。' },
 };
 priceUp(GEAR);

@@ -3,9 +3,9 @@
 // ・千年前のレシピ: 今の ルミナの酒場の コック → 千年前の 泉の里の おくさん → 今の コック（人は 今まで いる 人）
 // ・ちびアステルのたからもの: 千年前の フィールドの きらきらの石 5つ → ちびアステル → 今の ほしみの丘に おりてくる アステル
 // だいほんは data/sidequests-ch6.js。どれも c6_flow の あとから
-import { npc } from './npc.js?v=2c05a166649e';
-import { PLACES } from './overworld.js?v=2c05a166649e';
-import { PAST_ID } from './past.js?v=2c05a166649e';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { PLACES } from './overworld.js?v=b4a0d7e779b4';
+import { PAST_ID } from './past.js?v=b4a0d7e779b4';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const TC = {
@@ -32,7 +32,7 @@ export const ASTEL_SPOT = { x: PLACES.shrine.x + 9, y: PLACES.shrine.y + 6 };
 export function attachCh6Side(maps) {
   const past = maps[PAST_ID], now = maps.overworld;
   for (const [k, p] of Object.entries(TC_SPOTS)) {
-    past.npcs.push(npc(`tc_bury_${k}`, 'うめる場所', [p.x, p.y], 'capsule_hole', `c6_tc_bury_${k}`, { solid: false, show: { all: [TC.start(k)], not: [TC.bury(k)] } }));
+    past.npcs.push(npc(`tc_bury_${k}`, '埋める場所', [p.x, p.y], 'capsule_hole', `c6_tc_bury_${k}`, { solid: false, show: { all: [TC.start(k)], not: [TC.bury(k)] } }));
     now.npcs.push(npc(`tc_dig_${k}`, 'タイムカプセル', [p.x, p.y], 'capsule_spot', `c6_tc_dig_${k}`, { solid: false, show: { all: [TC.bury(k)], not: [TC.dug(k)] } }));
   }
   KIRA_SPOTS.forEach((p, i) => {

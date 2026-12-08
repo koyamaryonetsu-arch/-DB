@@ -5,17 +5,17 @@
 // ・今の マップに 足す 物: 第4章の ピラミッドの 地下（pyramid_b1）の すみの 上り 階段（c9_note1 から。第4章を 遊んで いる 人には 見えない）・
 //   ながれ星のくぼ地の 7つの 音の 台（c9_note1 から）・くぼ地の 場面（c9_act3）
 // ・「行った 所」の 記録は 5まいとも 取らない（map.noExplore。引っこしコードを のばさない）
-import { T } from '../tiles.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { parseRows16 } from './past.js?v=2c05a166649e';
-import { RIVER_ROWS, RIVER_POS, RIVER_LIGHTS, RIVER_DECOR, PYR_C1, PYR_C2, PYR_C3, PYR_C4, PYR_C_POS } from './c9c-rows.js?v=2c05a166649e';
-import { FLIP_FLAG } from './c9c-flip.js?v=2c05a166649e';
-import { UNDER_POS } from './c9b-rows.js?v=2c05a166649e';
-import { CRATER_POS } from './c9a-rows.js?v=2c05a166649e';
-import { c9cChest } from '../data/items-c9c.js?v=2c05a166649e';
+import { T } from '../tiles.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { parseRows16 } from './past.js?v=b4a0d7e779b4';
+import { RIVER_ROWS, RIVER_POS, RIVER_LIGHTS, RIVER_DECOR, PYR_C1, PYR_C2, PYR_C3, PYR_C4, PYR_C_POS } from './c9c-rows.js?v=b4a0d7e779b4';
+import { FLIP_FLAG } from './c9c-flip.js?v=b4a0d7e779b4';
+import { UNDER_POS } from './c9b-rows.js?v=b4a0d7e779b4';
+import { CRATER_POS } from './c9a-rows.js?v=b4a0d7e779b4';
+import { c9cChest } from '../data/items-c9c.js?v=b4a0d7e779b4';
 import {
   C9C, C9C_MAP, C9C_MAP_IDS, C9C_CHEST_IDS, C9C_TABLE, C9C_TRACKS, C9C_SPICA_LIGHT, C9C_SONG, ALGOL, C9C_ACT2,
-} from './c9c-flags.js?v=2c05a166649e';
+} from './c9c-flags.js?v=b4a0d7e779b4';
 
 // 第3部 第1章 第3幕の マップの ID（セーブに のこるので かえない）
 export const CH9C_MAPS = [...C9C_MAP_IDS];
@@ -180,7 +180,7 @@ function buildPyramid() {
     p4.gates.push({ x: d.x, y: d.y, closed: T.PYR_SLAB, open: T.C9C_FLOOR, flag: C9C.song });
     p4.actions.push({ x: d.x, y: d.y, script: 'c9c_slab', show: { not: [C9C.song] } });
   }
-  p4.signs.push({ x: P4.sign.x, y: P4.sign.y, text: '石の文字ばんに、さかさの字で、こう書いてある。\n「王の歌を、さかさのじゅんに。\nまちがえし者は、下の階へ落ちる」' });
+  p4.signs.push({ x: P4.sign.x, y: P4.sign.y, text: '石の文字ばんに、逆さの字で、こう書いてある。\n「王の歌を、逆さのじゅんに。\nまちがえし者は、下の階へ落ちる」' });
   const D3 = P.c9c_p3.down;
   for (const o of cells(PYR_C4, 'O')) p4.warps.push({ x: o.x, y: o.y, to: { map: C9C_MAP.p3, x: D3.x + 0.5, y: D3.y + 0.5, dir: 'down' } });
   // 音の 間（3人組の 場面・星の音）

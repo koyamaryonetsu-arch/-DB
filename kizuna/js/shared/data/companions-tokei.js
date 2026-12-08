@@ -11,7 +11,7 @@ export const FRIENDS_TOKEI = {
     growth: { hp: 1.2, mp: 0.5, str: 1.15, def: 1.4, agi: 0.6, mag: 0.6, heal: 0.5 },
     learn: [[1, 'm_tackle'], [4, 'm6t_cg_roll'], [9, 'm6t_cg_lock'], [14, 'sukara'], [20, 'm6t_cg_spin']],
     gear: { weapons: [], armor: ['heavy'], shield: false, head: false },
-    note: '顔のある大きな歯車。仲間になると、坂道を見つけるたびに、ころがっていきたがる。めったに仲間にならない。',
+    note: '顔のある大きな歯車。仲間になると、坂道を見つけるたびに、転がっていきたがる。めったに仲間にならない。',
   },
   spring_box: {
     rate: 1 / 16, names: ['ビックリ', 'バネッタ', 'ピョコ', 'はこピエロ'],
@@ -25,7 +25,7 @@ export const FRIENDS_TOKEI = {
     growth: { hp: 1.0, mp: 0.4, str: 1.35, def: 1.2, agi: 1.15, mag: 0.4, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm6t_kl_rush'], [9, 'sukara'], [14, 'baikiruto'], [20, 'kabau']],
     gear: { weapons: [], armor: ['heavy'], shield: false, head: false },
-    note: 'たいほうからとんでくる、黒いたま。仲間になると、まっすぐしか進めないので、曲がり角でいつもこまっている。',
+    note: '大砲からとんでくる、黒いたま。仲間になると、真っ直ぐしか進めないので、曲がり角でいつも困っている。',
   },
 };
 

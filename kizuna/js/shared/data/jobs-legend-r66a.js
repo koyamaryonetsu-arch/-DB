@@ -9,7 +9,7 @@ export const LEGEND_R66A_JOBS = {
   // 仲間を かばって 守りながら、回復も する。いちばん かたい 守り役
   guard_god: {
     id: 'guard_god', name: '守りの神', kana: 'まもりのかみ', short: '守り神', tier: 3, req: ['guardian', 'high_priest'], family: 'phys', color: '#f2d27a',
-    desc: '仲間を守り抜く、守りの神様。ガーディアンと大神官、2つの超級職をきわめた者だけがなれる。光のたてで仲間をかばいながら、神のめぐみで回復もする。だれよりもかたい。',
+    desc: '仲間を守り抜く、守りの神様。ガーディアンと大神官、2つの超級職を極めた者だけがなれる。光のたてで仲間をかばいながら、神のめぐみで回復もする。だれよりもかたい。',
     mods: { hp: 1.75, mp: 1.4, str: 1.2, def: 1.9, agi: 1.0, mag: 1.0, heal: 1.6 },
     weapons: ['spear', 'sword', 'axe', 'staff', 'none'], shield: true, armor: ['cloth', 'heavy', 'robe'], helm: true,
     perLv: { hp: 1.5, def: 1, heal: 1 },
@@ -19,7 +19,7 @@ export const LEGEND_R66A_JOBS = {
   // 右手に 光の 剣、左手に 闇の 剣。2つの 剣を 両方 使う 剣の 神
   kenshin: {
     id: 'kenshin', name: '光と闇の剣神', kana: 'ひかりとやみのけんしん', short: '剣神', tier: 3, req: ['sword_master', 'magic_swordsman'], family: 'phys', color: '#8a6ad8',
-    desc: '光の剣と闇の剣、2つの剣をあやつる剣の神。ソードマスターと魔剣士、2つの超級職をきわめた者だけがなれる。光の剣で悪いものをはらい、闇の剣で力をすいとる。',
+    desc: '光の剣と闇の剣、2つの剣を操る剣の神。ソードマスターと魔剣士、2つの超級職を極めた者だけがなれる。光の剣で悪いものをはらい、闇の剣で力を吸い取る。',
     mods: { hp: 1.8, mp: 1.2, str: 1.9, def: 1.6, agi: 1.55, mag: 1.0, heal: 0.85 },
     weapons: ['sword', 'dagger', 'axe', 'none'], shield: true, armor: ['cloth', 'heavy', 'gi', 'robe'], helm: true,
     perLv: { str: 1.5, hp: 1, agi: 0.5, def: 0.5 },
@@ -40,7 +40,7 @@ export const LEGEND_R66A_JOBS = {
   // 千年 生きて いる エルフの 魔法使い。呪文の 威力が とても 高い。花畑を 出す 魔法が すき
   sennen_mage: {
     id: 'sennen_mage', name: '千年の大魔法使い', kana: 'せんねんのだいまほうつかい', short: '大魔法', tier: 3, req: ['daikenja'], reqSuper: 1, family: 'magic', color: '#e8eef8',
-    desc: '千年も旅をつづけている、長生きのエルフの魔法使い。大賢者と、ほかの超級職を1つきわめた者だけがなれる。集めた魔法はかぞえきれない。呪文の力がとても強く、花畑を出す魔法が大好き。',
+    desc: '千年も旅を続けている、長生きのエルフの魔法使い。大賢者と、ほかの超級職を1つきわめた者だけがなれる。集めた魔法はかぞえきれない。呪文の力がとても強く、花畑を出す魔法が大好き。',
     mods: { hp: 1.35, mp: 1.8, str: 0.8, def: 1.25, agi: 1.4, mag: 1.85, heal: 1.4 },
     weapons: ['staff', 'spear', 'dagger', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1.5, mp: 1, heal: 0.5 },
@@ -49,8 +49,8 @@ export const LEGEND_R66A_JOBS = {
 };
 // 神殿の うわさ（jobs.js の JOB_HINTS に まぜる）
 export const LEGEND_R66A_HINTS = {
-  guard_god: 'ガーディアンと大神官、2つの守りの道をきわめた者は、仲間を守り抜く神になれるらしい…',
-  kenshin: 'ソードマスターと魔剣士、光の剣と闇の剣をきわめた者は、剣の神になれるらしい…',
+  guard_god: 'ガーディアンと大神官、2つの守りの道を極めた者は、仲間を守り抜く神になれるらしい…',
+  kenshin: 'ソードマスターと魔剣士、光の剣と闇の剣を極めた者は、剣の神になれるらしい…',
   poke_master: 'モンスターマスターと、ほかの超級職を1つきわめた者は、世界中の魔物と友達になれるらしい…',
   sennen_mage: '大賢者と、ほかの超級職を1つきわめた者は、千年生きるエルフのような、大魔法使いになれるらしい…',
 };

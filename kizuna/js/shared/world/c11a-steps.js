@@ -12,11 +12,11 @@
 //   線を 引いた まま だれも いなく なっても（地面へ おりた）、線は 消える
 // ・やり直した 回数: 3回 … スピカが 始める 星を 光らせる / 6回 … 次に 進む 線を 1本ずつ 光らせる（snap の c11a）
 // ■ 回線が 切れて もどった 時: 星座の 上（星・線の 上）なら その 星座の 地面へ
-import { MAPS, canStand, standSpot } from '../maps/index.js?v=2c05a166649e';
-import { C11A_HELP_START, C11A_HELP_LINE } from '../maps/c11a-flags.js?v=2c05a166649e';
-import { CON_DIRS, lineFrom11a, landOf11a, movesFrom11a, fullMask11a, solveFrom11a, solve11a, lineCells11a } from '../data/constellations-c11a.js?v=2c05a166649e';
-import { SCRIPTS } from '../data/story.js?v=2c05a166649e';
-import { ScriptRun, scriptCtx, runSteps } from './scripts.js?v=2c05a166649e';
+import { MAPS, canStand, standSpot } from '../maps/index.js?v=b4a0d7e779b4';
+import { C11A_HELP_START, C11A_HELP_LINE } from '../maps/c11a-flags.js?v=b4a0d7e779b4';
+import { CON_DIRS, lineFrom11a, landOf11a, movesFrom11a, fullMask11a, solveFrom11a, solve11a, lineCells11a } from '../data/constellations-c11a.js?v=b4a0d7e779b4';
+import { SCRIPTS } from '../data/story.js?v=b4a0d7e779b4';
+import { ScriptRun, scriptCtx, runSteps } from './scripts.js?v=b4a0d7e779b4';
 
 const SP = 'スピカ';
 const RIDE_SPEED = 3.4; // うかんで 進む はやさ（マス/びょう）
@@ -133,9 +133,9 @@ function reset(world, s, con, why) {
   st.used = 0;
   st.done = false;
   st.retries++;
-  const text = why === 'stuck' ? '行ける線が、なくなった…。\n線が、すうっと消えて、はじめの星へ、もどった。'
-    : why === 'retry' ? '線が、すうっと、消えた。\nはじめから、やり直そう。' : '線が、すうっと、消えた…。';
-  const help = st.retries === C11A_HELP_START ? `\n${SP}「…光っている星から、はじめてみて」`
+  const text = why === 'stuck' ? '行ける線が、なくなった…。\n線が、すうっと消えて、初めの星へ、もどった。'
+    : why === 'retry' ? '線が、すうっと、消えた。\n初めから、やり直そう。' : '線が、すうっと、消えた…。';
+  const help = st.retries === C11A_HELP_START ? `\n${SP}「…光っている星から、始めてみて」`
     : st.retries === C11A_HELP_LINE ? `\n${SP}「…次に行く線を、光らせるね」` : '';
   const on = standers(world, s, con);
   for (const m of on) {
@@ -166,7 +166,7 @@ export function c11aInteract(world, s, tx, ty) {
 }
 function starMenu(world, s, con) {
   const has = world.hasFlagFn(s);
-  if (has(con.id)) return runSteps(world, s, [['say', null, `星座「${con.name}」の、星だ。\nやさしく、光っている。`]]);
+  if (has(con.id)) return runSteps(world, s, [['say', null, `星座「${con.name}」の、星だ。\n優しく、光っている。`]]);
   const st = peek(world, s, con);
   if (!st?.used) return runSteps(world, s, [['say', null, '星座の、星だ。\n星の上で、むきを入れると、線の上を、ふわりと進む。']]);
   runSteps(world, s, [

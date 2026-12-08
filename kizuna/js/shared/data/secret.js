@@ -24,18 +24,18 @@
 //     got  … 大きな ごほうびを もらった 休み所の 階 [5, 10, …] / tries … ちょうせんした 回数
 //     run  … 今の ちょうせん { f: 今の 階, mid: とちゅうから 来た（さそわれて 来た など。記録に ならない）, took: ごほうびを 開けた 階,
 //              seed: この ちょうせんの 階の 形の もと（入口から 入る たびに 新しく。いっしょに 入った 家族は おなじ）}
-import { MONSTERS } from './monsters.js?v=2c05a166649e';
-import { registerVariant, variantFits, variantId } from './variants.js?v=2c05a166649e';
-import { ITEMS, SLOTS } from './items.js?v=2c05a166649e';
-import { ENCOUNTER_TABLES, ZONE_BG, FIXED_ENCOUNTERS } from './encounters.js?v=2c05a166649e';
-import { makeRng } from '../rng.js?v=2c05a166649e';
-import { rewardGold } from './difficulty.js?v=2c05a166649e';
-import { pickSdGear, SD_GEAR_FROM } from './rare-loot.js?v=2c05a166649e';
-import { sdGuardStrength } from './secret-guard.js?v=2c05a166649e';
+import { MONSTERS } from './monsters.js?v=b4a0d7e779b4';
+import { registerVariant, variantFits, variantId } from './variants.js?v=b4a0d7e779b4';
+import { ITEMS, SLOTS } from './items.js?v=b4a0d7e779b4';
+import { ENCOUNTER_TABLES, ZONE_BG, FIXED_ENCOUNTERS } from './encounters.js?v=b4a0d7e779b4';
+import { makeRng } from '../rng.js?v=b4a0d7e779b4';
+import { rewardGold } from './difficulty.js?v=b4a0d7e779b4';
+import { pickSdGear, SD_GEAR_FROM } from './rare-loot.js?v=b4a0d7e779b4';
+import { sdGuardStrength } from './secret-guard.js?v=b4a0d7e779b4';
 // 第45回: 四季のこよみを もらえるか（companions-dqm.js）
-import { dqKeyDue } from './companions-dqm.js?v=2c05a166649e';
+import { dqKeyDue } from './companions-dqm.js?v=b4a0d7e779b4';
 // 第79回: 階の テーマ（ちょうせんの seed に「行った ことの ある ダンジョン」の しるしを 入れる）
-import { newPackedSeed } from './secret-themes.js?v=2c05a166649e';
+import { newPackedSeed } from './secret-themes.js?v=b4a0d7e779b4';
 
 export const SD_GATE = 'sd_gate';
 export const SD_NAME = '秘密のダンジョン';
@@ -467,7 +467,7 @@ export function sdDate(t) {
 // 記録の 1行（「地下12階（10月9日・ママといっしょ）」）
 export function sdRecordText(r) {
   if (!(r?.best > 0)) return 'まだ記録がない';
-  const parts = [sdDate(r.at), r.with?.length ? `${r.with.join('・')}といっしょ` : ''].filter(Boolean);
+  const parts = [sdDate(r.at), r.with?.length ? `${r.with.join('・')}と一緒` : ''].filter(Boolean);
   return `地下${r.best}階${parts.length ? `（${parts.join('・')}）` : ''}`;
 }
 

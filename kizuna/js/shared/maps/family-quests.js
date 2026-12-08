@@ -10,15 +10,15 @@
 //  3. カナトコの料理大会（鉱山の町カナトコの 広場・町の 北の 雪原の きのこ・南の 道の モグラ）
 //  4. ルミナの町の、消えた教会のかね（ルミナの町の 教会の まわり・北西の すみの 大きな 木）
 //  5. 鉱山トロッコの線路（鉱山の町カナトコの 北の 古い 鉱山 → だれも 知らない 小べや）
-import { T, TILE_INFO } from '../tiles.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { grid, room, stamp } from './fq-kit.js?v=2c05a166649e';
+import { T, TILE_INFO } from '../tiles.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { grid, room, stamp } from './fq-kit.js?v=b4a0d7e779b4';
 // 第41回: ふえた 6つの たのまれごとの 人と へや（maps/work-quests.js）
-import { attachWorkQuests } from './work-quests.js?v=2c05a166649e';
-import { PLACES } from './overworld.js?v=2c05a166649e';
-import { NORTH_PLACES } from './north.js?v=2c05a166649e';
-import { SOUTH_PLACES } from './south.js?v=2c05a166649e';
-import { openSpot } from './labyrinth.js?v=2c05a166649e';
+import { attachWorkQuests } from './work-quests.js?v=b4a0d7e779b4';
+import { PLACES } from './overworld.js?v=b4a0d7e779b4';
+import { NORTH_PLACES } from './north.js?v=b4a0d7e779b4';
+import { SOUTH_PLACES } from './south.js?v=b4a0d7e779b4';
+import { openSpot } from './labyrinth.js?v=b4a0d7e779b4';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const FQ_OPEN = 'c5_clear'; // 第1部クリアで たのみたい 人が 立つ
@@ -46,7 +46,7 @@ export const FQ = {
 export const DAMPERS = [
   { n: 1, flag: 'fq_dmp1', zone: '前の席' },
   { n: 2, flag: 'fq_dmp2', zone: '真ん中の席' },
-  { n: 3, flag: 'fq_dmp3', zone: 'うしろの席' },
+  { n: 3, flag: 'fq_dmp3', zone: '後ろの席' },
   { n: 4, flag: 'fq_dmp4', zone: 'ぶたい' },
 ];
 // 満席の 時に 空気が よごれる ゾーン（正かいの ダンパー）
@@ -204,7 +204,7 @@ function theaterMaps() {
       npc('fq_th_lobbyguest', '帰りかけのお客さん', [14, 7], 'oldman', 'fq_th_lobbyguest', { show: { not: [FQ.acShow] }, wander: 1 }),
       npc('fq_th_fan', '劇場が大好きな女の子', [3, 7], 'girl', 'fq_th_fan', { wander: 1 }),
     ],
-    signs: [{ x: P.poster[0], y: P.poster[1], text: '〜 省エネのポスター 〜\n冷房は、ひやしすぎないで26度くらいに。\n設定を1度上げるだけで、電気を1わりくらいへらせます。\n（サファラ劇場）' }],
+    signs: [{ x: P.poster[0], y: P.poster[1], text: '〜 省エネのポスター 〜\n冷房は、冷やしすぎないで26度くらいに。\n設定を1度上げるだけで、電気を1わりくらいへらせます。\n（サファラ劇場）' }],
     warps: [
       { x: 8, y: 9, to: exitTo }, { x: 9, y: 9, to: exitTo },
       { x: 8, y: 1, to: { map: 'fq_th_hall', x: P.hallIn.x, y: P.hallIn.y, dir: 'up' } },
@@ -260,9 +260,9 @@ function shopMap() {
   const exitTo = { map: 'north', x: SOUVENIR_DOOR.x + 0.5, y: SOUVENIR_DOOR.y + 1.6, dir: 'down' };
   const guests = [[3, 4], [7, 2], [9, 4], [5, 5], [8, 5]].map(([x, y], i) => npc(`fq_shop_guest${i + 1}`, 'お客さん', [x, y], ['woman', 'boy', 'oldman', 'girl', 'merchant'][i], 'fq_shop_guest', { show: { all: [FQ.shopDone] }, wander: 1 }));
   return {
-    fq_shop: room('fq_shop', 'ユノハのおみやげ屋', SHOP_ROWS, {
+    fq_shop: room('fq_shop', 'ユノハのお土産屋', SHOP_ROWS, {
       bgm: 'snowtown', roof: 'snowred',
-      npcs: [npc('fq_shop_owner', 'おみやげ屋のユキエ', [2, 2], 'fq_shopkeeper', 'fq_shop_owner', { dir: 'down' }), ...guests],
+      npcs: [npc('fq_shop_owner', 'お土産屋のユキエ', [2, 2], 'fq_shopkeeper', 'fq_shop_owner', { dir: 'down' }), ...guests],
       warps: [5, 6].map((x) => ({ x, y: 6, to: exitTo })),
     }),
   };
@@ -297,9 +297,9 @@ const TW = PLACES.town;
 // [id, 名前, 絵, だいほん, マップ, 町の 中の x, y, opts]
 const TOWN_NPCS = [
   // 1. サファラ: 劇場の 前の よびこみ・ならんでいる お客さん（直した あと）
-  ['fq_th_crier', '劇場のよびこみ', 'merchant', 'fq_th_crier', 'south', SAF, 9, 38, { show: SHOWN, fixed: true }],
-  ['fq_th_line1', '劇場にならぶ人', 'woman', 'fq_th_line', 'south', SAF, 1, 38, { show: opened(FQ.acDone), fixed: true }],
-  ['fq_th_line2', '劇場にならぶ人', 'boy', 'fq_th_line', 'south', SAF, 2, 38, { show: opened(FQ.acDone), fixed: true }],
+  ['fq_th_crier', '劇場の呼びこみ', 'merchant', 'fq_th_crier', 'south', SAF, 9, 38, { show: SHOWN, fixed: true }],
+  ['fq_th_line1', '劇場に並ぶ人', 'woman', 'fq_th_line', 'south', SAF, 1, 38, { show: opened(FQ.acDone), fixed: true }],
+  ['fq_th_line2', '劇場に並ぶ人', 'boy', 'fq_th_line', 'south', SAF, 2, 38, { show: opened(FQ.acDone), fixed: true }],
   // 2. ユノハ: 町の 人の 声（4人）
   ['fq_shop_v1', '旅人のケン', 'merchant', 'fq_shop_voice1', 'north', YUN, 13, 19, { show: SHOWN, wander: 1 }],
   ['fq_shop_v2', '湯上がりのおばさん', 'woman', 'fq_shop_voice2', 'north', YUN, 10, 11, { show: SHOWN }],
@@ -344,7 +344,7 @@ export function attachFamilyQuests(maps) {
   const north = maps.north;
   stamp(north, SOUVENIR.x, SOUVENIR.y, SOUVENIR.w, SOUVENIR.h, T.WALL_WOOD, 'snowred', [SOUVENIR_DOOR]);
   north.tiles[(SOUVENIR.y + 3) * north.w + SOUVENIR.x + 4] = T.SIGN;
-  north.signs.push({ x: SOUVENIR.x + 4, y: SOUVENIR.y + 3, text: '〜 おみやげ　ゆきえ 〜\n（字がかすれて、ほとんど読めない…）' });
+  north.signs.push({ x: SOUVENIR.x + 4, y: SOUVENIR.y + 3, text: '〜 お土産　ゆきえ 〜\n（字がかすれて、ほとんど読めない…）' });
   north.warps.push({ x: SOUVENIR_DOOR.x, y: SOUVENIR_DOOR.y, to: { map: 'fq_shop', x: 6, y: 5.2, dir: 'up' } });
   // 5. 古い 鉱山の 入り口（カナトコの 北の かべ。第1部クリアで 板が 外れて 入れる）
   north.tiles[OLD_MINE_DOOR.y * north.w + OLD_MINE_DOOR.x] = T.MINE_BEAM;

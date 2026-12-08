@@ -20,8 +20,8 @@ export const TAGS = {
   wind: { name: '風', desc: '風・竜巻・つむじ風の技を使う' },
   light: { name: '光', desc: '聖なる光・月・星・太陽の力' },
   dark: { name: '闇', desc: '闇・黒い力・悪い組織' },
-  sky: { name: '空', desc: '空をとぶ（ほうき・翼・タケコプター・グライダーなど）' },
-  henshin: { name: '変身', desc: 'すがたを変える・変装する' },
+  sky: { name: '空', desc: '空を飛ぶ（ほうき・翼・タケコプター・グライダーなど）' },
+  henshin: { name: '変身', desc: '姿を変える・変装する' },
   shinobi: { name: '忍び', desc: '忍者・スパイ・怪盗。こっそり動く' },
   magic: { name: '魔法', desc: '呪文や魔法・不思議な力を使う' },
   heal: { name: 'いやし', desc: '仲間のHPを回復する' },
@@ -32,16 +32,16 @@ export const TAGS = {
   money: { name: 'お金', desc: 'お金・お店・商売・お宝' },
   stage: { name: '歌とおどり', desc: '歌・おどり・ステージで見せる' },
   laugh: { name: '笑い', desc: 'お笑い・遊び・ずっこけ' },
-  master: { name: '師匠', desc: 'みんなをひきいる・教える・その道をきわめた' },
+  master: { name: '師匠', desc: 'みんなを率いる・教える・その道を極めた' },
   rival: { name: 'ライバル', desc: 'きそい合うライバルがいる' },
   work: { name: '大人の仕事', desc: '会社・お店・町や国の仕事・鉄道など、仕事をしている大人' },
-  kid: { name: '子ども', desc: '子ども・学生・わかい人' },
+  kid: { name: '子ども', desc: '子ども・学生・若い人' },
   monster: { name: '魔物', desc: '魔物・妖怪・魔物と心を通わせる' },
   alchemy: { name: '錬金', desc: '錬成で物を作り替える' },
   detective: { name: '推理', desc: 'なぞを解く・先を見抜く' },
   home: { name: '家', desc: '家にいる人（家族・家のロボット）' },
   ride: { name: '乗り物', desc: '電車・車・船・馬などに乗る・動かす' },
-  sport: { name: 'スポーツ', desc: '野球・部活・すもうなどのスポーツ' },
+  sport: { name: 'スポーツ', desc: '野球・部活・相撲などのスポーツ' },
 };
 export const TAG_ORDER = Object.keys(TAGS);
 export const tagName = (t) => TAGS[t]?.name || t;
@@ -312,7 +312,7 @@ Object.assign(JOB_TAGS, {
 });
 
 // 第98回: きずなの職業（data/jobs-r98-*.js の tags。一覧は kizuna.js。新しい タグは 作らない）
-import { kizunaMap } from './kizuna.js?v=2c05a166649e';
+import { kizunaMap } from './kizuna.js?v=b4a0d7e779b4';
 Object.assign(JOB_TAGS, kizunaMap('tags'));
 
 // そのタグの 職業（JOB_TAGS の じゅん）

@@ -8,8 +8,8 @@
 // ・4人の 勇者と 時の 女の人は 出さない（物語の 先に ふれない）
 //
 // ゆうびん屋さん（千年前から あずかっている 手紙）→ 村の 子ども 3人の やきいもの やき方 → あて名の 子を えらぶ → とどける → 返事
-import { npc } from './npc.js?v=2c05a166649e';
-import { openSpot } from './labyrinth.js?v=2c05a166649e';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { openSpot } from './labyrinth.js?v=b4a0d7e779b4';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 第8章 第4幕の「時の広間に 着いた」（A班の 物語の フラグ。docs/plan-ch8.md の 9-2）
@@ -28,7 +28,7 @@ export const LAST9_IMO = { x: 30, y: 111 };
 const SHOWN = { all: [OPEN] };
 // [id, 名前, 絵, だいほん, x, y, opts]（fixed … その いちに 置く。ほかは ちかくの あいた ゆかを さがす）
 const C8RD_NPCS = [
-  ['c8rd_last_host', '手紙をあずかるゆうびん屋さん', 'c8rd_postman', 'c8rd_last_host', 14, 98, { show: SHOWN }],
+  ['c8rd_last_host', '手紙を預かるゆうびん屋さん', 'c8rd_postman', 'c8rd_last_host', 14, 98, { show: SHOWN }],
   ['c8rd_last_k1', '村の子どもソウタ', 'c8rd_kid1', 'c8rd_last_k1', 19, 99, { show: SHOWN }],
   ['c8rd_last_k2', '村の子どもヒマリ', 'c8rd_kid2', 'c8rd_last_k2', 34, 104, { show: SHOWN }],
   ['c8rd_last_k3', '村の子どもコタロウ', 'c8rd_kid3', 'c8rd_last_k3', 27, 111, { show: SHOWN }],

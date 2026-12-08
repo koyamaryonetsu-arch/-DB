@@ -12,7 +12,7 @@ const STATUS_ALL = ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'
 export const KIZUNA_TOUKA = {
   job: {
     id: 'touka_madoushi', name: '等価交換の大魔道士', kana: 'とうかこうかんのだいまどうし', short: '等価', tier: 4, req: ['doramata', 'truth_gate'], family: 'magic', color: '#c8302a',
-    desc: '「何かを得るには、同じだけのものをはらう」。HPをはらって、一番強い呪文を一瞬でとなえる大魔道士。へったHPは、大ぐいの定食でとりもどす。ドラまたと真理のとびらをひらく者をきわめ、攻撃の呪文と補助の技をたくさん使った者だけがなれる。',
+    desc: '「何かを得るには、同じだけのものをはらう」。HPをはらって、一番強い呪文を一瞬で唱える大魔道士。へったHPは、大ぐいの定食で取り戻す。ドラまたと真理のとびらを開く者を極め、攻撃の呪文と補助の技をたくさん使った者だけがなれる。',
     mods: { hp: 1.7, mp: 1.85, str: 1.2, def: 1.5, agi: 1.45, mag: 1.85, heal: 1.45 },
     weapons: ['staff', 'dagger', 'claw', 'none'], shield: false, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { mag: 1.5, mp: 1, hp: 1 },
@@ -22,7 +22,7 @@ export const KIZUNA_TOUKA = {
     name: '等価交換の大魔道士', masters: ['doramata', 'truth_gate'],
     conds: [{ use: ['attackSpell'], goal: 500, text: '攻撃の呪文を500回使う' }, { use: ['support'], goal: 500, text: '補助の技を500回使う' }, { stat: 'dmgSpell', goal: 400000, text: '呪文のダメージの合計40万' }],
   },
-  hint: 'ドラゴンもまたいで通る魔道士と、真理のとびらをひらいた者。2人の道をきわめた者は、何かをはらって、呪文を一瞬でとなえられるらしい…',
+  hint: 'ドラゴンもまたいで通る魔道士と、真理のとびらを開いた者。2人の道を極めた者は、何かをはらって、呪文を一瞬で唱えられるらしい…',
 
   // 技（MP は 幻の 技なので 0.65倍で 使う）
   abilities: {
@@ -30,19 +30,19 @@ export const KIZUNA_TOUKA = {
     tk_flare: {
       name: 'フレア・ランス', kana: 'ふれあらんす', kind: 'spell', job: 'touka_madoushi', mp: 14, target: 'enemy',
       effect: { type: 'magic', element: 'fire', base: [170, 196], thr: 85 },
-      desc: '炎のやりを放つ。敵1体に炎のダメージ。となえていると、もっと強くなる。', cast: '{a}「フレア・ランス！」', anim: 'r85a_lance',
+      desc: '炎のやりを放つ。敵1体に炎のダメージ。唱えていると、もっと強くなる。', cast: '{a}「フレア・ランス！」', anim: 'r85a_lance',
     },
     // 真理のやいば（1体）は 看板（全体）より 1体あたり 弱い ので、MP を 看板の 半分 いか に した
     //   （test/reach の「おなじ くらいの MP の 技なら 全体の ほうが 1体あたり 弱い」と、看板が いちばん 強い きまりの 両方を みたす）
     tk_blade: {
       name: '真理のやいば', kana: 'しんりのやいば', kind: 'spell', job: 'touka_madoushi', mp: 18, target: 'enemy',
       effect: { type: 'magic', element: 'dark', base: [270, 310], thr: 90, r85aBig: true, r85aPierce: true },
-      desc: '先に「とうか交換」でとなえると使える、闇のやいば。敵1体に、闇の特大のダメージ。敵の守りをむしする。うつと、となえた力は消える。', cast: '{a}「真理のやいばよ…すべてを切りさけ！」', anim: 'r85a_ragna',
+      desc: '先に「とうか交換」で唱えると使える、闇のやいば。敵1体に、闇の特大のダメージ。敵の守りをむしする。うつと、唱えた力は消える。', cast: '{a}「真理のやいばよ…全てを切りさけ！」', anim: 'r85a_ragna',
     },
     tk_teishoku: {
       name: '大ぐい定食', kana: 'おおぐいていしょく', kind: 'skill', job: 'touka_madoushi', mp: 0, target: 'self', role: 'heal', noAuto: true,
       effect: { type: 'multi', parts: [{ type: 'heal', base: [150, 180], fixed: true }, { type: 'mpHeal', base: [10, 16] }] },
-      desc: '山盛りの定食を、ものすごい速さでたいらげる。はらったHPをとりもどす。自分のHPが大きく、MPも少し回復する。MPはいらない。', cast: '{a}「おばちゃん、全部大盛りで！」', anim: 'r85a_food',
+      desc: '山盛りの定食を、ものすごい速さで平らげる。はらったHPを取り戻す。自分のHPが大きく、MPも少し回復する。MPはいらない。', cast: '{a}「おばちゃん、全部大盛りで！」', anim: 'r85a_food',
     },
     tk_zoufuku: {
       name: 'ぞうふくの錬成石', kana: 'ぞうふくのれんせいせき', kind: 'skill', job: 'touka_madoushi', mp: 8, target: 'self', role: 'sup',
@@ -52,13 +52,13 @@ export const KIZUNA_TOUKA = {
     // ── 真理のとびらをひらく者から（とうか交かん・とりで・やり・めぐり）──
     tk_touka: {
       name: 'とうか交換', kana: 'とうかこうかん', kind: 'skill', spellLike: true, job: 'touka_madoushi', mp: 4, target: 'self', role: 'sup',
-      effect: { type: 'multi', parts: [{ type: 'r85aChant' }, { type: 'overtime', hpCost: 0.15, msg: '{a}は、HPとひきかえに、あっというまにとなえ終わった！' }] },
-      desc: '手を合わせて、自分のHPを少しはらう。そのかわりに、一瞬で呪文をとなえて、すぐにもう一度動ける。となえていると、真理のやいばなどの、一番強い呪文がうてる。ふつうの呪文なら強くなる。', cast: '{a}は、両手をパン！と合わせた…「とうか交換！」', anim: 'r85a_chant',
+      effect: { type: 'multi', parts: [{ type: 'r85aChant' }, { type: 'overtime', hpCost: 0.15, msg: '{a}は、HPとひきかえに、あっという間に唱え終わった！' }] },
+      desc: '手を合わせて、自分のHPを少しはらう。その代わりに、一瞬で呪文を唱えて、すぐにもう一度動ける。唱えていると、真理のやいばなどの、一番強い呪文がうてる。普通の呪文なら強くなる。', cast: '{a}は、両手をパン！と合わせた…「とうか交換！」', anim: 'r85a_chant',
     },
     tk_toride: {
       name: '光のとりでの錬成', kana: 'ひかりのとりでのれんせい', kind: 'skill', job: 'touka_madoushi', mp: 20, target: 'allies', role: 'sup',
       effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.35, dur: 45 }, { type: 'barrier', base: [70, 90], thr: 60 }] },
-      desc: 'みんなのまわりに、光る石のとりでを一瞬で作る。仲間全員の守備力が上がり、光のかべがダメージをすいとる。', cast: '{a}「みんな、とりでの中へ！」', anim: 'r33_alchemy_wall',
+      desc: 'みんなの周りに、光る石のとりでを一瞬で作る。仲間全員の守備力が上がり、光のかべがダメージを吸い取る。', cast: '{a}「みんな、とりでの中へ！」', anim: 'r33_alchemy_wall',
     },
     tk_yari: {
       name: 'やりの雨の錬成', kana: 'やりのあめのれんせい', kind: 'spell', job: 'touka_madoushi', mp: 18, target: 'enemies',
@@ -68,13 +68,13 @@ export const KIZUNA_TOUKA = {
     tk_meguri: {
       name: 'めぐりの錬成', kana: 'めぐりのれんせい', kind: 'skill', job: 'touka_madoushi', mp: 22, target: 'allies', role: 'heal',
       effect: { type: 'multi', parts: [{ type: 'heal', base: [120, 145], thr: 60 }, { type: 'cure', statuses: STATUS_ALL }] },
-      desc: '体の中の流れを、ぐるりとととのえる錬成。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}の錬成の光が、みんなをぐるりとつつむ…', anim: 'heal_ring',
+      desc: '体の中の流れを、ぐるりと整える錬成。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}の錬成の光が、みんなをぐるりと包む…', anim: 'heal_ring',
     },
     // ── かけ合わせの 技（看板）: とうか交かんで となえた 力で、真理のとびらを ひらく 大呪文（敵全体）──
     touka_madoushi_sig: {
       name: '真理のとびら・大呪文', kana: 'しんりのとびらだいじゅもん', kind: 'spell', job: 'touka_madoushi', mp: 40, target: 'enemies', role: 'dmg',
       effect: { type: 'magic', element: 'blast', base: [330, 370], thr: 95, r85aBig: true },
-      desc: '先に「とうか交換」でとなえると使える、最後の大呪文。大きなとびらがひらき、赤い大爆発が、敵全体に特大のダメージ。うつと、となえた力は消える。', cast: '{a}「とびらの向こうの力…全部、持っていけ！」', anim: 'touka_madoushi_sig',
+      desc: '先に「とうか交換」で唱えると使える、最後の大呪文。大きなとびらが開き、赤い大爆発が、敵全体に特大のダメージ。うつと、唱えた力は消える。', cast: '{a}「とびらの向こうの力…全部、持っていけ！」', anim: 'touka_madoushi_sig',
     },
   },
   hira: {

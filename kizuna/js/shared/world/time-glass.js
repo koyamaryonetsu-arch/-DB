@@ -15,28 +15,28 @@
 // ・台を しらべると、とびらの フラグ（SAND_FLAG）が たって 開く。しらべた 人が 自分で 歩いた 歩数で 砂が 落ちる
 //   （流れる 砂に 流されて いる 間は 数えない）。落ちきると フラグを 消して しまる（とびらの 上の 人は となりへ よける）
 // ・とちゅうで 切れた などで のこった フラグは、だれも 砂を 落として いない とき、その 階を 歩くと 消える
-import { MAPS, canStand, standSpot, isBlocked, effectiveTile } from '../maps/index.js?v=2c05a166649e';
-import { TILE_INFO } from '../tiles.js?v=2c05a166649e';
-import { hasKeyItem } from '../stats.js?v=2c05a166649e';
-import { partyOf } from './party.js?v=2c05a166649e';
-import { unstickAll } from './hazards.js?v=2c05a166649e';
+import { MAPS, canStand, standSpot, isBlocked, effectiveTile } from '../maps/index.js?v=b4a0d7e779b4';
+import { TILE_INFO } from '../tiles.js?v=b4a0d7e779b4';
+import { hasKeyItem } from '../stats.js?v=b4a0d7e779b4';
+import { partyOf } from './party.js?v=b4a0d7e779b4';
+import { unstickAll } from './hazards.js?v=b4a0d7e779b4';
 
 export const TIME_GLASS = 'toki_glass';
 
 // 使えない わけの ことば
 export const GLASS_TEXT = {
-  leader: '時の砂時計を使えるのは、パーティーのリーダーだけ。\n（リーダーが使うと、いっしょに時をこえられる）',
+  leader: '時の砂時計を使えるのは、パーティーのリーダーだけ。\n（リーダーが使うと、一緒に時を越えられる）',
   busy: '今は使えない',
-  fly: '空の上では使えない。\n（おりてから使おう）',
-  shrine: '砂時計の砂は、しずかに止まっている…\n（時のほこらの中では、時をこえられない）',
-  boss: '砂時計の砂が、ゆらゆらとゆれている…\n（この広間は時がゆがんでいて、時をこえられない）',
+  fly: '空の上では使えない。\n（降りてから使おう）',
+  shrine: '砂時計の砂は、静かに止まっている…\n（時のほこらの中では、時を越えられない）',
+  boss: '砂時計の砂が、ゆらゆらとゆれている…\n（この広間は時がゆがんでいて、時を越えられない）',
   town: '町や家の中では使えない。\n（外に出てから使おう）',
-  none: '時の砂時計をかざした…\nしかし、何もおこらない。\n（「時の組」がある場所でだけ、時をこえられる）',
-  wall: '（ここでは、時をこえられない…\n向こうの時代では、かべの中のようだ）',
-  far: '（ここでは、時をこえられない…\n向こうの時代のこの場所は、深い森や川の向こうのようだ）',
+  none: '時の砂時計をかざした…\nしかし、何も起こらない。\n（「時の組」がある場所でだけ、時を越えられる）',
+  wall: '（ここでは、時を越えられない…\n向こうの時代では、かべの中のようだ）',
+  far: '（ここでは、時を越えられない…\n向こうの時代のこの場所は、深い森や川の向こうのようだ）',
   // 第6章 Step 5: 止まった時計塔（map.timeBlock）と、時の すきまの ある 階（map.timeSpot）
-  tower: '砂時計の砂が、塔の時計の音に合わせて、カチ…カチ…と止まってしまう…\n（この塔の中では、時をこえられない。光るゆか「時のすきま」のほかは）',
-  gap: '（ここでは、時をこえられない…\n光るゆか「時のすきま」の上で使おう）',
+  tower: '砂時計の砂が、塔の時計の音に合わせて、カチ…カチ…と止まってしまう…\n（この塔の中では、時を越えられない。光るゆか「時のすきま」のほかは）',
+  gap: '（ここでは、時を越えられない…\n光るゆか「時のすきま」の上で使おう）',
 };
 
 // フィールドの「歩いて 行ける ところ」（map.timeHome から。しかけは ぜんぶ 開いた として。マップごとに 1回）

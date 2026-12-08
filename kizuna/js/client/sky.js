@@ -2,14 +2,14 @@
 // ・時計: サーバーの 時こく（game.timeOffset）＋ パーティーの 時計の ずれ（party.clockShift）。宿屋の だいほんの とちゅうは
 //   えんしゅつ（['clock', ずれ]）まで 前の 空の まま
 // ・大鳥フウラ: サーバー（shared/world/travel.js）が きめた flying を うけて、とぶ・おりる えんしゅつと え を かく
-import { el, toast, ListMenu } from './ui/dom.js?v=2c05a166649e';
-import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js?v=2c05a166649e';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountOf, VEIL, veilShown } from '../shared/data/sky.js?v=2c05a166649e';
-import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js?v=2c05a166649e';
-import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js?v=2c05a166649e';
-import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js?v=2c05a166649e';
-import { playerSprite } from './field.js?v=2c05a166649e';
-import { equipKey } from './render/chars.js?v=2c05a166649e';
+import { el, toast, ListMenu } from './ui/dom.js?v=b4a0d7e779b4';
+import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js?v=b4a0d7e779b4';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountOf, VEIL, veilShown } from '../shared/data/sky.js?v=b4a0d7e779b4';
+import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js?v=b4a0d7e779b4';
+import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js?v=b4a0d7e779b4';
+import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js?v=b4a0d7e779b4';
+import { playerSprite } from './field.js?v=b4a0d7e779b4';
+import { equipKey } from './render/chars.js?v=b4a0d7e779b4';
 
 export const FLY_SPEED = 1.9; // 歩く はやさの この ばい
 const CRUISE = 1.45; // とんでいる たかさ（マス）
@@ -112,7 +112,7 @@ export class SkyClient {
       // リーダーの のりものに 乗った: リーダーに ついていく（いっしょに とんで、いっしょに おりる）
       this.game.follow = true;
       this.game.field.leaderCrumbs = [];
-      toast(`リーダーといっしょに、${mount.title}${mount.name}に乗った！`);
+      toast(`リーダーと一緒に、${mount.title}${mount.name}に乗った！`);
     }
   }
 
@@ -141,7 +141,7 @@ export class SkyClient {
     const g = this.game;
     const a = this.ask;
     const box = el('div', { class: 'win choice sky-choice sky-ask' },
-      el('div', { class: 'q', text: `${a.name}が${a.title}${a.mount}に乗った！\nいっしょに乗る？` }));
+      el('div', { class: 'q', text: `${a.name}が${a.title}${a.mount}に乗った！\n一緒に乗る？` }));
     const finish = (yes) => {
       if (!this.askBox) return;
       this.closeAsk();
@@ -151,11 +151,11 @@ export class SkyClient {
       if (!yes) {
         // 乗らない: 地上に のこる（空の リーダーを 追いかけない）
         if (g.follow) g.follow = false;
-        toast('地上にのこった。');
+        toast('地上に残った。');
       }
     };
     const menu = new ListMenu(g.input, {
-      items: [{ label: 'いっしょに乗る', value: true }, { label: '乗らない', value: false }],
+      items: [{ label: '一緒に乗る', value: true }, { label: '乗らない', value: false }],
       sound: (x) => g.audio.sfx(x),
       back: null,
       onSelect: (it) => finish(it.value),

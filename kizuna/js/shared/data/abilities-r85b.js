@@ -21,7 +21,7 @@ export const RYU = {
   nadare: {
     tag: '火の玉', name: 'なだれ', mp: 10, target: 'enemies', color: '#ff7a1c', color2: '#ffd04a', role: 'dmg', anim: 'r85b_nadare',
     effect: { type: 'phys', mult: 0.5, hits: 5, random: true, element: 'fire' },
-    short: '火の玉をばらまく（敵にばらばらに5回）', line: '一の竜「なだれ」！火の玉が、雨のようにふりそそぐ！',
+    short: '火の玉をばらまく（敵にばらばらに5回）', line: '一の竜「なだれ」！火の玉が、雨のように降り注ぐ！',
   },
   saiha: {
     tag: '炎のやいば', name: 'さいは', mp: 7, target: 'enemy', color: '#e8201c', color2: '#ffb0a0', role: 'dmg', anim: 'r85b_saiha',
@@ -31,17 +31,17 @@ export const RYU = {
   homura: {
     tag: '炎のむち', name: 'ほむら', mp: 10, target: 'group', color: '#ff4a8a', color2: '#ffc0d8', role: 'dmg', anim: 'r85b_homura',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.4, element: 'fire' }, { type: 'atbSet', sub: 40, chance: 0.65, msg: '{t}は、炎のむちにしばられて、うごきがおそくなった！', failMsg: '{t}は、炎のむちをふりほどいた！' }] },
-    short: '炎のむち（同じ種類の敵をしばって、番をおくらせる）', line: '三の竜「ほむら」！炎のむちが、しゅるりとのびる！',
+    short: '炎のむち（同じ種類の敵をしばって、番を遅らせる）', line: '三の竜「ほむら」！炎のむちが、しゅるりと伸びる！',
   },
   setsuna: {
     tag: '閃光', name: 'せつな', mp: 8, target: 'enemies', color: '#fff4a0', color2: '#ffffff', role: 'sup', anim: 'r85b_setsuna',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.5, element: 'fire' }, { type: 'status', status: 'blind', chance: 0.4, turns: [2, 3] }] },
-    short: '閃光（敵全体が、ときどき目潰しに）', line: '四の竜「せつな」！まぶしい閃光が、ぱっと光った！',
+    short: '閃光（敵全体が、時々目潰しに）', line: '四の竜「せつな」！まぶしい閃光が、ぱっと光った！',
   },
   madoka: {
     tag: 'けっかい', name: 'まどか', mp: 14, target: 'allies', color: '#ffb02a', color2: '#fff0b0', role: 'sup', anim: 'r85b_madoka', legend: true,
     effect: { type: 'r85bMadoka', cut: 0.3, left: 4 },
-    short: '炎の結界（仲間全員の受けるダメージがへる）', line: '五の竜「まどか」！まるい炎の結界が、仲間をつつむ！',
+    short: '炎の結界（仲間全員の受けるダメージがへる）', line: '五の竜「まどか」！丸い炎の結界が、仲間を包む！',
   },
   rui: {
     tag: 'まぼろし', name: 'るい', mp: 12, target: 'allies', color: '#b06ae8', color2: '#e8c8ff', role: 'sup', anim: 'r85b_rui', legend: true,
@@ -51,12 +51,12 @@ export const RYU = {
   kokuu: {
     tag: '光線', name: 'こくう', mp: 10, target: 'enemy', color: '#4ab8ff', color2: '#e0f6ff', role: 'dmg', anim: 'r85b_kokuu', legend: true,
     effect: { type: 'phys', mult: 3.4, ignoreDef: 1 },
-    short: '光線（敵1体にとても大きなダメージ。守りをむし）', line: '七の竜「こくう」！青白い光線が、まっすぐつらぬく！',
+    short: '光線（敵1体にとても大きなダメージ。守りをむし）', line: '七の竜「こくう」！青白い光線が、真っ直ぐつらぬく！',
   },
   resshin: {
     tag: '不死鳥', name: 'れっしん', mp: 20, target: 'deadAlly', color: '#ffe04a', color2: '#ff6a1c', role: 'heal', anim: 'r85b_resshin', legend: true,
     effect: { type: 'r85bResshin', hpRatio: 0.5, heal: [45, 60], thr: 40 },
-    short: '不死鳥（たおれた仲間1人を生き返らせる。いなければ全員を回復）', line: '八の竜「れっしん」！不死鳥が、大きなつばさを広げた！',
+    short: '不死鳥（倒れた仲間1人を生き返らせる。いなければ全員を回復）', line: '八の竜「れっしん」！不死鳥が、大きなつばさを広げた！',
   },
 };
 export const RYU_ORDER = Object.keys(RYU);
@@ -67,7 +67,7 @@ export const R85B_ABILITIES = {
   ej_ryu: {
     name: '火竜をよぶ', kana: 'かりゅうをよぶ', kind: 'skill', job: 'enjutsushi', mp: 7, target: 'self', role: 'dmg',
     effect: { type: 'r85bRyu', set: 'four', pow: 1 },
-    desc: '体にやどした火竜を1ぴき呼び出す。なだれ・さいは・ほむら・せつなの4ひきから、自分で選ぶ。火竜ごとに、やくめとMPがちがう。', cast: '{a}は、右腕に炎をともした…！', anim: 'r85b_call',
+    desc: '体に宿した火竜を1ぴき呼び出す。なだれ・さいは・ほむら・せつなの4ひきから、自分で選ぶ。火竜ごとに、やくめとMPがちがう。', cast: '{a}は、右腕に炎をともした…！', anim: 'r85b_call',
   },
   ej_hanabi: {
     name: '花火玉', kana: 'はなびだま', kind: 'skill', job: 'enjutsushi', mp: 6, target: 'group',
@@ -77,10 +77,10 @@ export const R85B_ABILITIES = {
   ej_kakure: {
     name: '忍びのかくれ身', kana: 'しのびのかくれみ', kind: 'skill', job: 'enjutsushi', mp: 5, target: 'self', role: 'sup',
     effect: { type: 'buff', stat: 'eva', add: 0.3, dur: 35 },
-    desc: 'けむりにまぎれて、すがたをかくす。自分が、攻撃をよけやすくなる。', cast: '{a}は、けむりの中にすがたをかくした！', anim: 'r85b_kemuri',
+    desc: 'けむりにまぎれて、姿を隠す。自分が、攻撃をよけやすくなる。', cast: '{a}は、けむりの中に姿を隠した！', anim: 'r85b_kemuri',
   },
   ej_kaina: {
-    name: '炎のうで', kana: 'ほのおのうで', kind: 'skill', job: 'enjutsushi', mp: 8, target: 'self', role: 'sup',
+    name: '炎の腕', kana: 'ほのおのうで', kind: 'skill', job: 'enjutsushi', mp: 8, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'mag'], mult: 1.3, dur: 40 },
     desc: '右腕のこてに、炎をまとわせる。自分の攻撃力と魔力が上がる。', cast: '{a}の右腕が、ごうっともえ上がった！', anim: 'r85b_kaina',
   },
@@ -92,7 +92,7 @@ export const R85B_ABILITIES = {
   enjutsushi_sig: {
     name: '火竜・二ひき同時', kana: 'かりゅうにひきどうじ', kind: 'skill', job: 'enjutsushi', mp: 22, target: 'self', role: 'dmg',
     effect: { type: 'r85bRyu', set: 'four', pow: 1, twin: 0.9 },
-    desc: '火竜を2ひきいっぺんによぶ。1ぴきは自分でえらび、もう1ぴきは4ひきの中から、だれが来るかはお楽しみ。', cast: '{a}「来い、火竜たち！」', anim: 'enjutsushi_sig',
+    desc: '火竜を2ひきいっぺんによぶ。1ぴきは自分で選び、もう1ぴきは4ひきの中から、だれが来るかはお楽しみ。', cast: '{a}「来い、火竜たち！」', anim: 'enjutsushi_sig',
   },
 
   // ───────────── 八竜の炎術士・烈火（伝説） ─────────────

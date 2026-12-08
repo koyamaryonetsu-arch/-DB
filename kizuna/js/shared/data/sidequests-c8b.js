@@ -5,11 +5,11 @@
 //   （3 … 海底神殿 5階の しおの とびらの 手紙は 物語の なぞとき。data/story-c8b.js。ごほうびは 3つめ）
 // ・見つけた 時に 1回だけ ごほうび（B の C8B_LETTER_REWARDS）。人と 場所は maps/c8b-sea.js
 // クエストの 画面・地図の しるし・「はなす」の ヒントは sidequests-c7.js の c7SubQuests・c7DoneQuests から（c8bSubQuests・c8bDoneQuests）
-import { C8B, LETTER8B, LETTER8B_SIDE } from '../maps/c8b-flags.js?v=2c05a166649e';
-import { LETTER8B_ASKERS, LETTER8B_PLACES, LETTER8B_NOW_PLACES } from '../maps/c8b-sea.js?v=2c05a166649e';
-import { ITEMS } from './items.js?v=2c05a166649e';
+import { C8B, LETTER8B, LETTER8B_SIDE } from '../maps/c8b-flags.js?v=b4a0d7e779b4';
+import { LETTER8B_ASKERS, LETTER8B_PLACES, LETTER8B_NOW_PLACES } from '../maps/c8b-sea.js?v=b4a0d7e779b4';
+import { ITEMS } from './items.js?v=b4a0d7e779b4';
 // 手紙の ごほうび（B の data/items-c8b.js の C8B_LETTER_REWARDS。まとめる 時に './items-c8b.js' から）
-import { C8B_LETTER_REWARDS } from './items-c8b.js?v=2c05a166649e';
+import { C8B_LETTER_REWARDS } from './items-c8b.js?v=b4a0d7e779b4';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -28,16 +28,16 @@ export function letterReward8b(k) {
 const ASK = {
   1: {
     who: 'かもめの好きな女の子',
-    hello: ['あっ、カイにいちゃんの友達？', 'あたしね、この小島で、かもめに、パンくずをあげてるの。\n…でも、青い火が出てから、かもめたちも、元気がないんだ。', '千年先にも、かもめは、ここに来るかなあ。\n千年先の人に、手紙を書いたの。いっしょに、うめてくれる？'],
+    hello: ['あっ、カイにいちゃんの友達？', 'あたしね、この小島で、かもめに、パンくずをあげてるの。\n…でも、青い火が出てから、かもめたちも、元気がないんだ。', '千年先にも、かもめは、ここに来るかなあ。\n千年先の人に、手紙を書いたの。一緒に、埋めてくれる？'],
     thanks: '千年先のかもめにも、パンくず、あげてね！',
-    letter: ['「千年先の、この小島に来た人へ。」', '「ここには、かもめが、たくさん来ます。\nパンくずをあげると、くるっとまわって、ありがとうって、なくんだよ。」', '「千年先の空にも、かもめが、とんでいますように。――かもめの好きな女の子より」'],
+    letter: ['「千年先の、この小島に来た人へ。」', '「ここには、かもめが、たくさん来ます。\nパンくずをあげると、くるっと回って、ありがとうって、なくんだよ。」', '「千年先の空にも、かもめが、とんでいますように。――かもめの好きな女の子より」'],
     now: '…ここは、今の西の風見の小島。\n海は、雲の海になったけれど…雲の上を、白い鳥が、すいっと、とんでいった。',
   },
   2: {
     who: 'もぐり漁師',
-    hello: ['よう、旅の人。わしは、この大木の島の、もぐり漁師だ。', '海の底のことなら、だれよりも、くわしいぜ。\n…だが、青い火が出てから、海の底は、すっかり、くらくなっちまった。', '千年先の海の底は、きれいかねえ。\n先の世の人に、手紙をのこしたい。手伝ってくれるか？'],
+    hello: ['よう、旅の人。わしは、この大木の島の、もぐり漁師だ。', '海の底のことなら、だれよりも、詳しいぜ。\n…だが、青い火が出てから、海の底は、すっかり、くらくなっちまった。', '千年先の海の底は、きれいかねえ。\n先の世の人に、手紙を残したい。手伝ってくれるか？'],
     thanks: '千年先の海の底も、きらきら光っているといいな。',
-    letter: ['「千年先の、この島に来た人へ。」', '「この島の下の海は、サンゴと、小さな魚で、いっぱいだ。\n朝の光がさしこむと、海の底は、星空みたいに、光るんだぜ。」', '「その光を、わすれないでくれ。――大木の島の、もぐり漁師より」'],
+    letter: ['「千年先の、この島に来た人へ。」', '「この島の下の海は、サンゴと、小さな魚で、いっぱいだ。\n朝の光がさしこむと、海の底は、星空みたいに、光るんだぜ。」', '「その光を、忘れないでくれ。――大木の島の、もぐり漁師より」'],
     now: '…ここは、今の根の島。\n足の下は、雲の海…。でも、雲のすきまが、朝の光で、星空みたいに、きらきらと光っている。',
   },
 };
@@ -47,10 +47,10 @@ function askSteps(x, k) {
   if (!x.flag(C8B.abyss)) return S(A.who, 'こんにちは！');
   if (x.flag(LETTER8B.found(k))) return S(A.who, '…ふしぎだなあ。', 'ずっと先の人が、手紙を読んでくれた気がするんだ。\n…ありがとう！');
   if (x.flag(LETTER8B.bury(k))) return S(A.who, 'いっしょにうめてくれて、ありがとう！', A.thanks);
-  if (x.flag(LETTER8B.start(k))) return S(A.who, `${LETTER8B_PLACES[k]}の、うめる場所へ、いっしょに行こう！`, '（地図のしるしの所）');
+  if (x.flag(LETTER8B.start(k))) return S(A.who, `${LETTER8B_PLACES[k]}の、埋める場所へ、一緒に行こう！`, '（地図のしるしの所）');
   return [
     ...S(A.who, ...A.hello),
-    ['choice', 'いっしょに手紙をうめる？', ['いっしょに行く', 'あとで'], [
+    ['choice', '一緒に手紙を埋める？', ['一緒に行く', '後で'], [
       [...S(A.who, 'ほんとう！？\nありがとう！'), ...N('{name}も、手紙のすみに、一言書き添えた。\n「千年先の、この場所で、また会おう」'), ['flag', LETTER8B.start(k)], ['sync']],
       [...S(A.who, 'そっか…。\n気がむいたら、声をかけてね。')],
     ]],
@@ -61,12 +61,12 @@ function burySteps(x, k) {
   if (!x.flag(LETTER8B.start(k)) || x.flag(LETTER8B.bury(k))) return [];
   return [
     ...N('やわらかい砂だ。', 'ここなら、ずっと先まで、だれにも、掘り返されなさそうだ。'),
-    ['choice', '時をこえる手紙をうめる？', ['うめる', 'やめる'], [
+    ['choice', '時を越える手紙を埋める？', ['埋める', 'やめる'], [
       [
         ['sfx', 'step'], ['fade', 'out'], ['wait', 500], ['fade', 'in'],
-        ...N(`{name}は、${A.who}といっしょに、手紙を貝殻のつつに入れて、砂の中にうめた…。`),
+        ...N(`{name}は、${A.who}と一緒に、手紙を貝殻のつつに入れて、砂の中に埋めた…。`),
         ['sfx', 'sparkle'],
-        ...S('トキネの声', '（手紙の中の言葉は、千年のあいだ、時の流れに守られるわ。\n…今の時代の、同じ場所で、探してみて）'),
+        ...S('トキネの声', '（手紙の中の言葉は、千年の間、時の流れに守られるわ。\n…今の時代の、同じ場所で、探してみて）'),
         ['flag', LETTER8B.bury(k)], ['sync'],
       ],
       [],
@@ -84,14 +84,14 @@ function digSteps(x, k) {
     ['choice', 'ほってみる？', ['ほる', 'やめる'], [
       [
         ['sfx', 'step'], ['shake'],
-        ...N('ザクッ、ザクッ…。', '土の中から、古い貝殻のつつが出てきた！\n千年前に、いっしょにうめた、時をこえる手紙だ…！'),
+        ...N('ザクッ、ザクッ…。', '土の中から、古い貝殻のつつが出てきた！\n千年前に、一緒に埋めた、時を越える手紙だ…！'),
         ['sfx', 'sparkle'], ['flash'],
         ...N(...A.letter),
         ...N(A.now),
-        ...N('つつのそこに、千年分の時の光をすった品が、いっしょに入っていた！'),
+        ...N('つつのそこに、千年分の時の光をすった品が、一緒に入っていた！'),
         ...reward.map(([id, n]) => ['item', id, n]),
         ['flag', LETTER8B.found(k)], ['sync'],
-        ...(left ? N(`（千年前のクモイの海の、寄り道の手紙は、あと${left}通）`) : N('（千年前のクモイの海の、寄り道の時をこえる手紙を、全部見つけた！）')),
+        ...(left ? N(`（千年前のクモイの海の、寄り道の手紙は、あと${left}通）`) : N('（千年前のクモイの海の、寄り道の時を越える手紙を、全部見つけた！）')),
       ],
       [],
     ]],
@@ -99,15 +99,15 @@ function digSteps(x, k) {
 }
 
 // ───── クエストの 画面・地図の しるし・「はなす」の ヒント（sidequests-c7.js の c7SubQuests から）─────
-export const letterName8b = (k) => `時をこえる手紙（${LETTER8B_PLACES[k]}）`;
+export const letterName8b = (k) => `時を越える手紙（${LETTER8B_PLACES[k]}）`;
 export const C8B_SIDE_QUESTS = LETTER8B_SIDE.map((k) => ({ id: `c8bl${k}`, name: letterName8b(k), done: LETTER8B.found(k) }));
 export function c8bSubQuests(c, f) {
   const out = [];
   if (!f(C8B.abyss)) return out;
   for (const k of LETTER8B_SIDE) {
     if (!f(LETTER8B.start(k)) || f(LETTER8B.found(k))) continue;
-    if (!f(LETTER8B.bury(k))) out.push({ name: letterName8b(k), who: LETTER8B_ASKERS[k], find: `c8b_bury_${k}`, ready: false, text: `千年前の${LETTER8B_PLACES[k]}で、いっしょにうめよう`, hint: `千年前の${LETTER8B_PLACES[k]}で、手紙をうめる場所は、地図のしるしの所。` });
-    else out.push({ name: letterName8b(k), who: `c8b_dig_${k}`, ready: true, text: `今の時代の${LETTER8B_NOW_PLACES[k]}で、手紙をさがそう`, hint: `千年前にうめた手紙。今の時代の、同じ場所（${LETTER8B_NOW_PLACES[k]}）をほってみよう。` });
+    if (!f(LETTER8B.bury(k))) out.push({ name: letterName8b(k), who: LETTER8B_ASKERS[k], find: `c8b_bury_${k}`, ready: false, text: `千年前の${LETTER8B_PLACES[k]}で、一緒に埋めよう`, hint: `千年前の${LETTER8B_PLACES[k]}で、手紙を埋める場所は、地図のしるしの所。` });
+    else out.push({ name: letterName8b(k), who: `c8b_dig_${k}`, ready: true, text: `今の時代の${LETTER8B_NOW_PLACES[k]}で、手紙を探そう`, hint: `千年前に埋めた手紙。今の時代の、同じ場所（${LETTER8B_NOW_PLACES[k]}）をほってみよう。` });
   }
   return out;
 }

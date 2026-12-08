@@ -12,7 +12,7 @@ export const HIRA_R85A_ABILITIES = {
   hi_bomb_di_win: sp('tabi_madoshi', {
     name: 'ボム・ディ・ウィン', kana: 'ぼむでぃうぃん', mp: 9, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [50, 62], thr: 50 },
-    desc: '大きな風のかたまりをぶつけて、ふきとばす。敵全体に風のダメージ。', cast: '{a}「ボム・ディ・ウィン！」', anim: 'r85a_wind',
+    desc: '大きな風の塊をぶつけて、吹き飛ばす。敵全体に風のダメージ。', cast: '{a}「ボム・ディ・ウィン！」', anim: 'r85a_wind',
   }),
   // 天才美少女魔道士リナ: 青い 炎の 大きな 玉
   hi_burst_flare: sp('lina', {
@@ -24,7 +24,7 @@ export const HIRA_R85A_ABILITIES = {
   hi_blast_ash: sp('doramata', {
     name: 'ブラスト・アッシュ', kana: 'ぶらすとあっしゅ', mp: 26, target: 'enemies',
     effect: { type: 'magic', element: 'dark', base: [150, 174], thr: 90 },
-    desc: '黒い光のうずで、敵をつつみこむ。敵全体に闇のダメージ。', cast: '{a}「ブラスト・アッシュ！」', anim: 'r85a_ash',
+    desc: '黒い光のうずで、敵を包み込む。敵全体に闇のダメージ。', cast: '{a}「ブラスト・アッシュ！」', anim: 'r85a_ash',
   }),
 };
 

@@ -11,8 +11,8 @@
 // 30. 嵐の島の、ゴロゴロかみなり雲（ゴム人間の 系統。風の海の 嵐の島）
 // 31. 星竜山のふもとの、まいごのちび竜（竜の騎士の 系統。シロガネ地方の 星竜山のふもと）
 // 32. 雪原の広場の、てんてこまいラーメン（木の葉の忍びの 系統。シロガネ地方の 雪原の広場）
-import { npc } from './npc.js?v=2c05a166649e';
-import { openSpot } from './labyrinth.js?v=2c05a166649e';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { openSpot } from './labyrinth.js?v=b4a0d7e779b4';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 第8章 第3幕の「千年前の ミドリナに 着いた」（A班の 物語の フラグ。docs/plan-ch8.md の 8-2）
@@ -47,7 +47,7 @@ const after = (done) => ({ all: [OPEN, done] });
 // [id, 名前, 絵, だいほん, マップ, x, y, opts]（fixed … その いちに 置く。ほかは ちかくの あいた ゆかを さがす）
 const WORK6_NPCS = [
   // 30. 嵐の島: かみなり雲（→ 笑う 白い 雲）・漁師の おかみさん・漁師の 男の子・年よりの 漁師・天気見の おばあさん
-  ['fq_thd_cloud', 'ゴロゴロかみなり雲', 'mon:fq_thunder_cloud', 'fq_thd_cloud', 'sea', CLOUD_SPOT.x, CLOUD_SPOT.y, { show: until(WQ6.thdGuard), fixed: true }],
+  ['fq_thd_cloud', 'ゴロゴロ雷雲', 'mon:fq_thunder_cloud', 'fq_thd_cloud', 'sea', CLOUD_SPOT.x, CLOUD_SPOT.y, { show: until(WQ6.thdGuard), fixed: true }],
   ['fq_thd_smile', 'にこにこ雲', 'mon:fq_smile_cloud', 'fq_thd_smile', 'sea', CLOUD_SPOT.x, CLOUD_SPOT.y, { show: after(WQ6.thdGuard), fixed: true }],
   ['fq_thd_host', '漁師のおかみさんシオ', 'fq_fisher_wife', 'fq_thd_host', 'sea', 73, 54, { show: SHOWN }],
   ['fq_thd_v1', '漁師の男の子タク', 'fq_fisher_boy', 'fq_thd_v1', 'sea', 70, 51, { show: SHOWN, wander: 1 }],

@@ -1,18 +1,18 @@
 // 馬車の がめん: たたかいの「いれかえ」「総入れかえ」・メニューの「仲間」→「総入れかえ」「馬車」・酒場の 乗りかえ
 //   きまりは shared/data/wagon.js と shared/world/wagon.js
-import { el, esc, toast, ListMenu } from './dom.js?v=2c05a166649e';
-import { WAGON_SLOTS, wagonMapOk } from '../../shared/data/wagon.js?v=2c05a166649e';
-import { COMPANION_SLOTS } from '../../shared/data/companions.js?v=2c05a166649e';
-import { MAPS } from '../../shared/maps/index.js?v=2c05a166649e';
-import { jobLabel } from '../../shared/job-label.js?v=2c05a166649e';
-import { MONSTERS } from '../../shared/data/monsters.js?v=2c05a166649e';
+import { el, esc, toast, ListMenu } from './dom.js?v=b4a0d7e779b4';
+import { WAGON_SLOTS, wagonMapOk } from '../../shared/data/wagon.js?v=b4a0d7e779b4';
+import { COMPANION_SLOTS } from '../../shared/data/companions.js?v=b4a0d7e779b4';
+import { MAPS } from '../../shared/maps/index.js?v=b4a0d7e779b4';
+import { jobLabel } from '../../shared/job-label.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../../shared/data/monsters.js?v=b4a0d7e779b4';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon } from '../../shared/data/variants.js?v=2c05a166649e';
-import { computeStats } from '../../shared/stats.js?v=2c05a166649e';
-import { faceURL } from '../field.js?v=2c05a166649e';
-import { wagonSprite } from '../render/wagon.js?v=2c05a166649e';
-import { request } from './shop.js?v=2c05a166649e';
-import { shownEquip } from '../../shared/look-equip.js?v=2c05a166649e';
+import { colorMon } from '../../shared/data/variants.js?v=b4a0d7e779b4';
+import { computeStats } from '../../shared/stats.js?v=b4a0d7e779b4';
+import { faceURL } from '../field.js?v=b4a0d7e779b4';
+import { wagonSprite } from '../render/wagon.js?v=b4a0d7e779b4';
+import { request } from './shop.js?v=b4a0d7e779b4';
+import { shownEquip } from '../../shared/look-equip.js?v=b4a0d7e779b4';
 
 const isFam = (k) => String(k || '').startsWith('fam:');
 const BATTLE_MAX = 1 + COMPANION_SLOTS; // 戦う 仲間（自分を ふくめて）
@@ -188,7 +188,7 @@ export function battleSwapMenu(scene) {
     scene.showMenu(inItems, (it2) => {
       if (it2.value) scene.send({ type: 'swap', out: outId, key: it2.value });
     }, () => battleSwapMenu(scene), `${scene.c.get(outId)?.name || ''}と入れ替わるのは？`);
-  }, () => scene.openCommand(), info.all ? 'いれかえ: 総入れ替えか、馬車にもどす人' : 'だれを馬車にもどす？');
+  }, () => scene.openCommand(), info.all ? '入れ替え: 総入れ替えか、馬車にもどす人' : 'だれを馬車にもどす？');
 }
 
 // たたかいの 総入れかえ: 戦う 仲間を 1人目から じゅんに えらぶ（自分は そのまま）→ これでいい？ → 1回で 入れかえ（番を 1回 使う）
@@ -355,7 +355,7 @@ export function arrangeUI(game, { send } = {}) {
       const at = party.indexOf(m.key);
       const wt = wagon.indexOf(m.key);
       const no = at >= 0 ? at + 1 : wt >= 0 ? BATTLE_MAX + wt + 1 : 0;
-      const tag = m.self ? '<span class="tag good">自分</span>' : m.family ? `<span class="tag gold">${m.here ? '本人がいっしょ' : '家族'}</span>` : '';
+      const tag = m.self ? '<span class="tag good">自分</span>' : m.family ? `<span class="tag gold">${m.here ? '本人が一緒' : '家族'}</span>` : '';
       return {
         face: faceOf(m),
         html: `${esc(m.name)}${m.plus ? `<span class="plus">+${m.plus}</span>` : ''} <span class="muted small">${esc(kindName(m))} Lv${m.level}</span>${tag}`,
@@ -378,13 +378,13 @@ export function arrangeUI(game, { send } = {}) {
         ];
       } else {
         q.innerHTML = '';
-        if (mustHero()) q.append(`${n}番目は${me.name}（自分）。`, el('div', { class: 'hint', text: '自分はかならず戦う仲間（1〜4番目）に入るよ' }));
+        if (mustHero()) q.append(`${n}番目は${me.name}（自分）。`, el('div', { class: 'hint', text: '自分は必ず戦う仲間（1〜4番目）に入るよ' }));
         else if (partyPhase()) {
           q.append(`${n}番目に戦うのはだれ？`);
           if (n === 1) q.append(el('div', { class: 'hint', text: '1〜4番目が戦う仲間、5〜8番目は馬車で待つ仲間' }));
         } else q.append(`${n}番目（馬車）に乗るのはだれ？`);
         items = members.map(rowOf);
-        if (canClose()) items.push({ html: '<span class="gold">戦う仲間はここまで</span> <span class="muted small">（のこりは馬車へ）</span>', value: '#close' });
+        if (canClose()) items.push({ html: '<span class="gold">戦う仲間はここまで</span> <span class="muted small">（残りは馬車へ）</span>', value: '#close' });
         if (party.length) items.push({ label: 'ひとつもどす', value: '#undo' });
         items.push({ label: 'やめる', value: '#quit' });
       }
@@ -469,7 +469,7 @@ export function wagonMenuView(menu, active) {
   items.push({ header: true, label: `馬車に乗っている仲間（${wagon.length}/${WAGON_SLOTS}）` });
   if (!wagon.length) items.push({ label: '（だれも乗っていない）', value: null, disabled: true });
   items.push(...wagon.map((x) => ({ ...row(x), sec: 'wagon', label: x.name })));
-  items.push({ header: true, label: `いっしょに歩いている仲間（${party.length}/${COMPANION_SLOTS}）` });
+  items.push({ header: true, label: `一緒に歩いている仲間（${party.length}/${COMPANION_SLOTS}）` });
   if (!party.length) items.push({ label: '（だれもいない）', value: null, disabled: true });
   items.push(...party.map((x) => ({ ...row(x), sec: 'party', label: x.name })));
   const note = !lead ? 'パーティーの馬車はリーダーのもの。自分の馬車の乗り換えは、自分がリーダーのときか酒場でできる。'
@@ -551,7 +551,7 @@ export function tavernWagonItems(info, entries, fmt) {
 // 酒場で えらんだ 仲間の 馬車の えらびかた（opts に たす。家族の キャラも 乗れる）
 export function tavernWagonOpts(info, e) {
   if (!info.wagon || !['roster', 'family'].includes(e.sec)) return [];
-  if (e.inWagon) return [{ label: 'パーティーに入れる', value: '#fromWagon' }, { label: '馬車をおりて酒場で待っていてもらう', value: '#wagonWait' }];
+  if (e.inWagon) return [{ label: 'パーティーに入れる', value: '#fromWagon' }, { label: '馬車を降りて酒場で待っていてもらう', value: '#wagonWait' }];
   return [{ label: info.wagon.keys.length >= info.wagon.max ? '馬車に乗ってもらう（入れ替わる）' : '馬車に乗ってもらう', value: '#toWagon' }];
 }
 

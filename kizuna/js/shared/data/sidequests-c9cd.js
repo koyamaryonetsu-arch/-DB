@@ -13,8 +13,8 @@
 // 2. ムウとムウムウの、あそび道具（おもちゃ職人のコロ。c9_act4 から）
 //    はかばの 番を して いる 2人は、しずかに すわって いるだけ。しずかに 2人で 遊べる 物を 作りたい。
 //    → くぼ地の まわりで 星わたを 2つ → どんな 物か・ムウムウの 色（なぞ）→ ふわふわの ボール → はかばの 2人に わたす（さいごの 場面だけ はかば）
-import { C9D_MU_NAME, C9D_MUMU_NAME, C9D } from '../maps/c9d-flags.js?v=2c05a166649e';
-import { TOY9, BALL9, BALL9_WATA } from '../maps/c9cd-side.js?v=2c05a166649e';
+import { C9D_MU_NAME, C9D_MUMU_NAME, C9D } from '../maps/c9d-flags.js?v=b4a0d7e779b4';
+import { TOY9, BALL9, BALL9_WATA } from '../maps/c9cd-side.js?v=b4a0d7e779b4';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -28,7 +28,7 @@ const MU = C9D_MU_NAME, MUMU = C9D_MUMU_NAME;
 export const C9CD_SIDE_QUESTS = [
   { id: 'c9cd_toy', name: 'ながされた、おもちゃのいかだ', open: TOY9.open, start: TOY9.start, done: TOY9.done, npc: 'c9cd_t_host', who: 'ヒカリゴケの子どもプカ',
     reward: { gold: 2500, goods: [['star_sand', 3], ['jou_herb', 3]] } },
-  { id: 'c9cd_ball', name: 'ムウとムウムウの、あそび道具', open: BALL9.open, start: BALL9.start, done: BALL9.done, npc: 'c9cd_b_host', who: 'おもちゃ職人のコロ',
+  { id: 'c9cd_ball', name: 'ムウとムウムウの、遊び道具', open: BALL9.open, start: BALL9.start, done: BALL9.done, npc: 'c9cd_b_host', who: 'おもちゃ職人のコロ',
     reward: { gold: 2500, goods: [['star_shard', 3], ['magic_water', 1]] } },
 ];
 const Q = Object.fromEntries(C9CD_SIDE_QUESTS.map((q) => [q.id, q]));
@@ -40,7 +40,7 @@ export const TOY9_FINDS = [
   { name: 'はっぱのふね', look: '大きなはっぱで作った、小さなふねだ。\n…赤いほも、星の模様も、ない。' },
   { name: '古い木のおけ', look: 'だれかが、なくした、古い木のおけだ。\n…おもちゃのいかだでは、ない。' },
 ];
-const toyRoute = '1つめのゆるい所も、2つめのゆるい所も、まっすぐ。\n3つめのゆるい所で、北の、細い川に、入っていった…って。';
+const toyRoute = '1つめのゆるい所も、2つめのゆるい所も、真っ直ぐ。\n3つめのゆるい所で、北の、細い川に、入っていった…って。';
 const toyHost = (x) => {
   if (x.flag(TOY9.done)) return S(PUKA, 'ぼくのいかだ、今は、ひもをつけて、うかべてるんだ。', 'もう、ながされないよ！');
   if (!x.flag(TOY9.open)) return S(PUKA, 'ぼく、プカ！\n船着き場で、いかだを見るのが、大好きなんだ。');
@@ -88,7 +88,7 @@ const KORO = 'おもちゃ職人のコロ';
 export const BALL9_PLAN = [
   { ask: '墓場で、番をしている、2人。\nどんなあそび道具が、いいだろう？', opts: ['一人で回す、こま', '2人でなげっこできる、ふわふわのボール', 'ドンドン鳴る、大だいこ'],
     ans: 1,
-    miss: ['…一人あそびは、つまらないって、言ってたっけ。', '…墓場の、ねむっている星たちが、おきてしまう！'],
+    miss: ['…一人遊びは、つまらないって、言ってたっけ。', '…墓場の、ねむっている星たちが、起きてしまう！'],
     yes: 'ふわふわのボールなら、2人でなげっこできて、音もしないね！' },
   { ask: 'ボールは、2人の色の、2色にしよう。\nムウは、うすむらさき。\nムウムウは、何色だった？', opts: ['ピンク', 'ミント色', '黄色'],
     ans: 1,
@@ -113,23 +113,23 @@ const ballMake = [
   ['sfx', 'sparkle'], ['flash'],
   ...N('ふわふわの、2色のボールが、できた！'),
   ['flag', BALL9.ball], ['sync'],
-  ...S(KORO, 'さあ、墓場の2人に、とどけておくれ。\n…わたしは、ここで、待っているよ。'),
+  ...S(KORO, 'さあ、墓場の2人に、届けておくれ。\n…わたしは、ここで、待っているよ。'),
 ];
 const ballHost = (x) => {
-  if (x.flag(BALL9.done)) return S(KORO, '2人とも、ボールを、気に入ってくれたかい。', 'しずかに、なげっこ…いい番人だねえ。');
+  if (x.flag(BALL9.done)) return S(KORO, '2人とも、ボールを、気に入ってくれたかい。', '静かに、なげっこ…いい番人だねえ。');
   if (!x.flag(BALL9.open)) return S(KORO, 'わたしは、おもちゃ職人のコロ。', 'この窪地には、めずらしい物が、いっぱいだねえ。');
-  if (x.flag(BALL9.ball)) return S(KORO, 'ボールは、できているよ。', '星の墓場の、2人に、とどけておくれ。');
+  if (x.flag(BALL9.ball)) return S(KORO, 'ボールは、できているよ。', '星の墓場の、2人に、届けておくれ。');
   if (x.flag(BALL9.start)) {
     const n = nOf(x, BALL9_WATA);
-    if (n < 2) return [...S(KORO, `星わたは、今${n}つ。`), ...N('（窪地のまわりの、木のふちで、光っている。西と、東）')];
+    if (n < 2) return [...S(KORO, `星わたは、今${n}つ。`), ...N('（窪地の周りの、木のふちで、光っている。西と、東）')];
     return [...S(KORO, '星わたが、2つ、そろったね！\nさあ、何を作ろうか。'), ballQuiz(0, 2, ballMake)];
   }
   return [
     ...S(KORO, 'ねえ、旅の人。\n星の墓場で、番をしている、2人のこと、聞いたよ。'),
-    ...S(KORO, 'みんなを、おこさないように、ずうっと、しずかに、すわっているんだって？', '…それじゃ、たいくつだろうねえ。\nあそび道具を、作ってあげたいんだ。'),
-    ...S(KORO, 'それには、流れ星が落ちた時に、舞い上がった、ふわふわの「星わた」が、いる。\n窪地のまわりの、木のふちに、ひっかかっているはずだよ。'),
-    ...accept('星わたを、さがす？', [
-      ...S(KORO, 'ありがとう！', '星わたは、2つ。\n窪地のまわりの、西と、東の、木のふちだよ。'),
+    ...S(KORO, 'みんなを、おこさないように、ずうっと、しずかに、すわっているんだって？', '…それじゃ、たいくつだろうねえ。\n遊び道具を、作ってあげたいんだ。'),
+    ...S(KORO, 'それには、流れ星が落ちた時に、舞い上がった、ふわふわの「星わた」が、いる。\n窪地の周りの、木のふちに、ひっかかっているはずだよ。'),
+    ...accept('星わたを、探す？', [
+      ...S(KORO, 'ありがとう！', '星わたは、2つ。\n窪地の周りの、西と、東の、木のふちだよ。'),
     ], S(KORO, 'そうかい…。'), BALL9.start),
   ];
 };
@@ -152,12 +152,12 @@ function ballScene() {
     ...S(MUMU, 'ぼくたちの色だ！'),
     ['sfx', 'sparkle'],
     ...N('ぽーん…。\nムウが、そっと、ボールをなげた。', 'ふわっ…。\nムウムウが、そっと、受け止めた。'),
-    ...N('ふわふわのボールは、ぜんぜん、音がしない。'),
+    ...N('ふわふわのボールは、全然、音がしない。'),
     ...S(MU, 'たのしいね…！\n…しーっ、だけどね。'),
-    ...S(MUMU, 'これなら、みんなを、おこさないね。\nずうっと、番をしながら、あそべるね！'),
+    ...S(MUMU, 'これなら、みんなを、起こさないね。\nずうっと、番をしながら、遊べるね！'),
     ...S(MU, 'ありがとう！\nおれいに、これ、あげる。…おかしには、してないよ。'),
     ...reward(Q.c9cd_ball.reward, BALL9.done),
-    ...N('墓場は、今日も、しずかだ。\nぽーん…ふわっ…と、ボールだけが、行ったり来たりしている。'),
+    ...N('墓場は、今日も、静かだ。\nぽーん…ふわっ…と、ボールだけが、行ったり来たりしている。'),
   ];
 }
 const graveAfter = (x) => (x.flag(BALL9.done) && x.flag(C9D.mu) ? S(MU, 'ぽーん…ふわっ…。\nボール、ずっと、なげっこしてるの。…しーっ。') : null);
@@ -176,15 +176,15 @@ export function c9cdSubQuests(c, f) {
   const q = (id, o) => out.push({ name: Q[id].name, ...o });
   if (f(TOY9.open) && f(TOY9.start) && !f(TOY9.done)) {
     if (f(TOY9.got)) q('c9cd_toy', { who: 'c9cd_t_host', ready: true, text: 'プカに、いかだを返そう', hint: 'おもちゃのいかだを見つけた。ヒカリゴケの里の、子どもプカに返そう。' });
-    else q('c9cd_toy', { who: 'c9cd_t_host', find: 'c9cd_t3', ready: false, text: 'おもちゃのいかだをさがそう', hint: '地下の川の、脇道の小さな岸のどこか。1つめ・2つめのゆるい所はまっすぐ、3つめで北の細い川へ…と、いかだ番が見ていた。' });
+    else q('c9cd_toy', { who: 'c9cd_t_host', find: 'c9cd_t3', ready: false, text: 'おもちゃのいかだをさがそう', hint: '地下の川の、脇道の小さな岸のどこか。1つめ・2つめのゆるい所は真っ直ぐ、3つめで北の細い川へ…と、いかだ番が見ていた。' });
   }
   if (f(BALL9.open) && f(BALL9.start) && !f(BALL9.done)) {
     const n = cnt(f, BALL9_WATA);
-    if (f(BALL9.ball)) q('c9cd_ball', { who: 'c9cd_b_host', find: 'c9d_mu_sit', ready: true, text: '星の墓場の2人に、ボールをとどけよう', hint: 'ふわふわの2色のボールができた。星の墓場で番をしている、2人にとどけよう。' });
-    else if (n >= 2) q('c9cd_ball', { who: 'c9cd_b_host', ready: true, text: 'コロに、星わたをとどけよう', hint: '星わたが2つそろった。流れ星の窪地の、おもちゃ職人コロにとどけよう。' });
+    if (f(BALL9.ball)) q('c9cd_ball', { who: 'c9cd_b_host', find: 'c9d_mu_sit', ready: true, text: '星の墓場の2人に、ボールを届けよう', hint: 'ふわふわの2色のボールができた。星の墓場で番をしている、2人に届けよう。' });
+    else if (n >= 2) q('c9cd_ball', { who: 'c9cd_b_host', ready: true, text: 'コロに、星わたを届けよう', hint: '星わたが2つそろった。流れ星の窪地の、おもちゃ職人コロに届けよう。' });
     else {
       const i = BALL9_WATA.findIndex((k) => !f(k));
-      q('c9cd_ball', { who: 'c9cd_b_host', find: `c9cd_w${i + 1}`, ready: false, text: `星わた ${n}/2`, hint: '流れ星の窪地のまわりの、西と東の木のふちで、ふわふわの星わたが光っている。' });
+      q('c9cd_ball', { who: 'c9cd_b_host', find: `c9cd_w${i + 1}`, ready: false, text: `星わた ${n}/2`, hint: '流れ星の窪地の周りの、西と東の木のふちで、ふわふわの星わたが光っている。' });
     }
   }
   return out;

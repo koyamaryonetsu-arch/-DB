@@ -7,10 +7,10 @@
 //   ・配合してあける … 台本の ['breedOpen', id] で 酒場の 配合の 画面を「あける モード」で 開く（scripts.js・client/ui/services.js）
 //   ・あずかり所へ送る … 魔物を 1ぴき あずかり所へ（world/storage.js）。あいた 所に 新しい 魔物
 //   ・酒場で 人間の 仲間を さそう 時も 同じ えらぶ文（client/ui/services.js の pickFull・world/services.js の 'recruit'）
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
-import { ROSTER_MAX, BREED_MIN_LEVEL } from '../data/companions.js?v=2c05a166649e';
-import { jobLabel } from '../job-label.js?v=2c05a166649e';
-import { ensureCompanions, companionRelease, ensureStorage, STORAGE_MAX } from './party.js?v=2c05a166649e';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
+import { ROSTER_MAX, BREED_MIN_LEVEL } from '../data/companions.js?v=b4a0d7e779b4';
+import { jobLabel } from '../job-label.js?v=b4a0d7e779b4';
+import { ensureCompanions, companionRelease, ensureStorage, STORAGE_MAX } from './party.js?v=b4a0d7e779b4';
 
 // 酒場が いっぱいか（パーティー・馬車・酒場の 仲間 みんなで ROSTER_MAX）
 export function rosterIsFull(c) {
@@ -72,8 +72,8 @@ export function befriendFullSteps(c, id, monName, again = false) {
   }
   if (canStore(c)) {
     const list = storeList(c);
-    labels.push('あずかり所へ送る');
-    branches.push([['choice', 'だれをあずかり所へ送る？', [...list.map((x) => x.label), 'もどる'], [
+    labels.push('預かり所へ送る');
+    branches.push([['choice', 'だれを預かり所へ送る？', [...list.map((x) => x.label), 'もどる'], [
       ...list.map((x) => [['befriend', id, null, null, x.key]]),
       back,
     ]]]);

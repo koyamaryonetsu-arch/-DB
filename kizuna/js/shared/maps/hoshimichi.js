@@ -12,13 +12,13 @@
 //   今は 落ちた星・千年前は まだ 空（5階）… 千年前の 星受けの台で、夜空が 見える 間に 星を 受けとめると、今は 星が 消えて 光る 道しるべに
 //   2つの 時代の 星の石（6階）… 家族 2人なら 1人ずつ 別の 時代で 同時に ふむと 近道が 開く。ひとりなら ミナモに 千年前の 石で 待ってもらう
 // ・魔物: 1〜4階 t6_road_up・5〜8階 t6_road_low（B）。もや・休み所・ボスの 広間は 出ない
-import { T, TILE_INFO } from '../tiles.js?v=2c05a166649e';
-import { hash2 } from '../rng.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { FOREST_CLEARING } from './overworld.js?v=2c05a166649e';
-import { HM_ROWS, HM_W, HM_H, MIST_ROUTES } from './hoshimichi-rows.js?v=2c05a166649e';
-import { parseRows16, PAST_ID } from './past.js?v=2c05a166649e';
-import { ROAD_TREASURE_FLOORS, ROAD_FIELD_TREASURE } from '../data/items-road.js?v=2c05a166649e';
+import { T, TILE_INFO } from '../tiles.js?v=b4a0d7e779b4';
+import { hash2 } from '../rng.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { FOREST_CLEARING } from './overworld.js?v=b4a0d7e779b4';
+import { HM_ROWS, HM_W, HM_H, MIST_ROUTES } from './hoshimichi-rows.js?v=b4a0d7e779b4';
+import { parseRows16, PAST_ID } from './past.js?v=b4a0d7e779b4';
+import { ROAD_TREASURE_FLOORS, ROAD_FIELD_TREASURE } from '../data/items-road.js?v=b4a0d7e779b4';
 
 export const HM_FLOORS = 8;
 export const HM_RESTS = [3, 7]; // 休み所の ある 階（4階と 8階の 前）
@@ -320,7 +320,7 @@ export function attachShaPast(m) {
   m.npcs.push(npc('kotoha', '社の見習いコトハ', [SHA.kotoha.x, SHA.kotoha.y], 'kotoha', 'c6_kotoha', { wander: 1 }));
   m.triggers.push({ id: 'c6_orih_meet', ...SHA.trigger, script: 'c6_orih_meet', show: { all: [C6B.omen], not: [C6B.orih] } });
   m.chests.push(...ROAD_FIELD_TREASURE.slice(0, SHA.chests.length).map((item, i) => ({ id: `h6_ow${i}`, x: SHA.chests[i][0], y: SHA.chests[i][1], item })));
-  m.signs.push({ x: SHA.hall.x1 + 1, y: SHA.hall.y1 + 1, text: '木の札に、星の形がきざまれている。\n「星読みの社」' });
+  m.signs.push({ x: SHA.hall.x1 + 1, y: SHA.hall.y1 + 1, text: '木の札に、星の形が刻まれている。\n「星読みの社」' });
   for (const s of m.signs) if (m.tiles[s.y * m.w + s.x] !== T.SIGN) m.tiles[s.y * m.w + s.x] = T.SIGN;
 }
 // 今: 森のひろばの こけむした 石の 台（社が あった 所）・古道の 入口（c6_orih で 開く。木の根の 下の 古い かいだん）

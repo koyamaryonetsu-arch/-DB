@@ -19,7 +19,7 @@ export const C9A_ABILITIES = {
   },
   m9n_wf_howl: {
     name: '星ふるとおぼえ', kind: 'monster', mp: 2, target: 'self',
-    effect: { type: 'buff', stat: 'atk', mult: 1.25 }, cast: '{a}は、夜空にむかって、ウォーンとほえた！', anim: 'c9n_howl',
+    effect: { type: 'buff', stat: 'atk', mult: 1.25 }, cast: '{a}は、夜空に向かって、ウォーンとほえた！', anim: 'c9n_howl',
     desc: '夜空にほえて、自分の攻撃力を上げる。',
   },
   // ── 星くずキノコ ──
@@ -41,7 +41,7 @@ export const C9A_ABILITIES = {
   // ── 星くずランプの精 ──
   m9n_lp_fire: {
     name: '星くずの火', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'magic', base: [140, 158], thr: 99, element: 'fire' }, cast: '{a}が、星のまじった火を、{t}にとばした！', anim: 'c9n_fire',
+    effect: { type: 'magic', base: [140, 158], thr: 99, element: 'fire' }, cast: '{a}が、星のまじった火を、{t}に飛ばした！', anim: 'c9n_fire',
     desc: '星のまじった火で、1人に炎の大きなダメージ。',
   },
   m9n_lp_flare: {
@@ -68,8 +68,8 @@ export const C9A_ABILITIES = {
   },
   m9n_ym_drain: {
     name: '光すい', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [118, 134], thr: 99, element: 'dark' }, cast: '{a}が、{t}のまわりの光を、すうっとすいとった！', anim: 'c9n_drain',
-    desc: 'まわりの光をすいとって、1人に闇のダメージ。',
+    effect: { type: 'magic', base: [118, 134], thr: 99, element: 'dark' }, cast: '{a}が、{t}の周りの光を、すうっと吸い取った！', anim: 'c9n_drain',
+    desc: '周りの光を吸い取って、1人に闇のダメージ。',
   },
   // ── こけ玉 ──
   m9n_kd_roll: {
@@ -84,7 +84,7 @@ export const C9A_ABILITIES = {
   },
   m9n_kd_glow: {
     name: '光ごけ', kind: 'monster', mp: 4, target: 'ally',
-    effect: { type: 'heal', base: [320, 360], thr: 99 }, cast: '{a}のこけが、やさしく光った！', anim: 'c9n_mossglow',
+    effect: { type: 'heal', base: [320, 360], thr: 99 }, cast: '{a}のこけが、優しく光った！', anim: 'c9n_mossglow',
     desc: '光るこけで、仲間1体のHPを回復する。',
   },
   // ── 石の子ども ──
@@ -107,7 +107,7 @@ export const C9A_ABILITIES = {
   // ── 中ボス: スイトール1号（3人組）──
   m9t_punch: {
     name: 'メカパンチ', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3 }, cast: 'ズラッカ「力なら、まかせるだっぺ！」\n{a}の大きなうでが、{t}をなぐった！', anim: 'c9t_punch',
+    effect: { type: 'phys', mult: 1.3 }, cast: 'ズラッカ「力なら、任せるだっぺ！」\n{a}の大きなうでが、{t}をなぐった！', anim: 'c9t_punch',
     desc: '大きなうでで、1人に大きなダメージ。',
   },
   m9t_hose: {
@@ -126,19 +126,19 @@ export const C9A_ABILITIES = {
     desc: 'ビリビリ光線で、1人に雷の大ダメージ。',
   },
   m9t_aim: {
-    name: 'すいこみ口をむける', kind: 'monster', target: 'self',
+    name: '吸い込み口をむける', kind: 'monster', target: 'self',
     effect: { type: 'c9tAim' }, cast: 'キラジョ「今よ！あの子の光を、ぜーんぶいただくのよ！」', anim: 'c9t_aim',
-    desc: 'すいこみ口を、星の子にむける。次に、星の光をすいこむ。',
+    desc: '吸い込み口を、星の子にむける。次に、星の光を吸い込む。',
   },
   m9t_suck: {
-    name: '星すいこみ', kind: 'monster', target: 'enemies',
-    effect: { type: 'c9tSuck' }, cast: 'ボヤッチ「すいこみ、スイッチ・オーン！」\n{a}が、ゴオオオッと、すいこみ始めた！', anim: 'c9t_suck',
-    desc: '星の子の光をすいこむ。だれかが身を守ると、代わりに受け止める。',
+    name: '星吸い込み', kind: 'monster', target: 'enemies',
+    effect: { type: 'c9tSuck' }, cast: 'ボヤッチ「吸い込み、スイッチ・オーン！」\n{a}が、ゴオオオッと、吸い込み始めた！', anim: 'c9t_suck',
+    desc: '星の子の光を吸い込む。だれかが身を守ると、代わりに受け止める。',
   },
   m9t_rest: {
     name: 'プスプス', kind: 'monster', target: 'self',
     effect: { type: 'c9tRest' }, cast: '{a}は、プスプスとけむりを上げて、止まっている…', anim: 'c9t_rest',
-    desc: 'すいこみ口がこわれて、メカが止まっている。何もできない。',
+    desc: '吸い込み口がこわれて、メカが止まっている。何もできない。',
   },
   m9t_hum: {
     name: 'ブオーン', kind: 'monster', target: 'self',
@@ -154,12 +154,12 @@ export const C9A_ABILITIES = {
   },
   m9h_hoot: {
     name: 'ホウホウのこえ', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [540, 570], thr: 99, element: 'dark' }, cast: '{a}「ホウ…ホウ…」\nひくい声が、地下にひびきわたった！', anim: 'c9h_hoot',
-    desc: 'ひくい声をひびかせて、敵みんなに闇のダメージ。',
+    effect: { type: 'magic', base: [540, 570], thr: 99, element: 'dark' }, cast: '{a}「ホウ…ホウ…」\n低い声が、地下にひびきわたった！', anim: 'c9h_hoot',
+    desc: '低い声をひびかせて、敵みんなに闇のダメージ。',
   },
   m9h_gaze: {
     name: '千年のまなざし', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.4 }, cast: '{a}の大きな目が、しずかに光った…', anim: 'c9h_gaze',
+    effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.4 }, cast: '{a}の大きな目が、静かに光った…', anim: 'c9h_gaze',
     desc: '敵みんなの攻撃力を、下げることがある。',
   },
   m9h_breath: {
@@ -169,14 +169,14 @@ export const C9A_ABILITIES = {
   },
   m9h_dawn: {
     name: 'ためしの夜明け', kind: 'monster', target: 'self',
-    effect: { type: 'c9hDawn' }, cast: '地下のおくまで、夜明けの光が、すうっとさしこんできた…', anim: 'c9h_dawn',
+    effect: { type: 'c9hDawn' }, cast: '地下の奥まで、夜明けの光が、すうっとさしこんできた…', anim: 'c9h_dawn',
     desc: '夜が明けて、ためしが終わる。',
   },
 
   // ── 星の子・ともしびの ためし（みんな）──
   [SHARE]: {
-    name: '明かりをわける', kind: 'skill', mp: 0, target: 'ally', noAuto: true,
-    effect: { type: 'c9aShare' }, cast: '{a}は、自分のともしびの火を、{t}にそっとわけた！', anim: 'c9a_share',
-    desc: '自分のともしびの火を、仲間1人にわけてつけ直す。ともしびがある人だけ使える。',
+    name: '明かりを分ける', kind: 'skill', mp: 0, target: 'ally', noAuto: true,
+    effect: { type: 'c9aShare' }, cast: '{a}は、自分のともしびの火を、{t}にそっと分けた！', anim: 'c9a_share',
+    desc: '自分のともしびの火を、仲間1人に分けてつけ直す。ともしびがある人だけ使える。',
   },
 };

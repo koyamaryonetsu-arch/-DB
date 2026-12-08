@@ -10,7 +10,7 @@
 
 export const TIER_AT = [0, 3, 6, 10, 15];
 export const TIER_MAX = TIER_AT.length - 1;
-export const TIER_NAMES = ['ふつう', 'ブロンズ', 'シルバー', 'ゴールド', 'レジェンド'];
+export const TIER_NAMES = ['普通', 'ブロンズ', 'シルバー', 'ゴールド', 'レジェンド'];
 
 const seed36 = (seed) => (seed >>> 0).toString(36);
 

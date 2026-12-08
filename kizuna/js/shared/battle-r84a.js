@@ -28,9 +28,9 @@
 //   ・れい丸が 0 に なったら、強い 敵なら れい力をためる（とう気をねる）・ほかは こぶしの 技
 //   ・たおれた 仲間が いれば 仲間のために
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { mpCost } from './stats.js?v=2c05a166649e';
+import { JOBS } from './data/jobs.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { mpCost } from './stats.js?v=b4a0d7e779b4';
 
 export const R84A_LINE = ['furyo', 'reikai_tantei', 'yusuke', 'makai_prince'];
 // 段ごとの れい丸の 数（[基本職, 上級職, 超級職, 伝説]）・ほかの 職業に 転職した あと
@@ -79,7 +79,7 @@ export function reiReason(c, a) {
   if (reiOk(c, a)) return null;
   const left = reiLeft(c);
   if (!reiMax(c)) return '霊丸をうてない';
-  return left <= 0 ? '霊丸がもうない' : `霊丸が${reiNeed(a)}発いる（のこり${left}発）`;
+  return left <= 0 ? '霊丸がもうない' : `霊丸が${reiNeed(a)}発いる（残り${left}発）`;
 }
 
 // ───────────── れい丸の 技（battle.js の applyAbility の 'phys' の はじめ） ─────────────
@@ -104,7 +104,7 @@ export function r84aPhys(b, c, a, cmd, ev, powMult, targets) {
   if (rei.low) rest.mult = (rest.mult ?? 1) * reiLowMult(c, rei, have);
   b.applyAbility(c, { ...a, effect: rest }, cmd, ev, powMult, targets);
   if (ev.fx) ev.fx.rei = shots;
-  ev.lines.push(`（霊丸を${shots}発うった。のこり${c.r84aRei}発）`);
+  ev.lines.push(`（霊丸を${shots}発うった。残り${c.r84aRei}発）`);
   ev.upd.push(c);
 }
 
@@ -161,14 +161,14 @@ export function r84aEffect(b, c, a, eff, ev) {
       const before = reiLeft(c);
       c.r84aRei = Math.min(max, before + (eff.add || 1));
       const got = c.r84aRei - before;
-      ev.lines.push(got > 0 ? `霊丸が${got}発もどった！（のこり${c.r84aRei}発）` : `霊丸は、もういっぱいだ！（${max}発）`);
+      ev.lines.push(got > 0 ? `霊丸が${got}発もどった！（残り${c.r84aRei}発）` : `霊丸は、もういっぱいだ！（${max}発）`);
       ev.upd.push(c);
       return true;
     }
     case 'r84aNakama': {
       c.r84aNakama = { left: eff.left || 3, base: eff.base, per: eff.per, cap: eff.cap };
       const n = deadMates(b, c);
-      ev.lines.push(n > 0 ? `たおれた仲間の思いが、${c.name}の力になる！` : `${c.name}の力が上がった！`);
+      ev.lines.push(n > 0 ? `倒れた仲間の思いが、${c.name}の力になる！` : `${c.name}の力が上がった！`);
       ev.upd.push(c);
       return true;
     }

@@ -17,7 +17,7 @@
 // ・水に 強い 装備は 作らない（第47回の 4つだけの きまり。test/water-r47.test.js）
 // ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる
 // id の 先頭: c11at_（宝箱）・c11as_（店）・c11ab_（ボス）
-import { C7_SHOP_TOOLS } from './items-c7.js?v=2c05a166649e';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=b4a0d7e779b4';
 
 // 強さの めやす（items-c10d.js と おなじ。ランク 0〜10）
 const CLOTH = [0, 5, 10, 14, 17, 22, 27, 33, 39, 46, 54];
@@ -39,7 +39,7 @@ const K = C11A_K, SK = C11A_SHOP_K;
 const SHOP = {
   c11as_mail: { ...A('heavy', 0, SK.lo), name: '星の海のよろい', price: 52400, bonus: { hp: 28 }, desc: '星の海のしずくで、青くそめたよろい。HPが少し上がる。' },
   c11as_robe: { ...A('robe', 0, SK.mid), name: '星の海のローブ', price: 50800, bonus: { mag: 10 }, desc: '星の海の夜空の色の、ローブ。魔力が少し上がる。' },
-  c11as_gi: { ...A('gi', 0, SK.mid), name: '星の海の道着', price: 50200, bonus: { agi: 11 }, desc: 'しおかぜのように、かるい道着。素早さが少し上がる。' },
+  c11as_gi: { ...A('gi', 0, SK.mid), name: '星の海の道着', price: 50200, bonus: { agi: 11 }, desc: 'しおかぜのように、軽い道着。素早さが少し上がる。' },
   c11as_shield: { ...S(0, SK.mid), name: '止まり木のたて', price: 49000, desc: '止まり木の島の、古い木でできたたて。' },
   c11as_helm: { ...H(true, 0, SK.hi), name: '星の海のかぶと', price: 49600, desc: '星の形のかざりがついた、青いかぶと。' },
 };
@@ -51,7 +51,7 @@ const TREASURE = {
   // 星座の 島 3
   c11at_isle_robe: { ...A('robe', 4, K.c6), ...TD, name: 'ひとふでのローブ', bonus: { mag: 23, heal: 15 }, resist: { light: 0.85, dark: 0.9 }, desc: '1本の光の糸で、ひとふでにおったローブ。魔力と回復の力が上がる。光に少し強い。' },
   // 星座の門の 前
-  c11at_gate_shield: { ...S(4, K.c8), ...TD, name: '星座の門のたて', bonus: { hp: 62, def: 10 }, resist: { fire: 0.85, light: 0.9 }, desc: '星座の門のかけらでできた、まるいたて。HPと守りが上がる。炎に少し強い。' },
+  c11at_gate_shield: { ...S(4, K.c8), ...TD, name: '星座の門のたて', bonus: { hp: 62, def: 10 }, resist: { fire: 0.85, light: 0.9 }, desc: '星座の門のかけらでできた、丸いたて。HPと守りが上がる。炎に少し強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────
@@ -60,12 +60,12 @@ const BOSS = {
   // 星座のけもの: 星の くびわ
   c11ab_star_collar: {
     ...C(3), ...PB, boss: 'c11a_beast_head', unique: true, name: '星座のくびわ', bonus: { hp: 126, str: 33, def: 32, mag: 32, agi: 34, heal: 30 }, resist: { light: 0.85, sleep: 0.6 },
-    desc: '星座のけものの、首にかかっていた光のわ。だれでも装備でき、すべての力が大きく上がる。光に強い。',
+    desc: '星座のけものの、首にかかっていた光のわ。だれでも装備でき、全ての力が大きく上がる。光に強い。',
   },
   // いかり船長: いかりの バッジ
   c11ab_anchor_badge: {
     ...C(3), ...PB, boss: 'c11a_captain', unique: true, name: 'いかりのバッジ', bonus: { hp: 128, str: 34, def: 33, mag: 31, agi: 32, heal: 29 }, resist: { fire: 0.85, confuse: 0.6 },
-    desc: '船長がにげるときに、落としていったバッジ。だれでも装備でき、すべての力が大きく上がる。炎に強い。',
+    desc: '船長がにげるときに、落としていったバッジ。だれでも装備でき、全ての力が大きく上がる。炎に強い。',
   },
 };
 
@@ -79,7 +79,7 @@ const KEY = {
   },
   [STAR_SHIP]: {
     name: '星の船', type: 'key',
-    desc: '窪地の職人たちが、星のかけらで作った船。7つの音で、星の海をすすむ。',
+    desc: '窪地の職人たちが、星のかけらで作った船。7つの音で、星の海を進む。',
   },
 };
 

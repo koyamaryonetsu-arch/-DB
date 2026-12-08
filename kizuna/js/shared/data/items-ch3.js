@@ -11,13 +11,13 @@ export const ITEMS_CH3 = {
   steel_whip: { name: 'はがねのムチ', type: 'weapon', rank: 5, cat: 'whip', atk: 34, price: 2000, desc: '鋼の小さなとげが付いたムチ。' },
   steel_bat: { name: 'はがねのバット', type: 'weapon', rank: 5, cat: 'bat', atk: 39, price: 2200, desc: 'カキーン！とよくひびく、はがねのバット。' },
   snow_staff: { name: '雪のつえ', type: 'weapon', rank: 5, cat: 'staff', atk: 15, bonus: { mag: 18, heal: 8 }, price: 1900, desc: '雪の花のかざりがついたつえ。呪文の力が上がる。' },
-  ice_fan: { name: '氷のおうぎ', type: 'weapon', rank: 5, cat: 'fan', atk: 26, bonus: { agi: 7 }, price: 1700, desc: 'うすい氷のようにすきとおった、まいのおうぎ。' },
+  ice_fan: { name: '氷のおうぎ', type: 'weapon', rank: 5, cat: 'fan', atk: 26, bonus: { agi: 7 }, price: 1700, desc: 'うすい氷のように透き通った、まいのおうぎ。' },
   // ★の 武器
-  frost_blade: { name: '氷の剣', type: 'weapon', rank: 5, star: true, cat: 'sword', atk: 46, bonus: { mag: 4 }, price: 0, sell: 1300, desc: '氷の洞窟のおくで見つけた剣。ふると、つめたい風がおこる。' },
+  frost_blade: { name: '氷の剣', type: 'weapon', rank: 5, star: true, cat: 'sword', atk: 46, bonus: { mag: 4 }, price: 0, sell: 1300, desc: '氷の洞窟の奥で見つけた剣。ふると、冷たい風が起こる。' },
   hammer_axe: { name: '大地のハンマー', type: 'weapon', rank: 5, star: true, cat: 'axe', atk: 52, bonus: { agi: -4 }, price: 0, sell: 1400, desc: '鉱山の親方たちが大事にしてきた、大きなハンマー。' },
   obsidian_sword: { name: '黒曜の剣', type: 'weapon', rank: 5, star: true, cat: 'sword', atk: 48, price: 0, sell: 1400, desc: '黒曜石をけずり出した、黒くかがやく剣。' },
-  frost_lance: { name: '氷竜のやり', type: 'weapon', rank: 5, star: true, cat: 'spear', atk: 44, bonus: { agi: 2 }, price: 0, sell: 1300, desc: '氷の竜のキバを先に付けた、つめたいやり。' },
-  fire_claw: { name: '炎のツメ', type: 'weapon', rank: 5, star: true, cat: 'claw', atk: 42, bonus: { agi: 3 }, price: 0, sell: 1200, desc: '炎の力がやどるツメ。' },
+  frost_lance: { name: '氷竜のやり', type: 'weapon', rank: 5, star: true, cat: 'spear', atk: 44, bonus: { agi: 2 }, price: 0, sell: 1300, desc: '氷の竜のキバを先に付けた、冷たいやり。' },
+  fire_claw: { name: '炎のツメ', type: 'weapon', rank: 5, star: true, cat: 'claw', atk: 42, bonus: { agi: 3 }, price: 0, sell: 1200, desc: '炎の力が宿るツメ。' },
   // ふしぎなかじ（星の鉄）
   meteor_sword: { name: '流星の剣', type: 'weapon', rank: 5, star: true, forge: true, cat: 'sword', atk: 50, bonus: { agi: 4, mag: 4 }, price: 0, sell: 2400, desc: '空から落ちた星の鉄を、テツジイがきたえた剣。星のように光る。' },
   frost_robe: { name: '氷のローブ', type: 'armor', rank: 5, forge: true, armorType: 'robe', def: 27, bonus: { mag: 6, heal: 6 }, resist: { ice: 0.8 }, price: 0, sell: 1300, desc: '氷のかけらをぬいこんだローブ。氷に少し強い。' },
@@ -38,18 +38,18 @@ export const ITEMS_CH3 = {
   ice_shield: { name: '氷のたて', type: 'shield', rank: 5, star: true, def: 25, resist: { ice: 0.7 }, price: 0, sell: 1000, desc: 'とけない氷でできたたて。氷に強い。' },
   flame_shield: { name: '炎のたて', type: 'shield', rank: 5, star: true, def: 25, resist: { fire: 0.7 }, price: 0, sell: 1000, desc: '火の山の岩でできたたて。炎に強い。' },
   snow_hood: { name: '雪のずきん', type: 'head', rank: 5, star: true, def: 11, bonus: { agi: 3 }, resist: { ice: 0.8 }, price: 0, sell: 700, desc: '雪山の旅人がかぶる、温かいずきん。だれでも装備できる。' },
-  sage_hat: { name: 'ちえのぼうし', type: 'head', rank: 5, star: true, def: 9, bonus: { mag: 8, mp: 10 }, price: 0, sell: 800, desc: 'ちえの試練をこえた者がさずかるぼうし。だれでも装備できる。' },
+  sage_hat: { name: 'ちえのぼうし', type: 'head', rank: 5, star: true, def: 9, bonus: { mag: 8, mp: 10 }, price: 0, sell: 800, desc: 'ちえの試練を越えた者が授かるぼうし。だれでも装備できる。' },
 
   // ───── アクセサリー ─────
   frost_ring: { name: '氷の指輪', type: 'acc', rank: 5, bonus: { def: 4 }, resist: { ice: 0.6 }, price: 0, sell: 500, desc: '白銀の湖の小島で見つけた指輪。氷にとても強くなる。' },
   snow_charm: { name: '雪のお守り', type: 'acc', rank: 5, bonus: { hp: 20 }, resist: { ice: 0.7, sleep: 0.6 }, price: 0, sell: 450, desc: '雪だるまコンテストのごほうび。氷とねむりに強くなる。' },
   fox_bell: { name: 'キツネのすず', type: 'acc', rank: 5, bonus: { agi: 10, mp: 5 }, price: 0, sell: 450, desc: '子ギツネのユキマルからもらったすず。素早さが上がる。' },
-  bond_charm: { name: 'きずなのお守り', type: 'acc', rank: 5, bonus: { hp: 15, mp: 10, str: 3, agi: 3 }, price: 0, sell: 500, desc: 'きずなの試練をこえた者がさずかるお守り。' },
+  bond_charm: { name: 'きずなのお守り', type: 'acc', rank: 5, bonus: { hp: 15, mp: 10, str: 3, agi: 3 }, price: 0, sell: 500, desc: 'きずなの試練を越えた者が授かるお守り。' },
   // ボスが かならず 落とす 物（1人 1つ）
   ice_fang_charm: { name: '氷のキバのお守り', type: 'acc', rank: 5, unique: true, bonus: { hp: 25, def: 5 }, resist: { ice: 0.7 }, price: 0, sell: 500, desc: 'ブリザマンモスがくれたキバのかけら。HPと身の守りが上がり、氷に強い。' },
   magma_bangle: { name: 'ようがんのうでわ', type: 'acc', rank: 5, unique: true, bonus: { str: 7, def: 4 }, price: 0, sell: 550, desc: 'マグマゴーレムの体のかけら。力と身の守りが上がる。' },
   flare_brooch: { name: '炎のブローチ', type: 'acc', rank: 5, unique: true, bonus: { agi: 8, mag: 6 }, resist: { fire: 0.8 }, price: 0, sell: 600, desc: 'フレアードのマントの止め具。素早さと魔力が上がり、炎に少し強い。' },
-  courage_emblem: { name: '勇気の紋章', type: 'acc', rank: 5, unique: true, bonus: { str: 6, agi: 6, hp: 15 }, price: 0, sell: 600, desc: '勇気の試練をこえた者のあかし。' },
+  courage_emblem: { name: '勇気の紋章', type: 'acc', rank: 5, unique: true, bonus: { str: 6, agi: 6, hp: 15 }, price: 0, sell: 600, desc: '勇気の試練を越えた者の証。' },
   flame_earring: { name: '炎のイヤリング', type: 'acc', rank: 5, unique: true, bonus: { mag: 6, mp: 12 }, resist: { fire: 0.85 }, price: 0, sell: 600, desc: 'イグニアが落とした、炎の色のイヤリング。魔力とMPが上がる。' },
   witch_ring: { name: '魔女の指輪', type: 'acc', rank: 5, unique: true, bonus: { mag: 12, mp: 20 }, resist: { fire: 0.8 }, price: 0, sell: 800, desc: 'イグニアがはめていた、炎の宝石の指輪。魔力とMPが大きく上がる。' },
 
@@ -60,9 +60,9 @@ export const ITEMS_CH3 = {
   white_snowball: { name: '真っ白な雪玉', type: 'mat', price: 0, sell: 2, desc: 'ゆきだるまんが持っていた、真っ白な雪玉。とけない。' },
 
   // ───── だいじな もの ─────
-  eternal_ice: { name: '万年氷', type: 'key', desc: '氷の洞窟のおくの、何万年もとけない氷。' },
+  eternal_ice: { name: '万年氷', type: 'key', desc: '氷の洞窟の奥の、何万年も溶けない氷。' },
   ice_charm: { name: '氷のお守り', type: 'key', desc: '万年氷から作ったお守り。持っていると、炎の山のあつい地面でもやけどしない。' },
-  fire_star: { name: '炎の守り星', type: 'key', desc: '3つ目の守り星。温かな炎の力が、やどっている。' },
+  fire_star: { name: '炎の守り星', type: 'key', desc: '3つ目の守り星。温かな炎の力が、宿っている。' },
 };
 
 // 読みがな（あいうえお順の ならべかえ）
@@ -105,14 +105,14 @@ export const SHOPS_CH3 = {
     more: [{
       show: { all: ['c3_mammoth'] },
       items: ['snow_staff', 'snow_robe', 'snow_gi', 'steel_dagger'],
-      hello: 'いらっしゃい！なだれがどいて、カナトコから品物がとどいたよ。\n何にするかね？',
+      hello: 'いらっしゃい！なだれがどいて、カナトコから品物が届いたよ。\n何にするかね？',
     }],
   },
   kanatoko_weapon: {
     name: 'カナトコの武器屋',
     kind: 'weapon',
     keeper: '武器屋のおやじ',
-    hello: 'いらっしゃい…。\n鉱山を魔物に取られて、鉄がとどかねえんだ。\n今ある分だけで、すまねえな。',
+    hello: 'いらっしゃい…。\n鉱山を魔物に取られて、鉄が届かねえんだ。\n今ある分だけで、すまねえな。',
     items: ['steel_dagger', 'steel_claw', 'steel_whip', 'snow_staff', 'ice_fan', 'gold_mic', 'kunai'],
     // 鉱山を 取りもどすと はがねの 品が そろう
     more: [{

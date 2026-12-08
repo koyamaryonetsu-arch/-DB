@@ -4,11 +4,11 @@
 // ・水の衣（青く ゆらめく 水の まく）・水を まとい始めた（しずくが あつまる）・体が 光った（呪文を はね返す。白く 光る ◇）・
 //   大波の 前ぶれ（足もとの 水の うず）
 // ・バナー（はね返された・鏡写し・水の衣が はじけた・大波・水のろう）と、水の守りの歌の しるし
-import { heroCanvas } from './render/hero.js?v=2c05a166649e';
-import { monsterCanvas } from './render/monsters.js?v=2c05a166649e';
-import { equipKey } from './render/chars.js?v=2c05a166649e';
-import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=2c05a166649e';
-import { el } from './ui/dom.js?v=2c05a166649e';
+import { heroCanvas } from './render/hero.js?v=b4a0d7e779b4';
+import { monsterCanvas } from './render/monsters.js?v=b4a0d7e779b4';
+import { equipKey } from './render/chars.js?v=b4a0d7e779b4';
+import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=b4a0d7e779b4';
+import { el } from './ui/dom.js?v=b4a0d7e779b4';
 
 // 敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音（client/battle-ch4.js・client/battle.js で まぜる）
 export const TEMPLE_SCREEN_ANIMS = ['whirlpool', 'water_breath', 'big_wave', 'water_rain', 'siren_song'];
@@ -185,7 +185,7 @@ export function templePresent(scene, ev, fx, anim, actor) {
   if (fx.type === 'song') {
     scene.fx.play('song', [{ x: 128, y: 100 }]);
     g.audio.sfx('heal');
-    scene.banner('♪水の守りの歌が、みんなをつつんでいる', 'combo');
+    scene.banner('♪水の守りの歌が、みんなを包んでいる', 'combo');
   }
   if (fx.type === 'reflect' && fx.kind) {
     scene.fx.play('mirror_glow', at([fx.actor]));
@@ -234,7 +234,7 @@ export function templePresent(scene, ev, fx, anim, actor) {
   }
   if (ev.song) {
     scene.fx.play('song', [{ x: 128, y: 100 }]);
-    scene.banner('♪水の守りの歌が、大波をやわらげた！', 'combo');
+    scene.banner('♪水の守りの歌が、大波を和らげた！', 'combo');
     scene.songLeft = Math.max(0, (scene.songLeft || 0) - 1);
     if (scene.songLeft <= 0 && scene.songEl) {
       scene.songEl.remove();

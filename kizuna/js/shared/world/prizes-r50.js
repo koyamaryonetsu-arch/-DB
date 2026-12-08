@@ -4,22 +4,22 @@
 //   はじめて 開いた 人（まだ きろくが ない）は、この回に ふえた 品（r: 50）だけ NEW。あとは 前に 開いた ときに なかった 品が NEW
 //   引っこしの 合言葉（world/transfer.js）には 入れない（なくても こまらない。NEW が 少し 多く 出る だけ）
 // ・景品の 道具（data/items-prize-r50.js）: 乗り物券・よびぶえ・修行の書・経験の書（world/services.js の useItem から）
-import { ITEMS } from '../data/items.js?v=2c05a166649e';
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
-import { MONSTER_FRIENDS, ROSTER_MAX, monsterLevelCap } from '../data/companions.js?v=2c05a166649e';
-import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=2c05a166649e';
-import { jobLevelCap } from '../data/job-trials.js?v=2c05a166649e';
-import { VEHICLES, cleanVehicles } from '../data/vehicles.js?v=2c05a166649e';
-import { PRIZES, MEDAL_REWARDS, prizesFor, medalRewardOpen } from '../data/casino.js?v=2c05a166649e';
-import { STAR_TRADES, starTradesFor } from '../data/shops.js?v=2c05a166649e';
-import { prizeCatOf } from '../data/prizes-r50.js?v=2c05a166649e';
+import { ITEMS } from '../data/items.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
+import { MONSTER_FRIENDS, ROSTER_MAX, monsterLevelCap } from '../data/companions.js?v=b4a0d7e779b4';
+import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=b4a0d7e779b4';
+import { jobLevelCap } from '../data/job-trials.js?v=b4a0d7e779b4';
+import { VEHICLES, cleanVehicles } from '../data/vehicles.js?v=b4a0d7e779b4';
+import { PRIZES, MEDAL_REWARDS, prizesFor, medalRewardOpen } from '../data/casino.js?v=b4a0d7e779b4';
+import { STAR_TRADES, starTradesFor } from '../data/shops.js?v=b4a0d7e779b4';
+import { prizeCatOf } from '../data/prizes-r50.js?v=b4a0d7e779b4';
 import {
   addItem, removeItem, itemCount, gainExp, gainJobBattles, expForLevel, MAX_LEVEL, newMonsterCompanion, catchUpLevel, computeStats,
-} from '../stats.js?v=2c05a166649e';
-import { ensureCompanions, ensureStorage, companionOf, addMonsterCompanion, afterRosterChange, partyOf, STORAGE_MAX } from './party.js?v=2c05a166649e';
-import { jobLabel } from '../job-label.js?v=2c05a166649e';
+} from '../stats.js?v=b4a0d7e779b4';
+import { ensureCompanions, ensureStorage, companionOf, addMonsterCompanion, afterRosterChange, partyOf, STORAGE_MAX } from './party.js?v=b4a0d7e779b4';
+import { jobLabel } from '../job-label.js?v=b4a0d7e779b4';
 // 第112回 B班: 職業Lv で ふえた ボーナスの 文（修行の書）
-import { jobUpBonus } from './growth.js?v=2c05a166649e';
+import { jobUpBonus } from './growth.js?v=b4a0d7e779b4';
 
 // ───────────── NEW の しるし ─────────────
 const SEEN_MAX = 400;
@@ -146,7 +146,7 @@ export function usePrizeItem(world, s, id, target, reply) {
       const r = grantPrizeMonster(world, s, eff.species);
       if (!r.ok) return reply(false, r.reason || '今は使えない');
       removeItem(c, id, 1);
-      const where = { party: 'パーティーに加わった！', wagon: '馬車に乗った！', tavern: '酒場で待っている。', storage: '仲間がいっぱいなので、魔物あずかり所で待っている。' }[r.where];
+      const where = { party: 'パーティーに加わった！', wagon: '馬車に乗った！', tavern: '酒場で待っている。', storage: '仲間がいっぱいなので、魔物預かり所で待っている。' }[r.where];
       return reply(true, `${c.name}は${it.name}をふいた！\n${MONSTERS[eff.species].name}がやってきた！\n${r.name}が仲間になった！\n${r.name}は${where}`);
     }
     case 'jobBook': {
@@ -156,7 +156,7 @@ export function usePrizeItem(world, s, id, target, reply) {
       if ((target.jobs?.[target.job]?.lv || 1) >= jobLevelCap(target, target.job)) return reply(false, `${target.name}の${jn}は、これ以上修行できない`);
       removeItem(c, id, 1);
       const ups = gainJobBattles(target, eff.n);
-      const lines = [`${used}`, `${target.name}の${jn}の修行が${eff.n}回分すすんだ！`];
+      const lines = [`${used}`, `${target.name}の${jn}の修行が${eff.n}回分進んだ！`];
       if (ups.length) {
         const to = ups[ups.length - 1].lv;
         lines.push(`${jn}のレベルが${to}になった！`);
@@ -204,7 +204,7 @@ export function grantPrizeMonster(world, s, species) {
     return { ok: true, key: r.key, name: r.name, where: r.joined ? r.where : 'tavern' };
   }
   if (c.storage.length >= STORAGE_MAX) {
-    return { ok: false, full: true, reason: `仲間も魔物あずかり所もいっぱいです（${ROSTER_MAX}・${STORAGE_MAX}）。\n酒場でだれかと別れてから使おう` };
+    return { ok: false, full: true, reason: `仲間も魔物預かり所もいっぱいです（${ROSTER_MAX}・${STORAGE_MAX}）。\n酒場でだれかと別れてから使おう` };
   }
   while ([...c.companions, ...c.storage].some((e) => e.key === `m${c.monsterSeq}`)) c.monsterSeq++;
   const key = 'm' + (c.monsterSeq++);

@@ -11,7 +11,7 @@ const STATUS_ALL = ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'
 export const KIZUNA_KEIJI = {
   job: {
     id: 'motoyan_keiji', name: '元ヤンのけいじ', kana: 'もとやんのけいじ', short: '元ヤン', tier: 4, req: ['makai_prince', 'triple_face'], family: 'phys', color: '#3a4ab8',
-    desc: '昔はけんかばかりしていたけれど、今は町を守るけいじ。霊丸を当てた敵に、てじょうをかけて動けなくする。霊丸は1回の戦いで6発。のこりが少ないほど、強い一発になる。魔界の王の子とトリプルフェイスをきわめ、素手の技と、敵を弱くする技をたくさん使った者だけがなれる。',
+    desc: '昔はけんかばかりしていたけれど、今は町を守るけいじ。霊丸を当てた敵に、てじょうをかけて動けなくする。霊丸は1回の戦いで6発。残りが少ないほど、強い一発になる。魔界の王の子とトリプルフェイスを極め、素手の技と、敵を弱くする技をたくさん使った者だけがなれる。',
     mods: { hp: 1.9, mp: 1.45, str: 2.0, def: 1.55, agi: 1.85, mag: 0.95, heal: 1.2 },
     weapons: ['claw', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: false,
     perLv: { str: 1.5, agi: 1, hp: 1 },
@@ -21,9 +21,9 @@ export const KIZUNA_KEIJI = {
   },
   phantom: {
     name: '元ヤンのけいじ', masters: ['makai_prince', 'triple_face'],
-    conds: [{ use: ['fist'], goal: 500, text: '素手の技を500回使う' }, { use: ['debuff'], goal: 300, text: '敵を弱くする技を300回使う' }, { stat: 'big5000', goal: 50, text: '1回で5000以上のダメージを50回あたえる' }],
+    conds: [{ use: ['fist'], goal: 500, text: '素手の技を500回使う' }, { use: ['debuff'], goal: 300, text: '敵を弱くする技を300回使う' }, { stat: 'big5000', goal: 50, text: '1回で5000以上のダメージを50回与える' }],
   },
-  hint: '魔界の血に目覚めたけんか屋と、3つの顔をもつ警察官。2人の道をきわめた者は、霊丸でてじょうをかけられるらしい…',
+  hint: '魔界の血に目覚めたけんか屋と、3つの顔をもつ警察官。2人の道を極めた者は、霊丸でてじょうをかけられるらしい…',
 
   // 技（MP は 幻の 技なので 0.65倍で 使う）
   abilities: {
@@ -52,7 +52,7 @@ export const KIZUNA_KEIJI = {
     ky_jab: {
       name: 'げんこつジャブ', kana: 'げんこつじゃぶ', kind: 'skill', job: 'motoyan_keiji', mp: 10, target: 'enemy',
       effect: { type: 'phys', mult: 0.8, hits: 4, critBonus: 0.1 },
-      desc: 'けんかできたえたげんこつで、目にもとまらないジャブ。敵1体に4回ダメージ。会心も出やすい。', cast: '{a}の、げんこつジャブ！', anim: 'r66e1_jab',
+      desc: 'けんかできたえたげんこつで、目にも止まらないジャブ。敵1体に4回ダメージ。会心も出やすい。', cast: '{a}の、げんこつジャブ！', anim: 'r66e1_jab',
     },
     ky_kikikomi: {
       name: '聞き込み調査', kana: 'ききこみちょうさ', kind: 'skill', job: 'motoyan_keiji', mp: 14, target: 'enemies', role: 'sup',
@@ -64,17 +64,17 @@ export const KIZUNA_KEIJI = {
           { type: 'debuff', stat: 'atk', mult: 0.85, dur: 45, chance: 0.8 },
         ],
       },
-      desc: '町じゅうを歩いて、聞き込みをする。敵全体の弱点がわかり、守備力と攻撃力も下がる。', cast: '{a}「ちょっと、話を聞かせてもらおうか」', anim: 'r66e1_disguise',
+      desc: '町じゅうを歩いて、聞き込みをする。敵全体の弱点が分かり、守備力と攻撃力も下がる。', cast: '{a}「ちょっと、話を聞かせてもらおうか」', anim: 'r66e1_disguise',
     },
     ky_kakuho: {
       name: 'かくほのタックル', kana: 'かくほのたっくる', kind: 'skill', job: 'motoyan_keiji', mp: 9, target: 'enemy',
       effect: { type: 'phys', mult: 2.0, status: { status: 'paralyze', chance: 0.35, turns: [1, 1] } },
-      desc: 'すばやく体当たりして、敵1体をおさえこむ。時々、しびれて動けなくなる。', cast: '{a}「かくほだ！」', anim: 'hit',
+      desc: '素早く体当たりして、敵1体をおさえこむ。時々、しびれて動けなくなる。', cast: '{a}「かくほだ！」', anim: 'hit',
     },
     ky_katsudon: {
       name: 'カツどんの差し入れ', kana: 'かつどんのさしいれ', kind: 'skill', job: 'motoyan_keiji', mp: 20, target: 'allies', role: 'heal',
       effect: { type: 'multi', parts: [{ type: 'heal', base: [110, 135], thr: 55 }, { type: 'cure', statuses: STATUS_ALL }] },
-      desc: 'あつあつのカツどんを、みんなにくばる。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}「まあ食え。話はそれからだ」', anim: 'heal2',
+      desc: 'あつあつのカツどんを、みんなに配る。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}「まあ食え。話はそれからだ」', anim: 'heal2',
     },
     // ── かけ合わせの 技（看板）: れい丸を 当てて、てじょうを かける（動きを 止める）。のこりが 少ないほど 強い 一発 ──
     motoyan_keiji_sig: {
@@ -88,7 +88,7 @@ export const KIZUNA_KEIJI = {
           { type: 'status', status: 'paralyze', chance: 0.3, turns: [1, 1] },
         ],
       },
-      desc: '霊丸を1発使う。光の玉が当たると、そのままてじょうになって、敵1体の動きを止める。のこりの霊丸が少ないほど強い。守りが固い敵にも強い。', cast: '{a}「これで最後だ…たいほだ！」', anim: 'motoyan_keiji_sig',
+      desc: '霊丸を1発使う。光の玉が当たると、そのままてじょうになって、敵1体の動きを止める。残りの霊丸が少ないほど強い。守りが固い敵にも強い。', cast: '{a}「これで最後だ…たいほだ！」', anim: 'motoyan_keiji_sig',
     },
   },
   hira: {
@@ -96,7 +96,7 @@ export const KIZUNA_KEIJI = {
       hi_seoi: {
         name: 'たいほじゅつのせおいなげ', kana: 'たいほじゅつのせおいなげ', kind: 'skill', job: 'motoyan_keiji', hirameki: true, mp: 20, target: 'enemy',
         effect: { type: 'multi', parts: [{ type: 'phys', mult: 3.4, ignoreDef: 0.2 }, { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、目を回して動けない！', failMsg: '{t}は、すぐに起き上がった！' }] },
-        desc: '警察でならった、たいほじゅつ。敵1体をせおって、地面にたたきつける。ときどき敵が動けなくなる。', cast: '{a}「どりゃあっ！」', anim: 'kizuna_seoi',
+        desc: '警察でならった、たいほじゅつ。敵1体をせおって、地面にたたきつける。時々敵が動けなくなる。', cast: '{a}「どりゃあっ！」', anim: 'kizuna_seoi',
       },
     },
     conds: { hi_seoi: { from: { ky_jab: 10, ky_kakuho: 6 } } },

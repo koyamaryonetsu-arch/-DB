@@ -10,7 +10,7 @@
 //   ・今 ある 魔法学校のローブ・ニワトコのつえ・とうめいマント・ニンバス2000・魔法学校のつえにも 作品を つけた（R88_TAG_HARRYPOTTER。強さ・手に入れ方は かえない）
 //   ・「賢者の石」は 鋼の錬金術師に 同じ 名前の 品が あるので 足さない
 //   作品の 字は 使える 字に 直した（杖 → つえ・柊 → ひいらぎ・吼え → ほえ・涙 → なみだ など。設計書の「実装メモ（G13班）」）
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=2c05a166649e';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=b4a0d7e779b4';
 
 const H = { work: 'harrypotter' };
 const HOG = { work: 'harrypotter', set: 'hogwarts4' };
@@ -29,31 +29,31 @@ export const BEANS = [
 
 const GEAR = {
   // ───── つえ（木と しん）─────
-  r88_hp_holly: { ...weapon('staff', 'mei'), ...H, name: 'ひいらぎのつえ', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 12 }, look: 'wizard', desc: 'ひいらぎの木に、不死鳥の羽根のしんが入ったつえ。おでこにきずのある少年のつえ。ふつうの攻撃が光になる。' },
+  r88_hp_holly: { ...weapon('staff', 'mei'), ...H, name: 'ひいらぎのつえ', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 12 }, look: 'wizard', desc: 'ひいらぎの木に、不死鳥の羽根のしんが入ったつえ。おでこに傷のある少年のつえ。普通の攻撃が光になる。' },
   r88_hp_vine: { ...weapon('staff', 'mei'), ...H, name: 'ブドウの木のつえ', fx: [{ k: 'mana', v: 6 }], bonus: { mag: 12 }, look: 'oak', desc: 'ブドウの木に、ドラゴンの心臓の糸のしんが入ったつえ。勉強が大好きな女の子のつえ。攻撃が当たるとMPが回復する。' },
   r88_hp_ash: { ...weapon('staff', 'fu3'), ...H, name: 'トネリコのつえ', fx: [{ k: 'atk', v: 5 }], resist: { confuse: 1.2 }, look: 'oak', desc: '兄のおさがりのつえ。おれたところをテープでつないである。攻撃力が上がるが、呪文が自分に跳ね返ることがあり、混乱にかかりやすい。' },
   r88_hp_willow: { ...weapon('staff', 'fu3'), ...H, name: 'ヤナギのつえ', bonus: { mag: 12 }, look: 'oak', desc: 'ヤナギの木に、ユニコーンの毛のしんが入ったつえ。赤毛の男の子の2本目のつえ。攻撃魔力が上がる。' },
   r88_hp_hawthorn: { ...weapon('staff', 'mei'), ...H, name: 'サンザシのつえ', fx: [{ k: 'crit', v: 6 }], bonus: { mag: 10 }, look: 'wizard', desc: 'サンザシの木に、ユニコーンの毛のしんが入ったつえ。金色のかみの、ライバルの男の子のつえ。会心の一撃が出やすい。' },
-  r88_hp_yew: { ...weapon('staff', 'den'), ...H, name: 'イチイのつえ', fx: [{ k: 'el_dark', v: 8 }], bonus: { mag: 34, mp: 30 }, look: 'wand33', desc: 'イチイの木に、不死鳥の羽根のしんが入った、白くて長いつえ。少年のつえとは、同じ鳥の羽根を分けた兄弟のつえ。ふつうの攻撃が闇になる。' },
-  r88_hp_umbrella: { ...weapon('staff', 'fu3'), ...H, name: 'ピンクのかさ', bonus: { str: 6, hp: 30 }, use: { ability: 'r88u_hp_pigtail' }, look: 'cane', desc: '森の番人の大男が、いつも持っているピンクのかさ。中に、おれたつえのかけらがかくしてあるらしい。使うと、敵1体にぶたのしっぽをはやして、素早さを下げる。' },
+  r88_hp_yew: { ...weapon('staff', 'den'), ...H, name: 'イチイのつえ', fx: [{ k: 'el_dark', v: 8 }], bonus: { mag: 34, mp: 30 }, look: 'wand33', desc: 'イチイの木に、不死鳥の羽根のしんが入った、白くて長いつえ。少年のつえとは、同じ鳥の羽根を分けた兄弟のつえ。普通の攻撃が闇になる。' },
+  r88_hp_umbrella: { ...weapon('staff', 'fu3'), ...H, name: 'ピンクのかさ', bonus: { str: 6, hp: 30 }, use: { ability: 'r88u_hp_pigtail' }, look: 'cane', desc: '森の番人の大男が、いつも持っているピンクのかさ。中に、おれたつえのかけらが隠してあるらしい。使うと、敵1体にぶたのしっぽをはやして、素早さを下げる。' },
   // ───── ホグワーツの 4つの 品・組分けぼうし ─────
   r88_hp_hat: { ...head('mei'), ...H, name: '組分けぼうし', bonus: { mag: 10, heal: 6 }, use: { ability: 'r88u_hp_hatsword' }, desc: '新入生をかぶらせて、4つのりょうに分ける、おしゃべりな古いぼうし。使うと、ぼうしの中から光る剣を引き抜いて、敵1体を切りつける。' },
-  r88_hp_gsword: { ...weapon('sword', 'den'), ...HOG, name: 'グリフィンドールの銀の剣', fx: [{ k: 'poison', v: 8 }], bonus: { str: 20, agi: 10 }, look: 'holy', desc: '赤い宝石がはまった、勇気ある者の銀の剣。大へびの毒をすいこんでいる。ときどき敵を毒にする。' },
+  r88_hp_gsword: { ...weapon('sword', 'den'), ...HOG, name: 'グリフィンドールの銀の剣', fx: [{ k: 'poison', v: 8 }], bonus: { str: 20, agi: 10 }, look: 'holy', desc: '赤い宝石がはまった、勇気ある者の銀の剣。大へびの毒を吸い込んでいる。時々敵を毒にする。' },
   r88_hp_diadem: { ...head('mei'), ...HOG, name: 'レイブンクローのかみかざり', bonus: { mag: 14 }, desc: 'かしこさをたいせつにするりょうの、青い宝石のかみかざり。攻撃魔力が上がる。' },
-  r88_hp_cup: { ...acc('mei'), ...HOG, name: 'ハッフルパフのカップ', fx: [{ k: 'regen', v: 6 }], desc: 'やさしさとがんばりをたいせつにするりょうの、アナグマの模様の金のカップ。行動するたびにHPが少し回復する。' },
+  r88_hp_cup: { ...acc('mei'), ...HOG, name: 'ハッフルパフのカップ', fx: [{ k: 'regen', v: 6 }], desc: '優しさとがんばりをたいせつにするりょうの、アナグマの模様の金のカップ。行動するたびにHPが少し回復する。' },
   r88_hp_locket: { ...acc('mei'), ...HOG, name: 'スリザリンのロケット', bonus: { mag: 18 }, resist: { confuse: 1.3 }, desc: '大きな目標をめざすりょうの、へびの形のSがかざられた金のロケット。攻撃魔力が上がるが、混乱にかかりやすい。' },
   // ───── 死の 秘宝 ─────
-  r88_hp_stone: { ...acc('den'), work: 'harrypotter', set: 'deathly_hallows', name: 'よみがえりの石', bonus: { hp: 100, mag: 40, heal: 40, def: 30, agi: 30 }, desc: '3人の兄弟の話に出てくる、死の秘宝の1つ。黒い小さな石。ニワトコのつえ・とうめいマントといっしょに、1人で3つともつけると、1つの戦いで1回、たおれてもHP1でのこる。' },
+  r88_hp_stone: { ...acc('den'), work: 'harrypotter', set: 'deathly_hallows', name: 'よみがえりの石', bonus: { hp: 100, mag: 40, heal: 40, def: 30, agi: 30 }, desc: '3人の兄弟の話に出てくる、死の秘宝の1つ。黒い小さな石。ニワトコのつえ・とうめいマントと一緒に、1人で3つともつけると、1つの戦いで1回、倒れてもHP1で残る。' },
   // ───── 魔法の 道具 ─────
   r88_hp_time: { ...acc('mei'), ...H, name: '逆転時計', bonus: { agi: 12 }, use: { ability: 'r88u_hp_time' }, desc: '金色の小さな砂時計の首飾り。くるりと回すと、時間が少しもどる。使うと、すぐにもう1回動ける。' },
   r88_hp_beadbag: { ...acc('fu3'), ...H, name: 'ビーズのバッグ', fx: [{ k: 'mpregen', v: 4 }], desc: '魔法で中を広げた、小さなビーズのバッグ。本もテントも、なんでも入る。行動するたびにMPが少し回復する。' },
-  r88_hp_map: { ...acc('mei'), ...H, name: '忍びの地図', fx: [{ k: 'evade', v: 6 }], desc: 'いたずらずきの4人が作った、学校の地図。どこにだれがいるか、足跡でわかる。敵の攻撃をかわしやすくなる。' },
-  r88_hp_mirror: { ...shield('mei'), ...H, name: 'みぞの鏡', fx: [{ k: 'counter', v: 6 }], look: 'mirror', desc: '見る人の心の、一番ののぞみをうつす大きな鏡。たてと同じあつかい。ときどきやりかえす。' },
-  r88_hp_twoway: { ...acc('fu3'), ...H, name: '両面鏡', bonus: { heal: 8 }, use: { ability: 'r88u_hp_twoway' }, desc: '2まい1組の小さな鏡。はなれていても、名前をよぶと話ができる。使うと、助けをよんで、仲間1人のHPを回復する。' },
-  r88_hp_lighter: { ...acc('fu3'), ...H, name: '灯けしライター', bonus: { mag: 6 }, use: { ability: 'r88u_hp_lighter' }, desc: 'カチッとおすと、明かりをすいとったり、もどしたりできる道具。校長先生から赤毛の男の子へ。使うと、あたりを真っ暗にして、敵全体をまぼろしにつつむ。' },
-  r88_hp_remember: { ...acc('fu3'), ...H, name: '思い出し玉', fx: [{ k: 'guard_confuse', v: 4 }], desc: 'わすれていることがあると、中のけむりが赤くなるガラス玉。混乱にかかりにくい。' },
+  r88_hp_map: { ...acc('mei'), ...H, name: '忍びの地図', fx: [{ k: 'evade', v: 6 }], desc: 'いたずらずきの4人が作った、学校の地図。どこにだれがいるか、足跡で分かる。敵の攻撃をかわしやすくなる。' },
+  r88_hp_mirror: { ...shield('mei'), ...H, name: 'みぞの鏡', fx: [{ k: 'counter', v: 6 }], look: 'mirror', desc: '見る人の心の、一番の望みをうつす大きな鏡。たてと同じあつかい。時々やりかえす。' },
+  r88_hp_twoway: { ...acc('fu3'), ...H, name: '両面鏡', bonus: { heal: 8 }, use: { ability: 'r88u_hp_twoway' }, desc: '2まい1組の小さな鏡。離れていても、名前をよぶと話ができる。使うと、助けをよんで、仲間1人のHPを回復する。' },
+  r88_hp_lighter: { ...acc('fu3'), ...H, name: '灯けしライター', bonus: { mag: 6 }, use: { ability: 'r88u_hp_lighter' }, desc: 'カチッ通すと、明かりを吸い取ったり、もどしたりできる道具。校長先生から赤毛の男の子へ。使うと、辺りを真っ暗にして、敵全体をまぼろしに包む。' },
+  r88_hp_remember: { ...acc('fu3'), ...H, name: '思い出し玉', fx: [{ k: 'guard_confuse', v: 4 }], desc: '忘れていることがあると、中のけむりが赤くなるガラス玉。混乱にかかりにくい。' },
   r88_hp_sneako: { ...acc('fu3'), ...H, name: 'かくれん防止器', fx: [{ k: 'guard_sleep', v: 4 }], desc: 'あやしい者が近づくと、くるくる回って光るこまの形の道具。ねむりにかかりにくい。' },
-  r88_hp_ears: { ...acc('fu3'), ...H, name: 'のび耳', bonus: { agi: 10 }, desc: '双子のいたずら兄弟が作った、ひもののびる耳。とおくの話も聞こえる。素早さが上がる。' },
+  r88_hp_ears: { ...acc('fu3'), ...H, name: 'のび耳', bonus: { agi: 10 }, desc: '双子のいたずら兄弟が作った、ひもの伸びる耳。遠くの話も聞こえる。素早さが上がる。' },
   r88_hp_howler: { ...acc('fu3'), ...H, name: 'ほえメール', bonus: { str: 6 }, use: { ability: 'r88u_hp_howler' }, desc: '開けると、大きな声でしかりつける赤いふうとう。使うと、大声で敵全体の攻撃力を下げる。' },
   r88_hp_tears: { ...acc('mei'), ...H, name: 'フォークスのなみだ', fx: [{ k: 'regen', v: 6 }], bonus: { heal: 6 }, desc: '校長先生の不死鳥のなみだ。どんなきずも、たちまちいやしてしまう。行動するたびにHPが少し回復する。' },
   r88_hp_book: { ...acc('mei'), ...H, name: '半純血のプリンスの教科書', bonus: { mag: 16, heal: 4 }, desc: '書き込みだらけの、古い魔法薬の教科書。書いてあるとおりにすると、かんぺきな薬ができる。攻撃魔力が上がる。' },
@@ -61,14 +61,14 @@ const GEAR = {
   r88_hp_cork: { ...acc('fu3'), ...H, name: 'コルクの首飾り', fx: [{ k: 'guard_confuse', v: 4 }], bonus: { mag: 4 }, desc: '不思議な女の子が、バタービールのコルクで作った首飾り。混乱にかかりにくい。' },
   r88_hp_specs: { ...head('fu3'), ...H, name: 'メラメラメガネ', fx: [{ k: 'crit', v: 4 }], desc: '不思議な女の子の、カラフルなめがね。見えないものが見えるらしい。会心の一撃が出やすい。' },
   r88_hp_sock: { ...acc('fu2'), ...H, name: 'ドビーの靴下', fx: [{ k: 'guard_paralyze', v: 4 }], desc: '屋敷しもべようせいが、靴下をもらって自由になった時の、かた方の靴下。マヒにかかりにくい。' },
-  r88_hp_beans: { ...acc('fu3'), ...H, name: '百味ビーンズ', bonus: { hp: 20 }, beans: true, desc: 'いろいろな味のまじった、不思議なおかしのつぶ。戦いの始めに1つぶ食べると、出た味で、ちがう力が1つつく。' },
-  r88_hp_glasses: { ...head('fu3'), ...H, name: 'ハリーの丸メガネ', fx: [{ k: 'crit', v: 4 }], desc: 'おでこにきずのある少年の、まんまるのめがね。会心の一撃が出やすい。' },
-  r88_hp_scarf: { ...acc('fu2'), ...H, name: 'りょうのマフラー', fx: [{ k: 'res_ice', v: 4 }], desc: 'りょうの色のしまもようの、あたたかいマフラー。氷のダメージがへる。' },
+  r88_hp_beans: { ...acc('fu3'), ...H, name: '百味ビーンズ', bonus: { hp: 20 }, beans: true, desc: '色々な味のまじった、不思議なおかしのつぶ。戦いの始めに1つぶ食べると、出た味で、ちがう力が1つつく。' },
+  r88_hp_glasses: { ...head('fu3'), ...H, name: 'ハリーの丸メガネ', fx: [{ k: 'crit', v: 4 }], desc: 'おでこに傷のある少年の、まんまるのめがね。会心の一撃が出やすい。' },
+  r88_hp_scarf: { ...acc('fu2'), ...H, name: 'りょうのマフラー', fx: [{ k: 'res_ice', v: 4 }], desc: 'りょうの色のしまもようの、暖かいマフラー。氷のダメージがへる。' },
   // ───── クィディッチ ─────
-  r88_hp_firebolt: { ...weapon('staff', 'mei'), ...H, name: 'ファイアボルト', bonus: { agi: 22, mag: 8 }, look: 'broom', desc: '一番速いといわれる、空とぶほうき。名付け親からの贈り物。つえと同じあつかい。素早さが大きく上がる。' },
-  r88_hp_club: { ...weapon('bat', 'fu3'), ...H, name: 'ビーターのこん棒', fx: [{ k: 'chase', v: 4 }], look: 'club', desc: 'あばれる玉を打ち返す、ビーターの木のこん棒。ときどきもう1回攻撃する。' },
-  r88_hp_snitch: { ...acc('mei'), ...H, name: '金のスニッチ', bonus: { agi: 16 }, desc: '羽根のついた、くるみくらいの小さな金の玉。つかまえると、試合がおわる。素早さが上がる。' },
-  r88_hp_quaffle: { ...weapon('boomerang', 'fu3'), ...H, name: 'クアッフル', fx: [{ k: 'chase', v: 4 }], look: 'boomer', desc: 'ゴールの輪に投げ入れる、赤い大きなボール。ブーメランと同じあつかい。ときどきもう1回攻撃する。' },
+  r88_hp_firebolt: { ...weapon('staff', 'mei'), ...H, name: 'ファイアボルト', bonus: { agi: 22, mag: 8 }, look: 'broom', desc: '一番速いといわれる、空飛ぶほうき。名付け親からの贈り物。つえと同じあつかい。素早さが大きく上がる。' },
+  r88_hp_club: { ...weapon('bat', 'fu3'), ...H, name: 'ビーターのこん棒', fx: [{ k: 'chase', v: 4 }], look: 'club', desc: '暴れる玉を打ち返す、ビーターの木のこん棒。時々もう1回攻撃する。' },
+  r88_hp_snitch: { ...acc('mei'), ...H, name: '金のスニッチ', bonus: { agi: 16 }, desc: '羽根のついた、くるみくらいの小さな金の玉。つかまえると、試合が終わる。素早さが上がる。' },
+  r88_hp_quaffle: { ...weapon('boomerang', 'fu3'), ...H, name: 'クアッフル', fx: [{ k: 'chase', v: 4 }], look: 'boomer', desc: 'ゴールの輪に投げ入れる、赤い大きなボール。ブーメランと同じあつかい。時々もう1回攻撃する。' },
 };
 priceUp(GEAR);
 

@@ -5,7 +5,7 @@
 // ・enemy … 敵の 強さの 倍率（1・1.2・1.5・2）。魔物の HP・MP・攻撃・守り・素早さ・魔力が この 倍に なる
 //   （もらえる 経験値・ゴールド・落とす 物は かわらない）。パーティーでは リーダーの 設定で 戦う（world/battles.js）
 export const EXP_RATES = [1, 0.75, 0.5, 0.25, 0.1];
-export const EXP_RATE_NAMES = { 1: 'ふつう', 0.75: '0.75倍', 0.5: '0.5倍', 0.25: '0.25倍', 0.1: '0.1倍' };
+export const EXP_RATE_NAMES = { 1: '普通', 0.75: '0.75倍', 0.5: '0.5倍', 0.25: '0.25倍', 0.1: '0.1倍' };
 // 設定の 画面の みじかい せつめい（経験値）
 export const EXP_RATE_NOTES = {
   1: '今までどおり',
@@ -15,7 +15,7 @@ export const EXP_RATE_NOTES = {
   0.1: 'とてもレベルが上がりにくい',
 };
 export const ENEMY_RATES = [1, 1.2, 1.5, 2];
-export const ENEMY_RATE_NAMES = { 1: 'ふつう', 1.2: 'ハード', 1.5: 'ベリーハード', 2: 'スーパーハード' };
+export const ENEMY_RATE_NAMES = { 1: '普通', 1.2: 'ハード', 1.5: 'ベリーハード', 2: 'スーパーハード' };
 // 設定の 画面の みじかい せつめい
 export const ENEMY_RATE_NOTES = {
   1: '今までどおりの強さ',

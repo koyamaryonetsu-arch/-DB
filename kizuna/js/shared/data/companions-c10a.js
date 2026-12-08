@@ -12,7 +12,7 @@ export const FRIENDS_C10A = {
     growth: { hp: 1.15, mp: 0.6, str: 1.25, def: 1.15, agi: 0.95, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm10r_lz_bite'], [9, 'baikiruto'], [14, 'm10r_lz_tail'], [20, 'm10r_lz_spit']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '古道のマグマトカゲ。仲間になると、つめたい夜に、背中であたためてくれる。',
+    note: '古道のマグマトカゲ。仲間になると、冷たい夜に、背中で温めてくれる。',
   },
   c10r_slime: {
     rate: 1 / 10, mix: ['plant'], names: ['ネップ', 'ポカポカ', 'ドライヤ', 'フワネツ'],
@@ -54,7 +54,7 @@ export const FRIENDS_C10A = {
     growth: { hp: 1.3, mp: 0.5, str: 1.35, def: 1.3, agi: 0.75, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm10g_bt_horn'], [9, 'sukara'], [14, 'm10g_bt_guard'], [20, 'm10g_bt_charge']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ねっこカブト。仲間になると、おもい荷物を、背中にのせてはこんでくれる。',
+    note: 'ねっこカブト。仲間になると、重い荷物を、背中に乗せてはこんでくれる。',
   },
   c10g_bag: {
     rate: 1 / 14, mix: ['demon'], names: ['ミノッチ', 'ハッパ', 'ユラユラ', 'ミノタン'],

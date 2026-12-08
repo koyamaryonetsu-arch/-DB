@@ -13,7 +13,7 @@
 // ・ボスの 品（src: 'pastboss'）: ボスが かならず 1人 1つの アクセサリー（レア度 3）と、いちばん めずらしい 色（レア度 5）の 武器
 // ・時をこえる手紙の ごほうび（src: 'letter7'「時をこえる手紙でしか手に入らない」。第1幕・第2幕と おなじ）: レア度 4・かけ算 1.72 ＋ 素材
 // ・水に 強い 装備は 作らない（第47回の 4つだけの きまり。test/water-r47.test.js）
-import { C7_SHOP_TOOLS } from './items-c7.js?v=2c05a166649e';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=b4a0d7e779b4';
 
 // 強さの めやす（items-c7s.js と おなじ。ランク 0〜10）
 const SWORD = [0, 6, 12, 20, 30, 40, 50, 61, 72, 85, 100];
@@ -46,7 +46,7 @@ const SHOP = {
   c7i_snow_staff: { ...W('staff', 0, SK), name: '氷の花のつえ', price: 14000, bonus: { mag: 10, heal: 8 }, desc: '先に、とけない氷の花がさいたつえ。魔力と回復の力が少し上がる。' },
   c7i_snow_fan: { ...W('fan', 0, SK), name: '雪の羽のおうぎ', price: 13200, desc: '白い鳥の羽を、たくさん集めたおうぎ。' },
   c7i_snow_mail: { ...A('heavy', 0, SK), name: '白銀のよろい', bonus: { agi: -2 }, price: 17400, desc: '白銀の板をつないだ、竜守りの村のよろい。' },
-  c7i_snow_robe: { ...A('robe', 0, SK), name: '粉雪のローブ', bonus: { mag: 8 }, price: 15000, desc: '雪のようにかるくて、あったかいローブ。魔力が少し上がる。' },
+  c7i_snow_robe: { ...A('robe', 0, SK), name: '粉雪のローブ', bonus: { mag: 8 }, price: 15000, desc: '雪のように軽くて、あったかいローブ。魔力が少し上がる。' },
   c7i_snow_gi: { ...A('gi', 0, SK), name: '毛皮の道着', bonus: { agi: 3 }, price: 14600, desc: 'えりに毛皮のついた、あったかい道着。素早さが少し上がる。' },
   c7i_snow_shield: { ...S(0, SK), name: '白い氷のたて', price: 13000, desc: '雪山の、とけない氷をけずったたて。' },
   c7i_snow_helm: { ...H(true, 0, SK), name: '雪山のかぶと', price: 12400, desc: '竜の角の形のかざりがついた、村の戦士のかぶと。' },
@@ -60,17 +60,17 @@ const TREASURE = {
   // 2階
   c7it_bear_hat: { ...H(false, 4, K[2]), ...TK, name: '白くまの毛皮のぼうし', bonus: { agi: 10, hp: 30 }, resist: { ice: 0.8, sleep: 0.7 }, desc: '白くまの毛皮でできた、ふかふかのぼうし。氷に強く、ねむりにくい。' },
   // 3階
-  c7it_icicle_whip: { ...W('whip', 4, K[3]), ...TK, name: 'つららのムチ', bonus: { agi: 12, str: 8 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: '細いつららを、たくさんつないだムチ。ときどきマヒさせる。' },
+  c7it_icicle_whip: { ...W('whip', 4, K[3]), ...TK, name: 'つららのムチ', bonus: { agi: 12, str: 8 }, onHit: { status: 'paralyze', chance: 0.1 }, desc: '細いつららを、たくさんつないだムチ。時々マヒさせる。' },
   // 4階（休み所）
   c7it_queen_robe: { ...A('robe', 4, K[4]), ...TK, name: '雪の女王のローブ', bonus: { mag: 20, heal: 12 }, resist: { ice: 0.8, fire: 0.85 }, desc: '雪の女王が着ていたという、青白いローブ。氷に強く、炎に少し強い。' },
   // 5階
-  c7it_scale_mail: { ...A('heavy', 4, K[5]), ...TK, name: '氷竜のうろこのよろい', bonus: { hp: 36, agi: -2 }, resist: { fire: 0.8, ice: 0.85 }, desc: '氷の竜のうろこを、かさねて作ったよろい。炎に強く、氷に少し強い。' },
+  c7it_scale_mail: { ...A('heavy', 4, K[5]), ...TK, name: '氷竜のうろこのよろい', bonus: { hp: 36, agi: -2 }, resist: { fire: 0.8, ice: 0.85 }, desc: '氷の竜のうろこを、重ねて作ったよろい。炎に強く、氷に少し強い。' },
   // 6階
   c7it_dragon_shield: { ...S(4, K[6]), ...TK, name: '氷の竜のたて', bonus: { hp: 36 }, resist: { ice: 0.8, dark: 0.8 }, desc: '氷の竜の顔がほられた、大きなたて。氷と闇に強い。' },
   // 7階（休み所）
-  c7it_north_staff: { ...W('staff', 4, K[7]), ...TK, name: '北の星のつえ', bonus: { mag: 36, heal: 30 }, mpRegen: 1, resist: { dark: 0.8 }, desc: '北の空の星の光を、先にとじこめたつえ。魔力と回復の力が上がる。行動するたびにMPが1もどる。' },
+  c7it_north_staff: { ...W('staff', 4, K[7]), ...TK, name: '北の星のつえ', bonus: { mag: 36, heal: 30 }, mpRegen: 1, resist: { dark: 0.8 }, desc: '北の空の星の光を、先に閉じ込めたつえ。魔力と回復の力が上がる。行動するたびにMPが1もどる。' },
   // 8階（ボスの 間の 前）
-  c7it_ice_sword: { ...W('sword', 4, K[8]), ...TK, name: '氷の竜の剣', bonus: { str: 18, agi: 10 }, resist: { ice: 0.8, dark: 0.85 }, desc: '氷の竜の城のおくで、千年ねむっていた剣。灯台の守りの剣より、少し強い。氷に強い。' },
+  c7it_ice_sword: { ...W('sword', 4, K[8]), ...TK, name: '氷の竜の剣', bonus: { str: 18, agi: 10 }, resist: { ice: 0.8, dark: 0.85 }, desc: '氷の竜の城の奥で、千年ねむっていた剣。灯台の守りの剣より、少し強い。氷に強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────
@@ -79,7 +79,7 @@ const BOSS = {
   // いばらの魔女マレフィナ: 1人 1つの アクセサリー（drops.boss）と、黒竜のやり（drops.rare の 1回に 1回。今までで いちばん 強い やり）
   c7w_thorn_charm: {
     ...C(3), ...PB, boss: 'c7_witch', unique: true, name: '茨のお守り', bonus: { hp: 102, str: 28, def: 24, mag: 26, agi: 22, heal: 20 }, resist: { fire: 0.7, sleep: 0.5, dark: 0.8 },
-    desc: 'マレフィナの茨に、さいていた小さな花のかざり。だれでも装備でき、すべての力が大きく上がる。ねむりにくい。',
+    desc: 'マレフィナの茨に、さいていた小さな花のかざり。だれでも装備でき、全ての力が大きく上がる。ねむりにくい。',
   },
   c7w_dragon_spear: {
     ...W('spear', 5, 1.78), ...PB, boss: 'c7_witch', name: '黒竜のやり', bonus: { str: 16, agi: 10 }, crit: 0.03, resist: { fire: 0.8 },
@@ -88,7 +88,7 @@ const BOSS = {
   // カイの影: 1人 1つの アクセサリーと、影のブーメラン（今までで いちばん 強い ブーメラン）
   c7h_shadow_charm: {
     ...C(3), ...PB, boss: 'c7_shadow', unique: true, name: '星影のお守り', bonus: { hp: 104, str: 28, def: 24, mag: 28, agi: 26, heal: 20 }, resist: { dark: 0.6, paralyze: 0.6, fire: 0.8 },
-    desc: 'カイの影が消えたあとに、のこっていた星のかけら。だれでも装備でき、すべての力が大きく上がる。闇に強く、マヒしにくい。',
+    desc: 'カイの影が消えたあとに、残っていた星のかけら。だれでも装備でき、全ての力が大きく上がる。闇に強く、マヒしにくい。',
   },
   c7h_shadow_boomerang: {
     ...W('boomerang', 5, 1.82), ...PB, boss: 'c7_shadow', name: '影のブーメラン', bonus: { agi: 18, str: 10 }, crit: 0.04, resist: { dark: 0.8 },
@@ -99,7 +99,7 @@ const BOSS = {
 // ───── 時をこえる手紙の ごほうび（src: 'letter7'。千年前で うめた 物が、今の その 場所で 見つかる）─────
 const LT = { src: 'letter7' };
 const LETTER = {
-  c7il_snow_necklace: { ...C(4), ...LT, name: '千年の雪の首飾り', bonus: { hp: 44, str: 13, mag: 13, agi: 14, heal: 11 }, resist: { ice: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった首飾り。だれでも装備でき、すべての力が上がる。' },
+  c7il_snow_necklace: { ...C(4), ...LT, name: '千年の雪の首飾り', bonus: { hp: 44, str: 13, mag: 13, agi: 14, heal: 11 }, resist: { ice: 0.85 }, desc: '千年前の手紙と一緒に、埋めてあった首飾り。だれでも装備でき、全ての力が上がる。' },
   c7il_keeper_boomerang: { ...W('boomerang', 4, LK), ...LT, name: '竜守りのブーメラン', bonus: { agi: 12, str: 8 }, resist: { ice: 0.8 }, desc: '竜守りの村の子どもが、千年前に作ったブーメラン。氷に強い。' },
   c7il_peak_gi: { ...A('gi', 4, LK), ...LT, name: '雪山の道着', bonus: { str: 13, agi: 14, hp: 34 }, resist: { ice: 0.8, paralyze: 0.6 }, desc: '雪山で、けいこをする人の道着。力と素早さが上がる。マヒしにくい。' },
   c7il_keeper_helm: { ...H(true, 4, LK), ...LT, name: '竜守りのかぶと', bonus: { hp: 42, def: 6 }, resist: { fire: 0.8, sleep: 0.6 }, desc: '千年前の竜守りが、かぶっていたかぶと。炎に強く、ねむりにくい。' },

@@ -32,8 +32,8 @@ const K = C10D_K, SK = C10D_SHOP_K;
 // ───── ながれ星のくぼ地の 武具屋に 足す 品（ランク10・★1。幕の クリアの あと）─────
 const SHOP = {
   c10ds_mail: { ...A('heavy', 0, SK.lo), name: '金の音のよろい', price: 49800, bonus: { hp: 26 }, desc: '金色の星の音の色にそめた、よろい。HPが少し上がる。' },
-  c10ds_gi: { ...A('gi', 0, SK.mid), name: '金の音の道着', price: 47400, bonus: { agi: 10 }, desc: '金の糸で、ていねいにぬった道着。素早さが少し上がる。' },
-  c10ds_shield: { ...S(0, SK.mid), name: '金の音のたて', price: 46600, desc: '7つの小さな星が、まるくならんだたて。' },
+  c10ds_gi: { ...A('gi', 0, SK.mid), name: '金の音の道着', price: 47400, bonus: { agi: 10 }, desc: '金の糸で、丁寧にぬった道着。素早さが少し上がる。' },
+  c10ds_shield: { ...S(0, SK.mid), name: '金の音のたて', price: 46600, desc: '7つの小さな星が、丸くならんだたて。' },
   c10ds_hat: { ...H(false, 0, SK.hi), name: '金の音のぼうし', price: 47000, bonus: { mag: 9 }, desc: '金色のリボンの、ぼうし。魔力が少し上がる。' },
 };
 
@@ -50,7 +50,7 @@ const BOSS = {
   // ミラーレ: 金の ふちの 手鏡
   c10db_hand_mirror: {
     ...C(3), ...PB, boss: 'c10d_mirare', unique: true, name: '金のふちの手鏡', bonus: { hp: 126, str: 32, def: 33, mag: 32, agi: 33, heal: 30 }, resist: { light: 0.85, confuse: 0.6 },
-    desc: 'ミラーレのまわりにうかんでいた、小さな手鏡。だれでも装備でき、すべての力が大きく上がる。光に強い。',
+    desc: 'ミラーレの周りにうかんでいた、小さな手鏡。だれでも装備でき、全ての力が大きく上がる。光に強い。',
   },
 };
 

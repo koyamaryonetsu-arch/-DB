@@ -8,16 +8,16 @@
 // ・時の砂時計（world/time-glass.js）: north ⇔ c7i_snow（timePair）。カイが 仲間に なった あと、トキネの 話を 聞くと 使える（c7_snow。map.timeSpot）
 // ・時をこえる手紙（data/sidequests-c7i.js）: 千年前で うめる 所と、今の おなじ 座標で 見つける 所（白雪の里・白銀の湖の 岸・湯けむりの谷）
 // だいほんは data/story-c7i.js
-import { T, TILE_INFO } from '../tiles.js?v=2c05a166649e';
-import { hash2 } from '../rng.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { parseRows16, wideTiles } from './past.js?v=2c05a166649e';
-import { NORTH_PLACES, NORTH_POS, NORTH_ARRIVE, LAKE3, northWeatherAt } from './north.js?v=2c05a166649e';
-import { VILLAGE7I_ROWS, VILLAGE7I_SPOTS, VILLAGE7I_ROOFS } from './c7i-village-rows.js?v=2c05a166649e';
+import { T, TILE_INFO } from '../tiles.js?v=b4a0d7e779b4';
+import { hash2 } from '../rng.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { parseRows16, wideTiles } from './past.js?v=b4a0d7e779b4';
+import { NORTH_PLACES, NORTH_POS, NORTH_ARRIVE, LAKE3, northWeatherAt } from './north.js?v=b4a0d7e779b4';
+import { VILLAGE7I_ROWS, VILLAGE7I_SPOTS, VILLAGE7I_ROOFS } from './c7i-village-rows.js?v=b4a0d7e779b4';
 import {
   C7I, ARRIVE7I, C7I_SNOW, PRESENT_SNOW, VILLAGE7I, CASTLE_WALL, CASTLE_DOOR, THORNS, WITCH_ZONE, WITCH_POS, LETTER7I, LETTER7I_SIDE,
-} from './c7i-flags.js?v=2c05a166649e';
-import { c7icArrive } from './c7i-castle.js?v=2c05a166649e';
+} from './c7i-flags.js?v=b4a0d7e779b4';
+import { c7icArrive } from './c7i-castle.js?v=b4a0d7e779b4';
 
 export const C7I_SNOW_NAME = '千年前のシロガネ地方';
 const VIL = NORTH_PLACES.dragon_village, KAN = NORTH_PLACES.kanatoko, YUN = NORTH_PLACES.yunoha;
@@ -199,7 +199,7 @@ function buildSnow(maps) {
   m.actions.push({ ...C7I_POS.altar, script: 'c7i_altar' }, { ...V(VILLAGE7I_SPOTS.well.x, VILLAGE7I_SPOTS.well.y), script: 'c7i_well' });
   for (const s of VILLAGE7I_SPOTS.statues) m.actions.push({ ...V(s.x, s.y), script: 'c7i_statue' });
   // かんばん
-  m.signs.push({ x: VILLAGE7I.x + 12, y: VILLAGE7I.y - 1, text: '木の札だ。\n「白雪の里　竜とともに、雪とともに」' });
+  m.signs.push({ x: VILLAGE7I.x + 12, y: VILLAGE7I.y - 1, text: '木の札だ。\n「白雪の里　竜と共に、雪と共に」' });
   m.signs.push({ x: 50, y: 36, text: '古い石の札だ。\n「↑ 氷の竜の城　竜の休む城。さわがしくするべからず」' });
   m.signs.push({ x: 62, y: 72, text: '木の札だ。\n「↑ 白雪の里」' });
   for (const s of m.signs) m.tiles[s.y * m.w + s.x] = T.SIGN;
@@ -210,7 +210,7 @@ function buildSnow(maps) {
   // 時をこえる手紙: うめる 所（千年前。たのまれた あと・うめる まで）
   for (const k of LETTER7I_SIDE) {
     const q = LETTER7I_SPOTS[k];
-    m.npcs.push(npc(`c7i_bury_${k}`, '手紙をうめる場所', [q.x, q.y], 'capsule_hole', `c7i_letter_bury_${k}`, { solid: false, show: { all: [LETTER7I.start(k)], not: [LETTER7I.bury(k)] } }));
+    m.npcs.push(npc(`c7i_bury_${k}`, '手紙を埋める場所', [q.x, q.y], 'capsule_hole', `c7i_letter_bury_${k}`, { solid: false, show: { all: [LETTER7I.start(k)], not: [LETTER7I.bury(k)] } }));
   }
   // 宝箱・手紙の 場所・人の 立つ マスは 歩ける ままに
   for (const c of [...m.chests, ...Object.values(LETTER7I_SPOTS), ...m.npcs.filter((n) => !n.big)]) {
@@ -231,7 +231,7 @@ function addPresent(maps) {
   // 時をこえる手紙: 見つける 所（今。千年前で うめた あと・見つける まで）
   for (const k of LETTER7I_SIDE) {
     const q = LETTER7I_SPOTS[k];
-    s.npcs.push(npc(`c7i_dig_${k}`, '時をこえる手紙', [q.x, q.y], 'capsule_spot', `c7i_letter_dig_${k}`, { solid: false, show: { all: [LETTER7I.bury(k)], not: [LETTER7I.found(k)] } }));
+    s.npcs.push(npc(`c7i_dig_${k}`, '時を越える手紙', [q.x, q.y], 'capsule_spot', `c7i_letter_dig_${k}`, { solid: false, show: { all: [LETTER7I.bury(k)], not: [LETTER7I.found(k)] } }));
   }
 }
 

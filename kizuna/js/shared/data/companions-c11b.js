@@ -20,14 +20,14 @@ export const FRIENDS_C11B = {
     growth: { hp: 1.05, mp: 0.5, str: 1.2, def: 1.0, agi: 1.25, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm11m_kg_trip'], [9, 'baikiruto'], [14, 'sukara'], [20, 'm11m_kg_hide']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ろじうらぼうし。仲間になると、かくれんぼで、ぜったいに見つからない場所を教えてくれる。',
+    note: 'ろじうらぼうし。仲間になると、かくれんぼで、絶対に見つからない場所を教えてくれる。',
   },
   c11b_cat: {
     rate: 1 / 14, mix: ['beast'], names: ['ツキミ', 'ヤネノスケ', 'ミカヅキ', 'ニャンムーン'],
     growth: { hp: 1.0, mp: 0.5, str: 1.25, def: 0.9, agi: 1.4, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm11m_ct_claw'], [9, 'baikiruto'], [14, 'sukara'], [20, 'm11m_ct_moon']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'やねのつきみネコ。仲間になると、真ん丸の月の夜に、いっしょに月を見てくれる。',
+    note: 'やねのつきみネコ。仲間になると、真ん丸の月の夜に、一緒に月を見てくれる。',
   },
   c11b_lamp: {
     rate: 1 / 13, mix: ['material'], names: ['ナフダ', 'ポッチ', 'ヒトモシ', 'ランプン'],
@@ -55,7 +55,7 @@ export const FRIENDS_C11B = {
     growth: { hp: 1.0, mp: 1.2, str: 0.8, def: 0.95, agi: 1.1, mag: 1.35, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm11m_cl_mist'], [9, 'hoimi'], [14, 'behoimi'], [20, 'm11m_cl_rain']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'わすれぐも。仲間になると、いやなことだけ、ふわっとわすれさせてくれる。',
+    note: 'わすれぐも。仲間になると、いやなことだけ、ふわっと忘れさせてくれる。',
   },
 };
 

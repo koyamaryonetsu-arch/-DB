@@ -1,9 +1,9 @@
 // 仲間の粉を 使う（メニューの 道具。world/services.js の useItem から よぶ）
 // 決まりは data/friend-powder.js。戦いの おわりで へらすのは world/battles.js
-import { ITEMS } from '../data/items.js?v=2c05a166649e';
-import { POWDER, powderLeft } from '../data/friend-powder.js?v=2c05a166649e';
-import { itemCount, removeItem } from '../stats.js?v=2c05a166649e';
-import { MAPS } from '../maps/index.js?v=2c05a166649e';
+import { ITEMS } from '../data/items.js?v=b4a0d7e779b4';
+import { POWDER, powderLeft } from '../data/friend-powder.js?v=b4a0d7e779b4';
+import { itemCount, removeItem } from '../stats.js?v=b4a0d7e779b4';
+import { MAPS } from '../maps/index.js?v=b4a0d7e779b4';
 
 export function usePowder(world, s, c, id, reply) {
   const it = ITEMS[id];
@@ -13,10 +13,10 @@ export function usePowder(world, s, c, id, reply) {
   // ひみつのダンジョンの 中では 魔物は 仲間に ならない（道具は へらない）
   if (MAPS[s.map]?.noBefriend) return reply(false, `ここでは魔物は仲間にならない。\n${it.name}は、秘密のダンジョンの外で使おう。`);
   const before = powderLeft(c);
-  if (before >= POWDER.max) return reply(false, `${it.name}の力は、もう十分にかかっている（のこり${before}回）。`);
+  if (before >= POWDER.max) return reply(false, `${it.name}の力は、もう十分にかかっている（残り${before}回）。`);
   removeItem(c, id, 1);
   c.befriendBoost = Math.min(POWDER.max, before + POWDER.battles);
   world.markDirty?.();
-  const add = before ? `\n（のこり${before}回→${c.befriendBoost}回にふえた）` : '';
+  const add = before ? `\n（残り${before}回→${c.befriendBoost}回に増えた）` : '';
   return reply(true, `${c.name}は${it.name}をふりかけた！\nこれから${POWDER.battles}回の戦いの間、魔物が仲間になりやすい（${POWDER.mult}倍）。${add}\n（ボスと秘密のダンジョンでは効かない）`);
 }

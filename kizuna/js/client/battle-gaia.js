@@ -4,7 +4,7 @@
 //   頭は 体が 生きている 間 青い たての しるし（守られている）。しっぽが 生きている 間は 体へ 土の つぶが ながれる（土はこび）。
 //   ねらう じゅんの ヒントは「ねらいめ」の わ だけ（はじめの バナーは 出さない。家族の 答え）。部位を たおすと 短い バナー
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音
-import { monsterCanvas } from './render/monsters.js?v=2c05a166649e';
+import { monsterCanvas } from './render/monsters.js?v=b4a0d7e779b4';
 
 const TAIL = 'gaia_tail', BODY = 'gaia_body', HEAD = 'gaia_eater';
 const ORDER = [TAIL, BODY, HEAD];
@@ -99,6 +99,6 @@ export function gaiaPresent(scene, ev, fx, anim, actor) {
   if (fx.type === 'telegraph' && CHARGE[actor?.species]) scene.fx.play(CHARGE[actor.species], at([fx.actor]));
   if (ev.gaiaPart) {
     g.audio.sfx('crit');
-    scene.banner(ev.gaiaPart.part === 'tail' ? 'しっぽをたおした！回復が止まった' : '体をたおした！守りがとけた', 'combo');
+    scene.banner(ev.gaiaPart.part === 'tail' ? 'しっぽを倒した！回復が止まった' : '体を倒した！守りがとけた', 'combo');
   }
 }

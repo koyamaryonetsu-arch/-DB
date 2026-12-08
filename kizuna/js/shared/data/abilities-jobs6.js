@@ -48,7 +48,7 @@ export const JOB6_ABILITIES = {
   rk_tights: {
     name: '赤い全身タイツ', kana: 'あかいぜんしんたいつ', kind: 'skill', job: 'rakuten_cardman', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['agi', 'def'], mult: 1.3, dur: 35 },
-    desc: '赤い全身タイツで気合いを入れる。自分の素早さと守備力が上がる。', cast: '{a}は赤い全身タイツをぴしっとのばした！', anim: 'buff',
+    desc: '赤い全身タイツで気合いを入れる。自分の素早さと守備力が上がる。', cast: '{a}は赤い全身タイツをぴしっと伸ばした！', anim: 'buff',
   },
   rk_dance: {
     name: 'カードマンダンス', kana: 'かーどまんだんす', kind: 'skill', job: 'rakuten_cardman', mp: 9, target: 'enemies',
@@ -58,7 +58,7 @@ export const JOB6_ABILITIES = {
   rakuten_cardman_sig: {
     name: '楽天カード！', kana: 'らくてんかーど', kind: 'skill', job: 'rakuten_cardman', mp: 16, target: 'enemies',
     effect: { type: 'phys', mult: 1.3, points: 0.6 },
-    desc: '大きな声でさけびながら、カードで敵全体を切りつける。ポイントバックで、当てた敵が持っているお金の一部がもらえる（たおさなくても）。', cast: '{a}「楽天カード！」', anim: 'rakuten_cardman_sig',
+    desc: '大きな声でさけびながら、カードで敵全体を切りつける。ポイントバックで、当てた敵が持っているお金の一部がもらえる（倒さなくても）。', cast: '{a}「楽天カード！」', anim: 'rakuten_cardman_sig',
   },
 
   // ───────────── きさつ隊（上級職。戦士＋武闘家） ─────────────
@@ -75,7 +75,7 @@ export const JOB6_ABILITIES = {
   ks_hyoutan: {
     name: 'ひょうたんふき', kana: 'ひょうたんふき', kind: 'skill', job: 'kisatsu', mp: 2, target: 'self', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [45, 60], thr: 25 }, { type: 'mpHeal', base: [3, 5] }] },
-    desc: '大きなひょうたんをふいて、呼吸をととのえる。自分のHPとMPが少し回復する。', cast: '{a}はひょうたんを力いっぱいふいた！パーン！', anim: 'heal1',
+    desc: '大きなひょうたんをふいて、呼吸を整える。自分のHPとMPが少し回復する。', cast: '{a}はひょうたんを力いっぱいふいた！パーン！', anim: 'heal1',
   },
   ks_uchishio: {
     name: '打ち潮', kana: 'うちしお', kind: 'skill', job: 'kisatsu', mp: 7, target: 'group',
@@ -97,7 +97,7 @@ export const JOB6_ABILITIES = {
   eb_shiranui: {
     name: '不知火', kana: 'しらぬい', kind: 'skill', job: 'enbashira', mp: 6, target: 'enemy',
     effect: { type: 'phys', mult: 2.2, element: 'fire' },
-    desc: '炎の呼吸の一の型。目にもとまらぬふみこみで、敵1体を炎の刀で切る。炎のダメージ。', cast: '{a}の炎の呼吸！不知火！', anim: 'fire2',
+    desc: '炎の呼吸の一の型。目にも止まらぬふみこみで、敵1体を炎の刀で切る。炎のダメージ。', cast: '{a}の炎の呼吸！不知火！', anim: 'fire2',
   },
   eb_umai: {
     name: 'うまい！', kana: 'うまい', kind: 'skill', job: 'enbashira', mp: 4, target: 'self', role: 'heal',
@@ -105,9 +105,9 @@ export const JOB6_ABILITIES = {
     desc: 'お弁当を食べて元気を取り戻す。自分のHPとMPが回復する。', cast: '{a}はお弁当を食べた！「うまい！うまい！うまい！」', anim: 'heal2',
   },
   eb_noboru: {
-    name: 'のぼり炎天', kana: 'のぼりえんてん', kind: 'skill', job: 'enbashira', mp: 10, target: 'enemy',
+    name: '昇り炎天', kana: 'のぼりえんてん', kind: 'skill', job: 'enbashira', mp: 10, target: 'enemy',
     effect: { type: 'phys', mult: 2.9, element: 'fire' },
-    desc: '炎の呼吸の二の型。下から上へ、敵1体を炎の刀で切り上げる。炎のダメージ。', cast: '{a}の炎の呼吸！のぼり炎天！', anim: 'fire3',
+    desc: '炎の呼吸の二の型。下から上へ、敵1体を炎の刀で切り上げる。炎のダメージ。', cast: '{a}の炎の呼吸！昇り炎天！', anim: 'fire3',
   },
   eb_uneri: {
     name: '盛炎のうねり', kana: 'せいえんのうねり', kind: 'skill', job: 'enbashira', mp: 16, target: 'enemies',
@@ -122,7 +122,7 @@ export const JOB6_ABILITIES = {
   eb_rengoku: {
     name: '九の型・れんごく', kana: 'くのかたれんごく', kind: 'skill', job: 'enbashira', mp: 26, target: 'enemy',
     effect: { type: 'phys', mult: 4.0, element: 'fire', ignoreDef: 0.25 },
-    desc: '炎の呼吸のおく義。すべてをかけた炎の一げきで、敵1体にとても大きなダメージ。炎のダメージ。', cast: '{a}の炎の呼吸、奥義！九の型・れんごく！', anim: 'fire_tornado',
+    desc: '炎の呼吸の奥義。全てをかけた炎の一撃で、敵1体にとても大きなダメージ。炎のダメージ。', cast: '{a}の炎の呼吸、奥義！九の型・れんごく！', anim: 'fire_tornado',
   },
 
   // ───────────── 日の呼吸の使い手（伝説の職業。炎柱＋ほかの 超級職 1つ） ─────────────
@@ -132,9 +132,9 @@ export const JOB6_ABILITIES = {
     desc: '体ごと前に回りながら、敵1体を真上から切る。炎のダメージ。', cast: '{a}のヒノカミ神楽！火車！', anim: 'fire3',
   },
   hn_sukitooru: {
-    name: 'すきとおる世界', kana: 'すきとおるせかい', kind: 'skill', job: 'hinokami', mp: 12, target: 'self', role: 'sup',
+    name: '透き通る世界', kana: 'すきとおるせかい', kind: 'skill', job: 'hinokami', mp: 12, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'agi'], mult: 1.5, dur: 45 }, { type: 'buff', stat: 'eva', add: 0.3, dur: 45 }] },
-    desc: '相手の体の中まですきとおって見える。自分の攻撃力と素早さがとても上がり、攻撃をかわしやすくなる。', cast: '{a}には、すべてがすきとおって見えた…', anim: 'charge',
+    desc: '相手の体の中まで透き通って見える。自分の攻撃力と素早さがとても上がり、攻撃をかわしやすくなる。', cast: '{a}には、全てが透き通って見えた…', anim: 'charge',
   },
   hn_hirin: {
     name: '飛輪陽炎', kana: 'ひりんかげろう', kind: 'skill', job: 'hinokami', mp: 18, target: 'enemies',
@@ -144,17 +144,17 @@ export const JOB6_ABILITIES = {
   hn_koukyou: {
     name: '烈日紅鏡', kana: 'れつじつこうきょう', kind: 'skill', job: 'hinokami', mp: 16, target: 'group',
     effect: { type: 'phys', mult: 2.1, element: 'fire' },
-    desc: '左右に2つの太陽をえがくように、同じ種類の敵を切る。炎のダメージ。', cast: '{a}のヒノカミ神楽！烈日紅鏡！', anim: 'slash_multi',
+    desc: '左右に2つの太陽を描くように、同じ種類の敵を切る。炎のダメージ。', cast: '{a}のヒノカミ神楽！烈日紅鏡！', anim: 'slash_multi',
   },
   hn_aza: {
     name: '日の出のあざ', kana: 'ひのでのあざ', kind: 'skill', job: 'hinokami', mp: 14, target: 'self', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [160, 190], thr: 60 }, { type: 'cure', statuses: STATUS_ALL }, { type: 'buff', stat: 'def', mult: 1.4, dur: 40 }] },
-    desc: 'ひたいに、日の出のようなあざがうかぶ。自分のHPを大きく回復して悪いじょうたいを治し、守備力も上がる。', cast: '{a}のひたいに、炎のようなあざが浮かび上がった！', anim: 'heal2',
+    desc: '額に、日の出のようなあざがうかぶ。自分のHPを大きく回復して悪いじょうたいを治し、守備力も上がる。', cast: '{a}の額に、炎のようなあざが浮かび上がった！', anim: 'heal2',
   },
   hinokami_sig: {
     name: 'ヒノカミ神楽', kana: 'ひのかみかぐら', kind: 'skill', job: 'hinokami', mp: 34, target: 'enemies',
     effect: { type: 'phys', mult: 0.8, hits: 8, random: true, element: 'fire' },
-    desc: '日の呼吸の12の型を、夜明けまでつなげておどる。敵にランダムで8回、炎の太刀をあびせる。炎のダメージ。', cast: '{a}は、日の神にささげるかぐらをおどり始めた…！', anim: 'hinokami_sig',
+    desc: '日の呼吸の12の型を、夜明けまでつなげておどる。敵にランダムで8回、炎の太刀を浴びせる。炎のダメージ。', cast: '{a}は、日の神にささげるかぐらをおどり始めた…！', anim: 'hinokami_sig',
   },
 
   // ───────────── スパイ（基本職） ─────────────
@@ -171,7 +171,7 @@ export const JOB6_ABILITIES = {
   spy_kimitsu: {
     name: '機密ぬすみ', kana: 'きみつぬすみ', kind: 'skill', job: 'spy', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.1, steal: 0.35 },
-    desc: '敵1体にすばやく近づいて一撃。持ち物をぬすむこともある。', cast: '{a}は、音もなく{t}に近づいた…', anim: 'slash_fast',
+    desc: '敵1体に素早く近づいて一撃。持ち物をぬすむこともある。', cast: '{a}は、音もなく{t}に近づいた…', anim: 'slash_fast',
   },
   spy_gas: {
     name: 'ペン型ねむりガス', kana: 'ぺんがたねむりがす', kind: 'skill', job: 'spy', mp: 4, target: 'group',
@@ -186,7 +186,7 @@ export const JOB6_ABILITIES = {
   spy_sig: {
     name: 'ミッション・コンプリート', kana: 'みっしょんこんぷりーと', kind: 'skill', job: 'spy', mp: 10, target: 'enemy',
     effect: { type: 'phys', mult: 2.3, ignoreDef: 0.25, critBonus: 0.15 },
-    desc: '秘密の任務をしあげる、決めの一撃。敵1体に大きなダメージ。会心が出やすく、守りが固い敵にも強い。', cast: '{a}「ミッション、コンプリート」', anim: 'spy_sig',
+    desc: '秘密の任務を仕上げる、決めの一撃。敵1体に大きなダメージ。会心が出やすく、守りが固い敵にも強い。', cast: '{a}「ミッション、コンプリート」', anim: 'spy_sig',
   },
 
   // ───────────── 殺し屋（上級職。スパイを きわめる） ─────────────
@@ -213,7 +213,7 @@ export const JOB6_ABILITIES = {
   assassin_sig: {
     name: '一撃必殺', kana: 'いちげきひっさつ', kind: 'skill', job: 'assassin', mp: 16, target: 'enemy',
     effect: { type: 'destroy', chance: 0.4, bossMult: 2.4, msg: '{t}は、音もなくたおれた…', failMsg: '{t}は、ぎりぎりでかわした！', bossMsg: '{t}には、急所が見つからない！' },
-    desc: 'ねらった相手はのがさない。敵1体を一撃でたおすことがある（たおしたことになる）。ボスとメタルにはきかず、かわりに大きなダメージ。', cast: '{a}「…ねらった相手は、のがさない」', anim: 'assassin_sig',
+    desc: 'ねらった相手はのがさない。敵1体を一撃で倒すことがある（倒したことになる）。ボスとメタルにはきかず、代わりに大きなダメージ。', cast: '{a}「…ねらった相手は、のがさない」', anim: 'assassin_sig',
   },
 
   // ───────────── 黒の組織（超級職。殺し屋を きわめる） ─────────────
@@ -235,7 +235,7 @@ export const JOB6_ABILITIES = {
   bo_kuruma: {
     name: '黒い車', kana: 'くろいくるま', kind: 'skill', job: 'black_org', mp: 16, target: 'enemies',
     effect: { type: 'phys', mult: 1.5 },
-    desc: '黒い車で、敵全体にのりこむ。', cast: '{a}の黒い車が、ものすごい速さでつっこんできた！', anim: 'tackle',
+    desc: '黒い車で、敵全体に乗り込む。', cast: '{a}の黒い車が、ものすごい速さでつっこんできた！', anim: 'tackle',
   },
   black_org_sig: {
     name: 'APTX4869', kana: 'えーぴーてぃーえっくすよんはちろくきゅう', kind: 'skill', job: 'black_org', mp: 18, target: 'enemy', role: 'sup',
@@ -243,19 +243,19 @@ export const JOB6_ABILITIES = {
       { type: 'debuff', stat: 'atk', mult: 0.65, dur: 40, chance: 0.85 },
       { type: 'debuff', stat: 'def', mult: 0.7, dur: 40, chance: 0.85 },
     ] },
-    desc: 'なぞの薬を、敵1体にのませる。体がちぢんで、攻撃力と守備力がとても下がる。', cast: '{a}は、なぞのカプセルを取り出した…', anim: 'black_org_sig',
+    desc: 'なぞの薬を、敵1体にのませる。体が縮んで、攻撃力と守備力がとても下がる。', cast: '{a}は、なぞのカプセルを取り出した…', anim: 'black_org_sig',
   },
   bo_meirei: {
     name: 'あの方の命令', kana: 'あのかたのめいれい', kind: 'skill', job: 'black_org', mp: 26, target: 'enemies',
     effect: { type: 'phys', mult: 1.75, element: 'dark' },
-    desc: '組織のボスの命令で、敵全体を闇にしずめる。闇のダメージ。', cast: '{a}「あの方の命令だ。…消えてもらう」', anim: 'dark1',
+    desc: '組織のボスの命令で、敵全体を闇に沈める。闇のダメージ。', cast: '{a}「あの方の命令だ。…消えてもらう」', anim: 'dark1',
   },
 
   // ───────────── 超能力者（上級職。魔法使い＋小学生） ─────────────
   ep_spoon: {
     name: 'スプーンまげ', kana: 'すぷーんまげ', kind: 'skill', job: 'esper', mp: 3, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [26, 34], thr: 25 }, { type: 'debuff', stat: 'atk', mult: 0.85, dur: 30, chance: 0.7 }] },
-    desc: '敵1体の武器を、スプーンのようにぐにゃりとまげる。ダメージをあたえて、攻撃力を下げる。', cast: '{a}は{t}の武器をじっと見つめた…まがった！', anim: 'debuff',
+    desc: '敵1体の武器を、スプーンのようにぐにゃりとまげる。ダメージを与えて、攻撃力を下げる。', cast: '{a}は{t}の武器をじっと見つめた…曲がった！', anim: 'debuff',
   },
   ep_nenriki: {
     name: '念力', kana: 'ねんりき', kind: 'skill', job: 'esper', mp: 5, target: 'enemy',
@@ -305,7 +305,7 @@ export const JOB6_ABILITIES = {
   tn_suiri: {
     name: 'みんなで推理', kana: 'みんなですいり', kind: 'skill', job: 'shonen_tantei', mp: 3, target: 'enemy',
     effect: { type: 'deduce', base: [20, 27], thr: 15 },
-    desc: 'みんなでアイデアを出し合う。敵1体の弱点を見抜いて、その属性で攻撃する（弱点がなければ、ふつうの攻撃）。', cast: '{a}「わかった！あいつの弱点は…」', anim: 'holy',
+    desc: 'みんなでアイデアを出し合う。敵1体の弱点を見抜いて、その属性で攻撃する（弱点がなければ、普通の攻撃）。', cast: '{a}「分かった！あいつの弱点は…」', anim: 'holy',
   },
   tn_jitensha: {
     name: '自転車アタック', kana: 'じてんしゃあたっく', kind: 'skill', job: 'shonen_tantei', mp: 5, target: 'enemies',
@@ -315,29 +315,29 @@ export const JOB6_ABILITIES = {
   shonen_tantei_sig: {
     name: '少年探偵団、出動！', kana: 'しょうねんたんていだんしゅつどう', kind: 'skill', job: 'shonen_tantei', mp: 10, target: 'enemies',
     effect: { type: 'phys', mult: 0.45, hits: 5, random: true },
-    desc: '団員みんなで、一斉にとびかかる。敵にランダムで5回攻撃する。', cast: '{a}「少年探偵団、出動！」', anim: 'shonen_tantei_sig',
+    desc: '団員みんなで、一斉に飛びかかる。敵にランダムで5回攻撃する。', cast: '{a}「少年探偵団、出動！」', anim: 'shonen_tantei_sig',
   },
 
   // ───────────── おしり探てい（上級職。少年探てい団を きわめる） ─────────────
   os_kunkun: {
     name: 'くんくん', kana: 'くんくん', kind: 'skill', job: 'oshiri_tantei', mp: 3, target: 'enemies', role: 'sup',
     effect: { type: 'scan' },
-    desc: '鼻をくんくんさせて、敵全体のにおいをかぐ。弱点と、効かない属性がすべてわかる（図鑑にものこる）。', cast: '{a}「くんくん…においますね」', anim: 'buff',
+    desc: '鼻をくんくんさせて、敵全体のにおいをかぐ。弱点と、効かない属性が全てわかる（図鑑にも残る）。', cast: '{a}「くんくん…においますね」', anim: 'buff',
   },
   os_pupu: {
     name: 'ププッ', kana: 'ぷぷっ', kind: 'skill', job: 'oshiri_tantei', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'buff', stat: 'mag', mult: 1.35, dur: 35 },
-    desc: '「ププッ」とわらって、頭をフル回転。自分の魔力（推理の力）が上がる。', cast: '{a}「ププッ。なるほど」', anim: 'buff',
+    desc: '「ププッ」と笑って、頭をフル回転。自分の魔力（推理の力）が上がる。', cast: '{a}「ププッ。なるほど」', anim: 'buff',
   },
   os_suiri: {
     name: 'おしり推理', kana: 'おしりすいり', kind: 'skill', job: 'oshiri_tantei', mp: 5, target: 'enemy',
     effect: { type: 'deduce', base: [48, 60], thr: 30 },
-    desc: 'するどい推理で、敵1体の弱点を見抜いて、その属性で攻撃する（弱点がなければ、ふつうの攻撃）。', cast: '{a}「推理はすでに、おわっています」', anim: 'holy',
+    desc: 'するどい推理で、敵1体の弱点を見抜いて、その属性で攻撃する（弱点がなければ、普通の攻撃）。', cast: '{a}「推理はすでに、終わっています」', anim: 'holy',
   },
   os_brown: {
     name: 'たのみましたよ', kana: 'たのみましたよ', kind: 'skill', job: 'oshiri_tantei', mp: 7, target: 'enemies',
     effect: { type: 'phys', mult: 0.95 },
-    desc: '助手の犬に、たのむ。犬が敵全体にとびかかる。', cast: '{a}「ブラウン、たのみましたよ」「ワン！」', anim: 'bite',
+    desc: '助手の犬に、たのむ。犬が敵全体に飛びかかる。', cast: '{a}「ブラウン、たのみましたよ」「ワン！」', anim: 'bite',
   },
   os_oyatsu: {
     name: 'おやつの時間', kana: 'おやつのじかん', kind: 'skill', job: 'oshiri_tantei', mp: 8, target: 'allies', role: 'heal', field: true,
@@ -350,14 +350,14 @@ export const JOB6_ABILITIES = {
       { type: 'magic', element: 'wind', base: [62, 76], thr: 45 },
       { type: 'status', status: 'confuse', chance: 0.4, turns: [2, 3] },
     ] },
-    desc: '丁寧にことわってから、大きなおならをする。敵全体に風のダメージ。くさくて、混乱することもある。', cast: '{a}「しつれい、こかせていただきます」ブッ！！', anim: 'oshiri_tantei_sig',
+    desc: '丁寧に断ってから、大きなおならをする。敵全体に風のダメージ。くさくて、混乱することもある。', cast: '{a}「しつれい、こかせていただきます」ブッ！！', anim: 'oshiri_tantei_sig',
   },
 
   // ───────────── 名探てい（上級職。おしり探ていを きわめる） ─────────────
   mt_fukiya: {
     name: 'ねむりの吹き矢', kana: 'ねむりのふきや', kind: 'skill', job: 'meitantei', mp: 4, target: 'enemy',
     effect: { type: 'status', status: 'sleep', chance: 0.7, turns: [2, 3] },
-    desc: '腕時計にかくした吹き矢で、敵1体をねむらせる。', cast: '{a}は腕時計のふたを開けた…プシュッ！', anim: 'sleep',
+    desc: '腕時計に隠した吹き矢で、敵1体をねむらせる。', cast: '{a}は腕時計のふたを開けた…プシュッ！', anim: 'sleep',
   },
   mt_kick: {
     name: 'キック力増強シューズ', kana: 'きっくりょくぞうきょうしゅーず', kind: 'skill', job: 'meitantei', mp: 6, target: 'enemy',
@@ -385,9 +385,9 @@ export const JOB6_ABILITIES = {
     desc: '敵1体をびしっと指さす。真実を見抜く光で、光のダメージ。ぎくっとして守備力が下がり、動きが止まることもある（止まるのはボスには効きにくい）。魔力が高いほど強い。', cast: '{a}「犯人は…あなたです！」', anim: 'debuff',
   },
   meitantei_sig: {
-    name: '真実はいつもひとつ', kana: 'しんじつはいつもひとつ', kind: 'skill', job: 'meitantei', mp: 20, target: 'enemies',
+    name: '真実はいつも一つ', kana: 'しんじつはいつもひとつ', kind: 'skill', job: 'meitantei', mp: 20, target: 'enemies',
     effect: { type: 'deduce', base: [95, 115], thr: 65 },
-    desc: '見た目は子ども、頭脳は大人。敵全体それぞれの弱点を見ぬいて、その属性で攻撃する（弱点がなければ、ふつうの攻撃）。', cast: '{a}「真実は、いつもひとつ！」', anim: 'meitantei_sig',
+    desc: '見た目は子ども、頭脳は大人。敵全体それぞれの弱点を見抜いて、その属性で攻撃する（弱点がなければ、普通の攻撃）。', cast: '{a}「真実は、いつも一つ！」', anim: 'meitantei_sig',
   },
 
   // ───────────── クリエイター（上級職。アルバイト＋僧侶。薬局で 働く人） ─────────────
@@ -399,7 +399,7 @@ export const JOB6_ABILITIES = {
   ct_kusuri: {
     name: 'お薬出しておきますね', kana: 'おくすりだしておきますね', kind: 'skill', job: 'creator', mp: 5, target: 'ally', role: 'heal', field: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [62, 78], thr: 30 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: '仲間1人にぴったりのお薬をわたす。HPを回復して、悪いじょうたいも治す。', cast: '{a}「{t}さん、お薬出しておきますね」', anim: 'heal1',
+    desc: '仲間1人にぴったりのお薬を渡す。HPを回復して、悪いじょうたいも治す。', cast: '{a}「{t}さん、お薬出しておきますね」', anim: 'heal1',
   },
   ct_point: {
     name: 'ポイント2倍デー', kana: 'ぽいんとにばいでー', kind: 'skill', job: 'creator', mp: 2, target: 'allies', role: 'heal',
@@ -461,7 +461,7 @@ export const JOB6_ABILITIES = {
   nr_tackle: {
     name: 'ロボットタックル', kana: 'ろぼっとたっくる', kind: 'skill', job: 'neko_robot', mp: 5, target: 'enemies',
     effect: { type: 'phys', mult: 0.8 },
-    desc: 'まるい体で、敵全体に体当たりする。', cast: '{a}はころころと転がっていった！', anim: 'tackle',
+    desc: '丸い体で、敵全体に体当たりする。', cast: '{a}はころころと転がっていった！', anim: 'tackle',
   },
   neko_robot_sig: {
     name: 'ネコ型ロボット・フルパワー', kana: 'ねこがたろぼっとふるぱわー', kind: 'skill', job: 'neko_robot', mp: 10, target: 'enemies',
@@ -493,14 +493,14 @@ export const JOB6_ABILITIES = {
   mimi_robot_sig: {
     name: 'ネズミこわい！', kana: 'ねずみこわい', kind: 'skill', job: 'mimi_robot', mp: 14, target: 'enemies',
     effect: { type: 'phys', mult: 0.7, hits: 5, random: true },
-    desc: 'ネズミを見て大パニック！むちゃくちゃにあばれて、敵にランダムで5回ぶつかる。', cast: '{a}「ネ、ネ、ネズミー！！」', anim: 'mimi_robot_sig',
+    desc: 'ネズミを見て大パニック！むちゃくちゃに暴れて、敵にランダムで5回ぶつかる。', cast: '{a}「ネ、ネ、ネズミー！！」', anim: 'mimi_robot_sig',
   },
 
   // ───────────── ドラえもん（超級職。耳無しネコ型ロボットを きわめる） ─────────────
   dr_kuuki: {
     name: '空気泡', kana: 'くうきほう', kind: 'skill', job: 'doraemon', mp: 8, target: 'enemy',
     effect: { type: 'phys', mult: 2.4, element: 'blast' },
-    desc: 'うでにはめた空気泡で、敵1体をうつ。爆発のダメージ。', cast: '{a}「ドカン！」', anim: 'blast1',
+    desc: '腕にはめた空気泡で、敵1体をうつ。爆発のダメージ。', cast: '{a}「ドカン！」', anim: 'blast1',
   },
   dr_takecopter: {
     name: 'タケコプター', kana: 'たけこぷたー', kind: 'skill', job: 'doraemon', mp: 10, target: 'allies', role: 'sup',
@@ -515,7 +515,7 @@ export const JOB6_ABILITIES = {
   dr_furoshiki: {
     name: 'タイムふろしき', kana: 'たいむふろしき', kind: 'skill', job: 'doraemon', mp: 18, target: 'deadAlly', role: 'heal', field: true,
     effect: { type: 'revive', hpRatio: 0.5 },
-    desc: 'つつんだ物の時間をもどすふろしき。たおれた仲間1人を、たおれる前にもどす（HPは半分）。', cast: '{a}「タイムふろしき！」{t}をそっとつつんだ…', anim: 'revive',
+    desc: '包んだ物の時間をもどすふろしき。倒れた仲間1人を、倒れる前にもどす（HPは半分）。', cast: '{a}「タイムふろしき！」{t}をそっとつつんだ…', anim: 'revive',
   },
   doraemon_sig: {
     name: 'ひみつ道具', kana: 'ひみつどうぐ', kind: 'skill', job: 'doraemon', mp: 14, target: 'self', autoRandom: true,
@@ -523,9 +523,9 @@ export const JOB6_ABILITIES = {
     desc: '4次元ポケットから、ひみつ道具を出す。どの道具が出るかは運しだい（敵を止める・みんなを強くする・回復・空気泡連発）。', cast: '{a}は、4次元ポケットに手を入れた…', anim: 'doraemon_sig',
   },
   dr_h_korobashi: {
-    name: 'ころばし屋', kana: 'ころばしや', kind: 'skill', job: 'doraemon', mp: 0, target: 'enemies', hidden: true,
+    name: '転ばし屋', kana: 'ころばしや', kind: 'skill', job: 'doraemon', mp: 0, target: 'enemies', hidden: true,
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.8 }, { type: 'atbSet', sub: 40, chance: 0.6, msg: '{t}は、すってんころりん！', failMsg: '{t}は、ころばなかった。' }] },
-    desc: '敵全体をころばせる。', cast: 'ころばし屋！小さな人形が、敵を次々にころばせた！', anim: 'kick',
+    desc: '敵全体をころばせる。', cast: '転ばし屋！小さな人形が、敵を次々に転ばせた！', anim: 'kick',
   },
   dr_h_moshimo: {
     name: 'もしもボックス', kana: 'もしもぼっくす', kind: 'skill', job: 'doraemon', mp: 0, target: 'allies', hidden: true,
@@ -546,7 +546,7 @@ export const JOB6_ABILITIES = {
     name: '地球破壊爆弾', kana: 'ちきゅうはかいばくだん', kind: 'skill', job: 'doraemon', mp: 28, target: 'enemies', role: 'dmg',
     effect: { type: 'multi', parts: [
       { type: 'magic', element: 'blast', base: [175, 205], thr: 85 },
-      { type: 'hurt', target: 'allies', base: [10, 20], msg: '{t}も、爆風にふきとばされた…' },
+      { type: 'hurt', target: 'allies', base: [10, 20], msg: '{t}も、爆風に吹き飛ばされた…' },
     ] },
     desc: 'あわてて出したのは、とんでもない道具！敵全体に大きな爆発のダメージ。仲間も少しダメージを受ける（HPは1より下がらない）。', cast: '{a}「わあああ！どうしよう、どうしよう！」', anim: 'blast2',
   },
@@ -555,7 +555,7 @@ export const JOB6_ABILITIES = {
   kp_tsuppari: {
     name: 'つっぱり', kana: 'つっぱり', kind: 'skill', job: 'kappa', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 0.6, hits: 3 },
-    desc: 'すもうのつっぱりで、敵1体を3回つく。', cast: '{a}「どすこい！どすこい！どすこーい！」', anim: 'punch_multi',
+    desc: '相撲のつっぱりで、敵1体を3回つく。', cast: '{a}「どすこい！どすこい！どすこーい！」', anim: 'punch_multi',
   },
   kp_kyuuri: {
     name: 'キュウリをかじる', kana: 'きゅうりをかじる', kind: 'skill', job: 'kappa', mp: 2, target: 'self', role: 'heal',
@@ -570,7 +570,7 @@ export const JOB6_ABILITIES = {
   kp_osara: {
     name: 'お皿をぬらす', kana: 'おさらをぬらす', kind: 'skill', job: 'kappa', mp: 3, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def'], mult: 1.2, dur: 30 },
-    desc: '頭のお皿を水でぬらして、元気をとりもどす。自分の攻撃力と守備力が上がる。', cast: '{a}は頭のお皿に水をかけた！ピカピカ！', anim: 'buff',
+    desc: '頭のお皿を水でぬらして、元気を取り戻す。自分の攻撃力と守備力が上がる。', cast: '{a}は頭のお皿に水をかけた！ピカピカ！', anim: 'buff',
   },
   kp_sumou: {
     name: 'カッパずもう', kana: 'かっぱずもう', kind: 'skill', job: 'kappa', mp: 5, target: 'enemy', role: 'dmg',
@@ -602,7 +602,7 @@ export const JOB6_ABILITIES = {
   hkp_pakkan: {
     name: 'パッカーン', kana: 'ぱっかーん', kind: 'skill', job: 'hanakappa', mp: 7, target: 'enemies',
     effect: { type: 'phys', mult: 0.95 },
-    desc: '頭の花をパッカーンとひらいて、敵全体をはじきとばす。', cast: '{a}「パッカーン！」', anim: 'blast1',
+    desc: '頭の花をパッカーンと開いて、敵全体をはじきとばす。', cast: '{a}「パッカーン！」', anim: 'blast1',
   },
   hkp_gattsu: {
     name: 'ガッツの花', kana: 'がっつのはな', kind: 'skill', job: 'hanakappa', mp: 9, target: 'allies', role: 'sup',
@@ -610,14 +610,14 @@ export const JOB6_ABILITIES = {
     desc: '元気が出る花をさかせる。仲間全員の攻撃力が上がる。', cast: '{a}の頭に、ガッツの花がさいた！', anim: 'buff',
   },
   hanakappa_sig: {
-    name: 'あたまの花、さけ！', kana: 'あたまのはなさけ', kind: 'skill', job: 'hanakappa', mp: 14, target: 'self', autoRandom: true,
+    name: '頭の花、さけ！', kana: 'あたまのはなさけ', kind: 'skill', job: 'hanakappa', mp: 14, target: 'self', autoRandom: true,
     effect: { type: 'random', options: ['hkp_s_himawari', 'hkp_s_tougarashi', 'hkp_s_sakura'] },
     desc: '何かを食べて、頭に花をさかせる。何の花がさくかは運しだい（ひまわりの光・トウガラシの炎・さくらの回復）。', cast: '{a}はお弁当をパクッと食べた…頭の花が、ふるえている！', anim: 'hanakappa_sig',
   },
   hkp_s_himawari: {
     name: 'ひまわりビーム', kana: 'ひまわりびーむ', kind: 'skill', job: 'hanakappa', mp: 0, target: 'enemies', hidden: true,
     effect: { type: 'magic', element: 'light', base: [72, 88], thr: 50 },
-    desc: '敵全体に光のダメージ。', cast: '頭に、ひまわりがさいた！まぶしい光が敵をつつむ！', anim: 'holy',
+    desc: '敵全体に光のダメージ。', cast: '頭に、ひまわりがさいた！まぶしい光が敵を包む！', anim: 'holy',
   },
   hkp_s_tougarashi: {
     name: 'トウガラシファイヤー', kana: 'とうがらしふぁいやー', kind: 'skill', job: 'hanakappa', mp: 0, target: 'enemies', hidden: true,
@@ -627,7 +627,7 @@ export const JOB6_ABILITIES = {
   hkp_s_sakura: {
     name: 'さくらふぶき', kana: 'さくらふぶき', kind: 'skill', job: 'hanakappa', mp: 0, target: 'allies', hidden: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [60, 76], thr: 40 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: '仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '頭に、さくらがさいた！花びらがみんなをやさしくつつむ…', anim: 'heal_ring',
+    desc: '仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '頭に、さくらがさいた！花びらがみんなを優しくつつむ…', anim: 'heal_ring',
   },
 
   // ───────────── はなかっぱ（筋肉ニンニク）（超級職。はなかっぱを きわめる） ─────────────
@@ -654,10 +654,10 @@ export const JOB6_ABILITIES = {
   kn_protein: {
     name: 'プロテイン', kana: 'ぷろていん', kind: 'skill', job: 'kinniku_kappa', mp: 6, target: 'self', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [130, 160], thr: 40 }, { type: 'mpHeal', base: [5, 8] }] },
-    desc: 'プロテインを一気に飲む。自分のHPとMPが回復する。', cast: '{a}はプロテインを一気に飲んだ！「筋肉がよろこんでる！」', anim: 'heal2',
+    desc: 'プロテインを一気に飲む。自分のHPとMPが回復する。', cast: '{a}はプロテインを一気に飲んだ！「筋肉が喜んでる！」', anim: 'heal2',
   },
   kinniku_kappa_sig: {
-    name: 'マッスルあたまの花', kana: 'まっするあたまのはな', kind: 'skill', job: 'kinniku_kappa', mp: 26, target: 'enemy',
+    name: 'マッスル頭の花', kana: 'まっするあたまのはな', kind: 'skill', job: 'kinniku_kappa', mp: 26, target: 'enemy',
     effect: { type: 'phys', mult: 4.0, ignoreDef: 0.3 },
     desc: '頭にニンニクの花がさき、全身の筋肉がかがやく。敵1体にとても大きなダメージ。守りが固い敵にも強い。', cast: '{a}の頭に、ニンニクの花がさいた！マッスル！！', anim: 'kinniku_kappa_sig',
   },
@@ -681,7 +681,7 @@ export const JOB6_ABILITIES = {
   kh_sennin: {
     name: '仙人モード', kana: 'せんにんもーど', kind: 'skill', job: 'konoha', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.35, dur: 40 },
-    desc: '自然の力を体に取りこむ。自分の攻撃力・守備力・素早さが上がる。', cast: '{a}の目のまわりに、模様がうかんだ…', anim: 'charge',
+    desc: '自然の力を体に取りこむ。自分の攻撃力・守備力・素早さが上がる。', cast: '{a}の目の周りに、模様がうかんだ…', anim: 'charge',
   },
   kh_senpuu: {
     name: '木の葉旋風', kana: 'このはせんぷう', kind: 'skill', job: 'konoha', mp: 15, target: 'enemies',
@@ -703,7 +703,7 @@ export const JOB6_ABILITIES = {
   hg_kitsune: {
     name: 'きつねの衣', kana: 'きつねのころも', kind: 'skill', job: 'hokage', mp: 16, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.5, dur: 45 }, { type: 'heal', base: [140, 170], thr: 60 }] },
-    desc: '体の中のきつねと力を合わせ、金色の衣をまとう。自分の攻撃力・守備力・素早さがとても上がり、HPも回復する。', cast: '{a}の体が、金色の炎につつまれた！', anim: 'charge',
+    desc: '体の中のきつねと力を合わせ、金色の衣をまとう。自分の攻撃力・守備力・素早さがとても上がり、HPも回復する。', cast: '{a}の体が、金色の炎に包まれた！', anim: 'charge',
   },
   hg_mamori: {
     name: '火影の守り', kana: 'ほかげのまもり', kind: 'skill', job: 'hokage', mp: 18, target: 'allies', role: 'sup',
@@ -713,7 +713,7 @@ export const JOB6_ABILITIES = {
   hg_bijuu: {
     name: 'びじゅう玉', kana: 'びじゅうだま', kind: 'skill', job: 'hokage', mp: 30, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [230, 270], thr: 90 },
-    desc: 'きつねの力を集めた黒い玉で、敵全体をふきとばす。爆発のダメージ。', cast: '{a}の前に、大きな黒い玉が生まれた…！', anim: 'blast2',
+    desc: 'きつねの力を集めた黒い玉で、敵全体を吹き飛ばす。爆発のダメージ。', cast: '{a}の前に、大きな黒い玉が生まれた…！', anim: 'blast2',
   },
   hg_ishi: {
     name: '火の意志', kana: 'ひのいし', kind: 'skill', job: 'hokage', mp: 20, target: 'allies', role: 'sup',
@@ -723,6 +723,6 @@ export const JOB6_ABILITIES = {
   hokage_sig: {
     name: '多重影分身の術', kana: 'たじゅうかげぶんしんのじゅつ', kind: 'skill', job: 'hokage', mp: 36, target: 'enemies',
     effect: { type: 'phys', mult: 0.6, hits: 11, random: true },
-    desc: '何百人もの影分身を出して、一斉にかかる。敵にランダムで11回攻撃する。', cast: '{a}「多重影分身の術！」あたりが分身でうめつくされた！', anim: 'hokage_sig',
+    desc: '何百人もの影分身を出して、一斉にかかる。敵にランダムで11回攻撃する。', cast: '{a}「多重影分身の術！」辺りが分身で埋めつくされた！', anim: 'hokage_sig',
   },
 };

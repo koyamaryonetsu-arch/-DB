@@ -41,17 +41,17 @@ const TREASURE = {
   c8rt_moon_pendant: { ...C(), ...TK, name: '月の翼のペンダント', bonus: { mag: 19, heal: 19, agi: 12, hp: 42 }, resist: { light: 0.85, dark: 0.85 }, desc: '月の鏡のかけらがうかぶペンダント。だれでも装備でき、魔力と回復の力が上がる。' },
   c8rt_moon_helm: { ...H(true, 4, K.moon_2), ...TK, name: '月影のかぶと', bonus: { hp: 38, str: 7 }, resist: { light: 0.85, dark: 0.85 }, desc: '鏡のように光る、銀色のかぶと。光と闇に少し強い。' },
   // 青火のつばさ（見えない 道）
-  c8rt_fire_boomerang: { ...W('boomerang', 4, 1.98), ...TK, name: '青火のブーメラン', bonus: { agi: 15, str: 10 }, resist: { fire: 0.85 }, desc: '青い火のようにゆらめくブーメラン。投げると、見えない道もてらす。炎に少し強い。' },
+  c8rt_fire_boomerang: { ...W('boomerang', 4, 1.98), ...TK, name: '青火のブーメラン', bonus: { agi: 15, str: 10 }, resist: { fire: 0.85 }, desc: '青い火のようにゆらめくブーメラン。投げると、見えない道も照らす。炎に少し強い。' },
   c8rt_fire_gi: { ...A('gi', 4, K.fire_2), ...TK, name: '青火の道着', bonus: { str: 17, agi: 16, hp: 40 }, resist: { fire: 0.85, dark: 0.85 }, desc: '青い火の模様の道着。力と素早さが上がる。炎と闇に少し強い。' },
   // くろがねのつばさ（しかけと 残がい）
-  c8rt_iron_shield: { ...S(4, K.iron_1), ...TK, name: '星のくろがねのたて', bonus: { hp: 44 }, resist: { light: 0.8, fire: 0.85 }, desc: 'くろがねに、星の模様をきざんだたて。光に強く、炎に少し強い。' },
+  c8rt_iron_shield: { ...S(4, K.iron_1), ...TK, name: '星のくろがねのたて', bonus: { hp: 44 }, resist: { light: 0.8, fire: 0.85 }, desc: 'くろがねに、星の模様を刻んだたて。光に強く、炎に少し強い。' },
   c8rt_star_robe: { ...A('robe', 4, K.iron_2), ...TK, name: '星読みの時のローブ', bonus: { mag: 25, heal: 16 }, resist: { light: 0.85, dark: 0.8 }, desc: '星の地図がぬいこまれたローブ。闇に強く、光に少し強い。' },
   // 氷のつばさ（すべる 氷）
-  c8rt_ice_spear: { ...W('spear', 4, K.ice_1), ...TK, name: '氷の翼のやり', bonus: { str: 18, agi: 10 }, resist: { ice: 0.85 }, desc: 'とけない氷でできた、すきとおったやり。氷に少し強い。' },
+  c8rt_ice_spear: { ...W('spear', 4, K.ice_1), ...TK, name: '氷の翼のやり', bonus: { str: 18, agi: 10 }, resist: { ice: 0.85 }, desc: 'とけない氷でできた、透き通ったやり。氷に少し強い。' },
   c8rt_ice_mail: { ...A('heavy', 4, K.ice_2), ...TK, name: '氷の翼のよろい', bonus: { hp: 44, agi: -2 }, resist: { ice: 0.85, light: 0.85 }, desc: '氷の翼の、白くかがやくよろい。氷と光に少し強い。' },
   // 最後の 回廊
   c8rt_last_hat: { ...H(false, 4, K.last_1), ...TK, name: '時のろうかのぼうし', bonus: { hp: 46, mag: 12, heal: 10 }, resist: { dark: 0.8, light: 0.85 }, desc: '小さな時計のついた、とんがりぼうし。闇に強く、光に少し強い。' },
-  c8rt_sand_staff: { ...W('staff', 4, 2.0), ...TK, name: '時のすなのつえ', bonus: { mag: 41, heal: 35 }, mpRegen: 1, resist: { dark: 0.85 }, desc: '先に、小さなすなどけいがついたつえ。魔力と回復の力が上がる。行動するたびにMPが1もどる。' },
+  c8rt_sand_staff: { ...W('staff', 4, 2.0), ...TK, name: '時の砂のつえ', bonus: { mag: 41, heal: 35 }, mpRegen: 1, resist: { dark: 0.85 }, desc: '先に、小さなすなどけいがついたつえ。魔力と回復の力が上がる。行動するたびにMPが1もどる。' },
   c8rt_last_sword: { ...W('sword', 4, 2.0), ...TK, name: '時のろうかの剣', bonus: { str: 20, agi: 10 }, resist: { dark: 0.85 }, desc: '千年前と今の、2つの時代の光をあわせた剣。闇に少し強い。' },
 };
 
@@ -61,7 +61,7 @@ const BOSS = {
   // 時の門番フリーゾン: 1人 1つの アクセサリー（drops.boss）と、門番のしっぽのムチ（drops.rare の 1回に 1回。今までで いちばん 強い ムチ）
   c8g_gate_charm: {
     ...C(3), ...PB, boss: 'c8_gatekeeper', unique: true, name: '時の門番のゆびわ', bonus: { hp: 120, str: 34, def: 31, mag: 34, agi: 30, heal: 25 }, resist: { light: 0.7, dark: 0.85 },
-    desc: 'フリーゾンが落としていった、時の門のかぎのゆびわ。だれでも装備でき、すべての力が大きく上がる。光に強い。',
+    desc: 'フリーゾンが落としていった、時の門のかぎのゆびわ。だれでも装備でき、全ての力が大きく上がる。光に強い。',
   },
   c8g_gate_whip: {
     ...W('whip', 5, 1.93), ...PB, boss: 'c8_gatekeeper', name: '門番のしっぽのムチ', bonus: { str: 18, agi: 16 }, crit: 0.03, resist: { light: 0.85 },
@@ -70,7 +70,7 @@ const BOSS = {
   // ソリトゥス: 1人 1つの アクセサリー（第2部の さいごの お守り）と、星のなみだの剣（今までで いちばん 強い 剣）
   c8s_promise_crest: {
     ...C(3), ...PB, boss: 'c8_solitus', unique: true, name: '千年の約束の紋章', bonus: { hp: 126, str: 35, def: 32, mag: 35, agi: 31, heal: 27 }, resist: { dark: 0.7, light: 0.85 },
-    desc: '千年前と今の、みんなの紋章がかさなった、小さなかざり。だれでも装備でき、すべての力が大きく上がる。闇に強い。',
+    desc: '千年前と今の、みんなの紋章が重なった、小さなかざり。だれでも装備でき、全ての力が大きく上がる。闇に強い。',
   },
   c8s_star_sword: {
     ...W('sword', 5, 1.98), ...PB, boss: 'c8_solitus', name: '星のなみだの剣', bonus: { str: 22, agi: 12 }, crit: 0.03, resist: { dark: 0.8 },

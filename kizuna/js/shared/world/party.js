@@ -5,16 +5,16 @@
 //   c.partyKeys  … いま いっしょに ぼうけんしている なかま（じゅんばん）。'fam:ID' は 家族の キャラ
 //   c.guests     … ものがたりで いっしょに いる ゲスト（ルカ など）
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
-import { cmdOffList } from '../cmd-off.js?v=2c05a166649e';
-import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=2c05a166649e';
-import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=2c05a166649e';
-import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=2c05a166649e';
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
-import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=2c05a166649e';
-import { SLOTS, ITEMS } from '../data/items.js?v=2c05a166649e';
-import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=2c05a166649e';
-import { wagonState, wagonTavernInfo } from './wagon.js?v=2c05a166649e';
-import { difficultyOf } from '../data/difficulty.js?v=2c05a166649e';
+import { cmdOffList } from '../cmd-off.js?v=b4a0d7e779b4';
+import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=b4a0d7e779b4';
+import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=b4a0d7e779b4';
+import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
+import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=b4a0d7e779b4';
+import { SLOTS, ITEMS } from '../data/items.js?v=b4a0d7e779b4';
+import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=b4a0d7e779b4';
+import { wagonState, wagonTavernInfo } from './wagon.js?v=b4a0d7e779b4';
+import { difficultyOf } from '../data/difficulty.js?v=b4a0d7e779b4';
 
 // パーティーに 入れる 人（家族の プレイヤー）は 5人まで。いっしょに フィールドを 歩いて、いっしょに 戦う
 export const PARTY_MAX = 5;
@@ -588,7 +588,7 @@ export function selfPosOf(world, p) {
 export function setPartyOrder(world, s, order) {
   const c = ensureCompanions(s.char);
   const p = partyOf(world, s);
-  if (p && p.leader !== s.id) return { ok: false, reason: 'ならびはリーダーが決めます' };
+  if (p && p.leader !== s.id) return { ok: false, reason: '並びはリーダーが決めます' };
   if (!Array.isArray(order) || !order.includes('self')) return { ok: false, reason: '' };
   const keys = order.filter((k) => k !== 'self' && c.partyKeys.includes(k));
   if (new Set(keys).size !== keys.length) return { ok: false, reason: '' };

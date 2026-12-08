@@ -14,11 +14,11 @@
 import {
   C11C, C11C_ACT0, C11C_MAP, C11C_BATTLE, C11C_BOSS_MON, C11C_TRACKS, C11C_MECHA_NAME, C11C_ACE_NAME, C11C_ACE_SHORT,
   C11C_ALGOL_NAME, C11C_ALGOL_SPRITE, C11C_TRIO, C11C_TRIO_SPRITES, C11C_BACK, C11C_FRONT,
-} from '../maps/c11c-flags.js?v=2c05a166649e';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=2c05a166649e';
-import { HALL_POS11C, REST_POS11C, DOOR_POS11C, CITY_POS11C } from '../maps/c11c-rows.js?v=2c05a166649e';
-import { MONSTERS } from './monsters.js?v=2c05a166649e';
-import { mergeBossHints } from './boss-hints.js?v=2c05a166649e';
+} from '../maps/c11c-flags.js?v=b4a0d7e779b4';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=b4a0d7e779b4';
+import { HALL_POS11C, REST_POS11C, DOOR_POS11C, CITY_POS11C } from '../maps/c11c-rows.js?v=b4a0d7e779b4';
+import { MONSTERS } from './monsters.js?v=b4a0d7e779b4';
+import { mergeBossHints } from './boss-hints.js?v=b4a0d7e779b4';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -35,11 +35,11 @@ const D = DOOR_POS11C;
 
 // ───── 目標の 文（ネタバレしない。場所と しくみだけ）─────
 export const C11C_OBJ = {
-  start: 'ルーラで月の都へ。広場の北（上）の、名前の塔の前へ行こう（かげの少年が、待っている）',
+  start: 'ルーラで月の都へ。広場の北（上）の、名前の塔の前へ行こう（影の少年が、待っている）',
   mecha: '名前の塔の前で、3人組のメカを、止めよう',
   talk: '名前の塔の前で、アルゴルと、話そう',
-  hall: '月の都のうらの町の、南東（右下）のおくの古い戸から、はかりの回廊へ',
-  bridge: '回廊の2階。スピカの光の橋を、わたろう',
+  hall: '月の都のうらの町の、南東（右下）の奥の古い戸から、はかりの回廊へ',
+  bridge: '回廊の2階。スピカの光の橋を、渡ろう',
   rest: '回廊の、一休みの部屋で、休もう',
   card: '回廊の3階。見張りのカードに、気をつけて',
   ace: `王宮の大とびらの前で、${ACES}に、勝とう`,
@@ -102,7 +102,7 @@ function joinSteps() {
     ...trioIn('trio_j', [[tx - 1.2, ty + 4.4], [tx + 0.5, ty + 4.8], [tx + 2.2, ty + 4.4]], 'down'),
     ['guestHide', true],
     ['actor', 'spica_j', { sprite: 'c9a_spica', x: tx + 1.5, y: ty + 1.6, dir: 'up' }],
-    ...N('3人組は、目を、回して、のびている。'),
+    ...N('3人組は、目を、回して、伸びている。'),
     ...S(KI, 'う、うう…。\nアルゴルさま…ぶじで…。'),
     ...S(AL, '…ばか。'),
     ['wait', 700],
@@ -113,12 +113,12 @@ function joinSteps() {
     ...S(AL, '……。'),
     ['wait', 600],
     ...N(`${SP}が、そっと、手を、さしだした。`),
-    ...S(SP, '…いっしょに、行こう。'),
+    ...S(SP, '…一緒に、行こう。'),
     ['wait', 900],
     ...S(AL, '…かんちがい、するな。\n道を、教えるだけだ。'),
     ['bgm', C11C_TRACKS.join],
     ['sfx', 'join'],
-    ...N(`${AL}が、いっしょに、来ることになった！`),
+    ...N(`${AL}が、一緒に、来ることになった！`),
     ['flag', C11C.join], ['sync'],
     ...S(KI, 'しかたないわね…。\nあたしたちは、うらの町で、留守番してるわ。'),
     ...S(BO, 'アルゴルさま、おべんとう、作っときまっせ！'),
@@ -141,7 +141,7 @@ function startScene(title) {
   return [
     ['bgm', null],
     ['look', tx + 0.5, ty + 1],
-    ...N('名前の塔の前。\n…屋根の上で、小さな、かげが、ゆれた。'),
+    ...N('名前の塔の前。\n…屋根の上で、小さな、影が、ゆれた。'),
     ['actor', 'algol_0', { sprite: ALS, x: R.x + 0.5, y: R.y + 0.5, dir: 'down' }],
     ['wait', 500],
     ['move', 'algol_0', [[tx + 0.5, ty + 0.6]]],
@@ -166,7 +166,7 @@ function startScene(title) {
 
 // ───── うらの 町の アルゴル・3人組 ─────
 const algolTalk = (x) => {
-  if (!x.flag(C11C.h1)) return S(AL, '…この戸の、おくだ。\nかげの台に、ぼくを、立たせろ。');
+  if (!x.flag(C11C.h1)) return S(AL, '…この戸の、おくだ。\n影の台に、ぼくを、立たせろ。');
   if (!x.flag(C11C.h3)) return S(AL, '…回廊の、先へ、行くぞ。');
   return S(AL, '…大とびらは、もうすぐだ。');
 };
@@ -174,8 +174,8 @@ const TRIO_TALK = [
   (x) => (x.flag(C11C.act3) ? S(KI, 'アルゴルさまったら、おべんとう、ちゃんと、食べたかしら。')
     : S(KI, 'アルゴルさまを、よろしくね。\n…ちょっと、いじっぱりだけど、いい子なのよ。')),
   (x) => (x.flag(C11C.act3) ? S(BO, 'わてらは、アルゴルさまの光が、すきなんでまんねん。\n…内緒でっせ。')
-    : x.flag(C11C.h1) ? S(BO, '回廊で、こまったら、わてらが、遠くから、声を、かけまっせ！')
-      : S(BO, 'メカ3号の、しゅうりで、いそがしいでまんねん…。')),
+    : x.flag(C11C.h1) ? S(BO, '回廊で、困ったら、わてらが、遠くから、声を、かけまっせ！')
+      : S(BO, 'メカ3号の、しゅうりで、忙しいでまんねん…。')),
   (x) => (x.flag(C11C.act3) ? S(ZU, '…アルゴルさま…わらってた…ぜ。') : S(ZU, '…留守番…ぜ。')),
 ];
 
@@ -186,10 +186,10 @@ function hall1Steps() {
     seenIntro(1),
     ['look', A.x + 0.5, A.y - 3],
     ...N('はかりの回ろう。\n光のはかりの日に、はかられる星が、通る道。'),
-    ...N('ゆかの、ところどころに、黒い、かげの台。\nその先を、光のさくが、ふさいでいる。'),
-    ...S(AL, '…ぼくは、光を、食べる。\nかげの台に、立って、ぼくを、よべ。'),
-    ...S(AL, '台と、同じ色の、光のさくなら、\nまわりの輪の中だけ、食べてやる。'),
-    ...S(AL, 'ぼくが、台を、はなれたら、さくは、もどる。\n立てる台は、1つだけだ。'),
+    ...N('ゆかの、ところどころに、黒い、影の台。\nその先を、光のさくが、ふさいでいる。'),
+    ...S(AL, '…ぼくは、光を、食べる。\n影の台に、立って、ぼくを、よべ。'),
+    ...S(AL, '台と、同じ色の、光のさくなら、\n周りの輪の中だけ、食べてやる。'),
+    ...S(AL, 'ぼくが、台を、離れたら、さくは、もどる。\n立てる台は、1つだけだ。'),
     ...S(AL, '…どの台に、どのじゅんで、立たせるか。\nよく、考えろ。'),
     ...S(NO, 'よびもどす時は？'),
     ...S(AL, '台のない所で、ぼくに、話しかけろ。'),
@@ -205,7 +205,7 @@ function hall2Steps() {
     ['actor', 'spica_h', { sprite: 'c9a_spica', x: A.x + 0.5, y: A.y - 0.6, dir: 'up' }],
     ...S(SP, '…わたしの光で、橋を、かけてみる。'),
     ['sfx', 'sparkle'], ['flash'],
-    ...N(`${SP}の光が、みぞの上に、細い橋を、えがいた！`),
+    ...N(`${SP}の光が、みぞの上に、細い橋を、描いた！`),
     ...S(AL, '……。'),
     ...S(AL, '…ぼくが、近くの台に、立っていると、\nその橋の光も、食べてしまう。気をつけろ。'),
     ...S(SP, '…うん。'),
@@ -236,10 +236,10 @@ function restSteps() {
     ['bgm', null],
     ['flag', C11C.h2], ['sync'],
     ['look', W.x + 0.5, W.y + 2],
-    ...N('回廊の、途中の、小さな部屋。\nいずみの水が、しずかに、わいている。'),
+    ...N('回廊の、途中の、小さな部屋。\n泉の水が、静かに、わいている。'),
     ['bgm', C11C_TRACKS.rest],
     ['heal'],
-    ...N('いずみの水を飲むと、体が、すっと、楽になった。'),
+    ...N('泉の水を飲むと、体が、すっと、楽になった。'),
     ['actor', 'algol_r', { sprite: ALS, x: W.x + 2.5, y: W.y + 1.5, dir: 'left' }],
     ['guestHide', true],
     ['actor', 'spica_r', { sprite: 'c9a_spica', x: W.x - 0.5, y: W.y + 1.6, dir: 'right' }],
@@ -249,13 +249,13 @@ function restSteps() {
     ...S(AL, '……。'),
     ['wait', 900],
     ...S(AL, '…ぼくも、光の、弱い星だ。'),
-    ...S(AL, '光のはかりの日が、来るたびに…\nながされた星の光を、食べて、線の上に、いた。'),
+    ...S(AL, '光のはかりの日が、来るたびに…\n流された星の光を、食べて、線の上に、いた。'),
     ...S(AL, 'でも、食べた光は、すぐに、消える。\nだから…もっと強い光が、ほしかった。'),
     ...S(NO, 'それで、星の音を…。'),
     ['wait', 700],
     ['actor', 'light_r', { sprite: 'c11c_light', x: W.x + 2.1, y: W.y + 0.7, dir: 'down' }],
     ['sfx', 'sparkle'],
-    ...N(`${AL}が、手のひらを、ひらいた。\n小さな、小さな、光が、ひとつ。`),
+    ...N(`${AL}が、手のひらを、開いた。\n小さな、小さな、光が、一つ。`),
     ...S(AL, '…これが、本当の、ぼくの光だ。\n小さいだろ。'),
     ['wait', 800],
     ...S(SP, '…きれい。'),
@@ -266,7 +266,7 @@ function restSteps() {
     ...S(SP, '……。'),
     ...S(AL, '…おまえが、自分で「会いにいく」って、決めたのを、見た。'),
     ...S(AL, 'だから…ぼくも、食べた光じゃなく、\nぼくの光で、はかりの前に、立ちたい。'),
-    ...S(SP, '…うん。\nいっしょに、立とう。'),
+    ...S(SP, '…うん。\n一緒に、立とう。'),
     ...S(NO, 'ああ。…行こう。'),
     ['flag', C11C.rest], ['sync'],
     ['remove', 'light_r'], ['remove', 'algol_r'], ['remove', 'spica_r'], ['guestHide', false],
@@ -289,14 +289,14 @@ function aceSteps(first) {
     ['actor', 'sol_d2', { sprite: 'c11c_soldier', x: B.x + 2, y: B.y + 0.4, dir: 'down' }],
     ...S(ACE, 'はかりの日に、はかられぬ者は、通さぬ。'),
     ...(first ? [
-      ...S(ACES, '…ほう。光のうすい、下の世界の者と…\nかげの、ぼうやか。'),
+      ...S(ACES, '…ほう。光のうすい、下の世界の者と…\n影の、ぼうやか。'),
       ...S(AL, '……。'),
       ['guestHide', true],
       ['actor', 'spica_d', { sprite: 'c9a_spica', x: B.x - 0.6, y: B.y + 3.4, dir: 'up' }],
       ...S(SP, 'わたしたち、はかりの前に、立ちに来たの。'),
       ['remove', 'spica_d'], ['guestHide', false],
     ] : []),
-    ...S(ACES, 'きまりは、きまり。\n兵隊よ、カードを、ならべよ！'),
+    ...S(ACES, '決まりは、決まり。\n兵隊よ、カードを、並べよ！'),
     ...S(NO, '来るぞ！'),
     ['remove', 'ace_d'], ['remove', 'sol_d1'], ['remove', 'sol_d2'],
     ...showMon(C11C_BOSS_MON.ace),
@@ -311,7 +311,7 @@ function endSteps(act3Obj) {
   return [
     ['look', B.x, B.y + 1],
     ['actor', 'ace_e', { sprite: 'c11c_cards', x: B.x, y: B.y, dir: 'down' }],
-    ...N(`${ACES}の、カードのよろいが、ばらばらと、ほどけて…\nひらひらと、回廊に、ちらばった。`),
+    ...N(`${ACES}の、カードのよろいが、ばらばらと、ほどけて…\nひらひらと、回廊に、散らばった。`),
     ['remove', 'ace_e'],
     ['flag', C11C.ace], ['sync'],
     ['wait', 700],
@@ -325,10 +325,10 @@ function endSteps(act3Obj) {
     ['look', D.door.x + 0.5, D.door.y + 1.5],
     ['actor', 'mirror_e', { sprite: 'c10d_mirror_f', x: D.door.x - 0.5, y: D.door.y + 0.2, dir: 'down' }],
     ['actor', 'oboro_e', { sprite: 'c11b_oboro', x: D.door.x + 1.5, y: D.door.y + 0.2, dir: 'down' }],
-    ...N('まぶしい、大広間。\nそのおくに、大きな鏡と、白い衣の使いが、だまって、立っている。'),
+    ...N('まぶしい、大広間。\nその奥に、大きな鏡と、白い衣の使いが、だまって、立っている。'),
     ['wait', 1200],
     ...S('？？？', '……スピカ。'),
-    ...N('高い所から、しずかな、声が、ひびいた。'),
+    ...N('高い所から、静かな、声が、ひびいた。'),
     ['wait', 1000],
     ['guestHide', true],
     ['actor', 'spica_e', { sprite: 'c9a_spica', x: B.x - 0.5, y: B.y + 2.6, dir: 'up' }],
@@ -343,7 +343,7 @@ function endSteps(act3Obj) {
     ...S(AL, '……。'),
     ['wait', 600],
     ...S(AL, '…ばか。'),
-    ...N(`${AL}の口が、ほんの少しだけ、わらった。`),
+    ...N(`${AL}の口が、ほんの少しだけ、笑った。`),
     ['remove', 'mirror_e'], ['remove', 'oboro_e'], ['remove', 'spica_e'], ['remove', 'algol_e'], ...trioOut('trio_e'), ['guestHide', false],
     ['flag', C11C.act3], ['sync'],
     ['look'],
@@ -372,9 +372,9 @@ export function c11cScripts(title, open, act3Obj = C11C_OBJ.act3) {
     c11c_ace_event: aceEvent(act3Obj),
     c11c_end_event: endEvent(act3Obj),
     c11c_algol: algolTalk,
-    c11c_spring: () => [...N('すんだ、いずみの水。\nひと口、飲むと…体が、すっと、楽になった。'), ['sfx', 'heal'], ['heal']],
+    c11c_spring: () => [...N('すんだ、泉の水。\nひと口、飲むと…体が、すっと、楽になった。'), ['sfx', 'heal'], ['heal']],
     c11c_bigdoor: (x) => (x.flag(C11C.ace)
-      ? N('開いた、大とびらの、むこう。\nまぶしくて、まだ、先は、よく見えない…。')
+      ? N('開いた、大とびらの、向こう。\nまぶしくて、まだ、先は、よく見えない…。')
       : N('王宮の、大きなとびら。\n天秤の、模様が、ほられている。')),
   };
   TRIO_TALK.forEach((fn, i) => { out[`c11c_trio${i + 1}`] = fn; });
@@ -400,21 +400,21 @@ export const CH11C_OBJECTIVE_TARGETS = {
 // ───── 仲間会話（party-talk.js。「はなす」の ヒント。どれも 9字 いじょう）─────
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH11C_OBJECTIVE_TALK = {
-  [C11C_OBJ.start]: T4('名前の塔の前で、かげの少年が、待っているらしい。', '屋根の上の、あいつだな！',
+  [C11C_OBJ.start]: T4('名前の塔の前で、影の少年が、待っているらしい。', '屋根の上の、あいつだな！',
     '名前の塔は、裏道の、ずっと北でしたね。', 'かげの、こに、あいにいこう！'),
   [C11C_OBJ.mecha]: T4('3人組のメカを、止めないと、話も、できない。', 'メカごと、ぶっとばすぜ！',
     'どこから、こわすか、考えましょう。', 'メカを、とめよう！'),
   [C11C_OBJ.talk]: T4('アルゴルが、何か、言いたそうだ。', 'あいつの話、聞いてやろうぜ！',
     'アルゴルさんと、話しましょう。', 'アルゴルと、はなそう！'),
-  [C11C_OBJ.hall]: T4('うらの町のおくの、古い戸から、回廊へ行ける。', '王宮の下の、道だってよ！',
-    'かげの台に、アルゴルさんを、立たせるそうです。', 'ふるい、とを、さがそう！'),
-  [C11C_OBJ.bridge]: T4('アルゴルを、橋の近くの台に、立たせないように。', 'スピカの橋、わたってやるぜ！',
+  [C11C_OBJ.hall]: T4('うらの町の奥の、古い戸から、回廊へ行ける。', '王宮の下の、道だってよ！',
+    '影の台に、アルゴルさんを、立たせるそうです。', 'ふるい、とを、さがそう！'),
+  [C11C_OBJ.bridge]: T4('アルゴルを、橋の近くの台に、立たせないように。', 'スピカの橋、渡ってやるぜ！',
     '近くの台だと、橋の光も、食べられてしまいます。', 'ひかりの、はしを、わたろう！'),
   [C11C_OBJ.rest]: T4('回廊の先に、小さな部屋が、あるらしい。', 'ちょっと、一休みだぜ！',
-    'いずみの水で、元気が出そうです。', 'ひとやすみ、しよう！'),
+    '泉の水で、元気が出そうです。', 'ひとやすみ、しよう！'),
   [C11C_OBJ.card]: T4('アルゴルが、近くで食べている間だけ、カードは止まる。', 'カードなんか、こわくないぜ！',
     'カードに、ふれないように、気をつけましょう。', 'カードに、きをつけて！'),
-  [C11C_OBJ.ace]: T4(`${ACES}は、次に使うわざのカードを、先にならべるらしい。`, 'カードごと、たたきわるぜ！',
+  [C11C_OBJ.ace]: T4(`${ACES}は、次に使うわざのカードを、先に並べるらしい。`, 'カードごと、たたきわるぜ！',
     'こわいカードは、アルゴルさんに、たのみましょう。', 'たいちょうに、かとう！'),
   [C11C_OBJ.door]: T4('大とびらの前へ、もどろう。', 'とびらの前へ、急ごうぜ！',
     'はかりの日が、始まりそうです。', 'おおとびらへ、いこう！'),

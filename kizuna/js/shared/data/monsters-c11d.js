@@ -97,7 +97,7 @@ export const MONSTERS_C11D = {
     race: 'beast', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { fire: 1.0, ice: 1.35, wind: 0.7, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.4 }, drops: { common: ['cloud_cotton', 12], rare: ['c7i_snow_helm', 80] },
     actions: [{ w: 3, id: 'm11d_cr_peck' }, { w: 2, id: 'm11d_cr_proud', cond: 'notRecent:m11d_cr_proud' }, { w: 1, id: 'attack' }],
-    desc: '光のかんむりを、頭にのせた鳥。いばって、むねをはる。氷がよく効く。',
+    desc: '光のかんむりを、頭に乗せた鳥。いばって、胸をはる。氷がよく効く。',
   },
   // まばゆどり: てんびんどりの 色ちがい（白い 光）
   c11d_dazzle: {
@@ -105,7 +105,7 @@ export const MONSTERS_C11D = {
     race: 'beast', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { fire: 1.0, ice: 1.0, wind: 0.7, bolt: 1.35, light: 0.7, dark: 1.1, poison: 0.5, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_staff', 80] },
     actions: [{ w: 3, id: 'm11d_dz_peck' }, { w: 2, id: 'm11d_dz_flash', cond: 'notRecent:m11d_dz_flash' }, { w: 1, id: 'attack' }],
-    desc: 'まぶしい白いはねの鳥。はねをひろげて、目をくらませる。雷がよく効く。',
+    desc: 'まぶしい白いはねの鳥。はねを広げて、目をくらませる。雷がよく効く。',
   },
 
   // ── かがやきの 塔 2階（Lv124〜125）──
@@ -162,7 +162,7 @@ export const MONSTERS_C11D = {
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 0.9, wind: 1.0, bolt: 1.0, light: 0.6, dark: 1.2 },
     c11d: { ...DUO, role: 'moon' },
     actions: [{ w: 3, id: 'm11u_whip' }, { w: 2, id: 'm11u_moon', cond: 'notRecent:m11u_moon' }],
-    desc: '雲の車に乗った、月のむかえの使い。前に出ている間は、わすれの衣で、スピカの思い出を消そうとする。',
+    desc: '雲の車に乗った、月の迎えの使い。前に出ている間は、忘れの衣で、スピカの思い出を消そうとする。',
   },
 
   // ── さいごの ボス: かがやきの女王ポラリス（玉座の 間。Lv126）──
@@ -174,7 +174,7 @@ export const MONSTERS_C11D = {
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, light: 0.5, dark: 1.0 },
     c11d: QUEEN,
     actions: [{ w: 3, id: 'm11q_strike' }, { w: 2, id: 'm11q_rain', cond: 'notRecent:m11q_rain' }],
-    desc: '月の都の、かがやきの女王。北の空で動かない星の名前を持つ。きまりを、1つもまげずに守ってきた。',
+    desc: '月の都の、かがやきの女王。北の空で動かない星の名前を持つ。決まりを、1つもまげずに守ってきた。',
   },
 };
 

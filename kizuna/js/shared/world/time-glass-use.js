@@ -1,8 +1,8 @@
 // 時の砂時計を メニューから 使う（第6章。world/services.js の menuAction の 'timeGlass'）
 // きまりは world/time-glass.js（ここは だいほんを はじめる だけ。data/story-ch6.js が time-glass.js を 読むので、
 // scripts.js → story.js → story-ch6.js → time-glass.js の わに ならない ように ファイルを 分けた）
-import { ScriptRun } from './scripts.js?v=2c05a166649e';
-import { glassCheck, glassCompanions, shiftSteps, GLASS_TEXT } from './time-glass.js?v=2c05a166649e';
+import { ScriptRun } from './scripts.js?v=b4a0d7e779b4';
+import { glassCheck, glassCompanions, shiftSteps, GLASS_TEXT } from './time-glass.js?v=b4a0d7e779b4';
 
 // メニューの「道具」→ 時の砂時計 →「使う」（world/services.js の menuAction から）。reply(ok, text)
 export function useTimeGlass(world, s, reply) {
@@ -11,7 +11,7 @@ export function useTimeGlass(world, s, reply) {
   const others = glassCompanions(world, s);
   const go = (movers) => shiftSteps(r.to, movers);
   const steps = others.length
-    ? [['choice', '家族もいっしょに、時をこえる？', ['みんなで', 'ひとりで', 'やめる'], [go([s, ...others]), go([s]), []]]]
+    ? [['choice', '家族も一緒に、時を越える？', ['みんなで', 'ひとりで', 'やめる'], [go([s, ...others]), go([s]), []]]]
     : go([s]);
   const run = new ScriptRun(world, s, [s, ...others], steps, { scriptId: 'time_glass', owner: s });
   run.start();

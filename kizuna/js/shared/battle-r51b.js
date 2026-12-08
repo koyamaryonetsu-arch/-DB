@@ -10,9 +10,9 @@
 //   1だんに つき 物理の ダメージが per、会心の 出やすさが rate 上がる。技の critScale は さらに 1だんに つき その ぶん 強く なる。戦いが おわると 0
 // battle.js から よぶ: r51bEffect（applyAbility の こうか）・r51bPerform（perform の はじめ）・r51bAfterCast（技の あと）・
 //   barrierDamage（damage の 中）・kenkiCrit・kenkiMult（calcPhys）・kenkiGain（physHit の 会心）・r51bPub（pub）
-import { JOBS } from './data/jobs.js?v=2c05a166649e';
-import { abilityRole } from './data/abilities.js?v=2c05a166649e';
-import { evMods } from './skill-tier.js?v=2c05a166649e';
+import { JOBS } from './data/jobs.js?v=b4a0d7e779b4';
+import { abilityRole } from './data/abilities.js?v=b4a0d7e779b4';
+import { evMods } from './skill-tier.js?v=b4a0d7e779b4';
 
 // 剣気の きまり（passive.critStack。剣聖で ない 人は null）
 export const critStackOf = (c) => (c?.side === 'ally' ? JOBS[c.job]?.passive?.critStack || null : null);
@@ -38,7 +38,7 @@ export function kenkiGain(c, ev, add = 1) {
   const now = Math.min(cs.cap || 10, was + add);
   if (now === was) return was;
   c.kenki = now;
-  ev.lines.push(now >= (cs.cap || 10) ? `${c.name}の剣気が、天までとどいた！（${now}だん）` : `${c.name}の剣気が高まった！（${now}だん）`);
+  ev.lines.push(now >= (cs.cap || 10) ? `${c.name}の剣気が、天まで届いた！（${now}だん）` : `${c.name}の剣気が高まった！（${now}だん）`);
   ev.kenki = { id: c.id, lv: now };
   ev.upd.push(c);
   return now;
@@ -52,7 +52,7 @@ export function barrierDamage(b, c, t, dmg, ev) {
   if (t.barrier <= 0) delete t.barrier;
   ev.upd.push(t);
   if (take >= dmg) {
-    ev.lines.push(`${t.name}のバリアが、ダメージをすいとった！`);
+    ev.lines.push(`${t.name}のバリアが、ダメージを吸い取った！`);
     ev.results = ev.results || [];
     ev.results.push({ id: t.id, dmg: 0, barrier: take });
     if (!t.barrier) ev.lines.push(`${t.name}のバリアがわれた！`);
@@ -80,14 +80,14 @@ export function r51bEffect(b, c, a, eff, ev, targets) {
         if (!t.alive) continue;
         const amt = b.healAmountOf(c, eff, pow);
         t.barrier = Math.max(t.barrier || 0, amt);
-        ev.lines.push(`${t.name}は、星くずのバリアにつつまれた！`);
+        ev.lines.push(`${t.name}は、星くずのバリアに包まれた！`);
         ev.upd.push(t);
       }
       return true;
     }
     case 'twinCast': {
       c.twinCast = { left: Math.max(1, eff.n || 1), mult: eff.mult ?? 0.6 };
-      ev.lines.push(`${c.name}は、2つの呪文を同時にとなえる構えだ！`);
+      ev.lines.push(`${c.name}は、2つの呪文を同時に唱える構えだ！`);
       ev.upd.push(c);
       return true;
     }
@@ -125,7 +125,7 @@ export function r51bPerform(b, c, cmd, ev) {
     b.damage(by, c, res.dmg, ev, { crit: res.crit, element: 'phys' });
   }
   if (!stop || !c.alive) {
-    if (c.alive) ev.lines.push(`しかし${c.name}は、かまわず動いた！`);
+    if (c.alive) ev.lines.push(`しかし${c.name}は、構わず動いた！`);
     return !c.alive;
   }
   ev.lines.push(`${c.name}は、動きをつぶされた！`);

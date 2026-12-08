@@ -12,11 +12,11 @@
 // 進化で かわるのは しゅぞく だけ: レベル・＋・受けついだ 強さ（bonus）・受けついだ 技・種・追いつき・血統・ランクの しるしは そのまま。
 //   名前は、まだ もとの しゅぞくの 名前（ヒトカゲ・はじめの 名前の 一覧）の ときだけ 新しい しゅぞくの 名前に。
 //   新しい すがたで 装備できない 物は ふくろへ。HP・MP は 満タンに。図鑑に のる
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
-import { ITEMS, SLOTS } from '../data/items.js?v=2c05a166649e';
-import { MONSTER_FRIENDS, levelEvolveTo, stoneEvolveTo } from '../data/companions.js?v=2c05a166649e';
-import { addItem, removeItem, canEquipMonster, fullHeal } from '../stats.js?v=2c05a166649e';
-import { ensureCompanions, partyOf } from './party.js?v=2c05a166649e';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
+import { ITEMS, SLOTS } from '../data/items.js?v=b4a0d7e779b4';
+import { MONSTER_FRIENDS, levelEvolveTo, stoneEvolveTo } from '../data/companions.js?v=b4a0d7e779b4';
+import { addItem, removeItem, canEquipMonster, fullHeal } from '../stats.js?v=b4a0d7e779b4';
+import { ensureCompanions, partyOf } from './party.js?v=b4a0d7e779b4';
 
 // 進化した あとの 名前（もとの しゅぞくの 名前の ままなら 新しい しゅぞくの 名前。自分で つけた 名前は そのまま）
 export function evolvedName(name, from, to) {
@@ -80,7 +80,7 @@ export function evolveAskSteps(e) {
   return [
     ['showMon', ch.species],
     ['sfx', 'sparkle'],
-    ['say', null, `…おや？\n${ch.name}のようすが…！`],
+    ['say', null, `…おや？\n${ch.name}の様子が…！`],
     ['choice', `${ch.name}をどうする？`, ['みまもる', 'とめる'], [
       [['evolve', e.key, ch.evolveTo]],
       [['evolveStop', e.key]],
@@ -121,7 +121,7 @@ export function evolveScriptStep(world, s, op, key, to) {
   }
   if (e.char.evolveTo !== to || levelEvolveTo(e.char) !== to) {
     delete e.char.evolveTo;
-    return [['say', null, `${name}のようすが、もとにもどった…。`]];
+    return [['say', null, `${name}の様子が、もとにもどった…。`]];
   }
   const r = evolveEntry(c, e, to);
   if (!r.ok) return [];
@@ -145,5 +145,5 @@ export function useEvoStone(world, s, itemId, target, reply) {
   removeItem(c, itemId, 1);
   const r = evolveEntry(c, e, to);
   tellParty(world, s, `${c.name}の${r.oldName}が${MONSTERS[to].name}に進化した！`);
-  return reply(true, `${c.name}は${r.oldName}に${it.name}を使った！\n${r.oldName}の体が光につつまれた…！\n${r.oldName}は${MONSTERS[to].name}に進化した！${stowText(r.stowed)}`);
+  return reply(true, `${c.name}は${r.oldName}に${it.name}を使った！\n${r.oldName}の体が光に包まれた…！\n${r.oldName}は${MONSTERS[to].name}に進化した！${stowText(r.stowed)}`);
 }

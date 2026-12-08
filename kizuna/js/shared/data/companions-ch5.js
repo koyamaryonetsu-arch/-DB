@@ -10,7 +10,7 @@ export const FRIENDS_CH5 = {
     rate: 1 / 16, names: ['ガーゴ', 'イシガミ', 'ゴイル', 'セキゾウ'],
     growth: { hp: 1.15, mp: 0.5, str: 1.25, def: 1.35, agi: 0.85, mag: 0.5, heal: 0.5 },
     learn: [[1, 'm_peck'], [4, 'm_harden'], [9, 'm_garg_dive'], [14, 'kabau'], [20, 'm_stone_skin']],
-    note: '塔の石のガーゴイル。石の体で守りをかためる。',
+    note: '塔の石のガーゴイル。石の体で守りを固める。',
   },
   clockwork_guard: {
     rate: 1 / 20, names: ['カラクリ', 'ギアール', 'ゼンマイ', 'チクタク'],
@@ -38,7 +38,7 @@ export const FRIENDS_CH5 = {
     growth: { hp: 1.0, mp: 0.5, str: 1.3, def: 0.9, agi: 1.35, mag: 0.55, heal: 0.5 },
     learn: [[1, 'm_peck'], [4, 'm_double_peck'], [9, 'm_comet_dive'], [14, 'piorimu'], [20, 'm_comet_tail']],
     gear: { weapons: [] },
-    note: 'ほうき星のように夜空をとぶ鳥。もえながらつっこむ。',
+    note: 'ほうき星のように夜空を飛ぶ鳥。もえながらつっこむ。',
   },
   gazer_eye: {
     rate: 1 / 22, names: ['メダマ', 'ギョロ', 'ミトオシ', 'アイ'],

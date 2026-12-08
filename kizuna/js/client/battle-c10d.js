@@ -7,11 +7,11 @@
 // ・コマンド: いちばん 上に「音を鳴らす」（色を 合わせると われる 時は「今だ！」）→ 6つの 音の ボタン（レ赤・ミ黄・ファ緑・ソ青・ラ白・シむらさき。
 //   色の ついた 大きな ボタン・1回で 決定。まくや しるしと 同じ 色の ボタンには「まく」「しるし」の 小さな 文字）
 //   色の 見分けが つきにくい 人の ために、どこにも 色の 名前の 文字を 出す
-import { C10D_MIRARE, C10D_GUARDS, C10D_COPY } from '../shared/data/monsters-c10d.js?v=2c05a166649e';
-import { NARASU } from '../shared/data/abilities-c10d.js?v=2c05a166649e';
-import { NOTE_COLORS } from '../shared/battle-c10d.js?v=2c05a166649e';
-import { monsterCanvas } from './render/monsters.js?v=2c05a166649e';
-import { playC10dBreak, playC10dNote, playC10dCrack } from './render/battlefx-c10d.js?v=2c05a166649e';
+import { C10D_MIRARE, C10D_GUARDS, C10D_COPY } from '../shared/data/monsters-c10d.js?v=b4a0d7e779b4';
+import { NARASU } from '../shared/data/abilities-c10d.js?v=b4a0d7e779b4';
+import { NOTE_COLORS } from '../shared/battle-c10d.js?v=b4a0d7e779b4';
+import { monsterCanvas } from './render/monsters.js?v=b4a0d7e779b4';
+import { playC10dBreak, playC10dNote, playC10dCrack } from './render/battlefx-c10d.js?v=b4a0d7e779b4';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C10D_OWN_TELE = [C10D_MIRARE, ...C10D_GUARDS, C10D_COPY];
@@ -94,13 +94,13 @@ export function c10dHtml(foes = [], allies = [], me = null) {
       rows = `<div class="row">まくの色：${veil.length ? chips : '<b>われている！</b>'}${m.left10 ? `　<b>あと${m.left10}回</b>` : ''}</div>`;
       const aim = m.measure ? allies.find((a) => a.id === m.measureAim) : null;
       if (aim) {
-        tx = aim.id === me ? '「光をはかる」があなたに来る！「防御」でそなえよう' : `「光をはかる」が${aim.name}に来る！「防御」でそなえよう`;
+        tx = aim.id === me ? '「光をはかる」があなたに来る！「防御」で備えよう' : `「光をはかる」が${aim.name}に来る！「防御」で備えよう`;
         cls += ' warn';
       } else if (m.left10) {
         tx = `もう1色！ミラーレが${m.left10}回動く前に、${veil.map(nameOf).join('と')}の音を鳴らそう`;
         cls += ' warn';
       } else if (!veil.length) {
-        tx = m.daze ? 'まくがわれて、ミラーレは動けない！今だ！' : 'まくがわれた！今なら、こうげきが通る';
+        tx = m.daze ? 'まくがわれて、ミラーレは動けない！今だ！' : 'まくがわれた！今なら、攻撃が通る';
         cls += ' good';
       } else if (m.copyOut) {
         tx = 'うつし身は、スピカの「てらす」で消せる';
@@ -110,9 +110,9 @@ export function c10dHtml(foes = [], allies = [], me = null) {
     const gs = foes.filter(isGuard);
     if (!gs.length) return { html: '', cls };
     // 第110回 M班: まくを まとわない 門
-    if (gs.every((g) => g.veilOn10 === 0)) return { html: `<div class="row">${gs.map((g) => esc(g.base10 || g.name)).join('・')}</div><div class="tx">${esc('番人に、こうげきしよう！')}</div>`, cls };
+    if (gs.every((g) => g.veilOn10 === 0)) return { html: `<div class="row">${gs.map((g) => esc(g.base10 || g.name)).join('・')}</div><div class="tx">${esc('番人に、攻撃しよう！')}</div>`, cls };
     rows = gs.map((g) => `<div class="row">${esc(g.base10 || g.name)}：${(g.veil10 || []).length ? g.veil10.map((i) => chipHtml(i)).join('') : '<b>われている！</b>'}</div>`).join('');
-    if (gs.some((g) => !(g.veil10 || []).length)) { tx = 'まくがわれた番人を、こうげき！'; cls += ' good'; } else tx = '体と同じ色の「音を鳴らす」で、まくがわれる';
+    if (gs.some((g) => !(g.veil10 || []).length)) { tx = 'まくがわれた番人を、攻撃！'; cls += ' good'; } else tx = '体と同じ色の「音を鳴らす」で、まくがわれる';
     if (marks.some((a) => a.id === me)) { tx = `あなたに${nameOf(marks.find((a) => a.id === me).mark10)}のしるし！同じ色の音で消える`; cls = cls.replace(' good', '') + ' warn'; }
   }
   return { html: `${rows}${markRow}<div class="tx">${esc(tx)}</div>`, cls };
@@ -258,15 +258,15 @@ export function c10dPresent(scene, ev) {
     }, 60);
   }
   const say = [
-    ev.c10dBreak?.length && [(t) => good(t, 'sparkle'), 'パリーン！まくがわれた！今なら、こうげきが通る！'],
+    ev.c10dBreak?.length && [(t) => good(t, 'sparkle'), 'パリーン！まくがわれた！今なら、攻撃が通る！'],
     ev.c10dBack && [warn, `まに合わなかった…${ev.c10dBack.colors.map(nameOf).join('と')}の色が、もどった！`],
     r?.hit?.length && !r.broke?.length && [(t) => good(t, 'sparkle'), `${nameOf(r.color)}のまくが消えた！すぐ、もう1色を！`],
     r?.unmark?.length && [(t) => good(t, 'sparkle'), `${nameOf(r.color)}のしるしが消えた！`],
     r && !r.ok && r.id === myId(scene) && [warn, '音が、合わない…まくと同じ色の音を！'],
     ev.c10dMeasureUp && [warn, `！光をはかる！ねらわれた人は「防御」！`],
     ev.c10dMark && [warn, `${nameOf(ev.c10dMark.color)}のしるしをつけられた！同じ色の音で消える！`],
-    ev.c10dShift && [warn, `まくの色が、${ev.c10dShift.to.map(nameOf).join('・')}にかわった！`],
-    ev.c10dCopy && [warn, 'うつし身があらわれた！スピカの「てらす」で消せる！'],
+    ev.c10dShift && [warn, `まくの色が、${ev.c10dShift.to.map(nameOf).join('・')}に変わった！`],
+    ev.c10dCopy && [warn, 'うつし身が現れた！スピカの「てらす」で消せる！'],
     ev.c10dCopyGone && [(t) => good(t, 'sparkle'), 'スピカの光で、うつし身が消えた！'],
     ev.c10dSong && [(t) => good(t, 'sparkle'), ev.c10dSong.next ? '次のまくは、1色だけになる！' : `スピカの歌で、${nameOf(ev.c10dSong.color)}のまくが消えた！`],
     ev.c10dVeil && [warn, `${ev.c10dVeil.colors.map(nameOf).join('と')}のまくを、まとい直した！`],
@@ -297,16 +297,16 @@ export function c10dCmdItems(scene, a) {
   const me = (scene.allies?.() || []).find((x) => x.id === a.id) || a;
   if (m) {
     const veil = m.veil10 || [];
-    if (m.measure && m.measureAim === a.id) info = '「光をはかる」が、あなたに来る！「防御」でそなえよう。';
+    if (m.measure && m.measureAim === a.id) info = '「光をはかる」が、あなたに来る！「防御」で備えよう。';
     else if (m.left10) info = `もう1色！ミラーレが${m.left10}回動く前に、${veil.map(nameOf).join('と')}の音を鳴らそう。`;
     else if (veil.length) info = `ミラーレのまくは${veil.map(nameOf).join('と')}。「音を鳴らす」で、${veil.length > 1 ? '2色とも鳴らすと' : '同じ色を鳴らすと'}、まくがわれる。`;
-    else info = 'まくがわれている！今のうちに、こうげきしよう。';
+    else info = 'まくがわれている！今のうちに、攻撃しよう。';
   } else {
     const gs = foesOf(scene).filter(isGuard);
     const veiled = gs.filter((e) => (e.veil10 || []).length);
     if (Number.isInteger(me.mark10)) info = `あなたに${nameOf(me.mark10)}のしるし！${nameOf(me.mark10)}の音を鳴らすと、消える。`;
     else if (veiled.length) info = `番人のまくの色は ${veiled.map((e) => nameOf(e.veil10[0])).join('・')}。体と同じ色の「音を鳴らす」で、まくがわれる。`;
-    else info = 'まくがわれている！今のうちに、こうげきしよう。';
+    else info = 'まくがわれている！今のうちに、攻撃しよう。';
   }
   scene.c10dInfoText = info;
   return { items, info };

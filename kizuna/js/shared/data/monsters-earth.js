@@ -36,11 +36,11 @@ export const MONSTERS_EARTH = {
     race: 'plant', size: 's', hit: 'bite', region: 6,
     resist: { fire: 1.3, ice: 0.9, wind: 1.1, dark: 0.8, poison: 0.4, sleep: 0.5, confuse: 0.5 }, drops: { common: ['herb', 4], rare: ['seed_agi', 96] },
     actions: [{ w: 3, id: 'm_flee', cond: 'c5:rsFlee' }, { w: 2, id: 'attack' }, { w: 2, id: 'm_rs_root' }, { w: 1, id: 'm_rs_rattle', cond: 'notRecent:m_rs_rattle' }],
-    desc: '大きな木の根から生まれた、小さな森の精霊。頭をからから鳴らして、すぐ逃げてしまう。たおすと大地の根がとれる。炎がよく効く。',
+    desc: '大きな木の根から生まれた、小さな森の精霊。頭をからから鳴らして、すぐ逃げてしまう。倒すと大地の根がとれる。炎がよく効く。',
   },
   // 天空のまもり兵: 空の 古い 城を 守っていた 機械の 兵。ゆっくり 歩き、目から ビーム。こわれかけると 1回だけ 仲間を かばう
   [SKY_GUARD]: {
-    name: '天空のまもり兵', lv: 49, hp: 1180, mp: 80, str: 204, def: 176, agi: 58, mag: 168, exp: 1060, gold: 480,
+    name: '天空の守り兵', lv: 49, hp: 1180, mp: 80, str: 204, def: 176, agi: 58, mag: 168, exp: 1060, gold: 480,
     race: 'material', size: 'l', hit: 'bash', region: 6,
     resist: { bolt: 1.4, fire: 0.8, ice: 0.8, dark: 0.7, poison: 0, sleep: 0.2, confuse: 0.2, paralyze: 0.8 }, drops: { common: ['magic_water', 10], rare: ['seed_def', 96] },
     actions: [
@@ -61,7 +61,7 @@ export const MONSTERS_EARTH = {
     resist: { fire: 1.3, ice: 0.9, wind: 0.8, blast: 1.1, poison: 0.3, sleep: 0.8, confuse: 0.4, paralyze: 0.6 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 108] },
     anger: { hits: 3, atk: [1.35, 1.7], big: 0.3 }, shell: 0.75,
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_pb_roll' }, { w: 2, id: 'm_pb_curl', cond: 'notRecent:m_pb_curl' }, { w: 1, id: 'm_pb_stomp', cond: 'notRecent:m_pb_stomp' }],
-    desc: '大地の下にすむ、大きなダンゴムシ。たたかれるほどおこり、目が赤くなって強くなる。ねむらせるか、大きな一撃でたおすと、おこらない。こうらがかたい。炎がよく効く。',
+    desc: '大地の下にすむ、大きなダンゴムシ。たたかれるほどおこり、目が赤くなって強くなる。ねむらせるか、大きな一撃で倒すと、おこらない。こうらがかたい。炎がよく効く。',
   },
   // かおのない影: お面を つけた、さびしい 影の おばけ。金色の かけらを ばらまき、仲間を のみこむ
   [FACELESS]: {
@@ -73,7 +73,7 @@ export const MONSTERS_EARTH = {
       // のみこむ（だれも のみこんで いない・動ける 仲間が 2人いじょう。battle-earth.js の fsSwallow）
       { w: 3, id: 'm_fs_swallow', cond: ['c5:fsSwallow', 'notRecent:m_fs_swallow'] },
     ],
-    desc: '白いお面をつけた、顔のない影。金色のかけらをばらまいて、近づいた人をのみこんでしまう。さびしいのかもしれない。光がよく効く。たおすと、お金をたくさん落とす。',
+    desc: '白いお面をつけた、顔のない影。金色のかけらをばらまいて、近づいた人を飲み込んでしまう。さびしいのかもしれない。光がよく効く。倒すと、お金をたくさん落とす。',
   },
 
   // ── ボス（大地の神殿の いちばん 下）: ノクト（1回目）──
@@ -108,7 +108,7 @@ export const EARTH_HIDDEN = {
     race: 'demon', size: 'm', hit: 'slash', noBefriend: true, eva: 0.3,
     resist: { ...BOSS_STATUS, light: 1.3, dark: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_n1c_claw' }],
-    desc: 'ノクトが呼び出した、ノクトの形をした影。ひらりとかわすが、たおれやすい。',
+    desc: 'ノクトが呼び出した、ノクトの形をした影。ひらりとかわすが、倒れやすい。',
   },
 };
 export function addEarthHidden(table) {

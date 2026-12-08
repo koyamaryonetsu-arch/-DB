@@ -20,7 +20,7 @@ export const HIRA_R40_ABILITIES = {
   hi_ryuma_tsubasa: sk('ryumajin', {
     name: '竜闘気の大翼', kana: 'どらごにっくおーらのおおつばさ', mp: 18, target: 'enemies',
     effect: { type: 'phys', mult: 1.6, element: 'wind' },
-    desc: '竜闘気を翼のように大きく広げて、はばたく。敵全体に風のダメージ。', cast: '{a}の背中に、竜闘気の大きなつばさが広がった！', anim: 'wind2',
+    desc: '竜闘気を翼のように大きく広げて、羽ばたく。敵全体に風のダメージ。', cast: '{a}の背中に、竜闘気の大きなつばさが広がった！', anim: 'wind2',
   }),
   // ネオ・クイーン・セレニティ: クリスタルの 都の 朝と、銀色の 月
   hi_yoake: sk('neo_queen', {
@@ -32,8 +32,8 @@ export const HIRA_R40_ABILITIES = {
   hi_tsukiakari: sk('neo_queen', {
     name: '銀色の月のかがやき', kana: 'ぎんいろのつきのかがやき', mp: 22, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [230, 270], thr: 90 },
-    desc: '銀色の大きな月が、まっすぐ光をそそぐ。敵1体に光のとても大きなダメージ。', cast: '{a}の後ろに、銀色の大きな月がのぼった！', anim: 'holy',
-    masc: { name: '地球の王のつるぎ', kana: 'ちきゅうのおうのつるぎ', cast: '{a}は、王の剣に地球の光を集めた！', desc: '王の剣に地球の光を集めて、まっすぐ切りおろす。敵1体に光のとても大きなダメージ。' },
+    desc: '銀色の大きな月が、真っ直ぐ光を注ぐ。敵1体に光のとても大きなダメージ。', cast: '{a}の後ろに、銀色の大きな月が昇った！', anim: 'holy',
+    masc: { name: '地球の王のつるぎ', kana: 'ちきゅうのおうのつるぎ', cast: '{a}は、王の剣に地球の光を集めた！', desc: '王の剣に地球の光を集めて、真っ直ぐ切りおろす。敵1体に光のとても大きなダメージ。' },
   }),
 };
 

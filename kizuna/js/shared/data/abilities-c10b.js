@@ -9,12 +9,12 @@ export const C10B_ABILITIES = {
   // ── みかがみの精 ──
   m10b_sp_shot: {
     name: 'さかさしずく', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [160, 176], thr: 99, element: 'water' }, cast: '{a}が、下から上へ、水のしずくを、{t}にとばした！', anim: 'c10b_drop',
-    desc: '水のしずくをとばして、1人に水の大きなダメージ。',
+    effect: { type: 'magic', base: [160, 176], thr: 99, element: 'water' }, cast: '{a}が、下から上へ、水のしずくを、{t}に飛ばした！', anim: 'c10b_drop',
+    desc: '水のしずくを飛ばして、1人に水の大きなダメージ。',
   },
   m10b_sp_rain: {
-    name: 'うらがえしの雨', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [104, 118], thr: 99, element: 'water' }, cast: '{a}のまわりで、雨が下から上へふり始めた！', anim: 'c10b_rain',
+    name: '裏返しの雨', kind: 'monster', mp: 4, target: 'enemies',
+    effect: { type: 'magic', base: [104, 118], thr: 99, element: 'water' }, cast: '{a}の周りで、雨が下から上へふり始めた！', anim: 'c10b_rain',
     desc: '下からふる雨で、敵みんなに水のダメージ。',
   },
   // ── うら砂ガニ ──
@@ -31,7 +31,7 @@ export const C10B_ABILITIES = {
   },
   m10b_cr_guard: {
     name: 'こうらにかくれる', kind: 'monster', mp: 3, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、こうらに、ぎゅっと身をかくした！', anim: 'c10b_shell',
+    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、こうらに、ぎゅっと身を隠した！', anim: 'c10b_shell',
     desc: 'こうらにかくれて、守りを上げる。',
   },
   // ── しずくウオ ──
@@ -53,11 +53,11 @@ export const C10B_ABILITIES = {
   // ── すなぼうず ──
   m10b_sd_punch: {
     name: 'すなパンチ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4 }, cast: '{a}が、砂のうでを、{t}にふり下ろした！', anim: 'c10b_punch',
-    desc: '砂のうでで、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.4 }, cast: '{a}が、砂の腕を、{t}にふり下ろした！', anim: 'c10b_punch',
+    desc: '砂の腕で、1人に大きなダメージ。',
   },
   m10b_sd_storm: {
-    name: 'ちいさな砂嵐', kind: 'monster', mp: 4, target: 'enemies',
+    name: '小さな砂嵐', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'magic', base: [100, 114], thr: 99, element: 'wind' }, cast: '{a}が、くるくる回って、砂をまき上げた！', anim: 'c10b_dust',
     desc: '砂をまき上げて、敵みんなに風のダメージ。',
   },
@@ -90,13 +90,13 @@ export const C10B_ABILITIES = {
   },
   m10b_wf_howl: {
     name: 'とおぼえ', kind: 'monster', mp: 3, target: 'self',
-    effect: { type: 'buff', stat: 'atk', mult: 1.25 }, cast: '{a}が、月にむかって、ウォーンとほえた！', anim: 'c10b_howl',
+    effect: { type: 'buff', stat: 'atk', mult: 1.25 }, cast: '{a}が、月に向かって、ウォーンとほえた！', anim: 'c10b_howl',
     desc: 'ほえて、自分の攻撃力を上げる。',
   },
   m10b_wf_breath: {
     name: 'こおりのいき', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [110, 124], thr: 99, element: 'ice' }, cast: '{a}が、つめたい息を、ふうっとはいた！', anim: 'c10b_breath',
-    desc: 'つめたい息で、敵みんなに氷のダメージ。',
+    effect: { type: 'magic', base: [110, 124], thr: 99, element: 'ice' }, cast: '{a}が、冷たい息を、ふうっとはいた！', anim: 'c10b_breath',
+    desc: '冷たい息で、敵みんなに氷のダメージ。',
   },
   // ── 氷のよろい ──
   m10b_ar_slash: {
@@ -111,8 +111,8 @@ export const C10B_ABILITIES = {
   },
   m10b_ar_guard: {
     name: 'こおりのたて', kind: 'monster', mp: 3, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、氷のたてを、がしっとかまえた！', anim: 'c10b_guard',
-    desc: 'たてをかまえて、守りを上げる。',
+    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、氷のたてを、がしっと構えた！', anim: 'c10b_guard',
+    desc: 'たてを構えて、守りを上げる。',
   },
 
   // ── 青の 中ボス: サー・ゲッコー ──
@@ -138,8 +138,8 @@ export const C10B_ABILITIES = {
   },
   m10x_dry: {
     name: '大かんそう', kind: 'monster', target: 'enemies',
-    effect: { type: 'c10xDry' }, cast: '{a}「大かんそう！」広間の水が、ぜんぶ砂にすいこまれた！', anim: 'c10x_dry',
-    desc: '水をすい上げて、敵みんなに大ダメージ。防御で、へらせる。',
+    effect: { type: 'c10xDry' }, cast: '{a}「大かんそう！」広間の水が、全部砂に吸い込まれた！', anim: 'c10x_dry',
+    desc: '水をすい上げて、敵みんなに大ダメージ。防御で、減らせる。',
   },
   m10x_stop: {
     name: 'しびれた', kind: 'monster', target: 'self',
@@ -171,7 +171,7 @@ export const C10B_ABILITIES = {
   m10o_steal: {
     name: 'ぬすむ', kind: 'monster', target: 'self',
     effect: { type: 'c10oSteal' }, cast: '{a}が、ひらりと、とびこんできた！', anim: 'c10o_steal',
-    desc: 'ねらった人のよい効果を、ぜんぶぬすむ。防御でふせげる。',
+    desc: 'ねらった人のよい効果を、全部ぬすむ。防御で防げる。',
   },
 
   // ── だれでも（ゲッコーの 戦いだけ。その 人の 番を 使う）──

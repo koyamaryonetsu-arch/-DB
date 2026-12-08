@@ -32,7 +32,7 @@ export const FRIENDS_PAST = {
     growth: { hp: 0.9, mp: 0.7, str: 1.1, def: 0.8, agi: 1.6, mag: 0.8, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm6_th_kick'], [9, 'm6_th_hurry'], [14, 'piorimu'], [20, 'm6_th_bell']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: 'hat' },
-    note: '大きな時計をさげた、白いうさぎ。仲間になっても、いつもいそいでいる。',
+    note: '大きな時計をさげた、白いうさぎ。仲間になっても、いつも急いでいる。',
   },
   sand_sprite: {
     rate: 1 / 16, names: ['サラリ', 'スナッチ', 'キララ', 'つぶつぶ'],
@@ -46,7 +46,7 @@ export const FRIENDS_PAST = {
     growth: { hp: 1.05, mp: 0.55, str: 1.2, def: 1.15, agi: 0.95, mag: 0.6, heal: 0.55 },
     learn: [[1, 'm_tackle'], [4, 'm6_gs_claw'], [9, 'm6_gs_shell'], [14, 'baikiruto'], [20, 'm6_gs_tail']],
     gear: { weapons: [], armor: ['cloth', 'heavy'], shield: false, head: false },
-    note: 'しっぽの先が砂時計のサソリ。仲間になると、ときどき砂の時計で時間を教えてくれる。',
+    note: 'しっぽの先が砂時計のサソリ。仲間になると、時々砂の時計で時間を教えてくれる。',
   },
   sand_golem: {
     rate: 1 / 22, names: ['スナゴン', 'サンディ', 'ズシン', 'すなお'],
@@ -88,7 +88,7 @@ export const FRIENDS_PAST = {
     growth: { hp: 0.9, mp: 1.3, str: 0.7, def: 0.85, agi: 1.0, mag: 1.3, heal: 1.1 },
     learn: [[1, 'hoimi'], [4, 'm6_rg_hand'], [9, 'behoimi'], [14, 'm6_rg_song'], [20, 'm6_rg_rewind']],
     gear: { weapons: ['staff'], armor: ['cloth', 'robe'], shield: false, head: false },
-    note: '時の流れにまよいこんだ、幽霊。仲間になると、キズをまきもどしてなおしてくれる。',
+    note: '時の流れに迷いこんだ、幽霊。仲間になると、キズをまきもどしてなおしてくれる。',
   },
   clock_spider: {
     rate: 1 / 18, names: ['トケイグ', 'ビョウシン', 'チックン', 'あみあみ'],

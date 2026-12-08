@@ -6,10 +6,10 @@
 //   板の 上の 人の まどには「板の上」（client/battle-earth.js の 地われの しるしと おなじ。TRAP_LABEL に 足す）
 // ・バナー: ほうげきの 前ぶれ・いっせいほうげき・のり上げ（チャンス）・うき上がった／板わたりの 前ぶれ・板の上へ・助けた・ドボン
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音（client/battle-ch4.js・client/battle.js に まぜる）
-import { C7_REEF, C7_LIGHT } from '../shared/data/monsters-c7s.js?v=2c05a166649e';
-import { TRAP_LABEL } from './battle-earth.js?v=2c05a166649e';
+import { C7_REEF, C7_LIGHT } from '../shared/data/monsters-c7s.js?v=b4a0d7e779b4';
+import { TRAP_LABEL } from './battle-earth.js?v=b4a0d7e779b4';
 // 第2部 第7章 第3幕: マレフィナ（いばらのかべ・黒い 竜）・カイの影（かげブーメラン）の がめん（battle-c7i.js）
-import { C7I_OWN_TELE, c7iDraw, c7iPresent } from './battle-c7i.js?v=2c05a166649e';
+import { C7I_OWN_TELE, c7iDraw, c7iPresent } from './battle-c7i.js?v=b4a0d7e779b4';
 
 // 板の 上の 人の まどの しるし（地われと おなじ 見た目）
 TRAP_LABEL.plank = '板の上';
@@ -154,7 +154,7 @@ export function c7sPresent(scene, ev, fx, anim, actor) {
   const nameOf = (id) => scene.c?.get?.(id)?.name || '';
   if (ev.c7sTide?.phase === 'high' && ev.c7sTide.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！しおが満ちた！次に一斉ほうげき…身を守れ！', 'danger');
+    scene.banner('！潮が満ちた！次に一斉ほうげき…身を守れ！', 'danger');
   }
   if (ev.c7sBroadside) {
     scene.shake?.(800, 8);
@@ -162,18 +162,18 @@ export function c7sPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c7sGround) {
     g.audio.sfx('crit');
-    scene.banner(`しおが引いた！船がのり上げた！今がチャンス！（ダメージ${ev.c7sGround.k}倍）`, 'combo');
+    scene.banner(`潮が引いた！船がのり上げた！今がチャンス！（ダメージ${ev.c7sGround.k}倍）`, 'combo');
   }
-  if (ev.c7sTide?.float) scene.banner('しおが満ちて、船が浮き上がった…！', 'danger');
+  if (ev.c7sTide?.float) scene.banner('潮が満ちて、船が浮き上がった…！', 'danger');
   if (ev.c7sCap?.left === 1) {
     g.audio.sfx('warn');
-    scene.banner('！次に船長が動くと、板わたりの号令…！', 'danger');
+    scene.banner('！次に船長が動くと、板渡りの号令…！', 'danger');
   }
   if (ev.c7sPlank) {
     g.audio.sfx('warn');
-    scene.banner(`！${nameOf(ev.c7sPlank.who)}が板の上へ！「手をのばす」で助けよう！`, 'danger');
+    scene.banner(`！${nameOf(ev.c7sPlank.who)}が板の上へ！「手を伸ばす」で助けよう！`, 'danger');
   }
-  if (ev.c7sStep) scene.banner(`！${nameOf(ev.c7sStep.who)}が板の先へ…！早く「手をのばす」！`, 'danger');
+  if (ev.c7sStep) scene.banner(`！${nameOf(ev.c7sStep.who)}が板の先へ…！早く「手を伸ばす」！`, 'danger');
   if (ev.c7sFall) {
     scene.shake?.(700, 7);
     scene.banner(`${nameOf(ev.c7sFall.who)}が海へドボン…！大波だ！`, 'danger');

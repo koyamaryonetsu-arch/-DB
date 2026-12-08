@@ -20,8 +20,8 @@ export const C7I_ABILITIES = {
   // ── こおりパックン ──
   m7n_ip_bite: {
     name: 'こおりのかみつき', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3, element: 'ice' }, cast: '{a}は、つめたい口で、{t}にパクッ！とかみついた！', anim: 'a7n_bite',
-    desc: 'こおった口でかみつき、1人に氷の大きなダメージ。',
+    effect: { type: 'phys', mult: 1.3, element: 'ice' }, cast: '{a}は、冷たい口で、{t}にパクッ！とかみついた！', anim: 'a7n_bite',
+    desc: '凍った口でかみつき、1人に氷の大きなダメージ。',
   },
   m7n_ip_breath: {
     name: 'つめたいいき', kind: 'monster', mp: 5, target: 'enemies',
@@ -47,7 +47,7 @@ export const C7I_ABILITIES = {
   // ── 氷の魔法鏡 ──
   m7n_im_beam: {
     name: 'うつしみの光', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [132, 152], thr: 99, element: 'ice' }, cast: '{a}に、{t}の姿がうつった！\n鏡の中から、つめたい光が飛び出した！', anim: 'a7n_beam',
+    effect: { type: 'magic', base: [132, 152], thr: 99, element: 'ice' }, cast: '{a}に、{t}の姿がうつった！\n鏡の中から、冷たい光が飛び出した！', anim: 'a7n_beam',
     desc: '鏡の光で、1人に氷の大きなダメージ。',
   },
   m7n_im_frost: {
@@ -87,7 +87,7 @@ export const C7I_ABILITIES = {
   m7m_green: {
     name: 'みどりのほのお', kind: 'monster', target: 'enemies',
     effect: { type: 'magic', base: [140, 162], thr: 99, element: 'fire' }, cast: '{a}のつえの先に、緑色の炎がもえ上がった！', anim: 'a7m_green',
-    desc: 'みどりの炎で、敵みんなに炎のダメージ。',
+    desc: '緑の炎で、敵みんなに炎のダメージ。',
   },
   m7m_staff: {
     name: 'のろいのつえ', kind: 'monster', target: 'enemy',
@@ -97,7 +97,7 @@ export const C7I_ABILITIES = {
   },
   m7m_laugh: {
     name: '魔女の高笑い', kind: 'monster', target: 'enemies',
-    effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.5 }, cast: '{a}「オーッホッホッホ！たよりない子どもたちだこと！」', anim: 'a7m_laugh',
+    effect: { type: 'debuff', stat: 'atk', mult: 0.8, chance: 0.5 }, cast: '{a}「オーッホッホッホ！頼りない子どもたちだこと！」', anim: 'a7m_laugh',
     desc: '高笑いで、敵みんなの攻撃力を下げることがある。',
   },
   m7m_curse: {
@@ -108,7 +108,7 @@ export const C7I_ABILITIES = {
   m7m_transform: {
     name: '本当の姿', kind: 'monster', target: 'self',
     effect: { type: 'c7iTransform' }, cast: '{a}「よくも…！わたしの本当の姿を、見せてあげよう！」', anim: 'a7m_transform',
-    desc: '黒い竜に姿をかえる。茨のかべは、もえて消える。',
+    desc: '黒い竜に姿を変える。茨のかべは、燃えて消える。',
   },
   m7m_thorn_creak: {
     name: 'ギシギシ', kind: 'monster', target: 'self',
@@ -128,8 +128,8 @@ export const C7I_ABILITIES = {
     desc: 'しっぽを振り回し、敵みんなにダメージ。',
   },
   m7d_fire: {
-    name: 'みどりの火の玉', kind: 'monster', target: 'enemy',
-    effect: { type: 'magic', base: [230, 260], thr: 99, element: 'fire' }, cast: '{a}の口から、みどりの火の玉が、{t}にとんだ！', anim: 'a7d_fire',
+    name: '緑の火の玉', kind: 'monster', target: 'enemy',
+    effect: { type: 'magic', base: [230, 260], thr: 99, element: 'fire' }, cast: '{a}の口から、緑の火の玉が、{t}にとんだ！', anim: 'a7d_fire',
     desc: '火の玉をはいて、1人に炎の大ダメージ。',
   },
   m7d_roar: {
@@ -139,7 +139,7 @@ export const C7I_ABILITIES = {
   },
   m7d_breath: {
     name: '黒いほのおのいき', kind: 'monster', target: 'enemies',
-    effect: { type: 'c7iBreath' }, cast: '{a}は、大きくいきをすいこんで…\n黒いほのおを、ゴオオオッ！とはいた！', anim: 'a7d_breath',
+    effect: { type: 'c7iBreath' }, cast: '{a}は、大きくいきを吸い込んで…\n黒いほのおを、ゴオオオッ！とはいた！', anim: 'a7d_breath',
     desc: '黒いほのおのいきで、敵みんなに炎の大ダメージ。身を守ると半分になる。',
   },
 
@@ -162,12 +162,12 @@ export const C7I_ABILITIES = {
   },
   m7h_hide: {
     name: 'やみがくれ', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'eva', add: 0.18, dur: 30 }, cast: '{a}は、やみの中に、すうっととけこんだ…', anim: 'a7h_hide',
-    desc: 'やみにとけこみ、攻撃を当たりにくくする。',
+    effect: { type: 'buff', stat: 'eva', add: 0.18, dur: 30 }, cast: '{a}は、闇の中に、すうっと溶け込んだ…', anim: 'a7h_hide',
+    desc: '闇に溶け込み、攻撃を当たりにくくする。',
   },
   m7h_dark: {
     name: 'ひとりぼっちのやみ', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [150, 172], thr: 99, element: 'dark' }, cast: '{a}「どうせ、だれもわかってくれない…」\nまわりが、真っ暗になった！', anim: 'a7h_dark',
+    effect: { type: 'magic', base: [150, 172], thr: 99, element: 'dark' }, cast: '{a}「どうせ、だれも分かってくれない…」\n周りが、真っ暗になった！', anim: 'a7h_dark',
     desc: '真っ暗なやみで、敵みんなに闇のダメージ。',
   },
   m7h_throw: {

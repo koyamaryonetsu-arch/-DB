@@ -52,7 +52,7 @@ export const MONSTERS_C8A = {
     race: 'demon', size: 'm', hit: 'slash', region: 6,
     resist: { light: 1.3, dark: 0.7, fire: 1.0, ice: 1.0, poison: 0.5, sleep: 0.6, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_sword', 80] },
     actions: [{ w: 3, id: 'm8n_pg_slash' }, { w: 2, id: 'm8n_pg_rush', cond: 'notRecent:m8n_pg_rush' }, { w: 1, id: 'm8n_pg_guard', cond: 'notRecent:m8n_pg_guard' }, { w: 1, id: 'attack' }],
-    desc: '大臣にあやつられた、王宮の衛兵。ターバンをまき、三日月の形の刀を振り回す。目がぼんやりしている。光がよく効く。',
+    desc: '大臣に操られた、王宮の衛兵。ターバンをまき、三日月の形の刀を振り回す。目がぼんやりしている。光がよく効く。',
   },
   // サンボ: 砂の 中から のびる、まるい サボテンの つみかさね（マリオの 敵）
   sanbo: {
@@ -60,7 +60,7 @@ export const MONSTERS_C8A = {
     race: 'plant', size: 'm', hit: 'bash', region: 6,
     resist: { fire: 1.4, ice: 0.9, bolt: 1.0, wind: 0.8, poison: 0.4, sleep: 0.6, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_axe', 80] },
     actions: [{ w: 3, id: 'm8n_sb_needle' }, { w: 2, id: 'm8n_sb_roll', cond: 'notRecent:m8n_sb_roll' }, { w: 1, id: 'm8n_sb_grow', cond: 'notRecent:m8n_sb_grow' }, { w: 1, id: 'attack' }],
-    desc: 'まるいサボテンが、いくつもつみかさなった魔物。とげで、ちくちくさしてくる。上の顔だけが本体らしい。炎がよく効く。',
+    desc: '丸いサボテンが、いくつも積み重なった魔物。とげで、ちくちくさしてくる。上の顔だけが本体らしい。炎がよく効く。',
   },
   // コブラー: つぼの 中や 砂の 中から とび出す へび（マリオの 敵。水かげの大へびの 絵の 色がえ。金色の へびと 砂だまり）
   cobrar: {
@@ -78,7 +78,7 @@ export const MONSTERS_C8A = {
     race: 'spirit', size: 'm', flying: true, hit: 'claw', region: 6,
     resist: { wind: 1.4, light: 1.1, dark: 0.4, fire: 0.9, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_staff', 80] },
     actions: [{ w: 3, id: 'm8n_ls_smoke' }, { w: 2, id: 'm8n_ls_haze', cond: 'notRecent:m8n_ls_haze' }, { w: 2, id: 'm8n_ls_arm' }, { w: 1, id: 'attack' }],
-    desc: '大臣の黒いランプから、もれ出たけむりの精。むらさきのけむりで、まわりをまどわせる。風でふきとびやすい。',
+    desc: '大臣の黒いランプから、もれ出たけむりの精。むらさきのけむりで、周りをまどわせる。風で吹き飛びやすい。',
   },
   // 月のスカラベ: 2つに われる 金の スカラベ（ディズニー〈アラジンの 金の スカラベ〉。黄金虫の 絵の 色がえ。月の 光で 銀色）。めったに 見ない
   moon_scarab: {
@@ -86,7 +86,7 @@ export const MONSTERS_C8A = {
     race: 'beast', size: 'm', flying: true, hit: 'bite', region: 6, art: 'gold_beetle', artScale: 1.1, tint: { hueTo: 222, sat: 0.45, light: 1.2 },
     resist: { bolt: 1.35, light: 0.6, dark: 1.1, fire: 1.0, ice: 1.0, poison: 0.3, sleep: 0.4, confuse: 0.4 }, drops: { common: ['moon_drop', 20], rare: ['c7i_snow_fan', 80] },
     actions: [{ w: 3, id: 'm8n_ms_beam' }, { w: 2, id: 'm8n_ms_split', cond: 'notRecent:m8n_ms_split' }, { w: 1, id: 'm8n_ms_shine', cond: 'notRecent:m8n_ms_shine' }, { w: 1, id: 'attack' }],
-    desc: '月の光をあびて、銀色にかがやくスカラベ。2つにわれて、秘密の場所へみちびくといわれる。めったに姿を見せない。雷がよく効く。',
+    desc: '月の光を浴びて、銀色にかがやくスカラベ。2つにわれて、秘密の場所へ導くといわれる。めったに姿を見せない。雷がよく効く。',
   },
 
   // ── Step 1 の さいご: オウムのイアゴン（中ボス。Lv81）──
@@ -140,7 +140,7 @@ export const MONSTERS_C8A = {
     phases: [
       { hpBelow: 0.15, msg: ['魔人のけむりの体が、ゆらゆらとうすくなってきた…！', '守りが弱くなった！'], debuff: { def: 0.85 } },
     ],
-    desc: '王のそばに仕える大臣ジャハール。へびのつえで人をあやつる。正体をあらわすと、大きなコブラ、そしてランプの魔人に姿をかえる。',
+    desc: '王のそばに仕える大臣ジャハール。へびのつえで人を操る。正体をあらわすと、大きなコブラ、そしてランプの魔人に姿を変える。',
   },
 };
 
@@ -153,7 +153,7 @@ export const C8A_HIDDEN = {
     race: 'material', size: 'm', flying: true, speed: 0.001, hit: 'bash', noBefriend: true, c8staff: true,
     resist: { ...PART_RESIST, light: 1.6, dark: 0.5, fire: 1.0, ice: 1.0, bolt: 1.2, wind: 1.0 },
     drops: {}, actions: [{ w: 1, id: 'm8j_staff_glow' }],
-    desc: 'ジャハールのへびのつえ。ルビーの目で見つめて、人をあやつる。こわすと、さいみんじゅつがとける。光がよく効く。',
+    desc: 'ジャハールのへびのつえ。ルビーの目で見つめて、人を操る。こわすと、さいみんじゅつがとける。光がよく効く。',
   },
   // 魔人の 黒いランプ（3だんめ。こわすと 魔人が ランプに すいこまれる）
   [C8_LAMP]: {
@@ -161,7 +161,7 @@ export const C8A_HIDDEN = {
     race: 'material', size: 'm', flying: true, speed: 0.001, hit: 'bash', noBefriend: true, c8lamp: true,
     resist: { ...PART_RESIST, light: 1.5, dark: 0.5, fire: 1.0, ice: 1.0, bolt: 1.3, wind: 1.0 },
     drops: {}, actions: [{ w: 1, id: 'm8g_lamp_glow' }],
-    desc: '魔人の力がつまった、黒いランプ。こわすと、魔人は自分のランプにすいこまれてしまう。光と雷がよく効く。',
+    desc: '魔人の力がつまった、黒いランプ。こわすと、魔人は自分のランプに吸い込まれてしまう。光と雷がよく効く。',
   },
 };
 

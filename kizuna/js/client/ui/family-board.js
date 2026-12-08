@@ -2,8 +2,8 @@
 //   一覧は 見出しだけ（だれが・何を・いつ）。なりかた・覚えかたは その 行で「見る」を おした 時だけ 出る（ネタバレ よけ）
 //   まだ 見ていない 知らせが あると メニューに ●（キャラごとの c.boardSeen）。
 //   だれかの 知らせが のると、遊んでいる 人に 小さな 知らせ（戦いの 間は 戦いが おわってから）
-import { el, esc, toast } from './dom.js?v=2c05a166649e';
-import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=2c05a166649e';
+import { el, esc, toast } from './dom.js?v=b4a0d7e779b4';
+import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=b4a0d7e779b4';
 
 export const BOARD_TOAST = '家族の掲示板に、\n新しい知らせがあります';
 const TOAST_GAP = 8000;
@@ -89,7 +89,7 @@ function rowItem(r) {
   const head = `<span class="fb-tag fb-${esc(r.kind)}">${esc(r.tag)}</span><span class="fb-tt">${esc(r.title)}</span>`;
   const when = `<span class="ln fb-when">${esc(boardWhen(r.at))}${r.mine ? '　（自分）' : ''}</span>`;
   const body = r.open ? `<span class="ln fb-detail">${esc(r.detail)}</span>` : '';
-  return { html: head + when + body, value: r.id, right: r.open ? 'とじる' : '見る', rightCls: 'fb-see', cls: `fb-row ${r.unread ? 'unread' : ''} ${r.open ? 'open' : ''}` };
+  return { html: head + when + body, value: r.id, right: r.open ? '閉じる' : '見る', rightCls: 'fb-see', cls: `fb-row ${r.unread ? 'unread' : ''} ${r.open ? 'open' : ''}` };
 }
 
 // menu: FieldMenu（mkSub・back を 使う）。active: えらべる 画面か（false は 右の 見本）

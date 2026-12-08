@@ -28,7 +28,7 @@ export const TRIAL_MONSTERS = {
     race: 'human', size: 'm', boss: true, turns: 2, speed: 0.74, hit: 'slash', art: 'utsushimi',
     resist: { ...STATUS },
     actions: [{ w: 1, id: 'attack' }],
-    phases: [{ hpBelow: 0.4, msg: ['師匠のまぼろしが、にじ色の光につつまれた！', '「その力、最後まで見せてみよ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
+    phases: [{ hpBelow: 0.4, msg: ['師匠のまぼろしが、にじ色の光に包まれた！', '「その力、最後まで見せてみよ！」…攻撃力が上がった！'], buff: { atk: 1.15 } }],
     desc: '職業の試練で戦う、師匠のまぼろし。その職業の技を使ってくる。',
   },
 };

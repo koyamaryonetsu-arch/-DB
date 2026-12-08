@@ -53,7 +53,7 @@ const TREASURE = {
   // 7階（休み所）
   c8ct_star_staff: { ...W('staff', 4, 1.95), ...TK, name: '星読みの空のつえ', bonus: { mag: 40, heal: 34 }, mpRegen: 1, resist: { bolt: 0.85 }, desc: '先に、小さな星の石がかがやくつえ。魔力と回復の力が上がる。行動するたびにMPが1もどる。' },
   // 8階（ボスの 間の 前）
-  c8ct_iron_axe: { ...W('axe', 4, K[8]), ...TK, name: 'くろがねの大オノ', bonus: { str: 18, hp: 30 }, crit: 0.03, resist: { fire: 0.85 }, desc: '空中要塞の大橋をささえていたのと同じ、大きな黒い鉄のオノ。今までのどのオノよりも強い。会心が出やすい。' },
+  c8ct_iron_axe: { ...W('axe', 4, K[8]), ...TK, name: 'くろがねの大オノ', bonus: { str: 18, hp: 30 }, crit: 0.03, resist: { fire: 0.85 }, desc: '空中要塞の大橋を支えていたのと同じ、大きな黒い鉄のオノ。今までのどのオノよりも強い。会心が出やすい。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────
@@ -62,7 +62,7 @@ const BOSS = {
   // マジカメック: 1人 1つの アクセサリー（drops.boss）と、マジカメックの魔法のつえ（drops.rare の 1回に 1回。今までで いちばん 強い つえ）
   c8k_magic_charm: {
     ...C(3), ...PB, boss: 'c8_kamek', unique: true, name: '魔法使いのめがね', bonus: { hp: 114, str: 30, def: 30, mag: 34, agi: 30, heal: 24 }, resist: { bolt: 0.7, confuse: 0.6 },
-    desc: 'マジカメックが落としていった、まるいめがね。だれでも装備でき、すべての力が大きく上がる。雷に強く、混乱しにくい。',
+    desc: 'マジカメックが落としていった、まるいめがね。だれでも装備でき、全ての力が大きく上がる。雷に強く、混乱しにくい。',
   },
   c8k_magic_staff: {
     ...W('staff', 5, 1.98), ...PB, boss: 'c8_kamek', name: 'マジカメックの魔法のつえ', bonus: { mag: 46, heal: 32 }, mpRegen: 1, resist: { bolt: 0.8 },
@@ -71,7 +71,7 @@ const BOSS = {
   // 初代大魔王クッパード: 1人 1つの アクセサリーと、大魔王のツメ（今までで いちばん 強い ツメ）
   c8w_king_charm: {
     ...C(3), ...PB, boss: 'c8_bowser', unique: true, name: '大魔王のトゲの腕輪', bonus: { hp: 118, str: 34, def: 30, mag: 30, agi: 28, heal: 24 }, resist: { fire: 0.6, blast: 0.8 },
-    desc: 'クッパードのうでにはまっていた、トゲトゲの腕輪。だれでも装備でき、すべての力が大きく上がる。炎に強い。',
+    desc: 'クッパードの腕にはまっていた、トゲトゲの腕輪。だれでも装備でき、全ての力が大きく上がる。炎に強い。',
   },
   c8w_king_claw: {
     ...W('claw', 5, 2.0), ...PB, boss: 'c8_bowser', name: '大魔王のツメ', bonus: { str: 22, agi: 14 }, crit: 0.04, resist: { fire: 0.8 },
@@ -82,9 +82,9 @@ const BOSS = {
 // ───── 時をこえる手紙の ごほうび（src: 'letter7'。千年前で うめた 物が、今の その 場所で 見つかる）─────
 const LT = { src: 'letter7' };
 const LETTER = {
-  c8cl_spring_necklace: { ...C(4), ...LT, name: '泉のしずくの首飾り', bonus: { hp: 50, str: 15, mag: 16, agi: 15, heal: 14 }, resist: { fire: 0.85 }, desc: '千年前の手紙といっしょに、うめてあった首飾り。泉の水の色をしている。だれでも装備でき、すべての力が上がる。' },
+  c8cl_spring_necklace: { ...C(4), ...LT, name: '泉のしずくの首飾り', bonus: { hp: 50, str: 15, mag: 16, agi: 15, heal: 14 }, resist: { fire: 0.85 }, desc: '千年前の手紙と一緒に、埋めてあった首飾り。泉の水の色をしている。だれでも装備でき、全ての力が上がる。' },
   c8cl_wind_gi: { ...A('gi', 4, LK), ...LT, name: '里の風の道着', bonus: { str: 16, agi: 16, hp: 38 }, resist: { bolt: 0.85, paralyze: 0.7 }, desc: 'ミドリナの里の、風の模様の道着。力と素早さが上がる。しびれにくい。' },
-  c8cl_star_hat: { ...H(false, 4, LK), ...LT, name: '星見のとんがりぼうし', bonus: { hp: 44, mag: 11, heal: 9 }, resist: { bolt: 0.8, fire: 0.85 }, desc: '千年前の星読みの家に、つたわっていたぼうし。雷に強く、炎に少し強い。' },
+  c8cl_star_hat: { ...H(false, 4, LK), ...LT, name: '星見のとんがりぼうし', bonus: { hp: 44, mag: 11, heal: 9 }, resist: { bolt: 0.8, fire: 0.85 }, desc: '千年前の星読みの家に、伝わっていたぼうし。雷に強く、炎に少し強い。' },
 };
 
 for (const it of [...Object.values(TREASURE), ...Object.values(BOSS), ...Object.values(LETTER)]) {

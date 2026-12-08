@@ -43,7 +43,7 @@ export const MONSTERS_C9B = {
     race: 'beast', size: 'l', hit: 'claw', region: 6,
     resist: { bolt: 1.35, ice: 0.7, fire: 0.9, wind: 1.0, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_shield', 80] },
     actions: [{ w: 3, id: 'm9u_cr_pinch' }, { w: 2, id: 'm9u_cr_bubble', cond: 'notRecent:m9u_cr_bubble' }, { w: 1, id: 'm9u_cr_shell', cond: 'notRecent:m9u_cr_shell' }, { w: 1, id: 'attack' }],
-    desc: 'こうらに、すきとおったすいしょうが生えたカニ。とてもかたい。雷がよく効く。',
+    desc: 'こうらに、透き通ったすいしょうが生えたカニ。とてもかたい。雷がよく効く。',
   },
   // 光るキノコ: 大地の下で ぼうっと 光る キノコ（ねむりキノコの 色ちがい）
   c9b_kinoko: {
@@ -59,7 +59,7 @@ export const MONSTERS_C9B = {
     race: 'beast', size: 'm', flying: true, hit: 'bite', region: 6,
     resist: { light: 1.35, dark: 0.7, fire: 1.0, ice: 1.0, wind: 1.1, bolt: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.3 }, drops: { common: ['antidote', 14], rare: ['c7i_snow_boomerang', 80] },
     actions: [{ w: 3, id: 'm9u_bt_fang' }, { w: 2, id: 'm9u_bt_wave', cond: 'notRecent:m9u_bt_wave' }, { w: 1, id: 'm9u_bt_dive' }, { w: 1, id: 'attack' }],
-    desc: '大地の下の、暗い空をとぶ大きなコウモリ。音で、まわりを見ている。光がよく効く。',
+    desc: '大地の下の、暗い空を飛ぶ大きなコウモリ。音で、周りを見ている。光がよく効く。',
   },
 
   // ── 大地の下の 暗い 所（Lv100）──

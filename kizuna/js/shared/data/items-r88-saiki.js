@@ -5,7 +5,7 @@
 //   ・緑のメガネ・父のメガネ … マヒを 防ぐ（作品の「石に する 力」は ゲームに ないので マヒに おきかえ。4-7 の とおり）
 //   ・ゲルマニウムリング … 混乱を 防ぐ（テレパシーを 止める 指輪）
 //   名前の 直し（使える 字・かぶり）は 設計書の「実装メモ（G17班）」
-import { weapon, armor, head, acc, priceUp } from './items-r88-kit.js?v=2c05a166649e';
+import { weapon, armor, head, acc, priceUp } from './items-r88-kit.js?v=b4a0d7e779b4';
 
 const S = { work: 'saiki' };
 
@@ -14,11 +14,11 @@ export const SEIGYO = 'r88_sk_seigyo';
 const GEAR = {
   // ───── さいきくすお ─────
   r88_sk_megane: { ...head('mei'), ...S, name: '緑のメガネ', fx: [{ k: 'guard_paralyze', v: 6 }], bonus: { mag: 6 }, desc: '見た物を石にしてしまう力を、ふうじるための緑のメガネ。マヒにかかりにくい。' },
-  r88_sk_papa: { ...head('fu3'), ...S, name: '父のメガネ', fx: [{ k: 'guard_paralyze', v: 4 }], bonus: { agi: -6 }, desc: 'いそいでいた時に、かわりにかけたお父さんのメガネ。マヒにかかりにくいが、よく見えなくて素早さが少し下がる。' },
-  r88_sk_seigyo: { ...acc('den'), ...S, name: '頭の制御装置', bonus: { def: 90, hp: 110, agi: 40, heal: 24, mp: 30, mag: -30 }, use: { ability: 'r88u_sk_seigyo' }, desc: '強すぎる超能力をおさえるために、兄が作った頭のかざり。つけていると、守備力が大きく上がるが、攻撃魔力が下がる。使うと、制御装置をはずして、しばらく攻撃魔力がとても上がる。' },
-  r88_sk_germa: { ...acc('mei'), ...S, name: 'ゲルマニウムリング', fx: [{ k: 'guard_confuse', v: 6 }], bonus: { mag: 6 }, desc: 'まわりの心の声が聞こえないように、テレパシーを止める指輪。混乱にかかりにくい。' },
+  r88_sk_papa: { ...head('fu3'), ...S, name: '父のメガネ', fx: [{ k: 'guard_paralyze', v: 4 }], bonus: { agi: -6 }, desc: '急いでいた時に、代わりにかけたお父さんのメガネ。マヒにかかりにくいが、よく見えなくて素早さが少し下がる。' },
+  r88_sk_seigyo: { ...acc('den'), ...S, name: '頭の制御装置', bonus: { def: 90, hp: 110, agi: 40, heal: 24, mp: 30, mag: -30 }, use: { ability: 'r88u_sk_seigyo' }, desc: '強すぎる超能力をおさえるために、兄が作った頭のかざり。つけていると、守備力が大きく上がるが、攻撃魔力が下がる。使うと、制御装置を外して、しばらく攻撃魔力がとても上がる。' },
+  r88_sk_germa: { ...acc('mei'), ...S, name: 'ゲルマニウムリング', fx: [{ k: 'guard_confuse', v: 6 }], bonus: { mag: 6 }, desc: '周りの心の声が聞こえないように、テレパシーを止める指輪。混乱にかかりにくい。' },
   r88_sk_coffee: { ...acc('fu3'), ...S, name: 'コーヒーゼリー', fx: [{ k: 'mpregen', v: 4 }], desc: '一番の大好物。ひと口食べると、元気が出る。行動するたびにMPが少し回復する。' },
-  r88_sk_uniform: { ...armor('cloth', 'shop'), ...S, name: 'PK学園の制服', desc: 'ふつうの高校の、ふつうの制服。だれでも装備できる。' },
+  r88_sk_uniform: { ...armor('cloth', 'shop'), ...S, name: 'PK学園の制服', desc: '普通の高校の、普通の制服。だれでも装備できる。' },
   // ───── クラスの みんな ─────
   r88_sk_houtai: { ...acc('fu3'), ...S, name: '右手の包帯', bonus: { mag: 12 }, desc: '「漆黒の翼」を名乗る男の子が、右手にまいている包帯。中には、ふうじられた力が……あるらしい。攻撃魔力が上がる。' },
   r88_sk_ramen: { ...acc('fu3'), ...S, name: '燃堂のラーメン', fx: [{ k: 'guard_confuse', v: 4 }], desc: '何も考えていない友達の、大好きなラーメン。心の声が聞こえないので、混乱にかかりにくい。' },

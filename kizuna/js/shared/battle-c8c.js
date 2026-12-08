@@ -21,15 +21,15 @@
 // ・知っている 人（シミュレーター tools/sim-ch8.mjs。b.knowsCh6）:
 //   マジカメック … 魔法じんの 子分を いちばん 大きい 1回の 攻撃で たおしに いく（b.c8cNoAim … しない）
 //   クッパード … 橋のオノが ある 間は ぶきで たたく（たたく 人が 足りて いれば ほかは ふつう。b.c8cNoAxe … しない）・大技の 前に 身を 守る（b.c6NoGuard）
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { C8_KAMEK, C8_BOWSER, C8_AXE, KAMEK_KIDS, GIGA_ACTIONS, BOWSER_ACTIONS, GIGA_KID_ACTION, GIGA_NAME } from './data/monsters-c8c.js?v=2c05a166649e';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { C8_KAMEK, C8_BOWSER, C8_AXE, KAMEK_KIDS, GIGA_ACTIONS, BOWSER_ACTIONS, GIGA_KID_ACTION, GIGA_NAME } from './data/monsters-c8c.js?v=b4a0d7e779b4';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=2c05a166649e';
-import { canUse } from './ai.js?v=2c05a166649e';
-import { AUTO_GUARD } from './battle-ch6.js?v=2c05a166649e';
+import { atbRate, pub } from './battle.js?v=b4a0d7e779b4';
+import { canUse } from './ai.js?v=b4a0d7e779b4';
+import { AUTO_GUARD } from './battle-ch6.js?v=b4a0d7e779b4';
 // 第2部 第8章 第4幕: 時の門番フリーゾン・心の ためし・ソリトゥスの 本当の すがた・かけつけ。battle-c8r.js
-import { setupC8r, c8rTurnStart, c8rEffect, c8rPlan, c8rPub, c8rDamage, c8rKill } from './battle-c8r.js?v=2c05a166649e';
+import { setupC8r, c8rTurnStart, c8rEffect, c8rPlan, c8rPub, c8rDamage, c8rKill } from './battle-c8r.js?v=b4a0d7e779b4';
 
 export { C8_KAMEK, C8_BOWSER, C8_AXE };
 export const GROW = 'm8k_grow';
@@ -89,11 +89,11 @@ export function setupC8c(b) {
     if (conf.kind === 'kamek') {
       e.c8km = { left: kamekConf(e).grow.every, aim: null, broom: false, summonCd: 0, tiny: 0, grows: 0, fizzles: 0, summons: 0 };
       for (const k of b.enemies) if (KAMEK_KIDS.includes(k.species)) kidUp(e, k);
-      lines.push(`${e.name}「ヒッヒッヒ…大魔王様の邪魔は、させませんぞ！」`, '（マジカメックが、子分に魔法をかけようとしたら、先にその子分をたおそう…！）');
+      lines.push(`${e.name}「ヒッヒッヒ…大魔王様の邪魔は、させませんぞ！」`, '（マジカメックが、子分に魔法をかけようとしたら、先にその子分を倒そう…！）');
     }
     if (conf.kind === 'bowser') {
       e.c8bw = { form: 1, left: bowserConf(e).pound.every, flicker: false, fallen: false, everGiga: false, regrow: 0, axe: null, atk0: e.atk, gigas: 0, falls: 0, pounds: 0, fires: 0 };
-      lines.push(`${e.name}「ガッハッハ！ワガハイこそ、空の大魔王クッパードさまだ！」`, '（まわりは、要塞の大橋…はしっこに、大きなオノがある…）');
+      lines.push(`${e.name}「ガッハッハ！ワガハイこそ、空の大魔王クッパードさまだ！」`, '（周りは、要塞の大橋…はしっこに、大きなオノがある…）');
     }
   }
   if (lines.length) b.emit({ t: 'msg', lines, dur: 1300 });
@@ -159,7 +159,7 @@ function kamekTurn(b, c, ev, stuck) {
       const t = pool[b.rng.int(0, pool.length - 1)];
       k.aim = t.id;
       t.c8aimed = true;
-      ev.lines.push(`${c.name}がつえをふると、${t.name}の足元に、魔法陣が浮かび上がった…！`, `（もうすぐ、${t.name}が大きくされてしまう…！先にたおせ！）`);
+      ev.lines.push(`${c.name}がつえをふると、${t.name}の足元に、魔法陣が浮かび上がった…！`, `（もうすぐ、${t.name}が大きくされてしまう…！先に倒せ！）`);
       ev.c8cAim = { id: c.id, who: t.id };
       ev.upd.push(t);
     } else k.left = kc.grow.aimAt + 1;
@@ -188,7 +188,7 @@ function bowserTurn(b, c, ev, stuck) {
     }
     if (w.regrow > 1) {
       w.regrow--;
-      if (w.regrow === 1) ev.lines.push(`${c.name}のむねで、黒い星のかけらが、また光り出した…！`, '（次にクッパードが動くと、また、ギガクッパードになる…！）');
+      if (w.regrow === 1) ev.lines.push(`${c.name}の胸で、黒い星のかけらが、また光り出した…！`, '（次にクッパードが動くと、また、ギガクッパードになる…！）');
       ev.c8cRegrow = { id: c.id, left: w.regrow };
     }
     if (w.left <= 1) {
@@ -295,7 +295,7 @@ function summon(b, c, ev) {
     kidUp(c, m);
     m.atb = b.rng.float(0, 30);
   }
-  ev.lines.push(added.length > 1 ? `${added.map((m) => m.name).join('と')}が、とびこんできた！` : `${added[0].name}が、とびこんできた！`);
+  ev.lines.push(added.length > 1 ? `${added.map((m) => m.name).join('と')}が、飛び込んできた！` : `${added[0].name}が、飛び込んできた！`);
   ev.joined = (ev.joined || []).concat(added.map(pub));
   ev.c8cSummon = { id: c.id, who: added.map((m) => m.id) };
   ev.upd.push(c);
@@ -370,7 +370,7 @@ function giga(b, c, ev) {
     ev.joined = (ev.joined || []).concat([pub(axe)]);
   }
   if (axe) {
-    post(ev).push(`（ギガクッパードは、かたくて、ダメージが通りにくい…！でも、橋のはしに、大きなオノがある…！ぶきで${gc.axeHits}回たたけば、橋がおちるかも…！）`);
+    post(ev).push(`（ギガクッパードは、かたくて、ダメージが通りにくい…！でも、橋のはしに、大きなオノがある…！ぶきで${gc.axeHits}回たたけば、橋が落ちるかも…！）`);
     ev.upd.push(axe);
   }
   ev.c8cGiga = { id: c.id, axe: axe?.id || null };
@@ -423,7 +423,7 @@ function fall(b, h, by, ev) {
   if (!ev) return;
   ev.results = ev.results || [];
   if (d > 0) ev.results.push({ id: h.id, dmg: d });
-  post(ev).push('ガラガラガラ…！橋が、くずれおちた！', `${MONSTERS[h.species].short || h.name}「うおおおおっ！？」`, `${h.name}は、下へおちて、もとの大きさにもどった！${d > 0 ? `（${d}のダメージ！）` : ''}`, '（クッパードは、目を回している！今のうちに攻撃だ！）');
+  post(ev).push('ガラガラガラ…！橋が、くずれおちた！', `${MONSTERS[h.species].short || h.name}「うおおおおっ！？」`, `${h.name}は、下へ落ちて、もとの大きさにもどった！${d > 0 ? `（${d}のダメージ！）` : ''}`, '（クッパードは、目を回している！今のうちに攻撃だ！）');
   ev.c8cFall = { id: h.id, by: by?.id || null, dmg: d };
   ev.upd.push(h);
 }
@@ -476,7 +476,7 @@ export function c8cDamage(b, c, t, dmg, info, ev) {
     // 黒い星の かけらが 光る（ギガに なる 前ぶれ）
     if (!w.flicker && (t.hp - dmg) / t.maxHp < bc.gigaAt + 0.07) {
       w.flicker = true;
-      post(ev).push(`${t.name}のむねで、黒い星のかけらが、あやしく光り始めた…！（もうすぐ、何かが起こりそうだ…！）`);
+      post(ev).push(`${t.name}の胸で、黒い星のかけらが、あやしく光り始めた…！（もうすぐ、何かが起こりそうだ…！）`);
       ev.c8cFlicker = { id: t.id };
       ev.upd.push(t);
     }

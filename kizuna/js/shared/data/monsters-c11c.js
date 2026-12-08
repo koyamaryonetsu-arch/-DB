@@ -33,7 +33,7 @@ export const C11C_ARM = 'c11c_marm';
 export const C11C_LEG = 'c11c_mleg';
 export const C11C_PARTS = [C11C_HEAD, C11C_ARM, C11C_LEG];
 export const MECHA_NAME = 'バラバラン3号';
-export const PART_NAME = { head: 'あたま', arm: 'うで', leg: 'あし' };
+export const PART_NAME = { head: '頭', arm: '腕', leg: '足' };
 // 幕の ボスと へいたい
 export const C11C_ACE = 'c11c_ace';
 export const C11C_GUARD = 'c11c_guard';
@@ -78,7 +78,7 @@ export const MONSTERS_C11C = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.35, ice: 1.0, wind: 1.0, bolt: 1.1, light: 0.8, dark: 1.0, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['star_sand', 12], rare: ['c7i_snow_helm', 80] },
     actions: [{ w: 3, id: 'm11c_ts_spear' }, { w: 2, id: 'm11c_ts_star', cond: 'notRecent:m11c_ts_star' }, { w: 1, id: 'attack' }],
-    desc: '星のマークのトランプの兵隊。やりの先から、星をとばす。炎がよく効く。',
+    desc: '星のマークのトランプの兵隊。やりの先から、星を飛ばす。炎がよく効く。',
   },
   // てんびんどり: 光の はかりを せおった 鳥（新しい 絵）
   c11c_bird: {
@@ -114,7 +114,7 @@ export const MONSTERS_C11C = {
     race: 'material', size: 'm', hit: 'slash', region: 6,
     resist: { fire: 1.1, ice: 1.3, wind: 1.0, bolt: 1.0, light: 0.6, dark: 1.1, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['silver_shard', 12], rare: ['c7i_snow_robe', 80] },
     actions: [{ w: 3, id: 'm11c_tu_spear' }, { w: 1, id: 'm11c_tu_sun', cond: 'notRecent:m11c_tu_sun' }, { w: 2, id: 'attack' }],
-    desc: '太陽のマークのトランプの兵隊。お日様の光で、仲間の傷をなおす。氷がよく効く。',
+    desc: '太陽のマークのトランプの兵隊。お日様の光で、仲間の傷を治す。氷がよく効く。',
   },
   // さくのひかりガ: こはくガの 色ちがい（光の さくの 色）
   c11c_moth: {
@@ -122,7 +122,7 @@ export const MONSTERS_C11C = {
     race: 'beast', size: 'm', flying: true, hit: 'magic', region: 6,
     resist: { fire: 1.35, ice: 0.9, wind: 1.1, bolt: 1.0, light: 0.7, dark: 1.0, poison: 0.5, sleep: 0.3, confuse: 0.4 }, drops: { common: ['moonherb', 10], rare: ['c7i_snow_boomerang', 80] },
     actions: [{ w: 3, id: 'm11c_mt_dust' }, { w: 2, id: 'm11c_mt_flit', cond: 'notRecent:m11c_mt_flit' }, { w: 1, id: 'attack' }],
-    desc: '光のさくのまわりを、ひらひらとぶガ。はねのこなが、ちくちくする。炎がよく効く。',
+    desc: '光のさくの周りを、ひらひらとぶガ。はねのこなが、ちくちくする。炎がよく効く。',
   },
 
   // ── 中ボス: 3人組の メカ 3号 バラバラン3号（3つの 体。Lv123）──
@@ -132,14 +132,14 @@ export const MONSTERS_C11C = {
     drops: { boss: ['c11cb_gear_badge'], bonus: ['limit_stone'] }, resist: PART_RES,
     c11c: { ...MECHA, role: 'head' },
     actions: [{ w: 3, id: 'm11h_beam' }, { w: 1, id: 'm11h_horn', cond: 'notRecent:m11h_horn' }],
-    desc: 'バラバラン3号のあたま。目から、ビームを出す。',
+    desc: 'バラバラン3号の頭。目から、ビームを出す。',
   },
   [C11C_ARM]: {
     ...PART, name: 'バラバランのうで', lv: 123, hp: 4300, str: 2350, exp: 12000, speed: 0.66,
     drops: { boss: ['c11cb_gear_badge'] }, resist: PART_RES,
     c11c: { ...MECHA, role: 'arm' },
     actions: [{ w: 3, id: 'm11r_punch' }, { w: 1, id: 'm11r_grab', cond: 'notRecent:m11r_grab' }],
-    desc: 'バラバラン3号のうで。ぐるぐる回ったあと、ロケットパンチがとんでくる。',
+    desc: 'バラバラン3号の腕。ぐるぐる回ったあと、ロケットパンチがとんでくる。',
   },
   [C11C_LEG]: {
     ...PART, name: 'バラバランのあし', lv: 123, hp: 4300, str: 2200, exp: 12000, speed: 0.6,
@@ -182,7 +182,7 @@ export const MONSTERS_C11C = {
       monK: { hp: 0.1, atk: 0 },
     },
     actions: [{ w: 1, id: 'm11a_lay' }],
-    desc: '王宮の大とびらを守る、近衛の隊長。これから使うわざのカードを、先にならべる。',
+    desc: '王宮の大とびらを守る、近衛の隊長。これから使うわざのカードを、先に並べる。',
   },
   // トランプの へいたい（隊長の まわりに 2体。たおしても しばらくすると もどる）
   [C11C_GUARD]: {
@@ -193,7 +193,7 @@ export const MONSTERS_C11C = {
     resist: { ...BOSS_STATUS, fire: 1.3, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0 },
     c11c: { kind: 'guard' },
     actions: [{ w: 3, id: 'm11g_spear' }, { w: 1, id: 'm11g_salute', cond: 'notRecent:m11g_salute' }],
-    desc: '隊長のまわりをかためる、トランプの兵隊。やりで、つついてくる。',
+    desc: '隊長の周りを固める、トランプの兵隊。やりで、つついてくる。',
   },
 };
 

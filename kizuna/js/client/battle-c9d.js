@@ -6,9 +6,9 @@
 // ・ムウ: 画面の 上の まどに 2体の HPの 線（同じくらいに けずる ため）と 今 どう すると よいか。分かれる 前は 出さない
 //   ばたんきゅう（え の コマ 2・3。たおれても 消えない）・勝つと すわりこむ（コマ 4・5）・おかしビームの ねらい・いっしょに ドーン・ぷんぷん
 // ・おかし: 仲間の まどを ピンクに（c9dStatus。client/battle-c9a.js の c9aStatus から）
-import { C9D_MU, C9D_MUMU } from '../shared/data/monsters-c9d.js?v=2c05a166649e';
-import { SONG } from '../shared/data/abilities-c9d.js?v=2c05a166649e';
-import { monsterCanvas } from './render/monsters.js?v=2c05a166649e';
+import { C9D_MU, C9D_MUMU } from '../shared/data/monsters-c9d.js?v=b4a0d7e779b4';
+import { SONG } from '../shared/data/abilities-c9d.js?v=b4a0d7e779b4';
+import { monsterCanvas } from './render/monsters.js?v=b4a0d7e779b4';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C9D_OWN_TELE = [C9D_MU, C9D_MUMU];
@@ -112,14 +112,14 @@ export function muHtml(list) {
   let tx;
   let cls = 'c9d-top';
   if (win) { tx = 'ふたりとも、すわりこんだ！'; cls += ' win'; } else if (ko && up.length) {
-    tx = `今だ！${MU_LABEL[up[0].species]}もたおそう！`;
+    tx = `今だ！${MU_LABEL[up[0].species]}も倒そう！`;
     cls += ' warn';
   } else if (up.length === 2 && up.every((c) => c.muTired)) {
-    tx = '2体ともへとへと！今だ、一気にたおそう！';
+    tx = '2体ともへとへと！今だ、一気に倒そう！';
     cls += ' warn';
   } else if (up.some((c) => c.muTired)) tx = `${MU_LABEL[up.find((c) => c.muTired).species]}はへとへと。もう片方も、へとへとにしよう`;
   else if (mad) tx = `${MU_LABEL[mad.species]}がおこっている！HPの多い方をけずろう`;
-  else if (mus.every((c) => c.muWake === 0)) tx = '2体とも、たおそう！';
+  else if (mus.every((c) => c.muWake === 0)) tx = '2体とも、倒そう！';
   else tx = '同じくらいにけずって、2体ともへとへとにしよう！';
   return { html: `<div class="rows">${rows}</div><div class="tx">${esc(tx)}</div>`, cls };
 }
@@ -222,22 +222,22 @@ export function c9dPresent(scene, ev) {
     scene.c9spica.song = { ...sg };
     c9dHud(scene);
   }
-  if (ev.c9Spica?.songReady) good(pt('スピカの歌がたまった！「星のうた」が使える！', '「星のうた」が使える！'), 'sparkle');
-  if (ev.c9dSong) good(pt('スピカの星のうた！みんな元気になった！', '星のうた！みんな元気に！'), 'sparkle');
-  if (ev.c9mSplit) { scene.shake?.(400, 4); warn(pt(ev.c9mSplit.wake === false ? 'ムウが2体に分かれた！2体とも、たおそう！' : 'ムウが2体に分かれた！同じくらいにけずろう！', 'ムウが2体に分かれた！')); }
+  if (ev.c9Spica?.songReady) good(pt('スピカの歌がたまった！「星の歌」が使える！', '「星の歌」が使える！'), 'sparkle');
+  if (ev.c9dSong) good(pt('スピカの星の歌！みんな元気になった！', '星の歌！みんな元気に！'), 'sparkle');
+  if (ev.c9mSplit) { scene.shake?.(400, 4); warn(pt(ev.c9mSplit.wake === false ? 'ムウが2体に分かれた！2体とも、倒そう！' : 'ムウが2体に分かれた！同じくらいにけずろう！', 'ムウが2体に分かれた！')); }
   if (ev.c9mKO) good(pt(`${nm(ev.c9mKO.id)}がばたんきゅう！${nm(ev.c9mKO.by)}はへとへとで起こせない！`, `${nm(ev.c9mKO.id)}がばたんきゅう！`));
-  if (ev.c9mWake) warn(pt('すぐ起こされた…！2体とも、へとへとにしてから、たおそう！', 'すぐ起こされた…！'));
+  if (ev.c9mWake) warn(pt('すぐ起こされた…！2体とも、へとへとにしてから、倒そう！', 'すぐ起こされた…！'));
   if (ev.c9mAngry) warn(pt('仲間外れは、いやだ！HPの多い方がおこった！', '仲間外れは、いやだ！'));
   if (ev.c9mBeamUp) warn(pt(`！おかしビームが来る…ねらいは${nm(ev.c9mBeamUp.aim)}！防御で守ろう！`, `ねらいは${nm(ev.c9mBeamUp.aim)}！防御！`));
   if (ev.c9mBeam) {
     if (ev.c9mBeam.blocked) good(pt('防御で、おかしビームを跳ね返した！', '跳ね返した！'), 'sparkle');
-    else warn(pt(`${nm(ev.c9mBeam.to)}がおかしにされた！スピカの星のうたでなおそう！`, `${nm(ev.c9mBeam.to)}がおかしに！`));
+    else warn(pt(`${nm(ev.c9mBeam.to)}がおかしにされた！スピカの星の歌でなおそう！`, `${nm(ev.c9mBeam.to)}がおかしに！`));
   }
-  if (ev.c9mDoonUp) warn(pt('！いっしょにドーンが来る！「防御」でそなえよう！', 'ドーンが来る！防御！'));
+  if (ev.c9mDoonUp) warn(pt('！いっしょにドーンが来る！「防御」で備えよう！', 'ドーンが来る！防御！'));
   if (ev.c9mDoon) scene.shake?.(900, 10);
   if (ev.c9mWin) {
     scene.shake?.(400, 3);
-    good(pt('ムウとムウムウは、すわりこんだ！', '2人は、すわりこんだ！'), 'sparkle');
+    good(pt('ムウとムウムウは、すわりこんだ！', '2人は、座りこんだ！'), 'sparkle');
     // たおれた 魔物の しるしは かかれない（client/battle.js）ので、上の まども ここで 勝った 形に
     const t = muHtml((scene.enemies?.() || []).map((c) => (isMu(c) && !c.muHide ? { ...c, alive: false, hp: 0, muSit: 1, muKO: 0, muStage: 1 } : c)));
     showTop(scene, t.html, t.cls);
@@ -253,7 +253,7 @@ export function c9dCmdItems(scene, a) {
   items.push({ html: '<span class="dual-cmd">スピカ：星のうた</span>', value: 'c9dsong', cls: 'k-dual' });
   const allies = scene.allies?.() || [];
   const stuck = allies.filter((x) => x.alive && (x.status || []).some((k) => ['okashi', 'sleep', 'paralyze', 'confuse', 'poison'].includes(k)));
-  info = stuck.length ? `${stuck.map((x) => x.name).join('と')}を、スピカの「星のうた」でなおそう！` : 'スピカの歌がたまっている！「星のうた」で、みんなの悪い状態をなおし、HPを少し回復できる。';
+  info = stuck.length ? `${stuck.map((x) => x.name).join('と')}を、スピカの「星の歌」でなおそう！` : 'スピカの歌がたまっている！「星の歌」で、みんなの悪い状態を治し、HPを少し回復できる。';
   return { items, info };
 }
 export function c9dCmdPick(scene, a, value) {

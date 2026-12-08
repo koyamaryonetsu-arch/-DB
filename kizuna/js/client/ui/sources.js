@@ -2,11 +2,11 @@
 //   入手先は shared/item-sources.js（魔物は 出る 場所・ダンジョンの 名前。図鑑で 見て いない 魔物は ？？？で 場所だけ）
 //   魔物を えらぶと game.hunt に 入れる。フィールドの その 魔物（いっしょに いる 群れも）が 赤く 光る（field.js）
 //   素材が 手に入るか、ボタンの「やめる」で おわる（HuntButton）
-import { el, esc, toast } from './dom.js?v=2c05a166649e';
-import { ITEMS } from '../../shared/data/items.js?v=2c05a166649e';
-import { MONSTERS } from '../../shared/data/monsters.js?v=2c05a166649e';
-import { itemCount } from '../../shared/stats.js?v=2c05a166649e';
-import { itemSources, sourceText } from '../../shared/item-sources.js?v=2c05a166649e';
+import { el, esc, toast } from './dom.js?v=b4a0d7e779b4';
+import { ITEMS } from '../../shared/data/items.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../../shared/data/monsters.js?v=b4a0d7e779b4';
+import { itemCount } from '../../shared/stats.js?v=b4a0d7e779b4';
+import { itemSources, sourceText } from '../../shared/item-sources.js?v=b4a0d7e779b4';
 
 const nameOf = (id) => ITEMS[id]?.name || id;
 const seenBy = (c) => (sp) => !!c?.bestiary?.[sp];
@@ -77,7 +77,7 @@ export class HuntButton {
     }
     const show = !!g.hunt && g.state === 'field';
     if (show) {
-      const label = `さがす：${nameOf(g.hunt.item)}（やめる）`;
+      const label = `探す：${nameOf(g.hunt.item)}（やめる）`;
       if (this.btn.textContent !== label) this.btn.textContent = label;
     }
     if (this.btn.hidden === show) this.btn.hidden = !show;

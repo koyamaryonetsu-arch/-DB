@@ -1,8 +1,8 @@
 // カジノの 景品と メダル王の ごほうび（items.js で まぜる）
 // ・どれも 店では 買えない（price: 0）。売ると 少しだけ（コインで 買うより ずっと 安い）
 // ・ランク4〜5（第2章の カモメ港の 品より 少し 強い）。40枚・50枚の ごほうびは これからの 章の ランク6
-import { ITEMS_CASINO_R37, CASINO_R37_KANA } from './items-casino-r37.js?v=2c05a166649e';
-import { ITEMS_SUGOROKU_R50, SUGOROKU_R50_KANA } from './items-sugoroku-r50.js?v=2c05a166649e';
+import { ITEMS_CASINO_R37, CASINO_R37_KANA } from './items-casino-r37.js?v=b4a0d7e779b4';
+import { ITEMS_SUGOROKU_R50, SUGOROKU_R50_KANA } from './items-sugoroku-r50.js?v=b4a0d7e779b4';
 
 export const ITEMS_CASINO = {
   // ───── カジノの 景品 ─────
@@ -52,7 +52,7 @@ export const ITEMS_CASINO = {
   // ───── だいじな もの（数は c.medalSpots で 数える。メニューの 表示に 使う）─────
   small_medal: {
     name: '小さなメダル', type: 'key',
-    desc: '星の模様がきざまれた小さなメダル。世界中にかくされていて、メダル王が集めている。',
+    desc: '星の模様が刻まれた小さなメダル。世界中に隠されていて、メダル王が集めている。',
   },
 };
 

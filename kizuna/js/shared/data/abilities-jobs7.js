@@ -18,7 +18,7 @@ export const JOB7_ABILITIES = {
         { type: 'atbSet', sub: 45, chance: 0.6, msg: '{t}は目を回して動けない！', failMsg: '{t}は、なんとか立ち上がった！' },
       ],
     },
-    desc: '刀のみねで、敵1体を強く打つ。たおさずにHPを1のこし、目を回して動きが止まることもある。', cast: '{a}「安心せい、峰打ちじゃ」', anim: 'slash_heavy',
+    desc: '刀のみねで、敵1体を強く打つ。倒さずにHPを1残し、目を回して動きが止まることもある。', cast: '{a}「安心せい、峰打ちじゃ」', anim: 'slash_heavy',
   },
   ab_kao: {
     name: '余の顔を見忘れたか', kana: 'よのかおをみわすれたか', kind: 'skill', job: 'abarenbo_shogun', mp: 16, target: 'enemies', role: 'sup',
@@ -39,7 +39,7 @@ export const JOB7_ABILITIES = {
   ab_meyasu: {
     name: '目安箱', kana: 'めやすばこ', kind: 'skill', job: 'abarenbo_shogun', mp: 20, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [110, 135], thr: 60 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: '町のみんなの声がとどく目安箱。仲間全員のHPを回復して、悪いじょうたいを治す。', cast: '{a}は目安箱をあけた。「みなの声、しかと聞いたぞ」', anim: 'heal2',
+    desc: '町のみんなの声が届く目安箱。仲間全員のHPを回復して、悪いじょうたいを治す。', cast: '{a}は目安箱を開けた。「みなの声、しかと聞いたぞ」', anim: 'heal2',
   },
   ab_onari: {
     name: '上様のおなり', kana: 'うえさまのおなり', kind: 'skill', job: 'abarenbo_shogun', mp: 20, target: 'allies', role: 'sup',

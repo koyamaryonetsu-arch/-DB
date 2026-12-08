@@ -48,7 +48,7 @@ export const SQ = {
   U: { t: 'wheel', name: 'ルーレット' },
   Q: { t: 'hunt', name: '宝探し' },
   N: { t: 'merchant', name: 'すごろく商人' },
-  Y: { t: 'gift', name: '魔物のおみやげ' },
+  Y: { t: 'gift', name: '魔物のお土産' },
   A: { t: 'cheer', name: '家族の応援' },
   J: { t: 'hole', name: '落とし穴' },
   E: { t: 'ladder', name: 'はしご' },
@@ -116,7 +116,7 @@ export const SUGOROKU_MAP = 'sugoroku_hall';
 export const BOARDS_SRC = [
   {
     id: 'b0', tier: 0, name: 'はじまりのすごろく', theme: 'grass', tickets: 1, rolls: 7, lv: 1,
-    desc: 'まっすぐな20マス。初めての人にぴったり。ボーナスチャンスや魔物のおみやげもある。',
+    desc: '真っ直ぐな20マス。初めての人にぴったり。ボーナスチャンスや魔物のお土産もある。',
     lanes: [{ id: 'a', at: [0, 0], dirs: 'RRRRDDLLLLDDRRRRDDL', sq: 'OGI+?GTIHFGAIBGYTI?Z' }],
     params: { a9: { n: 2 }, a13: { n: 2 } },
     gold: [30, 80],
@@ -388,15 +388,15 @@ export function squareText(board, s) {
   switch (s.t) {
     case 'start': return 'スタート。ここから出発！';
     case 'goal': return 'ゴール！大きな景品がもらえる。';
-    case 'none': return '一休みのマス。何もおこらない。';
+    case 'none': return '一休みのマス。何も起こらない。';
     case 'gold': return 'ゴールドがもらえる。';
     case 'item': return '道具がもらえる。';
     case 'inn': return '宿屋のマス。みんなのHPとMPが回復する。';
-    case 'trap': return 'わなのマス。何がおこるかな…？';
+    case 'trap': return 'わなのマス。何が起こるかな…？';
     case 'fwd': return `前へ${s.n}マス進む。`;
     case 'back': return `後ろへ${s.n}マスもどる。`;
-    case 'warp': return `ワープのマス。遠くのマスへとぶ。`;
-    case 'event': return '何がおこるかは、止まった時のおたのしみ！';
+    case 'warp': return `ワープのマス。遠くのマスへ飛ぶ。`;
+    case 'event': return '何が起こるかは、止まった時のおたのしみ！';
     case 'battle': return '魔物と戦う。勝つとゴールドがもらえる。負けるとすごろくは終わり。';
     case 'chest': return '宝箱のマス。よい品が入っている。';
     case 'switch': return 'スイッチのマス。止まると、道が切り替わる。';
@@ -407,15 +407,15 @@ export function squareText(board, s) {
     case 'shop': return 'お店のマス。めずらしい品をゴールドで買える。';
     case 'star': return '星のかけら。通るだけで拾える。全部集めてゴールすると、おまけの景品！';
     case 'dragon': return '竜の背。竜に乗って、選んだマスまでひとっとび！';
-    case 'sand': return '時の砂。さいころをふれる回数が2回ふえる。';
+    case 'sand': return '時の砂。さいころをふれる回数が2回増える。';
     case 'bonus': return 'ボーナスチャンス！もう1回さいころをふれて、次に止まったマスのごほうびが2倍になる。';
     case 'wheel': return 'ルーレットのマス。回して、止まったわくのごほうび！';
-    case 'hunt': return '宝探しのマス。3つの宝箱から1つ選ぶ。からっぽの箱もあるかも…？';
+    case 'hunt': return '宝探しのマス。3つの宝箱から1つ選ぶ。空っぽの箱もあるかも…？';
     case 'merchant': return 'すごろく商人のマス。めずらしい品が、なんと半額！';
-    case 'gift': return '魔物のおみやげのマス。仲よしの魔物が、何かくれる。';
-    case 'cheer': return '家族の応援のマス。家族の声がとどいて、いいことがある！';
+    case 'gift': return '魔物のお土産のマス。仲よしの魔物が、何かくれる。';
+    case 'cheer': return '家族の応援のマス。家族の声が届いて、いいことがある！';
     case 'hole': return '落とし穴のマス。止まると、地下の道へ落ちる。地下には宝がいっぱい！';
-    case 'ladder': return 'はしごのマス。ここで止まり、地上へのぼる。';
+    case 'ladder': return 'はしごのマス。ここで止まり、地上へ登る。';
     default: return '';
   }
 }

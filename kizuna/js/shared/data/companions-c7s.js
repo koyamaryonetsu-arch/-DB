@@ -16,7 +16,7 @@ export const FRIENDS_C7S = {
     growth: { hp: 1.0, mp: 0.6, str: 1.15, def: 0.9, agi: 1.25, mag: 0.6, heal: 0.5 },
     learn: [[1, 'm_tackle'], [4, 'm7s_pk_jump'], [9, 'baikiruto'], [14, 'm7s_pk_splash'], [20, 'sukara']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '海から飛び出す赤い魚。仲間になると、水たまりを見つけるたびに、ピョーンととびこんでしまう。',
+    note: '海から飛び出す赤い魚。仲間になると、水たまりを見つけるたびに、ピョーンと飛び込んでしまう。',
   },
   // ゾンビ E（1/11）
   karon: {
@@ -24,7 +24,7 @@ export const FRIENDS_C7S = {
     growth: { hp: 1.1, mp: 0.5, str: 1.15, def: 1.25, agi: 0.8, mag: 0.6, heal: 0.5 },
     learn: [[1, 'm_swing'], [4, 'm7s_kr_bone'], [9, 'sukara'], [14, 'm7s_kr_crumble'], [20, 'kabau']],
     gear: { weapons: [], armor: ['heavy'], shield: true, head: false },
-    note: 'こうらをせおった、ほねのカメ。仲間になると、びっくりするたびにバラバラになって、組み立てるのを手伝わされる。',
+    note: 'こうらをせおった、骨のカメ。仲間になると、びっくりするたびにバラバラになって、組み立てるのを手伝わされる。',
   },
   // せいれい D（1/15）
   jugemu: {
@@ -32,7 +32,7 @@ export const FRIENDS_C7S = {
     growth: { hp: 0.9, mp: 1.15, str: 0.9, def: 0.85, agi: 1.3, mag: 1.2, heal: 0.7 },
     learn: [[1, 'hyado'], [4, 'm7s_jg_spiny'], [9, 'm7s_jg_rain'], [14, 'm7s_jg_cloud'], [20, 'hyadaruko']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: 'hat' },
-    note: '雲にのったメガネのカメ。仲間になると、雨の日に、みんなの頭の上に雲をうかべて、かさのかわりになってくれる。',
+    note: '雲にのったメガネのカメ。仲間になると、雨の日に、みんなの頭の上に雲をうかべて、かさの代わりになってくれる。',
   },
   // ドラゴン C（1/16）
   fish_pirate: {

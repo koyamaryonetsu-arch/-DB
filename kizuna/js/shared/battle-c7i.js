@@ -20,16 +20,16 @@
 // ・知っている 人（シミュレーター tools/sim-ch7.mjs。b.knowsCh6）: のろい・いきの 前に 身を 守る（b.c6NoGuard … しない）／
 //   いばらのかべが ある 間は かべを 先に こわす（炎の 技が あれば 炎。b.c7iNoThorn … しない）／
 //   ねらわれたら、ブーメランの 前に 身を 守って はね返す（b.c7iNoGuardAim … しない）
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { C7_WITCH, C7_THORN, C7_SHADOW, DRAGON_ACTIONS } from './data/monsters-c7i.js?v=2c05a166649e';
-import { BUFF_ACTS } from './buff-acts.js?v=2c05a166649e';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { C7_WITCH, C7_THORN, C7_SHADOW, DRAGON_ACTIONS } from './data/monsters-c7i.js?v=b4a0d7e779b4';
+import { BUFF_ACTS } from './buff-acts.js?v=b4a0d7e779b4';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=2c05a166649e';
-import { canUse } from './ai.js?v=2c05a166649e';
-import { AUTO_GUARD } from './battle-ch6.js?v=2c05a166649e';
+import { atbRate } from './battle.js?v=b4a0d7e779b4';
+import { canUse } from './ai.js?v=b4a0d7e779b4';
+import { AUTO_GUARD } from './battle-ch6.js?v=b4a0d7e779b4';
 // 第2部 第8章 第1幕: オウムのイアゴン（オウムがえし）・大臣ジャハール（さいみんじゅつ → とぐろ → ランプ）。battle-c8a.js
-import { setupC8a, c8aTurnStart, c8aEffect, c8aPlan, c8aPub, c8aDamage, c8aKill } from './battle-c8a.js?v=2c05a166649e';
+import { setupC8a, c8aTurnStart, c8aEffect, c8aPlan, c8aPub, c8aDamage, c8aKill } from './battle-c8a.js?v=b4a0d7e779b4';
 
 export { C7_WITCH, C7_THORN, C7_SHADOW };
 export const CURSE = 'm7m_curse';
@@ -81,7 +81,7 @@ export function setupC7i(b) {
       e.c7mal = { dragon: false, left: witchConf(e).curse.every, down: 0, curses: 0, breaths: 0, breaks: 0, burnt: false };
       // がめんへ（pub）: いばらのかべも 魔女の ようすを 見る
       for (const s of b.enemies) if (isThorn(s)) s.c7m = e.c7mal;
-      lines.push(`${e.name}の前に、黒いいばらのかべが、ぐんぐんのびていく…！`, '（茨のかべがある間は、魔女にダメージがとどきにくい。炎でよくもえそうだ…！）');
+      lines.push(`${e.name}の前に、黒いいばらのかべが、ぐんぐんのびていく…！`, '（茨のかべがある間は、魔女にダメージが届きにくい。炎でよくもえそうだ…！）');
     }
     if (conf.kind === 'shade') {
       e.c7shade = { left: aimEvery(e), aims: [], lead: 0, daze: false, marks: 0, throws: 0, reflects: 0, hits: 0 };
@@ -114,10 +114,10 @@ function witchTurn(b, c, ev, stuck) {
       th.atb = 0;
       const k = b.killed.lastIndexOf(th.species);
       if (k >= 0) b.killed.splice(k, 1);
-      ev.lines.push(`${c.name}の前に、また、茨のかべがのびてきた…！`);
+      ev.lines.push(`${c.name}の前に、また、茨のかべが伸びてきた…！`);
       ev.c7iRegrow = { id: c.id, thorn: th.id };
       ev.upd.push(th);
-    } else ev.lines.push(`（茨が、また、のびようとしている…あと${w.down}回）`);
+    } else ev.lines.push(`（茨が、また、伸びようとしている…あと${w.down}回）`);
   }
   if (c.telegraph) return;
   if (!w.dragon) {
@@ -143,7 +143,7 @@ function witchTurn(b, c, ev, stuck) {
     if (!stuck) c.telegraph = BREATH;
   } else {
     w.left--;
-    if (w.left === 1) ev.lines.push(`${c.name}のむねが、黒く光り出した…！`, '（次に竜が動くと、黒いほのおのいき…！身を守れ！）');
+    if (w.left === 1) ev.lines.push(`${c.name}の胸が、黒く光り出した…！`, '（次に竜が動くと、黒いほのおのいき…！身を守れ！）');
     ev.c7iBreath = { id: c.id, left: w.left, every: breathEvery(c) };
   }
   ev.upd.push(c);
@@ -248,7 +248,7 @@ function transform(b, c, ev) {
   c.atk = Math.round(c.atk * (wc.dragon.atk ?? 1));
   c.speed = (c.speed || 1) * (wc.dragon.speed ?? 1);
   ev.fx = { type: 'ability', anim: 'a7m_transform', actor: c.id, targets: [c.id], side: 'enemy' };
-  ev.lines.push('マレフィナの体を、みどりの炎がつつみこんだ…！', 'マレフィナは、大きな黒い竜に姿をかえた！');
+  ev.lines.push('マレフィナの体を、緑の炎が包み込んだ…！', 'マレフィナは、大きな黒い竜に姿を変えた！');
   const th = thornOf(b);
   if (th?.alive) {
     th.alive = false;
@@ -261,7 +261,7 @@ function transform(b, c, ev) {
     ev.lines.push('いばらのかべは、ほのおにまかれて、もえつきた！');
     ev.upd.push(th);
   }
-  (ev.postLines = ev.postLines || []).push('（黒い竜は、ときどき黒いほのおのいきをはく…！むねが光ったら、身を守れ！）');
+  (ev.postLines = ev.postLines || []).push('（黒い竜は、時々黒いほのおのいきをはく…！胸が光ったら、身を守れ！）');
   ev.c7iDragon = { id: c.id, thorn: th?.id || null };
   ev.warn = true;
   ev.upd.push(c);
@@ -369,7 +369,7 @@ export function c7iKill(b, t, ev) {
   w.c7mal.down = witchConf(w).thorn.regrow;
   w.c7mal.breaks++;
   if (!ev) return;
-  (ev.postLines = ev.postLines || []).push('いばらのかべが、くずれおちた！', `（今なら、${w.name}にダメージがとどく！）`);
+  (ev.postLines = ev.postLines || []).push('いばらのかべが、くずれおちた！', `（今なら、${w.name}にダメージが届く！）`);
   ev.c7iBreak = { id: w.id, thorn: t.id };
   ev.upd.push(w);
 }

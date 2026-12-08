@@ -1,10 +1,10 @@
 // お仕事いらい板の たのまれごとで 使う どうぐ（第39回 C の sidequests-family.js から 分けた。第41回）
 // ・職業の 系統（jobLine）・その 系統の 人（lineMember）・いない 時の ヒント（need）・乗り物を もらう（vehicleSteps）
 // ・sidequests-family.js（はじめの 5つ）と sidequests-work.js（第41回の 6つ）の どちらも ここを 使う
-import { JOBS, jobAncestry } from './jobs.js?v=2c05a166649e';
-import { FAMILY_VEHICLES } from './vehicles-family.js?v=2c05a166649e';
+import { JOBS, jobAncestry } from './jobs.js?v=b4a0d7e779b4';
+import { FAMILY_VEHICLES } from './vehicles-family.js?v=b4a0d7e779b4';
 // 第6章 Step 6: ぜんまい馬（vehicles-tokei.js）も おなじ 形で わたせる
-import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=2c05a166649e';
+import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=b4a0d7e779b4';
 
 export const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 export const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -39,7 +39,7 @@ export const proOf = (x, q) => lineMember(partyOfCtx(x), q.roots);
 export function needText(q) {
   const names = jobLineNames(q.roots);
   const list = names.slice(0, 4).join('・') + (names.length > 4 ? ' など' : '');
-  return [`${q.job}の人が、パーティーにいてくれたら…。`, `（${list}の人と、いっしょに来よう。\n酒場の仲間や、家族の仲間でもいいよ）`];
+  return [`${q.job}の人が、パーティーにいてくれたら…。`, `（${list}の人と、一緒に来よう。\n酒場の仲間や、家族の仲間でもいいよ）`];
 }
 export const need = (q) => N(...needText(q));
 

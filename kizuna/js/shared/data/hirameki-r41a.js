@@ -18,15 +18,15 @@ export const HIRA_R41A_ABILITIES = {
     desc: '会社の売り上げで、みんなに大ボーナス！仲間全員のHPとMPを回復する。', cast: '{a}「みんな、いつもありがとう！」', anim: 'heal2',
   }),
   hi_kqp_oikoshi: sk('keikyu_president', {
-    name: '快特のおいこし', kana: 'かいとくのおいこし', mp: 20, target: 'enemy',
+    name: '快特の追い越し', kana: 'かいとくのおいこし', mp: 20, target: 'enemy',
     effect: { type: 'phys', mult: 1.9, hits: 2 },
-    desc: '前の電車を、ものすごい速さでおいこしていく。敵1体に2回、大ダメージ。', cast: '{a}の快特が、びゅんとおいこした！', anim: 'redtrain',
+    desc: '前の電車を、ものすごい速さで追い越していく。敵1体に2回、大ダメージ。', cast: '{a}の快特が、びゅんと追い越した！', anim: 'redtrain',
   }),
   // 野球界の殿堂入り: 3打席 つづけて ホームランと、殿堂入りの 式の スピーチ
   hi_hof_renpatsu: sk('hall_of_fame', {
     name: '3打席連続ホームラン', kana: 'さんだせきれんぞくほーむらん', mp: 22, target: 'enemy',
     effect: { type: 'phys', mult: 1.3, hits: 3 },
-    desc: '3回打席に立って、3回ともホームラン！敵1体に3回ダメージ。', cast: '{a}の打球が、3回つづけてスタンドへ！', anim: 'bat_swing',
+    desc: '3回打席に立って、3回ともホームラン！敵1体に3回ダメージ。', cast: '{a}の打球が、3回続けてスタンドへ！', anim: 'bat_swing',
   }),
   hi_hof_speech: sk('hall_of_fame', {
     name: '感動のスピーチ', kana: 'かんどうのすぴーち', mp: 24, target: 'allies', role: 'heal',

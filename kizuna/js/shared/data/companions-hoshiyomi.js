@@ -25,7 +25,7 @@ export const FRIENDS_HOSHIYOMI = {
     growth: { hp: 0.95, mp: 1.15, str: 0.8, def: 1.05, agi: 1.0, mag: 1.2, heal: 0.95 },
     learn: [[1, 'm_tackle'], [4, 'hoimi'], [8, 'm_stardust_hop'], [13, 'behoimi'], [19, 'm_stardust_shine']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '星くずをすいこんだスライム。星くずの光で戦う。',
+    note: '星くずを吸い込んだスライム。星くずの光で戦う。',
   },
   lonely_ghost: {
     rate: 1 / 16, names: ['シクシク', 'ポツン', 'ユウ', 'ひとり'],
@@ -39,7 +39,7 @@ export const FRIENDS_HOSHIYOMI = {
     growth: { hp: 1.1, mp: 0.55, str: 1.15, def: 1.15, agi: 0.95, mag: 0.6, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm_doll_stare'], [9, 'm_doll_spin'], [14, 'm_doll_mend'], [20, 'kabau']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: 'hat' },
-    note: 'わすれられていたぬいぐるみの人形。だきしめてもらって、元気になった。',
+    note: '忘れられていたぬいぐるみの人形。だきしめてもらって、元気になった。',
   },
   kage_boushi: {
     rate: 1 / 16, names: ['カゲ', 'ボウシ', 'シルエ', 'くろすけ'],
@@ -59,7 +59,7 @@ export const FRIENDS_HOSHIYOMI = {
     rate: 1 / 22, names: ['ヒトガタ', 'アカイシ', 'カゲヒト', 'ホム'],
     growth: { hp: 1.15, mp: 0.5, str: 1.3, def: 1.1, agi: 1.0, mag: 0.55, heal: 0.5 },
     learn: [[1, 'm_bite'], [4, 'm_homun_claw'], [9, 'm_homun_stone'], [14, 'm_twin_slash'], [20, 'm_homun_blades']],
-    note: '人の形をまねた影。むねの赤い石で、キズがふさがる。めったに仲間にならない。',
+    note: '人の形をまねた影。胸の赤い石で、キズがふさがる。めったに仲間にならない。',
   },
 };
 

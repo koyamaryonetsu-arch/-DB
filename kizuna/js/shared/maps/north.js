@@ -5,9 +5,9 @@
 // ・竜守りの村（まん中）… 北に 竜の試練の神殿と 竜の門（星竜山）。西に 白銀の湖と 氷の洞窟
 // ・東の 道（なだれで ふさがっている）… 鉱山の町カナトコ・北に 鉱山
 // ・カナトコの 南の トンネル（くずれている）… 温泉の里ユノハ・東に 炎の山
-import { T, parseRows } from '../tiles.js?v=2c05a166649e';
-import { fbm, hash2 } from '../rng.js?v=2c05a166649e';
-import { VILLAGE3_ROWS, KANATOKO_ROWS, YUNOHA_ROWS, TEMPLE_ROWS } from './north-rows.js?v=2c05a166649e';
+import { T, parseRows } from '../tiles.js?v=b4a0d7e779b4';
+import { fbm, hash2 } from '../rng.js?v=b4a0d7e779b4';
+import { VILLAGE3_ROWS, KANATOKO_ROWS, YUNOHA_ROWS, TEMPLE_ROWS } from './north-rows.js?v=b4a0d7e779b4';
 
 export const NORTH_W = 132;
 export const NORTH_H = 108;
@@ -337,7 +337,7 @@ export function northAreaName(x, y) {
   if (z === 'n_volcano') return volcD(x, y) < 1.6 ? '炎の山のふもと' : '湯煙の谷';
   if (z === 'n_mine') return '鉱山への道';
   if (z === 'n_peak') return '星竜山のふもと';
-  if (z === 'n_forest') return 'しずか雪の森';
+  if (z === 'n_forest') return '静か雪の森';
   return 'シロガネ雪原';
 }
 

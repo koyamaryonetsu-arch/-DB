@@ -6,13 +6,13 @@
 //   いっしょに 歩いて いる 家族（ついて いく 人）も つれて いく（ふきぬけ・台・あなの 上には 置かない）
 // ・階を かわると 向きは ふつうに もどる（placeSession。だいほん・全めつ・ワープ でも）
 // ・回線が 切れて もどった 時: 場所と 向きが 食いちがったら（その 向きでは 立てない 所）、その 階で さいごに ふんだ 台（なければ 階の 着いた 所）へ
-import { MAPS, effectiveTile, isBlocked, canStand } from '../maps/index.js?v=2c05a166649e';
-import { T } from '../tiles.js?v=2c05a166649e';
-import { PYR_C_POS, RIVER_POS } from '../maps/c9c-rows.js?v=2c05a166649e';
-import { isPyrC, isShaftTile, isPadTile, shaftDest, flipOf } from '../maps/c9c-flip.js?v=2c05a166649e';
-import { C9C, C9C_MAP } from '../maps/c9c-flags.js?v=2c05a166649e';
-import { partyOf } from './party.js?v=2c05a166649e';
-import { runScript } from './scripts.js?v=2c05a166649e';
+import { MAPS, effectiveTile, isBlocked, canStand } from '../maps/index.js?v=b4a0d7e779b4';
+import { T } from '../tiles.js?v=b4a0d7e779b4';
+import { PYR_C_POS, RIVER_POS } from '../maps/c9c-rows.js?v=b4a0d7e779b4';
+import { isPyrC, isShaftTile, isPadTile, shaftDest, flipOf } from '../maps/c9c-flip.js?v=b4a0d7e779b4';
+import { C9C, C9C_MAP } from '../maps/c9c-flags.js?v=b4a0d7e779b4';
+import { partyOf } from './party.js?v=b4a0d7e779b4';
+import { runScript } from './scripts.js?v=b4a0d7e779b4';
 
 // 着いた 時の 場面（その 階に はじめて 来た）
 const ARRIVE = { [C9C_MAP.p2]: [C9C.p2, 'c9c_p2_in'], [C9C_MAP.p3]: [C9C.p3, 'c9c_p3_in'], [C9C_MAP.p4]: [C9C.p4, 'c9c_p4_in'] };
@@ -61,7 +61,7 @@ export function stepC9c(world, s, tx, ty) {
     setFlip(world, s, flip);
     s.char.c9cPad = [tx, ty];
     world.sendSelf(s);
-    world.send(s, { t: 'toast', text: flip ? 'くるりん！\n上と下が、ひっくり返った！（さかさ）' : 'くるりん！\nもとの向きにもどった！（ふつう）' });
+    world.send(s, { t: 'toast', text: flip ? 'くるりん！\n上と下が、ひっくり返った！（逆さ）' : 'くるりん！\nもとの向きにもどった！（普通）' });
     return false;
   }
   if (!isShaftTile(t)) return false;
@@ -73,7 +73,7 @@ export function stepC9c(world, s, tx, ty) {
   world.placeSession(s, land.map, land.x, land.y, land.dir, true);
   setFlip(world, s, false);
   world.sendSelf(s);
-  world.send(s, { t: 'toast', text: flip ? 'ザザーッ…！\n砂といっしょに、上の階へ「落ちた」！' : dest.map === C9C_MAP.river ? 'ザザーッ…！\n砂のたきを落ちて、ピラミッドの岸に出た。' : 'ザザーッ…！\n砂のたきを落ちて、下の階へ。' });
+  world.send(s, { t: 'toast', text: flip ? 'ザザーッ…！\n砂と一緒に、上の階へ「落ちた」！' : dest.map === C9C_MAP.river ? 'ザザーッ…！\n砂のたきを落ちて、ピラミッドの岸に出た。' : 'ザザーッ…！\n砂のたきを落ちて、下の階へ。' });
   // いっしょに 歩いて いる 家族
   const p = partyOf(world, s);
   if (p && p.leader === s.id) {
@@ -111,8 +111,8 @@ export function c9cOnPlay(world, s) {
 export function c9cChestSteps(world, s, chest) {
   if (!chest?.c9cSide) return null;
   const flip = flipOf(s.char);
-  if (chest.c9cSide === 'ceil' && !flip) return [['say', null, '天井に、さかさまの宝箱が、はりついている。\n手が、とどかない…。（さかさになれば、取れそうだ）']];
-  if (chest.c9cSide === 'floor' && flip) return [['say', null, 'ずっと下のゆかに、宝箱が見える。\n手が、とどかない…。（ふつうの向きにもどれば、取れそうだ）']];
+  if (chest.c9cSide === 'ceil' && !flip) return [['say', null, '天井に、逆さまの宝箱が、はりついている。\n手が、届かない…。（逆さになれば、取れそうだ）']];
+  if (chest.c9cSide === 'floor' && flip) return [['say', null, 'ずっと下のゆかに、宝箱が見える。\n手が、届かない…。（普通の向きにもどれば、取れそうだ）']];
   return null;
 }
 

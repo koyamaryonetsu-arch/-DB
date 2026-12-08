@@ -26,14 +26,14 @@ export const MONSTERS_PRIZE = {
     race: 'slime', size: 's', hit: 'smash', art: 'kirakira', tint: { hueTo: 345, sat: 1.35, light: 1.0 },
     resist: { fire: 0.8, ice: 0.8, bolt: 0.8, sleep: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_jelly_spin' }, { w: 1, id: 'hoimi', cond: 'allyHurt' }],
-    desc: '体の中で、赤と黒の模様がくるくる回るぷるりん。止まったところで、気分がかわる。',
+    desc: '体の中で、赤と黒の模様がくるくる回るぷるりん。止まったところで、気分が変わる。',
   }),
   joker_devil: mon({
     name: 'ジョーカーデビル', lv: 28, hp: 280, mp: 80, str: 80, def: 64, agi: 96, mag: 100,
     race: 'demon', size: 'm', flying: true, hit: 'magic', art: 'koakuma', tint: { hueTo: 285, sat: 1.25, light: 1.05 },
     resist: { dark: 0.5, light: 1.3, confuse: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'merami' }, { w: 1, id: 'manusa', cond: 'notRecent:manusa' }, { w: 1, id: 'm_dark_bolt' }],
-    desc: 'トランプのジョーカーから抜け出したこあくま。いたずらが大好きで、すぐに姿をかえる。',
+    desc: 'トランプのジョーカーから抜け出したこあくま。いたずらが大好きで、すぐに姿を変える。',
   }),
   medal_king: mon({
     name: 'メダルキング', lv: 40, hp: 520, mp: 90, str: 110, def: 130, agi: 60, mag: 100,
@@ -47,14 +47,14 @@ export const MONSTERS_PRIZE = {
     race: 'beast', size: 'l', flying: true, hit: 'bite', art: 'pegasus', tint: { hueTo: 215, sat: 0.95, light: 0.98 },
     resist: { light: 0.5, dark: 1.2, wind: 0.7, sleep: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_star_dust' }, { w: 1, id: 'behoimi', cond: 'allyHurt' }, { w: 1, id: 'm_dive' }],
-    desc: '星のかけらの光から生まれた、青いペガサス。翼をはばたかせると、星くずがまう。',
+    desc: '星のかけらの光から生まれた、青いペガサス。翼を羽ばたかせると、星くずがまう。',
   }),
   gold_dragon: mon({
     name: 'ゴールドドラゴン', lv: 58, hp: 1200, mp: 160, str: 210, def: 160, agi: 90, mag: 140,
     race: 'dragon', size: 'l', hit: 'bite', art: 'great_dragon', tint: { hueTo: 44, sat: 1.35, light: 1.15 },
     resist: { fire: 0.3, ice: 1.1, bolt: 0.7, sleep: 0.3, poison: 0.4, confuse: 0.3, paralyze: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_blaze' }, { w: 1, id: 'm_dragon_claw' }, { w: 1, id: 'dq_gold_rain', cond: 'notRecent:dq_gold_rain' }],
-    desc: '全身が金色のうろこでおおわれた竜。カジノの一番おくで、大当たりをずっと見守ってきた。',
+    desc: '全身が金色のうろこでおおわれた竜。カジノの一番奥で、大当たりをずっと見守ってきた。',
   }),
 };
 
@@ -102,6 +102,6 @@ export const FRIENDS_PRIZE = {
     growth: { hp: 1.4, mp: 0.95, str: 1.4, def: 1.25, agi: 0.95, mag: 1.05, heal: 0.7 },
     learn: [[1, 'm_bite'], [3, 'm_fire_breath'], [7, 'm_dragon_claw'], [12, 'm_blaze'], [17, 'm_dragon_roar'], [22, 'dq_gold_rain'], [28, 'dk_ikari'], [35, 'm_jade_flare']],
     passive: { gold: 1.2 },
-    note: '金色の竜。とても強く、パーティーにいると戦いのあとのお金がふえる。',
+    note: '金色の竜。とても強く、パーティーにいると戦いのあとのお金が増える。',
   }),
 };

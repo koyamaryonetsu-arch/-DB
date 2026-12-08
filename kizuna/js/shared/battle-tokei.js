@@ -10,12 +10,12 @@
 //   ふつうの オートは、かねが 自分の 次の 番より 先に 鳴る とき、HPが へっていれば よく 身を 守る（battle-ch6.js の AUTO_GUARD。ほかの ボスと おなじ）
 // ・シミュレーター（tools/sim-ch6.mjs）の 知っている 人（b.knowsCh6）は tokeiKnow
 //   （b.c6NoGuard … しるし 1つで 守らない・b.c6NoBuff … 鳴った あとに 強くしない。しかけを 1つずつ はずして くらべる とき）
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { CARILLON } from './data/monsters-tokei.js?v=2c05a166649e';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { CARILLON } from './data/monsters-tokei.js?v=b4a0d7e779b4';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=2c05a166649e';
-import { canUse } from './ai.js?v=2c05a166649e';
+import { atbRate } from './battle.js?v=b4a0d7e779b4';
+import { canUse } from './ai.js?v=b4a0d7e779b4';
 
 export { CARILLON };
 export const BELL = 'm6t_cr_bell';
@@ -33,7 +33,7 @@ export function setupTokei(b, e, lines) {
   if (!bc) return;
   const max = bc.every ?? 4;
   e.bell = { left: max, max, rings: 0 };
-  lines.push('カリヨンの大きなかねが、カチ…カチ…と、時をきざんでいる…！', `（かねのしるしが${max}つ。全部なくなると、時のかねが鳴るようだ…！）`);
+  lines.push('カリヨンの大きなかねが、カチ…カチ…と、時を刻んでいる…！', `（かねのしるしが${max}つ。全部なくなると、時のかねが鳴るようだ…！）`);
 }
 
 // ───────────── 行動の はじめ（battle-road.js の roadTurnStart から）─────────────
@@ -45,7 +45,7 @@ export function tokeiTurnStart(b, c, ev, stuck) {
   } else {
     c.bell.left--;
     const { left, max } = c.bell;
-    ev.lines.push(left > 1 ? `${c.name}のかねのしるしが、1つへった…（のこり${left}/${max}）` : `${c.name}の大きなかねが、ゆらゆらとゆれ始めた…！（のこり1/${max}）`);
+    ev.lines.push(left > 1 ? `${c.name}のかねのしるしが、1つへった…（残り${left}/${max}）` : `${c.name}の大きなかねが、ゆらゆらとゆれ始めた…！（残り1/${max}）`);
     if (left === 1) ev.lines.push('（次にカリヨンが動くと、時のかねが鳴る…！身を守れ！）');
     ev.tkBell = { id: c.id, left, max };
   }

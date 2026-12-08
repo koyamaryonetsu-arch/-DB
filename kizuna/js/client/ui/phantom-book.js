@@ -1,9 +1,9 @@
 // 第51回 F: メニューの「幻の書」（12の 幻の職業の 条件と すすみぐあい。shared/data/phantom.js の phantomBook）
 //   はじめは ？？？。きわめておく 職業の どちらかを きわめると、名前・きわめておく 職業（✔）・条件の メーターが 見える
 //   一覧（上）と えらんだ 物の 中み（下）。十字キーの 上下で えらぶ・左右で 中みを スクロール。タッチでも おなじ
-import { el } from './dom.js?v=2c05a166649e';
-import { phantomBook, bigNum, PHANTOM_JOBS } from '../../shared/data/phantom.js?v=2c05a166649e';
-import { JOB_HINTS } from '../../shared/data/jobs.js?v=2c05a166649e';
+import { el } from './dom.js?v=b4a0d7e779b4';
+import { phantomBook, bigNum, PHANTOM_JOBS } from '../../shared/data/phantom.js?v=b4a0d7e779b4';
+import { JOB_HINTS } from '../../shared/data/jobs.js?v=b4a0d7e779b4';
 
 const CSS = `
 .pb-view .pb-row .l { white-space: normal; }
@@ -52,13 +52,13 @@ function detailOf(r, c) {
   const box = el('div');
   if (!r.known) {
     box.append(el('div', { class: 'pb-name', text: '？？？' }),
-      el('div', { class: 'pb-pre', text: 'まだだれも知らない、幻の職業。\nきわめておく職業の、どちらかをきわめると、名前と条件がここに書き込まれる。' }));
+      el('div', { class: 'pb-pre', text: 'まだだれも知らない、幻の職業。\n極めておく職業の、どちらかを極めると、名前と条件がここに書き込まれる。' }));
     // うわさ（きわめておく 職業を はじめた ときだけ。名前は 出さない）
     if (JOB_HINTS[r.id] && PHANTOM_JOBS[r.id]?.masters.some((m) => c?.jobs?.[m])) box.append(el('div', { class: 'pb-hint', text: `うわさ：${JOB_HINTS[r.id]}` }));
     return box;
   }
   box.append(el('div', { class: 'pb-name', text: r.name }));
-  box.append(el('div', { class: 'pb-sec', text: 'きわめておく職業' }));
+  box.append(el('div', { class: 'pb-sec', text: '極めておく職業' }));
   for (const m of r.masters) {
     box.append(el('div', { class: 'pb-master' }, el('span', { class: m.done ? 'ok' : 'muted', text: m.done ? '✔' : '・' }), el('span', { text: m.name })));
   }
@@ -106,14 +106,14 @@ export function phantomBookView(menu, active, state = null) {
   const box = el('div', { class: 'items-view pb-view' });
   if (!active) {
     const n = rows.filter((r) => r.known).length;
-    box.append(el('div', { class: 'muted', text: `伝説の職業の、さらに上にある「幻の職業」の書。\nきわめておく職業と、やりこみの条件のすすみぐあいを見る。（パーティーの仲間のぶんも見られる）\n見つけた幻の職業　${n}/${rows.length}` }));
+    box.append(el('div', { class: 'muted', text: `伝説の職業の、さらに上にある「幻の職業」の書。\n極めておく職業と、やりこみの条件の進みぐあいを見る。（パーティーの仲間のぶんも見られる）\n見つけた幻の職業　${n}/${rows.length}` }));
     return box;
   }
   const detail = el('div', { class: 'detail item-detail pb-body' });
   const show = (it) => {
     detail.innerHTML = '';
     if (it?.value === WHO) {
-      detail.append(el('div', { class: 'pb-pre', text: `今は、${who.name}（${who.tag}）の幻の書を見ている。\n選ぶか左右で、見る人をかえられる。` }));
+      detail.append(el('div', { class: 'pb-pre', text: `今は、${who.name}（${who.tag}）の幻の書を見ている。\n選ぶか左右で、見る人を変えられる。` }));
       return;
     }
     const r = rows.find((x) => x.id === it?.value);

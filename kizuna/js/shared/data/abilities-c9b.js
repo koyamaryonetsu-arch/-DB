@@ -14,8 +14,8 @@ export const C9B_ABILITIES = {
   },
   m9u_cr_bubble: {
     name: 'きらきらのあわ', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'ice' }, cast: '{a}が、つめたいあわを、ぶくぶく吹き出した！', anim: 'c9u_bubble',
-    desc: 'つめたいあわで、敵みんなに氷のダメージ。',
+    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'ice' }, cast: '{a}が、冷たいあわを、ぶくぶく吹き出した！', anim: 'c9u_bubble',
+    desc: '冷たいあわで、敵みんなに氷のダメージ。',
   },
   m9u_cr_shell: {
     name: 'すいしょうのこうら', kind: 'monster', mp: 2, target: 'self',
@@ -30,7 +30,7 @@ export const C9B_ABILITIES = {
   },
   m9u_kn_spore: {
     name: 'ねむねむの光', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'status', status: 'sleep', chance: 0.2, turns: [1, 2] }, cast: '{a}が、やさしい光のこなを、ふわっとまいた…', anim: 'c9u_spore',
+    effect: { type: 'status', status: 'sleep', chance: 0.2, turns: [1, 2] }, cast: '{a}が、優しい光のこなを、ふわっとまいた…', anim: 'c9u_spore',
     desc: '敵みんなを、ねむらせることがある。',
   },
   m9u_kn_glow: {
@@ -42,7 +42,7 @@ export const C9B_ABILITIES = {
   m9u_bt_fang: {
     name: 'コウモリのキバ', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、すうっとおりてきて、{t}にかみついた！', anim: 'c9u_fang',
-    desc: 'とびおりてかみつき、1人に大きなダメージ。',
+    desc: '飛び降りてかみつき、1人に大きなダメージ。',
   },
   m9u_bt_wave: {
     name: 'キーンのこえ', kind: 'monster', mp: 3, target: 'enemies',
@@ -51,7 +51,7 @@ export const C9B_ABILITIES = {
   },
   m9u_bt_dive: {
     name: 'くるりんダイブ', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、くるりと回って、みんなのあいだをとびぬけた！', anim: 'c9u_dive',
+    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、くるりと回って、みんなの間をとびぬけた！', anim: 'c9u_dive',
     desc: 'とびぬけて、敵みんなにダメージ。',
   },
   // ── くらやみの大ミミズ ──
@@ -79,8 +79,8 @@ export const C9B_ABILITIES = {
   },
   m9u_ms_line: {
     name: 'ならんでつんつん', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}「みんな、ならべー！」\nやりが、つんつんつんと、突き出された！', anim: 'c9u_line',
-    desc: 'やりをならべてついて、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.6 }, cast: '{a}「みんな、並べー！」\nやりが、つんつんつんと、突き出された！', anim: 'c9u_line',
+    desc: 'やりを並べてついて、敵みんなにダメージ。',
   },
   m9u_ms_ehhen: {
     name: 'えっへんのポーズ', kind: 'monster', mp: 2, target: 'self',
@@ -100,7 +100,7 @@ export const C9B_ABILITIES = {
   },
   m9u_mp_lid: {
     name: 'なべぶたガード', kind: 'monster', mp: 2, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、なべのふたで、さっと身をかくした！', anim: 'c9u_lid',
+    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、なべのふたで、さっと身を隠した！', anim: 'c9u_lid',
     desc: 'なべのふたで、自分の守りを上げる。',
   },
 
@@ -137,7 +137,7 @@ export const C9B_ABILITIES = {
   },
   m9k_sulk: {
     name: 'しょんぼり', kind: 'monster', target: 'self',
-    effect: { type: 'c9kSulk' }, cast: '{a}は、からっぽのテーブルを見て、しょんぼりしている…', anim: 'c9k_sulk',
+    effect: { type: 'c9kSulk' }, cast: '{a}は、空っぽのテーブルを見て、しょんぼりしている…', anim: 'c9k_sulk',
     desc: 'ごちそうを取り上げられて、しょんぼり。何もできない。',
   },
   m9k_light: {
@@ -146,14 +146,14 @@ export const C9B_ABILITIES = {
     desc: '広間の明かりを食べて、真っ暗にする。',
   },
   m9k_jumpup: {
-    name: '大ジャンプのかまえ', kind: 'monster', target: 'self',
+    name: '大ジャンプの構え', kind: 'monster', target: 'self',
     effect: { type: 'c9kJumpUp' }, cast: '{a}が、大づちをかついで、ぐっとしゃがみこんだ…！', anim: 'c9k_jumpup',
-    desc: '大ジャンプのかまえ。次に、飛び上がってみんなの上に落ちてくる。',
+    desc: '大ジャンプの構え。次に、飛び上がってみんなの上に落ちてくる。',
   },
   m9k_jump: {
     name: '大づち大ジャンプ', kind: 'monster', target: 'enemies',
     effect: { type: 'c9kJump' }, cast: '{a}が、天井まで飛び上がって…ズドーン！！', anim: 'c9k_jump',
-    desc: '飛び上がって落ちてきて、敵みんなに大ダメージ。身を守ると、へらせる。',
+    desc: '飛び上がって落ちてきて、敵みんなに大ダメージ。身を守ると、減らせる。',
   },
   m9k_soup: {
     name: 'からからほのお', kind: 'monster', target: 'enemies',
@@ -169,7 +169,7 @@ export const C9B_ABILITIES = {
   // ── スピカの てらす（だれでも 使える。その 人の 番を 使う。オートでは 使わない）──
   [TERU]: {
     name: 'スピカ：てらす', kind: 'skill', mp: 0, target: 'self', noAuto: true,
-    effect: { type: 'c9bTeru' }, cast: '{a}が、スピカに声をかけた。\nスピカ「うん！てらすね！」', anim: 'c9b_teru',
+    effect: { type: 'c9bTeru' }, cast: '{a}が、スピカに声をかけた。\nスピカ「うん！照らすね！」', anim: 'c9b_teru',
     desc: 'スピカの光で、暗闇をはらう。かくれた物が見えるようになる。',
   },
 };

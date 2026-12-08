@@ -7,10 +7,10 @@
 //   ・盤ごとの 背景と かざり（草原・砂ばく・空・黄金・伝説）・地下の 道の ほらあな・のこりの 回数と ゴールまでの マス
 //   ・ルーレット・竜に 乗って 飛ぶ・落とし穴・はしご・ゴールの 花火と 紙ふぶき
 //   ・speed … タップ／A で 3倍の 早さ（ui/sugoroku.js）。時間は ぜんぶ vt（早さを かけた 時間）で すすむ
-import { monsterCanvas } from './monsters.js?v=2c05a166649e';
-import { nextOptions } from '../../shared/data/sugoroku.js?v=2c05a166649e';
-import { drawDie3D, dieOrient, rotAxis, mul3, Sparks, drawWheel, firework, rocket, confetti } from './sugoroku-fx.js?v=2c05a166649e';
-import { drawTile, drawIcon, drawBackdrop, drawProps, drawCave, roundRect } from './sugoroku-deco.js?v=2c05a166649e';
+import { monsterCanvas } from './monsters.js?v=b4a0d7e779b4';
+import { nextOptions } from '../../shared/data/sugoroku.js?v=b4a0d7e779b4';
+import { drawDie3D, dieOrient, rotAxis, mul3, Sparks, drawWheel, firework, rocket, confetti } from './sugoroku-fx.js?v=b4a0d7e779b4';
+import { drawTile, drawIcon, drawBackdrop, drawProps, drawCave, roundRect } from './sugoroku-deco.js?v=b4a0d7e779b4';
 
 const FONT = "'KizunaDot', 'DotGothic16', monospace";
 
@@ -415,7 +415,7 @@ export class SgBoardView {
         break;
       case 'cheer':
         for (let i = 0; i < 9; i++) sp.add({ x: x + (R() - 0.5) * 0.9, y: y - 0.2, vx: (R() - 0.5) * 0.5, vy: -1 - R() * 0.8, max: 1200, size: 0.1 + R() * 0.05, color: i % 2 ? '#ff6a8a' : '#ffb0c8', kind: 'heart' });
-        if (opt.name) sp.add({ x, y: y - 1.0, vy: -0.25, max: 1700, size: 0.3, kind: 'text', text: `${opt.name}のおうえん！`, color: '#ffffff', stroke: '#c0285a' });
+        if (opt.name) sp.add({ x, y: y - 1.0, vy: -0.25, max: 1700, size: 0.3, kind: 'text', text: `${opt.name}の応援！`, color: '#ffffff', stroke: '#c0285a' });
         break;
       case 'gift':
         if (opt.sp) {
@@ -677,7 +677,7 @@ export class SgBoardView {
     // のこり（さいころ）
     const ph = fs * 2.3;
     ctx.font = `${Math.round(fs * 0.8)}px ${FONT}`;
-    const w1 = ctx.measureText('のこり').width;
+    const w1 = ctx.measureText('残り').width;
     ctx.font = `${Math.round(fs * 1.5)}px ${FONT}`;
     const w2 = ctx.measureText(String(run.rolls)).width;
     ctx.font = `${Math.round(fs * 0.8)}px ${FONT}`;
@@ -694,7 +694,7 @@ export class SgBoardView {
     ctx.textBaseline = 'middle';
     let tx = 6 + ph * 0.95;
     ctx.fillStyle = '#e8e0ff';
-    ctx.fillText('のこり', tx, 6 + ph / 2);
+    ctx.fillText('残り', tx, 6 + ph / 2);
     tx += w1 + fs * 0.3;
     ctx.font = `${Math.round(fs * 1.5 * pop)}px ${FONT}`;
     ctx.fillStyle = run.rolls <= 2 ? '#ff9a8a' : '#ffe84a';

@@ -1,22 +1,22 @@
 // 馬車（サーバーの きまり）: もらう・乗りかえ・総入れかえ・経験値の おすそわけ・たたかいでの いれかえ
 //   きまりの せつめいは data/wagon.js
-import { MAPS } from '../maps/index.js?v=2c05a166649e';
-import { scaleExp } from '../data/difficulty.js?v=2c05a166649e';
-import { COMPANION_SLOTS } from '../data/companions.js?v=2c05a166649e';
-import { JOBS } from '../data/jobs.js?v=2c05a166649e';
-import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=2c05a166649e';
-import { computeStats, fullHeal } from '../stats.js?v=2c05a166649e';
-import { pub } from '../battle.js?v=2c05a166649e';
+import { MAPS } from '../maps/index.js?v=b4a0d7e779b4';
+import { scaleExp } from '../data/difficulty.js?v=b4a0d7e779b4';
+import { COMPANION_SLOTS } from '../data/companions.js?v=b4a0d7e779b4';
+import { JOBS } from '../data/jobs.js?v=b4a0d7e779b4';
+import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=b4a0d7e779b4';
+import { computeStats, fullHeal } from '../stats.js?v=b4a0d7e779b4';
+import { pub } from '../battle.js?v=b4a0d7e779b4';
 import {
   partyOf, companionOf, ensureCompanions, stowGear, afterRosterChange, syncParty, nameOfKey, supportInfo,
   famCopy, humanCharIds, dropMissingFam, creditSupportOwner, PARTY_MAX, BATTLE_FILL,
-} from './party.js?v=2c05a166649e';
+} from './party.js?v=b4a0d7e779b4';
 // 第51回 B: 家族のけいじ板（入れかえで ぬけた 人の ひらめき技）
-import { boardHirameki } from './family-board.js?v=2c05a166649e';
+import { boardHirameki } from './family-board.js?v=b4a0d7e779b4';
 // 第51回 F: 幻の職業の 記録（馬車に もどる 自分の キャラの ぶん）
-import { addFeats } from './phantom.js?v=2c05a166649e';
+import { addFeats } from './phantom.js?v=b4a0d7e779b4';
 // 第114回 A1班: お気に入りの 系れつの 入れかえ
-import { favLearned } from '../favorites.js?v=2c05a166649e';
+import { favLearned } from '../favorites.js?v=b4a0d7e779b4';
 
 const fail = (reason, extra = {}) => ({ ok: false, reason, ...extra });
 const isFam = (k) => String(k || '').startsWith('fam:');
@@ -165,7 +165,7 @@ export function arrangeWagon(world, s, msg) {
   const party = Array.isArray(msg.party) ? msg.party.map(String).filter((k) => !gone(k)) : null;
   const wagon = Array.isArray(msg.wagon) ? msg.wagon.map(String).filter((k) => !gone(k)) : null;
   if (!party || !wagon) return fail('ならべかたがおかしいみたい');
-  if (party.filter((k) => k === 'self').length !== 1 || wagon.includes('self')) return fail('自分はかならず1〜4番目に入るよ');
+  if (party.filter((k) => k === 'self').length !== 1 || wagon.includes('self')) return fail('自分は必ず1〜4番目に入るよ');
   if (party.length > 1 + COMPANION_SLOTS) return fail(`戦う仲間は自分をふくめて${1 + COMPANION_SLOTS}人まで`);
   if (wagon.length > WAGON_SLOTS) return fail(`馬車には${WAGON_SLOTS}人まで乗れます`);
   const keys = [...party.filter((k) => k !== 'self'), ...wagon];
@@ -211,7 +211,7 @@ export function wagonTavernAction(world, s, msg) {
     }
     case 'wagonWait': {
       const r = wagonWait(world, s, key);
-      return { ...r, text: r.ok ? `${r.name}は馬車をおりて、酒場で待っている。${stowText(r.stowed)}` : '' };
+      return { ...r, text: r.ok ? `${r.name}は馬車を降りて、酒場で待っている。${stowText(r.stowed)}` : '' };
     }
     case 'arrange':
       return arrangeWagon(world, s, msg);

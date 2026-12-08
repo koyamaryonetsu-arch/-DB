@@ -29,13 +29,13 @@ export function r82aMarks(a) {
   if (a.youkai === 1) out.push({ text: '妖怪化', cls: 'yk' });
   else if (a.youkai === 2) out.push({ text: '大よう化', cls: 'yc' });
   if (a.osuwari) out.push({ text: 'おすわり', cls: 'os' });
-  if (a.stance === 'bakuryu') out.push({ text: 'かまえ', cls: 'up' });
+  if (a.stance === 'bakuryu') out.push({ text: '構え', cls: 'up' });
   return out;
 }
 
 // 「めいれいさせろ」の 人の コマンドの ところ（ようかい化の 間）
 export function youkaiWaitText(a) {
-  return a?.youkai === 1 ? '妖怪化して、命令がとどかない…（HPが半分より上にもどるか「おすわり！」でもどる）' : '';
+  return a?.youkai === 1 ? '妖怪化して、命令が届かない…（HPが半分より上にもどるか「おすわり！」でもどる）' : '';
 }
 
 // アクションの えんしゅつ（client/battle.js の 表示の とちゅう。apply の 前に よぶ）

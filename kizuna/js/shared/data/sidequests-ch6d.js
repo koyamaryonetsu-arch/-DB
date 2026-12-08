@@ -4,11 +4,11 @@
 //   ＝ つぎに その 技を 使うと ひらめきやすい）。家族のけいじ板の ひらめき技の 知らせに のせる（world.boardPost。kind: 'hirameki'）
 // ・すすみぐあいの フラグは ものがたりの もちぬし（リーダー）。戦うのは 話しかけた 人だけ（仲間・ゲスト・家族は 入らない）
 // sidequests-ch6.js の ch6SubQuests・ch6DoneQuests・applyCh6Side と、story-ch6d.js の applyCh6d から まぜる
-import { HIRAMEKI } from './hirameki.js?v=2c05a166649e';
-import { ABILITIES } from './abilities.js?v=2c05a166649e';
-import { learnedAbilities, hiraAllowed, hiraProgress } from '../stats.js?v=2c05a166649e';
-import { abilityLabel } from '../ability-label.js?v=2c05a166649e';
-import { hiraHowText } from '../world/family-board.js?v=2c05a166649e';
+import { HIRAMEKI } from './hirameki.js?v=b4a0d7e779b4';
+import { ABILITIES } from './abilities.js?v=b4a0d7e779b4';
+import { learnedAbilities, hiraAllowed, hiraProgress } from '../stats.js?v=b4a0d7e779b4';
+import { abilityLabel } from '../ability-label.js?v=b4a0d7e779b4';
+import { hiraHowText } from '../world/family-board.js?v=b4a0d7e779b4';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -47,7 +47,7 @@ export function sparHintGive(c, id) {
   }
   return keys;
 }
-const useName = (k, c) => (k === '@atk' ? 'ふつうの攻撃' : `「${abilityLabel(k, c)}」`);
+const useName = (k, c) => (k === '@atk' ? '普通の攻撃' : `「${abilityLabel(k, c)}」`);
 
 // ───── 1人で 戦う けいこ試合（仲間・ゲストは 入れない。world/battles.js の startFixedBattle は パーティーの 仲間を 入れるので、作る 間だけ 外す）─────
 async function soloBattle(run, enc) {
@@ -56,7 +56,7 @@ async function soloBattle(run, enc) {
   const r = await run.flush();
   if (r.aborted) return 'abort';
   // world/battles.js は 戦いの とき だけ 読む（だいほんの データから 戦いの しくみを 先に 読まない）
-  const { startFixedBattle } = await import('../world/battles.js?v=2c05a166649e');
+  const { startFixedBattle } = await import('../world/battles.js?v=b4a0d7e779b4');
   const p = w.parties?.get(s.partyId);
   const keep = p ? { supports: p.supports, guests: p.guests } : null;
   if (p) { p.supports = []; p.guests = []; }

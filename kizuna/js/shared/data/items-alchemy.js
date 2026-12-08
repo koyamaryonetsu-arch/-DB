@@ -47,7 +47,7 @@ const USE = {
   },
   elf_drink: {
     name: 'エルフの飲み薬', type: 'use', price: 0, sell: 150, target: 'ally', battle: true, field: true,
-    effect: { type: 'mpHeal', base: [150, 180] }, desc: 'エルフにつたわる、秘密の飲み薬。MPを大きく回復する。',
+    effect: { type: 'mpHeal', base: [150, 180] }, desc: 'エルフに伝わる、秘密の飲み薬。MPを大きく回復する。',
   },
 };
 
@@ -58,7 +58,7 @@ const GEAR = {
   rock_king_fist: { ...W('claw', 4, 3), ...AL, name: '岩王のこぶし', bonus: { str: 4, def: 4 }, resist: { paralyze: 0.6 }, desc: '岩の大男の力をこめたナックル。力と守りが上がり、マヒしにくい。' },
   goldsilver_axe: { ...W('axe', 4, 3), ...AL, name: '金と銀のオノ', bonus: { str: 3 }, crit: 0.05, desc: '正直者がもらった金のオノと銀のオノを、1つにしたオノ。会心が出やすい。' },
   // 第2章（店 ランク4 → 5）
-  ocean_whip: { ...W('whip', 5, 3), ...AL, name: '大海原のムチ', resist: { ice: 0.8 }, onHit: { status: 'paralyze', chance: 0.15 }, desc: '大王イカの足と竜のうろこのムチ。ときどき敵をマヒさせ、氷に強い。' },
+  ocean_whip: { ...W('whip', 5, 3), ...AL, name: '大海原のムチ', resist: { ice: 0.8 }, onHit: { status: 'paralyze', chance: 0.15 }, desc: '大王イカの足と竜のうろこのムチ。時々敵をマヒさせ、氷に強い。' },
   fujin_helm: { ...H(5, 3, true), ...AL, name: '風神のかぶと', bonus: { agi: 5, hp: 10 }, resist: { wind: 0.7, bolt: 0.8 }, desc: '風の神のかぶと。素早さが上がり、風と雷に強い。' },
   otohime_shield: { ...S(5, 3), ...AL, name: '乙姫のたて', bonus: { heal: 5, hp: 12 }, resist: { ice: 0.75 }, desc: '海の底のお城のお姫様のたて。回復の力とHPが上がり、氷に強い。' },
   // 第3章（店 ランク5 → 6・7）
@@ -67,18 +67,18 @@ const GEAR = {
   walpurgis_broom: { ...W('staff', 7, 4), ...AL, name: 'ワルプルギスのほうき', bonus: { mag: 30, agi: 6 }, resist: { fire: 0.8 }, mpRegen: 2, desc: '魔女たちの夜まつりのほうき。呪文の力がとても上がり、行動するたびにMPが2回復する。' },
   gae_bolg: { ...W('spear', 7, 4), ...AL, name: 'ゲイボルグ', bonus: { str: 5 }, crit: 0.06, desc: '投げれば30のトゲに分かれるという、英雄のやり。会心がとても出やすい。' },
   // 第4章（店 ランク6 → 7）
-  ifrit_sword: { ...W('sword', 7, 4), ...AL, name: 'イフリートの剣', bonus: { str: 6 }, resist: { fire: 0.7 }, onHit: { status: 'sleep', chance: 0.08 }, desc: '炎の魔神の力が宿る剣。炎に強く、ときどき敵をねむらせる。' },
+  ifrit_sword: { ...W('sword', 7, 4), ...AL, name: 'イフリートの剣', bonus: { str: 6 }, resist: { fire: 0.7 }, onHit: { status: 'sleep', chance: 0.08 }, desc: '炎の魔神の力が宿る剣。炎に強く、時々敵をねむらせる。' },
   pharaoh_staff: { ...W('staff', 7, 4), ...AL, name: 'ファラオのつえ', bonus: { heal: 26, mag: 10 }, resist: { dark: 0.75 }, mpRegen: 2, desc: '古代の王のつえ。回復の力がとても上がり、闇に強い。行動するたびにMPが2回復する。' },
   mermaid_dress: { ...A('robe', 7, 4), ...AL, name: '人魚姫のドレス', bonus: { mag: 12, heal: 10, mp: 15 }, resist: { ice: 0.7, water: 0.7 }, desc: '海の歌姫のドレス。魔力と回復の力が上がり、氷と水に強い。' },
   // 第5章（店 ランク7 → 8）
-  dragon_slayer: { ...W('sword', 8, 4), ...AL, name: 'ドラゴンスレイヤー', bonus: { str: 6, hp: 20 }, resist: { fire: 0.75 }, crit: 0.04, desc: '竜をたおすためにきたえられた剣。炎に強く、会心が出やすい。' },
+  dragon_slayer: { ...W('sword', 8, 4), ...AL, name: 'ドラゴンスレイヤー', bonus: { str: 6, hp: 20 }, resist: { fire: 0.75 }, crit: 0.04, desc: '竜を倒すためにきたえられた剣。炎に強く、会心が出やすい。' },
   senrigan_helm: { ...H(8, 4, true), ...AL, name: '千里眼のかぶと', bonus: { agi: 6, mag: 4 }, resist: { blind: 0.3, confuse: 0.5 }, crit: 0.04, desc: '遠くまで見通す目のかぶと。マヌーサと混乱に強く、会心が出やすい。' },
 
   // ───── 生まれ変わりの 武器（かくし要素）─────
   akagane_sword: { ...W('sword', 4, 2), ...RB, name: 'あかがねの剣', bonus: { agi: 3 }, crit: 0.03, desc: 'きたえぬかれた銅の剣が生まれ変わった、赤くかがやく剣。会心が出やすい。' },
   sun_sword: { ...W('sword', 7, 3), ...RB, name: '太陽の剣', bonus: { str: 5, agi: 4 }, resist: { dark: 0.8 }, crit: 0.05, desc: '太陽の力を宿した剣。闇に強く、会心が出やすい。' },
   spirit_bokuto: { ...W('sword', 4, 2), ...RB, name: '精霊の木刀', bonus: { mag: 3, heal: 6 }, mpRegen: 1, desc: 'きたえぬかれた木の剣に精霊が宿った木刀。行動するたびにMPが1回復する。' },
-  world_tree_sword: { ...W('sword', 7, 3), ...RB, name: '世界樹の剣', bonus: { heal: 12, hp: 20 }, mpRegen: 2, desc: '世界をささえる大木の枝の剣。行動するたびにMPが2回復する。' },
+  world_tree_sword: { ...W('sword', 7, 3), ...RB, name: '世界樹の剣', bonus: { heal: 12, hp: 20 }, mpRegen: 2, desc: '世界を支える大木の枝の剣。行動するたびにMPが2回復する。' },
   magic_school_staff: { ...W('staff', 4, 2), ...RB, name: '魔法学校のつえ', bonus: { mag: 16, heal: 6 }, desc: 'きたえぬかれたかしのつえが生まれ変わった、魔法学校の生徒のつえ。' },
   merlin_staff: { ...W('staff', 7, 3), ...RB, name: 'マーリンのつえ', bonus: { mag: 30, heal: 14 }, mpRegen: 1, desc: '王に仕えた大魔法使いのつえ。行動するたびにMPが1回復する。' },
   cleanup_bat: { ...W('bat', 4, 2), ...RB, name: '4番バッターのバット', bonus: { str: 3 }, crit: 0.04, desc: 'きたえぬかれた木のバットが生まれ変わった、4番バッターのバット。会心が出やすい。' },

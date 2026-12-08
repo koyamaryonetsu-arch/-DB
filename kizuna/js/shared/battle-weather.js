@@ -22,8 +22,8 @@ export const WEATHER_DOWN = 0.7;
 export const WEATHER_TURNS = 10;
 export const WEATHER_KINDS = {
   sun: { name: '晴れ', up: ['fire', 'light'], down: ['water', 'ice'], line: '空が、からりと晴れ渡った！' },
-  rain: { name: '雨', up: ['water'], down: ['fire'], heal: 1.25, line: '空が雲におおわれ、ざあざあと雨がふりだした！' },
-  thunder: { name: 'かみなり', up: ['bolt', 'wind'], down: [], line: '空に黒い雲がうずまき、ゴロゴロとかみなりが鳴りだした！' },
+  rain: { name: '雨', up: ['water'], down: ['fire'], heal: 1.25, line: '空が雲におおわれ、ざあざあと雨が降り出した！' },
+  thunder: { name: 'かみなり', up: ['bolt', 'wind'], down: [], line: '空に黒い雲がうずまき、ゴロゴロと雷が鳴りだした！' },
 };
 // 天候反転の じゅん
 export const WEATHER_CYCLE = ['sun', 'rain', 'thunder'];

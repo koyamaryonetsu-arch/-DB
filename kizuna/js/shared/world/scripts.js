@@ -1,27 +1,27 @@
 // だいほん（イベント）を すすめる しくみ
-import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=2c05a166649e';
-import { ITEMS } from '../data/items.js?v=2c05a166649e';
-import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=2c05a166649e';
-import { startFixedBattle } from './battles.js?v=2c05a166649e';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=2c05a166649e';
-import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=2c05a166649e';
-import { sayFarewell } from './farewell.js?v=2c05a166649e';
+import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=b4a0d7e779b4';
+import { ITEMS } from '../data/items.js?v=b4a0d7e779b4';
+import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=b4a0d7e779b4';
+import { startFixedBattle } from './battles.js?v=b4a0d7e779b4';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=b4a0d7e779b4';
+import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=b4a0d7e779b4';
+import { sayFarewell } from './farewell.js?v=b4a0d7e779b4';
 // 第43回 C: 仲間が いっぱいの 時の えらぶ文・配合して あける・あずかり所へ 送る（world/farewell.js・world/storage.js）
-import { befriendFullSteps, rosterIsFull } from './farewell.js?v=2c05a166649e';
-import { depositMonster, storeText } from './storage.js?v=2c05a166649e';
-import { tavernInfo, ensureStorage } from './party.js?v=2c05a166649e';
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
-import { shareBefriend } from './recruit-share.js?v=2c05a166649e';
-import { openService } from './services.js?v=2c05a166649e';
-import { isNightFor, advanceClock, fracFor } from './clock.js?v=2c05a166649e';
-import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=2c05a166649e';
-import { GUESTS } from '../data/shops.js?v=2c05a166649e';
-import { unstickAll } from './hazards.js?v=2c05a166649e';
-import { MAPS, isBlocked } from '../maps/index.js?v=2c05a166649e';
+import { befriendFullSteps, rosterIsFull } from './farewell.js?v=b4a0d7e779b4';
+import { depositMonster, storeText } from './storage.js?v=b4a0d7e779b4';
+import { tavernInfo, ensureStorage } from './party.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
+import { shareBefriend } from './recruit-share.js?v=b4a0d7e779b4';
+import { openService } from './services.js?v=b4a0d7e779b4';
+import { isNightFor, advanceClock, fracFor } from './clock.js?v=b4a0d7e779b4';
+import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=b4a0d7e779b4';
+import { GUESTS } from '../data/shops.js?v=b4a0d7e779b4';
+import { unstickAll } from './hazards.js?v=b4a0d7e779b4';
+import { MAPS, isBlocked } from '../maps/index.js?v=b4a0d7e779b4';
 // 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
-import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=2c05a166649e';
+import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=b4a0d7e779b4';
 // 第89回: 宝の地図を えらんで いる 人（だいほんが 終わっても えらび おわるまで「えらんで いる」。world/tm-ask.js）
-import { tmHold } from './tm-ask.js?v=2c05a166649e';
+import { tmHold } from './tm-ask.js?v=b4a0d7e779b4';
 
 let runSeq = 1;
 
@@ -415,7 +415,7 @@ export class ScriptRun {
           this.say(`（名前は酒場で変えられるよ）`);
           // 家族の パーティー: いっしょに 戦った 家族の 酒場にも 入る（world/recruit-share.js）
           const sh = shareBefriend(w, s, off.species, befriendLevel(), off.share);
-          if (sh.got.length) this.say(`いっしょに戦った${sh.got.join('と')}の酒場にも、\n${sh.spName}が仲間になってくれた！`);
+          if (sh.got.length) this.say(`一緒に戦った${sh.got.join('と')}の酒場にも、\n${sh.spName}が仲間になってくれた！`);
           if (sh.full.length) this.say(`${sh.full.join('と')}の酒場はいっぱいで、\n${sh.spName}は入れなかった…`);
           w.sendSelf(s);
           break;
@@ -450,7 +450,7 @@ export class ScriptRun {
             break;
           }
           // あずかり中の 2ひきで 配合した 時は、仲間は あかない
-          if (bred) this.say('あずかり中の魔物どうしの配合では、仲間はあかない…');
+          if (bred) this.say('預かり中の魔物どうしの配合では、仲間はあかない…');
           await this.runSteps(befriendFullSteps(s.char, off.id, name, true));
           break;
         }
@@ -555,7 +555,7 @@ export function runScript(world, s, scriptId, opts = {}) {
           s.storyHintAt = now;
           // リーダーが ボス・物語の たたかいの 中なら、そばへ 行けば とちゅうから 入れる（battles.js の joinBattle）
           const fighting = leader.busy === 'battle' && leader.map === s.map && world.battles.get(leader.battleId)?.opts.fixed;
-          world.send(s, { t: 'toast', text: fighting ? `${leader.char.name}が戦っている！そばへ行くと、戦いに入れるよ` : `ストーリーは、リーダーの${leader.char.name}といっしょに進めよう` });
+          world.send(s, { t: 'toast', text: fighting ? `${leader.char.name}が戦っている！そばへ行くと、戦いに入れるよ` : `ストーリーは、リーダーの${leader.char.name}と一緒に進めよう` });
         }
         return false;
       }

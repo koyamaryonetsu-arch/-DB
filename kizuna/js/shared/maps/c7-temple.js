@@ -13,21 +13,21 @@
 //   7階 ふき上げる 水の 通路（a と b が かわるがわる。となりあわない・あいだに 待てる ゆか）→ おくに 休み所
 //   8階 神殿の おくの 広間（千年前だけ）: 神殿の ボス（c7_temple。B）→ さいごの 場面 → c7_karim
 // ・魔物: どの 階も t7_temple（B）。休み所・ボスの 階・しかけの まわりは 出ない
-import { T } from '../tiles.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { parseRows16 } from './past.js?v=2c05a166649e';
-import { C7T_ROWS, C7T_W, C7T_H } from './c7-temple-rows.js?v=2c05a166649e';
+import { T } from '../tiles.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { parseRows16 } from './past.js?v=b4a0d7e779b4';
+import { C7T_ROWS, C7T_W, C7T_H } from './c7-temple-rows.js?v=b4a0d7e779b4';
 import {
   C7, TF7, LEVER3, OPEN6, LETTER, LETTER_TEMPLE, WIN7, C7_FIELD, TEMPLE_OUT, c7tMapId, C7T_FLOORS, C7T_NOW_FLOORS, C7T_REST, C7T_BOSS_FLOOR,
-} from './c7-flags.js?v=2c05a166649e';
+} from './c7-flags.js?v=b4a0d7e779b4';
 // 宝箱の 中み（B の data/items-c7.js の C7_TREASURE。まとめる 時に '../data/items-c7.js' から）
-import { C7_TREASURE } from '../data/items-c7.js?v=2c05a166649e';
+import { C7_TREASURE } from '../data/items-c7.js?v=b4a0d7e779b4';
 
 export { c7tMapId, C7T_FLOORS, C7T_NOW_FLOORS, C7T_REST, C7T_BOSS_FLOOR };
 export const C7T_PAST_MAPS = Array.from({ length: C7T_FLOORS }, (_, i) => c7tMapId(i + 1));
 export const C7T_NOW_MAPS = Array.from({ length: C7T_NOW_FLOORS }, (_, i) => c7tMapId(i + 1, true));
 export const C7T_MAPS = [...C7T_PAST_MAPS, ...C7T_NOW_MAPS];
-export const c7tName = (n, now) => (now ? `かれた水の神殿　${n}階（今）` : `みどりの水の神殿　${n}階`);
+export const c7tName = (n, now) => (now ? `かれた水の神殿　${n}階（今）` : `緑の水の神殿　${n}階`);
 
 // ───────────── 文字 → タイル（時代で ちがう）─────────────
 // 千年前は 洞窟の かべ・ゆか・水（テーマ c7_temple の みどりの 石と 青みどりの 水に 色がえ）、今は 第4章の かれた地下水路の タイル（もとの 砂色）

@@ -14,7 +14,7 @@ export const HIRA_R66E1_ABILITIES = {
   hi_zero_straight: sk('koan_zero', {
     name: 'ゼロのストレート', kana: 'ぜろのすとれーと', mp: 12, target: 'enemy',
     effect: { type: 'phys', mult: 2.6, critBonus: 0.1 },
-    desc: 'ジャブですきを作って、まっすぐ打ち込む。敵1体に大きなダメージ。会心も出やすい。', cast: '{a}の、ゼロのストレート！', anim: 'punch',
+    desc: 'ジャブですきを作って、真っ直ぐ打ち込む。敵1体に大きなダメージ。会心も出やすい。', cast: '{a}の、ゼロのストレート！', anim: 'punch',
   }),
   // トリプルフェイス: 3つの 顔を 入れかえながら 打つ
   hi_face_change: sk('triple_face', {
@@ -44,7 +44,7 @@ export const HIRA_R66E1_ABILITIES = {
   hi_world_superchat: sk('world_streamer', {
     name: 'スパチャの大雨', kana: 'すぱちゃのおおあめ', mp: 26, target: 'enemies',
     effect: { type: 'magic', base: [150, 175], thr: 75 },
-    desc: '世界中から、投げせんが大雨のようにふりそそぐ。敵全体に大ダメージ。', cast: '{a}の配信に、世界中から投げせんがふってきた！', anim: 'coins',
+    desc: '世界中から、投げせんが大雨のように降り注ぐ。敵全体に大ダメージ。', cast: '{a}の配信に、世界中から投げせんがふってきた！', anim: 'coins',
   }),
 };
 

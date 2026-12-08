@@ -10,10 +10,10 @@
 //   雲の 中は t5_ruin_cloud（B が 作る。plan-ch5.md の 13）
 // ・第38回 A: 1〜7階を 広げた（わき道・宝の へや・見晴らしの 露台。4階に しなくても よい 重さの てんびんの 宝物庫）。
 //   形の 版は RUIN_LAYOUT（古い セーブで 階の 中に いた 人は その 階の 着く 所へ。world.js の layoutFix）
-import { T, parseRows } from '../tiles.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { RUIN_ROWS } from './sink-ruin-rows.js?v=2c05a166649e';
-import { RUIN_TREASURE } from '../data/items-kumoi.js?v=2c05a166649e';
+import { T, parseRows } from '../tiles.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { RUIN_ROWS } from './sink-ruin-rows.js?v=b4a0d7e779b4';
+import { RUIN_TREASURE } from '../data/items-kumoi.js?v=b4a0d7e779b4';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const RUIN_FLOORS = 7;
@@ -27,7 +27,7 @@ export const ruinMapId = (n) => `sink_ruin_${n}f`;
 export const RUIN_MAPS = Array.from({ length: RUIN_FLOORS }, (_, i) => ruinMapId(i + 1));
 export const RUIN_NAMES = ['', ...Array.from({ length: RUIN_FLOORS }, (_, i) => `古い神殿　${i + 1}階`)];
 // 階の 見どころ（地図・テスト・README）
-export const RUIN_SIGHTS = ['', '入口と大地の守り星のかべ画', 'かたむくゆか（岩がころがる）', '重さの天秤（岩と人）', '休み所', '水が流れるゆかと縄ばしご', 'はなれた重さの天秤', '島の根の間'];
+export const RUIN_SIGHTS = ['', '入口と大地の守り星のかべ画', 'かたむくゆか（岩が転がる）', '重さの天秤（岩と人）', '休み所', '水が流れるゆかと縄ばしご', '離れた重さの天秤', '島の根の間'];
 export const RUIN_REST = 4;
 // マップの 形の 版（第38回 A で 1〜7階を 広げた。world.js の posOf・layoutFix）
 export const RUIN_LAYOUT = 38;
@@ -143,12 +143,12 @@ export function ruinChests(n) {
 }
 
 const SIGNS = {
-  1: [{ x: 12, y: 19, text: '石の文字ばんに、こう書いてある。\n「大地の守り星の神殿。\n島の根は、星の光で空にささえられている」' }],
-  2: [{ x: 5, y: 2, text: '石の文字ばんに、こう書いてある。\n「かたむきの石をおせば、ゆかは東へ、また西へ。\n岩も水も、ひくい方へころがる」' }],
+  1: [{ x: 12, y: 19, text: '石の文字ばんに、こう書いてある。\n「大地の守り星の神殿。\n島の根は、星の光で空に支えられている」' }],
+  2: [{ x: 5, y: 2, text: '石の文字ばんに、こう書いてある。\n「かたむきの石をおせば、ゆかは東へ、また西へ。\n岩も水も、低い方へ転がる」' }],
   3: [{ x: 7, y: 6, text: '石の文字ばんに、こう書いてある。\n「重さの天秤。左右の皿がつりあえば、とびらは開く。\n岩でも、人でも、重さは重さ」' }],
-  4: [{ x: 16, y: 13, text: '石の文字ばんに、こう書いてある。\n「ここは神殿の休み所。星のいずみで、つかれをいやせ」' }],
-  5: [{ x: 8, y: 2, text: '石の文字ばんに、こう書いてある。\n「水はひくい方へ流れる。\n上へ行く道は、縄ばしごがつなぐ」' }],
-  6: [{ x: 6, y: 3, text: '石の文字ばんに、こう書いてある。\n「はなれた2つの皿。一人では、つりあわぬ。\n友の重さをかりよ」' }],
+  4: [{ x: 16, y: 13, text: '石の文字ばんに、こう書いてある。\n「ここは神殿の休み所。星の泉で、つかれをいやせ」' }],
+  5: [{ x: 8, y: 2, text: '石の文字ばんに、こう書いてある。\n「水は低い方へ流れる。\n上へ行く道は、縄ばしごがつなぐ」' }],
+  6: [{ x: 6, y: 3, text: '石の文字ばんに、こう書いてある。\n「離れた2つの皿。一人では、つりあわぬ。\n友の重さをかりよ」' }],
 };
 
 const toward = (p, map, dy, dir) => ({ map, x: p.x + 0.5, y: p.y + 0.5 + dy, dir });

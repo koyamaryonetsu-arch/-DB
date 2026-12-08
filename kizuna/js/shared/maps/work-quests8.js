@@ -12,9 +12,9 @@
 // 36. ルミナの、星をこわがる子どもたち（先生の 流れ。ルミナの町）
 // 37. 鏡の湖の、こおったかがり火（炎術士の 流れ。鏡の湖の 北の ほとり）
 // 38. 星ふるえで、通れなくなった道（軍師の 流れ。ミドリナ平原の、ルミナと ホシフル村の 間）
-import { npc } from './npc.js?v=2c05a166649e';
-import { openSpot } from './labyrinth.js?v=2c05a166649e';
-import { C9A } from './c9a-flags.js?v=2c05a166649e';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { openSpot } from './labyrinth.js?v=b4a0d7e779b4';
+import { C9A } from './c9a-flags.js?v=b4a0d7e779b4';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 第3部 第1章 第1幕の「星ふるえ」（A班の 物語の フラグ。docs/plan-part3.md の 9-4）
@@ -56,7 +56,7 @@ const WORK8_NPCS = [
   ['fq_kids_v2', '星読みのおじいさん', 'fq_star_elder', 'fq_kids_v2', 'overworld', 41, 33, { show: SHOWN }],
   ['fq_kids_v3', 'おねえちゃんのリリ', 'fq_big_sister', 'fq_kids_v3', 'overworld', 47, 38, { show: SHOWN, wander: 1 }],
   // 37. 鏡の湖の 北の ほとり: かがり火（こおった → ともった）・わたし守・つりびと・湖の 子ども・見はり番の おばあさん
-  ['fq_glow_fire', 'こおったかがり火', 'mon:fq_frozen_fire', 'fq_glow_fire', 'overworld', FIRE_SPOT.x, FIRE_SPOT.y, { show: until(WQ8.glowLit), fixed: true }],
+  ['fq_glow_fire', '凍ったかがり火', 'mon:fq_frozen_fire', 'fq_glow_fire', 'overworld', FIRE_SPOT.x, FIRE_SPOT.y, { show: until(WQ8.glowLit), fixed: true }],
   ['fq_glow_lit', 'ともったかがり火', 'mon:fq_lit_fire', 'fq_glow_lit', 'overworld', FIRE_SPOT.x, FIRE_SPOT.y, { show: after(WQ8.glowLit), fixed: true }],
   ['fq_glow_host', '湖の渡し守ナギサ', 'fq_ferry_girl', 'fq_glow_host', 'overworld', 88, 72, { show: SHOWN }],
   ['fq_glow_v1', '湖のつりびと', 'fq_lake_angler', 'fq_glow_v1', 'overworld', 82, 74, { show: SHOWN }],

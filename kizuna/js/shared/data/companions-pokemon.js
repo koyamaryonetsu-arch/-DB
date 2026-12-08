@@ -28,13 +28,13 @@ export const FRIENDS_POKEMON = {
     growth: { hp: 0.95, mp: 0.9, str: 1.0, def: 0.85, agi: 1.4, mag: 1.15, heal: 0.8 },
     learn: [...PIKA, [30, 'pk_thunder']],
     evolve: { lv: 25, to: 'raichu' },
-    note: '電気の技が得意な、すばやいネズミ。Lv25でライチュウに進化する。',
+    note: '電気の技が得意な、素早いネズミ。Lv25でライチュウに進化する。',
   }),
   raichu: P({
     rank: 'B', names: ['ライ', 'ライまる', 'いなずま', 'ゴロゴロ'],
     growth: { hp: 1.1, mp: 0.95, str: 1.1, def: 0.95, agi: 1.4, mag: 1.25, heal: 0.8 },
     learn: [...PIKA, [26, 'm_thunder_fang'], [30, 'pk_thunder'], [40, 'pk_gigaimpact']],
-    note: 'ピカチュウが進化したすがた。10まんボルトとかみなりで、敵をしびれさせる。',
+    note: 'ピカチュウが進化したすがた。10まんボルトと雷で、敵をしびれさせる。',
   }),
   // ───── ヒトカゲ →（Lv25）リザード →（Lv50）リザードン ─────
   charmander: P({
@@ -79,7 +79,7 @@ export const FRIENDS_POKEMON = {
     learn: [...KAME, [50, 'pk_hydropump'], [56, 'gd_wall']],
     // せなかの こうらに 大きな たいほう: かぶとは かぶれない
     gear: { head: false },
-    note: 'カメールが進化したすがた。こうらのたいほうから、ハイドロポンプをうち出す。',
+    note: 'カメールが進化したすがた。こうらの大砲から、ハイドロポンプをうち出す。',
   }),
   // ───── フシギダネ →（Lv25）フシギソウ →（Lv50）フシギバナ ─────
   bulbasaur: P({
@@ -110,7 +110,7 @@ export const FRIENDS_POKEMON = {
     growth: { hp: 1.0, mp: 0.9, str: 1.0, def: 0.95, agi: 1.15, mag: 0.95, heal: 0.95 },
     learn: [[1, 'm_tackle'], ...BUI, [18, 'piorimu'], [24, 'pk_bodyslam']],
     stones: { fire_stone: 'flareon', water_stone: 'vaporeon', thunder_stone: 'jolteon', moon_stone: 'umbreon' },
-    note: 'ふわふわのけもの。炎・みず・かみなり・つきの石を使うと、ちがうすがたに進化する。',
+    note: 'ふわふわのけもの。炎・みず・雷・つきの石を使うと、ちがうすがたに進化する。',
   }),
   flareon: P({
     rank: 'B', names: ['ブースタ', 'もえぞう', 'ほのかぜ', 'ファイ'],
@@ -128,7 +128,7 @@ export const FRIENDS_POKEMON = {
     rank: 'B', names: ['サンダ', 'ビリビリ', 'イナズマ', 'トゲまる'],
     growth: { hp: 0.95, mp: 0.95, str: 1.0, def: 0.85, agi: 1.6, mag: 1.25, heal: 0.75 },
     learn: [[1, 'pk_thundershock'], ...BUI, [16, 'pk_thunderwave'], [20, 'pk_thunderbolt'], [28, 'pk_pinmissile'], [38, 'pk_thunder']],
-    note: 'かみなりのいしで進化したイーブイ。とてもすばやく、電気の技で戦う。',
+    note: 'かみなりのいしで進化したイーブイ。とても素早く、電気の技で戦う。',
   }),
   umbreon: P({
     rank: 'B', names: ['ブラッキ', 'つきよ', 'ルナ', 'よるまる'],
@@ -170,7 +170,7 @@ export const FRIENDS_POKEMON = {
 // ───────────── 生まれかた（companions.js の BREED_RECIPES・MATERIAL_RECIPES に まぜる）─────────────
 // { any: [しゅぞくID…], label } … その どれか（ヒントは label）。ほかの レシピは かわらない（companions.js の specMatch）
 export const BOLT_KIN = {
-  label: 'かみなりの魔物',
+  label: '雷の魔物',
   any: ['thunder_imp', 'thunder_puff', 'sky_ray', 'ikazuchi_tiger', 'cloud_wyvern', 'thunder_dragon', 'pikachu', 'raichu', 'jolteon'],
 };
 export const FIRE_KIN = {

@@ -7,36 +7,36 @@
 //   ・まだ 開いて いない しくみは 出さない（数にも 入れない）。先の 章で 開く 物も 入れない
 //   ・ボスの 名前・物語の 先・かくれた 職業の じょうけんは 書かない。名前を 知らない 物は「？？？」
 //   ・物語の 幕の 名前は、その 幕の はじまりの 文字（ゲームの 中の chapter）を 見た あとだけ
-import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=2c05a166649e';
-import { OBJECTIVE_TALK } from '../data/party-talk.js?v=2c05a166649e';
-import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=2c05a166649e';
-import { jobLine } from '../data/fq-common.js?v=2c05a166649e';
-import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=2c05a166649e';
-import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=2c05a166649e';
-import { tmLvCap, tmTitle } from '../data/treasure.js?v=2c05a166649e';
-import { tmPlaceShort } from '../data/treasure-hint.js?v=2c05a166649e';
-import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=2c05a166649e';
-import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=2c05a166649e';
-import { phantomBook } from '../data/phantom.js?v=2c05a166649e';
-import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=2c05a166649e';
-import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=2c05a166649e';
-import { bestiaryOrder } from '../data/companions.js?v=2c05a166649e';
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
-import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=2c05a166649e';
-import { canLimitBreak, lbOf } from '../data/forge.js?v=2c05a166649e';
-import { LB_MAX } from '../data/items-forge.js?v=2c05a166649e';
-import { ITEMS } from '../data/items.js?v=2c05a166649e';
-import { MAPS, condOk } from '../maps/index.js?v=2c05a166649e';
-import { jobLabel } from '../job-label.js?v=2c05a166649e';
+import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=b4a0d7e779b4';
+import { OBJECTIVE_TALK } from '../data/party-talk.js?v=b4a0d7e779b4';
+import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=b4a0d7e779b4';
+import { jobLine } from '../data/fq-common.js?v=b4a0d7e779b4';
+import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=b4a0d7e779b4';
+import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=b4a0d7e779b4';
+import { tmLvCap, tmTitle } from '../data/treasure.js?v=b4a0d7e779b4';
+import { tmPlaceShort } from '../data/treasure-hint.js?v=b4a0d7e779b4';
+import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=b4a0d7e779b4';
+import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=b4a0d7e779b4';
+import { phantomBook } from '../data/phantom.js?v=b4a0d7e779b4';
+import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=b4a0d7e779b4';
+import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=b4a0d7e779b4';
+import { bestiaryOrder } from '../data/companions.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
+import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=b4a0d7e779b4';
+import { canLimitBreak, lbOf } from '../data/forge.js?v=b4a0d7e779b4';
+import { LB_MAX } from '../data/items-forge.js?v=b4a0d7e779b4';
+import { ITEMS } from '../data/items.js?v=b4a0d7e779b4';
+import { MAPS, condOk } from '../maps/index.js?v=b4a0d7e779b4';
+import { jobLabel } from '../job-label.js?v=b4a0d7e779b4';
 // 第80回 E班: ボスに 負けた 時の ヒント（今までに 出た 物。物語の だんに 出す）
-import { bossHintsSeen } from '../data/boss-hints.js?v=2c05a166649e';
+import { bossHintsSeen } from '../data/boss-hints.js?v=b4a0d7e779b4';
 // 第88回 G4班: 作品の ガチャガチャ・七つの玉
-import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=2c05a166649e';
-import { workName } from '../data/works.js?v=2c05a166649e';
+import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=b4a0d7e779b4';
+import { workName } from '../data/works.js?v=b4a0d7e779b4';
 // 第88回 G9班: ドラゴンボール（data/shenron-r88.js）
-import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=2c05a166649e';
+import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=b4a0d7e779b4';
 // 第88回 G3班: まぼろしの回廊（shared/rivals-r88.js）
-import { rivalTrack, rivalRec } from '../rivals-r88.js?v=2c05a166649e';
+import { rivalTrack, rivalRec } from '../rivals-r88.js?v=b4a0d7e779b4';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -47,7 +47,7 @@ const npcWhere = (id) => whereName({ npc: id }) || '';
 export const CHAPTERS = [
   { n: 0, part: 1, start: null, clear: 'p_attack', title: 'ホシフル村の祭り' },
   { n: 1, part: 1, start: 'p_attack', clear: 'c1_clear', title: '始まりの星' },
-  { n: 2, part: 1, start: 'c2_start', clear: 'c2_clear', title: '海をわたる風' },
+  { n: 2, part: 1, start: 'c2_start', clear: 'c2_clear', title: '海を渡る風' },
   { n: 3, part: 1, start: 'c3_start', clear: 'c3_clear', title: '星の竜がねむる山' },
   { n: 4, part: 1, start: 'c4_start', clear: 'c4_clear', title: '砂の海にしずむ星' },
   { n: 5, part: 1, start: 'c5_start', clear: 'c5_clear', title: '空にうかぶ大地' },
@@ -72,7 +72,7 @@ export const CHAPTERS = [
   {
     n: 8, part: 2, start: 'c8_start', clear: null, title: '千年の約束',
     acts: [
-      { n: 1, start: 'c8_start', title: '月の王宮のうらぎり', seen: 'c8a_arrive', clear: 'c8_jafar' },
+      { n: 1, start: 'c8_start', title: '月の王宮の裏切り', seen: 'c8a_arrive', clear: 'c8_jafar' },
       { n: 2, start: 'c8_jafar', title: 'よみの青い火', seen: 'c8b_arrive', clear: 'c8_hades' },
       { n: 3, start: 'c8_hades', title: 'くろがねの空中要塞', seen: 'c8c_arrive', clear: 'c8_bowser' },
       { n: 4, start: 'c8_bowser', title: '時のはざま', seen: 'c8r_arrive', clear: 'c8_solitus' },
@@ -80,7 +80,7 @@ export const CHAPTERS = [
   },
   {
     // 第90回 Z班: 第3部「ほしのね」第1章（中の 番号は 9。表示は chapterLabel で「第1章」）。幕の 名前は 題の 画面（c9_festival）の あと
-    n: 9, part: 3, start: 'c9_festival', clear: null, title: 'おちてきた星の子',
+    n: 9, part: 3, start: 'c9_festival', clear: null, title: '落ちてきた星の子',
     acts: [
       { n: 1, start: 'c9_festival', title: '星ふるえの夜', seen: 'c9_festival', clear: 'c9_act1' },
       // 第91回 A班: 第2幕（くぼ地で 星の音さを 鳴らして 題の 画面を 見た あと）
@@ -112,7 +112,7 @@ export const CHAPTERS = [
       // 第102回 A班: 第2幕（星座の門の むこうで きりが 晴れて、題の 画面を 見た あと）
       { n: 2, start: 'c11b_start', title: '月の都と、名前のランプ', seen: 'c11b_start', clear: 'c11_act2' },
       // 第103回 A班: 第3幕（名前の 塔の 前で アルゴルが 下りて 来て、題の 画面を 見た あと）
-      { n: 3, start: 'c11c_start', title: 'はかりの回廊と、ふたつの光', seen: 'c11c_start', clear: 'c11_act3' },
+      { n: 3, start: 'c11c_start', title: 'はかりの回廊と、二つの光', seen: 'c11c_start', clear: 'c11_act3' },
       // 第104回 A班: 第4幕（大とびらの 中・光の はかりの 広間で 女王に 会って、題の 画面を 見た あと）。第3部の さいごの 幕（クリアで「第3部」の クリア）
       { n: 4, start: 'c11d_start', title: 'かがやきの女王と、八つめの音', seen: 'c11d_start', clear: 'c11_act4', partClear: true },
     ],
@@ -188,7 +188,7 @@ function boardTrack(c) {
   const done = items.filter((x) => x.state === 'done').length;
   return {
     id: 'board', name: 'お仕事いらい', now: done, total: items.length, unit: 'こ', where: `${BOARD_WHERE()}のお仕事いらい板`,
-    note: '張り紙を読むと、だれに会えば始まるかわかる。', items: items.sort(byState),
+    note: '張り紙を読むと、だれに会えば始まるか分かる。', items: items.sort(byState),
   };
 }
 
@@ -284,12 +284,12 @@ function trialsTrack(c) {
   const items = ids.map((id) => {
     const n = Math.min(per, trialsCleared(id, c.jobs[id]));
     const st = trialState(c, id);
-    const right = n >= per ? `${n}/${per}すんだ` : st.active ? `${st.active.name}のとちゅう` : st.canTake ? `${st.next.name}を受けられる` : `${n}/${per}`;
+    const right = n >= per ? `${n}/${per}すんだ` : st.active ? `${st.active.name}の途中` : st.canTake ? `${st.next.name}を受けられる` : `${n}/${per}`;
     return { name: jobLabel(id, c), where: st.why === 'lv' ? `職業Lv${st.next.needLv}で受けられる` : '', state: n >= per ? 'done' : st.active ? 'now' : st.canTake ? 'open' : 'wait', right };
   }).sort(byState);
   return {
     id: 'trials', name: '職業の試練', now: ids.reduce((s, id) => s + Math.min(per, trialsCleared(id, c.jobs[id])), 0), total: ids.length * per, unit: 'こ',
-    where: `${npcWhere('trial_keeper') || 'ルミナの町'}の試練の番人`, note: '試練をこえると、職業レベルの上限が上がる。', items,
+    where: `${npcWhere('trial_keeper') || 'ルミナの町'}の試練の番人`, note: '試練を越えると、職業レベルの上限が上がる。', items,
   };
 }
 
@@ -302,7 +302,7 @@ function phantomTrack(c) {
     : { name: '？？？', where: '', state: 'unknown', right: '' })).sort(byState);
   return {
     id: 'phantom', name: '幻の職業', now: rows.filter((r) => r.got).length, total: rows.length, unit: 'こ',
-    where: `${npcWhere('priestess') || 'ルミナの町'}の神殿`, note: 'くわしい条件は、メニューの「幻の書」で見られる。', items,
+    where: `${npcWhere('priestess') || 'ルミナの町'}の神殿`, note: '詳しい条件は、メニューの「幻の書」で見られる。', items,
   };
 }
 
@@ -391,11 +391,11 @@ function gachaTrack(c) {
   if (!c?.flags?.r88_gacha_seen) return null;
   const items = gachaWorks().map((w) => {
     const n = gachaPool(w).all.length, got = gachaGot(c, w);
-    return { name: workName(w), where: '', state: got >= n ? 'done' : 'now', right: got >= n ? '全部そろった' : `${got}/${n}（のこり${n - got}こ）` };
+    return { name: workName(w), where: '', state: got >= n ? 'done' : 'now', right: got >= n ? '全部そろった' : `${got}/${n}（残り${n - got}こ）` };
   }).sort(byState);
   return {
     id: 'gacha', name: '作品のガチャガチャ', now: items.filter((x) => x.state === 'done').length, total: items.length, unit: '作品', where: 'ルミナの町・王都サファラ',
-    note: `1回${GACHA_PRICE}ゴールド。まだ持っていない作品の品が1つ出る（同じ品は出ない）。\n${GACHA_PITY}回つづけて名品が出ないと、次はかならず名品。`, items,
+    note: `1回${GACHA_PRICE}ゴールド。まだ持っていない作品の品が1つ出る（同じ品は出ない）。\n${GACHA_PITY}回続けて名品が出ないと、次は必ず名品。`, items,
   };
 }
 function orbTrack(c) {
@@ -417,7 +417,7 @@ function missionTrack(c, ctx) {
   const list = m.week.list || [];
   return {
     id: 'mission', name: '家族ミッション', now: list.filter((x) => x.done).length, total: list.length, unit: 'つ', where: 'メニューの「家族ミッション」',
-    note: `今週のミッション（のこり${m.week.days}日）。\n家族サーバーで、2人以上がいっしょに遊ぶと進む。`,
+    note: `今週のミッション（残り${m.week.days}日）。\n家族サーバーで、2人以上が一緒に遊ぶと進む。`,
     items: list.map((x) => ({ name: x.text, right: x.done ? '達成！' : `${x.now}/${x.need}`, state: x.done ? 'done' : 'now' })),
   };
 }
@@ -544,9 +544,9 @@ function dballTrack(c, ctx) {
   const wait = c?.flags?.[WISH_AT_FLAG] ? wishWaitLeft(c, ctx?.now || Date.now()) : 0;
   const note = [
     '世界のダンジョンの宝箱に、1つずつねむる7つの玉。',
-    radar ? 'ドラゴンレーダーで、まだの玉の地方がわかる。' : 'ドラゴンレーダーがあれば、玉の地方がわかる。',
-    '7つそろえて星見の丘の祭壇へ。ねがいを1つかなえてもらえる。',
-    ...(wished ? [`これまでのねがい ${wished}回。`] : []),
+    radar ? 'ドラゴンレーダーで、まだの玉の地方が分かる。' : 'ドラゴンレーダーがあれば、玉の地方が分かる。',
+    '7つそろえて星見の丘の祭壇へ。願いを1つかなえてもらえる。',
+    ...(wished ? [`これまでの願い ${wished}回。`] : []),
     ...(wait > 0 ? [`玉は石になってねむっている。また集められるのは、${wishWaitDays(wait)}日くらいあと。`] : []),
   ].join('\n');
   return { id: 'dballs', name: 'ドラゴンボール', now: n, total: DB_PLACES.length, unit: 'つ', where: '星見の丘', note, items };

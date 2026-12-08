@@ -22,11 +22,11 @@ export const ITEMS_LAB = {
   },
   sphinx_fan: {
     name: 'スフィンクスのおうぎ', type: 'weapon', rank: 8, star: true, cat: 'fan', atk: 50, bonus: { agi: 12, mag: 6 }, price: 0, sell: 2800,
-    desc: 'スフィンクスの宝物庫にねむっていた、金のおうぎ。ふると、砂の風がおこる。',
+    desc: 'スフィンクスの宝物庫にねむっていた、金のおうぎ。ふると、砂の風が起こる。',
   },
   night_claw: {
     name: 'やみよのツメ', type: 'weapon', rank: 8, star: true, cat: 'claw', atk: 66, bonus: { agi: 6 }, price: 0, sell: 2800,
-    desc: '暗闇の通路で光っていた、黒いツメ。やみの中でも、まよわずに敵をとらえる。',
+    desc: '暗闇の通路で光っていた、黒いツメ。闇の中でも、迷わずに敵をとらえる。',
   },
   ancient_star_staff: {
     name: '古代の星のつえ', type: 'weapon', rank: 8, star: true, cat: 'staff', atk: 26, bonus: { mag: 34, heal: 18 }, price: 0, sell: 2800,
@@ -38,13 +38,13 @@ export const ITEMS_LAB = {
   },
   guardian_shield: {
     name: '番兵のたて', type: 'shield', rank: 8, star: true, def: 40, bonus: { hp: 10 }, price: 0, sell: 2600,
-    desc: '古竜を守る番兵が持っていた、大きなたて。竜の顔がきざまれている。',
+    desc: '古竜を守る番兵が持っていた、大きなたて。竜の顔が刻まれている。',
   },
 
   // ───── 古竜オルドラが 落とす（ボスの 品。1人 1つ）─────
   old_dragon_eye: {
     name: '古竜の目', type: 'acc', rank: 8, unique: true, bonus: { atk: 8, mag: 8, hp: 30 }, resist: { fire: 0.7, sleep: 0.5 }, price: 0, sell: 2000,
-    desc: 'ねむれる古竜オルドラが、力をみとめた者にのこす、こはく色の宝石。力と魔力とHPが上がり、炎とねむりに強くなる。',
+    desc: 'ねむれる古竜オルドラが、力を認めた者に残す、こはく色の宝石。力と魔力とHPが上がり、炎とねむりに強くなる。',
   },
 
   // ───── たのまれごとの ごほうび（★）─────
@@ -58,7 +58,7 @@ export const ITEMS_LAB = {
   },
   whirl_clothes: {
     name: '渦潮の服', type: 'armor', rank: 7, star: true, armorType: 'cloth', def: 37, bonus: { agi: 6 }, resist: { ice: 0.9 }, price: 0, sell: 1600,
-    desc: '大ダコをしずめたお礼に、漁師のカイがくれた服。渦潮の模様で、だれでも装備できる。',
+    desc: '大ダコを鎮めたお礼に、漁師のカイがくれた服。渦潮の模様で、だれでも装備できる。',
   },
   earth_charm: {
     name: '大地のお守り', type: 'acc', rank: 7, star: true, bonus: { def: 10, hp: 25 }, resist: { paralyze: 0.6 }, price: 0, sell: 1400,
@@ -82,12 +82,12 @@ export const ITEMS_LAB = {
   },
 
   // ───── だいじなもの（たのまれごと）─────
-  tablet_copy: { name: '石板の写し', type: 'key', desc: '古竜のねどこの石板を、紙に写したもの。学者ハサンにとどけよう。' },
+  tablet_copy: { name: '石板の写し', type: 'key', desc: '古竜のねどこの石板を、紙に写したもの。学者ハサンに届けよう。' },
   old_dragon_scale: { name: '古竜のうろこ', type: 'key', desc: '古竜オルドラがくれた、大きなうろこ。カナトコの鍛冶屋のテツジイなら、何か作れるかもしれない。' },
-  ancient_ironwood: { name: '古代の鉄木', type: 'key', desc: '大迷宮の地下4階で見つけた、鉄のようにかたい木。ドゥナの船大工のドックにとどけよう。' },
-  lumina_seeds: { name: 'ルミナの花の種', type: 'key', desc: 'ルミナの町の花屋ポーラにあずかった、花の種。温泉の里ユノハの湯守りのおばばにとどけよう。' },
+  ancient_ironwood: { name: '古代の鉄木', type: 'key', desc: '大迷宮の地下4階で見つけた、鉄のようにかたい木。ドゥナの船大工のドックに届けよう。' },
+  lumina_seeds: { name: 'ルミナの花の種', type: 'key', desc: 'ルミナの町の花屋ポーラに預かった、花の種。温泉の里ユノハの湯守りのおばばに届けよう。' },
   onsen_manju: { name: '温泉まんじゅう', type: 'key', desc: '湯守りのおばばが、ポーラへのお礼にくれたおまんじゅう。まだ、ほかほかだ。' },
-  daigo_compass: { name: 'ダイゴのコンパス', type: 'key', desc: '宝探しのダイゴが、大迷宮でなくしたコンパス。地下6階のダイゴにとどけよう。' },
+  daigo_compass: { name: 'ダイゴのコンパス', type: 'key', desc: '宝探しのダイゴが、大迷宮でなくしたコンパス。地下6階のダイゴに届けよう。' },
 };
 
 export const LAB_ITEM_KANA = {

@@ -18,15 +18,15 @@ export const PAST_ABILITIES = {
   m6_md_call: {
     name: '森のよびごえ', kind: 'monster', mp: 3, target: 'allies',
     effect: { type: 'buff', stat: 'def', mult: 1.25 }, cast: '{a}は、森にひびく声でないた！\n森の力が、仲間たちを守る…', anim: 'a6_call',
-    desc: '森によびかけて、仲間みんなの守りを上げる。',
+    desc: '森に呼びかけて、仲間みんなの守りを上げる。',
   },
 
   // ── こはくのガ ──
   m6_am_amber: {
     name: 'こはくの光', kind: 'monster', mp: 4, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'light', base: [104, 122], thr: 99 }, { type: 'status', status: 'paralyze', chance: 0.18, turns: [1, 1] }] },
-    cast: '{a}のはねが、こはく色に光った！\n{t}の体が、かたまっていく…！', anim: 'a6_amber',
-    desc: 'こはく色の光で、1人にダメージ。体がかたまって動けなくなることがある。',
+    cast: '{a}のはねが、こはく色に光った！\n{t}の体が、固まっていく…！', anim: 'a6_amber',
+    desc: 'こはく色の光で、1人にダメージ。体が固まって動けなくなることがある。',
   },
   m6_am_wing: {
     name: 'ひかるはね', kind: 'monster', mp: 5, target: 'enemies',
@@ -51,15 +51,15 @@ export const PAST_ABILITIES = {
     desc: 'このはのうずで、敵みんなにダメージ。',
   },
   m6_es_nut: {
-    name: '木の実をおとす', kind: 'monster', mp: 8, target: 'allies',
-    effect: { type: 'heal', base: [200, 240], thr: 99 }, cast: '{a}は、頭の木の実を、ぽとぽととおとした！', anim: 'a6_nut',
-    desc: '木の実をおとして、仲間みんなを回復する。',
+    name: '木の実を落とす', kind: 'monster', mp: 8, target: 'allies',
+    effect: { type: 'heal', base: [200, 240], thr: 99 }, cast: '{a}は、頭の木の実を、ぽとぽとと落とした！', anim: 'a6_nut',
+    desc: '木の実を落として、仲間みんなを回復する。',
   },
 
   // ── ときうさぎ ──
   m6_th_kick: {
     name: 'あわてキック', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 0.8, hits: 2 }, cast: '{a}は、「いそげ、いそげ！」と、{t}を2回けとばした！', anim: 'a6_kick',
+    effect: { type: 'phys', mult: 0.8, hits: 2 }, cast: '{a}は、「急げ、急げ！」と、{t}を2回けとばした！', anim: 'a6_kick',
     desc: 'あわてて2回けとばす。',
   },
   m6_th_hurry: {
@@ -76,7 +76,7 @@ export const PAST_ABILITIES = {
   // ── 砂つぶの精 ──
   m6_sp_flow: {
     name: 'さらさらの砂', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [60, 74], thr: 99 }, cast: '{a}は、さらさらの砂を、風にのせてとばした！', anim: 'a6_flow',
+    effect: { type: 'magic', base: [60, 74], thr: 99 }, cast: '{a}は、さらさらの砂を、風に乗せてとばした！', anim: 'a6_flow',
     desc: 'さらさらの砂で、敵みんなにダメージ。',
   },
   m6_sp_throw: {
@@ -86,7 +86,7 @@ export const PAST_ABILITIES = {
   },
   m6_sp_hide: {
     name: '砂にかくれる', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'eva', add: 0.25 }, cast: '{a}は、さらさらと、砂の中にとけこんだ！', anim: 'a6_hide',
+    effect: { type: 'buff', stat: 'eva', add: 0.25 }, cast: '{a}は、さらさらと、砂の中に溶け込んだ！', anim: 'a6_hide',
     desc: '砂の中にかくれて、攻撃をかわしやすくなる。',
   },
 
@@ -115,12 +115,12 @@ export const PAST_ABILITIES = {
   },
   m6_sgl_pit: {
     name: 'すなじごく', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'phys', mult: 0.65, debuff: { stat: 'agi', mult: 0.75, chance: 0.5 } }, cast: '{a}のまわりの砂が、うずをまいてしずみ始めた！\n足が砂にとられる…！', anim: 'a6_pit',
+    effect: { type: 'phys', mult: 0.65, debuff: { stat: 'agi', mult: 0.75, chance: 0.5 } }, cast: '{a}の周りの砂が、うずをまいてしずみ始めた！\n足が砂にとられる…！', anim: 'a6_pit',
     desc: '砂のうずで、敵みんなにダメージ。素早さが下がることがある。',
   },
   m6_sgl_mend: {
     name: '砂を集める', kind: 'monster', mp: 6, target: 'self',
-    effect: { type: 'heal', base: [400, 460], thr: 99 }, cast: '{a}は、まわりの砂を集めて、キズをうめた！', anim: 'a6_mend',
+    effect: { type: 'heal', base: [400, 460], thr: 99 }, cast: '{a}は、周りの砂を集めて、キズを埋めた！', anim: 'a6_mend',
     desc: '砂を集めて、自分のキズを回復する。',
   },
 
@@ -132,8 +132,8 @@ export const PAST_ABILITIES = {
   },
   m6_gb_spin: {
     name: 'ぐるぐる歯車', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は、背中の歯車を、ぐるぐるととばした！', anim: 'a6_spin',
-    desc: '歯車をとばして、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は、背中の歯車を、ぐるぐると飛ばした！', anim: 'a6_spin',
+    desc: '歯車を飛ばして、敵みんなにダメージ。',
   },
   m6_gb_wind: {
     name: 'ぜんまいをまく', kind: 'monster', target: 'self',
@@ -154,15 +154,15 @@ export const PAST_ABILITIES = {
   },
   m6_rsn_guard: {
     name: 'いにしえの守り', kind: 'monster', mp: 4, target: 'allies',
-    effect: { type: 'buff', stat: 'def', mult: 1.25 }, cast: '{a}は、やりを地面に立てて、守りのかまえをとった！', anim: 'a6_guard',
+    effect: { type: 'buff', stat: 'def', mult: 1.25 }, cast: '{a}は、やりを地面に立てて、守りの構えをとった！', anim: 'a6_guard',
     desc: '仲間みんなの守りを上げる。',
   },
 
   // ── ふりこコウモリ ──
   m6_pdb_swing: {
     name: 'ふりこアタック', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7, hits: 3, random: true }, cast: '{a}は、ふりこのように、右へ左へとびまわった！', anim: 'a6_swing',
-    desc: '右へ左へとびまわって、だれかを3回攻撃する。',
+    effect: { type: 'phys', mult: 0.7, hits: 3, random: true }, cast: '{a}は、ふりこのように、右へ左へ飛びまわった！', anim: 'a6_swing',
+    desc: '右へ左へ飛びまわって、だれかを3回攻撃する。',
   },
   m6_pdb_ring: {
     name: 'キーンという音', kind: 'monster', mp: 4, target: 'enemies',
@@ -183,7 +183,7 @@ export const PAST_ABILITIES = {
   },
   m6_ck_slow: {
     name: 'おそくなれ', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'debuff', stat: 'agi', mult: 0.7, chance: 0.6 }, cast: '{a}は、剣をゆっくりと回した…\nまわりの時が、のろのろと流れ始めた…', anim: 'a6_slow',
+    effect: { type: 'debuff', stat: 'agi', mult: 0.7, chance: 0.6 }, cast: '{a}は、剣をゆっくりと回した…\n周りの時が、のろのろと流れ始めた…', anim: 'a6_slow',
     desc: '時の流れをおそくして、敵みんなの素早さを下げることがある。',
   },
   m6_ck_stop: {
@@ -194,19 +194,19 @@ export const PAST_ABILITIES = {
 
   // ── まきもどしのゆうれい ──
   m6_rg_hand: {
-    name: 'つめたい時の手', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [128, 148], thr: 99 }, cast: '{a}のすきとおった手が、{t}にふれた！', anim: 'a6_hand',
-    desc: 'つめたい手で、1人にダメージ。',
+    name: '冷たい時の手', kind: 'monster', mp: 3, target: 'enemy',
+    effect: { type: 'magic', base: [128, 148], thr: 99 }, cast: '{a}の透き通った手が、{t}にふれた！', anim: 'a6_hand',
+    desc: '冷たい手で、1人にダメージ。',
   },
   m6_rg_rewind: {
     name: 'もとにもどれ', kind: 'monster', mp: 8, target: 'ally',
-    effect: { type: 'heal', base: [380, 440], thr: 99 }, cast: '{a}は、時計の針を、くるくると、さかさまに回した！\n{t}のキズが、もとにもどっていく…！', anim: 'a6_rewind',
+    effect: { type: 'heal', base: [380, 440], thr: 99 }, cast: '{a}は、時計の針を、くるくると、逆さまに回した！\n{t}のキズが、もとにもどっていく…！', anim: 'a6_rewind',
     desc: '仲間1人のキズを、時をまきもどしてなおす。',
   },
   m6_rg_song: {
-    name: 'むかしの歌', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'status', status: 'sleep', chance: 0.2, turns: [1, 2] }, cast: '{a}は、ずっとむかしの歌を、小さな声で歌い始めた…', anim: 'a6_song',
-    desc: 'むかしの歌で、敵みんなをねむらせることがある。',
+    name: '昔の歌', kind: 'monster', mp: 5, target: 'enemies',
+    effect: { type: 'status', status: 'sleep', chance: 0.2, turns: [1, 2] }, cast: '{a}は、ずっと昔の歌を、小さな声で歌い始めた…', anim: 'a6_song',
+    desc: '昔の歌で、敵みんなをねむらせることがある。',
   },
 
   // ── とけいグモ ──
@@ -222,14 +222,14 @@ export const PAST_ABILITIES = {
   },
   m6_cs_jump: {
     name: 'とびかかり', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.6 }, cast: '{a}は、高く飛び上がって、{t}にとびかかった！', anim: 'a6_jump',
-    desc: '高くとんで、1人にとびかかる。',
+    effect: { type: 'phys', mult: 1.6 }, cast: '{a}は、高く飛び上がって、{t}に飛びかかった！', anim: 'a6_jump',
+    desc: '高くとんで、1人に飛びかかる。',
   },
 
   // ── サンドクロック（shared/battle-ch6.js）──
   m6_sc_spray: {
     name: 'すなのつぶて', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'magic', base: [320, 360], thr: 99 }, cast: '{a}は、かたい砂のつぶてを、{t}にうちだした！', anim: 'a6_spray',
+    effect: { type: 'magic', base: [320, 360], thr: 99 }, cast: '{a}は、かたい砂のつぶてを、{t}に打ち出した！', anim: 'a6_spray',
     desc: 'かたい砂のつぶてで、1人に大きなダメージ。',
   },
   m6_sc_swing: {
@@ -245,7 +245,7 @@ export const PAST_ABILITIES = {
   },
   m6_sc_sink: {
     name: 'すなじごく', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'phys', mult: 0.72, debuff: { stat: 'agi', mult: 0.75, chance: 0.5 } }, cast: '{a}のまわりの砂が、うずをまいてしずみ始めた！', anim: 'a6_pit',
+    effect: { type: 'phys', mult: 0.72, debuff: { stat: 'agi', mult: 0.75, chance: 0.5 } }, cast: '{a}の周りの砂が、うずをまいてしずみ始めた！', anim: 'a6_pit',
     desc: '砂のうずで、敵みんなにダメージ。素早さが下がることがある。',
   },
   // 砂が 落ちきった（砂 0）: 前ぶれ → 次の 番に 大砂流。この 間に 氷を 当てると、砂が こおって 止まる
@@ -256,7 +256,7 @@ export const PAST_ABILITIES = {
   },
   m6_sc_fall: {
     name: '大砂流', kind: 'monster', target: 'enemies',
-    effect: { type: 'scFall', mult: 1.0, ignoreDef: 0.4, debuff: { stat: 'agi', mult: 0.75, chance: 0.5 } }, cast: '{a}の大砂流！\n砂時計がひっくり返り、砂の大波が、みんなをのみこむ！', anim: 'a6_fall',
+    effect: { type: 'scFall', mult: 1.0, ignoreDef: 0.4, debuff: { stat: 'agi', mult: 0.75, chance: 0.5 } }, cast: '{a}の大砂流！\n砂時計がひっくり返り、砂の大波が、みんなを飲み込む！', anim: 'a6_fall',
     desc: '砂の大波で、敵みんなにとても大きなダメージ。身を守ると半分になる。',
   },
 
@@ -264,17 +264,17 @@ export const PAST_ABILITIES = {
   m6_gd_fist: {
     name: 'ぜんまいパンチ', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.45 }, cast: '{a}は、ぜんまいのうでを、ぎゅるんとのばして、{t}をなぐった！', anim: 'a6_gfist',
-    desc: 'ぜんまいのうででなぐって、1人に大きなダメージ。',
+    desc: 'ぜんまいの腕でなぐって、1人に大きなダメージ。',
   },
   m6_gd_cog: {
     name: '歯車ブーメラン', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'phys', mult: 0.75 }, cast: '{a}は、かたの歯車をはずして、ぶうんと投げた！', anim: 'a6_cog',
+    effect: { type: 'phys', mult: 0.75 }, cast: '{a}は、かたの歯車を外して、ぶうんと投げた！', anim: 'a6_cog',
     desc: '歯車を投げて、敵みんなにダメージ。',
   },
   m6_gd_hand: {
     name: '時の針', kind: 'monster', mp: 4, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [240, 272], thr: 99 }, { type: 'debuff', stat: 'agi', mult: 0.75, chance: 0.5 }] },
-    cast: '{a}のむねの時計から、長い針がとびだして、{t}をさした！', anim: 'a6_needle',
+    cast: '{a}の胸の時計から、長い針が飛びだして、{t}をさした！', anim: 'a6_needle',
     desc: '時計の針で、1人に大きなダメージ。素早さが下がることがある。',
   },
   m6_gd_steam: {
@@ -285,40 +285,40 @@ export const PAST_ABILITIES = {
   // ギアプレスの 前ぶれ → 次の 番に ギアプレス（身を 守ると 半分）
   m6_gd_press_charge: {
     name: '大歯車をかかげる', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm6_gd_press' }, cast: '{a}は、むねの大歯車を、頭の上に高くかかげた…！', anim: 'a6_press_charge',
+    effect: { type: 'telegraph', next: 'm6_gd_press' }, cast: '{a}は、胸の大歯車を、頭の上に高くかかげた…！', anim: 'a6_press_charge',
     desc: '次の番に「ギアプレス」。身を守るとダメージが半分になる。',
   },
   m6_gd_press: {
     name: 'ギアプレス', kind: 'monster', target: 'enemies',
     effect: { type: 'phys', mult: 1.4, ignoreDef: 0.3 }, cast: '{a}のギアプレス！\n大歯車が、ずしんと落ちてきた！', anim: 'a6_press',
-    desc: '大歯車をおとして、敵みんなにとても大きなダメージ。',
+    desc: '大歯車を落として、敵みんなにとても大きなダメージ。',
   },
   // 時を覚える（今の HPを おぼえる。wind 回 動いたら まきもどし。その 間に 雷を need 回 当てると こわれる）
   m6_gd_record: {
     name: '時を覚える', kind: 'monster', target: 'self',
-    effect: { type: 'gdRecord' }, cast: '{a}のむねの大歯車が、カチリと止まった…！', anim: 'a6_record',
+    effect: { type: 'gdRecord' }, cast: '{a}の胸の大歯車が、カチリと止まった…！', anim: 'a6_record',
     desc: '今の体を、時の中に覚える。しばらくすると「まきもどし」。雷の攻撃を2回当てれば止められる。',
   },
   m6_gd_rewind: {
     name: 'まきもどし', kind: 'monster', target: 'self',
     effect: { type: 'gdRewind' }, cast: '{a}のぜんまいが、ぎゅるぎゅると、さか回りし始めた！', anim: 'a6_rewind_big',
-    desc: '時をまきもどして、覚えたときの体にもどる（キズがなおる）。',
+    desc: '時をまきもどして、覚えたときの体にもどる（キズが治る）。',
   },
 
   // ── ゲストの ミナモ（星読みの むすめ。回復が とくい。data/companions-past.js の MINAMO_GUEST）──
   mm6_dew: {
     name: '星のしずく', kana: 'ほしのしずく', kind: 'spell', mp: 10, target: 'ally',
-    effect: { type: 'heal', base: [250, 290], thr: 60 }, cast: '{a}は、夜空にいのった。\n星のしずくが、{t}の上にふりそそいだ！', anim: 'a6_dew',
+    effect: { type: 'heal', base: [250, 290], thr: 60 }, cast: '{a}は、夜空にいのった。\n星のしずくが、{t}の上に降り注いだ！', anim: 'a6_dew',
     desc: '星のしずくで、仲間1人のHPを大きく回復する。',
   },
   mm6_prayer: {
     name: '星読みのいのり', kana: 'ほしよみのいのり', kind: 'spell', mp: 22, target: 'allies',
-    effect: { type: 'heal', base: [150, 180], thr: 60 }, cast: '{a}は、星読みのいのりをささげた！\nやさしい星の光が、みんなをつつむ…', anim: 'a6_prayer',
+    effect: { type: 'heal', base: [150, 180], thr: 60 }, cast: '{a}は、星読みのいのりをささげた！\n優しい星の光が、みんなを包む…', anim: 'a6_prayer',
     desc: '星の光で、仲間みんなのHPを回復する。',
   },
   mm6_comet: {
     name: 'ながれぼし', kana: 'ながれぼし', kind: 'spell', mp: 16, target: 'enemies',
-    effect: { type: 'magic', element: 'light', base: [110, 136], thr: 80 }, cast: '{a}がゆびさすと、ながれぼしが、敵にふりそそいだ！', anim: 'a6_comet',
+    effect: { type: 'magic', element: 'light', base: [110, 136], thr: 80 }, cast: '{a}が指さすと、ながれぼしが、敵に降り注いだ！', anim: 'a6_comet',
     desc: 'ながれぼしで、敵全体に光のダメージ。',
   },
   mm6_read: {

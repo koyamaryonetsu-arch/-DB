@@ -32,7 +32,7 @@ export const ITEMS_CASINO_R37 = {
   star_nut: {
     name: '星の木の実', type: 'use', price: 0, sell: 80, target: 'ally', battle: false, field: true,
     effect: { type: 'multi', parts: [...ALL.map((stat) => ({ type: 'seed', stat, amount: [1, 1] })), { type: 'seed', stat: 'hp', amount: [2, 3] }, { type: 'seed', stat: 'mp', amount: [2, 3] }] },
-    desc: '星の光をあびて実った木の実。食べると全ての強さが少しずつ上がる。',
+    desc: '星の光を浴びて実った木の実。食べると全ての強さが少しずつ上がる。',
   },
   gold_nut: {
     name: '黄金の木の実', type: 'use', price: 0, sell: 150, target: 'ally', battle: false, field: true,
@@ -49,12 +49,12 @@ export const ITEMS_CASINO_R37 = {
   roulette_shield: { ...cs(7, 3), ...CASINO, name: 'ルーレットのたて', resist: { confuse: 0.7 }, desc: '赤と黒の模様がくるくる回るたて。混乱しにくい。' },
   lucky_clover: { ...cc(7, 3), ...CASINO, name: '四つ葉のクローバー', bonus: { agi: 6, hp: 15 }, crit: 0.03, desc: '見つけるとしあわせになれる葉っぱのブローチ。会心が出やすい。' },
   // ───── 段2（★4）─────
-  joker_sword: { ...cw('sword', 8, 4), ...CASINO, name: 'ジョーカーの剣', bonus: { agi: 4 }, onHit: { status: 'confuse', chance: 0.12 }, desc: 'どんなカードにもなるジョーカーの剣。ときどき敵を混乱させる。' },
+  joker_sword: { ...cw('sword', 8, 4), ...CASINO, name: 'ジョーカーの剣', bonus: { agi: 4 }, onHit: { status: 'confuse', chance: 0.12 }, desc: 'どんなカードにもなるジョーカーの剣。時々敵を混乱させる。' },
   bunny_band: { ...ch(8, 4), ...CASINO, name: 'バニーのカチューシャ', bonus: { agi: 10, mag: 4 }, desc: 'うさぎの耳がついたカチューシャ。だれでも装備できる。とても素早くなる。' },
-  coin_mail: { ...ca('heavy', 8, 4), ...CASINO, name: '金貨のよろい', bonus: { hp: 20 }, resist: { paralyze: 0.8 }, desc: 'カジノの金貨をうろこのようにならべた、ぴかぴかのよろい。' },
+  coin_mail: { ...ca('heavy', 8, 4), ...CASINO, name: '金貨のよろい', bonus: { hp: 20 }, resist: { paralyze: 0.8 }, desc: 'カジノの金貨をうろこのように並べた、ぴかぴかのよろい。' },
   // ───── 段3（★4〜★5）─────
   gambler_hat: { ...ch(8, 4, 1.05), ...CASINO, name: '勝負師のぼうし', bonus: { str: 5, agi: 5 }, crit: 0.05, desc: 'ここ一番で勝負する人のぼうし。会心がとても出やすい。' },
-  royal_fan: { ...cw('fan', 9, 5), ...CASINO, name: 'ロイヤルストレートのおうぎ', bonus: { mag: 10, agi: 8 }, desc: '最強の手札をえがいたおうぎ。魔力と素早さが上がる。' },
+  royal_fan: { ...cw('fan', 9, 5), ...CASINO, name: 'ロイヤルストレートのおうぎ', bonus: { mag: 10, agi: 8 }, desc: '最強の手札を描いたおうぎ。魔力と素早さが上がる。' },
   jackpot_shield: { ...cs(9, 5), ...CASINO, name: '大当たりのたて', resist: { fire: 0.85, ice: 0.85, bolt: 0.85 }, desc: '7が3つそろった大当たりのたて。炎・氷・雷に強い。' },
   dealer_vest: { ...ca('cloth', 9, 5), ...CASINO, name: 'ディーラーのベスト', bonus: { agi: 8, mag: 6 }, resist: { blind: 0.6 }, desc: 'カジノのディーラーのベスト。だれでも装備でき、マヌーサにかかりにくい。' },
   // ───── 段4（★5）─────
@@ -65,23 +65,23 @@ export const ITEMS_CASINO_R37 = {
   // ───── すごろくでしか 手に入らない 品 ─────
   // はじめて ゴールした ごほうび
   lucky_dice: { ...cc(4, 2), ...SUGO, name: '幸運のさいころ', bonus: { agi: 4, hp: 8 }, crit: 0.02, desc: 'はじまりのすごろくのゴールでもらった、小さなさいころのお守り。' },
-  sand_turban: { ...ch(7, 3), ...SUGO, name: '砂漠のターバン', bonus: { hp: 15 }, resist: { fire: 0.85 }, desc: '砂漠のすごろくをわたりきった人のターバン。炎に少し強い。' },
+  sand_turban: { ...ch(7, 3), ...SUGO, name: '砂漠のターバン', bonus: { hp: 15 }, resist: { fire: 0.85 }, desc: '砂漠のすごろくを渡りきった人のターバン。炎に少し強い。' },
   cloud_boots: { ...cc(8, 4), ...SUGO, name: '雲の上のくつ', bonus: { agi: 15, mp: 10 }, desc: '空のすごろくのごほうび。雲の上を歩くように体が軽くなる。' },
   gold_dice: { ...cc(9, 5), ...SUGO, name: '黄金のさいころ', bonus: { str: 8, agi: 8, mag: 8, hp: 15 }, crit: 0.03, desc: '黄金のすごろくのゴールにかざられていたさいころ。全ての強さが上がる。' },
   sugoroku_crown: { ...ch(10, 5, 1.06), ...SUGO, name: 'すごろく王のかんむり', bonus: { str: 6, def: 6, agi: 6, mag: 6, heal: 6, hp: 20, mp: 10 }, desc: '伝説のすごろくを、初めてゴールした人だけのかんむり。' },
   // ゴールの 品（何回でも。上の すごろくほど 強い）
   oasis_ring: { ...cc(7, 3), ...SUGO, name: 'オアシスの指輪', bonus: { mp: 15, heal: 6 }, mpRegen: 1, desc: '砂漠のオアシスの水色の指輪。行動するたびにMPが1回復する。' },
-  desert_wind_claw: { ...cw('claw', 7, 3), ...SUGO, name: '砂じんのツメ', bonus: { agi: 5 }, resist: { wind: 0.85 }, desc: '砂嵐のようにすばやく切りさくツメ。' },
+  desert_wind_claw: { ...cw('claw', 7, 3), ...SUGO, name: '砂じんのツメ', bonus: { agi: 5 }, resist: { wind: 0.85 }, desc: '砂嵐のように素早く切りさくツメ。' },
   sky_dice_staff: { ...cw('staff', 8, 4), ...SUGO, name: '天空のつえ', bonus: { mag: 22, heal: 10 }, resist: { bolt: 0.85 }, desc: '雲の上の神殿でまつられていたつえ。呪文の力がとても上がる。' },
   wind_cutter: { ...cw('boomerang', 8, 4), ...SUGO, name: '風きりのブーメラン', bonus: { agi: 6 }, crit: 0.03, desc: '空をきりさいて飛ぶブーメラン。敵全体に当たる。' },
   sky_robe: { ...ca('robe', 8, 4), ...SUGO, name: '天空のローブ', bonus: { mag: 8, mp: 15 }, resist: { wind: 0.7, bolt: 0.85 }, desc: '空の色をしたローブ。風と雷に強い。' },
   midas_axe: { ...cw('axe', 9, 5), ...SUGO, name: 'ミダス王のオノ', bonus: { str: 6 }, desc: 'さわった物が金になる王様の、金色のオノ。' },
-  golden_whip: { ...cw('whip', 9, 5), ...SUGO, name: '黄金のムチ', bonus: { agi: 6 }, onHit: { status: 'paralyze', chance: 0.12 }, desc: '金のくさりのようなムチ。ときどき敵をマヒさせる。' },
+  golden_whip: { ...cw('whip', 9, 5), ...SUGO, name: '黄金のムチ', bonus: { agi: 6 }, onHit: { status: 'paralyze', chance: 0.12 }, desc: '金のくさりのようなムチ。時々敵をマヒさせる。' },
   golden_gi: { ...ca('gi', 9, 5), ...SUGO, name: '黄金の道着', bonus: { str: 6, agi: 4 }, desc: '金の糸でぬった道着。力と素早さが上がる。' },
   heaven_dice_sword: { ...cw('sword', 10, 5, 1.06), ...SUGO, name: '天のさいころの剣', bonus: { str: 8, agi: 8 }, crit: 0.04, desc: '伝説のすごろくのゴールでねむっていた剣。会心が出やすい。' },
-  star_road_mail: { ...ca('heavy', 10, 5, 1.06), ...SUGO, name: '星の道のよろい', bonus: { hp: 30 }, resist: { fire: 0.8, ice: 0.8, bolt: 0.8 }, desc: '星の道をこえてきた勇者のよろい。炎・氷・雷に強い。' },
+  star_road_mail: { ...ca('heavy', 10, 5, 1.06), ...SUGO, name: '星の道のよろい', bonus: { hp: 30 }, resist: { fire: 0.8, ice: 0.8, bolt: 0.8 }, desc: '星の道を越えてきた勇者のよろい。炎・氷・雷に強い。' },
   goal_flag_spear: { ...cw('spear', 10, 5, 1.06), ...SUGO, name: 'ゴールの旗のやり', bonus: { agi: 6, hp: 15 }, desc: 'ゴールに立っていた旗のやり。持つと、元気がわいてくる。' },
-  lucky_star_staff: { ...cw('staff', 10, 5, 1.06), ...SUGO, name: '幸運の星のつえ', bonus: { mag: 48, heal: 16 }, mpRegen: 2, desc: '流れ星をとじこめたつえ。呪文の力がとても上がり、MPも回復する。' },
+  lucky_star_staff: { ...cw('staff', 10, 5, 1.06), ...SUGO, name: '幸運の星のつえ', bonus: { mag: 48, heal: 16 }, mpRegen: 2, desc: '流れ星を閉じ込めたつえ。呪文の力がとても上がり、MPも回復する。' },
   rainbow_dice_shield: { ...cs(10, 5, 1.06), ...SUGO, name: 'にじのさいころのたて', resist: { fire: 0.8, ice: 0.8, bolt: 0.8, dark: 0.8 }, desc: 'にじ色のさいころをかたどったたて。炎・氷・雷・闇に強い。' },
 };
 // 店では 買えない（売り値は ランクと レア度で）

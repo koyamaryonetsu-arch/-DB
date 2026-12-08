@@ -14,14 +14,14 @@
 //   覚えている 技は うつした 人と おなじ。強さは MIRROR_RATE ばい）。技は 仲間の オートの AI（ai.js の decideAlly）で えらぶ
 // ・シミュレーター（tools/sim.js）: b.knowsTemple … しかけを 知っている 人（大波の 前に 身を 守る・おなじ 呪文を つづけない・
 //   水の衣に 雷の 技・水のろうを こわす）。b.templeNaive … 知らない 人（光っていても 呪文・大波でも 身を 守らない）
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=2c05a166649e';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=b4a0d7e779b4';
 // わらべ歌の フラグ（物語の データ。読むだけ）
-import { SONG_FLAGS } from './maps/ch4.js?v=2c05a166649e';
-import { decideAlly } from './ai.js?v=2c05a166649e';
+import { SONG_FLAGS } from './maps/ch4.js?v=b4a0d7e779b4';
+import { decideAlly } from './ai.js?v=b4a0d7e779b4';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=2c05a166649e';
-import { mirageSync } from './battle-ch4.js?v=2c05a166649e';
+import { atbRate, pub } from './battle.js?v=b4a0d7e779b4';
+import { mirageSync } from './battle-ch4.js?v=b4a0d7e779b4';
 
 export const UTSUSHIMI = 'utsushimi';
 export const PRISON = 'water_prison';
@@ -61,7 +61,7 @@ export function setupTemple(b, opts = {}) {
     const song = opts.song !== undefined ? !!opts.song : heardSongs(opts.allies);
     if (song) {
       b.song = { left: SONG.waves, cut: SONG.cut, now: false };
-      b.emit({ t: 'msg', lines: ['水の守りの歌が、みんなをつつんでいる…', '（大波のいきおいが、やわらぎそうだ）'], fx: { type: 'song' }, dur: 1800 });
+      b.emit({ t: 'msg', lines: ['水の守りの歌が、みんなを包んでいる…', '（大波の勢いが、和らぎそうだ）'], fx: { type: 'song' }, dur: 1800 });
     }
   }
 }
@@ -204,7 +204,7 @@ export function templeEffect(b, c, a, eff, ev, targets) {
       c.reflect = { kind: eff.kind || 'glow' };
       ev.fx = { type: 'reflect', actor: c.id, kind: c.reflect.kind };
       ev.warn = true;
-      ev.lines.push('（今、呪文をとなえると、跳ね返されそうだ…！）');
+      ev.lines.push('（今、呪文を唱えると、跳ね返されそうだ…！）');
       endTurn(b, c, ev);
       ev.upd.push(c);
       return true;
@@ -270,9 +270,9 @@ export function templeDamage(b, c, t, dmg, info, ev) {
   if (b.song?.now && c.side === 'enemy' && t.side === 'ally' && ev.ability === WAVE) {
     if (!ev.songLine) {
       ev.songLine = true;
-      ev.lines.push('水の守りの歌が、大波のいきおいをやわらげた！');
+      ev.lines.push('水の守りの歌が、大波の勢いを和らげた！');
       ev.song = true;
-      if (b.song.left <= 0) (ev.postLines = ev.postLines || []).push('（水の守りの歌は、しずかに消えていった…）');
+      if (b.song.left <= 0) (ev.postLines = ev.postLines || []).push('（水の守りの歌は、静かに消えていった…）');
     }
     return Math.max(1, Math.round(dmg * b.song.cut));
   }
@@ -372,7 +372,7 @@ function prisonStart(b, c, eff, ev, targets) {
     t.atb = 0;
   }
   ev.joined = (ev.joined || []).concat(pub(p));
-  ev.lines.push(`${t.name}は、水のろうにとじこめられた！`, '（ろうを攻撃してこわせば、早く助け出せそうだ…！）');
+  ev.lines.push(`${t.name}は、水のろうに閉じ込められた！`, '（ろうを攻撃してこわせば、早く助け出せそうだ…！）');
   ev.fx = { type: 'prison', actor: c.id, targets: [t.id], prison: p.id };
   ev.warn = true;
   ev.upd.push(t, p);

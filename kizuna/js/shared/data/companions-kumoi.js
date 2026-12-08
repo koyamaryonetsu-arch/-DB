@@ -16,7 +16,7 @@ export const FRIENDS_KUMOI = {
     growth: { hp: 1.0, mp: 0.5, str: 1.15, def: 0.95, agi: 1.2, mag: 0.5, heal: 0.5 },
     learn: [[1, 'm_peck'], [4, 'm_ray_sting'], [9, 'm_ray_glide'], [14, 'piorimu'], [20, 'm_ray_wave']],
     gear: { weapons: [] },
-    note: '雲の海をおよぐ空とびエイ。雷のしっぽでしびれさせる。',
+    note: '雲の海を泳ぐ空とびエイ。雷のしっぽでしびれさせる。',
   },
   thunder_puff: {
     rate: 1 / 16, names: ['ゴロ', 'ピカッ', 'ライ', 'もくもく'],
@@ -67,7 +67,7 @@ export const FRIENDS_KUMOI = {
     rate: 1 / 24, names: ['ライウン', 'ワイバ', 'イカヅチ', 'ソラキバ'],
     growth: { hp: 1.1, mp: 0.45, str: 1.2, def: 1.05, agi: 1.05, mag: 0.5, heal: 0.45 },
     learn: [[1, 'm_bite'], [4, 'm_wyvern_tail'], [9, 'm_wyvern_dive'], [14, 'piorimu'], [20, 'm_wyvern_thunder']],
-    note: '雷雲の中をとぶ竜。めったに仲間にならない、強い仲間。',
+    note: '雷雲の中を飛ぶ竜。めったに仲間にならない、強い仲間。',
   },
 };
 

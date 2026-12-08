@@ -4,15 +4,15 @@
 // ・star_dew … 星のしずく（千年前の 鏡の湖の ほとりで 手に 入れる）
 // ふつうの 道具・装備は B（data/items-past.js）
 // 第6章 Step 3・4（A）の 大事な物・より道の ごほうびは items-ch6-side.js（ここで まぜる。data/items.js は かえない）
-import { CH6_SIDE_ITEMS, CH6_SIDE_KANA } from './items-ch6-side.js?v=2c05a166649e';
+import { CH6_SIDE_ITEMS, CH6_SIDE_KANA } from './items-ch6-side.js?v=b4a0d7e779b4';
 // 第6章 Step 5（A）の 大事な物・より道の ごほうびは items-ch6c.js（ここで まぜる）
-import { CH6C_ITEMS, CH6C_KANA } from './items-ch6c.js?v=2c05a166649e';
+import { CH6C_ITEMS, CH6C_KANA } from './items-ch6c.js?v=b4a0d7e779b4';
 // 第7章 Step 1・2（A）の 大事な物は items-c7-key.js（ここで まぜる）
-import { C7_KEY_ITEMS, C7_KEY_KANA } from './items-c7-key.js?v=2c05a166649e';
+import { C7_KEY_ITEMS, C7_KEY_KANA } from './items-c7-key.js?v=b4a0d7e779b4';
 export const CH6_KEY_ITEMS = {
   toki_glass: {
     name: '時の砂時計', type: 'key', hourglass: true,
-    desc: '光の砂が流れる、不思議な砂時計。時の精トキネがやどっている。「時の組」がある場所で使うと、いる場所のまま、千年前と今を行き来できる。町や家の中では使えない。',
+    desc: '光の砂が流れる、不思議な砂時計。時の精トキネが宿っている。「時の組」がある場所で使うと、いる場所のまま、千年前と今を行き来できる。町や家の中では使えない。',
   },
   star_seedling: {
     name: '星の木のなえ', type: 'key',

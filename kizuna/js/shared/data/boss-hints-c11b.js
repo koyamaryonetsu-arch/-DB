@@ -3,20 +3,20 @@
 //   中ボス（ランプの番人）は 2だん・幕の ボス（月のむかえ オボロ）は 3だん（文は 設計 18-4 の まま）
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ
 //   ここで mergeBossHints を よぶ（encounters-c11b.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=2c05a166649e';
-import { C11B_BATTLE_B as C11B_BATTLE } from '../maps/c11b-flags.js?v=2c05a166649e';
+import { mergeBossHints } from './boss-hints.js?v=b4a0d7e779b4';
+import { C11B_BATTLE_B as C11B_BATTLE } from '../maps/c11b-flags.js?v=b4a0d7e779b4';
 
 export const C11B_HINT_WHO = 'ノクト';
 export const C11B_BOSS_HINTS = {
   // 第110回 M班: しくみを へらした 形に 合わせた（docs/plan-r110-power.md の 4）
   [C11B_BATTLE.keeper]: [
-    'ランプの明かりがかわる時に、光の波が来るぞ。',
+    'ランプの明かりが変わる時に、光の波が来るぞ。',
     'ランプがちらちらしたら、みんなで「防御」だ。そのあと、回復しろ。',
   ],
   [C11B_BATTLE.oboro]: [
     'オボロの衣で、スピカの思い出が、消えていくぞ。',
-    '「よびかける」で、スピカの名前をよべ。衣がはれて、こうげきがよく通る。',
-    '天人は、オボロを回復する。先にたおしておくと、楽になるぞ。',
+    '「よびかける」で、スピカの名前をよべ。衣がはれて、攻撃がよく通る。',
+    '天人は、オボロを回復する。先に倒しておくと、楽になるぞ。',
   ],
 };
 

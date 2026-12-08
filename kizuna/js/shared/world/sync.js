@@ -5,10 +5,10 @@
 // ・うけとる とき: 両方が おぼえている いちばん 新しい 版を「わかれる まえ」に して merge.js で まとめる
 //   → 家族サーバーで 遊んだ ぶんも、スマホで ひとりで 遊んだ ぶんも なくならない
 // ・「わかれる まえ」が わからない とき（はじめて 合わせる キャラ など）は、両方の 多い ほうを とる
-import { SAVE_VERSION, upgradeSave } from './save.js?v=2c05a166649e';
-import { pack, unpack, hash, validId, CHAR_MAX } from './transfer.js?v=2c05a166649e';
-import { mergeChars, canon, charTime } from './merge.js?v=2c05a166649e';
-import { dropGoneFamily } from '../data/wagon.js?v=2c05a166649e';
+import { SAVE_VERSION, upgradeSave } from './save.js?v=b4a0d7e779b4';
+import { pack, unpack, hash, validId, CHAR_MAX } from './transfer.js?v=b4a0d7e779b4';
+import { mergeChars, canon, charTime } from './merge.js?v=b4a0d7e779b4';
+import { dropGoneFamily } from '../data/wagon.js?v=b4a0d7e779b4';
 
 const PREFIX = 'KIZUNA-S1-';
 export const SYNC_MAX = 1500000;
@@ -238,7 +238,7 @@ export function syncSummary(results, place) {
       case 'new': lines.push(`${r.name}（${lv}）が${place}にやってきた！`); break;
       case 'updated': lines.push(`${r.name}を新しいデータにしました（${lv}）`); break;
       case 'merged': lines.push(`${r.name}の両方で遊んだデータを合わせました（${lv}）`); break;
-      case 'busy': lines.push(`${r.name}は今遊んでいるので、あとで合わせます`); break;
+      case 'busy': lines.push(`${r.name}は今遊んでいるので、後で合わせます`); break;
       case 'deleted': lines.push(`${r.name}は${place}で消したキャラなので、連れてきませんでした`); break;
       case 'full': lines.push(`${r.name}: キャラクターは${CHAR_MAX}人までです`); break;
       case 'bad': lines.push(`${r.name}: データが読めませんでした`); break;

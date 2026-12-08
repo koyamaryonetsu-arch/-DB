@@ -34,20 +34,20 @@
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数の 数え方は 第2章 第1幕と おなじ（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。bare … 味方が みんな 家族の キャラで 2人・3人
 // ※ 戦いの 文に カイ・ソリトゥスの 名前・第1部と 第2部の ひみつ・八つめの 光が だれの 物かの 説明を 書かない（20-1。テストで 見る）。女王を 悪者の ことばに しない
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from './data/monsters-c11d.js?v=2c05a166649e';
-import { HOLD, EIGHT, ROBE, BACK_HIT, STRIKE, MEASURE, SHINE, NAMES, SCENE, EIGHT_AFTER, EIGHT_SONG_NAME } from './data/abilities-c11d.js?v=2c05a166649e';
-import { C11D_B as C11D } from './maps/c11d-flags.js?v=2c05a166649e';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from './data/monsters-c11d.js?v=b4a0d7e779b4';
+import { HOLD, EIGHT, ROBE, BACK_HIT, STRIKE, MEASURE, SHINE, NAMES, SCENE, EIGHT_AFTER, EIGHT_SONG_NAME } from './data/abilities-c11d.js?v=b4a0d7e779b4';
+import { C11D_B as C11D } from './maps/c11d-flags.js?v=b4a0d7e779b4';
 // 八つめの 音の 場面の 文と 絵（A班の 台本）
-import { C11D_EIGHT_SCENE } from './data/story-c11d.js?v=2c05a166649e';
-import { NARASU } from './data/abilities-c10d.js?v=2c05a166649e';
-import { YOBIKAKE } from './data/abilities-c11b.js?v=2c05a166649e';
-import { TERU as TERU_ID } from './data/abilities-c9b.js?v=2c05a166649e';
-import { COLOR_N, colorName, colorLabel, noteName } from './battle-c10d.js?v=2c05a166649e';
-import { TRAP_KINDS } from './battle-earth.js?v=2c05a166649e';
-import { canUse } from './ai.js?v=2c05a166649e';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=2c05a166649e';
+import { C11D_EIGHT_SCENE } from './data/story-c11d.js?v=b4a0d7e779b4';
+import { NARASU } from './data/abilities-c10d.js?v=b4a0d7e779b4';
+import { YOBIKAKE } from './data/abilities-c11b.js?v=b4a0d7e779b4';
+import { TERU as TERU_ID } from './data/abilities-c9b.js?v=b4a0d7e779b4';
+import { COLOR_N, colorName, colorLabel, noteName } from './battle-c10d.js?v=b4a0d7e779b4';
+import { TRAP_KINDS } from './battle-earth.js?v=b4a0d7e779b4';
+import { canUse } from './ai.js?v=b4a0d7e779b4';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=b4a0d7e779b4';
 
 export { HOLD, EIGHT, ROBE, STRIKE, MEASURE, SHINE, NAMES, SCENE, NARASU, YOBIKAKE };
 // 場面の 文（{ lines: ['名前「文」' か 地の 文], arts: [絵の 名前 か null], ms: 1行の 長さ }。だれの 画面でも 同じ じゅん）
@@ -185,11 +185,11 @@ function setupDuo(b, duo, lines) {
     addCmd(b, NARASU);
   }
   lines.push(
-    `${MIRROR_SHORT}「ふわぁ…。また、光の弱い者たちが、のぼってきたか。」`,
-    `${MOON_SHORT}「ひめさま。こんどこそ、おむかえにあがりました。」`,
+    `${MIRROR_SHORT}「ふわぁ…。また、光の弱い者たちが、上ってきたか。」`,
+    `${MOON_SHORT}「ひめさま。今度こそ、おむかえにあがりました。」`,
     cf.mech
       ? `（前に出ているほうのしかけだけが、きく！今は${MIRROR_SHORT}が前。まくの色は${colorLabel(b.c11d.veil[0])}。同じ色の「音を鳴らす」で、まくがわれる！）`
-      : `（2人は、前とうしろで、入れ替わりながら戦う！前に出ているほうが、強いわざを使ってくる）`,
+      : `（2人は、前と後ろで、入れ替わりながら戦う！前に出ているほうが、強いわざを使ってくる）`,
   );
 }
 // ミラーレの 色の まく（前の 色と かさならない 1色）
@@ -226,23 +226,23 @@ function setupQueen(b, q, lines) {
   b.n1NoReach = true;
   addCmd(b, HOLD);
   lines.push(
-    `${QUEEN_SHORT}「きまりは、だれにも同じです。」`,
-    cf.measure.sweep === false ? `${QUEEN_SHORT}「いちばん弱い光から、はかりましょう。」` : `${QUEEN_SHORT}「いちばん弱い光から、はかりましょう。…ひとりで立っている光は、ながされます。」`,
+    `${QUEEN_SHORT}「決まりは、だれにも同じです。」`,
+    cf.measure.sweep === false ? `${QUEEN_SHORT}「一番弱い光から、はかりましょう。」` : `${QUEEN_SHORT}「一番弱い光から、はかりましょう。…一人で立っている光は、流されます。」`,
     cf.measure.sweep === false
       ? `（「手をつなぐ」で、仲間とつながろう！つないでいると、光のはかりも、かがやきも、こらえやすい！${isSolo(b) ? 'スピカやアルゴルとも、つなげるよ。' : 'スピカとも、つなげるよ。'}）`
-      : `（「手をつなぐ」で、仲間とつながろう！つないでいれば、光のはかりでながされない！${isSolo(b) ? 'スピカやアルゴルとも、つなげるよ。' : 'スピカとも、つなげるよ。'}）`,
+      : `（「手をつなぐ」で、仲間とつながろう！つないでいれば、光のはかりで流されない！${isSolo(b) ? 'スピカやアルゴルとも、つなげるよ。' : 'スピカとも、つなげるよ。'}）`,
   );
 }
 // ながされた 人（status.rift の kind 'c11dswept'）の 文と 番
 export const SWEPT_TEXT = {
-  name: 'ながされ',
+  name: '流され',
   turn(b, c, ev) {
     const s = c.status.rift;
-    ev.name = 'ながされ';
+    ev.name = '流され';
     ev.fx = { type: 'n1RiftTurn', actor: c.id, kind: SWEPT };
     s.turns--;
     if (s.turns > 0) {
-      ev.lines.push(`${c.name}は、光の川の中で、みんなの声をさがしている…。（もどるまで、あと${s.turns}回）`);
+      ev.lines.push(`${c.name}は、光の川の中で、みんなの声を探している…。（もどるまで、あと${s.turns}回）`);
       ev.upd.push(c);
       return;
     }
@@ -364,7 +364,7 @@ function dazzle(b, ev) {
   b.queue.unshift({ id: q.id, cmd: { type: 'ability', id: SCENE, target: q.id }, last: false });
   post(ev).push(
     `${QUEEN_SHORT}のからだが、まぶしすぎるほど、光った…！`,
-    'つないだ手が、ぜんぶ、ほどけてしまった！みんなのHPが1になった…！',
+    'つないだ手が、全部、ほどけてしまった！みんなのHPが1になった…！',
   );
   ev.c11dDazzle = { id: q.id };
   ev.upd.push(q);
@@ -418,7 +418,7 @@ function duoTurn(b, c, ev, stuck) {
     if (st.fronts === 1) {
       st.robeReady = true;
       const left = st.max - st.forget;
-      ev.lines.push(`${MOON_SHORT}が、うすい衣を、ふわりとひろげた…！`, `（次に、スピカに「わすれの衣」がかかる！思い出が、あと${left - 1}になる…。「よびかける」で、スピカの名前をよぼう！）`);
+      ev.lines.push(`${MOON_SHORT}が、うすい衣を、ふわりと広げた…！`, `（次に、スピカに「忘れの衣」がかかる！思い出が、あと${left - 1}になる…。「よびかける」で、スピカの名前をよぼう！）`);
       ev.c11dRobeUp = { id: c.id, forget: st.forget };
       ev.warn = true;
     }
@@ -429,7 +429,7 @@ function swapWarn(b, cf, other, otherUp, ev) {
   const st = b.c11d;
   if (st.fronts < cf.swap || !otherUp || st.swapReady) return;
   st.swapReady = true;
-  post(ev).push(`（${other.name}が、うしろで、じっとまっている…。次は、${other.name}が前に出てくる！）`);
+  post(ev).push(`（${other.name}が、後ろで、じっとまっている…。次は、${other.name}が前に出てくる！）`);
   ev.c11dSwapUp = { next: other.c11u.role };
   ev.warn = true;
 }
@@ -441,10 +441,10 @@ function swapFront(b, c, other, ev) {
   st.robeReady = false;
   st.swaps++;
   if (st.front === 'mirror') veilUp(b);
-  ev.lines.push(`${c.name}が、すっと、うしろへ下がった。${other.name}が、前に出てきた！`);
+  ev.lines.push(`${c.name}が、すっと、後ろへ下がった。${other.name}が、前に出てきた！`);
   if (c11dConf(C11D_MIRROR, b).mech) post(ev).push(st.front === 'mirror'
     ? `（${MIRROR_SHORT}が前！まくの色は${colorLabel(st.veil[0])}。同じ色の「音を鳴らす」で、まくがわれる！）`
-    : `（${MOON_SHORT}が前！わすれの衣が来る。スピカに「よびかける」で、思い出をとりもどそう！）`);
+    : `（${MOON_SHORT}が前！忘れの衣が来る。スピカに「よびかける」で、思い出を取り戻そう！）`);
   ev.c11dSwap = { front: st.front, veil: st.veil.slice(), mech: !!c11dConf(C11D_MIRROR, b).mech };
   ev.warn = true;
   ev.upd.push(other);
@@ -455,7 +455,7 @@ function breakVeil(b, ev, line) {
   st.open = true;
   st.breaks++;
   const m = duoOf(b, 'mirror');
-  post(ev).push(line, `パリーン！${MIRROR_SHORT}のまくが、われた！（今なら、こうげきが通る！）`);
+  post(ev).push(line, `パリーン！${MIRROR_SHORT}のまくが、われた！（今なら、攻撃が通る！）`);
   ev.c11dBreak = { id: m?.id };
   ev.warn = true;
   if (m) ev.upd.push(m);
@@ -471,7 +471,7 @@ function queenTurn(b, c, ev, stuck) {
   tickRings(b, ev, cf);
   if (st.lock > 0) {
     st.lock--;
-    if (!st.lock) post(ev).push('（八つの音の輪が、ふつうの輪にもどった。つなぎ直そう）');
+    if (!st.lock) post(ev).push('（八つの音の輪が、普通の輪にもどった。つなぎ直そう）');
   }
   if (stuck) return;
   if (st.measureReady) {
@@ -518,14 +518,14 @@ function tickRings(b, ev, cf) {
     r.left--;
     if (r.left <= 0) gone.push(r);
     else if (r.left === 1) {
-      post(ev).push(`（${r.m.map((id) => ringName(b, id)).join('と')}の手が、はなれそう…！もう一度「手をつなぐ」で、つなぎ直そう）`);
+      post(ev).push(`（${r.m.map((id) => ringName(b, id)).join('と')}の手が、離れそう…！もう一度「手をつなぐ」で、つなぎ直そう）`);
       ev.c11dRingWarn = { m: r.m.slice() };
     }
   }
   for (const r of gone) {
     st.rings = st.rings.filter((x) => x !== r);
     st.breaksUp++;
-    post(ev).push(`${r.m.map((id) => ringName(b, id)).join('と')}の、つないだ手が、はなれてしまった…。`);
+    post(ev).push(`${r.m.map((id) => ringName(b, id)).join('と')}の、つないだ手が、離れてしまった…。`);
     ev.c11dRingOff = { m: r.m.slice() };
   }
   if (gone.length) ev.warn = true;
@@ -547,8 +547,8 @@ function measureUp(b, c, ev) {
     ? (r && r.left > 1 ? `（はかられるのは${t.name}。手をつないでいるから、こらえられる！）` : `（はかられるのは${t.name}！だれかと「手をつなぐ」と、こらえられる！）`)
     : st.lock > 1
     ? `（はかられるのは${t.name}。でも、八つの音の輪がある！はかりは、きかない）`
-    : r && r.left > 1 ? `（はかられるのは${t.name}。手をつないでいるから、ながされない！そのまま、つないでいよう）`
-      : r ? `（はかられるのは${t.name}！つないだ手が、はなれそう…！もう一度「手をつなぐ」で、つなぎ直そう！）` : `（はかられるのは${t.name}！だれかと「手をつなぐ」で、ながされない！）`);
+    : r && r.left > 1 ? `（はかられるのは${t.name}。手をつないでいるから、流されない！そのまま、つないでいよう）`
+      : r ? `（はかられるのは${t.name}！つないだ手が、離れそう…！もう一度「手をつなぐ」で、つなぎ直そう！）` : `（はかられるのは${t.name}！だれかと「手をつなぐ」で、流されない！）`);
   ev.c11dMeasureUp = { id: c.id, aim: t.id };
   ev.warn = true;
   ev.upd.push(t);
@@ -585,7 +585,7 @@ function ring(b, c, ev) {
   const col = Number.isInteger(ch) && ch >= 0 && ch < COLOR_N ? ch : st.veil[0] ?? 0;
   ev.fx = { type: 'ability', anim: 'c10d_ring', actor: c.id, targets: [c.id], side: 'ally', color: col };
   ev.lines.length = 0;
-  ev.lines.push(`${c.name}は、星の音「${noteName(col)}」を鳴らした！${colorName(col)}の光が、ひろがっていく…！`);
+  ev.lines.push(`${c.name}は、星の音「${noteName(col)}」を鳴らした！${colorName(col)}の光が、広がっていく…！`);
   st.rings++;
   if (c.kind !== 'player') st.autoRings++;
   const m = duoOf(b, 'mirror');
@@ -596,13 +596,13 @@ function ring(b, c, ev) {
   }
   if (st.front !== 'mirror' || m?.c11u?.down) {
     st.misses++;
-    post(ev).push(`…音が、とどかない。（${MIRROR_SHORT}は、うしろにいる。今は${MOON_SHORT}が前！）`);
+    post(ev).push(`…音が、届かない。（${MIRROR_SHORT}は、後ろにいる。今は${MOON_SHORT}が前！）`);
     ev.c11dRing = { id: c.id, color: col, ok: false, why: 'back' };
     return;
   }
   if (!st.veil.length) {
     st.misses++;
-    post(ev).push(`（${MIRROR_SHORT}のまくは、もう、われている！今のうちに、こうげき！）`);
+    post(ev).push(`（${MIRROR_SHORT}のまくは、もう、われている！今のうちに、攻撃！）`);
     ev.c11dRing = { id: c.id, color: col, ok: false, why: 'open' };
     return;
   }
@@ -626,14 +626,14 @@ function call(b, c, ev) {
   ev.fx = { type: 'ability', anim: 'c11b_call', actor: c.id, targets: [c.id], side: 'ally' };
   if (c.kind !== 'player') st.autoCalls++;
   if (st.won || st.lost) {
-    ev.lines.push(`${c.name}は、大きな声でよびかけた！`, 'しかし、何も起こらなかった。');
+    ev.lines.push(`${c.name}は、大きな声で呼びかけた！`, 'しかし、何も起こらなかった。');
     ev.c11dCall = { id: c.id, to: ch, ok: false };
     return;
   }
   if (ch !== SPICA) {
     const t = b.get(ch);
     st.wasted++;
-    ev.lines.push(`${c.name}は、${t?.name || '仲間'}の名前を、大きな声でよんだ！`, `${t?.name || '仲間'}は、げんきに、へんじをした。（スピカの名前をよぼう）`);
+    ev.lines.push(`${c.name}は、${t?.name || '仲間'}の名前を、大きな声でよんだ！`, `${t?.name || '仲間'}は、げんきに、返事をした。（スピカの名前をよぼう）`);
     ev.c11dCall = { id: c.id, to: ch, ok: false };
     return;
   }
@@ -642,8 +642,8 @@ function call(b, c, ev) {
     st.forget--;
     st.calls++;
     const left = st.max - st.forget;
-    ev.lines.push(`スピカ「…${c.name}…？　…うん、おぼえてる！」`, `スピカの思い出が、1つもどった！（スピカの思い出　あと${left}）`);
-    if (!st.forget) post(ev).push(`（わすれの衣が、${MOON_SHORT}からはがれた！${st.front === 'moon' ? 'こうげきが通る！' : ''}）`);
+    ev.lines.push(`スピカ「…${c.name}…？　…うん、覚えてる！」`, `スピカの思い出が、1つもどった！（スピカの思い出　あと${left}）`);
+    if (!st.forget) post(ev).push(`（忘れの衣が、${MOON_SHORT}からはがれた！${st.front === 'moon' ? '攻撃が通る！' : ''}）`);
     ev.c11dCall = { id: c.id, to: SPICA, ok: true, forget: st.forget, left };
     return;
   }
@@ -657,7 +657,7 @@ function robe(b, c, ev) {
   if (!st || st.kind !== 'duo') return;
   st.robeReady = false;
   if (st.front !== 'moon' || c.c11u?.down) {
-    ev.lines.push('しかし、衣は、とどかなかった。');
+    ev.lines.push('しかし、衣は、届かなかった。');
     return;
   }
   st.robes++;
@@ -678,21 +678,21 @@ function robe(b, c, ev) {
     return;
   }
   ev.lines.push(left === 1 ? 'スピカ「…あなたたち、だあれ…？　…ううん、知ってる…はず…」' : 'スピカ「…あれ？　わたし、どうして、ここに…？」');
-  post(ev).push(`（スピカの思い出　あと${left}。思い出が消えている間、${MOON_SHORT}は衣につつまれて、こうげきが通りにくい！）`);
+  post(ev).push(`（スピカの思い出　あと${left}。思い出が消えている間、${MOON_SHORT}は衣に包まれて、攻撃が通りにくい！）`);
 }
 // 女王の ふつうの 攻撃（ながされた 人は ねらわない）
 function strike(b, c, eff, ev) {
   const cf = c11dConf(C11D_QUEEN, b);
   const pool = inFight(b);
   if (!pool.length) {
-    ev.lines.push(`${QUEEN_SHORT}は、しずかに、光のしゃくを下ろした。`);
+    ev.lines.push(`${QUEEN_SHORT}は、静かに、光のしゃくを下ろした。`);
     return;
   }
   // 光の 雨（全体の 魔法。ながされた 人には とどかない）
   if (eff.aoe) {
     ev.fx = { type: 'ability', anim: 'c11q_rain', actor: c.id, targets: pool.map((x) => x.id), side: 'enemy', element: 'light' };
     ev.lines.length = 0;
-    ev.lines.push(`${c.name}が、光のしゃくを、高くかかげた。光の雨が、ふりそそいだ！`);
+    ev.lines.push(`${c.name}が、光のしゃくを、高くかかげた。光の雨が、降り注いだ！`);
     for (const t of pool) {
       const r = b.calcMagic(c, t, { base: eff.base, thr: 99, element: 'light' }, 1);
       if (r.dmg > 0 && !r.resisted) b.damage(c, t, Math.max(1, Math.round(r.dmg * cf.strike)), ev, { element: 'light' });
@@ -703,7 +703,7 @@ function strike(b, c, eff, ev) {
   const t = t0 && pool.includes(t0) ? t0 : b.rng.pick(pool);
   ev.fx = { type: 'ability', anim: 'c11q_strike', actor: c.id, targets: [t.id], side: 'enemy' };
   ev.lines.length = 0;
-  ev.lines.push(`${c.name}が、光のしゃくを、${t.name}に、まっすぐにふりおろした。`);
+  ev.lines.push(`${c.name}が、光のしゃくを、${t.name}に、真っ直ぐにふりおろした。`);
   b.physHit(c, t, { mult: (eff.mult ?? 0.9) * cf.strike, acc: 9 }, ev, 'phys');
 }
 // 光の はかり（前ぶれの ねらい。いなければ 今 いちばん HPの わりあいが 低い 人）
@@ -722,14 +722,14 @@ function measure(b, c, ev) {
   ev.fx = { type: 'ability', anim: 'c11q_measure', actor: c.id, targets: [t.id], side: 'enemy' };
   if (st.lock > 0) {
     st.measureLock++;
-    ev.lines.push(`光のはかりが、${t.name}をはかろうとした…。でも、八つの音の輪が、はかりを、やさしくおしもどした！`);
+    ev.lines.push(`光のはかりが、${t.name}をはかろうとした…。でも、八つの音の輪が、はかりを、優しくおしもどした！`);
     ev.c11dMeasure = { id: c.id, to: t.id, held: true, lock: true };
     return;
   }
   if (linked(b, t.id)) {
     st.measureHeld++;
     const r = ringOf(b, t.id);
-    ev.lines.push(`光のはかりが、${t.name}をはかった…！`, `${t.name}「手が、はなれない！」`, `${r.m.filter((id) => id !== t.id).map((id) => ringName(b, id)).join('と')}が、しっかりと手をにぎっている！${t.name}は、${cf.measure.sweep === false ? 'へいきだった' : 'ながされなかった'}！`);
+    ev.lines.push(`光のはかりが、${t.name}をはかった…！`, `${t.name}「手が、離れない！」`, `${r.m.filter((id) => id !== t.id).map((id) => ringName(b, id)).join('と')}が、しっかりと手をにぎっている！${t.name}は、${cf.measure.sweep === false ? 'へいきだった' : 'ながされなかった'}！`);
     ev.c11dMeasure = { id: c.id, to: t.id, held: true };
     ev.upd.push(t);
     return;
@@ -738,7 +738,7 @@ function measure(b, c, ev) {
   if (cf.measure.sweep === false) {
     ev.lines.push(`光のはかりが、${t.name}をはかった…！`);
     b.physHit(c, t, { mult: cf.measure.mult ?? 0.5, acc: 9 }, ev, 'phys');
-    post(ev).push(`（${t.name}は、ひとりで光をあびた…。手をつないでいれば、こらえられた）`);
+    post(ev).push(`（${t.name}は、一人で光を浴びた…。手をつないでいれば、こらえられた）`);
     ev.c11dMeasure = { id: c.id, to: t.id, held: false, soft: true };
     ev.warn = true;
     ev.upd.push(t);
@@ -758,8 +758,8 @@ function sweep(b, q, t, ev, cf) {
   Object.assign(t, { ready: false, queued: false, defending: false, cover: null, atb: 0 });
   st.sweeps++;
   tidyRings(b);
-  ev.lines.push(`${t.name}は、だれとも手をつないでいなかった…！`, `${t.name}は、光の川に、ながされてしまった！`);
-  post(ev).push(`（${t.name}は、${cf.measure.away}回の番の間、戦いの外。もどると、HPは半分。つないでいれば、ながされなかった…）`);
+  ev.lines.push(`${t.name}は、だれとも手をつないでいなかった…！`, `${t.name}は、光の川に、流されてしまった！`);
+  post(ev).push(`（${t.name}は、${cf.measure.away}回の番の間、戦いの外。もどると、HPは半分。つないでいれば、流されなかった…）`);
   ev.c11dSweep = { id: t.id, turns: cf.measure.away };
   ev.warn = true;
   ev.upd.push(t);
@@ -786,8 +786,8 @@ function shine(b, c, ev) {
   }
   st.shineLoose += loose.length;
   st.shineHeld += held.length;
-  if (held.length) post(ev).push(`（手をつないでいた${held.map((x) => x.name).join('と')}は、光をわけあって、こらえた！）`);
-  if (loose.length) post(ev).push(`（${loose.map((x) => x.name).join('と')}は、ひとりで、まぶしい光をあびてしまった…）`);
+  if (held.length) post(ev).push(`（手をつないでいた${held.map((x) => x.name).join('と')}は、光を分け合って、こらえた！）`);
+  if (loose.length) post(ev).push(`（${loose.map((x) => x.name).join('と')}は、一人で、まぶしい光を浴びてしまった…）`);
   ev.c11dShine = { id: c.id, held: held.map((x) => x.id), loose: loose.map((x) => x.id) };
   ev.warn = true;
 }
@@ -799,13 +799,13 @@ function names(b, c, ev) {
   st.names++;
   const h = Math.min(c.maxHp - c.hp, Math.max(1, Math.round(c.maxHp * cf.late.heal)));
   ev.lines.length = 0;
-  ev.lines.push(`${QUEEN_SHORT}は、目をとじて、星の名前を、1つよんだ。`, `${QUEEN_SHORT}「…${nm}。」`);
+  ev.lines.push(`${QUEEN_SHORT}は、目を閉じて、星の名前を、1つよんだ。`, `${QUEEN_SHORT}「…${nm}。」`);
   if (h > 0) {
     c.hp += h;
     st.heals += h;
     ev.results = ev.results || [];
     ev.results.push({ id: c.id, heal: h });
-    post(ev).push(`（ながした星の名前を、女王は、ぜんぶおぼえている…。${QUEEN_SHORT}のHPが${h}回復した）`);
+    post(ev).push(`（流した星の名前を、女王は、全部覚えている…。${QUEEN_SHORT}のHPが${h}回復した）`);
   }
   ev.fx = { type: 'ability', anim: 'c11q_names', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.c11dNames = { id: c.id, name: nm, heal: h };
@@ -862,7 +862,7 @@ function eightAfter(b, c, ev) {
   st.rings = [{ id: st.nextRing++, m: members, left: cf.link, color: 0, lock: 0 }];
   st.ringMax = Math.max(st.ringMax, members.length);
   addCmd(b, EIGHT);
-  ev.lines.push('八つめの音が、とどいた！', 'みんなのHPが、ぜんぶ回復した！みんなが、1つの輪になった！');
+  ev.lines.push('八つめの音が、届いた！', 'みんなのHPが、全部回復した！みんなが、1つの輪になった！');
   post(ev).push(cf.eight.hit > 0 ? '（「八つの音」が、使えるようになった！みんなで鳴らすと、女王に大きくひびく。戦いで2回まで）' : '（「八つの音」が、使えるようになった！苦しい時に、みんなで鳴らそう。戦いで2回まで）');
   ev.c11dEightAfter = { id: c.id, ring: members.slice() };
   ev.warn = true;
@@ -877,7 +877,7 @@ function hold(b, c, ev) {
   for (const a of b.allies) ev.upd.push(a);
   const ch = b.curCmd?.choice ?? SPICA;
   if (!st || st.kind !== 'queen' || st.won) {
-    ev.lines.push(`${c.name}は、手をのばした。`, 'しかし、何も起こらなかった。');
+    ev.lines.push(`${c.name}は、手を伸ばした。`, 'しかし、何も起こらなかった。');
     ev.c11dHold = { id: c.id, to: ch, ok: false };
     return;
   }
@@ -886,12 +886,12 @@ function hold(b, c, ev) {
   if (to === ALGOL && !solo) to = SPICA;
   const t = to === SPICA || to === ALGOL ? null : b.get(to);
   if (to === c.id || (t && (t.side !== 'ally' || t.kind === 'guest' || !t.alive || t.status?.rift))) {
-    ev.lines.push(`${c.name}は、手をのばした。`, t?.status?.rift ? `しかし、${t.name}は、光の川の中だ…。手が、とどかない。` : 'しかし、つなぐ相手がいない…。');
+    ev.lines.push(`${c.name}は、手を伸ばした。`, t?.status?.rift ? `しかし、${t.name}は、光の川の中だ…。手が、届かない。` : 'しかし、つなぐ相手がいない…。');
     ev.c11dHold = { id: c.id, to, ok: false };
     return;
   }
   if (!t && to !== SPICA && to !== ALGOL) {
-    ev.lines.push(`${c.name}は、手をのばした。`, 'しかし、つなぐ相手がいない…。');
+    ev.lines.push(`${c.name}は、手を伸ばした。`, 'しかし、つなぐ相手がいない…。');
     ev.c11dHold = { id: c.id, to, ok: false };
     return;
   }
@@ -905,8 +905,8 @@ function hold(b, c, ev) {
   if (to === SPICA) ev.lines.push('スピカ「うん！」');
   else if (to === ALGOL) ev.lines.push('アルゴル「…しかたないな。」');
   if (ring.m.length >= 3 && grew) post(ev).push(`${ring.m.map((id) => ringName(b, id)).join('・')}が、1つの輪になった！（${ring.m.length}人の輪）`);
-  else if (before && !grew) post(ev).push(`（つないだ手を、もう一度、にぎり直した！輪は、また${ring.left}回の番の間、つづく）`);
-  else post(ev).push(`（つないでいる間は、光のはかりでながされない！${ring.left}回の番で、手がはなれる）`);
+  else if (before && !grew) post(ev).push(`（つないだ手を、もう一度、にぎり直した！輪は、また${ring.left}回の番の間、続く）`);
+  else post(ev).push(`（つないでいる間は、光のはかりで流されない！${ring.left}回の番で、手が離れる）`);
   ev.c11dHold = { id: c.id, to, ok: true, ring: ring.m.slice(), color: ring.color, left: ring.left, grew };
 }
 // 八つの音（八つめの 音の あと。戦いで eight.uses 回 まで）
@@ -946,9 +946,9 @@ function eight(b, c, ev) {
     q.hp -= hit;
     ev.results.push({ id: q.id, dmg: hit });
   }
-  ev.lines.push(`${c.name}は、8つの音を、いっしょに鳴らした！`, 'レ・ミ・ファ・ソ・ラ・シ・ド…そして、八つめの音！', cf.eight.lock > 0 ? 'みんなが、1つの、ほどけない輪になった！' : 'みんなが、1つの輪になった！');
+  ev.lines.push(`${c.name}は、8つの音を、一緒に鳴らした！`, 'レ・ミ・ファ・ソ・ラ・シ・ド…そして、八つめの音！', cf.eight.lock > 0 ? 'みんなが、1つの、ほどけない輪になった！' : 'みんなが、1つの輪になった！');
   if (hit > 0) ev.lines.push(`8つの音が、${QUEEN_SHORT}に、大きくひびいた！${QUEEN_SHORT}に${hit}のダメージ！`);
-  post(ev).push(cf.eight.lock > 0 ? `（${cf.eight.lock}回の番の間、光のはかりがきかない！みんなのHPが少し回復した。のこり${st.eightLeft}回）` : `（みんなのHPが少し回復した。のこり${st.eightLeft}回）`);
+  post(ev).push(cf.eight.lock > 0 ? `（${cf.eight.lock}回の番の間、光のはかりがきかない！みんなのHPが少し回復した。残り${st.eightLeft}回）` : `（みんなのHPが少し回復した。残り${st.eightLeft}回）`);
   ev.c11dEightUse = { id: c.id, ok: true, left: st.eightLeft, lock: cf.eight.lock, hit };
   ev.warn = true;
   if (q && q.hp <= 1 && hit > 0) queenDown(b, q, ev);
@@ -970,19 +970,19 @@ export function c11dDamage(b, c, t, dmg, info, ev) {
       st.backHits++;
       if (ev && cf.backK < 1 && !ev.c11dBackHit) {
         ev.c11dBackHit = true;
-        post(ev).push(`（${t.name}は、うしろで、まもられている…！前に出ているほうを、ねらおう）`);
+        post(ev).push(`（${t.name}は、後ろで、守られている…！前に出ているほうを、ねらおう）`);
       }
     } else if (role === 'mirror' && st.veil.length) {
       k *= cf.veilK;
       if (ev && !ev.c11dVeilHit) {
         ev.c11dVeilHit = true;
-        post(ev).push(`（${MIRROR_SHORT}の色のまくが、こうげきをはじいた…！${colorLabel(st.veil[0])}の音を鳴らそう）`);
+        post(ev).push(`（${MIRROR_SHORT}の色のまくが、攻撃をはじいた…！${colorLabel(st.veil[0])}の音を鳴らそう）`);
       }
     } else if (role === 'moon' && st.forget > 0) {
       k *= cf.forgetK;
       if (ev && !ev.c11dVeilHit) {
         ev.c11dVeilHit = true;
-        post(ev).push(`（わすれの衣が、${MOON_SHORT}をつつんでいる…！スピカの名前をよぼう）`);
+        post(ev).push(`（忘れの衣が、${MOON_SHORT}を包んでいる…！スピカの名前をよぼう）`);
       }
     } else st.frontHits[role]++;
     if (!someoneChooses(b)) k *= cf.autoK;
@@ -1031,7 +1031,7 @@ function duoKnee(b, t, ev) {
   if (st.front === 'mirror' && !st.veil.length && !st.open) veilUp(b);
   if (ev) {
     post(ev).push(
-      t.c11u.role === 'mirror' ? `${MIRROR_SHORT}の鏡に、ピシッと、ひびが入った…！${MIRROR_SHORT}は、ふわりと下がった。` : `${MOON_SHORT}は、衣を、しずかにたたんだ…。${MOON_SHORT}は、雲の車にこしをおろした。`,
+      t.c11u.role === 'mirror' ? `${MIRROR_SHORT}の鏡に、ピシッと、ひびが入った…！${MIRROR_SHORT}は、ふわりと下がった。` : `${MOON_SHORT}は、衣を、静かにたたんだ…。${MOON_SHORT}は、雲の車にこしをおろした。`,
       `（もう、入れ替わらない！${other.name}が、ずっと前にいる！）`,
     );
     ev.c11dKnee = { id: t.id, front: st.front };
@@ -1053,7 +1053,7 @@ function duoDown(b, ev) {
     post(ev).push(
       `${MIRROR_SHORT}「む、むむ…。この光…やはり、はかりきれぬ…。」`,
       `${MOON_SHORT}「……。ひめさまの思い出は、ずいぶん、強いのですね。」`,
-      `${MIRROR_SHORT}と${MOON_SHORT}は、しずかに、塔の上へ、引いていった…。`,
+      `${MIRROR_SHORT}と${MOON_SHORT}は、静かに、塔の上へ、引いていった…。`,
     );
     ev.c11dDuoDown = { ids: duoOf(b).map((e) => e.id) };
     for (const e of duoOf(b)) ev.upd.push(e);
@@ -1071,7 +1071,7 @@ function queenDown(b, c, ev) {
   if (ev) {
     post(ev).push(
       `${QUEEN_SHORT}の光が、ふっと、やわらかくなった…。`,
-      `${QUEEN_SHORT}は、しずかに、手を下ろした。`,
+      `${QUEEN_SHORT}は、静かに、手を下ろした。`,
       `${QUEEN_SHORT}「……つないだ光は、こんなに、明るいのですね。」`,
     );
     ev.c11dDown = { id: c.id };
@@ -1102,7 +1102,7 @@ function glowRing(b, ev, k = 1) {
     ev.upd.push(a);
     healed.push(a.id);
   }
-  post(ev).push(`スピカの光が、つないだ手をつたって、輪の${n}人にひろがった！（輪の人数が多いほど、光が強い）`);
+  post(ev).push(`スピカの光が、つないだ手をつたって、輪の${n}人に広がった！（輪の人数が多いほど、光が強い）`);
   ev.c11dGlow = { n, healed, teru: k > 1 };
   return ev.c11dGlow;
 }
@@ -1118,7 +1118,7 @@ export function c11dGlowEight(b, ev) {
   if (!al.length) return null;
   b.c9sp.eightSong = true;
   const lines = post(ev);
-  lines.push('スピカ「…8つの音、ぜんぶ、きこえる。」', `8つの音が、ひとつのうたになった！「${EIGHT_SONG_NAME}」！`);
+  lines.push('スピカ「…8つの音、全部、聞こえる。」', `8つの音が、一つのうたになった！「${EIGHT_SONG_NAME}」！`);
   ev.results = ev.results || [];
   const healed = [];
   for (const a of al) {

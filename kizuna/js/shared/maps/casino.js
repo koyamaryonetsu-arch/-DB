@@ -4,11 +4,11 @@
 // ・メダル王の城 … カモメ港の 東の 海に うかぶ 小さな 島。船で 行ける（第2章）
 // ・小さなメダル … 30枚。つぼ・たる・本だな・井戸など（調べる）、光っている 場所、洞窟・塔の 新しい 宝箱
 //   ここに ある ものは attachCasino(maps) で 今の マップに たす（ほかの マップの ファイルは かえない）
-import { T, parseRows } from '../tiles.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { PORT } from './sea.js?v=2c05a166649e';
-import { SEA_PLACES } from './ch2.js?v=2c05a166649e';
-import { PLACES } from './overworld.js?v=2c05a166649e';
+import { T, parseRows } from '../tiles.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { PORT } from './sea.js?v=b4a0d7e779b4';
+import { SEA_PLACES } from './ch2.js?v=b4a0d7e779b4';
+import { PLACES } from './overworld.js?v=b4a0d7e779b4';
 
 // ───────────── カジノの 中 ─────────────
 // C=カウンター（コイン・景品・ポーカーの 台）  l=ランプ  *=花  r=じゅうたん  S=たな  o=つぼ  O=たる  D=出口
@@ -172,7 +172,7 @@ export function buildCasinoMaps() {
       npc('c_croupier', 'ルーレットのディーラー', [7.5, 11], 'dealer', 'casino_roulette'),
     ],
     chests: [],
-    signs: [{ x: 19, y: 11, text: '↓ すごろく場\nすごろく券で、さいころのすごろく遊び！\n宝の地図をたくさんクリアすると、大きなすごろくがあらわれる。' }],
+    signs: [{ x: 19, y: 11, text: '↓ すごろく場\nすごろく券で、さいころのすごろく遊び！\n宝の地図をたくさんクリアすると、大きなすごろくが現れる。' }],
     warps: [
       { x: SUGOROKU_STAIRS.x, y: SUGOROKU_STAIRS.y, to: { map: 'sugoroku_hall', x: SUGOROKU_HALL_STAIRS.x + 0.5, y: SUGOROKU_HALL_STAIRS.y - 0.8, dir: 'up' } },
       { x: 13, y: 17, to: { map: 'sea', x: CASINO_DOOR.x + 0.5, y: CASINO_DOOR.y + 1.6, dir: 'down' } },
@@ -198,7 +198,7 @@ export function buildCasinoMaps() {
     chests: [],
     signs: [
       { x: 4, y: 6, text: 'すごろく場へようこそ！\n受付で、すごろく券を使ってあそべます。\nさいころをふれる回数がなくなるか、ゴールしたらおしまい。' },
-      { x: 11, y: 6, text: '宝の地図を3こ・6こ・10こ・15こクリアすると、\n新しいすごろくがあらわれます。\n（はじまり→砂漠→空→黄金→伝説）' },
+      { x: 11, y: 6, text: '宝の地図を3こ・6こ・10こ・15こクリアすると、\n新しいすごろくが現れます。\n（始まり→砂漠→空→黄金→伝説）' },
     ],
     warps: [{ x: SUGOROKU_HALL_STAIRS.x, y: SUGOROKU_HALL_STAIRS.y, to: { map: 'casino', x: SUGOROKU_STAIRS.x + 0.5, y: SUGOROKU_STAIRS.y + 1.5, dir: 'down' } }],
     triggers: [], sparkles: [],

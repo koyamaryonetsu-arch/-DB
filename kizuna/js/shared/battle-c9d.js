@@ -16,15 +16,15 @@
 //   いっしょに ドーン: 2体が そろって いる 時、2体で doon.every 回 動く ごとに 前ぶれ（m9m_doonup）→ doon.wait 回 あとの その 体の 番に 全体へ（m9m_doon）
 // ・自動の 仲間（酒場の 人）は 3回に 1回、HPの 多い 方を ねらう（AUTO_EVERY。数は みんなで 1つ）。家族の キャラの「オート」と 魔物の 仲間は ねらい分けない
 // ・人数で 合わせる（few・solo・monK）は 第2幕・第3幕と おなじ 数え方（魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { SONG } from './data/abilities-c9d.js?v=2c05a166649e';
-import { C9D_MU, C9D_MUMU } from './data/monsters-c9d.js?v=2c05a166649e';
-import { C9D } from './maps/c9d-flags.js?v=2c05a166649e';
-import { canUse } from './ai.js?v=2c05a166649e';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { SONG } from './data/abilities-c9d.js?v=b4a0d7e779b4';
+import { C9D_MU, C9D_MUMU } from './data/monsters-c9d.js?v=b4a0d7e779b4';
+import { C9D } from './maps/c9d-flags.js?v=b4a0d7e779b4';
+import { canUse } from './ai.js?v=b4a0d7e779b4';
 // 第101回 R1班: 人数で 合わせる 数の えらび方（solo → bare → few）は 第1章 みんなで 同じ
-import { pickPeople } from './battle-c9a.js?v=2c05a166649e';
-import { someoneChooses } from './battle-c10a.js?v=2c05a166649e';
+import { pickPeople } from './battle-c9a.js?v=b4a0d7e779b4';
+import { someoneChooses } from './battle-c10a.js?v=b4a0d7e779b4';
 
 export { SONG };
 export const SPLIT = 'm9m_split';
@@ -126,9 +126,9 @@ function setupMu(b, m, lines) {
     mm.c9m.hidden = true;
   }
   lines.push(
-    `${m.name}「あそぼう！あそぼう！」`,
+    `${m.name}「遊ぼう！遊ぼう！」`,
     `${m.name}「ここの星たち、ずーっとねてるんだもん。つまんないの。」`,
-    '（ムウが2体になったら、同じくらいにけずって、2体いっしょにたおそう…！）',
+    '（ムウが2体になったら、同じくらいにけずって、2体一緒に倒そう…！）',
   );
 }
 
@@ -148,7 +148,7 @@ export function c9dGlow(b, out, lines) {
   if (!s || s.charge >= s.max) return;
   s.charge++;
   if (s.charge >= s.max) {
-    lines.push('スピカ「歌えるよ！星のうた！」');
+    lines.push('スピカ「歌えるよ！星の歌！」');
     out.songReady = true;
   }
 }
@@ -178,7 +178,7 @@ export function c9dTurnStart(b, c, ev, stuck) {
     k.doon = false;
     if (!k.tiredSaid) {
       k.tiredSaid = true;
-      ev.lines.push(`${c.name}「…おきてよぉ…。でも、もう、へとへと…」`);
+      ev.lines.push(`${c.name}「…起きてよぉ…。でも、もう、へとへと…」`);
     }
   }
   // おかしビーム（前ぶれの あと）
@@ -197,7 +197,7 @@ export function c9dTurnStart(b, c, ev, stuck) {
     if (k.doonWait > 0) {
       k.doonWait--;
       ev.c9mDoonLeft = { id: c.id, left: k.doonWait };
-      ev.lines.push('（ムウとムウムウが、手をつないで、力をためている…！「防御」でそなえよう！）');
+      ev.lines.push('（ムウとムウムウが、手をつないで、力をためている…！「防御」で備えよう！）');
       return;
     }
     c.telegraph = DOON;
@@ -261,15 +261,15 @@ function split(b, c, ev) {
   st.splits++;
   const hp = Math.max(1, Math.round((st.H0 || c.maxHp) * mc.part));
   c.maxHp = c.hp = hp;
-  ev.lines.push('…ぽんっ！！', `${c.name}が、ふたつに分かれた！`);
+  ev.lines.push('…ぽんっ！！', `${c.name}が、二つに分かれた！`);
   if (mm) {
     Object.assign(mm, { alive: true, hp, maxHp: hp, status: {}, buffs: {}, debuffs: {}, atb: 30, ready: false, queued: false, telegraph: null, defending: false });
     mm.atk = c.atk;
     mm.c9m.hidden = false;
-    ev.lines.push(`${mm.name}「やっほー！いっしょにあそぼ！」`, `${c.name}「わーい！ふたりなら、たのしいね！」`);
+    ev.lines.push(`${mm.name}「やっほー！一緒に遊ぼ！」`, `${c.name}「わーい！二人なら、楽しいね！」`);
     ev.upd.push(mm);
   }
-  ev.lines.push(muConf(c, b).wakeOn ? '（片方だけたおしても、起こされてしまう…！2体を同じくらいにけずろう！）' : '（ムウが、二人になった！2体とも、たおそう！）');
+  ev.lines.push(muConf(c, b).wakeOn ? '（片方だけたおしても、起こされてしまう…！2体を同じくらいにけずろう！）' : '（ムウが、二人になった！2体とも、倒そう！）');
   ev.fx = { type: 'ability', anim: 'c9m_split', actor: c.id, targets: [c.id, ...(mm ? [mm.id] : [])], side: 'enemy' };
   ev.c9mSplit = { id: c.id, other: mm?.id || null, wake: !!muConf(c, b).wakeOn };
   ev.warn = true;
@@ -292,7 +292,7 @@ function wake(b, c, ev) {
   st.wakes++;
   st.power = Math.round((st.power + mc.wakeUp) * 100) / 100;
   for (const x of musOf(b)) x.atk = Math.max(1, Math.round(st.atk0 * st.power * (x.c9m.angry ? mc.angry : 1)));
-  ev.lines.push(`${p.name}「…ふぁ？」`, `${p.name}は、目をさました！`, `${c.name}「よーし、もっとあそぼう！」（2体とも、攻撃力が上がった！）`);
+  ev.lines.push(`${p.name}「…ふぁ？」`, `${p.name}は、目をさました！`, `${c.name}「よーし、もっと遊ぼう！」（2体とも、攻撃力が上がった！）`);
   ev.fx = { type: 'ability', anim: 'c9m_wake', actor: c.id, targets: [p.id], side: 'enemy' };
   ev.c9mWake = { id: c.id, to: p.id, wakes: st.wakes };
   ev.warn = true;
@@ -345,7 +345,7 @@ function beam(b, c, ev) {
   }
   st.okashi++;
   setOkashi(b, t, mc.beam.turns, ev);
-  ev.lines.push(`${t.name}は、ぽんっと、大きなおかしになってしまった！`, '（おかしの間は、動けない！スピカの「星のうた」でなおそう！）');
+  ev.lines.push(`${t.name}は、ぽんっと、大きなおかしになってしまった！`, '（おかしの間は、動けない！スピカの「星の歌」でなおそう！）');
   ev.c9mBeam = { id: c.id, to: t.id, blocked: false };
   ev.warn = true;
 }
@@ -367,7 +367,7 @@ function doonUp(b, c, ev) {
   const mc = muConf(c, b);
   k.doon = true;
   k.doonWait = mc.doon.wait;
-  ev.lines.push(`${c.name}と${p.name}が、手をつないだ！`, `${p.name}「いいよ〜！せーの、で、いくよ！」`, '（次に、いっしょにドーンが来る…！「防御」でそなえよう！）');
+  ev.lines.push(`${c.name}と${p.name}が、手をつないだ！`, `${p.name}「いいよ〜！せーの、で、いくよ！」`, '（次に、いっしょにドーンが来る…！「防御」で備えよう！）');
   ev.c9mDoonUp = { id: c.id, with: p.id };
   ev.warn = true;
   ev.upd.push(c, p);
@@ -412,7 +412,7 @@ function song(b, c, ev) {
   }
   s.charge = 0;
   s.uses++;
-  ev.lines.push('スピカが、星のうたを歌った♪', 'あたたかい歌声が、みんなをつつみこむ…');
+  ev.lines.push('スピカが、星の歌を歌った♪', '暖かい歌声が、みんなを包み込む…');
   ev.fx = { type: 'ability', anim: 'c9d_song', actor: c.id, targets: b.aliveAllies().map((x) => x.id), side: 'ally' };
   ev.results = ev.results || [];
   const cured = [];
@@ -474,8 +474,8 @@ function wakeNow(b, t, p, ev) {
   st.power = Math.round((st.power + mc.wakeUp) * 100) / 100;
   for (const x of musOf(b)) x.atk = Math.max(1, Math.round(st.atk0 * st.power * (x.c9m.angry ? mc.angry : 1)));
   if (ev) {
-    post(ev).push(`${t.name}「ばたんきゅう〜…」`, `${p.name}「おきて、おきて！」`, `${t.name}は、すぐに目をさました！（2体とも、攻撃力が上がった！）`,
-      `（${p.name}が元気なうちは、すぐ起こされる…！2体とも、へとへとにしてから、たおそう！）`);
+    post(ev).push(`${t.name}「ばたんきゅう〜…」`, `${p.name}「起きて、起きて！」`, `${t.name}は、すぐに目をさました！（2体とも、攻撃力が上がった！）`,
+      `（${p.name}が元気なうちは、すぐ起こされる…！2体とも、へとへとにしてから、倒そう！）`);
     ev.c9mWake = { id: p.id, to: t.id, wakes: st.wakes, now: true };
     ev.warn = true;
     ev.upd.push(t, p);
@@ -500,7 +500,7 @@ export function c9dIncap(b, c, ev) {
   ev.name = 'おかし';
   if (s.turns <= 0) {
     delete c.status[OKASHI];
-    ev.lines.push(`${c.name}は、ぽんっと、元のすがたにもどった！`);
+    ev.lines.push(`${c.name}は、ぽんっと、元の姿にもどった！`);
     ev.atbAfter = 60;
   } else ev.lines.push(`${c.name}は、おかしになっていて、動けない…`);
   ev.c9dOkashi = { id: c.id, left: Math.max(0, s.turns) };
@@ -521,7 +521,7 @@ export function c9dKill(b, t, ev) {
     if (p.c9m) p.c9m.doon = false;
     if (p.telegraph === DOON || p.telegraph === DOONUP) p.telegraph = null;
     if (ev) {
-      post(ev).push(`${t.name}「ばたんきゅう〜…」`, `${p.name}「お、おきて…。…へとへとで、起こせないよぉ…」`, `（今のうちに、${p.name}もたおそう！）`);
+      post(ev).push(`${t.name}「ばたんきゅう〜…」`, `${p.name}「お、起きて…。…へとへとで、起こせないよぉ…」`, `（今のうちに、${p.name}も倒そう！）`);
       ev.c9mKO = { id: t.id, by: p.id };
       ev.warn = true;
       ev.upd.push(p);
@@ -534,9 +534,9 @@ export function c9dKill(b, t, ev) {
   if (ev) {
     const two = musOf(b).filter((x) => !x.c9m.hidden);
     post(ev).push(
-      `${two.map((x) => x.name).join('と')}は、ならんで、ぺたんとすわりこんだ。`,
-      `${MONSTERS[C9D_MU].short}「…はあ、はあ。たのしかったぁ〜。」`,
-      ...(two.length > 1 ? [`${MONSTERS[C9D_MUMU].short}「こんなにあそんだの、初めて！」`] : []),
+      `${two.map((x) => x.name).join('と')}は、ならんで、ぺたんと座りこんだ。`,
+      `${MONSTERS[C9D_MU].short}「…はあ、はあ。楽しかったぁ〜。」`,
+      ...(two.length > 1 ? [`${MONSTERS[C9D_MUMU].short}「こんなに遊んだの、初めて！」`] : []),
     );
     ev.c9mWin = { ids: two.map((x) => x.id) };
     ev.upd.push(...two);

@@ -6,10 +6,10 @@
 // ・時をこえる手紙（data/sidequests-c8a.js）: 千年前で うめる 所と、今の おなじ 座標で 見つける 所
 //   1 … 騎士の 訓練場（騎士の 見習い）→ 今の 闘技場の 前 / 2 … 王家の森（森の 番人）→ 今の 王家のピラミッドの 前の 広場
 // だいほんは data/story-c8.js
-import { T, TILE_INFO } from '../tiles.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { C8, ARRIVE8, ENTRY8, KING8, LETTER8, LETTER8_SIDE, C7_FIELD_ID, SOUTH_ID, STAIR8 } from './c8a-flags.js?v=2c05a166649e';
-import { c8aArrive, c8aMapId } from './c8a-palace.js?v=2c05a166649e';
+import { T, TILE_INFO } from '../tiles.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { C8, ARRIVE8, ENTRY8, KING8, LETTER8, LETTER8_SIDE, C7_FIELD_ID, SOUTH_ID, STAIR8 } from './c8a-flags.js?v=b4a0d7e779b4';
+import { c8aArrive, c8aMapId } from './c8a-palace.js?v=b4a0d7e779b4';
 
 const KX = 15, KY = 84;
 const K = (x, y) => ({ x: KX + x, y: KY + y });
@@ -52,7 +52,7 @@ function addPast(m) {
   // 時をこえる手紙: うめる 所（千年前。たのまれた あと・うめる まで）
   for (const k of LETTER8_SIDE) {
     const p = LETTER8_SPOTS[k];
-    m.npcs.push(npc(`c8a_bury_${k}`, '手紙をうめる場所', [p.x, p.y], 'capsule_hole', `c8a_letter_bury_${k}`, { solid: false, show: { all: [LETTER8.start(k)], not: [LETTER8.bury(k)] } }));
+    m.npcs.push(npc(`c8a_bury_${k}`, '手紙を埋める場所', [p.x, p.y], 'capsule_hole', `c8a_letter_bury_${k}`, { solid: false, show: { all: [LETTER8.start(k)], not: [LETTER8.bury(k)] } }));
   }
   // 手紙の 場所・番人の 所は 歩ける ままに（森で うめない）
   for (const p of [...Object.values(LETTER8_SPOTS), RANGER8]) if (TILE_INFO[m.tiles[p.y * m.w + p.x]]?.solid) m.tiles[p.y * m.w + p.x] = T.GRASS;
@@ -70,7 +70,7 @@ function addPresent(s) {
   // 時をこえる手紙: 見つける 所（今。千年前で うめた あと・見つける まで）
   for (const k of LETTER8_SIDE) {
     const p = LETTER8_SPOTS[k];
-    s.npcs.push(npc(`c8a_dig_${k}`, '時をこえる手紙', [p.x, p.y], 'capsule_spot', `c8a_letter_dig_${k}`, { solid: false, show: { all: [LETTER8.bury(k)], not: [LETTER8.found(k)] } }));
+    s.npcs.push(npc(`c8a_dig_${k}`, '時を越える手紙', [p.x, p.y], 'capsule_spot', `c8a_letter_dig_${k}`, { solid: false, show: { all: [LETTER8.bury(k)], not: [LETTER8.found(k)] } }));
   }
 }
 

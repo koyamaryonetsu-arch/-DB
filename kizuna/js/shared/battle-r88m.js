@@ -60,10 +60,10 @@ export function r88mTurnStart(b, c, ev) {
   ev.upd.push(c);
   const t = s.last ? b.get(s.last) : null;
   if (!c.alive || busy(c) || !t?.alive || t.side === c.side || t.fled) {
-    if (c.alive) ev.lines.push(`${c.name}は、しずかに構えをといた。`);
+    if (c.alive) ev.lines.push(`${c.name}は、静かに構えをといた。`);
     return;
   }
-  ev.lines.push(`${c.name}の構えがとけた！カイザーフェニックス！火の鳥が、${t.name}へとんでいく！`);
+  ev.lines.push(`${c.name}の構えが解けた！カイザーフェニックス！火の鳥が、${t.name}へとんでいく！`);
   ev.r88mBird = { by: c.id, on: t.id };
   ev.results = ev.results || [];
   const n0 = ev.results.length;

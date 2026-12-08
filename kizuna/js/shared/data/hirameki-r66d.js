@@ -38,12 +38,12 @@ export const HIRA_R66D_ABILITIES = {
   hi_kd_ozumou: sk('kappa_king', {
     name: 'カッパの大相撲', kana: 'かっぱのおおずもう', mp: 20, target: 'enemy',
     effect: { type: 'phys', mult: 2.0, hits: 2 },
-    desc: 'がっぷり組んで、2回つづけて投げとばす。敵1体に2回、大ダメージ。', cast: '{a}「はっけよーい、のこった！」', anim: 'punch_multi',
+    desc: 'がっぷり組んで、2回続けて投げとばす。敵1体に2回、大ダメージ。', cast: '{a}「はっけよーい、のこった！」', anim: 'punch_multi',
   }),
   hi_kd_hanabatake: sk('kappa_king', {
     name: '大王の花畑', kana: 'だいおうのはなばたけ', mp: 24, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [120, 150], thr: 70 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'あたり一面に、色とりどりの花がさく。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}の頭から、花のたねがとびちった…あたり一面、花畑！', anim: 'heal_ring',
+    desc: '辺り一面に、色とりどりの花がさく。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: '{a}の頭から、花のたねが飛び散った…辺り一面、花畑！', anim: 'heal_ring',
   }),
   // 真理のとびらをひらく者: 石の 大男と、等価こうかん
   hi_tg_golem: sk('truth_gate', {
@@ -60,12 +60,12 @@ export const HIRA_R66D_ABILITIES = {
   hi_rz_grandstar: sk('rosetta', {
     name: 'グランドスター', kana: 'ぐらんどすたー', mp: 22, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [170, 200], thr: 80 },
-    desc: '大きな大きな星の光を、まっすぐぶつける。敵1体に光の大ダメージ。', cast: '{a}の手の上に、大きな星が生まれた！', anim: 'holy',
+    desc: '大きな大きな星の光を、真っ直ぐぶつける。敵1体に光の大ダメージ。', cast: '{a}の手の上に、大きな星が生まれた！', anim: 'holy',
   }),
   hi_rz_komoriuta: sk('rosetta', {
     name: 'チコの子守歌', kana: 'ちこのこもりうた', mp: 24, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [120, 150], thr: 70 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'チコたちが、やさしい子守歌を歌う。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: 'チコたちの歌声が、星空にひびいた…', anim: 'heal2',
+    desc: 'チコたちが、優しい子守歌を歌う。仲間全員のHPを回復して、悪いじょうたいも治す。', cast: 'チコたちの歌声が、星空にひびいた…', anim: 'heal2',
   }),
 };
 

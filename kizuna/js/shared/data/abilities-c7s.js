@@ -18,8 +18,8 @@ export const C7S_ABILITIES = {
   // ── カロン ──
   m7s_kr_bone: {
     name: 'ほねのブーメラン', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 0.7, hits: 2 }, cast: '{a}は、自分のほねをはずして、ブーメランのように投げた！', anim: 'a7s_bone',
-    desc: 'ほねを投げて、1人を2回打つ。',
+    effect: { type: 'phys', mult: 0.7, hits: 2 }, cast: '{a}は、自分の骨を外して、ブーメランのように投げた！', anim: 'a7s_bone',
+    desc: '骨を投げて、1人を2回打つ。',
   },
   m7s_kr_crumble: {
     name: 'バラバラになる', kind: 'monster', target: 'self',
@@ -79,12 +79,12 @@ export const C7S_ABILITIES = {
   m7r_cannon: {
     name: 'たいほう', kind: 'monster', target: 'enemy',
     effect: { type: 'phys', mult: 1.3, element: 'fire' }, cast: '{a}のたいほうが、{t}にむかって、ドーン！', anim: 'a7r_cannon',
-    desc: 'たいほうをうって、1人に炎の大ダメージ。',
+    desc: '大砲をうって、1人に炎の大ダメージ。',
   },
   m7r_crew: {
     name: '手下のきりこみ', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.58 }, cast: '{a}から、海賊の手下たちが、ロープでとびうつってきた！', anim: 'a7r_crew',
-    desc: '手下たちがとびうつり、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.58 }, cast: '{a}から、海賊の手下たちが、ロープで飛びうつってきた！', anim: 'a7r_crew',
+    desc: '手下たちが飛びうつり、敵みんなにダメージ。',
   },
   m7r_barrel: {
     name: '火薬のたる', kind: 'monster', target: 'enemies',
@@ -98,13 +98,13 @@ export const C7S_ABILITIES = {
   },
   m7r_broadside: {
     name: 'いっせいほうげき', kind: 'monster', target: 'enemies',
-    effect: { type: 'c7sBroadside' }, cast: 'しおが満ちて、{a}が、ぐんと近づいてきた！\n手下たち「たいほう、全部…うてーっ！」', anim: 'a7r_broadside',
-    desc: '満ち潮の最後に、敵みんなへたいほうをうちまくる。身を守ると半分になる。そのあと、しおが引く。',
+    effect: { type: 'c7sBroadside' }, cast: '潮が満ちて、{a}が、ぐんと近づいてきた！\n手下たち「大砲、全部…うてーっ！」', anim: 'a7r_broadside',
+    desc: '満ち潮の最後に、敵みんなへ大砲をうちまくる。身を守ると半分になる。そのあと、潮が引く。',
   },
   m7r_stuck: {
     name: 'ギシギシ…', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.32 }, cast: '{a}は、サンゴしょうにのり上げて、ぐらりとかたむいた！\nたるがころがってきた！', anim: 'a7r_stuck',
-    desc: 'のり上げた船から、たるがころがってくる。小さなダメージ。',
+    effect: { type: 'phys', mult: 0.32 }, cast: '{a}は、サンゴしょうにのり上げて、ぐらりとかたむいた！\nたるが転がってきた！', anim: 'a7r_stuck',
+    desc: 'のり上げた船から、たるが転がってくる。小さなダメージ。',
   },
 
   // ── ホック船長（灯台の ボス）──
@@ -119,9 +119,9 @@ export const C7S_ABILITIES = {
     desc: 'サーベルで、1人を3回つく。',
   },
   m7l_cannon: {
-    name: 'たいほうの号令', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', base: [130, 150], thr: 99, element: 'fire' }, cast: '{a}「たいほう、うてーっ！」\n海の上の船から、たいほうのたまがとんできた！', anim: 'a7l_cannon',
-    desc: '船のたいほうで、敵みんなに炎のダメージ。',
+    name: '大砲の号令', kind: 'monster', target: 'enemies',
+    effect: { type: 'magic', base: [130, 150], thr: 99, element: 'fire' }, cast: '{a}「大砲、うてーっ！」\n海の上の船から、大砲のたまがとんできた！', anim: 'a7l_cannon',
+    desc: '船の大砲で、敵みんなに炎のダメージ。',
   },
   m7l_laugh: {
     name: '高笑い', kind: 'monster', target: 'enemies',
@@ -134,9 +134,9 @@ export const C7S_ABILITIES = {
     desc: 'サーベルを振り回して、敵みんなにダメージ。',
   },
   m7l_plank: {
-    name: '板わたりの号令', kind: 'monster', target: 'enemy',
+    name: '板渡りの号令', kind: 'monster', target: 'enemy',
     effect: { type: 'c7sPlank' }, cast: '{a}「そいつを、板の上へ歩かせろ！」', anim: 'a7l_plank',
-    desc: '1人を板の先へ歩かせて、動けなくする。次に船長が動くと海へ落ちて、大波がおこる。仲間が「手をのばす」と、もどれる。',
+    desc: '1人を板の先へ歩かせて、動けなくする。次に船長が動くと海へ落ちて、大波が起こる。仲間が「手を伸ばす」と、もどれる。',
   },
   m7l_drop: {
     name: 'ドボン！', kind: 'monster', target: 'enemies',

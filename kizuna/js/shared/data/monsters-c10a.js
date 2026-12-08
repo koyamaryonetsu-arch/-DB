@@ -40,7 +40,7 @@ export const MONSTERS_C10A = {
     race: 'dragon', size: 'm', hit: 'bite', region: 6,
     resist: { fire: 0.3, ice: 1.4, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['toku_herb', 10], rare: ['c7i_snow_mail', 80] },
     actions: [{ w: 3, id: 'm10r_lz_bite' }, { w: 2, id: 'm10r_lz_spit', cond: 'notRecent:m10r_lz_spit' }, { w: 1, id: 'm10r_lz_tail' }, { w: 1, id: 'attack' }],
-    desc: '古い道の、石のすきまにすむマグマトカゲ。背中のひびが、むかしより赤く光っている。氷がよく効く。',
+    desc: '古い道の、石のすきまにすむマグマトカゲ。背中のひびが、昔より赤く光っている。氷がよく効く。',
   },
   // ねっぷうぷるりん: マグマぷるりんの 色ちがい（だいだい色 → 明るい 黄色）
   c10r_slime: {
@@ -48,7 +48,7 @@ export const MONSTERS_C10A = {
     race: 'slime', size: 's', hit: 'smash', region: 6,
     resist: { fire: 0.2, ice: 1.4, wind: 1.1, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_shield', 80] },
     actions: [{ w: 3, id: 'm10r_sl_body' }, { w: 2, id: 'm10r_sl_wind', cond: 'notRecent:m10r_sl_wind' }, { w: 1, id: 'behoimi', cond: 'allyHurt' }, { w: 1, id: 'attack' }],
-    desc: 'あつい風を吹き出す、黄色いぷるりん。仲間がきずつくと、ベホイミでなおす。氷がよく効く。',
+    desc: 'あつい風を吹き出す、黄色いぷるりん。仲間が傷つくと、ベホイミで治す。氷がよく効く。',
   },
   // ようがんガメ: せなかに 黒い 石の こうら。こうらの すきまから ようがんが 光る（新しい 絵）
   c10r_turtle: {
@@ -166,7 +166,7 @@ export const MONSTERS_C10A = {
       monK: { hp: -0.17, atk: -0.09 },
     },
     actions: [{ w: 3, id: 'm10m_cane' }, { w: 2, id: 'm10m_prop', cond: 'notRecent:m10m_prop' }, { w: 2, id: 'm10m_damp' }],
-    desc: 'きのこのかさのぼうしに、しめったマント。小さな丸い空とぶメカで、根の国の大木をカビだらけにしていた。',
+    desc: 'きのこのかさのぼうしに、しめったマント。小さな丸い空飛ぶメカで、根の国の大木をカビだらけにしていた。',
   },
 };
 

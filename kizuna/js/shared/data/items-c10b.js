@@ -33,8 +33,8 @@ const K = C10B_K, SK = C10B_SHOP_K;
 // ───── ながれ星のくぼ地の 武具屋に 足す 品（ランク10・★1。幕の クリアの あと）─────
 const SHOP = {
   c10bs_mail: { ...A('heavy', 0, SK.lo), name: '青と白のよろい', price: 45600, bonus: { hp: 22 }, desc: '青と白の、2つの星の音の色にそめた、よろい。HPが少し上がる。' },
-  c10bs_robe: { ...A('robe', 0, SK.mid), name: '青と白のローブ', price: 43400, bonus: { mag: 9 }, desc: '青と白の糸で、ていねいにおったローブ。魔力が少し上がる。' },
-  c10bs_shield: { ...S(0, SK.mid), name: '青と白のたて', price: 42600, desc: '青と白の、2つの星がならんだ、まるいたて。' },
+  c10bs_robe: { ...A('robe', 0, SK.mid), name: '青と白のローブ', price: 43400, bonus: { mag: 9 }, desc: '青と白の糸で、丁寧におったローブ。魔力が少し上がる。' },
+  c10bs_shield: { ...S(0, SK.mid), name: '青と白のたて', price: 42600, desc: '青と白の、2つの星がならんだ、丸いたて。' },
   c10bs_helm: { ...H(true, 0, SK.hi), name: '青と白のかぶと', price: 44000, bonus: { def: 7 }, desc: '青と白の、はねかざりのついたかぶと。守りが少し上がる。' },
 };
 
@@ -45,9 +45,9 @@ const TREASURE = {
   c10bt_mirror_shield: { ...S(4, K.b2), ...TB, name: 'うら水鏡のたて', bonus: { hp: 56, mag: 10 }, resist: { light: 0.85, fire: 0.9 }, desc: '水鏡をうつしたような、ぴかぴかのたて。HPと魔力が上がる。光に少し強い。' },
   c10bt_ripple_robe: { ...A('robe', 4, K.b5), ...TB, name: 'さざなみのローブ', bonus: { mag: 20, heal: 16 }, resist: { fire: 0.85, wind: 0.9 }, desc: 'すそが、さざなみのようにゆれるローブ。魔力と回復の力が上がる。炎に少し強い。' },
   // おまけ（青の 階。白の 音で こおる 水面 → 氷の 橋の 先）
-  c10bt_bridge_gi: { ...A('gi', 4, K.bBonus), ...TB, name: '氷の橋の道着', bonus: { agi: 18, str: 14 }, resist: { ice: 0.85 }, desc: 'こおった水面のような、すきとおった道着。素早さと力が上がる。氷に少し強い。' },
+  c10bt_bridge_gi: { ...A('gi', 4, K.bBonus), ...TB, name: '氷の橋の道着', bonus: { agi: 18, str: 14 }, resist: { ice: 0.85 }, desc: '凍った水面のような、透き通った道着。素早さと力が上がる。氷に少し強い。' },
   // 白: 氷の 下の 道
-  c10wt_moon_mail: { ...A('heavy', 4, K.w3), ...TW, name: '月夜のよろい', bonus: { hp: 60, def: 10 }, resist: { ice: 0.8 }, desc: '月の光を、とじこめたようなよろい。HPと守りが上がる。氷に強い。' },
+  c10wt_moon_mail: { ...A('heavy', 4, K.w3), ...TW, name: '月夜のよろい', bonus: { hp: 60, def: 10 }, resist: { ice: 0.8 }, desc: '月の光を、閉じ込めたようなよろい。HPと守りが上がる。氷に強い。' },
   c10wt_quiet_helm: { ...H(true, 4, K.w6), ...TW, name: 'しのび足のかぶと', bonus: { hp: 52, agi: 14 }, resist: { ice: 0.85, sleep: 0.8 }, desc: '音をたてない、ふかふかの毛のかぶと。HPと素早さが上がる。氷に少し強い。' },
   // おまけ（白の 道。青の 音で とける 氷の かべの 先）
   c10wt_melt_shield: { ...S(4, K.wBonus), ...TW, name: 'とけ水のたて', bonus: { hp: 58, heal: 12 }, resist: { fire: 0.85, ice: 0.85 }, desc: 'とけた氷の水が、ふちを流れつづけるたて。HPと回復の力が上がる。炎と氷に少し強い。' },
@@ -59,12 +59,12 @@ const BOSS = {
   // サー・ゲッコー: 砂時計の ブローチ
   c10bb_hourglass: {
     ...C(3), ...PB, boss: 'c10b_gecko', unique: true, name: 'しんしの砂時計', bonus: { hp: 130, str: 33, def: 33, mag: 32, agi: 31, heal: 28 }, resist: { wind: 0.85, blind: 0.6 },
-    desc: 'ゲッコーが、おとしていった小さな砂時計。だれでも装備でき、すべての力が大きく上がる。風に強い。',
+    desc: 'ゲッコーが、落としていった小さな砂時計。だれでも装備でき、全ての力が大きく上がる。風に強い。',
   },
   // かいとう シロフクロウ: 白い 羽かざり
   c10bb_owl_plume: {
-    ...C(3), ...PB, boss: 'c10b_owl', unique: true, name: 'かいとうの白い羽', bonus: { hp: 124, str: 31, def: 31, mag: 34, agi: 36, heal: 30 }, resist: { light: 0.85, confuse: 0.6 },
-    desc: 'シロフクロウが、のこしていった白い羽かざり。だれでも装備でき、すべての力が大きく上がる。混乱に強い。',
+    ...C(3), ...PB, boss: 'c10b_owl', unique: true, name: '怪盗の白い羽', bonus: { hp: 124, str: 31, def: 31, mag: 34, agi: 36, heal: 30 }, resist: { light: 0.85, confuse: 0.6 },
+    desc: 'シロフクロウが、残していった白い羽かざり。だれでも装備でき、全ての力が大きく上がる。混乱に強い。',
   },
 };
 

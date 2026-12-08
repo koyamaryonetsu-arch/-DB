@@ -25,7 +25,7 @@ export const FRIENDS_C8B = {
     growth: { hp: 1.0, mp: 0.5, str: 1.3, def: 0.95, agi: 1.2, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm8n_bf_bite'], [9, 'baikiruto'], [14, 'm8n_bf_dash'], [20, 'm8n_bf_rattle']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ホネだけでおよぐ魚。仲間になると、池の中を、カラカラと音を立てて、楽しそうにおよいでいる。',
+    note: 'ホネだけで泳ぐ魚。仲間になると、池の中を、カラカラと音を立てて、楽しそうに泳いでいる。',
   },
   // スライム D（1/15）
   biri_jelly: {
@@ -33,7 +33,7 @@ export const FRIENDS_C8B = {
     growth: { hp: 1.0, mp: 1.1, str: 0.8, def: 1.0, agi: 0.95, mag: 1.3, heal: 0.85 },
     learn: [[1, 'gira'], [4, 'm8n_bj_sting'], [9, 'rariho'], [14, 'm8n_bj_zap'], [20, 'm8n_bj_glow']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'しびれるクラゲ。仲間になると、夜は、ぼんやり青白く光って、ランプのかわりになってくれる。',
+    note: 'しびれるクラゲ。仲間になると、夜は、ぼんやり青白く光って、ランプの代わりになってくれる。',
   },
   // せいれい C（1/16）
   blue_soul: {
@@ -49,7 +49,7 @@ export const FRIENDS_C8B = {
     growth: { hp: 1.15, mp: 0.6, str: 1.15, def: 1.1, agi: 0.95, mag: 0.6, heal: 0.5 },
     learn: [[1, 'm_bite'], [4, 'm8n_hy_bite'], [9, 'sukara'], [14, 'm8n_hy_heads'], [20, 'm8n_hy_regrow']],
     gear: { weapons: [], armor: ['heavy'], shield: false, head: false },
-    note: '頭がいくつもある大へび。仲間になると、頭がみんなべつべつのことを考えていて、なかなか前にすすめない。',
+    note: '頭がいくつもある大へび。仲間になると、頭がみんなべつべつのことを考えていて、なかなか前に進めない。',
   },
 };
 

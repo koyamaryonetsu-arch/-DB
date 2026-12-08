@@ -10,7 +10,7 @@ const GHOST = { spirit: 1.5, undead: 1.5, demon: 1.5 };
 export const KIZUNA_PTA = {
   job: {
     id: 'pta_kaichou', name: '伝説のPTA会長', kana: 'でんせつのぴーてぃーえーかいちょう', short: 'PTA', tier: 4, req: ['jigoku_sensei', 'saikyo_okan'], family: 'phys', color: '#b8283a',
-    desc: '子どもたちを守るためなら、おにの手も出す、伝説のPTA会長。おにの手の地獄先生と最強のおかんをきわめ、守る技としかる技をたくさん使った者だけがなれる。弱った仲間をかばい、敵をしかって弱くし、手作りのお弁当で仲間を元気にする。',
+    desc: '子どもたちを守るためなら、鬼の手も出す、伝説のPTA会長。鬼の手の地獄先生と最強のおかんを極め、守る技としかる技をたくさん使った者だけがなれる。弱った仲間をかばい、敵をしかって弱くし、手作りのお弁当で仲間を元気にする。',
     mods: { hp: 1.9, mp: 2.1, str: 1.8, def: 1.7, agi: 1.1, mag: 1.2, heal: 1.4 },
     weapons: ['staff', 'axe', 'fan', 'none'], shield: true, armor: ['cloth', 'robe', 'heavy'], helm: true,
     perLv: { hp: 1.5, def: 1, heal: 0.5 },
@@ -22,7 +22,7 @@ export const KIZUNA_PTA = {
     name: '伝説のPTA会長', masters: ['jigoku_sensei', 'saikyo_okan'],
     conds: [{ use: ['kabau'], goal: 500, text: 'かばう・守る技を500回使う' }, { use: ['debuff'], goal: 500, text: '敵を弱くする技（しかるなど）を500回使う' }, { stat: 'heal', goal: 50000, text: '回復量の合計5万' }],
   },
-  hint: 'おにの手で生徒を守る先生と、だれも勝てない最強のおかん。2人の道をきわめて守ってしかりつづけた者は、学校じゅうをたばねるらしい…',
+  hint: '鬼の手で生徒を守る先生と、だれも勝てない最強のおかん。2人の道を極めて守ってしかりつづけた者は、学校じゅうを束ねるらしい…',
 
   // 技（MP は 幻の 技なので 0.65倍で 使う）
   abilities: {
@@ -33,25 +33,25 @@ export const KIZUNA_PTA = {
       desc: '「子どもたちに、手を出さないで！」次の自分の番まで、仲間全員をかばう。その間、自分の受けるダメージがへる。', cast: '{a}「子どもたちに、手を出さないで！」', anim: 'guard',
     },
     ptk_onite: {
-      name: 'PTAのおにの手', kana: 'ぴーてぃーえーのおにのて', kind: 'skill', job: 'pta_kaichou', mp: 3, target: 'self', role: 'sup',
+      name: 'PTAの鬼の手', kana: 'ぴーてぃーえーのおにのて', kind: 'skill', job: 'pta_kaichou', mp: 3, target: 'self', role: 'sup',
       effect: { type: 'oniHand', max: 0.9 },
-      desc: 'おにの手の封印をとく。自分の番が来るたびに、物理の攻撃のダメージが15%ずつ上がるが、HPが少しずつへる。もう一度使うと、封印しなおす。', cast: '{a}は、エプロンのひもをきゅっとしめて、おにの手を出した…！', anim: 'charge',
+      desc: '鬼の手の封印をとく。自分の番が来るたびに、物理の攻撃のダメージが15%ずつ上がるが、HPが少しずつへる。もう一度使うと、封印しなおす。', cast: '{a}は、エプロンのひもをきゅっとしめて、鬼の手を出した…！', anim: 'charge',
     },
     ptk_genkotsu: {
-      name: 'おにの手・げんこつ', kana: 'おにのてげんこつ', kind: 'skill', job: 'pta_kaichou', mp: 10, target: 'enemy',
+      name: '鬼の手・げんこつ', kana: 'おにのてげんこつ', kind: 'skill', job: 'pta_kaichou', mp: 10, target: 'enemy',
       effect: { type: 'phys', mult: 1.15, hits: 2, vsRace: GHOST, oni: true },
-      desc: 'おにの手で、ごつんごつんと2回げんこつ。敵1体に2回ダメージ。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}「悪い子には、げんこつです！」', anim: 'r83b_renda',
+      desc: '鬼の手で、ごつんごつんと2回げんこつ。敵1体に2回ダメージ。幽霊・アンデッド・悪魔には、とても強い。', cast: '{a}「悪い子には、げんこつです！」', anim: 'r83b_renda',
     },
     ptk_tsuiteru: {
       name: '会長がついてる', kana: 'かいちょうがついてる', kind: 'skill', job: 'pta_kaichou', mp: 20, target: 'deadAlly', role: 'heal',
       effect: { type: 'revive', hpRatio: 0.5 },
-      desc: '「会長がついてるよ！」たおれた仲間1人を生き返らせる（HPは半分）。', cast: '{a}「起きなさい！会長がついてるよ！」', anim: 'revive',
+      desc: '「会長がついてるよ！」倒れた仲間1人を生き返らせる（HPは半分）。', cast: '{a}「起きなさい！会長がついてるよ！」', anim: 'revive',
     },
     // ── 最強のおかんから（しかる・お弁当・雷・家事）──
     ptk_shikaru: {
       name: '会長のおしかり', kana: 'かいちょうのおしかり', kind: 'skill', job: 'pta_kaichou', mp: 10, target: 'enemies', role: 'sup',
       effect: { type: 'multi', parts: [{ type: 'debuff', stat: 'atk', mult: 0.75, dur: 40, chance: 0.85 }, { type: 'debuff', stat: 'mag', mult: 0.8, dur: 40, chance: 0.7 }] },
-      desc: '敵全体を、こわい顔でしかる。敵の攻撃力が下がり、魔力も下がることがある。', cast: '{a}「そこにならびなさい！何回言うたらわかるの！」', anim: 'okan_kaminari',
+      desc: '敵全体を、こわい顔でしかる。敵の攻撃力が下がり、魔力も下がることがある。', cast: '{a}「そこに並びなさい！何回言うたらわかるの！」', anim: 'okan_kaminari',
     },
     ptk_bentou: {
       name: '会長の手作り弁当', kana: 'かいちょうのてづくりべんとう', kind: 'skill', job: 'pta_kaichou', mp: 18, target: 'allies', role: 'heal', field: true,
@@ -70,7 +70,7 @@ export const KIZUNA_PTA = {
     },
     // ── かけ合わせの 技（看板）: おにの手で しかって（攻撃を 下げる）、みんなの 前に 立って かばい、お弁当で 回復 ──
     pta_kaichou_sig: {
-      name: 'おにの手・PTA総出動', kana: 'おにのてぴーてぃーえーそうしゅつどう', kind: 'skill', job: 'pta_kaichou', mp: 40, target: 'enemies', role: 'dmg',
+      name: '鬼の手・PTA総出動', kana: 'おにのてぴーてぃーえーそうしゅつどう', kind: 'skill', job: 'pta_kaichou', mp: 40, target: 'enemies', role: 'dmg',
       effect: {
         type: 'multi',
         parts: [
@@ -80,7 +80,7 @@ export const KIZUNA_PTA = {
           { type: 'heal', target: 'allies', base: [70, 90], thr: 45 },
         ],
       },
-      desc: 'PTAのみんなと、一斉に動く。おにの手で、敵にばらばらに3回げんこつをして、攻撃力を下げる（幽霊・アンデッド・悪魔には、もっと強い）。次の自分の番まで仲間全員をかばい、お弁当で仲間全員のHPも回復する。',
+      desc: 'PTAのみんなと、一斉に動く。鬼の手で、敵にばらばらに3回げんこつをして、攻撃力を下げる（幽霊・アンデッド・悪魔には、もっと強い）。次の自分の番まで仲間全員をかばい、お弁当で仲間全員のHPも回復する。',
       cast: '{a}「PTA、総出動！子どもたちは、みんなで守る！」', anim: 'pta_kaichou_sig',
     },
   },
@@ -99,7 +99,7 @@ export const KIZUNA_PTA = {
   tags: ['guard', 'heal', 'home', 'cook'],
   say: '「子どもたちは、わたしが守ります！」',
   trial: 'しかるのも守るのも、子どもを思う心からだ。',
-  vehicle: { id: 'pta_sanrinsha', v: { name: 'PTA会長の大三輪車', price: 28500, jobs: ['pta_kaichou'], phantom: true, desc: 'たすきをかけた、大きな三輪の自転車。前のかごにお弁当、うしろに見守りの黄色い旗。' } },
+  vehicle: { id: 'pta_sanrinsha', v: { name: 'PTA会長の大三輪車', price: 28500, jobs: ['pta_kaichou'], phantom: true, desc: 'たすきをかけた、大きな三輪の自転車。前のかごにお弁当、後ろに見守りの黄色い旗。' } },
   // 職業の試練の まぼろしの 強さ（tools/sim-trial-tune.mjs 10 0.75 HI=4 を SEED 500・900 で さがした 平均）
   trialAdj: [3.18, 2.12, 2.93],
   work: 'nube',

@@ -36,10 +36,10 @@ export const HIRA_R29_ABILITIES = {
       type: 'multi',
       parts: [
         { type: 'phys', mult: 1.9 },
-        { type: 'atbSet', sub: 40, chance: 0.45, msg: '{t}は、ゆれる地面でころんだ！', failMsg: '{t}は、ふんばった！' },
+        { type: 'atbSet', sub: 40, chance: 0.45, msg: '{t}は、ゆれる地面で転んだ！', failMsg: '{t}は、ふんばった！' },
       ],
     },
-    desc: '刀で大地を打ちわり、大きな岩を飛ばす。敵全体に大ダメージ。ころんで動きが止まる敵もいる。', cast: '{a}の飛天御剣流！大土竜閃！', anim: 'quake',
+    desc: '刀で大地を打ちわり、大きな岩を飛ばす。敵全体に大ダメージ。転んで動きが止まる敵もいる。', cast: '{a}の飛天御剣流！大土竜閃！', anim: 'quake',
   }),
 };
 

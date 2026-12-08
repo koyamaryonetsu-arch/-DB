@@ -8,9 +8,9 @@
 export const TOKEI6_ABILITIES = {
   // ── 時計ゆうれい ──
   m6z_gh_touch: {
-    name: 'つめたい手', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [128, 148], thr: 99, element: 'ice' }, cast: '{a}のつめたい手が、{t}の体をすりぬけた…！', anim: 'a6z_touch',
-    desc: 'つめたい手で、1人に氷のダメージ。',
+    name: '冷たい手', kind: 'monster', mp: 3, target: 'enemy',
+    effect: { type: 'magic', base: [128, 148], thr: 99, element: 'ice' }, cast: '{a}の冷たい手が、{t}の体をすりぬけた…！', anim: 'a6z_touch',
+    desc: '冷たい手で、1人に氷のダメージ。',
   },
   m6z_gh_wail: {
     name: '時のなげき', kind: 'monster', mp: 6, target: 'enemies',
@@ -19,18 +19,18 @@ export const TOKEI6_ABILITIES = {
   },
   m6z_gh_steal: {
     name: '時をうばう', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'debuff', stat: 'agi', mult: 0.7, chance: 0.6 }, cast: '{a}の顔の時計が、{t}の時を、カチカチとすいとった…！', anim: 'a6z_steal',
-    desc: '時をすいとって、1人の素早さを下げることがある。',
+    effect: { type: 'debuff', stat: 'agi', mult: 0.7, chance: 0.6 }, cast: '{a}の顔の時計が、{t}の時を、カチカチと吸い取った…！', anim: 'a6z_steal',
+    desc: '時を吸い取って、1人の素早さを下げることがある。',
   },
   // ── かねの精 ──
   m6z_bs_chime: {
     name: 'すずの音', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [68, 82], thr: 99, element: 'wind' }, cast: '{a}は、チリン、チリンと、かねをゆらした！\n音の風が、みんなをつつむ！', anim: 'a6z_chime',
+    effect: { type: 'magic', base: [68, 82], thr: 99, element: 'wind' }, cast: '{a}は、チリン、チリンと、かねをゆらした！\n音の風が、みんなを包む！', anim: 'a6z_chime',
     desc: 'かねの音の風で、敵みんなにダメージ。',
   },
   m6z_bs_heal: {
     name: 'やさしいかね', kind: 'monster', mp: 8, target: 'allies',
-    effect: { type: 'heal', base: [160, 190], thr: 99 }, cast: '{a}のかねが、やさしく鳴った…', anim: 'a6z_kind',
+    effect: { type: 'heal', base: [160, 190], thr: 99 }, cast: '{a}のかねが、優しく鳴った…', anim: 'a6z_kind',
     desc: 'やさしいかねの音で、仲間みんなを回復する。',
   },
   m6z_bs_ring: {
@@ -50,7 +50,7 @@ export const TOKEI6_ABILITIES = {
     desc: '針の雨で、敵みんなにダメージ。',
   },
   m6z_ss_haste: {
-    name: 'いそぎの針', kind: 'monster', target: 'self',
+    name: '急ぎの針', kind: 'monster', target: 'self',
     effect: { type: 'buff', stat: 'agi', mult: 1.3 }, cast: '{a}の針が、チクタクチクタク…と、速く回り出した！', anim: 'a6z_haste',
     desc: '針を速く回して、素早さを上げる。',
   },
@@ -62,7 +62,7 @@ export const TOKEI6_ABILITIES = {
   },
   m6z_cg_alarm: {
     name: '大時計のベル', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', base: [92, 108], thr: 99 }, cast: '{a}のむねの文字ばんから、大きなベルの音がひびいた！', anim: 'a6z_alarm',
+    effect: { type: 'magic', base: [92, 108], thr: 99 }, cast: '{a}の胸の文字ばんから、大きなベルの音がひびいた！', anim: 'a6z_alarm',
     desc: '大きなベルの音で、敵みんなにダメージ。',
   },
   m6z_cg_guard: {
@@ -73,8 +73,8 @@ export const TOKEI6_ABILITIES = {
   // ── ぜんまい草 ──
   m6z_zf_whip: {
     name: 'くるくるムチ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.35 }, cast: '{a}のまいた若葉が、びよーんとのびて、{t}をたたいた！', anim: 'a6z_whip',
-    desc: '若葉をのばして、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.35 }, cast: '{a}のまいた若葉が、びよーんと伸びて、{t}をたたいた！', anim: 'a6z_whip',
+    desc: '若葉を伸ばして、1人に大きなダメージ。',
   },
   m6z_zf_spring: {
     name: 'ばねのつる', kind: 'monster', mp: 4, target: 'enemies',
@@ -127,7 +127,7 @@ export const TOKEI6_ABILITIES = {
   },
   m6z_zm_shadow: {
     name: '影の歯車', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', base: [150, 175], thr: 99, element: 'dark' }, cast: '{a}は、影の歯車を、いくつも回して、とばした！', anim: 'a6z_shadow',
+    effect: { type: 'magic', base: [150, 175], thr: 99, element: 'dark' }, cast: '{a}は、影の歯車を、いくつも回して、飛ばした！', anim: 'a6z_shadow',
     desc: '影の歯車で、敵みんなに闇のダメージ。',
   },
   m6z_zm_slow: {
@@ -157,39 +157,39 @@ export const TOKEI6_ABILITIES = {
   m6s_rn_slash: {
     name: 'はやての二段斬り', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 0.72, hits: 2 }, cast: '{a}「はっ…！」\nはやての二段斬り！{t}を2回切りつけた！', anim: 'a6s_slash',
-    desc: 'すばやく2回切りつける。',
+    desc: '素早く2回切りつける。',
   },
   m6s_rn_guard: {
-    name: '剣のかまえ', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、剣をしずかにかまえた…！', anim: 'a6s_guard',
-    desc: '剣をかまえて、守りを上げる。',
+    name: '剣の構え', kind: 'monster', target: 'self',
+    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、剣を静かに構えた…！', anim: 'a6s_guard',
+    desc: '剣を構えて、守りを上げる。',
   },
   m6s_rn_crest: {
     name: '紋章の光の剣', kind: 'monster', mp: 4, target: 'enemy',
     effect: { type: 'phys', mult: 1.6, element: 'light' }, cast: '{a}の手の紋章が、まぶしく光った！\n「いくぞ…！」光の剣が、{t}を切りさく！', anim: 'a6t_crest',
-    desc: '紋章の光をやどした剣で、1人に光の大ダメージ。',
+    desc: '紋章の光を宿した剣で、1人に光の大ダメージ。',
   },
   m6s_rn_charge: {
     name: '光をためる', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm6s_rn_burst' }, cast: '{a}は、剣を高くかかげた…！\n紋章の光が、剣にあつまっていく…！', anim: 'a6s_charge',
+    effect: { type: 'telegraph', next: 'm6s_rn_burst' }, cast: '{a}は、剣を高くかかげた…！\n紋章の光が、剣に集まっていく…！', anim: 'a6s_charge',
     desc: '次の番に「光の大剣」。身を守ろう。',
   },
   m6s_rn_burst: {
     name: '光の大剣', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 2.1, element: 'light' }, cast: '{a}「これが…紋章の勇者の剣だ！」\n光の大剣が、{t}をのみこんだ！', anim: 'a6s_burst',
+    effect: { type: 'phys', mult: 2.1, element: 'light' }, cast: '{a}「これが…紋章の勇者の剣だ！」\n光の大剣が、{t}を飲み込んだ！', anim: 'a6s_burst',
     desc: '光の大剣で、とても大きなダメージ。身を守ると半分になる。',
   },
 };
 
 // ゼンマイが 家来の 技を 使う ときの 名前・セリフ・えんしゅつ（abilities.js が addZenBy で 技に by.zenmai を つける）
 export const ZEN_BY = {
-  m6_sc_fall_charge: { name: '砂時計の呪い', cast: 'ゼンマイのマントから、最後の砂が、さらりと落ちた…！\n大きな砂時計が、ゼンマイのうしろに浮かび上がる…！' },
-  m6_sc_fall: { name: '大砂流', cast: '{a}「サンドクロックの砂よ…のみこめ！」\n砂の大波が、みんなをのみこむ！' },
-  m6_gd_record: { name: '時を覚える', cast: '{a}のむねの歯車が、カチリと止まった…！\n「今の体を…覚えておこう」' },
+  m6_sc_fall_charge: { name: '砂時計の呪い', cast: 'ゼンマイのマントから、最後の砂が、さらりと落ちた…！\n大きな砂時計が、ゼンマイの後ろに浮かび上がる…！' },
+  m6_sc_fall: { name: '大砂流', cast: '{a}「サンドクロックの砂よ…飲み込め！」\n砂の大波が、みんなを飲み込む！' },
+  m6_gd_record: { name: '時を覚える', cast: '{a}の胸の歯車が、カチリと止まった…！\n「今の体を…覚えておこう」' },
   m6_gd_rewind: { name: 'まきもどし', cast: '{a}「ギアドンのぜんまいよ…もどれ！」\n時が、ぎゅるぎゅるとさか回りする！' },
-  m6_pd_stop_charge: { name: 'ふりこが真ん中に', cast: '{a}のうしろの大きなふりこが、真ん中で、ぴたりと止まった…！\nチク…タク…' },
+  m6_pd_stop_charge: { name: 'ふりこが真ん中に', cast: '{a}の後ろの大きなふりこが、真ん中で、ぴたりと止まった…！\nチク…タク…' },
   m6_pd_stop: { name: '時止め', cast: '{a}「ペンデュラのふりこよ…止めよ！」' },
-  m6_pd_big_charge: { name: 'ふりこを振り上げる', cast: '{a}のうしろの大きなふりこが、右のはしで、高くふり上がった…！' },
+  m6_pd_big_charge: { name: 'ふりこを振り上げる', cast: '{a}の後ろの大きなふりこが、右のはしで、高くふり上がった…！' },
   m6_pd_big: { name: '大ふりこ', cast: '{a}の大ふりこ！\n大きなふりこが、みんなをまとめて、なぎはらう！' },
   m6t_cr_bell: { name: '時のかね', cast: '{a}「カリヨンのかねよ…鳴り響け！」\nゴーン…！ゴーン…！', anim: 'a6z_bell' },
 };

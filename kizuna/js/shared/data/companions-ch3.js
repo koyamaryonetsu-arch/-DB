@@ -10,7 +10,7 @@ export const FRIENDS_CH3 = {
     rate: 1 / 14, names: ['ヒョウガ', 'フブキ', 'シロ', 'アイスファング'],
     growth: { hp: 1.05, mp: 0.5, str: 1.2, def: 0.9, agi: 1.3, mag: 0.6, heal: 0.5 },
     learn: [[1, 'm_bite'], [5, 'm_frost_breath'], [10, 'kamaitachi'], [15, 'piorimu'], [20, 'm_blizzard_breath']],
-    note: 'すばやいこおりのオオカミ。氷の息で敵みんなをこごえさせる。',
+    note: '素早いこおりのオオカミ。氷の息で敵みんなをこごえさせる。',
   },
   snowman: {
     rate: 1 / 12, names: ['ゆきだるお', 'スノー', 'まるたろう', 'ポンポン'],
@@ -22,13 +22,13 @@ export const FRIENDS_CH3 = {
     rate: 1 / 18, names: ['イエッティ', 'モフモフ', 'ゴンタ', 'ビッグフット'],
     growth: { hp: 1.35, mp: 0.4, str: 1.35, def: 1.05, agi: 0.8, mag: 0.4, heal: 0.5 },
     learn: [[1, 'm_yeti_punch'], [5, 'm_snow_quake'], [10, 'm_warcry'], [16, 'm_stomp'], [22, 'm_avalanche']],
-    note: '力自慢の雪男。大きなこぶしで、なんでもふきとばす。',
+    note: '力自慢の雪男。大きなこぶしで、なんでも吹き飛ばす。',
   },
   ice_bat: {
     rate: 1 / 12, names: ['ツララ', 'パタパタ', 'ヒヤリ', 'コウモン'],
     growth: { hp: 0.85, mp: 0.6, str: 1.0, def: 0.8, agi: 1.45, mag: 0.7, heal: 0.6 },
     learn: [[1, 'm_icicle_dive'], [5, 'm_drain'], [10, 'piorimu'], [15, 'kamaitachi']],
-    note: 'とてもすばやいコウモリ。つららのように急降下する。',
+    note: 'とても素早いコウモリ。つららのように急降下する。',
   },
   snow_wisp: {
     rate: 1 / 14, names: ['ゆきんこ', 'ミノ', 'ふわり', 'ハツユキ'],
@@ -53,7 +53,7 @@ export const FRIENDS_CH3 = {
     rate: 1 / 16, names: ['セイウッチ', 'キバオ', 'ドスコイ', 'ワルラ'],
     growth: { hp: 1.3, mp: 0.6, str: 1.25, def: 1.0, agi: 0.7, mag: 0.7, heal: 0.7 },
     learn: [[1, 'm_tusk'], [5, 'm_tidal'], [10, 'm_harden'], [16, 'm_snow_quake']],
-    note: '長いキバのセイウチ。大波をおこすこともできる。',
+    note: '長いキバのセイウチ。大波を起こすこともできる。',
   },
   mole_miner: {
     rate: 1 / 12, names: ['モグタ', 'ホリー', 'ツルハ', 'ドリル'],
@@ -89,19 +89,19 @@ export const FRIENDS_CH3 = {
     rate: 1 / 16, names: ['ブレイズ', 'ホムラ', 'ヒバナ', 'ケルベ'],
     growth: { hp: 1.05, mp: 0.6, str: 1.25, def: 0.9, agi: 1.35, mag: 0.8, heal: 0.5 },
     learn: [[1, 'm_bite'], [5, 'm_flame_breath'], [10, 'kamaitachi'], [16, 'm_warcry']],
-    note: '炎の犬。すばやく、炎の息で敵みんなを焼く。',
+    note: '炎の犬。素早く、炎の息で敵みんなを焼く。',
   },
   magma_slime: {
     rate: 1 / 14, names: ['マグプル', 'アツプル', 'トロトロ', 'ベニ'],
     growth: { hp: 1.0, mp: 1.1, str: 0.95, def: 1.1, agi: 0.9, mag: 1.1, heal: 1.2 },
     learn: [[1, 'm_magma_splash'], [4, 'hoimi'], [9, 'behoimi'], [14, 'gira'], [20, 'behomara']],
-    note: 'あついぷるりん。回復の呪文で仲間をささえる。',
+    note: 'あついぷるりん。回復の呪文で仲間を支える。',
   },
   ember_bird: {
     rate: 1 / 14, names: ['ヒバナ', 'ピッピ', 'フェニ', 'あかね'],
     growth: { hp: 0.85, mp: 0.8, str: 1.05, def: 0.8, agi: 1.45, mag: 1.0, heal: 0.8 },
     learn: [[1, 'm_dive'], [5, 'm_spark_wing'], [10, 'piorimu'], [15, 'begirama']],
-    note: '火の粉の小鳥。とてもすばやい。',
+    note: '火の粉の小鳥。とても素早い。',
   },
   obsidian_knight: {
     rate: 1 / 24, names: ['コクヨウ', 'ブラックナイト', 'クロガネ', 'オブシ'],
@@ -126,12 +126,12 @@ export const FRIENDS_CH3 = {
     rate: 1 / 20, names: ['カゲビ', 'ゆらら', 'ムラサキ', 'ヨミビ'],
     growth: { hp: 0.8, mp: 1.3, str: 0.6, def: 0.85, agi: 1.15, mag: 1.4, heal: 0.6 },
     learn: [[1, 'm_shadow_fire'], [5, 'manusa'], [9, 'm_dark_bolt'], [14, 'merami'], [20, 'begirama']],
-    note: 'かげの炎。やみの炎の呪文をあやつる。',
+    note: '影の炎。闇の炎の呪文を操る。',
   },
   frost_drake: {
     rate: 1 / 24, names: ['フロスト', 'ドレイ', 'しらゆき', 'ヒョウリュウ'],
     growth: { hp: 1.25, mp: 0.8, str: 1.25, def: 1.1, agi: 1.0, mag: 0.95, heal: 0.6 },
     learn: [[1, 'm_frost_breath'], [5, 'm_tail_whip'], [10, 'm_dragon_claw'], [16, 'm_blizzard_breath']],
-    note: 'わかい氷の竜。吹雪の息が得意。',
+    note: '若い氷の竜。吹雪の息が得意。',
   },
 };

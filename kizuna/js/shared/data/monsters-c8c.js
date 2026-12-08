@@ -67,7 +67,7 @@ export const MONSTERS_C8C = {
     race: 'dragon', size: 'm', hit: 'bash', region: 6,
     resist: { bolt: 1.3, fire: 1.0, ice: 1.0, wind: 1.0, dark: 1.0, light: 1.0, poison: 0.5, sleep: 0.5, confuse: 0.6 }, drops: { common: ['toku_herb', 10], rare: ['c7i_snow_helm', 80] },
     actions: [{ w: 3, id: 'm8n_tb_throw' }, { w: 2, id: 'm8n_tb_jump', cond: 'notRecent:m8n_tb_jump' }, { w: 1, id: 'm8n_tb_rain', cond: 'notRecent:m8n_tb_rain' }, { w: 1, id: 'attack' }],
-    desc: 'トンカチを、次々になげてくるカメの兄弟。ぴょんぴょんはねながら、こちらの様子を見ている。雷がよく効く。',
+    desc: 'トンカチを、次々に投げてくるカメの兄弟。ぴょんぴょんはねながら、こちらの様子を見ている。雷がよく効く。',
   },
   // ブリキクッパ: せなかの ゼンマイで 走る、大魔王の おもちゃ（マリオの メカクッパが もと）
   buriki_koopa: {
@@ -85,7 +85,7 @@ export const MONSTERS_C8C = {
     race: 'material', size: 'm', flying: true, hit: 'bash', region: 6,
     resist: { blast: 1.35, fire: 0.8, ice: 0.8, bolt: 1.0, wind: 1.0, dark: 1.0, light: 1.0, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['moon_drop', 18], rare: ['c7i_snow_gi', 80] },
     actions: [{ w: 3, id: 'm8n_ds_drop' }, { w: 2, id: 'm8n_ds_quake', cond: 'notRecent:m8n_ds_quake' }, { w: 1, id: 'm8n_ds_glare', cond: 'notRecent:m8n_ds_glare' }, { w: 1, id: 'attack' }],
-    desc: '天井から、ドッシーンとおちてくる石のかたまり。いつも、おこった顔をしている。爆発がよく効く。',
+    desc: '天井から、ドッシーンと落ちてくる石の塊。いつも、おこった顔をしている。爆発がよく効く。',
   },
   // ドデカキラー: ようさいの 大ほうから とんでくる、とても 大きな 黒い たま（マリオの マグナムキラーが もと。キラーの 絵の 色がえ・大きい）。めったに 見ない
   dodeka_killer: {
@@ -93,7 +93,7 @@ export const MONSTERS_C8C = {
     race: 'material', size: 'l', flying: true, hit: 'bash', region: 6, art: 'killer', artScale: 1.45, tint: { hueTo: 230, sat: 0.35, light: 0.8 },
     resist: { bolt: 1.35, fire: 0.9, ice: 1.0, wind: 1.0, dark: 0.8, light: 1.0, poison: 0, sleep: 0, confuse: 0.3 }, drops: { common: ['elf_drink', 30], rare: ['c7i_snow_dagger', 80] },
     actions: [{ w: 3, id: 'm8n_dk_rush' }, { w: 2, id: 'm8n_dk_boom', cond: 'notRecent:m8n_dk_boom' }, { w: 1, id: 'm8n_dk_aim', cond: 'notRecent:m8n_dk_aim' }, { w: 1, id: 'attack' }],
-    desc: '要塞の大砲から、まっすぐとんでくる大きな黒いたま。キラーの何ばいも大きい。めったに姿を見せない。雷がよく効く。',
+    desc: '要塞の大砲から、真っ直ぐとんでくる大きな黒いたま。キラーの何ばいも大きい。めったに姿を見せない。雷がよく効く。',
   },
 
   // ── Step 5 の さいご: マジカメック（中ボス。Lv88。子分 2ひきと いっしょ）──
@@ -117,7 +117,7 @@ export const MONSTERS_C8C = {
     actions: [
       { w: 3, id: 'm8k_shapes' }, { w: 2, id: 'm8k_spark', cond: 'notRecent:m8k_spark' }, { w: 1, id: 'm8k_shrink', cond: 'notRecent:m8k_shrink' }, { w: 1, id: 'attack' },
     ],
-    desc: '大魔王の手下の魔法使い。めがねをかけて、ほうきで空をとぶ。魔法で、子分を大きくしてしまう。',
+    desc: '大魔王の手下の魔法使い。めがねをかけて、ほうきで空を飛ぶ。魔法で、子分を大きくしてしまう。',
   },
 
   // ── Step 6 の さいご: 初代大魔王クッパード（第3幕の さいごの ボス。Lv90。2だん）──
@@ -131,7 +131,7 @@ export const MONSTERS_C8C = {
     drops: { boss: ['c8w_king_charm'], bonus: ['limit_stone'], rare: ['c8w_king_claw', 1] },
     // 水は ふつう（water.js の WATER_OVERRIDE。炎の 魔物の きまりで 水に 弱く ならない ように。しかけは 橋の オノ）
     resist: { ...BOSS_STATUS, fire: 0.5, ice: 1.25, bolt: 1.1, light: 1.1, dark: 0.8, wind: 1.0 },
-    minionsFall: [C8_AXE], fallMsg: 'クッパードがたおれて、橋のオノも、ガラガラとくずれおちた！',
+    minionsFall: [C8_AXE], fallMsg: 'クッパードが倒れて、橋のオノも、ガラガラとくずれおちた！',
     c8c: {
       kind: 'bowser',
       pound: { every: 3, mult: 1.0, ignoreDef: 0.3 },
@@ -154,7 +154,7 @@ export const C8C_HIDDEN = {
     race: 'material', size: 'm', speed: 0.001, hit: 'bash', noBefriend: true, c8axe: true,
     resist: { ...PART_RESIST, fire: 1.0, ice: 1.0, bolt: 1.0, wind: 1.0, light: 1.0, dark: 1.0 },
     drops: {}, actions: [{ w: 1, id: 'm8b_axe_wait' }],
-    desc: '要塞の大橋をささえる、大きなオノ。ぶきで3回たたくと、橋がおちる。呪文では動かない。',
+    desc: '要塞の大橋を支える、大きなオノ。ぶきで3回たたくと、橋が落ちる。呪文では動かない。',
   },
 };
 

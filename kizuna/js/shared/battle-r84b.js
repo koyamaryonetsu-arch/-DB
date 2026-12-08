@@ -30,15 +30,15 @@
 //   r84bTaunt（敵の 行動が きまった あと）
 // ai.js から よぶ: r84bPlan（オートの 動き）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=2c05a166649e';
-import { R84B_FORM_ATB } from './data/abilities-r84b.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
+import { JOBS } from './data/jobs.js?v=b4a0d7e779b4';
+import { R84B_FORM_ATB } from './data/abilities-r84b.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
 
 export const R84B_LINE = ['musabetsu_student', 'ranma', 'hiryu_master'];
 // すがたの 表（ならびは メニューの じゅん）
 export const FORMS = {
-  mizu: { name: '水のすがた', mark: '水', pour: '水をかぶる', color: '#5ab8ff', desc: '素早くなり、物理の攻撃をよけやすい' },
-  oyu: { name: 'お湯のすがた', mark: '湯', pour: 'お湯をかぶる', color: '#ff8a5a', desc: '物理の攻撃が強くなり、受けるダメージがへる' },
+  mizu: { name: '水の姿', mark: '水', pour: '水をかぶる', color: '#5ab8ff', desc: '素早くなり、物理の攻撃をよけやすい' },
+  oyu: { name: 'お湯の姿', mark: '湯', pour: 'お湯をかぶる', color: '#ff8a5a', desc: '物理の攻撃が強くなり、受けるダメージがへる' },
 };
 export const FORM_ORDER = ['mizu', 'oyu'];
 // 段ごとの 上がる 量（[基本職, 上級職, 超級職, 伝説]）・ほかの 職業に 転職した あと
@@ -128,12 +128,12 @@ export function r84bPhys(b, c, a, cmd, ev, powMult, targets) {
     const [hits, mult] = MIDARE[f];
     rest.hits = hits;
     rest.mult = mult * (kokoro(c) ? 1 + formPct(c) * 0.5 : 1);
-    ev.lines.push(f === 'mizu' ? '水のすがたで、目にもとまらぬ8回の乱れ打ち！' : f === 'oyu' ? 'お湯のすがたで、ずしんと重い一撃！' : '4回の乱れ打ち！');
+    ev.lines.push(f === 'mizu' ? '水の姿で、目にも止まらぬ8回の乱れ打ち！' : f === 'oyu' ? 'お湯の姿で、ずしんと重い一撃！' : '4回の乱れ打ち！');
   } else if (r84b === 'te') {
     if (isMizu(c)) {
       const add = Math.max(1, Math.round((rest.hits || 1) * 0.2));
       rest.hits = (rest.hits || 1) + add;
-      ev.lines.push(`水のすがたで、手数が${add}回ふえた！`);
+      ev.lines.push(`水の姿で、手数が${add}回増えた！`);
     }
   } else if (r84b === 'jishin') {
     const r = c.maxHp > 0 ? Math.max(0, c.hp) / c.maxHp : 1;
@@ -195,7 +195,7 @@ export function r84bEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
     }
     case 'r84bKokoro': {
       c.r84bKokoro = { left: eff.left || 3 };
-      ev.lines.push(`${c.name}の心が、しずかな水のようになった！`, '（水のすがたとお湯のすがたの、両方のよい所を持つ）');
+      ev.lines.push(`${c.name}の心が、静かな水のようになった！`, '（水の姿とお湯の姿の、両方のよい所を持つ）');
       ev.upd.push(c);
       return true;
     }
@@ -271,8 +271,8 @@ export function r84bTurnStart(b, c, ev) {
     const wx = b.weather?.kind || null;
     if (wx !== c.r84bWx) {
       c.r84bWx = wx;
-      if (wx === 'rain') setForm(c, 'mizu', ev, `${c.name}は、雨にぬれて、水のすがたになった！`);
-      else if (wx === 'sun') setForm(c, 'oyu', ev, `${c.name}は、お日様にあたためられて、お湯のすがたになった！`);
+      if (wx === 'rain') setForm(c, 'mizu', ev, `${c.name}は、雨にぬれて、水の姿になった！`);
+      else if (wx === 'sun') setForm(c, 'oyu', ev, `${c.name}は、お日様に温められて、お湯の姿になった！`);
     }
   }
 }
@@ -287,7 +287,7 @@ function swing(b, c, st, ev) {
   }
   const foes = b.sideOf(c, false).filter((x) => x.alive);
   if (!foes.length) return;
-  ev.lines.push(`${c.name}は、かまえをといて、風の一ふり！`);
+  ev.lines.push(`${c.name}は、構えをといて、風の一ふり！`);
   for (const t of foes) b.physHit(c, t, { mult: st.swing || 0.6, acc: 1.5 }, ev, 'wind', st.pow || 1);
   ev.r84bSwing = c.id;
 }
@@ -300,8 +300,8 @@ export function r84bDamage(b, c, t, dmg, info, ev) {
   if (c.r84bIkari) d *= c.r84bIkari.atk || 1;
   if (isOyu(t)) d *= 1 - formPct(t) * GUARD_RATE;
   if (formPct(t) > 0 && t.alive) {
-    if (info?.element === 'water') setForm(t, 'mizu', ev, `${t.name}は、水をあびて、水のすがたになった！`);
-    else if (info?.element === 'fire') setForm(t, 'oyu', ev, `${t.name}は、炎であたためられて、お湯のすがたになった！`);
+    if (info?.element === 'water') setForm(t, 'mizu', ev, `${t.name}は、水を浴びて、水の姿になった！`);
+    else if (info?.element === 'fire') setForm(t, 'oyu', ev, `${t.name}は、炎で温められて、お湯の姿になった！`);
   }
   if (t.stance?.kind === 'hiryu' && t.alive) {
     ev.r84bHiryu = ev.r84bHiryu || [];

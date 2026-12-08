@@ -26,12 +26,12 @@ export const R85A_ABILITIES = {
   tm_oomori: {
     name: '大もり定食', kana: 'おおもりていしょく', kind: 'skill', job: 'tabi_madoshi', mp: 0, target: 'self', role: 'heal', noAuto: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [70, 86], fixed: true }, { type: 'mpHeal', base: [12, 18] }] },
-    desc: '山盛りの定食を、ものすごい速さでたいらげる。自分のHPとMPが回復する。MPはいらない。', cast: '{a}「おばちゃん、大もり定食！」', anim: 'r85a_food',
+    desc: '山盛りの定食を、ものすごい速さで平らげる。自分のHPとMPが回復する。MPはいらない。', cast: '{a}「おばちゃん、大もり定食！」', anim: 'r85a_food',
   },
   tm_lighting: {
     name: 'ライティング', kana: 'らいてぃんぐ', kind: 'spell', job: 'tabi_madoshi', mp: 5, target: 'enemies', role: 'sup',
     effect: { type: 'status', status: 'blind', chance: 0.45, turns: [2, 3] },
-    desc: 'まぶしい光の玉をうかべる。敵全体が、ときどき目潰しになる。', cast: '{a}「ライティング！」', anim: 'r85a_light',
+    desc: 'まぶしい光の玉をうかべる。敵全体が、時々目潰しになる。', cast: '{a}「ライティング！」', anim: 'r85a_light',
   },
   tm_digbolt: {
     name: 'ディグ・ボルト', kana: 'でぃぐぼると', kind: 'spell', job: 'tabi_madoshi', mp: 7, target: 'enemy',
@@ -41,7 +41,7 @@ export const R85A_ABILITIES = {
   tm_touzoku: {
     name: '盗賊たいじ', kana: 'とうぞくたいじ', kind: 'spell', job: 'tabi_madoshi', mp: 10, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [34, 42], thr: 45, r85aGold: 0.5 },
-    desc: 'わるい盗賊をこらしめる、いつもの呪文。敵全体に炎のダメージ。当てた敵の持っているお金を、少しいただく。', cast: '{a}「わるい子には、おしおきよ！」', anim: 'r85a_touzoku',
+    desc: '悪い盗賊をこらしめる、いつもの呪文。敵全体に炎のダメージ。当てた敵の持っているお金を、少しいただく。', cast: '{a}「悪い子には、おしおきよ！」', anim: 'r85a_touzoku',
     masc: { cast: '{a}「わるいやつには、おしおきだ！」' },
   },
   tabi_madoshi_sig: {
@@ -59,7 +59,7 @@ export const R85A_ABILITIES = {
   ln_tonaeru: {
     name: 'となえる', kana: 'となえる', kind: 'skill', spellLike: true, job: 'lina', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'r85aChant' },
-    desc: 'じっくり呪文をとなえる。自分は「となえている」になり、ドラグ・スレイブなどの、一番強い呪文がうてる。ふつうの呪文をうつと、その呪文が強くなる。3回動くと消える。', cast: '{a}は、しずかに呪文をとなえ始めた…', anim: 'r85a_chant',
+    desc: 'じっくり呪文を唱える。自分は「となえている」になり、ドラグ・スレイブなどの、一番強い呪文がうてる。普通の呪文をうつと、その呪文が強くなる。3回動くと消える。', cast: '{a}は、静かに呪文を唱え始めた…', anim: 'r85a_chant',
   },
   ln_blam: {
     name: 'ブラム・ブレイザー', kana: 'ぶらむぶれいざー', kind: 'spell', job: 'lina', mp: 12, target: 'group',
@@ -69,24 +69,24 @@ export const R85A_ABILITIES = {
   ln_raywing: {
     name: 'レイ・ウイング', kana: 'れいういんぐ', kind: 'skill', job: 'lina', mp: 8, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'agi', mult: 1.3, dur: 40 }, { type: 'buff', stat: 'eva', add: 0.15, dur: 30 }] },
-    desc: '風のからをまとって、空をとぶ。自分の素早さが上がり、よけやすくなる。', cast: '{a}「レイ・ウイング！」ふわりと浮かび上がった！', anim: 'r85a_wing',
+    desc: '風のからをまとって、空を飛ぶ。自分の素早さが上がり、よけやすくなる。', cast: '{a}「レイ・ウイング！」ふわりと浮かび上がった！', anim: 'r85a_wing',
   },
   ln_recovery: {
     name: 'リカバリィ', kana: 'りかばりぃ', kind: 'spell', job: 'lina', mp: 10, target: 'ally', role: 'heal',
     effect: { type: 'heal', base: [110, 132], thr: 60 },
-    desc: '体の力を引き出して、キズをなおす。仲間1人のHPを回復する。', cast: '{a}「リカバリィ！」', anim: 'heal1',
+    desc: '体の力を引き出して、キズを治す。仲間1人のHPを回復する。', cast: '{a}「リカバリィ！」', anim: 'heal1',
   },
   lina_sig: {
     name: 'ドラグ・スレイブ', kana: 'どらぐすれいぶ', kind: 'spell', job: 'lina', mp: 36, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [284, 316], thr: 80, r85aBig: true },
-    desc: '先に「となえる」と使える、いちばん強い呪文。赤い大ばくはつで、敵全体に特大のダメージ。うつと、となえた力は消える。', cast: '{a}「たそがれよりも暗きもの…ドラグ・スレイブ！」', anim: 'lina_sig',
+    desc: '先に「となえる」と使える、一番強い呪文。赤い大爆発で、敵全体に特大のダメージ。うつと、唱えた力は消える。', cast: '{a}「たそがれよりも暗きもの…ドラグ・スレイブ！」', anim: 'lina_sig',
   },
 
   // ───────────── ドラまた（伝説） ─────────────
   dr_zelas: {
     name: 'ゼラス・ブリッド', kana: 'ぜらすぶりっど', kind: 'spell', job: 'doramata', mp: 14, target: 'enemy',
     effect: { type: 'magic', base: [176, 202], thr: 85 },
-    desc: 'どこまでも追いかける光の線を放つ。敵1体にダメージ。属性がないので、どんな敵にもかならず当たる。', cast: '{a}「ゼラス・ブリッド！」', anim: 'r85a_zelas',
+    desc: 'どこまでも追いかける光の線を放つ。敵1体にダメージ。属性がないので、どんな敵にも必ず当たる。', cast: '{a}「ゼラス・ブリッド！」', anim: 'r85a_zelas',
   },
   dr_zoufuku: {
     name: 'ぞうふくの石', kana: 'ぞうふくのいし', kind: 'skill', job: 'doramata', mp: 8, target: 'self', role: 'sup',
@@ -96,7 +96,7 @@ export const R85A_ABILITIES = {
   dr_ragna: {
     name: 'ラグナ・ブレード', kana: 'らぐなぶれーど', kind: 'spell', job: 'doramata', mp: 32, target: 'enemy',
     effect: { type: 'magic', element: 'dark', base: [430, 490], thr: 90, r85aBig: true, r85aPierce: true },
-    desc: '先に「となえる」と使える、闇のやいば。敵1体に、闇の特大のダメージ。敵の守りをむしする。うつと、となえた力は消える。', cast: '{a}「やみよりもなお暗きもの…ラグナ・ブレード！」', anim: 'r85a_ragna',
+    desc: '先に「となえる」と使える、闇のやいば。敵1体に、闇の特大のダメージ。敵の守りをむしする。うつと、唱えた力は消える。', cast: '{a}「やみよりもなお暗きもの…ラグナ・ブレード！」', anim: 'r85a_ragna',
   },
   dr_tokumori: {
     name: '特もり定食', kana: 'とくもりていしょく', kind: 'skill', job: 'doramata', mp: 4, target: 'allies', role: 'heal', noAuto: true,
@@ -107,12 +107,12 @@ export const R85A_ABILITIES = {
   dr_matagu: {
     name: 'ドラゴンもまたいで通る', kana: 'どらごんもまたいでとおる', kind: 'skill', job: 'doramata', mp: 12, target: 'enemies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'debuff', stat: 'atk', mult: 0.8, dur: 40, chance: 0.75 }, { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、こわがって手が止まった！', failMsg: '{t}は、ぐっとこらえた！' }] },
-    desc: '「名前を知ってる？」と、にっこり。敵全体がこわがって、攻撃力が下がり、ときどき番がおくれる。', cast: '{a}「あたしの名前、知ってる？」', anim: 'r85a_matagu',
+    desc: '「名前を知ってる？」と、にっこり。敵全体がこわがって、攻撃力が下がり、時々番が遅れる。', cast: '{a}「あたしの名前、知ってる？」', anim: 'r85a_matagu',
     masc: { cast: '{a}「おれの名前、知ってるか？」' },
   },
   doramata_sig: {
     name: 'ギガ・スレイブ', kana: 'ぎがすれいぶ', kind: 'spell', job: 'doramata', mp: 40, target: 'enemies',
     effect: { type: 'magic', base: [1, 1], thr: 90, r85aBig: true, r85aGiga: true },
-    desc: '先に「となえる」と使える、最後の呪文。のこりのMPを全部使う。MPが多いほど強く、敵全体に特大のダメージ。うつと、MPは0になる。', cast: '{a}「やみよりもなお暗く、よるよりもなお深きもの…ギガ・スレイブ！」', anim: 'doramata_sig',
+    desc: '先に「となえる」と使える、最後の呪文。残りのMPを全部使う。MPが多いほど強く、敵全体に特大のダメージ。うつと、MPは0になる。', cast: '{a}「やみよりもなお暗く、よるよりもなお深きもの…ギガ・スレイブ！」', anim: 'doramata_sig',
   },
 };

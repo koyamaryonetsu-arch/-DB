@@ -1,20 +1,20 @@
 // ひみつのダンジョンの マップ（入口の 広間・ふつうの 階・5階ごとの 休み所・宿屋の 階・お店の 階）と、ミドリナ地方の 入口
 // 階の 形は ID（'sd_<階>_<seed>'）だけで きまる（data/secret.js の sdFloorSeed。サーバーと 画面と いっしょに 入った 家族で おなじ）
 // ふつうの 階は テーマごとの 形（第79回。maps/secret-floors.js）で、下り階段を さがす 形
-import { T } from '../tiles.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
-import { buildThemeLayout } from './secret-floors.js?v=2c05a166649e';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=2c05a166649e';
-import { SD_THEME, sdThemeOf, sdSeedMask } from '../data/secret-themes.js?v=2c05a166649e';
+import { T } from '../tiles.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
+import { buildThemeLayout } from './secret-floors.js?v=b4a0d7e779b4';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=b4a0d7e779b4';
+import { SD_THEME, sdThemeOf, sdSeedMask } from '../data/secret-themes.js?v=b4a0d7e779b4';
 import {
   SD_GATE, SD_NAME, SD_OPEN_FLAG, sdFloorOf, sdRunSeedOf, sdFloorSeed, sdLayoutLv, sdBand, sdEnemyLv, sdPower, ensureSdTable,
   isRestFloor, isGuardFloor, sdGuardian, sdSpecialOf,
-} from '../data/secret.js?v=2c05a166649e';
+} from '../data/secret.js?v=b4a0d7e779b4';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // 帰り道の羽を 使おうと した ときの ヒント（第79回: リレミトと みちびきの糸は 入口の 広間へ もどれる）
-const NO_ESCAPE_HINT = '秘密のダンジョンでは、リレミトかみちびきの糸で、入口へもどれる';
+const NO_ESCAPE_HINT = '秘密のダンジョンでは、リレミトか導きの糸で、入口へもどれる';
 
 // ───────────── ミドリナ地方の 入口（ルミナの町の 南門を 出た 東がわ）─────────────
 export const SD_DOOR = { x: 61, y: 60 };

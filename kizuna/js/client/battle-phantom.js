@@ -5,7 +5,7 @@
 //   かげ火が 来た・大炎の 前ぶれ・大炎（すいこんだ 数）の バナー
 // ・モルガナのまぼろし: 広間の 水かさ（下から 上がる 水と 目もり）。いっぱい・水の衣を はじいて 下がった ときの バナー
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音
-import { whiteCopy } from './render/pixel.js?v=2c05a166649e';
+import { whiteCopy } from './render/pixel.js?v=b4a0d7e779b4';
 
 const STORM = 'phantom_storm';
 const IGNIA = 'phantom_ignia';
@@ -131,14 +131,14 @@ export function phantomPresent(scene, ev, fx, anim, actor) {
     g.audio.sfx('warn');
     scene.banner('！大竜巻の前触れ！身を守れ！', 'danger');
   }
-  if (ev.piCall) scene.banner('！かげ火があらわれた！大炎の前にたおそう', 'danger');
+  if (ev.piCall) scene.banner('！かげ火が現れた！大炎の前に倒そう', 'danger');
   if (fx.type === 'telegraph' && actor?.species === IGNIA) {
     g.audio.sfx('warn');
-    scene.banner('！大炎の前触れ！かげ火をたおして、身を守れ！', 'danger');
+    scene.banner('！大炎の前触れ！かげ火を倒して、身を守れ！', 'danger');
   }
   if (ev.piInferno) {
     scene.shake(500, 5);
-    scene.banner(ev.piInferno.fuel > 0 ? `！かげ火を${ev.piInferno.fuel}体すいこんだ大炎！` : 'かげ火がいない！大炎のいきおいは弱い！', ev.piInferno.fuel > 0 ? 'danger' : 'combo');
+    scene.banner(ev.piInferno.fuel > 0 ? `！かげ火を${ev.piInferno.fuel}体吸い込んだ大炎！` : 'かげ火がいない！大炎の勢いは弱い！', ev.piInferno.fuel > 0 ? 'danger' : 'combo');
   }
   if (ev.pmTide?.down) {
     g.audio.sfx('sparkle');

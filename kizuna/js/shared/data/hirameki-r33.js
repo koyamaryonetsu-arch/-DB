@@ -41,13 +41,13 @@ export const HIRA_R33_ABILITIES = {
         { type: 'atbSet', sub: 35, chance: 0.45, msg: '{t}は、空中に浮かび上がった！', failMsg: '{t}は、地面にしがみついた！' },
       ],
     },
-    desc: '「レヴィオサーじゃない、レヴィオーサ」正しい発音でとなえると、大きな物までうく。敵全体をうかせて落とし、うかんだまま動けなくする。', cast: '{a}「ウィンガーディアム・レヴィオーサ！」', anim: 'void',
+    desc: '「レヴィオサーじゃない、レヴィオーサ」正しい発音で唱えると、大きな物までうく。敵全体をうかせて落とし、うかんだまま動けなくする。', cast: '{a}「ウィンガーディアム・レヴィオーサ！」', anim: 'void',
   }),
   // ハリーポッター: ぼうしから 出てくる 剣
   hi_gryffindor: sk('harry', {
     name: 'グリフィンドールの剣', kana: 'ぐりふぃんどーるのけん', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.0, ignoreDef: 0.2 },
-    desc: 'ピンチの時、古いぼうしの中から、本当の勇気を持つ者に剣があらわれる。敵1体に大きなダメージ。守りの固い敵にも効く。', cast: '{a}がぼうしに手を入れると…光る剣が出てきた！', anim: 'slash_heavy',
+    desc: 'ピンチの時、古いぼうしの中から、本当の勇気を持つ者に剣が現れる。敵1体に大きなダメージ。守りの固い敵にも効く。', cast: '{a}がぼうしに手を入れると…光る剣が出てきた！', anim: 'slash_heavy',
   }),
   // 3年B組の担任: 卒業式と、夕日の 校庭
   hi_sotsugyou: sk('homeroom_3b', {
@@ -64,7 +64,7 @@ export const HIRA_R33_ABILITIES = {
   hi_honoo_uzu: sk('state_alchemist', {
     name: '炎の大うず', kana: 'ほのおのおおうず', mp: 12, target: 'enemies',
     effect: { type: 'magic', element: 'fire', base: [52, 64], thr: 55 },
-    desc: '指をつづけて鳴らして、炎の大きなうずを作る。敵全体に炎のダメージ。', cast: '{a}は、指をつづけて鳴らした！パチン、パチン、パチン！', anim: 'fire_tornado',
+    desc: '指を続けて鳴らして、炎の大きなうずを作る。敵全体に炎のダメージ。', cast: '{a}は、指を続けて鳴らした！パチン、パチン、パチン！', anim: 'fire_tornado',
   }),
   // はがねのれん金術師: 両手を 合わせる だけの れん成
   hi_ryoute: sk('fullmetal', {
@@ -82,8 +82,8 @@ export const HIRA_R33_ABILITIES = {
         { type: 'status', status: 'paralyze', chance: 0.2, turns: [1, 2] },
       ],
     },
-    desc: 'きらめく水の大波で、敵全体をつつむ。敵全体に氷のダメージ。凍りついて動けなくなる敵もいる。', cast: '{a}「シャイン・アクア・イリュージョン！」', anim: 'ice2',
-    masc: { name: '氷のバラ吹雪', kana: 'こおりのばらふぶき', cast: '{a}「氷のバラよ、まいあがれ！」', desc: '凍りついた白いバラを、あたり一面にまきちらす。敵全体に氷のダメージ。凍りついて動けなくなる敵もいる。' },
+    desc: 'きらめく水の大波で、敵全体を包む。敵全体に氷のダメージ。凍りついて動けなくなる敵もいる。', cast: '{a}「シャイン・アクア・イリュージョン！」', anim: 'ice2',
+    masc: { name: '氷のバラ吹雪', kana: 'こおりのばらふぶき', cast: '{a}「氷のバラよ、まいあがれ！」', desc: '凍りついた白いバラを、辺り一面にまきちらす。敵全体に氷のダメージ。凍りついて動けなくなる敵もいる。' },
   }),
   // セーラームーン: ハートの つえの 必殺技
   hi_spiral: sk('sailor_moon', {

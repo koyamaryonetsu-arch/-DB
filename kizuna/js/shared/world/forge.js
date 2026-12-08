@@ -1,15 +1,15 @@
 // ふしぎなかじ屋（作る・きたえる）の そうさ
-import { ITEMS } from '../data/items.js?v=2c05a166649e';
-import { FORGES } from '../data/facilities.js?v=2c05a166649e';
-import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=2c05a166649e';
-import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=2c05a166649e';
-import { partyOf } from './party.js?v=2c05a166649e';
-import { BAG_STACK } from './bank.js?v=2c05a166649e';
-import { forgePotGift } from './alchemy.js?v=2c05a166649e';
-import { salvageOf, salvageBlock } from '../data/salvage.js?v=2c05a166649e';
-import { LB_MAX } from '../data/items-forge.js?v=2c05a166649e';
+import { ITEMS } from '../data/items.js?v=b4a0d7e779b4';
+import { FORGES } from '../data/facilities.js?v=b4a0d7e779b4';
+import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=b4a0d7e779b4';
+import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=b4a0d7e779b4';
+import { partyOf } from './party.js?v=b4a0d7e779b4';
+import { BAG_STACK } from './bank.js?v=b4a0d7e779b4';
+import { forgePotGift } from './alchemy.js?v=b4a0d7e779b4';
+import { salvageOf, salvageBlock } from '../data/salvage.js?v=b4a0d7e779b4';
+import { LB_MAX } from '../data/items-forge.js?v=b4a0d7e779b4';
 // 第88回: 生まれ変わりの 条件（shared/gear-r88.js）
-import { rebirthNeedLack } from '../gear-r88.js?v=2c05a166649e';
+import { rebirthNeedLack } from '../gear-r88.js?v=b4a0d7e779b4';
 
 export function forgeInfo(world, s, place) {
   const f = FORGES[place] || FORGES.town;
@@ -94,7 +94,7 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
       // 生まれ変わり（かくし要素）
       if (cost.reborn) return reply(true, `カン！カン！カン！\n…なんと！\n${ITEMS[msg.id].name}は、${ITEMS[cost.to].name}に生まれ変わった！`, { upgraded: cost.to, who: msg.who || null, reborn: true, from: msg.id });
       // 第65回: 限界とっぱ
-      if (cost.limit) return reply(true, `カン！カン！…キィィン！\n${ITEMS[msg.id].name}は、限界をこえて\n${ITEMS[cost.to].name}になった！${cost.lb === 1 ? '\n（錬金の効果を2つつけられるようになった）' : ''}`, { upgraded: cost.to, who: msg.who || null, limit: cost.lb });
+      if (cost.limit) return reply(true, `カン！カン！…キィィン！\n${ITEMS[msg.id].name}は、限界を越えて\n${ITEMS[cost.to].name}になった！${cost.lb === 1 ? '\n（錬金の効果を2つつけられるようになった）' : ''}`, { upgraded: cost.to, who: msg.who || null, limit: cost.lb });
       return reply(true, `カン！カン！カン！\n${ITEMS[msg.id].name}は、${ITEMS[cost.to].name}になった！`, { upgraded: cost.to, who: msg.who || null });
     }
     // 第64回 ⑥b: 分解（ふくろの 装備 1つ → 素材。data/salvage.js）

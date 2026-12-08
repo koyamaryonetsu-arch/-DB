@@ -4,7 +4,7 @@
 //   ・r83aMarks … 仲間の まどの 小さな 札（作戦「攻め25%」・先読み・旗）と 敵の 足もとの 札（強化ふうじ「ふうじ3」）。battle-buffs.js の unitMarks
 //     家族 みんなの 画面に 出る（pub の r83aPlan・r83aSeal・r83aSaki・r83aHata）
 // css/style.css は ほかの 人も かえるので、CSS は ここで 入れる（battle-buffs.js と おなじ やりかた）
-import { SAKUSEN, sakusenSet, sakusenPct } from '../shared/battle-r83a.js?v=2c05a166649e';
+import { SAKUSEN, sakusenSet, sakusenPct } from '../shared/battle-r83a.js?v=b4a0d7e779b4';
 
 const CSS = `
 .b-mem .sts .bm.sk { color: var(--sk, #ff8a5a); background: rgba(20, 20, 40, 0.55); font-weight: bold; }
@@ -50,6 +50,6 @@ export function sakusenMenu(view, a, id, back) {
   const start = Math.max(0, set.indexOf(cur));
   view.showMenu(items, (it) => view.send({ type: 'ability', id, sakusen: it.value }), back, 'どの作戦にする？', (it) => {
     if (!it) return;
-    view.info(`${SAKUSEN[it.value].name}：${SAKUSEN[it.value].desc}（${pct}%）。自分がたおれるか、作戦をかえるまで、ずっと効く。`);
+    view.info(`${SAKUSEN[it.value].name}：${SAKUSEN[it.value].desc}（${pct}%）。自分が倒れるか、作戦を変えるまで、ずっと効く。`);
   }, start);
 }

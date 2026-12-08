@@ -48,8 +48,8 @@ export const C10C_ABILITIES = {
     desc: 'あしをからめて、1人にダメージ。毒になることがある。',
   },
   m10c_jl_stone: {
-    name: 'うき石おとし', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、かかえていた小石を、ぱっとはなした！', anim: 'c10c_stone',
+    name: 'うき石落とし', kind: 'monster', mp: 3, target: 'enemies',
+    effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、かかえていた小石を、ぱっと放した！', anim: 'c10c_stone',
     desc: '小石を落として、敵みんなにダメージ。',
   },
   m10c_jl_glow: {
@@ -66,7 +66,7 @@ export const C10C_ABILITIES = {
   m10c_cr_throw: {
     name: '星くずなげ', kind: 'monster', mp: 3, target: 'enemies',
     effect: { type: 'magic', base: [104, 118], thr: 99, element: 'light' }, cast: '{a}が、はこの中の星くずを、ぱらぱらなげた！', anim: 'c10c_throw',
-    desc: '星くずをなげて、敵みんなに光のダメージ。',
+    desc: '星くずを投げて、敵みんなに光のダメージ。',
   },
   m10c_cr_rest: {
     name: 'ひとやすみ', kind: 'monster', mp: 3, target: 'self',
@@ -88,7 +88,7 @@ export const C10C_ABILITIES = {
   // ── みはりランタン ──
   m10c_lp_beam: {
     name: 'みはりのひかり', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [176, 192], thr: 99, element: 'light' }, cast: '{a}の目が、ぎらりと光って、{t}をてらした！', anim: 'c10c_beam',
+    effect: { type: 'magic', base: [176, 192], thr: 99, element: 'light' }, cast: '{a}の目が、ぎらりと光って、{t}を照らした！', anim: 'c10c_beam',
     desc: '光をあてて、1人に光の大きなダメージ。',
   },
   m10c_lp_alarm: {
@@ -114,8 +114,8 @@ export const C10C_ABILITIES = {
   },
   m10c_hw_guard: {
     name: 'はにわのかまえ', kind: 'monster', mp: 3, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、やりをかまえて、じっと立った！', anim: 'c10c_guard',
-    desc: 'かまえて、守りを上げる。',
+    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、やりを構えて、じっと立った！', anim: 'c10c_guard',
+    desc: '構えて、守りを上げる。',
   },
 
   // ── 空の 中ボス: たいさムスカリ ──
@@ -148,13 +148,13 @@ export const C10C_ABILITIES = {
   // ── 幕の ボス: アルゴル ──
   m10y_shard: {
     name: '星くずのつぶて', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [860, 920], thr: 99, element: 'dark' }, cast: '{a}が手をふると、くらい星くずが、ざあっとふりそそいだ！', anim: 'c10y_shard',
+    effect: { type: 'magic', base: [860, 920], thr: 99, element: 'dark' }, cast: '{a}が手をふると、くらい星くずが、ざあっと降り注いだ！', anim: 'c10y_shard',
     desc: 'くらい星くずで、敵みんなに闇のダメージ。',
   },
   m10y_cold: {
-    name: 'つめたい光', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'magic', base: [1240, 1320], thr: 99, element: 'dark' }, cast: '{a}の手から、つめたい光が、{t}にのびた！', anim: 'c10y_cold',
-    desc: 'つめたい光で、1人に闇の大きなダメージ。',
+    name: '冷たい光', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'magic', base: [1240, 1320], thr: 99, element: 'dark' }, cast: '{a}の手から、冷たい光が、{t}に伸びた！', anim: 'c10y_cold',
+    desc: '冷たい光で、1人に闇の大きなダメージ。',
   },
   m10y_mantle: {
     name: 'マントのひとふり', kind: 'monster', mp: 0, target: 'enemy',
@@ -168,24 +168,24 @@ export const C10C_ABILITIES = {
   },
   m10y_veil: {
     name: 'やみのとばり', kind: 'monster', target: 'enemies',
-    effect: { type: 'c10yVeil' }, cast: '{a}が、マントを大きく広げた。あたりが、すうっと暗くなった…', anim: 'c10y_veil',
-    desc: 'あたりを暗くして、敵みんなの攻撃を、半分しか通らなくする。光で消える。',
+    effect: { type: 'c10yVeil' }, cast: '{a}が、マントを大きく広げた。辺りが、すうっと暗くなった…', anim: 'c10y_veil',
+    desc: '辺りを暗くして、敵みんなの攻撃を、半分しか通らなくする。光で消える。',
   },
   m10y_blast: {
     name: '星の音', kind: 'monster', target: 'enemies',
     effect: { type: 'c10yBlast' }, cast: '{a}が、むらさきの音をかざした！むらさきの音が、ごうっとひびいた！', anim: 'c10y_blast',
-    desc: 'うばったむらさきの音で、敵みんなに大ダメージ。防御で、へらせる。',
+    desc: 'うばったむらさきの音で、敵みんなに大ダメージ。防御で、減らせる。',
   },
   m10y_still: {
     name: '音が止まった', kind: 'monster', target: 'self',
-    effect: { type: 'c10yStill' }, cast: '{a}「…なぜ、音が、こたえない。」', anim: 'c10y_still',
+    effect: { type: 'c10yStill' }, cast: '{a}「…なぜ、音が、応えない。」', anim: 'c10y_still',
     desc: 'むらさきの音が止まって、動けない。',
   },
 
   // ── だれでも（たいさの 戦いだけ。その 人の 番を 使う。cmd.choice … 0 左・1 まん中・2 右）──
   [UTSURU]: {
     name: 'うつる', kind: 'skill', mp: 0, target: 'self', noAuto: true,
-    effect: { type: 'c10kMove' }, cast: '{a}は、となりのうき石へ、ぴょんととびうつった！', anim: 'c10c_move',
-    desc: 'べつのうき石へ、とびうつる。光っていない石にいれば、雷は当たらない。',
+    effect: { type: 'c10kMove' }, cast: '{a}は、となりのうき石へ、ぴょんと飛びうつった！', anim: 'c10c_move',
+    desc: 'べつのうき石へ、飛びうつる。光っていない石にいれば、雷は当たらない。',
   },
 };

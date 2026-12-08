@@ -19,9 +19,9 @@
 // battle.js から よぶ: r82aTurnStart（executeNext の 行動の はじめ）・youkaiAuto（onReady）・youkaiCmd（行動を きめる 前）・
 //   r82aEffect（applyAbility の こうか）・r82aPhysMult（calcPhys）・r82aDamage（damage）・r82aResolve（行動の あと）・r82aPub（pub）
 // ai.js から よぶ: r82aPlan（オートの 動き）
-import { JOBS } from './data/jobs.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { mpCost } from './stats.js?v=2c05a166649e';
+import { JOBS } from './data/jobs.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { mpCost } from './stats.js?v=b4a0d7e779b4';
 
 export const YOUKAI_AT = 0.3;
 export const YOUKAI_OFF = 0.5;
@@ -60,7 +60,7 @@ function powerDown(c) {
 function enterYoukai(c, ev) {
   c.youkai = true;
   powerUp(c, youkaiRate(c) || 1.3);
-  ev.lines.push(`${c.name}の目が赤く光った！妖怪の血があばれだした！`);
+  ev.lines.push(`${c.name}の目が赤く光った！妖怪の血が暴れだした！`);
   ev.lines.push(`（${c.name}は、妖怪化して命令が聞こえない！）`);
   ev.youkaiOn = c.id;
   ev.upd.push(c);
@@ -69,7 +69,7 @@ export function exitYoukai(c, ev, line) {
   if (!c.youkai) return false;
   c.youkai = false;
   powerDown(c);
-  ev.lines.push(line || `${c.name}は、もとのすがたにもどった。`);
+  ev.lines.push(line || `${c.name}は、もとの姿にもどった。`);
   ev.youkaiOff = c.id;
   ev.upd.push(c);
   return true;
@@ -99,7 +99,7 @@ export function r82aTurnStart(b, c, ev) {
   if (!c.alive) return;
   // HP が 半分より 上に もどった（刀に もちかえる ことは 戦いの 中では ないが、念の ため）
   if (c.youkai && (c.hp > c.maxHp * YOUKAI_OFF || !clawHand(c))) {
-    exitYoukai(c, ev, `${c.name}の妖怪の血が、しずまった。もとのすがたにもどった。`);
+    exitYoukai(c, ev, `${c.name}の妖怪の血が、静まった。もとの姿にもどった。`);
     c.youkaiCalm = Math.max(c.youkaiCalm || 0, 1);
   }
   if (youkaiReady(c)) enterYoukai(c, ev);
@@ -109,7 +109,7 @@ export function r82aTurnStart(b, c, ev) {
 function swing(b, c, st, ev) {
   const foes = b.sideOf(c, false).filter((x) => x.alive);
   if (!foes.length) return;
-  ev.lines.push(`${c.name}は、かまえをといて、風の一ふり！`);
+  ev.lines.push(`${c.name}は、構えをといて、風の一ふり！`);
   for (const t of foes) b.physHit(c, t, { mult: st.swing || 0.8 }, ev, 'wind', st.pow || 1);
   ev.bakuryuSwing = c.id;
 }
@@ -121,7 +121,7 @@ export function youkaiCmd(b, c, cmd, ev) {
   const foes = b.aliveEnemies().filter((f) => !f.burrow);
   if (!foes.length) return { type: 'defend' };
   const t = b.rng.pick(foes);
-  ev.lines.push(`${c.name}は、妖怪の血のままにあばれている！`);
+  ev.lines.push(`${c.name}は、妖怪の血のままに暴れている！`);
   ev.youkaiAct = c.id;
   // つめの 技（MP が たりる 物）を ときどき。いちばん 強い 物
   const claws = (c.abilities || []).filter((id) => {
@@ -165,7 +165,7 @@ export function r82aEffect(b, c, a, eff, ev, targets, powMult = 1) {
       return true;
     }
     case 'daiyoukai': {
-      exitYoukai(c, ev, `${c.name}は、あばれる血を、自分の心でおさえこんだ！`);
+      exitYoukai(c, ev, `${c.name}は、暴れる血を、自分の心でおさえこんだ！`);
       // 倍は 技の mult（せいぎょ して いる ぶん、あばれる ようかい化より 少し ひかえめ。ない 時は passive.youkai）
       if (!c.youkaiCtl) powerUp(c, eff.mult || youkaiRate(c) || 1.6);
       c.youkaiCtl = { left: eff.turns || 3 };
@@ -259,7 +259,7 @@ export function r82aResolve(b, ev) {
     const foes = b.sideOf(t, false).filter((x) => x.alive);
     ev.upd.push(t);
     if (!foes.length) continue;
-    ev.lines.push(`${t.name}の${st.name}！受け止めた力を風にまきこんで、跳ね返した！`);
+    ev.lines.push(`${t.name}の${st.name}！受け止めた力を風に巻き込んで、跳ね返した！`);
     const ret = { by: t.id, targets: foes.map((f) => f.id) };
     for (const f of foes) {
       const d = bakuryuDamage(b, t, f, amount * (st.ret ?? 1) * b.rng.float(0.95, 1.05), st);

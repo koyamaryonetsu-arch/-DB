@@ -62,7 +62,7 @@ export const C11B_BATTLE = { keeper: 'c11b_keeper', oboro: 'c11b_oboro' };
 export const C11B_MON_PREFIX = 'c11b_';
 export const C11B_BOSS_MON = { keeper: 'c11b_keeper', oboro: 'c11b_oboro', tennin: 'c11b_tennin' };
 // 名前（台本・目標・ヒントは ここを 読む）
-export const C11B_OBORO_NAME = '月のむかえオボロ'; // 幕の ボス（18-4。メインが 決めた）
+export const C11B_OBORO_NAME = '月の迎えオボロ'; // 幕の ボス（18-4。メインが 決めた）
 export const C11B_OBORO_SHORT = 'オボロ';
 export const C11B_KEEPER_NAME = 'ランプの番人カンテラ'; // 中ボス（B班が 決めた）
 // 魔物の 表（B班。data/encounters-c11b.js）。表が ない 間は 魔物が 出ない（'safe:wait'）

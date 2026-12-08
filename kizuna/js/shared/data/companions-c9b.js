@@ -26,7 +26,7 @@ export const FRIENDS_C9B = {
     growth: { hp: 0.95, mp: 0.6, str: 1.25, def: 0.9, agi: 1.45, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm9u_bt_fang'], [9, 'baikiruto'], [14, 'm9u_bt_dive'], [20, 'm9u_bt_wave']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '大地の下のコウモリ。仲間になると、さかさまにぶら下がって、ぐっすりねむる。',
+    note: '大地の下のコウモリ。仲間になると、逆さまにぶら下がって、ぐっすりねむる。',
   },
   c9b_mimizu: {
     rate: 1 / 24, mix: ['dragon'], names: ['ニョロン', 'クラミミ', 'ナガナガ', 'モグモグ'],
@@ -40,7 +40,7 @@ export const FRIENDS_C9B = {
     growth: { hp: 1.1, mp: 0.5, str: 1.35, def: 1.15, agi: 1.0, mag: 0.4, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm9u_ms_poke'], [9, 'baikiruto'], [14, 'm9u_ms_ehhen'], [20, 'm9u_ms_line']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'もぐらの兵隊。仲間になると、だれもいないのに、ときどき「えっへん」といばっている。',
+    note: 'もぐらの兵隊。仲間になると、だれもいないのに、時々「えっへん」といばっている。',
   },
   c9b_mole_pot: {
     rate: 1 / 16, mix: ['plant'], names: ['ナベスケ', 'オタマ', 'モグナベ', 'グツグツ'],

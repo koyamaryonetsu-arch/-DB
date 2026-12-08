@@ -8,16 +8,16 @@
 // ・時の砂時計（world/time-glass.js）: south ⇔ c7_field（timePair）。第6章クリアの あと、トキネの 話を 聞くと 使える（c7_start。map.timeSpot）
 // ・時をこえる手紙（data/sidequests-c7.js）: 千年前で うめる 所と、今の おなじ 座標で 見つける 所（王国の 市場・湖の ほとり・お城の 庭）
 // だいほんは data/story-c7.js
-import { T, TILE_INFO } from '../tiles.js?v=2c05a166649e';
-import { fbm, hash2 } from '../rng.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { parseRows16, wideTiles } from './past.js?v=2c05a166649e';
-import { SOUTH_PLACES, OASIS_CAMP, SOUTH_ARRIVE, PYRAMID, PYRAMID_PLAZA } from './south.js?v=2c05a166649e';
-import { KINGDOM_ROWS } from './c7-kingdom-rows.js?v=2c05a166649e';
+import { T, TILE_INFO } from '../tiles.js?v=b4a0d7e779b4';
+import { fbm, hash2 } from '../rng.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { parseRows16, wideTiles } from './past.js?v=b4a0d7e779b4';
+import { SOUTH_PLACES, OASIS_CAMP, SOUTH_ARRIVE, PYRAMID, PYRAMID_PLAZA } from './south.js?v=b4a0d7e779b4';
+import { KINGDOM_ROWS } from './c7-kingdom-rows.js?v=b4a0d7e779b4';
 import {
   C7, ARRIVE7, C7_FIELD, PRESENT_FIELD, KINGDOM, TEMPLE_WALL, TEMPLE_DOOR, TEMPLE_YARD, GATE_BOSS, LETTER, LETTER_SIDE, c7tMapId,
-} from './c7-flags.js?v=2c05a166649e';
-import { c7tArrive } from './c7-temple.js?v=2c05a166649e';
+} from './c7-flags.js?v=b4a0d7e779b4';
+import { c7tArrive } from './c7-temple.js?v=b4a0d7e779b4';
 
 export const C7_FIELD_NAME = '千年前のコガネ地方';
 const HAM = SOUTH_PLACES.hamil;
@@ -222,7 +222,7 @@ function c7Area(x, y) {
   if (inRect(x, y, { x: KINGDOM.x + 15, y: KINGDOM.y + 31, w: 21, h: 8 })) return '緑の城の庭';
   if (inRect(x, y, { x: KINGDOM.x + 15, y: KINGDOM.y + 22, w: 21, h: 9 })) return '緑の城';
   if (inRect(x, y, KINGDOM)) return KINGDOM.name;
-  if (inRect(x, y, TEMPLE_YARD, 3) || inRect(x, y, TEMPLE_WALL, 2)) return 'みどりの水の神殿';
+  if (inRect(x, y, TEMPLE_YARD, 3) || inRect(x, y, TEMPLE_WALL, 2)) return '緑の水の神殿';
   if (lakeD(x, y) < 1.9) return LAKE7.name;
   if (inRect(x, y, PYRAMID, 4) || inRect(x, y, PYRAMID_PLAZA)) return '王家の森';
   if (y <= 14) return '千年前の北の海辺';
@@ -247,7 +247,7 @@ function buildField(maps) {
     labels: [
       { name: KINGDOM.name, x: KINGDOM.x, y: KINGDOM.y, w: KINGDOM.w, h: KINGDOM.h },
       { name: LAKE7.name, x: LAKE7.x - LAKE7.rx, y: LAKE7.y - LAKE7.ry, w: LAKE7.rx * 2, h: LAKE7.ry * 2 },
-      { name: 'みどりの水の神殿', x: TEMPLE_WALL.x, y: TEMPLE_WALL.y - 2, w: TEMPLE_WALL.w, h: 4 },
+      { name: '緑の水の神殿', x: TEMPLE_WALL.x, y: TEMPLE_WALL.y - 2, w: TEMPLE_WALL.w, h: 4 },
       { name: '王家の森', x: PYRAMID.x, y: PYRAMID.y, w: PYRAMID.w, h: PYRAMID.h },
     ],
     zoneAt: c7Zone, areaName: c7Area,
@@ -273,8 +273,8 @@ function buildField(maps) {
   m.actions.push({ x: C7_POS.font.x, y: C7_POS.font.y, script: 'c7_font' }, { x: C7_POS.font.x + 1, y: C7_POS.font.y, script: 'c7_font' });
   for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 3; dx++) m.actions.push({ ...K(24 + dx, 17 + dy), script: 'c7_fountain' });
   // かんばん・お店の かんばん
-  m.signs.push({ x: KINGDOM.x + 27, y: KINGDOM.y - 2, text: '石の柱に、水の模様がきざまれている。\n「緑の王国　水と森にまもられた国」' });
-  m.signs.push({ x: TEMPLE_YARD.x + 1, y: TEMPLE_YARD.y + TEMPLE_YARD.h - 1, text: '古い石の札だ。\n「みどりの水の神殿　水の守り星を、まつる所」' });
+  m.signs.push({ x: KINGDOM.x + 27, y: KINGDOM.y - 2, text: '石の柱に、水の模様が刻まれている。\n「緑の王国　水と森に守られた国」' });
+  m.signs.push({ x: TEMPLE_YARD.x + 1, y: TEMPLE_YARD.y + TEMPLE_YARD.h - 1, text: '古い石の札だ。\n「緑の水の神殿　水の守り星を、まつる所」' });
   for (const s of m.signs) m.tiles[s.y * m.w + s.x] = T.SIGN;
   const NB = ([x, y], kind, name) => ({ x: KINGDOM.x + x, y: KINGDOM.y + y, kind, name });
   m.boards.push(NB([7, 7], 'inn', '宿屋'), NB([44, 8], 'general', '王国の店'), NB([7, 15], 'temple', '水のいのりの間'), NB([26, 22], 'palace', '緑の城'));
@@ -283,7 +283,7 @@ function buildField(maps) {
   // 時をこえる手紙: うめる 所（千年前。たのまれた あと・うめる まで）
   for (const k of LETTER_SIDE) {
     const p = LETTER_SPOTS[k];
-    m.npcs.push(npc(`c7_bury_${k}`, '手紙をうめる場所', [p.x, p.y], 'capsule_hole', `c7_letter_bury_${k}`, { solid: false, show: { all: [LETTER.start(k)], not: [LETTER.bury(k)] } }));
+    m.npcs.push(npc(`c7_bury_${k}`, '手紙を埋める場所', [p.x, p.y], 'capsule_hole', `c7_letter_bury_${k}`, { solid: false, show: { all: [LETTER.start(k)], not: [LETTER.bury(k)] } }));
   }
   // 歩いて 行けない 草地は 森に（王国から 歩いて 行ける ところ だけ）
   closeOff(m, [C7_POS.kingdomIn.x, C7_POS.kingdomIn.y]);
@@ -303,7 +303,7 @@ function addPresent(maps) {
   // 時をこえる手紙: 見つける 所（今。千年前で うめた あと・見つける まで）
   for (const k of LETTER_SIDE) {
     const p = LETTER_SPOTS[k];
-    s.npcs.push(npc(`c7_dig_${k}`, '時をこえる手紙', [p.x, p.y], 'capsule_spot', `c7_letter_dig_${k}`, { solid: false, show: { all: [LETTER.bury(k)], not: [LETTER.found(k)] } }));
+    s.npcs.push(npc(`c7_dig_${k}`, '時を越える手紙', [p.x, p.y], 'capsule_spot', `c7_letter_dig_${k}`, { solid: false, show: { all: [LETTER.bury(k)], not: [LETTER.found(k)] } }));
   }
 }
 

@@ -5,10 +5,10 @@
 // ・仲間の まど: 時計を 持って いる 人の 名前の 横に「時計 5」の しるし（あと 2 いかは 赤）
 // ・え: 船長が にげる え（コマ 2・3）・船長の 頭の 上に 時計の しるし（船長が 持って いる 時）・目を 回して いる 星
 // ・コマンド: 時計を 持って いる 人に だけ、いちばん 上に「時計を投げる」（あと ○ の 文字）。1回で 決定（えらぶ まどは ない）
-import { C11A_CAPTAIN, C11A_STARS, CAPTAIN_SHORT } from '../shared/data/monsters-c11a.js?v=2c05a166649e';
-import { TOKEI_NAGE } from '../shared/data/abilities-c11a.js?v=2c05a166649e';
-import { monsterCanvas } from './render/monsters.js?v=2c05a166649e';
-import { playC11aBite, playC11aClock } from './render/battlefx-c11a.js?v=2c05a166649e';
+import { C11A_CAPTAIN, C11A_STARS, CAPTAIN_SHORT } from '../shared/data/monsters-c11a.js?v=b4a0d7e779b4';
+import { TOKEI_NAGE } from '../shared/data/abilities-c11a.js?v=b4a0d7e779b4';
+import { monsterCanvas } from './render/monsters.js?v=b4a0d7e779b4';
+import { playC11aBite, playC11aClock } from './render/battlefx-c11a.js?v=b4a0d7e779b4';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C11A_OWN_TELE = [C11A_CAPTAIN, ...C11A_STARS];
@@ -27,7 +27,7 @@ export const C11A_SFX = {
 };
 const isCap = (c) => c?.species === C11A_CAPTAIN;
 const isStar = (c) => C11A_STARS.includes(c?.species);
-const ROLE = { head: 'あたま', chest: 'むね', tail: 'しっぽ' };
+const ROLE = { head: '頭', chest: '胸', tail: 'しっぽ' };
 const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
 // .b-banner.c11a-bn … 大きな 知らせ: この 幕の 戦いでは 1つずつ（前の 知らせを 消す）・はばに おさめて 折り返す（スマホで 2つ かさなって 読めなかった）
@@ -98,7 +98,7 @@ export function c11aHtml(foes = [], allies = [], me = null) {
       tx = `${CAPTAIN_SHORT}が目を回している！今だ、一斉に攻撃！`;
       cls += ' good';
     } else if (cap.anchor11 && cap.anchorAim11) {
-      tx = cap.anchorAim11 === me ? '「いかりなげ」があなたに来る！「防御」でふせげる' : `「いかりなげ」が${nameOf(cap.anchorAim11)}に来る！「防御」でふせげる`;
+      tx = cap.anchorAim11 === me ? '「いかりなげ」があなたに来る！「防御」で防げる' : `「いかりなげ」が${nameOf(cap.anchorAim11)}に来る！「防御」で防げる`;
       cls += ' warn';
     } else if (held.length) {
       tx = held[0].n <= 2 ? '「時計を投げる」で船長に投げ返そう！' : '早く投げると、投げ返される…。ぎりぎりまで、がまん！';
@@ -117,13 +117,13 @@ export function c11aHtml(foes = [], allies = [], me = null) {
   rows = `<div class="row">星：${chips}</div>`;
   const roar = stars.find((s) => s.roar11 && s.roarAim11);
   if (roar) {
-    tx = roar.roarAim11 === me ? '大きなかみつきが、あなたに来る！「防御」でそなえよう' : `大きなかみつきが${nameOf(roar.roarAim11)}に来る！「防御」でそなえよう`;
+    tx = roar.roarAim11 === me ? '大きなかみつきが、あなたに来る！「防御」で備えよう' : `大きなかみつきが${nameOf(roar.roarAim11)}に来る！「防御」で備えよう`;
     cls += ' warn';
   } else if (stars.some((s) => s.dead11 && s.revive11 === 1)) {
-    tx = '星が、また光りはじめた…！のこりの星を、早くたおそう！';
+    tx = '星が、また光りはじめた…！残りの星を、早くたおそう！';
     cls += ' warn';
   } else if (stars.some((s) => s.dead11 && s.revive11 > 0)) {
-    tx = 'たおれた星が、よみがえる前に、のこりの星もたおそう！';
+    tx = '倒れた星が、よみがえる前に、残りの星も倒そう！';
     cls += ' warn';
   } else tx = '3つの星を、同じくらいにけずって、そろえてたおそう';
   return { html: `${rows}<div class="tx">${esc(tx)}</div>`, cls };
@@ -268,7 +268,7 @@ export function c11aPresent(scene, ev) {
     ev.c11aRoar && [warn, '！大きなかみつきが来る！ねらわれた人は「防御」！'],
     ev.c11aWarn && [warn, '星が、また光りはじめた…！'],
     ev.c11aRevive && [warn, '星が、よみがえった！3つをそろえてたおそう！'],
-    ev.c11aOut && [(t) => good(t, 'sparkle'), '星の光が消えた！のこりの星も、早く！'],
+    ev.c11aOut && [(t) => good(t, 'sparkle'), '星の光が消えた！残りの星も、早く！'],
   ].find(Boolean);
   if (say && !ev.c11aDown) say[0](say[1]);
   if (ev.c11aDown) {

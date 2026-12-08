@@ -10,10 +10,10 @@
 //   - 酒場が いっぱい（ROSTER_MAX）なら 入れない（今の しくみと 同じ。その 人に「いっぱいだった」と 知らせる）
 // ・知らせ: 遊んでいる 人には その 場で（戦いの けっかを とじてから）。今 いない 人は c.tavernNews に のこし、
 //   つぎに 入った ときに 出す（world.js の takeTavernNews）
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
-import { addMonsterEntry } from './party.js?v=2c05a166649e';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
+import { addMonsterEntry } from './party.js?v=b4a0d7e779b4';
 // 第50回 N6: 家族から もらった 道具の 知らせも 同じ 所に のこす（world/gift.js）
-import { giftNewsText } from './gift.js?v=2c05a166649e';
+import { giftNewsText } from './gift.js?v=b4a0d7e779b4';
 
 export const TAVERN_NEWS_MAX = 10;
 
@@ -41,7 +41,7 @@ export function tavernNewsText(n) {
   const who = String(n?.who || '');
   if (n?.full) return `${sp}が${who}の仲間にもなりたそうだったが、\n酒場がいっぱいで入れなかった…\n（酒場でだれかと別れると入れるよ）`;
   const name = String(n?.name || sp);
-  return `${name}が、ルミナの町の酒場で待っている！\n（${n?.from ? `${n.from}といっしょに戦った` : ''}${sp}が、${who}の仲間にもなった）`;
+  return `${name}が、ルミナの町の酒場で待っている！\n（${n?.from ? `${n.from}と一緒に戦った` : ''}${sp}が、${who}の仲間にもなった）`;
 }
 
 // 「はい」で 仲間に なった あと: 家族の 酒場にも 入れる。もどりち: { got: [入った 人], full: [いっぱいだった 人], spName }

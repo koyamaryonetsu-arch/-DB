@@ -1,22 +1,22 @@
 // 宝の地図（せかいの しくみ）: 手に入れる・ほる・洞窟に 入る／出る・洞窟の 主・ごほうび
 // データと 洞窟の 形は data/treasure.js と maps/treasure-cave.js
-import { MAPS, isBlocked, tileAt, POS, PLACES } from '../maps/index.js?v=2c05a166649e';
-import { SEA_POS } from '../maps/sea.js?v=2c05a166649e';
-import { T, TILE_INFO } from '../tiles.js?v=2c05a166649e';
-import { makeRng } from '../rng.js?v=2c05a166649e';
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
-import { TM_HOOKS } from '../data/story-tm.js?v=2c05a166649e';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=2c05a166649e';
-import { ScriptRun } from './scripts.js?v=2c05a166649e';
-import { partyOf } from './party.js?v=2c05a166649e';
+import { MAPS, isBlocked, tileAt, POS, PLACES } from '../maps/index.js?v=b4a0d7e779b4';
+import { SEA_POS } from '../maps/sea.js?v=b4a0d7e779b4';
+import { T, TILE_INFO } from '../tiles.js?v=b4a0d7e779b4';
+import { makeRng } from '../rng.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
+import { TM_HOOKS } from '../data/story-tm.js?v=b4a0d7e779b4';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=b4a0d7e779b4';
+import { ScriptRun } from './scripts.js?v=b4a0d7e779b4';
+import { partyOf } from './party.js?v=b4a0d7e779b4';
 import {
   TM_MAX, TM_PEND_MAX, TM_THEMES, caveInfo, tmTitle, floorMapId, parseFloorId, isTreasureMapId, clearedFlag, foundFlag, seed36, bossLvOf, tmBossPow,
   mapDropRate, dropMapLevel, nextMapLevel, repairTreasureMaps, tmLvCap,
-} from '../data/treasure.js?v=2c05a166649e';
+} from '../data/treasure.js?v=b4a0d7e779b4';
 
-import { ensureTmClears, addTmClear } from '../data/casino-tier.js?v=2c05a166649e';
+import { ensureTmClears, addTmClear } from '../data/casino-tier.js?v=b4a0d7e779b4';
 // 第89回: えらんで いる 人を サーバーが 知る（world/tm-ask.js）
-import { tmHold } from './tm-ask.js?v=2c05a166649e';
+import { tmHold } from './tm-ask.js?v=b4a0d7e779b4';
 
 const HUNTER = '宝探しのダイゴ';
 // 第89回（家族の 声:「もらったタイミングで捨てるものを選ばせて。あとでメニュー開かれて選択するのはおかしい。」）:
@@ -312,10 +312,10 @@ async function exitCave(run) {
 
 // ───────────── 洞窟の 主 ─────────────
 const BOSS_LINES = {
-  tm_golem: ['…ゴゴゴ…', 'この宝は…だれにも…わたさぬ…！'],
+  tm_golem: ['…ゴゴゴ…', 'この宝は…だれにも…渡さぬ…！'],
   tm_king: ['ぷるるん！ここまで来るとは、なかなかやるぷる！', 'でも、宝石は全部王様のものぷる！'],
   tm_dragon: ['グオオオ…！', '宝をねらう者は、この炎で追い払ってくれる！'],
-  tm_knight: ['…よくぞここまで来た、冒険者よ。', 'だが、宝がほしくば、この剣をこえてゆけ！'],
+  tm_knight: ['…よくぞここまで来た、冒険者よ。', 'だが、宝がほしくば、この剣を越えてゆけ！'],
   tm_serpent: ['シャアアア…', '冷たい水の底で、ずっと宝を守ってきたのだ…！'],
   tm_panther: ['…グルルル…', '（暗闇の中で、あやしい目が光っている！）'],
 };
@@ -344,7 +344,7 @@ async function bossEvent(run) {
   await run.runSteps([
     ['bgm', null],
     ['showMon', cave.boss],
-    ['say', null, `${cave.caveName}の主、${boss.name}があらわれた！`],
+    ['say', null, `${cave.caveName}の主、${boss.name}が現れた！`],
     ...(BOSS_LINES[cave.boss] || []).map((l) => ['say', boss.name, l]),
     ['showMon', null],
     ['battle', enc],
@@ -367,8 +367,8 @@ async function bossEvent(run) {
   const steps = [
     ['bgm', 'resume'],
     ['sfx', 'key'],
-    ['say', null, `${boss.name}をたおした！\n${cave.caveName}に静けさがもどった…`],
-    ['say', null, 'おくに宝箱があらわれた！\nそして、出口への階段も見える。'],
+    ['say', null, `${boss.name}を倒した！\n${cave.caveName}に静けさがもどった…`],
+    ['say', null, '奥に宝箱が現れた！\nそして、出口への階段も見える。'],
   ];
   // 新しい 宝の地図（おなじ か 上の レベル）。いっしょに 戦った みんなに
   const rng = makeRng((p.seed ^ 0x6a09e667) >>> 0);
@@ -402,16 +402,16 @@ async function hunterTalk(run) {
   };
   if (!c.flags.tm_intro) {
     say('やあ、わしは宝探しのダイゴ。\n世界中の宝の地図を集めておる。',
-      '宝の地図には、宝がねむる場所のまわりの地形がかいてあるんじゃ。',
+      '宝の地図には、宝がねむる場所の周りの地形がかいてあるんじゃ。',
       '地図とにた場所を見つけたら、そこで地面を調べてみなされ。\n（Aボタン・「調べる」）',
-      '地面をほると、宝の洞窟への入り口があらわれる！\n洞窟は、地図ごとに形がちがうんじゃよ。',
-      '一番おくには、宝を守る洞窟の主がおる。\nたおせば宝箱と、また新しい地図が手に入るじゃろう。',
-      'わしはもう年でな…。\nかわりに、この地図の宝を見つけてきてくれんか？');
+      '地面をほると、宝の洞窟への入り口が現れる！\n洞窟は、地図ごとに形がちがうんじゃよ。',
+      '一番奥には、宝を守る洞窟の主がおる。\n倒せば宝箱と、また新しい地図が手に入るじゃろう。',
+      'わしはもう年でな…。\n代わりに、この地図の宝を見つけてきてくれんか？');
     if (!give(1)) return;
     c.flags.tm_intro = true;
     say('持っている地図は、メニューの「道具」で見られるぞ。',
       '洞窟から出たい時は、入ってきた階段か、帰り道の羽を使うとよい。',
-      '魔物をたおすと、宝の地図を落とすこともあるそうじゃ。\nがんばりなされ！');
+      '魔物を倒すと、宝の地図を落とすこともあるそうじゃ。\nがんばりなされ！');
     world.markDirty();
     return;
   }
@@ -428,14 +428,14 @@ async function hunterTalk(run) {
     if (!list.length || best <= 1) {
       say('地図がないなら、もう1まいやろう。');
       give(1);
-    } else say('主をたおして手に入れた地図を、ためしてみるとよい。\nレベルが高い地図ほど、魔物も宝も強くなるぞ。');
+    } else say('主を倒して手に入れた地図を、ためしてみるとよい。\nレベルが高い地図ほど、魔物も宝も強くなるぞ。');
     return;
   }
   const tips = [
     ['地図の中の、森や山や水のかたちをよく見るんじゃ。', '「ミドリナ平原」「ささやきの森」など、地図の下の名前もヒントになるぞ。'],
-    ['地図のレベルが高いほど、洞窟は深く、魔物も強くなる。', 'そのかわり、宝箱にはよい物が入っておるぞ。'],
-    ['洞窟の主は、大技の前に力をためる。', '力をためたら、守りをかためるか、回復の準備をするんじゃ。'],
-    ['家族といっしょなら、洞窟の主もこわくない。', 'パーティーのみんなが、宝の地図をもらえるぞ。'],
+    ['地図のレベルが高いほど、洞窟は深く、魔物も強くなる。', 'その代わり、宝箱にはよい物が入っておるぞ。'],
+    ['洞窟の主は、大技の前に力をためる。', '力をためたら、守りを固めるか、回復の準備をするんじゃ。'],
+    ['家族と一緒なら、洞窟の主もこわくない。', 'パーティーのみんなが、宝の地図をもらえるぞ。'],
   ];
   say(...tips[Math.floor(world.rng.next() * tips.length)]);
 }
@@ -477,7 +477,7 @@ export function treasureMenu(world, s, msg) {
     removeTreasureMap(c, rec.id);
     // 第75回: あずかりの 地図が あれば、空いた ところに 入れる
     const moved = fillFromPending(world, c);
-    return reply(true, `${tmTitle(rec)}を捨てた。${moved.map((t) => `\nあずかっていた${tmTitle(t)}を、かわりに持った！`).join('')}`);
+    return reply(true, `${tmTitle(rec)}を捨てた。${moved.map((t) => `\n預かっていた${tmTitle(t)}を、代わりに持った！`).join('')}`);
   }
   return reply(false, '');
 }

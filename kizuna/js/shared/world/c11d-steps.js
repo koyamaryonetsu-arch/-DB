@@ -7,11 +7,11 @@
 // ・まちがえたら はじめから（ばつ なし）。まちがえた 回数が C11D_PAD_HELP に なると、じゅんが 光る（スピカが 口ずさむ。snap の c11d.h）
 // ・パーティーの だれも 音の 間に いなく なると わすれる（入り直すと はじめから。まちがえた 回数も）
 // ■ 回線が 切れて もどった 時: 何も しない（音の 間は どこに 立っても よい）
-import { MAPS } from '../maps/index.js?v=2c05a166649e';
-import { padAt11d } from '../maps/c11d.js?v=2c05a166649e';
-import { C11D, C11D_PADS, C11D_SONG_ORDER, C11D_PAD_HELP } from '../maps/c11d-flags.js?v=2c05a166649e';
-import { SCRIPTS } from '../data/story.js?v=2c05a166649e';
-import { ScriptRun, scriptCtx } from './scripts.js?v=2c05a166649e';
+import { MAPS } from '../maps/index.js?v=b4a0d7e779b4';
+import { padAt11d } from '../maps/c11d.js?v=b4a0d7e779b4';
+import { C11D, C11D_PADS, C11D_SONG_ORDER, C11D_PAD_HELP } from '../maps/c11d-flags.js?v=b4a0d7e779b4';
+import { SCRIPTS } from '../data/story.js?v=b4a0d7e779b4';
+import { ScriptRun, scriptCtx } from './scripts.js?v=b4a0d7e779b4';
 
 const SP = 'スピカ';
 const partyKey = (s) => s?.partyId || s?.id;
@@ -53,7 +53,7 @@ export function stepC11d(world, s, tx, ty) {
   const P = C11D_PADS[i];
   const has = world.hasFlagFn(s);
   if (has(C11D.t4)) {
-    world.send(s, { t: 'toast', text: `♪ ${P.note}――\n${P.c}の音の台が、やさしく、鳴った。` });
+    world.send(s, { t: 'toast', text: `♪ ${P.note}――\n${P.c}の音の台が、優しく、鳴った。` });
     return false;
   }
   const st = stateOf(world, s, true);
@@ -63,7 +63,7 @@ export function stepC11d(world, s, tx, ty) {
     st.last = i;
     if (st.n >= C11D_SONG_ORDER.length) {
       st.n = 0;
-      tell(world, s, `♪ ${P.note}――\n7つの音が、ひとつの、歌に、なった！`, 'spell');
+      tell(world, s, `♪ ${P.note}――\n7つの音が、一つの、歌に、なった！`, 'spell');
       if (!s.busy) finish(world, s);
       return true;
     }
@@ -77,7 +77,7 @@ export function stepC11d(world, s, tx, ty) {
   st.last = -1;
   st.miss++;
   const help = st.miss === C11D_PAD_HELP ? `\n${SP}「…ら、ら、ら…♪」\n（${SP}が、口ずさんでいる。台のじゅんが、光った！）` : '';
-  tell(world, s, `♪ ${P.note}…？\n${had ? '歌が、とぎれてしまった。はじめから、もう一度。' : '歌の、はじめの音では、ないみたい。'}${help}`, 'buzz');
+  tell(world, s, `♪ ${P.note}…？\n${had ? '歌が、とぎれてしまった。初めから、もう一度。' : '歌の、初めの音では、ないみたい。'}${help}`, 'buzz');
   return false;
 }
 

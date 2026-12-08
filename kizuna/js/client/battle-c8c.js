@@ -9,10 +9,10 @@
 // ・バナー: 魔法じん・でっかくなあれの 前ぶれ・でっかくなった・魔法じんが 消えた・ちびカメック・ほうき／
 //   ヒップドロップの 前ぶれ・ヒップドロップ・かけらが 光る・ギガ・ギガほのおの 前ぶれ・ギガほのお・オノが かたむいた・橋が おちた・また ギガの 前ぶれ
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音（client/battle-ch4.js・client/battle.js に まぜる）
-import { C8_KAMEK, C8_BOWSER } from '../shared/data/monsters-c8c.js?v=2c05a166649e';
-import { monsterCanvas } from './render/monsters.js?v=2c05a166649e';
+import { C8_KAMEK, C8_BOWSER } from '../shared/data/monsters-c8c.js?v=b4a0d7e779b4';
+import { monsterCanvas } from './render/monsters.js?v=b4a0d7e779b4';
 // 第2部 第8章 第4幕: 時の門番フリーゾン・心の ためし・ソリトゥスの がめん（battle-c8r.js）
-import { C8R_OWN_TELE, c8rSprite, c8rDraw, c8rPresent } from './battle-c8r.js?v=2c05a166649e';
+import { C8R_OWN_TELE, c8rSprite, c8rDraw, c8rPresent } from './battle-c8r.js?v=b4a0d7e779b4';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8b.js の C8B_OWN_TELE に まぜる）
 export const C8C_OWN_TELE = [C8_KAMEK, C8_BOWSER, ...C8R_OWN_TELE];
@@ -222,7 +222,7 @@ export function c8cPresent(scene, ev, fx, anim, actor) {
   // マジカメック
   if (ev.c8cAim) {
     g.audio.sfx('warn');
-    scene.banner(`！${nameOf(ev.c8cAim.who)}に魔法陣…先にたおせ！`, 'danger');
+    scene.banner(`！${nameOf(ev.c8cAim.who)}に魔法陣…先に倒せ！`, 'danger');
   }
   if (ev.c8cGrowLeft?.left === 1 && !ev.c8cAim) {
     g.audio.sfx('warn');
@@ -276,7 +276,7 @@ export function c8cPresent(scene, ev, fx, anim, actor) {
   if (ev.c8cFall) {
     g.audio.sfx('crit');
     scene.shake?.(1000, 10);
-    scene.banner('橋がおちた！クッパードが、もとの大きさにもどった！', 'combo');
+    scene.banner('橋が落ちた！クッパードが、もとの大きさにもどった！', 'combo');
   }
   if (ev.c8cRegrow?.left === 1) {
     g.audio.sfx('warn');

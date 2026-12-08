@@ -5,11 +5,11 @@
 //         → 装備品なら「ここで装備していきますか？」→「どなたが装備しますか？」→「今までの〇〇は引き取りましょうか？」
 //   売る: 品物を えらぶ → いくつ？ →「〇〇ゴールドで引き取りましょう。よろしいですか？」はい／いいえ
 // 教会:  おいのりをする／生き返らせる／毒を治す／やめる（寄付の かくにん つき）
-import { rareNameHtml } from './rarity.js?v=2c05a166649e';
-import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js?v=2c05a166649e';
-import { ITEMS, sellPrice } from '../../shared/data/items.js?v=2c05a166649e';
-import { itemCount } from '../../shared/stats.js?v=2c05a166649e';
-import { boardIconURL } from '../render/boards.js?v=2c05a166649e';
+import { rareNameHtml } from './rarity.js?v=b4a0d7e779b4';
+import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js?v=b4a0d7e779b4';
+import { ITEMS, sellPrice } from '../../shared/data/items.js?v=b4a0d7e779b4';
+import { itemCount } from '../../shared/stats.js?v=b4a0d7e779b4';
+import { boardIconURL } from '../render/boards.js?v=b4a0d7e779b4';
 
 // サーバーの へんじを まつ
 export function request(game, msg) {
@@ -19,7 +19,7 @@ export function request(game, msg) {
     setTimeout(() => {
       if (game.svcWaiter === resolve) {
         game.svcWaiter = null;
-        resolve({ ok: false, text: '通信がおくれています' });
+        resolve({ ok: false, text: '通信が遅れています' });
       }
     }, 6000);
   });
@@ -278,7 +278,7 @@ export async function churchUI(game, data) {
 
 function churchHint(action) {
   const text = {
-    record: 'おいのりをすると、ここが「いのりの場所」になる。\n全員がたおれたときは、最後においのりした教会で目を覚ますよ。',
+    record: 'おいのりをすると、ここが「いのりの場所」になる。\n全員が倒れたときは、最後においのりした教会で目を覚ますよ。',
     revive: '死んでしまった仲間を、寄付と引き換えに生き返らせてもらえる。',
     cure: '毒にかかった仲間を、寄付と引き換えに治してもらえる。',
     exit: '',

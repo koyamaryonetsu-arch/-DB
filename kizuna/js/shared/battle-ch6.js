@@ -16,21 +16,21 @@
 // ・オートの 仲間（ふつう）は、大砂流・ギアプレスが 自分の 番より 先に 来る とき、HPが へっていれば よく 身を 守る（AUTO_GUARD。氷・雷は 使い分けない）。
 //   シミュレーター（tools/sim-ch6.mjs）の 知っている 人（b.knowsCh6）は ch6Plan
 //   （b.c6NoIce・b.c6NoBolt・b.c6NoGuard … 知っている 人の しかけを 1つずつ はずして くらべる とき）
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { SAND_CLOCK, GEARDON } from './data/monsters-past.js?v=2c05a166649e';
-import { BUFF_ACTS } from './buff-acts.js?v=2c05a166649e';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { SAND_CLOCK, GEARDON } from './data/monsters-past.js?v=b4a0d7e779b4';
+import { BUFF_ACTS } from './buff-acts.js?v=b4a0d7e779b4';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=2c05a166649e';
-import { canUse } from './ai.js?v=2c05a166649e';
+import { atbRate } from './battle.js?v=b4a0d7e779b4';
+import { canUse } from './ai.js?v=b4a0d7e779b4';
 // 第2部 第6章 Step 3・4: 星くいのよる鳥（星くい）・ペンデュラ（時のふりこ）・星座の 魔物（昼と 夜）。battle-road.js
-import { setupRoad, roadTurnStart, roadEffect, roadDamage, roadKnow, roadPub, ROAD_BIG } from './battle-road.js?v=2c05a166649e';
+import { setupRoad, roadTurnStart, roadEffect, roadDamage, roadKnow, roadPub, ROAD_BIG } from './battle-road.js?v=b4a0d7e779b4';
 // 第2部 第6章 Step 5: カリヨン（時のかね。知っている 人・かねの 前の 守り）。battle-tokei.js
-import { tokeiKnow, bellBefore } from './battle-tokei.js?v=2c05a166649e';
+import { tokeiKnow, bellBefore } from './battle-tokei.js?v=b4a0d7e779b4';
 // 第2部 第6章 Step 6: ゼンマイ（家来の しかけを じゅんばんに・2だんめの 針と 歯車）。battle-tokei6.js
-import { setupTokei6, tokei6TurnStart, tokei6TurnEnd, tokei6Effect, tokei6Know, tokei6Pub, collapseBefore } from './battle-tokei6.js?v=2c05a166649e';
+import { setupTokei6, tokei6TurnStart, tokei6TurnEnd, tokei6Effect, tokei6Know, tokei6Pub, collapseBefore } from './battle-tokei6.js?v=b4a0d7e779b4';
 // 第2部 第7章 第1幕: ウツボきょうだい（2ひきで 1組・大うずしお）・オクタリア（声うばい・声の貝）。battle-c7.js
-import { setupC7, c7TurnStart, c7Effect, c7Plan, c7Pub, c7Damage } from './battle-c7.js?v=2c05a166649e';
+import { setupC7, c7TurnStart, c7Effect, c7Plan, c7Pub, c7Damage } from './battle-c7.js?v=b4a0d7e779b4';
 
 export { SAND_CLOCK, GEARDON };
 export const FALL = 'm6_sc_fall';
@@ -52,7 +52,7 @@ const gearConf = (m) => confOf(m)?.gear || null;
 // ───────────── はじめ（battle.js の constructor）─────────────
 const INTRO = {
   sand: ['サンドクロックの体の中で、砂がさらさらと落ち始めた…！', '（砂が落ちきると、何かが起こりそうだ…！）'],
-  gear: ['ギアドンのむねの大歯車が、ギリギリと回っている…！', '（あの歯車、雷に弱そうだ…）'],
+  gear: ['ギアドンの胸の大歯車が、ギリギリと回っている…！', '（あの歯車、雷に弱そうだ…）'],
 };
 export function setupCh6(b) {
   const kinds = new Set();
@@ -98,7 +98,7 @@ export function ch6TurnStart(b, c, ev, cmd = null) {
       c.sand.lv--;
       const { lv, max } = c.sand;
       ev.lines.push(lv > 0 ? `${c.name}の砂が、さらさらと落ちていく…（砂${lv}/${max}）` : `${c.name}の砂が、落ちきった…！（砂0/${max}）`);
-      if (lv === 1) ev.lines.push('（あと1つで、砂が落ちきる…！氷でこおらせれば、もどせるかも…！）');
+      if (lv === 1) ev.lines.push('（あと1つで、砂が落ちきる…！氷で凍らせれば、もどせるかも…！）');
       ev.scSand = { id: c.id, lv, max };
     }
     // 砂が 落ちきった: この 番は かならず 前ぶれ（ai.js の decideMonster が telegraph を 出す。動けない 番は 次の 番に）
@@ -178,7 +178,7 @@ function rewind(b, c, ev) {
   const heal = Math.max(0, Math.min(c.maxHp, rec) - c.hp);
   c.hp += heal;
   c.debuffs = {};
-  ev.lines.push(heal > 0 ? `時がまきもどって、${c.name}のキズが${heal}もとにもどった！` : `時がまきもどった！…しかし、${c.name}のキズは、ふえていなかった。`);
+  ev.lines.push(heal > 0 ? `時がまきもどって、${c.name}のキズが${heal}もとにもどった！` : `時がまきもどった！…しかし、${c.name}のキズは、増えていなかった。`);
   (ev.results = ev.results || []).push({ id: c.id, heal });
   ev.gdRewind = { id: c.id, heal };
   ev.warn = true;
@@ -196,12 +196,12 @@ export function ch6Damage(b, c, t, dmg, info, ev) {
     if (t.telegraph === FALL) {
       t.telegraph = null;
       t.sand.lv = Math.max(t.sand.lv, Math.min(t.sand.max, sc.stopTo ?? 2));
-      post.push('こおった砂が、ガラスの首につまった！', `大砂流は、止まった！（砂${t.sand.lv}/${t.sand.max}）`);
+      post.push('凍った砂が、ガラスの首につまった！', `大砂流は、止まった！（砂${t.sand.lv}/${t.sand.max}）`);
       ev.scStop = t.id;
     } else if (t.sand.lv < t.sand.max && (sc.ice ?? 1) > 0) {
       // ice: 0 … 氷で もどらない（ゼンマイ。前ぶれの 間に 当てて 止める だけ）
       t.sand.lv = Math.min(t.sand.max, t.sand.lv + (sc.ice ?? 1));
-      post.push(`氷で砂がこおって、上にもどった！（砂${t.sand.lv}/${t.sand.max}）`);
+      post.push(`氷で砂が凍って、上にもどった！（砂${t.sand.lv}/${t.sand.max}）`);
       ev.scBack = { id: t.id, lv: t.sand.lv };
     }
     ev.upd.push(t);
@@ -222,7 +222,7 @@ export function ch6Damage(b, c, t, dmg, info, ev) {
       t.ready = false;
       t.atb = 0;
       t.debuffs.def = { mult: gc.cut ?? 0.75, lv: 1, left: BUFF_ACTS };
-      post.push('雷で、むねの大歯車がショートした！', '大歯車がくだけて、まきもどしは止まった！', `${t.name}は、ぐらりとよろめいた！（守りが下がった）`);
+      post.push('雷で、胸の大歯車がショートした！', '大歯車がくだけて、まきもどしは止まった！', `${t.name}は、ぐらりとよろめいた！（守りが下がった）`);
       ev.gdBreak = t.id;
     } else {
       post.push(`雷で、大歯車に火花がちった！（あと${need - t.gear.hits}回）`);

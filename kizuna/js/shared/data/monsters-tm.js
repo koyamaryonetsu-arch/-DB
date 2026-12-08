@@ -20,7 +20,7 @@ export const MONSTERS_TM = {
       { hpBelow: 0.5, msg: ['黄金のゴーレムの体がまぶしく光った！'], summon: ['rockman'] },
       { hpBelow: 0.25, msg: ['黄金のゴーレムはいかりくるっている！', '攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_inhale', cond: 'notRecent:m_inhale' }] },
     ],
-    desc: '宝の洞窟のおくで、宝を守りつづける黄金のきょじん。息を吸い込んだら、岩なだれに気を付けよう。',
+    desc: '宝の洞窟の奥で、宝を守りつづける黄金のきょじん。息を吸い込んだら、岩なだれに気を付けよう。',
   },
   tm_king: {
     name: '宝石のキングぷるりん', lv: 10, hp: 1250, mp: 60, str: 42, def: 28, agi: 16, mag: 30, exp: 900, gold: 520,
@@ -35,7 +35,7 @@ export const MONSTERS_TM = {
       { hpBelow: 0.5, msg: ['宝石のキングぷるりんは仲間を呼んだ！'], summon: ['ice_pururin', 'ice_pururin'] },
       { hpBelow: 0.25, msg: ['宝石のキングぷるりんの体がかがやいた！', '攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_whirl_charge', cond: 'notRecent:m_whirl_charge' }] },
     ],
-    desc: '宝石をのみこんで大きくなったぷるりんの王様。まわりの水がうずをまいたら、大渦潮が来る。',
+    desc: '宝石を飲み込んで大きくなったぷるりんの王様。周りの水がうずをまいたら、大渦潮が来る。',
   },
   tm_dragon: {
     name: '炎の竜ガルドラ', lv: 10, hp: 1300, mp: 40, str: 48, def: 26, agi: 18, mag: 28, exp: 950, gold: 500,
@@ -63,7 +63,7 @@ export const MONSTERS_TM = {
     ],
     phases: [
       { hpBelow: 0.5, msg: ['ナイトメア「出よ、しもべたちよ！」'], summon: ['skeleton'] },
-      { hpBelow: 0.25, msg: ['闇のよろいがくだけた！', 'ナイトメア「まだだ…まだ宝はわたさぬ！」'], debuff: { def: 0.8 }, buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_darkslash' }] },
+      { hpBelow: 0.25, msg: ['闇のよろいがくだけた！', 'ナイトメア「まだだ…まだ宝は渡さぬ！」'], debuff: { def: 0.8 }, buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_darkslash' }] },
     ],
     desc: '宝の洞窟をさまよう、闇のよろいの騎士。マントがふくらんだら、大竜巻が来る。',
   },
@@ -77,7 +77,7 @@ export const MONSTERS_TM = {
       { w: 3, id: 'attack' }, { w: 2, id: 'm_coil' }, { w: 2, id: 'hyado' }, { w: 1, id: 'm_whirl_charge', cond: 'notRecent:m_whirl_charge' },
     ],
     phases: [
-      { hpBelow: 0.5, msg: ['フロストのまわりに、氷のつぶがうずまいた！'], summon: ['marine_slime', 'marine_slime'] },
+      { hpBelow: 0.5, msg: ['フロストの周りに、氷のつぶがうずまいた！'], summon: ['marine_slime', 'marine_slime'] },
       { hpBelow: 0.25, msg: ['フロストはいかりくるっている！', '攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_tidal' }] },
     ],
     desc: '氷の洞窟の水の中にひそむ大へび。水がうずをまいたら、大渦潮に気を付けよう。',
@@ -95,6 +95,6 @@ export const MONSTERS_TM = {
       { hpBelow: 0.5, msg: ['影のパンサーが遠ぼえをした！'], summon: ['dark_bat', 'dark_bat'] },
       { hpBelow: 0.25, msg: ['影のパンサーの目があやしく光った！', '攻撃力が上がった！'], buff: { atk: 1.15 }, addActions: [{ w: 1, id: 'm_pounce' }] },
     ],
-    desc: '暗闇にとけこむ、影のようなけもの。とても素早く、とびかかってくる。',
+    desc: '暗闇に溶け込む、影のようなけもの。とても素早く、飛びかかってくる。',
   },
 };

@@ -1,8 +1,8 @@
 // 第7章 Step 3・4（A: 世界と物語）「ナギの村」の お店（data/story-c7s.js が SHOPS に まぜる。data/shops.js は かえない）
 // 品ぞろえは 今 ある いちばん 上の 店の 品（第1幕の 緑の王国の 店の 品。B の data/items-c7.js の C7_SHOP_*）。
 // B が 第7章 第2幕の 店の 品を 作ったら、ここの items を かえる。千年前は キメラのつばさが 使えないので 道具屋では 売らない
-import { C7_SHOP_WEAPONS, C7_SHOP_ARMOR, C7_SHOP_TOOLS } from './items-c7.js?v=2c05a166649e';
-import { addR81Shops } from './items-r81.js?v=2c05a166649e';
+import { C7_SHOP_WEAPONS, C7_SHOP_ARMOR, C7_SHOP_TOOLS } from './items-c7.js?v=b4a0d7e779b4';
+import { addR81Shops } from './items-r81.js?v=b4a0d7e779b4';
 
 export const SHOPS_C7S = {
   c7s_weapon: {
@@ -16,7 +16,7 @@ export const SHOPS_C7S = {
     name: 'ナギの村の防具屋',
     kind: 'armor',
     keeper: '村のぬい子',
-    hello: 'いらっしゃい。\n貝殻とあみで、じょうぶにぬった防具よ。\n波にぬれても、へっちゃらなんだから。',
+    hello: 'いらっしゃい。\n貝殻とあみで、丈夫にぬった防具よ。\n波にぬれても、へっちゃらなんだから。',
     items: C7_SHOP_ARMOR,
   },
   c7s_item: {

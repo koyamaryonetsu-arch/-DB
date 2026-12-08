@@ -38,8 +38,8 @@ export const ARENA_ABILITIES = {
   },
   m_ar2_signal: {
     name: '三兄弟の合図', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_ar2_combo' }, cast: '{a}が、ピーッと口笛をふいた！\n三兄弟が、ぐるりとまわりをかこんでくる…！', anim: 'charge',
-    desc: '次の番に、三兄弟の合体技。兄弟を先にたおすと弱くなる。',
+    effect: { type: 'telegraph', next: 'm_ar2_combo' }, cast: '{a}が、ピーッと口笛をふいた！\n三兄弟が、ぐるりと周りを囲んでくる…！', anim: 'charge',
+    desc: '次の番に、三兄弟の合体技。兄弟を先に倒すと弱くなる。',
   },
   m_ar2_combo: {
     name: '砂嵐トライアングル', kind: 'monster', target: 'enemies',
@@ -65,12 +65,12 @@ export const ARENA_ABILITIES = {
   },
   m_ar3_lamp_fire: {
     name: 'ランプのほのお', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'magic', element: 'fire', base: [40, 50], thr: 99 }, cast: '{a}は、小さなほのおを、{t}にとばした！', anim: 'fire1',
+    effect: { type: 'magic', element: 'fire', base: [40, 50], thr: 99 }, cast: '{a}は、小さなほのおを、{t}に飛ばした！', anim: 'fire1',
     desc: '炎で、1人にダメージ。',
   },
   m_ar3_lamp_heal: {
     name: 'ランプのいやし', kind: 'monster', mp: 6, target: 'ally',
-    effect: { type: 'heal', base: [140, 170] }, cast: '{a}は、やさしい光で、{t}をつつんだ！', anim: 'heal1',
+    effect: { type: 'heal', base: [140, 170] }, cast: '{a}は、優しい光で、{t}を包んだ！', anim: 'heal1',
     desc: '仲間1人のHPを回復する。',
   },
 
@@ -83,32 +83,32 @@ export const ARENA_ABILITIES = {
   m_ar4_moon_slash: {
     name: '月光切り', kind: 'monster', target: 'enemy',
     effect: { type: 'phys', mult: 0.8, hits: 2 }, cast: '{a}の剣が、月の光のように青く光った！\n{t}に2回切りかかる！', anim: 'slash_fast',
-    desc: 'すばやい2回切り。',
+    desc: '素早い2回切り。',
   },
   m_ar4_twin: {
     name: 'ツインクロス', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.75 }, cast: '{a}は、剣で大きな十字をえがいた！', anim: 'hit_all',
-    desc: '十字の剣のあとで、敵みんなにダメージ。',
+    effect: { type: 'phys', mult: 0.75 }, cast: '{a}は、剣で大きな十字を描いた！', anim: 'hit_all',
+    desc: '十字の剣の後で、敵みんなにダメージ。',
   },
   m_ar4_sun_dance: {
     name: 'よみがえりのまい', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_ar4_sun_revive', chant: 0.12, windup: 40 }, cast: '{a}は、たおれた月の剣士のそばで、よみがえりのまいをおどり始めた…！', anim: 'charge',
-    desc: '次の番に、たおれたルナを生き返らせる。大きなダメージで止められる。',
+    effect: { type: 'telegraph', next: 'm_ar4_sun_revive', chant: 0.12, windup: 40 }, cast: '{a}は、倒れた月の剣士のそばで、よみがえりのまいをおどり始めた…！', anim: 'charge',
+    desc: '次の番に、倒れたルナを生き返らせる。大きなダメージで止められる。',
   },
   m_ar4_sun_revive: {
     name: 'よみがえりのまい', kind: 'monster', target: 'self',
     effect: { type: 'reviveAll', species: 'ar_moon', hpRatio: 0.5 }, cast: '{a}のまいが、太陽の光をよんだ！', anim: 'revive',
-    desc: 'たおれたルナを生き返らせる。',
+    desc: '倒れたルナを生き返らせる。',
   },
   m_ar4_moon_dance: {
     name: 'よみがえりのまい', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_ar4_moon_revive', chant: 0.12, windup: 40 }, cast: '{a}は、たおれた太陽の剣士のそばで、よみがえりのまいをおどり始めた…！', anim: 'charge',
-    desc: '次の番に、たおれたソルを生き返らせる。大きなダメージで止められる。',
+    effect: { type: 'telegraph', next: 'm_ar4_moon_revive', chant: 0.12, windup: 40 }, cast: '{a}は、倒れた太陽の剣士のそばで、よみがえりのまいをおどり始めた…！', anim: 'charge',
+    desc: '次の番に、倒れたソルを生き返らせる。大きなダメージで止められる。',
   },
   m_ar4_moon_revive: {
     name: 'よみがえりのまい', kind: 'monster', target: 'self',
     effect: { type: 'reviveAll', species: 'ar_sun', hpRatio: 0.5 }, cast: '{a}のまいが、月の光をよんだ！', anim: 'revive',
-    desc: 'たおれたソルを生き返らせる。',
+    desc: '倒れたソルを生き返らせる。',
   },
 
   // ───── ランク5の 王者: 闘技場の王者ガルム（2だんの 前ぶれ → 敵みんなに とても 大きい 一撃）─────
@@ -128,14 +128,14 @@ export const ARENA_ABILITIES = {
     desc: 'おたけびで、敵みんなの守備力を下げる。',
   },
   m_ar5_raise: {
-    name: '王者のかまえ', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_ar5_gather' }, cast: '{a}は、大剣を、まっすぐ天にかかげた…！', anim: 'charge',
-    desc: '大技のかまえ（1つめの前触れ）。',
+    name: '王者の構え', kind: 'monster', target: 'self',
+    effect: { type: 'telegraph', next: 'm_ar5_gather' }, cast: '{a}は、大剣を、真っ直ぐ天にかかげた…！', anim: 'charge',
+    desc: '大技の構え（1つめの前触れ）。',
   },
   m_ar5_gather: {
     name: '王者の気', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar5_finish' }, cast: '{a}の大剣に、王者の気が、どんどん集まり始めた…！！\n（次は大技だ！身を守ろう！）', anim: 'charge',
-    desc: '大技のかまえ（2つめの前触れ）。次の番に「王者の一撃」。',
+    desc: '大技の構え（2つめの前触れ）。次の番に「王者の一撃」。',
   },
   m_ar5_finish: {
     name: '王者の一撃', kind: 'monster', target: 'enemies',
@@ -156,8 +156,8 @@ export const ARENA_ABILITIES = {
   },
   m_ar6_dive: {
     name: '砂にもぐる', kind: 'monster', target: 'self',
-    effect: { type: 'burrow', next: 'm_ar6_jump' }, cast: '{a}は、闘技場の砂の中に、しずかにもぐった…！', anim: 'burrow',
-    desc: '砂の中にもぐる。次の番まで、攻撃がとどかない。砂がもり上がったら、大ジャンプが来る。',
+    effect: { type: 'burrow', next: 'm_ar6_jump' }, cast: '{a}は、闘技場の砂の中に、静かにもぐった…！', anim: 'burrow',
+    desc: '砂の中にもぐる。次の番まで、攻撃が届かない。砂がもり上がったら、大ジャンプが来る。',
   },
   m_ar6_jump: {
     name: '王の大ジャンプ', kind: 'monster', target: 'enemies',
@@ -169,7 +169,7 @@ export const ARENA_ABILITIES = {
   m_ar7_armor: {
     name: '七色のよろい', kind: 'monster', target: 'self',
     effect: { type: 'arArmor' }, cast: '{a}は、つえを高くかかげた！', anim: 'buff',
-    desc: '炎・氷・雷・風のどれかのよろいをまとう。同じ属性の攻撃はすいこんで回復し、弱点の属性でくだける。',
+    desc: '炎・氷・雷・風のどれかのよろいをまとう。同じ属性の攻撃は吸い込んで回復し、弱点の属性でくだける。',
   },
   m_ar7_spell: {
     name: 'よろいの大呪文', kind: 'monster', mp: 10, target: 'enemies',
@@ -183,12 +183,12 @@ export const ARENA_ABILITIES = {
   },
   m_ar7_charge: {
     name: 'にじの前触れ', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_ar7_rainbow' }, cast: '{a}のまわりに、七色の光が集まり始めた…！\n（次は大技だ！身を守ろう！）', anim: 'charge',
+    effect: { type: 'telegraph', next: 'm_ar7_rainbow' }, cast: '{a}の周りに、七色の光が集まり始めた…！\n（次は大技だ！身を守ろう！）', anim: 'charge',
     desc: '次の番に「にじのさばき」。身を守ろう。',
   },
   m_ar7_rainbow: {
     name: 'にじのさばき', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'light', base: [190, 220], thr: 99 }, cast: '{a}の、にじのさばき！\n七色の光の柱が、闘技場じゅうにふりそそぐ！', anim: 'blast2',
+    effect: { type: 'magic', element: 'light', base: [190, 220], thr: 99 }, cast: '{a}の、にじのさばき！\n七色の光の柱が、闘技場じゅうに降り注ぐ！', anim: 'blast2',
     desc: '七色の光の柱で、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
 
@@ -200,13 +200,13 @@ export const ARENA_ABILITIES = {
   },
   m_ar8_wave: {
     name: '剣の大波', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.82 }, cast: '{a}は、剣で大きな波をえがいた！', anim: 'hit_all',
+    effect: { type: 'phys', mult: 0.82 }, cast: '{a}は、剣で大きな波を描いた！', anim: 'hit_all',
     desc: '剣の大波で、敵みんなにダメージ。',
   },
   m_ar8_signal: {
     name: '王者たちの合図', kind: 'monster', target: 'self',
     effect: { type: 'telegraph', next: 'm_ar8_combo' }, cast: '{a}が、剣を高くかかげた！\n「行くぞ、2人とも！」…弟子たちが、同じかまえをとった！', anim: 'charge',
-    desc: '次の番に、3人の合体技。弟子を先にたおすと弱くなる。',
+    desc: '次の番に、3人の合体技。弟子を先に倒すと弱くなる。',
   },
   m_ar8_combo: {
     name: 'レジェンド・トリニティ', kind: 'monster', target: 'enemies',
@@ -215,8 +215,8 @@ export const ARENA_ABILITIES = {
   },
   m_ar8_fist: {
     name: '弟子のれんだ', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 0.62, hits: 3 }, cast: '{a}は、{t}に、すばやいれんだを繰り出した！', anim: 'punch',
-    desc: 'すばやい3回のれんだ。',
+    effect: { type: 'phys', mult: 0.62, hits: 3 }, cast: '{a}は、{t}に、素早いれんだを繰り出した！', anim: 'punch',
+    desc: '素早い3回のれんだ。',
   },
   m_ar8_cheer: {
     name: '弟子の応援', kind: 'monster', target: 'ally',
@@ -224,21 +224,21 @@ export const ARENA_ABILITIES = {
     desc: '仲間1人のHPを回復する。',
   },
   m_ar8_guard: {
-    name: '弟子のかまえ', kind: 'monster', target: 'allies',
-    effect: { type: 'buff', stat: 'def', mult: 1.25, dur: 25 }, cast: '{a}は、たてをかまえて、みんなの前に立った！', anim: 'guard',
+    name: '弟子の構え', kind: 'monster', target: 'allies',
+    effect: { type: 'buff', stat: 'def', mult: 1.25, dur: 25 }, cast: '{a}は、たてを構えて、みんなの前に立った！', anim: 'guard',
     desc: '仲間みんなの守備力を上げる。',
   },
 
   // ───── 第65回 C: ランク9（伝説の部）の 王者: 炎と氷の竜きょうだい（ふたご。息を すったら ブレス・片方を たおすと よびもどしの 声）─────
   m_ar9_fire_claw: {
     name: '炎のツメ', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.45, element: 'fire' }, cast: '{a}は、まっかにもえるツメで、{t}を引きさいた！', anim: 'slash_heavy',
-    desc: 'もえるツメで、1人に切りかかる。',
+    effect: { type: 'phys', mult: 1.45, element: 'fire' }, cast: '{a}は、真っ赤に燃えるツメで、{t}を引きさいた！', anim: 'slash_heavy',
+    desc: '燃えるツメで、1人に切りかかる。',
   },
   m_ar9_ice_claw: {
     name: '氷のツメ', kind: 'monster', target: 'enemy',
     effect: { type: 'phys', mult: 0.8, hits: 2, element: 'ice' }, cast: '{a}は、氷のツメで、{t}に2回切りかかった！', anim: 'slash_fast',
-    desc: '氷のツメで、すばやく2回切りかかる。',
+    desc: '氷のツメで、素早く2回切りかかる。',
   },
   m_ar9_tail: {
     name: '竜のしっぽ', kind: 'monster', target: 'enemies',
@@ -247,51 +247,51 @@ export const ARENA_ABILITIES = {
   },
   m_ar9_fire_inhale: {
     name: '炎の前触れ', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_ar9_fire_blast' }, cast: '{a}は、むねいっぱいに、大きく息をすいこんだ…！\n（口のおくが、まっかに光っている！）', anim: 'charge',
+    effect: { type: 'telegraph', next: 'm_ar9_fire_blast' }, cast: '{a}は、胸いっぱいに、大きく息を吸い込んだ…！\n（口のおくが、真っ赤に光っている！）', anim: 'charge',
     desc: '次の番に「炎の大ブレス」。身を守ろう。',
   },
   m_ar9_fire_blast: {
     name: '炎の大ブレス', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [195, 215], thr: 99 }, cast: '{a}の、炎の大ブレス！\n闘技場が、まっかな炎につつまれた！', anim: 'fire_wave',
+    effect: { type: 'magic', element: 'fire', base: [195, 215], thr: 99 }, cast: '{a}の、炎の大ブレス！\n闘技場が、真っ赤な炎に包まれた！', anim: 'fire_wave',
     desc: '炎のブレスで、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
   m_ar9_ice_inhale: {
     name: '氷の前触れ', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_ar9_ice_blast' }, cast: '{a}は、むねいっぱいに、大きく息をすいこんだ…！\n（まわりの空気が、きんきんにひえていく！）', anim: 'charge',
+    effect: { type: 'telegraph', next: 'm_ar9_ice_blast' }, cast: '{a}は、胸いっぱいに、大きく息を吸い込んだ…！\n（周りの空気が、きんきんにひえていく！）', anim: 'charge',
     desc: '次の番に「氷の大ブレス」。身を守ろう。',
   },
   m_ar9_ice_blast: {
     name: '氷の大ブレス', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [195, 215], thr: 99 }, cast: '{a}の、氷の大ブレス！\n闘技場が、真っ白なふぶきにつつまれた！', anim: 'blizzard',
+    effect: { type: 'magic', element: 'ice', base: [195, 215], thr: 99 }, cast: '{a}の、氷の大ブレス！\n闘技場が、真っ白なふぶきに包まれた！', anim: 'blizzard',
     desc: '氷のブレスで、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
   m_ar9_fire_call: {
     name: 'よびもどしの声', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_ar9_fire_revive', chant: 0.12, windup: 40 }, cast: '{a}は、たおれた氷の竜にむかって、大きな声でよびかけ始めた…！', anim: 'charge',
-    desc: '次の番に、たおれた氷の竜を生き返らせる。大きなダメージで止められる。',
+    effect: { type: 'telegraph', next: 'm_ar9_fire_revive', chant: 0.12, windup: 40 }, cast: '{a}は、倒れた氷の竜に向かって、大きな声で呼びかけ始めた…！', anim: 'charge',
+    desc: '次の番に、倒れた氷の竜を生き返らせる。大きなダメージで止められる。',
   },
   m_ar9_fire_revive: {
     name: 'よびもどしの声', kind: 'monster', target: 'self',
     effect: { type: 'reviveAll', species: 'ar_ice_drake', hpRatio: 0.3 }, cast: '{a}の声が、闘技場にひびきわたった！', anim: 'revive',
-    desc: 'たおれた氷の竜を生き返らせる。',
+    desc: '倒れた氷の竜を生き返らせる。',
   },
   m_ar9_ice_call: {
     name: 'よびもどしの声', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_ar9_ice_revive', chant: 0.12, windup: 40 }, cast: '{a}は、たおれた炎の竜にむかって、大きな声でよびかけ始めた…！', anim: 'charge',
-    desc: '次の番に、たおれた炎の竜を生き返らせる。大きなダメージで止められる。',
+    effect: { type: 'telegraph', next: 'm_ar9_ice_revive', chant: 0.12, windup: 40 }, cast: '{a}は、倒れた炎の竜に向かって、大きな声で呼びかけ始めた…！', anim: 'charge',
+    desc: '次の番に、倒れた炎の竜を生き返らせる。大きなダメージで止められる。',
   },
   m_ar9_ice_revive: {
     name: 'よびもどしの声', kind: 'monster', target: 'self',
     effect: { type: 'reviveAll', species: 'ar_fire_drake', hpRatio: 0.3 }, cast: '{a}の声が、闘技場にひびきわたった！', anim: 'revive',
-    desc: 'たおれた炎の竜を生き返らせる。',
+    desc: '倒れた炎の竜を生き返らせる。',
   },
 
   // ───── 第65回 C: ランク10（伝説の部）の 王者: 星の大王者レグルスと ひこ星のアルタ・おり姫のベガ
   //   （属性の よろい〈ランク7と おなじ しくみ〉と 3人の 合体技〈ランク8と おなじ しくみ〉）─────
   m_ar10_armor: {
     name: '星のよろい', kind: 'monster', target: 'self',
-    effect: { type: 'arArmor' }, cast: '{a}は、星空にむかって、高くほえた！', anim: 'buff',
-    desc: '炎・氷・雷・風のどれかのよろいをまとう。同じ属性の攻撃はすいこんで回復し、弱点の属性でくだける。',
+    effect: { type: 'arArmor' }, cast: '{a}は、星空に向かって、高くほえた！', anim: 'buff',
+    desc: '炎・氷・雷・風のどれかのよろいをまとう。同じ属性の攻撃は吸い込んで回復し、弱点の属性でくだける。',
   },
   m_ar10_claw: {
     name: '大王者のツメ', kind: 'monster', target: 'enemy',
@@ -310,8 +310,8 @@ export const ARENA_ABILITIES = {
   },
   m_ar10_signal: {
     name: '大三角の合図', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_ar10_combo' }, cast: '{a}が、夜空にむかって、たてがみをかがやかせた！\n「アルタ、ベガ、行くぞ！」…3つの星が、三角形にならんだ！', anim: 'charge',
-    desc: '次の番に、3人の合体技。アルタとベガを先にたおすと弱くなる。',
+    effect: { type: 'telegraph', next: 'm_ar10_combo' }, cast: '{a}が、夜空に向かって、たてがみをかがやかせた！\n「アルタ、ベガ、行くぞ！」…3つの星が、三角形にならんだ！', anim: 'charge',
+    desc: '次の番に、3人の合体技。アルタとベガを先に倒すと弱くなる。',
   },
   m_ar10_combo: {
     name: 'ほしぞらトライアングル', kind: 'monster', target: 'enemies',
@@ -320,17 +320,17 @@ export const ARENA_ABILITIES = {
   },
   m_ar10_dive: {
     name: '彦星のきゅうこうか', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 0.62, hits: 3 }, cast: '{a}は、空の上から、{t}にむかって3回つっこんできた！', anim: 'tackle',
+    effect: { type: 'phys', mult: 0.62, hits: 3 }, cast: '{a}は、空の上から、{t}に向かって3回つっこんできた！', anim: 'tackle',
     desc: '空からつっこんで、1人に3回攻撃する。',
   },
   m_ar10_gale: {
     name: '天の川の風', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [120, 140], thr: 99 }, cast: '{a}は、大きなつばさで、天の川の風をおこした！', anim: 'wind2',
+    effect: { type: 'magic', element: 'wind', base: [120, 140], thr: 99 }, cast: '{a}は、大きなつばさで、天の川の風を起こした！', anim: 'wind2',
     desc: '風で、敵みんなにダメージ。',
   },
   m_ar10_song: {
     name: '織姫の歌', kind: 'monster', mp: 8, target: 'ally',
-    effect: { type: 'heal', base: [900, 1000] }, cast: '{a}は、やさしい歌で、{t}をつつんだ！\n「まだまだ、がんばって！」', anim: 'heal1',
+    effect: { type: 'heal', base: [900, 1000] }, cast: '{a}は、優しい歌で、{t}を包んだ！\n「まだまだ、がんばって！」', anim: 'heal1',
     desc: '仲間1人のHPを回復する。',
   },
   m_ar10_veil: {
@@ -353,7 +353,7 @@ export const ARENA_ABILITIES = {
   },
   m_ar11_inhale: {
     name: '吹雪の前触れ', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_ar11_blizzard' }, cast: '{a}は、こおった体で、むねいっぱいに息をすいこんだ…！\n（まわりに、雪がうずをまき始めた！）', anim: 'charge',
+    effect: { type: 'telegraph', next: 'm_ar11_blizzard' }, cast: '{a}は、凍った体で、胸いっぱいに息を吸い込んだ…！\n（周りに、雪がうずをまき始めた！）', anim: 'charge',
     desc: '次の番に「絶対れいどの大吹雪」。身を守ろう。炎で氷をとかすと止まる。',
   },
   m_ar11_blizzard: {
@@ -363,8 +363,8 @@ export const ARENA_ABILITIES = {
   },
   m_ar11_refreeze: {
     name: 'こおりのよろい', kind: 'monster', target: 'self',
-    effect: { type: 'arFreeze' }, cast: '{a}は、北の風を体いっぱいにあびた！', anim: 'buff',
-    desc: 'とけた体を、またこおらせる。こおった体には、炎いがいはほとんど効かない。',
+    effect: { type: 'arFreeze' }, cast: '{a}は、北の風を体いっぱいに浴びた！', anim: 'buff',
+    desc: 'とけた体を、またこおらせる。凍った体には、炎いがいはほとんど効かない。',
   },
   m_ar11_snow_breath: {
     name: 'つめたいいき', kind: 'monster', target: 'self',
@@ -373,7 +373,7 @@ export const ARENA_ABILITIES = {
   },
   m_ar11_snowball: {
     name: '大雪玉', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.3, element: 'ice' }, cast: '{a}は、大きな雪玉を、{t}にむかって転がした！', anim: 'tackle',
+    effect: { type: 'phys', mult: 1.3, element: 'ice' }, cast: '{a}は、大きな雪玉を、{t}に向かって転がした！', anim: 'tackle',
     desc: '大きな雪玉で、1人にダメージ。',
   },
   m_ar11_snowdance: {
@@ -401,7 +401,7 @@ export const ARENA_ABILITIES = {
   },
   m_ar12_maelstrom: {
     name: '深海の大渦潮', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'water', base: [280, 300], thr: 99 }, cast: '{a}の、深海の大渦潮！\n闘技場が、まるごと大きなうずにのみこまれた！', anim: 'whirlpool',
+    effect: { type: 'magic', element: 'water', base: [280, 300], thr: 99 }, cast: '{a}の、深海の大渦潮！\n闘技場が、まるごと大きなうずに飲み込まれた！', anim: 'whirlpool',
     desc: '大渦潮で、敵みんなにとても大きなダメージ。身を守ると少し弱くなる。',
   },
   m_ar12_rebubble: {
@@ -420,13 +420,13 @@ export const ARENA_ABILITIES = {
     desc: 'あわをふきつけて、敵みんなにダメージ。',
   },
   m_ar12_heal: {
-    name: 'やさしい光', kind: 'monster', mp: 8, target: 'ally',
-    effect: { type: 'heal', base: [1000, 1150] }, cast: '{a}の体が、やさしく光って、{t}をつつんだ！', anim: 'heal1',
+    name: '優しい光', kind: 'monster', mp: 8, target: 'ally',
+    effect: { type: 'heal', base: [1000, 1150] }, cast: '{a}の体が、優しく光って、{t}を包んだ！', anim: 'heal1',
     desc: '仲間1人のHPを回復する。',
   },
   m_ar12_sting: {
     name: 'しびれのしょくしゅ', kind: 'monster', target: 'enemy',
-    effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.1 }, { type: 'status', status: 'paralyze', chance: 0.2, turns: [1, 1] }] }, cast: '{a}は、ながいしょくしゅで、{t}をぴしゃりと打った！', anim: 'tackle',
+    effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.1 }, { type: 'status', status: 'paralyze', chance: 0.2, turns: [1, 1] }] }, cast: '{a}は、長いしょくしゅで、{t}をぴしゃりと打った！', anim: 'tackle',
     desc: 'しょくしゅで、1人にダメージ。動けなくすることがある。',
   },
 
@@ -440,17 +440,17 @@ export const ARENA_ABILITIES = {
   m_ar13_gears: {
     name: '歯車の嵐', kind: 'monster', target: 'enemies',
     effect: { type: 'phys', mult: 0.72 }, cast: '{a}の体から、たくさんの歯車が飛び出した！', anim: 'hit_all',
-    desc: '歯車をとばして、敵みんなにダメージ。',
+    desc: '歯車を飛ばして、敵みんなにダメージ。',
   },
   m_ar13_flip: {
     name: '砂時計がえし', kind: 'monster', target: 'self',
-    effect: { type: 'arFlip' }, cast: '{a}は、大きな砂時計を、くるりとさかさまにした！', anim: 'buff',
+    effect: { type: 'arFlip' }, cast: '{a}は、大きな砂時計を、くるりと逆さまにした！', anim: 'buff',
     desc: '次の番までに受けたダメージを、まきもどす。その間にダメージを受けないと、時がゆがむ。',
   },
   m_ar13_rewind: {
     name: '時のまきもどし', kind: 'monster', target: 'self',
-    effect: { type: 'arRewind' }, cast: '{a}の砂時計の砂が、さかさまに流れ始めた…！', anim: 'heal1',
-    desc: '砂時計をさかさまにしてから受けたダメージを、まきもどす。',
+    effect: { type: 'arRewind' }, cast: '{a}の砂時計の砂が、逆さまに流れ始めた…！', anim: 'heal1',
+    desc: '砂時計を逆さまにしてから受けたダメージを、まきもどす。',
   },
   m_ar13_inhale: {
     name: '時の嵐の前触れ', kind: 'monster', target: 'self',
@@ -464,17 +464,17 @@ export const ARENA_ABILITIES = {
   },
   m_ar13_slash: {
     name: '秒針ぎり', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.35 }, cast: '{a}は、秒針の剣で、{t}にすばやく切りかかった！', anim: 'slash_heavy',
+    effect: { type: 'phys', mult: 1.35 }, cast: '{a}は、秒針の剣で、{t}に素早く切りかかった！', anim: 'slash_heavy',
     desc: '秒針の剣で、1人にダメージ。',
   },
   m_ar13_guard: {
     name: '時計のたて', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.25, dur: 25 }, cast: '{a}は、時計の文字ばんのたてを、かまえた！', anim: 'guard',
+    effect: { type: 'buff', stat: 'def', mult: 1.25, dur: 25 }, cast: '{a}は、時計の文字ばんのたてを、構えた！', anim: 'guard',
     desc: '守りを上げる。',
   },
   m_ar13_sand: {
     name: '時の砂', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'wind', base: [125, 145], thr: 99 }, cast: '{a}は、時の砂を、いきおいよくふきつけた！', anim: 'hit_all',
+    effect: { type: 'magic', element: 'wind', base: [125, 145], thr: 99 }, cast: '{a}は、時の砂を、勢いよくふきつけた！', anim: 'hit_all',
     desc: '時の砂をふきつけて、敵みんなにダメージ。',
   },
   m_ar13_sleep: {

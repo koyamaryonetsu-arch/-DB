@@ -15,7 +15,7 @@ export const ITEMS_CH4 = {
   // ───── ランク6「魔法」: 王都サファラの 武器と防具の店（Step 3）─────
   shamshir: { name: 'シャムシール', type: 'weapon', rank: 6, cat: 'sword', atk: 50, price: 3600, desc: '三日月のようにそった、砂の国の剣。軽くて、よく切れる。' },
   battle_axe: { name: 'バトルアックス', type: 'weapon', rank: 6, cat: 'axe', atk: 57, bonus: { agi: -3 }, price: 3900, desc: '両側に大きなはのついた、重いオノ。一撃が強い。' },
-  jambiya: { name: 'ジャンビーヤ', type: 'weapon', rank: 6, cat: 'dagger', atk: 36, bonus: { agi: 5 }, price: 2700, desc: 'くの字にまがった、砂の国の短剣。素早くふるえる。' },
+  jambiya: { name: 'ジャンビーヤ', type: 'weapon', rank: 6, cat: 'dagger', atk: 36, bonus: { agi: 5 }, price: 2700, desc: 'くの字に曲がった、砂の国の短剣。素早くふるえる。' },
   sand_lance: { name: '砂竜のやり', type: 'weapon', rank: 6, cat: 'spear', atk: 46, price: 3400, desc: '砂竜のキバを先に付けた、長いやり。' },
   tiger_claw: { name: 'タイガークロー', type: 'weapon', rank: 6, cat: 'claw', atk: 45, bonus: { agi: 3 }, price: 3300, desc: '砂漠のトラのツメのように、するどいツメ。' },
   snake_whip: { name: 'ヘビ皮のムチ', type: 'weapon', rank: 6, cat: 'whip', atk: 43, price: 3300, desc: '砂漠の大ヘビの皮であんだ、長いムチ。' },
@@ -40,12 +40,12 @@ export const ITEMS_CH4 = {
   // だいじなもの: 月の鏡（4階の 王のへや。Step 5 から 戦いの「道具」でも 使える。まぼろしの 分身が いる 戦いだけ。shared/battle-ch4.js）
   moon_mirror: {
     name: '月の鏡', type: 'key',
-    desc: '王家に伝わる、本当のすがたをうつす鏡。月の光のように、青白く光っている。まぼろしも、まやかしも、この鏡の前では本当のすがたをあらわすという。',
+    desc: '王家に伝わる、本当の姿をうつす鏡。月の光のように、青白く光っている。まぼろしも、まやかしも、この鏡の前では本当の姿をあらわすという。',
   },
   // のろいの宝（4階の かくしべや）: とても 強いが、とると ピラミッドの 外に 出るまで 魔物が ふえる（world/pyramid.js）
   royal_gold_sword: {
     name: '王家の黄金の剣', type: 'weapon', rank: 7, star: true, cat: 'sword', atk: 64, price: 0, sell: 2400,
-    desc: 'ピラミッドのかくしべやにねむっていた、呪いの宝。とても強い剣だが、ぬいた者のまわりに、ピラミッドの魔物がよってくるという。（呪いは、ピラミッドの外に出るととける）',
+    desc: 'ピラミッドの隠しべやにねむっていた、呪いの宝。とても強い剣だが、ぬいた者の周りに、ピラミッドの魔物がよってくるという。（呪いは、ピラミッドの外に出るととける）',
   },
   // ミイラの王アンクが 落とす（ボスの 品。1人 1つ）
   royal_bracelet: {
@@ -57,7 +57,7 @@ export const ITEMS_CH4 = {
   // だいじなもの: 女王の手紙（砂の海賊の かしらに とどける。Step 6）
   queen_letter: {
     name: '女王の手紙', type: 'key',
-    desc: '女王ネフィが書いた、砂の海賊へのおわびの手紙。王家の印がおしてある。砂の港ドゥナの、海賊のかしらにとどけよう。',
+    desc: '女王ネフィが書いた、砂の海賊へのおわびの手紙。王家の印がおしてある。砂の港ドゥナの、海賊のかしらに届けよう。',
   },
   // 大臣ザイード（1だんめ）が 落とす（ボスの 品）: 混乱しにくく なる 指輪（ザイードの あやしいささやき）
   mirage_ring: {
@@ -69,19 +69,19 @@ export const ITEMS_CH4 = {
   majin_lamp: {
     name: '魔神のランプ', type: 'acc', rank: 6, unique: true, bonus: { mag: 8, def: 6 }, resist: { blind: 0.7 }, price: 0, sell: 1000,
     equipUse: { base: [16, 24], msg: 'ランプから、青いけむりが吹き出した…！\nみんなの体に、不思議な力がしみこんでいく！' },
-    desc: '砂の魔神ザイードがのこした、古い金のランプ。装備していると、戦いの「道具」から使えて、みんなのMPを少し回復する（1回の戦いで1回）。魔力と守りも上がる。',
+    desc: '砂の魔神ザイードが残した、古い金のランプ。装備していると、戦いの「道具」から使えて、みんなのMPを少し回復する（1回の戦いで1回）。魔力と守りも上がる。',
   },
 
   // ───── 砂の海賊と砂クジラ（Step 6）─────
   // だいじなもの: 船のかじ（砂の古城の 2階。バルガに わたすと すなかぜ号が 動く）
   ship_rudder: {
     name: '船のかじ', type: 'key',
-    desc: '砂の船「すなかぜ号」のかじ。古城の魔物たちにぬすまれていた。ドゥナのかしらバルガにとどけよう。',
+    desc: '砂の船「すなかぜ号」のかじ。古城の魔物たちにぬすまれていた。ドゥナのかしらバルガに届けよう。',
   },
   // 砂クジラが 落とす（ボスの 品。1人 1つ）: 砂しぶき（マヌーサ）と 毒に 強く、HPと 守りが 上がる
   whale_charm: {
     name: '砂クジラのお守り', type: 'acc', rank: 7, unique: true, bonus: { hp: 30, def: 10 }, resist: { blind: 0.5, poison: 0.6 }, price: 0, sell: 1200,
-    desc: '正気にもどった砂クジラが、お礼にくれたお守り。砂の海の主の力が、やどっている。HPと守りが上がり、マヌーサと毒にかかりにくくなる。',
+    desc: '正気にもどった砂クジラが、お礼にくれたお守り。砂の海の主の力が、宿っている。HPと守りが上がり、マヌーサと毒にかかりにくくなる。',
   },
 
   // ───── 砂の底の神殿と エンディング（Step 7）─────
@@ -102,7 +102,7 @@ export const ITEMS_CH4 = {
   platinum_dagger: { name: 'プラチナダガー', type: 'weapon', rank: 7, cat: 'dagger', atk: 44, bonus: { agi: 6 }, price: 4800, desc: 'プラチナの短剣。羽のように軽く、素早くふるえる。' },
   harpoon: { name: 'ハープーン', type: 'weapon', rank: 7, cat: 'spear', atk: 56, price: 6000, desc: '砂の海の漁で使う、長い鉄のやり。先が大きなカギの形をしている。' },
   platinum_claw: { name: 'プラチナクロー', type: 'weapon', rank: 7, cat: 'claw', atk: 55, bonus: { agi: 4 }, price: 5900, desc: 'プラチナのするどいツメ。' },
-  pirate_whip: { name: '海賊のムチ', type: 'weapon', rank: 7, cat: 'whip', atk: 52, price: 5900, desc: '砂の海賊が使う、船のつなをあんだ長いムチ。マストの上にもとどく。' },
+  pirate_whip: { name: '海賊のムチ', type: 'weapon', rank: 7, cat: 'whip', atk: 52, price: 5900, desc: '砂の海賊が使う、船のつなをあんだ長いムチ。マストの上にも届く。' },
   pearl_staff: { name: 'しんじゅのつえ', type: 'weapon', rank: 7, cat: 'staff', atk: 22, bonus: { mag: 27, heal: 15 }, price: 5700, desc: '砂の海の大きなしんじゅがついたつえ。呪文の力が上がる。' },
   ripple_fan: { name: 'さざなみのおうぎ', type: 'weapon', rank: 7, cat: 'fan', atk: 40, bonus: { agi: 10 }, price: 5200, desc: 'ふると、さざなみのような音がする、青いおうぎ。' },
   platinum_boomerang: { name: 'プラチナブーメラン', type: 'weapon', rank: 7, cat: 'boomerang', atk: 39, price: 6000, desc: 'プラチナでできた、よく飛ぶブーメラン。' },
@@ -148,7 +148,7 @@ export const SHOPS_CH4 = {
     name: 'ハミルのよろず屋',
     kind: 'general',
     keeper: 'よろず屋のおじさん',
-    hello: 'いらっしゃい。水がへって、品物も少なくなっちまったが…\n砂漠の旅のそなえなら、ここでそろうよ。',
+    hello: 'いらっしゃい。水がへって、品物も少なくなっちまったが…\n砂漠の旅の備えなら、ここでそろうよ。',
     items: ['herb', 'antidote', 'moonherb', 'holy_water', 'return_wing', 'guide_thread', 'sand_cloak'],
   },
   // 王都サファラ（Step 3）: 武器と防具の店（ランク6）・市場の 道具屋の 屋台
@@ -186,7 +186,7 @@ export const SHOPS_CH4 = {
     name: 'ドゥナの武器屋',
     kind: 'weapon',
     keeper: '武器と防具の海賊',
-    hello: 'よう、王国のえいゆうさんたち！\n砂の海の向こうから、プラチナの武器がとどいたぜ。\nどれにする？',
+    hello: 'よう、王国のえいゆうさんたち！\n砂の海の向こうから、プラチナの武器が届いたぜ。\nどれにする？',
     items: ['platinum_sword', 'platinum_axe', 'platinum_dagger', 'harpoon', 'platinum_claw', 'pirate_whip', 'pearl_staff', 'ripple_fan', 'platinum_boomerang', 'anchor_bat'],
   },
   duna_armor: {

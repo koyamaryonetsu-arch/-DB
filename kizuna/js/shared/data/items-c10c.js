@@ -34,7 +34,7 @@ const K = C10C_K, SK = C10C_SHOP_K;
 const SHOP = {
   c10cs_mail: { ...A('heavy', 0, SK.lo), name: 'むらさきのよろい', price: 47200, bonus: { hp: 24 }, desc: 'むらさきの星の音の色にそめた、よろい。HPが少し上がる。' },
   c10cs_robe: { ...A('robe', 0, SK.mid), name: 'むらさきのローブ', price: 45000, bonus: { mag: 10 }, desc: 'むらさきの糸で、丁寧におったローブ。魔力が少し上がる。' },
-  c10cs_shield: { ...S(0, SK.mid), name: 'むらさきのたて', price: 44200, desc: 'むらさきの星が1つ、真ん中にかがやく、まるいたて。' },
+  c10cs_shield: { ...S(0, SK.mid), name: 'むらさきのたて', price: 44200, desc: 'むらさきの星が1つ、真ん中にかがやく、丸いたて。' },
   c10cs_helm: { ...H(true, 0, SK.hi), name: 'むらさきのかぶと', price: 45600, bonus: { def: 8 }, desc: 'むらさきのはねかざりのついたかぶと。守りが少し上がる。' },
 };
 
@@ -42,11 +42,11 @@ const TI = { src: 'c10i' };
 const TF = { src: 'c10f' };
 const TREASURE = {
   // 空の 小島
-  c10it_cloud_helm: { ...H(true, 4, K.i2), ...TI, name: '雲の上のかぶと', bonus: { hp: 54, agi: 14 }, resist: { wind: 0.85, bolt: 0.9 }, desc: 'ふわふわの雲のかざりがついた、かるいかぶと。HPと素早さが上がる。風に少し強い。' },
+  c10it_cloud_helm: { ...H(true, 4, K.i2), ...TI, name: '雲の上のかぶと', bonus: { hp: 54, agi: 14 }, resist: { wind: 0.85, bolt: 0.9 }, desc: 'ふわふわの雲のかざりがついた、軽いかぶと。HPと素早さが上がる。風に少し強い。' },
   c10it_bridge_gi: { ...A('gi', 4, K.i5), ...TI, name: '音の橋の道着', bonus: { agi: 20, str: 14 }, resist: { bolt: 0.85 }, desc: '5色の光の糸で、ぬいとった道着。素早さと力が上がる。雷に少し強い。' },
   // 少年の とりで
   c10ft_belt_mail: { ...A('heavy', 4, K.f3), ...TF, name: '工場の鋼よろい', bonus: { hp: 62, def: 10 }, resist: { fire: 0.85, blind: 0.8 }, desc: 'ベルトの工場の、鋼でできたよろい。HPと守りが上がる。炎に少し強い。' },
-  c10ft_star_shield: { ...S(4, K.f6), ...TF, name: '星明かりのたて', bonus: { hp: 58, heal: 14 }, resist: { dark: 0.85, light: 0.9 }, desc: 'びんの中の星の光を、とじこめたたて。HPと回復の力が上がる。闇に少し強い。' },
+  c10ft_star_shield: { ...S(4, K.f6), ...TF, name: '星明かりのたて', bonus: { hp: 58, heal: 14 }, resist: { dark: 0.85, light: 0.9 }, desc: 'びんの中の星の光を、閉じ込めたたて。HPと回復の力が上がる。闇に少し強い。' },
 };
 
 // ───── ボスの 品（src: 'pastboss'。かならず 1つずつ）─────
@@ -55,12 +55,12 @@ const BOSS = {
   // たいさムスカリ: 花の しるしの バッジ
   c10cb_badge: {
     ...C(3), ...PB, boss: 'c10c_muscari', unique: true, name: '花のしるしのバッジ', bonus: { hp: 128, str: 34, def: 32, mag: 30, agi: 33, heal: 30 }, resist: { bolt: 0.85, paralyze: 0.6 },
-    desc: 'たいさのぼうしについていた、花のしるしのバッジ。だれでも装備でき、すべての力が大きく上がる。雷に強い。',
+    desc: 'たいさのぼうしについていた、花のしるしのバッジ。だれでも装備でき、全ての力が大きく上がる。雷に強い。',
   },
   // アルゴル: 灰色の 星の かけら
   c10cb_gray_star: {
     ...C(3), ...PB, boss: 'c10c_algol', unique: true, name: '灰色の星のかけら', bonus: { hp: 126, str: 30, def: 32, mag: 36, agi: 33, heal: 30 }, resist: { dark: 0.85, silence: 0.6 },
-    desc: '少年のマントから、こぼれおちた小さな星のかけら。だれでも装備でき、すべての力が大きく上がる。闇に強い。',
+    desc: '少年のマントから、こぼれおちた小さな星のかけら。だれでも装備でき、全ての力が大きく上がる。闇に強い。',
   },
 };
 

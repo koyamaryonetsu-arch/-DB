@@ -11,11 +11,11 @@
 //  8. 湯けむりのなぞなぞ（温泉の里ユノハ）… なぞとき
 //  9. はぐれマグマゴーレム（ホシフル村の 見張り）… 強い 魔物の 退治
 // 10. 迷宮の探検家（大迷宮 地下6階の 宝探しのダイゴ）… 大迷宮の 中の さがし物
-import { LAB_FLAGS } from '../maps/labyrinth.js?v=2c05a166649e';
-import { medalSteps } from './story-lab.js?v=2c05a166649e';
-import { FAMILY_SCRIPTS, FAMILY_STORY_SCRIPTS, familySubQuests, familyDoneQuests } from './sidequests-family.js?v=2c05a166649e';
+import { LAB_FLAGS } from '../maps/labyrinth.js?v=b4a0d7e779b4';
+import { medalSteps } from './story-lab.js?v=b4a0d7e779b4';
+import { FAMILY_SCRIPTS, FAMILY_STORY_SCRIPTS, familySubQuests, familyDoneQuests } from './sidequests-family.js?v=b4a0d7e779b4';
 // 第6章 Step 3・4（A）: 時のタイムカプセル・千年前のレシピ・ちびアステルのたからもの（sidequests-ch6.js）
-import { ch6SubQuests, ch6DoneQuests } from './sidequests-ch6.js?v=2c05a166649e';
+import { ch6SubQuests, ch6DoneQuests } from './sidequests-ch6.js?v=b4a0d7e779b4';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -31,8 +31,8 @@ export const SIDE_QUESTS = [
   { id: 'star', name: '星読みの塔', done: 'q_star_done2' },
   { id: 'ruin', name: '古代都市のなぞ', done: 'q_ruin_done' },
   { id: 'wood', name: '船大工の鉄木', done: 'q_wood_done' },
-  { id: 'seed', name: '花の種のとどけ物', done: 'q_seed_done' },
-  { id: 'kraken', name: 'あばれる大王イカ', done: 'q_kraken_done' },
+  { id: 'seed', name: '花の種の届け物', done: 'q_seed_done' },
+  { id: 'kraken', name: '暴れる大王イカ', done: 'q_kraken_done' },
   { id: 'scale', name: '古竜のうろこ', done: 'q_scale_done' },
   { id: 'riddle', name: '湯煙のなぞなぞ', done: 'q_riddle_done' },
   { id: 'golem', name: 'はぐれマグマゴーレム', done: 'q_golem_done' },
@@ -51,27 +51,27 @@ export function labSubQuests(c, f, has) {
   }
   if (f('q_star_start') && !f('q_star_done2')) {
     const n = Math.min(5, countOf(c, 'star_shard'));
-    if (!f('q_star_lens')) q({ name: '星読みの塔', who: 'q_star_reader', ready: n >= 5, text: n >= 5 ? '星読みのナジュムにわたそう' : `星のかけら ${n}/5`, hint: '星のかけらは、フィールドのきらきらや、町のつぼでよく見つかる。5つ集めて、星読みのナジュムにとどけよう。' });
-    else q({ name: '星読みの塔', who: 'q_star_reader', ready: true, text: '夜に星読みのナジュムをたずねよう', hint: '星読みのナジュムは、夜にまた来てほしいと言っていた。宿屋で「夜まで休む」と、すぐ夜になる。' });
+    if (!f('q_star_lens')) q({ name: '星読みの塔', who: 'q_star_reader', ready: n >= 5, text: n >= 5 ? '星読みのナジュムに渡そう' : `星のかけら ${n}/5`, hint: '星のかけらは、フィールドのきらきらや、町のつぼでよく見つかる。5つ集めて、星読みのナジュムに届けよう。' });
+    else q({ name: '星読みの塔', who: 'q_star_reader', ready: true, text: '夜に星読みのナジュムを訪ねよう', hint: '星読みのナジュムは、夜にまた来てほしいと言っていた。宿屋で「夜まで休む」と、すぐ夜になる。' });
   }
   if (f('q_ruin_start') && !f('q_ruin_done')) {
     q(has('tablet_copy')
-      ? { name: '古代都市のなぞ', who: 'hassan', ready: true, text: '王都の学者ハサンに石板の写しを見せよう', hint: '石板の写しを、王都サファラの学者ハサンにとどけよう。' }
+      ? { name: '古代都市のなぞ', who: 'hassan', ready: true, text: '王都の学者ハサンに石板の写しを見せよう', hint: '石板の写しを、王都サファラの学者ハサンに届けよう。' }
       : { name: '古代都市のなぞ', who: 'hassan', find: 'lab_dragon', ready: false, text: '大迷宮の一番下の石板を写そう', hint: '砂の古代都市は、砂の海の東のはし。大迷宮の一番下、地下10階に石板があるらしい。' });
   }
   if (f('q_wood_start') && !f('q_wood_done')) {
     q(has('ancient_ironwood')
-      ? { name: '船大工の鉄木', who: 'c4_d_wright', ready: true, text: 'ドゥナの船大工ドックにとどけよう', hint: '古代の鉄木を、砂の港ドゥナの船大工ドックにとどけよう。' }
+      ? { name: '船大工の鉄木', who: 'c4_d_wright', ready: true, text: 'ドゥナの船大工ドックに届けよう', hint: '古代の鉄木を、砂の港ドゥナの船大工ドックに届けよう。' }
       : { name: '船大工の鉄木', who: 'c4_d_wright', find: 'q_ironwood', ready: false, text: '大迷宮の地下4階で探そう', hint: '古代の鉄木は、大迷宮の地下4階の、砂の川の南にあるらしい。流れの先をよく見よう。' });
   }
   if (f('q_seed_start') && !f('q_seed_done')) {
-    if (!f('q_seed_given')) q({ name: '花の種のとどけ物', who: 'obaba', ready: true, text: 'ユノハの湯守りのおばばにとどけよう', hint: 'ルミナの花の種を、温泉の里ユノハの湯守りのおばばにとどけよう。シロガネ地方の南だ。' });
-    else q({ name: '花の種のとどけ物', who: 'q_flower_girl', ready: true, text: 'ルミナの町のポーラに温泉まんじゅうをとどけよう', hint: '温泉まんじゅうが、さめないうちに。ルミナの町の花屋ポーラにとどけよう。' });
+    if (!f('q_seed_given')) q({ name: '花の種の届け物', who: 'obaba', ready: true, text: 'ユノハの湯守りのおばばに届けよう', hint: 'ルミナの花の種を、温泉の里ユノハの湯守りのおばばに届けよう。シロガネ地方の南だ。' });
+    else q({ name: '花の種の届け物', who: 'q_flower_girl', ready: true, text: 'ルミナの町のポーラに温泉まんじゅうを届けよう', hint: '温泉まんじゅうが、さめないうちに。ルミナの町の花屋ポーラに届けよう。' });
   }
   if (f('q_kraken_start') && !f('q_kraken_done')) {
     q(f('q_kraken_win')
-      ? { name: 'あばれる大王イカ', who: 'q_fisher', ready: true, text: 'カモメ港の漁師カイに知らせよう', hint: '大王イカをしずめた。カモメ港の漁師カイに知らせよう。' }
-      : { name: 'あばれる大王イカ', who: 'q_fisher', find: 'q_kraken', ready: false, text: 'カモメ港の南の海で大王イカをしずめよう', hint: '大王イカは、カモメ港の南の海にいる。船で近づこう。雷がよく効くはずだ。' });
+      ? { name: '暴れる大王イカ', who: 'q_fisher', ready: true, text: 'カモメ港の漁師カイに知らせよう', hint: '大王イカを鎮めた。カモメ港の漁師カイに知らせよう。' }
+      : { name: '暴れる大王イカ', who: 'q_fisher', find: 'q_kraken', ready: false, text: 'カモメ港の南の海で大王イカを鎮めよう', hint: '大王イカは、カモメ港の南の海にいる。船で近づこう。雷がよく効くはずだ。' });
   }
   if (f('q_scale_start') && !f('q_scale_done')) {
     q(has('old_dragon_scale')
@@ -83,12 +83,12 @@ export function labSubQuests(c, f, has) {
   }
   if (f('q_golem_start') && !f('q_golem_done')) {
     q(f('q_golem_win')
-      ? { name: 'はぐれマグマゴーレム', who: 'q_vguard', ready: true, text: 'ホシフル村の見張りのドンクに知らせよう', hint: 'マグマゴーレムをしずめた。ホシフル村の見張りのドンクに知らせよう。' }
-      : { name: 'はぐれマグマゴーレム', who: 'q_vguard', find: 'q_golem', ready: false, text: 'ミドリナ地方の東の平原でしずめよう', hint: 'マグマゴーレムは、ミドリナ地方の東の平原にいる。氷の呪文がよく効くはずだ。' });
+      ? { name: 'はぐれマグマゴーレム', who: 'q_vguard', ready: true, text: 'ホシフル村の見張りのドンクに知らせよう', hint: 'マグマゴーレムを鎮めた。ホシフル村の見張りのドンクに知らせよう。' }
+      : { name: 'はぐれマグマゴーレム', who: 'q_vguard', find: 'q_golem', ready: false, text: 'ミドリナ地方の東の平原で鎮めよう', hint: 'マグマゴーレムは、ミドリナ地方の東の平原にいる。氷の呪文がよく効くはずだ。' });
   }
   if (f('q_daigo_start') && !f('q_daigo_done')) {
     q(has('daigo_compass')
-      ? { name: '迷宮の探検家', who: 'q_daigo', ready: true, text: '地下6階のダイゴにとどけよう', hint: 'ダイゴのコンパスを、大迷宮の地下6階のダイゴにとどけよう。' }
+      ? { name: '迷宮の探検家', who: 'q_daigo', ready: true, text: '地下6階のダイゴに届けよう', hint: 'ダイゴのコンパスを、大迷宮の地下6階のダイゴに届けよう。' }
       : { name: '迷宮の探検家', who: 'q_daigo', find: 'q_compass', ready: false, text: '大迷宮の地下7階で探そう', hint: 'ダイゴのコンパスは、真っ暗な地下7階の、南のほうに落ちているらしい。' });
   }
   // 第39回 C・第41回: お仕事いらい板の たのまれごと（sidequests-family.js・sidequests-work.js）
@@ -125,11 +125,11 @@ const camelOwner = (x) => {
       ['flag', 'q_camel_done'],
     ];
   }
-  if (x.flag('q_camel_start')) return S(HARID, 'コブタは、ハミルの西の砂漠へ歩いていったらしい。', '背中に赤いしきものをのせた、のんびりしたラクダだよ。');
+  if (x.flag('q_camel_start')) return S(HARID, 'コブタは、ハミルの西の砂漠へ歩いていったらしい。', '背中に赤いしきものを乗せた、のんびりしたラクダだよ。');
   return [
-    ...S(HARID, 'こまった…こまったぞ…。', 'うちのラクダの「コブタ」が、ゆうべから帰ってこないんだ。'),
-    ...S(HARID, '水が少なくて、水を探しに行ってしまったのかもしれない。\nハミルの西の砂漠のほうへ、足跡がつづいていたんだが…。'),
-    ['choice', 'コブタを探してあげる？', ['さがす', 'ごめんね'], [
+    ...S(HARID, 'こまった…こまったぞ…。', 'うちのラクダの「コブタ」が、夕べから帰ってこないんだ。'),
+    ...S(HARID, '水が少なくて、水を探しに行ってしまったのかもしれない。\nハミルの西の砂漠のほうへ、足跡が続いていたんだが…。'),
+    ['choice', 'コブタを探してあげる？', ['探す', 'ごめんね'], [
       [...S(HARID, '本当かい！ありがとう！\n見つけたら、話しかけてやってくれ。人なつっこいやつだから、ついてくるはずだ。'), ['flag', 'q_camel_start']],
       [...S(HARID, 'そうか…。')],
     ]],
@@ -152,10 +152,10 @@ const starReader = (x) => {
   if (x.flag('q_star_lens')) {
     if (!x.night) return S(NAJUM, '望遠鏡は、すっかり直ったぞい。', '星は、夜でなければ見えん。\n夜になったら、また来ておくれ。');
     return [
-      ...S(NAJUM, 'おお、来たか！ちょうどよい。\nさあ、いっしょに望遠鏡をのぞいてみなされ。'),
+      ...S(NAJUM, 'おお、来たか！ちょうどよい。\nさあ、一緒に望遠鏡をのぞいてみなされ。'),
       ['fade', 'out'], ['sfx', 'sparkle'], ['wait', 700], ['fade', 'in'],
-      ...N('望遠鏡のむこうに、たくさんの星が、宝石のようにかがやいている…。'),
-      ...N('…その星空の、ずっとおくに。\n雲の海にうかぶ、大きな島が見える…！'),
+      ...N('望遠鏡の向こうに、たくさんの星が、宝石のようにかがやいている…。'),
+      ...N('…その星空の、ずっと奥に。\n雲の海にうかぶ、大きな島が見える…！'),
       ...S(NAJUM, 'あれが「空にうかぶ島」じゃ。', 'わしは何年もあの島を見てきたが…\nこの1年で、島が少しずつ、下へしずんでおる。'),
       ...S(NAJUM, '星読みの古い言い伝えでは、\n「大地の星が消えるとき、空の島はしずむ」という…。', 'なにか、大きなことが起ころうとしておるのかもしれん。'),
       ...S(NAJUM, '…いや、すまん。くらい話をしてしもうた。\nこれは、望遠鏡のお礼じゃ。わしの若いころのぼうしでな。'),
@@ -176,7 +176,7 @@ const starReader = (x) => {
   }
   return [
     ...S(NAJUM, 'おお、旅の人。砂嵐が晴れて、やっと星が見えるようになった。', '…と思ったら、望遠鏡のレンズに砂がついて、よく見えんのじゃ。'),
-    ...S(NAJUM, 'レンズをみがくには「星のかけら」が5ついるのじゃ。\nもし持っていたら、わけてくれんかの。'),
+    ...S(NAJUM, 'レンズを磨くには「星のかけら」が5ついるのじゃ。\nもし持っていたら、分けてくれんかの。'),
     ['choice', '星のかけらを集めてくる？', ['集めてくる', 'またこんど'], [
       [...S(NAJUM, 'ありがたい！\n5つ集まったら、持ってきておくれ。'), ['flag', 'q_star_start']],
       [...S(NAJUM, 'そうか…。気が向いたら、たのむよ。')],
@@ -192,7 +192,7 @@ const hassanQuest = (x, base) => {
     return [
       ...S(HASSAN, 'おお…！これは、古代都市カルナの石板の写し！\nどれどれ…。'),
       ['takeItem', 'tablet_copy', 1],
-      ...S(HASSAN, '「竜と王は、星をあおぎ、大地をまもった。\n空の島は、大地の星によって、空にうかぶ」…。'),
+      ...S(HASSAN, '「竜と王は、星をあおぎ、大地を守った。\n空の島は、大地の星によって、空にうかぶ」…。'),
       ...S(HASSAN, '大地の星…空の島…。\nふむ、女王様のおっしゃっていた「空にうかぶ島」と、関係がありそうじゃな。'),
       ...S(HASSAN, 'よくぞ、古竜のねどこまで行ってきてくれた。\nこれは、古代都市の王の腕輪じゃ。わしより、おぬしたちが持っておるべきじゃろう。'),
       ['item', 'ancient_bangle', 1], ...medalSteps('q_ruin', 2),
@@ -206,7 +206,7 @@ const hassanQuest = (x, base) => {
     ...S(HASSAN, 'それは、砂の国ができるより、ずっと前の都市「古代都市カルナ」の門にちがいない！',
       '言い伝えでは、都市の下に大きな迷宮があり、\nその一番下に、古き竜と、古い石板がねむっておるという。'),
     ['choice', '石板を写してくる？', ['行ってくる', 'またこんど'], [
-      [...S(HASSAN, 'たのもしいのう！\n弟子のユスフも、もう古代都市へ行っておる。くわしいことは、ユスフに聞くとよい。',
+      [...S(HASSAN, 'たのもしいのう！\n弟子のユスフも、もう古代都市へ行っておる。詳しいことは、ユスフに聞くとよい。',
         '砂の古代都市へは、ドゥナからすなかぜ号で、砂の海の東のはしへ。'), ['flag', 'q_ruin_start']],
       [...S(HASSAN, 'そうか。気が向いたら、たのむぞい。')],
     ]],
@@ -228,11 +228,11 @@ const wrightQuest = (x) => {
       ['flag', 'q_wood_done'],
     ];
   }
-  if (x.flag('q_wood_start')) return S(DOCK, '古代の鉄木は、古代都市の大迷宮の、地下4階あたりにあるらしい。', '砂の川がながれてるって話だ。流れにのまれるなよ！');
+  if (x.flag('q_wood_start')) return S(DOCK, '古代の鉄木は、古代都市の大迷宮の、地下4階辺りにあるらしい。', '砂の川が流れてるって話だ。流れにのまれるなよ！');
   return [
     ...S(DOCK, 'よう、えいゆうさんたち。\nすなかぜ号を、もっと速くしてえんだが…いい木がなくてな。'),
     ...S(DOCK, '昔の船大工は「古代の鉄木」って木を使ったそうだ。\n鉄みてえにかたくて、何千年たってもくさらねえ。',
-      '砂の古代都市の大迷宮の、地下4階あたりにあるって話だが…。'),
+      '砂の古代都市の大迷宮の、地下4階辺りにあるって話だが…。'),
     ['choice', '古代の鉄木を取ってくる？', ['取ってくる', 'またこんど'], [
       [...S(DOCK, 'たのんだぜ！\n礼は、はずむからよ！'), ['flag', 'q_wood_start']],
       [...S(DOCK, 'そうか。ま、気が向いたらな。')],
@@ -255,17 +255,17 @@ const flowerGirl = (x) => {
     return [
       ...S(POLA, 'あっ、おかえりなさい！\n…温泉まんじゅう？おばばさんから！？'),
       ['takeItem', 'onsen_manju', 1],
-      ...S(POLA, 'もぐもぐ…おいしい〜！\nとどけてくれて、本当にありがとう！'),
+      ...S(POLA, 'もぐもぐ…おいしい〜！\n届けてくれて、本当にありがとう！'),
       ...S(POLA, 'これ、お店のおきゃくさんがくれた、ちょっとめずらしい物なの。\nお礼に、どうぞ！'),
       ...medalSteps('q_seed', 2), ['item', 'seed_hp', 1],
       ['flag', 'q_seed_done'],
     ];
   }
-  if (x.flag('q_seed_start')) return S(POLA, '温泉の里ユノハは、シロガネ地方の南よ。', '湯守りのおばばさんに、花の種をとどけてね！');
+  if (x.flag('q_seed_start')) return S(POLA, '温泉の里ユノハは、シロガネ地方の南よ。', '湯守りのおばばさんに、花の種を届けてね！');
   return [
     ...S(POLA, 'いらっしゃい！わたしは花屋のポーラ。'),
     ...S(POLA, '温泉の里ユノハの湯守りのおばばさんが、\n「湯煙の中に、花を植えたい」って手紙をくれたの。', 'でも、ユノハはとっても遠くて…。'),
-    ['choice', 'ルミナの花の種をとどける？', ['とどける', 'ごめんね'], [
+    ['choice', 'ルミナの花の種を届ける？', ['届ける', 'ごめんね'], [
       [...S(POLA, 'ありがとう！\nルミナの花は、寒い所でも、元気にさくのよ。'), ['item', 'lumina_seeds', 1], ['flag', 'q_seed_start']],
       [...S(POLA, 'そう…。また来てね。')],
     ]],
@@ -274,10 +274,10 @@ const flowerGirl = (x) => {
 const obabaSeeds = (x) => {
   if (!x.has('lumina_seeds') || x.flag('q_seed_given')) return null;
   return [
-    ...S('湯守りのおばば', 'おや？それは…ルミナの花の種じゃないか！\nポーラちゃんが、とどけてくれたのかい。'),
+    ...S('湯守りのおばば', 'おや？それは…ルミナの花の種じゃないか！\nポーラちゃんが、届けてくれたのかい。'),
     ['takeItem', 'lumina_seeds', 1],
-    ...S('湯守りのおばば', 'ありがたいねえ。さっそく、温泉のまわりに植えるとしよう。'),
-    ...S('湯守りのおばば', '掃除ゃ、これをポーラちゃんにとどけておくれ。\nユノハ名物の、温泉まんじゅうじゃよ。'),
+    ...S('湯守りのおばば', 'ありがたいねえ。さっそく、温泉の周りに植えるとしよう。'),
+    ...S('湯守りのおばば', '掃除ゃ、これをポーラちゃんに届けておくれ。\nユノハ名物の、温泉まんじゅうじゃよ。'),
     ['item', 'onsen_manju', 1],
     ['flag', 'q_seed_given'],
   ];
@@ -286,20 +286,20 @@ const obabaSeeds = (x) => {
 // ───────────── 6. あばれる大王イカ（カモメ港）─────────────
 const KAI = '漁師のカイ';
 const fisher = (x) => {
-  if (x.flag('q_kraken_done')) return S(KAI, 'あれから、海がしずかになったよ。', 'また魚がとれるようになった。\nあんたたちは、カモメ港の英雄だ！');
+  if (x.flag('q_kraken_done')) return S(KAI, 'あれから、海が静かになったよ。', 'また魚がとれるようになった。\nあんたたちは、カモメ港の英雄だ！');
   if (x.flag('q_kraken_win')) {
     return [
-      ...S(KAI, 'なんだって！？\nあの大王イカを、しずめてくれたのか！'),
-      ...S(KAI, 'ありがとう…！これで、また海に出られる！', 'これは、うちのばあちゃんがあんだ服だ。\n渦潮にも負けない、じょうぶな服だよ。'),
+      ...S(KAI, 'なんだって！？\nあの大王イカを、鎮めてくれたのか！'),
+      ...S(KAI, 'ありがとう…！これで、また海に出られる！', 'これは、うちのばあちゃんがあんだ服だ。\n渦潮にも負けない、丈夫な服だよ。'),
       ['item', 'whirl_clothes', 1], ...medalSteps('q_kraken', 1),
       ['flag', 'q_kraken_done'],
     ];
   }
-  if (x.flag('q_kraken_start')) return S(KAI, '大王イカは、港の南の海にいるんだ。', '船で近づけば、出てくるはずだ。\n雷がよく効くって、むかしから言われてる。');
+  if (x.flag('q_kraken_start')) return S(KAI, '大王イカは、港の南の海にいるんだ。', '船で近づけば、出てくるはずだ。\n雷がよく効くって、昔から言われてる。');
   return [
     ...S(KAI, 'こまったなあ…。', 'ここのところ、港の南の海に、とてつもなく大きな大王イカが出るんだ。'),
-    ...S(KAI, 'むかし、海鳴りの洞窟の大王イカを、だれかがやっつけたって話だが…\nあれよりも、ずっと大きいんだ。', 'おかげで、漁に出られなくてさ。'),
-    ['choice', '大王イカをしずめる？', ['まかせて', 'またこんど'], [
+    ...S(KAI, '昔、海鳴りの洞窟の大王イカを、だれかがやっつけたって話だが…\nあれよりも、ずっと大きいんだ。', 'おかげで、漁に出られなくてさ。'),
+    ['choice', '大王イカを鎮める？', ['任せて', 'またこんど'], [
       [...S(KAI, '本当かい！\n港の南の海だ。たのんだよ！'), ['flag', 'q_kraken_start']],
       [...S(KAI, 'そうか…。')],
     ]],
@@ -307,7 +307,7 @@ const fisher = (x) => {
 };
 const kraken = (x) => (x.flag('q_kraken_win') ? [] : [
   ['bgm', null],
-  ...N('ザバァァン…！', '海の中から、とてつもなく大きな大王イカがあらわれた！'),
+  ...N('ザバァァン…！', '海の中から、とてつもなく大きな大王イカが現れた！'),
   ['battle', 'q_kraken'],
   ['bgm', null],
   ...N('大王イカは、しおしおと海のそこへしずんでいった…。', '（カモメ港の漁師カイに知らせよう）'),
@@ -354,7 +354,7 @@ function riddleSteps(i) {
   if (i >= RIDDLES.length) {
     return [
       ...S(RID, 'なんと、3つとも正解じゃ！\nおぬしたち、なかなかやるのう！'),
-      ...S(RID, 'ごほうびじゃ。温泉でみがいた、ぴかぴかのメダルじゃよ。'),
+      ...S(RID, 'ごほうびじゃ。温泉で磨いた、ぴかぴかのメダルじゃよ。'),
       ...medalSteps('q_riddle', 2), ['item', 'seed_str', 1],
       ['flag', 'q_riddle_done'],
     ];
@@ -397,7 +397,7 @@ const vguard = (x) => {
     ...S(DONK, 'おお、{name}！村に帰ってきてたのか。'),
     ...S(DONK, 'じつは、ミドリナ地方の東の平原に、\nとても強いマグマゴーレムが、どこからかはぐれてきたんだ。',
       '旅人もこわがって、近づけない。\nおれたちじゃ、とても歯が立たなくて…。'),
-    ['choice', 'マグマゴーレムをしずめる？', ['まかせて', 'またこんど'], [
+    ['choice', 'マグマゴーレムをしずめる？', ['任せて', 'またこんど'], [
       [...S(DONK, 'たのもしいなあ！\n東の平原の、北のほうだ。気を付けてな！'), ['flag', 'q_golem_start']],
       [...S(DONK, 'そうか…。')],
     ]],
@@ -405,7 +405,7 @@ const vguard = (x) => {
 };
 const golem = (x) => (x.flag('q_golem_win') ? [] : [
   ['bgm', null],
-  ...N('ゴゴゴゴ…！', 'まっかにもえる大きな岩の魔物が、ゆっくりと振り向いた！'),
+  ...N('ゴゴゴゴ…！', '真っ赤に燃える大きな岩の魔物が、ゆっくりと振り向いた！'),
   ['battle', 'q_golem'],
   ['bgm', null],
   ...N('マグマゴーレムの体の火が、すうっと消えていった…。', 'ゴーレムは、ただの大きな岩になった。\n（ホシフル村の見張りのドンクに知らせよう）'),
@@ -430,7 +430,7 @@ const daigo = (x) => {
   return [
     ...S(DAIGO, 'おっ、人だ！助かった…！\nおれは宝探しのダイゴ。ルミナの町で、宝の地図を売ってるだろ？'),
     ...S(DAIGO, '古代の大迷宮の宝を探しに来たんだが…\n下の階の暗闇で、大事なコンパスを落としちまって。', 'それから、ずっとここで休んでるってわけさ。'),
-    ['choice', 'コンパスを探してあげる？', ['さがす', 'ごめんね'], [
+    ['choice', 'コンパスを探してあげる？', ['探す', 'ごめんね'], [
       [...S(DAIGO, 'ありがてえ！\n下の地下7階の、南のほうだと思う。たのんだぜ！'), ['flag', 'q_daigo_start']],
       [...S(DAIGO, 'そうか…。ま、もう少し休んでいくか…。')],
     ]],

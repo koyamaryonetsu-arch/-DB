@@ -11,8 +11,8 @@
 // ・知らせ: 遊んでいる 相手には その 場で（戦いの 中なら 終わってから）。いない 人は c.tavernNews に のこし、
 //   つぎに 入った 時に 出す（recruit-share.js の tavernNewsText が この 文を 使う）
 // ・数・相手・品物は ぜんぶ サーバーで たしかめる（クライアントの 言う ことは 信じない）
-import { ITEMS } from '../data/items.js?v=2c05a166649e';
-import { itemCount, addItem, removeItem } from '../stats.js?v=2c05a166649e';
+import { ITEMS } from '../data/items.js?v=b4a0d7e779b4';
+import { itemCount, addItem, removeItem } from '../stats.js?v=b4a0d7e779b4';
 
 export const GIFT_STACK_MAX = 99;
 const NEWS_MAX = 10; // recruit-share.js の TAVERN_NEWS_MAX と 同じ
@@ -93,5 +93,5 @@ export function giftNewsText(n, now = false) {
   const name = own(ITEMS, n?.item) ? ITEMS[n.item].name : '道具';
   const k = Math.max(1, Math.floor(Number(n?.n) || 1));
   const from = String(n?.from || '家族');
-  return now ? `${from}から${qtyText(name, k)}もらった！` : `${from}から${name}${k > 1 ? `が${k}こ` : 'が'}とどいていた！\n（袋に入っているよ）`;
+  return now ? `${from}から${qtyText(name, k)}もらった！` : `${from}から${name}${k > 1 ? `が${k}こ` : 'が'}届いていた！\n（袋に入っているよ）`;
 }

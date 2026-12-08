@@ -3,21 +3,21 @@
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ（ボスの 正体・先の 場面は 書かない）
 //   3回目は「仲間もつれて来い」… ひとりだけ（仲間 なし）では どちらも 勝てない 強さ（tools/sim-ch9.mjs の PARTY=solo）
 //   ここで mergeBossHints を よぶ（encounters-c9a.js が import する）。もう一度 いどむ 行き先（retry）は A班の 台本の id を A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=2c05a166649e';
-import { C9A_BATTLE } from '../maps/c9a-flags.js?v=2c05a166649e';
+import { mergeBossHints } from './boss-hints.js?v=b4a0d7e779b4';
+import { C9A_BATTLE } from '../maps/c9a-flags.js?v=b4a0d7e779b4';
 
 export const C9A_HINT_WHO = 'ノクト';
 // 第110回 M班: しくみを へらした 形に 合わせた（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
 export const C9A_BOSS_HINTS = {
   [C9A_BATTLE.trio]: [
-    '3人組のメカは、ふつうに強いぞ。回復をわすれるな。',
-    'すいこみ口をこわすと、メカが1回休むぞ。',
-    'すいこみ口をこわして、休んでいる間に、たたみかけろ。仲間もつれて来い。',
+    '3人組のメカは、普通に強いぞ。回復を忘れるな。',
+    '吸い込み口をこわすと、メカが1回休むぞ。',
+    '吸い込み口をこわして、休んでいる間に、たたみかけろ。仲間もつれて来い。',
   ],
   [C9A_BATTLE.trial]: [
     '夜明けまで、たえればいい。火が消えると、力が弱くなるぞ。',
-    '火がある者が「明かりをわける」で、となりに分けてやれ。',
-    '大きな一撃を当てると、夜明けが近づく。回復をわすれるな。仲間もつれて来い。',
+    '火がある者が「明かりを分ける」で、となりに分けてやれ。',
+    '大きな一撃を当てると、夜明けが近づく。回復を忘れるな。仲間もつれて来い。',
   ],
 };
 

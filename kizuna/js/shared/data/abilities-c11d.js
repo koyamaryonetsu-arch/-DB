@@ -17,7 +17,7 @@ export const NAMES = 'm11q_names';
 export const SCENE = 'm11q_eight';
 export const EIGHT_AFTER = 'm11q_eight2';
 // スピカの さいごの ごほうび（c11_act4）の 技の 名前（battle-c11d.js の c11dGlowEight）
-export const EIGHT_SONG_NAME = '八つの音のうた';
+export const EIGHT_SONG_NAME = '八つの音の歌';
 export const C11D_ABILITIES = {
   // ── プリズムナイト ──
   m11d_kn_slash: {
@@ -27,8 +27,8 @@ export const C11D_ABILITIES = {
   },
   m11d_kn_prism: {
     name: 'にじのかけら', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [112, 126], thr: 99, element: 'light' }, cast: '{a}のよろいから、にじ色のかけらが、とびちった！', anim: 'c11w_prism',
-    desc: 'にじ色のかけらをとばして、敵みんなに光のダメージ。',
+    effect: { type: 'magic', base: [112, 126], thr: 99, element: 'light' }, cast: '{a}のよろいから、にじ色のかけらが、飛び散った！', anim: 'c11w_prism',
+    desc: 'にじ色のかけらを飛ばして、敵みんなに光のダメージ。',
   },
   // ── かんむりどり ──
   m11d_cr_peck: {
@@ -38,7 +38,7 @@ export const C11D_ABILITIES = {
   },
   m11d_cr_proud: {
     name: 'いばりのポーズ', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'debuff', stat: 'atk', mult: 0.82, chance: 0.6 }, cast: '{a}が「えっへん！」と、むねをはった。{t}は、気が引けてしまった…', anim: 'c11w_proud',
+    effect: { type: 'debuff', stat: 'atk', mult: 0.82, chance: 0.6 }, cast: '{a}が「えっへん！」と、胸をはった。{t}は、気が引けてしまった…', anim: 'c11w_proud',
     desc: 'いばって見せて、1人の力を下げる。',
   },
   // ── まばゆどり ──
@@ -49,7 +49,7 @@ export const C11D_ABILITIES = {
   },
   m11d_dz_flash: {
     name: 'まぶしいはばたき', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'status', status: 'blind', chance: 0.2, turns: [1, 2] }, cast: '{a}が、白いはねを、ぱあっとひろげた！', anim: 'c11w_flash',
+    effect: { type: 'status', status: 'blind', chance: 0.2, turns: [1, 2] }, cast: '{a}が、白いはねを、ぱあっと広げた！', anim: 'c11w_flash',
     desc: 'まぶしくはばたいて、敵みんなの目をくらませることがある。',
   },
   // ── てかがみ ──
@@ -71,7 +71,7 @@ export const C11D_ABILITIES = {
   },
   m11d_dw_sun: {
     name: 'あさひのほのお', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [112, 126], thr: 99, element: 'fire' }, cast: '{a}のけんから、朝日のような火が、ひろがった！', anim: 'c11w_sun',
+    effect: { type: 'magic', base: [112, 126], thr: 99, element: 'fire' }, cast: '{a}のけんから、朝日のような火が、広がった！', anim: 'c11w_sun',
     desc: '朝日のような火で、敵みんなに炎のダメージ。',
   },
   // ── ほしのかけら ──
@@ -105,7 +105,7 @@ export const C11D_ABILITIES = {
   },
   m11u_hands: {
     name: '手鏡のきらきら', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [700, 740], thr: 99, element: 'light' }, cast: '{a}のまわりの手鏡が、いっせいに光を跳ね返した！', anim: 'c10m_hands',
+    effect: { type: 'magic', base: [700, 740], thr: 99, element: 'light' }, cast: '{a}の周りの手鏡が、一斉に光を跳ね返した！', anim: 'c10m_hands',
     desc: '手鏡の光で、敵みんなに光のダメージ。',
   },
   m11u_whip: {
@@ -116,28 +116,28 @@ export const C11D_ABILITIES = {
   m11u_moon: {
     name: '月のしずく光', kind: 'monster', mp: 0, target: 'enemies',
     effect: { type: 'magic', base: [700, 740], thr: 99, element: 'ice' }, cast: '{a}「月の光は、つめとうございます」', anim: 'c11o_moon',
-    desc: 'つめたい月の光で、敵みんなに氷のダメージ。',
+    desc: '冷たい月の光で、敵みんなに氷のダメージ。',
   },
   [BACK_HIT.mirror]: {
-    name: 'うしろから手鏡', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 0.42 }, cast: '{a}が、うしろから、手鏡の光を{t}にちらっとあてた。', anim: 'c10m_glare',
-    desc: 'うしろから、1人に小さなダメージ。',
+    name: '後ろから手鏡', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'phys', mult: 0.42 }, cast: '{a}が、後ろから、手鏡の光を{t}にちらっとあてた。', anim: 'c10m_glare',
+    desc: '後ろから、1人に小さなダメージ。',
   },
   [BACK_HIT.moon]: {
-    name: 'うしろから雲', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 0.42 }, cast: '{a}が、うしろから、小さな雲を{t}にぶつけた。', anim: 'c11o_whip',
-    desc: 'うしろから、1人に小さなダメージ。',
+    name: '後ろから雲', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'phys', mult: 0.42 }, cast: '{a}が、後ろから、小さな雲を{t}にぶつけた。', anim: 'c11o_whip',
+    desc: '後ろから、1人に小さなダメージ。',
   },
   [ROBE]: {
-    name: 'わすれの衣をかける', kind: 'monster', target: 'self',
-    effect: { type: 'c11dRobe' }, cast: '{a}が、わすれの衣を、スピカのほうへ、ふわりとなびかせた…！', anim: 'c11o_robe',
-    desc: 'スピカの思い出を1つ消す。思い出が消えている間、オボロは衣につつまれて、こうげきが通りにくい。',
+    name: '忘れの衣をかける', kind: 'monster', target: 'self',
+    effect: { type: 'c11dRobe' }, cast: '{a}が、忘れの衣を、スピカのほうへ、ふわりとなびかせた…！', anim: 'c11o_robe',
+    desc: 'スピカの思い出を1つ消す。思い出が消えている間、オボロは衣に包まれて、攻撃が通りにくい。',
   },
 
   // ── さいごの ボス: かがやきの女王ポラリス ──
   [STRIKE]: {
     name: '光のしゃく', kind: 'monster', target: 'enemy',
-    effect: { type: 'c11dStrike', mult: 0.85 }, cast: '{a}が、光のしゃくを、まっすぐにふりおろした。', anim: 'c11q_strike',
+    effect: { type: 'c11dStrike', mult: 0.85 }, cast: '{a}が、光のしゃくを、真っ直ぐにふりおろした。', anim: 'c11q_strike',
     desc: '光のしゃくで、1人にダメージ。',
   },
   [RAIN]: {
@@ -148,7 +148,7 @@ export const C11D_ABILITIES = {
   [MEASURE]: {
     name: '光のはかり', kind: 'monster', target: 'enemy',
     effect: { type: 'c11dMeasure' }, cast: '{a}「…はかります。」', anim: 'c11q_measure',
-    desc: 'いちばん弱っている人の光をはかる。だれとも手をつないでいないと、光の川にながされる。',
+    desc: '一番弱っている人の光をはかる。だれとも手をつないでいないと、光の川に流される。',
   },
   [SHINE]: {
     name: 'かがやき', kind: 'monster', target: 'enemies',
@@ -157,8 +157,8 @@ export const C11D_ABILITIES = {
   },
   [NAMES]: {
     name: '星の名前をよぶ', kind: 'monster', target: 'self',
-    effect: { type: 'c11dNames' }, cast: '{a}は、目をとじて、星の名前を、1つよんだ。', anim: 'c11q_names',
-    desc: 'ながした星の名前を、1つずつよぶ。こうげきではない。女王のHPが少し回復する。',
+    effect: { type: 'c11dNames' }, cast: '{a}は、目を閉じて、星の名前を、1つよんだ。', anim: 'c11q_names',
+    desc: '流した星の名前を、1つずつよぶ。攻撃ではない。女王のHPが少し回復する。',
   },
   [SCENE]: {
     name: '八つめの音', kind: 'monster', target: 'self',
@@ -166,7 +166,7 @@ export const C11D_ABILITIES = {
     desc: '八つめの音が、やってくる。',
   },
   [EIGHT_AFTER]: {
-    name: '八つめの音がとどく', kind: 'monster', target: 'self',
+    name: '八つめの音が届く', kind: 'monster', target: 'self',
     effect: { type: 'c11dEightAfter' }, cast: '八つめの音が、ひびいた…！', anim: 'c11d_eight',
     desc: 'みんなが回復して、1つの輪になる。',
   },
@@ -176,13 +176,13 @@ export const C11D_ABILITIES = {
   //   手をつなぐ … ねらいは 味方 1人（cmd.choice … 味方の id・'spica'・ひとりの 時は 'algol'）
   [HOLD]: {
     name: '手をつなぐ', kind: 'skill', mp: 0, target: 'self', noAuto: true, cmdOnly: true,
-    effect: { type: 'c11dHold' }, cast: '{a}は、手をのばした！', anim: 'c11d_hold',
+    effect: { type: 'c11dHold' }, cast: '{a}は、手を伸ばした！', anim: 'c11d_hold',
     desc: '仲間1人と、手をつなぐ。つないでいる間は、光のはかりやかがやきを、こらえやすい。つながった人どうしで、1つの輪になる。',
   },
   //   八つの音 … 八つめの 音が 来た あとに 出る。戦いで 2回 まで
   [EIGHT]: {
     name: '八つの音', kind: 'skill', mp: 0, target: 'self', noAuto: true, cmdOnly: true,
-    effect: { type: 'c11dEight' }, cast: '{a}は、8つの音を、いっしょに鳴らした！', anim: 'c11d_eight',
+    effect: { type: 'c11dEight' }, cast: '{a}は、8つの音を、一緒に鳴らした！', anim: 'c11d_eight',
     desc: '8つの音を、みんなで鳴らす。女王に大きくひびいて、みんなのHPも少し回復する。戦いで2回まで。',
   },
 };

@@ -3,19 +3,19 @@
 //   中ボス（バラバラン3号）は 2だん・幕の ボス（近衛の隊長エース）は 3だん（文は 設計 19-4 の まま）
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ
 //   ここで mergeBossHints を よぶ（encounters-c11c.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=2c05a166649e';
-import { C11C_BATTLE_B as C11C_BATTLE } from '../maps/c11c-flags.js?v=2c05a166649e';
+import { mergeBossHints } from './boss-hints.js?v=b4a0d7e779b4';
+import { C11C_BATTLE_B as C11C_BATTLE } from '../maps/c11c-flags.js?v=b4a0d7e779b4';
 
 export const C11C_HINT_WHO = 'ノクト';
 export const C11C_BOSS_HINTS = {
   // 第110回 M班: しくみを へらした 形に 合わせた（docs/plan-r110-power.md の 4）
   [C11C_BATTLE.mecha]: [
     'こわした所のわざは、出なくなるぞ。',
-    'うでがぐるぐる回ったら、ねらわれた人は「防御」だ。うでから、こわすと楽だ。',
+    '腕がぐるぐる回ったら、ねらわれた人は「防御」だ。腕から、こわすと楽だ。',
   ],
   [C11C_BATTLE.ace]: [
-    '隊長は、次に使うわざのカードを、先にならべているぞ。',
-    'ほうき星のカードでねらわれた人は「防御」だ。スピカの『てらす』で、カードが見える。',
+    '隊長は、次に使うわざのカードを、先に並べているぞ。',
+    'ほうき星のカードでねらわれた人は「防御」だ。スピカの『照らす』で、カードが見える。',
     'こわいカードは、アルゴルに食べてもらえるぞ。3まいにつき1まいだ。',
   ],
 };

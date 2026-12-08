@@ -6,9 +6,9 @@
 //            たりた（ok）… みどり・あと少し（half。半分 いじょう）… 金色・まだ（low。半分 より 少ない）… うすい 白。
 //            たりない 物は「あと○回」も 出す
 //   画面に よらない（node の テストでも 読める）。CSS は 下の HIRA_CSS（menu.js が 入れる）
-import { HIRAMEKI } from '../../shared/data/hirameki.js?v=2c05a166649e';
-import { hiraProgress } from '../../shared/stats.js?v=2c05a166649e';
-import { abilityFor } from '../../shared/ability-label.js?v=2c05a166649e';
+import { HIRAMEKI } from '../../shared/data/hirameki.js?v=b4a0d7e779b4';
+import { hiraProgress } from '../../shared/stats.js?v=b4a0d7e779b4';
+import { abilityFor } from '../../shared/ability-label.js?v=b4a0d7e779b4';
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
@@ -30,7 +30,7 @@ export function hiraReqs(c, id, known) {
   const use = c?.skillUse || {};
   return Object.entries(HIRAMEKI[id]?.from || {}).map(([k, n]) => {
     const seen = k === '@atk' || known.has(k) || use[k] > 0;
-    const name = k === '@atk' ? 'ふつうの攻撃' : seen ? abilityFor(k, c)?.name || '？？？' : '？？？';
+    const name = k === '@atk' ? '普通の攻撃' : seen ? abilityFor(k, c)?.name || '？？？' : '？？？';
     const have = Math.min(use[k] || 0, n);
     return { k, name, seen, have, need: n, st: hiraReqState(have, n), left: Math.max(0, n - have) };
   });
@@ -60,7 +60,7 @@ export function hiraRow(c, id, known, { whoText = '', brief = '' } = {}) {
 }
 
 // 色の 見方（一らんの 上に 1行）
-export const HIRA_LEGEND_HTML = '<span>色の見方：<span class="hl-near">金色</span>…もうすぐひらめく</span>　<span><span class="hl-grow">うすい色</span>…もっと使う</span>　<span>（回数の<span class="hq-ok">みどり</span>…たりた・<span class="hq-half">金色</span>…半分こえた）</span>';
+export const HIRA_LEGEND_HTML = '<span>色の見方：<span class="hl-near">金色</span>…もうすぐひらめく</span>　<span><span class="hl-grow">うすい色</span>…もっと使う</span>　<span>（回数の<span class="hq-ok">緑</span>…たりた・<span class="hq-half">金色</span>…半分こえた）</span>';
 
 // 暗い まどで 読める 色（テーマの 色: --good・--accent・--muted）
 export const HIRA_CSS = `

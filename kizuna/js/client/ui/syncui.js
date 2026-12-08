@@ -5,13 +5,13 @@
 // ・家族サーバーを 開いた とき … ときどき サイトへ ちょっと 行って、スマホの データを 持って もどってくる
 //   （家族サーバーで 遊ぶ まえに、ひとりで 進めた ぶんが かならず 家族サーバーに 入る）
 // どちらで 遊んだ ぶんも なくならない ように、合わせかたは shared/world/sync.js・merge.js
-import { padNav } from './padnav.js?v=2c05a166649e';
-import { el, toast, confirmBox, askText } from './dom.js?v=2c05a166649e';
-import { downReason, DOWN_TEXT } from '../downreason.js?v=2c05a166649e';
+import { padNav } from './padnav.js?v=b4a0d7e779b4';
+import { el, toast, confirmBox, askText } from './dom.js?v=b4a0d7e779b4';
+import { downReason, DOWN_TEXT } from '../downreason.js?v=b4a0d7e779b4';
 import {
   DEFAULT_SITE, familyServer, setFamilyServer, normalizeServer, serverAddress, siteServerAddress, isHomeAddress, takeAskServer,
   pendingSync, clearPendingSync, syncLink, mineIds, rememberMine,
-} from '../links.js?v=2c05a166649e';
+} from '../links.js?v=b4a0d7e779b4';
 
 const LINKED_KEY = 'kizuna_site_linked';
 const TRIP_KEY = 'kizuna_trip_at';
@@ -44,7 +44,7 @@ export function request(game, msg, want, ms = 15000) {
     };
     const timer = setTimeout(() => {
       game.waiters.delete(w);
-      resolve({ t: want, ok: false, timeout: true, text: '通信がおくれています' });
+      resolve({ t: want, ok: false, timeout: true, text: '通信が遅れています' });
     }, ms);
     game.waiters.add(w);
     game.net.send(msg);
@@ -114,7 +114,7 @@ export function showServerDown(game, on) {
   const box = el('div', { class: 'win server-down col' },
     el('div', { class: 'gold', text: '家族サーバーにつながりません' }),
     why,
-    el('div', { class: 'small', text: 'PCが使えない時は、一人で遊ぶサイトで遊べます（あとで家族サーバーに合わせられます）。' }),
+    el('div', { class: 'small', text: 'PCが使えない時は、一人で遊ぶサイトで遊べます（後で家族サーバーに合わせられます）。' }),
     el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } },
       el('a', { class: 'btn primary', href: site, text: '📱 一人で遊ぶサイトへ' }),
       el('button', { class: 'btn', text: 'もう一度つなぐ', onclick: () => location.reload() })),

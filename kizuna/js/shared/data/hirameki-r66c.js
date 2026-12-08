@@ -26,7 +26,7 @@ export const HIRA_R66C_ABILITIES = {
   hi_sor_kunizukuri: sk('souri', {
     name: '笑顔の国づくり', kana: 'えがおのくにづくり', mp: 26, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [120, 150], thr: 70 }, { type: 'buff', stat: 'mag', mult: 1.3, dur: 40 }] },
-    desc: 'みんなが笑顔でくらせる国を作る。仲間全員のHPを回復して、魔力も上がる。', cast: '{a}「みんなが笑顔の国にしよう！」', anim: 'heal2',
+    desc: 'みんなが笑顔で暮らせる国を作る。仲間全員のHPを回復して、魔力も上がる。', cast: '{a}「みんなが笑顔の国にしよう！」', anim: 'heal2',
   }),
   // 会長: 株主へ おれいの プレゼントと、純金の ゴルフ
   hi_kch_yuutai: sk('kaichou', {
@@ -60,7 +60,7 @@ export const HIRA_R66C_ABILITIES = {
         { type: 'atbSet', sub: 40, chance: 0.45, msg: '{t}は、わなにかかって動けない！', failMsg: '{t}は、わなに気がついた！' },
       ],
     },
-    desc: '組織がしかけた、秘密のわな。敵全体に闇のダメージ。わなにかかって、行動がおくれる敵もいる。', cast: '{a}「…もう、手は打ってあるよ」', anim: 'dark1',
+    desc: '組織がしかけた、秘密のわな。敵全体に闇のダメージ。わなにかかって、行動が遅れる敵もいる。', cast: '{a}「…もう、手は打ってあるよ」', anim: 'dark1',
   }),
   hi_ano_kemuri: sk('ano_kata', {
     name: '不思議な黒いけむり', kana: 'ふしぎなくろいけむり', mp: 20, target: 'enemies', role: 'sup',
@@ -71,7 +71,7 @@ export const HIRA_R66C_ABILITIES = {
         { type: 'status', status: 'blind', chance: 0.45, turns: [2, 3] },
       ],
     },
-    desc: 'もくもくと黒いけむりがたちこめる。敵全体の守備力が下がり、目がくらむ敵もいる。', cast: '{a}のまわりから、黒いけむりが湧き出した…', anim: 'dark1',
+    desc: 'もくもくと黒いけむりがたちこめる。敵全体の守備力が下がり、目がくらむ敵もいる。', cast: '{a}の回りから、黒いけむりが湧き出した…', anim: 'dark1',
   }),
 };
 

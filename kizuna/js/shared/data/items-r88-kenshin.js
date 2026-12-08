@@ -6,7 +6,7 @@
 //   ・今 ある 逆ば刀・名工の逆ば刀 は こわさず、作品の 品として 数える（R88_TAG_KENSHIN。強さ・手に入れ方は かえない）
 //   ・入れない 品: アームストロング砲・銃剣（本物の 大砲と 銃）・毒の 隠し武器（設計書 3-5）
 //   作品の 字は 使える 字に 直した（刃 → じん・ば／牙 → が／鎖 → くさり／翁 → おきな／倭 → わ／桔梗仙 → ききょうせん など）
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=2c05a166649e';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=b4a0d7e779b4';
 
 const K = { work: 'kenshin' };
 const TR = { work: 'kenshin', set: 'tinbe_rochin' };
@@ -14,33 +14,33 @@ const TR = { work: 'kenshin', set: 'tinbe_rochin' };
 const GEAR = {
   // ───── 剣心と 神谷道場の 仲間 ─────
   r88_ks_kimono: { ...armor('gi', 'fu3'), ...K, name: '赤い着物', bonus: { agi: 10 }, fx: [{ k: 'evade', v: 4 }], desc: 'るろうにの剣士がいつも着ている、赤い着物と白いはかま。道場の師範代が、亡き父の形見をゆずってくれた。素早さが上がる。' },
-  r88_ks_shinai: { ...weapon('bat', 'shop'), ...K, name: '神谷道場の竹刀', bonus: { agi: 2 }, look: 'bamboo', desc: '人を生かす剣をおしえる、町の道場の竹刀。けいこの始めの一本。' },
+  r88_ks_shinai: { ...weapon('bat', 'shop'), ...K, name: '神谷道場の竹刀', bonus: { agi: 2 }, look: 'bamboo', desc: '人を生かす剣を教える、町の道場の竹刀。けいこの始めの一本。' },
   r88_ks_zanbato: { ...weapon('axe', 'mei'), ...K, name: '斬馬刀', fx: [{ k: 'slay_material', v: 6 }], bonus: { str: 8 }, look: 'battle', desc: '身の丈より長い、大きな刀。切るより、ぶんなぐって使う。オノと同じあつかい。物質系の敵に大きなダメージ。' },
   r88_ks_aku: { ...armor('gi', 'fu3'), ...K, name: '悪一文字の上着', fx: [{ k: 'hp', v: 4 }], bonus: { str: 4 }, desc: '背中に大きく「悪」の一文字が入った、白い上着。けんかの強い若者のトレードマーク。最大HPが上がる。' },
   r88_ks_kusuri: { ...acc('fu3'), ...K, name: '女医の薬箱', fx: [{ k: 'regen', v: 4 }], desc: '東北の医者の家に生まれた女医の、薬の箱。けがをした仲間を、いつも手当てしてくれる。行動するたびにHPが少し回復する。' },
   r88_ks_gyunabe: { ...acc('fu3'), ...K, name: '赤べこの牛なべ', bonus: { hp: 40 }, desc: '道場の近くの牛なべ屋「赤べこ」の、あつあつの牛なべ。みんなで食べると元気が出る。最大HPが上がる。' },
   // ───── 御庭番衆 ─────
-  r88_ks_kodachi: { ...weapon('dagger', 'mei'), ...K, name: '小太刀二刀', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'dirk', desc: '御庭番衆の若い御頭が使う、2本の小太刀。守りと攻めを、一度にこなす。ときどきもう1回攻撃する。' },
-  r88_ks_tekkyu: { ...weapon('bat', 'fu3'), ...K, name: 'くさりつき鉄球', reach: 'group', bonus: { str: 6 }, look: 'tekkyu', desc: 'くさりのついた、大きな鉄の玉。ぶんぶん回して投げつける。ふつうの攻撃が、同じ種類の敵みんなにとどく。' },
-  r88_ks_kunai: { ...weapon('boomerang', 'fu3'), ...K, name: '操の苦無', fx: [{ k: 'chase', v: 4 }], look: 'star', desc: '御庭番衆の元気な女の子が、いくつも投げる苦無。ときどきもう1回攻撃する。' },
+  r88_ks_kodachi: { ...weapon('dagger', 'mei'), ...K, name: '小太刀二刀', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'dirk', desc: '御庭番衆の若い御頭が使う、2本の小太刀。守りと攻めを、一度にこなす。時々もう1回攻撃する。' },
+  r88_ks_tekkyu: { ...weapon('bat', 'fu3'), ...K, name: 'くさりつき鉄球', reach: 'group', bonus: { str: 6 }, look: 'tekkyu', desc: 'くさりのついた、大きな鉄の玉。ぶんぶん回して投げつける。普通の攻撃が、同じ種類の敵みんなに届く。' },
+  r88_ks_kunai: { ...weapon('boomerang', 'fu3'), ...K, name: '操の苦無', fx: [{ k: 'chase', v: 4 }], look: 'star', desc: '御庭番衆の元気な女の子が、いくつも投げる苦無。時々もう1回攻撃する。' },
   r88_ks_tonfa: { ...weapon('bat', 'fu3'), ...K, name: 'おきなのトンファー', fx: [{ k: 'crit', v: 4 }], look: 'club', desc: '御庭番衆の長老が、本気の時だけ取り出す、2本のトンファー。会心の一撃が出やすい。' },
-  r88_ks_gatotsu: { ...weapon('sword', 'mei'), ...K, name: 'がとつの刀', fx: [{ k: 'crit', v: 6 }], bonus: { str: 6 }, look: 'katana', desc: '元新選組の剣士の刀。左手1本で、まっすぐにつきさす「がとつ」を繰り出す。会心の一撃が出やすい。' },
+  r88_ks_gatotsu: { ...weapon('sword', 'mei'), ...K, name: 'がとつの刀', fx: [{ k: 'crit', v: 6 }], bonus: { str: 6 }, look: 'katana', desc: '元新選組の剣士の刀。左手1本で、真っ直ぐにつきさす「がとつ」を繰り出す。会心の一撃が出やすい。' },
   // ───── 十本刀と 志々お ─────
-  r88_ks_mugen: { ...weapon('sword', 'den'), ...K, name: '無限じん', fx: [{ k: 'el_fire', v: 8 }], bonus: { str: 20, agi: 6 }, use: { ability: 'r88u_ks_guren' }, look: 'flame', desc: 'こまかいギザギザのはをもつ、名工の作の刀。切るたびに火花が出て、刀が燃え上がる。ふつうの攻撃が炎になる。使うと、燃える手で敵1体に大きな炎の一撃。' },
+  r88_ks_mugen: { ...weapon('sword', 'den'), ...K, name: '無限じん', fx: [{ k: 'el_fire', v: 8 }], bonus: { str: 20, agi: 6 }, use: { ability: 'r88u_ks_guren' }, look: 'flame', desc: 'こまかいギザギザのはをもつ、名工の作の刀。切るたびに火花が出て、刀が燃え上がる。普通の攻撃が炎になる。使うと、燃える手で敵1体に大きな炎の一撃。' },
   r88_ks_kikuichi: { ...weapon('sword', 'mei'), ...K, name: 'きく一文字則宗', bonus: { agi: 18, str: 4 }, look: 'katana', desc: 'いつもにこにこしている、十本刀で一番速い少年の愛刀。足音も聞こえないほど速く走る。素早さが大きく上がる。' },
-  r88_ks_usuba: { ...weapon('whip', 'mei'), ...K, name: 'うすばの太刀', reach: 'group', bonus: { agi: 4 }, look: 'snake', desc: '名工の作の、紙のようにうすく、長くしなる刀。ムチと同じあつかい。ふつうの攻撃が、同じ種類の敵みんなにとどく。' },
-  r88_ks_renjin: { ...weapon('dagger', 'fu3'), ...K, name: '連じん刀', fx: [{ k: 'chase', v: 4 }], look: 'kris', desc: '2本の刀のつかをつないだ、不思議な刀。くるくる回して切る。ときどきもう1回攻撃する。' },
-  r88_ks_tinbe: { ...shield('mei'), ...TR, name: 'ティンベー', fx: [{ k: 'counter', v: 6 }], look: 'shell', desc: '大きなカメのこうらでできた、まるいたて。ローチンといっしょに使う、南の島の武術の道具。ときどきやりかえす。' },
-  r88_ks_rochin: { ...weapon('spear', 'fu3'), ...TR, name: 'ローチン', fx: [{ k: 'crit', v: 4 }], look: 'spear2', desc: 'え先に鉄の玉がついた、みじかいやり。ティンベーといっしょに使う。会心の一撃が出やすい。' },
-  r88_ks_kusarigama: { ...weapon('axe', 'mei'), ...K, name: '大くさりがま', reach: 'group', bonus: { str: 6 }, look: 'crescent', desc: 'くさりのついた、とても大きなかま。ぶんと回して、まわりをまとめてなぎはらう。オノと同じあつかい。ふつうの攻撃が、同じ種類の敵みんなにとどく。' },
-  r88_ks_tsubasa: { ...acc('fu3'), ...K, name: '空とぶ大翼', bonus: { agi: 14 }, desc: '体をうんと軽くして、背中につける大きなつばさ。高い所からとび立つと、空をすべるようにとべる。素早さが上がる。' },
+  r88_ks_usuba: { ...weapon('whip', 'mei'), ...K, name: 'うすばの太刀', reach: 'group', bonus: { agi: 4 }, look: 'snake', desc: '名工の作の、紙のようにうすく、長くしなる刀。ムチと同じあつかい。普通の攻撃が、同じ種類の敵みんなに届く。' },
+  r88_ks_renjin: { ...weapon('dagger', 'fu3'), ...K, name: '連じん刀', fx: [{ k: 'chase', v: 4 }], look: 'kris', desc: '2本の刀のつかをつないだ、不思議な刀。くるくる回して切る。時々もう1回攻撃する。' },
+  r88_ks_tinbe: { ...shield('mei'), ...TR, name: 'ティンベー', fx: [{ k: 'counter', v: 6 }], look: 'shell', desc: '大きなカメのこうらでできた、丸いたて。ローチンと一緒に使う、南の島の武術の道具。時々やりかえす。' },
+  r88_ks_rochin: { ...weapon('spear', 'fu3'), ...TR, name: 'ローチン', fx: [{ k: 'crit', v: 4 }], look: 'spear2', desc: 'え先に鉄の玉がついた、短いやり。ティンベーと一緒に使う。会心の一撃が出やすい。' },
+  r88_ks_kusarigama: { ...weapon('axe', 'mei'), ...K, name: '大くさりがま', reach: 'group', bonus: { str: 6 }, look: 'crescent', desc: 'くさりのついた、とても大きなかま。ぶんと回して、周りをまとめてなぎはらう。オノと同じあつかい。普通の攻撃が、同じ種類の敵みんなに届く。' },
+  r88_ks_tsubasa: { ...acc('fu3'), ...K, name: '空飛ぶ大翼', bonus: { agi: 14 }, desc: '体をうんと軽くして、背中につける大きなつばさ。高い所からとび立つと、空をすべるように飛べる。素早さが上がる。' },
   r88_ks_juzu: { ...acc('fu3'), ...K, name: '二重の極みの数じゅ', bonus: { str: 12 }, desc: '山でしゅぎょうしたおぼうさんの、大きな数じゅ。こぶしを2回打ち込む、奥義の心をあらわす。力が上がる。' },
-  r88_ks_jine: { ...weapon('sword', 'fu3'), ...K, name: 'じんえの刀', fx: [{ k: 'paralyze', v: 4 }], look: 'katana', desc: '目からするどい気を出して、相手を金縛りにする剣士の刀。背中で刀を持ち替える、不思議な技も使う。ときどき敵をマヒさせる。' },
+  r88_ks_jine: { ...weapon('sword', 'fu3'), ...K, name: 'じんえの刀', fx: [{ k: 'paralyze', v: 4 }], look: 'katana', desc: '目からするどい気を出して、相手を金縛りにする剣士の刀。背中で刀を持ち替える、不思議な技も使う。時々敵をマヒさせる。' },
   // ───── 六人の同志 ─────
   r88_ks_wato: { ...weapon('sword', 'mei'), ...K, name: 'わ刀', fx: [{ k: 'crit', v: 6 }], bonus: { str: 4 }, look: 'broad', desc: '海の向こうの国で、日本の刀をもとに作られた刀。体ごと回るような、不思議な剣術で使う。会心の一撃が出やすい。' },
-  r88_ks_zankousen: { ...weapon('whip', 'mei'), ...K, name: '斬鋼線', reach: 'group', bonus: { mag: 6 }, look: 'chain', desc: 'からくり人形をあやつる人の、目に見えないほど細い糸。鉄も切ってしまう。ムチと同じあつかい。ふつうの攻撃が、同じ種類の敵みんなにとどく。' },
-  r88_ks_tekkou: { ...shield('fu3'), ...K, name: '無敵鉄こう', fx: [{ k: 'def', v: 4 }], look: 'round', desc: 'うでにつける、とてもかたい鉄のこて。たてのように、どんな物もはじき返す。守備力が上がる。' },
-  r88_ks_tsume: { ...weapon('claw', 'fu3'), ...K, name: '無名異の鉄のツメ', fx: [{ k: 'chase', v: 4 }], look: 'claw', desc: '土の中にもぐって戦う人の、長い鉄のツメ。ときどきもう1回攻撃する。' },
+  r88_ks_zankousen: { ...weapon('whip', 'mei'), ...K, name: '斬鋼線', reach: 'group', bonus: { mag: 6 }, look: 'chain', desc: 'からくり人形を操る人の、目に見えないほど細い糸。鉄も切ってしまう。ムチと同じあつかい。普通の攻撃が、同じ種類の敵みんなに届く。' },
+  r88_ks_tekkou: { ...shield('fu3'), ...K, name: '無敵鉄こう', fx: [{ k: 'def', v: 4 }], look: 'round', desc: '腕につける、とてもかたい鉄のこて。たてのように、どんな物もはじき返す。守備力が上がる。' },
+  r88_ks_tsume: { ...weapon('claw', 'fu3'), ...K, name: '無名異の鉄のツメ', fx: [{ k: 'chase', v: 4 }], look: 'claw', desc: '土の中にもぐって戦う人の、長い鉄のツメ。時々もう1回攻撃する。' },
   // ───── 比古清十ろう（飛天御剣流 十三代）─────
   r88_ks_mantle: { ...armor('cloth', 'den'), ...K, name: '飛天の白いマント', bonus: { def: 24, hp: 60, agi: -12 }, resist: { dark: 0.85 }, desc: '飛天御剣流の師匠がはおる、白いマントと重いかたあて。バネの力で、自分の強すぎる力をおさえている。だれでも装備できる。守りが大きく上がるが、素早さが下がる。' },
   r88_ks_fuyutsuki: { ...weapon('sword', 'den'), ...K, name: 'ききょうせん冬月', fx: [{ k: 'crit', v: 8 }], bonus: { str: 20, agi: 10 }, look: 'katana', desc: '飛天御剣流の師匠の、つばのない白木の刀。逆ば刀より少し長い。どんな大技にもたえる。会心の一撃がとても出やすい。' },

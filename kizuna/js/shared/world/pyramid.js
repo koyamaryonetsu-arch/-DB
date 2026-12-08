@@ -2,7 +2,7 @@
 // ・のろいの宝「王家の黄金の剣」を とると、のろい（char.pyrCurse）。ピラミッドの 中の 魔物が ふえて、遠くから おいかけて くる
 // ・ピラミッドの 外（ピラミッドで ない マップ）に 出ると のろいは とける（world.js の placeSession から notePyramidMove）
 // ・みちびきの糸・帰り道の羽が 使えない マップ（map.noEscape）・呪文が ふうじられた マップ（map.noSpells）も ここで しらべる
-import { MAPS } from '../maps/index.js?v=2c05a166649e';
+import { MAPS } from '../maps/index.js?v=b4a0d7e779b4';
 
 // のろいの ときの 魔物の 数（ばい）・あらわれる はやさ（ミリびょう。ふつうは 700）・おいかけて くる きょり（マス。ふつうは 4.5）
 export const CURSE_SPAWN = 2;
@@ -22,5 +22,5 @@ export function cursedOn(mapId, players) {
 export function notePyramidMove(world, s, toMap) {
   if (!s?.char?.pyrCurse || isPyramidMap(toMap)) return;
   delete s.char.pyrCurse;
-  world.send?.(s, { t: 'toast', text: '外の光をあびると、黒いもやが消えていった…。\n（呪いがとけた！）' });
+  world.send?.(s, { t: 'toast', text: '外の光を浴びると、黒いもやが消えていった…。\n（呪いが解けた！）' });
 }

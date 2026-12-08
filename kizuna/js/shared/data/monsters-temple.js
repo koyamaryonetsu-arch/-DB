@@ -27,7 +27,7 @@ export const MONSTERS_TEMPLE = {
     actions: [
       { w: 4, id: 'm_spirit_mend', cond: 'allyHurt' }, { w: 3, id: 'm_water_shot' }, { w: 2, id: 'm_water_rain', cond: 'notRecent:m_water_rain' }, { w: 2, id: 'attack' },
     ],
-    desc: '神殿にためこまれた水から生まれた、水の精。いやしの水で、仲間のキズを回復する。先にたおそう。雷がよく効く。',
+    desc: '神殿にためこまれた水から生まれた、水の精。いやしの水で、仲間のキズを回復する。先に倒そう。雷がよく効く。',
   },
   // 水竜: 水の ブレス（みんな）。大きな 体
   water_dragon: {
@@ -35,7 +35,7 @@ export const MONSTERS_TEMPLE = {
     race: 'dragon', size: 'l', hit: 'bite',
     resist: { bolt: 1.4, fire: 0.5, ice: 0.7, poison: 0.5, sleep: 0.3, confuse: 0.5 }, drops: { common: ['moonherb', 8], rare: ['seed_hp', 144] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_dragon_bite' }, { w: 2, id: 'm_water_breath', cond: 'notRecent:m_water_breath' }, { w: 1, id: 'm_dragon_tail' }],
-    desc: '神殿の水路をおよぐ、青い竜。水のブレスで、敵みんなをおそう。雷がよく効き、炎は効きにくい。',
+    desc: '神殿の水路を泳ぐ、青い竜。水のブレスで、敵みんなをおそう。雷がよく効き、炎は効きにくい。',
   },
   // ── 地下1階（水が 低い）: 砂の 魔物 ──
   // 砂ガニ: かたい こうら。はさみを かまえると 反撃の構え
@@ -47,7 +47,7 @@ export const MONSTERS_TEMPLE = {
       { w: 4, id: 'attack' }, { w: 2, id: 'm_scissor_combo' }, { w: 1, id: 'm_harden', cond: 'notRecent:m_harden' },
       { w: 1, id: 'm_claw_guard', cond: 'notRecent:m_claw_guard' },
     ],
-    desc: '水が引いた神殿のゆかで、砂にもぐってくらす大きなカニ。こうらがとてもかたい。はさみをかまえたら、反撃の構え。雷がよく効く。',
+    desc: '水が引いた神殿のゆかで、砂にもぐってくらす大きなカニ。こうらがとてもかたい。はさみを構えたら、反撃の構え。雷がよく効く。',
   },
   // ── 鏡の間（地下2階）──
   // 鏡の騎士: 体が 光ると（前ぶれの ことば）、つぎの 自分の 番まで 呪文を はね返す。光っていない 時は 守りが かたいので 呪文で
@@ -87,7 +87,7 @@ export const MONSTERS_TEMPLE = {
     name: '鏡のうつし身', lv: 38, hp: 400, str: 120, def: 90, agi: 50, mag: 60, exp: 1500, gold: 450,
     race: 'human', size: 'm', hit: 'slash', resist: {}, drops: { common: ['magic_water', 8], rare: ['seed_hp', 144] },
     actions: [{ w: 1, id: 'attack' }],
-    desc: '鏡の間の大きな鏡から出てくる、パーティーとそっくりのすがた。同じ職業・同じ技で戦う。自分たちの強さを、反対の立場から知る相手。',
+    desc: '鏡の間の大きな鏡から出てくる、パーティーとそっくりの姿。同じ職業・同じ技で戦う。自分たちの強さを、反対の立場から知る相手。',
   },
   // ── 水のろう（真の すがたの モルガナが 作る。1人を とじこめる。こわすと 早く 出られる）──
   // ほとんど 動かない（speed）。経験値・お金は ない
@@ -95,7 +95,7 @@ export const MONSTERS_TEMPLE = {
     name: '水のろう', lv: 40, hp: 320, str: 0, def: 30, agi: 1, mag: 0, exp: 0, gold: 0,
     race: 'material', size: 'm', speed: 0.001, resist: { ...NO_STATUS, bolt: 1.2 }, drops: {},
     actions: [{ w: 1, id: 'm_prison_wait' }],
-    desc: 'モルガナが作り出した、水のろう。中にとじこめられた人は、2回の番のあいだ動けない。ろうを攻撃してこわせば、早く助け出せる。',
+    desc: 'モルガナが作り出した、水のろう。中に閉じ込められた人は、2回の番の間動けない。ろうを攻撃してこわせば、早く助け出せる。',
   },
 
   // ── ボス（最深部「水鏡の広間」）──
@@ -113,7 +113,7 @@ export const MONSTERS_TEMPLE = {
       cycle: 6, mirror: 6, heal: 0.012, cloneAtk: 0.5, cloneActions: [{ w: 1, id: 'attack' }],
       remake: 'm_morgana_mirage', dazzled: 'm_morgana_dazzled', laughBy: 'モルガナの笑い声',
       downMsg: 'まぼろしの分身も、水になって消えていった…！',
-      intro: ['モルガナのすがたが、3人にふえた！', '（どれが本物…？よく見ると、何かがちがうような…）'],
+      intro: ['モルガナの姿が、3人に増えた！', '（どれが本物…？よく見ると、何かがちがうような…）'],
     },
     veil: { cut: 0.5, block: ['fire'], breakBy: 'bolt', wait: 2 },
     mirrorCopy: true,
@@ -144,7 +144,7 @@ export const MONSTERS_TEMPLE = {
       { hpBelow: 0.5, msg: ['モルガナのうろこが、あやしく青く光った！', 'モルガナの攻撃力が上がった！'], buff: { atk: 1.25 } },
       { hpBelow: 0.2, msg: ['モルガナのうろこが、ぼろぼろとはがれ落ちていく…！', 'モルガナの守備力が下がった！'], debuff: { def: 0.7 } },
     ],
-    desc: '水鏡の魔人モルガナの本当のすがた。鏡のうろこをもつ、大きな水の竜。「水がうずをまいている」と、大波の前触れ。身を守ろう。水のろうは攻撃すればこわせる。うろこが光ったら、次の番まで呪文を跳ね返す。雷がよく効き、炎・氷・闇は効きにくい。',
+    desc: '水鏡の魔人モルガナの本当の姿。鏡のうろこをもつ、大きな水の竜。「水がうずをまいている」と、大波の前触れ。身を守ろう。水のろうは攻撃すればこわせる。うろこが光ったら、次の番まで呪文を跳ね返す。雷がよく効き、炎・氷・闇は効きにくい。',
   },
 };
 

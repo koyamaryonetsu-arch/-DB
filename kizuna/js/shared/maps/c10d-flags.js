@@ -30,7 +30,7 @@ export const C10D_WELLS = [C10D_WELL.w1, C10D_WELL.w2, C10D_WELL.w3, C10D_WELL.w
 // 3つの めぐみ（えらぶ 問いの 答え）
 export const C10D_BLESS = { heal: 'heal', mind: 'mind', power: 'power' };
 export const C10D_BLESS_IDS = [C10D_BLESS.heal, C10D_BLESS.mind, C10D_BLESS.power];
-export const C10D_BLESS_NAMES = { heal: 'いやしの水', mind: 'ちえの水', power: 'ちからの水' };
+export const C10D_BLESS_NAMES = { heal: 'いやしの水', mind: 'ちえの水', power: '力の水' };
 // ちからの水: 次の 戦いの 間、全員の 与える ダメージ 1.2倍（B班が 戦いの 側を 作る。A班は 下の しるしを 立てて わたす）
 export const C10D_POWER_MULT = 1.2;
 // ちからの水を えらんだ しるし（パーティーの 人の 戦いの 外の 状態。セーブしない。次の 戦いで 使うと 消える）

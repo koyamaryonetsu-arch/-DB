@@ -9,23 +9,23 @@
 //   王宮の 大とびらの 前 … 大とびらの 中へ（場面 0 の マスは c11_act3 から。幕が 閉じて いる 間は 台本が から）/
 //   月の都（おもて）… アルゴルの ランプ（c11d_lamp）・開いた はかりの門・星の橋の はし・女王 たち（c11_act4）/
 //   星見の丘 … さいごまで かかった 星の橋（c11d_bridge）・月の都への 出入り口（c11_act4）/ ながれ星のくぼ地 … 光る 8つめの 台（c11_act4）
-import { T } from '../tiles.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { parseRows16 } from './past.js?v=2c05a166649e';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=2c05a166649e';
-import { SHOPS } from '../data/shops.js?v=2c05a166649e';
-import { c11dChest, C11D_FRONT_ADD } from '../data/items-c11d.js?v=2c05a166649e';
-import { finishGates11a, placeCon11a } from './c11a.js?v=2c05a166649e';
-import { hallData11c, fenceFlag11c, C11C_FENCE_TILES } from './c11c.js?v=2c05a166649e';
+import { T } from '../tiles.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { parseRows16 } from './past.js?v=b4a0d7e779b4';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=b4a0d7e779b4';
+import { SHOPS } from '../data/shops.js?v=b4a0d7e779b4';
+import { c11dChest, C11D_FRONT_ADD } from '../data/items-c11d.js?v=b4a0d7e779b4';
+import { finishGates11a, placeCon11a } from './c11a.js?v=b4a0d7e779b4';
+import { hallData11c, fenceFlag11c, C11C_FENCE_TILES } from './c11c.js?v=b4a0d7e779b4';
 import {
   C11D, C11D_ACT0, C11D_MAP, C11D_MAP_IDS, C11D_TRACKS, C11D_TABLE, C11D_PAIR, C11D_DOOR, C11D_FRONT, C11D_HILL, C11D_CRATER,
   C11D_QUEEN_NAME, C11D_MIRROR_NAME, C11D_OBORO_NAME, C11D_ACE_NAME, C11D_TOWER_MAPS,
-} from './c11d-flags.js?v=2c05a166649e';
+} from './c11d-flags.js?v=b4a0d7e779b4';
 import {
   SCALE_ROWS11D, SCALE_POS11D, CON11D, CON_AT11D, TOWER1_ROWS11D, TOWER1_POS11D, TOWER2_ROWS11D, TOWER2_CHESTS11D, TOWER2_FLOORS11D,
   TOWER2_POS11D, TOWER2_SECTIONS11D, TOWER3_ROWS11D, TOWER3_POS11D, TOWER4_ROWS11D, TOWER4_POS11D, THRONE_ROWS11D, THRONE_POS11D,
   CHESTS11D, SCENES11D, DOOR_IN11D, DOOR_BACK11D, CITY_POS11D, HILL_POS11D, PED8_11D,
-} from './c11d-rows.js?v=2c05a166649e';
+} from './c11d-rows.js?v=b4a0d7e779b4';
 
 export const CH11D_MAPS = [...C11D_MAP_IDS];
 
@@ -123,7 +123,7 @@ function buildTower2(side) {
     bgm: C11D_TRACKS.tower, indoor: false, c11dTower: 2,
     bg2d: side ? '#0c060e' : '#141836', sky3d: side ? { bg: '#120a16', fog: 0x1a0e1e } : { bg: '#1e2450', fog: 0x3a4a88 },
     c11b: { pair: C11D_PAIR, side, other: side ? C11D_MAP.tower2 : C11D_MAP.tower2b, floors, lamps: [], bridges: [], sections: TOWER2_SECTIONS11D,
-      helpText: 'スピカ「…こっち。光が、教えてくれる」\n（小さな光が、次の場所を、てらしている）' },
+      helpText: 'スピカ「…こっち。光が、教えてくれる」\n（小さな光が、次の場所を、照らしている）' },
   });
   for (const c of TOWER2_CHESTS11D.filter((q) => q.side === side)) m.chests.push({ id: c.id, x: c.x, y: c.y, ...chestOf11d(c.id) });
   for (const F of floors) m.gates.push(side ? { x: F.x, y: F.y, closed: T.C11B_SHUTDOOR, open: T.C11B_OPENDOOR, flag: F.f } : { x: F.x, y: F.y, closed: T.C11B_LIGHTFLOOR, open: T.C11B_LIGHTFLOOR_ON, flag: F.f });
@@ -151,7 +151,7 @@ function buildTower3() {
   c11c.arrive = P.arrive;
   c11c.up = P.up;
   c11c.passFlag = C11D.t3; // 助けを 出さなく なる しるし（3階を 通った）
-  const m = base(C11D_MAP.tower3, 'かがやきの塔　3階　かげの間', 'dungeon', t, { bgm: C11D_TRACKS.tower, indoor: false, c11c, c11dTower: 3 });
+  const m = base(C11D_MAP.tower3, 'かがやきの塔　3階　影の間', 'dungeon', t, { bgm: C11D_TRACKS.tower, indoor: false, c11c, c11dTower: 3 });
   c11c.fences.forEach((F, g) => { for (const q of F.cells) m.gates.push({ x: q.x, y: q.y, closed: C11C_FENCE_TILES[F.c], open: T.C11C_FENCE_OFF, flag: fenceFlag11c(g) }); });
   putChests(m, CHESTS11D.tower3);
   warp(m, P.down, C11D_MAP.tower2, TOWER2_POS11D.back, 'down');
@@ -232,7 +232,7 @@ function attachCity(maps) {
   // おもての 武具屋: 第3部の クリア（c11_act4）で 品が 4つ ふえる（B班の C11D_FRONT_ADD）
   const shop = SHOPS.c11b_arms;
   if (shop && !(shop.more || []).some((x) => x.show?.all?.[0] === C11D.act4)) {
-    shop.more = [...(shop.more || []), { show: { all: [C11D.act4] }, items: [...C11D_FRONT_ADD], hello: 'いらっしゃいませ。\nランプの日の、とくべつな品で、ございます。' }];
+    shop.more = [...(shop.more || []), { show: { all: [C11D.act4] }, items: [...C11D_FRONT_ADD], hello: 'いらっしゃいませ。\nランプの日の、特別な品で、ございます。' }];
   }
 }
 // 星見の丘: とちゅうで 止まった 橋の 絵 → さいごまで かかった 星の橋（c11d_bridge）・月の都への 出入り口（c11_act4）

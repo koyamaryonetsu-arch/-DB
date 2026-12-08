@@ -1,13 +1,13 @@
 // 第88回: 作品を 思い出す 装備の せつめいの 文（装備の まど・くらべる まど・道具の せつめい。client/ui/info.js・equip-compare.js・menu.js）
 //   「作品の力：風の力+5（…）」「使う：…（1つの戦いで1回）」「そろい：七つの玉 3/7」
-import { ITEMS, baseItemId } from './data/items.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=2c05a166649e';
-import { WORKS } from './data/works.js?v=2c05a166649e';
-import { GRADES } from './data/items-r88-kit.js?v=2c05a166649e';
-import { REBIRTH } from './data/items-alchemy.js?v=2c05a166649e';
-import { fxText, fxShort } from './data/gear-fx.js?v=2c05a166649e';
-import { innateFx, ownedSetIds, wornSetIds, itemReach, rebirthNeedText } from './gear-r88.js?v=2c05a166649e';
+import { ITEMS, baseItemId } from './data/items.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=b4a0d7e779b4';
+import { WORKS } from './data/works.js?v=b4a0d7e779b4';
+import { GRADES } from './data/items-r88-kit.js?v=b4a0d7e779b4';
+import { REBIRTH } from './data/items-alchemy.js?v=b4a0d7e779b4';
+import { fxText, fxShort } from './data/gear-fx.js?v=b4a0d7e779b4';
+import { innateFx, ownedSetIds, wornSetIds, itemReach, rebirthNeedText } from './gear-r88.js?v=b4a0d7e779b4';
 
 const EL = { fire: '炎', ice: '氷', bolt: '雷', wind: '風', light: '光', dark: '闇' };
 const workIt = (id) => {
@@ -47,12 +47,12 @@ export function r88DetailLines(id, who = null) {
   if (WORKS[it.work]) out.push(`作品：${WORKS[it.work].name}${g && it.grade !== 'shop' ? `（${g.name}）` : ''}`);
   const fx = innateFx(id);
   if (fx.length) out.push(`作品の力：${fx.map((x) => fxText(x.k, x.v)).join('・')}`);
-  if (it.orb?.el) out.push(`玉：つけると、武器のふつうの攻撃が${EL[it.orb.el] || ''}になる（武器に属性があれば、そちらが先）`);
+  if (it.orb?.el) out.push(`玉：つけると、武器の普通の攻撃が${EL[it.orb.el] || ''}になる（武器に属性があれば、そちらが先）`);
   const a = ABILITIES[it.use?.ability];
   if (a) out.push(`使う：${a.name}（1つの戦いで1回・MPなし）${a.desc ? `\n　${a.desc}` : ''}`);
   // G2班: 使うと HPが へる 品（雷神）・形を かえる 武器（鋼金暗器）
   if (a && it.use.hpCost) out.push(`　使うと、HPが少しへる（最大HPの${Math.round(it.use.hpCost * 100)}%）`);
-  if (it.shape && it.form) out.push(`形：${it.form}（装備のまどの「形をかえる」で、持てる形にかえられる）`);
+  if (it.shape && it.form) out.push(`形：${it.form}（装備の窓の「形を変える」で、持てる形にかえられる）`);
   const set = GEAR_SETS[it.set];
   if (set) {
     out.push(`そろい：${setLine(id, who)}`);
@@ -74,7 +74,7 @@ export function r88Parts(id, who = null) {
   if (WORKS[it.work]) more.push(`作品：${WORKS[it.work].name}${g && it.grade !== 'shop' ? `（${g.name}）` : ''}`);
   const inn = innateFx(id);
   if (inn.length) fx.push(`作品の力：${inn.map((x) => fxText(x.k, x.v)).join('・')}`);
-  if (it.orb?.el) fx.push(`玉：ふつうの攻撃が${EL[it.orb.el] || ''}になる`);
+  if (it.orb?.el) fx.push(`玉：普通の攻撃が${EL[it.orb.el] || ''}になる`);
   if (it.orb?.el) more.push('玉：武器に属性があれば、そちらが先');
   const a = ABILITIES[it.use?.ability];
   if (a) {
@@ -84,7 +84,7 @@ export function r88Parts(id, who = null) {
   }
   if (it.shape && it.form) {
     fx.push(`形：${it.form}`);
-    more.push(`形：${it.form}（装備のまどの「形をかえる」で、持てる形にかえられる）`);
+    more.push(`形：${it.form}（装備の窓の「形を変える」で、持てる形にかえられる）`);
   }
   const set = GEAR_SETS[it.set];
   if (set) {

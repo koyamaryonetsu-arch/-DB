@@ -27,7 +27,7 @@ export const HIRA_R66E2_ABILITIES = {
   hi_psy_barrier: sk('psychicer', {
     name: 'サイコバリア', kana: 'さいこばりあ', mp: 12, target: 'allies', role: 'sup',
     effect: { type: 'buff', stat: 'def', mult: 1.4, dur: 40 },
-    desc: '念力で、見えないかべをつくる。仲間全員の守備力が上がる。', cast: '{a}のまわりに、見えないかべがうかんだ！', anim: 'guard',
+    desc: '念力で、見えないかべをつくる。仲間全員の守備力が上がる。', cast: '{a}の周りに、見えないかべがうかんだ！', anim: 'guard',
   }),
   // ゲームの神: つよくて ニューゲーム・ハイスコアラッシュ
   hi_gg_newgame: sk('game_god', {
@@ -49,7 +49,7 @@ export const HIRA_R66E2_ABILITIES = {
   hi_bcm_kessai: sk('black_cardman', {
     name: 'ブラックカードのれんぞく決さい', kana: 'ぶらっくかーどのれんぞくけっさい', mp: 22, target: 'enemy',
     effect: { type: 'phys', mult: 1.05, hits: 3, ptScale: 0.04 },
-    desc: 'ピッ、ピッ、ピッ！黒いカードで3回つづけて決さいする。敵1体に3回攻撃する。楽天ポイントが多いほど強い。', cast: '{a}「ピッ、ピッ、ピッ！」', anim: 'cards',
+    desc: 'ピッ、ピッ、ピッ！黒いカードで3回続けて決さいする。敵1体に3回攻撃する。楽天ポイントが多いほど強い。', cast: '{a}「ピッ、ピッ、ピッ！」', anim: 'cards',
   }),
   // さいきくすお: いん石ストップ・ちょっと本気の念力
   hi_ksu_inseki: sk('saiki', {

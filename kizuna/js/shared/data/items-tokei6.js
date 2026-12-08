@@ -33,7 +33,7 @@ export const C6_CLEAR_K = 1.58;
 const TK = { src: 'tokei' };
 const TREASURE = {
   // 6階（休み所）
-  p6z_hand_ring: { ...C(), ...TK, name: '時の針の指輪', bonus: { str: 12, mag: 12, agi: 10, hp: 30 }, resist: { paralyze: 0.6, dark: 0.85 }, desc: '長い針と短い針がかさなった指輪。だれでも装備でき、力と魔力と素早さが上がる。マヒしにくい。' },
+  p6z_hand_ring: { ...C(), ...TK, name: '時の針の指輪', bonus: { str: 12, mag: 12, agi: 10, hp: 30 }, resist: { paralyze: 0.6, dark: 0.85 }, desc: '長い針と短い針が重なった指輪。だれでも装備でき、力と魔力と素早さが上がる。マヒしにくい。' },
   p6z_bell_spear: { ...W('spear', 4, K[6]), ...TK, name: 'かねの音のやり', bonus: { str: 8, agi: 8 }, resist: { confuse: 0.7 }, desc: 'ついた時に、小さくかねの音がするやり。混乱しにくい。' },
   // 7階（ふりこの 通路）
   p6z_pend_mantle: { ...A('cloth', 4, K[7]), ...TK, name: 'ふりこのマント', bonus: { agi: 18, hp: 24 }, resist: { wind: 0.8, paralyze: 0.7 }, desc: 'ふりこのように、ゆらりとゆれるマント。素早さが上がり、風に少し強い。' },
@@ -42,7 +42,7 @@ const TREASURE = {
   p6z_cog_helm: { ...H(true, 4, K[8]), ...TK, name: '大歯車のかぶと', bonus: { hp: 36, def: 6 }, resist: { bolt: 0.8, blast: 0.85 }, desc: '大きな歯車をかたどったかぶと。雷に強く、爆発に少し強い。' },
   p6z_cog_claw: { ...W('claw', 4, K[8]), ...TK, name: '大歯車のツメ', bonus: { agi: 14, str: 6 }, resist: { bolt: 0.85 }, desc: '大歯車の歯をとがらせたツメ。雷に少し強い。' },
   // 9階（休み所・さいごの 宝の 小べや）
-  p6z_heart_gi: { ...A('gi', 4, K[9]), ...TK, name: '時の心臓の道着', bonus: { str: 14, agi: 14, hp: 30 }, resist: { dark: 0.8, sleep: 0.6 }, desc: '時計塔の心臓の音がきこえる道着。力と素早さが上がる。ねむりにくい。' },
+  p6z_heart_gi: { ...A('gi', 4, K[9]), ...TK, name: '時の心臓の道着', bonus: { str: 14, agi: 14, hp: 30 }, resist: { dark: 0.8, sleep: 0.6 }, desc: '時計塔の心臓の音が聞こえる道着。力と素早さが上がる。ねむりにくい。' },
   p6z_heart_staff: { ...W('staff', 4, K[9]), ...TK, name: '時の心臓のつえ', bonus: { mag: 30, heal: 24 }, mpRegen: 1, resist: { dark: 0.8 }, desc: '先で小さな歯車が回るつえ。魔力と回復の力が上がる。行動するたびにMPが1もどる。' },
   // 10階（ボスの 間の 前）
   p6z_time_shield: { ...S(4, K[10]), ...TK, name: '時の守りのたて', bonus: { hp: 40 }, resist: { dark: 0.8, bolt: 0.85, ice: 0.85 }, desc: '止まった時の力で守る、大きなたて。闇に強く、雷と氷に少し強い。' },
@@ -55,7 +55,7 @@ const BOSS = {
   // ゼンマイ: 1人 1つの アクセサリー（drops.boss）と、影の時計師のつえ（drops.rare の 1回に 1回。今までで いちばん 強い つえ）
   p6z_zenmai_charm: {
     ...C(3), ...PB, boss: 'zenmai', unique: true, name: '影の時計のお守り', bonus: { hp: 90, str: 22, def: 18, mag: 22, agi: 20, heal: 16 }, resist: { dark: 0.55, confuse: 0.5, sleep: 0.5, paralyze: 0.5 },
-    desc: 'ゼンマイのむねにあった、小さな影の時計。もう、時をくるわせることはない。だれでも装備でき、すべての力が大きく上がる。',
+    desc: 'ゼンマイの胸にあった、小さな影の時計。もう、時をくるわせることはない。だれでも装備でき、全ての力が大きく上がる。',
   },
   p6z_zenmai_staff: {
     ...W('staff', 5, 1.56), ...PB, boss: 'zenmai', name: '影の時計師のつえ', bonus: { mag: 40, heal: 20, agi: 8 }, mpRegen: 1, resist: { dark: 0.6 },
@@ -69,9 +69,9 @@ const CLEAR = {
   c6w_sword: { ...W('sword', 5, C6_CLEAR_K), ...CL, name: '千年の紋章の剣', bonus: { str: 18, agi: 12, hp: 30 }, resist: { dark: 0.6, bolt: 0.85 }, desc: '最初の紋章の勇者たちの時代の剣。紋章の光が、つかの中でねむっている。戦う職業むけ。闇に強い。' },
   c6w_claw: { ...W('claw', 5, C6_CLEAR_K), ...CL, name: '時の歯車のツメ', bonus: { agi: 22, str: 12 }, crit: 0.04, resist: { dark: 0.75 }, desc: '時計塔の心臓の歯車をといだツメ。素手で戦う職業むけ。会心が出やすい。' },
   c6w_staff: { ...W('staff', 5, C6_CLEAR_K), ...CL, name: '星読みの時のつえ', bonus: { mag: 42, heal: 34 }, mpRegen: 2, resist: { dark: 0.75 }, desc: '星読みのしおりの光を集めたつえ。呪文と回復の職業むけ。行動するたびにMPが2もどる。' },
-  c6w_dagger: { ...W('dagger', 5, C6_CLEAR_K), ...CL, name: '秒をきざむ短剣', bonus: { agi: 26, str: 8, mag: 8 }, onHit: { status: 'paralyze', chance: 0.1 }, resist: { paralyze: 0.6 }, desc: '1びょうごとに、かすかに光る短剣。わざの職業むけ。ときどき敵の動きを止める。' },
+  c6w_dagger: { ...W('dagger', 5, C6_CLEAR_K), ...CL, name: '秒を刻む短剣', bonus: { agi: 26, str: 8, mag: 8 }, onHit: { status: 'paralyze', chance: 0.1 }, resist: { paralyze: 0.6 }, desc: '1びょうごとに、かすかに光る短剣。わざの職業むけ。時々敵の動きを止める。' },
   // 幻の職業むけ（幻の職業なら、武器の しゅるいに かかわらず 装備できる。stats.js の canEquip の phantomOk）
-  c6w_phantom: { ...W('sword', 5, C6_CLEAR_K), ...CL, phantomOk: true, name: '千年の時のつるぎ', bonus: { str: 16, mag: 24, agi: 16, heal: 12 }, resist: { dark: 0.7, light: 0.85 }, desc: '千年の時をこえて、紋章の勇者たちから、幻の力を持つ者へわたされた、つるぎ。幻の職業なら、だれでも装備できる。' },
+  c6w_phantom: { ...W('sword', 5, C6_CLEAR_K), ...CL, phantomOk: true, name: '千年の時のつるぎ', bonus: { str: 16, mag: 24, agi: 16, heal: 12 }, resist: { dark: 0.7, light: 0.85 }, desc: '千年の時を越えて、紋章の勇者たちから、幻の力を持つ者へ渡された、つるぎ。幻の職業なら、だれでも装備できる。' },
 };
 
 // ───── 時のまぼろしの 素材（1日1回）と、それで 作る れん金の 品 ─────
@@ -79,8 +79,8 @@ const MAT = {
   p6z_phantom_sand: { name: 'まぼろしの時の砂', type: 'mat', price: 0, sell: 400, desc: '止まった時の間の、時のまぼろしからもらえる、紫色の砂。錬金で、★5の品をもっと強くできる。' },
 };
 const ALCH = {
-  p6z_toki_ring: { ...C(5), src: 'alchemy', name: '時のまぼろしの指輪', bonus: { hp: 60, str: 20, def: 16, mag: 20, agi: 20, heal: 14 }, resist: { dark: 0.7, paralyze: 0.6, sleep: 0.6 }, desc: 'まぼろしの時の砂を、指輪の形にかためたもの。だれでも装備でき、すべての力が上がる。' },
-  p6z_toki_charm: { ...C(5), src: 'alchemy', name: 'まぼろしの時計のお守り', bonus: { hp: 100, str: 24, def: 20, mag: 24, agi: 22, heal: 18 }, resist: { dark: 0.5, confuse: 0.5, sleep: 0.5, paralyze: 0.5 }, desc: '影の時計のお守りに、まぼろしの時の砂をこめたもの。だれでも装備でき、すべての力がとても大きく上がる。' },
+  p6z_toki_ring: { ...C(5), src: 'alchemy', name: '時のまぼろしの指輪', bonus: { hp: 60, str: 20, def: 16, mag: 20, agi: 20, heal: 14 }, resist: { dark: 0.7, paralyze: 0.6, sleep: 0.6 }, desc: 'まぼろしの時の砂を、指輪の形に固めたもの。だれでも装備でき、全ての力が上がる。' },
+  p6z_toki_charm: { ...C(5), src: 'alchemy', name: 'まぼろしの時計のお守り', bonus: { hp: 100, str: 24, def: 20, mag: 24, agi: 22, heal: 18 }, resist: { dark: 0.5, confuse: 0.5, sleep: 0.5, paralyze: 0.5 }, desc: '影の時計のお守りに、まぼろしの時の砂をこめたもの。だれでも装備でき、全ての力がとても大きく上がる。' },
 };
 
 for (const it of [...Object.values(TREASURE), ...Object.values(BOSS), ...Object.values(CLEAR), ...Object.values(ALCH)]) {

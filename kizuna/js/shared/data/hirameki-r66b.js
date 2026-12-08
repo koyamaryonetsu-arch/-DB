@@ -14,7 +14,7 @@ export const HIRA_R66B_ABILITIES = {
   hi_nk_kyun: sk('new_kawaii', {
     name: 'きゅんきゅんビーム', kana: 'きゅんきゅんびーむ', mp: 22, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [175, 205], thr: 80 },
-    desc: '胸がきゅんとなる、ピンクのハートがとびだす。敵1体に光の大ダメージ。', cast: '{a}のきゅんきゅんビーム！', anim: 'hearts',
+    desc: '胸がきゅんとなる、ピンクのハートが飛びだす。敵1体に光の大ダメージ。', cast: '{a}のきゅんきゅんビーム！', anim: 'hearts',
   }),
   hi_nk_fan: sk('new_kawaii', {
     name: 'ファンのおうえん', kana: 'ふぁんのおうえん', mp: 24, target: 'allies', role: 'heal',
@@ -30,7 +30,7 @@ export const HIRA_R66B_ABILITIES = {
   hi_sm_five: sk('smap', {
     name: '5つのハート', kana: 'いつつのはーと', mp: 24, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [120, 150], thr: 60 }, { type: 'buff', stat: 'def', mult: 1.3, dur: 40 }] },
-    desc: '5人の心が、仲間をやさしくつつむ。仲間全員のHPを回復して、守備力も上がる。', cast: '5つのハートが、仲間をつつんだ！', anim: 'heal_dance',
+    desc: '5人の心が、仲間を優しくつつむ。仲間全員のHPを回復して、守備力も上がる。', cast: '5つのハートが、仲間を包んだ！', anim: 'heal_dance',
   }),
   // 大御所: 全員ずっこけと、大御所の おごり
   hi_og_zukkoke: sk('oogosho', {
@@ -42,7 +42,7 @@ export const HIRA_R66B_ABILITIES = {
         { type: 'atbSet', sub: 30, chance: 0.4, msg: '{t}は、ずっこけた！', failMsg: '{t}は、ふみとどまった！' },
       ],
     },
-    desc: 'お決まりのギャグで、みんないっせいにずっこける。敵全体にダメージ。ころんで動きがおそくなる敵もいる。', cast: '{a}のギャグに、みんなずっこけた！', anim: 'laugh',
+    desc: 'お決まりのギャグで、みんないっせいにずっこける。敵全体にダメージ。転んで動きがおそくなる敵もいる。', cast: '{a}のギャグに、みんなずっこけた！', anim: 'laugh',
   }),
   hi_og_ogori: sk('oogosho', {
     name: '大御所のおごり', kana: 'おおごしょのおごり', mp: 22, target: 'allies', role: 'heal',

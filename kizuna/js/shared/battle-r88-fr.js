@@ -6,8 +6,8 @@
 //       戦いの はじめの 仲間で、組の ちがう 品を べつべつの 2人が つけて いると、つけて いる 2人だけ その 段の 強さ
 //       （party は 全員・pair は つけた 人だけ。battle.js の constructor で applyPartySets の あとに よぶ）
 //   どれも 戦いの 中だけ（セーブしない）。battle.js は import しない（battle.js から よばれる）
-import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=2c05a166649e';
-import { ITEMS, baseItemId } from './data/items.js?v=2c05a166649e';
+import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=b4a0d7e779b4';
+import { ITEMS, baseItemId } from './data/items.js?v=b4a0d7e779b4';
 
 // 攻撃魔力（強化・弱化を かけた 今の 数。battle.js の effMag と 同じ 式）
 export function magNow(c) {
@@ -23,7 +23,7 @@ export function r88frEffect(b, c, a, eff, ev, targets) {
   for (const t of targets) {
     if (!t?.alive || t.fled) continue;
     if (t.boss) {
-      ev.lines.push(`しかし${t.name}は大きすぎて、天秤にのせられない！`);
+      ev.lines.push(`しかし${t.name}は大きすぎて、天秤に乗せられない！`);
       continue;
     }
     const mine = magNow(c), its = magNow(t);

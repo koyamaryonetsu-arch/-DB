@@ -12,7 +12,7 @@ export const DQM_ABILITIES = {
   dq_queen_grace: {
     name: 'クイーンのめぐみ', kana: 'くいーんのめぐみ', kind: 'monster', mp: 14, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [55, 70], thr: 40 }, { type: 'buff', stat: 'def', mult: 1.2, dur: 30 }] },
-    desc: '女王のやさしい光で、仲間全員のHPを回復して、守備力も少し上げる。', cast: '{a}のかんむりが、やさしく光った！', anim: 'heal_dance',
+    desc: '女王の優しい光で、仲間全員のHPを回復して、守備力も少し上げる。', cast: '{a}のかんむりが、優しく光った！', anim: 'heal_dance',
   },
   dq_royal_press: {
     name: 'ロイヤルプレス', kana: 'ろいやるぷれす', kind: 'monster', mp: 8, target: 'enemies',
@@ -27,7 +27,7 @@ export const DQM_ABILITIES = {
   dq_gold_body: {
     name: '黄金のからだ', kana: 'おうごんのからだ', kind: 'monster', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'buff', stat: 'def', mult: 1.6, dur: 30 },
-    desc: '体をピカピカの金色にかためる。自分の守備力がとても上がる。', cast: '{a}の体が、ピカピカの金色にかたまった！', anim: 'buff',
+    desc: '体をピカピカの金色に固める。自分の守備力がとても上がる。', cast: '{a}の体が、ピカピカの金色に固まった！', anim: 'buff',
   },
 
   // ───────────── 植物系（ローズクイーン・せかいじゅの子）─────────────
@@ -39,7 +39,7 @@ export const DQM_ABILITIES = {
   dq_rose_charm: {
     name: 'みりょうのかおり', kana: 'みりょうのかおり', kind: 'monster', mp: 6, target: 'enemies',
     effect: { type: 'status', status: 'confuse', chance: 0.35, turns: [1, 3] },
-    desc: 'あまいバラのかおりで、敵全体の心をまどわせる。混乱させることがある。', cast: '{a}のまわりに、あまいかおりが広がった…', anim: 'dance',
+    desc: 'あまいバラの香りで、敵全体の心をまどわせる。混乱させることがある。', cast: '{a}の周りに、あまいかおりが広がった…', anim: 'dance',
   },
   dq_rose_storm: {
     name: 'ローズストーム', kana: 'ろーずすとーむ', kind: 'monster', mp: 18, target: 'enemies',
@@ -49,7 +49,7 @@ export const DQM_ABILITIES = {
   dq_yggdra_leaf: {
     name: 'せかいじゅのは', kana: 'せかいじゅのは', kind: 'monster', mp: 18, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 0.5 },
-    desc: '世界じゅの葉っぱで、死んでしまった仲間1人を生き返らせる（HPは半分）。', cast: '{a}は、世界じゅの葉っぱをそっとのせた…', anim: 'revive',
+    desc: '世界じゅの葉っぱで、死んでしまった仲間1人を生き返らせる（HPは半分）。', cast: '{a}は、世界じゅの葉っぱをそっと乗せた…', anim: 'revive',
   },
   dq_world_tree: {
     name: 'せかいじゅのいのり', kana: 'せかいじゅのいのり', kind: 'monster', mp: 28, target: 'allies', role: 'heal',
@@ -69,29 +69,29 @@ export const DQM_ABILITIES = {
   dq_lantern_lure: {
     name: 'まよいびのあかり', kana: 'まよいびのあかり', kind: 'monster', mp: 5, target: 'enemies',
     effect: { type: 'status', status: 'confuse', chance: 0.3, turns: [1, 2] },
-    desc: 'ゆらゆらゆれるあかりで、敵全体を道にまよわせる。混乱させることがある。', cast: '{a}のランタンが、ゆらゆらゆれた…', anim: 'dance',
+    desc: 'ゆらゆらゆれるあかりで、敵全体を道に迷わせる。混乱させることがある。', cast: '{a}のランタンが、ゆらゆらゆれた…', anim: 'dance',
   },
   dq_bone_king: {
-    name: 'ほねの王のいかり', kana: 'ほねのおうのいかり', kind: 'monster', mp: 24, target: 'enemies',
+    name: '骨の王のいかり', kana: 'ほねのおうのいかり', kind: 'monster', mp: 24, target: 'enemies',
     effect: { type: 'phys', mult: 1.55, element: 'dark', debuff: { stat: 'def', mult: 0.8, dur: 25, chance: 0.5 } },
-    desc: '地面からほねの山が吹き上がる、がいこつ王の技。敵全体に闇のダメージ。守備力が下がる敵もいる。', cast: '{a}「ほねの王の力を見よ！」地面から、ほねが吹き上がった！', anim: 'dq_bone_king',
+    desc: '地面からほねの山が吹き上がる、がいこつ王の技。敵全体に闇のダメージ。守備力が下がる敵もいる。', cast: '{a}「骨の王の力を見よ！」地面から、骨が吹き上がった！', anim: 'dq_bone_king',
   },
 
   // ───────────── せいれい系（こよみのせいれい）─────────────
   dq_spring_breeze: {
     name: 'はるかぜ', kana: 'はるかぜ', kind: 'monster', mp: 10, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [45, 60], thr: 40 }, { type: 'cure', statuses: ['poison', 'sleep'] }] },
-    desc: 'あたたかい春の風で、仲間全員のHPを回復して、毒とねむりを治す。', cast: '{a}のまわりに、あたたかい春の風がふいた！', anim: 'heal_dance',
+    desc: '暖かい春の風で、仲間全員のHPを回復して、毒とねむりを治す。', cast: '{a}の周りに、暖かい春の風がふいた！', anim: 'heal_dance',
   },
   dq_summer_sun: {
     name: 'なつのひざし', kana: 'なつのひざし', kind: 'monster', mp: 10, target: 'allies', role: 'sup',
     effect: { type: 'buff', stat: 'atk', mult: 1.25, dur: 30 },
-    desc: 'まぶしい夏のひざしで、仲間全員を元気にする。攻撃力が上がる。', cast: '{a}のまわりに、まぶしい夏のひざしがさした！', anim: 'buff',
+    desc: 'まぶしい夏のひざしで、仲間全員を元気にする。攻撃力が上がる。', cast: '{a}の周りに、まぶしい夏のひざしがさした！', anim: 'buff',
   },
   dq_winter_snow: {
     name: 'ふゆのふぶき', kana: 'ふゆのふぶき', kind: 'monster', mp: 12, target: 'enemies',
     effect: { type: 'magic', element: 'ice', base: [80, 100], thr: 50 },
-    desc: 'つめたい冬の吹雪を起こす。敵全体に氷のダメージ。', cast: '{a}のまわりに、冬の吹雪がふきあれた！', anim: 'ice1',
+    desc: '冷たい冬の吹雪を起こす。敵全体に氷のダメージ。', cast: '{a}の周りに、冬の吹雪がふきあれた！', anim: 'ice1',
   },
   dq_seasons: {
     name: '四季のめぐり', kana: 'しきのめぐり', kind: 'monster', mp: 28, target: 'enemies',
@@ -104,19 +104,19 @@ export const DQM_ABILITIES = {
         { type: 'magic', element: 'ice', base: [36, 44], thr: 20 },
       ],
     },
-    desc: '春の光・夏の火・秋の風・冬の氷が、順番にめぐる、こよみの精霊の技。敵全体に4回ダメージ。', cast: '春・夏・秋・冬…{a}のまわりで、四季がめぐりはじめた！', anim: 'dq_seasons',
+    desc: '春の光・夏の火・秋の風・冬の氷が、順番にめぐる、こよみの精霊の技。敵全体に4回ダメージ。', cast: '春・夏・秋・冬…{a}の周りで、四季がめぐりはじめた！', anim: 'dq_seasons',
   },
 
   // ───────────── 物質系（キラーからくり・ひとくい箱）─────────────
   dq_killer_slash: {
     name: 'キラーれんぎり', kana: 'きらーれんぎり', kind: 'monster', mp: 3, target: 'enemy',
     effect: { type: 'phys', mult: 1.0, hits: 2 },
-    desc: '2本のうでの剣で、すばやく2回切りつける。敵1体に2回ダメージ（2回攻撃）。', cast: '{a}の2本の剣がうなった！キラーれんぎり！', anim: 'dq_killer_slash',
+    desc: '2本の腕の剣で、素早く2回切りつける。敵1体に2回ダメージ（2回攻撃）。', cast: '{a}の2本の剣がうなった！キラーれんぎり！', anim: 'dq_killer_slash',
   },
   dq_killer_arrow: {
     name: 'キラーアロー', kana: 'きらーあろー', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'phys', mult: 1.5, ignoreDef: 0.3, acc: 1 },
-    desc: 'うでの弓で、ねらいすました矢をうつ。敵1体にダメージ。守りのかたい敵にも、よく当たる。', cast: '{a}は弓をかまえた…キラーアロー！', anim: 'hit',
+    desc: '腕の弓で、ねらいすました矢をうつ。敵1体にダメージ。守りのかたい敵にも、よく当たる。', cast: '{a}は弓を構えた…キラーアロー！', anim: 'hit',
   },
   dq_karakuri_rush: {
     name: 'からくりらんぶ', kana: 'からくりらんぶ', kind: 'monster', mp: 10, target: 'enemies',
@@ -156,7 +156,7 @@ export const DQM_ABILITIES = {
         { type: 'magic', element: 'fire', base: [140, 170], thr: 80, breath: true },
       ],
     },
-    desc: 'おじいちゃんゆずりの力で、大きな竜のすがたにかわり、ものすごい炎をはく。敵全体に炎の大ダメージ。自分の攻撃力と守備力も上がる。', cast: '{a}の体が光につつまれ…大きな竜のすがたになった！', anim: 'dq_dragon_lord',
+    desc: 'おじいちゃんゆずりの力で、大きな竜の姿に代わり、ものすごい炎をはく。敵全体に炎の大ダメージ。自分の攻撃力と守備力も上がる。', cast: '{a}の体が光に包まれ…大きな竜の姿になった！', anim: 'dq_dragon_lord',
   },
 };
 

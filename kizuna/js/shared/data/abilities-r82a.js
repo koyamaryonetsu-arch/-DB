@@ -23,12 +23,12 @@ export const R82A_ABILITIES = {
   hyb_sankon: {
     name: 'さんこんてっそう', kana: 'さんこんてっそう', kind: 'skill', job: 'hanyo_boy', mp: 3, target: 'enemy', weapon: FIST,
     effect: { type: 'phys', mult: 0.85, hits: 2 },
-    desc: 'するどいつめで、2回つづけて引っかく。敵1体に2回ダメージ。つめか素手の時に使える。', cast: '{a}の、さんこんてっそう！', anim: 'r82a_claw',
+    desc: 'するどいつめで、2回続けて引っかく。敵1体に2回ダメージ。つめか素手の時に使える。', cast: '{a}の、さんこんてっそう！', anim: 'r82a_claw',
   },
   hyb_hana: {
     name: '鼻がきく', kana: 'はながきく', kind: 'skill', job: 'hanyo_boy', mp: 3, target: 'enemies', role: 'sup',
     effect: { type: 'scan' },
-    desc: '犬のような鼻で、においをかぎ分ける。敵全体の弱点がわかる。', cast: '{a}は、くんくんとにおいをかいだ…', anim: 'r82a_sniff',
+    desc: '犬のような鼻で、においをかぎ分ける。敵全体の弱点が分かる。', cast: '{a}は、くんくんとにおいをかいだ…', anim: 'r82a_sniff',
   },
   hyb_hijin: {
     name: 'ひじんけっそう', kana: 'ひじんけっそう', kind: 'skill', job: 'hanyo_boy', mp: 4, target: 'enemies', weapon: FIST,
@@ -43,12 +43,12 @@ export const R82A_ABILITIES = {
   hyb_renge: {
     name: 'つめの連げき', kana: 'つめのれんげき', kind: 'skill', job: 'hanyo_boy', mp: 7, target: 'enemy', weapon: FIST,
     effect: { type: 'phys', mult: 0.62, hits: 4 },
-    desc: 'つめで、目にもとまらない速さで引っかきつづける。敵1体に4回ダメージ。つめか素手の時に使える。', cast: '{a}の、つめの連げき！', anim: 'r82a_claw',
+    desc: 'つめで、目にも止まらない速さで引っかきつづける。敵1体に4回ダメージ。つめか素手の時に使える。', cast: '{a}の、つめの連げき！', anim: 'r82a_claw',
   },
   hanyo_boy_sig: {
-    name: 'あばれんぼうの大詰め', kana: 'あばれんぼうのおおづめ', kind: 'skill', job: 'hanyo_boy', mp: 9, target: 'enemy', weapon: FIST,
+    name: '暴れん坊の大詰め', kana: 'あばれんぼうのおおづめ', kind: 'skill', job: 'hanyo_boy', mp: 9, target: 'enemy', weapon: FIST,
     effect: { type: 'phys', mult: 2.6, youkaiMult: 1.35 },
-    desc: '大きく飛び上がって、つめをふり下ろす。敵1体に大ダメージ。妖怪化している間は、さらに強い。つめか素手の時に使える。', cast: '{a}の、あばれんぼうの大詰め！', anim: 'hanyo_boy_sig',
+    desc: '大きく飛び上がって、つめをふり下ろす。敵1体に大ダメージ。妖怪化している間は、さらに強い。つめか素手の時に使える。', cast: '{a}の、暴れん坊の大詰め！', anim: 'hanyo_boy_sig',
   },
 
   // ───────────── 鉄さいがの使い手（上級職） ─────────────
@@ -75,19 +75,19 @@ export const R82A_ABILITIES = {
   tsg_sankon: {
     name: 'さんこんてっそう・改', kana: 'さんこんてっそうかい', kind: 'skill', job: 'tessaiga_user', mp: 7, target: 'enemy', weapon: FIST,
     effect: { type: 'phys', mult: 0.8, hits: 3, atbAfter: 40 },
-    desc: 'つめで3回、すばやく引っかく。敵1体に3回ダメージ。次の番が早く来る。つめか素手の時に使える。', cast: '{a}の、さんこんてっそう・改！', anim: 'r82a_claw',
+    desc: 'つめで3回、素早く引っかく。敵1体に3回ダメージ。次の番が早く来る。つめか素手の時に使える。', cast: '{a}の、さんこんてっそう・改！', anim: 'r82a_claw',
   },
   tessaiga_user_sig: {
-    name: '風のきず', kana: 'かぜのきず', kind: 'skill', job: 'tessaiga_user', mp: 14, target: 'enemies', weapon: SWORD,
+    name: '風の傷', kana: 'かぜのきず', kind: 'skill', job: 'tessaiga_user', mp: 14, target: 'enemies', weapon: SWORD,
     effect: { type: 'phys', mult: 1.3, ...WIND },
-    desc: '風と風のぶつかる「きず」を切って、大きな風をおこす。敵全体に風のダメージ。自分を強くしている敵には、もっと効く。剣の時に使える。', cast: '{a}「風のきず！」', anim: 'tessaiga_user_sig',
+    desc: '風と風のぶつかる「きず」を切って、大きな風を起こす。敵全体に風のダメージ。自分を強くしている敵には、もっと効く。剣の時に使える。', cast: '{a}「風の傷！」', anim: 'tessaiga_user_sig',
   },
 
   // ───────────── 犬夜しゃ（超級職） ─────────────
   iny_kaze_ren: {
-    name: '風のきず・連', kana: 'かぜのきずれん', kind: 'skill', job: 'inuyasha', mp: 18, target: 'enemies', weapon: SWORD,
+    name: '風の傷・連', kana: 'かぜのきずれん', kind: 'skill', job: 'inuyasha', mp: 18, target: 'enemies', weapon: SWORD,
     effect: { type: 'phys', mult: 0.8, hits: 2, ...WIND },
-    desc: '風のきずを2回つづけて切る。敵全体に2回ずつ風のダメージ。自分を強くしている敵には、もっと効く。剣の時に使える。', cast: '{a}「風のきず、もう一発だ！」', anim: 'r82a_wind',
+    desc: '風の傷を2回続けて切る。敵全体に2回ずつ風のダメージ。自分を強くしている敵には、もっと効く。剣の時に使える。', cast: '{a}「風の傷、もう一発だ！」', anim: 'r82a_wind',
   },
   iny_akai: {
     name: '赤い鉄さいが', kana: 'あかいてっさいが', kind: 'skill', job: 'inuyasha', mp: 10, target: 'enemy', weapon: SWORD,
@@ -107,12 +107,12 @@ export const R82A_ABILITIES = {
   iny_osaeru: {
     name: 'よう力をおさえる', kana: 'ようりょくをおさえる', kind: 'skill', job: 'inuyasha', mp: 8, target: 'self', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [80, 100], thr: 40 }, { type: 'youkaiCalm', acts: 3 }] },
-    desc: '深く息をして、妖怪の血をしずめる。自分のHPが回復し、妖怪化がおさまって、しばらく妖怪化しない。', cast: '{a}は、目をとじて、妖怪の血をしずめた…', anim: 'heal2',
+    desc: '深く息をして、妖怪の血を鎮める。自分のHPが回復し、妖怪化がおさまって、しばらく妖怪化しない。', cast: '{a}は、目を閉じて、妖怪の血を鎮めた…', anim: 'heal2',
   },
   inuyasha_sig: {
     name: 'ばくりゅうは', kana: 'ばくりゅうは', kind: 'skill', job: 'inuyasha', mp: 24, target: 'enemies', role: 'dmg', weapon: SWORD,
     effect: { type: 'bakuryu', ret: 1.0, cap: 3.0, swing: 0.8 },
-    desc: '鉄さいがをかまえて、敵の大技を待つ。次の自分の番までに、敵の呪文・ブレス・ためた大技を受けると、風にまきこんで敵全体へ返す。受けなかった時は、敵全体に風の一ふり。剣の時に使える。', cast: '{a}は、鉄さいがをかまえた。「来やがれ！」', anim: 'charge',
+    desc: '鉄さいがを構えて、敵の大技を待つ。次の自分の番までに、敵の呪文・ブレス・ためた大技を受けると、風に巻き込んで敵全体へ返す。受けなかった時は、敵全体に風の一ふり。剣の時に使える。', cast: '{a}は、鉄さいがを構えた。「来やがれ！」', anim: 'charge',
   },
 
   // ───────────── ばくりゅうはの大よう（伝説の職業。犬夜しゃ＋ほかの 超級職 1つ） ─────────────
@@ -123,8 +123,8 @@ export const R82A_ABILITIES = {
   },
   bry_meidou: {
     name: 'めいどうざんげつは', kana: 'めいどうざんげつは', kind: 'skill', job: 'bakuryuha', mp: 20, target: 'enemy', weapon: SWORD,
-    effect: { type: 'destroy', chance: 0.4, bossMult: 3.4, msg: '{t}は、黒い月の形の道のむこうへ、すいこまれて消えた！', failMsg: 'しかし{t}は、黒い月の道にすいこまれなかった！', bossMsg: '{t}は、黒い月の道にたえた！' },
-    desc: '黒い月の形の道を切りひらく。敵1体を、道のむこうへすいこんで消すことがある。ボスには大ダメージ。剣の時に使える。', cast: '{a}「めいどうざんげつは！」', anim: 'r82a_moon',
+    effect: { type: 'destroy', chance: 0.4, bossMult: 3.4, msg: '{t}は、黒い月の形の道の向こうへ、吸い込まれて消えた！', failMsg: 'しかし{t}は、黒い月の道に吸い込まれなかった！', bossMsg: '{t}は、黒い月の道にたえた！' },
+    desc: '黒い月の形の道を切りひらく。敵1体を、道の向こうへ吸い込んで消すことがある。ボスには大ダメージ。剣の時に使える。', cast: '{a}「めいどうざんげつは！」', anim: 'r82a_moon',
   },
   bry_daiyou: {
     name: '大よう化・せいぎょ', kana: 'だいようかせいぎょ', kind: 'skill', job: 'bakuryuha', mp: 14, target: 'self', role: 'sup',
@@ -139,11 +139,11 @@ export const R82A_ABILITIES = {
   bry_chikai: {
     name: '守り抜くちかい', kana: 'まもりぬくちかい', kind: 'skill', job: 'bakuryuha', mp: 18, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'cover', all: true, defMult: 1.25, target: 'self' }, { type: 'regen', base: [35, 45], thr: 50 }] },
-    desc: '「だれも、きずつけさせねえ！」仲間全員をかばうかまえになり、仲間全員が少しずつ回復する。', cast: '{a}「だれも、きずつけさせねえ！」', anim: 'guard',
+    desc: '「だれも、傷つけさせねえ！」仲間全員をかばうかまえになり、仲間全員が少しずつ回復する。', cast: '{a}「だれも、きずつけさせねえ！」', anim: 'guard',
   },
   bakuryuha_sig: {
     name: '真・ばくりゅうは', kana: 'しんばくりゅうは', kind: 'skill', job: 'bakuryuha', mp: 30, target: 'enemies', role: 'dmg', weapon: SWORD,
     effect: { type: 'bakuryu', ret: 1.2, cap: 3.6, swing: 1.0, phys: true },
-    desc: '鉄さいがをかまえて、敵の大技を待つ。次の自分の番までに、敵の呪文・ブレス・ためた大技、物理の大技も受けると、風にまきこんで敵全体へ返す。受けなかった時は、敵全体に強い風の一ふり。剣の時に使える。', cast: '{a}は、鉄さいがをかまえた。「まとめて返してやるぜ！」', anim: 'charge',
+    desc: '鉄さいがを構えて、敵の大技を待つ。次の自分の番までに、敵の呪文・ブレス・ためた大技、物理の大技も受けると、風に巻き込んで敵全体へ返す。受けなかった時は、敵全体に強い風の一ふり。剣の時に使える。', cast: '{a}は、鉄さいがを構えた。「まとめて返してやるぜ！」', anim: 'charge',
   },
 };

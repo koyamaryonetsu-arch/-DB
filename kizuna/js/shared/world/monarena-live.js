@@ -13,14 +13,14 @@
 //   b の 画面には 敵と みかたを 入れかえた ようす（snapFor・evsFor）を 送る → b の 魔物が 下（みかた）に 出て コマンドを 選べる
 //   通信が とぎれた 人の 魔物は オートで 戦う。LIVE_AWAY_MS たっても もどらない・ぬけた 時は のこった 人の 勝ち（記録には のこさない）
 //   おわり: 勝ち負けを 2人の c.monArena.live[相手の id] に のこす（はじめて 勝った 時だけ 小さなメダル 1まい）。経験値・お金は なし
-import { MonArenaBattle, monFighterChar, monAllyInit, MON_EVEN_LV } from '../battle-monarena.js?v=2c05a166649e';
-import { normBattleSettings, pub } from '../battle.js?v=2c05a166649e';
-import { TACTICS, isTactic } from '../ai.js?v=2c05a166649e';
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
-import { MONARENA_OPEN_FLAG, setMonArena, monArenaRecord, noteLiveResult, monLiveMedalId } from '../data/monarena.js?v=2c05a166649e';
-import { monEntries, pickTeam } from './monarena.js?v=2c05a166649e';
-import { battleTactics } from './tactics.js?v=2c05a166649e';
-import { RESULT_MAX_MS } from './battles.js?v=2c05a166649e';
+import { MonArenaBattle, monFighterChar, monAllyInit, MON_EVEN_LV } from '../battle-monarena.js?v=b4a0d7e779b4';
+import { normBattleSettings, pub } from '../battle.js?v=b4a0d7e779b4';
+import { TACTICS, isTactic } from '../ai.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
+import { MONARENA_OPEN_FLAG, setMonArena, monArenaRecord, noteLiveResult, monLiveMedalId } from '../data/monarena.js?v=b4a0d7e779b4';
+import { monEntries, pickTeam } from './monarena.js?v=b4a0d7e779b4';
+import { battleTactics } from './tactics.js?v=b4a0d7e779b4';
+import { RESULT_MAX_MS } from './battles.js?v=b4a0d7e779b4';
 
 export const LIVE_MAP = 'monarena';
 export const LIVE_ASK_MS = 30000;
@@ -203,13 +203,13 @@ export function tickMonLive(world) {
     const gone = (s) => !s || s.monLive !== m.id || !inArena(world, s, { away: true }) || (s.away && now - s.awayAt > LIVE_AWAY_MS) || s.busy === 'battle';
     const ga = gone(sa), gb = gone(sb);
     if (ga || gb) {
-      const left = (r) => `${m.names[r]}は、闘技場をはなれたみたい…`;
+      const left = (r) => `${m.names[r]}は、闘技場を離れたみたい…`;
       endMatch(world, m, gb ? left('b') : '', ga ? left('a') : '');
       continue;
     }
     const age = now - m.stAt;
     if (m.state === 'ask' && age > LIVE_ASK_MS) {
-      endMatch(world, m, `${m.names.b}から、へんじがなかったみたい`, `${m.names.a}からの申し込みは、時間切れになったよ`);
+      endMatch(world, m, `${m.names.b}から、返事がなかったみたい`, `${m.names.a}からの申し込みは、時間切れになったよ`);
       continue;
     }
     if (m.state === 'pick' && age > LIVE_PICK_MS) {
@@ -463,7 +463,7 @@ export function finishLive(world, ctx) {
   if (ctx.forced) {
     for (const r of ['a', 'b']) {
       if (winner !== r) continue;
-      lines[r].push(`${m.names[other(r)]}の通信がとぎれてしまった…`, `この対戦は、${m.names[r]}の勝ち！`, '（この対戦は、記録にはのこらないよ）');
+      lines[r].push(`${m.names[other(r)]}の通信がとぎれてしまった…`, `この対戦は、${m.names[r]}の勝ち！`, '（この対戦は、記録には残らないよ）');
     }
   } else if (winner) {
     for (const r of ['a', 'b']) {

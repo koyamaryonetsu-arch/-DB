@@ -25,13 +25,13 @@ const mon = (name, lv, race, art, resist, desc) => ({
 export const MONSTERS_BOSS = {
   ss_goldoon: mon('ゴルドーン', 12, 'material', 'goldoon', { fire: 0.7, ice: 0.8, blast: 1.2 }, '岩の大男。配合で生まれた、仲間のゴルドーン。とても固くて力持ち。'),
   ss_kraken: mon('大王イカ', 15, 'beast', 'giant_squid', { ice: 0.7, bolt: 1.3, fire: 0.9 }, '海の主。配合で生まれた、仲間の大王イカ。長い足で敵をしめつける。'),
-  ss_storm: mon('嵐の将軍ストルム', 20, 'demon', 'storm_general', { wind: 0.4, bolt: 0.7, light: 1.2 }, '嵐をあやつる将軍。配合で生まれ、今は仲間として剣をふるう。'),
+  ss_storm: mon('嵐の将軍ストルム', 20, 'demon', 'storm_general', { wind: 0.4, bolt: 0.7, light: 1.2 }, '嵐を操る将軍。配合で生まれ、今は仲間として剣をふるう。'),
   ss_ignia: mon('炎の魔女イグニア', 29, 'demon', 'flame_witch', { fire: 0.3, ice: 1.2 }, '炎の魔女。配合で生まれ、今は仲間として炎の呪文を使う。'),
   ss_argos: mon('星の番人アルゴス', 44, 'material', 'argos', { light: 0.6, dark: 1.1, blind: 0.3, confuse: 0.3 }, '3つの目をもつ星の番人。配合で生まれ、今は仲間を見守る。'),
   ss_gaia: mon('ガイアイーター', 46, 'beast', 'gaia_head', { poison: 0.2, ice: 1.2, fire: 0.8 }, '島の土を食べる大ムカデ。配合で生まれた、仲間のガイアイーター。'),
   ss_oldra: mon('古竜オルドラ', 48, 'dragon', 'old_dragon', { fire: 0.3, ice: 1.2 }, '大昔の竜。配合で生まれ、今は仲間として炎をはく。'),
   // 第5章 Step 5: ノクトの影の 品 ＋ たましいすい × ひとがたの影 など（アニメの 敵ふうの 2ひきから 生まれる ボス級。docs/idea-r35.md の K）
-  ss_shadow_king: mon('影の王', 50, 'demon', 'shadow_king', { dark: 0.3, light: 1.2, confuse: 0.3 }, '影の魔物たちをしたがえる王。配合で生まれ、今は仲間として影のつるぎをふるう。'),
+  ss_shadow_king: mon('影の王', 50, 'demon', 'shadow_king', { dark: 0.3, light: 1.2, confuse: 0.3 }, '影の魔物たちを従える王。配合で生まれ、今は仲間として影のつるぎをふるう。'),
   // 第5章 Step 6・7: ノクト（1回目）の 品 ＋ 天空のまもり兵 × 物質系の S（空の 古い 城の 大きな 機械の 兵）
   ss_sky_giant: mon('天空のきょ兵', 52, 'material', 'sky_giant', { bolt: 1.2, blast: 0.6, poison: 0.2, sleep: 0.3 }, '空の古い城を守っていた、大きな機械の兵。配合で生まれ、今は仲間として、目の光で敵をなぎはらう。'),
 };

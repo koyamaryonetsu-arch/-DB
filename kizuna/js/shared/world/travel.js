@@ -13,19 +13,19 @@
 // ・パーティーの リーダーが よぶと、なかまに「いっしょに 乗る？」と きく（askRiders）。乗る なかまは リーダーの そばへ、
 //   「ついていく」に なって いっしょに とび、いっしょに おりる・となりの 地方へ いく。乗らない なかまは 地上に のこる
 // ・サーバーは とんでいない 人が 歩けない ところへ 入るのを みとめない（world.js の onMove）
-import { MAPS, isBlocked, onWater, condOk } from '../maps/index.js?v=2c05a166649e';
-import { PLACES } from '../maps/overworld.js?v=2c05a166649e';
-import { SEA_PLACES } from '../maps/ch2.js?v=2c05a166649e';
-import { ABILITIES } from '../data/abilities.js?v=2c05a166649e';
-import { ITEMS } from '../data/items.js?v=2c05a166649e';
-import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js?v=2c05a166649e';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountOf, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js?v=2c05a166649e';
-import { runScript } from './scripts.js?v=2c05a166649e';
-import { partyOf } from './party.js?v=2c05a166649e';
-import { warpDest } from './services.js?v=2c05a166649e';
-import { advanceClock, clockOwner } from './clock.js?v=2c05a166649e';
-import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js?v=2c05a166649e';
-import { ruraPlaceIds, ruraCastOk } from '../data/rura-places.js?v=2c05a166649e';
+import { MAPS, isBlocked, onWater, condOk } from '../maps/index.js?v=b4a0d7e779b4';
+import { PLACES } from '../maps/overworld.js?v=b4a0d7e779b4';
+import { SEA_PLACES } from '../maps/ch2.js?v=b4a0d7e779b4';
+import { ABILITIES } from '../data/abilities.js?v=b4a0d7e779b4';
+import { ITEMS } from '../data/items.js?v=b4a0d7e779b4';
+import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js?v=b4a0d7e779b4';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountOf, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js?v=b4a0d7e779b4';
+import { runScript } from './scripts.js?v=b4a0d7e779b4';
+import { partyOf } from './party.js?v=b4a0d7e779b4';
+import { warpDest } from './services.js?v=b4a0d7e779b4';
+import { advanceClock, clockOwner } from './clock.js?v=b4a0d7e779b4';
+import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js?v=b4a0d7e779b4';
+import { ruraPlaceIds, ruraCastOk } from '../data/rura-places.js?v=b4a0d7e779b4';
 
 const FOLLOW_RANGE = 12;
 
@@ -87,7 +87,7 @@ export function warpParty(world, s, to) {
 }
 
 // 第6章: 千年前の マップ（map.past）では ルーラ・帰り道の羽は 使えない
-export const PAST_WARP_TEXT = (head) => `${head}\nしかし、何もおこらなかった…\n（この時代には、まだその町はない。今へは、時の砂時計でもどろう）`;
+export const PAST_WARP_TEXT = (head) => `${head}\nしかし、何も起こらなかった…\n（この時代には、まだその町はない。今へは、時の砂時計でもどろう）`;
 
 // ルーラ（menuAction の 'cast' から）。reply(ok, text)
 export function castRura(world, s, caster, id, msg, reply) {
@@ -121,7 +121,7 @@ export function useTimeBell(world, s, itemId, reply) {
   const p = partyOf(world, s);
   if (p) world.broadcastToParty(p, { t: 'clock', shift });
   return reply(true, it.effect.until === 'night'
-    ? `${s.char.name}は${it.name}を鳴らした！\n空があかね色にそまり…夜になった！`
+    ? `${s.char.name}は${it.name}を鳴らした！\n空があかね色に染まり…夜になった！`
     : `${s.char.name}は${it.name}を鳴らした！\n東の空が明るくなり…朝になった！`);
 }
 
@@ -265,7 +265,7 @@ export function answerRide(world, m, msg) {
   if (!msg.yes) {
     // 乗らない: 地上に のこる（「ついていく」も やめる。空の リーダーを 追いかけない）
     m.follow = false;
-    if (L && p && p.leader === L.id) world.send(L, { t: 'toast', text: `${m.char.name}は乗らずに、地上にのこった。` });
+    if (L && p && p.leader === L.id) world.send(L, { t: 'toast', text: `${m.char.name}は乗らずに、地上に残った。` });
     return true;
   }
   if (!L || !p || p.leader !== L.id || !L.flying || world.now() > a.until) {
@@ -296,7 +296,7 @@ export function landBird(world, s) {
   const spot = findLanding(world, s, map, s.x, s.y);
   if (!spot) {
     world.send(s, { t: 'fly', on: true, refuse: true });
-    world.send(s, { t: 'toast', text: 'ここには降りられない…\n（歩ける地面の上でおりよう。町や建物の中、水の上はだめ）' });
+    world.send(s, { t: 'toast', text: 'ここには降りられない…\n（歩ける地面の上で降りよう。町や建物の中、水の上はだめ）' });
     return false;
   }
   const riders = followers(world, s).filter((m) => m.flying);

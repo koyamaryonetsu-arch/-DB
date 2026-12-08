@@ -7,13 +7,13 @@
 //   鏡のうつし身と おなじく 戦いを こわす 技・生き返らせる 技は 使わない）/ 見た目 … 白い かみの 師しょう（鏡の 色。client/battle-temple.js）
 // ・技の えらび方は 鏡のうつし身と おなじ（mirrorOf が ある 敵は battle-temple.js の templeAction → mirrorDecide → 仲間の オートの AI）
 // ・はじめの ことば: 師しょうの 教え（data/job-trials.js の trialWords。職業ごと）
-import { kizunaMap } from './data/kizuna.js?v=2c05a166649e';
-import { JOBS, JOB_MAX_LEVEL } from './data/jobs.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { strengthenEnemy } from './data/difficulty.js?v=2c05a166649e';
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { mirrorSkillOk } from './battle-temple.js?v=2c05a166649e';
-import { PHANTOM_NAME, phantomLook, trialWords, masterName, TRIALS } from './data/job-trials.js?v=2c05a166649e';
+import { kizunaMap } from './data/kizuna.js?v=b4a0d7e779b4';
+import { JOBS, JOB_MAX_LEVEL } from './data/jobs.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { strengthenEnemy } from './data/difficulty.js?v=b4a0d7e779b4';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { mirrorSkillOk } from './battle-temple.js?v=b4a0d7e779b4';
+import { PHANTOM_NAME, phantomLook, trialWords, masterName, TRIALS } from './data/job-trials.js?v=b4a0d7e779b4';
 
 // 職業の mods の 効き方（1 … そのまま。回復は 弱め … 回復ばかりで 長い 戦いに ならない ように）
 export const PHANTOM_MODS = { hp: 0.5, str: 1, def: 0.6, agi: 0.5, mag: 1, heal: 0.6 };
@@ -218,6 +218,6 @@ export function setupTrialPhantom(b, trial) {
     set() {}, enumerable: true, configurable: true,
   });
   const words = trialWords(job, trial.who);
-  b.emit({ t: 'msg', lines: [`${masterName(job, trial.who)}のまぼろしが、すがたを現した！`, `「${words}」`], dur: 2000 });
+  b.emit({ t: 'msg', lines: [`${masterName(job, trial.who)}のまぼろしが、姿を現した！`, `「${words}」`], dur: 2000 });
   return m;
 }

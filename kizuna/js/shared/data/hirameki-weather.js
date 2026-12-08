@@ -10,9 +10,9 @@ const sk = (job, o) => ({ kind: 'skill', job, hirameki: true, ...o });
 export const HIRA_WEATHER_ABILITIES = {
   // お天気キャスター: 天気図の 上を 走る かみなり雲
   hi_kaminari_gumo: sk('otenki_caster', {
-    name: 'かみなり雲がやってくる', kana: 'かみなりぐもがやってくる', mp: 11, target: 'enemies', weather: 'thunder',
+    name: '雷雲がやってくる', kana: 'かみなりぐもがやってくる', mp: 11, target: 'enemies', weather: 'thunder',
     effect: { type: 'magic', element: 'bolt', base: [52, 64], thr: 50 },
-    desc: '天気図の上を、大きなかみなり雲が走っていく。敵全体に雷のダメージ。', cast: '{a}「ごらんください、かみなり雲がやってきます！」', anim: 'bolt2',
+    desc: '天気図の上を、大きなかみなり雲が走っていく。敵全体に雷のダメージ。', cast: '{a}「ごらんください、雷雲がやってきます！」', anim: 'bolt2',
   }),
   // 天候をあやつる者: 晴れているのに ふる 天気雨（日ざしと 雨で 回復）
   hi_tenkiame: sk('tenkou_tsukai', {

@@ -15,19 +15,19 @@
 // 戦いの マス・ボスの マスは ほんとうの 戦い（world/battles.js の startFixedBattle）。
 //   すごろく場の 受付の だいほん（SG_HOOKS.desk）が、まどを とじて 戦い → 終わったら また まどを 開く。盤の ようすは そのまま
 //   負けると その すごろくは おわり（お金は へらない。その場で 元気に なる: encounters の loseOk）
-import { ITEMS } from '../data/items.js?v=2c05a166649e';
-import { addItem, removeItem, itemCount, computeStats, fullHeal } from '../stats.js?v=2c05a166649e';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=2c05a166649e';
+import { ITEMS } from '../data/items.js?v=b4a0d7e779b4';
+import { addItem, removeItem, itemCount, computeStats, fullHeal } from '../stats.js?v=b4a0d7e779b4';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=b4a0d7e779b4';
 import {
   BOARDS, BOARD_BY_ID, nextOptions, DICE, DICE_MAX, TICKET_ITEM, TICKET_COINS, MEDAL_TICKETS, TICKET_BUY_MAX,
   TRAP_TEXT, SG_HOOKS, MOVE_TYPES, SQ_NAME, SUGOROKU_MAP, WHEEL, SG_COINS, SALE_RATE,
-} from '../data/sugoroku.js?v=2c05a166649e';
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
-import { tierInfo, casinoTier } from '../data/casino-tier.js?v=2c05a166649e';
-import { coinsOf, COIN_MAX, medalsHeld, medalsSpent } from '../data/casino.js?v=2c05a166649e';
-import { partyOf } from './party.js?v=2c05a166649e';
-import { startFixedBattle } from './battles.js?v=2c05a166649e';
-import { casinoOpen } from './casino.js?v=2c05a166649e';
+} from '../data/sugoroku.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
+import { tierInfo, casinoTier } from '../data/casino-tier.js?v=b4a0d7e779b4';
+import { coinsOf, COIN_MAX, medalsHeld, medalsSpent } from '../data/casino.js?v=b4a0d7e779b4';
+import { partyOf } from './party.js?v=b4a0d7e779b4';
+import { startFixedBattle } from './battles.js?v=b4a0d7e779b4';
+import { casinoOpen } from './casino.js?v=b4a0d7e779b4';
 
 const GOLD_MAX = 9999999;
 const TRAIL_MAX = 80;
@@ -263,7 +263,7 @@ function land(ctx, moved = false) {
   const sq = b.sq[run.pos];
   // はしごは 行き止まりなので、前へ・ワープで 来ても のぼる
   if (moved && MOVE_TYPES.includes(sq.t) && sq.t !== 'ladder') {
-    ctx.say(`${SQ_NAME[sq.t]}のマスに着いた。\n（つづけては動かない）`);
+    ctx.say(`${SQ_NAME[sq.t]}のマスに着いた。\n（続けては動かない）`);
     return settle(ctx);
   }
   // ボーナスチャンス: 次に 止まった マスの ごほうびが 2倍（止まったら おしまい）
@@ -302,7 +302,7 @@ function land(ctx, moved = false) {
     case 'hunt':
       run.hunt = huntBoxes(ctx);
       run.pending = { kind: 'hunt', mult: m };
-      ctx.say('宝探しのマス！\n3つの宝箱のどれかに、お宝がねむっている。\nからっぽの箱もあるみたい…');
+      ctx.say('宝探しのマス！\n3つの宝箱のどれかに、お宝がねむっている。\n空っぽの箱もあるみたい…');
       return 'pending';
     case 'merchant': {
       const list = rng.shuffle((b.sale || b.shop || []).slice()).slice(0, 3)
@@ -317,8 +317,8 @@ function land(ctx, moved = false) {
       const sp = mons[rng.int(0, mons.length - 1)];
       const id = weighted(rng, b.gifts || b.items);
       ctx.ops.push({ op: 'gift', sp, id });
-      ctx.say(`魔物のおみやげのマス！\n${MONSTERS[sp]?.name || '魔物'}がやってきた。\n…戦う気はないみたい。`);
-      ctx.say(`おみやげに、${nameN(id, m)}くれた！${twice(ctx)}`, 'sg_gift');
+      ctx.say(`魔物のお土産のマス！\n${MONSTERS[sp]?.name || '魔物'}がやってきた。\n…戦う気はないみたい。`);
+      ctx.say(`お土産に、${nameN(id, m)}くれた！${twice(ctx)}`, 'sg_gift');
       gainItem(ctx, id, m);
       break;
     }
@@ -327,7 +327,7 @@ function land(ctx, moved = false) {
       ctx.say('落とし穴のマス！\nヒューン…地下の道に落ちてしまった！\n（地下には宝がいっぱい？）', 'sg_fall');
       return jump(ctx, sq.to, 'fall');
     case 'ladder':
-      ctx.say('はしごのマス！\nはしごをのぼって、地上にもどった！', 'sg_ladder');
+      ctx.say('はしごのマス！\nはしごを登って、地上にもどった！', 'sg_ladder');
       return jump(ctx, sq.to, 'climb');
     case 'inn':
       for (const ch of teamChars(ctx.world, ctx.s)) fullHeal(ch);
@@ -345,7 +345,7 @@ function land(ctx, moved = false) {
       ctx.say(`後ろへ${sq.n}マス…`);
       return walkBack(ctx, sq.n);
     case 'warp':
-      ctx.say('ワープのマス！\n不思議な光につつまれた…！', 'warp');
+      ctx.say('ワープのマス！\n不思議な光に包まれた…！', 'warp');
       return jump(ctx, sq.to, 'warp');
     case 'event': return event(ctx, moved);
     case 'battle': return startBattlePending(ctx, null);
@@ -380,7 +380,7 @@ function land(ctx, moved = false) {
       return 'pending';
     case 'sand':
       run.rolls += 2;
-      ctx.say('時の砂のマス！\nさいころをふれる回数が2回ふえた！', 'sparkle');
+      ctx.say('時の砂のマス！\nさいころをふれる回数が2回増えた！', 'sparkle');
       break;
     default:
   }
@@ -412,7 +412,7 @@ function trap(ctx, kind) {
         ctx.c.gold -= n;
         run.gold -= n;
         ctx.say(`${TRAP_TEXT.thief}\n（${fmt(n)}ゴールドへった）`, 'buzz');
-      } else ctx.say('わなだ！泥棒があらわれた！\nでも、ぬすまれる物は何もなかった。');
+      } else ctx.say('わなだ！泥棒が現れた！\nでも、ぬすまれる物は何もなかった。');
       break;
     }
     case 'pit':
@@ -445,7 +445,7 @@ function event(ctx, moved = false) {
     }
     case 'rollUp':
       run.rolls += 1;
-      ctx.say('？？？のマス！\nさいころの精があらわれた！\nさいころをふれる回数が1回ふえた！', 'sparkle');
+      ctx.say('？？？のマス！\nさいころの精が現れた！\nさいころをふれる回数が1回増えた！', 'sparkle');
       break;
     case 'rollDown':
       run.rolls = Math.max(0, run.rolls - 1);
@@ -453,7 +453,7 @@ function event(ctx, moved = false) {
       break;
     case 'heal':
       for (const ch of teamChars(ctx.world, ctx.s)) fullHeal(ch);
-      ctx.say('？？？のマス！\nやさしい風がふいて、みんな元気になった！', 'heal');
+      ctx.say('？？？のマス！\n優しい風がふいて、みんな元気になった！', 'heal');
       break;
     case 'hurt':
       for (const ch of teamChars(ctx.world, ctx.s)) {
@@ -488,7 +488,7 @@ function event(ctx, moved = false) {
         ctx.say('？？？のマス！\n不思議な光が…すぐに消えてしまった。');
         break;
       }
-      ctx.say('？？？のマス！\n不思議な光につつまれて、前のマスへ飛ばされた！', 'warp');
+      ctx.say('？？？のマス！\n不思議な光に包まれて、前のマスへ飛ばされた！', 'warp');
       return jump(ctx, to, 'warp');
     }
     case 'ticket':
@@ -497,10 +497,10 @@ function event(ctx, moved = false) {
       break;
     case 'sand':
       run.rolls += 2;
-      ctx.say('？？？のマス！\n時の砂がこぼれていた！\nさいころをふれる回数が2回ふえた！', 'sparkle');
+      ctx.say('？？？のマス！\n時の砂がこぼれていた！\nさいころをふれる回数が2回増えた！', 'sparkle');
       break;
     default:
-      ctx.say('？？？のマス！\nぷるりんがおどっている…\n何もおこらなかった。');
+      ctx.say('？？？のマス！\nぷるりんがおどっている…\n何も起こらなかった。');
   }
   return settle(ctx);
 }
@@ -517,7 +517,7 @@ function slot(ctx) {
     ctx.say(`7が3つ！大当たり！\nカジノのコインを${fmt(n)}枚手に入れた！`, 'jackpot');
   } else if (same && reels[0] === 'bar') {
     run.rolls += 3;
-    ctx.say('BARが3つ！\nさいころをふれる回数が3回ふえた！', 'win');
+    ctx.say('BARが3つ！\nさいころをふれる回数が3回増えた！', 'win');
   } else if (same && reels[0] === 'star') {
     const id = weighted(rng, b.chest || b.items);
     ctx.say(`星が3つ！\n${ITEMS[id].name}を手に入れた！`, 'win');
@@ -577,7 +577,7 @@ function wheel(ctx, moved = false) {
       return walkBack(ctx, 2);
     case 'roll':
       run.rolls += 1;
-      ctx.say(`${head}\nさいころをふれる回数が1回ふえた！`, 'sparkle');
+      ctx.say(`${head}\nさいころをふれる回数が1回増えた！`, 'sparkle');
       break;
     case 'coins': {
       const n = gainCoins(ctx, (SG_COINS[b.tier] || 20) * 2 * m);
@@ -607,11 +607,11 @@ function cheer(ctx) {
   const names = Object.values(world.data?.characters || {}).filter((x) => x && x !== c && x.id !== c.id && typeof x.name === 'string' && x.name).map((x) => x.name);
   const who = names.length ? names[rng.int(0, names.length - 1)] : 'すごろく場のみんな';
   ctx.ops.push({ op: 'cheer', name: who });
-  const head = `家族の応援のマス！\n${who}の声がとどいた！「がんばれー！」`;
+  const head = `家族の応援のマス！\n${who}の声が届いた！「がんばれー！」`;
   const kind = weighted(rng, [['roll', 2], ['heal', 1.5], ['gold', 1.5], ['coins', 1]]);
   if (kind === 'roll') {
     run.rolls += 1;
-    ctx.say(`${head}\n元気が出て、さいころをふれる回数が1回ふえた！`, 'sg_cheer');
+    ctx.say(`${head}\n元気が出て、さいころをふれる回数が1回増えた！`, 'sg_cheer');
   } else if (kind === 'heal') {
     for (const ch of teamChars(world, ctx.s)) fullHeal(ch);
     ctx.say(`${head}\nみんなのHPとMPが回復した！`, 'heal');
@@ -633,7 +633,7 @@ function startBattlePending(ctx, boss) {
   const group = def ? def.group : (b.battles || [])[rng.int(0, (b.battles || []).length - 1)];
   if (!group) return settle(ctx);
   run.pending = { kind: 'battle', boss, group: def ? null : b.battles.indexOf(group), name: def ? def.name : null, mons: group.map(([sp]) => sp), ...(ctx.mult > 1 ? { mult: ctx.mult } : {}) };
-  ctx.say(def ? `${def.name}があらわれた！\n「この先へは、行かせぬぞ…！」` : '戦いのマス！\n魔物があらわれた！');
+  ctx.say(def ? `${def.name}が現れた！\n「この先へは、行かせぬぞ…！」` : '戦いのマス！\n魔物が現れた！');
   return 'pending';
 }
 
@@ -664,7 +664,7 @@ export function applySugorokuBattle(world, s, c, outcome) {
     if (def) {
       run.bosses.push(p.boss);
       const n = gainGold(ctx, def.gold);
-      ctx.say(`${def.name}をたおした！\n${fmt(n)}ゴールドを手に入れた！`);
+      ctx.say(`${def.name}を倒した！\n${fmt(n)}ゴールドを手に入れた！`);
       const id = weighted(world.rng, ctx.b.chest || ctx.b.items);
       ctx.say(`${def.name}は${ITEMS[id].name}を落としていった！`);
       gainItem(ctx, id);
@@ -790,7 +790,7 @@ export function sugorokuAction(world, s, msg, reply) {
       if (runOf(c)) return reply(false, 'すごろくのとちゅうです', state());
       const b = BOARD_BY_ID[msg.board];
       if (!b) return reply(false, 'そのすごろくはありません', state());
-      if (b.tier > casinoTier(c)) return reply(false, '宝の地図をもっとクリアすると、あそべるようになります', state());
+      if (b.tier > casinoTier(c)) return reply(false, '宝の地図をもっとクリアすると、遊べるようになります', state());
       if (itemCount(c, TICKET_ITEM) < b.tickets) return reply(false, `すごろく券が${b.tickets}まいいります`, state());
       removeItem(c, TICKET_ITEM, b.tickets);
       g.run = { board: b.id, pos: b.start, rolls: b.rolls, trail: [], sw: 0, dice: {}, stars: [], bosses: [], gold: 0, coins: 0, got: {}, pending: null, turn: 0, startedAt: world.now() };
@@ -893,7 +893,7 @@ function huntPick(ctx, msg, reply, state) {
   } else if (got.gold) {
     const n = gainGold(ctx, got.gold * m);
     ctx.say(`宝箱を開けた！\n${fmt(n)}ゴールドが入っていた！${twice(ctx)}`, 'coin');
-  } else ctx.say('宝箱を開けた！\n…からっぽだった。ざんねん！', 'buzz');
+  } else ctx.say('宝箱を開けた！\n…空っぽだった。ざんねん！', 'buzz');
   settle(ctx);
   return reply(true, '', state({ ops: ctx.ops }));
 }

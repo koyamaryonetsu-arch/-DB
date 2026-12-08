@@ -28,7 +28,7 @@ export const R66B_ABILITIES = {
   nk_heart: {
     name: 'ハートのビーム', kana: 'はーとのびーむ', kind: 'skill', job: 'new_kawaii', mp: 12, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [130, 155], thr: 70 },
-    desc: '両手でハートを作って、ピンクの光をうちだす。敵1体に光の大ダメージ。', cast: '{a}のハートのビーム！', anim: 'r66b_heart',
+    desc: '両手でハートを作って、ピンクの光を打ち出す。敵1体に光の大ダメージ。', cast: '{a}のハートのビーム！', anim: 'r66b_heart',
   },
   nk_yell: {
     name: 'ずっとエール', kana: 'ずっとえーる', kind: 'skill', job: 'new_kawaii', mp: 20, target: 'allies', role: 'heal',
@@ -44,12 +44,12 @@ export const R66B_ABILITIES = {
         { type: 'status', status: 'paralyze', chance: 0.35, turns: [1, 2] },
       ],
     },
-    desc: 'ウインクひとつで、ステージがきらきらにかがやく。敵全体に光のダメージ。見とれて動けなくなる敵もいる。', cast: '{a}はウインクした！', anim: 'r66b_heart',
+    desc: 'ウインク一つで、ステージがきらきらにかがやく。敵全体に光のダメージ。見とれて動けなくなる敵もいる。', cast: '{a}はウインクした！', anim: 'r66b_heart',
   },
   nk_newstage: {
     name: 'ニューステージ', kana: 'にゅーすてーじ', kind: 'skill', job: 'new_kawaii', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.3, dur: 45 },
-    desc: '新しいステージの幕が上がる。仲間全員の攻撃力・守備力・素早さが上がる。', cast: '{a}「新しいステージ、はじまるよ！」', anim: 'stage',
+    desc: '新しいステージの幕が上がる。仲間全員の攻撃力・守備力・素早さが上がる。', cast: '{a}「新しいステージ、始まるよ！」', anim: 'stage',
   },
   nk_ribbon: {
     name: 'キラキラ流れ星', kana: 'きらきらながれぼし', kind: 'skill', job: 'new_kawaii', mp: 24, target: 'enemies',
@@ -95,9 +95,9 @@ export const R66B_ABILITIES = {
     desc: '5人の声で「がんばりましょう！」。仲間全員のHPとMPを回復する。', cast: '5人の声がひびいた！「がんばりましょう！」', anim: 'r66b_five',
   },
   sm_yozora: {
-    name: '夜空のむこう', kana: 'よぞらのむこう', kind: 'skill', job: 'smap', mp: 24, target: 'enemy',
+    name: '夜空の向こう', kana: 'よぞらのむこう', kind: 'skill', job: 'smap', mp: 24, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [190, 225], thr: 80 },
-    desc: '夜空のむこうから、白い光がまっすぐとどく。敵1体に光の大ダメージ。', cast: '{a}は、夜空のむこうを見上げた…', anim: 'holy',
+    desc: '夜空の向こうから、白い光が真っ直ぐとどく。敵1体に光の大ダメージ。', cast: '{a}は、夜空の向こうを見上げた…', anim: 'holy',
   },
   smap_sig: {
     name: '世界に一つだけの花', kana: 'せかいにひとつだけのはな', kind: 'skill', job: 'smap', mp: 42, target: 'enemies',
@@ -137,7 +137,7 @@ export const R66B_ABILITIES = {
         { type: 'status', status: 'confuse', chance: 0.4, turns: [1, 3] },
       ],
     },
-    desc: 'だれも考えつかない、まさかの大ボケ。敵全体にダメージ。わけがわからなくなって、混乱する敵もいる。', cast: '{a}の、まさかの大ボケ！', anim: 'r66b_laugh',
+    desc: 'だれも考えつかない、まさかの大ボケ。敵全体にダメージ。わけが分からなくなって、混乱する敵もいる。', cast: '{a}の、まさかの大ボケ！', anim: 'r66b_laugh',
   },
   og_kanroku: {
     name: '大御所のかんろく', kana: 'おおごしょのかんろく', kind: 'skill', job: 'oogosho', mp: 14, target: 'self', role: 'sup',
@@ -169,7 +169,7 @@ export const R66B_ABILITIES = {
         { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、笑いころげて動けない！', failMsg: '{t}は、ぎりぎりこらえた！' },
       ],
     },
-    desc: 'テレビの前の日本中が、いっしょに大笑いする、大御所の最強の芸。敵全体に光の大ダメージ。笑いころげて動きが止まる敵もいる。', cast: '{a}の伝説の芸！日本中が大爆笑！', anim: 'oogosho_sig',
+    desc: 'テレビの前の日本中が、一緒に大笑いする、大御所の最強の芸。敵全体に光の大ダメージ。笑いころげて動きが止まる敵もいる。', cast: '{a}の伝説の芸！日本中が大爆笑！', anim: 'oogosho_sig',
   },
 
   // ───────────── 五つ星シェフ（伝説の職業。三ツ星シェフ＋ほかの 超級職 1つ） ─────────────
@@ -181,7 +181,7 @@ export const R66B_ABILITIES = {
   fc_houchou: {
     name: '黄金の包丁さばき', kana: 'おうごんのほうちょうさばき', kind: 'skill', job: 'five_star_chef', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 0.85, hits: 4, critBonus: 0.1 },
-    desc: '金色にかがやく包丁で、目にもとまらぬ早業。敵1体に4回切りつけ、会心が出やすい。', cast: '{a}の黄金の包丁さばき！', anim: 'slash_multi',
+    desc: '金色にかがやく包丁で、目にも止まらぬ早業。敵1体に4回切りつけ、会心が出やすい。', cast: '{a}の黄金の包丁さばき！', anim: 'slash_multi',
   },
   fc_flambe: {
     name: '炎のフランベ', kana: 'ほのおのふらんべ', kind: 'skill', job: 'five_star_chef', mp: 18, target: 'enemies',

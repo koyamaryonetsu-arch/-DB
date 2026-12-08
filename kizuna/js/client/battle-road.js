@@ -5,7 +5,7 @@
 // ・前ぶれ・目が くらんだ・星を 食べた・ふりこが 左右へ・時止め・大ふりこの バナー（ふつうの「大技が来る！」は 出さない … ROAD_OWN_TELE）
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音
 // 第2部 第6章 Step 6: ゼンマイが 家来の しかけを 使う 間・時のまぼろしも おなじ 絵と バナー（kindOf … kindAs・base・species。battle-tokei6.js）
-import { kindOf } from './battle-tokei6.js?v=2c05a166649e';
+import { kindOf } from './battle-tokei6.js?v=b4a0d7e779b4';
 const EATER = 'star_eater';
 const PENDULA = 'pendula';
 const AIM = 'm6_se_aim';
@@ -150,13 +150,13 @@ export function roadPresent(scene, ev, fx, anim, actor) {
     g.audio.sfx('sparkle');
     scene.banner('光で目がくらんだ！星を守った！', 'combo');
   }
-  if (ev.seEat) scene.banner(ev.seEat.left > 0 ? `星が食べられた…！（のこり${ev.seEat.left}つ）` : '星が全部食べられた…！あたりが、真っ暗に…！', 'danger');
+  if (ev.seEat) scene.banner(ev.seEat.left > 0 ? `星が食べられた…！（残り${ev.seEat.left}つ）` : '星が全部食べられた…！辺りが、真っ暗に…！', 'danger');
   // ペンデュラ
   if (ev.pdSwing) {
     const side = ev.pdSwing.side;
     if (scene.roadSide !== undefined && side !== scene.roadSide && side >= 0) {
       if (side === 0) scene.banner('ふりこが左へ！みんなの動きがはやくなった！', 'combo');
-      else scene.banner('ふりこが右へ…！魔女が速い！守りをかためよう', 'danger');
+      else scene.banner('ふりこが右へ…！魔女が速い！守りを固めよう', 'danger');
     }
     scene.roadSide = side;
   }
@@ -171,7 +171,7 @@ export function roadPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.pdGuard) {
     g.audio.sfx('sparkle');
-    scene.banner('身を守って、時止めをはねかえした！', 'combo');
+    scene.banner('身を守って、時止めを跳ね返した！', 'combo');
   }
   if (ev.pdFree?.length) scene.banner(`${ev.pdFree.map(nameOf).filter(Boolean).join('と')}の時が、また動き出した！`, 'combo');
   if (ev.ability === 'm6_pd_big' || ev.ability === 'm6_se_dark') scene.shake?.(500, 6);

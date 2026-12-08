@@ -3,7 +3,7 @@
 //   四こんの玉の かけら 5つ（そろい shikon_kakera）＋ 竜りんの 鉄さいが（か 黒い 鉄さいが）→ かじ屋で かけらを きたえると 四こんの玉
 //   作品の 字は 使える 字に 直した（犬夜叉 → 犬夜しゃ・鉄砕牙 → 鉄さいが・天生牙 → てんせいが など。設計書の「実装メモ（G7班）」）
 //   入れない 品: 霧骨・銀骨・凶骨・赤子・白夜の 品・煉骨の 砲筒（設計書 2-5）
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=2c05a166649e';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=b4a0d7e779b4';
 
 const I = { work: 'inuyasha' };
 const K = { work: 'inuyasha', set: 'shikon_kakera' };
@@ -15,45 +15,45 @@ export const SHIKON = 'r88_iy_shikon';
 const GEAR = {
   // ───── 鉄さいが（1本が 生まれ変わる）─────
   r88_iy_sabi: { ...weapon('sword', 'shop'), ...I, name: 'さびついた刀', look: 'katana', desc: 'ぼろぼろにさびついた、古い刀。でも、守りたい人のためにふると……？鍛冶屋できたえると、何かが目をさますかもしれない。' },
-  r88_iy_kazenokizu: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・風のきず', fx: [{ k: 'el_wind', v: 6 }], bonus: { str: 4 }, look: 'tessaiga', desc: '父のきばから、刀鍛冶がきたえた大きな刀。妖気のぶつかる「風のきず」を切る。ふつうの攻撃が風になる。' },
-  r88_iy_bakuryu: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・ばくりゅうは', fx: [{ k: 'counter', v: 6 }], bonus: { str: 6 }, look: 'tessaiga', desc: '敵の妖気を風のきずでまきこんで、そのまま返す技をおぼえた鉄さいが。ときどきやりかえす。' },
-  r88_iy_aka: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・赤', fx: [{ k: 'crit', v: 6 }], bonus: { str: 6 }, use: { ability: 'r88u_iy_aka' }, look: 'tessaiga', desc: '結界をやぶる、赤くそまった鉄さいが。会心の一撃が出やすい。使うと、敵全体の強くなっていた力を消す。' },
-  r88_iy_kongou: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・金剛そうは', fx: [{ k: 'chase', v: 6 }], bonus: { str: 8 }, look: 'tessaiga', desc: '金剛石のやりを、たくさんとばす技をおぼえた鉄さいが。ときどきもう1回攻撃する。' },
-  r88_iy_ryurin: { ...weapon('sword', 'den'), ...I, name: '鉄さいが・竜りん', fx: [{ k: 'mana', v: 7 }], bonus: { str: 18, hp: 30 }, look: 'tessaiga', desc: '竜のうろこのように光る鉄さいが。敵の妖気をすいとる。攻撃が当たるとMPが回復する。' },
-  r88_iy_kuro: { ...weapon('sword', 'den'), ...I, name: '黒い鉄さいが', fx: [{ k: 'el_dark', v: 8 }], bonus: { str: 20, agi: 8 }, use: { ability: 'r88u_iy_meido' }, look: 'tessaiga', desc: '三日月の形の「めいどう」をひらく技をうけついだ、黒い鉄さいが。ふつうの攻撃が闇になる。使うと、三日月の道が同じ種類の敵みんなをのみこむ。' },
+  r88_iy_kazenokizu: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・風の傷', fx: [{ k: 'el_wind', v: 6 }], bonus: { str: 4 }, look: 'tessaiga', desc: '父のきばから、刀鍛冶がきたえた大きな刀。妖気のぶつかる「風の傷」を切る。普通の攻撃が風になる。' },
+  r88_iy_bakuryu: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・ばくりゅうは', fx: [{ k: 'counter', v: 6 }], bonus: { str: 6 }, look: 'tessaiga', desc: '敵の妖気を風の傷で巻き込んで、そのまま返す技を覚えた鉄さいが。時々やりかえす。' },
+  r88_iy_aka: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・赤', fx: [{ k: 'crit', v: 6 }], bonus: { str: 6 }, use: { ability: 'r88u_iy_aka' }, look: 'tessaiga', desc: '結界を破る、赤くそまった鉄さいが。会心の一撃が出やすい。使うと、敵全体の強くなっていた力を消す。' },
+  r88_iy_kongou: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・金剛そうは', fx: [{ k: 'chase', v: 6 }], bonus: { str: 8 }, look: 'tessaiga', desc: '金剛石のやりを、たくさんとばす技を覚えた鉄さいが。時々もう1回攻撃する。' },
+  r88_iy_ryurin: { ...weapon('sword', 'den'), ...I, name: '鉄さいが・竜りん', fx: [{ k: 'mana', v: 7 }], bonus: { str: 18, hp: 30 }, look: 'tessaiga', desc: '竜のうろこのように光る鉄さいが。敵の妖気を吸い取る。攻撃が当たるとMPが回復する。' },
+  r88_iy_kuro: { ...weapon('sword', 'den'), ...I, name: '黒い鉄さいが', fx: [{ k: 'el_dark', v: 8 }], bonus: { str: 20, agi: 8 }, use: { ability: 'r88u_iy_meido' }, look: 'tessaiga', desc: '三日月の形の「めいどう」を開く技をうけついだ、黒い鉄さいが。普通の攻撃が闇になる。使うと、三日月の道が同じ種類の敵みんなを飲み込む。' },
   // ───── せっしょう丸と 父の 刀 ─────
-  r88_iy_tenseiga: { ...weapon('sword', 'mei'), ...I, name: 'てんせいが', atk: 40, bonus: { heal: 14, mag: 6 }, use: { ability: 'r88u_iy_tenseiga' }, look: 'holy', desc: 'この世の物は切れない、やさしい刀。攻撃力はひくい。使うと、たおれた仲間1人を生き返らせる。' },
-  r88_iy_toukijin: { ...weapon('sword', 'mei'), ...I, name: 'とうきじん', fx: [{ k: 'el_dark', v: 6 }], bonus: { str: 12 }, resist: { confuse: 1.3 }, look: 'scimitar', desc: '大きなようかいのきばから作られた刀。力が上がるが、心がまよいやすく、混乱にかかりやすい。ふつうの攻撃が闇になる。' },
-  r88_iy_bakusaiga: { ...weapon('sword', 'den'), ...I, name: '爆さいが', fx: [{ k: 'chase', v: 8 }], bonus: { str: 22, agi: 10 }, look: 'katana', desc: 'せっしょう丸の体から生まれた、自分だけの刀。ときどきもう1回攻撃する。' },
+  r88_iy_tenseiga: { ...weapon('sword', 'mei'), ...I, name: 'てんせいが', atk: 40, bonus: { heal: 14, mag: 6 }, use: { ability: 'r88u_iy_tenseiga' }, look: 'holy', desc: 'この世の物は切れない、優しい刀。攻撃力は低い。使うと、倒れた仲間1人を生き返らせる。' },
+  r88_iy_toukijin: { ...weapon('sword', 'mei'), ...I, name: 'とうきじん', fx: [{ k: 'el_dark', v: 6 }], bonus: { str: 12 }, resist: { confuse: 1.3 }, look: 'scimitar', desc: '大きなようかいのきばから作られた刀。力が上がるが、心が迷いやすく、混乱にかかりやすい。普通の攻撃が闇になる。' },
+  r88_iy_bakusaiga: { ...weapon('sword', 'den'), ...I, name: '爆さいが', fx: [{ k: 'chase', v: 8 }], bonus: { str: 22, agi: 10 }, look: 'katana', desc: 'せっしょう丸の体から生まれた、自分だけの刀。時々もう1回攻撃する。' },
   r88_iy_mokomoko: { ...acc('fu3'), ...I, name: '白いふわふわの毛皮', fx: [{ k: 'hp', v: 4 }], bonus: { hp: 20 }, desc: 'せっしょう丸のかたにかかっている、白いふわふわの毛皮。最大HPが上がる。' },
-  r88_iy_sounga: { ...weapon('sword', 'den'), ...I, name: 'そううんが', fx: [{ k: 'el_dark', v: 8 }], bonus: { str: 28 }, resist: { confuse: 1.4 }, look: 'scimitar', desc: '天下をとれるといわれる、父の大きな魔剣。力がとても上がるが、持つ人の心をあやつろうとする。混乱にかかりやすい。ふつうの攻撃が闇になる。' },
+  r88_iy_sounga: { ...weapon('sword', 'den'), ...I, name: 'そううんが', fx: [{ k: 'el_dark', v: 8 }], bonus: { str: 28 }, resist: { confuse: 1.4 }, look: 'scimitar', desc: '天下をとれるといわれる、父の大きな魔剣。力がとても上がるが、持つ人の心を操ろうとする。混乱にかかりやすい。普通の攻撃が闇になる。' },
   // ───── 犬夜しゃの 仲間の 品 ─────
-  r88_iy_hinezumi: { ...armor('cloth', 'mei'), ...I, name: '火ねずみの衣', fx: [{ k: 'res_fire', v: 6 }], bonus: { hp: 20 }, desc: '火ねずみの毛でおった、じょうぶな赤い衣。だれでも装備できる。炎に強い。' },
-  r88_iy_nenju: { ...acc('fu3'), ...I, name: '言霊の念珠', bonus: { def: 14, agi: -6 }, desc: 'むらのおばあさんがつけた念珠。「おすわり！」の言葉で、地面にたたきつけられる。守備力が上がるが、素早さが下がる。' },
-  r88_iy_hamayumi: { ...weapon('staff', 'mei'), ...I, name: '破魔の弓', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 14 }, look: 'wing', desc: 'わるいようかいをはらう、破魔の矢をいる弓。つえと同じあつかい。ふつうの攻撃が光になる。' },
-  r88_iy_shikon: { ...acc('den'), ...I, name: '四こんの玉', bonus: { hp: 90, str: 36, mag: 34, agi: 34, def: 20, heal: 20 }, desc: 'ちらばったかけらを集めて、もとにもどした玉。持つ人の力・魔力・素早さを大きく上げる。' },
+  r88_iy_hinezumi: { ...armor('cloth', 'mei'), ...I, name: '火ねずみの衣', fx: [{ k: 'res_fire', v: 6 }], bonus: { hp: 20 }, desc: '火ねずみの毛でおった、丈夫な赤い衣。だれでも装備できる。炎に強い。' },
+  r88_iy_nenju: { ...acc('fu3'), ...I, name: '言霊の念珠', bonus: { def: 14, agi: -6 }, desc: '村のおばあさんがつけた念珠。「おすわり！」の言葉で、地面にたたきつけられる。守備力が上がるが、素早さが下がる。' },
+  r88_iy_hamayumi: { ...weapon('staff', 'mei'), ...I, name: '破魔の弓', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 14 }, look: 'wing', desc: '悪いようかいをはらう、破魔の矢をいる弓。つえと同じあつかい。普通の攻撃が光になる。' },
+  r88_iy_shikon: { ...acc('den'), ...I, name: '四こんの玉', bonus: { hp: 90, str: 36, mag: 34, agi: 34, def: 20, heal: 20 }, desc: '散らばったかけらを集めて、もとにもどした玉。持つ人の力・魔力・素早さを大きく上げる。' },
   r88_iy_shakujo: { ...weapon('staff', 'fu3'), ...I, name: 'ほうしのしゃくじょう', fx: [{ k: 'def', v: 4 }], bonus: { mag: 6 }, look: 'ring', desc: 'ほうしさまの、金のわのついたつえ。守備力が上がる。' },
-  r88_iy_juzu: { ...acc('mei'), ...I, name: '風穴をふさぐ数じゅ', bonus: { mag: 10, def: 6 }, use: { ability: 'r88u_iy_kazaana', hpCost: 0.1 }, desc: '右手の「風穴」をふうじている数じゅ。使うと、つけた人のHPを少し使って、風穴で敵みんなをすいこむ（大きな敵にはきかない）。' },
-  r88_iy_hiraikotsu: { ...weapon('boomerang', 'mei'), ...I, name: '飛来骨', fx: [{ k: 'chase', v: 6 }], bonus: { str: 4, def: 4 }, look: 'bone', desc: '妖怪の骨をかためた、大きなブーメラン。たてにもなる。ときどきもう1回攻撃する。' },
-  r88_iy_kusarigama: { ...weapon('whip', 'fu3'), ...I, name: '退治屋のくさりがま', fx: [{ k: 'chase', v: 4 }], look: 'chain', desc: '妖怪退治屋の少年が使う、妖怪の骨のくさりがま。ときどきもう1回攻撃する。' },
-  r88_iy_koma: { ...weapon('boomerang', 'fu3'), ...I, name: '七宝のこま', fx: [{ k: 'paralyze', v: 4 }], look: 'star', desc: '子ぎつねが大きくして回す、不思議なこま。ときどき敵をマヒさせる。' },
+  r88_iy_juzu: { ...acc('mei'), ...I, name: '風穴をふさぐ数じゅ', bonus: { mag: 10, def: 6 }, use: { ability: 'r88u_iy_kazaana', hpCost: 0.1 }, desc: '右手の「風穴」をふうじている数じゅ。使うと、つけた人のHPを少し使って、風穴で敵みんなを吸い込む（大きな敵にはきかない）。' },
+  r88_iy_hiraikotsu: { ...weapon('boomerang', 'mei'), ...I, name: '飛来骨', fx: [{ k: 'chase', v: 6 }], bonus: { str: 4, def: 4 }, look: 'bone', desc: '妖怪の骨を固めた、大きなブーメラン。たてにもなる。時々もう1回攻撃する。' },
+  r88_iy_kusarigama: { ...weapon('whip', 'fu3'), ...I, name: '退治屋のくさりがま', fx: [{ k: 'chase', v: 4 }], look: 'chain', desc: '妖怪退治屋の少年が使う、妖怪の骨のくさりがま。時々もう1回攻撃する。' },
+  r88_iy_koma: { ...weapon('boomerang', 'fu3'), ...I, name: '七宝のこま', fx: [{ k: 'paralyze', v: 4 }], look: 'star', desc: '子ぎつねが大きくして回す、不思議なこま。時々敵をマヒさせる。' },
   r88_iy_ningyo: { ...acc('fu3'), ...I, name: '七宝の石の人形', bonus: { agi: 6, mag: 4 }, use: { ability: 'r88u_iy_ningyo' }, desc: '子ぎつねの化けの道具。くっつくと重くて動けなくなる。使うと、敵1体をマヒさせる。' },
-  r88_iy_goraishi: { ...weapon('claw', 'mei'), ...I, name: '五雷指', fx: [{ k: 'el_bolt', v: 5 }, { k: 'slay_spirit', v: 4 }], bonus: { agi: 6 }, look: 'katar', desc: 'おおかみの妖怪の里にあった、雷のツメ。この世の物でない物も切れる。ふつうの攻撃が雷になり、幽霊系の敵に大きなダメージ。' },
-  r88_iy_kanazuchi: { ...weapon('bat', 'fu3'), ...I, name: '刀々さいの金づち', fx: [{ k: 'el_fire', v: 4 }], look: 'club', desc: '刀鍛冶のおじいさんの、かたい大きな金づち。地面から溶岩を出す。ふつうの攻撃が炎になる。' },
+  r88_iy_goraishi: { ...weapon('claw', 'mei'), ...I, name: '五雷指', fx: [{ k: 'el_bolt', v: 5 }, { k: 'slay_spirit', v: 4 }], bonus: { agi: 6 }, look: 'katar', desc: 'おおかみの妖怪の里にあった、雷のツメ。この世の物でない物も切れる。普通の攻撃が雷になり、幽霊系の敵に大きなダメージ。' },
+  r88_iy_kanazuchi: { ...weapon('bat', 'fu3'), ...I, name: '刀々さいの金づち', fx: [{ k: 'el_fire', v: 4 }], look: 'club', desc: '刀鍛冶のおじいさんの、かたい大きな金づち。地面から溶岩を出す。普通の攻撃が炎になる。' },
   // ───── 奈落と 七人隊の 品 ─────
-  r88_iy_kagura: { ...weapon('fan', 'mei'), ...I, name: '神楽のおうぎ', fx: [{ k: 'el_wind', v: 6 }], reach: 'group', look: 'feather', desc: '風使いの女の人のおうぎ。風のやいばをまいおどらせる。ふつうの攻撃が風になり、同じ種類の敵みんなにとどく。' },
-  r88_iy_kanna: { ...shield('mei'), ...I, name: '神無の鏡', fx: [{ k: 'counter', v: 6 }], look: 'mirror', desc: '白い少女が持つ鏡。うけた攻撃を、そのまま跳ね返す。ときどきやりかえす。' },
-  r88_iy_hihi: { ...head('mei'), ...I, name: 'ひひの毛皮', fx: [{ k: 'evade', v: 6 }], desc: '正体をかくすためにかぶる、白いひひの毛皮。敵の攻撃をかわしやすくなる。' },
+  r88_iy_kagura: { ...weapon('fan', 'mei'), ...I, name: '神楽のおうぎ', fx: [{ k: 'el_wind', v: 6 }], reach: 'group', look: 'feather', desc: '風使いの女の人のおうぎ。風のやいばをまいおどらせる。普通の攻撃が風になり、同じ種類の敵みんなに届く。' },
+  r88_iy_kanna: { ...shield('mei'), ...I, name: '神無の鏡', fx: [{ k: 'counter', v: 6 }], look: 'mirror', desc: '白い少女が持つ鏡。受けた攻撃を、そのまま跳ね返す。時々やりかえす。' },
+  r88_iy_hihi: { ...head('mei'), ...I, name: 'ひひの毛皮', fx: [{ k: 'evade', v: 6 }], desc: '正体を隠すためにかぶる、白いひひの毛皮。敵の攻撃をかわしやすくなる。' },
   r88_iy_koura: { ...armor('heavy', 'mei'), ...I, name: 'めい王じゅうのこうら', fx: [{ k: 'def', v: 6 }], bonus: { hp: 30, agi: -10 }, desc: '雷のツメでやっとつらぬける、とてもかたいこうら。守備力がとても上がるが、素早さが下がる。' },
-  r88_iy_banryu: { ...weapon('axe', 'mei'), ...I, name: 'ばん竜', fx: [{ k: 'el_bolt', v: 6 }], bonus: { str: 6 }, use: { ability: 'r88u_iy_ryuraisen' }, look: 'dragon', desc: '七人隊の頭の、大きなほこ。ふつうの攻撃が雷になる。使うと、雷を空にはなって、敵全体に落とす。' },
-  r88_iy_jakotsu: { ...weapon('whip', 'fu3'), ...I, name: 'じゃこつ刀', reach: 'group', bonus: { agi: 4 }, look: 'snake', desc: 'たくさんのやいばがつながって、まがりながらのびる刀。ふつうの攻撃が、同じ種類の敵みんなにとどく。' },
+  r88_iy_banryu: { ...weapon('axe', 'mei'), ...I, name: 'ばん竜', fx: [{ k: 'el_bolt', v: 6 }], bonus: { str: 6 }, use: { ability: 'r88u_iy_ryuraisen' }, look: 'dragon', desc: '七人隊の頭の、大きなほこ。普通の攻撃が雷になる。使うと、雷を空にはなって、敵全体に落とす。' },
+  r88_iy_jakotsu: { ...weapon('whip', 'fu3'), ...I, name: 'じゃこつ刀', reach: 'group', bonus: { agi: 4 }, look: 'snake', desc: 'たくさんのやいばがつながって、曲がりながらのびる刀。普通の攻撃が、同じ種類の敵みんなに届く。' },
   r88_iy_suikotsu: { ...weapon('claw', 'fu3'), ...I, name: 'すいこつのツメ', fx: [{ k: 'crit', v: 4 }], look: 'claw', desc: '七人隊の大男がつける鉄のツメ。会心の一撃が出やすい。' },
 };
 // 四こんの玉の かけら（5つ。そろいの 組）
 KAKERA_NUM.forEach((n, i) => {
   GEAR[SHIKON_KAKERA[i]] = {
     ...acc('mei'), ...K, name: `四こんの玉のかけら・${n}`, bonus: { str: 10, agi: 10 }, resist: { dark: 1.15 },
-    desc: `ちらばった四こんの玉のかけらの${n}つめ。力と素早さが大きく上がるが、闇に弱くなる。5つ集めて、竜りんの鉄さいがを持って鍛冶屋できたえると……？`,
+    desc: `散らばった四こんの玉のかけらの${n}つめ。力と素早さが大きく上がるが、闇に弱くなる。5つ集めて、竜りんの鉄さいがを持って鍛冶屋できたえると……？`,
   };
 });
 // さびついた刀は 店の 品（★1。G4班の しくみで ホシフル村の よろず屋に ならぶ）

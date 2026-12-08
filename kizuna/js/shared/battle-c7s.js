@@ -19,18 +19,18 @@
 // ・知っている 人（シミュレーター tools/sim-ch7.mjs。b.knowsCh6）: いっせいほうげきの 前に 身を 守る（b.c6NoGuard … しない）／
 //   のり上げて いる 間は いちばん ダメージの 大きい 攻撃（b.c7sNoFocus … しない）／板の 上の 人を 回復より 先に 助ける（b.c7sNoReach … ふつうと おなじ）／
 //   合体技は 板わたりの号令の すぐ 前と、板の 上に 人が いる 間は しない（シミュレーターの dual7）
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { C7_REEF, C7_LIGHT } from './data/monsters-c7s.js?v=2c05a166649e';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { C7_REEF, C7_LIGHT } from './data/monsters-c7s.js?v=b4a0d7e779b4';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=2c05a166649e';
-import { canUse } from './ai.js?v=2c05a166649e';
-import { AUTO_GUARD } from './battle-ch6.js?v=2c05a166649e';
-import { TRAP_KINDS, REACH } from './battle-earth.js?v=2c05a166649e';
+import { atbRate } from './battle.js?v=b4a0d7e779b4';
+import { canUse } from './ai.js?v=b4a0d7e779b4';
+import { AUTO_GUARD } from './battle-ch6.js?v=b4a0d7e779b4';
+import { TRAP_KINDS, REACH } from './battle-earth.js?v=b4a0d7e779b4';
 // 合体技の よやくの 組（ノクトの 地われと おなじ。板わたりは 組の 人を ねらって、手を ひきはなす）
-import { bondTeams, breakTeam } from './battle-nocto.js?v=2c05a166649e';
+import { bondTeams, breakTeam } from './battle-nocto.js?v=b4a0d7e779b4';
 // 第2部 第7章 第3幕: いばらの魔女マレフィナ（いばらのかべ・黒い 竜）・カイの影（かげブーメラン）。battle-c7i.js
-import { setupC7i, c7iTurnStart, c7iEffect, c7iPlan, c7iPub, c7iDamage, c7iKill } from './battle-c7i.js?v=2c05a166649e';
+import { setupC7i, c7iTurnStart, c7iEffect, c7iPlan, c7iPub, c7iDamage, c7iKill } from './battle-c7i.js?v=b4a0d7e779b4';
 
 export { C7_REEF, C7_LIGHT };
 export const BROADSIDE = 'm7r_broadside';
@@ -83,12 +83,12 @@ export function setupC7s(b) {
     if (conf.kind === 'tide') {
       const h = highOf(e);
       e.c7tide = { phase: 'high', left: h, max: h, broadsides: 0, grounds: 0 };
-      lines.push(`${e.name}が、満ち潮にのって、ぐんぐん近づいてくる…！`, '（しおが満ちきると、たいほうを一斉にうってきそうだ…！）');
+      lines.push(`${e.name}が、満ち潮にのって、ぐんぐん近づいてくる…！`, '（潮が満ちきると、大砲を一斉にうってきそうだ…！）');
     }
     if (conf.kind === 'captain') {
       TRAP_KINDS[PLANK_KIND] = PLANK_TEXT;
       e.c7cap = { left: everyOf(e), who: null, steps: 0, planks: 0, falls: 0, saves: 0 };
-      lines.push('灯台のてっぺんから、海の上へ、長い板が突き出している…！', `${e.name}「ようこそ、わしの灯台へ。板わたりの用意は、できておるぞ…！」`, '（板の上に歩かされたら、仲間が「手をのばす」と助けられる…！）');
+      lines.push('灯台のてっぺんから、海の上へ、長い板が突き出している…！', `${e.name}「ようこそ、わしの灯台へ。板渡りの用意は、できておるぞ…！」`, '（板の上に歩かされたら、仲間が「手を伸ばす」と助けられる…！）');
     }
   }
   if (lines.length) b.emit({ t: 'msg', lines, dur: 1300 });
@@ -114,7 +114,7 @@ function tideTurn(b, c, ev, stuck) {
       if (!stuck) c.telegraph = BROADSIDE;
     } else {
       t.left--;
-      ev.lines.push(t.left > 1 ? `しおが満ちてくる…（一斉ほうげきまで、あと${t.left}）` : 'しおが、いっぱいに満ちた…！船のたいほうが、全部こちらをむいた！');
+      ev.lines.push(t.left > 1 ? `潮が満ちてくる…（一斉ほうげきまで、あと${t.left}）` : 'しおが、いっぱいに満ちた…！船の大砲が、全部こちらをむいた！');
       if (t.left === 1) ev.lines.push('（次に船が動くと、一斉ほうげき…！身を守れ！）');
       ev.c7sTide = { id: c.id, phase: 'high', left: t.left, max: t.max };
     }
@@ -127,11 +127,11 @@ function tideTurn(b, c, ev, stuck) {
     t.phase = 'high';
     t.max = highOf(c);
     t.left = t.max;
-    ev.lines.push(`しおが満ちてきた！${c.name}が、サンゴしょうから浮き上がった！`, `（いっせいほうげきまで、あと${t.left}）`);
+    ev.lines.push(`潮が満ちてきた！${c.name}が、サンゴしょうから浮き上がった！`, `（一斉ほうげきまで、あと${t.left}）`);
     ev.c7sTide = { id: c.id, phase: 'high', left: t.left, max: t.max, float: true };
   } else {
     if (!stuck) c.telegraph = STUCK;
-    ev.lines.push(`${c.name}は、サンゴしょうにのり上げたまま…（しおが満ちるまで、あと${t.left}）`);
+    ev.lines.push(`${c.name}は、サンゴしょうにのり上げたまま…（潮が満ちるまで、あと${t.left}）`);
     ev.c7sTide = { id: c.id, phase: 'low', left: t.left };
   }
   ev.upd.push(c);
@@ -149,7 +149,7 @@ function capTurn(b, c, ev, stuck) {
     } else {
       p.steps--;
       ev.lines.push(`${who.name}は、板の先へ、1歩…（海まで、あと${p.steps}歩）`);
-      if (p.steps === 1) ev.lines.push('（次に船長が動くと、海へドボン…！早く「手をのばす」！）');
+      if (p.steps === 1) ev.lines.push('（次に船長が動くと、海へドボン…！早く「手を伸ばす」！）');
       ev.c7sStep = { id: c.id, who: who.id, steps: p.steps };
       ev.warn = true;
       ev.upd.push(who);
@@ -163,7 +163,7 @@ function capTurn(b, c, ev, stuck) {
     if (!stuck) c.telegraph = PLANK;
   } else {
     p.left--;
-    if (p.left === 1) ev.lines.push(`${c.name}が、板の方を、ちらりと見た…（次に動くと、板わたりの号令！）`);
+    if (p.left === 1) ev.lines.push(`${c.name}が、板の方を、ちらりと見た…（次に動くと、板渡りの号令！）`);
     ev.c7sCap = { id: c.id, left: p.left, every: everyOf(c) };
   }
   ev.upd.push(c);
@@ -196,7 +196,7 @@ function broadside(b, c, ev) {
   t.broadsides++;
   t.grounds++;
   const post = (ev.postLines = ev.postLines || []);
-  post.push(`一斉ほうげきのはんどうで、${c.name}が、サンゴしょうにのり上げた！`, `しおが引いていく…（今がチャンス！船が受けるダメージが${tc.aground}倍）`);
+  post.push(`一斉ほうげきのはんどうで、${c.name}が、サンゴしょうにのり上げた！`, `潮が引いていく…（今がチャンス！船が受けるダメージが${tc.aground}倍）`);
   ev.c7sGround = { id: c.id, left: t.left, k: tc.aground };
   ev.upd.push(c);
 }
@@ -225,8 +225,8 @@ function plank(b, c, ev) {
   p.steps = plankConf(c).steps;
   p.planks++;
   ev.fx = { type: 'ability', anim: 'a7l_plank', actor: c.id, targets: [t.id], side: 'enemy' };
-  ev.lines.push(`${t.name}は、かぎにひっかけられて、板の上へ歩かされた！`, `（動けない！回復もとどかない…！海まで、あと${p.steps}歩）`);
-  (ev.postLines = ev.postLines || []).push(p.steps <= 1 ? '（次に船長が動くと、海へドボン…！すぐに「手をのばす」！）' : '（仲間が「手をのばす」と、すぐに助けられる！）');
+  ev.lines.push(`${t.name}は、かぎにひっかけられて、板の上へ歩かされた！`, `（動けない！回復も届かない…！海まで、あと${p.steps}歩）`);
+  (ev.postLines = ev.postLines || []).push(p.steps <= 1 ? '（次に船長が動くと、海へドボン…！すぐに「手を伸ばす」！）' : '（仲間が「手を伸ばす」と、すぐに助けられる！）');
   ev.c7sPlank = { id: c.id, who: t.id, steps: p.steps };
   ev.warn = true;
   ev.upd.push(t, c);

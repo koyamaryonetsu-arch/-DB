@@ -23,7 +23,7 @@ export const MONSTERS_CH5 = {
     race: 'demon', size: 'm', flying: true, hit: 'slash',
     resist: { blast: 1.3, bolt: 1.2, fire: 0.6, ice: 0.7, poison: 0, sleep: 0.3, confuse: 0.4, blind: 0.5 }, drops: { common: ['moonherb', 8], rare: ['seed_def', 120] },
     actions: [{ w: 4, id: 'attack' }, { w: 3, id: 'm_garg_dive' }, { w: 1, id: 'm_stone_skin', cond: 'notRecent:m_stone_skin' }],
-    desc: '星の塔のかべにとまっている、石のガーゴイル。人が通ると動き出す。石の体になると守りがとてもかたくなるので、呪文で戦おう。爆発がよく効く。',
+    desc: '星の塔のかべに止まっている、石のガーゴイル。人が通ると動き出す。石の体になると守りがとてもかたくなるので、呪文で戦おう。爆発がよく効く。',
   },
   // からくりの守り手: 昔の 勇者の 時代の からくり。反撃の構え（物理で なぐると 反撃）
   clockwork_guard: {
@@ -42,7 +42,7 @@ export const MONSTERS_CH5 = {
     race: 'spirit', size: 's', flying: true,
     resist: { wind: 0.2, ice: 1.3, fire: 0.8, poison: 0, sleep: 0.4, confuse: 0.6 }, drops: { common: ['herb', 5], rare: ['seed_agi', 120] },
     actions: [{ w: 3, id: 'm_tower_gust', cond: 'notRecent:m_tower_gust' }, { w: 3, id: 'm_wind_cut' }, { w: 2, id: 'attack' }, { w: 1, id: 'piorimu', cond: 'notRecent:piorimu' }],
-    desc: '星の塔の階段を、下から上へふきあがるつむじ風。風のやいばをとばしてくる。氷がよく効く。',
+    desc: '星の塔の階段を、下から上へふきあがるつむじ風。風のやいばを飛ばしてくる。氷がよく効く。',
   },
 
   // ── 5〜8階（星空）──
@@ -54,7 +54,7 @@ export const MONSTERS_CH5 = {
     actions: [
       { w: 4, id: 'm_jelly_heal', cond: 'allyHurt' }, { w: 3, id: 'm_star_dust', cond: 'notRecent:m_star_dust' }, { w: 2, id: 'm_jelly_sting' }, { w: 2, id: 'attack' },
     ],
-    desc: '塔の上の星空をただよう、光るくらげ。星のしずくで、仲間のキズを回復する。先にたおそう。雷がよく効く。',
+    desc: '塔の上の星空をただよう、光るくらげ。星のしずくで、仲間のキズを回復する。先に倒そう。雷がよく効く。',
   },
   // ほうき星の鳥: 星の 尾を 引いて とぶ 鳥。もえながら つっこむ
   comet_bird: {
@@ -62,7 +62,7 @@ export const MONSTERS_CH5 = {
     race: 'beast', size: 'm', flying: true, hit: 'bite',
     resist: { fire: 0.5, wind: 0.7, ice: 1.3, bolt: 1.2, sleep: 0.4, confuse: 0.5 }, drops: { common: ['moonherb', 8], rare: ['seed_agi', 132] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_comet_dive' }, { w: 2, id: 'm_double_peck' }, { w: 1, id: 'm_comet_tail', cond: 'notRecent:m_comet_tail' }],
-    desc: '星のしっぽを引いて夜空をとぶ鳥。もえながらつっこんでくる。氷がよく効き、炎は効きにくい。',
+    desc: '星のしっぽを引いて夜空を飛ぶ鳥。もえながらつっこんでくる。氷がよく効き、炎は効きにくい。',
   },
   // 星見の目玉: アルゴスの 目に にた 目玉の 魔物。光線と、呪文を ふうじる まなざし
   gazer_eye: {
@@ -88,7 +88,7 @@ export const MONSTERS_CH5 = {
       { w: 2, id: 'm_argos_beam' }, { w: 2, id: 'm_argos_charge', cond: ['notRecent:m_argos_charge', 'notRecent:m_argos_judge'] },
     ],
     phases: [
-      { hpBelow: 0.45, msg: ['アルゴスの3つの目が、すべて大きく開いた！', '（これからは、2人の行動を同時に読んでくる…！）'] },
+      { hpBelow: 0.45, msg: ['アルゴスの3つの目が、全て大きく開いた！', '（これからは、2人の行動を同時に読んでくる…！）'] },
       { hpBelow: 0.25, msg: ['アルゴスの体の星模様が、赤くかがやいた！', 'アルゴスの攻撃力が上がった！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_argos_meteor', cond: 'notRecent:m_argos_meteor' }] },
     ],
     desc: '星の塔のてっぺんで「天のとばり」を守る、星の番人。3つの目で、次にだれが何をするかを見通す。目にじっと見られたら、読まれた種類（攻撃・呪文・回復・防御）とはちがう行動をしよう。目に星の光が集まったら「星のさばき」の前触れ。身を守ろう。雷がよく効き、光はほとんど効かない。',

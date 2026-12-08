@@ -7,7 +7,7 @@
 //   ・ブラックロッド（品の atkMag）… 攻撃魔力が 高いほど ふつうの 攻撃が 強い
 //   ・まじんのかなづち（品の atkAcc）… ふつうの 攻撃が 外れやすい（会心は 品の crit）
 //   どれも 戦いの 中だけ（セーブしない）。battle.js は import しない（battle.js・battle-gearfx.js から よばれる）
-import { ITEMS, baseItemId } from './data/items.js?v=2c05a166649e';
+import { ITEMS, baseItemId } from './data/items.js?v=b4a0d7e779b4';
 
 // はね返った 呪文の 強さ（となえた 敵に 当たる。1回で たおれて しまわない ように、さいだいHPの MIRROR_CAP まで）
 export const MIRROR_MULT = 1;
@@ -113,6 +113,6 @@ export function r88dqAfterAttack(b, c, ev) {
   if (!w?.atkMp || !(c.mp > 0)) return;
   const cost = Math.min(c.mp, Math.max(KOUMA_MIN, Math.round((c.maxMp || 0) * KOUMA_COST)));
   c.mp -= cost;
-  ev.lines.push(`光魔のつえが、${c.name}のMPを${cost}すいとった！`);
+  ev.lines.push(`光魔のつえが、${c.name}のMPを${cost}吸い取った！`);
   if (!ev.upd.includes(c)) ev.upd.push(c);
 }

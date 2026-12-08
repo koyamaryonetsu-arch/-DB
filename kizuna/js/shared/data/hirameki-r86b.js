@@ -10,13 +10,13 @@ export const HIRA_R86B_ABILITIES = {
   hi_tkk_tatsumaki: {
     name: '天下一の竜巻げり', kana: 'てんかいちのたつまきげり', kind: 'skill', job: 'tenkaichi_king', hirameki: true, mp: 24, target: 'enemies', role: 'dmg',
     effect: { type: 'phys', mult: 2.5, element: 'wind' },
-    desc: 'その場でくるりと回って、けりで竜巻をおこす。敵全体に風のダメージ。', cast: '{a}の天下一の竜巻げり！', anim: 'r86b_kick',
+    desc: 'その場でくるりと回って、けりで竜巻を起こす。敵全体に風のダメージ。', cast: '{a}の天下一の竜巻げり！', anim: 'r86b_kick',
   },
   // 混とんの大軍師: 白と 黒の 光の 玉が 敵全体で はじける（となえなくても うてる）
   hi_kon_taikyoku: {
     name: '太極の爆発', kana: 'たいきょくのばくはつ', kind: 'spell', job: 'chaos_gunshi', hirameki: true, mp: 26, target: 'enemies',
     effect: { type: 'magic', element: 'light', base: [170, 196], thr: 92 },
-    desc: '白と黒の光の玉を、敵の真ん中ではじけさせる。敵全体に光のダメージ。となえなくてもうてる。', cast: '{a}「太極の爆発！」', anim: 'r86b_burst',
+    desc: '白と黒の光の玉を、敵の真ん中ではじけさせる。敵全体に光のダメージ。唱えなくてもうてる。', cast: '{a}「太極の爆発！」', anim: 'r86b_burst',
   },
 };
 

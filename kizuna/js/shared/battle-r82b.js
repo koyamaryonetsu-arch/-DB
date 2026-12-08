@@ -17,9 +17,9 @@
 // ■ オート（ai.js の decideAlly から r82bPlan）: 弱点が 分かって いれば その 玉に・分からなければ 雷の まま・
 //   雷の 天気なら 雷（天気の 倍率も 数える）。かみなり雲は 味方の 天気が ない ときだけ（天候の 職業の 天気を 上書きしない）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { ELEMENT_NAMES } from './data/abilities.js?v=2c05a166649e';
-import { weatherMult, WEATHER_UP } from './battle-weather.js?v=2c05a166649e';
-import { YB_TAMAGAE_ATB } from './data/abilities-r82b.js?v=2c05a166649e';
+import { ELEMENT_NAMES } from './data/abilities.js?v=b4a0d7e779b4';
+import { weatherMult, WEATHER_UP } from './battle-weather.js?v=b4a0d7e779b4';
+import { YB_TAMAGAE_ATB } from './data/abilities-r82b.js?v=b4a0d7e779b4';
 
 // 玉の 表（ならびは 玉がえの メニューの じゅん）。金色の玉は 七つ玉の 1回と きょだい化だけ（玉がえでは えらばない）
 export const TAMA = {
@@ -81,7 +81,7 @@ export function r82bPhys(b, c, a, cmd, ev, powMult, targets) {
       ts = all;
       target = 'enemies';
       rest.mult = (rest.mult ?? 1) * KYODAI_SPREAD;
-      ev.lines.push('巨大化した大きな刀が、敵全体にとどいた！');
+      ev.lines.push('巨大化した大きな刀が、敵全体に届いた！');
     }
   }
   if (yb === 'strike') return strike(b, c, { ...a, target }, rest, balls || [], weakBonus || 1, ev, powMult, ts, again);
@@ -173,13 +173,13 @@ export function r82bEffect(b, c, a, eff, ev, cmd) {
     }
     case 'kyodai': {
       c.kyodai = { left: eff.left || 4 };
-      ev.lines.push(`${c.name}は、巨大化した！剣の技が、敵全体にとどく！`);
+      ev.lines.push(`${c.name}は、巨大化した！剣の技が、敵全体に届く！`);
       ev.upd.push(c);
       return true;
     }
     case 'raiGuard': {
       c.raiGuard = { left: eff.left || 4 };
-      ev.lines.push(`${c.name}は、雷の攻撃をすいこむかまえになった！`);
+      ev.lines.push(`${c.name}は、雷の攻撃を吸い込むかまえになった！`);
       ev.upd.push(c);
       return true;
     }
@@ -212,7 +212,7 @@ export function r82bDamage(b, c, t, dmg, info, ev) {
   if (!t?.raiGuard || info?.element !== 'bolt' || !c || c.side === t.side || !(dmg > 0)) return dmg;
   const heal = Math.max(0, Math.min(t.maxHp - t.hp, Math.round(dmg * RAI_GUARD_HEAL)));
   t.hp += heal;
-  ev.lines.push(`${t.name}の雷神の守りが、雷の力をすいこんだ！`, heal > 0 ? `${t.name}のHPが${heal}回復した！` : `${t.name}はダメージを受けない！`);
+  ev.lines.push(`${t.name}の雷神の守りが、雷の力を吸い込んだ！`, heal > 0 ? `${t.name}のHPが${heal}回復した！` : `${t.name}はダメージを受けない！`);
   ev.results = ev.results || [];
   ev.results.push({ id: t.id, heal, absorb: true, element: 'bolt' });
   ev.upd.push(t);

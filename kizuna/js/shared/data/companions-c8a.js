@@ -17,7 +17,7 @@ export const FRIENDS_C8A = {
     growth: { hp: 1.05, mp: 0.55, str: 1.25, def: 1.05, agi: 0.95, mag: 0.55, heal: 0.5 },
     learn: [[1, 'm_swing'], [4, 'm8n_pg_slash'], [9, 'sukara'], [14, 'm8n_pg_rush'], [20, 'm8n_pg_guard']],
     gear: { weapons: ['sword'], armor: ['heavy', 'cloth'], shield: true, head: 'helm' },
-    note: '大臣にあやつられていた、王宮の衛兵。仲間になると、夜も目をこすりながら、みんなのねどこを見張ってくれる。',
+    note: '大臣に操られていた、王宮の衛兵。仲間になると、夜も目をこすりながら、みんなのねどこを見張ってくれる。',
   },
   // 植物 E（1/11）
   sanbo: {
@@ -25,7 +25,7 @@ export const FRIENDS_C8A = {
     growth: { hp: 1.15, mp: 0.55, str: 1.15, def: 1.05, agi: 0.6, mag: 0.75, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm8n_sb_needle'], [9, 'gira'], [14, 'm8n_sb_roll'], [20, 'm8n_sb_grow']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'まるいサボテンがつみかさなった魔物。仲間になると、雨の日には、うれしくて1つずつのびる。',
+    note: '丸いサボテンが積み重なった魔物。仲間になると、雨の日には、うれしくて1つずつのびる。',
   },
   // ドラゴン D（1/15）
   cobrar: {
@@ -33,7 +33,7 @@ export const FRIENDS_C8A = {
     growth: { hp: 1.0, mp: 0.6, str: 1.2, def: 0.95, agi: 1.15, mag: 0.6, heal: 0.5 },
     learn: [[1, 'm_bite'], [4, 'm8n_cb_bite'], [9, 'baikiruto'], [14, 'm8n_cb_jump'], [20, 'm8n_cb_glare']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'つぼの中から飛び出すへび。仲間になると、お気に入りのつぼの中で、まるくなってねむる。',
+    note: 'つぼの中から飛び出すへび。仲間になると、お気に入りのつぼの中で、丸くなってねむる。',
   },
   // せいれい C（1/16）
   lamp_smoke: {

@@ -34,7 +34,7 @@ export const HIRA_R27_ABILITIES = {
   hi_shinkuu_giri: sk('samurai', {
     name: '真空斬り', kana: 'しんくうぎり', mp: 8, target: 'enemies',
     effect: { type: 'phys', mult: 1.2, element: 'wind' },
-    desc: '刀をふりぬいた風で、はなれた敵まで斬る。敵全体に風のダメージ。', cast: '{a}は刀を大きくふりぬいた！', anim: 'wind2',
+    desc: '刀をふりぬいた風で、離れた敵まで斬る。敵全体に風のダメージ。', cast: '{a}は刀を大きくふりぬいた！', anim: 'wind2',
   }),
   hi_settai_golf: sk('bucho', {
     name: 'せったいゴルフ', kana: 'せったいごるふ', mp: 7, target: 'enemy',
@@ -60,7 +60,7 @@ export const HIRA_R27_ABILITIES = {
         { type: 'atbSet', sub: 40, chance: 0.55, msg: '{t}は、長い答弁にうんざりして動けない！', failMsg: '{t}は、途中で聞くのをやめた。' },
       ],
     },
-    desc: '「ただいまのご質問にお答えします…」敵全体に長い答弁。ダメージをあたえて、動きを止めることもある。', cast: '{a}「ただいまのご質問に、お答えいたします…」', anim: 'notes',
+    desc: '「ただいまのご質問にお答えします…」敵全体に長い答弁。ダメージを与えて、動きを止めることもある。', cast: '{a}「ただいまのご質問に、お答えいたします…」', anim: 'notes',
   }),
   hi_sasumata: sk('police', {
     name: 'さすまた', kana: 'さすまた', mp: 8, target: 'enemy',
@@ -71,7 +71,7 @@ export const HIRA_R27_ABILITIES = {
         { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、さすまたでおさえこまれた！', failMsg: '{t}は、さすまたをふりほどいた！' },
       ],
     },
-    desc: '長い棒の先で、敵1体をぐいっとおさえこむ。ダメージをあたえて、動きを止めることもある。', cast: '{a}はさすまたをかまえた！', anim: 'tackle',
+    desc: '長い棒の先で、敵1体をぐいっとおさえこむ。ダメージを与えて、動きを止めることもある。', cast: '{a}はさすまたをかまえた！', anim: 'tackle',
   }),
   hi_shoukaki: sk('firefighter', {
     name: '消火器', kana: 'しょうかき', mp: 6, target: 'group',
@@ -111,7 +111,7 @@ export const HIRA_R27_ABILITIES = {
   hi_spoon_arashi: sk('esper', {
     name: 'スプーンのあらし', kana: 'すぷーんのあらし', mp: 11, target: 'enemies',
     effect: { type: 'magic', base: [55, 70], thr: 40 },
-    desc: 'まげたスプーンを、念力で一斉に飛ばす。敵全体にダメージ。', cast: '{a}のまわりに、たくさんのスプーンが浮かび上がった！', anim: 'void',
+    desc: 'まげたスプーンを、念力で一斉に飛ばす。敵全体にダメージ。', cast: '{a}の周りに、たくさんのスプーンが浮かび上がった！', anim: 'void',
   }),
   hi_tsuiseki: sk('oshiri_tantei', {
     name: 'くんくん追せき', kana: 'くんくんついせき', mp: 8, target: 'enemy',
@@ -131,12 +131,12 @@ export const HIRA_R27_ABILITIES = {
   hi_maru_kaiten: sk('mimi_robot', {
     name: 'まんまる大回転', kana: 'まんまるだいかいてん', mp: 9, target: 'enemies',
     effect: { type: 'phys', mult: 1.15 },
-    desc: 'まるい体でごろごろ転がって、敵全体にぶつかる。', cast: '{a}は、まるくなって転がり出した！', anim: 'tackle',
+    desc: '丸い体でごろごろ転がって、敵全体にぶつかる。', cast: '{a}は、丸くなって転がり出した！', anim: 'tackle',
   }),
   hi_hana_fubuki: sk('hanakappa', {
     name: '花吹雪', kana: 'はなふぶき', mp: 10, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [52, 66], thr: 35 },
-    desc: 'あたまの花から、花びらを吹雪のようにまき散らす。敵全体に風のダメージ。', cast: '「パッカーン！」{a}のあたまから、花びらが舞い上がった！', anim: 'wind1',
+    desc: '頭の花から、花びらを吹雪のようにまき散らす。敵全体に風のダメージ。', cast: '「パッカーン！」{a}の頭から、花びらが舞い上がった！', anim: 'wind1',
   }),
 
   // ───────────── 超級職 ─────────────
@@ -153,7 +153,7 @@ export const HIRA_R27_ABILITIES = {
   hi_seinaru_kekkai: sk('high_priest', {
     kind: 'spell', name: '聖なる大結界', kana: 'せいなるだいけっかい', mp: 18, target: 'allies',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.3, dur: 45 }, { type: 'regen', base: [14, 18], thr: 50, dur: 30 }] },
-    desc: '光のかべで、みんなをつつみこむ。仲間全員の守備力が上がり、HPがしばらく少しずつ回復する。', cast: '{a}のいのりで、光のかべがあらわれた！', anim: 'heal_ring',
+    desc: '光のかべで、みんなを包み込む。仲間全員の守備力が上がり、HPがしばらく少しずつ回復する。', cast: '{a}のいのりで、光のかべが現れた！', anim: 'heal_ring',
   }),
   hi_tenchi_kudaki: sk('god_hand', {
     name: '天地を砕く拳', kana: 'てんちをくだくけん', mp: 16, target: 'enemies',
@@ -166,9 +166,9 @@ export const HIRA_R27_ABILITIES = {
     desc: '天をかける竜神を呼び出す。敵全体に光の大ダメージ。', cast: '{a}は、天をかける竜神を呼び出した！', anim: 'summon',
   }),
   hi_ankoku_juuji: sk('magic_swordsman', {
-    name: 'やみの十字', kana: 'やみのじゅうじ', mp: 12, target: 'enemy',
+    name: '闇の十字', kana: 'やみのじゅうじ', mp: 12, target: 'enemy',
     effect: { type: 'phys', mult: 2.8, element: 'dark' },
-    desc: 'やみの力をまとった剣で、十字に斬る。敵1体に闇の大ダメージ。', cast: '{a}の剣が、やみの十字をえがいた！', anim: 'dark_slash',
+    desc: '闇の力をまとった剣で、十字に斬る。敵1体に闇の大ダメージ。', cast: '{a}の剣が、闇の十字を描いた！', anim: 'dark_slash',
   }),
   hi_shield_throw: sk('guardian', {
     name: 'シールドスロー', kana: 'しーるどすろー', mp: 10, target: 'enemy',
@@ -198,7 +198,7 @@ export const HIRA_R27_ABILITIES = {
   hi_tenka_touitsu: sk('shogun', {
     name: '天下統一', kana: 'てんかとういつ', mp: 16, target: 'allies',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def'], mult: 1.3, dur: 45 }, { type: 'mpHeal', base: [2, 4] }] },
-    desc: '天下を1つにまとめる大号令。仲間全員の攻撃力と守備力が上がり、MPも少し回復する。', cast: '{a}「天下は、ひとつじゃ！」', anim: 'warcry',
+    desc: '天下を1つにまとめる大号令。仲間全員の攻撃力と守備力が上がり、MPも少し回復する。', cast: '{a}「天下は、一つじゃ！」', anim: 'warcry',
   }),
   hi_bonus: sk('shacho', {
     name: 'ボーナス大放出', kana: 'ぼーなすだいほうしゅつ', mp: 14, target: 'allies',
@@ -208,7 +208,7 @@ export const HIRA_R27_ABILITIES = {
   hi_100mile: sk('nitoryu', {
     name: '100マイルの直球', kana: 'ひゃくまいるのちょっきゅう', mp: 12, target: 'enemy',
     effect: { type: 'phys', mult: 3.0, ignoreDef: 0.3 },
-    desc: '時速160キロをこえる、まっすぐな球。敵1体に大きなダメージ。', cast: '{a}の100マイルの直球！', anim: 'ball',
+    desc: '時速160キロを越える、真っ直ぐな球。敵1体に大きなダメージ。', cast: '{a}の100マイルの直球！', anim: 'ball',
   }),
   hi_hanabi: sk('highschooler', {
     name: '打ち上げ花火', kana: 'うちあげはなび', mp: 14, target: 'enemies',
@@ -221,7 +221,7 @@ export const HIRA_R27_ABILITIES = {
       type: 'multi',
       parts: [{ type: 'debuff', stat: 'atk', mult: 0.8, dur: 40, chance: 0.8 }, { type: 'debuff', stat: 'def', mult: 0.8, dur: 40, chance: 0.8 }],
     },
-    desc: 'むだな予算を、ばっさりけずる。敵全体の攻撃力と守備力が下がる。', cast: '{a}「この予算は、みとめられません」', anim: 'debuff',
+    desc: 'むだな予算を、ばっさりけずる。敵全体の攻撃力と守備力が下がる。', cast: '{a}「この予算は、認められません」', anim: 'debuff',
   }),
   hi_fruit_parfait: sk('fruit_idol', {
     name: 'フルーツパフェ', kana: 'ふるーつぱふぇ', mp: 16, target: 'allies',
@@ -257,12 +257,12 @@ export const HIRA_R27_ABILITIES = {
         { type: 'atbSet', sub: 30, chance: 0.5, msg: '{t}は笑いころげている！', failMsg: '{t}は、こらえた！' },
       ],
     },
-    desc: '決勝と同じ、4分間の全力のまんざい。敵全体にダメージをあたえて、笑いころげさせることもある。', cast: '{a}「どうもー！よろしくお願いしますー！」', anim: 'laugh',
+    desc: '決勝と同じ、4分間の全力のまんざい。敵全体にダメージを与えて、笑いころげさせることもある。', cast: '{a}「どうもー！よろしくお願いしますー！」', anim: 'laugh',
   }),
   hi_lucifer: sk('datenshi', {
     kind: 'spell', name: 'ルシフェルウイング', kana: 'るしふぇるういんぐ', mp: 18, target: 'enemy',
     effect: { type: 'magic', element: 'dark', base: [200, 240], thr: 85 },
-    desc: '黒いつばさを大きく広げて、やみの羽根をうちこむ。敵1体に闇の大ダメージ。', cast: '{a}の黒いつばさが、大きく広がった…', anim: 'dark_wings',
+    desc: '黒いつばさを大きく広げて、闇の羽根を打ち込む。敵1体に闇の大ダメージ。', cast: '{a}の黒いつばさが、大きく広がった…', anim: 'dark_wings',
   }),
   hi_masenkou: sk('ss2', {
     name: '魔閃光', kana: 'ませんこう', mp: 16, target: 'enemy',
@@ -307,7 +307,7 @@ export const HIRA_R27_ABILITIES = {
     desc: 'いつもの10倍の気をこめたかめはめ波。敵全体に大ダメージ。', cast: '{a}「10倍…かめはめ波ーっ！」', anim: 'kamehameha',
   }),
   hi_manga: sk('nika', {
-    name: 'マンガのような大あばれ', kana: 'まんがのようなおおあばれ', mp: 26, target: 'enemies',
+    name: 'マンガのような大暴れ', kana: 'まんがのようなおおあばれ', mp: 26, target: 'enemies',
     effect: {
       type: 'multi',
       parts: [
@@ -315,7 +315,7 @@ export const HIRA_R27_ABILITIES = {
         { type: 'atbSet', sub: 30, chance: 0.5, msg: '{t}は目を回している！', failMsg: '{t}は、ふみとどまった！' },
       ],
     },
-    desc: 'マンガのように体をのばしたりふくらませたり。敵全体に大ダメージをあたえて、目を回させることもある。', cast: '{a}は楽しそうに笑いながら、大あばれした！', anim: 'gomu_punch',
+    desc: 'マンガのように体を伸ばしたりふくらませたり。敵全体に大ダメージを与えて、目を回させることもある。', cast: '{a}は楽しそうに笑いながら、大暴れした！', anim: 'gomu_punch',
   }),
   hi_digital_twin: sk('facility_genius', {
     name: 'デジタルツイン', kana: 'でじたるついん', mp: 26, target: 'enemies',
@@ -325,7 +325,7 @@ export const HIRA_R27_ABILITIES = {
   hi_enbu: sk('hinokami', {
     name: '日の呼吸・円まい', kana: 'ひのこきゅうえんまい', mp: 16, target: 'enemy',
     effect: { type: 'phys', mult: 3.6, element: 'fire' },
-    desc: '日の呼吸、はじまりの型。まるい日をえがくように、敵1体を斬る。炎の大ダメージ。', cast: '{a}のヒノカミ神楽！円まい！', anim: 'fire3',
+    desc: '日の呼吸、始まりの型。丸い日を描くように、敵1体を斬る。炎の大ダメージ。', cast: '{a}のヒノカミ神楽！円まい！', anim: 'fire3',
   }),
   hi_tajuu_rasengan: sk('hokage', {
     name: '多重らせん丸', kana: 'たじゅうらせんがん', mp: 26, target: 'enemies',
@@ -335,10 +335,10 @@ export const HIRA_R27_ABILITIES = {
   hi_oniwaban_maire: sk('abarenbo_shogun', {
     name: 'お庭番、参れ！', kana: 'おにわばんまいれ', mp: 20, target: 'enemies',
     effect: { type: 'phys', mult: 0.75, hits: 6, random: true, critBonus: 0.1 },
-    desc: '上様の一声で、かくれていたお庭番が一斉にあらわれる。6回、敵にランダムで当たる。', cast: '{a}「お庭番、参れ！」', anim: 'shuriken',
+    desc: '上様の一声で、かくれていたお庭番が一斉に現れる。6回、敵にランダムで当たる。', cast: '{a}「お庭番、参れ！」', anim: 'shuriken',
   }),
   hi_tenka_gomen: sk('abarenbo_shogun', {
-    name: '天下ごめんの大あばれ', kana: 'てんかごめんのおおあばれ', mp: 26, target: 'enemies',
+    name: '天下ごめんの大暴れ', kana: 'てんかごめんのおおあばれ', mp: 26, target: 'enemies',
     effect: { type: 'phys', mult: 2.0, ignoreDef: 0.3 },
     desc: '町じゅうを駆け回る、上様の大立ち回り。敵全体に大ダメージ。守りの固い敵にも効く。', cast: '{a}は、悪いやつらの中へ切りこんだ！', anim: 'slash_multi',
   }),

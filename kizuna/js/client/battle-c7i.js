@@ -6,12 +6,12 @@
 //   影の まわりに 白い 光の わ（ブーメランまでの 数）
 // ・バナー: のろいの 前ぶれ・ねむった・はね返した／かべを こわした・また はえた／変身・いきの 前ぶれ・いき／ねらった・ブーメランの 前ぶれ・はね返した・当たった
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音（client/battle-c7s.js から client/battle-ch4.js・client/battle.js に まぜる）
-import { C7_WITCH, C7_SHADOW } from '../shared/data/monsters-c7i.js?v=2c05a166649e';
-import { monsterCanvas } from './render/monsters.js?v=2c05a166649e';
-import { el } from './ui/dom.js?v=2c05a166649e';
+import { C7_WITCH, C7_SHADOW } from '../shared/data/monsters-c7i.js?v=b4a0d7e779b4';
+import { monsterCanvas } from './render/monsters.js?v=b4a0d7e779b4';
+import { el } from './ui/dom.js?v=b4a0d7e779b4';
 // 第2部 第8章 第1幕: オウムのイアゴン・大臣ジャハール（コブラ・魔人）の がめん（battle-c8a.js）
 //   （大技・味方の まど・音の 表は client/battle-ch4.js・client/battle.js が じかに まぜる）
-import { C8A_OWN_TELE, c8aSprite, c8aDraw, c8aPresent } from './battle-c8a.js?v=2c05a166649e';
+import { C8A_OWN_TELE, c8aSprite, c8aDraw, c8aPresent } from './battle-c8a.js?v=b4a0d7e779b4';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c7s.js の C7S_OWN_TELE に まぜる）
 export const C7I_OWN_TELE = [C7_WITCH, C7_SHADOW, ...C8A_OWN_TELE];
@@ -202,12 +202,12 @@ export function c7iPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.c7iBreak) {
     g.audio.sfx('crit');
-    scene.banner('茨のかべをこわした！今なら魔女にダメージがとどく！', 'combo');
+    scene.banner('茨のかべをこわした！今なら魔女にダメージが届く！', 'combo');
   }
   if (ev.c7iRegrow) scene.banner('また、いばらのかべがのびてきた…！', 'danger');
   if (ev.c7iDragon) {
     scene.shake?.(900, 9);
-    scene.banner('マレフィナが、黒い竜に姿をかえた…！', 'danger');
+    scene.banner('マレフィナが、黒い竜に姿を変えた…！', 'danger');
   }
   if (ev.c7iBreath?.left === 1) {
     g.audio.sfx('warn');

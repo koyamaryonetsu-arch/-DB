@@ -13,7 +13,7 @@ export const FRIENDS_C10C = {
     growth: { hp: 1.15, mp: 0.6, str: 1.1, def: 1.1, agi: 0.75, mag: 0.6, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm10c_sh_tackle'], [9, 'hoimi'], [14, 'sukara'], [20, 'm10c_sh_mist']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'むらさき雲ひつじ。仲間になると、ねむれない夜に、もこもこの毛でつつんでくれる。',
+    note: 'むらさき雲ひつじ。仲間になると、ねむれない夜に、もこもこの毛で包んでくれる。',
   },
   c10c_ray: {
     rate: 1 / 11, mix: ['dragon'], names: ['ヨゾラ', 'エイタ', 'ホシマダラ', 'スイスイ'],
@@ -41,21 +41,21 @@ export const FRIENDS_C10C = {
     growth: { hp: 1.2, mp: 0.5, str: 1.25, def: 1.2, agi: 0.85, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm10c_cr_box'], [9, 'sukara'], [14, 'm10c_cr_rest'], [20, 'm10c_cr_throw']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ほしくずはこび。仲間になると、おもい荷物を、よろこんで運んでくれる。ほめると、もっと運ぶ。',
+    note: 'ほしくずはこび。仲間になると、重い荷物を、喜んで運んでくれる。ほめると、もっと運ぶ。',
   },
   c10c_mole: {
     rate: 1 / 11, mix: ['beast'], names: ['ホリホリ', 'キラヅメ', 'モグスケ', 'ツチボシ'],
     growth: { hp: 1.15, mp: 0.5, str: 1.35, def: 1.2, agi: 0.9, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm10c_ml_drill'], [9, 'baikiruto'], [14, 'sukara'], [20, 'm10c_ml_dust']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ほしほりモグラ。仲間になると、にわに、きらきらの石をうめてくれる。',
+    note: 'ほしほりモグラ。仲間になると、にわに、きらきらの石を埋めてくれる。',
   },
   c10c_lamp: {
     rate: 1 / 14, mix: ['undead'], names: ['ランタ', 'ミハリン', 'ジリリ', 'ヒカリメ'],
     growth: { hp: 0.95, mp: 1.3, str: 0.7, def: 0.95, agi: 1.0, mag: 1.45, heal: 0.6 },
     learn: [[1, 'm_tackle'], [4, 'm10c_lp_beam'], [9, 'hoimi'], [14, 'm10c_lp_alarm'], [20, 'm10c_lp_flare']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'みはりランタン。仲間になると、夜の道を、ずっとてらしてくれる。',
+    note: 'みはりランタン。仲間になると、夜の道を、ずっと照らしてくれる。',
   },
   c10c_haniwa: {
     rate: 1 / 16, mix: ['material'], names: ['ハニタ', 'ムラハニ', 'ツチヘイ', 'カタハニ'],

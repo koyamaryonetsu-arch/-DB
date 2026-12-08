@@ -6,9 +6,9 @@
 // ・temple_b3 … 地下3階「水のろう」。水の 柱に とじこめられた 水のみこミラ・ろうの 番人
 // ・temple_hall … 最深部「水鏡の広間」。大きな 水鏡（遠い 空に うかぶ 島が うつる）と 水鏡の魔人モルガナ。魔物は 出ない
 // どの 階も みちびきの糸・帰り道の羽が 使えない（noEscape。ピラミッドと おなじ。ルーラは 洞窟と おなじく 天井に ぶつかる）
-import { T, parseRows } from '../tiles.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { DOME_ROWS, B1_ROWS, B2_ROWS, B3_ROWS, HALL_ROWS } from './temple-rows.js?v=2c05a166649e';
+import { T, parseRows } from '../tiles.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { DOME_ROWS, B1_ROWS, B2_ROWS, B3_ROWS, HALL_ROWS } from './temple-rows.js?v=b4a0d7e779b4';
 
 // ───────────── フラグ ─────────────
 // 物語の すすみぐあい（story-ch4-temple.js の TEMPLE_STEPS）: c4_temple（神殿に 入った）・c4_morgana・c4_star・c4_clear
@@ -167,7 +167,7 @@ function b1() {
       { id: 'tb1_mid', x: P.midChest.x, y: P.midChest.y, item: 'magic_water', n: 2 },
       { id: 'tb1_low', x: P.lowChest.x, y: P.lowChest.y, gold: 4200 },
     ],
-    signs: [{ ...P.sign, text: '石の文字ばんに、こう書いてある。\n「赤は上の水門、青は中の水門、黄は下の水門。\n水の高さで、道はかわる」' }],
+    signs: [{ ...P.sign, text: '石の文字ばんに、こう書いてある。\n「赤は上の水門、青は中の水門、黄は下の水門。\n水の高さで、道は変わる」' }],
     warps: [
       { x: P.up.x, y: P.up.y, to: toward(DOME_POS.down, 'temple_dome', 1) },
       { x: P.down.x, y: P.down.y, to: toward(B2_POS.up, 'temple_b2', -1, 'up') },

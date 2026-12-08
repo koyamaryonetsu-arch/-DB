@@ -1,12 +1,12 @@
 // 宝の地図（メニューの「道具」に ならぶ・地図の 絵・ほる・見つけた 穴）
-import { el, ListMenu, confirmBox, esc, toast } from './dom.js?v=2c05a166649e';
-import { MAPS, tileAt } from '../../shared/maps/index.js?v=2c05a166649e';
-import { T } from '../../shared/tiles.js?v=2c05a166649e';
-import { hash2 } from '../../shared/rng.js?v=2c05a166649e';
-import { caveInfo, tmTitle, foundFlag, TM_THEMES, TM_MAX } from '../../shared/data/treasure.js?v=2c05a166649e';
-import { treasureHintLines, fromHereLine, tmPlaceShort } from '../../shared/data/treasure-hint.js?v=2c05a166649e';
-import { MONSTERS } from '../../shared/data/monsters.js?v=2c05a166649e';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=2c05a166649e';
+import { el, ListMenu, confirmBox, esc, toast } from './dom.js?v=b4a0d7e779b4';
+import { MAPS, tileAt } from '../../shared/maps/index.js?v=b4a0d7e779b4';
+import { T } from '../../shared/tiles.js?v=b4a0d7e779b4';
+import { hash2 } from '../../shared/rng.js?v=b4a0d7e779b4';
+import { caveInfo, tmTitle, foundFlag, TM_THEMES, TM_MAX } from '../../shared/data/treasure.js?v=b4a0d7e779b4';
+import { treasureHintLines, fromHereLine, tmPlaceShort } from '../../shared/data/treasure-hint.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../../shared/data/monsters.js?v=b4a0d7e779b4';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=b4a0d7e779b4';
 
 // 第75回: .tmfull-view … 地図が いっぱいの ときに どれを 捨てるか えらぶ まど（askTreasureFull）
 const CSS = `
@@ -81,8 +81,8 @@ function nearHint(game, tm) {
 
 function stateText(tm) {
   const cave = caveInfo(tm.seed, tm.lv);
-  if (tm.cleared) return `${cave.caveName}の主をたおした。\n（また入ることもできる）`;
-  if (tm.found) return `${cave.caveName}の入り口を見つけた。\n（地下${cave.floors}階まである。一番おくに主がいる）`;
+  if (tm.cleared) return `${cave.caveName}の主を倒した。\n（また入ることもできる）`;
+  if (tm.found) return `${cave.caveName}の入り口を見つけた。\n（地下${cave.floors}階まである。一番奥に主がいる）`;
   return 'まだ宝の場所を見つけていない。\n宝の場所は、地面が赤く光っている。';
 }
 

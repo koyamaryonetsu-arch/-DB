@@ -6,20 +6,20 @@
 //   そろえる お金は 品の 数 × 1回の ねだん。売った・分解した 品は また 出る
 // ・竜神の ほこら … 七つの玉を ぜんぶ 持って くると「引きかえますか？」→ 7つが きえて 竜神の玉
 // ・試練の ごほうび … works.js の trialGift。一の試練を こえた 時（world/job-trials.js）と、もう こえて いる 人が 番人に 話した 時
-import { ITEMS, SLOTS, baseItemId } from '../data/items.js?v=2c05a166649e';
-import { WORKS, workName } from '../data/works.js?v=2c05a166649e';
-import { addItem, removeItem, itemCount } from '../stats.js?v=2c05a166649e';
-import { trialsCleared } from '../data/job-trials.js?v=2c05a166649e';
+import { ITEMS, SLOTS, baseItemId } from '../data/items.js?v=b4a0d7e779b4';
+import { WORKS, workName } from '../data/works.js?v=b4a0d7e779b4';
+import { addItem, removeItem, itemCount } from '../stats.js?v=b4a0d7e779b4';
+import { trialsCleared } from '../data/job-trials.js?v=b4a0d7e779b4';
 import {
   GACHA_PRICE, GACHA_PITY, GACHA_MEI_RATE, gachaWorks, gachaPool, gachaLeft, gachaPity, gachaOwned, rollGacha,
   ORB_PLACES, orbChestId, SEVEN_ORBS, RYUJIN_ORB, trialGiftOf, trialGiftFlag,
-} from '../data/gacha-r88.js?v=2c05a166649e';
+} from '../data/gacha-r88.js?v=b4a0d7e779b4';
 // 第88回 G9班: ドラゴンボールの 宝箱と 神龍の さいだん（world/shenron-r88.js。この ファイルの だいほんと いっしょに まぜる）
-import { SHENRON_SCRIPTS } from './shenron-r88.js?v=2c05a166649e';
+import { SHENRON_SCRIPTS } from './shenron-r88.js?v=b4a0d7e779b4';
 // 第88回 G12班: 3つの タリスマンと 聖はいの 水しょうの台（world/grail-r88.js）
-import { GRAIL_SCRIPTS } from './grail-r88.js?v=2c05a166649e';
+import { GRAIL_SCRIPTS } from './grail-r88.js?v=b4a0d7e779b4';
 // 第88回 G14班: 第5のせいれいのドレスの 氷の石の台（world/frozen-r88.js）
-import { FROZEN_SCRIPTS } from './frozen-r88.js?v=2c05a166649e';
+import { FROZEN_SCRIPTS } from './frozen-r88.js?v=b4a0d7e779b4';
 
 const GOLD_MAX = 9999999;
 
@@ -75,7 +75,7 @@ export function gachaSpin(c, work, rng) {
   addItem(c, roll.id, 1);
   const rest = left.all.length - 1;
   const name = ITEMS[roll.id]?.name || roll.id;
-  const text = rest ? `${name}を手に入れた！\n（のこり${rest}こ）` : `${name}を手に入れた！`;
+  const text = rest ? `${name}を手に入れた！\n（残り${rest}こ）` : `${name}を手に入れた！`;
   return { ok: true, text, got: { id: roll.id, name, tier: roll.tier, rest } };
 }
 
@@ -118,7 +118,7 @@ async function keeperTalk(run, machine = false) {
     c.flags.r88_gacha_seen = true;
     steps.push(
       say('いらっしゃい！ここは作品のガチャガチャ。\n物語にでてくる品が、カプセルに入っているよ。'),
-      say(`1回${GACHA_PRICE}ゴールド。作品を選んで回してね。\n${GACHA_PITY}回つづけて名品が出なかったら、次はかならず名品だよ！`),
+      say(`1回${GACHA_PRICE}ゴールド。作品を選んで回してね。\n${GACHA_PITY}回続けて名品が出なかったら、次は必ず名品だよ！`),
       say('出てくるのは、まだ持っていない品だけ。\n全部そろうまで、同じ品は出ないからね。'),
     );
   }
@@ -177,7 +177,7 @@ async function hokoraTalk(run) {
   const note = (t) => ['say', null, t];
   if (n < SEVEN_ORBS.length) {
     return run.runSteps([
-      note('小さな石のほこらだ。\n7つのくぼみがあって、真ん中に竜の絵がきざまれている。'),
+      note('小さな石のほこらだ。\n7つのくぼみがあって、真ん中に竜の絵が刻まれている。'),
       note(n ? `${c.name}の持っている玉が、${n}つ、かすかに光った。\n（七つの玉 ${n}/7）` : '「七つの玉をささげよ」と書いてある。'),
     ]);
   }
@@ -185,7 +185,7 @@ async function hokoraTalk(run) {
     note('小さな石のほこらだ。\n7つのくぼみに、持っている七つの玉が、\n一斉に光り始めた！'),
     ['choice', '七つの玉を、竜神の玉と引き換えますか？\n（七つの玉は、なくなります）', ['引き換える', 'やめる'], [
       [['call', (r) => hokoraDo(r)]],
-      [note('玉の光が、しずかに消えた。')],
+      [note('玉の光が、静かに消えた。')],
     ]],
   ]);
 }
@@ -197,7 +197,7 @@ async function hokoraDo(run) {
   run.world.markDirty();
   return run.runSteps([
     ['sfx', 'key'], ['flash'],
-    ['say', null, '七つの玉が、くぼみにすいこまれていく…！'],
+    ['say', null, '七つの玉が、くぼみに吸い込まれていく…！'],
     ['say', null, `${c.name}は、${ITEMS[RYUJIN_ORB].name}を手に入れた！`],
   ]);
 }
@@ -214,7 +214,7 @@ export function trialGiftSteps(c, who) {
     c.flags = c.flags || {};
     c.flags[f] = true;
     addItem(c, id, 1);
-    out.push(['sfx', 'key'], ['say', who, '一の試練をこえた者に、これをさずけよう。\n物語の主人公が持っていた品じゃ。'], ['say', null, `${c.name}は、${ITEMS[id].name}を手に入れた！`]);
+    out.push(['sfx', 'key'], ['say', who, '一の試練を越えた者に、これをさずけよう。\n物語の主人公が持っていた品じゃ。'], ['say', null, `${c.name}は、${ITEMS[id].name}を手に入れた！`]);
   }
   return out;
 }

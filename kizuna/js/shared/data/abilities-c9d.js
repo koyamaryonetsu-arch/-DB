@@ -25,7 +25,7 @@ export const C9D_ABILITIES = {
   // ── 谷わたりグモ ──
   m9d_sp_bite: {
     name: 'ぶらんがみ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、糸でぶらんとおりてきて、{t}にかみついた！', anim: 'c9d_bite',
+    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、糸でぶらんと降りてきて、{t}にかみついた！', anim: 'c9d_bite',
     desc: '上からおりてきてかみつき、1人に大きなダメージ。',
   },
   m9d_sp_web: {
@@ -40,7 +40,7 @@ export const C9D_ABILITIES = {
   },
   // ── 星あかりのガ ──
   m9d_mt_wing: {
-    name: '星のはばたき', kind: 'monster', mp: 2, target: 'enemy',
+    name: '星の羽ばたき', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.34 }, cast: '{a}が、星模様のはねで、{t}をはたいた！', anim: 'c9d_wing',
     desc: 'はねではたいて、1人に大きなダメージ。',
   },
@@ -51,7 +51,7 @@ export const C9D_ABILITIES = {
   },
   m9d_mt_light: {
     name: '星明かりのまい', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'light' }, cast: '{a}が、くるくるまうと、星の光が、ちらばった！', anim: 'c9d_mlight',
+    effect: { type: 'magic', base: [100, 114], thr: 99, element: 'light' }, cast: '{a}が、くるくるまうと、星の光が、散らばった！', anim: 'c9d_mlight',
     desc: '星の光をちらして、敵みんなに光のダメージ。',
   },
   // ── つりばしヤギ ──
@@ -68,21 +68,21 @@ export const C9D_ABILITIES = {
   m9d_gt_jump: {
     name: 'がけっぷちジャンプ', kind: 'monster', mp: 3, target: 'enemies',
     effect: { type: 'phys', mult: 0.6 }, cast: '{a}が、がけから、ぴょーんととびおりてきた！', anim: 'c9d_jump',
-    desc: 'とびおりて、敵みんなにダメージ。',
+    desc: '飛び降りて、敵みんなにダメージ。',
   },
   // ── かげぼうしネコ ──
   m9d_kg_claw: {
     name: 'かげのつめ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4 }, cast: '暗闇から、{a}のつめが、{t}にのびてきた！', anim: 'c9d_kclaw',
+    effect: { type: 'phys', mult: 1.4 }, cast: '暗闇から、{a}のつめが、{t}に伸びてきた！', anim: 'c9d_kclaw',
     desc: '暗闇からひっかいて、1人に大きなダメージ。',
   },
   m9d_kg_shadow: {
     name: 'かげふみ', kind: 'monster', mp: 3, target: 'enemies',
     effect: { type: 'debuff', stat: 'agi', mult: 0.8, chance: 0.35 }, cast: '{a}が、みんなのかげを、ぴたっとふんだ！', anim: 'c9d_shadow',
-    desc: 'かげをふんで、敵みんなの素早さを下げることがある。',
+    desc: '影をふんで、敵みんなの素早さを下げることがある。',
   },
   m9d_kg_eyes: {
-    name: 'ひかる目', kind: 'monster', mp: 4, target: 'enemy',
+    name: '光る目', kind: 'monster', mp: 4, target: 'enemy',
     effect: { type: 'magic', base: [150, 168], thr: 99, element: 'dark' }, cast: '暗闇の中で、{a}の目が、ぎらりと光った！', anim: 'c9d_eyes',
     desc: '光る目でにらんで、1人に闇の大きなダメージ。',
   },
@@ -90,8 +90,8 @@ export const C9D_ABILITIES = {
   // ── 幕の ボス: あそびたい魔人 ムウ・ムウムウ ──
   m9m_pat: {
     name: 'ぽよんパンチ', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 1.15 }, cast: '{a}の、まるい手が、{t}にぽよーんと当たった！', anim: 'c9m_pat',
-    desc: 'まるい手で、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.15 }, cast: '{a}の、丸い手が、{t}にぽよーんと当たった！', anim: 'c9m_pat',
+    desc: '丸い手で、1人に大きなダメージ。',
   },
   m9m_bounce: {
     name: 'ぽよぽよジャンプ', kind: 'monster', mp: 0, target: 'enemies',
@@ -126,7 +126,7 @@ export const C9D_ABILITIES = {
   m9m_beam: {
     name: 'おかしビーム', kind: 'monster', target: 'enemy',
     effect: { type: 'c9mBeam' }, cast: '{a}「おかしになっちゃえ〜！」', anim: 'c9m_beam',
-    desc: '1人をおかしにかえる。防御で、ふせげる。',
+    desc: '1人をおかしにかえる。防御で、防げる。',
   },
   m9m_doonup: {
     name: 'いっしょにドーンのかまえ', kind: 'monster', target: 'self',
@@ -136,13 +136,13 @@ export const C9D_ABILITIES = {
   m9m_doon: {
     name: 'いっしょにドーン', kind: 'monster', target: 'enemies',
     effect: { type: 'c9mDoon' }, cast: 'ムウとムウムウ「せーのっ！いっしょに、ドーン！！」', anim: 'c9m_doon',
-    desc: '2体いっしょに、敵みんなに大ダメージ。防御で、へらせる。',
+    desc: '2体一緒に、敵みんなに大ダメージ。防御で、減らせる。',
   },
 
   // ── スピカの 星のうた（だれでも。その 人の 番を 使う。5回の 番に 1回 たまる）──
   [SONG]: {
-    name: 'スピカ：星のうた', kind: 'skill', mp: 0, target: 'self', noAuto: true,
+    name: 'スピカ：星の歌', kind: 'skill', mp: 0, target: 'self', noAuto: true,
     effect: { type: 'c9dSong' }, cast: '{a}が、スピカに声をかけた。\nスピカ「うん！歌うね！」', anim: 'c9d_song',
-    desc: 'スピカの歌で、味方みんなの悪い状態をなおし、HPを少し回復する。',
+    desc: 'スピカの歌で、味方みんなの悪い状態を治し、HPを少し回復する。',
   },
 };

@@ -8,65 +8,65 @@
 //   - 職業の ひらめき技（job つき）… その 職業か、その 職業から 進んだ 職業
 // ・一度 ひらめいた 技は ずっと 使える（char.hirameki に のこる）
 // ・第20〜22回の 職業の ひらめき技は hirameki-jobs.js（下で いっしょに する）
-import { HIRA_JOB_ABILITIES, HIRAMEKI_JOBS } from './hirameki-jobs.js?v=2c05a166649e';
+import { HIRA_JOB_ABILITIES, HIRAMEKI_JOBS } from './hirameki-jobs.js?v=b4a0d7e779b4';
 // 第27回: ぜんぶの 上級職より 上の 職業の ひらめき技（hirameki-r27.js）
-import { HIRA_R27_ABILITIES, HIRAMEKI_R27 } from './hirameki-r27.js?v=2c05a166649e';
+import { HIRA_R27_ABILITIES, HIRAMEKI_R27 } from './hirameki-r27.js?v=b4a0d7e779b4';
 // 第29回: るろうに剣士の 道の ひらめき技（hirameki-r29.js）
-import { HIRA_R29_ABILITIES, HIRAMEKI_R29 } from './hirameki-r29.js?v=2c05a166649e';
+import { HIRA_R29_ABILITIES, HIRAMEKI_R29 } from './hirameki-r29.js?v=b4a0d7e779b4';
 // 第33回: 11の 職業の ひらめき技（hirameki-r33.js）
-import { HIRA_R33_ABILITIES, HIRAMEKI_R33 } from './hirameki-r33.js?v=2c05a166649e';
+import { HIRA_R33_ABILITIES, HIRAMEKI_R33 } from './hirameki-r33.js?v=b4a0d7e779b4';
 // 第40回: 竜魔人・ネオ・クイーン・セレニティの ひらめき技（hirameki-r40.js）
-import { HIRA_R40_ABILITIES, HIRAMEKI_R40 } from './hirameki-r40.js?v=2c05a166649e';
+import { HIRA_R40_ABILITIES, HIRAMEKI_R40 } from './hirameki-r40.js?v=b4a0d7e779b4';
 // 第41回 B: 雪の女王・第5のせいれいの ひらめき技（hirameki-r41b.js）
-import { HIRA_R41B_ABILITIES, HIRAMEKI_R41B } from './hirameki-r41b.js?v=2c05a166649e';
+import { HIRA_R41B_ABILITIES, HIRAMEKI_R41B } from './hirameki-r41b.js?v=b4a0d7e779b4';
 // 第41回 A: 京急の社長・野球界の殿堂入りの ひらめき技（hirameki-r41a.js）
-import { HIRA_R41A_ABILITIES, HIRAMEKI_R41A } from './hirameki-r41a.js?v=2c05a166649e';
+import { HIRA_R41A_ABILITIES, HIRAMEKI_R41A } from './hirameki-r41a.js?v=b4a0d7e779b4';
 // 第43回: 配管工の 系統（ひげおやじ・マリオ）の ひらめき技（hirameki-r43j.js）
-import { HIRA_R43J_ABILITIES, HIRAMEKI_R43J } from './hirameki-r43j.js?v=2c05a166649e';
+import { HIRA_R43J_ABILITIES, HIRAMEKI_R43J } from './hirameki-r43j.js?v=b4a0d7e779b4';
 // 第51回 W: 天気の 職業（お天気キャスター・天候をあやつる者）の ひらめき技（hirameki-weather.js）
-import { HIRA_WEATHER_ABILITIES, HIRAMEKI_WEATHER } from './hirameki-weather.js?v=2c05a166649e';
+import { HIRA_WEATHER_ABILITIES, HIRAMEKI_WEATHER } from './hirameki-weather.js?v=b4a0d7e779b4';
 // 第51回 C3: 幻の職業（宇宙一のおかん・はかいと創造の神・夢のスタジアム鉄道・天候の神）の ひらめき技（hirameki-phantom-c.js）
-import { HIRA_PHANTOM_C_ABILITIES, HIRAMEKI_PHANTOM_C } from './hirameki-phantom-c.js?v=2c05a166649e';
+import { HIRA_PHANTOM_C_ABILITIES, HIRAMEKI_PHANTOM_C } from './hirameki-phantom-c.js?v=b4a0d7e779b4';
 // 第51回 C1: 幻の職業（海賊王・伝説の超勇者・日の火影・天才しせつ管理者AI）の ひらめき技（hirameki-phantom-a.js）
-import { HIRA_PHANTOM_A_ABILITIES, HIRAMEKI_PHANTOM_A } from './hirameki-phantom-a.js?v=2c05a166649e';
+import { HIRA_PHANTOM_A_ABILITIES, HIRAMEKI_PHANTOM_A } from './hirameki-phantom-a.js?v=b4a0d7e779b4';
 // 第51回 C2: 幻の職業（名探てい王・銀河の女王・大魔導王・天下むそうの剣聖）の ひらめき技（hirameki-phantom-b.js）
-import { HIRA_PHANTOM_B_ABILITIES, HIRAMEKI_PHANTOM_B } from './hirameki-phantom-b.js?v=2c05a166649e';
+import { HIRA_PHANTOM_B_ABILITIES, HIRAMEKI_PHANTOM_B } from './hirameki-phantom-b.js?v=b4a0d7e779b4';
 // 第66回 B班: 伝説の職業 4つ（ニューカワイイ・SMAP・大御所・五つ星シェフ）の ひらめき技（hirameki-r66b.js）
-import { HIRA_R66B_ABILITIES, HIRAMEKI_R66B } from './hirameki-r66b.js?v=2c05a166649e';
+import { HIRA_R66B_ABILITIES, HIRAMEKI_R66B } from './hirameki-r66b.js?v=b4a0d7e779b4';
 // 第66回 A: 4つの 伝説の 職業の ひらめき技（hirameki-r66a.js）
-import { HIRA_R66A_ABILITIES, HIRAMEKI_R66A } from './hirameki-r66a.js?v=2c05a166649e';
+import { HIRA_R66A_ABILITIES, HIRAMEKI_R66A } from './hirameki-r66a.js?v=b4a0d7e779b4';
 // 第66回 C班: 伝説の職業（総理大臣・会長・働き方改革の星・あの方）の ひらめき技（hirameki-r66c.js）
-import { HIRA_R66C_ABILITIES, HIRAMEKI_R66C } from './hirameki-r66c.js?v=2c05a166649e';
+import { HIRA_R66C_ABILITIES, HIRAMEKI_R66C } from './hirameki-r66c.js?v=b4a0d7e779b4';
 // 第66回 D班: 伝説の職業（月下のき術師・のぶドラ・かっぱの大王・真理のとびらをひらく者・ロゼッタ）の ひらめき技（hirameki-r66d.js）
-import { HIRA_R66D_ABILITIES, HIRAMEKI_R66D } from './hirameki-r66d.js?v=2c05a166649e';
+import { HIRA_R66D_ABILITIES, HIRAMEKI_R66D } from './hirameki-r66d.js?v=b4a0d7e779b4';
 // 第66回 E1班: 公安ゼロ〜世界一の配信者の ひらめき技（hirameki-r66e1.js）
-import { HIRA_R66E1_ABILITIES, HIRAMEKI_R66E1 } from './hirameki-r66e1.js?v=2c05a166649e';
+import { HIRA_R66E1_ABILITIES, HIRAMEKI_R66E1 } from './hirameki-r66e1.js?v=b4a0d7e779b4';
 // 第66回 E2: eスポーツ世界王者・ゲームの神・楽天ゴールド／ブラックカードマン・サイキッカー・さいきくすおの ひらめき技（hirameki-r66e2.js）
-import { HIRA_R66E2_ABILITIES, HIRAMEKI_R66E2 } from './hirameki-r66e2.js?v=2c05a166649e';
+import { HIRA_R66E2_ABILITIES, HIRAMEKI_R66E2 } from './hirameki-r66e2.js?v=b4a0d7e779b4';
 // 第82回 A: 犬夜叉の 系統の ひらめき技（hirameki-r82a.js）
-import { HIRA_R82A_ABILITIES, HIRAMEKI_R82A } from './hirameki-r82a.js?v=2c05a166649e';
+import { HIRA_R82A_ABILITIES, HIRAMEKI_R82A } from './hirameki-r82a.js?v=b4a0d7e779b4';
 // 第82回 B班: YAIBA の 系統の ひらめき技（hirameki-r82b.js）
-import { HIRA_R82B_ABILITIES, HIRAMEKI_R82B } from './hirameki-r82b.js?v=2c05a166649e';
+import { HIRA_R82B_ABILITIES, HIRAMEKI_R82B } from './hirameki-r82b.js?v=b4a0d7e779b4';
 // 第83回 B班: ぬ〜べ〜の 系統の ひらめき技（hirameki-r83b.js）
-import { HIRA_R83B_ABILITIES, HIRAMEKI_R83B } from './hirameki-r83b.js?v=2c05a166649e';
+import { HIRA_R83B_ABILITIES, HIRAMEKI_R83B } from './hirameki-r83b.js?v=b4a0d7e779b4';
 // 第83回 A班: 封神演義の 系統の ひらめき技（hirameki-r83a.js）
-import { HIRA_R83A_ABILITIES, HIRAMEKI_R83A } from './hirameki-r83a.js?v=2c05a166649e';
+import { HIRA_R83A_ABILITIES, HIRAMEKI_R83A } from './hirameki-r83a.js?v=b4a0d7e779b4';
 // 第84回 B班: らんま1/2 の 系統の ひらめき技（hirameki-r84b.js）
-import { HIRA_R84B_ABILITIES, HIRAMEKI_R84B } from './hirameki-r84b.js?v=2c05a166649e';
+import { HIRA_R84B_ABILITIES, HIRAMEKI_R84B } from './hirameki-r84b.js?v=b4a0d7e779b4';
 // 第84回 A班: 幽☆遊☆白書の 系統の ひらめき技（hirameki-r84a.js）
-import { HIRA_R84A_ABILITIES, HIRAMEKI_R84A } from './hirameki-r84a.js?v=2c05a166649e';
+import { HIRA_R84A_ABILITIES, HIRAMEKI_R84A } from './hirameki-r84a.js?v=b4a0d7e779b4';
 // 第85回 B班: 烈火の炎の 系統の ひらめき技（hirameki-r85b.js）
-import { HIRA_R85B_ABILITIES, HIRAMEKI_R85B } from './hirameki-r85b.js?v=2c05a166649e';
+import { HIRA_R85B_ABILITIES, HIRAMEKI_R85B } from './hirameki-r85b.js?v=b4a0d7e779b4';
 // 第85回 A班: スレイヤーズの 系統の ひらめき技（hirameki-r85a.js）
-import { HIRA_R85A_ABILITIES, HIRAMEKI_R85A } from './hirameki-r85a.js?v=2c05a166649e';
+import { HIRA_R85A_ABILITIES, HIRAMEKI_R85A } from './hirameki-r85a.js?v=b4a0d7e779b4';
 // 第86回 B班: 天下一の格闘王・混とんの大軍師の ひらめき技（hirameki-r86b.js）
-import { HIRA_R86B_ABILITIES, HIRAMEKI_R86B } from './hirameki-r86b.js?v=2c05a166649e';
+import { HIRA_R86B_ABILITIES, HIRAMEKI_R86B } from './hirameki-r86b.js?v=b4a0d7e779b4';
 // 第86回 A班: 幻の職業 2つの ひらめき技（hirameki-r86a.js）
-import { HIRA_R86A_ABILITIES, HIRAMEKI_R86A } from './hirameki-r86a.js?v=2c05a166649e';
+import { HIRA_R86A_ABILITIES, HIRAMEKI_R86A } from './hirameki-r86a.js?v=b4a0d7e779b4';
 // 第98回: きずなの職業の ひらめき技（1つ 1ファイル。一覧は kizuna.js）
-import { KIZUNA_HIRA_ABILITIES, KIZUNA_HIRAMEKI } from './kizuna.js?v=2c05a166649e';
+import { KIZUNA_HIRA_ABILITIES, KIZUNA_HIRAMEKI } from './kizuna.js?v=b4a0d7e779b4';
 // 第88回 M1班: 魔王の ひらめき技 天地魔闘の構え（hirameki-r88m.js）
-import { HIRA_R88M_ABILITIES, HIRAMEKI_R88M } from './hirameki-r88m.js?v=2c05a166649e';
+import { HIRA_R88M_ABILITIES, HIRAMEKI_R88M } from './hirameki-r88m.js?v=b4a0d7e779b4';
 
 // ひらめきで 覚える 新しい 技（基本職ごとに 2つ）
 export const HIRA_ABILITIES = {
@@ -74,14 +74,14 @@ export const HIRA_ABILITIES = {
   hk_daichi_ikari: {
     name: '大地のいかり', kana: 'だいちのいかり', kind: 'skill', job: 'warrior', mp: 6, target: 'group', weapon: 'blade', hirameki: true,
     effect: { type: 'phys', mult: 1.2, ignoreDef: 0.25 },
-    desc: '大地斬をきわめた先の一撃。地面ごと、同じ種類の敵をまとめて打ち上げる。',
+    desc: '大地斬を極めた先の一撃。地面ごと、同じ種類の敵をまとめて打ち上げる。',
     cast: '{a}は剣を大地にたたきつけた！', anim: 'rock_smash',
   },
   hk_midaregiri: {
-    name: 'みだれ斬り', kana: 'みだれぎり', kind: 'skill', job: 'warrior', mp: 5, target: 'enemies', weapon: 'blade', hirameki: true,
+    name: '乱れ斬り', kana: 'みだれぎり', kind: 'skill', job: 'warrior', mp: 5, target: 'enemies', weapon: 'blade', hirameki: true,
     effect: { type: 'phys', mult: 0.75, hits: 4, random: true },
-    desc: '目にもとまらぬ速さで、4回、敵にランダムに斬りかかる。',
-    cast: '{a}のみだれ斬り！', anim: 'slash_multi',
+    desc: '目にも止まらぬ速さで、4回、敵にランダムに斬りかかる。',
+    cast: '{a}の乱れ斬り！', anim: 'slash_multi',
   },
   // ───────────── 武闘家 ─────────────
   hk_sandan: {
@@ -100,13 +100,13 @@ export const HIRA_ABILITIES = {
   hk_iyashi_kaze: {
     name: 'いやしの風', kana: 'いやしのかぜ', kind: 'spell', job: 'priest', mp: 7, target: 'allies', field: true, hirameki: true,
     effect: { type: 'heal', base: [26, 36], thr: 20 },
-    desc: 'やさしい風に回復の力を乗せて、仲間全員のHPを回復する。',
-    cast: '{a}のまわりを、いやしの風がふきぬけた！', anim: 'heal_dance',
+    desc: '優しい風に回復の力を乗せて、仲間全員のHPを回復する。',
+    cast: '{a}の周りを、いやしの風がふきぬけた！', anim: 'heal_dance',
   },
   hk_holy_light: {
     name: '聖なる光', kana: 'せいなるひかり', kind: 'spell', job: 'priest', mp: 6, target: 'group', hirameki: true,
     effect: { type: 'magic', element: 'light', base: [20, 28], thr: 20 },
-    desc: '神の光で、同じ種類の敵をつつみこむ。光に弱い敵によく効く。',
+    desc: '神の光で、同じ種類の敵を包み込む。光に弱い敵によく効く。',
     cast: '{a}の手から、聖なる光があふれ出した！', anim: 'holy',
   },
   // ───────────── 魔法使い ─────────────
@@ -139,7 +139,7 @@ export const HIRA_ABILITIES = {
   hk_daibakushou: {
     name: '大ばくしょう', kana: 'だいばくしょう', kind: 'skill', job: 'jester', mp: 6, target: 'enemies', hirameki: true,
     effect: { type: 'atbSet', value: 0, msg: '{t}は笑いが止まらない！' },
-    desc: 'とっておきのギャグで、敵全体を大笑いさせる。敵全体の行動がおくれる。',
+    desc: 'とっておきのギャグで、敵全体を大笑いさせる。敵全体の行動が遅れる。',
     cast: '{a}の、とっておきのギャグ！', anim: 'laugh',
   },
   hk_darts_master: {
@@ -171,7 +171,7 @@ export const HIRA_ABILITIES = {
   hk_fan_cheer: {
     name: 'ファンの大声援', kana: 'ふぁんのだいせいえん', kind: 'skill', job: 'idol', mp: 7, target: 'allies', field: true, hirameki: true,
     effect: { type: 'heal', base: [22, 30], thr: 18 },
-    desc: 'ファンの声援がとどいた！仲間全員のHPを回復する。',
+    desc: 'ファンの声援が届いた！仲間全員のHPを回復する。',
     cast: 'どこからか、ファンの大声援が聞こえてきた！', anim: 'heal_dance',
   },
   // ───────────── 鉄道員 ─────────────
@@ -375,7 +375,7 @@ Object.assign(HIRA_ABILITIES, HIRA_R88M_ABILITIES);
 Object.assign(HIRAMEKI, HIRAMEKI_R88M);
 
 // 回数の 名前（'@atk' など、技 では ない もの）
-export const USE_NAMES = { '@atk': 'ふつうの攻撃' };
+export const USE_NAMES = { '@atk': '普通の攻撃' };
 
 // ひらめきやすさ: 回数を ちょうど こえた とき 20%、1.5倍で 60%（それ以上は 60%）
 export function hiraChance(ratio) {

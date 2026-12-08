@@ -12,22 +12,22 @@
 import {
   C10C, C10C_ACT2, C10C_LEVER, C10C_PED, C10C_MAP, C10C_BATTLE, C10C_BOSS_MON, C10C_COLONEL_NAME, C10C_COLONEL_SHORT,
   C10C_TRACKS, C10C_BRIDGE_NOTES, C10C_BRIDGE_COLOR_NAMES, NOTE_SI,
-} from '../maps/c10c-flags.js?v=2c05a166649e';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=2c05a166649e';
-import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=2c05a166649e';
-import { C9D_TRACKS } from '../maps/c9d-flags.js?v=2c05a166649e';
+} from '../maps/c10c-flags.js?v=b4a0d7e779b4';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=b4a0d7e779b4';
+import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=b4a0d7e779b4';
+import { C9D_TRACKS } from '../maps/c9d-flags.js?v=b4a0d7e779b4';
 import {
   ISLES1_POS, ISLES1_SPANS, ISLES2_POS, ISLES2_SPANS, ISLES3_POS, FORT1_POS, FORT2_POS, FORT3_POS,
   KUMOI_VORTEX10C, KUMOI_BACK10C, UNDER_BACKDOOR10C, UNDER_LAND10C, PED_SI10C,
-} from '../maps/c10c-rows.js?v=2c05a166649e';
-import { PEDESTALS9C } from '../maps/c9c.js?v=2c05a166649e';
-import { spanStones10c, stoneScript10c } from '../maps/c10c.js?v=2c05a166649e';
-import { TRIO9A } from './story-c9a.js?v=2c05a166649e';
-import { MONSTERS } from './monsters.js?v=2c05a166649e';
-import { mergeBossHints } from './boss-hints.js?v=2c05a166649e';
-import { SHOPS } from './shops.js?v=2c05a166649e';
-import { C10C_SHOP_ADD } from './items-c10c.js?v=2c05a166649e';
-import { SHOP10B_CRATER } from './story-c10b.js?v=2c05a166649e';
+} from '../maps/c10c-rows.js?v=b4a0d7e779b4';
+import { PEDESTALS9C } from '../maps/c9c.js?v=b4a0d7e779b4';
+import { spanStones10c, stoneScript10c } from '../maps/c10c.js?v=b4a0d7e779b4';
+import { TRIO9A } from './story-c9a.js?v=b4a0d7e779b4';
+import { MONSTERS } from './monsters.js?v=b4a0d7e779b4';
+import { mergeBossHints } from './boss-hints.js?v=b4a0d7e779b4';
+import { SHOPS } from './shops.js?v=b4a0d7e779b4';
+import { C10C_SHOP_ADD } from './items-c10c.js?v=b4a0d7e779b4';
+import { SHOP10B_CRATER } from './story-c10b.js?v=b4a0d7e779b4';
 // 音の 橋の しくみは world.c10c（world/c10c-steps.js の C10C_API。data から world を 読まない）
 const setBridge10c = (world, s, i, c) => world.c10c.setBridge(world, s, i, c);
 const bridgesOf10c = (world, s) => world.c10c.bridgesOf(world, s);
@@ -45,10 +45,10 @@ const showMon = (id) => (MONSTERS[id] ? [['showMon', id]] : []);
 export const C10C_OBJ = {
   start: '流れ星の窪地で、星の音さを鳴らそう',
   sky: 'クモイ地方のハネノの島から西（左）の、影の城の前の小島へ。北のはしの光のうずを調べよう',
-  isles: '空の小島のおくの、うかぶいせきへ。橋の石で、光の橋をかけよう',
+  isles: '空の小島の奥の、うかぶいせきへ。橋の石で、光の橋をかけよう',
   trio: 'ヒカリゴケの里から東（右）へ、大地の下の東のはしまで。とりでの裏口から入ろう',
-  fort: '少年のとりで：レバーでベルトの向きをかえて、おくへ',
-  fort2: '少年のとりでの、一番おくの間へ',
+  fort: '少年のとりで：レバーでベルトの向きを変えて、奥へ',
+  fort2: '少年のとりでの、一番奥の間へ',
   place: '流れ星の窪地の、むらさきの台に、星の音を置こう',
   act3: '第3部　第2章　第4幕へ（続きはアップデートで！）',
 };
@@ -84,13 +84,13 @@ function forkScene(title) {
     ...N('――キイィン…！\n星の音さが、高く、すんだ音で、ふるえた。'),
     ['wait', 600],
     ['sfx', 'sparkle'],
-    ...N('むらさきの光のすじが、まっすぐ、空へ…\n雲をつきぬけて、どこまでも、のびていく。'),
-    ...S(SP, '…むらさきは、最後の音のひとつ。\nとても、とおくて、とても、高い音…。'),
+    ...N('むらさきの光のすじが、真っ直ぐ、空へ…\n雲をつきぬけて、どこまでも、伸びていく。'),
+    ...S(SP, '…むらさきは、最後の音の一つ。\nとても、遠くて、とても、高い音…。'),
     ['remove', 'spica_f'], ['guestHide', false],
     ['look'],
     ...title(),
     ...S(NO, '…雲の上か。'),
-    ...S(NO, '空の上なら、クモイ地方だな。\n影の城の、北の空のほうへ、光がのびていた。'),
+    ...S(NO, '空の上なら、クモイ地方だな。\n影の城の、北の空のほうへ、光が伸びていた。'),
     ...S(NO, 'アステルに、たのんでみよう。\n雲の上まで、つれていってくれるかもしれない。'),
     ['flag', C10C.start], ['sync'],
     objStep(),
@@ -111,21 +111,21 @@ function vortexSteps(x) {
   const E = ISLES1_POS.entry;
   return [
     ['look', V.x + 0.5, V.y + 0.5],
-    ...N('雲の海の上に、光のうずが、ゆっくりと、回っている…。\nむらさきの光のすじは、この上へ、つづいている。'),
+    ...N('雲の海の上に、光のうずが、ゆっくりと、回っている…。\nむらさきの光のすじは、この上へ、続いている。'),
     ...S(SP, '…この上。むらさきの音が、呼んでる。'),
     ['sfx', 'wind'],
     ['actor', 'astel_c10', { sprite: 'star_dragon', x: V.x + 0.5, y: V.y - 12, dir: 'down' }],
     ['move', 'astel_c10', [[V.x + 0.5, V.y - 2]]],
-    ...S(AS, '紋章の子らよ。この光のうず、空の、もっと高い所へ、つづいておる。'),
+    ...S(AS, '紋章の子らよ。この光のうず、空の、もっと高い所へ、続いておる。'),
     ...S(AS, '星ふるえで、雲の上に、古い小島が、浮き上がったのだ。\nわたしの羽で、つれていこう。'),
     ['remove', 'astel_c10'],
     ['bgm', C10C_TRACKS.isles],
     ...toIsles(),
     ['look', E.x + 4, E.y - 6],
     ...N('アステルは、光のうずをぬけて…\n雲の、さらに上の、小さな島に、みんなを下ろした。'),
-    ...N('あちこちに、小島が、ぷかぷか、うかんでいる。\nとおくに、影の城と、白い雲の海が見える。'),
-    ...S(NO, '島と島のあいだは…雲だな。\n歩いては、わたれない。'),
-    ...S(SP, '…あの石、星の音に、こたえそう。\n音を鳴らすと、光の、橋…？'),
+    ...N('あちこちに、小島が、ぷかぷか、うかんでいる。\n遠くに、影の城と、白い雲の海が見える。'),
+    ...S(NO, '島と島の間は…雲だな。\n歩いては、渡れない。'),
+    ...S(SP, '…あの石、星の音に、応えそう。\n音を鳴らすと、光の、橋…？'),
     ...S(NO, 'そばに、立て札がある。読んでみよう。'),
     ['look'],
     objStep(),
@@ -134,7 +134,7 @@ function vortexSteps(x) {
 function vortexBackSteps() {
   const L = KUMOI_BACK10C;
   return [['choice', '光のうずだ。アステルに乗って、クモイ地方へもどる？', ['もどる', 'やめる'], [
-    [['sfx', 'wind'], ['fade', 'out'], ['teleport', KUMOI_VORTEX10C.map, L.x + 0.5, L.y + 0.5, 'down'], ['fade', 'in'], ...N('アステルにのって、クモイ地方へもどった。\n（光のうずを、しらべると、また来られる）')],
+    [['sfx', 'wind'], ['fade', 'out'], ['teleport', KUMOI_VORTEX10C.map, L.x + 0.5, L.y + 0.5, 'down'], ['fade', 'in'], ...N('アステルにのって、クモイ地方へもどった。\n（光のうずを、調べると、また来られる）')],
     [],
   ]]];
 }
@@ -156,26 +156,26 @@ function stoneSteps(span) {
         const out = {
           ok: [['flash'], ['say', null, `――${name}…♪\n${C}の光の橋が、となりの島へ、かかった！${now}`]],
           same: [['say', null, `${C}の橋は、もう、ここに、かかっている。${now}`]],
-          busy: [['say', null, `…だれかが、${C}の橋を、わたっている！\n今は、かけかえられない。${now}`]],
+          busy: [['say', null, `…だれかが、${C}の橋を、渡っている！\n今は、かけかえられない。${now}`]],
         }[r] || [];
         await run.runSteps(out);
       }],
     ];
     return [
       ...N('橋の石だ。\nどの星の音を、鳴らす？'),
-      ['choice', '星の音を、えらぶ', [...own.map(([, name, c]) => `${name}（${C10C_BRIDGE_COLOR_NAMES[c]}の橋）`), 'やめる'], [...own.map(([, name, c]) => ring(c, name)), []]],
+      ['choice', '星の音を、選ぶ', [...own.map(([, name, c]) => `${name}（${C10C_BRIDGE_COLOR_NAMES[c]}の橋）`), 'やめる'], [...own.map(([, name, c]) => ring(c, name)), []]],
     ];
   };
 }
 const signSteps = () => N(
   '立て札に、古い文字が、ほってある。\n「橋の石に、星の音を、ひびかせよ。\n音の色の、光の橋が、となりの島へ、かかる」',
-  '「ただし、同じ色の橋は、ひとつだけ。\nべつの石で、同じ音を鳴らせば、前の橋は、きえる」',
+  '「ただし、同じ色の橋は、一つだけ。\nべつの石で、同じ音を鳴らせば、前の橋は、きえる」',
   '（橋がきえて、もどれなくなっても、大丈夫。\nどの島にも、橋の石がある。かけなおせば、いい）',
 );
 function isles2InScene() {
   return [
     ...N('もっと高い空に、出た。\n小島が、たくさん、うかんでいる…。'),
-    ...N('ひゅう…ひゅう…\n島と島のあいだを、風が、ふきぬけていく。'),
+    ...N('ひゅう…ひゅう…\n島と島の間を、風が、ふきぬけていく。'),
     ...S(NO, '風の道か。クモイ地方の、風の道と、にているな。\n風にのれば、決まった島へ、運ばれそうだ。'),
     ...S(SP, '…むらさきの音、もう少し、上。'),
     ...S(NO, '橋は、5本までしか、かけられない。\nうまく、かけかえながら、進もう。'),
@@ -191,16 +191,16 @@ function colonelScene() {
   return [
     ['bgm', null],
     ['look', bx, by + 1],
-    ...N('古い石の広場…。\nおくで、むらさきの光の玉が、しずかに光っている。'),
+    ...N('古い石の広場…。\n奥で、むらさきの光の玉が、静かに光っている。'),
     ...N('その前に…\nむらさきの軍服の、だれかが、立っている。'),
-    ...S('？？？', 'ほう。こんな高い空まで、のぼってくるとはな。'),
-    ...S(C10C_COLONEL_NAME, 'わがはいは、たいさムスカリ。\nこの、うかぶいせきを、しらべている者だ。'),
+    ...S('？？？', 'ほう。こんな高い空まで、上ってくるとはな。'),
+    ...S(C10C_COLONEL_NAME, 'わがはいは、たいさムスカリ。\nこの、うかぶいせきを、調べている者だ。'),
     ...S(COL, 'このむらさきの光は、わがはいが、いただく。\nあのお方に、ほめていただくのだ。'),
-    ...S(SP, '…それは、星の音。\nかえして…！'),
+    ...S(SP, '…それは、星の音。\n返して…！'),
     ...S(COL, 'ふふん。わがはいの、雷の石板の力、\nとくと、見るがいい！'),
     ['sfx', 'spell'], ['flash'],
-    ...N('広場の、3つのうき石が、ふわりと、浮かび上がった！\n…足元の石が、ぴかっと光ったら、あぶなそうだ。'),
-    ...S(NO, '光った石から、はなれろ。\nみんなで、ひとつの石に、かたまるなよ。'),
+    ...N('広場の、3つのうき石が、ふわりと、浮かび上がった！\n…足元の石が、ぴかっと光ったら、危なそうだ。'),
+    ...S(NO, '光った石から、離れろ。\nみんなで、一つの石に、固まるなよ。'),
     ...showMon(C10C_BOSS_MON.colonel),
     ['bgm', C10C_TRACKS.colonel],
     ['battle', C10C_BATTLE.colonel],
@@ -230,16 +230,16 @@ function stolenScene() {
     ...N('少年は、むらさきの光を、片手で、つかむと…'),
     ['sfx', 'dark'], ['flash'],
     ['remove', 'algol_s'],
-    ...N('黒いすじになって、まっすぐ、下へ。\n雲をつきぬけて…大地の、ずっと下のほうへ、きえていった。'),
+    ...N('黒いすじになって、真っ直ぐ、下へ。\n雲をつきぬけて…大地の、ずっと下のほうへ、きえていった。'),
     ...S(SP, '…まって！'),
     ['wait', 600],
     ...S(COL, '…ああ。わがはいの、おみやげが…。'),
-    ...N('たいさは、ふらふらと、雲のむこうへ、とんでいった。'),
+    ...N('たいさは、ふらふらと、雲の向こうへ、とんでいった。'),
     ...S(NO, '…大地の下、か。\nあの子、どこへ、行ったんだ。'),
     ...S(SP, '……。'),
     ['remove', 'spica_s'], ['guestHide', false],
     ['flag', C10C.stolen], ['sync'],
-    ...S(NO, '一度、窪地へ、もどろう。\nアステルが、むかえに来てくれた。'),
+    ...S(NO, '一度、窪地へ、もどろう。\nアステルが、迎えに来てくれた。'),
     ['bgm', null],
     ['sfx', 'wind'],
     ...toCrater(),
@@ -263,13 +263,13 @@ function trioScene() {
     ['actor', 'kirajo_c', { sprite: 'c9a_kirajo', x: top.x, y: top.y - 1, dir: 'down' }],
     ['actor', 'boyacchi_c', { sprite: 'c9a_boyacchi', x: top.x - 1.2, y: top.y - 0.7, dir: 'down' }],
     ['actor', 'zurakka_c', { sprite: 'c9a_zurakka', x: top.x + 1.2, y: top.y - 0.7, dir: 'down' }],
-    ...S(KI, 'しーっ！\nあたしたちよ。…今日は、たたかいに来たんじゃないわ。'),
-    ...S(KI, 'アルゴルさまったら、ちっとも、ほめてくれないんだもの。\nいっしょうけんめい、光を、集めたのに…。'),
+    ...S(KI, 'しーっ！\nあたしたちよ。…今日は、戦いに来たんじゃないわ。'),
+    ...S(KI, 'アルゴルさまったら、ちっとも、ほめてくれないんだもの。\n一生懸命、光を、集めたのに…。'),
     ...S(BO, 'ほんまでまんねん。\nわてらの、くろうも、知らんと…。'),
     ...S(ZU, 'さびしい…ぜ。'),
     ...S(KI, 'だから、特別に、教えてあげる。\nアルゴルさまの、とりでの、裏口、知ってるわよ。'),
-    ...S(KI, '大地の下の、東のはし。\nあたしたちが、こっそり、あけておいたの。'),
-    ...S(BO, '中は、星のかけらを運ぶ、ベルトの工場でまんねん。\nレバーで、ベルトの向きが、かわりまっせ。'),
+    ...S(KI, '大地の下の、東のはし。\nあたしたちが、こっそり、開けておいたの。'),
+    ...S(BO, '中は、星のかけらを運ぶ、ベルトの工場でまんねん。\nレバーで、ベルトの向きが、変わりまっせ。'),
     ...S(ZU, '…中で、また、会う…ぜ。'),
     ...S(NO, '…にくめない、やつらだな。'),
     ...S(SP, '…ありがとう。'),
@@ -299,8 +299,8 @@ function fortInScene() {
 }
 function fort2InScene() {
   return [
-    ...N('とりでの、もっとおくへ、下りてきた。\nゴウン…ゴウン…ベルトの音が、大きくなる。'),
-    ...S(SP, '…むらさきの音、ちかい。'),
+    ...N('とりでの、もっと奥へ、下りてきた。\nゴウン…ゴウン…ベルトの音が、大きくなる。'),
+    ...S(SP, '…むらさきの音、近い。'),
     ['flag', C10C.fort2], ['sync'],
     objStep(),
   ];
@@ -322,7 +322,7 @@ const on = (x, c) => x.flag(C10C_LEVER[c]);
 const HINTS = {
   // とりで 1 入口: キラジョ（赤。正しい）
   c10c_hint_f1a: (x) => [
-    ...S(KI, 'あら、来たわね。\n赤いしるしのベルトは、赤のレバーで、向きが、かわるのよ。'),
+    ...S(KI, 'あら、来たわね。\n赤いしるしのベルトは、赤のレバーで、向きが、変わるのよ。'),
     ...S(KI, on(x, 'red') ? '今なら、北へ、運んでくれるわ。\n乗ってごらんなさい。' : '今は、こっちへ、流れてくるわね。\n北へ行くなら、レバーを、引いてごらんなさい。'),
   ],
   // とりで 1 広間: ボヤッチ（青。正しい）
@@ -331,7 +331,7 @@ const HINTS = {
     ...S(BO, on(x, 'blue') ? '今は、北のベルトで、上の部屋へ、行けまっせ。' : '今は、東の小部屋へ、流れてまっせ。\n北の階段へは、青のレバーを、引くとええ。'),
   ],
   // とりで 2 入口: ボヤッチ（赤。正しい）
-  c10c_hint_f2a: (x) => S(BO, on(x, 'red') ? '今なら、東のベルトで、むこうへ行けまっせ。' : '東へ行くなら、赤のレバーを、引くでまんねん。'),
+  c10c_hint_f2a: (x) => S(BO, on(x, 'red') ? '今なら、東のベルトで、向こうへ行けまっせ。' : '東へ行くなら、赤のレバーを、引くでまんねん。'),
   // とりで 2 分かれ道: ズラッカ（いつも 逆。北へは 青の レバーを 引いた 時）
   c10c_hint_f2b: (x) => [
     ...S(ZU, on(x, 'blue') ? '北へ行くなら…青のレバーを、引け…ぜ。' : '北へは…このまま、青いベルトに、乗れば、いい…ぜ。\nレバーは、さわるな…ぜ。'),
@@ -360,12 +360,12 @@ function algolScene() {
     ['look', bx, by + 1],
     ...N('薄暗い、大きな間…。\nかべに、光のびんが、ずらりと、ならんでいる。'),
     ...N('真ん中で、むらさきの光が、ゆらゆら、ゆれている。\nその前に…少年が、立っていた。'),
-    ...S(SP, '…その音、かえして。'),
+    ...S(SP, '…その音、返して。'),
     ...S(ALGOL_NAME, '…返さない。\nこれは、ぼくに、いる物だ。'),
     ...S(NO, '…わけを、話すつもりは、ないんだな。'),
     ...S(ALGOL_NAME, '……。'),
     ['sfx', 'dark'], ['flash'],
-    ...N('少年のまわりに、くらい光が、うずまいた。\n…こっちの、光を、すいこもうとしている…！'),
+    ...N('少年の周りに、くらい光が、うずまいた。\n…こっちの、光を、吸い込もうとしている…！'),
     ...S(NO, '気をつけろ。\nあいつ、こっちの力を、食うつもりだ。'),
     ...showMon(C10C_BOSS_MON.algol),
     ['bgm', C10C_TRACKS.rival],
@@ -386,7 +386,7 @@ function noteSiSteps() {
     ['actor', 'algol_f', { sprite: ALGOL, x: B.x + 0.5, y: B.y + 0.5, dir: 'down' }],
     ['actor', 'spica_v', { sprite: 'c9a_spica', x: O.x + 0.5, y: O.y + 3.6, dir: 'up' }],
     ['hideNpc', 'c10c_algol'],
-    ...N(`${SP}が、そっと、手をのばすと…`),
+    ...N(`${SP}が、そっと、手を伸ばすと…`),
     ['sfx', 'sparkle'], ['flash'],
     ...N('むらさきの光は、自分から、ふわりと、\nスピカの手の中へ、とんできた。'),
     ['item', NOTE_SI, 1],
@@ -395,19 +395,19 @@ function noteSiSteps() {
     ...S(ALGOL_NAME, '…にてなど、いない。'),
     ['sfx', 'dark'], ['flash'],
     ['remove', 'algol_f'],
-    ...N('少年のすがたは、くらい光の中に、きえた。'),
+    ...N('少年の姿は、くらい光の中に、きえた。'),
     ['wait', 600],
     ['sfx', 'sparkle'],
-    ...N('かべの、光のびんが、いくつか、ことん、とひらいて…\n小さな光が、ふわふわと、空へ、帰っていった。'),
+    ...N('かべの、光のびんが、いくつか、ことん、と開いて…\n小さな光が、ふわふわと、空へ、帰っていった。'),
     ['bgm', C9D_TRACKS.song],
     ['wait', 600],
     ...N('♪――'),
     ['wait', 1400],
     ['sfx', 'sparkle'],
-    ...N(`${SP}の歌が、ひとふし、ふえた。\n${SP}の光が、少し、強くなった！`),
+    ...N(`${SP}の歌が、ひとふし、増えた。\n${SP}の光が、少し、強くなった！`),
     ['remove', 'spica_v'], ['guestHide', false],
     ['look', FORT3_POS.portal.x + 0.5, FORT3_POS.portal.y + 0.5],
-    ...N('ゆかに、光の出口が、ひらいた。\n（大地の下の、裏口の前へ、出られる）'),
+    ...N('ゆかに、光の出口が、開いた。\n（大地の下の、裏口の前へ、出られる）'),
     ['look'],
     objStep(),
     ['bgm', 'resume'],
@@ -427,7 +427,7 @@ function endScene(act3Obj) {
     ['bgm', null],
     ['look', cx - 6, cy - 0.6],
     ['sfx', 'spell'], ['flash'],
-    ...N('赤、黄色、緑、青、白、むらさき…\n6つの台が、いっしょに、光った。'),
+    ...N('赤、黄色、緑、青、白、むらさき…\n6つの台が、一緒に、光った。'),
     ['guestHide', true],
     ['actor', 'spica_e', { sprite: 'c9a_spica', x: cx - 1, y: cy + 0.6, dir: 'up' }],
     ['bgm', C10C_TRACKS.six],
@@ -436,14 +436,14 @@ function endScene(act3Obj) {
     ['wait', 1600],
     ...S(SP, '……。'),
     ['wait', 700],
-    ...S(SP, '…また、ひとつ、思い出した。\n空の上で…小さな、暗い星の、そばに、すわってた。'),
+    ...S(SP, '…また、一つ、思い出した。\n空の上で…小さな、暗い星の、そばに、座ってた。'),
     ...S(SP, 'その星の、名前…。\n…思い出せない。'),
     ['wait', 900],
-    ...S(NO, '…あと、ひとつ。\n最後の音で、きっと、わかるさ。'),
+    ...S(NO, '…あと、一つ。\n最後の音で、きっと、分かるさ。'),
     ['wait', 900],
     ['sfx', 'sparkle'], ['flash'],
-    ...N('…そのとき。\nとおくの空で、何かが、金色に、きらりと光った。'),
-    ...N('星の塔の、てっぺんだ。\n6つの音に、こたえるように、金色に、光っている…。'),
+    ...N('…そのとき。\n遠くの空で、何かが、金色に、きらりと光った。'),
+    ...N('星の塔の、てっぺんだ。\n6つの音に、応えるように、金色に、光っている…。'),
     ...S(SP, '…呼んでる。'),
     ['remove', 'spica_e'], ['guestHide', false],
     ['look'],
@@ -454,7 +454,7 @@ function endScene(act3Obj) {
 }
 function pedSteps(old, act3Obj) {
   return (x) => {
-    if (x.flag(C10C.act3)) return N('むらさきの台が、やさしく光っている。');
+    if (x.flag(C10C.act3)) return N('むらさきの台が、優しく光っている。');
     if (!x.flag(C10C.start) || !x.flag(C10C.note)) return old ? old(x) : [];
     return [['sfx', 'sparkle'], ['flag', C10C_PED.si], ['sync'], ...N('むらさきの台に、星の音（シ）を、置いた。\nむらさきの台が、ぽうっと、光った！'), ...endScene(act3Obj)];
   };
@@ -506,16 +506,16 @@ export const CH10C_OBJECTIVE_TARGETS = {
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH10C_OBJECTIVE_TALK = {
   [C10C_OBJ.start]: T4('窪地で、星の音さを鳴らしてみよう。', '窪地で、音さを鳴らそうぜ！',
-    'のこりの星の音の場所、音さが教えてくれるかもしれません。', 'おんさを、ならそう！'),
+    '残りの星の音の場所、音さが教えてくれるかもしれません。', 'おんさを、ならそう！'),
   [C10C_OBJ.sky]: T4('クモイ地方の、影の城の北の空に、光のうずがあるはずだ。', '空の上だ！アステルに乗って、クモイ地方へ行こうぜ！',
-    '影の城の前の小島の、北のはしから、しらべられそうです。', 'ひかりのうずを、さがそう！'),
+    '影の城の前の小島の、北のはしから、調べられそうです。', 'ひかりのうずを、さがそう！'),
   [C10C_OBJ.isles]: T4('橋の石で音を鳴らすと、光の橋がかかる。同じ色は1本だけだ。', '橋をかけて、どんどん進もうぜ！',
     '橋がきえても、どの島にも橋の石がありますよ。あわてずに。', 'ひかりのはしを、かけよう！'),
   [C10C_OBJ.trio]: T4('大地の下の、東のはしに、とりでの裏口があるそうだ。', '裏口から、しのびこもうぜ！',
     'ヒカリゴケの里から、東へ、ずっと行った所ですね。', 'うらぐちへ、いこう！'),
   [C10C_OBJ.fort]: T4('レバーを引くと、同じ色のしるしのベルトが、全部逆になる。', 'ベルトに乗って、運ばれていこうぜ！',
     'ズラッカさんの言うことは、逆にすると、いいみたいですよ。', 'ベルトに、のろう！'),
-  [C10C_OBJ.fort2]: T4('とりでの一番おくに、むらさきの音があるはずだ。', 'もう少しだ！おくまで行こうぜ！',
+  [C10C_OBJ.fort2]: T4('とりでの一番奥に、むらさきの音があるはずだ。', 'もう少しだ！奥まで行こうぜ！',
     'あの子と、話ができると、いいのですが。', 'むらさきのおとを、とりかえそう！'),
   [C10C_OBJ.place]: T4('窪地の、むらさきの台に、星の音を置こう。', '窪地へもどって、台に音を置こうぜ！',
     '流れ星の窪地の台が、待っていますよ。', 'だいに、おとを、おこう！'),

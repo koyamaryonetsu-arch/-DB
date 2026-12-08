@@ -7,19 +7,19 @@
 // ・char.aura    … 画面に 出す しるし { kind: 'repel'|'lure', until, name }（client/ui/hud.js。セーブに のこっても 時こくで 切れる）
 // ・あとから 使った ほうが 勝つ（片方を 使うと もう 片方は 消える）
 // ・家族と いっしょの ときは、同じ 場所に いる パーティーの 家族にも 効く
-import { MAPS } from '../maps/index.js?v=2c05a166649e';
-import { ABILITIES } from '../data/abilities.js?v=2c05a166649e';
-import { ITEMS } from '../data/items.js?v=2c05a166649e';
-import { AURA_NAMES, LURE } from '../data/abilities-field27.js?v=2c05a166649e';
-import { mpCost, itemCount, removeItem } from '../stats.js?v=2c05a166649e';
-import { partyOf } from './party.js?v=2c05a166649e';
-import { isDungeonMap, dungeonExit } from './escape.js?v=2c05a166649e';
-import { secretEscape } from './secret.js?v=2c05a166649e';
-import { SD_NAME } from '../data/secret.js?v=2c05a166649e';
-import { warpParty } from './travel.js?v=2c05a166649e';
-import { rollGroup } from './monsters.js?v=2c05a166649e';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=2c05a166649e';
-import { MONSTERS } from '../data/monsters.js?v=2c05a166649e';
+import { MAPS } from '../maps/index.js?v=b4a0d7e779b4';
+import { ABILITIES } from '../data/abilities.js?v=b4a0d7e779b4';
+import { ITEMS } from '../data/items.js?v=b4a0d7e779b4';
+import { AURA_NAMES, LURE } from '../data/abilities-field27.js?v=b4a0d7e779b4';
+import { mpCost, itemCount, removeItem } from '../stats.js?v=b4a0d7e779b4';
+import { partyOf } from './party.js?v=b4a0d7e779b4';
+import { isDungeonMap, dungeonExit } from './escape.js?v=b4a0d7e779b4';
+import { secretEscape } from './secret.js?v=b4a0d7e779b4';
+import { SD_NAME } from '../data/secret.js?v=b4a0d7e779b4';
+import { warpParty } from './travel.js?v=b4a0d7e779b4';
+import { rollGroup } from './monsters.js?v=b4a0d7e779b4';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=b4a0d7e779b4';
+import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
 
 // ここで あつかう 効き目
 export const FIELD27_EFFECTS = new Set(['exit', 'repel', 'lure']);
@@ -96,7 +96,7 @@ export function useAuraItem(world, s, id, reply) {
   removeItem(c, id, 1);
   const n = setAura(world, s, kind, it.effect.seconds, it.name);
   const head = kind === 'lure' ? `${c.name}は${it.name}をふいた！\nピィーーッ…！` : `${c.name}は${it.name}をふりまいた！`;
-  return reply(true, `${head}\n${auraText(kind, before)}${n > 1 ? '\n（いっしょにいる家族にも効く）' : ''}`);
+  return reply(true, `${head}\n${auraText(kind, before)}${n > 1 ? '\n（一緒にいる家族にも効く）' : ''}`);
 }
 
 // 呪文（リレミト・トヘロス・マモノヨセ。world/services.js の 'cast' から）。reply(ok, text)
@@ -114,7 +114,7 @@ export function castField27(world, s, caster, id, reply) {
       if (caster.mp < cost) return reply(false, 'MPが足りない！');
       caster.mp -= cost;
       const note = secretEscape(world, s, a.name);
-      return reply(true, `${head}\nまばゆい光につつまれて、${SD_NAME}の入口へもどってきた！\n${note}`);
+      return reply(true, `${head}\nまばゆい光に包まれて、${SD_NAME}の入口へもどってきた！\n${note}`);
     }
     if (here.noEscape) return reply(false, `${head}\nしかし、不思議な力にはばまれて、何も起こらなかった！\n（${here.noEscapeHint || '来た道を歩いてもどろう'}）`);
     const to = dungeonExit(world, s);
@@ -124,7 +124,7 @@ export function castField27(world, s, caster, id, reply) {
     caster.mp -= cost;
     // 「ついていく」なかま・いっしょの 家族も（糸・ルーラと 同じ。travel.js）
     warpParty(world, s, to);
-    return reply(true, `${head}\nまばゆい光につつまれて、${here.name.split('　')[0]}の外へもどってきた！`);
+    return reply(true, `${head}\nまばゆい光に包まれて、${here.name.split('　')[0]}の外へもどってきた！`);
   }
   if (type === 'repel' || type === 'lure') {
     const cost = mpCost(caster, id);
@@ -132,7 +132,7 @@ export function castField27(world, s, caster, id, reply) {
     const before = auraOf(s, world.now());
     caster.mp -= cost;
     const n = setAura(world, s, type, a.effect.seconds, a.name);
-    return reply(true, `${head}\n${auraText(type, before)}${n > 1 ? '\n（いっしょにいる家族にも効く）' : ''}`);
+    return reply(true, `${head}\n${auraText(type, before)}${n > 1 ? '\n（一緒にいる家族にも効く）' : ''}`);
   }
   return reply(false, '今は使えない');
 }

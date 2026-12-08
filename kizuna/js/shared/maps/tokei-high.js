@@ -10,14 +10,14 @@
 // ・10階: 時計塔の心臓（かべ一面の 大時計・影の時計師ゼンマイ zenmai。B）→ c6_zenmai → 大時計の 下の とびら → てっぺんの 小べや
 // ・てっぺん: ★5の 武器の 宝箱（C6_CLEAR_WEAPONS。B）・止まった からくりの 馬（ぜんまい馬）→ さいごの 場面 → c6_clear
 // ・魔物: 6〜10階 t6_tower_high（B）。休み所・しかけの まわり・ボスの 広間・てっぺんは 出ない
-import { T } from '../tiles.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { TH_ROWS, TH_W, TH_H, TH6_W, TH6_H, TOP_W, TOP_H } from './tokei-high-rows.js?v=2c05a166649e';
-import { parseRows16, PAST_ID, PAST_POS } from './past.js?v=2c05a166649e';
-import { towerMapId } from './tower.js?v=2c05a166649e';
-import { C6C, TF, TK_POS, tkMapId, handGates, CLOCKS, MURAL_NEW_AT } from './tokei.js?v=2c05a166649e';
+import { T } from '../tiles.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { TH_ROWS, TH_W, TH_H, TH6_W, TH6_H, TOP_W, TOP_H } from './tokei-high-rows.js?v=b4a0d7e779b4';
+import { parseRows16, PAST_ID, PAST_POS } from './past.js?v=b4a0d7e779b4';
+import { towerMapId } from './tower.js?v=b4a0d7e779b4';
+import { C6C, TF, TK_POS, tkMapId, handGates, CLOCKS, MURAL_NEW_AT } from './tokei.js?v=b4a0d7e779b4';
 // 宝箱の 中み（B の data/items-tokei.js の TOKEI_TREASURE_HIGH。まとめる 時に '../data/items-tokei.js' から）
-import { TOKEI_TREASURE_HIGH } from '../data/items-tokei.js?v=2c05a166649e';
+import { TOKEI_TREASURE_HIGH } from '../data/items-tokei.js?v=b4a0d7e779b4';
 
 export const TH_FLOORS = [6, 7, 8, 9, 10];
 export const TH_REST = [6, 9];
@@ -203,7 +203,7 @@ function thMap(n) {
     m.gates.push({ x: P.door.x, y: P.door.y, closed: T.TIME_DOOR, open: T.STOP_FLOOR, flag: C6D.clear });
     m.actions.push({ x: P.door.x, y: P.door.y, script: 'c6_ttimedoor', show: { not: [C6D.clear] } });
     const R = P.mirror;
-    m.npcs.push(npc('toki_mirror', '時のかがみ', [R.x, R.y], 'toki_mirror', 'c6_toki_mirror', { show: { all: [C6D.clear] } }));
+    m.npcs.push(npc('toki_mirror', '時の鏡', [R.x, R.y], 'toki_mirror', 'c6_toki_mirror', { show: { all: [C6D.clear] } }));
     m.triggers.push({ id: 'c6_ttimeroom', ...P.room, script: 'c6_ttimeroom', show: { all: [C6D.clear], not: [TROOM] } });
   }
   // 10階: かべ一面の 大時計（ゼンマイの あとは 星の 光の かべ）・大時計の 下の とびら・ゼンマイ

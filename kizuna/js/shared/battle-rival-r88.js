@@ -7,12 +7,12 @@
 // ・名前・見た目は ライバル（見た目は 今 ある 職業の 絵と 色。鏡の 色）。何人かで 戦う ライバルは 1人ずつ 職業が ちがう
 // ・1人め（大技を 持つ 人）は、HPが へるか 何回か 動くと、自分の 品の 大技の 前ぶれ（telegraph）→ つぎの 番に 大技（1つの 戦いで 1回）。
 //   大技は 敵全体・守りを むしする 物理（身を 守ると 半分）。ai.js の decideMonster が m.decideHook を 先に 見る
-import { JOBS, JOB_MAX_LEVEL } from './data/jobs.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { strengthenEnemy } from './data/difficulty.js?v=2c05a166649e';
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { phantomStats, phantomSkills, HEAL_BELOW, HEAL_CAP } from './battle-trial.js?v=2c05a166649e';
-import { rivalMembers, sigId, sigChargeId, SIG_AT, SIG_AFTER, SAME_WORDS, doorOf } from './data/rivals-r88.js?v=2c05a166649e';
+import { JOBS, JOB_MAX_LEVEL } from './data/jobs.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { strengthenEnemy } from './data/difficulty.js?v=b4a0d7e779b4';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { phantomStats, phantomSkills, HEAL_BELOW, HEAL_CAP } from './battle-trial.js?v=b4a0d7e779b4';
+import { rivalMembers, sigId, sigChargeId, SIG_AT, SIG_AFTER, SAME_WORDS, doorOf } from './data/rivals-r88.js?v=b4a0d7e779b4';
 
 // 何人かで 戦う ライバルの 1人ぶんの 強さ（HP・与える ダメージ）
 export const GROUP_HP = { 2: 0.6, 3: 0.45 };
@@ -104,6 +104,6 @@ export function setupRivalPhantom(b, rv) {
   });
   const names = mem.map((x) => x.name).join('と');
   const words = sameWayIn(b, rv) ? rv.same || SAME_WORDS : rv.words;
-  b.emit({ t: 'msg', lines: [`${k > 1 ? names : rv.name}のまぼろしが、すがたを現した！`, `「${words}」`], dur: 2200 });
+  b.emit({ t: 'msg', lines: [`${k > 1 ? names : rv.name}のまぼろしが、姿を現した！`, `「${words}」`], dur: 2200 });
   return out;
 }

@@ -52,7 +52,7 @@ export const MONSTERS_C7I = {
     race: 'plant', size: 'm', hit: 'bite', region: 6, art: 'pakkun', artScale: 1.0, tint: { hueTo: 196, sat: 0.75, light: 1.18 },
     resist: { fire: 1.4, ice: 0.4, bolt: 0.9, poison: 0.6, sleep: 0.6, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_staff', 80] },
     actions: [{ w: 3, id: 'm7n_ip_bite' }, { w: 2, id: 'm7n_ip_breath', cond: 'notRecent:m7n_ip_breath' }, { w: 1, id: 'attack' }],
-    desc: '雪の中から顔を出す、青いパックンフラワー。こおった口でかみつき、つめたいいきをはく。炎がよく効く。',
+    desc: '雪の中から顔を出す、青いパックンフラワー。凍った口でかみつき、つめたいいきをはく。炎がよく効く。',
   },
   // いばらゴブリン: マレフィナの 手下の ゴブリン（ディズニーの ヴィランの 手下〈いばらの 魔女の 手下の ゴブリンたち〉。いたずらゴブリンの 絵の 色がえ）
   thorn_goblin: {
@@ -70,7 +70,7 @@ export const MONSTERS_C7I = {
     race: 'material', size: 'm', flying: true, hit: 'bash', region: 6,
     resist: { fire: 1.35, ice: 0.4, light: 0.8, dark: 1.1, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_shield', 80] },
     actions: [{ w: 3, id: 'm7n_im_beam' }, { w: 2, id: 'm7n_im_frost', cond: 'notRecent:m7n_im_frost' }, { w: 1, id: 'm7n_im_shine', cond: 'notRecent:m7n_im_shine' }, { w: 1, id: 'attack' }],
-    desc: '女王のといかけにこたえる、魔法の鏡。氷のわくの中に、白いお面の顔がうかぶ。うつした者を、こおらせてしまう。炎がよく効く。',
+    desc: '女王のといかけに応える、魔法の鏡。氷のわくの中に、白いお面の顔がうかぶ。うつした者を、凍らせてしまう。炎がよく効く。',
   },
   // ブリザード: こおりの 体の せいれい（アニメの 敵の 手下〈ダイの大冒険の 氷炎の 軍団の ブリザード〉）。めったに 見ない
   blizzard: {
@@ -106,7 +106,7 @@ export const MONSTERS_C7I = {
     phases: [
       { hpBelow: 0.2, msg: ['黒い竜の翼が、ぼろぼろになってきた…！', '守りが弱くなった！'], debuff: { def: 0.85 } },
     ],
-    desc: '氷の竜の城にすむ、茨の魔女。茨のかべにかくれて、百年ねむりの呪いをかける。おこると、黒い竜に姿をかえる。',
+    desc: '氷の竜の城にすむ、茨の魔女。茨のかべにかくれて、百年ねむりの呪いをかける。おこると、黒い竜に姿を変える。',
   },
 
   // ── Step 6 の さいご: カイの影（第7章の さいごの ボス。Lv80）──
@@ -127,10 +127,10 @@ export const MONSTERS_C7I = {
       { w: 1, id: 'm7h_hide', cond: 'notRecent:m7h_hide' }, { w: 1, id: 'attack' },
     ],
     phases: [
-      { hpBelow: 0.5, msg: ['カイの影「ひとりぼっちなら…何人いたって、同じことさ」', 'カイの影が、2つにわかれた！かげぶんしんの術だ！', '（2人を、いっしょにねらってくるようになった…！）'], buff: { atk: 1.08 }, addActions: [{ w: 2, id: 'm7h_dark', cond: 'notRecent:m7h_dark' }] },
+      { hpBelow: 0.5, msg: ['カイの影「ひとりぼっちなら…何人いたって、同じことさ」', 'カイの影が、2つにわかれた！かげぶんしんの術だ！', '（2人を、一緒にねらってくるようになった…！）'], buff: { atk: 1.08 }, addActions: [{ w: 2, id: 'm7h_dark', cond: 'notRecent:m7h_dark' }] },
       { hpBelow: 0.2, msg: ['どこかで、カイの声がした…「みんな、負けるな！」', 'カイの影の姿が、うすくなってきた！守りが弱くなった！'], debuff: { def: 0.85 } },
     ],
-    desc: '星の光のとどかない所から、あらわれたカイの影。カイと同じ動きで、かげのブーメランを投げる。ねらわれた人が身を守ると、ブーメランを跳ね返せる。',
+    desc: '星の光の届かない所から、現れたカイの影。カイと同じ動きで、影のブーメランを投げる。ねらわれた人が身を守ると、ブーメランを跳ね返せる。',
   },
 };
 
@@ -142,7 +142,7 @@ export const C7I_HIDDEN = {
     race: 'plant', size: 'l', speed: 0.001, hit: 'bash', noBefriend: true, c7thorn: true,
     resist: { fire: 2.0, ice: 0.6, bolt: 0.8, wind: 1.2, light: 1.0, dark: 0.6, sleep: 0, poison: 0, confuse: 0, blind: 0, silence: 0, paralyze: 0 },
     drops: {}, actions: [{ w: 1, id: 'm7m_thorn_creak' }],
-    desc: 'マレフィナの前にはえる、黒いいばらのかべ。ある間は、魔女にダメージがとどきにくい。炎でよくもえる。',
+    desc: 'マレフィナの前にはえる、黒いいばらのかべ。ある間は、魔女にダメージが届きにくい。炎でよくもえる。',
   },
 };
 

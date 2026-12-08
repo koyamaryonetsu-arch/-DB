@@ -14,7 +14,7 @@ export const NIGHT_MONSTERS = {
     name: '月夜ぷるりん', lv: 3, hp: 16, mp: 10, str: 13, def: 6, agi: 10, mag: 10, exp: 6, gold: 8,
     race: 'slime', size: 's', night: true, resist: { bolt: 1.3, dark: 0.7, light: 1.3 }, drops: { common: ['moon_drop', 16], rare: ['seed_mag', 288] },
     actions: [{ w: 4, id: 'attack' }, { w: 1, id: 'm_sleep_powder' }],
-    desc: '月の光をあびて、うすむらさきにかがやくぷるりん。夜にだけあらわれる。',
+    desc: '月の光を浴びて、うすむらさきにかがやくぷるりん。夜にだけあらわれる。',
   },
   night_owl: {
     name: '夜更かしフクロウ', lv: 5, hp: 30, mp: 12, str: 24, def: 11, agi: 24, exp: 15, gold: 14,
@@ -32,7 +32,7 @@ export const NIGHT_MONSTERS = {
     name: '闇ウルフ', lv: 9, hp: 52, str: 36, def: 17, agi: 30, exp: 32, gold: 26,
     race: 'beast', size: 'm', night: true, resist: { dark: 0.6, light: 1.4, fire: 1.2, ice: 0.8 }, drops: { common: ['herb', 6], rare: ['iron_claw', 64] },
     actions: [{ w: 6, id: 'attack' }, { w: 2, id: 'm_drain' }, { w: 1, id: 'm_howl', cond: 'callHelp' }],
-    desc: '月のない夜にあらわれる黒いウルフ。群れで旅人をおそう。',
+    desc: '月のない夜に現れる黒いウルフ。群れで旅人をおそう。',
   },
   glow_jelly: {
     name: '夜光ぷるりん', lv: 13, hp: 72, mp: 30, str: 38, def: 28, agi: 22, mag: 30, exp: 54, gold: 36,
@@ -112,18 +112,18 @@ export const NIGHT_ITEMS = {
   dawn_bell: {
     name: '夜明けのすず', type: 'use', price: 200, target: 'self', battle: false, field: true,
     effect: { type: 'timeBell', until: 'morning' },
-    desc: '鳴らすと、あっというまに朝になる。パーティーのリーダーが使える。',
+    desc: '鳴らすと、あっという間に朝になる。パーティーのリーダーが使える。',
   },
   dusk_bell: {
     name: '夕焼けのすず', type: 'use', price: 200, target: 'self', battle: false, field: true,
     effect: { type: 'timeBell', until: 'night' },
-    desc: '鳴らすと、あっというまに夜になる。夜の魔物に会いたい時に。パーティーのリーダーが使える。',
+    desc: '鳴らすと、あっという間に夜になる。夜の魔物に会いたい時に。パーティーのリーダーが使える。',
   },
   moon_pendant: {
     name: '月のペンダント', type: 'acc', rank: 3, bonus: { mp: 10, mag: 3, heal: 3 }, resist: { sleep: 0.5 }, price: 0, sell: 250,
     desc: '幽霊の女の子がくれたペンダント。MPと魔力が上がり、ねむりにくくなる。',
   },
-  music_box: { name: '古いオルゴール', type: 'key', desc: '星見の丘で見つけた、古いオルゴール。ふたを開けると、やさしい音がする。' },
+  music_box: { name: '古いオルゴール', type: 'key', desc: '星見の丘で見つけた、古いオルゴール。ふたを開けると、優しい音がする。' },
 };
 
 // 道具の 読みがな（あいうえお順）
@@ -146,7 +146,7 @@ export const NIGHT_SHOPS = {
 export const NIGHT_SCRIPTS = {
   night_merchant: () => [['shop', 'night_shop']],
   night_guard: () => S('夜の門番', '夜は魔物が強くなる。昼には見ない魔物も出るぞ。',
-    'そういえば…ホシフル村のはずれに、夜になると女の子の幽霊が出るらしい。\nこわいけど、悲しそうな顔をしているんだと。'),
+    'そういえば…ホシフル村の外れに、夜になると女の子の幽霊が出るらしい。\nこわいけど、悲しそうな顔をしているんだと。'),
   night_sailor: () => S('夜の船乗り', '夜の海は、ぷるりんがぼんやり光ってきれいなんだ。',
     'でも夜の魔物は強いぜ。宿屋で朝まで休んでから、船を出すのもいいさ。'),
   night_townsfolk: () => S('夜更かしのおじさん', '子どもたちは、もう家でねているよ。',
@@ -154,25 +154,25 @@ export const NIGHT_SCRIPTS = {
 
   // ゆうれいの 女の子（ホシフル村の はずれ。夜だけ）
   night_ghost: (x) => {
-    if (x.flag('q_ghost_done')) return N('…だれもいない。やさしい風がふいている。');
+    if (x.flag('q_ghost_done')) return N('…だれもいない。優しい風がふいている。');
     if (x.has('music_box')) {
       return [
         ...S('幽霊の女の子', 'あっ…そのオルゴール…！わたしのだ…！'),
         ['takeItem', 'music_box', 1],
         ['sfx', 'sparkle'],
-        ...N('オルゴールのふたを開けると、やさしい音色が流れ出した…'),
+        ...N('オルゴールのふたを開けると、優しい音色が流れ出した…'),
         ...S('幽霊の女の子', 'この歌…お母さんが、よく歌ってくれたの。', 'ありがとう。これで、やっと星空へ帰れる…。', 'お礼に、これをあげる。月の光のお守りだよ。'),
         ['item', 'moon_pendant', 1],
         ['gold', 300],
         ['flash'],
         ['hideNpc', 'night_ghost'],
-        ...N('女の子は、星のような光になって、夜空へのぼっていった…'),
+        ...N('女の子は、星のような光になって、夜空へ登っていった…'),
         ['flag', 'q_ghost_done'],
       ];
     }
     if (x.flag('q_ghost_start')) return S('幽霊の女の子', 'わたしのオルゴール…星見の丘の草の中…。\n夜にならないと、見つからないの…。');
     return [
-      ...S('幽霊の女の子', '…あなた、わたしが見えるの？', 'わたし、ずっとむかしに、大切なオルゴールをなくしちゃったの。',
+      ...S('幽霊の女の子', '…あなた、わたしが見えるの？', 'わたし、ずっと昔に、大切なオルゴールをなくしちゃったの。',
         '星見の丘で、星を見ていた夜に…。\nあれがないと、お空へ帰れないの…。'),
       ['choice', 'オルゴールを探してあげる？', ['はい', 'いいえ'], [
         [...S('幽霊の女の子', 'ほんと…？ありがとう。\nオルゴールは、夜にだけ月の光で光るの。\n星見の丘を探してみて。'), ['flag', 'q_ghost_start']],
@@ -186,6 +186,6 @@ export const NIGHT_SCRIPTS = {
     ['item', 'music_box', 1],
     ['flag', 'q_ghost_found'],
     ['hideNpc', 'night_glint'],
-    ...N('（ホシフル村の、幽霊の女の子にとどけよう。\n夜にならないと会えないみたいだ）'),
+    ...N('（ホシフル村の、幽霊の女の子に届けよう。\n夜にならないと会えないみたいだ）'),
   ],
 };

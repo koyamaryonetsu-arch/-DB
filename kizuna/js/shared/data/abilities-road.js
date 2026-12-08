@@ -12,12 +12,12 @@ export const ROAD_ABILITIES = {
   },
   m6_sw_pack: {
     name: '星座のむれ', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}の体から、星座の線がのびた！\n光のオオカミたちが、みんなにとびかかる！', anim: 'a6r_pack',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}の体から、星座の線が伸びた！\n光のオオカミたちが、みんなに飛びかかる！', anim: 'a6r_pack',
     desc: '星座の光のむれで、敵みんなにダメージ。',
   },
   m6_sw_howl: {
     name: 'とおぼえ', kind: 'monster', mp: 3, target: 'allies',
-    effect: { type: 'buff', stat: 'atk', mult: 1.15 }, cast: '{a}は、星空にむかって、とおぼえをした！\n仲間たちの力が上がる…！', anim: 'a6r_howl',
+    effect: { type: 'buff', stat: 'atk', mult: 1.15 }, cast: '{a}は、星空に向かって、とおぼえをした！\n仲間たちの力が上がる…！', anim: 'a6r_howl',
     desc: 'とおぼえで、仲間みんなの攻撃力を上げる。',
   },
 
@@ -60,17 +60,17 @@ export const ROAD_ABILITIES = {
   m6_ww_flash: {
     name: 'ちぐはぐの光', kind: 'monster', mp: 4, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [128, 148], thr: 99 }, { type: 'status', status: 'confuse', chance: 0.15, turns: [1, 2] }] },
-    cast: '{a}のまわりの景色が、ぐにゃりとゆがんだ！\nちぐはぐの光が、{t}をつつむ！', anim: 'a6r_flash',
+    cast: '{a}の周りの景色が、ぐにゃりとゆがんだ！\nちぐはぐの光が、{t}を包む！', anim: 'a6r_flash',
     desc: 'ゆがんだ光で、1人にダメージ。混乱することがある。',
   },
   m6_ww_warp: {
     name: '時のゆがみ', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'debuff', stat: 'agi', mult: 0.75, chance: 0.6 }, cast: '{a}は、まわりの時を、ねじまげた…！\nみんなの動きが、のろくなっていく…', anim: 'a6r_warp',
+    effect: { type: 'debuff', stat: 'agi', mult: 0.75, chance: 0.6 }, cast: '{a}は、周りの時を、ねじまげた…！\nみんなの動きが、のろくなっていく…', anim: 'a6r_warp',
     desc: '時をゆがめて、敵みんなの素早さを下げることがある。',
   },
   m6_ww_haste: {
     name: 'はやまわし', kind: 'monster', mp: 4, target: 'allies',
-    effect: { type: 'buff', stat: 'agi', mult: 1.3 }, cast: '{a}は、まわりの時を、くるくるとはやく回した！', anim: 'a6r_haste',
+    effect: { type: 'buff', stat: 'agi', mult: 1.3 }, cast: '{a}は、周りの時を、くるくるとはやく回した！', anim: 'a6r_haste',
     desc: '時をはやく回して、仲間みんなの素早さを上げる。',
   },
 
@@ -83,12 +83,12 @@ export const ROAD_ABILITIES = {
   m6_cb_foam: {
     name: '星のあわ', kind: 'monster', mp: 5, target: 'enemies',
     effect: { type: 'magic', element: 'water', base: [70, 84], thr: 99 }, cast: '{a}は、星のようにきらめくあわを、ぶくぶくとはいた！', anim: 'a6r_foam',
-    desc: 'つめたい星のあわで、敵みんなにダメージ。',
+    desc: '冷たい星のあわで、敵みんなにダメージ。',
   },
   m6_cb_shell: {
     name: 'こうらをかためる', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.4 }, cast: '{a}は、星座のこうらを、ぎゅっとかためた！', anim: 'a6r_shell',
-    desc: 'こうらをかためて、守りを大きく上げる。',
+    effect: { type: 'buff', stat: 'def', mult: 1.4 }, cast: '{a}は、星座のこうらを、ぎゅっと固めた！', anim: 'a6r_shell',
+    desc: 'こうらを固めて、守りを大きく上げる。',
   },
 
   // ── 時わすれフクロウ ──
@@ -99,31 +99,31 @@ export const ROAD_ABILITIES = {
   },
   m6_no_eye: {
     name: 'ねむりの目', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'status', status: 'sleep', chance: 0.28, turns: [1, 2] }, cast: '{a}の大きな目が、{t}をじっと見つめた…\n時をわすれて、まぶたが重くなる…', anim: 'a6r_eye',
+    effect: { type: 'status', status: 'sleep', chance: 0.28, turns: [1, 2] }, cast: '{a}の大きな目が、{t}をじっと見つめた…\n時を忘れて、まぶたが重くなる…', anim: 'a6r_eye',
     desc: 'じっと見つめて、1人をねむらせることがある。',
   },
   m6_no_song: {
-    name: '時わすれの歌', kind: 'monster', mp: 5, target: 'enemies',
+    name: '時忘れの歌', kind: 'monster', mp: 5, target: 'enemies',
     effect: { type: 'debuff', stat: 'agi', mult: 0.75, chance: 0.5 }, cast: '{a}は、ホウ、ホウ…と、ゆっくり歌いだした…\n時の流れが、のろくなっていく…', anim: 'a6r_song',
     desc: '不思議な歌で、敵みんなの素早さを下げることがある。',
   },
 
   // ── ふたご星の精 ──
   m6_ts_twin: {
-    name: 'ふたつの光', kind: 'monster', mp: 5, target: 'enemy',
+    name: '二つの光', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'magic', element: 'light', base: [76, 88], thr: 99 }, { type: 'magic', element: 'dark', base: [76, 88], thr: 99 }] },
-    cast: '{a}の光の顔と闇の顔が、いっしょに光った！\n{t}に、ふたつの光がとんでいく！', anim: 'a6r_twin',
-    desc: '光と闇のふたつの光で、1人に2回ダメージ。',
+    cast: '{a}の光の顔と闇の顔が、一緒に光った！\n{t}に、二つの光がとんでいく！', anim: 'a6r_twin',
+    desc: '光と闇の二つの光で、1人に2回ダメージ。',
   },
   m6_ts_spark: {
     name: '星のまたたき', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'magic', base: [70, 84], thr: 99 }, cast: '{a}のまわりで、星が、ちかちかとまたたいた！', anim: 'a6r_spark',
+    effect: { type: 'magic', base: [70, 84], thr: 99 }, cast: '{a}の周りで、星が、ちかちかとまたたいた！', anim: 'a6r_spark',
     desc: '星のまたたきで、敵みんなにダメージ。',
   },
   m6_ts_swap: {
-    name: 'いれかわりの光', kind: 'monster', mp: 8, target: 'allies',
-    effect: { type: 'heal', base: [120, 140], thr: 99 }, cast: '{a}の光の顔と闇の顔が、くるりといれかわった！\nやさしい光が、仲間をつつむ…', anim: 'a6r_swap',
-    desc: '光と闇がいれかわって、仲間みんなを回復する。',
+    name: '入れ替わりの光', kind: 'monster', mp: 8, target: 'allies',
+    effect: { type: 'heal', base: [120, 140], thr: 99 }, cast: '{a}の光の顔と闇の顔が、くるりと入れ替わった！\n優しい光が、仲間を包む…', anim: 'a6r_swap',
+    desc: '光と闇が入れ替わって、仲間みんなを回復する。',
   },
 
   // ── 星くずドラゴン ──
@@ -157,7 +157,7 @@ export const ROAD_ABILITIES = {
   m6_se_dust: {
     name: 'ほしくずのはね', kind: 'monster', mp: 8, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [120, 140], thr: 99 }, { type: 'status', status: 'blind', chance: 0.25, turns: [2, 3] }] },
-    cast: '{a}のはねから、食べた星のくずが、きらきらとふりそそいだ！', anim: 'a6r_feather',
+    cast: '{a}のはねから、食べた星のくずが、きらきらと降り注いだ！', anim: 'a6r_feather',
     desc: '星くずのはねで、敵みんなにダメージ。まぼろしを見ることがある。',
   },
   m6_se_cry: {
@@ -179,12 +179,12 @@ export const ROAD_ABILITIES = {
   // 星が ぜんぶ なくなった あと: 夜を まとう（前ぶれ）→ よぞらのはばたき（身を 守ると 半分）
   m6_se_dark_charge: {
     name: '夜をまとう', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm6_se_dark' }, cast: '{a}の翼が、真っ暗な夜の色にそまっていく…！', anim: 'a6r_dark_charge',
+    effect: { type: 'telegraph', next: 'm6_se_dark' }, cast: '{a}の翼が、真っ暗な夜の色に染まっていく…！', anim: 'a6r_dark_charge',
     desc: '次の番に「よぞらのはばたき」。身を守ろう。',
   },
   m6_se_dark: {
     name: 'よぞらのはばたき', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 1.3, ignoreDef: 0.3 }, cast: '{a}のよぞらのはばたき！\n真っ暗な夜の風が、みんなをのみこむ！', anim: 'a6r_dark',
+    effect: { type: 'phys', mult: 1.3, ignoreDef: 0.3 }, cast: '{a}のよぞらのはばたき！\n真っ暗な夜の風が、みんなを飲み込む！', anim: 'a6r_dark',
     desc: '夜の風で、敵みんなにとても大きなダメージ。身を守ると半分になる。',
   },
 
@@ -195,9 +195,9 @@ export const ROAD_ABILITIES = {
     desc: '大きなふりこで、1人に大きなダメージ。',
   },
   m6_pd_hex: {
-    name: 'さかさ時計の魔法', kind: 'monster', mp: 6, target: 'enemy',
-    effect: { type: 'magic', element: 'dark', base: [300, 340], thr: 99 }, cast: '{a}は、さかさまの時計の魔法を、となえた！\n{t}のまわりの時が、くるくるさか回りする！', anim: 'a6r_hex',
-    desc: 'さかさまの時計の魔法で、1人に大きなダメージ。',
+    name: '逆さ時計の魔法', kind: 'monster', mp: 6, target: 'enemy',
+    effect: { type: 'magic', element: 'dark', base: [300, 340], thr: 99 }, cast: '{a}は、逆さまの時計の魔法を、唱えた！\n{t}の周りの時が、くるくるさか回りする！', anim: 'a6r_hex',
+    desc: '逆さまの時計の魔法で、1人に大きなダメージ。',
   },
   m6_pd_tick: {
     name: 'チクタクののろい', kind: 'monster', mp: 8, target: 'enemies',

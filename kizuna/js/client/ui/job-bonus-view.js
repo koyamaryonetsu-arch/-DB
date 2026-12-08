@@ -3,10 +3,10 @@
 //   ・転職の 画面（bonusBox）: のびる 物・「この 職業に なったら」の 合計・次の 職業Lv・マスターしたら どの 職業でも 効く 分
 //   ・メニューの「強さ」（nowBonusBox）: 今 ついて いる ボーナスの 合計 だけを 1つの 一覧で（わけの 言葉は 出さない）
 //   スマホの たてでも 切れない ように 1つずつ 行を 分けて、行の 中は おり返す
-import { el } from './dom.js?v=2c05a166649e';
-import { JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js?v=2c05a166649e';
-import { jobLevelCap, jobTopCap } from '../../shared/data/job-trials.js?v=2c05a166649e';
-import { growthOf, jobBonus, nextGrant, masterBonus, bonusName, fmtBonus, fmtBonusList, capOf, HIDDEN, GROW_STATS, HIDDEN_KEYS } from '../../shared/job-bonus.js?v=2c05a166649e';
+import { el } from './dom.js?v=b4a0d7e779b4';
+import { JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js?v=b4a0d7e779b4';
+import { jobLevelCap, jobTopCap } from '../../shared/data/job-trials.js?v=b4a0d7e779b4';
+import { growthOf, jobBonus, nextGrant, masterBonus, bonusName, fmtBonus, fmtBonusList, capOf, HIDDEN, GROW_STATS, HIDDEN_KEYS } from '../../shared/job-bonus.js?v=b4a0d7e779b4';
 
 const CSS = `
 .jbv { margin: 0.5em 0; padding: 0.35em 0.5em; border: 1px dashed var(--muted, #888); border-radius: 6px; }
@@ -48,7 +48,7 @@ export function bonusBox(c, j, { title = '職業のボーナス', name = (id) =>
   const box = el('div', { class: 'jbv small' });
   box.append(el('div', { class: 'jbv-h', text: title }));
   // のびる 物
-  const tags = el('div', { class: 'jbv-tags' }, el('span', { class: 'muted', text: `${name(j)}でのびる物:` }));
+  const tags = el('div', { class: 'jbv-tags' }, el('span', { class: 'muted', text: `${name(j)}で伸びる物:` }));
   for (const k of growthOf(j)) tags.append(el('span', { class: `jbv-tag${HIDDEN[k] ? ' hid' : ''}`, text: bonusName(k) }));
   box.append(tags);
   // この 職業に なったら の 合計（今の 職業なら 今の 合計と 同じ）
@@ -62,7 +62,7 @@ export function bonusBox(c, j, { title = '職業のボーナス', name = (id) =>
   let after = '';
   if (!ng && jobTopCap(j) > jobLevelCap(c, j)) {
     ng = nextGrant(c, j, jobTopCap(j));
-    after = '（職業の試練をこえたら）';
+    after = '（職業の試練を越えたら）';
   }
   const where = ng && ng.lv > JOB_MAX_LEVEL ? 'どの職業でも' : `${name(j)}の時`;
   const nt = !ng ? '次の職業レベル: これ以上は上がらない'
@@ -77,7 +77,7 @@ export function bonusBox(c, j, { title = '職業のボーナス', name = (id) =>
     const m = fmtBonusList(masterBonus(j, lv));
     if (m) box.append(el('div', { class: 'good', text: `マスターしたので、どの職業でも：${m}` }));
   }
-  box.append(el('div', { class: 'muted', text: '技を覚えない職業レベルアップで、のびる物が+1%（見えない力は少しずつ）。マスターするまでは、その職業の時だけ効く。マスターすると、どの職業でも効く。' }));
+  box.append(el('div', { class: 'muted', text: '技を覚えない職業レベルアップで、伸びる物が+1%（見えない力は少しずつ）。マスターするまでは、その職業の時だけ効く。マスターすると、どの職業でも効く。' }));
   return box;
 }
 

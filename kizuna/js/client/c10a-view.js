@@ -4,9 +4,9 @@
 //   画面の 状態 lavaStage（0〜3。F班の 曲 c10r_run）: 溶岩まで 10だん いじょう → 0・7〜9 → 1・4〜6 → 2・3 いか → 3
 // ・メニューを 開いて いる 間は サーバーに 知らせて 溶岩を 止める（{ t:'menu', action:'c10Hold', on }）
 // ・見はらし台（台本の ['c10Wide', true]）: 画面を 広く 引く（2D は 1マスを 小さく かく）
-import { lavaStageOfGap } from '../shared/maps/c10a-flags.js?v=2c05a166649e';
-import { TS } from './render/tiles.js?v=2c05a166649e';
-import { el } from './ui/dom.js?v=2c05a166649e';
+import { lavaStageOfGap } from '../shared/maps/c10a-flags.js?v=b4a0d7e779b4';
+import { TS } from './render/tiles.js?v=b4a0d7e779b4';
+import { el } from './ui/dom.js?v=b4a0d7e779b4';
 
 // ───── サーバーの snap ─────
 export function noteC10aSnap(field, d) {
@@ -117,7 +117,7 @@ const CSS = `
 .hud-obj { white-space: pre-line; }
 @media (max-width: 600px) { .c10-lava { top: calc(env(safe-area-inset-top, 0px) + 96px); font-size: 15px; } .c10-lava b { font-size: 18px; } }
 `;
-export const lavaHudText10a = (gap) => `ようがんまで、あと${Math.max(0, gap)}だん`;
+export const lavaHudText10a = (gap) => `溶岩まで、あと${Math.max(0, gap)}だん`;
 export class C10aLavaHud {
   constructor(game) {
     this.game = game;
@@ -144,7 +144,7 @@ export class C10aLavaHud {
     if (!run) { if (!this.box.hidden) this.box.hidden = true; return; }
     const gap = lavaGapOf10a(f);
     const near = gap <= 3;
-    const html = `ようがんまで、あと<b>${Math.max(0, gap)}</b>だん`;
+    const html = `溶岩まで、あと<b>${Math.max(0, gap)}</b>だん`;
     if (this.box.innerHTML !== html) this.box.innerHTML = html;
     this.box.classList.toggle('near', near);
     if (this.box.hidden) this.box.hidden = false;

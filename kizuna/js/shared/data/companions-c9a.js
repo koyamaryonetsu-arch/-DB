@@ -55,7 +55,7 @@ export const FRIENDS_C9A = {
     growth: { hp: 1.15, mp: 0.55, str: 1.3, def: 1.35, agi: 0.8, mag: 0.55, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm9n_is_peck'], [9, 'sukara'], [14, 'm9n_is_harden'], [20, 'm9n_is_gaze']],
     gear: { weapons: [], armor: ['heavy'], shield: false, head: 'helm' },
-    note: 'ホシモリの小さな石像。仲間になると、夜になると目をあけて、みんなのねがおを見守っている。',
+    note: 'ホシモリの小さな石像。仲間になると、夜になると目を開けて、みんなのねがおを見守っている。',
   },
 };
 

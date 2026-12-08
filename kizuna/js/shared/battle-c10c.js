@@ -25,16 +25,16 @@
 //   HPが end（3わり）に なると 戦いが 終わる（ひざを つく。たおれない。経験値と 品は もらえる）
 //   自動の 仲間は、人が えらんで いる 時は 味方を 強く する 技を ひかえる（完全オートは ふだん どおり 使って 食べられる）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の c10Pick。魔物の 仲間は 半人ぶん・仲間なしの 2人／3人は bare）
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { DUAL_TECHS } from './data/dual.js?v=2c05a166649e';
-import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=2c05a166649e';
-import { UTSURU } from './data/abilities-c10c.js?v=2c05a166649e';
-import { C10C_B as C10C } from './maps/c10c-flags.js?v=2c05a166649e';
-import { TERU } from './data/abilities-c9b.js?v=2c05a166649e';
-import { SONG } from './data/abilities-c9d.js?v=2c05a166649e';
-import { canUse } from './ai.js?v=2c05a166649e';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=2c05a166649e';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { DUAL_TECHS } from './data/dual.js?v=b4a0d7e779b4';
+import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=b4a0d7e779b4';
+import { UTSURU } from './data/abilities-c10c.js?v=b4a0d7e779b4';
+import { C10C_B as C10C } from './maps/c10c-flags.js?v=b4a0d7e779b4';
+import { TERU } from './data/abilities-c9b.js?v=b4a0d7e779b4';
+import { SONG } from './data/abilities-c9d.js?v=b4a0d7e779b4';
+import { canUse } from './ai.js?v=b4a0d7e779b4';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=b4a0d7e779b4';
 
 export { UTSURU };
 export const BOLT = 'm10k_bolt';
@@ -170,7 +170,7 @@ function setupColonel(b, m, lines) {
   lines.push(
     `${m.name}「ようこそ、空の遺跡へ。むらさきの光の玉は、わが一族が、いただく。」`,
     `${m.name}「この雷の石板の力、とくと見たまえ。」`,
-    cf.move ? '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「うつる」で、ほかの石へにげよう！）' : '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「防御」でそなえよう！）',
+    cf.move ? '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「うつる」で、ほかの石へにげよう！）' : '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「防御」で備えよう！）',
   );
 }
 function setupAlgol(b, m, lines) {
@@ -185,7 +185,7 @@ function setupAlgol(b, m, lines) {
   lines.push(
     `${m.name}「…返さない。これは、ぼくに、いる物だ。」`,
     `${m.name}「きみたちの光も、全部、もらう。」`,
-    cf.eat.heal > 0 || cf.eat.atkUp > 0 ? '（アルゴルは、こちらの光を食べるらしい…！強くなる技を使うと、食べられてしまうかも…）' : '（アルゴルが音をかざしたら、大きな音が来る！「防御」か、スピカの「星のうた」で止めよう）',
+    cf.eat.heal > 0 || cf.eat.atkUp > 0 ? '（アルゴルは、こちらの光を食べるらしい…！強くなる技を使うと、食べられてしまうかも…）' : '（アルゴルが音をかざしたら、大きな音が来る！「防御」か、スピカの「星の歌」で止めよう）',
   );
 }
 
@@ -236,7 +236,7 @@ export function c10cAfter(b, c, ev) {
     k.stun = true;
     if (m.telegraph === BLAST) m.telegraph = null;
     st.stills++;
-    post(ev).push('むらさきの音が、スピカの歌に、こたえた…！', `${m.name}の手の中で、むらさきの音が、しずかになった！（アルゴルは、動けない！）`);
+    post(ev).push('むらさきの音が、スピカの歌に、応えた…！', `${m.name}の手の中で、むらさきの音が、静かになった！（アルゴルは、動けない！）`);
     ev.c10yStop = { id: m.id };
     ev.warn = true;
     ev.upd.push(m);
@@ -308,7 +308,7 @@ function lightUp(b, c, ev, cf) {
   }
   for (const i of picked) S[i].lit = true;
   const names = picked.sort((x, y) => x - y).map(stoneName).join('と');
-  ev.lines.push(`${c.name}の石板が、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, cf.move ? `（次に、${names}へ、雷が落ちる！「うつる」で、光っていない石へにげよう！）` : `（次に、${names}へ、雷が落ちる！そこにいる人は「防御」でそなえよう！）`);
+  ev.lines.push(`${c.name}の石板が、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, cf.move ? `（次に、${names}へ、雷が落ちる！「うつる」で、光っていない石へにげよう！）` : `（次に、${names}へ、雷が落ちる！そこにいる人は「防御」で備えよう！）`);
   // 石を くずす 前ぶれ（光って いない 石。くずれて いる 石が ない 時）
   if (st.crackAim === null && c.c10k.warns % cf.crack.every === 0 && !S.some((s) => s.broken > 0)) {
     const cand = S.map((s, i) => (s.lit ? -1 : i)).filter((i) => i >= 0);
@@ -316,7 +316,7 @@ function lightUp(b, c, ev, cf) {
       const aim = cand[b.rng.int(0, cand.length - 1)];
       st.crackAim = aim;
       S[aim].crack = true;
-      ev.lines.push(`${stoneName(aim)}に、ぴしぴしと、ひびが入った…！（雷のあとで、くずれる！）`);
+      ev.lines.push(`${stoneName(aim)}に、ぴしぴしと、ひびが入った…！（雷の後で、くずれる！）`);
       ev.c10kCrackUp = { stone: aim };
     }
   }
@@ -368,7 +368,7 @@ function algolTurn(b, c, ev, stuck) {
     k.ringLeft = cf.ring.every;
     k.ringReady = true;
     st.rings++;
-    ev.lines.push(`${c.name}が、むらさきの音を、高くかざした…！音が、どんどん大きくなっていく…！`, '（次に、みんなに大きな音が来る！「防御」でそなえよう。スピカの「星のうた」なら、止まるかも…！）');
+    ev.lines.push(`${c.name}が、むらさきの音を、高くかざした…！音が、どんどん大きくなっていく…！`, '（次に、みんなに大きな音が来る！「防御」で備えよう。スピカの「星の歌」なら、止まるかも…！）');
     ev.c10yRingUp = { id: c.id };
     ev.warn = true;
   }
@@ -414,7 +414,7 @@ function move(b, c, ev) {
   st.moves++;
   ev.fx = { type: 'ability', anim: 'c10c_move', actor: c.id, targets: [c.id], side: 'ally' };
   ev.lines.length = 0;
-  ev.lines.push(`${c.name}は、${stoneName(to)}へ、ぴょんととびうつった！`);
+  ev.lines.push(`${c.name}は、${stoneName(to)}へ、ぴょんと飛びうつった！`);
   if (S[to].lit) ev.lines.push(`（でも、${stoneName(to)}も光っている…！）`);
   else if (litStones(b).length) ev.lines.push('（光っていない石だ。雷は当たらない！）');
   if (tightOf(b, c)) ev.lines.push(`${stoneName(to)}が、せまい！（3人以上いると、攻撃が半分になる）`);
@@ -467,7 +467,7 @@ function bolt(b, c, ev) {
       const to = nearStone(b, i);
       if (to === null) continue;
       a.c10stone = to;
-      post(ev).push(`${a.name}は、あわてて、${stoneName(to)}へとびうつった！`);
+      post(ev).push(`${a.name}は、あわてて、${stoneName(to)}へ飛びうつった！`);
     }
     ev.c10kCrack = { stone: i, moved: left.map((a) => a.id) };
   }
@@ -530,7 +530,7 @@ function eat(b, c, ev) {
   k.power = Math.min(cf.eat.atkMax, k.power + cf.eat.atkUp * n);
   c.dmgRate = k.atk0 * k.power;
   (ev.results = ev.results || []).push({ id: c.id, heal });
-  ev.lines.push(`${c.name}は、${who.map((x) => x.name).join('・')}の光を、すうっと、すいこんだ！（よい効果が、${n}こ消えた）`);
+  ev.lines.push(`${c.name}は、${who.map((x) => x.name).join('・')}の光を、すうっと、吸い込んだ！（よい効果が、${n}こ消えた）`);
   if (heal > 0 || cf.eat.atkUp > 0) post(ev).push(`${c.name}のHPが${heal}回復した！${c.name}の力が、強くなった…！`);
   ev.c10yEat = { id: c.id, n, heal };
   ev.warn = true;
@@ -624,7 +624,7 @@ function bossDown(b, c, ev) {
       post(ev).push(
         `${c.name}の石板が、ぷすん…と、光らなくなった。`,
         `${c.name}「…ば、ばかな。この私が、こんな子どもたちに…。」`,
-        `${c.name}は、ぼうしをおさえて、しょんぼりと、すわりこんだ。`,
+        `${c.name}は、ぼうしをおさえて、しょんぼりと、座りこんだ。`,
       );
     }
   } else {
@@ -636,7 +636,7 @@ function bossDown(b, c, ev) {
       post(ev).push(
         `${c.name}は、ふらりとよろけて、ひざをついた…。`,
         `${c.name}「…ここまで、か。」`,
-        `${c.name}の手の中で、むらさきの音が、ちいさくふるえている…。`,
+        `${c.name}の手の中で、むらさきの音が、小さくふるえている…。`,
       );
     }
   }

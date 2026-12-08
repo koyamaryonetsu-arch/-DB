@@ -3,15 +3,15 @@
 //   中ボス（星座のけもの）は 2だん・幕の ボス（いかり船長）は 3だん
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ
 //   ここで mergeBossHints を よぶ（encounters-c11a.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=2c05a166649e';
-import { C11A_BATTLE_B as C11A_BATTLE } from '../maps/c11a-flags.js?v=2c05a166649e';
+import { mergeBossHints } from './boss-hints.js?v=b4a0d7e779b4';
+import { C11A_BATTLE_B as C11A_BATTLE } from '../maps/c11a-flags.js?v=b4a0d7e779b4';
 
 export const C11A_HINT_WHO = 'ノクト';
 export const C11A_BOSS_HINTS = {
   // 第110回 M班: しくみを へらした 形に 合わせた（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）
   [C11A_BATTLE.beast]: [
-    '3つの星は、ちがうわざを使うぞ。むねの星は、仲間の星をなおす。',
-    'あたまがうなったら、ねらわれた人は「防御」だ。回復も、わすれるな。',
+    '3つの星は、ちがうわざを使うぞ。胸の星は、仲間の星をなおす。',
+    '頭がうなったら、ねらわれた人は「防御」だ。回復も、忘れるな。',
   ],
   [C11A_BATTLE.pirate]: [
     'あの時計は、船長に投げ返せるぞ。持っていても、少しかまれるだけだ。',

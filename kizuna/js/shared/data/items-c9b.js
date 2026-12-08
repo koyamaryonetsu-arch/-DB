@@ -40,16 +40,16 @@ const SHOP = {
   c9bs_spear: { ...W('spear', 0, SK.mid), name: '星くずの鉄のやり', price: 39800, desc: '流れ星の鉄の、長いやり。' },
   c9bs_axe: { ...W('axe', 0, SK.mid), name: '星くずの鉄のオノ', price: 40400, desc: '流れ星の鉄の、大きなオノ。' },
   c9bs_staff: { ...W('staff', 0, SK.lo), name: '星くずのつえ', price: 36000, bonus: { mag: 12, heal: 10 }, desc: '先に、小さな流れ星のかけらがついたつえ。魔力と回復の力が少し上がる。' },
-  c9bs_mail: { ...A('heavy', 0, SK.hi), name: '星くずの鉄のよろい', bonus: { agi: -2 }, price: 43600, desc: '流れ星の鉄の板をつないだ、じょうぶなよろい。' },
+  c9bs_mail: { ...A('heavy', 0, SK.hi), name: '星くずの鉄のよろい', bonus: { agi: -2 }, price: 43600, desc: '流れ星の鉄の板をつないだ、丈夫なよろい。' },
   c9bs_robe: { ...A('robe', 0, SK.mid), name: '星くずのローブ', bonus: { mag: 9 }, price: 38200, desc: '星くずをおりこんだ、ローブ。魔力が少し上がる。' },
-  c9bs_shield: { ...S(0, SK.mid), name: '星くずの鉄のたて', price: 35400, desc: '流れ星の鉄の、まるいたて。' },
+  c9bs_shield: { ...S(0, SK.mid), name: '星くずの鉄のたて', price: 35400, desc: '流れ星の鉄の、丸いたて。' },
   c9bs_helm: { ...H(true, 0, SK.lo), name: '星くずの鉄のかぶと', price: 33800, desc: '流れ星の鉄の、かたいかぶと。' },
 };
 
 const TK = { src: 'c9b' };
 const TREASURE = {
   // 大地の下（すいしょうの 野原）
-  c9bt_crystal_spear: { ...W('spear', 4, K.u2), ...TK, name: 'すいしょうのやり', bonus: { str: 18, agi: 12 }, resist: { ice: 0.85 }, desc: '大地の下の水晶をけずって作った、すきとおったやり。力と素早さが上がる。氷に少し強い。' },
+  c9bt_crystal_spear: { ...W('spear', 4, K.u2), ...TK, name: 'すいしょうのやり', bonus: { str: 18, agi: 12 }, resist: { ice: 0.85 }, desc: '大地の下の水晶をけずって作った、透き通ったやり。力と素早さが上がる。氷に少し強い。' },
   // 大地の下（光る こけの 原）
   c9bt_moss_hat: { ...H(false, 4, K.u4), ...TK, name: 'ヒカリゴケのぼうし', bonus: { hp: 48, mag: 14, heal: 12 }, resist: { dark: 0.8 }, desc: '光るこけを、ふんわりあんだぼうし。魔力と回復の力が上がる。闇に強い。' },
   // 大王の やしき（食料庫）
@@ -64,7 +64,7 @@ const BOSS = {
   // デデドン大王: 1人 1つの アクセサリー（第3部 第1章 第2幕の お守り）と、大王の木づち（今までで いちばん 強い こんぼう）
   c9bb_king_bib: {
     ...C(3), ...PB, boss: 'c9b_dededon', unique: true, name: '大王のナプキン', bonus: { hp: 128, str: 35, def: 33, mag: 35, agi: 30, heal: 26 }, resist: { fire: 0.7, dark: 0.85 },
-    desc: '大王が、ごちそうの時に首にまいていた大きなナプキン。だれでも装備でき、すべての力が大きく上がる。炎に強い。',
+    desc: '大王が、ごちそうの時に首にまいていた大きなナプキン。だれでも装備でき、全ての力が大きく上がる。炎に強い。',
   },
   c9bb_king_mallet: {
     ...W('bat', 5, 2.04), ...PB, boss: 'c9b_dededon', name: '大王の木づち', bonus: { str: 24, def: 12 }, crit: 0.03, resist: { fire: 0.85 },
@@ -77,7 +77,7 @@ export const UNDER_RAFT = 'under_raft';
 const KEY = {
   [UNDER_RAFT]: {
     name: 'いかだ', type: 'key',
-    desc: 'ヒカリゴケの里の村長にもらった、じょうぶないかだ。大地の下の川を、下っていける。',
+    desc: 'ヒカリゴケの里の村長にもらった、丈夫ないかだ。大地の下の川を、下っていける。',
   },
 };
 

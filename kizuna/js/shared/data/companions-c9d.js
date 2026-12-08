@@ -20,14 +20,14 @@ export const FRIENDS_C9D = {
     growth: { hp: 1.1, mp: 0.6, str: 1.25, def: 1.1, agi: 1.1, mag: 0.6, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm9d_sp_bite'], [9, 'baikiruto'], [14, 'm9d_sp_web'], [20, 'm9d_sp_swing']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '谷わたりグモ。仲間になると、高い木の上まで、糸のはしごをかけてくれる。',
+    note: '谷渡りグモ。仲間になると、高い木の上まで、糸のはしごをかけてくれる。',
   },
   c9d_moth: {
     rate: 1 / 10, mix: ['demon'], names: ['ホシガ', 'リンプン', 'キララ', 'ヨアカリ'],
     growth: { hp: 1.0, mp: 1.05, str: 0.9, def: 0.9, agi: 1.15, mag: 1.15, heal: 0.8 },
     learn: [[1, 'm_bite'], [4, 'm9d_mt_wing'], [9, 'hoimi'], [14, 'm9d_mt_dust'], [20, 'm9d_mt_light']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: '星明かりのガ。仲間になると、夜のたき火のまわりを、くるくるまってくれる。',
+    note: '星明かりのガ。仲間になると、夜のたき火の周りを、くるくるまってくれる。',
   },
   c9d_goat: {
     rate: 1 / 24, mix: ['slime'], names: ['カラン', 'ヤギベル', 'ツリバシ', 'ピョンタ'],
@@ -41,7 +41,7 @@ export const FRIENDS_C9D = {
     growth: { hp: 1.0, mp: 0.7, str: 1.2, def: 0.95, agi: 1.4, mag: 0.85, heal: 0.4 },
     learn: [[1, 'm_bite'], [4, 'm9d_kg_claw'], [9, 'baikiruto'], [14, 'm9d_kg_shadow'], [20, 'm9d_kg_eyes']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'かげぼうしネコ。仲間になると、暗い所で、光る目で道をてらしてくれる。',
+    note: 'かげぼうしネコ。仲間になると、暗い所で、光る目で道を照らしてくれる。',
   },
 };
 

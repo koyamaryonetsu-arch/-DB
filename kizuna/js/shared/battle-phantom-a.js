@@ -12,9 +12,9 @@
 //   autoBoost { acts }      … 天才しせつ管理者AIの 自動最適化を 強くする（c.autoBoost。自分の 行動 acts 回）
 // 行動の はじめ（battle-ch5.js の towerTurnStart から よぶ）
 //   天才しせつ管理者AI（jobs の passive.autoOpt）… 自分の 番の たびに、仲間全員の 力を 1つ じゅんばんに 上げる（自動最適化）
-import { JOBS } from './data/jobs.js?v=2c05a166649e';
-import { stackBuff } from './battle.js?v=2c05a166649e';
-import { BUFF_ACTS } from './buff-acts.js?v=2c05a166649e';
+import { JOBS } from './data/jobs.js?v=b4a0d7e779b4';
+import { stackBuff } from './battle.js?v=b4a0d7e779b4';
+import { BUFF_ACTS } from './buff-acts.js?v=b4a0d7e779b4';
 
 export const KI_MAX = 3;
 export const CLONE_MAX = 6;
@@ -34,7 +34,7 @@ export function phantomAPhys(b, c, a, cmd, ev, powMult, targets) {
     const n = fallenAllies(b, c);
     if (n) {
       eff.mult = (eff.mult || 1) * (1 + will * n);
-      ev.lines.push(`たおれた仲間${n}人の火の意志が、${c.name}にやどる！`);
+      ev.lines.push(`倒れた仲間${n}人の火の意志が、${c.name}に宿る！`);
     }
     ev.will = n;
   }
@@ -56,7 +56,7 @@ export function phantomAPhys(b, c, a, cmd, ev, powMult, targets) {
     if (make && (c.clones?.n || 0) < make) makeClones(c, make, 1, ev);
     const n = c.clones?.n || 0;
     eff.hits = (eff.hits || 1) + dance * n;
-    if (n) ev.lines.push(`影分身${n}人も、いっしょにまう！`);
+    if (n) ev.lines.push(`影分身${n}人も、一緒にまう！`);
     ev.clones = n;
     if (c.clones) {
       c.clones.left--;
@@ -73,7 +73,7 @@ export function phantomAPhys(b, c, a, cmd, ev, powMult, targets) {
 function makeClones(c, n, uses, ev) {
   const k = Math.max(1, Math.min(CLONE_MAX, n));
   c.clones = { n: Math.max(k, c.clones?.n || 0), left: Math.max(uses, c.clones?.left || 0) };
-  ev.lines.push(`${c.name}の影分身が、${c.clones.n}人あらわれた！`);
+  ev.lines.push(`${c.name}の影分身が、${c.clones.n}人現れた！`);
   ev.upd.push(c);
 }
 

@@ -23,20 +23,20 @@
 // ■ オート（ai.js の decideAlly から r83aPlan）: 前ぶれ → 先読みの策・守りの旗／作戦が ない → 作戦（ボスは 守り・ふつうは 攻め）／
 //   敵が 強化 → 太極図（2体 いじょう・仲間も 弱って いる）か 強化ふうじ／ボスで ほう神計画・軍師の号令
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=2c05a166649e';
-import { BUFF_ACTS } from './buff-acts.js?v=2c05a166649e';
+import { JOBS } from './data/jobs.js?v=b4a0d7e779b4';
+import { BUFF_ACTS } from './buff-acts.js?v=b4a0d7e779b4';
 // 第86回 B班: 4つ目の 作戦「大魔法の時間」（となえて いる 仲間〈battle-r85a.js〉を 守り、となえて うつ 呪文を 強く する）
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { chanting } from './battle-r85a.js?v=2c05a166649e';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { chanting } from './battle-r85a.js?v=b4a0d7e779b4';
 
 export const R83A_LINE = ['fishing_doshi', 'sennin_doshi', 'taikobo', 'hoshin_gunshi'];
 // 作戦の 表（ならびは 作戦を立てる メニューの じゅん）
 export const SAKUSEN = {
-  seme: { name: '攻めの作戦', mark: '攻め', sign: '+', desc: '仲間全員のあたえるダメージが上がる', color: '#ff8a5a' },
+  seme: { name: '攻めの作戦', mark: '攻め', sign: '+', desc: '仲間全員の与えるダメージが上がる', color: '#ff8a5a' },
   mamori: { name: '守りの作戦', mark: '守り', sign: '-', desc: '仲間全員の受けるダメージが下がる', color: '#6ab8ff' },
   sokkou: { name: '速攻の作戦', mark: '速攻', sign: '+', desc: '仲間全員の番が早く来る', color: '#8ae8a0' },
   // 第86回 B班: 混とんの大軍師だけの 4つ目（jobs-r86b.js の sakusenSet。SAKUSEN_ORDER には 入れない）
-  mahou: { name: '大魔法の時間', mark: '大魔法', sign: '', desc: 'となえている仲間の受けるダメージが下がり、となえてうつ呪文が強くなる', color: '#c08aff' },
+  mahou: { name: '大魔法の時間', mark: '大魔法', sign: '', desc: '唱えている仲間の受けるダメージが下がり、唱えてうつ呪文が強くなる', color: '#c08aff' },
 };
 export const SAKUSEN_ORDER = ['seme', 'mamori', 'sokkou'];
 // 段ごとの 効き目（[基本職, 上級職, 超級職, 伝説]）・ほかの 職業に 転職した あと
@@ -174,7 +174,7 @@ export function r83aEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
       b.r83aPlan = { side: c.side, by: c.id, kind, pct, boost: 0, boostBy: null };
       if (ev.fx) ev.fx.plan = kind;
       const S = SAKUSEN[kind];
-      ev.lines.push(before && before.side === c.side ? `作戦をかえた！${S.name}だ！` : `${S.name}だ！`, `${S.desc}（${Math.round(pct * 100)}%）`);
+      ev.lines.push(before && before.side === c.side ? `作戦を変えた！${S.name}だ！` : `${S.name}だ！`, `${S.desc}（${Math.round(pct * 100)}%）`);
       syncPlan(b, ev);
       ev.upd.push(c);
       return true;
@@ -187,7 +187,7 @@ export function r83aEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
       return true;
     }
     case 'r83aTaikyoku': {
-      ev.lines.push('白と黒の光が、戦いの場を、すべて元にもどしていく…！');
+      ev.lines.push('白と黒の光が、戦いの場を、全て元にもどしていく…！');
       for (const t of targets) {
         if (!t.alive || t.side === c.side) continue;
         seal(b, c, t, eff.turns || 3, ev);
@@ -260,7 +260,7 @@ export function r83aEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
     case 'r83aTreasure': {
       const foe = b.sideOf(c, false).find((x) => x.species && !x.clone);
       const g = foe && c.side === 'ally' && b.hooks?.gainGold ? b.hooks.gainGold(c, foe.species, eff.mult || 2) : 0;
-      ev.lines.push(g > 0 ? `${g}ゴールドを手に入れた！` : 'しかし、宝箱はからっぽだった…。');
+      ev.lines.push(g > 0 ? `${g}ゴールドを手に入れた！` : 'しかし、宝箱は空っぽだった…。');
       return true;
     }
     default: return false;
@@ -297,7 +297,7 @@ export function r83aTurnStart(b, c, ev) {
   if (p) {
     if (!activePlan(b)) {
       const by = b.get(p.by);
-      ev.lines.push(`${by?.name || '軍師'}がたおれて、${SAKUSEN[p.kind]?.name || '作戦'}がとぎれた…`);
+      ev.lines.push(`${by?.name || '軍師'}が倒れて、${SAKUSEN[p.kind]?.name || '作戦'}がとぎれた…`);
       delete b.r83aPlan;
     } else if (p.boost > 0 && p.boostBy === c.id) {
       p.boost--;

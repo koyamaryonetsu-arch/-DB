@@ -20,12 +20,12 @@ export const R41B_ABILITIES = {
   sq_tsubute: {
     name: '雪の花のつぶて', kana: 'ゆきのはなのつぶて', kind: 'skill', job: 'snow_queen', mp: 7, target: 'enemy',
     effect: { type: 'magic', element: 'ice', base: [70, 86], thr: 55 },
-    desc: '手のひらから、雪の花のようなけっしょうをはなつ。敵1体に氷のダメージ。', cast: '{a}の手のひらから、雪の花が舞い上がった！', anim: 'r41b_snow_shot',
+    desc: '手のひらから、雪の花のようなけっしょうを放つ。敵1体に氷のダメージ。', cast: '{a}の手のひらから、雪の花が舞い上がった！', anim: 'r41b_snow_shot',
   },
   sq_kabe: {
     name: '氷のかべ', kana: 'こおりのかべ', kind: 'skill', job: 'snow_queen', mp: 9, target: 'allies', role: 'sup',
     effect: { type: 'buff', stat: 'def', mult: 1.35, dur: 40 },
-    desc: '地面から、すきとおった氷のかべを突き上げる。仲間全員の守備力が上がる。', cast: '{a}が地面にふれると、氷のかべがそびえ立った！', anim: 'r41b_ice_wall',
+    desc: '地面から、透き通った氷のかべを突き上げる。仲間全員の守備力が上がる。', cast: '{a}が地面にふれると、氷のかべがそびえ立った！', anim: 'r41b_ice_wall',
   },
   sq_yukidaruma: {
     name: 'ゆかいな雪だるま', kana: 'ゆかいなゆきだるま', kind: 'skill', job: 'snow_queen', mp: 10, target: 'allies', role: 'heal',
@@ -41,12 +41,12 @@ export const R41B_ABILITIES = {
         { type: 'atbSet', sub: 35, chance: 0.35, msg: '{t}は、雪の大男にすくみ上がった！', failMsg: '{t}は、ふみとどまった！' },
       ],
     },
-    desc: '氷の城を守る、大きな雪の大男を呼び出す。敵全体に氷のダメージ。こわくて止まる敵もいる。', cast: '{a}の後ろから、大きな雪の大男があらわれた！', anim: 'r41b_snow_giant',
+    desc: '氷の城を守る、大きな雪の大男を呼び出す。敵全体に氷のダメージ。こわくて止まる敵もいる。', cast: '{a}の後ろから、大きな雪の大男が現れた！', anim: 'r41b_snow_giant',
   },
   sq_uta: {
     name: 'ありのままの歌', kana: 'ありのままのうた', kind: 'skill', job: 'snow_queen', mp: 16, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['mag', 'agi'], mult: 1.25, dur: 40 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'かくしていた力を、もうかくさない。心をこめた歌が、みんなの心をときはなつ。仲間全員の魔力と素早さが上がり、悪いじょうたいも治る。', cast: '{a}は、心をこめて歌い始めた…', anim: 'r41b_song',
+    desc: '隠していた力を、もうかくさない。心をこめた歌が、みんなの心を解き放つ。仲間全員の魔力と素早さが上がり、悪いじょうたいも治る。', cast: '{a}は、心をこめて歌い始めた…', anim: 'r41b_song',
   },
   snow_queen_sig: {
     name: '氷の城の大吹雪', kana: 'こおりのしろのおおふぶき', kind: 'skill', job: 'snow_queen', mp: 32, target: 'enemies',
@@ -57,24 +57,24 @@ export const R41B_ABILITIES = {
         { type: 'status', status: 'paralyze', chance: 0.2, turns: [1, 2] },
       ],
     },
-    desc: '山の上に、大きな氷の城をきずき上げ、城から大ふぶきをまき起こす。敵全体に氷の大ダメージ。こおりついて動けなくなる敵もいる。', cast: '{a}「もう、かくさない！」氷の城が、空へのびていく…！', anim: 'snow_queen_sig',
+    desc: '山の上に、大きな氷の城をきずき上げ、城から大吹雪をまき起こす。敵全体に氷の大ダメージ。凍りついて動けなくなる敵もいる。', cast: '{a}「もう、隠さない！」氷の城が、空へ伸びていく…！', anim: 'snow_queen_sig',
   },
 
   // ───────────── 第5のせいれい（伝説の職業。雪の女王＋ほかの 超級職 1つ） ─────────────
   fs_kaze: {
     name: '風の精霊のつむじ風', kana: 'かぜのせいれいのつむじかぜ', kind: 'skill', job: 'fifth_spirit', mp: 16, target: 'enemies',
     effect: { type: 'magic', element: 'wind', base: [105, 125], thr: 70 },
-    desc: 'いたずら好きの風の精霊が、大きなつむじ風になって走りまわる。敵全体に風のダメージ。', cast: '{a}のまわりで、風の精霊がくるくるおどった！', anim: 'wind2',
+    desc: 'いたずら好きの風の精霊が、大きなつむじ風になって走りまわる。敵全体に風のダメージ。', cast: '{a}の周りで、風の精霊がくるくるおどった！', anim: 'wind2',
   },
   fs_hi: {
     name: '火の精霊の炎', kana: 'ひのせいれいのほのお', kind: 'skill', job: 'fifth_spirit', mp: 12, target: 'enemy',
     effect: { type: 'magic', element: 'fire', base: [130, 155], thr: 70 },
-    desc: '小さなトカゲのすがたの火の精霊が、青いほのおをふく。敵1体に炎の大ダメージ。', cast: '{a}の手の上で、小さな火の精霊が目をさました！', anim: 'fire2',
+    desc: '小さなトカゲの姿の火の精霊が、青いほのおをふく。敵1体に炎の大ダメージ。', cast: '{a}の手の上で、小さな火の精霊が目をさました！', anim: 'fire2',
   },
   fs_mizu: {
     name: '水の精霊のいやし', kana: 'みずのせいれいのいやし', kind: 'skill', job: 'fifth_spirit', mp: 24, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [140, 170], thr: 70 }, { type: 'regen', base: [18, 24], thr: 30, dur: 24 }] },
-    desc: '水でできた馬の精霊が、しぶきを上げてかけぬける。仲間全員のHPを大きく回復して、そのあとも少しずつ回復する。', cast: '{a}のよびかけに、水の馬がこたえた！', anim: 'r41b_water_heal',
+    desc: '水でできた馬の精霊が、しぶきを上げてかけぬける。仲間全員のHPを大きく回復して、そのあとも少しずつ回復する。', cast: '{a}の呼びかけに、水の馬が応えた！', anim: 'r41b_water_heal',
   },
   fs_daichi: {
     name: '大地の精霊のあしぶみ', kana: 'だいちのせいれいのあしぶみ', kind: 'skill', job: 'fifth_spirit', mp: 22, target: 'enemies',
@@ -90,7 +90,7 @@ export const R41B_ABILITIES = {
   fs_kokoro: {
     name: '4つの精霊の心', kana: 'よっつのせいれいのこころ', kind: 'skill', job: 'fifth_spirit', mp: 20, target: 'allies', role: 'sup',
     effect: { type: 'buff', stats: ['atk', 'mag'], mult: 1.3, dur: 40 },
-    desc: '風・火・水・大地の精霊が、仲間のまわりを回って力をかす。仲間全員の攻撃力と魔力が上がる。', cast: '4つの精霊が、{a}のまわりに集まった！', anim: 'r41b_spirit_bless',
+    desc: '風・火・水・大地の精霊が、仲間の周りを回って力をかす。仲間全員の攻撃力と魔力が上がる。', cast: '4つの精霊が、{a}の周りに集まった！', anim: 'r41b_spirit_bless',
   },
   fifth_spirit_sig: {
     name: '精霊をつなぐ光', kana: 'せいれいをつなぐひかり', kind: 'skill', job: 'fifth_spirit', mp: 42, target: 'enemies', spellLike: true,

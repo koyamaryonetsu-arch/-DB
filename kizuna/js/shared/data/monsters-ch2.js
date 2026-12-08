@@ -7,13 +7,13 @@ export const MONSTERS_CH2 = {
     name: 'マリンぷるりん', lv: 11, hp: 62, mp: 24, str: 34, def: 26, agi: 18, mag: 26, exp: 34, gold: 22,
     race: 'slime', size: 's', resist: { ice: 0.5, bolt: 1.4 }, drops: { common: ['herb', 5], rare: ['seed_def', 288] },
     actions: [{ w: 4, id: 'attack' }, { w: 2, id: 'm_splash' }, { w: 1, id: 'hoimi', cond: 'allyHurt' }],
-    desc: '海でくらす、すきとおったぷるりん。水てっぽうをとばしてくる。',
+    desc: '海で暮らす、透き通ったぷるりん。水てっぽうを飛ばしてくる。',
   },
   wild_gull: {
     name: 'あばれカモメ', lv: 12, hp: 55, str: 39, def: 18, agi: 34, exp: 36, gold: 20,
     race: 'beast', size: 's', flying: true, resist: { wind: 0.6, bolt: 1.3 }, drops: { common: ['return_wing', 16], rare: ['seed_agi', 288] },
     actions: [{ w: 4, id: 'attack' }, { w: 3, id: 'm_dive' }, { w: 1, id: 'm_gust' }],
-    desc: '船の上をとびまわる、らんぼうなカモメ。空から急降下してくる。',
+    desc: '船の上を飛びまわる、らんぼうなカモメ。空から急降下してくる。',
   },
   shell_knight: {
     name: 'シェルナイト', lv: 13, hp: 74, str: 43, def: 48, agi: 11, exp: 42, gold: 30,
@@ -32,13 +32,13 @@ export const MONSTERS_CH2 = {
     name: '風こぞう', lv: 12, hp: 52, mp: 40, str: 28, def: 20, agi: 36, mag: 34, exp: 38, gold: 26,
     race: 'spirit', size: 's', resist: { wind: 0.3, fire: 1.2 }, drops: { common: ['magic_water', 24], rare: ['sea_fan', 64] },
     actions: [{ w: 3, id: 'bagi' }, { w: 2, id: 'attack' }, { w: 1, id: 'm_dance' }],
-    desc: 'いたずら好きな風のこぞう。つむじ風をおこしてよろこぶ。',
+    desc: 'いたずら好きな風のこぞう。つむじ風を起こしてよろこぶ。',
   },
   coconut: {
     name: 'ココナッツン', lv: 12, hp: 70, str: 40, def: 27, agi: 14, exp: 36, gold: 22,
     race: 'plant', size: 'm', resist: { fire: 1.4, wind: 0.8 }, drops: { common: ['herb', 4], rare: ['seed_str', 288] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_coconut' }, { w: 1, id: 'm_sleep_powder' }],
-    desc: 'ヤシの木に化けた魔物。頭の実をなげつけてくる。',
+    desc: 'ヤシの木に化けた魔物。頭の実を投げつけてくる。',
   },
   ghost_pirate: {
     name: '幽霊海賊', lv: 14, hp: 76, mp: 20, str: 45, def: 24, agi: 25, mag: 20, exp: 48, gold: 60,
@@ -57,7 +57,7 @@ export const MONSTERS_CH2 = {
     name: 'ストームバード', lv: 16, hp: 91, str: 50, def: 27, agi: 43, exp: 62, gold: 36,
     race: 'beast', size: 'm', flying: true, resist: { wind: 0.3, bolt: 0.8, ice: 1.3 }, drops: { common: ['herb', 6], rare: ['gale_boomerang', 64] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_dive' }, { w: 2, id: 'm_storm_wing' }],
-    desc: '嵐の中を平気でとぶ大きな鳥。翼で風のやいばをおこす。',
+    desc: '嵐の中を平気で飛ぶ大きな鳥。翼で風のやいばを起こす。',
   },
   // ── 海鳴りの洞窟 ──
   coral_golem: {
@@ -84,10 +84,10 @@ export const MONSTERS_CH2 = {
       { w: 1, id: 'm_whirl_charge', cond: 'notRecent:m_whirl_charge' },
     ],
     phases: [
-      { hpBelow: 0.5, msg: ['大王イカはすみを大量にはいた！', 'あたりが真っ暗になっていく…'], addActions: [{ w: 2, id: 'm_ink' }] },
+      { hpBelow: 0.5, msg: ['大王イカはすみを大量にはいた！', '辺りが真っ暗になっていく…'], addActions: [{ w: 2, id: 'm_ink' }] },
       { hpBelow: 0.25, msg: ['大王イカはいかりくるっている！', '攻撃力が上がった！'], buff: { atk: 1.25 }, addActions: [{ w: 2, id: 'm_whirl_charge', cond: 'notRecent:m_whirl_charge' }] },
     ],
-    desc: '海鳴りの洞窟の主。嵐の将軍にあやつられ、灯台の光の玉をうばった。',
+    desc: '海鳴りの洞窟の主。嵐の将軍に操られ、灯台の光の玉をうばった。',
   },
   storm_general: {
     name: '嵐の将軍ストルム', lv: 20, hp: 3520, str: 65, def: 38, agi: 28, mag: 50, exp: 3600, gold: 1500,
@@ -101,6 +101,6 @@ export const MONSTERS_CH2 = {
       { hpBelow: 0.6, msg: ['ストルム「出よ、嵐の兵たちよ！」'], summon: ['storm_soldier', 'storm_soldier'] },
       { hpBelow: 0.3, msg: ['嵐のよろいがくだけた！', 'ストルム「まだだ…嵐はここからだ！」'], debuff: { def: 0.75 }, buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_tornado_charge', cond: 'notRecent:m_tornado_charge' }] },
     ],
-    desc: '四ツ影の1人。嵐をあやつり、風の守り星の力で海をとざしていた。',
+    desc: '四ツ影の1人。嵐を操り、風の守り星の力で海を閉ざしていた。',
   },
 };

@@ -7,12 +7,12 @@
 //              → うけると その場で 受付の まど（カウンター）が 開いて 4ひきを 選ぶ → 相手を 待つ → 戦い
 //   戦いの 画面は ふだんと おなじ（相手の 画面は サーバーが 敵と みかたを 入れかえて 送る。自分の 魔物が 下に 出る）
 //   サーバーからの 知らせ { t:'monLive', id, role, state:'ask'|'pick'|'go'|'battle'|'end', opp, even, meReady, oppReady, left, text } は game.js → onMonLive
-import { el, ListMenu, toast, CONFIRM_Z } from './dom.js?v=2c05a166649e';
-import { Counter } from './counter.js?v=2c05a166649e';
-import { request } from './shop.js?v=2c05a166649e';
-import { faceURL } from '../field.js?v=2c05a166649e';
-import { boardIconURL } from '../render/boards.js?v=2c05a166649e';
-import { MONARENA_EXTRA, monArenaPickTeam, monArenaTeamCards, monArenaCss } from './monarena.js?v=2c05a166649e';
+import { el, ListMenu, toast, CONFIRM_Z } from './dom.js?v=b4a0d7e779b4';
+import { Counter } from './counter.js?v=b4a0d7e779b4';
+import { request } from './shop.js?v=b4a0d7e779b4';
+import { faceURL } from '../field.js?v=b4a0d7e779b4';
+import { boardIconURL } from '../render/boards.js?v=b4a0d7e779b4';
+import { MONARENA_EXTRA, monArenaPickTeam, monArenaTeamCards, monArenaCss } from './monarena.js?v=b4a0d7e779b4';
 
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const evenText = (even) => (even ? 'レベルをそろえる' : 'そのままの強さ');
@@ -202,15 +202,15 @@ async function waitAnswer(ctx, id, name) {
     const ms = c?.left ? Math.max(0, c.left - (Date.now() - live.at)) : 0;
     left.textContent = ms ? `あと${Math.ceil(ms / 1000)}びょう` : '';
   };
-  ct.info(el('div', { class: 'ct-item' }, el('div', { class: 'mona-h', text: `${name}のへんじを待っている…` }), el('div', { class: 'bank-row' }, el('span', { text: 'のこり' }), left),
-    el('div', { class: 'mona-note small', text: `${name}の画面に、申し込みのまどが出ているよ。\n「受ける」を選んでもらってね。` })));
+  ct.info(el('div', { class: 'ct-item' }, el('div', { class: 'mona-h', text: `${name}の返事を待っている…` }), el('div', { class: 'bank-row' }, el('span', { text: 'のこり' }), left),
+    el('div', { class: 'mona-note small', text: `${name}の画面に、申し込みの窓が出ているよ。\n「受ける」を選んでもらってね。` })));
   tick();
   const iv = setInterval(tick, 500);
   try {
     let first = true;
     for (;;) {
       const it = await guarded(ct, id, async () => {
-        if (first) await ct.say(`${name}に申し込んだよ！\nへんじを待っているね…`);
+        if (first) await ct.say(`${name}に申し込んだよ！\n返事を待っているね…`);
         first = false;
         return ct.pick([{ value: 'stop', label: '申し込みをやめる' }], { back: null });
       });
@@ -264,12 +264,12 @@ async function liveRun(ctx) {
       const people = r.people || [];
       if (!people.length) {
         ct.info(el('div', { class: 'ct-item' }, el('div', { class: 'mona-note small', text: HINT })));
-        const a = await ct.ask('今、闘技場には、ほかの家族がいないみたい。\n家族にも闘技場に来てもらってから、申し込んでね。', ['もう一度さがす', 'もどる']);
+        const a = await ct.ask('今、闘技場には、ほかの家族がいないみたい。\n家族にも闘技場に来てもらってから、申し込んでね。', ['もう一度探す', 'もどる']);
         if (a === 0) continue;
         return null;
       }
       const items = people.map((p, i) => ({ value: i, label: p.name, face: face(p), right: p.can ? `Lv${p.level}` : p.why, rightCls: p.can ? '' : 'locked', disabled: !p.can }));
-      items.push({ value: 'again', label: 'もう一度さがす' });
+      items.push({ value: 'again', label: 'もう一度探す' });
       start = Math.min(start, people.length - 1);
       if (!people[start]?.can) start = Math.max(0, people.findIndex((p) => p.can));
       ct.info(personInfo(people[start], r.rec));

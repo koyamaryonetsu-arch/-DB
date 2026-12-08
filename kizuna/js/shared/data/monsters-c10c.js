@@ -37,7 +37,7 @@ export const MONSTERS_C10C = {
     race: 'beast', size: 'm', flying: true, hit: 'bite', region: 6,
     resist: { wind: 1.35, bolt: 1.15, ice: 0.7, fire: 1.0, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.2, confuse: 0.6 }, drops: { common: ['moonherb', 10], rare: ['c7i_snow_robe', 80] },
     actions: [{ w: 3, id: 'm10c_sh_tackle' }, { w: 1, id: 'm10c_sh_mist', cond: 'notRecent:m10c_sh_mist' }, { w: 2, id: 'attack' }],
-    desc: 'むらさきの光をあびて、毛がうすむらさきになった雲ひつじ。ねむり雲をはく。風がよく効く。',
+    desc: 'むらさきの光を浴びて、毛がうすむらさきになった雲ひつじ。ねむり雲をはく。風がよく効く。',
   },
   // よぞらエイ: 第5章の 空とびエイの 色ちがい（夜空の こい 青に 星の もよう）
   c10c_ray: {
@@ -45,7 +45,7 @@ export const MONSTERS_C10C = {
     race: 'beast', size: 'm', flying: true, hit: 'slash', region: 6,
     resist: { bolt: 0.5, ice: 1.3, wind: 0.8, fire: 1.0, light: 1.0, dark: 1.0, poison: 0.6, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['c7i_snow_boomerang', 80] },
     actions: [{ w: 3, id: 'm10c_ry_glide' }, { w: 2, id: 'm10c_ry_sting', cond: 'notRecent:m10c_ry_sting' }, { w: 1, id: 'attack' }],
-    desc: '夜空の色の、大きなエイ。うかぶ小島のあいだを、すいすいおよぐ。氷がよく効く。',
+    desc: '夜空の色の、大きなエイ。うかぶ小島の間を、すいすいおよぐ。氷がよく効く。',
   },
   // ゴロゴロぐも: 第5章の かみなりぐもの 色ちがい（むらさきの 雷雲）
   c10c_puff: {
@@ -53,7 +53,7 @@ export const MONSTERS_C10C = {
     race: 'spirit', size: 's', flying: true, region: 6,
     resist: { bolt: 0, wind: 1.4, ice: 1.1, fire: 0.8, light: 1.0, dark: 1.0, poison: 0, sleep: 0.4, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['c7i_snow_staff', 80] },
     actions: [{ w: 3, id: 'm10c_pf_bolt' }, { w: 2, id: 'm10c_pf_rain', cond: 'notRecent:m10c_pf_rain' }, { w: 1, id: 'attack' }],
-    desc: 'むらさきにゴロゴロ鳴る、小さな雷雲。稲妻をおとしてくる。風がよく効き、雷はまったく効かない。',
+    desc: 'むらさきにゴロゴロ鳴る、小さな雷雲。稲妻を落としてくる。風がよく効き、雷はまったく効かない。',
   },
   // うき石クラゲ: 小石を かかえて 空に うかぶ クラゲ（新しい 絵）
   c10c_jelly: {
@@ -165,7 +165,7 @@ export const MONSTERS_C10C = {
       monK: { hp: 0.0055, atk: -0.0034 },
     },
     actions: [{ w: 3, id: 'm10y_cold' }, { w: 2, id: 'm10y_shard', cond: 'notRecent:m10y_shard' }, { w: 2, id: 'm10y_mantle' }],
-    desc: '銀のかみに、こい色のマント。ひたいに、小さな灰色の星。星の光を集める、不思議な少年。',
+    desc: '銀のかみに、こい色のマント。額に、小さな灰色の星。星の光を集める、不思議な少年。',
   },
 };
 

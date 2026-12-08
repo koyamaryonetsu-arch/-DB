@@ -30,8 +30,8 @@ export const C11C_ABILITIES = {
   },
   m11c_ts_star: {
     name: 'ほしとばし', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'magic', base: [108, 122], thr: 99, element: 'light' }, cast: '{a}のやりの先から、小さな星がとびだした！', anim: 'c11v_star',
-    desc: '小さな星をとばして、敵みんなに光のダメージ。',
+    effect: { type: 'magic', base: [108, 122], thr: 99, element: 'light' }, cast: '{a}のやりの先から、小さな星が飛びだした！', anim: 'c11v_star',
+    desc: '小さな星を飛ばして、敵みんなに光のダメージ。',
   },
   // ── てんびんどり ──
   m11c_bd_peck: {
@@ -41,7 +41,7 @@ export const C11C_ABILITIES = {
   },
   m11c_bd_weigh: {
     name: 'てんびんではかる', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'debuff', stat: 'def', mult: 0.8, chance: 0.6 }, cast: '{a}が、{t}の光をはかって「…かるい」と首をかしげた。', anim: 'c11v_weigh',
+    effect: { type: 'debuff', stat: 'def', mult: 0.8, chance: 0.6 }, cast: '{a}が、{t}の光をはかって「…軽い」と首をかしげた。', anim: 'c11v_weigh',
     desc: '光をはかって、1人の守りを下げる。',
   },
   // ── ほうきぼしのトランプへい ──
@@ -58,7 +58,7 @@ export const C11C_ABILITIES = {
   // ── かいろうランプ ──
   m11c_lp_beam: {
     name: 'あおじろい光', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [180, 196], thr: 99, element: 'light' }, cast: '{a}から、青白い光が、{t}にのびた！', anim: 'c11v_beam',
+    effect: { type: 'magic', base: [180, 196], thr: 99, element: 'light' }, cast: '{a}から、青白い光が、{t}に伸びた！', anim: 'c11v_beam',
     desc: '青白い光で、1人に光の大きなダメージ。',
   },
   m11c_lp_fence: {
@@ -85,7 +85,7 @@ export const C11C_ABILITIES = {
   },
   m11c_mt_flit: {
     name: 'ひらひらまい', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'status', status: 'confuse', chance: 0.15, turns: [1, 2] }, cast: '{a}が、光のさくのまわりを、ひらひらまった！', anim: 'c11v_flit',
+    effect: { type: 'status', status: 'confuse', chance: 0.15, turns: [1, 2] }, cast: '{a}が、光のさくの周りを、ひらひらまった！', anim: 'c11v_flit',
     desc: 'ひらひらまって、敵みんなを混乱させることがある。',
   },
 
@@ -103,12 +103,12 @@ export const C11C_ABILITIES = {
   [FIX]: {
     name: 'なおしまっせ', kind: 'monster', target: 'self',
     effect: { type: 'c11cFix' }, cast: '{a}から、ねじとスパナが、にょきっと出た！', anim: 'c11h_fix',
-    desc: 'こわれた体を、なおしてしまう。',
+    desc: 'こわれた体を、治してしまう。',
   },
   m11r_punch: {
     name: 'バラバラパンチ', kind: 'monster', mp: 0, target: 'enemy',
     effect: { type: 'phys', mult: 0.88 }, cast: '{a}が、ガシーンと、{t}をなぐった！', anim: 'c11r_punch',
-    desc: 'メカのうでで、1人にダメージ。',
+    desc: 'メカの腕で、1人にダメージ。',
   },
   m11r_grab: {
     name: 'つかんでぶんぶん', kind: 'monster', mp: 0, target: 'enemy',
@@ -118,7 +118,7 @@ export const C11C_ABILITIES = {
   [ROCKET]: {
     name: 'ロケットパンチ', kind: 'monster', target: 'enemy',
     effect: { type: 'c11cRocket' }, cast: '{a}「ロケットパーンチ！」', anim: 'c11r_rocket',
-    desc: 'うでがとんできて、ねらった1人に、とても大きなダメージ。「防御」で、へらせる。',
+    desc: '腕がとんできて、ねらった1人に、とても大きなダメージ。「防御」で、減らせる。',
   },
   m11l_stomp: {
     name: 'じだんだ', kind: 'monster', mp: 0, target: 'enemies',
@@ -135,22 +135,22 @@ export const C11C_ABILITIES = {
   [LAY]: {
     name: 'カードをならべる', kind: 'monster', target: 'self',
     effect: { type: 'c11cLay' }, cast: '{a}は、カードを、しゅっしゅっと、ならべた。', anim: 'c11e_lay',
-    desc: 'これから使うわざのカードを、うら向きにならべる。',
+    desc: 'これから使うわざのカードを、うら向きに並べる。',
   },
   [CARD_IDS.comet]: {
     name: 'ほうき星のカード', kind: 'monster', target: 'enemy',
     effect: { type: 'c11cCard', card: 'comet' }, cast: '{a}は、カードをめくった！', anim: 'c11e_comet',
-    desc: 'ほうき星が、ねらった1人に、とても大きなダメージ。「防御」で、へらせる。',
+    desc: 'ほうき星が、ねらった1人に、とても大きなダメージ。「防御」で、減らせる。',
   },
   [CARD_IDS.star]: {
     name: '星のカード', kind: 'monster', target: 'enemies',
     effect: { type: 'c11cCard', card: 'star' }, cast: '{a}は、カードをめくった！', anim: 'c11e_star',
-    desc: '星がふって、敵みんなにダメージ。「防御」で、へらせる。',
+    desc: '星がふって、敵みんなにダメージ。「防御」で、減らせる。',
   },
   [CARD_IDS.moon]: {
     name: '月のカード', kind: 'monster', target: 'enemies',
     effect: { type: 'c11cCard', card: 'moon' }, cast: '{a}は、カードをめくった！', anim: 'c11e_moon',
-    desc: 'しずかな月の光で、みんなに小さなダメージ。',
+    desc: '静かな月の光で、みんなに小さなダメージ。',
   },
   [CARD_IDS.sun]: {
     name: '太陽のカード', kind: 'monster', target: 'self',

@@ -7,16 +7,16 @@
 //   反撃 … ふつうの 攻撃を された とき（gearCounterNote。反撃の構えと 同じ しくみ）
 //   みかわし … 物理の 当たりやすさ（calcPhys の eva に gearEva）
 //   イオの 力 … 「道具」の コマンドで id 'gear:weapon'（何回でも。MP は いらない）
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { ITEMS } from './data/items.js?v=2c05a166649e';
-import { gearFxTotals, gearUses, fxPower } from './data/gear-fx.js?v=2c05a166649e';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { ITEMS } from './data/items.js?v=b4a0d7e779b4';
+import { gearFxTotals, gearUses, fxPower } from './data/gear-fx.js?v=b4a0d7e779b4';
 // 第88回: 作品の 品の とどく 広さ・玉・1回だけの「使う」（battle-r88.js）
-import { r88Actor, orbMods, onceBlock, useHpCost, useAbilityOf, useWet } from './battle-r88.js?v=2c05a166649e';
-import { r88dqAtkMult } from './battle-r88-dq.js?v=2c05a166649e'; // 第88回 G15班
+import { r88Actor, orbMods, onceBlock, useHpCost, useAbilityOf, useWet } from './battle-r88.js?v=b4a0d7e779b4';
+import { r88dqAtkMult } from './battle-r88-dq.js?v=b4a0d7e779b4'; // 第88回 G15班
 // 第88回 G13班: 使った あと（スーパースター）
-import { r88AfterUse } from './battle-r88.js?v=2c05a166649e';
+import { r88AfterUse } from './battle-r88.js?v=b4a0d7e779b4';
 // 第88回 G19班: 変装のマスク（battle-r88-g19.js）
-import { r88g19AfterUse } from './battle-r88-g19.js?v=2c05a166649e';
+import { r88g19AfterUse } from './battle-r88-g19.js?v=b4a0d7e779b4';
 
 export const GEAR_USE_PREFIX = 'gear:';
 
@@ -121,7 +121,7 @@ export function gearUseCheck(b, c, id) {
   const once = onceBlock(u); // 第88回: 1つの 戦いで その 品 1回
   if (once) return { ok: false, reason: once };
   const a = ABILITIES[useAbilityOf(b, c, u)]; // G9班: 天候棒は 天気で かわる
-  if (b.noSpells && (a.kind === 'spell' || a.spellLike)) return { ok: false, reason: '呪文の力がすいこまれる' };
+  if (b.noSpells && (a.kind === 'spell' || a.spellLike)) return { ok: false, reason: '呪文の力が吸い込まれる' };
   return { ok: true };
 }
 export function gearUse(b, c, cmd, ev) {
@@ -153,7 +153,7 @@ export function gearUse(b, c, cmd, ev) {
   const sub = { type: 'ability', id: abId, target };
   const targets = b.targetsFor(c, a, sub);
   // 第88回 G18班: 技に useSay（使った 時の ことば）が あれば、それを 出す（おしり探ていの スーツ）
-  ev.lines.push(...(a.useSay ? a.useSay.replace(/\{a\}/g, c.name).split('\n') : [`${a.name}の力が、はなたれた！`]));
+  ev.lines.push(...(a.useSay ? a.useSay.replace(/\{a\}/g, c.name).split('\n') : [`${a.name}の力が、放たれた！`]));
   b.applyAbility(c, a, sub, ev, 1, targets);
   useHpCost(c, u, ev); // 第88回 G2班: 使うと HPが 少し へる 品（雷神）
   r88AfterUse(b, c, a, ev); // 第88回 G13班: スーパースター

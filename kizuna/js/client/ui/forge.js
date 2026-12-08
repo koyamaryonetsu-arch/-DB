@@ -8,29 +8,29 @@
 //             ただし 生まれ変わりの もとに なる 店の 武器（銅の剣 など 5つ）は 出して、れん金がまの レシピを 見せる
 //             （第36回: かくさない。知らない 人には、本だな・メモ・親方で わかると 出す）
 //             →「〇〇にきたえるには〇〇がいる。きたえるか？」→ カン！カン！カン！
-import { sourcesFlow } from './sources.js?v=2c05a166649e';
-import { salvageOf } from '../../shared/data/salvage.js?v=2c05a166649e';
-import { el, esc } from './dom.js?v=2c05a166649e';
-import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=2c05a166649e';
-import { request } from './shop.js?v=2c05a166649e';
-import { rankText } from './info.js?v=2c05a166649e';
-import { rareNameHtml } from './rarity.js?v=2c05a166649e';
-import { ITEMS } from '../../shared/data/items.js?v=2c05a166649e';
-import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=2c05a166649e';
-import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=2c05a166649e';
+import { sourcesFlow } from './sources.js?v=b4a0d7e779b4';
+import { salvageOf } from '../../shared/data/salvage.js?v=b4a0d7e779b4';
+import { el, esc } from './dom.js?v=b4a0d7e779b4';
+import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=b4a0d7e779b4';
+import { request } from './shop.js?v=b4a0d7e779b4';
+import { rankText } from './info.js?v=b4a0d7e779b4';
+import { rareNameHtml } from './rarity.js?v=b4a0d7e779b4';
+import { ITEMS } from '../../shared/data/items.js?v=b4a0d7e779b4';
+import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=b4a0d7e779b4';
+import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=b4a0d7e779b4';
 // 第88回: 生まれ変わりの 条件（竜神の玉を 持つ など。shared/gear-r88.js）
-import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=2c05a166649e';
-import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=2c05a166649e';
-import { hasPot, knowsRecipe, insText } from '../../shared/data/alchemy.js?v=2c05a166649e';
-import { bindAlchemy } from './alchemy.js?v=2c05a166649e';
-import { computeStats, itemCount } from '../../shared/stats.js?v=2c05a166649e';
-import { boardIconURL } from '../render/boards.js?v=2c05a166649e';
+import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=b4a0d7e779b4';
+import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=b4a0d7e779b4';
+import { hasPot, knowsRecipe, insText } from '../../shared/data/alchemy.js?v=b4a0d7e779b4';
+import { bindAlchemy } from './alchemy.js?v=b4a0d7e779b4';
+import { computeStats, itemCount } from '../../shared/stats.js?v=b4a0d7e779b4';
+import { boardIconURL } from '../render/boards.js?v=b4a0d7e779b4';
 
 const BONUS_NAMES = { str: '力', def: '身の守り', agi: '素早さ', mag: '攻撃魔力', heal: '回復魔力', hp: '最大HP', mp: '最大MP' };
 
 const HINTS = {
-  craft: '素材とゴールドで、店では売っていない装備を作る。\n物語が進むと、作れる物がふえる。',
-  upgrade: `店では買えない装備（★2から）をきたえる。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、きたえられない。\nきたえられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n錬金がまで同じ装備を2つ合わせると、回数がふえる。\n上限まできたえると、限界の石で限界突破（★3まで）。`,
+  craft: '素材とゴールドで、店では売っていない装備を作る。\n物語が進むと、作れる物が増える。',
+  upgrade: `店では買えない装備（★2から）をきたえる。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、きたえられない。\nきたえられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n錬金がまで同じ装備を2つ合わせると、回数が増える。\n上限まできたえると、限界の石で限界突破（★3まで）。`,
   salvage: 'いらない装備（★2から）を分解して、素材にもどす。\nきたえる時に使う素材が手に入る。\n店の品（★1）・ボスの品・装備している物は分解できない。',
   exit: '',
 };
@@ -161,7 +161,7 @@ async function craftLoop(game, ct, data) {
     if (data.locked) rows.push({ value: '__locked', html: `<span class="muted">？？？　×${data.locked}</span>`, right: 'ひみつ', disabled: true });
     const pick = await ct.pick(rows, {
       start: idx,
-      onMove: (x) => ct.info(x?.value === '__locked' ? hint('物語が進むと、作れる物がふえる。\n新しい素材を見つけたら、また来てくれ。') : x ? recipeBox(game, x.value) : null),
+      onMove: (x) => ct.info(x?.value === '__locked' ? hint('物語が進むと、作れる物が増える。\n新しい素材を見つけたら、また来てくれ。') : x ? recipeBox(game, x.value) : null),
     });
     if (ct.closed || !pick) return;
     idx = rows.findIndex((r) => r.value === pick.value);
@@ -270,7 +270,7 @@ function upgradeBox(game, cand) {
   box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: title }), el('span', { class: 'rk', text: rankText(cand.id) })));
   if (!cost) {
     if (cand.who) box.append(el('div', { class: 'small muted', text: `${cand.whoName}が装備している` }));
-    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上はきたえられない。\n（この装備は+${maxPlus(cand.id)}まで。ランクが高い装備ほど、たくさんきたえられる。錬金がまで同じ装備を2つ合わせると、ふやせる）` : 'これはきたえられない。' }));
+    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上はきたえられない。\n（この装備は+${maxPlus(cand.id)}まで。ランクが高い装備ほど、たくさんきたえられる。錬金がまで同じ装備を2つ合わせると、増やせる）` : 'これはきたえられない。' }));
     return box;
   }
   if (cost.reborn) {

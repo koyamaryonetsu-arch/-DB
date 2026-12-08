@@ -2,11 +2,11 @@
 //   曲を えらぶと 鳴る。強さ・ピンチ・だん・昼と夜・まわりの音は 新しい音で 次の 小節から かわる
 //   タッチ・マウス・キーボード・コントローラー どれでも（ListMenu。左右で 強さ・だんを かえる）
 //   とじると ためした 場面の 音楽を もとに もどして、今の 場所の 曲に もどる
-import { el, ListMenu } from './dom.js?v=2c05a166649e';
-import { TRACK_IDS } from '../audio.js?v=2c05a166649e';
-import { trackName, AMBIENCE_NAMES } from '../audio-names.js?v=2c05a166649e';
-import { AMBIENCES } from '../music-amb.js?v=2c05a166649e';
-import { songStage9 } from '../../shared/maps/c9d-flags.js?v=2c05a166649e';
+import { el, ListMenu } from './dom.js?v=b4a0d7e779b4';
+import { TRACK_IDS } from '../audio.js?v=b4a0d7e779b4';
+import { trackName, AMBIENCE_NAMES } from '../audio-names.js?v=b4a0d7e779b4';
+import { AMBIENCES } from '../music-amb.js?v=b4a0d7e779b4';
+import { songStage9 } from '../../shared/maps/c9d-flags.js?v=b4a0d7e779b4';
 
 // だんの 上限（0 から 数える）。第93回 A班: スピカの歌（c9d_song）は くぼ地の 台に 置いた 星の音の 数の ふしまで（まだ 集めて いない ふしは 聞けない）
 export const SONG_TRACK9D = 'c9d_song';
@@ -59,7 +59,7 @@ export function openSoundTest(g) {
         { label: `ピンチ：${st.pinch ? 'ON' : 'OFF'}`, value: 'pinch', cls: 'st-ctl' },
         { label: `だん：${st.phase + 1}`, right: '◀▶', value: 'phase', cls: 'st-ctl', side: true },
         { label: `昼と夜：${st.tod === 'night' ? '夜' : '昼'}`, value: 'tod', cls: 'st-ctl' },
-        { label: `まわりの音：${st.amb ? AMBIENCE_NAMES[st.amb] : 'なし'}`, right: '◀▶', value: 'amb', cls: 'st-ctl', side: true },
+        { label: `周りの音：${st.amb ? AMBIENCE_NAMES[st.amb] : 'なし'}`, right: '◀▶', value: 'amb', cls: 'st-ctl', side: true },
         { header: true, label: `曲（${list.length}/${TRACK_IDS.length}曲）` },
       ];
       if (!list.length) items.push({ label: 'まだ聞いた曲がない', value: 'none', disabled: true });
@@ -108,7 +108,7 @@ export function openSoundTest(g) {
         }
       },
     });
-    const note = el('div', { class: 'detail small st-note', text: '曲を選ぶと鳴る（聞いたことのある曲だけ）。「音」で新しい音と前の音を聞きくらべられる。\n強さ・ピンチ・だん・昼と夜・まわりの音は、新しい音で次の小節から変わる（ゲームの場面で変わる音楽のためし）。' });
+    const note = el('div', { class: 'detail small st-note', text: '曲を選ぶと鳴る（聞いたことのある曲だけ）。「音」で新しい音と前の音を聞きくらべられる。\n強さ・ピンチ・だん・昼と夜・周りの音は、新しい音で次の小節から変わる（ゲームの場面で変わる音楽のためし）。' });
     box.append(m.root, note);
     document.getElementById('ui').append(back, box);
     m.focus();

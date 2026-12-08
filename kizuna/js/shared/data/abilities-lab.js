@@ -17,12 +17,12 @@ export const LAB_ABILITIES = {
   },
   m_old_inhale: {
     name: 'いにしえの炎の前触れ', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_old_flare' }, cast: '{a}は、大きく息をすいこんだ…！\n口のおくで、こはく色の炎がうずまいている…！', anim: 'charge',
+    effect: { type: 'telegraph', next: 'm_old_flare' }, cast: '{a}は、大きく息を吸い込んだ…！\n口の奥で、こはく色の炎がうずまいている…！', anim: 'charge',
     desc: '次の番に「いにしえの炎」。身を守ろう。',
   },
   m_old_flare: {
     name: 'いにしえの炎', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', element: 'fire', mult: 1.6, ignoreDef: 0.5 }, cast: '{a}の、いにしえの炎！\nねどこじゅうが、こはく色の炎につつまれた！', anim: 'fire_wave',
+    effect: { type: 'phys', element: 'fire', mult: 1.6, ignoreDef: 0.5 }, cast: '{a}の、いにしえの炎！\nねどこじゅうが、こはく色の炎に包まれた！', anim: 'fire_wave',
     desc: '大昔の竜の炎。敵みんなに、とても大きなダメージ。身を守ると半分になる。',
   },
   m_old_stance: {

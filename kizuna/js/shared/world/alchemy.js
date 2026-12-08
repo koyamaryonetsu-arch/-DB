@@ -6,15 +6,15 @@
 //   useAlchemyMemo … れん金のメモを 使う（services.js の useItem）
 //   alchemyMemoLoot … フィールドの 宝箱に メモが 入っている ことが ある（world/fieldchests.js）
 //   repairAlchemy・mergeAlchemy … セーブを ととのえる・データ合わせ
-import { ITEMS, baseItemId } from '../data/items.js?v=2c05a166649e';
-import { addItem, removeItem, itemCount, ownsItem } from '../stats.js?v=2c05a166649e';
+import { ITEMS, baseItemId } from '../data/items.js?v=b4a0d7e779b4';
+import { addItem, removeItem, itemCount, ownsItem } from '../stats.js?v=b4a0d7e779b4';
 import {
   ALCHEMY_POT, ALCHEMY_MEMO, POT_FLAG, STARTER_RECIPES, KEEPER_RECIPES, MERGE_RECIPE, CAP_UP_MAX, LB_MAX, RECIPE_BY_ID,
   hasPot, matchPot, learnableRecipes, knowsRecipe, insText, capUp, POT_FAST_JOBS, POT_FAST_RATE,
-} from '../data/alchemy.js?v=2c05a166649e';
-import { partyOf } from './party.js?v=2c05a166649e';
-import { GEAR_FX, fxBlock, fxMatsOf, rollFx, fxListOf, mergeFx, fxSlots, fxText } from '../data/gear-fx.js?v=2c05a166649e';
-import { bossRareOf } from '../data/rare-loot.js?v=2c05a166649e';
+} from '../data/alchemy.js?v=b4a0d7e779b4';
+import { partyOf } from './party.js?v=b4a0d7e779b4';
+import { GEAR_FX, fxBlock, fxMatsOf, rollFx, fxListOf, mergeFx, fxSlots, fxText } from '../data/gear-fx.js?v=b4a0d7e779b4';
+import { bossRareOf } from '../data/rare-loot.js?v=b4a0d7e779b4';
 
 // 本だなの きろくの 数（多すぎる ときは 古い ものから わすれる）
 const SHELF_MAX = 400;
@@ -55,7 +55,7 @@ export function forgePotGift(world, s, place) {
     world.sendSelf(s);
     world.markDirty();
     return {
-      gift: 'おっと、そうだ。これを持っていけ。\nむかし使っていた「錬金がま」だ。\n装備や道具を入れて歩くと、新しい物ができる。',
+      gift: 'おっと、そうだ。これを持っていけ。\n昔使っていた「錬金がま」だ。\n装備や道具を入れて歩くと、新しい物ができる。',
       giftNote: `${c.name}は、錬金がまを手に入れた！\n（メニューの「道具」の一番上から使える）`,
     };
   }
@@ -118,7 +118,7 @@ export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {
       const roll = rollFx(world.rng, id);
       const now = fxListOf(who, id);
       const r = mergeFx(now, roll, fxSlots(who, id));
-      const head = `錬金がまが、不思議な光につつまれた…！\n${who.name}の${ITEMS[base].name}に、`;
+      const head = `錬金がまが、不思議な光に包まれた…！\n${who.name}の${ITEMS[base].name}に、`;
       if (r.kind === 'full') {
         // いっぱい: 入れかえるか 前の ままか えらぶ（enchantPick）
         rec(c).fxPending = { who: msg.who || 'self', slot, base, roll };
@@ -130,7 +130,7 @@ export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {
       if (who !== c) world.sendParty(partyOf(world, s));
       world.markDirty();
       const got = r.list.find((x) => x.k === roll.k);
-      const text = r.kind === 'up' ? `${GEAR_FX[roll.k].name}の力がかさなった！\n${fxText(got.k, got.v)}（+${roll.v}）` : `${fxText(roll.k, roll.v)}の力がやどった！`;
+      const text = r.kind === 'up' ? `${GEAR_FX[roll.k].name}の力が重なった！\n${fxText(got.k, got.v)}（+${roll.v}）` : `${fxText(roll.k, roll.v)}の力が宿った！`;
       return reply(true, head + text, { fxRoll: roll, fxNow: r.list, fxKind: r.kind });
     }
     // 第65回: 効果が いっぱいの とき: 入れかえる（replace … 入れかえる 効果の 番号）か 前の まま（-1）
@@ -140,7 +140,7 @@ export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {
       delete c.alchemy.fxPending;
       const who = p.who && p.who !== 'self' ? ownChar(String(p.who)) : c;
       const id = who?.equip?.[p.slot];
-      if (!who || !id || baseItemId(id) !== p.base) return reply(false, '装備がかわったので、生まれた力は消えてしまった。');
+      if (!who || !id || baseItemId(id) !== p.base) return reply(false, '装備が変わったので、生まれた力は消えてしまった。');
       const i = Number(msg.replace);
       const list = fxListOf(who, id);
       if (!Number.isInteger(i) || i < 0 || i >= list.length) {
@@ -153,7 +153,7 @@ export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {
       who.gearFx[p.base] = list;
       if (who !== c) world.sendParty(partyOf(world, s));
       world.markDirty();
-      return reply(true, `${GEAR_FX[old.k].name}の力が消えて、\n${fxText(p.roll.k, p.roll.v)}の力がやどった！`, { fxNow: list });
+      return reply(true, `${GEAR_FX[old.k].name}の力が消えて、\n${fxText(p.roll.k, p.roll.v)}の力が宿った！`, { fxNow: list });
     }
     case 'put': {
       if (s.busy) return reply(false, '今はできない。');
@@ -167,8 +167,8 @@ export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {
       for (const [id, n] of need) if (!ITEMS[id] || ITEMS[id].type === 'key' || itemCount(c, id) < n) return reply(false, '袋に入っていない物がある。');
       const m = matchPot(ids, c);
       if (!m.ok) {
-        if (m.why === 'shop') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は店の品（★1）なので、\n2つ合わせても、きたえられる回数はふえない。\n（入れた物は、袋にもどした）`);
-        if (m.why === 'capMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もうこれ以上きたえられる回数をふやせない。\n（ふやせるのは${CAP_UP_MAX}回まで。\n上限まできたえた物を2つ入れると、限界突破できる）`);
+        if (m.why === 'shop') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は店の品（★1）なので、\n2つ合わせても、きたえられる回数は増えない。\n（入れた物は、袋にもどした）`);
+        if (m.why === 'capMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もうこれ以上きたえられる回数を増やせない。\n（増やせるのは${CAP_UP_MAX}回まで。\n上限まできたえた物を2つ入れると、限界突破できる）`);
         if (m.why === 'lbMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もう★${LB_MAX}まで限界突破している。\n（入れた物は、袋にもどした）`);
         if (m.why === 'rebirth') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、生まれ変わる武器なので、\n限界突破はできない。\n（入れた物は、袋にもどした）`);
         return reply(false, `${insText(ids)}…\nこの組み合わせは、うまくいきそうにない。\n（入れた物は、袋にもどした）`);
@@ -183,7 +183,7 @@ export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {
       const steps = Math.ceil(m.steps / rate);
       let text;
       if (m.lb) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、\n${ITEMS[m.merge].name}が限界突破する。（★${m.lb}）`;
-      else if (m.merge) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、\n${ITEMS[m.merge].name}のきたえられる回数がふえる。`;
+      else if (m.merge) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、\n${ITEMS[m.merge].name}のきたえられる回数が増える。`;
       else if (known) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、${name}ができる。`;
       else text = `${insText(ids)}を、錬金がまに入れた！\n…うまくいきそうだ！\nあと${steps}歩ほど歩くと、何かができる。`;
       if (helper) text += `\n（${helper.name}の錬金術で、歩数が半分！）`;
@@ -224,7 +224,7 @@ export function finishPot(world, s) {
     const a = rec(c);
     a.cap = a.cap && typeof a.cap === 'object' ? a.cap : {};
     a.cap[p.merge] = Math.min(CAP_UP_MAX, capUp(c, p.merge) + 1);
-    text = `錬金がまで\n${it.name}が完成した！\n${ITEMS[p.merge].name}は、きたえられる回数が1ふえた！\n（袋に入れた）`;
+    text = `錬金がまで\n${it.name}が完成した！\n${ITEMS[p.merge].name}は、きたえられる回数が1増えた！\n（袋に入れた）`;
   } else {
     const fresh = learnRecipe(c, p.recipe);
     text = `錬金がまで\n${it.name}が完成した！\n（袋に入れた）${fresh ? '\n新しいレシピを覚えた！' : ''}`;

@@ -1,19 +1,19 @@
 // 第3章「星の竜がねむる山」の マップ
 // シロガネ地方（フィールド）・氷の洞窟・鉱山・炎の山・竜の試練の神殿・星竜山
 // 町や 村の 形は north-rows.js、ダンジョンの 形は ch3-rows.js（1文字 = 1マス）
-import { T, TILE_INFO, parseRows } from '../tiles.js?v=2c05a166649e';
-import { makeRng } from '../rng.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { SEA_PLACES } from './ch2.js?v=2c05a166649e';
+import { T, TILE_INFO, parseRows } from '../tiles.js?v=b4a0d7e779b4';
+import { makeRng } from '../rng.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { SEA_PLACES } from './ch2.js?v=b4a0d7e779b4';
 import {
   buildNorth, northZoneAt, northAreaName, northWeatherAt, northBgmAt, NORTH_PLACES, NORTH_POS, TEMPLE_AREA, LAKE3,
   DRAGON_GATE_Y, DRAGON_GATE_X, ROPE, LANDING_FIELD,
-} from './north.js?v=2c05a166649e';
+} from './north.js?v=b4a0d7e779b4';
 import {
   ICECAVE1_ROWS, ICECAVE2_ROWS, MINE1_ROWS, MINE2_ROWS, MINE3_ROWS, VOLCANO1_ROWS, VOLCANO2_ROWS, VOLCANO3_ROWS,
   TEMPLE_HALL_ROWS, TEMPLE_COURAGE_ROWS, TEMPLE_WISDOM_ROWS, TEMPLE_BOND_ROWS,
   PEAK1_ROWS, PEAK2_ROWS, PEAK3_ROWS, PEAK4_ROWS, PEAK5_ROWS, PEAK_TOP_ROWS,
-} from './ch3-rows.js?v=2c05a166649e';
+} from './ch3-rows.js?v=b4a0d7e779b4';
 
 const VIL = NORTH_PLACES.dragon_village, KAN = NORTH_PLACES.kanatoko, YUN = NORTH_PLACES.yunoha;
 const V = (x, y) => [VIL.x + x, VIL.y + y];
@@ -182,7 +182,7 @@ const NORTH_SIGNS = [
   { x: 62, y: 38, text: '↑ 竜の門（星竜山）\n← 竜の試練の神殿' },
   { x: 82, y: 56, text: '→ 鉱山の町カナトコ' },
   { x: 110, y: 62, text: '↓ 温泉の里ユノハ\n（トンネルをぬけた先）' },
-  { x: 28, y: 85, text: 'しずか雪の森\n（雪の上に、小さな足跡がつづいている…）' },
+  { x: 28, y: 85, text: '静か雪の森\n（雪の上に、小さな足跡が続いている…）' },
   { x: 112, y: 33, text: 'カナトコ鉱山\n（関係者以外立ち入り禁止）' },
 ];
 
@@ -214,7 +214,7 @@ const NORTH_LABELS = [
   { name: '白銀の湖', x: LAKE3.x - LAKE3.rx, y: LAKE3.y - LAKE3.ry, w: LAKE3.rx * 2, h: LAKE3.ry * 2 },
   { name: '星竜山', x: 50, y: 2, w: 28, h: 8 },
   { name: '炎の山', x: 114, y: 92, w: 16, h: 12 },
-  { name: 'しずか雪の森', x: 8, y: 76, w: 32, h: 26 },
+  { name: '静か雪の森', x: 8, y: 76, w: 32, h: 26 },
   { name: LANDING_FIELD.name, x: LANDING_FIELD.x, y: LANDING_FIELD.y + 2, w: LANDING_FIELD.w, h: LANDING_FIELD.h - 4 },
 ];
 

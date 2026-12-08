@@ -25,7 +25,7 @@ export const MONSTERS_CH4 = {
       { w: 4, id: 'attack' }, { w: 3, id: 'm_poison_sting' }, { w: 2, id: 'm_scissor_combo' }, { w: 1, id: 'm_harden', cond: 'notRecent:m_harden' },
       { w: 1, id: 'm_claw_guard', cond: 'notRecent:m_claw_guard' },
     ],
-    desc: 'かたいこうらに身をつつんだ、大きなサソリ。しっぽの毒ばりと、2本のはさみでおそってくる。はさみをかまえたら、なぐりかかると反撃される。',
+    desc: 'かたいこうらに身を包んだ、大きなサソリ。しっぽの毒ばりと、2本のはさみでおそってくる。はさみを構えたら、なぐりかかると反撃される。',
   },
   sand_vulture: {
     name: '砂ハゲタカ', lv: 30, hp: 270, str: 112, def: 52, agi: 74, exp: 172, gold: 80,
@@ -37,7 +37,7 @@ export const MONSTERS_CH4 = {
     name: '黄金虫', lv: 31, hp: 6, mp: 10, str: 72, def: 255, agi: 92, mag: 10, exp: 900, gold: 640,
     race: 'beast', size: 's', metal: true, resist: METAL_RESIST, drops: { common: ['star_shard', 4], rare: ['seed_hp', 96] },
     actions: [{ w: 3, id: 'm_flee' }, { w: 2, id: 'attack' }, { w: 1, id: 'm_harden' }],
-    desc: '金色にかがやく、とても固い虫。すぐににげてしまうが、たおすとゴールドがたくさん手に入る。',
+    desc: '金色にかがやく、とても固い虫。すぐににげてしまうが、倒すとゴールドがたくさん手に入る。',
   },
   mirage_flower: {
     name: 'まぼろしの花', lv: 31, hp: 260, mp: 60, str: 86, def: 58, agi: 44, mag: 96, exp: 176, gold: 82,
@@ -73,9 +73,9 @@ export const MONSTERS_CH4 = {
     ],
     phases: [
       { hpBelow: 0.5, msg: ['よろい大サソリは、しっぽを高く振り上げた！', 'キシャアアア…！水路のおくから、サソリ兵がかけつけてきた！'], summon: ['scorpion_soldier', 'scorpion_soldier'] },
-      { hpBelow: 0.25, msg: ['よろい大サソリのこうらが、まっかにそまった！', 'よろい大サソリは、いかりくるっている…！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_poison_tail' }] },
+      { hpBelow: 0.25, msg: ['よろい大サソリのこうらが、真っ赤に染まった！', 'よろい大サソリは、いかりくるっている…！'], buff: { atk: 1.2 }, addActions: [{ w: 2, id: 'm_poison_tail' }] },
     ],
-    desc: '地下水路のおくで、水をせき止めていた大きなサソリ。はさみを大きくひらいたら、反撃の構え。なぐらずに、呪文や防御で待とう。',
+    desc: '地下水路の奥で、水をせき止めていた大きなサソリ。はさみを大きくひらいたら、反撃の構え。なぐらずに、呪文や防御で待とう。',
   },
 
   // ── 王家の墓の砂ばく・王家のピラミッド（Step 4）──
@@ -85,7 +85,7 @@ export const MONSTERS_CH4 = {
     race: 'undead', size: 'm', hit: 'slash', revive: { hp: 0.5, not: ['fire', 'light'] },
     resist: { fire: 1.5, light: 1.5, dark: 0.3, poison: 0, ice: 0.9, sleep: 0.3, confuse: 0.6 }, drops: { common: ['moonherb', 10], rare: ['seed_hp', 192] },
     actions: [{ w: 4, id: 'attack' }, { w: 2, id: 'm_mummy_bandage' }, { w: 2, id: 'm_mummy_grab' }],
-    desc: '王家のピラミッドを守る、包帯にまかれた兵士。たおしても、1回だけ起き上がる。炎か光でとどめをさすと、もう起き上がれない。',
+    desc: '王家のピラミッドを守る、包帯にまかれた兵士。倒しても、1回だけ起き上がる。炎か光でとどめをさすと、もう起き上がれない。',
   },
   // のろいのつぼ: 宝の 入った つぼの ふり（金色の つぼ）。MPを すう
   cursed_pot: {
@@ -93,7 +93,7 @@ export const MONSTERS_CH4 = {
     race: 'material', size: 's', resist: { light: 1.5, dark: 0.3, poison: 0, sleep: 0.4, blast: 1.25, confuse: 0.5, blind: 0.5 },
     drops: { common: ['magic_water', 20], rare: ['seed_mag', 144] },
     actions: [{ w: 3, id: 'm_pot_suck' }, { w: 2, id: 'attack' }, { w: 2, id: 'm_pot_spin' }, { w: 1, id: 'm_pot_smoke', cond: 'notRecent:m_pot_smoke' }],
-    desc: '宝物の入ったつぼのふりをして、近づいた旅人のMPをすいとる。光の呪文がよく効く。',
+    desc: '宝物の入ったつぼのふりをして、近づいた旅人のMPを吸い取る。光の呪文がよく効く。',
   },
   // 砂岩ゴーレム: 守りが 高い。うでを ふりかぶると（前ぶれ）つぎの 番に 大ぶりの 一撃
   sandstone_golem: {
@@ -101,7 +101,7 @@ export const MONSTERS_CH4 = {
     race: 'material', size: 'l', hit: 'smash',
     resist: { ice: 1.4, blast: 1.4, fire: 0.6, wind: 0.8, bolt: 0.8, poison: 0, sleep: 0.3, confuse: 0.3, paralyze: 0.5 }, drops: { common: ['silver_shard', 12], rare: ['seed_def', 120] },
     actions: [{ w: 4, id: 'attack' }, { w: 2, id: 'm_golem_windup', cond: 'notRecent:m_golem_windup' }, { w: 1, id: 'm_golem_harden', cond: 'notRecent:m_golem_harden' }],
-    desc: '岩山とピラミッドを守る、砂岩でできた大きな人形。守りがとても高い。うでをふりかぶったら、大ぶりの一撃が来る。氷と爆発が効く。',
+    desc: '岩山とピラミッドを守る、砂岩でできた大きな人形。守りがとても高い。腕をふりかぶったら、大ぶりの一撃が来る。氷と爆発が効く。',
   },
   // ランプの魔人（夜の 王家の墓の砂ばく）: 強い 炎の 呪文。MPが 多い
   lamp_genie: {
@@ -109,7 +109,7 @@ export const MONSTERS_CH4 = {
     race: 'demon', size: 'm', night: true, resist: { ice: 1.4, fire: 0.5, dark: 0.6, sleep: 0.4, confuse: 0.5, poison: 0.5 },
     drops: { common: ['magic_water', 16], rare: ['seed_mag', 120] },
     actions: [{ w: 3, id: 'm_genie_flame' }, { w: 2, id: 'm_genie_blaze' }, { w: 2, id: 'attack' }, { w: 1, id: 'm_genie_smoke', cond: 'notRecent:m_genie_smoke' }],
-    desc: '夜の砂漠にあらわれる、古いランプから出てくる魔人。強い炎の呪文をとなえる。氷が効く。',
+    desc: '夜の砂漠に現れる、古いランプから出てくる魔人。強い炎の呪文を唱える。氷が効く。',
   },
   // 王のミイラ兵（王のへや。アンクと いっしょに 出る。たおれても アンクの よみがえりの呪文で 生き返る）
   // ゆっくり 動く（speed 0.6）。アンクが たおれると くずれおちる（mummy_king の minionsFall）
@@ -118,7 +118,7 @@ export const MONSTERS_CH4 = {
     race: 'undead', size: 'm', hit: 'slash', speed: 0.6,
     resist: { fire: 1.5, light: 1.5, dark: 0.3, poison: 0, ice: 0.9, sleep: 0.3, confuse: 0.6 }, drops: { common: ['moonherb', 8], rare: ['seed_str', 288] },
     actions: [{ w: 4, id: 'attack' }, { w: 1, id: 'm_mummy_bandage' }, { w: 1, id: 'm_mummy_grab' }],
-    desc: '王のへやを守る、金のかざりをつけたミイラ兵。ミイラの王の呪文で、何度でも生き返る。',
+    desc: '王の部屋を守る、金のかざりをつけたミイラ兵。ミイラの王の呪文で、何度でも生き返る。',
   },
 
   // ── ボス（Step 4・王家のピラミッドの 王のへや）──
@@ -138,9 +138,9 @@ export const MONSTERS_CH4 = {
     ],
     phases: [
       { hpBelow: 0.5, msg: ['アンクは、つえを高くかかげた！', 'ひつぎのふたが開いて、王のミイラ兵が起き上がった！'], summon: ['royal_mummy', 'royal_mummy'] },
-      { hpBelow: 0.25, msg: ['アンクの目が、まっかにもえ上がった！', '「王のいかり」…アンクの攻撃力が上がった！'], buff: { atk: 1.3 } },
+      { hpBelow: 0.25, msg: ['アンクの目が、真っ赤にもえ上がった！', '「王のいかり」…アンクの攻撃力が上がった！'], buff: { atk: 1.3 } },
     ],
-    desc: '王家のピラミッドの「王のへや」で、月の鏡を守るミイラの王。古い言葉をとなえ始めたら、よみがえりの呪文の前触れ。アンクに大きなダメージをあたえて止めよう。アンクをたおすと、王のミイラ兵もくずれおちる。',
+    desc: '王家のピラミッドの「王の部屋」で、月の鏡を守るミイラの王。古い言葉を唱え始めたら、よみがえりの呪文の前触れ。アンクに大きなダメージを与えて止めよう。アンクを倒すと、王のミイラ兵もくずれおちる。',
   },
 
   // ── 南の砂ばく（Step 5。南の 砂嵐の 切れ目の 先。Lv34〜36）──
@@ -170,7 +170,7 @@ export const MONSTERS_CH4 = {
       { w: 4, id: 'attack' }, { w: 3, id: 'm_dark_sting' }, { w: 2, id: 'm_scissor_combo' },
       { w: 1, id: 'm_dark_stance', cond: 'notRecent:m_dark_stance' },
     ],
-    desc: '夜の南の砂漠にあらわれる、黒いサソリ。毒ばりでさしてくる。黒いはさみを大きくひらいたら、反撃の構え。氷と雷がよく効く。',
+    desc: '夜の南の砂漠に現れる、黒いサソリ。毒ばりでさしてくる。黒いはさみを大きくひらいたら、反撃の構え。氷と雷がよく効く。',
   },
 
   // ── ボス（Step 5・夜の 宮殿の 王の間）──
@@ -184,13 +184,13 @@ export const MONSTERS_CH4 = {
     mirage: {
       cycle: 3, mirror: 3, laugh: [6, 10], cloneAtk: 0.55, cloneActions: [{ w: 1, id: 'attack' }],
       remake: 'm_zaid_mirage', laughBy: 'ザイードの笑い声',
-      intro: ['大臣ザイードのすがたが、3人にふえた！', '（どれが本物だ…？よく見ると、何かがちがうような…）'],
+      intro: ['大臣ザイードの姿が、3人に増えた！', '（どれが本物だ…？よく見ると、何かがちがうような…）'],
     },
     actions: [
       { w: 3, id: 'attack' }, { w: 3, id: 'm_zaid_sandfire' }, { w: 2, id: 'm_zaid_sandshot' },
       { w: 2, id: 'm_zaid_whisper', cond: 'notRecent:m_zaid_whisper' },
     ],
-    desc: '女王ネフィをあやつっていた大臣。まぼろしの分身をつれている。分身を攻撃すると消えるが、まぼろしのわらいでMPをへらされる。本物の足元にだけ、小さな影がある。月の鏡（道具）をかざすと、分身が消えて、本物は1回動けなくなる。',
+    desc: '女王ネフィを操っていた大臣。まぼろしの分身をつれている。分身を攻撃すると消えるが、まぼろしの笑いでMPを減らされる。本物の足元にだけ、小さな影がある。月の鏡（道具）をかざすと、分身が消えて、本物は1回動けなくなる。',
   },
   // 砂の魔神ザイード（真の すがた）: 2回行動。砂嵐・魔神の大ぶり・砂の手。からだの まわりで 砂が うずを まいたら（前ぶれ）、つぎの 番に 砂の大うず
   zaid_demon: {
@@ -204,7 +204,7 @@ export const MONSTERS_CH4 = {
     phases: [
       { hpBelow: 0.5, msg: ['ザイードの体の砂が、赤くもえ上がった！', '砂の魔神ザイードは、いかりくるっている…！'], buff: { atk: 1.15 } },
     ],
-    desc: '大臣ザイードの本当のすがた。水鏡の魔人モルガナのしもべ。氷と風がよく効き、炎と爆発は効きにくい。体のまわりで砂がうずをまき始めたら、次の番に「砂の大うず」。身を守ろう。',
+    desc: '大臣ザイードの本当の姿。水鏡の魔人モルガナのしもべ。氷と風がよく効き、炎と爆発は効きにくい。体の周りで砂がうずをまき始めたら、次の番に「砂の大うず」。身を守ろう。',
   },
 
   // ── 砂の港ドゥナの 谷・砂の古城・砂の海（Step 6。Lv34〜36）──
@@ -222,7 +222,7 @@ export const MONSTERS_CH4 = {
     race: 'material', size: 'm', hit: 'slash',
     resist: { bolt: 1.4, blast: 1.25, fire: 0.8, ice: 0.9, poison: 0, sleep: 0, confuse: 0.3, blind: 0.5 }, drops: { common: ['silver_shard', 12], rare: ['seed_def', 120] },
     actions: [{ w: 4, id: 'attack' }, { w: 2, id: 'm_armor_sweep' }, { w: 1, id: 'm_armor_guard', cond: 'notRecent:m_armor_guard' }],
-    desc: '砂の古城をさまよう、からっぽのよろい。重い剣で、まとめてなぎはらう。たてをかまえると、守りが上がる。雷と爆発がよく効く。',
+    desc: '砂の古城をさまよう、空っぽのよろい。重い剣で、まとめてなぎはらう。たてをかまえると、守りが上がる。雷と爆発がよく効く。',
   },
 
   // ── ボス（Step 6・砂の海の 上。すなかぜ号の かんぱんで たたかう）──
@@ -239,9 +239,9 @@ export const MONSTERS_CH4 = {
     ],
     phases: [
       { hpBelow: 0.5, msg: ['砂クジラは、背中から高く砂を吹き上げた！', '砂の海から、砂ザメたちがおしよせてきた！'], summon: ['sand_shark', 'sand_shark'] },
-      { hpBelow: 0.25, msg: ['砂クジラの赤い目が、ぎらりと光った！', '砂クジラの動きが、すばやくなった…！'], speed: 1.25 },
+      { hpBelow: 0.25, msg: ['砂クジラの赤い目が、ぎらりと光った！', '砂クジラの動きが、素早くなった…！'], speed: 1.25 },
     ],
-    desc: '砂の海の主。とても大きなクジラ。あやしい力で、あばれている。砂の中にもぐったら、次の番まで攻撃がとどかない。「砂がもり上がった」ら、大ジャンプが来る。身を守ろう。雷と氷がよく効き、炎と風は効きにくい。',
+    desc: '砂の海の主。とても大きなクジラ。あやしい力で、暴れている。砂の中にもぐったら、次の番まで攻撃が届かない。「砂がもり上がった」ら、大ジャンプが来る。身を守ろう。雷と氷がよく効き、炎と風は効きにくい。',
   },
 };
 

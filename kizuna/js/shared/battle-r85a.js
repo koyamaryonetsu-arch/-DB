@@ -26,9 +26,9 @@
 //   r85aAfter（行動の あと・身を 守る）・r85aDamage（damage）・r85aPub（pub）
 // ai.js から よぶ: r85aLocked（canUse）・r85aPlan（オートの 動き）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { mpCost, weaponOk } from './stats.js?v=2c05a166649e';
+import { JOBS } from './data/jobs.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { mpCost, weaponOk } from './stats.js?v=b4a0d7e779b4';
 
 export const R85A_LINE = ['tabi_madoshi', 'lina', 'doramata'];
 // となえて いられる 行動の 回数・ふつうの 呪文の 倍・早口の 行動ゲージ
@@ -71,7 +71,7 @@ export function r85aMagic(b, c, a, cmd, ev, powMult, targets) {
   let pow = powMult;
   if (r85aBig && !ch) {
     if (c.side !== 'enemy') {
-      ev.lines.push('しかし、となえていないので、呪文が形にならなかった…');
+      ev.lines.push('しかし、唱えていないので、呪文が形にならなかった…');
       return true;
     }
     pow *= ENEMY_BIG;
@@ -82,7 +82,7 @@ export function r85aMagic(b, c, a, cmd, ev, powMult, targets) {
     ev.upd.push(c);
     if (!r85aBig) {
       pow *= CHANT_BOOST;
-      ev.lines.push('となえておいた力がのって、呪文が強くなった！');
+      ev.lines.push('唱えておいた力がのって、呪文が強くなった！');
     }
   }
   const ab = { ...a, effect: rest };
@@ -126,7 +126,7 @@ function giga(b, c, a, ev, pow, targets) {
   const used = Math.max(0, (c.mp || 0) + paid);
   c.mp = 0;
   ev.upd.push(c);
-  ev.lines.push(`${c.name}は、のこりのMPを全部ときはなった！（MP${used}）`);
+  ev.lines.push(`${c.name}は、残りのMPを全部解き放った！（MP${used}）`);
   const base = used * GIGA_PER;
   for (const t of targets) {
     if (!t.alive) continue;
@@ -166,14 +166,14 @@ export function r85aEffect(b, c, a, eff, ev) {
   c.r85aChant = { left: CHANT_LEFT };
   ev.r85aChant = c.id;
   ev.upd.push(c);
-  if (again) ev.lines.push(`${c.name}は、もう一度となえなおした。`);
-  ev.lines.push('（となえている：一番強い呪文がうてる。ふつうの呪文なら強くなる）');
+  if (again) ev.lines.push(`${c.name}は、もう一度唱えなおした。`);
+  ev.lines.push('（唱えている：一番強い呪文がうてる。普通の呪文なら強くなる）');
   // 早口（ドラまた）: すぐに もう 1回 動ける
   const hk = JOBS[c.job]?.passive?.hayakuchi;
   if (hk && b.rng.chance(hk)) {
     ev.atbAfter = HAYAKUCHI_ATB;
     ev.r85aHaya = c.id;
-    ev.lines.push('早口で、あっというまにとなえ終わった！すぐに動ける！');
+    ev.lines.push('早口で、あっという間に唱え終わった！すぐに動ける！');
   }
   return true;
 }
@@ -187,7 +187,7 @@ export function r85aTurnStart(b, c, ev) {
     delete c.r85aChant;
     ev.r85aChantEnd = c.id;
     ev.upd.push(c);
-    if (c.alive) ev.lines.push(`${c.name}のとなえていた呪文が、消えてしまった…`);
+    if (c.alive) ev.lines.push(`${c.name}の唱えていた呪文が、消えてしまった…`);
     return;
   }
   ch.left--;
@@ -200,7 +200,7 @@ export function r85aAfter(b, c, ev) {
   delete c.r85aChant;
   ev.r85aChantEnd = c.id;
   ev.upd.push(c);
-  if (c.alive) ev.lines.push(`${c.name}のとなえた力が、消えてしまった…`);
+  if (c.alive) ev.lines.push(`${c.name}の唱えた力が、消えてしまった…`);
 }
 
 // ───────────── ダメージ（battle.js の damage）: たおれると 消える ─────────────

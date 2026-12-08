@@ -15,7 +15,7 @@ export const JOBS_R86A = {
   // ばくりゅうはの大よう ＋ おにの手のじごく先生 → 人とようかいのかけ橋
   yokai_bridge: {
     id: 'yokai_bridge', name: '人と妖怪の架け橋', kana: 'ひととようかいのかけはし', short: '架け橋', tier: 4, req: ['bakuryuha', 'jigoku_sensei'], family: 'phys', color: '#e8e4f0',
-    desc: '人の心と妖怪の力を、どちらも大切にする者。ばくりゅうはの大ようとおにの手の地獄先生をきわめ、仲間をたくさん守った者だけがなれる。かばって受けた力をためて、風にして敵に返す。',
+    desc: '人の心と妖怪の力を、どちらも大切にする者。ばくりゅうはの大ようと鬼の手の地獄先生を極め、仲間をたくさん守った者だけがなれる。かばって受けた力をためて、風にして敵に返す。',
     mods: { hp: 2.0, mp: 1.5, str: 2.0, def: 1.85, agi: 1.5, mag: 0.8, heal: 1.2 },
     weapons: ['sword', 'claw', 'staff', 'none'], shield: true, armor: ['cloth', 'gi', 'robe'], helm: false,
     perLv: { hp: 1.5, str: 1, def: 1 },
@@ -26,7 +26,7 @@ export const JOBS_R86A = {
   // 竜神けんのサムライ ＋ 八竜の炎術士・烈火 → 竜神の剣士
   ryujin_kenshi: {
     id: 'ryujin_kenshi', name: '竜神の剣士', kana: 'りゅうじんのけんし', short: '竜神剣士', tier: 4, req: ['ryujin_samurai', 'rekka'], family: 'phys', color: '#3a7ae8',
-    desc: '雷の竜と火の竜を、1本の刀にやどした剣士。竜神けんのサムライと八竜の炎術士・烈火をきわめ、雷と火竜の技をたくさん使った者だけがなれる。刀は、今の玉の力と炎の、敵によく効く方で切る。',
+    desc: '雷の竜と火の竜を、1本の刀に宿した剣士。竜神けんのサムライと八竜の炎術士・烈火を極め、雷と火竜の技をたくさん使った者だけがなれる。刀は、今の玉の力と炎の、敵によく効く方で切る。',
     mods: { hp: 1.75, mp: 1.9, str: 2.05, def: 1.4, agi: 1.85, mag: 0.85, heal: 1.15 },
     weapons: ['sword', 'dagger', 'none'], shield: false, armor: ['cloth', 'gi', 'heavy'], helm: true,
     perLv: { str: 1.5, agi: 1, hp: 0.5 },
@@ -39,8 +39,8 @@ export const R86A_PHANTOM = ['yokai_bridge', 'ryujin_kenshi'];
 
 // 神殿の うわさ（片方を きわめた 人に。名前は 出さない・物語の 先は 書かない）
 export const HINTS_R86A = {
-  yokai_bridge: '妖怪の力をおさえた半妖と、おにの手の先生。2人の道をきわめて仲間を守り抜いた者は、人と妖怪をつなぐ者になれるらしい…',
-  ryujin_kenshi: '7つの玉のサムライと、8ひきの火竜の炎術士。2つの道をきわめて雷と火竜をあやつった者は、2ひきの竜を刀にやどせるらしい…',
+  yokai_bridge: '妖怪の力をおさえた半妖と、鬼の手の先生。2人の道を極めて仲間を守り抜いた者は、人と妖怪をつなぐ者になれるらしい…',
+  ryujin_kenshi: '7つの玉のサムライと、8ひきの火竜の炎術士。2つの道を極めて雷と火竜を操った者は、2ひきの竜を刀に宿せるらしい…',
 };
 
 // 乗り物（data/vehicles.js に まぜる。その 幻の職業に なった 人の たなに だけ。絵は client/render/vehicle-r86a.js）

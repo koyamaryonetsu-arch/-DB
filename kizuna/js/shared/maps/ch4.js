@@ -1,21 +1,21 @@
 // 第4章「砂の海にしずむ星」の マップ
 // コガネ地方（フィールド）・北の古井戸・かれた地下水路（Step 2）・王都サファラと 宮殿の地下水路（Step 3）・王家のピラミッド（Step 4）
 // 村や ダンジョンの 形は south-rows.js・pyramid-rows.js（1文字 = 1マス）
-import { T, TILE_INFO, parseRows } from '../tiles.js?v=2c05a166649e';
-import { makeRng } from '../rng.js?v=2c05a166649e';
-import { npc } from './npc.js?v=2c05a166649e';
-import { SEA_PLACES } from './ch2.js?v=2c05a166649e';
+import { T, TILE_INFO, parseRows } from '../tiles.js?v=b4a0d7e779b4';
+import { makeRng } from '../rng.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b4a0d7e779b4';
+import { SEA_PLACES } from './ch2.js?v=b4a0d7e779b4';
 import {
   buildSouth, southZoneAt, southAreaName, southWeatherAt, southBgmAt, SOUTH_PLACES, SOUTH_POS, SOUTH_LANDING, LANDING_BEACH, OASIS2, OASIS_CAMP,
   STORM_Y, STORM_FLAG, SAFARA_POS, PALACE_HALL, PYRAMID, PYRAMID_PLAZA, PYRAMID_POS, PYRAMID_FLAG,
   SOUTH_STORM_Y, SOUTH_STORM_FLAG, DUNA_GATE, DUNA_VALLEY,
-} from './south.js?v=2c05a166649e';
-import { HAMIL_ROWS, WELL_ROWS, CANAL1_ROWS, CANAL2_ROWS, CANAL3_ROWS, PALACE_CANAL_ROWS } from './south-rows.js?v=2c05a166649e';
-import { PYR1_ROWS, PYR_B1_ROWS, PYR2_ROWS, PYR3_ROWS, PYR4_ROWS } from './pyramid-rows.js?v=2c05a166649e';
+} from './south.js?v=b4a0d7e779b4';
+import { HAMIL_ROWS, WELL_ROWS, CANAL1_ROWS, CANAL2_ROWS, CANAL3_ROWS, PALACE_CANAL_ROWS } from './south-rows.js?v=b4a0d7e779b4';
+import { PYR1_ROWS, PYR_B1_ROWS, PYR2_ROWS, PYR3_ROWS, PYR4_ROWS } from './pyramid-rows.js?v=b4a0d7e779b4';
 // Step 6: 砂の港ドゥナ・砂の古城・砂の海（maps/duna.js）
-import { buildDunaMaps, DUNA_FLAG, DUNA_POS, DUNA_TOWN, DUNA_VALLEY_EXIT } from './duna.js?v=2c05a166649e';
+import { buildDunaMaps, DUNA_FLAG, DUNA_POS, DUNA_TOWN, DUNA_VALLEY_EXIT } from './duna.js?v=b4a0d7e779b4';
 // Step 7: 砂の底の神殿（maps/temple.js）
-import { buildTempleMaps, TEMPLE_MAPS, STAR_FLAG, CLEAR4_FLAG } from './temple.js?v=2c05a166649e';
+import { buildTempleMaps, TEMPLE_MAPS, STAR_FLAG, CLEAR4_FLAG } from './temple.js?v=b4a0d7e779b4';
 
 const HAM = SOUTH_PLACES.hamil;
 const H = (x, y) => [HAM.x + x, HAM.y + y];
@@ -632,7 +632,7 @@ function pyramid() {
       { id: 'py1_w', x: 2, y: 10, item: 'magic_water', n: 2 },
       { id: 'py1_e', x: 29, y: 15, item: 'elf_drink' },
     ],
-    signs: [{ x: 15, y: 10, text: '石の文字ばんに、こう書いてある。\n「王の歌を、王のじゅんに。\nまちがえし者は、ミイラのへやへ落ちる」' }],
+    signs: [{ x: 15, y: 10, text: '石の文字ばんに、こう書いてある。\n「王の歌を、王のじゅんに。\nまちがえし者は、ミイラの部屋へ落ちる」' }],
     warps: [
       { x: st.exit1.x, y: st.exit1.y, to: { map: 'south', x: PYRAMID_POS.door.x + 0.5, y: PYRAMID_POS.door.y + 1.6, dir: 'down' } },
       { x: st.up1.x, y: st.up1.y, to: toward(st.down2, 'pyramid2', -1, 'up') },
@@ -743,7 +743,7 @@ function pyramid() {
       ...[7, 8, 9, 17, 18, 19].map((x) => ({ x, y: 12, script: 'c4_pyr_glyph4' })),
     ],
     zoneAt: zoneRect([[5, 1, 21, 8, 'safe:boss'], [10, 9, 16, 11, 'safe:stairs'], [1, 13, 6, 17, 'safe:hidden'], [9, 17, 17, 18, 'safe:entry']], 's_pyr4'),
-    areaName: (x, y) => (y <= 8 ? '王のへや' : '王家のピラミッド　4階'),
+    areaName: (x, y) => (y <= 8 ? '王の部屋' : '王家のピラミッド　4階'),
     spawnCounts: { s_pyr4: 3 },
   });
   gateAt(p4, A4.crack.x, A4.crack.y, T.CAVE_FLOOR, PYR_CRACK_FLAG);

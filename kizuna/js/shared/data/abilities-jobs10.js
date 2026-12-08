@@ -25,7 +25,7 @@ export const JOB10_ABILITIES = {
   rm_mahouken: {
     name: '稲妻の魔法剣', kana: 'いなずまのまほうけん', kind: 'skill', job: 'ryumajin', mp: 14, target: 'enemy',
     effect: { type: 'phys', mult: 3.1, element: 'bolt', critBonus: 0.1 },
-    desc: '剣に稲妻の呪文をこめて、そのまま切りおろす魔法剣。敵1体に雷の大ダメージ。会心も出やすい。', cast: '{a}は、剣に稲妻をよびこんだ…！', anim: 'r40_magic_sword',
+    desc: '剣に稲妻の呪文をこめて、そのまま切りおろす魔法剣。敵1体に雷の大ダメージ。会心も出やすい。', cast: '{a}は、剣に稲妻を呼びこんだ…！', anim: 'r40_magic_sword',
   },
   rm_otakebi: {
     name: '竜魔のおたけび', kana: 'りゅうまのおたけび', kind: 'skill', job: 'ryumajin', mp: 14, target: 'enemies', role: 'sup',
@@ -36,12 +36,12 @@ export const JOB10_ABILITIES = {
         { type: 'atbSet', sub: 40, chance: 0.5, msg: '{t}は、おたけびにすくみ上がった！', failMsg: '{t}は、ふみとどまった！' },
       ],
     },
-    desc: '竜のようなおたけびで、あたりをふるわせる。敵全体の攻撃力が下がり、すくんで止まる敵もいる。', cast: '{a}の、竜魔のおたけび！', anim: 'warcry',
+    desc: '竜のようなおたけびで、辺りをふるわせる。敵全体の攻撃力が下がり、すくんで止まる敵もいる。', cast: '{a}の、竜魔のおたけび！', anim: 'warcry',
   },
   rm_mamori: {
     name: '竜闘気の守り', kana: 'どらごにっくおーらのまもり', kind: 'skill', job: 'ryumajin', mp: 22, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [100, 125], thr: 50 }, { type: 'buff', stat: 'def', mult: 1.35, dur: 40 }] },
-    desc: '竜闘気を大きく広げて、仲間をつつむ。仲間全員のHPを回復して、守備力も上がる。', cast: '{a}の竜闘気が、仲間みんなをつつみこんだ！', anim: 'r40_aura_guard',
+    desc: '竜闘気を大きく広げて、仲間を包む。仲間全員のHPを回復して、守備力も上がる。', cast: '{a}の竜闘気が、仲間みんなを包み込んだ！', anim: 'r40_aura_guard',
   },
   rm_honoo: {
     name: '竜魔の大火炎', kana: 'りゅうまのだいかえん', kind: 'skill', job: 'ryumajin', mp: 20, target: 'enemies',
@@ -59,25 +59,25 @@ export const JOB10_ABILITIES = {
   nq_hikari: {
     name: '銀水晶の光', kana: 'ぎんずいしょうのひかり', kind: 'skill', job: 'neo_queen', mp: 12, target: 'enemy',
     effect: { type: 'magic', element: 'light', base: [125, 150], thr: 70 },
-    desc: '銀水晶から、まっすぐな銀色の光をはなつ。敵1体に光の大ダメージ。', cast: '{a}は、銀水晶を高くかかげた！', anim: 'r40_crystal',
-    masc: { name: '王の剣の光', kana: 'おうのけんのひかり', cast: '{a}は、王の剣を高くかかげた！', desc: '王の剣から、まっすぐな金色の光をはなつ。敵1体に光の大ダメージ。' },
+    desc: '銀水晶から、真っ直ぐな銀色の光を放つ。敵1体に光の大ダメージ。', cast: '{a}は、銀水晶を高くかかげた！', anim: 'r40_crystal',
+    masc: { name: '王の剣の光', kana: 'おうのけんのひかり', cast: '{a}は、王の剣を高くかかげた！', desc: '王の剣から、真っ直ぐな金色の光を放つ。敵1体に光の大ダメージ。' },
   },
   nq_kekkai: {
     name: 'クリスタルの結界', kana: 'くりすたるのけっかい', kind: 'skill', job: 'neo_queen', mp: 18, target: 'allies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.35, dur: 45 }, { type: 'regen', base: [22, 28], thr: 30, dur: 24 }] },
-    desc: 'すきとおったクリスタルのかべで、仲間をつつむ。仲間全員の守備力が上がり、少しずつ回復していく。', cast: '{a}のまわりに、クリスタルの結界がひろがった！', anim: 'r40_barrier',
+    desc: '透き通ったクリスタルのかべで、仲間を包む。仲間全員の守備力が上がり、少しずつ回復していく。', cast: '{a}の周りに、クリスタルの結界が広がった！', anim: 'r40_barrier',
   },
   nq_iyashi: {
     name: '月の女王のいやし', kana: 'つきのじょおうのいやし', kind: 'skill', job: 'neo_queen', mp: 24, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [150, 180], thr: 70 }, { type: 'cure', statuses: STATUS_ALL }] },
-    desc: 'やさしい月の女王の光が、みんなをつつむ。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}「みんな、もうだいじょうぶよ」', anim: 'r40_queen_heal',
-    masc: { name: '地球の王のいやし', kana: 'ちきゅうのおうのいやし', cast: '{a}「みんな、もうだいじょうぶだ」', desc: '地球の王のやさしい光が、みんなをつつむ。仲間全員のHPを大きく回復して、悪いじょうたいも治す。' },
+    desc: '優しい月の女王の光が、みんなを包む。仲間全員のHPを大きく回復して、悪いじょうたいも治す。', cast: '{a}「みんな、もうだいじょうぶよ」', anim: 'r40_queen_heal',
+    masc: { name: '地球の王のいやし', kana: 'ちきゅうのおうのいやし', cast: '{a}「みんな、もうだいじょうぶだ」', desc: '地球の王の優しい光が、みんなを包む。仲間全員のHPを大きく回復して、悪いじょうたいも治す。' },
   },
   nq_fukkatsu: {
     name: 'よみがえりの銀水晶', kana: 'よみがえりのぎんずいしょう', kind: 'skill', job: 'neo_queen', mp: 22, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 1 },
-    desc: '銀水晶の力を、一人にそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、銀水晶に心をこめた…', anim: 'revive',
-    masc: { name: 'よみがえりの黄金クリスタル', kana: 'よみがえりのおうごんくりすたる', cast: '{a}は、黄金のクリスタルに心をこめた…', desc: '地球の黄金のクリスタルの力を、一人にそそぐ。たおれた仲間1人を、元気いっぱいに生き返らせる。' },
+    desc: '銀水晶の力を、一人に注ぐ。倒れた仲間1人を、元気いっぱいに生き返らせる。', cast: '{a}は、銀水晶に心をこめた…', anim: 'revive',
+    masc: { name: 'よみがえりの黄金クリスタル', kana: 'よみがえりのおうごんくりすたる', cast: '{a}は、黄金のクリスタルに心をこめた…', desc: '地球の黄金のクリスタルの力を、一人に注ぐ。倒れた仲間1人を、元気いっぱいに生き返らせる。' },
   },
   nq_shizume: {
     name: 'やすらぎの月光', kana: 'やすらぎのげっこう', kind: 'skill', job: 'neo_queen', mp: 20, target: 'enemies',
@@ -88,7 +88,7 @@ export const JOB10_ABILITIES = {
         { type: 'status', status: 'sleep', chance: 0.3, turns: [1, 2] },
       ],
     },
-    desc: 'しずかな月の光で、あれた心をしずめる。敵全体に光のダメージ。そのままねむってしまう敵もいる。', cast: '{a}のまわりに、しずかな月の光がふりそそいだ…', anim: 'holy',
+    desc: '静かな月の光で、あれた心を静める。敵全体に光のダメージ。そのままねむってしまう敵もいる。', cast: '{a}の周りに、静かな月の光が降り注いだ…', anim: 'holy',
   },
   neo_queen_sig: {
     name: 'よみがえる月の王国', kana: 'よみがえるつきのおうこく', kind: 'skill', job: 'neo_queen', mp: 42, target: 'enemies',
@@ -99,7 +99,7 @@ export const JOB10_ABILITIES = {
         { type: 'heal', target: 'allies', base: [70, 90], thr: 50 },
       ],
     },
-    desc: '銀水晶の力をすべてときはなち、むかしの月の王国のかがやきをよみがえらせる。敵全体に光の大ダメージ。仲間全員のHPも回復する。', cast: '{a}「銀水晶よ、月の王国の光を！」', anim: 'neo_queen_sig',
-    masc: { name: 'ゴールデン・クリスタル', kana: 'ごーるでんくりすたる', cast: '{a}「地球の黄金のクリスタルよ、力を！」', desc: '地球の王の黄金のクリスタルが、大地をつつむ光をはなつ。敵全体に光の大ダメージ。仲間全員のHPも回復する。', anim: 'r40_king_sig' },
+    desc: '銀水晶の力を全てときはなち、昔の月の王国のかがやきをよみがえらせる。敵全体に光の大ダメージ。仲間全員のHPも回復する。', cast: '{a}「銀水晶よ、月の王国の光を！」', anim: 'neo_queen_sig',
+    masc: { name: 'ゴールデン・クリスタル', kana: 'ごーるでんくりすたる', cast: '{a}「地球の黄金のクリスタルよ、力を！」', desc: '地球の王の黄金のクリスタルが、大地を包む光を放つ。敵全体に光の大ダメージ。仲間全員のHPも回復する。', anim: 'r40_king_sig' },
   },
 };

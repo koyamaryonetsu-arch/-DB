@@ -26,16 +26,16 @@
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。しくみの ある ボスの しるし（b.mechBoss）も 立てる（shared/ai.js の mechBoss）
 // ・自動の 仲間（酒場の 人・家族の 仲間・魔物の 仲間）は、人が えらんで いる 時だけ、3回に 1回 正しい 色を 鳴らす。完全オートは 鳴らさない
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の c10Pick。魔物の 仲間は 半人ぶん・仲間なしの 2人／3人は bare）
-import { MONSTERS } from './data/monsters.js?v=2c05a166649e';
-import { ABILITIES } from './data/abilities.js?v=2c05a166649e';
-import { C10D_MIRARE, C10D_COPY } from './data/monsters-c10d.js?v=2c05a166649e';
-import { NARASU } from './data/abilities-c10d.js?v=2c05a166649e';
-import { C10D_B as C10D, C10D_POWER_B as C10D_POWER } from './maps/c10d-flags.js?v=2c05a166649e';
-import { TERU } from './data/abilities-c9b.js?v=2c05a166649e';
-import { SONG } from './data/abilities-c9d.js?v=2c05a166649e';
-import { canUse } from './ai.js?v=2c05a166649e';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=2c05a166649e';
-import { mirrorCopy, mirrorSkillOk } from './battle-temple.js?v=2c05a166649e';
+import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
+import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
+import { C10D_MIRARE, C10D_COPY } from './data/monsters-c10d.js?v=b4a0d7e779b4';
+import { NARASU } from './data/abilities-c10d.js?v=b4a0d7e779b4';
+import { C10D_B as C10D, C10D_POWER_B as C10D_POWER } from './maps/c10d-flags.js?v=b4a0d7e779b4';
+import { TERU } from './data/abilities-c9b.js?v=b4a0d7e779b4';
+import { SONG } from './data/abilities-c9d.js?v=b4a0d7e779b4';
+import { canUse } from './ai.js?v=b4a0d7e779b4';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=b4a0d7e779b4';
+import { mirrorCopy, mirrorSkillOk } from './battle-temple.js?v=b4a0d7e779b4';
 
 export { NARASU };
 export const MARK = 'm10d_mark';
@@ -110,7 +110,7 @@ export function setupC10d(b, lines) {
   } catch { /* */ }
   if (power) {
     b.c10dPower = POWER_K;
-    lines.push('ちからの水の力が、みんなの体にみなぎっている！（こうげきのダメージが上がる）');
+    lines.push('力の水の力が、みんなの体にみなぎっている！（攻撃のダメージが上がる）');
   }
   const mir = b.enemies.find((e) => e.species === C10D_MIRARE);
   const gates = b.enemies.filter((e) => MONSTERS[e.species]?.c10d?.kind === 'gate');
@@ -194,9 +194,9 @@ function setupMirror(b, m, lines) {
     rings: 0, hits: 0, misses: 0, breaks: 0, backs: 0, songs: 0, measures: 0, measureGuards: 0, copies: 0, copyGone: 0, autoRings: 0,
   };
   lines.push(
-    `${m.name}「ふわぁ…。光の弱い者たちが、のぼってきたか。」`,
+    `${m.name}「ふわぁ…。光の弱い者たちが、上ってきたか。」`,
     `${m.name}「わたしは、光をはかる鏡。わたしのまくは、そろった音でしか、われぬ。」`,
-    `（まくの色は、${m.c10v.colors.map(colorLabel).join('と')}！「音を鳴らす」で、${m.c10v.colors.length > 1 ? '2色とも、つづけて' : '同じ色を'}鳴らそう！）`,
+    `（まくの色は、${m.c10v.colors.map(colorLabel).join('と')}！「音を鳴らす」で、${m.c10v.colors.length > 1 ? '2色とも、続けて' : '同じ色を'}鳴らそう！）`,
   );
 }
 
@@ -237,7 +237,7 @@ export function c10dAfter(b, c, ev) {
     Object.assign(cp, { alive: false, hp: 0, ready: false, queued: false, telegraph: null });
     b.queue = b.queue.filter((q) => q.id !== cp.id);
     st.copyGone++;
-    post(ev).push(`スピカの光をあびて、${cp.name}は、すうっと消えた！`);
+    post(ev).push(`スピカの光を浴びて、${cp.name}は、すうっと消えた！`);
     ev.c10dCopyGone = { id: cp.id };
     ev.upd.push(cp);
   }
@@ -309,7 +309,7 @@ function gateTurn(b, c, ev, stuck) {
       v.colors = freshColors(b, c, 1);
       rename(c);
       st.shifts++;
-      ev.lines.push(`${v.base}の体の色が、${from.map(colorName).join('・')}から${v.colors.map(colorName).join('・')}にかわった！`);
+      ev.lines.push(`${v.base}の体の色が、${from.map(colorName).join('・')}から${v.colors.map(colorName).join('・')}に変わった！`);
       ev.c10dShift = { id: c.id, from, to: v.colors.slice() };
     }
   }
@@ -359,7 +359,7 @@ function mirrorTurn(b, c, ev, stuck) {
       v.measureReady = true;
       v.measureAim = t.id;
       st.measures++;
-      ev.lines.push(`${v.base}の目が、${t.name}をじろりと見た…！「いちばん光る者は、おまえか。」`, `（次に、${t.name}へ「光をはかる」が来る！${t.name}は「防御」でそなえよう！）`);
+      ev.lines.push(`${v.base}の目が、${t.name}をじろりと見た…！「一番光る者は、おまえか。」`, `（次に、${t.name}へ「光をはかる」が来る！${t.name}は「防御」で備えよう！）`);
       ev.c10dMeasureUp = { id: c.id, aim: t.id };
       ev.warn = true;
     }
@@ -395,7 +395,7 @@ function spawnCopy(b, m, ev, cf) {
     alive: true, atb: 0, ready: false, queued: false, buffs: {}, debuffs: {}, status: {}, telegraph: null, charge: 1, used: {}, recent: [],
   });
   st.copies++;
-  ev.lines.push(`${m.c10v.base}「…ふむ。おまえたちの光、うつしてやろう。」`, `鏡の中から、${cp.name}があらわれた！（スピカの「てらす」で、消せるかも…！）`);
+  ev.lines.push(`${m.c10v.base}「…ふむ。おまえたちの光、うつしてやろう。」`, `鏡の中から、${cp.name}が現れた！（スピカの「てらす」で、消せるかも…！）`);
   ev.c10dCopy = { id: cp.id, of: a.id, skill: skill || null };
   ev.warn = true;
   ev.upd.push(cp);
@@ -415,7 +415,7 @@ function breakVeil(b, e, ev) {
   st.breaks++;
   if (st.kind === 'mirror') v.daze = true;
   rename(e);
-  post(ev).push(`パリーン！${v.base}のまくが、われた！（今なら、こうげきが通る！）`);
+  post(ev).push(`パリーン！${v.base}のまくが、われた！（今なら、攻撃が通る！）`);
   (ev.c10dBreak = ev.c10dBreak || []).push(e.id);
   ev.warn = true;
   ev.upd.push(e);
@@ -473,7 +473,7 @@ function ring(b, c, ev) {
   const col = Number.isInteger(ch) && ch >= 0 && ch < COLOR_N ? ch : bestColor(b, c) ?? 0;
   ev.fx = { type: 'ability', anim: 'c10d_ring', actor: c.id, targets: [c.id], side: 'ally', color: col };
   ev.lines.length = 0;
-  ev.lines.push(`${c.name}は、星の音「${noteName(col)}」を鳴らした！${colorName(col)}の光が、ひろがっていく…！`);
+  ev.lines.push(`${c.name}は、星の音「${noteName(col)}」を鳴らした！${colorName(col)}の光が、広がっていく…！`);
   if (!st || st.won) {
     ev.lines.push('しかし、何も起こらなかった。');
     ev.c10dRing = { id: c.id, color: col, ok: false, hit: [], broke: [], unmark: [] };
@@ -542,7 +542,7 @@ function mark(b, c, ev) {
     v.colors = freshColors(b, c, 1);
     v.shiftLeft = cf.shift;
     rename(c);
-    post(ev).push(`${v.base}の体の色が、${v.colors.map(colorName).join('・')}にかわった！`);
+    post(ev).push(`${v.base}の体の色が、${v.colors.map(colorName).join('・')}に変わった！`);
   }
   ev.c10dMark = { id: c.id, to: t.id, color: col };
   ev.warn = true;
@@ -579,7 +579,7 @@ export function c10dDamage(b, c, t, dmg, info, ev) {
     dmg = Math.max(1, Math.round(dmg * c10dConf(t.species, b).veilK));
     if (ev && !ev.c10dVeilHit) {
       ev.c10dVeilHit = true;
-      post(ev).push(`（${t.c10v.base}の色のまくが、こうげきをはじいた…！）`);
+      post(ev).push(`（${t.c10v.base}の色のまくが、攻撃をはじいた…！）`);
     }
   }
   // ミラーレは たおれない（HP 1 で 止まる）

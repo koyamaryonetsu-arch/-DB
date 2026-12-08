@@ -11,7 +11,7 @@
 // ・gear: 装備（companions.js の RACE_GEAR を うわがき）
 // companions.js が まぜる。ここは ポケモンの ほのおの魔物（companions-pokemon.js）だけ import する
 
-import { FIRE_KIN } from './companions-pokemon.js?v=2c05a166649e';
+import { FIRE_KIN } from './companions-pokemon.js?v=b4a0d7e779b4';
 
 const Q = (o) => ({ rate: 0, breedOnly: true, recipeOnly: true, ...o });
 
@@ -31,7 +31,7 @@ export const FRIENDS_DQM = {
     growth: { hp: 0.95, mp: 0.85, str: 1.0, def: 1.4, agi: 1.1, mag: 0.95, heal: 0.75 },
     learn: [[1, 'm_tackle'], [3, 'm_harden'], [8, 'dq_gold_body'], [13, 'merami'], [18, 'dq_gold_rain'], [26, 'kabau'], [34, 'gd_wall']],
     passive: { gold: 1.3 },
-    note: '金でできたぷるりん。パーティーにいると、戦いのあとのお金がふえる。',
+    note: '金でできたぷるりん。パーティーにいると、戦いのあとのお金が増える。',
   }),
   // ───── 植物系 ─────
   rose_queen: Q({
@@ -55,7 +55,7 @@ export const FRIENDS_DQM = {
     learn: [[1, 'm_drain'], [3, 'mera'], [7, 'dq_lantern_lure'], [12, 'merami'], [17, 'dq_lantern'], [24, 'manusa'], [30, 'm_blaze']],
     // ふわふわの ゆうれい: 重い よろいや たては 持たない
     gear: { weapons: ['staff', 'dagger'], armor: ['cloth', 'robe'], shield: false, head: 'hat' },
-    note: 'ランタンにすむゆうれい。青い火で敵を焼き、まよわせる。',
+    note: 'ランタンにすむゆうれい。青い火で敵を焼き、迷わせる。',
   }),
   skeleton_king: Q({
     rank: 'S', after: 'gengar', names: ['ほねおう', 'ボーン', 'カタカタ', 'がいこつ'],
@@ -63,7 +63,7 @@ export const FRIENDS_DQM = {
     learn: [[1, 'm_darkslash'], [4, 'chikaratame'], [8, 'm_glare'], [13, 'tamashii'], [18, 'ms_soul'], [24, 'dq_bone_king'], [32, 'sm_jigo']],
     // 金の かんむり: かぶとは かぶれない
     gear: { head: false },
-    note: 'ほねの国の王様。闇の剣と、ほねの王のいかりで戦う。',
+    note: '骨の国の王様。闇の剣と、骨の王のいかりで戦う。',
   }),
   // ───── せいれい系 ─────
   koyomi_spirit: Q({
@@ -109,7 +109,7 @@ export const FRIENDS_DQM = {
     learn: [[1, 'm_bite'], [3, 'm_flame_breath'], [8, 'm_dragon_claw'], [13, 'dq_dark_breath'], [18, 'm_dragon_roar'], [24, 'm_blaze'], [30, 'dq_dragon_lord'], [38, 'dk_ikari']],
     // おじいちゃんの つえ（杖）と ローブ
     gear: { weapons: ['claw', 'staff'], armor: ['cloth', 'robe', 'heavy'] },
-    note: '竜王のまご。おこると大きな竜のすがたにかわり、炎をはく。',
+    note: '竜王のまご。おこると大きな竜の姿に代わり、炎をはく。',
     hint: '竜王のしるし ＋ ドラゴン系2ひき',
   }),
 };
