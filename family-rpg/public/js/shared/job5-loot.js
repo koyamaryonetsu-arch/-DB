@@ -100,3 +100,26 @@ export function jobStar5For(theme, mapLv, rng, { gold = false, jobs = null, owne
   }
   return list[list.length - 1];
 }
+
+// ───── 宝の地図の 主の 宝箱（T班の data/treasure.js の chestLoot が ★5 の 口の 時に chest.job5 を つける）─────
+// 宝箱の 中みは 洞窟の 形と いっしょに seed で 決まる（だれが 開けても 同じ）。★5 の 口だけは 開けた 時に 決める（world.js の openChest）:
+//   1. 開けた 人（主を 倒した 人。宝箱は 1人ずつ）の 今の 職業の ★5 の 武器（まだ 持って いない 時）
+//   2. もう 持って いれば、その 地図の テーマに 合う ほかの 職業の ★5（jobStar5For。持って いない 物を 先に）
+//   3. それも 出ない（地図 Lv が 足りない）時は 宝箱の もとの 中み（chest.item。今 ある 宝の洞窟の ★5）
+// 持って いる か … ふくろ・預かり所・装備（鍛えた +1〜 も もとの 武器で 数える）
+export function job5OwnedBy(c) {
+  const out = new Set();
+  const add = (id) => { const b = String(id || '').replace(/\+.*$/, ''); if (ITEMS_R117_JOB5[b]) out.add(b); };
+  for (const e of Array.isArray(c?.items) ? c.items : []) if (e && e.n > 0) add(e.id);
+  for (const e of Array.isArray(c?.bank?.items) ? c.bank.items : []) if (e && e.n > 0) add(e.id);
+  for (const id of Object.values(c?.equip || {})) add(id);
+  return out;
+}
+export function job5ChestItem(c, chest, rng) {
+  const info = chest?.job5;
+  if (!info) return chest?.item || null;
+  const owned = job5OwnedBy(c);
+  const mine = job5Of(c?.job);
+  if (mine && !owned.has(mine)) return mine;
+  return jobStar5For(info.theme, info.lv, rng, { gold: !!info.gold, owned }) || chest.item || null;
+}

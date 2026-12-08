@@ -14,6 +14,11 @@ import { itemSources, sourceText } from '../public/js/shared/item-sources.js';
 import { r88Parts, r88Short } from '../public/js/shared/gear-r88-view.js';
 import { maxPlus } from '../public/js/shared/data/forge.js';
 import { makeRng } from '../public/js/shared/rng.js';
+// T班の 主の 宝箱に つなぐ（data/treasure.js の chestLoot → world.js の openChest）
+import { chestLoot, TM_THEMES } from '../public/js/shared/data/treasure.js';
+import { job5ChestItem, job5OwnedBy } from '../public/js/shared/job5-loot.js';
+import { GameWorld } from '../public/js/shared/world/world.js';
+import { Bot } from './helpers.js';
 
 const IDS = Object.keys(ITEMS_R117_JOB5);
 const it = (id) => ITEMS[id];
@@ -169,4 +174,55 @@ test('jobStar5For: 地図の Lv で 出る 段・金の 地図・パーティー
   assert.ok(ITEMS_R117_JOB5[jobStar5For('fire', 50, rng, { owned: fire })]);
   // 関数の 乱数でも よい
   assert.ok(ITEMS_R117_JOB5[jobStar5For('wind', 50, () => 0.3)]);
+});
+
+// ★5 の 口に なった 主の 宝箱（金の 地図）
+function star5Chest(theme = 'lava', lv = 40) {
+  for (let i = 0; i < 500; i++) {
+    const r = chestLoot(makeRng(i * 7 + 1), lv, 'bossA', { theme, gold: true });
+    if (r.job5) return r;
+  }
+  return null;
+}
+
+test('主の 宝箱の ★5 の 口: 開けた 人の 職業の ★5 → 持って いれば テーマに 合う ほかの ★5 → 出ない 時は もとの 中み', () => {
+  const ch = star5Chest('lava', 40);
+  assert.ok(ch && TM_THEMES.lava.star5.includes(ch.item), '宝箱の もとの 中みは T班の ★5');
+  assert.deepEqual(ch.job5, { theme: 'lava', lv: 40, gold: true });
+  const rng = makeRng(3);
+  // 開けた 人の 今の 職業
+  assert.equal(job5ChestItem({ job: 'mage', items: [] }, ch, rng), 'j5_mage');
+  assert.equal(job5ChestItem({ job: 'pirate_king', items: [] }, ch, rng), 'j5_pirate_king');
+  // もう 持って いる（鍛えた +2 を 装備）→ 炎の テーマの ほかの ★5（持って いない 物）
+  const c = { job: 'mage', items: [{ id: 'j5_cook', n: 1 }], equip: { weapon: 'j5_mage+2' } };
+  assert.deepEqual([...job5OwnedBy(c)].sort(), ['j5_cook', 'j5_mage']);
+  for (let i = 0; i < 30; i++) {
+    const id = job5ChestItem(c, ch, rng);
+    assert.equal(it(id).theme, 'fire', id);
+    assert.ok(id !== 'j5_mage' && id !== 'j5_cook', id);
+  }
+  // 地図 Lv が 足りない（Lv26〜29 の ふつうの 地図）で 自分の 武器を 持って いれば もとの 中み
+  const low = { ...ch, job5: { theme: 'lava', lv: 27, gold: false } };
+  assert.equal(job5ChestItem({ job: 'mage', items: [{ id: 'j5_mage', n: 1 }] }, low, rng), ch.item);
+  // ★5 で ない 宝箱は そのまま
+  assert.equal(job5ChestItem({ job: 'mage' }, { item: 'herb' }, rng), 'herb');
+});
+
+test('主の 宝箱を 開けると、開けた 人の 職業の ★5 の 武器が 入る（world.js の openChest）', async () => {
+  const world = new GameWorld({ offline: true, rng: makeRng(11), rateLimit: false });
+  const bot = new Bot(world, 'ソラ');
+  await bot.login();
+  await bot.createAndPlay('warrior');
+  await bot.settle();
+  const s = [...world.sessions.values()].find((x) => x.char?.id === bot.char.id);
+  const c = s.char;
+  const ch = { id: 'tm_test_b0', x: 0, y: 0, ...star5Chest('bolt', 46) };
+  world.openChest(s, ch);
+  assert.ok(c.items.some((e) => e.id === 'j5_warrior' && e.n === 1), '戦士の ★5');
+  assert.ok(!c.items.some((e) => e.id === ch.item), 'もとの 中みは 入らない');
+  // 2つめの 宝箱（もう 持って いる）→ 雷の テーマの ほかの ★5
+  world.openChest(s, { ...ch, id: 'tm_test2_b0' });
+  const got = c.items.map((e) => e.id).filter((id) => ITEMS_R117_JOB5[id] && id !== 'j5_warrior');
+  assert.equal(got.length, 1);
+  assert.equal(it(got[0]).theme, 'thunder');
 });
