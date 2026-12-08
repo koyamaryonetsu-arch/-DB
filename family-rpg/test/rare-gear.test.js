@@ -147,7 +147,8 @@ test('店: レア装備は 売らない（★なし だけ）', () => {
 
 test('宝の洞窟: 地図の 名前に ちなんだ 装備が 出る（大地・岩・まぼろし・ねむり・秘密・古代・氷・炎）', () => {
   const rng = makeRng(31);
-  for (const [theme, th] of Object.entries(TM_THEMES)) {
+  // 第117回: ことばの なかまが あるのは 前の 3つの テーマ（earth・ice・lava）。新しい テーマは 近い 前の テーマの なかま（gearTheme）
+  for (const [theme, th] of Object.entries(TM_THEMES).filter(([, x]) => x.words)) {
     for (const word of th.words) {
       const grp = tmGroupOf(theme, word);
       if (theme === 'earth') assert.equal(grp, TM_WORD_GROUP[word], word);
@@ -174,10 +175,11 @@ test('宝の洞窟: 地図の 名前に ちなんだ 装備が 出る（大地�
     const it = ITEMS[r.item];
     if (it?.src !== 'tm') continue;
     rare++;
-    assert.ok(TM_THEME_GROUPS[info.theme].includes(it.grp), `${info.caveName}: ${it.name}`);
+    assert.ok(TM_THEME_GROUPS[TM_THEMES[info.theme].gearTheme].includes(it.grp), `${info.caveName}: ${it.name}`);
   }
   // 第64回 ⑥d: 主の 宝箱の レアは 75% → 50%（のこりは 素材）
-  assert.ok(rare > 160, `主の 宝箱は レアが 出やすい（${rare}/400）`);
+  // 第117回: 主の 宝箱は ごほうびの 表（テーマの 素材 45・前の 中み 50 …。data/treasure.js の tmBossRewards）。前の 中みの 半分が レア
+  assert.ok(rare > 70, `主の 宝箱は レアが 出やすい（${rare}/400）`);
 });
 
 test('宝の洞窟: 地図の レベルが 高いほど 強い（ランクと レア度）。第5章の 地図 Lv10〜12 は 店（ランク7）と おなじ〜1つ上', () => {
@@ -223,7 +225,8 @@ test('宝の洞窟: こうふくの靴は ある ときだけ・主の 宝箱で
     let got = 0;
     for (let i = 0; i < 4000; i++) if (chestLoot(makeRng(i), 12, 'bossA', { theme: 'earth', word: '大地' }).item === 'koufuku_kutsu') got++;
     const p = got / 4000;
-    assert.ok(p > 0.04 && p < 0.12, `主の 宝箱 ${(p * 100).toFixed(1)}%`);
+    // 第117回: 主の 宝箱の 前の 中みは ごほうびの 表の 5わり（tmBossRewards）なので 半分
+    assert.ok(p > 0.015 && p < 0.06, `主の 宝箱 ${(p * 100).toFixed(1)}%`);
     assert.equal(luckyShoesRate(3, 'bossA'), 0, '低い 地図では 出ない');
   } finally {
     if (had) ITEMS.koufuku_kutsu = had;

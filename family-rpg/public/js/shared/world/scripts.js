@@ -20,8 +20,6 @@ import { unstickAll } from './hazards.js';
 import { MAPS, isBlocked } from '../maps/index.js';
 // 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
 import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js';
-// 第89回: 宝の地図を えらんで いる 人（だいほんが 終わっても えらび おわるまで「えらんで いる」。world/tm-ask.js）
-import { tmHold } from './tm-ask.js';
 
 let runSeq = 1;
 
@@ -121,7 +119,6 @@ export class ScriptRun {
         if (m.runId !== this.id) continue;
         m.runId = null;
         if (m.busy === 'script') m.busy = null;
-        tmHold(this.world, m);
       }
     }
   }
@@ -137,7 +134,6 @@ export class ScriptRun {
       if (m.runId === this.id) {
         m.runId = null;
         if (m.busy === 'script') m.busy = null;
-        tmHold(this.world, m);
         this.world.send(m, { t: 'scriptEnd', runId: this.id });
         this.world.sendSelf(m);
       }
@@ -520,8 +516,9 @@ export class ScriptRun {
         case 'look':
         // 第6章: 時の砂時計の 砂の うず（client/time-shift.js）
         case 'timeShift':
-        // 第89回: 宝の地図が いっぱいの 時に その 場で どれを 捨てるか 聞く（['tmAsk', sid, 新しい 地図]。world/treasure.js）
-        case 'tmAsk':
+        // 第117回 T班: 魔物の 卵の 絵（['showEgg', 卵]。卵が かえる 所。world/eggs.js・client/ui/eggs.js）
+        //   （第89回の 'tmAsk'〈宝の地図が いっぱいの 時に えらぶ〉は 第117回で なくした）
+        case 'showEgg':
         // 第94回 A班: 見はらし台で 画面を 広く 引く（['c10Wide', true/false]。client/c10a-view.js）
         case 'c10Wide':
           this.batch.push(step);

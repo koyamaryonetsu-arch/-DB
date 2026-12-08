@@ -5,6 +5,7 @@
 //   第68回 C: 地図 Lv36〜40 も（node tools/sim-boss.mjs 30 tm 35,36,37,38,39,40）
 //   第74回 C: 地図 Lv41〜45 も（node tools/sim-boss.mjs 30 tm 40,41,42,43,44,45。主人公の レベルは 99 で 止めない）
 //   第80回 C: 地図 Lv46〜50 も（node tools/sim-boss.mjs 30 tm 45,46,47,48,49,50）
+//   第117回 T班: 主は 40しゅ（10テーマ × 4）。ONLY=tm_lich,… で 主を しぼる・GOLD=1 で 金の 地図の 強さ（TM_GOLD_POW・TM_GOLD_LV。金の 地図だけの 主）
 //   めやす … 店の 装備だけ（その ころの 店の いちばん よい 装備）で 勝率 3〜5割、レア装備（その ころ 手に入る ★）で レベル＋3〜5 なら 8〜9割
 //   パーティーは tools/sim.js と おなじ 4人（せんし・そうりょ・まほう・ぶとう・職業Lv10）。レア装備は tools/sim-rare.mjs の KITS
 //   店 … GEAR 33（王都サファラの ランク6）・38（ランク6＋α）・42（ドゥナの ランク7＋ボスの アクセサリー。第5章の 店は まだ ない）
@@ -15,7 +16,7 @@ import { kitParty } from './sim-rare.mjs';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { MAX_LEVEL } from '../public/js/shared/stats.js';
 import { MONSTERS_TM } from '../public/js/shared/data/monsters-tm.js';
-import { caveInfo, bossLvOf, tmBossPow, TM_BOSS_ADJ } from '../public/js/shared/data/treasure.js';
+import { bossLvOf, tmBossPow, TM_BOSS_ADJ, tmFlagsOf, TM_GOLD_POW } from '../public/js/shared/data/treasure.js';
 import { SD_GUARDS, sdGuardian } from '../public/js/shared/data/secret.js';
 import { sdGuardStrength } from '../public/js/shared/data/secret-guard.js';
 
@@ -49,12 +50,13 @@ export function dragonRun(lv, kit, know, seed) {
   return runBattle(bossParty(lv, kit), fixedOf('lab_dragon'), { seed, boss: true, ...(know ? { knowsLab: true } : { labNaive: true, ignoreStance: true }) });
 }
 // 宝の洞窟の 主: 地図 Lv L の 主（6しゅ の どれか）。主の レベルは いちばん 深い 洞窟（6階）の とき
-export function tmRun(L, sp, lv, kit, seed, pow = null) {
-  return runBattle(bossParty(lv, kit), [sp], { seed, boss: true, enemyLv: tmBossLv(L), enemyPow: pow ?? tmBossPow(L, sp), enemyCurve: true });
+export function tmRun(L, sp, lv, kit, seed, pow = null, gold = false) {
+  const p = (pow ?? tmBossPow(L, sp)) * (gold ? TM_GOLD_POW : 1);
+  return runBattle(bossParty(lv, kit), [sp], { seed, boss: true, enemyLv: tmBossLv(L, gold), enemyPow: p, enemyCurve: true });
 }
-// いちばん 深い 洞窟の 主の レベル
-export function tmBossLv(L) {
-  const s = [...Array(4000).keys()].find((x) => caveInfo(x, L).floors === Math.min(6, 2 + Math.floor((L - 1) / 2) + 1)) ?? 1;
+// 主の レベル（第117回: 前の いちばん 深い 洞窟の 階で きめる〈data/treasure.js の tmRefFloors〉。gold … 金の 地図）
+export function tmBossLv(L, gold = false) {
+  const s = [...Array(4000).keys()].find((x) => tmFlagsOf(x).gold === gold) ?? 1;
   return bossLvOf(s, L);
 }
 // ひみつのダンジョンの 番人（f 階・番人 sp）
@@ -92,12 +94,14 @@ if (process.argv[1].endsWith('sim-boss.mjs')) {
     console.log('■ 宝の洞窟の 主（主の レベル＋3 の 4人・その ころの 店の 装備・職業Lv10・完全オート。6しゅ の 平均と 1しゅ ずつ）');
     for (const L of process.argv[4].split(',').map(Number)) {
       // 第74回 C: 地図 Lv41〜45 は 主が Lv95〜104 なので、99 で 止めない（キャラの 上限。第111回 L班から Lv180。stats.js の MAX_LEVEL）
+      const gold = !!process.env.GOLD;
       const plv = Math.min(MAX_LEVEL, Math.round(tmBossLv(L)) + 3);
       let w = 0, t = 0;
       const per = [];
-      for (const sp of Object.keys(MONSTERS_TM)) {
+      const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
+      for (const sp of Object.keys(MONSTERS_TM).filter((x) => (only ? only.includes(x) : !gold || MONSTERS_TM[x].tmGold))) {
         const pow = process.env.POW ? Math.round(Number(process.env.POW) * (TM_BOSS_ADJ[sp] ?? 1) * 100) / 100 : null;
-        const res = [...Array(N).keys()].map((i) => tmRun(L, sp, plv, 'shopT', seedOf(i), pow));
+        const res = [...Array(N).keys()].map((i) => tmRun(L, sp, plv, 'shopT', seedOf(i), pow, gold));
         const k = res.filter((r) => r.outcome === 'win').length;
         per.push(`${MONSTERS_TM[sp].name.replace(/^.*の/, '')}${pct(k, N).trim()}`);
         w += k; t += N;

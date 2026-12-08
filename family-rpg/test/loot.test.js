@@ -3,8 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ITEMS, EQUIP_RANKS, RANK_MAX, SLOTS } from '../public/js/shared/data/items.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
+import { MONSTERS_TM2 } from '../public/js/shared/data/monsters-tm2.js';
 import { SHOPS, STAR_TRADES, shopItems } from '../public/js/shared/data/shops.js';
-import { monsterDrops, rollDrops, stealPick, DROP_N } from '../public/js/shared/data/loot.js';
+import { monsterDrops, rollDrops, stealPick, DROP_N, RARE_DROP_DIV } from '../public/js/shared/data/loot.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { startFieldBattle } from '../public/js/shared/world/battles.js';
 import { upgradeSave } from '../public/js/shared/world/save.js';
@@ -72,6 +73,13 @@ test('落とす物: 普通の 魔物は「よく」と「レア」、ボスは �
     const list = monsterDrops(sp);
     for (const d of list) assert.ok(ITEMS[d.item], `${sp}: ${d.item}`);
     if (m.breedOnly || !(m.exp > 0)) continue; // 配合だけ・物語の 敵
+    // 第117回: 宝の地図 2.0 の 主 34しゅは ボスの 品で なく テーマの 素材を かならず 落とす（ごほうびは 主の 宝箱。test/treasure-v2-r117.test.js）
+    if (m.boss && MONSTERS_TM2[sp]) {
+      const bonus = list.filter((d) => d.kind === 'bonus');
+      assert.equal(bonus.length, 1, `${sp} の 素材`);
+      assert.equal(ITEMS[bonus[0].item].type, 'mat', `${sp}: 素材`);
+      continue;
+    }
     if (m.boss) {
       const boss = list.filter((d) => d.kind === 'boss');
       assert.equal(boss.length, 1, `${sp} の ボスの 品`);
@@ -82,9 +90,11 @@ test('落とす物: 普通の 魔物は「よく」と「レア」、ボスは �
     const rare = list.find((d) => d.kind === 'rare');
     assert.ok(common && rare, `${sp} に よく落とす物と レアが ある`);
     // 第50回: 種の レアは 前の 1/3（96〜384回に 1回。test/seeds-r50.test.js）
-    if (ITEMS[rare.item].effect?.type === 'seed') assert.ok(rare.n >= 96 && rare.n <= 384, `${sp}: 種の レアは 96〜384回に 1回`);
-    else assert.ok(rare.n >= 32 && rare.n <= 128, `${sp}: レアは 32〜128回に 1回`);
-    assert.ok(common.n <= 32, `${sp}: よく落とす物は 32回に 1回より よく出る`);
+    //   第117回: ふつうの 敵の めずらしい 物は 半分（rare.n は 2倍）。きまりの 数は 前の 数（baseRate）で しらべる
+    assert.equal(rare.n, rareBaseN(rare) * RARE_DROP_DIV, `${sp}: めずらしい 物は 半分`);
+    if (ITEMS[rare.item].effect?.type === 'seed') assert.ok(rareBaseN(rare) >= 96 && rareBaseN(rare) <= 384, `${sp}: 種の レアは 96〜384回に 1回`);
+    else assert.ok(rareBaseN(rare) >= 32 && rareBaseN(rare) <= 128, `${sp}: レアは 32〜128回に 1回`);
+    assert.ok(rareBaseN(common) <= 32, `${sp}: よく落とす物は 32回に 1回より よく出る（装備・種は 半分の 前の 数）`);
     const r = ITEMS[rare.item];
     assert.ok(r.type === 'use' || r.type === 'acc' || SLOTS.includes(r.type), `${sp}: レアは 装備か 種`);
     if (r.type === 'use') assert.ok(r.effect?.type === 'seed', `${sp}: 道具の レアは 種`);
@@ -102,7 +112,8 @@ test('落とす物: 1体から 1つまで・レアは まれ・ボスは 必ず�
     if (got[0] === 'iron_claw') rare++;
     if (got[0] === 'herb') common++;
   }
-  assert.ok(rare > N / 64 * 0.8 && rare < N / 64 * 1.2, `レア ${rare}`);
+  // 第117回: めずらしい 物は 半分（64回に 1回 → 128回に 1回）
+  assert.ok(rare > N / 128 * 0.8 && rare < N / 128 * 1.2, `レア ${rare}`);
   assert.ok(common > N / 6 * 0.85 && common < N / 6 * 1.15, `よく ${common}`);
   // ボスの 品は かならず（第31回: ちなんだ レア装備も ときどき。1体から ボスの 品 ＋ 1つまで）
   for (let i = 0; i < 20; i++) {
@@ -144,13 +155,14 @@ async function fightWith(drops, runs = 1) {
 }
 
 test('落とす物: 手に入れると 図鑑に のる', { timeout: 60000 }, async () => {
-  const { c, bot } = await fightWith({ rare: ['iron_claw', 1] });
+  // 第117回: ふつうの 敵の めずらしい 物（装備）は 半分に なり「かならず」に できない。かならず 出る よく落とす 物（薬草）で しらべる
+  const { c, bot } = await fightWith({ common: ['herb', 1] });
   assert.equal(bot.battles.length, 1);
-  assert.equal(itemCount(c, 'iron_claw'), 1);
-  assert.equal(c.bestiary.pururin.drop_iron_claw, 1, '図鑑に 記録');
+  assert.ok(itemCount(c, 'herb') >= 1);
+  assert.equal(c.bestiary.pururin.drop_herb, 1, '図鑑に 記録');
   assert.ok(!c.bestiary.pururin.drop_jelly, 'まだ 手に入れていない 物は ？？？のまま');
   const lines = bot.battles[0].result?.lines || bot.battles[0].lines || [];
-  assert.ok(JSON.stringify(bot.battles[0]).includes('鉄のツメを持っていた'), JSON.stringify(lines).slice(0, 200));
+  assert.ok(JSON.stringify(bot.battles[0]).includes('薬草を持っていた'), JSON.stringify(lines).slice(0, 200));
 });
 
 test('ボスの 品は 1人 1つ（2回 倒しても 増えない）', { timeout: 60000 }, async () => {
@@ -196,3 +208,8 @@ test('家族の データを 合わせる: 両方で ボスの 品を もらっ�
   a2.items = a2.items.filter((e) => e.id !== 'rock_bangle');
   assert.equal(itemCount(mergeChars(b2, a2, t2), 'rock_bangle'), 0);
 });
+
+// 第117回: ふつうの 敵の めずらしい 物は 出る 数が 半分（loot.js RARE_DROP_DIV）。ここでは 前の 数（baseRate）で しらべる
+function rareBaseN(d) {
+  return Math.round(1 / (d.baseRate ?? d.rate));
+}
