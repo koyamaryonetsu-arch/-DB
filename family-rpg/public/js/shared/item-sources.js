@@ -10,6 +10,9 @@ import { ENCOUNTER_TABLES } from './data/encounters.js';
 import { NIGHT_ZONES } from './data/night.js';
 import { SHOPS } from './data/shops.js';
 import { MAPS } from './maps/index.js';
+// 第117回 G2班: 職業ごとの ★5 の 武器は 宝の地図の 主から（data/items-r117-job5.js・job5-loot.js）
+import { JOB5_THEME_NAMES } from './data/items-r117-job5.js';
+import { JOB5_TIER_LV } from './job5-loot.js';
 
 let cache = null;
 
@@ -19,6 +22,15 @@ export const EXTRA_SOURCES = {
   // 第90回 D班: お仕事いらい 36 の ごほうび（1回だけ）
   fq_star_charm: ['お仕事いらい「ルミナの、星をこわがる子どもたち」のごほうび'],
 };
+
+// 第117回 G2班: 職業ごとの ★5 の 武器の 入手先（「宝の地図の主（炎の地図・Lv30から。金の地図で出やすい）」）
+export function job5SourceText(id) {
+  const it = ITEMS[id];
+  if (it?.src !== 'job5') return '';
+  const th = JOB5_THEME_NAMES[it.theme];
+  const lv = JOB5_TIER_LV[it.jobTier];
+  return `宝の地図の主（${th ? `${th}の地図・` : ''}Lv${lv}から。金の地図で出やすい）`;
+}
 
 // 出現表 → その表を 使う 場所（{ map, name, field }）。昼の 表と 夜の 表は 同じ 場所
 function zonePlaces() {
@@ -131,6 +143,8 @@ export function itemSources(id, seen = () => true) {
   for (const name of d.shops.get(id) || []) out.push({ kind: 'shop', name });
   for (const name of d.chests.get(id) || []) out.push({ kind: 'chest', name });
   for (const name of EXTRA_SOURCES[id] || []) out.push({ kind: 'note', name });
+  const j5 = job5SourceText(id);
+  if (j5) out.push({ kind: 'note', name: j5 });
   return out;
 }
 

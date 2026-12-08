@@ -254,7 +254,7 @@ test('影の城の 宝箱（CASTLE_TREASURE）: 1〜12階に 1〜2こ。全部 �
   // 第91回: 第3部 第1章 第2幕の くぼ地の 武具屋の 品（ランク10・k 2.06〜。第3部の 品）も もっと あと
   //   第92回: 第3幕の 品も（items.js の PART3_LATE_ITEMS）
   for (const id of PART3_LATE_ITEMS) prizeR50.add(ITEMS[id]);
-  const swords = Object.values(ITEMS).filter((it) => it.type === 'weapon' && it.cat === 'sword' && !it.base && it.rank <= 10 && it.src !== 'alchemy' && it.src !== 'final' && it.src !== 'past' && it.src !== 'pastboss' && it.src !== 'road' && it.src !== 'tokei' && it.src !== 'clear6' && it.src !== 'c7' && it.src !== 'c7s' && it.src !== 'c7i' && it.src !== 'c8a' && it.src !== 'c8b' && it.src !== 'c8c' && it.src !== 'c8r' && it.src !== 'letter7' && !it.tmStep && !prizeR50.has(it) && !it.work);
+  const swords = Object.values(ITEMS).filter((it) => it.type === 'weapon' && it.cat === 'sword' && !it.base && it.rank <= 10 && it.src !== 'alchemy' && it.src !== 'final' && it.src !== 'past' && it.src !== 'pastboss' && it.src !== 'road' && it.src !== 'tokei' && it.src !== 'clear6' && it.src !== 'c7' && it.src !== 'c7s' && it.src !== 'c7i' && it.src !== 'c8a' && it.src !== 'c8b' && it.src !== 'c8c' && it.src !== 'c8r' && it.src !== 'letter7' && !it.tmStep && !prizeR50.has(it) && !it.work && it.src !== 'job5');
   // ソリトゥスの 夜明けの星の剣（B9。src: 'final'）は もっと 強い（いちばん 最後の 品）
   assert.ok(Object.values(ITEMS).filter((it) => it.src === 'final' && it.cat === 'sword').every((s) => s.atk > ITEMS.cs_castle_sword.atk));
   assert.equal(Math.max(...swords.map((s) => s.atk)), ITEMS.cs_castle_sword.atk);

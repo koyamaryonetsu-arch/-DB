@@ -402,3 +402,29 @@ test('まぼろしの 回ろう: ごほうびは 写し（もう もとの 品�
   giveRivalRewards([c], rv);
   assert.ok(c.gold > g, '2回めは お金');
 });
+
+// ───────────── G2班の ★5 武器（職業ごと 210本）と わく ─────────────
+test('★5 武器（G2班）: +5 まで 鍛えると わく 2つ。生まれつきの 効果は +3 ごとに 1 上がり、わくの 効果と 合わせて 効く', async () => {
+  const { job5Ids } = await import('../public/js/shared/job5-loot.js');
+  const { innateFx } = await import('../public/js/shared/gear-r88.js');
+  const ids = job5Ids();
+  assert.equal(ids.length, 210);
+  for (const id of ids) {
+    const top = upgradeId(id, 5);
+    assert.ok(ITEMS[top], top);
+    assert.equal(fxSlotsOpen(upgradeId(id, 3)), 1, id);
+    assert.equal(fxSlotsOpen(top), 2, id);
+    assert.equal(fxSlotV(top), FX_V_BY_STAR[5], '★5 の 値');
+  }
+  const id = ids[0];
+  const base = innateFx(id)[0];
+  const top = upgradeId(id, 5);
+  assert.equal(innateFx(top)[0].v, base.v + 1, '+3 ごとに 1');
+  const c = newCharacter({ id: 'j', name: 'ジョブ', job: 'warrior' });
+  c.equip.weapon = top;
+  const v = fxSlotV(top, 'tm_mat_fire');
+  c.gearFx = { [id]: [{ k: 'el_fire', v }] };
+  const t = gearFxTotals(c);
+  assert.equal(t.el_fire, v + 1 + (base.k === 'el_fire' ? base.v + 1 : 0), 'わくの 効果（鍛えた 分 +1）');
+  if (base.k !== 'el_fire') assert.equal(t[base.k], base.v + 1, '生まれつきの 効果も 効く');
+});

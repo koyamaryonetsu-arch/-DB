@@ -22,7 +22,8 @@ function subLine(c, id) {
   const fx = fxShort(fxListOf(c, id));
   if (fx) parts.push(`わく ${fx}`);
   const w = r88Short(id);
-  if (w) parts.push(`作品の力 ${w}`);
+  // 第117回 G2班: 職業ごとの ★5 の 武器は「職業の力」
+  if (w) parts.push(`${ITEMS[ITEMS[id]?.base || id]?.src === 'job5' ? '職業の力' : '作品の力'} ${w}`);
   const st = setLine(id, c);
   if (st) parts.push(`そろい ${st}`);
   return parts.join('・');

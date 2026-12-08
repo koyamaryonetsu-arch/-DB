@@ -31,6 +31,8 @@ import { takeTavernNews } from './recruit-share.js';
 import { boardPost, boardMessage } from './family-board.js';
 import { MONSTERS } from '../data/monsters.js';
 import { jobLabel } from '../job-label.js';
+// 第117回 G2班: 宝の地図の 主の 宝箱の ★5 は 開けた 人の 職業の ★5 の 武器（shared/job5-loot.js）
+import { job5ChestItem } from '../job5-loot.js';
 import { CH1_CLEAR_OBJECTIVE } from '../data/story.js';
 import { upgradeSave, repairChar } from './save.js';
 import { exportCode, parseCode, importChar } from './transfer.js';
@@ -1007,8 +1009,9 @@ export class GameWorld {
       steps.push(['say', null, `${c.name}は宝箱を開けた！\n${chest.gold}ゴールドを手に入れた！`]);
     } else {
       const n = chest.n || 1;
-      addItem(c, chest.item, n);
-      steps.push(['say', null, `${c.name}は宝箱を開けた！\n${ITEMS[chest.item].name}${n > 1 ? `を${n}個` : 'を'}手に入れた！`]);
+      const item = chest.job5 ? job5ChestItem(c, chest, this.rng) || chest.item : chest.item;
+      addItem(c, item, n);
+      steps.push(['say', null, `${c.name}は宝箱を開けた！\n${ITEMS[item].name}${n > 1 ? `を${n}個` : 'を'}手に入れた！`]);
       if (chest.item === 'cave_key') {
         c.objective = 'カギで、奥のとびらを開けよう';
         steps.push(['objective', c.objective]);

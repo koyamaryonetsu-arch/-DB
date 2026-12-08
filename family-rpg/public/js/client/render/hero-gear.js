@@ -1015,7 +1015,8 @@ function selfieStick(cv, F, W) {
   cv.poly(F.P([[p0 + 1.6, -0.9], [p0 + 3.3, -0.9], [p0 + 3.3, 0.9], [p0 + 1.6, 0.9]]), glow('#bfe8ff'), { n: [0, 0] });
   cv.part({ ol: 'none', cast: false });
   cv.ell(...F.T(p0 + 4.6, 0), 0.22, 0.22, cloth('#2a2a3a'), { n: [0, 0] });
-  sparkles(cv, F, [[p0 + 5.5, -2.0]], '#ffffff', W.fx ? FX_COL[W.fx] : '#bfe6ff');
+  // 第117回 G2班: ★5（fx 'shine'）の 自撮り棒も（FX_COL に ない 色は いつもの 色）
+  sparkles(cv, F, [[p0 + 5.5, -2.0]], '#ffffff', FX_COL[W.fx] || '#bfe6ff');
 }
 
 // ゲームの コントローラー（ながい ほうを ぶきの むきに。にぎり・十字キー・4つの ボタン・たれる コード）

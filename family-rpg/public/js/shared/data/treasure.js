@@ -377,7 +377,9 @@ export function chestLoot(rng, lv, kind = 'normal', cave = null) {
     if (k === 'mat') return { item: TM_THEMES[cave.theme].mat, n: tmMatCount(lv, cave) };
     if (k === 'star5') {
       const id = pickTmStar5(rng, lv, cave);
-      if (id) return { item: id };
+      // 第117回 G2班: ★5 の 口は 開けた 時に 開けた 人の 職業の ★5 の 武器に かえる（job5。world.js の openChest・shared/job5-loot.js の job5ChestItem）。
+      //   item は 前の まま（職業の ★5 が 出ない 時の 中み）
+      if (id) return { item: id, job5: { theme: cave.theme, lv, gold: !!cave.gold } };
     }
   }
   return r88TmLoot(rng, lv, kind, chestLootBase(rng, lv, kind, gearCave(cave)));
