@@ -101,6 +101,8 @@ function power(job, lv, rank) {
   const b = new Battle({ rng: makeRng(1), allies: [{ char: c, auto: true, kind: 'support', tactics: 'balanced' }], enemies: ['rockman'], canFlee: false });
   const tg = b.enemies[0]; tg.resist = {}; const me = b.allies[0];
   tg.dfn = tg.def = Math.round(st.atk * 0.4); tg.hp = tg.maxHp = 9999999;
+  // 第117回 S班: とくいな 場面（はじめの 番・HP の 多い 敵 など。skill-identity.js）は 見ない（ふつうの 時の 強さで くらべる）
+  b.idnOff = 'scene';
   const out = {};
   for (const [, id] of JOBS[job].learn) {
     let e = 0;
