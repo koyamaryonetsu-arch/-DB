@@ -1521,6 +1521,13 @@ body.talking .mon-pop { top: 26%; }
 .dual-cmd { color: #ffd66b; font-weight: bold; }
 .with-line { display: block; font-size: 0.66em; line-height: 1.15; color: #ffe9b0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .menu .tag.hira { color: #ffe066; }
+/* 第119回 R7: もうすぐ ひらめきそうな 技の 名前は 黄色の 文字（種類の 色〈赤・緑・青の うすい 色〉より はっきり 黄色。少し 光らせて、
+   MP が たりない 灰色〈.dis で うすく〉・使わない の 印・★ と まざっても 分かる）。説明の まどの「もうすぐひらめきそう！」も 黄色 */
+#battle .b-cmd .menu .item .hsoon { color: #ffe23d; text-shadow: 0 0 5px rgba(255, 200, 0, 0.6), 0 1px 0 rgba(0, 0, 0, 0.6); }
+#battle .b-cmd .menu .item.dis .hsoon { text-decoration: underline dotted rgba(255, 226, 61, 0.8); }
+#battle .b-cmd .menu .item.hsoon-row { box-shadow: inset 3px 0 0 #ffe23d; }
+#battle .b-cmd .menu .item.hsoon-row.sel { box-shadow: 0 0 0 1px #fff, inset 3px 0 0 #ffe23d; }
+.b-info .hsoon-ln { color: #ffe23d; }
 .dual-invite {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6;
   width: min(92%, 26em); display: flex; flex-direction: column; gap: 0.25em; border-color: #ffd66b; background: rgba(20, 10, 40, 0.97);
