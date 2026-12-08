@@ -15,19 +15,19 @@
 // 戦いの マス・ボスの マスは ほんとうの 戦い（world/battles.js の startFixedBattle）。
 //   すごろく場の 受付の だいほん（SG_HOOKS.desk）が、まどを とじて 戦い → 終わったら また まどを 開く。盤の ようすは そのまま
 //   負けると その すごろくは おわり（お金は へらない。その場で 元気に なる: encounters の loseOk）
-import { ITEMS } from '../data/items.js?v=9a7e4bec71f9';
-import { addItem, removeItem, itemCount, computeStats, fullHeal } from '../stats.js?v=9a7e4bec71f9';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=9a7e4bec71f9';
+import { ITEMS } from '../data/items.js?v=8d6ef8f81147';
+import { addItem, removeItem, itemCount, computeStats, fullHeal } from '../stats.js?v=8d6ef8f81147';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=8d6ef8f81147';
 import {
   BOARDS, BOARD_BY_ID, nextOptions, DICE, DICE_MAX, TICKET_ITEM, TICKET_COINS, MEDAL_TICKETS, TICKET_BUY_MAX,
   TRAP_TEXT, SG_HOOKS, MOVE_TYPES, SQ_NAME, SUGOROKU_MAP, WHEEL, SG_COINS, SALE_RATE,
-} from '../data/sugoroku.js?v=9a7e4bec71f9';
-import { MONSTERS } from '../data/monsters.js?v=9a7e4bec71f9';
-import { tierInfo, casinoTier } from '../data/casino-tier.js?v=9a7e4bec71f9';
-import { coinsOf, COIN_MAX, medalsHeld, medalsSpent } from '../data/casino.js?v=9a7e4bec71f9';
-import { partyOf } from './party.js?v=9a7e4bec71f9';
-import { startFixedBattle } from './battles.js?v=9a7e4bec71f9';
-import { casinoOpen } from './casino.js?v=9a7e4bec71f9';
+} from '../data/sugoroku.js?v=8d6ef8f81147';
+import { MONSTERS } from '../data/monsters.js?v=8d6ef8f81147';
+import { tierInfo, casinoTier } from '../data/casino-tier.js?v=8d6ef8f81147';
+import { coinsOf, COIN_MAX, medalsHeld, medalsSpent } from '../data/casino.js?v=8d6ef8f81147';
+import { partyOf } from './party.js?v=8d6ef8f81147';
+import { startFixedBattle } from './battles.js?v=8d6ef8f81147';
+import { casinoOpen } from './casino.js?v=8d6ef8f81147';
 
 const GOLD_MAX = 9999999;
 const TRAIL_MAX = 80;
