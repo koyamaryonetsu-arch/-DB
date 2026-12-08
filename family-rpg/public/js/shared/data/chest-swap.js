@@ -90,9 +90,14 @@ export function swapOf(chest, { field = false } = {}) {
 export function swapStoryChests(maps, medalSpots = null) {
   let n = 0;
   for (const [mapId, m] of Object.entries(maps)) {
-    for (const ch of m.chests || []) {
-      const sw = swapOf(ch, { field: m.kind === 'field' });
-      if (!sw) continue;
+    // データの 表の 配列を そのまま 使う マップ（迷宮 など）も あるので、配列も 写す
+    if (Array.isArray(m.chests) && m.chests.some((x) => !keepWhy(x))) m.chests = m.chests.slice();
+    (m.chests || []).forEach((ch0, i) => {
+      const sw = swapOf(ch0, { field: m.kind === 'field' });
+      if (!sw) return;
+      // データの 表（LAB_CHESTS など）は かえない ように 写しを 作って おきかえる
+      const ch = { ...ch0 };
+      m.chests[i] = ch;
       ch.was = ch.item;
       delete ch.n;
       if (sw.gold) {
@@ -107,7 +112,7 @@ export function swapStoryChests(maps, medalSpots = null) {
         if (sw.n > 1) ch.n = sw.n;
       }
       n++;
-    }
+    });
   }
   return n;
 }

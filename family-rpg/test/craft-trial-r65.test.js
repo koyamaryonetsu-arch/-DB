@@ -36,7 +36,8 @@ const sameKind = (a, b) => a.type === b.type && a.rank === b.rank && (a.type !==
 // 第91回: 第3部 第1章 第2幕の 品（くぼ地の 武具屋〈k 2.06〜〉・宝箱）は のぞく（第1・2部の ころの 店では ない）
 //   第92回: 第3幕の 品も（items.js の PART3_LATE_ITEMS）
 const C9B_SET = new Set([...PART3_LATE_ITEMS].map((id) => ITEMS[id]));
-const pool = (it) => Object.values(ITEMS).filter((x) => x && !x.base && !x.work && !C9B_SET.has(x) && x !== it && sameKind(x, it));
+// 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（orig）は のぞく（店の 品 くらいの 強さの 作品の 品）
+const pool = (it) => Object.values(ITEMS).filter((x) => x && !x.base && !x.work && !x.orig && !C9B_SET.has(x) && x !== it && sameKind(x, it));
 const shopBest = (it) => Math.max(0, ...pool(it).filter((x) => x.price > 0 && !(x.rarity > 0)).map((x) => x[mainKey(it)] || 0));
 const starBest = (it) => Math.max(0, ...pool(it).filter((x) => !(x.price > 0) && !x.forge && x.rarity >= 2).map((x) => x[mainKey(it)] || 0));
 

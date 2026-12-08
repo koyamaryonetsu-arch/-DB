@@ -96,7 +96,10 @@ test('ひとりで じょしょう〜1しょうの ボスまで とおして あ
   assert.ok(bot.battles.some((b) => b.outcome === 'win' && b.story), 'ボス戦');
   await bot.walkTo(21, 4);
   await bot.examine(21, 3);
-  assert.equal(bot.char.equip.weapon === 'stardust_sword' || bot.char.items.some((i) => i.id === 'stardust_sword'), true);
+  // 第117回 G1班: 物語の 宝箱の 装備は お金・素材などに かえた（もとは 星くずの剣。data/chest-swap.js）
+  assert.equal(MAPS.cave_b2.chests.find((x) => x.id === 'b2_boss1').was, 'stardust_sword');
+  assert.ok(bot.world.data.characters[bot.char.id].chests.b2_boss1, 'ボスの 部屋の 宝箱を 開けた');
+  assert.equal(bot.char.equip.weapon === 'stardust_sword' || bot.char.items.some((i) => i.id === 'stardust_sword'), false);
 
   // 村へ かえる（きかんのはね）
   bot.world.data.characters[bot.char.id].items.push({ id: 'return_wing', n: 1 });

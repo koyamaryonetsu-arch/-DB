@@ -293,4 +293,6 @@ TM_R88_DEN.push('r88_pk_megaring', 'r88_pk_hai');
 TM_R88_DEN.push('r88_fr_yusha');
 
 // 第117回 G1班: ガチャの 品・ライバルの まぼろしの ごほうびの 写し（data/gacha-copy.js）を 作る（ファイルの さいご ＝ 品が ぜんぶ そろった あと）
-addCopyItems([...gachaWorks().flatMap((w) => gachaPool(w).all), ...RIVALS.flatMap((r) => r?.reward || [])]);
+//   ガチャの 品は gachaPool と 同じ きまり（作品が ある・gachaBlock が null）。ITEMS を 1回だけ 見る（読みこみを 速く）
+addCopyItems([...Object.keys(ITEMS).filter((id) => ITEMS[id]?.work && WORKS[ITEMS[id].work] && !gachaBlock(id)), ...RIVALS.flatMap((r) => r?.reward || [])]);
+clearGachaCache();

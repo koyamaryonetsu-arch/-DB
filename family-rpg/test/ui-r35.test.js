@@ -178,13 +178,11 @@ test('道具の タブ: 消耗品・装備品・大事な物・素材・宝の�
 });
 
 // ───────────── 5. れん金がまの ボタン ─────────────
-test('錬金がま: フィールドの 右の ボタン（大鳥・竜の ボタンと おなじ 列）。持っている 人だけ', () => {
+// 第117回 G1班: 錬金がまを なくした ので、フィールドの「錬金」ボタンも なくした
+test('錬金がま: フィールドの 右の ボタン（大鳥・竜の ボタンと おなじ 列）は 第117回で なくした', () => {
   const h = src('js/client/ui/hud.js');
-  assert.match(h, /const on = g\.state === 'field' && hasPot\(g\.me\);/);
-  assert.match(h, /class: 'win hud-btn hud-pot', text: '錬金'/);
-  assert.match(h, /this\.btns\.append\(this\.potBtn\)/, 'hud-btns（sky.js の 大鳥の ボタンと おなじ 所）');
-  assert.match(h, /if \(g\.state !== 'field' \|\| g\.busy \|\| g\.menuOpen \|\| !hasPot\(g\.me\)\) return;/);
-  assert.match(h, /alchemyUI\(g\)\.finally/);
+  assert.ok(!/hud-pot|alchemyUI|hasPot/.test(h), 'ボタンは ない');
+  assert.ok(!fs.existsSync(new URL('../public/js/client/ui/alchemy.js', import.meta.url)), '錬金がまの 画面は ない');
 });
 
 // ───────────── 6. コントローラーだけで 完結 ─────────────

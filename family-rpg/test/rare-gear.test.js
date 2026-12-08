@@ -84,7 +84,7 @@ test('レア装備: 約100こ。名前は かぶらず、読みがな・説明�
   assert.ok(NEW.length >= 95 && NEW.length <= 150, `${NEW.length}こ`);
   const names = new Map();
   for (const [id, it] of Object.entries(ITEMS)) {
-    if (it.base) continue;
+    if (it.base || it.orig) continue; // 第117回 G1班: ガチャ・まぼろしの 回ろうの 写しは もとの 品と 同じ 名前
     assert.ok(!names.has(it.name), `名前が かぶる: ${it.name}（${id}・${names.get(it.name)}）`);
     names.set(it.name, id);
   }

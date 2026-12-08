@@ -13,6 +13,7 @@ import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
+// 第117回 G1班: ライバルの ごほうびは 写し（ITEMS[id].orig が もとの 品。data/gacha-copy.js）。袋の 品は もとの id で 見る
 import { WORKS } from '../public/js/shared/data/works.js';
 import { JOBS, jobBattlesForLevel } from '../public/js/shared/data/jobs.js';
 import {
@@ -303,7 +304,7 @@ test('勝つと 品を もらう（3つ くれる 人は 3つ）。2回めは �
   assert.deepEqual(fought[0].enemies.map((e) => e.name), ['バットマン', 'へび男', 'カエル男']);
   assert.ok(fought[0].enemies.every((e) => e.mirrorOf === 'rival'));
   assert.deepEqual(fought[0].enemies.map((e) => e.job), ['black_org', 'dragon_knight', 'kinniku_kappa'], '今 ある 職業の 技を 借りる');
-  for (const id of RIVAL_BY_ID.y_hakki.reward) assert.equal(c.items.find((e) => e.id === id)?.n, 1, id);
+  for (const id of RIVAL_BY_ID.y_hakki.reward) assert.equal(c.items.find((e) => (ITEMS[e.id]?.orig || e.id) === id)?.n, 1, id);
   assert.equal(rivalWon(c, 'y_hakki'), true);
   assert.ok(said(bot, '八おにのまぼろしに勝った', from));
   assert.ok(said(bot, '西洋サーベルを手に入れた', from));
@@ -317,7 +318,7 @@ test('勝つと 品を もらう（3つ くれる 人は 3つ）。2回めは �
   examine(bot);
   fought = await play(bot);
   assert.equal(fought[0].id, rivalEnc('y_hakki'));
-  for (const id of RIVAL_BY_ID.y_hakki.reward) assert.equal(c.items.find((e) => e.id === id)?.n, 1, `${id}: 2回めは もらわない`);
+  for (const id of RIVAL_BY_ID.y_hakki.reward) assert.equal(c.items.find((e) => (ITEMS[e.id]?.orig || e.id) === id)?.n, 1, `${id}: 2回めは もらわない`);
   assert.equal(c.gold, gold + RIVAL_BY_ID.y_hakki.reward.length * RIVAL_BY_ID.y_hakki.lv * RIVAL_GOLD_PER_LV, '代わりに お金');
   assert.ok(said(bot, 'もう持っている', from));
 });
@@ -335,7 +336,7 @@ test('負けても お金は へらない・回廊で 立ち上がる。何回�
   assert.equal(c.gold, gold, 'お金は へらない');
   assert.ok(c.hp > 0);
   assert.equal(rivalWon(c, 'y_hakki'), false);
-  assert.ok(!c.items.some((e) => e.id === 'r88_saber'));
+  assert.ok(!c.items.some((e) => (ITEMS[e.id]?.orig || e.id) === 'r88_saber'));
   assert.ok(said(bot, 'お金はへっていない', from));
   assert.equal(bot.s.map, HALL_ID);
   // もう一度
@@ -372,8 +373,8 @@ test('家族: そばに いる 家族も 一緒に 入る。勝つと 戦った 
   assert.equal(rivalWon(P, 'y_hakki'), true);
   assert.equal(rivalWon(Y, 'y_hakki'), true, 'ユイの 記録も');
   for (const id of RIVAL_BY_ID.y_hakki.reward) {
-    assert.equal(P.items.find((e) => e.id === id)?.n, 1, `パパ ${id}`);
-    assert.equal(Y.items.find((e) => e.id === id)?.n, 1, `ユイ ${id}`);
+    assert.equal(P.items.find((e) => (ITEMS[e.id]?.orig || e.id) === id)?.n, 1, `パパ ${id}`);
+    assert.equal(Y.items.find((e) => (ITEMS[e.id]?.orig || e.id) === id)?.n, 1, `ユイ ${id}`);
   }
   assert.equal(Y.gold, yGold + RIVAL_BY_ID.y_hakki.lv * RIVAL_GOLD_PER_LV, '持って いた 品は お金に');
   assert.ok(said(yui, 'ユイも一緒に来てくれた', from) || said(papa, 'ユイも、一緒に来てくれた') || said(yui, 'ユイも、一緒に来てくれた', from));
@@ -478,7 +479,7 @@ test('セーブ: 勝った 記録は 1人ずつ（rivals）。整える・家族
   const back = parseCode(code);
   assert.ok(back.ok, back.reason);
   assert.deepEqual(back.char.rivals, { y_hakki: 1, h_chou: 1 });
-  for (const id of RIVAL_BY_ID.y_hakki.reward) assert.ok(back.char.items.some((e) => e.id === id), id);
+  for (const id of RIVAL_BY_ID.y_hakki.reward) assert.ok(back.char.items.some((e) => (ITEMS[e.id]?.orig || e.id) === id), id);
 });
 
 // ───────────── しおり・番人 ─────────────
@@ -573,10 +574,10 @@ test('G5: 新しい とびらは 品を 3つで 開く。前の 人に 勝つと
   for (const id of ['s_naga', 's_zangulus', 's_xellos']) giveRivalRewards([c], RIVAL_BY_ID[id]);
   assert.equal(rivalOpen(c, 's_igai'), true);
   giveRivalRewards([c], RIVAL_BY_ID.s_igai);
-  for (const id of ['r88_naga_spike', 'r88_zangulus', 'r88_demonblood', 'r88_bodigar', 'r88_nezard']) assert.ok(c.items.some((e) => e.id === id), id);
+  for (const id of ['r88_naga_spike', 'r88_zangulus', 'r88_demonblood', 'r88_bodigar', 'r88_nezard']) assert.ok(c.items.some((e) => (ITEMS[e.id]?.orig || e.id) === id), id);
   assert.equal(nextRival(c, 'slayers').id, 's_shabra');
   giveRivalRewards([c], RIVAL_BY_ID.r_mokuren);
-  assert.ok(c.items.some((e) => e.id === 'r88_kodama'));
+  assert.ok(c.items.some((e) => (ITEMS[e.id]?.orig || e.id) === 'r88_kodama'));
   assert.equal(nextRival(c, 'rekka').id, 'r_kai');
 });
 
@@ -621,7 +622,7 @@ test('G6: 三人の大仙人に 勝つと ばん古ばん・六こんばん・�
   const rv = RIVAL_BY_ID.h_sansen;
   assert.equal(ITEMS.r88_taikyoku.name, '太極図の巻物');
   const lines = giveRivalRewards([c], rv);
-  for (const id of ['r88_banko', 'r88_rokkon', 'r88_taikyoku']) assert.equal(c.items.find((e) => e.id === id)?.n, 1, id);
+  for (const id of ['r88_banko', 'r88_rokkon', 'r88_taikyoku']) assert.equal(c.items.find((e) => (ITEMS[e.id]?.orig || e.id) === id)?.n, 1, id);
   assert.ok(lines.some((l) => l.includes('太極図の巻物を手に入れた')));
   assert.equal(rivalWon(c, 'h_sansen'), true);
 });
@@ -647,9 +648,9 @@ test('G6: もう 勝って いる 人は、もう一度 勝つと 持って い�
   // もう一度 勝つ
   const gold = c.gold;
   const lines = giveRivalRewards([c], RIVAL_BY_ID.h_sansen);
-  assert.equal(c.items.find((e) => e.id === 'r88_taikyoku')?.n, 1);
-  assert.equal(c.items.find((e) => e.id === 'r88_rokkon')?.n, 1, '六こんばんは 増えない');
-  assert.ok(!c.items.some((e) => e.id === 'r88_banko'), 'ばん古ばんは 増えない（鍛えた 物も 持って いる）');
+  assert.equal(c.items.find((e) => (ITEMS[e.id]?.orig || e.id) === 'r88_taikyoku')?.n, 1);
+  assert.equal(c.items.find((e) => (ITEMS[e.id]?.orig || e.id) === 'r88_rokkon')?.n, 1, '六こんばんは 増えない');
+  assert.ok(!c.items.some((e) => (ITEMS[e.id]?.orig || e.id) === 'r88_banko'), 'ばん古ばんは 増えない（鍛えた 物も 持って いる）');
   assert.equal(c.gold, gold + 2 * RIVAL_BY_ID.h_sansen.lv * RIVAL_GOLD_PER_LV, '持って いる 2つは お金');
   assert.ok(lines.some((l) => l.includes('太極図の巻物を手に入れた')));
   assert.deepEqual(rivalPaper(c, 'houshin').rivals.find((r) => r.id === 'h_sansen').miss, []);
