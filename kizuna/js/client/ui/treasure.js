@@ -1,12 +1,12 @@
 // 宝の地図（メニューの「道具」に ならぶ・地図の 絵・ほる・見つけた 穴）
-import { el, ListMenu, confirmBox, esc, toast } from './dom.js?v=dd0fe2029506';
-import { MAPS, tileAt } from '../../shared/maps/index.js?v=dd0fe2029506';
-import { T } from '../../shared/tiles.js?v=dd0fe2029506';
-import { hash2 } from '../../shared/rng.js?v=dd0fe2029506';
-import { caveInfo, tmTitle, foundFlag, TM_THEMES, TM_MAX } from '../../shared/data/treasure.js?v=dd0fe2029506';
-import { treasureHintLines, fromHereLine, tmPlaceShort } from '../../shared/data/treasure-hint.js?v=dd0fe2029506';
-import { MONSTERS } from '../../shared/data/monsters.js?v=dd0fe2029506';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=dd0fe2029506';
+import { el, ListMenu, confirmBox, esc, toast } from './dom.js?v=57dbfdb0e29b';
+import { MAPS, tileAt } from '../../shared/maps/index.js?v=57dbfdb0e29b';
+import { T } from '../../shared/tiles.js?v=57dbfdb0e29b';
+import { hash2 } from '../../shared/rng.js?v=57dbfdb0e29b';
+import { caveInfo, tmTitle, foundFlag, TM_THEMES, TM_MAX } from '../../shared/data/treasure.js?v=57dbfdb0e29b';
+import { treasureHintLines, fromHereLine, tmPlaceShort } from '../../shared/data/treasure-hint.js?v=57dbfdb0e29b';
+import { MONSTERS } from '../../shared/data/monsters.js?v=57dbfdb0e29b';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=57dbfdb0e29b';
 
 // 第75回: .tmfull-view … 地図が いっぱいの ときに どれを 捨てるか えらぶ まど（askTreasureFull）
 const CSS = `

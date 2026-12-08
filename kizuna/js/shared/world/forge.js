@@ -1,15 +1,15 @@
 // ふしぎなかじ屋（作る・きたえる）の そうさ
-import { ITEMS } from '../data/items.js?v=dd0fe2029506';
-import { FORGES } from '../data/facilities.js?v=dd0fe2029506';
-import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=dd0fe2029506';
-import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=dd0fe2029506';
-import { partyOf } from './party.js?v=dd0fe2029506';
-import { BAG_STACK } from './bank.js?v=dd0fe2029506';
-import { forgePotGift } from './alchemy.js?v=dd0fe2029506';
-import { salvageOf, salvageBlock } from '../data/salvage.js?v=dd0fe2029506';
-import { LB_MAX } from '../data/items-forge.js?v=dd0fe2029506';
+import { ITEMS } from '../data/items.js?v=57dbfdb0e29b';
+import { FORGES } from '../data/facilities.js?v=57dbfdb0e29b';
+import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=57dbfdb0e29b';
+import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=57dbfdb0e29b';
+import { partyOf } from './party.js?v=57dbfdb0e29b';
+import { BAG_STACK } from './bank.js?v=57dbfdb0e29b';
+import { forgePotGift } from './alchemy.js?v=57dbfdb0e29b';
+import { salvageOf, salvageBlock } from '../data/salvage.js?v=57dbfdb0e29b';
+import { LB_MAX } from '../data/items-forge.js?v=57dbfdb0e29b';
 // 第88回: 生まれ変わりの 条件（shared/gear-r88.js）
-import { rebirthNeedLack } from '../gear-r88.js?v=dd0fe2029506';
+import { rebirthNeedLack } from '../gear-r88.js?v=57dbfdb0e29b';
 
 export function forgeInfo(world, s, place) {
   const f = FORGES[place] || FORGES.town;

@@ -1,57 +1,57 @@
 // たたかいの はじまりと おわり（ほうしゅう・ぜんめつ）
-import { Battle, normBattleSettings } from '../battle.js?v=dd0fe2029506';
-import { scaleExp, difficultyOf, rewardExp, rewardGold } from '../data/difficulty.js?v=dd0fe2029506';
-import { POWDER, powderLeft } from '../data/friend-powder.js?v=dd0fe2029506';
-import { MONSTERS } from '../data/monsters.js?v=dd0fe2029506';
-import { ITEMS } from '../data/items.js?v=dd0fe2029506';
-import { pkExpMult, pkGoldMult, ballBefriendMult } from '../gear-r88-pokemon.js?v=dd0fe2029506'; // 第88回 G16班: がくしゅうそうち・おまもりこばん・ボール
-import { abilityLabel } from '../ability-label.js?v=dd0fe2029506';
-import { JOBS } from '../data/jobs.js?v=dd0fe2029506';
-import { FIXED_ENCOUNTERS, ZONE_BG } from '../data/encounters.js?v=dd0fe2029506';
-import { gainExp, gainJobBattles, jobTrainMult, itemCount, removeItem, addItem, ownsItem, computeStats, fullHeal } from '../stats.js?v=dd0fe2029506';
+import { Battle, normBattleSettings } from '../battle.js?v=57dbfdb0e29b';
+import { scaleExp, difficultyOf, rewardExp, rewardGold } from '../data/difficulty.js?v=57dbfdb0e29b';
+import { POWDER, powderLeft } from '../data/friend-powder.js?v=57dbfdb0e29b';
+import { MONSTERS } from '../data/monsters.js?v=57dbfdb0e29b';
+import { ITEMS } from '../data/items.js?v=57dbfdb0e29b';
+import { pkExpMult, pkGoldMult, ballBefriendMult } from '../gear-r88-pokemon.js?v=57dbfdb0e29b'; // 第88回 G16班: がくしゅうそうち・おまもりこばん・ボール
+import { abilityLabel } from '../ability-label.js?v=57dbfdb0e29b';
+import { JOBS } from '../data/jobs.js?v=57dbfdb0e29b';
+import { FIXED_ENCOUNTERS, ZONE_BG } from '../data/encounters.js?v=57dbfdb0e29b';
+import { gainExp, gainJobBattles, jobTrainMult, itemCount, removeItem, addItem, ownsItem, computeStats, fullHeal } from '../stats.js?v=57dbfdb0e29b';
 // 第38回 B: 職業レベルの 上限（超級職からは 職業の試練で 上がる）・試練の 修行（その 職業の 技を 使って 勝つ）
-import { jobLevelCap, trialUseCount, addTrialUses, trialName } from '../data/job-trials.js?v=dd0fe2029506';
-import { befriendShare } from './recruit-share.js?v=dd0fe2029506';
-import { GUESTS } from '../data/shops.js?v=dd0fe2029506';
-import { guestForBattle, scaleGuestActor, guestAfterBattle } from '../guest-rule.js?v=dd0fe2029506';
-import { partyOf, creditSupportOwner, growCompanion, rollBefriend, befriendChance, befriendLevel, noteSeen, noteTried, noteDrop, selfPosOf, PARTY_MAX } from './party.js?v=dd0fe2029506';
-import { rollDrops, stealPick } from '../data/loot.js?v=dd0fe2029506';
-import { MAPS } from '../maps/index.js?v=dd0fe2029506';
-import { scaleEnemy, scaledRewardBonus } from '../data/treasure.js?v=dd0fe2029506';
-import { treasureAfterBattle } from './treasure.js?v=dd0fe2029506';
-import { wipeGoldLoss, bankGold } from './bank.js?v=dd0fe2029506';
-import { lureOn, lureGroup } from './field27.js?v=dd0fe2029506';
-import { wagonShare, wagonBattleSwap } from './wagon.js?v=dd0fe2029506';
-import { growthSummary } from './growth.js?v=dd0fe2029506';
-import { topLevel, battleTeamChars, expHatMult, wipeGuard } from './perks.js?v=dd0fe2029506';
-import { wipeShare } from '../data/items-r81.js?v=dd0fe2029506';
-import { battleTactics, battleAutoOff } from './tactics.js?v=dd0fe2029506';
+import { jobLevelCap, trialUseCount, addTrialUses, trialName } from '../data/job-trials.js?v=57dbfdb0e29b';
+import { befriendShare } from './recruit-share.js?v=57dbfdb0e29b';
+import { GUESTS } from '../data/shops.js?v=57dbfdb0e29b';
+import { guestForBattle, scaleGuestActor, guestAfterBattle } from '../guest-rule.js?v=57dbfdb0e29b';
+import { partyOf, creditSupportOwner, growCompanion, rollBefriend, befriendChance, befriendLevel, noteSeen, noteTried, noteDrop, selfPosOf, PARTY_MAX } from './party.js?v=57dbfdb0e29b';
+import { rollDrops, stealPick } from '../data/loot.js?v=57dbfdb0e29b';
+import { MAPS } from '../maps/index.js?v=57dbfdb0e29b';
+import { scaleEnemy, scaledRewardBonus } from '../data/treasure.js?v=57dbfdb0e29b';
+import { treasureAfterBattle } from './treasure.js?v=57dbfdb0e29b';
+import { wipeGoldLoss, bankGold } from './bank.js?v=57dbfdb0e29b';
+import { lureOn, lureGroup } from './field27.js?v=57dbfdb0e29b';
+import { wagonShare, wagonBattleSwap } from './wagon.js?v=57dbfdb0e29b';
+import { growthSummary } from './growth.js?v=57dbfdb0e29b';
+import { topLevel, battleTeamChars, expHatMult, wipeGuard } from './perks.js?v=57dbfdb0e29b';
+import { wipeShare } from '../data/items-r81.js?v=57dbfdb0e29b';
+import { battleTactics, battleAutoOff } from './tactics.js?v=57dbfdb0e29b';
 // 第6章 Step 3・4: 昼か 夜か（星座の 魔物。battle-road.js）
-import { isNightFor } from './clock.js?v=dd0fe2029506';
+import { isNightFor } from './clock.js?v=57dbfdb0e29b';
 // 第45回: お金が ふえる 魔物の 仲間（ゴールドぷるりん。data/companions-dqm.js の passive.gold）
-import { MONSTER_FRIENDS } from '../data/companions.js?v=dd0fe2029506';
+import { MONSTER_FRIENDS } from '../data/companions.js?v=57dbfdb0e29b';
 // 第51回 B: 家族のけいじ板（ひらめき技・合体技を はじめて 覚えた）
-import { boardHirameki, boardDual } from './family-board.js?v=dd0fe2029506';
+import { boardHirameki, boardDual } from './family-board.js?v=57dbfdb0e29b';
 // 第51回 F: 幻の職業の 記録（自分の キャラの 戦いの 記録を 足す・条件が 見えた／なれるように なった 知らせ）
-import { addFeats, phantomAfterBattle } from './phantom.js?v=dd0fe2029506';
+import { addFeats, phantomAfterBattle } from './phantom.js?v=57dbfdb0e29b';
 // 第53回 B: 第6章 Step 6 の 時のまぼろし（1日1回の ★5の 素材・はじめて 勝った 時の けいじ板）
-import { tokiPhantomAfter } from './tokei-phantom.js?v=dd0fe2029506';
+import { tokiPhantomAfter } from './tokei-phantom.js?v=57dbfdb0e29b';
 // 第78回 3-10: 家族ミッション（人間の キャラが 2人 いじょうの 戦いだけ 数える。world/missions.js）
-import { missionBattle, missionFriend } from './missions.js?v=dd0fe2029506';
+import { missionBattle, missionFriend } from './missions.js?v=57dbfdb0e29b';
 // 第80回 E班: ボスに 負けた 時の ヒント（負けた 回数・勝ったら 消す。world/boss-hints.js）
-import { bossHintAfter } from './boss-hints.js?v=dd0fe2029506';
+import { bossHintAfter } from './boss-hints.js?v=57dbfdb0e29b';
 // 第89回: とちゅうから 戦いに 入る きょり（画面と おなじ 数。shared/join-rule.js）・宝の地図を えらんで いる 人（world/tm-ask.js）
-import { JOIN_NEAR, JOIN_LAG } from '../join-rule.js?v=dd0fe2029506';
-import { tmHold } from './tm-ask.js?v=dd0fe2029506';
-import { c9aMossWin } from './c9a-steps.js?v=dd0fe2029506';
+import { JOIN_NEAR, JOIN_LAG } from '../join-rule.js?v=57dbfdb0e29b';
+import { tmHold } from './tm-ask.js?v=57dbfdb0e29b';
+import { c9aMossWin } from './c9a-steps.js?v=57dbfdb0e29b';
 // 第114回 A2班: 弱点の しるしの きろく（その 人が その 技で その 敵の 種類に 当てた。shared/skill-identity.js）
-import { addWkHits } from '../skill-identity.js?v=dd0fe2029506';
+import { addWkHits } from '../skill-identity.js?v=57dbfdb0e29b';
 // 第93回 A班: スピカと はなれて いる 間の 戦い（world/c9d-steps.js）
-import { spicaHelpHidden9d } from './c9d-steps.js?v=dd0fe2029506';
+import { spicaHelpHidden9d } from './c9d-steps.js?v=57dbfdb0e29b';
 // 第99回 A班: 星の いずみの ちからの水（次の 戦い 1回だけ。world/c10d-steps.js。戦いの 側は battle-c10d.js の setupC10d が hooks.c10dPower を よむ）
-import { takePower10d } from './c10d-steps.js?v=dd0fe2029506';
+import { takePower10d } from './c10d-steps.js?v=57dbfdb0e29b';
 // 第114回 A1班: お気に入りの 系れつの 入れかえ
-import { favLearned } from '../favorites.js?v=dd0fe2029506';
+import { favLearned } from '../favorites.js?v=57dbfdb0e29b';
 
 let battleSeq = 1;
 

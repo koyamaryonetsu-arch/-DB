@@ -4,21 +4,21 @@
 //   勝つと 戦った 家族 ぜんいんが その ライバルの 品を 1つずつ（もう 持って いる 人には かわりに 少しの お金）。勝った 記録は 1人ずつ（char.rivals）
 //   負けても お金は へらない（HP・MPも もどる）。何回でも
 // ・試練の番人が 回廊の 案内も する（はじめて 話した ときに 1回。world/job-trials.js の 番人の 話の あと）
-import { RIVAL_HOOKS } from '../data/story-rivals-r88.js?v=dd0fe2029506';
-import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=dd0fe2029506';
-import { RIVAL_BY_ID, DOOR_NEED, RIVAL_GOLD_PER_LV, rivalOpen, markRivalWin, rivalEnc, rivalMembers } from '../data/rivals-r88.js?v=dd0fe2029506';
-import { rivalToday, WEEKDAY_NAMES } from '../data/rivals-r88.js?v=dd0fe2029506'; // G16班: 曜日で かわる ジムリーダー
+import { RIVAL_HOOKS } from '../data/story-rivals-r88.js?v=57dbfdb0e29b';
+import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=57dbfdb0e29b';
+import { RIVAL_BY_ID, DOOR_NEED, RIVAL_GOLD_PER_LV, rivalOpen, markRivalWin, rivalEnc, rivalMembers } from '../data/rivals-r88.js?v=57dbfdb0e29b';
+import { rivalToday, WEEKDAY_NAMES } from '../data/rivals-r88.js?v=57dbfdb0e29b'; // G16班: 曜日で かわる ジムリーダー
 // G11班: とびらの 名前は shared/rivals-r88.js の doorName（workName は 使わなく なった）
-import { ITEMS } from '../data/items.js?v=dd0fe2029506';
-import { addItem } from '../stats.js?v=dd0fe2029506';
-import { ownedIds } from '../gear-r88.js?v=dd0fe2029506';
-import { workOwned, doorLeft, refreshDoorFlags, rivalPaper, rivalButtons, rewardIds, HALL_NAME, doorName, doorGoods, rivalNeedLack, rivalNeedText } from '../rivals-r88.js?v=dd0fe2029506';
-import { HALL_ID, roomId, ROOM_START, doorFront } from '../maps/rivals-r88.js?v=dd0fe2029506';
-import { startFixedBattle, battleSessions } from './battles.js?v=dd0fe2029506';
-import { partyOf } from './party.js?v=dd0fe2029506';
-import { setupRivalPhantom } from '../battle-rival-r88.js?v=dd0fe2029506';
+import { ITEMS } from '../data/items.js?v=57dbfdb0e29b';
+import { addItem } from '../stats.js?v=57dbfdb0e29b';
+import { ownedIds } from '../gear-r88.js?v=57dbfdb0e29b';
+import { workOwned, doorLeft, refreshDoorFlags, rivalPaper, rivalButtons, rewardIds, HALL_NAME, doorName, doorGoods, rivalNeedLack, rivalNeedText } from '../rivals-r88.js?v=57dbfdb0e29b';
+import { HALL_ID, roomId, ROOM_START, doorFront } from '../maps/rivals-r88.js?v=57dbfdb0e29b';
+import { startFixedBattle, battleSessions } from './battles.js?v=57dbfdb0e29b';
+import { partyOf } from './party.js?v=57dbfdb0e29b';
+import { setupRivalPhantom } from '../battle-rival-r88.js?v=57dbfdb0e29b';
 // 番人の 話（TRIAL_HOOKS.keeper）を 先に 入れて おく
-import './job-trials.js?v=dd0fe2029506';
+import './job-trials.js?v=57dbfdb0e29b';
 
 const note = (text) => ['say', null, text];
 const keeper = (text) => ['say', TRIAL_KEEPER, text];
