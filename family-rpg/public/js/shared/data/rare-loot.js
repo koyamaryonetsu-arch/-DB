@@ -94,6 +94,8 @@ const SRC_TEXT = {
   final: '魔王ソリトゥスからしか手に入らない',
   // 第88回: 作品を 思い出す 装備（data/items-r88-*.js。手に入れ方は あとの 回）
   r88: '普通には手に入らない',
+  // 第117回 G2班: 職業ごとの ★5 の 武器（items-r117-job5.js）
+  job5: '宝の地図の主からしか手に入らない',
 };
 export function rareWhereText(id) {
   const it = ITEMS[baseItemId(id)];

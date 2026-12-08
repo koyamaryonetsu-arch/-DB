@@ -367,6 +367,9 @@ import { ITEMS_CRAFT_R65, CRAFT_R65_KANA } from './items-craft-r65.js'; Object.a
 import { ITEMS_R81, R81_ITEM_KANA } from './items-r81.js'; Object.assign(ITEMS, ITEMS_R81);
 // 第88回: 作品を 思い出す 装備（items-r88.js）。伝説の 数字は その 種類の いちばん 強い 品に 合わせる（fitR88Legends。新しい 品は この 行より 上に）
 import { ITEMS_R88, R88_ITEM_KANA, fitR88Legends } from './items-r88.js'; Object.assign(ITEMS, ITEMS_R88); fitR88Legends(ITEMS);
+// 第117回 G2班: 職業ごとの ★5 の 武器（210本。宝の地図の 主の ごほうび。items-r117-job5.js）。
+//   作品の 伝説の 数字（fitR88Legends）を 合わせた あとに 足す（この 武器で 作品の 伝説が 強く ならない）
+import { ITEMS_R117_JOB5, R117_JOB5_KANA } from './items-r117-job5.js'; Object.assign(ITEMS, ITEMS_R117_JOB5);
 assignRarity(ITEMS);
 // 第38回 D: 見た目の 武器と 盾の 形（look。gear-looks.js）
 applyGearLooks(ITEMS);
@@ -498,6 +501,7 @@ Object.assign(ITEM_KANA, PRIZE_R50_KANA);
 Object.assign(ITEM_KANA, CRAFT_R65_KANA);
 Object.assign(ITEM_KANA, R81_ITEM_KANA);
 Object.assign(ITEM_KANA, R88_ITEM_KANA);
+Object.assign(ITEM_KANA, R117_JOB5_KANA);
 
 export function itemKana(id) {
   // きたえた 装備は もとの 装備の 読み ＋ 回数（鉄の剣 → 鉄の剣+1 の じゅん）
