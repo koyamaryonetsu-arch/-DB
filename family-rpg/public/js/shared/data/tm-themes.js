@@ -136,7 +136,7 @@ export const TM_THEME_DEFS = {
     eggSr: ['kiraboshi', 'fairy_dragon', 'star_pegasus'],
   },
   machine: {
-    label: '機械', elem: 'blast', weak: 'bolt', place: '工場', shape: 'factory', palette: 'tm_machine', dark: true,
+    label: '機械', elem: 'blast', weak: 'bolt', place: '工場', shape: 'factory', palette: 'tm_machine', dark: false,
     names: ['からくりの工場', '歯車の工場', '鋼鉄の工場', 'ぜんまいの工場'],
     bg: 'tokei', bossBg: 'mine',
     mons: ['buriki', 'clockwork_knight', 'castle_armor', 'mirror_knight', 'clockwork_guard', 'lonely_doll', 'sky_guard', 'mill_keeper', 'glass_scorpion', 'gear_beetle',

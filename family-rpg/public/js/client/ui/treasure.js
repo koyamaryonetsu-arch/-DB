@@ -25,7 +25,7 @@ const CSS = `
 .menu .tag.tm-th { color: #e8e4ff; border-color: rgba(232, 228, 255, 0.45); }
 .menu .tag.tm-myst { color: #d8a8ff; border-color: rgba(216, 168, 255, 0.6); }
 .menu .tag.tm-gold { color: #2a1c00; background: linear-gradient(180deg, #ffe98a, #e8b830); border-color: #ffe27a; }
-.menu .item .tm-goldname { color: #ffe27a; text-shadow: 0 0 5px rgba(255, 210, 80, 0.6); }
+.tm-goldname { color: #ffe27a; text-shadow: 0 0 5px rgba(255, 210, 80, 0.6); }
 @media (orientation: landscape) and (max-height: 520px) {
   .tmap-view { width: min(94vw, 720px); display: grid; grid-template-columns: auto 1fr; align-items: start; }
   .tmap-view .tm-title { grid-column: 1 / 3; }
@@ -44,6 +44,7 @@ const STATE = (tm) => (tm.cleared ? ['tm-clear', 'クリア'] : tm.found ? ['tm-
 // 道具の 一覧に ならべる 行
 // 第117回: テーマの しるし（炎・氷 …。謎の 地図は 入るまで「？」）・金の 地図は 金色
 export function treasureRows(c) {
+  ensureCss(); // 第117回: 一覧の 金色・テーマの しるし
   const list = Array.isArray(c?.treasureMaps) ? c.treasureMaps : [];
   return list.map((tm) => {
     const [cls, label] = STATE(tm);

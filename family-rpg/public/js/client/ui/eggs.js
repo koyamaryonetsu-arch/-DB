@@ -82,6 +82,7 @@ export function eggCanvas(egg, scale = 3) {
 
 // ───────────── メニューの「道具」の 行 ─────────────
 export function eggRows(c) {
+  ensureCss();
   const row = (egg, warm) => {
     const name = eggName(egg);
     const rarCls = egg.rar === 'sr' ? 'egg-sr' : egg.rar === 'r' ? 'egg-r' : 'egg-n';
