@@ -2,11 +2,11 @@
 // ・ようがんの 地面（TILE_INFO の hurt）: 1歩ごとに パーティーの HP が すこし へる（1は のこる）。
 //   温泉の里で もらう「氷のお守り」（フラグ HEAT_GUARD）が あれば へらない
 // ・レバーで 世界が かわって、立っている マスが とおれなく なった 人は、ちかくの とおれる マスへ よける
-import { MAPS, isBlocked, effectiveTile } from '../maps/index.js?v=ad6ca3e105e5';
-import { TILE_INFO } from '../tiles.js?v=ad6ca3e105e5';
-import { computeStats } from '../stats.js?v=ad6ca3e105e5';
-import { partyOf } from './party.js?v=ad6ca3e105e5';
-import { wagonChars } from './wagon.js?v=ad6ca3e105e5';
+import { MAPS, isBlocked, effectiveTile } from '../maps/index.js?v=52700770c539';
+import { TILE_INFO } from '../tiles.js?v=52700770c539';
+import { computeStats } from '../stats.js?v=52700770c539';
+import { partyOf } from './party.js?v=52700770c539';
+import { wagonChars } from './wagon.js?v=52700770c539';
 
 export const HEAT_GUARD = 'c3_heatguard';
 // 1歩で へる HP（さいだいHPの わりあい。すくなくても 2）

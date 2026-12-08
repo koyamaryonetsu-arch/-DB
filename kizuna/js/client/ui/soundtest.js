@@ -2,11 +2,11 @@
 //   曲を えらぶと 鳴る。強さ・ピンチ・だん・昼と夜・まわりの音は 新しい音で 次の 小節から かわる
 //   タッチ・マウス・キーボード・コントローラー どれでも（ListMenu。左右で 強さ・だんを かえる）
 //   とじると ためした 場面の 音楽を もとに もどして、今の 場所の 曲に もどる
-import { el, ListMenu } from './dom.js?v=ad6ca3e105e5';
-import { TRACK_IDS } from '../audio.js?v=ad6ca3e105e5';
-import { trackName, AMBIENCE_NAMES } from '../audio-names.js?v=ad6ca3e105e5';
-import { AMBIENCES } from '../music-amb.js?v=ad6ca3e105e5';
-import { songStage9 } from '../../shared/maps/c9d-flags.js?v=ad6ca3e105e5';
+import { el, ListMenu } from './dom.js?v=52700770c539';
+import { TRACK_IDS } from '../audio.js?v=52700770c539';
+import { trackName, AMBIENCE_NAMES } from '../audio-names.js?v=52700770c539';
+import { AMBIENCES } from '../music-amb.js?v=52700770c539';
+import { songStage9 } from '../../shared/maps/c9d-flags.js?v=52700770c539';
 
 // だんの 上限（0 から 数える）。第93回 A班: スピカの歌（c9d_song）は くぼ地の 台に 置いた 星の音の 数の ふしまで（まだ 集めて いない ふしは 聞けない）
 export const SONG_TRACK9D = 'c9d_song';

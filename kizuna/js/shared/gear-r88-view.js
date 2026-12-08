@@ -1,13 +1,15 @@
 // 第88回: 作品を 思い出す 装備の せつめいの 文（装備の まど・くらべる まど・道具の せつめい。client/ui/info.js・equip-compare.js・menu.js）
 //   「作品の力：風の力+5（…）」「使う：…（1つの戦いで1回）」「そろい：七つの玉 3/7」
-import { ITEMS, baseItemId } from './data/items.js?v=ad6ca3e105e5';
-import { ABILITIES } from './data/abilities.js?v=ad6ca3e105e5';
-import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=ad6ca3e105e5';
-import { WORKS } from './data/works.js?v=ad6ca3e105e5';
-import { GRADES } from './data/items-r88-kit.js?v=ad6ca3e105e5';
-import { REBIRTH } from './data/items-alchemy.js?v=ad6ca3e105e5';
-import { fxText, fxShort } from './data/gear-fx.js?v=ad6ca3e105e5';
-import { innateFx, ownedSetIds, wornSetIds, itemReach, rebirthNeedText } from './gear-r88.js?v=ad6ca3e105e5';
+import { ITEMS, baseItemId } from './data/items.js?v=52700770c539';
+import { ABILITIES } from './data/abilities.js?v=52700770c539';
+import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=52700770c539';
+import { WORKS } from './data/works.js?v=52700770c539';
+import { GRADES } from './data/items-r88-kit.js?v=52700770c539';
+import { REBIRTH } from './data/items-alchemy.js?v=52700770c539';
+import { fxText, fxShort } from './data/gear-fx.js?v=52700770c539';
+import { innateFx, ownedSetIds, wornSetIds, itemReach, rebirthNeedText } from './gear-r88.js?v=52700770c539';
+// 第117回 G2班: 職業ごとの ★5 の 武器（作品の 品で ない 時。shared/job5-view.js）
+import { job5Short, job5Parts, job5DetailLines } from './job5-view.js?v=52700770c539';
 
 const EL = { fire: '炎', ice: '氷', bolt: '雷', wind: '風', light: '光', dark: '闇' };
 const workIt = (id) => {
@@ -18,7 +20,7 @@ const workIt = (id) => {
 // 名前の よこの みじかい しるし（「雷+5・使う」）
 export function r88Short(id) {
   const it = workIt(id);
-  if (!it) return '';
+  if (!it) return job5Short(id);
   const parts = [];
   const f = fxShort(innateFx(id));
   if (f) parts.push(f);
@@ -41,7 +43,7 @@ export function setLine(id, who = null) {
 // 説明の 行（[文]。作品の 品で ない 物は []）
 export function r88DetailLines(id, who = null) {
   const it = workIt(id);
-  if (!it) return [];
+  if (!it) return job5DetailLines(id, who);
   const out = [];
   const g = GRADES[it.grade];
   if (WORKS[it.work]) out.push(`作品：${WORKS[it.work].name}${g && it.grade !== 'shop' ? `（${g.name}）` : ''}`);
@@ -67,7 +69,7 @@ export function r88DetailLines(id, who = null) {
 //   中みは r88DetailLines と おなじ（ならびだけ かえる）。もどりち: { fx: [文], more: [文] }
 export function r88Parts(id, who = null) {
   const it = workIt(id);
-  if (!it) return { fx: [], more: [] };
+  if (!it) return job5Parts(id, who);
   const fx = [];
   const more = [];
   const g = GRADES[it.grade];

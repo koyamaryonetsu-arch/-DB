@@ -2,9 +2,9 @@
 // ・スマホ: 大鳥・竜の ボタンと おなじ 列に「砂時計」など（使える 場所に いる ときだけ）
 // ・コントローラー: 設定で えらんだ ボタン（ZL・L3・R3）、キーボード: T（client/input.js の 'quick'）
 // ・おすと メニューの「道具」→「使う」と おなじ（サーバーの { t: 'menu', action: 'quickUse' }）
-import { el } from './dom.js?v=ad6ca3e105e5';
-import { MAPS } from '../../shared/maps/index.js?v=ad6ca3e105e5';
-import { quickItemOf, quickLabel, quickHere, quickPadOf } from '../../shared/data/quick-item.js?v=ad6ca3e105e5';
+import { el } from './dom.js?v=52700770c539';
+import { MAPS } from '../../shared/maps/index.js?v=52700770c539';
+import { quickItemOf, quickLabel, quickHere, quickPadOf } from '../../shared/data/quick-item.js?v=52700770c539';
 
 const CSS = `
 /* 大事な物の すぐ使う ボタン（client/ui/quick-item.js） */

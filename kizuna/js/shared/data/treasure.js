@@ -13,23 +13,23 @@
 //   ・テーマ 10（data/tm-themes.js）。名前 ＝ 中み（マップの 形と 色・魔物・主・ごほうび）
 //   ・金の 地図（1わり）… 階が 1つ 深い・主が 強い（金の 地図だけの 主）・ごほうびが いちばん よい。謎の 地図（1わり）… 入るまで テーマが 分からない
 //   ・拾う 率を 下げた（mapDropRate）。主を たおすと 5わりで 次の 地図（金の 地図の 主は いつも）。持てる 数 99まい（捨てる まど・あずかりは なし）
-import { MONSTERS } from './monsters.js?v=ad6ca3e105e5';
-import { ITEMS, SLOTS } from './items.js?v=ad6ca3e105e5';
-import { ENCOUNTER_TABLES, ZONE_BG } from './encounters.js?v=ad6ca3e105e5';
-import { makeRng } from '../rng.js?v=ad6ca3e105e5';
-import { REWARD_GOLD_RATE } from './difficulty.js?v=ad6ca3e105e5';
-import { tmGearRank, pickTmGear, luckyShoesRate, LUCKY_SHOES, TM_RARE_LV_CAP } from './rare-loot.js?v=ad6ca3e105e5';
-import { curveK } from './tm-curve.js?v=ad6ca3e105e5';
+import { MONSTERS } from './monsters.js?v=52700770c539';
+import { ITEMS, SLOTS } from './items.js?v=52700770c539';
+import { ENCOUNTER_TABLES, ZONE_BG } from './encounters.js?v=52700770c539';
+import { makeRng } from '../rng.js?v=52700770c539';
+import { REWARD_GOLD_RATE } from './difficulty.js?v=52700770c539';
+import { tmGearRank, pickTmGear, luckyShoesRate, LUCKY_SHOES, TM_RARE_LV_CAP } from './rare-loot.js?v=52700770c539';
+import { curveK } from './tm-curve.js?v=52700770c539';
 // 第88回 G4班: 作品の 名品が まれに（data/gacha-r88.js）
-import { r88TmLoot } from './gacha-r88.js?v=ad6ca3e105e5';
+import { r88TmLoot } from './gacha-r88.js?v=52700770c539';
 // 第117回 T班: テーマ（data/tm-themes.js）・めずらしい 魔物（色ちがいの ゴールド。data/variants.js）
-import { TM_THEME_DEFS } from './tm-themes.js?v=ad6ca3e105e5';
-import { registerVariant } from './variants.js?v=ad6ca3e105e5';
-import { C7I_MINIONS } from './monsters-c7i.js?v=ad6ca3e105e5';
-import { C8A_MINIONS } from './monsters-c8a.js?v=ad6ca3e105e5';
-import { C8B_MINIONS } from './monsters-c8b.js?v=ad6ca3e105e5';
-import { C8C_MINIONS } from './monsters-c8c.js?v=ad6ca3e105e5';
-import { C8R_MINIONS } from './monsters-c8r.js?v=ad6ca3e105e5';
+import { TM_THEME_DEFS } from './tm-themes.js?v=52700770c539';
+import { registerVariant } from './variants.js?v=52700770c539';
+import { C7I_MINIONS } from './monsters-c7i.js?v=52700770c539';
+import { C8A_MINIONS } from './monsters-c8a.js?v=52700770c539';
+import { C8B_MINIONS } from './monsters-c8b.js?v=52700770c539';
+import { C8C_MINIONS } from './monsters-c8c.js?v=52700770c539';
+import { C8R_MINIONS } from './monsters-c8r.js?v=52700770c539';
 
 // 持てる 地図の 数（第117回: 20 → 99。いっぱいの 時は もう 持てない。捨てる まどは 出さない）
 export const TM_MAX = 99;
@@ -377,7 +377,9 @@ export function chestLoot(rng, lv, kind = 'normal', cave = null) {
     if (k === 'mat') return { item: TM_THEMES[cave.theme].mat, n: tmMatCount(lv, cave) };
     if (k === 'star5') {
       const id = pickTmStar5(rng, lv, cave);
-      if (id) return { item: id };
+      // 第117回 G2班: ★5 の 口は 開けた 時に 開けた 人の 職業の ★5 の 武器に かえる（job5。world.js の openChest・shared/job5-loot.js の job5ChestItem）。
+      //   item は 前の まま（職業の ★5 が 出ない 時の 中み）
+      if (id) return { item: id, job5: { theme: cave.theme, lv, gold: !!cave.gold } };
     }
   }
   return r88TmLoot(rng, lv, kind, chestLootBase(rng, lv, kind, gearCave(cave)));

@@ -14,9 +14,9 @@
 //   5. が ない と「大地斬 → ゴムゴムのバズーカ」の ような ちがう 技まで 入れかわる ので、名前で しぼる。
 //   ヒャド（1体）→ ヒャダルコ（グループ）の ように 相手が かわる 技は 同じ 系れつに しない（使い道が ちがう）。
 //   強くする・弱くする だけの 技（スクルト など）は 量で くらべられない ので 入れない。
-import { ABILITIES } from './data/abilities.js?v=ad6ca3e105e5';
-import { JOBS, jobAncestry } from './data/jobs.js?v=ad6ca3e105e5';
-import { skillStdPower } from './skill-sort.js?v=ad6ca3e105e5';
+import { ABILITIES } from './data/abilities.js?v=52700770c539';
+import { JOBS, jobAncestry } from './data/jobs.js?v=52700770c539';
+import { skillStdPower } from './skill-sort.js?v=52700770c539';
 
 // 大きさ だけの 項目（同じ 系れつで 上の 技が かえる 数）
 const SIZE_KEYS = new Set(['base', 'mult', 'acc', 'thr', 'critBonus', 'dur', 'chance', 'hpRatio', 'add', 'hits', 'turns']);
@@ -24,7 +24,8 @@ const SIZE_KEYS = new Set(['base', 'mult', 'acc', 'thr', 'critBonus', 'dur', 'ch
 // とくべつな 効果の しるし（{ vsRace: { slime: 1.4 } } → 'vsRace'・'vsRace.slime'。文字の 値は 値まで）
 function featsOf(e, pre = '', out = new Set()) {
   for (const [k, v] of Object.entries(e || {})) {
-    if (k === 'type' || k === 'element' || SIZE_KEYS.has(k)) continue;
+    // 第117回 S班: 型・場面の しるし（idn。技ごとに key が ちがう）は 見ない（系れつは 今までの 効果で 決める）
+    if (k === 'type' || k === 'element' || k === 'idn' || SIZE_KEYS.has(k)) continue;
     if (v && typeof v === 'object' && !Array.isArray(v)) {
       out.add(pre + k);
       featsOf(v, `${pre}${k}.`, out);

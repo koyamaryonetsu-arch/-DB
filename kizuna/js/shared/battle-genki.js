@@ -9,7 +9,8 @@
 // 倍率（mult 2.4。Lv10 の スーパーサイヤ人3 で 集めたHP×3.3）は tools/sim-genki.mjs で きめた:
 //   Lv60〜80 の 4人パーティ・HP満タンで 約890〜1210。幻の職業も 入れた いちばん 強い 全体攻撃の 約1.2〜1.3倍・伝説の 職業の 約1.3〜1.6倍。HP半分なら その 半分
 // テスト: test/genki-r72.test.js
-// （import なし: skill-power.js からも 使う。まぼろしの 分身〈battle-ch4.js の mirageHit〉は battle.js から もらう）
+// （import は skill-identity.js だけ: skill-power.js からも 使う。まぼろしの 分身〈battle-ch4.js の mirageHit〉は battle.js から もらう）
+import { raceMult } from './skill-identity.js?v=52700770c539';
 
 export const GENKI = { rate: 0.1, foeCap: 0.4 };
 
@@ -28,6 +29,8 @@ export function genkiDamage(b, c, t, eff, got, powMult = 1, estimate = false) {
   let d = got * (eff.mult || 1) * powMult * (estimate ? 1 : b.rng.float(0.95, 1.05));
   const r = eff.element ? (t.resist?.[eff.element] ?? 1) : 1;
   d *= r;
+  // 第117回 S班: 種族に 強い 場面（元気玉 ＝ 悪い 心の 敵。ボスへは 1.5 まで。skill-identity.js）
+  if (eff.idn?.scene === 'race' && c.side === 'ally' && b.idnOff == null) d *= raceMult(eff.idn, t);
   if (t.defending) d *= 0.75;
   if (!estimate) d *= b.comboMult(c);
   if (c.side === 'enemy' && t.side === 'ally') d = Math.min(d, (t.maxHp || 1) * GENKI.foeCap);

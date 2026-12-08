@@ -5,7 +5,7 @@
 //   ・止水おけ ＋ 開水つぼ … ジャコウ王朝の 1組の 秘宝（そろい shisui_kaisui）
 //   ・すがたの 書き方は 職業と 同じ（jobs-r84b.js）: 水を かぶった すがたは「水のすがた」。男女が 入れかわる 話には しない
 //   ・入れない 品: のどかの 日本刀（設計書 2-7）
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=ad6ca3e105e5';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=52700770c539';
 
 const R = { work: 'ranma' };
 const J = { work: 'ranma', set: 'jusen' };
