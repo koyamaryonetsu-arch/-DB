@@ -10,6 +10,7 @@
 //       DMGMODE=plain … しくみを 使わない 人で はかる（しくみを 使わない 時の 重い 一撃も 見る）
 //   HPK・ATKK・MAGK（sim-ch9.mjs の ch9Run）で 敵の 強さを かけて ためせる
 //   R114=0 … マスター技を 前の 数（第114回 A2班の 前）で はかる
+//   R117=0 … 伝説・幻・きずなの 技を 前の 数（第117回 S班の 前）で はかる・JOBS4=職業,職業,職業,職業 … 人4人の 職業を かえる
 //   TUNE=ファイル … {"mon":{魔物の id:{…}},"ab":{技の id:{…}}} を 魔物と 技の 表に かさねて ためす（配列は おきかえ）
 //   単体の わりあい … 1人ごとの 平均 ÷ 4人の うち いちばん 少ない 最大HP（大賢者）の いちばん 大きい 人
 process.env.KIT = 'shop';
@@ -42,6 +43,11 @@ function deepMerge(t, p) {
 if (process.env.R114 === '0') {
   const { setMasterR114 } = await import('../public/js/shared/data/master-r114.js');
   setMasterR114(false);
+}
+// 第117回 S班: R117=0 … 伝説・幻・きずなの 技を 前の 数（第2だんの 前）で はかる。JOBS4=… で 人4人の 職業を かえる（sim-ch9.mjs の ch9Allies）
+if (process.env.R117 === '0') {
+  const { setSkillsR117 } = await import('../public/js/shared/data/master-r114.js');
+  setSkillsR117(false);
 }
 if (process.env.TUNE) {
   const { readFileSync } = await import('node:fs');

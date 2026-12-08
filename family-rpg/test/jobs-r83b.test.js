@@ -167,10 +167,12 @@ test('第83回 B 技: 6つずつ（伝説は Lv1・3・5・7・8・10）・Lv10 
   assert.equal(ABILITIES.et_kokuban.name, '黒板けしアタック');
   for (const id of Object.keys(R83B_ABILITIES)) assert.equal(Object.keys(ABILITIES).filter((k) => ABILITIES[k].name === ABILITIES[id].name).length, 1, `${ABILITIES[id].name} は 1つだけ`);
   // ゆうれい・アンデッド・悪魔に 強い: おにの手の 技と おふだ
-  for (const id of ['et_ofuda', 'nb_onite', 'js_renda', 'jigoku_sensei_sig']) {
+  for (const id of ['et_ofuda', 'nb_onite', 'jigoku_sensei_sig']) {
     const e = partsOf(ABILITIES[id].effect)[0];
     for (const r of ['spirit', 'undead', 'demon']) assert.equal(e.vsRace[r], 1.5, `${id} ${r}`);
   }
+  // 第117回 S班: 鬼の手・れんげきは「種族に 強い」場面（×2.0・ボスへは ×1.5。data/skills-r117.js の races）
+  for (const r of ['spirit', 'undead', 'demon']) assert.ok(ABILITIES.js_renda.effect.idn.races.includes(r) && ABILITIES.js_renda.effect.idn.scene === 'race', `れんげき ${r}`);
   // 第114回 A2班: 強制じょうぶつは「種族に 強い」場面（×2.0・ボスへは ×1.5。data/master-r114.js の races）
   for (const r of ['spirit', 'undead', 'demon']) assert.ok(ABILITIES.nube_sig.effect.idn.races.includes(r) && ABILITIES.nube_sig.effect.idn.scene === 'race', '強制じょうぶつは もっと');
   assert.deepEqual(GHOST, { spirit: 1.5, undead: 1.5, demon: 1.5 });

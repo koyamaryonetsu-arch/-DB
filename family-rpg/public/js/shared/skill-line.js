@@ -24,7 +24,8 @@ const SIZE_KEYS = new Set(['base', 'mult', 'acc', 'thr', 'critBonus', 'dur', 'ch
 // とくべつな 効果の しるし（{ vsRace: { slime: 1.4 } } → 'vsRace'・'vsRace.slime'。文字の 値は 値まで）
 function featsOf(e, pre = '', out = new Set()) {
   for (const [k, v] of Object.entries(e || {})) {
-    if (k === 'type' || k === 'element' || SIZE_KEYS.has(k)) continue;
+    // 第117回 S班: 型・場面の しるし（idn。技ごとに key が ちがう）は 見ない（系れつは 今までの 効果で 決める）
+    if (k === 'type' || k === 'element' || k === 'idn' || SIZE_KEYS.has(k)) continue;
     if (v && typeof v === 'object' && !Array.isArray(v)) {
       out.add(pre + k);
       featsOf(v, `${pre}${k}.`, out);

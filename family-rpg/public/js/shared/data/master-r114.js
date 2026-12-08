@@ -8,6 +8,8 @@
 //   ・desc … 新しい 漢字の 決まりで 書いた 説明（line は うしろに つく。masc … 男の子の 美少女戦士の 説明）
 //   ここに ある 数は 技の 表（abilities-*.js）に かさねる（abilities.js の さいご）。もとの 数は 表に のこす。setMasterR114(false) で もどせる
 export const MASTER_K = 1.2;
+// 第117回 S班: 伝説・幻・きずなの 技（data/skills-r117.js）も 同じ しくみで かさねる（setSkillsR117 で 別に もどせる）
+import { SKILLS_R117 } from './skills-r117.js';
 
 // 説明の「何で 強く なるか」
 export const TYPE_WORDS = {
@@ -15,6 +17,7 @@ export const TYPE_WORDS = {
   ki: '今のHPが多いほど強くなる。', grit: 'HPが少ないほど強くなる。', magsword: '攻撃力と魔力で強くなる。', holyfist: '攻撃力と回復魔力で強くなる。',
   mag: '魔力で強くなる。', magspd: '魔力と素早さで強くなる。', holy: '回復魔力で強くなる。', sage: '魔力と回復魔力で強くなる。',
   mp: '残りのMPが多いほど強くなる。', crew: '生きている仲間が多いほど強くなる。', foe: '相手が強いほど強くなる。',
+  shield: '守備力で強くなる。', magmax: '魔力で、どこまでも強くなる。',
 };
 // 説明の「とくいな 場面」（遊ぶ 人の ことば 10しゅるい）
 export const SCENE_WORDS = {
@@ -22,6 +25,9 @@ export const SCENE_WORDS = {
   pierce: '固い敵に強い。', dispel: '固い敵に強い。', long: '使うほど強い。', combo: '使うほど強い。', swarm: '群れに強い。',
   big: '大きな敵・とどめに強い。', finish: '大きな敵・とどめに強い。', first: '先手で強い。',
   chain: '仲間の力で強い。', protect: '仲間の力で強い。', buffs: '仲間の力で強い。',
+  // 第117回 S班
+  // alone（仲間が 少ない）・luck（運）は 10の ことばに 合う 物が ない ので 説明の 本文（add）に 書く
+  weakel: '種族に強い。', duel: '大きな敵・とどめに強い。', omen: '先手で強い。', unhurt: '先手で強い。', party: '仲間の力で強い。',
 };
 export const PLAYER_WORDS = [...new Set(Object.values(SCENE_WORDS))];
 
@@ -86,10 +92,12 @@ export const MASTER_R114 = {
 const round3 = (x) => Math.round(x * 1000) / 1000;
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const DMG = new Set(['phys', 'magic', 'deduce']);
+// 第114回 の マスター技 か 第117回 S班の 技
+const entryOf = (id) => MASTER_R114[id] || SKILLS_R117[id];
 
 // 説明の 1行（何で 強く なるか ＋ とくいな 場面）
 export function masterLine(id) {
-  const m = MASTER_R114[id];
+  const m = entryOf(id);
   if (!m) return '';
   const w = m.word === null ? null : m.word || m.scene;
   return `${m.typeWord || TYPE_WORDS[m.type] || ''}${(w && SCENE_WORDS[w]) || ''}`;
@@ -104,19 +112,30 @@ function scalePart(p, id, m, k) {
     case 'allMp': q.mult = round3((q.mult ?? 3) * k); break;
     case 'bakuryu': q.ret = round3((q.ret ?? 1) * k); q.swing = round3((q.swing ?? 0.8) * k); break;
     case 'r84bHiryu': q.mult = round3((q.mult ?? 1.5) * k); q.swing = round3((q.swing ?? 0.6) * k); break;
+    // 第117回 S班
+    case 'r86bReiHiryu': q.mult = round3((q.mult ?? 2.4) * k); q.swing = round3((q.swing ?? 0.9) * k); break;
+    case 'r86aSig': q.swing = round3((q.swing ?? 1.7) * k); break;
+    case 'genki': case 'drainHp': case 'goldThrow': q.mult = round3((q.mult ?? 1) * k); break;
+    case 'weatherStrike': q.base = q.base.map((x) => Math.round(x * k)); break;
     default: return q;
   }
   if (DMG.has(q.type) && !m.noIdn && !['gauge', 'foe'].includes(m.type)) {
-    q.idn = { key: id, type: m.type, ...(m.ref ? { ref: m.ref } : {}), ...(m.scene ? { scene: m.scene } : {}), ...(m.races ? { races: [...m.races] } : {}) };
+    // refs … 物理と 呪文の まざった 技（部分ごとに 物さしの 値が ちがう）
+    const ref = m.refs ? m.refs[q.type === 'phys' ? 'phys' : 'magic'] : m.ref;
+    q.idn = { key: id, type: m.type, ...(ref ? { ref } : {}), ...(m.scene ? { scene: m.scene } : {}), ...(m.races ? { races: [...m.races] } : {}) };
   }
+  // 第117回 S班: 闇の魔剣（drainHp）は 物理と 同じ・元気玉（genki）は 種族の 場面だけ
+  if (q.type === 'drainHp' && !m.noIdn) q.idn = { key: id, type: m.type, ...(m.ref ? { ref: m.ref } : {}), ...(m.scene ? { scene: m.scene } : {}) };
+  if (q.type === 'genki' && m.scene === 'race') q.idn = { key: id, type: 'gauge', scene: 'race', races: [...m.races] };
   // 種族の 場面に した 物は もとの 特効（vsRace・vsElement）を 外す（ボスへは 1.5 まで に そろえる）
   if (m.scene === 'race') { delete q.vsRace; delete q.vsElement; }
   return q;
 }
 // 新しい 効果（もとの 効果から 作る）
-export function masterEffect(id, eff0, k = MASTER_K) {
-  const m = MASTER_R114[id];
+export function masterEffect(id, eff0, k) {
+  const m = entryOf(id);
   if (!m || !eff0) return eff0;
+  k = k ?? m.k ?? MASTER_K;
   let eff = clone(eff0);
   // ピーチ: ふみつけで 目を回す（動きが 止まる。ボスには 効きにくい）
   if (m.stun && eff.type === 'phys') eff = { type: 'multi', parts: [eff, { type: 'atbSet', sub: 25, chance: 0.3, msg: '{t}は、目を回して動けない！', failMsg: '{t}は、ふみつけをこらえた！' }] };
@@ -130,42 +149,52 @@ export function masterEffect(id, eff0, k = MASTER_K) {
   return eff;
 }
 
-// もとの 数（setMasterR114(false) で もどす）
+// もとの 数（setMasterR114(false)・setSkillsR117(false) で もどす）
 const ORIG = new Map();
 let TABLE = null;
 let ON = true;
+let ON117 = true;
 // 技の 表に かさねる（abilities.js の さいご。1回だけ）
 export function applyMasterR114(abilities) {
   TABLE = abilities;
-  for (const id of Object.keys(MASTER_R114)) {
+  for (const id of [...Object.keys(MASTER_R114), ...Object.keys(SKILLS_R117)]) {
     const a = abilities[id];
     if (!a) continue;
     if (!ORIG.has(id)) ORIG.set(id, { effect: a.effect, desc: a.desc, masc: a.masc ? { ...a.masc } : null });
   }
-  setMasterR114(true);
+  setMasterR114(ON);
+  setSkillsR117(ON117);
 }
-// on … 新しい 技（true）か もとの 技（false）か
-export function setMasterR114(on) {
-  ON = !!on;
-  if (!TABLE) return;
-  for (const [id, o] of ORIG) {
-    const a = TABLE[id];
-    const m = MASTER_R114[id];
-    if (!a || !m) continue;
-    if (ON) {
-      const line = masterLine(id);
-      a.effect = masterEffect(id, o.effect);
-      a.desc = `${m.desc}${line}`;
-      a.idLine = line;
-      if (a.masc && o.masc) a.masc.desc = `${m.masc || o.masc.desc || m.desc}${line}`;
-    } else {
-      a.effect = o.effect;
-      a.desc = o.desc;
-      delete a.idLine;
-      if (a.masc && o.masc) a.masc.desc = o.masc.desc;
-    }
+function setOne(id, on) {
+  const o = ORIG.get(id);
+  const a = TABLE?.[id];
+  const m = entryOf(id);
+  if (!o || !a || !m) return;
+  if (on) {
+    const line = masterLine(id);
+    a.effect = masterEffect(id, o.effect);
+    // 第117回 S班: add … 今の 説明の うしろに 足す 1文（とくいな 場面の くわしい 所・反動）
+    a.desc = `${m.desc || o.desc}${m.add || ''}${line}`;
+    a.idLine = line;
+    if (a.masc && o.masc) a.masc.desc = `${m.masc || o.masc.desc || m.desc || o.desc}${m.add || ''}${line}`;
+  } else {
+    a.effect = o.effect;
+    a.desc = o.desc;
+    delete a.idLine;
+    if (a.masc && o.masc) a.masc.desc = o.masc.desc;
   }
 }
+// on … 新しい 技（true）か もとの 技（false）か（第114回の マスター技 52こ）
+export function setMasterR114(on) {
+  ON = !!on;
+  for (const id of Object.keys(MASTER_R114)) setOne(id, ON);
+}
+// 第117回 S班: 伝説・幻・きずなの 技（data/skills-r117.js）
+export function setSkillsR117(on) {
+  ON117 = !!on;
+  for (const id of Object.keys(SKILLS_R117)) setOne(id, ON117);
+}
+export const skillsR117On = () => ON117;
 export const masterR114On = () => ON;
 // もとの 効果（道具で くらべる 時）
 export const masterOrig = (id) => ORIG.get(id)?.effect || null;
