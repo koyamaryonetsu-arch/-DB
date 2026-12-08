@@ -135,7 +135,7 @@ import { r88DodgeTake } from './battle-r88-g19.js';
 // 第87回 A班: 呪文・回復の 魔力の 伸び（味方は 頭打ちの あとも 3分の 1 の 速さで のびる。pow-scale.js）
 import { powScaleFor } from './pow-scale.js';
 // 第114回 A2班: 技の 個性（型・場面）と 弱点の しるし（skill-identity.js・data/master-r114.js）
-import { typeMult, sceneMult, capScene, skillMark, wkToken, ATK_KEY } from './skill-identity.js';
+import { typeMult, sceneMult, capScene, skillMark, wkToken, ATK_KEY, LUCK_CHANCE } from './skill-identity.js';
 
 // 第31回: きずなゲージ・きずな技（ミナデイン）は なくなった（ミナデインは 合体技に。data/dual.js の dt_minadein）
 // 合体技の 2人の 強さの 合わせかた（dualProxy）: 強い ほうの 強さ ＋ 弱い ほうの この わりあい
@@ -1103,8 +1103,15 @@ export class Battle {
     const allyLow = mates.length ? Math.min(...mates.map((x) => (x.alive && x.maxHp > 0 ? x.hp / x.maxHp : 0))) : 1;
     const k = this.combo;
     const chainOn = !!(k?.actor && k.actor !== c.id && this.time - k.time <= COMBO_WINDOW);
-    const s = { enemies: this.sideOf(c, false).filter((x) => x.alive && !x.fled).length, allyLow };
+    const foes = this.sideOf(c, false).filter((x) => x.alive && !x.fled);
+    const s = { enemies: foes.length, allyLow };
+    // 第117回 S班: 前ぶれ（omen）・仲間の 数（alone）・職業の 系統（party）・運（luck）
+    if (idn.scene === 'omen') s.omen = foes.some((x) => x.telegraph);
+    if (idn.scene === 'alone') s.allyN = this.idnState(c).allyN;
+    if (idn.scene === 'party') s.families = new Set(this.sideOf(c, true).filter((x) => x.alive && !x.fled).map((x) => (x.monster || !JOBS[x.job] ? 'monster' : JOBS[x.job].family))).size;
+    const lucky = idn.scene === 'luck' && !opts.estimate && this.rng.chance(LUCK_CHANCE);
     return sceneMult(s, c, t, idn, {
+      lucky,
       ...opts,
       uses: c.idnUse?.[idn.key] || 0,
       chain: c.idnLast === idn.key ? c.idnChain || 0 : 0,
@@ -1708,7 +1715,7 @@ export class Battle {
       case 'drainHp': {
         const t = targets[0];
         const before = t.hp;
-        this.physHit(c, t, { mult: eff.mult || 1 }, ev, 'phys', powMult);
+        this.physHit(c, t, { mult: eff.mult || 1, ...(eff.idn ? { idn: eff.idn } : {}) }, ev, 'phys', powMult);
         const got = before - t.hp;
         if (got > 0) {
           const h = Math.min(c.maxHp - c.hp, Math.ceil(got / 2));
@@ -1927,7 +1934,8 @@ export class Battle {
     const idn = this.idnOf(c, eff);
     const grit = gritMult(c);
     const tm = idn ? typeMult(c, idn, 'phys', grit, this.idnState(c)) : 1;
-    const atk = base0 * tm * (c.charge && c.charge > 1 ? c.charge : 1) * grit;
+    const charged = !!(c.charge && c.charge > 1);
+    const atk = base0 * tm * (charged ? c.charge : 1) * grit;
     if (!estimate && c.charge > 1) c.charge = 1;
     let dmg;
     if (crit) {
@@ -1952,7 +1960,7 @@ export class Battle {
     // きずなの力（ようかい化・おにの手と 足さない。第86回 A。battle-r86a.js）
     dmg *= r86aPhysMult(c);
     // 第114回 A2班: 場面（とくいな 場面。型 × 場面 は 2倍 まで）
-    if (idn) dmg *= capScene(tm, this.idnScene(c, t, idn, { crit, kind: 'phys', element }));
+    if (idn) dmg *= capScene(tm, this.idnScene(c, t, idn, { crit, kind: 'phys', element, estimate, charged }));
     if (eff.vsRace?.[t.race]) dmg *= eff.vsRace[t.race];
     if (eff.vsElement) for (const [el, m] of Object.entries(eff.vsElement)) if ((t.resist[el] ?? 1) < 1) dmg *= m;
     if (element && element !== 'phys') dmg *= (t.resist[element] ?? 1) * jbWeak(c, t, element);
@@ -1978,7 +1986,7 @@ export class Battle {
     const idn = this.idnOf(c, eff);
     if (idn) {
       const tm = typeMult(c, idn, 'magic', grit, this.idnState(c));
-      dmg *= tm * capScene(tm, this.idnScene(c, t, idn, { kind: 'magic', element: eff.element }));
+      dmg *= tm * capScene(tm, this.idnScene(c, t, idn, { kind: 'magic', element: eff.element, estimate }));
     }
     // 第83回 B班: 魔物の 種類に 強い 呪文（おふだ。battle-r83b.js）
     dmg *= r83bMagicMult(c, t, eff);
@@ -2116,6 +2124,8 @@ export class Battle {
     }
     if (t.side === 'ally') t.r88WasFull = t.hp >= t.maxHp; // 第88回 G16班: きあいのタスキ（HPが 満タンの 時だけ ふんばる。battle-r88.js の r88Endure）
     t.hp = Math.max(0, t.hp - dmg);
+    // 第117回 S班: この 戦いで ダメージを 受けた（無傷の 場面。skill-identity.js の unhurt）
+    if (t.side === 'ally') t.idnHurt = true;
     if (t.shade) mirageSync(this, t);
     if (t.side === 'enemy' && c?.side === 'ally') this.featDmg(c, dmg, info, ev);
     ev.lines.push(t.side === 'enemy' ? `${t.name}に${dmg}のダメージ！` : `${t.name}は${dmg}のダメージを受けた！`);
