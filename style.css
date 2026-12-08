@@ -3119,3 +3119,21 @@ html body #caseForm .form-sec.sec-closed { padding-bottom: 0; }
 .acct-made { color: #b45309; }
 .acct-in { color: #15803d; }
 .kt-ask-in { display: block; width: 100%; box-sizing: border-box; margin: 8px 0 4px; padding: 8px 10px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 6px; }
+
+/* 客先ごとの設定・通知の画面（2026-12-08） */
+.mst-cos { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.wa-chip.mst-co-on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.mst-sw { display: block; font-weight: 700; margin: 4px 0; }
+.mst-amt { margin: 6px 0; }
+.mst-amount { width: 9em; text-align: right; }
+.mst-explain { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 13px; line-height: 1.6; }
+.mst-explain ul { margin: 2px 0 8px 1.2em; padding: 0; }
+.mst-aprs td { vertical-align: middle; }
+.ma-to { text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 13px; max-height: 40vh; overflow: auto; }
+.ma-h { font-weight: 700; margin-bottom: 4px; }
+.ma-list { margin: 0 0 6px 1.1em; padding: 0; }
+.ma-list li { margin: 2px 0; overflow-wrap: anywhere; }
+.ma-test { list-style: none; margin-left: -1.1em; color: #92400e; }
+.ma-add summary { cursor: pointer; color: #1d4ed8; }
+.ma-add-f { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.ma-add-f .tm-input { flex: 1 1 10em; min-width: 0; }
