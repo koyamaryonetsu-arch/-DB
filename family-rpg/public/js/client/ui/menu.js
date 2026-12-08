@@ -66,6 +66,8 @@ import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js';
 import { difficultyOf, visibleMarks, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js';
 import { memberTalk, talkFor } from '../../shared/data/party-talk.js';
 import { treasureRows, treasureDetail, openTreasureMap } from './treasure.js';
+// 第117回 T班: 魔物の 卵（ui/eggs.js）
+import { eggRows, eggDetail, openEgg } from './eggs.js';
 import { rareNameHtml } from './rarity.js';
 // 第76回: もとの 強さ（きたえる 前）と 大きな くらべる まど
 import { gearOwnBase, hasBoost, baseStronger } from '../../shared/gear-base.js';
@@ -153,11 +155,13 @@ const MAIN = [
 ];
 
 // 第35回: 道具の 分類の タブ（メニューの 道具）
-const ITEM_TABS = [['use', '消耗品'], ['equip', '装備品'], ['key', '大事な物'], ['mat', '素材'], ['tmap', '宝の地図']];
+// 第117回: 魔物の卵（卵を 持って いる 時だけ）
+const ITEM_TABS = [['use', '消耗品'], ['equip', '装備品'], ['key', '大事な物'], ['mat', '素材'], ['tmap', '宝の地図'], ['egg', '魔物の卵']];
 const GEAR_TYPES = new Set(['weapon', 'armor', 'shield', 'head', 'acc']);
 // 一覧の 行（itemsList の items）が どの タブか
 export function itemTabOf(row) {
   if (row.tmap) return 'tmap';
+  if (row.egg) return 'egg';
   if (row.key || row.pot) return 'key';
   const t = ITEMS[row.value]?.type;
   if (GEAR_TYPES.has(t)) return 'equip';
@@ -572,6 +576,7 @@ export class FieldMenu {
     const qk = quickItemOf(c);
     for (const k of c.keyItems) if (!pot || k !== pot.value) items.push({ html: `${ITEMS[k].name}<span class="tag gold">大事</span>${k === qk ? '<span class="tag quick">ボタン</span>' : ''}`, value: k, key: true });
     items.push(...treasureRows(c)); // 宝の地図
+    items.push(...eggRows(c)); // 第117回: 魔物の 卵
     const medal = medalItemRow(c);
     if (medal) items.push(medal);
     if (!items.length) {
@@ -635,14 +640,14 @@ export class FieldMenu {
       tapConfirm: touch,
       onMove: (it) => {
         // 第96回: 装備品は いちばん 上に 強さと 効果（info.js の gearDetailHtml）。せつめいの らんは 高さが きまって いて、中だけ スクロール
-        const gear = it && !it.tmap && !it.key && GEAR_TYPES.has(ITEMS[it.value]?.type);
+        const gear = it && !it.tmap && !it.egg && !it.key && GEAR_TYPES.has(ITEMS[it.value]?.type);
         // キー・コントローラーの 人には、せつめいを 動かす キー（タッチは 指で なぞる）
         // 第106回: コントローラーは 右スティックの 上下（L・R は タブ）。キーボードは 今までどおり Q・E
         const keyNote = g.input.pad?.on ? '右スティックの上下で、この文を動かせる' : !touch ? 'Q・Eキーで、この文を上下に動かせる' : '';
         if (gear) {
           const team = compareTeam(g, it.value).map((r) => ({ name: r.name, can: r.can }));
           detail.innerHTML = gearDetailHtml(it.value, { char: c, mons, who: c, can: team.length > 1 ? team : null, tail: [touch ? '▶もう一度タップで「装備する」など' : '', keyNote].filter(Boolean).join('\n') });
-        } else detail.textContent = it ? [it.tmap ? treasureDetail(g, it.tmap) : menuItemText(it.value, { touch: touch && !it.key, mons }), keyNote].filter(Boolean).join('\n') : '';
+        } else detail.textContent = it ? [it.tmap ? treasureDetail(g, it.tmap) : it.egg ? eggDetail(g, it.egg) : menuItemText(it.value, { touch: touch && !it.key, mons }), keyNote].filter(Boolean).join('\n') : '';
         detail.scrollTop = 0;
         moreMark(detail);
         // せつめいの 高さが かわると 一覧の まどが せまく なる。えらんだ 行が かくれないように
@@ -674,6 +679,7 @@ export class FieldMenu {
   async itemAction(entry) {
     const g = this.game;
     if (entry.tmap) return openTreasureMap(this, entry.tmap);
+    if (entry.egg) return openEgg(this, entry.egg);
     const it = ITEMS[entry.value];
     // おわったら 道具の 一覧へ。カーソルは この 道具（なくなった ときは いちばん 近い 道具）
     const focus = { id: entry.value, idx: this.sub ? this.sub.idx : 0 };

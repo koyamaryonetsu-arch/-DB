@@ -278,8 +278,11 @@ export function gameFiles() {
     'public/js/shared/data/treasure.js', 'public/js/shared/data/items-tm.js', 'public/js/shared/data/monsters-tm.js', 'public/js/shared/data/story-tm.js',
     'public/js/shared/maps/treasure-cave.js', 'public/js/shared/world/treasure.js', 'public/js/client/ui/treasure.js', 'public/js/client/render/themes.js',
     'public/js/shared/data/treasure-hint.js', 'public/js/client/render/treasure-glow.js',
-    // 第89回: 宝の地図を その 場で えらぶ・ボス戦に「戦いに入る」
-    'public/js/shared/world/tm-ask.js', 'public/js/shared/join-rule.js', 'public/js/client/ui/join-btn.js',
+    // 第89回: ボス戦に「戦いに入る」（宝の地図を その 場で えらぶ tm-ask.js は 第117回で なくした）
+    'public/js/shared/join-rule.js', 'public/js/client/ui/join-btn.js',
+    // 第117回 T班: 宝の地図 2.0（テーマ・新しい 主・素材・魔物の 卵）
+    'public/js/shared/data/tm-themes.js', 'public/js/shared/data/monsters-tm2.js', 'public/js/shared/data/items-tm2.js',
+    'public/js/shared/data/eggs.js', 'public/js/shared/world/eggs.js', 'public/js/client/ui/eggs.js',
     // 昼と夜・ルーラ・空の旅
     'public/js/shared/world/clock.js', 'public/js/shared/world/travel.js', 'public/js/shared/data/night.js', 'public/js/shared/data/sky.js',
     // 第108回: ルーラの 行き先

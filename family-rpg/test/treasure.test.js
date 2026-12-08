@@ -14,7 +14,7 @@ import { ITEMS } from '../public/js/shared/data/items.js';
 import { ENCOUNTER_TABLES } from '../public/js/shared/data/encounters.js';
 import {
   caveInfo, floorMapId, parseFloorId, clearedFlag, foundFlag, tmTitle, scaleEnemy, mergeTreasureMaps, repairTreasureMaps,
-  TM_MAX, TM_LV_MAX, chestLoot, equipRankOf, mapDropRate,
+  TM_MAX, TM_LV_MAX, chestLoot, equipRankOf, mapDropRate, tmFlagsOf, seed36,
 } from '../public/js/shared/data/treasure.js';
 import { grantTreasureMap, pickDigSpot, treasureAfterBattle } from '../public/js/shared/world/treasure.js';
 import { enemyFromSpecies } from '../public/js/shared/battle.js';
@@ -71,9 +71,19 @@ async function hero(seed = 7, name = 'ソラ') {
   return { world, bot, c };
 }
 
-const sampleMaps = () => {
+// 第117回: テーマが 10 に なったので 80まい（どの テーマも 出る）
+// 第117回: 金の 地図を 1まい 持たせる（主を たおすと いつも 次の 地図。テストを きまった 形に）
+function goldMap(c, lv, { mystery = false } = {}) {
+  const seed = [...Array(5000).keys()].map((i) => i * 7717 + 3).find((x) => tmFlagsOf(x).gold && tmFlagsOf(x).mystery === mystery);
+  const spot = pickDigSpot(seed, 'overworld');
+  const rec = { id: seed36(seed), seed, lv, map: 'overworld', x: spot.x, y: spot.y, found: false, cleared: false };
+  c.treasureMaps = [...(c.treasureMaps || []), rec];
+  return rec;
+}
+
+const sampleMaps = (n = 80) => {
   const out = [];
-  for (let i = 0; i < 36; i++) out.push({ seed: (i * 7919 + 13) * 104729 % 0x7fffffff, lv: 1 + (i % TM_LV_MAX), map: 'overworld', x: 100, y: 60 });
+  for (let i = 0; i < n; i++) out.push({ seed: (i * 7919 + 13) * 104729 % 0x7fffffff, lv: 1 + (i % TM_LV_MAX), map: 'overworld', x: 100, y: 60 });
   return out;
 };
 
@@ -104,7 +114,7 @@ test('宝の洞窟: おなじ seed なら 別々に つくっても まったく
   assert.ok(!Object.keys(MAPS).some((k) => k.startsWith('tm_')), 'Object.keys には 出ない');
 });
 
-test('宝の洞窟: どの 階も 階段・宝箱・主まで つながっている（2〜6階・3つの しゅるい）', () => {
+test('宝の洞窟: どの 階も 階段・宝箱・主まで つながっている（2〜6階・10の テーマ）', () => {
   const themes = new Set();
   const floorsSeen = new Set();
   for (const tm of sampleMaps()) {
@@ -130,7 +140,7 @@ test('宝の洞窟: どの 階も 階段・宝箱・主まで つながってい
         assert.ok(d && WALK(d, Math.floor(w.to.x), Math.floor(w.to.y)), `${m.id} → ${w.to.map}`);
         assert.ok(reach(w.x, w.y), `${m.id} ワープ ${w.x},${w.y}`);
       }
-      // 宝箱は となりに 立てる
+      // 宝箱は となりに 立てる（第117回: かくし部屋の 宝箱も）
       for (const c of m.chests.filter((c) => !c.show)) {
         assert.ok(nextTo(reach, c.x, c.y), `${m.id} 宝箱 ${c.id}`);
         assert.ok(c.gold > 0 || ITEMS[c.item], `${c.id} の なかみ`);
@@ -143,13 +153,16 @@ test('宝の洞窟: どの 階も 階段・宝箱・主まで つながってい
         const boss = m.npcs.find((n) => n.id === 'tm_boss');
         assert.ok(boss && boss.big && boss.sprite === `mon:${info.boss}`, `${m.id} 主`);
         assert.ok(nextTo(reach, boss.x, boss.y + 1) || reach(boss.x, boss.y + 1), `${m.id} 主に 近づける`);
+        // 第117回: 主の 宝箱 2つ ＋ 魔物の 卵の 宝箱（主の いた 所）
         const bossChests = m.chests.filter((c) => c.show);
-        assert.equal(bossChests.length, 2, '主の 宝箱');
+        assert.equal(bossChests.length, 3, '主の 宝箱');
+        const egg = bossChests.find((c) => c.egg);
+        assert.ok(egg && egg.x === boss.x && egg.y === boss.y && egg.egg.theme === info.theme, '卵の 宝箱');
         assert.ok(m.triggers.some((t) => t.script === 'tm_boss'));
         // 主を たおすと: 主は きえ、宝箱と 出口に 行ける
         const flag = clearedFlag(tm.seed);
         const after = reachFrom(m, ax, ay, (x) => x === flag);
-        for (const c of bossChests) assert.ok(nextTo(after, c.x, c.y), `${m.id} 主の 宝箱 ${c.id}`);
+        for (const c of bossChests) assert.ok(nextTo(after, c.x, c.y) || after(c.x, c.y + 1), `${m.id} 主の 宝箱 ${c.id}`);
         const gate = m.gates[0];
         assert.ok(gate && after(gate.x, gate.y), `${m.id} 主の あとの 出口`);
         assert.ok(m.triggers.some((t) => t.script === 'tm_exit' && t.x === gate.x && t.y === gate.y && t.show?.all?.includes(flag)));
@@ -161,8 +174,9 @@ test('宝の洞窟: どの 階も 階段・宝箱・主まで つながってい
       for (const e of ENCOUNTER_TABLES[zone]) for (const [sp] of e.group) assert.ok(MONSTERS[sp] && !MONSTERS[sp].boss, sp);
     }
   }
-  assert.deepEqual([...themes].sort(), ['earth', 'ice', 'lava'], '3つの しゅるい');
-  assert.ok(floorsSeen.has(2) && floorsSeen.has(6), `階の 数 ${[...floorsSeen]}`);
+  assert.deepEqual([...themes].sort(), ['bolt', 'dark', 'earth', 'forest', 'ice', 'lava', 'light', 'machine', 'water', 'wind'], '10の テーマ');
+  // 第117回: レベルで 2〜5階・金の 地図は ＋1階
+  assert.ok(floorsSeen.has(2) && floorsSeen.has(5), `階の 数 ${[...floorsSeen]}`);
 });
 
 test('宝の地図: ほる 場所は ミドリナ地方（島）の 歩ける 地面で、町の 外。村から 行ける', () => {
@@ -181,8 +195,9 @@ test('宝の地図: ほる 場所は ミドリナ地方（島）の 歩ける �
     assert.ok([T.GRASS, T.FLOWERS, T.SAND, T.HILL, T.TALLGRASS].includes(tile), `島の 地面 ${spot.x},${spot.y}`);
     assert.equal(sea.zoneAt(spot.x, spot.y), 'isle');
   }
-  // 地図の 見た目の なまえ
-  assert.match(tmTitle({ seed: 5, lv: 3 }), /の宝の地図 Lv3$/);
+  // 地図の 見た目の なまえ（第117回: 洞窟の 名前 ＋「の地図」。金の 地図・謎の 地図は 名前が ちがう）
+  const plain = [...Array(200).keys()].find((s) => !caveInfo(s, 3).gold && !caveInfo(s, 3).mystery);
+  assert.match(tmTitle({ seed: plain, lv: 3 }), new RegExp(`^${caveInfo(plain, 3).caveName}の地図 Lv3$`));
 });
 
 test('宝の地図: 第1章クリアの あと、宝探しのダイゴが 地図を くれる', async () => {
@@ -199,7 +214,9 @@ test('宝の地図: 第1章クリアの あと、宝探しのダイゴが 地図
   assert.equal(tm.lv, 1);
   assert.equal(tm.map, 'overworld');
   assert.ok(c.flags.tm_intro);
-  assert.ok(bot.msgs.some((m) => m.t === 'script' && m.steps.some((s) => s[0] === 'say' && /宝の地図 Lv1を手に入れた/.test(s[2]))));
+  assert.ok(bot.msgs.some((m) => m.t === 'script' && m.steps.some((s) => s[0] === 'say' && /の地図 Lv1を手に入れた/.test(s[2]))));
+  // 第117回: ダイゴの はじめの 地図は ふつうの 地図（金の 地図・謎の 地図に しない）
+  assert.ok(!caveInfo(tm.seed, tm.lv).gold && !caveInfo(tm.seed, tm.lv).mystery);
   // もう いちど 話しても ふえない（まだ 宝を 見つけていない）
   await bot.talk('tm_hunter');
   assert.equal(c.treasureMaps.length, 1);
@@ -208,10 +225,11 @@ test('宝の地図: 第1章クリアの あと、宝探しのダイゴが 地図
   assert.ok(reach(tm.x, tm.y), 'ほる 場所へ 行ける');
 });
 
-test('宝の地図: ほる → 洞窟へ → 出口 → また 入る → 主を 倒す → 新しい 地図', { timeout: 120000 }, async () => {
+test('宝の地図: ほる → 洞窟へ → 出口 → また 入る → 主を 倒す → 新しい 地図・魔物の 卵', { timeout: 120000 }, async () => {
   const { world, bot, c } = await hero(11);
   strong(c);
-  const tm = grantTreasureMap(world, c, { lv: 2 });
+  // 第117回: 金の 地図（主を たおすと いつも 次の 地図）
+  const tm = goldMap(c, 2);
   const info = caveInfo(tm.seed, tm.lv);
   // 場所から はなれて いると 何も ない
   world.placeSession(bot.s, 'overworld', tm.x + 6.5, tm.y + 0.5, 'down');
@@ -277,15 +295,26 @@ test('宝の地図: ほる → 洞窟へ → 出口 → また 入る → 主を
   assert.equal(bot.battles.pop().outcome, 'win');
   assert.ok(c.flags[clearedFlag(tm.seed)], '主を 倒した');
   assert.ok(tm.cleared);
-  assert.equal(c.treasureMaps.length, before + 1, '新しい 地図');
+  assert.equal(c.treasureMaps.length, before + 1, '新しい 地図（金の 地図の 主は いつも）');
   const next = c.treasureMaps[c.treasureMaps.length - 1];
   assert.ok(next.lv >= tm.lv && next.lv <= tm.lv + 2, `新しい 地図の レベル ${next.lv}`);
-  assert.ok(ITEMS[MONSTERS[info.boss].drops.boss[0]].unique);
-  assert.ok(c.items.some((it) => it.id === MONSTERS[info.boss].drops.boss[0]), '主の 品');
+  // 主の 品（前の 6しゅは アクセサリー・新しい 主は テーマの 素材〈bonus〉）
+  const dropId = MONSTERS[info.boss].drops.boss?.[0] || MONSTERS[info.boss].drops.bonus?.[0];
+  assert.ok(ITEMS[dropId], dropId);
+  assert.ok(c.items.some((it) => it.id === dropId), '主の 品');
   // 主は いない・宝箱と 出口が ある
   const has = (f) => !!c.flags[f];
   assert.ok(!condOk(boss.show, has));
   for (const bc of last.chests.filter((x) => x.show)) assert.ok(condOk(bc.show, has));
+  // 第117回: 魔物の 卵の 宝箱（主の いた 所。1人 1こ）
+  const eggChest = last.chests.find((x) => x.egg);
+  world.placeSession(bot.s, last.id, eggChest.x + 0.5, eggChest.y + 1.5, 'up');
+  Object.assign(bot, { map: last.id, x: eggChest.x + 0.5, y: eggChest.y + 1.5, seq: bot.s.posSeq });
+  await bot.examine(eggChest.x, eggChest.y);
+  assert.equal(c.eggs?.length, 1, '卵を もらった');
+  assert.equal(c.eggs[0].theme, info.theme);
+  await bot.examine(eggChest.x, eggChest.y);
+  assert.equal(c.eggs.length, 1, '2こめは もらえない（1人 1こ）');
   const gate = last.gates[0];
   world.placeSession(bot.s, last.id, gate.x + 0.5, gate.y + 1.5, 'up');
   Object.assign(bot, { map: last.id, x: gate.x + 0.5, y: gate.y + 1.5, seq: bot.s.posSeq });
@@ -395,18 +424,23 @@ test('宝の地図: 戦いの 後で 時々 拾う（第1章クリアの あと�
   assert.ok(mapDropRate({ maxEnemyLv: 14, playerLv: 14 }) > mapDropRate({ maxEnemyLv: 5, playerLv: 20 }));
   assert.equal(mapDropRate({ fixed: true, boss: true }), 0.5);
   assert.ok(mapDropRate({ maxEnemyLv: 5, playerLv: 20 }) <= 1 / 150, '普通は めったに 出ない');
+  // 第117回: ふつう 1/500・強い 敵 1/300・洞窟の 中 1/250（test/treasure-v2-r117.test.js）
+  assert.equal(mapDropRate({ maxEnemyLv: 5, playerLv: 20 }), 1 / 500);
+  assert.equal(mapDropRate({ maxEnemyLv: 30, playerLv: 20 }), 1 / 300);
+  assert.equal(mapDropRate({ inCave: true }), 1 / 250);
 });
 
-test('宝の地図: いっぱい（20まい）・捨てる・セーブの 手直し・家族サーバーと 合わせる', async () => {
+test('宝の地図: いっぱい（99まい）・捨てる・セーブの 手直し・家族サーバーと 合わせる', async () => {
   const { world, bot, c } = await hero(19);
+  assert.equal(TM_MAX, 99, '第117回: 20 → 99まい');
   for (let i = 0; i < TM_MAX; i++) assert.ok(grantTreasureMap(world, c, { lv: 1 }));
-  // 第75回: いっぱいの ときは だまって 入れかえない。新しい 地図は あずかり（c.tmPending）へ（test/treasure-full-r75.test.js）
+  // 第117回: いっぱいの ときは もう 持てない（第75回の あずかり・えらぶ まどは なくした。test/treasure-full-r75.test.js）
   c.treasureMaps[0].cleared = true;
   const pend = grantTreasureMap(world, c, { lv: 2 });
-  assert.ok(pend && c.tmPending?.[0] === pend, 'いっぱい → あずかり');
+  assert.equal(pend, null, 'いっぱい → もう 持てない');
+  assert.equal(c.tmPending, undefined, 'あずかりは ない');
   assert.ok(c.treasureMaps[0].cleared, '主を 倒した 地図も そのまま');
   assert.equal(c.treasureMaps.length, TM_MAX);
-  delete c.tmPending;
   // 捨てる（その 洞窟の 宝箱・フラグも わすれる）
   const tm = c.treasureMaps[1];
   c.chests[`tm_${tm.id}_1_0`] = true;
@@ -435,7 +469,7 @@ test('宝の地図: いっぱい（20まい）・捨てる・セーブの 手直
   assert.deepEqual(r.treasureMaps.map((t) => t.id), ['a', 'c', 'd']);
 });
 
-test('宝の地図: 家族パーティーで 一緒に 洞窟へ 入り、主を 倒すと みんなに 地図', { timeout: 120000 }, async () => {
+test('宝の地図: 家族パーティーで 一緒に 洞窟へ 入り、主を 倒すと みんなに 地図（金の 地図）', { timeout: 120000 }, async () => {
   const world = new GameWorld({ offline: false, rng: makeRng(23), checkPassword: () => true, rateLimit: false });
   const papa = new Bot(world, 'パパ');
   const yui = new Bot(world, 'ユイ');
@@ -449,7 +483,8 @@ test('宝の地図: 家族パーティーで 一緒に 洞窟へ 入り、主を
   yui.send({ t: 'party', action: 'accept' });
   await papa.settle();
   await yui.settle();
-  const tm = grantTreasureMap(world, P.char, { lv: 1 });
+  // 第117回: 主の あとの 地図は 5わり。金の 地図の 主は いつも（みんなに）
+  const tm = goldMap(P.char, 1);
   world.placeSession(P, 'overworld', tm.x + 0.5, tm.y + 1.5, 'up');
   world.placeSession(Y, 'overworld', tm.x + 0.5, tm.y + 2.5, 'up');
   Y.follow = true;
@@ -505,7 +540,7 @@ test('宝の地図: 宝箱の 中みは 地図の レベルに あわせる（�
 test('宝の地図（第33回）: 地図が いっぱいでも、主を 倒した 洞窟の 地図は 入れ替えない（主が また 現れない）', { timeout: 120000 }, async () => {
   const { world, bot, c } = await hero(23);
   strong(c);
-  const tm = grantTreasureMap(world, c, { lv: 2 });
+  const tm = goldMap(c, 2);
   tm.found = true;
   tm.at = 0; // いちばん 古い 地図
   c.flags[foundFlag(tm.seed)] = true;
