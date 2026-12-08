@@ -277,7 +277,7 @@ function buildField(maps) {
   m.signs.push({ x: TEMPLE_YARD.x + 1, y: TEMPLE_YARD.y + TEMPLE_YARD.h - 1, text: '古い石の札だ。\n「緑の水の神殿　水の守り星を、まつる所」' });
   for (const s of m.signs) m.tiles[s.y * m.w + s.x] = T.SIGN;
   const NB = ([x, y], kind, name) => ({ x: KINGDOM.x + x, y: KINGDOM.y + y, kind, name });
-  m.boards.push(NB([7, 7], 'inn', '宿屋'), NB([44, 8], 'general', '王国の店'), NB([7, 15], 'temple', '水のいのりの間'), NB([26, 22], 'palace', '緑の城'));
+  m.boards.push(NB([7, 7], 'inn', '宿屋'), NB([44, 8], 'general', '王国の店'), NB([7, 15], 'temple', '水の祈りの間'), NB([26, 22], 'palace', '緑の城'));
   // フィールドの 小さな 宝箱（道具）
   m.chests.push({ id: 'c7_ow0', x: 12, y: 18, item: 'magic_water', n: 2 }, { id: 'c7_ow1', x: 104, y: 60, item: 'seed_hp', n: 1 }, { id: 'c7_ow2', x: 92, y: 110, item: 'revive_flower', n: 2 });
   // 時をこえる手紙: うめる 所（千年前。たのまれた あと・うめる まで）

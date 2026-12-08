@@ -425,9 +425,9 @@ export const JOB9_ABILITIES = {
     masc: { name: 'いやしのバラ', kana: 'いやしのばら', cast: '{a}がバラをかかげると、月の光の花びらが降り注いだ。', desc: '月の光を受けたバラの花びらで、みんなを包む。仲間全員のHPを回復して、悪いじょうたいも治す。' },
   },
   mn_inori: {
-    name: '銀水晶のいのり', kana: 'ぎんずいしょうのいのり', kind: 'skill', job: 'sailor_moon', mp: 18, target: 'deadAlly', role: 'heal',
+    name: '銀水晶の祈り', kana: 'ぎんずいしょうのいのり', kind: 'skill', job: 'sailor_moon', mp: 18, target: 'deadAlly', role: 'heal',
     effect: { type: 'revive', hpRatio: 0.5 },
-    desc: '銀水晶にいのりをこめる。倒れた仲間1人を生き返らせる。', cast: '{a}は、銀水晶を胸にいのった…', anim: 'revive',
+    desc: '銀水晶に祈りをこめる。倒れた仲間1人を生き返らせる。', cast: '{a}は、銀水晶を胸に祈った…', anim: 'revive',
   },
   sailor_moon_sig: {
     name: 'ムーン・プリンセス・ハレーション', kana: 'むーんぷりんせすはれーしょん', kind: 'skill', job: 'sailor_moon', mp: 32, target: 'enemies',

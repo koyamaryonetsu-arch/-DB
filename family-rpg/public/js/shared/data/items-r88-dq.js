@@ -46,7 +46,7 @@ const GEAR = {
   r88_dq_majin: { ...weapon('axe', 'mei'), ...Q, name: 'まじんのかなづち', crit: 0.33, atkAcc: 0.6, look: 'hammer', desc: '大きな頭のかなづち。会心の一撃がとても出やすいが、普通の攻撃は外れやすい。' },
   r88_dq_fireboom: { ...weapon('boomerang', 'mei'), ...Q, name: 'ほのおのブーメラン', fx: [{ k: 'el_fire', v: 6 }], look: 'crescent', desc: '炎に包まれたブーメラン。普通の攻撃が炎になって、敵全体に届く。' },
   r88_dq_yaiba: { ...armor('heavy', 'mei'), ...Q, name: 'やいばのよろい', fx: [{ k: 'counter', v: 6 }], desc: 'トゲのようなやいばがたくさんついたよろい。普通の攻撃をされると、時々やりかえす。' },
-  r88_dq_inori: { ...acc('fu3'), ...Q, name: 'いのりの指輪', bonus: { mag: 4 }, use: { ability: 'r88u_dq_inori' }, desc: 'いのりをこめると、魔法の力がもどってくる指輪。使うと、自分のMPを回復する。' },
+  r88_dq_inori: { ...acc('fu3'), ...Q, name: '祈りの指輪', bonus: { mag: 4 }, use: { ability: 'r88u_dq_inori' }, desc: '祈りをこめると、魔法の力がもどってくる指輪。使うと、自分のMPを回復する。' },
   r88_dq_inochi: { ...acc('mei'), ...Q, name: '命の指輪', fx: [{ k: 'regen', v: 6 }], bonus: { hp: 30 }, desc: '歩くたびに元気がわいてくる指輪。行動するたびにHPが少し回復する。' },
   r88_dq_rubiss: { ...acc('den'), ...Q, name: 'ルビスの守り', fx: [{ k: 'res_dark', v: 8 }], bonus: { hp: 110, def: 34, mag: 34, heal: 34, agi: 28, str: 20 }, desc: '5つの紋章を集めた者に、精霊ルビスが与える守り。闇にとても強い。体じゅうの力が上がる。' },
   r88_dq_sabaki: { ...weapon('staff', 'mei'), ...Q, name: 'さばきのつえ', bonus: { mag: 12 }, use: { ability: 'r88u_dq_sabaki' }, look: 'healing', desc: 'ふると、かまいたちが起こるつえ。使うと、同じ種類の敵みんなを風の呪文で切りさく。' },

@@ -675,7 +675,7 @@ test('第84回 B の 絵: 3つの 職業（男女・4方向・はみ出さない
     }
     const O = outfitOf({ cloth: '#3f7fd0', skin: 0 }, job, 'cloth', false);
     assert.equal(O.kind, 'gi');
-    assert.equal(jobBody(job).hair, 'braid', 'おさげ（かみの 色は その 人の まま）');
+    assert.equal(jobBody(job).hair, 'braid', 'おさげ（髪の 色は その 人の まま）');
     assert.ok(!jobBody(job).hcol);
     for (const body of [0, 1]) {
       const o = lookToOpts({ body }, job, ',cloth,,');

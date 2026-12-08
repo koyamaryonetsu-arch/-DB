@@ -194,7 +194,7 @@ test('砂の国の 人: みためが 全部 ある。男の人は ターバン �
   for (const h of NEW_HATS) assert.ok(used.has(h), `${h} を 使う`);
   const ami = npcOpts('ami');
   assert.ok(ami.small && ami.female && ami.hairStyle === 'twin', 'アミ');
-  assert.equal(ami.hat, 'circlet', 'アミは かみが みえる 金の わ');
+  assert.equal(ami.hat, 'circlet', 'アミは 髪が みえる 金の わ');
   // ほかの 章の 人の ぼうしは そのまま
   for (const [id, hat] of [['priestess', 'veil'], ['carpenter', 'bandana'], ['snow_m', 'cowl'], ['priest', 'mitre'], ['captain', 'bandana'], ['farmer', 'straw']]) {
     assert.equal(npcOpts(id).hat, hat, id);

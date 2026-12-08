@@ -216,7 +216,7 @@ function perchScene() {
     ['wait', 900],
     ...S(SP, '……。'),
     ['wait', 600],
-    ...S(YOI, '宿と、店と、いのりの泉は、好きに、使っておくれ。'),
+    ...S(YOI, '宿と、店と、祈りの泉は、好きに、使っておくれ。'),
     ['flag', C11A.perch], ['sync'],
     ['look'],
     ...S(NO, '島は、西と、東と、北西か。\nすきな島から、行ってみよう。'),
@@ -415,7 +415,7 @@ export function c11aScripts(title, open, old = {}, act1Obj = C11A_OBJ.act1, act2
     c11a_inn: (x) => innSteps('宿屋のホタル', 300, x),
     c11a_shop: () => [['shop', perchShopOf11a()]],
     c11a_tools: () => [['shop', SHOP11A.tools]],
-    c11a_spring: () => [...N('いのりの泉だ。\nすんだ水が、星の光を、うつしている…。'), ['church']],
+    c11a_spring: () => [...N('祈りの泉だ。\nすんだ水が、星の光を、うつしている…。'), ['church']],
     lighthouse_keeper: keeperSteps(old.keeper),
   };
   FOLK_TALK.forEach(([who, line], i) => { out[`c11a_folk${i + 1}`] = () => S(who, line); });

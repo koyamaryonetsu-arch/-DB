@@ -202,7 +202,7 @@ export const C8B_ABILITIES = {
   m8h_erupt: {
     name: 'よみの大噴火', kind: 'monster', target: 'enemies',
     effect: { type: 'c8bErupt' }, cast: '{a}の髪の毛が、天井までもえ上がった…！\n「よみの炎を、思い知れーっ！」', anim: 'b8h_erupt',
-    desc: 'かみの炎を吹き上げ、敵みんなに炎の大ダメージ。身を守ると半分になる。',
+    desc: '髪の炎を吹き上げ、敵みんなに炎の大ダメージ。身を守ると半分になる。',
   },
   m8h_cool: {
     name: '頭がひえた', kind: 'monster', target: 'self',

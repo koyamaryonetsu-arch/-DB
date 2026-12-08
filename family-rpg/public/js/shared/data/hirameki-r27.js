@@ -153,7 +153,7 @@ export const HIRA_R27_ABILITIES = {
   hi_seinaru_kekkai: sk('high_priest', {
     kind: 'spell', name: '聖なる大結界', kana: 'せいなるだいけっかい', mp: 18, target: 'allies',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.3, dur: 45 }, { type: 'regen', base: [14, 18], thr: 50, dur: 30 }] },
-    desc: '光のかべで、みんなを包み込む。仲間全員の守備力が上がり、HPがしばらく少しずつ回復する。', cast: '{a}のいのりで、光のかべが現れた！', anim: 'heal_ring',
+    desc: '光のかべで、みんなを包み込む。仲間全員の守備力が上がり、HPがしばらく少しずつ回復する。', cast: '{a}の祈りで、光のかべが現れた！', anim: 'heal_ring',
   }),
   hi_tenchi_kudaki: sk('god_hand', {
     name: '天地を砕く拳', kana: 'てんちをくだくけん', mp: 16, target: 'enemies',

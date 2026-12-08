@@ -830,7 +830,7 @@ export class FieldMenu {
       : Object.entries(ruraPlaceTable()).filter(([id]) => ruraShown(id, been, g.me.flags)).map(([id, p]) => ({ label: p.name, value: id })); // 第108回: data/rura-places.js
     // 第59回: 最後にいのった場所（ダンジョンの 泉・教会。手伝っている ときは リーダーの いのりの場所。使えるかは サーバーが きめる）
     const pray = helper || (g.me.spawn && MAPS[g.me.spawn.map] && !/^(tm_|sd_)/.test(g.me.spawn.map));
-    return pray ? [{ label: '最後にいのった場所', value: 'pray' }, ...towns] : towns;
+    return pray ? [{ label: '最後に祈った場所', value: 'pray' }, ...towns] : towns;
   }
 
   // 不具合の 記録（この 端末の さいきんの もの）。コピーして 家族に 送れる

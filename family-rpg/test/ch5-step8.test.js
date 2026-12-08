@@ -246,7 +246,7 @@ test('進みぐあい: c5_gather → c5_croad・c5_cin・c5_seal1〜3（名前�
   for (const k of ['f3', 'f7', 'f11']) assert.ok(talkFor(CASTLE_OBJ[k], 'self').includes('仲間') && talkFor(CASTLE_OBJ[k], 'self').includes('家族'), k);
   assert.ok(talkFor(CASTLE_OBJ.f6, 'self').includes('氷の像'));
   assert.ok(talkFor(CASTLE_OBJ.f9, 'self').includes('飛び石'));
-  assert.ok(talkFor(CASTLE_OBJ.cin, 'self').includes('いのりの歌'));
+  assert.ok(talkFor(CASTLE_OBJ.cin, 'self').includes('祈りの歌'));
   // 地図の しるし（しかけは すんだら 消える）
   const mark = (obj, map, extra = []) => questMarks({ flags: flagsOf(...UPTO('c5_gather'), ...extra), objective: obj }, map).filter((m) => m.kind === 'main');
   assert.ok(mark(EARTH_OBJ.gather, 'hanono').length, '長ソラネ');
@@ -297,7 +297,7 @@ test('クモイ地方: 長ソラネの 話（c5_croad）で、ハネノの島の
   await place(bot, 'hanono', Math.floor(P.x), Math.floor(P.y) + 1);
   const from = bot.msgs.length;
   await talk(bot, 'sorane');
-  assert.ok(c.flags.c5_croad && said(bot, '風の道', from) && said(bot, 'いのりの歌', from));
+  assert.ok(c.flags.c5_croad && said(bot, '風の道', from) && said(bot, '祈りの歌', from));
   assert.equal(c.objective, CASTLE_OBJ.croad);
   assert.ok(JSON.stringify(SCRIPTS.c5_castle_view(ctx(c.flags))).includes('風の道が続いている'), '城を 見る');
   assert.ok(JSON.stringify(SCRIPTS.c5_castle_view(ctx(flagsOf(...UPTO('c5_gather'))))).includes('長ソラネ'));
@@ -454,7 +454,7 @@ test('炎の 柱（5階・7階）: A と B が 時間で 代わる代わる 吹�
 });
 
 // ───────────── しかけを 動かす（だいほん）─────────────
-test('1階: 封印の とびらは いのりの歌で 開く（歌が ないと 開かない）・光の門は まだ 光っていない', { timeout: 60000 }, async () => {
+test('1階: 封印の とびらは 祈りの歌で 開く（歌が ないと 開かない）・光の門は まだ 光っていない', { timeout: 60000 }, async () => {
   const P = CASTLE_POS[1], m = MAPS[castleMapId(1)];
   const S = P.seal[0];
   {
@@ -468,7 +468,7 @@ test('1階: 封印の とびらは いのりの歌で 開く（歌が ないと 
   await place(bot, m.id, S.x, S.y + 1);
   let from = bot.msgs.length;
   await examine(bot, S.x, S.y);
-  assert.ok(c.flags[DOOR1_FLAG] && said(bot, 'いのりの歌を歌った', from), 'いのりの歌で 開いた');
+  assert.ok(c.flags[DOOR1_FLAG] && said(bot, '祈りの歌を歌った', from), '祈りの歌で 開いた');
   assert.equal(c.objective, CASTLE_OBJ.door1);
   for (const p of P.seal) assert.ok(!isBlocked(m, p.x, p.y, world.hasFlagFn(bot.s)));
   // 光の門（ふういんを 開けるまで 光らない）
@@ -665,7 +665,7 @@ test('まぼろしの 台本: showMon → bgm phantom → battle（phantom_storm
 });
 
 // ───────────── 通しで ─────────────
-test('通しで 遊べる: c5_gather → 長ソラネ → 風の道 → 城の 門 → 1〜12階（いのりの歌・風見の石・風車・ストルム・炎の 柱・氷の像・炎の 大門・イグニア・水の 高さ・流れる ゆか・水車・モルガナ）→ てっぺんへ', { timeout: 300000 }, async () => {
+test('通しで 遊べる: c5_gather → 長ソラネ → 風の道 → 城の 門 → 1〜12階（祈りの歌・風見の石・風車・ストルム・炎の 柱・氷の像・炎の 大門・イグニア・水の 高さ・流れる ゆか・水車・モルガナ）→ てっぺんへ', { timeout: 300000 }, async () => {
   const { world, bot, c, clock } = await setup(9901, 'c5_gather');
   assert.ok(recruitNpc(world, bot.s, 'npc_gard', { force: true }).ok, '酒場の 仲間（2人で ふむ 石）');
   const fought = [];

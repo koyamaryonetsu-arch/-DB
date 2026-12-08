@@ -102,7 +102,7 @@ test('星ふるえで、迷子になった物（一人）: 引き受ける → 3
   msgs = await talk('c9ad_host', [1]);
   assert.ok(!c.flags[LOST9.start], 'またこんど');
   msgs = await talk('c9ad_host', [0]);
-  assert.ok(c.flags[LOST9.start] && said(msgs, /古い木のふえ/) && said(msgs, /星のかみかざり/) && said(msgs, /星模様のすず/));
+  assert.ok(c.flags[LOST9.start] && said(msgs, /古い木のふえ/) && said(msgs, /星の髪飾り/) && said(msgs, /星模様のすず/));
   for (const i of [0, 1, 2]) assert.ok(shows(`c9ad_s${i + 1}`, c), '引き受けたら きらり');
   assert.equal(q(c, QD.name).find, 'c9ad_s1');
   // 持ち主に 聞くと 場所の ヒント

@@ -22,14 +22,14 @@ async function one(seed) {
 // いのりの場所に できる ダンジョン（泉の ある 階）を 1つ さがす
 const DUNGEON = Object.values(MAPS).find((m) => m.kind === 'dungeon' && !m.past && m.id === 'tokei_3f') || Object.values(MAPS).find((m) => m.kind === 'dungeon' && !m.past && !/^(tm_|sd_)/.test(m.id));
 
-test('第59回: いのった ことが あれば 行き先の 一番 上に「最後にいのった場所」', async () => {
+test('第59回: 祈った ことが あれば 行き先の 一番 上に「最後に祈った場所」', async () => {
   const { c } = await one(59);
   c.visited = { village: true };
   delete c.spawn;
-  assert.ok(!warpPlaces(c).includes(PRAY_PLACE), 'いのって いない ときは 出ない');
+  assert.ok(!warpPlaces(c).includes(PRAY_PLACE), '祈って いない ときは 出ない');
   c.spawn = { map: DUNGEON.id, x: 5.5, y: 5.5 };
   assert.equal(warpPlaces(c)[0], PRAY_PLACE);
-  assert.equal(placeName(PRAY_PLACE), '最後にいのった場所');
+  assert.equal(placeName(PRAY_PLACE), '最後に祈った場所');
   c.spawn = { map: 'tm_1_2', x: 1, y: 1 };
   assert.ok(!warpPlaces(c).includes(PRAY_PLACE), '宝の洞窟は のぞく');
 });

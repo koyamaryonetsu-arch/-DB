@@ -471,7 +471,7 @@ test('ハデロス: 契約の 間に 炎を 当てると 契約書が 燃える�
   assert.ok(fires() < fire);
 });
 
-test('ハデロス: HP が へると かみが 赤く ちらちら（前触れ）→ p2At で 止まる → おこった 赤い 炎（弱点が ひっくりかえる・契約書は 燃える）', () => {
+test('ハデロス: HP が へると 髪が 赤く ちらちら（前触れ）→ p2At で 止まる → おこった 赤い 炎（弱点が ひっくりかえる・契約書は 燃える）', () => {
   const hc = hadesConf({ species: C8_HADES });
   const b = bossBattle('hades');
   const h = hadesOf(b);

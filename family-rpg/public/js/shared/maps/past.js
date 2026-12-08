@@ -258,7 +258,7 @@ function pastNpcs() {
     npc('p_weapon', '武器屋のおじさん', [H(3, 11).x, H(3, 11).y], 'past_man', 'c6_p_weapon'),
     npc('p_armor', '防具屋のおばさん', [H(6, 11).x, H(6, 11).y], 'past_woman2', 'c6_p_armor'),
     npc('p_item', '道具屋のむすめ', [H(21, 11).x, H(21, 11).y], 'past_girl', 'c6_p_item'),
-    npc('p_prayer', 'いのりの石', [H(14, 7).x, H(14, 7).y], 'prayer_stone', 'c6_p_prayer'),
+    npc('p_prayer', '祈りの石', [H(14, 7).x, H(14, 7).y], 'prayer_stone', 'c6_p_prayer'),
     npc('p_vil1', '里の男の人', [H(9, 8).x, H(9, 8).y], 'past_man2', 'c6_p_vil1', { wander: 2 }),
     npc('p_vil2', '里の子ども', [H(15, 9).x, H(15, 9).y], 'past_kid', 'c6_p_vil2', { wander: 2 }),
     npc('p_vil3', '里のおばあさん', [H(10, 6).x, H(10, 6).y], 'past_granny', 'c6_p_vil3'),

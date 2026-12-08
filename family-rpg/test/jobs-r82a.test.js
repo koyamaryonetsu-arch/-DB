@@ -515,7 +515,7 @@ function inspect(img) {
   }
   return { n, edge };
 }
-test('第82回 A 絵: 4つの 職業（男女・4方向・はみ出さない・もとの 職業と ちがう）・銀の かみと 犬の 耳・古い え', () => {
+test('第82回 A 絵: 4つの 職業（男女・4方向・はみ出さない・もとの 職業と ちがう）・銀の 髪と 犬の 耳・古い え', () => {
   assert.deepEqual(R82A_JOBS, NEW);
   for (const j of NEW) {
     assert.ok(R82A_OUTFIT[j] && R82A_BODY[j] && R82A_OLD_LOOK[j], j);

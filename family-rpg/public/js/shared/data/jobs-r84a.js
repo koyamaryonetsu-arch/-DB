@@ -41,7 +41,7 @@ export const JOBS_R84A = {
   },
   makai_prince: {
     id: 'makai_prince', name: '魔界の王の子', kana: 'まかいのおうのこ', short: '王の子', tier: 3, req: ['yusuke'], reqSuper: 1, family: 'phys', color: '#5a4ab8',
-    desc: '魔界の王の血に目覚めた、長いかみの姿。霊丸は1回の戦いで6発。倒れても1回だけ、HP半分で立ち上がり、しばらく力が上がる。浦飯幽助と、ほかの超級職を1つきわめた者だけがなれる。',
+    desc: '魔界の王の血に目覚めた、長い髪の姿。霊丸は1回の戦いで6発。倒れても1回だけ、HP半分で立ち上がり、しばらく力が上がる。浦飯幽助と、ほかの超級職を1つきわめた者だけがなれる。',
     mods: { hp: 1.75, mp: 1.0, str: 1.95, def: 1.45, agi: 1.7, mag: 0.75, heal: 1.0 },
     weapons: ['claw', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 1.5, agi: 1, hp: 1 },

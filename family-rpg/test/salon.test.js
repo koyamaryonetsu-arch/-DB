@@ -28,9 +28,9 @@ async function visitor(gold = 100, name = 'ミオ', world = new GameWorld({ offl
   return { world, bot, c, act };
 }
 
-test('みため: 髪型・かみの色は 12 以上。ID は 重ならない', () => {
+test('みため: 髪型・髪の色は 12 以上。ID は 重ならない', () => {
   assert.ok(HAIR_STYLES.length >= 12, `髪型 ${HAIR_STYLES.length}`);
-  assert.ok(HAIR_COLORS.length >= 12, `かみの色 ${HAIR_COLORS.length}`);
+  assert.ok(HAIR_COLORS.length >= 12, `髪の色 ${HAIR_COLORS.length}`);
   for (const list of [HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES]) {
     const ids = list.map((x) => x.id);
     assert.equal(new Set(ids).size, ids.length);

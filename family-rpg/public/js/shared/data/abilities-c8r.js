@@ -207,7 +207,7 @@ export const C8R_ABILITIES = {
   },
   m8s_anger: {
     name: 'いかりの青い炎', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [290, 310], thr: 99, element: 'fire' }, cast: '{a}のかみが、青い炎になって、もえ上がった！', anim: 'c8s_anger',
+    effect: { type: 'magic', base: [290, 310], thr: 99, element: 'fire' }, cast: '{a}の髪が、青い炎になって、もえ上がった！', anim: 'c8s_anger',
     desc: '青い炎で、敵みんなに炎のダメージ。',
   },
   m8s_hoard: {

@@ -260,7 +260,7 @@ test('第66回 A の 技は 全部 戦いで 使えて、攻撃技は ダメー�
       if (abilityRole(a) === 'dmg') assert.ok(act.results?.some((x) => x.dmg > 0), `${id} の ダメージ`);
       if (id === 'guard_god_sig') assert.ok(me.buffs.def && m.buffs.def, '大結界: 仲間の 守備力');
       if (id === 'gg_kabau') assert.equal(me.cover?.target, 'all', 'みんなを かばう');
-      if (id === 'gg_inochi') assert.ok(m.alive && m.hp > 0, '命のいのり: 生き返る');
+      if (id === 'gg_inochi') assert.ok(m.alive && m.hp > 0, '命の祈り: 生き返る');
     }
     const s = setup(j, { seed: 7 });
     s.me.abilities = learnedAbilities(s.c);

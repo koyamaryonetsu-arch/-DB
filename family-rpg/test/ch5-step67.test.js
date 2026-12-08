@@ -762,7 +762,7 @@ test('ノクト（1回目）の 台本: showMon → bgm → battle（nocto_1）�
   assert.ok(c.flags.c5_castle && bot.s.map === 'kumoi');
 });
 
-test('みんなが 集まる（ハネノ）: 7人と 話すと 1人ずつ 力を くれる（B の 装備・ルカの 道具・いのりの歌・星の石の かけら）→ c5_gather。店は ランク9・宿屋は やすく', { timeout: 120000 }, async () => {
+test('みんなが 集まる（ハネノ）: 7人と 話すと 1人ずつ 力を くれる（B の 装備・ルカの 道具・祈りの歌・星の石の かけら）→ c5_gather。店は ランク9・宿屋は やすく', { timeout: 120000 }, async () => {
   const m = MAPS.hanono;
   for (const k of GATHER) {
     const n = m.npcs.find((x) => x.id === `g_${k}`);
@@ -806,7 +806,7 @@ test('みんなが 集まる（ハネノ）: 7人と 話すと 1人ずつ 力を
   assert.ok(said(bot, 'ハネビトみんなで、風の道をつくります') && said(bot, '長ソラネに話しかけよう'));
   for (const id of Object.values(GATHER_GIFTS)) assert.ok(n0(id) >= 1 || Object.values(c.equip).includes(id), `もらった ${id}`);
   assert.ok(n0('kumo_wataame') > before.wata && n0('revive_flower') > before.rev, 'ルカの 道具');
-  assert.ok(c.keyItems.includes('yukina_song') && c.keyItems.includes('hoshifuru_stone'), 'いのりの歌・星の石の かけら');
+  assert.ok(c.keyItems.includes('yukina_song') && c.keyItems.includes('hoshifuru_stone'), '祈りの歌・星の石の かけら');
   assert.ok(said(bot, '帰る場所は、ここにある'));
   // ばあちゃんは 主人公の 年を 言わない
   for (const k of GATHER) for (const st of SCRIPTS[`c5_gather_${k}`](ctx({}))) if (st[0] === 'say') assert.ok(!/\d+さい|\d+つの年|\d+年/.test(st[2]), `${k}: ${st[2]}`);

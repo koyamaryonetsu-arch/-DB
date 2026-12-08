@@ -121,7 +121,7 @@ test('第21回の 職業の 服: 服の しゅるいと ぼうし（布の服の
   }
 });
 
-test('第21回の 職業の からだ: 髪型・かみの色・目・オーラは 職業で 決まり、よろいを きても 残る', () => {
+test('第21回の 職業の からだ: 髪型・髪の色・目・オーラは 職業で 決まり、よろいを きても 残る', () => {
   assert.deepEqual(['super_saiyan', 'ss2', 'ss3', 'nika'].map((j) => jobBody(j).hair), ['ssj', 'ssj2', 'ssj3', 'nika']);
   assert.equal(jobBody('super_saiyan').aura, 'gold');
   assert.equal(jobBody('nika').aura, 'cloud');

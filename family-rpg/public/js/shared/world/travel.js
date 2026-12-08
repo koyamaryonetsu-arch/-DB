@@ -33,7 +33,7 @@ const FOLLOW_RANGE = 12;
 // 行った ことの ある 町・村・港（星見の丘は のぞく）
 // 第59回: 「最後にいのった場所」（いのりの場所。ダンジョンの 泉・教会。world.js の prayDest）
 export const PRAY_PLACE = 'pray';
-export const PRAY_NAME = '最後にいのった場所';
+export const PRAY_NAME = '最後に祈った場所';
 const hasPray = (c) => !!c?.spawn && typeof c.spawn.map === 'string' && !!MAPS[c.spawn.map] && !/^(tm_|sd_)/.test(c.spawn.map);
 // 第67回: 千年前に いる 時（past）は 千年前の 町だけ（data/past-places.js）
 export function warpPlaces(c, past = false) {

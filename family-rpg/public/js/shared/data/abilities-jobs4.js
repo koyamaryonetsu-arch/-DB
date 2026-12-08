@@ -259,7 +259,7 @@ export const JOB4_ABILITIES = {
   s3_aura: {
     name: '超サイヤ人3のオーラ', kana: 'ちょうさいやじんすりーのおーら', kind: 'skill', job: 'ss3', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'def', 'agi'], mult: 1.5, dur: 45 }, { type: 'heal', base: [120, 150], thr: 60 }] },
-    desc: '長い金色のかみが、さか立つ。自分の攻撃力・守備力・素早さがとても上がり、HPも回復する。', cast: '{a}の気が、大地をゆらしている…！', anim: 'super_aura',
+    desc: '長い金色の髪が、さか立つ。自分の攻撃力・守備力・素早さがとても上がり、HPも回復する。', cast: '{a}の気が、大地をゆらしている…！', anim: 'super_aura',
   },
   s3_shunkan: {
     name: '瞬間移動', kana: 'しゅんかんいどう', kind: 'skill', job: 'ss3', mp: 12, target: 'enemy',

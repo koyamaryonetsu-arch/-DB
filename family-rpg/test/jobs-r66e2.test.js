@@ -457,7 +457,7 @@ function inspect(img) {
   return { n, edge };
 }
 
-test('第66回 E2 の 絵: 6つの 職業（男女・4方向・はみ出さない・もとの 職業と ちがう）・ぼうし・かみ・古い え', () => {
+test('第66回 E2 の 絵: 6つの 職業（男女・4方向・はみ出さない・もとの 職業と ちがう）・ぼうし・髪・古い え', () => {
   assert.deepEqual([...R66E2_JOBS].sort(), [...NEW].sort());
   for (const j of NEW) assert.ok(R66E2_OUTFIT[j] && R66E2_OLD_LOOK[j], j);
   for (const job of NEW) {

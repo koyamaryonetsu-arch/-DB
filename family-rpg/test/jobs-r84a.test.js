@@ -602,7 +602,7 @@ test('第84回 A の 絵: 4つの 職業（男女・4方向・はみ出さない
     }
     const O = outfitOf({ cloth: '#3f7fd0', skin: 0 }, job, 'cloth', false);
     assert.equal(O.kind, KIND[job], job);
-    assert.ok(!jobBody(job).hcol, 'かみの 色は その 人の まま');
+    assert.ok(!jobBody(job).hcol, '髪の 色は その 人の まま');
     for (const body of [0, 1]) {
       const o = lookToOpts({ body }, job, ',cloth,,');
       assert.ok(o.outfit, job);

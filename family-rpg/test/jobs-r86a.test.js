@@ -524,7 +524,7 @@ const inspect = (img) => {
   return n;
 };
 const key = (img) => Buffer.from(img.rgba).toString('base64');
-test('第86回 A 絵: 2つの 職業（男女・4つの 向き・ちがう え・もとの 伝説と ちがう）・白い かみと 黒い 手袋・左右の こて', () => {
+test('第86回 A 絵: 2つの 職業（男女・4つの 向き・ちがう え・もとの 伝説と ちがう）・白い 髪と 黒い 手袋・左右の こて', () => {
   assert.deepEqual(LOOK_JOBS, NEW);
   for (const j of NEW) assert.ok(R86A_OUTFIT[j] && R86A_BODY[j] && R86A_OLD_LOOK[j], j);
   for (const job of NEW) {
@@ -540,7 +540,7 @@ test('第86回 A 絵: 2つの 職業（男女・4つの 向き・ちがう え�
       assert.ok(o.outfit);
     }
   }
-  assert.equal(jobBody('yokai_bridge').hcol, 'inugin', '白い かみ');
+  assert.equal(jobBody('yokai_bridge').hcol, 'inugin', '白い 髪');
   assert.equal(jobBody('yokai_bridge').hand83, 'oni', '先生の 黒い 手袋');
   assert.equal(R86A_OUTFIT.yokai_bridge.main, '#d0202c', '赤い 着物');
   assert.ok(jobBody('ryujin_kenshi').kote86);

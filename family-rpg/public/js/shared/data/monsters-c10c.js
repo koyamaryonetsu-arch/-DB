@@ -165,7 +165,7 @@ export const MONSTERS_C10C = {
       monK: { hp: 0.0055, atk: -0.0034 },
     },
     actions: [{ w: 3, id: 'm10y_cold' }, { w: 2, id: 'm10y_shard', cond: 'notRecent:m10y_shard' }, { w: 2, id: 'm10y_mantle' }],
-    desc: '銀のかみに、こい色のマント。額に、小さな灰色の星。星の光を集める、不思議な少年。',
+    desc: '銀の髪に、こい色のマント。額に、小さな灰色の星。星の光を集める、不思議な少年。',
   },
 };
 

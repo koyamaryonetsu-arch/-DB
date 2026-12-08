@@ -679,7 +679,7 @@ test('オートの 仲間: どの 決まった 戦いも しかけで 止まら�
   for (const a of b.allies) assert.ok(['attack', 'defend', 'ability'].includes(decideAlly(b, a).type));
 });
 
-test('シミュレーション: tools/sim.js の ch4temple（モルガナ → いのりで 全回復 → 真の姿）', () => {
+test('シミュレーション: tools/sim.js の ch4temple（モルガナ → 祈りで 全回復 → 真の姿）', () => {
   const r = morganaFight(38, 777, true);
   assert.ok(['win', 'lose', 'timeout'].includes(r.outcome));
   assert.ok(r.phase === 1 || r.phase === 2);

@@ -166,7 +166,7 @@ const SOUTH_NPCS = [
   npc('c4_s_armor', '防具屋のおねえさん', S(46, 4), 'desert_f2', 'c4_shop_safara_armor', { dir: 'down' }),
   // 水の神殿（守り星の 台座は からっぽ）
   npc('c4_s_apprentice', 'みこ見習いのリタ', S(8, 24), 'w_priestess', 'c4_s_apprentice', { dir: 'left' }),
-  npc('c4_s_pray', 'いのる女の人', S(5, 19), 'desert_f2', 'c4_s_pray', { dir: 'down' }),
+  npc('c4_s_pray', '祈る女の人', S(5, 19), 'desert_f2', 'c4_s_pray', { dir: 'down' }),
   // Step 7: 第4章クリアの あとは、水のみこミラが 水の神殿に もどり、台座に 水の守り星が かがやく
   npc('mira_temple', '水のみこミラ', S(5, 22), 'mira', 'c4_mira_temple', { dir: 'down', show: { all: [CLEAR4_FLAG] } }),
   npc('water_star_altar', '水の守り星', S(6, 24), 'water_star', 'c4_s_pedestal', { dir: 'down', solid: false, show: { all: [CLEAR4_FLAG] } }),

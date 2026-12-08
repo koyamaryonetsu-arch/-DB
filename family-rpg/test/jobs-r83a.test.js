@@ -625,7 +625,7 @@ test('第83回 A の 絵: 4つの 職業（男女・4方向・はみ出さない
     assert.equal(O.kind, 'robe', '道士の ゆったりした 服');
     assert.equal(headOf(null, job, 'cloth', O).kind, R83A_HAT[job].kind);
     assert.ok(['rod83', 'whip83'].includes(jobBody(job).prop));
-    assert.ok(!jobBody(job).hcol, 'かみの 色は その 人の まま');
+    assert.ok(!jobBody(job).hcol, '髪の 色は その 人の まま');
     for (const body of [0, 1]) {
       const o = lookToOpts({ body }, job, ',cloth,,');
       assert.ok(o.outfit, job);

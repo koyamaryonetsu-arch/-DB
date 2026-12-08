@@ -652,7 +652,7 @@ export function showCreate(game) {
   };
   const bodyOpt = opts([0, 1], () => look.body, (v) => { look.body = v; }, (v) => el('button', { class: 'btn', text: v ? '女性' : '男性' }));
   const hairOpt = stepper(HAIR_STYLES, 'style');
-  const hairCol = swatches(HAIR_COLORS, 'hcol', 'かみの色');
+  const hairCol = swatches(HAIR_COLORS, 'hcol', '髪の色');
   const faceOpt = opts(FACES.map((x) => x.id), () => look.face, (v) => { look.face = v; }, (v) => el('button', { class: 'btn', text: FACE_BY_ID.get(v).name }));
   const skinOpt = swatches(SKIN_TONES, 'tone', 'はだの色');
   const clothOpt = opts(CLOTH_COLORS.map((_, i) => i), () => look.color, (v) => { look.color = v; }, (v) => el('button', { class: 'swatch', style: { background: CLOTH_COLORS[v] }, 'aria-label': '服の色' }));
@@ -706,7 +706,7 @@ export function showCreate(game) {
         row('名前', name),
         row('体', bodyOpt),
         row('髪型', hairOpt),
-        row('かみの色', hairCol, nameOf(HAIR_COLORS, 'hcol')),
+        row('髪の色', hairCol, nameOf(HAIR_COLORS, 'hcol')),
         row('目元', faceOpt),
         row('はだの色', skinOpt, nameOf(SKIN_TONES, 'tone')),
         row('服の色', clothOpt),

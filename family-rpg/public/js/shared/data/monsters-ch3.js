@@ -211,7 +211,7 @@ export const MONSTERS_CH3 = {
     ],
     phases: [
       { hpBelow: 0.5, msg: ['イグニア「ふふ…少しはやるようね。」', 'イグニアは、かげ火たちを呼び出した！'], summon: ['shadow_flame', 'shadow_flame'] },
-      { hpBelow: 0.25, msg: ['イグニアのかみが、激しくもえ上がった！'], addActions: [{ w: 2, id: 'm_hellfire' }] },
+      { hpBelow: 0.25, msg: ['イグニアの髪が、激しくもえ上がった！'], addActions: [{ w: 2, id: 'm_hellfire' }] },
     ],
     desc: '四ツ影の1人、炎の魔女。炎の守り星をうばい、星竜山の氷をとかしていた。',
   },

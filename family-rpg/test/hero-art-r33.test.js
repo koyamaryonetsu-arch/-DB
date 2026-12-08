@@ -79,7 +79,7 @@ test('第33回の 職業: 11この 職業 全てに 服・からだ・古い え
   }
   // 職業の かみは えらべる かみがたには ならない
   for (const id of ['messy33', 'center33', 'braid33', 'moon33']) assert.ok(!HAIR_STYLE_IDS.includes(id), id);
-  for (const job of JOBS11) { const h = R33_BODY[job].hcol; if (h) assert.ok(R33_HAIR[h], `${job} の かみの いろ`); }
+  for (const job of JOBS11) { const h = R33_BODY[job].hcol; if (h) assert.ok(R33_HAIR[h], `${job} の 髪の いろ`); }
 });
 
 test('第33回の 職業の 服: 男女・4方向・髪型・2コマ・2つの 大きさで かけて、はみ出さない（パレットの 決まり）', () => {
@@ -167,7 +167,7 @@ test('第33回の 職業の 服: 服の しゅるい・マント・シルクハ�
   }
 });
 
-test('第33回の 職業の からだ: めがね・片めがね・傷・機械の 腕・かみは よろいを きても 残る', () => {
+test('第33回の 職業の からだ: めがね・片めがね・傷・機械の 腕・髪は よろいを きても 残る', () => {
   const look = { body: 0, style: 'short', hcol: 'brown', tone: 'light' };
   for (const job of ['harry', 'kaito', 'kaito_kid', 'fullmetal', 'homeroom_3b', 'sailor_moon', 'alchemist', 'state_alchemist']) {
     for (const eq of [',iron_armor,,', 'iron_sword,cloth,,']) {
@@ -176,8 +176,8 @@ test('第33回の 職業の からだ: めがね・片めがね・傷・機械�
   }
   // セーラームーンと はがねの れん金術師は 金の かみ（えらんだ 茶色の かみでも）
   const gold = (r, g, b) => r > 200 && g > 150 && b < 120 && r - b > 110;
-  for (const job of ['sailor_moon', 'fullmetal']) assert.ok(countPx(paintHero(job === 'sailor_moon' ? { ...look, body: 1 } : look, job, undefined, 'up', 0, 8), gold) > 600, `${job} の 金の かみ`);
-  assert.ok(countPx(paintHero(look, 'warrior', undefined, 'up', 0, 8), gold) < 100, 'ふつうの かみ');
+  for (const job of ['sailor_moon', 'fullmetal']) assert.ok(countPx(paintHero(job === 'sailor_moon' ? { ...look, body: 1 } : look, job, undefined, 'up', 0, 8), gold) > 600, `${job} の 金の 髪`);
+  assert.ok(countPx(paintHero(look, 'warrior', undefined, 'up', 0, 8), gold) < 100, 'ふつうの 髪');
   // はがねの れん金術師の 右うで（ひじから 先が はがねの 色）
   const steel = (r, g, b) => b > r + 12 && b > g && r > 70 && r < 230 && Math.abs(r - g) < 24;
   assert.ok(countPx(paintHero(look, 'fullmetal', undefined, 'down', 0, 8), steel) > countPx(paintHero(look, 'warrior', undefined, 'down', 0, 8), steel) + 20, '機械の 腕');
@@ -275,9 +275,9 @@ test('第33回 男の子の 美少女戦士・セーラームーン: 絵（フ�
       assert.notEqual(key(ba), key(wa), `${job} res${res} よろいでも 仮面と バラ`);
     }
     // 男の子は 金の おだんごに ならない（えらんだ 茶色の かみ）。女の子の セーラームーンは 金の かみ
-    assert.ok(countPx(paintHero(boy, job, undefined, 'up', 0, 8), gold) < 100, `${job} 男の子の かみ`);
+    assert.ok(countPx(paintHero(boy, job, undefined, 'up', 0, 8), gold) < 100, `${job} 男の子の 髪`);
   }
-  assert.ok(countPx(paintHero(girl, 'sailor_moon', undefined, 'up', 0, 8), gold) > 600, '女の子の セーラームーンは 金の かみ');
+  assert.ok(countPx(paintHero(girl, 'sailor_moon', undefined, 'up', 0, 8), gold) > 600, '女の子の セーラームーンは 金の 髪');
   // 美少女戦士と セーラームーン（男の子）は ちがう え
   for (const dir of DIRS) assert.notEqual(key(paintHero(boy, 'sailor_soldier', undefined, dir, 0, 4)), key(paintHero(boy, 'sailor_moon', undefined, dir, 0, 4)), dir);
   // 古い 小さな え（chars.js）

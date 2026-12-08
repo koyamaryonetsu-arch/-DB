@@ -159,7 +159,7 @@ test('第22回の 職業の からだ: パーマ・つかれた 目・燃える 
       assert.equal(key(c), key(d), `最強のおかん ${eq} ${dir}: むらさきの パーマ`);
     }
   }
-  assert.notEqual(key(paintHero({ body: 1, style: 'short', hcol: 'black' }, 'okan', undefined, 'down', 0, 4)), key(paintHero({ body: 1, style: 'short', hcol: 'pink' }, 'okan', undefined, 'down', 0, 4)), 'おかんの かみの いろ');
+  assert.notEqual(key(paintHero({ body: 1, style: 'short', hcol: 'black' }, 'okan', undefined, 'down', 0, 4)), key(paintHero({ body: 1, style: 'short', hcol: 'pink' }, 'okan', undefined, 'down', 0, 4)), 'おかんの 髪の いろ');
   // ふつうの 職業は じぶんの かみがた
   for (const job of ['shachiku', 'black_star', 'facility_genius', 'hakaishin']) {
     assert.notEqual(key(paintHero({ body: 0, style: 'short' }, job, undefined, 'down', 0, 4)), key(paintHero({ body: 0, style: 'long' }, job, undefined, 'down', 0, 4)), job);

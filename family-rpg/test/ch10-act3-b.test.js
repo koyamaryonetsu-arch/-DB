@@ -599,7 +599,7 @@ test('もとの 作品の 名前・しるし・決まり文句を 使わない�
   assert.equal(MONSTERS[C10C_ALGOL].name, 'アルゴル');
   // 見た目は 設計の とおり（むらさきの 軍服・丸い ゴーグル・花の しるしの ぼうし・雷の 石ばん ／ 銀の かみ・こい 色の マント・ひたいの 灰色の 星）
   for (const w of ['むらさきの軍服', '丸いゴーグル', '花のしるし', '石板']) assert.ok(MONSTERS[C10C_COLONEL].desc.includes(w), w);
-  for (const w of ['銀のかみ', 'マント', '灰色の星']) assert.ok(MONSTERS[C10C_ALGOL].desc.includes(w), w);
+  for (const w of ['銀の髪', 'マント', '灰色の星']) assert.ok(MONSTERS[C10C_ALGOL].desc.includes(w), w);
 });
 
 // ───────────── がめん ─────────────

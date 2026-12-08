@@ -514,13 +514,13 @@ test('水のろう: サラ「母さん！」・モルガナの 声 → ろうの
 });
 
 // ───────────── モルガナ ─────────────
-test('モルガナの 台本: モルガナ → ミラの いのり（HP・MP 全部）→ 真の姿。わらべ歌を 4つ 聞いていれば「水の守りの歌」。最後の 言葉', () => {
+test('モルガナの 台本: モルガナ → ミラの 祈り（HP・MP 全部）→ 真の姿。わらべ歌を 4つ 聞いていれば「水の守りの歌」。最後の 言葉', () => {
   const base = flagsOf(...UPTO('c4_temple'), 'c4_sara2', GUARDS_FLAG);
   const steps = SCRIPTS.c4_morgana_event(ctx(base));
   const b1 = steps.findIndex((s) => s[0] === 'battle' && s[1] === 'morgana');
   const call = steps.findIndex((s) => s[0] === 'call');
   const b2 = steps.findIndex((s) => s[0] === 'battle' && s[1] === 'morgana_true');
-  assert.ok(b1 > 0 && call > b1 && b2 > call, 'モルガナ → いのり → 真の姿');
+  assert.ok(b1 > 0 && call > b1 && b2 > call, 'モルガナ → 祈り → 真の姿');
   assert.ok(steps.some((s) => s[0] === 'showMon' && s[1] === 'morgana') && steps.some((s) => s[0] === 'showMon' && s[1] === 'morgana_true'));
   assert.ok(stepsOf(steps).includes('ストルムもイグニアも、力だけの者') && stepsOf(steps).includes('あのお方'));
   assert.ok(steps.some((s) => s[0] === 'bgm' && s[1] === 'morgana'));

@@ -557,7 +557,7 @@ test('第82回 B の 絵: 4つの 職業（男女・4方向・はみ出さない
     const O = outfitOf({ cloth: '#3f7fd0', skin: 0 }, job, 'cloth', false);
     assert.equal(O.kind, 'hakama');
     assert.equal(headOf(null, job, 'cloth', O).kind, 'headband');
-    assert.equal(jobBody(job).hair, 'spiky', 'つんつん 頭（かみの 色は その 人の まま）');
+    assert.equal(jobBody(job).hair, 'spiky', 'つんつん 頭（髪の 色は その 人の まま）');
     assert.ok(!jobBody(job).hcol);
     for (const body of [0, 1]) {
       const o = lookToOpts({ body }, job, ',cloth,,');

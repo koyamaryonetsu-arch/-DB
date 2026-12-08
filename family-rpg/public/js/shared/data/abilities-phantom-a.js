@@ -78,9 +78,9 @@ export const PHANTOM_ABILITIES_A = {
     desc: '勇者のしるしと金色のオーラが、仲間を包む。仲間全員の攻撃力・守備力・素早さが上がり、悪いじょうたいも治る。', cast: '{a}のオーラが、仲間みんなに燃え移った！', anim: 'holy',
   },
   sh_inori: {
-    name: '超勇者のいのり', kana: 'ちょうゆうしゃのいのり', kind: 'spell', job: 'super_hero', mp: 26, target: 'allies', field: true,
+    name: '超勇者の祈り', kana: 'ちょうゆうしゃのいのり', kind: 'spell', job: 'super_hero', mp: 26, target: 'allies', field: true,
     effect: { type: 'heal', base: [210, 250], thr: 85 },
-    desc: '仲間全員のHPを、とても大きく回復する。', cast: '{a}は、天に向かっていのりをささげた！', anim: 'heal2',
+    desc: '仲間全員のHPを、とても大きく回復する。', cast: '{a}は、天に向かって祈りをささげた！', anim: 'heal2',
   },
   sh_gigadein: {
     name: 'ギガデイン・極', kana: 'ぎがでいんきょく', kind: 'spell', job: 'super_hero', mp: 30, target: 'enemies', role: 'dmg', attackSpell: true,

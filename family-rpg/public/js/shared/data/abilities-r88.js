@@ -784,9 +784,9 @@ Object.assign(R88_ABILITIES, {
     desc: '天空のたてをかまえる。次に受ける呪文1回を、唱えた敵に跳ね返す。', cast: '{a}は、天空のたてを前に構えた！', anim: 'r88_mirror',
   },
   r88u_dq_inori: {
-    name: 'いのりの指輪のいのり', kana: 'いのりのゆびわのいのり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'heal',
+    name: '祈りの指輪の祈り', kana: 'いのりのゆびわのいのり', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'heal',
     effect: { type: 'mpHeal', base: [60, 90] },
-    desc: '指輪にいのりをこめて、自分のMPを回復する。', cast: '{a}は、いのりの指輪に、いのりをこめた…', anim: 'heal1',
+    desc: '指輪に祈りをこめて、自分のMPを回復する。', cast: '{a}は、祈りの指輪に、祈りをこめた…', anim: 'heal1',
   },
   r88u_dq_sabaki: {
     name: 'さばきのつえのかまいたち', kana: 'さばきのつえのかまいたち', kind: 'skill', mp: 0, target: 'group', hidden: true, role: 'dmg',

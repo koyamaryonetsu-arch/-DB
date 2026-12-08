@@ -209,12 +209,12 @@ test('第26回の 職業の からだ: カッパの 緑の はだ・ロボット
   // おしり探てい・はなかっぱは かみが ない（じぶんの かみがたに かかわらず おなじ）
   for (const job of ['oshiri_tantei', 'hanakappa', 'kinniku_kappa', 'neko_robot', 'doraemon']) {
     for (const dir of DIRS) {
-      assert.equal(key(paintHero({ body: 0, style: 'short', hcol: 'black' }, job, undefined, dir, 0, 4)), key(paintHero({ body: 0, style: 'afro', hcol: 'black' }, job, undefined, dir, 0, 4)), `${job} ${dir}: かみ なし`);
+      assert.equal(key(paintHero({ body: 0, style: 'short', hcol: 'black' }, job, undefined, dir, 0, 4)), key(paintHero({ body: 0, style: 'afro', hcol: 'black' }, job, undefined, dir, 0, 4)), `${job} ${dir}: 髪 なし`);
     }
   }
   // 炎柱・日の呼吸・カッパは かみの いろが きまって いる
   for (const job of ['enbashira', 'hinokami', 'kappa']) {
-    assert.equal(key(paintHero({ body: 0, style: 'short', hcol: 'black' }, job, undefined, 'down', 0, 4)), key(paintHero({ body: 0, style: 'short', hcol: 'pink' }, job, undefined, 'down', 0, 4)), `${job}: かみの いろ`);
+    assert.equal(key(paintHero({ body: 0, style: 'short', hcol: 'black' }, job, undefined, 'down', 0, 4)), key(paintHero({ body: 0, style: 'short', hcol: 'pink' }, job, undefined, 'down', 0, 4)), `${job}: 髪の いろ`);
   }
   // オーラは 2コマで ゆらめく
   for (const job of AURA) {

@@ -52,7 +52,7 @@ test('主人公の え: 全ての 髪型を 4方向で かけて、上や 横に
   }
 });
 
-test('主人公の え: かみの色・はだの色・目元で えが 変わる', () => {
+test('主人公の え: 髪の色・はだの色・目元で えが 変わる', () => {
   const base = paintHero({ style: 'short', hcol: 'black', tone: 'light', face: 'std' }, 'warrior', '', 'down', 0, 4).rgba;
   const diff = (l) => {
     const o = paintHero({ style: 'short', hcol: 'black', tone: 'light', face: 'std', ...l }, 'warrior', '', 'down', 0, 4).rgba;
