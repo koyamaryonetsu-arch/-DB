@@ -116,6 +116,8 @@ test('サーバー: 結果を 読んでいる 間は 巻き込まれない。読
   kid.s.y = FIELD.y;
   fightAt(world, papa, FIELD.x, FIELD.y);
   assert.ok(papa.inBattle && kid.inBattle, 'いっしょに たたかう');
+  // 第118回 R2（M5）: ウェイトは はじめから ON。ユイも オートに する（選ぶ まどが 開いた ままだと みんな 止まる）
+  kid.flushQueue();
   await papa.settle(8000);
   assert.ok(!kid.inBattle);
   const end = kid.battles.at(-1);

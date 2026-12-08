@@ -1,6 +1,7 @@
 // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（shared/battle-tell.js）
 // ・ボスが こたえの いる 前ぶれ（b.tell）を 出して いる 間、人が 動かす 味方の コマンドの まどが 開いて いると、敵の ゲージは 進まない
-// ・1つの まどに つき 20びょうまで・ふつうの 戦いでは 待たない・オートの 味方は 待たない・ウェイトの 設定とは べつ
+// ・ふつうの 戦いでは 待たない・オートの 味方は 待たない・ウェイトの 設定とは べつ
+// 第118回 R2（M5）: 前ぶれ待ちは ウェイトに まとめた（ウェイト OFF でも 前ぶれの 間は ウェイトと 同じに 止まる。20びょうの かぎりは なくした）
 // ・第3部 第1章の ボス 5体が しるしを 立てる（すいこみ口・やみの いぶき・皿を 見る・大ジャンプ・なぞ・砂・ポチッとね）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import { Battle } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
-import { TELL_HOLD_MAX, tellHold } from '../public/js/shared/battle-tell.js';
+import { tellHold } from '../public/js/shared/battle-tell.js';
 import { AIM, c9aEffect, c9aAfter, c9Tell, mechaOf, hoshimoriOf } from '../public/js/shared/battle-c9a.js';
 import { kingOf, aliveDishes } from '../public/js/shared/battle-c9b.js';
 import { nazoOf, mechaOf9c, sandConf } from '../public/js/shared/battle-c9c.js';
@@ -73,27 +74,21 @@ test('前触れの 間は 人の 窓が 開いて いると 敵の ゲージが 
   assert.ok(evs2.some((e) => e.t === 'hold' && e.on === false));
 });
 
-test('1つの 窓に つき 待つのは 20びょうまで（席を 離れても 止まらない）', () => {
-  assert.equal(TELL_HOLD_MAX, 20000);
+// 第118回 R2（M5）: 前は 1つの 窓に つき 20びょうまで だった。ウェイトに まとめて、選ぶまで ずっと 待つ（ウェイトと 同じ）
+test('前触れの 間は 選ぶまで ずっと 待つ（20びょうの かぎりは なくした ＝ ウェイトと 同じ）', () => {
   const b = battle('trio');
   b.tell = 'suck';
   lowFoes(b);
   openWindow(b);
   const before = foeAtb(b);
-  run(b, TELL_HOLD_MAX - 200);
-  assert.deepEqual(foeAtb(b), before, '20びょう までは 止まる');
-  // 進みすぎない ように もう一度 小さく
-  lowFoes(b);
-  const evs = run(b, 1000);
-  assert.ok(foeAtb(b).some((v) => v > 0), '20びょうを 越えると 時は 流れる');
-  assert.ok(evs.some((e) => e.t === 'hold' && e.on === false));
-  // 新しい まど（えらんで、また 番が 来た）は また 20びょう 待つ
+  const evs = run(b, 25000, 500);
+  assert.deepEqual(foeAtb(b), before, '20びょうを 越えても 止まる');
+  assert.ok(!evs.some((e) => e.t === 'hold' && e.on === false), '待つ しるしは 消えない');
+  // 選ぶと 時は 流れる
   b.allies[0].ready = false;
-  run(b, 100);
-  lowFoes(b);
-  openWindow(b);
-  run(b, 1000);
-  assert.ok(foeAtb(b).every((v) => v === 0), '新しい 窓は また 待つ');
+  const evs2 = run(b, 1000);
+  assert.ok(foeAtb(b).some((v) => v > 0), '選んだ あとは 進む');
+  assert.ok(evs2.some((e) => e.t === 'hold' && e.on === false));
 });
 
 test('普通の 戦い（前触れの しるしが ない）では 待たない', () => {

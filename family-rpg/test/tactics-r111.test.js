@@ -116,11 +116,12 @@ test('ボスと 普通の 敵で 同じ 作戦の ふるまいは 同じ 決ま�
     for (const a of b.allies) { a.buffs.atk = { mult: 1.5, lv: 1, left: 3 }; a.buffs.def = { mult: 1.5, lv: 1, left: 3 }; }
     for (const e of b.enemies) e.debuffs.def = { mult: 0.75, lv: 1, left: 3 };
   };
-  for (const tac of ['aggressive', 'balanced', 'heal', 'savemp', 'nomp']) {
+  // 第118回 R2（K1）: じゅもんせつやく（nomp）は なくした（MPせつやく に 読みかえ）
+  for (const tac of ['aggressive', 'balanced', 'heal', 'savemp']) {
     let same = 0, n = 0;
     for (const prep of preps) {
       for (let s = 1; s <= 12; s++) {
-        const p = tac === 'aggressive' || tac === 'nomp' ? prep : covered(prep);
+        const p = tac === 'aggressive' ? prep : covered(prep);
         const x = one(tac, { boss: true, abilities: AB, prep: p, seed: s });
         const y = one(tac, { boss: false, abilities: AB, prep: p, seed: s });
         n++;
@@ -142,9 +143,10 @@ test('作戦の 中み: 説明と 合う（ガンガンは 補助 なし・MP �
   assert.equal(TACTICS.aggressive.support, 'none');
   assert.ok(!TACTICS.aggressive.buffs && !TACTICS.aggressive.hardMp && TACTICS.aggressive.mpWeight === 0);
   for (const k of ['balanced', 'heal', 'savemp', 'manual']) assert.equal(TACTICS[k].support, 'few', k);
-  for (const k of ['balanced', 'heal', 'savemp', 'manual', 'nomp']) assert.ok(!TACTICS[k].buffs && !TACTICS[k].debuffs, k);
+  for (const k of ['balanced', 'heal', 'savemp', 'manual']) assert.ok(!TACTICS[k].buffs && !TACTICS[k].debuffs, k);
   assert.equal(TACTICS.variety.support, 'many');
-  assert.equal(TACTICS.nomp.support, 'none');
+  // 第118回 R2（K1）: じゅもんせつやく は なくした
+  assert.equal(TACTICS.nomp, undefined);
   // 説明の 文
   assert.match(TACTICS.aggressive.desc, /回復も強くする技も使わない/);
   assert.match(TACTICS.balanced.desc, /ボス戦で大事な物が切れた時だけ/);
@@ -153,8 +155,9 @@ test('作戦の 中み: 説明と 合う（ガンガンは 補助 なし・MP �
     assert.ok(x.desc.length < 50 && !/\s/.test(x.desc), k);
     assert.equal(checkText(`${x.name}${x.desc}`).filter((p) => p.kind !== 'kana').length, 0, k);
   }
-  // 前の セーブの キーは そのまま
-  for (const k of ['balanced', 'aggressive', 'heal', 'savemp', 'nomp', 'manual', 'variety']) assert.equal(tacticsOf({ tactics: k }), TACTICS[k]);
+  // 前の セーブの キーは そのまま（第118回 R2: nomp は MPせつやく に 読みかえ）
+  for (const k of ['balanced', 'aggressive', 'heal', 'savemp', 'manual', 'variety']) assert.equal(tacticsOf({ tactics: k }), TACTICS[k]);
+  assert.equal(tacticsOf({ tactics: 'nomp' }), TACTICS.savemp);
   // 補助の 見分け
   assert.ok(isSupportCmd({ type: 'ability', id: 'behoimi' }) && isSupportCmd({ type: 'ability', id: 'baikiruto' }) && isSupportCmd({ type: 'ability', id: 'rukani' }));
   assert.ok(!isSupportCmd({ type: 'ability', id: 'merazoma' }) && !isSupportCmd({ type: 'attack' }) && !isSupportCmd({ type: 'defend' }));
@@ -183,7 +186,8 @@ async function hero(seed = 111) {
 }
 const lastRes = (bot) => bot.msgs.filter((m) => m.t === 'menuRes').pop();
 
-test('全部使う・全部使わない: 今 見えて いる タブの 技（同じ 名前の 技も）・命令の 一覧は べつ・サーバーの 決まり', async () => {
+// 第118回 R2（M4）: 「使わない 技」は 1つ（命令の 一覧も いっしょに かわる）
+test('全部使う・全部使わない: 今 見えて いる タブの 技（同じ 名前の 技も）・命令の 一覧も 同じ・サーバーの 決まり', async () => {
   const learned = ['behoimi', 'hoimi', 'merami', 'mera', 'baikiruto'].filter((id) => ABILITIES[id]);
   assert.deepEqual(toggleOffList([], learned, 'offMany', null, ['hoimi', 'behoimi']).sort(), ['behoimi', 'hoimi']);
   assert.deepEqual(toggleOffList(['hoimi', 'mera'], learned, 'onMany', null, ['hoimi']), ['mera']);
@@ -198,19 +202,20 @@ test('全部使う・全部使わない: 今 見えて いる タブの 技（�
   bot.send({ t: 'menu', action: 'autoSkill', key: 'self', op: 'offMany', ids });
   assert.equal(lastRes(bot).ok, true);
   for (const id of ids) assert.ok(c.autoOff.includes(id), id);
-  assert.ok(Array.isArray(c.cmdOff) && !cmdOffList(c).some((x) => ids.includes(x)), '命令の 一覧は 変わらない');
+  assert.ok(Array.isArray(c.cmdOff) && ids.every((x) => cmdOffList(c).includes(x)), '命令の 一覧も 同じ');
   bot.send({ t: 'menu', action: 'autoSkill', key: 'self', op: 'onMany', ids: [ids[0]] });
   assert.ok(!c.autoOff.includes(ids[0]) && c.autoOff.includes(ids[1]));
+  assert.deepEqual(c.cmdOff, c.autoOff);
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', op: 'offMany', ids });
-  for (const id of ids) assert.ok(c.cmdOff.includes(id), id);
+  for (const id of ids) assert.ok(c.cmdOff.includes(id) && c.autoOff.includes(id), id);
   bot.send({ t: 'menu', action: 'autoSkill', key: 'self', op: 'all' });
-  assert.ok(!c.autoOff?.length);
+  assert.ok(!c.autoOff?.length && !c.cmdOff.length);
   bot.send({ t: 'menu', action: 'autoSkill', key: 'self', op: 'offMany', ids: 'x' });
   assert.equal(lastRes(bot).ok, false);
   // メニューの 画面（追加の 注文）: 2つの 段 … ① 全部の技（全部使う・全部使わない）② 種類ごと（種類を えらんで・このタブ）。
   //   見方は 種類で見る・職業で見る（職業で見る の 時も 種類を えらべる）。タブの 名前を 右に 出す
   const m = src('js/client/ui/menu.js');
-  const view = m.slice(m.indexOf('  skillOffView(key, kind'), m.indexOf('  // ───── クエスト ─────'));
+  const view = m.slice(m.indexOf('  skillOffView(key'), m.indexOf('  // ───── クエスト ─────'));
   const order = ["label: '全部の技'", "value: '__allOn'", "value: '__allOff'", "label: '種類ごと'", "value: '__kind'", "value: '__tabOn'", "value: '__tabOff'", 'label: `1つずつ（${cur.label}）`'].map((w) => view.indexOf(w));
   assert.ok(order.every((x, i) => x > 0 && (i === 0 || x > order[i - 1])), `じゅん ${order}`);
   assert.match(view, /right: cur\.label, cls: 'off-all off-tab'/);
@@ -242,7 +247,9 @@ test('戦いの 技の 一覧: オートで 使う／使わない を 切り替�
   assert.ok(me.autoOff.includes(id), '戦いの 中の 姿に すぐ');
   assert.ok(c.autoOff.includes(id), 'キャラに のこる');
   assert.ok(pub(me).autoOff.includes(id), '画面の 印');
-  assert.match(lastRes(bot).text, /オートで.+を使わない/);
+  // 第118回 R2（M4）: 命令の 一覧（cmdOff）も いっしょ（つぎに コマンドを 開くと 出ない）
+  assert.ok(me.cmdOff.includes(id) && c.cmdOff.includes(id) && pub(me).cmdOff.includes(id), '命令の 一覧も');
+  assert.match(lastRes(bot).text, /は、.+を使わない/);
   await tickN(world, 2);
   assert.ok(bot.msgs.filter((m) => m.t === 'battleEv').flatMap((m) => m.evs).some((e) => e.t === 'autoOff' && e.id === me.id && e.autoOff.includes(id)), '画面にも 知らせる');
   // AI は 使わない（HP が へって 回復の 技しか ない 時も）
@@ -268,6 +275,7 @@ test('戦いの 技の 一覧: オートで 使う／使わない を 切り替�
   // もどす
   bot.send({ t: 'battle', actor: me.id, autoOff: { id, op: 'on' } });
   assert.ok(!me.autoOff.includes(id) && !c.autoOff?.includes(id));
+  assert.ok(!me.cmdOff.includes(id) && !c.cmdOff.includes(id));
   bot.send({ t: 'battle', actor: me.id, autoOff: { id, op: 'off' } });
   // 戦いを おわらせても のこる（つぎの 戦いの すがたにも）
   for (const e of b.enemies) { e.hp = 1; }
@@ -281,10 +289,11 @@ test('戦いの 技の 一覧: オートで 使う／使わない を 切り替�
 });
 
 test('戦いの 技の 一覧の 画面: 印・せつめいの ボタン・L2・R2・O キー（ほかの ボタンと ぶつからない）', () => {
-  assert.equal(autoKeyHint(false, true), 'L2・R2：オート');
-  assert.equal(autoKeyHint(false, false), 'Oキー：オート');
-  assert.equal(autoKeyHint(true, false), 'タップ：オート');
-  assert.equal(AUTO_OFF_TAG, 'オート×');
+  // 第118回 R2（M4）: 「使わない 技」は 1つ（オートでも 命令でも 出ない）ので「オート」の 文字は とった
+  assert.equal(autoKeyHint(false, true), 'L2・R2：切り替え');
+  assert.equal(autoKeyHint(false, false), 'Oキー：切り替え');
+  assert.equal(autoKeyHint(true, false), 'タップ：切り替え');
+  assert.equal(AUTO_OFF_TAG, '使わない');
   const b = src('js/client/battle.js');
   const menu = b.slice(b.indexOf('  abilityMenu(ids, page'), b.indexOf('  // 第35回: まえに 見た タブ'));
   assert.match(menu, /this\.menu\.onWide = \(\) => toggleAuto\(this\.menu\?\.current\);/);
@@ -300,7 +309,7 @@ test('戦いの 技の 一覧の 画面: 印・せつめいの ボタン・L2・
   const pad = fs.readFileSync(new URL('../docs/plan-r106-pad.md', import.meta.url), 'utf8');
   assert.match(pad, /\| 呪文・特技（技え[ら]び） \| 種類のタブ（今までどおり） \| 1 画面（スクロールする時。上下は 1 つずつ） \| 技の説明 \| ― \|/);
   // 文字の きまり
-  for (const t of [AUTO_OFF_TAG, autoKeyHint(false, true), autoKeyHint(false, false), autoKeyHint(true, false), 'オート×使わない', 'オート○使う']) {
+  for (const t of [AUTO_OFF_TAG, autoKeyHint(false, true), autoKeyHint(false, false), autoKeyHint(true, false), '×使わない', '○使う']) {
     assert.equal(checkText(t).filter((p) => p.kind !== 'kana').length, 0, t);
   }
 });

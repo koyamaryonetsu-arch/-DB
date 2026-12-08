@@ -761,8 +761,9 @@ export class BattleScene {
     // フィールドだけの 呪文（ルーラ）は 出さない（shared/stats.js の battleAbilityOk。サーバーも おなじ きまり）。
     // MPが 足りない・呪文を ふうじられた ときは 出して えらべない だけ
     const pc = a.pc || { job: a.job, jobs: {} };
-    // 第71回: 「命令で出す技を選ぶ」（作戦）・呪文・技の メニューで「出さない」に した 技は 出さない（サーバーの cmdOff は 同じ 名前の 技も 入っている）。
-    //   作戦の「オートで使う技を選ぶ」（autoOff）は オートの AIだけ（一覧からは 消さない）。第69回は autoOff で 消していた
+    // 第71回: 「出さない」に した 技は 出さない（サーバーの cmdOff は 同じ 名前の 技も 入っている）。
+    // 第118回 R2（M4）: 「使わない 技」は 1つ（cmdOff と autoOff は いつも 同じ。作戦の「使う技を選ぶ」・呪文・技の メニュー・戦いの 中の 切りかえ）。
+    //   戦いの 中で「使わない」に した 技は、今 開いて いる 一覧では 印が つくだけ（もどせる）。つぎに コマンドを 開くと 出ない
     const off = new Set(a.cmdOff || []);
     // 第69回: ならびは ダメージ・回復の 弱い じゅん（職業の ほせい なしの ふつうの 強さ。shared/skill-sort.js）。★お気に入りは その ならび
     // 第99回: cmdOnly の 技（音を鳴らす）は 一覧に 出さない（いちばん 上の コマンドから 色を えらぶ。battle-c10d.js）
@@ -992,12 +993,16 @@ export class BattleScene {
     const next = off ? prev.filter((x) => !same.includes(x)) : [...new Set([...prev, ...same])];
     (this.localAutoOff || (this.localAutoOff = new Map())).set(a.id, next);
     a.autoOff = next;
+    // 第118回 R2（M4）: 命令の 一覧（cmdOff）も 同じ（つぎに コマンドを 開くと 出ない）
+    const prevCmd = a.cmdOff;
+    a.cmdOff = next.slice();
     this.game.audio.sfx('cursor');
     // 知らせは サーバーの 返事（menuRes）で 出る。ことわられた ときは 手もとも もとに もどす
     this.game.menuWaiter = (m) => {
       if (m && !m.ok && this.localAutoOff?.get(a.id) === next) {
         this.localAutoOff.set(a.id, prev);
         a.autoOff = prev;
+        a.cmdOff = prevCmd;
       }
       return false;
     };
@@ -1043,6 +1048,7 @@ export class BattleScene {
       // 第85回 A班: 大砲の 呪文は となえて いないと うすく・「となえてから」（battle-r85a.js）
       const r85 = r85aRow(ab, a);
       // 第111回 A班: オートで 使わない 技の 印（L2・R2・O キー・せつめいの ボタンで 切りかえ。toggleAutoOff）
+      // 第118回 R2（M4）: 使わない 技（オートでも 命令でも 出ない）。一覧に 出るのは この 一覧を 開いた 後に 切りかえた 技 だけ
       const aoff = autoOff.has(id);
       return {
         html: `${!fav && favSet.has(id) ? '<span class="favmk" title="お気に入り">★</span>' : ''}${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${ab.name}${slv >= 2 ? `<span class="tag slv">Lv${slv}</span>` : ''}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${pen ? '<span class="tag warn">他</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
@@ -1095,7 +1101,7 @@ export class BattleScene {
       el('button', {
         class: `btn autobtn ${autoOff.has(it.value) ? 'off' : 'on'}`,
         text: autoOff.has(it.value) ? AUTO_OFF_BTN : AUTO_ON_BTN,
-        title: autoOff.has(it.value) ? 'オートで使うにする' : 'オートで使わないにする',
+        title: autoOff.has(it.value) ? '使うにする' : '使わないにする（オートでも、自分で選ぶ時も出ない）',
         onclick: (e) => {
           e.stopPropagation();
           toggleAuto(it);
@@ -1535,9 +1541,13 @@ export class BattleScene {
           this.onTactics(ev);
           break;
         // 第111回 A班: 技の「オートで 使う／使わない」が かわった（world/tactics.js の battleAutoOff）
+        // 第118回 R2（M4）: 命令の 一覧（cmdOff）も 同じ 中み
         case 'autoOff': {
           const c = this.c.get(ev.id);
-          if (c) c.autoOff = ev.autoOff || [];
+          if (c) {
+            c.autoOff = ev.autoOff || [];
+            c.cmdOff = c.autoOff.slice();
+          }
           (this.localAutoOff || (this.localAutoOff = new Map())).set(ev.id, ev.autoOff || []);
           break;
         }

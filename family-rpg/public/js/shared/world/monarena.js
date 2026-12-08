@@ -14,7 +14,7 @@
 //   ・負けても お金は へらない・ゲームオーバーに ならない（もとの 仲間の HP は へらない）
 //   ・おわりは battles.js の battleTick が ctx.finish（finishMon）を よぶ
 import { MonArenaBattle, monFighterChar, monAllyInit, monSnapshot, snapChar, monStatRow, monRankFight, MON_EVEN_LV } from '../battle-monarena.js';
-import { normBattleSettings } from '../battle.js';
+import { normBattleSettings, waitOn } from '../battle.js';
 import {
   MONARENA_RANKS, MONARENA_TEAM_MAX, MONARENA_OPEN_FLAG, MON_EXP_RATE, monRankInfo, monRankLabel, monRankOpen, monRankCleared, monChampOf, monChampName,
   monArenaRecord, setMonArena, noteMonClear, noteFamResult, monFirstMedalId, monFamMedalId, nextMonRepeatMedal,
@@ -371,7 +371,7 @@ export function makeMonBattle(world, s, spec) {
     enemies,
     foes: spec.foes || [],
     ...normBattleSettings(settings),
-    wait: !!settings.wait,
+    wait: waitOn(settings), // 第118回 R2（M5）
     canFlee: false,
     bg: 'arena',
     bgm: champ || spec.kind === 'family' ? 'boss' : 'battle',

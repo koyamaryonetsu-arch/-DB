@@ -16,7 +16,7 @@ import { skillMods } from '../skill-tier.js';
 // 第87回 A班: 回復の 魔力の 伸び（戦いの 中の 味方と おなじ。頭打ちの あとも 3分の 1 で のびる。pow-scale.js）
 import { powScaleOf } from '../pow-scale.js';
 import { TACTICS, isTactic } from '../ai.js';
-import { cmdOffList, fixCmdOff, toggleOffList } from '../cmd-off.js';
+import { offList, setOffList, toggleOffList } from '../cmd-off.js';
 import { FAV_MAX, FAV_FULL_TEXT, favApply } from '../favorites.js';
 import { setMenuView } from '../menu-view.js';
 import { tavernInfo, recruitNpc, companionJoin, companionWait, companionRelease, companionRename, companionOf, ensureCompanions, partyOf, setPartyOrder } from './party.js';
@@ -26,7 +26,7 @@ import { farewellText } from './farewell.js';
 // 第43回 C: 魔物あずかり所（world/storage.js）
 import { storageInfo, storageAction, depositMonster, storeText } from './storage.js';
 import { MONSTERS } from '../data/monsters.js';
-import { BATTLE_SPEEDS, TEXT_SPEEDS, normBattleSettings, spellSealed } from '../battle.js';
+import { BATTLE_SPEEDS, TEXT_SPEEDS, normBattleSettings, spellSealed, waitOn } from '../battle.js';
 import { PLACES } from '../maps/overworld.js';
 import { POS, SEA_PLACES, MAPS } from '../maps/index.js';
 import { ruraCastOk } from '../data/rura-places.js';
@@ -653,7 +653,8 @@ export function menuAction(world, s, msg) {
     // オートの ときに 使う 技・使わない 技（作戦の「オートで使う技を選ぶ」）。char.autoOff に 使わない 技を おぼえる（ai.js）
     //   key: 'self' か 自分の 仲間 / op: 'on'（使う）・'off'（使わない）・'all'（全部 使う）
     // 第71回: 命令の 一覧に 出さない 技（作戦の「命令で出す技を選ぶ」・呪文・技の メニュー）は 別の char.cmdOff（cmdSkill。shared/cmd-off.js）
-    //   op: 'on'（出す）・'off'（出さない）・'all'（全部 出す）。cmdOff は 空でも 配列で のこす（autoOff から うつしかえ ずみ の しるし）
+    // 第118回 R2（M4）: 2つを 1つの「使わない 技」に まとめた。autoSkill も cmdSkill も 同じ（autoOff と cmdOff を いっしょに かえる。setOffList）。
+    //   cmdSkill は 前の クライアント（呪文・技の メニュー）の ため のこす
     case 'autoSkill':
     case 'cmdSkill': {
       const p = partyOf(world, s);
@@ -662,23 +663,16 @@ export function menuAction(world, s, msg) {
       const targets = msg.key === 'self' ? [c] : [...new Set([own?.char, sup?.char].filter(Boolean))];
       if (!targets.length) return reply(false, '');
       const t0 = targets[0];
-      // autoOff を かえる 前に、まだの 人は 今の autoOff を cmdOff に うつす（第69回の 決めた ことを のこす）
-      for (const t of targets) fixCmdOff(t);
-      const cmd = msg.action === 'cmdSkill';
       // 第111回 A班: op 'onMany'・'offMany' … msg.ids を まとめて（全部使う・全部使わない。今 見えて いる タブの 技）
-      const list = toggleOffList(cmd ? cmdOffList(t0) : t0.autoOff, learnedAbilities(t0), msg.op, msg.id, msg.ids);
+      const list = toggleOffList(offList(t0), learnedAbilities(t0), msg.op, msg.id, msg.ids);
       if (!list) return reply(false, '');
-      for (const t of targets) {
-        if (cmd) t.cmdOff = list;
-        else if (list.length) t.autoOff = list;
-        else delete t.autoOff;
-      }
+      for (const t of targets) setOffList(t, list);
       if (msg.op === 'onMany' || msg.op === 'offMany') {
         const on = msg.op === 'onMany';
-        return reply(true, cmd ? `${t0.name}に命令する時、この技を${on ? '全部出す' : '全部出さない'}。` : `${t0.name}は、オートでこの技を${on ? '全部使う' : '全部使わない'}。`);
+        return reply(true, `${t0.name}は、この技を${on ? '全部使う' : '全部使わない'}。`);
       }
       if (msg.op !== 'all') return reply(true, '');
-      return reply(true, cmd ? `${t0.name}は、どの技も命令の一覧に出す。` : `${t0.name}は、どの技も使う。`);
+      return reply(true, `${t0.name}は、どの技も使う。`);
     }
     // さいきょう装備（ドラクエ風）: ふくろの 中から 攻撃力・守備力が いちばん 上がる ものを 装備する
     // モンスターの なかまも（しゅぞくで 装備できる 物だけ）
@@ -736,14 +730,18 @@ export function menuAction(world, s, msg) {
     case 'settings': {
       const old = c.battleSettings || {};
       const cur = normBattleSettings(old);
+      // 第118回 R2（M5）: ウェイトは はじめから ON（waitOn）。今と ちがう 値が 来た ＝ 自分で 切りかえた（waitSet。それからは その 値）
+      const w0 = waitOn(old);
+      const flip = msg.wait !== undefined && !!msg.wait !== w0;
       c.battleSettings = {
         ...old,
         sv: 2,
         speed: BATTLE_SPEEDS.includes(msg.speed) ? msg.speed : cur.speed,
         textSpeed: TEXT_SPEEDS.includes(msg.textSpeed) ? msg.textSpeed : cur.textSpeed,
-        wait: msg.wait === undefined ? !!old.wait : !!msg.wait,
+        wait: flip ? !!msg.wait : w0,
         auto: msg.auto === undefined ? !!old.auto : !!msg.auto,
       };
+      if (flip) c.battleSettings.waitSet = true;
       // ゲームの むずかしさ（difficulty.js）。ぜんぶ ふつうなら のこさない
       if (msg.difficulty && typeof msg.difficulty === 'object') {
         const d = normDifficulty(c.difficulty, msg.difficulty);

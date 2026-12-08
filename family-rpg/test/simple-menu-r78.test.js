@@ -174,7 +174,7 @@ test('選ぶ 窓: 簡単 は「使う／お気に入り／やめる」だけ。�
   t = fakeMenu(me);
   await t.m.skillAsk(me, id, {});
   assert.deepEqual(t.asked[0].items.map((x) => x.value), ['add', 'cmd', null]);
-  assert.equal(t.asked[0].items[1].label, '命令の一覧に出す');
+  assert.equal(t.asked[0].items[1].label, '戦いで使う'); // 第118回 R2（M4）: 前の「命令の一覧に出す」
 });
 
 test('お気に入りの タブの 窓: 簡単 は「動かす」を 出さない（外す は 残る）。詳しい は 前の とおり', async () => {
