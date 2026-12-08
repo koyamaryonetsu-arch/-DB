@@ -2,16 +2,16 @@
 //  ・コマンドの「合体技」の 一覧（第31回: 行は 技の 名前だけ 大きく。だれと・何人で・よやくか・必要な 職業は 説明の まどに）
 //  ・家族から さそわれた ときの「参加する！／ことわる」
 //  ・出す ときの カットインと とどめの えんしゅつ（render/dualfx.js）
-import { el, esc, ListMenu, toast } from './ui/dom.js?v=108367d4f24c';
-import { ABILITIES, ELEMENT_NAMES } from '../shared/data/abilities.js?v=108367d4f24c';
-import { comboAllowed, weaponOk } from '../shared/stats.js?v=108367d4f24c';
-import { dualOptions, dualKnown, dualMateText, dualOnceReason } from '../shared/data/dual.js?v=108367d4f24c';
+import { el, esc, ListMenu, toast } from './ui/dom.js?v=14245798ac44';
+import { ABILITIES, ELEMENT_NAMES } from '../shared/data/abilities.js?v=14245798ac44';
+import { comboAllowed, weaponOk } from '../shared/stats.js?v=14245798ac44';
+import { dualOptions, dualKnown, dualMateText, dualOnceReason } from '../shared/data/dual.js?v=14245798ac44';
 // 第33回: 男の子の 美少女戦士が 入る ときは 名前・説明が かわる（shared/ability-label.js）
-import { dualFor } from '../shared/ability-label.js?v=108367d4f24c';
-import { faceURL } from './field.js?v=108367d4f24c';
-import { targetText } from './ui/info.js?v=108367d4f24c';
-import { playDualCutin, playDualFinale, cutMs, dualFxOf, addDualCss } from './render/dualfx.js?v=108367d4f24c';
-import { BW, BH } from './render/battlefx.js?v=108367d4f24c';
+import { dualFor } from '../shared/ability-label.js?v=14245798ac44';
+import { faceURL } from './field.js?v=14245798ac44';
+import { targetText } from './ui/info.js?v=14245798ac44';
+import { playDualCutin, playDualFinale, cutMs, dualFxOf, addDualCss } from './render/dualfx.js?v=14245798ac44';
+import { BW, BH } from './render/battlefx.js?v=14245798ac44';
 
 const SECRET = '効果は？？？（一度使うと分かる）';
 // その くみあわせ（o.who … 出す 人の id）むけの 合体技
@@ -81,8 +81,13 @@ export function dualMenu(v, opts) {
     if (t.target === 'enemy' || t.target === 'group') return v.pickFoe(t.target, (tid) => go(tid), t.name, o.element, () => dualMenu(v, myDualOptions(v, v.myActor)));
     return go();
   };
+  // 第119回 R7: 前に えらんだ 合体技に カーソル（キャラごと。client/battle.js の lastPick・rememberPick）
+  const me = v.myActor;
+  const last = me && v.lastPick(me, 'dual');
+  const start = last ? items.findIndex((x) => x.value[0].id === last) : -1;
   v.showMenu(items, (it) => {
     const list = it.value;
+    if (me) v.rememberPick(me, 'dual', list[0].id);
     if (list.length === 1) return fire(list[0]);
     // だれと 出す？（いっしょに 出す 人の 名前だけ）
     const t = techOf(v, list[0]);
@@ -91,7 +96,7 @@ export function dualMenu(v, opts) {
   }, () => v.openCommand(), '合体技（一緒に出す人の番を使う）', (it) => {
     if (!it) return;
     v.info(dualInfo(v, it.value[0], it.value));
-  });
+  }, start, start >= 0 && me ? v.lastScroll(me, 'dual') : null);
 }
 
 // 合体技を えらんだ あとの「返事を待っている」（家族が いっしょなら）
