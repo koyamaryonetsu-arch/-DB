@@ -48,6 +48,8 @@ import { shelfHint } from '../data/secret-hints.js';
 import { migrateSky } from '../data/sky.js';
 import { migrateCh4 } from '../data/story-ch4.js';
 import { migrateCmdOffAll } from '../cmd-off.js';
+// 第118回 R2（K1）: なくした 作戦（じゅもんせつやく）の 読みかえ
+import { migrateTacticsAll } from '../ai.js';
 import { repairObjective } from '../data/progress.js';
 import { wagonLook } from './wagon.js';
 import { medalSearchSteps, medalChestSteps } from './casino.js';
@@ -1420,7 +1422,9 @@ function normalizeChar(c) {
   migrateJobs(c);
   if (!JOBS[c.job]) c.job = 'warrior';
   if (!c.jobs[c.job]) c.jobs[c.job] = { lv: 1, b: 0 };
-  c.battleSettings = c.battleSettings || { speed: 1, wait: false, auto: false };
+  c.battleSettings = c.battleSettings || { speed: 1, wait: true, auto: false };
+  // 第118回 R2（M5）: ウェイトは はじめから ON。設定で 自分で 切りかえた ことの ない 人（waitSet が ない）は ON（battle.js の waitOn）
+  if (!c.battleSettings.waitSet) c.battleSettings.wait = true;
   // オートで ねらう 合体技は なくなった（合体技は 戦いの 中で えらんで よやく する）
   delete c.battleSettings.autoDual;
   // 第1章クリアの あとの もくひょう（第2章が できた ので あんない を かえる）
@@ -1433,7 +1437,10 @@ function normalizeChar(c) {
   repairObjective(c);
   ensureCompanions(c);
   // 第71回: 前の「使わない技」（autoOff）を「命令の一覧に出さない技」（cmdOff）にも うつす（1回だけ。shared/cmd-off.js）
+  // 第118回 R2（M4）: 2つを 1つの「使わない 技」に そろえる（どちらかで オフ だった 技は オフ）
   migrateCmdOffAll(c);
+  // 第118回 R2（K1）: じゅもんせつやく の 人（仲間も）は MPせつやく に（shared/ai.js の TACTIC_ALIAS）
+  migrateTacticsAll(c);
   // 体で なれない 職業（フルーツジッパー・アラシ）に なっていたら もとに もどす（stats.js）
   fixBodyJob(c);
   for (const e of c.companions || []) fixBodyJob(e?.char);

@@ -155,6 +155,7 @@ test('強さ: 新しい 技も 今の はんい（同じ 人数・同じ ねら�
   }
 });
 
+// 第118回 R2（M6）: 画面には 見せない（中の しくみ・ほかの 道具の ため 文は のこす）。画面は「ソラ・ミーナと出せる」（test/trim-r118b.test.js）
 test('必要な タグの 文: 「必要なタグ：剣＋空」（タグと 職業が まざる ときは タグを「」で）・文字の 決まり', () => {
   assert.equal(dualNeedLabel('dt_oozora'), '必要なタグ');
   assert.equal(dualNeedText('dt_oozora'), '空×2');
@@ -171,8 +172,9 @@ test('必要な タグの 文: 「必要なタグ：剣＋空」（タグと 職
   // どの タグも どれかの 合体技に 出てくる
   const used = new Set(DUAL_ORDER.flatMap((id) => DUAL_TECHS[id].need.flatMap(groupTags)));
   for (const t of TAG_ORDER) assert.ok(used.has(t), `${tagName(t)} の 合体技`);
-  // メニュー・戦いの 説明の まどは 見出しも かわる
+  // 第118回 R2（M6）: メニュー・戦いの 説明の まどには タグを 出さない（出せる 人の 名前）
   const src = (f) => fs.readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8');
-  assert.match(src('ui/menu.js'), /\$\{dualNeedLabel\(id\)\}：\$\{dualNeedText\(id, false, c\)\}/);
-  assert.match(src('battle-dual.js'), /\$\{dualNeedLabel\(o\.id\)\}：\$\{dualNeedText\(o\.id, true, v\.myActor\)\}/);
+  for (const f of ['ui/menu.js', 'battle-dual.js']) assert.doesNotMatch(src(f), /dualNeedLabel|dualNeedText/, f);
+  assert.match(src('ui/menu.js'), /dualMateText\(dualMateNames\(id, team\.me, team\.mates\)\)/);
+  assert.match(src('battle-dual.js'), /dualMateText\(/);
 });

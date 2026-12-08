@@ -15,7 +15,7 @@
 import { JOBS, TIER_NAMES, jobReqText, BODY_NAMES } from '../data/jobs.js';
 import { ABILITIES } from '../data/abilities.js';
 import { HIRAMEKI } from '../data/hirameki.js';
-import { DUAL_TECHS, dualSize, dualNeedLabel, dualNeedText } from '../data/dual.js';
+import { DUAL_TECHS, dualSize } from '../data/dual.js';
 import { abilityLabel } from '../ability-label.js';
 import { jobLabel } from '../job-label.js';
 import { comboJobNames } from '../stats.js';
@@ -150,7 +150,8 @@ export function boardHirameki(world, c, ids) {
 export function dualHowText(id, who = null) {
   const t = DUAL_TECHS[id];
   if (!t) return '';
-  return `${dualSize(id)}人で一緒に出す合体技。\n${dualNeedLabel(id)}：${dualNeedText(id, false, who)}\n出せるかは、今ついている職業で決まる。戦いで自分のゲージがたまった時に「合体技」から選ぶ。`;
+  // 第118回 R2（M6）: 必要な タグ（空×2 など）は 見せない。だれと 出せるかは 呪文・技の「合体技」と 戦いの 説明に 名前で 出る
+  return `${dualSize(id)}人で一緒に出す合体技。\n出せるかは、今ついている職業で決まる。だれと出せるかは、メニューの「呪文と技」の「合体技」で見られる。戦いで自分のゲージがたまった時に「合体技」から選ぶ。`;
 }
 
 // chars: その 合体技を はじめて 使った 家族の キャラ（1回の 合体技で 1こに まとめる）

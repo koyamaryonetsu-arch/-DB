@@ -1,5 +1,5 @@
 // たたかいの はじまりと おわり（ほうしゅう・ぜんめつ）
-import { Battle, normBattleSettings } from '../battle.js';
+import { Battle, normBattleSettings, waitOn } from '../battle.js';
 import { scaleExp, difficultyOf, rewardExp, rewardGold } from '../data/difficulty.js';
 import { POWDER, powderLeft } from '../data/friend-powder.js';
 import { MONSTERS } from '../data/monsters.js';
@@ -232,7 +232,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
     allies,
     enemies,
     ...normBattleSettings(settings),
-    wait: !!settings.wait,
+    wait: waitOn(settings), // 第118回 R2（M5）: ウェイトは はじめから ON（リーダーの 設定。battle.js の waitOn）
     // 第105回: 会話は 家族が 読み終わるまで 待つ（サーバー・ひとりで 遊ぶ サイトの 世界だけ。テストの 世界は 待たない。shared/battle-talk.js）
     talkWait: !!world.talkWait,
     canFlee: opts.canFlee !== false,

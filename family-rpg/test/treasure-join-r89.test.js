@@ -79,7 +79,8 @@ function fightAt(world, bot, x, y) {
 }
 
 // 戦いで かならず 宝の地図を 拾う（地図が いっぱいの 人は あずかりに 入る）
-async function winWithMap(world, bot, x, y) {
+// 第118回 R2（M5）: ウェイトは はじめから ON。いっしょに 入った 家族（others）も オートに する（選ぶ まどが 開いた ままだと みんな 止まる）
+async function winWithMap(world, bot, x, y, others = []) {
   const rng = world.rng;
   fightAt(world, bot, x, y);
   assert.ok(bot.inBattle, '戦う');
@@ -88,7 +89,7 @@ async function winWithMap(world, bot, x, y) {
   const chance = rng.chance.bind(rng);
   rng.chance = (p) => (p > 0 && p < 0.5 ? true : chance(p));
   try {
-    for (let i = 0; i < 4000 && bot.inBattle; i++) { bot.flushQueue(); await tickN(world, 1); }
+    for (let i = 0; i < 4000 && bot.inBattle; i++) { bot.flushQueue(); for (const o of others) o.flushQueue(); await tickN(world, 1); }
   } finally {
     rng.chance = chance;
   }
@@ -354,7 +355,7 @@ test('H4: 追跡で 止まる 所（リーダーから 1.4）＋ 通信の ず�
 test('H5: 前の 戦いの 結果を 読んで いる 間に ボスが 始まっても、だいほんに 入って 一緒に 戦う', { timeout: 60000 }, async () => {
   const { world, papa, kid } = await family(35);
   kid.keepResult = true;
-  await winWithMap(world, kid, FIELD.x + 2, FIELD.y); // 地図は いっぱいで ない（あずかりは ない）
+  await winWithMap(world, kid, FIELD.x + 2, FIELD.y, [papa]); // 地図は いっぱいで ない（あずかりは ない）
   assert.ok(kid.s.reading, '結果を 読んで いる');
   place(papa, FIELD.x, FIELD.y);
   runScript(world, papa.s, storyScript([['battle', 'argos']]), { story: true });

@@ -201,7 +201,9 @@ test('職業の 名前を 出す 画面は jobLabel・jobFor を 使う（JOBS[.
   assert.match(slice(menu, '  allStatusView(', '  partyView('), /jobLabel\(g\.me\.job, g\.me\)/);
   assert.match(slice(menu, '  partyView(', '\n  }\n'), /jobLabel\(m\.job, m\)/);
   assert.match(slice(menu, '  whoView(', '\n  }\n'), /jobLabel\(m\.job, m\)/);
-  assert.match(menu, /dualNeedText\(id, false, c\)/, '合体技の 必要な 職業は 見ている 人で');
+  // 第118回 R2（M6）: 合体技は タグ・職業を 見せず、いっしょに 出せる 人の 名前（dual.js の dualMateNames）
+  assert.match(menu, /dualMateText\(dualMateNames\(id, team\.me, team\.mates\)\)/, '合体技は 出せる 人の 名前');
+  assert.doesNotMatch(menu, /dualNeedText/);
   // 神殿（転職の 一覧・説明・うわさ・かくにん）
   const temple = slice(src('client/ui/services.js'), 'function jobUI(', 'function tavernUI(');
   assert.match(temple, /jobLabel\(j, c\)/);
@@ -214,8 +216,9 @@ test('職業の 名前を 出す 画面は jobLabel・jobFor を 使う（JOBS[.
   assert.match(src('client/ui/wagon.js'), /jobLabel\(x\.job, x\)/);
   assert.match(src('client/ui/counter.js'), /jobLabel\(me\.job, me\)/);
   assert.match(src('client/ui/title.js'), /jobLabel\(c\.job, c\)/);
-  // 戦いの 合体技の 説明の まど
-  assert.match(src('client/battle-dual.js'), /dualNeedText\(o\.id, true, v\.myActor\)/);
+  // 戦いの 合体技の 説明の まど（第118回 R2: 出せる 人の 名前）
+  assert.match(src('client/battle-dual.js'), /dualMateText\(/);
+  assert.doesNotMatch(src('client/battle-dual.js'), /dualNeedText/);
   // サーバー: 転職の 返事は なる 人で
   assert.match(src('shared/world/services.js'), /const jn = \(j\) => jobLabel\(j, who\);/);
 });

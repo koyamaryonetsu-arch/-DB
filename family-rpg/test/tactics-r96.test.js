@@ -41,12 +41,13 @@ const pick = (o, n = 20) => {
 
 test('作戦の 一覧: キーと 名前は 前の まま・新しい MPせつやく・せつめいは 漢字の 決まり', () => {
   // 第111回 A班: いろいろやろうぜ（variety）を 足した（前の キーは そのまま）
-  assert.deepEqual(Object.keys(TACTICS), ['balanced', 'aggressive', 'heal', 'variety', 'savemp', 'nomp', 'manual']);
+  // 第118回 R2（K1）: じゅもんせつやく（nomp）を なくした。作戦は 6つ（前の セーブの nomp は MPせつやく。test/trim-r118b.test.js）
+  assert.deepEqual(Object.keys(TACTICS), ['balanced', 'aggressive', 'heal', 'variety', 'savemp', 'manual']);
   assert.equal(TACTICS.variety.name, 'いろいろやろうぜ');
   assert.equal(TACTICS.balanced.name, 'バッチリがんばれ');
   assert.equal(TACTICS.aggressive.name, 'ガンガンいこうぜ');
   assert.equal(TACTICS.heal.name, 'いのちだいじに');
-  assert.equal(TACTICS.nomp.name, 'じゅもんせつやく');
+  assert.equal(TACTICS.nomp, undefined);
   assert.equal(TACTICS.manual.name, 'めいれいさせろ');
   assert.equal(TACTICS.savemp.name, 'MPせつやく');
   for (const [k, x] of Object.entries(TACTICS)) {

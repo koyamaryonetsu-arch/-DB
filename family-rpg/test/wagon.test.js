@@ -355,6 +355,8 @@ test('馬車: マルチでは リーダーの 馬車（一緒に 遊ぶ 家族�
   assert.equal(kid.msgs.filter((m) => m.t === 'menuRes').pop().ok, false);
   // たたかい: リーダーだけ いれかえ できる
   for (const b of [papa, kid]) { b.s.map = 'overworld'; b.s.x = FIELD.x; b.s.y = FIELD.y; }
+  // 第118回 R2（M5）: ウェイトは はじめから ON。ここは 2人とも 番を 待つ 形で ためす ので、リーダーの ウェイトを 設定で OFF に
+  pc.battleSettings = { ...pc.battleSettings, wait: false, waitSet: true };
   const ctx = fieldBattle(world, papa, ['golem']);
   // Lv1 の 2人が 先に やられない ように（らんすうの ながれに よらず いれかえを ためせる）
   for (const e of ctx.battle.enemies) e.atk = 1;

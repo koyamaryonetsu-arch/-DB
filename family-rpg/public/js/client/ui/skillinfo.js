@@ -210,13 +210,14 @@ export function favKeyHint(touch = false, on = false) {
 
 // 第111回 A班: 戦いの 技の 一覧の「オートで 使わない」の 印・せつめいの ボタンと、ボタンの 下の ひとこと（どう おせば 切りかわるか）
 //   スマホ: ボタンを タップ / コントローラー: L2・R2 / キーボード: O キー
-export const AUTO_OFF_TAG = 'オート×';
-export const AUTO_OFF_TITLE = 'オートで使わない';
-export const AUTO_OFF_BTN = 'オート×使わない';
-export const AUTO_ON_BTN = 'オート○使う';
+// 第118回 R2（M4）: 「使わない 技」は 1つ（オートでも 自分で 選ぶ 時も 出ない）ので「オート」の 文字を とった
+export const AUTO_OFF_TAG = '使わない';
+export const AUTO_OFF_TITLE = '使わない技（オートでも、自分で選ぶ時も出ない）';
+export const AUTO_OFF_BTN = '×使わない';
+export const AUTO_ON_BTN = '○使う';
 export function autoKeyHint(touch = false, pad = false) {
-  if (pad) return 'L2・R2：オート';
-  return touch ? 'タップ：オート' : 'Oキー：オート';
+  if (pad) return 'L2・R2：切り替え';
+  return touch ? 'タップ：切り替え' : 'Oキー：切り替え';
 }
 
 // 道具の せつめい（戦いの 中）

@@ -196,7 +196,8 @@ test('ひらめき技・合体技: 見出しと 覚えかた（家族の キャ�
   assert.equal(boardHirameki(world, { id: 'x', name: 'スラ', species: 'slime' }, ['hk_iyashi_kaze']).length, 0);
   const d = boardDual(world, [pc, mc, { name: '仲間' }], 'dt_minadein');
   assert.ok(d.title.startsWith('パパとママが合体技『'), d.title);
-  assert.ok(d.detail.includes('勇者の系統'), d.detail);
+  // 第118回 R2（M6）: 必要な タグ・職業は 見せない（だれと 出せるかは 呪文・技の 合体技で 名前で 見る）
+  assert.ok(!/タグ|勇者の系統/.test(d.detail) && d.detail.includes('だれと出せるか'), d.detail);
   assert.equal(boardDual(world, [pc], 'dt_minadein'), null, 'おなじ キャラは 1回');
   for (const e of world.data.familyBoard) { textOk(e.title); textOk(e.detail); }
   for (const t of [jobHowText('warrior'), jobHowText('fruit_idol'), hiraHowText('medoro'), dualHowText('dt_minadein')]) textOk(t);
