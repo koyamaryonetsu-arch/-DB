@@ -242,7 +242,9 @@ test('タッチ: 今の まま（1回め … カーソルだけ・同じ 行を 
   m.tap(i, {});
   assert.equal(asked, 1, '2回めで 決定');
   m.onSelect = keep;
-  const css = src('public/js/client/ui/r118-css.js');
+  // 第119回 R6: r118-css.js は M1 を もどした ので ファイルごと けした（ある 時は 神殿の 段の CSS が ない こと）
+  const cssUrl = new URL('../public/js/client/ui/r118-css.js', import.meta.url);
+  const css = fs.existsSync(cssUrl) ? fs.readFileSync(cssUrl, 'utf8') : '';
   assert.doesNotMatch(css, /job-tier|job-in|job-work-h/);
   m.onCancel();
   await done;

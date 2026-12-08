@@ -273,7 +273,7 @@ function jobUI(game) {
       if (j === '__secret' && c) {
         main.innerHTML = '';
         main.append(el('h3', { text: '？？？' }), el('div', { class: 'small gold', text: TIER_NAMES.slice(2).join('・') }),
-          el('div', { class: 'detail', text: 'まだだれも知らない、秘密の職業。\n上級職をマスターすると、その先の職業のヒントがここに出てくる。\n（幻の職業の条件は、メニューの「冒険」→「幻の書」でも見られる）' }));
+          el('div', { class: 'detail', text: 'まだだれも知らない、秘密の職業。\n上級職をマスターすると、その先の職業のヒントがここに出てくる。\n（幻の職業の条件は、メニューの「幻の書」でも見られる）' }));
         // うわさ: もとの 職業を はじめた ひみつの 職業だけ（名前は ださない）
         // 第51回: 幻の職業は きわめておく 職業を 1つでも はじめた とき（data/phantom.js の phantomRumors）
         const rumors = [...SUPER_ORDER, ...LEGEND_ORDER].filter((s) => jobHint(s, c) && jobBodyOk(s, c.look) && !jobKnown(c, s)
@@ -362,7 +362,7 @@ function jobUI(game) {
         bars.append(el('span', { text: n }), el('div', { class: 'b' }, el('i', { style: { width: `${Math.min(100, v / 1.5 * 100)}%` } })), el('span', { class: v > 1 ? 'up' : v < 1 ? 'down' : '', text: `${Math.round(v * 100)}%` }));
       }
       main.append(el('div', { class: 'small gold', text: '強さのかたむき' }), bars);
-      main.append(el('div', { class: 'detail', text: `職業レベルは戦いに勝つと上がる（最大${JOB_MAX_LEVEL}。超級職からは職業の試練で${JOB_TOP_LEVEL}まで）。職業ごとに別で、転職しても今の職業のレベルは残る。ただし、1回の攻撃で終わってしまう戦いでは、修行は半分しか進まない。\n基本職を2つマスターすると上級職、上級職をマスターすると超級職になれる（超級職は、上級職をマスターするとヒントが出る）。超級職を極めた先には、伝説の職業もある（ロトの勇者・ニカ・竜魔人・総理大臣・ポケモンマスターなど、${LEGEND_ORDER.length}こ。どの超級職も、伝説か幻の職業につながっている）。\nさらにその上には、幻の職業もある（2つの職業を極めて、やりこみの条件をみたすとなれる。メニューの「冒険」→「幻の書」で見られる）。\n呪文の掛け合わせは、元の職業を合わせ持つ上級職以上で使える。\n他の職業で覚えた技も、同じ威力・同じMPで使える。\n酒場の仲間もここで転職できる。\n${jobKeyNote(game.input)}` }));
+      main.append(el('div', { class: 'detail', text: `職業レベルは戦いに勝つと上がる（最大${JOB_MAX_LEVEL}。超級職からは職業の試練で${JOB_TOP_LEVEL}まで）。職業ごとに別で、転職しても今の職業のレベルは残る。ただし、1回の攻撃で終わってしまう戦いでは、修行は半分しか進まない。\n基本職を2つマスターすると上級職、上級職をマスターすると超級職になれる（超級職は、上級職をマスターするとヒントが出る）。超級職を極めた先には、伝説の職業もある（ロトの勇者・ニカ・竜魔人・総理大臣・ポケモンマスターなど、${LEGEND_ORDER.length}こ。どの超級職も、伝説か幻の職業につながっている）。\nさらにその上には、幻の職業もある（2つの職業を極めて、やりこみの条件をみたすとなれる。メニューの「幻の書」で見られる）。\n呪文の掛け合わせは、元の職業を合わせ持つ上級職以上で使える。\n他の職業で覚えた技も、同じ威力・同じMPで使える。\n酒場の仲間もここで転職できる。\n${jobKeyNote(game.input)}` }));
       // 下に つづく ときの しるし
       const more = el('div', { class: 'scroll-more', text: '▼ 下に続く' });
       main.append(more);

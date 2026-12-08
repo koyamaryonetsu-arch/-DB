@@ -123,7 +123,7 @@ export function phantomAfterBattle(world, c) {
     const name = phantomName(id, c);
     if (phantomSeen(c, id) && !hasBit(f.rv, id)) {
       f.rv = orBits(f.rv, bit(id));
-      notes.push(`☆ ${c.name}は、幻の職業「${name}」の条件を見つけた！（メニューの「冒険」→「幻の書」で見られる）`);
+      notes.push(`☆ ${c.name}は、幻の職業「${name}」の条件を見つけた！（メニューの「幻の書」で見られる）`);
       post(world, { kind: 'phantom_reveal', by: c.name, charId: c.id, job: id, text: `${c.name}が、幻の職業「${name}」の条件を見つけた！`, detail: phantomCondText(id, c) });
     }
     // なれるように なった（職業の データが ある ときだけ。転職できるので）

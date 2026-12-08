@@ -261,9 +261,8 @@ test('数え方: 数と 棒・キャラを かえない', () => {
 const src = (p) => fs.readFileSync(new URL(`../public/js/${p}`, import.meta.url), 'utf8');
 test('メニュー: 入口は 1つ（MAIN・見本・選ぶ）。画面は ui/shiori.js・CSS は r78-shiori-css.js', () => {
   const menu = src('client/ui/menu.js');
-  // 第118回 M1: 入口は メニューの「冒険」の 中（MENU_GROUPS）。見本は 一覧の 下（previewNode）
-  assert.match(menu, /\{ label: '冒険のしおり', value: 'shiori', note: /);
-  assert.match(menu, /case 'shiori': box\.append\(shioriPreview\(this\)\)/);
+  assert.match(menu, /\{ label: '冒険のしおり', value: 'shiori' \}/);
+  assert.match(menu, /case 'shiori': this\.main\.append\(shioriPreview\(this\)\)/);
   assert.match(menu, /return openShiori\(this\)\.then/);
   assert.equal((menu.match(/shiori/gi) || []).length <= 10, true, 'menu.js を さわる 所は 小さく');
   const ui = src('client/ui/shiori.js');
