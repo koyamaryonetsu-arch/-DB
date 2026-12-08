@@ -11,7 +11,7 @@
 //      金の 地図は 上の 段が 出やすい
 //   3. jobs（パーティーの 今の 職業など）が あれば、半分は その 職業の 武器を 先に（テーマに 合う 時だけ）
 //   4. owned（もう 持って いる 武器。Set・配列・(id) => boolean）が あれば、まだ 持って いない 物を 先に
-import { ITEMS_R117_JOB5, JOB5_THEMES, JOB5_BY_JOB } from './data/items-r117-job5.js?v=716af353c93b';
+import { ITEMS_R117_JOB5, JOB5_THEMES, JOB5_BY_JOB } from './data/items-r117-job5.js?v=b640d92fe16f';
 
 export { JOB5_THEMES, JOB5_BY_JOB };
 // その 段の 武器が 出はじめる 地図の Lv（0 基本職・1 上級職・2 超級職・3 伝説・4 幻）

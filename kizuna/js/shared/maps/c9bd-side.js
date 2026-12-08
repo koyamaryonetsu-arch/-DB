@@ -10,10 +10,10 @@
 //    大地の下の 3か所で ざいりょう（大きなキノコのかさ・水しょうのかけら・光るこけのたね）を 集める → みんなで 作って 大王に わたす
 // 2. まいごの、もぐら兵 … 大王の さわぎの 時、にげて まいごに なった 小さな もぐら兵。暗くて 動けない →
 //    帰り道の こけ石を、もぐら兵に 近い 方から じゅんばんに ともす（明かりが つながると 歩ける）→ 隊長の もとへ
-import { npc } from './npc.js?v=716af353c93b';
-import { openSpot } from './labyrinth.js?v=716af353c93b';
-import { C9B, C9B_MAP } from './c9b-flags.js?v=716af353c93b';
-import { attachWorkQuests9 } from './work-quests9.js?v=716af353c93b';
+import { npc } from './npc.js?v=b640d92fe16f';
+import { openSpot } from './labyrinth.js?v=b640d92fe16f';
+import { C9B, C9B_MAP } from './c9b-flags.js?v=b640d92fe16f';
+import { attachWorkQuests9 } from './work-quests9.js?v=b640d92fe16f';
 
 // ───────────── フラグ（セーブに のこるので かえない。引っこしコードの ため 短く）─────────────
 export const C9BD_OPEN = C9B.act2;

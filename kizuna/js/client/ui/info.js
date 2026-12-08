@@ -1,24 +1,24 @@
 // せつめい文を つくる
-import { ITEMS, SLOT_NAMES, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=716af353c93b';
-import { abilityTypeText } from '../../shared/data/abilities.js?v=716af353c93b';
-import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=716af353c93b';
-import { JOBS, ALL_JOBS } from '../../shared/data/jobs.js?v=716af353c93b';
-import { jobLabel } from '../../shared/job-label.js?v=716af353c93b';
-import { MONSTERS } from '../../shared/data/monsters.js?v=716af353c93b';
-import { MONSTER_FRIENDS } from '../../shared/data/companions.js?v=716af353c93b';
-import { computeStats, canEquip, canEquipChar, canEquipMonster, monsterGear, mpCost, comboJobNames, comboAllowed, jobPower } from '../../shared/stats.js?v=716af353c93b';
-import { attackReach } from '../../shared/battle.js?v=716af353c93b';
-import { maxPlus } from '../../shared/data/forge.js?v=716af353c93b';
-import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=716af353c93b';
-import { perkText } from '../../shared/data/items-r31.js?v=716af353c93b';
-import { BUFF_MARKS } from '../../shared/buff-acts.js?v=716af353c93b';
-import { starsOf, isShopItem, rareWhereText, traitText } from '../../shared/data/rare-loot.js?v=716af353c93b';
+import { ITEMS, SLOT_NAMES, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=b640d92fe16f';
+import { abilityTypeText } from '../../shared/data/abilities.js?v=b640d92fe16f';
+import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=b640d92fe16f';
+import { JOBS, ALL_JOBS } from '../../shared/data/jobs.js?v=b640d92fe16f';
+import { jobLabel } from '../../shared/job-label.js?v=b640d92fe16f';
+import { MONSTERS } from '../../shared/data/monsters.js?v=b640d92fe16f';
+import { MONSTER_FRIENDS } from '../../shared/data/companions.js?v=b640d92fe16f';
+import { computeStats, canEquip, canEquipChar, canEquipMonster, monsterGear, mpCost, comboJobNames, comboAllowed, jobPower } from '../../shared/stats.js?v=b640d92fe16f';
+import { attackReach } from '../../shared/battle.js?v=b640d92fe16f';
+import { maxPlus } from '../../shared/data/forge.js?v=b640d92fe16f';
+import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=b640d92fe16f';
+import { perkText } from '../../shared/data/items-r31.js?v=b640d92fe16f';
+import { BUFF_MARKS } from '../../shared/buff-acts.js?v=b640d92fe16f';
+import { starsOf, isShopItem, rareWhereText, traitText } from '../../shared/data/rare-loot.js?v=b640d92fe16f';
 // 第76回: もとの 強さ（きたえる 前の 装備。shared/gear-base.js）
-import { GEAR_STAT_LABELS, gearOwn, gearBaseId } from '../../shared/gear-base.js?v=716af353c93b';
+import { GEAR_STAT_LABELS, gearOwn, gearBaseId } from '../../shared/gear-base.js?v=b640d92fe16f';
 // 第88回: 作品の 品の せつめい（作品の力・使う・そろい・玉・とどく 広さ。shared/gear-r88-view.js）
-import { r88DetailLines, r88ReachText, r88Parts } from '../../shared/gear-r88-view.js?v=716af353c93b';
+import { r88DetailLines, r88ReachText, r88Parts } from '../../shared/gear-r88-view.js?v=b640d92fe16f';
 // 第96回: れん金の 効果（装備の 紹介の「効果」）
-import { fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=716af353c93b';
+import { fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=b640d92fe16f';
 
 const TARGET_NAMES = { enemy: '敵1体', group: '敵1グループ', enemies: '敵全体', ally: '味方1人', allies: '味方全員', self: '自分', deadAlly: '死んだ味方', deadAllies: '死んだ味方全員' };
 // 技の リストに つける みじかい しるし（1体・1人・自分は つけない）。a: 技（または 相手の しゅるい）

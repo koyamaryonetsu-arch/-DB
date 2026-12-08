@@ -5,18 +5,18 @@
 //     （基本職は はじめから ぜんぶ なれる ので、今の 職業が 基本職の 時だけ ひらく）
 //   ・段の 中は「今 なれる 職業」が 上・🔒（まだ なれない）が 下。作品の 職業の まとまり（犬夜叉・YAIBA など）は 小さな 見出しで 分ける
 // ここは 画面を 作らない（テストで 中みを たしかめる）。jobUnlocked・jobKnown は shared/stats.js
-import { JOBS, JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER, PHANTOM_LIVE, TIER_NAMES, jobBodyOk } from './data/jobs.js?v=716af353c93b';
-import { KIZUNA_IDS } from './data/kizuna.js?v=716af353c93b';
-import { workName } from './data/works.js?v=716af353c93b';
-import { BASE_R82A_ORDER, ADV_R82A_ORDER, SUPER_R82A_ORDER, LEGEND_R82A_ORDER } from './data/jobs-r82a.js?v=716af353c93b';
-import { R82B_ORDERS } from './data/jobs-r82b.js?v=716af353c93b';
-import { R83A_ORDERS } from './data/jobs-r83a.js?v=716af353c93b';
-import { R83B_ORDERS } from './data/jobs-r83b.js?v=716af353c93b';
-import { R84A_ORDERS } from './data/jobs-r84a.js?v=716af353c93b';
-import { R84B_ORDERS } from './data/jobs-r84b.js?v=716af353c93b';
-import { R85A_ORDERS } from './data/jobs-r85a.js?v=716af353c93b';
-import { R85B_ORDERS } from './data/jobs-r85b.js?v=716af353c93b';
-import { jobUnlocked, jobKnown } from './stats.js?v=716af353c93b';
+import { JOBS, JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER, PHANTOM_LIVE, TIER_NAMES, jobBodyOk } from './data/jobs.js?v=b640d92fe16f';
+import { KIZUNA_IDS } from './data/kizuna.js?v=b640d92fe16f';
+import { workName } from './data/works.js?v=b640d92fe16f';
+import { BASE_R82A_ORDER, ADV_R82A_ORDER, SUPER_R82A_ORDER, LEGEND_R82A_ORDER } from './data/jobs-r82a.js?v=b640d92fe16f';
+import { R82B_ORDERS } from './data/jobs-r82b.js?v=b640d92fe16f';
+import { R83A_ORDERS } from './data/jobs-r83a.js?v=b640d92fe16f';
+import { R83B_ORDERS } from './data/jobs-r83b.js?v=b640d92fe16f';
+import { R84A_ORDERS } from './data/jobs-r84a.js?v=b640d92fe16f';
+import { R84B_ORDERS } from './data/jobs-r84b.js?v=b640d92fe16f';
+import { R85A_ORDERS } from './data/jobs-r85a.js?v=b640d92fe16f';
+import { R85B_ORDERS } from './data/jobs-r85b.js?v=b640d92fe16f';
+import { jobUnlocked, jobKnown } from './stats.js?v=b640d92fe16f';
 
 // 段（key … 見出しの しるし・はじめから ひらく かの きおく）
 const KIZUNA_SET = new Set(KIZUNA_IDS);

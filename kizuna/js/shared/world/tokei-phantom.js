@@ -4,13 +4,13 @@
 //   キャラの きろく: c.tokiPhantom = { day: 'YYYY-MM-DD'（さいごに ごほうびを もらった 日）, wins: 勝った 数 }
 // ・その キャラが はじめて 勝った 時は 家族の けいじ板へ（world.boardPost。kind 'toki_phantom'。勝ち方は「見る」で）
 // ・A の 台本は ['battle', 'toki_phantom'] でも、['call', tokiPhantomRun]（今日の 相手と ごほうびの ようすを 言ってから えらぶ）でも よい
-import { ITEMS } from '../data/items.js?v=716af353c93b';
-import { MONSTERS } from '../data/monsters.js?v=716af353c93b';
-import { addItem } from '../stats.js?v=716af353c93b';
-import { dayKeyOf, tokiPhantomBase } from '../data/encounters-tokei6.js?v=716af353c93b';
-import { tokiPhantomId } from '../data/monsters-tokei6.js?v=716af353c93b';
-import { TOKI_PHANTOM_REWARD } from '../data/items-tokei6.js?v=716af353c93b';
-import { familyChar, BOARD_KINDS } from './family-board.js?v=716af353c93b';
+import { ITEMS } from '../data/items.js?v=b640d92fe16f';
+import { MONSTERS } from '../data/monsters.js?v=b640d92fe16f';
+import { addItem } from '../stats.js?v=b640d92fe16f';
+import { dayKeyOf, tokiPhantomBase } from '../data/encounters-tokei6.js?v=b640d92fe16f';
+import { tokiPhantomId } from '../data/monsters-tokei6.js?v=b640d92fe16f';
+import { TOKI_PHANTOM_REWARD } from '../data/items-tokei6.js?v=b640d92fe16f';
+import { familyChar, BOARD_KINDS } from './family-board.js?v=b640d92fe16f';
 
 export const TOKI_PHANTOM_ENC = 'toki_phantom';
 // けいじ板の 小さな 札（family-board.js の boardRows が BOARD_KINDS を 見る。A の 行と かさならない ように ここで 足す）

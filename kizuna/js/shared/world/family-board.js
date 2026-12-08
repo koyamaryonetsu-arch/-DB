@@ -12,13 +12,13 @@
 // ・おなじ（キャラ・しゅるい・職業か 技）は 1回だけ。多く なったら 古い 物から けす（BOARD_MAX）
 // ・のった 時は 遊んでいる 人みんなに とどける（{ t: 'fboardNew', entry }。client/ui/family-board.js）
 // ・まだ 見ていない 印: キャラごとの c.boardSeen（さいごに 見た 時こく）
-import { JOBS, TIER_NAMES, jobReqText, BODY_NAMES } from '../data/jobs.js?v=716af353c93b';
-import { ABILITIES } from '../data/abilities.js?v=716af353c93b';
-import { HIRAMEKI } from '../data/hirameki.js?v=716af353c93b';
-import { DUAL_TECHS, dualSize } from '../data/dual.js?v=716af353c93b';
-import { abilityLabel } from '../ability-label.js?v=716af353c93b';
-import { jobLabel } from '../job-label.js?v=716af353c93b';
-import { comboJobNames } from '../stats.js?v=716af353c93b';
+import { JOBS, TIER_NAMES, jobReqText, BODY_NAMES } from '../data/jobs.js?v=b640d92fe16f';
+import { ABILITIES } from '../data/abilities.js?v=b640d92fe16f';
+import { HIRAMEKI } from '../data/hirameki.js?v=b640d92fe16f';
+import { DUAL_TECHS, dualSize } from '../data/dual.js?v=b640d92fe16f';
+import { abilityLabel } from '../ability-label.js?v=b640d92fe16f';
+import { jobLabel } from '../job-label.js?v=b640d92fe16f';
+import { comboJobNames } from '../stats.js?v=b640d92fe16f';
 
 export const BOARD_MAX = 200;
 // 一覧で 1回に おくる 数（多すぎると スマホが おもい）

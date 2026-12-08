@@ -1,14 +1,14 @@
 // 第117回 T班: 魔物の 卵（せかいの しくみ）: 宝箱で もらう・歩いて あたためる・かえる・メニューで あずける
 // データ・きまりは data/eggs.js。画面は client/ui/eggs.js（メニューの「道具」の「魔物の卵」）
-import { MONSTERS } from '../data/monsters.js?v=716af353c93b';
-import { computeStats } from '../stats.js?v=716af353c93b';
+import { MONSTERS } from '../data/monsters.js?v=b640d92fe16f';
+import { computeStats } from '../stats.js?v=b640d92fe16f';
 import {
   EGG_WARM_MAX, EGG_BOX_MAX, makeEgg, eggName, eggRarLabel, eggStage, rollHatch, repairEggs,
-} from '../data/eggs.js?v=716af353c93b';
-import { VARIANT_KINDS, colorMon } from '../data/variants.js?v=716af353c93b';
-import { companionOf, ensureStorage } from './party.js?v=716af353c93b';
-import { grantPrizeMonster } from './prizes-r50.js?v=716af353c93b';
-import { runSteps } from './scripts.js?v=716af353c93b';
+} from '../data/eggs.js?v=b640d92fe16f';
+import { VARIANT_KINDS, colorMon } from '../data/variants.js?v=b640d92fe16f';
+import { companionOf, ensureStorage } from './party.js?v=b640d92fe16f';
+import { grantPrizeMonster } from './prizes-r50.js?v=b640d92fe16f';
+import { runSteps } from './scripts.js?v=b640d92fe16f';
 
 const warmOf = (c) => (Array.isArray(c.eggs) ? c.eggs : (c.eggs = []));
 const boxOf = (c) => (Array.isArray(c.eggBox) ? c.eggBox : (c.eggBox = []));

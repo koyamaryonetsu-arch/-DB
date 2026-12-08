@@ -18,12 +18,12 @@
 //   LINE の 1通（LINE_MAX）を こえる ときは 2通、3通…に 分ける（splitCode）:
 //     KIZUNA-5-P1/2-<まとめの しるし 8もじ>-<きれはしの 文字数 36進>-<きれはし>  … どの じゅんで はりつけても、そろえば 読める
 // KIZUNA-1〜4 も ずっと 読める
-import { repairChar, upgradeSave, SAVE_VERSION } from './save.js?v=716af353c93b';
-import { dropGoneFamily } from '../data/wagon.js?v=716af353c93b';
-import { packFeats, unpackFeats } from './phantom.js?v=716af353c93b';
-import { MAPS } from '../maps/index.js?v=716af353c93b';
-import { cmPack, cmUnpack, toB64u, fromB64u, crc32, packExplored, unpackExplored } from './transfer-pack.js?v=716af353c93b';
-import { PRIME_5 } from './transfer-prime.js?v=716af353c93b';
+import { repairChar, upgradeSave, SAVE_VERSION } from './save.js?v=b640d92fe16f';
+import { dropGoneFamily } from '../data/wagon.js?v=b640d92fe16f';
+import { packFeats, unpackFeats } from './phantom.js?v=b640d92fe16f';
+import { MAPS } from '../maps/index.js?v=b640d92fe16f';
+import { cmPack, cmUnpack, toB64u, fromB64u, crc32, packExplored, unpackExplored } from './transfer-pack.js?v=b640d92fe16f';
+import { PRIME_5 } from './transfer-prime.js?v=b640d92fe16f';
 
 const PREFIX = 'KIZUNA-2-';
 const PREFIX_V1 = 'KIZUNA-1-';

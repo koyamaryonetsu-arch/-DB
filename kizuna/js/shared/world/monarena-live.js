@@ -13,14 +13,14 @@
 //   b の 画面には 敵と みかたを 入れかえた ようす（snapFor・evsFor）を 送る → b の 魔物が 下（みかた）に 出て コマンドを 選べる
 //   通信が とぎれた 人の 魔物は オートで 戦う。LIVE_AWAY_MS たっても もどらない・ぬけた 時は のこった 人の 勝ち（記録には のこさない）
 //   おわり: 勝ち負けを 2人の c.monArena.live[相手の id] に のこす（はじめて 勝った 時だけ 小さなメダル 1まい）。経験値・お金は なし
-import { MonArenaBattle, monFighterChar, monAllyInit, MON_EVEN_LV } from '../battle-monarena.js?v=716af353c93b';
-import { normBattleSettings, pub, waitOn } from '../battle.js?v=716af353c93b';
-import { TACTICS, isTactic } from '../ai.js?v=716af353c93b';
-import { MONSTERS } from '../data/monsters.js?v=716af353c93b';
-import { MONARENA_OPEN_FLAG, setMonArena, monArenaRecord, noteLiveResult, monLiveMedalId } from '../data/monarena.js?v=716af353c93b';
-import { monEntries, pickTeam } from './monarena.js?v=716af353c93b';
-import { battleTactics } from './tactics.js?v=716af353c93b';
-import { RESULT_MAX_MS } from './battles.js?v=716af353c93b';
+import { MonArenaBattle, monFighterChar, monAllyInit, MON_EVEN_LV } from '../battle-monarena.js?v=b640d92fe16f';
+import { normBattleSettings, pub } from '../battle.js?v=b640d92fe16f';
+import { TACTICS, isTactic } from '../ai.js?v=b640d92fe16f';
+import { MONSTERS } from '../data/monsters.js?v=b640d92fe16f';
+import { MONARENA_OPEN_FLAG, setMonArena, monArenaRecord, noteLiveResult, monLiveMedalId } from '../data/monarena.js?v=b640d92fe16f';
+import { monEntries, pickTeam } from './monarena.js?v=b640d92fe16f';
+import { battleTactics } from './tactics.js?v=b640d92fe16f';
+import { RESULT_MAX_MS } from './battles.js?v=b640d92fe16f';
 
 export const LIVE_MAP = 'monarena';
 export const LIVE_ASK_MS = 30000;
@@ -239,6 +239,8 @@ class MonLiveBattle extends MonArenaBattle {
   humans() {
     return this.combatants.filter((c) => !c.fled && c.controller && !c.auto);
   }
+  // 第118回 R4（家族の 答え「家族では 止めない」）: 2人の 人が 戦う ので、家族の 戦いと 同じく ウェイトで 止めない（shared/battle.js の family）
+  family() { return true; }
 }
 
 const FLIP = { ally: 'enemy', enemy: 'ally' };
@@ -327,10 +329,11 @@ function makeLive(world, m, sa, sb) {
     allies: fa.map((f) => monAllyInit(f.ch, { controller: sa.id, auto: !!setA.auto, owner: sa.charId })),
     foes: fb.map((f) => ({ char: f.ch, controller: f.ch.tactics === 'manual' ? sb.id : null, auto: !!setB.auto, owner: sb.charId })),
     enemies: [],
-    // 速さは おそい ほうに・ウェイトは どちらかが ウェイトなら（小さい 子に あわせる）
+    // 速さは おそい ほうに
     speed: Math.min(na.speed, nb.speed),
     textSpeed: Math.min(na.textSpeed, nb.textSpeed),
-    wait: waitOn(setA) || waitOn(setB), // 第118回 R2（M5）: はじめから ON
+    // 第118回 R4（家族の 答え）: 2人で 戦う ので ウェイトの 設定に かかわらず 止めない（MonLiveBattle の family）
+    wait: false,
     canFlee: false,
     bg: 'arena',
     bgm: 'boss',
