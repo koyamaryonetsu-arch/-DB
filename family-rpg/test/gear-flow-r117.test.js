@@ -12,7 +12,7 @@ import { KEEP, COLLECT_ITEMS, GEAR_TYPES, keepWhy, swapOf, swapMedalId, MAT_BY_R
 import { fieldChestLootTable, FIELD_CHEST_ZONES } from '../public/js/shared/data/fieldchests.js';
 import { itemSources } from '../public/js/shared/item-sources.js';
 import { rareWhereText } from '../public/js/shared/data/rare-loot.js';
-import { FX_BY_MAT, FX_SLOT_PLUS, FX_V_BY_STAR, fxSlotsOpen, fxSlotCount, fxOfMat, fxMatsFor, fxSlotBlock, fxSlotV, addFxMaterials, setFxSlot } from '../public/js/shared/data/forge-fx.js';
+import { FX_BY_MAT, FX_SLOT_PLUS, FX_V_BY_STAR, fxSlotsOpen, fxSlotCount, fxOfMat, fxMatsFor, fxSlotBlock, fxSlotV, fxSlotCost, addFxMaterials, setFxSlot } from '../public/js/shared/data/forge-fx.js';
 import { GEAR_FX, fxStars, gearFxTotals } from '../public/js/shared/data/gear-fx.js';
 import { RECIPES as ALCH_RECIPES } from '../public/js/shared/data/alchemy.js';
 import { moveOf, CUT, CUT_WHY, SHOP_ITEMS, SHOP_ADD } from '../public/js/shared/data/alchemy-move.js';
@@ -169,6 +169,17 @@ test('わく: 素材で 効果が 決まる（ランダム なし）。武器と
   // 強さは ★で 決まる
   assert.equal(fxSlotV(SW), FX_V_BY_STAR[fxStars(SW)]);
   assert.ok(FX_V_BY_STAR[5] > FX_V_BY_STAR[2]);
+  // 宝の地図 2.0 の テーマの 素材 10しゅ（1こ で 入れられ、値が +2）
+  const tm = Object.keys(ITEMS).filter((id) => ITEMS[id].tmMat);
+  assert.equal(tm.length, 10);
+  for (const id of tm) {
+    assert.ok(FX_BY_MAT[id]?.weapon && FX_BY_MAT[id]?.armor, id);
+    assert.equal(fxSlotV(SW, id), fxSlotV(SW) + 2, id);
+    assert.deepEqual(fxSlotCost(SW, id).mats[0], [id, 1]);
+    assert.match(ITEMS[id].desc, /わくに入れられる/);
+  }
+  assert.equal(fxOfMat('tm_mat_fire', SW), 'el_fire');
+  assert.equal(fxOfMat('tm_mat_machine', AR), 'counter');
   // あとから 素材を 足せる（T班の テーマの 素材 など）
   addFxMaterials({ __test_mat: { weapon: 'el_bolt', armor: 'nope' } });
   assert.deepEqual(FX_BY_MAT.__test_mat, { weapon: 'el_bolt' });

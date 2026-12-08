@@ -115,7 +115,7 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
       pay(c, cost);
       const base = baseOf(id);
       const k = fxOfMat(mat, id);
-      const fx = { k, v: fxSlotV(id) };
+      const fx = { k, v: fxSlotV(id, mat) };
       if (!who.gearFx || typeof who.gearFx !== 'object' || Array.isArray(who.gearFx)) who.gearFx = {};
       const old = Array.isArray(who.gearFx[base]) ? who.gearFx[base][i] : null;
       who.gearFx[base] = setFxSlot(who.gearFx[base], i, fx);

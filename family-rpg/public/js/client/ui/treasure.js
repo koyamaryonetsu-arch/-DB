@@ -3,43 +3,33 @@ import { el, ListMenu, confirmBox, esc, toast } from './dom.js';
 import { MAPS, tileAt } from '../../shared/maps/index.js';
 import { T } from '../../shared/tiles.js';
 import { hash2 } from '../../shared/rng.js';
-import { caveInfo, tmTitle, foundFlag, TM_THEMES, TM_MAX } from '../../shared/data/treasure.js';
+import { caveInfo, tmTitle, foundFlag, TM_THEMES, tmThemeLabel } from '../../shared/data/treasure.js';
 import { treasureHintLines, fromHereLine, tmPlaceShort } from '../../shared/data/treasure-hint.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
 import { makeCanvas, ctxOf } from '../render/pixel.js';
 
-// 第75回: .tmfull-view … 地図が いっぱいの ときに どれを 捨てるか えらぶ まど（askTreasureFull）
+// 第117回 T班: 金の 地図（金色）・謎の 地図（「？」）・テーマの しるし（地図の 一覧）
+//   （第75回・第89回の 地図が いっぱいの ときに どれを 捨てるか えらぶ まど〈askTreasureFull〉は なくした。持てる 地図は 99まい）
 const CSS = `
 .tmap-view { width: min(92vw, 440px); z-index: 5; background: var(--win-solid); align-items: center; gap: 0.35em; }
 .tmap-view .tm-title { align-self: stretch; }
+.tmap-view .tm-title.tm-goldmap { color: #ffe27a; text-shadow: 0 0 6px rgba(255, 210, 80, 0.8); }
 .tmap-view canvas.tm-pic { width: min(80vw, 380px); max-height: 44vh; object-fit: contain; image-rendering: pixelated; border-radius: 6px; box-shadow: 0 0 0 2px #5a3e22, 0 4px 14px rgba(0,0,0,0.5); }
+.tmap-view canvas.tm-pic.tm-goldmap { box-shadow: 0 0 0 2px #e8b830, 0 0 14px rgba(255, 210, 80, 0.75); }
 .tmap-view .tm-info { align-self: stretch; white-space: pre-wrap; line-height: 1.55; }
 .tmap-view .tm-hint { align-self: stretch; color: #ffd66b; }
 .tmap-view .menu { align-self: stretch; }
 .menu .tag.tm-new { color: #ffd66b; }
 .menu .tag.tm-found { color: #8fd0ff; }
 .menu .tag.tm-clear { color: var(--muted); }
+.menu .tag.tm-th { color: #e8e4ff; border-color: rgba(232, 228, 255, 0.45); }
+.menu .tag.tm-myst { color: #d8a8ff; border-color: rgba(216, 168, 255, 0.6); }
+.menu .tag.tm-gold { color: #2a1c00; background: linear-gradient(180deg, #ffe98a, #e8b830); border-color: #ffe27a; }
+.tm-goldname { color: #ffe27a; text-shadow: 0 0 5px rgba(255, 210, 80, 0.6); }
 @media (orientation: landscape) and (max-height: 520px) {
   .tmap-view { width: min(94vw, 720px); display: grid; grid-template-columns: auto 1fr; align-items: start; }
   .tmap-view .tm-title { grid-column: 1 / 3; }
   .tmap-view canvas.tm-pic { grid-row: 2 / 5; width: min(46vw, 340px); max-height: 60vh; }
-}
-.menu .tag.tm-pend { color: #ff9b6b; }
-.tmfull-view { width: min(94vw, 520px); z-index: 5; background: var(--win-solid); gap: 0.4em; }
-.tmfull-view .tmf-new { border: 2px solid #ffd66b; border-radius: 8px; padding: 0.35em 0.6em; background: rgba(255, 214, 107, 0.08); }
-.tmfull-view .tmf-new .tmf-name { color: #ffd66b; }
-.tmfull-view .tmf-ask { white-space: pre-wrap; }
-.tmfull-view .tmf-list { overflow-y: auto; flex: 1 1 auto; min-height: 6em; }
-.tmfull-view .tmf-list > li { flex-shrink: 0; }
-.tmfull-view .tmf-list .item { padding-top: 0.25em; padding-bottom: 0.25em; }
-.tmfull-view .tmf-list .item.dis .tmf-sub { color: #6d6c88; }
-.tmfull-view .tmf-sub { display: block; font-size: var(--fs-small); color: var(--muted); line-height: 1.35; margin-top: 0.1em; }
-.tmfull-view .menu .item.sel .tmf-sub { color: #d8d4f0; }
-.tmfull-view .menu .item.tmf-act { color: #ffd66b; }
-@media (orientation: landscape) and (max-height: 520px) {
-  .tmfull-view { width: min(96vw, 820px); display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; column-gap: 0.8em; }
-  .tmfull-view .tmf-head { grid-column: 1; }
-  .tmfull-view .tmf-list { grid-column: 2; grid-row: 1 / 5; max-height: calc(100dvh - 56px - var(--safe-b) - var(--safe-t)); }
 }
 `;
 let cssDone = false;
@@ -51,18 +41,24 @@ function ensureCss() {
 
 const STATE = (tm) => (tm.cleared ? ['tm-clear', 'クリア'] : tm.found ? ['tm-found', '発見'] : ['tm-new', '未発見']);
 
-// 道具の 一覧に ならべる 行（第75回: 地図が いっぱいで あずかっている 新しい 地図は いちばん 上。えらぶと どれを 捨てるか 決める）
+// 道具の 一覧に ならべる 行
+// 第117回: テーマの しるし（炎・氷 …。謎の 地図は 入るまで「？」）・金の 地図は 金色
 export function treasureRows(c) {
+  ensureCss(); // 第117回: 一覧の 金色・テーマの しるし
   const list = Array.isArray(c?.treasureMaps) ? c.treasureMaps : [];
-  const pend = (Array.isArray(c?.tmPending) ? c.tmPending : []).map((tm) => {
-    const name = tmTitle(tm);
-    return { html: `${esc(name)}<span class="tag tm-pend">いっぱい</span>`, label: name, value: `tm:pend:${tm.id}`, tmap: `pend:${tm.id}` };
-  });
-  return [...pend, ...list.map((tm) => {
+  return list.map((tm) => {
     const [cls, label] = STATE(tm);
     const name = tmTitle(tm);
-    return { html: `${esc(name)}<span class="tag ${cls}">${label}</span>`, label: name, value: `tm:${tm.id}`, tmap: tm.id };
-  })];
+    const cave = caveInfo(tm.seed, tm.lv);
+    const th = tmThemeLabel(tm);
+    const tags = [
+      cave.gold ? '<span class="tag tm-gold">金</span>' : '',
+      cave.mystery ? `<span class="tag tm-myst">謎${tm.known ? `・${esc(th)}` : ''}</span>` : `<span class="tag tm-th">${esc(th)}</span>`,
+      `<span class="tag ${cls}">${label}</span>`,
+    ].join('');
+    const nameHtml = cave.gold ? `<span class="tm-goldname">${esc(name)}</span>` : esc(name);
+    return { html: `${nameHtml}${tags}`, label: name, value: `tm:${tm.id}`, tmap: tm.id };
+  });
 }
 
 const findMap = (game, id) => (game.me?.treasureMaps || []).find((t) => t.id === id);
@@ -79,20 +75,29 @@ function nearHint(game, tm) {
   return fromHereLine(tm, f.mapId, f.me.x, f.me.y);
 }
 
+// 第117回: どんな 洞窟か（テーマ・形・階の 数。謎の 地図は 入るまで ひみつ・金の 地図の しるし）
+export function caveKindText(tm) {
+  const cave = caveInfo(tm.seed, tm.lv);
+  const th = TM_THEMES[cave.theme];
+  const gold = cave.gold ? '金色に光る地図。洞窟は深く、主は強いが、宝は一番よい。\n' : '';
+  if (cave.mystery && !tm.known) return `${gold}何の洞窟かは、入ってみるまで分からない。`;
+  const floors = th.up ? `${cave.floors}階まで` : `地下${cave.floors}階まで`;
+  return `${gold}${th.label}の${th.place}（${floors}）。${th.label}の魔物が出る。`;
+}
+
 function stateText(tm) {
   const cave = caveInfo(tm.seed, tm.lv);
-  if (tm.cleared) return `${cave.caveName}の主を倒した。\n（また入ることもできる）`;
-  if (tm.found) return `${cave.caveName}の入り口を見つけた。\n（地下${cave.floors}階まである。一番奥に主がいる）`;
+  const name = cave.mystery && !tm.known ? '謎の洞窟' : cave.caveName;
+  if (tm.cleared) return `${name}の主を倒した。\n（また入ることもできる）`;
+  if (tm.found) return `${name}の入り口を見つけた。\n（一番奥に主がいる）`;
   return 'まだ宝の場所を見つけていない。\n宝の場所は、地面が赤く光っている。';
 }
 
 export function treasureDetail(game, id) {
-  const pend = pendOf(game, id);
-  if (pend) return `地図がいっぱいで、まだ持てない新しい地図。\n${tmInfoLine(pend)}\n選ぶと、どの地図を捨てるか決められる。`;
   const tm = findMap(game, id);
   if (!tm) return '';
   const hint = nearHint(game, tm);
-  return `${whereText(tm)}\n${stateText(tm)}${hint ? `\n${hint}` : ''}`;
+  return `${caveKindText(tm)}\n${whereText(tm)}\n${stateText(tm)}${hint ? `\n${hint}` : ''}`;
 }
 
 // ───────────── 地図の 絵（地形だけ。宝の 場所の しるしは 見つけるまで かかない）─────────────
@@ -120,6 +125,8 @@ function tileLook(t) {
 
 export function drawTreasurePicture(canvas, tm) {
   const m = MAPS[tm.map];
+  // 第117回: 金の 地図は 金色の 紙
+  const goldPaper = caveInfo(tm.seed, tm.lv).gold;
   const VW = 24, VH = 17, P = 6;
   canvas.width = VW * P;
   canvas.height = VH * P;
@@ -203,6 +210,12 @@ export function drawTreasurePicture(canvas, tm) {
   g.addColorStop(1, 'rgba(110, 70, 25, 0.55)');
   x.fillStyle = g;
   x.fillRect(0, 0, canvas.width, canvas.height);
+  if (goldPaper) {
+    x.globalCompositeOperation = 'overlay';
+    x.fillStyle = 'rgba(255, 200, 40, 0.55)';
+    x.fillRect(0, 0, canvas.width, canvas.height);
+    x.globalCompositeOperation = 'source-over';
+  }
   x.fillStyle = 'rgba(70, 40, 15, 0.8)';
   for (let i = 0; i < canvas.width; i++) {
     x.fillRect(i, 0, 1, 1 + Math.floor(hash2(i, 0, tm.seed & 0xffff) * 3));
@@ -218,7 +231,6 @@ export function drawTreasurePicture(canvas, tm) {
 // ───────────── 地図を 見る（ほる・捨てる）─────────────
 export function openTreasureMap(menu, id) {
   const g = menu.game;
-  if (pendOf(g, id)) return askTreasureFull(g, { menu, nw: pendOf(g, id) }); // 第75回: あずかりの 地図
   const tm = findMap(g, id);
   if (!tm) return;
   ensureCss();
@@ -228,11 +240,12 @@ export function openTreasureMap(menu, id) {
   const box = el('div', { class: 'win panel center-panel tmap-view' });
   const pic = drawTreasurePicture(makeCanvas(10, 10), tm);
   pic.classList.add('tm-pic');
+  if (cave.gold) pic.classList.add('tm-goldmap');
   const hint = nearHint(g, tm);
   box.append(
-    el('div', { class: 'gold tm-title', text: `${tmTitle(tm)}　（${TM_THEMES[cave.theme].label}の洞窟）` }),
+    el('div', { class: `gold tm-title${cave.gold ? ' tm-goldmap' : ''}`, text: `${tmTitle(tm)}　（${tmThemeLabel(tm)}）` }),
     pic,
-    el('div', { class: 'small tm-info', text: `${whereText(tm)}\n${stateText(tm)}` }),
+    el('div', { class: 'small tm-info', text: `${caveKindText(tm)}\n${whereText(tm)}\n${stateText(tm)}` }),
     ...(hint ? [el('div', { class: 'small tm-hint', text: hint })] : []),
   );
   const done = (next) => {
@@ -298,167 +311,13 @@ export function syncTreasureGates(game) {
   }
 }
 
-// ───────────── 第75回: 地図が いっぱい → どれを 捨てるか えらぶ ─────────────
-// 家族の 声:「宝の地図が一杯の時は、今持っている地図を捨てるか選ばせて。」
-// 第89回（家族の 声:「もらったタイミングで捨てるものを選ばせて。あとでメニュー開かれて選択するのはおかしい。」）:
-//   サーバーは 新しい 地図を「あずかり」（c.tmPending）に 入れて、もらった その 場で 聞く:
-//   ・戦いの けっかの まどの 中（client/game.js の onBattleEnd。battleEnd の tmAsk）
-//   ・だいほんの「宝の地図を見つけた！」「手に入れた！」の すぐ あと（client/ui/script.js の 'tmAsk'）
-//   ・通信が 切れて のこった あずかりは、次に 世界に 入った すぐ（サーバーの 'tmAsk'。onTmAsk）
-//   あとから かってに 開く まど（前の watchTreasureFull）と「あとで決める」は なくした。
-//   B・まどの 外を おすと「新しい地図をあきらめますか？」（「やめる」で えらぶ まどに もどる）。
-//   えらんで いる 間は サーバーも 知って いる（world/tm-ask.js。ほかの 人の 戦い・だいほんに まきこまれない）
-const pendOf = (game, id) => {
-  const pid = String(id || '').startsWith('pend:') ? String(id).slice(5) : null;
-  return pid ? (game.me?.tmPending || []).find((t) => t.id === pid) || null : null;
-};
-const STATE_TXT = (tm) => (tm.cleared ? 'クリア' : tm.found ? '入り口を見つけた' : 'まだほっていない');
-
-// 地図の みじかい 説明（洞窟の しゅるい・主・場所）
+// ───────────── 地図の みじかい 説明 ─────────────
+// 第117回: 第75回・第89回の「地図が いっぱい → どれを 捨てるか えらぶ まど」（askTreasureFull・askTreasureList・onTmAsk）は なくした。
+//   持てる 地図は 99まい。いっぱいの 時は もう 持てない（いらない 地図は 地図の まどの「地図を捨てる」で 捨てる）
+// 地図の みじかい 説明（洞窟の しゅるい・主・場所）。謎の 地図は 入るまで ひみつ
 export function tmInfoLine(tm) {
   const cave = caveInfo(tm.seed, tm.lv);
+  if (cave.mystery && !tm.known) return `謎の洞窟・主：？\n${tmPlaceShort(tm)}`;
   const boss = MONSTERS[cave.boss]?.name || '？';
-  return `${TM_THEMES[cave.theme].label}の洞窟・主：${boss}\n${tmPlaceShort(tm)}`;
-}
-
-// 捨てる 地図の ならび: 主を たおした 地図 → 入り口を 見つけた 地図 → まだの 地図（それぞれ 古い じゅん）
-export function discardOrder(list) {
-  const rank = (t) => (t.cleared ? 0 : t.found ? 1 : 2);
-  return [...list].sort((a, b) => rank(a) - rank(b) || (a.at || 0) - (b.at || 0));
-}
-
-// open … まどが 出て いる / sent … もう 答えた あずかり（サーバーの 返事が とどく 前に 2回 聞かない）/ chain … 聞く じゅんばん / close … 今の まどを 閉じる
-const fullState = { open: false, sent: new Set(), chain: null, close: null };
-
-// 聞く あずかりを じゅんに 1まいずつ（list … サーバーから とどいた あずかり。ない 時は 自分の キャラの あずかり）
-// 終わったら（全部 えらんだら）resolve する Promise
-export function askTreasureList(game, list = null, opts = {}) {
-  const run = async () => {
-    for (let i = 0; i < 8; i++) {
-      const src = i === 0 && Array.isArray(list) && list.length ? list : game.me?.tmPending || [];
-      const nw = src.find((t) => t?.id && !fullState.sent.has(t.id));
-      if (!nw) return;
-      await askTreasureFull(game, { ...opts, nw });
-      // サーバーの 返事（キャラの 中み）を 少し まつ
-      await new Promise((r) => setTimeout(r, 120));
-    }
-  };
-  fullState.chain = (fullState.chain || Promise.resolve()).then(run, run);
-  return fullState.chain;
-}
-
-// サーバーの 'tmAsk'（世界に 入った すぐ・つなぎなおし・だいほんの あと）: フィールドで 会話・戦いが ない 時に 聞く
-export async function onTmAsk(game, m) {
-  for (let i = 0; i < 600 && (game.state !== 'field' || game.busy || game.battleClosing || (game.menuOpen && !fullState.open)); i++) await new Promise((r) => setTimeout(r, 200));
-  if (game.state !== 'field' || fullState.open) return;
-  return askTreasureList(game, m?.pend || null);
-}
-
-// 戦いが 始まった 時など: 画面だけの まどを 片づける（えらぶのは サーバーが また 聞く）
-export function dropTreasureFull(game) {
-  if (!fullState.open) return;
-  fullState.close?.(true);
-  if (game) game.menuOpen = false;
-}
-
-// 1まいの 新しい 地図（nw）を どう するか 聞く。menu … メニューの「道具」から 開いた ときの FieldMenu（おわったら 道具の 一覧に もどる）
-// 答えた（捨てた・あきらめた）／閉じた ときに resolve する Promise
-export function askTreasureFull(game, { menu = null, nw = null } = {}) {
-  const g = game;
-  const c = g.me;
-  nw = nw || (c?.tmPending || []).find((t) => !fullState.sent.has(t.id)) || null;
-  if (!nw || fullState.open || typeof document === 'undefined' || !c) return Promise.resolve(false);
-  ensureCss();
-  fullState.open = true;
-  const sfx = (k) => g.audio?.sfx(k);
-  if (menu) menu.sub?.blur();
-  if (!menu) g.menuOpen = true;
-  sfx('confirm');
-  // 今 いる 洞窟の 地図は 捨てられない（サーバーと おなじ きまり）
-  const here = /^tm_([0-9a-z]+)_/.exec(g.field?.mapId || '')?.[1];
-  const list = discardOrder(c.treasureMaps || []);
-  const back = el('div', { class: 'modal-back', style: { zIndex: 4 } });
-  const box = el('div', { class: 'win panel center-panel tmfull-view' });
-  const head = el('div', { class: 'tmf-head' },
-    el('div', { class: 'gold', text: '宝の地図がいっぱい！' }),
-    el('div', { class: 'tmf-new' },
-      el('div', { class: 'small muted', text: '新しい地図' }),
-      el('div', { class: 'tmf-name', text: `${tmTitle(nw)}（${STATE_TXT(nw)}）` }),
-      el('div', { class: 'small tmf-ask', text: tmInfoLine(nw) })),
-    el('div', { class: 'small tmf-ask', text: `持てる地図は${TM_MAX}まいまで。\nどれか1まい捨てると、新しい地図を持てるよ。` }));
-  // 「あきらめる」は 上に（20まいの 下まで さがさなくても 見える）。カーソルは はじめの 地図
-  const mapRows = list.map((tm) => {
-    const busyHere = here && tm.id === here;
-    const [cls, label] = STATE(tm);
-    return {
-      html: `${esc(tmTitle(tm))}<span class="tag ${cls}">${busyHere ? '今いる洞窟' : label}</span><span class="tmf-sub">${esc(tmInfoLine(tm).replace('\n', '・'))}</span>`,
-      label: tmTitle(tm),
-      value: tm.id,
-      disabled: !!busyHere,
-    };
-  });
-  const items = [
-    { label: '新しい地図をあきらめる', value: '#give', cls: 'tmf-act' },
-    { header: true, label: '捨てる地図を選ぶ' },
-    ...mapRows,
-  ];
-  const start = items.findIndex((it) => !it.header && !it.disabled && !String(it.value).startsWith('#'));
-  return new Promise((resolve) => {
-    let asking = false;
-    const finish = (sent, dropped = false) => {
-      if (!fullState.open) return;
-      lm.blur();
-      back.remove();
-      box.remove();
-      fullState.open = false;
-      fullState.close = null;
-      if (menu) {
-        menu.popupOpen = false;
-        setTimeout(() => { if (menu.root) menu.focusSub(menu.itemsList(true)); }, sent ? 250 : 0);
-      } else if (!dropped) g.menuOpen = false;
-      resolve(sent);
-    };
-    fullState.close = (dropped) => finish(false, dropped);
-    const send = (msg) => {
-      fullState.sent.add(nw.id);
-      g.net.send({ t: 'menu', action: 'tmap', pid: nw.id, ...msg });
-      finish(true);
-    };
-    // あきらめるか 聞く（B・まどの 外・「あきらめる」）。「やめる」で えらぶ まどに もどる
-    const giveUp = async () => {
-      if (asking || !fullState.open) return;
-      asking = true;
-      lm.blur();
-      const ok = await confirmBox(g.input, `${tmTitle(nw)}をあきらめますか？\n（持っている地図は、そのまま）`, 'あきらめる', 'やめる', sfx);
-      asking = false;
-      if (!fullState.open) return;
-      if (ok) return send({ op: 'pendGive' });
-      lm.focus();
-    };
-    const lm = new ListMenu(g.input, {
-      items,
-      list: true, // 第96回: 一覧の まど（タップ 1回め … カーソル・同じ 行を もう1回 … 決定。dom.js）
-      sound: sfx,
-      back: null,
-      start,
-      className: 'tmf-list',
-      onCancel: () => giveUp(),
-      onSelect: async (it) => {
-        if (it.value === '#give') return giveUp();
-        if (asking) return;
-        asking = true;
-        lm.blur();
-        const ok = await confirmBox(g.input, `${it.label}を捨てて、\n${tmTitle(nw)}を持ちますか？\n（捨てた地図は、もどってこない）`, '捨てる', 'やめる', sfx);
-        asking = false;
-        if (!fullState.open) return;
-        if (ok) return send({ op: 'pendKeep', id: it.value });
-        lm.focus();
-      },
-    });
-    box.append(head, lm.root);
-    back.addEventListener('click', () => { if (asking) return; sfx('cancel'); giveUp(); });
-    document.getElementById('ui').append(back, box);
-    if (menu) menu.popupOpen = true;
-    lm.focus();
-  });
+  return `${TM_THEMES[cave.theme].label}の${TM_THEMES[cave.theme].place}・主：${boss}\n${tmPlaceShort(tm)}`;
 }

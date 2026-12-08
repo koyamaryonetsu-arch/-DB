@@ -17,8 +17,7 @@ import { mapState, spawnSymbols, moveSymbols, symbolSnapshot, symbolVisible } fr
 import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js';
 import { chestVanishes } from '../data/fieldchests.js';
 import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js';
-// 第89回: 宝の地図が いっぱいの 時に えらんで いる 人（world/tm-ask.js）・同じ ことわりの 文を 何回も 出さない 間
-import { tmAskBegin } from './tm-ask.js';
+// 第89回: 同じ ことわりの 文を 何回も 出さない 間
 import { JOIN_COOLDOWN_MS } from '../join-rule.js';
 import { runScript, runSteps } from './scripts.js';
 // 第44回（ポケモン P1）: 進化を まっている 仲間（world/evolve.js）
@@ -41,6 +40,8 @@ import { isNightFor, timeFlag, fracFor } from './clock.js';
 import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js';
 import { walkSteps } from './perks.js';
 import { warpLanding, guardStair, stairGuarded } from './stairs.js';
+// 第117回 T班: 魔物の 卵（歩いて あたためる・主の 卵の 宝箱・メニュー。world/eggs.js）
+import { eggSteps, eggChestSteps, eggMenu } from './eggs.js';
 import { shelfHint } from '../data/secret-hints.js';
 import { migrateSky } from '../data/sky.js';
 import { migrateCh4 } from '../data/story-ch4.js';
@@ -223,7 +224,6 @@ export class GameWorld {
     }
     const run = s.runId && this.runs.get(s.runId);
     if (run) run.resend(s);
-    tmAskBegin(this, s); // 第89回: えらんで いる とちゅうなら もう一度 聞く
   }
 
   // クライアントの エラー: セーブの errorLog に さいきんの 30こ（家族サーバーの 画面にも 出す）
@@ -285,7 +285,6 @@ export class GameWorld {
     }
     const run = t.runId && this.runs.get(t.runId);
     if (run) run.resend(t);
-    tmAskBegin(this, t); // 第89回: 宝の地図を えらんで いる とちゅうなら もう一度 聞く
     if (p && p.members.length > 1) {
       for (const sid of p.members) if (sid !== t.id) this.send(this.sessions.get(sid), { t: 'toast', text: `${t.char.name}がもどってきた！` });
       this.sendParty(p);
@@ -306,7 +305,6 @@ export class GameWorld {
     }
     s.inWorld = false;
     s.busy = null;
-    s.tmAsk = false; // 第89回: あずかりの 地図は セーブに のこる。次に 入った すぐに 聞く
     this.leaveParty(s, true);
     this.broadcast({ t: 'left', sid: s.id, name: s.char?.name }, s);
     this.broadcastPlayers();
@@ -588,8 +586,6 @@ export class GameWorld {
     if (!c.flags.p_opening) runScript(this, s, 'opening');
     // まえの バージョンで 森の ぬしを たおしていた 人は、ゆめの なかで 紋章の ちからに めざめる
     else if (c.flags.c1_treant && !c.flags.monster_bond) runScript(this, s, 'bond_dream');
-    // 第89回: 通信が 切れて のこった 宝の地図の あずかりは、入った すぐに どれを 捨てるか 聞く（world/tm-ask.js）
-    tmAskBegin(this, s);
   }
 
   // 第89回: パーティーの 家族が して いる ボス・物語の 戦い（「戦いに入る」ボタン。party.js の partyState の fights）
@@ -609,8 +605,7 @@ export class GameWorld {
   //   share: いっしょに 戦った 家族の キャラの id（「はい」の とき その 人たちの 酒場にも 入る。world/recruit-share.js）
   offerBefriend(s, species, level = befriendLevel(), share = null) {
     const m = MONSTERS[species];
-    // 第89回: 宝の地図を えらんで いる 人（'tmfull'）にも 聞く（画面は 戦いの けっか・地図の まどの あとで 会話を 出す）
-    if (!m || (s.busy && s.busy !== 'tmfull')) return;
+    if (!m || s.busy) return;
     const c = s.char;
     ensureCompanions(c);
     dropMissingFam(this, c);
@@ -688,6 +683,8 @@ export class GameWorld {
     // こうふくのくつ: 歩いた マスを 数える（world/perks.js）
     if (tx !== oldTx || ty !== oldTy) walkSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
     // 第117回 G1班: れん金がまは なくした（前の かまの 中みは セーブを 読む 時に できあがり。world/alchemy.js）
+    // 第117回: 魔物の 卵も 歩くと かえりに 近づく（どこを 歩いても）
+    if (tx !== oldTx || ty !== oldTy) eggSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
     if (tx !== oldTx || ty !== oldTy) this.onEnterTile(s, tx, ty);
   }
 
@@ -993,6 +990,11 @@ export class GameWorld {
     if (c9c) return runSteps(this, s, c9c);
     if (c.chests[chest.id]) return runSteps(this, s, [['say', null, '宝箱は空っぽだ。']]);
     if (chest.medal) return runSteps(this, s, medalChestSteps(this, s, chest));
+    // 第117回: 宝の洞窟の 主の 卵の 宝箱（1人 1こ。world/eggs.js）
+    if (chest.egg) {
+      missionChest(this, s);
+      return runSteps(this, s, eggChestSteps(this, s, chest));
+    }
     // 手伝いに 来ている ときは、ものがたりの 大事な物は とらない（自分の 冒険で）
     if (!chest.gold && ITEMS[chest.item]?.type === 'key' && this.hostOf(s)) {
       return runSteps(this, s, [['say', null, '宝箱には、大切な物が入っているみたいだ。\n自分の冒険のときに開けよう。']]);
@@ -1074,6 +1076,7 @@ export class GameWorld {
   // ───────────── メニュー ─────────────
   onMenu(s, msg) {
     if (msg.action === 'tmap') return treasureMenu(this, s, msg);
+    if (msg.action === 'egg') return eggMenu(this, s, msg);
     // 第94回 A班: メニューを 開いて いる 間は 溶岩が 止まる（world/c10a-steps.js）
     if (msg.action === 'c10Hold') return c10aHold(this, s, msg.on);
     menuAction(this, s, msg);

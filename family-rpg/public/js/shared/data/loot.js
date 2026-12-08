@@ -61,6 +61,21 @@ import { sdFloorOf } from './secret.js';
 
 export const DROP_N = { common: 8, rare: 64, mat: 8 };
 
+// 第117回 T班（家族の 声:「ふつうの 敵の ドロップ率を 下げる（めずらしい 物だけ）」）:
+//   ふつうの 敵（ボスで ない 魔物）の「めずらしい 物」だけ 出る 確率を 半分（RARE_DROP_DIV）。ふつうの 素材・よく 落とす 物は 今の まま。
+//   「めずらしい 物」の きまり（isRareDrop）:
+//     ・レアの わく（rare。装備・種 など）
+//     ・よく 落とす 物（common）でも、装備か 種・木の実（強さを ずっと 上げる 道具）
+//     ・その 地方の レア装備（REGION_RARE_N）・ひみつのダンジョンの ★装備（ふつうの 魔物の SD_DROP_N）
+//   ボス（boss）・ボスが かならず 落とす 物（boss・bonus・brare）・素材（mat）は かえない
+export const RARE_DROP_DIV = 2;
+const GEAR_TYPES = ['weapon', 'armor', 'shield', 'head', 'acc'];
+export function isRareDrop(e) {
+  if (!e) return false;
+  if (e.kind === 'rare') return true;
+  return e.kind === 'common' && (GEAR_TYPES.includes(ITEMS[e.item]?.type) || isStatSeed(e.item));
+}
+
 // 素材の ドロップ（[素材, 何回に 1回]）。その魔物に 合った もの
 //   けもの→けもののキバ・鳥→風の羽・かたい 魔物や 剣士→鉄のかけら・呪文や キノコ→魔法の粉
 //   カニや 貝→きれいな貝がら・海賊や 嵐の兵→銀のかけら・海へび→竜のうろこ
@@ -184,6 +199,15 @@ export function monsterDrops(species) {
   if (d.rare) out.push(entry('rare', d.rare));
   if (d.common) out.push(entry('common', d.common));
   if (MAT_DROPS[species]) out.push(entry('mat', MAT_DROPS[species]));
+  // 第117回: ふつうの 敵の めずらしい 物は 半分（図鑑の「〇回に 1回」も おなじ 数。ぬすむ ときは 前の 数〈baseRate〉）
+  if (!MONSTERS[species]?.boss) {
+    for (const e of out) {
+      if (!e || !isRareDrop(e)) continue;
+      e.baseRate = e.rate;
+      e.n *= RARE_DROP_DIV;
+      e.rate = 1 / e.n;
+    }
+  }
   return out.filter(Boolean);
 }
 
@@ -201,8 +225,10 @@ export function rollDrops(species, rng, where = null) {
   const f = where?.map ? sdFloorOf(where.map) : 0;
   const sdId = f ? pickSdGear(rng, f) : null;
   const region = regionRareList(species);
-  if (sdId && rng.chance(1 / (MONSTERS[species]?.boss ? SD_GUARD_DROP_N : SD_DROP_N))) out.push(sdId);
-  else if (region.length && rng.chance(1 / REGION_RARE_N)) out.push(rng.pick(region));
+  // 第117回: ふつうの 敵の ★装備・地方の レア装備も 半分
+  const div = MONSTERS[species]?.boss ? 1 : RARE_DROP_DIV;
+  if (sdId && rng.chance(1 / (MONSTERS[species]?.boss ? SD_GUARD_DROP_N : SD_DROP_N * div))) out.push(sdId);
+  else if (region.length && rng.chance(1 / (REGION_RARE_N * div))) out.push(rng.pick(region));
   else if (rare && rng.chance(rare.rate)) out.push(rare.item);
   else if (common && rng.chance(common.rate)) out.push(common.item);
   else if (mat && rng.chance(mat.rate)) out.push(mat.item);
@@ -222,7 +248,7 @@ export function stealPick(species, rng) {
   const list = monsterDrops(species);
   const rare = list.find((x) => x.kind === 'rare');
   const common = list.find((x) => x.kind === 'common');
-  const p = (x, cap) => Math.min(isStatSeed(x.item) ? STEAL_SEED_MAX : cap, x.rate * STEAL_RARE_MULT);
+  const p = (x, cap) => Math.min(isStatSeed(x.item) ? STEAL_SEED_MAX : cap, (x.baseRate ?? x.rate) * STEAL_RARE_MULT);
   if (rare && rng.chance(p(rare, 0.5))) return rare.item;
   if (common && isStatSeed(common.item)) return rng.chance(p(common, 1)) ? common.item : null;
   if (common) return common.item;

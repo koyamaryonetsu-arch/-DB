@@ -45,6 +45,8 @@ export const WATER_SEA = [
   'ar_leviathan', 'ar_bubble_crab', 'ar_glow_jelly',
   // 第2部 第8章 第2幕（monsters-c8b.js）: 海の 底の 魔物（ホネギョ・ビリクラゲ・ヒドラン）
   'bone_fish', 'biri_jelly', 'hydran',
+  // 第117回 T班: 宝の洞窟「深海の神殿」の 主（monsters-tm2.js）
+  'tm_deep_dragon', 'tm_crab_king', 'tm_sea_queen',
 ];
 
 // 3. 炎の 魔物。きまり: 炎が 0.5いか で 氷が 1.2いじょう（この ゲームの 炎の 魔物は みんな 氷に 弱い）。

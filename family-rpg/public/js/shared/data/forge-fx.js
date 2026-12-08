@@ -8,7 +8,8 @@
 //   ・効果は 今までと 同じ 所に 入る（char.gearFx[もとの 装備の id] = [{ k, v }]。0ばんめ ＝ わく1・1ばんめ ＝ わく2）。
 //     前の 錬金で ついた 効果は その まま（わくに 入って いる あつかい。わくの 数が 足りない 時も 消さない ＝ fxSlotCount）
 //   ・前の 限界突破の 品（★1〜）は 前と 同じく 2わく
-//   ・あとから 素材を 足す 口: addFxMaterials（T班の テーマの 素材 など。{ 素材の id: { weapon: 効果, armor: 効果 } }）
+//   ・あとから 素材を 足す 口: addFxMaterials（{ 素材の id: { weapon: 効果, armor: 効果, plus?: 値に 足す, n?: いる 数 } }）
+//   ・宝の地図 2.0（T班）の テーマの 素材 10しゅ（data/items-tm2.js。主の 宝箱・主が 落とす）: 1こ で 入れられて、効果の 値が +2（TM_MAT_PLUS）
 import { ITEMS } from './items.js';
 import { GEAR_FX, fxBlock, fxStars, baseOf } from './gear-fx.js';
 import { UPGRADE_TYPES } from './items-forge.js';
@@ -49,13 +50,31 @@ export const FX_BY_MAT = {
   p6_old_gear: { weapon: 'slay_material', armor: 'counter' },
   p6z_phantom_sand: { weapon: 'slay_spirit', armor: 'mpregen' },
 };
+// 宝の地図 2.0 の テーマの 素材（めずらしい ので 1こ で 入れられ、値が TM_MAT_PLUS 上がる）
+export const TM_MAT_PLUS = 2;
+const TM = (weapon, armor) => ({ weapon, armor, plus: TM_MAT_PLUS, n: 1 });
+Object.assign(FX_BY_MAT, {
+  tm_mat_fire: TM('el_fire', 'res_fire'),
+  tm_mat_ice: TM('el_ice', 'res_ice'),
+  tm_mat_earth: TM('slay_material', 'def'),
+  tm_mat_bolt: TM('el_bolt', 'res_bolt'),
+  tm_mat_water: TM('slay_slime', 'guard_sleep'),
+  tm_mat_wind: TM('el_wind', 'agi'),
+  tm_mat_dark: TM('el_dark', 'res_dark'),
+  tm_mat_forest: TM('poison', 'regen'),
+  tm_mat_light: TM('el_light', 'guard_confuse'),
+  tm_mat_machine: TM('chase', 'counter'),
+});
 
 // 素材を 足す（T班の テーマの 素材 など）。もう ある 素材は うわ書き。効果が GEAR_FX に ない 物は 入れない
 export function addFxMaterials(table) {
   for (const [mat, v] of Object.entries(table || {})) {
     const e = {};
     for (const part of ['weapon', 'armor']) if (v?.[part] && GEAR_FX[v[part]]) e[part] = v[part];
-    if (Object.keys(e).length) FX_BY_MAT[mat] = e;
+    if (!Object.keys(e).length) continue;
+    if (Number.isInteger(v.plus) && v.plus > 0) e.plus = v.plus;
+    if (Number.isInteger(v.n) && v.n > 0) e.n = v.n;
+    FX_BY_MAT[mat] = e;
   }
 }
 
@@ -93,10 +112,11 @@ export function fxNextSlotPlus(id) {
   return n < FX_SLOT_MAX && !fxBlock(id) && UPGRADE_TYPES.includes(ITEMS[id]?.type) ? FX_SLOT_PLUS[n] : null;
 }
 // 効果の 値（★で 決まる）
-export const fxSlotV = (id) => FX_V_BY_STAR[fxStars(id)] || FX_V_BY_STAR[2];
+//   mat … 入れる 素材（テーマの 素材は plus だけ 上がる）
+export const fxSlotV = (id, mat = null) => (FX_V_BY_STAR[fxStars(id)] || FX_V_BY_STAR[2]) + (FX_BY_MAT[mat]?.plus || 0);
 // 1回 入れるのに いる 物（{ gold, mats: [[id, n]] }）
 export function fxSlotCost(id, mat) {
-  return { gold: fxStars(id) * FX_GOLD_STAR, mats: [[mat, FX_MAT_N], ['star_shard', FX_STAR_N]] };
+  return { gold: fxStars(id) * FX_GOLD_STAR, mats: [[mat, FX_BY_MAT[mat]?.n || FX_MAT_N], ['star_shard', FX_STAR_N]] };
 }
 
 // わく i に 素材を 入れて よいか（だめな 時は わけの 文。よい 時は null）

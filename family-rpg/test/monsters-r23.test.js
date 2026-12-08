@@ -35,6 +35,7 @@ import { EVOLVE_FROM, bestiaryAfter } from '../public/js/shared/data/companions.
 import { MONSTERS_DQM } from '../public/js/shared/data/monsters-dqm.js';
 // 第50回 D3: 景品で しか 会えない 魔物
 import { MONSTERS_PRIZE } from '../public/js/shared/data/monsters-prize.js';
+import { MONSTERS_TM2 } from '../public/js/shared/data/monsters-tm2.js'; // 第117回: 宝の地図 2.0 の 主 34しゅ
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { addR23Art } from '../public/js/client/render/r23-art.js';
 import { computeStats, newMonsterCompanion, gainExp, expForLevel, learnedAbilities, monsterSlots } from '../public/js/shared/stats.js';
@@ -78,7 +79,7 @@ test('新しい 仲間モンスター: 27しゅ（やせい 11・配合だけ 16
   assert.equal(NEW.length, 27);
   assert.equal(WILD.length, 11);
   assert.equal(BREED_ONLY.length, 16);
-  assert.equal(Object.keys(MONSTERS).length, 136 + Object.keys(MONSTERS_TEMPLE).length + Object.keys(MONSTERS_LAB).length + Object.keys(MONSTERS_CH5).length + Object.keys(MONSTERS_KUMOI).length + Object.keys(MONSTERS_HOSHIYOMI).length + Object.keys(MONSTERS_EARTH).length + Object.keys(MONSTERS_FINAL).length + Object.keys(MONSTERS_PHANTOM).length + Object.keys(MONSTERS_PAST).length + Object.keys(MONSTERS_ROAD).length + Object.keys(MONSTERS_TOKEI).length + Object.keys(MONSTERS_TOKEI6).length + Object.keys(MONSTERS_C7).length + Object.keys(MONSTERS_C7S).length + Object.keys(MONSTERS_C7I).length + Object.keys(MONSTERS_C8A).length + Object.keys(MONSTERS_C8B).length + Object.keys(MONSTERS_C8C).length + Object.keys(MONSTERS_C8R).length + Object.keys(MONSTERS_C9A).length + Object.keys(MONSTERS_C9B).length + Object.keys(MONSTERS_C9C).length + Object.keys(MONSTERS_C9D).length + Object.keys(MONSTERS_C10A).length + Object.keys(MONSTERS_C10B).length + Object.keys(MONSTERS_C10C).length + Object.keys(MONSTERS_C10D).length + Object.keys(MONSTERS_C11A).length + Object.keys(MONSTERS_C11B).length + Object.keys(MONSTERS_C11C).length + Object.keys(MONSTERS_C11D).length + Object.keys(MONSTERS_BOSS).length + Object.keys(MONSTERS_POKEMON).length + Object.keys(MONSTERS_DQM).length + Object.keys(MONSTERS_PRIZE).length);
+  assert.equal(Object.keys(MONSTERS).length, 136 + Object.keys(MONSTERS_TEMPLE).length + Object.keys(MONSTERS_LAB).length + Object.keys(MONSTERS_CH5).length + Object.keys(MONSTERS_KUMOI).length + Object.keys(MONSTERS_HOSHIYOMI).length + Object.keys(MONSTERS_EARTH).length + Object.keys(MONSTERS_FINAL).length + Object.keys(MONSTERS_PHANTOM).length + Object.keys(MONSTERS_PAST).length + Object.keys(MONSTERS_ROAD).length + Object.keys(MONSTERS_TOKEI).length + Object.keys(MONSTERS_TOKEI6).length + Object.keys(MONSTERS_C7).length + Object.keys(MONSTERS_C7S).length + Object.keys(MONSTERS_C7I).length + Object.keys(MONSTERS_C8A).length + Object.keys(MONSTERS_C8B).length + Object.keys(MONSTERS_C8C).length + Object.keys(MONSTERS_C8R).length + Object.keys(MONSTERS_C9A).length + Object.keys(MONSTERS_C9B).length + Object.keys(MONSTERS_C9C).length + Object.keys(MONSTERS_C9D).length + Object.keys(MONSTERS_C10A).length + Object.keys(MONSTERS_C10B).length + Object.keys(MONSTERS_C10C).length + Object.keys(MONSTERS_C10D).length + Object.keys(MONSTERS_C11A).length + Object.keys(MONSTERS_C11B).length + Object.keys(MONSTERS_C11C).length + Object.keys(MONSTERS_C11D).length + Object.keys(MONSTERS_BOSS).length + Object.keys(MONSTERS_POKEMON).length + Object.keys(MONSTERS_DQM).length + Object.keys(MONSTERS_PRIZE).length + Object.keys(MONSTERS_TM2).length);
   for (const sp of NEW) {
     assert.equal(MONSTERS[sp], MONSTERS_R23[sp], `${sp}: monsters.js に まざる`);
     assert.equal(MONSTER_FRIENDS[sp], FRIENDS_R23[sp], `${sp}: companions.js に まざる`);
@@ -161,7 +162,7 @@ test('新しい 仲間モンスター: 落とす物（loot.js の 決まり）�
     const r = ITEMS[rare.item];
     // 第50回: 種は 前の 1/3 の 出やすさ（96〜384回に 1回）
     const seed = r.effect?.type === 'seed' || r.effect?.type === 'multi';
-    assert.ok((seed ? rare.n >= 96 && rare.n <= 384 : rare.n >= 32 && rare.n <= 128) && common.n <= 32, sp);
+    assert.ok((seed ? rareBaseN(rare) >= 96 && rareBaseN(rare) <= 384 : rareBaseN(rare) >= 32 && rareBaseN(rare) <= 128) && common.n <= 32, sp);
     assert.ok(r.type === 'acc' || SLOTS.includes(r.type) || r.effect?.type === 'seed', `${sp}: レアは 装備か 種`);
     assert.ok(ITEMS[mat.item].type === 'mat' && MAT_DROPS[sp], `${sp}: 素材`);
   }
@@ -529,3 +530,8 @@ test('仲間に なる: 新しい やせいの 魔物を 倒すと 仲間に な
 test('配合: 酒場の 一覧の レベル（BREED_MIN_LEVEL）', () => {
   assert.equal(BREED_MIN_LEVEL, 10);
 });
+
+// 第117回: ふつうの 敵の めずらしい 物は 出る 数が 半分（loot.js RARE_DROP_DIV）。ここでは 前の 数（baseRate）で しらべる
+function rareBaseN(d) {
+  return Math.round(1 / (d.baseRate ?? d.rate));
+}

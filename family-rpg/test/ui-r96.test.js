@@ -204,7 +204,9 @@ test('どの 窓が「一覧（2回）」か「選ぶ（1回）」か（窓の �
   assert.match(src('js/client/ui/forge.js'), /list: false, onMove: \(x\) => ct\.info\(slotsBox/);
   assert.match(src('js/client/ui/monarena.js'), /back: null, start, list: false, onMove: \(x\) => ct\.info\(mainInfo/);
   // いらい板・しおり・音楽・宝の地図・転職・仲間・星のかけら は 一覧
-  for (const f of ['missions.js', 'shiori.js', 'soundtest.js', 'treasure.js', 'services.js']) assert.match(src(`js/client/ui/${f}`), /list: true/, f);
+  // 第117回: 宝の地図の 一覧の まど（地図が いっぱいの とき 捨てる 地図を えらぶ）は なくした（持てる 地図は 99まい）。宝の地図・卵の まどは「どうする？」だけ（1回）
+  for (const f of ['missions.js', 'shiori.js', 'soundtest.js', 'services.js']) assert.match(src(`js/client/ui/${f}`), /list: true/, f);
+  for (const f of ['treasure.js', 'eggs.js']) assert.ok(!/list: true/.test(src(`js/client/ui/${f}`)), f);
   // 物語の えらぶ 問い・数を えらぶ まどは 1回
   assert.ok(!/list: true/.test(src('js/client/ui/script.js')));
   assert.ok(!/list: true/.test(src('js/client/ui/gift.js')));
