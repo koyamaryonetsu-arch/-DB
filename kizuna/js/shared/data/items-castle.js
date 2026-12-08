@@ -93,7 +93,7 @@ const BOSS = {
 // ───── れん金でしか 作れない 品（★5 → もっと 強い ★5。data/alchemy.js の CASTLE_RECIPES）─────
 const ALCH = {
   cs_alch_sword: { ...W('sword', 1.22), src: 'alchemy', name: 'あけぼのの大地の剣', bonus: { str: 10, agi: 6 }, resist: { wind: 0.8, fire: 0.8, blast: 0.85 }, desc: '大地の剣に、黒い風の羽と影火の石の力をこめた剣。風と炎に強く、爆発に少し強い。' },
-  cs_alch_mail: { ...A('heavy', 1.2), src: 'alchemy', name: '影火の岩盤よろい', bonus: { hp: 40, agi: -2 }, resist: { fire: 0.7, blast: 0.8, bolt: 0.85 }, desc: '岩盤のよろいを、影火の石できたえなおしたよろい。炎と爆発に強く、雷に少し強い。' },
+  cs_alch_mail: { ...A('heavy', 1.2), src: 'alchemy', name: '影火の岩盤よろい', bonus: { hp: 40, agi: -2 }, resist: { fire: 0.7, blast: 0.8, bolt: 0.85 }, desc: '岩盤のよろいを、影火の石で鍛え直したよろい。炎と爆発に強く、雷に少し強い。' },
   cs_alch_crown: { ...H(false, 1.2), src: 'alchemy', name: '黒真珠のかんむり', bonus: { hp: 26, mag: 12, agi: 6 }, resist: { confuse: 0.5, sleep: 0.5, ice: 0.85 }, desc: '大地のかんむりに、黒真珠を散りばめたかんむり。だれでも装備でき、混乱とねむりに強い。' },
 };
 

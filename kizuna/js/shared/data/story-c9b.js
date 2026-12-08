@@ -14,17 +14,17 @@
 // ※ 第1部・第2部の ひみつに ふれる せりふは 書かない。もとの 作品（星のカービィ）の 名前・せりふは 使わない（大王は 大きな もぐらの 王さま）
 import {
   C9B, C9B_PILLARS, c9bPillar, C9B_BOXES, C9B_MAP, C9B_BATTLE, C9B_GUARDS, C9B_BOSS_MON, C9B_KING_NAME, UNDER_RAFT, C9B_TRACKS,
-} from '../maps/c9b-flags.js?v=b6dbc6652e7c';
-import { SPICA_NAME, STAR_FORK, C9A } from '../maps/c9a-flags.js?v=b6dbc6652e7c';
-import { UNDER_POS, HALL_POS, SHAFT_POS } from '../maps/c9b-rows.js?v=b6dbc6652e7c';
-import { FOLK9B } from '../maps/c9b-under.js?v=b6dbc6652e7c';
-import { MINE_STAIRS9B, MINER9B, c9bGuardFlag, C9B_SHAFT_SEEN } from '../maps/c9b.js?v=b6dbc6652e7c';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=b6dbc6652e7c';
-import { SHOPS } from './shops.js?v=b6dbc6652e7c';
-import { C7_SHOP_TOOLS } from './items-c7.js?v=b6dbc6652e7c';
-import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=b6dbc6652e7c';
-import { innSteps } from './inn.js?v=b6dbc6652e7c';
-import { mergeBossHints } from './boss-hints.js?v=b6dbc6652e7c';
+} from '../maps/c9b-flags.js?v=5d42602cea10';
+import { SPICA_NAME, STAR_FORK, C9A } from '../maps/c9a-flags.js?v=5d42602cea10';
+import { UNDER_POS, HALL_POS, SHAFT_POS } from '../maps/c9b-rows.js?v=5d42602cea10';
+import { FOLK9B } from '../maps/c9b-under.js?v=5d42602cea10';
+import { MINE_STAIRS9B, MINER9B, c9bGuardFlag, C9B_SHAFT_SEEN } from '../maps/c9b.js?v=5d42602cea10';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=5d42602cea10';
+import { SHOPS } from './shops.js?v=5d42602cea10';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=5d42602cea10';
+import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=5d42602cea10';
+import { innSteps } from './inn.js?v=5d42602cea10';
+import { mergeBossHints } from './boss-hints.js?v=5d42602cea10';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -381,7 +381,7 @@ if (!SHOPS[SHOP9B_VILLAGE]) {
 // くぼ地の 武具屋（品は B班の data/items-c9b.js）
 const SHOP9B_CRATER = 'c9b_crater';
 if (!SHOPS[SHOP9B_CRATER]) {
-  SHOPS[SHOP9B_CRATER] = { name: '窪地の武具屋', kind: 'arms', keeper: ARMORER, hello: 'いらっしゃい！\n星の光で、きたえた武器と防具だぜ。', items: [...C9B_SHOP_WEAPONS, ...C9B_SHOP_ARMOR] };
+  SHOPS[SHOP9B_CRATER] = { name: '窪地の武具屋', kind: 'arms', keeper: ARMORER, hello: 'いらっしゃい！\n星の光で、鍛えた武器と防具だぜ。', items: [...C9B_SHOP_WEAPONS, ...C9B_SHOP_ARMOR] };
 }
 export const C9B_SHOPS = { village: SHOP9B_VILLAGE, crater: SHOP9B_CRATER };
 

@@ -71,19 +71,19 @@ const GEAR = {
   pharaoh_staff: { ...W('staff', 7, 4), ...AL, name: 'ファラオのつえ', bonus: { heal: 26, mag: 10 }, resist: { dark: 0.75 }, mpRegen: 2, desc: '古代の王のつえ。回復の力がとても上がり、闇に強い。行動するたびにMPが2回復する。' },
   mermaid_dress: { ...A('robe', 7, 4), ...AL, name: '人魚姫のドレス', bonus: { mag: 12, heal: 10, mp: 15 }, resist: { ice: 0.7, water: 0.7 }, desc: '海の歌姫のドレス。魔力と回復の力が上がり、氷と水に強い。' },
   // 第5章（店 ランク7 → 8）
-  dragon_slayer: { ...W('sword', 8, 4), ...AL, name: 'ドラゴンスレイヤー', bonus: { str: 6, hp: 20 }, resist: { fire: 0.75 }, crit: 0.04, desc: '竜を倒すためにきたえられた剣。炎に強く、会心が出やすい。' },
+  dragon_slayer: { ...W('sword', 8, 4), ...AL, name: 'ドラゴンスレイヤー', bonus: { str: 6, hp: 20 }, resist: { fire: 0.75 }, crit: 0.04, desc: '竜を倒すために鍛えられた剣。炎に強く、会心が出やすい。' },
   senrigan_helm: { ...H(8, 4, true), ...AL, name: '千里眼のかぶと', bonus: { agi: 6, mag: 4 }, resist: { blind: 0.3, confuse: 0.5 }, crit: 0.04, desc: '遠くまで見通す目のかぶと。マヌーサと混乱に強く、会心が出やすい。' },
 
   // ───── 生まれ変わりの 武器（かくし要素）─────
-  akagane_sword: { ...W('sword', 4, 2), ...RB, name: 'あかがねの剣', bonus: { agi: 3 }, crit: 0.03, desc: 'きたえぬかれた銅の剣が生まれ変わった、赤くかがやく剣。会心が出やすい。' },
+  akagane_sword: { ...W('sword', 4, 2), ...RB, name: 'あかがねの剣', bonus: { agi: 3 }, crit: 0.03, desc: '鍛え抜かれた銅の剣が生まれ変わった、赤くかがやく剣。会心が出やすい。' },
   sun_sword: { ...W('sword', 7, 3), ...RB, name: '太陽の剣', bonus: { str: 5, agi: 4 }, resist: { dark: 0.8 }, crit: 0.05, desc: '太陽の力を宿した剣。闇に強く、会心が出やすい。' },
-  spirit_bokuto: { ...W('sword', 4, 2), ...RB, name: '精霊の木刀', bonus: { mag: 3, heal: 6 }, mpRegen: 1, desc: 'きたえぬかれた木の剣に精霊が宿った木刀。行動するたびにMPが1回復する。' },
+  spirit_bokuto: { ...W('sword', 4, 2), ...RB, name: '精霊の木刀', bonus: { mag: 3, heal: 6 }, mpRegen: 1, desc: '鍛え抜かれた木の剣に精霊が宿った木刀。行動するたびにMPが1回復する。' },
   world_tree_sword: { ...W('sword', 7, 3), ...RB, name: '世界樹の剣', bonus: { heal: 12, hp: 20 }, mpRegen: 2, desc: '世界を支える大木の枝の剣。行動するたびにMPが2回復する。' },
-  magic_school_staff: { ...W('staff', 4, 2), ...RB, name: '魔法学校のつえ', bonus: { mag: 16, heal: 6 }, desc: 'きたえぬかれたかしのつえが生まれ変わった、魔法学校の生徒のつえ。' },
+  magic_school_staff: { ...W('staff', 4, 2), ...RB, name: '魔法学校のつえ', bonus: { mag: 16, heal: 6 }, desc: '鍛え抜かれたかしのつえが生まれ変わった、魔法学校の生徒のつえ。' },
   merlin_staff: { ...W('staff', 7, 3), ...RB, name: 'マーリンのつえ', bonus: { mag: 30, heal: 14 }, mpRegen: 1, desc: '王に仕えた大魔法使いのつえ。行動するたびにMPが1回復する。' },
-  cleanup_bat: { ...W('bat', 4, 2), ...RB, name: '4番バッターのバット', bonus: { str: 3 }, crit: 0.04, desc: 'きたえぬかれた木のバットが生まれ変わった、4番バッターのバット。会心が出やすい。' },
+  cleanup_bat: { ...W('bat', 4, 2), ...RB, name: '4番バッターのバット', bonus: { str: 3 }, crit: 0.04, desc: '鍛え抜かれた木のバットが生まれ変わった、4番バッターのバット。会心が出やすい。' },
   homerun_king_bat: { ...W('bat', 7, 3), ...RB, name: 'ホームラン王のバット', bonus: { str: 6 }, crit: 0.07, desc: '868本のホームランを打った王のバット。会心がとても出やすい。' },
-  whirlwind_boomerang: { ...W('boomerang', 4, 2), ...RB, name: 'つむじ風のブーメラン', bonus: { agi: 5 }, resist: { wind: 0.85 }, desc: 'きたえぬかれた木のブーメランが生まれ変わった。風をまとって飛ぶ。' },
+  whirlwind_boomerang: { ...W('boomerang', 4, 2), ...RB, name: 'つむじ風のブーメラン', bonus: { agi: 5 }, resist: { wind: 0.85 }, desc: '鍛え抜かれた木のブーメランが生まれ変わった。風をまとって飛ぶ。' },
   sky_boomerang: { ...W('boomerang', 7, 3), ...RB, name: '天空のブーメラン', bonus: { agi: 8 }, resist: { wind: 0.75 }, crit: 0.03, desc: '天空の城の古い武器。敵全体に当たり、会心が出やすい。' },
 };
 for (const it of Object.values(GEAR)) {

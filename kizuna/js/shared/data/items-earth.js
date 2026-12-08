@@ -130,7 +130,7 @@ const GIFTS = {
 // ───── れん金でしか 作れない 品（★4 → ★5。data/alchemy.js の EARTH_RECIPES）─────
 const ALCH = {
   et_alch_sword: { ...W('sword', 9, 4, 1.1), src: 'alchemy', name: '大地と光の剣', bonus: { str: 8, agi: 4 }, resist: { light: 0.8, dark: 0.8, blast: 0.85 }, desc: '光と影の剣に、大地の根と光石の力をこめた剣。光と闇と爆発に強い。' },
-  et_alch_mail: { ...A('heavy', 9, 4, 1.1), src: 'alchemy', name: '大地の月光よろい', bonus: { hp: 34 }, resist: { ice: 0.8, dark: 0.75, blast: 0.85 }, desc: '月光のよろいを、大地の光石できたえなおしたよろい。氷と闇と爆発に強い。' },
+  et_alch_mail: { ...A('heavy', 9, 4, 1.1), src: 'alchemy', name: '大地の月光よろい', bonus: { hp: 34 }, resist: { ice: 0.8, dark: 0.75, blast: 0.85 }, desc: '月光のよろいを、大地の光石で鍛え直したよろい。氷と闇と爆発に強い。' },
 };
 
 for (const it of [...Object.values(TREASURE), BOSS.nocto_star_cloak, BOSS.nocto_crest, ...Object.values(GIFTS), ...Object.values(ALCH)]) {

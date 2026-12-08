@@ -7,14 +7,14 @@
 //   ・名探ていのスーツとちょうネクタイ … 使う:「しつれい、こかせていただきます」で 敵1グループを ねむらせる
 //   ・風のみちしるべ（伝説）… 満月の 夜の かいとうUの まぼろしに 勝つと もらえる
 //   作品の 字は 使える 字に 直した（蘭 → ラン／蝶 → ちょう／紳 → しん／錠 → じょう／筋肉ニンニクの にんにく → ムキムキにんにく など）
-import { weapon, armor, head, acc, priceUp } from './items-r88-kit.js?v=b6dbc6652e7c';
+import { weapon, armor, head, acc, priceUp } from './items-r88-kit.js?v=5d42602cea10';
 
 const K = { work: 'hanakappa' };
 const O = { work: 'oshiri' };
 
 const GEAR = {
   // ───── はなかっぱ ─────
-  r88_hk_tsubomi: { ...head('fu3'), ...K, name: '頭のつぼみ', fx: [{ k: 'regen', v: 4 }], bonus: { heal: 6 }, desc: '頭にちょこんとのった、まだ小さなつぼみ。気持ちしだいで、色々な花がさく。行動するたびにHPが少し回復する。きたえると……？' },
+  r88_hk_tsubomi: { ...head('fu3'), ...K, name: '頭のつぼみ', fx: [{ k: 'regen', v: 4 }], bonus: { heal: 6 }, desc: '頭にちょこんとのった、まだ小さなつぼみ。気持ちしだいで、色々な花がさく。行動するたびにHPが少し回復する。鍛えると……？' },
   r88_hk_hana: { ...head('mei'), ...K, name: '大人の花', fx: [{ k: 'regen', v: 6 }], bonus: { heal: 14, mag: 8 }, desc: '大きくなって、なりたい自分になれた時に、初めて決まる自分だけの花。行動するたびにHPが回復し、回復の力が上がる。' },
   r88_hk_wakaran: { ...acc('den'), ...K, name: 'わかランの花', fx: [{ k: 'regen', v: 8 }], bonus: { heal: 70, hp: 90, mp: 40, mag: 30, def: 20 }, desc: 'ちょう兵衛がずっとねらっている、不思議な花。そばにいると、心も体もわかがえるようだという。いやしと回復の力が大きく上がる。' },
   r88_hk_ougi: { ...weapon('fan', 'fu3'), ...K, name: '黒い羽根のおうぎ', fx: [{ k: 'el_dark', v: 4 }], look: 'feather', desc: '黒羽屋ちょう兵衛が、ばさっとあおぐ黒い羽根のおうぎ。普通の攻撃が闇の力になる。' },

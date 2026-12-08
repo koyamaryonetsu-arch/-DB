@@ -138,7 +138,7 @@ const BOSS = {
 // ───── れん金でしか 作れない 品（★5 → もっと 強い ★5。data/alchemy.js の PAST_RECIPES）─────
 const ALCH = {
   p6_alch_sword: { ...W('sword', 4, 1.34), src: 'alchemy', name: '時の砂の剣', bonus: { str: 12, agi: 8 }, resist: { dark: 0.7, wind: 0.8, fire: 0.8 }, desc: '影の城の剣に、時の砂と古い歯車の力をこめた剣。闇に強く、風と炎に少し強い。' },
-  p6_alch_mail: { ...A('heavy', 4, 1.33), src: 'alchemy', name: '時の歯車のよろい', bonus: { hp: 46, agi: -2 }, resist: { fire: 0.7, bolt: 0.8, blast: 0.85 }, desc: '黒炎のよろいを、古い歯車できたえなおしたよろい。炎に強く、雷に少し強い。' },
+  p6_alch_mail: { ...A('heavy', 4, 1.33), src: 'alchemy', name: '時の歯車のよろい', bonus: { hp: 46, agi: -2 }, resist: { fire: 0.7, bolt: 0.8, blast: 0.85 }, desc: '黒炎のよろいを、古い歯車で鍛え直したよろい。炎に強く、雷に少し強い。' },
 };
 
 for (const it of [...Object.values(TREASURE), ...Object.values(BOSS), ...Object.values(ALCH)]) {

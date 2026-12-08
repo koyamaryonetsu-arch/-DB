@@ -2,7 +2,7 @@
 //   ガウリイの 剣と よろい・リナの 品・なかまと ライバルの 品・魔法の 道具・異界の 魔王の 5つの 武器（そろい igai_maou）
 //   賢者の石は 今 ある 品（items-rare.js の philosopher_stone）に つなぐ: オリハルコンの像を きたえると 生まれ変わる（今の 品は かえない）
 //   品の 形は items-r88-kit.js。作品の しくみ（fx・use・reach・orb・set）は shared/gear-r88.js
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=b6dbc6652e7c';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=5d42602cea10';
 
 const S = { work: 'slayers' };
 const IM = { work: 'slayers', set: 'igai_maou' };
@@ -30,7 +30,7 @@ const GEAR = {
   r88_milina: { ...weapon('sword', 'fu3'), ...S, name: 'ミリーナの剣', fx: [{ k: 'evade', v: 4 }], bonus: { mag: 4 }, look: 'rapier', desc: '剣と魔法を使う魔法戦士の剣。敵の攻撃をかわしやすくなる。' },
   r88_zangulus: { ...weapon('sword', 'fu3'), ...S, name: 'ザングルスの剣', fx: [{ k: 'chase', v: 4 }], look: 'broad', desc: 'ガウリイに負けてから、ずっとガウリイをねらう剣士の剣。時々もう1回攻撃する。' },
   // ───── 魔法の 道具 ─────
-  r88_orihalcon: { ...acc('fu3'), ...S, name: 'オリハルコンの像', bonus: { def: 8, hp: 20 }, desc: 'リナが持っていた、オリハルコンの小さな像。中に何かが入っているらしい。鍛冶屋できたえると……？' },
+  r88_orihalcon: { ...acc('fu3'), ...S, name: 'オリハルコンの像', bonus: { def: 8, hp: 20 }, desc: 'リナが持っていた、オリハルコンの小さな像。中に何かが入っているらしい。鍛冶屋で鍛えると……？' },
   r88_claire: { ...acc('mei'), ...S, name: '異界黙示録の写本', fx: [{ k: 'mpregen', v: 6 }], bonus: { mag: 10 }, desc: '異世界の魔道の知識が書かれた本を写したもの。行動するたびにMPが少し回復する。' },
   r88_zenafa: { ...armor('heavy', 'mei'), ...S, name: 'ゼナファアーマー', fx: [{ k: 'res_dark', v: 6 }], bonus: { mag: -20, hp: 40 }, desc: '竜族とエルフが作った、半分生きているよろい。闇にとても強いが、呪文が使いにくくなり、攻撃魔力が下がる。' },
   r88_shadow_mirror: { ...shield('mei'), ...S, name: '影の鏡', fx: [{ k: 'counter', v: 5 }], use: { ability: 'r88u_kage' }, look: 'mirror', desc: 'うつした物の「かげ」を生む、不思議なかがみのたて。時々やりかえす。使うと、敵のかげが敵をおそう。' },

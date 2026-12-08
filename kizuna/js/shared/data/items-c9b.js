@@ -36,7 +36,7 @@ const K = C9B_K, SK = C9B_SHOP_K;
 
 // ───── ながれ星のくぼ地の 武具屋（ランク10・★1）─────
 const SHOP = {
-  c9bs_sword: { ...W('sword', 0, SK.hi), name: '星くずの鉄の剣', price: 41600, desc: '流れ星の鉄をきたえた剣。窪地の武具屋の、一番の自慢。' },
+  c9bs_sword: { ...W('sword', 0, SK.hi), name: '星くずの鉄の剣', price: 41600, desc: '流れ星の鉄を鍛えた剣。窪地の武具屋の、一番の自慢。' },
   c9bs_spear: { ...W('spear', 0, SK.mid), name: '星くずの鉄のやり', price: 39800, desc: '流れ星の鉄の、長いやり。' },
   c9bs_axe: { ...W('axe', 0, SK.mid), name: '星くずの鉄のオノ', price: 40400, desc: '流れ星の鉄の、大きなオノ。' },
   c9bs_staff: { ...W('staff', 0, SK.lo), name: '星くずのつえ', price: 36000, bonus: { mag: 12, heal: 10 }, desc: '先に、小さな流れ星のかけらがついたつえ。魔力と回復の力が少し上がる。' },

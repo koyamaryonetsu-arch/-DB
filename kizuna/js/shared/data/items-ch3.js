@@ -3,7 +3,7 @@
 // ★の 品は 宝箱・ボス・魔物の レアドロップ・ふしぎなかじ（星の鉄）で 手に入る
 export const ITEMS_CH3 = {
   // ───── 武器（カナトコの 武器屋）─────
-  steel_sword: { name: '鋼の剣', type: 'weapon', rank: 5, cat: 'sword', atk: 40, price: 2200, desc: 'カナトコの鉄できたえた、鋼の剣。' },
+  steel_sword: { name: '鋼の剣', type: 'weapon', rank: 5, cat: 'sword', atk: 40, price: 2200, desc: 'カナトコの鉄で鍛えた、鋼の剣。' },
   steel_axe: { name: 'はがねのオノ', type: 'weapon', rank: 5, cat: 'axe', atk: 46, bonus: { agi: -3 }, price: 2500, desc: '鉱夫たちも使う、重くて強いオノ。' },
   steel_dagger: { name: 'はがねのナイフ', type: 'weapon', rank: 5, cat: 'dagger', atk: 28, bonus: { agi: 4 }, price: 1500, desc: '軽くてよく切れる、鋼のナイフ。' },
   steel_spear: { name: 'はがねのやり', type: 'weapon', rank: 5, cat: 'spear', atk: 37, price: 2000, desc: '鋼の先をつけた、長いやり。' },
@@ -19,7 +19,7 @@ export const ITEMS_CH3 = {
   frost_lance: { name: '氷竜のやり', type: 'weapon', rank: 5, star: true, cat: 'spear', atk: 44, bonus: { agi: 2 }, price: 0, sell: 1300, desc: '氷の竜のキバを先に付けた、冷たいやり。' },
   fire_claw: { name: '炎のツメ', type: 'weapon', rank: 5, star: true, cat: 'claw', atk: 42, bonus: { agi: 3 }, price: 0, sell: 1200, desc: '炎の力が宿るツメ。' },
   // ふしぎなかじ（星の鉄）
-  meteor_sword: { name: '流星の剣', type: 'weapon', rank: 5, star: true, forge: true, cat: 'sword', atk: 50, bonus: { agi: 4, mag: 4 }, price: 0, sell: 2400, desc: '空から落ちた星の鉄を、テツジイがきたえた剣。星のように光る。' },
+  meteor_sword: { name: '流星の剣', type: 'weapon', rank: 5, star: true, forge: true, cat: 'sword', atk: 50, bonus: { agi: 4, mag: 4 }, price: 0, sell: 2400, desc: '空から落ちた星の鉄を、テツジイが鍛えた剣。星のように光る。' },
   frost_robe: { name: '氷のローブ', type: 'armor', rank: 5, forge: true, armorType: 'robe', def: 27, bonus: { mag: 6, heal: 6 }, resist: { ice: 0.8 }, price: 0, sell: 1300, desc: '氷のかけらをぬいこんだローブ。氷に少し強い。' },
   flame_axe: { name: '炎のオノ', type: 'weapon', rank: 5, forge: true, cat: 'axe', atk: 49, bonus: { agi: -2 }, price: 0, sell: 1500, desc: '炎の石をとかしこんだ、赤くかがやくオノ。' },
 
@@ -118,7 +118,7 @@ export const SHOPS_CH3 = {
     more: [{
       show: { all: ['c3_mine'] },
       items: ['steel_sword', 'steel_axe', 'steel_spear', 'steel_bat', 'steel_boomerang'],
-      hello: 'へいらっしゃい！\n鉱山がもどって、ほりたての鉄で鋼の武器をきたえたぜ！\nどれにする？',
+      hello: 'へいらっしゃい！\n鉱山がもどって、ほりたての鉄で鋼の武器を鍛えたぜ！\nどれにする？',
     }],
   },
   kanatoko_armor: {

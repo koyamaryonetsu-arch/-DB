@@ -10,7 +10,7 @@
 //   ・ゴールドフェザー・き眼の力の「動けなく する」は ボスに 効かない（effect r88dq の bind）
 //   ・魔だんじゅうは「呪文を こめて うち出す 道具」（本物の 銃の ようには 書かない）。黒の核しょうは 入れない
 //   作品の 字は 使える 字に 直した（設計書の「実装メモ（G15班）」）
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=b6dbc6652e7c';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=5d42602cea10';
 
 const D = { work: 'dai' };
 const A = { work: 'dai', set: 'aban_mark' };
@@ -27,7 +27,7 @@ const GEAR = {
   r88_da_papnica: { ...weapon('dagger', 'shop'), ...D, name: 'パプニカのナイフ', bonus: { agi: 2 }, look: 'knife', desc: 'パプニカの王家に伝わる、小さなナイフ。お姫様から、勇者の少年におくられた。' },
   r88_da_daisword: { ...weapon('sword', 'den'), ...D, name: 'ダイの剣', fx: [{ k: 'el_bolt', v: 8 }], bonus: { str: 20, agi: 10 }, use: { ability: 'r88u_da_saya' }, look: 'dai', desc: '伝説の名工が、は者のかんむりのオリハルコンで打った、竜の騎士の剣。普通の攻撃が雷になる。使うと、さやにおさめて力をため、次の攻撃がとても強くなる。' },
   r88_da_shinma: { ...weapon('sword', 'den'), ...D, name: '真魔ごう竜剣', fx: [{ k: 'crit', v: 8 }], bonus: { str: 22, def: 10 }, look: 'shinma', desc: '竜の騎士だけが持つことを許された、神々の作った剣。会心の一撃がとても出やすい。' },
-  r88_da_hasha: { ...weapon('sword', 'mei'), ...D, name: 'は者の剣', fx: [{ k: 'crit', v: 6 }], bonus: { str: 6 }, look: 'great', desc: 'ロモスの国の宝の、オリハルコンの剣。会心の一撃が出やすい。は者のかんむりを持って鍛冶屋できたえると……？' },
+  r88_da_hasha: { ...weapon('sword', 'mei'), ...D, name: 'は者の剣', fx: [{ k: 'crit', v: 6 }], bonus: { str: 6 }, look: 'great', desc: 'ロモスの国の宝の、オリハルコンの剣。会心の一撃が出やすい。は者のかんむりを持って鍛冶屋で鍛えると……？' },
   r88_da_crown: { ...head('fu3'), ...D, name: 'は者のかんむり', fx: [{ k: 'def', v: 4 }], desc: 'ロモスの王様が、小さな勇者に送った金のかんむり。じつはオリハルコンでできている。守備力が上がる。' },
   r88_da_booster: { ...weapon('staff', 'shop'), ...D, name: 'マジカルブースター', bonus: { mag: 3 }, look: 'wizard', desc: '先生が、魔法使いの弟子にわたした、始めのつえ。魔法の力を少し強くする。' },
   r88_da_kagayaki: { ...weapon('staff', 'mei'), ...D, name: 'かがやきのつえ', bonus: { mag: 16 }, look: 'star', desc: '魔法使いの少年が持った、光るつえ。攻撃魔力が上がる。' },

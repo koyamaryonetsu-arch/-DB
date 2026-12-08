@@ -102,7 +102,7 @@ const DEEP_GEAR = {
   tmd_great_rock_shield: { ...DS(14), ...dtm('rock', 14), name: '大岩のたて', bonus: { hp: 50, def: 10 }, resist: { paralyze: 0.6, bolt: 0.85 }, desc: '山の大岩をけずって作った、とても重いたて。HPと守りが上がり、マヒしにくい。' },
   tmd_glacier_boomerang: { ...DW('boomerang', 14), ...dtm('ice', 14), name: '氷河のブーメラン', bonus: { agi: 12, str: 8 }, resist: { ice: 0.7 }, onHit: { status: 'paralyze', chance: 0.08 }, desc: '氷河のかけらをけずって作ったブーメラン。素早さが上がり、氷に強い。時々敵を凍らせて動けなくする。' },
   tmd_silver_snow_mail: { ...DA('heavy', 14), ...dtm('ice', 14), name: '白銀の雪のよろい', bonus: { hp: 50, def: 12 }, resist: { ice: 0.6, sleep: 0.7 }, desc: '白銀の雪のように光る、かたいよろい。HPと守りが上がり、氷にとても強い。' },
-  tmd_flame_king_sword: { ...DW('sword', 14), ...dtm('fire', 14), name: '炎の王の剣', bonus: { str: 16, agi: 8 }, resist: { fire: 0.7 }, desc: '火山の奥の王が、炎の中できたえた剣。力と素早さが上がり、炎に強い。' },
+  tmd_flame_king_sword: { ...DW('sword', 14), ...dtm('fire', 14), name: '炎の王の剣', bonus: { str: 16, agi: 8 }, resist: { fire: 0.7 }, desc: '火山の奥の王が、炎の中で鍛えた剣。力と素早さが上がり、炎に強い。' },
   tmd_phoenix_necklace: { ...DC(), ...dtm('fire', 14), name: '火の鳥の首飾り', bonus: { str: 18, mag: 18, def: 14, agi: 14, hp: 52 }, resist: { fire: 0.6, dark: 0.85 }, desc: '火の鳥の羽を、金のくさりでつないだ首飾り。だれでも装備でき、力と魔力と守りとHPが上がる。炎にとても強い。' },
   // ── 第80回 C: 地図 Lv46〜50 の だん15（土・氷・炎 2つずつ。武器 3・よろい 1・かぶと 1・アクセ 1）──
   tmd_ancient_king_spear: { ...DW('spear', 15), ...dtm('ancient', 15), name: '古代の王のやり', bonus: { str: 14, agi: 10, hp: 30 }, resist: { paralyze: 0.6 }, desc: '古代の王国の王が、最後まで手ばなさなかったやり。力と素早さとHPが上がり、マヒしにくい。' },

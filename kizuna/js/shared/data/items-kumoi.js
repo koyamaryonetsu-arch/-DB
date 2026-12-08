@@ -104,7 +104,7 @@ const SKY_RARE = {
 // ───── れん金でしか 作れない ★（data/alchemy.js の KUMOI_RECIPES）─────
 const ALCH = {
   kumo_hagoromo: { ...A('cloth', 8, 3), src: 'alchemy', name: '雲の羽衣', bonus: { agi: 6, mag: 6 }, resist: { wind: 0.8, sleep: 0.6 }, desc: '雲をつむいでおった羽衣。だれでも装備でき、風に強く、ねむりにくい。' },
-  gaia_god_mail: { ...A('heavy', 8, 4), src: 'alchemy', name: '大地神のよろい', bonus: { hp: 30, def: 4 }, resist: { poison: 0.5, paralyze: 0.6 }, desc: '大ムカデのこうらを、大地のかけらできたえたよろい。毒とマヒに強い。' },
+  gaia_god_mail: { ...A('heavy', 8, 4), src: 'alchemy', name: '大地神のよろい', bonus: { hp: 30, def: 4 }, resist: { poison: 0.5, paralyze: 0.6 }, desc: '大ムカデのこうらを、大地のかけらで鍛えたよろい。毒とマヒに強い。' },
 };
 
 for (const it of [...Object.values(RUIN_GEAR), ...Object.values(SKY_RARE), ...Object.values(ALCH), BOSS.mukade_mail]) {

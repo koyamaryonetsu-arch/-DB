@@ -57,7 +57,7 @@ const BOSS = {
   },
   p6t_bell_axe: {
     ...W('axe', 5, 1.46), ...PB, boss: 'carillon', name: 'かねつきの大オノ', bonus: { str: 14, agi: -2 }, crit: 0.04, resist: { dark: 0.7, bolt: 0.8 },
-    desc: 'カリヨンのかねつきハンマーをきたえなおした大オノ。今までのどのオノよりも強い。会心が出やすい。',
+    desc: 'カリヨンのかねつきハンマーを鍛え直した大オノ。今までのどのオノよりも強い。会心が出やすい。',
   },
 };
 
@@ -81,7 +81,7 @@ export const TOWER_TREASURE_FLOORS = {
 export const TOKEI_DROPS = { carillon: ['p6t_bell_charm', 'p6t_bell_axe'] };
 
 // 第2部 第6章 Step 6: 時計塔 6〜10階の 宝箱・第6章クリアの 武器（名前の 約束 docs/plan-ch6.md の 17）。中みは items-tokei6.js
-export { TOKEI_TREASURE_HIGH, C6_CLEAR_WEAPONS, c6ClearPick, TOKEI6_DROPS } from './items-tokei6.js?v=b6dbc6652e7c';
+export { TOKEI_TREASURE_HIGH, C6_CLEAR_WEAPONS, c6ClearPick, TOKEI6_DROPS } from './items-tokei6.js?v=5d42602cea10';
 
 // 読みがな（あいうえお順の ならびかえ）
 export const TOKEI_ITEM_KANA = {

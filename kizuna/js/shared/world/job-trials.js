@@ -4,17 +4,17 @@
 // ・1. 修行（その 職業の 技を、勝った 戦いで N回 使う。world/battles.js が 数える）→ 2. 師しょうのまぼろしと 戦う → 上限が 15・20・25 に
 // ・ひとりずつ（自分の 職業）。師しょうのまぼろしの 戦いには、そばに いる 家族も 入る（とちゅうから かけつけても よい）。
 //   勝っても 上限が 上がるのは 試練を 受けた 人だけ。負けても お金は へらない（その場で 立ち上がる）
-import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=b6dbc6652e7c';
+import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=5d42602cea10';
 import {
   TRIALS, TRIAL_FLAG_TEXT, trialState, acceptTrial, clearTrial, trialName, masterName, trialWords, titleFor, jobTopCap,
-} from '../data/job-trials.js?v=b6dbc6652e7c';
-import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js?v=b6dbc6652e7c';
-import { jobLabel } from '../job-label.js?v=b6dbc6652e7c';
-import { startFixedBattle, battleSessions } from './battles.js?v=b6dbc6652e7c';
-import { partyOf } from './party.js?v=b6dbc6652e7c';
-import { setupTrialPhantom } from '../battle-trial.js?v=b6dbc6652e7c';
+} from '../data/job-trials.js?v=5d42602cea10';
+import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js?v=5d42602cea10';
+import { jobLabel } from '../job-label.js?v=5d42602cea10';
+import { startFixedBattle, battleSessions } from './battles.js?v=5d42602cea10';
+import { partyOf } from './party.js?v=5d42602cea10';
+import { setupTrialPhantom } from '../battle-trial.js?v=5d42602cea10';
 // 第88回 G4班: 試練の ごほうび（world/gacha-r88.js）
-import { trialGiftSteps } from './gacha-r88.js?v=b6dbc6652e7c';
+import { trialGiftSteps } from './gacha-r88.js?v=5d42602cea10';
 
 const say = (text) => ['say', TRIAL_KEEPER, text];
 const note = (text) => ['say', null, text];
@@ -90,7 +90,7 @@ export async function keeperTalk(run) {
     return run.runSteps(steps);
   }
   if (!st.canTake) {
-    steps.push(say(`${trialName(id, T.n, c)}は、${J}の職業レベルが\n${T.needLv}になったら受けられる。（今はLv${st.lv}）`), say('もっと戦って、きたえてくるがよい。'));
+    steps.push(say(`${trialName(id, T.n, c)}は、${J}の職業レベルが\n${T.needLv}になったら受けられる。（今はLv${st.lv}）`), say('もっと戦って、鍛えてくるがよい。'));
     return run.runSteps(steps);
   }
   steps.push(
@@ -165,7 +165,7 @@ export async function trialBattle(run, id, n) {
     lines.push(...trialGiftSteps(c, TRIAL_KEEPER));
     lines.push(say(`見事じゃ。${masterName(id, c)}も、\nきっと、喜んでおるじゃろう。`));
     if (r && r.cap < jobTopCap(id)) lines.push(say(`職業レベルが${r.cap}になったら、\n次の試練を受けに来るがよい。`));
-    else lines.push(say(`これで${jobLabel(id, c)}の試練は、全てこえた。\nLv${r?.cap || jobTopCap(id)}をめざして、きたえるがよい。`));
+    else lines.push(say(`これで${jobLabel(id, c)}の試練は、全てこえた。\nLv${r?.cap || jobTopCap(id)}をめざして、鍛えるがよい。`));
     w.saveNow?.({ urgent: true });
     return run.runSteps(lines);
   }

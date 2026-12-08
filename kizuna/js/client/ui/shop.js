@@ -5,11 +5,11 @@
 //         → 装備品なら「ここで装備していきますか？」→「どなたが装備しますか？」→「今までの〇〇は引き取りましょうか？」
 //   売る: 品物を えらぶ → いくつ？ →「〇〇ゴールドで引き取りましょう。よろしいですか？」はい／いいえ
 // 教会:  おいのりをする／生き返らせる／毒を治す／やめる（寄付の かくにん つき）
-import { rareNameHtml } from './rarity.js?v=b6dbc6652e7c';
-import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js?v=b6dbc6652e7c';
-import { ITEMS, sellPrice } from '../../shared/data/items.js?v=b6dbc6652e7c';
-import { itemCount } from '../../shared/stats.js?v=b6dbc6652e7c';
-import { boardIconURL } from '../render/boards.js?v=b6dbc6652e7c';
+import { rareNameHtml } from './rarity.js?v=5d42602cea10';
+import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js?v=5d42602cea10';
+import { ITEMS, sellPrice } from '../../shared/data/items.js?v=5d42602cea10';
+import { itemCount } from '../../shared/stats.js?v=5d42602cea10';
+import { boardIconURL } from '../render/boards.js?v=5d42602cea10';
 
 // サーバーの へんじを まつ
 export function request(game, msg) {
@@ -218,7 +218,7 @@ export async function churchUI(game, data) {
     await ct.say(line);
     ct.info(null);
     const cmd = await ct.pick([
-      { label: 'おいのりをする', value: 'record' },
+      { label: 'お祈りをする', value: 'record' },
       { label: '生き返らせる', value: 'revive' },
       { label: '毒を治す', value: 'cure' },
       { label: 'やめる', value: 'exit' },
@@ -226,7 +226,7 @@ export async function churchUI(game, data) {
     if (ct.closed) return;
     if (!cmd || cmd.value === 'exit') break;
     if (cmd.value === 'record') {
-      const yes = await ct.ask('神にいのりをささげて、\nここを、いのりの場所として記録しますか？');
+      const yes = await ct.ask('神に祈りをささげて、\nここを、祈りの場所として記録しますか？');
       if (yes === 0) {
         const r = await request(game, { kind: 'church', action: 'record' });
         if (r.ok) game.audio.sfx('heal');
@@ -278,7 +278,7 @@ export async function churchUI(game, data) {
 
 function churchHint(action) {
   const text = {
-    record: 'おいのりをすると、ここが「いのりの場所」になる。\n全員が倒れたときは、最後においのりした教会で目を覚ますよ。',
+    record: 'お祈りをすると、ここが「祈りの場所」になる。\n全員が倒れたときは、最後にお祈りした教会で目を覚ますよ。',
     revive: '死んでしまった仲間を、寄付と引き換えに生き返らせてもらえる。',
     cure: '毒にかかった仲間を、寄付と引き換えに治してもらえる。',
     exit: '',

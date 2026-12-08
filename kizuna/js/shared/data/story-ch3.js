@@ -2,10 +2,10 @@
 // 四ツ影の1人「炎の魔女イグニア」が 竜守りの村の「炎の守り星」を うばい、星竜山の 万年氷を とかしている。
 // 氷の洞窟（ブリザマンモス）→ 鉱山の町カナトコ（マグマゴーレム）→ 温泉の里ユノハ → 炎の山（炎の騎士フレアード）
 // → 竜の試練の神殿（勇気・ちえ・きずな）→ 竜の門 → 星竜山 → 頂上で イグニアを たおすと 星の竜アステルが 目覚める
-import { NORTH_PLACES } from '../maps/north.js?v=b6dbc6652e7c';
-import { CART_RIDES, WISDOM_ORDER, WISDOM_FLAGS, BOND_PLATES, TRIAL_FLAGS, VOLCANO_LEVERS } from '../maps/ch3.js?v=b6dbc6652e7c';
-import { innSteps } from './inn.js?v=b6dbc6652e7c';
-import { C4_LEAD_OBJECTIVE } from './sky.js?v=b6dbc6652e7c';
+import { NORTH_PLACES } from '../maps/north.js?v=5d42602cea10';
+import { CART_RIDES, WISDOM_ORDER, WISDOM_FLAGS, BOND_PLATES, TRIAL_FLAGS, VOLCANO_LEVERS } from '../maps/ch3.js?v=5d42602cea10';
+import { innSteps } from './inn.js?v=5d42602cea10';
+import { C4_LEAD_OBJECTIVE } from './sky.js?v=5d42602cea10';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -302,7 +302,7 @@ export const CH3_SCRIPTS = {
   },
   c3_v_woman: () => S('村のおくさん', '竜守りの一族は、昔から、星の竜のねむりを守ってきたの。', '竜のみこは、竜に歌をささげる大切なお役目。\nユキナちゃんは、まだ小さいのに、えらいわ。'),
   c3_v_oldman: (x) => S('物知りのおじいさん', '神殿の西の奥には、昔星が落ちたあとがあるそうじゃ。\n光る石が、今でも残っておるとか…。',
-    x.flag('c3_mammoth') ? 'カナトコの鍛冶屋のテツジイなら、その石をきたえられるかもしれんのう。' : 'それから…白銀の湖の西の岸から、北へ伸びる細い道がある。\nその先には、秘密の温泉があるといううわさじゃ。'),
+    x.flag('c3_mammoth') ? 'カナトコの鍛冶屋のテツジイなら、その石を鍛えられるかもしれんのう。' : 'それから…白銀の湖の西の岸から、北へ伸びる細い道がある。\nその先には、秘密の温泉があるといううわさじゃ。'),
   c3_v_guard: (x) => (x.flag('c3_gate')
     ? S('門番のゴウ', '竜の門が開いた！\n…言い伝えは、本当だったんだ！')
     : x.flag('c3_flare')
@@ -499,7 +499,7 @@ export const CH3_SCRIPTS = {
     } else if (!x.flag('q_smith_talk')) {
       steps.push(
         ...S('鍛冶屋のテツジイ', 'ふぉっふぉっ、わしはテツジイ。この町一番の鍛冶屋じゃ。',
-          '昔、空から星が落ちてのう。\nその「星の鉄」できたえた剣は、星のように光ったそうじゃ。',
+          '昔、空から星が落ちてのう。\nその「星の鉄」で鍛えた剣は、星のように光ったそうじゃ。',
           '神殿の西の奥に、星の落ちたあとがあると聞く。\nもし星の鉄を見つけたら、わしのところへ持ってきておくれ。'),
         ['flag', 'q_smith_talk'],
       );

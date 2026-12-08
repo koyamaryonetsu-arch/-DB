@@ -4,7 +4,7 @@
 // マップは maps/labyrinth.js、ボスは data/monsters-lab.js
 import {
   LAB_FLAGS, WARP_FLAGS, REST_FLOORS, LAB_NAMES, FLOOR_POS, CITY_POS, ringPos, labMapId, LAB_FLOORS,
-} from '../maps/labyrinth.js?v=b6dbc6652e7c';
+} from '../maps/labyrinth.js?v=5d42602cea10';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -115,7 +115,7 @@ function dragonEvent() {
     ['bgm', null],
     ...N('古竜オルドラは、静かに目を閉じた…。'),
     ...S('古竜オルドラ', '……見事だ。', 'おまえたちの力は、一人の力ではない。\nたがいを信じ合う、きずなの力だ。'),
-    ...S('古竜オルドラ', '約束どおり、わたしの力を分けよう。\nこのうろこを持っていけ。', '…きたえる者がいれば、よい武器になるだろう。'),
+    ...S('古竜オルドラ', '約束どおり、わたしの力を分けよう。\nこのうろこを持っていけ。', '…鍛える者がいれば、よい武器になるだろう。'),
     ['item', 'old_dragon_scale', 1],
     ...S('古竜オルドラ', 'それから、空のかなたへ旅立った、わが友…星の竜によろしくな。',
       '空にうかぶ島が、少しずつ下りてきていると、地の底でも感じる…。\n大きなことが、また起こるのかもしれぬ。'),
@@ -200,7 +200,7 @@ export const LAB_SCRIPTS = {
   },
 
   // ───── 地下6階: 王の 書庫 ─────
-  lab_books: () => N('古い本棚だ。', '石の板の本に、こう書いてある。\n「竜のうろこは、鉄よりかたく、羽よりかるい。\nきたえれば、竜のように光る武器となる」'),
+  lab_books: () => N('古い本棚だ。', '石の板の本に、こう書いてある。\n「竜のうろこは、鉄よりかたく、羽よりかるい。\n鍛えれば、竜のように光る武器となる」'),
 
   // ───── 地下8階: 古代の 番兵 ─────
   lab_guards: (x) => (x.flag(F.guards) ? [] : [

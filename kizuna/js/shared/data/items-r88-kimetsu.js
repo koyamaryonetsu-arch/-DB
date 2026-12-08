@@ -4,14 +4,14 @@
 //   ・柱 9人の 刀（そろい hashira9。持って いる 数で しょう号）。日輪刀は 持ち主の 呼吸で 色が かわる
 //   ・今 ある 日輪刀・炎の羽織 は こわさず、作品の 品として 数える（R88_TAG_KIMETSU。強さ・手に入れ方は かえない）
 //   ・入れない 品: 鬼の 血鬼術・本物の 銃（設計書 3-4）。こわい 名前は やさしく した
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=b6dbc6652e7c';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=5d42602cea10';
 
 const K = { work: 'kimetsu' };
 const H = { work: 'kimetsu', set: 'hashira9' };
 
 const GEAR = {
   // ───── 主人公の 刀（日輪刀から 生まれ変わる）─────
-  r88_km_tsuba: { ...weapon('sword', 'mei'), ...K, name: '炎のつばの黒い日輪刀', fx: [{ k: 'el_fire', v: 6 }], bonus: { str: 6, agi: 4 }, look: 'katana', desc: 'からくり人形の中から出てきた古い刀を、きたえ直した黒い日輪刀。炎の形のつばは、炎柱の弟からもらった物。普通の攻撃が炎になる。' },
+  r88_km_tsuba: { ...weapon('sword', 'mei'), ...K, name: '炎のつばの黒い日輪刀', fx: [{ k: 'el_fire', v: 6 }], bonus: { str: 6, agi: 4 }, look: 'katana', desc: 'からくり人形の中から出てきた古い刀を、鍛え直した黒い日輪刀。炎の形のつばは、炎柱の弟からもらった物。普通の攻撃が炎になる。' },
   r88_km_kakuto: { ...weapon('sword', 'den'), ...K, name: '赤く光る日輪刀', fx: [{ k: 'slay_demon', v: 8 }], bonus: { str: 20, agi: 10 }, use: { ability: 'r88u_km_kakuto' }, look: 'katana', desc: '強い思いで、真っ赤に染まった日輪刀。悪魔系の敵に大きなダメージ。使うと、赤い刀で敵1体に炎の一撃。' },
   // ───── 柱 9人の 刀（そろい）─────
   r88_km_mizu: { ...weapon('sword', 'mei'), ...H, name: '水の日輪刀', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 6 }, look: 'katana', desc: '水柱の、青くすんだ日輪刀。静かな水面のように、どんな攻撃もうけ流す。敵の攻撃をかわしやすくなる。' },

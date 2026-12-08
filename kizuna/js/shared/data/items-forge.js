@@ -8,18 +8,18 @@
 //           むかし きたえた 店の 品（+1〜）は セーブが こわれない ように 今までどおり 作っておく（rankLimit）
 //   base: もとの 装備の ID / plus: きたえた 回数。みため・エフェクト・読みがなは もとの 装備と おなじ
 
-import { isShopGear } from './items-rare.js?v=b6dbc6652e7c';
+import { isShopGear } from './items-rare.js?v=5d42602cea10';
 
 export const ITEMS_FORGE = {
   // ───── 素材 ─────
   beast_fang: { name: 'けもののキバ', type: 'mat', price: 0, sell: 6, desc: '魔物のするどいキバ。不思議な鍛冶の素材になる。' },
-  iron_shard: { name: '鉄のかけら', type: 'mat', price: 0, sell: 10, desc: '鉄の塊のかけら。武器や防具をきたえるのに使う。' },
+  iron_shard: { name: '鉄のかけら', type: 'mat', price: 0, sell: 10, desc: '鉄の塊のかけら。武器や防具を鍛えるのに使う。' },
   magic_powder: { name: '魔法の粉', type: 'mat', price: 0, sell: 14, desc: 'きらきら光る不思議な粉。つえやローブの素材になる。' },
   wind_feather: { name: '風の羽', type: 'mat', price: 0, sell: 12, desc: '風をまとった鳥の羽。軽い装備の素材になる。' },
   pretty_shell: { name: 'きれいな貝殻', type: 'mat', price: 0, sell: 12, desc: '海辺で拾える、つやつやの貝殻。' },
   silver_shard: { name: '銀のかけら', type: 'mat', price: 0, sell: 30, desc: 'かがやく銀のかけら。強い装備を作るのに使う。' },
   // 第65回: 限界とっぱ（data/forge.js の upgradeCost。上限まで きたえた 装備を さらに ★1〜★3 に）
-  limit_stone: { name: '限界の石', type: 'mat', price: 0, sell: 150, desc: '上限まできたえた装備の、限界をこえさせるふしぎな石。鍛冶屋で使う。' },
+  limit_stone: { name: '限界の石', type: 'mat', price: 0, sell: 150, desc: '上限まで鍛えた装備の、限界をこえさせるふしぎな石。鍛冶屋で使う。' },
   dragon_scale: { name: '竜のうろこ', type: 'mat', price: 0, sell: 50, desc: '海蛇が落とす、とてもかたい竜のうろこ。' },
 
   // ───── ふしぎなかじで 作る 装備（店では 売っていない）─────
@@ -27,7 +27,7 @@ export const ITEMS_FORGE = {
   wolf_claw: { name: 'ウルフクロー', type: 'weapon', rank: 2, forge: true, cat: 'claw', atk: 14, bonus: { agi: 3 }, price: 0, sell: 110, desc: 'けもののキバを並べたツメ。軽くて素早くふるえる。' },
   jelly_robe: { name: 'ぷるぷるのローブ', type: 'armor', rank: 2, forge: true, armorType: 'robe', def: 10, bonus: { mag: 3, heal: 3 }, price: 0, sell: 110, desc: 'ぷるりんゼリーで固めた、やわらかいローブ。' },
   fang_charm: { name: 'キバのお守り', type: 'acc', rank: 2, forge: true, bonus: { str: 3, agi: 3 }, price: 0, sell: 120, desc: '力と素早さが少し上がるお守り。' },
-  flame_sword: { name: '炎の剣', type: 'weapon', rank: 3, forge: true, cat: 'sword', atk: 25, bonus: { mag: 3 }, price: 0, sell: 420, desc: '魔法の粉をまぜてきたえた、赤くかがやく剣。' },
+  flame_sword: { name: '炎の剣', type: 'weapon', rank: 3, forge: true, cat: 'sword', atk: 25, bonus: { mag: 3 }, price: 0, sell: 420, desc: '魔法の粉をまぜて鍛えた、赤くかがやく剣。' },
   feather_hat: { name: '羽のぼうし', type: 'head', rank: 3, forge: true, def: 6, bonus: { agi: 4 }, price: 0, sell: 210, desc: '風の羽をかざったぼうし。だれでも装備できる。' },
   shell_mail: { name: '貝殻のよろい', type: 'armor', rank: 3, forge: true, armorType: 'cloth', def: 15, resist: { ice: 0.8 }, price: 0, sell: 330, upMat: 'pretty_shell', desc: 'きれいな貝殻を並べたよろい。だれでも装備でき、氷に少し強い。' },
   wind_brooch: { name: '風のブローチ', type: 'acc', rank: 3, forge: true, bonus: { agi: 6, mp: 6 }, price: 0, sell: 250, desc: '素早さとMPが上がるブローチ。' },

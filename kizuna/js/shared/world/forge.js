@@ -1,15 +1,15 @@
 // ふしぎなかじ屋（作る・きたえる）の そうさ
-import { ITEMS } from '../data/items.js?v=b6dbc6652e7c';
-import { FORGES } from '../data/facilities.js?v=b6dbc6652e7c';
-import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=b6dbc6652e7c';
-import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=b6dbc6652e7c';
-import { partyOf } from './party.js?v=b6dbc6652e7c';
-import { BAG_STACK } from './bank.js?v=b6dbc6652e7c';
-import { forgePotGift } from './alchemy.js?v=b6dbc6652e7c';
-import { salvageOf, salvageBlock } from '../data/salvage.js?v=b6dbc6652e7c';
-import { LB_MAX } from '../data/items-forge.js?v=b6dbc6652e7c';
+import { ITEMS } from '../data/items.js?v=5d42602cea10';
+import { FORGES } from '../data/facilities.js?v=5d42602cea10';
+import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=5d42602cea10';
+import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=5d42602cea10';
+import { partyOf } from './party.js?v=5d42602cea10';
+import { BAG_STACK } from './bank.js?v=5d42602cea10';
+import { forgePotGift } from './alchemy.js?v=5d42602cea10';
+import { salvageOf, salvageBlock } from '../data/salvage.js?v=5d42602cea10';
+import { LB_MAX } from '../data/items-forge.js?v=5d42602cea10';
 // 第88回: 生まれ変わりの 条件（shared/gear-r88.js）
-import { rebirthNeedLack } from '../gear-r88.js?v=b6dbc6652e7c';
+import { rebirthNeedLack } from '../gear-r88.js?v=5d42602cea10';
 
 export function forgeInfo(world, s, place) {
   const f = FORGES[place] || FORGES.town;
@@ -59,10 +59,10 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
       const cost = upgradeCost(msg.id, c);
       if (!cost) {
         // 第35回: 店で 買える 装備（★1）は きたえられない
-        if (isShopForge(msg.id)) return reply(false, 'それは店で売っている品だな。\n店の品（★1）は、きたえられないんだ。');
+        if (isShopForge(msg.id)) return reply(false, 'それは店で売っている品だな。\n店の品（★1）は、鍛えられないんだ。');
         const top = maxPlus(msg.id, c);
         if (top && (ITEMS[msg.id]?.lb || 0) >= LB_MAX) return reply(false, `それは、もう★${LB_MAX}まで限界突破しているな。\nこれ以上は、わしにもむりだ。`);
-        return reply(false, top ? `それは、これ以上きたえられないな。\n（その装備は+${top}まで。ランクが高い装備ほど、たくさんきたえられる）` : 'それは、きたえられないな。');
+        return reply(false, top ? `それは、これ以上鍛えられないな。\n（その装備は+${top}まで。ランクが高い装備ほど、たくさん鍛えられる）` : 'それは、鍛えられないな。');
       }
       // who … 装備している 人（じぶん か じぶんの 仲間）。ない ときは ふくろの 品
       const owner = msg.who ? ownChar(s, msg.who) : null;
