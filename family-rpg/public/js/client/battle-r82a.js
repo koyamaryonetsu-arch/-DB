@@ -1,14 +1,14 @@
 // 第82回 A班: 犬夜叉の 系統の 戦いの 画面（shared/battle-r82a.js の しくみを 見せる）
 //  ・ようかい化（pub の youkai 1）: 仲間の まどに 赤い「ようかい化」の 札。家族の ほかの 人の 画面にも 出る（pub は みんなに とどく）
-//    「めいれいさせろ」の 人には、コマンドの かわりに「ようかい化して、命令が とどかない…」（renderCmdIdle）
+//    （第118回 R1: ようかい化の 間も 命令 できる。前の「命令が とどかない…」の 文〈youkaiWaitText〉は なくした）
 //    はじまった 時は バナー「ようかい化！」と まどが 赤く 光る。もどった 時は まどが 白く 光る
-//  ・大よう化・せいぎょ（youkai 2）: むらさきの「大よう化」の 札（命令は できる）
+//  ・大よう化・せいぎょ（youkai 2）: むらさきの「大よう化」の 札
 //  ・おすわり！（osuwari）: 「おすわり」の 札（次の ダメージが 半分）
 //  ・ばくりゅうはの かまえ（stance 'bakuryu'）: 「かまえ」の 札
 //  ・ばくりゅうはで 返した（ev.bakuryuRet）: 敵の 行動の あとで バナー「ばくりゅうは！」と うずの えんしゅつ（render/battlefx-r82a.js の r82a_bakuryu）、
 //    そのあとで 敵の ダメージの 数（ev.results から ぬいて、えんしゅつに 合わせて 出す）
 //  ・受けなかった かまえの 風の 一ふり（ev.bakuryuSwing）: 敵に 小さな 風の えんしゅつ
-// client/battle.js の アクションの とちゅう（r82aPresent）・renderCmdIdle（youkaiWaitText）・battle-buffs.js の 札（r82aMarks）から よぶ
+// client/battle.js の アクションの とちゅう（r82aPresent）・battle-buffs.js の 札（r82aMarks）から よぶ
 
 const CSS = `
 .b-mem .sts .bm.yk { color: #ff8a8a; background: rgba(255, 40, 60, 0.22); }
@@ -31,11 +31,6 @@ export function r82aMarks(a) {
   if (a.osuwari) out.push({ text: 'おすわり', cls: 'os' });
   if (a.stance === 'bakuryu') out.push({ text: '構え', cls: 'up' });
   return out;
-}
-
-// 「めいれいさせろ」の 人の コマンドの ところ（ようかい化の 間）
-export function youkaiWaitText(a) {
-  return a?.youkai === 1 ? '妖怪化して、命令が届かない…（HPが半分より上にもどるか「おすわり！」でもどる）' : '';
 }
 
 // アクションの えんしゅつ（client/battle.js の 表示の とちゅう。apply の 前に よぶ）

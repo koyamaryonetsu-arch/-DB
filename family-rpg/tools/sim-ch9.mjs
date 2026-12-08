@@ -151,9 +151,18 @@ export function shopUpTo9(boss) {
   });
 }
 
+// 第118回 R1: EXTRAJOBS=warrior,mage,… … 人に マスターした 職業を 足す（転職して ほかの 系統の 技も 覚えた 人の 物さし。
+//   転職の ペナルティを なくした 前と 後で くらべる。docs/plan-r118-trim.md の「R1の 実装メモ」）
+export function addExtraJobs9(c) {
+  for (const j of (process.env.EXTRAJOBS || '').split(',').filter(Boolean)) {
+    if (!JOBS[j]) throw new Error(`EXTRAJOBS: ${j}`);
+    if (!c.jobs[j]) c.jobs[j] = { lv: 10, b: 999 };
+  }
+  return c;
+}
 export function ch9Party(boss, lv, kit = KIT9) {
   return CH6_JOBS.map(([job, name]) => {
-    const c = jobChar(job, lv, 10, name, kit === 'shop' ? shopUpTo9(boss) : shop9(boss));
+    const c = addExtraJobs9(jobChar(job, lv, 10, name, kit === 'shop' ? shopUpTo9(boss) : shop9(boss)));
     const k = kit === true ? CH9_KIT[boss]?.[job] || [] : [];
     SLOTS.forEach((sl, i) => {
       if (!k[i]) return;

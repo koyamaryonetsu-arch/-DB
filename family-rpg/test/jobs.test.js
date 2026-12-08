@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { JOBS, ALL_JOBS, JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, JOB_MAX_LEVEL, jobBattlesForLevel, jobBases } from '../public/js/shared/data/jobs.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import {
-  newCharacter, changeJob, jobUnlocked, gainJobBattles, jobTrainMult, migrateJobs, comboAllowed, penaltyFor, learnedAbilities, fullHeal, gainExp, expForLevel,
+  newCharacter, changeJob, jobUnlocked, gainJobBattles, jobTrainMult, migrateJobs, comboAllowed, mpCost, jobPower, learnedAbilities, fullHeal, gainExp, expForLevel,
 } from '../public/js/shared/stats.js';
 import { Battle } from '../public/js/shared/battle.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -120,14 +120,18 @@ test('掛け合わせ技は もとの 職業を あわせもつ 上級職以上 
   assert.equal(b.command(b.allies[0].id, { type: 'ability', id: 'medoro', target: b.enemies[0].id }, 's1').ok, false);
 });
 
-test('上級職は もとの 基本職の わざを ペナルティなしで 使える', () => {
+// 第118回 R1（K5）: 前は ほかの 系統の 技に ペナルティが あった。今は どの 技も 同じ MP・同じ 威力
+test('上級職は もとの 基本職の わざも、ほかの 系統の わざも ペナルティなしで 使える', () => {
   const c = newCharacter({ id: 'a', name: 'a', job: 'warrior' });
   master(c, 'warrior', 'monk');
-  changeJob(c, 'battlemaster');
-  assert.equal(penaltyFor(c, 'daichi').penalized, false, '大地斬');
-  assert.equal(penaltyFor(c, 'seiken').penalized, false, 'せいけんづき');
   master(c, 'mage');
-  assert.equal(penaltyFor(c, 'mera').penalized, true, 'メラは ほかの 系統');
+  const mage = { ...c, job: 'mage' };
+  changeJob(c, 'battlemaster');
+  for (const id of ['daichi', 'seiken', 'mera']) {
+    assert.equal(jobPower(c, id), 1 + 0.04 * 9, id);
+    assert.ok(learnedAbilities(c).includes(id), id);
+  }
+  assert.equal(mpCost(c, 'mera'), mpCost(mage, 'mera'), 'メラ（ほかの 系統）も 魔法使いの 時と 同じ MP');
 });
 
 test('まえの バージョンの 職業レベル（1〜20）を 1〜10に なおす', () => {

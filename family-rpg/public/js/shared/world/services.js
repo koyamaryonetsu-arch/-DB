@@ -10,7 +10,7 @@ import { JOBS, ALL_JOBS, jobReqText, BODY_NAMES } from '../data/jobs.js';
 import { ABILITIES } from '../data/abilities.js';
 import { abilityFor, abilityLabel, isMasc } from '../ability-label.js';
 import { jobLabel } from '../job-label.js';
-import { addItem, removeItem, itemCount, canEquipChar, changeJob, computeStats, learnedAbilities, mpCost, penaltyFor, fullHeal } from '../stats.js';
+import { addItem, removeItem, itemCount, canEquipChar, changeJob, computeStats, learnedAbilities, mpCost, jobPower, fullHeal } from '../stats.js';
 // 第50回 D4: 上の 職業の 技ほど 回復が 多い（フィールドでも おなじ。skill-tier.js）
 import { skillMods } from '../skill-tier.js';
 // 第87回 A班: 回復の 魔力の 伸び（戦いの 中の 味方と おなじ。頭打ちの あとも 3分の 1 で のびる。pow-scale.js）
@@ -620,7 +620,7 @@ export function menuAction(world, s, msg) {
       if (FIELD27_EFFECTS.has(a.effect?.type)) return castField27(world, s, caster, msg.id, reply);
       const cost = mpCost(caster, msg.id);
       if (caster.mp < cost) return reply(false, 'MPが足りない！');
-      const pen = penaltyFor(caster, msg.id);
+      const pen = { powMult: jobPower(caster, msg.id) };
       const targets = a.target === 'allies' ? allRefs(world, s).map((r) => refChar(world, s, r)).filter(Boolean) : [refChar(world, s, msg.ref)].filter(Boolean);
       if (!targets.length) return reply(false, '');
       const texts = [];
@@ -832,7 +832,7 @@ function fullHealBySpells(world, s) {
         if (sealed && spellSealed(a)) continue;
         const cost = mpCost(ch, id);
         if (ch.mp < cost) continue;
-        const pen = penaltyFor(ch, id);
+        const pen = { powMult: jobPower(ch, id) };
         const hm = skillMods(ch, id).healMul;
         const amt = expectedHeal(ch, a.effect, pen.powMult * hm);
         // 役に立つ 回復量（あふれた ぶんは むだ）

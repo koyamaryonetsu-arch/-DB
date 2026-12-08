@@ -7,7 +7,7 @@ import { jobChar } from './sim-jobs.mjs';
 import { Battle } from '../public/js/shared/battle.js';
 import { JOBS, ALL_JOBS } from '../public/js/shared/data/jobs.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
-import { penaltyFor } from '../public/js/shared/stats.js';
+import { jobPower } from '../public/js/shared/stats.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { genkiTotal, genkiDamage } from '../public/js/shared/battle-genki.js';
 
@@ -29,7 +29,7 @@ function bestAll(job, lv, R) {
   for (const [, id] of JOBS[job].learn || []) {
     const a = ABILITIES[id];
     if (!a || a.target !== 'enemies' || !a.effect) continue;
-    const e = a.effect, pm = penaltyFor(c, id).powMult;
+    const e = a.effect, pm = jobPower(c, id);
     let d = 0;
     if (e.type === 'phys') d = b.calcPhys(me, t, e, pm, e.element || 'phys', true).dmg * (e.hits > 1 ? e.hits : 1) / (e.random ? 2 : 1);
     else if (e.type === 'magic') d = b.calcMagic(me, t, e, pm, true).dmg;
@@ -42,7 +42,7 @@ for (const [lv, R] of [[60, 9], [70, 10], [80, 10]]) {
   const chars = PARTY.map((j, i) => jobChar(j, lv, R, `p${i}`));
   const b = new Battle({ rng: makeRng(1), allies: chars.map((char, i) => ({ char, controller: i ? undefined : 's1', auto: !!i })), enemies: ['rockman'], canFlee: false });
   const t = foe(b), me = b.allies[0];
-  const pm = penaltyFor(chars[0], 's3_genki').powMult;
+  const pm = jobPower(chars[0], 's3_genki');
   const eff = ABILITIES.s3_genki.effect;
   const hps = b.allies.map((x) => x.maxHp);
   const full = genkiTotal(hps), half = genkiTotal(hps.map((h) => Math.floor(h / 2)));

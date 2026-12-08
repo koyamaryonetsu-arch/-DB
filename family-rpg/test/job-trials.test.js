@@ -24,7 +24,7 @@ import { setupTrialPhantom, phantomSkills } from '../public/js/shared/battle-tri
 import { jobGrants } from '../public/js/shared/job-bonus.js';
 import { mirrorSkillOk } from '../public/js/shared/battle-temple.js';
 import {
-  newCharacter, computeStats, gainJobBattles, gainExp, expForLevel, jobProgress, jobMastered, jobUnlocked, learnedAbilities, penaltyFor,
+  newCharacter, computeStats, gainJobBattles, gainExp, expForLevel, jobProgress, jobMastered, jobUnlocked, learnedAbilities, mpCost,
   jobPower, masteredJobs, fullHeal,
 } from '../public/js/shared/stats.js';
 import { Battle } from '../public/js/shared/battle.js';
@@ -167,7 +167,7 @@ test('上限: 試練を 越えないと Lv10 で 止まる・越えると 続き
   assert.deepEqual(gainJobBattles(w, 9999), []);
 });
 
-test('マスター: Lv10 より 上でも「マスター」の あつかい（なる じょうけん・軽い ペナルティ・ひらめき・家族に 送る 職業）', () => {
+test('マスター: Lv10 より 上でも「マスター」の あつかい（なる じょうけん・ひらめき・家族に 送る 職業）', () => {
   const c = heroChar(15, { tr: 1 });
   for (const r of JOBS.hero.req) c.jobs[r] = { lv: 10, b: 999 };
   assert.ok(jobMastered(c, 'hero'));
@@ -176,10 +176,11 @@ test('マスター: Lv10 より 上でも「マスター」の あつかい（�
   c.jobs.god_hand = { lv: 20, b: 9999, tr: 2 };
   c.jobs.daikenja = { lv: 15, b: 9999, tr: 1 };
   assert.ok(jobUnlocked(c, 'loto_hero'));
-  // 今の 職業で ない 勇者の 技: マスターなので ペナルティが 軽い
+  // 今の 職業で ない 勇者の 技: 第118回 R1 から ペナルティは ない（勇者の 時と 同じ MP）
+  const mp = mpCost({ ...c, job: 'hero' }, 'hr_gigadein');
   c.job = 'warrior';
   c.jobs.warrior = { lv: 1, b: 0 };
-  assert.match(penaltyFor(c, 'hr_gigadein').label, /マスターしたので軽め/);
+  assert.ok(mpCost(c, 'hr_gigadein') <= mp);
 });
 
 // ───────────── Lv11〜 の 強さ ─────────────

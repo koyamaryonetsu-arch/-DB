@@ -6,7 +6,7 @@ import { Battle, BUFF_STACK } from '../public/js/shared/battle.js';
 import { decideAlly } from '../public/js/shared/ai.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { JOBS } from '../public/js/shared/data/jobs.js';
-import { newCharacter, gainExp, expForLevel, fullHeal, mpCost, penaltyFor } from '../public/js/shared/stats.js';
+import { newCharacter, gainExp, expForLevel, fullHeal, mpCost, jobPower } from '../public/js/shared/stats.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { skillTier, tierMods, skillMods, isSupportSkill, TIER_MODS, DUAL_TIER } from '../public/js/shared/skill-tier.js';
 import { battleSkillText } from '../public/js/client/ui/skillinfo.js';
@@ -77,7 +77,7 @@ test('ランクの こうかの 表', () => {
   assert.equal(skillMods(null, 'hk_ikari'), TIER_MODS[0]);
 });
 
-test('消費MP: ランクの ぶん へる（四捨五入・1より 下に しない・転職の ペナルティは その あと）', () => {
+test('消費MP: ランクの ぶん へる（四捨五入・1より 下に しない。第118回 R1: 転職の ペナルティは ない）', () => {
   const hk = hero('a', 'hakaishin');
   assert.equal(ABILITIES.hk_ikari.mp, 12);
   assert.equal(mpCost(hk, 'hk_ikari'), 8, '12×0.7=8.4 → 8');
@@ -98,9 +98,9 @@ test('消費MP: ランクの ぶん へる（四捨五入・1より 下に し�
     else assert.equal(mpCost(c, id), 0, id);
     assert.ok(mpCost(c, id) <= (a.mp || 0), id);
   }
-  // 転職の ペナルティは ランクで へった MP に かかる（僧侶が 天使の…ではなく ベホマズンを 使う: 呪文 1.5倍）
+  // 第118回 R1（K5）: ほかの 職業で 使っても ランクで へった MP の まま（前は 呪文 1.5倍）
   const off = { job: 'warrior', jobs: { warrior: { lv: 10 }, high_priest: { lv: 1 } } };
-  assert.equal(mpCost(off, 'hp_behomazun'), Math.ceil(24 * 1.5));
+  assert.equal(mpCost(off, 'hp_behomazun'), 24);
   // 魔物の 仲間は そのまま
   assert.equal(mpCost({ species: 'slime' }, 'hk_ikari'), 12);
   // ダメージの 技は ランクが 上でも そのまま（補助・回復の 技だけ）
@@ -181,7 +181,7 @@ test('デバフ: 超級職以上は 2段階・回数も 伸びる（かかる �
 });
 
 test('回復: ランクで 回復の 量が 増える（回復の 技・生き返り）', () => {
-  // 1回ぶんの 平均 ÷ 職業レベルの 威力（penaltyFor の powMult）
+  // 1回ぶんの 平均 ÷ 職業レベルの 威力（jobPower）
   const avg = (job, id, n = 40) => {
     let sum = 0, pm = 1;
     for (let i = 0; i < n; i++) {
@@ -190,7 +190,7 @@ test('回復: ランクで 回復の 量が 増える（回復の 技・生き�
       w.maxHp = 9999;
       w.hp = 1;
       c.healPow = 0; // 回復魔力の ぶんを そろえる
-      pm = penaltyFor(c.penChar, id).powMult;
+      pm = jobPower(c.penChar, id);
       act(b, c, { type: 'ability', id, target: w.id });
       sum += w.hp - 1;
     }
@@ -268,7 +268,7 @@ test('せつめいの 文: 本当の MP・2段階・回数・回復の 量', () 
   const pl = { job: 'paladin', jobs: { paladin: { lv: 10 } } };
   assert.match(battleSkillText('pl_aegis', pl), /MP7・.*守備力1\.3倍・4回行動の間|MP7・.*守備力1\.25倍・4回行動の間/s);
   const lt = { job: 'loto_hero', jobs: { loto_hero: { lv: 10 } } };
-  const pm = penaltyFor(lt, 'lt_inori').powMult;
+  const pm = jobPower(lt, 'lt_inori');
   assert.ok(battleSkillText('lt_inori', lt).includes(`HPを約${Math.round(175 * (pm * 1.2))}〜${Math.round(215 * (pm * 1.2))}回復`));
   // 基本職は 前の まま
   const pr = { job: 'performer', jobs: { performer: { lv: 10 } } };

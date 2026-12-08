@@ -6,7 +6,7 @@ import { JOBS, ALL_JOBS } from '../../shared/data/jobs.js';
 import { jobLabel } from '../../shared/job-label.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
 import { MONSTER_FRIENDS } from '../../shared/data/companions.js';
-import { computeStats, canEquip, canEquipChar, canEquipMonster, monsterGear, penaltyFor, mpCost, comboJobNames, comboAllowed, jobPower } from '../../shared/stats.js';
+import { computeStats, canEquip, canEquipChar, canEquipMonster, monsterGear, mpCost, comboJobNames, comboAllowed, jobPower } from '../../shared/stats.js';
 import { attackReach } from '../../shared/battle.js';
 import { maxPlus } from '../../shared/data/forge.js';
 import { SKILL_UPS } from '../../shared/data/skill-ups.js';
@@ -260,7 +260,7 @@ export function diffText(diffs) {
   return diffs.map((x) => `${x.name}${x.d > 0 ? '+' : ''}${x.d}`).join(' ');
 }
 
-// brief: 戦いの 小さな まど よう（見出し・MP・せつめい・ペナルティ だけ）
+// brief: 戦いの 小さな まど よう（見出し・MP・せつめい だけ）
 // 技の みじかい せつめい（メニューの リストで 名前の 下に 出す）
 export function skillBrief(a) {
   if (!a) return '';
@@ -277,10 +277,6 @@ export function abilityDetail(id, char, { brief = false } = {}) {
     lines.push(`【${abilityTypeText(a)}】MP${cost}・${targetText(a)}`);
     lines.push(a.desc || '');
     if (a.kind === 'combo' && char?.job && !comboAllowed(char, id)) lines.push('⚠ 今の職業では使えない');
-    else if (char) {
-      const p = penaltyFor(char, id);
-      if (p.penalized) lines.push(`⚠ ${p.label}`);
-    }
     return lines.filter(Boolean).join('\n');
   }
   lines.push(`【${abilityTypeText(a)}】`);
@@ -300,10 +296,6 @@ export function abilityDetail(id, char, { brief = false } = {}) {
   }
   if (a.weapon === 'blade') lines.push('剣・短剣・オノが必要');
   if (a.weapon === 'fist') lines.push('ツメか素手で使う');
-  if (char) {
-    const p = penaltyFor(char, id);
-    if (p.penalized) lines.push(`⚠ 転職ペナルティ: ${p.label}`);
-  }
   return lines.filter(Boolean).join('\n');
 }
 

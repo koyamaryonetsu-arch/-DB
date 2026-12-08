@@ -9,7 +9,7 @@ import { isMasc, jobFor, jobLabel, jobShort, jobHint } from '../public/js/shared
 import { isMasc as abilityIsMasc } from '../public/js/shared/ability-label.js';
 import { DUAL_TECHS, dualNeedText, groupJobText, groupName } from '../public/js/shared/data/dual.js';
 import { growthSummary } from '../public/js/shared/world/growth.js';
-import { penaltyFor, comboJobNames, sanitizeLook } from '../public/js/shared/stats.js';
+import { comboJobNames, sanitizeLook } from '../public/js/shared/stats.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { abilityDetail, whoCanEquip } from '../public/js/client/ui/info.js';
 import { checkText } from '../tools/kanji-check.mjs';
@@ -175,10 +175,11 @@ test('合体技の 必要な 職業（見ている 人で 決める）・技の 
   const pcGirl = { ...pcBoy, look: GIRL };
   assert.ok(abilityDetail('bs_kizuna', pcBoy).includes('覚えた職業: 仮面のしんし'), abilityDetail('bs_kizuna', pcBoy));
   assert.ok(abilityDetail('bs_kizuna', pcGirl).includes('覚えた職業: 美少女戦士'));
-  // ほかの 職業で 使う ときの ペナルティの 文（「〇〇の技：MP…」）
+  // ほかの 職業で 使う ときも「覚えた職業」は 見ている 人の 名前（第118回 R1: 転職の ペナルティの 文は なくした）
   const other = (look) => ({ job: 'warrior', jobs: { warrior: { lv: 1 }, sailor_moon: { lv: 3 } }, look, level: 30 });
-  assert.ok(penaltyFor(other(BOY), 'mn_stick').label.startsWith('タキシード仮面の技：'), penaltyFor(other(BOY), 'mn_stick').label);
-  assert.ok(penaltyFor(other(GIRL), 'mn_stick').label.startsWith('セーラームーンの技：'));
+  assert.ok(abilityDetail('mn_stick', other(BOY)).includes('覚えた職業: タキシード仮面'), abilityDetail('mn_stick', other(BOY)));
+  assert.ok(abilityDetail('mn_stick', other(GIRL)).includes('覚えた職業: セーラームーン'));
+  assert.doesNotMatch(abilityDetail('mn_stick', other(BOY)), /ペナルティ|の技：/);
   // 掛け合わせ技の 職業・装備できる 職業（いまは 美少女戦士が 出ない が、見ている 人を うけとる）
   for (const id of Object.keys(ABILITIES).filter((x) => ABILITIES[x].kind === 'combo').slice(0, 5)) assert.deepEqual(comboJobNames(id, boy), comboJobNames(id), id);
   assert.equal(whoCanEquip('tiara_boomerang', null, boy).replace(/仮面のしんし/g, '美少女戦士').replace(/配管工/g, 'ももの姫'), whoCanEquip('tiara_boomerang', null, girl));

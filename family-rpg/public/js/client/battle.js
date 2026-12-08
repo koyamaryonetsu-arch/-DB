@@ -10,7 +10,7 @@ import { jobShort } from '../shared/job-label.js';
 import { MONSTERS } from '../shared/data/monsters.js';
 // 第67回 B: モンスター闘技場で 家族の 色ちがいの 仲間が 敵の がわに 出る 時（まだ とうろく されていない 色ちがい）
 import { ensureVariantId } from '../shared/data/variants.js';
-import { mpCost, penaltyFor, weaponOk, mahoukenOptions, comboAllowed, battleAbilityOk } from '../shared/stats.js';
+import { mpCost, weaponOk, mahoukenOptions, comboAllowed, battleAbilityOk } from '../shared/stats.js';
 import { affinityOf, attackReach, spellSealed, SEALED_REASON } from '../shared/battle.js';
 // 合体技（2人・3人・4人）の コマンド・さそい・えんしゅつ（battle-dual.js）
 import { myDualOptions, dualMenu, showInvite, askingName, waitText, onDualWait, onDualWaitEnd, onDualHold, onDualAnswer, onDualBreak, dualPre, dualFx } from './battle-dual.js';
@@ -50,7 +50,7 @@ import { R66E1_SFX, R66E1_HIT } from './render/battlefx-r66e1.js';
 import { R66E2_SFX, R66E2_HIT, PARTY_ANIMS_R66E2 } from './render/battlefx-r66e2.js';
 // 第82回 A: 犬夜叉の 系統の 技の 音・あたる じかん（render/battlefx-r82a.js）と、ようかい化・ばくりゅうはの 画面（battle-r82a.js）
 import { R82A_SFX, R82A_HIT } from './render/battlefx-r82a.js';
-import { r82aPresent, youkaiWaitText } from './battle-r82a.js';
+import { r82aPresent } from './battle-r82a.js';
 // 第82回 B班: YAIBA の 系統の 技（render/battlefx-r82b.js。みかたに かける えんしゅつは PARTY_ANIMS に まぜて ある）・玉がえの メニュー（battle-r82b.js）
 import { R82B_SFX, R82B_HIT } from './render/battlefx-r82b.js';
 import { tamaMenu } from './battle-r82b.js';
@@ -709,12 +709,6 @@ export class BattleScene {
       );
       return;
     }
-    // 第82回 A: ようかい化して いる 間は 命令が とどかない（battle-r82a.js）
-    const yk = !text && a.alive && youkaiWaitText(a);
-    if (yk) {
-      this.cmdEl.append(el('div', { class: 'who', text: a.name }), el('div', { class: 'wait', text: yk }));
-      return;
-    }
     this.cmdEl.append(el('div', { class: 'who', text: a.name }), el('div', { class: 'wait', text: text || (a.alive ? (a.auto ? 'オートで戦っている' : '行動ゲージがたまるのを待っている…') : '死んでしまった…') }));
   }
 
@@ -1030,7 +1024,6 @@ export class BattleScene {
       const ab = abilityFor(id, a);
       const isMk = ab.effect.type === 'mahouken';
       const cost = isMk ? 0 : mpCost(pc, id);
-      const pen = penaltyFor(pc, id).penalized;
       const noMp = !isMk && cost > a.mp;
       const sil = (silenced || this.noSpells) && spellSealed(ab);
       // 第84回 A班: れい丸が 足りない 技は うすく（battle-r84a.js）
@@ -1038,16 +1031,13 @@ export class BattleScene {
       const el = ab.effect?.element;
       // 相手の しるし（グループ・全体・全員）
       const tt = targetTag(ab);
-      // 技の レベル（Lv2 から 出す。第38回 C。shared/buff-acts.js）
-      const slv = a.slv?.[id] || 1;
       // 第85回 A班: 大砲の 呪文は となえて いないと うすく・「となえてから」（battle-r85a.js）
       const r85 = r85aRow(ab, a);
       // 第111回 A班: オートで 使わない 技の 印（L2・R2・O キー・せつめいの ボタンで 切りかえ。toggleAutoOff）
       const aoff = autoOff.has(id);
       return {
-        html: `${!fav && favSet.has(id) ? '<span class="favmk" title="お気に入り">★</span>' : ''}${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${ab.name}${slv >= 2 ? `<span class="tag slv">Lv${slv}</span>` : ''}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${pen ? '<span class="tag warn">他</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
+        html: `${!fav && favSet.has(id) ? '<span class="favmk" title="お気に入り">★</span>' : ''}${ELEMENT_NAMES[el] ? `<span class="elem e-${el}">${ELEMENT_NAMES[el]}</span>` : ''}${ab.name}${tt ? `<span class="tag tgt t-${ab.effect?.random ? 'random' : ab.target}">${tt}</span>` : ''}${weak(ab) ? '<span class="tag weak">弱点</span>' : ''}${ab.hirameki || ab.kind === 'combo' ? '<span class="tag hira">閃</span>' : ''}${reiTag(ab)}${r85.tag}${aoff ? `<span class="tag aoff" title="${AUTO_OFF_TITLE}">${AUTO_OFF_TAG}</span>` : ''}`,
         right: isMk ? '▶' : `${cost}`,
-        rightCls: pen ? 'pen' : '',
         value: id,
         cls: `k-${abilityRole(ab)}${fav ? ' fav' : ''}${aoff ? ' aoff' : ''}`,
         fav: !!fav,
@@ -1071,7 +1061,7 @@ export class BattleScene {
       // 効果・威力の 目安・属性・相手・MP（敵が 1体・自分に かける・全体の 技でも 使う 前に 見える。ui/skillinfo.js）
       // 第61回: スマホの たてむきは みじかく（3行まで。技の 一覧を 広く）
       const compact = this.compactInfo();
-      const txt0 = battleSkillText(it.value, pc, { touch: this.touchUi(), lv: a.slv?.[it.value] || 1, compact });
+      const txt0 = battleSkillText(it.value, pc, { touch: this.touchUi(), compact });
       // 第84回 A班: れい丸が 足りない わけを 先に（battle-r84a.js）
       const why = reiBlock(a, abilityFor(it.value, a));
       const txt = why ? `【${why}】${txt0}` : txt0;
@@ -1114,7 +1104,7 @@ export class BattleScene {
       this.rememberPick(a, key, it.value);
       if (ab.effect.type === 'mahouken') return this.mahoukenMenu();
       // 相手を えらぶ 間も おなじ せつめい（「もう一度タップ」は もう いらない）
-      this.info(battleSkillText(it.value, pc, { lv: a.slv?.[it.value] || 1, compact: this.compactInfo() }));
+      this.info(battleSkillText(it.value, pc, { compact: this.compactInfo() }));
       const t = ab.target;
       const back = () => this.abilityMenu(ids, page, { value: it.value, tab: cur.id });
       // 第82回 B班: 玉がえは 玉を えらぶ（battle-r82b.js）

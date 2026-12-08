@@ -17,7 +17,7 @@ import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { abilityFor } from './ability-label.js';
 import { ITEMS } from './data/items.js';
-import { mpCost, penaltyFor } from './stats.js';
+import { mpCost, jobPower } from './stats.js';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
 import { atbRate } from './battle.js';
 import { canUse } from './ai.js';
@@ -250,7 +250,7 @@ function foreseeHit(b, c, cmd, ev, by, kind) {
       // はね返す（となえた 人に。1回で たおれない ように さいだいHPの cap まで）
       ev.lines.push(`しかし${A}の目が光り、呪文を跳ね返した！`);
       const k = conf.bounce ?? 0.6;
-      const pow = penaltyFor(c.penChar, cmd.id).powMult;
+      const pow = jobPower(c.penChar, cmd.id);
       const res = b.calcMagic(c, c, { ...e, type: 'magic', base: e.base.map((v) => Math.max(1, Math.round(v * k))) }, pow);
       const dmg = Math.min(res.dmg, Math.max(1, Math.round(c.maxHp * (conf.cap ?? 0.32))));
       if (res.resisted || dmg <= 0) ev.lines.push(`${c.name}はダメージを受けない！`);
@@ -340,7 +340,7 @@ export function dodgeCmd(b, c, kind) {
     const k = actKind({ type: 'ability', id });
     if (k === kind) continue;
     const e = prim(a);
-    const pow = penaltyFor(c.penChar, id).powMult;
+    const pow = jobPower(c.penChar, id);
     if (k === 'spell' && e.type === 'magic' && FOES.has(a.target)) {
       const n = a.target === 'enemies' ? foes.length : a.target === 'group' ? foes.filter((f) => f.species === boss.species).length : 1;
       opts.push({ cmd: { type: 'ability', id, target: boss.id }, score: b.calcMagic(c, boss, e, pow, true).dmg * Math.min(n, 2) / (1 + mpCost(c.penChar, id) * 0.02) });

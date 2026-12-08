@@ -23,7 +23,7 @@ import { fieldChestLoot } from '../public/js/shared/data/fieldchests.js';
 import { sdBigReward } from '../public/js/shared/data/secret.js';
 import { befriendChance, rollBefriend, BEFRIEND_CAP } from '../public/js/shared/world/party.js';
 import { startFieldBattle } from '../public/js/shared/world/battles.js';
-import { newCharacter, expForLevel, gainExp, computeStats, fullHeal, penaltyFor, jobPower, JOB_POWER, mpCost, newMonsterCompanion } from '../public/js/shared/stats.js';
+import { newCharacter, expForLevel, gainExp, computeStats, fullHeal, jobPower, JOB_POWER, mpCost, newMonsterCompanion } from '../public/js/shared/stats.js';
 import { battleSkillText, battleItemText } from '../public/js/client/ui/skillinfo.js';
 import { PLACES } from '../public/js/shared/maps/overworld.js';
 import { checkFile, gameFiles } from '../tools/kanji-check.mjs';
@@ -229,7 +229,7 @@ function dmg(c, id, enemy = 'mummy_soldier') {
   const me = b.combatants.find((x) => x.side === 'ally');
   const t = b.combatants.find((x) => x.side === 'enemy');
   const e = ABILITIES[id].effect;
-  const pm = penaltyFor(c, id).powMult;
+  const pm = jobPower(c, id);
   return b.calcPhys(me, t, e, pm, e.element || 'phys', true).dmg * (e.hits || 1);
 }
 
@@ -297,7 +297,8 @@ test('技の せつめい: 相手・MP・威力の 目安・属性・効果（�
   assert.match(mera, /炎属性/);
   assert.match(mera, /ダメージ約12〜16/);
   assert.match(battleSkillText('hoimi', mage), /HPを約\d+〜\d+回復/);
-  assert.match(battleSkillText('hoimi', mage), /⚠僧侶の技/, '転職の ペナルティ');
+  // 第118回 R1（K5）: 転職の ペナルティの ⚠ は 出ない
+  assert.doesNotMatch(battleSkillText('hoimi', mage), /⚠|ペナルティ/);
   assert.match(battleSkillText('rariho', mage), /敵1グループ/);
   assert.match(battleSkillText('rariho', mage), /ねむりにする（50%）/);
   // どの 技でも 見出しと 相手が 出る（こわれない）
@@ -316,8 +317,9 @@ test('技の せつめい: 相手・MP・威力の 目安・属性・効果（�
 test('技の せつめい: 戦いの 画面は 一覧の タップで せつめい → もう一度で 使う（tapConfirm）', async () => {
   const fs = await import('node:fs');
   const src = fs.readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
-  // 第38回 C: 技の レベル（lv）も わたす
-  assert.match(src, /battleSkillText\(it\.value, pc, \{ touch: this\.touchUi\(\)(, lv: [^}]+)? \}\)/);
+  // 第118回 R1（K2）: 技の レベル（lv）は もう わたさない（compact は スマホの たてむき）
+  assert.match(src, /battleSkillText\(it\.value, pc, \{ touch: this\.touchUi\(\)(, compact)? \}\)/);
+  assert.doesNotMatch(src, /lv: a\.slv/);
   assert.match(src, /battleItemText\(it\.value/);
   assert.equal((src.match(/, true\);\n/g) || []).length >= 2, true, '呪文・特技・道具の 一覧は tapConfirm');
   const dom = fs.readFileSync(new URL('../public/js/client/ui/dom.js', import.meta.url), 'utf8');

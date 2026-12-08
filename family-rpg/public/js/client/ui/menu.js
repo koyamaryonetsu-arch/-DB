@@ -25,7 +25,7 @@ import { nowBonusBox } from './job-bonus-view.js';
 import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, turnSeconds } from '../../shared/battle.js';
 import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref } from '../prefs.js';
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js';
-import { computeStats, learnedAbilities, mpCost, penaltyFor, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js';
+import { computeStats, learnedAbilities, mpCost, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js';
 import { HIRAMEKI } from '../../shared/data/hirameki.js';
 import { DUAL_TECHS, DUAL_ORDER, dualKnown, dualRelated, dualNeedText, dualNeedLabel } from '../../shared/data/dual.js';
 import { addDualCss } from '../render/dualfx.js';
@@ -47,8 +47,6 @@ import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillin
 // 第71回: 命令の 一覧に 出さない 技（cmdOff）と オートで 使わない 技（autoOff）を 分けた
 import { cmdOffList } from '../../shared/cmd-off.js';
 import { FAV_MAX, FAV_FULL_TEXT, favApply, favFull } from '../../shared/favorites.js';
-// 第38回 C: 技の レベル（使った 回数で 1〜5。shared/buff-acts.js）
-import { skillLevel, skillLvLeft } from '../../shared/buff-acts.js';
 import '../battle-buffs.js';
 import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges, statChangesHtml, gearOwnStats, gearRowHtml, gearDetailHtml } from './info.js';
 import { bestEquipPlan, bestTeamOrder, gearChoices, sortGearChoices, GEAR_SORTS, gearScore } from '../../shared/equip-plan.js';
@@ -1340,7 +1338,7 @@ export class FieldMenu {
     if (!active) {
       for (const id of order.slice(0, 12)) box.append(el('div', { class: 'sk-mini' }, el('span', { class: 'nm', text: abilityFor(id, c).name }), el('span', { class: 'muted small', text: `　${skillBrief(abilityFor(id, c))}` })));
       if (learned.length > 12) box.append(el('div', { class: 'small muted', text: `ほか${learned.length - 12}こ` }));
-      box.append(el('div', { class: 'detail', text: '「他」は今の職業以外で覚えた技。MPが増えたり、威力が下がったりする。' }));
+      box.append(el('div', { class: 'detail', text: '今の職業以外で覚えた技も、同じ威力・同じMPで使える。' }));
       return box;
     }
     // 第71回 E: 2列の わく（戦いの 技の 一覧・お気に入りと おなじ 列の 数と 色の わく）で、2つの 見方（shared/skill-view.js）
@@ -1400,18 +1398,16 @@ export class FieldMenu {
       requestAnimationFrame(() => subBar.querySelector('.btn.sel')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
     } else if (g.input.pad?.on) head.append(el('div', { class: 'tab-hint pad-hint', text: `今の職業の技が先（強い技が上）・L・Rで上のタブ・${PAD_GRID_HINT}` }));
     else if (!touch) head.append(el('div', { class: 'tab-hint', text: '今の職業の技が先（強い技が上）・◀ ▶（左右のはし）で上のタブを切り替え' }));
-    // 技の わく: ★ … お気に入り / かくす … 命令の 一覧に 出さない（わくも 点線）/ 他 … 今の 職業 いがいの 技
+    // 技の わく: ★ … お気に入り / かくす … 命令の 一覧に 出さない（わくも 点線）
     const favSet = new Set(c.favorites || []);
     const row = (id) => {
       const a = abilityFor(id, c);
       const elm = a.effect?.element;
-      const pen = penaltyFor(c, id).penalized;
       const locked = a.kind === 'combo' && !comboAllowed(c, id);
       const hid = this.cmdHideable(a) && this.cmdHidden(c, id);
       return {
-        html: `${favSet.has(id) ? '<span class="favmk">★</span>' : ''}${hid ? '<span class="tag cmdhide">かくす</span>' : ''}${ELEMENT_NAMES[elm] ? `<span class="elem e-${elm}">${ELEMENT_NAMES[elm]}</span>` : ''}${esc(a.name)}${pen ? '<span class="tag warn">他</span>' : ''}`,
+        html: `${favSet.has(id) ? '<span class="favmk">★</span>' : ''}${hid ? '<span class="tag cmdhide">かくす</span>' : ''}${ELEMENT_NAMES[elm] ? `<span class="elem e-${elm}">${ELEMENT_NAMES[elm]}</span>` : ''}${esc(a.name)}`,
         right: a.effect?.type === 'mahouken' ? '' : `${mpCost(c, id)}`,
-        rightCls: pen ? 'pen' : '',
         value: id,
         cls: `k-${abilityRole(a)} fav${hid ? ' cmd-off' : ''}${locked ? ' dis' : ''}`,
       };
@@ -1420,12 +1416,6 @@ export class FieldMenu {
     const items = simple
       ? groups.flatMap((gr) => [...(gr.label ? [{ header: true, label: gr.label, cls: 'fav-h' }] : []), ...gr.ids.map(row)])
       : cur.ids.map(row);
-    // 効果の 目安（数）・技の レベルと 使った 回数（第38回 C）
-    const lvLine = (id) => {
-      const n = c.skillUse?.[id] || 0;
-      const left = skillLvLeft(n);
-      return `技Lv${skillLevel(c.skillUse, id)}（使った回数: ${n}回${left === null ? '・一番上' : `・つぎのLvまであと${left}回`}）`;
-    };
     // えらんでいる 技の せつめい（お気に入りの まどと おなじ。skillCardInfo）
     const info = el('div', { class: 'fav-info lv-info' });
     const showInfo = (it) => {
@@ -1440,7 +1430,7 @@ export class FieldMenu {
         el('div', { class: 'fi-h' }, x.head, favSet.has(id) ? el('span', { class: 'fi-t gold', text: '★お気に入り' }) : null, hid ? el('span', { class: 'fi-t', text: '命令の一覧に出さない' }) : null),
         x.pow ? el('div', { class: 'fi-p', text: x.pow }) : null,
         el('div', { class: 'fi-d', text: [x.desc, x.warn, locked ? '⚠掛け合わせ技（上級職で使える）' : ''].filter(Boolean).join('') }),
-        el('div', { class: 'fi-l', text: `${lvLine(id)}${touch ? '　▶もう一度タップで「使う・お気に入り」' : ''}` }),
+        ...(touch ? [el('div', { class: 'fi-l', text: '▶もう一度タップで「使う・お気に入り」' })] : []),
       );
     };
     const m = list(items, {
@@ -1470,8 +1460,8 @@ export class FieldMenu {
     this.stickInfo(box, info);
     showInfo(m.current);
     box.append(info, el('div', { class: 'small muted', text: simple
-      ? '今の職業の技が先で、その中は強い技が上。選ぶと「使う」「お気に入り」を選べる。★…お気に入り　他…今の職業ではない技'
-      : '選ぶと「使う」「お気に入り」「命令の一覧に出さない」を選べる。★…お気に入り　隠す…自分で命令する時、戦いの技の一覧に出さない技（オートで使うかは作戦で決める）　他…今の職業ではない技' }));
+      ? '今の職業の技が先で、その中は強い技が上。選ぶと「使う」「お気に入り」を選べる。★…お気に入り'
+      : '選ぶと「使う」「お気に入り」「命令の一覧に出さない」を選べる。★…お気に入り　隠す…自分で命令する時、戦いの技の一覧に出さない技（オートで使うかは作戦で決める）' }));
     return box;
   }
 
@@ -2432,9 +2422,8 @@ export class FieldMenu {
         // MPと 威力の 目安（今の 魔力で。強いか 弱いか わかる ように。第50回 N1）
         const mp = a.effect?.type === 'mahouken' ? '' : `MP${mpCost(c, id)}`;
         const pw = skillPowerLine(id, c, { st });
-        const pen = penaltyFor(c, id).penalized;
         return {
-          html: `${esc(a.name)}${pen ? '<span class="tag warn">他</span>' : ''}${mp || pw ? `<span class="sk-pow">${esc([mp, pw].filter(Boolean).join('　'))}</span>` : ''}<span class="sk-desc">${esc(skillBrief(a))}</span>`,
+          html: `${esc(a.name)}${mp || pw ? `<span class="sk-pow">${esc([mp, pw].filter(Boolean).join('　'))}</span>` : ''}<span class="sk-desc">${esc(skillBrief(a))}</span>`,
           right: no ? W.no : W.yes,
           rightCls: no ? 'dis' : 'up',
           value: id,

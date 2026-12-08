@@ -3,7 +3,7 @@
 //   ・敵 … すがたの 足もとに 小さな 札（キャンバスに かく。数が 多い ときは 入るだけ ＋「…」）
 //   数は のこりの 行動の 回数（かかった 人が 行動するたびに 1 へる）。ずっと つづく ものは 数なし
 // css/style.css は ほかの 人も かえるので、CSS は ここで 入れる（r35-css.js と おなじ やりかた）
-//   .tag.slv … 技の レベルの 札（メニューの「呪文・技」・戦いの 技の 一覧。Lv5 は .max で 金色）
+//   .tag.slv … 小さな みどりの 札（作戦・形・玉の「今」など。第118回 R1: 技の Lv の 札は なくした）
 import { el } from './ui/dom.js';
 import { buffMarks, regenMark, statusNames } from './ui/info.js';
 // 第82回 A: ようかい化・大よう化・おすわり・ばくりゅうはの かまえの 札（battle-r82a.js）
@@ -35,7 +35,6 @@ const CSS = `
 .b-mem .sts .bm.cv { color: #e8c8ff; background: rgba(170, 110, 255, 0.16); }
 .b-mem .sts .st { margin-right: 0.3em; }
 .menu .tag.slv { color: #8ff0a8; font-size: 0.62em; }
-.menu .tag.slv.max { color: #ffd66b; }
 @media (max-aspect-ratio: 1/1) {
   .b-mem .sts .bm { font-size: 0.86em; padding: 0 0.15em; margin-right: 0.12em; }
 }

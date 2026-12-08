@@ -142,7 +142,7 @@ function jobOwns(job, id) {
 }
 
 // おすすめ（はじめて なる 職業の セット）。learned: 覚えて いる 技
-//   opts.usable(id): 戦いで 使える か（stats.js の battleAbilityOk）・opts.score(id): くらべる 強さ（転職の ペナルティ こみ）
+//   opts.usable(id): 戦いで 使える か（stats.js の battleAbilityOk）・opts.score(id): くらべる 強さ（職業レベルの 威力 こみ）
 //   1. いちばん 強い 攻撃（1体・全体） 2. いちばん 強い 回復（1人・全員・生き返る） 3. その 職業の 技（覚えた じゅん）
 //   4. 属性ごとに いちばん 強い 攻撃（弱点を つける ように） 5. のこりは 強い じゅんの 攻撃・回復（16こ まで）
 //   どれも 系れつの いちばん 上だけ（skill-line.js）。強さが 同じ 時は MP の 少ない ほう

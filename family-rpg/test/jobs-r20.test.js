@@ -10,7 +10,7 @@ import {
 import { ABILITIES, abilityRole } from '../public/js/shared/data/abilities.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
-import { newCharacter, changeJob, jobUnlocked, jobKnown, gainExp, expForLevel, fullHeal, learnedAbilities, penaltyFor, STARTER_EQUIP } from '../public/js/shared/stats.js';
+import { newCharacter, changeJob, jobUnlocked, jobKnown, gainExp, expForLevel, fullHeal, learnedAbilities, mpCost, jobPower, STARTER_EQUIP } from '../public/js/shared/stats.js';
 import { Battle } from '../public/js/shared/battle.js';
 import { decideAlly, prim } from '../public/js/shared/ai.js';
 import { makeRng } from '../public/js/shared/rng.js';
@@ -185,7 +185,7 @@ test('見なおし: 補助の 強さは ランクで そろえる（基本職の
   assert.equal(ABILITIES.piorimu.effect.mult, 1.15);
 });
 
-test('見なおし: 本職で ない 技で かける 補助は、上がりかたも へる', () => {
+test('見なおし: 補助の 上がりかた（powMult が 1 より 小さい 時だけ へる。第118回 R1: 本職で ない 技でも へらない）', () => {
   const { b, me } = setup('performer');
   use(b, me, 'baikiruto', me.id, 1);
   assert.ok(Math.abs(me.buffs.atk.mult - 1.3) < 1e-9, '旅芸人なら 1.3倍');
@@ -196,10 +196,14 @@ test('見なおし: 本職で ない 技で かける 補助は、上がりか�
   const { b: b3, me: m3 } = setup('performer');
   use(b3, m3, 'baikiruto', m3.id, 1.36);
   assert.ok(Math.abs(m3.buffs.atk.mult - 1.3) < 1e-9);
-  // じっさいの ペナルティ: 戦士が 旅芸人の 技を 使う
+  // 第118回 R1（K5）: 戦士が 旅芸人の 技を 使っても ペナルティは ない（職業レベルの 威力だけ・MP も 同じ）
   const c = newCharacter({ id: 'x', name: 'x', job: 'warrior' });
   c.jobs.performer = { lv: 5, b: 99 };
-  assert.ok(penaltyFor(c, 'baikiruto').powMult < 1);
+  assert.ok(jobPower(c, 'baikiruto') >= 1);
+  const p = newCharacter({ id: 'y', name: 'y', job: 'performer' });
+  p.jobs.performer = { lv: 5, b: 99 };
+  assert.equal(mpCost(c, 'baikiruto'), mpCost(p, 'baikiruto'));
+  assert.equal(jobPower(c, 'baikiruto'), jobPower(p, 'baikiruto'));
 });
 
 test('新しい こうか: じわじわ回復・強さを 消す・いくつかの こうか', () => {

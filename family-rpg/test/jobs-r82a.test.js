@@ -1,7 +1,7 @@
 // 第82回 A班: 犬夜叉の 系統（docs/plan-jobs-r79.md の 8-1・docs/plan-r82-jobs-a.md）
 //   半ようの少年（基本職）→ 鉄さいがの使い手 → 犬夜しゃ → ばくりゅうはの大よう（＋ほかの 超級職 1つ）
 //  ・職業の 木・強さ・技・ひらめき技・合体技・試練・転職の ひとこと・乗り物・文字
-//  ・しくみ: ようかい化（刀で ならない・命令を 聞かない・おすわり！で もどる・半分で もどる）・大よう化・風の技・ばくりゅうは（返す 上限）
+//  ・しくみ: ようかい化（刀で ならない・命令は できる〈第118回 R1〉・おすわり！で もどる・半分で もどる）・大よう化・風の技・ばくりゅうは（返す 上限）
 //  ・絵（hero-r82a.js）・乗り物の 絵（vehicle-r82a.js）・えんしゅつ（battlefx-r82a.js）
 //  ・ならびの 場所（何番め）は 見ない（B班の 職業と いっしょに ふえても こわれない ように）
 import { test } from 'node:test';
@@ -30,7 +30,8 @@ import { lookToOpts, paintHuman } from '../public/js/client/render/chars.js';
 import { paintVehicle, VIEWS, vehicleFrames } from '../public/js/client/render/vehicle-art.js';
 import { Effects, BW, BH } from '../public/js/client/render/battlefx.js';
 import { R82A_ANIMS, R82A_SIGS, R82A_HIT, R82A_SFX, R82A_FINE, playR82aFx } from '../public/js/client/render/battlefx-r82a.js';
-import { r82aMarks, youkaiWaitText } from '../public/js/client/battle-r82a.js';
+import * as R82A_CLIENT from '../public/js/client/battle-r82a.js';
+const { r82aMarks } = R82A_CLIENT;
 import { SFX_R26 } from '../public/js/client/sfx-r26.js';
 import { checkText, gameFiles } from '../tools/kanji-check.mjs';
 
@@ -223,37 +224,42 @@ test('第82回 A: 技は 全部 戦いで 使えて、攻撃技は ダメージ�
 });
 
 // ───────────── ようかい化 ─────────────
-test('第82回 A 妖怪化: つめで HP が 3わり いかに なると、命令を 聞かずに 力と 素早さが 上がって 暴れる', () => {
+// 第118回 R1（K9）: 前は 命令を 聞かずに 自動で 暴れて いた。今は 強く なる だけで、自分で 技を 選べる
+test('第82回 A 妖怪化: つめで HP が 3わり いかに なると、力と 素早さが 上がる（第118回 R1: 命令は できる まま）', () => {
+  assert.equal(R82A_CLIENT.youkaiWaitText, undefined, '「命令が届かない」の 文は ない');
   for (const j of NEW) {
     const { b, me, m } = setup(j, { seed: 11 });
     m.abilities = []; // 仲間に 回復されない ように
     const atk0 = me.atk, agi0 = me.agi;
     me.hp = Math.floor(me.maxHp * YOUKAI_AT) - 1;
     assert.ok(youkaiReady(me));
-    const evs = [];
-    for (let i = 0; i < 400; i++) evs.push(...b.tick(50));
-    assert.ok(!evs.some((e) => e.t === 'ready' && e.id === me.id), `${j}: 「命令させろ」でも コマンドが 出ない`);
-    const acts = evs.filter((e) => e.t === 'act' && e.id === me.id);
-    assert.ok(acts.length >= 2, j);
-    assert.ok(acts[0].lines.some((l) => l.includes('妖怪の血が暴れだした')), j);
-    assert.equal(acts[0].youkaiOn, me.id);
-    for (const a of acts) {
-      assert.ok(a.lines.some((l) => l.includes('妖怪の血のままに暴れている')), j);
-      assert.ok(a.name === '攻撃' || ABILITIES[a.ability]?.weapon === 'fist', `${j}: つめで 攻撃 ${a.name}`);
-      for (const l of a.lines) textOk(l, j);
-    }
+    // 「命令させろ」の 人にも コマンドが 出て、選んだ 行動が そのまま 出る（身を 守る は すぐ 出るので 攻撃で）
+    assert.ok(readyUp(b, me), `${j}: コマンドが 出る`);
+    assert.equal(b.command(me.id, { type: 'attack', target: b.enemies[1].id }, 's1').ok, true);
+    const a0 = runUntilAct(b, me.id);
+    assert.ok(a0.lines.some((l) => l.includes('妖怪の血が暴れだした')), j);
+    assert.equal(a0.youkaiOn, me.id);
+    assert.ok(!a0.lines.some((l) => /命令|暴れている/.test(l)), `${j}: ${a0.lines.join('／')}`);
+    assert.equal(a0.name, '攻撃', `${j}: 選んだ 攻撃`);
+    for (const l of a0.lines) textOk(l, j);
     assert.equal(me.youkai, true);
     assert.equal(me.atk, Math.round(atk0 * YOUKAI[j]), `${j}: 力が ${YOUKAI[j]}倍`);
     assert.equal(me.agi, Math.round(agi0 * YOUKAI[j]));
-    // みんなの 画面: pub の youkai と 札・コマンドの ところの ことば
+    // 妖怪化の 間も 次の 番に コマンドが 出る（つめで ない 技も 選べる）
+    assert.ok(readyUp(b, me), `${j}: 妖怪化の 間も コマンドが 出る`);
+    const heal = (me.abilities || []).find((id) => ABILITIES[id]?.effect?.type === 'heal' && ABILITIES[id].weapon !== 'fist' && ['self', 'ally'].includes(ABILITIES[id].target));
+    const cmd = heal ? { type: 'ability', id: heal, target: me.id } : { type: 'attack', target: b.enemies[0].id };
+    assert.equal(b.command(me.id, cmd, 's1').ok, true, `${j}: ${JSON.stringify(cmd)}`);
+    const a1 = runUntilAct(b, me.id);
+    if (heal) assert.equal(a1.ability, heal, `${j}: 選んだ 技が 出る`);
+    else assert.equal(a1.name, '攻撃');
+    // みんなの 画面: pub の youkai と 札
     const p = pub(me);
-    assert.equal(p.youkai, 1);
-    assert.deepEqual(r82aMarks(p).map((x) => x.text), ['妖怪化']);
-    assert.match(youkaiWaitText(p), /命令が届かない/);
-    textOk(youkaiWaitText(p), 'wait');
+    assert.equal(p.youkai, me.youkai ? 1 : 0);
+    if (me.youkai) assert.deepEqual(r82aMarks(p).map((x) => x.text), ['妖怪化']);
     // HP が 半分より 上に もどると もとに もどる
     me.hp = me.maxHp;
-    const back = runUntilAct(b, me.id);
+    const back = actNow(b, me, { type: 'attack', target: b.enemies[0].id });
     assert.ok(back.lines.some((l) => l.includes('もとの姿にもどった')), j);
     assert.equal(!!me.youkai, false);
     assert.equal(me.atk, atk0);
@@ -281,7 +287,7 @@ test('第82回 A おすわり！: 妖怪化が おさまって、次の ダメ�
   const { b, me, m } = setup('hanyo_boy', { seed: 13 });
   m.abilities = [];
   me.hp = Math.floor(me.maxHp * 0.2);
-  runUntilAct(b, me.id);
+  actNow(b, me, { type: 'attack', target: b.enemies[0].id }); // 第118回 R1: 妖怪化の 間も 命令 できる
   assert.equal(me.youkai, true);
   // 仲間（同じ 技を 覚えた 人）が「おすわり！」
   m.abilities = [...m.abilities, 'hyb_osuwari'];
@@ -613,17 +619,17 @@ test('第82回 A と B: 犬夜叉の 系統と YAIBA の 系統が 同じ 戦い
     assert.equal(b.command(a.id, cmd, who).ok, true, JSON.stringify(cmd));
     return runUntilAct(b, a.id);
   };
-  // 1) つめの 半ようの少年が ようかい化して あばれる 間も、ヤイバは 命令できて 玉がえ・四つ玉斬りが 出る
+  // 1) つめの 半ようの少年が ようかい化して いる 間も、ヤイバは 命令できて 玉がえ・四つ玉斬りが 出る
   {
     const { b, inu, yb } = run('hanyo_boy', null, 31);
     inu.hp = Math.floor(inu.maxHp * 0.2);
     const tg = cmdOf(b, yb, { type: 'ability', id: 'yb_tamagae', tama: 'fire' }, 's2');
     assert.equal(yb.tama, 'fire');
     for (const l of tg.lines) textOk(l, 'tamagae');
-    const evs = [];
-    for (let i = 0; i < 400 && !evs.some((e) => e.t === 'act' && e.id === inu.id); i++) evs.push(...b.tick(50));
+    // 第118回 R1: 犬夜叉の 系統も 妖怪化の 間 命令できる
+    const ia = cmdOf(b, inu, { type: 'attack', target: b.enemies[0].id }, 's1');
     assert.equal(inu.youkai, true, '妖怪化');
-    assert.ok(!evs.some((e) => e.t === 'ready' && e.id === inu.id), '犬夜叉の 系統には コマンドが 出ない');
+    assert.equal(ia.name, '攻撃', '選んだ 行動');
     assert.equal(!!yb.youkai, false, 'ヤイバは 妖怪化しない');
     const sig = cmdOf(b, yb, { type: 'ability', id: 'yaiba_sig', target: b.enemies[0].id }, 's2');
     assert.ok(sig.results.filter((r) => r.dmg > 0).length >= 3, '四つ玉斬り');

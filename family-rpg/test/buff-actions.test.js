@@ -1,8 +1,10 @@
-// 第38回 C: バフ・デバフ・かばう は「かかった 人の 行動の 回数」で 切れる・じわじわ回復は 行動の はじめに 回復（回数は 技の レベル）
+// 第38回 C: バフ・デバフ・かばう は「かかった 人の 行動の 回数」で 切れる・じわじわ回復は 行動の はじめに 回復
+// 第118回 R1（K2）: 技の レベル（Lv1〜5）は なくした。じわじわ回復は 技なら いつも 4回（使った 回数の 記録は 残る）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Battle, pub, BUFF_ACTS } from '../public/js/shared/battle.js';
-import { skillLevel, skillLvOf, skillLvLeft, regenTimes, REGEN_BASE, SKILL_LV_USES, SKILL_LV_MAX } from '../public/js/shared/buff-acts.js';
+import * as BA from '../public/js/shared/buff-acts.js';
+const { REGEN_BASE, REGEN_SKILL } = BA;
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { newCharacter, gainExp, expForLevel, fullHeal } from '../public/js/shared/stats.js';
 import { makeRng } from '../public/js/shared/rng.js';
@@ -40,23 +42,9 @@ function act(b, u, cmd = { type: 'defend' }) {
   return b.flush().filter((e) => e.t === 'act').pop();
 }
 
-test('技の レベル: 使った 回数で 1〜5（5・15・30・50回）', () => {
-  assert.deepEqual(SKILL_LV_USES, [0, 5, 15, 30, 50]);
-  assert.equal(SKILL_LV_MAX, 5);
-  assert.equal(skillLvOf(0), 1);
-  assert.equal(skillLvOf(4), 1);
-  assert.equal(skillLvOf(5), 2);
-  assert.equal(skillLvOf(15), 3);
-  assert.equal(skillLvOf(29), 3);
-  assert.equal(skillLvOf(30), 4);
-  assert.equal(skillLvOf(50), 5);
-  assert.equal(skillLvOf(999), 5);
-  assert.equal(skillLevel({ hoimi: 16 }, 'hoimi'), 3);
-  assert.equal(skillLevel(undefined, 'hoimi'), 1);
-  assert.equal(skillLvLeft(12), 3, 'Lv3 まで あと 3回');
-  assert.equal(skillLvLeft(50), null, 'Lv5 は 一番上');
-  // じわじわ回復の 回数: Lv1 3回 → Lv5 5回。道具・料理（合体技）は 3回
-  assert.deepEqual([1, 2, 3, 4, 5].map(regenTimes), [3, 3, 4, 4, 5]);
+test('技の レベルは ない（第118回 R1）: じわじわ回復は 技なら いつも 4回・道具・料理（合体技）は 3回', () => {
+  for (const k of ['skillLevel', 'skillLvOf', 'skillLvLeft', 'regenTimes', 'SKILL_LV_USES', 'SKILL_LV_MAX', 'REGEN_TIMES']) assert.equal(BA[k], undefined, k);
+  assert.equal(REGEN_SKILL, 4);
   assert.equal(REGEN_BASE, 3);
 });
 
@@ -165,8 +153,8 @@ test('かばう も 3回 行動する まで（仁王立ちの 守備力も）',
   assert.equal(w.buffs.def.left, 3);
 });
 
-test('じわじわ回復: かかった 人の 行動の 初めに 回復。回数は 技の レベル（Lv1 3回・Lv3 4回・Lv5 5回）', () => {
-  for (const [n, times] of [[0, 3], [15, 4], [50, 5]]) {
+test('じわじわ回復: かかった 人の 行動の 初めに 回復。回数は 使った 回数に よらず いつも 4回', () => {
+  for (const [n, times] of [[0, 4], [15, 4], [50, 4]]) {
     const b = setup({ use: { ck_soup: n } });
     const [w, p] = b.allies;
     p.abilities = [...p.abilities, 'ck_soup'];
@@ -200,7 +188,7 @@ test('じわじわ回復: 合体技・敵・技の ない もの は 3回。強�
   const [w, p] = b.allies;
   const e = b.enemies[0];
   const eff = ABILITIES.ck_soup.effect;
-  // 敵が かけた（技の レベルは ない）
+  // 敵が かけた
   let ev = ev0();
   b.applyAbility(e, { effect: eff, target: 'self' }, {}, ev, 1, [e]);
   assert.equal(e.regen.left, 3);
@@ -208,11 +196,11 @@ test('じわじわ回復: 合体技・敵・技の ない もの は 3回。強�
   ev = { ...ev0(), ability: 'ck_soup', dual: { id: 'x' } };
   b.applyAbility(p, { effect: eff, target: 'ally' }, {}, ev, 1, [w]);
   assert.equal(w.regen.left, 3, '合体技は 3回');
-  // 自分の 技（Lv5）で かけ直すと 多い ほう
+  // 自分の 技で かけ直すと 多い ほう（技は 4回）
   ev = { ...ev0(), ability: 'ck_soup' };
   b.applyAbility(p, { effect: eff, target: 'ally' }, {}, ev, 1, [w]);
-  assert.equal(w.regen.left, 5);
-  assert.equal(pub(w).regen, 5, '画面に 残りの 回数');
+  assert.equal(w.regen.left, 4);
+  assert.equal(pub(w).regen, 4, '画面に 残りの 回数');
 });
 
 test('合体技: 一緒に 出した 仲間の バフも 1回 へる', () => {
@@ -246,27 +234,25 @@ test('技の せつめいに 数を 出す（攻撃力1.3倍・3回行動の間�
   const pc = { job: 'performer', jobs: { performer: { lv: 1 } } };
   assert.match(battleSkillText('baikiruto', pc), /効果：攻撃力1\.3倍・3回行動の間/);
   const cook = { job: 'cook', jobs: { cook: { lv: 1 } } };
-  assert.match(battleSkillText('ck_soup', cook), /毎ターンの初めにHPを\d+〜\d+回復・3回/);
-  assert.match(battleSkillText('ck_soup', cook, { lv: 3 }), /毎ターンの初めにHPを\d+〜\d+回復・4回/);
-  assert.match(battleSkillText('ck_soup', cook, { lv: 3 }), /技Lv3/);
-  assert.match(battleSkillText('ck_soup', { ...cook, skillUse: { ck_soup: 60 } }), /回復・5回/, 'skillUse からも');
+  assert.match(battleSkillText('ck_soup', cook), /毎ターンの初めにHPを\d+〜\d+回復・4回/);
+  // 第118回 R1: 使った 回数が 多くても 4回・「技Lv」は 出さない
+  const many = battleSkillText('ck_soup', { ...cook, skillUse: { ck_soup: 60 } });
+  assert.match(many, /回復・4回/);
+  assert.doesNotMatch(many, /技Lv|Lv\d/);
 });
 
-test('セーブ: 技を 使った 回数（技の レベルの もと）は キャラごとに 残る。古い セーブは Lv1 から', () => {
+test('セーブ: 技を 使った 回数（ひらめき・幻の 職業の 条件）は キャラごとに 残る。セーブの 形は 同じ', () => {
   const c = repairChar({ id: 'x', name: 'ソラ', level: 10, skillUse: { hoimi: 20, '@atk': 3, bad: 'x' } });
   assert.deepEqual(c.skillUse, { hoimi: 20, '@atk': 3 });
-  assert.equal(skillLevel(c.skillUse, 'hoimi'), 3);
   const old = repairChar({ id: 'y', name: 'ミナ', level: 5 });
   assert.deepEqual(old.skillUse, {});
-  assert.equal(skillLevel(old.skillUse, 'hoimi'), 1);
-  // 戦いの 中でも 使うと ふえて、画面に Lv が 出る（Lv2 いじょう）
+  // 戦いの 中でも 使うと ふえる。画面に 技の Lv は 出さない（第118回 R1）
   const b = setup({ use: { baikiruto: 4 } });
   const [w] = b.allies;
   w.abilities = [...w.abilities, 'baikiruto'];
-  assert.equal(pub(w).slv.baikiruto, undefined);
   act(b, w, { type: 'ability', id: 'baikiruto', target: w.id });
   assert.equal(w.use.baikiruto, 5);
-  assert.equal(pub(w).slv.baikiruto, 2);
+  assert.equal(pub(w).slv, undefined);
 });
 
 test('調整: 強い ボスの ダメージ（data/boss-r38.js）・オートの 補助は ひかえめ（ai.js）', async () => {

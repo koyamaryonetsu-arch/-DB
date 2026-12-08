@@ -243,7 +243,7 @@ class MonLiveBattle extends MonArenaBattle {
 
 const FLIP = { ally: 'enemy', enemy: 'ally' };
 // pub の うち みかたの がわだけに 入る 項目（battle.js の pub）
-const ALLY_KEYS = ['slv', 'acc', 'accUsed', 'gearUses', 'abilities', 'weaponCat', 'pc', 'pow', 'favs', 'tactics', 'tacBy'];
+const ALLY_KEYS = ['acc', 'accUsed', 'gearUses', 'abilities', 'weaponCat', 'pc', 'pow', 'favs', 'tactics', 'tacBy'];
 
 // b の 画面の 名前: 自分の 魔物は そのままの 名前・a の 魔物に 同じ 名前が あれば A・B を つける
 //   （戦いの 中の 名前は a から 見た もの。MonArenaBattle は 敵の がわ〈b〉に A・B を つける）

@@ -5,7 +5,7 @@
 //  ・もとの 伝説の 職業の 技より 1〜2わり 強い。みんなに かける 補助は 1.4倍まで
 // この 2つだけの こうか（shared/battle-r86a.js。どれも 戦いの 中だけ）
 //  ・type 'r86aKabau'  … 仲間 1人を かばう ＋ 自分の 守備力が 上がる（かばって 受けた ダメージの 半分が「ためた力」に なる）
-//  ・type 'r86aKizuna' … きずなの力: acts 回の 行動の 間、物理の 力が mult 倍（命令できる まま・HP は へらない）。
+//  ・type 'r86aKizuna' … きずなの力: acts 回の 行動の 間、物理の 力が mult 倍（HP は へらない）。
 //                        ようかい化・大よう化・おにの手と 同時に かかっても 足し算・かけ算に しない（強い 方だけ）
 //  ・type 'r86aSig'    … 人とようかいのきずな（2だん）: 次の 自分の 番まで 仲間全員を かばう（敵全体の 攻撃も。受ける ダメージは take 倍）→
 //                        次の 自分の 番の はじめに、ためた力を 風に して 敵全体へ（物理の swing 倍 ＋ ためた力 × spread）
@@ -43,7 +43,7 @@ export const R86A_ABILITIES = {
   kb_kizuna: {
     name: 'きずなの力', kana: 'きずなのちから', kind: 'skill', job: 'yokai_bridge', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'r86aKizuna', mult: 1.6, acts: 4 },
-    desc: '妖怪の力と、鬼の手の力を、仲間とのきずなでおさえこむ。4回の行動の間、物理の攻撃がとても強くなる。命令も届き、HPもへらない。', cast: '{a}「この力は…仲間を守るためにある！」', anim: 'r86a_kizuna',
+    desc: '妖怪の力と、鬼の手の力を、仲間とのきずなでおさえこむ。4回の行動の間、物理の攻撃がとても強くなる。HPもへらない。', cast: '{a}「この力は…仲間を守るためにある！」', anim: 'r86a_kizuna',
   },
   kb_chikai: {
     name: 'みんなを守るちかい', kana: 'みんなをまもるちかい', kind: 'skill', job: 'yokai_bridge', mp: 22, target: 'allies', role: 'sup',

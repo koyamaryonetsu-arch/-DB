@@ -24,7 +24,6 @@ export const LEGEND_R66D_JOBS = {
     mods: { hp: 1.6, mp: 1.6, str: 1.3, def: 1.5, agi: 1.15, mag: 1.5, heal: 1.45 },
     weapons: ['staff', 'boomerang', 'fan', 'none'], shield: true, armor: ['cloth'], helm: false,
     perLv: { hp: 1, mp: 1, heal: 1 },
-    versatile: true,
     learn: [[1, 'nd_dokodemo'], [2, 'nd_biglight'], [3, 'nd_gourmet'], [5, 'nd_ishikoro'], [7, 'nd_shock'], [8, 'nd_kibidango'], [10, 'nobu_dora_sig']],
   },
   // はなかっぱ（筋肉ニンニク）→ かっぱの大王（はなかっぱ（筋肉ニンニク）と ほかの 超級職 1つ）。頭の 花が かわる 大技・力が とても 高い

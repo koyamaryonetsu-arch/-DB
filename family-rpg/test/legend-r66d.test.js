@@ -184,8 +184,8 @@ test('第66回 D班の 職業: 強さは 今の 伝説の職業の はんい（�
   // き術師は いちばん 素早い・大王は いちばん 力が 強い（家族の ねがい「力が とても 高い」）
   assert.ok(JOBS.gekka.mods.agi >= mx('agi'));
   assert.ok(JOBS.kappa_king.mods.str >= mx('str'));
-  // のぶドラは ドラえもんと おなじ どの 職業の 技も 使いやすい
-  assert.equal(JOBS.nobu_dora.versatile, true);
+  // 第118回 R1（K5）: 転職の ペナルティを なくしたので、技の 使いやすさの しるし（versatile）は どの 職業にも ない
+  assert.equal(JOBS.nobu_dora.versatile, undefined);
 });
 
 // ───────────── 技 ─────────────

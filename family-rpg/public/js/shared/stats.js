@@ -1,4 +1,4 @@
-// キャラクターの つよさ計算・レベルアップ・転職ペナルティ
+// キャラクターの つよさ計算・レベルアップ・転職
 import { gearFxStats } from './data/gear-fx.js';
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js';
 import { ITEMS, SLOTS, baseItemId } from './data/items.js';
@@ -385,55 +385,15 @@ export function battleAbilityOk(char, id, weaponCat) {
   return weaponOk(a, weaponCat);
 }
 
-// 転職ペナルティ
-// いまの職業 以外で おぼえた 技を つかうと MPが ふえたり いりょくが さがったりする
-export function penaltyFor(char, abilityId) {
-  const p = basePenalty(char, abilityId);
-  const jp = jobPower(char, abilityId);
-  return jp === 1 ? p : { ...p, powMult: p.powMult * jp, jobPow: jp };
-}
-
-// 本職で ない 技の ペナルティ（職業レベルの 威力を かける まえ）
-function basePenalty(char, abilityId) {
-  const a = ABILITIES[abilityId];
-  const none = { mpMult: 1, powMult: 1, penalized: false, label: '' };
-  if (!a) return none;
-  const cur = char.job;
-  const curJob = JOBS[cur];
-  if (!curJob) return none; // モンスターの なかまは じぶんの わざを そのまま つかえる
-  // 掛け合わせ技は つかえる 職業なら そのまま（つかえるかは comboAllowed）
-  if (a.kind === 'bond' || a.kind === 'monster' || a.kind === 'combo') return none;
-  if (!a.job || a.job === cur) return none;
-  // いまの 職業に なるまでに とおった 職業の わざも そのまま（バトルマスターの 大地斬 など）
-  if (jobAncestry(cur).has(a.job)) return none;
-  const origin = JOBS[a.job];
-  const light = curJob.versatile || origin.family === curJob.family;
-  let mpMult, powMult;
-  if (a.kind === 'spell') {
-    mpMult = light ? 1.25 : 1.5;
-    powMult = light ? 0.9 : 0.75;
-  } else {
-    mpMult = light ? 1.0 : 1.25;
-    powMult = light ? 0.85 : 0.7;
-  }
-  // もとの職業を マスターしている（レベル10）と ペナルティが はんぶんに
-  const mastered = jobLevel(char, a.job) >= JOB_MAX_LEVEL;
-  if (mastered) {
-    mpMult = 1 + (mpMult - 1) / 2;
-    powMult = 1 - (1 - powMult) / 2;
-  }
-  const pct = Math.round(powMult * 100);
-  const label = `${jobLabel(a.job, char)}の技：MP${mpMult === 1 ? 'そのまま' : mpMult + '倍'}・威力${pct}%${mastered ? '（マスターしたので軽め）' : ''}`;
-  return { mpMult, powMult, penalized: true, label };
-}
+// 第118回 R1（K5）: 転職の ペナルティは なくした。覚えた 技は どの 職業でも 同じ 威力・同じ MP（DQ6・7 と 同じ）。
+//   のこる のは 職業レベルの 威力（jobPower）・技の ランクの MP（tierMp）・職業レベルの ボーナスの MP へり（jobBonus）だけ
 
 export function mpCost(char, abilityId) {
   const a = ABILITIES[abilityId];
   if (!a) return 0;
-  const p = penaltyFor(char, abilityId);
   // 第110回 P班: 職業レベルの ボーナスの 消費MPへり（呪文 … spellMp・特技 … skillMp。job-bonus.js）
   const cut = char?.jobs && JOBS[char.job] ? jobBonus(char).total[a.kind === 'spell' || a.spellLike ? 'spellMp' : 'skillMp'] || 0 : 0;
-  return Math.max(0, Math.ceil(tierMp(char, abilityId) * p.mpMult * (1 - cut) - 1e-9));
+  return Math.max(0, Math.ceil(tierMp(char, abilityId) * (1 - cut) - 1e-9));
 }
 
 // 魔法剣の くみあわせ（こうげき呪文 × 剣技）
@@ -810,7 +770,7 @@ export function changeJob(char, jobId) {
   const cats = st.weaponCat && st.weaponCat !== 'none' ? [st.weaponCat] : ['none', ...(JOBS[jobId].weapons || [])];
   favSwitchJob(char, fromJob, jobId, () => favRecommend(jobId, learnedAbilities(char), {
     usable: (id) => cats.some((w) => battleAbilityOk(char, id, w)),
-    score: (id) => skillStdPower(id) * favStatMod(jobId, id) * penaltyFor(char, id).powMult,
+    score: (id) => skillStdPower(id) * favStatMod(jobId, id) * jobPower(char, id),
   }));
   return { ok: true, removed };
 }

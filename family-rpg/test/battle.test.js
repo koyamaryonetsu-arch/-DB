@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Battle, fillTime } from '../public/js/shared/battle.js';
-import { newCharacter, learnedAbilities, mpCost, penaltyFor, changeJob, gainExp, computeStats, mahoukenOptions, fullHeal, oldComboUnlocks, jobPower, JOB_POWER } from '../public/js/shared/stats.js';
+import { newCharacter, learnedAbilities, mpCost, changeJob, gainExp, computeStats, mahoukenOptions, fullHeal, oldComboUnlocks, jobPower, JOB_POWER } from '../public/js/shared/stats.js';
 import { JOBS, jobBattlesForLevel } from '../public/js/shared/data/jobs.js';
 import { makeRng } from '../public/js/shared/rng.js';
 
@@ -70,23 +70,21 @@ test('ウェイトモードでは 選んでいる 間 時間が 止まる', () =
   assert.equal(b.time, t0);
 });
 
-test('転職すると まえの職業の 呪文は MPが 増えて いりょくが さがる', () => {
+// 第118回 R1（K5）: 転職の ペナルティは なくした（前は MP が 増えて 威力が 下がった）
+test('転職しても まえの職業の 呪文は 同じ MP・同じ 威力（職業レベルの 威力は のこる）', () => {
   const c = char('mage', 5, 3, 'm');
   assert.equal(mpCost(c, 'mera'), 2);
   changeJob(c, 'warrior');
   assert.ok(learnedAbilities(c).includes('mera'), 'まえの呪文も 使える');
-  const p = penaltyFor(c, 'mera');
-  assert.equal(mpCost(c, 'mera'), 3);
-  // 魔法使いLv3 の 威力（+8%）× 本職で ない ペナルティ
+  assert.equal(mpCost(c, 'mera'), 2);
+  // 魔法使いLv3 の 威力（+8%）だけ
   const jp = jobPower(c, 'mera');
   assert.equal(jp, 1 + JOB_POWER * 2);
-  assert.ok(Math.abs(p.powMult - 0.75 * jp) < 1e-9);
-  // おなじ系統（僧侶）なら かるい
-  changeJob(c, 'priest');
-  assert.ok(Math.abs(penaltyFor(c, 'mera').powMult - 0.9 * jp) < 1e-9);
-  // 旅芸人は きよう
-  changeJob(c, 'performer');
-  assert.ok(Math.abs(penaltyFor(c, 'mera').powMult - 0.9 * jp) < 1e-9);
+  for (const j of ['priest', 'performer']) {
+    changeJob(c, j);
+    assert.equal(mpCost(c, 'mera'), 2, j);
+    assert.equal(jobPower(c, 'mera'), jp, j);
+  }
 });
 
 test('掛け合わせ技は 技を 覚えただけでは 覚えない（ひらめいた ものだけ）', () => {

@@ -2,7 +2,7 @@
 import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js';
 // 推理（deduce）の 属性・運しだいの 技を オートで 使う（第26回）
 import { deduceElement } from './data/abilities-jobs6.js';
-import { mpCost, penaltyFor, weaponOk, comboAllowed } from './stats.js';
+import { mpCost, jobPower, weaponOk, comboAllowed } from './stats.js';
 import { skillMods } from './skill-tier.js';
 // 第87回 A班: 回復の 魔力の 伸び（battle.js の heal と おなじ。pow-scale.js）
 import { powScaleFor } from './pow-scale.js';
@@ -811,7 +811,7 @@ function chooseAttack(b, c, tac, foes) {
     if (eff.type !== 'phys' && eff.type !== 'magic' && eff.type !== 'drainHp' && eff.type !== 'destroy' && eff.type !== 'deduce' && !(eff.type === 'random' && a.autoRandom)) continue;
     if (eff.recoil && c.hp / c.maxHp < 0.5) continue; // もろばぎりは HPが すくない ときは つかわない
     const mp = mpCost(c.penChar, id);
-    const pow = penaltyFor(c.penChar, id).powMult;
+    const pow = jobPower(c.penChar, id);
     // はかい（destroy）: ボス・メタル いがいは けしさる（のこりの HP × 成功の わりあい）。ボス・メタルには 大きな ダメージ
     if (eff.type === 'destroy') {
       if (a.target !== 'enemy') continue;
@@ -895,7 +895,7 @@ function chooseAttack(b, c, tac, foes) {
         if (mp > c.mp) continue;
         if (save && !saveOk(b, c, sk, mpCost(c.penChar, sp))) continue;
         const spA = ABILITIES[sp], skA = ABILITIES[sk];
-        const spPow = penaltyFor(c.penChar, sp).powMult, skPow = penaltyFor(c.penChar, sk).powMult;
+        const spPow = jobPower(c.penChar, sp), skPow = jobPower(c.penChar, sk);
         for (const t of foes) {
           const r = b.calcPhys(c, t, { ...skA.effect, element: spA.effect.element }, skPow, spA.effect.element, true);
           const m = b.calcMagic(c, t, spA.effect, spPow, true);

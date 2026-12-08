@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
-import { newCharacter, gainExp, expForLevel, fullHeal, computeStats, penaltyFor } from '../public/js/shared/stats.js';
+import { newCharacter, gainExp, expForLevel, fullHeal, computeStats, jobPower } from '../public/js/shared/stats.js';
 import { skillPower, powStats, powScale, fmtMult } from '../public/js/shared/skill-power.js';
 import { skillPowerLine, battleSkillText, skillEffectText } from '../public/js/client/ui/skillinfo.js';
 import { Battle, pub } from '../public/js/shared/battle.js';
@@ -37,21 +37,19 @@ test('物理: 何回も 当たる 技は 回数も（威力×0.55×4回）', () 
   assert.ok(p.random);
 });
 
-test('転職の ペナルティ: 本職で ない 技は 威力が 下がり、本来の 倍率も 出す', () => {
+// 第118回 R1（K5）: 転職の ペナルティは なくした（前は 威力が 下がり「本来×1.5」も 出した）
+test('転職の ペナルティは ない: 本職で ない 技も 同じ 威力（職業レベルの 威力だけ）', () => {
   const m = mk('mage');
-  const pen = penaltyFor(m, 'daichi');
-  assert.ok(pen.penalized && pen.powMult < 1);
   const p = skillPower('daichi', m);
-  assert.ok(p.penalized);
-  assert.ok(Math.abs(p.parts[0].mult - 1.5 * pen.powMult) < 1e-9);
-  assert.match(p.text, /^威力×[\d.]+（本来×1\.5）$/);
-  // 呪文でも ダメージが へる
-  const w = mk('warrior');
-  w.equip = {};
+  assert.equal(p.penalized, undefined);
+  assert.ok(Math.abs(p.parts[0].mult - 1.5 * jobPower(m, 'daichi')) < 1e-9);
+  assert.doesNotMatch(p.text, /本来/);
+  // 呪文も 同じ ダメージ
   const st = { mag: 80, heal: 40 };
   const own = skillPower('mera', { job: 'mage', jobs: {} }, { st }).parts[0];
   const off = skillPower('mera', { job: 'warrior', jobs: {} }, { st }).parts[0];
-  assert.ok(off.max < own.max, `${off.max} < ${own.max}`);
+  assert.equal(off.max, own.max);
+  assert.equal(off.min, own.min);
 });
 
 test('魔力の 呪文: 今の 魔力が 高いほど ダメージの 目安が 上がる（耐性は 考えない）', () => {

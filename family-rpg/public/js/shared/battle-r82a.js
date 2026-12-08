@@ -4,8 +4,8 @@
 // 1. ようかい化（jobs の passive.youkai … 力と 素早さの 倍。基本職 1.3 → 伝説 1.6）
 //    ・自分の 番の はじめに HP が YOUKAI_AT（3わり）いか → ようかい化（c.youkai）。力と 素早さが passive.youkai 倍
 //    ・刀（剣の 武器）を 持って いる 間は ならない（つめ・素手の 時だけ。clawHand）
-//    ・ようかい化の 間は 命令を 聞かない: 「めいれいさせろ」の 人にも コマンドを 出さず、自動で つめで あばれる（youkaiCmd）
-//      battle.js の onReady が youkaiAuto で コマンドを 出さない。pub の youkai で 家族 みんなの 画面に しるし（client/battle-r82a.js）
+//    ・第118回 R1（K9）: 前は ようかい化の 間 命令を 聞かずに 自動で あばれて いた（youkaiAuto・youkaiCmd）。今は 強く なる だけで、
+//      自分で 技を 選べる（オートの 人は 今までどおり オート）。pub の youkai で 家族 みんなの 画面に しるし（client/battle-r82a.js）
 //    ・HP が YOUKAI_OFF（半分）より 上に もどる・「おすわり！」・「よう力をおさえる」で もどる。もどった あと しばらく（youkaiCalm 回）ならない
 // 2. 大よう化・せいぎょ（こうか daiyoukai）: turns 回の 行動の 間、命令できる まま ようかい化の 力（c.youkaiCtl）。武器は 何でも よい
 // 3. おすわり！（こうか osuwari）: 仲間1人が 地面に めりこむ（c.osuwari）。次に 敵から 受ける ダメージが 半分・ようかい化が おさまる
@@ -16,7 +16,7 @@
 //    ・返す ダメージ = 受ける はずだった ダメージ × ret。ただし 1体ごとに「自分の 物理の cap 倍（守りも 入れた みつもり）」まで（強すぎない ように）
 //    ・返すのは かまえ 1回に つき 1回。受けなかった ときは 次の 自分の 番の はじめに 風の 一ふり（敵全体・物理の swing 倍）
 //    ・share（第98回 K2班 百きの大将）… 返した 時に 仲間全員の 攻撃力を その 倍に（返した 力が 仲間にも のる）
-// battle.js から よぶ: r82aTurnStart（executeNext の 行動の はじめ）・youkaiAuto（onReady）・youkaiCmd（行動を きめる 前）・
+// battle.js から よぶ: r82aTurnStart（executeNext の 行動の はじめ）・
 //   r82aEffect（applyAbility の こうか）・r82aPhysMult（calcPhys）・r82aDamage（damage）・r82aResolve（行動の あと）・r82aPub（pub）
 // ai.js から よぶ: r82aPlan（オートの 動き）
 import { JOBS } from './data/jobs.js';
@@ -42,8 +42,6 @@ export function youkaiReady(c) {
   return !!(youkaiRate(c) && c.alive && !c.youkai && !c.youkaiCtl && !(c.youkaiCalm > 0) && clawHand(c)
     && c.maxHp > 0 && c.hp <= c.maxHp * YOUKAI_AT);
 }
-// 命令を 聞かない（battle.js の onReady。コマンドを 出さずに 自動で 動く）
-export const youkaiAuto = (c) => c?.side === 'ally' && (!!c.youkai || youkaiReady(c));
 
 function powerUp(c, m) {
   if (c.yk0) return;
@@ -61,7 +59,7 @@ function enterYoukai(c, ev) {
   c.youkai = true;
   powerUp(c, youkaiRate(c) || 1.3);
   ev.lines.push(`${c.name}の目が赤く光った！妖怪の血が暴れだした！`);
-  ev.lines.push(`（${c.name}は、妖怪化して命令が聞こえない！）`);
+  ev.lines.push(`（${c.name}の攻撃力と素早さが上がった！）`);
   ev.youkaiOn = c.id;
   ev.upd.push(c);
 }
@@ -112,32 +110,6 @@ function swing(b, c, st, ev) {
   ev.lines.push(`${c.name}は、構えをといて、風の一ふり！`);
   for (const t of foes) b.physHit(c, t, { mult: st.swing || 0.8 }, ev, 'wind', st.pow || 1);
   ev.bakuryuSwing = c.id;
-}
-
-// ───────────── ようかい化の 間の 行動（命令を 聞かない） ─────────────
-// へんじ: かわりの コマンド（ようかい化して いない ときは null）
-export function youkaiCmd(b, c, cmd, ev) {
-  if (c?.side !== 'ally' || !c.youkai || cmd?.type === 'incapacitated') return null;
-  const foes = b.aliveEnemies().filter((f) => !f.burrow);
-  if (!foes.length) return { type: 'defend' };
-  const t = b.rng.pick(foes);
-  ev.lines.push(`${c.name}は、妖怪の血のままに暴れている！`);
-  ev.youkaiAct = c.id;
-  // つめの 技（MP が たりる 物）を ときどき。いちばん 強い 物
-  const claws = (c.abilities || []).filter((id) => {
-    const a = ABILITIES[id];
-    if (!a || a.hidden || a.weapon !== 'fist' || prim(a).type !== 'phys' || !['enemy', 'enemies'].includes(a.target)) return false;
-    return mpCost(c.penChar, id) <= c.mp;
-  });
-  if (claws.length && b.rng.chance(0.45)) {
-    const power = (id) => {
-      const e = prim(ABILITIES[id]);
-      return (e.mult || 1) * (e.hits || 1) * (e.youkaiMult || 1) * (ABILITIES[id].target === 'enemies' ? Math.min(3, foes.length) : 1);
-    };
-    const id = claws.sort((x, y) => power(y) - power(x))[0];
-    return { type: 'ability', id, target: t.id, youkai: true };
-  }
-  return { type: 'attack', target: t.id, youkai: true };
 }
 
 // ───────────── 技の こうか ─────────────
@@ -275,7 +247,7 @@ export function r82aResolve(b, ev) {
   }
 }
 
-// クライアントに 見せる（pub）: youkai … 0 ふつう / 1 ようかい化（命令が とどかない）/ 2 大よう化・せいぎょ、osuwari … めりこんで いる
+// クライアントに 見せる（pub）: youkai … 0 ふつう / 1 ようかい化 / 2 大よう化・せいぎょ、osuwari … めりこんで いる
 // （画面は 前の 中みに Object.assign で かさねるので、仲間には いつも 両方 のせる。もどった ことも とどく）
 export function r82aPub(c) {
   if (c.side !== 'ally') return {};
@@ -287,7 +259,7 @@ export function r82aPub(c) {
 export function r82aPlan(b, c, foes, mine, allies) {
   if (!foes.length) return null;
   const has = (type) => mine.filter(({ a }) => (a.effect?.type === 'multi' ? a.effect.parts || [] : [a.effect || {}]).some((p) => p.type === type));
-  // 1) ようかい化して あばれて いる 仲間が あぶない: おすわり！
+  // 1) ようかい化して いる 仲間が あぶない: おすわり！
   const osu = has('osuwari');
   if (osu.length) {
     const wild = allies.find((x) => x !== c && x.youkai && x.hp / x.maxHp < 0.2);

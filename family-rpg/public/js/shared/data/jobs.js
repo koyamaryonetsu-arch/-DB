@@ -4,7 +4,7 @@
 // req:  なるための じょうけん（この 職業を ぜんぶ レベル10＝マスターに する）
 // reqAlt: べつの 道（例: 賢者は 遊び人を マスター するだけでも なれる）。[[職業, …], …]
 // mods: キャラクターの基本ステータスにかける倍率
-// family: 系統（同じ系統どうしは転職ペナルティが軽い）
+// family: 系統（物理・呪文 など。第118回 R1: 転職の ペナルティは なくした）
 // learn: [職業レベル, 技ID]（職業レベルは 1〜10）
 // perLv: 前は その職業のレベル1つにつき、どの職業でも有効な「ずっと残るボーナス」。第110回 P班 から 強さには 足さない（job-bonus.js の 得意な 強さの もと）
 // passive: その職業で いる あいだの とくべつな ちから（train: 勝った たたかいが 何回ぶんの 修行に なるか）
@@ -117,11 +117,10 @@ export const JOBS = {
   },
   performer: {
     id: 'performer', name: '旅芸人', kana: 'たびげいにん', short: '旅芸', tier: 0, family: 'tech', color: '#4fb880',
-    desc: 'おどりや歌で仲間を盛り上げる。器用なので、他の職業の技もうまく使える。',
+    desc: 'おどりや歌で仲間を盛り上げる。器用で、素早く動ける。',
     mods: { hp: 1.0, mp: 1.0, str: 0.95, def: 0.95, agi: 1.15, mag: 1.0, heal: 1.0 },
     weapons: ['dagger', 'fan', 'whip', 'boomerang'], shield: true, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { mp: 0.6, agi: 0.4 },
-    versatile: true, // 旅芸人は転職ペナルティが軽い
     learn: [
       [1, 'hustle'], [1, 'pf_hifuki'], [2, 'piorimu'], [3, 'manusa'], [4, 'medapani'], [5, 'baikiruto'],
       [6, 'juggling'], [7, 'ouen'], [8, 'tatakai_uta'], [9, 'pf_tamanori'], [10, 'zameha_dance'],
@@ -258,7 +257,6 @@ export const JOBS = {
     mods: { hp: 1.0, mp: 1.2, str: 0.9, def: 1.0, agi: 1.3, mag: 1.1, heal: 1.3 },
     weapons: ['fan', 'whip', 'dagger', 'boomerang'], shield: true, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { mp: 0.5, heal: 0.5 },
-    versatile: true,
     learn: [[1, 'ss_stardance'], [2, 'ss_stardust'], [3, 'ss_spotlight'], [5, 'ss_charm'], [7, 'ss_happy'], [8, 'ss_nova'], [10, 'ss_encore']],
   },
   fortune: {
@@ -358,7 +356,6 @@ export const JOBS = {
     mods: { hp: 1.4, mp: 1.2, str: 1.35, def: 1.3, agi: 1.2, mag: 1.3, heal: 1.3 },
     weapons: ['sword', 'spear', 'axe', 'staff', 'boomerang'], shield: true, armor: ['cloth', 'heavy', 'robe', 'gi'], helm: true,
     perLv: { hp: 1, str: 0.5, mag: 0.5, heal: 0.5 },
-    versatile: true,
     learn: [[1, 'hr_gigaslash'], [3, 'hr_kizuna'], [5, 'hr_inori'], [7, 'hr_gigadein'], [10, 'hr_kizunaken']],
   },
   monster_master: {
@@ -376,7 +373,6 @@ export const JOBS = {
     mods: { hp: 1.05, mp: 1.5, str: 0.8, def: 1.0, agi: 1.35, mag: 1.4, heal: 1.5 },
     weapons: ['fan', 'staff', 'whip'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mp: 1, heal: 0.5 },
-    versatile: true,
     learn: [[1, 'sd_song'], [3, 'sd_comet'], [5, 'sd_lullaby'], [7, 'sd_blessing'], [10, 'sd_meteor']],
   },
   sword_master: {
@@ -499,7 +495,6 @@ export const JOBS = {
     mods: { hp: 1.05, mp: 1.45, str: 0.85, def: 1.0, agi: 1.45, mag: 1.35, heal: 1.45 },
     weapons: ['fan', 'whip', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { heal: 0.5, agi: 0.5, mp: 0.5 },
-    versatile: true,
     learn: [[1, 'fz_juice'], [2, 'fz_cherry'], [3, 'fz_banana'], [5, 'fz_basket'], [7, 'fz_tropical'], [8, 'fz_pine'], [10, 'fz_meteor']],
   },
   storm_idol: {
@@ -508,7 +503,6 @@ export const JOBS = {
     mods: { hp: 1.15, mp: 1.4, str: 1.1, def: 1.05, agi: 1.45, mag: 1.35, heal: 1.2 },
     weapons: ['fan', 'whip', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 0.5, agi: 0.5, mp: 0.5 },
-    versatile: true,
     learn: [[1, 'ar_senpu'], [2, 'ar_spin'], [3, 'ar_manazashi'], [5, 'ar_harmony'], [7, 'ar_stage'], [8, 'ar_inazuma'], [10, 'ar_live']],
   },
 
@@ -598,7 +592,6 @@ export const JOBS = {
     mods: { hp: 1.1, mp: 1.1, str: 1.0, def: 1.0, agi: 1.3, mag: 1.15, heal: 1.1 },
     weapons: ['fan', 'staff', 'whip', 'boomerang', 'none'], shield: false, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { agi: 0.5, mp: 0.5 },
-    versatile: true,
     learn: [[1, 'cm_tsukkomi'], [2, 'cm_boke'], [3, 'cm_gag'], [5, 'cm_conte'], [7, 'cm_warai'], [8, 'cm_monomane'], [10, 'cm_bakushou']],
   },
   m1_champion: {
@@ -607,7 +600,6 @@ export const JOBS = {
     mods: { hp: 1.25, mp: 1.3, str: 1.2, def: 1.15, agi: 1.45, mag: 1.35, heal: 1.25 },
     weapons: ['fan', 'staff', 'whip', 'boomerang', 'none'], shield: false, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { agi: 0.5, mag: 0.5, mp: 0.5 },
-    versatile: true,
     learn: [[1, 'm1_machinegun'], [3, 'm1_densetsu'], [5, 'm1_neta'], [7, 'm1_kansei'], [10, 'm1_yuushou']],
   },
 
@@ -629,7 +621,6 @@ export const JOBS = {
     mods: { hp: 1.55, mp: 1.35, str: 1.55, def: 1.45, agi: 1.35, mag: 1.45, heal: 1.45 },
     weapons: ['sword', 'spear', 'axe', 'staff', 'boomerang'], shield: true, armor: ['cloth', 'heavy', 'robe', 'gi'], helm: true,
     perLv: { hp: 2, str: 1, mag: 0.5, heal: 0.5 },
-    versatile: true,
     learn: [[1, 'lt_ken'], [3, 'lt_shirushi'], [5, 'lt_inori'], [7, 'lt_gigacross'], [9, 'lt_kizuna'], [10, 'lt_minadein']],
   },
 
@@ -718,7 +709,6 @@ export const JOBS = {
     weapons: ['axe', 'dagger', 'staff'], shield: true, armor: ['cloth', 'heavy', 'robe'], helm: true,
     perLv: { def: 0.5, hp: 1, mag: 0.5 },
     passive: { gold: 1.3 },
-    versatile: true,
     learn: [[1, 'rn_koushin'], [3, 'rn_chiller'], [4, 'rn_kanki'], [5, 'rn_shoene'], [7, 'rn_netsugen'], [8, 'rn_yochou'], [10, 'rn_saiteki']],
   },
 
@@ -846,7 +836,6 @@ export const JOBS = {
     weapons: ['axe', 'dagger', 'staff'], shield: true, armor: ['cloth', 'heavy', 'robe'], helm: true,
     perLv: { hp: 1.5, mag: 1, heal: 1 },
     passive: { foresee: 0.6, gold: 1.3 },
-    versatile: true,
     learn: [[1, 'fg_mieruka'], [3, 'fg_yochou'], [5, 'fg_kuuchou'], [7, 'fg_demand'], [8, 'fg_hirameki'], [10, 'fg_saiteki']],
   },
 
@@ -994,7 +983,6 @@ export const JOBS = {
     mods: { hp: 1.35, mp: 1.4, str: 1.15, def: 1.3, agi: 1.0, mag: 1.3, heal: 1.3 },
     weapons: ['staff', 'boomerang', 'none'], shield: true, armor: ['cloth'], helm: false,
     perLv: { hp: 1, mp: 0.5, heal: 0.5 },
-    versatile: true,
     learn: [[1, 'dr_kuuki'], [2, 'dr_smalllight'], [3, 'dr_takecopter'], [5, 'doraemon_sig'], [7, 'dr_furoshiki'], [10, 'dr_bakudan']],
   },
 
@@ -1435,7 +1423,7 @@ export const TIER_ORDERS = [JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER
 // 職業レベルに ひつような たたかいの かず（るいけい。上級・超級は すこし おおい）
 // 第38回 B: 超級職・伝説の職業は 職業の試練で Lv10 より 上（JOB_TOP_LEVEL まで）。Lv11 からも つづき（1つごとに 24・26・28…回 ふえる）
 // 第65回 D1: 三の試練で Lv25 まで（20 → 25。Lv21〜25 も おなじ 式の つづき）
-// JOB_MAX_LEVEL（10）は「マスター」の レベルの まま（なる ための じょうけん・ペナルティが 軽い・ひらめき など）。上限は data/job-trials.js
+// JOB_MAX_LEVEL（10）は「マスター」の レベルの まま（なる ための じょうけん・ひらめき など）。上限は data/job-trials.js
 export const JOB_TOP_LEVEL = 25;
 const BATTLES = [0, 3, 7, 13, 21, 31, 43, 58, 76, 98];
 for (let lv = BATTLES.length + 1; lv <= JOB_TOP_LEVEL; lv++) BATTLES.push(BATTLES[lv - 2] + 2 * (lv - 10) + 22);

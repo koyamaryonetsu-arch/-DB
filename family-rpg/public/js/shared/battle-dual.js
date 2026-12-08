@@ -15,7 +15,7 @@ import { tierMods, DUAL_TIER, SUPPORT_TYPES } from './skill-tier.js';
 import { masterOrig } from './data/master-r114.js';
 import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js';
 import { DUAL_TECHS, dualOptions, partnerNow, dualOnceReason } from './data/dual.js';
-import { weaponOk, comboAllowed, penaltyFor } from './stats.js';
+import { weaponOk, comboAllowed, jobPower } from './stats.js';
 // 第27回: 推理（敵 それぞれの いちばんの 弱点の 属性で 当てる）の 合体技
 import { deduceElement } from './data/abilities-jobs6.js';
 import { MONSTERS } from './data/monsters.js';
@@ -339,7 +339,7 @@ export function skillEstimate(b, m, id, tg, ignoreDef = 0) {
   const a = ABILITIES[id];
   const e = masterOrig(id) || a?.effect;
   if (!e) return 0;
-  const pen = m.penChar ? penaltyFor(m.penChar, id).powMult : 1;
+  const pen = m.penChar ? jobPower(m.penChar, id) : 1;
   let best = 0;
   for (const p of e.type === 'multi' ? e.parts || [] : [e]) {
     if (p.type === 'phys') {

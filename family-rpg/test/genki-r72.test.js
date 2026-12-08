@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { JOBS, JOB_MAX_LEVEL } from '../public/js/shared/data/jobs.js';
-import { newCharacter, newMonsterCompanion, gainExp, expForLevel, fullHeal, penaltyFor } from '../public/js/shared/stats.js';
+import { newCharacter, newMonsterCompanion, gainExp, expForLevel, fullHeal, jobPower } from '../public/js/shared/stats.js';
 import { Battle } from '../public/js/shared/battle.js';
 import { decideAlly } from '../public/js/shared/ai.js';
 import { makeRng } from '../public/js/shared/rng.js';
@@ -172,7 +172,7 @@ test('威力の 目安: 「集めたHP×倍率」。戦いの 中は 今の み�
   master(c, 'ss3');
   c.job = 'ss3';
   fullHeal(c);
-  const pm = penaltyFor(c, 's3_genki').powMult;
+  const pm = jobPower(c, 's3_genki');
   assert.ok(Math.abs(pm - 1.36) < 1e-9, '職業レベル10 で 威力+36%');
   const m = (G.effect.mult * pm).toFixed(1);
   // メニュー（みんなの HPが わからない）

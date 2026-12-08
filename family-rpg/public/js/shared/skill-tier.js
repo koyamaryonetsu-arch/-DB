@@ -10,7 +10,7 @@
 //   ・職業の ある 人（家族・酒場の 仲間）が 使う とき だけ。魔物の 仲間・敵は かわらない（skillMods）
 //
 // ランクごとの こうか（TIER_MODS）
-//   mpMul  … 消費MP（転職の ペナルティは この あとに かける）
+//   mpMul  … 消費MP（職業レベルの ボーナスの MP へりは この あとに かける。stats.js の mpCost）
 //   acts   … バフ・デバフが つづく 行動の 回数
 //   stages … 1回で 上がる（下がる）だんかい（上限は battle.js の BUFF_STACK・stackMult の まま）
 //   healMul … 回復の 量（回復の 技・じわじわ回復・生き返らせる ときの HP）

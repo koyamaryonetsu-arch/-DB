@@ -23,7 +23,7 @@ import { MONSTERS } from './data/monsters.js';
 import { eraOn, eraScale } from './data/era-r110.js';
 import { ITEMS } from './data/items.js';
 import { JOBS } from './data/jobs.js';
-import { computeStats, learnedAbilities, penaltyFor, mpCost, weaponOk, comboAllowed, hiraAllowed, battleAbilityOk } from './stats.js';
+import { computeStats, learnedAbilities, jobPower, mpCost, weaponOk, comboAllowed, hiraAllowed, battleAbilityOk } from './stats.js';
 // 第110回 P班: 職業レベルの ボーナスの 見えない 値（job-bonus.js）
 import { SPELL_CRIT_MULT } from './job-bonus.js';
 import { decideMonster, decideAlly } from './ai.js';
@@ -70,8 +70,8 @@ import { abilityFor, isMasc, dualMasc } from './ability-label.js';
 // 第48回: 大技（ax_〜）の 時間（ためて はなつ あいだ つぎの 行動を まつ。shared/ax-time.js）
 import { axMarkEvent } from './ax-time.js';
 import { DUAL_TECHS } from './data/dual.js';
-// 第38回 C: バフ・デバフ・かばう は 行動の 回数で 切れる・じわじわ回復は 行動の はじめに・技の レベル（buff-acts.js）
-import { BUFF_ACTS, renewLeft, leftOf, skillLevel, regenTimes, REGEN_BASE } from './buff-acts.js';
+// 第38回 C: バフ・デバフ・かばう は 行動の 回数で 切れる・じわじわ回復は 行動の はじめに（buff-acts.js）
+import { BUFF_ACTS, renewLeft, leftOf, REGEN_SKILL, REGEN_BASE } from './buff-acts.js';
 export { BUFF_ACTS } from './buff-acts.js';
 import { bossDmgRate } from './data/boss-r38.js';
 // 第50回 D4: 上の 職業の 技ほど 補助が 長く・2だんかい・回復が 多い（skill-tier.js。ev.tier に 入れて つかう）
@@ -92,7 +92,7 @@ import { r66e2Effect, cardPtMult } from './battle-r66e2.js';
 import { r82bPhys, r82bEffect, r82bTurnStart, r82bElement, r82bDamage, r82bPub } from './battle-r82b.js';
 import { sameNameOff, cmdOffList } from './cmd-off.js';
 // 第82回 A: 犬夜叉の 系統（ようかい化・おすわり！・風の技・ばくりゅうは。battle-r82a.js）
-import { r82aTurnStart, youkaiAuto, youkaiCmd, r82aEffect, r82aPhysMult, r82aDamage, r82aResolve, r82aPub } from './battle-r82a.js';
+import { r82aTurnStart, r82aEffect, r82aPhysMult, r82aDamage, r82aResolve, r82aPub } from './battle-r82a.js';
 // 第83回 B班: ぬ〜べ〜の 系統（生徒を 守る・おにの手・おふだ・体をはって守る・生徒たちの声。battle-r83b.js）
 import { r83bTurnStart, r83bCover, r83bEffect, r83bPhysMult, r83bMagicMult, r83bDamage, r83bShieldCut, r83bPub } from './battle-r83b.js';
 // 第83回 A班: 封神演義の 系統（作戦・強化ふうじ・太極図・先読みの策・軍師の号令・ほう神計画。battle-r83a.js）
@@ -595,12 +595,6 @@ export class Battle {
       for (let i = 0; i < n; i++) this.enqueue(c, { type: 'ai' }, i === n - 1);
       return;
     }
-    // 第82回 A: ようかい化して いる 人は 命令を 聞かない（コマンドを 出さずに 自動で あばれる。battle-r82a.js）
-    if (youkaiAuto(c)) {
-      this.enqueue(c, { type: 'ai' });
-      this.emit({ t: 'queued', id: c.id });
-      return;
-    }
     if (c.controller && !c.auto && !c.status.confuse) {
       c.ready = true;
       this.emit({ t: 'ready', id: c.id });
@@ -833,8 +827,6 @@ export class Battle {
           cmd = { type: 'attack', target: this.rng.pick(pool)?.id, confused: true };
         }
       }
-      // 第82回 A: ようかい化して いる 間は 命令を 聞かず つめで あばれる（battle-r82a.js）
-      if (!confused) cmd = youkaiCmd(this, c, cmd, ev) || cmd;
       if (!confused && cmd.type === 'ai') {
         cmd = c.side === 'enemy' ? decideMonster(this, c) : decideAlly(this, c);
         // 第84回 B班: かけひきで おこった 敵は、おこらせた 人を ねらいやすい（前ぶれの 大技は かえない。battle-r84b.js）
@@ -1064,8 +1056,8 @@ export class Battle {
           ev.lines.push('しかし武器が合わずうまくいかなかった！');
           break;
         }
-        const pen = c.side === 'ally' ? penaltyFor(c.penChar, cmd.id) : { powMult: 1 };
-        if (pen.penalized) ev.penalized = true;
+        // 職業レベルの 威力（第118回 R1: 転職の ペナルティは なくした）
+        const pen = { powMult: c.side === 'ally' ? jobPower(c.penChar, cmd.id) : 1 };
         // 光っている 敵・鏡写し: 呪文を はね返す（battle-temple.js）
         if (reflectSpell(this, c, a, cmd, ev, pen.powMult, targets)) break;
         // 第88回 G15班: シャハルの鏡・天空のたての 光の かべが 敵の 呪文を はね返す（battle-r88-dq.js）
@@ -1617,7 +1609,7 @@ export class Battle {
       }
       case 'regen': {
         // じわじわ 回復（料理人の スープ など）: かかった 人の 行動の はじめに 回復（actStart）。
-        // 回数は 技の レベル（道具・合体技・敵の 技は REGEN_BASE 回。buff-acts.js）。強い ほう・多い ほうが のこる
+        // 回数は 仲間の 技なら REGEN_SKILL 回（道具・合体技・敵の 技は REGEN_BASE 回。buff-acts.js）。強い ほう・多い ほうが のこる
         const times = this.regenTimesOf(c, ev);
         for (const t of targets) {
           if (!t.alive) continue;
@@ -2267,7 +2259,7 @@ export class Battle {
   }
 
   // つよく する こうか（バイキルト・スクルト など）
-  // 本職で ない 技（転職ペナルティ）で 使うと、上がりかたも へる（基本職の 補助技が いつまでも いちばん 強く ならない ように）
+  // powMult が 1 より 小さい 時だけ 上がりかたが へる（第118回 R1: 転職の ペナルティは なくしたので、仲間の 技では へらない）
   applyBuff(c, t, eff, ev, powMult = 1) {
     if (!t.alive) return;
     // ソリトゥスに ひとりに された 人には、仲間の 補助が とどかない（battle-final.js）
@@ -2446,10 +2438,10 @@ export class Battle {
     ev.upd.push(c);
   }
 
-  // じわじわ回復の 回数: 仲間が 自分の 技で かけた ときは その 技の レベル（使った 回数）で。道具・合体技・敵は REGEN_BASE
+  // じわじわ回復の 回数: 仲間が 自分の 技で かけた ときは いつも REGEN_SKILL 回（第118回 R1: 技の Lv は なくした）。道具・合体技・敵は REGEN_BASE
   regenTimesOf(c, ev) {
-    if (c.side !== 'ally' || !c.use || !ev?.ability || ev.dual) return REGEN_BASE;
-    return regenTimes(skillLevel(c.use, ev.ability));
+    if (c.side !== 'ally' || !ev?.ability || ev.dual) return REGEN_BASE;
+    return REGEN_SKILL;
   }
 
   // ───────────── ひらめき ─────────────
@@ -2606,8 +2598,8 @@ export class Battle {
     const t = this.resolveTarget(c, 'enemy', cmd.target);
     if (!t) return;
     this.noteCounter(c, t, ev);
-    const spPen = penaltyFor(c.penChar, cmd.spell).powMult;
-    const skPen = penaltyFor(c.penChar, cmd.skill).powMult;
+    const spPen = jobPower(c.penChar, cmd.spell);
+    const skPen = jobPower(c.penChar, cmd.skill);
     ev.fx = { type: 'ability', anim: 'mahouken', actor: c.id, targets: [t.id], side: 'ally', element: sp.effect.element };
     const skEff = { ...sk.effect, element: sp.effect.element };
     const res = this.calcPhys(c, t, skEff, skPen, sp.effect.element);
@@ -2920,8 +2912,6 @@ export function pub(c) {
     defending: !!c.defending, telegraph: !!c.telegraph, stance: c.stance?.kind || null, boss: !!c.boss, size: c.size, slot: c.slot,
     // じわじわ 回復が かかっている（のこりの 回数。第38回 C）
     regen: c.regen ? leftOf(c.regen) : undefined,
-    // 技の レベル（Lv2 いじょうの 技だけ。メニューの 技の 一覧に 出す。buff-acts.js）
-    slv: c.side === 'ally' && c.use ? skillLvMap(c.use, c.abilities) : undefined,
     // 呪文を となえて いる（よみがえりの呪文）: とぎれるまでの ダメージの たまりぐあい（0〜1）
     chant: c.chant ? Math.min(1, Math.round((c.chant.dmg / c.chant.need) * 100) / 100) : null,
     // まぼろしの 分身の いる たたかいの 本物（足もとに 小さな 影。battle-ch4.js）
@@ -3023,15 +3013,6 @@ export function spellSealed(a) {
   return !!a && (a.kind === 'spell' || !!a.spellLike || a.effect?.type === 'mahouken');
 }
 
-// 技の レベル（Lv2 いじょう）の 一覧 { id: lv }
-function skillLvMap(use, ids) {
-  const out = {};
-  for (const id of ids || []) {
-    const lv = skillLevel(use, id);
-    if (lv >= 2) out[id] = lv;
-  }
-  return out;
-}
 
 function statLabel(stat) {
   return { atk: '攻撃力', def: '守備力', agi: '素早さ', mag: '魔力', eva: 'かいひりつ', breath: 'ブレスたいせい' }[stat] || stat;
