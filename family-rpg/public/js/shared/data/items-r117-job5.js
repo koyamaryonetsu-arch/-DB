@@ -112,7 +112,7 @@ const T1 = [
   ['setsubiya', 'axe', 'monkey', '冷房名人のモンキーレンチ', 'れいぼうめいじんのもんきーれんち', 'el_ice', 'ice', 'def,str', 'どんな空調も直す、設備屋のレンチ。ひんやりつめたい。'],
   ['streamer', 'staff', 'standmic', '百万人の配信マイク', 'ひゃくまんにんのはいしんまいく', 'el_fire', 'fire', 'mag,agi', '大炎上した配信でも使っていた、人気配信者のマイク。'],
   ['pro_gamer', 'axe', 'keyboard', '光るゲーミングキーボード', 'ひかるげーみんぐきーぼーど', 'crit', 'machine', 'agi,str', '1フレームも見逃さない、七色に光るキーボード。'],
-  ['saikyo_okan', 'fan', 'slipper', '最強のスリッパ', 'さいきょうのすりっぱ', 'el_bolt', 'thunder', 'heal,str', 'おかんの雷と一緒に飛んでくる、最強のスリッパ。'],
+  ['saikyo_okan', 'fan', 'moon', '雷おかんの大うちわ', 'かみなりおかんのおおうちわ', 'el_bolt', 'thunder', 'heal,str', 'おかんの雷と一緒に振り下ろされる、最強の大うちわ。'],
   ['shachiku', 'dagger', 'stiletto', '終電のネクタイピン', 'しゅうでんのねくたいぴん', 'atk', 'dark', 'str,def', '毎晩、終電まで働いた社畜のネクタイピン。'],
   ['rakuten_cardman', 'fan', 'fan', '赤いカードのおうぎ', 'あかいかーどのおうぎ', 'mana', 'fire', 'agi,str', '赤いカードを広げたおうぎ。ふるたびにポイントがたまる。'],
   ['kisatsu', 'sword', 'katana', '流水の刀', 'りゅうすいのかたな', 'slay_demon', 'water', 'str,agi', '水の流れのように、なめらかに切る剣士の刀。'],
