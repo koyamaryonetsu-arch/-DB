@@ -41,6 +41,8 @@
 - えらぶ 関数: `public/js/shared/job5-loot.js` の `jobStar5For(theme, mapLv, rng, { gold, jobs, owned })`。
 - 説明の 文: `public/js/shared/job5-view.js`（作品の 品の 文 `gear-r88-view.js` の r88Short・r88DetailLines・r88Parts が、作品の 品で ない 時に よぶ）。道具の まどの 効果は「職業の力：炎の力+6（…）」、くわしい 行は「魔法使いの★5の武器（基本職）」、装備の くらべる まど（`client/ui/equip-compare.js`）は「職業の力 炎+6」。
 - 手に 入る 所: `rare-loot.js` の `job5: '宝の地図の主からしか手に入らない'`、`item-sources.js` の `job5SourceText`（「宝の地図の主（炎の地図・Lv30から。金の地図で出やすい）」）。
+- 物語の ボスの「今までで 一番 強い 武器」の テスト（第5〜8章の 11ファイル）は、作品の 品と 同じく この 武器を のぞく（`it.src !== 'job5'`）。
+- 絵: 最強のおかんは「スリッパの 形は スリッパの 品 だけ」（hero-art-r22 の テスト）なので 大うちわ に した。★5 の 自撮り棒の きらめきの 色が ない 時に こわれて いた ので、`hero-gear.js` で いつもの 色に もどす。
 - テスト: `test/job5-r117.test.js`。ブラウザの 写真: scratchpad の `r117g2/pc-*.png`・`sp-*.png`（道具の まど・装備を えらぶ まど）。
 
 ### 武器の 一覧の 作り方
