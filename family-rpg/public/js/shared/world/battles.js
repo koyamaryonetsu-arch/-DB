@@ -40,9 +40,8 @@ import { tokiPhantomAfter } from './tokei-phantom.js';
 import { missionBattle, missionFriend } from './missions.js';
 // 第80回 E班: ボスに 負けた 時の ヒント（負けた 回数・勝ったら 消す。world/boss-hints.js）
 import { bossHintAfter } from './boss-hints.js';
-// 第89回: とちゅうから 戦いに 入る きょり（画面と おなじ 数。shared/join-rule.js）・宝の地図を えらんで いる 人（world/tm-ask.js）
+// 第89回: とちゅうから 戦いに 入る きょり（画面と おなじ 数。shared/join-rule.js）
 import { JOIN_NEAR, JOIN_LAG } from '../join-rule.js';
-import { tmHold } from './tm-ask.js';
 import { c9aMossWin } from './c9a-steps.js';
 // 第114回 A2班: 弱点の しるしの きろく（その 人が その 技で その 敵の 種類に 当てた。shared/skill-identity.js）
 import { addWkHits } from '../skill-identity.js';
@@ -92,7 +91,6 @@ export function remoteJoinable(ctx) {
 
 // ことわる わけ（自分が ほかの ことを して いる）
 function busyReason(s) {
-  if (s.busy === 'tmfull') return '今は入れない（宝の地図を選んでいる）';
   if (s.busy === 'script') return '今は入れない（会話の途中）';
   if (s.busy === 'battle') return '今は入れない（戦いの途中）';
   return '今は入れない（ほかのことをしている）';
@@ -158,7 +156,6 @@ export function joinBattle(world, s, targetSid, { remote = false } = {}) {
 function busyAfter(world, m, ctx) {
   const inRun = !!ctx.resolve && !!ctx.runId && m.runId === ctx.runId && !!world.runs?.get(ctx.runId);
   m.busy = inRun ? 'script' : null;
-  if (!inRun) tmHold(world, m, { quiet: true });
 }
 
 // たたかいの けっかを まだ 読んでいるか
@@ -364,8 +361,7 @@ export function startFieldBattle(world, s, sym) {
 export function startFixedBattle(world, initiator, participants, encId, extra = {}) {
   const enc = FIXED_ENCOUNTERS[encId];
   const party = partyOf(world, initiator);
-  // 第89回: 宝の地図を えらんで いる 人（だいほんの 中で 前の 戦いの けっかを 見て いる）は 戦いに 入れない（あとから「戦いに入る」で 入れる）
-  const sessions = (enc.solo ? [initiator] : participants).filter((m) => m && m.inWorld && (m === initiator || !m.tmAsk));
+  const sessions = (enc.solo ? [initiator] : participants).filter((m) => m && m.inWorld);
   const enemies = [];
   const group = typeof enc.pick === 'function' ? enc.pick(world.now()) : enc.group;
   for (const [sp, mn] of group) for (let i = 0; i < mn; i++) enemies.push(sp);
@@ -730,9 +726,6 @@ function finishBattle(world, ctx) {
   const leadReads = !!lead && (perSession[lead.id]?.lines || []).length > 0;
   if (lead) { lead.resultFollowers = []; lead.resultFollowId = ctx.id; }
   for (const m of sessions) {
-    // 第89回: 宝の地図が いっぱいで あずかりに 入った 人は、けっかの 中で どれを 捨てるか えらぶ（client/game.js の onBattleEnd）
-    const tmAsk = Array.isArray(m.char?.tmPending) && m.char.tmPending.length ? m.char.tmPending : null;
-    if (tmAsk) m.tmAsk = true;
     busyAfter(world, m, ctx);
     m.battleId = null;
     // 第44回: レベルが 上がって 進化を まっている 仲間は、けっかを 読みおわった あとで たずねる（world.js の tick・world/evolve.js）
@@ -741,11 +734,10 @@ function finishBattle(world, ctx) {
     // けっかの まどを 読んでいる あいだは むてき（読みおわると AFTER_RESULT_MS だけ のこる）
     m.reading = r.lines.length > 0;
     m.invuln = m.reading ? RESULT_MAX_MS : 3000;
-    // 第89回: 宝の地図を えらぶ 人の まどは、リーダーが 閉じても 閉じない（自分で えらんで 閉じる）
-    const follow = leadReads && m !== lead && m.reading && !tmAsk;
+    const follow = leadReads && m !== lead && m.reading;
     if (follow) lead.resultFollowers.push(m.id);
     world.send(m, { t: 'battleEnd', id: ctx.id, outcome, lines: r.lines, levelUp: !!r.levelUp, story: !!ctx.resolve,
-      ...(follow ? { followLeader: lead.char?.name || 'リーダー' } : {}), ...(tmAsk ? { tmAsk } : {}) });
+      ...(follow ? { followLeader: lead.char?.name || 'リーダー' } : {}) });
   }
   if (outcome === 'lose') {
     // 負けても よい 戦いは その場で 立ち上がって 物語の つづきへ

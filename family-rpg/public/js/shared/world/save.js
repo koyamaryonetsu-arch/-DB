@@ -11,6 +11,8 @@ import { JOBS } from '../data/jobs.js';
 import { MONSTERS } from '../data/monsters.js';
 import { migrateJobs, oldComboUnlocks, addItem, fixBodyJob } from '../stats.js';
 import { repairTreasureMaps } from '../data/treasure.js';
+// 第117回 T班: 魔物の 卵（data/eggs.js）
+import { repairEggs } from '../data/eggs.js';
 import { ensureTmClears } from '../data/casino-tier.js';
 import { repairSecret } from '../data/secret.js';
 import { repairAlchemy } from './alchemy.js';
@@ -214,6 +216,7 @@ export function repairChar(c, id) {
     if (Array.isArray(st.storage) && !st.storage.length) delete st.storage;
   }
   repairTreasureMaps(c); // 宝の地図（なくても よい）
+  repairEggs(c); // 第117回: 魔物の 卵（なくても よい）
   // 第37回 B: 宝の地図の クリア数（カジノの 段）。むかしの セーブは 1回だけ のこっている きろくから 数える（版は 上げない）
   if (id && !c.species) ensureTmClears(c);
   repairSecret(c); // ひみつのダンジョンの 記録（なくても よい。新しい 項目なので 版は 上げない）

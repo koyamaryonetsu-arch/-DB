@@ -88,7 +88,8 @@ test('ぬすむ: 種は 1/3 まで。ほかの 物の 代わりにも ならな�
     const N = 1500;
     for (let i = 0; i < N; i++) if (SEED.has(stealPick(sp, rng))) n++;
     const d = monsterDrops(sp).find((x) => SEED.has(x.item));
-    const p = Math.min(STEAL_SEED_MAX, d.rate * STEAL_RARE_MULT);
+    // 第117回: ふつうの 敵の めずらしい 物は 落とす 率だけ 半分（ぬすむ 率は 前の まま〈baseRate〉。data/loot.js）
+    const p = Math.min(STEAL_SEED_MAX, (d.baseRate ?? d.rate) * STEAL_RARE_MULT);
     assert.ok(n <= N * p * 1.35 + 12, `${sp}: ${n}/${N} (p=${p.toFixed(3)})`);
   }
   // 影の城の 主（種しか 持っていない）: 前は かならず とれた → 1/3 ほど
