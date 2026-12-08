@@ -145,7 +145,7 @@ test('名前の 約束: マップ 3まい・タイル 471〜・宝箱の id・�
   // かりの 置き場（A の c9d-stub.js・B の c9d-names-b.js）は 合わせた 時に 消した
   for (const f of gameFiles()) assert.ok(!/c9d-stub|c9d-names-b/.test(f), f);
   // 宝箱の 中みは B班の 品（お金では ない）
-  for (const id of C9D_MAP_IDS) for (const ch of MAPS[id].chests) assert.ok(ch.item && !ch.gold, ch.id);
+  for (const id of C9D_MAP_IDS) for (const ch of MAPS[id].chests) assert.ok((ch.item && !ch.gold) || ch.was, ch.id); // 第117回 G1班: 装備だった 宝箱は お金・素材など（もとの 中みは was。data/chest-swap.js）
   assert.ok(ENCOUNTER_TABLES.t9d_lane && ENCOUNTER_TABLES.t9d_lane2 && FIXED_ENCOUNTERS.c9d_mu);
 });
 

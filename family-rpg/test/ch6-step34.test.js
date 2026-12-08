@@ -246,11 +246,11 @@ test('名前の 約束（plan-ch6.md の 12-1）: 物語の 進み・マップ�
   // 宝箱（B の ROAD_TREASURE_FLOORS を 1階ごとに 2つ・ROAD_FIELD_TREASURE を 社の まわりに 3つ）
   const chests = HM_MAPS.flatMap((id) => MAPS[id].chests);
   for (let n = 1; n <= HM_FLOORS; n++) {
-    const mine = chests.filter((c) => c.id.startsWith(`h6_${n}c`)).map((c) => c.item).sort();
+    const mine = chests.filter((c) => c.id.startsWith(`h6_${n}c`)).map((c) => c.was || c.item).sort(); // 第117回 G1班: 装備だった 宝箱は お金・素材など（もとの 中みは was。data/chest-swap.js）
     assert.deepEqual(mine, [...ROAD_TREASURE_FLOORS[n]].sort(), `${n}階の 宝箱`);
   }
   assert.equal(ROAD_FIELD_TREASURE.length, 3);
-  assert.deepEqual(MAPS[PAST_ID].chests.filter((c) => c.id.startsWith('h6_ow')).map((c) => c.item), ROAD_FIELD_TREASURE);
+  assert.deepEqual(MAPS[PAST_ID].chests.filter((c) => c.id.startsWith('h6_ow')).map((c) => c.was || c.item), ROAD_FIELD_TREASURE); // 第117回 G1班: 装備だった 宝箱は お金・素材など（もとの 中みは was。data/chest-swap.js）
   // ゲスト・大事な物・より道の 品
   assert.ok(GUESTS.minamo?.name === 'ミナモ');
   for (const id of [STAR_ITEM, 'c6s_old_recipe']) assert.equal(ITEMS[id]?.type, 'key', id);

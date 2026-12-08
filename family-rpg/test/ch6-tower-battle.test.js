@@ -415,7 +415,7 @@ test('宝箱: 時計塔 1〜5階に 2つずつ。全部 ランク10の ★5（�
     assert.ok(it.rank === 10 && rarityOf(id) === 4 && starsOf(id) === 5, id);
     assert.ok(!(it.price > 0) && it.sell > 0 && it.desc && ITEM_KANA[id] === TOKEI_ITEM_KANA[id], id);
     assert.equal(it.src, 'tokei');
-    assert.equal(rareWhereText(id), '時計塔の宝箱でしか手に入らない');
+    assert.equal(rareWhereText(id), '前は時計塔の宝箱にあった品（今は手に入らない）');
   }
   const ks = [1, 2, 3, 4, 5].map((f) => TOKEI_K[f]);
   for (let i = 1; i < ks.length; i++) assert.ok(ks[i] > ks[i - 1]);

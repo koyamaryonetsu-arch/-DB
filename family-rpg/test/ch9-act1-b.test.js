@@ -508,7 +508,7 @@ test('品: 宝箱の id（13こ）・階ごとに ★5 装備 1つ（k 2.10〜2.
       assert.equal(c.n, 1);
       const it = ITEMS[c.item];
       assert.ok(it.rank === 10 && it.rarity === 4 && it.src === 'c9a', id);
-      assert.equal(rareWhereText(c.item), '星ふるえの夜の宝箱でしか手に入らない');
+      assert.equal(rareWhereText(c.item), '前は星ふるえの夜の宝箱にあった品（今は手に入らない）');
     } else assert.ok(['mat', 'use'].includes(ITEMS[c.item].type), `${id}: 素材か 道具`);
   }
   assert.equal(c9aChest('nope'), null);

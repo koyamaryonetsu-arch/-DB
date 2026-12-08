@@ -426,7 +426,7 @@ test('迷宮の マップ: 6階（5さい〜今）。階段の つながり・3�
     assert.ok(m.zoneAt(...arriveCell(n)).startsWith('safe'), `${n}階: 入った 所は 魔物が 出ない`);
     // 影の 道・もやの 上は 魔物が 出ない
     for (const L of Object.values(P.lamps)) for (const p of L.path) assert.ok(m.zoneAt(p.x, p.y).startsWith('safe'), `${n}階 影の道 ${p.x},${p.y}`);
-    for (const [i, id] of (MEMORY_TREASURE[n] || []).entries()) assert.ok(m.chests.some((ch) => ch.id === `m5_${n}${'ab'[i]}` && ch.item === id), `${n}階の ★の 宝箱 ${id}`);
+    for (const [i, id] of (MEMORY_TREASURE[n] || []).entries()) assert.ok(m.chests.some((ch) => ch.id === `m5_${n}${'ab'[i]}` && (ch.was || ch.item) === id), `${n}階の ★の 宝箱 ${id}`);
   }
   assert.equal(MEMORY_POS[6].down, null, '6階が 一番 下');
   const f1 = MAPS[memoryMapId(1)];

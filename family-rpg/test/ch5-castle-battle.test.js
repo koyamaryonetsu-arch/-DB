@@ -224,7 +224,7 @@ test('影の城の 宝箱（CASTLE_TREASURE）: 1〜12階に 1〜2こ。全部 �
       assert.ok(it && it === ITEMS_CASTLE[id] && it.src === 'castle' && it.price === 0 && it.sell > 0, id);
       assert.ok(it.rank === 10 && starsOf(id) === 5, `${id}: ★5（ランク10）`);
       assert.ok(rarityOf(id) >= 4, id);
-      assert.equal(rareWhereText(id), '影の城の宝箱でしか手に入らない');
+      assert.equal(rareWhereText(id), '前は影の城の宝箱にあった品（今は手に入らない）');
       all.push([Number(fl), id]);
     }
   }
@@ -281,7 +281,7 @@ test('錬金: 影の城の 素材の レシピ 3つ。★5（大地の神殿の 
     assert.equal(starsOf(r.out), 5);
     const k = ITEMS[r.out].type === 'weapon' ? 'atk' : 'def';
     assert.ok(ITEMS[r.out][k] > ITEMS[from][k], r.id);
-    assert.equal(rareWhereText(r.out), '錬金でしか作れない');
+    assert.equal(rareWhereText(r.out), '前は錬金で作った品（今は手に入らない）'); // 第117回 G1班: 材料（宝箱の ★5）が もう 手に入らない ので けずった（data/alchemy-move.js）
   }
 });
 

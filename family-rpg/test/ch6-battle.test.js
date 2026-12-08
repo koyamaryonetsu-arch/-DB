@@ -521,7 +521,7 @@ test('宝箱（PAST_TREASURE）: 時のほこら 6・時の遺跡 14・千年前
     assert.ok(it && it.rank === 10 && it.src === 'past' && !(it.price > 0) && it.sell > 0, id);
     assert.equal(starsOf(id), 5, id);
     assert.equal(rarityOf(id), 4, id);
-    assert.equal(rareWhereText(id), '千年前の宝箱でしか手に入らない');
+    assert.equal(rareWhereText(id), '前は千年前の宝箱にあった品（今は手に入らない）');
     assert.ok(ITEM_KANA[id] && it.desc, id);
   }
   assert.deepEqual(Object.values(PAST_RUIN_FLOORS).flat(), PAST_TREASURE.toki_ruin);

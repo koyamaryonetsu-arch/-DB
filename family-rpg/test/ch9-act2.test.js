@@ -4,6 +4,8 @@
 // ・大王に はじめは 完全オートで 負ける → ノクトの ヒント →「もう一度いどむ」で とびらの 前から → 勝つ
 // ・宝箱 10こ（中みは B班の data/items-c9b.js）が 取れる
 // ・家族 2人: 柱を 手分けして ともす・大地の下の ふつうの 戦い（大ミミズ）が ふつうの 長さで 終わり、つぎの 戦いに のこらない・回線が 切れても 続きから
+import { GEAR_TYPES as R117_GEAR } from '../public/js/shared/data/chest-swap.js';
+import { ITEMS as R117_ITEMS } from '../public/js/shared/data/items.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, canStand } from '../public/js/shared/maps/index.js';
@@ -170,7 +172,8 @@ test('通し（本当の 戦い）: 第1幕 クリア → 窪地 → 鉱山 → 
   for (const id of ids) assert.ok(c.chests[id], `宝箱 ${id}`);
   const want = {};
   for (const [it, n] of Object.values(C9B_TREASURE)) want[it] = (want[it] || 0) + n;
-  for (const [it, n] of Object.entries(want)) assert.ok(itemCount(c, it) >= n, `${it} × ${n}`);
+  // 第117回 G1班: 装備は 宝箱から 出ない（お金・素材などに かえた。data/chest-swap.js）。装備で ない 中みだけ 見る
+  for (const [it, n] of Object.entries(want)) if (!R117_GEAR.includes(R117_ITEMS[it]?.type)) assert.ok(itemCount(c, it) >= n, `${it} × ${n}`);
   assert.ok(itemCount(c, 'c9bb_king_mallet') + itemCount(c, 'c9bb_king_bib') >= 1, '大王の 品');
 });
 

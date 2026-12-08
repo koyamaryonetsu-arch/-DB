@@ -162,7 +162,7 @@ test('名前の 約束: マップ 8まい・タイル 661〜700・宝箱の id�
     assert.ok(!/from '[^']*(c11b-stub|c11b-names-b)/.test(src), `${f} は かりを 読まない`);
   }
   // 本物に つないだ: 宝箱（B班の 中み）・店・魔物の 表・戦い・ボスの 名前・だいじな 物
-  for (const id of C11B_MAP_IDS) for (const ch of MAPS[id].chests) assert.ok(ch.item, `${ch.id} は B班の 品`);
+  for (const id of C11B_MAP_IDS) for (const ch of MAPS[id].chests) assert.ok(ch.item || ch.was, `${ch.id} は B班の 品`); // 第117回 G1班: 装備は was（data/chest-swap.js）
   assert.deepEqual(MAPS.c11b_back.spawnCounts, { t11b_alley: 4 });
   assert.deepEqual(MAPS.c11b_front.spawnCounts, {}, 'おもての 町では 出ない');
   for (const n of [1, 2, 3]) {

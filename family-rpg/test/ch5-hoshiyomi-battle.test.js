@@ -169,7 +169,7 @@ test('迷宮の 宝箱（MEMORY_TREASURE）: 1〜6階に 1〜2こ・そこだけ
       const it = ITEMS[id];
       assert.ok(it && it.src === 'memory' && it.rank === 8 && it.price === 0 && it.sell > 0, id);
       assert.equal(starsOf(id), 4, `${id}: ★4（ランク8）`);
-      assert.equal(rareWhereText(id), '迷宮の宝箱でしか手に入らない');
+      assert.equal(rareWhereText(id), '前は迷宮の宝箱にあった品（今は手に入らない）');
       assert.ok(rarityOf(id) >= last, `${id}: めずらしさが 下がらない`);
       all.push(id);
     }

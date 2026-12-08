@@ -260,7 +260,7 @@ test('宮殿の地下水路: 町の 南西の 階段 ⇔ 中庭の 古井戸。�
     assert.ok(near(r, ch.x, ch.y), `宝箱 ${ch.id}`);
     assert.ok(ch.gold || ITEMS[ch.item], ch.id);
   }
-  assert.ok(pc.chests.some((ch) => ch.item === 'crescent_blade'), '★三日月の剣');
+  assert.ok(pc.chests.some((ch) => (ch.was || ch.item) === 'crescent_blade'), '★三日月の剣');
   assert.ok(ITEMS.crescent_blade.star && !(ITEMS.crescent_blade.price > 0));
   // 魔物（Lv30〜33 の 第4章の 魔物。夜の 月のゆうれいも まよいこんでいる）
   for (const z of Object.keys(pc.spawnCounts)) {

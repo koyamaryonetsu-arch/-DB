@@ -295,9 +295,9 @@ test('名前の 約束（plan-ch7.md の 3）: 物語の 進み・マップの I
   // 宝箱（B の C7_TREASURE を 1階ごとに 2つ。どちらの 時代に 置くかは C7T_CHEST_ERA）
   for (let n = 1; n <= 8; n++) {
     const list = [...MAPS[c7tMapId(n)].chests, ...(n <= 7 ? MAPS[c7tMapId(n, true)].chests : [])].filter((c) => c.id.startsWith(`c7t_${n}c`)).sort((p, q) => p.id.localeCompare(q.id));
-    assert.deepEqual(list.map((c) => c.item), c7TreasureOf(n), `${n}階の 宝箱`);
+    assert.deepEqual(list.map((c) => c.was || c.item), c7TreasureOf(n), `${n}階の 宝箱`);
     assert.equal(list.length, 2);
-    assert.ok(list.every((c) => ITEMS[c.item]), '品が ある');
+    assert.ok(list.every((c) => ITEMS[c.was || c.item]), '品が ある'); // 第117回 G1班: 装備は was（data/chest-swap.js）
   }
   assert.ok(Object.keys(C7_TREASURE).length >= 8 || C7_TREASURE.length >= 16);
   // 王国の 店（ランク10 の 品）

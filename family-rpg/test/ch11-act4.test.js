@@ -363,7 +363,7 @@ test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大と�
   assert.ok(C11D_FRONT_ADD.every((i) => shopItems(SHOPS.c11b_arms, (f) => !!c.flags[f]).includes(i)));
   await walk(bot, CITY_POS11D.bridgeEnd.x, CITY_POS11D.bridgeEnd.y, opts);
   assert.equal(bot.s.map, 'overworld');
-  for (const id of C11D_CHEST_IDS) assert.ok(C11D_MAP_IDS.some((m) => MAPS[m].chests.some((x) => x.id === id && x.item)), id);
+  for (const id of C11D_CHEST_IDS) assert.ok(C11D_MAP_IDS.some((m) => MAPS[m].chests.some((x) => x.id === id && (x.item || x.gold))), id); // 第117回 G1班: 装備だった 宝箱は お金・素材など（もとの 中みは was。data/chest-swap.js）
   console.log(`  中ボス ${resD.join('→')}・女王 ${resQ.join('→')}（${q}回）・手をつなぐ ${sent.get(HOLD)}回・八つの音 ${sent.get(EIGHT)}回・戦い ${fought.length}回`);
 });
 

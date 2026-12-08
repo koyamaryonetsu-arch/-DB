@@ -428,7 +428,7 @@ test('宝箱: 神殿 1〜8階に 2つずつ ★5（レア度4・src c7）。上�
     const it = ITEMS[id];
     assert.ok(it === ITEMS_C7[id] && it.rank === 10 && it.rarity === 4 && it.src === 'c7', id);
     assert.equal(starsOf(id), 5, id);
-    assert.equal(rareWhereText(id), '緑の水の神殿の宝箱でしか手に入らない');
+    assert.equal(rareWhereText(id), '前は緑の水の神殿の宝箱にあった品（今は手に入らない）');
     assert.ok(it.desc && C7_ITEM_KANA[id] && ITEM_KANA[id], id);
   }
   assert.ok(ITEMS.c7t_temple_sword.atk > ITEMS[TOKEI_TREASURE_HIGH[10][1]].atk);

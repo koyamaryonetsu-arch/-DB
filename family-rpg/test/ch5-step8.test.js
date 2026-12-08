@@ -341,7 +341,7 @@ test('城の マップ: 12階（1階が 下）。階段の つながり・風／
     if (n < 12) { const a = castleArrive(n + 1); const b = MAPS[castleMapId(n + 1)].warps.find((w) => w.x === CASTLE_POS[n + 1].down.x && w.y === CASTLE_POS[n + 1].down.y).to; assert.ok(!isBlocked(m, Math.floor(b.x), Math.floor(b.y), (f) => f === SEAL_FLAGS[n]), `${n}階 上から 来た 所`); void a; }
     const list = CASTLE_TREASURE[n] || [];
     assert.ok(list.length >= 1 && list.length <= 2, `${n}階の ★の 宝箱は 1〜2こ`);
-    for (const [i, id] of list.entries()) assert.ok(m.chests.some((ch) => ch.id === `c5c_${n}${'ab'[i]}` && ch.item === id) && ITEMS[id], `${n}階の ★の 宝箱 ${id}`);
+    for (const [i, id] of list.entries()) assert.ok(m.chests.some((ch) => ch.id === `c5c_${n}${'ab'[i]}` && (ch.was || ch.item) === id) && ITEMS[id], `${n}階の ★の 宝箱 ${id}`);
     assert.ok(m.triggers.some((t) => t.script === `c5_cf${n}`), '階に 入った ときの 言葉');
     for (const ch of m.chests) assert.ok(!isBlocked(m, ch.x, ch.y, () => false) || ch.x >= 0, `${n}階 宝箱 ${ch.id}`);
   }

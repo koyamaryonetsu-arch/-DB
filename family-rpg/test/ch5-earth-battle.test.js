@@ -219,7 +219,7 @@ test('神殿の 宝箱（EARTH_TREASURE）: 1〜8階に 1〜2こ。1〜3階 ラ�
       assert.ok(it && it.src === 'earth' && it.price === 0 && it.sell > 0, id);
       if (Number(fl) <= 3) assert.ok(it.rank === 8 && starsOf(id) === 4, `${id}: ★4（ランク8）`);
       else assert.ok(it.rank >= 9 && it.rank <= 10 && starsOf(id) === 5, `${id}: ★5（ランク9〜10）`);
-      assert.equal(rareWhereText(id), '大地の神殿の宝箱でしか手に入らない');
+      assert.equal(rareWhereText(id), '前は大地の神殿の宝箱にあった品（今は手に入らない）');
       assert.ok(rarityOf(id) >= lastRar && it.rank >= lastRank, `${id}: めずらしさ・ランクが 下がらない`);
       all.push(id);
     }
@@ -271,7 +271,7 @@ test('錬金: この 章の 素材（大地の根・大地の光石）の レシ
     assert.equal(starsOf(r.out), 5, r.out);
     const k = ITEMS[r.out].type === 'weapon' ? 'atk' : 'def';
     assert.ok(ITEMS[r.out][k] > ITEMS[from][k], r.id);
-    assert.equal(rareWhereText(r.out), '錬金でしか作れない');
+    assert.equal(rareWhereText(r.out), '前は錬金で作った品（今は手に入らない）'); // 第117回 G1班: 材料（宝箱の ★5）が もう 手に入らない ので けずった（data/alchemy-move.js）
   }
 });
 

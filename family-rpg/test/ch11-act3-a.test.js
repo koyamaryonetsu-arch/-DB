@@ -153,7 +153,7 @@ test('名前の 約束: マップ 5まい・タイル 701〜740・宝箱の id�
     assert.ok(!/from '[^']*(c11c-stub|c11c-names-b)/.test(src), `${f} は かりを 読まない`);
   }
   // 本物に つないだ: 宝箱（B班の 中み）・魔物の 表（階ごと）・戦い・ボスの 名前・うらの 町の 店（幕の クリアで 4つ）
-  for (const id of C11C_MAP_IDS) for (const ch of MAPS[id].chests) assert.ok(ch.item && ITEMS[ch.item], `${ch.id} は B班の 品`);
+  for (const id of C11C_MAP_IDS) for (const ch of MAPS[id].chests) assert.ok(ITEMS[ch.was || ch.item], `${ch.id} は B班の 品`); // 第117回 G1班: 装備だった 宝箱は お金・素材など（もとの 中みは was。data/chest-swap.js）
   for (const n of [1, 2, 3]) assert.deepEqual(Object.keys(MAPS[`c11c_hall${n}`].spawnCounts), [`t11c_hall${n}`]);
   for (const id of ['c11c_rest', 'c11c_door']) assert.deepEqual(MAPS[id].spawnCounts, {}, `${id} では 出ない`);
   for (const id of Object.values(C11C_BATTLE)) assert.ok(FIXED_ENCOUNTERS[id]?.boss && FIXED_ENCOUNTERS[id].bgm === id, id);

@@ -329,7 +329,7 @@ test('通し（家族の 仲間 3人）: 第2幕の クリアから → 塔の �
   assert.ok(storyPlace(c).cleared);
   // うらの 町の 店に 4つ・宝箱の 中み
   assert.ok(C11C_BACK_ADD.every((i) => shopItems(SHOPS.c11b_back_shop, (f) => !!c.flags[f]).includes(i)));
-  for (const id of C11C_CHEST_IDS) assert.ok(C11C_MAP_IDS.some((m) => MAPS[m].chests.some((q) => q.id === id && q.item)), id);
+  for (const id of C11C_CHEST_IDS) assert.ok(C11C_MAP_IDS.some((m) => MAPS[m].chests.some((q) => q.id === id && (q.item || q.gold))), id); // 第117回 G1班: 装備だった 宝箱は お金・素材など（もとの 中みは was。data/chest-swap.js）
   console.log(`  メカ ${resM.join('→')}・隊長 ${resA.join('→')}・たのむ ${sent.get(TANOMU)}回・戦い ${fought.length}回`);
 }));
 

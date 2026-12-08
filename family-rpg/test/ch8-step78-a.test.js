@@ -185,7 +185,7 @@ test('名前の 約束（plan-ch8.md の 9-2）: 物語の 進み・しるし・
     assert.deepEqual(past.chests.map((c) => c.id), now.chests.map((c) => c.id));
     for (const c of past.chests) assert.match(c.id, new RegExp(`^c8r_${fk}c\\d$`));
     assert.ok(C8R_TREASURE[fk.replace(/(\d)$/, '_$1')], fk);
-    assert.ok(past.chests.every((c) => c.item !== 'star_shard' || C8R_TREASURE[fk.replace(/(\d)$/, '_$1')].flat().includes('star_shard')), `${fk} B の 品`);
+    assert.ok(past.chests.every((c) => (c.was || c.item) !== 'star_shard' || C8R_TREASURE[fk.replace(/(\d)$/, '_$1')].flat().includes('star_shard')), `${fk} B の 品`);
   }
   // 曲（F の id。曲が まだ なくても 落ちない）・戦いの 曲えらび
   assert.equal(MAPS.c8r_hall.bgm, 'c8r_hall');
@@ -699,5 +699,5 @@ test('つなぎこみ: 負けた 時の ヒント（B の 文）と もう一度
   assert.ok(battleOf('c8r_final_event', [...UPTO('c8_gather')]).includes('"battle","c8_solitus"'), '最後の ボスは もう一度 その 段から');
   assert.ok(battleOf('c8r_final_event', [...UPTO('c8_corridor')]).includes('"bgm","c8r_solitus"'));
   for (const g of ['karim8r', 'minamo8']) assert.ok(GUESTS[g].minLevel >= 89, g);
-  assert.ok(MAPS[wingMapId('moon', 1)].chests.some((c) => c.item === C8R_TREASURE.moon_1[0]), '宝箱は B の 品');
+  assert.ok(MAPS[wingMapId('moon', 1)].chests.some((c) => (c.was || c.item) === C8R_TREASURE.moon_1[0]), '宝箱は B の 品');
 });

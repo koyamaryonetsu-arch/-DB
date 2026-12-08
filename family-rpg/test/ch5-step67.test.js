@@ -424,7 +424,7 @@ test('神殿の マップ: 8階。階段の つながり・5階の 休み所・1
     assert.ok(m.zoneAt(...arriveCell(n)).startsWith('safe'), `${n}階: 入った 所は 魔物が 出ない`);
     const list = EARTH_TREASURE[n] || [];
     assert.ok(list.length >= 1 && list.length <= 2, `${n}階の ★の 宝箱は 1〜2こ`);
-    for (const [i, id] of list.entries()) assert.ok(m.chests.some((ch) => ch.id === `e5_${n}${'ab'[i]}` && ch.item === id) && ITEMS[id], `${n}階の ★の 宝箱 ${id}`);
+    for (const [i, id] of list.entries()) assert.ok(m.chests.some((ch) => ch.id === `e5_${n}${'ab'[i]}` && (ch.was || ch.item) === id) && ITEMS[id], `${n}階の ★の 宝箱 ${id}`);
     // 階に 入った ときの ことば（入った 所の トリガー）
     assert.ok(m.triggers.some((t) => t.script === `c5_ef${n}`));
   }

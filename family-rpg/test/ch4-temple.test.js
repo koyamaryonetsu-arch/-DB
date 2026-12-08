@@ -311,7 +311,7 @@ test('地下1階: 水は、上から下へ。赤（上の 水門）→ 中、赤
   // 下の 水門も 開くと 下への かいだん
   assert.ok(R.drain(P.down.x, P.down.y));
   // 宝箱: ランク7の よろい「水の羽衣」
-  assert.equal(m.chests.find((ch) => ch.id === 'tb1_robe').item, 'water_hagoromo');
+  assert.equal(m.chests.find((ch) => ch.id === 'tb1_robe').was, 'water_hagoromo'); // 第117回 G1班: 装備だった 宝箱は お金・素材など（もとの 中みは was。data/chest-swap.js）
   assert.equal(ITEMS.water_hagoromo.rank, 7);
   // レバーは 3色（ひくと 光る）
   for (const [k, t] of [['red', T.LEVER_R], ['blue', T.LEVER_B], ['yellow', T.LEVER_Y]]) {

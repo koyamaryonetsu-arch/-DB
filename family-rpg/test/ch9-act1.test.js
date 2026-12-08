@@ -4,6 +4,8 @@
 // ・負けると ノクトの ヒント →「もう一度いどむ」で 手前から やり直す（はじめの 3人組は 完全オートで 戦って 負ける）
 // ・宝箱 13こ（中みは B班の data/items-c9a.js）が 取れる
 // ・家族 2人: 同じ 光を 見る・ためしの とちゅうから 入れる（第89回 の きまり）・回線が 切れても 続きから
+import { GEAR_TYPES as R117_GEAR } from '../public/js/shared/data/chest-swap.js';
+import { ITEMS as R117_ITEMS } from '../public/js/shared/data/items.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, canStand } from '../public/js/shared/maps/index.js';
@@ -181,7 +183,8 @@ test('通し（本当の 戦い）: 第2部 クリア → 星祭り → 森 → 
   for (const id of ids) assert.ok(c.chests[id], `宝箱 ${id}`);
   const want = {};
   for (const [it, n] of Object.values(C9A_TREASURE)) want[it] = (want[it] || 0) + n;
-  for (const [it, n] of Object.entries(want)) assert.ok(itemCount(c, it) >= n, `${it} × ${n}`);
+  // 第117回 G1班: 装備は 宝箱から 出ない（お金・素材などに かえた。data/chest-swap.js）。装備で ない 中みだけ 見る
+  for (const [it, n] of Object.entries(want)) if (!R117_GEAR.includes(R117_ITEMS[it]?.type)) assert.ok(itemCount(c, it) >= n, `${it} × ${n}`);
   // 戦いの 数（3人組 2回・ためし 1回）
   assert.deepEqual(fought, ['c9a_trio', 'c9a_trio', 'c9a_trial']);
 }));

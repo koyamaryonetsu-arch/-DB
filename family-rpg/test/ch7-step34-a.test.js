@@ -310,7 +310,7 @@ test('名前の 約束（plan-ch7.md の 4-3）: 物語の 進み・マップの
   for (let n = 1; n <= 8; n++) {
     const list = [...PAST(n).chests, ...(n <= 7 ? NOW(n).chests : [])];
     assert.equal(list.length, 2, `${n}階の 宝箱`);
-    assert.ok(list.every((c) => ITEMS[c.item]), '品が ある');
+    assert.ok(list.every((c) => ITEMS[c.was || c.item]), '品が ある'); // 第117回 G1班: 装備は was（data/chest-swap.js）
     assert.equal(c7sTreasureOf(n).length, 2);
     assert.equal(C7SL_CHEST_ERA[n].length, 2);
   }

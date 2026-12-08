@@ -345,7 +345,7 @@ test('名前の 約束（plan-ch6.md の 15）: 物語の 進み・マップの 
   assert.equal(MAPS.tokei_3f.zoneAt(F.x, F.y + 1), 'safe:rest');
   // 宝箱（B の TOWER_TREASURE_FLOORS を 1階ごとに 2つ）
   for (let n = 1; n <= TK_FLOORS; n++) {
-    const mine = MAPS[tkMapId(n)].chests.filter((c) => c.id.startsWith(`k6_${n}c`)).map((c) => c.item).sort();
+    const mine = MAPS[tkMapId(n)].chests.filter((c) => c.id.startsWith(`k6_${n}c`)).map((c) => c.was || c.item).sort(); // 第117回 G1班: 装備だった 宝箱は お金・素材など（もとの 中みは was。data/chest-swap.js）
     assert.deepEqual(mine, [...TOWER_TREASURE_FLOORS[n]].sort(), `${n}階の 宝箱`);
   }
   // 5階: カリヨン（大きな 人の え。pendula_npc と おなじ 形）

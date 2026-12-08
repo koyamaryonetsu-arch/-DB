@@ -64,7 +64,6 @@ import { classmateMult, classmatesOf, CLASSMATES_MAX } from '../public/js/shared
 import { decideAlly } from '../public/js/shared/ai.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
-import { alchemySteps, potRate } from '../public/js/shared/world/alchemy.js';
 import { partyOf } from '../public/js/shared/world/party.js';
 import { DUAL_FX } from '../public/js/client/render/dualfx.js';
 import { checkText } from '../tools/kanji-check.mjs';
@@ -562,42 +561,20 @@ const svc = (bot, msg) => {
   return bot.msgs.filter((m) => m.t === 'svcRes').pop();
 };
 
-test('錬金がま: 錬金術師の 系統が パーティーに いると、できあがるまでの 歩数が 半分', async () => {
+// 第117回 G1班: 錬金がまを なくした ので「歩数が 半分」の 出番は ない（職業の データ POT_FAST_JOBS は のこす）。錬金術師に なっても かまは 使えない
+test('錬金がま: 錬金術師の 系統の データは のこる。第117回から かまは 錬金術師でも 使えない', async () => {
   // 第66回 D班: 伝説の職業の 真理のとびらをひらく者も
   assert.deepEqual(POT_FAST_JOBS, ['alchemist', 'state_alchemist', 'fullmetal', 'truth_gate']);
   assert.equal(POT_FAST_RATE, 2);
-  const full = potSteps('moonherb');
-  // れん金術師で 入れる
-  const { world, bot, c } = await solo('alchemist');
+  assert.ok(potSteps('moonherb') > 0);
+  const { bot, c } = await solo('alchemist');
   assert.equal(c.job, 'alchemist');
-  let r = svc(bot, { kind: 'alchemy', action: 'put', ids: ['antidote', 'antidote'] });
-  assert.equal(r.ok, true, r.text);
-  assert.match(r.text, new RegExp(`あと${full / 2}歩ほど`));
-  assert.match(r.text, /歩数が半分/);
-  assert.equal(r.pot.left, full / 2);
-  alchemySteps(world, bot.s, full / 2 - 1);
+  const r = svc(bot, { kind: 'alchemy', action: 'put', ids: ['antidote', 'antidote'] });
+  assert.equal(r.ok, false);
+  assert.match(r.text, /もう使えない/);
   assert.equal(itemCount(c, 'moonherb'), 0);
-  assert.equal(svc(bot, { kind: 'alchemy', action: 'status' }).pot.left, 1);
-  alchemySteps(world, bot.s, 1);
-  assert.equal(itemCount(c, 'moonherb'), 1, '半分の 歩数で できた');
-  // ふつうの 職業: そのまま。仲間に れん金術師が 入ると 半分
-  const o = await solo('warrior', 34);
-  assert.equal(potRate(o.world, o.bot.s), 1);
-  r = svc(o.bot, { kind: 'alchemy', action: 'put', ids: ['antidote', 'antidote'] });
-  assert.match(r.text, new RegExp(`あと${full}歩ほど`));
-  assert.ok(!/半分/.test(r.text));
-  alchemySteps(o.world, o.bot.s, 10);
-  assert.equal(o.c.alchemy.pot.left, full - 10);
-  const p = partyOf(o.world, o.bot.s);
-  p.supports.push({ key: 'x', kind: 'npc', char: { name: 'エド', job: 'fullmetal' } });
-  assert.equal(potRate(o.world, o.bot.s), 2);
-  alchemySteps(o.world, o.bot.s, 5);
-  assert.equal(o.c.alchemy.pot.left, full - 20, '仲間の 鋼の錬金術師');
-  // 魔物の 仲間（species）は 数えない
-  p.supports.length = 0;
-  p.supports.push({ key: 'y', kind: 'monster', char: { name: 'スラ', species: 'slime', job: 'alchemist' } });
-  assert.equal(potRate(o.world, o.bot.s), 1);
-  for (const s of [r.text]) textOk(s.replace(/\n/g, ''), 'かま');
+  assert.equal(c.alchemy?.pot, undefined);
+  textOk(r.text.replace(/\n/g, ''), 'かま');
 });
 
 // ───────────── 装備・転職の ひとこと ─────────────

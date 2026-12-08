@@ -336,7 +336,7 @@ test('名前の 約束（plan-ch8.md の 8-2）: 物語の 進み・マップの
   for (let n = 1; n <= 8; n++) {
     const list = [...PAST(n).chests, ...(n <= 7 ? NOW(n).chests : [])];
     assert.equal(list.length, 2, `${n}階の 宝箱`);
-    assert.ok(list.every((c) => ITEMS[c.item]), '品が ある');
+    assert.ok(list.every((c) => ITEMS[c.was || c.item]), '品が ある'); // 第117回 G1班: 装備は was（data/chest-swap.js）
     assert.ok(list.every((c) => c.id.startsWith(`c8c_${n}c`)));
     assert.equal(c8cTreasureOf(n).length, 2);
     assert.equal(C8C_CHEST_ERA[n].length, 2);

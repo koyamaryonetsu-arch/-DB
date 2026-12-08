@@ -355,7 +355,8 @@ test('小さなメダル: 30か所。つぼなどは 調べられる マス、�
   for (const id of ['overworld', 'sea']) assert.ok(!MAPS[id].chests.some((c) => c.medal), `${id} に メダルの 宝箱が ある`);
   for (const s of MEDAL_SPOTS.filter((x) => x.how === 'chest')) assert.ok(MEDAL_CHEST_MAPS.includes(s.map), s.id);
   // 今までの 宝箱の 中身は かわらない
-  assert.equal(MAPS.overworld.chests.find((c) => c.id === 'ow_island').item, 'swift_ring');
+  // 第117回 G1班: 物語の 宝箱の 装備は お金・素材・たね・メダルに かえた（もとの 中みは was。data/chest-swap.js）
+  assert.equal(MAPS.overworld.chests.find((c) => c.id === 'ow_island').was, 'swift_ring');
   assert.equal(MAPS.sea_cave.chests.find((c) => c.id === 'sc_boss').item, 'seed_str');
 });
 

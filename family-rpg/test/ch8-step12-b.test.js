@@ -582,7 +582,7 @@ test('宝箱: 月の王宮の 地下迷宮 1〜8階に ★5の 装備 1つ（レ
     assert.ok(it === ITEMS_C8A[id] && it.rank === 10 && it.rarity === 4 && it.src === 'c8a', id);
     assert.ok(['weapon', 'armor', 'shield', 'head', 'acc'].includes(it.type), id);
     assert.equal(starsOf(id), 5, id);
-    assert.equal(rareWhereText(id), '月の王宮の地下迷宮の宝箱でしか手に入らない');
+    assert.equal(rareWhereText(id), '前は月の王宮の地下迷宮の宝箱にあった品（今は手に入らない）');
     assert.ok(it.desc && C8A_ITEM_KANA[id] && ITEM_KANA[id], id);
     assert.ok(!(it.resist?.water < 1), `${id}: 水に 強い 装備は 作らない`);
   }

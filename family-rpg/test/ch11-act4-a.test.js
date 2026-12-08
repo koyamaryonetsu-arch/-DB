@@ -214,7 +214,7 @@ test('名前の 約束: マップ 7まい・タイル 741〜780・宝箱の id�
     assert.ok(!/from '[^']*(c11d-stub|c11d-names-b)/.test(src), `${f} は かりを 読まない`);
   }
   // 本物に つないだ: 宝箱（B班の 中み）・魔物の 表（階ごと）・戦い・ボスの 種・店（クリアで 4つ）・だいじな 物
-  for (const id of C11D_MAP_IDS) for (const ch of MAPS[id].chests) assert.ok(ch.item && ITEMS[ch.item], `${ch.id} は B班の 品`);
+  for (const id of C11D_MAP_IDS) for (const ch of MAPS[id].chests) assert.ok(ITEMS[ch.was || ch.item], `${ch.id} は B班の 品`); // 第117回 G1班: 装備は was（data/chest-swap.js）
   for (const n of [1, 3]) assert.deepEqual(Object.keys(MAPS[`c11d_tower${n}`].spawnCounts), [`t11d_tower${n}`]);
   assert.deepEqual(Object.keys(MAPS.c11d_tower2.spawnCounts), ['t11d_tower2']);
   for (const k of ['scale', 'tower4', 'throne']) assert.deepEqual(M(k).spawnCounts, {}, `${k} では 出ない`);

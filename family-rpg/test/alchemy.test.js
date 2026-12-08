@@ -1,4 +1,6 @@
 // 第32回 C: れん金がま・同じ 武具で きたえる 回数を ふやす・生まれ変わり・ボスの 品は かならず
+// 第117回 G1班: 錬金がまは なくした（家族が 決めた）。レシピの データは のこり、作る 物は 鍛冶屋の「作る」・道具屋へ（data/alchemy-move.js）。
+//   かまの 中みは セーブを 読む 時に できあがり。前に ふやした 鍛える 回数は のこる。くわしくは test/gear-flow-r117.test.js
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ITEMS, SLOTS, ITEM_KANA, baseItemId, sellPrice } from '../public/js/shared/data/items.js';
@@ -8,7 +10,7 @@ import {
   matchPot, potSteps, knownRecipes, capUp, pickIngredients, recipeLack, learnableRecipes,
 } from '../public/js/shared/data/alchemy.js';
 import { upgradeLimit, upgradeId } from '../public/js/shared/data/items-forge.js';
-import { maxPlus, forgeTop, canUpgrade, upgradeCost, rebirthOf } from '../public/js/shared/data/forge.js';
+import { maxPlus, forgeTop, canUpgrade, upgradeCost, rebirthOf, recipeOf, RECIPES as FORGE_RECIPES } from '../public/js/shared/data/forge.js';
 import { rareIds, rarityOf, starsOf, bossRareOf, BOSS_RARE_N, REGION_RARE_N, traitText } from '../public/js/shared/data/rare-loot.js';
 import { RARE_GEAR } from '../public/js/shared/data/items-rare.js';
 import { SHOPS, shopItems } from '../public/js/shared/data/shops.js';
@@ -17,7 +19,9 @@ import { rollDrops, monsterDrops } from '../public/js/shared/data/loot.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { T } from '../public/js/shared/tiles.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
-import { alchemySteps, repairAlchemy, mergeAlchemy, alchemyMemoLoot, MEMO_CHEST_RATE } from '../public/js/shared/world/alchemy.js';
+import { mergeAlchemy } from '../public/js/shared/world/alchemy.js';
+import { SHOP_ITEMS } from '../public/js/shared/data/alchemy-move.js';
+import { fieldChestLootTable, FIELD_CHEST_ZONES } from '../public/js/shared/data/fieldchests.js';
 import { upgradeSave } from '../public/js/shared/world/save.js';
 import { R88_REBIRTH } from '../public/js/shared/data/items-r88.js'; // G13班
 import { mergeChars } from '../public/js/shared/world/merge.js';
@@ -74,11 +78,12 @@ test('錬金: レシピは 30〜80こ。材料と できる 物が あり、組�
   }
 });
 
-test('錬金でしか 作れない ★装備: 10〜15こ（★2〜★4）。材料に その章の ボスの 品・地方の 品。ほかでは 手に入らない', () => {
+test('錬金で 作って いた ★装備: 10〜15こ（★2〜★4）。材料に その章の ボスの 品・地方の 品。第117回: 鍛冶屋の「作る」で 作る（店・宝箱では 手に入らない）', () => {
   assert.ok(ALCHEMY_GEAR.length >= 10 && ALCHEMY_GEAR.length <= 15, `${ALCHEMY_GEAR.length}こ`);
   const names = new Map();
   for (const [id, it] of Object.entries(ITEMS)) {
-    if (it.base) continue;
+    // 第117回 G1班: ガチャ・まぼろしの 回ろうの 写し（orig）は もとの 品と 同じ 名前
+    if (it.base || it.orig) continue;
     assert.ok(!names.has(it.name), `名前が かぶる: ${it.name}`);
     names.set(it.name, id);
   }
@@ -96,10 +101,15 @@ test('錬金でしか 作れない ★装備: 10〜15こ（★2〜★4）。材�
     // 材料に ボスの 品か 地方の 品（★の 品）
     assert.ok(rs[0].ins.some((x) => ['boss', 'region'].includes(ITEMS[x].src)), `${id}: ${rs[0].ins}`);
     assert.ok(traitText(id), `${id}: とくせい`);
+    // 第117回 G1班: 鍛冶屋の「作る」（材料は 同じ）
+    const fr = recipeOf(id);
+    assert.ok(fr && fr.from === rs[0].id, `${id}: 鍛冶屋の レシピ`);
+    assert.deepEqual(fr.mats.flatMap(([m, n]) => Array(n).fill(m)).sort(), [...rs[0].ins].sort(), `${id}: 材料`);
   }
   // 宝箱・ドロップ・ひみつのダンジョンの 品には ない
   for (const src of ['tm', 'boss', 'region', 'sd']) for (const id of rareIds(src)) assert.ok(!ALCHEMY_ITEMS[id], id);
-  for (const id of Object.keys(SHOPS)) for (const it of shopItems(SHOPS[id], () => true)) assert.ok(!ALCHEMY_ITEMS[it], it);
+  // 第117回 G1班: 上薬草・特薬草・万能薬は 道具屋で 買える（data/alchemy-move.js の SHOP_ITEMS）
+  for (const id of Object.keys(SHOPS)) for (const it of shopItems(SHOPS[id], () => true)) assert.ok(!ALCHEMY_ITEMS[it] || SHOP_ITEMS[it] !== undefined, it);
   // 章が 進むほど 強い（武器の ランク）
   const rankOf = (tier) => Math.max(...RECIPES.filter((r) => r.tier === tier && ITEMS[r.out].src === 'alchemy').map((r) => ITEMS[r.out].rank));
   for (let t = 2; t <= 7; t++) assert.ok(rankOf(t) >= rankOf(t - 1), `第${t}章`);
@@ -138,45 +148,43 @@ test('ボスの 品: 必ず 落とす。強さは その章の 店の 一番 よ
   assert.equal(ITEMS[bossRareOf('argos')].rank, 7);
 });
 
-test('同じ 武具を 2つ: 鍛えられる 回数が 1 増える（3回まで）。レア度は 変わらない', () => {
+test('同じ 武具を 2つ（第32回の きまりの データ）: 前に ふやした 回数は 今も 使える。第117回: 新しくは ふやせない・限界突破も ない', () => {
   const c = newCharacter({ id: 'a', name: 'ソラ', job: 'warrior' });
   assert.equal(maxPlus('stardust_sword', c), 3);
   const m = matchPot(['stardust_sword+2', 'stardust_sword'], c);
   assert.ok(m.ok && m.merge === 'stardust_sword' && m.out === 'stardust_sword+2' && m.recipe === MERGE_RECIPE, JSON.stringify(m));
-  assert.equal(m.steps, 40);
   assert.ok(!matchPot(['power_ring', 'power_ring'], c).ok, 'アクセサリーは できない');
-  assert.ok(!matchPot(['stardust_sword', 'flame_sword'], c).ok);
   c.alchemy = { cap: { stardust_sword: 2 } };
   assert.equal(capUp(c, 'stardust_sword+1'), 2);
-  assert.equal(maxPlus('stardust_sword', c), 5);
+  assert.equal(maxPlus('stardust_sword', c), 5, '前に ふやした 回数は のこる');
   assert.equal(maxPlus('stardust_sword', null), 3, 'ほかの 人は 変わらない');
-  assert.ok(canUpgrade('stardust_sword+3', c) && !upgradeCost('stardust_sword+3', c).limit && upgradeCost('stardust_sword+3', null).limit);
+  assert.ok(canUpgrade('stardust_sword+3', c) && upgradeCost('stardust_sword+3', c).to === 'stardust_sword+4');
+  assert.equal(upgradeCost('stardust_sword+3', null), null, 'ふやして いない 人は +3 まで');
   assert.equal(upgradeCost('stardust_sword+4', c).to, 'stardust_sword+5');
-  assert.equal(upgradeCost('stardust_sword+5', c).limit, true, '第65回: 上限の あとは 限界突破');
+  assert.equal(upgradeCost('stardust_sword+5', c), null, '第117回: 上限の あとは おしまい（限界突破は ない）');
   assert.equal(rarityOf('stardust_sword+5'), rarityOf('stardust_sword'));
-  c.alchemy.cap.stardust_sword = CAP_UP_MAX;
-  assert.equal(matchPot(['stardust_sword', 'stardust_sword'], c).why, 'capMax');
-  assert.equal(maxPlus('stardust_sword', c), 3 + CAP_UP_MAX);
-  // 第35回: 店で 買える 装備（★1）は きたえられない ので、2つ 合わせても ふえない（むかしの 記録が あっても 0）
-  assert.equal(matchPot(['iron_sword+2', 'iron_sword'], c).why, 'shop');
-  assert.equal(matchPot(['iron_sword', 'iron_sword'], c).ok, false);
+  // 第35回: 店で 買える 装備（★1）は きたえられない（むかしの 記録が あっても 0）
   c.alchemy.cap.iron_sword = 2;
   assert.equal(maxPlus('iron_sword', c), 0);
   assert.equal(maxPlus('iron_sword+2', c), 0);
   assert.equal(upgradeCost('iron_sword+2', c), null);
 });
 
-test('第35回: 店の 品の 同じ 武具を 2つ 入れると「ふえない」と もどってくる', async () => {
+test('第117回: 錬金がまに 入れる・中を 見る は もう できない（入れた 物は へらない）', async () => {
   const { bot, c } = await solo();
   givePot(c);
-  c.items = [{ id: 'iron_sword', n: 2 }];
-  const r = svc(bot, { kind: 'alchemy', action: 'put', ids: ['iron_sword', 'iron_sword'] });
-  assert.equal(r.ok, false);
-  assert.match(r.text, /店の品（★1）なので/);
-  assert.equal(itemCount(c, 'iron_sword'), 2, 'ふくろに もどる');
+  c.items = [{ id: 'iron_sword', n: 2 }, { id: 'antidote', n: 2 }];
+  for (const msg of [{ action: 'put', ids: ['iron_sword', 'iron_sword'] }, { action: 'put', ids: ['antidote', 'antidote'] }, { action: 'status' }]) {
+    const r = svc(bot, { kind: 'alchemy', ...msg });
+    assert.equal(r.ok, false);
+    assert.match(r.text, /もう使えない/);
+  }
+  assert.equal(itemCount(c, 'iron_sword'), 2);
+  assert.equal(itemCount(c, 'antidote'), 2);
+  assert.equal(c.alchemy?.pot, undefined);
 });
 
-test('生まれ変わり（隠し要素）: 1だん目は 錬金がまで「店の 武器＋素材＋星のかけら」。1だん目から 上限＋3 まで 鍛えて もう1回 → 2だん目', () => {
+test('生まれ変わり（隠し要素）: 1だん目は「店の 武器＋素材＋星のかけら」（第117回: 鍛冶屋の「作る」で）。1だん目から 上限＋3 まで 鍛えて もう1回 → 2だん目', () => {
   // 第35回: 5つの 系統。1だん目は れん金（店の 品は きたえられない）
   assert.equal(REBIRTH_START.length, 5);
   assert.deepEqual(REBIRTH_START.map((x) => x.from).sort(), ['bronze_sword', 'oak_staff', 'wood_bat', 'wood_boomerang', 'wood_sword']);
@@ -190,18 +198,17 @@ test('生まれ変わり（隠し要素）: 1だん目は 錬金がまで「店�
     assert.equal(starsOf(x.to), 2, `${x.to}: 1だん目は ★2`);
     const m = matchPot([x.from, x.mat, 'star_shard'], c);
     assert.ok(m.ok && m.out === x.to && m.recipe === x.id, JSON.stringify(m));
-    // むかし きたえた 店の 武器（+1〜）も 入れられる
-    assert.equal(matchPot([upgradeId(x.from, 2), x.mat, 'star_shard'], c).out, x.to);
     assert.ok(RECIPE_BY_ID[x.id].reborn && !RECIPE_BY_ID[x.id].hidden, '隠さない（第36回）');
+    // 第117回 G1班: 鍛冶屋の「作る」に ある（材料は 同じ。カモメ港に 着いた ころから）
+    const fr = recipeOf(x.to);
+    assert.ok(fr && fr.from === x.id, x.to);
+    assert.deepEqual(fr.mats.map(([id]) => id).sort(), [x.from, x.mat, 'star_shard'].sort());
+    assert.equal(fr.open, POT_FLAG);
     // 1だん目 → 2だん目
     assert.ok(REBIRTH[x.to], x.to);
   }
-  // 第36回: 本だな・メモで わかる。親方も（どこかの 親方が 1つずつ 教える）
-  const all = learnableRecipes({}, () => true);
-  for (const x of REBIRTH_START) {
-    assert.ok(all.some((r) => r.id === x.id), x.id);
-    assert.ok(Object.values(KEEPER_RECIPES).some((l) => l.includes(x.id)), `${x.id}: 親方`);
-  }
+  // 第36回: 本だな・メモで わかる。親方も（どこかの 親方が 1つずつ 教える）… 第117回: 鍛冶屋の「作る」に いつも 出る ので、覚える しくみは ない
+  for (const x of REBIRTH_START) assert.ok(FORGE_RECIPES.some((r) => r.id === x.to), x.id);
   // 第88回: 作品の 品（work）の 生まれ変わりは test/gear-r88.test.js で たしかめる
   // G13班: 前から ある 品に 作品を つけた 物（r88Tag。魔法学校のつえ）は 前の 生まれ変わりの まま 数える（作品の 生まれ変わりの 表 R88_REBIRTH に ない 物）
   const OLD_REBIRTH = Object.entries(REBIRTH).filter(([from]) => !ITEMS[from].work || (ITEMS[from].r88Tag && !R88_REBIRTH[from]));
@@ -229,22 +236,20 @@ test('生まれ変わり（隠し要素）: 1だん目は 錬金がまで「店�
   assert.equal(upgradeCost('iron_sword+3', null), null);
 });
 
-test('生まれ変わり: 錬金がまで 1だん目 → 鍛冶屋で 鍛えると「〇〇は△△に生まれ変わった！」（装備していても）', async () => {
-  const { world, bot, c } = await solo();
-  givePot(c);
+test('生まれ変わり: 鍛冶屋の「作る」で 1だん目 → 鍛冶屋で 鍛えると「〇〇は△△に生まれ変わった！」（装備していても）', async () => {
+  const { bot, c } = await solo();
+  c.flags[POT_FLAG] = true;
   c.gold = 99999;
-  c.items = [{ id: 'bronze_sword+2', n: 1 }, { id: 'iron_shard', n: 99 }, { id: 'star_shard', n: 40 }, { id: 'silver_shard', n: 30 }, { id: 'star_iron', n: 1 }, { id: 'flame_stone', n: 3 }];
+  c.items = [{ id: 'bronze_sword', n: 1 }, { id: 'iron_shard', n: 99 }, { id: 'star_shard', n: 40 }, { id: 'silver_shard', n: 30 }, { id: 'star_iron', n: 1 }, { id: 'flame_stone', n: 3 }];
   // かじ屋では きたえられない（店の 品）
-  const no = svc(bot, { kind: 'forge', action: 'upgrade', id: 'bronze_sword+2' });
+  const no = svc(bot, { kind: 'forge', action: 'upgrade', id: 'bronze_sword' });
   assert.equal(no.ok, false);
   assert.match(no.text, /店の品（★1）は、鍛えられない/);
-  // れん金がま（知らない レシピ → 当たり）
-  const put = svc(bot, { kind: 'alchemy', action: 'put', ids: ['bronze_sword+2', 'silver_shard', 'star_shard'] });
-  assert.equal(put.ok, true, put.text);
-  assert.match(put.text, /うまくいきそうだ/);
-  alchemySteps(world, bot.s, 99);
+  // 第117回 G1班: 鍛冶屋の「作る」（銅の剣・銀のかけら・星のかけら）
+  const made = svc(bot, { kind: 'forge', action: 'craft', id: 'akagane_sword' });
+  assert.equal(made.ok, true, made.text);
   assert.equal(itemCount(c, 'akagane_sword'), 1);
-  assert.ok(knownRecipes(c).includes('r_reborn_sword'));
+  assert.equal(itemCount(c, 'bronze_sword'), 0);
   let id = 'akagane_sword';
   for (let n = 1; n <= 6; n++) {
     const r = svc(bot, { kind: 'forge', action: 'upgrade', id });
@@ -262,8 +267,8 @@ test('生まれ変わり: 錬金がまで 1だん目 → 鍛冶屋で 鍛える�
   assert.equal(svc(bot, { kind: 'forge', action: 'upgrade', id: 'sun_sword', who: 'self' }).ok, true, 'また 鍛えられる');
 });
 
-// ───────────── かま ─────────────
-test('錬金がま: カモメ港に 着いたら 鍛冶屋で もらえる。もう 持っていれば 親方が レシピを 1つ 教えて くれる', async () => {
+// ───────────── かま（第117回 G1班: なくした）─────────────
+test('第117回: 鍛冶屋で 錬金がまを もらわない・親方も レシピを 教えない（作れる 物は「作る」に ならぶ）', async () => {
   const { world, bot, c } = await solo();
   const open = async () => {
     const smith = MAPS.sea.npcById.port_smith;
@@ -272,153 +277,39 @@ test('錬金がま: カモメ港に 着いたら 鍛冶屋で もらえる。も
     await new Promise((r) => setImmediate(r));
     return bot.msgs.filter((m) => m.t === 'script').flatMap((m) => m.steps).filter((st) => st[0] === 'ui').pop()[2];
   };
-  let ui = await open();
-  assert.ok(!ui.gift && !hasKeyItem(c, ALCHEMY_POT), 'カモメ港に 着く 前は もらえない');
-  await bot.settle();
   c.flags[POT_FLAG] = true;
-  ui = await open();
-  assert.match(ui.gift, /錬金がま/);
-  assert.ok(hasKeyItem(c, ALCHEMY_POT));
-  assert.deepEqual(knownRecipes(c).sort(), [...STARTER_RECIPES].sort());
-  await bot.settle();
-  ui = await open();
-  assert.ok(!ui.gift);
-  assert.match(ui.tip, /錬金のコツ/);
-  assert.equal(knownRecipes(c).length, STARTER_RECIPES.length + 1);
-  assert.ok(KEEPER_RECIPES.port.includes(knownRecipes(c).at(-1)));
+  const ui = await open();
+  assert.ok(!ui.gift && !ui.tip, 'かまも コツも ない');
+  assert.ok(!hasKeyItem(c, ALCHEMY_POT));
+  assert.deepEqual(knownRecipes(c), []);
+  assert.ok(ui.recipes.includes('jou_herb') === false, '上薬草は 道具屋');
+  assert.ok(ui.recipes.includes('revive_flower') && ui.recipes.includes('silver_shard') && ui.recipes.includes('akagane_sword'), '錬金の 品も「作る」に');
   await bot.settle();
 });
 
-test('錬金がま: 入れる → 歩くと 完成（知らせ・袋）。知らない 組み合わせは 当たれば 新しい レシピ。外れは 入れられない', async () => {
-  const { world, bot, c } = await solo();
-  assert.equal(svc(bot, { kind: 'alchemy', action: 'status' }).ok, false, 'かまが ない');
-  givePot(c);
-  c.items = [{ id: 'herb', n: 5 }, { id: 'antidote', n: 2 }, { id: 'iron_shard', n: 3 }, { id: 'jelly', n: 1 }];
-  // はずれ（入れた 物は もどる）
-  let r = svc(bot, { kind: 'alchemy', action: 'put', ids: ['herb', 'iron_shard'] });
-  assert.equal(r.ok, false);
-  assert.match(r.text, /うまくいきそうにない/);
-  assert.equal(itemCount(c, 'herb'), 5);
-  assert.equal(svc(bot, { kind: 'alchemy', action: 'put', ids: ['herb'] }).ok, false, '1つでは だめ');
-  assert.equal(svc(bot, { kind: 'alchemy', action: 'put', ids: ['herb', 'herb', 'herb', 'herb'] }).ok, false, '4つは だめ');
-  assert.equal(svc(bot, { kind: 'alchemy', action: 'put', ids: ['jelly', 'jelly'] }).ok, false, '持っていない 数');
-  // 知らない レシピ（毒消し草×2 → 満月草）
-  assert.ok(!knownRecipes(c).includes('r_moonherb'));
-  r = svc(bot, { kind: 'alchemy', action: 'put', ids: ['antidote', 'antidote'] });
-  assert.equal(r.ok, true, r.text);
-  assert.match(r.text, /うまくいきそうだ/);
-  assert.equal(r.pot.known, false);
-  assert.equal(itemCount(c, 'antidote'), 0);
-  assert.equal(c.alchemy.pot.left, potSteps('moonherb'));
-  assert.equal(svc(bot, { kind: 'alchemy', action: 'put', ids: ['herb', 'herb'] }).ok, false, '1回ずつ');
-  // 歩く（空を 飛んでいる 間は 数えない）
-  bot.s.flying = true;
-  alchemySteps(world, bot.s, 10);
-  assert.equal(c.alchemy.pot.left, 30);
-  bot.s.flying = false;
-  alchemySteps(world, bot.s, 29);
-  assert.equal(itemCount(c, 'moonherb'), 0);
-  assert.equal(svc(bot, { kind: 'alchemy', action: 'status' }).pot.left, 1);
-  alchemySteps(world, bot.s, 1);
-  assert.equal(itemCount(c, 'moonherb'), 1);
-  assert.equal(c.alchemy.pot, undefined);
-  assert.ok(knownRecipes(c).includes('r_moonherb'), '新しい レシピ');
-  const t = toasts(bot).pop();
-  assert.match(t, /満月草が完成した！/);
-  assert.match(t, /新しいレシピを覚えた/);
-});
-
-test('錬金がま: レシピの 材料・同じ 武具・サーバーの 移動で 数える', async () => {
-  const { world, bot, c } = await solo();
-  givePot(c);
-  c.alchemy = { known: ['r_jou_herb'] };
-  c.items = [{ id: 'herb', n: 1 }, { id: 'stardust_sword+2', n: 1 }, { id: 'stardust_sword', n: 1 }];
-  assert.deepEqual(recipeLack(c, 'r_jou_herb'), [{ id: 'herb', need: 2, have: 1 }]);
-  addItem(c, 'herb', 1);
-  assert.deepEqual(pickIngredients(c, 'r_jou_herb'), ['herb', 'herb']);
-  // 同じ 武具: きたえた 回数が 多い ほうが のこる
-  const r = svc(bot, { kind: 'alchemy', action: 'put', ids: ['stardust_sword+2', 'stardust_sword'] });
-  assert.equal(r.ok, true, r.text);
-  assert.match(r.text, /星くずの剣の鍛えられる回数が増える/);
-  // サーバーの 移動で 数える（マスが かわった ときだけ）
-  const s = bot.s;
-  const left = c.alchemy.pot.left;
-  const field = MAPS.overworld;
-  let x = Math.floor(s.x), y = Math.floor(s.y);
-  world.placeSession(s, 'overworld', x + 0.5, y + 0.5, 'down');
-  let moved = 0;
-  for (let i = 0; i < 6; i++) {
-    const nx = x + (i % 2 ? -1 : 1);
-    if (field.tiles[y * field.w + nx] === undefined) break;
-    bot.send({ t: 'move', x: nx + 0.5, y: y + 0.5, dir: 'right', moving: true, seq: s.posSeq });
-    if (Math.floor(s.x) === nx) { moved++; x = nx; }
-  }
-  assert.ok(moved > 0, 'マスを うごいた');
-  assert.equal(c.alchemy.pot.left, left - moved);
-  alchemySteps(world, s, 99);
-  assert.equal(c.alchemy.cap.stardust_sword, 1);
-  assert.equal(itemCount(c, 'stardust_sword+2'), 1);
-  assert.equal(itemCount(c, 'stardust_sword'), 0);
-  assert.match(toasts(bot).pop(), /鍛えられる回数が1増えた/);
-  assert.equal(maxPlus('stardust_sword', c), 4);
-  // かじ屋で +4 まで
-  c.gold = 99999;
-  c.items.push({ id: 'iron_shard', n: 50 }, { id: 'star_shard', n: 20 });
-  let f = svc(bot, { kind: 'forge', action: 'upgrade', id: 'stardust_sword+2' });
-  assert.equal(f.ok, true, f.text);
-  f = svc(bot, { kind: 'forge', action: 'upgrade', id: 'stardust_sword+3' });
-  assert.equal(f.ok, true, f.text);
-  assert.equal(f.upgraded, 'stardust_sword+4');
-  assert.equal(svc(bot, { kind: 'forge', action: 'upgrade', id: 'stardust_sword+4' }).ok, false);
-});
-
-test('レシピが 分かる: 本棚（1つの 本棚で 1回）・錬金のメモ・フィールドの 宝箱の メモ', async () => {
+test('第117回: 本棚に 錬金の 本は ない・錬金のメモは 使えない（売る 品）・フィールドの 宝箱に メモは 入らない', async () => {
   const { world, bot, c } = await solo();
   const s = bot.s;
-  // 本だなの 場所
   const m = MAPS.overworld;
   let shelf = null;
   for (let i = 0; i < m.tiles.length && !shelf; i++) if (m.tiles[i] === T.BOOKSHELF) shelf = { x: i % m.w, y: Math.floor(i / m.w) };
   assert.ok(shelf);
+  givePot(c);
   world.placeSession(s, 'overworld', shelf.x + 0.5, shelf.y + 1.5, 'up');
   const before = bot.msgs.length;
   world.searchTile(s, shelf.x, shelf.y, T.BOOKSHELF);
   await bot.settle();
-  assert.ok(!bot.msgs.slice(before).some((x) => JSON.stringify(x).includes('錬金の本')), 'かまが ない 時は 普通の 本棚');
-  givePot(c);
-  c.searched = {};
-  const n0 = knownRecipes(c).length;
-  world.searchTile(s, shelf.x, shelf.y, T.BOOKSHELF);
-  await bot.settle();
-  assert.ok(bot.msgs.some((x) => JSON.stringify(x).includes('錬金の本があった')));
-  assert.equal(knownRecipes(c).length, n0 + 1);
-  assert.equal(RECIPE_BY_ID[knownRecipes(c).at(-1)].tier, 1, '初めは 第1章の レシピ');
-  world.searchTile(s, shelf.x, shelf.y, T.BOOKSHELF);
-  await bot.settle();
-  assert.equal(knownRecipes(c).length, n0 + 1, '同じ 本棚は 1回');
-  // 第3章の レシピは 第3章に 入ってから
-  assert.ok(!learnableRecipes(c, (f) => !!c.flags[f]).some((r) => r.tier >= 3));
-  c.flags.c3_start = true;
-  assert.ok(learnableRecipes(c, (f) => !!c.flags[f]).some((r) => r.tier === 3));
-  // メモ
-  addItem(c, ALCHEMY_MEMO, 2);
+  assert.ok(!bot.msgs.slice(before).some((x) => JSON.stringify(x).includes('錬金の本')), 'かまを 持って いても 普通の 本棚');
+  assert.deepEqual(knownRecipes(c), []);
+  // メモ: 使えない・売れる
+  addItem(c, ALCHEMY_MEMO, 1);
   const res = () => bot.msgs.filter((x) => x.t === 'menuRes').pop();
   bot.send({ t: 'menu', action: 'useItem', id: ALCHEMY_MEMO, ref: 'self' });
-  assert.equal(res().ok, true, res().text);
-  assert.match(res().text, /新しいレシピを覚えた/);
+  assert.notEqual(res()?.ok, true);
   assert.equal(itemCount(c, ALCHEMY_MEMO), 1);
-  // わかる レシピが ない ときは へらない
-  c.alchemy.known = RECIPES.map((r) => r.id);
-  bot.send({ t: 'menu', action: 'useItem', id: ALCHEMY_MEMO, ref: 'self' });
-  assert.equal(res().ok, false);
-  assert.equal(itemCount(c, ALCHEMY_MEMO), 1);
-  assert.equal(alchemyMemoLoot(c, makeRng(1)), null, 'もう わかる レシピが ない');
-  c.alchemy.known = [];
-  const rng = makeRng(5);
-  let got = 0;
-  for (let i = 0; i < 6000; i++) if (alchemyMemoLoot(c, rng)) got++;
-  assert.ok(Math.abs(got / 6000 - MEMO_CHEST_RATE) < 0.02, `${got}`);
-  assert.equal(alchemyMemoLoot(newCharacter({ id: 'z', name: 'ゼロ', job: 'mage' }), rng), null, 'かまが ない 人は 出ない');
+  assert.ok(sellPrice(ALCHEMY_MEMO) > 0);
+  assert.equal(ITEMS[ALCHEMY_MEMO].effect, undefined);
+  for (const z of FIELD_CHEST_ZONES) assert.ok(!fieldChestLootTable(z).some((e) => e.item === ALCHEMY_MEMO), z);
 });
 
 // ───────────── セーブ ─────────────
@@ -426,12 +317,13 @@ test('セーブ: こわれた 形を なおす・もう 倒した ボスの 品�
   const c = newCharacter({ id: 'o', name: 'オト', job: 'mage' });
   c.kills = { goldoon: 1, giant_squid: 2, wolf: 30 };
   c.items.push({ id: 'kraken_whip', n: 1 });
-  c.alchemy = { known: ['r_jou_herb', 'nope', 3, 'r_jou_herb'], shelves: 'x', cap: { iron_sword: 9, nope: 1, wood_sword: -1 }, pot: { out: 'nope', left: 3, recipe: 'r_jou_herb' } };
+  c.alchemy = { known: ['r_jou_herb', 'nope', 3, 'r_jou_herb'], shelves: 'x', cap: { iron_sword: 9, nope: 1, wood_sword: -1 }, pot: { out: 'nope', left: 3, recipe: 'r_jou_herb' }, fxPending: { who: 'self' } };
   const up = upgradeSave({ version: 4, characters: { o: c } }).data.characters.o;
   assert.deepEqual(up.alchemy.known, ['r_jou_herb']);
   assert.deepEqual(up.alchemy.shelves, []);
   assert.deepEqual(up.alchemy.cap, { iron_sword: CAP_UP_MAX });
   assert.equal(up.alchemy.pot, undefined);
+  assert.equal(up.alchemy.fxPending, undefined, '第117回: 入れかえの まちは すてる');
   assert.equal(itemCount(up, 'goldoon_fist'), 1, '倒した ボスの 品');
   assert.equal(itemCount(up, 'kraken_whip'), 1, 'もう 持っている 物は 増えない');
   assert.equal(up.bestiary.goldoon.drop_goldoon_fist, 1);
@@ -449,7 +341,7 @@ test('セーブ: こわれた 形を なおす・もう 倒した ボスの 品�
 });
 
 test('文字の 決まり（錬金がま・生まれ変わり）', () => {
-  for (const f of ['public/js/shared/data/items-alchemy.js', 'public/js/shared/data/alchemy.js', 'public/js/shared/world/alchemy.js', 'public/js/client/ui/alchemy.js', 'public/js/client/ui/forge.js']) {
+  for (const f of ['public/js/shared/data/items-alchemy.js', 'public/js/shared/data/alchemy.js', 'public/js/shared/world/alchemy.js', 'public/js/shared/data/alchemy-move.js', 'public/js/client/ui/forge.js']) {
     assert.deepEqual(checkFile(f), [], f);
   }
   for (const id of Object.keys(ALCHEMY_ITEMS)) assert.ok(!/ /.test(ITEMS[id].name + ITEMS[id].desc), id);

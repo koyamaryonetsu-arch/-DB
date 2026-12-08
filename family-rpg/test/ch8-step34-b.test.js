@@ -584,7 +584,7 @@ test('宝箱: よみの 海底神殿 1〜8階に ★5の 装備 1つ（レア度
     assert.ok(it === ITEMS_C8B[id] && it.rank === 10 && it.rarity === 4 && it.src === 'c8b', id);
     assert.ok(['weapon', 'armor', 'shield', 'head', 'acc'].includes(it.type), id);
     assert.equal(starsOf(id), 5, id);
-    assert.equal(rareWhereText(id), 'よみの海底神殿の宝箱でしか手に入らない');
+    assert.equal(rareWhereText(id), '前はよみの海底神殿の宝箱にあった品（今は手に入らない）');
     assert.ok(it.desc && C8B_ITEM_KANA[id] && ITEM_KANA[id], id);
     assert.ok(!(it.resist?.water < 1), `${id}: 水に 強い 装備は 作らない`);
   }

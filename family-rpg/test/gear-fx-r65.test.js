@@ -125,7 +125,8 @@ test('第65回: 第64回の 形は 値3で 残る・へんな ものは すて�
   assert.deepEqual(d.gearFx, { [SWORD]: [{ k: 'atk', v: FX_VMAX }] });
 });
 
-test('第65回: サーバー: 同じ 素材で ランダムに つく・いっぱいなら 入れ替え／前の まま', async () => {
+// 第117回 G1班: 錬金がまの「効果を つける（ランダム）」は なくした。効果は 鍛冶屋の わくで 素材から 決まる（test/forge-fx-r117.test.js）
+test('第117回: サーバー: 錬金がまで 効果を つける（ランダム）は もう できない。ついて いる 効果は その まま', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(65), rateLimit: false });
   const bot = new Bot(world, 'モモ');
   await bot.login();
@@ -135,33 +136,13 @@ test('第65回: サーバー: 同じ 素材で ランダムに つく・いっ�
   addItem(c, 'alchemy_pot', 1);
   addItem(c, SWORD, 1);
   c.equip.weapon = SWORD;
+  c.gearFx = { [SWORD]: [{ k: 'chase', v: 7 }] };
   const res = () => bot.msgs.filter((m) => m.t === 'svcRes').pop();
+  for (const [m, n] of FX_MATS.weapon) addItem(c, m, n);
   bot.send({ t: 'svc', kind: 'alchemy', action: 'enchant', who: 'self', slot: 'weapon' });
-  assert.equal(res().ok, false, '素材が ない');
-  const give = () => { for (const [m, n] of FX_MATS.weapon) addItem(c, m, n); };
-  give();
-  bot.send({ t: 'svc', kind: 'alchemy', action: 'enchant', who: 'self', slot: 'weapon' });
-  assert.ok(res().ok, res().text);
-  assert.equal(c.gearFx[SWORD].length, 1);
-  for (const [m] of FX_MATS.weapon) assert.equal(itemCount(c, m), 0, '素材は なくなる');
-  // いっぱいに なるまで つける（同じ 効果なら 値が 上がる）
-  let chose = false;
-  for (let i = 0; i < 30 && !chose; i++) {
-    give();
-    bot.send({ t: 'svc', kind: 'alchemy', action: 'enchant', who: 'self', slot: 'weapon' });
-    if (res().fxChoose) chose = true;
-  }
-  assert.ok(chose, 'ちがう 効果が 出て 選ぶ');
-  const before = JSON.stringify(c.gearFx[SWORD]);
-  bot.send({ t: 'svc', kind: 'alchemy', action: 'enchantPick', replace: -1 });
-  assert.equal(JSON.stringify(c.gearFx[SWORD]), before, '前の まま');
-  // もう一度 いっぱいに して 入れかえる
-  for (let i = 0; i < 30; i++) {
-    give();
-    bot.send({ t: 'svc', kind: 'alchemy', action: 'enchant', who: 'self', slot: 'weapon' });
-    if (res().fxChoose) break;
-  }
-  const roll = res().fxRoll;
-  bot.send({ t: 'svc', kind: 'alchemy', action: 'enchantPick', replace: 0 });
-  assert.deepEqual(c.gearFx[SWORD][0], roll, '入れ替えた');
+  assert.equal(res().ok, false);
+  assert.match(res().text, /もう使えない/);
+  for (const [m, n] of FX_MATS.weapon) assert.equal(itemCount(c, m), n, '素材は へらない');
+  assert.deepEqual(c.gearFx[SWORD], [{ k: 'chase', v: 7 }], '前の 効果は のこる');
+  assert.equal(gearFxTotals(c).chase, 7, '前の 効果は 効く');
 });

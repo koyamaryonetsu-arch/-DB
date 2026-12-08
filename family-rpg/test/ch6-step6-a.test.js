@@ -315,7 +315,7 @@ test('名前の 約束（plan-ch6.md の 17）: 物語の 進み・マップの 
   // 宝箱（B の TOKEI_TREASURE_HIGH を 1階ごとに 2つ。6階の 3つ目は 星のかけら）・てっぺんの 宝箱（C6_CLEAR_WEAPONS）
   for (const n of TH_FLOORS) {
     const list = MAPS[tkMapId(n)].chests.filter((c) => c.id.startsWith(`k6_${n}c`));
-    assert.deepEqual(list.slice(0, 2).map((c) => c.item), TOKEI_TREASURE_HIGH[n], `${n}階の 宝箱`);
+    assert.deepEqual(list.slice(0, 2).map((c) => c.was || c.item), TOKEI_TREASURE_HIGH[n], `${n}階の 宝箱`);
     assert.ok(list.slice(2).every((c) => c.item === 'star_shard'), `${n}階の 3つ目から`);
   }
   const top = MAPS[TOP_ID].chests;

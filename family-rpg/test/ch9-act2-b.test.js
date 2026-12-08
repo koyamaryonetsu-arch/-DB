@@ -447,7 +447,7 @@ test('品: 宝箱の id（10こ）・★5 は 4つ（k 2.14〜2.18）＋ 素材�
   const shop = [...C9B_SHOP_WEAPONS, ...C9B_SHOP_ARMOR];
   assert.ok(shop.length >= 6 && shop.length <= 8);
   for (const id of shop) assert.ok(ITEMS[id] && ITEMS[id].rarity === 0 && ITEMS[id].price > 0, id);
-  for (const id of C9B_GEAR_CHESTS) assert.equal(rareWhereText(c9bChest(id).item), '鉱山の底の先の宝箱でしか手に入らない');
+  for (const id of C9B_GEAR_CHESTS) assert.equal(rareWhereText(c9bChest(id).item), '前は鉱山の底の先の宝箱にあった品（今は手に入らない）');
   // ボスの 品
   const [acc, wpn] = C9B_DROPS[C9B_DEDEDON];
   assert.equal(ITEMS[acc].type, 'acc');

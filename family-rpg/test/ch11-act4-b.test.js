@@ -678,7 +678,7 @@ test('品: 宝箱 8こ（★5 は 4つ k 2.54〜2.58・最後の 1つは 第3部
     const it = ITEMS[c.item];
     if (C11D_GEAR_CHESTS.includes(id)) {
       assert.ok(['armor', 'shield', 'head'].includes(it.type) && it.rarity === 4 && it.src === 'c11d', id);
-      assert.equal(rareWhereText(c.item), 'かがやきの塔の宝箱でしか手に入らない');
+      assert.equal(rareWhereText(c.item), '前はかがやきの塔の宝箱にあった品（今は手に入らない）');
     } else assert.ok(it.type !== 'weapon' && !['armor', 'shield', 'head', 'acc'].includes(it.type), `${id}: 素材か 道具`);
   }
   assert.equal(c11dChest('c11d_c8').item, C11D_BEST);

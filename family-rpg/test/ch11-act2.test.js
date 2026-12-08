@@ -355,7 +355,7 @@ test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の�
   assert.ok(storyPlace(c).cleared);
   // 店（B班の 品）・宝箱の 中み
   assert.deepEqual(SHOPS.c11b_arms.items, C11B_FRONT_ARMS);
-  for (const id of C11B_CHEST_IDS) assert.ok(C11B_MAP && Object.values(C11B_MAP).some((m) => MAPS[m].chests.some((q) => q.id === id && q.item)), id);
+  for (const id of C11B_CHEST_IDS) assert.ok(C11B_MAP && Object.values(C11B_MAP).some((m) => MAPS[m].chests.some((q) => q.id === id && (q.item || q.gold))), id); // 第117回 G1班: 装備だった 宝箱は お金・素材など（もとの 中みは was。data/chest-swap.js）
   console.log(`  番人 ${resK.join('→')}・オボロ ${resO.join('→')}・呼びかける ${sent.get(YOBIKAKE)}回・戦い ${fought.length}回`);
 }));
 

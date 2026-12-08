@@ -680,7 +680,7 @@ test('品: 宝箱 8こ（★5 は 3つ k 2.46〜2.50・残りは 素材か 道�
     const it = ITEMS[c.item];
     if (C11B_GEAR_CHESTS.includes(id)) {
       assert.ok(['armor', 'shield', 'head'].includes(it.type) && it.rarity === 4 && it.src === 'c11b', id);
-      assert.equal(rareWhereText(c.item), '月の都の宝箱でしか手に入らない');
+      assert.equal(rareWhereText(c.item), '前は月の都の宝箱にあった品（今は手に入らない）');
     } else assert.ok(it.type !== 'weapon' && !['armor', 'shield', 'head', 'acc'].includes(it.type), `${id}: 素材か 道具`);
   }
   assert.equal(c11bChest('nope'), null);

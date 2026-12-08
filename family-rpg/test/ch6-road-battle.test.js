@@ -492,7 +492,7 @@ test('宝箱: 古道 1〜8階に 2つずつ・社の 回り 3つ。全部 ラン
   }
   for (const id of Object.values(ROAD_TREASURE_FLOORS).flat()) {
     assert.equal(ITEMS[id].src, 'road', id);
-    assert.equal(rareWhereText(id), '星めぐりの古道の宝箱でしか手に入らない');
+    assert.equal(rareWhereText(id), '前は星めぐりの古道の宝箱にあった品（今は手に入らない）');
   }
   for (const id of ROAD_FIELD_TREASURE) assert.equal(ITEMS[id].src, 'past', id);
   // 武器 10しゅるい ぜんぶ（つえ・ツメは 社の まわりと ボス）

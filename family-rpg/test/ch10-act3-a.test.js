@@ -267,7 +267,8 @@ test('名前の 約束: マップ 6まい・タイル 551〜590・宝箱の id�
   // B班の 本物（宝箱 12こ・魔物の 表・決まった 戦い・だいじな 物・店）
   for (const id of C10C_CHEST_ALL) {
     const ch = C10C_MAP_IDS.flatMap((m) => MAPS[m].chests).find((c) => c.id === id);
-    assert.ok(ch && ch.item && !ch.gold, `宝箱 ${id} の 中み（かりの お金では ない）`);
+    // 第117回 G1班: 装備だった 宝箱は お金・素材などに かえた（was … もとの 装備）
+    assert.ok(ch && ((ch.item && !ch.gold) || ch.was), `宝箱 ${id} の 中み（かりの お金では ない）`);
   }
   for (const t of ['t10c_isles', 't10c_fort']) assert.ok(ENCOUNTER_TABLES[t], t);
   assert.ok(MAPS.c10c_isles1.spawnCounts.t10c_isles && MAPS.c10c_fort1.spawnCounts.t10c_fort, '魔物が 出る');

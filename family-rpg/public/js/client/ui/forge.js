@@ -528,7 +528,7 @@ async function fxOne(game, ct, cand) {
     await ct.say('どのわくに入れる？\n（入っている効果は、入れ替わる）');
     const raw = cand.char.gearFx?.[baseOf(cand.id)] || [];
     const rows = Array.from({ length: count }, (_, i) => ({ value: i, label: `わく${i + 1}`, right: raw[i] && GEAR_FX[raw[i].k] ? `${GEAR_FX[raw[i].k].short}+${raw[i].v}` : '空き', rightCls: raw[i] ? 'gold' : 'muted' }));
-    const p = await ct.pick(rows, { onMove: (x) => ct.info(slotsBox(game, cand, x ? x.value : -1)) });
+    const p = await ct.pick(rows, { list: false, onMove: (x) => ct.info(slotsBox(game, cand, x ? x.value : -1)) });
     if (ct.closed) return 'close';
     if (!p) return null;
     slot = p.value;

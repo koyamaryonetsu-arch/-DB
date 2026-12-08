@@ -227,7 +227,7 @@ test('名前の 約束: 物語の 進み・マップの ID・出現表・決ま�
     assert.deepEqual(SCRIPTS[n.script](ctx({})), [['shop', shop]]);
   }
   // 宝箱（B の PAST_TREASURE。B と おなじ 数。時のほこら 6・時のいせき 14・千年前の フィールド 6）
-  const starChests = (pre) => Object.values(MAPS).flatMap((m) => m.chests || []).filter((c) => c.id.startsWith(pre) && PAST_TREASURE[{ s6_: 'toki_shrine', r6_: 'toki_ruin', p6_: 'overworld_past' }[pre]].includes(c.item));
+  const starChests = (pre) => Object.values(MAPS).flatMap((m) => m.chests || []).filter((c) => c.id.startsWith(pre) && PAST_TREASURE[{ s6_: 'toki_shrine', r6_: 'toki_ruin', p6_: 'overworld_past' }[pre]].includes(c.was || c.item)); // 第117回 G1班: 装備だった 宝箱は お金・素材など（もとの 中みは was。data/chest-swap.js）
   assert.equal(starChests('s6_').length, PAST_TREASURE.toki_shrine.length, '時のほこらの ★');
   assert.equal(starChests('r6_').length, PAST_TREASURE.toki_ruin.length, '時の遺跡の ★');
   assert.equal(starChests('p6_').length, PAST_TREASURE.overworld_past.length, '千年前の フィールドの ★');

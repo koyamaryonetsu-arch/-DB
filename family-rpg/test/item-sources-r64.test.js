@@ -42,7 +42,6 @@ test('第64回: フィールドの 魔物に 群れの 魔物（gs）・探す �
   const src = readFileSync(new URL('../public/js/client/field.js', import.meta.url), 'utf8');
   assert.match(src, /huntTint\(s, monsterCanvas/);
   const forge = readFileSync(new URL('../public/js/client/ui/forge.js', import.meta.url), 'utf8');
-  assert.equal((forge.match(/sourcesFlow\(game, ct, lack\.mats\)/g) || []).length, 2, '作る・鍛える');
-  const al = readFileSync(new URL('../public/js/client/ui/alchemy.js', import.meta.url), 'utf8');
-  assert.match(al, /sourcesFlow\(game, ct, lack\)/);
+  // 第117回 G1班: 効果の わく（錬金がまの 画面は なくした）
+  assert.equal((forge.match(/sourcesFlow\(game, ct, lack\.mats\)/g) || []).length, 3, '作る・鍛える・効果');
 });

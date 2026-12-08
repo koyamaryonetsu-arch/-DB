@@ -7,6 +7,8 @@
 // ・宝箱 8こ（中みは B班の data/items-c9d.js）
 // ・家族 2人: 左右の 石を 2人で 鳴らす・いっしょに 魔人と 戦って 勝つ
 // ・回線が 切れた 時: スピカを 石に のこした まま 切れて つなぎなおす → スピカは リーダーの そば・続きから
+import { GEAR_TYPES as R117_GEAR } from '../public/js/shared/data/chest-swap.js';
+import { ITEMS as R117_ITEMS } from '../public/js/shared/data/items.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, canStand, isBlocked } from '../public/js/shared/maps/index.js';
@@ -220,6 +222,7 @@ test('通し（本当の 戦い）: 黄の 台 → ひびきの とびら → �
   assert.deepEqual(C9D_CHEST_IDS.filter((id) => c.chests[id]), [...C9D_CHEST_IDS], '宝箱 8こ');
   for (const id of C9D_CHEST_IDS) {
     const [it] = C9D_TREASURE[id];
+    if (R117_GEAR.includes(R117_ITEMS[it]?.type)) continue; // 第117回 G1班: 装備は 宝箱から 出ない（data/chest-swap.js）
     assert.ok(itemCount(c, it) >= 1 || Object.values(c.equip || {}).includes(it), `${id} → ${it}`);
   }
   assert.ok(fought.includes(C9D_BATTLE.mu));

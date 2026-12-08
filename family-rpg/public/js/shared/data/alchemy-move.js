@@ -58,8 +58,8 @@ export function movedForgeRecipes(skip = new Set()) {
 export function addMovedShops(shops) {
   for (const [sid, list] of Object.entries(SHOP_ADD)) {
     const sh = shops?.[sid];
-    if (!sh) continue;
-    sh.items = [...(sh.items || [])];
-    for (const id of list) if (ITEMS[id] && !sh.items.includes(id)) sh.items.push(id);
+    // 品ぞろえの 足し（more。もとの items の 配列は かえない。show {} ＝ いつも）
+    if (!sh || (sh.more || []).some((m) => m.r117)) continue;
+    sh.more = [...(sh.more || []), { show: {}, items: list.filter((id) => ITEMS[id]), r117: true }];
   }
 }

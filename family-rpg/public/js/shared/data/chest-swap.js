@@ -4,7 +4,7 @@
 //     （武器・よろい・たて・頭・アクセ）の 物を、お金・素材・たね・小さな メダル に かえる（maps/index.js の buildMaps が よぶ）
 //   ・量は その 場所の レベルに 合わせる。もとの 装備の ランク（その 場所の 店の ころ）と 売り値 から 決める（swapOf）
 //   ・どれに なるかは 宝箱の id で 決まる（いつも 同じ。ランダム では ない。chestRoll）
-//       お金 4わり・素材 3わり・たね 2わり・小さな メダル 1わり
+//       お金 4わり・素材 3わり・たね 2わり・小さな メダル 1わり（フィールドの マップ〈大陸・海〉は メダルの 宝箱を おかない きまり ＝ たね）
 //   ・かえない 宝箱（KEEP・keepWhy）
 //       物語で 大事な 装備 1本 … 時計塔の てっぺんの 宝箱（第6章 クリアの ★5の 武器を 1つ えらぶ。だいほんで 開ける。物語の 文の 中の 宝箱）
 //       集める 品 … 七つの玉・ドラゴンボール（形は アクセ だが、竜神の ほこら・神龍で 引きかえる 品。装備と して 出す 物では ない）
@@ -66,8 +66,8 @@ export const SWAP_GOLD_MIN = 50;
 // 小さな メダルの 場所の id（c.medalSpots に のこる）
 export const swapMedalId = (chestId) => `g1_${chestId}`;
 
-// かえた 中み（{ gold } | { item, n } | { medal: true }）。かえない 宝箱は null
-export function swapOf(chest) {
+// かえた 中み（{ gold } | { item, n } | { medal: true }）。かえない 宝箱は null。field … フィールドの マップ（メダルは おかない）
+export function swapOf(chest, { field = false } = {}) {
   if (keepWhy(chest)) return null;
   const it = ITEMS[chest.item];
   const rank = Math.max(1, Math.min(10, it.rank || 1));
@@ -82,7 +82,7 @@ export function swapOf(chest) {
     const [item, n] = list[Math.floor(chestRoll(chest.id, 1) * list.length) % list.length];
     return { item, n };
   }
-  if (r < 0.9) return { item: SEEDS[Math.floor(chestRoll(chest.id, 2) * SEEDS.length) % SEEDS.length], n: rank >= 8 ? 2 : 1 };
+  if (r < 0.9 || field) return { item: SEEDS[Math.floor(chestRoll(chest.id, 2) * SEEDS.length) % SEEDS.length], n: rank >= 8 ? 2 : 1 };
   return { medal: true };
 }
 
@@ -91,7 +91,7 @@ export function swapStoryChests(maps, medalSpots = null) {
   let n = 0;
   for (const [mapId, m] of Object.entries(maps)) {
     for (const ch of m.chests || []) {
-      const sw = swapOf(ch);
+      const sw = swapOf(ch, { field: m.kind === 'field' });
       if (!sw) continue;
       ch.was = ch.item;
       delete ch.n;

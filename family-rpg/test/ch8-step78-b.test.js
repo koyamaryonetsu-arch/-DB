@@ -494,7 +494,7 @@ test('品: 時のはざまの 宝箱（階ごとに ★5 装備 1つ ＋ 素材�
     const [eq, mat] = C8R_TREASURE[f];
     const it = ITEMS[eq];
     assert.ok(it && ITEMS_C8R[eq] && it.src === 'c8r' && it.rank === 10 && it.rarity === 4, eq);
-    assert.equal(rareWhereText(eq), '時のはざまの宝箱でしか手に入らない');
+    assert.equal(rareWhereText(eq), '前は時のはざまの宝箱にあった品（今は手に入らない）');
     assert.ok(ITEMS[mat] && !ITEMS_C8R[mat], mat);
     assert.equal(C8R_TREASURE_N[f].length, 2);
     assert.deepEqual(c8rChest(`c8r_${f}_now`, 0), { item: eq, n: 1 });

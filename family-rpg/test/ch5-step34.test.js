@@ -423,7 +423,7 @@ test('神殿の マップ: 7階（1階が 上・下へ 下へ）。階段の つ
     for (const ch of m.chests) assert.ok(near(r, ch) || near(r0, ch), `${n}階: 宝箱 ${ch.id}`);
     assert.ok(m.zoneAt(arrive(n)[0], arrive(n)[1]).startsWith('safe'), `${n}階: 階段の 周りは 魔物が 出ない`);
     // 宝箱の 中み（B の RUIN_TREASURE[階]。data/items-kumoi.js）
-    for (const [i, id] of (RUIN_TREASURE[n] || []).entries()) assert.ok(m.chests.some((ch) => ch.id === `r5_${n}${'ab'[i]}` && ch.item === id), `${n}階の ★の 宝箱 ${id}`);
+    for (const [i, id] of (RUIN_TREASURE[n] || []).entries()) assert.ok(m.chests.some((ch) => ch.id === `r5_${n}${'ab'[i]}` && (ch.was || ch.item) === id), `${n}階の ★の 宝箱 ${id}`);
   }
   // 下の 階ほど 雲が 入りこんでいる（雲の 中は t5_ruin_cloud）
   const clouds = RUIN_MAPS.map((id) => MAPS[id].tiles.filter((t) => t === T.CLOUD_FLOOR).length);

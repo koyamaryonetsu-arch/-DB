@@ -200,7 +200,8 @@ test('どの 窓が「一覧（2回）」か「選ぶ（1回）」か（窓の �
   const ct = src('js/client/ui/counter.js');
   assert.match(ct, /pick\(items, \{ box = 'list', onMove, back = 'もどる', start = null, list = !!onMove && box === 'list' \} = \{\}\)/);
   assert.match(src('js/client/ui/bank.js'), /back: 'もどる', list: false, onMove/);
-  assert.match(src('js/client/ui/alchemy.js'), /back: null, list: false, onMove/);
+  // 第117回 G1班: 錬金がまの 画面は なくした。鍛冶屋の 効果の わくを えらぶ 所は 1回
+  assert.match(src('js/client/ui/forge.js'), /list: false, onMove: \(x\) => ct\.info\(slotsBox/);
   assert.match(src('js/client/ui/monarena.js'), /back: null, start, list: false, onMove: \(x\) => ct\.info\(mainInfo/);
   // いらい板・しおり・音楽・宝の地図・転職・仲間・星のかけら は 一覧
   for (const f of ['missions.js', 'shiori.js', 'soundtest.js', 'treasure.js', 'services.js']) assert.match(src(`js/client/ui/${f}`), /list: true/, f);

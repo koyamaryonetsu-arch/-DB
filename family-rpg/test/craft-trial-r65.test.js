@@ -14,7 +14,6 @@ import { itemSources } from '../public/js/shared/item-sources.js';
 import { SHOPS, shopItems } from '../public/js/shared/data/shops.js';
 import { rareWhereText, traitText } from '../public/js/shared/data/rare-loot.js';
 import { starsFor } from '../public/js/shared/data/items-rare.js';
-import { alchemyShelf, useAlchemyMemo, forgePotGift } from '../public/js/shared/world/alchemy.js';
 import { JOBS, JOB_TOP_LEVEL, jobBattlesForLevel } from '../public/js/shared/data/jobs.js';
 import { TRIALS, trialState, jobTopCap, titleFor } from '../public/js/shared/data/job-trials.js';
 import { PHANTOM_ADJ } from '../public/js/shared/battle-trial.js';
@@ -210,42 +209,20 @@ test('錬金: ★装備・アクセサリーは その章の 宝箱より 少し
   }
 });
 
-test('錬金: 新しい 章の レシピは その章まで 進んだ 人だけ。本棚・メモ・親方で 分かる（早い 章から）', () => {
-  const c = newCharacter({ id: 'a1', name: 'ソラ', job: 'warrior', look: {} });
-  c.keyItems = [ALCHEMY_POT];
-  const flags = (c2) => (f) => !!c2.flags?.[f];
-  c.flags = { c3_start: true, c4_start: true, c4_clear: true };
-  assert.ok(!learnableRecipes(c, flags(c)).some((r) => r.tier >= 6), '第6章の 前は 分からない');
-  assert.ok(!tierOpen(6, flags(c)));
-  c.flags.c6_start = true;
-  assert.ok(tierOpen(6, flags(c)) && !tierOpen(7, flags(c)));
-  assert.ok(learnableRecipes(c, flags(c)).some((r) => r.tier === 6));
-  assert.ok(!learnableRecipes(c, flags(c)).some((r) => r.tier === 7));
-  c.flags.c7_start = true;
-  // 第5章までの レシピを ぜんぶ 知っている 人
-  c.alchemy = { known: RECIPES.filter((r) => r.tier <= 5).map((r) => r.id) };
-  const world = { rng: makeRng(3), sendSelf() {}, markDirty() {} };
-  const s = { char: c };
-  const steps = alchemyShelf(world, s, 'c7:1:1');
-  assert.ok(steps, '本棚で 分かる');
-  const got = knownRecipes(c).at(-1);
-  assert.equal(RECIPE_BY_ID[got].tier, 6, '早い 章（第6章）から');
-  assert.equal(alchemyShelf(world, s, 'c7:1:1'), null, '同じ 本棚は 1回');
-  // メモ
-  addItem(c, 'alchemy_memo', 1);
-  let res = null;
-  useAlchemyMemo(world, s, 'alchemy_memo', (ok, text) => { res = { ok, text }; });
-  assert.ok(res.ok, res.text);
-  // 親方（ルミナの町）: 第6章・第7章の レシピも 教える
-  for (const id of ALCH_R65_KEEPER) assert.ok(KEEPER_RECIPES.town.includes(id), id);
-  c.alchemy.known = RECIPES.filter((r) => r.tier <= 5 || r.reborn).map((r) => r.id);
-  const w2 = { ...world, rng: makeRng(4) };
-  const tip = forgePotGift(w2, s, 'town');
-  assert.ok(tip.tip && /錬金のコツ/.test(tip.tip), JSON.stringify(tip));
-  assert.ok(ALCH_R65_KEEPER.includes(knownRecipes(c).at(-1)));
-  // ぜんぶ 知ると もう わからない
-  c.alchemy.known = RECIPES.map((r) => r.id);
-  assert.equal(learnableRecipes(c, flags(c)).length, 0);
+// 第117回 G1班: 錬金がまを なくした ので、本棚・メモ・親方で 覚える しくみは ない。鍛冶屋の「作る」に その章まで 進むと ならぶ
+test('錬金の 新しい 章の 品: 第117回から 鍛冶屋の「作る」に その章まで 進んだ 人だけ ならぶ', () => {
+  const ids = (flags) => openRecipes((f) => flags.includes(f)).map((r) => r.id);
+  const t6 = ALCH_R65_RECIPES.filter((r) => r.tier === 6).map((r) => r.out);
+  const t7 = ALCH_R65_RECIPES.filter((r) => r.tier === 7).map((r) => r.out);
+  assert.ok(t6.length && t7.length);
+  const early = ['c2_port_seen', 'c3_start', 'c4_start', 'c4_clear'];
+  assert.ok(!t6.some((id) => ids(early).includes(id)), '第6章の 前は 出ない');
+  assert.ok(t6.every((id) => ids([...early, 'c6_start']).includes(id)), '第6章から');
+  assert.ok(!t7.some((id) => ids([...early, 'c6_start']).includes(id)), '第7章の 前は 出ない');
+  assert.ok(t7.every((id) => ids([...early, 'c6_start', 'c7_start']).includes(id)), '第7章から');
+  // 親方が 教えて いた レシピ（データは のこる）も みな 鍛冶屋に ある
+  for (const id of ALCH_R65_KEEPER) assert.ok(FORGE_RECIPES.some((r) => r.from === id), id);
+  assert.ok(tierOpen(6, (f) => f === 'c6_start'));
 });
 
 // ───────────── 三の試練 ─────────────
