@@ -4,14 +4,14 @@
 // ・さいだん … 7つ ない 時は 光る 数と、ドラゴンレーダーを 持って いれば まだの 地方。7つ ある 時は「シェンロンを よぶ？」
 //   → 空が くらく なり シェンロンが 出る → 作品を えらぶ → 品を えらぶ（もどれる）→ ねがいが かなう → 玉は 空へ とびちる
 //   作品・品の まどで「やめる」を えらぶと、何も かわらない（玉は なくならない）
-import { ITEMS } from '../data/items.js?v=a5dfaa0fd71d';
-import { workName } from '../data/works.js?v=a5dfaa0fd71d';
-import { addItem, removeItem } from '../stats.js?v=a5dfaa0fd71d';
+import { ITEMS } from '../data/items.js?v=f8265e96c99a';
+import { workName } from '../data/works.js?v=f8265e96c99a';
+import { addItem, removeItem } from '../stats.js?v=f8265e96c99a';
 import {
   DB_PLACES, dbChestId, dbChestScript, SHENRON, DRAGON_BALLS, ballsHeld, ballsAll, hasRadar, radarAreas,
   wishWaitLeft, wishWaitDays, wishWorks, wishItems, grantWish, WISH_WAIT_DAYS,
-} from '../data/shenron-r88.js?v=a5dfaa0fd71d';
-import { gachaOwned } from '../data/gacha-r88.js?v=a5dfaa0fd71d';
+} from '../data/shenron-r88.js?v=f8265e96c99a';
+import { gachaOwned } from '../data/gacha-r88.js?v=f8265e96c99a';
 
 const SHENRON_NAME = 'シェンロン';
 const note = (t) => ['say', null, t];

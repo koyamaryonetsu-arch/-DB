@@ -8,8 +8,8 @@
 //   ・ほかの しるしと まぜない: きらきら（白と 黄色の 十字）・宝の地図（赤むらさきの 光の 柱）
 //
 // ここは 絵と きまり だけ（three.js は つかわない。テストで しらべる）
-import { T } from '../../shared/tiles.js?v=a5dfaa0fd71d';
-import { Painter } from './pixel.js?v=a5dfaa0fd71d';
+import { T } from '../../shared/tiles.js?v=f8265e96c99a';
+import { Painter } from './pixel.js?v=f8265e96c99a';
 
 // さわれる 物の 見え方（どの 物を 立体の 形に するか）
 export const TOUCH_LOOK = {

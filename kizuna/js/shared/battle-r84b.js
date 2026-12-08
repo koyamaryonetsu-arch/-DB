@@ -5,6 +5,7 @@
 //   ・水  … 行動ゲージが 速く たまる（×(1＋pct)）・物理の 攻撃を よけやすい（＋pct×0.8。上限 EVA_CAP）
 //   ・お湯 … 物理の ダメージが 大きい（×(1＋pct)）・受ける ダメージが へる（×(1−pct×0.6)）
 //   ・pct は 今の 職業の 段: 門下生 15%・早おとめ乱馬 20%・飛竜しょう天はの達人 25%（FORM_PCT）。
+//     第119回 R8: ほかの 職業では 戦いの はじめは すがた なし（札も 出ない）。「水をかぶる／お湯をかぶる」を 使うと その すがた（formCap・formPct）
 //     ほかの 職業に 転職した あと: 「水をかぶる／お湯をかぶる」を 覚えて いれば 15%（OTHER_PCT。上級職と おなじ）。覚えて いなければ すがたは ない
 //   ・「水をかぶる／お湯をかぶる」（1つの 技）で えらぶ（cmd.form。YAIBA の 玉がえと おなじ メニュー）。すばやい（次の 番が すぐ 来る）
 //   ・勝手に かわる: 雨の 天気に なった・水の 属性の 攻撃を 受けた → 水／晴れの 天気に なった・炎の 属性の 攻撃を 受けた → お湯
@@ -30,9 +31,9 @@
 //   r84bTaunt（敵の 行動が きまった あと）
 // ai.js から よぶ: r84bPlan（オートの 動き）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=a5dfaa0fd71d';
-import { R84B_FORM_ATB } from './data/abilities-r84b.js?v=a5dfaa0fd71d';
-import { ABILITIES } from './data/abilities.js?v=a5dfaa0fd71d';
+import { JOBS } from './data/jobs.js?v=f8265e96c99a';
+import { R84B_FORM_ATB } from './data/abilities-r84b.js?v=f8265e96c99a';
+import { ABILITIES } from './data/abilities.js?v=f8265e96c99a';
 
 export const R84B_LINE = ['musabetsu_student', 'ranma', 'hiryu_master'];
 // すがたの 表（ならびは メニューの じゅん）
@@ -60,15 +61,26 @@ const inLine = (job) => R84B_LINE.includes(job);
 const knows = (c, id) => (c?.abilities || []).includes(id);
 
 // その 人の すがたの 上がる 量（すがたを 持てない 人は 0）
-export function formPct(c) {
+// その 人が すがたを 持てるか（水をかぶる／お湯をかぶる で えらべる 効き目。持てない 人は 0）
+export function formCap(c) {
   if (!c || c.mon || c.side === 'enemy') return 0;
   if (inLine(c.job)) return FORM_PCT[JOBS[c.job]?.tier ?? 1];
   // 第86回 B班: 職業の データに すがたの 効き目が ある（天下一の格闘王。伝説と おなじ 25%。jobs-r86b.js の formPct）
   if (JOBS[c.job]?.formPct) return JOBS[c.job].formPct;
   return knows(c, 'ms_mizu') ? OTHER_PCT : 0;
 }
+// 第119回 R8: この 系統の 職業か（すがたが 戦いの はじめから ある）
+export const formLine = (c) => !!(c && (inLine(c.job) || JOBS[c.job]?.formPct));
+// 今 効いて いる すがたの 効き目（すがた なしは 0）
+//   第119回 R8: ほかの 職業では 戦いの はじめは すがた なし。「水をかぶる／お湯をかぶる」を 使った あとだけ 15%（前は いつも お湯の すがた）
+export function formPct(c) {
+  const cap = formCap(c);
+  if (!cap) return 0;
+  // 心の水（両方の よい 所）を 使った 時も
+  return formLine(c) || FORMS[c.r84bForm] || c.r84bKokoro ? cap : 0;
+}
 // 今の すがた（null … すがた なし）
-// 戦いの はじめは お湯の すがた（START_FORM。戦いの 人に まだ すがたが ない とき）
+// 戦いの はじめは お湯の すがた（START_FORM。戦いの 人に まだ すがたが ない とき。この 系統の 職業 だけ）
 export const START_FORM = 'oyu';
 export const formOf = (c) => (formPct(c) > 0 ? (FORMS[c?.r84bForm] ? c.r84bForm : START_FORM) : null);
 const kokoro = (c) => !!c?.r84bKokoro;
@@ -77,7 +89,7 @@ export const isOyu = (c) => formPct(c) > 0 && (formOf(c) === 'oyu' || kokoro(c))
 
 // すがたを かえる。へんじ: かわったら true
 export function setForm(c, form, ev, line = null) {
-  if (!FORMS[form] || formPct(c) <= 0 || formOf(c) === form) return false;
+  if (!FORMS[form] || formCap(c) <= 0 || formOf(c) === form) return false;
   c.r84bForm = form;
   ev.lines.push(line || `${c.name}は、${FORMS[form].name}になった！`);
   ev.r84bForm = { id: c.id, form };
@@ -147,7 +159,7 @@ export const R84B_TYPES = ['r84bForm', 'r84bHiryu', 'r84bKakehiki', 'r84bToubou'
 export function r84bEffect(b, c, a, eff, ev, targets, cmd, powMult = 1) {
   switch (eff.type) {
     case 'r84bForm': {
-      if (formPct(c) <= 0) {
+      if (formCap(c) <= 0) {
         ev.lines.push('しかし、何も起こらなかった…');
         return true;
       }

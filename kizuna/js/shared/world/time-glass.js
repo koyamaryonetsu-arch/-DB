@@ -15,11 +15,11 @@
 // ・台を しらべると、とびらの フラグ（SAND_FLAG）が たって 開く。しらべた 人が 自分で 歩いた 歩数で 砂が 落ちる
 //   （流れる 砂に 流されて いる 間は 数えない）。落ちきると フラグを 消して しまる（とびらの 上の 人は となりへ よける）
 // ・とちゅうで 切れた などで のこった フラグは、だれも 砂を 落として いない とき、その 階を 歩くと 消える
-import { MAPS, canStand, standSpot, isBlocked, effectiveTile } from '../maps/index.js?v=a5dfaa0fd71d';
-import { TILE_INFO } from '../tiles.js?v=a5dfaa0fd71d';
-import { hasKeyItem } from '../stats.js?v=a5dfaa0fd71d';
-import { partyOf } from './party.js?v=a5dfaa0fd71d';
-import { unstickAll } from './hazards.js?v=a5dfaa0fd71d';
+import { MAPS, canStand, standSpot, isBlocked, effectiveTile } from '../maps/index.js?v=f8265e96c99a';
+import { TILE_INFO } from '../tiles.js?v=f8265e96c99a';
+import { hasKeyItem } from '../stats.js?v=f8265e96c99a';
+import { partyOf } from './party.js?v=f8265e96c99a';
+import { unstickAll } from './hazards.js?v=f8265e96c99a';
 
 export const TIME_GLASS = 'toki_glass';
 

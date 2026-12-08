@@ -20,14 +20,14 @@
 // ・自動の 仲間（酒場の 人）は、なぞ 3つの うち 1つに 正しく 答える・砂が 少なく なる 3回の うち 1回 ひっくり返す（AUTO_EVERY。番ごとでは なく できごとごと）
 //   家族の キャラの「オート」と 魔物の 仲間は しない（完全オートは 勝てない まま）
 // ・人数で 合わせる（few・solo・monK）は 第2幕の 大王と おなじ 数え方（battle-c9b.js の kingPeople。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=a5dfaa0fd71d';
-import { ABILITIES } from './data/abilities.js?v=a5dfaa0fd71d';
-import { ANSWER, FLIP } from './data/abilities-c9c.js?v=a5dfaa0fd71d';
-import { EASY, HARD, riddleText, answerText } from './data/riddles-c9c.js?v=a5dfaa0fd71d';
-import { C9C_NAZOKAKE, C9C_HIKKURI } from './data/monsters-c9c.js?v=a5dfaa0fd71d';
+import { MONSTERS } from './data/monsters.js?v=f8265e96c99a';
+import { ABILITIES } from './data/abilities.js?v=f8265e96c99a';
+import { ANSWER, FLIP } from './data/abilities-c9c.js?v=f8265e96c99a';
+import { EASY, HARD, riddleText, answerText } from './data/riddles-c9c.js?v=f8265e96c99a';
+import { C9C_NAZOKAKE, C9C_HIKKURI } from './data/monsters-c9c.js?v=f8265e96c99a';
 // 第101回 R1班: 人数で 合わせる 数の えらび方（solo → bare → few）は 第1章 みんなで 同じ
-import { pickPeople } from './battle-c9a.js?v=a5dfaa0fd71d';
-import { someoneChooses } from './battle-c10a.js?v=a5dfaa0fd71d';
+import { pickPeople } from './battle-c9a.js?v=f8265e96c99a';
+import { someoneChooses } from './battle-c10a.js?v=f8265e96c99a';
 
 export { ANSWER, FLIP };
 export const RIDDLE = 'm9z_riddle';

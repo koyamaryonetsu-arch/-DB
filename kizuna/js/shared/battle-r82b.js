@@ -5,9 +5,10 @@
 //     戦いの 人（combatant）は 戦いごとに 作りなおすので、いつも 雷の玉から 始まる
 //   ・持てる 玉（tamaSet）は 今の 職業の 段で きまる
 //       サムライ小ぞう … なし（剣の 技は 属性なし）／雷神けんの剣士 … 雷だけ／ヤイバ … 雷・火・水・氷／竜神けんのサムライ … ＋風・竜神（光）
-//     ほかの 職業に 転職した あとで この 系統の 技を 使う とき（覚えた 技は どの 職業でも 使える）:
-//       玉がえを 覚えて いれば 雷・火・水・氷（竜神けんのサムライの 技も 覚えて いれば ＋風・竜神）／覚えて いなければ 雷だけ
-//       （この 系統の 技を 1つも 覚えて いない 人は なし）
+//     第119回 R8（家族の 声「ヤイバの職業をマスターしてから常に雷玉がでる」）: 玉は 今の 職業が YAIBA の 系統（TAMA_BY_JOB に ある 職業。
+//       竜神の剣士・天下無そうの剣ごうも ふくむ）の 時 だけ。ほかの 職業では 玉が ない（札も 出ない・玉がえは 使えない）。
+//       ほかの 職業で この 系統の 技を 使う 時は 玉 なしの 形（'tama' の 技は 属性なし ＝ サムライ小ぞうと 同じ。'fix'・四つ玉斬り は そのまま）
+//       （前は 玉がえ・この 系統の 技を 覚えて いれば、ほかの 職業でも 雷の玉〈と 玉がえの 玉〉を 持って いた）
 //   ・effect.yb が 'tama' の 技は 今の 玉の 属性に なる（battle.js の 'phys' の はじめで r82bPhys。オートの みつもりは calcPhys の r82bElement）
 // ■ 金色の玉・きょだい化（c.kyodai = { left }）… その 間 この 系統の 剣の 技（effect.yb）が 敵全体に とどく（1体・グループの 技は 少し 弱く）
 // ■ 雷神の守り（c.raiGuard = { left }）… その 間 敵の 雷の 攻撃を 受けると、ダメージの かわりに 半分 回復（battle.js の damage）
@@ -17,9 +18,9 @@
 // ■ オート（ai.js の decideAlly から r82bPlan）: 弱点が 分かって いれば その 玉に・分からなければ 雷の まま・
 //   雷の 天気なら 雷（天気の 倍率も 数える）。かみなり雲は 味方の 天気が ない ときだけ（天候の 職業の 天気を 上書きしない）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { ELEMENT_NAMES } from './data/abilities.js?v=a5dfaa0fd71d';
-import { weatherMult, WEATHER_UP } from './battle-weather.js?v=a5dfaa0fd71d';
-import { YB_TAMAGAE_ATB } from './data/abilities-r82b.js?v=a5dfaa0fd71d';
+import { ELEMENT_NAMES } from './data/abilities.js?v=f8265e96c99a';
+import { weatherMult, WEATHER_UP } from './battle-weather.js?v=f8265e96c99a';
+import { YB_TAMAGAE_ATB } from './data/abilities-r82b.js?v=f8265e96c99a';
 
 // 玉の 表（ならびは 玉がえの メニューの じゅん）。金色の玉は 七つ玉の 1回と きょだい化だけ（玉がえでは えらばない）
 export const TAMA = {
@@ -42,17 +43,20 @@ export const RAI_GUARD_HEAL = 0.5;
 // オートが 玉を かえる めやす（今の 玉より この 倍 いじょう よい とき）
 export const TAMA_SWITCH = 1.15;
 
-const knows = (c, re) => (c?.abilities || []).some((id) => re.test(id));
-
 // その 人が 持てる 玉（c … 戦いの 人・pub・キャラ。job と abilities を 見る）
 export function tamaSet(c) {
   if (!c || c.mon) return [];
-  if (TAMA_BY_JOB[c.job]) return TAMA_BY_JOB[c.job];
-  // 第98回 K2班: 天下無そうの剣ごうの 玉がえを 覚えた 人は 6つ（転職した あとも）
-  if (knows(c, /^kg_tamagae$/)) return TAMA_ORDER;
-  if (knows(c, /^yb_tamagae$/)) return knows(c, /^ry_|^ryujin_samurai_sig$/) ? TAMA_ORDER : FOUR;
-  if (knows(c, /^(rj_|yb_|ry_|raijin_sword_sig$|yaiba_sig$|ryujin_samurai_sig$)/)) return ['bolt'];
-  return [];
+  // 第119回 R8: 今の 職業が YAIBA の 系統の 時 だけ（ほかの 職業では 覚えた 技が あっても 玉は ない）
+  return TAMA_BY_JOB[c.job] || [];
+}
+// YAIBA の 系統の 職業か（玉を 持てる 段で なくても。サムライ小ぞう も 入る）
+export const tamaLine = (job) => !!TAMA_BY_JOB[job];
+// 玉がえが 使えるか（はめかえる 玉が 2つ いじょう）。使えない わけ（使える 時は null）
+export const TAMA_NONE = '今の職業では、はめかえる玉がない（玉はYAIBAの職業の時だけ）';
+export function tamaBlock(c, a) {
+  const parts = a?.effect?.type === 'multi' ? a.effect.parts || [] : [a?.effect || {}];
+  if (!parts.some((p) => p.type === 'tamagae')) return null;
+  return tamaSet(c).length >= 2 ? null : TAMA_NONE;
 }
 // 今の 玉（持てない 人は null。はじめは 雷）
 export function tamaOf(c) {

@@ -1,9 +1,9 @@
 // さいきょう装備の 見こみ（ドラクエ風。サーバーの 'bestEquip' と メニューの「何が 何に 変わるか」で おなじ 計算を 使う）
 // ふくろの 中から、攻撃力（武器）・守備力（よろい・たて・頭）が いちばん 上がる ものを えらぶ。アクセサリーは そのまま
 // 呪文が 得意な 職業（魔法使い・僧侶・賢者 など）の 武器は、攻撃魔力・回復魔力も 重く みる（やりより つえ）
-import { ITEMS } from './data/items.js?v=a5dfaa0fd71d';
-import { JOBS } from './data/jobs.js?v=a5dfaa0fd71d';
-import { computeStats, canEquipChar, addItem, removeItem } from './stats.js?v=a5dfaa0fd71d';
+import { ITEMS } from './data/items.js?v=f8265e96c99a';
+import { JOBS } from './data/jobs.js?v=f8265e96c99a';
+import { computeStats, canEquipChar, addItem, removeItem } from './stats.js?v=f8265e96c99a';
 
 export const BEST_SLOTS = ['weapon', 'armor', 'shield', 'head'];
 

@@ -1,31 +1,31 @@
 // カジノ（コイン売り場・スロット・ポーカー・景品コーナー）と メダル王の まど
 //   乱数と コインの 計算は サーバー（shared/world/casino.js）。ここは 見せるだけ
 //   キーボード: ←→↑↓ で えらぶ・Z/Enter で 決定・X/Esc で もどる。スマホは ボタンや カードを タップ
-import { el } from './dom.js?v=a5dfaa0fd71d';
-import { Counter, itemInfo } from './counter.js?v=a5dfaa0fd71d';
-import { request } from './shop.js?v=a5dfaa0fd71d';
-import { boardIconURL } from '../render/boards.js?v=a5dfaa0fd71d';
-import { symbolCanvas, symbolURL, cardCanvas, iconURL, CARD_SIZE } from '../render/casino.js?v=a5dfaa0fd71d';
-import { celebrate, stopFx, winLevel, casinoSfx } from './casino-fx.js?v=a5dfaa0fd71d';
-import { ITEMS } from '../../shared/data/items.js?v=a5dfaa0fd71d';
-import { itemCount } from '../../shared/stats.js?v=a5dfaa0fd71d';
+import { el } from './dom.js?v=f8265e96c99a';
+import { Counter, itemInfo } from './counter.js?v=f8265e96c99a';
+import { request } from './shop.js?v=f8265e96c99a';
+import { boardIconURL } from '../render/boards.js?v=f8265e96c99a';
+import { symbolCanvas, symbolURL, cardCanvas, iconURL, CARD_SIZE } from '../render/casino.js?v=f8265e96c99a';
+import { celebrate, stopFx, winLevel, casinoSfx } from './casino-fx.js?v=f8265e96c99a';
+import { ITEMS } from '../../shared/data/items.js?v=f8265e96c99a';
+import { itemCount } from '../../shared/stats.js?v=f8265e96c99a';
 import {
   REELS, SLOT_PAYS, SLOT_BETS, POKER_PAY_HANDS, POKER_BETS, pokerSuggest, cardName, coinsOf,
   medalsHeld, medalsGiven, medalsFound, medalsSpent, COIN_PRICE, COIN_MAX, COIN_BUY_MAX, COIN_PACKS,
-} from '../../shared/data/casino.js?v=a5dfaa0fd71d';
+} from '../../shared/data/casino.js?v=f8265e96c99a';
 
 export function casinoUI(game, kind, data) {
   ensureStyle();
   // 第50回 D3: 景品コーナー・メダル王は ui/prizes.js（この ファイルの 部品を つかうので あとから 読む）
-  if (kind === 'medalKing') return import('./prizes.js?v=a5dfaa0fd71d').then((m) => m.medalKingUI(game, data || {}));
+  if (kind === 'medalKing') return import('./prizes.js?v=f8265e96c99a').then((m) => m.medalKingUI(game, data || {}));
   switch (data?.mode) {
     case 'coins': return coinsUI(game, data);
     case 'slot': return slotUI(game, data);
     case 'poker': return pokerUI(game, data);
-    case 'prizes': return import('./prizes.js?v=a5dfaa0fd71d').then((m) => m.prizesUI(game, data));
+    case 'prizes': return import('./prizes.js?v=f8265e96c99a').then((m) => m.prizesUI(game, data));
     // 第37回 B: ルーレット・すごろく場（ui/roulette.js・ui/sugoroku.js。この ファイルの 部品を つかうので あとから 読む）
-    case 'roulette': return import('./roulette.js?v=a5dfaa0fd71d').then((m) => m.rouletteUI(game, data));
-    case 'sugoroku': return import('./sugoroku.js?v=a5dfaa0fd71d').then((m) => m.sugorokuUI(game, data));
+    case 'roulette': return import('./roulette.js?v=f8265e96c99a').then((m) => m.rouletteUI(game, data));
+    case 'sugoroku': return import('./sugoroku.js?v=f8265e96c99a').then((m) => m.sugorokuUI(game, data));
     default: return Promise.resolve();
   }
 }

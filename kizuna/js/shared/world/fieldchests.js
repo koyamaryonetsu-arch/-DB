@@ -2,12 +2,12 @@
 // ・マップの じょうたい（monsters.js の mapState）に もつ。サーバーに 1つ（家族で 見る ものは おなじ。先に 開けた 人が もらう）
 // ・プレイヤーが その マップに いる ときだけ ふえる。開けられない まま 古く なった ものは べつの 場所へ
 // ・クライアントへは snap の fc（かわった ときだけ）
-import { MAPS, isBlocked } from '../maps/index.js?v=a5dfaa0fd71d';
-import { T } from '../tiles.js?v=a5dfaa0fd71d';
-import { ITEMS } from '../data/items.js?v=a5dfaa0fd71d';
-import { addItem } from '../stats.js?v=a5dfaa0fd71d';
-import { FIELD_CHEST_COUNT, FIELD_CHEST_RESPAWN_MS, FIELD_CHEST_LIFE_MS, fieldChestLoot } from '../data/fieldchests.js?v=a5dfaa0fd71d';
-import { chestMemo } from '../data/secret-hints.js?v=a5dfaa0fd71d';
+import { MAPS, isBlocked } from '../maps/index.js?v=f8265e96c99a';
+import { T } from '../tiles.js?v=f8265e96c99a';
+import { ITEMS } from '../data/items.js?v=f8265e96c99a';
+import { addItem } from '../stats.js?v=f8265e96c99a';
+import { FIELD_CHEST_COUNT, FIELD_CHEST_RESPAWN_MS, FIELD_CHEST_LIFE_MS, fieldChestLoot } from '../data/fieldchests.js?v=f8265e96c99a';
+import { chestMemo } from '../data/secret-hints.js?v=f8265e96c99a';
 
 const GROUND = new Set([T.GRASS, T.FLOWERS, T.TALLGRASS, T.FOREST_FLOOR, T.SAND, T.HILL, T.DIRT, T.SNOW, T.DEEP_SNOW, T.ASH, T.DESERT]);
 const SPACING = 10; // ほかの 宝箱との あいだ（マス）

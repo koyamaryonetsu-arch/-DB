@@ -3,21 +3,23 @@
 //   2行め: 威力・効果の 目安（ふつうの 攻撃の 何倍・ダメージ・回復の 量・何が 上がるか）
 //   3行め: せつめい（data の desc）。職業レベル・上位の 技なども
 // 相手を えらぶ 前（敵が 1体・自分に かける・全体の 技でも）に 見える。client/battle.js の abilityMenu・itemMenu
-import { ABILITIES, abilityTypeText, abilityRole } from '../../shared/data/abilities.js?v=a5dfaa0fd71d';
-import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=a5dfaa0fd71d';
-import { ITEMS } from '../../shared/data/items.js?v=a5dfaa0fd71d';
-import { JOBS } from '../../shared/data/jobs.js?v=a5dfaa0fd71d';
-import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=a5dfaa0fd71d';
-import { mpCost, jobPower, comboAllowed } from '../../shared/stats.js?v=a5dfaa0fd71d';
-import { targetText, itemDetail } from './info.js?v=a5dfaa0fd71d';
+import { ABILITIES, abilityTypeText, abilityRole } from '../../shared/data/abilities.js?v=f8265e96c99a';
+import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=f8265e96c99a';
+import { ITEMS } from '../../shared/data/items.js?v=f8265e96c99a';
+import { JOBS } from '../../shared/data/jobs.js?v=f8265e96c99a';
+import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=f8265e96c99a';
+import { mpCost, jobPower, comboAllowed } from '../../shared/stats.js?v=f8265e96c99a';
+import { targetText, itemDetail } from './info.js?v=f8265e96c99a';
 // 第38回 C: バフ・デバフは 3回行動のあいだ。じわじわ回復は 技なら 4回・道具は 3回（第118回 R1。shared/buff-acts.js）
-import { REGEN_BASE, REGEN_SKILL } from '../../shared/buff-acts.js?v=a5dfaa0fd71d';
+import { REGEN_BASE, REGEN_SKILL } from '../../shared/buff-acts.js?v=f8265e96c99a';
 // 第50回 N1: 今の 魔力・回復魔力での 威力の 目安（shared/skill-power.js）
-import { powStats, powMults, partPower, partPowerText } from '../../shared/skill-power.js?v=a5dfaa0fd71d';
+import { powStats, powMults, partPower, partPowerText } from '../../shared/skill-power.js?v=f8265e96c99a';
 export { powStats };
 // 第50回 D4: 上の 職業の 技ほど 補助が 長く・2段階・回復が 多い（shared/skill-tier.js）。文は tierText だけで つくる
-import { skillMods, TIER_MODS } from '../../shared/skill-tier.js?v=a5dfaa0fd71d';
-import { stackMult } from '../../shared/battle.js?v=a5dfaa0fd71d';
+import { skillMods, TIER_MODS } from '../../shared/skill-tier.js?v=f8265e96c99a';
+import { stackMult } from '../../shared/battle.js?v=f8265e96c99a';
+// 第119回 R8: ためた 気で 強く なる 技（data/ki-r119.js）
+import { kiSkill, KI_MAX } from '../../shared/data/ki-r119.js?v=f8265e96c99a';
 
 const STAT = { atk: '攻撃力', def: '守備力', agi: '素早さ', mag: '魔力', heal: '回復魔力', eva: 'かわしやすさ', dfn: '守備力', hit: '命中' };
 const STATUS = { sleep: 'ねむり', paralyze: 'マヒ', confuse: '混乱', blind: 'まぼろし', silence: '呪文ふうじ', poison: '毒', stop: '動けない' };
@@ -148,6 +150,9 @@ export function battleSkillText(id, pc, { touch = false, who = pc, compact = fal
   const pw0 = partText(a.effect, pm, true, powStats(pc), skillMods(pc, id));
   const pw = compact && pw0 ? pw0.replace(/^今の[^で、]{1,8}で/, '') : pw0;
   if (pw) lines.push(`${role === 'dmg' ? '威力' : '効果'}：${pw}`);
+  // 第119回 R8: 戦いの 中で 気を ためる 技を 覚えて いる 人（pub の pow.ki）には、気で 強く なる 技に 今の 気の 数
+  const kiLine = kiInfoLine(a, pc);
+  if (kiLine) lines.push(kiLine);
   const notes = [];
   if (pm > 1 && role !== 'sup') notes.push(`職業レベルで威力+${Math.round((pm - 1) * 100)}%`);
   if (SKILL_UPS[id] && ABILITIES[SKILL_UPS[id]]) notes.push(`${abilityLabel(SKILL_UPS[id], who)}の上位の技`);
@@ -161,6 +166,13 @@ export function battleSkillText(id, pc, { touch = false, who = pc, compact = fal
   lines.push([a.desc || '', notes.length ? `（${notes.join('・')}）` : ''].filter(Boolean).join(''));
   if (touch) lines.push('▶もう一度タップで使う');
   return lines.filter(Boolean).join('\n');
+}
+
+// 第119回 R8: 「気：2／3（この技は気で強くなる）」（気を ためる 技を 覚えて いない 人・気で 強く ならない 技は ''）
+export function kiInfoLine(a, pc) {
+  const n = pc?.pow?.ki;
+  if (!Number.isFinite(n) || !kiSkill(a)) return '';
+  return `気：${n}／${KI_MAX}（この技は気で強くなる）`;
 }
 
 // せつめいの 1文め（「。」まで。かっこの 中の 「。」では 切らない）

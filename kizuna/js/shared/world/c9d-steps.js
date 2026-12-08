@@ -8,18 +8,18 @@
 // ・スピカを よぶ … 石・HUD の ボタン（menu の c9dCall）。いつでも やめられる。スピカを ひとりに しても ばつは ない（時間の 切れも ない）
 // ・暗い 所だけを 歩く 魔物（MONSTERS[種].darkOnly）は スピカ・光った ランプ・光る こけの 中に 入らない（map.symBlock）
 // ・スピカと はなれて いる 人の 戦いには スピカの 助けが ない（spicaAway9d。world/battles.js の hooks.leaderFlag）
-import { MAPS } from '../maps/index.js?v=a5dfaa0fd71d';
-import { MONSTERS } from '../data/monsters.js?v=a5dfaa0fd71d';
-import { SCRIPTS } from '../data/story.js?v=a5dfaa0fd71d';
-import { C9D_LANE_MAPS, C9D_SONG_SKILL } from '../maps/c9d-flags.js?v=a5dfaa0fd71d';
-import { C9A, SPICA_NAME, STAR_FORK } from '../maps/c9a-flags.js?v=a5dfaa0fd71d';
-import { C9C_MAP } from '../maps/c9c-flags.js?v=a5dfaa0fd71d';
+import { MAPS } from '../maps/index.js?v=f8265e96c99a';
+import { MONSTERS } from '../data/monsters.js?v=f8265e96c99a';
+import { SCRIPTS } from '../data/story.js?v=f8265e96c99a';
+import { C9D_LANE_MAPS, C9D_SONG_SKILL } from '../maps/c9d-flags.js?v=f8265e96c99a';
+import { C9A, SPICA_NAME, STAR_FORK } from '../maps/c9a-flags.js?v=f8265e96c99a';
+import { C9C_MAP } from '../maps/c9c-flags.js?v=f8265e96c99a';
 import {
   FORK_MS9D, LAMP_MS9D, stonesOf9d, stoneById9d, groupOf9d, ringingIds9d, groupRinging9d, spicaPos9d, withSpica9d, otherLane9d, laneBright9d,
-} from '../maps/c9d-lane.js?v=a5dfaa0fd71d';
-import { stoneScript9d } from '../maps/c9d.js?v=a5dfaa0fd71d';
-import { partyOf } from './party.js?v=a5dfaa0fd71d';
-import { c9aLitAt } from './c9a-steps.js?v=a5dfaa0fd71d';
+} from '../maps/c9d-lane.js?v=f8265e96c99a';
+import { stoneScript9d } from '../maps/c9d.js?v=f8265e96c99a';
+import { partyOf } from './party.js?v=f8265e96c99a';
+import { c9aLitAt } from './c9a-steps.js?v=f8265e96c99a';
 
 const SP = SPICA_NAME;
 const N = (...lines) => lines.map((l) => ['say', null, l]);

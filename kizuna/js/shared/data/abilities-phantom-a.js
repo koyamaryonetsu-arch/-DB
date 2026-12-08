@@ -4,7 +4,7 @@
 //  ・攻撃技は もとの 伝説の 職業の 技より 2わり くらい 強い。みんなに かける 補助は 1.35〜1.4倍
 //  ・とくべつな しかけ（battle-phantom-a.js）
 //      海賊王 … crew（仲間が 多いほど 強い）・敵を 笑わせて 止める（atbSet）
-//      伝説の超勇者 … kiCharge（気を ためる）→ ki（ためた 気で 強く なる。かめはめデイン）
+//      伝説の超勇者 … kiCharge（気を ためる）→ ki（ためた 気で 強く なる。かめはめデイン。第119回 R8: ドラゴンボールの 攻撃の 技 ぜんぶ。data/ki-r119.js）
 //      日の火影 … clones（影分身）→ dance（分身の 数だけ 当たる 回数が ふえる）
 //      天才しせつ管理者AI … jobs の passive.autoOpt（自分の 番の たびに 仲間全員を 最適化）・autoBoost（全力モード）
 //  ・えんしゅつは えんしゅつの グループ o7（shared/data/ax-time-o7.js・client/render/axfx-o7.js）
@@ -65,7 +65,7 @@ export const PHANTOM_ABILITIES_A = {
   sh_ki: {
     name: '気をためる', kana: 'きをためる', kind: 'skill', job: 'super_hero', mp: 6, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'buff', stat: 'atk', mult: 1.3, dur: 45 }, { type: 'kiCharge', add: 1, max: 3 }] },
-    desc: '体じゅうに気をためる。自分の攻撃力が上がり、気が1だんかいたまる（3だんかいまで）。ためた気は、かめはめデインで全て解き放つ。', cast: '{a}「はあああああ…！」金色の気が、もえ上がる！', anim: 'super_aura',
+    desc: '体じゅうに気をためる。自分の攻撃力が上がり、気が1だんかいたまる（3だんかいまで）。ためた気は、かめはめデインやドラゴンボールの攻撃の技（かめはめ波・元気玉など）で全て解き放つ。', cast: '{a}「はあああああ…！」金色の気が、もえ上がる！', anim: 'super_aura',
   },
   sh_gigaslash: {
     name: 'ギガスラッシュ・超', kana: 'ぎがすらっしゅちょう', kind: 'skill', job: 'super_hero', mp: 24, target: 'enemies',

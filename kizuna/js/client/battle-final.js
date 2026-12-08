@@ -6,8 +6,8 @@
 // ・段階が かわる ときは、がめんいっぱいの 大きな 文字（finalPhaseFx）。第2段階から 背景が ひとりぼっちの闇に かわる
 // ・前ぶれ: ノクト（本気）は 合体技の かまえ（赤むらさきの わ）・きずなくだき（むらさきの わ）、ソリトゥスは きずなを食べる（むねの 口が 光る）・
 //   終わらない夜（黒い わ）。第3段階の ソリトゥスの まわりには、もどってきた 星が またたく
-import { el } from './ui/dom.js?v=a5dfaa0fd71d';
-import { battleBackground } from './render/battlefx.js?v=a5dfaa0fd71d';
+import { el } from './ui/dom.js?v=f8265e96c99a';
+import { battleBackground } from './render/battlefx.js?v=f8265e96c99a';
 
 const N2 = 'nocto_2';
 const SL = 'solitus';

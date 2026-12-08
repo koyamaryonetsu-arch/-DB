@@ -1,16 +1,16 @@
 // タイトル・ログイン・キャラクターえらび・キャラクターづくり
-import { padNav } from './padnav.js?v=a5dfaa0fd71d';
-import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=a5dfaa0fd71d';
-import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=a5dfaa0fd71d';
-import { jobLabel, jobFor } from '../../shared/job-label.js?v=a5dfaa0fd71d';
-import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=a5dfaa0fd71d';
-import { previewCache } from '../render/hero.js?v=a5dfaa0fd71d';
-import { playerSprite } from '../field.js?v=a5dfaa0fd71d';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=a5dfaa0fd71d';
-import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=a5dfaa0fd71d';
-import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=a5dfaa0fd71d';
-import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=a5dfaa0fd71d';
-import { shownEquip } from '../../shared/look-equip.js?v=a5dfaa0fd71d';
+import { padNav } from './padnav.js?v=f8265e96c99a';
+import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=f8265e96c99a';
+import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=f8265e96c99a';
+import { jobLabel, jobFor } from '../../shared/job-label.js?v=f8265e96c99a';
+import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=f8265e96c99a';
+import { previewCache } from '../render/hero.js?v=f8265e96c99a';
+import { playerSprite } from '../field.js?v=f8265e96c99a';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=f8265e96c99a';
+import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=f8265e96c99a';
+import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=f8265e96c99a';
+import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=f8265e96c99a';
+import { shownEquip } from '../../shared/look-equip.js?v=f8265e96c99a';
 
 function clearUI() {
   document.getElementById('ui').innerHTML = '';

@@ -1,23 +1,23 @@
 // だいほんの さいせい（メッセージ・えらぶ・えんしゅつ）
-import { el } from './dom.js?v=a5dfaa0fd71d';
-import { paintRare } from './rarity.js?v=a5dfaa0fd71d';
-import { ListMenu } from './dom.js?v=a5dfaa0fd71d';
-import { openServiceUI } from './services.js?v=a5dfaa0fd71d';
-import { monsterCanvas } from '../render/monsters.js?v=a5dfaa0fd71d';
-import { npcSprite } from '../field.js?v=a5dfaa0fd71d';
-import { reportError } from '../errlog.js?v=a5dfaa0fd71d';
+import { el } from './dom.js?v=f8265e96c99a';
+import { paintRare } from './rarity.js?v=f8265e96c99a';
+import { ListMenu } from './dom.js?v=f8265e96c99a';
+import { openServiceUI } from './services.js?v=f8265e96c99a';
+import { monsterCanvas } from '../render/monsters.js?v=f8265e96c99a';
+import { npcSprite } from '../field.js?v=f8265e96c99a';
+import { reportError } from '../errlog.js?v=f8265e96c99a';
 // 第76回: お仕事いらい板の 大きな はり紙
-import { paperPop } from './paper-pop.js?v=a5dfaa0fd71d';
+import { paperPop } from './paper-pop.js?v=f8265e96c99a';
 // 第88回 G3班: まぼろしの回廊の とびらの まど（rivals-r88.js）
-import { rivalPop } from './rivals-r88.js?v=a5dfaa0fd71d';
+import { rivalPop } from './rivals-r88.js?v=f8265e96c99a';
 // 第6章: 時の砂時計の 砂の うず
-import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=a5dfaa0fd71d';
+import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=f8265e96c99a';
 // 第117回 T班: 魔物の 卵の 絵（卵を もらう・かえる 所。ui/eggs.js）
-import { eggCanvas } from './eggs.js?v=a5dfaa0fd71d';
+import { eggCanvas } from './eggs.js?v=f8265e96c99a';
 // 色ちがいの 魔物の 絵（卵から 色ちがいが かえった 時）
-import { ensureVariantId } from '../../shared/data/variants.js?v=a5dfaa0fd71d';
+import { ensureVariantId } from '../../shared/data/variants.js?v=f8265e96c99a';
 // 第94回 A班: 見はらし台で 画面を 広く 引く（client/c10a-view.js）
-import { setWide10a } from '../c10a-view.js?v=a5dfaa0fd71d';
+import { setWide10a } from '../c10a-view.js?v=f8265e96c99a';
 
 const TYPE_MS = 28;
 
