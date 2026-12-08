@@ -56,7 +56,8 @@ export function skillKind(id) {
   const k = COUNTER.has(p.type) ? 'counter' : p.type === 'magic' || p.type === 'deduce' ? 'magic' : 'phys';
   // 霊丸の 技は 使う 霊丸の 数（1発・2発・のこり ぜんぶ）も 種類の うち
   const rei = p.rei ? `/rei${p.rei.all ? 'all' : p.rei.use || 1}` : '';
-  return `${k}/${ABILITIES[id].target === 'enemy' ? 1 : 'all'}${rei}`;
+  // ランダムに 何回も（ランダム連打）は 1体・全体と べつの 形（docs/plan-skill-identity.md の 1-4）
+  return `${k}/${p.random ? 'rand' : ABILITIES[id].target === 'enemy' ? 1 : 'all'}${rei}`;
 }
 
 // 看板技どうし（下の 段の 職業の Lv10 の 技 ＜ 上の 段の 職業の Lv10 の 技。同じ 種類だけ）

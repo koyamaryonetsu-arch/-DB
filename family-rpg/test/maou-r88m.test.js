@@ -24,6 +24,7 @@ import { PARTY_ANIMS } from '../public/js/client/render/battlefx-jobs2.js';
 import { R88M_ANIMS, R88M_HIT, R88M_SFX, PARTY_ANIMS_R88M, playR88mFx } from '../public/js/client/render/battlefx-r88m.js';
 import { r88mMarks } from '../public/js/client/battle-r88m.js';
 import { checkText, gameFiles } from '../tools/kanji-check.mjs';
+import { masterOrig } from '../public/js/shared/data/master-r114.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const textOk = (s, what) => assert.deepEqual(checkText(s), [], `${what}: ${s}`);
@@ -74,12 +75,14 @@ test('第88回 M1: 魔王の 技の 名前（ダイの大冒険）・id と 強�
   const prime = readFileSync(join(ROOT, 'public/js/shared/world/transfer-prime.js'), 'utf8');
   for (const id of Object.keys(NEW_NAMES)) assert.ok(prime.includes(`\\"${id}\\"`), id);
   // 強さの 数字（MP・ダメージ・効き目・ねらう 相手）
+  //   第117回 S班: ダメージの 技は 型・場面と 1.2倍を かさねた（data/skills-r117.js）。もとの 数（技の 表）は そのまま
   const A = (id) => ABILITIES[id];
-  assert.deepEqual([A('mo_kokuen').mp, A('mo_kokuen').target, A('mo_kokuen').effect], [16, 'enemies', { type: 'magic', element: 'fire', base: [150, 180], thr: 80 }]);
-  assert.deepEqual([A('mo_tsume').mp, A('mo_tsume').target, A('mo_tsume').effect], [14, 'enemy', { type: 'phys', mult: 3.0, element: 'dark' }]);
+  assert.deepEqual([A('mo_kokuen').mp, A('mo_kokuen').target, masterOrig('mo_kokuen')], [16, 'enemies', { type: 'magic', element: 'fire', base: [150, 180], thr: 80 }]);
+  assert.deepEqual([A('mo_tsume').mp, A('mo_tsume').target, masterOrig('mo_tsume')], [14, 'enemy', { type: 'phys', mult: 3.0, element: 'dark' }]);
+  assert.deepEqual(A('mo_kokuen').effect.base, [180, 216]);
   assert.equal(A('mo_iatsu').mp, 16);
   assert.equal(A('mo_iatsu').effect.parts[0].chance, 0.6);
-  assert.deepEqual([A('mo_hametsu').mp, A('mo_hametsu').effect.element, A('mo_hametsu').effect.base], [32, 'dark', [220, 260]]);
+  assert.deepEqual([A('mo_hametsu').mp, A('mo_hametsu').effect.element, masterOrig('mo_hametsu').base], [32, 'dark', [220, 260]]);
   assert.deepEqual([A('hi_yami_sekai').mp, A('hi_yami_sekai').effect.parts[0].element, A('hi_yami_sekai').effect.parts[0].base], [20, 'dark', [120, 150]]);
   // Lv1 は 炎（火の 鳥の 技）
   assert.equal(A('mo_kokuen').effect.element, 'fire');

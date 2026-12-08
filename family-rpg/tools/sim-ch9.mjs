@@ -38,6 +38,7 @@ import { C9C_BATTLE } from '../public/js/shared/maps/c9c-flags.js';
 import { muState, okashiOf, songReady } from '../public/js/shared/battle-c9d.js';
 import { C9D_BATTLE } from '../public/js/shared/maps/c9d-flags.js';
 import { jobChar } from './sim-jobs.mjs';
+import { JOBS } from '../public/js/shared/data/jobs.js';
 import { dualPlan, CH6_JOBS } from './sim-ch6.mjs';
 import { monsterChar } from './sim-monster-party.mjs';
 import { NPC_SUPPORTS } from '../public/js/shared/data/shops.js';
@@ -207,7 +208,15 @@ export function ch9Allies(boss, lv, partyKey = 'p4', kit = KIT9) {
   // ならびは 人4人の ときと おなじ（先頭ほど ねらわれやすい）
   // 第103回 B班: SOLOJOB=god_hand など … ひとりだけ・1人＋仲間の 人の 職業を かえて はかる（ない ときは 勇者）
   const pick = process.env.SOLOJOB && P.humans === 1 ? [process.env.SOLOJOB] : HUMAN_ORDER.slice(0, Math.min(4, P.humans));
-  const humans = four.filter((c) => pick.includes(c.job));
+  let humans = four.filter((c) => pick.includes(c.job));
+  // 第117回 S班: JOBS4=loto_hero,sennen_mage,… … 人4人の 職業を かえて はかる（伝説・幻の 代表。店の いちばん よい 品）
+  if (process.env.JOBS4 && P.humans === 4) {
+    humans = process.env.JOBS4.split(',').map((job) => {
+      const c = jobChar(job, lv, 10, JOBS[job].name, kit === 'shop' ? shopUpTo9(boss) : shop9(boss));
+      fullHeal(c);
+      return c;
+    });
+  }
   if (P.humans >= 5) humans.push(jobChar('guardian', lv, 10, 'ガーディアン'));
   const out = humans.map((c) => ({ char: c, know: true }));
   // 第94回: 家族の 仲間（家族の キャラを 仲間に 入れた もの。超級職 ＋ ★装備。戦いでは 自動の 仲間 kind 'support'）

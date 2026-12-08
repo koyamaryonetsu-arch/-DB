@@ -273,7 +273,7 @@ export function gameFiles() {
     'server/supervisor.js', 'server/errlog.js', 'server/reqpath.js', 'server/power.js', 'public/js/client/downreason.js',
     // 第114回 漢字の 続き: PC の 画面に 出る 文・起動の 画面・弱点の しるし（第115回）
     'server/rescue.js', 'server/connlog.js', 'server/boot-loader.js', 'public/js/client/battle-wk.js',
-    'public/js/shared/data/master-r114.js', 'public/js/shared/data/gear-looks.js', 'public/js/client/ui/job-bonus-view.js', 'public/js/client/ui/hira-view.js', 'public/js/shared/world/recruit-share.js',
+    'public/js/shared/data/master-r114.js', 'public/js/shared/data/skills-r117.js', 'public/js/shared/data/gear-looks.js', 'public/js/client/ui/job-bonus-view.js', 'public/js/client/ui/hira-view.js', 'public/js/shared/world/recruit-share.js',
     // 宝の地図
     'public/js/shared/data/treasure.js', 'public/js/shared/data/items-tm.js', 'public/js/shared/data/monsters-tm.js', 'public/js/shared/data/story-tm.js',
     'public/js/shared/maps/treasure-cave.js', 'public/js/shared/world/treasure.js', 'public/js/client/ui/treasure.js', 'public/js/client/render/themes.js',

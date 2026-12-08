@@ -159,7 +159,8 @@ function typeRange(id) {
   const { b, a } = setup(id, 1);
   const kind = kindOf(eff);
   const at = typeMult(a, idn, kind, 1, b.idnState(a));
-  for (const k of BOOST[m.type]) a[k] *= 1.3;
+  // 第117回 S班: 呪文の 魔剣（攻撃力＋魔力）は 2つめの 強さが 攻撃力
+  for (const k of m.type === 'magsword' && kind === 'magic' ? ['atk'] : BOOST[m.type]) a[k] *= 1.3;
   const up = typeMult(a, idn, kind, 1, b.idnState(a));
   return { at, up };
 }

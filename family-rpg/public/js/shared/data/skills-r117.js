@@ -31,7 +31,7 @@ export const SKILLS_R117 = {
   lt_minadein: { g: 'L', k: 1.3, type: 'crew' },
   // スーパーサイヤ人3
   s3_ryuuken: { g: 'L', type: 'power', scene: 'big' },
-  s3_kame: { g: 'L', type: 'power', scene: 'charge', add: '「ためる」の後で撃つと、もっと強い。' },
+  s3_kame: { g: 'L', type: 'power', scene: 'charge', add: '気や力をためた後で撃つと、もっと強い。' },
   s3_shunkan: { g: 'L', type: 'spd', ref: 1.1901 },
   s3_rengeki: { g: 'L', type: 'spd', ref: 1.1901 },
   s3_genki: { g: 'L', type: 'gauge', typeWord: 'みんなのHPが多いほど強くなる。', scene: 'race', races: ['demon'], add: '悪い心の敵（悪魔）に、とてもよく効く。' },
@@ -45,7 +45,7 @@ export const SKILLS_R117 = {
   mo_hametsu: { g: 'L', type: 'mag', scene: 'swarm' },
   // 天才しせつ管理者
   fg_hirameki: { g: 'L', type: 'mag', scene: 'weakel', add: '弱点の属性で当てると、もっと強い。' },
-  fg_saiteki: { g: 'L', type: 'sage', ref: 1.1782, scene: 'omen', add: '敵の大技の前ぶれを見たら、先に手を打って大きく効く。' },
+  fg_saiteki: { g: 'L', type: 'sage', ref: 1.1782, scene: 'omen', add: '敵の大技の前触れを見たら、先に手を打って大きく効く。' },
   // 破壊神
   hk_hakaidama: { g: 'L', type: 'mag', scene: 'luck', add: '運がよいと、大当たり。' },
   // 日の呼吸の使い手
@@ -152,7 +152,7 @@ export const SKILLS_R117 = {
   gx_ace: { g: 'L', type: 'spd', ref: 1.1214, word: 'crit' },
   gx_hanafubuki: { g: 'L', type: 'spd', ref: 1.1214 },
   gx_ushiro: { g: 'L', type: 'spd', ref: 1.1214 },
-  gekka_sig: { g: 'L', k: 1.65, type: 'spd', ref: 1.1214, scene: 'luck', add: '運がよいと、大当たり。' },
+  gekka_sig: { g: 'L', type: 'spd', ref: 1.1214, scene: 'luck', add: '運がよいと、大当たり。' },
   // のぶドラ
   nd_dokodemo: { g: 'L', type: 'power' },
   nd_shock: { g: 'L', type: 'magspd', ref: 1.0866 },
@@ -233,7 +233,7 @@ export const SKILLS_R117 = {
   // 海賊王
   pk_gatling: { g: 'P', type: 'body', ref: 0.9449 },
   pk_ichimi: { g: 'P', type: 'power', typeWord: '生きている仲間が多いほど強くなる。', scene: 'swarm' },
-  pk_jiyuu: { g: 'P', type: 'spd', ref: 0.9119 },
+  pk_jiyuu: { g: 'P', k: 1.65, type: 'spd', ref: 0.9119 },
   pk_taiyou: { g: 'P', type: 'body', ref: 0.9449, scene: 'first' },
   pirate_king_sig: { g: 'P', type: 'power', typeWord: '生きている仲間が多いほど強くなる。', scene: 'buffs' },
   // 伝説の超勇者
@@ -243,7 +243,7 @@ export const SKILLS_R117 = {
   sh_rengeki: { g: 'P', type: 'spd', ref: 0.9182 },
   super_hero_sig: { g: 'P', k: 1.33, type: 'gauge', typeWord: 'ためた気で強くなる。', word: 'charge' },
   // 日の火影
-  sk_kasha: { g: 'P', type: 'gauge', typeWord: '分身が多いほど強くなる。' },
+  sk_kasha: { g: 'P', k: 1.25, type: 'gauge', typeWord: '分身が多いほど強くなる。' },
   sk_rasen: { g: 'P', type: 'mp', ref: 0.96, scene: 'race', races: EVIL, add: '鬼（アンデッドや悪魔）に、よく効く。' },
   sk_hirin: { g: 'P', type: 'gauge', typeWord: '分身が多いほど強くなる。' },
   sk_bijuu: { g: 'P', type: 'mp', ref: 1.5945, scene: 'swarm' },
@@ -251,7 +251,7 @@ export const SKILLS_R117 = {
   // 天才しせつ管理者AI
   fa_drone: { g: 'P', type: 'spd', ref: 1.2707 },
   fa_hirameki: { g: 'P', type: 'mag', scene: 'weakel', add: '弱点の属性で当てると、もっと強い。' },
-  facility_ai_sig: { g: 'P', type: 'sage', ref: 1.2057, scene: 'omen', add: '敵の大技の前ぶれを見たら、先に手を打って大きく効く。' },
+  facility_ai_sig: { g: 'P', type: 'sage', ref: 1.2057, scene: 'omen', add: '敵の大技の前触れを見たら、先に手を打って大きく効く。' },
   // 宇宙一のおかん
   co_kora: { g: 'P', type: 'mag' },
   co_slipper: { g: 'P', type: 'spd', ref: 1.1388, scene: 'finish' },
@@ -336,7 +336,7 @@ export const SKILLS_R117 = {
   hyk_ryurin: { g: 'K', type: 'power' },
   hyk_osara: { g: 'K', type: 'ki', ref: 0.9883, scene: 'swarm' },
   hyk_bakuryu: { g: 'K', k: 1.4, type: 'foe' },
-  hyakki_taishou_sig: { g: 'K', type: 'crew' },
+  hyakki_taishou_sig: { g: 'K', k: 1.5, type: 'crew' },
   // 天下無双の剣豪
   kg_shinsoku: { g: 'K', type: 'gauge', typeWord: '玉の力で強くなる。', word: 'crit' },
   kg_futatachi: { g: 'K', type: 'gauge', typeWord: '玉の力で強くなる。', word: 'weakpt' },
@@ -357,7 +357,7 @@ export const SKILLS_R117 = {
   ky_jab: { g: 'K', k: 1.75, type: 'spd', ref: 1.1714, word: 'crit' },
   ky_kakuho: { g: 'K', type: 'power' },
   ky_siren: { g: 'K', k: 1.4, type: 'gauge', typeWord: '霊丸の力で強くなる。' },
-  motoyan_keiji_sig: { g: 'K', type: 'gauge', typeWord: '霊丸の力で強くなる。' },
+  motoyan_keiji_sig: { g: 'K', k: 1.3, type: 'gauge', typeWord: '霊丸の力で強くなる。' },
   // おてんき格闘流の師範
   ot_amatsubu: { g: 'K', type: 'spd', ref: 1.2809 },
   ot_inazuma: { g: 'K', type: 'spd', ref: 1.2809, scene: 'first' },
