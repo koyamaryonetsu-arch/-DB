@@ -53,7 +53,26 @@ function cmReq_(method, path, body, prefer) {
 }
 function cmGet_(path) { return cmReq_('get', path) || []; }
 // 本社の決裁者（notify_prefs の approver。表が無い時は null）
-function cmApprover_() { try { var r = cmGet_('notify_prefs?approver=eq.true&select=email,name,enabled,muted_case_ids&limit=1'); return r[0] || null; } catch (e) { return null; } }
+// 決裁者（何人でも・会社ごと。2026-12-08）。approver_company の列が無い時（SETUP_COMPANY_MAIL.sql の前）は TOHO の決裁者として読む
+function cmApprovers_() {
+  try { return cmGet_('notify_prefs?approver=eq.true&select=email,name,enabled,muted_case_ids,approver_company'); }
+  catch (e) { try { return cmGet_('notify_prefs?approver=eq.true&select=email,name,enabled,muted_case_ids'); } catch (e2) { return []; } }
+}
+// 会社ごとの設定（app_settings の company_mail）: { mail, approver, amount }。設定が無い会社は OFF（TOHO だけ最初から ON・3万円以上）
+var CM_COMPANY_DEFAULT_ = { 'TOHOシネマズ': { mail: true, approver: true, amount: 30000 } };
+var CM_COMPANY_MAIL_ = null;
+function cmCompanyCfg_(co) {
+  if (CM_COMPANY_MAIL_ === null) {
+    CM_COMPANY_MAIL_ = {};
+    try { var r = cmGet_('app_settings?key=eq.company_mail&select=value'); if (r.length && r[0].value && typeof r[0].value === 'object') CM_COMPANY_MAIL_ = r[0].value; } catch (e) {}
+  }
+  var v = { mail: false, approver: false, amount: 30000 }, d = CM_COMPANY_DEFAULT_[co] || {}, x = CM_COMPANY_MAIL_[co] || {};
+  ['mail', 'approver', 'amount'].forEach(function (k) { if (k in d) v[k] = d[k]; if (k in x) v[k] = x[k]; });
+  v.mail = !!v.mail; v.approver = !!v.approver; v.amount = Number(v.amount) > 0 ? Number(v.amount) : 30000;
+  return v;
+}
+// その案件で共有した人（通知の画面で菱熱が足した人。表が無い時は空）
+function cmExtras_(caseId) { try { return cmGet_('case_mail_extra?case_id=eq.' + cmEnc_(caseId) + '&select=email,name'); } catch (e) { return []; } }
 function cmEnc_(s) { return encodeURIComponent(String(s)); }
 
 function caseMailSettings_() {
@@ -143,12 +162,12 @@ function cmPersonMatch_(casePerson, accPerson) {
 }
 // 案件の通知の宛先 → [{ email, why }]
 // 宛先: 劇場のアドレス・案件の担当者（その会社の人）・本社の決裁者（見積り3万円以上の TOHO の案件）。ベルは廃止（2026-11-19）
-var CM_APPROVER_AMOUNT = 30000;
-function caseMailRecipients_(c, accounts, approver) {
+var CM_APPROVER_AMOUNT = 30000;   // 2026-12-08〜 会社ごとの設定（cmCompanyCfg_）に。設定が無い時の金額
+function caseMailRecipients_(c, accounts, approvers, extras) {
   var out = [], seen = {};
-  function add(email, why) {
+  function add(email, why, extra) {
     email = String(email || '').trim().toLowerCase();
-    if (!cmValidEmail_(email) || cmIsRyonetsu_(email) || seen[email]) return;
+    if (!cmValidEmail_(email) || seen[email] || (!extra && cmIsRyonetsu_(email))) return;
     seen[email] = 1; out.push({ email: email, why: why });
   }
   accounts.forEach(function (a) {
@@ -161,11 +180,17 @@ function caseMailRecipients_(c, accounts, approver) {
       if (a.person && (!a.company || a.company === c.company) && cmPersonMatch_(p, a.person)) add(a.email, '担当者');
     });
   });
-  // 見積り3万円以上（税抜）の TOHO の案件は、担当がだれでも本社の決裁者にも（本人が通知設定で止めた案件・全体を止めた時は送らない）
-  if (approver && approver.email && c.company === 'TOHOシネマズ' && Number(c.estimate_amount) >= CM_APPROVER_AMOUNT && approver.enabled !== false) {
-    var muted = Array.isArray(approver.muted_case_ids) ? approver.muted_case_ids.map(String) : [];
-    if (muted.indexOf(String(c.id)) === -1) add(approver.email, '本社の決裁者・3万円以上');
+  // 決裁者: 見積り金額（税抜）が会社ごとに決めた金額以上の案件は、担当がだれでもその会社の決裁者にも（本人が止めた時・止めた案件は送らない。2026-12-08 何人でも）
+  var cfg = cmCompanyCfg_(c.company);
+  if (cfg.approver && Number(c.estimate_amount) >= cfg.amount) {
+    (approvers || []).forEach(function (ap) {
+      if (!ap || !ap.email || (ap.approver_company || 'TOHOシネマズ') !== c.company || ap.enabled === false) return;
+      var muted = Array.isArray(ap.muted_case_ids) ? ap.muted_case_ids.map(String) : [];
+      if (muted.indexOf(String(c.id)) === -1) add(ap.email, '決裁者・' + cfg.amount + '円以上');
+    });
   }
+  // その案件で共有した人（菱熱のアドレスでも送る）
+  (extras || []).forEach(function (x) { add(x.email, 'この案件で共有', true); });
   return out;
 }
 
@@ -412,7 +437,7 @@ function sendCaseMailSamples() {
       meta: { purpose: 'work', for_date: ws, answers: { work: { start_date: ws, start_time: '22:00', end_date: ws, end_time: '23:30', place: '屋上 機械置場', content: c.title || '' }, headcount: 3 } } }], false, null],
     ['⑥作業申請書は申請不要の時', [{ kind: 'workapp' }], [{ kind: 'workapp', name: '', status: 'skip', meta: { purpose: 'survey', for_date: ws, skip_reason: '目視の確認だけで工具を使わないため' } }], false, null]
   ];
-  var realTo = caseMailRecipients_(c, cmGet_('customer_accounts?select=email,company,theater,person'), cmApprover_());
+  var realTo = caseMailRecipients_(c, cmGet_('customer_accounts?select=email,company,theater,person'), cmApprovers_(), cmExtras_(c.id));
   var addrs = settings.testTo.join(','), snd = cmSender_(settings, ''), n = 0;
   S.forEach(function (x) {
     var ai = cmAiNotice_(cs, x[3], x[4] || '', x[1][0].kind === 'content' && !x[3]);
@@ -510,8 +535,9 @@ function sendInitialReport_(ev, settings) {
   if (!rows.length) { cmMarkEvents_([ev], '案件が見つからない（消された）'); return 'skip'; }
   var c = rows[0];
   if (settings.mode === 'off') { cmMarkEvents_([ev], '通知メールは止めている'); return 'skip'; }
+  if (!cmCompanyCfg_(c.company).mail) { cmMarkEvents_([ev], (c.company || '会社なし') + ' は通知メールを送らない設定'); return 'skip'; }
   // テスト中（2026-11-20〜）: 全部の案件を、テストの宛先だけに送る（客先には送らない）
-  var realTo = caseMailRecipients_(c, cmGet_('customer_accounts?select=email,company,theater,person'), cmApprover_());
+  var realTo = caseMailRecipients_(c, cmGet_('customer_accounts?select=email,company,theater,person'), cmApprovers_(), cmExtras_(c.id));
   var to = realTo, isTrial = settings.mode !== 'live';
   if (isTrial) {
     if (!settings.testTo.length) { cmMarkEvents_([ev], 'テスト中: テストの宛先が未設定のため送らず'); return 'skip'; }
@@ -545,10 +571,11 @@ function sendOneCaseMail_(caseId, evs, settings) {
   if (!rows.length) { cmMarkEvents_(evs, '案件が見つからない（消された）'); return 'skip'; }
   var c = rows[0];
   if (settings.mode === 'off') { cmMarkEvents_(evs, '通知メールは止めている'); return 'skip'; }
+  if (!cmCompanyCfg_(c.company).mail) { cmMarkEvents_(evs, (c.company || '会社なし') + ' は通知メールを送らない設定'); return 'skip'; }
   // テスト中（2026-11-20〜）: 全部の案件を、テストの宛先だけに送る（客先には送らない）
 
   var accounts = cmGet_('customer_accounts?select=email,company,theater,person');
-  var realTo = caseMailRecipients_(c, accounts, cmApprover_());
+  var realTo = caseMailRecipients_(c, accounts, cmApprovers_(), cmExtras_(c.id));
   var to = realTo;
   var isTrial = settings.mode !== 'live';
   if (isTrial) {
