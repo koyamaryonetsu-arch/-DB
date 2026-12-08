@@ -12,8 +12,10 @@ import { paperPop } from './paper-pop.js';
 import { rivalPop } from './rivals-r88.js';
 // 第6章: 時の砂時計の 砂の うず
 import { timeShiftFx, clearTimeShift } from '../time-shift.js';
-// 第89回: 宝の地図が いっぱいの 時に その 場で どれを 捨てるか 聞く
-import { askTreasureList } from './treasure.js';
+// 第117回 T班: 魔物の 卵の 絵（卵を もらう・かえる 所。ui/eggs.js）
+import { eggCanvas } from './eggs.js';
+// 色ちがいの 魔物の 絵（卵から 色ちがいが かえった 時）
+import { ensureVariantId } from '../../shared/data/variants.js';
 // 第94回 A班: 見はらし台で 画面を 広く 引く（client/c10a-view.js）
 import { setWide10a } from '../c10a-view.js';
 
@@ -158,11 +160,10 @@ export class ScriptPlayer {
         return null;
       case 'crest':
         return this.crest();
-      // 第89回: ['tmAsk', sid, 新しい 地図] … その 人の 画面だけ、えらぶ まどを 出して えらぶまで まつ（world/treasure.js）
-      case 'tmAsk':
-        if (a[0] !== g.sid) return null;
-        this.closeDialog();
-        return askTreasureList(g, a[1] ? [a[1]] : null);
+      // 第117回: ['showEgg', 卵] … 魔物の 卵の 絵（null で 消す。かえる 時は ひびが いっぱい・ゆれる）
+      case 'showEgg':
+        this.showEgg(a[0]);
+        return null;
       case 'ui':
         if (msg.spectator) return null;
         this.closeDialog();
@@ -213,6 +214,7 @@ export class ScriptPlayer {
     this.monBox?.remove();
     this.monBox = null;
     if (!sp) return;
+    ensureVariantId(sp); // 第117回: 色ちがい（'v_gold_…'）は ここで 作る
     const src = sp.startsWith('npc:') ? npcSprite(sp.slice(4), 'down', 0) : monsterCanvas(sp, 0);
     if (!src) return;
     const c = document.createElement('canvas');
@@ -226,6 +228,18 @@ export class ScriptPlayer {
     c.style.height = `${h * k}px`;
     this.monBox = el('div', { class: 'win mon-pop' }, c);
     document.getElementById('ui').append(this.monBox);
+  }
+
+  // 第117回: 魔物の 卵の 絵（showMon と おなじ 所に 出す）
+  showEgg(egg) {
+    this.eggBox?.remove();
+    this.eggBox = null;
+    if (!egg) return;
+    const c = eggCanvas(egg, 4);
+    c.classList.add('egg-pop-pic');
+    if (egg.hatching) c.classList.add('egg-shake');
+    this.eggBox = el('div', { class: 'win mon-pop egg-pop' }, c);
+    document.getElementById('ui').append(this.eggBox);
   }
 
   // 紋章が ひかる
@@ -263,6 +277,8 @@ export class ScriptPlayer {
   closeDialog() {
     this.monBox?.remove();
     this.monBox = null;
+    this.eggBox?.remove();
+    this.eggBox = null;
     this.dlg?.remove();
     this.catcher?.remove();
     this.dlg = null;

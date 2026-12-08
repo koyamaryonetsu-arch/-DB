@@ -65,7 +65,8 @@ test('宝の洞窟の 主: 第40回の 倍率（その レベルの 魔物の �
 
 test('宝の洞窟の 主の 戦い（world/treasure.js）は 地図の レベルの 倍率で 強く なる', async () => {
   const src = await import('node:fs').then((fs) => fs.readFileSync(new URL('../public/js/shared/world/treasure.js', import.meta.url), 'utf8'));
-  assert.ok(src.includes('enemyPow: tmBossPow(p.lv, cave.boss)'));
+  // 第117回: 金の 地図は さらに TM_GOLD_POW（data/treasure.js の tmBossPowOf → tmBossPow）
+  assert.ok(src.includes('enemyPow: tmBossPowOf(p.seed, p.lv, cave.boss)'));
 });
 
 test('秘密のダンジョンの 番人: 30階までは 今まで どおり、40階から 番人ごとの 倍率（強さの 数式は sdGuardStrength）', () => {

@@ -35,6 +35,12 @@ import { shioriTracks } from '../public/js/shared/world/shiori.js';
 import { checkText } from '../tools/kanji-check.mjs';
 import { makeRng } from '../public/js/shared/rng.js';
 
+
+// 第117回 T班: 宝箱の 装備の なかまは 前の 3つ（earth・ice・lava）。新しい テーマは gearTheme で この どれか（data/tm-themes.js）
+const GEAR3 = ['earth', 'ice', 'lava'];
+// 第117回 T班: テーマの 魔物（mons と となりの テーマ mates。data/tm-themes.js）・物語の 3部の 魔物は 出ない
+const themeMons = (th) => new Set([TM_THEMES[th].mons, ...(TM_THEMES[th].mates || []).map((k) => TM_THEMES[k].mons)].flat());
+
 const EQ = ['weapon', 'armor', 'shield', 'head', 'acc'];
 const speciesOf = (zone) => [...new Set(ENCOUNTER_TABLES[zone].flatMap((e) => e.group.map(([sp]) => sp)))];
 const noBad = (s) => assert.deepEqual(checkText(s), [], s);
@@ -44,7 +50,8 @@ const sum = (id) => Object.values(ITEMS[id].bonus || {}).reduce((a, v) => a + v,
 test('宝の地図: 上限 Lv50（洞窟の 魔物は Lv109 から・主は Lv113.5 まで）。ID・セーブ・洞窟が Lv50 まで 使える', () => {
   assert.deepEqual([TM_LV_MAX, TM_LV_STORY_CAP, TM_LV_OPEN_FLAG, TM_END8_FROM], [50, 45, 'c8_solitus', 46]);
   assert.equal(enemyLvOf(50, 1), 109);
-  const deepest = (L) => [...Array(4000).keys()].find((x) => caveInfo(x, L).floors === 6);
+  // 第117回: 主の レベルは 前の いちばん 深い 洞窟（6階）の 数で きまる（tmRefFloors）。金の 地図は ＋2 なので のぞく
+  const deepest = (L) => [...Array(4000).keys()].find((x) => !caveInfo(x, L).gold);
   assert.equal(bossLvOf(deepest(50), 50), 113.5);
   const tm = { seed: 8080, lv: 50, map: 'sea', x: 40, y: 40 };
   assert.equal(parseFloorId(floorMapId(tm, 5)).lv, 50);
@@ -88,46 +95,39 @@ test('冒険のしおり: 宝の地図の 分母は 物語に 合わせて 45 �
   assert.deepEqual([tm().now, tm().total], [44, 50]);
 });
 
-test('洞窟の 魔物: Lv46〜50 は 第8章 第2幕・第3幕の 魔物（end8）。10しゅは 全部 出る', () => {
-  const okSet = new Set([...C8B_MINIONS, ...C8C_MINIONS, ...C8A_MINIONS, ...C7I_MINIONS]);
+test('洞窟の 魔物: Lv46〜50 は 第8章 第2幕・第3幕の 魔物も 出る。10しゅは 全部 出る（第117回）', () => {
   const seen = new Set();
-  for (const th of THEME_KEYS) {
-    const list = TM_THEMES[th].end8;
-    assert.ok(list.length >= 4 && list.length <= 6 && new Set(list).size === list.length, th);
-    for (const sp of list) {
-      const m = MONSTERS[sp];
-      assert.ok(okSet.has(sp), `${th}: ${sp} は 第7章 第3幕・第8章の 手下の 魔物`);
-      assert.ok(m && !m.boss && !m.breedOnly && !m.rare && !sp.startsWith('c8r'), `${th}: ${sp}`);
-      for (const a of m.actions || []) if (a.id !== 'attack') assert.ok(ABILITIES[a.id], `${sp}: ${a.id}`);
-      if (MONSTERS_C8B[sp] || MONSTERS_C8C[sp]) seen.add(sp);
+  for (let lv = TM_END8_FROM; lv <= TM_LV_MAX; lv++) {
+    for (const th of THEME_KEYS) {
+      const sps = speciesOf(ensureEncounterTable(lv, th)).filter((sp) => !sp.startsWith('v_'));
+      assert.ok(sps.length >= 4, `地図Lv${lv} ${th}`);
+      for (const sp of sps) {
+        const m = MONSTERS[sp];
+        assert.ok(themeMons(th).has(sp), `地図Lv${lv} ${th}: ${sp}`);
+        assert.ok(m && !m.boss && !m.breedOnly && !m.rare, `${th}: ${sp}`);
+        for (const a of m.actions || []) if (a.id !== 'attack') assert.ok(ABILITIES[a.id], `${sp}: ${a.id}`);
+        if (MONSTERS_C8B[sp] || MONSTERS_C8C[sp]) seen.add(sp);
+      }
     }
   }
   assert.equal(seen.size, C8B_MINIONS.length + C8C_MINIONS.length, '第8章 第2幕・第3幕の 10しゅ 全部');
-  for (let lv = TM_END8_FROM; lv <= TM_LV_MAX; lv++) {
-    for (const th of THEME_KEYS) {
-      assert.deepEqual(tmPoolOf(lv, th), TM_THEMES[th].end8);
-      const sps = speciesOf(ensureEncounterTable(lv, th));
-      assert.ok(sps.length >= 4, `地図Lv${lv} ${th}`);
-      for (const sp of sps) assert.ok(TM_THEMES[th].end8.includes(sp), `地図Lv${lv} ${th}: ${sp}`);
-    }
-  }
-  // Lv45 までは 第74回の まま
-  for (const th of THEME_KEYS) assert.deepEqual(tmPoolOf(45, th), TM_THEMES[th].c8);
+  // Lv45 までは 出ない（第8章クリアの あとの 地図だけ）
+  for (const th of THEME_KEYS) assert.ok(!tmPoolOf(45, th).some((sp) => MONSTERS_C8B[sp] || MONSTERS_C8C[sp]), th);
   assert.equal(TM_C8_FROM, 41);
 });
 
-test('第8章 第4幕の 魔物を 足す 口: end8 に ID を 書くだけ（まだ ない ID は 出ない・もとの レベルの 高い 6しゅ）', () => {
-  const keep = TM_THEMES.lava.end8.slice();
+test('第8章 第4幕の 魔物を 足す 口: テーマの mons に ID を 書くだけ（まだ ない ID は 出ない・レベルの 近い 物）（第117回）', () => {
+  const keep = TM_THEMES.lava.mons.slice();
   const zone = encounterZone(48, 'lava');
   const old = ENCOUNTER_TABLES[zone];
   try {
     delete ENCOUNTER_TABLES[zone];
-    TM_THEMES.lava.end8.push('not_yet_mon', 'tonkachi_bro', 'sanbo');
-    const sps = speciesOf(ensureEncounterTable(48, 'lava'));
+    TM_THEMES.lava.mons.push('not_yet_mon', 'tonkachi_bro');
+    const sps = speciesOf(ensureEncounterTable(48, 'lava')).filter((sp) => !sp.startsWith('v_'));
     assert.ok(!sps.includes('not_yet_mon'));
-    assert.ok(sps.length === 6 && sps.includes('dodeka_killer') && !sps.includes('sanbo'), sps.join(','));
+    assert.ok(sps.length <= 6 && sps.includes('tonkachi_bro'), sps.join(','));
   } finally {
-    TM_THEMES.lava.end8.splice(0, TM_THEMES.lava.end8.length, ...keep);
+    TM_THEMES.lava.mons.splice(0, TM_THEMES.lava.mons.length, ...keep);
     if (old) ENCOUNTER_TABLES[zone] = old;
     else delete ENCOUNTER_TABLES[zone];
   }
@@ -139,7 +139,8 @@ test('洞窟の 主: Lv46〜50 の 倍率（シミュレーターで 合わせ�
   assert.equal(TM_BOSS_POW[TM_BOSS_POW.length - 1][0], TM_LV_MAX);
   for (const sp of Object.keys(MONSTERS_TM)) {
     for (let L = 30; L < TM_LV_MAX; L++) assert.ok(tmBossPow(L + 1, sp) <= tmBossPow(L, sp), `${sp} Lv${L}`);
-    assert.ok(tmBossPow(50, sp) >= 0.5 && tmBossPow(50, sp) <= 0.7, `${sp}: ${tmBossPow(50, sp)}`);
+    // 第117回: 新しい 主の ならし（TM_BOSS_ADJ 0.82〜1.2）で 少し 広い
+    assert.ok(tmBossPow(50, sp) >= 0.45 && tmBossPow(50, sp) <= 0.75, `${sp}: ${tmBossPow(50, sp)}`);
     assert.equal(tmBossPow(TM_LV_MAX + 5, sp), tmBossPow(TM_LV_MAX, sp));
   }
   assert.equal(CURVE_LV_MAX, 83);
@@ -152,7 +153,7 @@ test('宝箱の 装備: Lv46〜50 は だん15 の ★5（土・氷・炎 2つ�
   assert.deepEqual([41, 45, 46, 48, 50].map(tmGearStep), [14, 14, 15, 15, 15]);
   const s15 = rareIds('tm').filter((id) => ITEMS[id].tmStep === 15);
   assert.equal(s15.length, 6);
-  for (const th of THEME_KEYS) assert.equal(s15.filter((id) => TM_THEME_GROUPS[th].includes(ITEMS[id].grp)).length, 2, th);
+  for (const th of GEAR3) assert.equal(s15.filter((id) => TM_THEME_GROUPS[th].includes(ITEMS[id].grp)).length, 2, th);
   for (const id of s15) {
     const it = ITEMS[id];
     assert.ok(id.startsWith('tmd_'), id);
@@ -170,7 +171,7 @@ test('宝箱の 装備: Lv46〜50 は だん15 の ★5（土・氷・炎 2つ�
   assert.ok(sum('tmd_flame_dragon_ring') > sum('tmd_phoenix_necklace') && sum('tmd_flame_dragon_ring') < sum('c8w_king_charm'), 'ボスの お守りより 弱い');
   for (let lv = 46; lv <= 50; lv++) {
     for (let i = 0; i < 60; i++) {
-      const theme = THEME_KEYS[i % 3];
+      const theme = GEAR3[i % 3];
       const word = TM_THEMES[theme].words[i % TM_THEMES[theme].words.length];
       const it = ITEMS[pickTmGear(makeRng(i * 23 + lv), lv, { theme, word }, i % 2 ? 'bossA' : 'normal')];
       assert.ok(it && it.src === 'tm' && [14, 15].includes(it.tmStep), `Lv${lv}`);

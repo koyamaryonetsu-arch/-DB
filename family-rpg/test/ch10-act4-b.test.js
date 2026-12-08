@@ -130,7 +130,7 @@ test('門の 番人: 4つ（Lv115〜117）・1体 → 2体 → 色が 変わる 
     const list = monsterDrops(sp);
     const common = list.find((d) => d.kind === 'common');
     const rare = list.find((d) => d.kind === 'rare');
-    assert.ok(common && rare && common.n <= 32 && rare.n >= 32 && rare.n <= 128, sp);
+    assert.ok(common && rare && common.n <= 32 && rareBaseN(rare) >= 32 && rareBaseN(rare) <= 128, sp);
     assert.ok(['armor', 'shield', 'head', 'weapon', 'acc'].includes(ITEMS[rare.item].type), `${sp}: レアは 装備`);
     assert.equal(m.c10d.veilK, 0.2, 'まくが ある 間は 2わり');
     assert.equal(m.c10d.open, 3, 'われて 3回の 番');
@@ -742,3 +742,8 @@ test('文字: 子ども向けの 漢字・文の 中に 空白なし（kanji-che
     assert.deepEqual(checkFile(g).filter((p) => p.kind !== 'kana'), [], f);
   }
 });
+
+// 第117回: ふつうの 敵の めずらしい 物は 出る 数が 半分（loot.js RARE_DROP_DIV）。ここでは 前の 数（baseRate）で しらべる
+function rareBaseN(d) {
+  return Math.round(1 / (d.baseRate ?? d.rate));
+}

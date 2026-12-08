@@ -24,6 +24,8 @@ import { repairChar } from './save.js';
 // 第114回 A2班: 弱点の しるしの きろく（両方の しるしを 合わせる）
 import { mergeWk } from '../skill-identity.js';
 import { mergeTreasureMaps } from '../data/treasure.js';
+// 第117回 T班: 魔物の 卵（data/eggs.js）
+import { mergeEggs } from '../data/eggs.js';
 import { mergeSecret } from '../data/secret.js';
 import { mergeAlchemy } from './alchemy.js';
 import { mergeArena } from '../data/arena.js';
@@ -178,6 +180,8 @@ function mergeBody(b, a, t, tLater) {
       // 乗り物（第37回）: どちらかで 買えば 持っている
       case 'vehicles': out.vehicles = mergeSet(vb, va, vt); break;
       case 'treasureMaps': out.treasureMaps = mergeTreasureMaps(vb, va, vt); break;
+      // 第117回: 魔物の 卵（あたためて いる 卵・あずかり所。かえった 卵は 消す・歩数は 多い ほう）
+      case 'eggs': case 'eggBox': out[k] = mergeEggs(vb, va, vt); break;
       // ひみつのダンジョンの 記録（深い ほう。もらった ごほうびは 両方）
       case 'sd': out.sd = mergeSecret(vb, va, vt); break;
       // れん金がま（レシピは 両方・回数は 多い ほう。world/alchemy.js）

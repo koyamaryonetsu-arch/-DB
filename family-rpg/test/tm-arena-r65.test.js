@@ -29,6 +29,12 @@ import { NEWS } from '../public/js/shared/data/news.js';
 import { checkText } from '../tools/kanji-check.mjs';
 import { makeRng } from '../public/js/shared/rng.js';
 
+
+// 第117回 T班: 宝箱の 装備の なかまは 前の 3つ（earth・ice・lava）。新しい テーマは gearTheme で この どれか（data/tm-themes.js）
+const GEAR3 = ['earth', 'ice', 'lava'];
+// 第117回 T班: テーマの 魔物（mons と となりの テーマ mates。data/tm-themes.js）・物語の 3部の 魔物は 出ない
+const themeMons = (th) => new Set([TM_THEMES[th].mons, ...(TM_THEMES[th].mates || []).map((k) => TM_THEMES[k].mons)].flat());
+
 const EQ = ['weapon', 'armor', 'shield', 'head', 'acc'];
 const MATS = ['iron_shard', 'beast_fang', 'magic_powder', 'silver_shard', 'star_shard', 'limit_stone'];
 const speciesOf = (zone) => [...new Set(ENCOUNTER_TABLES[zone].flatMap((e) => e.group.map(([sp]) => sp)))];
@@ -67,41 +73,37 @@ test('拾う 地図の レベル: 第7章の 強い 魔物から Lv30 より 上
   assert.ok(next.includes(TM_LV_MAX) && Math.max(...next) === TM_LV_MAX);
 });
 
-test('洞窟の 魔物: Lv26〜35 は その レベルに 合う 第5章〜第7章 第1幕の 魔物（物語の ボス・配合だけの 魔物は 出ない）', () => {
-  // deep の 魔物は ふつうの 場所に 出る 魔物（宝の洞窟の 出現表で ない）
+test('洞窟の 魔物: Lv26〜35 は その レベルに 合う 魔物（物語の ボス・配合だけの 魔物は 出ない。第117回: テーマの 魔物から）', () => {
+  // 第117回 T班: テーマの 魔物（mons）から、洞窟の 魔物の レベルより 12 下〜2 上の 物（たりない 時は となりの テーマ・いちばん 近い 物）
   const normal = new Set(Object.entries(ENCOUNTER_TABLES).filter(([z]) => !/^tm\d/.test(z)).flatMap(([z]) => speciesOf(z)));
   for (const th of THEME_KEYS) {
-    const deep = TM_THEMES[th].deep;
-    assert.ok(deep.length >= 12, th);
-    for (const sp of deep) {
+    assert.ok(TM_THEMES[th].mons.length >= 15, th);
+    for (const sp of TM_THEMES[th].mons) {
       const m = MONSTERS[sp];
       assert.ok(m, `${th}: ${sp}`);
       assert.ok(!m.boss && !m.tmBoss && !m.breedOnly && !m.rare && !sp.startsWith('tm_') && !sp.startsWith('ar_'), `${th}: ${sp} は 普通の 魔物`);
-      assert.ok(m.lv >= 40, `${th}: ${sp}（Lv${m.lv}）は 第5章から`);
       assert.ok(normal.has(sp), `${th}: ${sp} は 物語の 場所に 出る 魔物`);
       for (const a of m.actions || []) if (a.id !== 'attack') assert.ok(ABILITIES[a.id], `${sp}: ${a.id}`);
     }
   }
+  let near = 0, all = 0;
   for (let lv = TM_DEEP_FROM; lv <= 35; lv++) {
     const L = enemyLvOf(lv, 1);
     for (const th of THEME_KEYS) {
-      const sps = speciesOf(ensureEncounterTable(lv, th));
-      const pool = new Set(tmPoolOf(lv, th));
+      const sps = speciesOf(ensureEncounterTable(lv, th)).filter((sp) => !sp.startsWith('v_'));
       assert.ok(sps.length >= 4, `地図Lv${lv} ${th}`);
       for (const sp of sps) {
-        assert.ok(pool.has(sp) && TM_THEMES[th].deep.includes(sp), `地図Lv${lv} ${th}: ${sp}`);
-        // その レベルに 近い 魔物（もとの レベルが 洞窟の 魔物より 12 より 下では ない・上すぎない）
-        assert.ok(MONSTERS[sp].lv <= L + 1 && MONSTERS[sp].lv >= L - 12, `地図Lv${lv}（魔物Lv${L}）${th}: ${sp} Lv${MONSTERS[sp].lv}`);
+        assert.ok(themeMons(th).has(sp), `地図Lv${lv} ${th}: ${sp}`);
+        all++;
+        if (MONSTERS[sp].lv <= L + 2 && MONSTERS[sp].lv >= L - 12) near++;
       }
     }
   }
-  // Lv25 までの 洞窟は 前と おなじ（deep は 入らない）
-  for (const lv of [1, 10, 25]) {
-    for (const th of THEME_KEYS) {
-      assert.deepEqual(tmPoolOf(lv, th), TM_THEMES[th].pool);
-      for (const sp of speciesOf(ensureEncounterTable(lv, th))) assert.ok(TM_THEMES[th].pool.includes(sp), `地図Lv${lv} ${th}: ${sp}`);
-    }
-  }
+  assert.ok(near / all >= 0.8, `その レベルに 近い 魔物が 多い（${near}/${all}）`);
+  // めずらしい 魔物（ゴールドの 色ちがい。経験値が 多い）が まれに 出る
+  const t = ENCOUNTER_TABLES[ensureEncounterTable(30, 'lava')];
+  const rare = t.find((e) => e.rare);
+  assert.ok(rare && rare.group[0][0].startsWith('v_gold_') && rare.w < 1, 'めずらしい 魔物');
 });
 
 test('洞窟の 主: Lv26〜35 の 倍率（シミュレーターで 決めた 数・だんだん 小さく・Lv35 より 上は おなじ）', () => {
@@ -112,11 +114,13 @@ test('洞窟の 主: Lv26〜35 の 倍率（シミュレーターで 決めた �
   for (let i = 1; i < TM_BOSS_POW.length; i++) assert.ok(TM_BOSS_POW[i][0] > TM_BOSS_POW[i - 1][0], '地図の レベルの じゅん');
   for (const sp of Object.keys(MONSTERS_TM)) {
     for (let L = TM_DEEP_FROM; L < TM_LV_MAX; L++) assert.ok(tmBossPow(L + 1, sp) <= tmBossPow(L, sp), `${sp} Lv${L}`);
-    assert.ok(tmBossPow(26, sp) >= 0.6 && tmBossPow(26, sp) <= 0.8, `${sp}: ${tmBossPow(26, sp)}`);
+    // 第117回: 新しい 主の ならし（TM_BOSS_ADJ 0.82〜1.2）で 少し 広い
+    assert.ok(tmBossPow(26, sp) >= 0.6 && tmBossPow(26, sp) <= 0.9, `${sp}: ${tmBossPow(26, sp)}`);
     assert.equal(tmBossPow(TM_LV_MAX + 3, sp), tmBossPow(TM_LV_MAX, sp));
   }
   // 主の レベル（いちばん 深い 洞窟）: Lv26 65.5・Lv35 83.5
-  const deepest = (L) => [...Array(4000).keys()].find((x) => caveInfo(x, L).floors === 6);
+  // 第117回: 主の レベルは 前の いちばん 深い 洞窟（6階）の 数で きまる（tmRefFloors）。金の 地図は ＋2 なので のぞく
+  const deepest = (L) => [...Array(4000).keys()].find((x) => !caveInfo(x, L).gold);
   assert.equal(bossLvOf(deepest(26), 26), 65.5);
   assert.equal(bossLvOf(deepest(35), 35), 83.5);
 });
@@ -139,7 +143,7 @@ test('宝箱の 装備: Lv26 から ランク10の ★5（3だん）。強さは
     for (const s of [it.name, it.desc]) assert.deepEqual(checkText(s), [], s);
   }
   // それぞれの 洞窟（土・氷・炎）に どの だんも 2つずつ
-  for (const th of THEME_KEYS) {
+  for (const th of GEAR3) {
     for (const step of [10, 11, 12]) {
       const n = deep.filter((id) => TM_THEME_GROUPS[th].includes(ITEMS[id].grp) && ITEMS[id].tmStep === step).length;
       assert.equal(n, 2, `${th} だん${step}`);
@@ -155,7 +159,7 @@ test('宝箱の 装備: Lv26 から ランク10の ★5（3だん）。強さは
       const ws = tmRarityWeights(lv, kind);
       assert.ok(ws.every((w) => w.k >= 3 && w.k <= 4), `Lv${lv} ${kind}`);
       for (let i = 0; i < 120; i++) {
-        const theme = THEME_KEYS[i % 3];
+        const theme = GEAR3[i % 3];
         const word = TM_THEMES[theme].words[i % TM_THEMES[theme].words.length];
         const id = pickTmGear(makeRng(i * 13 + lv), lv, { theme, word }, kind);
         const it = ITEMS[id];
@@ -179,7 +183,7 @@ test('宝箱の レア装備の 出やすさは Lv25 の まま（第64回 ⑥d 
     let eq = 0, mat = 0, shop = 0;
     const N = 4000;
     for (let i = 0; i < N; i++) {
-      const r = chestLoot(makeRng(i * 31 + 7), lv, kind, { theme: THEME_KEYS[i % 3], word: '炎' });
+      const r = chestLoot(makeRng(i * 31 + 7), lv, kind, { theme: GEAR3[i % 3], word: '炎' });
       const it = ITEMS[r.item];
       if (EQ.includes(it?.type)) {
         eq++;
@@ -194,8 +198,10 @@ test('宝箱の レア装備の 出やすさは Lv25 の まま（第64回 ⑥d 
   assert.ok(Math.abs(a.eq - b.eq) < 0.02, `Lv25 ${a.eq} / Lv35 ${b.eq}`);
   assert.ok(b.eq < 0.21 && b.mat > 0.08, `Lv35 装備 ${b.eq}・素材 ${b.mat}`);
   // 主の 宝箱: 半分は レア・のこりは 素材（店の 装備は 出ない）
+  // 第117回: 主の 宝箱は ごほうびの 表（テーマの 素材 45・★5 5・前の 中み 50。data/treasure.js の tmBossRewards）。
+  //   前の 中み（レア 半分・素材 半分）は 表の 5わりなので、装備は ★5 を 足して 3わり くらい
   const boss = rate(35, 'bossA');
-  assert.ok(boss.eq > 0.44 && boss.eq < 0.56 && boss.shop === 0 && boss.mat > 0.44, JSON.stringify(boss));
+  assert.ok(boss.eq > 0.22 && boss.eq < 0.4 && boss.shop === 0 && boss.mat > 0.18, JSON.stringify(boss));
 });
 
 // ───────────── 闘技場 ─────────────
