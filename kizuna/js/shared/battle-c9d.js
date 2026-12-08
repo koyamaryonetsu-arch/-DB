@@ -16,15 +16,15 @@
 //   いっしょに ドーン: 2体が そろって いる 時、2体で doon.every 回 動く ごとに 前ぶれ（m9m_doonup）→ doon.wait 回 あとの その 体の 番に 全体へ（m9m_doon）
 // ・自動の 仲間（酒場の 人）は 3回に 1回、HPの 多い 方を ねらう（AUTO_EVERY。数は みんなで 1つ）。家族の キャラの「オート」と 魔物の 仲間は ねらい分けない
 // ・人数で 合わせる（few・solo・monK）は 第2幕・第3幕と おなじ 数え方（魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=b640d92fe16f';
-import { ABILITIES } from './data/abilities.js?v=b640d92fe16f';
-import { SONG } from './data/abilities-c9d.js?v=b640d92fe16f';
-import { C9D_MU, C9D_MUMU } from './data/monsters-c9d.js?v=b640d92fe16f';
-import { C9D } from './maps/c9d-flags.js?v=b640d92fe16f';
-import { canUse } from './ai.js?v=b640d92fe16f';
+import { MONSTERS } from './data/monsters.js?v=9a7e4bec71f9';
+import { ABILITIES } from './data/abilities.js?v=9a7e4bec71f9';
+import { SONG } from './data/abilities-c9d.js?v=9a7e4bec71f9';
+import { C9D_MU, C9D_MUMU } from './data/monsters-c9d.js?v=9a7e4bec71f9';
+import { C9D } from './maps/c9d-flags.js?v=9a7e4bec71f9';
+import { canUse } from './ai.js?v=9a7e4bec71f9';
 // 第101回 R1班: 人数で 合わせる 数の えらび方（solo → bare → few）は 第1章 みんなで 同じ
-import { pickPeople } from './battle-c9a.js?v=b640d92fe16f';
-import { someoneChooses } from './battle-c10a.js?v=b640d92fe16f';
+import { pickPeople } from './battle-c9a.js?v=9a7e4bec71f9';
+import { someoneChooses } from './battle-c10a.js?v=9a7e4bec71f9';
 
 export { SONG };
 export const SPLIT = 'm9m_split';

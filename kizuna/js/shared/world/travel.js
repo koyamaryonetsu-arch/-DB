@@ -13,19 +13,19 @@
 // ・パーティーの リーダーが よぶと、なかまに「いっしょに 乗る？」と きく（askRiders）。乗る なかまは リーダーの そばへ、
 //   「ついていく」に なって いっしょに とび、いっしょに おりる・となりの 地方へ いく。乗らない なかまは 地上に のこる
 // ・サーバーは とんでいない 人が 歩けない ところへ 入るのを みとめない（world.js の onMove）
-import { MAPS, isBlocked, onWater, condOk } from '../maps/index.js?v=b640d92fe16f';
-import { PLACES } from '../maps/overworld.js?v=b640d92fe16f';
-import { SEA_PLACES } from '../maps/ch2.js?v=b640d92fe16f';
-import { ABILITIES } from '../data/abilities.js?v=b640d92fe16f';
-import { ITEMS } from '../data/items.js?v=b640d92fe16f';
-import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js?v=b640d92fe16f';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountOf, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js?v=b640d92fe16f';
-import { runScript } from './scripts.js?v=b640d92fe16f';
-import { partyOf } from './party.js?v=b640d92fe16f';
-import { warpDest } from './services.js?v=b640d92fe16f';
-import { advanceClock, clockOwner } from './clock.js?v=b640d92fe16f';
-import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js?v=b640d92fe16f';
-import { ruraPlaceIds, ruraCastOk } from '../data/rura-places.js?v=b640d92fe16f';
+import { MAPS, isBlocked, onWater, condOk } from '../maps/index.js?v=9a7e4bec71f9';
+import { PLACES } from '../maps/overworld.js?v=9a7e4bec71f9';
+import { SEA_PLACES } from '../maps/ch2.js?v=9a7e4bec71f9';
+import { ABILITIES } from '../data/abilities.js?v=9a7e4bec71f9';
+import { ITEMS } from '../data/items.js?v=9a7e4bec71f9';
+import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js?v=9a7e4bec71f9';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountOf, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js?v=9a7e4bec71f9';
+import { runScript } from './scripts.js?v=9a7e4bec71f9';
+import { partyOf } from './party.js?v=9a7e4bec71f9';
+import { warpDest } from './services.js?v=9a7e4bec71f9';
+import { advanceClock, clockOwner } from './clock.js?v=9a7e4bec71f9';
+import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js?v=9a7e4bec71f9';
+import { ruraPlaceIds, ruraCastOk } from '../data/rura-places.js?v=9a7e4bec71f9';
 
 const FOLLOW_RANGE = 12;
 

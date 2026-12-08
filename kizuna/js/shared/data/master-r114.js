@@ -9,7 +9,7 @@
 //   ここに ある 数は 技の 表（abilities-*.js）に かさねる（abilities.js の さいご）。もとの 数は 表に のこす。setMasterR114(false) で もどせる
 export const MASTER_K = 1.2;
 // 第117回 S班: 伝説・幻・きずなの 技（data/skills-r117.js）も 同じ しくみで かさねる（setSkillsR117 で 別に もどせる）
-import { SKILLS_R117 } from './skills-r117.js?v=b640d92fe16f';
+import { SKILLS_R117 } from './skills-r117.js?v=9a7e4bec71f9';
 
 // 説明の「何で 強く なるか」
 export const TYPE_WORDS = {

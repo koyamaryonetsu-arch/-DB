@@ -1,19 +1,19 @@
 // ストーリーの すすみぐあい（フラグ）から「今の目標」を きめる
 // 古い 版の セーブで 目標の 文が 今と ちがう ときに、正しい 文に なおす ため（world.js の normalizeChar）
-import { CH1_CLEAR_OBJECTIVE } from './story.js?v=b640d92fe16f';
-import { SKY_FLAG, SKY_HINT_OBJECTIVE, SKY_OBJECTIVE } from './sky.js?v=b640d92fe16f';
-import { OBJECTIVE_TARGETS } from './quest-targets.js?v=b640d92fe16f';
-import { OBJECTIVE_TALK } from './party-talk.js?v=b640d92fe16f';
-import { C3_LEAD_OBJECTIVE } from './sky.js?v=b640d92fe16f';
-import { CH3_PROGRESS } from './story-ch3.js?v=b640d92fe16f';
-import { CH4_PROGRESS } from './story-ch4.js?v=b640d92fe16f';
-import { CH5_PROGRESS } from './story-ch5.js?v=b640d92fe16f';
-import { CH6_PROGRESS, ch6StaleObjective } from './story-ch6.js?v=b640d92fe16f';
-import { CH7_PROGRESS } from './story-c7.js?v=b640d92fe16f';
-import { CH8_PROGRESS } from './story-c8.js?v=b640d92fe16f';
-import { CH9_PROGRESS } from './story-c9.js?v=b640d92fe16f';
-import { CH10_PROGRESS } from './story-c10.js?v=b640d92fe16f';
-import { CH11_PROGRESS } from './story-c11.js?v=b640d92fe16f';
+import { CH1_CLEAR_OBJECTIVE } from './story.js?v=9a7e4bec71f9';
+import { SKY_FLAG, SKY_HINT_OBJECTIVE, SKY_OBJECTIVE } from './sky.js?v=9a7e4bec71f9';
+import { OBJECTIVE_TARGETS } from './quest-targets.js?v=9a7e4bec71f9';
+import { OBJECTIVE_TALK } from './party-talk.js?v=9a7e4bec71f9';
+import { C3_LEAD_OBJECTIVE } from './sky.js?v=9a7e4bec71f9';
+import { CH3_PROGRESS } from './story-ch3.js?v=9a7e4bec71f9';
+import { CH4_PROGRESS } from './story-ch4.js?v=9a7e4bec71f9';
+import { CH5_PROGRESS } from './story-ch5.js?v=9a7e4bec71f9';
+import { CH6_PROGRESS, ch6StaleObjective } from './story-ch6.js?v=9a7e4bec71f9';
+import { CH7_PROGRESS } from './story-c7.js?v=9a7e4bec71f9';
+import { CH8_PROGRESS } from './story-c8.js?v=9a7e4bec71f9';
+import { CH9_PROGRESS } from './story-c9.js?v=9a7e4bec71f9';
+import { CH10_PROGRESS } from './story-c10.js?v=9a7e4bec71f9';
+import { CH11_PROGRESS } from './story-c11.js?v=9a7e4bec71f9';
 
 // ストーリーの じゅんばん。うしろから 見て、さいしょに 当てはまった ものが 今の 目標
 const PROGRESS = [
