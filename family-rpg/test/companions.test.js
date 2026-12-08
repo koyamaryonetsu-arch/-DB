@@ -159,7 +159,11 @@ test('さくせん「めいれいさせろ」: なかまにも じぶんで コ�
   assert.equal(ctx.battle.get(gardId).name, 'ガルド');
   assert.equal(ctx.battle.get(gardId).auto, false);
   // ガルドの じゅんばんが くるまで まつ
-  for (let i = 0; i < 400 && !ctx.battle.get(gardId).ready && !ctx.battle.over; i++) await tickN(world, 1);
+  // 第118回 R2（M5）: ウェイトは はじめから ON。先に ユイの 番が 来たら ぼうぎょ を えらぶ（選ぶ まどが 開いた ままだと みんな 止まる）
+  for (let i = 0; i < 400 && !ctx.battle.get(gardId).ready && !ctx.battle.over; i++) {
+    if (ctx.battle.get(start.mine[0]).ready) bot.send({ t: 'battle', actor: start.mine[0], cmd: { type: 'defend' } });
+    await tickN(world, 1);
+  }
   assert.ok(ctx.battle.get(gardId).ready, 'ガルドの コマンドを まっている');
   const enemy = ctx.battle.enemies[0];
   bot.send({ t: 'battle', actor: gardId, cmd: { type: 'attack', target: enemy.id } });

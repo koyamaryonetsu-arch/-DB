@@ -58,6 +58,8 @@ test('はなれている なかまは たたかいに ひきこまれず、か�
   assert.equal(js.snap.combatants.filter((c) => c.side === 'ally').length, 2);
   await tickN(world, 2);
   assert.ok(papa.msgs.some((m) => m.t === 'battleEv' && m.evs.some((e) => (e.joined || []).some((j) => j.name === 'ユイ'))), 'パパの がめんにも ユイが くわわる');
+  // 第118回 R2（M5）: ウェイトは はじめから ON。ユイも オートに する（選ぶ まどが 開いた ままだと みんな 止まる）
+  kid.flushQueue();
   await papa.settle(6000);
   await kid.settle(200);
   assert.ok(!papa.inBattle && !kid.inBattle);

@@ -61,7 +61,7 @@ import { FIXED_ENCOUNTERS } from './data/encounters.js';
 //   docs/plan-r111-tactics.md
 //   mode … 'aggressive' いちばん 大きな ダメージ（MPは 見ない）／'balanced' よく きく 技 ＋ 回復／
 //          'heal' HP 9わり いかの 仲間が いたら 回復を 先に（第106回 8わり → 9わり）（ほかは balanced と 同じ）／'savemp' とって おく MP を 切らさない／
-//          'legacy' 前の えらび方（mpWeight で MP を 重く 見る。じゅもんせつやく・敵の がわの うつし身）
+//          'legacy' 前の えらび方（mpWeight で MP を 重く 見る。敵の がわの うつし身。第118回で じゅもんせつやく は なくした）
 //   healAt … HP の わりあいが これ いか の 仲間を 回復する
 //   costK … ふつうの 戦いで ダメージ ÷ MP を 見る 強さ（MP は 最大MP との わりあい）
 //   hardMp … ボスなど 長い 戦い（fightWeight の hard）では MP を 前と 同じ 重さ（mpWeight）で 見る（長い 戦いで MP を 切らさない。
@@ -78,7 +78,7 @@ export const TACTICS = {
   variety: { name: 'いろいろやろうぜ', desc: '強くする技・弱くする技・ねむらせる技などもまぜて戦う。HP5わり以下で回復', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, support: 'many', buffs: true, debuffs: true },
   // 第96回 T班: 新しい 作戦（MP を 切らさない）
   savemp: { name: 'MPせつやく', desc: '十分に効く技の中で、MPが少ない技を使う。回復の分のMPは残す。ほかはバッチリと同じ', mode: 'savemp', healAt: 0.5, mpWeight: 0.04, support: 'few' },
-  nomp: { name: 'じゅもんせつやく', desc: 'MPをほとんど使わない。強くする技などは使わない', mode: 'legacy', healAt: 0.4, mpWeight: 0.5, support: 'none' },
+  // 第118回 R2（K1。家族の 答え）: じゅもんせつやく（nomp）は なくした。作戦は 6つ。前の セーブの nomp は MPせつやく（TACTIC_ALIAS）
   // なかま だけ: じぶんで コマンドを えらぶ（オートの ときは バッチリがんばれ）
   manual: { name: 'めいれいさせろ', desc: '自分でコマンドを選ぶ（仲間だけ。オートの時はバッチリがんばれ）', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, support: 'few', manual: true },
 };
@@ -108,11 +108,31 @@ export function tacticsItemHtml(x) {
 }
 // 知らない キー（古い セーブ・新しい サーバーで 足した キー）は バッチリがんばれ
 export const isTactic = (k) => typeof k === 'string' && Object.hasOwn(TACTICS, k);
+// 第118回 R2（K1）: なくした 作戦の 読みかえ（じゅもんせつやく → MPせつやく）。docs/plan-r118-trim.md
+export const TACTIC_ALIAS = Object.freeze({ nomp: 'savemp' });
+// 作戦の キーを 今の 形に（なくした 作戦は 読みかえ。ほかの キーは その まま）
+export const normTactic = (k) => (typeof k === 'string' && Object.hasOwn(TACTIC_ALIAS, k) ? TACTIC_ALIAS[k] : k);
+// 自分・仲間（馬車・あずかり所も）の 作戦を 読みかえる（ロードの とき。world.js の normalizeChar）。かえた 数を かえす
+export function migrateTacticsAll(c) {
+  let n = 0;
+  const fix = (x) => {
+    if (!x || typeof x !== 'object') return;
+    const t = normTactic(x.tactics);
+    if (t !== x.tactics) {
+      x.tactics = t;
+      n++;
+    }
+  };
+  fix(c);
+  for (const e of [...(Array.isArray(c?.companions) ? c.companions : []), ...(Array.isArray(c?.storage) ? c.storage : [])]) fix(e?.char);
+  return n;
+}
 // 第111回 A班: ボスでも ふつうの 敵でも 同じ 作戦（第96回 T班 第2便の「しくみの ある ボスで みんな オート なら どの 作戦でも 前の
 //   バッチリがんばれ」は やめた。家族の 声「ふつうの 敵と ボスで ふるまいが ちがいすぎる」）。b は 前の 呼び方の ため のこす
 export function tacticsOf(c, b = null) {
   if (c?.mirrorOf || c?.mimic) return (typeof c.tactics === 'string' && Object.hasOwn(LEGACY_TACTICS, c.tactics)) ? LEGACY_TACTICS[c.tactics] : LEGACY_TACTICS.balanced;
-  return isTactic(c?.tactics) ? TACTICS[c.tactics] : TACTICS.balanced;
+  const k = normTactic(c?.tactics);
+  return isTactic(k) ? TACTICS[k] : TACTICS.balanced;
 }
 // 第96回 T班 第2便: しくみの ある ボスの 戦いか（「しくみを 知らないと 勝てない」ように 強さを 合わせた ボス）
 //   第111回 A班: 作戦は かえなく なった（tacticsOf）。見分けだけ のこす（テスト・これからの しくみ）

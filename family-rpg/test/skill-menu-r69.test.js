@@ -171,10 +171,11 @@ test('使う技を選ぶ（第71回で 2つに）: 前の「使わない」は �
   ctx.battle.checkEnd();
   for (let i = 0; i < 300 && world.battles.size; i++) await tickN(world, 1);
   await bot.settle();
+  // 第118回 R2（M4）: 「使わない 技」は 1つ。全部使う で 命令の 一覧にも みんな 出る
   bot.send({ t: 'menu', action: 'autoSkill', key: 'self', op: 'all' });
   assert.equal(lastMenu(bot).ok, true);
   assert.equal(c.autoOff, undefined, '全部使う');
-  assert.deepEqual(c.cmdOff, ['mera'], 'autoOff を かえる 前に cmdOff に うつした（命令の 一覧からは 消えた まま）');
+  assert.deepEqual(c.cmdOff, [], '命令の 一覧も いっしょ');
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', op: 'all' });
   assert.deepEqual(c.cmdOff, [], '全部出す');
   const ctx2 = startFieldBattle(world, bot.s, { id: 'r69c', sp: 'pururin', group: ['pururin'], zone: 'outskirts', table: 'outskirts', busy: false });
@@ -185,9 +186,10 @@ test('使う技を選ぶ（第71回で 2つに）: 前の「使わない」は �
   assert.match(b, /const off = new Set\(a\.cmdOff \|\| \[\]\);/);
   assert.match(b, /filter\(\(id\) => !off\.has\(id\) && battleAbilityOk/);
   assert.doesNotMatch(src('js/shared/fieldskills.js'), /autoOff|cmdOff/);
+  // 第118回 R2（M4）: 作戦の 画面は 1まい（使う技を選ぶ）
   const m = src('js/client/ui/menu.js');
-  assert.match(m, /label: 'オートで使う技を選ぶ', value: 'skills'/);
-  assert.match(m, /label: '命令で出す技を選ぶ', value: 'cmd'/);
+  assert.match(m, /label: '使う技を選ぶ', value: 'skills'/);
+  assert.doesNotMatch(m, /label: '命令で出す技を選ぶ'/);
   await tickN(world, 1);
 });
 

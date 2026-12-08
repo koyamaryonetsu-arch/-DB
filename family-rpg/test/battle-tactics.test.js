@@ -43,6 +43,8 @@ test('戦いの さくせん: 自分の 仲間は その場で かえられて�
   bot.s.map = 'overworld';
   bot.s.x = FIELD.x;
   bot.s.y = FIELD.y;
+  // 第118回 R2（M5）: ウェイトは はじめから ON。ここは 自分が えらぶ 間も 時間が 進む 形で ためす（設定で OFF に した 人）
+  c.battleSettings = { ...c.battleSettings, wait: false, waitSet: true };
   const ctx = fieldBattle(world, bot);
   bot.queue = []; // オートに しない
   const b = ctx.battle;
@@ -86,10 +88,13 @@ test('戦いの さくせん: 自分の 仲間は その場で かえられて�
   // 自分: オートの ときの さくせん（めいれいさせろ は ない）
   bot.send({ t: 'battle', actor: me.id, tactics: 'manual' });
   assert.equal(lastRes(bot).ok, false);
+  // 第118回 R2（K1）: じゅもんせつやく（nomp）は なくした（MPせつやく に する）
   bot.send({ t: 'battle', actor: me.id, tactics: 'nomp' });
+  assert.equal(lastRes(bot).ok, false, 'なくした 作戦は だめ');
+  bot.send({ t: 'battle', actor: me.id, tactics: 'savemp' });
   assert.equal(lastRes(bot).ok, true);
-  assert.equal(me.tactics, 'nomp');
-  assert.equal(c.tactics, 'nomp');
+  assert.equal(me.tactics, 'savemp');
+  assert.equal(c.tactics, 'savemp');
   // へんな さくせん・敵は だめ
   bot.send({ t: 'battle', actor: gard.id, tactics: 'yolo' });
   assert.equal(lastRes(bot).ok, false);

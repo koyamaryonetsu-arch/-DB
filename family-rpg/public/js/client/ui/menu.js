@@ -22,12 +22,12 @@ import { abilityFor, dualForView } from '../../shared/ability-label.js';
 import { jobLabel } from '../../shared/job-label.js';
 // 第110回 P班: 職業レベルの ボーナスの 見せ方
 import { nowBonusBox } from './job-bonus-view.js';
-import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, turnSeconds } from '../../shared/battle.js';
+import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, turnSeconds, waitOn } from '../../shared/battle.js';
 import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref } from '../prefs.js';
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js';
 import { computeStats, learnedAbilities, mpCost, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js';
 import { HIRAMEKI } from '../../shared/data/hirameki.js';
-import { DUAL_TECHS, DUAL_ORDER, dualKnown, dualRelated, dualNeedText, dualNeedLabel } from '../../shared/data/dual.js';
+import { DUAL_TECHS, DUAL_ORDER, dualKnown, dualRelated, dualMateNames, dualMateText } from '../../shared/data/dual.js';
 import { addDualCss } from '../render/dualfx.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
 // 第53回 D: 色ちがいの 仲間の 絵
@@ -45,7 +45,8 @@ import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js';
 import { T, TILE_INFO } from '../../shared/tiles.js';
 import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js';
 // 第71回: 命令の 一覧に 出さない 技（cmdOff）と オートで 使わない 技（autoOff）を 分けた
-import { cmdOffList } from '../../shared/cmd-off.js';
+// 第118回 R2（M4）: 1つの「使わない 技」に まとめた（オートでも 自分で 選ぶ 時も 出ない。shared/cmd-off.js の offList）
+import { cmdOffList, offList } from '../../shared/cmd-off.js';
 import { FAV_MAX, FAV_FULL_TEXT, favApply, favFull } from '../../shared/favorites.js';
 import '../battle-buffs.js';
 import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges, statChangesHtml, gearOwnStats, gearRowHtml, gearDetailHtml } from './info.js';
@@ -419,6 +420,20 @@ export class FieldMenu {
       } catch { /* 形の ちがう データは とばす */ }
     }
     return { jobs: partyJobSet(chars), skills };
+  }
+
+  // 第118回 R2（M6）: 合体技を いっしょに 出せる 人を さがす ための 今の パーティー（人・仲間・ゲスト）。
+  //   me … 見ている キャラ（c）／mates … ほかの 人（{ id, name, job, mon }。shared/data/dual.js の dualMateNames）
+  dualTeam(c) {
+    const g = this.game;
+    const p = g.party;
+    const all = [{ id: `c:${g.me.id}`, name: g.me.name, job: g.me.job, mon: !!g.me.species }];
+    for (const m of p?.members || []) if (m.charId !== g.me.id) all.push({ id: `c:${m.charId}`, name: m.name, job: m.job });
+    for (const x of p?.supports || []) all.push({ id: `s:${x.owner}:${x.key}`, name: x.name, job: x.job, mon: !!x.species });
+    for (const x of p?.guests || []) all.push({ id: `g:${x.id}`, name: x.name, job: x.job });
+    const myId = c === g.me || !c?.key ? `c:${g.me.id}` : `s:${g.me.id}:${c.key}`;
+    const me = all.find((x) => x.id === myId) || { id: myId, name: c?.name, job: c?.job, mon: !!c?.species };
+    return { me, mates: all.filter((x) => x.id !== myId) };
   }
 
   // key の キャラ（じぶん か なかま）を メニューで つかえる かたちに
@@ -1110,7 +1125,7 @@ export class FieldMenu {
         const tt = targetTag(a);
         const hid = this.cmdHidden(c, x.id);
         return {
-          html: `${esc(a.name)}${tt ? `<span class="tag tgt t-${a.target}">${tt}</span>` : ''}${x.ok ? '' : `<span class="tag muted">${why[x.why]}</span>`}${hid ? '<span class="tag cmdhide">かくす</span>' : ''}<span class="sk-desc">${esc(skillBrief(a))}</span>`,
+          html: `${esc(a.name)}${tt ? `<span class="tag tgt t-${a.target}">${tt}</span>` : ''}${x.ok ? '' : `<span class="tag muted">${why[x.why]}</span>`}${hid ? '<span class="tag cmdhide">使わない</span>' : ''}<span class="sk-desc">${esc(skillBrief(a))}</span>`,
           right: `MP${x.cost}`,
           rightCls: x.ok ? '' : 'dis',
           value: x.id,
@@ -1225,7 +1240,7 @@ export class FieldMenu {
           if (!x) return;
           const hid = this.cmdHidden(c, id);
           info.append(
-            el('div', { class: 'fi-h' }, x.head, hid ? el('span', { class: 'fi-t', text: '命令の一覧に出さない' }) : null),
+            el('div', { class: 'fi-h' }, x.head, hid ? el('span', { class: 'fi-t', text: '使わない技' }) : null),
             x.pow ? el('div', { class: 'fi-p', text: x.pow }) : null,
             el('div', { class: 'fi-d', text: [x.desc, x.warn].filter(Boolean).join('') }),
           );
@@ -1296,7 +1311,7 @@ export class FieldMenu {
         box.append(el('div', { class: grab ? 'small muted' : 'detail', text: grab
           ? `「${abilityFor(grab.ids[grab.pos], c).name}」をつかんでいる。${touch ? '▲▼◀▶で動かして「置く」。ほかの技をタップすると、そこと入れ替わる。' : '十字キーで動かして、決定でおく。Bでやめる（元にもどる）。'}`
           : simple ? '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と特技に分かれる）。選ぶと「お気に入りからはずす」を選べる。'
-            : '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と特技に分かれる）。選ぶと「動かす」「外す」「命令の一覧に出さない」を選べる。動かすと、つかんだ技を十字キーで動かせる。' }));
+            : '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と特技に分かれる）。選ぶと「動かす」「外す」「使わない」を選べる。動かすと、つかんだ技を十字キーで動かせる。' }));
       } else if (favs.length) {
         for (const sec of secs) box.append(el('div', { class: 'small', text: `${sec.label}：${sec.ids.map((id) => abilityFor(id, c).name).join('、')}` }));
         box.append(el('div', { class: 'detail', text: '戦いで呪文・特技を開くと、初めにこの順で出る。' }));
@@ -1314,6 +1329,8 @@ export class FieldMenu {
       shownDual.sort((x, y) => DUAL_TECHS[x].need.length - DUAL_TECHS[y].need.length);
       // 名前は 見ている キャラ（その 組で ない ときは パーティー）むけ（男の子の 美少女戦士は タキシード仮面ふう）
       const mates = [g.me, ...(g.party?.members || []), ...(g.party?.supports || [])];
+      // 第118回 R2（M6）: タグ（空×2 など）は 見せず、今の パーティーで いっしょに 出せる 人の 名前（dual.js の dualMateNames）
+      const team = this.dualTeam(c);
       rows(shownDual.map((id) => {
         const t = dualForView(id, c, mates);
         const n = t.need.length;
@@ -1321,7 +1338,7 @@ export class FieldMenu {
         const known = dualKnown(c, id) || dualKnown(g.me, id);
         return {
           id, cls: `dual-row n${n}${known ? '' : ' unknown'}`,
-          html: `<span class="nm dual-nm">${esc(t.name)}</span><span class="ln">${esc(`${n}人技・MP ${t.mp.join('＋')}・${dualNeedLabel(id)}：${dualNeedText(id, false, c)}`)}</span><span class="ln muted">${known ? esc(t.desc) : '効果は？？？（一度使うと分かる。まだ使っていない）'}</span>`,
+          html: `<span class="nm dual-nm">${esc(t.name)}</span><span class="ln">${esc(`${n}人技・MP ${t.mp.join('＋')}・${dualMateText(dualMateNames(id, team.me, team.mates))}`)}</span><span class="ln muted">${known ? esc(t.desc) : '効果は？？？（一度使うと分かる。まだ使っていない）'}</span>`,
         };
       }));
       if (!shownDual.length) box.append(el('div', { class: 'muted', text: '今のパーティーで出せそうな合体技は、まだない。' }));
@@ -1406,7 +1423,7 @@ export class FieldMenu {
       const locked = a.kind === 'combo' && !comboAllowed(c, id);
       const hid = this.cmdHideable(a) && this.cmdHidden(c, id);
       return {
-        html: `${favSet.has(id) ? '<span class="favmk">★</span>' : ''}${hid ? '<span class="tag cmdhide">かくす</span>' : ''}${ELEMENT_NAMES[elm] ? `<span class="elem e-${elm}">${ELEMENT_NAMES[elm]}</span>` : ''}${esc(a.name)}`,
+        html: `${favSet.has(id) ? '<span class="favmk">★</span>' : ''}${hid ? '<span class="tag cmdhide">使わない</span>' : ''}${ELEMENT_NAMES[elm] ? `<span class="elem e-${elm}">${ELEMENT_NAMES[elm]}</span>` : ''}${esc(a.name)}`,
         right: a.effect?.type === 'mahouken' ? '' : `${mpCost(c, id)}`,
         value: id,
         cls: `k-${abilityRole(a)} fav${hid ? ' cmd-off' : ''}${locked ? ' dis' : ''}`,
@@ -1427,7 +1444,7 @@ export class FieldMenu {
       const locked = a.kind === 'combo' && !comboAllowed(c, id);
       const hid = this.cmdHideable(a) && this.cmdHidden(c, id);
       info.append(
-        el('div', { class: 'fi-h' }, x.head, favSet.has(id) ? el('span', { class: 'fi-t gold', text: '★お気に入り' }) : null, hid ? el('span', { class: 'fi-t', text: '命令の一覧に出さない' }) : null),
+        el('div', { class: 'fi-h' }, x.head, favSet.has(id) ? el('span', { class: 'fi-t gold', text: '★お気に入り' }) : null, hid ? el('span', { class: 'fi-t', text: '使わない技' }) : null),
         x.pow ? el('div', { class: 'fi-p', text: x.pow }) : null,
         el('div', { class: 'fi-d', text: [x.desc, x.warn, locked ? '⚠掛け合わせ技（上級職で使える）' : ''].filter(Boolean).join('') }),
         ...(touch ? [el('div', { class: 'fi-l', text: '▶もう一度タップで「使う・お気に入り」' })] : []),
@@ -1461,7 +1478,7 @@ export class FieldMenu {
     showInfo(m.current);
     box.append(info, el('div', { class: 'small muted', text: simple
       ? '今の職業の技が先で、その中は強い技が上。選ぶと「使う」「お気に入り」を選べる。★…お気に入り'
-      : '選ぶと「使う」「お気に入り」「命令の一覧に出さない」を選べる。★…お気に入り　隠す…自分で命令する時、戦いの技の一覧に出さない技（オートで使うかは作戦で決める）' }));
+      : '選ぶと「使う」「お気に入り」「使わない」を選べる。★…お気に入り　使わない…戦いで使わない技（オートでも、自分で選ぶ時も出ない）' }));
     return box;
   }
 
@@ -1554,18 +1571,18 @@ export class FieldMenu {
     const same = learnedAbilities(c).filter((x) => x === id || abilityFor(x, c)?.name === nm);
     const cur = cmdOffList(c);
     this.setOffLocal(key, 'cmdOff', hide ? [...new Set([...cur, ...same])] : cur.filter((x) => !same.includes(x)));
-    this.game.net.send({ t: 'menu', action: 'cmdSkill', key, id, op: hide ? 'off' : 'on' });
+    this.game.net.send({ t: 'menu', action: 'autoSkill', key, id, op: hide ? 'off' : 'on' });
     return hide;
   }
 
   // 画面の キャラ（自分・仲間）の autoOff・cmdOff を すぐ かえる（サーバーの 返事を またない）
+  // 第118回 R2（M4）: 「使わない 技」は 1つ。2つの キーを いっしょに かえる（サーバーの setOffList と おなじ。field は 前の 呼び方の ため のこす）
   setOffLocal(key, field, list) {
     const g = this.game;
     const src = key === 'self' ? g.me : [...(g.party?.supports || []), ...(g.party?.wagon || [])].find((x) => x.key === key && x.owner === g.me.id);
     if (!src) return;
-    // autoOff を かえる 前に cmdOff を きめておく（まだ うつして いない 人の 命令の 一覧が かわらない ように。サーバーの fixCmdOff と おなじ）
-    if (field === 'autoOff' && !Array.isArray(src.cmdOff)) src.cmdOff = cmdOffList(src);
-    src[field] = list;
+    src.autoOff = list.slice();
+    src.cmdOff = list.slice();
   }
 
   // 第71回: 呪文・技の メニューで 技を えらんだ ときの 小さな まど（覚えた技・回復・回復以外・お気に入り）
@@ -1586,9 +1603,10 @@ export class FieldMenu {
     if (!simple) items.push(...pre);
     if (full) items.push({ label: `★ お気に入りに入れる（${FAV_MAX}個でいっぱい）`, value: 'add', disabled: true });
     else if (!c.species) items.push({ label: fav ? 'お気に入りからはずす' : '★ お気に入りに入れる', value: fav ? 'remove' : 'add' });
-    if (!simple && this.cmdHideable(a)) items.push({ label: hidden ? '命令の一覧に出す' : '命令の一覧に出さない', value: 'cmd' });
+    // 第118回 R2（M4）: 「使わない 技」は 1つ（オートでも 自分で 選ぶ 時も 出ない）
+    if (!simple && this.cmdHideable(a)) items.push({ label: hidden ? '戦いで使う' : '戦いで使わない', value: 'cmd' });
     items.push({ label: 'やめる', value: null });
-    const note = [full ? FAV_FULL_TEXT : '', hidden ? (simple ? '今は、戦いの命令の一覧に出していない（詳しい表示で変えられる）。' : '今は、戦いの命令の一覧に出していない。') : ''].filter(Boolean).join('\n');
+    const note = [full ? FAV_FULL_TEXT : '', hidden ? (simple ? '今は、戦いで使わない技にしている（詳しい表示で変えられる）。' : '今は、戦いで使わない技にしている（オートでも、自分で選ぶ時も出ない）。') : ''].filter(Boolean).join('\n');
     return this.pick(a.name, items, note ? { note: { text: note, cls: 'muted' } } : {});
   }
 
@@ -2246,13 +2264,9 @@ export class FieldMenu {
     const box = el('div');
     const bs = c.battleSettings || {};
     const tname = (t) => TACTICS[t]?.name || t;
-    // 第71回: オートで 使わない 技（autoOff）と 命令の 一覧に 出さない 技（cmdOff）の 数
-    const offN = (x) => (Array.isArray(x?.autoOff) ? x.autoOff.length : 0);
-    const cmdN = (x) => cmdOffList(x).length;
-    const offTag = (x) => {
-      const t = [offN(x) ? `オートで使わない ${offN(x)}` : '', cmdN(x) ? `命令に出さない ${cmdN(x)}` : ''].filter(Boolean);
-      return t.length ? `（${t.join('・')}）` : '';
-    };
+    // 第118回 R2（M4）: 使わない 技の 数（前の「オートで 使わない」と「命令に 出さない」を 1つに。shared/cmd-off.js の offList）
+    const offN = (x) => offList(x).length;
+    const offTag = (x) => (offN(x) ? `（使わない技 ${offN(x)}）` : '');
     const items = [{ label: `${c.name}（オートのとき）：${tname(c.tactics || 'balanced')}${offTag(c)}`, value: { key: 'self', name: c.name, tac: c.tactics || 'balanced' } }];
     // 自分の 仲間（パーティー・馬車）
     for (const s of this.myMates()) {
@@ -2261,7 +2275,7 @@ export class FieldMenu {
     items.push({ label: `戦いの初めからオート：${bs.auto ? 'ON' : 'OFF'}`, value: { toggle: 'auto' } });
     if (!active) {
       for (const it of items) box.append(el('div', { text: it.label }));
-      box.append(el('div', { class: 'detail', text: '仲間やオートのときの戦い方を決める。オートで使わない技・命令の一覧に出さない技も選べる（自分も仲間も）。\n仲間を「命令させろ」にすると、仲間のコマンドも自分で選べる。' }));
+      box.append(el('div', { class: 'detail', text: '仲間やオートのときの戦い方を決める。戦いで使わない技も選べる（自分も仲間も）。\n仲間を「命令させろ」にすると、仲間のコマンドも自分で選べる。' }));
       return box;
     }
     const m = this.mkSub({
@@ -2274,17 +2288,14 @@ export class FieldMenu {
           return;
         }
         this.sub.blur();
-        // 作戦を かえる か、技を えらぶ か（第71回: 2つに 分けた。主人公も 仲間も）
-        //   オートで使う技を選ぶ … オート（主人公の オート・仲間の 作戦）で 使う 技（autoOff）
-        //   命令で出す技を選ぶ … 自分で 命令する とき（主人公・「めいれいさせろ」の 仲間）の 技の 一覧に 出す 技（cmdOff）
+        // 作戦を かえる か、技を えらぶ か（主人公も 仲間も）
+        // 第118回 R2（M4）: 「オートで使う技」と「命令で出す技」の 2つの 画面を 1まいに（使う技を選ぶ。autoOff と cmdOff を いっしょに かえる）
         const what = await this.pick(v.name, [
           { label: '作戦を変える', value: 'tac' },
-          { label: 'オートで使う技を選ぶ', value: 'skills' },
-          { label: '命令で出す技を選ぶ', value: 'cmd' },
+          { label: '使う技を選ぶ', value: 'skills' },
           { label: 'やめる', value: null },
         ]);
         if (what === 'skills') return this.pushView(() => this.autoSkillsView(v.key));
-        if (what === 'cmd') return this.pushView(() => this.cmdSkillsView(v.key));
         if (what === 'tac') {
           // 第96回 T班: 作戦ごとの 1行の せつめいも 出す（tacticsItemHtml）
           const list = Object.entries(TACTICS).filter(([k]) => v.key !== 'self' || k !== 'manual').map(([k, x]) => ({ label: x.name, html: tacticsItemHtml(x), value: k, right: k === v.tac ? '今' : '' })); // 第100回 U1: 今の 作戦に「今」
@@ -2296,23 +2307,17 @@ export class FieldMenu {
         this.redraw();
       },
     });
-    box.append(m.root, el('div', { class: 'detail', text: `${Object.values(TACTICS).map((x) => `${x.name}: ${x.desc}`).join('\n')}\n技の選び方は2つある。\n・「オートで使う技を選ぶ」…オートや作戦で戦う時に、使わない技を決める（技の一覧からは消えない）。\n・「命令で出す技を選ぶ」…自分で命令する時（主人公・「命令させろ」の仲間）に、技の一覧に出さない技を決める（オートでは使うことがある）。\nどちらも、フィールドで使う時は出る。` }));
+    box.append(m.root, el('div', { class: 'detail', text: `${Object.values(TACTICS).map((x) => `${x.name}: ${x.desc}`).join('\n')}\n「使う技を選ぶ」で、戦いで使わない技を決められる。使わない技は、オートでも、自分で選ぶ時の技の一覧にも出ない（フィールドで使う時は出る）。` }));
     return box;
   }
 
-  // オートで 使う 技・使わない 技（作戦の「オートで使う技を選ぶ」）。えらぶ たびに「使う／使わない」が かわる（サーバーの autoSkill・ai.js）
-  // 第71回: オートの AIが 使わない だけ。戦いの 技の 一覧からは 消さない（命令の 一覧に 出さない 技は cmdSkillsView）
+  // 使う 技・使わない 技（作戦の「使う技を選ぶ」）。えらぶ たびに「使う／使わない」が かわる（サーバーの autoSkill・ai.js）
+  // 第118回 R2（M4）: 使わない 技は オートでも 自分で 選ぶ 時（命令の 一覧）も 出ない（前の 2つの 画面〈オート・命令〉を 1まいに）
   autoSkillsView(key) {
-    return this.skillOffView(key, 'auto');
+    return this.skillOffView(key);
   }
 
-  // 第71回: 命令で 出す 技・出さない 技（作戦の「命令で出す技を選ぶ」）。自分で 命令する とき（主人公・「めいれいさせろ」の 仲間）に
-  //   戦いの 技の 一覧に 出さない 技（サーバーの cmdSkill。client/battle.js の openCommand）。呪文・技の メニューでも 切りかえられる
-  cmdSkillsView(key) {
-    return this.skillOffView(key, 'cmd');
-  }
-
-  // 2つの 画面の なかみ（kind: 'auto' … autoOff / 'cmd' … cmdOff）。主人公も 仲間（どの 作戦でも）も えらべる。フィールドで 使う 一覧には どちらも 出る
+  // 画面の なかみ。主人公も 仲間（どの 作戦でも）も えらべる。フィールドで 使う 一覧には 出る
   // 第111回 A班（家族の 声「使う技・使わない技で 全部オン・全部オフ」「技の 種類ごとにも」）: 一覧の 上に 2つの 段の ボタン
   //   ① 全部の技 … 「全部使う」「全部使わない」（出す・出さない）。覚えた 技 ぜんぶ
   //   ② 種類ごと … 「種類を選んで切りかえる」（種類で見る の 分け方〈呪文・特技 × 攻撃1体・回復・強くする など。shared/skill-view.js の
@@ -2320,12 +2325,13 @@ export class FieldMenu {
   //      （今 見えて いる タブ。右に タブの 名前を 出す）
   //   その 下に 技 1つずつ。見方は 覚えた技と 同じ「種類で見る」「職業で見る」（Y・上の ボタン）。タブは L・R（コントローラー）・
   //   左右（キーボード。コントローラーは 1画面）・Q・E・タップ。行は A・Enter・タップ
-  skillOffView(key, kind = 'auto') {
+  skillOffView(key) {
     const g = this.game;
     const c = this.charOf(key) || g.me;
     const box = el('div', { class: 'off-view' });
-    const cmd = kind === 'cmd';
-    const off = new Set(cmd ? cmdOffList(c) : Array.isArray(c.autoOff) ? c.autoOff : []);
+    const kind = 'auto';
+    // 第118回 R2（M4）: autoOff と cmdOff を あわせた もの（前の セーブで どちらかに あった 技も 使わない）
+    const off = new Set(offList(c));
     // 戦いで 使える 技だけ（ルーラなど フィールドだけの 技・きずな技は のぞく）
     // 同じ 名前の 技（大神官と 大賢者の ザオリク など）は 1つに まとめる（サーバーが いっしょに 切りかえる。第41回）
     const seen = new Set();
@@ -2335,10 +2341,10 @@ export class FieldMenu {
       seen.add(a.name);
       return true;
     });
-    // 同じ 名前の どれかが「使わない（出さない）」なら「使わない（出さない）」と 出す
+    // 同じ 名前の どれかが「使わない」なら「使わない」と 出す
     const offNames = new Set([...off].map((id) => abilityFor(id, c)?.name).filter(Boolean));
-    const W = cmd ? { yes: '出す', no: '出さない', all: '全部出す', none: '全部出さない', action: 'cmdSkill', field: 'cmdOff' } : { yes: '使う', no: '使わない', all: '全部使う', none: '全部使わない', action: 'autoSkill', field: 'autoOff' };
-    box.append(el('div', { class: 'gold small', text: cmd ? `${c.name}に命令する時、技の一覧に出す技` : `${c.name}がオートで使う技` }));
+    const W = { yes: '使う', no: '使わない', all: '全部使う', none: '全部使わない', action: 'autoSkill', field: 'autoOff' };
+    box.append(el('div', { class: 'gold small', text: `${c.name}が戦いで使う技` }));
     if (!ids.length) {
       box.append(el('div', { class: 'muted', text: 'まだ技を覚えていない。' }));
       this.mkSub({ items: [{ label: 'もどる', value: 'back' }], list: false, onSelect: () => this.back() });
@@ -2444,7 +2450,7 @@ export class FieldMenu {
         else if (v === '__kind') {
           // 種類の 一覧から えらぶ → 全部使う／全部使わない（見方に よらない）
           this.sub.blur();
-          const k = await this.pick(cmd ? '命令の一覧に出すか、種類を選ぶ' : 'オートで使うか、種類を選ぶ', [
+          const k = await this.pick('使うか、種類を選ぶ', [
             ...kindTabs.map((t) => ({ label: t.label, value: t.key, right: tally(t.ids) })),
             { label: 'やめる', value: null },
           ]);
@@ -2468,9 +2474,7 @@ export class FieldMenu {
     });
     // 操作の ヒント（コントローラー・キーボード・タッチ）
     const hint = el('div', { class: 'tab-hint', text: g.input.pad?.on ? 'コントローラー：L・Rでタブ・Yで見方・左右で1画面' : g.input.touch ? 'タブ・見方のボタンをタップ' : '◀ ▶（左右）でタブ・Yキーで見方を切り替え' });
-    box.append(tabBar, hint, m.root, el('div', { class: 'detail', text: cmd
-      ? `選ぶたびに「出す／出さない」が切り替わる。\n「出さない」にした技は、自分で命令する時（主人公・「命令させろ」の仲間）に、戦いの技の一覧に出ない。オートで使うかは「オートで使う技を選ぶ」で決める。フィールドで使う時は出る。\n呪文・技のメニューで技を選んでも切り替えられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切り替える」は選んだ種類の技、「このタブを…」は右に出ているタブの技。`
-      : `選ぶたびに「使う／使わない」が切り替わる。\n「使わない」にした技は、オートや作戦で戦う時に使わない。自分で命令する時の技の一覧には出る（出さない技は「命令で出す技を選ぶ」で決める）。戦いの技の一覧でも切り替えられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切り替える」は選んだ種類の技、「このタブを…」は右に出ているタブの技。` }));
+    box.append(tabBar, hint, m.root, el('div', { class: 'detail', text: `選ぶたびに「使う／使わない」が切り替わる。\n「使わない」にした技は、オートや作戦で戦う時も、自分で選ぶ時（主人公・「命令させろ」の仲間）の技の一覧にも出ない。フィールドで使う時は出る。\n呪文・技のメニューや、戦いの技の一覧でも切り替えられる。\n上の段の「${W.all}」「${W.none}」は全部の技、「種類を選んで切り替える」は選んだ種類の技、「このタブを…」は右に出ているタブの技。` }));
     requestAnimationFrame(() => tabBar.querySelector('.btn.sel')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
     return box;
   }
@@ -2518,15 +2522,17 @@ export class FieldMenu {
   settingsView(active) {
     const g = this.game;
     const c = g.me;
-    const bs = c.battleSettings || { wait: false };
+    const bs = c.battleSettings || {};
     const cur = normBattleSettings(bs);
+    // 第118回 R2（M5）: ウェイトは はじめから ON（自分で 切りかえた 人だけ その 値。shared/battle.js の waitOn）
+    const wait = waitOn(bs);
     const STEP = ['とてもゆっくり', 'ゆっくり', '普通', '速い', 'とても速い'];
     const sp = STEP[BATTLE_SPEEDS.indexOf(cur.speed)] || '普通';
     const tsp = STEP[TEXT_SPEEDS.indexOf(cur.textSpeed)] || '普通';
     const bfs = { s: '小さい', m: '普通', l: '大きい' }[battleFontPref()];
     const bden = { 1: '少なめ（大きく）', 2: '普通', 3: '多め（3列）' }[battleDensityPref()];
     const vol = (v) => '■'.repeat(Math.round(v * 5)) + '□'.repeat(5 - Math.round(v * 5));
-    const send = (patch) => g.net.send({ t: 'menu', action: 'settings', speed: cur.speed, textSpeed: cur.textSpeed, wait: !!bs.wait, auto: !!bs.auto, ...patch });
+    const send = (patch) => g.net.send({ t: 'menu', action: 'settings', speed: cur.speed, textSpeed: cur.textSpeed, wait, auto: !!bs.auto, ...patch });
     // ゲームの 難しさ（キャラごと。difficulty.js）
     const dif = difficultyOf(c);
     const sendDif = (patch) => g.net.send({ t: 'menu', action: 'settings', difficulty: patch });
@@ -2544,7 +2550,7 @@ export class FieldMenu {
       { label: `文字の速さ：${tsp}`, value: 'textSpeed' },
       { label: `戦いの文字の大きさ：${bfs}`, value: 'bfont' },
       { label: `戦いのコマンドの数：${bden}`, value: 'bdense' },
-      { label: `選ぶ間は止まる（ウェイト）：${bs.wait ? 'ON' : 'OFF'}`, value: 'wait' },
+      { label: `選ぶ間は止まる（ウェイト）：${wait ? 'ON' : 'OFF'}`, value: 'wait' },
       // 第96回: 一覧の まどの タップ（OFF … 1回めで 選ぶ・同じ 所を もう1回で 決定。ON … 今までの 1回で 決定）。この 端末だけ（dom.js の tapOncePref）
       { label: `タップ1回で決定：${ListMenu.tapOnce ? 'ON' : 'OFF'}`, value: 'tap1' },
       { label: `音楽：${vol(g.audio.musicVol)}`, value: 'music' },
@@ -2630,7 +2636,7 @@ export class FieldMenu {
         } else if (it.value === 'bdense') {
           setBattleDensityPref({ 1: 2, 2: 3, 3: 1 }[battleDensityPref()]);
         } else if (it.value === 'wait') {
-          send({ wait: !bs.wait });
+          send({ wait: !wait });
         } else if (it.value === 'tap1') {
           setTapOncePref(!tapOncePref());
         } else if (it.value === 'music') {
@@ -2716,7 +2722,7 @@ export class FieldMenu {
       },
     });
     const foeNote = `敵の強さをハード（1.2倍）・ベリーハード（1.5倍）・スーパーハード（2倍）にすると、魔物のHP・MP・攻撃・守り・素早さ・魔力がその倍になる（もらえる経験値・ゴールド・落とす物は同じ）。パーティーでは、リーダーの設定で戦う。${lead ? `\n今は${lead.name}の設定で戦っている：${foeName(leadRate || 1)}` : ''}`;
-    box.append(m.root, el('div', { class: 'detail', text: `ゲームの難しさ: 目的地のしるしを「出さない」にすると、地図のしるしと仲間の「行き先は〇〇のほう」が出なくなる。経験値を0.75倍・0.5倍・0.25倍・0.1倍にすると、レベルが上がりにくくなる（仲間・馬車の仲間も同じ）。\n${foeNote}\nウェイトをONにすると、コマンドを選ぶ間は戦いの時間が止まる（じっくり考えたい人におすすめ）\n「タップ1回で決定」がOFFの時は、道具や呪文などの一覧は、1回目のタップで選んで、同じ所をもう1回タップで決定（スクロールを指で止めても決まらない）。ONにすると、1回のタップで決定\n音楽の音を「前の音」にすると、前までの音楽の鳴り方にもどる。音の重さを「軽い」にすると、音のひびきと重ねを止めて、スマホが軽くなる。周りの音は、町のざわめきや波・風の音（新しい音の時だけ）\nメニューの表示を「簡単」にすると、呪文・技の画面が簡単になる（覚えた技は、今の職業の技が先で強い技が上。お気に入りの並びかえと、命令の一覧に出さない技の切り替えは出さない。前に決めたことは、そのまま戦いで使われる）。キャラごとに決められる` +(quickList(c).length ? '\n大事な物のボタン: 時の砂時計などを、画面の右上のボタン（使える場所だけ出る）・コントローラーのボタン・キーボードのTで、すぐ使える。「道具」の「大事な物」からも選べる' : '') + (g.input.touch ? '\n画面が消えると家族との通信がとぎれやすいので「画面を消さない」はONがおすすめ' : '') }));
+    box.append(m.root, el('div', { class: 'detail', text: `ゲームの難しさ: 目的地のしるしを「出さない」にすると、地図のしるしと仲間の「行き先は〇〇のほう」が出なくなる。経験値を0.75倍・0.5倍・0.25倍・0.1倍にすると、レベルが上がりにくくなる（仲間・馬車の仲間も同じ）。\n${foeNote}\nウェイトがONの時は、コマンドを選ぶ間は戦いの時間が止まる（初めはON）。OFFにすると、選ぶ間も時間が進む（ボスの大技の前触れの時だけは、選ぶまで待つ）\n「タップ1回で決定」がOFFの時は、道具や呪文などの一覧は、1回目のタップで選んで、同じ所をもう1回タップで決定（スクロールを指で止めても決まらない）。ONにすると、1回のタップで決定\n音楽の音を「前の音」にすると、前までの音楽の鳴り方にもどる。音の重さを「軽い」にすると、音のひびきと重ねを止めて、スマホが軽くなる。周りの音は、町のざわめきや波・風の音（新しい音の時だけ）\nメニューの表示を「簡単」にすると、呪文・技の画面が簡単になる（覚えた技は、今の職業の技が先で強い技が上。お気に入りの並びかえと、使わない技の切り替えは出さない。前に決めたことは、そのまま戦いで使われる）。キャラごとに決められる` +(quickList(c).length ? '\n大事な物のボタン: 時の砂時計などを、画面の右上のボタン（使える場所だけ出る）・コントローラーのボタン・キーボードのTで、すぐ使える。「道具」の「大事な物」からも選べる' : '') + (g.input.touch ? '\n画面が消えると家族との通信がとぎれやすいので「画面を消さない」はONがおすすめ' : '') }));
     return box;
   }
 

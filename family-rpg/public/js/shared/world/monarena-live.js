@@ -14,7 +14,7 @@
 //   通信が とぎれた 人の 魔物は オートで 戦う。LIVE_AWAY_MS たっても もどらない・ぬけた 時は のこった 人の 勝ち（記録には のこさない）
 //   おわり: 勝ち負けを 2人の c.monArena.live[相手の id] に のこす（はじめて 勝った 時だけ 小さなメダル 1まい）。経験値・お金は なし
 import { MonArenaBattle, monFighterChar, monAllyInit, MON_EVEN_LV } from '../battle-monarena.js';
-import { normBattleSettings, pub } from '../battle.js';
+import { normBattleSettings, pub, waitOn } from '../battle.js';
 import { TACTICS, isTactic } from '../ai.js';
 import { MONSTERS } from '../data/monsters.js';
 import { MONARENA_OPEN_FLAG, setMonArena, monArenaRecord, noteLiveResult, monLiveMedalId } from '../data/monarena.js';
@@ -330,7 +330,7 @@ function makeLive(world, m, sa, sb) {
     // 速さは おそい ほうに・ウェイトは どちらかが ウェイトなら（小さい 子に あわせる）
     speed: Math.min(na.speed, nb.speed),
     textSpeed: Math.min(na.textSpeed, nb.textSpeed),
-    wait: !!setA.wait || !!setB.wait,
+    wait: waitOn(setA) || waitOn(setB), // 第118回 R2（M5）: はじめから ON
     canFlee: false,
     bg: 'arena',
     bgm: 'boss',

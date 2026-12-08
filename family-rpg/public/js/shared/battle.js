@@ -26,7 +26,7 @@ import { JOBS } from './data/jobs.js';
 import { computeStats, learnedAbilities, jobPower, mpCost, weaponOk, comboAllowed, hiraAllowed, battleAbilityOk } from './stats.js';
 // 第110回 P班: 職業レベルの ボーナスの 見えない 値（job-bonus.js）
 import { SPELL_CRIT_MULT } from './job-bonus.js';
-import { decideMonster, decideAlly } from './ai.js';
+import { decideMonster, decideAlly, normTactic } from './ai.js';
 import { ENEMY_RATES, strengthenEnemy } from './data/difficulty.js';
 // 第4章の しかけ（まぼろしの分身・月の鏡・そうびしたまま 使う 道具）
 import { setupMirage, mirageHit, mirageVanish, mirageDown, mirageSync, mirageRemake, ch4ItemCheck, ch4UseItem, mirrorSnap } from './battle-ch4.js';
@@ -90,7 +90,7 @@ import { genkiAct } from './battle-genki.js';
 import { r66e2Effect, cardPtMult } from './battle-r66e2.js';
 // 第82回 B班: YAIBA の 系統の 玉がえ・きょだい化・雷神の守り・四つ玉斬り（battle-r82b.js）
 import { r82bPhys, r82bEffect, r82bTurnStart, r82bElement, r82bDamage, r82bPub } from './battle-r82b.js';
-import { sameNameOff, cmdOffList } from './cmd-off.js';
+import { sameNameOff, offList } from './cmd-off.js';
 // 第82回 A: 犬夜叉の 系統（ようかい化・おすわり！・風の技・ばくりゅうは。battle-r82a.js）
 import { r82aTurnStart, r82aEffect, r82aPhysMult, r82aDamage, r82aResolve, r82aPub } from './battle-r82a.js';
 // 第83回 B班: ぬ〜べ〜の 系統（生徒を 守る・おにの手・おふだ・体をはって守る・生徒たちの声。battle-r83b.js）
@@ -192,6 +192,10 @@ export const BATTLE_SPEEDS = [0.6, 0.75, 0.85, 1, 1.25];
 export const TEXT_SPEEDS = [0.55, 0.7, 0.8, 1, 1.25];
 export const DEFAULT_BATTLE_SPEED = 0.85;
 export const DEFAULT_TEXT_SPEED = 0.8;
+// 第118回 R2（M5。家族の 答え）: ウェイト（選ぶ 間は 止まる）は はじめから ON。
+//   設定で 自分で 切りかえた ことの ある 人（battleSettings.waitSet）だけ その 値。まだの 人・新しい キャラは ON
+//   （前の セーブの wait: false は「さわって いない」と 見分けが つかない ので ON に なる）。docs/plan-r118-trim.md
+export const waitOn = (bs) => (bs && bs.waitSet ? !!bs.wait : true);
 // セーブの 設定を 今の 形に（前の 版の「ふつう」1 は 新しい ふつうに）
 export function normBattleSettings(bs = {}) {
   const near = (list, v, d) => (Number.isFinite(v) ? list.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a)) : d);
@@ -517,10 +521,11 @@ export class Battle {
     }
     // ウェイトモード: だれかが コマンドを えらんでいる あいだは とまる
     const choosing = this.wait && this.humans().some((h) => h.alive && h.ready);
-    // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（敵の ゲージだけ 止める。battle-tell.js）
+    // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（battle-tell.js）
+    // 第118回 R2（M5）: 前ぶれ待ちは ウェイトに まとめた。ウェイト ON なら 上の choosing で 止まる（べつの 待ちは ない）。
+    //   ウェイト OFF の 戦いでも、しくみの ある ボスの 前ぶれ（b.tell）の 間は ウェイトと 同じに 止まる（20びょうの かぎりは なくした）
     const hold = tellHold(this, dtReal, choosing);
-    // 第3部 第2章 第1幕の 中ボス（tellAll）: 人が えらんで いる 間は 味方の ゲージも 止める（時間に 追われない。battle-c10a.js）
-    if (!choosing && !(hold && this.tellAll)) this.advance(dt, hold);
+    if (!choosing && !hold) this.advance(dt);
     this.gaugeTimer += dtReal;
     if (this.gaugeTimer >= 200) {
       this.gaugeTimer = 0;
@@ -2781,13 +2786,13 @@ export class Battle {
 
 // ───────────── つくる ─────────────
 // オートで 使わない 技（作戦）。同じ 名前の 技（大神官と 大賢者の ザオリク など）は、どれか 1つが「使わない」なら みんな 使わない（第41回）
+// 第118回 R2（M4）: 「使わない 技」は 1つ（autoOff と cmdOff を あわせた もの。shared/cmd-off.js の offList）。
+//   オートでも（autoOffFor）、自分で 命令する 時の 技の 一覧でも（cmdOffFor）同じ
 export function autoOffFor(char, abilities) {
-  return sameNameOff(char?.autoOff, abilities);
+  return sameNameOff(offList(char), abilities);
 }
-// 第71回: 自分で 命令する ときに 技の 一覧に 出さない 技（作戦の「命令で出す技を選ぶ」・呪文・技の メニュー。shared/cmd-off.js）
-//   cmdOff が まだ ない 人は autoOff（第69回の 決めた こと）。同じ 名前の 技も
 export function cmdOffFor(char, abilities) {
-  return sameNameOff(cmdOffList(char), abilities);
+  return sameNameOff(offList(char), abilities);
 }
 export function allyFromCharacter(char, init = {}) {
   const st = computeStats(char);
@@ -2799,7 +2804,8 @@ export function allyFromCharacter(char, init = {}) {
     charId: char.id,
     controller: init.controller || null,
     auto: !!init.auto,
-    tactics: init.tactics || char.tactics || 'balanced',
+    // 第118回 R2（K1）: なくした 作戦（じゅもんせつやく）は 読みかえ（ai.js の normTactic）
+    tactics: normTactic(init.tactics || char.tactics) || 'balanced',
     // たたかいの 中で さくせんを かえられる 人（キャラの id。じぶん＝その 人、なかま＝もちぬし）と「めいれいさせろ」か
     tacBy: init.tacBy !== undefined ? init.tacBy : (init.kind || 'player') === 'player' ? char.id : null,
     manualTac: !!init.manual,
@@ -2933,7 +2939,7 @@ export function pub(c) {
     // 今の 魔力・回復魔力（バフも 入れる）。技の せつめいで 今の 魔力での ダメージを 出す（第50回 N1。shared/skill-power.js）
     pow: c.side === 'ally' ? { mag: Math.round(effMag(c)), heal: Math.round(c.healPow || 0) } : undefined,
     favs: c.side === 'ally' ? c.favs : undefined,
-    // 第71回: 命令の 一覧に 出さない 技（client/battle.js の openCommand）。オートで 使わない 技（autoOff）は サーバーの AIだけ
+    // 第71回: 命令の 一覧に 出さない 技（client/battle.js の openCommand）。第118回 R2: autoOff と 同じ 中み
     cmdOff: c.side === 'ally' && c.cmdOff?.length ? c.cmdOff : undefined,
     // 第111回 A班: オートで 使わない 技（戦いの 技の 一覧の 印。client/battle.js の abilityMenu。切りかえは world/tactics.js の battleAutoOff）
     autoOff: c.side === 'ally' && c.autoOff?.length ? c.autoOff : undefined,

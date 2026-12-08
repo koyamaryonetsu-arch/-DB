@@ -36,28 +36,33 @@ async function hero(job = 'priest', level = 30) {
 }
 
 // ───────────── C. autoOff と cmdOff ─────────────
-test('cmdOff: まだ ない 人は autoOff を そのまま（第69回の 決めた こと）。うつすのは 1回だけ', () => {
+// 第118回 R2（M4。家族の 答え）: 2つを 1つの「使わない 技」に まとめた（オフ ＝ オートでも 命令でも 出ない）。
+//   キーは のこし、いつも 同じ 中み。前の セーブは、どちらかで オフ だった 技を オフに する（test/trim-r118b.test.js も）
+test('使わない技: autoOff と cmdOff を あわせる（どちらかで オフ ＝ オフ）。そろえるのは 1回だけ', () => {
   assert.deepEqual(cmdOffList({ autoOff: ['mera'] }), ['mera']);
-  assert.deepEqual(cmdOffList({ autoOff: ['mera'], cmdOff: [] }), [], '空の cmdOff は「全部出す」');
+  assert.deepEqual(cmdOffList({ autoOff: ['mera'], cmdOff: [] }), ['mera'], '第118回: 空の cmdOff でも autoOff の 技は 出さない');
+  assert.deepEqual(cmdOffList({ autoOff: ['mera'], cmdOff: ['hyado'] }), ['mera', 'hyado']);
   assert.deepEqual(cmdOffList({}), []);
   const c = { autoOff: ['mera', 'hyado'] };
   assert.equal(migrateCmdOff(c), true);
   assert.deepEqual(c.cmdOff, ['mera', 'hyado']);
   assert.deepEqual(c.autoOff, ['mera', 'hyado'], 'autoOff は その まま');
-  c.cmdOff = [];
-  assert.equal(migrateCmdOff(c), false, '2回めは うつさない');
-  assert.deepEqual(c.cmdOff, []);
+  assert.equal(migrateCmdOff(c), false, '2回めは なにも しない');
+  const mix = { autoOff: ['mera'], cmdOff: ['hoimi'] };
+  assert.equal(migrateCmdOff(mix), true);
+  assert.deepEqual(mix.autoOff, ['mera', 'hoimi']);
+  assert.deepEqual(mix.cmdOff, ['mera', 'hoimi']);
   const none = {};
   assert.equal(migrateCmdOff(none), false);
-  assert.ok(!('cmdOff' in none), 'autoOff の ない 人には 何も 足さない');
+  assert.ok(!('cmdOff' in none), '使わない技の ない 人には 何も 足さない');
   // 仲間・あずかり所も
-  const me = { autoOff: ['io'], companions: [{ key: 'a', char: { autoOff: ['gira'] } }, { key: 'b', char: {} }], storage: [{ key: 'm1', char: { autoOff: ['mera'] } }] };
+  const me = { autoOff: ['io'], companions: [{ key: 'a', char: { cmdOff: ['gira'] } }, { key: 'b', char: {} }], storage: [{ key: 'm1', char: { autoOff: ['mera'] } }] };
   migrateCmdOffAll(me);
   assert.deepEqual(me.cmdOff, ['io']);
-  assert.deepEqual(me.companions[0].char.cmdOff, ['gira']);
+  assert.deepEqual(me.companions[0].char.autoOff, ['gira'], '命令だけ オフ だった 技も オートで 使わない');
   assert.equal(me.companions[1].char.cmdOff, undefined);
   assert.deepEqual(me.storage[0].char.cmdOff, ['mera']);
-  // autoOff を かえる 前: かならず 配列（空でも）
+  // かえる 前: 2つを そろえる（空でも cmdOff は 配列）
   assert.deepEqual(fixCmdOff({}).cmdOff, []);
   assert.deepEqual(fixCmdOff({ autoOff: ['mera'] }).cmdOff, ['mera']);
 });
@@ -74,26 +79,27 @@ test('cmdOff: 切り替え（同じ 名前の 技も 一緒・覚えていない
   assert.deepEqual(sameNameOff(['hp_zaoriku'], learned).sort(), ['dz_zaoriku', 'hp_zaoriku']);
 });
 
-test('サーバーの cmdSkill: on・off・all。autoOff とは 別。主人公も 仲間も。パーティーの 情報にも のる', async () => {
+test('サーバーの cmdSkill・autoSkill: on・off・all。どちらも 同じ「使わない技」を かえる。主人公も 仲間も。パーティーの 情報にも のる', async () => {
   const { world, bot, s, c } = await hero('mage', 20);
   c.jobs.mage = { lv: 6, b: 999 };
   assert.ok(learnedAbilities(c).includes('mera') && learnedAbilities(c).includes('hyado'));
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', id: 'mera', op: 'off' });
   assert.equal(lastMenu(bot).ok, true);
   assert.deepEqual(c.cmdOff, ['mera']);
-  assert.equal(c.autoOff, undefined, 'オートの ほうは かわらない');
+  assert.deepEqual(c.autoOff, ['mera'], 'オートでも 使わない');
   bot.send({ t: 'menu', action: 'autoSkill', key: 'self', id: 'hyado', op: 'off' });
-  assert.deepEqual(c.autoOff, ['hyado']);
-  assert.deepEqual(c.cmdOff, ['mera'], '命令の ほうは 変わらない');
+  assert.deepEqual(c.autoOff, ['mera', 'hyado']);
+  assert.deepEqual(c.cmdOff, ['mera', 'hyado'], '命令の 一覧にも 出ない');
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', id: 'not_a_skill', op: 'off' });
   assert.equal(lastMenu(bot).ok, false);
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', id: 'mera', op: 'on' });
-  assert.deepEqual(c.cmdOff, [], '空でも 配列で 残す（うつしかえ ずみ）');
-  bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', id: 'hyado', op: 'off' });
+  assert.deepEqual(c.cmdOff, ['hyado']);
+  assert.deepEqual(c.autoOff, ['hyado']);
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'self', op: 'all' });
   assert.equal(lastMenu(bot).ok, true);
-  assert.match(lastMenu(bot).text, /命令の一覧に出す/);
-  assert.deepEqual(c.cmdOff, []);
+  assert.match(lastMenu(bot).text, /どの技も使う/);
+  assert.deepEqual(c.cmdOff, [], '空でも 配列で 残す');
+  assert.equal(c.autoOff, undefined);
   // 仲間
   recruitNpc(world, s, 'npc_mina', { force: true });
   await bot.settle();
@@ -102,92 +108,96 @@ test('サーバーの cmdSkill: on・off・all。autoOff とは 別。主人公�
   bot.send({ t: 'menu', action: 'cmdSkill', key: 'npc_mina', id, op: 'off' });
   assert.equal(lastMenu(bot).ok, true);
   assert.deepEqual(mina.cmdOff, [id]);
-  assert.equal(mina.autoOff, undefined);
-  bot.send({ t: 'menu', action: 'autoSkill', key: 'npc_mina', op: 'all' });
+  assert.deepEqual(mina.autoOff, [id]);
   const info = (bot.party?.supports || []).find((x) => x.key === 'npc_mina');
   assert.deepEqual(info?.cmdOff, [id], 'クライアントに とどく');
+  assert.deepEqual(info?.autoOff, [id]);
   assert.deepEqual(allyFromCharacter(mina).cmdOff, [id]);
+  assert.deepEqual(allyFromCharacter(mina).autoOff, [id]);
+  bot.send({ t: 'menu', action: 'autoSkill', key: 'npc_mina', op: 'all' });
+  assert.deepEqual(mina.cmdOff, []);
 });
 
-test('うつしかえ: 第69回の セーブ（autoOff だけ）は ロードで cmdOff にも 入る（autoOff も 残る）', async () => {
+test('うつしかえ: 前の セーブ（autoOff だけ・cmdOff だけ）は ロードで どちらにも 入る', async () => {
   const { world, bot, c } = await hero('mage', 12);
   c.autoOff = ['mera'];
-  delete c.cmdOff;
+  c.cmdOff = ['hyado'];
   // もう一度 遊ぶ（ロード。world.js の normalizeChar）
   const bot2 = new Bot(world, 'ナナ2');
   await bot2.login();
   bot2.send({ t: 'play', id: c.id });
   await bot2.settle();
-  assert.deepEqual(c.cmdOff, ['mera']);
-  assert.deepEqual(c.autoOff, ['mera']);
-  // あとから「オートで使う」に もどしても、命令の 一覧からは 消えた まま
+  assert.deepEqual(c.cmdOff, ['mera', 'hyado']);
+  assert.deepEqual(c.autoOff, ['mera', 'hyado']);
+  // あとから「使う」に もどすと、どちらも もどる
   bot2.send({ t: 'menu', action: 'autoSkill', key: 'self', id: 'mera', op: 'on' });
-  assert.equal(c.autoOff, undefined);
-  assert.deepEqual(c.cmdOff, ['mera']);
+  assert.deepEqual(c.autoOff, ['hyado']);
+  assert.deepEqual(c.cmdOff, ['hyado']);
   assert.ok(bot);
 });
 
-test('戦い: 命令の 一覧は cmdOff で のぞく（autoOff だけの 技は 出る）。AIは autoOff だけ 見る', () => {
+test('戦い: 使わない技は 命令の 一覧からも のぞく・AIも 使わない（前の セーブで cmdOff だけでも）', () => {
   const c = newCharacter({ id: 'p', name: 'テスト', look: {}, job: 'priest' });
   gainExp(c, expForLevel(30) - c.exp);
   c.jobs.priest = { lv: JOB_MAX_LEVEL, b: 999 };
   const heals = learnedAbilities(c).filter((id) => ABILITIES[id]?.effect?.type === 'heal');
   assert.ok(heals.length >= 1);
-  // 回復は 命令の 一覧から かくす だけ（オートでは 使う）
-  c.cmdOff = heals.slice();
-  c.autoOff = [];
   const mk = (i) => {
     const b = new Battle({ rng: makeRng(i), allies: [{ char: c, auto: true }, { char: { ...c, name: 'けが人' }, auto: true, kind: 'support' }], enemies: ['pururin'], canFlee: false });
     b.allies[1].hp = 1;
     return b;
   };
-  const b0 = mk(1);
-  assert.deepEqual([...pub(b0.allies[0]).cmdOff].sort(), [...heals].sort(), 'クライアントに とどく');
-  assert.equal(pub(b0.allies[0]).autoOff, undefined);
+  for (const [cmdOff, autoOff] of [[heals.slice(), []], [[], heals.slice()]]) {
+    c.cmdOff = cmdOff;
+    c.autoOff = autoOff;
+    const b0 = mk(1);
+    assert.deepEqual([...pub(b0.allies[0]).cmdOff].sort(), [...heals].sort(), 'クライアントに とどく');
+    assert.deepEqual([...pub(b0.allies[0]).autoOff].sort(), [...heals].sort());
+    for (let i = 0; i < 20; i++) {
+      const b = mk(i);
+      const cmd = decideAlly(b, b.allies[0]);
+      assert.ok(!(cmd.type === 'ability' && heals.includes(cmd.id)), JSON.stringify(cmd));
+    }
+  }
+  // 使う に もどすと オートで 回復を 使う
+  c.cmdOff = [];
+  c.autoOff = [];
   let used = false;
   for (let i = 0; i < 20 && !used; i++) {
     const b = mk(i);
+    assert.equal(pub(b.allies[0]).cmdOff, undefined);
     const cmd = decideAlly(b, b.allies[0]);
     if (cmd.type === 'ability' && heals.includes(cmd.id)) used = true;
   }
-  assert.ok(used, 'オートでは 回復を 使う（cmdOff は AIに きかない）');
-  // autoOff に すると AIは 使わない・命令の 一覧には 出る
-  c.cmdOff = [];
-  c.autoOff = heals.slice();
-  for (let i = 0; i < 20; i++) {
-    const b = mk(i);
-    assert.equal(pub(b.allies[0]).cmdOff, undefined);
-    const cmd = decideAlly(b, b.allies[0]);
-    assert.ok(!(cmd.type === 'ability' && heals.includes(cmd.id)), JSON.stringify(cmd));
-  }
-  // 画面: openCommand は cmdOff だけ
+  assert.ok(used, 'オートでは 回復を 使う');
+  // 画面: openCommand は cmdOff を 見る（autoOff と 同じ 中み）
   const bs = src('js/client/battle.js');
   const open = bs.slice(bs.indexOf('  openCommand() {'), bs.indexOf('  showMenu('));
   assert.match(open, /const off = new Set\(a\.cmdOff \|\| \[\]\);/);
-  assert.doesNotMatch(open.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n'), /autoOff/, 'コードは autoOff を 見ない');
 });
 
-test('作戦: 「オートで使う技を選ぶ」と「命令で出す技を選ぶ」の 2つ。せつめいも 2つ', () => {
+test('作戦: 技の 画面は 1まい（使う技を選ぶ）。せつめいも 1つ', () => {
   const m = src('js/client/ui/menu.js');
   const tac = m.slice(m.indexOf('  tacticsView(active) {'), m.indexOf('  autoSkillsView(key) {'));
-  const a = tac.indexOf("label: 'オートで使う技を選ぶ'"), b = tac.indexOf("label: '命令で出す技を選ぶ'");
-  assert.ok(a > 0 && b > a, 'オート → 命令 の じゅん');
-  assert.match(tac, /this\.cmdSkillsView\(v\.key\)/);
-  assert.match(tac, /オートや作戦で戦う時に、使わない技を決める/);
-  assert.match(tac, /自分で命令する時（主人公・「命令させろ」の仲間）に、技の一覧に出さない技を決める/);
-  const view = m.slice(m.indexOf('  skillOffView(key, kind'), m.indexOf('  // ───── クエスト ─────'));
-  // 第111回 A班: 全部使わない（全部出さない）を 足した（今 見えて いる タブの 技 ぜんぶ）
-  for (const w of ["yes: '出す', no: '出さない', all: '全部出す', none: '全部出さない', action: 'cmdSkill', field: 'cmdOff'", "yes: '使う', no: '使わない', all: '全部使う', none: '全部使わない', action: 'autoSkill', field: 'autoOff'"]) assert.ok(view.includes(w), w);
+  assert.ok(tac.includes("label: '使う技を選ぶ', value: 'skills'"));
+  assert.ok(!tac.includes('命令で出す技を選ぶ') && !tac.includes('オートで使う技を選ぶ'));
+  assert.doesNotMatch(m, /cmdSkillsView/);
+  assert.match(tac, /使わない技は、オートでも、自分で選ぶ時の技の一覧にも出ない/);
+  const view = m.slice(m.indexOf('  skillOffView(key'), m.indexOf('  // ───── クエスト ─────'));
+  // 第111回 A班: 全部使わない を 足した（今 見えて いる タブの 技 ぜんぶ）
+  assert.ok(view.includes("yes: '使う', no: '使わない', all: '全部使う', none: '全部使わない', action: 'autoSkill', field: 'autoOff'"));
+  assert.ok(!view.includes("action: 'cmdSkill'"));
 });
 
 // ───────────── B・C. 呪文・技の メニューの 小さな まど ─────────────
-test('呪文・技の メニュー: 選ぶと「使う」→ お気に入り → 命令の一覧に出さない／出す → やめる（回復・回復以外・覚えた技・お気に入り）', () => {
+// 第118回 R2（M4）: 「命令の一覧に出さない／出す」は「戦いで使わない／使う」（使わない技は 1つ）
+test('呪文・技の メニュー: 選ぶと「使う」→ お気に入り → 戦いで使わない／使う → やめる（回復・回復以外・覚えた技・お気に入り）', () => {
   const m = src('js/client/ui/menu.js');
   const ask = m.slice(m.indexOf('  skillAsk(c, id'), m.indexOf('  doSkillAct('));
   const order = ["value: 'use'", 'items.push(...pre)', "value: fav ? 'remove' : 'add'", "value: 'cmd'", "label: 'やめる'"].map((w) => ask.indexOf(w));
   assert.ok(order.every((x, i) => x > 0 && (i === 0 || x > order[i - 1])), `じゅん ${order}`);
   assert.match(ask, /label: `使う（\$\{use\.why\}）`, value: 'use', disabled: true/, '使えない ときは うすく・わけ');
-  assert.match(ask, /hidden \? '命令の一覧に出す' : '命令の一覧に出さない'/);
+  assert.match(ask, /hidden \? '戦いで使う' : '戦いで使わない'/);
   const sk = m.slice(m.indexOf('  skillsView(active, who'), m.indexOf('  sendFavOrder('));
   // 回復・回復以外: 使えない 技も えらべる（disabled に しない）・いちばん 上は 使う
   const now = sk.slice(sk.indexOf("if (mode === 'heal' || mode === 'other') {"), sk.indexOf("if (mode === 'combo') {"));
@@ -198,10 +208,10 @@ test('呪文・技の メニュー: 選ぶと「使う」→ お気に入り →
   assert.match(fav, /this\.skillAsk\(c, it\.value, \{ pre: \[\{ label: '動かす', value: 'move' \}\] \}\)/);
   // 覚えた技
   assert.match(sk, /this\.skillAsk\(c, it\.value, \{ use: a\.field && !locked \? \{ ok: true \} : null \}\)/);
-  // かくす しるし
-  assert.match(sk, /<span class="tag cmdhide">かくす<\/span>/);
-  // 命令の 一覧の 切りかえは サーバーの cmdSkill
-  assert.match(m, /action: 'cmdSkill', key, id, op: hide \? 'off' : 'on'/);
+  // 使わない しるし
+  assert.match(sk, /<span class="tag cmdhide">使わない<\/span>/);
+  // 切りかえは サーバーの autoSkill（第118回: cmdSkill と 同じ「使わない技」）
+  assert.match(m, /action: 'autoSkill', key, id, op: hide \? 'off' : 'on'/);
 });
 
 test('戦い: ☆お気に入りの 下に「Y：お気に入り」「長おし：お気に入り」。せつめいは ★の とき「外す」', () => {

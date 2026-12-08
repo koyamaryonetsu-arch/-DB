@@ -365,7 +365,9 @@ test('合体技の 名前を 大きく: コマンドの 行は 名前だけ。�
   assert.ok(!menu.includes('with-line') && !menu.includes('といっしょに'), '名前の 行に 補足を 書かない');
   const info = src.slice(src.indexOf('export function dualInfo'), src.indexOf('export function dualMenu'));
   // 第35回: 「必要なタグ：剣＋空」（タグだけ・職業だけ・りょうほうで 見出しが かわる。dualNeedLabel）
-  for (const s of ['と一緒に', 'dualNeedLabel(o.id)', 'よやく']) assert.ok(info.includes(s), s);
+  // 第118回 R2（M6）: タグは 見せず、出せる 人の 名前（「ソラ・ミーナと出せる」。dual.js の dualMateText）。よやく は そのまま
+  for (const s of ['dualMateText(', 'よやく']) assert.ok(info.includes(s), s);
+  assert.ok(!info.includes('dualNeedLabel'), 'タグを 見せない');
   const fx = fs.readFileSync(new URL('../public/js/client/render/dualfx.js', import.meta.url), 'utf8');
   assert.match(fx, /\.dual-nm \{ font-size: 1\.3em/);
   const m = fs.readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
