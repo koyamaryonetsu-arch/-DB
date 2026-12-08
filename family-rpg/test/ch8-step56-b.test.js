@@ -548,7 +548,7 @@ test('ボスの 品・時を越える手紙の ごほうび: 一番 強い つ�
   }
   const sum = (id) => Object.values(ITEMS[id].bonus).reduce((s, v) => s + v, 0);
   assert.ok(sum('c8w_king_charm') > sum('c8k_magic_charm') && sum('c8k_magic_charm') > sum('c8h_flame_charm'));
-  const top = (cat) => Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === cat && !it.base && !id.includes('+') && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !it.work).sort((x, y) => y[1].atk - x[1].atk)[0][0];
+  const top = (cat) => Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === cat && !it.base && !id.includes('+') && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !it.work && it.src !== 'job5').sort((x, y) => y[1].atk - x[1].atk)[0][0];
   assert.equal(top('staff'), 'c8k_magic_staff');
   assert.equal(top('claw'), 'c8w_king_claw');
   assert.equal(top('axe'), 'c8ct_iron_axe');
