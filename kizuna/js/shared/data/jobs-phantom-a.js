@@ -21,7 +21,6 @@ export const PHANTOM_JOBS_A = {
     mods: { hp: 1.8, mp: 1.5, str: 2.05, def: 1.6, agi: 1.85, mag: 1.6, heal: 1.5 },
     weapons: ['sword', 'spear', 'axe', 'claw', 'staff', 'none'], shield: true, armor: ['cloth', 'heavy', 'gi', 'robe'], helm: true,
     perLv: { hp: 2, str: 1.5, mag: 0.5, agi: 0.5 },
-    versatile: true,
     learn: [[1, 'sh_ken'], [2, 'sh_ki'], [3, 'sh_gigaslash'], [5, 'sh_aura'], [6, 'sh_inori'], [7, 'sh_gigadein'], [8, 'sh_rengeki'], [10, 'super_hero_sig']],
   },
   // 日の呼吸の使い手 ＋ 七代目火影 → 日の火影。影分身が それぞれ ヒノカミ神楽を まう
@@ -41,7 +40,6 @@ export const PHANTOM_JOBS_A = {
     weapons: ['axe', 'dagger', 'staff', 'none'], shield: true, armor: ['cloth', 'heavy', 'robe'], helm: true,
     perLv: { hp: 1.5, mag: 1, heal: 1.5, mp: 0.5 },
     passive: { foresee: 0.55, gold: 1.35, autoOpt: { base: 1.15, boost: 1.25, heal: 0.06, mp: 2 } },
-    versatile: true,
     learn: [[1, 'fa_scan'], [2, 'fa_mode'], [3, 'fa_kuuchou'], [5, 'fa_shohou'], [6, 'fa_demand'], [7, 'fa_drone'], [8, 'fa_hirameki'], [10, 'facility_ai_sig']],
   },
 };

@@ -6,10 +6,10 @@
 //   とびらを 調べると だいほん 'rival_door_<作品>'（data/story-rivals-r88.js）
 // ・とびらの 中 … 1つの 部屋の 形を 使い回して、作品ごとに ゆかと かべを かえる（ROOM_STYLES）。戦いの 前に 家族で 入る（world/rivals-r88.js）
 // ・attachRivalHall(maps) で 今の マップに 足す（ほかの マップの ファイルは かえない）
-import { T } from '../tiles.js?v=87900a092179';
-import { PLACES } from './overworld.js?v=87900a092179';
-import { RIVAL_DOORS, doorFlag } from '../data/rivals-r88.js?v=87900a092179';
-import { workName } from '../data/works.js?v=87900a092179';
+import { T } from '../tiles.js?v=716af353c93b';
+import { PLACES } from './overworld.js?v=716af353c93b';
+import { RIVAL_DOORS, doorFlag } from '../data/rivals-r88.js?v=716af353c93b';
+import { workName } from '../data/works.js?v=716af353c93b';
 
 export const HALL_ID = 'rival_hall';
 export const HALL_NAME = 'まぼろしの回廊';

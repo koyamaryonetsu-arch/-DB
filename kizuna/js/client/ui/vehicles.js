@@ -1,16 +1,16 @@
-// 乗り物屋（カウンター）と メニューの「乗り物」（第37回。きまりは shared/data/vehicles.js）
+// 乗り物屋（カウンター）と メニューの「道具」→「乗り物」（第37回。きまりは shared/data/vehicles.js）
 //   乗り物屋: たなの 乗り物を えらぶと みぎに 見本（自分が 乗って くるくる 回る）→ 買う → 「さっそく乗る？」
 //   メニュー: 持っている 乗り物 と「乗らない」から えらぶ（走ると 乗る。速さは 同じ）
-import { el, esc } from './dom.js?v=87900a092179';
-import { Counter } from './counter.js?v=87900a092179';
-import { request } from './shop.js?v=87900a092179';
-import { boardIconURL } from '../render/boards.js?v=87900a092179';
-import { vehicleCanvas } from '../render/vehicle-art.js?v=87900a092179';
-import { heroLookKey } from '../render/hero.js?v=87900a092179';
-import { equipKey } from '../render/chars.js?v=87900a092179';
-import { playerSprite } from '../field.js?v=87900a092179';
-import { shownEquip } from '../../shared/look-equip.js?v=87900a092179';
-import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js?v=87900a092179';
+import { el, esc } from './dom.js?v=716af353c93b';
+import { Counter } from './counter.js?v=716af353c93b';
+import { request } from './shop.js?v=716af353c93b';
+import { boardIconURL } from '../render/boards.js?v=716af353c93b';
+import { vehicleCanvas } from '../render/vehicle-art.js?v=716af353c93b';
+import { heroLookKey } from '../render/hero.js?v=716af353c93b';
+import { equipKey } from '../render/chars.js?v=716af353c93b';
+import { playerSprite } from '../field.js?v=716af353c93b';
+import { shownEquip } from '../../shared/look-equip.js?v=716af353c93b';
+import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js?v=716af353c93b';
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const RIDE_NOTE = '走っている時だけ乗る（歩く時はいつもの絵）。速さは同じ。\n乗っている間は、仲間も一緒に乗っている。';
@@ -143,8 +143,8 @@ export async function vehicleShopUI(game, data) {
     if (ct.closed) return;
     if (ride === 0) {
       const r2 = await request(game, { kind: 'vehicles', action: 'ride', id });
-      line = r2.ok ? `いってらっしゃい！\n走ると${v.name}に乗れるよ。\nメニューの「乗り物」で、いつでも乗り換えられるからね。` : r2.text || AGAIN;
-    } else line = 'メニューの「乗り物」で、いつでも乗れるからね。\nほかにも見ていくかい？';
+      line = r2.ok ? `いってらっしゃい！\n走ると${v.name}に乗れるよ。\nメニューの「道具」→「乗り物」で、いつでも乗り換えられるからね。` : r2.text || AGAIN;
+    } else line = 'メニューの「道具」→「乗り物」で、いつでも乗れるからね。\nほかにも見ていくかい？';
   }
   if (ct.closed) return;
   ct.list(null);
@@ -154,9 +154,10 @@ export async function vehicleShopUI(game, data) {
   ct.close();
 }
 
-// ───────────── メニューの「乗り物」 ─────────────
+// ───────────── メニューの「道具」→「乗り物」（第118回 M1。前は メニューの「道具」→「乗り物」） ─────────────
 // fm … FieldMenu。active … えらべる（false なら せつめいだけ）
-export function vehicleMenuView(fm, active) {
+// 第118回 M1: 入口は メニューの「道具」の「乗り物」の タブ（opts … 一覧の ほかの しかけ。タブを かえる onSide・onTab）
+export function vehicleMenuView(fm, active, opts = {}) {
   styles();
   const g = fm.game;
   const c = g.me;
@@ -187,6 +188,7 @@ export function vehicleMenuView(fm, active) {
       fm.redraw();
     },
     onCancel: () => { stop(); fm.back(); },
+    ...opts,
   });
   pv.set(now);
   box.append(m.root, pv.box);

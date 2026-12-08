@@ -6,7 +6,7 @@
 // ・この 系統だけの こうか（shared/battle-r82a.js）
 //   osuwari    … おすわり！ 仲間1人が 地面に めりこむ。次に 受ける ダメージが 半分・ようかい化が おさまる
 //   youkaiCalm … ようかい化を おさめて、しばらく ようかい化しない
-//   daiyoukai  … 大よう化・せいぎょ（turns 回の 行動の 間、命令できる まま ようかい化の 力）
+//   daiyoukai  … 大よう化・せいぎょ（turns 回の 行動の 間、HP が へって いなくても・刀でも ようかい化の 力）
 //   bakuryu    … ばくりゅうはの かまえ（ret … 受けた ダメージの 何倍を 返すか / cap … 返す ダメージの 上限〈自分の 物理の 何倍〉/
 //                swing … 受けなかった ときの 風の 一ふり〈敵全体・物理の 何倍〉/ phys … 物理の 大技も 返す）
 //   phys の vsBuff … 風の技: 自分を 強くして いる 敵には この 倍（強くして いる 数が 多いと もう少し。battle-r82a.js の r82aPhysMult）
@@ -129,7 +129,7 @@ export const R82A_ABILITIES = {
   bry_daiyou: {
     name: '大よう化・せいぎょ', kana: 'だいようかせいぎょ', kind: 'skill', job: 'bakuryuha', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'daiyoukai', turns: 3, mult: 1.4 },
-    desc: '妖怪の力を、自分の心でおさえたまま引き出す。3回行動する間、命令を聞いたまま、妖怪化の力で戦える。', cast: '{a}の目が赤く光った…でも、心はそのままだ！', anim: 'charge',
+    desc: '妖怪の力を、自分の心でおさえたまま引き出す。3回行動する間、HPが少なくなくても、妖怪化の力で戦える。', cast: '{a}の目が赤く光った…でも、心はそのままだ！', anim: 'charge',
   },
   bry_kongou: {
     name: '金剛そうは・乱', kana: 'こんごうそうはらん', kind: 'skill', job: 'bakuryuha', mp: 26, target: 'enemies', weapon: SWORD,

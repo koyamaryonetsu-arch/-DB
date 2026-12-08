@@ -2,7 +2,7 @@
 //   半ようの少年（基本職）→ 鉄さいがの使い手（上級職）→ 犬夜しゃ（超級職）→ ばくりゅうはの大よう（伝説。＋ほかの 超級職 1つ）
 // ・jobs.js が JOBS に まぜて、ならびの おわりに 足す（BASE_/ADV_/SUPER_/LEGEND_R82A_ORDER）
 // ・この 系統だけの しくみ（shared/battle-r82a.js。どれも 戦いの 中だけ。キャラに 新しい 項目は 足さない）
-//   passive.youkai … ようかい化（HP が 3わり いかで、力と 素早さが この 倍。命令を 聞かず つめで あばれる）。
+//   passive.youkai … ようかい化（HP が 3わり いかで、力と 素早さが この 倍。第118回 R1: 命令は できる まま）。
 //                    刀（剣の 武器）を 持って いる 間は ならない。HP が 半分より 上に もどるか「おすわり！」で もどる
 //   風の技（vsBuff）… 敵 全体。自分を 強くして いる 敵ほど ダメージが 上がる
 //   ばくりゅうは（bakuryu）… かまえの 技。敵の 呪文・ブレス・ためた 大技を 受けると 風で 敵 全体へ 返す（上限 つき）
@@ -17,7 +17,7 @@ export const LEGEND_R82A_ORDER = ['bakuryuha'];
 export const JOBS_R82A = {
   hanyo_boy: {
     id: 'hanyo_boy', name: '半妖の少年', kana: 'はんようのしょうねん', short: '半妖', tier: 0, family: 'phys', color: '#c8283a',
-    desc: '頭に犬のような耳がある、人と妖怪の間に生まれた少年。するどいつめで戦う。HPが少なくなると、妖怪の血が暴れだして、命令を聞かずに強くなる。極めると鉄さいがの使い手になれる。',
+    desc: '頭に犬のような耳がある、人と妖怪の間に生まれた少年。するどいつめで戦う。HPが少なくなると、妖怪の血がさわいで、攻撃力と素早さが上がる。極めると鉄さいがの使い手になれる。',
     mods: { hp: 1.15, mp: 0.9, str: 1.3, def: 0.95, agi: 1.3, mag: 0.4, heal: 0.4 },
     weapons: ['claw', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 0.8, agi: 0.5 },
@@ -44,7 +44,7 @@ export const JOBS_R82A = {
   },
   bakuryuha: {
     id: 'bakuryuha', name: 'ばくりゅうはの大よう', kana: 'ばくりゅうはのたいよう', short: '大よう', tier: 3, req: ['inuyasha'], reqSuper: 1, family: 'phys', color: '#8a1a3a',
-    desc: '妖怪の力も、人の心も、どちらも自分のものにした半妖。犬夜叉と、ほかの超級職を1つきわめた者だけがなれる。大ようの力を命令どおりに使いこなし、敵の大技も、物理の大技も、風に巻き込んで返す。',
+    desc: '妖怪の力も、人の心も、どちらも自分のものにした半妖。犬夜叉と、ほかの超級職を1つきわめた者だけがなれる。大ようの力を自由に使いこなし、敵の大技も、物理の大技も、風に巻き込んで返す。',
     mods: { hp: 1.75, mp: 1.0, str: 1.95, def: 1.5, agi: 1.65, mag: 0.7, heal: 1.0 },
     weapons: ['sword', 'claw', 'none'], shield: false, armor: ['cloth', 'gi'], helm: false,
     perLv: { str: 1.5, hp: 1, def: 0.5 },

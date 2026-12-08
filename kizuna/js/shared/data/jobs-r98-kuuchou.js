@@ -13,7 +13,7 @@
 //   trialAdj  … 職業の試練の まぼろしの 強さ（battle-trial.js の PHANTOM_ADJ）
 //   work      … まぼろしの回ろうで 数える 作品（新しい 系統の 方。rivals-r88.js の とびら）
 // この 職業だけの 新しい 戦いの しくみは 作らない（親の しくみ: 火竜をよぶ〈r85bRyu〉・予兆保全〈passive.foresee〉・補助・回復）
-import { RYU_SET } from './abilities-r85b.js?v=87900a092179';
+import { RYU_SET } from './abilities-r85b.js?v=716af353c93b';
 
 const STATUS_ALL = ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'];
 
@@ -31,7 +31,6 @@ export const KIZUNA_KUUCHOU = {
     perLv: { hp: 1.5, str: 0.5, mag: 1, heal: 0.5 },
     // foresee … 天才しせつ管理者と おなじ 予兆保全（敵の 大技の ダメージを へらす。battle.js の foreseeCut）
     passive: { foresee: 0.6 },
-    versatile: true,
     learn: [[1, 'km_ryu'], [2, 'km_mieruka'], [3, 'km_kiba'], [4, 'km_yochou'], [5, 'km_danbou'], [6, 'km_reibou'], [7, 'km_netpuu'], [8, 'km_kanki'], [10, 'kuuchou_master_sig']],
   },
   phantom: {

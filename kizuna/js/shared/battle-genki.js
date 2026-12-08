@@ -2,7 +2,7 @@
 //   ・となえた 人の がわの 生きている みんな（自分・家族・酒場の 仲間・魔物の 仲間・ゲストも）から、今の HPの 10%（GENKI.rate。小数は 切りすて）を もらう
 //     HPが 2 いじょう ある 人は 1 より 少なく しない。だれも HP 1 より 下に ならない（HPが 1 の 人は 出さない）
 //   ・敵 みんなに「もらった HPの 合計 × 倍率（effect.mult）」の 光の ダメージ。魔力・攻撃力は 関係ない
-//     転職の ペナルティ・職業レベルの 威力（powMult。ほかの 技と おなじ。スーパーサイヤ人3 は Lv10 で ×1.36）は かける。
+//     職業レベルの 威力（powMult。ほかの 技と おなじ。スーパーサイヤ人3 は Lv10 で ×1.36）は かける。
 //     技の ランク（skill-tier.js）は 補助・回復の 技 だけ なので かけない
 //     ふりはば ±5%・相手の 耐性・ぼうぎょ（×0.75）・れんけいは 呪文（calcMagic）と おなじ。ボスの ダメージの きまりも battle.js の damage の まま
 //   ・敵が 使う とき（鏡のうつし身・職業の試練の まぼろし）は、1人に 最大HPの GENKI.foeCap まで（ボスの HPは とても 大きいので）
@@ -10,7 +10,7 @@
 //   Lv60〜80 の 4人パーティ・HP満タンで 約890〜1210。幻の職業も 入れた いちばん 強い 全体攻撃の 約1.2〜1.3倍・伝説の 職業の 約1.3〜1.6倍。HP半分なら その 半分
 // テスト: test/genki-r72.test.js
 // （import は skill-identity.js だけ: skill-power.js からも 使う。まぼろしの 分身〈battle-ch4.js の mirageHit〉は battle.js から もらう）
-import { raceMult } from './skill-identity.js?v=87900a092179';
+import { raceMult } from './skill-identity.js?v=716af353c93b';
 
 export const GENKI = { rate: 0.1, foeCap: 0.4 };
 

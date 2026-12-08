@@ -24,10 +24,10 @@
 //   今の 職業が その タグを 持つ 人が うけもてる（今の 職業で 判定は そのまま）。
 //   作品の ネタの 技（おかん・カッパ・魔王と はかい神 など）は、前と おなじ「特別な 組」（職業しばり）の まま。
 //   合体技の id・名前・えんしゅつは そのまま（古い セーブ・お気に入り・dualSeen は こわれない）。作品を またぐ 新しい 技を 13こ 足した
-import { ABILITIES } from './abilities.js?v=87900a092179';
-import { JOBS, ALL_JOBS, jobBases } from './jobs.js?v=87900a092179';
-import { TAG_ORDER, jobsWithTag, tagName } from './job-tags.js?v=87900a092179';
-import { isMasc, jobLabel } from '../job-label.js?v=87900a092179';
+import { ABILITIES } from './abilities.js?v=716af353c93b';
+import { JOBS, ALL_JOBS, jobBases } from './jobs.js?v=716af353c93b';
+import { TAG_ORDER, jobsWithTag, tagName } from './job-tags.js?v=716af353c93b';
+import { isMasc, jobLabel } from '../job-label.js?v=716af353c93b';
 
 // その 職業の 技（ひらめき技も）
 const byJob = (...jobs) => Object.keys(ABILITIES).filter((id) => {
@@ -772,6 +772,31 @@ export function dualOptions(actor, others, weaponOk, { anyGauge = false } = {}) 
     }
   }
   return out;
+}
+
+// 第118回 R2（M6。家族の 答え）: 画面には タグ（空×2 など）を 見せず、いっしょに 出せる 人の 名前を 出す（「ソラ・ミーナと出せる」）。
+//   me と いっしょに その 合体技を 出せる 仲間（mates の 中）の 名前。今の 職業で 見る（MP・ゲージ・ねむり などは 見ない ＝ 今の パーティーの 顔ぶれ だけ）。
+//   me・mates: { id, name, job, mon }。中の タグの しくみ（assign・fitsGroup）は そのまま 使う
+export function dualMateNames(id, me, mates) {
+  const t = DUAL_TECHS[id];
+  if (!t || !me) return [];
+  const canDual = (x) => !!x && (!!JOBS[x.job] || !!x.mon);
+  if (!canDual(me) || !t.need.some((g) => fitsGroup(me, g))) return [];
+  const free = (mates || []).filter((p) => canDual(p) && p.id !== me.id);
+  const n = t.need.length;
+  if (free.length < n - 1) return [];
+  // MP は 見ない（mp を 0 に）・呪文を ふうじられて いるかも 見ない
+  const tt = { ...t, mp: t.mp.map(() => 0), spell: false };
+  const out = new Set();
+  for (const team of combos(free, n - 1)) {
+    if (team.every((p) => out.has(p.name))) continue;
+    if (assign(tt, [me, ...team], null)) for (const p of team) out.add(p.name);
+  }
+  return free.map((p) => p.name).filter((nm, i, a) => out.has(nm) && a.indexOf(nm) === i);
+}
+// 「ソラ・ミーナと出せる」／「今の仲間では出せない」（メニュー・戦いの 説明の まど）
+export function dualMateText(names) {
+  return names?.length ? `${names.join('・')}と出せる` : '今の仲間では出せない';
 }
 
 // 第87回 D班: 1つの 戦いで 1度だけの 合体技（oncePerBattle。ミナデイン）を もう 出した 時の わけ（命令の 一覧・サーバーの ことわり）

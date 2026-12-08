@@ -11,11 +11,11 @@
 //     まだ セットの ない 職業は「おすすめ」で うめる（favRecommend）
 //   ・上の 技を 覚えたら（stats.js の gainJobBattles・ひらめき）、同じ 系れつの 下の 技を 入れかえる（favLearned。skill-line.js）
 //   ・前の セーブ: 今の お気に入りが 今の 職業の セット（16こを こえて いたら 前から 16こ。world/save.js の repairChar → favRepair）
-import { ABILITIES, abilityRole, ELEMENT_ORDER } from './data/abilities.js?v=87900a092179';
-import { JOBS } from './data/jobs.js?v=87900a092179';
-import { skillStdPower } from './skill-sort.js?v=87900a092179';
-import { effectTab } from './skill-tabs.js?v=87900a092179';
-import { skillSupersedes, lineTops } from './skill-line.js?v=87900a092179';
+import { ABILITIES, abilityRole, ELEMENT_ORDER } from './data/abilities.js?v=716af353c93b';
+import { JOBS } from './data/jobs.js?v=716af353c93b';
+import { skillStdPower } from './skill-sort.js?v=716af353c93b';
+import { effectTab } from './skill-tabs.js?v=716af353c93b';
+import { skillSupersedes, lineTops } from './skill-line.js?v=716af353c93b';
 
 export const FAV_MAX = 16;
 
@@ -142,7 +142,7 @@ function jobOwns(job, id) {
 }
 
 // おすすめ（はじめて なる 職業の セット）。learned: 覚えて いる 技
-//   opts.usable(id): 戦いで 使える か（stats.js の battleAbilityOk）・opts.score(id): くらべる 強さ（転職の ペナルティ こみ）
+//   opts.usable(id): 戦いで 使える か（stats.js の battleAbilityOk）・opts.score(id): くらべる 強さ（職業レベルの 威力 こみ）
 //   1. いちばん 強い 攻撃（1体・全体） 2. いちばん 強い 回復（1人・全員・生き返る） 3. その 職業の 技（覚えた じゅん）
 //   4. 属性ごとに いちばん 強い 攻撃（弱点を つける ように） 5. のこりは 強い じゅんの 攻撃・回復（16こ まで）
 //   どれも 系れつの いちばん 上だけ（skill-line.js）。強さが 同じ 時は MP の 少ない ほう

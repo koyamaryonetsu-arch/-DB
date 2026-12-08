@@ -8,22 +8,23 @@
 //   前の「得意な 数値が +1〜2」（jobUpStats）は 使わない（tools/power-table.mjs の 前の しくみの くらべ だけ）
 // ・Lv15・Lv20・Lv25 で しょうごう（jobTitle。メニューの「強さ」に 出る）
 // ・試練の 受け方: ルミナの町の 星の神殿の「試練の番人」（world/job-trials.js）。今の 職業で needLv に なっていると 受けられる
-//   1. 修行 … その 職業の 技を、勝った 戦いで 合計 uses 回 使う（とちゅうの 数は メニューの「強さ」の 職業と「クエスト」）
-//   2. 師しょうのまぼろし … その 職業の 技を 使う 相手（shared/battle-trial.js。鏡のうつし身の しくみ）。負けても お金は へらない
-// ・キャラの jobs[職業] に のこす: tr … クリアした 試練の 数 / tq … 受けている 試練（1・2）/ tn … 修行の 数
+//   師しょうのまぼろし … その 職業の 技を 使う 相手（shared/battle-trial.js。鏡のうつし身の しくみ）。負けても お金は へらない
+//   第118回 K6: 前の「1. 修行（その 職業の 技を 30回・60回・100回 使って 勝つ）」の 段は なくした。試練は まぼろしと 戦う だけ。
+//   修行の とちゅうだった 人（tq・tn）は、すんだ あつかい（すぐ 戦える。repairTrialInfo が tq・tn を けす）
+// ・キャラの jobs[職業] に のこす: tr … クリアした 試練の 数
 //   （家族で 遊んでも 1人ずつ。world/merge.js は 多い ほう、world/save.js が 古い セーブを ととのえる）
-import { JOBS, JOB_MAX_LEVEL, JOB_TOP_LEVEL } from './jobs.js?v=87900a092179';
-import { ABILITIES } from './abilities.js?v=87900a092179';
-import { jobLabel } from '../job-label.js?v=87900a092179';
+import { JOBS, JOB_MAX_LEVEL, JOB_TOP_LEVEL } from './jobs.js?v=716af353c93b';
+import { jobLabel } from '../job-label.js?v=716af353c93b';
 
 export const TRIAL_MIN_TIER = 2;
-// n … 何番目 / name … 名前 / needLv … 受けられる 職業レベル / cap … クリアした あとの 上限 / uses … 修行の 回数 /
+// n … 何番目 / name … 名前 / needLv … 受けられる 職業レベル / cap … クリアした あとの 上限 /
 // enc … 師しょうのまぼろしの 戦い（monsters-trial.js）/ lv … まぼろしの レベル / flag … 受けるのに いる 物語の しるし（その キャラの flags）
+// 第118回 K6: 修行の 回数（uses）は なくした
 export const TRIALS = [
-  { n: 1, name: '一の試練', needLv: 10, cap: 15, uses: 30, enc: 'job_trial_1', lv: 50 },
-  { n: 2, name: '二の試練', needLv: 15, cap: 20, uses: 60, enc: 'job_trial_2', lv: 58 },
+  { n: 1, name: '一の試練', needLv: 10, cap: 15, enc: 'job_trial_1', lv: 50 },
+  { n: 2, name: '二の試練', needLv: 15, cap: 20, enc: 'job_trial_2', lv: 58 },
   // 第65回 D1: 第6章クリアの あと（第7章の 敵は Lv68〜76。まぼろしは Lv70・Lv72 くらいの 家族で 勝てる）
-  { n: 3, name: '三の試練', needLv: 20, cap: 25, uses: 100, enc: 'job_trial_3', lv: 70, flag: 'c6_clear' },
+  { n: 3, name: '三の試練', needLv: 20, cap: 25, enc: 'job_trial_3', lv: 70, flag: 'c6_clear' },
 ];
 // 物語の しるしの 文（試練の番人が 言う）
 export const TRIAL_FLAG_TEXT = { c6_clear: '第6章のたびを終えて' };
@@ -276,7 +277,7 @@ Object.assign(TRIAL_WORDS, {
   ryujin_kenshi: '雷と炎、どちらも大切にする者が竜に選ばれる。',
 });
 // 第98回: きずなの職業（data/jobs-r98-*.js の trial。一覧は kizuna.js。32字 以内）
-import { kizunaMap } from './kizuna.js?v=87900a092179';
+import { kizunaMap } from './kizuna.js?v=716af353c93b';
 Object.assign(TRIAL_WORDS, kizunaMap('trial'));
 export const TRIAL_WORDS_MASC = {
   sailor_moon: '月夜のしんしは、いつでも仲間を守るために現れるのだ。',
@@ -294,40 +295,17 @@ export function trialWords(id, who = null) {
   return (masc && TRIAL_WORDS_MASC[id]) || TRIAL_WORDS[id] || `${jobLabel(id, who)}の道を、真っ直ぐ進むのだ。`;
 }
 
-// ───── 修行（その 職業の 技を 使った 回数） ─────
-// その 職業の 技: 覚える 技（learn）と、その 職業の ひらめき技（abilities の job）
-const skillCache = new Map();
-export function trialSkills(id) {
-  if (skillCache.has(id)) return skillCache.get(id);
-  const set = new Set((JOBS[id]?.learn || []).map(([, a]) => a));
-  for (const [aid, a] of Object.entries(ABILITIES)) if (a.job === id) set.add(aid);
-  for (const aid of [...set]) if (!ABILITIES[aid] || ABILITIES[aid].fieldOnly) set.delete(aid);
-  skillCache.set(id, set);
-  return set;
-}
-// 戦いの 前と あとの 技を 使った 回数（char.skillUse）から、その 職業の 技を 使った 回数
-export function trialUseCount(id, before = {}, after = {}) {
-  let n = 0;
-  for (const aid of trialSkills(id)) n += Math.max(0, int(after?.[aid]) - int(before?.[aid]));
-  return n;
-}
-
 // ───── 試練の じょうたい ─────
-// もどりち: { job, tier, lv, cap, cleared, active（受けている 試練の データ か null）, count, need, ready（修行 おわり）,
-//            next（つぎに 受けられる 試練 か null）, canTake, why（受けられない わけ: 'tier'|'lv'|'story'|'done'|'active'）, all（ぜんぶ クリア）}
+// もどりち: { job, tier, lv, cap, cleared, next（つぎに 受けられる 試練 か null）, canTake（今 まぼろしと 戦える）,
+//            why（受けられない わけ: 'tier'|'lv'|'story'|'done'）, all（ぜんぶ クリア）}
 //   'story' … 職業レベルは たりているが、物語の しるし（TRIALS の flag）が まだ
+//   第118回 K6: 修行の 段を なくした ので、受ける ＝ すぐ 戦える（前の active・count・need・ready は なくした）
 export function trialState(char, id = char?.job) {
   const info = char?.jobs?.[id] || {};
   const lv = info.lv || 1;
   const cleared = trialsCleared(id, info);
-  const base = { job: id, tier: JOBS[id]?.tier || 0, lv, cap: jobCapOf(id, info), cleared, active: null, count: 0, need: 0, ready: false, next: null, canTake: false, why: '', all: false };
+  const base = { job: id, tier: JOBS[id]?.tier || 0, lv, cap: jobCapOf(id, info), cleared, next: null, canTake: false, why: '', all: false };
   if (!trialJob(id)) return { ...base, why: 'tier' };
-  const q = int(info.tq);
-  if (q && q === cleared + 1 && TRIALS[q - 1]) {
-    const T = TRIALS[q - 1];
-    const count = Math.min(T.uses, int(info.tn));
-    return { ...base, active: T, count, need: T.uses, ready: count >= T.uses, why: 'active' };
-  }
   if (cleared >= TRIALS.length) return { ...base, all: true, why: 'done' };
   const next = TRIALS[cleared];
   if (lv < next.needLv) return { ...base, next, why: 'lv' };
@@ -335,34 +313,15 @@ export function trialState(char, id = char?.job) {
   return { ...base, next, canTake: true };
 }
 
-// 試練を 受ける（今の 職業）。もどりち: 受けた 試練 か null
-export function acceptTrial(char, id = char?.job) {
-  const st = trialState(char, id);
-  if (!st.canTake || !char.jobs?.[id]) return null;
-  char.jobs[id].tq = st.next.n;
-  char.jobs[id].tn = 0;
-  return st.next;
-}
-
-// 修行の 数を たす（勝った 戦い。今の 職業の 受けている 試練だけ）。もどりち: { trial, from, to, need, done（ちょうど おわった）} か null
-export function addTrialUses(char, id, n) {
-  if (!(n > 0) || char?.job !== id) return null;
-  const st = trialState(char, id);
-  if (!st.active || st.ready) return null;
-  const to = Math.min(st.need, st.count + int(n));
-  char.jobs[id].tn = to;
-  return { trial: st.active, from: st.count, to, need: st.need, done: to >= st.need };
-}
-
 // 師しょうのまぼろしに 勝った: 試練クリア（上限が 上がる）。もどりち: { trial, cap } か null
 export function clearTrial(char, id) {
   const st = trialState(char, id);
-  if (!st.active || !st.ready) return null;
+  if (!st.canTake || !char.jobs?.[id]) return null;
   const info = char.jobs[id];
-  info.tr = st.active.n;
+  info.tr = st.next.n;
   delete info.tq;
   delete info.tn;
-  return { trial: st.active, cap: jobCapOf(id, info) };
+  return { trial: st.next, cap: jobCapOf(id, info) };
 }
 
 // 古い セーブ・合わせた データの 職業の 項目を ととのえる（world/save.js の repairChar）
@@ -380,14 +339,9 @@ export function repairTrialInfo(id, info) {
   info.lv = Math.min(lv, tr ? TRIALS[tr - 1].cap : JOB_MAX_LEVEL);
   if (tr) info.tr = tr;
   else delete info.tr;
-  const q = int(info.tq);
-  if (q && q === tr + 1 && TRIALS[q - 1]) {
-    info.tq = q;
-    info.tn = Math.min(TRIALS[q - 1].uses, int(info.tn));
-  } else {
-    delete info.tq;
-    delete info.tn;
-  }
+  // 第118回 K6: 修行の 段は なくした。受けていた 試練（tq）と 修行の 数（tn）は すてる（すんだ あつかい。番人に 話すと すぐ 戦える）
+  delete info.tq;
+  delete info.tn;
   return info;
 }
 
@@ -397,13 +351,7 @@ export function mergeTrialInfo(id, a = {}, t = {}) {
   if (!trialJob(id)) return out;
   const tr = Math.max(trialsCleared(id, a), trialsCleared(id, t));
   if (tr) out.tr = tr;
-  // 受けている 試練は、クリアの 数の つぎの もの だけ。修行の 数は 多い ほう
-  const q = tr + 1;
-  const tn = [a, t].filter((x) => int(x?.tq) === q).map((x) => int(x.tn));
-  if (tn.length && TRIALS[q - 1]) {
-    out.tq = q;
-    out.tn = Math.min(TRIALS[q - 1].uses, Math.max(...tn));
-  }
+  // 第118回 K6: 修行の 段は なくした（tq・tn は 合わせない）
   return out;
 }
 

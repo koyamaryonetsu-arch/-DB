@@ -1,57 +1,57 @@
 // たたかいの AI（モンスター と サポートなかま）
-import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=87900a092179';
+import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=716af353c93b';
 // 推理（deduce）の 属性・運しだいの 技を オートで 使う（第26回）
-import { deduceElement } from './data/abilities-jobs6.js?v=87900a092179';
-import { mpCost, penaltyFor, weaponOk, comboAllowed } from './stats.js?v=87900a092179';
-import { skillMods } from './skill-tier.js?v=87900a092179';
+import { deduceElement } from './data/abilities-jobs6.js?v=716af353c93b';
+import { mpCost, jobPower, weaponOk, comboAllowed } from './stats.js?v=716af353c93b';
+import { skillMods } from './skill-tier.js?v=716af353c93b';
 // 第87回 A班: 回復の 魔力の 伸び（battle.js の heal と おなじ。pow-scale.js）
-import { powScaleFor } from './pow-scale.js?v=87900a092179';
+import { powScaleFor } from './pow-scale.js?v=716af353c93b';
 // 第4章の まぼろしの分身と 月の鏡（battle-ch4.js）
-import { mirageAction, mirrorPlan } from './battle-ch4.js?v=87900a092179';
+import { mirageAction, mirrorPlan } from './battle-ch4.js?v=716af353c93b';
 // 第4章 Step 6 の 砂に もぐる 魔物（battle-ch4.js）
-import { burrowSurface, burrowPlan } from './battle-ch4.js?v=87900a092179';
+import { burrowSurface, burrowPlan } from './battle-ch4.js?v=716af353c93b';
 // 第4章 Step 7 の 砂の底の神殿と モルガナ（battle-temple.js）
-import { templeAction, templeCond, templePlan, templeAdjust, veilBolt, waveIgnored } from './battle-temple.js?v=87900a092179';
-import { labPlan, labIgnored } from './battle-lab.js?v=87900a092179';
+import { templeAction, templeCond, templePlan, templeAdjust, veilBolt, waveIgnored } from './battle-temple.js?v=716af353c93b';
+import { labPlan, labIgnored } from './battle-lab.js?v=716af353c93b';
 // 第5章 Step 2 の 星の番人アルゴス（見通しの目。battle-ch5.js）
-import { towerCond, towerPlan } from './battle-ch5.js?v=87900a092179';
+import { towerCond, towerPlan } from './battle-ch5.js?v=716af353c93b';
 // 第5章 Step 5 の ノクトの影（職業の まね。battle-nocto.js）
-import { noctoAction } from './battle-nocto.js?v=87900a092179';
+import { noctoAction } from './battle-nocto.js?v=716af353c93b';
 // 第5章 Step 6・7 の ノクト（1回目。合体技の 前ぶれ）と「手をのばす」（battle-earth.js）
-import { earthAction, reachPlan } from './battle-earth.js?v=87900a092179';
+import { earthAction, reachPlan } from './battle-earth.js?v=716af353c93b';
 // 第5章 Step 9 の 魔王ソリトゥス（きずなを食べる・終わらない夜の 前ぶれ。battle-final.js）
-import { finalAction } from './battle-final.js?v=87900a092179';
+import { finalAction } from './battle-final.js?v=716af353c93b';
 // 第37回 A: 闘技場の 王者の しかけを 知っている 人（シミュレーター。battle-arena.js）
-import { arenaPlan, arenaAdjust } from './battle-arena.js?v=87900a092179';
+import { arenaPlan, arenaAdjust } from './battle-arena.js?v=716af353c93b';
 // 第2部 第6章 Step 5: カリヨンの 時のかねが 近い ときは 強くする 技を 使わない（鳴ると 消える。battle-tokei.js）
-import { tokeiQuiet } from './battle-tokei.js?v=87900a092179';
+import { tokeiQuiet } from './battle-tokei.js?v=716af353c93b';
 // 第82回 A: 犬夜叉の 系統の オート（おすわり！・ばくりゅうはの かまえ・風の技。battle-r82a.js）
-import { r82aPlan } from './battle-r82a.js?v=87900a092179';
+import { r82aPlan } from './battle-r82a.js?v=716af353c93b';
 // 第82回 B班: YAIBA の 系統の 玉がえ・かみなり雲・きょだい化（battle-r82b.js）
-import { r82bPlan } from './battle-r82b.js?v=87900a092179';
+import { r82bPlan } from './battle-r82b.js?v=716af353c93b';
 // 第83回 B班: ぬ〜べ〜の 系統の オート（おにの手を 出す・ふういんしなおす・かんのんきょう・おふだ。battle-r83b.js）
-import { r83bPlan, r83bSeal } from './battle-r83b.js?v=87900a092179';
+import { r83bPlan, r83bSeal } from './battle-r83b.js?v=716af353c93b';
 // 第83回 A班: 封神演義の 系統の 作戦・先読みの策・強化ふうじ・太極図・軍師の号令・ほう神計画（battle-r83a.js）
-import { r83aPlan } from './battle-r83a.js?v=87900a092179';
+import { r83aPlan } from './battle-r83a.js?v=716af353c93b';
 // 第84回 B班: らんま1/2 の 系統の すがた・飛竜しょう天は・かけひき・心の水・敵前だい逃亡・手数の 技（battle-r84b.js）
-import { r84bPlan } from './battle-r84b.js?v=87900a092179';
+import { r84bPlan } from './battle-r84b.js?v=716af353c93b';
 // 第84回 A班: 幽☆遊☆白書の 系統の れい丸（ざこに 使わない・ぜんぶ うつ 技は まんたんの 時・0 なら ためる）・仲間のために（battle-r84a.js）
-import { r84aPlan, r84aAdjust, reiOk } from './battle-r84a.js?v=87900a092179';
+import { r84aPlan, r84aAdjust, reiOk } from './battle-r84a.js?v=716af353c93b';
 // 第85回 B班: 烈火の炎の 系統の 火竜をよぶ（たおれた 仲間 ＝ れっしん・前ぶれ ＝ まどか・ボス ＝ こくう／さいは・敵が 多い ＝ なだれ・強い 敵 1体 ＝ ほむら）・姫を守る忍び（battle-r85b.js）
-import { r85bPlan } from './battle-r85b.js?v=87900a092179';
+import { r85bPlan } from './battle-r85b.js?v=716af353c93b';
 // 第85回 A班: スレイヤーズの 系統の となえる・大砲の 呪文・定食（battle-r85a.js）
-import { r85aPlan, r85aLocked } from './battle-r85a.js?v=87900a092179';
+import { r85aPlan, r85aLocked } from './battle-r85a.js?v=716af353c93b';
 // 第86回 B班: 幻の職業 天下一の格闘王（れい丸・しょう天は・かけひき・見切りのかまえ）・混とんの大軍師（大魔法の時間・太極・ギガ・スレイブ・みんなでとなえる。battle-r86b.js）
-import { r86bPlan } from './battle-r86b.js?v=87900a092179';
+import { r86bPlan } from './battle-r86b.js?v=716af353c93b';
 // 第86回 A班: 幻の職業 2つの オート（この 2つの 職業の 技だけを 見る。battle-r86a.js）
-import { r86aPlan } from './battle-r86a.js?v=87900a092179';
+import { r86aPlan } from './battle-r86a.js?v=716af353c93b';
 // 第98回: きずなの職業の オート（職業ごとの 計画の 一覧は battle-kizuna.js）
-import { kizunaPlan } from './battle-kizuna.js?v=87900a092179';
+import { kizunaPlan } from './battle-kizuna.js?v=716af353c93b';
 // 第88回 M1班: 魔王の 天地魔闘の構え（敵の 大技の 前ぶれが ある 時に ときどき。battle-r88m.js）
-import { r88mPlan } from './battle-r88m.js?v=87900a092179';
+import { r88mPlan } from './battle-r88m.js?v=716af353c93b';
 // 第96回 T班 第2便: ヒントの 3だんが ある ボス（第6〜8章 など。data/boss-hints.js の キー ＝ 決まった 戦いの id）
-import { BOSS_HINTS } from './data/boss-hints.js?v=87900a092179';
-import { FIXED_ENCOUNTERS } from './data/encounters.js?v=87900a092179';
+import { BOSS_HINTS } from './data/boss-hints.js?v=716af353c93b';
+import { FIXED_ENCOUNTERS } from './data/encounters.js?v=716af353c93b';
 
 // さくせん
 // 第96回 T班（家族の 声）: 作戦ごとに 技の えらび方（mode）を 分けた。キーと 名前は かえない（セーブに 入って いる）。
@@ -61,7 +61,7 @@ import { FIXED_ENCOUNTERS } from './data/encounters.js?v=87900a092179';
 //   docs/plan-r111-tactics.md
 //   mode … 'aggressive' いちばん 大きな ダメージ（MPは 見ない）／'balanced' よく きく 技 ＋ 回復／
 //          'heal' HP 9わり いかの 仲間が いたら 回復を 先に（第106回 8わり → 9わり）（ほかは balanced と 同じ）／'savemp' とって おく MP を 切らさない／
-//          'legacy' 前の えらび方（mpWeight で MP を 重く 見る。じゅもんせつやく・敵の がわの うつし身）
+//          'legacy' 前の えらび方（mpWeight で MP を 重く 見る。敵の がわの うつし身。第118回で じゅもんせつやく は なくした）
 //   healAt … HP の わりあいが これ いか の 仲間を 回復する
 //   costK … ふつうの 戦いで ダメージ ÷ MP を 見る 強さ（MP は 最大MP との わりあい）
 //   hardMp … ボスなど 長い 戦い（fightWeight の hard）では MP を 前と 同じ 重さ（mpWeight）で 見る（長い 戦いで MP を 切らさない。
@@ -78,7 +78,7 @@ export const TACTICS = {
   variety: { name: 'いろいろやろうぜ', desc: '強くする技・弱くする技・ねむらせる技などもまぜて戦う。HP5わり以下で回復', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, support: 'many', buffs: true, debuffs: true },
   // 第96回 T班: 新しい 作戦（MP を 切らさない）
   savemp: { name: 'MPせつやく', desc: '十分に効く技の中で、MPが少ない技を使う。回復の分のMPは残す。ほかはバッチリと同じ', mode: 'savemp', healAt: 0.5, mpWeight: 0.04, support: 'few' },
-  nomp: { name: 'じゅもんせつやく', desc: 'MPをほとんど使わない。強くする技などは使わない', mode: 'legacy', healAt: 0.4, mpWeight: 0.5, support: 'none' },
+  // 第118回 R2（K1。家族の 答え）: じゅもんせつやく（nomp）は なくした。作戦は 6つ。前の セーブの nomp は MPせつやく（TACTIC_ALIAS）
   // なかま だけ: じぶんで コマンドを えらぶ（オートの ときは バッチリがんばれ）
   manual: { name: 'めいれいさせろ', desc: '自分でコマンドを選ぶ（仲間だけ。オートの時はバッチリがんばれ）', mode: 'balanced', healAt: 0.5, mpWeight: 0.04, costK: 3, hardMp: true, support: 'few', manual: true },
 };
@@ -108,11 +108,31 @@ export function tacticsItemHtml(x) {
 }
 // 知らない キー（古い セーブ・新しい サーバーで 足した キー）は バッチリがんばれ
 export const isTactic = (k) => typeof k === 'string' && Object.hasOwn(TACTICS, k);
+// 第118回 R2（K1）: なくした 作戦の 読みかえ（じゅもんせつやく → MPせつやく）。docs/plan-r118-trim.md
+export const TACTIC_ALIAS = Object.freeze({ nomp: 'savemp' });
+// 作戦の キーを 今の 形に（なくした 作戦は 読みかえ。ほかの キーは その まま）
+export const normTactic = (k) => (typeof k === 'string' && Object.hasOwn(TACTIC_ALIAS, k) ? TACTIC_ALIAS[k] : k);
+// 自分・仲間（馬車・あずかり所も）の 作戦を 読みかえる（ロードの とき。world.js の normalizeChar）。かえた 数を かえす
+export function migrateTacticsAll(c) {
+  let n = 0;
+  const fix = (x) => {
+    if (!x || typeof x !== 'object') return;
+    const t = normTactic(x.tactics);
+    if (t !== x.tactics) {
+      x.tactics = t;
+      n++;
+    }
+  };
+  fix(c);
+  for (const e of [...(Array.isArray(c?.companions) ? c.companions : []), ...(Array.isArray(c?.storage) ? c.storage : [])]) fix(e?.char);
+  return n;
+}
 // 第111回 A班: ボスでも ふつうの 敵でも 同じ 作戦（第96回 T班 第2便の「しくみの ある ボスで みんな オート なら どの 作戦でも 前の
 //   バッチリがんばれ」は やめた。家族の 声「ふつうの 敵と ボスで ふるまいが ちがいすぎる」）。b は 前の 呼び方の ため のこす
 export function tacticsOf(c, b = null) {
   if (c?.mirrorOf || c?.mimic) return (typeof c.tactics === 'string' && Object.hasOwn(LEGACY_TACTICS, c.tactics)) ? LEGACY_TACTICS[c.tactics] : LEGACY_TACTICS.balanced;
-  return isTactic(c?.tactics) ? TACTICS[c.tactics] : TACTICS.balanced;
+  const k = normTactic(c?.tactics);
+  return isTactic(k) ? TACTICS[k] : TACTICS.balanced;
 }
 // 第96回 T班 第2便: しくみの ある ボスの 戦いか（「しくみを 知らないと 勝てない」ように 強さを 合わせた ボス）
 //   第111回 A班: 作戦は かえなく なった（tacticsOf）。見分けだけ のこす（テスト・これからの しくみ）
@@ -811,7 +831,7 @@ function chooseAttack(b, c, tac, foes) {
     if (eff.type !== 'phys' && eff.type !== 'magic' && eff.type !== 'drainHp' && eff.type !== 'destroy' && eff.type !== 'deduce' && !(eff.type === 'random' && a.autoRandom)) continue;
     if (eff.recoil && c.hp / c.maxHp < 0.5) continue; // もろばぎりは HPが すくない ときは つかわない
     const mp = mpCost(c.penChar, id);
-    const pow = penaltyFor(c.penChar, id).powMult;
+    const pow = jobPower(c.penChar, id);
     // はかい（destroy）: ボス・メタル いがいは けしさる（のこりの HP × 成功の わりあい）。ボス・メタルには 大きな ダメージ
     if (eff.type === 'destroy') {
       if (a.target !== 'enemy') continue;
@@ -895,7 +915,7 @@ function chooseAttack(b, c, tac, foes) {
         if (mp > c.mp) continue;
         if (save && !saveOk(b, c, sk, mpCost(c.penChar, sp))) continue;
         const spA = ABILITIES[sp], skA = ABILITIES[sk];
-        const spPow = penaltyFor(c.penChar, sp).powMult, skPow = penaltyFor(c.penChar, sk).powMult;
+        const spPow = jobPower(c.penChar, sp), skPow = jobPower(c.penChar, sk);
         for (const t of foes) {
           const r = b.calcPhys(c, t, { ...skA.effect, element: spA.effect.element }, skPow, spA.effect.element, true);
           const m = b.calcMagic(c, t, spA.effect, spPow, true);

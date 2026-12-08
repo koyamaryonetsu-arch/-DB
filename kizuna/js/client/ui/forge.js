@@ -11,25 +11,25 @@
 //   第117回 G1班: 錬金がまを なくした。限界突破は 新しくは できない。
 //   効果:     +3・+5 まで 鍛えた 装備の「効果の わく」に 素材を 入れる（data/forge-fx.js。素材で 効果が 決まる）
 //             だれの → どの 装備（わくの ようす）→ どの わく → どの 素材（つく 効果・いる 物）→「入れるか？」→ トン、トン…キラリ！
-import { sourcesFlow } from './sources.js?v=87900a092179';
-import { salvageOf } from '../../shared/data/salvage.js?v=87900a092179';
-import { el, esc } from './dom.js?v=87900a092179';
-import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=87900a092179';
-import { request } from './shop.js?v=87900a092179';
-import { rankText } from './info.js?v=87900a092179';
-import { rareNameHtml } from './rarity.js?v=87900a092179';
-import { ITEMS } from '../../shared/data/items.js?v=87900a092179';
-import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=87900a092179';
-import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=87900a092179';
+import { sourcesFlow } from './sources.js?v=716af353c93b';
+import { salvageOf } from '../../shared/data/salvage.js?v=716af353c93b';
+import { el, esc } from './dom.js?v=716af353c93b';
+import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=716af353c93b';
+import { request } from './shop.js?v=716af353c93b';
+import { rankText } from './info.js?v=716af353c93b';
+import { rareNameHtml } from './rarity.js?v=716af353c93b';
+import { ITEMS } from '../../shared/data/items.js?v=716af353c93b';
+import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=716af353c93b';
+import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=716af353c93b';
 // 第88回: 生まれ変わりの 条件（竜神の玉を 持つ など。shared/gear-r88.js）
-import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=87900a092179';
-import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=87900a092179';
-import { setForgeViewer } from '../../shared/data/forge.js?v=87900a092179';
+import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=716af353c93b';
+import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=716af353c93b';
+import { setForgeViewer } from '../../shared/data/forge.js?v=716af353c93b';
 // 第117回 G1班: 効果の わく（shared/data/forge-fx.js）
-import { GEAR_FX, fxText, fxListOf, baseOf } from '../../shared/data/gear-fx.js?v=87900a092179';
-import { FX_SLOT_PLUS, FX_SLOT_HELP, fxSlotCount, fxSlotsOpen, fxNextSlotPlus, fxMatsFor, fxSlotCost, fxSlotBlock, fxSlotV, fxPart } from '../../shared/data/forge-fx.js?v=87900a092179';
-import { computeStats, itemCount } from '../../shared/stats.js?v=87900a092179';
-import { boardIconURL } from '../render/boards.js?v=87900a092179';
+import { GEAR_FX, fxText, fxListOf, baseOf } from '../../shared/data/gear-fx.js?v=716af353c93b';
+import { FX_SLOT_PLUS, FX_SLOT_HELP, fxSlotCount, fxSlotsOpen, fxNextSlotPlus, fxMatsFor, fxSlotCost, fxSlotBlock, fxSlotV, fxPart } from '../../shared/data/forge-fx.js?v=716af353c93b';
+import { computeStats, itemCount } from '../../shared/stats.js?v=716af353c93b';
+import { boardIconURL } from '../render/boards.js?v=716af353c93b';
 
 const BONUS_NAMES = { str: '力', def: '身の守り', agi: '素早さ', mag: '攻撃魔力', heal: '回復魔力', hp: '最大HP', mp: '最大MP' };
 
@@ -40,7 +40,7 @@ export function bindForgeViewer(game) {
 
 const HINTS = {
   craft: '素材とゴールドで、店では売っていない物を作る。\n装備のほか、薬や素材も作れる。\n物語が進むと、作れる物が増える。',
-  upgrade: `店では買えない装備（★2から）を鍛える。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、鍛えられない。\n鍛えられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n+${FX_SLOT_PLUS[0]}と+${FX_SLOT_PLUS[1]}で、効果のわくが1つずつ開く。`,
+  upgrade: `店では買えない装備（★2から）を鍛える。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、鍛えられない。\n鍛えられる回数は、装備の★の数で決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n+${FX_SLOT_PLUS[0]}と+${FX_SLOT_PLUS[1]}で、効果のわくが1つずつ開く。`,
   fx: `${FX_SLOT_HELP}\n（今ついている効果は、そのまま）`,
   salvage: 'いらない装備（★2から）を分解して、素材にもどす。\n鍛える時に使う素材が手に入る。\n店の品（★1）・ボスの品・装備している物は分解できない。',
   exit: '',
@@ -270,7 +270,7 @@ function upgradeBox(game, cand) {
   box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: title }), el('span', { class: 'rk', text: rankText(cand.id) })));
   if (!cost) {
     if (cand.who) box.append(el('div', { class: 'small muted', text: `${cand.whoName}が装備している` }));
-    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上は鍛えられない。\n（この装備は+${maxPlus(cand.id)}まで。ランクが高い装備ほど、たくさん鍛えられる）` : 'これは鍛えられない。' }));
+    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上は鍛えられない。\n（この装備は+${maxPlus(cand.id)}まで。★が多い装備ほど、たくさん鍛えられる）` : 'これは鍛えられない。' }));
     box.append(slotLine(cand.id, cand.char));
     return box;
   }

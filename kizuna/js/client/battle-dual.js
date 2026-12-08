@@ -2,16 +2,16 @@
 //  ・コマンドの「合体技」の 一覧（第31回: 行は 技の 名前だけ 大きく。だれと・何人で・よやくか・必要な 職業は 説明の まどに）
 //  ・家族から さそわれた ときの「参加する！／ことわる」
 //  ・出す ときの カットインと とどめの えんしゅつ（render/dualfx.js）
-import { el, esc, ListMenu, toast } from './ui/dom.js?v=87900a092179';
-import { ABILITIES, ELEMENT_NAMES } from '../shared/data/abilities.js?v=87900a092179';
-import { comboAllowed, weaponOk } from '../shared/stats.js?v=87900a092179';
-import { dualOptions, dualKnown, dualNeedText, dualNeedLabel, dualOnceReason } from '../shared/data/dual.js?v=87900a092179';
+import { el, esc, ListMenu, toast } from './ui/dom.js?v=716af353c93b';
+import { ABILITIES, ELEMENT_NAMES } from '../shared/data/abilities.js?v=716af353c93b';
+import { comboAllowed, weaponOk } from '../shared/stats.js?v=716af353c93b';
+import { dualOptions, dualKnown, dualMateText, dualOnceReason } from '../shared/data/dual.js?v=716af353c93b';
 // 第33回: 男の子の 美少女戦士が 入る ときは 名前・説明が かわる（shared/ability-label.js）
-import { dualFor } from '../shared/ability-label.js?v=87900a092179';
-import { faceURL } from './field.js?v=87900a092179';
-import { targetText } from './ui/info.js?v=87900a092179';
-import { playDualCutin, playDualFinale, cutMs, dualFxOf, addDualCss } from './render/dualfx.js?v=87900a092179';
-import { BW, BH } from './render/battlefx.js?v=87900a092179';
+import { dualFor } from '../shared/ability-label.js?v=716af353c93b';
+import { faceURL } from './field.js?v=716af353c93b';
+import { targetText } from './ui/info.js?v=716af353c93b';
+import { playDualCutin, playDualFinale, cutMs, dualFxOf, addDualCss } from './render/dualfx.js?v=716af353c93b';
+import { BW, BH } from './render/battlefx.js?v=716af353c93b';
 
 const SECRET = '効果は？？？（一度使うと分かる）';
 // その くみあわせ（o.who … 出す 人の id）むけの 合体技
@@ -36,16 +36,18 @@ export function myDualOptions(v, a) {
   return dualOptions(info(a), others.map(info), weaponOk, { anyGauge: true }).sort((x, y) => y.size - x.size);
 }
 
-// 説明の まど（3行まで）: 人数・属性・相手・いっしょに 出す 人（よやく）／必要な 職業・MP／効果
-export function dualInfo(v, o, more = 0) {
+// 説明の まど（3行まで）: 人数・属性・相手・いっしょに 出せる 人（よやく）／MP／効果
+// 第118回 R2（M6）: 必要な タグ（空×2 など）は 見せず、いっしょに 出せる 人の 名前（「ソラ・ミーナと出せる」。list … 同じ 技の くみあわせ ぜんぶ）
+export function dualInfo(v, o, list = null) {
   const t = techOf(v, o);
   const tags = [sizeLabel(o.size || 2), ELEMENT_NAMES[o.element], targetText(t)].filter(Boolean).join('・');
   const when = o.now ? '' : '（よやく）';
-  const others = more > 0 ? `（ほか${more}通り）` : '';
+  const names = [...new Set((list?.length ? list : [o]).flatMap((x) => (x.partners || [x.partner]).map((id) => v.c.get(id)?.name).filter(Boolean)))];
+  const who = dualMateText(names.length ? names : [o.partnerName]);
   const desc = dualKnown(v.game.me, o.id) ? t.desc : SECRET;
   // 第87回 D班: 1度だけの 合体技（ミナデイン）を もう 出した: わけを 先に
-  if (v.dualUsed?.has(o.id)) return `【${dualOnceReason(o.id)}】\n${dualNeedLabel(o.id)}：${dualNeedText(o.id, true, v.myActor)}　MP ${o.mp.join('＋')}\n${desc}`;
-  return `【${tags}】${o.partnerName}と一緒に${when}${others}\n${dualNeedLabel(o.id)}：${dualNeedText(o.id, true, v.myActor)}　MP ${o.mp.join('＋')}\n${desc}`;
+  if (v.dualUsed?.has(o.id)) return `【${dualOnceReason(o.id)}】\n${who}　MP ${o.mp.join('＋')}\n${desc}`;
+  return `【${tags}】${who}${when}\nMP ${o.mp.join('＋')}\n${desc}`;
 }
 
 // 合体技の 一覧（コマンド → 合体技）。行は 技の 名前だけ（大きく）。おなじ 技を 出せる 仲間の くみあわせが いくつか ある ときは、
@@ -88,7 +90,7 @@ export function dualMenu(v, opts) {
       (x) => fire(x.value), () => dualMenu(v, myDualOptions(v, v.myActor)), `「${t.name}」をだれと出す？`, (x) => { if (x) v.info(dualInfo(v, x.value)); });
   }, () => v.openCommand(), '合体技（一緒に出す人の番を使う）', (it) => {
     if (!it) return;
-    v.info(dualInfo(v, it.value[0], it.value.length - 1));
+    v.info(dualInfo(v, it.value[0], it.value));
   });
 }
 

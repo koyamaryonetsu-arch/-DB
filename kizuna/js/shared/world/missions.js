@@ -12,12 +12,12 @@
 import {
   MISSIONS, WEEK_PICK, weekNo, weekStart, daysLeft, missionText, openKinds, pickWeek, weekReward,
   MILESTONES, milestoneOf, nextMilestone, earnedOf, wornTitle, DAY_MS,
-} from '../data/missions.js?v=87900a092179';
-import { MONSTERS } from '../data/monsters.js?v=87900a092179';
-import { ITEMS } from '../data/items.js?v=87900a092179';
-import { MAPS } from '../maps/index.js?v=87900a092179';
-import { addItem } from '../stats.js?v=87900a092179';
-import { partyOf } from './party.js?v=87900a092179';
+} from '../data/missions.js?v=716af353c93b';
+import { MONSTERS } from '../data/monsters.js?v=716af353c93b';
+import { ITEMS } from '../data/items.js?v=716af353c93b';
+import { MAPS } from '../maps/index.js?v=716af353c93b';
+import { addItem } from '../stats.js?v=716af353c93b';
+import { partyOf } from './party.js?v=716af353c93b';
 
 const HIST_MAX = 12;
 const FLOOR_MAX = 300;
@@ -163,7 +163,7 @@ export function missionBump(world, chars, kind, amount = 1) {
 function announce(world, text, chat, key) {
   world.broadcast?.({ t: 'toast', text, sfx: 'bond', afterBattle: true });
   world.broadcast?.({ t: 'chat', from: '家族ミッション', sid: null, text: chat });
-  world.boardPost?.({ kind: 'mission', by: '家族', charId: 'family', key, title: chat, detail: 'メニューの「家族ミッション」で、ごほうびを受け取れる。' });
+  world.boardPost?.({ kind: 'mission', by: '家族', charId: 'family', key, title: chat, detail: 'メニューの「冒険」→「家族ミッション」で、ごほうびを受け取れる。' });
 }
 
 function done(world, w, i) {
@@ -171,7 +171,7 @@ function done(world, w, i) {
   const st = missionState(world);
   st.total.done++;
   const text = missionText(w.list[i].k, w.list[i].need);
-  announce(world, `★家族ミッション達成！\n「${text}」\nメニューの「家族ミッション」で、ごほうびを受けとろう`, `「${text}」を達成！`, `m${w.no}_${i}`);
+  announce(world, `★家族ミッション達成！\n「${text}」\nメニューの「冒険」→「家族ミッション」で、ごほうびを受けとろう`, `「${text}」を達成！`, `m${w.no}_${i}`);
   if (!w.full && w.at.every((x) => x > 0)) {
     w.full = world.now();
     st.total.full++;

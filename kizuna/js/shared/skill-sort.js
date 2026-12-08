@@ -1,5 +1,5 @@
 // 第69回: 技の ならび（家族の ことば「技の並びを、ダメージ、回復倍率が低いの昇順にして。職業補正は無しで、標準の技の強さベースで」）
-//   ・職業の ほせい（転職の ペナルティ・職業レベル・上の 職業の 強さ）も、その 人の 強さも 入れない。
+//   ・職業の ほせい（職業レベル・上の 職業の 強さ）も、その 人の 強さも 入れない。
 //     みんな おなじ「ふつうの キャラ」（STD）が 使った ときの、だいたいの ダメージ・回復の 量で くらべる。
 //     （物理の 倍率の 技と、数で きまる 呪文・回復が くらべられる。ふりはばは まんなか、何回も あたる 技は 回数を かける、
 //      いくつも 効果の ある 技は たす。ダメージも 回復も おなじ ものさし）
@@ -7,12 +7,12 @@
 //   ・おなじ ときは MPの 少ない ほう → 覚えた じゅん
 // しきは shared/battle.js の calcPhys・calcMagic・healAmountOf と おなじ（会心・耐性・守りの バフは 入れない）
 // テスト: test/skill-menu-r69.test.js
-import { ABILITIES } from './data/abilities.js?v=87900a092179';
-import { REGEN_BASE } from './buff-acts.js?v=87900a092179';
+import { ABILITIES } from './data/abilities.js?v=716af353c93b';
+import { REGEN_BASE } from './buff-acts.js?v=716af353c93b';
 // 第72回: 元気玉（みんなの HPを 10%ずつ 集める。battle-genki.js）
-import { genkiTotal } from './battle-genki.js?v=87900a092179';
+import { genkiTotal } from './battle-genki.js?v=716af353c93b';
 // 第87回 A班: 呪文・回復の 魔力の 伸び（battle.js と おなじ 式。pow-scale.js）
-import { powScaleOf } from './pow-scale.js?v=87900a092179';
+import { powScaleOf } from './pow-scale.js?v=716af353c93b';
 
 // ふつうの キャラ（どの 技も この 強さで くらべる）
 //   atk: 攻撃力・foeDfn: 相手の 守備力・mag: 魔力・heal: 回復魔力・maxHp: 生き返る 人の 最大HP・mp: のこりの MP（マダンテ）・lv: レベル（銭投げ）

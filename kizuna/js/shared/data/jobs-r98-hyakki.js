@@ -39,7 +39,7 @@ export const KIZUNA_HYAKKI = {
     hyk_daiyou: {
       name: '大よう化・百き', kana: 'だいようかひゃっき', kind: 'skill', job: 'hyakki_taishou', mp: 14, target: 'self', role: 'sup',
       effect: { type: 'daiyoukai', turns: 3, mult: 1.4 },
-      desc: '妖怪の大将の力を、心でおさえたまま引き出す。3回行動する間、命令を聞いたまま、攻撃力と素早さが上がる。', cast: '{a}の目が金色に光った…でも、心はそのままだ！', anim: 'charge',
+      desc: '妖怪の大将の力を、心でおさえたまま引き出す。3回行動する間、攻撃力と素早さが上がる。', cast: '{a}の目が金色に光った…でも、心はそのままだ！', anim: 'charge',
     },
     hyk_bakuryu: {
       name: '百きのばくりゅうは', kana: 'ひゃっきのばくりゅうは', kind: 'skill', job: 'hyakki_taishou', mp: 26, target: 'enemies', role: 'dmg',

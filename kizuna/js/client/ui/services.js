@@ -1,56 +1,59 @@
 // お店・転職・酒場・でんごんばん・ほしのかけら・きょうかい の がめん
-import { el, ListMenu, toast, askText, confirmBox, esc } from './dom.js?v=87900a092179';
+import { el, ListMenu, toast, askText, confirmBox, esc, markProgScroll } from './dom.js?v=716af353c93b';
 // 第106回: 転職の「だれが転職する？」の 帯の CSS
-import './r106-css.js?v=87900a092179';
-import { ITEMS } from '../../shared/data/items.js?v=87900a092179';
-import { SUPER_ORDER, LEGEND_ORDER, TIER_ORDERS, TIER_NAMES, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobReqText, jobReqSets, jobBodyOk, BODY_NAMES, superMasteredCount } from '../../shared/data/jobs.js?v=87900a092179';
-import { ABILITIES } from '../../shared/data/abilities.js?v=87900a092179';
-import { abilityFor } from '../../shared/ability-label.js?v=87900a092179';
-import { jobFor, jobLabel, jobHint } from '../../shared/job-label.js?v=87900a092179';
-import { salonUI } from './salon.js?v=87900a092179';
-import { vehicleShopUI } from './vehicles.js?v=87900a092179';
-import { itemCount, learnedAbilities, jobUnlocked, jobProgress, jobKnown, jobMastered, canEquip } from '../../shared/stats.js?v=87900a092179';
-import { TRIALS } from '../../shared/data/job-trials.js?v=87900a092179';
+import './r106-css.js?v=716af353c93b';
+import { ITEMS } from '../../shared/data/items.js?v=716af353c93b';
+import { SUPER_ORDER, LEGEND_ORDER, TIER_NAMES, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobReqText, jobReqSets, jobBodyOk, BODY_NAMES, superMasteredCount } from '../../shared/data/jobs.js?v=716af353c93b';
+import { ABILITIES } from '../../shared/data/abilities.js?v=716af353c93b';
+import { abilityFor } from '../../shared/ability-label.js?v=716af353c93b';
+import { jobFor, jobLabel, jobHint } from '../../shared/job-label.js?v=716af353c93b';
+import { salonUI } from './salon.js?v=716af353c93b';
+import { vehicleShopUI } from './vehicles.js?v=716af353c93b';
+import { itemCount, learnedAbilities, jobUnlocked, jobProgress, jobKnown, jobMastered, canEquip } from '../../shared/stats.js?v=716af353c93b';
+import { TRIALS } from '../../shared/data/job-trials.js?v=716af353c93b';
+// 第118回 M9: 転職の 一覧を 段ごとに たたむ（shared/job-tier-view.js）
+import { templeTiers, tierOpenByDefault } from '../../shared/job-tier-view.js?v=716af353c93b';
+import './r118-css.js?v=716af353c93b';
 // 第110回 P班: 職業レベルの ボーナスの 見せ方
-import { bonusBox } from './job-bonus-view.js?v=87900a092179';
-import { MONSTERS } from '../../shared/data/monsters.js?v=87900a092179';
+import { bonusBox } from './job-bonus-view.js?v=716af353c93b';
+import { MONSTERS } from '../../shared/data/monsters.js?v=716af353c93b';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=87900a092179';
+import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=716af353c93b';
 // 第53回 A・D: 系統まぜ配合の うわさ・色の石
-import { MIX_RUMOR } from '../../shared/data/breed-mix.js?v=87900a092179';
-import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=87900a092179';
-import { MONSTER_FRIENDS, BREED_MIN_LEVEL, RACE_NAMES, breedOutcome, breedRumors, rankOf, monsterLevelCap, SPECIAL_KINDS } from '../../shared/data/companions.js?v=87900a092179';
-import { breedForecast, TREND_MARK } from '../../shared/breed-calc.js?v=87900a092179';
-import { TACTICS } from '../../shared/ai.js?v=87900a092179';
-import { itemDetail, gearText } from './info.js?v=87900a092179';
-import { playerSprite, followerSprite, faceURL } from '../field.js?v=87900a092179';
-import { shopUI, churchUI } from './shop.js?v=87900a092179';
-import { bankUI } from './bank.js?v=87900a092179';
-import { forgeUI } from './forge.js?v=87900a092179';
-import { tavernWagonItems, tavernWagonOpts, tavernWagonAct, tavernPlace, arrangeUI } from './wagon.js?v=87900a092179';
-import { casinoUI } from './casino.js?v=87900a092179';
+import { MIX_RUMOR } from '../../shared/data/breed-mix.js?v=716af353c93b';
+import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=716af353c93b';
+import { MONSTER_FRIENDS, BREED_MIN_LEVEL, RACE_NAMES, breedOutcome, breedRumors, rankOf, monsterLevelCap, SPECIAL_KINDS } from '../../shared/data/companions.js?v=716af353c93b';
+import { breedForecast, TREND_MARK } from '../../shared/breed-calc.js?v=716af353c93b';
+import { TACTICS } from '../../shared/ai.js?v=716af353c93b';
+import { itemDetail, gearText } from './info.js?v=716af353c93b';
+import { playerSprite, followerSprite, faceURL } from '../field.js?v=716af353c93b';
+import { shopUI, churchUI } from './shop.js?v=716af353c93b';
+import { bankUI } from './bank.js?v=716af353c93b';
+import { forgeUI } from './forge.js?v=716af353c93b';
+import { tavernWagonItems, tavernWagonOpts, tavernWagonAct, tavernPlace, arrangeUI } from './wagon.js?v=716af353c93b';
+import { casinoUI } from './casino.js?v=716af353c93b';
 // 第50回 D3: 星のかけらの こうかんの 見せかた（なかまの 絵・NEW・こうかんの えんしゅつ）
-import { starTradeRows, prizeInfo, prizeFx, useHint } from './prizes.js?v=87900a092179';
-import { sdBoardUI } from './secret.js?v=87900a092179';
+import { starTradeRows, prizeInfo, prizeFx, useHint } from './prizes.js?v=716af353c93b';
+import { sdBoardUI } from './secret.js?v=716af353c93b';
 // 第37回 A: サファラ闘技場（かけ試合・王者のかべ）
-import { arenaCardUI, arenaBoutUI, arenaWallUI } from './arena.js?v=87900a092179';
+import { arenaCardUI, arenaBoutUI, arenaWallUI } from './arena.js?v=716af353c93b';
 // 第67回 A班: モンスター闘技場の 受付（ui/monarena.js）
-import { monArenaUI } from './monarena.js?v=87900a092179';
+import { monArenaUI } from './monarena.js?v=716af353c93b';
 // 第88回 G4班: 作品の ガチャガチャ（ui/gacha-r88.js）
-import { gachaUI } from './gacha-r88.js?v=87900a092179';
-import { shownEquip } from '../../shared/look-equip.js?v=87900a092179';
-import { jobAskText } from '../../shared/data/job-talk.js?v=87900a092179';
-import { sortRoster, rosterSortName, nextRosterSort } from '../../shared/roster-sort.js?v=87900a092179';
-import { rosterSortPref, setRosterSortPref } from '../prefs.js?v=87900a092179';
+import { gachaUI } from './gacha-r88.js?v=716af353c93b';
+import { shownEquip } from '../../shared/look-equip.js?v=716af353c93b';
+import { jobAskText } from '../../shared/data/job-talk.js?v=716af353c93b';
+import { sortRoster, rosterSortName, nextRosterSort } from '../../shared/roster-sort.js?v=716af353c93b';
+import { rosterSortPref, setRosterSortPref } from '../prefs.js?v=716af353c93b';
 // 第43回 C: 魔物あずかり所（ui/storage.js）と、仲間が いっぱいの 時の えらぶ文（shared/world/farewell.js）
-import { storageUI } from './storage.js?v=87900a092179';
-import { canBreedRoom, canStore } from '../../shared/world/farewell.js?v=87900a092179';
+import { storageUI } from './storage.js?v=716af353c93b';
+import { canBreedRoom, canStore } from '../../shared/world/farewell.js?v=716af353c93b';
 // 第51回 F: 幻の職業の 条件・うわさ（shared/data/phantom.js）
-import { PHANTOM_JOBS, condNow, bigNum, phantomRumors } from '../../shared/data/phantom.js?v=87900a092179';
+import { PHANTOM_JOBS, condNow, bigNum, phantomRumors } from '../../shared/data/phantom.js?v=716af353c93b';
 // 第70回: 作れる 魔物から 選ぶ（親の いる ところの 名前。ui/monarena-team.js と 同じ）
-import { WHERE_LABEL } from './monarena-team.js?v=87900a092179';
+import { WHERE_LABEL } from './monarena-team.js?v=716af353c93b';
 // 第71回: さがし表の 絵（子・親）
-import { kidArt, parentArt } from '../../shared/breed-finder.js?v=87900a092179';
+import { kidArt, parentArt } from '../../shared/breed-finder.js?v=716af353c93b';
 
 export function openServiceUI(game, kind, data) {
   switch (kind) {
@@ -131,6 +134,13 @@ function jobUI(game) {
     s.body.append(side, main);
     // だれが 転職する？（じぶん と 酒場の なかま。モンスターは 転職できない）
     let who = 'self';
+    // 第118回 M9: ひらいた／とじた 段（人ごと。神殿を 出るまで おぼえる。選んで いない 段は tierOpenByDefault）
+    const opened = new Map();
+    const openOf = (k) => {
+      if (!opened.has(k)) opened.set(k, {});
+      return opened.get(k);
+    };
+    const tierInfo = {};
     const mates = () => (game.party?.supports || []).filter((x) => x.kind === 'npc' && x.owner === game.me.id);
     const target = () => {
       // 第65回: 幻の職業の やりこみの 記録（feats）も（幻の書と 同じ 数を 出す。前は 入れて いなくて 0 の ままだった）
@@ -182,49 +192,87 @@ function jobUI(game) {
       const out = [];
       // 第106回: side … この 行では コントローラーの 左右も 人を かえる（dom.js の ListMenu）
       if (people().length > 1) out.push({ html: `だれが転職する？<b class="gold">◀ ${esc(c.name)} ▶</b>`, value: '__who', cls: 'job-who', side: true });
-      TIER_ORDERS.forEach((all, tier) => {
-        // 体で なれない 職業（フルーツジッパー・アラシ）は 出さない
-        const order = all.filter((j) => jobBodyOk(j, c.look));
-        // 第51回: まだ 職業の ない ランク（幻の職業の データが ない とき）は 出さない
-        if (!order.length) return;
-        const open = order.filter((j) => jobUnlocked(c, j)).length;
-        out.push({ header: true, label: tier ? `${TIER_NAMES[tier]}（なれる ${open}/${order.length}）` : TIER_NAMES[tier] });
-        // 超級職は ヒントが 出るまで ひみつ
-        const known = order.filter((j) => jobKnown(c, j));
-        const secret = order.length - known.length;
-        for (const j of known) {
-          const ok = jobUnlocked(c, j);
-          const lv = c.jobs?.[j]?.lv || 0;
-          out.push({
-            // 職業の 名前は 転職する 人 むけ（男の子の 美少女戦士は「仮面のしんし」。shared/job-label.js）
-            html: ok ? esc(jobLabel(j, c)) : `<span class="muted">🔒 ${esc(jobLabel(j, c))}</span>`,
-            // 第38回 B: 職業の試練で Lv10 より 上（★Lv12 など）
-            right: !ok ? '' : lv > JOB_MAX_LEVEL ? `★Lv${lv}` : lv >= JOB_MAX_LEVEL ? '★マスター' : lv ? `Lv${lv}` : '初めて',
-            rightCls: lv >= JOB_MAX_LEVEL ? 'gold' : '',
-            value: j,
-            disabled: !ok,
-            cls: j === c.job ? 'good' : '',
-          });
+      // 第118回 M9: 段ごとに たたむ。見出しを 選ぶと ひらく／とじる（左右でも。side）。今の 職業の 段と、
+      //   上級職より 上で まだ なった ことの ない「なれる」職業が ある 段は はじめから ひらく（shared/job-tier-view.js）
+      //   段の 中は なれる 職業が 上・🔒 が 下。作品の 職業の まとまりは 小さな 見出し
+      const op = openOf(who);
+      for (const t of templeTiers(c)) {
+        const isOpen = op[t.key] ?? tierOpenByDefault(t);
+        tierInfo[t.key] = t;
+        out.push({
+          html: `<span class="jt-mark">${isOpen ? '▼' : '▶'}</span>${esc(t.name)}${t.cur ? '<span class="tag jt-cur">今</span>' : ''}${t.key !== 'base' && t.fresh ? '<span class="tag good jt-new">なれる！</span>' : ''}`,
+          right: t.key === 'base' ? `${t.total}` : `なれる ${t.open}/${t.total}`,
+          value: `__tier:${t.key}`,
+          cls: `job-tier ${isOpen ? 'open' : ''}`,
+          side: true,
+          tap1: true,
+        });
+        if (!isOpen) continue;
+        for (const sec of t.sections) {
+          if (sec.work) out.push({ header: true, label: `${sec.name}の職業`, cls: 'job-work-h' });
+          for (const { id: j, ok } of sec.jobs) {
+            const lv = c.jobs?.[j]?.lv || 0;
+            out.push({
+              // 職業の 名前は 転職する 人 むけ（男の子の 美少女戦士は「仮面のしんし」。shared/job-label.js）
+              html: ok ? esc(jobLabel(j, c)) : `<span class="muted">🔒 ${esc(jobLabel(j, c))}</span>`,
+              // 第38回 B: 職業の試練で Lv10 より 上（★Lv12 など）
+              right: !ok ? '' : lv > JOB_MAX_LEVEL ? `★Lv${lv}` : lv >= JOB_MAX_LEVEL ? '★マスター' : lv ? `Lv${lv}` : '初めて',
+              rightCls: lv >= JOB_MAX_LEVEL ? 'gold' : '',
+              value: j,
+              disabled: !ok,
+              cls: `job-in ${j === c.job ? 'good' : ''}`,
+            });
+          }
         }
-        if (secret) out.push({ html: `<span class="muted">？？？　×${secret}</span>`, right: 'ひみつ', value: '__secret', disabled: true });
-      });
+        // 超級職は ヒントが 出るまで ひみつ
+        if (t.secret) out.push({ html: `<span class="muted">？？？　×${t.secret}</span>`, right: 'ひみつ', value: '__secret', disabled: true, cls: 'job-in' });
+      }
       return out;
     };
+    // 第118回 M9: 段の 見出しを ひらく／とじる（on … true ひらく・false とじる・undefined 入れかえ）。カーソルは 見出しの まま
+    const tierKey = (v) => (typeof v === 'string' && v.startsWith('__tier:') ? v.slice(7) : '');
+    const toggleTier = (k, on) => {
+      const t = tierInfo[k];
+      const op = openOf(who);
+      const now = op[k] ?? tierOpenByDefault(t);
+      const next = on === undefined ? !now : on;
+      if (next === now) return;
+      op[k] = next;
+      game.audio.sfx('cursor');
+      const items = render();
+      const at = items.findIndex((x) => x.value === `__tier:${k}`);
+      if (at >= 0) menu.idx = at;
+      menu.setItems(items, at >= 0);
+      showJob(`__tier:${k}`);
+      // ひらいた 時は 見出しを 一覧の 上に（中の 職業が 見える ように。プログラムの スクロールは タップの じゃまに しない）
+      if (next && at >= 0) {
+        markProgScroll();
+        menu.root.children[at]?.scrollIntoView?.({ block: 'start' });
+      }
+    };
+    const firstItems = render();
+    // はじめの カーソルは 今の 職業（なければ いちばん 上の 見出し）
+    const startAt = Math.max(0, firstItems.findIndex((x) => x.value === target()?.job));
     const menu = new ListMenu(game.input, {
-      items: render(),
-      list: true, // 第96回: 一覧の まど（タップ 1回め … カーソル・同じ 行を もう1回 … 決定。dom.js）
+      items: firstItems,
+      start: startAt,
+      list: true, // 第96回: 一覧の まど（タップ 1回め … カーソル・同じ 行を もう1回 … 決定。dom.js）。段の 見出しは 1回で ひらく（tap1）
       sound: (x) => game.audio.sfx(x),
       onMove: (it) => showJob(it.value === '__who' ? target().job : it.value),
       // 左右で せつめいの まどを スクロール（覚える技を 最後まで 見られる）。だれの 行では 人を かえる
       // 第106回: コントローラーは 右スティックの 上下で せつめい（preview）・L・R で 人（onTab）・左右は 1画面（だれの 行は 人）
+      // 第118回 M9: 段の 見出しでは 左 … とじる・右 … ひらく
       onSide: (d) => {
         if (menu.current?.value === '__who') return nextWho(d);
+        const k = tierKey(menu.current?.value);
+        if (k) return toggleTier(k, d > 0);
         main.scrollBy({ top: d * main.clientHeight * 0.7, behavior: 'smooth' });
       },
       onTab: people().length > 1 ? (d) => nextWho(d) : null,
       preview: main,
       onSelect: async (it) => {
         if (it.value === '__who') return nextWho(1);
+        if (tierKey(it.value)) return toggleTier(tierKey(it.value));
         const c = target();
         if (!c) return;
         if (it.value === c.job) {
@@ -242,7 +290,13 @@ function jobUI(game) {
           }
           toast(r.text || '');
           // なかまの じょうほうが とどくのを すこし まつ
-          setTimeout(() => { menu.setItems(render()); showJob(it.value); }, 150);
+          setTimeout(() => {
+            const items = render();
+            const at = items.findIndex((x) => x.value === it.value);
+            if (at >= 0) menu.idx = at;
+            menu.setItems(items, at >= 0);
+            showJob(it.value);
+          }, 150);
         }
         menu.focus();
       },
@@ -258,10 +312,24 @@ function jobUI(game) {
     side.append(menu.root);
     const showJob = (j) => {
       const c = target();
+      // 第118回 M9: 段の 見出し … その 段の ようす（なれる 数・ひらき方）
+      const tk = tierKey(j);
+      if (tk && c) {
+        const t = tierInfo[tk];
+        if (!t) return;
+        const isOpen = openOf(who)[tk] ?? tierOpenByDefault(t);
+        main.innerHTML = '';
+        main.append(el('h3', { text: t.name }), el('div', { class: 'detail', text: t.note }),
+          el('div', { class: 'small', text: `なれる職業 ${t.open}/${t.total}${t.secret ? `（秘密 ${t.secret}）` : ''}${t.key !== 'base' && t.fresh ? `\nまだなったことがない、なれる職業が${t.fresh}つある！` : ''}${t.cur ? `\n今の職業（${jobLabel(c.job, c)}）は、この中にある。` : ''}` }));
+        const works = t.sections.filter((x) => x.work).map((x) => x.name);
+        if (works.length) main.append(el('div', { class: 'small muted', text: `作品の職業：${works.join('・')}` }));
+        main.append(el('div', { class: 'small gold', text: game.input.pad?.on || !game.input.touch ? `${isOpen ? '選ぶか左で、閉じる' : '選ぶか右で、開く'}` : `${isOpen ? 'タップで、閉じる' : 'タップで、開く'}` }));
+        return;
+      }
       if (j === '__secret' && c) {
         main.innerHTML = '';
         main.append(el('h3', { text: '？？？' }), el('div', { class: 'small gold', text: TIER_NAMES.slice(2).join('・') }),
-          el('div', { class: 'detail', text: 'まだだれも知らない、秘密の職業。\n上級職をマスターすると、その先の職業のヒントがここに出てくる。\n（幻の職業の条件は、メニューの「幻の書」でも見られる）' }));
+          el('div', { class: 'detail', text: 'まだだれも知らない、秘密の職業。\n上級職をマスターすると、その先の職業のヒントがここに出てくる。\n（幻の職業の条件は、メニューの「冒険」→「幻の書」でも見られる）' }));
         // うわさ: もとの 職業を はじめた ひみつの 職業だけ（名前は ださない）
         // 第51回: 幻の職業は きわめておく 職業を 1つでも はじめた とき（data/phantom.js の phantomRumors）
         const rumors = [...SUPER_ORDER, ...LEGEND_ORDER].filter((s) => jobHint(s, c) && jobBodyOk(s, c.look) && !jobKnown(c, s)
@@ -350,7 +418,7 @@ function jobUI(game) {
         bars.append(el('span', { text: n }), el('div', { class: 'b' }, el('i', { style: { width: `${Math.min(100, v / 1.5 * 100)}%` } })), el('span', { class: v > 1 ? 'up' : v < 1 ? 'down' : '', text: `${Math.round(v * 100)}%` }));
       }
       main.append(el('div', { class: 'small gold', text: '強さのかたむき' }), bars);
-      main.append(el('div', { class: 'detail', text: `職業レベルは戦いに勝つと上がる（最大${JOB_MAX_LEVEL}。超級職からは職業の試練で${JOB_TOP_LEVEL}まで）。職業ごとに別で、転職しても今の職業のレベルは残る。ただし、1回の攻撃で終わってしまう戦いでは、修行は半分しか進まない。\n基本職を2つマスターすると上級職、上級職をマスターすると超級職になれる（超級職は、上級職をマスターするとヒントが出る）。超級職を極めた先には、伝説の職業もある（ロトの勇者・ニカ・竜魔人・総理大臣・ポケモンマスターなど、${LEGEND_ORDER.length}こ。どの超級職も、伝説か幻の職業につながっている）。\nさらにその上には、幻の職業もある（2つの職業を極めて、やりこみの条件をみたすとなれる。メニューの「幻の書」で見られる）。\n呪文の掛け合わせは、元の職業を合わせ持つ上級職以上で使える。\n他の職業で覚えた技も使えるが、MPが増えたり威力が下がることがある（元になった職業の技は大丈夫）。\n酒場の仲間もここで転職できる。\n${game.input.pad?.on ? '（右スティックの上下で、このせつめいをスクロールできる）' : '（十字キーの左右で、このせつめいをスクロールできる）'}` }));
+      main.append(el('div', { class: 'detail', text: `職業レベルは戦いに勝つと上がる（最大${JOB_MAX_LEVEL}。超級職からは職業の試練で${JOB_TOP_LEVEL}まで）。職業ごとに別で、転職しても今の職業のレベルは残る。ただし、1回の攻撃で終わってしまう戦いでは、修行は半分しか進まない。\n基本職を2つマスターすると上級職、上級職をマスターすると超級職になれる（超級職は、上級職をマスターするとヒントが出る）。超級職を極めた先には、伝説の職業もある（ロトの勇者・ニカ・竜魔人・総理大臣・ポケモンマスターなど、${LEGEND_ORDER.length}こ。どの超級職も、伝説か幻の職業につながっている）。\nさらにその上には、幻の職業もある（2つの職業を極めて、やりこみの条件をみたすとなれる。メニューの「冒険」→「幻の書」で見られる）。\n呪文の掛け合わせは、元の職業を合わせ持つ上級職以上で使える。\n他の職業で覚えた技も、同じ威力・同じMPで使える。\n酒場の仲間もここで転職できる。\n${game.input.pad?.on ? '（右スティックの上下で、このせつめいをスクロールできる）' : '（十字キーの左右で、このせつめいをスクロールできる）'}` }));
       // 下に つづく ときの しるし
       const more = el('div', { class: 'scroll-more', text: '▼ 下に続く' });
       main.append(more);

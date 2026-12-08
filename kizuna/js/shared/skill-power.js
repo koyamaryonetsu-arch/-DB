@@ -1,14 +1,14 @@
 // 技・呪文の 威力の 目安（第50回 N1。メニューの「呪文・技」・オートで 使う 技・戦いの せつめいで 使う）
-//   物理: ふつうの 攻撃の 何倍か（「威力×1.8」「威力×0.6×4回」。転職の ペナルティ・職業レベルの 威力も かける）
+//   物理: ふつうの 攻撃の 何倍か（「威力×1.8」「威力×0.6×4回」。職業レベルの 威力も かける）
 //   魔力で 強く なる 呪文・技: 今の 魔力で どれくらいの ダメージか（相手の 耐性・守りは 考えない）
 //   回復: 今の 回復魔力で どれくらい 回復するか
 // しきは shared/battle.js の calcPhys・calcMagic・heal・healAmountOf と おなじ（ふりはばは 両はし、会心・耐性は 入れない）
-import { abilityFor } from './ability-label.js?v=87900a092179';
-import { computeStats, penaltyFor } from './stats.js?v=87900a092179';
+import { abilityFor } from './ability-label.js?v=716af353c93b';
+import { computeStats, jobPower } from './stats.js?v=716af353c93b';
 // 第72回: 元気玉（みんなの HPを 10%ずつ 集める。battle-genki.js）
-import { genkiTotal } from './battle-genki.js?v=87900a092179';
+import { genkiTotal } from './battle-genki.js?v=716af353c93b';
 // 第87回 A班: 呪文・回復の 魔力の 伸び（battle.js と おなじ 式）
-import { powScaleOf } from './pow-scale.js?v=87900a092179';
+import { powScaleOf } from './pow-scale.js?v=716af353c93b';
 
 // 倍率の 数（1.0・1.8 の ように 小数 1けた。1より 小さい ときは 0.55 の ように 2けたまで）
 export const fmtMult = (x) => (x < 0.995 ? (Math.round(x * 100) / 100).toString() : (Math.round(x * 10) / 10).toFixed(1));
@@ -38,14 +38,14 @@ export function powScale(pow, e) {
 }
 
 // 1つの 効果の 威力（{ type, ... }。威力の ない 効果は null）
-//   pm: 転職の ペナルティ・職業レベルを かけた 威力の 倍率 / base: ペナルティ なしの 倍率 / st: 今の 魔力（なければ 目安だけ）
-export function partPower(e, pm = 1, st = null, base = pm) {
+//   pm: 職業レベルを かけた 威力の 倍率 / st: 今の 魔力（なければ 目安だけ）
+export function partPower(e, pm = 1, st = null) {
   if (!e) return null;
   switch (e.type) {
     case 'phys':
     case 'drainHp': {
       const m = (e.mult ?? 1) * pm;
-      return { type: 'phys', mult: m, full: (e.mult ?? 1) * base, hits: e.type === 'phys' && e.hits > 1 ? e.hits : 1, random: !!e.random };
+      return { type: 'phys', mult: m, hits: e.type === 'phys' && e.hits > 1 ? e.hits : 1, random: !!e.random };
     }
     case 'magic':
     case 'deduce':
@@ -56,7 +56,7 @@ export function partPower(e, pm = 1, st = null, base = pm) {
       const k = (st ? powScale(st[stat], e) : 1) * pm;
       return { type: 'magic', stat, min: Math.round(a * k), max: Math.round(b * k), now: !!st, more: e.type === 'gather' };
     }
-    // 第72回: 元気玉 … 集めた HP × 倍率（転職の ペナルティ・職業レベルも かける）。st.party（味方の 今の HP）が あれば 今の みんなで どれくらいか
+    // 第72回: 元気玉 … 集めた HP × 倍率（職業レベルも かける）。st.party（味方の 今の HP）が あれば 今の みんなで どれくらいか
     case 'genki': {
       const m = (e.mult || 1) * pm;
       const got = Array.isArray(st?.party) ? genkiTotal(st.party, e.rate) : null;
@@ -80,9 +80,7 @@ export function partPowerText(p) {
   if (!p) return '';
   if (p.type === 'phys') {
     const hits = p.hits > 1 ? `×${p.hits}回${p.random ? '（ランダム）' : ''}` : '';
-    // 本職で ない 技は、本来の 倍率も（「威力×1.0（本来×1.5）」）
-    const full = p.full - p.mult > 0.005 ? `（本来×${fmtMult(p.full)}）` : '';
-    return `威力×${fmtMult(p.mult)}${hits}${full}`;
+    return `威力×${fmtMult(p.mult)}${hits}`;
   }
   if (p.type === 'magic') return `${p.now ? (p.stat === 'heal' ? '今の回復魔力で' : '今の魔力で') : ''}ダメージ約${rangeText(p.min, p.max)}${p.more ? '（仲間がいると上がる）' : ''}`;
   if (p.type === 'genki') return `集めたHP×${fmtMult(p.mult)}${p.got === null ? '' : p.got > 0 ? `（今のみんなでHP${p.got}・約${p.est}）` : '（今は元気が集まらない）'}`;
@@ -92,32 +90,31 @@ export function partPowerText(p) {
 }
 
 // 効果の 中の 威力を ぜんぶ（multi は 中の 効果を じゅんに）
-export function effectPowers(e, pm = 1, st = null, base = pm) {
+export function effectPowers(e, pm = 1, st = null) {
   if (!e) return [];
-  if (e.type === 'multi') return (e.parts || []).flatMap((p) => effectPowers(p, pm, st, base));
-  const p = partPower(e, pm, st, base);
+  if (e.type === 'multi') return (e.parts || []).flatMap((p) => effectPowers(p, pm, st));
+  const p = partPower(e, pm, st);
   return p ? [p] : [];
 }
 
-// 転職の ペナルティ（pm: かける 倍率・base: ペナルティ なしの 倍率〈職業レベルの 威力は 入れる〉）
+// 職業レベルの 威力（pm: かける 倍率。第118回 R1: 転職の ペナルティは なくした）
 export function powMults(char, id) {
-  let pen = { powMult: 1 };
+  let pm = 1;
   try {
-    if (char) pen = penaltyFor(char, id);
+    if (char) pm = jobPower(char, id) || 1;
   } catch {
-    pen = { powMult: 1 };
+    pm = 1;
   }
-  const pm = pen.powMult || 1;
-  return { pm, base: pen.penalized ? (pen.jobPow || 1) : pm, penalized: !!pen.penalized };
+  return { pm };
 }
 
 // 技の 威力の 目安（char: 使う 人〈セーブの キャラ か 戦いの pc〉。who: 名前・見た目を きめる 人）
-//   { parts: [...], text: '威力×1.8' など（威力の ない 技は ''）, pm, penalized }
+//   { parts: [...], text: '威力×1.8' など（威力の ない 技は ''）, pm }
 export function skillPower(id, char, { who = char, st = undefined } = {}) {
   const a = abilityFor(id, who);
-  const { pm, base, penalized } = powMults(char, id);
-  if (!a || !a.effect) return { parts: [], text: '', pm, penalized };
+  const { pm } = powMults(char, id);
+  if (!a || !a.effect) return { parts: [], text: '', pm };
   const stats = st === undefined ? powStats(char) : st;
-  const parts = effectPowers(a.effect, pm, stats, base);
-  return { parts, text: parts.map(partPowerText).filter(Boolean).join('＋'), pm, penalized };
+  const parts = effectPowers(a.effect, pm, stats);
+  return { parts, text: parts.map(partPowerText).filter(Boolean).join('＋'), pm };
 }

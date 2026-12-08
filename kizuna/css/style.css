@@ -145,7 +145,6 @@ button:focus-visible, input:focus-visible, .item:focus-visible { outline: 3px so
 .menu .item.sel::before { border-left-color: var(--accent); }
 .menu .item.dis { color: #6d6c88; }
 .menu .item .r { color: var(--muted); font-size: var(--fs-small); white-space: nowrap; }
-.menu .item .r.pen { color: var(--warn); }
 .menu .item .r.gold { color: var(--accent); }
 .menu .item .r.good { color: var(--good); }
 .menu .hdr {

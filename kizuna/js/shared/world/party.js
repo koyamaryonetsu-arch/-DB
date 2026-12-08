@@ -5,16 +5,16 @@
 //   c.partyKeys  … いま いっしょに ぼうけんしている なかま（じゅんばん）。'fam:ID' は 家族の キャラ
 //   c.guests     … ものがたりで いっしょに いる ゲスト（ルカ など）
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
-import { cmdOffList } from '../cmd-off.js?v=87900a092179';
-import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=87900a092179';
-import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=87900a092179';
-import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=87900a092179';
-import { MONSTERS } from '../data/monsters.js?v=87900a092179';
-import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=87900a092179';
-import { SLOTS, ITEMS } from '../data/items.js?v=87900a092179';
-import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=87900a092179';
-import { wagonState, wagonTavernInfo } from './wagon.js?v=87900a092179';
-import { difficultyOf } from '../data/difficulty.js?v=87900a092179';
+import { offList } from '../cmd-off.js?v=716af353c93b';
+import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=716af353c93b';
+import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=716af353c93b';
+import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=716af353c93b';
+import { MONSTERS } from '../data/monsters.js?v=716af353c93b';
+import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=716af353c93b';
+import { SLOTS, ITEMS } from '../data/items.js?v=716af353c93b';
+import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=716af353c93b';
+import { wagonState, wagonTavernInfo } from './wagon.js?v=716af353c93b';
+import { difficultyOf } from '../data/difficulty.js?v=716af353c93b';
 
 // パーティーに 入れる 人（家族の プレイヤー）は 5人まで。いっしょに フィールドを 歩いて、いっしょに 戦う
 export const PARTY_MAX = 5;
@@ -623,9 +623,9 @@ export function supportInfo(x) {
     // 家族の キャラの マスターした 職業（jobs は おくらない。メニューで パーティーに 関係する ひらめき技を えらぶ ため。stats.js の partyJobSet）
     mjobs: x.kind === 'family' ? masteredJobs(x.char) : undefined,
     // オートで 使わない 技（作戦。家族の キャラの ぶんは 出さない）
-    autoOff: x.kind !== 'family' && Array.isArray(x.char.autoOff) && x.char.autoOff.length ? x.char.autoOff : undefined,
-    // 第71回: 命令の 一覧に 出さない 技（作戦の「命令で出す技を選ぶ」・呪文・技の メニュー。shared/cmd-off.js）
-    cmdOff: x.kind !== 'family' && cmdOffList(x.char).length ? cmdOffList(x.char) : undefined,
+    // 第118回 R2（M4）: 「使わない 技」は 1つ（autoOff と cmdOff は 同じ 中み。shared/cmd-off.js の offList）
+    autoOff: x.kind !== 'family' && offList(x.char).length ? offList(x.char) : undefined,
+    cmdOff: x.kind !== 'family' && offList(x.char).length ? offList(x.char) : undefined,
     status: x.char.status?.poison ? ['poison'] : [],
   };
 }

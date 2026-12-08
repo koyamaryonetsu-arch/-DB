@@ -3,13 +3,13 @@
 //   かえられるのは じぶん（オートの ときの さくせん。めいれいさせろ は なし）と じぶんの なかま だけ。
 //   家族の キャラ（ほかの 人が うごかす）・ほかの 人の なかま・ゲストは かえられない。
 //   かえた さくせんは すぐ たたかいに つかい、キャラにも のこす（メニューの「作戦」と おなじ）
-import { TACTICS, isTactic } from '../ai.js?v=87900a092179';
-import { partyOf, companionOf, ensureCompanions } from './party.js?v=87900a092179';
+import { TACTICS, isTactic } from '../ai.js?v=716af353c93b';
+import { partyOf, companionOf, ensureCompanions } from './party.js?v=716af353c93b';
 // 第111回 A班: たたかいの 中で 技の「オートで 使う／使わない」（battleAutoOff）
-import { ABILITIES } from '../data/abilities.js?v=87900a092179';
-import { learnedAbilities } from '../stats.js?v=87900a092179';
-import { abilityLabel } from '../ability-label.js?v=87900a092179';
-import { fixCmdOff, toggleOffList, sameNameOff } from '../cmd-off.js?v=87900a092179';
+import { ABILITIES } from '../data/abilities.js?v=716af353c93b';
+import { learnedAbilities } from '../stats.js?v=716af353c93b';
+import { abilityLabel } from '../ability-label.js?v=716af353c93b';
+import { offList, setOffList, toggleOffList, sameNameOff } from '../cmd-off.js?v=716af353c93b';
 
 export function battleTactics(world, s, ctx, msg) {
   const b = ctx.battle;
@@ -61,7 +61,8 @@ export function battleTactics(world, s, ctx, msg) {
 // 第111回 A班: たたかいの 中で、技を「オートで 使う／使わない」（戦いの 技の 一覧で カーソルの 技。client/battle.js の toggleAutoOff）
 //   msg: { t: 'battle', actor: 戦っている 人の id, autoOff: { id: 技の id, op: 'on'（使う）・'off'（使わない） } }
 //   かえられる 人は 作戦と 同じ（じぶんと じぶんの なかま）。キャラの autoOff に のこし（メニューの「オートで使う技を選ぶ」と 同じ。
-//   同じ 名前の 技も いっしょ）、たたかいの 中の すがたにも すぐ 入れる（ai.js が 見る a.autoOff）。命令の 一覧（cmdOff）は かえない。
+//   同じ 名前の 技も いっしょ）、たたかいの 中の すがたにも すぐ 入れる（ai.js が 見る a.autoOff）。
+//   第118回 R2（M4）: 「使わない 技」は 1つ。命令の 一覧（cmdOff）も いっしょに かえる（つぎに コマンドを 開くと 出ない）。
 //   その場の 対戦（ctx.tactics。world/monarena-live.js）では かえない
 export function battleAutoOff(world, s, ctx, msg) {
   const b = ctx.battle;
@@ -82,18 +83,15 @@ export function battleAutoOff(world, s, ctx, msg) {
   const c0 = chars[0];
   const id = String(req.id || '');
   if (!ABILITIES[id] || !(a.abilities || []).includes(id)) return no('');
-  // autoOff を かえる 前に、まだの 人は 今の autoOff を cmdOff に うつす（命令の 一覧は かわらない。shared/cmd-off.js）
-  for (const ch of chars) fixCmdOff(ch);
-  const list = toggleOffList(c0.autoOff, learnedAbilities(c0), op, id);
+  // 第118回 R2: autoOff と cmdOff は いっしょ（shared/cmd-off.js の setOffList）
+  const list = toggleOffList(offList(c0), learnedAbilities(c0), op, id);
   if (!list) return no('');
-  for (const ch of chars) {
-    if (list.length) ch.autoOff = list.slice();
-    else delete ch.autoOff;
-  }
+  for (const ch of chars) setOffList(ch, list);
   a.autoOff = sameNameOff(list, a.abilities);
+  a.cmdOff = a.autoOff.slice();
   b.emit({ t: 'autoOff', id: a.id, autoOff: a.autoOff.slice() });
   const name = abilityLabel(id, c0);
-  world.send(s, { t: 'menuRes', ok: true, text: op === 'off' ? `${a.name}は、オートで${name}を使わない。` : `${a.name}は、オートで${name}を使う。` });
+  world.send(s, { t: 'menuRes', ok: true, text: op === 'off' ? `${a.name}は、${name}を使わない。` : `${a.name}は、${name}を使う。` });
   world.sendSelf(s);
   const p = partyOf(world, s);
   if (p) world.sendParty(p);

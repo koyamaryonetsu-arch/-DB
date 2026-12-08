@@ -4,7 +4,7 @@
 // req:  なるための じょうけん（この 職業を ぜんぶ レベル10＝マスターに する）
 // reqAlt: べつの 道（例: 賢者は 遊び人を マスター するだけでも なれる）。[[職業, …], …]
 // mods: キャラクターの基本ステータスにかける倍率
-// family: 系統（同じ系統どうしは転職ペナルティが軽い）
+// family: 系統（物理・呪文 など。第118回 R1: 転職の ペナルティは なくした）
 // learn: [職業レベル, 技ID]（職業レベルは 1〜10）
 // perLv: 前は その職業のレベル1つにつき、どの職業でも有効な「ずっと残るボーナス」。第110回 P班 から 強さには 足さない（job-bonus.js の 得意な 強さの もと）
 // passive: その職業で いる あいだの とくべつな ちから（train: 勝った たたかいが 何回ぶんの 修行に なるか）
@@ -15,54 +15,54 @@
 // 職業レベルは「たたかいに かった かず」で あがる（けいけんちとは べつ）。
 // 1回の こうどうで おわって しまう（ワンパンチの）たたかいは、しゅぎょうが はんぶんしか すすまない。
 
-import { applyField27Learn } from './abilities-field27.js?v=87900a092179';
-import { JOB_TAGS } from './job-tags.js?v=87900a092179';
+import { applyField27Learn } from './abilities-field27.js?v=716af353c93b';
+import { JOB_TAGS } from './job-tags.js?v=716af353c93b';
 // 第51回 W: 気象予報士 → お天気キャスター → 天候をあやつる者（jobs-weather.js）
-import { WEATHER_JOBS } from './jobs-weather.js?v=87900a092179';
+import { WEATHER_JOBS } from './jobs-weather.js?v=716af353c93b';
 // 第51回 C3: 幻の職業（宇宙一のおかん・はかいと創造の神・夢のスタジアム鉄道・天候の神。jobs-phantom-c.js）
-import { PHANTOM_JOBS_C, PHANTOM_HINTS_C } from './jobs-phantom-c.js?v=87900a092179';
+import { PHANTOM_JOBS_C, PHANTOM_HINTS_C } from './jobs-phantom-c.js?v=716af353c93b';
 // 第51回 C1: 幻の職業（海賊王・伝説の超勇者・日の火影・天才しせつ管理者AI）
-import { PHANTOM_JOBS_A } from './jobs-phantom-a.js?v=87900a092179';
+import { PHANTOM_JOBS_A } from './jobs-phantom-a.js?v=716af353c93b';
 // 第51回 C2: 幻の職業（名探てい王・銀河の女王・大魔導王・天下むそうの剣聖）
-import { PHANTOM_JOBS_B } from './jobs-phantom-b.js?v=87900a092179';
+import { PHANTOM_JOBS_B } from './jobs-phantom-b.js?v=716af353c93b';
 // 第66回: 伝説の職業（A〜D班。docs/plan-r66-legend.md）
-import { LEGEND_R66A_JOBS, LEGEND_R66A_ORDER } from './jobs-legend-r66a.js?v=87900a092179';
-import { LEGEND_R66A_HINTS } from './jobs-legend-r66a.js?v=87900a092179';
-import { LEGEND_R66B_JOBS, LEGEND_R66B_ORDER } from './jobs-legend-r66b.js?v=87900a092179';
-import { LEGEND_R66C_JOBS, LEGEND_R66C_ORDER } from './jobs-legend-r66c.js?v=87900a092179';
-import { LEGEND_R66D_JOBS, LEGEND_R66D_ORDER } from './jobs-legend-r66d.js?v=87900a092179';
-import { JOBS_R66E1, SUPER_R66E1_ORDER, LEGEND_R66E1_ORDER } from './jobs-r66e1.js?v=87900a092179';
-import { JOBS_R66E2, SUPER_R66E2_ORDER, LEGEND_R66E2_ORDER } from './jobs-r66e2.js?v=87900a092179';
+import { LEGEND_R66A_JOBS, LEGEND_R66A_ORDER } from './jobs-legend-r66a.js?v=716af353c93b';
+import { LEGEND_R66A_HINTS } from './jobs-legend-r66a.js?v=716af353c93b';
+import { LEGEND_R66B_JOBS, LEGEND_R66B_ORDER } from './jobs-legend-r66b.js?v=716af353c93b';
+import { LEGEND_R66C_JOBS, LEGEND_R66C_ORDER } from './jobs-legend-r66c.js?v=716af353c93b';
+import { LEGEND_R66D_JOBS, LEGEND_R66D_ORDER } from './jobs-legend-r66d.js?v=716af353c93b';
+import { JOBS_R66E1, SUPER_R66E1_ORDER, LEGEND_R66E1_ORDER } from './jobs-r66e1.js?v=716af353c93b';
+import { JOBS_R66E2, SUPER_R66E2_ORDER, LEGEND_R66E2_ORDER } from './jobs-r66e2.js?v=716af353c93b';
 // 第66回 B班: 伝説の職業の 神殿の うわさ（jobs-legend-r66b.js）
-import { LEGEND_R66B_HINTS } from './jobs-legend-r66b.js?v=87900a092179';
+import { LEGEND_R66B_HINTS } from './jobs-legend-r66b.js?v=716af353c93b';
 // 第66回 C班の 伝説の職業の 神殿の うわさ
-import { LEGEND_R66C_HINTS } from './jobs-legend-r66c.js?v=87900a092179';
-import { LEGEND_R66D_HINTS } from './jobs-legend-r66d.js?v=87900a092179';
+import { LEGEND_R66C_HINTS } from './jobs-legend-r66c.js?v=716af353c93b';
+import { LEGEND_R66D_HINTS } from './jobs-legend-r66d.js?v=716af353c93b';
 // 第66回 E1班の 神殿の うわさ（jobs-r66e1.js）
-import { HINTS_R66E1 } from './jobs-r66e1.js?v=87900a092179';
-import { HINTS_R66E2 } from './jobs-r66e2.js?v=87900a092179';
+import { HINTS_R66E1 } from './jobs-r66e1.js?v=716af353c93b';
+import { HINTS_R66E2 } from './jobs-r66e2.js?v=716af353c93b';
 // 第82回 A: 犬夜叉の 系統（半ようの少年 → 鉄さいがの使い手 → 犬夜しゃ → ばくりゅうはの大よう。jobs-r82a.js）
-import { JOBS_R82A, BASE_R82A_ORDER, ADV_R82A_ORDER, SUPER_R82A_ORDER, LEGEND_R82A_ORDER, HINTS_R82A } from './jobs-r82a.js?v=87900a092179';
+import { JOBS_R82A, BASE_R82A_ORDER, ADV_R82A_ORDER, SUPER_R82A_ORDER, LEGEND_R82A_ORDER, HINTS_R82A } from './jobs-r82a.js?v=716af353c93b';
 // 第82回 B班: YAIBA の 系統（サムライ小ぞう → 雷神けんの剣士 → ヤイバ → 竜神けんのサムライ。jobs-r82b.js）
-import { JOBS_R82B, R82B_ORDERS, HINTS_R82B } from './jobs-r82b.js?v=87900a092179';
+import { JOBS_R82B, R82B_ORDERS, HINTS_R82B } from './jobs-r82b.js?v=716af353c93b';
 // 第83回 B班: ぬ〜べ〜の 系統（小学校の先生 → れい能力教師ぬ〜べ〜 → おにの手のじごく先生。jobs-r83b.js）
-import { JOBS_R83B, R83B_ORDERS, HINTS_R83B } from './jobs-r83b.js?v=87900a092179';
+import { JOBS_R83B, R83B_ORDERS, HINTS_R83B } from './jobs-r83b.js?v=716af353c93b';
 // 第83回 A班: 封神演義の 系統（つりをする道士 → せん人界の道士 → 太公望 → ほう神の大軍師。jobs-r83a.js）
-import { JOBS_R83A, R83A_ORDERS, HINTS_R83A } from './jobs-r83a.js?v=87900a092179';
+import { JOBS_R83A, R83A_ORDERS, HINTS_R83A } from './jobs-r83a.js?v=716af353c93b';
 // 第84回 B班: らんま1/2 の 系統（無差別格闘流の門下生 → 早おとめ乱馬 → 飛竜しょう天はの達人。jobs-r84b.js）
-import { JOBS_R84B, R84B_ORDERS, HINTS_R84B } from './jobs-r84b.js?v=87900a092179';
+import { JOBS_R84B, R84B_ORDERS, HINTS_R84B } from './jobs-r84b.js?v=716af353c93b';
 // 第84回 A班: 幽☆遊☆白書の 系統（ふりょう → れい界探てい → うら飯ゆう助 → 魔界の王の子。jobs-r84a.js）
-import { JOBS_R84A, R84A_ORDERS, HINTS_R84A } from './jobs-r84a.js?v=87900a092179';
+import { JOBS_R84A, R84A_ORDERS, HINTS_R84A } from './jobs-r84a.js?v=716af353c93b';
 // 第85回 B班: 烈火の炎の 系統（忍者 → 炎術士 → 八竜の炎術士・烈火。jobs-r85b.js）
-import { JOBS_R85B, R85B_ORDERS, HINTS_R85B } from './jobs-r85b.js?v=87900a092179';
+import { JOBS_R85B, R85B_ORDERS, HINTS_R85B } from './jobs-r85b.js?v=716af353c93b';
 // 第85回 A班: スレイヤーズの 系統（大食いの旅の魔道士 → 天才美少女魔道士リナ → ドラまた。jobs-r85a.js）
-import { JOBS_R85A, R85A_ORDERS, HINTS_R85A } from './jobs-r85a.js?v=87900a092179';
+import { JOBS_R85A, R85A_ORDERS, HINTS_R85A } from './jobs-r85a.js?v=716af353c93b';
 // 第86回 B班: 幻の職業「天下一の格闘王」「混とんの大軍師」（jobs-r86b.js）
-import { JOBS_R86B, R86B_JOBS, HINTS_R86B } from './jobs-r86b.js?v=87900a092179';
+import { JOBS_R86B, R86B_JOBS, HINTS_R86B } from './jobs-r86b.js?v=716af353c93b';
 // 第86回 A班: 幻の職業 人とようかいのかけ橋・竜神の剣士（jobs-r86a.js）
-import { JOBS_R86A, R86A_PHANTOM, HINTS_R86A } from './jobs-r86a.js?v=87900a092179';
+import { JOBS_R86A, R86A_PHANTOM, HINTS_R86A } from './jobs-r86a.js?v=716af353c93b';
 // 第98回: きずなの職業（1つ 1ファイル。一覧は kizuna.js。docs/plan-kizuna-jobs.md）
-import { KIZUNA, KIZUNA_IDS, kizunaMap } from './kizuna.js?v=87900a092179';
+import { KIZUNA, KIZUNA_IDS, kizunaMap } from './kizuna.js?v=716af353c93b';
 export const JOB_MAX_LEVEL = 10;
 // ワンパンチで おわった（なかまの 1回めの こうどうで かった）たたかいの しゅぎょうの わりあい。ほかの たたかいは まるごと 1回ぶん
 export const JOB_EASY_RATE = 0.5;
@@ -117,11 +117,10 @@ export const JOBS = {
   },
   performer: {
     id: 'performer', name: '旅芸人', kana: 'たびげいにん', short: '旅芸', tier: 0, family: 'tech', color: '#4fb880',
-    desc: 'おどりや歌で仲間を盛り上げる。器用なので、他の職業の技もうまく使える。',
+    desc: 'おどりや歌で仲間を盛り上げる。器用で、素早く動ける。',
     mods: { hp: 1.0, mp: 1.0, str: 0.95, def: 0.95, agi: 1.15, mag: 1.0, heal: 1.0 },
     weapons: ['dagger', 'fan', 'whip', 'boomerang'], shield: true, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { mp: 0.6, agi: 0.4 },
-    versatile: true, // 旅芸人は転職ペナルティが軽い
     learn: [
       [1, 'hustle'], [1, 'pf_hifuki'], [2, 'piorimu'], [3, 'manusa'], [4, 'medapani'], [5, 'baikiruto'],
       [6, 'juggling'], [7, 'ouen'], [8, 'tatakai_uta'], [9, 'pf_tamanori'], [10, 'zameha_dance'],
@@ -258,7 +257,6 @@ export const JOBS = {
     mods: { hp: 1.0, mp: 1.2, str: 0.9, def: 1.0, agi: 1.3, mag: 1.1, heal: 1.3 },
     weapons: ['fan', 'whip', 'dagger', 'boomerang'], shield: true, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { mp: 0.5, heal: 0.5 },
-    versatile: true,
     learn: [[1, 'ss_stardance'], [2, 'ss_stardust'], [3, 'ss_spotlight'], [5, 'ss_charm'], [7, 'ss_happy'], [8, 'ss_nova'], [10, 'ss_encore']],
   },
   fortune: {
@@ -358,7 +356,6 @@ export const JOBS = {
     mods: { hp: 1.4, mp: 1.2, str: 1.35, def: 1.3, agi: 1.2, mag: 1.3, heal: 1.3 },
     weapons: ['sword', 'spear', 'axe', 'staff', 'boomerang'], shield: true, armor: ['cloth', 'heavy', 'robe', 'gi'], helm: true,
     perLv: { hp: 1, str: 0.5, mag: 0.5, heal: 0.5 },
-    versatile: true,
     learn: [[1, 'hr_gigaslash'], [3, 'hr_kizuna'], [5, 'hr_inori'], [7, 'hr_gigadein'], [10, 'hr_kizunaken']],
   },
   monster_master: {
@@ -376,7 +373,6 @@ export const JOBS = {
     mods: { hp: 1.05, mp: 1.5, str: 0.8, def: 1.0, agi: 1.35, mag: 1.4, heal: 1.5 },
     weapons: ['fan', 'staff', 'whip'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mp: 1, heal: 0.5 },
-    versatile: true,
     learn: [[1, 'sd_song'], [3, 'sd_comet'], [5, 'sd_lullaby'], [7, 'sd_blessing'], [10, 'sd_meteor']],
   },
   sword_master: {
@@ -499,7 +495,6 @@ export const JOBS = {
     mods: { hp: 1.05, mp: 1.45, str: 0.85, def: 1.0, agi: 1.45, mag: 1.35, heal: 1.45 },
     weapons: ['fan', 'whip', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { heal: 0.5, agi: 0.5, mp: 0.5 },
-    versatile: true,
     learn: [[1, 'fz_juice'], [2, 'fz_cherry'], [3, 'fz_banana'], [5, 'fz_basket'], [7, 'fz_tropical'], [8, 'fz_pine'], [10, 'fz_meteor']],
   },
   storm_idol: {
@@ -508,7 +503,6 @@ export const JOBS = {
     mods: { hp: 1.15, mp: 1.4, str: 1.1, def: 1.05, agi: 1.45, mag: 1.35, heal: 1.2 },
     weapons: ['fan', 'whip', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 0.5, agi: 0.5, mp: 0.5 },
-    versatile: true,
     learn: [[1, 'ar_senpu'], [2, 'ar_spin'], [3, 'ar_manazashi'], [5, 'ar_harmony'], [7, 'ar_stage'], [8, 'ar_inazuma'], [10, 'ar_live']],
   },
 
@@ -598,7 +592,6 @@ export const JOBS = {
     mods: { hp: 1.1, mp: 1.1, str: 1.0, def: 1.0, agi: 1.3, mag: 1.15, heal: 1.1 },
     weapons: ['fan', 'staff', 'whip', 'boomerang', 'none'], shield: false, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { agi: 0.5, mp: 0.5 },
-    versatile: true,
     learn: [[1, 'cm_tsukkomi'], [2, 'cm_boke'], [3, 'cm_gag'], [5, 'cm_conte'], [7, 'cm_warai'], [8, 'cm_monomane'], [10, 'cm_bakushou']],
   },
   m1_champion: {
@@ -607,7 +600,6 @@ export const JOBS = {
     mods: { hp: 1.25, mp: 1.3, str: 1.2, def: 1.15, agi: 1.45, mag: 1.35, heal: 1.25 },
     weapons: ['fan', 'staff', 'whip', 'boomerang', 'none'], shield: false, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { agi: 0.5, mag: 0.5, mp: 0.5 },
-    versatile: true,
     learn: [[1, 'm1_machinegun'], [3, 'm1_densetsu'], [5, 'm1_neta'], [7, 'm1_kansei'], [10, 'm1_yuushou']],
   },
 
@@ -629,7 +621,6 @@ export const JOBS = {
     mods: { hp: 1.55, mp: 1.35, str: 1.55, def: 1.45, agi: 1.35, mag: 1.45, heal: 1.45 },
     weapons: ['sword', 'spear', 'axe', 'staff', 'boomerang'], shield: true, armor: ['cloth', 'heavy', 'robe', 'gi'], helm: true,
     perLv: { hp: 2, str: 1, mag: 0.5, heal: 0.5 },
-    versatile: true,
     learn: [[1, 'lt_ken'], [3, 'lt_shirushi'], [5, 'lt_inori'], [7, 'lt_gigacross'], [9, 'lt_kizuna'], [10, 'lt_minadein']],
   },
 
@@ -718,7 +709,6 @@ export const JOBS = {
     weapons: ['axe', 'dagger', 'staff'], shield: true, armor: ['cloth', 'heavy', 'robe'], helm: true,
     perLv: { def: 0.5, hp: 1, mag: 0.5 },
     passive: { gold: 1.3 },
-    versatile: true,
     learn: [[1, 'rn_koushin'], [3, 'rn_chiller'], [4, 'rn_kanki'], [5, 'rn_shoene'], [7, 'rn_netsugen'], [8, 'rn_yochou'], [10, 'rn_saiteki']],
   },
 
@@ -846,7 +836,6 @@ export const JOBS = {
     weapons: ['axe', 'dagger', 'staff'], shield: true, armor: ['cloth', 'heavy', 'robe'], helm: true,
     perLv: { hp: 1.5, mag: 1, heal: 1 },
     passive: { foresee: 0.6, gold: 1.3 },
-    versatile: true,
     learn: [[1, 'fg_mieruka'], [3, 'fg_yochou'], [5, 'fg_kuuchou'], [7, 'fg_demand'], [8, 'fg_hirameki'], [10, 'fg_saiteki']],
   },
 
@@ -994,7 +983,6 @@ export const JOBS = {
     mods: { hp: 1.35, mp: 1.4, str: 1.15, def: 1.3, agi: 1.0, mag: 1.3, heal: 1.3 },
     weapons: ['staff', 'boomerang', 'none'], shield: true, armor: ['cloth'], helm: false,
     perLv: { hp: 1, mp: 0.5, heal: 0.5 },
-    versatile: true,
     learn: [[1, 'dr_kuuki'], [2, 'dr_smalllight'], [3, 'dr_takecopter'], [5, 'doraemon_sig'], [7, 'dr_furoshiki'], [10, 'dr_bakudan']],
   },
 
@@ -1435,7 +1423,7 @@ export const TIER_ORDERS = [JOB_ORDER, ADVANCED_ORDER, SUPER_ORDER, LEGEND_ORDER
 // 職業レベルに ひつような たたかいの かず（るいけい。上級・超級は すこし おおい）
 // 第38回 B: 超級職・伝説の職業は 職業の試練で Lv10 より 上（JOB_TOP_LEVEL まで）。Lv11 からも つづき（1つごとに 24・26・28…回 ふえる）
 // 第65回 D1: 三の試練で Lv25 まで（20 → 25。Lv21〜25 も おなじ 式の つづき）
-// JOB_MAX_LEVEL（10）は「マスター」の レベルの まま（なる ための じょうけん・ペナルティが 軽い・ひらめき など）。上限は data/job-trials.js
+// JOB_MAX_LEVEL（10）は「マスター」の レベルの まま（なる ための じょうけん・ひらめき など）。上限は data/job-trials.js
 export const JOB_TOP_LEVEL = 25;
 const BATTLES = [0, 3, 7, 13, 21, 31, 43, 58, 76, 98];
 for (let lv = BATTLES.length + 1; lv <= JOB_TOP_LEVEL; lv++) BATTLES.push(BATTLES[lv - 2] + 2 * (lv - 10) + 22);

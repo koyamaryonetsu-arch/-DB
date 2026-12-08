@@ -1,18 +1,18 @@
 // ふしぎなかじ屋（作る・きたえる・効果の わく・分解）の そうさ
 //   第117回 G1班: 錬金がまを なくした（かまを もらう・レシピを 教わる は ない）。限界突破は 新しくは できない。
 //                 +3・+5 まで 鍛えると 効果の わくが 開き、素材で 効果を つける（action 'fx'。data/forge-fx.js）
-import { ITEMS } from '../data/items.js?v=87900a092179';
-import { FORGES } from '../data/facilities.js?v=87900a092179';
-import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=87900a092179';
-import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=87900a092179';
-import { partyOf } from './party.js?v=87900a092179';
-import { BAG_STACK } from './bank.js?v=87900a092179';
+import { ITEMS } from '../data/items.js?v=716af353c93b';
+import { FORGES } from '../data/facilities.js?v=716af353c93b';
+import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=716af353c93b';
+import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=716af353c93b';
+import { partyOf } from './party.js?v=716af353c93b';
+import { BAG_STACK } from './bank.js?v=716af353c93b';
 // 第117回 G1班: 効果の わく（data/forge-fx.js）
-import { GEAR_FX, fxText, baseOf } from '../data/gear-fx.js?v=87900a092179';
-import { fxSlotBlock, fxSlotCost, fxOfMat, fxSlotV, setFxSlot, FX_SLOT_PLUS } from '../data/forge-fx.js?v=87900a092179';
-import { salvageOf, salvageBlock } from '../data/salvage.js?v=87900a092179';
+import { GEAR_FX, fxText, baseOf } from '../data/gear-fx.js?v=716af353c93b';
+import { fxSlotBlock, fxSlotCost, fxOfMat, fxSlotV, setFxSlot, FX_SLOT_PLUS } from '../data/forge-fx.js?v=716af353c93b';
+import { salvageOf, salvageBlock } from '../data/salvage.js?v=716af353c93b';
 // 第88回: 生まれ変わりの 条件（shared/gear-r88.js）
-import { rebirthNeedLack } from '../gear-r88.js?v=87900a092179';
+import { rebirthNeedLack } from '../gear-r88.js?v=716af353c93b';
 
 export function forgeInfo(world, s, place) {
   const f = FORGES[place] || FORGES.town;
@@ -63,7 +63,7 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
         if (isShopForge(msg.id)) return reply(false, 'それは店で売っている品だな。\n店の品（★1）は、鍛えられないんだ。');
         const top = maxPlus(msg.id, c);
         if (top && (ITEMS[msg.id]?.lb || 0) >= 1) return reply(false, `それは、もう限界突破してある品だな。\nこれ以上は、わしにもむりだ。`);
-        return reply(false, top ? `それは、これ以上鍛えられないな。\n（その装備は+${top}まで。ランクが高い装備ほど、たくさん鍛えられる）` : 'それは、鍛えられないな。');
+        return reply(false, top ? `それは、これ以上鍛えられないな。\n（その装備は+${top}まで。★が多い装備ほど、たくさん鍛えられる）` : 'それは、鍛えられないな。');
       }
       // who … 装備している 人（じぶん か じぶんの 仲間）。ない ときは ふくろの 品
       const owner = msg.who ? ownChar(s, msg.who) : null;

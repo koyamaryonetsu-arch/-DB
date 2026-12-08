@@ -7,34 +7,34 @@
 //   ・まだ 開いて いない しくみは 出さない（数にも 入れない）。先の 章で 開く 物も 入れない
 //   ・ボスの 名前・物語の 先・かくれた 職業の じょうけんは 書かない。名前を 知らない 物は「？？？」
 //   ・物語の 幕の 名前は、その 幕の はじまりの 文字（ゲームの 中の chapter）を 見た あとだけ
-import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=87900a092179';
-import { OBJECTIVE_TALK } from '../data/party-talk.js?v=87900a092179';
-import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=87900a092179';
-import { jobLine } from '../data/fq-common.js?v=87900a092179';
-import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=87900a092179';
-import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=87900a092179';
-import { tmLvCap, tmTitle } from '../data/treasure.js?v=87900a092179';
-import { tmPlaceShort } from '../data/treasure-hint.js?v=87900a092179';
-import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=87900a092179';
-import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=87900a092179';
-import { phantomBook } from '../data/phantom.js?v=87900a092179';
-import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=87900a092179';
-import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=87900a092179';
-import { bestiaryOrder } from '../data/companions.js?v=87900a092179';
-import { MONSTERS } from '../data/monsters.js?v=87900a092179';
-import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=87900a092179';
-import { ITEMS } from '../data/items.js?v=87900a092179';
-import { MAPS, condOk } from '../maps/index.js?v=87900a092179';
-import { jobLabel } from '../job-label.js?v=87900a092179';
+import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=716af353c93b';
+import { OBJECTIVE_TALK } from '../data/party-talk.js?v=716af353c93b';
+import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=716af353c93b';
+import { jobLine } from '../data/fq-common.js?v=716af353c93b';
+import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=716af353c93b';
+import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=716af353c93b';
+import { tmLvCap, tmTitle } from '../data/treasure.js?v=716af353c93b';
+import { tmPlaceShort } from '../data/treasure-hint.js?v=716af353c93b';
+import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=716af353c93b';
+import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=716af353c93b';
+import { phantomBook } from '../data/phantom.js?v=716af353c93b';
+import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=716af353c93b';
+import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=716af353c93b';
+import { bestiaryOrder } from '../data/companions.js?v=716af353c93b';
+import { MONSTERS } from '../data/monsters.js?v=716af353c93b';
+import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=716af353c93b';
+import { ITEMS } from '../data/items.js?v=716af353c93b';
+import { MAPS, condOk } from '../maps/index.js?v=716af353c93b';
+import { jobLabel } from '../job-label.js?v=716af353c93b';
 // 第80回 E班: ボスに 負けた 時の ヒント（今までに 出た 物。物語の だんに 出す）
-import { bossHintsSeen } from '../data/boss-hints.js?v=87900a092179';
+import { bossHintsSeen } from '../data/boss-hints.js?v=716af353c93b';
 // 第88回 G4班: 作品の ガチャガチャ・七つの玉
-import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=87900a092179';
-import { workName } from '../data/works.js?v=87900a092179';
+import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=716af353c93b';
+import { workName } from '../data/works.js?v=716af353c93b';
 // 第88回 G9班: ドラゴンボール（data/shenron-r88.js）
-import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=87900a092179';
+import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=716af353c93b';
 // 第88回 G3班: まぼろしの回廊（shared/rivals-r88.js）
-import { rivalTrack, rivalRec } from '../rivals-r88.js?v=87900a092179';
+import { rivalTrack, rivalRec } from '../rivals-r88.js?v=716af353c93b';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -282,8 +282,9 @@ function trialsTrack(c) {
   const items = ids.map((id) => {
     const n = Math.min(per, trialsCleared(id, c.jobs[id]));
     const st = trialState(c, id);
-    const right = n >= per ? `${n}/${per}すんだ` : st.active ? `${st.active.name}の途中` : st.canTake ? `${st.next.name}を受けられる` : `${n}/${per}`;
-    return { name: jobLabel(id, c), where: st.why === 'lv' ? `職業Lv${st.next.needLv}で受けられる` : '', state: n >= per ? 'done' : st.active ? 'now' : st.canTake ? 'open' : 'wait', right };
+    // 第118回 K6: 修行の 段は なくした（「途中」は ない。受けられる ＝ すぐ 師匠のまぼろしと 戦える）
+    const right = n >= per ? `${n}/${per}すんだ` : st.canTake ? `${st.next.name}を受けられる` : `${n}/${per}`;
+    return { name: jobLabel(id, c), where: st.why === 'lv' ? `職業Lv${st.next.needLv}で受けられる` : '', state: n >= per ? 'done' : st.canTake ? 'open' : 'wait', right };
   }).sort(byState);
   return {
     id: 'trials', name: '職業の試練', now: ids.reduce((s, id) => s + Math.min(per, trialsCleared(id, c.jobs[id])), 0), total: ids.length * per, unit: 'こ',
@@ -300,7 +301,7 @@ function phantomTrack(c) {
     : { name: '？？？', where: '', state: 'unknown', right: '' })).sort(byState);
   return {
     id: 'phantom', name: '幻の職業', now: rows.filter((r) => r.got).length, total: rows.length, unit: 'こ',
-    where: `${npcWhere('priestess') || 'ルミナの町'}の神殿`, note: '詳しい条件は、メニューの「幻の書」で見られる。', items,
+    where: `${npcWhere('priestess') || 'ルミナの町'}の神殿`, note: '詳しい条件は、メニューの「冒険」→「幻の書」で見られる。', items,
   };
 }
 
@@ -324,7 +325,7 @@ function zukanTrack(c) {
     if (br) bred++;
   }
   return {
-    id: 'zukan', name: '魔物図鑑', now: seen, total: order.length, unit: 'しゅ', where: 'メニューの「図鑑」',
+    id: 'zukan', name: '魔物図鑑', now: seen, total: order.length, unit: 'しゅ', where: 'メニューの「冒険」→「図鑑」',
     note: `仲間にした魔物：${friend}しゅ\n配合で生んだ魔物：${bred}しゅ`, items: [],
     extra: [{ name: '仲間にした魔物', right: `${friend}しゅ` }, { name: '配合で生んだ魔物', right: `${bred}しゅ` }],
   };
@@ -401,7 +402,7 @@ function missionTrack(c, ctx) {
   if (!m || m.offline || !m.week) return null;
   const list = m.week.list || [];
   return {
-    id: 'mission', name: '家族ミッション', now: list.filter((x) => x.done).length, total: list.length, unit: 'つ', where: 'メニューの「家族ミッション」',
+    id: 'mission', name: '家族ミッション', now: list.filter((x) => x.done).length, total: list.length, unit: 'つ', where: 'メニューの「冒険」→「家族ミッション」',
     note: `今週のミッション（残り${m.week.days}日）。\n家族サーバーで、2人以上が一緒に遊ぶと進む。`,
     items: list.map((x) => ({ name: x.text, right: x.done ? '達成！' : `${x.now}/${x.need}`, state: x.done ? 'done' : 'now' })),
   };
@@ -444,8 +445,8 @@ function sideRecs(c, tracks) {
   if (T.medal && T.medal.now >= T.medal.total && nextMedalReward(c)) push('medal', 'メダル王から、ごほうびがもらえます', T.medal.where);
   // 4. 職業の 試練（今の 職業）
   const st = c?.job && JOBS[c.job] ? trialState(c, c.job) : null;
-  if (st?.ready) push('trials', `${jobLabel(c.job, c)}の${st.active.name}で、師匠のまぼろしと戦えます`, T.trials?.where || '');
-  else if (st?.canTake) push('trials', `${jobLabel(c.job, c)}の${st.next.name}を受けられます`, T.trials?.where || '');
+  // 第118回 K6: 受けられる ＝ すぐ 師匠のまぼろしと 戦える
+  if (st?.canTake) push('trials', `${jobLabel(c.job, c)}の${st.next.name}で、師匠のまぼろしと戦えます`, T.trials?.where || '');
   // 4.5 第88回 G3班: まぼろしの回廊で ちょうせん できる ライバル
   const rv = T.rival ? rivalRec(c) : null;
   if (rv) push('rival', rv.text, rv.where);

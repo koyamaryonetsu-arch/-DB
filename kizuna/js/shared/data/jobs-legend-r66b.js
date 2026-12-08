@@ -18,7 +18,6 @@ export const LEGEND_R66B_JOBS = {
     mods: { hp: 1.4, mp: 1.6, str: 0.95, def: 1.2, agi: 1.6, mag: 1.5, heal: 1.6 },
     weapons: ['fan', 'whip', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, heal: 1, agi: 1 },
-    versatile: true,
     learn: [[1, 'nk_ichiban'], [2, 'nk_heart'], [3, 'nk_yell'], [5, 'nk_mitore'], [7, 'nk_newstage'], [8, 'nk_ribbon'], [10, 'new_kawaii_sig']],
   },
   // 星の歌姫 か アラシ → SMAP（男性だけ）。5人の 歌で 仲間 みんなを 強く する
@@ -28,7 +27,6 @@ export const LEGEND_R66B_JOBS = {
     mods: { hp: 1.6, mp: 1.5, str: 1.2, def: 1.3, agi: 1.55, mag: 1.45, heal: 1.3 },
     weapons: ['fan', 'whip', 'staff', 'none'], shield: false, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, hp: 1, agi: 1 },
-    versatile: true,
     learn: [[1, 'sm_smile'], [2, 'sm_inazuma'], [3, 'sm_lion'], [5, 'sm_shake'], [7, 'sm_ganbaro'], [8, 'sm_yozora'], [10, 'smap_sig']],
   },
   // M-1王者 → 大御所（M-1王者と ほかの 超級職 1つ）。お笑い界の トップ
@@ -38,7 +36,6 @@ export const LEGEND_R66B_JOBS = {
     mods: { hp: 1.55, mp: 1.5, str: 1.25, def: 1.35, agi: 1.55, mag: 1.55, heal: 1.15 },
     weapons: ['fan', 'staff', 'whip', 'boomerang', 'none'], shield: false, armor: ['cloth', 'robe', 'gi'], helm: false,
     perLv: { mag: 1, agi: 1, mp: 1 },
-    versatile: true,
     learn: [[1, 'og_hitokoto'], [2, 'og_bakushou'], [3, 'og_boke'], [5, 'og_kanroku'], [7, 'og_wakate'], [8, 'og_harisen'], [10, 'oogosho_sig']],
   },
   // 三ツ星シェフ → 五つ星シェフ（三ツ星シェフと ほかの 超級職 1つ）。戦いの 中で 料理を 出す

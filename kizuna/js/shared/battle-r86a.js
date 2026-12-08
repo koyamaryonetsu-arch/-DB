@@ -9,7 +9,7 @@
 //   2. 自動で かばう（passive.r86aGuard ＝ 0.8。じごく先生の「生徒を 守る」と おなじ きまり）: 弱った 仲間（HP 3わり いか）への 攻撃を かばう。
 //      敵全体の 攻撃では 弱った 仲間 1人ぶん（1回の 行動で 1回）。じごく先生も いる 時は、先生が かばえる 時は 先生だけ
 //      （2人 いても 1回の 攻撃に かばうのは 1人。ev.r83bAll を いっしょに 使う）
-//   3. きずなの力（c.r86aKizuna = { mult, left }）: left 回の 行動の 間、物理の 力が mult 倍。命令できる まま・HP は へらない。
+//   3. きずなの力（c.r86aKizuna = { mult, left }）: left 回の 行動の 間、物理の 力が mult 倍。HP は へらない。
 //      ようかい化・大よう化（攻撃力が 上がる）・おにの手（＋％）と 同時の 時は、足し算・かけ算に しない（強い 方だけ。r86aPhysMult）
 //   4. 人とようかいのきずな（type 'r86aSig'。2だん）
 //      1だん目: 次の 自分の 番まで 仲間全員を かばう（1体への 攻撃は かばう〈cover all〉・敵全体の 攻撃も 仲間の ぶんを かわりに 受ける）。
@@ -28,15 +28,15 @@
 //   r86aStore（damage の さいご）・r86aResolve（行動の おわり）・r86aPub（pub）
 // ai.js から よぶ: r86aPlan（オート。この 2つの 職業の 技だけを 見る）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=87900a092179';
-import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=87900a092179';
-import { TAMA_BY_JOB, tamaOf, tamaScore } from './battle-r82b.js?v=87900a092179';
-import { oniPct, protectRate, SELF_SAFE, WEAK_AT } from './battle-r83b.js?v=87900a092179';
-import { CUT_FLOOR } from './battle-r83a.js?v=87900a092179';
-import { weatherMult } from './battle-weather.js?v=87900a092179';
-import { BUFF_ACTS } from './buff-acts.js?v=87900a092179';
-import { mpCost } from './stats.js?v=87900a092179';
-import { ryuSetOf, ryuMp } from './battle-r85b.js?v=87900a092179';
+import { JOBS } from './data/jobs.js?v=716af353c93b';
+import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=716af353c93b';
+import { TAMA_BY_JOB, tamaOf, tamaScore } from './battle-r82b.js?v=716af353c93b';
+import { oniPct, protectRate, SELF_SAFE, WEAK_AT } from './battle-r83b.js?v=716af353c93b';
+import { CUT_FLOOR } from './battle-r83a.js?v=716af353c93b';
+import { weatherMult } from './battle-weather.js?v=716af353c93b';
+import { BUFF_ACTS } from './buff-acts.js?v=716af353c93b';
+import { mpCost } from './stats.js?v=716af353c93b';
+import { ryuSetOf, ryuMp } from './battle-r85b.js?v=716af353c93b';
 
 export const R86A_JOBS = ['yokai_bridge', 'ryujin_kenshi'];
 // かばって 受けた ダメージの うち ためる わりあい・ためられる 上限（最大HPの 何倍）・1体に のせられる 上限（自分の 物理の 何倍）

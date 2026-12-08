@@ -12,13 +12,13 @@
 // ・おなじ（キャラ・しゅるい・職業か 技）は 1回だけ。多く なったら 古い 物から けす（BOARD_MAX）
 // ・のった 時は 遊んでいる 人みんなに とどける（{ t: 'fboardNew', entry }。client/ui/family-board.js）
 // ・まだ 見ていない 印: キャラごとの c.boardSeen（さいごに 見た 時こく）
-import { JOBS, TIER_NAMES, jobReqText, BODY_NAMES } from '../data/jobs.js?v=87900a092179';
-import { ABILITIES } from '../data/abilities.js?v=87900a092179';
-import { HIRAMEKI } from '../data/hirameki.js?v=87900a092179';
-import { DUAL_TECHS, dualSize, dualNeedLabel, dualNeedText } from '../data/dual.js?v=87900a092179';
-import { abilityLabel } from '../ability-label.js?v=87900a092179';
-import { jobLabel } from '../job-label.js?v=87900a092179';
-import { comboJobNames } from '../stats.js?v=87900a092179';
+import { JOBS, TIER_NAMES, jobReqText, BODY_NAMES } from '../data/jobs.js?v=716af353c93b';
+import { ABILITIES } from '../data/abilities.js?v=716af353c93b';
+import { HIRAMEKI } from '../data/hirameki.js?v=716af353c93b';
+import { DUAL_TECHS, dualSize } from '../data/dual.js?v=716af353c93b';
+import { abilityLabel } from '../ability-label.js?v=716af353c93b';
+import { jobLabel } from '../job-label.js?v=716af353c93b';
+import { comboJobNames } from '../stats.js?v=716af353c93b';
 
 export const BOARD_MAX = 200;
 // 一覧で 1回に おくる 数（多すぎると スマホが おもい）
@@ -150,7 +150,8 @@ export function boardHirameki(world, c, ids) {
 export function dualHowText(id, who = null) {
   const t = DUAL_TECHS[id];
   if (!t) return '';
-  return `${dualSize(id)}人で一緒に出す合体技。\n${dualNeedLabel(id)}：${dualNeedText(id, false, who)}\n出せるかは、今ついている職業で決まる。戦いで自分のゲージがたまった時に「合体技」から選ぶ。`;
+  // 第118回 R2（M6）: 必要な タグ（空×2 など）は 見せない。だれと 出せるかは 呪文・技の「合体技」と 戦いの 説明に 名前で 出る
+  return `${dualSize(id)}人で一緒に出す合体技。\n出せるかは、今ついている職業で決まる。だれと出せるかは、メニューの「呪文と技」の「合体技」で見られる。戦いで自分のゲージがたまった時に「合体技」から選ぶ。`;
 }
 
 // chars: その 合体技を はじめて 使った 家族の キャラ（1回の 合体技で 1こに まとめる）

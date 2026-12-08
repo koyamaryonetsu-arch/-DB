@@ -8,22 +8,22 @@
 //   →「第2部 第7章へ つづく」
 // クリアの あと: 9階の「止まった時の間」（toki_phantom。B。1日1回）・泉の里の リオンの けいこ（sidequests-ch6d.js）・酒場の ミナモ
 // このファイルは story-ch6.js・story-ch6b.js を 読まない（story-ch6.js が ここを 読んで まぜる）
-import { PAST_ID } from '../maps/past.js?v=87900a092179';
-import { TK_OUT, TF, tkMapId, CLOCKS } from '../maps/tokei.js?v=87900a092179';
+import { PAST_ID } from '../maps/past.js?v=716af353c93b';
+import { TK_OUT, TF, tkMapId, CLOCKS } from '../maps/tokei.js?v=716af353c93b';
 import {
   C6D, HOLD8, HAVE8, WEIGHT8, LOCK8, ZBOSS, ZSEEN, TOPSEEN, TROOM, TOP_CHEST, TH_POS, LINK6_TOWER, TOP_ID,
-} from '../maps/tokei-high.js?v=87900a092179';
-import { C6C_OBJ, ELDER_LATE, handSteps } from './story-ch6c.js?v=87900a092179';
-import { ITEMS } from './items.js?v=87900a092179';
-import { VEHICLES } from './vehicles.js?v=87900a092179';
-import { NPC_SUPPORTS } from './shops.js?v=87900a092179';
-import { MINAMO_GUEST } from './companions-past.js?v=87900a092179';
-import { addItem, canEquipChar } from '../stats.js?v=87900a092179';
-import { CH6D_SIDE_STORY, applyCh6dSide } from './sidequests-ch6d.js?v=87900a092179';
+} from '../maps/tokei-high.js?v=716af353c93b';
+import { C6C_OBJ, ELDER_LATE, handSteps } from './story-ch6c.js?v=716af353c93b';
+import { ITEMS } from './items.js?v=716af353c93b';
+import { VEHICLES } from './vehicles.js?v=716af353c93b';
+import { NPC_SUPPORTS } from './shops.js?v=716af353c93b';
+import { MINAMO_GUEST } from './companions-past.js?v=716af353c93b';
+import { addItem, canEquipChar } from '../stats.js?v=716af353c93b';
+import { CH6D_SIDE_STORY, applyCh6dSide } from './sidequests-ch6d.js?v=716af353c93b';
 // クリアの ★5の 武器（B の data/items-tokei.js の C6_CLEAR_WEAPONS。まとめる 時に './items-tokei.js' から）
-import { C6_CLEAR_WEAPONS } from './items-tokei.js?v=87900a092179';
+import { C6_CLEAR_WEAPONS } from './items-tokei.js?v=716af353c93b';
 // 第53回: 時のまぼろしに 勝った 日（B の encounters-tokei6.js と おなじ 日の かぞえかた）
-import { dayKeyOf } from './encounters-tokei6.js?v=87900a092179';
+import { dayKeyOf } from './encounters-tokei6.js?v=716af353c93b';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -110,7 +110,7 @@ function giveHorse(run) {
   }
   run.world.markDirty();
   run.batch.push(['sfx', 'key']);
-  run.say(`${run.who()}は${VEHICLES[HORSE]?.name || 'ぜんまい馬'}をもらった！\n（メニューの「乗り物」で、走る時に乗れる。千年前の時代でも乗れる）`);
+  run.say(`${run.who()}は${VEHICLES[HORSE]?.name || 'ぜんまい馬'}をもらった！\n（メニューの「道具」→「乗り物」で、走る時に乗れる。千年前の時代でも乗れる）`);
 }
 
 // ───── 酒場の 仲間の ミナモ（ノクト・サラと おなじ 形。c6_clear で ならぶ）─────

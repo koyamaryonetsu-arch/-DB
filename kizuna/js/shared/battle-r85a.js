@@ -10,7 +10,7 @@
 //   ・消える とき: たおれた（damage で HP が 0）・ねむり・マヒ・混乱・呪文ふうじ・水のろう・地われ の まま 自分の 番が 来た
 //     （ねむり・マヒ・呪文ふうじの 間は 大砲も えらべない）
 //   ・身を 守れない わけでは ない（ふつうに 動ける。身を 守るのも 1回の 行動に かぞえる）
-//   ・ほかの 職業に 転職した あと: 「となえる」と 大砲の 呪文を 覚えて いれば、だれでも おなじ きまりで 使える（強さは 今 ある 転職の ペナルティ）
+//   ・ほかの 職業に 転職した あと: 「となえる」と 大砲の 呪文を 覚えて いれば、だれでも おなじ きまりで 使える（強さは 職業レベルの 威力だけ。第118回 R1）
 //   ・早口（ドラまたの とくせい passive.hayakuchi）: となえた ターンに この わりあいで すぐ もう 1回 動ける（行動ゲージ HAYAKUCHI_ATB）
 //   ・敵の がわ（職業の試練の まぼろし・鏡の うつし身）は となえずに うつ かわり、力は ENEMY_BIG 倍（2ターンで ならした 強さ）
 // ■ 大砲の 呪文は「2ターンで 1発」。となえる ターンは 何も 与えない ので、ならすと 同じ 段の 呪文の まん中に なる 数（tools/sim-r85a.mjs）
@@ -26,9 +26,9 @@
 //   r85aAfter（行動の あと・身を 守る）・r85aDamage（damage）・r85aPub（pub）
 // ai.js から よぶ: r85aLocked（canUse）・r85aPlan（オートの 動き）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=87900a092179';
-import { ABILITIES } from './data/abilities.js?v=87900a092179';
-import { mpCost, weaponOk } from './stats.js?v=87900a092179';
+import { JOBS } from './data/jobs.js?v=716af353c93b';
+import { ABILITIES } from './data/abilities.js?v=716af353c93b';
+import { mpCost, weaponOk } from './stats.js?v=716af353c93b';
 
 export const R85A_LINE = ['tabi_madoshi', 'lina', 'doramata'];
 // となえて いられる 行動の 回数・ふつうの 呪文の 倍・早口の 行動ゲージ

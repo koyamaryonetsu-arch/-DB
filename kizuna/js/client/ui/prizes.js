@@ -4,20 +4,20 @@
 //   ・装備は「▲12」… 自分か 仲間が 装備すると いちばん 強くなる ぶん（くわしくは みぎの まどの くらべ）
 //   ・こうかんの えんしゅつ（きらきら ＋ ファンファーレ）。乱数・コインの 計算は サーバー（shared/world/casino.js）
 //   カジノの まどの 部品（CasinoCounter など）は ui/casino.js から（この ファイルは ui/casino.js が あとから 読む）
-import { el, esc } from './dom.js?v=87900a092179';
-import { itemInfo, compareTeam } from './counter.js?v=87900a092179';
-import { request } from './shop.js?v=87900a092179';
-import { boardIconURL } from '../render/boards.js?v=87900a092179';
-import { prizeIconURL } from '../render/prize-icons.js?v=87900a092179';
-import { monsterCanvas } from '../render/monsters.js?v=87900a092179';
-import { ITEMS } from '../../shared/data/items.js?v=87900a092179';
-import { MONSTERS } from '../../shared/data/monsters.js?v=87900a092179';
-import { MONSTER_FRIENDS, RACE_NAMES, rankOf } from '../../shared/data/companions.js?v=87900a092179';
-import { VEHICLES } from '../../shared/data/vehicles.js?v=87900a092179';
-import { itemCount } from '../../shared/stats.js?v=87900a092179';
-import { coinsOf, medalsHeld, medalsGiven } from '../../shared/data/casino.js?v=87900a092179';
-import { PRIZE_CATS, prizeCatOf } from '../../shared/data/prizes-r50.js?v=87900a092179';
-import { CasinoCounter, fmt, sendClose, ensureStyle } from './casino.js?v=87900a092179';
+import { el, esc } from './dom.js?v=716af353c93b';
+import { itemInfo, compareTeam } from './counter.js?v=716af353c93b';
+import { request } from './shop.js?v=716af353c93b';
+import { boardIconURL } from '../render/boards.js?v=716af353c93b';
+import { prizeIconURL } from '../render/prize-icons.js?v=716af353c93b';
+import { monsterCanvas } from '../render/monsters.js?v=716af353c93b';
+import { ITEMS } from '../../shared/data/items.js?v=716af353c93b';
+import { MONSTERS } from '../../shared/data/monsters.js?v=716af353c93b';
+import { MONSTER_FRIENDS, RACE_NAMES, rankOf } from '../../shared/data/companions.js?v=716af353c93b';
+import { VEHICLES } from '../../shared/data/vehicles.js?v=716af353c93b';
+import { itemCount } from '../../shared/stats.js?v=716af353c93b';
+import { coinsOf, medalsHeld, medalsGiven } from '../../shared/data/casino.js?v=716af353c93b';
+import { PRIZE_CATS, prizeCatOf } from '../../shared/data/prizes-r50.js?v=716af353c93b';
+import { CasinoCounter, fmt, sendClose, ensureStyle } from './casino.js?v=716af353c93b';
 
 const itemsText = (items) => items.map(([id, n]) => `${ITEMS[id]?.name || id}${n > 1 ? `×${n}` : ''}`).join('と');
 const CAT_ORDER = ['gear', 'look', 'tool', 'monster'];
@@ -94,7 +94,7 @@ export function prizeInfo(game, id) {
     box.append(el('div', { class: 'pz-mon' }, el('div', { class: 'pz-mon-tx' },
       el('div', { class: 'gold', text: `乗り物「${v.name}」` }),
       el('div', { class: 'detail', text: v.desc }),
-      el('div', { class: `small ${own ? 'good' : ''}`, text: own ? 'もう持っている' : '道具から使うと、メニューの「乗り物」で選べるようになる' }))));
+      el('div', { class: `small ${own ? 'good' : ''}`, text: own ? 'もう持っている' : '道具から使うと、メニューの「道具」→「乗り物」で選べるようになる' }))));
   }
   return box;
 }

@@ -1,20 +1,21 @@
 // 第38回 B: 職業の試練（ルミナの町の 星の神殿の「試練の番人」。だいほんは data/story-trials.js、きまりは data/job-trials.js）
 // ・超級職・伝説の職業で、今の 職業の「〇〇の一の試練」（Lv10 から）・「〇〇の二の試練」（Lv15 から）・
 //   「〇〇の三の試練」（Lv20 から。第6章クリアの あと。第65回 D1）を 受けられる
-// ・1. 修行（その 職業の 技を、勝った 戦いで N回 使う。world/battles.js が 数える）→ 2. 師しょうのまぼろしと 戦う → 上限が 15・20・25 に
+// ・師しょうのまぼろしと 戦う → 勝つと 上限が 15・20・25 に
+//   第118回 K6: 前の「1. 修行（技を 30回・60回 使って 勝つ）」の 段は なくした。受けられる 人は 番人に 話すと すぐ 戦える
 // ・ひとりずつ（自分の 職業）。師しょうのまぼろしの 戦いには、そばに いる 家族も 入る（とちゅうから かけつけても よい）。
 //   勝っても 上限が 上がるのは 試練を 受けた 人だけ。負けても お金は へらない（その場で 立ち上がる）
-import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=87900a092179';
+import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=716af353c93b';
 import {
-  TRIALS, TRIAL_FLAG_TEXT, trialState, acceptTrial, clearTrial, trialName, masterName, trialWords, titleFor, jobTopCap,
-} from '../data/job-trials.js?v=87900a092179';
-import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js?v=87900a092179';
-import { jobLabel } from '../job-label.js?v=87900a092179';
-import { startFixedBattle, battleSessions } from './battles.js?v=87900a092179';
-import { partyOf } from './party.js?v=87900a092179';
-import { setupTrialPhantom } from '../battle-trial.js?v=87900a092179';
+  TRIALS, TRIAL_FLAG_TEXT, trialState, clearTrial, trialName, masterName, trialWords, titleFor, jobTopCap,
+} from '../data/job-trials.js?v=716af353c93b';
+import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js?v=716af353c93b';
+import { jobLabel } from '../job-label.js?v=716af353c93b';
+import { startFixedBattle, battleSessions } from './battles.js?v=716af353c93b';
+import { partyOf } from './party.js?v=716af353c93b';
+import { setupTrialPhantom } from '../battle-trial.js?v=716af353c93b';
 // 第88回 G4班: 試練の ごほうび（world/gacha-r88.js）
-import { trialGiftSteps } from './gacha-r88.js?v=87900a092179';
+import { trialGiftSteps } from './gacha-r88.js?v=716af353c93b';
 
 const say = (text) => ['say', TRIAL_KEEPER, text];
 const note = (text) => ['say', null, text];
@@ -56,30 +57,6 @@ export async function keeperTalk(run) {
     if (st.lv < st.cap) steps.push(say(`今はLv${st.lv}。Lv${st.cap}まで上げられるぞ。`));
     return run.runSteps(steps);
   }
-  if (st.active && !st.ready) {
-    const T = st.active;
-    steps.push(
-      say(`${trialName(id, T.n, c)}の、修行の途中じゃな。`),
-      say(`${J}の技を、戦いで使って勝つこと。\n今は${st.count}回。あと${st.need - st.count}回じゃ。`),
-      note('（メニューの「強さ」と「クエスト」でも、修行の数が見られる）'),
-    );
-    return run.runSteps(steps);
-  }
-  if (st.active && st.ready) {
-    const T = st.active;
-    const p = partyOf(run.world, run.init);
-    const fam = (p?.members.length || 1) > 1;
-    steps.push(
-      say(`見事、${trialName(id, T.n, c)}の修行をやりとげたな。`),
-      say(`いよいよ、${masterName(id, c)}のまぼろしとの戦いじゃ。\nまぼろしは、${J}の技を使ってくるぞ。`),
-      say(`強さは、Lv${T.lv}くらいの者と同じくらいじゃ。\n負けても、お金はへらぬ。${fam ? '\nそばにいる家族も、一緒に戦えるぞ。' : ''}`),
-      ['choice', '師匠のまぼろしと戦う？', ['戦う', 'やめる'], [
-        [['call', (r) => trialBattle(r, id, T.n)]],
-        [say('準備ができたら、また来るがよい。')],
-      ]],
-    );
-    return run.runSteps(steps);
-  }
   const T = st.next;
   if (st.why === 'story') {
     // 第65回 D1: 三の試練は 物語の しるし（第6章クリア）が いる
@@ -93,31 +70,21 @@ export async function keeperTalk(run) {
     steps.push(say(`${trialName(id, T.n, c)}は、${J}の職業レベルが\n${T.needLv}になったら受けられる。（今はLv${st.lv}）`), say('もっと戦って、鍛えてくるがよい。'));
     return run.runSteps(steps);
   }
+  // 第118回 K6: 修行の 段は なくした。受けられる 人は すぐ 師匠のまぼろしと 戦える
+  const p = partyOf(run.world, run.init);
+  const fam = (p?.members.length || 1) > 1;
   steps.push(
     say(`${c.name}よ。${trialName(id, T.n, c)}を受けるか？`),
-    say(`一つ目は、修行。\n${J}の技を、戦いで合計${T.uses}回使って勝つのじゃ。`),
-    say(`二つ目は、${masterName(id, c)}のまぼろしとの戦い。\n勝てば、${J}の職業レベルの上限がLv${T.cap}になる。`),
+    say(`試練は、${masterName(id, c)}のまぼろしとの戦い。\nまぼろしは、${J}の技を使ってくるぞ。\n勝てば、${J}の職業レベルの上限がLv${T.cap}になる。`),
     say('上限を超えたぶんは技を覚えぬが、\nレベルが上がるたびに、職業レベルのボーナスが増えるぞ。'),
-    ['choice', `${trialName(id, T.n, c)}を受ける？`, ['受ける', 'やめる'], [
-      [['call', (r) => trialAccept(r, id)]],
-      [say('いつでも待っておるぞ。')],
+    say(`${masterName(id, c)}は、よくこう言っておった。\n「${trialWords(id, c)}」`),
+    say(`強さは、Lv${T.lv}くらいの者と同じくらいじゃ。\n負けても、お金はへらぬ。${fam ? '\nそばにいる家族も、一緒に戦えるぞ。' : ''}`),
+    ['choice', '師匠のまぼろしと戦う？', ['戦う', 'やめる'], [
+      [['call', (r) => trialBattle(r, id, T.n)]],
+      [say('準備ができたら、また来るがよい。')],
     ]],
   );
   return run.runSteps(steps);
-}
-
-async function trialAccept(run, id) {
-  const c = run.init.char;
-  const T = acceptTrial(c, id);
-  if (!T) return run.runSteps([say('…おや？今は受けられぬようじゃ。')]);
-  run.world.sendSelf(run.init);
-  run.world.markDirty();
-  return run.runSteps([
-    ['sfx', 'key'],
-    note(`${c.name}は、${trialName(id, T.n, c)}を受けた！`),
-    say(`${masterName(id, c)}は、よくこう言っておった。\n「${trialWords(id, c)}」`),
-    say(`まずは修行じゃ。${jobLabel(id, c)}の技を、\n戦いで${T.uses}回使って勝ってくるがよい。`),
-  ]);
 }
 
 // とちゅうで かけつけた 家族（戦いの あとで だいほんの 外に のこった 人）を だいほんに 入れる（world/arena.js と おなじ）

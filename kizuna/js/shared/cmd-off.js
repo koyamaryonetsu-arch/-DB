@@ -1,34 +1,52 @@
 // 第71回: 「オートで 使わない 技」と「命令の 一覧に 出さない 技」を 分けた（家族の ねがい。docs/plan-r69-skill-menu.md）
-//   char.autoOff … オート（主人公の オート・仲間の 作戦）で AIが 使わない 技（ai.js）。戦いの 技の 一覧からは 消さない
+//   char.autoOff … オート（主人公の オート・仲間の 作戦）で AIが 使わない 技（ai.js）
 //   char.cmdOff  … 自分で 命令する とき（主人公・「めいれいさせろ」の 仲間）に 戦いの 技の 一覧に 出さない 技（client/battle.js の openCommand）
 //   どちらも 技の id の 配列。同じ 名前の 技（大神官と 大賢者の ザオリク など）は いっしょに 入れる。フィールドで 使う 一覧は かわらない
 //
-// うつしかえ: 第69回では autoOff が 一覧からも 消していた。その 時の 決めた ことが きえない ように、
-//   cmdOff が まだ ない（配列で ない）人は autoOff を そのまま cmdOff と みなす（cmdOffList）。
-//   ロードの とき（world.js の normalizeChar）と、autoOff を かえる 前（services.js の autoSkill）に 1回だけ うつす（migrateCmdOff）
-import { ABILITIES } from './data/abilities.js?v=87900a092179';
+// 第118回 R2（M4。家族の 答え）: 2つを 1つの「使わない 技」に まとめた。オフ ＝ オートでも 自分で 選ぶ 時も 出ない。
+//   データの キー（autoOff・cmdOff）は のこし、いつも 同じ 中み に する（setOffList）。
+//   前の セーブは、どちらかで オフ だった 技を オフに する（offList ＝ 2つを あわせた もの。ロードの 時に migrateCmdOff で そろえる）。
+//   docs/plan-r118-trim.md
+import { ABILITIES } from './data/abilities.js?v=716af353c93b';
 
 const ids = (x) => (Array.isArray(x) ? x.filter((id) => typeof id === 'string') : []);
 
-// 今の「命令の 一覧に 出さない 技」（まだ うつして いない 人は autoOff）
-export function cmdOffList(char) {
+// 第118回 R2: 今の「使わない 技」（autoOff と cmdOff を あわせた もの。同じ じゅん・だぶり なし）
+export function offList(char) {
   if (!char) return [];
-  return Array.isArray(char.cmdOff) ? ids(char.cmdOff) : ids(char.autoOff);
+  return [...new Set([...ids(char.autoOff), ...ids(char.cmdOff)])];
 }
 
-// cmdOff が ない 人に autoOff を うつす（autoOff は その まま）。うつした ときは true
-//   autoOff も ない 人は なにも しない（cmdOffList が 空を かえす。autoOff を かえる 前に もう一度 よばれる）
+// 前の 名前（命令の 一覧に 出さない 技）。第118回 R2 から「使わない 技」と 同じ
+export function cmdOffList(char) {
+  return offList(char);
+}
+
+// 第118回 R2: 「使わない 技」を 2つの キーに 同じ 中みで 入れる（autoOff は 空なら 消す・cmdOff は 空でも 配列で のこす）
+export function setOffList(char, list) {
+  if (!char || typeof char !== 'object') return char;
+  const l = ids(list);
+  char.cmdOff = l.slice();
+  if (l.length) char.autoOff = l.slice();
+  else delete char.autoOff;
+  return char;
+}
+
+// 2つの キーが ちがう 人を そろえる（どちらかで オフの 技は オフ）。かえた ときは true
+//   どちらも 空の 人は なにも しない
 export function migrateCmdOff(char) {
-  if (!char || typeof char !== 'object' || Array.isArray(char.cmdOff)) return false;
-  if (!Array.isArray(char.autoOff) || !char.autoOff.length) return false;
-  char.cmdOff = ids(char.autoOff);
+  if (!char || typeof char !== 'object') return false;
+  const u = offList(char);
+  if (!u.length) return false;
+  const same = (x) => Array.isArray(x) && x.length === u.length && ids(x).length === u.length && new Set(x).size === u.length && x.every((id) => u.includes(id));
+  if (same(char.autoOff) && same(char.cmdOff)) return false;
+  setOffList(char, u);
   return true;
 }
 
-// autoOff を かえる 前に（サーバーの autoSkill）: cmdOff を 今の 中身で かならず 配列に する（空でも）。
-//   そう しないと、cmdOff の ない 人は あとから かえた autoOff が 命令の 一覧にも きいて しまう
+// かえる 前に（サーバーの autoSkill・cmdSkill・戦いの 中の 切りかえ）: 2つを そろえる
 export function fixCmdOff(char) {
-  if (char && typeof char === 'object' && !Array.isArray(char.cmdOff)) char.cmdOff = cmdOffList(char);
+  if (char && typeof char === 'object') setOffList(char, offList(char));
   return char;
 }
 

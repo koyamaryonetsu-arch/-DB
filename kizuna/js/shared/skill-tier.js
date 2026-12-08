@@ -10,14 +10,14 @@
 //   ・職業の ある 人（家族・酒場の 仲間）が 使う とき だけ。魔物の 仲間・敵は かわらない（skillMods）
 //
 // ランクごとの こうか（TIER_MODS）
-//   mpMul  … 消費MP（転職の ペナルティは この あとに かける）
+//   mpMul  … 消費MP（職業レベルの ボーナスの MP へりは この あとに かける。stats.js の mpCost）
 //   acts   … バフ・デバフが つづく 行動の 回数
 //   stages … 1回で 上がる（下がる）だんかい（上限は battle.js の BUFF_STACK・stackMult の まま）
 //   healMul … 回復の 量（回復の 技・じわじわ回復・生き返らせる ときの HP）
 // サーバーでも ブラウザでも つかう（stats.js の mpCost・battle.js・client/ui/skillinfo.js）
-import { ABILITIES, abilityRole } from './data/abilities.js?v=87900a092179';
-import { JOBS } from './data/jobs.js?v=87900a092179';
-import { BUFF_ACTS } from './buff-acts.js?v=87900a092179';
+import { ABILITIES, abilityRole } from './data/abilities.js?v=716af353c93b';
+import { JOBS } from './data/jobs.js?v=716af353c93b';
+import { BUFF_ACTS } from './buff-acts.js?v=716af353c93b';
 
 export const TIER_MODS = [
   { mpMul: 1, acts: BUFF_ACTS, stages: 1, healMul: 1 },

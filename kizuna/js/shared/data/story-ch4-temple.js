@@ -11,11 +11,11 @@
 import {
   TEMPLE_LEVERS, WATER_FLAGS, waterLevel, waterFlagsFor, MIRROR_FLAG, KNIGHTS_FLAG, UTSUSHIMI_FLAG, SPRING_FLAG, GUARDS_FLAG,
   MORGANA_FLAG, STAR_FLAG, CLEAR4_FLAG, TEMPLE_FLAG, DOME_POS, B1_POS, B2_POS, B3_POS, HALL_POS,
-} from '../maps/temple.js?v=87900a092179';
-import { SANDSEA_POS, DUNA_POS, SARA2_FLAG } from '../maps/duna.js?v=87900a092179';
-import { SOUTH_PLACES, SAFARA_POS } from '../maps/south.js?v=87900a092179';
-import { NPC_SUPPORTS } from './shops.js?v=87900a092179';
-import { CH4_GUESTS } from './items-ch4.js?v=87900a092179';
+} from '../maps/temple.js?v=716af353c93b';
+import { SANDSEA_POS, DUNA_POS, SARA2_FLAG } from '../maps/duna.js?v=716af353c93b';
+import { SOUTH_PLACES, SAFARA_POS } from '../maps/south.js?v=716af353c93b';
+import { NPC_SUPPORTS } from './shops.js?v=716af353c93b';
+import { CH4_GUESTS } from './items-ch4.js?v=716af353c93b';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -370,7 +370,7 @@ function balconyScene() {
     ['night'],
     ['chapter', '第4章「砂の海にしずむ星」', 'クリア！'],
     ...N('――次の冒険は第5章――'),
-    ...N('（サラは、ルミナの町の酒場で、仲間にできるようになった！\n砂の港ドゥナに、ランク7の武器と防具の店が開いた！）',
+    ...N('（サラは、ルミナの町の酒場で、仲間にできるようになった！\n砂の港ドゥナに、新しい武器と防具の店が開いた！）',
       '（砂嵐がすっかりはれて、竜でコガネ地方のどこへでも飛べるようになった！）'),
     ['bgm', 'resume'],
     ['objective', TEMPLE_OBJ.clear],
@@ -694,7 +694,7 @@ export const TEMPLE_TALK = {
     kid: '女王様に、知らせに行こう！',
   },
   [TEMPLE_OBJ.clear]: {
-    self: '第4章クリア！ホシフル村のホシミばあちゃんに会いに行こう。ドゥナにはランク7の店が開いて、サラはルミナの町の酒場で仲間にできる。',
+    self: '第4章クリア！ホシフル村のホシミばあちゃんに会いに行こう。ドゥナには新しい武器と防具の店が開いて、サラはルミナの町の酒場で仲間にできる。',
     bold: 'やったな！ばあちゃんに知らせに行こうぜ。ドゥナの店のプラチナの武器も、見ておけよ！',
     kind: 'おつかれさまでした。ホシミおばあさまに、会いに行きましょう。空にうかぶ島…いつか、行ってみたいですね。',
     kid: '第4章クリア〜！ばあちゃんに、教えに行こう！',
