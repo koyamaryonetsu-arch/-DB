@@ -10,7 +10,7 @@ import { JOBS } from '../data/jobs.js';
 import { FIXED_ENCOUNTERS, ZONE_BG } from '../data/encounters.js';
 import { gainExp, gainJobBattles, jobTrainMult, itemCount, removeItem, addItem, ownsItem, computeStats, fullHeal } from '../stats.js';
 // 第38回 B: 職業レベルの 上限（超級職からは 職業の試練で 上がる）・試練の 修行（その 職業の 技を 使って 勝つ）
-import { jobLevelCap, trialUseCount, addTrialUses, trialName } from '../data/job-trials.js';
+import { jobLevelCap } from '../data/job-trials.js';
 import { befriendShare } from './recruit-share.js';
 import { GUESTS } from '../data/shops.js';
 import { guestForBattle, scaleGuestActor, guestAfterBattle } from '../guest-rule.js';
@@ -499,8 +499,7 @@ function finishBattle(world, ctx) {
   }
   // 技を 使った 回数と、ひらめいた 技を のこす（自分・自分の 仲間。家族の キャラと ゲストは のこさない）
   const hiraLines = [];
-  // 第38回 B: 職業の試練の 修行（自分の キャラが 今の 職業の 技を この 戦いで 使った 回数。勝った ときに たす）
-  const trialUse = new Map();
+  // 第118回 K6: 職業の試練の 修行（技を 使った 回数を 数える 段）は なくした
   // 第66回: 幻の職業の 記録は 主人公 いがいも（人の 仲間・家族の キャラは 本人の 記録に。うつしでは なく）
   const featChars = [];
   for (const a of b.allies) {
@@ -515,7 +514,6 @@ function finishBattle(world, ctx) {
     const who = ctx.actorMap[a.id];
     const ch = who?.char;
     if (!ch || !a.use || who.type === 'guest' || who.kind === 'family') continue;
-    if (who.type === 'human') trialUse.set(ch, trialUseCount(ch.job, ch.skillUse, a.use));
     ch.skillUse = { ...a.use };
     if (a.hiraNew?.length) {
       ch.hirameki = [...new Set([...(Array.isArray(ch.hirameki) ? ch.hirameki : []), ...a.hiraNew])];
@@ -587,12 +585,6 @@ function finishBattle(world, ctx) {
       if (JOBS[c.job] && (c.jobs[c.job]?.lv || 1) < jobLevelCap(c, c.job)) {
         jups = gainJobBattles(c, trainN);
         if (oneBlow) lines.push('（一撃で終わったので、職業の修行は半分）');
-      }
-      // 職業の試練の 修行（data/job-trials.js）
-      const tu = addTrialUses(c, c.job, trialUse.get(c) || 0);
-      if (tu) {
-        lines.push(`（${trialName(c.job, tu.trial.n, c)}：修行 ${tu.to}/${tu.need}回）`);
-        if (tu.done) lines.push(`★ ${c.name}は${trialName(c.job, tu.trial.n, c)}の修行をやりとげた！\n（ルミナの町の神殿の、試練の番人に話そう）`);
       }
       own[m.id] = growthSummary(c.name, ups, jups, c, { self: true });
       perSession[m.id] = { lines, levelUp: ups.length > 0, jobUp: jups.length > 0, drops };

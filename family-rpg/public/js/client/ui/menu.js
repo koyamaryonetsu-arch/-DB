@@ -14,6 +14,8 @@ import './r106-css.js';
 import './r107-css.js';
 // 第114回 A1班: お気に入りの 数（.fav-count）
 import './r114-css.js';
+// 第118回 R3: 冒険・設定の 中の 一覧・まんたんの 行（ui/r118-css.js）
+import './r118-css.js';
 import { hiraRow, HIRA_LEGEND_HTML } from './hira-view.js';
 import { ABILITIES, ELEMENT_NAMES, ELEMENT_ORDER, abilityRole } from '../../shared/data/abilities.js';
 // 第33回: 技の 名前は 見ている キャラ むけ（男の子の 美少女戦士・セーラームーンは タキシード仮面ふう）
@@ -95,6 +97,7 @@ import { askSection, askView } from './subquest-hints.js';
 import { hasNewAsk, availableSubQuests } from '../../shared/data/subquest-hints.js';
 import { hasUnreadNews } from '../../shared/data/news.js';
 import { vehicleMenuView } from './vehicles.js';
+import { ownedVehicles } from '../../shared/data/vehicles.js';
 // 第38回 B: 職業の試練（職業レベルの 上限・しょうごう・修行の とちゅう）
 import { jobLevelText, trialStatusBox, trialQuestBox } from './job-trials.js';
 // 第50回 N6: 家族に 道具を あげる（ui/gift.js）
@@ -126,37 +129,54 @@ const PAD_GRID_HINT = '左右でとなり（はしで1画面）';
 export function skillTopKeys(simple) {
   return SKILL_TABS.flatMap(([k]) => (k === 'list' && !simple ? ['list:kind', 'list:job'] : [k]));
 }
+// 第118回 M1: まんたん の 行（呪文と技の「回復」の いちばん 上）
+const FULLHEAL = '__fullheal';
+const FULLHEAL_BRIEF = 'みんなのHPを満タンにする';
+const FULLHEAL_TEXT = 'みんなのHPを満タンにする。\n「呪文で」…回復の呪文を、MPのむだが少ない順に使う。\n「道具で」…薬草などを、むだが少ない順に使う。';
 // 第69回: お気に入りの ならびの 見出し（戦いの 呪文・特技と おなじ わけかた。client/battle.js の openCommand）
 const FAV_SECS = [['spell', '呪文'], ['skill', '特技']];
 
-const MAIN = [
+// 第118回 M1: メインメニューは 9こ（前は 19こ）。中の 画面は 全部 そのまま、入口だけ かえた（行き先の 表は docs/plan-r118-trim.md の「R3の 実装メモ」）
+//   呪文と技 … まんたん は「回復」の タブの いちばん 上 ／ 道具 … 乗り物 は「乗り物」の タブ
+//   冒険・設定 … 中に 小さな 一覧（MENU_GROUPS）。まだ 読んで いない ●は 冒険・設定 にも 中の 項目にも 出る
+export const MAIN = [
   { label: '話す', value: 'talk' },
+  { label: '呪文と技', value: 'skills' },
   { label: '道具', value: 'items' },
-  { label: '呪文・技', value: 'skills' },
-  { label: 'まんたん', value: 'fullheal' },
   { label: '装備', value: 'equip' },
   { label: '強さ', value: 'status' },
-  { label: '仲間', value: 'party' },
   { label: '作戦', value: 'tactics' },
-  // 第37回: 走る時に 乗る 乗り物（ui/vehicles.js）
-  { label: '乗り物', value: 'vehicle' },
-  { label: '図鑑', value: 'zukan' },
-  { label: '幻の書', value: 'phantom' },
-  { label: 'マップ', value: 'map' },
-  { label: 'クエスト', value: 'quest' },
-  { label: '冒険のしおり', value: 'shiori' },
-  { label: '家族ミッション', value: 'mission' },
-  // 第35回: お知らせ（ui/news.js。まだ 読んでいない 物が あると ●）
-  { label: 'お知らせ', value: 'news' },
-  // 第51回 B: 家族のけいじ板（まだ 見ていない 知らせが あると ●）
-  { label: '掲示板', value: 'fboard' },
-  { label: '設定', value: 'settings' },
-  { label: '終わる', value: 'quit' },
+  { label: '仲間', value: 'party' },
+  { label: '冒険', value: 'adventure' },
+  { label: '設定', value: 'system' },
 ];
+// 冒険・設定 の 中（value は 前の メインメニューの 項目と 同じ。困っている人〈ask〉だけ 新しい 入口。前は クエストの 中）
+export const MENU_GROUPS = {
+  adventure: [
+    { label: 'マップ', value: 'map', note: '探検した場所の地図を見る（Mキーでも開ける）' },
+    { label: 'クエスト', value: 'quest', note: '今の目標・たのまれごと・職業の試練を見る' },
+    { label: '冒険のしおり', value: 'shiori', note: '冒険の進み具合を、まとめて見る' },
+    { label: '困っている人', value: 'ask', note: '町で困っている人を見る。地図にしるしをつけられる' },
+    { label: '家族ミッション', value: 'mission', note: '家族みんなで進めるミッションと、ごほうび' },
+    { label: '図鑑', value: 'zukan', note: '会った魔物・仲間にした魔物を見る' },
+    { label: '幻の書', value: 'phantom', note: '幻の職業の条件と、進み具合を見る' },
+  ],
+  system: [
+    // 第35回: お知らせ（ui/news.js）・第51回 B: 家族のけいじ板（ui/family-board.js）
+    { label: 'ゲームの設定', value: 'settings', note: '戦いの速さ・音・文字の大きさなどを変える' },
+    { label: 'お知らせ', value: 'news', note: 'ゲームの新しいしくみや、アップデートのお知らせ' },
+    { label: '家族の掲示板', value: 'fboard', note: '家族の冒険の知らせを見る' },
+    { label: '終わる', value: 'quit', note: 'セーブしてタイトルにもどる' },
+  ],
+};
+// 冒険・設定 の 中の 項目 → どちらの 一覧か
+const GROUP_OF = Object.fromEntries(Object.entries(MENU_GROUPS).flatMap(([k, list]) => list.map((it) => [it.value, k])));
+export const menuGroupOf = (v) => GROUP_OF[v] || null;
 
 // 第35回: 道具の 分類の タブ（メニューの 道具）
 // 第117回: 魔物の卵（卵を 持って いる 時だけ）
-const ITEM_TABS = [['use', '消耗品'], ['equip', '装備品'], ['key', '大事な物'], ['mat', '素材'], ['tmap', '宝の地図'], ['egg', '魔物の卵']];
+// 第118回 M1: 乗り物（前は メインメニューの 項目。乗り物を 持って いる 時だけ。中は ui/vehicles.js の 画面 そのまま）
+const ITEM_TABS = [['use', '消耗品'], ['equip', '装備品'], ['key', '大事な物'], ['mat', '素材'], ['tmap', '宝の地図'], ['egg', '魔物の卵'], ['veh', '乗り物']];
 const GEAR_TYPES = new Set(['weapon', 'armor', 'shield', 'head', 'acc']);
 // 一覧の 行（itemsList の items）が どの タブか
 export function itemTabOf(row) {
@@ -209,6 +229,8 @@ export class FieldMenu {
     g.menuOpen = true;
     this.trail = [];
     this.view = null;
+    this.seenNew = new Set(); // 第118回 M1: この メニューの 間に 見た ●（お知らせ・困っている人）
+    this.grpItem = null;
     // そとを タップしても とじる
     this.backdrop = el('div', { class: 'modal-back', onclick: () => this.closeByUser() });
     this.root = el('div', { class: 'panel fmenu-panel' });
@@ -231,7 +253,8 @@ export class FieldMenu {
     document.getElementById('ui').append(this.backdrop, this.root);
     this.updateHead();
     this.menu = new ListMenu(g.input, {
-      items: MAIN.map((it) => ((it.value === 'news' && hasUnreadNews(g.me)) || (it.value === 'quest' && hasNewAsk(g.me)) || (it.value === 'fboard' && hasBoardUnread(g)) ? { ...it, cls: 'has-new' } : it)),
+      // 第118回 M1: ●は 冒険（困っている人）・設定（お知らせ・家族の掲示板）に（newMarks）
+      items: MAIN.map((it) => (this.isNew(it.value) ? { ...it, cls: 'has-new' } : it)),
       sound: this.sfx,
       back: null,
       onMove: (it) => this.preview(it.value),
@@ -250,7 +273,12 @@ export class FieldMenu {
   setSubOpen(on) {
     if (!this.root) return;
     this.root.classList.toggle('sub-open', !!on);
-    if (on) this.titleText.textContent = MAIN.find((m) => m.value === this.current)?.label || '';
+    if (on) {
+      const top = MAIN.find((m) => m.value === this.current)?.label || '';
+      // 第118回 M1: 冒険・設定 の 中の 画面は「冒険・図鑑」の ように
+      const sub = this.grpItem && MENU_GROUPS[this.current]?.find((x) => x.value === this.grpItem)?.label;
+      this.titleText.textContent = sub ? `${top}・${sub}` : top;
+    }
   }
 
   // 見出しの「← もどる」（Bボタンと おなじ。えらぶ まどが 出ている ときは そちらが さき）
@@ -364,39 +392,177 @@ export class FieldMenu {
   preview(v) {
     this.current = v;
     this.main.innerHTML = '';
+    const node = this.previewNode(v);
+    if (node) this.main.append(node);
+  }
+
+  // 右の 見本（カーソルを あわせた だけ）。第118回 M1: 冒険・設定 の 中の 一覧の 下の せつめいにも 使う（groupView）
+  previewNode(v) {
     const g = this.game;
+    const box = el('div', { class: 'pv-box' });
     // 道具・呪文・技の 中みは、えらんだ ときに はじめて 出す（カーソルを あわせた だけでは せつめいだけ）
     switch (v) {
-      case 'items': this.main.append(el('div', { class: 'muted', text: '持っている道具を見る。\n使う・装備する・捨てる。宝の地図もここから見る。' })); break;
-      case 'talk': this.main.append(el('div', { class: 'muted', text: '仲間と話す。次にどこへ行けばいいか、仲間がヒントをくれる。' })); break;
-      case 'fullheal': this.main.append(el('div', { class: 'muted', text: 'みんなのHPを満タンにする。\n「呪文で」…回復の呪文を、MPのむだが少ない順に使う。\n「道具で」…薬草などを、むだが少ない順に使う。' })); break;
-      case 'skills': this.main.append(el('div', { class: 'muted', text: '覚えた呪文・技を見る。\n回復やルーラなど、ここで使える技は「今使える」からすぐ使える。お気に入りの並びも決められる。' })); break;
-      case 'equip': this.main.append(this.equipView(false)); break;
-      case 'status': this.main.append(this.statusView()); break;
-      case 'party': this.main.append(this.partyView(false)); break;
-      case 'tactics': this.main.append(this.tacticsView(false)); break;
-      case 'vehicle': this.main.append(vehicleMenuView(this, false)); break;
-      case 'zukan': this.main.append(this.zukanView(false)); break;
-      case 'phantom': this.main.append(phantomBookView(this, false)); break;
-      case 'map': this.main.append(el('div', { class: 'muted', text: '探検した場所の地図を見る。（Mキーでも開ける）\n次の行き先はピンク、たのまれごとは水色、報告できるときは緑のしるし。\n困っている人（クエストで選んだ人）は黄色のしるし。' })); break;
-      case 'quest':
-        this.main.append(this.questView());
-        // 第50回 N4: 困っている人を 見たら ● を けす
-        for (const it of this.menu?.items || []) if (it.value === 'quest') it.cls = '';
-        for (const n of this.menu?.root.querySelectorAll('.item.has-new') || []) if (n.textContent.includes('クエスト')) n.classList.remove('has-new');
+      case 'items': box.append(el('div', { class: 'muted', text: '持っている道具を見る。\n使う・装備する・捨てる。宝の地図もここから見る。\n乗り物は「乗り物」のタブで選ぶ（持っている時だけ）。' })); break;
+      case 'talk': box.append(el('div', { class: 'muted', text: '仲間と話す。次にどこへ行けばいいか、仲間がヒントをくれる。' })); break;
+      case 'skills': box.append(el('div', { class: 'muted', text: '覚えた呪文・技を見る。\n回復やルーラなど、ここで使える技は「回復」「回復以外」からすぐ使える。お気に入りの並びも決められる。\n「回復」の一番上の「まんたん」で、みんなのHPを満タンにできる。' })); break;
+      case 'equip': box.append(this.equipView(false)); break;
+      case 'status': box.append(this.statusView()); break;
+      case 'party': box.append(this.partyView(false)); break;
+      case 'tactics': box.append(this.tacticsView(false)); break;
+      case 'adventure': case 'system': box.append(this.groupView(v, false)); break;
+      case 'vehicle': box.append(vehicleMenuView(this, false)); break;
+      case 'zukan': box.append(this.zukanView(false)); break;
+      case 'phantom': box.append(phantomBookView(this, false)); break;
+      case 'map': box.append(el('div', { class: 'muted', text: '探検した場所の地図を見る。（Mキーでも開ける）\n次の行き先はピンク、たのまれごとは水色、報告できるときは緑のしるし。\n困っている人（「困っている人」で選んだ人）は黄色のしるし。' })); break;
+      // クエストの 中にも 困っている人の 一覧（見たら ● を けす）
+      case 'quest': box.append(this.questView()); this.seeNew('ask'); break;
+      // 第50回 N4: 困っている人（前は クエストの 中。第118回 M1 から 冒険の 中の 項目）。見たら ● を けす
+      case 'ask':
+        box.append(askSection(g));
+        this.seeNew('ask');
         break;
-      case 'settings': this.main.append(this.settingsView(false)); break;
-      case 'shiori': this.main.append(shioriPreview(this)); break;
-      case 'mission': this.main.append(missionsPreview(this)); break;
-      case 'news': this.main.append(newsView(this, false)); break;
-      case 'fboard': this.main.append(familyBoardView(this, false)); break;
+      case 'settings': box.append(this.settingsView(false)); break;
+      case 'shiori': box.append(shioriPreview(this)); break;
+      case 'mission': box.append(missionsPreview(this)); break;
+      case 'news': box.append(newsView(this, false)); break;
+      case 'fboard': box.append(familyBoardView(this, false)); break;
       case 'quit': {
         const where = g.net.mode !== 'offline' ? '家族サーバー' : g.net.local?.cloud?.state === 'on' ? 'claude.ai' : 'このブラウザ';
-        this.main.append(el('div', { class: 'muted', text: `セーブしてタイトルにもどる。（${where}にセーブされます）` }));
+        box.append(el('div', { class: 'muted', text: `セーブしてタイトルにもどる。（${where}にセーブされます）` }));
         break;
       }
+      default: return null;
+    }
+    return box;
+  }
+
+  // ───── 第118回 M1: ●（まだ 読んで いない・新しい）─────
+  // v … メインメニューの 項目（冒険・設定）か、その 中の 項目
+  isNew(v) {
+    const g = this.game;
+    if (MENU_GROUPS[v]) return MENU_GROUPS[v].some((it) => this.isNew(it.value));
+    if (this.seenNew?.has(v)) return false;
+    if (v === 'news') return hasUnreadNews(g.me);
+    if (v === 'ask') return hasNewAsk(g.me);
+    if (v === 'fboard') return hasBoardUnread(g);
+    return false;
+  }
+
+  // 見た（この メニューの 間は ● を 出さない）。メインメニューと 中の 一覧の ● を かきなおす
+  seeNew(v) {
+    this.seenNew?.add(v);
+    this.markNew();
+  }
+
+  // ● を 今の ようすに（家族のけいじ板の 知らせが とどいた 時も。ui/family-board.js）
+  markNew() {
+    if (!this.root) return;
+    for (const lm of [this.menu, this.grpMenu]) {
+      if (!lm?.items) continue;
+      lm.items.forEach((it, i) => {
+        if (it.header || it.value === undefined) return;
+        const on = this.isNew(it.value);
+        it.cls = `${(it.cls || '').replace(/\bhas-new\b/g, '').trim()}${on ? ' has-new' : ''}`.trim();
+        lm.root.children[i]?.classList.toggle('has-new', on);
+      });
+    }
+  }
+
+  // 冒険・設定 の 中の 一覧（active … えらべる。false は 右の 見本）。下に 見本（previewNode）
+  groupView(key, active) {
+    const list = MENU_GROUPS[key] || [];
+    const box = el('div', { class: `grp-view grp-${key}` });
+    if (!active) {
+      for (const it of list) {
+        box.append(el('div', { class: `grp-mini ${this.isNew(it.value) ? 'has-new' : ''}` },
+          el('span', { class: 'gn', text: it.label }), el('span', { class: 'muted small', text: `　${it.note}` })));
+      }
+      return box;
+    }
+    this.grpItem = null;
+    const detail = el('div', { class: 'detail grp-detail' });
+    const show = (it) => {
+      detail.innerHTML = '';
+      const node = it ? this.previewNode(it.value) : null;
+      if (node) detail.append(node);
+      detail.scrollTop = 0;
+    };
+    const m = this.mkSub({
+      items: list.map((it) => ({ label: it.label, value: it.value, cls: `grp-row ${this.isNew(it.value) ? 'has-new' : ''}` })),
+      // 一覧の まどでは ない（コマンドの 一覧。タップ 1回で 入る）
+      list: false,
+      onMove: (it) => show(it),
+      onSelect: (it) => this.groupSelect(key, it.value),
+      onLR: (d) => { if (scrollStep(detail, true, d)) moreMark(detail); },
+      preview: detail,
+    });
+    this.grpMenu = m;
+    box.append(m.root, detail);
+    show(m.current);
+    return box;
+  }
+
+  // 冒険・設定 の 中の 項目を えらんだ（前の メインメニューの 項目と 同じ 画面へ。もどる で この 一覧に）
+  groupSelect(key, v) {
+    const g = this.game;
+    const sub = this.sub;
+    const refocus = () => { if (this.root && this.sub === sub) { this.grpItem = null; this.setSubOpen(true); sub.focus(); } };
+    const push = (make) => {
+      this.grpItem = v;
+      this.pushView(make);
+    };
+    switch (v) {
+      case 'map':
+        this.close();
+        return openWorldMap(g);
+      // クエスト: 見本と 同じ 中み（今の 目標・たのまれごと・職業の 試練）を 大きく。もどる で 一覧へ
+      case 'quest': return push(() => this.questFullView());
+      // 第50回 N4: 困っている人を 1人ずつ（地図に しるし）。いない ときは「だれも困っていない」
+      case 'ask':
+        this.seeNew('ask');
+        return push(() => (availableSubQuests(g.me).length && askView(this)) || this.backOnlyView('今は、だれも困っていないみたい。\nお話が進むと、また困っている人が出てくるよ。'));
+      case 'shiori':
+        sub?.blur();
+        return openShiori(this).then(refocus);
+      case 'mission':
+        sub?.blur();
+        return openMissions(this).then(refocus);
+      case 'zukan': return push(() => this.zukanView(true));
+      case 'phantom': return push(() => phantomBookView(this, true));
+      case 'settings': return push(() => this.settingsView(true));
+      case 'news':
+        // 読んだら ● を けす
+        this.seeNew('news');
+        return push(() => newsView(this, true));
+      case 'fboard': return push(() => familyBoardView(this, true));
+      case 'quit':
+        sub?.blur();
+        return confirmBox(g.input, 'セーブしてタイトルにもどりますか？', 'はい', 'いいえ', this.sfx).then((ok) => {
+          if (ok) {
+            this.close();
+            g.quitToTitle();
+          } else refocus();
+        });
       default:
     }
+    return undefined;
+  }
+
+  // 「もどる」だけの 画面（文 1つ）
+  backOnlyView(text) {
+    const box = el('div');
+    box.append(el('div', { class: 'muted', text }));
+    const m = this.mkSub({ items: [{ label: 'もどる', value: 'back' }], list: false, onSelect: () => this.back() });
+    box.append(m.root);
+    return box;
+  }
+
+  // クエストを 選んだ 時: 見本と 同じ 中み（questView）＋ もどる
+  questFullView() {
+    const box = el('div', { class: 'quest-full' });
+    const m = this.mkSub({ items: [{ label: 'もどる', value: 'back' }], list: false, onSelect: () => this.back(), preview: this.main });
+    box.append(m.root, this.questView());
+    return box;
   }
 
   // じぶんの なかま（酒場の なかま・モンスター。馬車の 仲間も）
@@ -445,7 +611,7 @@ export class FieldMenu {
     const g = this.game;
     const box = el('div');
     const mates = this.myMates();
-    const title = { skills: 'だれの呪文・技？', equip: 'だれの装備？', status: 'だれの強さ？' }[next] || 'だれ？';
+    const title = { skills: 'だれの呪文と技？', equip: 'だれの装備？', status: 'だれの強さ？' }[next] || 'だれ？';
     const items = [{ label: `${g.me.name}（自分）`, value: 'self', face: faceURL({ look: g.me.look, job: g.me.job, eq: shownEquip(g.me) }) },
       ...mates.map((m) => ({ label: `${m.name}（${m.species ? MONSTERS[m.species]?.name : jobLabel(m.job, m)} Lv${m.level}${m.wagon ? '・馬車' : ''}）`, value: m.key, face: faceURL({ look: m.look, job: m.job, eq: shownEquip(m), mon: colorMon(m.species, m.color) }) }))];
     // 強さは「全員」を 一覧で くらべられる
@@ -485,53 +651,29 @@ export class FieldMenu {
     if (['skills', 'equip'].includes(v) && this.myMates().length) return this.openView(() => this.whoView(v));
     if (v === 'status' && (this.myMates().length || this.hasOthers())) return this.openView(() => this.whoView(v));
     switch (v) {
-      case 'items': return this.focusSub(this.itemsList(true));
+      // 第118回 M1: 道具は 画面の つみかさね（乗り物の タブで 選んだ あとの redraw の ため）
+      case 'items': return this.openView(() => this.itemsList(true));
       case 'skills': return this.focusSub(this.skillsView(true));
       case 'equip': return this.openView(() => this.equipView(true));
       case 'party': return this.openView(() => this.partyView(true));
       case 'tactics': return this.openView(() => this.tacticsView(true));
-      case 'vehicle': return this.openView(() => vehicleMenuView(this, true));
-      case 'zukan': return this.focusSub(this.zukanView(true));
-      case 'phantom': return this.openView(() => phantomBookView(this, true));
-      case 'settings': return this.focusSub(this.settingsView(true));
-      case 'news':
-        // 読んだら メニューの ● を けす
-        for (const it of this.menu.items) if (it.value === 'news') it.cls = '';
-        this.menu.root.querySelector('.item.has-new')?.classList.remove('has-new');
-        return this.focusSub(newsView(this, true));
-      case 'fboard': return this.focusSub(familyBoardView(this, true));
-      case 'shiori':
-        this.menu.blur();
-        return openShiori(this).then(() => { if (this.root) this.menu.focus(); });
-      case 'mission':
-        this.menu.blur();
-        return openMissions(this).then(() => { if (this.root) this.menu.focus(); });
+      // 第118回 M1: 冒険・設定（中の 一覧。そこから 前の 項目の 画面へ。groupSelect）
+      case 'adventure': case 'system': return this.openView(() => this.groupView(v, true));
       case 'talk':
         this.close();
         return partyTalk(g);
-      case 'fullheal':
-        this.menu.blur();
-        return this.pick('どうやって満タンにする？', [{ label: '呪文で', value: 'spell' }, { label: '道具で', value: 'item' }, { label: 'やめる', value: null }]).then((mode) => {
-          if (mode) g.net.send({ t: 'menu', action: 'fullHeal', mode });
-          if (this.root) this.menu.focus();
-        });
-      case 'map':
-        this.close();
-        return openWorldMap(g);
-      // 第50回 N4: 困っている人を 1人ずつ（地図に しるし）。いない ときは 右の 見本の まま
-      case 'quest':
-        if (availableSubQuests(g.me).length) this.openView(() => askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }));
-        return undefined;
-      case 'quit':
-        this.menu.blur();
-        return confirmBox(g.input, 'セーブしてタイトルにもどりますか？', 'はい', 'いいえ', this.sfx).then((ok) => {
-          if (ok) {
-            this.close();
-            g.quitToTitle();
-          } else this.menu.focus();
-        });
       default:
     }
+    return undefined;
+  }
+
+  // 第118回 M1: まんたん（前は メインメニューの 項目。今は 呪文と技の「回復」の いちばん 上）。おわったら then
+  fullHeal() {
+    const g = this.game;
+    return this.pick('どうやって満タンにする？', [{ label: '呪文で', value: 'spell' }, { label: '道具で', value: 'item' }, { label: 'やめる', value: null }]).then((mode) => {
+      if (mode) g.net.send({ t: 'menu', action: 'fullHeal', mode });
+      return mode;
+    });
   }
 
   focusSub(node) {
@@ -577,7 +719,8 @@ export class FieldMenu {
     items.push(...eggRows(c)); // 第117回: 魔物の 卵
     const medal = medalItemRow(c);
     if (medal) items.push(medal);
-    if (!items.length) {
+    const vehOwn = ownedVehicles(c).length > 0;
+    if (!items.length && !vehOwn) {
       box.append(el('div', { class: 'muted', text: '何も持っていない。' }));
       if (active) setTimeout(() => this.back(), 600);
       return box;
@@ -589,7 +732,7 @@ export class FieldMenu {
     // 第35回: 道具の 分類の タブ（消もう品・装備品・大事な物・素材・宝の地図。空の タブは 出さない）。
     // スマホは タブを タップ、十字キー・キーボードは 左右（ListMenu の onSide）
     // 第106回: 装備品の うしろに 場所の タブ（武器・よろい・たて・頭・アクセ。itemSlotTabs）。L・R・左右の キー・タップで じゅんに 回る
-    const kinds0 = ITEM_TABS.map(([k, label]) => ({ k, label, list: items.filter((x) => itemTabOf(x) === k) })).filter((t) => t.list.length);
+    const kinds0 = ITEM_TABS.map(([k, label]) => ({ k, label, list: items.filter((x) => itemTabOf(x) === k) })).filter((t) => t.list.length || (t.k === 'veh' && vehOwn));
     const slotTabs = itemSlotTabs(items);
     const kinds = kinds0.flatMap((t) => (t.k === 'equip' ? [t, ...slotTabs] : [t]));
     const fRow = focus && items.find((x) => x.value === focus.id);
@@ -610,6 +753,14 @@ export class FieldMenu {
       text: t.label,
       onclick: (e) => { e.stopPropagation(); goTab(t.k); },
     }))) : null;
+    // 第118回 M1: 乗り物の タブ … 乗り物の 画面（ui/vehicles.js）を そのまま。左右・L・R で ほかの タブへ
+    if (cur.k === 'veh') {
+      const sideTab = kinds.length > 1 ? (d) => goTab(kinds[(kinds.indexOf(cur) + d + kinds.length) % kinds.length].k) : null;
+      box.classList.add('veh-tab');
+      box.append(...(kindTabs ? [kindTabs] : []), vehicleMenuView(this, true, { onSide: sideTab, onTab: sideTab }));
+      if (kindTabs) requestAnimationFrame(() => kindTabs.querySelector('.btn.sel')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
+      return box;
+    }
     items.splice(0, items.length, ...cur.list);
     // ならべかえ（あいうえお順・種類順・手に入れた順）
     const tabs = el('div', { class: 'tabs sort-tabs' }, el('span', { class: 'small muted', text: g.input.touch && !g.input.pad?.on ? '並べ替え' : '並べ替え（Y）' }),
@@ -1092,22 +1243,35 @@ export class FieldMenu {
       // 第69回: 回復（弱い じゅん）と 回復以外（ルーラ・リレミトが 上。あとは 弱い じゅん）に わけた
       const now = usable[mode];
       const why = { mp: 'MPが足りない', dead: '死んでいる', seal: '呪文がふうじられている' };
+      // 第118回 M1: まんたん（前は メインメニューの 項目）は「回復」の いちばん 上の 行
+      const fullRow = mode === 'heal' ? { html: `まんたん<span class="tag full">みんな</span><span class="sk-desc">${esc(FULLHEAL_BRIEF)}</span>`, value: FULLHEAL, cls: 'sk sk-fullheal' } : null;
+      const doFull = async () => {
+        this.sub?.blur();
+        await this.fullHeal();
+        this.reSkills(who, 200);
+      };
       if (!now.length) {
         box.append(el('div', { class: 'muted', text: mode === 'heal' ? '今ここで使える回復の呪文・技はない。\n回復の呪文などを覚えると、ここからすぐ使える。' : '今ここで使える回復以外の呪文・技はない。\nルーラは外で、リレミトはダンジョンの中で使える。' }));
-        if (active) backOnly();
+        if (active && fullRow) list([fullRow], { onSelect: doFull });
+        else if (active) backOnly();
         return box;
       }
       if (!active) {
+        if (fullRow) box.append(el('div', { class: 'sk-mini' }, el('span', { class: 'nm', text: 'まんたん' }), el('span', { class: 'muted small', text: `　${FULLHEAL_BRIEF}` })));
         for (const x of now) box.append(el('div', { class: 'sk-mini' }, el('span', { class: x.ok ? 'nm' : 'nm muted', text: abilityFor(x.id, c).name }), el('span', { class: 'muted small', text: `　MP${x.cost}　${skillBrief(abilityFor(x.id, c))}` })));
         return box;
       }
       const showNow = (it) => {
+        if (it?.value === FULLHEAL) {
+          detail.textContent = FULLHEAL_TEXT;
+          return;
+        }
         const x = now.find((n) => n.id === it?.value);
         detail.textContent = x ? `${abilityDetail(x.id, c)}${x.ok ? '' : `\n（${why[x.why]}）`}${touch ? '\n▶もう一度タップで「使う・お気に入り」' : ''}` : '';
       };
       // 第71回: えらぶと 小さな まど（使う・お気に入り・命令の一覧に出さない・やめる。skillAsk）。いちばん 上が「使う」（決定 2回で すぐ 使える）。
       //   使えない 技（MPが 足りない など）も えらべる（お気に入り・命令の 一覧の ため）。「使う」が うすく なって わけが 出る
-      const m = list(now.map((x) => {
+      const m = list([...(fullRow ? [fullRow] : []), ...now.map((x) => {
         const a = abilityFor(x.id, c);
         const tt = targetTag(a);
         const hid = this.cmdHidden(c, x.id);
@@ -1118,10 +1282,11 @@ export class FieldMenu {
           value: x.id,
           cls: `k-${abilityRole(a)} sk${x.ok ? '' : ' dis'}`,
         };
-      }), {
+      })], {
         tapConfirm: touch,
         onMove: showNow,
         onSelect: async (it) => {
+          if (it.value === FULLHEAL) return doFull();
           const x = now.find((n) => n.id === it.value);
           this.sub.blur();
           const act = await this.skillAsk(c, it.value, { use: { ok: !!x?.ok, why: why[x?.why] || '今は使えない' } });

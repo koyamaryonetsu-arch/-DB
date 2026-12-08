@@ -113,7 +113,8 @@ test('文: 「〇〇の、〇〇が困っている」・お仕事いらい板の
   const th = subQuestHint('fq_theater');
   assert.equal(askJobNote(th, ch({}, { job: 'setsubiya' })), '（今の職業で、解決できそう！）');
   assert.equal(askJobNote(th, ch({}, { job: 'warrior' })), '（設備屋の職業の人を、探している）');
-  assert.equal(askToastText([mike]), 'ルミナの町で、だれかが困っているようです\n（メニューの「クエスト」で見られます）');
+  // 第118回 M1: 困っている人は メニューの「冒険」の 中の 項目
+  assert.equal(askToastText([mike]), 'ルミナの町で、だれかが困っているようです\n（メニューの「冒険」→「困っている人」で見られます）');
   assert.match(askToastText([mike, subQuestHint('ghost')]), /^ルミナの町などで、/);
   assert.equal(askToastText([]), '');
 });
@@ -195,8 +196,9 @@ test('地図: クエストの 画面で 選んだ 人に 黄色の しるし（�
 test('画面: クエストの 画面に「困っている人」・メニューと HUD の ●・知らせ', () => {
   const menu = src('client/ui/menu.js');
   assert.match(menu, /box\.append\(askSection\(this\.game\)\);/);
-  assert.match(menu, /it\.value === 'quest' && hasNewAsk\(g\.me\)/);
-  assert.match(menu, /case 'quest':\n\s+if \(availableSubQuests\(g\.me\)\.length\) this\.openView\(/);
+  // 第118回 M1: 困っている人は メニューの「冒険」の 中の 項目（●は 冒険と 困っている人。isNew）。選ぶと 1人ずつ（askView）
+  assert.match(menu, /if \(v === 'ask'\) return hasNewAsk\(g\.me\);/);
+  assert.match(menu, /case 'ask':[\s\S]{0,200}availableSubQuests\(g\.me\)\.length && askView\(this\)/);
   assert.match(menu, /ask: '#ffd84a'/);
   const hud = src('client/ui/hud.js');
   assert.match(hud, /if \(hasNewAsk\(this\.game\.me\)\) this\.btns\.firstChild\?\.classList\.add\('has-new'\);/);

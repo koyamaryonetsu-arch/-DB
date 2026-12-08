@@ -110,7 +110,7 @@ function giveHorse(run) {
   }
   run.world.markDirty();
   run.batch.push(['sfx', 'key']);
-  run.say(`${run.who()}は${VEHICLES[HORSE]?.name || 'ぜんまい馬'}をもらった！\n（メニューの「乗り物」で、走る時に乗れる。千年前の時代でも乗れる）`);
+  run.say(`${run.who()}は${VEHICLES[HORSE]?.name || 'ぜんまい馬'}をもらった！\n（メニューの「道具」→「乗り物」で、走る時に乗れる。千年前の時代でも乗れる）`);
 }
 
 // ───── 酒場の 仲間の ミナモ（ノクト・サラと おなじ 形。c6_clear で ならぶ）─────

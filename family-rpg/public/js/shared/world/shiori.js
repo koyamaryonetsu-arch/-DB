@@ -282,8 +282,9 @@ function trialsTrack(c) {
   const items = ids.map((id) => {
     const n = Math.min(per, trialsCleared(id, c.jobs[id]));
     const st = trialState(c, id);
-    const right = n >= per ? `${n}/${per}すんだ` : st.active ? `${st.active.name}の途中` : st.canTake ? `${st.next.name}を受けられる` : `${n}/${per}`;
-    return { name: jobLabel(id, c), where: st.why === 'lv' ? `職業Lv${st.next.needLv}で受けられる` : '', state: n >= per ? 'done' : st.active ? 'now' : st.canTake ? 'open' : 'wait', right };
+    // 第118回 K6: 修行の 段は なくした（「途中」は ない。受けられる ＝ すぐ 師匠のまぼろしと 戦える）
+    const right = n >= per ? `${n}/${per}すんだ` : st.canTake ? `${st.next.name}を受けられる` : `${n}/${per}`;
+    return { name: jobLabel(id, c), where: st.why === 'lv' ? `職業Lv${st.next.needLv}で受けられる` : '', state: n >= per ? 'done' : st.canTake ? 'open' : 'wait', right };
   }).sort(byState);
   return {
     id: 'trials', name: '職業の試練', now: ids.reduce((s, id) => s + Math.min(per, trialsCleared(id, c.jobs[id])), 0), total: ids.length * per, unit: 'こ',
@@ -300,7 +301,7 @@ function phantomTrack(c) {
     : { name: '？？？', where: '', state: 'unknown', right: '' })).sort(byState);
   return {
     id: 'phantom', name: '幻の職業', now: rows.filter((r) => r.got).length, total: rows.length, unit: 'こ',
-    where: `${npcWhere('priestess') || 'ルミナの町'}の神殿`, note: '詳しい条件は、メニューの「幻の書」で見られる。', items,
+    where: `${npcWhere('priestess') || 'ルミナの町'}の神殿`, note: '詳しい条件は、メニューの「冒険」→「幻の書」で見られる。', items,
   };
 }
 
@@ -324,7 +325,7 @@ function zukanTrack(c) {
     if (br) bred++;
   }
   return {
-    id: 'zukan', name: '魔物図鑑', now: seen, total: order.length, unit: 'しゅ', where: 'メニューの「図鑑」',
+    id: 'zukan', name: '魔物図鑑', now: seen, total: order.length, unit: 'しゅ', where: 'メニューの「冒険」→「図鑑」',
     note: `仲間にした魔物：${friend}しゅ\n配合で生んだ魔物：${bred}しゅ`, items: [],
     extra: [{ name: '仲間にした魔物', right: `${friend}しゅ` }, { name: '配合で生んだ魔物', right: `${bred}しゅ` }],
   };
@@ -401,7 +402,7 @@ function missionTrack(c, ctx) {
   if (!m || m.offline || !m.week) return null;
   const list = m.week.list || [];
   return {
-    id: 'mission', name: '家族ミッション', now: list.filter((x) => x.done).length, total: list.length, unit: 'つ', where: 'メニューの「家族ミッション」',
+    id: 'mission', name: '家族ミッション', now: list.filter((x) => x.done).length, total: list.length, unit: 'つ', where: 'メニューの「冒険」→「家族ミッション」',
     note: `今週のミッション（残り${m.week.days}日）。\n家族サーバーで、2人以上が一緒に遊ぶと進む。`,
     items: list.map((x) => ({ name: x.text, right: x.done ? '達成！' : `${x.now}/${x.need}`, state: x.done ? 'done' : 'now' })),
   };
@@ -444,8 +445,8 @@ function sideRecs(c, tracks) {
   if (T.medal && T.medal.now >= T.medal.total && nextMedalReward(c)) push('medal', 'メダル王から、ごほうびがもらえます', T.medal.where);
   // 4. 職業の 試練（今の 職業）
   const st = c?.job && JOBS[c.job] ? trialState(c, c.job) : null;
-  if (st?.ready) push('trials', `${jobLabel(c.job, c)}の${st.active.name}で、師匠のまぼろしと戦えます`, T.trials?.where || '');
-  else if (st?.canTake) push('trials', `${jobLabel(c.job, c)}の${st.next.name}を受けられます`, T.trials?.where || '');
+  // 第118回 K6: 受けられる ＝ すぐ 師匠のまぼろしと 戦える
+  if (st?.canTake) push('trials', `${jobLabel(c.job, c)}の${st.next.name}で、師匠のまぼろしと戦えます`, T.trials?.where || '');
   // 4.5 第88回 G3班: まぼろしの回廊で ちょうせん できる ライバル
   const rv = T.rival ? rivalRec(c) : null;
   if (rv) push('rival', rv.text, rv.where);

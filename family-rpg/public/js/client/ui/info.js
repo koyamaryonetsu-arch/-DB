@@ -44,12 +44,13 @@ export function itemStats(id) {
   return parts.join(' ');
 }
 
-// 装備の 強さ（第35回: ★と ランクを 1つに。「強さ ★★★（ランク7）」。店で 買える 品は ★1。shared/data/rare-loot.js の starsOf）
+// 装備の 強さ（第35回: ★と ランクを 1つに。店で 買える 品は ★1。shared/data/rare-loot.js の starsOf）
+// 第118回 K8: 画面には ★だけ（「強さ ★★★」）。「（ランク7）」は 出さない。中の rank の 数（店の 品ぞろえ・鍛える 回数）は そのまま
 export function rankText(id) {
   const it = ITEMS[id];
   if (!it?.rank) return '';
   const s = starsOf(id);
-  return s ? `強さ ${'★'.repeat(s)}（ランク${it.rank}）` : `ランク${it.rank}`;
+  return s ? `強さ ${'★'.repeat(s)}` : '';
 }
 
 // mons: じぶんの モンスターの なかま [{ name, species }]（あれば「装備できる 魔物」に 名前を 出す）

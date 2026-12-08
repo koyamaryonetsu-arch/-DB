@@ -40,7 +40,7 @@ export function bindForgeViewer(game) {
 
 const HINTS = {
   craft: '素材とゴールドで、店では売っていない物を作る。\n装備のほか、薬や素材も作れる。\n物語が進むと、作れる物が増える。',
-  upgrade: `店では買えない装備（★2から）を鍛える。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、鍛えられない。\n鍛えられる回数は、装備のランクで決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n+${FX_SLOT_PLUS[0]}と+${FX_SLOT_PLUS[1]}で、効果のわくが1つずつ開く。`,
+  upgrade: `店では買えない装備（★2から）を鍛える。1回ごとに攻撃力や守備力が上がる。\n店の品（★1）は、鍛えられない。\n鍛えられる回数は、装備の★の数で決まる。（最大+${UPGRADE_MAX}）\n+3からは星のかけらもいる。\n+${FX_SLOT_PLUS[0]}と+${FX_SLOT_PLUS[1]}で、効果のわくが1つずつ開く。`,
   fx: `${FX_SLOT_HELP}\n（今ついている効果は、そのまま）`,
   salvage: 'いらない装備（★2から）を分解して、素材にもどす。\n鍛える時に使う素材が手に入る。\n店の品（★1）・ボスの品・装備している物は分解できない。',
   exit: '',
@@ -270,7 +270,7 @@ function upgradeBox(game, cand) {
   box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: title }), el('span', { class: 'rk', text: rankText(cand.id) })));
   if (!cost) {
     if (cand.who) box.append(el('div', { class: 'small muted', text: `${cand.whoName}が装備している` }));
-    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上は鍛えられない。\n（この装備は+${maxPlus(cand.id)}まで。ランクが高い装備ほど、たくさん鍛えられる）` : 'これは鍛えられない。' }));
+    box.append(el('div', { class: 'detail', text: UPGRADE_TYPES.includes(it.type) ? `これ以上は鍛えられない。\n（この装備は+${maxPlus(cand.id)}まで。★が多い装備ほど、たくさん鍛えられる）` : 'これは鍛えられない。' }));
     box.append(slotLine(cand.id, cand.char));
     return box;
   }

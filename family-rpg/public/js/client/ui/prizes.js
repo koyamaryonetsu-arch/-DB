@@ -94,7 +94,7 @@ export function prizeInfo(game, id) {
     box.append(el('div', { class: 'pz-mon' }, el('div', { class: 'pz-mon-tx' },
       el('div', { class: 'gold', text: `乗り物「${v.name}」` }),
       el('div', { class: 'detail', text: v.desc }),
-      el('div', { class: `small ${own ? 'good' : ''}`, text: own ? 'もう持っている' : '道具から使うと、メニューの「乗り物」で選べるようになる' }))));
+      el('div', { class: `small ${own ? 'good' : ''}`, text: own ? 'もう持っている' : '道具から使うと、メニューの「道具」→「乗り物」で選べるようになる' }))));
   }
   return box;
 }

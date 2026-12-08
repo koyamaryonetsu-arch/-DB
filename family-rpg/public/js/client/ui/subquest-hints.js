@@ -51,7 +51,7 @@ export function askSection(g) {
     box.append(el('div', { class: 'ah', text: `${q.hint}${askJobNote(q, c) ? `\n${askJobNote(q, c)}` : ''}` }));
   }
   const more = shown.length - PREVIEW_MAX;
-  box.append(el('div', { class: 'small muted', text: `${more > 0 ? `ほかに${more}人。` : ''}「クエスト」を選ぶと、全部の人が見られて、会いに行く人に地図の黄色のしるしをつけられる。` }));
+  box.append(el('div', { class: 'small muted', text: `${more > 0 ? `ほかに${more}人。` : ''}「困っている人」を選ぶと、全部の人が見られて、会いに行く人に地図の黄色のしるしをつけられる。` }));
   return box;
 }
 
