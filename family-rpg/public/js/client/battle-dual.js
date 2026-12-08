@@ -81,8 +81,13 @@ export function dualMenu(v, opts) {
     if (t.target === 'enemy' || t.target === 'group') return v.pickFoe(t.target, (tid) => go(tid), t.name, o.element, () => dualMenu(v, myDualOptions(v, v.myActor)));
     return go();
   };
+  // 第119回 R7: 前に えらんだ 合体技に カーソル（キャラごと。client/battle.js の lastPick・rememberPick）
+  const me = v.myActor;
+  const last = me && v.lastPick(me, 'dual');
+  const start = last ? items.findIndex((x) => x.value[0].id === last) : -1;
   v.showMenu(items, (it) => {
     const list = it.value;
+    if (me) v.rememberPick(me, 'dual', list[0].id);
     if (list.length === 1) return fire(list[0]);
     // だれと 出す？（いっしょに 出す 人の 名前だけ）
     const t = techOf(v, list[0]);
@@ -91,7 +96,7 @@ export function dualMenu(v, opts) {
   }, () => v.openCommand(), '合体技（一緒に出す人の番を使う）', (it) => {
     if (!it) return;
     v.info(dualInfo(v, it.value[0], it.value));
-  });
+  }, start, start >= 0 && me ? v.lastScroll(me, 'dual') : null);
 }
 
 // 合体技を えらんだ あとの「返事を待っている」（家族が いっしょなら）

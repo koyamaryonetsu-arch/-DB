@@ -16,6 +16,7 @@ import { FAV_MAX } from './favorites.js';
 // 推理（deduce）で ねらう 属性（第26回の 探ていの 技）
 import { deduceElement } from './data/abilities-jobs6.js';
 import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
+import { hiraSoonOf } from './hira-soon.js';
 // 合体技（2人・3人・4人。battle-dual.js）
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
@@ -2472,6 +2473,7 @@ export class Battle {
   countUse(c, key) {
     if (c.side !== 'ally' || !c.use || !key) return;
     c.use[key] = (c.use[key] || 0) + 1;
+    c.useN = (c.useN || 0) + 1; // 第119回 R7: もうすぐ ひらめく 技の 数えなおし（hira-soon.js の hiraSoonOf）
     this.featUse(c, key);
   }
 
@@ -2955,6 +2957,8 @@ export function pub(c) {
     // 第115回: たたかうの 弱点の しるし（武器の 属性・種族に 強い 倍。shared/skill-identity.js の attackMark）
     atkWk: c.side === 'ally' ? atkWkOf(c) : undefined,
     pc: c.side === 'ally' ? c.penChar : undefined,
+    // 第119回 R7: もうすぐ ひらめく 技（[{ id, req: [[もとの 技, 回数, いる 回数]] }]。技の 一覧の 黄色・説明の 1行。shared/hira-soon.js）
+    hiraSoon: c.side === 'ally' ? hiraSoonOf(c) : undefined,
     // 今の 魔力・回復魔力（バフも 入れる）。技の せつめいで 今の 魔力での ダメージを 出す（第50回 N1。shared/skill-power.js）
     pow: c.side === 'ally' ? { mag: Math.round(effMag(c)), heal: Math.round(c.healPow || 0) } : undefined,
     favs: c.side === 'ally' ? c.favs : undefined,
