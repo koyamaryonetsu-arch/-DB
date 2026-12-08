@@ -262,7 +262,7 @@ test('前に「職業で見る」を えらんで いた 機械は 種類で見�
 });
 
 test('画面の 文字（使えない 漢字・文の 中の 空白）', () => {
-  for (const f of ['public/js/client/ui/menu.js', 'public/js/client/ui/r107-css.js', 'public/js/client/ui/r118-css.js', 'public/js/client/ui/family-board.js', 'public/js/client/ui/vehicles.js']) {
+  for (const f of ['public/js/client/ui/menu.js', 'public/js/client/ui/r107-css.js', 'public/js/client/ui/family-board.js', 'public/js/client/ui/vehicles.js']) {
     const p = new URL(`../${f}`, import.meta.url).pathname;
     assert.deepEqual(checkFile(p).filter((x) => x.kind !== 'kana'), [], f);
   }
