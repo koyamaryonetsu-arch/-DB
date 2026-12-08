@@ -80,7 +80,7 @@ export const MASTER_R114 = {
   nube_sig: { type: 'holyfist', ref: 1.0526, scene: 'race', races: ['spirit', 'undead', 'demon'], desc: '鬼の手で、悪い力を丸ごとつかんで、天へ送り返す。敵1体に大ダメージ。幽霊・アンデッド・悪魔には、もっと大きい。' },
   ranma_sig: { type: 'foe', word: 'dispel', desc: '渦を巻くように構えて、次の自分の番まで待つ。敵の攻撃を受けると、大きな竜巻で敵全体にやり返す。敵が強くなっているほど、水の姿なら、もっと強い。' },
   yusuke_sig: { type: 'gauge', typeWord: '霊丸の力で強くなる。', word: 'charge', desc: '霊丸を2発使う。2発分の力を、一つにまとめた大きな光の玉。敵1体にとても大きなダメージ。守りが固い敵にも強い。' },
-  lina_sig: { type: 'mag', scene: 'race', races: ['dragon'], desc: '先に「となえる」と使える、一番強い呪文。赤い大爆発で、敵全体に特大のダメージ。撃つと、唱えた力は消える。ドラゴンも、またいで通る。' },
+  lina_sig: { type: 'mag', scene: 'race', races: ['dragon'], desc: '先に「唱える」と使える、一番強い呪文。赤い大爆発で、敵全体に特大のダメージ。撃つと、唱えた力は消える。ドラゴンも、またいで通る。' },
 };
 
 const round3 = (x) => Math.round(x * 1000) / 1000;

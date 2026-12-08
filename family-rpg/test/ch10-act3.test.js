@@ -411,7 +411,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: 窪地 → 空 → �
   log.push(`colonel:${r1.join(',')}`);
   assert.equal(r1[0], 'lose', '初めの 完全オートでは たいさに 勝てない');
   assert.ok(c.flags[C10C.colonel] && c.flags[C10C.stolen] && c.flags[C10C.trio], `たいさに 勝つ → うばわれる → 3人組（${r1.join(',')}）`);
-  assert.ok((sent.get(UTSURU) || 0) > 0, '「うつる」を 画面と 同じ 形で 送った');
+  assert.ok((sent.get(UTSURU) || 0) > 0, '「移る」を 画面と 同じ 形で 送った');
   assert.ok(said(bot, 'とりでの、裏口、知ってるわよ'));
   assert.equal(bot.s.map, 'c9a_crater');
   await fortRoad(bot, opts, log);
@@ -419,7 +419,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: 窪地 → 空 → �
   log.push(`algol:${r2.join(',')}`);
   assert.equal(r2[0], 'lose', '初めの 完全オートでは 少年に 勝てない');
   assert.ok(c.flags[C10C.algol] && c.flags[C10C.note] && (c.keyItems || []).includes('note_si'), `少年に 勝つ → むらさきの 音（${r2.join(',')}）`);
-  assert.ok((sent.get(SONG) || 0) + (sent.get(TERU) || 0) + (sent.get('defend') || 0) > 0, 'スピカの 星のうた・照らす・防御を 送った');
+  assert.ok((sent.get(SONG) || 0) + (sent.get(TERU) || 0) + (sent.get('defend') || 0) > 0, 'スピカの 星の歌・照らす・防御を 送った');
   console.log('# family', log.join(' '), [...sent].map(([k, v]) => `${k}:${v}`).join(' '));
   for (const id of C10C_CHEST_ALL) assert.ok(c.chests[id], `宝箱 ${id}`);
   assert.ok(fought.filter((f) => f === 'field').length >= 2, '普通の 戦い');

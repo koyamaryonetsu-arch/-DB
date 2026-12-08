@@ -295,7 +295,7 @@ function rewardLeft(game, given, r) {
   if (r.got) return { text: 'もらった', cls: 'good' };
   if (r.locked) return { text: 'お話が進むと', cls: 'muted' };
   const left = r.at - given - medalsHeld(game.me);
-  return left <= 0 ? { text: 'わたすともらえる', cls: 'gold' } : { text: `あと${left}枚`, cls: '' };
+  return left <= 0 ? { text: '渡すともらえる', cls: 'gold' } : { text: `あと${left}枚`, cls: '' };
 }
 
 function medalSummary(game, info) {

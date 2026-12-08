@@ -241,7 +241,7 @@ test('一人にする: 動けない・仲間の 回復も 補助も 届かない
   assert.equal(m.slPhase, 1);
   const ev = isolate(b, m, a[1]);
   assert.ok(ev.slAlone && a[1].status.rift?.kind === ALONE, JSON.stringify(a[1].status));
-  assert.ok(has(ev, 'おまえは、一人だ') && has(ev, 'よびかける'));
+  assert.ok(has(ev, 'おまえは、一人だ') && has(ev, '呼びかける'));
   assert.deepEqual(aloneAllies(b).map((x) => x.id), [a[1].id]);
   // 回復・補助が とどかない（自分の 補助は とどく）
   a[1].hp = 10;
@@ -278,7 +278,7 @@ test('一人にする: 動けない・仲間の 回復も 補助も 届かない
   assert.ok(MONSTERS[SOLITUS].actions.some((x) => x.id === ALONE_ID && x.cond.includes('c5:nsBond')), 'よやくが ある ときは よく ねらう');
 });
 
-test('新しい コマンド「よびかける」: 一人の 仲間を すぐ もどす。手を伸ばすでは もどせない。オートの 仲間も 回復の 後で 呼びかける。4回で 自分で もどる', () => {
+test('新しい コマンド「呼びかける」: 一人の 仲間を すぐ もどす。手を伸ばすでは もどせない。オートの 仲間も 回復の 後で 呼びかける。4回で 自分で もどる', () => {
   const { b, m, a } = battle(SOLITUS, { seed: 33 });
   assert.equal(b.validate(a[0], { type: CALL }).ok, false, 'だれも ひとりで ない');
   isolate(b, m, a[2]);
@@ -583,7 +583,7 @@ test('絵: 背景 2つ（星のない広間・ひとりぼっちの闇）と エ
   assert.ok(FINAL_OWN_TELE.has(NOCTO2) && FINAL_OWN_TELE.has(SOLITUS));
 });
 
-test('がめん: ひとりぼっちの しるし・「よびかける」は 一番 上（手を伸ばすは 出ない）・家族の きずな技の ボタン・前触れの わ・バナー', () => {
+test('がめん: ひとりぼっちの しるし・「呼びかける」は 一番 上（手を伸ばすは 出ない）・家族の きずな技の ボタン・前触れの わ・バナー', () => {
   const box = () => ({ box: { classList: { set: new Set(), add(k) { this.set.add(k); }, toggle(k, on) { if (on) this.set.add(k); else this.set.delete(k); } }, dataset: {} } });
   const boxes = new Map([['a0', box()], ['a1', box()], ['a4', box()]]);
   const allies = [{ id: 'a0', name: 'ケン', alive: true, side: 'ally' }, { id: 'a1', name: 'ミカ', alive: true, side: 'ally', trap: ALONE }, { id: 'a4', name: 'ノクト', alive: true, side: 'ally', n2Guest: true }];
@@ -633,7 +633,7 @@ test('がめん: ひとりぼっちの しるし・「よびかける」は 一�
   finalPresent(sc, { lines: [] }, { type: 'telegraph' }, null, { species: SOLITUS, tele: NIGHT });
   finalPresent(sc, { lines: [], bondReady: true }, {}, null, null);
   assert.deepEqual(banners.slice(before).map((y) => y[1]), ['danger', 'combo', 'danger', 'combo']);
-  assert.ok(banners[before][0].includes('ミカ') && banners[before][0].includes('よびかける'));
+  assert.ok(banners[before][0].includes('ミカ') && banners[before][0].includes('呼びかける'));
   assert.ok(banners[before + 2][0].includes('終わらない夜'));
 });
 

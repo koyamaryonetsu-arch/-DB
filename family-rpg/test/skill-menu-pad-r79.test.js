@@ -105,7 +105,7 @@ test('ヒント: コントローラーの 時は コントローラーの ボタ
   // 見方の 切りかえ（Y・L・R）は かんたん表示では 出さない（今までどおり）
   assert.match(m, /\.\.\.\(simple \? \{\} : \{\s*onLR: \(d\) => goTab\(nextLearnTab\(tabs, cur\.key, d\)\),\s*onY: \(\) => setView\(view === 'job' \? 'kind' : 'job'\),/);
   // 道具の ならべかえ: コントローラーを つないだ スマホでも（Y）
-  assert.match(m, /g\.input\.touch && !g\.input\.pad\?\.on \? 'ならべかえ' : 'ならべかえ（Y）'/);
+  assert.match(m, /g\.input\.touch && !g\.input\.pad\?\.on \? '並べ替え' : '並べ替え（Y）'/);
   // 画面の 文字（使えない 漢字・文の 中の 空白）
   for (const f of ['js/client/ui/menu.js', 'js/client/input.js']) {
     const p = new URL(`../public/${f}`, import.meta.url).pathname;

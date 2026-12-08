@@ -31,7 +31,7 @@ export function chantReady(a) {
 // 技の メニューの 1行（ab … 技、a … 自分の pub）: { off, tag }
 export function r85aRow(ab, a) {
   if (!isBig(ab) || chantReady(a)) return { off: false, tag: '' };
-  return { off: true, tag: '<span class="tag muted">となえてから</span>' };
+  return { off: true, tag: '<span class="tag muted">唱えてから</span>' };
 }
 
 // 行動の えんしゅつ（client/battle.js の 行動の ところから）

@@ -170,7 +170,7 @@ function setupColonel(b, m, lines) {
   lines.push(
     `${m.name}「ようこそ、空の遺跡へ。むらさきの光の玉は、わが一族が、いただく。」`,
     `${m.name}「この雷の石板の力、とくと見たまえ。」`,
-    cf.move ? '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「うつる」で、ほかの石へにげよう！）' : '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「防御」で備えよう！）',
+    cf.move ? '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「移る」で、ほかの石へにげよう！）' : '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「防御」で備えよう！）',
   );
 }
 function setupAlgol(b, m, lines) {
@@ -308,7 +308,7 @@ function lightUp(b, c, ev, cf) {
   }
   for (const i of picked) S[i].lit = true;
   const names = picked.sort((x, y) => x - y).map(stoneName).join('と');
-  ev.lines.push(`${c.name}の石板が、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, cf.move ? `（次に、${names}へ、雷が落ちる！「うつる」で、光っていない石へにげよう！）` : `（次に、${names}へ、雷が落ちる！そこにいる人は「防御」で備えよう！）`);
+  ev.lines.push(`${c.name}の石板が、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, cf.move ? `（次に、${names}へ、雷が落ちる！「移る」で、光っていない石へにげよう！）` : `（次に、${names}へ、雷が落ちる！そこにいる人は「防御」で備えよう！）`);
   // 石を くずす 前ぶれ（光って いない 石。くずれて いる 石が ない 時）
   if (st.crackAim === null && c.c10k.warns % cf.crack.every === 0 && !S.some((s) => s.broken > 0)) {
     const cand = S.map((s, i) => (s.lit ? -1 : i)).filter((i) => i >= 0);
@@ -543,7 +543,7 @@ function veil(b, c, ev) {
   k.veil = cf.veil.turns;
   st.veils++;
   ev.fx = { type: 'ability', anim: 'c10y_veil', actor: c.id, targets: b.aliveAllies().map((x) => x.id), side: 'enemy' };
-  post(ev).push(cf.veil.k < 1 ? '（暗くて、攻撃が半分しか通らない…！スピカの「てらす」なら、はらえるかも…！）' : '（やみのとばりが、ゆらゆらしている…）');
+  post(ev).push(cf.veil.k < 1 ? '（暗くて、攻撃が半分しか通らない…！スピカの「照らす」なら、はらえるかも…！）' : '（やみのとばりが、ゆらゆらしている…）');
   ev.c10yVeil = { id: c.id, turns: k.veil };
   ev.warn = true;
   ev.upd.push(c);

@@ -147,7 +147,7 @@ export const C11B_ABILITIES = {
   // ── だれでも（月のむかえ オボロの 戦いで。その 人の 番を 使う。ねらいは スピカか 味方 1人 … cmd.choice）──
   //   cmdOnly … 特技の 一覧には 出さない（コマンドの いちばん 上の「よびかける」から。client/battle.js）
   [YOBIKAKE]: {
-    name: 'よびかける', kind: 'skill', mp: 0, target: 'self', noAuto: true, cmdOnly: true,
+    name: '呼びかける', kind: 'skill', mp: 0, target: 'self', noAuto: true, cmdOnly: true,
     effect: { type: 'c11bCall' }, cast: '{a}は、大きな声で呼びかけた！', anim: 'c11b_call',
     desc: 'スピカか仲間の名前を、大きな声でよぶ。スピカの思い出がもどる。忘れた仲間は、すぐ思い出す。',
   },

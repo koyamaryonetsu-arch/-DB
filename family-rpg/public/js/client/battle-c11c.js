@@ -149,7 +149,7 @@ export function c11cHtml(foes = [], allies = [], me = null) {
     if (!left.length) tx = '隊長が、次のカードをならべるぞ。';
     else if (nx?.up && nx.s === 'comet' && nx.aim === me) { tx = `次は、ほうき星！ねらいは、あなた！「防御」か「アルゴルにたのむ」！`; cls += ' warn'; }
     else if (ace.eatOk11c && left.some((k) => k.up && (k.s === 'comet' || k.s === 'moon'))) { tx = 'こわいカードが見える！「アルゴルにたのむ」で、食べてもらおう！'; cls += ' warn'; }
-    else if (hidden && ace.eatOk11c) tx = 'うら向きのカードは、スピカの「てらす」で見える。';
+    else if (hidden && ace.eatOk11c) tx = 'うら向きのカードは、スピカの「照らす」で見える。';
     else if (nx?.up && nx.s === 'moon') tx = '次は、月のカード。みんなに小さなダメージ。';
     else if (nx?.up && nx.s === 'star') tx = '次は、星のカード。みんなにダメージ。「防御」で減らせる。';
     else if (ace.guards11c) tx = '兵隊は、1体ずつねらってたおそう。';
@@ -376,7 +376,7 @@ export function c11cCmdItems(scene, a) {
   const nx = left[0];
   if (ace?.eatOk11c && left.some((k) => k.up && k.s === 'comet')) info = 'ほうき星のカードが見える！「アルゴルにたのむ」で、食べてもらおう。';
   else if (ace?.eatOk11c && left.some((k) => k.up && k.s === 'moon')) info = '月のカードが見える。食べてもらうか、「防御」で防ごう。';
-  else if (ace?.eatOk11c && left.some((k) => !k.up)) info = 'うら向きのカードは、スピカの「てらす」で見える。';
+  else if (ace?.eatOk11c && left.some((k) => !k.up)) info = 'うら向きのカードは、スピカの「照らす」で見える。';
   else if (nx?.up && nx.s === 'comet' && nx.aim === a.id) info = '次は、あなたにほうき星！「防御」で身を守ろう。';
   return { items, info };
 }

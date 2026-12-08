@@ -370,11 +370,11 @@ export function missionClaim(world, c, which = 'cur') {
 // しょうごうを つける（n … もらった しょうごうの 週。0 で はずす）
 export function missionWear(c, n) {
   const list = earnedOf(c);
-  if (!list.length) return { ok: false, text: 'しょうごうは、まだありません' };
+  if (!list.length) return { ok: false, text: '称号は、まだありません' };
   const m = list.find((x) => x.n === n);
-  if (n && !m) return { ok: false, text: 'そのしょうごうは、まだありません' };
+  if (n && !m) return { ok: false, text: 'その称号は、まだありません' };
   c.famm = n ? { t: c.famm.t, w: n } : { t: c.famm.t };
-  return { ok: true, text: m ? `称号「${m.title}」をつけた` : 'しょうごうをはずした' };
+  return { ok: true, text: m ? `称号「${m.title}」をつけた` : '称号を外した' };
 }
 
 // クライアントからの { t: 'mission', action }（world.js の handle）。返事は いつも { t: 'mission', ... }

@@ -46,7 +46,7 @@ export const C9B_SFX = {
 };
 const DISH_LABEL = { meat: 'にく', cake: 'ケーキ', soup: 'からいスープ' };
 
-export const teruText = (t) => (!t ? '' : t.charge >= t.max ? 'てらす OK' : `照らす ${'◆'.repeat(t.charge)}${'◇'.repeat(Math.max(0, t.max - t.charge))}`);
+export const teruText = (t) => (!t ? '' : t.charge >= t.max ? '照らす OK' : `照らす ${'◆'.repeat(t.charge)}${'◇'.repeat(Math.max(0, t.max - t.charge))}`);
 
 const CSS = `
 .c9a-hud .c9b-teru { margin-left: 6px; color: #bff4ff; letter-spacing: 1px; }
@@ -254,7 +254,7 @@ export function c9bPresent(scene, ev) {
     scene.c9spica.teru = { ...ev.c9Spica.teru };
     c9bHud(scene);
   }
-  if (ev.c9Spica?.teruReady) good('スピカの光がたまった！「てらす」が使える！', 'sparkle');
+  if (ev.c9Spica?.teruReady) good('スピカの光がたまった！「照らす」が使える！', 'sparkle');
   if (ev.c9kWatch) {
     if (ev.c9kWatch.kind) warn(`！大王が${DISH_LABEL[ev.c9kWatch.kind]}を見ている！先にこわせ！`);
     else warn('！大王が何かを見ている…スピカに照らしてもらおう！');
@@ -321,7 +321,7 @@ export function c9bCmdItems(scene, a) {
   let info = c4.info || ce.info || cy.info || cp.info || cn.info || ck.info || cx.info || cc.info || cd.info || c10aCmdInfo(scene, a);
   const t = scene.c9spica?.teru;
   if (!a || !t || t.charge < t.max || !(a.abilities || []).includes(TERU) || !teruUseful(scene)) return { items, info };
-  items.push({ html: '<span class="dual-cmd">スピカ：てらす</span>', value: 'c9bteru', cls: 'k-dual' });
+  items.push({ html: '<span class="dual-cmd">スピカ：照らす</span>', value: 'c9bteru', cls: 'k-dual' });
   info = info || 'スピカの光がたまっている！「スピカ：照らす」で、暗闇をはらおう（しばらく明るい）。';
   return { items, info };
 }

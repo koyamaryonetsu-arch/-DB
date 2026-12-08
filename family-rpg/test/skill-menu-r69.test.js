@@ -137,7 +137,7 @@ test('お気に入り: メニューは 戦いと おなじ 見え方で つか�
   assert.match(fav, /battleDensityPref\(\) === 3 \? 3 : 2/, '戦いの コマンドの 列の 数');
   assert.match(fav, /moveInGrid\(gg\.ids, gg\.pos, dir, cols\)/);
   assert.match(fav, /mergeSectionOrder\(c\.favorites \|\| \[\], gg\.orig, gg\.ids\)/);
-  for (const w of ["'おく'", "'やめる'", "'▲'", "'▼'", "'◀'", "'▶'"]) assert.ok(fav.includes(w), w);
+  for (const w of ["'置く'", "'やめる'", "'▲'", "'▼'", "'◀'", "'▶'"]) assert.ok(fav.includes(w), w);
   assert.match(m, /op: 'order', ids/);
 });
 

@@ -330,7 +330,7 @@ test('通し（本当の 戦い・家族の 仲間 3人）: 窪地 → 星の塔
   log.push(`mirror:${r5.join(',')}`);
   assert.equal(r5[0], 'lose', '初めの 完全オートでは ミラーレに 勝てない');
   assert.ok(c.flags[C10D.mirror] && c.flags[C10D.note] && c.keyItems.includes('note_do'), `ミラーレに 勝つ → 金の 音（${r5.join(',')}）`);
-  assert.ok((sent.get(SONG) || 0) + (sent.get(TERU) || 0) + (sent.get('defend') || 0) > 0, 'スピカの 星のうた・照らす・防御を 送った');
+  assert.ok((sent.get(SONG) || 0) + (sent.get(TERU) || 0) + (sent.get('defend') || 0) > 0, 'スピカの 星の歌・照らす・防御を 送った');
   assert.ok((sent.get(NARASU) || 0) > 0, '「音を鳴らす」を 画面と 同じ 形で 送った');
   assert.ok(said(bot, '女王様に、お知らせせねば') && said(bot, '最後の、ひとふしまで'));
   assert.equal(c.objective, C10D_OBJ.hill);

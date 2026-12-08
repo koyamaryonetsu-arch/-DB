@@ -13,7 +13,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative } from 'node:path';
 import { KANJI_BY_GRADE } from './kanji-grades.mjs';
-import { MIX_WORDS, KANA_FIX, KANA_FIX2, KANA_KEEP, PENDING_TEXTS } from './kanji-mix.mjs';
+import { MIX_WORDS, KANA_FIX, KANA_FIX2, KANA_KEEP, PENDING_TEXTS, BUTTON_FIX } from './kanji-mix.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -67,15 +67,25 @@ const ruleRe = (w, o = {}) => new RegExp(`${KANA_B}${o.b ? `(?<=${o.b})` : ''}${
 export const KANA_RULES = [...KANA_FIX, ...KANA_FIX2]
   .map(([w, k, o = {}]) => ({ w, k, re: ruleRe(w, o) }))
   .sort((a, b) => b.w.length - a.w.length);
-// かえない 所: 「」で かこんだ ひらがなだけの ことば（ボタン・技の 名前）と、KANA_KEEP の 名前
+// かえない 所: 「」で かこんだ ひらがなだけの ことば（技の 名前など）と、KANA_KEEP の 名前
+// 第116回: ボタン・コマンドの 名前（BUTTON_FIX）は「」の 中でも かくさない（漢字に する）
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const KEEP_RE = new RegExp(`「[ぁ-ゖー]{1,12}」|${KANA_KEEP.map(esc).join('|')}`, 'g');
+const BTN_ALT = BUTTON_FIX.map(([h]) => esc(h)).sort((a, b) => b.length - a.length).join('|');
+const KEEP_RE = new RegExp(`「(?!(?:${BTN_ALT})」)[ぁ-ゖー]{1,12}」|${KANA_KEEP.map(esc).join('|')}`, 'g');
+// ボタン・コマンドの 名前を 漢字に（「名前」・>名前<・：名前・文字列 ぜんぶ が 名前 の 時だけ）
+export const BUTTON_RULES = BUTTON_FIX.map(([h, k, o = {}]) => ({ h, k, re: new RegExp(o.part ? `(?<=[「：>])${esc(h)}(?=[」<])` : `(?<=[「：>]|^)${esc(h)}(?=[」<]|$)`, 'g') }));
+export function fixButtons(s) {
+  let out = s;
+  for (const r of BUTTON_RULES) out = out.replace(r.re, r.k);
+  return out;
+}
 export function maskKeep(s, kept) {
   return s.replace(KEEP_RE, (m) => { kept.push(m); return `\uE000${kept.length - 1}\uE001`; });
 }
 const unmask = (s, kept) => s.replace(/\uE000(\d+)\uE001/g, (_, i) => kept[i]);
 // ひらがなの ことばを 漢字に する（漢字を ふくむ 文字列だけ）
 export function fixKana(s, hasKanji = false) {
+  s = fixButtons(s);
   if (!hasKanji && !/[一-鿿]/.test(s)) return s;
   const kept = [];
   let out = maskKeep(s, kept);
@@ -206,6 +216,11 @@ export function checkText(s, opts = {}) {
   }
   if (/[぀-ヿ一-鿿！？…、。」』）] +[぀-ヿ一-鿿「『（]/.test(s)) problems.push({ kind: 'space', detail: '' });
   // 「」で かこんだ ひらがなだけの ことば・KANA_KEEP の 名前は、ひらがなの まま で よい
+  // 第116回: ボタン・コマンドの 名前が ひらがなの まま（ひらがなだけの 文字列でも 見る。btn）
+  for (const r of BUTTON_RULES) {
+    r.re.lastIndex = 0;
+    if (r.re.test(s)) problems.push({ kind: 'kana', btn: true, detail: `ボタン ${r.h}→${r.k}` });
+  }
   const k = maskKeep(s, []);
   for (const [re, w, kj] of MUST_WORDS) if (re.test(k)) problems.push({ kind: 'kana', detail: `${w}→${kj}` });
   if (opts.more && /[一-鿿]|\$\{…\}/.test(s)) for (const r of KANA_RULES) {
@@ -827,7 +842,7 @@ export function checkFile(file, opts = {}) {
     const before = at.slice(0, Math.max(0, at.indexOf(s.slice(0, 8))));
     // 第114回 続き: ひらがなだけの 文字列（名前・よみ・ボタン）は kana を 見ない（fixKana も かえない）
     const kanaOk = !/[一-鿿]|\$\{…\}/.test(s);
-    const probs = checkText(s, opts).filter((p) => !(SKIP_BEFORE.test(before) && p.kind !== 'hard') && !(kanaOk && p.kind === 'kana'));
+    const probs = checkText(s, opts).filter((p) => !(SKIP_BEFORE.test(before) && p.kind !== 'hard') && !(kanaOk && p.kind === 'kana' && !p.btn));
     for (const p of probs) res.push({ line, text: s.length > 70 ? s.slice(0, 70) + '…' : s, ...p });
   }
   return res;

@@ -308,7 +308,7 @@ test('称号・スタンプ: 3つとも 達成した 週の 合計（続けて �
   papa.msgs.length = 0;
   fullWeek();
   assert.equal(missionState(world).fullBy[pc.id], 2);
-  assert.deepEqual(pc.famm, { t: [2], w: 2 }, 'あたらしい しょうごうは すぐ つく');
+  assert.deepEqual(pc.famm, { t: [2], w: 2 }, 'あたらしい 称号は すぐ つく');
   assert.ok(papa.msgs.some((m) => m.t === 'toast' && m.text.includes(MILESTONES[0].title)));
   assert.equal(chatName(pc), `${pc.name}〈${MILESTONES[0].title}〉`);
   // チャットの 名前の 横に 出る
@@ -324,7 +324,7 @@ test('称号・スタンプ: 3つとも 達成した 週の 合計（続けて �
   assert.deepEqual(pc.famm, { t: [2] });
   assert.equal(chatName(pc), pc.name);
   papa.send({ t: 'mission', action: 'wear', n: 8 });
-  assert.equal(papa.msgs.filter((m) => m.t === 'mission').pop().ok, false, 'もって いない しょうごうは つけられない');
+  assert.equal(papa.msgs.filter((m) => m.t === 'mission').pop().ok, false, 'もって いない 称号は つけられない');
   papa.send({ t: 'mission', action: 'wear', n: 2 });
   assert.equal(pc.famm.w, 2);
   // つぎの しょうごうまで

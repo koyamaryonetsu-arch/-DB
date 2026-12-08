@@ -194,7 +194,7 @@ function setupAce(b, ace, lines) {
     `${ACE_SHORT}「はかりの日に、はかられぬ者は、通さぬ。」`,
     `${ACE_SHORT}「わたしのカードは、先に見せておく。…よけられるものなら、よけてみよ。」`,
     'アルゴル「…あのカード、ぼくが食べてやる。どれにするか、決めて。」',
-    '（隊長は、先に並べたカードを、じゅんにめくって使う！スピカの「てらす」でカードが見える。こわいカードは「アルゴルにたのむ」で食べてもらおう！）',
+    '（隊長は、先に並べたカードを、じゅんにめくって使う！スピカの「照らす」でカードが見える。こわいカードは「アルゴルにたのむ」で食べてもらおう！）',
   );
 }
 
@@ -477,10 +477,10 @@ function lay(b, c, ev) {
   st.cards = suits.map((suit, i) => ({ no: i, suit, up, eaten: false, used: false, aim: suit === 'comet' ? pickAim(b)?.id ?? null : null }));
   ev.fx = { type: 'ability', anim: 'c11e_lay', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.lines.push(`${c.name}は、カードを${n}まい、しゅっしゅっと、並べた。`);
-  if (first) post(ev).push(`アルゴル「…最初のカードは、のぞいてきた。${suits.map((s) => SUIT_NAME[s]).join('と')}だ。」`, '（次からのカードは、うら向き。スピカの「てらす」で見よう！）');
+  if (first) post(ev).push(`アルゴル「…最初のカードは、のぞいてきた。${suits.map((s) => SUIT_NAME[s]).join('と')}だ。」`, '（次からのカードは、うら向き。スピカの「照らす」で見よう！）');
   else if (up && !litNow(b)) post(ev).push(`アルゴル「…のぞいてきた。${suits.map((s) => SUIT_NAME[s]).join('と')}だ。」`);
   else if (up) post(ev).push(`スピカの光で、カードが見えている！（${suits.map((s) => SUIT_NAME[s]).join('・')}）`);
-  else post(ev).push('（カードは、うら向き…。スピカの「てらす」で見える！）');
+  else post(ev).push('（カードは、うら向き…。スピカの「照らす」で見える！）');
   ev.c11cLay = { id: c.id, n, up };
   ev.c11cCards = cardPub(b);
   updAllies(b, ev);

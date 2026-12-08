@@ -184,8 +184,8 @@ export const C10C_ABILITIES = {
 
   // ── だれでも（たいさの 戦いだけ。その 人の 番を 使う。cmd.choice … 0 左・1 まん中・2 右）──
   [UTSURU]: {
-    name: 'うつる', kind: 'skill', mp: 0, target: 'self', noAuto: true,
+    name: '移る', kind: 'skill', mp: 0, target: 'self', noAuto: true,
     effect: { type: 'c10kMove' }, cast: '{a}は、となりのうき石へ、ぴょんと飛びうつった！', anim: 'c10c_move',
-    desc: 'べつのうき石へ、飛びうつる。光っていない石にいれば、雷は当たらない。',
+    desc: 'べつのうき石へ、飛び移る。光っていない石にいれば、雷は当たらない。',
   },
 };

@@ -141,7 +141,7 @@ test('普通の 魔物 6しゅ: 仲間に なる・今の 素材・出る 表・
 // ───────────── スピカの てらす ─────────────
 test('照らす: リーダーが c9_act1 を 持つと 出る・ほのかな光 4回で たまる・使うと 3回の 番の 間 明るい・大ミミズの「見えにくい」が 消える・オートは 使わない', () => {
   const off = battle({ enemies: [C9B_MIMIZU], flags: { [C9A.child]: true } });
-  assert.ok(off.c9sp && !off.c9sp.teru, 'c9_act1 が ない ときは てらすは ない');
+  assert.ok(off.c9sp && !off.c9sp.teru, 'c9_act1 が ない ときは 照らすは ない');
   const b = battle({ enemies: [C9B_MIMIZU], flags: { [C9A.child]: true, [C9B_ACT1]: true } });
   const t = b.c9sp.teru;
   assert.deepEqual(b.snapshot().spica.teru, { charge: 0, max: TERU_MAX, lit: 0 });
@@ -506,14 +506,14 @@ test('絵: 新しい 絵は 2つの かき方（大ミミズ・もぐら兵）�
 test('がめん: 照らすの たまりぐあい・コマンド「スピカ：照らす」（一番 上）・大王と 皿の しるし・真っ暗・バナー・えんしゅつ', () => {
   for (const id of C9B_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   assert.equal(teruText({ charge: 2, max: 4 }), '照らす ◆◆◇◇');
-  assert.equal(teruText({ charge: 4, max: 4 }), 'てらす OK');
+  assert.equal(teruText({ charge: 4, max: 4 }), '照らす OK');
   // コマンド: たまって いて、役に 立つ（まっ暗・見えにくい）とき だけ
   const me = { id: 'a0', abilities: [TERU] };
   const enemies = [{ alive: true, kDark: 1 }];
   const sc = { c9spica: { teru: { charge: 4, max: 4 } }, enemies: () => enemies, allies: () => [], sent: [], send(x) { this.sent.push(x); } };
   const items = c9aCmdItems(sc, me);
   assert.deepEqual(items.items.map((i) => i.value), ['c9bteru']);
-  assert.ok(items.items[0].html.includes('スピカ：てらす'));
+  assert.ok(items.items[0].html.includes('スピカ：照らす'));
   assert.ok(items.info);
   sc.c9spica.teru.charge = 3;
   assert.deepEqual(c9bCmdItems(sc, me).items, []);

@@ -482,7 +482,7 @@ test('第77回: GameAudio は AudioContext が なくても こわれない（no
   }
 });
 
-test('第77回: 音を 本当に 落とした ときだけ 自動で「かるい」に（初めの 10びょうは 見ない・設定は かえない）', () => {
+test('第77回: 音を 本当に 落とした ときだけ 自動で「軽い」に（初めの 10びょうは 見ない・設定は かえない）', () => {
   const g = new GameAudio();
   const eng = { lateBars: 0, dropped: 0, q: null, setQuality(q) { this.q = q; } };
   g.engine = eng;

@@ -97,7 +97,7 @@ export function openShiori(menu) {
         items.push({ header: true, label: 'おすすめ' });
         for (const r of data.recs) items.push({ html: recHtml(r), value: { go: r.go }, cls: `sh-rec ${r.kind}` });
       }
-      items.push({ header: true, label: 'のこっていること' });
+      items.push({ header: true, label: '残っていること' });
       for (const t of data.tracks) items.push({ html: trackHtml(t), value: { go: t.id }, cls: `sh-track ${isFull(t) ? 'full' : ''}` });
       list = new ListMenu(g.input, {
         items,

@@ -705,7 +705,7 @@ export class BattleScene {
         el('div', { class: 'who', text: a.name }),
         el('div', { class: 'wait', text: dw }),
         // 第90回: よやくを して いない（ほかの 人の 合体技を 待つ）時に「null」の 字が 出て いた（append は null を 字に する）
-        ...(a.waitDual ? [el('button', { class: 'btn dual-cancel', text: 'よやくをやめる', onclick: () => this.game.net.send({ t: 'battle', actor: a.id, cmd: { type: 'dualCancel' } }) })] : []),
+        ...(a.waitDual ? [el('button', { class: 'btn dual-cancel', text: '予約をやめる', onclick: () => this.game.net.send({ t: 'battle', actor: a.id, cmd: { type: 'dualCancel' } }) })] : []),
       );
       return;
     }
@@ -782,7 +782,7 @@ export class BattleScene {
     ];
     // 馬車の 仲間と いれかえ（馬車が いっしょの とき。ui/wagon.js）
     const wagon = battleWagon(this);
-    if (wagon) items.splice(items.length - 1, 0, { label: 'いれかえ', value: 'wagon', disabled: !wagon.outs.length || !wagon.ins.some((x) => x.hp > 0) });
+    if (wagon) items.splice(items.length - 1, 0, { label: '入れ替え', value: 'wagon', disabled: !wagon.outs.length || !wagon.ins.some((x) => x.hp > 0) });
     items.push(TACTICS_CMD); // 第100回 U1: 作戦（戦いのメニューを 開く。番は 使わない。battle-pad.js）
     if (duals.length) items.splice(3, 0, { html: '<span class="dual-cmd">合体技</span>', value: 'dual', cls: 'k-dual' });
     // 地われ・のみこまれ の 仲間が いる 時だけ「手をのばす」（いちばん 上。battle-earth.js）

@@ -103,7 +103,7 @@ async function deskUI(game, info) {
       'さいころをふれる回数がなくなるか、ゴールしたらおしまい。手に入れた物は持って帰れる。',
     ]));
     const cmd = await ct.pick([
-      { label: 'すごろくであそぶ', value: 'play' },
+      { label: 'すごろくで遊ぶ', value: 'play' },
       { label: 'すごろく券を買う', value: 'buy' },
       { label: '遊び方を聞く', value: 'help' },
       { label: 'やめる', value: 'exit' },
@@ -120,7 +120,7 @@ async function deskUI(game, info) {
       continue;
     }
     // すごろくを 選ぶ
-    await ct.say('どのすごろくであそびますか？');
+    await ct.say('どのすごろくで遊びますか？');
     const tk = itemCount(game.me, TICKET_ITEM);
     const rows = (info.boards || []).map((b) => ({
       value: b.id, label: b.name, b,

@@ -242,7 +242,7 @@ export function c8rDraw(scene, x, m, c, px, py, w, h, base) {
       x.arc(px + w / 2, py + h / 2, Math.min(w, h) * 0.45, 0, Math.PI * 2);
       x.stroke();
       x.globalAlpha = base;
-      tag(x, px + w / 2, py + h * 0.5, 'ゆらいでいる！よびかけよう', base, '#3a2a10', '#fff4c0', 84);
+      tag(x, px + w / 2, py + h * 0.5, 'ゆらいでいる！呼びかけよう', base, '#3a2a10', '#fff4c0', 84);
     }
     if (c.shell) tag(x, px + w / 2, py + h * 0.2, 'こうらでまもる', base, '#1a3a1a', '#c8ff8a', 50);
     if (c.bound) tag(x, px + w / 2, py + h * 0.3, 'へびでしばった', base, '#1a3a2a', '#8affc8', 50);
@@ -273,13 +273,13 @@ export function c8rPresent(scene, ev, fx, anim, actor) {
   if (ev.c8dStrike) good('勇気の一撃！', 'crit');
   if (ev.c8dMock && !ev.c8dMock.blocked) warn('見下すことば…！応援で、跳ね返そう！');
   // ソリトゥス
-  if (ev.c8sWaver) good(ev.c8sWaver.star ? '星の光がゆらいだ！「よびかける」！' : '心がゆらいだ！「よびかける」で、はがそう！', 'warn');
+  if (ev.c8sWaver) good(ev.c8sWaver.star ? '星の光がゆらいだ！「呼びかける」！' : '心がゆらいだ！「呼びかける」で、はがそう！', 'warn');
   if (ev.c8sPeel) good('くらい心が、はがれた！', 'sparkle');
   if (ev.c8sHarden) warn('心が、また、固まってしまった…');
   if (ev.c8sBigLeft?.left === 1) warn('！次に、くらい心の嵐…！身を守れ！');
   if (ev.c8sTearLeft?.left === 1) warn('！次に、星のなみだ…！身を守れ！');
   if (ev.c8sCrackLeft?.left === 1) warn('！次に、時のくずれ…！身を守れ！');
-  if (ev.c8sAlone) warn('ひとりにされた…！「よびかける」で、もどそう！');
+  if (ev.c8sAlone) warn('一人にされた…！「呼びかける」で、もどそう！');
   if (ev.c8sStage) { scene.shake?.(1400, 12); scene.banner(ev.c8sStage.stage === 2 ? 'ひとりぼっちの星…！' : '千年の約束を…！', 'combo'); }
   if (ev.c8sPromise) { scene.shake?.(1400, 12); scene.banner('千年の約束！！', 'combo'); }
   if (ev.c8sShell) good('こうらが、攻撃を跳ね返した！', 'hit');
@@ -297,8 +297,8 @@ export function c8rCmdItems(scene, a) {
   const s = solOf(scene);
   const ab = a.abilities || [];
   if (s && ab.includes(CALL) && s.waver) {
-    items.push({ html: '<span class="dual-cmd">よびかける</span>', value: 'c8rcall', cls: 'k-dual' });
-    info = s.slStage === 1 ? '心がゆらいでいる！「よびかける」で、くらい心をはがそう。' : '星の光がゆらいでいる！「よびかける」で、ひとりぼっちの星に声を届けよう。';
+    items.push({ html: '<span class="dual-cmd">呼びかける</span>', value: 'c8rcall', cls: 'k-dual' });
+    info = s.slStage === 1 ? '心がゆらいでいる！「呼びかける」で、くらい心をはがそう。' : '星の光がゆらいでいる！「呼びかける」で、ひとりぼっちの星に声を届けよう。';
   }
   if (s && ab.includes(PROMISE) && s.slStage === 3 && (s.gauge || 0) >= (s.gaugeMax || 100)) {
     items.unshift({ html: '<span class="dual-cmd">千年の約束</span>', value: 'c8rpromise', cls: 'k-dual' });

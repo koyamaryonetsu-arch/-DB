@@ -109,7 +109,7 @@ export function openStampEditor(g) {
       const opts = [{ label: '言葉を選ぶ', value: 'preset' }, { label: '自分で書く', value: 'write' }];
       if (now) {
         opts.push({ label: '一つ前へ', value: 'up', disabled: i === 0 },
-          { label: 'ひとつうしろへ', value: 'down', disabled: i >= list.length - 1 },
+          { label: '一つ後ろへ', value: 'down', disabled: i >= list.length - 1 },
           { label: '外す', value: 'drop', disabled: list.length <= 1 });
       }
       const what = await pickBox(g, now ? `${i + 1}ばんめ「${now}」` : `${i + 1}ばんめ（あき）`, opts);

@@ -72,7 +72,7 @@ export class HuntButton {
     const g = this.game;
     const h = g.hunt;
     if (h && g.me && itemCount(g.me, h.item) > h.have) {
-      toast(`${nameOf(h.item)}を手に入れた！（さがすのをやめた）`, 4000);
+      toast(`${nameOf(h.item)}を手に入れた！（探すのをやめた）`, 4000);
       g.hunt = null;
     }
     const show = !!g.hunt && g.state === 'field';
@@ -88,7 +88,7 @@ export class HuntButton {
     if (!g.hunt) return;
     g.hunt = null;
     g.audio?.sfx?.('cancel');
-    toast('さがすのをやめた');
+    toast('探すのをやめた');
     this.update();
   }
 }

@@ -163,7 +163,7 @@ test('普通の 戦いの 長さ: 勇者 ＋ ゲームと おなじ 作りの �
 });
 
 // ───────────── スピカの ごほうび ─────────────
-test('スピカの ごほうび: 青の 音（c10_note_so）で 星のうた 5回 → 4回・白の 音（c10_note_la）で 初めから 照らすが たまって いる・第1幕の ごほうびと 合わせて きく', () => withOld(OLD10, () => {
+test('スピカの ごほうび: 青の 音（c10_note_so）で 星の歌 5回 → 4回・白の 音（c10_note_la）で 初めから 照らすが たまって いる・第1幕の ごほうびと 合わせて きく', () => withOld(OLD10, () => {
   const plain = battle({ enemies: ['c10b_crab'] });
   assert.equal(plain.c9sp.song.max, SONG_MAX);
   assert.equal(SONG_MAX, 5);

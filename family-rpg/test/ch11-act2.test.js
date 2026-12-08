@@ -348,7 +348,7 @@ test('通し（家族の 仲間 3人）: 第1幕の クリアから → 月の�
   assert.equal(resO[0], 'lose', '完全オートでは 勝てない');
   assert.equal(resO.at(-1), 'win', `オボロ ${resO}`);
   assert.ok(ob >= resO.length && spica === ob, `オボロ戦には いつも スピカが いる（${spica}/${ob}）`);
-  assert.ok((sent.get(YOBIKAKE) || 0) > 0, `「よびかける」を 画面と 同じ 形で 送った（${sent.get(YOBIKAKE)}）`);
+  assert.ok((sent.get(YOBIKAKE) || 0) > 0, `「呼びかける」を 画面と 同じ 形で 送った（${sent.get(YOBIKAKE)}）`);
   assert.ok(c.flags[C11B.oboro] && c.flags[C11B.act2]);
   assert.ok(said(bot, 'わたし、お母様に、会いにいく') && said(bot, '第2幕　クリア！'));
   assert.equal(c.objective, act2ClearObjective()); // 第103回 A班: 第3幕が 開くと 第3幕の はじめの 目標

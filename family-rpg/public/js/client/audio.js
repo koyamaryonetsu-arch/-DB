@@ -673,7 +673,7 @@ export class GameAudio {
     if (this.drops.length >= 4) {
       this.autoLight = true;
       this.engine.setQuality('light');
-      try { console.info('[audio] 予約が間に合わないので「かるい」にしました'); } catch { /* */ }
+      try { console.info('[audio] 予約が間に合わないので「軽い」にしました'); } catch { /* */ }
     }
   }
 

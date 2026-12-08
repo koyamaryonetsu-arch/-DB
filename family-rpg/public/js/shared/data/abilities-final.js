@@ -25,7 +25,7 @@ export const FINAL_ABILITIES = {
   m_sl_alone: {
     name: 'ひとりにする', kind: 'monster', mp: 6, target: 'enemy',
     effect: { type: 'slAlone', mult: 0.6 }, cast: '{a}が、ゆっくりと指をさした…', anim: 'sl_alone',
-    desc: '1人を闇に閉じ込めて、一人にする。一人の人は動けず、仲間の回復も補助も届かない。仲間が「よびかける」ともどる。',
+    desc: '1人を闇に閉じ込めて、一人にする。一人の人は動けず、仲間の回復も補助も届かない。仲間が「呼びかける」ともどる。',
   },
   // 闇の口（第2段階から）: 1人に 大きい。強くなる 力を 食べる
   m_sl_maw: {

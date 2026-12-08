@@ -395,7 +395,7 @@ function spawnCopy(b, m, ev, cf) {
     alive: true, atb: 0, ready: false, queued: false, buffs: {}, debuffs: {}, status: {}, telegraph: null, charge: 1, used: {}, recent: [],
   });
   st.copies++;
-  ev.lines.push(`${m.c10v.base}「…ふむ。おまえたちの光、うつしてやろう。」`, `鏡の中から、${cp.name}が現れた！（スピカの「てらす」で、消せるかも…！）`);
+  ev.lines.push(`${m.c10v.base}「…ふむ。おまえたちの光、うつしてやろう。」`, `鏡の中から、${cp.name}が現れた！（スピカの「照らす」で、消せるかも…！）`);
   ev.c10dCopy = { id: cp.id, of: a.id, skill: skill || null };
   ev.warn = true;
   ev.upd.push(cp);

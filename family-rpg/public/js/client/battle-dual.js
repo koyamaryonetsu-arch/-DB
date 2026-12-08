@@ -173,7 +173,7 @@ export function showInvite(v, ev) {
     v.closeInvite();
   };
   const m = new ListMenu(v.game.input, {
-    items: [{ label: '参加する！', value: true }, { label: 'ことわる', value: false }],
+    items: [{ label: '参加する！', value: true }, { label: '断る', value: false }],
     sound: (x) => v.game.audio.sfx(x),
     onSelect: (it) => answer(it.value),
     onCancel: () => answer(false),

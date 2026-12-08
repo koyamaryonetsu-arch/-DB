@@ -87,7 +87,7 @@ export function riddleHtml(c) {
   const dots = '●'.repeat(left) + '○'.repeat(Math.max(0, (c.zLimit || 2) - left));
   return `<div class="q">${esc(r.text)}</div>`
     + `<div class="ch">${r.choices.map((t, i) => `<span>${i + 1}．${esc(t)}</span>`).join('')}</div>`
-    + `<div class="lim${left <= 1 ? ' last' : ''}">時間切れまで ${dots}<span class="hint">（「こたえる」で答えよう）</span></div>`;
+    + `<div class="lim${left <= 1 ? ' last' : ''}">時間切れまで ${dots}<span class="hint">（「答える」で答えよう）</span></div>`;
 }
 // 砂の めもり（HTML）
 export function sandHtml(c) {
@@ -198,7 +198,7 @@ export function c9cPresent(scene, ev) {
   const warn = (t) => { g.audio.sfx('warn'); scene.banner(t, 'danger'); };
   const good = (t, s = 'crit') => { g.audio.sfx(s); scene.banner(t, 'combo'); };
   // 第92回 A班: なぞの まどが 出て いる 間の バナーは 戦いの 絵の 下の ほうに 出す（CSS の .c9c-has-top。かさならない）
-  if (ev.c9zRiddle) warn(ev.c9zRiddle.hard ? '！難しいなぞだ…「こたえる」で答えよう！' : '！なぞが出た！「こたえる」で答えよう！');
+  if (ev.c9zRiddle) warn(ev.c9zRiddle.hard ? '！難しいなぞだ…「答える」で答えよう！' : '！なぞが出た！「答える」で答えよう！');
   if (ev.c9zAnswer) {
     // 第110回 M班: soft … なぞの 守りも さかさまも ない 形
     if (ev.c9zAnswer.ok) good(ev.c9zAnswer.soft ? 'せいかい！ナゾカケが考え込んだ！' : 'せいかい！なぞの守りが消えた！', 'sparkle');
@@ -227,8 +227,8 @@ export function c9cCmdItems(scene, a) {
   if (!a) return { items, info };
   const n = nazoOf(scene);
   if (n?.zRiddle && (a.abilities || []).includes(ANSWER)) {
-    items.push({ html: '<span class="dual-cmd">こたえる</span>', value: 'c9canswer', cls: 'k-dual' });
-    info = `なぞ：${n.zRiddle.text}　「こたえる」で、3つの答えから1つえらぼう。`;
+    items.push({ html: '<span class="dual-cmd">答える</span>', value: 'c9canswer', cls: 'k-dual' });
+    info = `なぞ：${n.zRiddle.text}　「答える」で、3つの答えから1つえらぼう。`;
   }
   const m = mechaOf(scene);
   if (m && (a.abilities || []).includes(FLIP)) {

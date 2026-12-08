@@ -161,7 +161,7 @@ test('ランプの番人: 明るい 間は 物理が 3わり・暗い 間は 呪
   assert.equal(MONSTERS[C11B_KEEPER].lv, 121);
   const b = battle({ id: C11B_BATTLE.keeper });
   assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'しくみの ある ボス・人が 選ぶ 間は 待つ');
-  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星のうた）');
+  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星の歌）');
   big(b);
   const k = keeperOf(b);
   quiet(k);
@@ -234,7 +234,7 @@ test('ランプの番人: every 回 動く ごとに 前触れ（ランプが �
 });
 
 // ───────────── よびかける と オボロ ─────────────
-test('月の迎え オボロ: 忘れの衣（前触れ → 次の 番）で スピカの 忘れ ＋1・「よびかける」を スピカに … −1・画面に 大きく「スピカの思い出　あと ○」', () => {
+test('月の迎え オボロ: 忘れの衣（前触れ → 次の 番）で スピカの 忘れ ＋1・「呼びかける」を スピカに … −1・画面に 大きく「スピカの思い出　あと ○」', () => {
   assert.equal(OBORO_NAME, '月の迎えオボロ');
   assert.equal(MONSTERS[C11B_OBORO].lv, 122);
   assert.equal(TENNIN_NAME, '天人');
@@ -245,7 +245,7 @@ test('月の迎え オボロ: 忘れの衣（前触れ → 次の 番）で ス�
   for (const e of [o, ...tenninOf(b)]) quiet(e);
   const st = b.c11b;
   assert.equal(st.max, 3);
-  assert.ok(b.allies.every((a) => a.abilities[0] === YOBIKAKE || a.abilities.includes(YOBIKAKE)), 'だれでも よびかける');
+  assert.ok(b.allies.every((a) => a.abilities[0] === YOBIKAKE || a.abilities.includes(YOBIKAKE)), 'だれでも 呼びかける');
   // 前ぶれが 出るまで オボロを 動かす
   let up = null;
   for (let i = 0; i < 6 && !up; i++) { const ev = foe(b, o); if (ev.c11bRobeUp) up = ev; }
@@ -268,7 +268,7 @@ test('月の迎え オボロ: 忘れの衣（前触れ → 次の 番）で ス�
   assert.equal(st.forget, 0);
   // 画面の 上の まど
   const top = c11bHtml([{ species: C11B_OBORO, forget11b: 2, forgetMax11b: 3, robe11b: 1, tennin11b: 2 }, { species: C11B_TENNIN, alive: true }], [], null);
-  assert.ok(top.html.includes('スピカの思い出') && top.html.includes('あと<span class="n">1</span>') && top.html.includes('よびかける'), top.html);
+  assert.ok(top.html.includes('スピカの思い出') && top.html.includes('あと<span class="n">1</span>') && top.html.includes('呼びかける'), top.html);
   assert.ok(top.cls.includes('warn'));
   assert.ok(top.html.includes('mem hot'), 'あと 1 は 赤く ゆれる');
 });
@@ -717,7 +717,7 @@ test('負けた 時の ヒント: オボロは 3だん・番人は 2だん（第
   assert.equal(C11B_HINT_WHO, 'ノクト');
   assert.deepEqual(C11B_BOSS_HINTS[C11B_BATTLE.oboro], [
     'オボロの衣で、スピカの思い出が、消えていくぞ。',
-    '「よびかける」で、スピカの名前をよべ。衣がはれて、攻撃がよく通る。',
+    '「呼びかける」で、スピカの名前をよべ。衣がはれて、攻撃がよく通る。',
     '天人は、オボロを回復する。先に倒しておくと、楽になるぞ。',
   ]);
   // 外した しくみの 話（明かりで 効く こうげきが かわる・思い出 あと1）は しない
@@ -786,7 +786,7 @@ test('絵: 新しい 絵（ネコ・ランプ・雲）・ボス（番人・オ�
 });
 
 // ───────────── がめん ─────────────
-test('がめん: 上の 窓（スピカの思い出・天人・前触れ／番人の 明るい・暗い）・仲間の 窓の 忘れの しるし・バナー（1つずつ）・コマンド「よびかける」→ だれに？（スピカ・味方）・コマンドの 行き先・呼びかけた 音・曲の ピンチ', () => {
+test('がめん: 上の 窓（スピカの思い出・天人・前触れ／番人の 明るい・暗い）・仲間の 窓の 忘れの しるし・バナー（1つずつ）・コマンド「呼びかける」→ だれに？（スピカ・味方）・コマンドの 行き先・呼びかけた 音・曲の ピンチ', () => {
   // 番人の まど
   const kl = c11bHtml([{ species: C11B_KEEPER, alive: true, lamp11b: 'light', lampWarn11b: 0 }], [], null);
   assert.ok(kl.html.includes('明るい') && kl.html.includes('呪文が効く'), kl.html);
@@ -834,7 +834,7 @@ test('がめん: 上の 窓（スピカの思い出・天人・前触れ／番�
   const allies = [{ id: 'a0', name: 'ソラ', alive: true, abilities: [YOBIKAKE] }, { id: 'a1', name: 'ミナ', alive: true, forgot11b: 'spell' }, { id: 'a2', name: 'ケン', alive: false }];
   const ob = { species: C11B_OBORO, forget11b: 2, forgetMax11b: 3 };
   const ci = c11bCmdItems({ enemies: () => [ob], allies: () => allies }, allies[0]);
-  assert.ok(ci.items[0].html.includes('よびかける') && ci.items[0].html.includes('あと1') && ci.items[0].value === C11B_CMD_B, JSON.stringify(ci.items));
+  assert.ok(ci.items[0].html.includes('呼びかける') && ci.items[0].html.includes('あと1') && ci.items[0].value === C11B_CMD_B, JSON.stringify(ci.items));
   assert.ok(ci.info.includes('あと1'));
   const c9 = c9bCmdItems({ enemies: () => [ob], allies: () => allies, c9spica: null }, allies[0]);
   assert.equal(c9.items[0].value, 'c11bcall', '一番 上');
@@ -842,7 +842,7 @@ test('がめん: 上の 窓（スピカの思い出・天人・前触れ／番�
   let menu = null;
   const sc = { enemies: () => [ob], allies: () => allies, send: (m) => sent.push(m), showMenu: (list, pick, cancel, title) => { menu = { list, pick, cancel, title }; }, openCommand() {} };
   assert.equal(c11bCmdPick(sc, allies[0], 'c11bcall'), true);
-  assert.equal(menu.title, 'だれによびかける？');
+  assert.equal(menu.title, 'だれに呼びかける？');
   assert.deepEqual(menu.list.map((x) => x.value), ['spica', 'a1'], 'スピカ ＋ 生きて いる ほかの 味方');
   assert.ok(menu.list[0].label.includes('スピカ') && menu.list[1].label.includes('忘れている'));
   menu.pick(menu.list[0]);

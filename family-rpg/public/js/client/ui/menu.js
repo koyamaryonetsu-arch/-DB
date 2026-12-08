@@ -128,7 +128,7 @@ export function skillTopKeys(simple) {
 const FAV_SECS = [['spell', '呪文'], ['skill', '特技']];
 
 const MAIN = [
-  { label: 'はなす', value: 'talk' },
+  { label: '話す', value: 'talk' },
   { label: '道具', value: 'items' },
   { label: '呪文・技', value: 'skills' },
   { label: 'まんたん', value: 'fullheal' },
@@ -609,7 +609,7 @@ export class FieldMenu {
     }))) : null;
     items.splice(0, items.length, ...cur.list);
     // ならべかえ（あいうえお順・種類順・手に入れた順）
-    const tabs = el('div', { class: 'tabs sort-tabs' }, el('span', { class: 'small muted', text: g.input.touch && !g.input.pad?.on ? 'ならべかえ' : 'ならべかえ（Y）' }),
+    const tabs = el('div', { class: 'tabs sort-tabs' }, el('span', { class: 'small muted', text: g.input.touch && !g.input.pad?.on ? '並べ替え' : '並べ替え（Y）' }),
       ...Object.entries(ITEM_SORTS).map(([k, label]) => el('button', {
         class: `btn ${k === mode ? 'on' : ''}`,
         text: label,
@@ -681,7 +681,7 @@ export class FieldMenu {
     // 風の笛（大鳥フウラを 呼ぶ。sky.js）
     if (it.flute) {
       this.sub.blur();
-      const act = await this.pick(`${it.name}をどうする？`, [{ label: 'ふく', value: 'use' }, { label: 'やめる', value: null }]);
+      const act = await this.pick(`${it.name}をどうする？`, [{ label: '吹く', value: 'use' }, { label: 'やめる', value: null }]);
       if (act === 'use') {
         this.close();
         g.sky.call();
@@ -1292,13 +1292,13 @@ export class FieldMenu {
             const kb = (text, aria, fn, cls = '') => el('button', { class: `btn ${cls}`, text, 'aria-label': aria, onclick: (e) => { e.stopPropagation(); fn(); } });
             box.append(el('div', { class: 'fav-grab-bar' },
               el('div', { class: 'fg-cross' }, kb('▲', '上へ', () => moveGrab('up'), 'fg-up'), kb('◀', '左へ', () => moveGrab('left'), 'fg-left'), kb('▶', '右へ', () => moveGrab('right'), 'fg-right'), kb('▼', '下へ', () => moveGrab('down'), 'fg-down')),
-              el('div', { class: 'fg-ab' }, kb('おく', 'ここにおく', () => endGrab(true), 'gold'), kb('やめる', 'やめる', () => endGrab(false)))));
+              el('div', { class: 'fg-ab' }, kb('置く', 'ここに置く', () => endGrab(true), 'gold'), kb('やめる', 'やめる', () => endGrab(false)))));
           }
         }
         box.append(el('div', { class: grab ? 'small muted' : 'detail', text: grab
-          ? `「${abilityFor(grab.ids[grab.pos], c).name}」をつかんでいる。${touch ? '▲▼◀▶で動かして「おく」。ほかの技をタップすると、そこと入れ替わる。' : '十字キーで動かして、決定でおく。Bでやめる（元にもどる）。'}`
+          ? `「${abilityFor(grab.ids[grab.pos], c).name}」をつかんでいる。${touch ? '▲▼◀▶で動かして「置く」。ほかの技をタップすると、そこと入れ替わる。' : '十字キーで動かして、決定でおく。Bでやめる（元にもどる）。'}`
           : simple ? '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と特技に分かれる）。選ぶと「お気に入りからはずす」を選べる。'
-            : '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と特技に分かれる）。選ぶと「動かす」「はずす」「命令の一覧に出さない」を選べる。動かすと、つかんだ技を十字キーで動かせる。' }));
+            : '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と特技に分かれる）。選ぶと「動かす」「外す」「命令の一覧に出さない」を選べる。動かすと、つかんだ技を十字キーで動かせる。' }));
       } else if (favs.length) {
         for (const sec of secs) box.append(el('div', { class: 'small', text: `${sec.label}：${sec.ids.map((id) => abilityFor(id, c).name).join('、')}` }));
         box.append(el('div', { class: 'detail', text: '戦いで呪文・特技を開くと、初めにこの順で出る。' }));
@@ -2585,7 +2585,7 @@ export class FieldMenu {
       { label: '動けない・画面が止まった時は（立てなおす）', value: 'rescue' },
       { label: `不具合の記録（${readErrLog().length}件）`, value: 'errlog' });
     if (g.input.touch) {
-      items.push({ label: `ボタンのならび（たて持ち）：${loadLayout().tate ? '自分で決めた配置' : HAND_NAMES[handPref()]}`, value: 'hand' });
+      items.push({ label: `ボタンの並び（たて持ち）：${loadLayout().tate ? '自分で決めた配置' : HAND_NAMES[handPref()]}`, value: 'hand' });
       // 第67回: 自分で ならべる（ui/layout.js。たて持ち・よこ持ち 別々。今の 向きを 決める）
       items.push({ label: 'ボタンの配置を自分で決める（指で動かす）', value: 'layout' });
       items.push({ label: `ウインドウの十字キー：${g.input.padOn ? '出す' : '出さない'}`, value: 'pad' });
@@ -2598,7 +2598,7 @@ export class FieldMenu {
       box.append(el('div', {
         class: 'detail',
         text: g.input.touch
-          ? '操作: 画面の左側（左手用は右側、片手は下の半分）をさわるとそこにスティックが出る（指を動かして移動）。「ボタンのならび」で、たて持ちの時のボタンの場所を変えられる。「走る」ボタンで走る／歩くを切り替え。Aで話す・決定、Bでメニュー。メニューは右上の「✕ 閉じる」か、外をタップで閉じる\nメニューやお店などのウインドウは、直接タップするほかに、十字キー（▲▼◀▶）とA・Bでも選べる（「ウインドウの十字キー」で出さないこともできる）\n戦いの呪文・特技は、初めにお気に入りが出る。上の札をタップすると「ほかの技」とその種類が出る。技の一覧の左右のはしの◀▶で、次の（前の）技のまとまりへ\n戦いの作戦は、コマンドの「作戦」か、味方の強さの窓をタップで変えられる（ターンは使わない。コントローラーはSELECT・STARTでも）'
+          ? '操作: 画面の左側（左手用は右側、片手は下の半分）をさわるとそこにスティックが出る（指を動かして移動）。「ボタンの並び」で、たて持ちの時のボタンの場所を変えられる。「走る」ボタンで走る／歩くを切り替え。Aで話す・決定、Bでメニュー。メニューは右上の「✕ 閉じる」か、外をタップで閉じる\nメニューやお店などのウインドウは、直接タップするほかに、十字キー（▲▼◀▶）とA・Bでも選べる（「ウインドウの十字キー」で出さないこともできる）\n戦いの呪文・特技は、初めにお気に入りが出る。上の札をタップすると「ほかの技」とその種類が出る。技の一覧の左右のはしの◀▶で、次の（前の）技のまとまりへ\n戦いの作戦は、コマンドの「作戦」か、味方の強さの窓をタップで変えられる（ターンは使わない。コントローラーはSELECT・STARTでも）'
           : `操作: 矢印/WASDで移動、Shiftをおしながらで走る、Z/Enterで話す・決定、X/Escでメニュー・もどる、Mでマップ、Cでチャット${quickList(c).length ? `、Tで${quickLabel(quickItemOf(c)) || '大事な物'}（すぐ使う）` : ''}\n戦いの呪文・特技: 初めにお気に入りが出る。Q・E（コントローラーのL・R）でお気に入り・ほかの技の種類を切り替え。左右は、列のはしでおすと次の（前の）技のまとまりへ\n戦いの作戦: コマンドの「作戦」・Mキー（コントローラーはSELECT・START）・味方の強さの窓をクリックで変えられる（ターンは使わない）`,
       }));
       return box;
@@ -2727,7 +2727,7 @@ export class FieldMenu {
       },
     });
     const foeNote = `敵の強さをハード（1.2倍）・ベリーハード（1.5倍）・スーパーハード（2倍）にすると、魔物のHP・MP・攻撃・守り・素早さ・魔力がその倍になる（もらえる経験値・ゴールド・落とす物は同じ）。パーティーでは、リーダーの設定で戦う。${lead ? `\n今は${lead.name}の設定で戦っている：${foeName(leadRate || 1)}` : ''}`;
-    box.append(m.root, el('div', { class: 'detail', text: `ゲームの難しさ: 目的地のしるしを「出さない」にすると、地図のしるしと仲間の「行き先は〇〇のほう」が出なくなる。経験値を0.75倍・0.5倍・0.25倍・0.1倍にすると、レベルが上がりにくくなる（仲間・馬車の仲間も同じ）。\n${foeNote}\nウェイトをONにすると、コマンドを選ぶ間は戦いの時間が止まる（じっくり考えたい人におすすめ）\n「タップ1回で決定」がOFFの時は、道具や呪文などの一覧は、1回目のタップで選んで、同じ所をもう1回タップで決定（スクロールを指で止めても決まらない）。ONにすると、1回のタップで決定\n音楽の音を「前の音」にすると、前までの音楽の鳴り方にもどる。音の重さを「かるい」にすると、音のひびきと重ねを止めて、スマホが軽くなる。周りの音は、町のざわめきや波・風の音（新しい音の時だけ）\nメニューの表示を「簡単」にすると、呪文・技の画面が簡単になる（覚えた技は、今の職業の技が先で強い技が上。お気に入りの並びかえと、命令の一覧に出さない技の切り替えは出さない。前に決めたことは、そのまま戦いで使われる）。キャラごとに決められる` +(quickList(c).length ? '\n大事な物のボタン: 時の砂時計などを、画面の右上のボタン（使える場所だけ出る）・コントローラーのボタン・キーボードのTで、すぐ使える。「道具」の「大事な物」からも選べる' : '') + (g.input.touch ? '\n画面が消えると家族との通信がとぎれやすいので「画面を消さない」はONがおすすめ' : '') }));
+    box.append(m.root, el('div', { class: 'detail', text: `ゲームの難しさ: 目的地のしるしを「出さない」にすると、地図のしるしと仲間の「行き先は〇〇のほう」が出なくなる。経験値を0.75倍・0.5倍・0.25倍・0.1倍にすると、レベルが上がりにくくなる（仲間・馬車の仲間も同じ）。\n${foeNote}\nウェイトをONにすると、コマンドを選ぶ間は戦いの時間が止まる（じっくり考えたい人におすすめ）\n「タップ1回で決定」がOFFの時は、道具や呪文などの一覧は、1回目のタップで選んで、同じ所をもう1回タップで決定（スクロールを指で止めても決まらない）。ONにすると、1回のタップで決定\n音楽の音を「前の音」にすると、前までの音楽の鳴り方にもどる。音の重さを「軽い」にすると、音のひびきと重ねを止めて、スマホが軽くなる。周りの音は、町のざわめきや波・風の音（新しい音の時だけ）\nメニューの表示を「簡単」にすると、呪文・技の画面が簡単になる（覚えた技は、今の職業の技が先で強い技が上。お気に入りの並びかえと、命令の一覧に出さない技の切り替えは出さない。前に決めたことは、そのまま戦いで使われる）。キャラごとに決められる` +(quickList(c).length ? '\n大事な物のボタン: 時の砂時計などを、画面の右上のボタン（使える場所だけ出る）・コントローラーのボタン・キーボードのTで、すぐ使える。「道具」の「大事な物」からも選べる' : '') + (g.input.touch ? '\n画面が消えると家族との通信がとぎれやすいので「画面を消さない」はONがおすすめ' : '') }));
     return box;
   }
 

@@ -154,7 +154,7 @@ export function trap(b, t, by, kind, ev, turns = n1Conf(by)?.rift ?? 3) {
   for (const inv of [...b.invites.values()]) if (inv.from === t.id || inv.to === t.id || inv.partners?.includes(t.id)) b.endInvite(inv, '動けない');
   Object.assign(t, { ready: false, queued: false, defending: false, cover: null, atb: 0 });
   if (kind === 'swallow') ev.lines.push(`${t.name}は、${by.name}に飲み込まれてしまった！`, '（動けない！回復も届かない…！仲間が「手を伸ばす」と助け出せる）');
-  else if (kind === 'alone') ev.lines.push(`${t.name}は、ひとりぼっちの闇に閉じ込められてしまった！`, '（動けない！仲間の回復も補助も届かない…！仲間が「よびかける」と、もどってこられる）');
+  else if (kind === 'alone') ev.lines.push(`${t.name}は、ひとりぼっちの闇に閉じ込められてしまった！`, '（動けない！仲間の回復も補助も届かない…！仲間が「呼びかける」と、もどってこられる）');
   else ev.lines.push(`${t.name}は、地割れに落ちてしまった！`, '（動けない！回復も届かない…！仲間が「手を伸ばす」と助けられる）');
   ev.n1Trap = { who: t.id, kind };
   ev.warn = true;

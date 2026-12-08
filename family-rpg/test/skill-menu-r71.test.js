@@ -204,7 +204,7 @@ test('呪文・技の メニュー: 選ぶと「使う」→ お気に入り →
   assert.match(m, /action: 'cmdSkill', key, id, op: hide \? 'off' : 'on'/);
 });
 
-test('戦い: ☆お気に入りの 下に「Y：お気に入り」「長おし：お気に入り」。せつめいは ★の とき「はずす」', () => {
+test('戦い: ☆お気に入りの 下に「Y：お気に入り」「長おし：お気に入り」。せつめいは ★の とき「外す」', () => {
   assert.equal(favKeyHint(false, false), 'Y：お気に入り');
   assert.equal(favKeyHint(true, false), '長おし：お気に入り');
   assert.equal(favKeyHint(true, true), '長おし：外す');

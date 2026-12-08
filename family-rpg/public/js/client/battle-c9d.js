@@ -29,7 +29,7 @@ export const C9D_SFX = {
 const MU_LABEL = { [C9D_MU]: 'ムウ', [C9D_MUMU]: 'ムウムウ' };
 const isMu = (c) => c?.species === C9D_MU || c?.species === C9D_MUMU;
 
-export const songText = (s) => (!s ? '' : s.charge >= s.max ? 'うた OK' : `うた ${'♪'.repeat(s.charge)}${'・'.repeat(Math.max(0, s.max - s.charge))}`);
+export const songText = (s) => (!s ? '' : s.charge >= s.max ? '歌 OK' : `歌 ${'♪'.repeat(s.charge)}${'・'.repeat(Math.max(0, s.max - s.charge))}`);
 
 const CSS = `
 .c9a-hud .c9d-song { margin-left: 6px; color: #ffd8f0; letter-spacing: 0; }
@@ -250,7 +250,7 @@ export function c9dCmdItems(scene, a) {
   let info = '';
   const s = songOf(scene);
   if (!a || !s || s.charge < s.max || !(a.abilities || []).includes(SONG)) return { items, info };
-  items.push({ html: '<span class="dual-cmd">スピカ：星のうた</span>', value: 'c9dsong', cls: 'k-dual' });
+  items.push({ html: '<span class="dual-cmd">スピカ：星の歌</span>', value: 'c9dsong', cls: 'k-dual' });
   const allies = scene.allies?.() || [];
   const stuck = allies.filter((x) => x.alive && (x.status || []).some((k) => ['okashi', 'sleep', 'paralyze', 'confuse', 'poison'].includes(k)));
   info = stuck.length ? `${stuck.map((x) => x.name).join('と')}を、スピカの「星の歌」でなおそう！` : 'スピカの歌がたまっている！「星の歌」で、みんなの悪い状態を治し、HPを少し回復できる。';

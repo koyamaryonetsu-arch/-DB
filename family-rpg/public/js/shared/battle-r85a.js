@@ -41,7 +41,7 @@ export const GIGA_CAP = 4000;
 export const GIGA_BOSS = 0.3;
 // 敵の がわ（まぼろし）が となえずに うつ ときの 力
 export const ENEMY_BIG = 0.5;
-export const LOCK_REASON = '先に「となえる」を使おう';
+export const LOCK_REASON = '先に「唱える」を使おう';
 
 export const isBig = (a) => !!a?.effect?.r85aBig;
 const st = (c) => c?.status || {};

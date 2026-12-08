@@ -169,7 +169,7 @@ test('塔の 魔物 7しゅ: Lv124〜126・仲間に なる・今の 素材・�
 test('鏡と月の使い: 前に 出て いる 方の しくみだけ・ミラーレの 色の まくは 同じ 色の「音を鳴らす」（今 ある コマンド）で われる・後ろの 方は 小さな 攻撃だけ・かたい', () => withOld(OLD11D, () => {
   const b = battle({ id: C11D_BATTLE.duo });
   assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'しくみの ある ボス・人が 選ぶ 間は 待つ');
-  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星のうた）');
+  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星の歌）');
   assert.ok(!b.c10d && !b.c11b, 'もとの 戦いの しくみは 動かない');
   for (const a of b.allies) assert.ok(a.abilities.includes(NARASU) && a.abilities.includes(YOBIKAKE), '今 ある コマンド 2つ');
   assert.equal(b.c11d.front, 'mirror');
@@ -243,7 +243,7 @@ test('鏡と月の使い: 3回の 番ごとに 入れ替わる（前触れ）・
   let dw = 0;
   for (let i = 0; i < 4; i++) dw += hit(mn);
   const call = act(b, hero, { type: 'ability', id: YOBIKAKE, choice: SPICA });
-  assert.ok(call.c11dCall.ok && b.c11d.forget === 0, 'よびかける で もどる');
+  assert.ok(call.c11dCall.ok && b.c11d.forget === 0, '呼びかける で もどる');
   let dc = 0;
   for (let i = 0; i < 4; i++) dc += hit(mn);
   assert.ok(dw < dc * 0.5, `衣の 間は かたい ${dw} / ${dc}`);
@@ -870,12 +870,12 @@ test('がめん: 上の 窓（女王 … 輪・一人・はかりの ねらい�
   assert.ok(menu.list.find((x) => x.value === 3).html.includes('まくと同じ'), 'まくと 同じ 色に しるし');
   menu.pick(menu.list[3]);
   assert.equal(c11dCmdPick(dsc, dAllies[0], 'c11bcall'), true);
-  assert.ok(menu.title.includes('よびかける'));
+  assert.ok(menu.title.includes('呼びかける'));
   menu.pick(menu.list[0]);
   assert.deepEqual(sent, [{ type: 'ability', id: NARASU, choice: 3 }, { type: 'ability', id: YOBIKAKE, choice: 'spica' }]);
   assert.equal(c11dCmdPick({ enemies: () => [] }, dAllies[0], 'c10dring'), false, 'ほかの 戦いは もとの 窓');
   const c9d = c9bCmdItems({ ...dsc, c9spica: null }, dAllies[0]).items.map((x) => x.value);
-  assert.deepEqual(c9d.filter((v) => v === 'c11bcall').length, 1, '「よびかける」は 1つ');
+  assert.deepEqual(c9d.filter((v) => v === 'c11bcall').length, 1, '「呼びかける」は 1つ');
   assert.deepEqual(c9d.slice(0, 2), ['c10dring', 'c11bcall']);
   // コマンドの 行き先（battle.js → c8r → c9a → c9b → c11d）
   const route = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');

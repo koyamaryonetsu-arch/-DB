@@ -10,7 +10,7 @@ export const C9C_HINT_WHO = 'ノクト';
 export const C9C_BOSS_HINTS = {
   [C9C_BATTLE.riddle]: [
     'あいつのなぞ、答えられると、楽になるぞ。',
-    '「こたえる」で、答えを選べ。逆さに読むんだ。',
+    '「答える」で、答えを選べ。逆さに読むんだ。',
     '正解すると、あいつが考え込む。その間に、たたみかけろ。',
   ],
   [C9C_BATTLE.trio2]: [

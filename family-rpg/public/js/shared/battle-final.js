@@ -247,7 +247,7 @@ export function finalCmd(b, c, cmd, ev) {
 
 // よびかける: ひとりの 仲間の 名前を よんで、すぐ もどす（もどった 人は ゲージ 50 から）
 function callOut(b, c, cmd, ev) {
-  ev.name = 'よびかける';
+  ev.name = '呼びかける';
   let t = b.get(cmd.target);
   const list = aloneAllies(b).filter((x) => x !== c);
   if (!list.includes(t)) t = list[0] || null;

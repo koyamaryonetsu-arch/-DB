@@ -269,7 +269,7 @@ export const C8R_ABILITIES = {
   },
   // よびかける・千年の約束（ソリトゥスの 戦いの 間だけ、みんなが 使える。オートは 使わない）
   m8s_call: {
-    name: 'よびかける', kind: 'skill', mp: 0, target: 'enemy', noAuto: true,
+    name: '呼びかける', kind: 'skill', mp: 0, target: 'enemy', noAuto: true,
     effect: { type: 'c8sCall' }, cast: '{a}は、{t}に向かって、大きな声で呼びかけた！', anim: 'c8s_call',
     desc: '心がゆらいだ星に、呼びかける。くらい心がはがれる。',
   },

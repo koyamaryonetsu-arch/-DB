@@ -492,7 +492,7 @@ export function showTransfer(game, chars) {
     // 第78回: 分けた コード（KIZUNA-5-P1/2-…）は、そろうまで ここに ためる（どの じゅんでも よい）
     let got = '';
     const gotBox = el('div', { class: 'small gold' });
-    const reset = el('button', { class: 'btn', text: 'やりなおす', style: { display: 'none' } });
+    const reset = el('button', { class: 'btn', text: 'やり直す', style: { display: 'none' } });
     const showGot = (p) => {
       gotBox.textContent = p ? `読んだコード: ${p.have.join('・')}つめ（${p.total}つのうち）` : '';
       reset.style.display = p ? '' : 'none';

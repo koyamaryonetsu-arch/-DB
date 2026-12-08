@@ -133,11 +133,11 @@ export function openMissions(menu) {
       if (w.claim) items.push({ html: `<div class="ms-big">ごほうびを受け取る（${w.claim}こ）</div>`, value: { act: 'claim', which: 'cur' }, cls: 'ms-claim' });
       else items.push({ html: `<div class="ms-note">${esc(w.joined ? 'ミッションを達成すると、ここで受け取れる。' : 'この週に、家族と一緒に遊ぶと受け取れる。')}</div>`, value: { act: 'info' }, cls: 'ms-info' });
       if (data.prev?.claim) items.push({ html: `<div class="ms-big">先週のごほうびを受け取る（${data.prev.claim}こ）</div><div class="ms-note">先週の分は、今週のうちに受けとろう。</div>`, value: { act: 'claim', which: 'prev' }, cls: 'ms-claim' });
-      items.push({ header: true, label: 'しょうごう・スタンプ' });
+      items.push({ header: true, label: '称号・スタンプ' });
       const me = data.me;
       const nx = me.next ? `つぎは、3つとも達成した週があと${me.next.left}週で「${me.next.title}」` : '称号を、全部集めた！';
       items.push({
-        html: `<div class="ms-big">${esc(me.title ? `称号：${me.title}` : 'しょうごう：なし')}</div><div class="ms-note">3つとも達成した週：${me.full}週\n${esc(nx)}${me.titles.length ? '\n選ぶと、つけるしょうごうを変えられる。' : ''}</div>`,
+        html: `<div class="ms-big">${esc(me.title ? `称号：${me.title}` : '称号：なし')}</div><div class="ms-note">3つとも達成した週：${me.full}週\n${esc(nx)}${me.titles.length ? '\n選ぶと、つける称号を変えられる。' : ''}</div>`,
         value: me.titles.length ? { act: 'wear' } : { act: 'info' }, cls: 'ms-info',
       });
       items.push({ header: true, label: '家族の記録' });
@@ -175,7 +175,7 @@ export function openMissions(menu) {
     // ───── しょうごうを えらぶ ─────
     function wearItems() {
       const me = data.me;
-      const items = [{ header: true, label: 'つけるしょうごうを選ぶ（チャットの名前の横に出る）' }];
+      const items = [{ header: true, label: 'つける称号を選ぶ（チャットの名前の横に出る）' }];
       for (const t of me.titles) items.push({ html: `<div class="ms-big">${esc(t.title)}</div><div class="ms-note">${t.n}週でもらった。スタンプ「${esc(t.stamp)}」</div>`, right: me.wear === t.n ? 'つけている' : '', value: { act: 'setWear', n: t.n }, cls: 'ms-info' });
       items.push({ html: '<div class="ms-big">つけない</div>', right: me.wear ? '' : '今', value: { act: 'setWear', n: 0 }, cls: 'ms-info' });
       return items;

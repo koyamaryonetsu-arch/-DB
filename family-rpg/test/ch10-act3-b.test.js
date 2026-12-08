@@ -603,12 +603,12 @@ test('もとの 作品の 名前・しるし・決まり文句を 使わない�
 });
 
 // ───────────── がめん ─────────────
-test('がめん: 画面の 上の 窓・うき石の 窓（3つの 石と だれが どこ・光る 石）・しょんぼり・ひざを つく え・しるし・バナー・えんしゅつ・コマンド「うつる」（行き先は 1回で 決まる 窓）', () => {
+test('がめん: 画面の 上の 窓・うき石の 窓（3つの 石と だれが どこ・光る 石）・しょんぼり・ひざを つく え・しるし・バナー・えんしゅつ・コマンド「移る」（行き先は 1回で 決まる 窓）', () => {
   for (const id of C10C_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   const col = { species: C10C_COLONEL, alive: true, c10Kind: 'colonel', stones: [{ lit: 1, broken: 0, crack: 0 }, { lit: 0, broken: 0, crack: 1 }, { lit: 0, broken: 1, crack: 0 }], dazzle: 0, rest: 0, half: 0 };
   const allies = [{ id: 'a0', name: 'タロウ', alive: true, stone10: 0 }, { id: 'a1', name: 'ハナ', alive: true, stone10: 1 }, { id: 'a2', name: 'ジロウ', alive: false, stone10: 1 }];
   const top = c10cHtml(col, { allies, me: 'a0' });
-  assert.ok(top.html.includes('左の石') && top.html.includes('うつる') && top.cls.includes('warn'), top.html);
+  assert.ok(top.html.includes('左の石') && top.html.includes('移る') && top.cls.includes('warn'), top.html);
   assert.ok(c10cHtml({ ...col, rest: 1 }).cls.includes('good'));
   assert.ok(c10cHtml({ ...col, dazzle: 1 }).html.includes('まぶしい'));
   const st = stonesHtml(col, allies, 'a0');
@@ -622,7 +622,7 @@ test('がめん: 画面の 上の 窓・うき石の 窓（3つの 石と だれ
   const alg = { species: C10C_ALGOL, alive: true, c10Kind: 'algol', eatLeft: 1, eatEvery: 3, veil: 0, ring: 0, still: 0 };
   assert.ok(c10cHtml(alg).html.includes('あと1') && c10cHtml(alg).cls.includes('warn'));
   assert.ok(c10cHtml({ ...alg, ring: 1 }).html.includes('星の歌'));
-  assert.ok(c10cHtml({ ...alg, eatLeft: 2, veil: 2 }).html.includes('てらす'));
+  assert.ok(c10cHtml({ ...alg, eatLeft: 2, veil: 2 }).html.includes('照らす'));
   assert.equal(c10cHtml({ species: 'c10c_sheep', alive: true }).html, '');
   // え: 勝った あとは コマ 2・3（消えない）
   for (const sp of [C10C_COLONEL, C10C_ALGOL]) {
@@ -643,7 +643,7 @@ test('がめん: 画面の 上の 窓・うき石の 窓（3つの 石と だれ
   // コマンド「うつる」（たいさの 戦いだけ。自分の 石が 光って いれば「にげろ！」）
   const me = { id: 'a0', name: 'タロウ', abilities: [UTSURU], stone10: 0 };
   const ci = c10cCmdItems({ enemies: () => [col], allies: () => allies }, me);
-  assert.ok(ci.items[0].html.includes('うつる') && ci.items[0].html.includes('にげろ') && ci.info.includes('光っている'));
+  assert.ok(ci.items[0].html.includes('移る') && ci.items[0].html.includes('にげろ') && ci.info.includes('光っている'));
   assert.equal(c10cCmdItems({ enemies: () => [alg], allies: () => [] }, me).items.length, 0);
   assert.ok(c10cCmdItems({ enemies: () => [{ ...alg, eatLeft: 2 }], allies: () => [] }, me).info.includes('強くなる技'));
   // 行き先の まど: 左・まん中・右（いまの 石と くずれた 石は えらべない）。1回 えらぶと 決まる（tapConfirm なし）
@@ -653,7 +653,7 @@ test('がめん: 画面の 上の 窓・うき石の 窓（3つの 石と だれ
   assert.equal(c10cCmdPick(sc3, me, 'c10cmove'), true);
   const [items, onSelect, onCancel, title, , start, , tapConfirm] = menus[0];
   assert.equal(items.length, 3);
-  assert.ok(title.includes('うつる'));
+  assert.ok(title.includes('移る'));
   assert.deepEqual(items.map((it) => !!it.disabled), [true, false, true]);
   assert.equal(start, 1);
   assert.ok(!tapConfirm, '1回で 決まる');

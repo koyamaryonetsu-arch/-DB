@@ -217,7 +217,7 @@ test('馬車: 経験値と 職業の 修行は フィールドでは 戦った �
   assert.equal(rin.wagonTrain, undefined);
 });
 
-test('馬車: 戦いの「いれかえ」（番を 使う・死んだ 仲間・自分・あとも そのまま）', { timeout: 60000 }, async () => {
+test('馬車: 戦いの「入れ替え」（番を 使う・死んだ 仲間・自分・あとも そのまま）', { timeout: 60000 }, async () => {
   const { world, bot, c } = await withWagon(24);
   bot.send({ t: 'svc', kind: 'tavern', action: 'toWagon', key: 'npc_rin' });
   bot.send({ t: 'svc', kind: 'tavern', action: 'toWagon', key: 'npc_tina' });
@@ -244,7 +244,7 @@ test('馬車: 戦いの「いれかえ」（番を 使う・死んだ 仲間・�
   gardA.hp = 0;
   gardA.alive = false;
   bot.send({ t: 'battle', actor: me, cmd: { type: 'swap', out: gardA.id, key: 'npc_rin' } });
-  assert.equal(rej(), n + 2, 'いれかえが とおる');
+  assert.equal(rej(), n + 2, '入れ替えが とおる');
   assert.equal(b.get(me).ready, false, '番を 使った');
   assert.equal(b.get(me).atb, 0);
   assert.ok(gardA.fled && gardA.out);
@@ -258,7 +258,7 @@ test('馬車: 戦いの「いれかえ」（番を 使う・死んだ 仲間・�
   assert.deepEqual(c.wagonKeys, ['npc_gard', 'npc_tina']);
   await tickN(world, 1);
   const ev = bot.msgs.filter((m) => m.t === 'battleEv').flatMap((m) => m.evs).find((e) => e.swap);
-  assert.ok(ev, 'いれかえの できごと');
+  assert.ok(ev, '入れ替えの できごと');
   assert.ok(ev.lines.includes('リンが馬車から飛び出した！'));
   assert.ok(ev.lines.includes('ガルドは馬車に運び込まれた。'));
   // 死んでいる 人は 馬車から 出られない

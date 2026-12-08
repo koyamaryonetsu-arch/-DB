@@ -144,9 +144,9 @@ export function c10Html(c, allies = []) {
     row = c.wall ? 'カビのかべ：あり（ダメージがへる）' : c.c10Down ? 'カビのかべ：なし' : `カビのかべ：消えている！（あと${c.wallLit || 0}）`;
     const k2 = allies.filter((a) => a.alive && a.kabi10 >= (a.kabiMax10 || 3) - 1);
     if (c.c10Down) { tx = 'メカが、止まった！'; cls += ' good'; } else if (c.bomb) { tx = '大カビ爆弾が来る！「防御」で守ろう'; cls += ' warn'; } else if (k2.length) {
-      tx = `${k2.map((a) => a.name).join('と')}のカビが多い！スピカの星のうたか、照らすで消そう`;
+      tx = `${k2.map((a) => a.name).join('と')}のカビが多い！スピカの星の歌か、照らすで消そう`;
       cls += ' warn';
-    } else if (!c.wall) { tx = '今だ！かべが消えている間に、たたみかけろ！'; cls += ' good'; } else tx = 'スピカの「てらす」で、かべを消そう。「星の歌」と、代わりばんこに';
+    } else if (!c.wall) { tx = '今だ！かべが消えている間に、たたみかけろ！'; cls += ' good'; } else tx = 'スピカの「照らす」で、かべを消そう。「星の歌」と、代わりばんこに';
   }
   return { html: `<div class="row">${row}</div><div class="tx">${esc(tx)}</div>`, cls };
 }
@@ -263,7 +263,7 @@ export function c10aCmdInfo(scene, a) {
   if (boss?.drill || boss?.bomb) return '大きな攻撃が来る！「防御」で身を守ろう。';
   if (boss?.c10Kind === 'mold') {
     const k2 = (scene.allies?.() || []).some((x) => x.alive && x.kabi10 >= (x.kabiMax10 || 3) - 1);
-    if (k2) return 'カビが多い仲間がいる！スピカの「星の歌」か「てらす」で消そう。';
+    if (k2) return 'カビが多い仲間がいる！スピカの「星の歌」か「照らす」で消そう。';
   }
   return '';
 }

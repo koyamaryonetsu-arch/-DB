@@ -27,7 +27,7 @@ function previewBox(game) {
   const fee = el('div', { class: 'small gold' });
   const box = el('div', { class: 'salon-info' },
     el('div', { class: 'salon-pv' },
-      el('div', { class: 'salon-col' }, el('div', { class: 'small muted', text: 'いま' }), now),
+      el('div', { class: 'salon-col' }, el('div', { class: 'small muted', text: '今' }), now),
       el('div', { class: 'salon-col main' }, el('div', { class: 'small gold', text: '変えたあと' }), big)),
     label, fee, note);
   const cache = previewCache(24);
@@ -129,7 +129,7 @@ export async function salonUI(game, data) {
       value: x.id,
       label: x.name,
       html: x.hex ? `<span class="salon-sw" style="background:${x.hex}"></span>${esc(x.name)}` : esc(x.name),
-      right: x.id === lookIds(game.me.look)[part.key] ? 'いま' : '',
+      right: x.id === lookIds(game.me.look)[part.key] ? '今' : '',
       rightCls: 'muted',
     }));
     const pick = await ct.pick(rows, {

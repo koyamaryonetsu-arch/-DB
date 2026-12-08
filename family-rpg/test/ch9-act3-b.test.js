@@ -520,7 +520,7 @@ test('負けた 時の ヒント: 3つ（ぼんやり → はっきり）・言�
     for (const t of h) assert.ok(t.length <= 42, t);
   }
   assert.equal(C9C_HINT_WHO, 'ノクト');
-  assert.ok(C9C_BOSS_HINTS.c9c_riddle[1].includes('こたえる'));
+  assert.ok(C9C_BOSS_HINTS.c9c_riddle[1].includes('答える'));
   assert.ok(C9C_BOSS_HINTS.c9c_trio2[1].includes('ひっくり返す'));
 });
 
@@ -555,7 +555,7 @@ test('絵: 新しい 絵は 2つ（大なまず・砂時計ゴーレム）・4�
 });
 
 // ───────────── がめん ─────────────
-test('がめん: なぞの 窓（文・3つの 答え・時間切れまで）・砂の めもり・コマンド「こたえる」「ひっくり返す」（一番 上）・しるし・バナー・えんしゅつ', () => {
+test('がめん: なぞの 窓（文・3つの 答え・時間切れまで）・砂の めもり・コマンド「答える」「ひっくり返す」（一番 上）・しるし・バナー・えんしゅつ', () => {
   for (const id of C9C_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
   const nz = { species: C9C_NAZOKAKE, alive: true, zRiddle: { text: '『るえか』…逆さに読むと、なんだ？', choices: ['かえで', 'かえる', 'かえり'], hard: 0 }, zAge: 1, zLimit: 2, zGuard: 1, zEvery: 3, zLeft: 3 };
   const html = riddleHtml(nz);
@@ -590,7 +590,7 @@ test('がめん: なぞの 窓（文・3つの 答え・時間切れまで）・
   const banners = [];
   const scene = { game: { audio: { sfx() {} } }, banner: (t) => banners.push(t), shake() {}, c: { get: () => ({ name: 'タロウ' }) } };
   for (const ev of [{ c9zRiddle: { hard: 0 } }, { c9zAnswer: { ok: true } }, { c9zAnswer: { ok: false } }, { c9zTimeout: { answer: 'かえる' } }, { c9sEmpty: {} }, { c9sFlip: { dizzy: true } }, { c9sFlip: { dizzy: false } }, { c9sAdd: {} }, { c9sPochiUp: { aim: 'a0' } }, { c9sDown: {} }]) c9cPresent(scene, ev);
-  for (const w of ['こたえる', 'せいかい', 'ちがう', '時間切れ', '落ちきった', '目を回した', 'まだ早い', '砂を足された', 'ポチッとね', 'にげていった']) assert.ok(banners.some((t) => t.includes(w)), w);
+  for (const w of ['答える', 'せいかい', 'ちがう', '時間切れ', '落ちきった', '目を回した', 'まだ早い', '砂を足された', 'ポチッとね', 'にげていった']) assert.ok(banners.some((t) => t.includes(w)), w);
   // えんしゅつ: 技の anim は ぜんぶ ある（battlefx-c8c.js から とどく）・大きく 出す 技・味方の まど・音
   const fx = new Proxy({}, { get: () => () => {} });
   const anims = [...new Set([...Object.values(C9C_ABILITIES).map((a) => a.anim), 'c9z_wrong'])];

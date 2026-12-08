@@ -202,7 +202,7 @@ async function waitAnswer(ctx, id, name) {
     const ms = c?.left ? Math.max(0, c.left - (Date.now() - live.at)) : 0;
     left.textContent = ms ? `あと${Math.ceil(ms / 1000)}びょう` : '';
   };
-  ct.info(el('div', { class: 'ct-item' }, el('div', { class: 'mona-h', text: `${name}の返事を待っている…` }), el('div', { class: 'bank-row' }, el('span', { text: 'のこり' }), left),
+  ct.info(el('div', { class: 'ct-item' }, el('div', { class: 'mona-h', text: `${name}の返事を待っている…` }), el('div', { class: 'bank-row' }, el('span', { text: '残り' }), left),
     el('div', { class: 'mona-note small', text: `${name}の画面に、申し込みの窓が出ているよ。\n「受ける」を選んでもらってね。` })));
   tick();
   const iv = setInterval(tick, 500);
@@ -343,7 +343,7 @@ function askBox(game, m) {
       const ui = document.getElementById('ui');
       const back = el('div', { class: 'modal-back', style: { zIndex: CONFIRM_Z } });
       const menu = new ListMenu(game.input, {
-        items: [{ label: '受ける！', value: true }, { label: 'ことわる', value: false }],
+        items: [{ label: '受ける！', value: true }, { label: '断る', value: false }],
         sound: (x) => game.audio?.sfx(x),
         back: null,
         onSelect: (it) => finish(it.value),

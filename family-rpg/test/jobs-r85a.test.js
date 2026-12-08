@@ -233,7 +233,7 @@ test('第85回 A の 技: 6こ（伝説は Lv1・3・5・7・8・10）・看板�
   assert.deepEqual([...mine].sort(), Object.keys(R85A_ABILITIES).sort());
   // 設計の 技の 名前（10-3 の 表。かえた 名前は docs/plan-r85-jobs-a.md）
   assert.deepEqual(JOBS.tabi_madoshi.learn.map(([, id]) => ABILITIES[id].name), ['ファイアーボール', '大もり定食', 'ライティング', 'ディグ・ボルト', '盗賊たいじ', 'フレア・アロー']);
-  assert.deepEqual(JOBS.lina.learn.map(([, id]) => ABILITIES[id].name), ['エルメキア・ランス', 'となえる', 'ブラム・ブレイザー', 'レイ・ウイング', 'リカバリィ', 'ドラグ・スレイブ']);
+  assert.deepEqual(JOBS.lina.learn.map(([, id]) => ABILITIES[id].name), ['エルメキア・ランス', '唱える', 'ブラム・ブレイザー', 'レイ・ウイング', 'リカバリィ', 'ドラグ・スレイブ']);
   assert.deepEqual(JOBS.doramata.learn.map(([, id]) => ABILITIES[id].name), ['ゼラス・ブリッド', 'ぞうふくの石', 'ラグナ・ブレード', '特もり定食', 'ドラゴンもまたいで通る', 'ギガ・スレイブ']);
   // 大砲の 呪文（となえて から）は 3つ。今の どの 呪文より 強い（ギガ・スレイブは MP しだい）
   assert.deepEqual(Object.keys(R85A_ABILITIES).filter((id) => isBig(ABILITIES[id])).sort(), [...BIGS].sort());
@@ -289,7 +289,7 @@ test('第85回 A の 唱える: 唱えて いないと 大砲は 選べない（
   textOk(LOCK_REASON, 'reason');
   assert.equal(canUse(b, me, 'lina_sig'), false, 'オートも えらばない');
   assert.equal(r85aLocked(me, ABILITIES.lina_sig), true);
-  assert.deepEqual(r85aRow(ABILITIES.lina_sig, pub(me)), { off: true, tag: '<span class="tag muted">となえてから</span>' });
+  assert.deepEqual(r85aRow(ABILITIES.lina_sig, pub(me)), { off: true, tag: '<span class="tag muted">唱えてから</span>' });
   assert.deepEqual(r85aRow(ABILITIES.ln_elmekia, pub(me)), { off: false, tag: '' }, '普通の 呪文は そのまま');
   assert.equal(pub(me).r85aChant, 0);
   // となえる → 札・うてる
@@ -515,7 +515,7 @@ test('第85回 A の オート: ボスには 唱える → 大砲・ざこには
   };
   // ボス: となえる
   const boss = pick('lina', { boss: true, enemies: ['rockman'] }, (s) => { s.b.enemies[0].boss = true; });
-  assert.ok(boss.out.some((c) => c.id === 'ln_tonaeru'), 'ボスには となえる');
+  assert.ok(boss.out.some((c) => c.id === 'ln_tonaeru'), 'ボスには 唱える');
   // となえて いれば 大砲（1体 → ラグナ・ブレード・2体 → ドラグ・スレイブ）
   const one = pick('doramata', { boss: true }, (s) => { s.b.enemies[0].boss = true; s.me.r85aChant = { left: 3 }; s.me.mp = 300; });
   assert.ok(one.out.every((c) => c.id === 'dr_ragna'), JSON.stringify(one.out[0]));

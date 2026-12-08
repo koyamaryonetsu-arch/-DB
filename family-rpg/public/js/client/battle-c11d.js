@@ -179,15 +179,15 @@ export function c11dHtml(foes = [], allies = [], me = null) {
     tx = `もうすぐ入れ替わる！次は${isMirror(front) ? MOON_SHORT : MIRROR_SHORT}が前に出る。`;
     cls += ' warn';
   } else if (mn?.robe11b) {
-    tx = '忘れの衣が来る！「よびかける」で、スピカの名前をよぼう！';
+    tx = '忘れの衣が来る！「呼びかける」で、スピカの名前をよぼう！';
     cls += ' warn';
   } else if (isMirror(front) && veil.length) {
     tx = `${MIRROR_SHORT}が前！まくと同じ色の「音を鳴らす」で、まくがわれる。`;
     cls += ' warn';
   } else if (isMoon(front) && left < max) {
-    tx = `${MOON_SHORT}が前！忘れの衣に包まれている。スピカに「よびかける」！`;
+    tx = `${MOON_SHORT}が前！忘れの衣に包まれている。スピカに「呼びかける」！`;
     cls += ' warn';
-  } else if (left < max) tx = `スピカの思い出が消えている。「よびかける」で、取り戻そう。`;
+  } else if (left < max) tx = `スピカの思い出が消えている。「呼びかける」で、取り戻そう。`;
   else tx = `今だ！前にいる${front ? (isMirror(front) ? MIRROR_SHORT : MOON_SHORT) : ''}に攻撃！（後ろのほうは、攻撃が通りにくい）`;
   return { html: `${rows}<div class="tx">${esc(tx)}</div>`, cls };
 }
@@ -395,11 +395,11 @@ export function c11dPresent(scene, ev) {
     // 中ボス
     ev.c11dTaken && [warn, 'スピカが、つれていかれてしまった…'],
     ev.c11dKnee && [(t) => good(t, 'sparkle'), `もう入れ替わらない！${ev.c11dKnee.front === 'mirror' ? MIRROR_SHORT : MOON_SHORT}だけが前に！`],
-    ev.c11dSwap && [warn, !(ev.c11dSwap.veil || []).length && ev.c11dSwap.front === 'mirror' ? `${MIRROR_SHORT}が前に！` : ev.c11dSwap.front === 'mirror' ? `${MIRROR_SHORT}が前に！まくの色を見て「音を鳴らす」！` : ev.c11dSwap.mech === false ? `${MOON_SHORT}が前に！` : `${MOON_SHORT}が前に！「よびかける」で、思い出を守ろう！`],
+    ev.c11dSwap && [warn, !(ev.c11dSwap.veil || []).length && ev.c11dSwap.front === 'mirror' ? `${MIRROR_SHORT}が前に！` : ev.c11dSwap.front === 'mirror' ? `${MIRROR_SHORT}が前に！まくの色を見て「音を鳴らす」！` : ev.c11dSwap.mech === false ? `${MOON_SHORT}が前に！` : `${MOON_SHORT}が前に！「呼びかける」で、思い出を守ろう！`],
     ev.c11dBreak && [(t) => good(t, 'sparkle'), `${MIRROR_SHORT}のまくが、われた！`],
     ev.c11dCall?.ok && [(t) => good(t, 'sparkle'), `スピカの思い出が、もどった！（あと${ev.c11dCall.left}）`],
     ev.c11dRobe && [warn, `忘れの衣が、スピカにかかった…（思い出、あと${ev.c11dRobe.left}）`],
-    ev.c11dRobeUp && [warn, '！忘れの衣が来る！「よびかける」でスピカの名前をよぼう！'],
+    ev.c11dRobeUp && [warn, '！忘れの衣が来る！「呼びかける」でスピカの名前をよぼう！'],
     ev.c11dSwapUp && [warn, `！次は${ev.c11dSwapUp.next === 'mirror' ? MIRROR_SHORT : MOON_SHORT}が前に出てくる！`],
     ev.c11dRing && !ev.c11dRing.ok && ev.c11dRing.why === 'back' && [warn, `${MIRROR_SHORT}は、後ろにいる…（今は${MOON_SHORT}が前）`],
   ].find(Boolean);
@@ -508,8 +508,8 @@ export function c11dCmdItems(scene, a) {
   const ms = duo.find(isMirror);
   const left = mn ? Math.max(0, (mn.forgetMax11b || 3) - (mn.forget11b || 0)) : 3;
   if (mirrorFront && (ms?.veil10 || []).length) info = `${MIRROR_SHORT}が前！まくの色は${NOTE_COLORS[ms.veil10[0]]?.name}（${NOTE_COLORS[ms.veil10[0]]?.note}）。同じ色の「音を鳴らす」で、まくがわれる。`;
-  else if (mn?.robe11b) info = '忘れの衣が来る！「よびかける」で、スピカの名前をよぼう。';
-  else if (left < (mn?.forgetMax11b || 3)) info = `スピカの思い出が、あと${left}。「よびかける」で、スピカの名前をよぼう。`;
+  else if (mn?.robe11b) info = '忘れの衣が来る！「呼びかける」で、スピカの名前をよぼう。';
+  else if (left < (mn?.forgetMax11b || 3)) info = `スピカの思い出が、あと${left}。「呼びかける」で、スピカの名前をよぼう。`;
   else info = '前に出ているほうに、攻撃しよう（後ろのほうは、攻撃が通りにくい）。';
   scene.c11dShown = { id: a.id, key: cmdKey(scene) };
   return { items, info };

@@ -57,9 +57,9 @@ export const R85A_ABILITIES = {
     desc: '光のやりを放つ。敵1体に光のダメージ。', cast: '{a}「エルメキア・ランス！」', anim: 'r85a_lance',
   },
   ln_tonaeru: {
-    name: 'となえる', kana: 'となえる', kind: 'skill', spellLike: true, job: 'lina', mp: 4, target: 'self', role: 'sup',
+    name: '唱える', kana: 'となえる', kind: 'skill', spellLike: true, job: 'lina', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'r85aChant' },
-    desc: 'じっくり呪文を唱える。自分は「となえている」になり、ドラグ・スレイブなどの、一番強い呪文がうてる。普通の呪文をうつと、その呪文が強くなる。3回動くと消える。', cast: '{a}は、静かに呪文を唱え始めた…', anim: 'r85a_chant',
+    desc: 'じっくり呪文を唱える。自分は「唱えている」になり、ドラグ・スレイブなどの、一番強い呪文がうてる。普通の呪文をうつと、その呪文が強くなる。3回動くと消える。', cast: '{a}は、静かに呪文を唱え始めた…', anim: 'r85a_chant',
   },
   ln_blam: {
     name: 'ブラム・ブレイザー', kana: 'ぶらむぶれいざー', kind: 'spell', job: 'lina', mp: 12, target: 'group',
@@ -79,7 +79,7 @@ export const R85A_ABILITIES = {
   lina_sig: {
     name: 'ドラグ・スレイブ', kana: 'どらぐすれいぶ', kind: 'spell', job: 'lina', mp: 36, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [284, 316], thr: 80, r85aBig: true },
-    desc: '先に「となえる」と使える、一番強い呪文。赤い大爆発で、敵全体に特大のダメージ。うつと、唱えた力は消える。', cast: '{a}「たそがれよりも暗きもの…ドラグ・スレイブ！」', anim: 'lina_sig',
+    desc: '先に「唱える」と使える、一番強い呪文。赤い大爆発で、敵全体に特大のダメージ。うつと、唱えた力は消える。', cast: '{a}「たそがれよりも暗きもの…ドラグ・スレイブ！」', anim: 'lina_sig',
   },
 
   // ───────────── ドラまた（伝説） ─────────────
@@ -96,7 +96,7 @@ export const R85A_ABILITIES = {
   dr_ragna: {
     name: 'ラグナ・ブレード', kana: 'らぐなぶれーど', kind: 'spell', job: 'doramata', mp: 32, target: 'enemy',
     effect: { type: 'magic', element: 'dark', base: [430, 490], thr: 90, r85aBig: true, r85aPierce: true },
-    desc: '先に「となえる」と使える、闇のやいば。敵1体に、闇の特大のダメージ。敵の守りをむしする。うつと、唱えた力は消える。', cast: '{a}「やみよりもなお暗きもの…ラグナ・ブレード！」', anim: 'r85a_ragna',
+    desc: '先に「唱える」と使える、闇のやいば。敵1体に、闇の特大のダメージ。敵の守りをむしする。うつと、唱えた力は消える。', cast: '{a}「やみよりもなお暗きもの…ラグナ・ブレード！」', anim: 'r85a_ragna',
   },
   dr_tokumori: {
     name: '特もり定食', kana: 'とくもりていしょく', kind: 'skill', job: 'doramata', mp: 4, target: 'allies', role: 'heal', noAuto: true,
@@ -113,6 +113,6 @@ export const R85A_ABILITIES = {
   doramata_sig: {
     name: 'ギガ・スレイブ', kana: 'ぎがすれいぶ', kind: 'spell', job: 'doramata', mp: 40, target: 'enemies',
     effect: { type: 'magic', base: [1, 1], thr: 90, r85aBig: true, r85aGiga: true },
-    desc: '先に「となえる」と使える、最後の呪文。残りのMPを全部使う。MPが多いほど強く、敵全体に特大のダメージ。うつと、MPは0になる。', cast: '{a}「やみよりもなお暗く、よるよりもなお深きもの…ギガ・スレイブ！」', anim: 'doramata_sig',
+    desc: '先に「唱える」と使える、最後の呪文。残りのMPを全部使う。MPが多いほど強く、敵全体に特大のダメージ。うつと、MPは0になる。', cast: '{a}「やみよりもなお暗く、よるよりもなお深きもの…ギガ・スレイブ！」', anim: 'doramata_sig',
   },
 };

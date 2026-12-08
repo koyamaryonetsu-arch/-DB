@@ -518,12 +518,12 @@ function goStage(b, s, n, ev, out) {
     st.heart = 0;
     st.left = sc.big.every;
     s.actions = HEART_ACTIONS[HEARTS[0]].map((x) => ({ ...x }));
-    lines.push('ソリトゥス「…また、来たのか。」', 'ソリトゥスの周りに、4つのくらい心が、うずをまいている…！', `（今は「${HEART_NAME[HEARTS[0]]}」…！心がゆらいだら「よびかける」で、はがせるかもしれない）`);
+    lines.push('ソリトゥス「…また、来たのか。」', 'ソリトゥスの周りに、4つのくらい心が、うずをまいている…！', `（今は「${HEART_NAME[HEARTS[0]]}」…！心がゆらいだら「呼びかける」で、はがせるかもしれない）`);
   } else if (n === 2) {
     st.left = sc.alone.every;
     st.tearLeft = sc.tear.every;
     s.actions = STAR_ACTIONS.map((x) => ({ ...x }));
-    lines.push('くらい心が、全部はがれた…！', 'ソリトゥス「…ひとりぼっちの、星。それが、ぼくの、本当の姿。」', '（一人にされた仲間には、すぐ「よびかける」…！）');
+    lines.push('くらい心が、全部はがれた…！', 'ソリトゥス「…ひとりぼっちの、星。それが、ぼくの、本当の姿。」', '（一人にされた仲間には、すぐ「呼びかける」…！）');
   } else {
     st.left = sc.crack.every;
     st.gauge = 0;
@@ -1103,12 +1103,12 @@ function solDamage(b, c, t, dmg, info, ev) {
     dmg = Math.max(0, t.hp - floor);
     if (st.stage === 1 && !st.waver) {
       st.waver = sc.waver + 1;
-      once(ev, 'c8sWaverMsg', [`${t.name}の「${HEART_NAME[HEARTS[st.heart]]}」が、ゆらいだ…！`, '（今だ！「よびかける」で、くらい心をはがそう！）']);
+      once(ev, 'c8sWaverMsg', [`${t.name}の「${HEART_NAME[HEARTS[st.heart]]}」が、ゆらいだ…！`, '（今だ！「呼びかける」で、くらい心をはがそう！）']);
       ev.c8sWaver = { id: t.id, heart: HEARTS[st.heart] };
       ev.upd.push(t);
     } else if (st.stage === 2 && !st.waver) {
       st.waver = sc.waver + 1;
-      once(ev, 'c8sWaverMsg', [`${t.name}の光が、ちかちかと、ゆらいだ…！`, '（今だ！ひとりぼっちの星に「よびかける」…！）']);
+      once(ev, 'c8sWaverMsg', [`${t.name}の光が、ちかちかと、ゆらいだ…！`, '（今だ！ひとりぼっちの星に「呼びかける」…！）']);
       ev.c8sWaver = { id: t.id, star: true };
       ev.upd.push(t);
     } else if (st.stage === 3) once(ev, 'c8sLastMsg', ['（最後は、みんなの「千年の約束」で…！）']);

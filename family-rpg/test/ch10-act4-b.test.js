@@ -282,7 +282,7 @@ test('ミラーレ: 2色の まく（2わり）・2色とも 鳴らすと われ
   assert.ok(!m.c10v.colors.includes(c1) && !m.c10v.colors.includes(c2), 'べつの 2色');
 });
 
-test('ミラーレ: 光を はかる（前触れ → 一番 HPが 多い 人へ・防御で へる）・うつし身（HP 半分・味方の 姿と 技 1つ・照らすで 消える）・星のうた（1色 へる）・勝つと ひび（倒れない）', () => withOld(OLD10, () => {
+test('ミラーレ: 光を はかる（前触れ → 一番 HPが 多い 人へ・防御で へる）・うつし身（HP 半分・味方の 姿と 技 1つ・照らすで 消える）・星の歌（1色 へる）・勝つと ひび（倒れない）', () => withOld(OLD10, () => {
   const b = battle({ id: C10D_BATTLE.mirror, seed: 5 });
   const m = mirrorOf10d(b);
   quiet(m);
@@ -388,7 +388,7 @@ test('スピカの ごほうび: 金の 音（c10_note_do）で「ほのかな�
   assert.equal(plain.c9sp.glows, 0);
   assert.equal(gold.c9sp.glows, 1, '初めの ほのかな光');
   assert.deepEqual(gold.c10rew, { heal: REWARD_HEAL, teruMax: REWARD_TERU, songMax: REWARD_SONG, teruFull: true, teruLit: REWARD_LIT, glowStart: true });
-  assert.equal(teruOf(gold).charge, REWARD_TERU, 'てらすは はじめから たまって いる まま');
+  assert.equal(teruOf(gold).charge, REWARD_TERU, '照らすは はじめから たまって いる まま');
   assert.equal(gold.c9sp.song.charge, plain.c9sp.song.charge + 1, '星の歌が 1つ たまる');
   // HPが へって いる 人が いれば 回復（赤の 音の 9%）
   const four = ch9Party('mirror', 118);

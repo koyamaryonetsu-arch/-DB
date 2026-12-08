@@ -175,7 +175,7 @@ test('星座のけもの: 3つの 星（頭・胸・しっぽ ＝ 3体）・1つ
   assert.deepEqual(NEIGHBORS, { [C11A_HEAD]: [C11A_CHEST], [C11A_CHEST]: [C11A_HEAD, C11A_TAIL], [C11A_TAIL]: [C11A_CHEST] });
   const b = battle({ id: C11A_BATTLE.beast });
   assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'しくみの ある ボス・人が 選ぶ 間は 待つ');
-  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星のうた）');
+  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星の歌）');
   big(b);
   const [head, chest, tail] = starsOf(b);
   for (const e of [head, chest, tail]) quiet(e);

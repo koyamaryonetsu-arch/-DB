@@ -156,7 +156,7 @@ test('バラバラン3号: 3つの 体（頭・腕・あし）・人が 選ぶ �
   for (const sp of C11C_PARTS) assert.equal(MONSTERS[sp].lv, 123);
   const b = battle({ id: C11C_BATTLE.mecha });
   assert.ok(b.tellAll && b.mechBoss && mechBoss(b), 'しくみの ある ボス・人が 選ぶ 間は 待つ');
-  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星のうた）');
+  assert.ok(b.c9sp?.teru && b.c9sp?.song, 'スピカ（照らす・星の歌）');
   assert.equal(partsOf(b).length, 3);
   assert.equal(c11cTell(b), 'mecha');
   big(b);
@@ -241,7 +241,7 @@ test('近衛の隊長エース: カードを 並べる（うら向き・兵隊�
   const b = battle();
   assert.ok(b.tellAll && b.mechBoss && mechBoss(b));
   assert.ok(b.allies.every((a) => a.abilities.includes(TANOMU)), 'だれでも たのめる');
-  assert.ok(b.allies.every((a) => a.abilities.includes(TERU)), 'てらす');
+  assert.ok(b.allies.every((a) => a.abilities.includes(TERU)), '照らす');
   big(b);
   for (const g of guardsOf(b)) quiet(g);
   const ace = aceOf(b);
@@ -283,7 +283,7 @@ test('初めの 1回めの 並びだけ おもて（アルゴルが のぞく。
   assert.ok(b.c11c.cards.every((k) => k.up), 'ぜんぶ おもて');
   assert.ok(c11cPub(ace).cards11c.every((k) => k.s), '画面にも マーク');
   const tx = allText(ev);
-  assert.ok(tx.includes('最初のカードは、のぞいてきた') && tx.includes('てらす'), tx);
+  assert.ok(tx.includes('最初のカードは、のぞいてきた') && tx.includes('照らす'), tx);
   // 知って いる 人: 見えて いる ほうき星を すぐ たのめる
   const hero = b.allies[0];
   hero.knows9 = 'know';

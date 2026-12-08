@@ -418,7 +418,7 @@ function duoTurn(b, c, ev, stuck) {
     if (st.fronts === 1) {
       st.robeReady = true;
       const left = st.max - st.forget;
-      ev.lines.push(`${MOON_SHORT}が、うすい衣を、ふわりと広げた…！`, `（次に、スピカに「忘れの衣」がかかる！思い出が、あと${left - 1}になる…。「よびかける」で、スピカの名前をよぼう！）`);
+      ev.lines.push(`${MOON_SHORT}が、うすい衣を、ふわりと広げた…！`, `（次に、スピカに「忘れの衣」がかかる！思い出が、あと${left - 1}になる…。「呼びかける」で、スピカの名前をよぼう！）`);
       ev.c11dRobeUp = { id: c.id, forget: st.forget };
       ev.warn = true;
     }
@@ -444,7 +444,7 @@ function swapFront(b, c, other, ev) {
   ev.lines.push(`${c.name}が、すっと、後ろへ下がった。${other.name}が、前に出てきた！`);
   if (c11dConf(C11D_MIRROR, b).mech) post(ev).push(st.front === 'mirror'
     ? `（${MIRROR_SHORT}が前！まくの色は${colorLabel(st.veil[0])}。同じ色の「音を鳴らす」で、まくがわれる！）`
-    : `（${MOON_SHORT}が前！忘れの衣が来る。スピカに「よびかける」で、思い出を取り戻そう！）`);
+    : `（${MOON_SHORT}が前！忘れの衣が来る。スピカに「呼びかける」で、思い出を取り戻そう！）`);
   ev.c11dSwap = { front: st.front, veil: st.veil.slice(), mech: !!c11dConf(C11D_MIRROR, b).mech };
   ev.warn = true;
   ev.upd.push(other);

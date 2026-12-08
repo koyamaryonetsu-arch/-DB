@@ -161,7 +161,7 @@ test('普通の 戦いの 長さ: 勇者 Lv102 ＋ ゲームと おなじ 作り
 });
 
 // ───────────── スピカの 星のうた ─────────────
-test('スピカの 星のうた: リーダーが c9_song1・5回の 番で たまる（照らすとは べつ）・悪い 状態を なおし 最大HPの 1わり 回復・オートは 使わない', () => {
+test('スピカの 星の歌: リーダーが c9_song1・5回の 番で たまる（照らすとは べつ）・悪い 状態を なおし 最大HPの 1わり 回復・オートは 使わない', () => {
   // c9_song1 が なければ 出ない（てらすは 出る）
   const no = battle({ enemies: ['c9d_moth'], flags: { c9_child: true, c9_act1: true } });
   assert.ok(no.c9sp?.teru && !songOf(no));
@@ -189,7 +189,7 @@ test('スピカの 星のうた: リーダーが c9_song1・5回の 番で た�
   for (const k of BAD_STATUS) { assert.ok(!a1.status[k], k); assert.ok(!a2.status[k], k); }
   assert.equal(a1.hp - hp1, Math.round(a1.maxHp * SONG_HEAL));
   assert.equal(s.charge, 0);
-  assert.equal(t.charge, 0, 'てらすの たまりは かわらない');
+  assert.equal(t.charge, 0, '照らすの たまりは かわらない');
   // たまって いない ときは 何も 起きない
   const e2 = act(b, a0, { type: 'ability', id: SONG });
   assert.ok(!e2.c9dSong && e2.lines.some((l) => l.includes('まだ')));
@@ -373,7 +373,7 @@ test('ムウ: 一緒に ドーン（2体 そろって いる 時・前触れ →
   assert.equal(b.c9mu.tele, null);
 }));
 
-test('ムウ: 自動の 仲間 … 酒場の 人は 3回に 1回 HPの 多い 方を ねらう・家族の オートと 魔物の 仲間は しない・知って いる 人は ねらわれたら 防御・おかしの 仲間に 星のうた・HPの 多い 方を けずる', () => {
+test('ムウ: 自動の 仲間 … 酒場の 人は 3回に 1回 HPの 多い 方を ねらう・家族の オートと 魔物の 仲間は しない・知って いる 人は ねらわれたら 防御・おかしの 仲間に 星の歌・HPの 多い 方を けずる', () => {
   const b = splitBattle({ kinds: ['player', 'support', 'support', 'monster'] });
   const m = muOf(b);
   const mm = mumuOf(b);
@@ -522,10 +522,10 @@ test('絵: 新しい 絵は 3つ（こだまの双子・つりばしヤギ・か
 });
 
 // ───────────── がめん ─────────────
-test('がめん: スピカの 窓の 星のうた・コマンド「スピカ：星の歌」（一番 上）・2体の HPの 窓・ばたんきゅうは 消えない・しるし・バナー・えんしゅつ', () => {
+test('がめん: スピカの 窓の 星の歌・コマンド「スピカ：星の歌」（一番 上）・2体の HPの 窓・ばたんきゅうは 消えない・しるし・バナー・えんしゅつ', () => {
   for (const id of C9D_OWN_TELE) assert.ok(CH6_OWN_TELE.has(id), id);
-  assert.equal(songText({ charge: 2, max: 5 }), 'うた ♪♪・・・');
-  assert.equal(songText({ charge: 5, max: 5 }), 'うた OK');
+  assert.equal(songText({ charge: 2, max: 5 }), '歌 ♪♪・・・');
+  assert.equal(songText({ charge: 5, max: 5 }), '歌 OK');
   // 2体の HPの まど（分かれる 前は 出さない）
   const mu = { species: C9D_MU, alive: true, hp: 6000, maxHp: 12000, muStage: 1 };
   const mumu = { species: C9D_MUMU, alive: true, hp: 11000, maxHp: 12000, muStage: 1, muAngry: 1 };

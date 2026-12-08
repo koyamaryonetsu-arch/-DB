@@ -143,7 +143,7 @@ test('ランプの番人（中ボス）: しくみを 外した … 明るい・
   }
 });
 
-test('月の迎え オボロ（幕の ボス）: しくみは「よびかける」 1つ … 忘れが 全部でも 負けない・忘れの 光で 技を 忘れない・天人で かたく ならない・天人は もどらない', () => {
+test('月の迎え オボロ（幕の ボス）: しくみは「呼びかける」 1つ … 忘れが 全部でも 負けない・忘れの 光で 技を 忘れない・天人で かたく ならない・天人は もどらない', () => {
   const cf = c11bConf(C11B_OBORO);
   assert.equal(cf.lose, false);
   assert.equal(cf.flash.forget, false);
@@ -151,7 +151,7 @@ test('月の迎え オボロ（幕の ボス）: しくみは「よびかける�
   assert.equal(cf.back, 0);
   assert.ok(cf.forgetK < 1 && cf.forgetK >= 0.6, '呼びかけると 有利（忘れの 間は 少し 通りにくい）');
   const b = battle('oboro', C11B_BATTLE.oboro, 122);
-  assert.ok(hasCmd(b, YOBIKAKE), 'よびかける');
+  assert.ok(hasCmd(b, YOBIKAKE), '呼びかける');
   big(b);
   const o = oboroOf(b);
   quiet(o);
@@ -225,7 +225,7 @@ test('近衛の隊長エース（幕の ボス）: しくみは「先に 見え�
 });
 
 // ───────────── 第4幕 ─────────────
-test('鏡と月の使い（中ボス）: しくみを 外した … 色の まく・忘れの 衣が ない・「音を鳴らす」「よびかける」を 出さない・後ろの 方も 普通に 通る', () => {
+test('鏡と月の使い（中ボス）: しくみを 外した … 色の まく・忘れの 衣が ない・「音を鳴らす」「呼びかける」を 出さない・後ろの 方も 普通に 通る', () => {
   const cf = c11dConf(C11D_MIRROR);
   assert.equal(cf.mech, false);
   assert.equal(cf.backK, 1);

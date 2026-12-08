@@ -119,7 +119,7 @@ function setupRiddle(b, m, lines) {
   lines.push(
     `${m.name}「…ここを通りたくば、わがなぞに答えよ。」`,
     `${m.name}「答えられぬ者は、通さぬ。」`,
-    rc.guard < 1 ? '（なぞが出たら「こたえる」で答えよう！正解すると、守りが消える…！）' : '（なぞが出たら「こたえる」で答えてみよう！正解すると、ナゾカケが考え込む…！）',
+    rc.guard < 1 ? '（なぞが出たら「答える」で答えよう！正解すると、守りが消える…！）' : '（なぞが出たら「答える」で答えてみよう！正解すると、ナゾカケが考え込む…！）',
   );
 }
 
@@ -166,7 +166,7 @@ function riddleTurn(b, c, ev, stuck) {
       return;
     }
     ev.c9zLeft = { id: c.id, left: rc.limit - z.age };
-    ev.lines.push(`（なぞの時間切れまで、あと${rc.limit - z.age}回…！「こたえる」で答えよう！）`);
+    ev.lines.push(`（なぞの時間切れまで、あと${rc.limit - z.age}回…！「答える」で答えよう！）`);
     return;
   }
   z.left--;
@@ -199,7 +199,7 @@ function askRiddle(b, c, ev) {
   z.left = rc.every;
   // なぞが 出て いる 間は ゆっくり（小さい 子が 読んで 答える 間）
   c.tmul = rc.slow;
-  ev.lines.push(`${c.name}「${z.riddle.text}」`, `（「こたえる」で、答えを選ぼう！）`);
+  ev.lines.push(`${c.name}「${z.riddle.text}」`, `（「答える」で、答えを選ぼう！）`);
   if (z.riddle.hard && !z.hardSaid) {
     z.hardSaid = true;
     ev.lines.push(`${c.name}「…ここからは、難しいぞ。」`);
@@ -471,7 +471,7 @@ export function c9cDamage(b, c, t, dmg, info, ev) {
     dmg = Math.max(1, Math.round(dmg * rc.guard));
     if (ev && rc.guard < 1 && !ev.c9zGuard) {
       ev.c9zGuard = true;
-      post(ev).push('（なぞの守りで、ダメージがへってしまう…！「こたえる」で守りを消そう！）');
+      post(ev).push('（なぞの守りで、ダメージがへってしまう…！「答える」で守りを消そう！）');
     }
   } else if (t.c9s?.dizzy > 0) {
     dmg = Math.round(dmg * sandConf(t, b).dizzyMult);

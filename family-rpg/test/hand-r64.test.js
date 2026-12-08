@@ -29,14 +29,14 @@ test('第64回: よこ持ちは 今のまま（どの 並びでも 左の 6わ�
   }
 });
 
-test('第64回: css は たて持ちの 時だけ・設定に「ボタンのならび」', () => {
+test('第64回: css は たて持ちの 時だけ・設定に「ボタンの並び」', () => {
   const css = readFileSync(new URL('../public/css/style.css', import.meta.url), 'utf8');
   const i = css.indexOf('body[data-hand="left"] #stick');
   assert.ok(i > 0);
   assert.ok(css.lastIndexOf('@media (orientation: portrait) {', i) > css.lastIndexOf('}\n}', i) - 2000);
   for (const h of ['left', 'oneR', 'oneL']) assert.ok(css.includes(`body[data-hand="${h}"] #btn-a`), h);
   const menu = readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
-  assert.match(menu, /ボタンのならび（たて持ち）/);
+  assert.match(menu, /ボタンの並び（たて持ち）/);
   const input = readFileSync(new URL('../public/js/client/input.js', import.meta.url), 'utf8');
   assert.match(input, /stickZone\(t\.clientX, t\.clientY, innerWidth, innerHeight, document\.body\.dataset\.hand\)/);
 });

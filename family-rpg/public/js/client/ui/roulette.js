@@ -64,7 +64,7 @@ export function rouletteUI(game, data) {
     const totalEl = el('div', { class: 'rl-total' });
     const chipBtns = chips.map((c) => el('button', { class: 'btn cs-bet rl-chip', text: `${c}枚`, onclick: () => setChip(c) }));
     const spinBtn = el('button', { class: 'btn primary cs-big rl-spin', text: '回す', onclick: () => spin() });
-    const undoBtn = el('button', { class: 'btn rl-small', text: 'ひとつもどす', onclick: () => undoBet() });
+    const undoBtn = el('button', { class: 'btn rl-small', text: '一つもどす', onclick: () => undoBet() });
     const clearBtn = el('button', { class: 'btn rl-small', text: '全部もどす', onclick: () => clearBets() });
     const againBtn = el('button', { class: 'btn rl-small', text: 'まえと同じ', onclick: () => sameAgain() });
     const help = el('div', { class: 'detail rl-help', text: `数字は36倍・数と数の間は18倍・4つの数の角は9倍・赤／黒・きすう／ぐうすう・1〜18／19〜36は2倍・12ずつは3倍。\n0が出ると、0の数字いがいは、外れ。1回に${fmt(maxTotal)}枚までかけられる。` + (game.input.touch ? '' : '\n十字キー: 選ぶ／Z: チップをおく・決定／X: 閉じる') });

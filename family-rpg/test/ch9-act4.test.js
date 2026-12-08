@@ -174,7 +174,7 @@ test('通し（本当の 戦い）: 黄の 台 → ひびきの とびら → �
   await go(bot, 26, 27, opts);
   assert.ok(spicaAway9d(world, bot.s));
   const f2 = await fieldFight(bot, opts);
-  assert.ok(!f2.sp, 'スピカと 離れた 戦いには スピカ（ほのかな光・照らす・星のうた）が 出ない');
+  assert.ok(!f2.sp, 'スピカと 離れた 戦いには スピカ（ほのかな光・照らす・星の歌）が 出ない');
   assert.ok(spicaLeft9d(world, bot.s), '戦いの あとも スピカは 石で 歌って いる');
   await useStone(bot, 'g1b', '星の音さを鳴らす', opts);
   assert.ok(c.flags.c9_echo2);
