@@ -181,8 +181,7 @@ test('どの 窓が「一覧（2回）」か「選ぶ（1回）」か（窓の �
   const m = src('js/client/ui/menu.js');
   // メニューの 中の 画面（道具・装備・呪文・特技・職業・仲間・作戦・図鑑・設定・お知らせ・けいじ板 など）は 一覧
   assert.match(m, /mkSub\(opts\) \{[\s\S]*?new ListMenu\(this\.game\.input, \{ sound: this\.sfx, onCancel: \(\) => this\.back\(\), start, list: true, \.\.\.opts \}\)/);
-  // 第118回 M1: 冒険の 中の「クエスト」・「困っている人」（だれも いない 時）も「もどる」だけ（5つ）
-  assert.equal((m.match(/\{ label: 'もどる', value: 'back' \}\], list: false,/g) || []).length, 5, '「もどる」だけの 画面は 1回');
+  assert.equal((m.match(/\{ label: 'もどる', value: 'back' \}\], list: false,/g) || []).length, 3, '「もどる」だけの 画面は 1回');
   // pick は 1回（どうする？・はい／いいえ）。行き先・装備を えらぶ・見た目は 一覧
   assert.match(m, /pick\(title, items, \{ wide = false, big = false, tapConfirm = false, list = false,/);
   assert.equal((m.match(/warpChoices\(\), \{ label: 'やめる', value: null \}\], \{ list: true \}\)/g) || []).length, 2, 'どこへ飛ぶ？（町の 一覧）');

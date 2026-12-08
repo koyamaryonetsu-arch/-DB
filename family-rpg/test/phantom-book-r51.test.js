@@ -90,9 +90,8 @@ test('幻の書: 幻の職業の 数だけ 行（第86回 B班で 14）。初め
 
 test('幻の書: メニューに 1行・スマホの せまい 画面の CSS・漢字の 決まり', async () => {
   const menuSrc = fs.readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
-  // 第118回 M1: 入口は メニューの「冒険」の 中（MENU_GROUPS・groupSelect）
-  assert.match(menuSrc, /\{ label: '幻の書', value: 'phantom', note: /);
-  assert.match(menuSrc, /case 'phantom': return push\(\(\) => phantomBookView\(this, true\)\);/);
+  assert.match(menuSrc, /\{ label: '幻の書', value: 'phantom' \}/);
+  assert.match(menuSrc, /case 'phantom': return this\.openView\(\(\) => phantomBookView\(this, true\)\);/);
   const src = fs.readFileSync(new URL('../public/js/client/ui/phantom-book.js', import.meta.url), 'utf8');
   assert.match(src, /@media \(max-width: 420px\)/);
   assert.match(src, /\.pb-bar \{[^}]*min-width: 0/);
