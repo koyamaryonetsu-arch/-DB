@@ -4,9 +4,9 @@
 //   ・物語（今の 部・章・幕と つぎの 目標）／おすすめ（3つまで）／のこって いる こと（しくみごとの 数と 棒）
 //   ・えらぶと くわしい 一覧（のこって いる 物の 名前と 場所）。もどるで もとの 場所に もどる
 //   ・キーボード・ゲームパッド（上下左右・決定・もどる）・タップの どれでも（dom.js の ListMenu）
-import { el, ListMenu, esc } from './dom.js?v=b4a0d7e779b4';
-import './r78-shiori-css.js?v=b4a0d7e779b4';
-import { shioriOf, trackCount, trackRate } from '../../shared/world/shiori.js?v=b4a0d7e779b4';
+import { el, ListMenu, esc } from './dom.js?v=b6dbc6652e7c';
+import './r78-shiori-css.js?v=b6dbc6652e7c';
+import { shioriOf, trackCount, trackRate } from '../../shared/world/shiori.js?v=b6dbc6652e7c';
 
 const NL = (s) => esc(s).replace(/\n/g, '<br>');
 const whereHtml = (w) => (w ? `<div class="sh-where">${esc(w)}</div>` : '');
@@ -97,7 +97,7 @@ export function openShiori(menu) {
         items.push({ header: true, label: 'おすすめ' });
         for (const r of data.recs) items.push({ html: recHtml(r), value: { go: r.go }, cls: `sh-rec ${r.kind}` });
       }
-      items.push({ header: true, label: 'のこっていること' });
+      items.push({ header: true, label: '残っていること' });
       for (const t of data.tracks) items.push({ html: trackHtml(t), value: { go: t.id }, cls: `sh-track ${isFull(t) ? 'full' : ''}` });
       list = new ListMenu(g.input, {
         items,

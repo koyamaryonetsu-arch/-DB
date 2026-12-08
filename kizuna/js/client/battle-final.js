@@ -6,8 +6,8 @@
 // ・段階が かわる ときは、がめんいっぱいの 大きな 文字（finalPhaseFx）。第2段階から 背景が ひとりぼっちの闇に かわる
 // ・前ぶれ: ノクト（本気）は 合体技の かまえ（赤むらさきの わ）・きずなくだき（むらさきの わ）、ソリトゥスは きずなを食べる（むねの 口が 光る）・
 //   終わらない夜（黒い わ）。第3段階の ソリトゥスの まわりには、もどってきた 星が またたく
-import { el } from './ui/dom.js?v=b4a0d7e779b4';
-import { battleBackground } from './render/battlefx.js?v=b4a0d7e779b4';
+import { el } from './ui/dom.js?v=b6dbc6652e7c';
+import { battleBackground } from './render/battlefx.js?v=b6dbc6652e7c';
 
 const N2 = 'nocto_2';
 const SL = 'solitus';
@@ -85,7 +85,7 @@ export function finalCmdItems(scene, a) {
   let info = '';
   if (aloneOthers(scene, a).length) {
     ensureCss();
-    items.push({ html: '<span class="call-cmd">よびかける</span>', value: 'call', cls: 'k-call' });
+    items.push({ html: '<span class="call-cmd">呼びかける</span>', value: 'call', cls: 'k-call' });
     info = CALL_INFO;
   }
   if (bondReady(scene) && !a?.trap) {
@@ -111,7 +111,7 @@ export function finalCmdPick(scene, a, value) {
     scene.send({ type: 'call', target: list[0].id });
     return true;
   }
-  scene.showMenu(list.map((x) => ({ label: `${x.name}（ひとりぼっち）`, value: x.id })), (it) => scene.send({ type: 'call', target: it.value }), () => scene.openCommand(), 'だれによびかける？');
+  scene.showMenu(list.map((x) => ({ label: `${x.name}（ひとりぼっち）`, value: x.id })), (it) => scene.send({ type: 'call', target: it.value }), () => scene.openCommand(), 'だれに呼びかける？');
   scene.targeting = { side: 'ally', done: (id) => scene.send({ type: 'call', target: id }), dead: false };
   return true;
 }
@@ -248,7 +248,7 @@ export function finalPresent(scene, ev, fx, anim, actor) {
   }
   if (ev.slAlone) {
     g.audio.sfx('warn');
-    scene.banner(`！${nameOf(ev.slAlone.who)}が一人にされた！「よびかける」でよびもどそう`, 'danger');
+    scene.banner(`！${nameOf(ev.slAlone.who)}が一人にされた！「呼びかける」でよびもどそう`, 'danger');
   }
   if (ev.slCall) {
     g.audio.sfx('heal');

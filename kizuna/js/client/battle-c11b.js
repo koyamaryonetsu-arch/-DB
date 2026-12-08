@@ -6,11 +6,11 @@
 // ・え: 番人の ランプが 暗い（コマ 2・3）・オボロが 引いていく（コマ 2・3）・番人の 上に 明るい／暗い の しるし
 // ・コマンド: いちばん 上に「よびかける」（思い出 あと ○）→ だれに よびかける？（スピカ・味方）。ゲストの スピカも えらべる
 // ・音: よびかけた 時の 短い 音 c11b_call（F班の 曲の はじめの 3つの 音を 効果音の 道で。audio に cue が あれば その 曲）
-import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN, OBORO_SHORT, KEEPER_SHORT } from '../shared/data/monsters-c11b.js?v=b4a0d7e779b4';
-import { YOBIKAKE } from '../shared/data/abilities-c11b.js?v=b4a0d7e779b4';
-import { C11B_TRACKS_B as C11B_TRACKS, C11B_CMD_B } from '../shared/maps/c11b-flags.js?v=b4a0d7e779b4';
-import { monsterCanvas } from './render/monsters.js?v=b4a0d7e779b4';
-import { playC11bCall } from './render/battlefx-c11b.js?v=b4a0d7e779b4';
+import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN, OBORO_SHORT, KEEPER_SHORT } from '../shared/data/monsters-c11b.js?v=b6dbc6652e7c';
+import { YOBIKAKE } from '../shared/data/abilities-c11b.js?v=b6dbc6652e7c';
+import { C11B_TRACKS_B as C11B_TRACKS, C11B_CMD_B } from '../shared/maps/c11b-flags.js?v=b6dbc6652e7c';
+import { monsterCanvas } from './render/monsters.js?v=b6dbc6652e7c';
+import { playC11bCall } from './render/battlefx-c11b.js?v=b6dbc6652e7c';
 
 export const C11B_CMD = C11B_CMD_B;
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
@@ -93,20 +93,20 @@ export function c11bHtml(foes = [], allies = [], me = null) {
     }
     let tx;
     if (ob.robe11b) {
-      tx = left <= 2 ? '忘れの衣が来る！今すぐ「よびかける」で、スピカの名前をよぼう！' : '忘れの衣が来る！「よびかける」で、スピカの名前をよぼう';
+      tx = left <= 2 ? '忘れの衣が来る！今すぐ「呼びかける」で、スピカの名前をよぼう！' : '忘れの衣が来る！「呼びかける」で、スピカの名前をよぼう';
       cls += ' warn';
     } else if (ob.flash11b) {
       tx = '忘れの光が来る！「防御」で防ごう';
       cls += ' warn';
     } else if (mine?.forgot11b) {
-      tx = `${KIND[mine.forgot11b]}を忘れている…。仲間に「よびかける」でよんでもらおう`;
+      tx = `${KIND[mine.forgot11b]}を忘れている…。仲間に「呼びかける」でよんでもらおう`;
       cls += ' warn';
     } else if (left <= 1) {
-      tx = '思い出が、あと1！だれかが「よびかける」で、スピカの名前をよぼう！';
+      tx = '思い出が、あと1！だれかが「呼びかける」で、スピカの名前をよぼう！';
       cls += ' warn';
     } else if (left < max) {
       // 第102回 見直し（2回め）: わすれが 1 いじょうの 間は オボロも かたい
-      tx = '忘れの衣が、オボロも包んでいる。「よびかける」で、スピカの名前をよぼう';
+      tx = '忘れの衣が、オボロも包んでいる。「呼びかける」で、スピカの名前をよぼう';
       cls += ' warn';
     } else if (ob.tennin11b) tx = '天人は、1体ずつねらってたおそう。倒すと、オボロに攻撃が通る';
     else tx = '今だ！オボロに攻撃！';
@@ -244,7 +244,7 @@ export function c11bPresent(scene, ev) {
     ev.c11bCall?.ok && ev.c11bCall.to === 'spica' && [(t) => good(t, 'sparkle'), `スピカの思い出が、もどった！（あと${ev.c11bCall.left}）`],
     ev.c11bCall?.ok && ev.c11bCall.cured && [(t) => good(t, 'sparkle'), '忘れていた技を、思い出した！'],
     ev.c11bRobe && [warn, `忘れの衣が、スピカにかかった…（思い出、あと${ev.c11bRobe.left}）`],
-    ev.c11bRobeUp && [warn, ev.c11bRobeUp.again ? '！もう一度、忘れの衣が来る！すぐに「よびかける」！' : '！忘れの衣が来る！「よびかける」でスピカの名前をよぼう！'],
+    ev.c11bRobeUp && [warn, ev.c11bRobeUp.again ? '！もう一度、忘れの衣が来る！すぐに「呼びかける」！' : '！忘れの衣が来る！「呼びかける」でスピカの名前をよぼう！'],
     ev.c11bFlash && [warn, ev.c11bFlash.hit.includes(me) ? '忘れの光！技を忘れてしまった…' : '忘れの光！'],
     ev.c11bFlashUp && [warn, '！忘れの光が来る！「防御」で防ごう！'],
     ev.c11bSong?.cured?.length && [(t) => good(t, 'sparkle'), 'スピカの歌で、みんな思い出した！'],
@@ -289,15 +289,15 @@ export function c11bCmdItems(scene, a) {
   if (!a || !(a.abilities || []).includes(YOBIKAKE)) return { items, info };
   const ob = oboroPub(scene);
   const left = ob ? Math.max(0, (ob.forgetMax11b || 3) - (ob.forget11b || 0)) : null;
-  items.push({ html: `<span class="dual-cmd">よびかける</span>${left !== null ? `<span class="tag">思い出・あと${left}</span>` : ''}`, value: C11B_CMD, cls: 'k-dual' });
+  items.push({ html: `<span class="dual-cmd">呼びかける</span>${left !== null ? `<span class="tag">思い出・あと${left}</span>` : ''}`, value: C11B_CMD, cls: 'k-dual' });
   const me = (scene.allies?.() || []).find((x) => x.id === a.id) || a;
   // コマンドの まどを 出した 時の ようす（refreshCmd が 見る）
   scene.c11bShown = { id: a.id, left, forgot: me.forgot11b || null };
   const lost = (scene.allies?.() || []).filter((x) => x.alive && x.id !== a.id && x.forgot11b);
-  if (me.forgot11b) info = `${KIND[me.forgot11b]}を忘れている…（あと${me.forgotLeft11b ?? '?'}回）。ほかの人に「よびかける」でよんでもらうと、すぐ思い出す。`;
-  else if (left !== null && left <= 1) info = `スピカの思い出が、あと${left}！「よびかける」で、スピカの名前をよぼう！`;
-  else if (ob?.robe11b) info = '忘れの衣が来る！「よびかける」で、スピカの名前をよぼう。';
-  else if (lost.length) info = `${lost.map((x) => x.name).join('・')}が技を忘れている。「よびかける」でよぶと、すぐ思い出す。`;
+  if (me.forgot11b) info = `${KIND[me.forgot11b]}を忘れている…（あと${me.forgotLeft11b ?? '?'}回）。ほかの人に「呼びかける」でよんでもらうと、すぐ思い出す。`;
+  else if (left !== null && left <= 1) info = `スピカの思い出が、あと${left}！「呼びかける」で、スピカの名前をよぼう！`;
+  else if (ob?.robe11b) info = '忘れの衣が来る！「呼びかける」で、スピカの名前をよぼう。';
+  else if (lost.length) info = `${lost.map((x) => x.name).join('・')}が技を忘れている。「呼びかける」でよぶと、すぐ思い出す。`;
   else if (ob?.flash11b) info = '忘れの光が来る！「防御」で防ごう。';
   return { items, info };
 }
@@ -328,7 +328,7 @@ export function c11bCmdPick(scene, a, value) {
     if (!x.alive || x.id === a.id) continue;
     list.push({ label: `${x.name}${x.forgot11b ? `（${KIND[x.forgot11b]}を忘れている）` : ''}`, value: x.id });
   }
-  scene.showMenu(list, (it) => send(it.value), () => scene.openCommand(), 'だれによびかける？');
+  scene.showMenu(list, (it) => send(it.value), () => scene.openCommand(), 'だれに呼びかける？');
   scene.targeting = { side: 'ally', done: (id) => (id === a.id ? null : send(id)), dead: false };
   return true;
 }

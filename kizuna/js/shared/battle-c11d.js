@@ -34,20 +34,20 @@
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数の 数え方は 第2章 第1幕と おなじ（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。bare … 味方が みんな 家族の キャラで 2人・3人
 // ※ 戦いの 文に カイ・ソリトゥスの 名前・第1部と 第2部の ひみつ・八つめの 光が だれの 物かの 説明を 書かない（20-1。テストで 見る）。女王を 悪者の ことばに しない
-import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
-import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
-import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from './data/monsters-c11d.js?v=b4a0d7e779b4';
-import { HOLD, EIGHT, ROBE, BACK_HIT, STRIKE, MEASURE, SHINE, NAMES, SCENE, EIGHT_AFTER, EIGHT_SONG_NAME } from './data/abilities-c11d.js?v=b4a0d7e779b4';
-import { C11D_B as C11D } from './maps/c11d-flags.js?v=b4a0d7e779b4';
+import { MONSTERS } from './data/monsters.js?v=b6dbc6652e7c';
+import { ABILITIES } from './data/abilities.js?v=b6dbc6652e7c';
+import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from './data/monsters-c11d.js?v=b6dbc6652e7c';
+import { HOLD, EIGHT, ROBE, BACK_HIT, STRIKE, MEASURE, SHINE, NAMES, SCENE, EIGHT_AFTER, EIGHT_SONG_NAME } from './data/abilities-c11d.js?v=b6dbc6652e7c';
+import { C11D_B as C11D } from './maps/c11d-flags.js?v=b6dbc6652e7c';
 // 八つめの 音の 場面の 文と 絵（A班の 台本）
-import { C11D_EIGHT_SCENE } from './data/story-c11d.js?v=b4a0d7e779b4';
-import { NARASU } from './data/abilities-c10d.js?v=b4a0d7e779b4';
-import { YOBIKAKE } from './data/abilities-c11b.js?v=b4a0d7e779b4';
-import { TERU as TERU_ID } from './data/abilities-c9b.js?v=b4a0d7e779b4';
-import { COLOR_N, colorName, colorLabel, noteName } from './battle-c10d.js?v=b4a0d7e779b4';
-import { TRAP_KINDS } from './battle-earth.js?v=b4a0d7e779b4';
-import { canUse } from './ai.js?v=b4a0d7e779b4';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=b4a0d7e779b4';
+import { C11D_EIGHT_SCENE } from './data/story-c11d.js?v=b6dbc6652e7c';
+import { NARASU } from './data/abilities-c10d.js?v=b6dbc6652e7c';
+import { YOBIKAKE } from './data/abilities-c11b.js?v=b6dbc6652e7c';
+import { TERU as TERU_ID } from './data/abilities-c9b.js?v=b6dbc6652e7c';
+import { COLOR_N, colorName, colorLabel, noteName } from './battle-c10d.js?v=b6dbc6652e7c';
+import { TRAP_KINDS } from './battle-earth.js?v=b6dbc6652e7c';
+import { canUse } from './ai.js?v=b6dbc6652e7c';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=b6dbc6652e7c';
 
 export { HOLD, EIGHT, ROBE, STRIKE, MEASURE, SHINE, NAMES, SCENE, NARASU, YOBIKAKE };
 // 場面の 文（{ lines: ['名前「文」' か 地の 文], arts: [絵の 名前 か null], ms: 1行の 長さ }。だれの 画面でも 同じ じゅん）
@@ -418,7 +418,7 @@ function duoTurn(b, c, ev, stuck) {
     if (st.fronts === 1) {
       st.robeReady = true;
       const left = st.max - st.forget;
-      ev.lines.push(`${MOON_SHORT}が、うすい衣を、ふわりと広げた…！`, `（次に、スピカに「忘れの衣」がかかる！思い出が、あと${left - 1}になる…。「よびかける」で、スピカの名前をよぼう！）`);
+      ev.lines.push(`${MOON_SHORT}が、うすい衣を、ふわりと広げた…！`, `（次に、スピカに「忘れの衣」がかかる！思い出が、あと${left - 1}になる…。「呼びかける」で、スピカの名前をよぼう！）`);
       ev.c11dRobeUp = { id: c.id, forget: st.forget };
       ev.warn = true;
     }
@@ -444,7 +444,7 @@ function swapFront(b, c, other, ev) {
   ev.lines.push(`${c.name}が、すっと、後ろへ下がった。${other.name}が、前に出てきた！`);
   if (c11dConf(C11D_MIRROR, b).mech) post(ev).push(st.front === 'mirror'
     ? `（${MIRROR_SHORT}が前！まくの色は${colorLabel(st.veil[0])}。同じ色の「音を鳴らす」で、まくがわれる！）`
-    : `（${MOON_SHORT}が前！忘れの衣が来る。スピカに「よびかける」で、思い出を取り戻そう！）`);
+    : `（${MOON_SHORT}が前！忘れの衣が来る。スピカに「呼びかける」で、思い出を取り戻そう！）`);
   ev.c11dSwap = { front: st.front, veil: st.veil.slice(), mech: !!c11dConf(C11D_MIRROR, b).mech };
   ev.warn = true;
   ev.upd.push(other);

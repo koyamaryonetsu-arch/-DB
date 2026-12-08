@@ -4,9 +4,9 @@
 // ・中 … 砂の 戦いの 場（さく で かこむ）と 観客せき。受付は 3つ（ランク戦・家族対戦・チームの 登録）
 //   受付の 画面は client/ui/monarena.js（サーバーの 窓口 svc kind:'monarena' は B班）
 // ・attachMonArena(maps) で 今の マップに たす（ほかの マップの ファイルは かえない）
-import { T, parseRows } from '../tiles.js?v=b4a0d7e779b4';
-import { npc } from './npc.js?v=b4a0d7e779b4';
-import { PLACES } from './overworld.js?v=b4a0d7e779b4';
+import { T, parseRows } from '../tiles.js?v=b6dbc6652e7c';
+import { npc } from './npc.js?v=b6dbc6652e7c';
+import { PLACES } from './overworld.js?v=b6dbc6652e7c';
 
 export const MONARENA_MAP = 'monarena';
 export const MONARENA_NAME = 'モンスター闘技場';

@@ -70,7 +70,7 @@ export const R86B_ABILITIES = {
   kon_tonaeru: {
     name: '混沌の唱え', kana: 'こんとんのとなえ', kind: 'skill', spellLike: true, job: 'chaos_gunshi', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'r85aChant' },
-    desc: 'じっくり呪文を唱える。自分は「となえている」になり、一番強い呪文がうてる。普通の呪文をうつと、その呪文が強くなる。半分の確率で早口になり、すぐに動ける。3回動くと消える。', cast: '{a}は、白と黒の光の中で、呪文を唱え始めた…', anim: 'r86b_chant',
+    desc: 'じっくり呪文を唱える。自分は「唱えている」になり、一番強い呪文がうてる。普通の呪文をうつと、その呪文が強くなる。半分の確率で早口になり、すぐに動ける。3回動くと消える。', cast: '{a}は、白と黒の光の中で、呪文を唱え始めた…', anim: 'r86b_chant',
   },
   kon_dashin: {
     name: '打神べん・爆風', kana: 'だしんべんばくふう', kind: 'spell', job: 'chaos_gunshi', mp: 18, target: 'enemies',
@@ -80,7 +80,7 @@ export const R86B_ABILITIES = {
   kon_ragna: {
     name: '混沌のやいば', kana: 'こんとんのやいば', kind: 'spell', job: 'chaos_gunshi', mp: 34, target: 'enemy',
     effect: { type: 'magic', element: 'dark', base: [440, 500], thr: 92, r85aBig: true, r85aPierce: true },
-    desc: '先に「となえる」と使える、白と黒の光のやいば。敵1体に、闇の特大のダメージ。敵の守りをむしする。うつと、唱えた力は消える。', cast: '{a}「白と黒の間に生まれしやいばよ…！」', anim: 'r86b_blade',
+    desc: '先に「唱える」と使える、白と黒の光のやいば。敵1体に、闇の特大のダメージ。敵の守りをむしする。うつと、唱えた力は消える。', cast: '{a}「白と黒の間に生まれしやいばよ…！」', anim: 'r86b_blade',
   },
   kon_teishoku: {
     name: '軍師のまんぷく定食', kana: 'ぐんしのまんぷくていしょく', kind: 'skill', job: 'chaos_gunshi', mp: 0, target: 'self', role: 'heal', noAuto: true,
@@ -90,16 +90,16 @@ export const R86B_ABILITIES = {
   kon_dragslave: {
     name: 'ドラグ・スレイブ・大風', kana: 'どらぐすれいぶたいふう', kind: 'spell', job: 'chaos_gunshi', mp: 38, target: 'enemies',
     effect: { type: 'magic', element: 'blast', base: [290, 322], thr: 88, r85aBig: true },
-    desc: '先に「となえる」と使える、大風を巻き込んだ大爆発。敵全体に特大のダメージ。うつと、唱えた力は消える。', cast: '{a}「たそがれよりも暗きもの、大風と共に…ドラグ・スレイブ！」', anim: 'r86b_dragslave',
+    desc: '先に「唱える」と使える、大風を巻き込んだ大爆発。敵全体に特大のダメージ。うつと、唱えた力は消える。', cast: '{a}「たそがれよりも暗きもの、大風と共に…ドラグ・スレイブ！」', anim: 'r86b_dragslave',
   },
   kon_minna: {
-    name: 'みんなでとなえる', kana: 'みんなでとなえる', kind: 'skill', spellLike: true, job: 'chaos_gunshi', mp: 26, target: 'allies', role: 'sup',
+    name: 'みんなで唱える', kana: 'みんなでとなえる', kind: 'skill', spellLike: true, job: 'chaos_gunshi', mp: 26, target: 'allies', role: 'sup',
     effect: { type: 'r86bChantAll' },
-    desc: '軍師の号令で、仲間全員が一緒に呪文を唱える。仲間全員が「となえている」になる。一番強い呪文がうてたり、普通の呪文が強くなったりする。大魔法の時間なら、受けるダメージも下がる。', cast: '{a}「みんな、声を合わせて！」', anim: 'r86b_minna',
+    desc: '軍師の号令で、仲間全員が一緒に呪文を唱える。仲間全員が「唱えている」になる。一番強い呪文がうてたり、普通の呪文が強くなったりする。大魔法の時間なら、受けるダメージも下がる。', cast: '{a}「みんな、声を合わせて！」', anim: 'r86b_minna',
   },
   chaos_gunshi_sig: {
     name: '太極・ギガ・スレイブ', kana: 'たいきょくぎがすれいぶ', kind: 'spell', job: 'chaos_gunshi', mp: 46, target: 'enemies',
     effect: { type: 'magic', base: [1, 1], thr: 95, r85aBig: true, r85aGiga: true, r86bTaiGiga: true },
-    desc: '先に「となえる」と使える、最後の呪文。白と黒の光で敵全体の強くなった力を消してから、残りのMPを全部使って、敵全体に特大のダメージ。MPが多いほど強い。うつと、MPは0になる。', cast: '{a}「白と黒を一つに…太極・ギガ・スレイブ！」', anim: 'chaos_gunshi_sig',
+    desc: '先に「唱える」と使える、最後の呪文。白と黒の光で敵全体の強くなった力を消してから、残りのMPを全部使って、敵全体に特大のダメージ。MPが多いほど強い。うつと、MPは0になる。', cast: '{a}「白と黒を一つに…太極・ギガ・スレイブ！」', anim: 'chaos_gunshi_sig',
   },
 };

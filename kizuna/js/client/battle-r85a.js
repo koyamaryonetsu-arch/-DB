@@ -3,7 +3,7 @@
 //   ・r85aRow   … 命令の 一覧（技の メニュー）で、となえて いない 時の 大砲の 呪文を うすく して「となえてから」の 札を 出す（client/battle.js の abilityMenu）
 //   ・r85aPresent … となえた（札が 金色に 光る）・早口（「早口！」）・大砲を うった（ギガ・スレイブは 画面が 黒く ゆれる）
 // css/style.css は ほかの 人も かえるので、CSS は ここで 入れる（battle-buffs.js と おなじ やりかた）
-import { isBig } from '../shared/battle-r85a.js?v=b4a0d7e779b4';
+import { isBig } from '../shared/battle-r85a.js?v=b6dbc6652e7c';
 
 export const CHANT_COLOR = '#ffd36a';
 const CSS = `
@@ -31,7 +31,7 @@ export function chantReady(a) {
 // 技の メニューの 1行（ab … 技、a … 自分の pub）: { off, tag }
 export function r85aRow(ab, a) {
   if (!isBig(ab) || chantReady(a)) return { off: false, tag: '' };
-  return { off: true, tag: '<span class="tag muted">となえてから</span>' };
+  return { off: true, tag: '<span class="tag muted">唱えてから</span>' };
 }
 
 // 行動の えんしゅつ（client/battle.js の 行動の ところから）

@@ -16,10 +16,10 @@
 // 39. 大地の下の、かれたわき水（半ようの 流れ。鼻が きく・風のきず・かばう心 → すいしょうのカニと 戦う）
 // 40. ヒカリゴケの里の、キノコどろぼう（旅の魔道士の 流れ。ライティング・待ちぶせ → どうくつコウモリと 戦う → 分けあう）
 // 41. 大地の下の、ゆうれいの声（ふりょうの 流れ。れい力を さぐる・正体を 見ぬく・れい丸で ひもを うつ。戦いは ない）
-import { S, N, proOf, need } from './fq-common.js?v=b4a0d7e779b4';
-import { rewardSteps } from './sidequests-work2.js?v=b4a0d7e779b4';
-import { C9B_KING_NAME } from '../maps/c9b-flags.js?v=b4a0d7e779b4';
-import { WQ9, WQ9_OPEN } from '../maps/work-quests9.js?v=b4a0d7e779b4';
+import { S, N, proOf, need } from './fq-common.js?v=b6dbc6652e7c';
+import { rewardSteps } from './sidequests-work2.js?v=b6dbc6652e7c';
+import { C9B_KING_NAME } from '../maps/c9b-flags.js?v=b6dbc6652e7c';
+import { WQ9, WQ9_OPEN } from '../maps/work-quests9.js?v=b6dbc6652e7c';
 
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
 // 戦い（パーティー全員で 見る。WORK9_STORY_SCRIPTS）
@@ -138,7 +138,7 @@ const wellV3 = wellVoice('水くみのむすめシズク', ['ポチャったら�
 const POMURU = 'キノコ畑のおじさんポムル';
 export const KINOKO_PLAN = [
   { pre: N('夜のキノコ畑は、真っ暗だ。', 'あちこちのキノコが、かじられている…。'),
-    ask: '真っ暗な畑。どうやって、見渡す？', opts: ['ファイアーボールで、てらす', '小さな光の玉を、そっと、うかべる（ライティング）', 'ドラグ・スレイブで、畑ごと、明るくする'],
+    ask: '真っ暗な畑。どうやって、見渡す？', opts: ['ファイアーボールで、照らす', '小さな光の玉を、そっと、うかべる（ライティング）', 'ドラグ・スレイブで、畑ごと、明るくする'],
     ans: 1,
     miss: ['…いや、キノコが、全部、焼きキノコになってしまう。', '…いや、畑も村も、なくなってしまう！'],
     yes: 'ライティング！', done: ['ぽわっ…。', '小さな光の玉が、畑の上に、うかんだ。\n…あちこちに、小さな足跡と、黒い羽が、落ちている。'] },

@@ -18,15 +18,15 @@
 // ・オートの 仲間（ふつう）: だれかが 地われ・のみこまれて いたら、回復の あとで「手をのばす」（reachPlan。かんたんで あぶなくない ので）。
 //   ほかは かわらない。シミュレーター（tools/sim-nocto1.mjs）の 知っている 人（b.knowsNocto1）は、影を 先に たおす・
 //   前ぶれで 間に 合わない ときは 身を 守る（earthPlan）
-import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
-import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
-import { NOCTO1, NOCTO_CLONE } from './data/monsters-earth.js?v=b4a0d7e779b4';
+import { MONSTERS } from './data/monsters.js?v=b6dbc6652e7c';
+import { ABILITIES } from './data/abilities.js?v=b6dbc6652e7c';
+import { NOCTO1, NOCTO_CLONE } from './data/monsters-earth.js?v=b6dbc6652e7c';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=b4a0d7e779b4';
-import { BUFF_ACTS } from './buff-acts.js?v=b4a0d7e779b4';
-import { canUse } from './ai.js?v=b4a0d7e779b4';
+import { atbRate, pub } from './battle.js?v=b6dbc6652e7c';
+import { BUFF_ACTS } from './buff-acts.js?v=b6dbc6652e7c';
+import { canUse } from './ai.js?v=b6dbc6652e7c';
 // 合体技の よやくの 組（ノクトの影と おなじ。battle-nocto.js）
-import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=b4a0d7e779b4';
+import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=b6dbc6652e7c';
 
 export { NOCTO1, NOCTO_CLONE };
 export const REACH = 'reach';
@@ -154,7 +154,7 @@ export function trap(b, t, by, kind, ev, turns = n1Conf(by)?.rift ?? 3) {
   for (const inv of [...b.invites.values()]) if (inv.from === t.id || inv.to === t.id || inv.partners?.includes(t.id)) b.endInvite(inv, '動けない');
   Object.assign(t, { ready: false, queued: false, defending: false, cover: null, atb: 0 });
   if (kind === 'swallow') ev.lines.push(`${t.name}は、${by.name}に飲み込まれてしまった！`, '（動けない！回復も届かない…！仲間が「手を伸ばす」と助け出せる）');
-  else if (kind === 'alone') ev.lines.push(`${t.name}は、ひとりぼっちの闇に閉じ込められてしまった！`, '（動けない！仲間の回復も補助も届かない…！仲間が「よびかける」と、もどってこられる）');
+  else if (kind === 'alone') ev.lines.push(`${t.name}は、ひとりぼっちの闇に閉じ込められてしまった！`, '（動けない！仲間の回復も補助も届かない…！仲間が「呼びかける」と、もどってこられる）');
   else ev.lines.push(`${t.name}は、地割れに落ちてしまった！`, '（動けない！回復も届かない…！仲間が「手を伸ばす」と助けられる）');
   ev.n1Trap = { who: t.id, kind };
   ev.warn = true;

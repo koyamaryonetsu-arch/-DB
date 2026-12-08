@@ -4,15 +4,15 @@
 //   お金: 100・1000・10000ゴールド・全部・金額を入れる → 「〇〇ゴールドですね。よろしいですか？」
 //   道具: ふくろ（預かり所）の 品物を えらぶ → いくつ？ → 預ける（引き出す）
 // 全滅すると 持っている お金は 半分に なるが、預けた お金は へらない
-import { el, esc, askText } from './dom.js?v=b4a0d7e779b4';
-import { Counter } from './counter.js?v=b4a0d7e779b4';
-import { request } from './shop.js?v=b4a0d7e779b4';
-import { itemStats, rankText } from './info.js?v=b4a0d7e779b4';
-import { ITEMS } from '../../shared/data/items.js?v=b4a0d7e779b4';
-import { itemCount } from '../../shared/stats.js?v=b4a0d7e779b4';
-import { BANK_KINDS, BANK_STACK, BANK_GOLD_MAX } from '../../shared/data/facilities.js?v=b4a0d7e779b4';
-import { bankGold, bankCount, BAG_STACK } from '../../shared/world/bank.js?v=b4a0d7e779b4';
-import { boardIconURL } from '../render/boards.js?v=b4a0d7e779b4';
+import { el, esc, askText } from './dom.js?v=b6dbc6652e7c';
+import { Counter } from './counter.js?v=b6dbc6652e7c';
+import { request } from './shop.js?v=b6dbc6652e7c';
+import { itemStats, rankText } from './info.js?v=b6dbc6652e7c';
+import { ITEMS } from '../../shared/data/items.js?v=b6dbc6652e7c';
+import { itemCount } from '../../shared/stats.js?v=b6dbc6652e7c';
+import { BANK_KINDS, BANK_STACK, BANK_GOLD_MAX } from '../../shared/data/facilities.js?v=b6dbc6652e7c';
+import { bankGold, bankCount, BAG_STACK } from '../../shared/world/bank.js?v=b6dbc6652e7c';
+import { boardIconURL } from '../render/boards.js?v=b6dbc6652e7c';
 
 const AGAIN = 'ほかにもご用はありますか？';
 

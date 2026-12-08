@@ -38,21 +38,21 @@
 //   守りぬく … 小おにを 先に たおす・ともしびの HP が へったら 回復・大風の 前に 身を 守る（b.c8rNoPuff）
 //   一騎うち … おうえんを 使いわける・大剣の 前に リオンは 身を 守る
 //   ソリトゥス … 心が ゆらいだら すぐ よびかける（b.c8rNoCall）・ひとりの 仲間に よびかける・大技の 前に 身を 守る・千年の約束を 使う
-import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
-import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
-import { GUESTS } from './data/shops.js?v=b4a0d7e779b4';
+import { MONSTERS } from './data/monsters.js?v=b6dbc6652e7c';
+import { ABILITIES } from './data/abilities.js?v=b6dbc6652e7c';
+import { GUESTS } from './data/shops.js?v=b6dbc6652e7c';
 import {
   C8_WIND, C8_PUFF, GATE_FINAL_ACTIONS, FINAL_NAME, HEARTS, HEART_ACTIONS, STAR_ACTIONS, PROMISE_ACTIONS,
-} from './data/monsters-c8r.js?v=b4a0d7e779b4';
+} from './data/monsters-c8r.js?v=b6dbc6652e7c';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub, allyFromCharacter } from './battle.js?v=b4a0d7e779b4';
-import { canUse } from './ai.js?v=b4a0d7e779b4';
-import { AUTO_GUARD } from './battle-ch6.js?v=b4a0d7e779b4';
-import { trap } from './battle-earth.js?v=b4a0d7e779b4';
-import { fightPower, scaleGuestActor } from './guest-rule.js?v=b4a0d7e779b4';
-import { makeNpcSupportChar } from './world/party.js?v=b4a0d7e779b4';
+import { atbRate, pub, allyFromCharacter } from './battle.js?v=b6dbc6652e7c';
+import { canUse } from './ai.js?v=b6dbc6652e7c';
+import { AUTO_GUARD } from './battle-ch6.js?v=b6dbc6652e7c';
+import { trap } from './battle-earth.js?v=b6dbc6652e7c';
+import { fightPower, scaleGuestActor } from './guest-rule.js?v=b6dbc6652e7c';
+import { makeNpcSupportChar } from './world/party.js?v=b6dbc6652e7c';
 // 第3部 第1章 第1幕: 星の子・3人組と スイトール1号・ホシモリの ともしびの ためし（battle-c9a.js）
-import { setupC9a, c9aTurnStart, c9aEffect, c9aPlan, c9aDamage, c9aKill } from './battle-c9a.js?v=b4a0d7e779b4';
+import { setupC9a, c9aTurnStart, c9aEffect, c9aPlan, c9aDamage, c9aKill } from './battle-c9a.js?v=b6dbc6652e7c';
 
 export const ORB = 'm8g_orb';
 export const ORBFAIL = 'm8g_orbfail';
@@ -518,12 +518,12 @@ function goStage(b, s, n, ev, out) {
     st.heart = 0;
     st.left = sc.big.every;
     s.actions = HEART_ACTIONS[HEARTS[0]].map((x) => ({ ...x }));
-    lines.push('ソリトゥス「…また、来たのか。」', 'ソリトゥスの周りに、4つのくらい心が、うずをまいている…！', `（今は「${HEART_NAME[HEARTS[0]]}」…！心がゆらいだら「よびかける」で、はがせるかもしれない）`);
+    lines.push('ソリトゥス「…また、来たのか。」', 'ソリトゥスの周りに、4つのくらい心が、うずをまいている…！', `（今は「${HEART_NAME[HEARTS[0]]}」…！心がゆらいだら「呼びかける」で、はがせるかもしれない）`);
   } else if (n === 2) {
     st.left = sc.alone.every;
     st.tearLeft = sc.tear.every;
     s.actions = STAR_ACTIONS.map((x) => ({ ...x }));
-    lines.push('くらい心が、全部はがれた…！', 'ソリトゥス「…ひとりぼっちの、星。それが、ぼくの、本当の姿。」', '（一人にされた仲間には、すぐ「よびかける」…！）');
+    lines.push('くらい心が、全部はがれた…！', 'ソリトゥス「…ひとりぼっちの、星。それが、ぼくの、本当の姿。」', '（一人にされた仲間には、すぐ「呼びかける」…！）');
   } else {
     st.left = sc.crack.every;
     st.gauge = 0;
@@ -1103,12 +1103,12 @@ function solDamage(b, c, t, dmg, info, ev) {
     dmg = Math.max(0, t.hp - floor);
     if (st.stage === 1 && !st.waver) {
       st.waver = sc.waver + 1;
-      once(ev, 'c8sWaverMsg', [`${t.name}の「${HEART_NAME[HEARTS[st.heart]]}」が、ゆらいだ…！`, '（今だ！「よびかける」で、くらい心をはがそう！）']);
+      once(ev, 'c8sWaverMsg', [`${t.name}の「${HEART_NAME[HEARTS[st.heart]]}」が、ゆらいだ…！`, '（今だ！「呼びかける」で、くらい心をはがそう！）']);
       ev.c8sWaver = { id: t.id, heart: HEARTS[st.heart] };
       ev.upd.push(t);
     } else if (st.stage === 2 && !st.waver) {
       st.waver = sc.waver + 1;
-      once(ev, 'c8sWaverMsg', [`${t.name}の光が、ちかちかと、ゆらいだ…！`, '（今だ！ひとりぼっちの星に「よびかける」…！）']);
+      once(ev, 'c8sWaverMsg', [`${t.name}の光が、ちかちかと、ゆらいだ…！`, '（今だ！ひとりぼっちの星に「呼びかける」…！）']);
       ev.c8sWaver = { id: t.id, star: true };
       ev.upd.push(t);
     } else if (st.stage === 3) once(ev, 'c8sLastMsg', ['（最後は、みんなの「千年の約束」で…！）']);

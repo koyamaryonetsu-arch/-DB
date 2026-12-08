@@ -31,14 +31,14 @@
 //   バラバラン3号では、人が えらんで いる 時だけ、ロケットパンチで ねらわれたら 2回に 1回 身を 守る
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数の 数え方は 第2章 第1幕と おなじ（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。bare … 味方が みんな 家族の キャラで 2人・3人
-import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
-import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
-import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_PARTS, C11C_ACE, C11C_GUARD, MECHA_NAME, ACE_SHORT } from './data/monsters-c11c.js?v=b4a0d7e779b4';
-import { TANOMU, LAY, CARD_IDS, FIX, ROCKET } from './data/abilities-c11c.js?v=b4a0d7e779b4';
-import { C11C_B as C11C } from './maps/c11c-flags.js?v=b4a0d7e779b4';
-import { TERU as TERU_ID } from './data/abilities-c9b.js?v=b4a0d7e779b4';
-import { canUse } from './ai.js?v=b4a0d7e779b4';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=b4a0d7e779b4';
+import { MONSTERS } from './data/monsters.js?v=b6dbc6652e7c';
+import { ABILITIES } from './data/abilities.js?v=b6dbc6652e7c';
+import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_PARTS, C11C_ACE, C11C_GUARD, MECHA_NAME, ACE_SHORT } from './data/monsters-c11c.js?v=b6dbc6652e7c';
+import { TANOMU, LAY, CARD_IDS, FIX, ROCKET } from './data/abilities-c11c.js?v=b6dbc6652e7c';
+import { C11C_B as C11C } from './maps/c11c-flags.js?v=b6dbc6652e7c';
+import { TERU as TERU_ID } from './data/abilities-c9b.js?v=b6dbc6652e7c';
+import { canUse } from './ai.js?v=b6dbc6652e7c';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=b6dbc6652e7c';
 
 export { TANOMU, LAY, CARD_IDS, FIX, ROCKET };
 export const AUTO_EVERY = 3;
@@ -194,7 +194,7 @@ function setupAce(b, ace, lines) {
     `${ACE_SHORT}「はかりの日に、はかられぬ者は、通さぬ。」`,
     `${ACE_SHORT}「わたしのカードは、先に見せておく。…よけられるものなら、よけてみよ。」`,
     'アルゴル「…あのカード、ぼくが食べてやる。どれにするか、決めて。」',
-    '（隊長は、先に並べたカードを、じゅんにめくって使う！スピカの「てらす」でカードが見える。こわいカードは「アルゴルにたのむ」で食べてもらおう！）',
+    '（隊長は、先に並べたカードを、じゅんにめくって使う！スピカの「照らす」でカードが見える。こわいカードは「アルゴルにたのむ」で食べてもらおう！）',
   );
 }
 
@@ -477,10 +477,10 @@ function lay(b, c, ev) {
   st.cards = suits.map((suit, i) => ({ no: i, suit, up, eaten: false, used: false, aim: suit === 'comet' ? pickAim(b)?.id ?? null : null }));
   ev.fx = { type: 'ability', anim: 'c11e_lay', actor: c.id, targets: [c.id], side: 'enemy' };
   ev.lines.push(`${c.name}は、カードを${n}まい、しゅっしゅっと、並べた。`);
-  if (first) post(ev).push(`アルゴル「…最初のカードは、のぞいてきた。${suits.map((s) => SUIT_NAME[s]).join('と')}だ。」`, '（次からのカードは、うら向き。スピカの「てらす」で見よう！）');
+  if (first) post(ev).push(`アルゴル「…最初のカードは、のぞいてきた。${suits.map((s) => SUIT_NAME[s]).join('と')}だ。」`, '（次からのカードは、うら向き。スピカの「照らす」で見よう！）');
   else if (up && !litNow(b)) post(ev).push(`アルゴル「…のぞいてきた。${suits.map((s) => SUIT_NAME[s]).join('と')}だ。」`);
   else if (up) post(ev).push(`スピカの光で、カードが見えている！（${suits.map((s) => SUIT_NAME[s]).join('・')}）`);
-  else post(ev).push('（カードは、うら向き…。スピカの「てらす」で見える！）');
+  else post(ev).push('（カードは、うら向き…。スピカの「照らす」で見える！）');
   ev.c11cLay = { id: c.id, n, up };
   ev.c11cCards = cardPub(b);
   updAllies(b, ev);

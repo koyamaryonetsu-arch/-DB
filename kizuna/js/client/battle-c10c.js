@@ -7,10 +7,10 @@
 // ・コマンド: たいさの 戦いは いちばん 上に「うつる」（自分の 石が 光って いる 時は「にげろ！」）。行き先は 3つの 石から えらぶ（的えらびと おなじ 1回で 決まる まど）
 //   アルゴルの 戦いは コマンドの せつめいで「強くなる技は、食べられる」「星の音が来る … 星のうた」「暗い … てらす」
 // ・勝った あと: たいさは しょんぼり・アルゴルは ひざを つく（え の コマ 2・3。たおれても 消えない）
-import { C10C_COLONEL, C10C_ALGOL } from '../shared/data/monsters-c10c.js?v=b4a0d7e779b4';
-import { UTSURU } from '../shared/data/abilities-c10c.js?v=b4a0d7e779b4';
-import { STONE_NAMES } from '../shared/battle-c10c.js?v=b4a0d7e779b4';
-import { monsterCanvas } from './render/monsters.js?v=b4a0d7e779b4';
+import { C10C_COLONEL, C10C_ALGOL } from '../shared/data/monsters-c10c.js?v=b6dbc6652e7c';
+import { UTSURU } from '../shared/data/abilities-c10c.js?v=b6dbc6652e7c';
+import { STONE_NAMES } from '../shared/battle-c10c.js?v=b6dbc6652e7c';
+import { monsterCanvas } from './render/monsters.js?v=b6dbc6652e7c';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C10C_OWN_TELE = [C10C_COLONEL, C10C_ALGOL];
@@ -91,15 +91,15 @@ export function c10cHtml(c, o = {}) {
       tx = Number.isInteger(meStone) && S[meStone]?.lit ? 'あなたの石が光っている！「防御」で備えよう！' : '光った石の人は「防御」で備えよう！';
       cls += ' warn';
     } else if (lit.length) {
-      tx = Number.isInteger(meStone) && S[meStone]?.lit ? 'あなたの石が光っている！「うつる」で、光っていない石へ！' : '光った石の人は「うつる」で、にげよう！';
+      tx = Number.isInteger(meStone) && S[meStone]?.lit ? 'あなたの石が光っている！「移る」で、光っていない石へ！' : '光った石の人は「移る」で、にげよう！';
       cls += ' warn';
     } else if (c.move10 === 0) tx = '光った石には、雷が落ちる。光ったら「防御」で備えよう';
     else if ((o.allies || []).some((a) => a.alive && a.tight10)) tx = '3人以上同じ石だと、せまい！（攻撃半分）';
-    else tx = c.half ? 'HPが半分…光る石が2つになる！塊すぎに気をつけて' : '光った石には、雷が落ちる。光ったら「うつる」でにげよう';
+    else tx = c.half ? 'HPが半分…光る石が2つになる！塊すぎに気をつけて' : '光った石には、雷が落ちる。光ったら「移る」でにげよう';
   } else if (isAlgol(c) && c.c10Kind === 'algol') {
     const left = c.eatLeft ?? 0;
     row = c.eatOn === 0 ? 'アルゴル' : `光を食べるまで：<b>あと${left}</b>${c.veil ? '　やみのとばり' : ''}`;
-    if (c.c10Down) { tx = 'アルゴルは、ひざをついた…'; cls += ' good'; } else if (c.ring) { tx = '星の音が来る！スピカの「星の歌」で止めよう（「防御」でも備えられる）'; cls += ' warn'; } else if (c.still) { tx = 'むらさきの音が止まった！アルゴルは動けない'; cls += ' good'; } else if (c.veil) { tx = '暗くて、攻撃が半分…スピカの「てらす」ではらおう'; cls += ' warn'; } else if (c.eatOn === 0) tx = '音をかざしたら、スピカの「星の歌」で止められる！';
+    if (c.c10Down) { tx = 'アルゴルは、ひざをついた…'; cls += ' good'; } else if (c.ring) { tx = '星の音が来る！スピカの「星の歌」で止めよう（「防御」でも備えられる）'; cls += ' warn'; } else if (c.still) { tx = 'むらさきの音が止まった！アルゴルは動けない'; cls += ' good'; } else if (c.veil) { tx = '暗くて、攻撃が半分…スピカの「照らす」ではらおう'; cls += ' warn'; } else if (c.eatOn === 0) tx = '音をかざしたら、スピカの「星の歌」で止められる！';
     else if (left <= 1) {
       tx = '強くなる技を使うと、食べられて回復される！';
       cls += ' warn';
@@ -227,7 +227,7 @@ export function c10cDraw(scene, x, m, c, px, py, w, h, base) {
     x.globalAlpha = base;
     tag(x, px + w / 2, ty, '星の音が来る！星の歌で止めろ', base, '#2a0a3a', '#e8d8ff', 116);
   } else if (c.still) tag(x, px + w / 2, ty, '音が止まった！動けない', base, '#0a2a1a', '#b0ffd8', 86);
-  else if (c.veil) tag(x, px + w / 2, ty, 'やみのとばり（てらすではらえる）', base, '#14082a', '#d8c8ff', 116);
+  else if (c.veil) tag(x, px + w / 2, ty, 'やみのとばり（照らすではらえる）', base, '#14082a', '#d8c8ff', 116);
 }
 
 // ───────────── イベントを 見せる とき（client/battle-c9b.js の c9bPresent の さいご）─────────────
@@ -240,7 +240,7 @@ export function c10cPresent(scene, ev) {
   const names = (a) => (a || []).map(stoneName).join('と');
   // バナーは 1つの できごとに 1つだけ（大事な じゅん）
   const say = [
-    ev.c10kLit && [warn, `！${names(ev.c10kLit.stones)}が光った！雷が来る…「うつる」でにげよう！`],
+    ev.c10kLit && [warn, `！${names(ev.c10kLit.stones)}が光った！雷が来る…「移る」でにげよう！`],
     ev.c10kMiss && [(t) => good(t, 'sparkle'), ev.c10kMiss.dazzled ? '雷が外れた！たいさはまぶしくて、うろたえている！' : '雷が外れた！たいさはうろたえている！今だ！'],
     ev.c10kHit && [warn, `雷が${ev.c10kHit.n}人に当たった…！`],
     ev.c10kCrack && [warn, `${stoneName(ev.c10kCrack.stone)}が、くずれた！`],
@@ -271,17 +271,17 @@ export function c10cCmdItems(scene, a) {
     const me = (scene.allies?.() || []).find((x) => x.id === a.id) || a;
     const S = col.stones || [];
     const danger = Number.isInteger(me.stone10) && S[me.stone10]?.lit && !col.dazzle;
-    items.push({ html: `<span class="dual-cmd">うつる</span>${danger ? '<span class="tag">にげろ！</span>' : ''}`, value: 'c10cmove', cls: 'k-dual' });
+    items.push({ html: `<span class="dual-cmd">移る</span>${danger ? '<span class="tag">にげろ！</span>' : ''}`, value: 'c10cmove', cls: 'k-dual' });
     const here = Number.isInteger(me.stone10) ? stoneName(me.stone10) : '';
-    info = danger ? `${here}が光っている！「うつる」で、光っていない石へにげよう。`
+    info = danger ? `${here}が光っている！「移る」で、光っていない石へにげよう。`
       : col.rest ? `今は${here}。たいさはうろたえている！今のうちに、たたみかけよう。`
-        : me.tight10 ? `今は${here}。せまい！（攻撃半分）ほかの石へ「うつる」と、よい。`
-          : `今は${here}。光った石には、雷が落ちる。光ったら「うつる」でにげよう。`;
+        : me.tight10 ? `今は${here}。せまい！（攻撃半分）ほかの石へ「移る」と、よい。`
+          : `今は${here}。光った石には、雷が落ちる。光ったら「移る」でにげよう。`;
   }
   const alg = bossOf(scene, isAlgol);
   if (alg) {
     info = alg.ring ?'星の音が来る！スピカの「星の歌」で止めよう（「防御」でも備えられる）。'
-      : alg.veil ? 'やみのとばりで、攻撃が半分…。スピカの「てらす」で、はらおう。'
+      : alg.veil ? 'やみのとばりで、攻撃が半分…。スピカの「照らす」で、はらおう。'
         : alg.eatOn === 0 ? 'アルゴルが音をかざしたら、スピカの「星の歌」で止められる。'
           : '強くなる技（守りや力を上げる技）は、アルゴルに食べられてしまう。攻撃で戦おう。';
   }
@@ -317,7 +317,7 @@ export function c10cMoveMenu(scene, a) {
     };
   });
   const start = Math.max(0, list.findIndex((it) => !it.disabled && !S[it.value].lit));
-  scene.showMenu(list, (it) => scene.send({ type: 'ability', id: UTSURU, choice: it.value }), () => scene.openCommand(), 'どの石へうつる？', null, start);
+  scene.showMenu(list, (it) => scene.send({ type: 'ability', id: UTSURU, choice: it.value }), () => scene.openCommand(), 'どの石へ移る？', null, start);
   return true;
 }
 export function c10cCmdPick(scene, a, value) {

@@ -1,16 +1,16 @@
 // タイトル・ログイン・キャラクターえらび・キャラクターづくり
-import { padNav } from './padnav.js?v=b4a0d7e779b4';
-import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=b4a0d7e779b4';
-import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=b4a0d7e779b4';
-import { jobLabel, jobFor } from '../../shared/job-label.js?v=b4a0d7e779b4';
-import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=b4a0d7e779b4';
-import { previewCache } from '../render/hero.js?v=b4a0d7e779b4';
-import { playerSprite } from '../field.js?v=b4a0d7e779b4';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=b4a0d7e779b4';
-import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=b4a0d7e779b4';
-import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=b4a0d7e779b4';
-import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=b4a0d7e779b4';
-import { shownEquip } from '../../shared/look-equip.js?v=b4a0d7e779b4';
+import { padNav } from './padnav.js?v=b6dbc6652e7c';
+import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=b6dbc6652e7c';
+import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=b6dbc6652e7c';
+import { jobLabel, jobFor } from '../../shared/job-label.js?v=b6dbc6652e7c';
+import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=b6dbc6652e7c';
+import { previewCache } from '../render/hero.js?v=b6dbc6652e7c';
+import { playerSprite } from '../field.js?v=b6dbc6652e7c';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=b6dbc6652e7c';
+import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=b6dbc6652e7c';
+import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=b6dbc6652e7c';
+import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=b6dbc6652e7c';
+import { shownEquip } from '../../shared/look-equip.js?v=b6dbc6652e7c';
 
 function clearUI() {
   document.getElementById('ui').innerHTML = '';
@@ -492,7 +492,7 @@ export function showTransfer(game, chars) {
     // 第78回: 分けた コード（KIZUNA-5-P1/2-…）は、そろうまで ここに ためる（どの じゅんでも よい）
     let got = '';
     const gotBox = el('div', { class: 'small gold' });
-    const reset = el('button', { class: 'btn', text: 'やりなおす', style: { display: 'none' } });
+    const reset = el('button', { class: 'btn', text: 'やり直す', style: { display: 'none' } });
     const showGot = (p) => {
       gotBox.textContent = p ? `読んだコード: ${p.have.join('・')}つめ（${p.total}つのうち）` : '';
       reset.style.display = p ? '' : 'none';

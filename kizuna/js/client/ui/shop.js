@@ -5,11 +5,11 @@
 //         → 装備品なら「ここで装備していきますか？」→「どなたが装備しますか？」→「今までの〇〇は引き取りましょうか？」
 //   売る: 品物を えらぶ → いくつ？ →「〇〇ゴールドで引き取りましょう。よろしいですか？」はい／いいえ
 // 教会:  おいのりをする／生き返らせる／毒を治す／やめる（寄付の かくにん つき）
-import { rareNameHtml } from './rarity.js?v=b4a0d7e779b4';
-import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js?v=b4a0d7e779b4';
-import { ITEMS, sellPrice } from '../../shared/data/items.js?v=b4a0d7e779b4';
-import { itemCount } from '../../shared/stats.js?v=b4a0d7e779b4';
-import { boardIconURL } from '../render/boards.js?v=b4a0d7e779b4';
+import { rareNameHtml } from './rarity.js?v=b6dbc6652e7c';
+import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js?v=b6dbc6652e7c';
+import { ITEMS, sellPrice } from '../../shared/data/items.js?v=b6dbc6652e7c';
+import { itemCount } from '../../shared/stats.js?v=b6dbc6652e7c';
+import { boardIconURL } from '../render/boards.js?v=b6dbc6652e7c';
 
 // サーバーの へんじを まつ
 export function request(game, msg) {

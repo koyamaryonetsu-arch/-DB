@@ -7,11 +7,11 @@
 // ・コマンド: いちばん 上に「音を鳴らす」（色を 合わせると われる 時は「今だ！」）→ 6つの 音の ボタン（レ赤・ミ黄・ファ緑・ソ青・ラ白・シむらさき。
 //   色の ついた 大きな ボタン・1回で 決定。まくや しるしと 同じ 色の ボタンには「まく」「しるし」の 小さな 文字）
 //   色の 見分けが つきにくい 人の ために、どこにも 色の 名前の 文字を 出す
-import { C10D_MIRARE, C10D_GUARDS, C10D_COPY } from '../shared/data/monsters-c10d.js?v=b4a0d7e779b4';
-import { NARASU } from '../shared/data/abilities-c10d.js?v=b4a0d7e779b4';
-import { NOTE_COLORS } from '../shared/battle-c10d.js?v=b4a0d7e779b4';
-import { monsterCanvas } from './render/monsters.js?v=b4a0d7e779b4';
-import { playC10dBreak, playC10dNote, playC10dCrack } from './render/battlefx-c10d.js?v=b4a0d7e779b4';
+import { C10D_MIRARE, C10D_GUARDS, C10D_COPY } from '../shared/data/monsters-c10d.js?v=b6dbc6652e7c';
+import { NARASU } from '../shared/data/abilities-c10d.js?v=b6dbc6652e7c';
+import { NOTE_COLORS } from '../shared/battle-c10d.js?v=b6dbc6652e7c';
+import { monsterCanvas } from './render/monsters.js?v=b6dbc6652e7c';
+import { playC10dBreak, playC10dNote, playC10dCrack } from './render/battlefx-c10d.js?v=b6dbc6652e7c';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
 export const C10D_OWN_TELE = [C10D_MIRARE, ...C10D_GUARDS, C10D_COPY];
@@ -103,7 +103,7 @@ export function c10dHtml(foes = [], allies = [], me = null) {
         tx = m.daze ? 'まくがわれて、ミラーレは動けない！今だ！' : 'まくがわれた！今なら、攻撃が通る';
         cls += ' good';
       } else if (m.copyOut) {
-        tx = 'うつし身は、スピカの「てらす」で消せる';
+        tx = 'うつし身は、スピカの「照らす」で消せる';
       } else tx = veil.length > 1 ? '「音を鳴らす」で、2色とも鳴らすと、まくがわれる' : '「音を鳴らす」で、同じ色を鳴らすと、まくがわれる';
     }
   } else {
@@ -254,7 +254,7 @@ export function c10dPresent(scene, ev) {
   if (ev.c10dCopy && typeof scene.openCommand === 'function') {
     setTimeout(() => {
       const t = scene.cmdEl?.textContent || '';
-      if (!scene.ended && scene.myActor?.alive && /戦う/.test(t) && /防御/.test(t) && !/スピカ：てらす/.test(t)) scene.openCommand();
+      if (!scene.ended && scene.myActor?.alive && /戦う/.test(t) && /防御/.test(t) && !/スピカ：照らす/.test(t)) scene.openCommand();
     }, 60);
   }
   const say = [
@@ -266,7 +266,7 @@ export function c10dPresent(scene, ev) {
     ev.c10dMeasureUp && [warn, `！光をはかる！ねらわれた人は「防御」！`],
     ev.c10dMark && [warn, `${nameOf(ev.c10dMark.color)}のしるしをつけられた！同じ色の音で消える！`],
     ev.c10dShift && [warn, `まくの色が、${ev.c10dShift.to.map(nameOf).join('・')}に変わった！`],
-    ev.c10dCopy && [warn, 'うつし身が現れた！スピカの「てらす」で消せる！'],
+    ev.c10dCopy && [warn, 'うつし身が現れた！スピカの「照らす」で消せる！'],
     ev.c10dCopyGone && [(t) => good(t, 'sparkle'), 'スピカの光で、うつし身が消えた！'],
     ev.c10dSong && [(t) => good(t, 'sparkle'), ev.c10dSong.next ? '次のまくは、1色だけになる！' : `スピカの歌で、${nameOf(ev.c10dSong.color)}のまくが消えた！`],
     ev.c10dVeil && [warn, `${ev.c10dVeil.colors.map(nameOf).join('と')}のまくを、まとい直した！`],

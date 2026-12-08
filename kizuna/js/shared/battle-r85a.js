@@ -26,9 +26,9 @@
 //   r85aAfter（行動の あと・身を 守る）・r85aDamage（damage）・r85aPub（pub）
 // ai.js から よぶ: r85aLocked（canUse）・r85aPlan（オートの 動き）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=b4a0d7e779b4';
-import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
-import { mpCost, weaponOk } from './stats.js?v=b4a0d7e779b4';
+import { JOBS } from './data/jobs.js?v=b6dbc6652e7c';
+import { ABILITIES } from './data/abilities.js?v=b6dbc6652e7c';
+import { mpCost, weaponOk } from './stats.js?v=b6dbc6652e7c';
 
 export const R85A_LINE = ['tabi_madoshi', 'lina', 'doramata'];
 // となえて いられる 行動の 回数・ふつうの 呪文の 倍・早口の 行動ゲージ
@@ -41,7 +41,7 @@ export const GIGA_CAP = 4000;
 export const GIGA_BOSS = 0.3;
 // 敵の がわ（まぼろし）が となえずに うつ ときの 力
 export const ENEMY_BIG = 0.5;
-export const LOCK_REASON = '先に「となえる」を使おう';
+export const LOCK_REASON = '先に「唱える」を使おう';
 
 export const isBig = (a) => !!a?.effect?.r85aBig;
 const st = (c) => c?.status || {};

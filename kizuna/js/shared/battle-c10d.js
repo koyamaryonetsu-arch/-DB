@@ -26,16 +26,16 @@
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。しくみの ある ボスの しるし（b.mechBoss）も 立てる（shared/ai.js の mechBoss）
 // ・自動の 仲間（酒場の 人・家族の 仲間・魔物の 仲間）は、人が えらんで いる 時だけ、3回に 1回 正しい 色を 鳴らす。完全オートは 鳴らさない
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の c10Pick。魔物の 仲間は 半人ぶん・仲間なしの 2人／3人は bare）
-import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
-import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
-import { C10D_MIRARE, C10D_COPY } from './data/monsters-c10d.js?v=b4a0d7e779b4';
-import { NARASU } from './data/abilities-c10d.js?v=b4a0d7e779b4';
-import { C10D_B as C10D, C10D_POWER_B as C10D_POWER } from './maps/c10d-flags.js?v=b4a0d7e779b4';
-import { TERU } from './data/abilities-c9b.js?v=b4a0d7e779b4';
-import { SONG } from './data/abilities-c9d.js?v=b4a0d7e779b4';
-import { canUse } from './ai.js?v=b4a0d7e779b4';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=b4a0d7e779b4';
-import { mirrorCopy, mirrorSkillOk } from './battle-temple.js?v=b4a0d7e779b4';
+import { MONSTERS } from './data/monsters.js?v=b6dbc6652e7c';
+import { ABILITIES } from './data/abilities.js?v=b6dbc6652e7c';
+import { C10D_MIRARE, C10D_COPY } from './data/monsters-c10d.js?v=b6dbc6652e7c';
+import { NARASU } from './data/abilities-c10d.js?v=b6dbc6652e7c';
+import { C10D_B as C10D, C10D_POWER_B as C10D_POWER } from './maps/c10d-flags.js?v=b6dbc6652e7c';
+import { TERU } from './data/abilities-c9b.js?v=b6dbc6652e7c';
+import { SONG } from './data/abilities-c9d.js?v=b6dbc6652e7c';
+import { canUse } from './ai.js?v=b6dbc6652e7c';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=b6dbc6652e7c';
+import { mirrorCopy, mirrorSkillOk } from './battle-temple.js?v=b6dbc6652e7c';
 
 export { NARASU };
 export const MARK = 'm10d_mark';
@@ -395,7 +395,7 @@ function spawnCopy(b, m, ev, cf) {
     alive: true, atb: 0, ready: false, queued: false, buffs: {}, debuffs: {}, status: {}, telegraph: null, charge: 1, used: {}, recent: [],
   });
   st.copies++;
-  ev.lines.push(`${m.c10v.base}「…ふむ。おまえたちの光、うつしてやろう。」`, `鏡の中から、${cp.name}が現れた！（スピカの「てらす」で、消せるかも…！）`);
+  ev.lines.push(`${m.c10v.base}「…ふむ。おまえたちの光、うつしてやろう。」`, `鏡の中から、${cp.name}が現れた！（スピカの「照らす」で、消せるかも…！）`);
   ev.c10dCopy = { id: cp.id, of: a.id, skill: skill || null };
   ev.warn = true;
   ev.upd.push(cp);

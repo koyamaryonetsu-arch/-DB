@@ -168,7 +168,7 @@ export const C9B_ABILITIES = {
 
   // ── スピカの てらす（だれでも 使える。その 人の 番を 使う。オートでは 使わない）──
   [TERU]: {
-    name: 'スピカ：てらす', kind: 'skill', mp: 0, target: 'self', noAuto: true,
+    name: 'スピカ：照らす', kind: 'skill', mp: 0, target: 'self', noAuto: true,
     effect: { type: 'c9bTeru' }, cast: '{a}が、スピカに声をかけた。\nスピカ「うん！照らすね！」', anim: 'c9b_teru',
     desc: 'スピカの光で、暗闇をはらう。かくれた物が見えるようになる。',
   },

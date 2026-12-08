@@ -25,16 +25,16 @@
 //   HPが end（3わり）に なると 戦いが 終わる（ひざを つく。たおれない。経験値と 品は もらえる）
 //   自動の 仲間は、人が えらんで いる 時は 味方を 強く する 技を ひかえる（完全オートは ふだん どおり 使って 食べられる）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の c10Pick。魔物の 仲間は 半人ぶん・仲間なしの 2人／3人は bare）
-import { MONSTERS } from './data/monsters.js?v=b4a0d7e779b4';
-import { ABILITIES } from './data/abilities.js?v=b4a0d7e779b4';
-import { DUAL_TECHS } from './data/dual.js?v=b4a0d7e779b4';
-import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=b4a0d7e779b4';
-import { UTSURU } from './data/abilities-c10c.js?v=b4a0d7e779b4';
-import { C10C_B as C10C } from './maps/c10c-flags.js?v=b4a0d7e779b4';
-import { TERU } from './data/abilities-c9b.js?v=b4a0d7e779b4';
-import { SONG } from './data/abilities-c9d.js?v=b4a0d7e779b4';
-import { canUse } from './ai.js?v=b4a0d7e779b4';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=b4a0d7e779b4';
+import { MONSTERS } from './data/monsters.js?v=b6dbc6652e7c';
+import { ABILITIES } from './data/abilities.js?v=b6dbc6652e7c';
+import { DUAL_TECHS } from './data/dual.js?v=b6dbc6652e7c';
+import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=b6dbc6652e7c';
+import { UTSURU } from './data/abilities-c10c.js?v=b6dbc6652e7c';
+import { C10C_B as C10C } from './maps/c10c-flags.js?v=b6dbc6652e7c';
+import { TERU } from './data/abilities-c9b.js?v=b6dbc6652e7c';
+import { SONG } from './data/abilities-c9d.js?v=b6dbc6652e7c';
+import { canUse } from './ai.js?v=b6dbc6652e7c';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=b6dbc6652e7c';
 
 export { UTSURU };
 export const BOLT = 'm10k_bolt';
@@ -170,7 +170,7 @@ function setupColonel(b, m, lines) {
   lines.push(
     `${m.name}「ようこそ、空の遺跡へ。むらさきの光の玉は、わが一族が、いただく。」`,
     `${m.name}「この雷の石板の力、とくと見たまえ。」`,
-    cf.move ? '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「うつる」で、ほかの石へにげよう！）' : '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「防御」で備えよう！）',
+    cf.move ? '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「移る」で、ほかの石へにげよう！）' : '（足元には、3つのうき石…！光った石には、雷が落ちるらしい。「防御」で備えよう！）',
   );
 }
 function setupAlgol(b, m, lines) {
@@ -308,7 +308,7 @@ function lightUp(b, c, ev, cf) {
   }
   for (const i of picked) S[i].lit = true;
   const names = picked.sort((x, y) => x - y).map(stoneName).join('と');
-  ev.lines.push(`${c.name}の石板が、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, cf.move ? `（次に、${names}へ、雷が落ちる！「うつる」で、光っていない石へにげよう！）` : `（次に、${names}へ、雷が落ちる！そこにいる人は「防御」で備えよう！）`);
+  ev.lines.push(`${c.name}の石板が、むらさきに光った！${names}が、ぴかぴか光りはじめた…！`, cf.move ? `（次に、${names}へ、雷が落ちる！「移る」で、光っていない石へにげよう！）` : `（次に、${names}へ、雷が落ちる！そこにいる人は「防御」で備えよう！）`);
   // 石を くずす 前ぶれ（光って いない 石。くずれて いる 石が ない 時）
   if (st.crackAim === null && c.c10k.warns % cf.crack.every === 0 && !S.some((s) => s.broken > 0)) {
     const cand = S.map((s, i) => (s.lit ? -1 : i)).filter((i) => i >= 0);
@@ -543,7 +543,7 @@ function veil(b, c, ev) {
   k.veil = cf.veil.turns;
   st.veils++;
   ev.fx = { type: 'ability', anim: 'c10y_veil', actor: c.id, targets: b.aliveAllies().map((x) => x.id), side: 'enemy' };
-  post(ev).push(cf.veil.k < 1 ? '（暗くて、攻撃が半分しか通らない…！スピカの「てらす」なら、はらえるかも…！）' : '（やみのとばりが、ゆらゆらしている…）');
+  post(ev).push(cf.veil.k < 1 ? '（暗くて、攻撃が半分しか通らない…！スピカの「照らす」なら、はらえるかも…！）' : '（やみのとばりが、ゆらゆらしている…）');
   ev.c10yVeil = { id: c.id, turns: k.veil };
   ev.warn = true;
   ev.upd.push(c);

@@ -1,9 +1,9 @@
 // 夜の 町・村（maps/index.js が まぜる）
 // ・'@night' は「夜の あいだ」の しるし（show の all / not に 書く。world.js と field.js が 時計で こたえる）
 // ・ものがたりの 人・お店・宿屋・教会・たのまれごとの 人は 夜も そのまま（夜でも 物語は すすめられる）
-import { npc } from './npc.js?v=b4a0d7e779b4';
-import { PLACES } from './overworld.js?v=b4a0d7e779b4';
-import { PORT } from './sea.js?v=b4a0d7e779b4';
+import { npc } from './npc.js?v=b6dbc6652e7c';
+import { PLACES } from './overworld.js?v=b6dbc6652e7c';
+import { PORT } from './sea.js?v=b6dbc6652e7c';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];

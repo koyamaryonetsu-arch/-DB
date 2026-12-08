@@ -1,6 +1,6 @@
 // がめんの パーツを つくる どうぐ
 
-import { kanaPad } from './kana-pad.js?v=b4a0d7e779b4';
+import { kanaPad } from './kana-pad.js?v=b6dbc6652e7c';
 
 export function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);

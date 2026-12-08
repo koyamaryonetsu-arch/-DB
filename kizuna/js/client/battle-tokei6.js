@@ -6,9 +6,9 @@
 // ・歯車: 上に 弱点の しるし（氷の 結晶・雷・光の 星）
 // ・リオンの けいこ: 人の 絵（リオンの 見た目。tokei6Sprite）
 // ・バナー: しかけが かわった・2だんめ・針が 10時／11時・歯車を こわした・大ほうかい・歯車が また 回り出した
-import { heroCanvas } from './render/hero.js?v=b4a0d7e779b4';
-import { equipKey } from './render/chars.js?v=b4a0d7e779b4';
-import { ZENMAI, TOKI_PHANTOM_BASES, tokiPhantomId, RION_SPARS } from '../shared/data/monsters-tokei6.js?v=b4a0d7e779b4';
+import { heroCanvas } from './render/hero.js?v=b6dbc6652e7c';
+import { equipKey } from './render/chars.js?v=b6dbc6652e7c';
+import { ZENMAI, TOKI_PHANTOM_BASES, tokiPhantomId, RION_SPARS } from '../shared/data/monsters-tokei6.js?v=b6dbc6652e7c';
 
 export const kindOf = (c) => c?.kindAs || c?.base || c?.species;
 

@@ -1,10 +1,10 @@
 // 第38回 B: 職業の試練の がめん（メニューの「強さ」の 職業レベル・しょうごう、「クエスト」の 試練の とちゅう）
 // きまりは shared/data/job-trials.js。試練の番人の 話は shared/world/job-trials.js
-import { el } from './dom.js?v=b4a0d7e779b4';
-import { JOBS, ALL_JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js?v=b4a0d7e779b4';
-import { jobProgress } from '../../shared/stats.js?v=b4a0d7e779b4';
-import { jobLabel } from '../../shared/job-label.js?v=b4a0d7e779b4';
-import { trialState, trialName, jobTitle, jobTopCap, PHANTOM_NAME } from '../../shared/data/job-trials.js?v=b4a0d7e779b4';
+import { el } from './dom.js?v=b6dbc6652e7c';
+import { JOBS, ALL_JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js?v=b6dbc6652e7c';
+import { jobProgress } from '../../shared/stats.js?v=b6dbc6652e7c';
+import { jobLabel } from '../../shared/job-label.js?v=b6dbc6652e7c';
+import { trialState, trialName, jobTitle, jobTopCap, PHANTOM_NAME } from '../../shared/data/job-trials.js?v=b6dbc6652e7c';
 
 // 職業レベルの 右の 字（「Lv7（あと12回）」「Lv10 ★マスター」「Lv12/15（あと40回）」「Lv15 ★上限」「Lv25 ★きわめた」）
 export function jobLevelText(c, j) {
@@ -40,7 +40,7 @@ export function trialStatusBox(c, self = true) {
   if (!c || c.species || !JOBS[c.job]) return null;
   const box = el('div', { class: 'job-trial-box', style: { marginTop: '0.4em' } });
   const t = jobTitle(c);
-  if (t) box.append(el('div', { class: 'kv small' }, el('span', { class: 'k', text: 'しょうごう' }), el('span', { class: 'gold', text: t })));
+  if (t) box.append(el('div', { class: 'kv small' }, el('span', { class: 'k', text: '称号' }), el('span', { class: 'gold', text: t })));
   for (const r of self ? trialRows(c) : []) box.append(el('div', { class: 'kv small' }, el('span', { text: r.name }), el('span', { class: r.ready ? 'good' : 'muted', text: r.text })));
   return box.childNodes.length ? box : null;
 }

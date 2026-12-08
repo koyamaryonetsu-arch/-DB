@@ -193,7 +193,7 @@ export const C9C_ABILITIES = {
   // ── こたえる（だれでも。その 人の 番を 使う。3つの 答えから えらぶ … cmd.choice）──
   //   kind 'riddle' … 呪文・特技の 一覧には 出ない（コマンドの いちばん 上の「こたえる」から えらぶ。client/battle-c9c.js）
   [ANSWER]: {
-    name: 'こたえる', kind: 'riddle', mp: 0, target: 'self', noAuto: true,
+    name: '答える', kind: 'riddle', mp: 0, target: 'self', noAuto: true,
     effect: { type: 'c9zAnswer' }, cast: '{a}は、なぞに答えた！', anim: 'c9c_answer',
     desc: 'ナゾカケのなぞに答える。3つの答えから、1つえらぶ。',
   },

@@ -6,13 +6,13 @@
 //   第50回 N5: 「間・角にかける」を オンに すると、数と 数の 間（18倍）・4つの 数の 角（9倍）にも おける
 //     （表の マスの 上に すきとおった ボタンを ならべる。十字キーでも 数→間→数 と うごける）
 //   回る 演出（玉の 光の 尾・ふちの ランプ・止まる まえの ドキドキ・出た 数の 大写し）と 当たりの 演出（casino-fx.js）
-import { el } from './dom.js?v=b4a0d7e779b4';
-import { request } from './shop.js?v=b4a0d7e779b4';
-import { padNav } from './padnav.js?v=b4a0d7e779b4';
-import { casinoShell, countUp, fmt, sendClose } from './casino.js?v=b4a0d7e779b4';
-import { celebrate, stopFx, winLevel, casinoSfx } from './casino-fx.js?v=b4a0d7e779b4';
-import { ROULETTE_CHIPS, ROULETTE_MAX_TOTAL, ROULETTE_MAX_SPOTS, WHEEL, numColor, BET_KINDS, betKey, betName, parseBetKey, betNums, SPLIT_VALS, CORNER_VALS } from '../../shared/data/roulette.js?v=b4a0d7e779b4';
-import { coinsOf } from '../../shared/data/casino.js?v=b4a0d7e779b4';
+import { el } from './dom.js?v=b6dbc6652e7c';
+import { request } from './shop.js?v=b6dbc6652e7c';
+import { padNav } from './padnav.js?v=b6dbc6652e7c';
+import { casinoShell, countUp, fmt, sendClose } from './casino.js?v=b6dbc6652e7c';
+import { celebrate, stopFx, winLevel, casinoSfx } from './casino-fx.js?v=b6dbc6652e7c';
+import { ROULETTE_CHIPS, ROULETTE_MAX_TOTAL, ROULETTE_MAX_SPOTS, WHEEL, numColor, BET_KINDS, betKey, betName, parseBetKey, betNums, SPLIT_VALS, CORNER_VALS } from '../../shared/data/roulette.js?v=b6dbc6652e7c';
+import { coinsOf } from '../../shared/data/casino.js?v=b6dbc6652e7c';
 
 const STEP = (Math.PI * 2) / WHEEL.length;
 const WIDX = Object.fromEntries(WHEEL.map((n, i) => [n, i]));
@@ -64,7 +64,7 @@ export function rouletteUI(game, data) {
     const totalEl = el('div', { class: 'rl-total' });
     const chipBtns = chips.map((c) => el('button', { class: 'btn cs-bet rl-chip', text: `${c}枚`, onclick: () => setChip(c) }));
     const spinBtn = el('button', { class: 'btn primary cs-big rl-spin', text: '回す', onclick: () => spin() });
-    const undoBtn = el('button', { class: 'btn rl-small', text: 'ひとつもどす', onclick: () => undoBet() });
+    const undoBtn = el('button', { class: 'btn rl-small', text: '一つもどす', onclick: () => undoBet() });
     const clearBtn = el('button', { class: 'btn rl-small', text: '全部もどす', onclick: () => clearBets() });
     const againBtn = el('button', { class: 'btn rl-small', text: 'まえと同じ', onclick: () => sameAgain() });
     const help = el('div', { class: 'detail rl-help', text: `数字は36倍・数と数の間は18倍・4つの数の角は9倍・赤／黒・きすう／ぐうすう・1〜18／19〜36は2倍・12ずつは3倍。\n0が出ると、0の数字いがいは、外れ。1回に${fmt(maxTotal)}枚までかけられる。` + (game.input.touch ? '' : '\n十字キー: 選ぶ／Z: チップをおく・決定／X: 閉じる') });

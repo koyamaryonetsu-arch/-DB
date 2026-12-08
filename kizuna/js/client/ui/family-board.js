@@ -2,8 +2,8 @@
 //   一覧は 見出しだけ（だれが・何を・いつ）。なりかた・覚えかたは その 行で「見る」を おした 時だけ 出る（ネタバレ よけ）
 //   まだ 見ていない 知らせが あると メニューに ●（キャラごとの c.boardSeen）。
 //   だれかの 知らせが のると、遊んでいる 人に 小さな 知らせ（戦いの 間は 戦いが おわってから）
-import { el, esc, toast } from './dom.js?v=b4a0d7e779b4';
-import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=b4a0d7e779b4';
+import { el, esc, toast } from './dom.js?v=b6dbc6652e7c';
+import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=b6dbc6652e7c';
 
 export const BOARD_TOAST = '家族の掲示板に、\n新しい知らせがあります';
 const TOAST_GAP = 8000;

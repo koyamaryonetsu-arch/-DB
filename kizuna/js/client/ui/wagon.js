@@ -1,18 +1,18 @@
 // 馬車の がめん: たたかいの「いれかえ」「総入れかえ」・メニューの「仲間」→「総入れかえ」「馬車」・酒場の 乗りかえ
 //   きまりは shared/data/wagon.js と shared/world/wagon.js
-import { el, esc, toast, ListMenu } from './dom.js?v=b4a0d7e779b4';
-import { WAGON_SLOTS, wagonMapOk } from '../../shared/data/wagon.js?v=b4a0d7e779b4';
-import { COMPANION_SLOTS } from '../../shared/data/companions.js?v=b4a0d7e779b4';
-import { MAPS } from '../../shared/maps/index.js?v=b4a0d7e779b4';
-import { jobLabel } from '../../shared/job-label.js?v=b4a0d7e779b4';
-import { MONSTERS } from '../../shared/data/monsters.js?v=b4a0d7e779b4';
+import { el, esc, toast, ListMenu } from './dom.js?v=b6dbc6652e7c';
+import { WAGON_SLOTS, wagonMapOk } from '../../shared/data/wagon.js?v=b6dbc6652e7c';
+import { COMPANION_SLOTS } from '../../shared/data/companions.js?v=b6dbc6652e7c';
+import { MAPS } from '../../shared/maps/index.js?v=b6dbc6652e7c';
+import { jobLabel } from '../../shared/job-label.js?v=b6dbc6652e7c';
+import { MONSTERS } from '../../shared/data/monsters.js?v=b6dbc6652e7c';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon } from '../../shared/data/variants.js?v=b4a0d7e779b4';
-import { computeStats } from '../../shared/stats.js?v=b4a0d7e779b4';
-import { faceURL } from '../field.js?v=b4a0d7e779b4';
-import { wagonSprite } from '../render/wagon.js?v=b4a0d7e779b4';
-import { request } from './shop.js?v=b4a0d7e779b4';
-import { shownEquip } from '../../shared/look-equip.js?v=b4a0d7e779b4';
+import { colorMon } from '../../shared/data/variants.js?v=b6dbc6652e7c';
+import { computeStats } from '../../shared/stats.js?v=b6dbc6652e7c';
+import { faceURL } from '../field.js?v=b6dbc6652e7c';
+import { wagonSprite } from '../render/wagon.js?v=b6dbc6652e7c';
+import { request } from './shop.js?v=b6dbc6652e7c';
+import { shownEquip } from '../../shared/look-equip.js?v=b6dbc6652e7c';
 
 const isFam = (k) => String(k || '').startsWith('fam:');
 const BATTLE_MAX = 1 + COMPANION_SLOTS; // 戦う 仲間（自分を ふくめて）
@@ -372,7 +372,7 @@ export function arrangeUI(game, { send } = {}) {
         q.textContent = 'これでいい？';
         items = [
           { html: '<span class="good">はい</span> <span class="muted small">（このならびにする）</span>', value: '#ok' },
-          { label: 'ひとつもどす', value: '#undo' },
+          { label: '一つもどす', value: '#undo' },
           { label: '最初から選びなおす', value: '#reset' },
           { label: 'やめる', value: '#quit' },
         ];
@@ -385,7 +385,7 @@ export function arrangeUI(game, { send } = {}) {
         } else q.append(`${n}番目（馬車）に乗るのはだれ？`);
         items = members.map(rowOf);
         if (canClose()) items.push({ html: '<span class="gold">戦う仲間はここまで</span> <span class="muted small">（残りは馬車へ）</span>', value: '#close' });
-        if (party.length) items.push({ label: 'ひとつもどす', value: '#undo' });
+        if (party.length) items.push({ label: '一つもどす', value: '#undo' });
         items.push({ label: 'やめる', value: '#quit' });
       }
       if (!menu) {
@@ -474,7 +474,7 @@ export function wagonMenuView(menu, active) {
   items.push(...party.map((x) => ({ ...row(x), sec: 'party', label: x.name })));
   const note = !lead ? 'パーティーの馬車はリーダーのもの。自分の馬車の乗り換えは、自分がリーダーのときか酒場でできる。'
     : !here ? '馬車は入り口で待っている。\n洞窟や塔の中では乗り換えられない。'
-      : '馬車の仲間は戦いに出なくても、戦った仲間と同じ経験値をもらえる（洞窟や塔の中では、入り口で待っているので半分）。家族のキャラも乗れる。\n戦いの中でも「いれかえ」で入れ替えられる。\n酒場で待っている仲間とは、ルミナの町の酒場で乗り換える。';
+      : '馬車の仲間は戦いに出なくても、戦った仲間と同じ経験値をもらえる（洞窟や塔の中では、入り口で待っているので半分）。家族のキャラも乗れる。\n戦いの中でも「入れ替え」で入れ替えられる。\n酒場で待っている仲間とは、ルミナの町の酒場で乗り換える。';
   if (!active) {
     for (const it of items) {
       if (it.value === '#arrange') continue;

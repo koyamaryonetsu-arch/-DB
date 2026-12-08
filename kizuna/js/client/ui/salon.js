@@ -1,13 +1,13 @@
 // 美容室（ドラクエ風の カウンター）
 //   「どんなご用でしょう？」→ かみがた／かみの色／目もと／はだの色 を えらぶ（みぎに 大きな みほん。くるくる 回る）
 //   → 決める →「〇〇ゴールドになりますが、よろしいですか？」はい／いいえ → サーバーで たしかめて 変わる
-import { el, esc } from './dom.js?v=b4a0d7e779b4';
-import { Counter } from './counter.js?v=b4a0d7e779b4';
-import { request } from './shop.js?v=b4a0d7e779b4';
-import { boardIconURL } from '../render/boards.js?v=b4a0d7e779b4';
-import { previewCache } from '../render/hero.js?v=b4a0d7e779b4';
-import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js?v=b4a0d7e779b4';
-import { shownEquip } from '../../shared/look-equip.js?v=b4a0d7e779b4';
+import { el, esc } from './dom.js?v=b6dbc6652e7c';
+import { Counter } from './counter.js?v=b6dbc6652e7c';
+import { request } from './shop.js?v=b6dbc6652e7c';
+import { boardIconURL } from '../render/boards.js?v=b6dbc6652e7c';
+import { previewCache } from '../render/hero.js?v=b6dbc6652e7c';
+import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js?v=b6dbc6652e7c';
+import { shownEquip } from '../../shared/look-equip.js?v=b6dbc6652e7c';
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const PARTS = [
@@ -27,7 +27,7 @@ function previewBox(game) {
   const fee = el('div', { class: 'small gold' });
   const box = el('div', { class: 'salon-info' },
     el('div', { class: 'salon-pv' },
-      el('div', { class: 'salon-col' }, el('div', { class: 'small muted', text: 'いま' }), now),
+      el('div', { class: 'salon-col' }, el('div', { class: 'small muted', text: '今' }), now),
       el('div', { class: 'salon-col main' }, el('div', { class: 'small gold', text: '変えたあと' }), big)),
     label, fee, note);
   const cache = previewCache(24);
@@ -129,7 +129,7 @@ export async function salonUI(game, data) {
       value: x.id,
       label: x.name,
       html: x.hex ? `<span class="salon-sw" style="background:${x.hex}"></span>${esc(x.name)}` : esc(x.name),
-      right: x.id === lookIds(game.me.look)[part.key] ? 'いま' : '',
+      right: x.id === lookIds(game.me.look)[part.key] ? '今' : '',
       rightCls: 'muted',
     }));
     const pick = await ct.pick(rows, {

@@ -6,10 +6,10 @@
 // ・え: 隊長が カードに もどって ちらばる（コマ 2・3）
 // ・コマンド: いちばん 上に「アルゴルにたのむ」（食べられる・おなかいっぱい）→ どのカード？（1回で 決定）
 // ・えんしゅつ: アルゴルの 絵（今 ある 少年の 絵 c10c_algol）が カードの 上に 出て、ぱくっと 食べる
-import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_ACE, C11C_GUARD, ACE_SHORT, MECHA_NAME } from '../shared/data/monsters-c11c.js?v=b4a0d7e779b4';
-import { TANOMU } from '../shared/data/abilities-c11c.js?v=b4a0d7e779b4';
-import { C11C_CMD_B } from '../shared/maps/c11c-flags.js?v=b4a0d7e779b4';
-import { monsterCanvas } from './render/monsters.js?v=b4a0d7e779b4';
+import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_ACE, C11C_GUARD, ACE_SHORT, MECHA_NAME } from '../shared/data/monsters-c11c.js?v=b6dbc6652e7c';
+import { TANOMU } from '../shared/data/abilities-c11c.js?v=b6dbc6652e7c';
+import { C11C_CMD_B } from '../shared/maps/c11c-flags.js?v=b6dbc6652e7c';
+import { monsterCanvas } from './render/monsters.js?v=b6dbc6652e7c';
 
 export const C11C_CMD = C11C_CMD_B;
 // 前ぶれの バナーを 自分で 出す（client/battle-c8r.js の C8R_OWN_TELE に まぜる）
@@ -149,7 +149,7 @@ export function c11cHtml(foes = [], allies = [], me = null) {
     if (!left.length) tx = '隊長が、次のカードをならべるぞ。';
     else if (nx?.up && nx.s === 'comet' && nx.aim === me) { tx = `次は、ほうき星！ねらいは、あなた！「防御」か「アルゴルにたのむ」！`; cls += ' warn'; }
     else if (ace.eatOk11c && left.some((k) => k.up && (k.s === 'comet' || k.s === 'moon'))) { tx = 'こわいカードが見える！「アルゴルにたのむ」で、食べてもらおう！'; cls += ' warn'; }
-    else if (hidden && ace.eatOk11c) tx = 'うら向きのカードは、スピカの「てらす」で見える。';
+    else if (hidden && ace.eatOk11c) tx = 'うら向きのカードは、スピカの「照らす」で見える。';
     else if (nx?.up && nx.s === 'moon') tx = '次は、月のカード。みんなに小さなダメージ。';
     else if (nx?.up && nx.s === 'star') tx = '次は、星のカード。みんなにダメージ。「防御」で減らせる。';
     else if (ace.guards11c) tx = '兵隊は、1体ずつねらってたおそう。';
@@ -376,7 +376,7 @@ export function c11cCmdItems(scene, a) {
   const nx = left[0];
   if (ace?.eatOk11c && left.some((k) => k.up && k.s === 'comet')) info = 'ほうき星のカードが見える！「アルゴルにたのむ」で、食べてもらおう。';
   else if (ace?.eatOk11c && left.some((k) => k.up && k.s === 'moon')) info = '月のカードが見える。食べてもらうか、「防御」で防ごう。';
-  else if (ace?.eatOk11c && left.some((k) => !k.up)) info = 'うら向きのカードは、スピカの「てらす」で見える。';
+  else if (ace?.eatOk11c && left.some((k) => !k.up)) info = 'うら向きのカードは、スピカの「照らす」で見える。';
   else if (nx?.up && nx.s === 'comet' && nx.aim === a.id) info = '次は、あなたにほうき星！「防御」で身を守ろう。';
   return { items, info };
 }

@@ -12,12 +12,12 @@
 import {
   MISSIONS, WEEK_PICK, weekNo, weekStart, daysLeft, missionText, openKinds, pickWeek, weekReward,
   MILESTONES, milestoneOf, nextMilestone, earnedOf, wornTitle, DAY_MS,
-} from '../data/missions.js?v=b4a0d7e779b4';
-import { MONSTERS } from '../data/monsters.js?v=b4a0d7e779b4';
-import { ITEMS } from '../data/items.js?v=b4a0d7e779b4';
-import { MAPS } from '../maps/index.js?v=b4a0d7e779b4';
-import { addItem } from '../stats.js?v=b4a0d7e779b4';
-import { partyOf } from './party.js?v=b4a0d7e779b4';
+} from '../data/missions.js?v=b6dbc6652e7c';
+import { MONSTERS } from '../data/monsters.js?v=b6dbc6652e7c';
+import { ITEMS } from '../data/items.js?v=b6dbc6652e7c';
+import { MAPS } from '../maps/index.js?v=b6dbc6652e7c';
+import { addItem } from '../stats.js?v=b6dbc6652e7c';
+import { partyOf } from './party.js?v=b6dbc6652e7c';
 
 const HIST_MAX = 12;
 const FLOOR_MAX = 300;
@@ -370,11 +370,11 @@ export function missionClaim(world, c, which = 'cur') {
 // しょうごうを つける（n … もらった しょうごうの 週。0 で はずす）
 export function missionWear(c, n) {
   const list = earnedOf(c);
-  if (!list.length) return { ok: false, text: 'しょうごうは、まだありません' };
+  if (!list.length) return { ok: false, text: '称号は、まだありません' };
   const m = list.find((x) => x.n === n);
-  if (n && !m) return { ok: false, text: 'そのしょうごうは、まだありません' };
+  if (n && !m) return { ok: false, text: 'その称号は、まだありません' };
   c.famm = n ? { t: c.famm.t, w: n } : { t: c.famm.t };
-  return { ok: true, text: m ? `称号「${m.title}」をつけた` : 'しょうごうをはずした' };
+  return { ok: true, text: m ? `称号「${m.title}」をつけた` : '称号を外した' };
 }
 
 // クライアントからの { t: 'mission', action }（world.js の handle）。返事は いつも { t: 'mission', ... }

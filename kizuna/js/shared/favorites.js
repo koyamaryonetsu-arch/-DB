@@ -11,11 +11,11 @@
 //     まだ セットの ない 職業は「おすすめ」で うめる（favRecommend）
 //   ・上の 技を 覚えたら（stats.js の gainJobBattles・ひらめき）、同じ 系れつの 下の 技を 入れかえる（favLearned。skill-line.js）
 //   ・前の セーブ: 今の お気に入りが 今の 職業の セット（16こを こえて いたら 前から 16こ。world/save.js の repairChar → favRepair）
-import { ABILITIES, abilityRole, ELEMENT_ORDER } from './data/abilities.js?v=b4a0d7e779b4';
-import { JOBS } from './data/jobs.js?v=b4a0d7e779b4';
-import { skillStdPower } from './skill-sort.js?v=b4a0d7e779b4';
-import { effectTab } from './skill-tabs.js?v=b4a0d7e779b4';
-import { skillSupersedes, lineTops } from './skill-line.js?v=b4a0d7e779b4';
+import { ABILITIES, abilityRole, ELEMENT_ORDER } from './data/abilities.js?v=b6dbc6652e7c';
+import { JOBS } from './data/jobs.js?v=b6dbc6652e7c';
+import { skillStdPower } from './skill-sort.js?v=b6dbc6652e7c';
+import { effectTab } from './skill-tabs.js?v=b6dbc6652e7c';
+import { skillSupersedes, lineTops } from './skill-line.js?v=b6dbc6652e7c';
 
 export const FAV_MAX = 16;
 
