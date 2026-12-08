@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { JOBS, JOB_MAX_LEVEL, jobBattlesForLevel } from '../public/js/shared/data/jobs.js';
-import { FAV_MAX, FAV_FULL_TEXT, favLearned, favRecommend, favRepair, favSwitchJob, favSetOf } from '../public/js/shared/favorites.js';
+import { FAV_MAX, FAV_FULL_TEXT, FAV_FULL_TEXTS, favGroup, favLearned, favRecommend, favRepair, favSwitchJob, favSetOf } from '../public/js/shared/favorites.js';
 import { skillSupersedes, sameSkillLine, lineTops } from '../public/js/shared/skill-line.js';
 import { skillTabs, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../public/js/shared/skill-tabs.js';
 import { upgradeSave } from '../public/js/shared/world/save.js';
@@ -37,7 +37,8 @@ function charWith(job, jobs, favorites) {
 // ───────────── 1. 数と 知らせ ─────────────
 test('お気に入りは 1セット 16こ・いっぱいの 知らせ（新しい 漢字の 決まり）', () => {
   assert.equal(FAV_MAX, 16);
-  assert.equal(FAV_FULL_TEXT, 'お気に入りは1つの職業で16個まで。「お気に入り」のタブで、使わない技を外してから入れよう。');
+  // 第120回 R10: 呪文・技 それぞれ 16こ。FAV_FULL_TEXT は 技の ほうの 文（呪文は FAV_FULL_TEXTS.spell。test/fav-r120.test.js）
+  assert.equal(FAV_FULL_TEXT, '技のお気に入りは16個まで。「お気に入り」のタブで、使わない技を外してから入れよう。');
   assert.doesNotMatch(FAV_FULL_TEXT, /\s/);
   // 小学校で 習う 漢字（個・外）は 漢字。まぜ書き なし
   assert.deepEqual(checkText(FAV_FULL_TEXT).filter((p) => p.kind !== 'kana'), []);
@@ -69,9 +70,10 @@ test('技の 系れつ: 同じ 相手・属性・効果で 強く、名前が �
 
 // ───────────── 3. 上の 技を 覚えたら 入れかえ ─────────────
 test('上の 技を 覚えた: お気に入りの 下の 技を 同じ 場所で 入れ替え（わくを 食わない）・ほかの 職業の セットも', () => {
-  const c = { job: 'mage', favorites: ['hoimi', 'mera', 'hyado'], favSets: { priest: ['mera', 'merami', 'bagi'], warrior: ['daichi'] } };
+  // 第120回 R10: 自分で 並び替えた セット（お任せの 並びで ない）は 同じ 場所。お任せの ままの セットは お任せの 並び（test/fav-r120.test.js）
+  const c = { job: 'mage', favorites: ['mera', 'hoimi', 'hyado'], favSets: { priest: ['mera', 'merami', 'bagi'], warrior: ['daichi'] } };
   assert.equal(favLearned(c, ['merazoma']), true);
-  assert.deepEqual(c.favorites, ['hoimi', 'merazoma', 'hyado'], '同じ 場所');
+  assert.deepEqual(c.favorites, ['merazoma', 'hoimi', 'hyado'], '同じ 場所');
   assert.deepEqual(c.favSets.priest, ['merazoma', 'bagi'], '下の 技が 2つ あれば 1つに');
   assert.deepEqual(c.favSets.warrior, ['daichi']);
   // もう 上の 技が ある セットは 下の 技を 外す
@@ -174,24 +176,26 @@ test('転職（サーバー）→ 戦い: その 職業の お気に入りが �
   const c = bot.s.char;
   gainExp(c, expForLevel(30) - c.exp);
   for (const j of ['mage', 'priest', 'warrior', 'monk']) c.jobs[j] = { lv: JOB_MAX_LEVEL, b: 0 };
+  // 第120回 R10: 新しく 入れた 技は お任せの 位置（回復が 攻撃の 前）
   for (const id of ['mera', 'hoimi']) bot.send({ t: 'menu', action: 'favorite', who: 'self', id, op: 'add' });
-  assert.deepEqual(c.favorites, ['mera', 'hoimi']);
+  assert.deepEqual(c.favorites, ['hoimi', 'mera']);
   bot.send({ t: 'svc', kind: 'jobChange', job: 'sage' });
   assert.equal(c.job, 'sage');
-  assert.deepEqual(c.favSets.mage, ['mera', 'hoimi']);
+  assert.deepEqual(c.favSets.mage, ['hoimi', 'mera']);
   assert.ok(c.favorites.includes('sg_behoma'));
   assert.deepEqual(bot.char.favorites, c.favorites, '画面の キャラにも');
   const a = allyFromCharacter(c);
   assert.deepEqual(a.favs, c.favorites);
-  // 賢者の セットで いっぱい（16こ）なら 入れられない
-  c.favorites = learnedAbilities(c).filter((id) => !ABILITIES[id].fieldOnly).slice(0, FAV_MAX);
-  const id = learnedAbilities(c).find((x) => !c.favorites.includes(x));
+  // 賢者の セットで いっぱい（第120回 R10: 呪文 16こ）なら 入れられない
+  const spells = learnedAbilities(c).filter((id) => !ABILITIES[id].fieldOnly && favGroup(id) === 'spell');
+  c.favorites = spells.slice(0, FAV_MAX);
+  const id = spells.find((x) => !c.favorites.includes(x));
   bot.send({ t: 'menu', action: 'favorite', who: 'self', id, op: 'add' });
   assert.equal(lastMenu(bot).ok, false);
-  assert.equal(lastMenu(bot).text, FAV_FULL_TEXT);
+  assert.equal(lastMenu(bot).text, FAV_FULL_TEXTS.spell);
   // 魔法使いに もどると 前の セット
   bot.send({ t: 'svc', kind: 'jobChange', job: 'mage' });
-  assert.deepEqual(c.favorites, ['mera', 'hoimi']);
+  assert.deepEqual(c.favorites, ['hoimi', 'mera']);
   assert.equal(c.favSets.sage.length, FAV_MAX);
 });
 
@@ -211,17 +215,18 @@ function oldSave() {
   };
 }
 
-test('前の セーブ: お気に入りは 今の 職業の セット（16こを 越えたら 前から 16こ）。何回 読んでも 同じ', () => {
+// 第120回 R10: 呪文・技 それぞれ 16こ まで に なった ので、OLD20（呪文 14・技 6）は 全部 のこる（ならびも そのまま）
+test('前の セーブ: お気に入りは 今の 職業の セット（16こを 越えたら 前から 16こ → 第120回 呪文・技 それぞれ 16こ）。何回 読んでも 同じ', () => {
   const { data } = upgradeSave(oldSave());
   const c = data.characters.c_old;
-  assert.deepEqual(c.favorites, OLD20.slice(0, 16), '知らない 技は のぞいて 前から 16こ');
+  assert.deepEqual(c.favorites, OLD20, '知らない 技は のぞいて 全部（呪文 14・技 6）');
   assert.equal(c.favSets, undefined, 'ほかの 職業の セットは まだ ない（転職した 時に できる）');
   const again = upgradeSave(JSON.parse(JSON.stringify(data))).data.characters.c_old;
   assert.deepEqual(again, c);
   // favSets の 手直し: 今の 職業の 物・知らない 職業は 消す・16こまで
   const d = { job: 'mage', favorites: ['mera'], favSets: { mage: ['hoimi'], no_job: ['mera'], priest: [...OLD20] } };
   favRepair(d);
-  assert.deepEqual(d.favSets, { priest: OLD20.slice(0, 16) });
+  assert.deepEqual(d.favSets, { priest: OLD20 });
   const e = { job: 'mage', favSets: 'x' };
   favRepair(e);
   assert.equal(e.favSets, undefined);
@@ -234,11 +239,11 @@ test('前の セーブ（サーバー: server/storage.js の FileStorage）', as
   const storage = new FileStorage(dir);
   const world = new GameWorld({ offline: false, rng: makeRng(1), rateLimit: false, storage });
   const c = world.data.characters.c_old;
-  assert.deepEqual(c.favorites, OLD20.slice(0, 16));
+  assert.deepEqual(c.favorites, OLD20);
   world.markDirty();
   world.saveNow();
   const saved = JSON.parse(fs.readFileSync(path.join(dir, 'save.json'), 'utf8'));
-  assert.deepEqual(saved.characters.c_old.favorites, OLD20.slice(0, 16), 'セーブに のる');
+  assert.deepEqual(saved.characters.c_old.favorites, OLD20, 'セーブに のる');
   world.stop?.();
 });
 
@@ -248,10 +253,10 @@ test('前の セーブ（一人モード: client/offline.js）', () => {
   const storage = makeOfflineStorage(backend);
   const world = new GameWorld({ offline: true, rng: makeRng(2), rateLimit: false, storage });
   const c = world.data.characters.c_old;
-  assert.deepEqual(c.favorites, OLD20.slice(0, 16));
+  assert.deepEqual(c.favorites, OLD20);
   world.markDirty();
   world.saveNow();
-  assert.deepEqual(JSON.parse(mem.get('kizuna_offline_save_v1')).characters.c_old.favorites, OLD20.slice(0, 16));
+  assert.deepEqual(JSON.parse(mem.get('kizuna_offline_save_v1')).characters.c_old.favorites, OLD20);
   world.stop?.();
 });
 
@@ -296,10 +301,11 @@ test('メニューの お気に入り: 職業の 名前と 数（16個）・新�
   const m = src('js/client/ui/menu.js');
   const fav = m.slice(m.indexOf("    if (mode === 'fav') {"), m.indexOf("    if (mode === 'dual') {"));
   assert.match(fav, /\$\{jobLabel\(c\.job, c\) \|\| ''\}のお気に入り/);
-  assert.match(fav, /` \$\{favs\.length\}\/\$\{FAV_MAX\}個`/);
+  // 第120回 R10: 呪文・技 それぞれの 数
+  assert.match(fav, /` 呪文 \$\{favCount\(favs, 'spell'\)\}\/\$\{FAV_MAX\}個・技 \$\{favCount\(favs, 'skill'\)\}\/\$\{FAV_MAX\}個`/);
   assert.match(fav, /転職すると、その職業のお気に入りになる。/);
-  assert.match(m, /★ お気に入りに入れる（\$\{FAV_MAX\}個でいっぱい）/);
-  for (const t of ['転職すると、その職業のお気に入りになる。', '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と特技に分かれる）。', '戦いで呪文・特技を開くと、初めにこの順で出る。', 'ほかの技', '★お気に入り']) {
+  assert.match(m, /★ お気に入りに入れる（\$\{favGroup\(id\) === 'spell' \? '呪文' : '技'\}は\$\{FAV_MAX\}個でいっぱい）/);
+  for (const t of ['転職すると、その職業のお気に入りになる。', '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と技に分かれる）。', '戦いで呪文・特技を開くと、初めにこの順で出る。', 'ほかの技', '★お気に入り']) {
     assert.deepEqual(checkText(t).filter((p) => p.kind !== 'kana'), [], t);
   }
 });

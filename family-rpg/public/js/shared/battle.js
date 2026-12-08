@@ -12,7 +12,7 @@ import { makeRng } from './rng.js';
 import { colorMon } from './data/variants.js';
 import { ABILITIES, ELEMENT_ORDER, ELEMENT_NAMES } from './data/abilities.js';
 // 第114回 A1班: お気に入りの 数（1セット 16こ）
-import { FAV_MAX } from './favorites.js';
+import { favCap } from './favorites.js';
 // 推理（deduce）で ねらう 属性（第26回の 探ていの 技）
 import { deduceElement } from './data/abilities-jobs6.js';
 import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
@@ -2860,7 +2860,8 @@ export function allyFromCharacter(char, init = {}) {
     cmdOff: cmdOffFor(char, abilities),
     penChar: { job: char.job, jobs: char.jobs },
     // お気に入りの 技（ならび じゅん。第72回で 30 → 60。第114回 A1班: 今の 職業の セット・FAV_MAX〈16〉こ まで。shared/favorites.js）
-    favs: char.species ? [] : (Array.isArray(char.favorites) ? char.favorites.slice(0, FAV_MAX) : []),
+    // 第120回 R10: 呪文・技 それぞれ 16こ まで（favCap）
+    favs: char.species ? [] : (Array.isArray(char.favorites) ? favCap(char.favorites) : []),
     // 技を 使った 回数（ひらめきの もと）と、この たたかいで ひらめいた 技
     use: char.species ? null : { ...(char.skillUse || {}) },
     hiraNew: [],

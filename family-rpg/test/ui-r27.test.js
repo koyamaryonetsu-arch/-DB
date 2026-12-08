@@ -116,7 +116,8 @@ test('長おしの お気に入り: ListMenu の onLong（0.5秒・はなした 
   assert.match(input, /if \(\(start && !this\.hot\?\.\('start'\)\) \|\| \(!yKey && top && !start\)\) this\.emit\('b'\);/);
   const bsrc = src('js/client/battle.js');
   assert.match(bsrc, /this\.menu\.onLong = \(it\) =>/);
-  assert.match(bsrc, /favPopup\(a, id, toggle\)/);
+  // 第120回 R10: ★お気に入りの 行では「並び替え」も（sort）
+  assert.match(bsrc, /favPopup\(a, id, toggle, sort = null\)/);
   assert.match(bsrc, /'★お気に入りに入れる'/);
   assert.match(bsrc, /'☆お気に入りからはずす'/);
   // せつめいの ひとこと

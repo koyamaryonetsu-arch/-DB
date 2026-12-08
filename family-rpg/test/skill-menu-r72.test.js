@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { JOBS, JOB_MAX_LEVEL } from '../public/js/shared/data/jobs.js';
-import { FAV_MAX, FAV_FULL_TEXT, favApply, favClean, favFull } from '../public/js/shared/favorites.js';
+import { FAV_MAX, FAV_FULL_TEXT, FAV_FULL_TEXTS, favApply, favClean, favFull, favGroup, favFullText } from '../public/js/shared/favorites.js';
 import { favoriteOrder } from '../public/js/shared/world/services.js';
 import { allyFromCharacter } from '../public/js/shared/battle.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -59,39 +59,45 @@ function fakeMenu(bot, answer) {
 }
 
 // ───────────── 1. お気に入り ─────────────
-test('お気に入りの 決まり: 16こ まで（第114回。前は 60こ）・重ならない・ない 技は だめ・いっぱいの ときは 覚えていない 技を さきに すてる', () => {
+// 第120回 R10: 呪文・技 それぞれ 16こ（テストは 同じ まとまりの 技で 同じ ことを 見る。新しく 入れた 技は お任せの 位置）
+test('お気に入りの 決まり: 16こ まで（第114回。前は 60こ。第120回 呪文・技 それぞれ）・重ならない・ない 技は だめ・いっぱいの ときは 覚えていない 技を さきに すてる', () => {
   assert.equal(FAV_MAX, 16);
-  assert.match(FAV_FULL_TEXT, /1つの職業で16個まで/);
+  assert.match(FAV_FULL_TEXTS.spell, /^呪文のお気に入りは16個まで/);
+  assert.match(FAV_FULL_TEXT, /^技のお気に入りは16個まで/);
   assert.doesNotMatch(FAV_FULL_TEXT, /\s/, '空白なし');
   assert.deepEqual(favClean(['mera', 'mera', 'no_such', 3, 'hoimi']), ['mera', 'hoimi']);
-  assert.deepEqual(favApply(['mera'], 'hoimi', 'add'), { ok: true, list: ['mera', 'hoimi'] });
+  assert.deepEqual(favApply(['mera'], 'hoimi', 'add'), { ok: true, list: ['hoimi', 'mera'] }, '回復は 攻撃の 前（お任せの 位置）');
+  assert.deepEqual(favApply(['mera'], 'daichi', 'add'), { ok: true, list: ['mera', 'daichi'] }, '技は 呪文の 後ろ');
   assert.deepEqual(favApply(['mera', 'hoimi'], 'mera', 'add').list, ['mera', 'hoimi'], 'もう 入っている');
   assert.deepEqual(favApply(['mera', 'hoimi'], 'mera', 'remove').list, ['hoimi']);
   assert.deepEqual(favApply(['mera', 'hoimi'], 'hoimi', 'up').list, ['hoimi', 'mera']);
   assert.deepEqual(favApply(['mera', 'hoimi'], 'hoimi', 'down').list, ['mera', 'hoimi'], 'はしで とまる');
   assert.equal(favApply(['mera'], 'no_such', 'add').ok, false);
   assert.equal(favApply(['mera'], 'hoimi', 'xx').ok, false);
-  const ids = Object.keys(ABILITIES);
+  const ids = Object.keys(ABILITIES).filter((x) => favGroup(x) === 'skill');
   const full = ids.slice(0, FAV_MAX);
   // いっぱいの 1つ 前（15こ）なら 入る
   assert.equal(favApply(ids.slice(0, FAV_MAX - 1), ids[100], 'add').ok, true, '15こ なら 入る');
+  // ちがう まとまり（呪文）は 技が 16こ でも 入る
+  assert.equal(favApply(full, 'mera', 'add').ok, true, '呪文は べつ');
   const r = favApply(full, ids[100], 'add');
   assert.equal(r.ok, false);
   assert.equal(r.full, true);
   assert.deepEqual(r.list, full, 'いっぱいの ときは かわらない');
-  assert.equal(favFull(full), true);
-  assert.equal(favFull(full.slice(1)), false);
+  assert.equal(favFull(full, null, ids[100]), true);
+  assert.equal(favFull(full, null, 'mera'), false, '呪文は まだ 入る');
+  assert.equal(favFull(full.slice(1), null, ids[100]), false);
   // 覚えていない 技は 数えない・いっぱいの ときに すてる
   const learned = new Set(full.slice(10));
-  assert.equal(favFull(full, learned), false);
+  assert.equal(favFull(full, learned, ids[100]), false);
   const r2 = favApply(full, ids[100], 'add', learned);
   assert.equal(r2.ok, true);
-  assert.deepEqual(r2.list, [...full.slice(10), ids[100]]);
-  // ならびの まとめ（op: order）も 16こ まで
+  assert.deepEqual(r2.list.slice().sort(), [...full.slice(10), ids[100]].sort());
+  // ならびの まとめ（op: order）も 16こ まで（呪文・技 それぞれ）
   assert.deepEqual(favoriteOrder(full, full.slice().reverse()), full.slice().reverse());
   const over = ids.slice(0, FAV_MAX + 1);
   assert.equal(favoriteOrder(over, over.slice().reverse()), null);
-  // 戦いの 人の お気に入りも 16こ（shared/battle.js の allyFromCharacter）
+  // 戦いの 人の お気に入りも 16こ（shared/battle.js の allyFromCharacter。呪文・技 それぞれ）
   const a = allyFromCharacter({ name: 'x', job: 'mage', jobs: { mage: { lv: 1 } }, level: 1, hp: 10, mp: 10, equip: {}, favorites: over });
   assert.equal(a.favs.length, FAV_MAX);
 });
@@ -137,7 +143,9 @@ test('覚えた技の 窓 → ★お気に入りに入れる: サーバーにも
 });
 
 test('お気に入りが いっぱい（16こ。第114回 前は 60こ）: 窓の「★ お気に入りに入れる」は うすく・わけを 出す。サーバーも 断って わけを 返す', async () => {
-  const { world, bot, c, learned } = await veteran();
+  const { world, bot, c, learned: all } = await veteran();
+  // 第120回 R10: 呪文・技 それぞれ 16こ。同じ まとまり（技）で いっぱいに する
+  const learned = all.filter((x) => favGroup(x) === 'skill');
   c.favorites = learned.slice(0, FAV_MAX);
   world.sendSelf(bot.s);
   const id = learned[FAV_MAX + 3];
@@ -145,7 +153,7 @@ test('お気に入りが いっぱい（16こ。第114回 前は 60こ）: 窓�
   await m.skillAsk(m.game.me, id, { use: null });
   const add = asked[0].items.find((x) => x.value === 'add');
   assert.equal(add.disabled, true);
-  assert.equal(add.label, `★ お気に入りに入れる（${FAV_MAX}個でいっぱい）`);
+  assert.equal(add.label, `★ お気に入りに入れる（技は${FAV_MAX}個でいっぱい）`);
   assert.equal(asked[0].opts.note.text, FAV_FULL_TEXT);
   // はずす のは できる
   const fav = learned[0];
@@ -158,11 +166,11 @@ test('お気に入りが いっぱい（16こ。第114回 前は 60こ）: 窓�
   assert.equal(c.favorites.length, FAV_MAX);
   assert.ok(!c.favorites.includes(id));
   // 覚えていない 技が まじっている ときは それを すてて 入れる
-  c.favorites = [...Object.keys(ABILITIES).filter((x) => !learned.includes(x)).slice(0, 5), ...learned.slice(0, FAV_MAX - 5)];
+  c.favorites = [...Object.keys(ABILITIES).filter((x) => !all.includes(x) && favGroup(x) === 'skill').slice(0, 5), ...learned.slice(0, FAV_MAX - 5)];
   bot.send({ t: 'menu', action: 'favorite', who: 'self', id, op: 'add' });
   assert.equal(lastMenu(bot).ok, true);
   assert.ok(c.favorites.includes(id));
-  assert.ok(c.favorites.every((x) => learned.includes(x)));
+  assert.ok(c.favorites.every((x) => all.includes(x)));
 });
 
 test('お気に入りを かえる 所（覚えた技・回復・回復以外・お気に入り・戦い）: どこも サーバーの 返事を まってから つくりなおす・いっぱいは 断る', () => {
@@ -176,13 +184,14 @@ test('お気に入りを かえる 所（覚えた技・回復・回復以外・
   assert.ok(mn.indexOf('  sendFav(') > mn.indexOf('  skillsView('), 'ほかの テストが 見る ところ');
   assert.match(send, /favApply\(c\.favorites, id, op, new Set\(learnedAbilities\(c\)\)\)/);
   assert.match(send, /return this\.menuCall\(\{ t: 'menu', action: 'favorite', who: who \|\| 'self', id, op \}\)/);
-  assert.match(send, /toast\(FAV_FULL_TEXT\)/);
+  assert.match(send, /toast\(favFullText\(id\)\)/);
   const b = src('js/client/battle.js');
   const tf = b.slice(b.indexOf('  toggleFav(a, id) {'), b.indexOf('  // keep: お気に入りを かえた ときなど'));
-  assert.match(tf, /if \(on && favFull\(favs, new Set\(a\.abilities \|\| \[\]\)\)\) \{\s*toast\(FAV_FULL_TEXT\)/);
+  // 第120回 R10: サーバーと 同じ favApply（呪文・技 それぞれ 16こ・お任せの 位置）
+  assert.match(tf, /const r = favApply\(prev, id, on \? 'add' : 'remove', new Set\(a\.abilities \|\| \[\]\)\);\s*if \(!r\.ok\) \{\s*if \(r\.full\) \{\s*toast\(favFullText\(id\)\)/);
   assert.match(tf, /this\.localFavs\.set\(a\.id, prev\)/, 'サーバーが ことわったら 手元も もどす');
   const sv = src('js/shared/world/services.js');
-  assert.match(sv, /const r = favApply\(who\.favorites, id, msg\.op, new Set\(learnedAbilities\(who\)\)\);\s*if \(!r\.ok\) return reply\(false, r\.full \? FAV_FULL_TEXT : ''\);/);
+  assert.match(sv, /const r = favApply\(who\.favorites, id, msg\.op, new Set\(learnedAbilities\(who\)\)\);[^]*?if \(!r\.ok\) return reply\(false, r\.full \? favFullText\(id\) : ''\);/);
   assert.doesNotMatch(sv, /favorites = list\.slice\(0, 30\)/);
 });
 

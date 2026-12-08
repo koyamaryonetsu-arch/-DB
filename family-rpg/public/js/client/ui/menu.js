@@ -47,7 +47,9 @@ import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillin
 // 第71回: 命令の 一覧に 出さない 技（cmdOff）と オートで 使わない 技（autoOff）を 分けた
 // 第118回 R2（M4）: 1つの「使わない 技」に まとめた（オートでも 自分で 選ぶ 時も 出ない。shared/cmd-off.js の offList）
 import { cmdOffList, offList } from '../../shared/cmd-off.js';
-import { FAV_MAX, FAV_FULL_TEXT, favApply, favFull } from '../../shared/favorites.js';
+import { FAV_MAX, FAV_GROUPS, favApply, favFull, favFullText, favGroup, favCount, favAutoOrder, favIsAuto } from '../../shared/favorites.js';
+// 第120回 R10: お気に入りの「お任せの並びにもどす」（r120-css.js）
+import { FAV_AUTO_LABEL, FAV_AUTO_INFO } from './r120-css.js';
 import '../battle-buffs.js';
 import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges, statChangesHtml, gearOwnStats, gearRowHtml, gearDetailHtml } from './info.js';
 import { bestEquipPlan, bestTeamOrder, gearChoices, sortGearChoices, GEAR_SORTS, gearScore } from '../../shared/equip-plan.js';
@@ -127,7 +129,8 @@ export function skillTopKeys() {
   return SKILL_TABS.map(([k]) => k);
 }
 // 第69回: お気に入りの ならびの 見出し（戦いの 呪文・特技と おなじ わけかた。client/battle.js の openCommand）
-const FAV_SECS = [['spell', '呪文'], ['skill', '特技']];
+// 第120回 R10: 呪文・技 それぞれ 16こ。見出しは 戦いの ★お気に入りと おなじ「呪文」「技」（shared/favorites.js の FAV_GROUPS）
+const FAV_SECS = FAV_GROUPS;
 
 // 第119回 R6（家族の 声「メニュー表記が、さっぱりしすぎ」）: 第118回 M1 の 9こを、前の 19こに もどした（テストで 見る ので export）
 export const MAIN = [
@@ -1151,7 +1154,7 @@ export class FieldMenu {
       // 第69回: 戦いと おなじ 見え方（呪文・特技の 見出し・戦いの コマンドの 列の 数〈設定の コマンドの 数〉）。
       //   えらぶと「動かす・はずす」。動かす: つかんで 十字キーで となりと 入れかえ（見出しの 中だけ）→ 決定で おく・Bで もとに もどす
       const favs = (c.favorites || []).filter((id) => abilityFor(id, c) && learned.includes(id));
-      const secs = FAV_SECS.map(([k, label]) => ({ k, label, ids: favs.filter((id) => favSection(abilityFor(id, c)) === k) })).filter((x) => x.ids.length);
+      const secs = FAV_SECS.map(([k, label]) => ({ k, label, ids: favs.filter((id) => (favSection(abilityFor(id, c)) || 'skill') === k) })).filter((x) => x.ids.length);
       const cols = battleDensityPref() === 3 ? 3 : 2;
       const gr = this.favGrab;
       if (gr) {
@@ -1162,7 +1165,8 @@ export class FieldMenu {
       }
       const grab = this.favGrab;
       // 第114回 A1班: お気に入りは 職業ごとの セット（16こ まで）。今の 職業の 名前と 数（shared/favorites.js）
-      if (!c.species) box.append(el('div', { class: 'fav-count' }, el('span', { class: 'fc-job', text: `${jobLabel(c.job, c) || ''}のお気に入り` }), ` ${favs.length}/${FAV_MAX}個`, el('div', { class: 'small muted', text: '転職すると、その職業のお気に入りになる。' })));
+      // 第120回 R10: 呪文・技 それぞれの 数（16個ずつ）
+      if (!c.species) box.append(el('div', { class: 'fav-count' }, el('span', { class: 'fc-job', text: `${jobLabel(c.job, c) || ''}のお気に入り` }), ` 呪文 ${favCount(favs, 'spell')}/${FAV_MAX}個・技 ${favCount(favs, 'skill')}/${FAV_MAX}個`, el('div', { class: 'small muted', text: '転職すると、その職業のお気に入りになる。' })));
       if (!favs.length) box.append(el('div', { class: 'muted', text: 'まだお気に入りはない。「覚えた技」で技を選んで「お気に入りに入れる」を選ぼう。' }));
       if (active && favs.length) {
         const items = [];
@@ -1182,6 +1186,8 @@ export class FieldMenu {
             });
           }
         }
+        // 第120回 R10: さいごに「お任せの並びにもどす」（呪文・技 それぞれ 回復 → 強くする・弱くする → 攻撃1体 → 攻撃全体。今が お任せの 時は うすく）
+        if (!grab && !simple) items.push({ label: FAV_AUTO_LABEL, value: '__auto', cls: 'fav-auto', disabled: favIsAuto(favs) });
         const at = grab ? items.findIndex((it) => it.value === grab.ids[grab.pos]) : -1;
         // 画面を つくりなおす（スクロールは そのまま。つかんだ 技が 見えるように）
         const redo = () => {
@@ -1213,8 +1219,12 @@ export class FieldMenu {
         // 第71回: えらんでいる 技（つかんでいる 間は つかんだ 技）の せつめい。戦いの せつめいと おなじ 中身を みじかく（skillCardInfo）
         const info = el('div', { class: 'fav-info' });
         const showInfo = (id) => {
-          const x = id && skillCardInfo(id, c);
           info.innerHTML = '';
+          if (id === '__auto') {
+            info.append(el('div', { class: 'fi-h', text: FAV_AUTO_LABEL }), el('div', { class: 'fi-d', text: FAV_AUTO_INFO }));
+            return;
+          }
+          const x = id && skillCardInfo(id, c);
           if (!x) return;
           const hid = this.cmdHidden(c, id);
           info.append(
@@ -1248,6 +1258,14 @@ export class FieldMenu {
           tapConfirm: touch,
           onMove: (it) => showInfo(it?.value),
           onSelect: async (it) => {
+            // 第120回 R10: お任せの 並びに もどす（今の お気に入りを 並べなおして サーバーへ。op: 'order'）
+            if (it.value === '__auto') {
+              const ids = favAutoOrder(c.favorites || []);
+              this.favFocusId = null;
+              this.sendFavOrder(c, who, ids);
+              this.sfx('confirm');
+              return redo();
+            }
             this.sub.blur();
             // 動かす・お気に入りからはずす・命令の一覧に出さない／出す（第71回）・やめる
             // かんたん表示は skillAsk が「動かす」を 出さない（ならびは そのまま）
@@ -1288,8 +1306,8 @@ export class FieldMenu {
         }
         box.append(el('div', { class: grab ? 'small muted' : 'detail', text: grab
           ? `「${abilityFor(grab.ids[grab.pos], c).name}」をつかんでいる。${touch ? '▲▼◀▶で動かして「置く」。ほかの技をタップすると、そこと入れ替わる。' : '十字キーで動かして、決定でおく。Bでやめる（元にもどる）。'}`
-          : simple ? '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と特技に分かれる）。選ぶと「お気に入りからはずす」を選べる。'
-            : '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と特技に分かれる）。選ぶと「動かす」「外す」「使わない」を選べる。動かすと、つかんだ技を十字キーで動かせる。' }));
+          : simple ? '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と技に分かれる）。選ぶと「お気に入りからはずす」を選べる。'
+            : '戦いで呪文・特技を開くと、初めにこの並びで出る（呪文と技に分かれる。戦いの中でも並び替えられる）。選ぶと「動かす」「外す」「使わない」を選べる。動かすと、つかんだ技を十字キーで動かせる。新しく入れた技は、お任せの並びで近い場所に入る。' }));
       } else if (favs.length) {
         for (const sec of secs) box.append(el('div', { class: 'small', text: `${sec.label}：${sec.ids.map((id) => abilityFor(id, c).name).join('、')}` }));
         box.append(el('div', { class: 'detail', text: '戦いで呪文・特技を開くと、初めにこの順で出る。' }));
@@ -1513,7 +1531,7 @@ export class FieldMenu {
     const r = favApply(c.favorites, id, op, new Set(learnedAbilities(c)));
     if (!r.ok) {
       if (r.full) {
-        toast(FAV_FULL_TEXT);
+        toast(favFullText(id));
         this.sfx('buzz');
       }
       return Promise.resolve(false);
@@ -1569,19 +1587,20 @@ export class FieldMenu {
     const fav = (c.favorites || []).includes(id);
     const hidden = this.cmdHidden(c, id);
     // 第72回: お気に入りが いっぱい（FAV_MAX こ）の ときは 入れられない ことと わけを 出す（まえは だまって 入らなかった）
-    const full = !c.species && !fav && favFull(c.favorites, new Set(learnedAbilities(c)));
+    // 第120回 R10: 呪文・技 それぞれ 16こ（その 技の まとまりで 見る）
+    const full = !c.species && !fav && favFull(c.favorites, new Set(learnedAbilities(c)), id);
     // 第78回 3-6: かんたん表示は「使う／お気に入り／やめる」だけ（お気に入りの「動かす」・命令の 一覧の 切りかえを 出さない。
     //   前に 決めた ならび・命令に 出さない 技は そのまま 効く）。自分の キャラの 設定（仲間の 画面も おなじ）
     const simple = menuSimple(this.game.me);
     const items = [];
     if (use) items.push(use.ok ? { label: '使う', value: 'use' } : { label: `使う（${use.why}）`, value: 'use', disabled: true });
     if (!simple) items.push(...pre);
-    if (full) items.push({ label: `★ お気に入りに入れる（${FAV_MAX}個でいっぱい）`, value: 'add', disabled: true });
+    if (full) items.push({ label: `★ お気に入りに入れる（${favGroup(id) === 'spell' ? '呪文' : '技'}は${FAV_MAX}個でいっぱい）`, value: 'add', disabled: true });
     else if (!c.species) items.push({ label: fav ? 'お気に入りからはずす' : '★ お気に入りに入れる', value: fav ? 'remove' : 'add' });
     // 第118回 R2（M4）: 「使わない 技」は 1つ（オートでも 自分で 選ぶ 時も 出ない）
     if (!simple && this.cmdHideable(a)) items.push({ label: hidden ? '戦いで使う' : '戦いで使わない', value: 'cmd' });
     items.push({ label: 'やめる', value: null });
-    const note = [full ? FAV_FULL_TEXT : '', hidden ? (simple ? '今は、戦いで使わない技にしている（詳しい表示で変えられる）。' : '今は、戦いで使わない技にしている（オートでも、自分で選ぶ時も出ない）。') : ''].filter(Boolean).join('\n');
+    const note = [full ? favFullText(id) : '', hidden ? (simple ? '今は、戦いで使わない技にしている（詳しい表示で変えられる）。' : '今は、戦いで使わない技にしている（オートでも、自分で選ぶ時も出ない）。') : ''].filter(Boolean).join('\n');
     return this.pick(a.name, items, note ? { note: { text: note, cls: 'muted' } } : {});
   }
 

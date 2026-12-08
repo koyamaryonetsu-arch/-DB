@@ -17,7 +17,7 @@ import { skillMods } from '../skill-tier.js';
 import { powScaleOf } from '../pow-scale.js';
 import { TACTICS, isTactic } from '../ai.js';
 import { offList, setOffList, toggleOffList } from '../cmd-off.js';
-import { FAV_MAX, FAV_FULL_TEXT, favApply } from '../favorites.js';
+import { FAV_MAX, favApply, favCount, favFullText } from '../favorites.js';
 import { setMenuView } from '../menu-view.js';
 import { tavernInfo, recruitNpc, companionJoin, companionWait, companionRelease, companionRename, companionOf, ensureCompanions, partyOf, setPartyOrder } from './party.js';
 import { salonInfo, salonAction } from './salon.js';
@@ -156,11 +156,13 @@ function ownChar(s, who) {
 }
 
 // 第69回: お気に入りの ならびを まとめて かえる（op: 'order'）。ids が 今の お気に入りと おなじ 技の くみ（FAV_MAX こまで・かさならない）の ときだけ
-//   あたらしい 配列を かえす（だめな ときは null）
+//   あたらしい 配列を かえす（だめな ときは null）。第120回 R10: 呪文・技 それぞれ FAV_MAX こ まで・おまかせに もどす 時も これ
 export function favoriteOrder(cur, ids) {
   const now = Array.isArray(cur) ? cur.filter((x) => ABILITIES[x]) : [];
-  if (!Array.isArray(ids) || ids.length !== now.length || ids.length > FAV_MAX) return null;
+  if (!Array.isArray(ids) || ids.length !== now.length) return null;
   if (ids.some((x) => typeof x !== 'string') || new Set(ids).size !== ids.length) return null;
+  // 第120回 R10: 呪文・技 それぞれ FAV_MAX こ まで
+  if (favCount(ids, 'spell') > FAV_MAX || favCount(ids, 'skill') > FAV_MAX) return null;
   const set = new Set(now);
   if (!ids.every((x) => set.has(x))) return null;
   return ids.slice();
@@ -721,7 +723,8 @@ export function menuAction(world, s, msg) {
       // 第72回: まえは 30こ いっぱいの とき だまって 入れなかった（返事は「入れた」）。
       //   今は FAV_MAX こまで。いっぱいなら 覚えていない 技を すてて、それでも いっぱいなら わけを 返す（shared/favorites.js）
       const r = favApply(who.favorites, id, msg.op, new Set(learnedAbilities(who)));
-      if (!r.ok) return reply(false, r.full ? FAV_FULL_TEXT : '');
+      // 第120回 R10: いっぱいの 知らせは 呪文・技 それぞれ（「呪文のお気に入りは16個まで」など）
+      if (!r.ok) return reply(false, r.full ? favFullText(id) : '');
       who.favorites = r.list;
       // 戦いの 中（長おしで お気に入り。第27回）: 戦いの 人の お気に入りも（つぎの 知らせで 前に もどらない）
       syncFavs(world, who);
