@@ -4,12 +4,12 @@
 //   ・使う（品の use）… 1つの 戦いで その 品 1回（battle-gearfx.js の gearUseCheck・gearUse。u.once・u.used）
 //   ・そろい rule 'party' … 戦いの はじめの 仲間で 数えて、全員に その 段の 強さ（applyPartySets。battle.js の constructor）
 //   どれも 戦いの 中だけ（セーブしない）
-import { GEAR_SETS } from './data/gear-sets.js?v=1d8ae90d6d27';
-import { fxPower, GEAR_FX } from './data/gear-fx.js?v=1d8ae90d6d27';
-import { reachOf, orbOf, wornSetIds, powerTier, addTier } from './gear-r88.js?v=1d8ae90d6d27';
-import { ITEMS, baseItemId } from './data/items.js?v=1d8ae90d6d27';
+import { GEAR_SETS } from './data/gear-sets.js?v=dd0fe2029506';
+import { fxPower, GEAR_FX } from './data/gear-fx.js?v=dd0fe2029506';
+import { reachOf, orbOf, wornSetIds, powerTier, addTier } from './gear-r88.js?v=dd0fe2029506';
+import { ITEMS, baseItemId } from './data/items.js?v=dd0fe2029506';
 // G13班: 百味ビーンズの 味
-import { BEANS } from './data/items-r88-harrypotter.js?v=1d8ae90d6d27';
+import { BEANS } from './data/items-r88-harrypotter.js?v=dd0fe2029506';
 
 // 味方に もたせる もの（battle-gearfx.js の gearFxActor が まぜる）
 export function r88Actor(char) {

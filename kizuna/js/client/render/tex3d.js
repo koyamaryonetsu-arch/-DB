@@ -2,25 +2,25 @@
 // ・タイルの え を 1まいに ならべた「アトラス」
 // ・かべの よこ・うえ、やま、はし など 3D だけで つかう え
 // ・つぼ・さく・かんばん など たてて みせる「もの」の え（せなかは とうめい）
-import { T } from '../../shared/tiles.js?v=1d8ae90d6d27';
-import { tileCanvas } from './tiles.js?v=1d8ae90d6d27';
-import { Painter, prand, makeCanvas, ctxOf, shade } from './pixel.js?v=1d8ae90d6d27';
-import { paintStorm } from './tiles-ch4.js?v=1d8ae90d6d27';
-import { PYRAMID_EXTRAS } from './tiles-pyramid.js?v=1d8ae90d6d27';
+import { T } from '../../shared/tiles.js?v=dd0fe2029506';
+import { tileCanvas } from './tiles.js?v=dd0fe2029506';
+import { Painter, prand, makeCanvas, ctxOf, shade } from './pixel.js?v=dd0fe2029506';
+import { paintStorm } from './tiles-ch4.js?v=dd0fe2029506';
+import { PYRAMID_EXTRAS } from './tiles-pyramid.js?v=dd0fe2029506';
 // 第4章 Step 7: 砂の底の神殿の たてた もの（3色の レバー・水の 柱の ろう・砂の海賊の ほこら）
-import { TEMPLE_PROPS } from './tiles-temple.js?v=1d8ae90d6d27';
-import { LAB_PROPS } from './tiles-lab.js?v=1d8ae90d6d27';
-import { TOWER_PROPS } from './tiles-tower.js?v=1d8ae90d6d27';
-import { KUMOI_PROPS } from './tiles-kumoi.js?v=1d8ae90d6d27';
-import { MEMORY_PROPS } from './tiles-memory.js?v=1d8ae90d6d27';
-import { EARTH_PROPS } from './tiles-earth.js?v=1d8ae90d6d27';
-import { CASTLE_PROPS } from './tiles-castle.js?v=1d8ae90d6d27';
-import { TOP_PROPS } from './tiles-top.js?v=1d8ae90d6d27';
-import { CH6_PROPS } from './tiles-ch6.js?v=1d8ae90d6d27';
+import { TEMPLE_PROPS } from './tiles-temple.js?v=dd0fe2029506';
+import { LAB_PROPS } from './tiles-lab.js?v=dd0fe2029506';
+import { TOWER_PROPS } from './tiles-tower.js?v=dd0fe2029506';
+import { KUMOI_PROPS } from './tiles-kumoi.js?v=dd0fe2029506';
+import { MEMORY_PROPS } from './tiles-memory.js?v=dd0fe2029506';
+import { EARTH_PROPS } from './tiles-earth.js?v=dd0fe2029506';
+import { CASTLE_PROPS } from './tiles-castle.js?v=dd0fe2029506';
+import { TOP_PROPS } from './tiles-top.js?v=dd0fe2029506';
+import { CH6_PROPS } from './tiles-ch6.js?v=dd0fe2029506';
 import {
   canalWallFace, canalWallTop, canalSidePaint, damTopPaint, paintCanalWater, sluiceTopPaint, sluiceBoardPaint, pillarSidePaint, pillarTopPaint, rubbleAtlasPaint,
   CANAL_SUN,
-} from './tiles-canal.js?v=1d8ae90d6d27';
+} from './tiles-canal.js?v=dd0fe2029506';
 
 const TAU = Math.PI * 2;
 

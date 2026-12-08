@@ -15,9 +15,9 @@
 //   stages … 1回で 上がる（下がる）だんかい（上限は battle.js の BUFF_STACK・stackMult の まま）
 //   healMul … 回復の 量（回復の 技・じわじわ回復・生き返らせる ときの HP）
 // サーバーでも ブラウザでも つかう（stats.js の mpCost・battle.js・client/ui/skillinfo.js）
-import { ABILITIES, abilityRole } from './data/abilities.js?v=1d8ae90d6d27';
-import { JOBS } from './data/jobs.js?v=1d8ae90d6d27';
-import { BUFF_ACTS } from './buff-acts.js?v=1d8ae90d6d27';
+import { ABILITIES, abilityRole } from './data/abilities.js?v=dd0fe2029506';
+import { JOBS } from './data/jobs.js?v=dd0fe2029506';
+import { BUFF_ACTS } from './buff-acts.js?v=dd0fe2029506';
 
 export const TIER_MODS = [
   { mpMul: 1, acts: BUFF_ACTS, stages: 1, healMul: 1 },

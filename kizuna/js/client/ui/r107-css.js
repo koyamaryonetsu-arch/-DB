@@ -1,6 +1,6 @@
 // 第107回: 呪文・技の 上の タブ（覚えた技の 見方 2つ）と ひらめき技の 色分けの CSS
 //   （css/style.css は ほかの 人も かえるので、ここで 入れる。よみこんだ ときに 1回だけ。docs/plan-r107-grid.md）
-import { HIRA_CSS } from './hira-view.js?v=1d8ae90d6d27';
+import { HIRA_CSS } from './hira-view.js?v=dd0fe2029506';
 
 const CSS = `
 /* 覚えた技のタブ：「覚えた技」の中に見方の2つ（種類・職業）。L・Rでもこのじゅんに回る */
