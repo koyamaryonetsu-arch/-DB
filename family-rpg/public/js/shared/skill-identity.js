@@ -10,6 +10,9 @@
 //     mag … 魔力（1.0）                magspd … 魔力＋素早さ          holy … 回復魔力       sage … 魔力＋回復魔力
 //     mp … のこりの MP（多いほど）      crew … 生きて いる 仲間の 数（4人で 1.0）
 //     gauge・foe … 職業の ゲージ・相手の 力（今の しくみ。1.0）
+//   第117回 S班（伝説・幻・きずなの 技。data/skills-r117.js）で 足した 型:
+//     shield … 守備力 だけ（守りの神・人とようかいのかけ橋の たて）
+//     magmax … 魔力（頭打ち なし。魔力の のびの 頭打ちを こえて、魔力に そのまま 比べて 強く なる。カイザーフェニックス・ビッグバン）
 // ■ 場面（とくいな 場面）… 合う 時だけ 上がる（ふつうの 時に 下がる 倍は ない。例外は 反動〈いつも 上がる かわりに あとで 損〉）
 //     race … 種族・とくべつな 敵（races）×2.0（ボスへは ×1.5）   weak … 状態異常か 能力ダウンの 敵 ×1.5
 //     finish … HP 30% いかの 敵 ×1.5   big … HP 90% いじょうの 敵 ×1.5（50% で 1.0 まで へる）
@@ -18,6 +21,12 @@
 //     chain … れんけい中（仲間の 攻撃に つづけて）×1.5   protect … 仲間の ピンチ（HP 70% → 20% で ×1.0 → 1.5）
 //     first … 戦いの はじめの 自分の 番 ×1.5・敵より 速い ほど（速さ 1.5倍 で ×1.5）   weather … 天気が 合う 属性 ×1.5
 //     recoil … いつも ×1.3（かわりに 反動。自分は たおれない）
+//   第117回 S班で 足した 場面（data/skills-r117.js）:
+//     weakel … 技の 属性が 敵の 弱点（耐性 1 より 大きい）×1.3   duel … 敵が 1体 だけ ×1.3
+//     omen … 敵の だれかが 大技の 前ぶれ中（telegraph）×1.5   alone … 生きて いる 仲間が 少ない（4人 → 1人 で ×1.0 → 1.5）
+//     unhurt … この 戦いで まだ 1回も ダメージを 受けて いない ×1.5   luck … 3回に 1回 ×1.5（運が よいと 大当たり）
+//     party … 仲間の 職業の 系統（力・魔法・技・魔物）が ばらばら（2つ ×1.25・3つ いじょう ×1.5）
+//     charge … ためる（c.charge）の あとで 撃つ ×1.25（ためるの 2倍と 合わせて 2.5倍）
 //   上限: 場面 ×1.5（race は ×2.0）・会心の 時 ×1.5・型 × 場面 ×2.0 まで
 //   型・場面は 味方の 技だけ（敵が 同じ 技を 使っても 1.0）
 // ■ 弱点の しるし … 攻撃する 相手を えらぶ 時（client/battle.js の pickFoe）。属性の 弱点・耐性 × 種族特効 などの 合計の 倍
@@ -34,6 +43,11 @@ export const RACE_MAX = 2.0;
 export const RACE_BOSS_MAX = 1.5;
 export const ID_MAX = 2.0;
 export const RECOIL_MULT = 1.3;
+// 第117回 S班: 弱点を つく（×1.3）・一騎打ち（×1.3）・ためて 撃つ（×1.25）・運（3回に 1回）
+export const WEAKEL_MULT = 1.3;
+export const DUEL_MULT = 1.3;
+export const CHARGE_MULT = 1.25;
+export const LUCK_CHANCE = 1 / 3;
 // 地面の 敵（大地のやり）: 空を とばない 物質・植物
 export const GROUND_RACES = ['material', 'plant'];
 
@@ -65,6 +79,9 @@ export function typeRaw(c, type, kind = 'phys') {
     case 'holy': return 0.3 + 0.7 * healOf(c) / p;
     case 'sage': return 0.8 + 0.4 * healOf(c) / p;
     case 'mp': return 0.6 + 0.8 * Math.max(0, c.mp || 0) / p;
+    // 第117回 S班
+    case 'shield': return dfnOf(c) / p;
+    case 'magmax': return magOf(c) / 100;
     default: return null;
   }
 }
@@ -97,6 +114,8 @@ export function raceHit(idn, t) {
   for (const r of idn.races) {
     if (r === 'ground') { if (!t.flying && GROUND_RACES.includes(t.race)) return true; continue; }
     if (r === 'fireFoe') { if ((t.resist?.fire ?? 1) < 1) return true; continue; }
+    // 第117回 S班: 空を とぶ 敵（火車）
+    if (r === 'sky') { if (t.flying) return true; continue; }
     if (t.race === r) return true;
   }
   return false;
@@ -146,6 +165,15 @@ export function sceneMult(s, c, t, idn, opts = {}) {
     }
     case 'weather': m = opts.weatherUp ? SCENE_MAX : 1; break;
     case 'recoil': m = RECOIL_MULT; break;
+    // 第117回 S班
+    case 'weakel': m = opts.kind !== 'deduce' && opts.element && opts.element !== 'phys' && (t.resist?.[opts.element] ?? 1) > 1 ? WEAKEL_MULT : 1; break;
+    case 'duel': m = (s.enemies ?? 1) <= 1 ? DUEL_MULT : 1; break;
+    case 'omen': m = s.omen ? SCENE_MAX : 1; break;
+    case 'alone': m = 1 + 0.5 * clamp((4 - (s.allyN ?? 4)) / 3, 0, 1); break;
+    case 'unhurt': m = c.idnHurt ? 1 : SCENE_MAX; break;
+    case 'luck': m = opts.lucky ? SCENE_MAX : 1; break;
+    case 'party': m = (s.families ?? 1) >= 3 ? SCENE_MAX : (s.families ?? 1) >= 2 ? 1.25 : 1; break;
+    case 'charge': m = (opts.charged ?? (c.charge || 1) > 1) ? CHARGE_MULT : 1; break;
     default: m = 1;
   }
   const cap = idn.scene === 'race' ? RACE_MAX : SCENE_MAX;
@@ -200,6 +228,8 @@ function partMult(p, mon) {
   if (p.vsRace?.[mon.race]) m *= p.vsRace[mon.race];
   if (p.vsElement) for (const [e, k] of Object.entries(p.vsElement)) if ((res[e] ?? 1) < 1) m *= k;
   if (p.idn?.scene === 'race') m *= raceMult(p.idn, mon);
+  // 第117回 S班: 弱点を つく 技（その 属性が 弱点の 敵に ×1.3）
+  if (p.idn?.scene === 'weakel' && p.type !== 'deduce' && el && el !== 'phys' && (res[el] ?? 1) > 1) m *= WEAKEL_MULT;
   return m;
 }
 // 技（effect）× 魔物（{ resist, race, flying, boss }）の 合計の 倍（ダメージの 部分の 平均。ダメージの ない 技は null）
