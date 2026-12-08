@@ -187,7 +187,7 @@ export function favBattleHooks(scene, { a, ids, page, cur }) {
   const touch = scene.touchUi();
   const hint = () => scene.info(touch
     ? '▲▼◀▶で動かして「置く」。同じまとまりのほかの技をタップすると、そこと入れ替わる。「やめる」で元にもどる。'
-    : '十字キーで動かして、決定で置く。Bでやめる（元にもどる）。呪文と技は、それぞれのまとまりの中で並び替える。');
+    : '十字キーで動かして、決定で置く。Bでやめる（元にもどる）。呪文・技は、それぞれのまとまりの中で並び替える。');
   m.onMove = () => hint();
   hint();
 }
