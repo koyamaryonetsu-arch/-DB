@@ -1,19 +1,19 @@
 // 色の かえかた（宝の洞窟の しゅるい・第3章の 氷と 火の 洞窟・第4章の 砂の 洞窟と 地下水路・洞窟の 主の 色ちがい）
 // もとの ドット絵は そのままに、明るさを たもって 色だけ かえる
-import { T } from '../../shared/tiles.js?v=57dbfdb0e29b';
-import { makeCanvas, ctxOf } from './pixel.js?v=57dbfdb0e29b';
-import { CANAL_CTX, CANAL_CTX_TILES } from './tiles-canal.js?v=57dbfdb0e29b';
-import { TEMPLE_TILES } from './tiles-temple.js?v=57dbfdb0e29b';
-import { LAB_TILES } from './tiles-lab.js?v=57dbfdb0e29b';
-import { TOWER_TILES, TOWER_THEMES } from './tiles-tower.js?v=57dbfdb0e29b';
-import { KUMOI_TILES, KUMOI_THEMES } from './tiles-kumoi.js?v=57dbfdb0e29b';
-import { MEMORY_KEEP_COLOR, MEMORY_THEMES } from './tiles-memory.js?v=57dbfdb0e29b';
-import { EARTH_KEEP_COLOR, EARTH_THEMES } from './tiles-earth.js?v=57dbfdb0e29b';
-import { CASTLE_KEEP_COLOR, CASTLE_THEMES, THEME_PARTS } from './tiles-castle.js?v=57dbfdb0e29b';
-import { TOP_KEEP_COLOR, TOP_THEMES } from './tiles-top.js?v=57dbfdb0e29b';
-import { CH6_KEEP_COLOR, CH6_THEMES } from './tiles-ch6.js?v=57dbfdb0e29b';
+import { T } from '../../shared/tiles.js?v=ad6ca3e105e5';
+import { makeCanvas, ctxOf } from './pixel.js?v=ad6ca3e105e5';
+import { CANAL_CTX, CANAL_CTX_TILES } from './tiles-canal.js?v=ad6ca3e105e5';
+import { TEMPLE_TILES } from './tiles-temple.js?v=ad6ca3e105e5';
+import { LAB_TILES } from './tiles-lab.js?v=ad6ca3e105e5';
+import { TOWER_TILES, TOWER_THEMES } from './tiles-tower.js?v=ad6ca3e105e5';
+import { KUMOI_TILES, KUMOI_THEMES } from './tiles-kumoi.js?v=ad6ca3e105e5';
+import { MEMORY_KEEP_COLOR, MEMORY_THEMES } from './tiles-memory.js?v=ad6ca3e105e5';
+import { EARTH_KEEP_COLOR, EARTH_THEMES } from './tiles-earth.js?v=ad6ca3e105e5';
+import { CASTLE_KEEP_COLOR, CASTLE_THEMES, THEME_PARTS } from './tiles-castle.js?v=ad6ca3e105e5';
+import { TOP_KEEP_COLOR, TOP_THEMES } from './tiles-top.js?v=ad6ca3e105e5';
+import { CH6_KEEP_COLOR, CH6_THEMES } from './tiles-ch6.js?v=ad6ca3e105e5';
 // 第6章 Step 5: 時計塔の レバー・ドッスン・かねの たてた ものは もとの 色の まま（render/tiles-tokei.js）
-import { TK_PROPS_KEEP } from './tiles-tokei.js?v=57dbfdb0e29b';
+import { TK_PROPS_KEEP } from './tiles-tokei.js?v=ad6ca3e105e5';
 
 // どの 部分か（ゆか・かべ・水）
 const PART_OF_TILE = {
@@ -205,7 +205,40 @@ const RUINS_DEEP = {
   gem: G([0, '#6a3a08'], [0.5, '#f0a830'], [1, '#fff4c8']),
   flame: null,
 };
-const THEMES = { ice: ICE, lava: LAVA, sand: SAND, canal: CANAL, pyramid: PYRAMID, castle: CASTLE, temple: TEMPLE, ruins: RUINS, ruins_deep: RUINS_DEEP, ...SECRET, ...TOWER_THEMES, ...KUMOI_THEMES, ...MEMORY_THEMES, ...EARTH_THEMES, ...TOP_THEMES, ...CASTLE_THEMES, ...CH6_THEMES };
+// 第117回 T班: 宝の地図 2.0 の テーマの 色（data/tm-themes.js の palette）
+// 雷鳴の塔: こい あい色の 石・黄色く 光る 水晶（いなずま）
+const TM_BOLT = {
+  floor: G([0, '#0e0c1a'], [0.15, '#262240'], [0.3, '#433c68'], [0.5, '#665e90'], [0.75, '#a49cc8'], [1, '#f6f2ff']),
+  wall: G([0, '#06050e'], [0.15, '#16122a'], [0.3, '#2a2448'], [0.5, '#463c70'], [1, '#c8bcf0']),
+  water: G([0, '#1a1406'], [0.35, '#6a5a10'], [0.7, '#e8d040'], [1, '#fffbe0']),
+  gem: G([0, '#6a5208'], [0.5, '#ffe040'], [1, '#fffbe0']),
+  flame: G([0, '#6a5208'], [0.5, '#ffe060'], [1, '#fffff0']),
+};
+// 天空の回廊: 空色の 石・白い 雲の 水たまり
+const TM_WIND = {
+  floor: G([0, '#1a2a3a'], [0.15, '#3a5a72'], [0.3, '#6a8eaa'], [0.5, '#9cbcd4'], [0.75, '#d0e4f2'], [1, '#ffffff']),
+  wall: G([0, '#0a1420'], [0.15, '#1e3448'], [0.3, '#385a78'], [0.5, '#5a84a8'], [1, '#e0f0ff']),
+  water: G([0, '#8aa0b8'], [0.35, '#c8d8e8'], [0.7, '#f0f6fc'], [1, '#ffffff']),
+  gem: G([0, '#2a7a6a'], [0.5, '#7af0c8'], [1, '#eafff8']),
+  flame: null,
+};
+// 聖なる光の神殿: 白い 大理石と 金の かざり・金色の 水晶
+const TM_LIGHT = {
+  floor: G([0, '#2a2418'], [0.15, '#5a5038'], [0.3, '#9a8e6a'], [0.5, '#cfc4a0'], [0.75, '#f0e8d0'], [1, '#ffffff']),
+  wall: G([0, '#1a160c'], [0.15, '#40361e'], [0.3, '#7a6a3e'], [0.5, '#b8a46a'], [1, '#fff6d8']),
+  water: G([0, '#1a3a5a'], [0.35, '#5a9ad0'], [0.7, '#b8e4ff'], [1, '#ffffff']),
+  gem: G([0, '#8a6a10'], [0.5, '#ffe070'], [1, '#ffffff']),
+  flame: G([0, '#a07a20'], [0.5, '#fff0a0'], [1, '#ffffff']),
+};
+// からくりの工場: はがねの 灰色・真ちゅうの かざり・油の 水たまり
+const TM_MACHINE = {
+  floor: G([0, '#121212'], [0.15, '#2c2c30'], [0.3, '#4a4a52'], [0.5, '#74747e'], [0.75, '#acacb4'], [1, '#f0f0f4']),
+  wall: G([0, '#0a0a0c'], [0.15, '#1e1e24'], [0.3, '#36363e'], [0.5, '#5a5a66'], [1, '#d0d0dc']),
+  water: G([0, '#0a0806'], [0.35, '#2a2418'], [0.7, '#5a4a30'], [1, '#b8a070']),
+  gem: G([0, '#6a4a10'], [0.5, '#e0b040'], [1, '#fff4c8']),
+  flame: null,
+};
+const THEMES = { ice: ICE, lava: LAVA, tm_bolt: TM_BOLT, tm_wind: TM_WIND, tm_light: TM_LIGHT, tm_machine: TM_MACHINE, sand: SAND, canal: CANAL, pyramid: PYRAMID, castle: CASTLE, temple: TEMPLE, ruins: RUINS, ruins_deep: RUINS_DEEP, ...SECRET, ...TOWER_THEMES, ...KUMOI_THEMES, ...MEMORY_THEMES, ...EARTH_THEMES, ...TOP_THEMES, ...CASTLE_THEMES, ...CH6_THEMES };
 
 // 1つの 色を かえる
 export function themeRgb(r, g, b, theme, part) {

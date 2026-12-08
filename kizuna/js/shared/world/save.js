@@ -5,33 +5,35 @@
 // ・知らない 項目や 知らない 品物・職業・モンスターは けさずに とっておく（stash）。
 //   あとで その ゲームが 知っている ものに なったら もとに もどす
 // ・品物・職業・モンスター・マップの ID は けさない・なまえを かえない
-import { repairGearFx } from '../data/gear-fx.js?v=57dbfdb0e29b';
-import { ITEMS, SLOTS } from '../data/items.js?v=57dbfdb0e29b';
-import { JOBS } from '../data/jobs.js?v=57dbfdb0e29b';
-import { MONSTERS } from '../data/monsters.js?v=57dbfdb0e29b';
-import { migrateJobs, oldComboUnlocks, addItem, fixBodyJob } from '../stats.js?v=57dbfdb0e29b';
-import { repairTreasureMaps } from '../data/treasure.js?v=57dbfdb0e29b';
-import { ensureTmClears } from '../data/casino-tier.js?v=57dbfdb0e29b';
-import { repairSecret } from '../data/secret.js?v=57dbfdb0e29b';
-import { repairAlchemy } from './alchemy.js?v=57dbfdb0e29b';
-import { normBank } from './bank.js?v=57dbfdb0e29b';
-import { cleanWagon } from '../data/wagon.js?v=57dbfdb0e29b';
-import { cleanLookEquip } from '../look-equip.js?v=57dbfdb0e29b';
-import { cleanVehicles } from '../data/vehicles.js?v=57dbfdb0e29b';
-import { repairTrialInfo } from '../data/job-trials.js?v=57dbfdb0e29b';
-import { cleanQuick } from '../data/quick-item.js?v=57dbfdb0e29b';
-import { repairSubAsk } from '../data/subquest-hints.js?v=57dbfdb0e29b';
-import { cleanStamps } from '../data/stamps.js?v=57dbfdb0e29b';
-import { cleanFamilyBoard, cleanBoardSeen } from './family-board.js?v=57dbfdb0e29b';
-import { repairFeats } from './phantom.js?v=57dbfdb0e29b';
+import { repairGearFx } from '../data/gear-fx.js?v=ad6ca3e105e5';
+import { ITEMS, SLOTS } from '../data/items.js?v=ad6ca3e105e5';
+import { JOBS } from '../data/jobs.js?v=ad6ca3e105e5';
+import { MONSTERS } from '../data/monsters.js?v=ad6ca3e105e5';
+import { migrateJobs, oldComboUnlocks, addItem, fixBodyJob } from '../stats.js?v=ad6ca3e105e5';
+import { repairTreasureMaps } from '../data/treasure.js?v=ad6ca3e105e5';
+// 第117回 T班: 魔物の 卵（data/eggs.js）
+import { repairEggs } from '../data/eggs.js?v=ad6ca3e105e5';
+import { ensureTmClears } from '../data/casino-tier.js?v=ad6ca3e105e5';
+import { repairSecret } from '../data/secret.js?v=ad6ca3e105e5';
+import { repairAlchemy } from './alchemy.js?v=ad6ca3e105e5';
+import { normBank } from './bank.js?v=ad6ca3e105e5';
+import { cleanWagon } from '../data/wagon.js?v=ad6ca3e105e5';
+import { cleanLookEquip } from '../look-equip.js?v=ad6ca3e105e5';
+import { cleanVehicles } from '../data/vehicles.js?v=ad6ca3e105e5';
+import { repairTrialInfo } from '../data/job-trials.js?v=ad6ca3e105e5';
+import { cleanQuick } from '../data/quick-item.js?v=ad6ca3e105e5';
+import { repairSubAsk } from '../data/subquest-hints.js?v=ad6ca3e105e5';
+import { cleanStamps } from '../data/stamps.js?v=ad6ca3e105e5';
+import { cleanFamilyBoard, cleanBoardSeen } from './family-board.js?v=ad6ca3e105e5';
+import { repairFeats } from './phantom.js?v=ad6ca3e105e5';
 // 第114回 A2班: 弱点の しるしの きろく
-import { wkSet, wkJoin } from '../skill-identity.js?v=57dbfdb0e29b';
+import { wkSet, wkJoin } from '../skill-identity.js?v=ad6ca3e105e5';
 // 第67回 B: モンスター闘技場の 記録
-import { repairMonArena } from '../data/monarena.js?v=57dbfdb0e29b';
+import { repairMonArena } from '../data/monarena.js?v=ad6ca3e105e5';
 // 第88回 G3班: まぼろしの回廊の 勝った 記録（data/rivals-r88.js）
-import { repairRivals } from '../data/rivals-r88.js?v=57dbfdb0e29b';
+import { repairRivals } from '../data/rivals-r88.js?v=ad6ca3e105e5';
 // 第114回 A1班: お気に入りの 職業ごとの セット
-import { favRepair } from '../favorites.js?v=57dbfdb0e29b';
+import { favRepair } from '../favorites.js?v=ad6ca3e105e5';
 
 export const SAVE_VERSION = 4;
 
@@ -214,6 +216,7 @@ export function repairChar(c, id) {
     if (Array.isArray(st.storage) && !st.storage.length) delete st.storage;
   }
   repairTreasureMaps(c); // 宝の地図（なくても よい）
+  repairEggs(c); // 第117回: 魔物の 卵（なくても よい）
   // 第37回 B: 宝の地図の クリア数（カジノの 段）。むかしの セーブは 1回だけ のこっている きろくから 数える（版は 上げない）
   if (id && !c.species) ensureTmClears(c);
   repairSecret(c); // ひみつのダンジョンの 記録（なくても よい。新しい 項目なので 版は 上げない）

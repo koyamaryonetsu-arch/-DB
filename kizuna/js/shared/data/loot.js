@@ -16,50 +16,65 @@
 //   ・図鑑に 落とす 物が のる（手に入れるまでは ？？？）
 //   ・第31回: ボスは ちなんだ レア装備も（kind 'brare'。第32回から かならず: BOSS_RARE_N = 1）。ふつうの 魔物は その地方の レア装備を まれに
 //     （REGION_RARE_N 体に 1体。図鑑には のらない）。ひみつのダンジョンの 中では、ここだけの ★4〜★5（data/rare-loot.js）
-import { ITEMS } from './items.js?v=57dbfdb0e29b';
-import { MONSTERS } from './monsters.js?v=57dbfdb0e29b';
-import { RARE_MAT_DROPS } from './monsters-rare.js?v=57dbfdb0e29b';
-import { CH3_MAT_DROPS } from './monsters-ch3.js?v=57dbfdb0e29b';
-import { CH4_MAT_DROPS } from './monsters-ch4.js?v=57dbfdb0e29b';
-import { R23_MAT_DROPS } from './monsters-r23.js?v=57dbfdb0e29b';
-import { TEMPLE_MAT_DROPS } from './monsters-temple.js?v=57dbfdb0e29b';
-import { CH5_MAT_DROPS } from './monsters-ch5.js?v=57dbfdb0e29b';
-import { KUMOI_MAT_DROPS } from './monsters-kumoi.js?v=57dbfdb0e29b';
-import { HOSHIYOMI_MAT_DROPS } from './monsters-hoshiyomi.js?v=57dbfdb0e29b';
-import { EARTH_MAT_DROPS } from './monsters-earth.js?v=57dbfdb0e29b';
-import { PHANTOM_MAT_DROPS } from './monsters-phantom.js?v=57dbfdb0e29b';
-import { PAST_MAT_DROPS } from './monsters-past.js?v=57dbfdb0e29b';
-import { ROAD_MAT_DROPS } from './monsters-road.js?v=57dbfdb0e29b';
-import { TOKEI_MAT_DROPS } from './monsters-tokei.js?v=57dbfdb0e29b';
-import { TOKEI6_MAT_DROPS } from './monsters-tokei6.js?v=57dbfdb0e29b';
-import { C7_MAT_DROPS } from './monsters-c7.js?v=57dbfdb0e29b';
-import { C7S_MAT_DROPS } from './monsters-c7s.js?v=57dbfdb0e29b';
-import { C7I_MAT_DROPS } from './monsters-c7i.js?v=57dbfdb0e29b';
-import { C8A_MAT_DROPS } from './monsters-c8a.js?v=57dbfdb0e29b';
-import { C8B_MAT_DROPS } from './monsters-c8b.js?v=57dbfdb0e29b';
-import { C8C_MAT_DROPS } from './monsters-c8c.js?v=57dbfdb0e29b';
-import { C8R_MAT_DROPS } from './monsters-c8r.js?v=57dbfdb0e29b';
-import { C9A_MAT_DROPS } from './monsters-c9a.js?v=57dbfdb0e29b';
-import { C9B_MAT_DROPS } from './monsters-c9b.js?v=57dbfdb0e29b';
-import { C9C_MAT_DROPS } from './monsters-c9c.js?v=57dbfdb0e29b';
-import { C9D_MAT_DROPS } from './monsters-c9d.js?v=57dbfdb0e29b';
-import { C10A_MAT_DROPS } from './monsters-c10a.js?v=57dbfdb0e29b';
+import { ITEMS } from './items.js?v=ad6ca3e105e5';
+import { MONSTERS } from './monsters.js?v=ad6ca3e105e5';
+import { RARE_MAT_DROPS } from './monsters-rare.js?v=ad6ca3e105e5';
+import { CH3_MAT_DROPS } from './monsters-ch3.js?v=ad6ca3e105e5';
+import { CH4_MAT_DROPS } from './monsters-ch4.js?v=ad6ca3e105e5';
+import { R23_MAT_DROPS } from './monsters-r23.js?v=ad6ca3e105e5';
+import { TEMPLE_MAT_DROPS } from './monsters-temple.js?v=ad6ca3e105e5';
+import { CH5_MAT_DROPS } from './monsters-ch5.js?v=ad6ca3e105e5';
+import { KUMOI_MAT_DROPS } from './monsters-kumoi.js?v=ad6ca3e105e5';
+import { HOSHIYOMI_MAT_DROPS } from './monsters-hoshiyomi.js?v=ad6ca3e105e5';
+import { EARTH_MAT_DROPS } from './monsters-earth.js?v=ad6ca3e105e5';
+import { PHANTOM_MAT_DROPS } from './monsters-phantom.js?v=ad6ca3e105e5';
+import { PAST_MAT_DROPS } from './monsters-past.js?v=ad6ca3e105e5';
+import { ROAD_MAT_DROPS } from './monsters-road.js?v=ad6ca3e105e5';
+import { TOKEI_MAT_DROPS } from './monsters-tokei.js?v=ad6ca3e105e5';
+import { TOKEI6_MAT_DROPS } from './monsters-tokei6.js?v=ad6ca3e105e5';
+import { C7_MAT_DROPS } from './monsters-c7.js?v=ad6ca3e105e5';
+import { C7S_MAT_DROPS } from './monsters-c7s.js?v=ad6ca3e105e5';
+import { C7I_MAT_DROPS } from './monsters-c7i.js?v=ad6ca3e105e5';
+import { C8A_MAT_DROPS } from './monsters-c8a.js?v=ad6ca3e105e5';
+import { C8B_MAT_DROPS } from './monsters-c8b.js?v=ad6ca3e105e5';
+import { C8C_MAT_DROPS } from './monsters-c8c.js?v=ad6ca3e105e5';
+import { C8R_MAT_DROPS } from './monsters-c8r.js?v=ad6ca3e105e5';
+import { C9A_MAT_DROPS } from './monsters-c9a.js?v=ad6ca3e105e5';
+import { C9B_MAT_DROPS } from './monsters-c9b.js?v=ad6ca3e105e5';
+import { C9C_MAT_DROPS } from './monsters-c9c.js?v=ad6ca3e105e5';
+import { C9D_MAT_DROPS } from './monsters-c9d.js?v=ad6ca3e105e5';
+import { C10A_MAT_DROPS } from './monsters-c10a.js?v=ad6ca3e105e5';
 // 第95回 B班: 第3部 第2章 第2幕（monsters-c10b.js）
-import { C10B_MAT_DROPS } from './monsters-c10b.js?v=57dbfdb0e29b';
+import { C10B_MAT_DROPS } from './monsters-c10b.js?v=ad6ca3e105e5';
 // 第97回 B班: 第3部 第2章 第3幕（monsters-c10c.js）
-import { C10C_MAT_DROPS } from './monsters-c10c.js?v=57dbfdb0e29b';
+import { C10C_MAT_DROPS } from './monsters-c10c.js?v=ad6ca3e105e5';
 // 第101回 B班: 第3部 第3章 第1幕（monsters-c11a.js）
-import { C11A_MAT_DROPS } from './monsters-c11a.js?v=57dbfdb0e29b';
+import { C11A_MAT_DROPS } from './monsters-c11a.js?v=ad6ca3e105e5';
 // 第102回 B班: 第3部 第3章 第2幕（monsters-c11b.js）
-import { C11B_MAT_DROPS } from './monsters-c11b.js?v=57dbfdb0e29b';
+import { C11B_MAT_DROPS } from './monsters-c11b.js?v=ad6ca3e105e5';
 // 第103回 B班: 第3部 第3章 第3幕（monsters-c11c.js）
-import { C11C_MAT_DROPS } from './monsters-c11c.js?v=57dbfdb0e29b';
+import { C11C_MAT_DROPS } from './monsters-c11c.js?v=ad6ca3e105e5';
 // 第104回 B班: 第3部 第3章 第4幕（monsters-c11d.js）
-import { C11D_MAT_DROPS } from './monsters-c11d.js?v=57dbfdb0e29b';
-import { bossRareOf, BOSS_RARE_N, regionRareList, REGION_RARE_N, pickSdGear, SD_DROP_N, SD_GUARD_DROP_N } from './rare-loot.js?v=57dbfdb0e29b';
-import { sdFloorOf } from './secret.js?v=57dbfdb0e29b';
+import { C11D_MAT_DROPS } from './monsters-c11d.js?v=ad6ca3e105e5';
+import { bossRareOf, BOSS_RARE_N, regionRareList, REGION_RARE_N, pickSdGear, SD_DROP_N, SD_GUARD_DROP_N } from './rare-loot.js?v=ad6ca3e105e5';
+import { sdFloorOf } from './secret.js?v=ad6ca3e105e5';
 
 export const DROP_N = { common: 8, rare: 64, mat: 8 };
+
+// 第117回 T班（家族の 声:「ふつうの 敵の ドロップ率を 下げる（めずらしい 物だけ）」）:
+//   ふつうの 敵（ボスで ない 魔物）の「めずらしい 物」だけ 出る 確率を 半分（RARE_DROP_DIV）。ふつうの 素材・よく 落とす 物は 今の まま。
+//   「めずらしい 物」の きまり（isRareDrop）:
+//     ・レアの わく（rare。装備・種 など）
+//     ・よく 落とす 物（common）でも、装備か 種・木の実（強さを ずっと 上げる 道具）
+//     ・その 地方の レア装備（REGION_RARE_N）・ひみつのダンジョンの ★装備（ふつうの 魔物の SD_DROP_N）
+//   ボス（boss）・ボスが かならず 落とす 物（boss・bonus・brare）・素材（mat）は かえない
+export const RARE_DROP_DIV = 2;
+const GEAR_TYPES = ['weapon', 'armor', 'shield', 'head', 'acc'];
+export function isRareDrop(e) {
+  if (!e) return false;
+  if (e.kind === 'rare') return true;
+  return e.kind === 'common' && (GEAR_TYPES.includes(ITEMS[e.item]?.type) || isStatSeed(e.item));
+}
 
 // 素材の ドロップ（[素材, 何回に 1回]）。その魔物に 合った もの
 //   けもの→けもののキバ・鳥→風の羽・かたい 魔物や 剣士→鉄のかけら・呪文や キノコ→魔法の粉
@@ -184,6 +199,15 @@ export function monsterDrops(species) {
   if (d.rare) out.push(entry('rare', d.rare));
   if (d.common) out.push(entry('common', d.common));
   if (MAT_DROPS[species]) out.push(entry('mat', MAT_DROPS[species]));
+  // 第117回: ふつうの 敵の めずらしい 物は 半分（図鑑の「〇回に 1回」も おなじ 数。ぬすむ ときは 前の 数〈baseRate〉）
+  if (!MONSTERS[species]?.boss) {
+    for (const e of out) {
+      if (!e || !isRareDrop(e)) continue;
+      e.baseRate = e.rate;
+      e.n *= RARE_DROP_DIV;
+      e.rate = 1 / e.n;
+    }
+  }
   return out.filter(Boolean);
 }
 
@@ -201,8 +225,10 @@ export function rollDrops(species, rng, where = null) {
   const f = where?.map ? sdFloorOf(where.map) : 0;
   const sdId = f ? pickSdGear(rng, f) : null;
   const region = regionRareList(species);
-  if (sdId && rng.chance(1 / (MONSTERS[species]?.boss ? SD_GUARD_DROP_N : SD_DROP_N))) out.push(sdId);
-  else if (region.length && rng.chance(1 / REGION_RARE_N)) out.push(rng.pick(region));
+  // 第117回: ふつうの 敵の ★装備・地方の レア装備も 半分
+  const div = MONSTERS[species]?.boss ? 1 : RARE_DROP_DIV;
+  if (sdId && rng.chance(1 / (MONSTERS[species]?.boss ? SD_GUARD_DROP_N : SD_DROP_N * div))) out.push(sdId);
+  else if (region.length && rng.chance(1 / (REGION_RARE_N * div))) out.push(rng.pick(region));
   else if (rare && rng.chance(rare.rate)) out.push(rare.item);
   else if (common && rng.chance(common.rate)) out.push(common.item);
   else if (mat && rng.chance(mat.rate)) out.push(mat.item);
@@ -222,7 +248,7 @@ export function stealPick(species, rng) {
   const list = monsterDrops(species);
   const rare = list.find((x) => x.kind === 'rare');
   const common = list.find((x) => x.kind === 'common');
-  const p = (x, cap) => Math.min(isStatSeed(x.item) ? STEAL_SEED_MAX : cap, x.rate * STEAL_RARE_MULT);
+  const p = (x, cap) => Math.min(isStatSeed(x.item) ? STEAL_SEED_MAX : cap, (x.baseRate ?? x.rate) * STEAL_RARE_MULT);
   if (rare && rng.chance(p(rare, 0.5))) return rare.item;
   if (common && isStatSeed(common.item)) return rng.chance(p(common, 1)) ? common.item : null;
   if (common) return common.item;

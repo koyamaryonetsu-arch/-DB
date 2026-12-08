@@ -1,21 +1,23 @@
 // だいほんの さいせい（メッセージ・えらぶ・えんしゅつ）
-import { el } from './dom.js?v=57dbfdb0e29b';
-import { paintRare } from './rarity.js?v=57dbfdb0e29b';
-import { ListMenu } from './dom.js?v=57dbfdb0e29b';
-import { openServiceUI } from './services.js?v=57dbfdb0e29b';
-import { monsterCanvas } from '../render/monsters.js?v=57dbfdb0e29b';
-import { npcSprite } from '../field.js?v=57dbfdb0e29b';
-import { reportError } from '../errlog.js?v=57dbfdb0e29b';
+import { el } from './dom.js?v=ad6ca3e105e5';
+import { paintRare } from './rarity.js?v=ad6ca3e105e5';
+import { ListMenu } from './dom.js?v=ad6ca3e105e5';
+import { openServiceUI } from './services.js?v=ad6ca3e105e5';
+import { monsterCanvas } from '../render/monsters.js?v=ad6ca3e105e5';
+import { npcSprite } from '../field.js?v=ad6ca3e105e5';
+import { reportError } from '../errlog.js?v=ad6ca3e105e5';
 // 第76回: お仕事いらい板の 大きな はり紙
-import { paperPop } from './paper-pop.js?v=57dbfdb0e29b';
+import { paperPop } from './paper-pop.js?v=ad6ca3e105e5';
 // 第88回 G3班: まぼろしの回廊の とびらの まど（rivals-r88.js）
-import { rivalPop } from './rivals-r88.js?v=57dbfdb0e29b';
+import { rivalPop } from './rivals-r88.js?v=ad6ca3e105e5';
 // 第6章: 時の砂時計の 砂の うず
-import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=57dbfdb0e29b';
-// 第89回: 宝の地図が いっぱいの 時に その 場で どれを 捨てるか 聞く
-import { askTreasureList } from './treasure.js?v=57dbfdb0e29b';
+import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=ad6ca3e105e5';
+// 第117回 T班: 魔物の 卵の 絵（卵を もらう・かえる 所。ui/eggs.js）
+import { eggCanvas } from './eggs.js?v=ad6ca3e105e5';
+// 色ちがいの 魔物の 絵（卵から 色ちがいが かえった 時）
+import { ensureVariantId } from '../../shared/data/variants.js?v=ad6ca3e105e5';
 // 第94回 A班: 見はらし台で 画面を 広く 引く（client/c10a-view.js）
-import { setWide10a } from '../c10a-view.js?v=57dbfdb0e29b';
+import { setWide10a } from '../c10a-view.js?v=ad6ca3e105e5';
 
 const TYPE_MS = 28;
 
@@ -158,11 +160,10 @@ export class ScriptPlayer {
         return null;
       case 'crest':
         return this.crest();
-      // 第89回: ['tmAsk', sid, 新しい 地図] … その 人の 画面だけ、えらぶ まどを 出して えらぶまで まつ（world/treasure.js）
-      case 'tmAsk':
-        if (a[0] !== g.sid) return null;
-        this.closeDialog();
-        return askTreasureList(g, a[1] ? [a[1]] : null);
+      // 第117回: ['showEgg', 卵] … 魔物の 卵の 絵（null で 消す。かえる 時は ひびが いっぱい・ゆれる）
+      case 'showEgg':
+        this.showEgg(a[0]);
+        return null;
       case 'ui':
         if (msg.spectator) return null;
         this.closeDialog();
@@ -213,6 +214,7 @@ export class ScriptPlayer {
     this.monBox?.remove();
     this.monBox = null;
     if (!sp) return;
+    ensureVariantId(sp); // 第117回: 色ちがい（'v_gold_…'）は ここで 作る
     const src = sp.startsWith('npc:') ? npcSprite(sp.slice(4), 'down', 0) : monsterCanvas(sp, 0);
     if (!src) return;
     const c = document.createElement('canvas');
@@ -226,6 +228,18 @@ export class ScriptPlayer {
     c.style.height = `${h * k}px`;
     this.monBox = el('div', { class: 'win mon-pop' }, c);
     document.getElementById('ui').append(this.monBox);
+  }
+
+  // 第117回: 魔物の 卵の 絵（showMon と おなじ 所に 出す）
+  showEgg(egg) {
+    this.eggBox?.remove();
+    this.eggBox = null;
+    if (!egg) return;
+    const c = eggCanvas(egg, 4);
+    c.classList.add('egg-pop-pic');
+    if (egg.hatching) c.classList.add('egg-shake');
+    this.eggBox = el('div', { class: 'win mon-pop egg-pop' }, c);
+    document.getElementById('ui').append(this.eggBox);
   }
 
   // 紋章が ひかる
@@ -263,6 +277,8 @@ export class ScriptPlayer {
   closeDialog() {
     this.monBox?.remove();
     this.monBox = null;
+    this.eggBox?.remove();
+    this.eggBox = null;
     this.dlg?.remove();
     this.catcher?.remove();
     this.dlg = null;

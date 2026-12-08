@@ -13,17 +13,17 @@
 import {
   C11A, C11A_ACT0, C11A_LIGHTS, C11A_LENS, C11A_CON, C11A_CON_IDS, C11A_ISLE_CONS, C11A_MAP, C11A_BATTLE, C11A_BOSS_MON, C11A_TRACKS,
   C11A_CAPTAIN_NAME, C11A_CAPTAIN_SHORT, C11A_SHARK_NAME, C11A_BEAST_NAME, STAR_CHART, STAR_SHIP,
-} from '../maps/c11a-flags.js?v=57dbfdb0e29b';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=57dbfdb0e29b';
+} from '../maps/c11a-flags.js?v=ad6ca3e105e5';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=ad6ca3e105e5';
 import {
   SEA_ARRIVE11A, SEA_GATE11A, SEA_GATE_SCENE11A, ISLES11A, ISLE_POS11A, PERCH_POS11A, LENS11A, HILL_DOCK11A, SEA_DOCK11A,
-} from '../maps/c11a-rows.js?v=57dbfdb0e29b';
-import { CONSTELLATIONS11A } from './constellations-c11a.js?v=57dbfdb0e29b';
-import { MONSTERS } from './monsters.js?v=57dbfdb0e29b';
-import { mergeBossHints } from './boss-hints.js?v=57dbfdb0e29b';
-import { innSteps } from './inn.js?v=57dbfdb0e29b';
-import { SEA_POS } from '../maps/sea.js?v=57dbfdb0e29b';
-import { perchShopOf11a, SHOP11A } from '../maps/c11a.js?v=57dbfdb0e29b';
+} from '../maps/c11a-rows.js?v=ad6ca3e105e5';
+import { CONSTELLATIONS11A } from './constellations-c11a.js?v=ad6ca3e105e5';
+import { MONSTERS } from './monsters.js?v=ad6ca3e105e5';
+import { mergeBossHints } from './boss-hints.js?v=ad6ca3e105e5';
+import { innSteps } from './inn.js?v=ad6ca3e105e5';
+import { SEA_POS } from '../maps/sea.js?v=ad6ca3e105e5';
+import { perchShopOf11a, SHOP11A } from '../maps/c11a.js?v=ad6ca3e105e5';
 // 星座の しくみは world.c11a（world/c11a-steps.js の C11A_API。data から world を 読まない）
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);

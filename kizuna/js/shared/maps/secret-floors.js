@@ -8,12 +8,12 @@
 //     しかけを 置くたびに「着いた 所から 下り階段へ 行けるか・どこで 止まっても 下り階段へ 行けるか・人や 立てふだに 話せるか」を
 //     たしかめる（sdReach。だめなら もとに もどす）
 // 階の 形は ID（階と ちょうせんの seed）だけで きまる（サーバー・画面・家族で おなじ）
-import { T, TILE_INFO } from '../tiles.js?v=57dbfdb0e29b';
-import { makeRng, hash2 } from '../rng.js?v=57dbfdb0e29b';
-import { layoutFloor } from './treasure-cave.js?v=57dbfdb0e29b';
-import { npc } from './npc.js?v=57dbfdb0e29b';
-import { MONSTERS } from '../data/monsters.js?v=57dbfdb0e29b';
-import { SD_THEME, sdCraftsmanHere, SD_CRAFTSMAN } from '../data/secret-themes.js?v=57dbfdb0e29b';
+import { T, TILE_INFO } from '../tiles.js?v=ad6ca3e105e5';
+import { makeRng, hash2 } from '../rng.js?v=ad6ca3e105e5';
+import { layoutFloor } from './treasure-cave.js?v=ad6ca3e105e5';
+import { npc } from './npc.js?v=ad6ca3e105e5';
+import { MONSTERS } from '../data/monsters.js?v=ad6ca3e105e5';
+import { SD_THEME, sdCraftsmanHere, SD_CRAFTSMAN } from '../data/secret-themes.js?v=ad6ca3e105e5';
 
 const D4 = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const FLOOR = T.CAVE_FLOOR, WALL = T.CAVE_WALL;

@@ -1,32 +1,26 @@
 // 宝の地図（せかいの しくみ）: 手に入れる・ほる・洞窟に 入る／出る・洞窟の 主・ごほうび
 // データと 洞窟の 形は data/treasure.js と maps/treasure-cave.js
-import { MAPS, isBlocked, tileAt, POS, PLACES } from '../maps/index.js?v=57dbfdb0e29b';
-import { SEA_POS } from '../maps/sea.js?v=57dbfdb0e29b';
-import { T, TILE_INFO } from '../tiles.js?v=57dbfdb0e29b';
-import { makeRng } from '../rng.js?v=57dbfdb0e29b';
-import { MONSTERS } from '../data/monsters.js?v=57dbfdb0e29b';
-import { TM_HOOKS } from '../data/story-tm.js?v=57dbfdb0e29b';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=57dbfdb0e29b';
-import { ScriptRun } from './scripts.js?v=57dbfdb0e29b';
-import { partyOf } from './party.js?v=57dbfdb0e29b';
+import { MAPS, isBlocked, tileAt, POS, PLACES } from '../maps/index.js?v=ad6ca3e105e5';
+import { SEA_POS } from '../maps/sea.js?v=ad6ca3e105e5';
+import { T, TILE_INFO } from '../tiles.js?v=ad6ca3e105e5';
+import { makeRng } from '../rng.js?v=ad6ca3e105e5';
+import { MONSTERS } from '../data/monsters.js?v=ad6ca3e105e5';
+import { TM_HOOKS } from '../data/story-tm.js?v=ad6ca3e105e5';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=ad6ca3e105e5';
+import { ScriptRun } from './scripts.js?v=ad6ca3e105e5';
+import { partyOf } from './party.js?v=ad6ca3e105e5';
 import {
-  TM_MAX, TM_PEND_MAX, TM_THEMES, caveInfo, tmTitle, floorMapId, parseFloorId, isTreasureMapId, clearedFlag, foundFlag, seed36, bossLvOf, tmBossPow,
-  mapDropRate, dropMapLevel, nextMapLevel, repairTreasureMaps, tmLvCap,
-} from '../data/treasure.js?v=57dbfdb0e29b';
+  TM_MAX, TM_THEMES, caveInfo, tmTitle, floorMapId, parseFloorId, isTreasureMapId, clearedFlag, foundFlag, seed36, bossLvOf, tmBossPowOf,
+  mapDropRate, dropMapLevel, nextMapLevel, repairTreasureMaps, tmLvCap, tmFlagsOf, tmBossNextRate,
+} from '../data/treasure.js?v=ad6ca3e105e5';
+// 第117回 T班: 新しい 主の せりふ（data/monsters-tm2.js）
+import { TM2_BOSS_LINES } from '../data/monsters-tm2.js?v=ad6ca3e105e5';
 
-import { ensureTmClears, addTmClear } from '../data/casino-tier.js?v=57dbfdb0e29b';
-// 第89回: えらんで いる 人を サーバーが 知る（world/tm-ask.js）
-import { tmHold } from './tm-ask.js?v=57dbfdb0e29b';
+import { ensureTmClears, addTmClear } from '../data/casino-tier.js?v=ad6ca3e105e5';
 
 const HUNTER = '宝探しのダイゴ';
-// 第89回（家族の 声:「もらったタイミングで捨てるものを選ばせて。あとでメニュー開かれて選択するのはおかしい。」）:
-//   地図が いっぱいで あずかりに 入れた ときは、だいほんの その 場で 聞く（['tmAsk', その 人の sid, 新しい 地図]。
-//   画面は client/ui/script.js → client/ui/treasure.js の askTreasureList。ほかの 人の 画面では 何も しない）
-//   前の「このあと、どの地図を捨てるか選んでね」の 文は 出さない
-function askStep(m, rec) {
-  m.tmAsk = true;
-  return ['tmAsk', m.id, rec];
-}
+// 第117回 T班: 持てる 地図は 99まい（TM_MAX）。いっぱいの 時は もう 持てない（第75回の あずかり・第89回の その場で えらぶ まどは なくした）
+const FULL_TEXT = 'しかし、地図がいっぱいで、もう持てない…\n（いらない地図は、メニューの「道具」で捨てられる）';
 
 // ───────────── ほる 場所 ─────────────
 // 行ける 地面（草・花・砂・丘・森の ゆか）。町・村・たいせつな 場所の そばは えらばない
@@ -89,88 +83,47 @@ function spotOk(tm) {
 }
 
 // ───────────── 地図を もらう・捨てる ─────────────
-function newSeed(world, c) {
-  const have = new Set([...(c.treasureMaps || []), ...(c.tmPending || [])].map((t) => t.seed));
-  for (let i = 0; i < 50; i++) {
+// plain … ふつうの 地図だけ（金の 地図・謎の 地図に しない。宝探しのダイゴの はじめの 地図）
+function newSeed(world, c, plain = false) {
+  const have = new Set((c.treasureMaps || []).map((t) => t.seed));
+  for (let i = 0; i < 200; i++) {
     const s = Math.floor(world.rng.next() * 0x7fffffff);
-    if (!have.has(s)) return s;
+    if (have.has(s)) continue;
+    if (plain) {
+      const f = tmFlagsOf(s);
+      if (f.gold || f.mystery) continue;
+    }
+    return s;
   }
   return Math.floor(world.rng.next() * 0x7fffffff);
 }
 
-// 地図を 1まい わたす。返すのは 新しい 地図（あずかりに 入れた ときも）。あずかりも いっぱいで 持てない ときは null
-// 第75回（家族の 声:「宝の地図が一杯の時は、今持っている地図を捨てるか選ばせて」）:
-//   いっぱいの ときは 前の ように 主を たおした 古い 地図と だまって 入れかえない。
-//   新しい 地図は「あずかり」（c.tmPending。セーブに のこる）に 入れて、画面で どれを 捨てるか 聞く（keepPendingMap・givePendingMap）
-//   どの 手に入れかた（洞窟の 主・戦いで 拾う・ダイゴ）でも おなじ。第89回: もらった その 場で 聞く（world/tm-ask.js）
-export function grantTreasureMap(world, c, { lv = 1, map = null } = {}) {
+// 地図を 1まい わたす。返すのは 新しい 地図。いっぱい（99まい）の ときは null
+// 第117回: 金の 地図・謎の 地図は seed で きまる（data/treasure.js の tmFlagsOf。1わりずつ）
+export function grantTreasureMap(world, c, { lv = 1, map = null, plain = false } = {}) {
   c.treasureMaps = Array.isArray(c.treasureMaps) ? c.treasureMaps : [];
-  const pend = Array.isArray(c.tmPending) ? c.tmPending : [];
-  const full = c.treasureMaps.length >= TM_MAX;
-  if (full && pend.length >= TM_PEND_MAX) return null;
-  const seed = newSeed(world, c);
+  if (c.treasureMaps.length >= TM_MAX) return null;
+  const seed = newSeed(world, c, plain);
   const canSail = !!c.flags?.c2_ship;
   const mapId = map || (canSail && makeRng(seed).chance(0.35) ? 'sea' : 'overworld');
-  const spot = pickDigSpot(seed, mapId, [...c.treasureMaps, ...pend]);
+  const spot = pickDigSpot(seed, mapId, c.treasureMaps);
   if (!spot) return null;
   // 第80回 C: 地図の レベルは その キャラの 上限まで（第8章クリアの 前は 45。data/treasure.js の tmLvCap）
   const rec = { id: seed36(seed), seed, lv: Math.max(1, Math.min(tmLvCap(c), Math.floor(lv))), map: spot.map, x: spot.x, y: spot.y, found: false, cleared: false, at: world.now() };
-  if (full) c.tmPending = [...pend, rec];
-  else c.treasureMaps.push(rec);
+  c.treasureMaps.push(rec);
   world.markDirty();
   return rec;
 }
 
-// あずかりに 入った 地図か（grantTreasureMap の 返り値を しらべる）
-export const isPendingMap = (c, rec) => !!rec && Array.isArray(c?.tmPending) && c.tmPending.some((t) => t.id === rec.id);
-
-// 地図に 空きが できたら、あずかりの 地図を 入れる（捨てた・ログイン の とき）。入れた 地図の 行
-function fillFromPending(world, c) {
-  const moved = [];
-  while (Array.isArray(c.tmPending) && c.tmPending.length && (c.treasureMaps || []).length < TM_MAX) {
-    const rec = c.tmPending.shift();
-    c.treasureMaps = Array.isArray(c.treasureMaps) ? c.treasureMaps : [];
-    rec.at = world?.now?.() ?? rec.at;
-    c.treasureMaps.push(rec);
-    moved.push(rec);
-  }
-  if (Array.isArray(c.tmPending) && !c.tmPending.length) delete c.tmPending;
-  if (moved.length) world?.markDirty?.();
-  return moved;
+// 地図を 手に入れた 時の 文（金の 地図は「金色に 光っている！」）
+function gotLines(name, rec) {
+  const gold = tmFlagsOf(rec.seed).gold;
+  return [`${name}は宝の地図を見つけた！\n（${tmTitle(rec)}）`, ...(gold ? ['なんと！\nこの地図は、金色に光っている！'] : [])];
 }
 
 // その 地図を 今 捨てられるか（今 いる 洞窟の 地図は だめ。主の フラグが 消えて、主が また あらわれる ため）
 function canDiscard(s, rec) {
   return !(MAPS[s.map]?.tm && parseFloorId(s.map)?.seed === rec.seed);
-}
-
-// あずかりの 地図を もらう: dropId の 地図を 捨てて、pid の 地図を 入れる
-export function keepPendingMap(world, s, pid, dropId) {
-  const c = s.char;
-  const nw = (c.tmPending || []).find((t) => t.id === pid);
-  if (!nw) return { ok: false, text: '' };
-  const old = (c.treasureMaps || []).find((t) => t.id === dropId);
-  if (!old) return { ok: false, text: '' };
-  if (!canDiscard(s, old)) return { ok: false, text: 'この洞窟の地図は、今は捨てられない' };
-  removeTreasureMap(c, old.id);
-  c.tmPending = c.tmPending.filter((t) => t !== nw);
-  nw.at = world.now();
-  c.treasureMaps.push(nw);
-  if (!c.tmPending.length) delete c.tmPending;
-  pruneTreasureData(c);
-  world.markDirty();
-  return { ok: true, text: `${tmTitle(old)}を捨てて、\n${tmTitle(nw)}を手に入れた！` };
-}
-
-// あずかりの 地図を あきらめる（持っている 地図は そのまま）
-export function givePendingMap(world, s, pid) {
-  const c = s.char;
-  const nw = (c.tmPending || []).find((t) => t.id === pid);
-  if (!nw) return { ok: false, text: '' };
-  c.tmPending = c.tmPending.filter((t) => t !== nw);
-  if (!c.tmPending.length) delete c.tmPending;
-  world.markDirty();
-  return { ok: true, text: `${tmTitle(nw)}は、あきらめた。\n（持っている地図は、そのまま）` };
 }
 
 export function removeTreasureMap(c, id) {
@@ -199,12 +152,11 @@ export function pruneTreasureData(c) {
 
 // ログインの ときに ととのえる（world.js の normalizeChar）
 export function normalizeTreasure(c) {
-  repairTreasureMaps(c);
-  fillFromPending(null, c); // 第75回: 空きが あれば あずかりの 地図を 入れる
+  repairTreasureMaps(c); // 第117回: 前の あずかりの 地図も ここで 持って いる 地図に 入る
   if (!c.treasureMaps) return;
-  for (const tm of [...c.treasureMaps, ...(c.tmPending || [])]) {
+  for (const tm of c.treasureMaps) {
     if (tm.found || spotOk(tm)) continue;
-    const s = pickDigSpot(tm.seed, tm.map, [...c.treasureMaps, ...(c.tmPending || [])].filter((x) => x !== tm));
+    const s = pickDigSpot(tm.seed, tm.map, c.treasureMaps.filter((x) => x !== tm));
     if (s) Object.assign(tm, { x: s.x, y: s.y });
   }
   pruneTreasureData(c);
@@ -259,6 +211,13 @@ async function enterCave(run, rec) {
   const m = MAPS[floorMapId(rec, 1)];
   if (!m) return;
   moveParty(run.world, run.init, { map: m.id, x: m.tm.arrive.x, y: m.tm.arrive.y, dir: 'down' });
+  // 第117回: 謎の 地図は 入ると テーマが 分かる（known）
+  const cave = caveInfo(rec.seed, rec.lv);
+  if (cave.mystery && !rec.known) {
+    rec.known = true;
+    run.world.markDirty();
+    run.batch.push(['sfx', 'sparkle'], ['say', null, `謎の地図の洞窟は…\n「${cave.caveName}」だった！（${TM_THEMES[cave.theme].label}の${TM_THEMES[cave.theme].place}）`]);
+  }
 }
 
 // しらべる（A）: 地図の 場所の そばなら ほる。手伝っている ときは リーダーの 地図
@@ -293,11 +252,11 @@ function digAt(world, s, owner, rec) {
       ['shake'],
       ['say', null, 'なんと！\n地面にぽっかりと大きな穴があいた！'],
       ['sfx', 'sparkle'],
-      ['say', null, `「${cave.caveName}」への入り口を見つけた！\n（${tmTitle(rec)}）`],
+      ['say', null, cave.mystery && !rec.known ? `謎の洞窟への入り口を見つけた！\n（${tmTitle(rec)}）` : `「${cave.caveName}」への入り口を見つけた！\n（${tmTitle(rec)}）`],
       enter,
     ];
   } else {
-    steps = [['choice', `${cave.caveName}に入りますか？`, ['入る', 'やめる'], [[enter], []]]];
+    steps = [['choice', `${cave.mystery && !rec.known ? '謎の洞窟' : cave.caveName}に入りますか？`, ['入る', 'やめる'], [[enter], []]]];
   }
   const run = new ScriptRun(world, s, [s], steps, {});
   run.start();
@@ -318,6 +277,7 @@ const BOSS_LINES = {
   tm_knight: ['…よくぞここまで来た、冒険者よ。', 'だが、宝がほしくば、この剣を越えてゆけ！'],
   tm_serpent: ['シャアアア…', '冷たい水の底で、ずっと宝を守ってきたのだ…！'],
   tm_panther: ['…グルルル…', '（暗闇の中で、あやしい目が光っている！）'],
+  ...TM2_BOSS_LINES,
 };
 
 function bossEncounter(p) {
@@ -325,7 +285,7 @@ function bossEncounter(p) {
   const id = `tmboss_${seed36(p.seed)}_${p.lv}`;
   FIXED_ENCOUNTERS[id] = {
     group: [[cave.boss, 1, 1]], bg: TM_THEMES[cave.theme].bossBg, bgm: 'boss', canFlee: false, boss: true,
-    enemyLv: bossLvOf(p.seed, p.lv), enemyPow: tmBossPow(p.lv, cave.boss), enemyCurve: true,
+    enemyLv: bossLvOf(p.seed, p.lv), enemyPow: tmBossPowOf(p.seed, p.lv, cave.boss), enemyCurve: true,
   };
   return id;
 }
@@ -369,16 +329,19 @@ async function bossEvent(run) {
     ['sfx', 'key'],
     ['say', null, `${boss.name}を倒した！\n${cave.caveName}に静けさがもどった…`],
     ['say', null, '奥に宝箱が現れた！\nそして、出口への階段も見える。'],
+    // 第117回: 主の いた 所に 魔物の 卵の 宝箱（1人 1こ。maps/treasure-cave.js・world/eggs.js）
+    ['say', null, '主がいた所に、不思議な宝箱がある…\n（魔物の卵が入っているらしい。1人1こずつ）'],
   ];
   // 新しい 宝の地図（おなじ か 上の レベル）。いっしょに 戦った みんなに
+  // 第117回: 5わり（金の 地図の 主は いつも。tmBossNextRate）。1人ずつ きめる
   const rng = makeRng((p.seed ^ 0x6a09e667) >>> 0);
   const lv = nextMapLevel(rng, p.lv);
+  const rate = tmBossNextRate(p.seed);
   for (const m of run.everyone) {
+    if (!(rate >= 1 || world.rng.chance(rate))) continue;
     const got = grantTreasureMap(world, m.char, { lv });
-    if (got) steps.push(['sfx', 'item'], ['say', null, `${m.char.name}は宝の地図を見つけた！\n（${tmTitle(got)}）`]);
-    else steps.push(['say', null, `${m.char.name}は宝の地図を見つけた！\nしかし、地図がいっぱいで、もう持てない…`]);
-    // 第75回: いっぱい → あずかり。第89回: 「宝の地図を見つけた！」の すぐ あとで どの 地図を 捨てるか 聞く
-    if (got && isPendingMap(m.char, got)) steps.push(askStep(m, got));
+    if (got) steps.push(['sfx', 'item'], ...gotLines(m.char.name, got).map((l) => ['say', null, l]));
+    else steps.push(['say', null, `${m.char.name}は宝の地図を見つけた！\n${FULL_TEXT}`]);
   }
   world.markDirty();
   await run.runSteps(steps);
@@ -391,13 +354,15 @@ async function hunterTalk(run) {
   const c = run.init.char;
   const say = (...lines) => lines.forEach((l) => run.say(l, HUNTER));
   const list = c.treasureMaps || [];
+  // 第117回: ダイゴが くれるのは ふつうの 地図（金の 地図・謎の 地図に しない）
   const give = (lv) => {
-    const rec = grantTreasureMap(world, c, { lv, map: 'overworld' });
-    if (!rec) return null;
+    const rec = grantTreasureMap(world, c, { lv, map: 'overworld', plain: true });
+    if (!rec) {
+      say('おや、地図がいっぱいじゃな…\nいらない地図を捨ててから、また来なされ。');
+      return null;
+    }
     run.batch.push(['sfx', 'key']);
     run.say(`${c.name}は${tmTitle(rec)}を手に入れた！`);
-    // 第89回: 「手に入れた！」の すぐ あとで 聞く
-    if (isPendingMap(c, rec)) run.batch.push(askStep(run.init, rec));
     return rec;
   };
   if (!c.flags.tm_intro) {
@@ -415,12 +380,6 @@ async function hunterTalk(run) {
     world.markDirty();
     return;
   }
-  // 第75回: あずかりの 地図が ある（どれを 捨てるか まだ 決めていない）→ 第89回: ここで 聞く
-  if (c.tmPending?.length) {
-    say('おや、持ちきれない地図があるようじゃな。\nどの地図を捨てるか、今決めなされ。');
-    run.batch.push(askStep(run.init, c.tmPending[0]));
-    return;
-  }
   const open = list.filter((t) => !t.cleared);
   if (!open.length) {
     say('おお、地図の宝はもう見つけたのか！たいしたものじゃ。');
@@ -435,7 +394,12 @@ async function hunterTalk(run) {
     ['地図の中の、森や山や水のかたちをよく見るんじゃ。', '「ミドリナ平原」「ささやきの森」など、地図の下の名前もヒントになるぞ。'],
     ['地図のレベルが高いほど、洞窟は深く、魔物も強くなる。', 'その代わり、宝箱にはよい物が入っておるぞ。'],
     ['洞窟の主は、大技の前に力をためる。', '力をためたら、守りを固めるか、回復の準備をするんじゃ。'],
-    ['家族と一緒なら、洞窟の主もこわくない。', 'パーティーのみんなが、宝の地図をもらえるぞ。'],
+    ['家族と一緒なら、洞窟の主もこわくない。', '主を倒すと、1人1こずつ魔物の卵がもらえるぞ。'],
+    // 第117回: 名前 ＝ 中み・金の 地図・謎の 地図
+    ['地図の名前をよく見るんじゃ。', '「灼熱の溶岩洞」なら炎の魔物、「白銀の氷河迷宮」なら氷の魔物が出るぞ。\n主の弱点も、その反対じゃ。'],
+    ['まれに、金色に光る地図があるそうじゃ。', '洞窟は深く主は強いが、宝は一番よいらしい。'],
+    ['「謎の地図」は、入ってみるまで何の洞窟か分からん。', 'その代わり、宝は少しよいらしいぞ。'],
+    ['魔物の卵は、温めながら歩くとかえるんじゃ。', 'めずらしい卵ほど、たくさん歩かないと、かえらないんじゃ。'],
   ];
   say(...tips[Math.floor(world.rng.next() * tips.length)]);
 }
@@ -451,17 +415,6 @@ export function treasureMenu(world, s, msg) {
     world.sendSelf(s);
     world.markDirty();
   };
-  // 第75回: あずかりの 地図（いっぱいの とき）: 1まい 捨てて もらう・あきらめる
-  // 第89回: もらった その 場で 聞くので、えらんで いる 間（'tmfull'）・会話の 中（'script'）・戦いの けっかの 中でも うけつける。
-  //   あずかりが なくなったら すぐ 動ける（world/tm-ask.js の tmHold）
-  if (msg.op === 'pendKeep' || msg.op === 'pendGive') {
-    if (s.busy === 'battle') return reply(false, '今はできません');
-    const r = msg.op === 'pendKeep'
-      ? keepPendingMap(world, s, String(msg.pid || ''), String(msg.id || ''))
-      : givePendingMap(world, s, String(msg.pid || ''));
-    tmHold(world, s);
-    return reply(r.ok, r.text);
-  }
   if (s.busy) return reply(false, '今はできません');
   const rec = (c.treasureMaps || []).find((t) => t.id === msg.id);
   if (!rec) return reply(false, '');
@@ -475,9 +428,7 @@ export function treasureMenu(world, s, msg) {
   if (msg.op === 'discard') {
     if (!canDiscard(s, rec)) return reply(false, 'この洞窟の地図は、今は捨てられない');
     removeTreasureMap(c, rec.id);
-    // 第75回: あずかりの 地図が あれば、空いた ところに 入れる
-    const moved = fillFromPending(world, c);
-    return reply(true, `${tmTitle(rec)}を捨てた。${moved.map((t) => `\n預かっていた${tmTitle(t)}を、代わりに持った！`).join('')}`);
+    return reply(true, `${tmTitle(rec)}を捨てた。`);
   }
   return reply(false, '');
 }
@@ -495,9 +446,8 @@ export function treasureAfterBattle(world, ctx, sessions, perSession) {
     const p = mapDropRate({ inCave, boss: b.boss, fixed: !!ctx.opts.fixed, maxEnemyLv, playerLv: c.level });
     if (!(p > 0) || !world.rng.chance(p)) continue;
     const rec = grantTreasureMap(world, c, { lv: dropMapLevel(world.rng, maxEnemyLv) });
-    if (rec) perSession[m.id].lines.push(`${c.name}は宝の地図を拾った！`, `（${tmTitle(rec)}）`);
-    // 第75回: いっぱい → あずかり。第89回: けっかの まどの 中で すぐ 聞く（battles.js の finishBattle が battleEnd に tmAsk を 入れる）
-    // あずかりも いっぱい（めったに ない）
+    if (rec) perSession[m.id].lines.push(`${c.name}は宝の地図を拾った！`, `（${tmTitle(rec)}）`, ...(tmFlagsOf(rec.seed).gold ? ['なんと！金色に光る地図だ！'] : []));
+    // 第117回: いっぱい（99まい）
     if (!rec && (c.treasureMaps || []).length >= TM_MAX) perSession[m.id].lines.push(`${c.name}は宝の地図を見つけた！`, 'しかし、地図がいっぱいで、もう持てない…');
   }
 }

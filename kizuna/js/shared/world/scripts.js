@@ -1,27 +1,25 @@
 // だいほん（イベント）を すすめる しくみ
-import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=57dbfdb0e29b';
-import { ITEMS } from '../data/items.js?v=57dbfdb0e29b';
-import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=57dbfdb0e29b';
-import { startFixedBattle } from './battles.js?v=57dbfdb0e29b';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=57dbfdb0e29b';
-import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=57dbfdb0e29b';
-import { sayFarewell } from './farewell.js?v=57dbfdb0e29b';
+import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=ad6ca3e105e5';
+import { ITEMS } from '../data/items.js?v=ad6ca3e105e5';
+import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=ad6ca3e105e5';
+import { startFixedBattle } from './battles.js?v=ad6ca3e105e5';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=ad6ca3e105e5';
+import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=ad6ca3e105e5';
+import { sayFarewell } from './farewell.js?v=ad6ca3e105e5';
 // 第43回 C: 仲間が いっぱいの 時の えらぶ文・配合して あける・あずかり所へ 送る（world/farewell.js・world/storage.js）
-import { befriendFullSteps, rosterIsFull } from './farewell.js?v=57dbfdb0e29b';
-import { depositMonster, storeText } from './storage.js?v=57dbfdb0e29b';
-import { tavernInfo, ensureStorage } from './party.js?v=57dbfdb0e29b';
-import { MONSTERS } from '../data/monsters.js?v=57dbfdb0e29b';
-import { shareBefriend } from './recruit-share.js?v=57dbfdb0e29b';
-import { openService } from './services.js?v=57dbfdb0e29b';
-import { isNightFor, advanceClock, fracFor } from './clock.js?v=57dbfdb0e29b';
-import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=57dbfdb0e29b';
-import { GUESTS } from '../data/shops.js?v=57dbfdb0e29b';
-import { unstickAll } from './hazards.js?v=57dbfdb0e29b';
-import { MAPS, isBlocked } from '../maps/index.js?v=57dbfdb0e29b';
+import { befriendFullSteps, rosterIsFull } from './farewell.js?v=ad6ca3e105e5';
+import { depositMonster, storeText } from './storage.js?v=ad6ca3e105e5';
+import { tavernInfo, ensureStorage } from './party.js?v=ad6ca3e105e5';
+import { MONSTERS } from '../data/monsters.js?v=ad6ca3e105e5';
+import { shareBefriend } from './recruit-share.js?v=ad6ca3e105e5';
+import { openService } from './services.js?v=ad6ca3e105e5';
+import { isNightFor, advanceClock, fracFor } from './clock.js?v=ad6ca3e105e5';
+import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=ad6ca3e105e5';
+import { GUESTS } from '../data/shops.js?v=ad6ca3e105e5';
+import { unstickAll } from './hazards.js?v=ad6ca3e105e5';
+import { MAPS, isBlocked } from '../maps/index.js?v=ad6ca3e105e5';
 // 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
-import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=57dbfdb0e29b';
-// 第89回: 宝の地図を えらんで いる 人（だいほんが 終わっても えらび おわるまで「えらんで いる」。world/tm-ask.js）
-import { tmHold } from './tm-ask.js?v=57dbfdb0e29b';
+import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=ad6ca3e105e5';
 
 let runSeq = 1;
 
@@ -121,7 +119,6 @@ export class ScriptRun {
         if (m.runId !== this.id) continue;
         m.runId = null;
         if (m.busy === 'script') m.busy = null;
-        tmHold(this.world, m);
       }
     }
   }
@@ -137,7 +134,6 @@ export class ScriptRun {
       if (m.runId === this.id) {
         m.runId = null;
         if (m.busy === 'script') m.busy = null;
-        tmHold(this.world, m);
         this.world.send(m, { t: 'scriptEnd', runId: this.id });
         this.world.sendSelf(m);
       }
@@ -520,8 +516,9 @@ export class ScriptRun {
         case 'look':
         // 第6章: 時の砂時計の 砂の うず（client/time-shift.js）
         case 'timeShift':
-        // 第89回: 宝の地図が いっぱいの 時に その 場で どれを 捨てるか 聞く（['tmAsk', sid, 新しい 地図]。world/treasure.js）
-        case 'tmAsk':
+        // 第117回 T班: 魔物の 卵の 絵（['showEgg', 卵]。卵が かえる 所。world/eggs.js・client/ui/eggs.js）
+        //   （第89回の 'tmAsk'〈宝の地図が いっぱいの 時に えらぶ〉は 第117回で なくした）
+        case 'showEgg':
         // 第94回 A班: 見はらし台で 画面を 広く 引く（['c10Wide', true/false]。client/c10a-view.js）
         case 'c10Wide':
           this.batch.push(step);
