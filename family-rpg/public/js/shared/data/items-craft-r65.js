@@ -26,7 +26,7 @@ const K = FORGE_K;
 const FORGE_GEAR = {
   // ───── ランク6（第3章クリア。炎の石・氷のかけら）─────
   f6_flame_spear: { ...FW(6, 'spear', 1.08), name: '火炎のやり', bonus: { str: 3 }, resist: { fire: 0.85 }, desc: '炎の石をとかして、やりの先にまぜた。炎に少し強い。' },
-  f6_frost_claw: { ...FW(6, 'claw', K[6]), name: '氷河のツメ', bonus: { agi: 5 }, resist: { ice: 0.85 }, desc: '氷のかけらをきたえこんだツメ。ひんやり光る。氷に少し強い。' },
+  f6_frost_claw: { ...FW(6, 'claw', K[6]), name: '氷河のツメ', bonus: { agi: 5 }, resist: { ice: 0.85 }, desc: '氷のかけらを鍛え込んだツメ。ひんやり光る。氷に少し強い。' },
   f6_magma_mail: { ...FA(6, 'heavy', K[6]), name: 'マグマのよろい', bonus: { agi: -1 }, resist: { fire: 0.8 }, desc: '炎の石と鉄を重ねた、赤黒いよろい。炎に強い。' },
   f6_snow_shield: { ...FS(6, 1), name: '雪の花のたて', bonus: { hp: 8 }, resist: { ice: 0.8 }, desc: '氷のかけらで、雪の花の模様を描いたたて。HPが少し上がる。氷に強い。' },
   // ───── ランク7（水の都ドゥーナ。貝がら・竜のうろこ）─────
@@ -45,12 +45,12 @@ const FORGE_GEAR = {
   f9_stone_mail: { ...FA(9, 'heavy', K[9]), name: '大地の光石のよろい', bonus: { hp: 15, agi: -2 }, resist: { bolt: 0.85 }, desc: '大地の光石を埋めこんだよろい。雷に少し強い。' },
   f9_root_shield: { ...FS(9, K[9]), name: '大地の根のたて', bonus: { hp: 10 }, desc: '大地の根をあんで、光石でとめたたて。' },
   // ───── ランク10（千年前の 里。時の砂・古い歯車）─────
-  f10_sand_dagger: { ...FW(10, 'dagger', K[10]), name: '時の砂の短剣', bonus: { agi: 8 }, desc: '時の砂をまぜてきたえた短剣。ふると、砂がさらさら光る。' },
+  f10_sand_dagger: { ...FW(10, 'dagger', K[10]), name: '時の砂の短剣', bonus: { agi: 8 }, desc: '時の砂をまぜて鍛えた短剣。ふると、砂がさらさら光る。' },
   f10_gear_boomerang: { ...FW(10, 'boomerang', K[10]), name: '歯車のブーメラン', bonus: { agi: 6, str: 4 }, desc: '古い歯車を組み合わせたブーメラン。くるくる回ってもどってくる。' },
   f10_sand_mantle: { ...FA(10, 'cloth', K[10]), name: '砂時計のマント', bonus: { agi: 8, hp: 15 }, desc: '時の砂の色にそめたマント。だれでも装備できる。' },
   f10_gear_helm: { ...FH(10, true, K[10]), name: '歯車のかぶと', bonus: { hp: 15 }, desc: '古い歯車を並べて作ったかぶと。' },
   // ───── ランク10・第7章（カリムが 仲間に なった あと。古い歯車・時の砂・竜のうろこ・魔法の聖水）─────
-  f10k_river_sword: { ...FW(10, 'sword', K.c7), name: '川波の剣', bonus: { str: 8, agi: 6 }, resist: { ice: 0.85 }, desc: '緑の王国の川の水で冷やしてきたえた剣。剣に波の模様がうかぶ。氷に少し強い。' },
+  f10k_river_sword: { ...FW(10, 'sword', K.c7), name: '川波の剣', bonus: { str: 8, agi: 6 }, resist: { ice: 0.85 }, desc: '緑の王国の川の水で冷やして鍛えた剣。剣に波の模様がうかぶ。氷に少し強い。' },
   f10k_lake_staff: { ...FW(10, 'staff', K.c7), name: '湖のしずくのつえ', bonus: { mag: 28, heal: 18 }, resist: { ice: 0.85 }, desc: '魔法の聖水を閉じ込めた、青いつえ。氷に少し強い。' },
   f10k_wind_gi: { ...FA(10, 'gi', K.c7), name: '緑の風の道着', bonus: { str: 6, agi: 8 }, desc: '森の風のように軽い道着。時の砂の糸でぬってある。' },
   f10k_river_mail: { ...FA(10, 'heavy', K.c7), name: '川の守りのよろい', bonus: { hp: 20, agi: -2 }, resist: { ice: 0.85 }, upMat: 'dragon_scale', desc: '竜のうろこと古い歯車で作った、王国の水門の守り手のよろい。氷に少し強い。' },

@@ -583,7 +583,7 @@ export const JOBS = {
   },
   tatakiage: {
     id: 'tatakiage', name: 'たたき上げ社長', kana: 'たたきあげしゃちょう', short: 'たた', tier: 2, req: ['seishain'], family: 'tech', color: '#3a6a3a',
-    desc: 'アルバイトから会社を作るまで上りつめた社長。現場できたえた体で先頭に立ち、どんなピンチでもふんばる。戦いで手に入るお金がとても増える。',
+    desc: 'アルバイトから会社を作るまで上りつめた社長。現場で鍛えた体で先頭に立ち、どんなピンチでもふんばる。戦いで手に入るお金がとても増える。',
     mods: { hp: 1.45, mp: 1.15, str: 1.45, def: 1.35, agi: 1.2, mag: 1.05, heal: 1.15 },
     weapons: ['dagger', 'staff', 'sword', 'axe', 'none'], shield: true, armor: ['cloth', 'robe', 'heavy', 'gi'], helm: true,
     perLv: { hp: 1, str: 1 },
@@ -667,7 +667,7 @@ export const JOBS = {
   // サイヤ人 → スーパーサイヤ人 → スーパーサイヤ人2 → スーパーサイヤ人3（伝説の職業）
   saiyan: {
     id: 'saiyan', name: 'サイヤ人', kana: 'さいやじん', short: 'サイヤ', tier: 0, family: 'phys', color: '#2a3a8a',
-    desc: '戦いが大好きな戦闘民族。気だんやかめはめ波で戦う。きたえるほど強くなり、いつか金色にかがやくという。',
+    desc: '戦いが大好きな戦闘民族。気だんやかめはめ波で戦う。鍛えるほど強くなり、いつか金色にかがやくという。',
     mods: { hp: 1.15, mp: 1.0, str: 1.25, def: 1.0, agi: 1.2, mag: 0.4, heal: 0.4 },
     weapons: ['claw', 'none'], shield: false, armor: ['gi', 'cloth'], helm: false,
     perLv: { str: 0.5, hp: 1 },

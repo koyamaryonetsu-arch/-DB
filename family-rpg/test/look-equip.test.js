@@ -109,7 +109,7 @@ test('見た目装備: 持っていない物・部位が ちがう物・知ら�
   assert.equal(c.companions.find((e) => e.key === key).char.lookEquip, undefined);
 });
 
-test('見た目装備: 持っている物 = 袋・自分と 仲間が 装備している物（きたえた 物は もとの 物）', async () => {
+test('見た目装備: 持っている物 = 袋・自分と 仲間が 装備している物（鍛えた 物は もとの 物）', async () => {
   const { world, bot, s, c } = await hero('warrior');
   recruitNpc(world, s, 'npc_mina', { force: true });
   const mina = c.companions.find((e) => e.key === 'npc_mina').char;
@@ -119,7 +119,7 @@ test('見た目装備: 持っている物 = 袋・自分と 仲間が 装備し�
   removeItem(c, 'oak_staff', itemCount(c, 'oak_staff'));
   const choices = lookChoices('weapon', c, ownerTeam(c));
   assert.ok(choices.includes('oak_staff'), '仲間が 装備している 物');
-  assert.ok(choices.includes('iron_sword'), 'きたえた 物は もとの 物として');
+  assert.ok(choices.includes('iron_sword'), '鍛えた 物は もとの 物として');
   assert.ok(!choices.includes('iron_sword+2'));
   // 仲間の つえを 自分の 見た目に
   assert.equal(look(bot, 'weapon', 'oak_staff').ok, true);

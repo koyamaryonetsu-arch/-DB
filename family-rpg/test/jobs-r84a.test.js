@@ -582,7 +582,7 @@ function inspect(img) {
   return { n, edge };
 }
 
-test('第84回 A の 絵: 4つの 職業（男女・4方向・はみ出さない・段ごとに ちがう・ほかの 格闘家と ちがう）・服の 形・かみがた・古い え', () => {
+test('第84回 A の 絵: 4つの 職業（男女・4方向・はみ出さない・段ごとに ちがう・ほかの 格闘家と ちがう）・服の 形・髪型・古い え', () => {
   assert.deepEqual(LOOK_JOBS, NEW);
   for (const j of NEW) assert.ok(R84A_OUTFIT[j] && R84A_BODY[j] && R84A_OLD_LOOK[j], j);
   const KIND = { furyo: 'gakuran', reikai_tantei: 'suit', yusuke: 'gi', makai_prince: 'gi' };

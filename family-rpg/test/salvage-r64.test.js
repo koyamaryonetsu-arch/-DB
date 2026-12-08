@@ -27,7 +27,7 @@ test('第64回: 店の 品・ボスの 品は 分解できない。★2からは
   assert.equal(salvageOf('herb'), null, '道具は できない');
 });
 
-test('第64回: バランス: レシピで 作る・きたえる より 多くの 素材は もどらない', () => {
+test('第64回: バランス: レシピで 作る・鍛える より 多くの 素材は もどらない', () => {
   const total = (mats) => mats.reduce((a, [, n]) => a + n, 0);
   for (const r of RECIPES) {
     const m = salvageOf(r.id);

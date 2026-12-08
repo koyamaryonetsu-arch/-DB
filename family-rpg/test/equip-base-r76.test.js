@@ -21,7 +21,7 @@ function warrior(weapon) {
   return c;
 }
 
-test('第76回: もとの 装備の id・きたえた 回数（普通・きたえた・★・錬金・アクセサリー）', () => {
+test('第76回: もとの 装備の id・鍛えた 回数（普通・鍛えた・★・錬金・アクセサリー）', () => {
   assert.equal(gearBaseId('tenku_sword'), 'tenku_sword');
   assert.equal(gearBaseId('storm_sword+4'), 'storm_sword');
   assert.equal(gearBaseId('ancient_blade+5_lb2'), 'ancient_blade');
@@ -49,7 +49,7 @@ test('第76回: もとの 装備の id・きたえた 回数（普通・きた�
   assert.deepEqual(c.gearFx.tenku_sword, [{ k: 'atk', v: 4 }], 'もとの キャラは かえない');
 });
 
-test('第76回: 今の 強さと もとの 強さ（きたえ・★・錬金を ぬく）', () => {
+test('第76回: 今の 強さと もとの 強さ（鍛え・★・錬金を ぬく）', () => {
   const c = warrior('ancient_blade+5_lb2');
   c.gearFx = { ancient_blade: [{ k: 'atk', v: 4 }] };
   const now = gearOwn(c, 'weapon', 'ancient_blade+5_lb2').find((x) => x.k === 'atk').v;
@@ -70,7 +70,7 @@ test('第76回: 今の 強さと もとの 強さ（きたえ・★・錬金を 
   assert.deepEqual(gearOwn(c, 'acc', 'fang_charm'), gearOwnBase(c, 'acc', 'fang_charm'));
 });
 
-test('第76回: 同じだけ きたえると（かじの 表から 出す。上限・★・店の 品）', () => {
+test('第76回: 同じだけ 鍛えると（かじの 表から 出す。上限・★・店の 品）', () => {
   const c = warrior('ancient_blade+5_lb2');
   // ランク8（+5まで）を 7回 → +5★2
   assert.deepEqual(sameForgeId('tenku_sword', 7, c), { id: 'tenku_sword+5_lb2', level: 7, capped: false, none: false });
@@ -99,7 +99,7 @@ test('第76回: 同じだけ きたえると（かじの 表から 出す。上�
   assert.ok(!rb.id.includes('_lb') && rb.capped, rb.id);
 });
 
-test('第76回: 比べる 窓の 数字（今・もと・差・同じだけ きたえると）と「もとが強い」', () => {
+test('第76回: 比べる 窓の 数字（今・もと・差・同じだけ 鍛えると）と「もとが強い」', () => {
   const c = warrior('ancient_blade+5_lb2');
   c.gearFx = { ancient_blade: [{ k: 'atk', v: 4 }] };
   const cmp = gearCompare(c, 'weapon', 'ancient_blade+5_lb2', 'tenku_sword');
@@ -112,13 +112,13 @@ test('第76回: 比べる 窓の 数字（今・もと・差・同じだけ き�
   assert.equal(atk.curNow, gearOwn(c, 'weapon', 'ancient_blade+5_lb2').find((x) => x.k === 'atk').v);
   assert.equal(atk.curBase, gearOwnBase(c, 'weapon', 'ancient_blade+5_lb2').find((x) => x.k === 'atk').v);
   assert.equal(atk.candNow, gearOwn(c, 'weapon', 'tenku_sword').find((x) => x.k === 'atk').v);
-  assert.equal(atk.candBase, atk.candNow, 'きたえていない 物は 今 = もと');
+  assert.equal(atk.candBase, atk.candNow, '鍛えていない 物は 今 = もと');
   assert.equal(atk.dNow, atk.candNow - atk.curNow);
   assert.equal(atk.dBase, atk.candBase - atk.curBase);
   assert.ok(atk.dNow < 0 && atk.dBase > 0, '今は 弱いが もとは 強い（家族の 願いの 場面）');
   assert.equal(atk.candSame, gearOwn(c, 'weapon', 'tenku_sword+5_lb2').find((x) => x.k === 'atk').v);
   assert.equal(atk.dSame, atk.candSame - atk.curNow);
-  assert.ok(atk.dSame > 0, '同じだけ きたえれば 強い');
+  assert.ok(atk.dSame > 0, '同じだけ 鍛えれば 強い');
   assert.equal(baseStronger(c, 'weapon', 'ancient_blade+5_lb2', 'tenku_sword'), true);
   assert.equal(baseStronger(c, 'weapon', 'ancient_blade+5_lb2', 'iron_sword'), false);
   assert.equal(baseStronger(c, 'weapon', 'ancient_blade+5_lb2', 'ancient_blade'), false, '同じ もとの 装備は 比べない');
@@ -140,15 +140,15 @@ test('第76回: 一覧の 行に「もと+68」・せつめいに もとの 強�
   // もとを わたさない ときは 第64回 の まま
   assert.ok(!gearRowHtml(own, []).includes('eq-base'));
   // せつめい（道具・装備の まど）にも もとの 強さ
-  assert.match(itemDetail('storm_sword+4'), new RegExp(`もと：攻撃\\+${ITEMS.storm_sword.atk}.*（きたえる前）`));
-  assert.ok(!itemDetail('storm_sword').includes('（きたえる前）'));
+  assert.match(itemDetail('storm_sword+4'), new RegExp(`もと：攻撃\\+${ITEMS.storm_sword.atk}.*（鍛える前）`));
+  assert.ok(!itemDetail('storm_sword').includes('（鍛える前）'));
   // 装備を えらぶ まどは 大きく（よこ: 左に 一らん・右に くらべる まど／たて: 下に くらべる まど）
   const menu = readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
   assert.match(menu, /big: true, tapConfirm: touch/);
   assert.match(menu, /equipCompareHtml\(c, slot, cur,/);
   assert.match(menu, /eq-baseup">もとが強い/);
   const cmpSrc = readFileSync(new URL('../public/js/client/ui/equip-compare.js', import.meta.url), 'utf8');
-  assert.match(cmpSrc, /きたえると/);
+  assert.match(cmpSrc, /鍛えると/);
   const css = readFileSync(new URL('../public/css/style.css', import.meta.url), 'utf8');
   assert.match(css, /\.eq-pick\.big-pick \{/);
   assert.match(css, /grid-template-areas: "t t" "n c" "h c" "m c";/);

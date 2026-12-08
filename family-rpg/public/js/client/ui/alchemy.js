@@ -61,7 +61,7 @@ function potBox(game, pot) {
   box.append(el('div', { class: 'al-slots' }, ...(pot.ins || []).map((id) => el('span', { class: 'al-slot', text: nameOf(id) }))));
   box.append(el('div', { html: `できる物: ${pot.known ? rareNameHtml(pot.out) : '？？？'}` }));
   if (pot.lb) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}が限界突破する（★${pot.lb}）` }));
-  else if (pot.merge) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}のきたえられる回数が1増える` }));
+  else if (pot.merge) box.append(el('div', { class: 'small', text: `${nameOf(pot.merge)}の鍛えられる回数が1増える` }));
   box.append(el('div', { class: 'al-steps', text: `あと${pot.left}歩ほど` }));
   box.append(el('div', { class: 'small muted', text: '歩いていると完成する。' }), el('div', { class: 'small muted', text: '（できたら知らせが出て、袋に入る）' }));
   return box;
@@ -132,7 +132,7 @@ async function potLoop(game, ct) {
     const st = await request(game, { kind: 'alchemy', action: 'status' });
     if (ct.closed) return;
     const pot = st.pot || null;
-    ct.info(pot ? potBox(game, pot) : el('div', { class: 'detail', text: '装備や道具を2〜3こ入れて歩くと、新しい物ができる。\n同じ武具を2つ入れると、きたえられる回数が増える。' }));
+    ct.info(pot ? potBox(game, pot) : el('div', { class: 'detail', text: '装備や道具を2〜3こ入れて歩くと、新しい物ができる。\n同じ武具を2つ入れると、鍛えられる回数が増える。' }));
     await ct.say(line || (pot ? `錬金がまの中で、${pot.known ? nameOf(pot.out) : '何か'}ができるのを待っている。\nあと${pot.left}歩ほど歩こう。` : '錬金がまに、何を入れる？'), { narr: true });
     const known = knownRecipes(game.me);
     const cmd = await ct.pick([
@@ -252,7 +252,7 @@ async function recipeLoop(game, ct, busy) {
     const pick = await ct.pick(rows, {
       start: Math.min(idx, rows.length - 1),
       onMove: (x) => ct.info(!x ? null : x.value === MERGE_RECIPE
-        ? el('div', { class: 'detail', text: `同じ武具（武器・よろい・たて・頭）を2つ入れると、きたえられる回数が1増える。\n（1つの装備で${CAP_UP_MAX}回まで。レア度は変わらない。きたえた回数が多いほうが残る）\n${CAP_UP_MAX}回増やしたあとは、上限まできたえた物を2つ入れると限界突破（★${LB_MAX}まで）。` })
+        ? el('div', { class: 'detail', text: `同じ武具（武器・よろい・たて・頭）を2つ入れると、鍛えられる回数が1増える。\n（1つの装備で${CAP_UP_MAX}回まで。レア度は変わらない。鍛えた回数が多いほうが残る）\n${CAP_UP_MAX}回増やしたあとは、上限まで鍛えた物を2つ入れると限界突破（★${LB_MAX}まで）。` })
         : recipeBox(game, x.value)),
     });
     if (ct.closed || !pick) return false;
@@ -286,8 +286,8 @@ function mergeInfo(game, m) {
   if (info) box.append(info);
   const top = maxPlus(m.base, game.me);
   const note = m.lb
-    ? `限界突破（★${m.lb}）！${m.lb === 1 ? '\n錬金の効果を2つつけられるようになる。' : '\nもう1回きたえたぶん強くなる。'}`
-    : m.why === 'capMax' ? `回数はもうふやせない。\n上限（+${top}）まできたえた物を2つ入れると、限界突破できる。`
+    ? `限界突破（★${m.lb}）！${m.lb === 1 ? '\n錬金の効果を2つつけられるようになる。' : '\nもう1回鍛えたぶん強くなる。'}`
+    : m.why === 'capMax' ? `回数はもうふやせない。\n上限（+${top}）まで鍛えた物を2つ入れると、限界突破できる。`
       : m.why === 'lbMax' ? `もう★${LB_MAX}まで限界突破している。`
         : m.why === 'rebirth' ? '生まれ変わる武器は、限界突破できない。' : '';
   if (note) box.append(el('div', { class: 'detail', text: note }));
@@ -315,7 +315,7 @@ async function mergeLoop(game, ct) {
     const top = maxPlus(m.base, game.me);
     const yes = await ct.ask(m.lb
       ? `${insText(m.ids)}を入れる？\n（${nameOf(m.ids[0])}が限界突破して、${nameOf(m.out)}になる）`
-      : `${insText(m.ids)}を入れる？\n（${nameOf(m.base)}は+${top}→+${top + 1}まできたえられるようになる）`);
+      : `${insText(m.ids)}を入れる？\n（${nameOf(m.base)}は+${top}→+${top + 1}まで鍛えられるようになる）`);
     if (ct.closed) return false;
     if (yes === 0 && await put(game, ct, m.ids)) return true;
   }

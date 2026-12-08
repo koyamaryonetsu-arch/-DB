@@ -54,7 +54,7 @@ test('鍛冶屋: ランク6〜10の レシピ。武器は 色々な 種類・よ
     assert.ok(it.rank >= 6 && it.rank <= 10, r.id);
     assert.equal(rareWhereText(r.id), '不思議な鍛冶で作る');
     assert.ok(it.desc && CRAFT_R65_KANA[r.id] && !/[一-龯]/.test(itemKana(r.id)), `${r.id}: せつめい・読み`);
-    assert.ok(ITEMS[`${r.id}+1`], `${r.id}: きたえられる`);
+    assert.ok(ITEMS[`${r.id}+1`], `${r.id}: 鍛えられる`);
     assert.equal(maxPlus(r.id, {}), it.rank >= 7 ? 5 : 4);
     assert.ok(upgradeCost(r.id, {}), r.id);
     if (!byRank.has(it.rank)) byRank.set(it.rank, []);

@@ -31,7 +31,7 @@ const GEAR = {
   r88_op_rumble: { ...acc('fu3'), ...O, name: 'ランブルボール', bonus: { str: 6, heal: 4 }, use: { ability: 'r88u_op_rumble' }, desc: 'トナカイの船医が作った、不思議な薬の玉。使うと、少しの間、攻撃力が上がる。' },
   r88_op_soul: { ...weapon('staff', 'mei'), ...O, name: 'ソウルソリッド', fx: [{ k: 'el_ice', v: 6 }], bonus: { mag: 8, agi: 4 }, look: 'cane', desc: '骨の音楽家の、つえの中に隠した細い剣。冷たい冷気をまとう。つえと同じあつかい。普通の攻撃が氷になる。' },
   r88_op_sogeking: { ...head('fu3'), ...O, name: 'そげキングの仮面', fx: [{ k: 'crit', v: 4 }], desc: '「そげキの島」から来たという、正義のヒーローの仮面。マントつき。会心の一撃が出やすい。' },
-  r88_op_kabuto: { ...weapon('boomerang', 'mei'), ...O, name: 'カブト', fx: [{ k: 'el_fire', v: 6 }], look: 'crescent', desc: '空島の貝を組み込んだ、大きなパチンコ。火の鳥の形の玉もうてる。普通の攻撃が炎になる。鍛冶屋できたえると……？' },
+  r88_op_kabuto: { ...weapon('boomerang', 'mei'), ...O, name: 'カブト', fx: [{ k: 'el_fire', v: 6 }], look: 'crescent', desc: '空島の貝を組み込んだ、大きなパチンコ。火の鳥の形の玉もうてる。普通の攻撃が炎になる。鍛冶屋で鍛えると……？' },
   r88_op_kurokabuto: { ...weapon('boomerang', 'mei'), ...O, name: '黒カブト', fx: [{ k: 'el_fire', v: 6 }, { k: 'chase', v: 5 }], bonus: { str: 6 }, look: 'wing', desc: '植物のたねを組み込んだ、黒い大きなパチンコ。にぎると大きくなる。普通の攻撃が炎になり、時々もう1回攻撃する。' },
   r88_op_impact: { ...shield('fu3'), ...O, name: 'しょうげき貝', fx: [{ k: 'counter', v: 4 }], look: 'shell', desc: '空島の貝。受けた力をためて、そのままうち返す。時々やりかえす。' },
   r88_op_reject: { ...acc('mei'), ...O, name: 'はいげき貝', bonus: { str: 8 }, use: { ability: 'r88u_op_reject', hpCost: 0.1 }, desc: '空島の、とても強い貝。ためた力を10倍にして返すが、使う人の体にもひびく。使うと、自分のHPを少し使って、敵1体に大きな一撃。' },

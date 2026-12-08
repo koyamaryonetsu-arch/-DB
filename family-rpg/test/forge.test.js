@@ -123,7 +123,7 @@ test('全滅: 持っている お金だけ 半分に（預けた お金は そ�
   assert.equal(c.bank.gold, 700, '預けた お金は へらない');
   assert.ok(end.lines.some((l) => l.includes('所持金が半分になってしまった')), end.lines.join('/'));
   const toast = bot.msgs.filter((m) => m.t === 'toast').pop();
-  assert.match(toast.text, /いのりの場所で目を覚ました/);
+  assert.match(toast.text, /祈りの場所で目を覚ました/);
   assert.match(toast.text, /所持金が半分/);
   assert.match(toast.text, /預かり所のお金は無事/);
   assert.equal(c.hp, computeStats(c).maxHp, '教会で 目を覚ます');
@@ -276,7 +276,7 @@ test('不思議な鍛冶: 作ると 素材と ゴールドが へり、装備が
 });
 
 // ───────────── きたえる ─────────────
-test('きたえる: +1〜+3 で 攻撃力（守備力）が もとの 1わりずつ・ボーナスも 少し', () => {
+test('鍛える: +1〜+3 で 攻撃力（守備力）が もとの 1わりずつ・ボーナスも 少し', () => {
   assert.equal(ITEMS['iron_sword+1'].atk, 22);
   assert.equal(ITEMS['iron_sword+2'].atk, 24);
   assert.equal(ITEMS['iron_sword+3'].atk, 26);
@@ -287,7 +287,7 @@ test('きたえる: +1〜+3 で 攻撃力（守備力）が もとの 1わりず
   assert.equal(ITEMS['wizard_staff+3'].bonus.mag, 13);
   assert.equal(ITEMS['iron_axe+2'].bonus.agi, -3);
   assert.equal(ITEMS['iron_axe+3'].bonus.agi, -2, '+3 で 少し 軽く');
-  assert.equal(ITEMS['power_ring+1'], undefined, 'アクセサリーは きたえられない');
+  assert.equal(ITEMS['power_ring+1'], undefined, 'アクセサリーは 鍛えられない');
   assert.equal(ITEMS['herb+1'], undefined);
   for (const [id, it] of Object.entries(ITEMS)) {
     if (it.base) continue;
@@ -305,13 +305,13 @@ test('きたえる: +1〜+3 で 攻撃力（守備力）が もとの 1わりず
       const key = it.type === 'weapon' ? 'atk' : 'def';
       const step = up[key] - (ITEMS[upgradeId(id, n - 1)][key] || 0);
       assert.ok(step >= 1 && step <= Math.max(1, Math.ceil((it[key] || 0) * 0.1)), `${id}+${n}: ${key} +${step}`);
-      assert.ok(!(up.price > 0), 'きたえた 装備は 店で 売らない');
+      assert.ok(!(up.price > 0), '鍛えた 装備は 店で 売らない');
       assert.ok(!/[一-龯]/.test(itemKana(upgradeId(id, n))), '読みがな');
     }
   }
 });
 
-test('きたえる: きたえられる 回数は ランクで 決まる（ランク1 +1・2 +2・3〜4 +3・5〜6 +4・7〜 +5）', () => {
+test('鍛える: 鍛えられる 回数は ランクで 決まる（ランク1 +1・2 +2・3〜4 +3・5〜6 +4・7〜 +5）', () => {
   assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((r) => upgradeLimit({ rank: r })), [1, 2, 3, 3, 4, 4, 5, 5, 5, 5]);
   assert.equal(UPGRADE_MAX, 5);
   assert.equal(upgradeLimit({}), 1, 'ランクが ない 物は ランク1');
@@ -333,7 +333,7 @@ test('きたえる: きたえられる 回数は ランクで 決まる（ラン
   assert.ok(ITEMS[upgradeId('steel_sword', 4 + CAP_UP_MAX)], '店の 品も 昔の 回数まで ある（セーブが こわれない）');
   // 星くずの剣（ランク3）は +3、ランク5の ★の 品は +4
   assert.equal(maxPlus('stardust_sword'), 3);
-  assert.equal(maxPlus('stardust_sword+2'), 3, 'きたえた 物は もとの ランクで');
+  assert.equal(maxPlus('stardust_sword+2'), 3, '鍛えた 物は もとの ランクで');
   const r5 = Object.keys(ITEMS).find((id) => ITEMS[id].type === 'weapon' && ITEMS[id].rank === 5 && !ITEMS[id].base && !(ITEMS[id].price > 0));
   assert.equal(maxPlus(r5), 4);
   assert.ok(ITEMS[upgradeId(r5, 4)], `${r5}+4`);
@@ -351,7 +351,7 @@ test('きたえる: きたえられる 回数は ランクで 決まる（ラン
   assert.equal(maxPlus('power_ring'), 0);
 });
 
-test('きたえる: 素材と ゴールドは 回数が 進むほど 増える・+3 には 星のかけら・売っても もうからない', () => {
+test('鍛える: 素材と ゴールドは 回数が 進むほど 増える・+3 には 星のかけら・売っても もうからない', () => {
   const c1 = upgradeCost('flame_sword');
   const c2 = upgradeCost('flame_sword+1');
   const c3 = upgradeCost('flame_sword+2');
@@ -378,7 +378,7 @@ test('きたえる: 素材と ゴールドは 回数が 進むほど 増える�
   }
 });
 
-test('きたえる: 袋の 装備・装備している 装備を きたえる', async () => {
+test('鍛える: 袋の 装備・装備している 装備を 鍛える', async () => {
   const { bot, c } = await solo('warrior');
   c.gold = 5000;
   c.items = [{ id: 'flame_sword', n: 2 }, { id: 'iron_shard', n: 20 }, { id: 'star_shard', n: 1 }];
@@ -422,7 +422,7 @@ test('きたえる: 袋の 装備・装備している 装備を きたえる', 
   for (const id of ['iron_sword', 'iron_sword+1']) {
     const no = svc(bot, { kind: 'forge', action: 'upgrade', id });
     assert.equal(no.ok, false);
-    assert.match(no.text, /店の品（★1）は、きたえられない/);
+    assert.match(no.text, /店の品（★1）は、鍛えられない/);
   }
   assert.equal(itemCount(c, 'iron_sword+1'), 1, '昔の 品は そのまま');
 });
@@ -433,7 +433,7 @@ function removeOne(c, id) {
   if (!e.n) c.items = c.items.filter((x) => x !== e);
 }
 
-test('きたえた 装備: もとの 装備の 項目を 全部 もつ（だれが 装備できるかも もとと おなじ）', () => {
+test('鍛えた 装備: もとの 装備の 項目を 全部 もつ（だれが 装備できるかも もとと おなじ）', () => {
   const people = [
     ...['warrior', 'monk', 'priest', 'mage', 'performer', 'railman', 'ballplayer', 'hero'].map((job) => ({ job, jobs: {} })),
     { species: 'pururin' }, { species: 'golem' },
@@ -452,7 +452,7 @@ test('きたえた 装備: もとの 装備の 項目を 全部 もつ（だれ�
   assert.equal(a - computeStats(mon).atk, 6);
 });
 
-test('きたえた 装備: 装備・外す・売る・職業・セーブ・並べかえ', async () => {
+test('鍛えた 装備: 装備・外す・売る・職業・セーブ・並べかえ', async () => {
   const { bot, c } = await solo('warrior');
   c.items = [{ id: 'iron_sword+2', n: 1 }, { id: 'iron_armor+1', n: 1 }];
   const before = computeStats(c);

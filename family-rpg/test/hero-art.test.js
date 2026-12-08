@@ -34,7 +34,7 @@ test('主人公の え: 大きさは res 4 で 64×84、res 8 で 128×168', () 
   assert.equal(b.h, 168);
 });
 
-test('主人公の え: 全ての かみがたを 4方向で かけて、上や 横に はみ出さない', () => {
+test('主人公の え: 全ての 髪型を 4方向で かけて、上や 横に はみ出さない', () => {
   for (const res of [4, 8]) {
     for (const body of [0, 1]) {
       for (const s of HAIR_STYLES) {
@@ -91,7 +91,7 @@ test('主人公の え: 全ての そうびと 職業を かける（知らな�
   assert.ok(inspect(odd).n > 500);
 });
 
-test('主人公の え: きたえた そうび（iron_sword+2）は もとの そうびの え（＋は きらめきが つく）', () => {
+test('主人公の え: 鍛えた そうび（iron_sword+2）は もとの そうびの え（＋は きらめきが つく）', () => {
   const strip = (o) => { const { plus, ...rest } = o; void plus; return rest; };
   assert.deepEqual(strip(weaponOf('iron_sword+2')), strip(weaponOf('iron_sword')));
   assert.equal(weaponOf('iron_sword+2').plus, 2);

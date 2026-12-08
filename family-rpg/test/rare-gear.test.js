@@ -22,7 +22,7 @@ import { rankText, itemDetail } from '../public/js/client/ui/info.js';
 const EQUIPS = Object.entries(ITEMS).filter(([, it]) => SLOTS.includes(it.type) && !it.base);
 const NEW = Object.keys(RARE_GEAR);
 
-test('レア度: どの 装備にも 0〜5。店の 品は 0・★の 品は 2〜3・ボスの 品は 3・きたえた 装備は もとと おなじ', () => {
+test('レア度: どの 装備にも 0〜5。店の 品は 0・★の 品は 2〜3・ボスの 品は 3・鍛えた 装備は もとと おなじ', () => {
   for (const [id, it] of EQUIPS) {
     const r = rarityOf(id);
     assert.ok(Number.isInteger(r) && r >= 0 && r <= 5, id);
@@ -46,7 +46,7 @@ test('第35回 ★（強さ）: 店の 品は ★1。店では 買えない 品�
     assert.ok(Number.isInteger(s) && s >= 1 && s <= 5, id);
     if (rarityOf(id) === 0) assert.equal(s, 1, `${id}: 店の 品は ★1`);
     else assert.ok(s >= 2, `${id}: 店で 買えない 品は ★2から`);
-    assert.equal(starsOf(`${id}+1`), ITEMS[`${id}+1`] ? s : 0, `${id}+1: きたえても おなじ`);
+    assert.equal(starsOf(`${id}+1`), ITEMS[`${id}+1`] ? s : 0, `${id}+1: 鍛えても おなじ`);
   }
   // 店では 買えない 品どうし: ランクが 高いほうが ★が 少ない ことは ない
   const rare = EQUIPS.filter(([id]) => rarityOf(id) > 0);
@@ -70,8 +70,8 @@ test('第35回 ★（強さ）: 店の 品は ★1。店では 買えない 品�
   const d = itemDetail('kusanagi');
   assert.match(d, /強さ ★★★★（ランク8）/);
   assert.match(d, /秘密のダンジョンでしか手に入らない/);
-  assert.match(itemDetail('iron_sword'), /店の品（★1）なので、きたえられない/);
-  assert.doesNotMatch(itemDetail('power_ring'), /きたえられない/, 'アクセサリーは もともと きたえない');
+  assert.match(itemDetail('iron_sword'), /店の品（★1）なので、鍛えられない/);
+  assert.doesNotMatch(itemDetail('power_ring'), /鍛えられない/, 'アクセサリーは もともと 鍛えない');
   // 名前: 店の 品は ★も 色も つけない（一覧が ★だらけに ならない）。色は めずらしさ・★は 強さ
   assert.equal(rareNameHtml('light_sword'), '光の剣');
   assert.equal(rareNameHtml('stardust_sword'), '<span class="rar r2">星くずの剣<span class="rs">★★</span></span>');

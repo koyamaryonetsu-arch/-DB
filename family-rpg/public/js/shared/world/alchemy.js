@@ -167,8 +167,8 @@ export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {
       for (const [id, n] of need) if (!ITEMS[id] || ITEMS[id].type === 'key' || itemCount(c, id) < n) return reply(false, '袋に入っていない物がある。');
       const m = matchPot(ids, c);
       if (!m.ok) {
-        if (m.why === 'shop') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は店の品（★1）なので、\n2つ合わせても、きたえられる回数は増えない。\n（入れた物は、袋にもどした）`);
-        if (m.why === 'capMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もうこれ以上きたえられる回数を増やせない。\n（増やせるのは${CAP_UP_MAX}回まで。\n上限まできたえた物を2つ入れると、限界突破できる）`);
+        if (m.why === 'shop') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は店の品（★1）なので、\n2つ合わせても、鍛えられる回数は増えない。\n（入れた物は、袋にもどした）`);
+        if (m.why === 'capMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もうこれ以上鍛えられる回数を増やせない。\n（増やせるのは${CAP_UP_MAX}回まで。\n上限まで鍛えた物を2つ入れると、限界突破できる）`);
         if (m.why === 'lbMax') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、もう★${LB_MAX}まで限界突破している。\n（入れた物は、袋にもどした）`);
         if (m.why === 'rebirth') return reply(false, `${ITEMS[baseItemId(ids[0])].name}は、生まれ変わる武器なので、\n限界突破はできない。\n（入れた物は、袋にもどした）`);
         return reply(false, `${insText(ids)}…\nこの組み合わせは、うまくいきそうにない。\n（入れた物は、袋にもどした）`);
@@ -183,7 +183,7 @@ export function alchemyAction(world, s, msg, reply, { ownChar = () => null } = {
       const steps = Math.ceil(m.steps / rate);
       let text;
       if (m.lb) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、\n${ITEMS[m.merge].name}が限界突破する。（★${m.lb}）`;
-      else if (m.merge) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、\n${ITEMS[m.merge].name}のきたえられる回数が増える。`;
+      else if (m.merge) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、\n${ITEMS[m.merge].name}の鍛えられる回数が増える。`;
       else if (known) text = `${insText(ids)}を、錬金がまに入れた！\nあと${steps}歩ほど歩くと、${name}ができる。`;
       else text = `${insText(ids)}を、錬金がまに入れた！\n…うまくいきそうだ！\nあと${steps}歩ほど歩くと、何かができる。`;
       if (helper) text += `\n（${helper.name}の錬金術で、歩数が半分！）`;
@@ -224,7 +224,7 @@ export function finishPot(world, s) {
     const a = rec(c);
     a.cap = a.cap && typeof a.cap === 'object' ? a.cap : {};
     a.cap[p.merge] = Math.min(CAP_UP_MAX, capUp(c, p.merge) + 1);
-    text = `錬金がまで\n${it.name}が完成した！\n${ITEMS[p.merge].name}は、きたえられる回数が1増えた！\n（袋に入れた）`;
+    text = `錬金がまで\n${it.name}が完成した！\n${ITEMS[p.merge].name}は、鍛えられる回数が1増えた！\n（袋に入れた）`;
   } else {
     const fresh = learnRecipe(c, p.recipe);
     text = `錬金がまで\n${it.name}が完成した！\n（袋に入れた）${fresh ? '\n新しいレシピを覚えた！' : ''}`;

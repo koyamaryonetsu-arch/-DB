@@ -41,7 +41,7 @@ function inspect(img) {
 }
 const key = (img) => Buffer.from(img.rgba).toString('base64');
 
-test('新しい 職業の 服: 男女・4方向・かみがたで かけて、はみ出さない', () => {
+test('新しい 職業の 服: 男女・4方向・髪型で かけて、はみ出さない', () => {
   for (const job of JOBS10) {
     for (const body of [0, 1]) {
       for (const dir of DIRS) {

@@ -53,7 +53,7 @@ function inspect(img) {
 }
 const key = (img) => Buffer.from(img.rgba).toString('base64');
 
-test('第21回の 職業の 服: 男女・4方向・かみがた・2コマで かけて、はみ出さない', () => {
+test('第21回の 職業の 服: 男女・4方向・髪型・2コマで かけて、はみ出さない', () => {
   for (const job of JOBS16) {
     // かみがたが きまって いる 職業（スーパーサイヤ人・ニカ）は どの かみがたでも おなじ なので 1つで よい
     const styles = jobBody(job)?.hair ? ['short'] : ['short', 'afro', 'long', 'mohawk', 'twin', 'bun'];
@@ -121,7 +121,7 @@ test('第21回の 職業の 服: 服の しゅるいと ぼうし（布の服の
   }
 });
 
-test('第21回の 職業の からだ: かみがた・かみの色・目・オーラは 職業で 決まり、よろいを きても 残る', () => {
+test('第21回の 職業の からだ: 髪型・かみの色・目・オーラは 職業で 決まり、よろいを きても 残る', () => {
   assert.deepEqual(['super_saiyan', 'ss2', 'ss3', 'nika'].map((j) => jobBody(j).hair), ['ssj', 'ssj2', 'ssj3', 'nika']);
   assert.equal(jobBody('super_saiyan').aura, 'gold');
   assert.equal(jobBody('nika').aura, 'cloud');
@@ -136,7 +136,7 @@ test('第21回の 職業の からだ: かみがた・かみの色・目・オ�
       for (const dir of DIRS) {
         const a = paintHero({ body: 1, style: 'short', hcol: 'black' }, job, eq, dir, 0, 4);
         const b = paintHero({ body: 1, style: 'twin', hcol: 'pink' }, job, eq, dir, 0, 4);
-        assert.equal(key(a), key(b), `${job} ${eq} ${dir}: じぶんの かみがた・いろに か変わらず おなじ`);
+        assert.equal(key(a), key(b), `${job} ${eq} ${dir}: じぶんの 髪型・いろに か変わらず おなじ`);
       }
     }
   }
@@ -222,7 +222,7 @@ test('第21回の たて・ぼうし・よろい: 金の盾・麦わら帽子・
   assert.equal(headOf('straw_hat', 'warrior', 'cloth', O).kind, 'straw');
   assert.equal(headOf('straw_hat', 'maou', 'cloth', O).kind, 'straw', 'ぼうしを かぶると 職業の ぼうしより さき');
   for (const job of ['warrior', 'priest', 'saiyan', 'super_saiyan']) assert.equal(outfitOf(Lk, job, 'battle_suit', false).kind, 'saiyan', job);
-  assert.equal(outfitOf(Lk, 'warrior', 'battle_suit+3', true).kind, 'saiyan', 'きたえても おなじ');
+  assert.equal(outfitOf(Lk, 'warrior', 'battle_suit+3', true).kind, 'saiyan', '鍛えても おなじ');
   const base = key(paintHero({ body: 0, style: 'short' }, 'warrior', { weapon: null, armor: 'cloth' }, 'down', 0, 4));
   const seen = new Set([base]);
   for (const eq of [{ shield: 'gold_button' }, { head: 'straw_hat' }, { armor: 'battle_suit' }]) {

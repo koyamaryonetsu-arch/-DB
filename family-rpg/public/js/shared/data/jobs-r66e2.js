@@ -32,7 +32,7 @@ export const JOBS_R66E2 = {
   // サイキッカー（超能力者＋賢者）: 念力・心を 読む・テレポート・いやしの 念
   psychicer: {
     id: 'psychicer', name: 'サイキッカー', kana: 'さいきっかー', short: 'サイキ', tier: 2, req: ['esper', 'sage'], family: 'magic', color: '#6a3ad8',
-    desc: '超能力をきたえぬいた者。強い念力で敵をおしつぶし、心を読んで先回りし、テレポートで攻撃をよける。賢者の力で、仲間のいやしもできる。超能力者と賢者を極めるとなれる。',
+    desc: '超能力を鍛え抜いた者。強い念力で敵をおしつぶし、心を読んで先回りし、テレポートで攻撃をよける。賢者の力で、仲間のいやしもできる。超能力者と賢者を極めるとなれる。',
     mods: { hp: 1.05, mp: 1.55, str: 0.8, def: 1.0, agi: 1.35, mag: 1.6, heal: 1.25 },
     weapons: ['staff', 'dagger', 'spear', 'none'], shield: true, armor: ['cloth', 'robe'], helm: false,
     perLv: { mag: 1, mp: 0.5, agi: 0.5 },

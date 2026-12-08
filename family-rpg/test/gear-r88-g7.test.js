@@ -130,7 +130,7 @@ test('G7: 鉄さいがの 7だん（さびついた刀 → 風の傷 → ばく�
   assert.ok(computeStats(c).atk > 0);
 });
 
-test('G7: 四こんの玉（かけら 5つ ＋ 竜りんか 黒い 鉄さいがを 持って、かけらを きたえる）', () => {
+test('G7: 四こんの玉（かけら 5つ ＋ 竜りんか 黒い 鉄さいがを 持って、かけらを 鍛える）', () => {
   assert.equal(SHIKON_KAKERA.length, 5);
   assert.deepEqual(GEAR_SETS.shikon_kakera.items, SHIKON_KAKERA);
   for (const id of SHIKON_KAKERA) {

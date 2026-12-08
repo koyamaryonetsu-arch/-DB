@@ -11,7 +11,7 @@ const H = { work: 'kimetsu', set: 'hashira9' };
 
 const GEAR = {
   // ───── 主人公の 刀（日輪刀から 生まれ変わる）─────
-  r88_km_tsuba: { ...weapon('sword', 'mei'), ...K, name: '炎のつばの黒い日輪刀', fx: [{ k: 'el_fire', v: 6 }], bonus: { str: 6, agi: 4 }, look: 'katana', desc: 'からくり人形の中から出てきた古い刀を、きたえ直した黒い日輪刀。炎の形のつばは、炎柱の弟からもらった物。普通の攻撃が炎になる。' },
+  r88_km_tsuba: { ...weapon('sword', 'mei'), ...K, name: '炎のつばの黒い日輪刀', fx: [{ k: 'el_fire', v: 6 }], bonus: { str: 6, agi: 4 }, look: 'katana', desc: 'からくり人形の中から出てきた古い刀を、鍛え直した黒い日輪刀。炎の形のつばは、炎柱の弟からもらった物。普通の攻撃が炎になる。' },
   r88_km_kakuto: { ...weapon('sword', 'den'), ...K, name: '赤く光る日輪刀', fx: [{ k: 'slay_demon', v: 8 }], bonus: { str: 20, agi: 10 }, use: { ability: 'r88u_km_kakuto' }, look: 'katana', desc: '強い思いで、真っ赤に染まった日輪刀。悪魔系の敵に大きなダメージ。使うと、赤い刀で敵1体に炎の一撃。' },
   // ───── 柱 9人の 刀（そろい）─────
   r88_km_mizu: { ...weapon('sword', 'mei'), ...H, name: '水の日輪刀', fx: [{ k: 'evade', v: 6 }], bonus: { agi: 6 }, look: 'katana', desc: '水柱の、青くすんだ日輪刀。静かな水面のように、どんな攻撃もうけ流す。敵の攻撃をかわしやすくなる。' },

@@ -227,7 +227,7 @@ export const JOB3_ABILITIES = {
   tk_genba: {
     name: '現場百回', kana: 'げんばひゃっかい', kind: 'skill', job: 'tatakiage', mp: 6, target: 'enemy',
     effect: { type: 'phys', mult: 2.0, ignoreDef: 0.3 },
-    desc: '現場できたえた体で、敵1体に重い一撃。守りが固い敵にも強い。', cast: '{a}「現場百回！」', anim: 'slash_heavy',
+    desc: '現場で鍛えた体で、敵1体に重い一撃。守りが固い敵にも強い。', cast: '{a}「現場百回！」', anim: 'slash_heavy',
   },
   tk_konjou: {
     name: 'どろんこ根性', kana: 'どろんこごんじょう', kind: 'skill', job: 'tatakiage', mp: 4, target: 'self', role: 'sup',
@@ -461,7 +461,7 @@ export const JOB3_ABILITIES = {
   bc_golf: {
     name: 'ゴルフスイング', kana: 'ごるふすいんぐ', kind: 'skill', job: 'bucho', mp: 4, target: 'enemy',
     effect: { type: 'phys', mult: 1.7, critBonus: 0.1 },
-    desc: 'きたえたゴルフのスイングで、敵1体をかっとばす。会心が出やすい。', cast: '{a}のゴルフスイング！ナイスショット！', anim: 'bat_swing',
+    desc: '鍛えたゴルフのスイングで、敵1体をかっとばす。会心が出やすい。', cast: '{a}のゴルフスイング！ナイスショット！', anim: 'bat_swing',
   },
   bc_shucchou: {
     name: '出張ラッシュ', kana: 'しゅっちょうらっしゅ', kind: 'skill', job: 'bucho', mp: 9, target: 'enemies',
@@ -496,7 +496,7 @@ export const JOB3_ABILITIES = {
   jh_smash: {
     name: '部活のスマッシュ', kana: 'ぶかつのすまっしゅ', kind: 'skill', job: 'middleschooler', mp: 4, target: 'enemy',
     effect: { type: 'phys', mult: 1.6 },
-    desc: '部活できたえたスマッシュを、敵1体にたたきこむ。', cast: '{a}の部活のスマッシュ！', anim: 'bat_swing',
+    desc: '部活で鍛えたスマッシュを、敵1体にたたきこむ。', cast: '{a}の部活のスマッシュ！', anim: 'bat_swing',
   },
   // 消防士
   ff_hashigo: {

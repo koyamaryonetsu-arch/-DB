@@ -30,7 +30,7 @@ const SHOP = {
   // 武器
   hoshi_sword: { ...W('sword', 0), name: '星読みの剣', price: 9400, desc: '星読みの里で打たれた剣。刀身に、小さな星座が刻まれている。' },
   ryusei_axe: { ...W('axe', 0), name: '流星のオノ', bonus: { agi: -3 }, price: 9900, desc: '流れ星のように、ふり下ろすと光のすじを引く大きなオノ。' },
-  stardust_dagger: { ...W('dagger', 0), name: '星くずの短剣', bonus: { agi: 8 }, price: 7000, desc: '星くずをまぜてきたえた、軽い短剣。' },
+  stardust_dagger: { ...W('dagger', 0), name: '星くずの短剣', bonus: { agi: 8 }, price: 7000, desc: '星くずをまぜて鍛えた、軽い短剣。' },
   polaris_spear: { ...W('spear', 0), name: '北極星のやり', bonus: { agi: 2 }, price: 8700, desc: '旅人の目印の北極星のように、真っ直ぐのびるやり。' },
   starlight_claw: { ...W('claw', 0), name: '星明かりのツメ', bonus: { agi: 4 }, price: 8500, desc: '星明かりを受けて、青白く光るツメ。' },
   seiza_whip: { ...W('whip', 0), name: '星座のムチ', price: 8400, desc: '星と星をつなぐ線のような、長い銀のムチ。' },

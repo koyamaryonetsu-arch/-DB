@@ -21,7 +21,7 @@ const GEAR = {
   r88_nr_ramen: { ...acc('fu3'), ...N, name: '一楽のラーメン', fx: [{ k: 'regen', v: 4 }], desc: '木の葉の里の、みんな大好きなラーメン。食べると元気が出る。行動するたびにHPが少し回復する。' },
   r88_nr_gama: { ...acc('fu3'), ...N, name: 'ガマちゃんのさいふ', bonus: { mp: 20 }, desc: 'カエルの形をした、がま口のさいふ。中のおこづかいは、だいたいラーメンに変わる。最大MPが上がる。' },
   r88_nr_fuuma: { ...weapon('boomerang', 'mei'), ...N, name: '風魔手裏剣', fx: [{ k: 'el_wind', v: 6 }], bonus: { agi: 4 }, look: 'cross', desc: 'たたむと小さく、広げると大きな4まいのやいばになる手裏剣。普通の攻撃が風になる。' },
-  r88_nr_omori: { ...acc('fu3'), ...N, name: 'リーの重り', bonus: { str: 14, agi: -8 }, desc: '足につけて、ふだんから体をきたえる重り。力が上がるが、素早さが下がる。外すと、とても速く動けるという。' },
+  r88_nr_omori: { ...acc('fu3'), ...N, name: 'リーの重り', bonus: { str: 14, agi: -8 }, desc: '足につけて、ふだんから体を鍛える重り。力が上がるが、素早さが下がる。外すと、とても速く動けるという。' },
   r88_nr_tights: { ...armor('gi', 'fu3'), ...N, name: '緑のタイツ', bonus: { agi: 10 }, desc: '「青春だ！」が口癖の先生と弟子の、緑の全身タイツ。動きやすい。素早さが上がる。' },
   r88_nr_makimono: { ...acc('fu3'), ...N, name: '忍具の巻物', fx: [{ k: 'chase', v: 4 }], desc: '開くと、たくさんの武器が飛び出す巻物。時々もう1回攻撃する。' },
   r88_nr_chakuratou: { ...weapon('claw', 'mei'), ...N, name: 'アスマのチャクラ刀', fx: [{ k: 'el_wind', v: 6 }], bonus: { str: 4 }, look: 'katar', desc: '手にはめて使う、2本の刀。風の力を乗せると、とてもよく切れる。普通の攻撃が風になる。' },

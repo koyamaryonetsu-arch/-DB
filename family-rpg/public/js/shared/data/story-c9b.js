@@ -381,7 +381,7 @@ if (!SHOPS[SHOP9B_VILLAGE]) {
 // くぼ地の 武具屋（品は B班の data/items-c9b.js）
 const SHOP9B_CRATER = 'c9b_crater';
 if (!SHOPS[SHOP9B_CRATER]) {
-  SHOPS[SHOP9B_CRATER] = { name: '窪地の武具屋', kind: 'arms', keeper: ARMORER, hello: 'いらっしゃい！\n星の光で、きたえた武器と防具だぜ。', items: [...C9B_SHOP_WEAPONS, ...C9B_SHOP_ARMOR] };
+  SHOPS[SHOP9B_CRATER] = { name: '窪地の武具屋', kind: 'arms', keeper: ARMORER, hello: 'いらっしゃい！\n星の光で、鍛えた武器と防具だぜ。', items: [...C9B_SHOP_WEAPONS, ...C9B_SHOP_ARMOR] };
 }
 export const C9B_SHOPS = { village: SHOP9B_VILLAGE, crater: SHOP9B_CRATER };
 

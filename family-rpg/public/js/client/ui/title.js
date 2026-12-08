@@ -705,7 +705,7 @@ export function showCreate(game) {
       el('div', { class: 'col' },
         row('名前', name),
         row('体', bodyOpt),
-        row('かみがた', hairOpt),
+        row('髪型', hairOpt),
         row('かみの色', hairCol, nameOf(HAIR_COLORS, 'hcol')),
         row('目元', faceOpt),
         row('はだの色', skinOpt, nameOf(SKIN_TONES, 'tone')),

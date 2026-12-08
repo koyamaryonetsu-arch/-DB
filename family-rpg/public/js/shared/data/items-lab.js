@@ -70,15 +70,15 @@ export const ITEMS_LAB = {
   },
   scale_sword: {
     name: '竜うろこの剣', type: 'weapon', rank: 8, star: true, cat: 'sword', atk: 76, bonus: { def: 4 }, price: 0, sell: 3000,
-    desc: '鍛冶屋のテツジイが、古竜のうろこをきたえて作った剣。竜のうろこのように、青白く光る。',
+    desc: '鍛冶屋のテツジイが、古竜のうろこを鍛えて作った剣。竜のうろこのように、青白く光る。',
   },
   scale_staff: {
     name: '竜うろこのつえ', type: 'weapon', rank: 8, star: true, cat: 'staff', atk: 28, bonus: { mag: 36, heal: 18 }, price: 0, sell: 3000,
-    desc: '鍛冶屋のテツジイが、古竜のうろこをきたえて作ったつえ。呪文の力がとても上がる。',
+    desc: '鍛冶屋のテツジイが、古竜のうろこを鍛えて作ったつえ。呪文の力がとても上がる。',
   },
   scale_claw: {
     name: '竜うろこのツメ', type: 'weapon', rank: 8, star: true, cat: 'claw', atk: 70, bonus: { agi: 6 }, price: 0, sell: 3000,
-    desc: '鍛冶屋のテツジイが、古竜のうろこをきたえて作ったツメ。',
+    desc: '鍛冶屋のテツジイが、古竜のうろこを鍛えて作ったツメ。',
   },
 
   // ───── だいじなもの（たのまれごと）─────

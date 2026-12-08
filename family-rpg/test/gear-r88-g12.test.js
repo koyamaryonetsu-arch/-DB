@@ -159,7 +159,7 @@ test('G12: うさぎの スティックは 5だん（最後は 伝説）・変�
   assert.equal(REBIRTH[MOON_BROOCHES[1]].to, MOON_BROOCHES[2]);
   for (const id of MOON_BROOCHES.slice(0, 2)) {
     assert.equal(rebirthOf(id).at, 0);
-    assert.ok(canUpgrade(id, hero()), `${id}: 鍛冶屋で きたえられる`);
+    assert.ok(canUpgrade(id, hero()), `${id}: 鍛冶屋で 鍛えられる`);
   }
   for (const id of [...MOON_STICKS.slice(1, 4), ...MOON_BROOCHES.slice(1)]) assert.equal(gachaBlock(id), 'rebirth', id);
   assert.equal(gachaBlock('r88_sm_stick5'), 'legend');
@@ -290,7 +290,7 @@ test('G12: 試練の ごほうび（ドラえもん → ひらりマント・セ
 });
 
 // ───────────── セーブと 引っこし ─────────────
-test('G12: セーブと 引っ越しコード（ライバル・品・きたえた スティック）', () => {
+test('G12: セーブと 引っ越しコード（ライバル・品・鍛えた スティック）', () => {
   const c = hero('sailor_moon');
   c.rivals = { sm_outer: 1, dr_dora: 1 };
   for (const id of [...TALISMANS, HOLY_GRAIL, 'r88_dr_moshimo']) addItem(c, id, 1);

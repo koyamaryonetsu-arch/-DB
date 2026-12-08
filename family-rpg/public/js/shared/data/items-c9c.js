@@ -37,7 +37,7 @@ const K = C9C_K, SK = C9C_SHOP_K;
 
 // ───── ながれ星のくぼ地の 武具屋に 足す 品（ランク10・★1。星の音を 手に 入れた あと）─────
 const SHOP = {
-  c9cs_dagger: { ...W('dagger', 0, SK.lo), name: '流れ星の短剣', price: 36800, bonus: { agi: 8 }, desc: '流れ星の鉄をうすくきたえた短剣。素早さが少し上がる。' },
+  c9cs_dagger: { ...W('dagger', 0, SK.lo), name: '流れ星の短剣', price: 36800, bonus: { agi: 8 }, desc: '流れ星の鉄をうすく鍛えた短剣。素早さが少し上がる。' },
   c9cs_boomerang: { ...W('boomerang', 0, SK.mid), name: '流れ星の鉄ブーメラン', price: 37600, desc: '流れ星の鉄の、よくもどってくるブーメラン。' },
   c9cs_gi: { ...A('gi', 0, SK.mid), name: '流れ星の道着', price: 39400, bonus: { agi: 6 }, desc: '流れ星の糸でぬった、動きやすい道着。素早さが少し上がる。' },
   c9cs_hat: { ...H(false, 0, SK.hi), name: '流れ星のぼうし', price: 34600, bonus: { mag: 8 }, desc: '流れ星の形のかざりがついた、ぼうし。魔力が少し上がる。' },

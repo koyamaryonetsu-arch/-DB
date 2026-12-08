@@ -207,7 +207,7 @@ test('一人: 負ける → ヒント1（トキネ）と「もう一度いどむ
   says = sayTexts(ken, from);
   assert.ok(says.some((s) => s[2] === BOSS_HINTS[id][1]), 'ヒント2');
   assert.ok(!says.some((s) => s[2] === BOSS_HINTS[id][0]));
-  assert.notEqual(ken.s.map, sp.map, 'あとにする … いのりの場所の まま');
+  assert.notEqual(ken.s.map, sp.map, 'あとにする … 祈りの場所の まま');
   assert.equal(shioriOf(ken.s.char).story.bossHints[0].hints.length, 2);
   // 勝つ → 数が 消える（項目も ない）
   placeNearBoss(world, ken, id);

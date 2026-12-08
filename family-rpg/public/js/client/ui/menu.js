@@ -1650,7 +1650,7 @@ export class FieldMenu {
       onMove: (it) => {
         if (it.value === '__best') detail.textContent = '袋の中から、攻撃力・守備力が一番上がる武器・よろい・たて・かぶとを選ぶ（アクセサリーはそのまま）\n何が何に変わるかを見てから、決められる';
         else if (it.value === '__look') detail.textContent = LOOK_HELP;
-        else if (it.value === '__shape') detail.textContent = '武器の形を変える。その職業が持てる形だけ選べる（きたえた回数・錬金の効果はそのまま）';
+        else if (it.value === '__shape') detail.textContent = '武器の形を変える。その職業が持てる形だけ選べる（鍛えた回数・錬金の効果はそのまま）';
         else {
           const eid = c.equip?.[it.value];
           // 第64回 ⑥c: れん金で つけた 効果（data/gear-fx.js）

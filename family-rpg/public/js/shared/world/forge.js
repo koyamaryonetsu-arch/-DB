@@ -59,10 +59,10 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
       const cost = upgradeCost(msg.id, c);
       if (!cost) {
         // 第35回: 店で 買える 装備（★1）は きたえられない
-        if (isShopForge(msg.id)) return reply(false, 'それは店で売っている品だな。\n店の品（★1）は、きたえられないんだ。');
+        if (isShopForge(msg.id)) return reply(false, 'それは店で売っている品だな。\n店の品（★1）は、鍛えられないんだ。');
         const top = maxPlus(msg.id, c);
         if (top && (ITEMS[msg.id]?.lb || 0) >= LB_MAX) return reply(false, `それは、もう★${LB_MAX}まで限界突破しているな。\nこれ以上は、わしにもむりだ。`);
-        return reply(false, top ? `それは、これ以上きたえられないな。\n（その装備は+${top}まで。ランクが高い装備ほど、たくさんきたえられる）` : 'それは、きたえられないな。');
+        return reply(false, top ? `それは、これ以上鍛えられないな。\n（その装備は+${top}まで。ランクが高い装備ほど、たくさん鍛えられる）` : 'それは、鍛えられないな。');
       }
       // who … 装備している 人（じぶん か じぶんの 仲間）。ない ときは ふくろの 品
       const owner = msg.who ? ownChar(s, msg.who) : null;

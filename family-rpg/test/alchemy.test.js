@@ -88,7 +88,7 @@ test('錬金でしか 作れない ★装備: 10〜15こ（★2〜★4）。材�
     assert.ok(it.rarity >= 2 && it.rarity <= 4 && rarityOf(id) === it.rarity, id);
     assert.ok(it.desc && ITEM_KANA[id] && it.sell > 0 && !(it.price > 0), id);
     assert.ok(['sword', 'axe', 'dagger', 'spear', 'claw', 'whip', 'staff', 'fan', 'boomerang', 'bat'].includes(it.cat) || it.type !== 'weapon', id);
-    assert.ok(ITEMS[upgradeId(id, 1)], `${id}: きたえられる`);
+    assert.ok(ITEMS[upgradeId(id, 1)], `${id}: 鍛えられる`);
   }
   for (const id of ALCHEMY_GEAR) {
     const rs = RECIPES.filter((r) => r.out === id);
@@ -138,7 +138,7 @@ test('ボスの 品: 必ず 落とす。強さは その章の 店の 一番 よ
   assert.equal(ITEMS[bossRareOf('argos')].rank, 7);
 });
 
-test('同じ 武具を 2つ: きたえられる 回数が 1 増える（3回まで）。レア度は 変わらない', () => {
+test('同じ 武具を 2つ: 鍛えられる 回数が 1 増える（3回まで）。レア度は 変わらない', () => {
   const c = newCharacter({ id: 'a', name: 'ソラ', job: 'warrior' });
   assert.equal(maxPlus('stardust_sword', c), 3);
   const m = matchPot(['stardust_sword+2', 'stardust_sword'], c);
@@ -176,14 +176,14 @@ test('第35回: 店の 品の 同じ 武具を 2つ 入れると「ふえない�
   assert.equal(itemCount(c, 'iron_sword'), 2, 'ふくろに もどる');
 });
 
-test('生まれ変わり（隠し要素）: 1だん目は 錬金がまで「店の 武器＋素材＋星のかけら」。1だん目から 上限＋3 まで きたえて もう1回 → 2だん目', () => {
+test('生まれ変わり（隠し要素）: 1だん目は 錬金がまで「店の 武器＋素材＋星のかけら」。1だん目から 上限＋3 まで 鍛えて もう1回 → 2だん目', () => {
   // 第35回: 5つの 系統。1だん目は れん金（店の 品は きたえられない）
   assert.equal(REBIRTH_START.length, 5);
   assert.deepEqual(REBIRTH_START.map((x) => x.from).sort(), ['bronze_sword', 'oak_staff', 'wood_bat', 'wood_boomerang', 'wood_sword']);
   const c = newCharacter({ id: 'a', name: 'ソラ', job: 'warrior' });
   for (const x of REBIRTH_START) {
     assert.ok(ITEMS[x.from].price > 0 && rarityOf(x.from) === 0 && starsOf(x.from) === 1, `${x.from}: 店の 品（★1）`);
-    assert.equal(maxPlus(x.from, null), 0, `${x.from}: きたえられない`);
+    assert.equal(maxPlus(x.from, null), 0, `${x.from}: 鍛えられない`);
     assert.equal(upgradeCost(x.from, null), null);
     assert.equal(ITEMS[x.to].src, 'reborn');
     assert.equal(ITEMS[x.to].cat, ITEMS[x.from].cat);
@@ -229,7 +229,7 @@ test('生まれ変わり（隠し要素）: 1だん目は 錬金がまで「店�
   assert.equal(upgradeCost('iron_sword+3', null), null);
 });
 
-test('生まれ変わり: 錬金がまで 1だん目 → 鍛冶屋で きたえると「〇〇は△△に生まれ変わった！」（装備していても）', async () => {
+test('生まれ変わり: 錬金がまで 1だん目 → 鍛冶屋で 鍛えると「〇〇は△△に生まれ変わった！」（装備していても）', async () => {
   const { world, bot, c } = await solo();
   givePot(c);
   c.gold = 99999;
@@ -237,7 +237,7 @@ test('生まれ変わり: 錬金がまで 1だん目 → 鍛冶屋で きたえ�
   // かじ屋では きたえられない（店の 品）
   const no = svc(bot, { kind: 'forge', action: 'upgrade', id: 'bronze_sword+2' });
   assert.equal(no.ok, false);
-  assert.match(no.text, /店の品（★1）は、きたえられない/);
+  assert.match(no.text, /店の品（★1）は、鍛えられない/);
   // れん金がま（知らない レシピ → 当たり）
   const put = svc(bot, { kind: 'alchemy', action: 'put', ids: ['bronze_sword+2', 'silver_shard', 'star_shard'] });
   assert.equal(put.ok, true, put.text);
@@ -259,7 +259,7 @@ test('生まれ変わり: 錬金がまで 1だん目 → 鍛冶屋で きたえ�
   assert.equal(r.reborn, true);
   assert.match(r.text, /あかがねの剣\+6は、太陽の剣に生まれ変わった！/);
   assert.equal(c.equip.weapon, 'sun_sword');
-  assert.equal(svc(bot, { kind: 'forge', action: 'upgrade', id: 'sun_sword', who: 'self' }).ok, true, 'また きたえられる');
+  assert.equal(svc(bot, { kind: 'forge', action: 'upgrade', id: 'sun_sword', who: 'self' }).ok, true, 'また 鍛えられる');
 });
 
 // ───────────── かま ─────────────
@@ -339,7 +339,7 @@ test('錬金がま: レシピの 材料・同じ 武具・サーバーの 移動
   // 同じ 武具: きたえた 回数が 多い ほうが のこる
   const r = svc(bot, { kind: 'alchemy', action: 'put', ids: ['stardust_sword+2', 'stardust_sword'] });
   assert.equal(r.ok, true, r.text);
-  assert.match(r.text, /星くずの剣のきたえられる回数が増える/);
+  assert.match(r.text, /星くずの剣の鍛えられる回数が増える/);
   // サーバーの 移動で 数える（マスが かわった ときだけ）
   const s = bot.s;
   const left = c.alchemy.pot.left;
@@ -359,7 +359,7 @@ test('錬金がま: レシピの 材料・同じ 武具・サーバーの 移動
   assert.equal(c.alchemy.cap.stardust_sword, 1);
   assert.equal(itemCount(c, 'stardust_sword+2'), 1);
   assert.equal(itemCount(c, 'stardust_sword'), 0);
-  assert.match(toasts(bot).pop(), /きたえられる回数が1増えた/);
+  assert.match(toasts(bot).pop(), /鍛えられる回数が1増えた/);
   assert.equal(maxPlus('stardust_sword', c), 4);
   // かじ屋で +4 まで
   c.gold = 99999;

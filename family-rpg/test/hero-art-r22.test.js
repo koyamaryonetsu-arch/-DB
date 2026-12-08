@@ -51,7 +51,7 @@ function inspect(img) {
 }
 const key = (img) => Buffer.from(img.rgba).toString('base64');
 
-test('第22回の 職業の 服: 男女・4方向・かみがた・2コマで かけて、はみ出さない', () => {
+test('第22回の 職業の 服: 男女・4方向・髪型・2コマで かけて、はみ出さない', () => {
   for (const job of JOBS6) {
     // かみがたが きまって いる 職業（おかん・最強のおかんの パーマ）は どの かみがたでも おなじ なので 1つで よい
     const styles = jobBody(job)?.hair ? ['short'] : ['short', 'afro', 'long', 'mohawk', 'twin', 'bun'];
@@ -153,7 +153,7 @@ test('第22回の 職業の からだ: パーマ・つかれた 目・燃える 
     for (const dir of DIRS) {
       const a = paintHero({ body: 1, style: 'short', hcol: 'black' }, 'okan', eq, dir, 0, 4);
       const b = paintHero({ body: 1, style: 'twin', hcol: 'black' }, 'okan', eq, dir, 0, 4);
-      assert.equal(key(a), key(b), `おかん ${eq} ${dir}: じぶんの かみがたに か変わらず パーマ`);
+      assert.equal(key(a), key(b), `おかん ${eq} ${dir}: じぶんの 髪型に か変わらず パーマ`);
       const c = paintHero({ body: 1, style: 'short', hcol: 'black' }, 'saikyo_okan', eq, dir, 0, 4);
       const d = paintHero({ body: 1, style: 'twin', hcol: 'pink' }, 'saikyo_okan', eq, dir, 0, 4);
       assert.equal(key(c), key(d), `最強のおかん ${eq} ${dir}: むらさきの パーマ`);
@@ -177,7 +177,7 @@ test('第22回の 職業の からだ: パーマ・つかれた 目・燃える 
   }
 });
 
-test('第22回の ぶき: スリッパは じぶんの かたちで、きたえても おなじ。4方向とも はみ出さない', () => {
+test('第22回の ぶき: スリッパは じぶんの かたちで、鍛えても おなじ。4方向とも はみ出さない', () => {
   const W = weaponOf('slipper');
   assert.ok(W, 'スリッパの え');
   assert.equal(W.shape, 'slipper');
@@ -222,7 +222,7 @@ test('第22回の ぶき: いまの ぶきの えは 変わらない（おたま
   }
 });
 
-test('第22回の よろい: ヒョウがらの服は どの 職業でも ヒョウがら（きたえても おなじ）', () => {
+test('第22回の よろい: ヒョウがらの服は どの 職業でも ヒョウがら（鍛えても おなじ）', () => {
   const Lk = { cloth: '#3f7fd0', skin: 0 };
   for (const job of ['warrior', 'mage', 'monk', 'okan', 'shachiku', 'hakaishin', 'saikyo_okan']) {
     for (const fem of [false, true]) {
@@ -278,7 +278,7 @@ function runFx(fx, limit = 4000) {
   return { t, log };
 }
 
-test('第22回の ぶきの 攻撃: スリッパで パーン（きたえても おなじ）', () => {
+test('第22回の ぶきの 攻撃: スリッパで パーン（鍛えても おなじ）', () => {
   for (const id of ['slipper', 'slipper+1', 'slipper+3']) {
     const L = weaponLook(id, 'fan');
     assert.equal(L.move, 'slipper', id);

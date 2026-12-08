@@ -99,7 +99,7 @@ export function itemDetail(id, mons = null, who = null) {
   if (st) lines.push(st);
   // 第76回: きたえた 装備は もとの 強さも（「もと：攻撃+68 素早さ+3（きたえる前）」）
   const b = gearBaseId(id);
-  if (b !== id && ITEMS[b]) lines.push(`もと：${itemStats(b) || '強さなし'}（きたえる前）`);
+  if (b !== id && ITEMS[b]) lines.push(`もと：${itemStats(b) || '強さなし'}（鍛える前）`);
   // ふしぎな 力（第31回: しあわせのぼうし・こうふくのくつ。data/items-r31.js）
   if (perkText(it)) lines.push(`★ ${perkText(it)}`);
   // とくせい（炎に強い・会心が出やすい・行動するたびにMP+1 など。shared/data/rare-loot.js）
@@ -120,11 +120,11 @@ export function itemDetail(id, mons = null, who = null) {
   const w = whoCanEquip(id, mons, who);
   if (w) lines.push(w);
   // ふしぎなかじ
-  if (it.plus) lines.push(`不思議な鍛冶で${it.plus}回きたえてある（+${it.plus}）`);
+  if (it.plus) lines.push(`不思議な鍛冶で${it.plus}回鍛えてある（+${it.plus}）`);
   // きたえられる 回数（ランクで きまる。data/forge.js の maxPlus）。店で 買える 品（★1）は きたえられない（第35回）
   const top = maxPlus(id);
-  if (top && (it.plus || 0) < top) lines.push(`不思議な鍛冶で+${top}まできたえられる`);
-  else if (!top && isShopItem(id) && ['weapon', 'armor', 'shield', 'head'].includes(it.type)) lines.push('店の品（★1）なので、きたえられない');
+  if (top && (it.plus || 0) < top) lines.push(`不思議な鍛冶で+${top}まで鍛えられる`);
+  else if (!top && isShopItem(id) && ['weapon', 'armor', 'shield', 'head'].includes(it.type)) lines.push('店の品（★1）なので、鍛えられない');
   if (it.type === 'mat') lines.push('不思議な鍛冶の素材（ルミナの町・カモメ港の鍛冶屋で使う）');
   return lines.filter(Boolean).join('\n');
 }
@@ -173,17 +173,17 @@ export function gearSummary(id, { char = null, mons = null, who = null, can = nu
   // くわしい 文（今までの 紹介。ものがたりの 文が 先）
   const more = [it.desc || ''];
   const b = gearBaseId(id);
-  if (b !== id && ITEMS[b]) more.push(`もと：${itemStats(b) || '強さなし'}（きたえる前）`);
+  if (b !== id && ITEMS[b]) more.push(`もと：${itemStats(b) || '強さなし'}（鍛える前）`);
   const where = rareWhereText(id);
   if (where) more.push(where);
   if (reach) more.push(`${reach}${REACH_TAIL}`);
   more.push(...r88.more);
   const w = whoCanEquip(id, mons, who);
   if (w) more.push(w);
-  if (it.plus) more.push(`不思議な鍛冶で${it.plus}回きたえてある（+${it.plus}）`);
+  if (it.plus) more.push(`不思議な鍛冶で${it.plus}回鍛えてある（+${it.plus}）`);
   const top = maxPlus(id);
-  if (top && (it.plus || 0) < top) more.push(`不思議な鍛冶で+${top}まできたえられる`);
-  else if (!top && isShopItem(id) && ['weapon', 'armor', 'shield', 'head'].includes(it.type)) more.push('店の品（★1）なので、きたえられない');
+  if (top && (it.plus || 0) < top) more.push(`不思議な鍛冶で+${top}まで鍛えられる`);
+  else if (!top && isShopItem(id) && ['weapon', 'armor', 'shield', 'head'].includes(it.type)) more.push('店の品（★1）なので、鍛えられない');
   return { stats, rank, cat, can: canText, fx, more: more.filter(Boolean) };
 }
 

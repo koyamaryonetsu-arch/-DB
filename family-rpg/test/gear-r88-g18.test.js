@@ -107,7 +107,7 @@ test('G18: 全部の 品に 手に入れ方が ある（店・ガチャ・ライ
   assert.ok(shop.has('r88_3b_seifuku'), '桜中学の制服は 店');
 });
 
-test('G18: 頭のつぼみ（はなかっぱの 試練の ごほうび）→ 3回 きたえた あと 大人の花に 生まれ変わる', () => {
+test('G18: 頭のつぼみ（はなかっぱの 試練の ごほうび）→ 3回 鍛えた あと 大人の花に 生まれ変わる', () => {
   assert.equal(ITEMS.r88_hk_tsubomi.type, 'head');
   assert.equal(ITEMS.r88_hk_hana.type, 'head');
   assert.ok(!ITEMS.r88_hk_tsubomi.helm, 'はなかっぱは かぶとは だめ・ぼうしは よい');
@@ -116,7 +116,7 @@ test('G18: 頭のつぼみ（はなかっぱの 試練の ごほうび）→ 3�
   assert.equal(rb.to, 'r88_hk_hana');
   assert.equal(rb.at, 3);
   const c = hero('hanakappa');
-  assert.ok(!upgradeCost('r88_hk_tsubomi', c)?.reborn, 'はじめは ふつうに きたえる');
+  assert.ok(!upgradeCost('r88_hk_tsubomi', c)?.reborn, 'はじめは ふつうに 鍛える');
   const cost = upgradeCost(upgradeId('r88_hk_tsubomi', 3), c);
   assert.ok(cost?.reborn, '+3 の 次で 生まれ変わる');
   assert.equal(cost.to, 'r88_hk_hana');

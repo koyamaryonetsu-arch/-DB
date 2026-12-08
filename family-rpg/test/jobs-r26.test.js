@@ -456,7 +456,7 @@ test('初めの 装備（スパイ・少年探偵団・ネコ型ロボット・�
     assert.ok(it, id);
     assert.ok(sold.has(id), `${id} は お店で 買える`);
     assert.ok(ITEM_KANA[id], `${id} の よみがな`);
-    if (it.type === 'weapon') assert.ok(ITEMS[`${id}+1`], `${id} は きたえられる`);
+    if (it.type === 'weapon') assert.ok(ITEMS[`${id}+1`], `${id} は 鍛えられる`);
     for (const s of [it.name, it.desc]) assert.deepEqual(checkText(s), [], `${id}: ${s}`);
   }
   assert.equal(sold.get('mushimegane'), 'village');

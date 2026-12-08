@@ -179,7 +179,7 @@ test('出現表と 決まった 戦い: 名前の 約束（t5_root・t5_earth_up
 });
 
 // ───────────── 品 ─────────────
-test('ハネノの ランク9の 店（★1・きたえられない）: 武器 10しゅるい 全部・防具・道具。星読みの里の 店の 約1.08〜1.1倍', () => {
+test('ハネノの ランク9の 店（★1・鍛えられない）: 武器 10しゅるい 全部・防具・道具。星読みの里の 店の 約1.08〜1.1倍', () => {
   const cats = HANONO9_SHOP_WEAPONS.map((id) => ITEMS[id].cat);
   assert.deepEqual(cats.sort(), ['axe', 'bat', 'boomerang', 'claw', 'dagger', 'fan', 'spear', 'staff', 'sword', 'whip']);
   for (const id of [...HANONO9_SHOP_WEAPONS, ...HANONO9_SHOP_ARMOR]) {

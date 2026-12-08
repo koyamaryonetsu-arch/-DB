@@ -105,7 +105,7 @@ test('G11: 今 ある 品（逆ば刀・名工の逆ば刀・虫眼鏡・名探�
   assert.ok(r88DetailLines('mushimegane', c).join('\n').includes('作品：名探偵コナン'));
 });
 
-test('G11: 逆ば刀（店の 品）→ 1回 きたえると 名工の逆ば刀。名工の逆ば刀は 今の まま 限界突破 できる', () => {
+test('G11: 逆ば刀（店の 品）→ 1回 鍛えると 名工の逆ば刀。名工の逆ば刀は 今の まま 限界突破 できる', () => {
   assert.equal(REBIRTH.sakabatou.to, 'master_sakabatou');
   const rb = rebirthOf('sakabatou');
   assert.ok(rb && rb.at === 0);

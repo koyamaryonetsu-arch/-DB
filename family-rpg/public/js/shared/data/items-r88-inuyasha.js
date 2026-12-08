@@ -14,8 +14,8 @@ export const SHIKON = 'r88_iy_shikon';
 
 const GEAR = {
   // ───── 鉄さいが（1本が 生まれ変わる）─────
-  r88_iy_sabi: { ...weapon('sword', 'shop'), ...I, name: 'さびついた刀', look: 'katana', desc: 'ぼろぼろにさびついた、古い刀。でも、守りたい人のためにふると……？鍛冶屋できたえると、何かが目をさますかもしれない。' },
-  r88_iy_kazenokizu: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・風の傷', fx: [{ k: 'el_wind', v: 6 }], bonus: { str: 4 }, look: 'tessaiga', desc: '父のきばから、刀鍛冶がきたえた大きな刀。妖気のぶつかる「風の傷」を切る。普通の攻撃が風になる。' },
+  r88_iy_sabi: { ...weapon('sword', 'shop'), ...I, name: 'さびついた刀', look: 'katana', desc: 'ぼろぼろにさびついた、古い刀。でも、守りたい人のためにふると……？鍛冶屋で鍛えると、何かが目をさますかもしれない。' },
+  r88_iy_kazenokizu: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・風の傷', fx: [{ k: 'el_wind', v: 6 }], bonus: { str: 4 }, look: 'tessaiga', desc: '父のきばから、刀鍛冶が鍛えた大きな刀。妖気のぶつかる「風の傷」を切る。普通の攻撃が風になる。' },
   r88_iy_bakuryu: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・ばくりゅうは', fx: [{ k: 'counter', v: 6 }], bonus: { str: 6 }, look: 'tessaiga', desc: '敵の妖気を風の傷で巻き込んで、そのまま返す技を覚えた鉄さいが。時々やりかえす。' },
   r88_iy_aka: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・赤', fx: [{ k: 'crit', v: 6 }], bonus: { str: 6 }, use: { ability: 'r88u_iy_aka' }, look: 'tessaiga', desc: '結界を破る、赤くそまった鉄さいが。会心の一撃が出やすい。使うと、敵全体の強くなっていた力を消す。' },
   r88_iy_kongou: { ...weapon('sword', 'mei'), ...I, name: '鉄さいが・金剛そうは', fx: [{ k: 'chase', v: 6 }], bonus: { str: 8 }, look: 'tessaiga', desc: '金剛石のやりを、たくさんとばす技を覚えた鉄さいが。時々もう1回攻撃する。' },
@@ -53,7 +53,7 @@ const GEAR = {
 KAKERA_NUM.forEach((n, i) => {
   GEAR[SHIKON_KAKERA[i]] = {
     ...acc('mei'), ...K, name: `四こんの玉のかけら・${n}`, bonus: { str: 10, agi: 10 }, resist: { dark: 1.15 },
-    desc: `散らばった四こんの玉のかけらの${n}つめ。力と素早さが大きく上がるが、闇に弱くなる。5つ集めて、竜りんの鉄さいがを持って鍛冶屋できたえると……？`,
+    desc: `散らばった四こんの玉のかけらの${n}つめ。力と素早さが大きく上がるが、闇に弱くなる。5つ集めて、竜りんの鉄さいがを持って鍛冶屋で鍛えると……？`,
   };
 });
 // さびついた刀は 店の 品（★1。G4班の しくみで ホシフル村の よろず屋に ならぶ）

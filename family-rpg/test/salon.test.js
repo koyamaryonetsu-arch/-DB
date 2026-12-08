@@ -28,8 +28,8 @@ async function visitor(gold = 100, name = 'ミオ', world = new GameWorld({ offl
   return { world, bot, c, act };
 }
 
-test('みため: かみがた・かみの色は 12 以上。ID は 重ならない', () => {
-  assert.ok(HAIR_STYLES.length >= 12, `かみがた ${HAIR_STYLES.length}`);
+test('みため: 髪型・かみの色は 12 以上。ID は 重ならない', () => {
+  assert.ok(HAIR_STYLES.length >= 12, `髪型 ${HAIR_STYLES.length}`);
   assert.ok(HAIR_COLORS.length >= 12, `かみの色 ${HAIR_COLORS.length}`);
   for (const list of [HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES]) {
     const ids = list.map((x) => x.id);
@@ -98,7 +98,7 @@ test('美容室: ルミナの町に 美容師と 看板が ある', () => {
   assert.ok(board && Math.abs(board.x - npc.x) <= 3 && Math.abs(board.y - npc.y) <= 3, '看板は 店の 前');
 });
 
-test('美容室: 代金を はらって かみがたを 変える。体・服の色は 変わらない', async () => {
+test('美容室: 代金を はらって 髪型を 変える。体・服の色は 変わらない', async () => {
   const { world, bot, c, act } = await visitor(100);
   const before = { ...c.look };
   // 店に 入らずに 変えようと しても だめ

@@ -25,14 +25,14 @@ export const GRAIL_ALTAR = { map: 'overworld', x: 98, y: 86 };
 
 const GEAR = {
   // ───── うさぎの スティック（生まれ変わる）─────
-  r88_sm_stick1: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'うさぎのムーンスティック', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 8, heal: 6 }, look: 'moonstick', desc: '先に三日月のかざりがついた、始めのスティック。普通の攻撃が光になる。使うと、仲間全員の状態異常を治す。鍛冶屋できたえると……？' },
+  r88_sm_stick1: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'うさぎのムーンスティック', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 8, heal: 6 }, look: 'moonstick', desc: '先に三日月のかざりがついた、始めのスティック。普通の攻撃が光になる。使うと、仲間全員の状態異常を治す。鍛冶屋で鍛えると……？' },
   r88_sm_stick2: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'キューティムーンロッド', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 12, heal: 8 }, look: 'heartrod', desc: 'ハートの形に、翼のかざりがついたロッド。普通の攻撃が光になる。使うと、仲間全員の状態異常を治す。' },
   r88_sm_stick3: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'スパイラルハートムーンロッド', fx: [{ k: 'el_light', v: 6 }], bonus: { mag: 16, heal: 10 }, look: 'heartrod', desc: 'ハートの周りを、リボンがくるくるまいたロッド。普通の攻撃が光になる。使うと、仲間全員の状態異常を治す。' },
   r88_sm_stick4: { ...weapon('staff', 'mei'), ...S, ...MOON, name: 'カレイドムーンスコープ', fx: [{ k: 'el_light', v: 7 }], bonus: { mag: 20, heal: 12, agi: 4 }, look: 'crystal', desc: '中をのぞくと、まんげきょうのように光がうつる、細い剣の形のスティック。普通の攻撃が光になる。使うと、仲間全員の状態異常を治す。' },
   r88_sm_stick5: { ...weapon('staff', 'den'), ...S, name: 'エターナルティアル', fx: [{ k: 'el_light', v: 8 }], bonus: { mag: 26, heal: 18, agi: 6 }, use: { ability: 'r88u_sm_eternal' }, look: 'wing', desc: '天使の翼のような、白くかがやくスティック。普通の攻撃が光になる。使うと、仲間全員の状態異常を治して、HPを回復する。' },
   // ───── 変身の 品（生まれ変わる）─────
-  r88_sm_brooch: { ...acc('mei'), ...S, name: '変身ブローチ', bonus: { hp: 40, agi: 4 }, desc: 'ふたを開けると変身できる、金色のブローチ。最大HPが上がる。鍛冶屋できたえると……？' },
-  r88_sm_crystalstar: { ...acc('mei'), ...S, name: 'クリスタルスター', bonus: { mag: 14, hp: 30 }, desc: '星の形の変身ブローチ。真ん中で、銀水晶が光る。攻撃魔力が上がる。鍛冶屋できたえると……？' },
+  r88_sm_brooch: { ...acc('mei'), ...S, name: '変身ブローチ', bonus: { hp: 40, agi: 4 }, desc: 'ふたを開けると変身できる、金色のブローチ。最大HPが上がる。鍛冶屋で鍛えると……？' },
+  r88_sm_crystalstar: { ...acc('mei'), ...S, name: 'クリスタルスター', bonus: { mag: 14, hp: 30 }, desc: '星の形の変身ブローチ。真ん中で、銀水晶が光る。攻撃魔力が上がる。鍛冶屋で鍛えると……？' },
   r88_sm_cosmic: { ...acc('mei'), ...S, name: 'コズミックハート・コンパクト', fx: [{ k: 'mpregen', v: 6 }], bonus: { mag: 12, hp: 30 }, desc: 'ハートの形の変身ブローチ。中の銀水晶も、ハートの形になった。行動するたびにMPが少し回復する。' },
   // ───── 4人の 戦士の 変身ペン（そろい）─────
   r88_sm_pen_mercury: { ...acc('fu3'), ...P, name: 'マーキュリーの変身ペン', fx: [{ k: 'res_ice', v: 4 }], desc: '水の星の戦士の、青い変身ペン。氷に強い。4人で1本ずつつけると……？' },

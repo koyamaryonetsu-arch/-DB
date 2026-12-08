@@ -130,7 +130,7 @@ test('第88回 G2: 雷神（使うと 敵全体に 雷・HPが 少し へる。H
 });
 
 // ───────────── 形を かえる 武器 ─────────────
-test('第88回 G2: 鋼金暗器の 形がえ（種類が 変わる・きたえた 回数と 錬金が 残る・持てない 形は 選べない）', () => {
+test('第88回 G2: 鋼金暗器の 形がえ（種類が 変わる・鍛えた 回数と 錬金が 残る・持てない 形は 選べない）', () => {
   const forms = shapeForms('r88_kougon_kiba');
   assert.deepEqual(forms, KOUGON_FORMS.map((f) => f.id));
   assert.deepEqual(forms.map((id) => ITEMS[id].cat), ['spear', 'whip', 'dagger', 'boomerang', 'boomerang']);
@@ -154,7 +154,7 @@ test('第88回 G2: 鋼金暗器の 形がえ（種類が 変わる・きたえ�
   assert.equal(ITEMS[c.equip.weapon].cat, 'boomerang');
   assert.deepEqual(fxListOf(c, c.equip.weapon), [{ k: 'crit', v: 4 }], '錬金の 効果が 残る');
   assert.equal(c.gearFx.r88_kougon_kiwami, undefined);
-  assert.equal(gearFxTotals(c).chase, 7 + 1, '生まれつきの 追撃（きたえた 分 +1）');
+  assert.equal(gearFxTotals(c).chase, 7 + 1, '生まれつきの 追撃（鍛えた 分 +1）');
   // 戦いでも ブーメラン（敵全体に とどく）
   let b = fight([c]);
   assert.equal(b.allies[0].weaponCat, 'boomerang');
@@ -307,8 +307,8 @@ test('第88回 G2: 生まれ変わり（風のツメ → 風神・打神べん �
   assert.ok(canUpgrade('r88_orihalcon', null));
   const c3 = upgradeCost('r88_orihalcon', null);
   assert.ok(c3.reborn && c3.to === 'philosopher_stone', JSON.stringify(c3));
-  assert.equal(canUpgrade('philosopher_stone', null), false, '賢者の石は きたえられない まま');
-  assert.equal(canUpgrade('r88_demonblood', null), false, 'ほかの アクセも きたえられない まま');
+  assert.equal(canUpgrade('philosopher_stone', null), false, '賢者の石は 鍛えられない まま');
+  assert.equal(canUpgrade('r88_demonblood', null), false, 'ほかの アクセも 鍛えられない まま');
 });
 
 test('第88回 G2: 鍛冶屋で オリハルコンの像 → 賢者の石', async () => {

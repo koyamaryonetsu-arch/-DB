@@ -82,7 +82,7 @@ test('第33回の 職業: 11この 職業 全てに 服・からだ・古い え
   for (const job of JOBS11) { const h = R33_BODY[job].hcol; if (h) assert.ok(R33_HAIR[h], `${job} の かみの いろ`); }
 });
 
-test('第33回の 職業の 服: 男女・4方向・かみがた・2コマ・2つの 大きさで かけて、はみ出さない（パレットの 決まり）', () => {
+test('第33回の 職業の 服: 男女・4方向・髪型・2コマ・2つの 大きさで かけて、はみ出さない（パレットの 決まり）', () => {
   for (const job of JOBS11) {
     for (const body of [0, 1]) {
       for (const dir of DIRS) {
@@ -223,7 +223,7 @@ test('第33回 男の子の 美少女戦士・セーラームーン: タキシ�
     assert.ok(!M.skirt && !M.r33.bow, `${job} スカートと セーラーの リボンは ない`);
     assert.equal(M.body.mask33, true, `${job} 仮面`);
     assert.equal(M.body.prop, 'rose33', `${job} バラ`);
-    assert.ok(!M.body.hair && !M.body.hcol, `${job} 男の子は 自分の かみがた`);
+    assert.ok(!M.body.hair && !M.body.hcol, `${job} 男の子は 自分の 髪型`);
     assert.equal(hat(job, 'cloth', false), 'silk33', `${job} シルクハット`);
     assert.equal(hat(job, null, false), 'silk33', `${job} よろい なしも シルクハット`);
     // よろいを きても 仮面と バラは のこり、ティアラは かぶらない

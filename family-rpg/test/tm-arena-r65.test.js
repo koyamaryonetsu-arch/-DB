@@ -246,7 +246,7 @@ test('闘技場: 伝説の部 ランク9（第6章クリア・Lv66）と ラン�
   assert.ok(['ar_altair', 'ar_vega'].every((id) => MONSTERS[id].arena.team === 'stars'));
 });
 
-test('闘技場の ごほうび: ランクごとに 強い アクセサリー 1つ（★5）・きたえる 素材・メダル。2回目からの ゴールドは 上がる', () => {
+test('闘技場の ごほうび: ランクごとに 強い アクセサリー 1つ（★5）・鍛える 素材・メダル。2回目からの ゴールドは 上がる', () => {
   const r8 = rankInfo(8);
   let prevGold = r8.repeatGold, prevMedals = r8.first.medals;
   for (const R of [rankInfo(9), rankInfo(10)]) {

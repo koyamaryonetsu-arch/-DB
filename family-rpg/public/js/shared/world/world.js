@@ -898,7 +898,7 @@ export class GameWorld {
     const at = standSpot(MAPS[sp.map], sp.x, sp.y, this.hasFlagFn(s));
     fullHeal(s.char);
     this.placeSession(s, sp.map, at.x, at.y, 'down', true);
-    this.send(s, { t: 'toast', text: `${s.char.name}はいのりの場所で目を覚ました。\n「無理はいけませんよ」${note ? `\n${note}` : ''}`, afterBattle: true });
+    this.send(s, { t: 'toast', text: `${s.char.name}は祈りの場所で目を覚ました。\n「無理はいけませんよ」${note ? `\n${note}` : ''}`, afterBattle: true });
   }
 
   mapKind(id) { return MAPS[id]?.kind; }

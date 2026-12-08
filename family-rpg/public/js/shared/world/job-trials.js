@@ -90,7 +90,7 @@ export async function keeperTalk(run) {
     return run.runSteps(steps);
   }
   if (!st.canTake) {
-    steps.push(say(`${trialName(id, T.n, c)}は、${J}の職業レベルが\n${T.needLv}になったら受けられる。（今はLv${st.lv}）`), say('もっと戦って、きたえてくるがよい。'));
+    steps.push(say(`${trialName(id, T.n, c)}は、${J}の職業レベルが\n${T.needLv}になったら受けられる。（今はLv${st.lv}）`), say('もっと戦って、鍛えてくるがよい。'));
     return run.runSteps(steps);
   }
   steps.push(
@@ -165,7 +165,7 @@ export async function trialBattle(run, id, n) {
     lines.push(...trialGiftSteps(c, TRIAL_KEEPER));
     lines.push(say(`見事じゃ。${masterName(id, c)}も、\nきっと、喜んでおるじゃろう。`));
     if (r && r.cap < jobTopCap(id)) lines.push(say(`職業レベルが${r.cap}になったら、\n次の試練を受けに来るがよい。`));
-    else lines.push(say(`これで${jobLabel(id, c)}の試練は、全てこえた。\nLv${r?.cap || jobTopCap(id)}をめざして、きたえるがよい。`));
+    else lines.push(say(`これで${jobLabel(id, c)}の試練は、全てこえた。\nLv${r?.cap || jobTopCap(id)}をめざして、鍛えるがよい。`));
     w.saveNow?.({ urgent: true });
     return run.runSteps(lines);
   }

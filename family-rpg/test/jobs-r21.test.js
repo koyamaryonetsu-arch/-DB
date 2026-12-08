@@ -166,7 +166,7 @@ test('第21回の 職業: 技の 数・ねらい・文字・強さの かたむ�
     const it = ITEMS[id];
     assert.ok(it, id);
     assert.ok(sold.has(id), `${id} は お店で 買える`);
-    if (it.type === 'weapon') assert.ok(ITEMS[`${id}+1`], `${id} は きたえられる`);
+    if (it.type === 'weapon') assert.ok(ITEMS[`${id}+1`], `${id} は 鍛えられる`);
     for (const s of [it.name, it.desc]) assert.deepEqual(checkText(s), [], `${id}: ${s}`);
   }
 });

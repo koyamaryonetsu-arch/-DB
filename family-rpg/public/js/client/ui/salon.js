@@ -11,7 +11,7 @@ import { shownEquip } from '../../shared/look-equip.js';
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const PARTS = [
-  { key: 'style', label: 'かみがた', ask: 'どのかみがたにしますか？', list: HAIR_STYLES, by: STYLE_BY_ID },
+  { key: 'style', label: '髪型', ask: 'どの髪型にしますか？', list: HAIR_STYLES, by: STYLE_BY_ID },
   { key: 'hcol', label: 'かみの色', ask: 'どの色にしますか？', list: HAIR_COLORS, by: HCOL_BY_ID },
   { key: 'face', label: '目元', ask: 'どんな目元にしますか？', list: FACES, by: FACE_BY_ID },
   { key: 'tone', label: 'はだの色', ask: 'はだの色は、どうしますか？', list: SKIN_TONES, by: TONE_BY_ID },
@@ -76,7 +76,7 @@ export async function salonUI(game, data) {
   let draft = current();
   const show = () => { pv.set(draft, current()); ct.info(pv.box); };
   show();
-  let line = data.hello || 'いらっしゃいませ！\nかみがたや、かみの色を変えてみませんか？';
+  let line = data.hello || 'いらっしゃいませ！\n髪型や、かみの色を変えてみませんか？';
   let last = 0;
   while (!ct.closed) {
     await ct.say(line);
@@ -99,7 +99,7 @@ export async function salonUI(game, data) {
         line = 'ほかにも何かご用はありますか？';
         continue;
       }
-      const yes = await ct.ask(`かみがたは「${nameOf(PARTS[0], ids.style)}」、かみの色は「${nameOf(PARTS[1], ids.hcol)}」ですね。\n${SALON_FEE}ゴールドになりますが、よろしいですか？`);
+      const yes = await ct.ask(`髪型は「${nameOf(PARTS[0], ids.style)}」、かみの色は「${nameOf(PARTS[1], ids.hcol)}」ですね。\n${SALON_FEE}ゴールドになりますが、よろしいですか？`);
       if (ct.closed) return;
       if (yes !== 0) { line = 'ほかにも何かご用はありますか？'; continue; }
       const res = await request(game, { kind: 'salon', look: { style: ids.style, hcol: ids.hcol, face: ids.face, tone: ids.tone } });

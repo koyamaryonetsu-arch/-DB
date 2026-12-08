@@ -130,7 +130,7 @@ test('G15: 手に 入らない 品は ない（店・ガチャ・ライバル・
 });
 
 // ───────────── ダイの剣 ─────────────
-test('G15: ダイの剣 … は者の剣を、は者のかんむりを 持って いる 時に 上限の あと きたえると 生まれ変わる（かんむりは 残る）', () => {
+test('G15: ダイの剣 … は者の剣を、は者のかんむりを 持って いる 時に 上限の あと 鍛えると 生まれ変わる（かんむりは 残る）', () => {
   const rb = rebirthOf(HASHA_SWORD);
   assert.equal(rb.to, DAI_SWORD);
   assert.deepEqual(rb.need, { items: [HASHA_CROWN] });

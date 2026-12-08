@@ -631,7 +631,7 @@ test('G6: もう 勝って いる 人は、もう一度 勝つと 持って い�
   const c = newCharacter({ id: 'g6b', name: 'イ', job: 'warrior', look: {} });
   for (const id of ['h_chou', 'h_dakki', 'h_bunchu', 'h_sansen']) markRivalWin(c, id);
   c.items.push({ id: 'r88_rokkon', n: 1 }, { id: 'r88_kinkosen', n: 1 });
-  assert.ok(ITEMS['r88_banko+1'], 'きたえた ばん古ばん');
+  assert.ok(ITEMS['r88_banko+1'], '鍛えた ばん古ばん');
   c.equip.weapon = 'r88_banko+1';
   // とびらの まど: 勝った 人の 行に「まだ持っていない品」
   const row = rivalPaper(c, 'houshin').rivals.find((r) => r.id === 'h_sansen');
@@ -649,7 +649,7 @@ test('G6: もう 勝って いる 人は、もう一度 勝つと 持って い�
   const lines = giveRivalRewards([c], RIVAL_BY_ID.h_sansen);
   assert.equal(c.items.find((e) => e.id === 'r88_taikyoku')?.n, 1);
   assert.equal(c.items.find((e) => e.id === 'r88_rokkon')?.n, 1, '六こんばんは 増えない');
-  assert.ok(!c.items.some((e) => e.id === 'r88_banko'), 'ばん古ばんは 増えない（きたえた 物も 持って いる）');
+  assert.ok(!c.items.some((e) => e.id === 'r88_banko'), 'ばん古ばんは 増えない（鍛えた 物も 持って いる）');
   assert.equal(c.gold, gold + 2 * RIVAL_BY_ID.h_sansen.lv * RIVAL_GOLD_PER_LV, '持って いる 2つは お金');
   assert.ok(lines.some((l) => l.includes('太極図の巻物を手に入れた')));
   assert.deepEqual(rivalPaper(c, 'houshin').rivals.find((r) => r.id === 'h_sansen').miss, []);

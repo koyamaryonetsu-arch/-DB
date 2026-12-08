@@ -19,7 +19,7 @@ const GEAR = {
   r88_banko: { ...weapon('staff', 'den'), ...P, name: 'ばん古ばん', bonus: { mag: 46, heal: 24 }, use: { ability: 'r88u_banko' }, look: 'dragon', desc: 'スーパー宝貝の1つ。重力を操る旗。攻撃魔力がとても上がる。' },
 
   // ───── G2班: 崑崙の 宝貝（太公望と 仲間・十二仙）─────
-  r88_dashin: { ...weapon('whip', 'mei'), ...H, name: '太公望の打神べん', fx: [{ k: 'el_wind', v: 5 }], bonus: { mag: 10 }, look: 'dashin', desc: '太公望が元始天尊からもらった宝貝。大気と風を操る。普通の攻撃が風になる。きたえぬくと、太極図の力で生まれ変わるという。' },
+  r88_dashin: { ...weapon('whip', 'mei'), ...H, name: '太公望の打神べん', fx: [{ k: 'el_wind', v: 5 }], bonus: { mag: 10 }, look: 'dashin', desc: '太公望が元始天尊からもらった宝貝。大気と風を操る。普通の攻撃が風になる。鍛え抜くと、太極図の力で生まれ変わるという。' },
   r88_dashin_taikyoku: { ...weapon('whip', 'den'), ...H, name: '太極の打神べん', fx: [{ k: 'el_wind', v: 7 }], bonus: { mag: 22, str: 10, mp: 20 }, use: { ability: 'r88u_dashin' }, look: 'dashin', desc: '太極図の力を合わせて生まれ変わった打神べん。風の全てを操る。普通の攻撃が風になる。' },
   r88_tsurizao: { ...weapon('staff', 'shop'), ...H, name: '真っ直ぐな針のつりざお', bonus: { mag: 1 }, look: 'cane', desc: '太公望がつりに使う、曲がっていない針のつりざお。魚はつれないが、のんびりした心になれる。' },
   r88_kenkonken: { ...weapon('boomerang', 'mei'), ...NA, name: 'けんこんけん', fx: [{ k: 'chase', v: 6 }], bonus: { agi: 6 }, look: 'crescent', desc: 'なたの宝貝。腕輪の形で、飛ばして敵に当てる。普通の攻撃のあと、時々もう1回攻撃する。' },

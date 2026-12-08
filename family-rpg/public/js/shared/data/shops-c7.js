@@ -9,7 +9,7 @@ export const SHOPS_C7 = {
     name: '王国の武器屋',
     kind: 'weapon',
     keeper: '王国の鍛冶屋',
-    hello: 'いらっしゃい！\n川の水で冷やして、きたえた武器だよ。\n騎士団のみなさんも、うちの品を使っているんだ。',
+    hello: 'いらっしゃい！\n川の水で冷やして、鍛えた武器だよ。\n騎士団のみなさんも、うちの品を使っているんだ。',
     items: PAST_SHOP_WEAPONS,
   },
   c7_armor: {

@@ -178,7 +178,7 @@ test('影の城: 増えた 部屋（風の 流れの 小島・炎の 柱の 先�
   assert.deepEqual(['S', 'W', 'N', 'E'].map((d) => STATUE_RAYS[d].flames.length), [1, 1, 2, 1]);
 });
 
-test('古い セーブ: 広げた 階の 中に いた 人・いのりの場所は、その 階の 着く ところへ（レイアウトの 版 lv）。ほかの マップは そのまま', async () => {
+test('古い セーブ: 広げた 階の 中に いた 人・祈りの場所は、その 階の 着く ところへ（レイアウトの 版 lv）。ほかの マップは そのまま', async () => {
   assert.equal(EARTH_LAYOUT_VER, 38);
   assert.equal(CASTLE_LAYOUT_VER, 38);
   for (let n = 1; n <= EARTH_FLOORS; n++) assert.equal(MAPS[earthMapId(n)].layoutVer, EARTH_LAYOUT_VER);

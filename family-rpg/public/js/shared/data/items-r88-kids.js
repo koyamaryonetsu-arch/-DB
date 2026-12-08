@@ -14,7 +14,7 @@ const O = { work: 'oshiri' };
 
 const GEAR = {
   // ───── はなかっぱ ─────
-  r88_hk_tsubomi: { ...head('fu3'), ...K, name: '頭のつぼみ', fx: [{ k: 'regen', v: 4 }], bonus: { heal: 6 }, desc: '頭にちょこんとのった、まだ小さなつぼみ。気持ちしだいで、色々な花がさく。行動するたびにHPが少し回復する。きたえると……？' },
+  r88_hk_tsubomi: { ...head('fu3'), ...K, name: '頭のつぼみ', fx: [{ k: 'regen', v: 4 }], bonus: { heal: 6 }, desc: '頭にちょこんとのった、まだ小さなつぼみ。気持ちしだいで、色々な花がさく。行動するたびにHPが少し回復する。鍛えると……？' },
   r88_hk_hana: { ...head('mei'), ...K, name: '大人の花', fx: [{ k: 'regen', v: 6 }], bonus: { heal: 14, mag: 8 }, desc: '大きくなって、なりたい自分になれた時に、初めて決まる自分だけの花。行動するたびにHPが回復し、回復の力が上がる。' },
   r88_hk_wakaran: { ...acc('den'), ...K, name: 'わかランの花', fx: [{ k: 'regen', v: 8 }], bonus: { heal: 70, hp: 90, mp: 40, mag: 30, def: 20 }, desc: 'ちょう兵衛がずっとねらっている、不思議な花。そばにいると、心も体もわかがえるようだという。いやしと回復の力が大きく上がる。' },
   r88_hk_ougi: { ...weapon('fan', 'fu3'), ...K, name: '黒い羽根のおうぎ', fx: [{ k: 'el_dark', v: 4 }], look: 'feather', desc: '黒羽屋ちょう兵衛が、ばさっとあおぐ黒い羽根のおうぎ。普通の攻撃が闇の力になる。' },

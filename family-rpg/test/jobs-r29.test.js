@@ -575,7 +575,7 @@ test('第29回の 看板の技の エフェクト: 4つ・単体と 全体で �
 });
 
 // ───────────── はじめの 装備 ─────────────
-test('初めの 装備: るろうに剣士は 逆ば刀（村で 買える・きたえられる・ランク1の 剣）', () => {
+test('初めの 装備: るろうに剣士は 逆ば刀（村で 買える・鍛えられる・ランク1の 剣）', () => {
   assert.equal(STARTER_EQUIP.rurouni.weapon, 'sakabatou');
   const c = newCharacter({ id: 'r', name: 'ケン', job: 'rurouni' });
   assert.equal(c.equip.weapon, 'sakabatou');
@@ -585,7 +585,7 @@ test('初めの 装備: るろうに剣士は 逆ば刀（村で 買える・き
   assert.ok(JOBS.rurouni.weapons.includes(it.cat));
   assert.equal(it.rank, 1);
   assert.ok(it.atk <= ITEMS.bronze_sword.atk && it.atk >= ITEMS.wood_sword.atk);
-  assert.ok(ITEMS['sakabatou+1'], 'きたえられる');
+  assert.ok(ITEMS['sakabatou+1'], '鍛えられる');
   assert.equal(ITEM_KANA.sakabatou, 'さかばとう');
   for (const s of [it.name, it.desc]) assert.deepEqual(checkText(s), [], s);
   assert.ok(SHOPS.village.items.includes('sakabatou'), '村の よろず屋で 買える');

@@ -551,7 +551,7 @@ test('モルガナ: 負けたら 台本は 止まり、ボスの 前から や�
   await stepOn(bot, 13, 12, { fought, lose: (id) => id === 'morgana_true' });
   assert.deepEqual(fought, ['morgana', 'morgana_true']);
   assert.ok(!c.flags.c4_morgana && !c.flags.c4_star, '負けると 進まない');
-  assert.equal(bot.s.map, 'temple_dome', 'いのりの場所（ドームの ほこらで 記録）で 目を 覚ます');
+  assert.equal(bot.s.map, 'temple_dome', '祈りの場所（ドームの ほこらで 記録）で 目を 覚ます');
   assert.ok(said(bot, 'ミラの「水の守りの歌」'), 'わらべ歌を 4つ 聞いていた');
   assert.ok(condOk(MAPS.temple_hall.npcById.morgana_npc.show, (f) => !!c.flags[f]), 'モルガナは まだ いる');
   assert.equal(c.objective, TEMPLE_OBJ.guards);

@@ -134,7 +134,7 @@ test('新しい 職業: 技の 数・ねらい・文字・強さの かたむき
     const it = ITEMS[id];
     assert.equal(it.type, 'weapon', id);
     assert.ok(sold.has(id), `${id} は お店で 買える`);
-    assert.ok(ITEMS[`${id}+1`], `${id} は きたえられる`);
+    assert.ok(ITEMS[`${id}+1`], `${id} は 鍛えられる`);
     for (const s of [it.name, it.desc]) assert.deepEqual(checkText(s), [], `${id}: ${s}`);
   }
 });

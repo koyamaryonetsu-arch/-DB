@@ -52,7 +52,7 @@ export const KIZUNA_KEIJI = {
     ky_jab: {
       name: 'げんこつジャブ', kana: 'げんこつじゃぶ', kind: 'skill', job: 'motoyan_keiji', mp: 10, target: 'enemy',
       effect: { type: 'phys', mult: 0.8, hits: 4, critBonus: 0.1 },
-      desc: 'けんかできたえたげんこつで、目にも止まらないジャブ。敵1体に4回ダメージ。会心も出やすい。', cast: '{a}の、げんこつジャブ！', anim: 'r66e1_jab',
+      desc: 'けんかで鍛えたげんこつで、目にも止まらないジャブ。敵1体に4回ダメージ。会心も出やすい。', cast: '{a}の、げんこつジャブ！', anim: 'r66e1_jab',
     },
     ky_kikikomi: {
       name: '聞き込み調査', kana: 'ききこみちょうさ', kind: 'skill', job: 'motoyan_keiji', mp: 14, target: 'enemies', role: 'sup',

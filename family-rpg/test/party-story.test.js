@@ -51,7 +51,7 @@ test('パーティー: さそわれた 人の ストーリーは 変わらない
   assert.equal(yui.party.objective, P.char.objective);
 });
 
-test('パーティー: 手伝った 人も ごほうび（ゴールド・普通の 道具）は もらえる。大事な物・目標・ゲスト・いのりの場所は リーダーだけ', async () => {
+test('パーティー: 手伝った 人も ごほうび（ゴールド・普通の 道具）は もらえる。大事な物・目標・ゲスト・祈りの場所は リーダーだけ', async () => {
   const { world, papa, yui } = await family();
   const P = sess(world, papa);
   await team(world, papa, yui);
@@ -180,7 +180,7 @@ test('パーティー: ぬけたら 自分の 冒険の 場所へ もどる（�
   assert.ok(!world.data.characters[id].soloPos);
 });
 
-test('パーティー: 手伝っている 人は 全滅したら リーダーと 一緒に 目を覚ます。いのりの場所・大事な物の 宝箱は 自分の 冒険で', async () => {
+test('パーティー: 手伝っている 人は 全滅したら リーダーと 一緒に 目を覚ます。祈りの場所・大事な物の 宝箱は 自分の 冒険で', async () => {
   const { world, papa, yui } = await family();
   const P = sess(world, papa);
   const Y = sess(world, yui);
@@ -190,8 +190,8 @@ test('パーティー: 手伝っている 人は 全滅したら リーダーと
   world.respawn(P);
   world.respawn(Y);
   assert.equal(Y.map, 'overworld');
-  assert.equal(Y.x, 60.5, 'リーダーの いのりの場所で');
-  assert.deepEqual(Y.char.spawn, { map: 'overworld', x: 10.5, y: 10.5 }, '自分の いのりの場所は そのまま');
+  assert.equal(Y.x, 60.5, 'リーダーの 祈りの場所で');
+  assert.deepEqual(Y.char.spawn, { map: 'overworld', x: 10.5, y: 10.5 }, '自分の 祈りの場所は そのまま');
   // 教会で 記録しても 自分の いのりの場所は かわらない
   yui.send({ t: 'svc', kind: 'church', action: 'record' });
   assert.deepEqual(Y.char.spawn, { map: 'overworld', x: 10.5, y: 10.5 });

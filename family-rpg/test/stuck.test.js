@@ -125,7 +125,7 @@ test('こわれた 物語の 戦い: だいほんは そこで 終わり、う�
 const PRIESTS = [['overworld', 'v_priest'], ['overworld', 't_priest'], ['sea', 'port_priest'], ['north', 'c3_priest'], ['north', 'c3_k_priest'], ['south', 'c4_h_priest']];
 const overlapsNpc = (map, x, y, n) => bodyPoints(x, y).some(([px, py]) => npcCovers(n, n.x + 0.5, n.y + 0.5, Math.floor(px), Math.floor(py)));
 
-test('全滅: いのりの場所が 教会の 人に かかって いても、重ならない ところで 目を覚ます', async () => {
+test('全滅: 祈りの場所が 教会の 人に かかって いても、重ならない ところで 目を覚ます', async () => {
   const { world, bot } = await solo(7);
   const s = bot.s;
   const has = world.hasFlagFn(s);
@@ -181,7 +181,7 @@ test('立てる ところ: かべの 中なら 一番 近い 空いた マス、
   assert.ok(canStand(map, wall.x, wall.y, no), `${wall.x}, ${wall.y}`);
 });
 
-test('物語の 場面移動・いのりの場所の 記録は、かべ・人・宝箱に 体が かからない ところ', () => {
+test('物語の 場面移動・祈りの場所の 記録は、かべ・人・宝箱に 体が かからない ところ', () => {
   // いろいろな すすみぐあいで 台本を つくって、teleport と spawn の ばしょを あつめる
   const spots = new Map();
   const walk = (v, name, depth = 0) => {

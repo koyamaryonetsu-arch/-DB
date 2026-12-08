@@ -142,7 +142,7 @@ test('出現表と 決まった 戦い: 名前の 約束（t5_village・t5_memor
   assert.ok(f.boss && f.canFlee === false && !f.loseOk);
 });
 
-test('里の 店（ランク8の 上の ほう・★1・きたえられない）: 武器は 10しゅるい 全部・防具・道具。ハネノの 店より 少し 強い', () => {
+test('里の 店（ランク8の 上の ほう・★1・鍛えられない）: 武器は 10しゅるい 全部・防具・道具。ハネノの 店より 少し 強い', () => {
   const cats = HOSHIYOMI_SHOP_WEAPONS.map((id) => ITEMS[id].cat);
   assert.deepEqual(cats.sort(), ['axe', 'bat', 'boomerang', 'claw', 'dagger', 'fan', 'spear', 'staff', 'sword', 'whip']);
   for (const id of [...HOSHIYOMI_SHOP_WEAPONS, ...HOSHIYOMI_SHOP_ARMOR]) {

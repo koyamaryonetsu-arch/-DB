@@ -601,13 +601,13 @@ test('錬金がま: 錬金術師の 系統が パーティーに いると、で
 });
 
 // ───────────── 装備・転職の ひとこと ─────────────
-test('第33回の 装備: 初めの 装備・店の 品（レア度なし）・レア装備（★3〜★4・宝の洞窟と 秘密のダンジョン）・きたえられる', () => {
+test('第33回の 装備: 初めの 装備・店の 品（レア度なし）・レア装備（★3〜★4・宝の洞窟と 秘密のダンジョン）・鍛えられる', () => {
   for (const [id, it] of Object.entries(ITEMS_R33)) {
     assert.ok(ITEMS[id] === it || ITEMS[id], id);
     assert.ok(it.desc && ITEM_KANA[id], id);
     for (const s of [it.name, it.desc]) textOk(s, id);
     assert.ok(!BAD.test(it.name + it.desc), id);
-    if (UPGRADE_TYPES.includes(it.type)) assert.ok(ITEMS[`${id}+1`], `${id}: きたえられる`);
+    if (UPGRADE_TYPES.includes(it.type)) assert.ok(ITEMS[`${id}+1`], `${id}: 鍛えられる`);
     if (it.src) {
       assert.ok(rarityOf(id) >= 3 && rarityOf(id) <= 4, id);
       assert.equal(it.price, 0);

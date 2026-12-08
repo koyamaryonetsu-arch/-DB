@@ -320,7 +320,7 @@ function limitTrack(c) {
   }).sort(byState);
   return {
     id: 'limit', name: '限界突破', now: list.reduce((s, id) => s + lbOf(id), 0), total: list.length * LB_MAX, unit: '★',
-    where: `${npcWhere('town_smith') || 'ルミナの町'}の鍛冶屋・錬金がま`, note: '上限まできたえた装備を、さらに★3まで強くできる。', items,
+    where: `${npcWhere('town_smith') || 'ルミナの町'}の鍛冶屋・錬金がま`, note: '上限まで鍛えた装備を、さらに★3まで強くできる。', items,
   };
 }
 

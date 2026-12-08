@@ -34,7 +34,7 @@ test('第59回: いのった ことが あれば 行き先の 一番 上に「�
   assert.ok(!warpPlaces(c).includes(PRAY_PLACE), '宝の洞窟は のぞく');
 });
 
-test('第59回: ルーラで フィールドから ダンジョンの いのりの場所へ（MPを 使う）', async () => {
+test('第59回: ルーラで フィールドから ダンジョンの 祈りの場所へ（MPを 使う）', async () => {
   const { world, s, c } = await one(60);
   c.visited = { village: true };
   c.spawn = { map: DUNGEON.id, x: Math.floor(DUNGEON.w / 2) + 0.5, y: Math.floor(DUNGEON.h / 2) + 0.5 };
@@ -47,7 +47,7 @@ test('第59回: ルーラで フィールドから ダンジョンの いのり�
   assert.ok(c.mp < 50, 'MPを 使った');
 });
 
-test('第59回: 帰り道の羽は ダンジョンの 中からも いのりの場所へ', async () => {
+test('第59回: 帰り道の羽は ダンジョンの 中からも 祈りの場所へ', async () => {
   const { world, bot, s, c } = await one(61);
   c.visited = { village: true };
   c.spawn = { map: 'overworld', x: PLACES.village.x + 16.5, y: PLACES.village.y - 1.5 };
@@ -56,5 +56,5 @@ test('第59回: 帰り道の羽は ダンジョンの 中からも いのりの�
   bot.send({ t: 'menu', action: 'useItem', id: 'return_wing', place: PRAY_PLACE });
   await tickN(world, 3);
   assert.equal(s.map, 'overworld');
-  assert.ok(Math.hypot(s.x - c.spawn.x, s.y - c.spawn.y) < 3, 'いのりの場所の そば');
+  assert.ok(Math.hypot(s.x - c.spawn.x, s.y - c.spawn.y) < 3, '祈りの場所の そば');
 });
