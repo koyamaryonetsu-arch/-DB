@@ -5,11 +5,13 @@
 //   4. 分けた コード（どの じゅんでも そろえば 読める）
 //   5. 前の コード（KIZUNA-1〜4）も 読める
 //   6. 見はり: いちばん 大きな セーブ・ふつうの セーブの 長さ
+// 第121回 R11: 出すのは KIZUNA-6（中みの JSON を みじかく した 形。入れ物・しくみ・下じきは KIZUNA-5 と 同じ）。
+//   KIZUNA-5 の コード（分けた コードも）は 前の 版と して 読める（下の 7）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import {
-  exportCode, exportCodeV4, parseCode, splitCode, joinParts, cleanCode, slimChar, slimChar4, slimChar5, unslimChar5, hash, pack, LINE_MAX,
+  exportCode, exportCodeV4, exportCodeV5, slimChar6, unslimChar6, parseCode, splitCode, joinParts, cleanCode, slimChar, slimChar4, slimChar5, unslimChar5, hash, pack, LINE_MAX,
 } from '../public/js/shared/world/transfer.js';
 import { cmPack, cmUnpack, toB64u, fromB64u, crc32, packExplored, unpackExplored } from '../public/js/shared/world/transfer-pack.js';
 import { PRIME_5 } from '../public/js/shared/world/transfer-prime.js';
@@ -118,9 +120,9 @@ test('KIZUNA-5 の 形: きりの マップ・行った 所が もとどおり�
 
 // ───────────── 3. KIZUNA-5 の 書き出し・読みこみ ─────────────
 for (const [name, c] of [['ふつうの セーブ', typical], ['一番 大きな セーブ', biggest]]) {
-  test(`KIZUNA-5: ${name}が もとどおりに もどる`, { timeout: 120000 }, () => {
+  test(`KIZUNA-6: ${name}が もとどおりに もどる`, { timeout: 120000 }, () => {
     const code = exportCode(c, 1794488401253);
-    assert.match(code, /^KIZUNA-5-[0-9a-f]{8}-[0-9a-z]+-[A-Za-z0-9_-]+$/);
+    assert.match(code, /^KIZUNA-6-[0-9a-f]{8}-[0-9a-z]+-[A-Za-z0-9_-]+$/);
     assert.equal(exportCode(c, 1794488401253), code, '何回 やっても 同じ');
     const r = parseCode(code);
     assert.equal(r.ok, true, r.reason);
@@ -129,7 +131,7 @@ for (const [name, c] of [['ふつうの セーブ', typical], ['一番 大きな
   });
 }
 
-test('KIZUNA-5: アプリが 入れた 空白・改行・見えない 空白や、前の 文が あっても 読める', () => {
+test('KIZUNA-6: アプリが 入れた 空白・改行・見えない 空白や、前の 文が あっても 読める', () => {
   const code = exportCode(typical);
   const messy = `ユイの引っ越しコードです\n${code.slice(0, 100)}\n  ${code.slice(100, 3000)}​${code.slice(3000)}\n`;
   const r = parseCode(messy);
@@ -138,7 +140,7 @@ test('KIZUNA-5: アプリが 入れた 空白・改行・見えない 空白や�
   assert.equal(cleanCode(' a\nb​c '), 'abc');
 });
 
-test('KIZUNA-5: 切れた コードは「途中で切れています」・1文字 ちがうと こわれている', () => {
+test('KIZUNA-6: 切れた コードは「途中で切れています」・1文字 ちがうと こわれている', () => {
   const code = exportCode(typical);
   for (const cut of [1, 7, 500, Math.floor(code.length / 2)]) {
     const r = parseCode(code.slice(0, -cut));
@@ -152,6 +154,7 @@ test('KIZUNA-5: 切れた コードは「途中で切れています」・1文�
     assert.match(r.reason, /こわれて|切れて/);
   }
   assert.equal(parseCode('KIZUNA-5-zz').ok, false);
+  assert.equal(parseCode('KIZUNA-6-zz').ok, false);
   assert.equal(parseCode('hello').reason, '引っ越しコードではないみたい');
   assert.equal(parseCode('').ok, false);
   // うしろに 文が ついて いても（長さは コードの 中に ある）
@@ -163,6 +166,7 @@ test('分けた コード: LINE の 1通に 入る 長さ。どの じゅんで�
   const code = exportCode(biggest);
   const parts = splitCode(code);
   assert.ok(parts.length >= 2, `${code.length}文字 → ${parts.length}通`);
+  for (const p of parts) assert.match(p, /^KIZUNA-6-P\d+\/\d+-/);
   for (const p of parts) assert.ok(p.length <= LINE_MAX, `${p.length}`);
   assert.deepEqual(splitCode('KIZUNA-5-short'), ['KIZUNA-5-short'], '入る ときは そのまま');
   // じゅんばんを かえて・あいだに 改行や 文が あっても
@@ -221,11 +225,14 @@ test('前の コード（KIZUNA-1〜4）も 読める', () => {
 test('見張り: 普通の セーブは LINE の 1通に よゆうを 持って 入る・一番 大きな セーブも 4通まで', { timeout: 120000 }, () => {
   const rows = [];
   for (const [name, c] of [['ふつう', typical], ['一番大きい', biggest]]) {
+    // 第121回 R11: 出すのは KIZUNA-6（v5 の 名前の まま）。前の KIZUNA-5 より みじかい
     const v5 = exportCode(c);
+    const old5 = exportCodeV5(c);
     const v4 = exportCodeV4(c);
     const json = JSON.stringify({ v: SAVE_VERSION, at: 1, char: slimChar4(c) });
     const zl = Math.ceil((zlib.deflateRawSync(json, { level: 9 }).length * 4) / 3);
-    rows.push(`${name}: 前 ${v4.length} → KIZUNA-5 ${v5.length}文字（LINE の ${Math.round((v5.length / LINE_MAX) * 100)}%・${splitCode(v5).length}通。zlib -9 なら ${zl}）`);
+    rows.push(`${name}: 前 ${v4.length} → KIZUNA-5 ${old5.length} → KIZUNA-6 ${v5.length}文字（LINE の ${Math.round((v5.length / LINE_MAX) * 100)}%・${splitCode(v5).length}通。zlib -9 なら ${zl}）`);
+    assert.ok(v5.length < old5.length, `KIZUNA-6 は KIZUNA-5 より みじかい: ${rows.at(-1)}`);
     if (c === typical) assert.ok(v5.length <= LINE_MAX * 0.7, rows.at(-1));
     // 第83回: 職業の 系統を 足すと いちばん 大きな セーブも 大きく なる（1系統で 300〜350文字。封神演義で 27140文字）。
     //   分ける 数は 自動（splitCode）で、何通でも もどせる。「全部の 職業を きわめた」セーブだけの 話 なので、
@@ -242,7 +249,7 @@ test('見張り: 作品の 品を たくさん 持った 普通の セーブも 
   const c = await typicalWorkChar(41, 40);
   const base = exportCode(await typicalWorkChar(41, 0));
   const code = exportCode(c);
-  const row = `作品の 品 40こ: KIZUNA-5 ${code.length}文字（LINE の ${Math.round((code.length / LINE_MAX) * 100)}%・${splitCode(code).length}通。品なし ${base.length}文字・1こ ${((code.length - base.length) / 40).toFixed(1)}文字）`;
+  const row = `作品の 品 40こ: KIZUNA-6 ${code.length}文字（LINE の ${Math.round((code.length / LINE_MAX) * 100)}%・${splitCode(code).length}通。品なし ${base.length}文字・1こ ${((code.length - base.length) / 40).toFixed(1)}文字）`;
   console.log(row);
   assert.ok(code.length <= LINE_MAX, row);
   assert.equal(splitCode(code).length, 1, row);
@@ -346,4 +353,89 @@ test('仲間の 空の 入れ物: 中みが ある 時は はぶかない', () =
   assert.deepEqual(r.char.companions[0].char.skillUse, { heal: 3 });
   assert.deepEqual(r.char.companions[0].char.hirameki, ['hi_hana_fubuki']);
   assert.equal(r.char.companions[1].char.gold, 7);
+});
+
+// ───────────── 7. 第121回 R11: KIZUNA-6（よゆうを 作った）と 前の 版の KIZUNA-5 ─────────────
+// ふつうの セーブが LINE_MAX の 70% ちょうど（7000〜7001文字）に なって、流す たびに 通ったり 落ちたり した。
+//   図鑑・きらきら・品・使わない 技の 書き方を みじかく して KIZUNA-6 に した（docs/plan-r78-transfer.md の「R11の 実装メモ」）
+const r11Sample = () => repairChar({
+  id: 'r11yui', name: 'ユイ', job: 'warrior', level: 12, createdAt: 1794000000000, lastPlayed: 1794488000000,
+  items: [{ id: 'herb', n: 7 }, { id: 'wood_sword+3', n: 1 }], bank: { gold: 30, items: [{ id: 'magic_water', n: 2 }] },
+  bestiary: { pururin: { seen: 5, el_fire: 1, drop_herb: 1 }, wolf: { seen: 2, friend: 1 }, goblin: { el_dark: 1, seen: 9 } },
+  kills: { pururin: 4, wolf: 2, slime: 1 },
+  sparkles: { sp0: 1794400000000, sp1: 1794400100000, sp3: 1794300000000, md_f_hill_shine: 1794488000000 },
+  autoOff: ['mera'], cmdOff: ['mera'],
+  companions: [{ key: 'm1', kind: 'monster', species: 'pururin', char: { id: 'r11yui:m1', name: 'プル', species: 'pururin', look: null, job: null, jobs: {}, tactics: 'balanced', level: 3, autoOff: ['hoimi'], cmdOff: ['hoimi'] } }],
+});
+// 読んだ 時の 正しい 答え: やせさせない 前の 版（KIZUNA-2。exportCodeV4 の 短い 時）で 読んだ 物
+const truth = (c) => parseCode(exportCodeV4(c, 1794488401253)).char;
+// 上の キャラを 第120回までの exportCode（KIZUNA-5）と、第121回の exportCode（KIZUNA-6）で 書いた コード（at 1794488401253）
+const R11_V5 = 'KIZUNA-5-863228d5-98-mAgXToOQaFox413oE5lATeYyENVHH-iaKPHu6Ni7JxvU2IKnVPcQyqKArist9w-r7EGa0qgb9gmh5ivgszqcYRNq2ZJrXk_ebR_kywrb1rIEPBV9NKGUn2DBE9f37QxncXZwgrjHXa7ztzvtVltjbwcaR9d7vDClQxxWwpCVvGdYyPBuDJy_e8iLob9inlhilGt9jyzgDXv1qZmECr5zLTyh6rZgSaLZYenO2XDhhgnVk3dZ52ZID3ruh-mPisOwbanKybC7ODdoPQY0pjUMbFb-0LMEUYsi0maYMkoVcxczdaVysc5PYAu6MHPiu7WZGkI2m0L_1qVX';
+const R11_V6 = 'KIZUNA-6-62c893e3-8r-lQcXToOQaFox413oE5lATeYyENVHH-iaKPHu6Ni7JxvU2IKnVPcQyqKAriuMCsbKxFML-Hfqb4VZ9zMcnz2cNmDnLA3J8UCY5hfhdG19reIpCNkP7NmJq9XEr-O2dJlnfZgvDinBMjt8cvSMRo4q7QqDeqd0a_Y3EDuMeZi3p62O-7OYmn1w26APN9Pyg9R5FxzNgziCrzs5G_4XtRJZkA7rCmLNzmkWU9fnS4ZM3DSIeA0S6NoZDzjGoTuL1n6MVsj5nJlqIurU5BBgblaQSPcU2MmV-l8SwYmADuj_76GkjaPPR-oUu_IsfqI';
+
+test('第121回 KIZUNA-6: 前の 版で 作った KIZUNA-5 の コード（家族が 前に 作った 物）も 読める', () => {
+  const c = r11Sample();
+  for (const code of [R11_V5, R11_V6]) {
+    const r = parseCode(`ユイの引っ越しコード\n${code}\n`);
+    assert.equal(r.ok, true, `${code.slice(0, 9)}: ${r.reason}`);
+    assert.equal(r.at, 1794488401253);
+    assert.deepEqual(r.char, truth(c), code.slice(0, 9));
+    assert.deepEqual(r.char.bestiary, c.bestiary);
+    assert.deepEqual(r.char.sparkles, c.sparkles);
+    assert.deepEqual(r.char.companions[0].char.cmdOff, ['hoimi']);
+  }
+  // 今の 書き出しは KIZUNA-6・前の 書き出し（exportCodeV5）は KIZUNA-5 の まま
+  assert.ok(exportCode(c, 1794488401253).startsWith('KIZUNA-6-'));
+  assert.equal(exportCodeV5(c, 1794488401253).slice(0, 9), 'KIZUNA-5-');
+});
+
+test('第121回 KIZUNA-6: 前の 版の KIZUNA-5（ふつう・一番 大きい〈分けた コード〉）も もとどおりに 読める', { timeout: 120000 }, () => {
+  for (const c of [typical, biggest]) {
+    const old = exportCodeV5(c, 1794488401253);
+    const parts = splitCode(old);
+    if (c === biggest) assert.ok(parts.length >= 2 && parts.every((p) => p.startsWith('KIZUNA-5-P')), '前の 版の 分けた コード');
+    const r = parseCode([...parts].reverse().join('\n'));
+    assert.equal(r.ok, true, r.reason);
+    assert.deepEqual(r.char, want(c));
+    // KIZUNA-6 の ほうが みじかい
+    assert.ok(exportCode(c, 1794488401253).length < old.length);
+  }
+});
+
+test('第121回 KIZUNA-6: 図鑑・きらきら・品・使わない 技の 形（書けない 物は そのまま。ならびも もどる）', () => {
+  const c = r11Sample();
+  c.bestiary.odd = { seen: 1, note: 'x' }; // 知らない 項目 → [名前, 中み] の まま
+  c.bestiary['bad.name'] = { seen: 3 };
+  c.bestiary.zero = {};
+  c.bestiary.many = { friend: 2, seen: 1, el_light: 1, el_ice: 1, drop_seed_agi: 1 };
+  c.sparkles = { sp9: 1794400000000, sp10: 1794400000001, sp010: 5, casino_x: 9e15, nsp0: 1793000000000 };
+  c.items.push({ n: 2, id: 'antidote' }); // ならびが ちがう → そのまま
+  c.companions[0].char.cmdOff = ['hoimi', 'mera']; // autoOff と ちがう → そのまま
+  const s = JSON.parse(JSON.stringify(slimChar6(c)));
+  assert.deepEqual(s.bestiary.slice(0, 3), ['pururin.5.F.-herb', 'wolf.2.f1', 'goblin.D.9']);
+  assert.ok(s.bestiary.some((e) => Array.isArray(e) && e[0] === 'odd'));
+  assert.ok(s.bestiary.some((e) => Array.isArray(e) && e[0] === 'bad.name'));
+  assert.ok(s.bestiary.includes('zero') && s.bestiary.includes('many.f2.1.L.I.-seed_agi'));
+  assert.equal(s.sparkles[0], 1794400000001, 'もとに する 時こく（メダルの 9e15 は のぞく）');
+  assert.deepEqual(s.sparkles.slice(1, 4), ['sp9', 1, 0], 'sp10 は 名前を はぶく');
+  assert.ok(s.sparkles.includes('sp010') && s.sparkles.includes('casino_x'));
+  assert.deepEqual(s.items.slice(0, 2), ['herb.7', 'wood_sword+3.1']);
+  assert.deepEqual(s.items.at(-1), { n: 2, id: 'antidote' });
+  assert.equal(s.cmdOff, '=');
+  assert.deepEqual(s.companions[0].char.cmdOff, ['hoimi', 'mera']);
+  const back = unslimChar6(s);
+  for (const k of ['bestiary', 'sparkles', 'items', 'bank', 'cmdOff', 'autoOff']) {
+    assert.deepEqual(back[k], c[k], k);
+    assert.equal(JSON.stringify(back[k]), JSON.stringify(c[k]), `${k} の ならび`);
+  }
+  assert.deepEqual(back.companions[0].char.cmdOff, ['hoimi', 'mera']);
+  // コードでも
+  const r = parseCode(exportCode(c));
+  assert.equal(r.ok, true, r.reason);
+  assert.deepEqual(r.char, truth(c));
+  // おかしな 名前（__proto__ など）は 読む 時に すてる
+  const evil = unslimChar6({ id: 'e1', name: 'x', bestiary: ['__proto__.3', ['constructor', { seen: 1 }], 'ok.2'], sparkles: [10, '__proto__', 1, 'a0', 2] });
+  assert.deepEqual(evil.bestiary, { ok: { seen: 2 } });
+  assert.deepEqual(evil.sparkles, { a0: 8 });
+  assert.equal(Object.getPrototypeOf(evil.bestiary), Object.prototype);
 });

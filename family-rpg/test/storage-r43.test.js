@@ -464,11 +464,11 @@ test('引っ越しコード: 預かり所の 魔物も のる（KIZUNA-2 も 3 �
     const k = `m${500 + c.storage.length}`;
     c.storage.push({ key: k, kind: 'monster', species: base.species, char: { ...JSON.parse(JSON.stringify(base.char)), id: `${c.id}:${k}` } });
   }
-  // 前の 版の 形（KIZUNA-3）も、今の KIZUNA-5（第78回）も
+  // 前の 版の 形（KIZUNA-3）も、今の KIZUNA-6（第121回 R11。第78回の KIZUNA-5 を みじかく した 物）も
   const old = exportCodeV4(c);
   assert.ok(old.startsWith('KIZUNA-3-'), `${old.slice(0, 10)} ${old.length}`);
   const code = exportCode(c);
-  assert.ok(code.startsWith('KIZUNA-5-') && code.length < LINE_MAX, `${code.slice(0, 10)} ${code.length}`);
+  assert.ok(code.startsWith('KIZUNA-6-') && code.length < LINE_MAX, `${code.slice(0, 10)} ${code.length}`);
   for (const x of [old, code]) {
     r = parseCode(x);
     assert.ok(r.ok, r.reason);

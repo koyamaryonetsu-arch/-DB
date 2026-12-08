@@ -18,6 +18,10 @@
 //   LINE の 1通（LINE_MAX）を こえる ときは 2通、3通…に 分ける（splitCode）:
 //     KIZUNA-5-P1/2-<まとめの しるし 8もじ>-<きれはしの 文字数 36進>-<きれはし>  … どの じゅんで はりつけても、そろえば 読める
 // KIZUNA-1〜4 も ずっと 読める
+//
+// 第121回 R11: KIZUNA-6（今 出すのは これだけ）。入れ物・ちぢめる しくみ・下じきは KIZUNA-5 と 同じで、
+//   中みの JSON（slimChar6）が 少し みじかい（図鑑・きらきら・品・使わない 技）。分ける 時は KIZUNA-6-P1/2-…
+//   KIZUNA-5（KIZUNA-5-P… も）は ずっと 読める
 import { repairChar, upgradeSave, SAVE_VERSION } from './save.js';
 import { dropGoneFamily } from '../data/wagon.js';
 import { packFeats, unpackFeats } from './phantom.js';
@@ -30,6 +34,7 @@ const PREFIX_V1 = 'KIZUNA-1-';
 const PREFIX_V3 = 'KIZUNA-3-';
 const PREFIX_V4 = 'KIZUNA-4-';
 const PREFIX_V5 = 'KIZUNA-5-';
+const PREFIX_V6 = 'KIZUNA-6-';
 export const CODE_MAX = 400000;
 export const LINE_MAX = 10000;
 export const CHAR_MAX = 12;
@@ -383,30 +388,165 @@ export function unslimChar5(char) {
   if (Array.isArray(char.visited)) char.visited = unslimTrue(char.visited);
   return unslimChar4(char);
 }
+// ───── KIZUNA-6（第121回 R11）: KIZUNA-5 の 形を もう少し みじかく（ちぢめる しくみ・下じきは KIZUNA-5 と 同じ）─────
+// ふつうの セーブが LINE_MAX の 70%（7000文字）ちょうどに なって、見はりが 通ったり 落ちたり した ので、よゆうを 作った。
+//   ・図鑑（bestiary）… 1ぴき 1つの 文字: "goblin.79.T.L.-herb"（見た 数・f仲間に した 数・ためした 属性の 1文字・-落とした 物）。
+//     項目の ならびも その まま もどる。この 形で 書けない 物は [名前, 中み] の まま。たおした 数（kills）は 図鑑の ならび順
+//   ・きらきら（sparkles）… [もとに する 時こく, "sp0", 差, 差, …, "md_f_hill_shine", 差, …]。
+//     名前の さいごの 数が 1つ ふえる 時は 名前を はぶく。時こくは「もとに する 時こく − 時こく」（ちぢむ 数に なる）
+//   ・ふくろ・預かり所の 品 … { id, n } を "id.n" の 文字に
+//   ・使わない 技: cmdOff が autoOff と 同じ 中み（第118回 R2 から いつも 同じ）なら cmdOff は '='（主人公・仲間・あずかり所）
+// 読む 時は 前の 版（KIZUNA-1〜5）も ずっと 読める。docs/plan-r78-transfer.md の「R11の 実装メモ」
+const EL6 = { fire: 'F', ice: 'I', water: 'W', wind: 'N', blast: 'B', bolt: 'T', light: 'L', dark: 'D' };
+const EL6_BACK = Object.fromEntries(Object.entries(EL6).map(([k, v]) => [v, k]));
+const ID6 = /^[A-Za-z0-9_+]+$/;
+const isCount = (n) => Number.isSafeInteger(n) && n >= 0;
+function slimBest6(sp, v) {
+  if (!ID6.test(sp) || !isPlain(v)) return [sp, v];
+  const t = [sp];
+  for (const [k, x] of Object.entries(v)) {
+    if (k === 'seen' && isCount(x)) t.push(String(x));
+    else if (k === 'friend' && isCount(x)) t.push(`f${x}`);
+    else if (k.startsWith('el_') && x === 1 && Object.hasOwn(EL6, k.slice(3))) t.push(EL6[k.slice(3)]);
+    else if (k.startsWith('drop_') && x === 1 && ID6.test(k.slice(5))) t.push(`-${k.slice(5)}`);
+    else return [sp, v];
+  }
+  return t.join('.');
+}
+function unslimBest6(list) {
+  const out = {};
+  for (const e of list) {
+    if (Array.isArray(e)) {
+      if (validKey(e[0]) && isPlain(e[1])) out[e[0]] = e[1];
+      continue;
+    }
+    if (typeof e !== 'string') continue;
+    const [sp, ...ts] = e.split('.');
+    if (!validKey(sp)) continue;
+    const v = {};
+    for (const t of ts) {
+      if (/^\d+$/.test(t)) v.seen = Number(t);
+      else if (/^f\d+$/.test(t)) v.friend = Number(t.slice(1));
+      else if (t[0] === '-' && t.length > 1) v[`drop_${t.slice(1)}`] = 1;
+      else if (Object.hasOwn(EL6_BACK, t)) v[`el_${EL6_BACK[t]}`] = 1;
+    }
+    out[sp] = v;
+  }
+  return out;
+}
+// きらきら: 名前の さいごの 数を 1つ ふやした 名前（書く ほうと 読む ほうで 同じ）
+const nextKey6 = (k) => {
+  const m = /^(.*?)(\d{1,9})$/.exec(k);
+  return m ? `${m[1]}${Number(m[2]) + 1}` : null;
+};
+function slimSparkles6(o) {
+  if (!isPlain(o)) return o;
+  const ts = Object.values(o);
+  if (!ts.length || !ts.every(Number.isSafeInteger)) return o;
+  // もとに する 時こく: ふつうの 時こく（メダルの しるし 9e15 などは のぞく）の いちばん あと
+  const base = Math.max(0, ...ts.filter((t) => t < 4e12));
+  if (!ts.every((t) => Number.isSafeInteger(base - t))) return o;
+  const out = [base];
+  let next = null;
+  for (const [k, t] of Object.entries(o)) {
+    if (k !== next) out.push(k);
+    out.push(base - t);
+    next = nextKey6(k);
+  }
+  return out;
+}
+function unslimSparkles6(a) {
+  if (!Array.isArray(a) || !Number.isSafeInteger(a[0])) return a;
+  const out = {};
+  let key = null;
+  for (const x of a.slice(1)) {
+    if (typeof x === 'string') key = x;
+    else if (Number.isSafeInteger(x) && key !== null) {
+      if (validKey(key)) out[key] = a[0] - x;
+      key = nextKey6(key);
+    }
+  }
+  return out;
+}
+const slimItems6 = (list) => (Array.isArray(list)
+  ? list.map((e) => (isPlain(e) && Object.keys(e).join() === 'id,n' && typeof e.id === 'string' && Number.isSafeInteger(e.n) ? `${e.id}.${e.n}` : e))
+  : list);
+const unslimItems6 = (list) => (Array.isArray(list)
+  ? list.map((e) => {
+    const m = typeof e === 'string' ? /^(.*)\.(-?\d{1,16})$/.exec(e) : null;
+    return m ? { id: m[1], n: Number(m[2]) } : e;
+  })
+  : list);
+// 使わない 技（cmdOff）が autoOff と 同じ なら '='
+const slimOff6 = (ch) => (isPlain(ch) && Array.isArray(ch.cmdOff) && Array.isArray(ch.autoOff) && sameJson(ch.cmdOff, ch.autoOff) ? { ...ch, cmdOff: '=' } : ch);
+function unslimOff6(ch) {
+  if (!isPlain(ch) || ch.cmdOff !== '=') return;
+  if (Array.isArray(ch.autoOff)) ch.cmdOff = ch.autoOff.slice();
+  else delete ch.cmdOff;
+}
+const eachEntry = (list, f) => (Array.isArray(list) ? list.map((e) => (isPlain(e) && isPlain(e.char) ? { ...e, char: f(e.char) } : e)) : list);
+export function slimChar6(char) {
+  const hasBest = isPlain(char?.bestiary);
+  // 図鑑は ここで 書く（slimChar4 の まとめた 形〈slimSame〉と たおした 数は 使わない）
+  const s5 = slimChar5(hasBest ? { ...char, bestiary: undefined } : char);
+  const out = {};
+  for (const k of Object.keys(s5)) {
+    const v = s5[k];
+    if (k === 'bestiary' && hasBest) out[k] = Object.entries(char.bestiary).map(([sp, b]) => slimBest6(sp, b));
+    else if (k === 'kills' && hasBest) out[k] = slimKills4(char.kills, [[0, ...Object.keys(char.bestiary)]]) || v;
+    else if (k === 'sparkles') out[k] = slimSparkles6(v);
+    else if (k === 'items') out[k] = slimItems6(v);
+    else if (k === 'bank' && isPlain(v)) out[k] = { ...v, items: slimItems6(v.items) };
+    else if (k === 'companions' || k === 'storage') out[k] = eachEntry(v, slimOff6);
+    else out[k] = v;
+  }
+  return slimOff6(out);
+}
+export function unslimChar6(char) {
+  if (Array.isArray(char.bestiary)) {
+    char.bestiary = unslimBest6(char.bestiary);
+    if (isPlain(char.kills) && Array.isArray(char.kills.ixr)) char.kills = unslimKills4(char.kills, [[0, ...Object.keys(char.bestiary)]]);
+  }
+  if (Array.isArray(char.sparkles)) char.sparkles = unslimSparkles6(char.sparkles);
+  char.items = unslimItems6(char.items);
+  if (isPlain(char.bank)) char.bank.items = unslimItems6(char.bank.items);
+  unslimOff6(char);
+  for (const e of [...(Array.isArray(char.companions) ? char.companions : []), ...(Array.isArray(char.storage) ? char.storage : [])]) unslimOff6(e?.char);
+  return unslimChar5(char);
+}
+
 const utf8 = (s) => new TextEncoder().encode(s);
 let primeBytes = null;
 const prime = () => (primeBytes ||= utf8(PRIME_5));
-
-// キャラクター → コード（いつも KIZUNA-5。長い ときは splitCode で 分ける）
-export function exportCode(char, now = Date.now()) {
-  const bytes = utf8(JSON.stringify({ v: SAVE_VERSION, at: now, char: slimChar5(char) }));
+const packBody = (prefix, body) => {
+  const bytes = utf8(JSON.stringify(body));
   const data = toB64u(cmPack(bytes, prime()));
-  return `${PREFIX_V5}${crc32(bytes)}-${data.length.toString(36)}-${data}`;
+  return `${prefix}${crc32(bytes)}-${data.length.toString(36)}-${data}`;
+};
+
+// キャラクター → コード（いつも KIZUNA-6。長い ときは splitCode で 分ける）
+export function exportCode(char, now = Date.now()) {
+  return packBody(PREFIX_V6, { v: SAVE_VERSION, at: now, char: slimChar6(char) });
+}
+// 前の 形の コード（第78回〜第120回の exportCode。KIZUNA-5）。今は 出さない。前の 版で 作った コードが 読めるかの テストに 使う
+export function exportCodeV5(char, now = Date.now()) {
+  return packBody(PREFIX_V5, { v: SAVE_VERSION, at: now, char: slimChar5(char) });
 }
 
 // LINE の 1通（max 文字）に 入らない コードを 分ける。入る ときは [code] のまま
-//   KIZUNA-5-P<何通め>/<ぜんぶで>-<まとめの しるし>-<きれはしの 文字数>-<きれはし>
-//   （文字数が あるので、うしろに 文が ついても・とちゅうで 切れても 分かる）
-export const PART_RE = /KIZUNA-5-P(\d{1,2})\/(\d{1,2})-([0-9a-f]{8})-([0-9a-z]{1,5})-/g;
+//   KIZUNA-6-P<何通め>/<ぜんぶで>-<まとめの しるし>-<きれはしの 文字数>-<きれはし>
+//   （文字数が あるので、うしろに 文が ついても・とちゅうで 切れても 分かる。前の 版の KIZUNA-5-P… も 読める）
+export const PART_RE = /KIZUNA-[56]-P(\d{1,2})\/(\d{1,2})-([0-9a-f]{8})-([0-9a-z]{1,5})-/g;
 export function splitCode(code, max = LINE_MAX) {
   if (code.length <= max) return [code];
   const gid = crc32(utf8(code));
+  const ver = code.startsWith(PREFIX_V5) ? 5 : 6;
   const room = max - 30;
   const n = Math.ceil(code.length / room);
   const size = Math.ceil(code.length / n);
   return Array.from({ length: n }, (_, i) => {
     const chunk = code.slice(i * size, (i + 1) * size);
-    return `KIZUNA-5-P${i + 1}/${n}-${gid}-${chunk.length.toString(36)}-${chunk}`;
+    return `KIZUNA-${ver}-P${i + 1}/${n}-${gid}-${chunk.length.toString(36)}-${chunk}`;
   });
 }
 // はりつけた 文字の 中の 分けた コードを あつめる
@@ -439,8 +579,9 @@ export function joinParts(text) {
   return { code };
 }
 
+// KIZUNA-5・KIZUNA-6 の 入れ物（どちらも 同じ 形。ちがうのは 中みの JSON の 書き方だけ）
 function parseV5(code) {
-  const m = /^KIZUNA-5-([0-9a-f]{8})-([0-9a-z]{1,6})-/.exec(code);
+  const m = /^KIZUNA-[56]-([0-9a-f]{8})-([0-9a-z]{1,6})-/.exec(code);
   if (!m) return { bad: 'コードがこわれているみたい' };
   const n = parseInt(m[2], 36);
   const data = code.slice(m[0].length).match(/^[A-Za-z0-9_-]*/)[0];
@@ -473,10 +614,10 @@ export function parseCode(text) {
   if (parts.code) code = parts.code;
   const at = code.indexOf('KIZUNA-');
   if (at > 0) code = code.slice(at);
-  if (code.startsWith(PREFIX_V5)) {
+  if (code.startsWith(PREFIX_V5) || code.startsWith(PREFIX_V6)) {
     const r = parseV5(code);
     if (r.bad) return { ok: false, reason: r.bad };
-    return finishParse(r.json, unslimChar5);
+    return finishParse(r.json, code.startsWith(PREFIX_V6) ? unslimChar6 : unslimChar5);
   }
   const v1 = code.startsWith(PREFIX_V1);
   const v3 = code.startsWith(PREFIX_V3);

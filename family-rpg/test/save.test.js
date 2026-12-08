@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { upgradeSave, repairChar, SAVE_VERSION } from '../public/js/shared/world/save.js';
-import { exportCode, exportCodeV4, parseCode, importChar, CHAR_MAX, LINE_MAX, pack, unpack } from '../public/js/shared/world/transfer.js';
+import { exportCode, exportCodeV4, exportCodeV5, parseCode, importChar, CHAR_MAX, LINE_MAX, pack, unpack } from '../public/js/shared/world/transfer.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { ROSTER_MAX } from '../public/js/shared/data/companions.js';
@@ -288,8 +288,8 @@ test('引っ越しコード: 前の 版の コード（KIZUNA-1）も 読める'
   assert.equal(parseCode(v1.slice(0, -8)).ok, false);
 });
 
-// 第78回: 今の KIZUNA-5 と、前の 版の KIZUNA-2（exportCodeV4）の どちらも
-for (const [make, prefix] of [[exportCode, 'KIZUNA-5-'], [exportCodeV4, 'KIZUNA-2-']]) test(`引っ越しコード: 書き出して 読み込める。切れた コードは 読まない（${prefix}）`, () => {
+// 第78回: 今の KIZUNA-6（第121回 R11）と、前の 版の KIZUNA-5（exportCodeV5）・KIZUNA-2（exportCodeV4）の どれも
+for (const [make, prefix] of [[exportCode, 'KIZUNA-6-'], [exportCodeV5, 'KIZUNA-5-'], [exportCodeV4, 'KIZUNA-2-']]) test(`引っ越しコード: 書き出して 読み込める。切れた コードは 読まない（${prefix}）`, () => {
   const c = upgradeSave(oldSave()).data.characters.c_old;
   const code = make(c);
   assert.ok(code.startsWith(prefix));

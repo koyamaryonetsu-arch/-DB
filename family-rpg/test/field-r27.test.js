@@ -182,16 +182,16 @@ test('引っ越しコード: 仲間 40人（いっぱい）でも LINE で 1回�
   c.companions[8].char.equip.weapon = 'iron_sword';
   const code = exportCode(c);
   assert.ok(code.length < LINE_MAX, `コードの 長さ ${code.length}`);
-  // 第78回: いつも KIZUNA-5（本物の 圧縮。LINE の 1回・もとどおりに 読める）
-  assert.ok(/^KIZUNA-5-/.test(code));
+  // 第78回: いつも KIZUNA-5（本物の 圧縮。LINE の 1回・もとどおりに 読める）。第121回 R11 から KIZUNA-6
+  assert.ok(/^KIZUNA-6-/.test(code));
   const r = parseCode(code);
   assert.equal(r.ok, true, r.reason);
   const want = repairChar(JSON.parse(JSON.stringify(c)));
   assert.deepEqual(r.char.companions, want.companions, '仲間は もとどおり');
   assert.deepEqual(r.char.kills, want.kills, '倒した 数も もとどおり（同じ 数ごとに まとめた 形から もどす）');
-  // 少ない ときも KIZUNA-5（第78回。前の 版の KIZUNA-2 は 出さない）
+  // 少ない ときも KIZUNA-6（第78回。前の 版の KIZUNA-2 は 出さない）
   const few = { ...JSON.parse(JSON.stringify(c)), companions: c.companions.slice(0, 3) };
-  assert.ok(exportCode(few).startsWith('KIZUNA-5-'));
+  assert.ok(exportCode(few).startsWith('KIZUNA-6-'));
 });
 
 // ───────────── 2. 馬車の 経験値 ─────────────

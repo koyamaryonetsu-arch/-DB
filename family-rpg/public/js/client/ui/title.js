@@ -489,7 +489,7 @@ export function showTransfer(game, chars) {
     const ta = el('textarea', { class: 'textin codearea', rows: '5', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', placeholder: 'ここに引っ越しコードをはりつける（KIZUNA-…）' });
     const go = el('button', { class: 'btn primary', text: '連れてくる' });
     const msg = el('div', { class: 'small' });
-    // 第78回: 分けた コード（KIZUNA-5-P1/2-…）は、そろうまで ここに ためる（どの じゅんでも よい）
+    // 第78回: 分けた コード（KIZUNA-6-P1/2-…。前の 版の KIZUNA-5-P… も）は、そろうまで ここに ためる（どの じゅんでも よい）
     let got = '';
     const gotBox = el('div', { class: 'small gold' });
     const reset = el('button', { class: 'btn', text: 'やり直す', style: { display: 'none' } });
