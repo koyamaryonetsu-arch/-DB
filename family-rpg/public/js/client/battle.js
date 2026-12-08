@@ -11,7 +11,7 @@ import { MONSTERS } from '../shared/data/monsters.js';
 // 第67回 B: モンスター闘技場で 家族の 色ちがいの 仲間が 敵の がわに 出る 時（まだ とうろく されていない 色ちがい）
 import { ensureVariantId } from '../shared/data/variants.js';
 import { mpCost, weaponOk, mahoukenOptions, comboAllowed, battleAbilityOk } from '../shared/stats.js';
-import { affinityOf, attackReach, spellSealed, SEALED_REASON } from '../shared/battle.js';
+import { affinityOf, attackReach, spellSealed, SEALED_REASON, familyFight } from '../shared/battle.js';
 // 合体技（2人・3人・4人）の コマンド・さそい・えんしゅつ（battle-dual.js）
 import { myDualOptions, dualMenu, showInvite, askingName, waitText, onDualWait, onDualWaitEnd, onDualHold, onDualAnswer, onDualBreak, dualPre, dualFx } from './battle-dual.js';
 import { TACTICS, tacticsItemHtml } from '../shared/ai.js';
@@ -1459,6 +1459,7 @@ export class BattleScene {
         // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（敵の ゲージが 止まる。shared/battle-tell.js）
         case 'hold':
           this.tellHold = !!ev.on;
+          this.tellHoldAll = !!ev.all;
           if (this.holdEl) this.holdEl.hidden = !this.tellHold;
           break;
         case 'ready': {
@@ -2171,7 +2172,8 @@ export class BattleScene {
     for (const c of this.c.values()) {
       if (!c.alive || c.ready || locked) continue;
       // 前ぶれの 間に 人が えらんで いる: 敵の ゲージは 止まる（サーバーと おなじ。shared/battle-tell.js）
-      if (this.tellHold && c.side === 'enemy') continue;
+      //   第118回 R4: 1人の 戦い・tellAll の ボスは 味方も 止まる（サーバーの { t: 'hold', all }）
+      if (this.tellHold && (this.tellHoldAll || c.side === 'enemy')) continue;
       if (c.rate && c.atb < 100) c.atb = Math.min(99.5, c.atb + c.rate * dt * (this.fxSpeed || 1) * 0.6);
       if (c.flash > 0) c.flash -= dt;
       if (c.lunge > 0) c.lunge -= dt;
@@ -2203,6 +2205,8 @@ export class BattleScene {
   // サーバーの「ウェイトモードで 止まっている」と おなじ かんがえかた
   choosingPause() {
     if (!this.waitMode) return false;
+    // 第118回 R4: 家族の 戦い（人が 動かす 家族の キャラが 2人 以上）は 止めない（shared/battle.js の familyFight）
+    if (familyFight(this.c.values())) return false;
     for (const c of this.c.values()) if (c.side === 'ally' && c.controller && !c.auto && c.alive && c.ready) return true;
     return false;
   }

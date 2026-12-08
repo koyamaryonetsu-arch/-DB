@@ -349,7 +349,7 @@ test('レベルを そろえる・オートの 2人（作戦の AI だけ）で�
   if (ea.outcome === 'win' && ea2.outcome === 'win') assert.doesNotMatch(ea2.lines.join(''), /小さなメダル/);
 });
 
-test('ウェイト: b が コマンドを 選んでいる 間も 止まる。b は 自分の 魔物の 作戦を かえられる（a の 魔物は だめ）', async () => {
+test('ウェイト: 第118回 R4 から その場の 対戦は 止めない（b が コマンドを 選んでいる 間も 進む）。b は 自分の 魔物の 作戦を かえられる（a の 魔物は だめ）', async () => {
   const { world } = await makeWorld(7);
   const A = await player(world, 'ソラ');
   const B = await player(world, 'ユイ', { manual: 1 });
@@ -357,13 +357,16 @@ test('ウェイト: b が コマンドを 選んでいる 間も 止まる。b �
   B.bot.manual = true;
   const { ctx } = await toBattle(world, A, B);
   const b = ctx.battle;
-  assert.equal(b.wait, true);
+  // 第118回 R4（家族の 答え「家族では 止めない」）: 2人で 戦う ので ウェイトの 設定に かかわらず 止めない
+  assert.equal(b.wait, false);
+  assert.equal(b.family(), true);
   const mineB = b.enemies[0];
   for (let i = 0; i < 4000 && !mineB.ready; i++) await step(world, [A.bot, B.bot], 1);
   assert.ok(mineB.ready, 'b の 魔物の 番');
   const t0 = b.time;
   await step(world, [A.bot, B.bot], 40);
-  assert.equal(b.time, t0, 'b が 選ぶ 間は 時間が 止まる');
+  assert.ok(b.time > t0, 'b が 選ぶ 間も 時間は 進む');
+  assert.ok(mineB.ready, 'b の 魔物は 選ぶのを 待って いる');
   // 作戦: 自分の 魔物は かえられる → めいれいさせろ を やめると AI が すぐ うごく
   B.bot.send({ t: 'battle', actor: mineB.id, tactics: 'aggressive' });
   assert.equal(mineB.controller, null);

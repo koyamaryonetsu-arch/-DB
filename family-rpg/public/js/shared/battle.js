@@ -196,6 +196,15 @@ export const DEFAULT_TEXT_SPEED = 0.8;
 //   設定で 自分で 切りかえた ことの ある 人（battleSettings.waitSet）だけ その 値。まだの 人・新しい キャラは ON
 //   （前の セーブの wait: false は「さわって いない」と 見分けが つかない ので ON に なる）。docs/plan-r118-trim.md
 export const waitOn = (bs) => (bs && bs.waitSet ? !!bs.wait : true);
+// 第118回 R4（家族の 答え「家族では 止めない」）: 人が 動かす 家族の キャラ（kind 'player'。酒場の 仲間・魔物の 仲間・ゲストは 数えない）が
+//   2人 以上 いる 戦いは「家族の 戦い」。ウェイトの 設定に かかわらず 選ぶ 間も ゲージが たまる（止めない）。
+//   1人の 時だけ ウェイトの 設定（waitOn）が きく。とちゅう参加・馬車への 入れかえで 人数が かわれば その 時から かわる。
+//   list … 戦いの 味方（サーバーの Battle の allies・画面の combatants の どちらでも。side・kind・controller・fled を 見る）
+export const familyFight = (list) => {
+  let n = 0;
+  for (const a of list || []) if (a.side === 'ally' && a.kind === 'player' && a.controller && !a.fled) n++;
+  return n >= 2;
+};
 // セーブの 設定を 今の 形に（前の 版の「ふつう」1 は 新しい ふつうに）
 export function normBattleSettings(bs = {}) {
   const near = (list, v, d) => (Number.isFinite(v) ? list.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a)) : d);
@@ -465,6 +474,11 @@ export class Battle {
   aliveEnemies() { return this.enemies.filter((c) => c.alive); }
   get(id) { return this.combatants.find((c) => c.id === id); }
   humans() { return this.allies.filter((c) => c.controller && !c.auto); }
+  // 第118回 R4: 家族の 戦い（人が 動かす 家族の キャラが 2人 以上）か。家族の 戦いは ウェイトで 止めない（familyFight）。
+  //   魔物の 闘技場の その場の 対戦（2人の 人が 戦う）は いつも 家族の 戦い（world/monarena-live.js の MonLiveBattle）
+  family() { return familyFight(this.allies); }
+  // 今 ウェイトが きいて いるか（設定が ON で、家族の 戦い で ない）
+  waitNow() { return this.wait && !this.family(); }
 
   // 第48回の 大技（shared/ax-time.js）: 男の子の 版・合体技・2回目を 見て ev.fx.ax と ev.extraLock
   axMark(c, ev) {
@@ -520,12 +534,16 @@ export class Battle {
       return this.flush();
     }
     // ウェイトモード: だれかが コマンドを えらんでいる あいだは とまる
-    const choosing = this.wait && this.humans().some((h) => h.alive && h.ready);
+    // 第118回 R4: 家族の 戦い（人が 動かす 家族の キャラが 2人 以上）は ウェイトの 設定に かかわらず 止めない（waitNow）
+    const fam = this.family();
+    const choosing = this.wait && !fam && this.humans().some((h) => h.alive && h.ready);
     // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（battle-tell.js）
-    // 第118回 R2（M5）: 前ぶれ待ちは ウェイトに まとめた。ウェイト ON なら 上の choosing で 止まる（べつの 待ちは ない）。
-    //   ウェイト OFF の 戦いでも、しくみの ある ボスの 前ぶれ（b.tell）の 間は ウェイトと 同じに 止まる（20びょうの かぎりは なくした）
-    const hold = tellHold(this, dtReal, choosing);
+    // 第118回 R2（M5）: 1人の 戦いは 前ぶれ待ちを ウェイトに まとめた。ウェイト ON なら 上の choosing で 止まる（べつの 待ちは ない）。
+    //   ウェイト OFF でも、しくみの ある ボスの 前ぶれ（b.tell）の 間は ウェイトと 同じに 止まる（かぎりは ない）
+    // 第118回 R4: 家族の 戦いは R2 より 前の 形（1つの まどに つき TELL_HOLD_MAX まで。tellAll の ボスは 味方も、ほかは 敵の ゲージだけ 止める）
+    const hold = tellHold(this, dtReal, choosing, fam);
     if (!choosing && !hold) this.advance(dt);
+    else if (hold && fam && !this.tellAll) this.advance(dt, true);
     this.gaugeTimer += dtReal;
     if (this.gaugeTimer >= 200) {
       this.gaugeTimer = 0;
@@ -2775,6 +2793,7 @@ export class Battle {
       enemyRate: this.enemyRate,
       speed: this.speed,
       textSpeed: this.textSpeed,
+      // ウェイトの 設定（今 きいて いるかは 画面が familyFight で 見る。client/battle.js の choosingPause）
       wait: this.wait,
       // 第105回: 会話で 読み終わりを 待つ 戦いか・今 待って いる 会話の 番号（とちゅうから 入った 画面は 読んだ ことに する）
       talkWait: this.talkWait,

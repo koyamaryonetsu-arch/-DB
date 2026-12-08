@@ -180,7 +180,8 @@ test('戦いの 中で しるしが 立って 消える（行動の あとに �
   const src = readFileSync(new URL('../tools/sim-ch9.mjs', import.meta.url), 'utf8');
   assert.ok(!/tellHold|holding/.test(src), '計算は battle.js の 待ち方を そのまま 使う');
   const bt = readFileSync(new URL('../public/js/shared/battle.js', import.meta.url), 'utf8');
-  assert.ok(bt.includes('tellHold(this, dtReal, choosing)'));
+  // 第118回 R4: 家族の 戦い（fam）は R2 より 前の 待ち方（20びょうまで）
+  assert.ok(bt.includes('tellHold(this, dtReal, choosing, fam)'));
 });
 
 // 第101回 R1班: 第1章の しくみの ある ボス 6つも、人が えらぶ 間 ずっと 待つ（b.tellAll。第2章・第3章と 同じ）

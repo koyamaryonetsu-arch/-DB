@@ -211,12 +211,14 @@ test('M5: ウェイトは はじめから ON（新しい キャラ・まだ 切�
   assert.ok(bot);
 });
 
-// 人が 動かす 味方 2人（家族で いっしょ）と 敵
+// 人が 動かす 味方 1人（パパ）と 自動の 仲間（ユイ）と 敵
+//   第118回 R4（家族の 答え「家族では 止めない」）: 家族 2人の 戦いは ウェイトで 止まらなく なった ので、
+//   ここは 1人で 遊ぶ 時（R2 の きまりが のこる 所）で ためす。家族の 時は test/trim-r118d.test.js
 function multiBattle({ wait, tell = null } = {}) {
   const ch = (name, id) => ({ id, name, job: 'warrior', level: 20, jobs: { warrior: { lv: 1, b: 0 } }, equip: {}, hp: 200 });
   const b = new Battle({
     rng: makeRng(7), wait, canFlee: false,
-    allies: [{ char: ch('パパ', 'p'), kind: 'player', controller: 's1', auto: false }, { char: ch('ユイ', 'y'), kind: 'player', controller: 's2', auto: false }],
+    allies: [{ char: ch('パパ', 'p'), kind: 'player', controller: 's1', auto: false }, { char: ch('ユイ', 'y'), kind: 'support', controller: null, auto: true }],
     enemies: ['golem'],
   });
   b.flush();
@@ -235,14 +237,14 @@ function run(b, ms, step = 100) {
   return evs;
 }
 
-test('M5: 家族で いっしょ（マルチ）: だれか 1人が 選んで いる 間は みんな 止まる（リーダーの ウェイト）', () => {
+test('M5: 1人で 遊ぶ 時（R4 から）: 自分が 選んで いる 間は みんな 止まる（仲間・敵も）', () => {
   const b = multiBattle({ wait: true });
   const [papa, yui] = b.allies;
   papa.atb = 100;
   papa.ready = true; // パパが 選んで いる
   yui.atb = 10;
   run(b, 3000);
-  assert.equal(yui.atb, 10, 'ユイの ゲージも 止まる');
+  assert.equal(yui.atb, 10, '仲間の ゲージも 止まる');
   assert.ok(b.enemies.every((e) => e.atb === 0), '敵も 止まる');
   papa.ready = false;
   run(b, 500);
@@ -257,7 +259,7 @@ test('M5: 家族で いっしょ（マルチ）: だれか 1人が 選んで い
   assert.ok(!evs.some((e) => e.t === 'hold'));
 });
 
-test('M5: 前ぶれ待ちは ウェイトに まとめた（ウェイト ON は ウェイトで 止まる・OFF でも 前ぶれの 間は 同じに 止まる・20びょうで 流れない）', () => {
+test('M5: 1人で 遊ぶ 時の 前ぶれ待ちは ウェイトに まとめた（ウェイト ON は ウェイトで 止まる・OFF でも 前ぶれの 間は 同じに 止まる・20びょうで 流れない）', () => {
   // ウェイト ON: 待つ しるし（hold）は 出さない（ウェイトで 止まって いる）
   const w = multiBattle({ wait: true, tell: 'suck' });
   w.allies[0].atb = 100;
@@ -288,10 +290,11 @@ test('M5: 前ぶれ待ちは ウェイトに まとめた（ウェイト ON は 
   // 設定の 説明
   const m = src('js/client/ui/menu.js');
   assert.match(m, /ウェイトがONの時は、コマンドを選ぶ間は戦いの時間が止まる（初めはON）/);
-  assert.doesNotMatch(src('js/shared/battle-tell.js'), /TELL_HOLD_MAX|20000/);
+  // 第118回 R4: 20びょうの かぎりは 家族の 戦い（fam）だけに もどした。1人の 時は かぎりなし
+  assert.match(src('js/shared/battle-tell.js'), /if \(fam\) \{[\s\S]*TELL_HOLD_MAX[\s\S]*\} else \{[\s\S]*!b\.wait\) on = b\.humans\(\)/);
 });
 
-test('M5: 家族で いっしょ（サーバー）: リーダーの 設定で ウェイト・ユイが 選んで いる 間は パパの ゲージも 止まる', { timeout: 60000 }, async () => {
+test('M5: 家族で いっしょ（サーバー）: リーダーの 設定は ウェイト ON でも、第118回 R4 から 家族の 時は 止めない（ユイが 選んで いる 間も パパは 進む）', { timeout: 60000 }, async () => {
   const t0 = Date.now();
   const world = new GameWorld({ offline: false, rng: makeRng(1184), checkPassword: () => true, rateLimit: false, now: () => 0.3 * DAY_MS + (Date.now() - t0) });
   const papa = new Bot(world, 'パパ');
@@ -318,13 +321,9 @@ test('M5: 家族で いっしょ（サーバー）: リーダーの 設定で �
   pa.atb = 5;
   pa.ready = false;
   for (const e of b.enemies) e.atb = 0;
-  await tickN(world, 40);
-  assert.equal(pa.atb, 5, 'ユイが 選んで いる 間は パパも 止まる');
-  assert.ok(b.enemies.every((e) => e.atb === 0));
-  ka.ready = false;
-  ka.atb = 0;
   await tickN(world, 10);
-  assert.ok(pa.atb > 5, '選び終わると 進む');
+  assert.ok(pa.atb > 5, 'ユイが 選んで いる 間も パパは 進む（家族では 止めない）');
+  assert.ok(b.enemies.some((e) => e.atb > 0), '敵も 進む');
 });
 
 // ───────────── M6 合体技 ─────────────
