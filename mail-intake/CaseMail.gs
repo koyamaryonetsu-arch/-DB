@@ -570,14 +570,17 @@ function sendInitialReport_(ev, settings) {
   if (isTrial) body = '【テスト】これは初動報告のテストの送信です（客先には送っていません）。\n本番なら、次の宛先に届きます: ' +
     (realTo.length ? realTo.map(function (x) { return x.email + '（' + x.why + '）'; }).join('、') : '（まだ登録されていません）') + '\n────────────────\n\n' + body;
   var addrs = to.map(function (x) { return x.email; }).join(',');
+  var snd = cmSender_(settings, '');   // 送ったあとの記録で使う（2026-12-09 これが無くて、送ったあとにエラー→印が付かず5分ごとに送り直していた）
   var opt = cmSendOpt_(c, settings, null);
   var sent = cmSend_(addrs, subject, body, opt, settings);
+  cmMarkEvents_([ev], '初動報告を送った: ' + addrs);   // 送ったら、まず印（2026-12-09）
+  try {
   var mine = sent.via === 'smtp' ? '' : (sent.from || cmMyAddressFromSent_());
-  cmMarkEvents_([ev], '初動報告を送った: ' + addrs);
   cmSaveStatus_({ sender_used: sent.via === 'smtp' ? sent.from : (snd.from || mine || CASE_MAIL_MINE_UNKNOWN), sender_want: snd.want, alias_ok: snd.aliasOk, mode: settings.mode, my_address: mine || undefined,
     last_sent_at: new Date().toISOString(), last_to: addrs, last_subject: subject });
   cmLogOut_({ case_id: String(c.id), direction: 'out', to_addrs: addrs, from_addr: CASE_MAIL_SENDER_NAME + ' <' + (sent.via === 'smtp' ? sent.from : (snd.from || mine || '')) + '>',
     subject: subject, body: body, attachments: '', test: isTrial, message_id: sent.messageId || null, thread_id: sent.threadId || null });
+  } catch (e) { Logger.log('初動報告を送ったあとの記録でエラー（送り直しはしない）: ' + e); }
   return 'sent';
 }
 
@@ -642,18 +645,22 @@ function sendOneCaseMail_(caseId, evs, settings) {
       '\n────────────────\n\n' + body;
   }
   var addrs = to.map(function (x) { return x.email; }).join(',');
+  var snd = cmSender_(settings, '');   // 送ったあとの記録で使う（2026-12-09 同上）
   var opt = cmSendOpt_(c, settings, blobs);
   var sent = cmSend_(addrs, subject, body, opt, settings);
+  // 送ったら、まず「送った」の印（このあとの記録でエラーが出ても、送り直さない。2026-12-09）
+  cmMarkEvents_(evs, '送った: ' + to.map(function (x) { return x.email + '（' + x.why + '）'; }).join(' / '));
+  try {
   var mine = sent.via === 'smtp' ? '' : (sent.from || cmMyAddressFromSent_());   // 送ったばかりの通知メールから、この Gmail のアドレスを読む
   snd.used = sent.via === 'smtp' ? sent.from : (snd.from || mine || CASE_MAIL_MINE_UNKNOWN);
   cmSaveStatus_({ sender_used: snd.used, sender_want: snd.want, alias_ok: snd.aliasOk, mode: settings.mode, my_address: mine || undefined,
     last_sent_at: new Date().toISOString(), last_to: addrs, last_subject: subject });
-  cmMarkEvents_(evs, '送った: ' + to.map(function (x) { return x.email + '（' + x.why + '）'; }).join(' / '));
   cmLogOut_({
     case_id: String(c.id), direction: 'out', to_addrs: addrs, from_addr: CASE_MAIL_SENDER_NAME + ' <' + (sent.via === 'smtp' ? sent.from : (snd.from || mine || '')) + '>',
     subject: subject, body: body, attachments: files.filter(function (f) { return f.attached; }).map(function (f) { return f.name; }).join(' / '),
     test: settings.mode !== 'live', message_id: sent.messageId || null, thread_id: sent.threadId || null
   });
+  } catch (e) { Logger.log('送ったあとの記録でエラー（送り直しはしない）: ' + e); }
   return 'sent';
 }
 
