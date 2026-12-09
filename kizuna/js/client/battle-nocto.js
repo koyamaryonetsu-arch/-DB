@@ -3,11 +3,11 @@
 //   まねられて いる 人の まどに「まねられている」の しるし（noctoMarks）。まねた ときは 短い バナー
 // ・きずなくだき: 前ぶれの 間は 影の まわりに むらさきの わ（noctoDraw）と バナー。よやくを くだかれた・守りぬいた ときも バナー
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音
-import { heroCanvas } from './render/hero.js?v=6d15d4f21285';
-import { monsterCanvas } from './render/monsters.js?v=6d15d4f21285';
-import { equipKey } from './render/chars.js?v=6d15d4f21285';
-import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=6d15d4f21285';
-import { el } from './ui/dom.js?v=6d15d4f21285';
+import { heroCanvas } from './render/hero.js?v=b5f13ce0e4e4';
+import { monsterCanvas } from './render/monsters.js?v=b5f13ce0e4e4';
+import { equipKey } from './render/chars.js?v=b5f13ce0e4e4';
+import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=b5f13ce0e4e4';
+import { el } from './ui/dom.js?v=b5f13ce0e4e4';
 
 const NOCTO = 'nocto_shadow';
 export const NOCTO_SCREEN_ANIMS = ['ns_dark', 'ns_bond_break', 'soul_chill', 'soul_joy', 'homun_blades', 'stardust_shine', 'owl_wind', 'agent_smoke', 'ghost_song'];

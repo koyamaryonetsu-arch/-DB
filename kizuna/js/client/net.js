@@ -28,7 +28,7 @@ export class Net {
       addEventListener('pageshow', () => net.onVisible());
     } else {
       net.mode = 'offline';
-      const { startOffline } = await import('./offline.js?v=6d15d4f21285');
+      const { startOffline } = await import('./offline.js?v=b5f13ce0e4e4');
       net.local = startOffline((msg) => net.deliver(msg));
       net.setStatus('ok');
     }

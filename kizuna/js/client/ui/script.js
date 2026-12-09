@@ -1,23 +1,23 @@
 // だいほんの さいせい（メッセージ・えらぶ・えんしゅつ）
-import { el } from './dom.js?v=6d15d4f21285';
-import { paintRare } from './rarity.js?v=6d15d4f21285';
-import { ListMenu } from './dom.js?v=6d15d4f21285';
-import { openServiceUI } from './services.js?v=6d15d4f21285';
-import { monsterCanvas } from '../render/monsters.js?v=6d15d4f21285';
-import { npcSprite } from '../field.js?v=6d15d4f21285';
-import { reportError } from '../errlog.js?v=6d15d4f21285';
+import { el } from './dom.js?v=b5f13ce0e4e4';
+import { paintRare } from './rarity.js?v=b5f13ce0e4e4';
+import { ListMenu, askText } from './dom.js?v=b5f13ce0e4e4';
+import { openServiceUI } from './services.js?v=b5f13ce0e4e4';
+import { monsterCanvas } from '../render/monsters.js?v=b5f13ce0e4e4';
+import { npcSprite } from '../field.js?v=b5f13ce0e4e4';
+import { reportError } from '../errlog.js?v=b5f13ce0e4e4';
 // 第76回: お仕事いらい板の 大きな はり紙
-import { paperPop } from './paper-pop.js?v=6d15d4f21285';
+import { paperPop } from './paper-pop.js?v=b5f13ce0e4e4';
 // 第88回 G3班: まぼろしの回廊の とびらの まど（rivals-r88.js）
-import { rivalPop } from './rivals-r88.js?v=6d15d4f21285';
+import { rivalPop } from './rivals-r88.js?v=b5f13ce0e4e4';
 // 第6章: 時の砂時計の 砂の うず
-import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=6d15d4f21285';
+import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=b5f13ce0e4e4';
 // 第117回 T班: 魔物の 卵の 絵（卵を もらう・かえる 所。ui/eggs.js）
-import { eggCanvas } from './eggs.js?v=6d15d4f21285';
+import { eggCanvas } from './eggs.js?v=b5f13ce0e4e4';
 // 色ちがいの 魔物の 絵（卵から 色ちがいが かえった 時）
-import { ensureVariantId } from '../../shared/data/variants.js?v=6d15d4f21285';
+import { ensureVariantId } from '../../shared/data/variants.js?v=b5f13ce0e4e4';
 // 第94回 A班: 見はらし台で 画面を 広く 引く（client/c10a-view.js）
-import { setWide10a } from '../c10a-view.js?v=6d15d4f21285';
+import { setWide10a } from '../c10a-view.js?v=b5f13ce0e4e4';
 
 const TYPE_MS = 28;
 
@@ -52,7 +52,8 @@ export class ScriptPlayer {
             this.closeDialog();
           }
           if (gen !== this.gen) return; // とちゅうで リセットされた
-          if (step[0] === 'choice') choice = r;
+          // 第120回 A班: 文字を 入れる（askText）の 答えも 同じ 形で かえす
+          if (step[0] === 'choice' || step[0] === 'askText') choice = r;
         }
         if (!msg.spectator) this.game.net.send({ t: 'ack', runId: msg.runId, choice });
       }
@@ -93,6 +94,11 @@ export class ScriptPlayer {
         if (a[3]?.kind === 'rival') return rivalPop(this, a[3], a[1], msg.spectator, msg.who);
         if (a[3] && typeof a[3] === 'object') return paperPop(this, a[3], a[1], msg.spectator, msg.who);
         return this.choice(this.fill(a[0], msg), a[1], msg.spectator, msg.who, a[2]);
+      // 第120回 A班: 文字を 入れる まど（第4部の 船の 名前）。見て いる なかまは 待つだけ
+      case 'askText':
+        if (msg.spectator) return null;
+        this.closeDialog();
+        return askText(g.input, { title: a[0], max: a[1]?.max || 8, placeholder: a[1]?.placeholder || '' }).then((v) => v ?? '');
       case 'fade': return g.fade(a[0] === 'out');
       case 'flash': return g.flash();
       case 'shake':

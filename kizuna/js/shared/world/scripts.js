@@ -1,25 +1,25 @@
 // だいほん（イベント）を すすめる しくみ
-import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=6d15d4f21285';
-import { ITEMS } from '../data/items.js?v=6d15d4f21285';
-import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=6d15d4f21285';
-import { startFixedBattle } from './battles.js?v=6d15d4f21285';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=6d15d4f21285';
-import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=6d15d4f21285';
-import { sayFarewell } from './farewell.js?v=6d15d4f21285';
+import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=b5f13ce0e4e4';
+import { ITEMS } from '../data/items.js?v=b5f13ce0e4e4';
+import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=b5f13ce0e4e4';
+import { startFixedBattle } from './battles.js?v=b5f13ce0e4e4';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=b5f13ce0e4e4';
+import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=b5f13ce0e4e4';
+import { sayFarewell } from './farewell.js?v=b5f13ce0e4e4';
 // 第43回 C: 仲間が いっぱいの 時の えらぶ文・配合して あける・あずかり所へ 送る（world/farewell.js・world/storage.js）
-import { befriendFullSteps, rosterIsFull } from './farewell.js?v=6d15d4f21285';
-import { depositMonster, storeText } from './storage.js?v=6d15d4f21285';
-import { tavernInfo, ensureStorage } from './party.js?v=6d15d4f21285';
-import { MONSTERS } from '../data/monsters.js?v=6d15d4f21285';
-import { shareBefriend } from './recruit-share.js?v=6d15d4f21285';
-import { openService } from './services.js?v=6d15d4f21285';
-import { isNightFor, advanceClock, fracFor } from './clock.js?v=6d15d4f21285';
-import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=6d15d4f21285';
-import { GUESTS } from '../data/shops.js?v=6d15d4f21285';
-import { unstickAll } from './hazards.js?v=6d15d4f21285';
-import { MAPS, isBlocked } from '../maps/index.js?v=6d15d4f21285';
+import { befriendFullSteps, rosterIsFull } from './farewell.js?v=b5f13ce0e4e4';
+import { depositMonster, storeText } from './storage.js?v=b5f13ce0e4e4';
+import { tavernInfo, ensureStorage } from './party.js?v=b5f13ce0e4e4';
+import { MONSTERS } from '../data/monsters.js?v=b5f13ce0e4e4';
+import { shareBefriend } from './recruit-share.js?v=b5f13ce0e4e4';
+import { openService } from './services.js?v=b5f13ce0e4e4';
+import { isNightFor, advanceClock, fracFor } from './clock.js?v=b5f13ce0e4e4';
+import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=b5f13ce0e4e4';
+import { GUESTS } from '../data/shops.js?v=b5f13ce0e4e4';
+import { unstickAll } from './hazards.js?v=b5f13ce0e4e4';
+import { MAPS, isBlocked } from '../maps/index.js?v=b5f13ce0e4e4';
 // 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
-import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=6d15d4f21285';
+import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=b5f13ce0e4e4';
 
 let runSeq = 1;
 
@@ -218,6 +218,15 @@ export class ScriptRun {
           if (r.aborted) return this.abort();
           const idx = Math.max(0, Math.min(a[1].length - 1, Number(r.choice) || 0));
           await this.runSteps(a[2][idx] || []);
+          break;
+        }
+        case 'askText': {
+          // 第120回 A班: 文字を 入れて もらう（第4部 第1章 第1幕の 船の 名前）。a[0] … 見出し・a[1] … { max, placeholder }。
+          //   答えは this.lastText（文字で ない 答え・やめた 時は ''。中みの きまりは 使う 台本の 方で 見る）
+          this.batch.push(['askText', String(a[0] || ''), { max: Math.max(1, Math.min(20, Number(a[1]?.max) || 8)), placeholder: String(a[1]?.placeholder || '') }]);
+          const r = await this.flush();
+          if (r.aborted) return this.abort();
+          this.lastText = typeof r.choice === 'string' ? r.choice.slice(0, 64) : '';
           break;
         }
         case 'flag':
@@ -541,12 +550,16 @@ export function runScript(world, s, scriptId, opts = {}) {
   const p = story ? partyOf(world, s) : null;
   // パーティーでは、リーダー（さそった 人）の ストーリーを みんなで すすめる
   let init = s;
+  let splitOwner = null;
   if (p && p.leader !== s.id) {
     const leader = world.sessions.get(p.leader);
     if (leader?.inWorld) {
       // fn.sameMap … 同じ マップなら 遠くても（第4章の 砂の古城の 2つの 石の 板。家族が はなれた 板を べつべつに ふむ）
       const near = leader.map === s.map && !leader.busy && !leader.away && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR);
-      if (!near) {
+      // 第120回 A班: fn.split … 家族が 分かれて 同時に 進めて よい 場面（第4部 第1章 第1幕の 材料 集め）。
+      //   リーダーが そばに いなくても、その 場に いる 人で 見て 戦う。物語の フラグは リーダーの もの（owner）
+      if (!near && fn.split) splitOwner = leader;
+      else if (!near) {
         const now = world.now();
         if (!(s.storyHintAt > now - 8000)) {
           s.storyHintAt = now;
@@ -555,12 +568,11 @@ export function runScript(world, s, scriptId, opts = {}) {
           world.send(s, { t: 'toast', text: fighting ? `${leader.char.name}が戦っている！そばへ行くと、戦いに入れるよ` : `ストーリーは、リーダーの${leader.char.name}と一緒に進めよう` });
         }
         return false;
-      }
-      init = leader;
+      } else init = leader;
     }
   }
   // さそわれて 手伝っている 人が 町の 人に 話しかけた ときも、リーダーの 世界（ものがたり）で
-  const owner = story ? init : (world.hostOf?.(init) || init);
+  const owner = story ? (splitOwner || init) : (world.hostOf?.(init) || init);
   const steps = fn(scriptCtx(init, owner, world));
   if (!steps || !steps.length) return false;
   const participants = [init];
