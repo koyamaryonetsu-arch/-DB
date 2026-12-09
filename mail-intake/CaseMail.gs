@@ -345,7 +345,8 @@ function cmSmtpCall_(payload, check) {
     payload: JSON.stringify(payload || {}), muteHttpExceptions: true
   });
   var j = null; try { j = JSON.parse(res.getContentText()); } catch (e) { j = null; }
-  if (res.getResponseCode() >= 300 || !j) return { ok: false, error: '送る API の返事がおかしい (' + res.getResponseCode() + ')' };
+  // 返事がおかしい（時間切れ など）時は、送れたかどうか分からない（uncertain）。Gmail で送り直さない（2026-12-09 同じメールが何度も届いた）
+  if (res.getResponseCode() >= 300 || !j) return { ok: false, uncertain: !check, error: '送る API の返事がおかしい (' + res.getResponseCode() + ')' };
   return j;
 }
 function cmSendSmtp_(addrs, subject, body, opt, from) {
@@ -400,10 +401,16 @@ function cmSend_(addrs, subject, body, opt, settings) {
   var companyFrom = opt && opt.companyFrom; if (opt) delete opt.companyFrom;   // Gmail に知らない項目を渡さない
   if (settings && settings.transport === 'smtp') {
     var r1 = null;
-    try { r1 = cmSendSmtp_(addrs, subject, body, opt, companyFrom); } catch (e) { r1 = { ok: false, error: String(e) }; }
+    try { r1 = cmSendSmtp_(addrs, subject, body, opt, companyFrom); } catch (e) { r1 = { ok: false, uncertain: true, error: String(e) }; }   // 時間切れなど＝送れたか分からない
     if (r1 && r1.ok) {
       cmSaveStatus_({ transport: 'smtp', smtp_ok: true, smtp_from: r1.from || '', smtp_error: '' });
       return { messageId: r1.messageId || '', threadId: '', from: r1.from || '', via: 'smtp' };
+    }
+    if (r1 && r1.uncertain) {
+      // 会社のメールサーバーで送れた後に返事が来なかったかもしれない。Gmail で送り直すと2通になる・エラーで印が付かないと5分ごとにくり返すので、「送った（たぶん）」にする
+      Logger.log('会社のメールサーバーの返事がない（送れたか分からないので、送り直さない）: ' + r1.error);
+      cmSaveStatus_({ transport: 'smtp', smtp_ok: false, smtp_error: '返事がない（送れたか分からない）: ' + r1.error, smtp_fallback_at: new Date().toISOString() });
+      return { messageId: '', threadId: '', from: companyFrom || '', via: 'smtp', uncertain: true };
     }
     var why = (r1 && (r1.error || (r1.notConfigured && '会社のメールサーバーの設定が Vercel にありません'))) || '不明';
     Logger.log('会社のメールサーバーで送れなかったので Gmail で送る: ' + why);
@@ -487,13 +494,13 @@ function sendCaseMails() {
     cmCleanupDrafts_();
     try { sendAccountGuides_(settings); } catch (eg) { Logger.log('ログインの案内メールでエラー: ' + eg); }
     var open;
-    try { open = cmGet_('case_mail_events?sent_at=is.null&select=id,case_id,kind,detail,old_content,created_at&order=created_at.asc&limit=500'); }
-    catch (e) { open = cmGet_('case_mail_events?sent_at=is.null&select=id,case_id,kind,detail,created_at&order=created_at.asc&limit=500'); }   // SETUP_CASE_MAIL_DIFF.sql の前
+    try { open = cmGet_('case_mail_events?sent_at=is.null&select=id,case_id,kind,detail,old_content,note,created_at&order=created_at.asc&limit=500'); }
+    catch (e) { open = cmGet_('case_mail_events?sent_at=is.null&select=id,case_id,kind,detail,note,created_at&order=created_at.asc&limit=500'); }   // SETUP_CASE_MAIL_DIFF.sql の前
     if (!open.length) return;
     // 初動報告（アプリの「📣 初動報告」で書いた文）は、まとめずにすぐ送る
     var reports = open.filter(function (e) { return e.kind === 'initial_report'; });
     reports.forEach(function (e) {
-      try { sendInitialReport_(e, settings); } catch (err) { Logger.log('初動報告メール（案件 ' + e.case_id + '）でエラー: ' + err); }
+      try { sendInitialReport_(e, settings); } catch (err) { Logger.log('初動報告メール（案件 ' + e.case_id + '）でエラー: ' + err); cmFailEvents_([e], err); }
     });
     open = open.filter(function (e) { return e.kind !== 'initial_report'; });
     var byCase = {};
@@ -507,7 +514,8 @@ function sendCaseMails() {
         var r = sendOneCaseMail_(caseId, evs, settings);
         if (r === 'sent') nSent++; else nSkip++;
       } catch (e) {
-        Logger.log('通知メール（案件 ' + caseId + '）でエラー: ' + e);   // 印を付けない＝次の回にもう一度
+        Logger.log('通知メール（案件 ' + caseId + '）でエラー: ' + e);   // 印を付けない＝次の回にもう一度（3回まで）
+        cmFailEvents_(evs, e);
       }
     });
     if (nSent || nSkip) Logger.log('通知メール: 送った ' + nSent + ' 件 / 送らなかった ' + nSkip + ' 件（モード: ' + settings.mode + '）');
@@ -588,6 +596,19 @@ function sendInitialReport_(ev, settings) {
   return 'sent';
 }
 
+// 送れなかった回数を予定のメモに数える。3回送れなかったら、もう送らない（同じメールが何度も届くのを止める。2026-12-09）
+var CM_MAX_TRIES_ = 3;
+function cmFailEvents_(evs, err) {
+  try {
+    var n = 0;
+    evs.forEach(function (e) { var m = String(e.note || '').match(/送れなかった (\d+) 回/); n = Math.max(n, m ? Number(m[1]) : 0); });
+    n++;
+    var msg = '送れなかった ' + n + ' 回: ' + String(err && err.message || err).slice(0, 200);
+    var ids = evs.map(function (e) { return e.id; }).join(',');
+    if (n >= CM_MAX_TRIES_) cmReq_('patch', 'case_mail_events?id=in.(' + ids + ')', { sent_at: new Date().toISOString(), note: msg + '（もう送らない）' }, 'return=minimal');
+    else cmReq_('patch', 'case_mail_events?id=in.(' + ids + ')', { note: msg }, 'return=minimal');
+  } catch (e2) { Logger.log('送れなかった回数を残せない: ' + e2); }
+}
 function cmMarkEvents_(evs, note) {
   var ids = evs.map(function (e) { return e.id; }).join(',');
   cmReq_('patch', 'case_mail_events?id=in.(' + ids + ')', { sent_at: new Date().toISOString(), note: note || '' }, 'return=minimal');
@@ -655,7 +676,7 @@ function sendOneCaseMail_(caseId, evs, settings) {
   var opt = cmSendOpt_(c, settings, blobs);
   var sent = cmSend_(addrs, subject, body, opt, settings);
   // 送ったら、まず「送った」の印（このあとの記録でエラーが出ても、送り直さない。2026-12-09）
-  cmMarkEvents_(evs, '送った: ' + to.map(function (x) { return x.email + '（' + x.why + '）'; }).join(' / '));
+  cmMarkEvents_(evs, (sent.uncertain ? '送った（たぶん・会社のメールサーバーの返事なし）: ' : '送った: ') + to.map(function (x) { return x.email + '（' + x.why + '）'; }).join(' / '));
   try {
   var mine = sent.via === 'smtp' ? '' : (sent.from || cmMyAddressFromSent_());   // 送ったばかりの通知メールから、この Gmail のアドレスを読む
   snd.used = sent.via === 'smtp' ? sent.from : (snd.from || mine || CASE_MAIL_MINE_UNKNOWN);
