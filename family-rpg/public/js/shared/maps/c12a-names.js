@@ -12,10 +12,10 @@
 export const C12A_MAP = {
   house: 'c12a_house', // オルカじいさんの 工房（中。おくに 古い ポンプ）
   forest: 'c12a_forest', // ミドリナの 森の おく（3a 竜骨の 大木）
-  wreck1: 'c12a_wreck1', // 砂に うもれた 大昔の 船 1階（上の 甲板。3b）
-  wreck2: 'c12a_wreck2', // 2階（船室）
-  wreck3: 'c12a_wreck3', // 3階（荷物の 部屋）
-  wreck4: 'c12a_wreck4', // 4階（いちばん 下の 船倉。中ボス）
+  wreck1: 'c12a_ship_b1', // 砂に うもれた 大昔の 船 1階（上の 甲板。3b。名前の さいごの 数で 曲の 深さ … F班）
+  wreck2: 'c12a_ship_b2', // 2階（船室）
+  wreck3: 'c12a_ship_b3', // 3階（荷物の 部屋）
+  wreck4: 'c12a_ship_b4', // 4階（いちばん 下の 船倉。中ボス）
   isle: 'c12a_isle', // 月の わたの 島（月の都の 外。3c）
 };
 export const C12A_MAP_IDS = Object.values(C12A_MAP);

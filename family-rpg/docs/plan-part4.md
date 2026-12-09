@@ -166,7 +166,7 @@
 **ファイル**
 | ファイル | 中み |
 |---|---|
-| `shared/maps/c12a-names.js` | A班の 名前（Z班の `c12a-flags.js` に ない 物）: マップ 7まい・前の マップ・小さな しるし `C12A_MARK`（帆を たのんだ `c12a_weave`・月の わた `c12a_w1`〜`w3`〈帆が できたら 消す〉・たる `c12a_bar1`・`bar2`）・決まった 戦い `C12A_BATTLE`（`c12a_elder`・`c12a_pocket`・`c12a_octo`）・名前（ポケット団 ムーサ・コージ・ニャンジ／大ダコ／オルカじいさん）・魔物の 表 `t12a_forest`・`t12a_wreck`・`t12a_isle`・宝箱 11こ・船の 名前（`shipName`・8文字・「きずな号」） |
+| `shared/maps/c12a-names.js` | A班の 名前（Z班の `c12a-flags.js` に ない 物）: マップ 7まい（うもれた 船は `c12a_ship_b1`〜`b4` … F班の 深さの しくみ）・前の マップ・小さな しるし `C12A_MARK`（帆を たのんだ `c12a_weave`・月の わた `c12a_w1`〜`w3`〈帆が できたら 消す〉・たる `c12a_bar1`・`bar2`）・決まった 戦い `C12A_BATTLE`（`c12a_elder`・`c12a_pocket`・`c12a_octo`）・名前（ポケット団 ムーサ・コージ・ニャンジ／大ダコ／オルカじいさん）・魔物の 表 `t12a_forest`・`t12a_wreck`・`t12a_isle`・宝箱 11こ・船の 名前（`shipName`・8文字・「きずな号」） |
 | `shared/maps/c12a-rows.js`・`c12a.js` | 工房（16×10）・ミドリナの森の奥（28×24）・砂にうもれた船 1〜4階（30×12）・月のわたの島（30×17）。今の マップに フラグで 足す 物（下）。宝箱の 中み `C12A_CHESTS`（お金・素材・たね・メダル 1つ） |
 | `shared/data/story-c12a.js` | 台本（場面 0〜5）・目標 `objective12a`（材料は のこりの 組 7とおりの 文）・行き先・ひとこと・すすみぐあい・やり直し（ノクト）・船の 名前の きまり `cleanShipName` |
 | `shared/maps/work-quests11.js`・`data/sidequests-work11.js` | お仕事いらい 44〜46（下） |
@@ -202,7 +202,7 @@
 - 魔物の 表 `t12a_forest`・`t12a_wreck`（1〜3階）・`t12a_isle`（ない 間は `safe:wait`）
 - ヒントの 文は `mergeBossHints`（retry と ノクトは A が 入れた）
 
-**F班へ**: マップの 曲 `C12A_TRACKS.letter`（工房）・`forest`・`wreck`・`cotton`。場面 `open`（場面 0）・`letter`（1・2）・`pocket`（ポケット団の 名のり）・`octo`（大ダコ）・`launch`（進水式・5）
+**曲**（F班が メインに 入った ので そろえた）: `C12A_TRACKS` を F班の id に（open `c12_title`・letter `c12_port`・wreck `c12_ship_dungeon`・pocket `c12_pocket`・octo `c12_boss`・launch `c12_launch`・forest は 今 ある `forest`・cotton は `c11b_back`）。カモメ港は 第4部の 間（`c12a_start`〜`c12_act1` の 前）だけ 港の 中と さん橋が `c12_port`（`sea` の `bgmAt` を つつむ）。工房も `c12_port`。名前を つけた あとの 進水式は `c12_port` → ポケット団が 来たら `c12_pocket` → 船出の あと `c12_launch`
 
 ### 実装メモ（第1幕 F班 … 曲。2026-12-09）
 データ: `public/js/client/audio-c12a.js`（`C12A_TRACKS`）。テスト: `test/audio-c12a.test.js`（11こ）。曲は すべて この ゲームの オリジナル（ほかの 作品の 曲を まねて いない。2人組の 曲も もとの 作品の 曲を 借りて いない）。書き方の 小さな 道具は `C9A_TOOLS`。

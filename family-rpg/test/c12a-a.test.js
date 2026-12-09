@@ -276,7 +276,15 @@ test('どの 階も とける（おもい たるを おすと 先へ）・1マ�
   assert.ok(canStand(MAPS.south, DESERT_POS12A.back.x + 0.5, DESERT_POS12A.back.y + 0.5, has));
   assert.ok(canStand(MAPS.c11b_front, CITY_POS12A.back.x + 0.5, CITY_POS12A.back.y + 0.5, has));
   assert.ok(!isBlocked(MAPS.c11b_front, CITY_POS12A.dock.x, CITY_POS12A.dock.y, has));
-  // 船台の 船は 材料の 数で かわる（どれか 1つだけ 出る）
+  // 曲: カモメ港は 第4部の 間だけ F班の 港の 曲（ほかは 今の まま）・うもれた 船は 深さの しくみ（ダンジョン・名前の さいごが 階の 数）
+  const B = (fl, x = 24, y = 37) => sea.bgmAt(x, y, false, hasOf(fl));
+  assert.equal(B(UPTO(C12A_ACT0)), 'town', '第3部 クリアの 間は 今の まま');
+  assert.equal(B(UPTO(C12A.start)), 'c12_port');
+  assert.equal(B(UPTO(C12A.act1)), 'town', '第1幕 クリアの あとは 今の まま');
+  assert.equal(B(UPTO(C12A.start), 70, 30), 'sea', '港の 外の 海は 今の まま');
+  assert.equal(B(UPTO(C12A.start), 45, 36), 'c12_port', '工房の さん橋');
+  for (const [i, id] of C12A_WRECK_MAPS.entries()) assert.ok(MAPS[id].kind === 'dungeon' && MAPS[id].bgm === 'c12_ship_dungeon' && id.endsWith(`b${i + 1}`), id);
+    // 船台の 船は 材料の 数で かわる（どれか 1つだけ 出る）
   const stage = (fl) => sea.npcs.filter((n) => C12A_SHIP_STAGE_IDS.includes(n.id) && condOk(n.show, hasOf([...UPTO(C12A.orca), ...fl]))).map((n) => n.sprite);
   assert.deepEqual(stage([]), ['c12a_slip']);
   for (const p of PARTS) assert.deepEqual(stage([p]), ['c12a_ship1'], `1つ: ${p}`);

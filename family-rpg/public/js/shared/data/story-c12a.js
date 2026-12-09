@@ -411,7 +411,7 @@ function launchScene(first) {
       ...S(OR, 'ただし、一度つけたら、\nもう、変えられねえぞ。'),
       nameStep(),
       withShip((nm) => S(OR, `「${nm}」か。\n…いい名だ。`)),
-      ['bgm', C12A_TRACKS.launch],
+      ['bgm', C12A_TRACKS.letter],
       ['actor', 'gamon_l', { sprite: 'harbor_master', x: P.stand.x - 2 + 0.5, y: P.stand.y + 0.5, dir: 'down' }],
       ...N('港の人たちが、集まってきた。\n進水式の、始まりだ！'),
       ...S(GA, 'いよいよじゃな！'),
