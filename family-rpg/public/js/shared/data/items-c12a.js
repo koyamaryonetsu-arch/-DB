@@ -2,8 +2,8 @@
 // docs/plan-part4.md の 6-0（店の ランク 17）・第117回の きまり（物語の 宝箱には 装備を 入れない・店の 品は ★1）
 //
 // ・店の ランク 17（新しい 1だん）: カモメ港と ながれ星のくぼ地の 武具屋に、第4部の 始まり（c11_act4 の あと）から 足す
-//   C12A_SHOP_WEAPONS … 武器 6つ（ランク10・★1。k 2.16〜2.20）
-//     前の 店の 武器は くぼ地の 星くずの 品（k 2.06〜2.08）。★5 の 武器（職業の ★5 は k 2.14〜2.28・ボスの 品 2.28）より 上に しない
+//   C12A_SHOP_WEAPONS … 武器 6つ（ランク10・★1。k 2.10〜2.12）
+//     前の 店の 武器は くぼ地の 星くずの 品（k 2.06〜2.08）。職業の ★5 武器の いちばん 下の 段（k 2.14。test/job5-r117）より 下に する
 //   C12A_SHOP_ARMOR … 防具 5つ（ランク10・★1。k 2.48〜2.50 … 前の 幕〈月の都の おもて〉の 2.44〜2.46 から 1だん）
 //   C12A_SHOP_TOOLS … 道具屋の ならび（今 ある 道具。第7章からの 道具屋と おなじ）
 //   C12A_KAMOME_ADD・C12A_CRATER_ADD … 2つの 武具屋に 足す ならび（同じ 品）
@@ -25,8 +25,8 @@ const A = (armorType, k) => ({ type: 'armor', armorType, rank: R, rarity: 0, def
 const S = (k) => ({ type: 'shield', rank: R, rarity: 0, def: Math.round(CLOTH[R] * k) });
 const H = (helm, k) => ({ type: 'head', rank: R, rarity: 0, ...(helm ? { helm: true } : {}), def: Math.round(CLOTH[R] * (helm ? 0.6 : 0.4) * k) });
 
-// 店の かけ算（武器 2.16〜2.20・防具 2.48〜2.50 … Z班の data/shop-rank.js の SHOP_RANK_K[17] と 同じ。shop-rank.js は items.js を 読む ので ここでは 読まない）
-export const C12A_WEAPON_K = { lo: 2.16, mid: 2.18, hi: 2.2 };
+// 店の かけ算（武器 2.10〜2.12・防具 2.48〜2.50 … Z班の data/shop-rank.js の SHOP_RANK_K[17] と 同じ。shop-rank.js は items.js を 読む ので ここでは 読まない）
+export const C12A_WEAPON_K = { lo: 2.1, mid: 2.11, hi: 2.12 };
 export const C12A_SHOP_K = { lo: 2.48, mid: 2.49, hi: 2.5 };
 const WK = C12A_WEAPON_K, SK = C12A_SHOP_K;
 

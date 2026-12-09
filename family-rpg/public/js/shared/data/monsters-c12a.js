@@ -87,7 +87,7 @@ export const MONSTERS_C12A = {
   c12a_kodama: {
     name: '森のこだま', lv: 127, hp: 4180, mp: 220, str: 610, def: 440, agi: 250, mag: 460, exp: 10760, gold: 3660,
     race: 'plant', size: 'm', hit: 'smash', region: 7,
-    resist: { fire: 1.35, ice: 0.9, wind: 1.1, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.3, sleep: 0.3, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['seed_hp', 80] },
+    resist: { fire: 1.35, ice: 0.9, wind: 1.1, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.3, sleep: 0.3, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['seed_hp', 160] },
     actions: [{ w: 3, id: 'm12a_kd_branch' }, { w: 2, id: 'm12a_kd_echo', cond: 'notRecent:m12a_kd_echo' }, { w: 1, id: 'attack' }],
     desc: '森の一番奥で、古い木の声をまねする、小さな木の子。炎がよく効く。',
   },
@@ -95,7 +95,7 @@ export const MONSTERS_C12A = {
   c12a_wolf: {
     name: 'もりかげオオカミ', lv: 127, hp: 4080, mp: 120, str: 660, def: 420, agi: 320, mag: 300, exp: 10780, gold: 3670,
     race: 'beast', size: 'm', hit: 'bite', region: 7,
-    resist: { fire: 1.1, ice: 1.0, wind: 1.0, bolt: 1.3, light: 1.0, dark: 0.8, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['moonherb', 10], rare: ['elf_drink', 80] },
+    resist: { fire: 1.1, ice: 1.0, wind: 1.0, bolt: 1.3, light: 1.0, dark: 0.8, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['moonherb', 10], rare: ['seed_str', 160] },
     actions: [{ w: 3, id: 'm12a_wf_fang' }, { w: 1, id: 'm12a_wf_howl', cond: 'notRecent:m12a_wf_howl' }, { w: 2, id: 'attack' }],
     desc: '森の木陰を、音もなく走るオオカミ。とても素早い。雷がよく効く。',
   },
@@ -105,7 +105,7 @@ export const MONSTERS_C12A = {
   c12a_mummy: {
     name: 'ふなのりミイラ', lv: 128, hp: 4260, mp: 160, str: 640, def: 460, agi: 230, mag: 380, exp: 10840, gold: 3700,
     race: 'undead', size: 'm', hit: 'smash', region: 7,
-    resist: { fire: 1.35, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.35, dark: 0.5, poison: 0, sleep: 0.2, confuse: 0.4 }, drops: { common: ['holy_water', 10], rare: ['revive_flower', 80] },
+    resist: { fire: 1.35, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.35, dark: 0.5, poison: 0, sleep: 0.2, confuse: 0.4 }, drops: { common: ['holy_water', 10], rare: ['seed_def', 160] },
     actions: [{ w: 3, id: 'm12a_mm_rope' }, { w: 2, id: 'm12a_mm_sand', cond: 'notRecent:m12a_mm_sand' }, { w: 1, id: 'attack' }],
     desc: '砂にうもれた船で、今も見張りをしている船乗り。炎と光がよく効く。',
   },
@@ -113,7 +113,7 @@ export const MONSTERS_C12A = {
   c12a_scorp: {
     name: 'すなぶねサソリ', lv: 128, hp: 4200, mp: 120, str: 670, def: 480, agi: 260, mag: 300, exp: 10860, gold: 3710,
     race: 'beast', size: 'm', hit: 'slash', region: 7,
-    resist: { fire: 1.0, ice: 1.35, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0, sleep: 0.4, confuse: 0.5 }, drops: { common: ['antidote', 12], rare: ['seed_mp', 80] },
+    resist: { fire: 1.0, ice: 1.35, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0, sleep: 0.4, confuse: 0.5 }, drops: { common: ['antidote', 12], rare: ['seed_mp', 160] },
     actions: [{ w: 3, id: 'm12a_sc_tail' }, { w: 2, id: 'm12a_sc_pinch' }, { w: 1, id: 'attack' }],
     desc: '船の底の砂に、住みついたサソリ。しっぽの毒に気をつけよう。氷がよく効く。',
   },
@@ -123,7 +123,7 @@ export const MONSTERS_C12A = {
   c12a_sheep: {
     name: 'つきわたひつじ', lv: 129, hp: 4300, mp: 200, str: 620, def: 450, agi: 240, mag: 420, exp: 10920, gold: 3730,
     race: 'beast', size: 'm', hit: 'bite', region: 7,
-    resist: { fire: 1.3, ice: 0.8, wind: 1.1, bolt: 1.0, light: 0.9, dark: 1.0, poison: 0.5, sleep: 0.2, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['seed_hp', 80] },
+    resist: { fire: 1.3, ice: 0.8, wind: 1.1, bolt: 1.0, light: 0.9, dark: 1.0, poison: 0.5, sleep: 0.2, confuse: 0.6 }, drops: { common: ['magic_water', 12], rare: ['seed_hp', 160] },
     actions: [{ w: 3, id: 'm12a_sh_tackle' }, { w: 1, id: 'm12a_sh_fluff', cond: 'notRecent:m12a_sh_fluff' }, { w: 2, id: 'attack' }],
     desc: '月のわたを、たっぷり背負ったひつじ。ふわふわの毛で、ねむらせてくる。炎がよく効く。',
   },
@@ -131,7 +131,7 @@ export const MONSTERS_C12A = {
   c12a_hare: {
     name: 'つきうさぎ', lv: 129, hp: 4040, mp: 260, str: 600, def: 410, agi: 340, mag: 480, exp: 10940, gold: 3740,
     race: 'beast', size: 's', hit: 'bite', region: 7,
-    resist: { fire: 1.0, ice: 1.0, wind: 1.3, bolt: 1.0, light: 0.6, dark: 1.3, poison: 0.5, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['elf_drink', 80] },
+    resist: { fire: 1.0, ice: 1.0, wind: 1.3, bolt: 1.0, light: 0.6, dark: 1.3, poison: 0.5, sleep: 0.4, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm12a_hr_kick' }, { w: 2, id: 'm12a_hr_moon', cond: 'notRecent:m12a_hr_moon' }, { w: 1, id: 'attack' }],
     desc: '月のわたの島で、ぴょんぴょんはねるうさぎ。風と闇がよく効く。',
   },
