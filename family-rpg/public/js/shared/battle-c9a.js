@@ -46,6 +46,8 @@ import { c11bAfter, c11bAllyPub, c11bGlowCall } from './battle-c11b.js';
 import { c11cAfter, c11cAllyPub, c11cGlowTwin } from './battle-c11c.js';
 // 第3部 第3章 第4幕: 輪・八つめの 音・スピカの 輪の 光・八つの音のうた（battle-c11d.js）
 import { c11dAfter, c11dAllyPub, c11dGlowRing, c11dGlowEight } from './battle-c11d.js';
+// 第4部 第1章 第1幕: ポケット団・大ダコ（battle-c12a.js）
+import { c12aAfter } from './battle-c12a.js';
 
 export { SHARE };
 export const AIM = 'm9t_aim';
@@ -234,7 +236,7 @@ export function c9Life(b) {
   return L;
 }
 export function c9aAfter(b, c, ev) {
-  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d) c9Life(b);
+  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d || b.c12a) c9Life(b);
   // 第92回 第3便: 前ぶれの しるし（battle-tell.js。敵・味方の どの 行動の あとも 入れ直す）
   // 第3部 第2章 第1幕: あつさ・メカの あつさ・カビが 消える（battle-c10a.js。b.tell より 先）
   if (b.c10) c10aAfter(b, c, ev);
@@ -245,7 +247,9 @@ export function c9aAfter(b, c, ev) {
   if (b.c11b) c11bAfter(b, c, ev);
   if (b.c11c) c11cAfter(b, c, ev);
   if (b.c11d) c11dAfter(b, c, ev);
-  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d) b.tell = c9Tell(b);
+  // 第4部 第1章 第1幕: ポケット団が 下がる・大ダコの 足（battle-c12a.js）
+  if (b.c12a) c12aAfter(b, c, ev);
+  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d || b.c12a) b.tell = c9Tell(b);
   const s = b.c9sp;
   if (!s || b.pendingEnd || b.over || c?.side !== 'ally') return;
   for (const id of [c.id, ...(ev?.dual?.m || [])]) if (!s.acted.includes(id)) s.acted.push(id);

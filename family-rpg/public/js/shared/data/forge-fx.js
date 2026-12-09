@@ -13,6 +13,8 @@
 import { ITEMS } from './items.js';
 import { GEAR_FX, fxBlock, fxStars, baseOf } from './gear-fx.js';
 import { UPGRADE_TYPES } from './items-forge.js';
+// 第4部 第1章 第1幕 B班: ボスの 素材「大ダコのすみ」（items-c12a.js。1こ で 入れられて 値 +1）
+import { C12A_FX_MATS } from './items-c12a.js';
 
 // わくが 開く 鍛えた 回数（+3 で 1つめ・+5 で 2つめ）
 export const FX_SLOT_PLUS = [3, 5];
@@ -77,6 +79,8 @@ export function addFxMaterials(table) {
     FX_BY_MAT[mat] = e;
   }
 }
+// 第4部 第1章 第1幕 B班: 大ダコのすみ（武器 闇の力 ／ 防具 みかわし）
+addFxMaterials(C12A_FX_MATS);
 
 // 部位 → 'weapon' | 'armor'（わくが ない 部位は null）
 export const fxPart = (id) => {

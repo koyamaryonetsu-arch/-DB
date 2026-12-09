@@ -1,6 +1,8 @@
 // 第120回 Z班: 第4部の 下じき（docs/plan-part4.md の 5・6。物語は まだ 進まない）
 // 名前の 約束・幕が 開くまで（PART4_C12A_OPEN が false）は 何も かわらない・開いた 時の 目標の 文・しおりの「第4部 第1章」・
 // 店の ランク 17・ゲストの 上限 129・第4部の 曲の わく・地方 7 の 魔物の わく・tools/sim-ch12.mjs
+// 第4部 第1章 第1幕 B班: 戦いと 魔物の データ（下の 2つの テストで 見る）
+import { MONSTERS_C12A, C12A_MINIONS } from '../public/js/shared/data/monsters-c12a.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -94,8 +96,9 @@ test('幕が 開く まで: 第3部を クリアした セーブの 目標・し
   assert.deepEqual(SCRIPTS.c12a_start_event(x4), [], '星見の丘の 場面は 始まらない');
   assert.ok(!JSON.stringify(SCRIPTS.harbor_master(x4)).includes('c12a_'), '港長ガモンは 今の まま');
   assert.deepEqual(Object.keys(MAPS).filter((k) => isPart4Map(k)).sort(), ['c12a_forest', 'c12a_house', 'c12a_isle', 'c12a_ship_b1', 'c12a_ship_b2', 'c12a_ship_b3', 'c12a_ship_b4']);
-  assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), []);
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), []);
+  // 第4部 第1章 第1幕 B班: 戦いと 魔物の データ（B班）は 幕が 開く 前から ある（台本・マップが 開くまで 出ない）
+  assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus']);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), Object.keys(MONSTERS_C12A));
   const sc = {}, ss = new Set();
   applyCh12(sc, ss);
   assert.deepEqual(sc.c12a_start_event(x4), [], 'applyCh12 で まぜても 閉じて いる 間は 始まらない');
@@ -243,8 +246,8 @@ test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 
   } finally {
     delete MONSTERS[sp];
   }
-  // 今 ある 魔物に 地方 7 は いない（B班が 作る）
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), []);
+  // 地方 7 の 魔物は B班の ふつうの 魔物 6しゅ（第4部 第1章 第1幕 B班が 作った）
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), C12A_MINIONS);
   assert.ok(ALL_BANDS.includes('第4部 第1章'));
   assert.ok(Array.isArray(PART4_C1_TABLES));
   assert.equal(BANDS.includes('第4部 第1章'), PART4_C1_TABLES.length > 0, '出現表が できたら 章わけに 入る');
@@ -255,8 +258,9 @@ test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 
 test('強さを はかる 道具の わく（tools/sim-ch12.mjs）: Lv128・129・第3部の さいごの ★装備・かりの 戦いで 動く', async () => {
   const sim = await import('../tools/sim-ch12.mjs');
   const s9 = await import('../tools/sim-ch9.mjs');
-  assert.deepEqual(sim.CH12A_LV, { pocket: 128, octo: 129 });
-  assert.deepEqual(Object.keys(sim.CH12_IDS), ['pocket', 'octo']);
+  // 第4部 第1章 第1幕 B班: 森の長老（elder。力比べ・Lv128）も はかる（A班の たのみで 足した 戦い）
+  assert.deepEqual(sim.CH12A_LV, { elder: 128, pocket: 128, octo: 129 });
+  assert.deepEqual(Object.keys(sim.CH12_IDS), ['elder', 'pocket', 'octo']);
   for (const [boss, kit] of Object.entries(sim.CH12_KIT)) {
     for (const [job, list] of Object.entries(kit)) {
       for (const id of list) if (id) assert.ok(ITEMS[id] && canEquip(job, id), `${boss} ${job}: ${id}`);

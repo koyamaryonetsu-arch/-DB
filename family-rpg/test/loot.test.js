@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { ITEMS, EQUIP_RANKS, RANK_MAX, SLOTS } from '../public/js/shared/data/items.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { MONSTERS_TM2 } from '../public/js/shared/data/monsters-tm2.js';
+import { MONSTERS_C12A } from '../public/js/shared/data/monsters-c12a.js';
 import { SHOPS, STAR_TRADES, shopItems } from '../public/js/shared/data/shops.js';
 import { monsterDrops, rollDrops, stealPick, DROP_N, RARE_DROP_DIV } from '../public/js/shared/data/loot.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -78,6 +79,12 @@ test('落とす物: 普通の 魔物は「よく」と「レア」、ボスは �
       const bonus = list.filter((d) => d.kind === 'bonus');
       assert.equal(bonus.length, 1, `${sp} の 素材`);
       assert.equal(ITEMS[bonus[0].item].type, 'mat', `${sp}: 素材`);
+      continue;
+    }
+    // 第4部 第1章 第1幕 B班: 第4部の ボスは 装備を 落とさない（第117回の きまり。ごほうびは お金・素材・小さな メダル）
+    if (m.boss && MONSTERS_C12A[sp]) {
+      assert.ok(list.every((d) => !SLOTS.includes(ITEMS[d.item].type)), `${sp}: 装備は 落とさない`);
+      assert.ok(list.filter((d) => d.kind === 'bonus').every((d) => ITEMS[d.item].type === 'mat'), `${sp}: 素材`);
       continue;
     }
     if (m.boss) {

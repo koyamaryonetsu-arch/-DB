@@ -50,9 +50,11 @@ import { ENCOUNTERS_C11B } from '../public/js/shared/data/encounters-c11b.js';
 import { ENCOUNTERS_C11C } from '../public/js/shared/data/encounters-c11c.js';
 // 第104回 B班: 第3部 第3章 第4幕（かがやきの 塔 1〜3階）
 import { ENCOUNTERS_C11D } from '../public/js/shared/data/encounters-c11d.js';
+// 第4部 第1章 第1幕 B班（ミドリナの 森の おく・砂に うもれた 船・月の わたの 島）
+import { ENCOUNTERS_C12A } from '../public/js/shared/data/encounters-c12a.js';
 import { MONSTER_FRIENDS, JOIN_TIERS, joinTier, RANKS } from '../public/js/shared/data/companions.js';
-// 第120回 Z班: 第4部 第1章の 出現表（B班が 足す。今は から）
-export const PART4_C1_TABLES = [];
+// 第120回 Z班: 第4部 第1章の 出現表（第4部 第1章 第1幕 B班が ENCOUNTERS_C12A を 足した）
+export const PART4_C1_TABLES = [ENCOUNTERS_C12A];
 
 // 章の まとまり（どの 章の 出現表か。テストの「どの 章にも F〜C」にも 使う）
 const CHAPTER_SRC = [

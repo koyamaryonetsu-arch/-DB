@@ -27,6 +27,8 @@ import { ITEMS_C8A, C8A_K } from '../public/js/shared/data/items-c8a.js';
 import { ITEMS_C8R } from '../public/js/shared/data/items-c8r.js';
 // 第90回 B班: 第3部 第1章 第1幕の 品（その 章の いちばんの テストから のぞく）
 import { ITEMS_C9A } from '../public/js/shared/data/items-c9a.js';
+// 第4部 第1章 第1幕 B班: 店の ランク 17 の 武器（k 2.16〜2.20）は 第4部の 品。前の 章の「一番 強い 武器」に まぜない
+import { ITEMS_C12A } from '../public/js/shared/data/items-c12a.js';
 import { ITEMS_C9B } from '../public/js/shared/data/items-c9b.js';
 import { ITEMS_C9C } from '../public/js/shared/data/items-c9c.js';
 import {
@@ -614,7 +616,7 @@ test('ボスの 品・時を越える手紙の ごほうび: 一番 強い こ�
   const sum = (id) => Object.values(ITEMS[id].bonus).reduce((s, v) => s + v, 0);
   assert.ok(sum('c8h_flame_charm') > sum('c8i_imp_charm') && sum('c8i_imp_charm') > sum('c8j_ruby_charm'));
   // 第8章 第4幕の 品（ITEMS_C8R。氷のつばさのやり など）と、第8章クリアの あとの 宝の地図 Lv46〜50 の 品（tmStep 15。古代の王のやり など）は のぞく
-  const top = (cat) => Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === cat && !it.base && !it.work && it.src !== 'job5' && !id.includes('+') && !ITEMS_C8R[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !(it.tmStep >= 15)).sort((x, y) => y[1].atk - x[1].atk)[0][0];
+  const top = (cat) => Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === cat && !it.base && !it.work && it.src !== 'job5' && !id.includes('+') && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !(it.tmStep >= 15)).sort((x, y) => y[1].atk - x[1].atk)[0][0];
   assert.equal(top('bat'), 'c8i_imp_club');
   assert.equal(top('spear'), 'c8h_bident');
   assert.equal(top('dagger'), 'c8bt_yomi_dagger');

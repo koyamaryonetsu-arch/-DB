@@ -37,6 +37,8 @@ import { ITEMS_C8C } from '../public/js/shared/data/items-c8c.js';
 import { ITEMS_C8R } from '../public/js/shared/data/items-c8r.js';
 // 第90回 B班: 第3部 第1章 第1幕の 品（その 章の いちばんの テストから のぞく）
 import { ITEMS_C9A } from '../public/js/shared/data/items-c9a.js';
+// 第4部 第1章 第1幕 B班: 店の ランク 17 の 武器（k 2.16〜2.20）は 第4部の 品。前の 章の「一番 強い 武器」に まぜない
+import { ITEMS_C12A } from '../public/js/shared/data/items-c12a.js';
 import { ITEMS_C9B } from '../public/js/shared/data/items-c9b.js';
 import { ITEMS_C9C } from '../public/js/shared/data/items-c9c.js';
 import { ROAD_K } from '../public/js/shared/data/items-road.js';
@@ -450,7 +452,7 @@ test('ボスの 品: カリヨンは 必ず 1人 1つの ★5（レア度3）と
   }
   const bsum = (it) => Object.values(it.bonus || {}).reduce((s, v) => s + Math.max(0, v), 0);
   assert.ok(bsum(ITEMS.p6r_pendulum_charm) < bsum(a), `${bsum(ITEMS.p6r_pendulum_charm)} < ${bsum(a)}`);
-  const top = Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === 'axe' && !it.base && !it.work && it.src !== 'job5' && !ITEMS_C7[id] && !ITEMS_C7S[id] && !ITEMS_C7I[id] && !ITEMS_C8A[id] && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !it.tmStep).sort((x, y) => y[1].atk - x[1].atk)[0][0];
+  const top = Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === 'axe' && !it.base && !it.work && it.src !== 'job5' && !ITEMS_C7[id] && !ITEMS_C7S[id] && !ITEMS_C7I[id] && !ITEMS_C8A[id] && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !it.tmStep).sort((x, y) => y[1].atk - x[1].atk)[0][0];
   assert.equal(top, weapon, '一番 強い オノ');
 });
 
