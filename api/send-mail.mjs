@@ -22,6 +22,17 @@ export default async function handler(req, res, deps) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method Not Allowed' });
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key || req.headers['x-flush-key'] !== key) return res.status(401).json({ error: 'Unauthorized' });
+  // 止める（2026-12-09 小山さん）: アプリの「📨 メール通知設定」が「⏸ 止める」の間は、ここからは1通も送らない（ログインの確かめ ?check=1 は通す）
+  const checkOnly = (req.query && req.query.check) || new URL(req.url || '/', 'http://x').searchParams.get('check');
+  if (!checkOnly && !(deps && deps.skipStopCheck)) {
+    try {
+      const base = process.env.SUPABASE_URL || 'https://hykjpadvbficiiuockhj.supabase.co';
+      const r = await fetch(`${base}/rest/v1/app_settings?key=eq.case_mail&select=value`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+      const rows = r.ok ? await r.json() : null;
+      const mode = rows && rows[0] && rows[0].value && rows[0].value.mode;
+      if (!rows || mode === 'off') return res.status(200).json({ ok: false, stopped: true, error: rows ? '通知メールは止めています（送りません）' : '設定を読めないので送りません' });
+    } catch (e) { return res.status(200).json({ ok: false, stopped: true, error: '設定を読めないので送りません: ' + (e.message || e) }); }
+  }
   const cfg = smtpEnv();
   if (!cfg) return res.status(200).json({ ok: false, notConfigured: true, error: '会社のメールサーバーの設定（SMTP_HOST・SMTP_USER・SMTP_PASS）が Vercel にありません' });
   const connect = deps.connect || ((c) => nodeSmtpConn(c.host, c.port));
