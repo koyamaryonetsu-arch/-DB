@@ -89,14 +89,16 @@ test('幕が 開く まで: 第3部を クリアした セーブの 目標・し
   // 第3部の さいごの 場面（E4）の 目標も 前の 文
   const e4 = JSON.stringify(SCRIPTS.c11d_end_event({ flag: (f) => [C11D.queen, C11D.lamp, C11D.bridge].includes(f), has: () => false, count: () => 0, name: 'ソラ' }));
   assert.ok(e4.includes(`["objective","${P3_END}"]`), 'E4 の 目標');
-  // 台本・マップ・決まった 戦いに 第4部の 物は ない
-  assert.deepEqual(Object.keys(SCRIPTS).filter((k) => /^c1[234]/.test(k)), []);
-  assert.deepEqual(Object.keys(MAPS).filter((k) => isPart4Map(k)), []);
+  // 第120回 A班: 第1幕の 台本・マップは 入った が、閉じて いる 間は 始まらない（星見の丘・港長ガモン）
+  const x4 = { flag: (f) => !!flags[f], has: () => false, count: () => 0, name: 'ソラ', c: {} };
+  assert.deepEqual(SCRIPTS.c12a_start_event(x4), [], '星見の丘の 場面は 始まらない');
+  assert.ok(!JSON.stringify(SCRIPTS.harbor_master(x4)).includes('c12a_'), '港長ガモンは 今の まま');
+  assert.deepEqual(Object.keys(MAPS).filter((k) => isPart4Map(k)).sort(), ['c12a_forest', 'c12a_house', 'c12a_isle', 'c12a_wreck1', 'c12a_wreck2', 'c12a_wreck3', 'c12a_wreck4']);
   assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), []);
   assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), []);
   const sc = {}, ss = new Set();
   applyCh12(sc, ss);
-  assert.deepEqual([Object.keys(sc), [...ss]], [[], []], 'applyCh12 は まだ から');
+  assert.deepEqual(sc.c12a_start_event(x4), [], 'applyCh12 で まぜても 閉じて いる 間は 始まらない');
 });
 
 test('開いた 時（PART4_C12A_OPEN を true に した 時）の 目標の 文・行き先・ひとこと・前の 文は なおる', () => {
@@ -105,8 +107,9 @@ test('開いた 時（PART4_C12A_OPEN を true に した 時）の 目標の �
   assert.equal(part3ClearObjective(false), P3_END);
   assert.ok(!/アップデート/.test(NEW_OBJ));
   const t = ch12Tables(true);
-  assert.deepEqual(t.progress, [['c11_act4', NEW_OBJ]]);
-  assert.deepEqual(t.targets, { [NEW_OBJ]: [{ npc: 'harbor_master' }] });
+  assert.deepEqual(t.progress[0], ['c11_act4', NEW_OBJ]);
+  assert.ok(t.progress.length > 1, '第1幕の すすみぐあい（A班）も まざる');
+  assert.deepEqual(t.targets[NEW_OBJ], [{ npc: 'harbor_master' }]);
   assert.deepEqual(C12_START_TARGETS, [{ npc: 'harbor_master' }]);
   for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(C12_START_TALK[k] && C12_START_TALK[k].includes('カモメ港'), k);
   assert.deepEqual(t.talk[NEW_OBJ], C12_START_TALK);
@@ -220,7 +223,7 @@ test('曲の わく: 第4部の マップ（c12〜c14）は battle4（ない 間
   assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'c11d_tower1', has: () => true }), PART3_BATTLE);
   assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'c8r_hall', has: () => true }), 'battle2');
   assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'overworld', has: () => true }), 'battle');
-  for (const id of Object.keys(MAPS)) assert.ok(!isPart4Map(id, MAPS[id]), `${id} は 第4部では ない`);
+  for (const id of Object.keys(MAPS).filter((k) => !/^c1[234]/.test(k))) assert.ok(!isPart4Map(id, MAPS[id]), `${id} は 第4部では ない`);
   // F班の 曲の id（c12a_ で 始まる・かぶらない）
   assert.equal(new Set(C12A_TRACK_IDS).size, C12A_TRACK_IDS.length);
   for (const id of C12A_TRACK_IDS) assert.ok(isPart4Track(id) && id.startsWith('c12a_'), id);
