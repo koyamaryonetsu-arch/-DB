@@ -1,13 +1,13 @@
 // 第4部 第1章 第1幕「流れついた手紙」（第120回 A班: 世界と 物語）※ ネタバレ注意（物語の 中みを ためす）
 // c11_act4 → 星見の丘（c12a_start）→ カモメ港の 港長ガモン（c12a_letter）→ 工房の オルカじいさん（c12a_orca）
 //   → 材料 3つ（すきな じゅん。c12a_wood・c12a_anchor・c12a_sail → c12a_parts）→ 船出の 日（船の 名前・c12a_octo）→ c12_act1
-// 戦いの 中みは B班。ここでは 決まった 戦いを テストの 中で すぐ 勝たせる（かりの 戦い data/c12a-stub.js）
+// 戦いの 中みは B班。ここでは 決まった 戦いを テストの 中で すぐ 勝たせる（本当に 戦う 通しは test/c12a.test.js）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { MAPS, isBlocked, effectiveTile, condOk, canStand } from '../public/js/shared/maps/index.js';
 import { T } from '../public/js/shared/tiles.js';
-import { C12A, C12A_LINE, C12A_PARTS, C12A_POCKET, C12A_ACT0 } from '../public/js/shared/maps/c12a-flags.js';
+import { C12A, C12A_LINE, C12A_PARTS, C12A_POCKET, C12A_ACT0, PART4_C12A_OPEN } from '../public/js/shared/maps/c12a-flags.js';
 import {
   C12A_MAP, C12A_MAP_IDS, C12A_WRECK_MAPS, C12A_MARK, C12A_COTTON, C12A_BATTLE, C12A_CHEST_IDS, SHIP_NAME_DEFAULT, SHIP_NAME_KEY, C12A_GANG_NAMES,
 } from '../public/js/shared/maps/c12a-names.js';
@@ -28,12 +28,10 @@ import { BOSS_RETRY, BOSS_HINT_WHO } from '../public/js/shared/data/boss-hints.j
 import { retrySpot } from '../public/js/shared/world/boss-hints.js';
 import { MEDAL_SPOT_BY_ID } from '../public/js/shared/maps/casino.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
-import { installC12aStub } from '../public/js/shared/data/c12a-stub.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 import { tickN } from './helpers.js';
 import { UPTO, flagsOf, said, addPlayer, play, place, stepOn, examine, talkTo, walkTo, fixedWorld } from './c9a-play.js';
 
-installC12aStub();
 
 // 本体の 台本（テストが 幕を 開けた 形を まぜる 前）
 const BODY = { start: SCRIPTS.c12a_start_event, gamon: SCRIPTS.harbor_master };
@@ -118,11 +116,11 @@ test('名前の 約束: 一本の 線・材料・マップ 7まい・宝箱は �
     const r = checkFile(new URL(`../${f}`, import.meta.url).pathname);
     assert.deepEqual(r, [], `${f}: ${JSON.stringify(r.slice(0, 3))}`);
   }
-  // かりの 置き場（data/c12a-stub.js）は 本体（public・server）から 読まない
+  // かりの 置き場（A の data/c12a-stub.js・B の data/c12a-names-b.js）は まとめた 時に 消した。だれも 読まない
   const files = (d) => readdirSync(new URL(d, import.meta.url), { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => new URL(`${d}${f}`, import.meta.url));
   for (const f of [...files('../public/js/'), ...files('../server/')]) {
     const src = readFileSync(f, 'utf8');
-    assert.ok(!/from '[^']*c12a-stub/.test(src), `${f.pathname} は かりを 読まない`);
+    assert.ok(!/from '[^']*(c12a-stub|c12a-names-b)/.test(src), `${f.pathname} は かりを 読まない`);
   }
 });
 
@@ -177,7 +175,7 @@ test('閉じた 幕（PART4_C12A_OPEN）: 第3部 クリアの あとも 港長�
   const closed = c12aScripts(c12aTitleSteps, false, { harbor_master: BODY.gamon });
   assert.deepEqual(closed.c12a_start_event(ctx(a)), []);
   assert.deepEqual(closed.c12a_letter_event(ctx(a)), []);
-  if (!opened) assert.deepEqual(BODY.start(ctx(a)), [], '本体の 台本も 始まらない');
+  if (!PART4_C12A_OPEN) assert.deepEqual(BODY.start(ctx(a)), [], '本体の 台本も 始まらない');
   // 港長ガモンは 今の 台本の まま
   assert.deepEqual(JSON.stringify(closed.harbor_master(ctx(a))), JSON.stringify(BODY.gamon(ctx(a))));
   // 足した 物は c12a の フラグが ないと 出ない

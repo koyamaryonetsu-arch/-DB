@@ -43,8 +43,8 @@ const P3_END = '第3部　クリア！　おめでとう！（星の橋で、空
 const NEW_OBJ = 'カモメ港へ行こう（流れついた手紙が届いた）';
 
 // ───────────── 名前の 約束 ─────────────
-test('名前の 約束: 幕は まだ 開いて いない・一本の 線は c11_act4 の すぐ 後ろ・題・カモメ港', () => {
-  assert.equal(PART4_C12A_OPEN, false, 'A班が さいごに true に する');
+test('名前の 約束: 幕は 開いた（第120回 A班）・一本の 線は c11_act4 の すぐ 後ろ・題・カモメ港', () => {
+  assert.equal(PART4_C12A_OPEN, true, 'A班が まとめて 開けた');
   assert.equal(C12A_ACT0, 'c11_act4');
   assert.deepEqual(C12A_LINE, ['c12a_start', 'c12a_letter', 'c12a_orca', 'c12a_parts', 'c12a_octo', 'c12_act1']);
   assert.deepEqual(CH12_STEPS, C12A_LINE);
@@ -66,42 +66,41 @@ test('名前の 約束: 幕は まだ 開いて いない・一本の 線は c11
   assert.equal(C12A_MON_PREFIX, 'c12a_');
 });
 
-// ───────────── 幕が 開く まで ─────────────
-test('幕が 開く まで: 第3部を クリアした セーブの 目標・しおり・台本・マップは 今の まま', () => {
+// ───────────── 幕が 開いた（第120回 A班。前は「開く まで 何も かわらない」を 見て いた）─────────────
+test('幕が 開いた: 第3部を クリアした セーブの 目標は「カモメ港へ」に なおる・しおり・台本・マップ・前の 文は 知らない 文', () => {
   assert.equal(PART3_END_OBJ, P3_END);
   assert.equal(C11D_OBJ.act4, P3_END);
-  assert.equal(part3ClearObjective(), P3_END);
+  assert.equal(part3ClearObjective(), NEW_OBJ);
   const flags = flagsOf(...UPTO(C11D.act4));
-  assert.equal(objectiveFromFlags({ flags }), P3_END);
-  assert.ok(KNOWN_OBJECTIVES.has(P3_END));
-  assert.ok(!KNOWN_OBJECTIVES.has(NEW_OBJ), '新しい 文は まだ 出ない');
+  assert.equal(objectiveFromFlags({ flags }), NEW_OBJ);
+  assert.ok(!KNOWN_OBJECTIVES.has(P3_END), '前の 文は もう 出ない');
+  assert.ok(KNOWN_OBJECTIVES.has(NEW_OBJ));
   const c = { flags, objective: P3_END };
-  assert.equal(repairObjective(c), false, 'なおさない');
-  assert.equal(c.objective, P3_END);
-  // 表は から・第3部の 表は 前の まま
-  assert.deepEqual([CH12_PROGRESS, CH12_OBJECTIVE_TARGETS, CH12_OBJECTIVE_TALK], [[], {}, {}]);
-  assert.ok(CH11_PROGRESS.some(([f, t]) => f === C11D.act4 && t === P3_END));
-  assert.ok(CH11_OBJECTIVE_TARGETS[P3_END] && CH11_OBJECTIVE_TALK[P3_END]);
-  assert.ok(!OBJECTIVE_TARGETS[NEW_OBJ] && !OBJECTIVE_TALK[NEW_OBJ]);
-  // しおりは「第3部（クリア！）」の まま
+  assert.equal(repairObjective(c), true, 'ログインで なおす');
+  assert.equal(c.objective, NEW_OBJ);
+  // 表に 第4部の 文・第3部の 表から 前の 文は ぬけた
+  assert.deepEqual(CH12_PROGRESS[0], [C12A_ACT0, NEW_OBJ]);
+  assert.ok(CH12_OBJECTIVE_TARGETS[NEW_OBJ] && CH12_OBJECTIVE_TALK[NEW_OBJ]);
+  assert.ok(!CH11_PROGRESS.some(([, t]) => t === P3_END) && !CH11_OBJECTIVE_TARGETS[P3_END] && !CH11_OBJECTIVE_TALK[P3_END]);
+  assert.ok(OBJECTIVE_TARGETS[NEW_OBJ] && OBJECTIVE_TALK[NEW_OBJ]);
+  // しおりは 第4部が 始まる（c12a_start）まで「第3部（クリア！）」・行き先は カモメ港
   const st = storyPlace(c);
   assert.equal(st.label, '第3部');
   assert.equal(st.partClear, true);
-  assert.equal(storyNext(c).objective, P3_END);
-  // 第3部の さいごの 場面（E4）の 目標も 前の 文
+  assert.equal(storyNext(c).objective, NEW_OBJ);
+  assert.equal(storyPlace({ flags: flagsOf(...UPTO('c12a_start')) }).label, '第4部 第1章 第1幕');
+  // 第3部の さいごの 場面（E4）の 目標も 新しい 文
   const e4 = JSON.stringify(SCRIPTS.c11d_end_event({ flag: (f) => [C11D.queen, C11D.lamp, C11D.bridge].includes(f), has: () => false, count: () => 0, name: 'ソラ' }));
-  assert.ok(e4.includes(`["objective","${P3_END}"]`), 'E4 の 目標');
-  // 第120回 A班: 第1幕の 台本・マップは 入った が、閉じて いる 間は 始まらない（星見の丘・港長ガモン）
+  assert.ok(e4.includes(`["objective","${NEW_OBJ}"]`), 'E4 の 目標');
+  // 星見の丘の 場面・港長ガモンの 場面が 始まる
   const x4 = { flag: (f) => !!flags[f], has: () => false, count: () => 0, name: 'ソラ', c: {} };
-  assert.deepEqual(SCRIPTS.c12a_start_event(x4), [], '星見の丘の 場面は 始まらない');
-  assert.ok(!JSON.stringify(SCRIPTS.harbor_master(x4)).includes('c12a_'), '港長ガモンは 今の まま');
+  assert.ok(JSON.stringify(SCRIPTS.c12a_start_event(x4)).includes('"c12a_start"'), '星見の丘の 場面');
+  assert.ok(JSON.stringify(SCRIPTS.harbor_master(x4)).includes('"c12a_letter"'), '港長ガモンの 場面');
   assert.deepEqual(Object.keys(MAPS).filter((k) => isPart4Map(k)).sort(), ['c12a_forest', 'c12a_house', 'c12a_isle', 'c12a_ship_b1', 'c12a_ship_b2', 'c12a_ship_b3', 'c12a_ship_b4']);
-  // 第4部 第1章 第1幕 B班: 戦いと 魔物の データ（B班）は 幕が 開く 前から ある（台本・マップが 開くまで 出ない）
   assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus']);
   assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), Object.keys(MONSTERS_C12A));
-  const sc = {}, ss = new Set();
-  applyCh12(sc, ss);
-  assert.deepEqual(sc.c12a_start_event(x4), [], 'applyCh12 で まぜても 閉じて いる 間は 始まらない');
+  // 第3部の 間の 人は かわらない
+  assert.equal(objectiveFromFlags({ flags: flagsOf(...UPTO(C11D.queen)) }), C11D_OBJ.end);
 });
 
 test('開いた 時（PART4_C12A_OPEN を true に した 時）の 目標の 文・行き先・ひとこと・前の 文は なおる', () => {
@@ -134,7 +133,7 @@ test('開いた 時（PART4_C12A_OPEN を true に した 時）の 目標の �
     c11dScripts(() => [], true, {}, part3ClearObjective()); // もとに もどす
   }
   // かくし要素の ヒントの 章（第4部も 第5章 あつかい）は 表に ある 文だけ
-  assert.equal(objectiveChapter(NEW_OBJ), 2, 'まだ 表に ない 間は 前の まま');
+  assert.equal(objectiveChapter(NEW_OBJ), 5, '第4部も 第5章 あつかい（表に 入った）');
 });
 
 // ───────────── しおり ─────────────
@@ -200,7 +199,12 @@ test('店の ランク 17: 物語の しるしで 17・装備の ランクは 10
   const shop = { items: ['herb'], more: [{ show: { all: [C12A_SHOP_OPEN] }, items: [anyRank10] }] };
   assert.deepEqual(shopItems(shop, (f) => !!flagsOf(...UPTO(C11D.act4))[f]), ['herb']);
   assert.deepEqual(shopItems(shop, (f) => !!flagsOf(...UPTO('c12a_start'))[f]), ['herb', anyRank10]);
-  for (const [id, s] of Object.entries(SHOPS)) assert.ok(!(s.more || []).some((m) => (m.show?.all || []).some((f) => /^c1[234]/.test(f))), `${id}: 第4部の 品は まだ ない`);
+  // 第120回 A班: 第4部の 品が ならぶ 店は カモメ港と くぼ地の 武具屋 だけ（c12a_start から）
+  for (const [id, s] of Object.entries(SHOPS)) if ((s.more || []).some((m) => (m.show?.all || []).some((f) => /^c1[234]/.test(f)))) assert.ok(['port_arms', 'c10d_crater'].includes(id), `${id}: 第4部の 品`);
+  for (const id of ['port_arms', 'c10d_crater']) {
+    assert.ok(!shopItems(SHOPS[id], (f) => !!flagsOf(...UPTO(C11D.act4))[f]).some((x) => x.startsWith('c12as_')), `${id}: 第3部 クリアでは まだ`);
+    assert.ok(shopItems(SHOPS[id], (f) => !!flagsOf(...UPTO('c12a_start'))[f]).some((x) => x.startsWith('c12as_')), `${id}: c12a_start から`);
+  }
 });
 
 // ───────────── ゲスト ─────────────

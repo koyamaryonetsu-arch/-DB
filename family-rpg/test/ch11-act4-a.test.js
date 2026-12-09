@@ -3,6 +3,7 @@
 //   → 4階 音の 間（c11d_t4）→ 中ボス 鏡と 月の 使い（c11d_duo）→ 玉座の 間・女王（c11d_queen）→ 名前の ランプ（c11d_lamp）→ 星の橋（c11d_bridge）→ c11_act4
 // 戦いの 中みは B班。ここでは 決まった 戦いを テストの 中で すぐ 勝たせる（本当に 戦う 通しは test/ch11-act4.test.js）
 import { test } from 'node:test';
+import { part3ClearObjective } from '../public/js/shared/data/story-c12.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { MAPS, isBlocked, effectiveTile, condOk } from '../public/js/shared/maps/index.js';
@@ -635,8 +636,8 @@ test('クリアの あと: 星見の丘 ⇔ 月の都（星の橋）・はかり
   assert.ok(said(bot, '優しい光'));
   assert.ok(!condOk(MAPS.c9a_crater.npcs.find((n) => n.id === 'c10d_ped8').show, has), '前の 台の 絵は 光る 台に 変わる');
   // 目標・しおり
-  assert.equal(c.objective, C11D_OBJ.act4);
-  assert.equal(storyPlace({ flags: c.flags }).label, '第3部');
+  assert.equal(c.objective, part3ClearObjective(), '第4部が 開いた ので、丘の 橋を 通ると 第4部の 場面 0（第120回 A班）');
+  assert.equal(storyPlace({ flags: c.flags }).label, '第4部 第1章 第1幕', '丘で 第4部が 始まった');
   // スピカは 今まで どおり ゲスト（台本は ゲストを 外さない）
   assert.ok(!JSON.stringify(openScripts().c11d_end_event(ctx(flagsOf(...UPTO(C11D.queen))))).includes('"guest",'), 'スピカは はなれない');
 });

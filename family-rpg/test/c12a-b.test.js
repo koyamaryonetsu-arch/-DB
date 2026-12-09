@@ -18,7 +18,7 @@ import { FX_BY_MAT } from '../public/js/shared/data/forge-fx.js';
 import { isPart3 } from '../public/js/shared/data/era-r110.js';
 import { isShopItem } from '../public/js/shared/data/rare-loot.js';
 import { mechBoss } from '../public/js/shared/ai.js';
-import { C12A_BATTLE_B as C12A_BATTLE, C12A_BG_B } from '../public/js/shared/data/c12a-names-b.js';
+import { C12A_BATTLE_B as C12A_BATTLE, C12A_BG_B } from '../public/js/shared/maps/c12a-flags.js';
 import {
   C12A_MINIONS, C12A_RECOLOR_BASE, C12A_ELDER, C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TRIO, C12A_TAKO, C12A_LEG, C12A_MEDAL, C12A_MAT_DROPS,
 } from '../public/js/shared/data/monsters-c12a.js';

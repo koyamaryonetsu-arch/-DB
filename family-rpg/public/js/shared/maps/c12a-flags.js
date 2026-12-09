@@ -9,7 +9,7 @@
 //   false … 今の まま（第3部 クリアの 目標は「第3部　クリア！…」。しおり・店・曲も かわらない）
 //   true  … 第3部 クリア（c11_act4）の 目標が「カモメ港へ行こう（流れついた手紙が届いた）」に かわる（data/story-c12.js）。
 //           前の 文は 表から ぬく ので、ログインの 時に progress.js の repairObjective が なおす
-export const PART4_C12A_OPEN = false;
+export const PART4_C12A_OPEN = true;
 
 // ───── 始まる 条件（6-0）: 第3部 クリア だけ ─────
 export const C12A_ACT0 = 'c11_act4';
@@ -64,3 +64,11 @@ export const C12A_TRACKS = {
   launch: 'c12_launch', // 船出の 日・海の 向こうへ（場面 5）
 };
 export const C12A_TRACK_IDS = Object.values(C12A_TRACKS);
+
+// ───── B班の かりの 置き場（data/c12a-names-b.js。第120回 A班が まとめた 時に 消した）に あった 名前（同じ 物。B の ファイルが as で 読む）─────
+// 決まった 戦い: elder … 森の 長老（力比べ。HP 1 で みとめて 勝ち）/ pocket … 中ボス ポケット団 / octopus … ボス ポケット団と 大ダコ
+export const C12A_BATTLE_B = { elder: 'c12a_elder', pocket: 'c12a_pocket', octopus: 'c12a_octopus' };
+// 戦いの 曲（森の 長老は ふつうの ボスの 曲）
+export const C12A_TRACKS_B = { elder: undefined, pocket: C12A_TRACKS.pocket, octopus: C12A_TRACKS.octo };
+// 戦いの 背景（client/render/c12a-bg.js）
+export const C12A_BG_B = { forest: 'c12a_forest', ship: 'c12a_ship', isle: 'c12a_isle', port: 'c12a_port' };

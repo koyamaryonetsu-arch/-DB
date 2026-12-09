@@ -25,7 +25,7 @@ const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 const { C11D_ACT0, C11D } = await import('../public/js/shared/maps/c11d-flags.js');
 const { C11B_B } = await import('../public/js/shared/maps/c11b-flags.js');
 const { C11C_B } = await import('../public/js/shared/maps/c11c-flags.js');
-const { C12A_BATTLE_B: C12A_BATTLE } = await import('../public/js/shared/data/c12a-names-b.js');
+const { C12A_BATTLE_B: C12A_BATTLE } = await import('../public/js/shared/maps/c12a-flags.js');
 const { c12aState, knowTarget, trioOf, legsUp, bodyOf } = await import('../public/js/shared/battle-c12a.js');
 
 // 決まった 戦いの id

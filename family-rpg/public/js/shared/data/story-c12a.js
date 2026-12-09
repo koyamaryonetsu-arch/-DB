@@ -10,7 +10,7 @@
 //   ・カイは 出さない。第1部・第2部の ひみつに ふれない・その 名前を 出さない
 //   ・もとの 作品の 名前（ロケット団・ムサシ・コジロウ・ニャース など）を 使わない。名のりは もじり（同じ 文を 写さない）
 //   ・新しい なぞの しくみは 入れない（船は 第2幕から）。せりふは 1行 32字・2行 まで
-import { C12A, C12A_PARTS, C12A_POCKET, C12A_ACT0, C12A_TRACKS } from '../maps/c12a-flags.js';
+import { C12A, C12A_PARTS, C12A_POCKET, C12A_ACT0, C12A_TRACKS, C12A_SHOP_OPEN } from '../maps/c12a-flags.js';
 import {
   C12A_MAP, C12A_MARK, C12A_COTTON, C12A_BATTLE, C12A_BOSS_MON, C12A_GANG, C12A_GANG_NAMES, C12A_ORCA_NAME, C12A_GAMON_NAME, C12A_ELDER_NAME,
   C12A_SEA, C12A_HILL, C12A_CITY, SHIP_NAME_DEFAULT, SHIP_NAME_MAX, SHIP_NAME_KEY,
@@ -20,6 +20,8 @@ import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C11D_QUEEN_TITLE } from '../maps/c11d-flags.js';
 import { MONSTERS } from './monsters.js';
 import { mergeBossHints } from './boss-hints.js';
+import { SHOPS } from './shops.js';
+import { C12A_KAMOME_ADD, C12A_CRATER_ADD } from './items-c12a.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -591,12 +593,23 @@ export const CH12A_PROGRESS = [
 
 // ───── story-c12.js の applyCh12 から: だいほんを まぜる ─────
 //   title … 題の 画面の だいほん / open … 幕が 開いて いるか（PART4_C12A_OPEN）
+// ───── 店の ランク 17（B班の 品。第4部が 始まると〈c12a_start〉カモメ港の 武具屋と ながれ星のくぼ地の 武具屋に ふえる）─────
+//   くぼ地の 武具屋は 今 c10d_crater（第3部 第2章 第4幕の 店。story-c10d.js）。どちらも 店の more に 足す（2回 まぜても 1回だけ）
+export const C12A_SHOP_ADDS = { port_arms: C12A_KAMOME_ADD, c10d_crater: C12A_CRATER_ADD };
+function addShops12a() {
+  for (const [id, items] of Object.entries(C12A_SHOP_ADDS)) {
+    const shop = SHOPS[id];
+    if (!shop || (shop.more || []).some((m) => m.show?.all?.[0] === C12A_SHOP_OPEN)) continue;
+    shop.more = [...(shop.more || []), { show: { all: [C12A_SHOP_OPEN] }, items: [...items], hello: 'いらっしゃい！\n海の向こうへ行くなら、潮風の品は、どうだい？' }];
+  }
+}
 const WRAPPED = ['harbor_master'];
 const OLD = new WeakMap();
 export function applyCh12a(SCRIPTS, STORY_SCRIPTS, { title = () => [], open = false } = {}) {
   // 前の 台本を つつむ（2回 まぜても、もとの 台本を 1回だけ つつむ）
   if (!OLD.has(SCRIPTS)) OLD.set(SCRIPTS, Object.fromEntries(WRAPPED.map((k) => [k, SCRIPTS[k]])));
   Object.assign(SCRIPTS, c12aScripts(title, open, OLD.get(SCRIPTS)));
+  addShops12a();
   for (const id of CH12A_STORY_SCRIPTS) STORY_SCRIPTS.add(id);
 }
 

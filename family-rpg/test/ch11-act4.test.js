@@ -6,6 +6,7 @@
 // ・幕は 開いた（PART3_C11D_OPEN = true）。本体の 台本の まま（まぜなおさない）
 // ・塔は 画面と 同じ: 1階 星の 上で 向き（線の マスを しらべる）・2階 戸の 上で しらべる・3階 台の 上で しらべる・4階 台を ふむ
 import { test } from 'node:test';
+import { part3ClearObjective } from '../public/js/shared/data/story-c12.js';
 import assert from 'node:assert/strict';
 import '../public/js/shared/data/story.js';
 import { MAPS, canStand, isBlocked, condOk } from '../public/js/shared/maps/index.js';
@@ -353,7 +354,7 @@ test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大と�
   for (const f of [C11D.queen, C11D.lamp, C11D.bridge, C11D.act4]) assert.ok(c.flags[f], f);
   for (const w of ['……おかえりなさい。', '名前のランプを、ともす日', '千年後の空も、きっと、にぎやかね。', '橋の、番人に、なる', C11D_END_TITLE]) assert.ok(said(bot, w), w);
   assert.ok(c.keyItems.includes('note_eight'), '八つめの 音（大事な 物）');
-  assert.equal(c.objective, C11D_OBJ.act4);
+  assert.equal(c.objective, part3ClearObjective(), '第4部が 開いた ので「カモメ港へ行こう」（第120回 A班）');
   assert.equal(bot.s.map, 'overworld');
   assert.ok(storyPlace(c).partClear);
   // クリアの あと: 星の橋で 月の都へ → 店に 4つ → 星の橋の はし → 星見の丘
