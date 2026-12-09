@@ -1,0 +1,45 @@
+// 第120回 Z班: 店の ランク（物語の ころの 物さし。docs/plan-part3.md の 8-5・docs/plan-part4.md の 6-0）
+//
+//   ・装備の ランク（data/items.js の EQUIP_RANKS・ITEMS[id].rank）は 10 まで。それより 先の 店の ランク（11〜）は
+//     「ランク10・★1 の 品に 強さの かけ算 k」で 作って いる（例: 第3部 第3章 ＝ 店の ランク16 ＝ k 2.32〜2.46）
+//   ・店の ランク 17 ＝ 第4部 第1章（新しく 1段）。品ぞろえ そのものは B班（items-c12a.js。ランク10・★1・下の SHOP_RANK_K[17]）
+//   ・装備の ランクが いる 所（ガチャの 写し・鍛冶屋・強さの めやす）は equipRankOfShop で 10 に まるめる
+//
+// B班（ランク17 の 店の 品）の 書き方:
+//   ・品は rank: 10・rarity 0（★1）・強さは CLOTH[10] × 種類 × SHOP_RANK_K[17] の lo〜hi（items-c11b.js の 店の 品と 同じ 形）
+//   ・物語の 店に 出す 時は shop.more に { show: { all: [C12A_SHOP_OPEN] }, items: [...] }（maps/c12a-flags.js）
+//   ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる（第4部の 品も この 1つの 入れ物）
+//   ・鍛冶屋の レシピを 作る 時は open: C12A_SHOP_OPEN（ランクで 開く 表 RECIPE_OPEN は 10 まで）
+import { RANK_MAX } from './items.js';
+import { RECIPE_OPEN } from './forge.js';
+import { C12A_SHOP_OPEN, C12A_SHOP_RANK } from '../maps/c12a-flags.js';
+
+// いちばん 上の 店の ランク
+export const SHOP_RANK_TOP = C12A_SHOP_RANK;
+
+// 店の ランク 11〜 が 始まる 物語の しるし（第3部から。11〜13 は 第2部の ころ … 店の 品は ランク10 の まま なので ここでは 見ない）
+//   14 第3部 第1章・15 第2章・16 第3章・17 第4部 第1章
+export const STORY_SHOP_RANK_OPEN = { 14: 'c9_festival', 15: 'c10_start', 16: 'c11a_start', [C12A_SHOP_RANK]: C12A_SHOP_OPEN };
+
+// 店の 品の 強さの かけ算 k の めやす（lo … よろい・mid … ローブ・道着・たて・hi … かぶと。前の 幕の 店から 1幕で ＋0.04）
+//   16 … 第3部 第3章（とまり木の島 2.32〜2.34・月の都 2.36〜2.38・クリアの あとの 月の都 2.44〜2.46）
+//   17 … 第4部 第1章（前の 段の さいご 2.46 の つぎ）
+export const SHOP_RANK_K = {
+  16: { lo: 2.32, mid: 2.33, hi: 2.34 },
+  [C12A_SHOP_RANK]: { lo: 2.48, mid: 2.49, hi: 2.5 },
+};
+
+// 店の ランク → 装備の ランク（1〜10。11 より 上は 10）
+export function equipRankOfShop(r) {
+  const n = Math.floor(Number(r) || 0);
+  return Math.max(1, Math.min(RANK_MAX, n));
+}
+
+// その 人の 今の 店の ランク（2〜17。鍛冶屋の レシピの しるし RECIPE_OPEN〈〜10〉と 上の 物語の しるし）
+export function storyShopRank(c) {
+  const has = (f) => !!c?.flags?.[f];
+  let best = 2;
+  for (const [r, f] of Object.entries(RECIPE_OPEN)) if ((!f || has(f)) && Number(r) > best) best = Number(r);
+  for (const [r, f] of Object.entries(STORY_SHOP_RANK_OPEN)) if (f && has(f) && Number(r) > best) best = Number(r);
+  return Math.min(SHOP_RANK_TOP, best);
+}

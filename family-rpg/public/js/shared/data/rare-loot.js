@@ -224,6 +224,10 @@ export function bossRareOf(species) {
 }
 // ふつうの 魔物が まれに 落とす（第32回: 500体に 1体。前は 200体）。地方は 魔物の レベルで（ミドリナ 〜9・海 〜16・シロガネ 〜28・コガネ 〜38・星の塔 39〜）
 export const REGION_RARE_N = 500;
+// 地方の 名前（region。1〜5 は 魔物の レベルで きまる・6 は 魔物の region … 空〈第5章〉と 第3部・
+//   第120回 Z班: 7 は 第4部の 魔物〈まだ見ぬ大陸。monsters-c12a.js などの region: 7〉）。
+//   地方 7 の「魔物が まれに 落とす」品は まだ ない（regionRareList が 空 ＝ 落とさない）。作る 時は items-rare.js の region(7)
+export const REGION_NAMES = { 1: 'ミドリナ', 2: '海', 3: 'シロガネ', 4: 'コガネ', 5: '星の塔', 6: '空', 7: 'まだ見ぬ大陸' };
 export function regionOf(species) {
   const m = MONSTERS[species];
   if (!m || m.boss || m.breedOnly || !(m.exp > 0) || String(species).startsWith('tm_')) return 0;

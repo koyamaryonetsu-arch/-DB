@@ -818,6 +818,8 @@ export function gameFiles() {
     'public/js/shared/data/encounters-c12a.js', 'public/js/shared/data/companions-c12a.js', 'public/js/shared/data/items-c12a.js', 'public/js/shared/data/boss-hints-c12a.js',
     'public/js/shared/battle-c12a.js', 'public/js/client/battle-c12a.js', 'public/js/client/render/c12a-art.js', 'public/js/client/render/c12a-bg.js', 'public/js/client/render/battlefx-c12a.js',
     // 第118回 R3 の メニューの CSS（client/ui/r118-css.js）・神殿の 段（shared/job-tier-view.js）は 第119回 R5・R6 で なくした
+    // 第120回 Z班: 第4部の 下じき（名前の 約束・章の まとめ・店の ランク）
+    'public/js/shared/maps/c12a-flags.js', 'public/js/shared/data/story-c12.js', 'public/js/shared/data/shop-rank.js',
   ];
   return list.map((f) => join(ROOT, f));
 }

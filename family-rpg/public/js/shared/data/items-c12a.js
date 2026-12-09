@@ -25,7 +25,7 @@ const A = (armorType, k) => ({ type: 'armor', armorType, rank: R, rarity: 0, def
 const S = (k) => ({ type: 'shield', rank: R, rarity: 0, def: Math.round(CLOTH[R] * k) });
 const H = (helm, k) => ({ type: 'head', rank: R, rarity: 0, ...(helm ? { helm: true } : {}), def: Math.round(CLOTH[R] * (helm ? 0.6 : 0.4) * k) });
 
-// 店の かけ算（武器 2.16〜2.20・防具 2.48〜2.50）
+// 店の かけ算（武器 2.16〜2.20・防具 2.48〜2.50 … Z班の data/shop-rank.js の SHOP_RANK_K[17] と 同じ。shop-rank.js は items.js を 読む ので ここでは 読まない）
 export const C12A_WEAPON_K = { lo: 2.16, mid: 2.18, hi: 2.2 };
 export const C12A_SHOP_K = { lo: 2.48, mid: 2.49, hi: 2.5 };
 const WK = C12A_WEAPON_K, SK = C12A_SHOP_K;

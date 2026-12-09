@@ -661,7 +661,7 @@ test('スピカの 最後の ごほうび: 第3部の クリア（c11_act4）で
   assert.ok(allText(got).includes(EIGHT_SONG_NAME));
   assert.ok(EIGHT_SONG_HP >= 0.15);
   for (let i = 0; i < 12; i++) for (const a of song.aliveAllies()) assert.ok(!act(song, a, { type: 'defend' })?.c11dSong, '2回めは ない');
-  assert.equal(GUEST_MAX_LEVEL, 126);
+  assert.equal(GUEST_MAX_LEVEL, 129); // 第120回 Z班: 第4部で 126 → 129
 });
 
 // ───────────── 品 ─────────────

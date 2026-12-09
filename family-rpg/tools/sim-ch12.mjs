@@ -1,39 +1,85 @@
-// 第4部 第1章 第1幕「流れついた手紙」の 中ボスと 幕の ボスの 強さを 見る（B班。docs/plan-part4.md の 6-3・さいごの 実装メモ）
-//   森の 長老（elder。Lv128）・ポケット団（pocket。Lv128）・ポケット団と 大ダコ（octopus。Lv129）
-//   物さし … 第110回の 物さし（KIT=shop。超級職 4人・職業Lv10・系統マスター・その 幕 までの 店の いちばん よい 品〈店の ランク 17 も 入る〉）。
-//     わくは tools/sim-ch9.mjs の ch9Run（人が 画面で できる 動き … えらぶ 時間 2秒・人が えらぶ 間は 待つ）と tools/sim-r110.mjs の はかり方
+// 第4部 第1章 第1幕「流れついた手紙」の 森の長老・中ボス（Lv128）・ボス（Lv129）の 強さを 見る（docs/plan-part4.md の 6-3・さいごの B班の 実装メモ）
+// 第120回 Z班: わく（tools/sim-ch11.mjs と おなじ 作り。中の 戦いは tools/sim-ch9.mjs の ch9Run）。CH12_IDS・CH12A_LV・CH12_KIT・CH12_FLAGS・ch12Run・ch12Batch
+// 第4部 第1章 第1幕 B班: 戦いの id・★装備・しくみの 動き（MODES9.know.act・STATS9_HOOKS）と、第110回の 物さし（KIT=shop）で はかる 道具
+//   物さし … 超級職 4人・職業Lv10・系統マスター・その 幕 までの 店の いちばん よい 品（店の ランク 17 の c12as_ も 入る。tools/sim-ch9.mjs の ACTS9）・
+//     2秒・人が えらぶ 間は 待つ。はかり方は tools/sim-r110.mjs と おなじ（win … 勝ちやすさ・dmg … 技ごとの ダメージ）
 //   つかいかた:
-//     node tools/sim-ch12.mjs win [回数] [elder,pocket,octopus] [やり方,…]   … 勝ちやすさの 表（4つ 同時に 回す）
-//       やり方 … p4:know・p4:plain・p4:easy・p4:auto・p4:blind・k1fam:know・k1npc:know・k2npc:know・p2:know・p3:know・p5:know・solo:know
-//       （ない 時は RUNS12。PAR=4 … 同時に 回す 数）
-//     node tools/sim-ch12.mjs dmg [回数] [pocket,octopus]   … ボスの 技ごとの ダメージ（物さしの 4人・知って いる 人。sim-r110.mjs の dmg と おなじ）
-//     LOG=1 BOSS=octopus MODE=know SEED=1 PARTY=p4 node tools/sim-ch12.mjs … 1回だけ ようすを 出す
+//     node tools/sim-ch12.mjs win [回数] [elder,pocket,octo] [やり方,…]   … 勝ちやすさの 表（PAR=4 … 同時に 回す 数）
+//       やり方 … p4:know・p4:plain・p4:easy・p4:auto・p4:blind・k1fam:know・k1npc:know・k2npc:know・p2:know・p3:know・p5:know・solo:know（ない 時は RUNS12）
+//     node tools/sim-ch12.mjs dmg [回数] [elder,pocket,octo]   … ボスの 技ごとの ダメージ（物さしの 4人・知って いる 人）
+//     LOG=1 BOSS=octo MODE=know SEED=1 PARTY=p4 node tools/sim-ch12.mjs … 1回だけ ようすを 出す
+//     KIT=star … 物さしでは なく CH12_KIT の ★装備で（第3部の さいごの ★5 ＋ ボスの 品）
 //   めやす（docs/plan-sim-vs-real.md・docs/plan-r110-power.md の 3）:
 //     人4人の 知って いる 人 6〜7わり・4〜6分。単体攻撃 … いちばん HP の 少ない 人の 45% まで・全体攻撃 … 30% まで
-//     人数（1人＋仲間3・2人・5人）も 5わり いじょう（5人は 9わりを こえない）
-//   一本道 … 第2章の 7つの 音（スピカの ごほうび 6つ）＋ 第3章の ごほうび 4つ（c11_act1〜4）を いつも 入れる
-process.env.KIT = process.env.KIT || 'shop';
-const { CH9_IDS, LV9, NEED9_HOOKS, STATS9_HOOKS, MODES9, ch9Run, summary9 } = await import('./sim-ch9.mjs');
+//     人数（1人＋仲間3・2人・5人）も 5わり いじょう（5人は 9わりを こえない）。森の長老は 知って いる 人なら ほぼ 勝てる
+//   一本道 … 第2章の 7つの 音（スピカの ごほうび 6つ）＋ 第3章の ごほうび 4つ（c11_act1〜4）を いつも 入れる（CH12_FLAGS）
+const STAR12 = process.env.KIT === 'star';
+if (!STAR12) process.env.KIT = process.env.KIT || 'shop';
+const { CH9_IDS, LV9, CH9_KIT, MODES9, NEED9_HOOKS, STATS9_HOOKS, ch9Run, summary9 } = await import('./sim-ch9.mjs');
 const { ORDER_FLAGS, ORDER_LABEL, ORDERS_OF } = await import('./sim-ch10.mjs');
 const { CH10_NOTES } = await import('./sim-ch11.mjs');
 await import('./sim-easy.mjs');
 const { dualPlan } = await import('./sim-ch6.mjs');
+const { FIXED_ENCOUNTERS } = await import('../public/js/shared/data/encounters.js');
+const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
+const { C11D_ACT0, C11D } = await import('../public/js/shared/maps/c11d-flags.js');
+const { C11B_B } = await import('../public/js/shared/maps/c11b-flags.js');
+const { C11C_B } = await import('../public/js/shared/maps/c11c-flags.js');
 const { C12A_BATTLE_B: C12A_BATTLE } = await import('../public/js/shared/data/c12a-names-b.js');
 const { c12aState, knowTarget, trioOf, legsUp, bodyOf } = await import('../public/js/shared/battle-c12a.js');
-const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
-const { FIXED_ENCOUNTERS } = await import('../public/js/shared/data/encounters.js');
 
-Object.assign(CH9_IDS, { elder: C12A_BATTLE.elder, pocket: C12A_BATTLE.pocket, octopus: C12A_BATTLE.octopus });
-// 森の 長老（elder。Lv128。力くらべ。知って いる 人なら ほぼ 勝てる）
-export const CH12A_LV = { elder: 128, pocket: 128, octopus: 129 };
-Object.assign(LV9, CH12A_LV);
-// 一本道 … 第2章の 7つの 音 ＋ 第3章の 4つの ごほうび（ながれ星・名前をよぶ声・ふたりの光・八つの音のうた）
-export const C12A_FLAGS = [...CH10_NOTES, 'c11_act1', 'c11_act2', 'c11_act3', 'c11_act4'];
-Object.assign(ORDER_FLAGS, { c12a: { elder: [...C12A_FLAGS], pocket: [...C12A_FLAGS], octopus: [...C12A_FLAGS] } });
+// 決まった 戦いの id
+//   elder … 森の長老（ミドリナの 森の おく。Lv128。力比べ）・pocket … 中ボス「ポケット団」（砂に うもれた 船の 船倉。Lv128）・
+//   octo … ボス「ポケット団と 大ダコ」（カモメ港の 進水式。Lv129）
+export const CH12_IDS = { elder: C12A_BATTLE.elder, pocket: C12A_BATTLE.pocket, octo: C12A_BATTLE.octopus };
+export const CH12A_LV = { elder: 128, pocket: 128, octo: 129 };
+// その ころの ★装備（[武器, よろい, たて, 頭, アクセ]。null は 店の いちばん よい 品）… KIT=star の 時だけ
+//   第3部の さいごの ころ（女王の ころの ★5 ＋ 女王・中ボスの 品）。第1幕は 物語の 宝箱に 装備が なく、ボスも 装備を 落とさない（6-0）。
+//   よろい・たての ない 所は 店の ランク 17（潮風の 品）が 入る
+export const CH12_KIT = {
+  pocket: {
+    hero: ['c8s_star_sword', 'c11dt_eight_mail', 'c11dt_shadow_shield', 'c10it_cloud_helm', 'c11db_queen_tiara'],
+    daikenja: ['c9b_owl_staff', 'c11dt_moon_robe', null, 'c10gt_flower_hat', 'c11db_duo_ribbon'],
+    god_hand: ['c9at_star_claw', 'c11dt_prism_gi', null, 'c10wt_quiet_helm', 'c11cb_gear_badge'],
+    high_priest: ['c9b_owl_staff', 'c11ct_hall_robe', 'c11bt_moon_shield', 'c7l_kingdom_crown', 'c11bb_oboro_sash'],
+  },
+};
+CH12_KIT.octo = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, k]) => [job, [...k]]));
+CH12_KIT.elder = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, k]) => [job, [...k]]));
+// リーダーが 持って いる フラグ（第3部の ごほうび ぜんぶ ＋ 第3部 クリア）
+export const CH12_FLAGS = [...CH10_NOTES, C11B_B.act1, C11C_B.act2, C11D_ACT0, C11D.act4];
+// B班の 前の 名前（テスト）
+export const C12A_FLAGS = CH12_FLAGS;
+
+// 戦いが ある（FIXED_ENCOUNTERS に ある）か
+export const ch12Ready = (boss) => !!(CH12_IDS[boss] && FIXED_ENCOUNTERS[CH12_IDS[boss]]);
+// ch9Run の 表に 入れる（なんど よんでも よい）
+export function registerCh12() {
+  for (const [boss, id] of Object.entries(CH12_IDS)) {
+    if (!id) continue;
+    CH9_IDS[boss] = id;
+    LV9[boss] = CH12A_LV[boss];
+    CH9_KIT[boss] = CH12_KIT[boss];
+  }
+}
+registerCh12();
+Object.assign(ORDER_FLAGS, { c12a: Object.fromEntries(Object.keys(CH12_IDS).map((k) => [k, [...CH12_FLAGS]])) });
 ORDER_LABEL.c12a = '一本道';
-Object.assign(ORDERS_OF, { elder: ['c12a'], pocket: ['c12a'], octopus: ['c12a'] });
+for (const k of Object.keys(CH12_IDS)) ORDERS_OF[k] = ['c12a'];
 
-// 知って いる 人の 合体技: この 幕の ねらい（ポケット団 … 名のりの 間は ニャンジ・ほかは HP の 少ない 人 ／ 大ダコ … 足から）
+// 1回 戦う（ch9Run に 第4部の フラグを わたす。kit は 物さし〈'shop'〉。KIT=star の 時は ★装備）
+const KIT12 = STAR12 ? true : 'shop';
+export function ch12Run(boss, lv, mode, seed, opts = {}) {
+  registerCh12();
+  return ch9Run(boss, lv ?? CH12A_LV[boss], mode, seed, { flags: CH12_FLAGS, kit: KIT12, react: 2000, ...opts });
+}
+// N回
+export function ch12Batch(boss, mode, N, { party = 'p4', react, lv = CH12A_LV[boss], tactics } = {}) {
+  const res = [...Array(N).keys()].map((i) => ch12Run(boss, lv, mode, 9090 + i * 7919, { party, ...(react !== undefined ? { react } : {}), ...(tactics ? { tactics } : {}) }));
+  return { res, ...summary9(res) };
+}
+
+// 知って いる 人の 合体技: この 幕の ねらい（ポケット団 … 名乗りの 間は ニャンジ・ほかは HP の 少ない 人 ／ 大ダコ … 足から）
 const knowAct12 = MODES9.know.act;
 MODES9.know.act = (b, a, boss) => {
   const st = c12aState(b);
@@ -46,7 +92,7 @@ MODES9.know.act = (b, a, boss) => {
 };
 STATS9_HOOKS.push((b) => {
   const st = c12aState(b);
-  if (!st) return {};
+  if (!st || st.kind === 'elder') return {};
   if (st.kind === 'pocket') {
     const tr = trioOf(b);
     return { pWarn: st.warns, pNano: st.nanoris, pGuard: st.guarded, pCat: st.catHits, pDuo: st.duoHits, pOut: st.outs.length, pCat1: st.outs[0] === 'nyanji' ? 1 : 0, pHp: tr.reduce((t, e) => t + Math.max(0, e.hp), 0) / Math.max(1, tr.reduce((t, e) => t + e.maxHp, 0)) };
@@ -56,16 +102,14 @@ STATS9_HOOKS.push((b) => {
 });
 export function c12aText(res) {
   const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length;
-  if (res.some((r) => r.pWarn !== undefined)) return `  前ぶれ${avg('pWarn').toFixed(1)} 名のり${avg('pNano').toFixed(1)}(固い${avg('pGuard').toFixed(1)}) ねこ${avg('pCat').toFixed(0)} 2人${avg('pDuo').toFixed(0)} 下がる${avg('pOut').toFixed(1)}(ねこ先${avg('pCat1').toFixed(2)}) のこり${(avg('pHp') * 100).toFixed(0)}%`;
+  if (res.some((r) => r.pWarn !== undefined)) return `  前ぶれ${avg('pWarn').toFixed(1)} 名乗り${avg('pNano').toFixed(1)}(固い${avg('pGuard').toFixed(1)}) ねこ${avg('pCat').toFixed(0)} 2人${avg('pDuo').toFixed(0)} 下がる${avg('pOut').toFixed(1)}(ねこ先${avg('pCat1').toFixed(2)}) のこり${(avg('pHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.oLeg !== undefined)) return `  足${avg('oLeg').toFixed(1)}本 本体へ(足が いる 間${avg('oBefore').toFixed(0)}・あと${avg('oAfter').toFixed(0)}) のこり${(avg('oHp') * 100).toFixed(0)}%`;
   return '';
 }
 
 export const RUNS12 = ['p4:know', 'p4:plain', 'p4:easy', 'p4:auto', 'k1fam:know', 'k1npc:know', 'k2npc:know', 'p2:know', 'p3:know', 'p5:know', 'solo:know'];
-const seedOf = (i) => 9090 + i * 7919;
-const flagsOf = (boss) => ORDER_FLAGS.c12a[boss];
 export function runBatch12(boss, mode, party, N, opts = {}) {
-  const res = [...Array(N).keys()].map((i) => ch9Run(boss, LV9[boss], mode, seedOf(i), { party, flags: flagsOf(boss), react: Number(process.env.REACT || 2000), kit: 'shop', ...opts }));
+  const res = [...Array(N).keys()].map((i) => ch12Run(boss, LV9[boss], mode, 9090 + i * 7919, { party, react: Number(process.env.REACT || 2000), ...opts }));
   return { ...summary9(res), res };
 }
 const bossName = (boss) => MONSTERS[FIXED_ENCOUNTERS[CH9_IDS[boss]].group[0][0]]?.name || boss;
@@ -73,10 +117,10 @@ const bossName = (boss) => MONSTERS[FIXED_ENCOUNTERS[CH9_IDS[boss]].group[0][0]]
 if (process.argv[1]?.endsWith('sim-ch12.mjs')) {
   const cmd = process.argv[2] || 'win';
   const N = Number(process.argv[3] || 20);
-  const bosses = !process.argv[4] || process.argv[4] === 'all' ? ['pocket', 'octopus'] : process.argv[4].split(',');
+  const bosses = (!process.argv[4] || process.argv[4] === 'all' ? ['elder', 'pocket', 'octo'] : process.argv[4].split(',')).map((x) => (x === 'octopus' ? 'octo' : x));
   if (process.env.LOG) {
-    const boss = process.env.BOSS || 'octopus';
-    console.log(ch9Run(boss, Number(process.env.LV || LV9[boss]), process.env.MODE || 'know', Number(process.env.SEED || 1), { log: true, party: process.env.PARTY || 'p4', flags: flagsOf(boss), kit: 'shop' }));
+    const boss = process.env.BOSS === 'octopus' ? 'octo' : process.env.BOSS || 'octo';
+    console.log(ch12Run(boss, Number(process.env.LV || LV9[boss]), process.env.MODE || 'know', Number(process.env.SEED || 1), { log: true, party: process.env.PARTY || 'p4' }));
   } else if (cmd === 'one') {
     // 子の 仕事: node tools/sim-ch12.mjs one N boss party:mode → JSON 1行
     const [party, mode] = process.argv[5].split(':');

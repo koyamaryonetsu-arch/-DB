@@ -29,12 +29,14 @@ import {
   ITEMS_C12A, C12A_SHOP_WEAPONS, C12A_SHOP_ARMOR, C12A_SHOP_TOOLS, C12A_KAMOME_ADD, C12A_CRATER_ADD, C12A_WEAPON_K, C12A_SHOP_K, TAKO_INK,
 } from '../public/js/shared/data/items-c12a.js';
 import { C11D_SHOP_K } from '../public/js/shared/data/items-c11d.js';
+import { SHOP_RANK_K } from '../public/js/shared/data/shop-rank.js';
+import { REGION_NAMES } from '../public/js/shared/data/rare-loot.js';
 import { C12A_BOSS_HINTS, C12A_HINT_WHO } from '../public/js/shared/data/boss-hints-c12a.js';
 import {
   c12aConf, c12aTurnStart, c12aAfter, c12aDamage, c12aEffect, c12aPub, c12aTell, trioOf, memberOf, bodyOf, legsOf, legsUp, octoAtkK, knowTarget, MOTTO, MOTTO_END,
 } from '../public/js/shared/battle-c12a.js';
 import { ch9Run, ch9Party, LV9 } from '../tools/sim-ch9.mjs';
-import { CH12A_LV, C12A_FLAGS } from '../tools/sim-ch12.mjs';
+import { CH12A_LV, C12A_FLAGS, CH12_IDS, CH12_FLAGS, ch12Ready } from '../tools/sim-ch12.mjs';
 import { ORDER_FLAGS } from '../tools/sim-ch10.mjs';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { battleBgSpec } from '../public/js/client/render/battlefx.js';
@@ -49,7 +51,7 @@ const groupOf = (id) => FIXED_ENCOUNTERS[id].group.flatMap(([sp, n]) => Array(n)
 const FLAGS = Object.fromEntries(['c9_child', 'c9_act1', 'c9_song1', ...C12A_FLAGS].map((f) => [f, true]));
 // kinds … 味方の 種類（'player' 家族の キャラ・'support' 酒場の 人・'monster' 魔物の 仲間）
 function battle({ id = C12A_BATTLE.pocket, kinds = ['player', 'player', 'player', 'player'], seed = 3 } = {}) {
-  const key = Object.keys(C12A_BATTLE).find((k) => C12A_BATTLE[k] === id);
+  const key = Object.keys(CH12_IDS).find((k) => CH12_IDS[k] === id);
   const four = ch9Party(key, CH12A_LV[key], 'shop');
   const allies = kinds.map((k, i) => ({ char: structuredClone(four[i % 4]), kind: k, controller: k === 'player' ? `sim${i}` : null, auto: true, tactics: 'balanced' }));
   return new Battle({ rng: makeRng(seed), boss: true, canFlee: false, allies, enemies: groupOf(id), hooks: { leaderFlag: (f) => !!FLAGS[f] } });
@@ -69,7 +71,10 @@ test('名前の 約束: 戦いの id（c12a_pocket・c12a_octopus）・中みの
   }
   assert.equal(FIXED_C12A[C12A_BATTLE.pocket].bg, C12A_BG_B.ship);
   assert.equal(FIXED_C12A[C12A_BATTLE.octopus].bg, C12A_BG_B.port);
-  assert.deepEqual(CH12A_LV, { elder: 128, pocket: 128, octopus: 129 });
+  assert.deepEqual(CH12A_LV, { elder: 128, pocket: 128, octo: 129 });
+  assert.deepEqual(CH12_IDS, { elder: 'c12a_elder', pocket: 'c12a_pocket', octo: 'c12a_octopus' });
+  assert.ok(['elder', 'pocket', 'octo'].every(ch12Ready));
+  assert.equal(C12A_FLAGS, CH12_FLAGS);
   assert.deepEqual(ORDER_FLAGS.c12a.pocket, C12A_FLAGS);
   assert.ok(isPart3(C12A_TAKO) && isPart3(C12A_MUSA), '第4部の ボス戦は 時代の 倍率を かけない');
 });
@@ -80,6 +85,7 @@ test('ふつうの 魔物 6しゅ: region 7・Lv127〜129・どれも 仲間に 
   for (const sp of C12A_MINIONS) {
     const m = MONSTERS[sp];
     assert.ok(m && !m.boss && m.region === 7 && m.lv >= 127 && m.lv <= 129, sp);
+    assert.equal(REGION_NAMES[m.region], 'まだ見ぬ大陸');
     const f = MONSTER_FRIENDS[sp];
     assert.ok(f === FRIENDS_C12A[sp] && f.rate > 0 && f.noFamily && f.mix?.length && f.names.length === 4, `${sp}: 仲間`);
     const g = Object.values(f.growth).reduce((s, v) => s + v, 0);
@@ -296,7 +302,7 @@ test('人数で 合わせる: ひとり（solo）・仲間なしの 2人・3人�
 
 // ───────────── 強さ ─────────────
 test('強さ: 物さしの 4人（店の いちばん よい 品・知って いる 人・2秒）で 勝てる 時も 負ける 時も ある・長さ 3〜8分（tools/sim-ch12.mjs）', { timeout: 600000 }, () => {
-  for (const key of ['pocket', 'octopus']) {
+  for (const key of ['pocket', 'octo']) {
     const res = [0, 1, 2, 3, 4, 5].map((i) => ch9Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c12a[key], react: 2000, kit: 'shop' }));
     const wins = res.filter((r) => r.outcome === 'win');
     assert.ok(wins.length >= 2 && wins.length <= 6, `${key}: ${wins.length}/6`);
@@ -347,6 +353,7 @@ test('店の ランク 17: 武器 6・防具 5（★1・ランク10・k）・前
   }
   assert.ok(C12A_WEAPON_K.lo >= 2.1 && C12A_WEAPON_K.hi <= 2.28);
   assert.ok(C12A_SHOP_K.lo > C11D_SHOP_K.hi, '前の 幕の 店より 1だん 上');
+  assert.deepEqual(C12A_SHOP_K, SHOP_RANK_K[17], 'Z班の 店の ランク 17 の k（data/shop-rank.js）と 同じ');
   assert.ok(ITEMS.c12as_sword.atk > ITEMS.c9bs_sword.atk && ITEMS.c12as_axe.atk > ITEMS.c9bs_axe.atk && ITEMS.c12as_staff.atk > ITEMS.c9bs_staff.atk);
   assert.ok(ITEMS.c12as_sword.atk <= ITEMS.c8s_star_sword.atk, '★5 の 剣より 上に しない');
   assert.ok(ITEMS.c12as_mail.def > ITEMS.c11ds_mail.def && ITEMS.c12as_robe.def > ITEMS.c11ds_robe.def && ITEMS.c12as_shield.def > ITEMS.c11ds_shield.def && ITEMS.c12as_helm.def > ITEMS.c11ds_helm.def);
