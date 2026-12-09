@@ -22,6 +22,9 @@ import { applyCh11c, CH11C_PROGRESS, CH11C_OBJECTIVE_TARGETS, CH11C_OBJECTIVE_TA
 // 第104回 A班: 第4幕「かがやきの女王と、八つめの音」（story-c11d.js。第3部の さいごの 幕）
 import { C11D_LINE } from '../maps/c11d-flags.js';
 import { applyCh11d, CH11D_PROGRESS, CH11D_OBJECTIVE_TARGETS, CH11D_OBJECTIVE_TALK, C11D_OBJ } from './story-c11d.js';
+// 第120回 Z班: 第4部 第1幕が 開くと、第3部 クリアの 目標が「カモメ港へ行こう（流れついた手紙が届いた）」（story-c12.js）。
+//   開いた あとは 前の 文「第3部　クリア！…」を 表から ぬく（ログインの 時に progress.js の repairObjective が なおす）
+import { part3ClearObjective, isPart3EndOld } from './story-c12.js';
 
 // ───── 第1幕「星の船と、星座の島」を 開ける 切りかえ（17-5・17-6。第100回 A班）─────
 // ★ B班（戦い）を 取りこんで つなぐ 時に true に する（false … 今の まま。第2章 クリアの 目標は「第3部　第3章へ（続きはアップデートで！）」・
@@ -92,15 +95,15 @@ export const CH11_PROGRESS = [
   ...(OPEN_A ? CH11A_PROGRESS.filter(([, t]) => dropOld1(OPEN_B)(t)) : []),
   ...(OPEN_B ? CH11B_PROGRESS.filter(([, t]) => dropOld2(OPEN_C)(t)) : []),
   ...(OPEN_C ? CH11C_PROGRESS.filter(([, t]) => dropOld3(OPEN_D)(t)) : []),
-  ...(OPEN_D ? CH11D_PROGRESS : []),
+  ...(OPEN_D ? CH11D_PROGRESS.filter(([, t]) => !isPart3EndOld(t)) : []),
 ];
 export const CH11_OBJECTIVE_TARGETS = {
   ...(OPEN_A ? pick(CH11A_OBJECTIVE_TARGETS, dropOld1(OPEN_B)) : {}), ...(OPEN_B ? pick(CH11B_OBJECTIVE_TARGETS, dropOld2(OPEN_C)) : {}),
-  ...(OPEN_C ? pick(CH11C_OBJECTIVE_TARGETS, dropOld3(OPEN_D)) : {}), ...(OPEN_D ? CH11D_OBJECTIVE_TARGETS : {}),
+  ...(OPEN_C ? pick(CH11C_OBJECTIVE_TARGETS, dropOld3(OPEN_D)) : {}), ...(OPEN_D ? pick(CH11D_OBJECTIVE_TARGETS, (t) => !isPart3EndOld(t)) : {}),
 };
 export const CH11_OBJECTIVE_TALK = {
   ...(OPEN_A ? pick(CH11A_OBJECTIVE_TALK, dropOld1(OPEN_B)) : {}), ...(OPEN_B ? pick(CH11B_OBJECTIVE_TALK, dropOld2(OPEN_C)) : {}),
-  ...(OPEN_C ? pick(CH11C_OBJECTIVE_TALK, dropOld3(OPEN_D)) : {}), ...(OPEN_D ? CH11D_OBJECTIVE_TALK : {}),
+  ...(OPEN_C ? pick(CH11C_OBJECTIVE_TALK, dropOld3(OPEN_D)) : {}), ...(OPEN_D ? pick(CH11D_OBJECTIVE_TALK, (t) => !isPart3EndOld(t)) : {}),
 };
 
 // ───── story.js から: だいほんを まぜる（幕が 開いて いない 間は、くぼ地で ガンツと 話しても 始まらない）─────
@@ -111,5 +114,6 @@ export function applyCh11(SCRIPTS, STORY_SCRIPTS) {
   // 第103回 A班: 第3幕（PART3_C11C_OPEN が false の 間は、名前の 塔の 前に アルゴルは 来ない）
   applyCh11c(SCRIPTS, STORY_SCRIPTS, { title: c11cTitleSteps, open: OPEN_C, act3Obj: act3ClearObjective(OPEN_D) });
   // 第104回 A班: 第4幕（PART3_C11D_OPEN が false の 間は、王宮の 大とびらの 中へ 入れない）
-  applyCh11d(SCRIPTS, STORY_SCRIPTS, { title: c11dTitleSteps, open: OPEN_D });
+  // 第120回 Z班: act4Obj … 第3部 クリアの 目標の 文（第4部の 幕が 開くと かわる。story-c12.js）
+  applyCh11d(SCRIPTS, STORY_SCRIPTS, { title: c11dTitleSteps, open: OPEN_D, act4Obj: part3ClearObjective() });
 }

@@ -10,7 +10,7 @@ const PART2_PREFIX = ['overworld_past', 'toki_shrine', 'toki_ruin', 'hoshimichi'
 PART2_PREFIX.push('c8r_');
 
 export function isPart2Map(mapId, map = null) {
-  if (isPart3Map(mapId, map)) return false;
+  if (isPart3Map(mapId, map) || isPart4Map(mapId, map)) return false;
   if (map && typeof map.past === 'boolean') return true;
   const id = String(mapId || map?.id || '');
   return PART2_PREFIX.some((p) => id.startsWith(p));
@@ -27,6 +27,20 @@ export function isPart3Map(mapId, map = null) {
 export const isPart3Track = (id) => PART3_PREFIX.some((p) => String(id || '').startsWith(p));
 // 第3部の ふつうの 戦いの 曲（F班が 作ったら TRACKS に 入る。まだ ない 間は 下の battleBgm が battle に もどす）
 export const PART3_BATTLE = 'battle3';
+
+// 第120回 Z班: 第4部（第4部 第1章〜。中の 名前は c12〜c14）の 場所。この 名前で はじまる マップ（c12a_… など）
+//   曲は F班が 作る（第1幕の 曲の id は shared/maps/c12a-flags.js の C12A_TRACKS。どれも c12 で はじまる。
+//   F班は client/audio-c12a.js の C12A_TRACKS を client/audio.js の さいご〈overlayTracks(TRACKS, C11D_TRACKS) の あと〉で まぜる）。
+//   今は 第4部の マップが ない ので、鳴り方は かわらない
+export const PART4_PREFIX = ['c12', 'c13', 'c14'];
+export function isPart4Map(mapId, map = null) {
+  const id = String(mapId || map?.id || '');
+  return PART4_PREFIX.some((p) => id.startsWith(p));
+}
+// 第4部の 曲の id か（c12a_open など）
+export const isPart4Track = (id) => PART4_PREFIX.some((p) => String(id || '').startsWith(p));
+// 第4部の ふつうの 戦いの 曲（F班が 作ったら TRACKS に 入る。まだ ない 間は battle。第3部の battle3 には しない）
+export const PART4_BATTLE = 'battle4';
 
 // 強敵（ボスでは ない）: 宝の地図の 洞窟（tm_）・ひみつのダンジョン（sd_）・モンスター闘技場・
 //   物語の きまった 戦い（闘技場の 試合・たのまれごとの 戦い・待ちぶせ など。サーバーの story）・ボスの しるしの ある 魔物が まざった 戦い
@@ -47,6 +61,8 @@ export function battleBgm({ snapBgm = null, boss = false, story = false, mapId =
   if (snapBgm && snapBgm !== 'battle') return snapBgm;
   if (!snapBgm && boss) return 'boss';
   if (isStrongBattle({ mapId, boss, story, enemies, monsters }) && has('battle_strong')) return 'battle_strong';
+  // 第4部（第120回 Z班。曲が できるまでは battle。第3部の battle3 には しない）
+  if (isPart4Map(mapId, map)) return has(PART4_BATTLE) ? PART4_BATTLE : 'battle';
   // 第3部（曲が できるまでは battle。第2部の battle2 には しない）
   if (isPart3Map(mapId, map)) return has(PART3_BATTLE) ? PART3_BATTLE : 'battle';
   if (isPart2Map(mapId, map) && has('battle2')) return 'battle2';

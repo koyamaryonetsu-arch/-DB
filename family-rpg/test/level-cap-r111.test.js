@@ -20,7 +20,7 @@ const old = (lv) => (lv <= 1 ? 0 : Math.round((6 * Math.pow(lv - 1, 2.5) + 6 * (
 
 test('第111回 L班: レベルの 上限は 180。ゲストの 上限（126）は 変わらない', () => {
   assert.equal(MAX_LEVEL, 180);
-  assert.equal(GUEST_MAX_LEVEL, 126);
+  assert.equal(GUEST_MAX_LEVEL, 129); // 第120回 Z班: 第4部で 126 → 129
   // monsterLevelCap の max を わたさない 時（酒場の 画面）も MAX_LEVEL と 同じ
   assert.equal(monsterLevelCap({ level: 1 }, MONSTERS), MAX_LEVEL);
   assert.equal(monsterLevelCap({ species: 'pururin', level: 1 }, MONSTERS), MAX_LEVEL, 'ranked なし');

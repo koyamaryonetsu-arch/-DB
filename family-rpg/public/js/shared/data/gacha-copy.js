@@ -10,7 +10,7 @@
 //   ・ちょっと 楽しい 物（見た目・武器の 光〈client/render/weaponfx.js は look で きまる〉）は もとの まま
 //   ・ガチャの 中み・とびらの 数・ライバルの「もう 持って いる」は もとの id で 数える（orig）
 import { ITEMS, EQUIP_RANKS } from './items.js';
-import { RECIPE_OPEN } from './forge.js';
+import { storyShopRank, equipRankOfShop } from './shop-rank.js';
 
 // 写しの ランク（この 中から えらぶ）
 export const COPY_RANKS = [2, 4, 6, 8, 10];
@@ -22,30 +22,30 @@ export const origOf = (id) => ITEMS[id]?.orig || ITEMS[id]?.base || id;
 const CAT_K = { sword: 1, axe: 1.1, dagger: 0.72, spear: 0.92, claw: 0.9, whip: 0.85, staff: 0.36, fan: 0.66, boomerang: 0.62, bat: 0.95 };
 const ARMOR_K = { cloth: 1, heavy: 1.65, robe: 1.1, gi: 1.2 };
 const SELL = [0, 60, 150, 300, 600, 1000, 1500, 2100, 2800, 3600, 4500];
-const sword = (r) => EQUIP_RANKS[r - 1]?.sword || 0;
-const cloth = (r) => EQUIP_RANKS[r - 1]?.cloth || 0;
+// 第120回 Z班: 店の ランク 11〜17（第3部・第4部）が 来ても 装備の ランク 10 の 強さ（data/shop-rank.js の equipRankOfShop）
+const sword = (r) => EQUIP_RANKS[equipRankOfShop(r) - 1]?.sword || 0;
+const cloth = (r) => EQUIP_RANKS[equipRankOfShop(r) - 1]?.cloth || 0;
 // 写しに のこす 戦いで ない 物
 //   作品（work）・形（shape）は 写しに 持たせない（作品の 品の 数え方・ガチャの 中み・形がえ は もとの 品だけ。作品の 名前は copyWork）
 const KEEP_KEYS = ['name', 'type', 'cat', 'armorType', 'helm', 'look', 'grade'];
 
 // その 人の 今の 店の いちばん よい 品の ランク（data/forge.js の RECIPE_OPEN ＝ 店の 品ぞろえと 同じ ころの しるし）
+//   第120回 Z班: 第3部・第4部の 店の ランク（14〜17）も 返す（data/shop-rank.js の storyShopRank）。写しの ランクは 下で 10 に まるめる
 export function shopRankNow(c) {
-  const has = (f) => !!c?.flags?.[f];
-  let best = 2;
-  for (const [r, f] of Object.entries(RECIPE_OPEN)) if ((!f || has(f)) && Number(r) > best) best = Number(r);
-  return best;
+  return storyShopRank(c);
 }
-// 写しの ランク（もとの 品の ランクより 上に しない）
+// 写しの ランク（もとの 品の ランクより 上に しない。店の ランク 11〜 は 装備の ランク 10）
 export function copyRankFor(c, orig) {
-  const top = Math.min(shopRankNow(c), ITEMS[orig]?.rank || 10);
+  const top = Math.min(equipRankOfShop(shopRankNow(c)), ITEMS[orig]?.rank || 10);
   let r = COPY_RANKS[0];
   for (const x of COPY_RANKS) if (x <= top) r = x;
   return r;
 }
 
 // 写しの 品を 1つ 作る（もとの 品の データから）
-export function makeCopyItem(orig, r) {
+export function makeCopyItem(orig, r0) {
   const o = ITEMS[orig];
+  const r = equipRankOfShop(r0); // 第120回 Z班: 店の ランク 11〜 を わたされても 装備の ランク（〜10）
   const it = { src: 'r88', orig, noForge: true, gacha: false, rank: r, rarity: o.rarity, price: 0 };
   for (const k of KEEP_KEYS) if (o[k] !== undefined) it[k] = o[k];
   if (o.work) it.copyWork = o.work;
