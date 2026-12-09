@@ -72,8 +72,8 @@ async function rewarded(c, qd, talk, again) {
 // ───── しくみ ─────
 test('しくみ: 2つの 新しい たのまれごと（最後の 2系統）・地下の川の 岸だけ（墓場には 置かない）・42 は c9_act3・43 は c9_act4 の あとだけ・フラグは 1つに 2こ', () => {
   assert.equal(WORK10_QUESTS.length, 2);
-  assert.equal(FAMILY_QUESTS.length, 43);
-  assert.deepEqual(FAMILY_QUESTS.slice(41), WORK10_QUESTS);
+  assert.equal(FAMILY_QUESTS.length, 46); // 第120回: 44〜46 が うしろに ふえた
+  assert.deepEqual(FAMILY_QUESTS.slice(41, 43), WORK10_QUESTS);
   assert.deepEqual(FAMILY_QUESTS.slice(38, 41), WORK9_QUESTS);
   assert.deepEqual(WORK10_QUESTS.map((x) => x.roots), [['samurai_kid'], ['musabetsu_student']]);
   assert.deepEqual(WORK10_QUESTS.map((x) => x.legend), ['ryujin_samurai', 'hiryu_master']);

@@ -58,7 +58,8 @@ export class Bot {
         }
         if (!m.spectator) {
           const last = m.steps[m.steps.length - 1];
-          const choice = last && last[0] === 'choice' ? this.choice : undefined;
+          // 第120回 A班: 文字を 入れる まど（askText）は this.text（ない 時は 何も 入れない）
+          const choice = last && last[0] === 'choice' ? this.choice : last && last[0] === 'askText' ? (this.text ?? '') : undefined;
           this.queue.push(() => this.world.handle(this.s, { t: 'ack', runId: m.runId, choice }, this.conn));
         }
         break;

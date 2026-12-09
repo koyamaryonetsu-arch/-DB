@@ -1,7 +1,7 @@
 // だいほんの さいせい（メッセージ・えらぶ・えんしゅつ）
 import { el } from './dom.js';
 import { paintRare } from './rarity.js';
-import { ListMenu } from './dom.js';
+import { ListMenu, askText } from './dom.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
 import { npcSprite } from '../field.js';
@@ -52,7 +52,8 @@ export class ScriptPlayer {
             this.closeDialog();
           }
           if (gen !== this.gen) return; // とちゅうで リセットされた
-          if (step[0] === 'choice') choice = r;
+          // 第120回 A班: 文字を 入れる（askText）の 答えも 同じ 形で かえす
+          if (step[0] === 'choice' || step[0] === 'askText') choice = r;
         }
         if (!msg.spectator) this.game.net.send({ t: 'ack', runId: msg.runId, choice });
       }
@@ -93,6 +94,11 @@ export class ScriptPlayer {
         if (a[3]?.kind === 'rival') return rivalPop(this, a[3], a[1], msg.spectator, msg.who);
         if (a[3] && typeof a[3] === 'object') return paperPop(this, a[3], a[1], msg.spectator, msg.who);
         return this.choice(this.fill(a[0], msg), a[1], msg.spectator, msg.who, a[2]);
+      // 第120回 A班: 文字を 入れる まど（第4部の 船の 名前）。見て いる なかまは 待つだけ
+      case 'askText':
+        if (msg.spectator) return null;
+        this.closeDialog();
+        return askText(g.input, { title: a[0], max: a[1]?.max || 8, placeholder: a[1]?.placeholder || '' }).then((v) => v ?? '');
       case 'fade': return g.fade(a[0] === 'out');
       case 'flash': return g.flash();
       case 'shake':

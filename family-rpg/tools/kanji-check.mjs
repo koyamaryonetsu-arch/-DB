@@ -789,6 +789,10 @@ export function gameFiles() {
     // 第104回 A班: 第3部 第3章 第4幕「かがやきの女王と、八つめの音」（世界と 物語）
     'public/js/shared/maps/c11d-flags.js', 'public/js/shared/data/story-c11d.js', 'public/js/shared/maps/c11d.js', 'public/js/shared/maps/c11d-rows.js',
     'public/js/shared/world/c11d-steps.js', 'public/js/client/c11d-view.js', 'public/js/client/render/tiles-c11d.js', 'public/js/client/render/c11d-npc-art.js',
+    // 第120回 A班: 第4部 第1章 第1幕「流れついた手紙」（世界と 物語）・お仕事いらい 44〜46（かりの 戦い c12a-stub.js は テストと 道具だけ）
+    'public/js/shared/maps/c12a-names.js', 'public/js/shared/data/story-c12a.js', 'public/js/shared/maps/c12a.js', 'public/js/shared/maps/c12a-rows.js',
+    'public/js/client/render/c12a-npc-art.js', 'public/js/shared/data/c12a-stub.js',
+    'public/js/shared/data/sidequests-work11.js', 'public/js/shared/maps/work-quests11.js',
     // 第101回 F班: 第3部 第3章 第1幕の 曲
     'public/js/client/audio-c11a.js',
     // 第102回 F班: 第3部 第3章 第2幕の 曲
@@ -797,6 +801,8 @@ export function gameFiles() {
     'public/js/client/audio-c11c.js',
     // 第104回 F班: 第3部 第3章 第4幕の 曲
     'public/js/client/audio-c11d.js',
+    // 第4部 F班: 第4部 第1章 第1幕の 曲
+    'public/js/client/audio-c12a.js',
     // 第101回 B班: 第3部 第3章 第1幕（魔物・星座のけもの・いかり船長・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c11a-names-b.js は A班が 消した）
     'public/js/shared/data/monsters-c11a.js', 'public/js/shared/data/abilities-c11a.js',
     'public/js/shared/data/encounters-c11a.js', 'public/js/shared/data/companions-c11a.js', 'public/js/shared/data/items-c11a.js', 'public/js/shared/data/boss-hints-c11a.js',
