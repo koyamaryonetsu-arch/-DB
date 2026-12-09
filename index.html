@@ -271,12 +271,12 @@
             <th class="col-other sortable" data-sort="otherAmount" data-colkey="otherAmount" title="保守会社が請け負った金額（税抜）">他社の金額</th>
             <th class="col-other" data-colkey="otherRate" title="他社の金額のうち、菱熱工業に支払われる割合">利率</th>
             <th class="col-other" data-colkey="otherFee" title="他社の金額 × 利率">菱熱への支払額</th>
-            <th class="sortable" data-sort="quoteDate" data-colkey="quoteDate"><span class="th-filter" data-filter="quoteDate"><span class="lbl-ryo">見積り提出日</span><span class="lbl-toho">見積り受領日</span></span></th>
+            <th class="sortable" data-sort="quoteDate" data-colkey="quoteDate"><span class="th-filter" data-filter="quoteDate"><span class="lbl-ryo">見積り提出日</span><span class="lbl-toho">見積り提出日</span></span></th>
             <th class="sortable" data-sort="workStartDate" data-colkey="workStartDate"><span class="th-filter" data-filter="workStartDate">作業開始日</span></th>
             <th class="col-ryo col-workapp" data-colkey="workapp"><span class="th-filter" data-filter="workapp" title="作業申請書: —（まだ）・📝 作成中・✅ 送付済。作業開始日まで7日以内で送っていなければ ⚠">申請書</span></th>
             <th class="sortable" data-sort="workEndDate" data-colkey="workEndDate"><span class="th-filter" data-filter="workEndDate">作業完了日</span></th>
-            <th class="sortable" data-sort="invoiceDate" data-colkey="invoiceDate"><span class="th-filter" data-filter="invoiceDate"><span class="lbl-ryo">請求書発行日</span><span class="lbl-toho">請求書受領日</span></span></th>
-            <th class="sortable" data-sort="paymentDate" data-colkey="paymentDate"><span class="th-filter" data-filter="paymentDate"><span class="lbl-ryo">入金日</span><span class="lbl-toho">支払日</span></span></th>
+            <th class="sortable" data-sort="invoiceDate" data-colkey="invoiceDate"><span class="th-filter" data-filter="invoiceDate"><span class="lbl-ryo">請求書発行日</span><span class="lbl-toho">請求書発行日</span></span></th>
+            <th class="sortable" data-sort="paymentDate" data-colkey="paymentDate"><span class="th-filter" data-filter="paymentDate"><span class="lbl-ryo">入金日</span><span class="lbl-toho">入金日</span></span></th>
             <th class="col-memo sortable" data-sort="memo" data-colkey="memo"><span class="th-filter" data-filter="memo">社内メモ</span></th>
             <th class="col-ryo col-advice sortable" data-sort="adviceNote" data-colkey="adviceNote"><span class="th-filter" data-filter="adviceNote" title="Plaud・LINE の記録が入る。AI の要約はしない・LINE 通知もしない">社内アドバイス</span></th>
           </tr>
@@ -794,7 +794,7 @@
             </div>
           </div>
           <div class="form-row" data-mode="full">
-            <label for="quoteDate"><span class="lbl-ryo">見積り提出日</span><span class="lbl-toho">見積り受領日</span></label>
+            <label for="quoteDate"><span class="lbl-ryo">見積り提出日</span><span class="lbl-toho">見積り提出日</span></label>
             <input type="text" id="quoteDate" class="smart-date" inputmode="numeric" placeholder="例 9/12">
           </div>
           <div class="form-row form-row-wide col-ryo urgent-row" data-mode="full">
@@ -850,11 +850,11 @@
             <input type="text" id="certNumber" placeholder="例: 12345-678">
           </div>
           <div class="form-row acct-row" data-mode="full">
-            <label for="invoiceDate"><span class="lbl-ryo">請求書発行日</span><span class="lbl-toho">請求書受領日</span></label>
+            <label for="invoiceDate"><span class="lbl-ryo">請求書発行日</span><span class="lbl-toho">請求書発行日</span></label>
             <input type="text" id="invoiceDate" class="smart-date" inputmode="numeric" placeholder="例 9/12">
           </div>
           <div class="form-row acct-row" data-mode="full">
-            <label for="paymentDate"><span class="lbl-ryo">入金日</span><span class="lbl-toho">支払日</span></label>
+            <label for="paymentDate"><span class="lbl-ryo">入金日</span><span class="lbl-toho">入金日</span></label>
             <input type="text" id="paymentDate" class="smart-date" inputmode="numeric" placeholder="例 9/12">
           </div>
         </div>

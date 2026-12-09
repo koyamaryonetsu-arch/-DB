@@ -541,6 +541,7 @@ body.user-toho #addCompanyBtn { display: none; }
 
 /* Status badges */
 .status-見積り中     { background: #fde68a; color: #78350f; }
+.status-仕様検討中   { background: #ede9fe; color: #5b21b6; }   /* 見積りの前・仕様を決めている（2026-12-09） */
 .status-請求済       { background: #fef3c7; color: #92400e; }
 .status-入金済       { background: #d1fae5; color: #065f46; }
 
@@ -3147,3 +3148,7 @@ html body #caseForm .form-sec.sec-closed { padding-bottom: 0; }
 .ms-senders input { width: 100%; min-width: 14em; }
 .acct-role { max-width: 8.5em; }
 .mst-apr-sw { white-space: nowrap; }
+
+/* 案件の通し番号（2026-12-09） */
+.case-no { display: block; font-size: 10px; color: #64748b; font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 2px; }
+.modal-sub .case-no { display: inline; font-size: 12px; margin: 0; }

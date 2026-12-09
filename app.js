@@ -34,7 +34,7 @@
   // プロジェクトは TOHO の案件だけ。ほかの会社では空調更新にする
   const fixProjectCategory = (cat, company) => (cat === 'プロジェクト' && company !== 'TOHOシネマズ' ? '空調更新' : cat);
   // 完了以降のステータス（黄/赤の遅延色を解除して通常表示に戻す）
-  const NO_COLOR_STATUSES = new Set(['対応済み', '完了', '請求済', '入金済', '他社対応', '観察']);   // 観察＝経過観察（2026-12-03）
+  const NO_COLOR_STATUSES = new Set(['対応済み', '完了', '請求済', '入金済', '他社対応', '観察', '仕様検討中']);   // 仕様検討中＝見積りの前・期日を数えない（2026-12-09）   // 観察＝経過観察（2026-12-03）
   const DEFAULT_MARGIN_RATE = 20;
   // 経営集計のデフォルトチームと配分ルール
   const DEFAULT_TEAM = ['小山', '細萱', '大和', '山口', '金子', '若山', '伊藤', '藤村', '山本'];
@@ -59,7 +59,8 @@
   // 役割別ラベル: 受注者(ryonetsu) ↔ 発注者(客先: TOHO/109/UC 共通)
   const ROLE_STATUS = {
     ryo:  { '見積り提出済': '見積り提出済', '請求済': '請求済',          '入金済': '入金済', '観察': '観察（経過観察）' },
-    toho: { '見積り提出済': '見積り受領済', '請求済': '請求書受領済',    '入金済': '支払済', '失注': '他社依頼', '客先対応中': '協議中', '観察': '経過観察' }
+    // 2026-12-09 小山さん: 客先も菱熱と同じ言葉（菱熱の管理を客先が見に行くイメージ）。全部の会社
+    toho: { '見積り提出済': '見積り提出済', '請求済': '請求済',          '入金済': '入金済', '観察': '観察（経過観察）' }
   };
   // 客先ごとの「客先担当者」表示名（TC担当者 の置換）
   // 客先ログインでは略称を使わず、会社名をそのまま使う（TC→TOHOシネマズ 等の表記ゆれ防止）
@@ -73,13 +74,14 @@
     'schedule_adjusting', 'payment_confirmed', 'survey_time', 'work_start_time', 'work_end_time',
     'customer_memo', 'last_update_source', 'created_at', 'updated_at', 'title',   // title=案件名（客先にも見せる）
     'survey_adjusting',   // 調査日調整中（客先にも「調整中」と出す）
+    'hold_flag', 'case_no',   // 保留の印（社内メモから DB が決める）・通し番号（2026-12-09）
     'origin', 'initial_report_at', 'due_exempt',   // 行の色（黄＝初動報告前・赤＝見積り遅れ。期日免除なら赤にしない）を客先の画面でも同じにする。免除の理由は渡さない
     'urgent', 'other_vendor', 'other_amount', 'other_rate'   // 🚩 緊急・他社案件（保守会社名・金額・利率）は TOHO にも見せる（2026-11-19）
   ].join(',');
   const STATUS_FILTER_OPTIONS_RYO  = ['', '受付','見積り中','見積り提出済','作業中','完了','請求済','入金済'];
   const STATUS_FILTER_OPTIONS_TOHO = ['', '受付','見積り中','見積り提出済','作業中','完了','請求済','入金済']; // values unchanged; labels swap
   // ステータス絞り込みの並び順（列フィルタで status を出す時の順序）
-  const STATUS_FILTER_ORDER = ['受付','調査日調整中','見積り中','見積り提出済','日程調整中','作業中','対応済み','観察','客先対応中','他社対応','請求済','入金済','保留','取り下げ','完了','失注'];
+  const STATUS_FILTER_ORDER = ['受付','調査日調整中','仕様検討中','見積り中','見積り提出済','日程調整中','作業中','対応済み','観察','客先対応中','他社対応','請求済','入金済','保留','取り下げ','完了','失注'];
   // ログイン時に既定で非表示にするステータス（ステータス列のチェックボックスから外れた状態にする）。
   // 「全件表示」ボタンで一時的に全部見せられる。
   // トップ画で最初は隠す状態（「表示する状態 ▾」で1つずつ表示/非表示を切り替えられる）
@@ -529,6 +531,7 @@
     } else {
       c.tasks = [];
     }
+    c.caseNo = r.case_no || '';   // 通し番号（会社ごと・受付日の順。DB が登録の時に付ける。2026-12-09）
     // 初動報告・期日免除・調査日調整中（SETUP_INITIAL_REPORT.sql）
     if (Object.prototype.hasOwnProperty.call(r, 'initial_report_at')) {
       initialReportSupported = true;
@@ -538,6 +541,7 @@
       c.initialReportBy = r.initial_report_by || '';
       c.surveyAdjusting = !!r.survey_adjusting;
       c.dueExempt = !!r.due_exempt;
+      c.holdFlag = !!r.hold_flag;   // 社内メモ・内容に「保留」（DB が決める。客先の画面用。2026-12-09）
       c.dueExemptReason = r.due_exempt_reason || '';
       c.scheduleAdjustingAt = r.schedule_adjusting_at || '';   // 日程調整中になった時刻（作業日の期日を数える。2026-12-08）
     } else {
@@ -768,7 +772,7 @@
       const patch = customerMemoSupported ? { customer_memo: c.customerMemo ? c.customerMemo : null } : {};
       // 打合せモード（菱熱）は「内容」も保存する。客先と一緒に直しているので、通知メールは送らない（ryo_quiet）。ほかの社内の欄は送らない（消さない）
       const meeting = meetingActive(currentUser);
-      if (meeting) patch.content = c.content || '';
+      if (meeting) { const row = caseToRow(c); MEETING_COLS.forEach((k) => { if (Object.prototype.hasOwnProperty.call(row, k)) patch[k] = row[k]; }); }   // 客先に見える項目だけ（社内の欄は送らない＝消さない）
       if (lastUpdateSourceSupported) patch.last_update_source = meeting ? 'ryo_quiet' : (realPrivileged(currentUser) ? 'ryo' : 'customer');
       const { error } = await sb.from('cases').update(patch).eq('id', c.id);
       if (error) throw error;
@@ -1228,7 +1232,7 @@
     return next;
   }
   // c を渡すと、今の設定で届く人を出し、その案件だけ共有する人を足せる（2026-12-08）
-  function mailAskDialog(msg, allowEdit, c) {
+  function mailAskDialog(msg, allowEdit, c, isNew) {
     return new Promise((resolve) => {
       const ov = document.createElement('div'); ov.className = 'kt-ask-ov mail-ask-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
       ov.innerHTML = `<div class="kt-ask mail-ask"><div class="kt-ask-msg">${escapeHtml(msg)}</div>
@@ -1253,7 +1257,7 @@
       const who = (a) => `${a.person ? escapeHtml(a.person) + ' ' : ''}<span class="ma-role">${escapeHtml(roleLabel(acctRole(a)))}${a.theater ? '・' + escapeHtml(shortTheaterName(a.theater)) : ''}</span>`;
       const drawTo = async () => {
         const ul = ov.querySelector('.ma-list'); if (!ul) return;
-        let r; try { r = await caseMailRecipientList(c); } catch (e) { ul.innerHTML = '<li class="sub">宛先を読めませんでした</li>'; return; }
+        let r; try { r = await caseMailRecipientList(c, { isNew: !!isNew }); } catch (e) { ul.innerHTML = '<li class="sub">宛先を読めませんでした</li>'; return; }
         const test = String(caseMailSettings.mode || 'test') !== 'live';
         ul.innerHTML = (test ? `<li class="ma-test">🧪 テスト中: 実際に届くのはテストの宛先（${escapeHtml((caseMailSettings.test_to || []).join('、') || '未設定')}）だけです。下は本番の時に届く人です。</li>` : '') +
           (r.list.map((x) => `<li><b>${escapeHtml(x.email)}</b>（${escapeHtml(x.why)}）${x.extra ? ` <button type="button" class="mini-btn" data-madel="${escapeHtml(x.email)}" title="この案件の共有から外す">✕</button>` : ''}</li>`).join('') ||
@@ -1322,7 +1326,7 @@
     const panelOpen = !$('modal').classList.contains('hidden') && cmCaseId === String(c.id);
     const msg = `${shortTheaterName(c.theater) || c.theater || ''}　${c.title || ''}\n${what}を保存しました。客先に通知メールを送りますか？\n` +
       `（「通知する」と5分後にまとめて送ります。${test ? 'いまはテスト中なので、テストの宛先にだけ届きます。' : ''}）`;
-    const ans = await mailAskDialog(msg, !fromClose, c);
+    const ans = await mailAskDialog(msg, !fromClose, c, pend.isNew);
     pend.asking = false;
     if (ans === 'edit') {
       if (!panelOpen) openModal(c, 'full');
@@ -1750,7 +1754,12 @@
   function meetingActive(user) { return !!(meetingCompany && realPrivileged(user) && currentUser && user.email === currentUser.email); }
   function isPrivileged(user) { if (meetingActive(user)) return false; return realPrivileged(user); }
   // 打合せモード（菱熱のアカウント）では「内容」も書ける（2026-11-25）。客先のアカウントは今まで通り見るだけ
-  function meetingContentOk(field) { return field === 'content' && meetingActive(currentUser); }
+  // 2026-12-09 小山さん: 打合せモードでも、客先に見える項目は菱熱と同じように直せる（社内用メモ・配分・タスクは出さない・消さない。通知メールは送らない）
+  const MEETING_FIELDS = new Set(['receivedDate', 'tcPerson', 'rPerson', 'category', 'title', 'content', 'customerMemo', 'surveyDate', 'certNumber', 'estimateName', 'estimateAmount', 'quoteDate', 'workStartDate', 'workEndDate', 'invoiceDate', 'paymentDate']);
+  const MEETING_FORM_IDS = new Set([...MEETING_FIELDS, 'caseTitle', 'surveyTime', 'workStartTime', 'workEndTime', 'statusOverrideSel', 'paymentConfirmed']);
+  const MEETING_COLS = ['received_date', 'tc_person', 'r_person', 'category', 'title', 'content', 'customer_memo', 'survey_date', 'survey_time', 'cert_number', 'estimate_name', 'estimate_amount', 'quote_date',
+    'work_start_date', 'work_start_time', 'work_end_date', 'work_end_time', 'invoice_date', 'payment_date', 'payment_confirmed', 'status_override', 'schedule_adjusting'];
+  function meetingContentOk(field) { return meetingActive(currentUser) && MEETING_FIELDS.has(field); }
   // 打合せモードでは、選んだ会社の案件だけを残し、社内情報は消しておく（念のため。保存では送らない）
   function meetingScrub(list) {
     if (!meetingActive(currentUser)) return list;
@@ -1861,7 +1870,8 @@
   const memoHasHold = hasHoldKeyword;
   function deriveStatus(c) {
     // メモまたは内容に「保留」と記入されていたら最優先で 保留
-    if (hasHoldKeyword(c.memo) || hasHoldKeyword(c.content)) return '保留';
+    // 客先の画面には社内メモが無いので、DB が社内メモから決めた印（hold_flag）も見る（2026-12-09 菱熱は保留・客先は受付、とずれていた）
+    if (hasHoldKeyword(c.memo) || hasHoldKeyword(c.content) || (!isPrivileged(currentUser) && c.holdFlag)) return '保留';
     const today = todayStr();
     if (c.paymentDate && c.paymentConfirmed !== false) return '入金済'; // 確認済のみ入金済（予定は請求済のまま）
     if (c.invoiceDate)  return '請求済';
@@ -1870,11 +1880,15 @@
     if (c.workEndDate)  return '対応済み';
     if (c.workStartDate && c.workStartDate <= today) return '作業中';
     if (c.scheduleAdjusting) return '日程調整中'; // 作業開始日に0（自動）
-    if (c.quoteDate && c.quoteDate <= today)         return '見積り提出済';
+    // 見積り提出済は、見積り提出日と見積り金額の両方が入ってから（2026-12-09 金額が空で提出済になっていた）
+    if (c.quoteDate && c.quoteDate <= today && hasEstimateAmount(c)) return '見積り提出済';
+    // 仕様検討中（見積りを出す前）: 内容に「仕様検討中」と書いてある時（2026-12-09）。見積りの期日は数えない
+    if (/仕様検討中/.test(String(c.content || ''))) return '仕様検討中';
     if (c.surveyDate && c.surveyDate <= today)       return '見積り中';
     if (c.surveyAdjusting && !c.surveyDate)          return '調査日調整中';   // 初動報告で C工事（調査日を調整中）
     return '受付';
   }
+  function hasEstimateAmount(c) { return c.estimateAmount !== '' && c.estimateAmount != null && !isNaN(Number(c.estimateAmount)); }
   // 見積り金額が明示的に0円か（空欄は除外）
   function isZeroAmount(c) {
     return c.estimateAmount !== '' && c.estimateAmount != null && Number(c.estimateAmount) === 0;
@@ -1892,9 +1906,7 @@
   function statusDisplayLabel(code) {
     const map = isPrivileged(currentUser) ? ROLE_STATUS.ryo : ROLE_STATUS.toho;
     const label = map[code] || code;
-    // 客先ログインでは「客先対応中」等の“客先”を会社名にする（表記ゆれ防止）
-    if (!isPrivileged(currentUser)) return label.replace(/客先/g, customerCompany(currentUser) || '客先');
-    return label;
+    return label;   // 2026-12-09 客先も菱熱と同じ言葉（「客先対応中」もそのまま）
   }
   // 実効ステータス: 手動上書き(statusOverride)があればそれを、無ければ自動判定(deriveStatus)を返す
   function statusOf(c) {
@@ -2134,7 +2146,7 @@
   // 編集画面のステータス（菱熱）: 「自動（今は ○○）」か、手で選ぶ。スマホでもここで変えられる
   function renderStatusRow(c) {
     const row = $('statusRow'); if (!row) return;
-    const show = !!(c && isPrivileged(currentUser) && statusOverrideAvailable());
+    const show = !!(c && (isPrivileged(currentUser) || meetingActive(currentUser)) && statusOverrideAvailable());
     row.classList.toggle('hidden', !show);
     if (!show) return;
     const sel = $('statusOverrideSel');
@@ -2532,7 +2544,7 @@
   // ===== ⑤ 状態ごとの件数ボタン（押すとその状態だけ・もう一度押すと戻る）＋注意ボタン =====
   // 注意ボタンでの絞り込み: '' = なし / 'row-red' = 見積り遅れ / 'row-yellow' = 初動報告まだ / 'row-orange' = 調査日未定（行の色と同じ意味）
   let attentionFilter = '';
-  const CHIP_STATUS_ORDER = ['受付', '調査日調整中', '見積り中', '見積り提出済', '日程調整中', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
+  const CHIP_STATUS_ORDER = ['受付', '調査日調整中', '仕様検討中', '見積り中', '見積り提出済', '日程調整中', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
   // 色の凡例（トップ・菱熱だけ）: 行の色と、ステータスの色。「たたむ」で小さくできる（ブラウザごとに覚える）
   const LEGEND_KEY = 'colorLegendOpenV1';
   function renderColorLegend() {
@@ -2734,10 +2746,10 @@
             OFF の時: この会社の案件は、通知メールを送らず、「通知しますか？」も聞きません。届く内容は「📨 メール通知」タブに書いてあります。</p>
           <h3 class="mst-h">👔 ${escapeHtml(co)} の決裁者</h3>
           <label class="mst-sw"><input type="checkbox" data-cmapr${cfg.approver ? ' checked' : ''}> 決裁者に通知する（ON）</label>
-          <div class="mst-amt">見積り金額（税抜）が <input type="text" class="tm-input mst-amount" data-cmamt inputmode="numeric" value="${escapeHtml(formatThousands(cfg.amount))}"> 円以上の案件を、決裁者に通知する</div>
+          <div class="mst-amt">見積り金額（税抜）が <input type="text" class="tm-input mst-amount" data-cmamt inputmode="numeric" value="${escapeHtml(formatThousands(cfg.amount))}"> 円以上の見積書を付けた時に、決裁者に通知する（新規登録の時は金額に関係なく通知）</div>
           <div class="mst-explain"><b>決裁者になるとどうなる？</b><ul>
-            <li>見積り金額（税抜）が上の金額以上の ${escapeHtml(co)} の案件は、劇場や担当がだれでも、決裁者にも通知メールが届きます（劇場・担当者に届くのと同じメール）。</li>
-            <li>上の金額より安い案件は、決裁者には届きません（その人が案件の担当者なら、担当者として届きます）。</li>
+            <li>決裁者に通知メールが届くのは、①新しい案件を登録した時と、②上の金額以上（税抜）の見積書を案件に付けた時だけです（劇場・担当者に届くのと同じメール）。</li>
+            <li>内容を直した時・作業開始日・初動報告などの通知は、決裁者には届きません（その人が案件の担当者なら、担当者として届きます）。</li>
             <li>決裁者がアプリにログインすると「🔔 通知設定」ボタンが出て、受け取る・止めるを自分で選べます（全体・案件ごと）。</li>
             <li>決裁者は、下の「本社の人」の「決裁者」に印を付けた人です（何人でも）。</li>
             <li>通知メールが OFF の会社・決裁者が OFF の時は、決裁者にも届きません。</li>
@@ -3210,7 +3222,7 @@
         <b>届く人</b><ul>
           <li>劇場: その劇場の「劇場（代表）」のアドレス（「🏢 劇場アドレス」）。支配人・副支配人・社員には、担当者の時か選んだ時だけ</li>
           <li>担当者: 案件の「○○担当者」と同じ名前の、同じ会社の人（劇場の人も本社の人も。TOHO 担当など。今までどおり）</li>
-          <li>決裁者: 見積り金額（税抜）が、会社ごとに決めた金額以上の案件だけ（本人が「🔔 通知設定」で止めた案件は送らない）</li>
+          <li>決裁者: 新しい案件を登録した時と、会社ごとに決めた金額以上（税抜）の見積書を付けた時だけ（本人が「🔔 通知設定」で止めた案件は送らない）</li>
           <li>共有した人: 「通知しますか？」の画面で、その案件に選んだ人・足した人（その案件だけ）</li></ul>
         <b>届く時</b><ul>
           <li>菱熱が案件を新しく登録した時・「内容」「作業開始日」を直した時に「通知しますか？」と聞き、「📨 通知する」を押した時（5分の間の直しは1通にまとめる）</li>
@@ -3908,9 +3920,9 @@
   }
   function buildStatusCell(c) {
     const statusCode = statusOf(c);
-    const manualStatus = isStatusManual(c);
+    const manualStatus = isStatusManual(c) && isPrivileged(currentUser);   // 白い字（手で選んだ印）は菱熱の画面だけ（2026-12-09）
     const statusHtml = `<span class="status-badge status-${escapeHtml(statusCode)}${manualStatus ? ' manual' : ''}">${escapeHtml(statusDisplayLabel(statusCode))}</span>` + lateDaysHtml(c);
-    return isPrivileged(currentUser)
+    return (isPrivileged(currentUser) || meetingActive(currentUser))
       ? `<td class="col-status status-cell" data-colkey="status" data-case-id="${escapeHtml(c.id)}" data-label="ステータス"><span class="status-pick" data-action="status-edit" data-id="${escapeHtml(c.id)}" title="クリックでステータスを変更（先頭の「自動」で自動判定に戻ります）">${statusHtml}</span></td>`
       : `<td class="col-status status-cell" data-colkey="status" data-label="ステータス">${statusHtml}</td>`;
   }
@@ -4023,7 +4035,7 @@
       tr.innerHTML = `
         <td class="col-edit" data-colkey="edit" data-label="${isPrivileged(currentUser) ? '編集' : '見る'}">${isPrivileged(currentUser)
           ? `<button type="button" class="row-edit-btn" data-action="edit" data-id="${escapeHtml(c.id)}" title="この案件のすべての項目を編集" aria-label="編集">✎<span class="edit-lbl"> 編集</span></button>`
-          : `<button type="button" class="row-edit-btn row-view-btn" data-action="edit" data-id="${escapeHtml(c.id)}" title="この案件を見る（自社のメモは書き込めます）" aria-label="見る">👁<span class="edit-lbl"> 見る</span></button>`}${urgentHtml(c)}</td>
+          : `<button type="button" class="row-edit-btn row-view-btn" data-action="edit" data-id="${escapeHtml(c.id)}" title="この案件を見る（自社のメモは書き込めます）" aria-label="見る">👁<span class="edit-lbl"> 見る</span></button>`}${urgentHtml(c)}${c.caseNo ? `<span class="case-no" title="案件の通し番号">${escapeHtml(caseNoLabel(c))}</span>` : ''}</td>
         ${statusCell}
         ${editableTd(c, 'company', companyHtml, 'col-company')}
         ${editableTd(c, 'theater', escapeHtml(shortTheaterName(c.theater)))}
@@ -4575,11 +4587,11 @@
     const cust = !isPrivileged(currentUser);
     form.querySelectorAll('input, select, textarea').forEach((el) => {
       if (el.id === 'caseId' || el.type === 'hidden') return;
-      if (cust && el.id !== 'customerMemo' && !(el.id === 'content' && meetingActive(currentUser))) { el.dataset.custLocked = '1'; el.disabled = true; }
+      if (cust && el.id !== 'customerMemo' && !(meetingActive(currentUser) && MEETING_FORM_IDS.has(el.id))) { el.dataset.custLocked = '1'; el.disabled = true; }
       else if (el.dataset.custLocked) { delete el.dataset.custLocked; el.disabled = false; }
     });
     ['modalDeleteBtn', 'modalDuplicateBtn'].forEach((id) => { if ($(id)) $(id).classList.toggle('hidden', cust); });
-    form.classList.toggle('cust-memo-only', cust);
+    form.classList.toggle('cust-memo-only', cust && !meetingActive(currentUser));
     syncProjectOption();
     applyPanelSections(caseObj, realMode);
     setTimeout(() => $('company').focus(), 50);
@@ -4592,7 +4604,9 @@
   let cmLastToCount = -1;   // 本番の宛先の数（0 なら「宛先なし」の欄を出す）
   // 本番で通知メールが届く人（GAS の caseMailRecipients_ と同じ決まり。2026-12-08 会社ごとの ON/OFF・決裁者は何人でも・案件ごとに共有した人）
   //  → { on: その会社は通知メール ON か, list: [{ email, why, extra: 案件で共有した人 }] }
-  async function caseMailRecipientList(c) {
+  // opt.isNew: 新しい案件の登録の通知か（決裁者は、新規登録の時と、金額以上の見積書を付けた時だけ。2026-12-09）。
+  //   opt を渡さない時（編集画面の宛先の欄）は、決裁者も「〇〇の時だけ」と付けて出す
+  async function caseMailRecipientList(c, opt) {
     const cfg = companyMailCfg(c.company);
     const out = [], seen = new Set();
     const add = (email, why, extra) => {
@@ -4604,11 +4618,11 @@
     if (ae) ({ data: accs } = await sb.from('customer_accounts').select('email,company,theater,person'));   // 役職の列がまだ（SETUP_ADDRESS_BOOK.sql の前）
     (accs || []).forEach((a) => { if (a.theater && a.theater === c.theater && isTheaterRep(a)) add(a.email, '劇場'); });
     (accs || []).forEach((a) => { if (a.person && (!a.company || a.company === c.company) && cmPersonMatch(c.tcPerson, a.person)) add(a.email, `担当者・${a.person}（${roleLabel(acctRole(a))}${a.theater ? '・' + shortTheaterName(a.theater) : ''}）`); });
-    // 決裁者: 見積り金額（税抜）が会社ごとに決めた金額以上の案件（本人が止めた時・止めた案件は送らない）
-    if (cfg.approver && Number(c.estimateAmount) >= cfg.amount) {
+    // 決裁者: 新規登録の時と、金額以上（税抜）の見積書を付けた時だけ（本人が止めた時・止めた案件は送らない）
+    if (cfg.approver && (!opt || opt.isNew)) {
       approversOf(c.company).forEach((ap) => {
         const muted = Array.isArray(ap.muted_case_ids) && ap.muted_case_ids.map(String).indexOf(String(c.id)) !== -1;
-        if (ap.enabled !== false && !muted) add(ap.email, `決裁者${ap.name ? '・' + ap.name : ''}・${formatThousands(cfg.amount)}円以上`);
+        if (ap.enabled !== false && !muted) add(ap.email, `決裁者${ap.name ? '・' + ap.name : ''}・${opt ? '新規登録' : `新規登録と見積り${formatThousands(cfg.amount)}円以上の見積書を付けた時だけ`}`);
       });
     }
     try {
@@ -4899,11 +4913,18 @@
     const tr = document.querySelector(`#casesBody tr[data-case-id="${CSS.escape(String(id))}"]`);
     if (tr) tr.classList.add('row-editing');
   }
+  // 通し番号の見せ方: 菱熱は「会社の略称-4けた」・客先（打合せモードも）は4けただけ（2026-12-09）
+  function caseNoLabel(c) {
+    if (!c || !c.caseNo) return '';
+    const n = String(c.caseNo).padStart(4, '0');
+    return isPrivileged(currentUser) ? `${companyAbbr(c.company)}-${n}` : n;
+  }
   function renderModalSub(caseObj, isCalEdit) {
     const el = $('modalSub'); if (!el) return;
     if (!caseObj) { el.innerHTML = ''; return; }
     const st = statusOf(caseObj);
     const parts = [
+      caseObj.caseNo ? `<span class="case-no" title="案件の通し番号（会社ごと・受付日の順）">No. ${escapeHtml(caseNoLabel(caseObj))}</span>` : '',
       `<span class="status-badge status-${escapeHtml(st)}">${escapeHtml(statusDisplayLabel(st))}</span>`,
       lateDaysHtml(caseObj),
       `<span>${escapeHtml(shortTheaterName(caseObj.theater) || '')}</span>`
@@ -5153,10 +5174,10 @@
     const isToho = !includesMemo;
     const headers = ['会社', '劇場名', '受付日', fieldLabel('tcPerson'), 'R担当者', '種別', '内容',
       '調査日', '決裁番号', '見積り名', '見積り金額',
-      isToho ? '見積り受領日' : '見積り提出日',
+      '見積り提出日',
       '作業開始日', '作業完了日',
-      isToho ? '請求書受領日' : '請求書発行日',
-      isToho ? '支払日' : '入金日',
+      '請求書発行日',
+      '入金日',
       'ステータス'];
     if (includesMemo) headers.push(customerMemoLabel(), '社内メモ');
     const rows = [headers].concat(filtered.map((c) => {
@@ -8794,8 +8815,8 @@
       const rerr = rPersonError($('rPerson').value.trim(), modalOrigRPerson);
       if (rerr) { window.KARTE.say(rerr); openSecOf($('rPerson')); $('rPerson').focus(); return; }
     }
-    if (!isPrivileged(currentUser)) {
-      // 客先は新しい案件を作れない。開いた案件の「自社のメモ」だけ保存する
+    if (!isPrivileged(currentUser) && !meetingActive(currentUser)) {
+      // 客先は新しい案件を作れない。開いた案件の「自社のメモ」だけ保存する（打合せモードは下の菱熱の保存へ。送るのは客先に見える項目だけ）
       const c0 = cases.find((x) => String(x.id) === String($('caseId').value));
       if (!c0) { closeModal(); return; }
       c0.customerMemo = $('customerMemo') ? $('customerMemo').value.trim() : c0.customerMemo;
@@ -8807,11 +8828,11 @@
     const dateLabels = {
       receivedDate: '受付日',
       surveyDate: '調査日',
-      quoteDate: isToho ? '見積り受領日' : '見積り提出日',
+      quoteDate: '見積り提出日',
       workStartDate: '作業開始日',
       workEndDate: '作業完了日',
-      invoiceDate: isToho ? '請求書受領日' : '請求書発行日',
-      paymentDate: isToho ? '支払日' : '入金日'
+      invoiceDate: '請求書発行日',
+      paymentDate: '入金日'
     };
     // 作業開始日に「0」→ 日程調整中（自動フラグ）。作業開始日は空扱い
     const scheduleAdjusting = $('workStartDate').value.trim() === '0';
@@ -8979,7 +9000,7 @@
         render();
       }
       else if (action === 'status-edit') {
-        if (!isPrivileged(currentUser)) return;
+        if (!isPrivileged(currentUser) && !meetingActive(currentUser)) return;
         if (!statusOverrideAvailable()) {
           alert('ステータスの手動設定を使うには、データベースの更新（status_override 列の追加）が必要です。\n準備ができてから、もう一度お試しください。');
           return;
