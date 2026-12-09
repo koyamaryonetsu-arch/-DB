@@ -178,6 +178,14 @@ export const TRACK_NAMES = {
   c11d_queen2: 'つないだ手の歌',
   c11d_lamps: 'みんなのランプのお祭り',
   c11d_end: '空と地上を結ぶ橋',
+  // 第4部 F班: 第4部 第1章 第1幕（audio-c12a.js。わる者の 名前・ボスの 名前・もとの 作品の 名前は 出さない）
+  c12_title: '雲が開く日',
+  c12_port: '船大工の港町',
+  c12_ship_dungeon: '砂にうもれた船',
+  c12_pocket: 'ずっこけ悪だくみ',
+  c12_boss: '進水式の大騒ぎ',
+  c12_launch: '海の向こうへ',
+  battle4: '戦い・その4',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）
