@@ -145,7 +145,7 @@ export const WRECK_POS = [
   { up: [{ x: 6, y: 3 }, { x: 7, y: 3 }], down: [{ x: 27, y: 5 }, { x: 27, y: 6 }], arrive: { x: 6, y: 4 }, back: { x: 25, y: 5 } },
   { up: [{ x: 2, y: 5 }, { x: 3, y: 5 }, { x: 2, y: 6 }, { x: 3, y: 6 }], down: [{ x: 26, y: 5 }, { x: 26, y: 6 }], arrive: { x: 5, y: 5 }, back: { x: 24, y: 5 },
     barrel: { x: 14, y: 5, to: { x: 14, y: 4 }, mark: 'bar1' } },
-  { up: [{ x: 26, y: 5 }, { x: 26, y: 6 }], down: [{ x: 23, y: 8 }, { x: 24, y: 8 }, { x: 23, y: 9 }, { x: 24, y: 9 }], arrive: { x: 24, y: 5 }, back: { x: 21, y: 8 },
+  { up: [{ x: 26, y: 5 }, { x: 26, y: 6 }], down: [{ x: 23, y: 8 }, { x: 24, y: 8 }, { x: 23, y: 9 }, { x: 24, y: 9 }], arrive: { x: 25, y: 5 }, back: { x: 21, y: 8 },
     barrel: { x: 5, y: 7, to: { x: 3, y: 8 }, mark: 'bar2' } },
   { up: [{ x: 27, y: 5 }, { x: 27, y: 6 }], down: [], arrive: { x: 25, y: 5 }, back: null,
     anchor: { x: 9, y: 4 }, nails: { x: 12, y: 3 }, scene: { x: 14, y: 3, w: 3, h: 6 } },

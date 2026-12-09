@@ -61,7 +61,7 @@ async function rewarded(c, qd, talk) {
 // ───── しくみ ─────
 test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の 職業に つながる 系統・18〜23 と 重ならない）・今の 時代の まだ いらいの ない 場所・c8_kingdom の あとだけ', () => {
   assert.equal(WORK4_QUESTS.length, 3);
-  assert.equal(FAMILY_QUESTS.length, 43); // 第74回: 27〜29・第75回: 30〜32・第80回: 33〜35・第90回: 36〜38・第92回: 39〜41・第94回: 42・43 が うしろに ふえた
+  assert.equal(FAMILY_QUESTS.length, 46); // 第74回: 27〜29・第75回: 30〜32・第80回: 33〜35・第90回: 36〜38・第92回: 39〜41・第94回: 42・43・第120回: 44〜46 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(23, 26), WORK4_QUESTS);
   assert.deepEqual(FAMILY_QUESTS.slice(17, 23), WORK3_QUESTS);
   assert.deepEqual(WORK4_QUESTS.map((x) => x.roots), [['alchemist'], ['esper'], ['guardian', 'high_priest']]);
