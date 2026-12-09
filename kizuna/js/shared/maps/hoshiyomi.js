@@ -5,12 +5,12 @@
 //   南の 門（3マス）を ふむと クモイ地方の 星読みの里の 島へ もどる
 // ・ノクトの 思い出の 迷宮（memory_1f〜memory_6f）は maps/memory.js
 // だいほんは data/story-hoshiyomi.js
-import { T } from '../tiles.js?v=d4149c201fa3';
-import { hash2, fbm } from '../rng.js?v=d4149c201fa3';
-import { npc } from './npc.js?v=d4149c201fa3';
-import { SEA_PLACES } from './ch2.js?v=d4149c201fa3';
-import { KUMOI_POS } from './kumoi.js?v=d4149c201fa3';
-import { buildMemoryMaps } from './memory.js?v=d4149c201fa3';
+import { T } from '../tiles.js?v=f2e0123c34fd';
+import { hash2, fbm } from '../rng.js?v=f2e0123c34fd';
+import { npc } from './npc.js?v=f2e0123c34fd';
+import { SEA_PLACES } from './ch2.js?v=f2e0123c34fd';
+import { KUMOI_POS } from './kumoi.js?v=f2e0123c34fd';
+import { buildMemoryMaps } from './memory.js?v=f2e0123c34fd';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 物語の すすみぐあい（data/story-ch5.js の CH5_STEPS の c5_shard の うしろ。plan-ch5.md の 14 の 名前の 約束）

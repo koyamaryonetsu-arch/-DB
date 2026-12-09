@@ -9,8 +9,8 @@
 //           たいせい resist・会心 crit・そろい set・ほかの 戦いの しかけ）は つけない。鍛えられない（noForge）・わくも ない
 //   ・ちょっと 楽しい 物（見た目・武器の 光〈client/render/weaponfx.js は look で きまる〉）は もとの まま
 //   ・ガチャの 中み・とびらの 数・ライバルの「もう 持って いる」は もとの id で 数える（orig）
-import { ITEMS, EQUIP_RANKS } from './items.js?v=d4149c201fa3';
-import { RECIPE_OPEN } from './forge.js?v=d4149c201fa3';
+import { ITEMS, EQUIP_RANKS } from './items.js?v=f2e0123c34fd';
+import { RECIPE_OPEN } from './forge.js?v=f2e0123c34fd';
 
 // 写しの ランク（この 中から えらぶ）
 export const COPY_RANKS = [2, 4, 6, 8, 10];

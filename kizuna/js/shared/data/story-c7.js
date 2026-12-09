@@ -10,23 +10,23 @@
 // 作業中の 仮の データ（B の 物が まだ ない 時だけ たす。まとめる 時に この 行を けす）
 import {
   C7, ARRIVE7, TF7, LEVER3, OPEN6, WAIT6, WIN7, LETTER, LETTER_TEMPLE, MIKO_LETTER, C7_FIELD, PRESENT_FIELD, TEMPLE_DOOR, GATE_BOSS, c7tMapId,
-} from '../maps/c7-flags.js?v=d4149c201fa3';
-import { C7_POS } from '../maps/c7-field.js?v=d4149c201fa3';
-import { C7T_POS } from '../maps/c7-temple.js?v=d4149c201fa3';
-import { MAPS } from '../maps/index.js?v=d4149c201fa3';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=d4149c201fa3';
-import { MONSTERS } from './monsters.js?v=d4149c201fa3';
-import { SHOPS, GUESTS, NPC_SUPPORTS } from './shops.js?v=d4149c201fa3';
-import { SHOPS_C7 } from './shops-c7.js?v=d4149c201fa3';
-import { GLASS_TEXT } from '../world/time-glass.js?v=d4149c201fa3';
-import { partyOf } from '../world/party.js?v=d4149c201fa3';
-import { applyC7Side } from './sidequests-c7.js?v=d4149c201fa3';
-import { innSteps } from './inn.js?v=d4149c201fa3';
-import { C6D_OBJ } from './story-ch6d.js?v=d4149c201fa3';
+} from '../maps/c7-flags.js?v=f2e0123c34fd';
+import { C7_POS } from '../maps/c7-field.js?v=f2e0123c34fd';
+import { C7T_POS } from '../maps/c7-temple.js?v=f2e0123c34fd';
+import { MAPS } from '../maps/index.js?v=f2e0123c34fd';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=f2e0123c34fd';
+import { MONSTERS } from './monsters.js?v=f2e0123c34fd';
+import { SHOPS, GUESTS, NPC_SUPPORTS } from './shops.js?v=f2e0123c34fd';
+import { SHOPS_C7 } from './shops-c7.js?v=f2e0123c34fd';
+import { GLASS_TEXT } from '../world/time-glass.js?v=f2e0123c34fd';
+import { partyOf } from '../world/party.js?v=f2e0123c34fd';
+import { applyC7Side } from './sidequests-c7.js?v=f2e0123c34fd';
+import { innSteps } from './inn.js?v=f2e0123c34fd';
+import { C6D_OBJ } from './story-ch6d.js?v=f2e0123c34fd';
 // 第7章 第2幕「海の紋章」Step 3・4（story-c7s.js。カイ・千年前の クモイの 海・しずむ前の島の灯台）
-import { CH7S_STEPS, CH7S_OBJECTIVE_TARGETS, CH7S_OBJECTIVE_TALK, CH7S_PROGRESS, applyCh7s } from './story-c7s.js?v=d4149c201fa3';
+import { CH7S_STEPS, CH7S_OBJECTIVE_TARGETS, CH7S_OBJECTIVE_TALK, CH7S_PROGRESS, applyCh7s } from './story-c7s.js?v=f2e0123c34fd';
 // 第7章 第3幕「ひとりぼっちの星」Step 5・6（story-c7i.js。千年前の シロガネ地方・白雪の里・氷の竜の城・カイの影）
-import { CH7I_STEPS, CH7I_OBJECTIVE_TARGETS, CH7I_OBJECTIVE_TALK, CH7I_PROGRESS, applyCh7i } from './story-c7i.js?v=d4149c201fa3';
+import { CH7I_STEPS, CH7I_OBJECTIVE_TARGETS, CH7I_OBJECTIVE_TALK, CH7I_PROGRESS, applyCh7i } from './story-c7i.js?v=f2e0123c34fd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

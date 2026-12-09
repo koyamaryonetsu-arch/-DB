@@ -7,19 +7,19 @@
 // ・char.aura    … 画面に 出す しるし { kind: 'repel'|'lure', until, name }（client/ui/hud.js。セーブに のこっても 時こくで 切れる）
 // ・あとから 使った ほうが 勝つ（片方を 使うと もう 片方は 消える）
 // ・家族と いっしょの ときは、同じ 場所に いる パーティーの 家族にも 効く
-import { MAPS } from '../maps/index.js?v=d4149c201fa3';
-import { ABILITIES } from '../data/abilities.js?v=d4149c201fa3';
-import { ITEMS } from '../data/items.js?v=d4149c201fa3';
-import { AURA_NAMES, LURE } from '../data/abilities-field27.js?v=d4149c201fa3';
-import { mpCost, itemCount, removeItem } from '../stats.js?v=d4149c201fa3';
-import { partyOf } from './party.js?v=d4149c201fa3';
-import { isDungeonMap, dungeonExit } from './escape.js?v=d4149c201fa3';
-import { secretEscape } from './secret.js?v=d4149c201fa3';
-import { SD_NAME } from '../data/secret.js?v=d4149c201fa3';
-import { warpParty } from './travel.js?v=d4149c201fa3';
-import { rollGroup } from './monsters.js?v=d4149c201fa3';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d4149c201fa3';
-import { MONSTERS } from '../data/monsters.js?v=d4149c201fa3';
+import { MAPS } from '../maps/index.js?v=f2e0123c34fd';
+import { ABILITIES } from '../data/abilities.js?v=f2e0123c34fd';
+import { ITEMS } from '../data/items.js?v=f2e0123c34fd';
+import { AURA_NAMES, LURE } from '../data/abilities-field27.js?v=f2e0123c34fd';
+import { mpCost, itemCount, removeItem } from '../stats.js?v=f2e0123c34fd';
+import { partyOf } from './party.js?v=f2e0123c34fd';
+import { isDungeonMap, dungeonExit } from './escape.js?v=f2e0123c34fd';
+import { secretEscape } from './secret.js?v=f2e0123c34fd';
+import { SD_NAME } from '../data/secret.js?v=f2e0123c34fd';
+import { warpParty } from './travel.js?v=f2e0123c34fd';
+import { rollGroup } from './monsters.js?v=f2e0123c34fd';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=f2e0123c34fd';
+import { MONSTERS } from '../data/monsters.js?v=f2e0123c34fd';
 
 // ここで あつかう 効き目
 export const FIELD27_EFFECTS = new Set(['exit', 'repel', 'lure']);

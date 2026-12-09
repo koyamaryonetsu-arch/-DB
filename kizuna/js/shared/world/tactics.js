@@ -3,13 +3,13 @@
 //   かえられるのは じぶん（オートの ときの さくせん。めいれいさせろ は なし）と じぶんの なかま だけ。
 //   家族の キャラ（ほかの 人が うごかす）・ほかの 人の なかま・ゲストは かえられない。
 //   かえた さくせんは すぐ たたかいに つかい、キャラにも のこす（メニューの「作戦」と おなじ）
-import { TACTICS, isTactic } from '../ai.js?v=d4149c201fa3';
-import { partyOf, companionOf, ensureCompanions } from './party.js?v=d4149c201fa3';
+import { TACTICS, isTactic } from '../ai.js?v=f2e0123c34fd';
+import { partyOf, companionOf, ensureCompanions } from './party.js?v=f2e0123c34fd';
 // 第111回 A班: たたかいの 中で 技の「オートで 使う／使わない」（battleAutoOff）
-import { ABILITIES } from '../data/abilities.js?v=d4149c201fa3';
-import { learnedAbilities } from '../stats.js?v=d4149c201fa3';
-import { abilityLabel } from '../ability-label.js?v=d4149c201fa3';
-import { offList, setOffList, toggleOffList, sameNameOff } from '../cmd-off.js?v=d4149c201fa3';
+import { ABILITIES } from '../data/abilities.js?v=f2e0123c34fd';
+import { learnedAbilities } from '../stats.js?v=f2e0123c34fd';
+import { abilityLabel } from '../ability-label.js?v=f2e0123c34fd';
+import { offList, setOffList, toggleOffList, sameNameOff } from '../cmd-off.js?v=f2e0123c34fd';
 
 export function battleTactics(world, s, ctx, msg) {
   const b = ctx.battle;

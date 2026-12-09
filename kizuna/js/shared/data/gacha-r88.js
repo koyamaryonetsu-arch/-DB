@@ -10,14 +10,14 @@
 //   入らない 物: 作品の 品で ない・伝説（den）・はじめの 品（shop）・生まれ変わりの 先（REBIRTH の to）・
 //   ライバルが くれる 品（7-1。data/rivals-r88.js の RIVALS の reward・addRivalGifts・品の rival: true）・そろいで もらう 品（R88_SET_GIFTS）・
 //   七つの玉（ORB_PLACES）・試練の ごほうび（trialGift）・品に gacha: false
-import { ITEMS } from './items.js?v=d4149c201fa3';
-import { REBIRTH } from './items-alchemy.js?v=d4149c201fa3';
-import { WORKS } from './works.js?v=d4149c201fa3';
-import { RIVALS } from './rivals-r88.js?v=d4149c201fa3';
-import { GEAR_SETS } from './gear-sets.js?v=d4149c201fa3'; // G15班
-import { ownedIds } from '../gear-r88.js?v=d4149c201fa3';
+import { ITEMS } from './items.js?v=f2e0123c34fd';
+import { REBIRTH } from './items-alchemy.js?v=f2e0123c34fd';
+import { WORKS } from './works.js?v=f2e0123c34fd';
+import { RIVALS } from './rivals-r88.js?v=f2e0123c34fd';
+import { GEAR_SETS } from './gear-sets.js?v=f2e0123c34fd'; // G15班
+import { ownedIds } from '../gear-r88.js?v=f2e0123c34fd';
 // 第117回 G1班: これから 引く・もらう 品は 写し（強さは 店の 品 くらい。data/gacha-copy.js）
-import { addCopyItems } from './gacha-copy.js?v=d4149c201fa3';
+import { addCopyItems } from './gacha-copy.js?v=f2e0123c34fd';
 
 // ───────────── ねだん・わりあい ─────────────
 // 1回の ねだん（ゴールド。どの 作品も 同じ）。わけは 設計書の「実装メモ（G4班）」
