@@ -58,6 +58,8 @@ import { attachC11b } from './c11b.js';
 import { attachC11c } from './c11c.js';
 // 第104回 A班: 第3部 第3章 第4幕「かがやきの女王と、八つめの音」（maps/c11d.js）
 import { attachC11d } from './c11d.js';
+// 第120回 A班: 第4部 第1章 第1幕「流れついた手紙」（maps/c12a.js）
+import { attachC12a } from './c12a.js';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -390,6 +392,8 @@ function buildMaps() {
   attachC11c(maps);
   // 第3部 第3章 第4幕: 光の はかりの 広間・かがやきの 塔 1〜4階・玉座の 間・大とびらの 中へ・月の都と 星見の丘と くぼ地の クリアの あと（maps/c11d.js。第3幕の あと）
   attachC11d(maps);
+  // 第4部 第1章 第1幕: 工房・ミドリナの 森の おく・砂に うもれた 船・月の わたの 島・星見の丘の 場面 0・カモメ港の 工房の さん橋（maps/c12a.js。第3部の あと）
+  attachC12a(maps);
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);
   // 第92回 D班: 第2幕の あとの より道と お仕事いらい 39〜41（大地の下が できた あと。maps/c9bd-side.js）
