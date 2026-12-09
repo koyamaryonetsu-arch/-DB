@@ -15,10 +15,12 @@ import { TRACK_NAMES } from '../public/js/client/audio-names.js';
 import { TRACK_TRIM } from '../public/js/client/audio-trim.js';
 import { checkText, gameFiles } from '../tools/kanji-check.mjs';
 import {
-  battleBgm, isPart3Track, isPart3Map, isPart2Map, isPart4Track, isPart4Map, buildFloorIndex, depthIntensity,
+  battleBgm, isPart3Track, isPart3Map, isPart2Map, isPart4Track, isPart4Map, buildFloorIndex, depthIntensity, PART4_BATTLE,
 } from '../public/js/client/audio-scene.js';
 
 const IDS = ['c12_title', 'c12_port', 'c12_ship_dungeon', 'c12_pocket', 'c12_boss', 'c12_launch'];
+// 第4部の ふつうの 戦い（Z班の わくの PART4_BATTLE）も この ファイルで 作る
+const ALL = [...IDS, 'battle4'];
 const secOf = (c, nm) => (c.segs[nm].steps * 60) / (c.segs[nm].bpm || c.bpm) / 4;
 const formSec = (c, form, from = 0) => form.slice(from).reduce((a, n) => a + secOf(c, n), 0);
 const notesOf = (evs) => evs.filter((e) => e.f).map((e) => Math.round(midiOf(e.f)));
@@ -82,7 +84,7 @@ const run = (id, { phase = 0, intensity = 1, pinch = false } = {}, sec) => {
 };
 
 test('第4部 F: 6曲（約束の id）が 区切りで 書いて あり、ゲームの 曲に 入って いる・名前（ネタバレなし）・大きさの そろえ・漢字の 調べ', () => {
-  assert.deepEqual(C12A_IDS, IDS);
+  assert.deepEqual(C12A_IDS, ALL);
   for (const id of IDS) {
     const tr = _TRACKS[id];
     assert.equal(tr.parts, C12A_TRACKS[id].parts, `${id}: 入って いる`);
@@ -100,15 +102,21 @@ test('第4部 F: 6曲（約束の id）が 区切りで 書いて あり、ゲ�
     assert.ok(tr.night && !Object.keys(tr.night).length, `${id}: 夜の 楽器の かえは しない`);
     assert.ok(!_TRACKS[id].once && _TRACKS[id].loopFrom >= 1, `${id}: 繰り返す`);
   }
+  // 第4部の ふつうの 戦い
+  assert.equal(PART4_BATTLE, 'battle4');
+  assert.equal(_TRACKS.battle4.parts, C12A_TRACKS.battle4.parts);
+  assert.equal(TRACK_NAMES.battle4, '戦い・その4');
+  assert.ok(Number.isFinite(TRACK_TRIM.battle4) && Math.abs(TRACK_TRIM.battle4) <= 3, `battle4: 大きさの そろえ ${TRACK_TRIM.battle4}`);
+  assert.ok(!_TRACKS.battle4.once && _TRACKS.battle4.loopFrom >= 1);
   assert.equal(new Set(Object.values(TRACK_NAMES)).size, Object.keys(TRACK_NAMES).length, '名前が 重ならない');
   assert.ok(gameFiles().some((f) => f.endsWith('public/js/client/audio-c12a.js')), '漢字の 調べに 入って いる');
 });
 
 test('第4部 F: 区切りの 長さ・ひと周りの 秒・区切りごとに ちがう', () => {
   const range = {
-    c12_title: [50, 80], c12_port: [45, 80], c12_ship_dungeon: [55, 85], c12_pocket: [45, 70], c12_boss: [40, 70], c12_launch: [50, 80],
+    c12_title: [50, 80], c12_port: [45, 80], c12_ship_dungeon: [55, 85], c12_pocket: [45, 70], c12_boss: [40, 70], c12_launch: [50, 80], battle4: [40, 70],
   };
-  for (const id of IDS) {
+  for (const id of ALL) {
     const c = compileTrack(_TRACKS[id]);
     assert.equal(c.bar, id === 'c12_port' ? 12 : 16, id);
     for (const [nm, s] of Object.entries(c.segs)) {
@@ -128,9 +136,9 @@ test('第4部 F: 区切りの 長さ・ひと周りの 秒・区切りごとに 
 
 test('第4部 F: テンポ・パートは 5つまで・楽器・音の 高さの はんい・とびすぎない', () => {
   const range = {
-    c12_title: [92, 108], c12_port: [104, 120], c12_ship_dungeon: [76, 92], c12_pocket: [132, 148], c12_boss: [152, 172], c12_launch: [112, 128],
+    c12_title: [92, 108], c12_port: [104, 120], c12_ship_dungeon: [76, 92], c12_pocket: [132, 148], c12_boss: [152, 172], c12_launch: [112, 128], battle4: [160, 176],
   };
-  for (const id of IDS) {
+  for (const id of ALL) {
     const tr = _TRACKS[id];
     const [lo, hi] = range[id];
     assert.ok(tr.bpm >= lo && tr.bpm <= hi, `${id}: bpm ${tr.bpm}`);
@@ -173,7 +181,7 @@ test('第4部 F: テンポ・パートは 5つまで・楽器・音の 高さの
 // 強拍（4/4 は 小節の 頭と まん中・6/8 は 1つめと 2つめの 付点4分）: メロディと ベースが 短2度・増4度・長7度で ぶつからない。
 //   強拍で 鳴る パートどうしが 短2度（と 1オクターブ上）で にごらない
 test('第4部 F: 強拍で ぶつからない・にごらない（0こ）', () => {
-  for (const id of IDS) {
+  for (const id of ALL) {
     const c = compileTrack(_TRACKS[id]);
     const lead = c.parts.findIndex((p) => p.role === 'lead');
     const bass = c.parts.findIndex((p) => p.role === 'bass');
@@ -341,10 +349,15 @@ test('第4部 F: 第4部の 場所と 曲の 見分け・戦いの 曲（今の 
   for (const id of ['c11d_tower', 'c9a_forest', 'sea', 'c1_x']) assert.ok(!isPart4Map(id) && !isPart4Track(id), id);
   // 第4部の マップの ふつうの 戦いは、第4部の 戦いの 曲（battle4。Z班の わく）が ない 間は battle（第3部の battle3 には しない）
   assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'c12a_ship_b1', has: (t) => t !== 'battle4' }), 'battle');
+  // この 班の battle4 が 入った ので、第4部の マップの ふつうの 戦いは battle4（今の マップは かわらない）
+  const has = (t) => !!_TRACKS[t];
+  assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'c12a_ship_b1', has }), 'battle4');
+  assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'c11d_tower1', has }), 'battle3');
+  assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'field', has }), 'battle');
   // 決まった 戦いの 曲（B班が snap.bgm に 書く）は そのまま
   assert.equal(battleBgm({ snapBgm: 'c12_boss', boss: true, mapId: 'c12a_port' }), 'c12_boss');
   assert.equal(battleBgm({ snapBgm: 'c12_pocket', boss: true, mapId: 'c12a_ship_b4' }), 'c12_pocket');
-  for (const id of IDS) {
+  for (const id of ALL) {
     const tr = _TRACKS[id];
     assert.equal(tr.ch.length, tr.parts.length, id);
     for (const ch of tr.ch) for (const t of ch.n.split(/\s+/)) assert.match(t, ch.drums ? /^[kshr]:\d+$/ : /^(r|[A-G][#b]?\d):\d+$/, `${id}: ${t}`);
@@ -352,7 +365,7 @@ test('第4部 F: 第4部の 場所と 曲の 見分け・戦いの 曲（今の 
     assert.equal(new Set(tr.ch.map(total)).size, 1, `${id}: 前の音の チャンネルの 長さ`);
     assert.equal(legacyChannels(tr).ch, tr.ch, id);
   }
-  for (const id of [...Object.keys(C11D_TRACKS), 'title', 'sea', 'town', 'forest', 'battle', 'boss', 'c11b_back']) {
+  for (const id of [...Object.keys(C11D_TRACKS), 'title', 'sea', 'town', 'forest', 'battle', 'battle2', 'battle3', 'boss', 'c11b_back']) {
     assert.ok(!(id in C12A_TRACKS), id);
     if (C11D_TRACKS[id]) assert.equal(_TRACKS[id].parts, C11D_TRACKS[id].parts, id);
     assert.ok(_TRACKS[id], id);
@@ -361,4 +374,23 @@ test('第4部 F: 第4部の 場所と 曲の 見分け・戦いの 曲（今の 
   for (const id of ['c12_title', 'c12_port', 'c12_ship_dungeon', 'c12_launch']) {
     assert.equal(formOfPhase(compileTrack(_TRACKS[id]), 2), compileTrack(_TRACKS[id]), id);
   }
+});
+
+test('第4部 F: 戦い・その4（battle4）は イ短調・サビ C は ハ長調で 海の 向こうの ふし・ボスの だんと ピンチ', () => {
+  const c = compileTrack(_TRACKS.battle4);
+  assert.equal(C12A_CHORDS.battle4.A[0], 'Am');
+  assert.equal(C12A_CHORDS.battle4.C[0], 'C');
+  // サビの はじめと 5小節めが 海の 向こうの ふし（ド・ソ・ラ）
+  for (const i of [0, 4]) {
+    const ns = lineNotes(C12A_LINES.battle4C[i]).slice(0, 3);
+    assert.deepEqual(ns.map((m) => m - ns[0]), SEA_MOTIF, `C ${i + 1}小節め`);
+    assert.equal(pcOf(ns[0]), 0);
+  }
+  // 今までの 戦いの 曲と ちがう 調・はやさ（battle ホ短調・battle2 ト短調・battle3 ロ短調）
+  assert.ok(!['battle', 'battle2', 'battle3'].some((id) => _TRACKS[id].bpm === _TRACKS.battle4.bpm));
+  assert.equal(c.parts[0].role, 'lead');
+  const p0 = run('battle4', { phase: 0 }, 3).log.filter((x) => x.inst === c.parts[0].inst);
+  const p1 = run('battle4', { phase: 1 }, 3).log.filter((x) => x.inst === c.parts[0].inst);
+  assert.ok(p0.length && p1.length && p1[0].f > p0[0].f, 'だんで キーが 上がる');
+  assert.ok(run('battle4', { pinch: true }, 4).log.some((x) => x.inst === 'chip_arp'), 'ピンチ');
 });

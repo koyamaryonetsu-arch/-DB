@@ -127,8 +127,39 @@
 - 「ストーリーの設計はOKです」→ 6 の とおり 作る。名前（6-4）も 案の まま。
 - 係: Z（下じき）・A（世界と 物語・より道。さいごに まとめて 幕を 開ける）・B（戦いと 品）・F（曲）。実装メモは この ファイルの さいごに 班ごとに 書く。
 
+### 実装メモ（Z班 … 第4部の 下じき。第120回・2026-12-09）
+物語は まだ 進まない（`PART4_C12A_OPEN = false` の 間は、遊ぶ 人から 見て 何も かわらない）。A・B・F は ここの 名前と 置き場を 使う。
+設計の「港ドゥナ」は、ゲームでは 港長ガモンと 定期船の いる **カモメ港**（風の海 `sea` の マップの 中の 町。NPC `harbor_master`）。目標の 文は 字の 決まり（小学校の 漢字は 漢字）で「**カモメ港へ行こう（流れついた手紙が届いた）**」に した（「とどいた」→「届いた」）。
+
+**ファイルと 中み**
+| ファイル | 中み |
+|---|---|
+| `shared/maps/c12a-flags.js` | 名前の 約束（ほかを 読まない）。**`PART4_C12A_OPEN`**（幕を 開ける 切りかえ。A班が さいごに true）・`C12A_ACT0`（`c11_act4`）・`C12A`（`start` c12a_start〜`act1` c12_act1）・`C12A_LINE`・材料 `C12A_PARTS`（wood・anchor・sail。線の 外）・中ボス `C12A_POCKET`・題 `PART4_TITLE`・`C12_CHAPTER_TITLE`・`C12A_ACT_TITLE`・`C12A_PORT`（`sea`）・`C12A_GAMON`（`harbor_master`）・`C12A_REGION`（7）・`C12A_MON_PREFIX`（`c12a_`）・`C12A_SHOP_OPEN`（＝ `c12a_start`）・`C12A_SHOP_RANK`（17）・曲の id `C12A_TRACKS`（open・letter・forest・wreck・cotton・pocket・octo・launch。どれも `c12a_`）。フラグの 名前は 幕が 開く 前なら かえて よい（かえたら ここと テスト） |
+| `shared/data/story-c12.js` | 章の まとめ。`CH12_STEPS`（`STORY_STEPS` の c11_act4 の うしろ）・題 `C12_TITLE`・`c12aTitleSteps()`・`PART3_END_OBJ`（前の 文）・`C12_OBJ.start`・`part3ClearObjective(open)`・`isPart3EndOld(t, open)`・`C12_START_TALK`・`C12_START_TARGETS`（港長ガモン）・`ch12Tables(open)` と `CH12_PROGRESS`・`CH12_OBJECTIVE_TARGETS`・`CH12_OBJECTIVE_TALK`（progress.js・quest-targets.js・party-talk.js に つないだ）・`applyCh12`（story.js が よぶ。今は から）。story-c11.js から 読まれる ので story.js・story-c9〜c11.js を import しない |
+| `shared/data/story-c11.js`・`story-c11d.js` | 開いた 時は 前の 文「第3部　クリア！…」を 表から ぬく（`isPart3EndOld`。ログインの 時に `repairObjective` が なおす）。E4 の さいごの 目標は `applyCh11d` の `act4Obj`（＝ `part3ClearObjective()`）。閉じて いる 間は 今の まま |
+| `shared/world/shiori.js` | `CHAPTERS` に 第4部 第1章（`n: 12, part: 4`・題「海の向こうへ」・第1幕「流れついた手紙」`start`／`seen: c12a_start`・`clear: c12_act1`）。`PART_NAMES[4]`・`PART_FIRST_CHAPTER[4] = 12`・`partOfChapter`（export）。`chapterLabel(12〜14)` は「第1〜3章」。第3部 クリアの 人は c12a_start まで「第3部（クリア！）」の まま |
+| `shared/data/shop-rank.js` | 店の ランク。`SHOP_RANK_TOP`（17）・`STORY_SHOP_RANK_OPEN`（14 c9_festival・15 c10_start・16 c11a_start・17 c12a_start）・`SHOP_RANK_K`（16・17 の k の めやす。17 は 2.48〜2.50）・`equipRankOfShop(r)`（装備の ランク 1〜10 に まるめる）・`storyShopRank(c)` |
+| `shared/data/gacha-copy.js` | `shopRankNow` は 店の ランク（〜17）を かえす。写しの ランク・強さ・売り値は `equipRankOfShop` で 10 まで（今までと 同じ 結果） |
+| `shared/guest-rule.js` | `GUEST_MAX_LEVEL` 126 → 129（今 いる ゲストは かわらない。スピカは 戦いの わくを 使わない） |
+| `client/audio-scene.js` | `PART4_PREFIX`（c12・c13・c14）・`isPart4Map`・`isPart4Track`・`PART4_BATTLE`（`battle4`）。第4部の マップは battle4（ない 間は battle。battle3 には しない） |
+| `shared/data/rare-loot.js` | `REGION_NAMES`（7 ＝ まだ見ぬ大陸）。地方 7 の「まれに 落とす」品は まだ ない |
+| `tools/gen-monster-ranks.mjs` | 章わけ「第4部 第1章」（`PART4_C1_TABLES`。B班が 出現表を 足す）。`BANDS` は 出現表が ある 章だけ・`ALL_BANDS` は ぜんぶ |
+| `tools/sim-ch12.mjs` | `sim-ch11.mjs` と おなじ 作り。`CH12_IDS`（pocket・octo。今は null）・`CH12A_LV`（128・129）・`CH12_KIT`（今は 第3部の さいごの ★）・`CH12_FLAGS`（第3部の ごほうび ＋ c11_act4）・`ch12Ready`・`registerCh12`・`ch12Run`・`ch12Batch`。`node tools/sim-ch12.mjs [回数] [pocket|octo|act1]`。`sim-ch9.mjs` の `ACTS9` に 12a（店の 品 `c12as_…` を KIT=shop で 数える） |
+| `test/part4-base.test.js` | 10こ: 名前の 約束・閉じて いる 間は かわらない・開いた 時の 文・しおり・店の ランク 17・ゲスト・曲・地方 7・sim-ch12・字の 決まり |
+
+**ほかの 班が する こと**
+1. **A班（さいごに 幕を 開ける）**: `story-c12a.js` の `applyCh12a`・`CH12A_PROGRESS` などを `story-c12.js` の `applyCh12`・`ch12Tables` に まぜ、`maps/c12a-flags.js` の `PART4_C12A_OPEN` を true に する（**この 1か所**）。あわせて テストを 新しい 文に 合わせる: `test/part4-base.test.js` の はじめの 2つ（「まだ 開いて いない」）・`test/ch11-act4.test.js` の 通しの さいごの 目標（`C11D_OBJ.act4` → `C12_OBJ.start`）など
+2. **B班**: 店の 品は `rank: 10`・★1・`SHOP_RANK_K[17]`・id は `c12as_…`・`items.js` の `PART3_LATE_ITEMS` に 入れる・店は `more: [{ show: { all: [C12A_SHOP_OPEN] } }]`・鍛冶屋の レシピは `open: C12A_SHOP_OPEN`。魔物は `region: 7`（`C12A_REGION`）・出現表を `tools/gen-monster-ranks.mjs` の `PART4_C1_TABLES` に 足して 表を 作りなおす（`test/monsters-r43a.test.js` の「どの 章にも F〜C」に 入る）。`tools/sim-ch12.mjs` の `CH12_IDS`・`CH12_KIT` を 入れる。ゲストの 上限を 上げる 時は 129 の テスト（`level-cap-r111`・`ch9-base`・`ch11-act1〜4-b`・`part4-base`）
+3. **F班**: 曲の id は `C12A_TRACKS`（かえたら ここも）。`client/audio-c12a.js` の `C12A_TRACKS` を `client/audio.js` の さいご（`overlayTracks(TRACKS, C11D_TRACKS)` の あと）で まぜる。第4部の ふつうの 戦いは `battle4`（`audio-scene.js` が 第4部の マップで 自動で 使う）
+
+**たしかめた こと**
+- テスト: `test/part4-base.test.js` 10こ。今までの テストで 直した 所: ゲストの 上限 126 → 129（6ファイル）・`STORY_STEPS` の さいごに 第4部の 線（`ch9-base`・`ch11-act4-a`）・しおりの 章の 表に 12（`shiori-r78`）
+- `node tools/kanji-check.mjs`: 4項目 0件
+- ブラウザ（PC 1280×800・スマホ 390×844。エラー 0）: 閉じて いる 時は 第3部 クリアの 目標・しおり「第3部クリア！」の まま／ためしに true に した 写しで、前の 文が ログインで「カモメ港へ行こう（流れついた手紙が届いた）」に なおり、行き先「カモメ港」・c12a_start で しおり「第4部 第1章 第1幕「海の向こうへ」流れついた手紙」
+- セーブに 足した 物は ない（フラグは 幕が 開いて から）
+
 ### 実装メモ（第1幕 F班 … 曲。2026-12-09）
-データ: `public/js/client/audio-c12a.js`（`C12A_TRACKS`）。テスト: `test/audio-c12a.test.js`（10こ）。曲は すべて この ゲームの オリジナル（ほかの 作品の 曲を まねて いない。2人組の 曲も もとの 作品の 曲を 借りて いない）。書き方の 小さな 道具は `C9A_TOOLS`。
+データ: `public/js/client/audio-c12a.js`（`C12A_TRACKS`）。テスト: `test/audio-c12a.test.js`（11こ）。曲は すべて この ゲームの オリジナル（ほかの 作品の 曲を まねて いない。2人組の 曲も もとの 作品の 曲を 借りて いない）。書き方の 小さな 道具は `C9A_TOOLS`。
 
 **曲ごと**（形は どれも イントロ 1回 → くりかえし。どれも `night: {}`〈夜の 楽器の かえは しない〉）
 | id | 名前（音楽を聞く） | 調 | はやさ | ひとまわり | 楽器 | ねらい |
@@ -139,6 +170,7 @@
 | `c12_pocket` | ずっこけ悪だくみ | ト短調（B は 変ロ長調） | 140 | 54.9 秒（intro 2 / A 8 / B 8 / A2 8 / C 8） | パルスの ふし・ベース・マリンバ・ブラス・たいこ | 2人組と しゃべる ねこ。A ぬき足 さし足（スタッカート・となりの 半音）→ B **名のり**（えらそうな ファンファーレ `POCKET_NAME`・ブラスの 合いの手）→ A2 → C **ずっこけ**（半音で すべり、さいごは レから 半音ずつ 12こ 落ちて ドテッ `POCKET_FALL`）。ボスの だん（HP 半分）で キーと テンポが 少し 上がる・ピンチは ソと ラb |
 | `c12_boss` | 進水式の大騒ぎ | ニ短調 | 160 | 48.0 秒（intro 2 / A 8 / B 8 / A2 8 / C 8） | ブラス・ベース（8分で 走る）・弦・はじく 音（大ダコの 足 `LEGS`: 4つの 音を くり返す）・低い オルガン・たいこ | 大ダコの ボス戦。B は 足が あばれる（高く・16分）。**C は 2人組の 名のり（`POCKET_NAME` の 3小節 そのまま）を ブラスで → 4小節めで 大ダコが さえぎる**。ボスの だんで キーと テンポが 上がる・ピンチは レと ミb |
 | `c12_launch` | 海の向こうへ | ト長調 | 120 | 64.0 秒（intro 2 / A 8 / B 8 / A2 8 / C 8） | パルスの ふし・ベース・弦・はじく 音（波 `WAVE`: 0 1 2 3 2 1）・ベル・たいこ | 船出・進水式の あと。A の はじめが 題の 曲と 同じ **海の 向こうの ふし**（ソ・レ・ミ）。A2 で いちばん 上の ラ。C は 水平線（しずかに 広く・スネアなし）。**くり返す ので 第2幕で 海に 出る 時の 曲にも 使える** |
+| `battle4` | 戦い・その4 | イ短調（サビ C は ハ長調） | 168 | 45.7 秒（intro 2 / A 8 / A2 8 / B 8 / C 8） | パルスの ふし・ベース・弦・はじく 音（波の 8分）・ブラスの 合いの手・たいこ | **第4部の ふつうの 戦い**（Z班の わくの `PART4_BATTLE`。第1部 ホ短調 164・第2部 ト短調 170・第3部 ロ短調 166 と ちがう）。B は シンコペーションで せまる。**サビ C の 1・5小節めが 海の 向こうの ふし（ド・ソ・ラ）**。ボスの だん・ピンチ（ラと シb）は ふつうの 戦いと 同じ |
 
 **うもれた 船の 深さ**（今の「ダンジョンの 深さ」の しくみの まま。`kind: 'dungeon'`・`bgm: 'c12_ship_dungeon'` で、マップの id が 階の 番号で おわる 時）
 | 階 | 強さ | 鳴る 物（足される だけ） |
@@ -163,11 +195,11 @@
 | 4 ボス | カモメ港 | B班: 決まった 戦いの `bgm` を **`c12_boss`**（2人組と 大ダコ） |
 | 5 海の 向こうへ | カモメ港 | **`c12_launch`**（イベントの 曲）。第2幕で 船で 海に 出る 時の 海の 曲にも そのまま 使える |
 - ポケット団は 第4部で なんども 出る ので、のちの 幕でも 登場の 場面は `c12_pocket`（ずっこけの C で 帰る）
-- 第4部の マップ（c12〜c14 で 始まる 名前）の ふつうの 戦いは、Z班の わくの `battle4` が ない 間は `battle`（第3部の battle3 には しない）
+- 第4部の マップ（c12〜c14 で 始まる 名前）の ふつうの 戦いは **`battle4`**（この 班が 作った。`audio-scene.js` の `battleBgm` が 自動で えらぶ ので、A班・B班は 何も しなくて よい。今の マップは かわらない）
 
-**Z班の わくと 合わせる 所（まとめる 時に メインが 見る）**
+**Z班の わくと 合わせる 所（まとめ役の A班が そろえる）**
 - この 班の 曲の id は **`c12_title`・`c12_port`・`c12_ship_dungeon`・`c12_pocket`・`c12_boss`・`c12_launch`**（係への 指示の とおり）。Z班の `maps/c12a-flags.js` の `C12A_TRACKS`（かりの id `c12a_open` など）は 次の ように かえる: open → `c12_title`・letter → `c12_port`・wreck → `c12_ship_dungeon`・pocket → `c12_pocket`・octo → `c12_boss`・launch → `c12_launch`・forest → `forest`・cotton → `c11b_back`。Z班の テスト（`part4-base.test.js` の「どれも `c12a_` で 始まる」）は「`c12` で 始まる 第4部の 曲 か、今 ある 曲」に かえる
-- `client/audio-scene.js`: Z班の わくが まだ 入って いなかった ので、第3部と 同じ 形で `PART4_PREFIX`・`isPart4Map`・`isPart4Track` だけ 入れた（`PART3_BATTLE` の 下）。Z班の わく（同じ 名前・同じ 中み ＋ `isPart2Map` と `battle4`）が 入ったら **Z班の 方を のこし、こちらの 3つは 消す**（`audio-c12a.test.js` は どちらでも 通る）
+- `client/audio-scene.js`: はじめ Z班の わくが まだ なかった ので 同じ 形の 3つを 入れて いたが、Z班が メインに 入った あと `git merge` で **Z班の 方に そろえた**（こちらの 分は 消した。`audio-scene.js` は Z班の まま）。`battle4` は Z班の `PART4_BATTLE` の 名前で 作った
 
 **はかった 数字**（`node tools/audio-render.mjs`。大きさは `--write-trim --target -19.6` を 3回〈2人組は パートの 音量を 1.5ばいに して もう 1回〉）
 | 曲 | peak | RMS dB | 明るさ Hz | 出だし/s | 広がり | ノード/s |
@@ -178,14 +210,16 @@
 | c12_pocket | 0.579 | -19.7 | 264 | 4.0 | 0.07 | 73 |
 | c12_boss | 0.443 | -19.6 | 324 | 5.7 | 0.05 | 93 |
 | c12_launch | 0.564 | -19.6 | 299 | 3.6 | 0.06 | 49 |
-- どの 曲も われない（peak 0.58 まで）。場面で かわる 音（`--adapt`。ピンチ・だん 1 を ふくむ）も 大ダコ 0.457・2人組 0.507。ノードは いちばん 多い 大ダコで 93（battle3 の 115 より 少ない）
-- `audio-trim.js`: c12_boss -0.5・c12_launch 1.4・c12_pocket 0.9・c12_port 1.1・c12_ship_dungeon -0.4・c12_title 0.6
-- ブラウザ（chromium）で 6曲を 1つずつ `GameAudio.play` して 鳴る こと（音の 大きさ 0.13〜0.20）・エラー 0 を たしかめた
+| battle4 | 0.586 | -19.6 | 272 | 5.7 | 0.04 | 111 |
+- どの 曲も われない（peak 0.58 まで）。場面で かわる 音（`--adapt`。ピンチ・だん 1 を ふくむ）も 大ダコ 0.457・2人組 0.507・battle4 0.504。ノードは いちばん 多い battle4 で 111（今 いちばん 多い battle3 の 115 より 少ない）
+- `audio-trim.js`: c12_boss -0.5・c12_launch 1.4・c12_pocket 0.9・c12_port 1.1・c12_ship_dungeon -0.4・c12_title 0.6・battle4 -0.1
+- ブラウザ（chromium）で 7曲を 1つずつ `GameAudio.play` して 鳴る こと（音の 大きさ 0.13〜0.21）・エラー 0 を たしかめた
 - 強拍で メロディと ベースが ぶつかる 所・パートどうしが 半音で にごる 所 0（テスト）。メロディ G4〜A6・ベース 31〜62・とびは 1オクターブまで
 
-**さわった みんなの ファイル**: `client/audio.js`（import と `overlayTracks(TRACKS, C12A_TRACKS)` の 1行。`C11D_TRACKS` の あと）・`audio-names.js`（6曲の 名前）・`audio-trim.js`（どうぐが 書いた 6曲）・`audio-scene.js`（上の 3つ）・`tools/kanji-check.mjs`（`gameFiles()` の c11d の 曲の 次に `audio-c12a.js`）
+**さわった みんなの ファイル**: `client/audio.js`（import と `overlayTracks(TRACKS, C12A_TRACKS)` の 1行。`C11D_TRACKS` の あと）・`audio-names.js`（7曲の 名前）・`audio-trim.js`（どうぐが 書いた 7曲）・`tools/kanji-check.mjs`（`gameFiles()` の c11d の 曲の 次に `audio-c12a.js`）
 
 **設計と ちがう 所・気を つける こと**
+- `battle4`（第4部の ふつうの 戦い）も 足した（メインからの たのみ）
 - 港の 曲は カモメ港の 曲（メインからの 知らせ）。名前は「船大工の港町」（港の 名前は 出さない）
 - 曲の 名前に わる者・ボス・人の 名前（ポケット団・ねこ・大ダコ・オルカ・ガモン）・この あとの 話（うず・魔女・博士・ダム・大陸・手紙）は 出さない（テスト）。大ダコの 曲は「進水式の大騒ぎ」・2人組は「ずっこけ悪だくみ」
 - 大ダコの「足を 先に たおす」しくみと 曲は つないで いない（ボスの ふつうの だん〈HP 半分〉で キーが 上がる だけ）。足の 数で 曲を かえたい 時は、第3部の `conStage` と 同じ 形で 足せる

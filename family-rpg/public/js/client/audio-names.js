@@ -185,6 +185,7 @@ export const TRACK_NAMES = {
   c12_pocket: 'ずっこけ悪だくみ',
   c12_boss: '進水式の大騒ぎ',
   c12_launch: '海の向こうへ',
+  battle4: '戦い・その4',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

@@ -14,6 +14,7 @@
 //     半音の となり〉→ B は 名のり〈変ロ長調の えらそうな ファンファーレ〉→ A2 → C は ずっこけ〈半音で すべり 落ちて ドテッ〉）
 // ・c12_boss … 進水式の大騒ぎ（ニ短調 160。大ダコの ボス戦。ブラスの ふし・8分で 走る ベース・はじく 音の 足〈4つの 音を くり返す〉。
 //     C は 2人組の 名のりを ブラスで ＋ 大ダコが さえぎる。ピンチは 主音と 半音上）
+// ・battle4 … 戦い・その4（イ短調 168。第4部の ふつうの 戦い。サビは ハ長調で 海の 向こうの ふし）
 // ・c12_launch … 海の向こうへ（ト長調 120。船出・進水式の あと。第2幕で 海に 出る 時にも。海の 向こうの ふしで 始まる・
 //     はじく 音の 波〈0 1 2 3 2 1〉・弦・ベル。C は 水平線〈しずかに 広く〉）
 //
@@ -547,17 +548,107 @@ const c12Launch = {
   loopFrom: 1,
 };
 
-for (const tr of [c12Title, c12Port, c12Ship, c12Pocket, c12Boss, c12Launch]) tr.ch = oldView(tr);
+// ═════════════ battle4: 戦い・その4（イ短調 → サビ C は ハ長調 168）═════════════
+// 第4部の ふつうの 戦い（第1部 battle ホ短調 164・第2部 battle2 ト短調 170・第3部 battle3 ロ短調 166 と ちがう 調）。
+//   client/audio-scene.js の battleBgm が 第4部の マップ（c12〜c14）で 自動で 使う（PART4_BATTLE）。
+//   A → A2 → B（シンコペーションで せまる）→ C（サビ。ハ長調で 海の 向こうの ふし〈ド・ソ・ラ〉＝ 第4部の 顔）
+const B4 = {
+  intro: ['Am', 'E'],
+  A: ['Am', 'Am', 'F', 'G', 'Am', 'Dm', 'F G', 'E'],
+  A2: ['Am', 'Am', 'F', 'G', 'Am', 'Dm', 'F G', 'E'],
+  B: ['Dm', 'Am', 'Dm', 'E', 'F', 'C', 'Dm', 'E'],
+  C: ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'E'],
+};
+const B4_A = [
+  'A5:4! C6:2 E6:2 A6:4 G6:2 E6:2', 'C6:4 B5:2 A5:2 E5:8', 'F5:4! A5:2 C6:2 F6:4 E6:2 C6:2', 'D6:4 B5:2 G5:2 D6:8',
+  'E6:4! D6:2 C6:2 A5:4 C6:4', 'D6:4 F6:4 A6:6 G6:2', 'F6:4 E6:2 C6:2 D6:4 B5:4', 'G#5:8! B5:4 E6:4',
+];
+const B4_A2 = [...B4_A.slice(0, 6), 'A6:4 G6:2 F6:2 G6:4 D6:4', 'E6:8! r:4 B5:4'];
+const B4_B = [
+  'D6:2 D6:2 r:2 F6:2 A6:4 F6:4', 'E6:2 E6:2 r:2 C6:2 A5:8', 'F6:2 F6:2 r:2 A6:2 D6:4 F6:4', 'E6:4 B5:4 G#5:4 B5:4',
+  'C6:2 C6:2 r:2 F6:2 A6:4 F6:4', 'G6:4 E6:2 C6:2 G5:8', 'A5:4 D6:4 F6:4 A6:4', 'G#6:8! E6:4 B5:4',
+];
+const B4_C = [
+  'C6:4! G6:4 A6:8', 'G6:4 F6:2 E6:2 D6:8', 'E6:4 A6:4 C6:8', 'A5:4 C6:4 F6:8',
+  'C6:4! G6:4 A6:8', 'G6:4 B5:4 D6:8', 'C6:4 F6:4 A6:8', 'G#6:4 E6:4 B5:8',
+];
+const B4_RUN = '1:2! 1:2 8:2 1:2 1:2 8:2 5:2 8:2';
+const B4_DR = 'k:2! h:2 s:2 h:2 k:2 k:2 s:2 h:2';
+
+const battle4 = {
+  bpm: 168, bar: 16, reverb: 0.18, fill: 0, night: {},
+  parts: [
+    { i: 'lead', w: 'pulse', v: 0.09, role: 'lead' },
+    { i: 'bass', v: 0.18, role: 'bass' },
+    { i: 'strings', v: 0.03, role: 'harmony', minIntensity: 0, pan: -0.25 },
+    // 波の 8分（はじく 音）
+    { i: 'pluck', v: 0.038, role: 'harmony', minIntensity: 0, pan: 0.25 },
+    // 合いの手（ブラス）
+    { i: 'brass', v: 0.032, role: 'harmony', minIntensity: 0, pan: 0 },
+    { drums: true, v: 0.34, minIntensity: 0 },
+  ],
+  sections: {
+    intro: [
+      'r:16 r:8 E5:4 G#5:4',
+      bassLine(B4.intro, B4_RUN, { lo: 36, ...S }),
+      pad(B4.intro, { center: 62, mods: '?', ...S }),
+      arp(B4.intro, '0:2 1:2 2:2 1:2 0:2 1:2 2:2 3:2', { center: 64, ...S }),
+      comp(B4.intro, ['x:2! r:14', 'x:2! r:6 x:2 x:2 x:4'], { center: 64, ...S }),
+      drums(2, 'k:2! r:2 k:2 r:2 k:2! r:2 k:2 r:2', { last: FILL }),
+    ],
+    A: [
+      bars(B4_A),
+      bassLine(B4.A, B4_RUN, { lo: 36, ...S }),
+      pad(B4.A, { center: 62, mods: '?', ...S }),
+      arp(B4.A, '0:2 1:2 2:2 1:2 0:2 1:2 2:2 3:2', { center: 64, ...S }),
+      comp(B4.A, ['r:16', 'r:12 x:2. x:2.'], { center: 64, ...S }),
+      drums(8, B4_DR, { first: 'c:2! h:2 s:2 h:2 k:2 k:2 s:2 h:2', last: FILL }),
+    ],
+    A2: [
+      bars(B4_A2),
+      bassLine(B4.A2, B4_RUN, { lo: 36, ...S }),
+      pad(B4.A2, { center: 65, mods: '?', ...S }),
+      arp(B4.A2, '0:2 2:2 1:2 3:2 2:2 4:2 3:2 1:2', { center: 64, ...S }),
+      comp(B4.A2, 'x:2! r:6 x:2. r:6', { center: 64, ...S }),
+      drums(8, B4_DR, { last: 'k:2! r:2 s:2 r:2 tl:2 tl:2 t:2 th:2' }),
+    ],
+    // シンコペーションで せまる
+    B: [
+      bars(B4_B),
+      bassLine(B4.B, '1:2! 1:2 r:2 1:2 8:2 1:2 5:2 1:2', { lo: 36, ...S }),
+      pad(B4.B, { center: 64, mods: '?', ...S }),
+      arp(B4.B, '0:2 1:2 r:2 2:2 3:2 2:2 1:2 0:2', { center: 64, ...S }),
+      comp(B4.B, 'x:2! x:2 r:2 x:2 r:8', { center: 64, ...S }),
+      drums(8, 'k:2! r:2 s:2 k:2 r:2 k:2 s:2 r:2', { last: FILL }),
+    ],
+    // サビ（ハ長調・海の 向こうの ふし）
+    C: [
+      bars(B4_C),
+      bassLine(B4.C, '1:2! 8:2 1:2 8:2 1:2 8:2 5:2 8:2', { lo: 36, ...S }),
+      pad(B4.C, { center: 65, mods: '?', ...S }),
+      arp(B4.C, '0:2 1:2 2:2 3:2 2:2 1:2 0:2 1:2', { center: 67, ...S }),
+      comp(B4.C, 'x:4! r:4 x:4 r:4', { center: 62, ...S }),
+      drums(8, 'k:2! h:2 s:2 h:2 k:2 h:2 s:2 o:2', { first: 'c:2! h:2 s:2 h:2 k:2 h:2 s:2 o:2', last: FILL }),
+    ],
+  },
+  form: ['intro', 'A', 'A2', 'B', 'C'],
+  loopFrom: 1,
+  // ピンチ: 主音（ラ）と 半音上の シb
+  pinch: { n: 'A6:2 Bb6:2 A6:2 E6:2 A6:2 Bb6:2 A6:2 C7:2', i: 'chip_arp', v: 0.035 },
+};
+
+for (const tr of [c12Title, c12Port, c12Ship, c12Pocket, c12Boss, c12Launch, battle4]) tr.ch = oldView(tr);
 
 // テストが 見る ふし・和音
 export const C12A_LINES = {
   titleA: TITLE_A, titleB: TITLE_B, titleA2: TITLE_A2, portA: PORT_A, portB: PORT_B, portC: PORT_C, portA2: PORT_A2,
   shipA: SHIP_A, shipB: SHIP_B, shipA2: SHIP_A2, pocketA: POCKET_A, pocketB: POCKET_B, pocketA2: POCKET_A2, pocketC: POCKET_C,
   bossA: BOSS_A, bossB: BOSS_B, bossA2: BOSS_A2, bossC: BOSS_C, launchA: LAUNCH_A, launchB: LAUNCH_B, launchA2: LAUNCH_A2, launchC: LAUNCH_C,
+  battle4A: B4_A, battle4A2: B4_A2, battle4B: B4_B, battle4C: B4_C,
 };
-export const C12A_CHORDS = { title: TT, port: PT, ship: SH, pocket: PK, boss: BS, launch: LN };
+export const C12A_CHORDS = { title: TT, port: PT, ship: SH, pocket: PK, boss: BS, launch: LN, battle4: B4 };
 
-// 曲の id は docs/plan-part4.md の「実装メモ（第1幕 F班 … 曲）」（かえない）
+// 曲の id は docs/plan-part4.md の「実装メモ（第1幕 F班 … 曲）」（かえない）。battle4 は audio-scene.js の PART4_BATTLE
 export const C12A_TRACKS = {
   c12_title: c12Title,
   c12_port: c12Port,
@@ -565,5 +656,6 @@ export const C12A_TRACKS = {
   c12_pocket: c12Pocket,
   c12_boss: c12Boss,
   c12_launch: c12Launch,
+  battle4,
 };
 export const C12A_IDS = Object.keys(C12A_TRACKS);

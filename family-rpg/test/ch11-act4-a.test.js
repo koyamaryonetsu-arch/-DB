@@ -166,8 +166,10 @@ test('名前の 約束: マップ 7まい・タイル 741〜780・宝箱の id�
   const chests = C11D_MAP_IDS.flatMap((id) => MAPS[id].chests.map((c) => c.id)).sort();
   assert.deepEqual(chests, [...C11D_CHEST_IDS].sort());
   // 一本の 線（c11_act3 の うしろ。それで おわり）。階を 通った しるしも 線の 中
+  //   第120回 Z班: その うしろは 第4部 第1章（c12a_start から。test/part4-base.test.js）
   const j = STORY_STEPS.indexOf(C11D_ACT0);
-  assert.deepEqual(STORY_STEPS.slice(j + 1), C11D_LINE);
+  assert.deepEqual(STORY_STEPS.slice(j + 1, j + 1 + C11D_LINE.length), C11D_LINE);
+  assert.equal(STORY_STEPS[j + 1 + C11D_LINE.length], 'c12a_start');
   assert.deepEqual(CH11_STEPS.slice(-C11D_LINE.length - C11C_LINE.length), [...C11C_LINE, ...C11D_LINE]);
   assert.deepEqual(Object.values(C11D_FLOOR_FLAGS), [C11D.t1, C11D.t2, C11D.t3, C11D.t4]);
   assert.equal(CON11D.id, C11D.t1, '星座が できる ＝ 1階を 通った');

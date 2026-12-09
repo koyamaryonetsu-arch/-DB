@@ -35,6 +35,8 @@ import { workName } from '../data/works.js';
 import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js';
 // 第88回 G3班: まぼろしの回廊（shared/rivals-r88.js）
 import { rivalTrack, rivalRec } from '../rivals-r88.js';
+// 第120回 Z班: 第4部 第1章の 名前の 約束（maps/c12a-flags.js）
+import { C12A, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -115,13 +117,28 @@ export const CHAPTERS = [
       { n: 4, start: 'c11d_start', title: 'かがやきの女王と、八つめの音', seen: 'c11d_start', clear: 'c11_act4', partClear: true },
     ],
   },
+  {
+    // 第120回 Z班: 第4部「まだ見ぬ大陸 ― 四つの王国」第1章（中の 番号は 12。表示は chapterLabel で「第1章」）。
+    //   星の橋で 雲が ひらいて 題の 画面を 見た あと（c12a_start。幕が 開く〈maps/c12a-flags.js の PART4_C12A_OPEN〉までは だれも 持たない）
+    //   第2幕からは A班が acts に 足す。第2章（c13）・第3章（c14）も 同じ 形で 足す
+    n: 12, part: 4, start: C12A.start, clear: null, title: C12_CHAPTER_TITLE,
+    acts: [
+      { n: 1, start: C12A.start, title: C12A_ACT_TITLE, seen: C12A.start, clear: C12A.act1 },
+    ],
+  },
 ];
-const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部' };
-// 部の はじめの 章の 中の 番号（第3部だけ 部の 中の 番号で 出す。第1・2部は 通しの 番号「第8章」の まま）
-const PART_FIRST_CHAPTER = { 3: 9 };
-const partOfChapter = (n) => CHAPTERS.find((C) => C.n === n)?.part || (n >= PART_FIRST_CHAPTER[3] ? 3 : 0);
+const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部' };
+// 部の はじめの 章の 中の 番号（第3部から 部の 中の 番号で 出す。第1・2部は 通しの 番号「第8章」の まま）
+//   第120回 Z班: 第4部（c12〜。第1章 ＝ 12・第2章 ＝ 13・第3章 ＝ 14）
+const PART_FIRST_CHAPTER = { 3: 9, 4: 12 };
+export function partOfChapter(n) {
+  const p = CHAPTERS.find((C) => C.n === n)?.part;
+  if (p) return p;
+  if (n >= PART_FIRST_CHAPTER[4]) return 4;
+  return n >= PART_FIRST_CHAPTER[3] ? 3 : 0;
+}
 
-// 章の 表示（0 … 序章 / 1〜8 … 第○章 / 9〜 … 第3部の 中の 番号「第1章」）
+// 章の 表示（0 … 序章 / 1〜8 … 第○章 / 9〜11 … 第3部の 中の 番号「第1章」/ 12〜 … 第4部の 中の 番号「第1章」）
 export function chapterLabel(n) {
   if (!n) return '序章';
   const first = PART_FIRST_CHAPTER[partOfChapter(n)];

@@ -1,0 +1,293 @@
+// 第120回 Z班: 第4部の 下じき（docs/plan-part4.md の 5・6。物語は まだ 進まない）
+// 名前の 約束・幕が 開くまで（PART4_C12A_OPEN が false）は 何も かわらない・開いた 時の 目標の 文・しおりの「第4部 第1章」・
+// 店の ランク 17・ゲストの 上限 129・第4部の 曲の わく・地方 7 の 魔物の わく・tools/sim-ch12.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  PART4_C12A_OPEN, C12A_ACT0, C12A, C12A_LINE, C12A_PARTS, C12A_POCKET, PART4_TITLE, C12_CHAPTER_TITLE, C12A_ACT_TITLE,
+  C12A_PORT, C12A_GAMON, C12A_REGION, C12A_MON_PREFIX, C12A_SHOP_OPEN, C12A_SHOP_RANK, C12A_TRACKS, C12A_TRACK_IDS,
+} from '../public/js/shared/maps/c12a-flags.js';
+import {
+  CH12_STEPS, C12_TITLE, c12aTitleSteps, PART3_END_OBJ, C12_OBJ, part3ClearObjective, isPart3EndOld, C12_START_TALK, C12_START_TARGETS,
+  ch12Tables, CH12_PROGRESS, CH12_OBJECTIVE_TARGETS, CH12_OBJECTIVE_TALK, applyCh12,
+} from '../public/js/shared/data/story-c12.js';
+import { C11D_OBJ, c11dScripts } from '../public/js/shared/data/story-c11d.js';
+import { CH11_PROGRESS, CH11_OBJECTIVE_TARGETS, CH11_OBJECTIVE_TALK } from '../public/js/shared/data/story-c11.js';
+import { C11D } from '../public/js/shared/maps/c11d-flags.js';
+import { STORY_STEPS, SCRIPTS } from '../public/js/shared/data/story.js';
+import { objectiveFromFlags, KNOWN_OBJECTIVES, repairObjective } from '../public/js/shared/data/progress.js';
+import { OBJECTIVE_TARGETS } from '../public/js/shared/data/quest-targets.js';
+import { OBJECTIVE_TALK, objectiveChapter } from '../public/js/shared/data/party-talk.js';
+import { CHAPTERS, storyPlace, storyNext, chapterLabel, partOfChapter, shioriOf } from '../public/js/shared/world/shiori.js';
+import { MAPS } from '../public/js/shared/maps/index.js';
+import { ITEMS, RANK_MAX, EQUIP_RANKS } from '../public/js/shared/data/items.js';
+import { SHOP_RANK_TOP, STORY_SHOP_RANK_OPEN, SHOP_RANK_K, equipRankOfShop, storyShopRank } from '../public/js/shared/data/shop-rank.js';
+import { COPY_RANKS, shopRankNow, copyRankFor, copyIdFor, makeCopyItem, copyId } from '../public/js/shared/data/gacha-copy.js';
+import { RECIPE_OPEN, recipeOpen } from '../public/js/shared/data/forge.js';
+import { SHOPS, shopItems, GUESTS } from '../public/js/shared/data/shops.js';
+import { gachaPool } from '../public/js/shared/data/gacha-r88.js';
+import { GUEST_MAX_LEVEL, guestLevelCap } from '../public/js/shared/guest-rule.js';
+import { isPart2Map, isPart3Map, isPart4Map, isPart4Track, battleBgm, PART4_PREFIX, PART4_BATTLE, PART3_BATTLE } from '../public/js/client/audio-scene.js';
+import { MONSTERS } from '../public/js/shared/data/monsters.js';
+import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
+import { regionOf, regionRareList, REGION_NAMES } from '../public/js/shared/data/rare-loot.js';
+import { BANDS, ALL_BANDS, PART4_C1_TABLES } from '../tools/gen-monster-ranks.mjs';
+import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
+import { canEquip } from '../public/js/shared/stats.js';
+
+const UPTO = (f) => STORY_STEPS.slice(0, STORY_STEPS.indexOf(f) + 1);
+const flagsOf = (...l) => Object.fromEntries(l.map((k) => [k, true]));
+const P3_END = '第3部　クリア！　おめでとう！（星の橋で、空と地上を行き来できるよ）';
+const NEW_OBJ = 'カモメ港へ行こう（流れついた手紙が届いた）';
+
+// ───────────── 名前の 約束 ─────────────
+test('名前の 約束: 幕は まだ 開いて いない・一本の 線は c11_act4 の すぐ 後ろ・題・カモメ港', () => {
+  assert.equal(PART4_C12A_OPEN, false, 'A班が さいごに true に する');
+  assert.equal(C12A_ACT0, 'c11_act4');
+  assert.deepEqual(C12A_LINE, ['c12a_start', 'c12a_letter', 'c12a_orca', 'c12a_parts', 'c12a_octo', 'c12_act1']);
+  assert.deepEqual(CH12_STEPS, C12A_LINE);
+  const i = STORY_STEPS.indexOf(C12A_ACT0);
+  assert.deepEqual(STORY_STEPS.slice(i + 1), C12A_LINE, 'c11_act4 の すぐ 後ろが 第4部で、それで 終わり');
+  assert.equal(new Set(STORY_STEPS).size, STORY_STEPS.length);
+  // 材料・中ボスは 線に 入れない
+  for (const f of [...Object.values(C12A_PARTS), C12A_POCKET]) assert.ok(!STORY_STEPS.includes(f) && f.startsWith('c12a_'), f);
+  assert.equal(C12A.act1, 'c12_act1');
+  // 題（6-1 の 場面 0）
+  assert.equal(PART4_TITLE, 'まだ見ぬ大陸 ― 四つの王国');
+  assert.deepEqual(C12_TITLE, { part: '第4部　まだ見ぬ大陸 ― 四つの王国', chapter: '第1章　海の向こうへ', act: '第1幕　流れついた手紙' });
+  assert.deepEqual(c12aTitleSteps(), [['chapter', C12_TITLE.part, C12_TITLE.chapter], ['chapter', C12_TITLE.chapter, C12_TITLE.act]]);
+  assert.equal(C12_CHAPTER_TITLE, '海の向こうへ');
+  assert.equal(C12A_ACT_TITLE, '流れついた手紙');
+  // カモメ港（港長ガモン）は 風の海の マップの 中
+  assert.ok(MAPS[C12A_PORT]?.npcs.some((n) => n.id === C12A_GAMON), '港長ガモン');
+  assert.equal(C12A_REGION, 7);
+  assert.equal(C12A_MON_PREFIX, 'c12a_');
+});
+
+// ───────────── 幕が 開く まで ─────────────
+test('幕が 開く まで: 第3部を クリアした セーブの 目標・しおり・台本・マップは 今の まま', () => {
+  assert.equal(PART3_END_OBJ, P3_END);
+  assert.equal(C11D_OBJ.act4, P3_END);
+  assert.equal(part3ClearObjective(), P3_END);
+  const flags = flagsOf(...UPTO(C11D.act4));
+  assert.equal(objectiveFromFlags({ flags }), P3_END);
+  assert.ok(KNOWN_OBJECTIVES.has(P3_END));
+  assert.ok(!KNOWN_OBJECTIVES.has(NEW_OBJ), '新しい 文は まだ 出ない');
+  const c = { flags, objective: P3_END };
+  assert.equal(repairObjective(c), false, 'なおさない');
+  assert.equal(c.objective, P3_END);
+  // 表は から・第3部の 表は 前の まま
+  assert.deepEqual([CH12_PROGRESS, CH12_OBJECTIVE_TARGETS, CH12_OBJECTIVE_TALK], [[], {}, {}]);
+  assert.ok(CH11_PROGRESS.some(([f, t]) => f === C11D.act4 && t === P3_END));
+  assert.ok(CH11_OBJECTIVE_TARGETS[P3_END] && CH11_OBJECTIVE_TALK[P3_END]);
+  assert.ok(!OBJECTIVE_TARGETS[NEW_OBJ] && !OBJECTIVE_TALK[NEW_OBJ]);
+  // しおりは「第3部（クリア！）」の まま
+  const st = storyPlace(c);
+  assert.equal(st.label, '第3部');
+  assert.equal(st.partClear, true);
+  assert.equal(storyNext(c).objective, P3_END);
+  // 第3部の さいごの 場面（E4）の 目標も 前の 文
+  const e4 = JSON.stringify(SCRIPTS.c11d_end_event({ flag: (f) => [C11D.queen, C11D.lamp, C11D.bridge].includes(f), has: () => false, count: () => 0, name: 'ソラ' }));
+  assert.ok(e4.includes(`["objective","${P3_END}"]`), 'E4 の 目標');
+  // 台本・マップ・決まった 戦いに 第4部の 物は ない
+  assert.deepEqual(Object.keys(SCRIPTS).filter((k) => /^c1[234]/.test(k)), []);
+  assert.deepEqual(Object.keys(MAPS).filter((k) => isPart4Map(k)), []);
+  assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), []);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), []);
+  const sc = {}, ss = new Set();
+  applyCh12(sc, ss);
+  assert.deepEqual([Object.keys(sc), [...ss]], [[], []], 'applyCh12 は まだ から');
+});
+
+test('開いた 時（PART4_C12A_OPEN を true に した 時）の 目標の 文・行き先・ひとこと・前の 文は なおる', () => {
+  assert.equal(C12_OBJ.start, NEW_OBJ);
+  assert.equal(part3ClearObjective(true), NEW_OBJ);
+  assert.equal(part3ClearObjective(false), P3_END);
+  assert.ok(!/アップデート/.test(NEW_OBJ));
+  const t = ch12Tables(true);
+  assert.deepEqual(t.progress, [['c11_act4', NEW_OBJ]]);
+  assert.deepEqual(t.targets, { [NEW_OBJ]: [{ npc: 'harbor_master' }] });
+  assert.deepEqual(C12_START_TARGETS, [{ npc: 'harbor_master' }]);
+  for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(C12_START_TALK[k] && C12_START_TALK[k].includes('カモメ港'), k);
+  assert.deepEqual(t.talk[NEW_OBJ], C12_START_TALK);
+  // 前の 文は 表から ぬく（story-c11.js）→ 知らない 文に なり、すすみぐあいから なおる
+  assert.equal(isPart3EndOld(P3_END, true), true);
+  assert.equal(isPart3EndOld(P3_END, false), false);
+  assert.equal(isPart3EndOld(NEW_OBJ, true), false);
+  const progress = [...CH11_PROGRESS.filter(([, x]) => !isPart3EndOld(x, true)), ...t.progress];
+  const flags = flagsOf(...UPTO(C11D.act4));
+  const last = [...progress].reverse().find(([f]) => flags[f]);
+  assert.equal(last[1], NEW_OBJ, 'c11_act4 の 目標は 新しい 文');
+  assert.ok(!progress.some(([, x]) => x === P3_END));
+  // E4 の さいごの 目標も 新しい 文（story-c11.js が act4Obj で わたす）
+  const ctx = { flag: (f) => [C11D.queen, C11D.lamp, C11D.bridge].includes(f), has: () => false, count: () => 0, name: 'ソラ' };
+  try {
+    const s1 = JSON.stringify(c11dScripts(() => [], true, {}, NEW_OBJ).c11d_end_event(ctx));
+    assert.ok(s1.includes(`["objective","${NEW_OBJ}"]`) && !s1.includes(P3_END));
+  } finally {
+    c11dScripts(() => [], true, {}, part3ClearObjective()); // もとに もどす
+  }
+  // かくし要素の ヒントの 章（第4部も 第5章 あつかい）は 表に ある 文だけ
+  assert.equal(objectiveChapter(NEW_OBJ), 2, 'まだ 表に ない 間は 前の まま');
+});
+
+// ───────────── しおり ─────────────
+test('しおり: 第4部は「第4部 第1章」（中の 番号は 12〜14）。かりに c12a_start を 立てた 時・第1〜3部は 変わらない', () => {
+  assert.deepEqual([0, 1, 8, 9, 11, 12, 13, 14].map(chapterLabel), ['序章', '第1章', '第8章', '第1章', '第3章', '第1章', '第2章', '第3章']);
+  assert.deepEqual([8, 9, 11, 12, 13, 14].map(partOfChapter), [2, 3, 3, 4, 4, 4]);
+  const ch12 = CHAPTERS.find((C) => C.n === 12);
+  assert.deepEqual({ part: ch12.part, start: ch12.start, title: ch12.title }, { part: 4, start: 'c12a_start', title: '海の向こうへ' });
+  assert.deepEqual(ch12.acts, [{ n: 1, start: 'c12a_start', title: '流れついた手紙', seen: 'c12a_start', clear: 'c12_act1' }]);
+  const c = { flags: flagsOf(...UPTO('c12a_start')), objective: NEW_OBJ };
+  assert.deepEqual(storyPlace(c), { part: 4, chapter: 12, act: 1, label: '第4部 第1章 第1幕', title: '海の向こうへ', actTitle: '流れついた手紙', cleared: false });
+  const done = storyPlace({ flags: flagsOf(...UPTO('c12_act1')) });
+  assert.equal(done.cleared, true);
+  assert.equal(done.label, '第4部 第1章 第1幕');
+  // 前の 部の 表示
+  for (const [f, label] of [['c8_solitus', '第2部 第8章 第4幕'], ['c9_festival', '第3部 第1章 第1幕'], ['c11a_start', '第3部 第3章 第1幕'], ['c11d_start', '第3部 第3章 第4幕'], ['c11_act4', '第3部']]) {
+    assert.equal(storyPlace({ flags: flagsOf(...UPTO(f)) }).label, label, f);
+  }
+  const sh = shioriOf({ ...c, name: 'ソラ', level: 127, job: 'hero', jobs: {}, equip: {}, items: [], keyItems: [], chests: {}, quests: {} });
+  assert.equal(sh.story.label, '第4部 第1章 第1幕');
+});
+
+// ───────────── 店の ランク 17 ─────────────
+test('店の ランク 17: 物語の しるしで 17・装備の ランクは 10 に まるめる（ガチャの 写し・鍛冶屋・物語の 店）', () => {
+  assert.equal(C12A_SHOP_RANK, 17);
+  assert.equal(SHOP_RANK_TOP, 17);
+  assert.equal(C12A_SHOP_OPEN, C12A.start);
+  assert.equal(STORY_SHOP_RANK_OPEN[17], 'c12a_start');
+  assert.deepEqual([1, 9, 10, 11, 16, 17, 99, 0].map(equipRankOfShop), [1, 9, 10, 10, 10, 10, 10, 1]);
+  assert.ok(SHOP_RANK_K[17].lo > SHOP_RANK_K[16].hi && SHOP_RANK_K[17].lo <= SHOP_RANK_K[17].mid && SHOP_RANK_K[17].mid <= SHOP_RANK_K[17].hi);
+  assert.ok(SHOP_RANK_K[17].lo > 2.46, '第3部 クリアの 店（2.44〜2.46）より 上');
+  // 物語の 進みと 店の ランク
+  assert.equal(storyShopRank({ flags: {} }), 2);
+  assert.equal(storyShopRank({ flags: flagsOf(...Object.values(RECIPE_OPEN).filter(Boolean)) }), 10);
+  assert.equal(storyShopRank({ flags: flagsOf(...UPTO('c9_festival')) }), 14);
+  assert.equal(storyShopRank({ flags: flagsOf(...UPTO('c10_start')) }), 15);
+  assert.equal(storyShopRank({ flags: flagsOf(...UPTO(C11D.act4)) }), 16, '第3部 クリア');
+  assert.equal(storyShopRank({ flags: flagsOf(...UPTO('c12a_start')) }), 17, '第4部 第1章');
+  // ガチャの 写し: 店の ランク 17 でも 写しの ランクは 10 まで（今の 写しの 品が ある）
+  const c = { flags: flagsOf(...UPTO('c12a_start')) };
+  assert.equal(shopRankNow(c), 17);
+  const mei = gachaPool('yaiba').mei[0];
+  const r = copyRankFor(c, mei);
+  assert.ok(COPY_RANKS.includes(r) && r <= RANK_MAX && r <= ITEMS[mei].rank, `写しの ランク ${r}`);
+  assert.equal(copyRankFor(c, mei), copyRankFor({ flags: flagsOf(...UPTO(C11D.act4)) }, mei), '第3部 クリアと 同じ');
+  assert.equal(copyIdFor(c, mei), copyId(mei, r));
+  assert.ok(ITEMS[copyIdFor(c, mei)]);
+  // 写しを 店の ランク 17 で 作っても 強さは ランク10 の 店の 品まで（数が こわれない）
+  const sword = Object.keys(ITEMS).find((id) => ITEMS[id].src === 'r88' && ITEMS[id].type === 'weapon' && ITEMS[id].cat === 'sword' && !ITEMS[id].orig && !ITEMS[id].base && ITEMS[id].rank === 10);
+  if (sword) {
+    const it = makeCopyItem(sword, 17);
+    assert.equal(it.rank, 10);
+    assert.ok(Number.isFinite(it.atk) && it.atk > 0 && it.atk <= EQUIP_RANKS[9].sword, `攻撃力 ${it.atk}`);
+    assert.ok(Number.isFinite(it.sell) && it.sell > 0);
+  }
+  // 鍛冶屋: ランクで 開く 表は 10 まで。第4部の レシピは open の しるし で 開く
+  assert.ok(Object.keys(RECIPE_OPEN).every((k) => Number(k) <= RANK_MAX));
+  const anyRank10 = Object.keys(ITEMS).find((id) => ITEMS[id].rank === 10 && ITEMS[id].type === 'armor');
+  const rec = { id: anyRank10, gold: 1, mats: [], open: C12A_SHOP_OPEN };
+  assert.equal(recipeOpen(rec, (f) => !!flagsOf(...UPTO(C11D.act4))[f]), false, '第3部 クリアでは まだ');
+  assert.equal(recipeOpen(rec, (f) => !!flagsOf(...UPTO('c12a_start'))[f]), true, '第4部 第1章で 開く');
+  // 物語の 店: more の しるしに C12A_SHOP_OPEN を 使えば、幕が 始まってから ならぶ（今は どの 店にも ない）
+  const shop = { items: ['herb'], more: [{ show: { all: [C12A_SHOP_OPEN] }, items: [anyRank10] }] };
+  assert.deepEqual(shopItems(shop, (f) => !!flagsOf(...UPTO(C11D.act4))[f]), ['herb']);
+  assert.deepEqual(shopItems(shop, (f) => !!flagsOf(...UPTO('c12a_start'))[f]), ['herb', anyRank10]);
+  for (const [id, s] of Object.entries(SHOPS)) assert.ok(!(s.more || []).some((m) => (m.show?.all || []).some((f) => /^c1[234]/.test(f))), `${id}: 第4部の 品は まだ ない`);
+});
+
+// ───────────── ゲスト ─────────────
+test('ゲストの レベルの 上限 126 → 129（第4部 第1章 第1幕）: 今 いる ゲストの 強さは 変わらない', () => {
+  assert.equal(GUEST_MAX_LEVEL, 129);
+  const at126 = (def) => Math.max(def.minLevel || 1, Math.min(126, def.maxLevel || (def.minLevel || 1) + 8));
+  for (const [id, def] of Object.entries(GUESTS)) assert.equal(guestLevelCap(def), at126(def), id);
+  assert.equal(guestLevelCap({ minLevel: 127, maxLevel: 140 }), 129);
+  assert.equal(guestLevelCap({ minLevel: 125 }), 129);
+  assert.equal(guestLevelCap({ minLevel: 118, maxLevel: 126 }), 126);
+});
+
+// ───────────── 曲の わく ─────────────
+test('曲の わく: 第4部の マップ（c12〜c14）は battle4（ない 間は battle）。第3部・今の 場所の 曲は 変わらない', () => {
+  assert.deepEqual(PART4_PREFIX, ['c12', 'c13', 'c14']);
+  assert.equal(PART4_BATTLE, 'battle4');
+  for (const id of ['c12a_wreck_b1', 'c12a_forest', 'c13a_x', 'c14d_y']) {
+    assert.ok(isPart4Map(id) && !isPart3Map(id) && !isPart2Map(id), id);
+    assert.equal(battleBgm({ snapBgm: 'battle', mapId: id, has: (t) => t !== 'battle4' }), 'battle', `${id}: 曲が まだ ない（battle3 には しない）`);
+    assert.equal(battleBgm({ snapBgm: 'battle', mapId: id, has: () => true }), 'battle4', `${id}: F班の 曲が できたら`);
+  }
+  for (const id of ['c9a_forest', 'c10d_summit', 'c11d_throne', 'c1_cave', 'overworld', 'sea']) assert.ok(!isPart4Map(id), id);
+  assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'c11d_tower1', has: () => true }), PART3_BATTLE);
+  assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'c8r_hall', has: () => true }), 'battle2');
+  assert.equal(battleBgm({ snapBgm: 'battle', mapId: 'overworld', has: () => true }), 'battle');
+  for (const id of Object.keys(MAPS)) assert.ok(!isPart4Map(id, MAPS[id]), `${id} は 第4部では ない`);
+  // F班の 曲の id（c12a_ で 始まる・かぶらない）
+  assert.equal(new Set(C12A_TRACK_IDS).size, C12A_TRACK_IDS.length);
+  for (const id of C12A_TRACK_IDS) assert.ok(isPart4Track(id) && id.startsWith('c12a_'), id);
+  assert.ok(C12A_TRACKS.octo && C12A_TRACKS.pocket && C12A_TRACKS.open);
+});
+
+// ───────────── 地方 7 の 魔物 ─────────────
+test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 品は まだ ない・魔物の ランクの 章わけ', () => {
+  assert.equal(REGION_NAMES[7], 'まだ見ぬ大陸');
+  assert.equal(REGION_NAMES[6], '空');
+  const sp = '__z12_test_mon';
+  MONSTERS[sp] = { name: 'ためし', lv: 127, exp: 100, region: C12A_REGION };
+  try {
+    assert.equal(regionOf(sp), 7);
+    assert.deepEqual(regionRareList(sp), [], 'まだ 落とす 品は ない');
+  } finally {
+    delete MONSTERS[sp];
+  }
+  // 今 ある 魔物に 地方 7 は いない（B班が 作る）
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), []);
+  assert.ok(ALL_BANDS.includes('第4部 第1章'));
+  assert.ok(Array.isArray(PART4_C1_TABLES));
+  assert.equal(BANDS.includes('第4部 第1章'), PART4_C1_TABLES.length > 0, '出現表が できたら 章わけに 入る');
+  assert.equal(BANDS.at(-1), PART4_C1_TABLES.length ? '第4部 第1章' : '第3部 第3章');
+});
+
+// ───────────── 強さを はかる 道具 ─────────────
+test('強さを はかる 道具の わく（tools/sim-ch12.mjs）: Lv128・129・第3部の さいごの ★装備・かりの 戦いで 動く', async () => {
+  const sim = await import('../tools/sim-ch12.mjs');
+  const s9 = await import('../tools/sim-ch9.mjs');
+  assert.deepEqual(sim.CH12A_LV, { pocket: 128, octo: 129 });
+  assert.deepEqual(Object.keys(sim.CH12_IDS), ['pocket', 'octo']);
+  for (const [boss, kit] of Object.entries(sim.CH12_KIT)) {
+    for (const [job, list] of Object.entries(kit)) {
+      for (const id of list) if (id) assert.ok(ITEMS[id] && canEquip(job, id), `${boss} ${job}: ${id}`);
+    }
+  }
+  assert.ok(sim.CH12_FLAGS.includes('c11_act4'));
+  // B班が 戦いを 入れるまでは はからない
+  for (const boss of Object.keys(sim.CH12_IDS)) if (!sim.CH12_IDS[boss]) assert.equal(sim.ch12Ready(boss), false);
+  // かりの 戦い（このテストの 中だけ）で 1回 動く
+  const id = '__z12_test_fight';
+  FIXED_ENCOUNTERS[id] = { group: [['pururin', 1]], boss: true, canFlee: false };
+  const before = sim.CH12_IDS.pocket;
+  sim.CH12_IDS.pocket = id;
+  try {
+    assert.equal(sim.ch12Ready('pocket'), true);
+    const r = sim.ch12Run('pocket', 128, 'know', 1, { react: 0 });
+    assert.equal(r.outcome, 'win');
+    assert.equal(s9.LV9.pocket, 128);
+    assert.equal(s9.CH9_KIT.pocket, sim.CH12_KIT.pocket);
+    assert.match(sim.ch12Batch('pocket', 'auto', 1, { react: 0 }).text, /勝率 +\d+%/);
+  } finally {
+    sim.CH12_IDS.pocket = before;
+    delete FIXED_ENCOUNTERS[id];
+    delete s9.CH9_IDS.pocket;
+    delete s9.LV9.pocket;
+    delete s9.CH9_KIT.pocket;
+  }
+});
+
+// ───────────── 字の きまり ─────────────
+test('字の きまり: 第4部の 下じきの ファイルは gameFiles に あり、4つの 決まりを 守る', () => {
+  const gf = gameFiles().map((x) => x.replace(/\\/g, '/'));
+  for (const f of ['public/js/shared/maps/c12a-flags.js', 'public/js/shared/data/story-c12.js', 'public/js/shared/data/shop-rank.js', 'public/js/shared/world/shiori.js', 'public/js/shared/data/rare-loot.js', 'public/js/client/audio-scene.js']) {
+    const g = gf.find((x) => x.endsWith(f));
+    assert.ok(g, `${f} は gameFiles に ある`);
+    assert.deepEqual(checkFile(g), [], f);
+  }
+});

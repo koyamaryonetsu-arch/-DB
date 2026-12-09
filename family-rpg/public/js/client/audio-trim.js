@@ -5,6 +5,7 @@ export const TRACK_TRIM = {
   battle: -1.2,
   battle2: -1.6,
   battle3: -1.9,
+  battle4: -0.1,
   battle_strong: -2,
   boss: -1.9,
   boss3: -0.7,
