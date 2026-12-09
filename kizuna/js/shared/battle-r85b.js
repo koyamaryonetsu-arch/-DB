@@ -21,13 +21,13 @@
 //   r85bCut（damage の 作戦の 前）・r85bFloor（damage の 体をはって守る の あと）・r85bPub（pub）
 // ai.js から よぶ: r85bPlan（オートの 動き。この 系統の 技だけを 見る）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { ABILITIES } from './data/abilities.js?v=f2e0123c34fd';
-import { RYU, RYU_SET, R85B_FIRE } from './data/abilities-r85b.js?v=f2e0123c34fd';
-import { mpCost } from './stats.js?v=f2e0123c34fd';
-import { BUFF_ACTS } from './buff-acts.js?v=f2e0123c34fd';
-import { weatherMult, WEATHER_UP } from './battle-weather.js?v=f2e0123c34fd';
-import { CUT_FLOOR } from './battle-r83a.js?v=f2e0123c34fd';
-import { r84bEva } from './battle-r84b.js?v=f2e0123c34fd';
+import { ABILITIES } from './data/abilities.js?v=6d15d4f21285';
+import { RYU, RYU_SET, R85B_FIRE } from './data/abilities-r85b.js?v=6d15d4f21285';
+import { mpCost } from './stats.js?v=6d15d4f21285';
+import { BUFF_ACTS } from './buff-acts.js?v=6d15d4f21285';
+import { weatherMult, WEATHER_UP } from './battle-weather.js?v=6d15d4f21285';
+import { CUT_FLOOR } from './battle-r83a.js?v=6d15d4f21285';
+import { r84bEva } from './battle-r84b.js?v=6d15d4f21285';
 
 export const R85B_LINE = ['enjutsushi', 'rekka'];
 // 強化の よけ・水の すがた・敵前だい逃亡・るい を 合わせた よけの 上限（るいは この 上限までしか 足さない）

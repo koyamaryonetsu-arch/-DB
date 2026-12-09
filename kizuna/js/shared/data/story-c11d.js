@@ -16,17 +16,17 @@ import {
   C11D, C11D_ACT0, C11D_MAP, C11D_BATTLE, C11D_BOSS_MON, C11D_TRACKS, C11D_QUEEN_NAME, C11D_QUEEN_SHORT, C11D_QUEEN_TITLE, C11D_DUO_NAME,
   C11D_MIRROR_NAME, C11D_OBORO_NAME, C11D_ACE_NAME, C11D_DOOR, C11D_FRONT, C11D_HILL, C11D_CRATER, C11D_PADS, C11D_SONG_ORDER, NOTE_EIGHT,
   C11D_SKILL, C11D_EIGHT_ART,
-} from '../maps/c11d-flags.js?v=f2e0123c34fd';
-import { C11C_ALGOL_NAME, C11C_ALGOL_SPRITE, C11C_TRIO, C11C_TRIO_SPRITES } from '../maps/c11c-flags.js?v=f2e0123c34fd';
-import { C11A_TRACKS } from '../maps/c11a-flags.js?v=f2e0123c34fd';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=f2e0123c34fd';
+} from '../maps/c11d-flags.js?v=6d15d4f21285';
+import { C11C_ALGOL_NAME, C11C_ALGOL_SPRITE, C11C_TRIO, C11C_TRIO_SPRITES } from '../maps/c11c-flags.js?v=6d15d4f21285';
+import { C11A_TRACKS } from '../maps/c11a-flags.js?v=6d15d4f21285';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=6d15d4f21285';
 import {
   SCALE_POS11D, TOWER1_POS11D, TOWER2_POS11D, TOWER3_POS11D, TOWER4_POS11D, THRONE_POS11D, CON11D, CITY_POS11D, HILL_POS11D, PED8_11D,
   DOOR_IN11D, SCENES11D,
-} from '../maps/c11d-rows.js?v=f2e0123c34fd';
-import { MONSTERS } from './monsters.js?v=f2e0123c34fd';
-import { ITEMS } from './items.js?v=f2e0123c34fd';
-import { mergeBossHints } from './boss-hints.js?v=f2e0123c34fd';
+} from '../maps/c11d-rows.js?v=6d15d4f21285';
+import { MONSTERS } from './monsters.js?v=6d15d4f21285';
+import { ITEMS } from './items.js?v=6d15d4f21285';
+import { mergeBossHints } from './boss-hints.js?v=6d15d4f21285';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -424,6 +424,9 @@ function e3Steps() {
 }
 // ───── E4 えらぶ 道（星の橋の 上）→ 第3部 完 ─────
 export const C11D_END_TITLE = '第3部　ほしのね ― 七つの星の音　完';
+// 第120回 Z班: E4 の さいごに 出す 目標の 文（ふだんは「第3部　クリア！…」。第4部の 幕が 開くと story-c11.js が
+//   story-c12.js の 文を applyCh11d の act4Obj で わたす）
+let act4ObjNow = C11D_OBJ.act4;
 function e4Steps(alone = false) {
   const T0 = HILL_POS11D.top, B = HILL_POS11D.bridge;
   return [
@@ -442,7 +445,7 @@ function e4Steps(alone = false) {
     ['flag', C11D.act4], ['sync'],
     ['look'],
     ['chapter', C11D_END_TITLE, 'おめでとう！'],
-    ['objective', C11D_OBJ.act4],
+    ['objective', act4ObjNow],
     ['bgm', C11D_TRACKS.end],
   ];
 }
@@ -474,7 +477,8 @@ const after = (old, fn) => (x) => (x.flag(C11D.act4) ? fn(x) : old ? old(x) : []
 
 // ───── だいほん ─────
 //   open … 幕が 開いて いるか（story-c11.js の PART3_C11D_OPEN）。false の 間は 大とびらの 中へ 入れない（場面 0 が 始まらない）
-export function c11dScripts(title, open, SCRIPTS0 = {}) {
+export function c11dScripts(title, open, SCRIPTS0 = {}, act4Obj = C11D_OBJ.act4) {
+  act4ObjNow = act4Obj || C11D_OBJ.act4;
   const old = (id) => SCRIPTS0[id];
   const out = {
     c11d_start_event: (x) => (open && x.flag(C11D_ACT0) && !x.flag(C11D.start) ? startScene(title) : []),
@@ -565,10 +569,11 @@ export const CH11D_PROGRESS = [
 //   title … 題の 画面の だいほん / open … 幕が 開いて いるか（PART3_C11D_OPEN）
 const WRAPPED = ['c11b_guard', 'c11b_scalegate', 'c11b_hook', 'c11b_lamps', 'c11b_shelf', 'c11b_folkF1', 'c11b_folkF2', 'c11b_folkF3', 'c11b_folkF4'];
 const OLD = new WeakMap();
-export function applyCh11d(SCRIPTS, STORY_SCRIPTS, { title = () => [], open = false } = {}) {
+//   第120回 Z班: act4Obj … E4 の さいごの 目標の 文（第4部の 幕が 開くと「カモメ港へ行こう…」。story-c12.js の part3ClearObjective）
+export function applyCh11d(SCRIPTS, STORY_SCRIPTS, { title = () => [], open = false, act4Obj = C11D_OBJ.act4 } = {}) {
   // 前の 幕の 台本を つつむ（2回 まぜても、もとの 台本を 1回だけ つつむ）
   if (!OLD.has(SCRIPTS)) OLD.set(SCRIPTS, Object.fromEntries(WRAPPED.map((k) => [k, SCRIPTS[k]])));
-  Object.assign(SCRIPTS, c11dScripts(title, open, OLD.get(SCRIPTS)));
+  Object.assign(SCRIPTS, c11dScripts(title, open, OLD.get(SCRIPTS), act4Obj));
   for (const id of CH11D_STORY_SCRIPTS) STORY_SCRIPTS.add(id);
 }
 

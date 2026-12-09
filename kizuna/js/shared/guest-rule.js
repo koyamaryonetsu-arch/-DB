@@ -20,8 +20,8 @@
 //   5. 床: その ゲストの minLevel・きまった 装備・倍率 1 の 力は 下回らない（床は てんじょうより 先。ゲストは いつも 助けに なる）
 //   ・装備は いつも minLevel で 作った ときの もの（def.gear と、ない 所は その レベルの ふつうの 装備）。職業・技・見た目は かえない
 //   ・同じ 入力なら 同じ 結果（乱数を 使わない）。サーバーと ひとりモードは どちらも world/battles.js の makeBattle を 通る
-import { computeStats, baseStats } from './stats.js?v=f2e0123c34fd';
-import { makeNpcSupportChar } from './world/party.js?v=f2e0123c34fd';
+import { computeStats, baseStats } from './stats.js?v=6d15d4f21285';
+import { makeNpcSupportChar } from './world/party.js?v=6d15d4f21285';
 
 export const GUEST_RATIO = 0.94;
 export const GUEST_BAND = [0.90, 0.97];
@@ -33,7 +33,9 @@ export const GUEST_LV_SPAN = 8;
 // 第102回 B班: 第3部 第3章 第2幕の 強さ（Lv120〜122）に 合わせて 120 → 122（docs/plan-part3-c11b.md の 18-4。今 いる ゲストは かわらない）
 // 第103回 B班: 第3部 第3章 第3幕の 強さ（Lv122〜124）に 合わせて 122 → 124（docs/plan-part3-c11c.md の 19-4。今 いる ゲストは かわらない）
 // 第104回 B班: 第3部 第3章 第4幕の 強さ（Lv124〜126）に 合わせて 124 → 126（docs/plan-part3-c11d.md の 20-5。今 いる ゲストは かわらない）
-export const GUEST_MAX_LEVEL = 126;
+// 第120回 Z班: 第4部 第1章 第1幕の 強さ（Lv127〜129。ボス Lv129）に 合わせて 126 → 129（docs/plan-part4.md の 6-0。のちの 幕で 上げる。
+//   スピカは ゲストの まま〈戦いの わくを 使わない 星の子〉。今 いる ゲストは どれも 上限が 120 より 下なので かわらない）
+export const GUEST_MAX_LEVEL = 129;
 
 // そのままの 戦う 力（computeStats の 形か、戦いの 中の 人〈atk・dfn・mag・healPow・agi・maxHp〉）
 export function fightPower(st) {

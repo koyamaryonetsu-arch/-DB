@@ -5,8 +5,8 @@
 //     cut   … けずる（ほかで 手に入る・鍛冶屋の レシピと かぶる・材料が もう 手に入らない）
 //   ・同じ 物が できる レシピが いくつか ある 時は、鍛冶屋に うつすのは 1つ だけ（いちばん 早い 章の 物）
 //   ・作れる ように なる ころ … 錬金の 章（tier）と 同じ。第1章・第2章の 物は 前に 錬金がまを もらえた ころ（カモメ港）
-import { ITEMS, sellPrice } from './items.js?v=f2e0123c34fd';
-import { RECIPES as ALCH_RECIPES, TIER_FLAG, POT_FLAG, MERGE_RECIPE } from './alchemy.js?v=f2e0123c34fd';
+import { ITEMS, sellPrice } from './items.js?v=6d15d4f21285';
+import { RECIPES as ALCH_RECIPES, TIER_FLAG, POT_FLAG, MERGE_RECIPE } from './alchemy.js?v=6d15d4f21285';
 
 // 道具屋で 買える 物（値段 … 売り値より 高く。items-alchemy.js の price にも 同じ 数）と ならべる 店
 export const SHOP_ITEMS = { jou_herb: 40, toku_herb: 90, panacea: 150 };

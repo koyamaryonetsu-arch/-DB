@@ -12,49 +12,51 @@
 //   ['teleport', 'map', x, y, 'dir']  ['spawn', 'map', x, y]  ['chapter', 'だい1しょう', 'サブタイトル']
 //
 // x（じょうほう）: x.name x.flag('f') x.has('item') x.count('item') x.kills('monster') x.quest('key')
-import { POS } from '../maps/index.js?v=f2e0123c34fd';
-import { PLACES } from '../maps/overworld.js?v=f2e0123c34fd';
-import { abilityLabel } from '../ability-label.js?v=f2e0123c34fd';
-import { learnedAbilities, comboUnlocked, hiraAllowed, hiraRelated, partyJobSet } from '../stats.js?v=f2e0123c34fd';
-import { HIRAMEKI, hiraRatio } from './hirameki.js?v=f2e0123c34fd';
-import { CH2_STEPS, CH2_STORY_SCRIPTS, CH2_SCRIPTS } from './story-ch2.js?v=f2e0123c34fd';
-import { CH3_STEPS, CH3_STORY_SCRIPTS, CH3_SCRIPTS, elderCh3 } from './story-ch3.js?v=f2e0123c34fd';
-import { CH4_STEPS, CH4_STORY_SCRIPTS, CH4_SCRIPTS, elderCh4 } from './story-ch4.js?v=f2e0123c34fd';
-import { CH5_STEPS, CH5_STORY_SCRIPTS, CH5_SCRIPTS, CH5_TOWN_LINES, elderCh5 } from './story-ch5.js?v=f2e0123c34fd';
+import { POS } from '../maps/index.js?v=6d15d4f21285';
+import { PLACES } from '../maps/overworld.js?v=6d15d4f21285';
+import { abilityLabel } from '../ability-label.js?v=6d15d4f21285';
+import { learnedAbilities, comboUnlocked, hiraAllowed, hiraRelated, partyJobSet } from '../stats.js?v=6d15d4f21285';
+import { HIRAMEKI, hiraRatio } from './hirameki.js?v=6d15d4f21285';
+import { CH2_STEPS, CH2_STORY_SCRIPTS, CH2_SCRIPTS } from './story-ch2.js?v=6d15d4f21285';
+import { CH3_STEPS, CH3_STORY_SCRIPTS, CH3_SCRIPTS, elderCh3 } from './story-ch3.js?v=6d15d4f21285';
+import { CH4_STEPS, CH4_STORY_SCRIPTS, CH4_SCRIPTS, elderCh4 } from './story-ch4.js?v=6d15d4f21285';
+import { CH5_STEPS, CH5_STORY_SCRIPTS, CH5_SCRIPTS, CH5_TOWN_LINES, elderCh5 } from './story-ch5.js?v=6d15d4f21285';
 // 第2部 第6章「時の砂時計」Step 1・2（story-ch6.js）
-import { CH6_STEPS, applyCh6 } from './story-ch6.js?v=f2e0123c34fd';
+import { CH6_STEPS, applyCh6 } from './story-ch6.js?v=6d15d4f21285';
 // 第2部 第7章 第1幕「緑の王国」Step 1・2（story-c7.js）
-import { CH7_STEPS, applyCh7 } from './story-c7.js?v=f2e0123c34fd';
+import { CH7_STEPS, applyCh7 } from './story-c7.js?v=6d15d4f21285';
 // 第2部 第8章 第1幕「月の王宮のうらぎり」Step 1・2（story-c8.js）
-import { CH8_STEPS, applyCh8 } from './story-c8.js?v=f2e0123c34fd';
+import { CH8_STEPS, applyCh8 } from './story-c8.js?v=6d15d4f21285';
 // 第3部 第1章「おちてきた星の子」（story-c9.js。第90回 Z班の 下じき。今は 何も つながない）
-import { CH9_STEPS, applyCh9 } from './story-c9.js?v=f2e0123c34fd';
-import { wrapC9cdGrave } from './sidequests-c9cd.js?v=f2e0123c34fd';
+import { CH9_STEPS, applyCh9 } from './story-c9.js?v=6d15d4f21285';
+import { wrapC9cdGrave } from './sidequests-c9cd.js?v=6d15d4f21285';
 // 第94回 A班: 第3部 第2章「七つの星の音」（story-c10.js）
-import { CH10_STEPS, applyCh10 } from './story-c10.js?v=f2e0123c34fd';
+import { CH10_STEPS, applyCh10 } from './story-c10.js?v=6d15d4f21285';
 // 第100回 A班: 第3部 第3章「星の海」（story-c11.js）
-import { CH11_STEPS, applyCh11 } from './story-c11.js?v=f2e0123c34fd';
-import { TM_SCRIPTS, TM_STORY_SCRIPTS } from './story-tm.js?v=f2e0123c34fd';
-import { SD_SCRIPTS } from './story-secret.js?v=f2e0123c34fd';
-import { CASINO_SCRIPTS } from './story-casino.js?v=f2e0123c34fd';
-import { innSteps } from './inn.js?v=f2e0123c34fd';
-import { NIGHT_SCRIPTS } from './night.js?v=f2e0123c34fd';
-import { skyScripts } from './sky.js?v=f2e0123c34fd';
-import { FACILITY_SCRIPTS } from './facilities.js?v=f2e0123c34fd';
-import { wagonEventSteps } from './wagon.js?v=f2e0123c34fd';
-import { JOB_GREET } from './job-talk.js?v=f2e0123c34fd';
-import { LAB_SCRIPTS, LAB_STORY_SCRIPTS } from './story-lab.js?v=f2e0123c34fd';
-import { QUEST_SCRIPTS, QUEST_STORY_SCRIPTS, wrapSideQuests } from './sidequests.js?v=f2e0123c34fd';
+import { CH11_STEPS, applyCh11 } from './story-c11.js?v=6d15d4f21285';
+// 第120回 Z班: 第4部 第1章「海の向こうへ」（story-c12.js。下じき。maps/c12a-flags.js の PART4_C12A_OPEN が false の 間は 何も かわらない）
+import { CH12_STEPS, applyCh12 } from './story-c12.js?v=6d15d4f21285';
+import { TM_SCRIPTS, TM_STORY_SCRIPTS } from './story-tm.js?v=6d15d4f21285';
+import { SD_SCRIPTS } from './story-secret.js?v=6d15d4f21285';
+import { CASINO_SCRIPTS } from './story-casino.js?v=6d15d4f21285';
+import { innSteps } from './inn.js?v=6d15d4f21285';
+import { NIGHT_SCRIPTS } from './night.js?v=6d15d4f21285';
+import { skyScripts } from './sky.js?v=6d15d4f21285';
+import { FACILITY_SCRIPTS } from './facilities.js?v=6d15d4f21285';
+import { wagonEventSteps } from './wagon.js?v=6d15d4f21285';
+import { JOB_GREET } from './job-talk.js?v=6d15d4f21285';
+import { LAB_SCRIPTS, LAB_STORY_SCRIPTS } from './story-lab.js?v=6d15d4f21285';
+import { QUEST_SCRIPTS, QUEST_STORY_SCRIPTS, wrapSideQuests } from './sidequests.js?v=6d15d4f21285';
 // 第37回 A: サファラ闘技場（しょりは world/arena.js）
-import { ARENA_SCRIPTS, ARENA_STORY_SCRIPTS } from './story-arena.js?v=f2e0123c34fd';
+import { ARENA_SCRIPTS, ARENA_STORY_SCRIPTS } from './story-arena.js?v=6d15d4f21285';
 // 第67回 A班: モンスター闘技場の 人（story-monarena-a.js）
-import { MONARENA_A_SCRIPTS } from './story-monarena-a.js?v=f2e0123c34fd';
-import { TRIAL_SCRIPTS } from './story-trials.js?v=f2e0123c34fd';
+import { MONARENA_A_SCRIPTS } from './story-monarena-a.js?v=6d15d4f21285';
+import { TRIAL_SCRIPTS } from './story-trials.js?v=6d15d4f21285';
 // 第88回 G4班: 作品の ガチャガチャ・竜神の ほこら
-import { GACHA_R88_SCRIPTS } from '../world/gacha-r88.js?v=f2e0123c34fd';
+import { GACHA_R88_SCRIPTS } from '../world/gacha-r88.js?v=6d15d4f21285';
 // 第88回 G3班: まぼろしの回廊の とびら（story-rivals-r88.js）
-import { RIVAL_SCRIPTS } from './story-rivals-r88.js?v=f2e0123c34fd';
-import { applyTownHints } from './secret-hints.js?v=f2e0123c34fd';
+import { RIVAL_SCRIPTS } from './story-rivals-r88.js?v=6d15d4f21285';
+import { applyTownHints } from './secret-hints.js?v=6d15d4f21285';
 
 const V = (x, y) => [PLACES.village.x + x + 0.5, PLACES.village.y + y + 0.5];
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -74,6 +76,7 @@ export const STORY_STEPS = [
   ...CH9_STEPS,
   ...CH10_STEPS,
   ...CH11_STEPS,
+  ...CH12_STEPS,
 ];
 
 // パーティー全員で みる ストーリーイベント
@@ -677,6 +680,8 @@ wrapC9cdGrave(SCRIPTS);
 applyCh10(SCRIPTS, STORY_SCRIPTS);
 // 第3部 第3章（story-c11.js）: 第1幕「星の船と、星座の島」（PART3_C11A_OPEN が false の 間は 始まらない）
 applyCh11(SCRIPTS, STORY_SCRIPTS);
+// 第4部 第1章（story-c12.js）: 今は から（A班が 第1幕の だいほんを つなぐ）
+applyCh12(SCRIPTS, STORY_SCRIPTS);
 
 // 第35回: かくし要素の ヒント（町の 人の さいごに 1行。secret-hints.js）
 applyTownHints(SCRIPTS);

@@ -4,9 +4,9 @@
 //   ・ふつうの 魔物 … その地方に 合った 装備を まれに（REGION_RARE_N 体に 1体。第32回 500。loot.js）
 //   ・ひみつのダンジョン … ここだけの ★4〜★5（深いほど 強い。20階から。休み所の ごほうび・魔物・番人。data/secret.js・loot.js）
 //   ・店の 品は レア度なし（0）
-import { ITEMS, baseItemId } from './items.js?v=f2e0123c34fd';
-import { MONSTERS } from './monsters.js?v=f2e0123c34fd';
-import { RARITY_OVERRIDE, defaultRarity, starsFor, isShopGear } from './items-rare.js?v=f2e0123c34fd';
+import { ITEMS, baseItemId } from './items.js?v=6d15d4f21285';
+import { MONSTERS } from './monsters.js?v=6d15d4f21285';
+import { RARITY_OVERRIDE, defaultRarity, starsFor, isShopGear } from './items-rare.js?v=6d15d4f21285';
 
 export const RARITY_MAX = 5;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -224,6 +224,10 @@ export function bossRareOf(species) {
 }
 // ふつうの 魔物が まれに 落とす（第32回: 500体に 1体。前は 200体）。地方は 魔物の レベルで（ミドリナ 〜9・海 〜16・シロガネ 〜28・コガネ 〜38・星の塔 39〜）
 export const REGION_RARE_N = 500;
+// 地方の 名前（region。1〜5 は 魔物の レベルで きまる・6 は 魔物の region … 空〈第5章〉と 第3部・
+//   第120回 Z班: 7 は 第4部の 魔物〈まだ見ぬ大陸。monsters-c12a.js などの region: 7〉）。
+//   地方 7 の「魔物が まれに 落とす」品は まだ ない（regionRareList が 空 ＝ 落とさない）。作る 時は items-rare.js の region(7)
+export const REGION_NAMES = { 1: 'ミドリナ', 2: '海', 3: 'シロガネ', 4: 'コガネ', 5: '星の塔', 6: '空', 7: 'まだ見ぬ大陸' };
 export function regionOf(species) {
   const m = MONSTERS[species];
   if (!m || m.boss || m.breedOnly || !(m.exp > 0) || String(species).startsWith('tm_')) return 0;
