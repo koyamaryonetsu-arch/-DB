@@ -29,6 +29,8 @@ import { c11bSprite, c11bDraw, c11bPresent, c11bCmdItems, c11bCmdPick } from './
 import { c11cSprite, c11cDraw, c11cPresent, c11cCmdItems, c11cCmdPick } from './battle-c11c.js';
 // 第3部 第3章 第4幕: 鏡と月の使い・かがやきの女王ポラリス・手をつなぐ・八つの音（battle-c11d.js。C11D_OWN_TELE・C11D_SCREEN_ANIMS・C11D_ALLY_FX・C11D_SFX は client/battle-c8r・ch4・battle.js）
 import { c11dSprite, c11dDraw, c11dPresent, c11dCmdItems, c11dCmdPick } from './battle-c11d.js';
+// 第4部 第1章 第1幕: ポケット団・大ダコ（battle-c12a.js。C12A_SCREEN_ANIMS・C12A_ALLY_FX・C12A_SFX は client/battle-ch4・battle.js）
+import { c12aSprite, c12aDraw, c12aPresent } from './battle-c12a.js';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c9a.js の C9A_OWN_TELE に まぜる）
 export const C9B_OWN_TELE = [C9B_DEDEDON];
@@ -128,6 +130,9 @@ export function c9bSprite(c, frame) {
   if (d11c) return d11c;
   // 第3部 第3章 第4幕: ひざを つく 中ボス・手を 下ろす 女王（battle-c11d.js）
   const d11d = c11dSprite(c, frame);
+  // 第4部 第1章 第1幕: 名のりの ポーズ・目を 回す 大ダコ（battle-c12a.js）
+  const d12a = c12aSprite(c, frame);
+  if (d12a) return d12a;
   if (d11d) return d11d;
   if (c?.species === C9B_DEDEDON && c.kDown) return monsterCanvas(C9B_DEDEDON, (frame ? 1 : 0) + 2);
   // 第3部 第1章 第3幕: 目を 回した メカ（battle-c9c.js）
@@ -189,6 +194,8 @@ export function c9bDraw(scene, x, m, c, px, py, w, h, base) {
   c11cDraw(scene, x, m, c, px, py, w, h, base);
   // 第3部 第3章 第4幕: 上の まど（前に いる 方・まく・思い出／輪・はかり）・しるし（battle-c11d.js）
   c11dDraw(scene, x, m, c, px, py, w, h, base);
+  // 第4部 第1章 第1幕: 名のり・足の のこりの しるし（battle-c12a.js）
+  c12aDraw(scene, x, m, c, px, py, w, h, base);
   // 大王
   if (c?.species === C9B_DEDEDON) {
     darkLayer(scene, c.alive && c.kDark, c.alive && c.kLit);
@@ -286,6 +293,8 @@ export function c9bPresent(scene, ev) {
   c11cPresent(scene, ev);
   // 第3部 第3章 第4幕（battle-c11d.js）
   c11dPresent(scene, ev);
+  // 第4部 第1章 第1幕（battle-c12a.js）
+  c12aPresent(scene, ev);
 }
 
 // ───────────── コマンド（client/battle-c9a.js の c9aCmdItems・c9aCmdPick）─────────────

@@ -134,7 +134,8 @@ const shop9 = (boss) => CRATER_SHOP9[boss] || [];
 //   kit: true … CH9_KIT の ★装備（ない 所は 店の 品）/ false … 店の 品（くぼ地の 武具屋 だけ。前の まま）/
 //        'shop' … その 幕 までに 買える 第3部の 店の 品 ぜんぶ（c9b〜c11d の 武具屋。その 幕の 店も 入る）
 export const KIT9 = process.env.KIT === 'shop' ? 'shop' : process.env.KIT === 'none' ? false : true;
-const ACTS9 = ['9a', '9b', '9c', '9d', '10a', '10b', '10c', '10d', '11a', '11b', '11c', '11d'];
+// 第4部 第1章 第1幕 B班: 第4部の 幕（12a 〜）も 同じ ならびに 足す（店の ランク 17 の c12as_ も 入る）
+const ACTS9 = ['9a', '9b', '9c', '9d', '10a', '10b', '10c', '10d', '11a', '11b', '11c', '11d', '12a'];
 // その ボスの 幕（戦いの id の c11a_… から。第2章 第1幕の 2つは c10r・c10g）
 export function actOf9(boss) {
   const m = /^c(\d+)([a-z])/.exec(CH9_IDS[boss] || '');

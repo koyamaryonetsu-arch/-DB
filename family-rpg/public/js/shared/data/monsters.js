@@ -62,6 +62,8 @@ import { MONSTERS_C11B } from './monsters-c11b.js';
 import { MONSTERS_C11C } from './monsters-c11c.js';
 // 第104回 B班: 第3部 第3章 第4幕「かがやきの女王と、八つめの音」（monsters-c11d.js）
 import { MONSTERS_C11D } from './monsters-c11d.js';
+// 第4部 第1章 第1幕「流れついた手紙」（B班。monsters-c12a.js）
+import { MONSTERS_C12A } from './monsters-c12a.js';
 import { MONSTERS_BOSS } from './monsters-boss.js';
 // 第44回（ポケモン P1）: ポケモンの 魔物（配合と 進化で 生まれる。monsters-pokemon.js）
 import { MONSTERS_POKEMON } from './monsters-pokemon.js';
@@ -356,6 +358,8 @@ Object.assign(MONSTERS, MONSTERS_C11B);
 Object.assign(MONSTERS, MONSTERS_C11C);
 // 第3部 第3章 第4幕「かがやきの女王と、八つめの音」の 魔物・鏡と月の使い・かがやきの女王ポラリス（monsters-c11d.js）
 Object.assign(MONSTERS, MONSTERS_C11D);
+// 第4部 第1章 第1幕「流れついた手紙」の 魔物・ポケット団・大ダコ（monsters-c12a.js）
+Object.assign(MONSTERS, MONSTERS_C12A);
 addC8aHidden(MONSTERS);
 addArenaHidden(MONSTERS);
 addTrialHidden(MONSTERS);

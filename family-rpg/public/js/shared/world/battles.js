@@ -579,6 +579,15 @@ function finishBattle(world, ctx) {
           // 1つ 1行（第31回: 「手に入れた！」の 行は はぶく。けっかの まどで 緑の 字）
           lines.push(`${MONSTERS[sp].name}は${ITEMS[id].name}を持っていた！`);
         }
+        // 第4部 第1章 第1幕 B班: ボスの 小さな メダル（魔物の drops.medal … まだ もらって いない 人に 1まい。c.medalSpots の id。2回めは ない）
+        const medal = MONSTERS[sp]?.drops?.medal;
+        if (medal) {
+          c.medalSpots = c.medalSpots && typeof c.medalSpots === 'object' ? c.medalSpots : {};
+          if (!c.medalSpots[medal]) {
+            c.medalSpots[medal] = world.now();
+            lines.push(`${MONSTERS[sp].name}は小さなメダルを持っていた！`);
+          }
+        }
       }
       const ups = gainExp(c, myExp);
       let jups = [];

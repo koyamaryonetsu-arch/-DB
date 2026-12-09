@@ -813,6 +813,10 @@ export function gameFiles() {
     'public/js/shared/data/monsters-c11d.js', 'public/js/shared/data/abilities-c11d.js',
     'public/js/shared/data/encounters-c11d.js', 'public/js/shared/data/companions-c11d.js', 'public/js/shared/data/items-c11d.js', 'public/js/shared/data/boss-hints-c11d.js',
     'public/js/shared/battle-c11d.js', 'public/js/client/battle-c11d.js', 'public/js/client/render/c11d-art.js', 'public/js/client/render/c11d-bg.js', 'public/js/client/render/battlefx-c11d.js',
+    // 第4部 第1章 第1幕 B班（魔物・ポケット団・大ダコ・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c12a-names-b.js は A班の c12a-flags.js が できたら 消す）
+    'public/js/shared/data/c12a-names-b.js', 'public/js/shared/data/monsters-c12a.js', 'public/js/shared/data/abilities-c12a.js',
+    'public/js/shared/data/encounters-c12a.js', 'public/js/shared/data/companions-c12a.js', 'public/js/shared/data/items-c12a.js', 'public/js/shared/data/boss-hints-c12a.js',
+    'public/js/shared/battle-c12a.js', 'public/js/client/battle-c12a.js', 'public/js/client/render/c12a-art.js', 'public/js/client/render/c12a-bg.js', 'public/js/client/render/battlefx-c12a.js',
     // 第118回 R3 の メニューの CSS（client/ui/r118-css.js）・神殿の 段（shared/job-tier-view.js）は 第119回 R5・R6 で なくした
   ];
   return list.map((f) => join(ROOT, f));

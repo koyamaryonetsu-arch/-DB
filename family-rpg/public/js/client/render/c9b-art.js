@@ -29,6 +29,8 @@ import { addC11bArt } from './c11b-art.js';
 import { addC11cArt } from './c11c-art.js';
 // 第3部 第3章 第4幕（c11d-art.js）
 import { addC11dArt } from './c11d-art.js';
+// 第4部 第1章 第1幕（c12a-art.js）
+import { addC12aArt } from './c12a-art.js';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];
@@ -355,4 +357,6 @@ export function addC9bArt(ART) {
   addC11cArt(ART);
   // 第3部 第3章 第4幕（c11d-art.js。ミラーレ・オボロ・てんびんどりの え を 写す ので c10d・c11b・c11c の あと）
   addC11dArt(ART);
+  // 第4部 第1章 第1幕（c12a-art.js。今 ある 絵の 色ちがいが ある ので いちばん あと）
+  addC12aArt(ART);
 }
