@@ -28,6 +28,15 @@ export const isPart3Track = (id) => PART3_PREFIX.some((p) => String(id || '').st
 // 第3部の ふつうの 戦いの 曲（F班が 作ったら TRACKS に 入る。まだ ない 間は 下の battleBgm が battle に もどす）
 export const PART3_BATTLE = 'battle3';
 
+// 第4部 F班: 第4部（第4部 第1章〜。中の 名前は c12〜c14）の 場所と 曲の id（c12_title・c12a_ship_b1 など）。
+//   Z班の 第4部の わくが 入ったら、そちらに 合わせる（名前が 同じ なら どちらか 1つに する）。今は 曲の id を 見分ける だけ（鳴り方は かわらない）
+export const PART4_PREFIX = ['c12', 'c13', 'c14'];
+export function isPart4Map(mapId, map = null) {
+  const id = String(mapId || map?.id || '');
+  return PART4_PREFIX.some((p) => id.startsWith(p));
+}
+export const isPart4Track = (id) => PART4_PREFIX.some((p) => String(id || '').startsWith(p));
+
 // 強敵（ボスでは ない）: 宝の地図の 洞窟（tm_）・ひみつのダンジョン（sd_）・モンスター闘技場・
 //   物語の きまった 戦い（闘技場の 試合・たのまれごとの 戦い・待ちぶせ など。サーバーの story）・ボスの しるしの ある 魔物が まざった 戦い
 export function isStrongBattle({ mapId = '', boss = false, story = false, enemies = [], monsters = {} } = {}) {
