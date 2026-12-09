@@ -3137,3 +3137,13 @@ html body #caseForm .form-sec.sec-closed { padding-bottom: 0; }
 .ma-add summary { cursor: pointer; color: #1d4ed8; }
 .ma-add-f { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .ma-add-f .tm-input { flex: 1 1 10em; min-width: 0; }
+/* 劇場アドレス・本社の人・通知の画面で人を選ぶ（2026-12-08） */
+.ma-picklist { list-style: none; margin: 4px 0; padding: 0; max-height: 26vh; overflow: auto; }
+.ma-picklist li { margin: 2px 0; }
+.ma-picklist label { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; cursor: pointer; }
+.ma-picklist label.ma-auto { color: #64748b; cursor: default; }
+.ma-role { display: inline-block; font-size: 11px; background: #e0e7ff; color: #3730a3; border-radius: 9px; padding: 0 7px; }
+.ma-new summary { cursor: pointer; color: #475569; font-size: 12px; margin-top: 4px; }
+.ms-senders input { width: 100%; min-width: 14em; }
+.acct-role { max-width: 8.5em; }
+.mst-apr-sw { white-space: nowrap; }
