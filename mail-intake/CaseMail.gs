@@ -171,7 +171,7 @@ function cmPersonMatch_(casePerson, accPerson) {
 // 案件の通知の宛先 → [{ email, why }]
 // 宛先: 劇場のアドレス・案件の担当者（その会社の人）・本社の決裁者（見積り3万円以上の TOHO の案件）。ベルは廃止（2026-11-19）
 var CM_APPROVER_AMOUNT = 30000;   // 2026-12-08〜 会社ごとの設定（cmCompanyCfg_）に。設定が無い時の金額
-function caseMailRecipients_(c, accounts, approvers, extras) {
+function caseMailRecipients_(c, accounts, approvers, extras, evs) {
   var out = [], seen = {};
   function add(email, why, extra) {
     email = String(email || '').trim().toLowerCase();
@@ -188,13 +188,16 @@ function caseMailRecipients_(c, accounts, approvers, extras) {
       if (a.person && (!a.company || a.company === c.company) && cmPersonMatch_(p, a.person)) add(a.email, '担当者');
     });
   });
-  // 決裁者: 見積り金額（税抜）が会社ごとに決めた金額以上の案件は、担当がだれでもその会社の決裁者にも（本人が止めた時・止めた案件は送らない。2026-12-08 何人でも）
+  // 決裁者: 新しい案件の登録の時と、会社ごとに決めた金額以上（税抜）の見積書を付けた時だけ（2026-12-09 小山さん。内容の直し・作業開始日・初動報告では送らない）
+  //   本人が止めた時・止めた案件は送らない。何人でも（2026-12-08）
   var cfg = cmCompanyCfg_(c.company);
-  if (cfg.approver && Number(c.estimate_amount) >= cfg.amount) {
+  var isNew = (evs || []).some(function (e) { return e.kind === 'content' && e.detail === 'new'; });
+  var bigQuote = (evs || []).some(function (e) { return e.kind === 'quote'; }) && Number(c.estimate_amount) >= cfg.amount;
+  if (cfg.approver && (isNew || bigQuote)) {
     (approvers || []).forEach(function (ap) {
       if (!ap || !ap.email || (ap.approver_company || 'TOHOシネマズ') !== c.company || ap.enabled === false) return;
       var muted = Array.isArray(ap.muted_case_ids) ? ap.muted_case_ids.map(String) : [];
-      if (muted.indexOf(String(c.id)) === -1) add(ap.email, '決裁者・' + cfg.amount + '円以上');
+      if (muted.indexOf(String(c.id)) === -1) add(ap.email, isNew ? '決裁者・新規登録' : '決裁者・見積り' + cfg.amount + '円以上');
     });
   }
   // その案件で共有した人（菱熱のアドレスでも送る）
@@ -305,6 +308,7 @@ function caseMailBody_(c, events, files, ai) {
   lines.push('');
   lines.push('■ 劇場: ' + (c.theater || ''));
   if (c.title) lines.push('■ 案件名: ' + c.title);
+  if (c.case_no) lines.push('■ 案件番号: ' + ('000' + c.case_no).slice(-4));   // 通し番号（客先には4けた。2026-12-09）
   if (ai && ai.about) lines.push('■ 案件の内容: ' + ai.about);
   lines.push('');
   lines.push('■ 今回のお知らせ:');
@@ -590,7 +594,9 @@ function cmMarkEvents_(evs, note) {
 }
 
 function sendOneCaseMail_(caseId, evs, settings) {
-  var rows = cmGet_('cases?id=eq.' + cmEnc_(caseId) + '&select=id,company,theater,title,category,content,tc_person,work_start_date,work_start_time,estimate_amount');
+  var rows;
+  try { rows = cmGet_('cases?id=eq.' + cmEnc_(caseId) + '&select=id,company,theater,title,category,content,tc_person,work_start_date,work_start_time,estimate_amount,case_no'); }
+  catch (e) { rows = cmGet_('cases?id=eq.' + cmEnc_(caseId) + '&select=id,company,theater,title,category,content,tc_person,work_start_date,work_start_time,estimate_amount'); }   // 通し番号の列がまだ
   if (!rows.length) { cmMarkEvents_(evs, '案件が見つからない（消された）'); return 'skip'; }
   var c = rows[0];
   if (settings.mode === 'off') { cmMarkEvents_(evs, '通知メールは止めている'); return 'skip'; }
@@ -598,7 +604,7 @@ function sendOneCaseMail_(caseId, evs, settings) {
   // テスト中（2026-11-20〜）: 全部の案件を、テストの宛先だけに送る（客先には送らない）
 
   var accounts = cmAccounts_();
-  var realTo = caseMailRecipients_(c, accounts, cmApprovers_(), cmExtras_(c.id));
+  var realTo = caseMailRecipients_(c, accounts, cmApprovers_(), cmExtras_(c.id), evs);
   var to = realTo;
   var isTrial = settings.mode !== 'live';
   if (isTrial) {
