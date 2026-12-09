@@ -66,7 +66,9 @@ test('名前の 約束: 一本の 線の フラグの 順・STORY_STEPS の 最�
   const line11c = ['c11c_start', 'c11c_mecha', 'c11c_join', 'c11c_h1', 'c11c_h2', 'c11c_rest', 'c11c_h3', 'c11c_ace', 'c11_act3'];
   // 第104回 A班: 第3部 第3章 第4幕（maps/c11d-flags.js の C11D_LINE。階を 通った しるしも 線の 中。c11_act4 で 第3部の クリア）
   const line11d = ['c11d_start', 'c11d_t1', 'c11d_t2', 'c11d_t3', 'c11d_t4', 'c11d_duo', 'c11d_queen', 'c11d_lamp', 'c11d_bridge', 'c11_act4'];
-  assert.deepEqual(STORY_STEPS.slice(i + 1), [...line, ...line2, ...line3, ...line4, ...line10, ...line11, ...line11b, ...line11c, ...line11d], 'c8_solitus の すぐ 後ろが 第3部で、それで 終わり');
+  // 第120回 Z班: 第3部の うしろに 第4部 第1章 第1幕の 線（maps/c12a-flags.js の C12A_LINE。幕が 開くまで だれも 持たない。test/part4-base.test.js）
+  const line12 = ['c12a_start', 'c12a_letter', 'c12a_orca', 'c12a_parts', 'c12a_octo', 'c12_act1'];
+  assert.deepEqual(STORY_STEPS.slice(i + 1), [...line, ...line2, ...line3, ...line4, ...line10, ...line11, ...line11b, ...line11c, ...line11d, ...line12], 'c8_solitus の すぐ 後ろが 第3部、その 後ろが 第4部');
   assert.equal(new Set(STORY_STEPS).size, STORY_STEPS.length, 'フラグは 1回ずつ');
 });
 
@@ -206,7 +208,7 @@ test('しおり: 第1・2部の 表示は 変わらない（章の はじめ・�
 
 // ───────────── ゲスト ─────────────
 test('ゲストの レベルの 上限 99 → 110（第3部 第3章 第1幕で 120）: 今 いる ゲストの 強さは 変わらない', () => {
-  assert.equal(GUEST_MAX_LEVEL, 126); // 第102回 B班: 第3部 第3章 第2幕で 120 → 122・第103回 B班: 第3幕で 122 → 124・第104回 B班: 第4幕で 124 → 126
+  assert.equal(GUEST_MAX_LEVEL, 129); // 第102回 B班: 第3部 第3章 第2幕で 120 → 122・第103回 B班: 第3幕で 122 → 124・第104回 B班: 第4幕で 124 → 126・第120回 Z班: 第4部で 126 → 129
   const old = (def) => Math.max(def.minLevel || 1, Math.min(99, def.maxLevel || (def.minLevel || 1) + GUEST_LV_SPAN));
   for (const [id, def] of Object.entries(GUESTS)) {
     assert.equal(guestLevelCap(def), old(def), `${id} の 上限`);
@@ -222,7 +224,7 @@ test('ゲストの レベルの 上限 99 → 110（第3部 第3章 第1幕で 1
   // 上限を 上げた ぶんは maxLevel が 99 より 上の ゲスト（第3部で 作る）だけに きく
   // 第101回 B班: 第3部 第3章 第1幕で 120 に（Lv118〜120）
   assert.equal(guestLevelCap({ minLevel: 100, maxLevel: 120 }), 120);
-  assert.equal(guestLevelCap({ minLevel: 100, maxLevel: 130 }), 126); // 第102回 B班: 第3部 第3章 第2幕で 122・第103回 B班: 第3幕で 124・第104回 B班: 第4幕で 126
+  assert.equal(guestLevelCap({ minLevel: 100, maxLevel: 130 }), 129); // 第102回 B班: 第3部 第3章 第2幕で 122・第103回 B班: 第3幕で 124・第104回 B班: 第4幕で 126・第120回 Z班: 第4部で 129
   assert.equal(guestLevelCap({ minLevel: 96 }), 104);
 });
 
