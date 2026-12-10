@@ -404,8 +404,10 @@ function cmSend_(addrs, subject, body, opt, settings) {
     try { r1 = cmSendSmtp_(addrs, subject, body, opt, companyFrom); } catch (e) { r1 = { ok: false, uncertain: true, error: String(e) }; }   // 時間切れなど＝送れたか分からない
     if (r1 && r1.ok) {
       cmSaveStatus_({ transport: 'smtp', smtp_ok: true, smtp_from: r1.from || '', smtp_error: '' });
-      return { messageId: r1.messageId || '', threadId: '', from: r1.from || '', via: 'smtp' };
+      return { messageId: r1.messageId || '', threadId: '', from: r1.from || '', via: 'smtp', duplicate: !!r1.duplicate };   // duplicate＝同じメールを今日もう送った（送っていない）
     }
+    // アプリが「止めている」「送りすぎ」「調べられない」で断った時は、Gmail でも送らない（2026-12-10）
+    if (r1 && (r1.stopped || r1.capped)) throw new Error('会社のメールサーバーが送らなかった: ' + (r1.error || ''));
     if (r1 && r1.uncertain) {
       // 会社のメールサーバーで送れた後に返事が来なかったかもしれない。Gmail で送り直すと2通になる・エラーで印が付かないと5分ごとにくり返すので、「送った（たぶん）」にする
       Logger.log('会社のメールサーバーの返事がない（送れたか分からないので、送り直さない）: ' + r1.error);
@@ -417,6 +419,7 @@ function cmSend_(addrs, subject, body, opt, settings) {
     cmSaveStatus_({ transport: 'smtp', smtp_ok: false, smtp_error: why, smtp_fallback_at: new Date().toISOString() });
   }
   if (cmGmailQuotaHitToday_()) throw new Error('Gmail の1日に送れる数を超えたので、今日は送りません（明日また送ります）');
+  if (cmHourlyCapHit_(addrs)) throw new Error('1時間に ' + CM_HOURLY_CAP_ + ' 通を超えるので送りません（同じ人に送りすぎ）');
   return cmSendGmail_(addrs, subject, body, opt);
 }
 // この Gmail から送る（下書きを作って送る＝送ったメールとスレッドの id が分かる。返信がどの案件か、送ったスレッドで見分けるため。2026-11-24）
@@ -596,6 +599,24 @@ function sendInitialReport_(ev, settings) {
   return 'sent';
 }
 
+// 歯止め（2026-12-10）: 1人に1時間で CM_HOURLY_CAP_ 通を超えて送らない（送った記録 case_mail_log から数える。調べられない時は送らない）
+var CM_HOURLY_CAP_ = 12;
+function cmHourlyCapHit_(addrs) {
+  try {
+    var since = new Date(Date.now() - 3600e3).toISOString();
+    var rows = cmGet_('case_mail_log?direction=eq.out&created_at=gte.' + cmEnc_(since) + '&select=to_addrs&limit=1000');
+    return String(addrs).toLowerCase().split(/[,\s]+/).filter(Boolean).some(function (e) {
+      return rows.filter(function (r) { return String(r.to_addrs || '').toLowerCase().split(/[,\s]+/).indexOf(e) !== -1; }).length >= CM_HOURLY_CAP_;
+    });
+  } catch (e) { Logger.log('送った数を調べられない（送らない）: ' + e); return true; }
+}
+// 同じ案件・同じ件名の通知を30分以内に送っていたら送らない（2026-12-10）
+function cmSentRecently_(caseId, subject) {
+  try {
+    var since = new Date(Date.now() - 30 * 60e3).toISOString();
+    return cmGet_('case_mail_log?case_id=eq.' + cmEnc_(caseId) + '&direction=eq.out&subject=eq.' + cmEnc_(subject) + '&created_at=gte.' + cmEnc_(since) + '&select=id&limit=1').length > 0;
+  } catch (e) { return false; }
+}
 // 送れなかった回数を予定のメモに数える。3回送れなかったら、もう送らない（同じメールが何度も届くのを止める。2026-12-09）
 var CM_MAX_TRIES_ = 3;
 function cmFailEvents_(evs, err) {
@@ -672,11 +693,12 @@ function sendOneCaseMail_(caseId, evs, settings) {
       '\n────────────────\n\n' + body;
   }
   var addrs = to.map(function (x) { return x.email; }).join(',');
+  if (cmSentRecently_(c.id, subject)) { cmMarkEvents_(evs, '同じ案件・同じ件名の通知を30分以内に送ったので送らない'); return 'skip'; }
   var snd = cmSender_(settings, '');   // 送ったあとの記録で使う（2026-12-09 同上）
   var opt = cmSendOpt_(c, settings, blobs);
   var sent = cmSend_(addrs, subject, body, opt, settings);
   // 送ったら、まず「送った」の印（このあとの記録でエラーが出ても、送り直さない。2026-12-09）
-  cmMarkEvents_(evs, (sent.uncertain ? '送った（たぶん・会社のメールサーバーの返事なし）: ' : '送った: ') + to.map(function (x) { return x.email + '（' + x.why + '）'; }).join(' / '));
+  cmMarkEvents_(evs, (sent.duplicate ? '同じメールを今日もう送ったので送らなかった: ' : sent.uncertain ? '送った（たぶん・会社のメールサーバーの返事なし）: ' : '送った: ') + to.map(function (x) { return x.email + '（' + x.why + '）'; }).join(' / '));
   try {
   var mine = sent.via === 'smtp' ? '' : (sent.from || cmMyAddressFromSent_());   // 送ったばかりの通知メールから、この Gmail のアドレスを読む
   snd.used = sent.via === 'smtp' ? sent.from : (snd.from || mine || CASE_MAIL_MINE_UNKNOWN);
