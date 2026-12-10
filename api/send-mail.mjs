@@ -7,6 +7,41 @@
 import { buildMessage } from '../lib/mail-mime.mjs';
 import { smtpSend } from '../lib/smtp-client.mjs';
 import { nodeSmtpConn } from '../lib/smtp-node.mjs';
+import { createHash } from 'node:crypto';
+
+// 同じメールを何度も送らないための歯止め（2026-12-10 テストの宛先に同じメールが何十通も届いた件）
+//  ① 同じ宛先・件名・本文のメールは、1日1回だけ（2回目からは送らずに「送った」と返す＝GAS が送り直さない）
+//  ② 1人に1時間で MAIL_HOURLY_CAP 通を超えて送らない（超えたら送らない。GAS は Gmail でも送り直さない）
+export const MAIL_HOURLY_CAP = 12;
+const jstDay = (d) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+export function mailSignature(to, subject, text, now) {
+  const h = createHash('sha256').update([].concat(to).map((x) => String(x).toLowerCase()).sort().join(',') + '\n' + subject + '\n' + text).digest('hex').slice(0, 40);
+  return `mail:${jstDay(now || new Date())}:${h}`;
+}
+async function sbJson(path, opt) {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const base = process.env.SUPABASE_URL || 'https://hykjpadvbficiiuockhj.supabase.co';
+  const o = opt || {};
+  const r = await fetch(`${base}/rest/v1/${path}`, { method: o.method || 'GET', body: o.body, headers: Object.assign({ apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, o.headers || {}) });
+  if (!r.ok) throw new Error(`Supabase ${r.status}`);
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+// ① 1日1回: 署名を line_notify_log に入れる。もうあれば（＝同じメールを今日送った）false
+export async function firstTimeToday(sig) {
+  const rows = await sbJson('line_notify_log', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=representation' }, body: JSON.stringify({ signature: sig }) });
+  return Array.isArray(rows) && rows.length > 0;
+}
+// ② この1時間に送った数（送った記録 case_mail_log の宛先から数える）。いちばん多い人の数と、その人
+export async function hourlyMax(to, now) {
+  const since = new Date((now || new Date()).getTime() - 3600e3).toISOString();
+  const rows = await sbJson(`case_mail_log?direction=eq.out&created_at=gte.${encodeURIComponent(since)}&select=to_addrs&limit=1000`) || [];
+  let max = 0, who = '';
+  to.map((x) => String(x).toLowerCase()).forEach((e) => {
+    const n = rows.filter((r) => String(r.to_addrs || '').toLowerCase().split(/[,\s]+/).indexOf(e) !== -1).length;
+    if (n > max) { max = n; who = e; }
+  });
+  return { max, who };
+}
 
 export const config = { api: { bodyParser: { sizeLimit: '4mb' } } };
 
@@ -48,6 +83,16 @@ export default async function handler(req, res, deps) {
     // 送り主は会社ごと（2026-12-08）: GAS が from を渡す。菱熱のアドレスだけ（Gmail の「他のアドレス」に登録が要る）。無い・違う時は SMTP_FROM
     const want = String(b.from || '').trim().toLowerCase();
     const from = /^[^\s@]+@ryonetsu(-ai)?\.com$/.test(want) ? want : cfg.from;
+    // 歯止め（2026-12-10）: 調べられない時は送らない（送りすぎるより、送れない方を選ぶ）
+    if (!deps.skipBrake) {
+      let hm, first;
+      try {
+        hm = await (deps.hourlyMax || hourlyMax)(to);
+        if (hm.max < MAIL_HOURLY_CAP) first = await (deps.firstTimeToday || firstTimeToday)(mailSignature(to, b.subject || '', b.text || ''));
+      } catch (e) { return res.status(200).json({ ok: false, stopped: true, error: '送った数を調べられないので送りません: ' + (e.message || e) }); }
+      if (hm.max >= MAIL_HOURLY_CAP) return res.status(200).json({ ok: false, capped: true, error: `1時間に ${MAIL_HOURLY_CAP} 通を超えるので送りません（同じ人に送りすぎ）` });
+      if (!first) return res.status(200).json({ ok: true, duplicate: true, messageId: '', from, note: '同じメールを今日もう送ったので、送っていません' });
+    }
     const msg = buildMessage({ from, fromName: b.fromName || '菱熱工業', to, cc: b.cc || [], subject: b.subject || '', text: b.text || '', attachments: b.attachments || [] });
     const r = await smtpSend(connect(cfg), { user: cfg.user, pass: cfg.pass }, { from, recipients: msg.recipients, raw: msg.raw });
     return res.status(200).json({ ok: true, messageId: msg.messageId, from, accepted: r.accepted, rejected: r.rejected });
