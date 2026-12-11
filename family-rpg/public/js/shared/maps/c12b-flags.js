@@ -44,19 +44,19 @@ export const C12B_TABLE = { sea: 't12b_sea', shell: 't12b_shell' };
 export const C12B_SHOP_OPEN = C12B.act2;
 export const C12B_SHOP = { arms: 'c12b_town_arms', tools: 'c12b_town_tools' };
 
-// ───── 曲の id（F班が 名前を 決めたら ここを かえる。今は ある 曲で かりに 鳴らす）─────
-//   第4部の ふつうの 戦いの 曲は battle4（client/audio-scene.js の PART4_BATTLE）
+// ───── 曲の id（第121回 A班が F班の id に そろえた。client/audio-c12b.js。灯台・岩場・船出・ポケット団は 今 ある 曲）─────
+//   F班が 名前を かえる 時は ここも かえる。第4部の ふつうの 戦いの 曲は battle4（client/audio-scene.js の PART4_BATTLE）
 export const C12B_TRACKS = {
-  open: 'c12_title', // 船出・題の 画面（場面 0）
-  sea: 'c12_launch', // 大うずの 海（船の 曲。F班「海の向こうへ」を 使う）
-  light: 'c12_port', // 灯台の 小島
-  reef: 'c11b_back', // 人魚の 岩場（声の ない 間）
-  song: 'c12_title', // 人魚の 歌（場面 6）
-  gang: 'c12_pocket', // ポケット団
-  shell: 'c12_ship_dungeon', // うず巻き貝の 館
-  eels: 'c12_boss', // 中ボス
-  uzura: 'c12_boss', // ボス
-  town: 'c12_port', // しおさいの 港
+  open: 'c12_launch', // 船出・題の 画面（場面 0。第1幕 F班「海の向こうへ」）
+  sea: 'c12_sea', // 大うずの 海（船。F班「白いうずの海」）
+  light: 'c7s_light', // 灯台の 小島（今 ある 灯台の 曲）
+  reef: 'c10b_night', // 人魚の 岩場（声が もどる 前。今 ある しずかな 夜の 湖の 曲）
+  song: 'c12_mermaid', // 人魚の 歌（場面 6・お仕事いらい 47。F班「もどってきた歌声」。くり返さない）
+  gang: 'c12_pocket', // ポケット団（場面 3'）
+  shell: 'c12_shell', // うず巻き貝の 館（深さで 楽器が ふえる。F班「うず巻き貝の館」）
+  eels: 'c12_eels', // 中ボス（F班「にょろにょろ二重奏」）
+  uzura: 'c12_uzura', // ボス（F班「しおからい高笑い」）
+  town: 'c12_shiosai', // しおさいの 港（F班「しおさいの港」）
 };
 export const C12B_TRACK_IDS = [...new Set(Object.values(C12B_TRACKS))];
 

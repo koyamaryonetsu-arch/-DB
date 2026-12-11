@@ -95,6 +95,11 @@ test('名前の 約束: 一本の 線・マップ 9まい・宝箱は お金・�
   for (const id of C12B_MAP_IDS) assert.ok(MAPS[id]?.noExplore, `${id}: ある・行った 所は 取らない（セーブを 小さく）`);
   // 館は ダンジョン（名前の さいごが 階の 数 … 曲の 深さ）
   for (const [k, id] of C12B_SHELL_MAPS.entries()) assert.ok(MAPS[id].kind === 'dungeon' && id.endsWith(`b${k + 1}`), id);
+  // 曲（F班）: 館は 深さの しくみ・海・港・灯台・岩場（声が もどると 海の 曲）
+  for (const id of C12B_SHELL_MAPS) assert.equal(MAPS[id].bgm, 'c12_shell', id);
+  assert.deepEqual([MAPS[C12B_MAP.sea].bgm, MAPS[C12B_MAP.town].bgm, MAPS[C12B_MAP.light].bgm], ['c12_sea', 'c12_shiosai', 'c7s_light']);
+  assert.equal(MAPS[C12B_MAP.reef].bgmAt(1, 1, false, () => false), 'c10b_night');
+  assert.equal(MAPS[C12B_MAP.reef].bgmAt(1, 1, false, (f) => f === C12B.voice), 'c12_sea');
   // 宝箱（物語の 宝箱に 装備は 入れない）
   const chests = C12B_MAP_IDS.flatMap((id) => MAPS[id].chests.map((c) => ({ ...c, map: id })));
   assert.deepEqual(chests.map((c) => c.id).sort(), [...C12B_CHEST_IDS, C12B_PIRATE_CHEST].sort());

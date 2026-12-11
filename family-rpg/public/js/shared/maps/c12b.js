@@ -177,6 +177,8 @@ function buildReef() {
   // 声の 入った 貝（場面 6 の 前だけ。台本の 中で われる）
   trig(m, 'c12b_reef_event', P.scene, { all: [C12B.keeper], not: [C12B.necklace] });
   trig(m, 'c12b_voice_event', P.scene, { all: [C12B.uzura], not: [C12B.voice] });
+  // 曲: 声が もどる 前は しずかな 曲・もどった あとは 海の 曲（F班の お願い）
+  m.bgmAt = (x, y, night, has) => (has?.(C12B.voice) ? C12B_TRACKS.sea : C12B_TRACKS.reef);
   return m;
 }
 
@@ -191,7 +193,7 @@ function buildShell(n) {
   // 魔女の 広間は 海の 底の 砂の 上の サンゴ・海草
   const t = parseRows16(rows, n === 5 ? { ...SHELL_LEGEND, o: T.C12B_CORAL, k: T.C12B_KELP } : SHELL_LEGEND);
   const id = C12B_SHELL_MAP(n);
-  const m = base(id, `${C12B_SHELL_NAME}　${SHELL_NAMES[n - 1]}`, 'dungeon', t, { bgm: n === 5 ? C12B_TRACKS.shell : C12B_TRACKS.shell, indoor: true, bg2d: '#0a1a2a', c12bShell: n });
+  const m = base(id, `${C12B_SHELL_NAME}　${SHELL_NAMES[n - 1]}`, 'dungeon', t, { bgm: C12B_TRACKS.shell, indoor: true, bg2d: '#0a1a2a', c12bShell: n });
   const P = SHELL_POS12B[n - 1];
   // 階段（上 … 1階は 海の 上の 小さな うずの 南へ・2〜5階は 上の 階の 下への 階段の 前へ）
   for (const u of P.up) {

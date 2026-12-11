@@ -61,6 +61,7 @@ export const SONG_PLAN = [
     yes: '声を、取り戻してくれた、みんなへ。\n「ありがとう」を、こめよう。' },
 ];
 const songScene = (pro) => [
+  ['bgm', 'c12_mermaid'],
   ['sfx', 'sparkle'],
   ...N('人魚の子どもたちと、声を合わせて、\n新しい歌を、歌った。'),
   ...S('人魚たち', 'ラー、ラララー…♪\n波よ、風よ、ありがとう…♪'),
@@ -68,6 +69,7 @@ const songScene = (pro) => [
   ...S(pro.name, '海の上の、どんな舞台より、\n…すてきな歌だったよ。'),
   ...S(POPO, 'これ、海の底で、拾った物だけど…\nお礼に、もらって！'),
   ...rewardSteps(Q.song),
+  ['bgm', 'resume'],
 ];
 const songHost = (x) => {
   if (x.flag(WQ12.songDone)) return S(MIRURU, 'あの歌、毎晩、歌ってるの。\n灯台のおじいさんも、聞いてくれるよ！');
@@ -113,6 +115,7 @@ export const PIRATE_PLAN = [
     yes: '×は、「ここを、ほれ」！\n海賊の、宝の、しるしだ！' },
 ];
 const pirateScene = (pro) => [
+  ['bgm', 'c11a_pirate'],
   ['sfx', 'sparkle'],
   ...S(NAGI, 'すごい！\n宝箱の島の、真ん中に、宝が…！'),
   ...S(pro.name, '島の、ヤシの木の、間だ。\n船で、行ってみよう！'),
@@ -120,6 +123,7 @@ const pirateScene = (pro) => [
   ...S(NAGI, 'これは、地図を読んでくれた、お礼！'),
   ...rewardSteps(Q.pirate),
   ...N('（宝箱の島の、真ん中に、\n宝が、うまっているらしい）'),
+  ['bgm', 'resume'],
 ];
 const pirateHost = (x) => {
   if (x.flag(WQ12.pirateDone)) return S(NAGI, '宝、見つかった？\n宝箱の島の、ヤシの木の、間だよ！');
