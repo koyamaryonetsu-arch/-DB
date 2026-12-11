@@ -66,6 +66,8 @@ import { MONSTERS_C11D } from './monsters-c11d.js';
 import { MONSTERS_C12A } from './monsters-c12a.js';
 // 第4部 第1章 第2幕「大うずの帯」（B班。monsters-c12b.js）
 import { MONSTERS_C12B, addC12bHidden } from './monsters-c12b.js';
+// 第4部 第1章 第3幕「水をためる国」（B班。monsters-c12c.js）
+import { MONSTERS_C12C, addC12cHidden } from './monsters-c12c.js';
 import { MONSTERS_BOSS } from './monsters-boss.js';
 // 第44回（ポケモン P1）: ポケモンの 魔物（配合と 進化で 生まれる。monsters-pokemon.js）
 import { MONSTERS_POKEMON } from './monsters-pokemon.js';
@@ -365,6 +367,9 @@ Object.assign(MONSTERS, MONSTERS_C12A);
 // 第4部 第1章 第2幕「大うずの帯」の 魔物・ヌルリと ニュルリ・海の魔女ウズーラ（monsters-c12b.js）
 Object.assign(MONSTERS, MONSTERS_C12B);
 addC12bHidden(MONSTERS);
+// 第4部 第1章 第3幕「水をためる国」の 魔物・バブルボーイ・ワイダムマシン（monsters-c12c.js）
+Object.assign(MONSTERS, MONSTERS_C12C);
+addC12cHidden(MONSTERS);
 addC8aHidden(MONSTERS);
 addArenaHidden(MONSTERS);
 addTrialHidden(MONSTERS);

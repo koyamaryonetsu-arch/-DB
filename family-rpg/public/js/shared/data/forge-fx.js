@@ -17,6 +17,8 @@ import { UPGRADE_TYPES } from './items-forge.js';
 import { C12A_FX_MATS } from './items-c12a.js';
 // 第4部 第1章 第2幕 B班: ボスの 素材「ウズーラの貝がら」（items-c12b.js。1こ で 入れられて 値 +1）
 import { C12B_FX_MATS } from './items-c12b.js';
+// 第4部 第1章 第3幕 B班: ボスの 素材「ワイダムの歯車」（items-c12c.js。1こ で 入れられて 値 +1）
+import { C12C_FX_MATS } from './items-c12c.js';
 
 // わくが 開く 鍛えた 回数（+3 で 1つめ・+5 で 2つめ）
 export const FX_SLOT_PLUS = [3, 5];
@@ -85,6 +87,8 @@ export function addFxMaterials(table) {
 addFxMaterials(C12A_FX_MATS);
 // 第4部 第1章 第2幕 B班: ウズーラの貝がら（武器 MP吸収 ／ 防具 MPのいずみ）
 addFxMaterials(C12B_FX_MATS);
+// 第4部 第1章 第3幕 B班: ワイダムの歯車（武器 追撃 ／ 防具 守備力アップ）
+addFxMaterials(C12C_FX_MATS);
 
 // 部位 → 'weapon' | 'armor'（わくが ない 部位は null）
 export const fxPart = (id) => {

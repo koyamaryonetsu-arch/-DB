@@ -389,19 +389,21 @@ function vanishPrison(b, p, ev) {
 }
 
 // とじこめられた 人の 番（battle.js の doIncapacitated）
+//   第4部 第1章 第3幕: バブルボーイの あわ（s.bubble。battle-c12c.js）も 同じ しくみ。ことばだけ かえる
 export function prisonTurn(b, c, ev) {
   const s = c.status.prison;
-  ev.name = '水のろう';
+  const bub = !!s.bubble;
+  ev.name = bub ? 'あわ' : '水のろう';
   ev.fx = { type: 'prisonTurn', actor: c.id };
   s.turns--;
   if (s.turns > 0) {
-    ev.lines.push(`${c.name}は、水のろうの中で、もがいている…！`);
+    ev.lines.push(bub ? `${c.name}は、あわの中で、じたばたしている…！` : `${c.name}は、水のろうの中で、もがいている…！`);
     return;
   }
   delete c.status.prison;
   const p = b.get(s.by);
   if (p?.alive) vanishPrison(b, p, ev);
-  ev.lines.push(`水のろうがはじけて、${c.name}は外に出られた！`);
+  ev.lines.push(bub ? `あわがはじけて、${c.name}は外に出られた！` : `水のろうがはじけて、${c.name}は外に出られた！`);
   ev.atbAfter = 60;
   ev.upd.push(c);
 }
