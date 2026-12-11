@@ -67,7 +67,9 @@ test('名前の 約束: 一本の 線の フラグの 順・STORY_STEPS の 最�
   // 第104回 A班: 第3部 第3章 第4幕（maps/c11d-flags.js の C11D_LINE。階を 通った しるしも 線の 中。c11_act4 で 第3部の クリア）
   const line11d = ['c11d_start', 'c11d_t1', 'c11d_t2', 'c11d_t3', 'c11d_t4', 'c11d_duo', 'c11d_queen', 'c11d_lamp', 'c11d_bridge', 'c11_act4'];
   // 第120回 Z班: 第3部の うしろに 第4部 第1章 第1幕の 線（maps/c12a-flags.js の C12A_LINE。幕が 開くまで だれも 持たない。test/part4-base.test.js）
-  const line12 = ['c12a_start', 'c12a_letter', 'c12a_orca', 'c12a_parts', 'c12a_octo', 'c12_act1'];
+  const line12 = ['c12a_start', 'c12a_letter', 'c12a_orca', 'c12a_parts', 'c12a_octo', 'c12_act1',
+    // 第121回 A班: 第4部 第1章 第2幕（maps/c12b-flags.js の C12B_LINE。ポケット団・岩の しるしは 入れない）
+    'c12b_start', 'c12b_keeper', 'c12b_necklace', 'c12b_eels', 'c12b_uzura', 'c12b_voice', 'c12_act2'];
   assert.deepEqual(STORY_STEPS.slice(i + 1), [...line, ...line2, ...line3, ...line4, ...line10, ...line11, ...line11b, ...line11c, ...line11d, ...line12], 'c8_solitus の すぐ 後ろが 第3部、その 後ろが 第4部');
   assert.equal(new Set(STORY_STEPS).size, STORY_STEPS.length, 'フラグは 1回ずつ');
 });
@@ -107,8 +109,10 @@ test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・
   // 第103回 A班: 第3章 第3幕の タイル 701〜740（C11C_）が その うしろに
   assert.ok(used.filter((v) => v > 700 && v <= 740).every((v) => v >= 701), '第3章 第3幕の タイルは 701〜740（第103回 A班）');
   // 第104回 A班: 第3章 第4幕の タイル 741〜780（C11D_）が その うしろに
-  assert.ok(used.filter((v) => v > 740).every((v) => v >= 741 && v <= 780), '第3章 第4幕の タイルは 741〜780（第104回 A班）');
-  assert.ok(Math.max(...used) <= 780, '今の 最後の タイルは 第3部 第3章 第4幕の わくの 中（第104回 A班が 741〜780 を とった）');
+  assert.ok(used.filter((v) => v > 740 && v <= 780).every((v) => v >= 741), '第3章 第4幕の タイルは 741〜780（第104回 A班）');
+  // 第121回 A班: 第4部 第1章 第2幕の タイル 781〜800（C12B_）が その うしろに
+  assert.ok(used.filter((v) => v > 780).every((v) => v >= 781 && v <= 800 && Object.keys(T).find((k) => T[k] === v).startsWith('C12B_')), '第4部 第1章 第2幕の タイルは 781〜800（第121回 A班）');
+  assert.ok(Math.max(...used) <= 800, '今の 最後の タイルは 第4部 第1章 第2幕の わくの 中（第121回 A班が 781〜800 を とった）');
   for (let n = 447; n <= 470; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9C_'), `タイル ${n}`);
   for (let n = 471; n <= 490; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9D_'), `タイル ${n}`);
   for (let n = 491; n <= 520; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C10A_'), `タイル ${n}`);
@@ -118,7 +122,8 @@ test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・
   for (let n = 621; n <= 660; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C11A_'), `タイル ${n}`);
   for (let n = 661; n <= 700; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C11B_'), `タイル ${n}`);
   for (let n = 701; n <= 740; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C11C_'), `タイル ${n}`);
-  for (let n = 741; n <= Math.max(...used); n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C11D_'), `タイル ${n}`);
+  for (let n = 741; n <= 780; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C11D_'), `タイル ${n}`);
+  for (let n = 781; n <= Math.max(...used); n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C12B_'), `タイル ${n}`);
   for (let n = C9A_TILE_FIRST; n <= C9A_TILE_LAST; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9A_'), `タイル ${n}`);
   // 第3部の マップは A班が 作った（maps/c9a.js）。ほかの 第3部の マップは まだ ない。ボスの 魔物は B班が 作った（data/monsters-c9a.js）
   for (const id of C9A_MAP_IDS) assert.ok(id in MAPS, `${id} は A班が 作った`);

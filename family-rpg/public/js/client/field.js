@@ -47,6 +47,8 @@ import { noteC10dStage, drawC10dSky2D, drawC10dSky3D } from './c10d-view.js';
 // 第100回 A班: 第3部 第3章 第1幕の ひとふで書きの 星座・星の海（client/c11a-view.js）・星の船の 絵
 import { noteC11aSnap, noteC11aStage, c11aInput, drawC11a2D, drawC11a3D } from './c11a-view.js';
 import { paintStarShip } from './render/c11a-npc-art.js';
+// 第121回 A班: 大うずの 海で 乗る 家族の 船（第4部 第1章 第2幕）
+import { paintFamilyShip } from './render/c12b-npc-art.js';
 // 第102回 A班: 第3部 第3章 第2幕の おもてと うら（しるし・色と 明かり・ホタルの 助け・曲の sideStage。client/c11b-view.js）
 import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view.js';
 // 第103回 A班: 第3部 第3章 第3幕の 相ぼうを 立たせる（台の 輪・アルゴル・見はりの カード・助け・曲の pairStage。client/c11c-view.js）
@@ -88,11 +90,11 @@ function specialSprite(kind, dir, frame) {
   return c;
 }
 // 船（水の 上に いる ときの すがた。みぎむきは はんてん）
-// kind … マップの 船（map.ship。第4章の 砂の海は 砂の船「すなかぜ号」'sand_ship'）
+// kind … マップの 船（map.ship。第4章の 砂の海は 砂の船「すなかぜ号」'sand_ship'・第4部の 大うずの 海は 家族の 船 'family_ship'）
 export function shipSprite(dir, frame, kind = null) {
   const k = `ship|${kind || ''}|${dir}|${frame}`;
   if (spriteCache.has(k)) return spriteCache.get(k);
-  const paint = kind === 'sand_ship' ? paintSandShip : kind === 'star_ship' ? paintStarShip : paintShip;
+  const paint = kind === 'sand_ship' ? paintSandShip : kind === 'star_ship' ? paintStarShip : kind === 'family_ship' ? paintFamilyShip : paintShip;
   let c = paint(dir === 'right' ? 'left' : dir, frame).toCanvas();
   if (dir === 'right') c = flipCanvas(c);
   spriteCache.set(k, c);

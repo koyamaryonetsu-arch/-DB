@@ -60,6 +60,8 @@ import { attachC11c } from './c11c.js';
 import { attachC11d } from './c11d.js';
 // 第120回 A班: 第4部 第1章 第1幕「流れついた手紙」（maps/c12a.js）
 import { attachC12a } from './c12a.js';
+// 第121回 A班: 第4部 第1章 第2幕「大うずの帯」（maps/c12b.js）
+import { attachC12b } from './c12b.js';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -394,6 +396,8 @@ function buildMaps() {
   attachC11d(maps);
   // 第4部 第1章 第1幕: 工房・ミドリナの 森の おく・砂に うもれた 船・月の わたの 島・星見の丘の 場面 0・カモメ港の 工房の さん橋（maps/c12a.js。第3部の あと）
   attachC12a(maps);
+  // 第4部 第1章 第2幕: 大うずの 海・灯台の 小島・人魚の 岩場・うず巻き貝の 館・しおさいの 港・カモメ港の さん橋の 場面 0（maps/c12b.js。第1幕の あと）
+  attachC12b(maps);
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);
   // 第92回 D班: 第2幕の あとの より道と お仕事いらい 39〜41（大地の下が できた あと。maps/c9bd-side.js）
