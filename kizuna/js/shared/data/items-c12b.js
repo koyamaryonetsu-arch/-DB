@@ -10,7 +10,7 @@
 // ・ボスの ごほうび（monsters-c12b.js の drops）: お金（魔物の gold）・素材（bonus）・小さな メダル（drops.medal。1人 1まい）
 //   新しい 素材 1つ: ウズーラの貝がら（c12b_uzura_shell。鍛冶屋の 効果の わく … 武器 MP吸収 ／ 防具 MPのいずみ。1こ で 入れられる・値 +1）
 // id の 先頭: c12b_（素材）
-import { C12A_SHOP_WEAPONS, C12A_SHOP_ARMOR, C12A_SHOP_TOOLS } from './items-c12a.js?v=e633d6df49b5';
+import { C12A_SHOP_WEAPONS, C12A_SHOP_ARMOR, C12A_SHOP_TOOLS } from './items-c12a.js?v=4c2bd1337371';
 
 // ───── しおさいの 港の 店（ランク 17 の まま）─────
 export const C12B_PORT_ARMS = [...C12A_SHOP_WEAPONS, ...C12A_SHOP_ARMOR];

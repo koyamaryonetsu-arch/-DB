@@ -2,7 +2,7 @@
 //  ・ふつうの ゆかから となりへ: 氷なら すべりだす / ゆかなら 1歩
 //  ・氷の 上で とまっている ときは、むいた ほうへ すべる
 //  ・すべると、つぎの マスが ふさがっているか、氷では ない ゆかに 着いたら とまる
-import { isBlocked, slidesAt } from './index.js?v=e633d6df49b5';
+import { isBlocked, slidesAt } from './index.js?v=4c2bd1337371';
 
 const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 

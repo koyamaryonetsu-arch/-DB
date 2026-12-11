@@ -1,9 +1,9 @@
 // 仲間の粉を 使う（メニューの 道具。world/services.js の useItem から よぶ）
 // 決まりは data/friend-powder.js。戦いの おわりで へらすのは world/battles.js
-import { ITEMS } from '../data/items.js?v=e633d6df49b5';
-import { POWDER, powderLeft } from '../data/friend-powder.js?v=e633d6df49b5';
-import { itemCount, removeItem } from '../stats.js?v=e633d6df49b5';
-import { MAPS } from '../maps/index.js?v=e633d6df49b5';
+import { ITEMS } from '../data/items.js?v=4c2bd1337371';
+import { POWDER, powderLeft } from '../data/friend-powder.js?v=4c2bd1337371';
+import { itemCount, removeItem } from '../stats.js?v=4c2bd1337371';
+import { MAPS } from '../maps/index.js?v=4c2bd1337371';
 
 export function usePowder(world, s, c, id, reply) {
   const it = ITEMS[id];

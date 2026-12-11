@@ -5,25 +5,25 @@
 // ・しかけは「レバーで シャッターを 開ける」だけ（しらべて 引くと フラグで 動く 門 … gates。新しい しくみでは ない）
 // ・水門を 開けた あと（c12c_flow）: かれた 川が 川に・ダムから 水が 流れ落ちる・村の 井戸が あふれる・しおさいの 港の 川にも 水（どれも gates）
 // ・今の マップに 足す 物: しおさいの 港の 東の さく（c12c_start で 開く）と 場面 0 の マス・港の 川（どれも c12_act2 から）
-import { T } from '../tiles.js?v=e633d6df49b5';
-import { npc } from './npc.js?v=e633d6df49b5';
-import { parseRows16 } from './past.js?v=e633d6df49b5';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=e633d6df49b5';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=e633d6df49b5';
-import { swapMedalId } from '../data/chest-swap.js?v=e633d6df49b5';
-import { SEA_PLACES } from './ch2.js?v=e633d6df49b5';
-import { SHOPS } from '../data/shops.js?v=e633d6df49b5';
-import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from '../data/items-c12c.js?v=e633d6df49b5';
-import { attachWorkQuests13 } from './work-quests13.js?v=e633d6df49b5';
-import { C12C, C12C_ACT0, C12C_TRACKS, C12C_TABLE, C12C_SHOP } from './c12c-flags.js?v=e633d6df49b5';
+import { T } from '../tiles.js?v=4c2bd1337371';
+import { npc } from './npc.js?v=4c2bd1337371';
+import { parseRows16 } from './past.js?v=4c2bd1337371';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=4c2bd1337371';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=4c2bd1337371';
+import { swapMedalId } from '../data/chest-swap.js?v=4c2bd1337371';
+import { SEA_PLACES } from './ch2.js?v=4c2bd1337371';
+import { SHOPS } from '../data/shops.js?v=4c2bd1337371';
+import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from '../data/items-c12c.js?v=4c2bd1337371';
+import { attachWorkQuests13 } from './work-quests13.js?v=4c2bd1337371';
+import { C12C, C12C_ACT0, C12C_TRACKS, C12C_TABLE, C12C_SHOP } from './c12c-flags.js?v=4c2bd1337371';
 import {
   C12C_MAP, C12C_MAP_IDS, C12C_DAM_MAPS, C12C_MARK, C12C_PORT, C12C_KING, C12C_MIO, C12C_GRANNY, C12C_DOCTOR, C12C_MACHINE_NAME, C12C_BUBBLE_NAME,
   C12C_VILLAGE_NAME, C12C_CAPITAL_NAME, C12C_FIELD_NAME, C12C_DAM_NAME,
-} from './c12c-names.js?v=e633d6df49b5';
+} from './c12c-names.js?v=4c2bd1337371';
 import {
   FIELD_ROWS12C, FIELD_POS12C, SPILL12C, isRiver12c, VILLAGE_ROWS12C, VILLAGE_POS12C, CAPITAL_ROWS12C, CAPITAL_POS12C, DAM_ROWS12C, DAM_POS12C,
-} from './c12c-rows.js?v=e633d6df49b5';
-import { TOWN_ROWS12B } from './c12b-rows.js?v=e633d6df49b5';
+} from './c12c-rows.js?v=4c2bd1337371';
+import { TOWN_ROWS12B } from './c12b-rows.js?v=4c2bd1337371';
 
 export const CH12C_MAPS = [...C12C_MAP_IDS];
 

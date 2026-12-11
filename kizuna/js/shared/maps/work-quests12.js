@@ -7,10 +7,10 @@
 //   49. 港の荷物の、帳面（会社員の 流れ。会社員 → 設備屋・社畜・部長 など）… しおさいの 港に 着いた あと（c12_act2）から
 //
 // フラグは いらい 1つに 2こだけ（受けた・すんだ。引っこしコードを のばさない）
-import { npc } from './npc.js?v=e633d6df49b5';
-import { C12B } from './c12b-flags.js?v=e633d6df49b5';
-import { C12B_MAP } from './c12b-names.js?v=e633d6df49b5';
-import { REEF_POS12B, LIGHT_POS12B, TOWN_POS12B } from './c12b-rows.js?v=e633d6df49b5';
+import { npc } from './npc.js?v=4c2bd1337371';
+import { C12B } from './c12b-flags.js?v=4c2bd1337371';
+import { C12B_MAP } from './c12b-names.js?v=4c2bd1337371';
+import { REEF_POS12B, LIGHT_POS12B, TOWN_POS12B } from './c12b-rows.js?v=4c2bd1337371';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const WQ12_OPEN = { song: C12B.voice, pirate: C12B.keeper, ledger: C12B.act2 };

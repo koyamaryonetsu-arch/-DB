@@ -5,8 +5,8 @@
 // ・おすと どこに いても（べつの マップ・だいほんで 運ばれた 先でも）その 戦いに 入る（サーバーの joinBattle の remote）
 // ・会話・地図を えらぶ・お店の 間も ボタンは 出た まま。おすと「終わったら入れる」と 知らせる
 // ・ことわられた 時は サーバーが わけを 知らせる（world.js の joinBattle）
-import { el, toast } from './dom.js?v=e633d6df49b5';
-import { JOIN_COOLDOWN_MS } from '../../shared/join-rule.js?v=e633d6df49b5';
+import { el, toast } from './dom.js?v=4c2bd1337371';
+import { JOIN_COOLDOWN_MS } from '../../shared/join-rule.js?v=4c2bd1337371';
 
 const CSS = `
 .hud-btn.hud-join { color: #ffe9a8; border-color: #e0a040; background: rgba(90, 40, 10, 0.88); font-weight: bold; }
