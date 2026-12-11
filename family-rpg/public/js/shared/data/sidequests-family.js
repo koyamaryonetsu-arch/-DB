@@ -46,6 +46,8 @@ import { WORK9_QUESTS, WORK9_SCRIPTS, WORK9_STORY_SCRIPTS, workSubQuests9 } from
 import { WORK10_QUESTS, WORK10_SCRIPTS, WORK10_STORY_SCRIPTS, workSubQuests10 } from './sidequests-work10.js';
 // 第120回 A班: たのまれごと 44〜46（data/sidequests-work11.js。第4部 第1章 第1幕で オルカじいさんに 材料を たのまれた あとから）
 import { WORK11_QUESTS, WORK11_SCRIPTS, WORK11_STORY_SCRIPTS, workSubQuests11 } from './sidequests-work11.js';
+// 第121回 A班: たのまれごと 47〜49（data/sidequests-work12.js。第4部 第1章 第2幕。人魚の 岩場・灯台の 小島・しおさいの 港）
+import { WORK12_QUESTS, WORK12_SCRIPTS, WORK12_STORY_SCRIPTS, workSubQuests12 } from './sidequests-work12.js';
 // はり紙の ごほうびの 素材・道具の 名前（使う 時に 見る。読みこみの じゅんばんに よらない）
 import { ITEMS } from './items.js';
 
@@ -91,6 +93,8 @@ export const FAMILY_QUESTS = [
   ...WORK10_QUESTS,
   // 44〜46（第120回 A班。data/sidequests-work11.js。open … c12a_orca から）
   ...WORK11_QUESTS,
+  // 47〜49（第121回 A班。data/sidequests-work12.js。open … 47 は c12b_voice・48 は c12b_keeper・49 は c12_act2 から）
+  ...WORK12_QUESTS,
 ];
 const Q = Object.fromEntries(FAMILY_QUESTS.map((q) => [q.id, q]));
 
@@ -167,6 +171,8 @@ export function familySubQuests(c, f, has) {
   out.push(...workSubQuests10(c, f, has));
   // 44〜46（第120回 A班）
   out.push(...workSubQuests11(c, f, has));
+  // 47〜49（第121回 A班）
+  out.push(...workSubQuests12(c, f, has));
   // 第65回 D2: お仕事いらい板で 受けて、まだ たのみたい 人に 会っていない（地図の しるしは その 人）
   for (const fq of FAMILY_QUESTS) {
     if (f(takeFlag(fq)) && !f(fq.start) && !f(fq.done)) out.push({ name: fq.name, who: fq.npc, ready: false, text: `${fq.who}に会おう`, hint: `お仕事いらい板で受けた。${fq.where}にいる、${fq.who}に話しかけよう。` });
@@ -943,6 +949,7 @@ export const FAMILY_SCRIPTS = {
   ...WORK9_SCRIPTS,
   ...WORK10_SCRIPTS,
   ...WORK11_SCRIPTS,
+  ...WORK12_SCRIPTS,
 };
 // パーティー全員で 見る イベント（戦い・トロッコ）
-export const FAMILY_STORY_SCRIPTS = ['fq_th_unit', 'fq_cook_mole', 'fq_rail_cart', 'fq_rail_cart_back', ...WORK_STORY_SCRIPTS, ...WORK2_STORY_SCRIPTS, ...WORK3_STORY_SCRIPTS, ...WORK4_STORY_SCRIPTS, ...WORK5_STORY_SCRIPTS, ...WORK6_STORY_SCRIPTS, ...WORK7_STORY_SCRIPTS, ...WORK8_STORY_SCRIPTS, ...WORK9_STORY_SCRIPTS, ...WORK10_STORY_SCRIPTS, ...WORK11_STORY_SCRIPTS];
+export const FAMILY_STORY_SCRIPTS = ['fq_th_unit', 'fq_cook_mole', 'fq_rail_cart', 'fq_rail_cart_back', ...WORK_STORY_SCRIPTS, ...WORK2_STORY_SCRIPTS, ...WORK3_STORY_SCRIPTS, ...WORK4_STORY_SCRIPTS, ...WORK5_STORY_SCRIPTS, ...WORK6_STORY_SCRIPTS, ...WORK7_STORY_SCRIPTS, ...WORK8_STORY_SCRIPTS, ...WORK9_STORY_SCRIPTS, ...WORK10_STORY_SCRIPTS, ...WORK11_STORY_SCRIPTS, ...WORK12_STORY_SCRIPTS];

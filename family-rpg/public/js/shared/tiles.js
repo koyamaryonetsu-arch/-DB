@@ -156,6 +156,9 @@ export const T = {
   C11D_MOON_WALL_B: 755, C11D_SHADOW_FLOOR: 756, C11D_SHADOW_WALL: 757, C11D_PAD_1: 758, C11D_PAD_2: 759, C11D_PAD_3: 760, C11D_PAD_4: 761,
   C11D_PAD_5: 762, C11D_PAD_6: 763, C11D_PAD_7: 764, C11D_MURAL: 765, C11D_SPRING: 766, C11D_SOUNDDOOR: 767, C11D_SOUNDDOOR_OPEN: 768,
   C11D_THRONE: 769, C11D_WINDOW: 770, C11D_LIFT: 771, C11D_HOOK_ON: 772, C11D_SCALEGATE_OPEN: 773, C11D_BRIDGE_END: 774,
+  // 第4部 第1章 第2幕「大うずの帯」（第121回 A班。781〜800。maps/c12b*.js・render/tiles-c12b.js）
+  C12B_SHELL_FLOOR: 781, C12B_SHELL_WALL: 782, C12B_BUBBLE: 783, C12B_VENT: 784, C12B_CORAL: 785, C12B_SEABED: 786, C12B_KELP: 787,
+  C12B_BUBBLE_UP: 788, C12B_DRY_RIVER: 789, C12B_THRONE: 790, C12B_SHELL_CORAL: 791,
 };
 
 export const TILE_INFO = {};
@@ -907,6 +910,18 @@ def(T.C11D_LIFT, 'c11d_lift', { anim: true, light: true, mapColor: '#c8f0ff' });
 def(T.C11D_HOOK_ON, 'c11d_hook_on', { solid: true, talkThrough: true, anim: true, light: true, mapColor: '#ffd890' }); // かぎに ともった 名前の ランプ
 def(T.C11D_SCALEGATE_OPEN, 'c11d_scalegate_open', { solid: true, talkThrough: true, light: true, mapColor: '#fff8d0' }); // 開いた はかりの門
 def(T.C11D_BRIDGE_END, 'c11d_bridge_end', { anim: true, light: true, mapColor: '#fff0ff' }); // 月の都の 星の橋の はし（ふむと 星見の丘へ）
+// 第4部 第1章 第2幕（第121回 A班）: うず巻き貝の 館・海の 底・しおさいの 港の かれた 川
+def(T.C12B_SHELL_FLOOR, 'c12b_shell_floor', { mapColor: '#f0c8c0' }); // うず巻き貝の 館の ゆか（真珠色の うずの もよう）
+def(T.C12B_SHELL_WALL, 'c12b_shell_wall', { solid: true, mapColor: '#a8686a' }); // 館の かべ（貝の すじ）
+def(T.C12B_BUBBLE, 'c12b_bubble', { solid: true, anim: true, mapColor: '#c8f0ff' }); // ふき上がる あわの 柱（通れない。穴を ふさぐと 消える）
+def(T.C12B_VENT, 'c12b_vent', { solid: true, anim: true, mapColor: '#3a6a8a' }); // あわの 出る 穴（岩で ふさげる）
+def(T.C12B_CORAL, 'c12b_coral', { solid: true, mapColor: '#e8706a' }); // サンゴ（海の 底の 砂の 上。かざり）
+def(T.C12B_SEABED, 'c12b_seabed', { mapColor: '#c8b890' }); // 海の 底の 砂（魔女の 広間）
+def(T.C12B_KELP, 'c12b_kelp', { solid: true, anim: true, mapColor: '#3a8a5a' }); // ゆれる 海草（かざり）
+def(T.C12B_BUBBLE_UP, 'c12b_bubble_up', { anim: true, light: true, mapColor: '#a8e8ff' }); // 海の 上へ もどる あわの わ（ボスの あと）
+def(T.C12B_DRY_RIVER, 'c12b_dry_river', { mapColor: '#a89070' }); // かれた 川の そこ（ひびわれた 土。歩ける）
+def(T.C12B_THRONE, 'c12b_throne', { solid: true, talkThrough: true, mapColor: '#6a3a7a' }); // 魔女の 大きな 貝の いす
+def(T.C12B_SHELL_CORAL, 'c12b_shell_coral', { solid: true, mapColor: '#e8806a' }); // 館の ゆかの サンゴ・海草（かざり）
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;
