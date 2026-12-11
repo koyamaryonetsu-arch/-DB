@@ -434,11 +434,12 @@ test('負けて やり直し: 中ボスと ボスは もう一度 いどめる�
   assert.ok(c.flags[C12C.bubble]);
   await place(bot, C12C_MAP.control, DAM_POS12C[4].arrive.x, DAM_POS12C[4].arrive.y, 'up', o);
   const S5 = DAM_POS12C[4].scene;
+  // 第3幕 B班を 取りこんだ あと: 負けると ノクトの ヒント（data/boss-hints-c12c.js）→「もう一度いどむ」で ボスの 手前へ もどり、
+  //   同じ walkTo の 中で 2回め に いどむ（はかる 道具の 手は いつも 1つめを えらぶ）
   await walkTo(bot, S5.x + 6, S5.y, o);
-  assert.ok(!c.flags[C12C.waidam], 'はじめは 負けた');
-  const m0 = bot.msgs.length;
-  await place(bot, C12C_MAP.control, S5.x + 6, S5.y + 3, 'up', o);
-  await stepOn(bot, S5.x + 6, S5.y + 1, o);
+  assert.equal(fought.filter((id) => id === C12C_BATTLE.waidam).length, 2, 'はじめは 負けた → もう一度');
+  const m0 = bot.msgs.findIndex((m) => m.t === 'script' && JSON.stringify(m.steps).includes('もう一度いどむ'));
+  assert.ok(m0 > 0, 'ノクトの ヒントと もう一度いどむ');
   assert.ok(c.flags[C12C.waidam], '2回めで 勝った');
   assert.ok(said(bot, 'もう一度じゃ', m0) && !said(bot, '天才だからな', m0), '2回めは 短い');
   // ダムの 1階から 外へ もどり、また 入る

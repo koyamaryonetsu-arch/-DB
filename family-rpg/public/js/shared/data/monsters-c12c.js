@@ -53,7 +53,7 @@ export const C12C_MEDAL = { [C12C_BUBBLEBOY]: 'boss_c12c_bubble', [C12C_WAIDAM]:
 //   few … 人数（家族の キャラの 数）で 合わせる [1人, 2人, 3人, 4人, 5人]（hp・atk）・bare … 仲間なしの 2人・3人・solo … 仲間なしの ひとり・monK … 魔物の 仲間 1体ごと
 //   dmgK … ボスの ダメージの 倍率（battle.js の damage。人数の 表 few・bare・solo）・spdK … 人数で かわる 速さ
 const BUBBLE = (o) => ({
-  kind: 'bubble', trap: { first: 2, every: 4 }, hold: 3, ballHp: 900,
+  kind: 'bubble', trap: { first: 2, every: 3 }, hold: 3, ballHp: 900,
   few: { hp: [0.8, 0.8, 0.9, 1, 1.4], atk: [1, 0.9, 0.95, 1, 1.1] },
   bare: { hp: [0.5, 0.72], atk: [1, 1] },
   solo: { hp: 0.42, atk: 1 },
@@ -109,7 +109,7 @@ export const MONSTERS_C12C = {
     race: 'beast', size: 'm', hit: 'slash', region: 7,
     resist: { fire: 1.0, ice: 1.0, water: 1.35, wind: 0.7, bolt: 1.1, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm12c_vu_claw' }, { w: 2, id: 'm12c_vu_wind', cond: 'notRecent:m12c_vu_wind' }, { w: 1, id: 'attack' }],
-    desc: 'かれた谷の空を、ぐるぐる回って、えものをさがすハゲタカ。水がよく効く。',
+    desc: 'かれた谷の空を、ぐるぐる回って、えものを探すハゲタカ。水がよく効く。',
   },
   // ひからびウオ: ホネギョを 少し 大きく・色がえ（白っぽい 骨）
   c12c_bonefish: {
@@ -135,7 +135,7 @@ export const MONSTERS_C12C = {
     race: 'beast', size: 'm', hit: 'smash', region: 7,
     resist: { fire: 0.9, ice: 0.9, water: 1.0, wind: 1.0, bolt: 1.35, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.5, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['seed_def', 160] },
     actions: [{ w: 3, id: 'm12c_bt_horn' }, { w: 2, id: 'm12c_bt_jet', cond: 'notRecent:m12c_bt_jet' }, { w: 1, id: 'attack' }],
-    desc: 'ダムの水をくみ上げる、ポンプの虫。つのから、水をいきおいよくふき出す。雷がよく効く。',
+    desc: 'ダムの水をくみ上げる、ポンプの虫。つのから、水を勢いよく吹き出す。雷がよく効く。',
   },
   // バルブグモ: とけいグモの 色がえ（赤さび色）
   c12c_spider: {
@@ -143,19 +143,19 @@ export const MONSTERS_C12C = {
     race: 'beast', size: 'm', hit: 'bite', region: 7,
     resist: { fire: 1.2, ice: 0.9, water: 1.0, wind: 1.0, bolt: 1.35, light: 1.0, dark: 1.0, poison: 0, sleep: 0.5, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
     actions: [{ w: 3, id: 'm12c_sp_bite' }, { w: 1, id: 'm12c_sp_steam', cond: 'notRecent:m12c_sp_steam' }, { w: 2, id: 'attack' }],
-    desc: 'ダムのパイプにすむ、バルブの体のクモ。熱いじょう気をふき出す。雷と炎がよく効く。',
+    desc: 'ダムのパイプにすむ、バルブの体のクモ。熱い蒸気を吹き出す。雷と炎がよく効く。',
   },
 
   // ── 中ボス: バブルボーイ（大ダムの とちゅう。Lv132）──
   // あわでっぽう（1人）・あわの雨（みんな）・ジャンプキック（1人）／ とくべつ … あわで つつむ（前ぶれの つぎの 番）
   [C12C_BUBBLEBOY]: {
     name: BUBBLE_NAME, short: BUBBLE_NAME, lv: 132, hp: 3000, mp: 9999, str: 2150, def: 450, agi: 270, mag: 1150, exp: 36000, gold: 13000,
-    race: 'material', size: 'l', boss: true, turns: 1, speed: 3.6, hit: 'smash', artScale: 0.5,
+    race: 'material', size: 'l', boss: true, turns: 1, speed: 3.7, hit: 'smash', artScale: 0.5,
     dmgK: BUBBLE_DMGK, spdK: BUBBLE_SPDK,
     drops: { bonus: ['p6_old_gear'], medal: C12C_MEDAL[C12C_BUBBLEBOY] }, resist: BUBBLE_RES,
     c12c: BUBBLE({ role: 'body' }),
     actions: [{ w: 3, id: 'm12q_shot' }, { w: 2, id: 'm12q_rain', cond: 'notRecent:m12q_rain' }, { w: 2, id: 'm12q_kick', cond: 'notRecent:m12q_kick' }],
-    desc: 'ワイダムが作った、あわのロボット。大きなあわで、人をつつんでしまう。',
+    desc: 'ワイダムが作った、あわのロボット。大きなあわで、人を包んでしまう。',
   },
 
   // ── 幕の ボス: ドクター・ワイダムと ワイダムマシン（ダムの 制御室。Lv133）──
@@ -163,7 +163,7 @@ export const MONSTERS_C12C = {
   // 黄 … でんげきパンチ（1人）・ほうでん（みんな）／ どの 色も … ワイダムミサイル（1人）
   [C12C_WAIDAM]: {
     name: MACHINE_NAME, short: MACHINE_NAME, lv: 133, hp: 11000, mp: 9999, str: 2300, def: 460, agi: 260, mag: 1350, exp: 150000, gold: 48000,
-    race: 'material', size: 'xl', boss: true, turns: 1, speed: 4.5, hit: 'smash', artScale: 0.5,
+    race: 'material', size: 'xl', boss: true, turns: 1, speed: 4.6, hit: 'smash', artScale: 0.5,
     dmgK: WAIDAM_DMGK, spdK: WAIDAM_SPDK,
     drops: { bonus: ['c12c_waidam_gear', 'star_iron'], medal: C12C_MEDAL[C12C_WAIDAM] }, resist: WAIDAM_BASE,
     c12c: WAIDAM({ role: 'machine' }),

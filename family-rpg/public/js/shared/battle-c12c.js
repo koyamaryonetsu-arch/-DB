@@ -103,7 +103,7 @@ function setupBubble(b, body, lines) {
   lines.push(
     `${BUBBLE_NAME}「ピピピ…シンニュウシャ、ハッケン！バブバブ～！」`,
     `${BUBBLE_NAME}「ワイダムさまのダムは、ボクが守るのだ！」`,
-    `（大きく息をすいこんだら、あわに気をつけろ！）`,
+    `（大きく息を吸い込んだら、あわに気をつけろ！）`,
   );
 }
 
@@ -196,7 +196,7 @@ function waidamAfter(b, c, ev) {
   setColor(b, body, want);
   st.changes++;
   post(ev).push(
-    want === 1 ? `${WAIDAM_NAME}「むむっ…やるのう！ならば、モードチェンジじゃ！」` : `${WAIDAM_NAME}「ぐぬぬ…！さいごのモードじゃ！これで、どうじゃ！」`,
+    want === 1 ? `${WAIDAM_NAME}「むむっ…やるのう！ならば、モードチェンジじゃ！」` : `${WAIDAM_NAME}「ぐぬぬ…！最後のモードじゃ！これで、どうじゃ！」`,
     `${MACHINE_NAME}が、ガシャン、ガシャンと形を変えた！`,
     ...colorLines(want),
   );
@@ -244,7 +244,7 @@ function waidamDown(b, body, ev) {
     post(ev).push(
       `${MACHINE_NAME}から、黒いけむりがもくもくと上がった…！`,
       `ドッカーン！${MACHINE_NAME}は、ばらばらにこわれた！`,
-      `${WAIDAM_NAME}「お、おのれ～！こうなったら、にげるが勝ちじゃ！おぼえておれよ～！」`,
+      `${WAIDAM_NAME}「お、おのれ～！こうなったら、にげるが勝ちじゃ！覚えておれよ～！」`,
       `${WAIDAM_NAME}は、小さなカプセルに乗って、空のかなたへ飛んでいった…！`,
     );
     ev.c12cDown = { kind: 'waidam', id: body.id };
@@ -270,7 +270,7 @@ export function c12cTurnStart(b, c, ev, stuck) {
   if (st.acts < st.next || heldOf(b) || !trapPick(b)) return;
   st.warn = true;
   st.warns++;
-  ev.lines.push(`${BUBBLE_NAME}が、ほっぺをぷうっとふくらませて、大きく息をすいこんだ…！`, '（大きなあわが来る！つつまれたら、ほかの仲間が、あわをこわそう！）');
+  ev.lines.push(`${BUBBLE_NAME}が、ほっぺをぷうっとふくらませて、大きく息を吸い込んだ…！`, '（大きなあわが来る！包まれたら、ほかの仲間が、あわをこわそう！）');
   ev.c12cWarn = { id: c.id };
   ev.warn = true;
   ev.upd.push(c);
@@ -302,7 +302,7 @@ function trap(b, c, ev) {
   const t = st?.kind === 'bubble' && !heldOf(b) ? trapPick(b) : null;
   if (!t) {
     if (st) st.fails++;
-    ev.lines.push(`${BUBBLE_NAME}は、大きなあわをふき出した！…でも、あわは、ぱちんとはじけて消えた。`);
+    ev.lines.push(`${BUBBLE_NAME}は、大きなあわを吹き出した！…でも、あわは、ぱちんとはじけて消えた。`);
     return;
   }
   const cf = c12cConf(C12C_BUBBLEBOY, b);
@@ -332,7 +332,7 @@ function trap(b, c, ev) {
   ev.fx = { type: 'ability', anim: 'c12q_trap', actor: c.id, targets: [t.id], side: 'enemy' };
   ev.lines.push(
     `${BUBBLE_NAME}「バブバブ～！つかまえたっ！」`,
-    `大きなあわが、${t.name}を、すっぽりとつつみこんだ！`,
+    `大きなあわが、${t.name}を、すっぽりと包み込んだ！`,
     `（${t.name}は動けない！ほかの仲間が、${BALL_NAME}を攻撃すれば、出られる！）`,
   );
   ev.c12cTrap = { id: t.id, ball: p.id };

@@ -166,6 +166,8 @@ import { C11D_SFX } from './battle-c11d.js';
 import { C12A_SFX } from './battle-c12a.js';
 // 第4部 第1章 第2幕: 魔物・ヌルリと ニュルリ・海の魔女ウズーラの 音（battle-c12b.js）
 import { C12B_SFX } from './battle-c12b.js';
+// 第4部 第1章 第3幕: 魔物・バブルボーイ・ワイダムマシンの 音（battle-c12c.js）
+import { C12C_SFX } from './battle-c12c.js';
 // 第5章 Step 8 の 影の城の 魔物と 3人の まぼろし（音。battle-phantom.js）
 import { PHANTOM_SFX } from './battle-phantom.js';
 // 第2部 第6章 Step 1・2 の 魔物と サンドクロック・ギアドン（音・前ぶれの バナーは 自分で。battle-ch6.js）
@@ -366,6 +368,7 @@ const ANIM_SFX = {
   ...C11D_SFX,
   ...C12A_SFX,
   ...C12B_SFX,
+  ...C12C_SFX,
 };
 // 第66回 C班の 技の 音（render/battlefx-r66c.js）
 Object.assign(ANIM_SFX, R66C_SFX);

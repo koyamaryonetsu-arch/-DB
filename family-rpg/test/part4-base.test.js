@@ -5,6 +5,8 @@
 import { MONSTERS_C12A, C12A_MINIONS } from '../public/js/shared/data/monsters-c12a.js';
 // 第4部 第1章 第2幕 B班（ふつうの 魔物 6・ヌルリと ニュルリ・ウズーラと 首飾り）
 import { MONSTERS_C12B, C12B_MINIONS } from '../public/js/shared/data/monsters-c12b.js';
+// 第4部 第1章 第3幕 B班（ふつうの 魔物 6・バブルボーイ・ワイダムマシン）
+import { MONSTERS_C12C, C12C_MINIONS } from '../public/js/shared/data/monsters-c12c.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -107,8 +109,8 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     'c12b_light', 'c12b_reef', 'c12b_sea', 'c12b_shell_b1', 'c12b_shell_b2', 'c12b_shell_b3', 'c12b_shell_b4', 'c12b_shell_b5', 'c12b_town',
     // 第122回 A班: 第3幕の マップ
     'c12c_capital', 'c12c_dam_b1', 'c12c_dam_b2', 'c12c_dam_b3', 'c12c_dam_b4', 'c12c_dam_b5', 'c12c_field', 'c12c_village'].sort());
-  assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura']);
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B)]);
+  assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura', 'c12c_bubble', 'c12c_waidam']);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C)]);
   // 第3部の 間の 人は かわらない
   assert.equal(objectiveFromFlags({ flags: flagsOf(...UPTO(C11D.queen)) }), C11D_OBJ.end);
 });
@@ -264,8 +266,8 @@ test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 
   } finally {
     delete MONSTERS[sp];
   }
-  // 地方 7 の 魔物は B班の ふつうの 魔物（第4部 第1章 第1幕・第2幕 B班が 6しゅずつ 作った）
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS]);
+  // 地方 7 の 魔物は B班の ふつうの 魔物（第4部 第1章 第1幕・第2幕・第3幕 B班が 6しゅずつ 作った）
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS]);
   assert.ok(ALL_BANDS.includes('第4部 第1章'));
   assert.ok(Array.isArray(PART4_C1_TABLES));
   assert.equal(BANDS.includes('第4部 第1章'), PART4_C1_TABLES.length > 0, '出現表が できたら 章わけに 入る');
@@ -279,8 +281,10 @@ test('強さを はかる 道具の わく（tools/sim-ch12.mjs）: Lv128・129�
   // 第4部 第1章 第1幕 B班: 森の長老（elder。力比べ・Lv128）も はかる（A班の たのみで 足した 戦い）
   assert.deepEqual(sim.CH12A_LV, { elder: 128, pocket: 128, octo: 129 });
   // 第4部 第1章 第2幕 B班: 中ボス・ボス（eels・uzura。Lv130・131）も 同じ わくで はかる
-  assert.deepEqual(Object.keys(sim.CH12_IDS), ['elder', 'pocket', 'octo', 'eels', 'uzura']);
+  // 第4部 第1章 第3幕 B班: 中ボス・ボス（bubble・waidam。Lv132・133）も 同じ わくで はかる
+  assert.deepEqual(Object.keys(sim.CH12_IDS), ['elder', 'pocket', 'octo', 'eels', 'uzura', 'bubble', 'waidam']);
   assert.deepEqual(sim.CH12B_LV, { eels: 130, uzura: 131 });
+  assert.deepEqual(sim.CH12C_LV, { bubble: 132, waidam: 133 });
   for (const [boss, kit] of Object.entries(sim.CH12_KIT)) {
     for (const [job, list] of Object.entries(kit)) {
       for (const id of list) if (id) assert.ok(ITEMS[id] && canEquip(job, id), `${boss} ${job}: ${id}`);

@@ -20,7 +20,7 @@ export const FRIENDS_C12C = {
     growth: { hp: 1.05, mp: 0.5, str: 1.3, def: 0.9, agi: 1.35, mag: 0.45, heal: 0.45 },
     learn: [[1, 'm_bite'], [4, 'm12c_vu_claw'], [9, 'baikiruto'], [14, 'sukara'], [20, 'm12c_vu_wind']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'かれ谷ハゲタカ。仲間になると、空の上から、水のある場所をさがしてくれる。',
+    note: 'かれ谷ハゲタカ。仲間になると、空の上から、水のある場所を探してくれる。',
   },
   c12c_bonefish: {
     rate: 1 / 16, mix: ['beast'], names: ['ホネオ', 'カラボネ', 'ウオスケ', 'ヒラリ'],
@@ -34,7 +34,7 @@ export const FRIENDS_C12C = {
     growth: { hp: 1.3, mp: 0.4, str: 1.2, def: 1.45, agi: 0.65, mag: 0.4, heal: 0.4 },
     learn: [[1, 'm_tackle'], [4, 'm12c_gd_slash'], [9, 'sukara'], [14, 'baikiruto'], [20, 'm12c_gd_guard']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'ダムの番兵ロボ。仲間になると、夜の見張りを、ひと晩じゅうしてくれる。',
+    note: 'ダムの番兵ロボ。仲間になると、夜の見張りを、一晩じゅうしてくれる。',
   },
   c12c_beetle: {
     rate: 1 / 22, mix: ['material'], names: ['ポンタ', 'ツノスケ', 'ジャブ', 'ミズノ'],

@@ -33,6 +33,8 @@ import { c11dSprite, c11dDraw, c11dPresent, c11dCmdItems, c11dCmdPick } from './
 import { c12aSprite, c12aDraw, c12aPresent } from './battle-c12a.js';
 // 第4部 第1章 第2幕: ヌルリと ニュルリ・海の魔女ウズーラ（battle-c12b.js。C12B_SCREEN_ANIMS・C12B_ALLY_FX・C12B_SFX は client/battle-ch4・battle.js）
 import { c12bSprite, c12bDraw, c12bPresent } from './battle-c12b.js';
+// 第4部 第1章 第3幕: バブルボーイ・ワイダムマシン（battle-c12c.js。C12C_SCREEN_ANIMS・C12C_ALLY_FX・C12C_SFX は client/battle-ch4・battle.js）
+import { c12cSprite, c12cDraw, c12cPresent } from './battle-c12c.js';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c9a.js の C9A_OWN_TELE に まぜる）
 export const C9B_OWN_TELE = [C9B_DEDEDON];
@@ -134,6 +136,9 @@ export function c9bSprite(c, frame) {
   const d11d = c11dSprite(c, frame);
   // 第4部 第1章 第1幕: 名のりの ポーズ・目を 回す 大ダコ（battle-c12a.js）
   // 第4部 第1章 第2幕: おこった うつぼ・大きく なった ウズーラ（battle-c12b.js）
+  // 第4部 第1章 第3幕: あわの 中の 人・止まった バブルボーイ・ワイダムマシンの 色・カプセル（battle-c12c.js）
+  const d12c = c12cSprite(c, frame);
+  if (d12c) return d12c;
   const d12b = c12bSprite(c, frame);
   if (d12b) return d12b;
   const d12a = c12aSprite(c, frame);
@@ -203,6 +208,8 @@ export function c9bDraw(scene, x, m, c, px, py, w, h, base) {
   c12aDraw(scene, x, m, c, px, py, w, h, base);
   // 第4部 第1章 第2幕: おこった・おこりそう・声が 入って いる・前ぶれの しるし（battle-c12b.js）
   c12bDraw(scene, x, m, c, px, py, w, h, base);
+  // 第4部 第1章 第3幕: あわの 前ぶれ・あわの 中の 人・ボディの 色の しるし（battle-c12c.js）
+  c12cDraw(scene, x, m, c, px, py, w, h, base);
   // 大王
   if (c?.species === C9B_DEDEDON) {
     darkLayer(scene, c.alive && c.kDark, c.alive && c.kLit);
@@ -304,6 +311,8 @@ export function c9bPresent(scene, ev) {
   c12aPresent(scene, ev);
   // 第4部 第1章 第2幕（battle-c12b.js）
   c12bPresent(scene, ev);
+  // 第4部 第1章 第3幕（battle-c12c.js）
+  c12cPresent(scene, ev);
 }
 
 // ───────────── コマンド（client/battle-c9a.js の c9aCmdItems・c9aCmdPick）─────────────

@@ -146,7 +146,7 @@ export function c12cPresent(scene, ev) {
   const col = ev.c12cColor ? WAIDAM_COLORS[ev.c12cColor.color] : null;
   const say = [
     ev.c12cWarn && [warn, '！大きなあわが来るぞ！'],
-    ev.c12cTrap && [warn, 'あわにつつまれた！あわをこわして助けよう！'],
+    ev.c12cTrap && [warn, 'あわに包まれた！あわをこわして助けよう！'],
     ev.c12cPop?.byHit && [good, 'あわをこわした！'],
     col && [warn, `ボディが${col.glow}光った！${ELEMENT_NAMES[col.weak]}に弱そうだ！`],
   ].find((s) => s && s[1]);

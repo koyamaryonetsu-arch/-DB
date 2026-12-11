@@ -8,8 +8,8 @@ import { C12C_BATTLE_B as C12C_BATTLE } from './c12c-names-b.js';
 export const C12C_HINT_WHO = 'ノクト';
 export const C12C_BOSS_HINTS = {
   [C12C_BATTLE.bubble]: [
-    'あのロボ、大きく息をすいこんだら、あわが来るぞ。',
-    'あわにつつまれた仲間は、動けない。あわをこわしてやれ。',
+    'あのロボ、大きく息を吸い込んだら、あわが来るぞ。',
+    'あわに包まれた仲間は、動けない。あわをこわしてやれ。',
     'あわは、ほかの仲間が攻撃すれば、すぐわれる。助け合え。',
   ],
   [C12C_BATTLE.waidam]: [

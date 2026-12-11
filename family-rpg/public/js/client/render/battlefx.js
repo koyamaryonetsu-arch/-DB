@@ -323,6 +323,7 @@ export function battleBackground(id) {
       case 'c11d_tower': case 'c11d_sound': case 'c11d_throne': h = 0; break; // かがやきの塔・音の間・玉座の間は あとで（c11d-bg.js）
       case 'c12a_forest': case 'c12a_ship': case 'c12a_isle': case 'c12a_port': h = 0; break; // 森のおく・砂の船の中・月のわたの島・カモメ港は あとで（c12a-bg.js）
       case 'c12b_ocean': case 'c12b_conch': case 'c12b_hall': h = 0; break; // 海の上・まき貝の中・魔女の広間は あとで（c12b-bg.js）
+      case 'c12c_valley': case 'c12c_dam': case 'c12c_control': h = 0; break; // かれ川の谷・ダムの中・制御室は あとで（c12c-bg.js）
       default: h = 10 + Math.abs(Math.sin(px * 0.035) * 14) + Math.abs(Math.sin(px * 0.11) * 4);
     }
     if (d.deco === 'stalactite' || d.deco === 'crystal') {

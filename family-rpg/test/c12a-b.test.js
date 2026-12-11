@@ -73,7 +73,7 @@ test('名前の 約束: 戦いの id（c12a_pocket・c12a_octopus）・中みの
   assert.equal(FIXED_C12A[C12A_BATTLE.octopus].bg, C12A_BG_B.port);
   assert.deepEqual(CH12A_LV, { elder: 128, pocket: 128, octo: 129 });
   // 第2幕 B班: 同じ わく（tools/sim-ch12.mjs）に 第2幕の 2つ（eels・uzura）も 入る
-  assert.deepEqual(CH12_IDS, { elder: 'c12a_elder', pocket: 'c12a_pocket', octo: 'c12a_octopus', eels: 'c12b_eels', uzura: 'c12b_uzura' });
+  assert.deepEqual(CH12_IDS, { elder: 'c12a_elder', pocket: 'c12a_pocket', octo: 'c12a_octopus', eels: 'c12b_eels', uzura: 'c12b_uzura', bubble: 'c12c_bubble', waidam: 'c12c_waidam' });
   assert.ok(['elder', 'pocket', 'octo'].every(ch12Ready));
   assert.equal(C12A_FLAGS, CH12_FLAGS);
   assert.deepEqual(ORDER_FLAGS.c12a.pocket, C12A_FLAGS);
