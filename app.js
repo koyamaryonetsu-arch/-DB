@@ -1871,7 +1871,6 @@
   function deriveStatus(c) {
     // メモまたは内容に「保留」と記入されていたら最優先で 保留
     // 客先の画面には社内メモが無いので、DB が社内メモから決めた印（hold_flag）も見る（2026-12-09 菱熱は保留・客先は受付、とずれていた）
-    if (hasHoldKeyword(c.memo) || hasHoldKeyword(c.content) || (!isPrivileged(currentUser) && c.holdFlag)) return '保留';
     const today = todayStr();
     if (c.paymentDate && c.paymentConfirmed !== false) return '入金済'; // 確認済のみ入金済（予定は請求済のまま）
     if (c.invoiceDate)  return '請求済';
@@ -1879,6 +1878,8 @@
     if (isZeroAmount(c) && c.workStartDate && c.workEndDate) return '完了';
     if (c.workEndDate)  return '対応済み';
     if (c.workStartDate && c.workStartDate <= today) return '作業中';
+    // 「保留」と書いてあっても、作業・請求・入金まで進んだら、そちらを出す（2026-12-11 先の工程の日付が入ったら自動の判定に戻る）
+    if (hasHoldKeyword(c.memo) || hasHoldKeyword(c.content) || (!isPrivileged(currentUser) && c.holdFlag)) return '保留';
     if (c.scheduleAdjusting) return '日程調整中'; // 作業開始日に0（自動）
     // 見積り提出済は、見積り提出日と見積り金額の両方が入ってから（2026-12-09 金額が空で提出済になっていた）
     if (c.quoteDate && c.quoteDate <= today && hasEstimateAmount(c)) return '見積り提出済';
@@ -2049,6 +2050,8 @@
     if (!c || !c.statusOverride || c.statusOverride === '取り下げ' || c.statusOverride === '失注') return;
     if (prev && prev.statusOverride !== c.statusOverride) return;   // 同じ保存でステータスも選び直した
     if (AUTO_STATUS_DATES.some((f) => c[f] && c[f] !== (prev ? prev[f] : ''))) c.statusOverride = '';
+    // 「調整中」を新しく入れた時も、ステータスを自動（調査日調整中・日程調整中）に戻す（2026-12-11）
+    if ((c.surveyAdjusting && !(prev && prev.surveyAdjusting)) || (c.scheduleAdjusting && !(prev && prev.scheduleAdjusting))) c.statusOverride = '';
     if (c.surveyDate) c.surveyAdjusting = false;
   }
   // ===== 初動対応・区分判定の報告（自動登録の TOHO 案件・2026-11-17） =====
@@ -4273,9 +4276,9 @@
     if (cfg.privilegedOnly && !isPrivileged(currentUser)) return;
     // ポップアップ項目は、編集できない場合でも「閲覧用」として開く（客先の「内容」も全文が読めるように）
     if (cfg.type === 'popup' && !(cfg.tohoOnly && c.company !== 'TOHOシネマズ')) { openContentModal(c, field); return; }
-    if (!isPrivileged(currentUser) && field !== 'customerMemo') return;   // 客先は「自社のメモ」だけ
+    if (!isPrivileged(currentUser) && field !== 'customerMemo' && !meetingContentOk(field)) return;   // 客先は「自社のメモ」だけ（打合せモードは客先に見える項目も。2026-12-11）
     if (cfg.tohoOnly && c.company !== 'TOHOシネマズ') return;
-    if (cfg.readonlyForCustomer && !isPrivileged(currentUser)) return; // 内容は客先は閲覧のみ
+    if (cfg.readonlyForCustomer && !isPrivileged(currentUser) && !meetingContentOk(field)) return; // 内容は客先は閲覧のみ
 
     const oldVal = c[field] != null ? c[field] : '';
     let el;
@@ -4307,9 +4310,11 @@
       default:         el = document.createElement('input'); el.type = 'text';
     }
     el.className = 'inline-edit' + (cfg.type === 'date' ? ' smart-date' : '');
+    if (['surveyDate', 'workStartDate', 'workEndDate'].indexOf(field) !== -1) el.dataset.adj = '1';   // 欄の下に「調整中」（2026-12-11）
     // 日付セルは編集中は「2026/1/9（金）」で表示
     el.value = cfg.type === 'date' ? fmtDateIn(oldVal)
       : (cfg.type === 'number' ? formatThousands(oldVal) : oldVal);
+    if (!oldVal && ((field === 'surveyDate' && c.surveyAdjusting) || ((field === 'workStartDate' || field === 'workEndDate') && c.scheduleAdjusting))) el.value = '調整中';
     td.innerHTML = '';
     td.appendChild(el);
     el.focus();
@@ -4327,16 +4332,30 @@
         if (rerr) { done = true; window.KARTE.say(rerr); render(); return; }
       }
 
-      // 作業開始日に「0」→ 日程調整中（自動ステータス）。作業開始日は空にしてフラグを立てる
-      if (field === 'workStartDate' && newVal === '0') {
+      // 調査日に「調整中」→ 調査日調整中（2026-12-11）
+      if (field === 'surveyDate' && newVal === '調整中') {
+        done = true;
+        if (c.surveyAdjusting && !c.surveyDate) { render(); return; }
+        const before = Object.assign({}, c);
+        c.surveyDate = ''; c.surveyAdjusting = true;
+        autoClearOverride(c, before);
+        c.updatedAt = new Date().toISOString();
+        persistCase(c); render();
+        return;
+      }
+      // 作業開始日に「0」・作業開始日／完了日に「調整中」→ 日程調整中（自動ステータス）。日付は空にしてフラグを立てる
+      if ((field === 'workStartDate' && (newVal === '0' || newVal === '調整中')) || (field === 'workEndDate' && newVal === '調整中')) {
         done = true;
         if (!scheduleAdjustAvailable()) {
           alert('「日程調整中」を使うには、データベースの更新（schedule_adjusting 列の追加）が必要です。');
           render();
           return;
         }
-        c.workStartDate = '';
+        if (c.scheduleAdjusting && !c[field]) { render(); return; }
+        const before = Object.assign({}, c);
+        c[field] = '';
         c.scheduleAdjusting = true;
+        autoClearOverride(c, before);
         c.updatedAt = new Date().toISOString();
         persistCase(c);
         render();
@@ -4543,12 +4562,14 @@
       $('category').value = caseObj.category || '';
       $('content').value = caseObj.content || '';
       setDateField('surveyDate', caseObj.surveyDate);
+      if (!caseObj.surveyDate && caseObj.surveyAdjusting) $('surveyDate').value = '調整中';   // 2026-12-11
       $('surveyTime').value = caseObj.surveyTime || '';
       $('certNumber').value = caseObj.certNumber || '';
       $('estimateName').value = caseObj.estimateName || '';
       $('estimateAmount').value = formatThousands(caseObj.estimateAmount);
       setDateField('quoteDate', caseObj.quoteDate);
       setDateField('workStartDate', caseObj.workStartDate);
+      if (!caseObj.workStartDate && caseObj.scheduleAdjusting) $('workStartDate').value = '調整中';
       $('workStartTime').value = caseObj.workStartTime || '';
       setDateField('workEndDate', caseObj.workEndDate);
       $('workEndTime').value = caseObj.workEndTime || '';
@@ -5012,7 +5033,9 @@
   function applyQuoteToCase(c, d) {
     if (d.estimate_name) c.estimateName = String(d.estimate_name).trim();
     if (d.estimate_amount !== '' && d.estimate_amount != null && !isNaN(Number(d.estimate_amount))) c.estimateAmount = Number(d.estimate_amount);
+    const before0 = Object.assign({}, c);
     if (!c.quoteDate) c.quoteDate = d.quote_date || todayStr();
+    autoClearOverride(c, before0);   // 日付が入ったら、手で選んだステータスを自動に戻す（2026-12-11）
     c.updatedAt = new Date().toISOString();
     if (store.mode === 'local') saveCases();
     persistCase(c);
@@ -5400,7 +5423,7 @@
       const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } });
       // 2) ここまで来たら成功確定。請求書発行日を全件まとめて更新→保存
       const nowIso = new Date().toISOString();
-      matches.forEach((c) => { c.invoiceDate = issueIso; c.updatedAt = nowIso; });
+      matches.forEach((c) => { const b0 = Object.assign({}, c); c.invoiceDate = issueIso; autoClearOverride(c, b0); c.updatedAt = nowIso; });   // 手で選んだステータスは自動（請求済）に戻す（2026-12-11）
       await persistCases(matches);
       // 編集パネルを開いている案件なら、パネルの「請求書発行日」もそろえる（パネルを保存しても消えないように）
       const openId = !$('modal').classList.contains('hidden') ? String($('caseId').value || '') : '';
@@ -7386,12 +7409,14 @@
     if (conv) c.adviceNote = c.adviceNote ? (c.adviceNote + '\n\n' + block) : block;
     else c.memo = c.memo ? (c.memo + '\n\n' + block) : block;
     // 空いている日程だけ、メールから拾った日付で埋める（既存の手入力は上書きしない）。LINE・Plaud の話からは入れない（2026-11-30）
+    const before1 = Object.assign({}, c);
     if (!conv) {
       if (it.survey_date && !c.surveyDate) c.surveyDate = it.survey_date;
       if (it.quote_date && !c.quoteDate) c.quoteDate = it.quote_date;
       if (it.work_start_date && !c.workStartDate) c.workStartDate = it.work_start_date;
       if (it.work_end_date && !c.workEndDate) c.workEndDate = it.work_end_date;
     }
+    autoClearOverride(c, before1);
     if (ikState(it).r) c.rPerson = ikState(it).r;   // 登録確認で選び直したR担当者（2026-11-24）
     c.updatedAt = new Date().toISOString();
     await persistCase(c, 'auto');
@@ -8834,11 +8859,15 @@
       invoiceDate: '請求書発行日',
       paymentDate: '入金日'
     };
-    // 作業開始日に「0」→ 日程調整中（自動フラグ）。作業開始日は空扱い
-    const scheduleAdjusting = $('workStartDate').value.trim() === '0';
+    // 作業開始日・作業完了日に「調整中」（または作業開始日に「0」）→ 日程調整中（自動フラグ）。日付は空扱い
+    // 調査日に「調整中」→ 調査日調整中（2026-12-11 欄の下の「調整中」で選ぶ）
+    const isAdj = (id) => /^(調整中|0)$/.test(($(id).value || '').trim()) && (id !== 'surveyDate' && id !== 'workEndDate' || $(id).value.trim() === '調整中');
+    const scheduleAdjusting = isAdj('workStartDate') || isAdj('workEndDate');
+    const surveyAdjustingIn = isAdj('surveyDate');
     const parsedDates = {};
     for (const f in dateLabels) {
-      if (f === 'workStartDate' && scheduleAdjusting) { parsedDates.workStartDate = ''; continue; }
+      if ((f === 'workStartDate' || f === 'workEndDate') && isAdj(f)) { parsedDates[f] = ''; continue; }
+      if (f === 'surveyDate' && surveyAdjustingIn) { parsedDates.surveyDate = ''; continue; }
       const v = readDateField(f, dateLabels[f]);
       if (v === undefined) return; // バリデーション失敗
       parsedDates[f] = v;
@@ -8905,6 +8934,7 @@
     }
     // 日程調整中フラグ（自動ステータス）: 作業開始日が0ならON、それ以外はOFF
     data.scheduleAdjusting = scheduleAdjusting;
+    if (initialReportSupported) data.surveyAdjusting = surveyAdjustingIn && !parsedDates.surveyDate;
     // 入金日: 請求発行日があり入金日が空なら翌月末を自動入力（予定）。手入力=確認、変更なし=維持
     if (data.invoiceDate && !data.paymentDate && paymentConfirmedAvailable()) {
       data.paymentDate = endOfNextMonth(data.invoiceDate);

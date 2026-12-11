@@ -174,7 +174,7 @@
   function enhanceSmart(el) {
     if (el.dataset.diDone) return; el.dataset.diDone = '1';
     noIme(el);
-    const tidy = () => { const iso = parse(el.value); if (iso) VALUE.set.call(el, fmt(iso)); };
+    const tidy = () => { if (el.value.trim() === '調整中') return; const iso = parse(el.value); if (iso) VALUE.set.call(el, fmt(iso)); };
     el.addEventListener('blur', tidy);
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) tidy(); });
     // 一覧のセルの中で直す欄（とても狭い）は 📅 を付けない（押すと欄から離れて閉じてしまう）。打つだけ。📅 は ✎ の編集パネルで
@@ -220,6 +220,43 @@
     box.appendChild(el);
     show();
   }
+  // 「調整中」（2026-12-11）: data-adj の欄（調査日・作業開始日・作業完了日）は、選んでいる間、欄の下に「調整中」を出す。
+  //   押すと欄に「調整中」が入る（数字しか打てない欄なので、打たずに選ぶ）。一覧の中で直している時は、そのまま決まる
+  const ADJ = '調整中';
+  let ADJ_BOX = null, ADJ_EL = null, ADJ_TIMER = 0;
+  function hideAdj() { if (ADJ_BOX) ADJ_BOX.style.display = 'none'; ADJ_EL = null; if (ADJ_TIMER) { clearInterval(ADJ_TIMER); ADJ_TIMER = 0; } }
+  function showAdj(el) {
+    if (el.readOnly || el.disabled) return;
+    if (!ADJ_BOX) {
+      ADJ_BOX = document.createElement('div'); ADJ_BOX.className = 'di-adj-pop';
+      ADJ_BOX.innerHTML = '<button type="button" class="di-adj">🕓 調整中</button>';
+      ADJ_BOX.addEventListener('pointerdown', (e) => e.preventDefault());   // 欄から離れない
+      ADJ_BOX.addEventListener('mousedown', (e) => e.preventDefault());
+      ADJ_BOX.addEventListener('click', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        const t = ADJ_EL; if (!t || !t.isConnected) { hideAdj(); return; }
+        VALUE.set.call(t, ADJ); t.classList.remove('invalid'); fire(t, 'input'); fire(t, 'change');
+        hideAdj();
+        if (t.classList.contains('inline-edit')) t.blur(); else t.focus();
+      });
+      document.body.appendChild(ADJ_BOX);
+    }
+    ADJ_EL = el; ADJ_BOX.style.display = 'block';
+    placeAdj();
+    // 欄が消えた（一覧の中で直し終わって描き直した など）・ほかへ移ったら、すぐ消す（残ると隣の行の欄に重なる）
+    if (!ADJ_TIMER) ADJ_TIMER = setInterval(() => { if (!ADJ_EL || !ADJ_EL.isConnected || document.activeElement !== ADJ_EL) hideAdj(); }, 150);
+  }
+  function placeAdj() {
+    if (!ADJ_BOX || !ADJ_EL) return;
+    const r = ADJ_EL.getBoundingClientRect();
+    if (!r.width && !r.height) { hideAdj(); return; }
+    ADJ_BOX.style.left = Math.max(4, Math.min(r.left, window.innerWidth - 120)) + 'px';
+    ADJ_BOX.style.top = (r.bottom + 2) + 'px';
+  }
+  document.addEventListener('focusin', (e) => { const t = e.target; if (t && t.matches && t.matches('input[data-adj]')) showAdj(t); else hideAdj(); });
+  document.addEventListener('focusout', (e) => { if (e.target === ADJ_EL) setTimeout(() => { if (document.activeElement !== ADJ_EL) hideAdj(); }, 0); });
+  window.addEventListener('scroll', placeAdj, true);   // 画面が動いたら、欄の下に付いていく
+  window.addEventListener('resize', placeAdj);
   function scan(root) {
     if (!root || !root.querySelectorAll) return;
     if (root.matches && root.matches('input.smart-date')) enhanceSmart(root);
