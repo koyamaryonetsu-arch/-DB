@@ -365,12 +365,14 @@ test('人数で 合わせる: ひとり（solo）・仲間なしの 2人・3人�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 物さしの 4人（店の いちばん よい 品・知って いる 人・2秒）で 勝てる 時も 負ける 時も ある・長さ 3〜8分（tools/sim-ch12.mjs）', { timeout: 900000 }, () => {
+test('強さ: 物さしの 4人（店の いちばん よい 品・知って いる 人・2秒）で 勝てる 時も 負ける 時も ある・勝った 時の 平均 3〜8分（tools/sim-ch12.mjs）', { timeout: 900000 }, () => {
   for (const key of ['eels', 'uzura']) {
     const res = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ch9Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c12a[key], react: 2000, kit: 'shop' }));
     const wins = res.filter((r) => r.outcome === 'win');
     assert.ok(wins.length >= 2 && wins.length <= 8, `${key}: ${wins.length}/8`);
-    for (const r of wins) assert.ok(r.seconds >= 150 && r.seconds <= 600, `${key}: ${r.seconds}秒`);
+    for (const r of wins) assert.ok(r.seconds <= 600, `${key}: ${r.seconds}秒`);
+    const avg = wins.reduce((t, r) => t + r.seconds, 0) / wins.length;
+    assert.ok(avg >= 180 && avg <= 480, `${key}: 勝った 時の 平均 ${Math.round(avg)}秒`);
   }
 });
 
@@ -490,10 +492,10 @@ test('絵: うつぼ（ふつう・おこった）・ウズーラ（2倍の こ�
 
 test('pub: うつぼ・ウズーラ・首飾りの しるし（がめんへ）', () => {
   const b = battle({ id: C12B_BATTLE.eels });
-  assert.deepEqual(c12bPub(eelOf(b, 'nururi')), { c12bKind: 'eels', role12b: 'nururi', mad12b: 0, eelWarn12b: 0 });
+  assert.deepEqual(c12bPub(eelOf(b, 'nururi')), { c12bKind: 'eels', role12b: 'nururi', mad12b: 0, eelWarn12b: 0, eelForm: 1 });
   const u = battle();
-  assert.deepEqual(c12bPub(uzuraOf(u)), { c12bKind: 'uzura', big12b: 0, steal12b: 0, voices12b: 0, neck12b: 1, uDown12b: 0, uzuraStage: 1 });
-  assert.deepEqual(c12bPub(neckOf(u)), { c12bKind: 'neck', voices12b: 0, voiceNames12b: '', steal12b: 0 });
+  assert.deepEqual(c12bPub(uzuraOf(u)), { c12bKind: 'uzura', big12b: 0, steal12b: 0, voices12b: 0, neck12b: 1, uDown12b: 0, uzuraStage: 1, uzuraForm: 1 });
+  assert.deepEqual(c12bPub(neckOf(u)), { c12bKind: 'neck', voices12b: 0, voiceNames12b: '', steal12b: 0, uzuraForm: 1 });
 });
 
 // ───────────── 文字 ─────────────
@@ -503,4 +505,28 @@ test('文字: この 幕の B班の ファイルは まぜ書き・むずかし�
     const res = checkFile(new URL(`../${f}`, import.meta.url).pathname);
     assert.deepEqual(res, [], `${f}: ${JSON.stringify(res.slice(0, 3))}`);
   }
+});
+
+// ───────────── 曲（F班の client/audio-c12b.js とつなぐ）─────────────
+test('曲: うつぼは c12_eels（おこると だん 1）・ウズーラは c12_uzura（大きく なると だん 1。首飾りの HP では かわらない）', async () => {
+  const { battlePhase } = await import('../public/js/client/audio-scene.js');
+  const { C12B_TRACKS } = await import('../public/js/client/audio-c12b.js');
+  assert.equal(FIXED_ENCOUNTERS[C12B_BATTLE.eels].bgm, 'c12_eels');
+  assert.equal(FIXED_ENCOUNTERS[C12B_BATTLE.uzura].bgm, 'c12_uzura');
+  assert.ok(C12B_TRACKS.c12_eels && C12B_TRACKS.c12_uzura);
+  const snap = (b) => b.enemies.map((e) => ({ species: e.species, side: 'enemy', alive: e.alive, boss: e.boss, hp: e.hp, maxHp: e.maxHp, ...c12bPub(e, b) }));
+  // ウズーラ: 首飾りの HP が 半分 いか でも だん 0 → 大きく なると 1
+  const b = battle({ seed: 13 });
+  neckOf(b).hp = 1;
+  assert.equal(battlePhase({ boss: true, enemies: snap(b), monsters: MONSTERS }), 0);
+  uzuraOf(b).hp = Math.floor(uzuraOf(b).maxHp * 0.5);
+  c12bAfter(b, b.allies[0], ev0());
+  assert.equal(battlePhase({ boss: true, enemies: snap(b), monsters: MONSTERS }), 1);
+  // うつぼ: HP 半分 いか でも おこるまでは 0 → おこると 1
+  const e = battle({ id: C12B_BATTLE.eels, seed: 13 });
+  for (const x of eelsOf(e)) x.hp = Math.floor(x.maxHp * 0.3);
+  assert.equal(battlePhase({ boss: true, enemies: snap(e), monsters: MONSTERS }), 0);
+  e.kill(eelOf(e, 'nyururi'));
+  c12bAfter(e, e.allies[0], ev0());
+  assert.equal(battlePhase({ boss: true, enemies: snap(e), monsters: MONSTERS }), 1);
 });

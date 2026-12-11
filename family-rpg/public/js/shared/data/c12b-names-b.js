@@ -8,7 +8,7 @@
 export const C12B_BATTLE_B = { eels: 'c12b_eels', uzura: 'c12b_uzura' };
 // 出現表（A班と 合わせ ずみ）: 大うずの 海（船の 上）・うず巻き貝の 館
 export const C12B_TABLE_B = { sea: 't12b_sea', shell: 't12b_shell' };
-// 戦いの 曲の 名前（F班。ない 間は undefined ＝ 今の ボスの 曲。A班が まとめる 時に F班の id を 入れる）
-export const C12B_TRACKS_B = { eels: undefined, uzura: undefined };
+// 戦いの 曲の 名前（F班の client/audio-c12b.js。c12_uzura は 大きく なると 大きい 形〈uzuraForm〉・c12_eels は おこると キーが 上がる〈eelForm〉）
+export const C12B_TRACKS_B = { eels: 'c12_eels', uzura: 'c12_uzura' };
 // 戦いの 背景（client/render/c12b-bg.js）… 海の 上・まき貝の 中・魔女の 広間
 export const C12B_BG_B = { sea: 'c12b_ocean', shell: 'c12b_conch', hall: 'c12b_hall' };

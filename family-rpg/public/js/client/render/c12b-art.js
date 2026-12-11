@@ -7,7 +7,7 @@
 // ・ウズーラ（2倍の こまかさ。176×208・artScale: 0.5）… うすむらさきの はだ・うずを まいた 白い かみ・こい 紺の ドレス・
 //   むらさきの しょく手 6本・まき貝の つえ・むねに 金の まき貝の 首かざり
 //   コマ 0・1 … ふつう ／ 2・3 … 首かざりが ない ／ 4・5 … しぼんで ひざを ついた（勝った あと）
-// ・大きく なった ウズーラ（c12b_uzura_big。256×272 を 2倍の こまかさ … client/battle-c12b.js が res を 2ばいに）
+// ・大きく なった ウズーラ（c12b_uzura_big。240×240 を 2倍の こまかさ … client/battle-c12b.js が res を 2ばいに）
 //   うでを 大きく 広げる・光る 黄色い 目・大きな しょく手・足もとの 大うず。コマ 0・1 … 首かざり あり ／ 2・3 … なし
 // ・貝の首かざり（64×64・artScale: 0.5）… 金の まき貝と ひも。コマで 光が ゆれる
 //   もとの 作品の 顔・ドレス・色は そのまま 使わない（ウズーラは うずの かみ・まき貝が しるし）
@@ -65,7 +65,7 @@ function eel(g0, f, C, mad) {
   } else g.line([[hx - 0.1, hy - 0.1], [hx + 0.02, hy - 0.11]], C.S, 3);
 }
 
-// ───── ウズーラ（176×208。大きく なった すがたは 256×272）─────
+// ───── ウズーラ（176×208。大きく なった すがたは 240×240）─────
 const UZ = {
   S: '#b8a0d8', SD: '#8a70b0', SL: '#d8c8f0', // はだ
   H: '#f0f0f8', HD: '#b8b8d0', // うずの かみ
@@ -80,7 +80,7 @@ const UZ = {
 // o … { neck: 首かざりが ある, big: 大きく なった, down: しぼんだ, f: コマ }
 function witch(g, o) {
   const C = UZ;
-  const s = o.down ? 0.7 : 1;
+  const s = o.down ? 0.7 : o.big ? 0.9 : 1;
   const up = o.f % 2 ? 0.008 : 0;
   // うつし方（しぼんだ 時は 小さく・下に）
   const P = ([x, y]) => [0.5 + (x - 0.5) * s, 1 + (y - 1) * s];
@@ -123,7 +123,7 @@ function witch(g, o) {
   poly([[0.39, 0.39 - up], [0.61, 0.39 - up], [0.72, 0.75], [0.28, 0.75]], C.D);
   poly([[0.45, 0.42 - up], [0.52, 0.42 - up], [0.42, 0.74], [0.34, 0.74]], C.DL);
   // うで・つえ
-  const hx0 = big ? 0.12 : 0.2, hy0 = big ? 0.18 : 0.46;
+  const hx0 = big ? 0.14 : 0.2, hy0 = big ? 0.34 : 0.46;
   if (!o.down) {
     // 左手: まき貝の つえ
     line([[0.4, 0.42 - up], [hx0, hy0 - up]], C.SD, big ? 10 : 8);
@@ -136,12 +136,12 @@ function witch(g, o) {
     R(hx0, hy0 - up, 0.03, C.S);
     // 右手: 大きい 時は 上へ（くらい 光）・ふだんは こし
     if (big) {
-      line([[0.6, 0.42 - up], [0.86, 0.16 - up]], C.SD, 10);
-      line([[0.6, 0.42 - up], [0.86, 0.16 - up]], C.S, 8);
-      R(0.86, 0.15 - up, 0.03, C.S);
-      R(0.88, 0.08, 0.06, C.E);
-      R(0.88, 0.08, 0.035, C.TL);
-      spark(g, ...P([0.88, 0.08]), 0.03 * s, C.Y, '#ffffff');
+      line([[0.6, 0.42 - up], [0.84, 0.24 - up]], C.SD, 10);
+      line([[0.6, 0.42 - up], [0.84, 0.24 - up]], C.S, 8);
+      R(0.84, 0.23 - up, 0.03, C.S);
+      R(0.86, 0.15, 0.06, C.E);
+      R(0.86, 0.15, 0.035, C.TL);
+      spark(g, ...P([0.86, 0.15]), 0.03 * s, C.Y, '#ffffff');
     } else {
       line([[0.6, 0.42 - up], [0.72, 0.56 - up], [0.64, 0.6 - up]], C.SD, 8);
       line([[0.6, 0.42 - up], [0.72, 0.56 - up], [0.64, 0.6 - up]], C.S, 6);
@@ -201,7 +201,7 @@ function uzura(g0, f) {
   witch(g, { neck: f < 2, down: f >= 4, f });
 }
 function uzuraBig(g0, f) {
-  const g = fit(g0, 256);
+  const g = fit(g0, 240);
   witch(g, { neck: f < 2, big: true, f });
 }
 
@@ -242,6 +242,6 @@ export function addC12bArt(ART) {
   ART.c12b_nyururi_mad = { size: [84, 80], pal: pal(MAD(EEL_Y)), draw: (g, f) => eel(g, f, MAD(EEL_Y), true) };
   // ボス（2倍の こまかさ。monsters-c12b.js の artScale 0.5。台本の showMon でも 大きく）
   ART.c12b_uzura = { size: [176, 208], npc: 0.6, pal: pal(UZ), draw: uzura };
-  ART.c12b_uzura_big = { size: [256, 272], npc: 0.6, pal: pal(UZ), draw: uzuraBig };
+  ART.c12b_uzura_big = { size: [240, 240], npc: 0.6, pal: pal(UZ), draw: uzuraBig };
   ART.c12b_necklace = { size: [64, 64], npc: 0.6, pal: pal(NK), draw: necklace };
 }

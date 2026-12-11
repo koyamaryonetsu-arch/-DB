@@ -158,6 +158,9 @@ export function flipStageOf(game) {
 //   A班が 画面の 状態 apartStage を 出す（field.apartStage・game.apartStage。数・true/false・関数 どれでも よい）。出て いない 間は 0。
 //   名前は addFormKey にも 入れて おく（戦いの pub に 出ても こまらない 段の 名前）
 addFormKey('apartStage');
+// 第4部 第1章 第2幕 B班: ウズーラが 大きく なった（uzuraForm 2。本体と 首飾り の 両方 … 首飾りの HP では かわらない）・
+//   うつぼが 1ぴき だけ たおれて おこった（eelForm 2。HP 半分では かわらない）… shared/battle-c12b.js の c12bPub
+addFormKey('uzuraForm', 'eelForm');
 export const C9D_LANE_TRACK = 'c9d_lane';
 export function apartStageOf(game) {
   for (const src of [game?.field, game]) {

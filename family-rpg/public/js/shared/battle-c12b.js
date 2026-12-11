@@ -456,9 +456,9 @@ export function c12bBusy(b) {
 }
 
 // ───────────── がめんへ（battle-c9b.js の c9bPub から。敵）─────────────
-// うつぼ: c12bKind 'eels'・role12b（'nururi'|'nyururi'）・mad12b（おこった）・eelWarn12b（おこりそう … HP の 多い 方に 1）
+// うつぼ: c12bKind 'eels'・role12b（'nururi'|'nyururi'）・mad12b（おこった）・eelWarn12b（おこりそう … HP の 多い 方に 1）・eelForm（曲）
 // ウズーラ: c12bKind 'uzura'・big12b（大きく なった）・steal12b（声を うばう 前ぶれ）・voices12b（声が 入って いる 人の 数）・
-//   neck12b（首かざりが ある）・uDown12b（しぼんだ）・uzuraStage（曲 1 ふつう・2 声が 入って いる・3 大きく なった・4 勝った）
+//   neck12b（首飾りが ある）・uDown12b（しぼんだ）・uzuraStage（1 ふつう・2 声が 入って いる・3 大きく なった・4 勝った）・uzuraForm（曲 1・2）
 // 首かざり: c12bKind 'neck'・voices12b・voiceNames12b（声が 入って いる 人の 名前。「・」で つなぐ）・steal12b
 export function c12bPub(c, b = c?._b12b) {
   const o = {};
@@ -471,6 +471,8 @@ export function c12bPub(c, b = c?._b12b) {
     const up = eelsOf(b).filter((e) => e.alive);
     const other = up.find((e) => e !== c);
     o.eelWarn12b = c.alive && other && !c.c12w.mad && rate(c) - rate(other) >= c12bConf(c.species, b).warnGap ? 1 : 0;
+    // 曲の だん（client/audio-scene.js の FORM_KEYS。1 … ふつう・2 … おこった）
+    o.eelForm = c.c12w.mad ? 2 : 1;
     return o;
   }
   if (st.kind !== 'uzura') return o;
@@ -483,11 +485,14 @@ export function c12bPub(c, b = c?._b12b) {
     o.neck12b = neckOf(b)?.alive ? 1 : 0;
     o.uDown12b = st.won ? 1 : 0;
     o.uzuraStage = st.won ? 4 : st.big ? 3 : v.length ? 2 : 1;
+    // 曲の だん（client/audio-scene.js の FORM_KEYS。1 … ふつう・2 … 大きく なった。首飾りにも つけて、首飾りの HP では かわらない ように）
+    o.uzuraForm = st.big ? 2 : 1;
   } else if (c.id === st.neck) {
     o.c12bKind = 'neck';
     o.voices12b = v.length;
     o.voiceNames12b = v.map((a) => a.name).join('・');
     o.steal12b = st.warn && !st.won ? 1 : 0;
+    o.uzuraForm = st.big ? 2 : 1;
   }
   return o;
 }
