@@ -130,7 +130,8 @@ export function c12cDraw(scene, x, m, c, px, py, w, h, base) {
     }
     const who = String(c.heldName12c || '');
     if (who && who.length <= 8 && !portrait()) tag(x, px + w / 2, ty, who, base, '#0a2a3a', '#b0f0ff', Math.max(30, who.length * 7 + 6));
-    tag(x, px + w / 2, portrait() || !who ? ty : ty + 11, 'こわして助けよう！', base, '#0a2a1a', '#b0ffd8', 70);
+    // スマホの たては あわの 中の 人が かくれない ように、あわの 下の はしに 1つだけ
+    tag(x, px + w / 2, portrait() ? py + h - 3 : !who ? ty : ty + 11, 'こわして助けよう！', base, '#0a2a1a', '#b0ffd8', 70);
   } else if (isBubble(c) && c.trap12c && !c.bDown12c) {
     tag(x, px + w / 2, ty, 'あわが来る！', base, '#3a1a00', '#ffd060', 50);
   }

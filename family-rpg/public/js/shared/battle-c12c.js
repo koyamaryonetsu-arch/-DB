@@ -169,6 +169,10 @@ function bubbleAfter(b, c, ev) {
   if (i >= 0) b.killed.splice(i, 1);
   const who = b.get(p.holds);
   const byHit = !!who?.status?.prison?.bubble;
+  if (who?.status?.bubble) {
+    delete who.status.bubble;
+    ev.upd.push(who);
+  }
   if (byHit) {
     delete who.status.prison;
     st.pops++;
@@ -221,6 +225,7 @@ function bubbleDown(b, body, ev) {
   }
   if (who) {
     delete who.status.prison;
+    delete who.status.bubble;
     if (ev) ev.upd.push(who);
   }
   if (ev) {
@@ -320,6 +325,8 @@ function trap(b, c, ev) {
   // あわの 中に 見える 人（がめん。battle-temple.js の templePub が inside を 出す）
   p.inside = { name: t.name, look: t.look, job: t.job, eq: t.eq, mon: t.mon };
   t.status.prison = { turns: cf.hold, by: p.id, bubble: true };
+  // がめんの しるし（client/ui/info.js の statusNames が「水のろう」の かわりに「あわ」と 出す）
+  t.status.bubble = { turns: 9999 };
   // つつまれた 人は、ならんで いた 行動も できない
   b.queue = b.queue.filter((q) => q.id !== t.id || q.cmd?.type === 'dual');
   if (t.ready || t.queued) {

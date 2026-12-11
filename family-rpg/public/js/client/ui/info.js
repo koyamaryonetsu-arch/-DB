@@ -301,7 +301,9 @@ export function abilityDetail(id, char, { brief = false } = {}) {
 }
 
 export function statusNames(st) {
-  const n = { sleep: 'ねむり', paralyze: 'マヒ', confuse: '混乱', blind: 'まぼろし', silence: 'ふうじ', poison: '毒', prison: '水のろう', rift: '動けない', okashi: 'おかし', nobose: 'のぼせ', kinoko: 'きのこ' };
+  // 第4部 第1章 第3幕: バブルボーイの あわ（しくみは 水のろうと 同じ prison。bubble が ある 時は「あわ」だけ 出す）
+  if ((st || []).includes('bubble')) st = st.filter((s) => s !== 'prison');
+  const n = { sleep: 'ねむり', paralyze: 'マヒ', confuse: '混乱', blind: 'まぼろし', silence: 'ふうじ', poison: '毒', prison: '水のろう', bubble: 'あわ', rift: '動けない', okashi: 'おかし', nobose: 'のぼせ', kinoko: 'きのこ' };
   return (st || []).map((s) => n[s] || s).join(' ');
 }
 

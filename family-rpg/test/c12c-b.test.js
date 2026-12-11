@@ -150,7 +150,7 @@ test('ふつうの 魔物 6しゅ: region 7・Lv131〜133・どれも 仲間に 
 });
 
 // ───────────── バブルボーイ ─────────────
-test('バブルボーイ: 1体・しくみの ある ボス・スピカ・前ぶれ（大きく 息を すいこむ）→ つぎの 番に あわで 1人を つつむ（動けない）', () => {
+test('バブルボーイ: 1体・しくみの ある ボス・スピカ・前ぶれ（大きく 息を すいこむ）→ つぎの 番に あわで 1人を つつむ（動けない）', async () => {
   const b = battle({ id: C12C_BATTLE.bubble });
   const st = b.c12c;
   assert.equal(st.kind, 'bubble');
@@ -181,6 +181,9 @@ test('バブルボーイ: 1体・しくみの ある ボス・スピカ・前ぶ
   const p = ballOf(b);
   assert.ok(who && p?.alive && p.species === C12C_BALL && p.holds === who.id);
   assert.ok(who.status.prison?.bubble && who.status.prison.by === p.id, '動けない（水のろうと 同じ しくみ）');
+  // 味方の まどの しるしは「あわ」（水のろう では ない）
+  const { statusNames } = await import('../public/js/client/ui/info.js');
+  assert.equal(statusNames(Object.keys(who.status)), 'あわ');
   assert.ok(ev3.c12cTrap?.id === who.id && ev3.joined?.length === 1, 'あわが 敵の がわに 出る');
   assert.match(lines(ev3), /すっぽりと包み込んだ/);
   assert.equal(p.inside.name, who.name, 'あわの 中に 見える 人');
@@ -208,7 +211,7 @@ test('バブルボーイ: ほかの 人が あわを こわすと 出られる�
   b.damage(hero, p, p.hp + 10, ev, { element: 'phys' });
   assert.ok(!p.alive);
   c12cAfter(b, hero, ev);
-  assert.ok(!who.status.prison, '出られた');
+  assert.ok(!who.status.prison && !who.status.bubble, '出られた');
   assert.equal(st.pops, 1);
   assert.ok(ev.c12cPop?.byHit);
   assert.match(lines(ev), /パチーンとわれた/);
