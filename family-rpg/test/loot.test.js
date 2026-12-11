@@ -64,7 +64,8 @@ test('お店: 売るのは その章の ランク。★や ボスの 品は 売�
   assert.ok(ranks(SHOPS.weapon.items).every((r) => r <= 2), 'ルミナの 武器屋は はじめ ランク2まで');
   assert.ok(ranks(SHOPS.armor.items).every((r) => r <= 2));
   assert.ok(ranks(all('weapon')).some((r) => r === 3), '森の主の 後で ランク3');
-  assert.ok(ranks(all('port_arms')).every((r) => r === 4), 'カモメ港は ランク4');
+  // 第120回 A班: 第4部が 始まると（c12a_start）カモメ港の 武具屋に 店の ランク 17 の 潮風の 品（c12as_）も ならぶ
+  assert.ok(ranks(all('port_arms').filter((id) => !id.startsWith('c12as_'))).every((r) => r === 4), 'カモメ港は ランク4');
   for (const id of Object.keys(SHOPS)) for (const it of all(id)) assert.ok(!ITEMS[it].star && !ITEMS[it].unique, `${id}: ${it}`);
   for (const t of STAR_TRADES) assert.ok(ITEMS[t.item], t.item);
 });

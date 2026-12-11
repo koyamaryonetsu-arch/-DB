@@ -359,3 +359,20 @@
 2. `data/c12a-stub.js`（かりの 戦い）は 消して よい（`FIXED_C12A` が 入って いる。stub は `||=` なので 今も 本物が 出る）。背景は `ZONE_BG_C12A` で つく
 3. 台本 `['battle', 'c12a_elder']`・`['battle', 'c12a_pocket']`・`['battle', 'c12a_octopus']`。負けた 時の もう一度 いどむ 行き先（retry）は A班が 足す
 4. 店（上の「店に 出すのは A班」）
+
+### 実装メモ（第1幕 まとめた 時・幕を 開けた 時。第120回 A班 2だんめ）
+**取りこんだ じゅん**: Z班（下じき）→ F班（曲）→ B班（戦いと 品）を メインから merge。ぶつかったのは `story-c12.js`（A の つなぎを のこした）・`plan-part4.md`（両方 のこした）・`part4-base.test.js`（B の 行に A の マップ名）だけ
+
+**かりを 外した**
+- A の `data/c12a-stub.js`（かりの 戦い）と B の `data/c12a-names-b.js` を 消した。B の 形の 名前（`C12A_BATTLE_B`・`C12A_TRACKS_B`・`C12A_BG_B`）は `maps/c12a-flags.js` の さいごに 足し、`encounters-c12a.js`・`boss-hints-c12a.js`・`tools/sim-ch12.mjs`・`test/c12a-b.test.js`・`kanji-check.mjs` は import の 行だけ かえた
+- 戦いの id は B の 物に そろえた（`c12a_elder`・`c12a_pocket`・`c12a_octopus`）。魔物の 表も B の 物（森 `t12a_forest`・砂の 船 1・2階 `t12a_ship1`・3階 `t12a_ship2`・島 `t12a_isle`。4階は 出ない）
+
+**つないだ 物**
+- 曲（F班）: `C12A_TRACKS` を F班の id に（上の A班の メモ）。うもれた 船の マップ名を `c12a_ship_b1`〜`b4` に かえて 深さの しくみ（1階 0.4 → 4階 1.0）。カモメ港は 第4部の 間だけ `c12_port`
+- 店の ランク 17（B班の 品）: `story-c12a.js` の `addShops12a` で カモメ港の 武具屋 `port_arms` と くぼ地の 武具屋 `c10d_crater`（今の くぼ地の 店）の `more` に `C12A_KAMOME_ADD`・`C12A_CRATER_ADD`（`show: { all: [C12A_SHOP_OPEN] }` ＝ c12a_start から）
+- 負けた 時の ヒント（B の 文・ノクト）と A の やり直しの 行き先が そろった
+
+**幕を 開けた**（`maps/c12a-flags.js` の `PART4_C12A_OPEN = true`）
+- 第3部を クリアした 人の 前の 文「第3部　クリア！　おめでとう！…」は 表から ぬけた → ログインで「カモメ港へ行こう（流れついた手紙が届いた）」に なおる（テスト）。しおりは c12a_start まで「第3部（クリア！）」・始まると「第4部 第1章 第1幕」
+- 前の テストで なおした 所（ゆるめて いない）: `part4-base`（はじめの 2つを「開いた」形に・3つめの 表の 数・`objectiveChapter` は 5・店は カモメ港と くぼ地だけ）・`ch11-act4`（通しの さいごの 目標は `part3ClearObjective()`）・`ch11-act4-a`（クリアの あとに 丘の 橋を 通ると 第4部の 場面 0 が 始まる ので、目標と しおりを 第4部に）・`loot`（カモメ港の ランク4 の 店に 潮風の 品が 足される）・お仕事いらいの 数（43 → 46。`family-quests`・`work-quests-r68`〜`r94`）・`maps`（3階の 着く 所が 木箱の 上だった のを なおした）
+- 通しの テスト `test/c12a.test.js`（3こ。どれも 本当に 戦う）: 幕が 開いた（古い 目標の セーブ → なおる → 丘 → 港 → 工房。第3部の 途中・第1部の 人は かわらない・カモメ港の 店に 潮風の 品）・家族の 仲間 3人（長老 → ポケット団〈はじめは 完全オート〉→ 帆 → 名前「ひかり丸」→ 大ダコ → c12_act1）・ひとり（3つとも 勝つまで。名前を 入れずに「きずな号」）
