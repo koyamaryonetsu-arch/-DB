@@ -13,14 +13,17 @@
 //   → 前の 文「第3部　クリア！　おめでとう！…」は story-c11.js が 表から ぬく（progress.js の repairObjective が すすみぐあいから なおす）
 //   → 仲間の ひとこと（C12_START_TALK）・行き先（C12_START_TARGETS … 港長ガモン）も 新しい 文の 物に なる
 // story-c11.js から 読まれるので、story.js・story-c9*.js・story-c10*.js・story-c11.js を import しない こと（maps の フラグと story-c11d.js の 文だけ）
-import { PART4_C12A_OPEN, C12A_ACT0, C12A_LINE, C12A_GAMON, PART4_TITLE, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=101ae38dcea4';
-import { C11D_OBJ } from './story-c11d.js?v=101ae38dcea4';
+import { PART4_C12A_OPEN, C12A_ACT0, C12A_LINE, C12A_GAMON, PART4_TITLE, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=8f034712866a';
+import { C11D_OBJ } from './story-c11d.js?v=8f034712866a';
 // 第120回 A班: 第1幕「流れついた手紙」（story-c12a.js）
-import { applyCh12a, CH12A_PROGRESS, CH12A_OBJECTIVE_TARGETS, CH12A_OBJECTIVE_TALK } from './story-c12a.js?v=101ae38dcea4';
+import { applyCh12a, CH12A_PROGRESS, CH12A_OBJECTIVE_TARGETS, CH12A_OBJECTIVE_TALK, C12A_OBJ } from './story-c12a.js?v=8f034712866a';
+// 第121回 A班: 第2幕「大うずの帯」（story-c12b.js。maps/c12b-flags.js の PART4_C12B_OPEN が false の 間は 何も かわらない）
+import { PART4_C12B_OPEN, C12B_LINE } from '../maps/c12b-flags.js?v=8f034712866a';
+import { applyCh12b, c12bTitleSteps, CH12B_PROGRESS, CH12B_OBJECTIVE_TARGETS, CH12B_OBJECTIVE_TALK, C12B_OBJ } from './story-c12b.js?v=8f034712866a';
 
 // ───── 第4部 第1章の 一本の 線（STORY_STEPS の c11_act4 の うしろ）─────
 // 材料 3つ（すきな じゅん）と 中ボスは 線に 入れない。第2幕からは うしろに 足す（CH12_STEPS.push(...)）
-export const CH12_STEPS = [...C12A_LINE];
+export const CH12_STEPS = [...C12A_LINE, ...C12B_LINE];
 
 // ───── 題の 画面（6-1 の 場面 0）─────
 export const C12_TITLE = {
@@ -57,12 +60,17 @@ export const C12_START_TARGETS = [{ npc: C12A_GAMON }];
 // すすみぐあい（progress.js の PROGRESS の さいご）: [フラグ か (c) => 真偽, 目標の 文]。うしろの 方が かつ ので、c11_act4 の 文を 上がき する
 // A班: 第1幕の 文は data/story-c12a.js の CH12A_PROGRESS などに 書いて、下の 3つに まぜる（story-c11.js の 形と おなじ）
 // open を わたすと、開いた 時の 表を ためせる（test/part4-base.test.js）
-export function ch12Tables(open = PART4_C12A_OPEN) {
+// open12b … 第2幕が 開いて いるか（maps/c12b-flags.js の PART4_C12B_OPEN）。開くと 第1幕の さいごの 文
+//   「船で、大うずの帯へ向かおう（続きはアップデートで！）」を 表から ぬき（repairObjective が なおす）、第2幕の 文を 足す
+export const c12aAct1Objective = (open12b = PART4_C12B_OPEN) => (open12b ? C12B_OBJ.go : C12A_OBJ.act1);
+export function ch12Tables(open = PART4_C12A_OPEN, open12b = PART4_C12B_OPEN) {
   if (!open) return { progress: [], targets: {}, talk: {} };
+  const old = open12b ? C12A_OBJ.act1 : null;
+  const drop = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => k !== old));
   return {
-    progress: [[C12A_ACT0, C12_OBJ.start], ...CH12A_PROGRESS],
-    targets: { [C12_OBJ.start]: C12_START_TARGETS, ...CH12A_OBJECTIVE_TARGETS },
-    talk: { [C12_OBJ.start]: C12_START_TALK, ...CH12A_OBJECTIVE_TALK },
+    progress: [[C12A_ACT0, C12_OBJ.start], ...CH12A_PROGRESS.filter((p) => p[1] !== old), ...(open12b ? CH12B_PROGRESS : [])],
+    targets: { [C12_OBJ.start]: C12_START_TARGETS, ...drop(CH12A_OBJECTIVE_TARGETS), ...(open12b ? CH12B_OBJECTIVE_TARGETS : {}) },
+    talk: { [C12_OBJ.start]: C12_START_TALK, ...drop(CH12A_OBJECTIVE_TALK), ...(open12b ? CH12B_OBJECTIVE_TALK : {}) },
   };
 }
 const TABLES = ch12Tables();
@@ -75,5 +83,7 @@ export const CH12_OBJECTIVE_TALK = TABLES.talk;
 //   幕が 開いて いない 間は、星見の丘・星の橋へ 行っても 場面 0 が 始まらない ように する
 export function applyCh12(SCRIPTS, STORY_SCRIPTS) {
   // 第120回 A班: 第1幕（PART4_C12A_OPEN が false の 間は、星見の丘・港へ 行っても 始まらない）
-  applyCh12a(SCRIPTS, STORY_SCRIPTS, { title: c12aTitleSteps, open: PART4_C12A_OPEN });
+  applyCh12a(SCRIPTS, STORY_SCRIPTS, { title: c12aTitleSteps, open: PART4_C12A_OPEN, act1Obj: c12aAct1Objective() });
+  // 第121回 A班: 第2幕（PART4_C12B_OPEN が false の 間は、港の 船に 話しても 今の まま）
+  applyCh12b(SCRIPTS, STORY_SCRIPTS, { title: c12bTitleSteps, open: PART4_C12B_OPEN });
 }

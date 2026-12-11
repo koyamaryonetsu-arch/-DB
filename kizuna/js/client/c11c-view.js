@@ -5,10 +5,10 @@
 // ・かげの 台の 輪（台の 色。アルゴルが 立つ 台は こく・食べて いる うずまき）・アルゴル（台の 上 ／ いっしょに 歩く）・見はりの カード・3人組の 助けの 光
 // ・ミニマップ: アルゴルが 今 いる 台（むらさきの 点）
 // ・曲へ field.pairStage（1 … アルゴルが 台に 立って いる。ほかは 0）
-import { C11C } from '../shared/maps/c11c-flags.js?v=101ae38dcea4';
-import { C11C_RANGE } from '../shared/maps/c11c-rows.js?v=101ae38dcea4';
-import { c11cMapFlag, cardFrozen11c } from '../shared/maps/c11c.js?v=101ae38dcea4';
-import { TS } from './render/tiles.js?v=101ae38dcea4';
+import { C11C } from '../shared/maps/c11c-flags.js?v=8f034712866a';
+import { C11C_RANGE } from '../shared/maps/c11c-rows.js?v=8f034712866a';
+import { c11cMapFlag, cardFrozen11c } from '../shared/maps/c11c.js?v=8f034712866a';
+import { TS } from './render/tiles.js?v=8f034712866a';
 
 const PED_COLOR = { a: [90, 138, 255], b: [90, 216, 112], c: [255, 106, 106], d: [255, 216, 74] };
 const rgba = ([r, g, b], a) => `rgba(${r}, ${g}, ${b}, ${a})`;

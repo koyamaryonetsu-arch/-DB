@@ -13,8 +13,8 @@
 //   修行の とちゅうだった 人（tq・tn）は、すんだ あつかい（すぐ 戦える。repairTrialInfo が tq・tn を けす）
 // ・キャラの jobs[職業] に のこす: tr … クリアした 試練の 数
 //   （家族で 遊んでも 1人ずつ。world/merge.js は 多い ほう、world/save.js が 古い セーブを ととのえる）
-import { JOBS, JOB_MAX_LEVEL, JOB_TOP_LEVEL } from './jobs.js?v=101ae38dcea4';
-import { jobLabel } from '../job-label.js?v=101ae38dcea4';
+import { JOBS, JOB_MAX_LEVEL, JOB_TOP_LEVEL } from './jobs.js?v=8f034712866a';
+import { jobLabel } from '../job-label.js?v=8f034712866a';
 
 export const TRIAL_MIN_TIER = 2;
 // n … 何番目 / name … 名前 / needLv … 受けられる 職業レベル / cap … クリアした あとの 上限 /
@@ -277,7 +277,7 @@ Object.assign(TRIAL_WORDS, {
   ryujin_kenshi: '雷と炎、どちらも大切にする者が竜に選ばれる。',
 });
 // 第98回: きずなの職業（data/jobs-r98-*.js の trial。一覧は kizuna.js。32字 以内）
-import { kizunaMap } from './kizuna.js?v=101ae38dcea4';
+import { kizunaMap } from './kizuna.js?v=8f034712866a';
 Object.assign(TRIAL_WORDS, kizunaMap('trial'));
 export const TRIAL_WORDS_MASC = {
   sailor_moon: '月夜のしんしは、いつでも仲間を守るために現れるのだ。',
