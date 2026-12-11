@@ -5,10 +5,10 @@
 //     ・前の セーブの かまの 中みは、読みこむ 時に できあがった ことに して 袋に 入れる（finishOldPot。repairAlchemy から）
 //     ・前に ふやした 鍛える 回数（c.alchemy.cap）・覚えた レシピ（known）は その まま のこす（セーブの 形は かえない）
 //   repairAlchemy・mergeAlchemy … セーブを ととのえる・データ合わせ
-import { ITEMS } from '../data/items.js?v=4f40758a90d0';
-import { addItem, ownsItem } from '../stats.js?v=4f40758a90d0';
-import { CAP_UP_MAX, RECIPE_BY_ID, MERGE_RECIPE, capUp } from '../data/alchemy.js?v=4f40758a90d0';
-import { bossRareOf } from '../data/rare-loot.js?v=4f40758a90d0';
+import { ITEMS } from '../data/items.js?v=a2b077040956';
+import { addItem, ownsItem } from '../stats.js?v=a2b077040956';
+import { CAP_UP_MAX, RECIPE_BY_ID, MERGE_RECIPE, capUp } from '../data/alchemy.js?v=a2b077040956';
+import { bossRareOf } from '../data/rare-loot.js?v=a2b077040956';
 
 // 本だなの きろくの 数（前の セーブの 形を たもつ ため）
 const SHELF_MAX = 400;

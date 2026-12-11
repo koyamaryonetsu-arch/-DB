@@ -5,12 +5,12 @@
 //   守り星の石の 南の 下り 階段（c9_stairs から）・村の 井戸（c9_rope から 地下4階への 近道）
 // ・星見の丘: 星の花 3本（1年前と 同じ 場所）
 // ・ささやきの森の 入口: 光る 道しるべ（c9_starfall から。話すと 星ふるえの森へ）
-import { T } from '../tiles.js?v=4f40758a90d0';
-import { npc } from './npc.js?v=4f40758a90d0';
-import { PLACES } from './overworld.js?v=4f40758a90d0';
-import { C9A, C9A_MAP, C9A_PREP, C9A_LAMPS, C9A_FLOWERS, C9A_KIDS, C9A_ROPE, C9A_TRACKS } from './c9a-flags.js?v=4f40758a90d0';
-import { STAIRS9A, WELL9A, caveEntry } from './c9a-cave.js?v=4f40758a90d0';
-import { SIGNPOST9A, FOREST_POS9A } from './c9a-forest.js?v=4f40758a90d0';
+import { T } from '../tiles.js?v=a2b077040956';
+import { npc } from './npc.js?v=a2b077040956';
+import { PLACES } from './overworld.js?v=a2b077040956';
+import { C9A, C9A_MAP, C9A_PREP, C9A_LAMPS, C9A_FLOWERS, C9A_KIDS, C9A_ROPE, C9A_TRACKS } from './c9a-flags.js?v=a2b077040956';
+import { STAIRS9A, WELL9A, caveEntry } from './c9a-cave.js?v=a2b077040956';
+import { SIGNPOST9A, FOREST_POS9A } from './c9a-forest.js?v=a2b077040956';
 
 // 祭りの ちょうちん（村を ひと回り）
 export const LAMPS9A = [{ x: 15, y: 97 }, { x: 40, y: 97 }, { x: 40, y: 111 }, { x: 15, y: 111 }];
