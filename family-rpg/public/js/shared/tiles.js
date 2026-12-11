@@ -159,6 +159,10 @@ export const T = {
   // 第4部 第1章 第2幕「大うずの帯」（第121回 A班。781〜800。maps/c12b*.js・render/tiles-c12b.js）
   C12B_SHELL_FLOOR: 781, C12B_SHELL_WALL: 782, C12B_BUBBLE: 783, C12B_VENT: 784, C12B_CORAL: 785, C12B_SEABED: 786, C12B_KELP: 787,
   C12B_BUBBLE_UP: 788, C12B_DRY_RIVER: 789, C12B_THRONE: 790, C12B_SHELL_CORAL: 791,
+  // 第4部 第1章 第3幕「水をためる国」（第122回 A班。801〜830。maps/c12c*.js・render/tiles-c12c.js）
+  C12C_DAM_FLOOR: 801, C12C_DAM_WALL: 802, C12C_SHUTTER: 803, C12C_PIPE: 804, C12C_PUMP: 805, C12C_PANEL: 806, C12C_FLOODGATE: 807,
+  C12C_DAM_FACE: 808, C12C_DAM_DOOR: 809, C12C_DAM_DOOR_OPEN: 810, C12C_SPILLWAY: 811, C12C_WELL_DRY: 812, C12C_WELL_FULL: 813,
+  C12C_THRONE: 814, C12C_LEVER: 815, C12C_LEVER_ON: 816,
 };
 
 export const TILE_INFO = {};
@@ -922,6 +926,23 @@ def(T.C12B_BUBBLE_UP, 'c12b_bubble_up', { anim: true, light: true, mapColor: '#a
 def(T.C12B_DRY_RIVER, 'c12b_dry_river', { mapColor: '#a89070' }); // かれた 川の そこ（ひびわれた 土。歩ける）
 def(T.C12B_THRONE, 'c12b_throne', { solid: true, talkThrough: true, mapColor: '#6a3a7a' }); // 魔女の 大きな 貝の いす
 def(T.C12B_SHELL_CORAL, 'c12b_shell_coral', { solid: true, mapColor: '#e8806a' }); // 館の ゆかの サンゴ・海草（かざり）
+// 第4部 第1章 第3幕（第122回 A班）: 大ダムの 中・ダムの そと・かれ川の 村の 井戸・水の 都の 城
+def(T.C12C_DAM_FLOOR, 'c12c_dam_floor', { mapColor: '#8a929a' }); // ダムの 通路の ゆか（鉄の あみ）
+def(T.C12C_DAM_WALL, 'c12c_dam_wall', { solid: true, mapColor: '#5a626a' }); // ダムの かべ（コンクリートと ボルト）
+def(T.C12C_SHUTTER, 'c12c_shutter', { solid: true, mapColor: '#c8a040' }); // しまった シャッター（レバーで 開く）
+def(T.C12C_PIPE, 'c12c_pipe', { solid: true, mapColor: '#4a8aa8' }); // 太い 水道管（かざり）
+def(T.C12C_PUMP, 'c12c_pump', { solid: true, talkThrough: true, anim: true, mapColor: '#3a7a9a' }); // ポンプ（しらべられる）
+def(T.C12C_PANEL, 'c12c_panel', { solid: true, talkThrough: true, anim: true, light: true, mapColor: '#3ac8a8' }); // 制御盤（ランプが 光る）
+def(T.C12C_FLOODGATE, 'c12c_floodgate', { solid: true, mapColor: '#6a7a8a' }); // 大きな 水門の とびら（制御室の 北の かべ）
+def(T.C12C_DAM_FACE, 'c12c_dam_face', { solid: true, mapColor: '#9aa0a8' }); // 大ダムの そとの かべ（フィールド）
+def(T.C12C_DAM_DOOR, 'c12c_dam_door', { solid: true, mapColor: '#4a5a6a' }); // ダムの 点検の 戸（しまって いる）
+def(T.C12C_DAM_DOOR_OPEN, 'c12c_dam_door_open', { mapColor: '#2a323a' }); // 開いた 点検の 戸（中へ 入れる）
+def(T.C12C_SPILLWAY, 'c12c_spillway', { solid: true, anim: true, mapColor: '#a8d8f0' }); // ダムから 流れ落ちる 水（水門を 開けた あと）
+def(T.C12C_WELL_DRY, 'c12c_well_dry', { solid: true, talkThrough: true, mapColor: '#8a7a6a' }); // からっぽの 井戸
+def(T.C12C_WELL_FULL, 'c12c_well_full', { solid: true, talkThrough: true, anim: true, mapColor: '#6ac0e8' }); // 水が あふれる 井戸
+def(T.C12C_THRONE, 'c12c_throne', { solid: true, talkThrough: true, mapColor: '#3a8ac8' }); // 水の 国の 玉座（青い 貝と 水の かざり）
+def(T.C12C_LEVER, 'c12c_lever', { solid: true, talkThrough: true, mapColor: '#c84a3a' }); // シャッターの レバー（上がって いる）
+def(T.C12C_LEVER_ON, 'c12c_lever_on', { solid: true, talkThrough: true, light: true, mapColor: '#4ac84a' }); // 引いた レバー（ランプが みどり）
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;

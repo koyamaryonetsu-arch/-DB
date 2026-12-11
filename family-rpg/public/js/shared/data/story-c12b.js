@@ -398,7 +398,8 @@ function voiceScene() {
 }
 
 // ───── 7 大陸へ（しおさいの 港）─────
-function townScene() {
+//   act2Obj … さいごの 目標（第3幕が 開くと「続きは…」の ない 文。data/story-c12.js）
+function townScene(act2Obj = C12B_OBJ.act2) {
   const R = { x: 15, y: 9 };
   return [
     ['bgm', null],
@@ -424,7 +425,7 @@ function townScene() {
     ['remove', 'tw_1'], ['remove', 'tw_2'], ['remove', 'ha_1'],
     ['flag', C12B.act2], ['sync'],
     ['look'],
-    ['objective', C12B_OBJ.act2],
+    ['objective', act2Obj],
     ['bgm', 'resume'],
   ];
 }
@@ -450,7 +451,8 @@ function gamonTalk(open, old) {
 
 // ───── だいほん ─────
 //   open … 幕が 開いて いるか（maps/c12b-flags.js の PART4_C12B_OPEN）。false の 間は 港の 船も 今の まま
-export function c12bScripts(title, open, SCRIPTS0 = {}) {
+//   act2Obj … 第2幕の さいごの 目標の 文（第3幕が 開くと かわる。data/story-c12.js）
+export function c12bScripts(title, open, SCRIPTS0 = {}, act2Obj = C12B_OBJ.act2) {
   const old = (id) => SCRIPTS0[id];
   const going = (x) => open && x.flag(C12B_ACT0);
   const out = {
@@ -474,7 +476,7 @@ export function c12bScripts(title, open, SCRIPTS0 = {}) {
     c12b_eels_event: (x) => (x.flag(C12B.necklace) && !x.flag(C12B.eels) ? eelsScene(!seenTalk(x, 'eels')) : []),
     c12b_uzura_event: (x) => (x.flag(C12B.necklace) && !x.flag(C12B.uzura) ? uzuraScene(!seenTalk(x, 'uzura')) : []),
     c12b_voice_event: (x) => (open && x.flag(C12B.uzura) && !x.flag(C12B.voice) ? voiceScene() : []),
-    c12b_town_event: (x) => (open && x.flag(C12B.voice) && !x.flag(C12B.act2) ? townScene() : []),
+    c12b_town_event: (x) => (open && x.flag(C12B.voice) && !x.flag(C12B.act2) ? townScene(act2Obj) : []),
     c12b_ship_town: () => townShip(),
     c12b_inn: (x) => innSteps('宿屋のおばさん', 600, x),
     c12b_arms: () => [['shop', C12B_SHOP.arms]],
@@ -547,10 +549,11 @@ export const CH12B_PROGRESS = [
 //   title … 題の 画面の だいほん / open … 幕が 開いて いるか（PART4_C12B_OPEN）
 const WRAPPED = ['harbor_master', 'c12a_ship_look'];
 const OLD = new WeakMap();
-export function applyCh12b(SCRIPTS, STORY_SCRIPTS, { title = c12bTitleSteps, open = false } = {}) {
+//   act2Obj … 第2幕の さいごの 目標の 文（第3幕が 開くと かわる。data/story-c12.js）
+export function applyCh12b(SCRIPTS, STORY_SCRIPTS, { title = c12bTitleSteps, open = false, act2Obj = C12B_OBJ.act2 } = {}) {
   // 前の 台本を つつむ（2回 まぜても、もとの 台本を 1回だけ つつむ）
   if (!OLD.has(SCRIPTS)) OLD.set(SCRIPTS, Object.fromEntries(WRAPPED.map((k) => [k, SCRIPTS[k]])));
-  Object.assign(SCRIPTS, c12bScripts(title, open, OLD.get(SCRIPTS)));
+  Object.assign(SCRIPTS, c12bScripts(title, open, OLD.get(SCRIPTS), act2Obj));
   for (const id of CH12B_STORY_SCRIPTS) STORY_SCRIPTS.add(id);
 }
 

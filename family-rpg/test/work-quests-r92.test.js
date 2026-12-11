@@ -71,7 +71,7 @@ async function rewarded(c, qd, talk, again) {
 // ───── しくみ ─────
 test('しくみ: 3つの 新しい たのまれごと（まだ いらいの ない 新しい 流れ）・大地の下だけ（船着き場の 周りには 置かない）・c9_act2 の あとだけ・フラグは 1つに 2こ', () => {
   assert.equal(WORK9_QUESTS.length, 3);
-  assert.equal(FAMILY_QUESTS.length, 49); // 第94回: 42・43・第120回: 44〜46・第121回: 47〜49 が うしろに ふえた
+  assert.equal(FAMILY_QUESTS.length, 52); // 第94回: 42・43・第120回: 44〜46・第121回: 47〜49・第122回: 50〜52 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(38, 41), WORK9_QUESTS);
   assert.deepEqual(FAMILY_QUESTS.slice(35, 38), WORK8_QUESTS);
   assert.deepEqual(WORK9_QUESTS.map((x) => x.roots), [['hanyo_boy'], ['tabi_madoshi'], ['furyo']]);
@@ -278,7 +278,7 @@ test('お仕事いらい板: c9_act2 の 前は 38まい（7ページ）・あ�
   assert.equal(boardPages(before), 7);
   assert.equal(boardList(after).length, 41);
   assert.equal(boardPages(after), 7);
-  assert.equal(boardPages(), 9); // 第94回: 43まいで 8ページ（42 は c9_act3・43 は c9_act4 から）・第121回: 49まいで 9ページ
+  assert.equal(boardPages(), 9); // 第94回: 43まいで 8ページ（42 は c9_act3・43 は c9_act4 から）・第121回: 49まいで 9ページ・第122回: 52まいでも 9ページ
   const { bot, c } = await setup(925, { flags: OPEN });
   const qd = W.ghost;
   const marked = () => questMarks(c, 'c9b_under', '').some((m) => m.label === qd.name);

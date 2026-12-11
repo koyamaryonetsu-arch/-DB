@@ -797,6 +797,10 @@ export function gameFiles() {
     'public/js/shared/maps/c12b-flags.js', 'public/js/shared/maps/c12b-names.js', 'public/js/shared/data/story-c12b.js', 'public/js/shared/maps/c12b.js',
     'public/js/shared/maps/c12b-rows.js', 'public/js/client/render/c12b-npc-art.js', 'public/js/client/render/tiles-c12b.js', 'public/js/shared/data/items-c12b-key.js',
     'public/js/shared/data/sidequests-work12.js', 'public/js/shared/maps/work-quests12.js',
+    // 第122回 A班: 第4部 第1章 第3幕「水をためる国」（世界と 物語）・お仕事いらい 50〜52（かりの 戦い c12c-stub.js は テストと 道具だけ）
+    'public/js/shared/maps/c12c-flags.js', 'public/js/shared/maps/c12c-names.js', 'public/js/shared/data/story-c12c.js', 'public/js/shared/maps/c12c.js',
+    'public/js/shared/maps/c12c-rows.js', 'public/js/client/render/c12c-npc-art.js', 'public/js/client/render/tiles-c12c.js',
+    'public/js/shared/data/c12c-stub.js', 'public/js/shared/data/sidequests-work13.js', 'public/js/shared/maps/work-quests13.js',
     // 第101回 F班: 第3部 第3章 第1幕の 曲
     'public/js/client/audio-c11a.js',
     // 第102回 F班: 第3部 第3章 第2幕の 曲
@@ -809,6 +813,8 @@ export function gameFiles() {
     'public/js/client/audio-c12a.js',
     // 第4部 F班: 第4部 第1章 第2幕の 曲
     'public/js/client/audio-c12b.js',
+    // 第4部 F班: 第4部 第1章 第3幕の 曲
+    'public/js/client/audio-c12c.js',
     // 第101回 B班: 第3部 第3章 第1幕（魔物・星座のけもの・いかり船長・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c11a-names-b.js は A班が 消した）
     'public/js/shared/data/monsters-c11a.js', 'public/js/shared/data/abilities-c11a.js',
     'public/js/shared/data/encounters-c11a.js', 'public/js/shared/data/companions-c11a.js', 'public/js/shared/data/items-c11a.js', 'public/js/shared/data/boss-hints-c11a.js',
