@@ -6,8 +6,8 @@
 //   ・battle.js の applyAbility の はじめで kiAbility を よぶ。multi の 技は 部分ごとに よばれる ので、さいしょの 物理の 部分で 気を 使い切る
 //   ・クライアントに 見せる（kiPub）: ki … ためた 数（気を ためる 技を 覚えて いる 人は 0 でも のせる）・chargeX … 力を ためた 倍（気を高める など）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { ABILITIES } from './data/abilities.js?v=8f5a51317fe5';
-import { KI_MAX, KI_RATE, kiBoosted, kiMult } from './data/ki-r119.js?v=8f5a51317fe5';
+import { ABILITIES } from './data/abilities.js?v=9882236ef485';
+import { KI_MAX, KI_RATE, kiBoosted, kiMult } from './data/ki-r119.js?v=9882236ef485';
 
 const partsOf = (e) => (e?.type === 'multi' ? e.parts || [] : [e || {}]);
 let chargeIds = null;

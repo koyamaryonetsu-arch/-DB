@@ -18,11 +18,11 @@
 //     同じ 種類の 中は 消費MP（もとの MP）の 少ない じゅん → 今の 一覧の じゅん（弱い じゅん。skill-sort.js）
 //   ・新しく 入れた 技は おまかせの きまりで いちばん 近い 位置（favInsertAt。おまかせの ままなら その 位置・ならびかえた 後も さいごに つけない）
 //   ・前の セーブ: 入って いた 技は 減らさない（呪文・技 それぞれ 16こ まで。ならびも そのまま）
-import { ABILITIES, abilityRole, ELEMENT_ORDER } from './data/abilities.js?v=8f5a51317fe5';
-import { JOBS } from './data/jobs.js?v=8f5a51317fe5';
-import { skillStdPower, skillStdMp, favSection } from './skill-sort.js?v=8f5a51317fe5';
-import { effectTab } from './skill-tabs.js?v=8f5a51317fe5';
-import { skillSupersedes, lineTops } from './skill-line.js?v=8f5a51317fe5';
+import { ABILITIES, abilityRole, ELEMENT_ORDER } from './data/abilities.js?v=9882236ef485';
+import { JOBS } from './data/jobs.js?v=9882236ef485';
+import { skillStdPower, skillStdMp, favSection } from './skill-sort.js?v=9882236ef485';
+import { effectTab } from './skill-tabs.js?v=9882236ef485';
+import { skillSupersedes, lineTops } from './skill-line.js?v=9882236ef485';
 
 // 呪文・技 それぞれの 数（第120回 R10。前は 合わせて 16こ）
 export const FAV_MAX = 16;

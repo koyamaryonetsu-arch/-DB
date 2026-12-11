@@ -28,15 +28,15 @@
 //   r86aStore（damage の さいご）・r86aResolve（行動の おわり）・r86aPub（pub）
 // ai.js から よぶ: r86aPlan（オート。この 2つの 職業の 技だけを 見る）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=8f5a51317fe5';
-import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=8f5a51317fe5';
-import { TAMA_BY_JOB, tamaOf, tamaScore } from './battle-r82b.js?v=8f5a51317fe5';
-import { oniPct, protectRate, SELF_SAFE, WEAK_AT } from './battle-r83b.js?v=8f5a51317fe5';
-import { CUT_FLOOR } from './battle-r83a.js?v=8f5a51317fe5';
-import { weatherMult } from './battle-weather.js?v=8f5a51317fe5';
-import { BUFF_ACTS } from './buff-acts.js?v=8f5a51317fe5';
-import { mpCost } from './stats.js?v=8f5a51317fe5';
-import { ryuSetOf, ryuMp } from './battle-r85b.js?v=8f5a51317fe5';
+import { JOBS } from './data/jobs.js?v=9882236ef485';
+import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=9882236ef485';
+import { TAMA_BY_JOB, tamaOf, tamaScore } from './battle-r82b.js?v=9882236ef485';
+import { oniPct, protectRate, SELF_SAFE, WEAK_AT } from './battle-r83b.js?v=9882236ef485';
+import { CUT_FLOOR } from './battle-r83a.js?v=9882236ef485';
+import { weatherMult } from './battle-weather.js?v=9882236ef485';
+import { BUFF_ACTS } from './buff-acts.js?v=9882236ef485';
+import { mpCost } from './stats.js?v=9882236ef485';
+import { ryuSetOf, ryuMp } from './battle-r85b.js?v=9882236ef485';
 
 export const R86A_JOBS = ['yokai_bridge', 'ryujin_kenshi'];
 // かばって 受けた ダメージの うち ためる わりあい・ためられる 上限（最大HPの 何倍）・1体に のせられる 上限（自分の 物理の 何倍）

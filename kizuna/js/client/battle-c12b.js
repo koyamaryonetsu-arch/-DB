@@ -3,8 +3,8 @@
 //   しぼんだ え（コマ 4・5）
 // ・しるし（え の 下）: うつぼ「おこった！攻撃↑」「おこりそう！」／ 首かざり「○○の声」「今だ、こわせ！」／ ウズーラ「声をうばう！」
 // ・大きな 知らせ: 声を うばう 前ぶれ・うばった・首かざりを こわした・また つけた・大きく なった・うつぼが おこりそう・おこった・勝った
-import { C12B_NURURI, C12B_NYURURI, C12B_UZURA, C12B_NECK, UZURA_NAME, EELS_NAME } from '../shared/data/monsters-c12b.js?v=8f5a51317fe5';
-import { monsterCanvas } from './render/monsters.js?v=8f5a51317fe5';
+import { C12B_NURURI, C12B_NYURURI, C12B_UZURA, C12B_NECK, UZURA_NAME, EELS_NAME } from '../shared/data/monsters-c12b.js?v=9882236ef485';
+import { monsterCanvas } from './render/monsters.js?v=9882236ef485';
 
 // 大きく なった ウズーラの え（render/c12b-art.js。2倍の こまかさ で かいて ある）
 export const UZURA_BIG_ART = 'c12b_uzura_big';
