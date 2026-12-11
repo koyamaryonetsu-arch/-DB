@@ -9,23 +9,23 @@
 //   c.medalsGiven  … メダル王に わたした 数
 //   c.medalRewards … もらった ごほうび { 5: true, 10: true, … }
 //   c.prizeSeen    … 第50回 D3: 景品の NEW の しるしの ため 見た 品（world/prizes-r50.js）
-import { ITEMS } from '../data/items.js?v=bd2ce6914a77';
-import { addItem } from '../stats.js?v=bd2ce6914a77';
+import { ITEMS } from '../data/items.js?v=8ca426d403f1';
+import { addItem } from '../stats.js?v=8ca426d403f1';
 import {
   COIN_PRICE, COIN_MAX, COIN_BUY_MAX, COIN_PACKS, coinsOf, SLOT_BETS, REELS, slotLine, slotPay,
   POKER_BETS, JOKER, DOUBLE_MAX, evalPoker, doubleOutcome, PRIZES, prizesFor, MEDAL_REWARDS,
   medalsFound, medalsGiven, medalsHeld, medalRewardOpen,
-} from '../data/casino.js?v=bd2ce6914a77';
+} from '../data/casino.js?v=8ca426d403f1';
 // 第50回 D3: 景品の NEW の しるし・なかま・乗り物券の かさなり・メダル王の お話で ふえる ごほうび
-import { casinoPrizeShelf, prizeBlock, prizeHave, medalRewardRows, medalFresh } from './prizes-r50.js?v=bd2ce6914a77';
-import { MEDAL_SPOTS, MEDAL_SPOT_BY_ID, medalSparkleId } from '../maps/casino.js?v=bd2ce6914a77';
-import { MAPS, tileAt, condOk } from '../maps/index.js?v=bd2ce6914a77';
-import { T } from '../tiles.js?v=bd2ce6914a77';
+import { casinoPrizeShelf, prizeBlock, prizeHave, medalRewardRows, medalFresh } from './prizes-r50.js?v=8ca426d403f1';
+import { MEDAL_SPOTS, MEDAL_SPOT_BY_ID, medalSparkleId } from '../maps/casino.js?v=8ca426d403f1';
+import { MAPS, tileAt, condOk } from '../maps/index.js?v=8ca426d403f1';
+import { T } from '../tiles.js?v=8ca426d403f1';
 // 第37回 B: ルーレット・すごろく場・宝の地図の 段で ふえる 景品
-import { ROULETTE_CHIPS, ROULETTE_MAX_TOTAL, normBets, roulettePayout } from '../data/roulette.js?v=bd2ce6914a77';
-import { tierInfo } from '../data/casino-tier.js?v=bd2ce6914a77';
-import { sugorokuInfo, sugorokuAction } from './sugoroku.js?v=bd2ce6914a77';
-import { SUGOROKU_MAP } from '../data/sugoroku.js?v=bd2ce6914a77';
+import { ROULETTE_CHIPS, ROULETTE_MAX_TOTAL, normBets, roulettePayout } from '../data/roulette.js?v=8ca426d403f1';
+import { tierInfo } from '../data/casino-tier.js?v=8ca426d403f1';
+import { sugorokuInfo, sugorokuAction } from './sugoroku.js?v=8ca426d403f1';
+import { SUGOROKU_MAP } from '../data/sugoroku.js?v=8ca426d403f1';
 
 // 見つけた 光る 場所は もう 光らない（sparkles の 時こくを ずっと 先に）
 export const MEDAL_TAKEN_AT = 9e15;

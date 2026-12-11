@@ -7,9 +7,9 @@
 //   55. かれ川の村の、重たい水がめ（戦士の 流れ。酒場の 仲間〈戦士〉でも できる）… 場面 0 の あと から
 //
 // フラグは いらい 1つに 2こだけ（受けた・すんだ。引っこしコードを のばさない）
-import { npc } from './npc.js?v=bd2ce6914a77';
-import { C12D } from './c12d-flags.js?v=bd2ce6914a77';
-import { C12D_CAPITAL, C12D_VILLAGE } from './c12d-names.js?v=bd2ce6914a77';
+import { npc } from './npc.js?v=8ca426d403f1';
+import { C12D } from './c12d-flags.js?v=8ca426d403f1';
+import { C12D_CAPITAL, C12D_VILLAGE } from './c12d-names.js?v=8ca426d403f1';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const WQ14_OPEN = { cycle: C12D.start, kfield: C12D.start, jar: C12D.start };

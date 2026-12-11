@@ -1,7 +1,7 @@
 // お店の かんばん（たてものに かける）と、地図の しるし
-import { Painter, makeCanvas, ctxOf } from './pixel.js?v=bd2ce6914a77';
+import { Painter, makeCanvas, ctxOf } from './pixel.js?v=8ca426d403f1';
 // 第88回 G3班: まぼろしの回廊の 作品の しるし（boards-r88.js）
-import { R88_BOARD_ICONS, R88_BOARD_COLORS } from './boards-r88.js?v=bd2ce6914a77';
+import { R88_BOARD_ICONS, R88_BOARD_COLORS } from './boards-r88.js?v=8ca426d403f1';
 
 // しるしの え（9×9。'.' は とうめい）
 const ICONS = {

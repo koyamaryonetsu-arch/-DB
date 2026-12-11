@@ -9,7 +9,7 @@
 //   false … 今の まま（第3幕 クリアの 目標は「水の国の王に会いに行こう（続きはアップデートで！）」。都の 王も 今の まま）
 //   true  … 第3幕 クリア（c12_act3）の 目標が「水の国の王に会いに行こう」に かわる（data/story-c12.js）。
 //           前の 文は 表から ぬく ので、ログインの 時に progress.js の repairObjective が なおす
-export const PART4_C12D_OPEN = false;
+export const PART4_C12D_OPEN = true;
 
 // ───── 始まる 条件（9-0）: 第3幕 クリア だけ ─────
 export const C12D_ACT0 = 'c12_act3';
@@ -55,5 +55,15 @@ export const C12D_TRACKS = {
 };
 export const C12D_TRACK_IDS = [...new Set(Object.values(C12D_TRACKS))];
 
+// ───── B班の かりの 置き場（data/c12d-names-b.js。第123回 A班が まとめた 時に 消した）に あった 名前（同じ 物。B の ファイルが as で 読む）─────
+export const C12D_BATTLE_B = { pocket: C12D_BATTLE.pocket, gabryu: C12D_BATTLE.gabryu };
+export const C12D_TABLE_B = { mt: C12D_TABLE.mt, lake: C12D_TABLE.lake };
+// 戦いの 曲（c12_gabryu は 竜が 水を 飲んだ 回数〈drinkStage 0・1・2〉で だんが 上がる）
+export const C12D_TRACKS_B = { pocket: C12D_TRACKS.pocket, gabryu: C12D_TRACKS.gabryu };
+// 戦いの 背景（client/render/c12d-bg.js）… みなもとの 山の 洞窟（滝の うら）・みなもと湖
+export const C12D_BG_B = { mt: 'c12d_cave', lake: 'c12d_lake' };
+
 // ───── すすめ Lv（9-0）─────
 export const C12D_LV = { mt: 133, pocket: 134, gabryu: 135 };
+export const C12D_LV_B = { ...C12D_LV };
+export const C12D_NECKLACE_B = C12D_NECKLACE;

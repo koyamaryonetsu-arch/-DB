@@ -4,10 +4,10 @@
 //   しるしは なくならない（引きかえ では ない）。1人 1回（もらった 記録は キャラの flags の FIFTH_FLAG。売っても もう もらえない）
 //   「持って いる」は そろいの 数え方と 同じ（ふくろ・預かり所・装備。shared/gear-r88.js の ownedIds）
 //   聖はいの 水しょうの台（world/grail-r88.js）と 同じ 形
-import { ITEMS } from '../data/items.js?v=bd2ce6914a77';
-import { addItem } from '../stats.js?v=bd2ce6914a77';
-import { ownedIds } from '../gear-r88.js?v=bd2ce6914a77';
-import { SPIRIT_MARKS, FIFTH_DRESS, FIFTH_FLAG } from '../data/items-r88-frozen.js?v=bd2ce6914a77';
+import { ITEMS } from '../data/items.js?v=8ca426d403f1';
+import { addItem } from '../stats.js?v=8ca426d403f1';
+import { ownedIds } from '../gear-r88.js?v=8ca426d403f1';
+import { SPIRIT_MARKS, FIFTH_DRESS, FIFTH_FLAG } from '../data/items-r88-frozen.js?v=8ca426d403f1';
 
 export const marksOf = (c) => {
   const own = ownedIds(c);

@@ -1,20 +1,20 @@
 // ストーリーの すすみぐあい（フラグ）から「今の目標」を きめる
 // 古い 版の セーブで 目標の 文が 今と ちがう ときに、正しい 文に なおす ため（world.js の normalizeChar）
-import { CH1_CLEAR_OBJECTIVE } from './story.js?v=bd2ce6914a77';
-import { SKY_FLAG, SKY_HINT_OBJECTIVE, SKY_OBJECTIVE } from './sky.js?v=bd2ce6914a77';
-import { OBJECTIVE_TARGETS } from './quest-targets.js?v=bd2ce6914a77';
-import { OBJECTIVE_TALK } from './party-talk.js?v=bd2ce6914a77';
-import { C3_LEAD_OBJECTIVE } from './sky.js?v=bd2ce6914a77';
-import { CH3_PROGRESS } from './story-ch3.js?v=bd2ce6914a77';
-import { CH4_PROGRESS } from './story-ch4.js?v=bd2ce6914a77';
-import { CH5_PROGRESS } from './story-ch5.js?v=bd2ce6914a77';
-import { CH6_PROGRESS, ch6StaleObjective } from './story-ch6.js?v=bd2ce6914a77';
-import { CH7_PROGRESS } from './story-c7.js?v=bd2ce6914a77';
-import { CH8_PROGRESS } from './story-c8.js?v=bd2ce6914a77';
-import { CH9_PROGRESS } from './story-c9.js?v=bd2ce6914a77';
-import { CH10_PROGRESS } from './story-c10.js?v=bd2ce6914a77';
-import { CH11_PROGRESS } from './story-c11.js?v=bd2ce6914a77';
-import { CH12_PROGRESS } from './story-c12.js?v=bd2ce6914a77';
+import { CH1_CLEAR_OBJECTIVE } from './story.js?v=8ca426d403f1';
+import { SKY_FLAG, SKY_HINT_OBJECTIVE, SKY_OBJECTIVE } from './sky.js?v=8ca426d403f1';
+import { OBJECTIVE_TARGETS } from './quest-targets.js?v=8ca426d403f1';
+import { OBJECTIVE_TALK } from './party-talk.js?v=8ca426d403f1';
+import { C3_LEAD_OBJECTIVE } from './sky.js?v=8ca426d403f1';
+import { CH3_PROGRESS } from './story-ch3.js?v=8ca426d403f1';
+import { CH4_PROGRESS } from './story-ch4.js?v=8ca426d403f1';
+import { CH5_PROGRESS } from './story-ch5.js?v=8ca426d403f1';
+import { CH6_PROGRESS, ch6StaleObjective } from './story-ch6.js?v=8ca426d403f1';
+import { CH7_PROGRESS } from './story-c7.js?v=8ca426d403f1';
+import { CH8_PROGRESS } from './story-c8.js?v=8ca426d403f1';
+import { CH9_PROGRESS } from './story-c9.js?v=8ca426d403f1';
+import { CH10_PROGRESS } from './story-c10.js?v=8ca426d403f1';
+import { CH11_PROGRESS } from './story-c11.js?v=8ca426d403f1';
+import { CH12_PROGRESS } from './story-c12.js?v=8ca426d403f1';
 
 // ストーリーの じゅんばん。うしろから 見て、さいしょに 当てはまった ものが 今の 目標
 const PROGRESS = [

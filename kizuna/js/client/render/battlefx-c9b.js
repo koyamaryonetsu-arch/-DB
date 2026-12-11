@@ -3,33 +3,33 @@
 // 色: すいしょう＝水色と 白、こけ＝みどりの 光、くらやみ＝むらさき、もぐら＝茶色と 鉄、大王＝赤い マントと 木の 茶色・金、ごちそう＝だいだい
 // じっと 見る・食べる・明かりを 食べる・大ジャンプ・からからほのお・てらすは がめんの まん中に 大きく（client/battle-c9b.js の C9B_SCREEN_ANIMS）
 // 第3部 第1章 第3幕（battlefx-c9c.js）
-import { playC9cFx } from './battlefx-c9c.js?v=bd2ce6914a77';
+import { playC9cFx } from './battlefx-c9c.js?v=8ca426d403f1';
 // 第3部 第1章 第4幕（battlefx-c9d.js）
-import { playC9dFx } from './battlefx-c9d.js?v=bd2ce6914a77';
+import { playC9dFx } from './battlefx-c9d.js?v=8ca426d403f1';
 // 第3部 第2章 第1幕（battlefx-c10a.js）
-import { playC10aFx } from './battlefx-c10a.js?v=bd2ce6914a77';
+import { playC10aFx } from './battlefx-c10a.js?v=8ca426d403f1';
 // 第3部 第2章 第2幕（battlefx-c10b.js）
-import { playC10bFx } from './battlefx-c10b.js?v=bd2ce6914a77';
+import { playC10bFx } from './battlefx-c10b.js?v=8ca426d403f1';
 // 第3部 第2章 第3幕（battlefx-c10c.js）
-import { playC10cFx } from './battlefx-c10c.js?v=bd2ce6914a77';
+import { playC10cFx } from './battlefx-c10c.js?v=8ca426d403f1';
 // 第3部 第2章 第4幕（battlefx-c10d.js）
-import { playC10dFx } from './battlefx-c10d.js?v=bd2ce6914a77';
+import { playC10dFx } from './battlefx-c10d.js?v=8ca426d403f1';
 // 第3部 第3章 第1幕（battlefx-c11a.js）
-import { playC11aFx } from './battlefx-c11a.js?v=bd2ce6914a77';
+import { playC11aFx } from './battlefx-c11a.js?v=8ca426d403f1';
 // 第3部 第3章 第2幕（battlefx-c11b.js）
-import { playC11bFx } from './battlefx-c11b.js?v=bd2ce6914a77';
+import { playC11bFx } from './battlefx-c11b.js?v=8ca426d403f1';
 // 第3部 第3章 第3幕（battlefx-c11c.js）
-import { playC11cFx } from './battlefx-c11c.js?v=bd2ce6914a77';
+import { playC11cFx } from './battlefx-c11c.js?v=8ca426d403f1';
 // 第3部 第3章 第4幕（battlefx-c11d.js）
-import { playC11dFx } from './battlefx-c11d.js?v=bd2ce6914a77';
+import { playC11dFx } from './battlefx-c11d.js?v=8ca426d403f1';
 // 第4部 第1章 第1幕（battlefx-c12a.js）
-import { playC12aFx } from './battlefx-c12a.js?v=bd2ce6914a77';
+import { playC12aFx } from './battlefx-c12a.js?v=8ca426d403f1';
 // 第4部 第1章 第2幕（battlefx-c12b.js）
-import { playC12bFx } from './battlefx-c12b.js?v=bd2ce6914a77';
+import { playC12bFx } from './battlefx-c12b.js?v=8ca426d403f1';
 // 第4部 第1章 第3幕（battlefx-c12c.js）
-import { playC12cFx } from './battlefx-c12c.js?v=bd2ce6914a77';
+import { playC12cFx } from './battlefx-c12c.js?v=8ca426d403f1';
 // 第4部 第1章 第4幕（battlefx-c12d.js）
-import { playC12dFx } from './battlefx-c12d.js?v=bd2ce6914a77';
+import { playC12dFx } from './battlefx-c12d.js?v=8ca426d403f1';
 
 const CRYSTAL = ['#c8f4ff', '#7ad8f0', '#ffffff'];
 const MOSS = ['#8aff9a', '#c8ffb0', '#4a9a4a'];

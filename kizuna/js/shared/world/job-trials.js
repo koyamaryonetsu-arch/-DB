@@ -5,17 +5,17 @@
 //   第118回 K6: 前の「1. 修行（技を 30回・60回 使って 勝つ）」の 段は なくした。受けられる 人は 番人に 話すと すぐ 戦える
 // ・ひとりずつ（自分の 職業）。師しょうのまぼろしの 戦いには、そばに いる 家族も 入る（とちゅうから かけつけても よい）。
 //   勝っても 上限が 上がるのは 試練を 受けた 人だけ。負けても お金は へらない（その場で 立ち上がる）
-import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=bd2ce6914a77';
+import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=8ca426d403f1';
 import {
   TRIALS, TRIAL_FLAG_TEXT, trialState, clearTrial, trialName, masterName, trialWords, titleFor, jobTopCap,
-} from '../data/job-trials.js?v=bd2ce6914a77';
-import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js?v=bd2ce6914a77';
-import { jobLabel } from '../job-label.js?v=bd2ce6914a77';
-import { startFixedBattle, battleSessions } from './battles.js?v=bd2ce6914a77';
-import { partyOf } from './party.js?v=bd2ce6914a77';
-import { setupTrialPhantom } from '../battle-trial.js?v=bd2ce6914a77';
+} from '../data/job-trials.js?v=8ca426d403f1';
+import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js?v=8ca426d403f1';
+import { jobLabel } from '../job-label.js?v=8ca426d403f1';
+import { startFixedBattle, battleSessions } from './battles.js?v=8ca426d403f1';
+import { partyOf } from './party.js?v=8ca426d403f1';
+import { setupTrialPhantom } from '../battle-trial.js?v=8ca426d403f1';
 // 第88回 G4班: 試練の ごほうび（world/gacha-r88.js）
-import { trialGiftSteps } from './gacha-r88.js?v=bd2ce6914a77';
+import { trialGiftSteps } from './gacha-r88.js?v=8ca426d403f1';
 
 const say = (text) => ['say', TRIAL_KEEPER, text];
 const note = (text) => ['say', null, text];

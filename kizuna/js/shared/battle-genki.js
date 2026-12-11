@@ -10,7 +10,7 @@
 //   Lv60〜80 の 4人パーティ・HP満タンで 約890〜1210。幻の職業も 入れた いちばん 強い 全体攻撃の 約1.2〜1.3倍・伝説の 職業の 約1.3〜1.6倍。HP半分なら その 半分
 // テスト: test/genki-r72.test.js
 // （import は skill-identity.js だけ: skill-power.js からも 使う。まぼろしの 分身〈battle-ch4.js の mirageHit〉は battle.js から もらう）
-import { raceMult } from './skill-identity.js?v=bd2ce6914a77';
+import { raceMult } from './skill-identity.js?v=8ca426d403f1';
 
 export const GENKI = { rate: 0.1, foeCap: 0.4 };
 
