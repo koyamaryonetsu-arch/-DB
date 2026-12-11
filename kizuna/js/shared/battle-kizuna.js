@@ -2,15 +2,15 @@
 //   きずなの職業は 新しい 戦いの しくみを 作らず、親の しくみ（火竜・予兆保全・影分身 など）を 使う。ここは 職業ごとの オートの 計画だけ
 //   ai.js の decideAlly が 4.78 で kizunaPlan を 1回 よぶ（ここに 足しても ai.js は かえなくて よい）
 // ★ あとの 組へ: shared/battle-r98-<名前>.js に <名前>Plan を 作って、下の PLANS の おわりに 1行 足す（import も 1行）
-import { kuuchouPlan } from './battle-r98-kuuchou.js?v=4c2bd1337371';
-import { hokagePlan } from './battle-r98-hokage.js?v=4c2bd1337371';
-import { hyakkiPlan } from './battle-r98-hyakki.js?v=4c2bd1337371';
-import { kengouPlan } from './battle-r98-kengou.js?v=4c2bd1337371';
-import { saishouPlan } from './battle-r98-saishou.js?v=4c2bd1337371';
-import { ptaPlan } from './battle-r98-pta.js?v=4c2bd1337371';
-import { keijiPlan } from './battle-r98-keiji.js?v=4c2bd1337371';
-import { otenkiPlan } from './battle-r98-otenki.js?v=4c2bd1337371';
-import { toukaPlan } from './battle-r98-touka.js?v=4c2bd1337371';
+import { kuuchouPlan } from './battle-r98-kuuchou.js?v=bd2ce6914a77';
+import { hokagePlan } from './battle-r98-hokage.js?v=bd2ce6914a77';
+import { hyakkiPlan } from './battle-r98-hyakki.js?v=bd2ce6914a77';
+import { kengouPlan } from './battle-r98-kengou.js?v=bd2ce6914a77';
+import { saishouPlan } from './battle-r98-saishou.js?v=bd2ce6914a77';
+import { ptaPlan } from './battle-r98-pta.js?v=bd2ce6914a77';
+import { keijiPlan } from './battle-r98-keiji.js?v=bd2ce6914a77';
+import { otenkiPlan } from './battle-r98-otenki.js?v=bd2ce6914a77';
+import { toukaPlan } from './battle-r98-touka.js?v=bd2ce6914a77';
 
 const PLANS = [
   kuuchouPlan, // 熱と風の空調マスター

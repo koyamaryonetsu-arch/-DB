@@ -31,6 +31,8 @@ export const WATER_OVERRIDE = {
   c8_bowser: 1,
   // 第4部 第1章 第3幕 B班: あわの ロボ バブルボーイは 水の 体（水の 技は 効きにくい）
   c12c_bubbleboy: 0.5,
+  // 第4部 第1章 第4幕 B班: 水のみ竜 ガブリュウは 湖の 水を 飲む 竜（水の 技は 効きにくい）
+  c12d_gabryu: 0.5,
 };
 
 // 2. 水の 魔物（海・川・ぬま・雨・魚・カニ・カメ・くらげ・イカ・水の 竜）→ 0.5
@@ -49,6 +51,8 @@ export const WATER_SEA = [
   'bone_fish', 'biri_jelly', 'hydran',
   // 第117回 T班: 宝の洞窟「深海の神殿」の 主（monsters-tm2.js）
   'tm_deep_dragon', 'tm_crab_king', 'tm_sea_queen',
+  // 第4部 第1章 第4幕 B班（monsters-c12d.js）: みなもと湖の まわりの 魔物（ぷるりん・カニ・魚）
+  'c12d_slime', 'c12d_crab', 'c12d_fish',
 ];
 
 // 3. 炎の 魔物。きまり: 炎が 0.5いか で 氷が 1.2いじょう（この ゲームの 炎の 魔物は みんな 氷に 弱い）。
@@ -71,6 +75,8 @@ export const WATER_ROCK = [
   'gargoyle', 'stone_gargoyle', 'ruin_sentinel',
   // 第2部 第8章 第3幕（monsters-c8c.js）: 石の かたまり
   'dosshiin',
+  // 第4部 第1章 第4幕 B班（monsters-c12d.js）: こけの 生えた 石の 人形
+  'c12d_golem',
 ];
 
 // 6. からくり・機械・鉄の 体（さびる。いちばんの 弱点は 今までの 雷）→ 1.25

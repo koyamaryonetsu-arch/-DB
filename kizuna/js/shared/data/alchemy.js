@@ -12,19 +12,19 @@
 // ・第35回: 生まれ変わりの 武器の 1だん目は「店の 武器＋素材＋星のかけら」（items-alchemy.js の REBIRTH_START）。
 //   第36回: かくさない。本だな・れん金のメモ・かじ屋の 親方で わかる（親方は 生まれ変わりの レシピを 先に 教える）。
 //   町の 人・本だな・宝箱・はなす にも ヒント（secret-hints.js）
-import { ITEMS, baseItemId } from './items.js?v=4c2bd1337371';
-import { UPGRADE_TYPES, CAP_UP_MAX, LB_MAX, lbId, upgradeLimit } from './items-forge.js?v=4c2bd1337371';
-import { ALCHEMY_POT, ALCHEMY_MEMO, REBIRTH_START, REBIRTH } from './items-alchemy.js?v=4c2bd1337371';
-import { isShopGear } from './items-rare.js?v=4c2bd1337371';
+import { ITEMS, baseItemId } from './items.js?v=bd2ce6914a77';
+import { UPGRADE_TYPES, CAP_UP_MAX, LB_MAX, lbId, upgradeLimit } from './items-forge.js?v=bd2ce6914a77';
+import { ALCHEMY_POT, ALCHEMY_MEMO, REBIRTH_START, REBIRTH } from './items-alchemy.js?v=bd2ce6914a77';
+import { isShopGear } from './items-rare.js?v=bd2ce6914a77';
 // 第5章 Step 3・4 の レシピ（items-kumoi.js）
-import { KUMOI_RECIPES } from './items-kumoi.js?v=4c2bd1337371';
-import { HOSHIYOMI_RECIPES } from './items-hoshiyomi.js?v=4c2bd1337371';
-import { EARTH_RECIPES } from './items-earth.js?v=4c2bd1337371';
-import { CASTLE_RECIPES } from './items-castle.js?v=4c2bd1337371';
-import { PAST_RECIPES } from './items-past.js?v=4c2bd1337371';
-import { TOKEI6_RECIPES } from './items-tokei6.js?v=4c2bd1337371';
+import { KUMOI_RECIPES } from './items-kumoi.js?v=bd2ce6914a77';
+import { HOSHIYOMI_RECIPES } from './items-hoshiyomi.js?v=bd2ce6914a77';
+import { EARTH_RECIPES } from './items-earth.js?v=bd2ce6914a77';
+import { CASTLE_RECIPES } from './items-castle.js?v=bd2ce6914a77';
+import { PAST_RECIPES } from './items-past.js?v=bd2ce6914a77';
+import { TOKEI6_RECIPES } from './items-tokei6.js?v=bd2ce6914a77';
 // 第65回 D1: 第6章（tier 6）・第7章（tier 7）の レシピ（items-craft-r65.js）
-import { ALCH_R65_RECIPES, ALCH_R65_TIER_FLAG, ALCH_R65_KEEPER } from './items-craft-r65.js?v=4c2bd1337371';
+import { ALCH_R65_RECIPES, ALCH_R65_TIER_FLAG, ALCH_R65_KEEPER } from './items-craft-r65.js?v=bd2ce6914a77';
 
 export { ALCHEMY_POT, ALCHEMY_MEMO, CAP_UP_MAX, LB_MAX };
 

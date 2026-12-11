@@ -1,6 +1,6 @@
 // 第88回 G12班: 聖はいの 水しょうの台（render/gacha-art.js の paintGachaSpecial から よぶ。{ p, oc } を かえす）
 //   r88_grail_altar … すきとおった 水色の 台。上に 3つの くぼみ（剣・鏡・玉の 色）。光が ゆらめく
-import { Painter } from './pixel.js?v=4c2bd1337371';
+import { Painter } from './pixel.js?v=bd2ce6914a77';
 
 function paintAltar(f) {
   const p = new Painter(16, 21);

@@ -25,16 +25,16 @@
 //   HPが end（3わり）に なると 戦いが 終わる（ひざを つく。たおれない。経験値と 品は もらえる）
 //   自動の 仲間は、人が えらんで いる 時は 味方を 強く する 技を ひかえる（完全オートは ふだん どおり 使って 食べられる）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の c10Pick。魔物の 仲間は 半人ぶん・仲間なしの 2人／3人は bare）
-import { MONSTERS } from './data/monsters.js?v=4c2bd1337371';
-import { ABILITIES } from './data/abilities.js?v=4c2bd1337371';
-import { DUAL_TECHS } from './data/dual.js?v=4c2bd1337371';
-import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=4c2bd1337371';
-import { UTSURU } from './data/abilities-c10c.js?v=4c2bd1337371';
-import { C10C_B as C10C } from './maps/c10c-flags.js?v=4c2bd1337371';
-import { TERU } from './data/abilities-c9b.js?v=4c2bd1337371';
-import { SONG } from './data/abilities-c9d.js?v=4c2bd1337371';
-import { canUse } from './ai.js?v=4c2bd1337371';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=4c2bd1337371';
+import { MONSTERS } from './data/monsters.js?v=bd2ce6914a77';
+import { ABILITIES } from './data/abilities.js?v=bd2ce6914a77';
+import { DUAL_TECHS } from './data/dual.js?v=bd2ce6914a77';
+import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=bd2ce6914a77';
+import { UTSURU } from './data/abilities-c10c.js?v=bd2ce6914a77';
+import { C10C_B as C10C } from './maps/c10c-flags.js?v=bd2ce6914a77';
+import { TERU } from './data/abilities-c9b.js?v=bd2ce6914a77';
+import { SONG } from './data/abilities-c9d.js?v=bd2ce6914a77';
+import { canUse } from './ai.js?v=bd2ce6914a77';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=bd2ce6914a77';
 
 export { UTSURU };
 export const BOLT = 'm10k_bolt';

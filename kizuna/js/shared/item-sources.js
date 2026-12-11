@@ -3,16 +3,16 @@
 //     ダンジョンでしか 出ない ときは ダンジョンの 名前。図鑑で 見た 魔物は 名前、まだの 魔物は ？？？（場所は 出す）
 //   ・店で 売っている（data/shops.js）・宝箱（マップの chests）は そのまま 場所
 //   データから 自動で 作る（魔物や マップが ふえても 書きたさなくて よい）
-import { ITEMS } from './data/items.js?v=4c2bd1337371';
-import { MONSTERS } from './data/monsters.js?v=4c2bd1337371';
-import { MAT_DROPS, DROP_N } from './data/loot.js?v=4c2bd1337371';
-import { ENCOUNTER_TABLES } from './data/encounters.js?v=4c2bd1337371';
-import { NIGHT_ZONES } from './data/night.js?v=4c2bd1337371';
-import { SHOPS } from './data/shops.js?v=4c2bd1337371';
-import { MAPS } from './maps/index.js?v=4c2bd1337371';
+import { ITEMS } from './data/items.js?v=bd2ce6914a77';
+import { MONSTERS } from './data/monsters.js?v=bd2ce6914a77';
+import { MAT_DROPS, DROP_N } from './data/loot.js?v=bd2ce6914a77';
+import { ENCOUNTER_TABLES } from './data/encounters.js?v=bd2ce6914a77';
+import { NIGHT_ZONES } from './data/night.js?v=bd2ce6914a77';
+import { SHOPS } from './data/shops.js?v=bd2ce6914a77';
+import { MAPS } from './maps/index.js?v=bd2ce6914a77';
 // 第117回 G2班: 職業ごとの ★5 の 武器は 宝の地図の 主から（data/items-r117-job5.js・job5-loot.js）
-import { JOB5_THEME_NAMES } from './data/items-r117-job5.js?v=4c2bd1337371';
-import { JOB5_TIER_LV } from './job5-loot.js?v=4c2bd1337371';
+import { JOB5_THEME_NAMES } from './data/items-r117-job5.js?v=bd2ce6914a77';
+import { JOB5_TIER_LV } from './job5-loot.js?v=bd2ce6914a77';
 
 let cache = null;
 
@@ -21,6 +21,8 @@ export const EXTRA_SOURCES = {
   limit_stone: ['宝の地図の洞窟（Lv30から）の主の宝箱', '闘技場のランク9・10のごほうび', '秘密のダンジョンの30階からの休み所'],
   // 第90回 D班: お仕事いらい 36 の ごほうび（1回だけ）
   fq_star_charm: ['お仕事いらい「ルミナの、星をこわがる子どもたち」のごほうび'],
+  // 第4部 第1章 第4幕 B班: 第1章の 大事な 装備（物語の さいごに 水の国の 王が 1人 1つ わたす。items-c12d.js）
+  c12d_necklace: ['水の国の王からもらう（第4部第1章の最後）'],
 };
 
 // 第117回 G2班: 職業ごとの ★5 の 武器の 入手先（「宝の地図の主（炎の地図・Lv30から。金の地図で出やすい）」）

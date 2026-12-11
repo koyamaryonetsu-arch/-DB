@@ -5,9 +5,9 @@
 //   天候棒の 先の かざりは 品の tip: 'none'（なし）・'cloud'（小さな 雲）・'bubble'（丸い あわ）・'zeus'（顔の ある 雷雲）
 //
 // ざひょう: F … a: 手から つえの 先へ、b: よこ。o: からだの そとがわの b の むき（hero-gear-looks.js と 同じ）
-import { mat, ramp, TH } from './hero-raster.js?v=4c2bd1337371';
-import { metal, cloth, gem, glow } from './hero-outfit.js?v=4c2bd1337371';
-import { ornate, sparkleList } from './hero-gear-looks.js?v=4c2bd1337371';
+import { mat, ramp, TH } from './hero-raster.js?v=bd2ce6914a77';
+import { metal, cloth, gem, glow } from './hero-outfit.js?v=bd2ce6914a77';
+import { ornate, sparkleList } from './hero-gear-looks.js?v=bd2ce6914a77';
 
 // この ファイルで かく つえの 形
 export const R88C_STAFF = new Set(['clima', 'moonstick', 'heartrod', 'elder', 'kouma', 'frieren']);

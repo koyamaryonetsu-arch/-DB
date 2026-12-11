@@ -4,13 +4,13 @@
 //   入口の よこの 紋章の 台は、その つばさの ためしを クリアすると 光る。北の 大とびら（門番を たおすと 開く）の おくに 最後の 回廊への 階段。
 //   南の 時の さけめ … 今の ほしみの丘へ。つばさから もどって 広場に 入ると（しるしが ふえていれば）時の門番が あらわれる
 // ・さいごの 場所（20×14）: 千年前と 今の あいだの いちばん おく。時の砂時計は 使えない。ソリトゥスの 本当の すがたが 目を さます
-import { T } from '../tiles.js?v=4c2bd1337371';
-import { npc } from './npc.js?v=4c2bd1337371';
-import { parseRows16 } from './past.js?v=4c2bd1337371';
-import { C8R, WING_MARK, GATE_DUE8R, WIN_GATE8R, CORE8R, WIN_SOL8R, HALL_ID, CORE_ID, NOW_FIELD_ID, lastMapId } from './c8r-flags.js?v=4c2bd1337371';
-import { CORE_ARRIVE, belowUp } from './c8r-wings.js?v=4c2bd1337371';
-import { LAST1, LAST3, MOON1, FIRE1, IRON1, ICE1 } from './c8r-rows.js?v=4c2bd1337371';
-import { floorPos } from './c8r-floor.js?v=4c2bd1337371';
+import { T } from '../tiles.js?v=bd2ce6914a77';
+import { npc } from './npc.js?v=bd2ce6914a77';
+import { parseRows16 } from './past.js?v=bd2ce6914a77';
+import { C8R, WING_MARK, GATE_DUE8R, WIN_GATE8R, CORE8R, WIN_SOL8R, HALL_ID, CORE_ID, NOW_FIELD_ID, lastMapId } from './c8r-flags.js?v=bd2ce6914a77';
+import { CORE_ARRIVE, belowUp } from './c8r-wings.js?v=bd2ce6914a77';
+import { LAST1, LAST3, MOON1, FIRE1, IRON1, ICE1 } from './c8r-rows.js?v=bd2ce6914a77';
+import { floorPos } from './c8r-floor.js?v=bd2ce6914a77';
 
 export const HALL_ROWS = [
   '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',

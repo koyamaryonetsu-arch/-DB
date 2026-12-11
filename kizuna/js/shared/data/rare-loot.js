@@ -4,9 +4,9 @@
 //   ・ふつうの 魔物 … その地方に 合った 装備を まれに（REGION_RARE_N 体に 1体。第32回 500。loot.js）
 //   ・ひみつのダンジョン … ここだけの ★4〜★5（深いほど 強い。20階から。休み所の ごほうび・魔物・番人。data/secret.js・loot.js）
 //   ・店の 品は レア度なし（0）
-import { ITEMS, baseItemId } from './items.js?v=4c2bd1337371';
-import { MONSTERS } from './monsters.js?v=4c2bd1337371';
-import { RARITY_OVERRIDE, defaultRarity, starsFor, isShopGear } from './items-rare.js?v=4c2bd1337371';
+import { ITEMS, baseItemId } from './items.js?v=bd2ce6914a77';
+import { MONSTERS } from './monsters.js?v=bd2ce6914a77';
+import { RARITY_OVERRIDE, defaultRarity, starsFor, isShopGear } from './items-rare.js?v=bd2ce6914a77';
 
 export const RARITY_MAX = 5;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -96,6 +96,8 @@ const SRC_TEXT = {
   r88: '普通には手に入らない',
   // 第117回 G2班: 職業ごとの ★5 の 武器（items-r117-job5.js）
   job5: '宝の地図の主からしか手に入らない',
+  // 第4部 第1章 第4幕 B班: 第1章の 大事な 装備（items-c12d.js の みなもとの首飾り。物語で 水の国の 王が わたす）
+  c12d: '水の国の王からしか手に入らない',
 };
 // 第117回 G1班: 物語の 宝箱から 装備を 出さなく した（data/chest-swap.js）。宝箱 だけで 手に入った 品は「前は 〜に あった（今は 手に入らない）」
 //   錬金で 作って いた 品は 鍛冶屋の「作る」へ（data/alchemy-move.js）。材料が もう ない 物（GONE_ALCHEMY）は 今は 手に入らない

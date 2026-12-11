@@ -12,9 +12,9 @@
 //   ・前の セーブで もう 開けた 宝箱は そのまま（c.chests に 開けた しるしが ある。中みは 2回 もらえない）
 //   ・もとの 中みは chest.was に のこす（テスト・docs 用。遊ぶ 人には 見えない）
 //   ・フィールドに ときどき 出る 宝箱（data/fieldchests.js の LOOT）の 装備も 同じ 考えで 素材に した（あちらの ファイルで）
-import { ITEMS, sellPrice } from './items.js?v=4c2bd1337371';
-import { ORB_PLACES } from './gacha-r88.js?v=4c2bd1337371';
-import { DB_PLACES } from './shenron-r88.js?v=4c2bd1337371';
+import { ITEMS, sellPrice } from './items.js?v=bd2ce6914a77';
+import { ORB_PLACES } from './gacha-r88.js?v=bd2ce6914a77';
+import { DB_PLACES } from './shenron-r88.js?v=bd2ce6914a77';
 
 export const GEAR_TYPES = ['weapon', 'armor', 'shield', 'head', 'acc'];
 

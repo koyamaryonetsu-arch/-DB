@@ -10,19 +10,19 @@
 // ※ 守る こと（9-0・テストで 見る）:
 //   ・カイは 出さない。第1部・第2部の ひみつに ふれない・その 名前を 出さない
 //   ・もとの 作品・人物の 名前を 使わない。新しい なぞの しくみは 入れない。せりふは 1行 32字・2行 まで
-import { C12D, C12D_ACT0, C12D_TRACKS, C12D_BATTLE, C12D_ACT_TITLE, C12_END_TITLE, C12D_NECKLACE } from '../maps/c12d-flags.js?v=4c2bd1337371';
+import { C12D, C12D_ACT0, C12D_TRACKS, C12D_BATTLE, C12D_ACT_TITLE, C12_END_TITLE, C12D_NECKLACE } from '../maps/c12d-flags.js?v=bd2ce6914a77';
 import {
   C12D_MAP, C12D_MARK, C12D_DRAGON_SHORT, C12D_BOSS_MON, C12D_CAPITAL, C12D_FIELD, C12D_PROMISE_ITEM, C12D_MESSENGER,
-} from '../maps/c12d-names.js?v=4c2bd1337371';
-import { OLDROOM_POS12D, CASTLE_STAIRS12D, PLAZA12D, PLAZA_SPOT12D, PROMISE_STONE12D, FIELD_CAVE12D, MT_POS12D, LAKE_POS12D } from '../maps/c12d-rows.js?v=4c2bd1337371';
-import { CAPITAL_POS12C } from '../maps/c12c-rows.js?v=4c2bd1337371';
-import { C12C_MIO, C12C_KING, C12C_DOCTOR_SHORT, C12C_GRANNY } from '../maps/c12c-names.js?v=4c2bd1337371';
-import { C12A_GANG, C12A_GANG_NAMES } from '../maps/c12a-names.js?v=4c2bd1337371';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=4c2bd1337371';
-import { MONSTERS } from './monsters.js?v=4c2bd1337371';
-import { ITEMS } from './items.js?v=4c2bd1337371';
-import { addItem, ownsItem } from '../stats.js?v=4c2bd1337371';
-import { mergeBossHints } from './boss-hints.js?v=4c2bd1337371';
+} from '../maps/c12d-names.js?v=bd2ce6914a77';
+import { OLDROOM_POS12D, CASTLE_STAIRS12D, PLAZA12D, PLAZA_SPOT12D, PROMISE_STONE12D, FIELD_CAVE12D, MT_POS12D, LAKE_POS12D } from '../maps/c12d-rows.js?v=bd2ce6914a77';
+import { CAPITAL_POS12C } from '../maps/c12c-rows.js?v=bd2ce6914a77';
+import { C12C_MIO, C12C_KING, C12C_DOCTOR_SHORT, C12C_GRANNY } from '../maps/c12c-names.js?v=bd2ce6914a77';
+import { C12A_GANG, C12A_GANG_NAMES } from '../maps/c12a-names.js?v=bd2ce6914a77';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=bd2ce6914a77';
+import { MONSTERS } from './monsters.js?v=bd2ce6914a77';
+import { ITEMS } from './items.js?v=bd2ce6914a77';
+import { addItem, ownsItem } from '../stats.js?v=bd2ce6914a77';
+import { mergeBossHints } from './boss-hints.js?v=bd2ce6914a77';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

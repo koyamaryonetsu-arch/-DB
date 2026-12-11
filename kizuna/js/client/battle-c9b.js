@@ -6,35 +6,37 @@
 // ・皿: 見られて いる 皿に 金の わと「ねらわれている！こわせ！」・まっ暗の 間は「？」
 // ・まっ暗: がめん ぜんたいを 暗い 青で おおう（こわく しない。スピカの 光の まわりは 少し 明るい）。てらすと うすく なる
 // ・見えにくい 魔物（大ミミズ）: 暗い かげで おおう（てらすと 消える）
-import { C9B_DEDEDON, C9B_DISH_IDS } from '../shared/data/monsters-c9b.js?v=4c2bd1337371';
-import { TERU } from '../shared/data/abilities-c9b.js?v=4c2bd1337371';
-import { monsterCanvas } from './render/monsters.js?v=4c2bd1337371';
+import { C9B_DEDEDON, C9B_DISH_IDS } from '../shared/data/monsters-c9b.js?v=bd2ce6914a77';
+import { TERU } from '../shared/data/abilities-c9b.js?v=bd2ce6914a77';
+import { monsterCanvas } from './render/monsters.js?v=bd2ce6914a77';
 // 第3部 第1章 第3幕: ナゾカケ・ヒックリカエール2号（battle-c9c.js。C9C_OWN_TELE・C9C_SCREEN_ANIMS・C9C_ALLY_FX・C9C_SFX は client/battle-c8r.js・battle-ch4.js・battle.js が じかに まぜる）
-import { c9cSprite, c9cDraw, c9cPresent, c9cCmdItems, c9cCmdPick } from './battle-c9c.js?v=4c2bd1337371';
+import { c9cSprite, c9cDraw, c9cPresent, c9cCmdItems, c9cCmdPick } from './battle-c9c.js?v=bd2ce6914a77';
 // 第3部 第1章 第4幕: 星のうた・あそびたい魔人 ムウ（battle-c9d.js。C9D_OWN_TELE・C9D_SCREEN_ANIMS・C9D_ALLY_FX・C9D_SFX は client/battle-c8r.js・battle-ch4.js・battle.js が じかに まぜる）
-import { c9dHud, c9dSprite, c9dDraw, c9dPresent, c9dCmdItems, c9dCmdPick } from './battle-c9d.js?v=4c2bd1337371';
+import { c9dHud, c9dSprite, c9dDraw, c9dPresent, c9dCmdItems, c9dCmdPick } from './battle-c9d.js?v=bd2ce6914a77';
 // 第3部 第2章 第1幕: タマゴン・モルド（battle-c10a.js。C10A_OWN_TELE・C10A_SCREEN_ANIMS・C10A_ALLY_FX・C10A_SFX は client/battle-c8r.js・battle-ch4.js・battle.js が じかに まぜる）
-import { c10aSprite, c10aDraw, c10aPresent, c10aCmdInfo } from './battle-c10a.js?v=4c2bd1337371';
+import { c10aSprite, c10aDraw, c10aPresent, c10aCmdInfo } from './battle-c10a.js?v=bd2ce6914a77';
 // 第3部 第2章 第2幕: ゲッコー・シロフクロウ（battle-c10b.js。C10B_OWN_TELE・C10B_SCREEN_ANIMS・C10B_ALLY_FX・C10B_SFX は client/battle-c8r.js・battle-ch4.js・battle.js が じかに まぜる）
-import { c10bSprite, c10bDraw, c10bPresent, c10bCmdItems, c10bCmdPick } from './battle-c10b.js?v=4c2bd1337371';
+import { c10bSprite, c10bDraw, c10bPresent, c10bCmdItems, c10bCmdPick } from './battle-c10b.js?v=bd2ce6914a77';
 // 第3部 第2章 第3幕: たいさ・アルゴル（battle-c10c.js。C10C_OWN_TELE・C10C_SCREEN_ANIMS・C10C_ALLY_FX・C10C_SFX は client/battle-c8r.js・battle-ch4.js・battle.js が じかに まぜる）
-import { c10cSprite, c10cDraw, c10cPresent, c10cCmdItems, c10cCmdPick } from './battle-c10c.js?v=4c2bd1337371';
+import { c10cSprite, c10cDraw, c10cPresent, c10cCmdItems, c10cCmdPick } from './battle-c10c.js?v=bd2ce6914a77';
 // 第3部 第2章 第4幕: 門の 番人・ミラーレ・音を鳴らす（battle-c10d.js。C10D_OWN_TELE・C10D_SCREEN_ANIMS・C10D_ALLY_FX・C10D_SFX は client/battle-c8r.js・battle-ch4.js・battle.js が じかに まぜる）
-import { c10dSprite, c10dDraw, c10dPresent, c10dCmdItems, c10dCmdPick } from './battle-c10d.js?v=4c2bd1337371';
+import { c10dSprite, c10dDraw, c10dPresent, c10dCmdItems, c10dCmdPick } from './battle-c10d.js?v=bd2ce6914a77';
 // 第3部 第3章 第1幕: 星座のけもの・いかり船長・時計を投げる（battle-c11a.js。C11A_OWN_TELE・C11A_SCREEN_ANIMS・C11A_ALLY_FX・C11A_SFX は client/battle-c8r.js・battle-ch4.js・battle.js が じかに まぜる）
-import { c11aSprite, c11aDraw, c11aPresent, c11aCmdItems, c11aCmdPick } from './battle-c11a.js?v=4c2bd1337371';
+import { c11aSprite, c11aDraw, c11aPresent, c11aCmdItems, c11aCmdPick } from './battle-c11a.js?v=bd2ce6914a77';
 // 第3部 第3章 第2幕: ランプの番人・月のむかえ オボロ・よびかける（battle-c11b.js。C11B_OWN_TELE・C11B_SCREEN_ANIMS・C11B_ALLY_FX・C11B_SFX は client/battle-c8r・ch4・battle.js）
-import { c11bSprite, c11bDraw, c11bPresent, c11bCmdItems, c11bCmdPick } from './battle-c11b.js?v=4c2bd1337371';
+import { c11bSprite, c11bDraw, c11bPresent, c11bCmdItems, c11bCmdPick } from './battle-c11b.js?v=bd2ce6914a77';
 // 第3部 第3章 第3幕: バラバラン3号・近衛の隊長エース・アルゴルにたのむ（battle-c11c.js。C11C_OWN_TELE・C11C_SCREEN_ANIMS・C11C_ALLY_FX・C11C_SFX は client/battle-c8r・ch4・battle.js）
-import { c11cSprite, c11cDraw, c11cPresent, c11cCmdItems, c11cCmdPick } from './battle-c11c.js?v=4c2bd1337371';
+import { c11cSprite, c11cDraw, c11cPresent, c11cCmdItems, c11cCmdPick } from './battle-c11c.js?v=bd2ce6914a77';
 // 第3部 第3章 第4幕: 鏡と月の使い・かがやきの女王ポラリス・手をつなぐ・八つの音（battle-c11d.js。C11D_OWN_TELE・C11D_SCREEN_ANIMS・C11D_ALLY_FX・C11D_SFX は client/battle-c8r・ch4・battle.js）
-import { c11dSprite, c11dDraw, c11dPresent, c11dCmdItems, c11dCmdPick } from './battle-c11d.js?v=4c2bd1337371';
+import { c11dSprite, c11dDraw, c11dPresent, c11dCmdItems, c11dCmdPick } from './battle-c11d.js?v=bd2ce6914a77';
 // 第4部 第1章 第1幕: ポケット団・大ダコ（battle-c12a.js。C12A_SCREEN_ANIMS・C12A_ALLY_FX・C12A_SFX は client/battle-ch4・battle.js）
-import { c12aSprite, c12aDraw, c12aPresent } from './battle-c12a.js?v=4c2bd1337371';
+import { c12aSprite, c12aDraw, c12aPresent } from './battle-c12a.js?v=bd2ce6914a77';
 // 第4部 第1章 第2幕: ヌルリと ニュルリ・海の魔女ウズーラ（battle-c12b.js。C12B_SCREEN_ANIMS・C12B_ALLY_FX・C12B_SFX は client/battle-ch4・battle.js）
-import { c12bSprite, c12bDraw, c12bPresent } from './battle-c12b.js?v=4c2bd1337371';
+import { c12bSprite, c12bDraw, c12bPresent } from './battle-c12b.js?v=bd2ce6914a77';
 // 第4部 第1章 第3幕: バブルボーイ・ワイダムマシン（battle-c12c.js。C12C_SCREEN_ANIMS・C12C_ALLY_FX・C12C_SFX は client/battle-ch4・battle.js）
-import { c12cSprite, c12cDraw, c12cPresent } from './battle-c12c.js?v=4c2bd1337371';
+import { c12cSprite, c12cDraw, c12cPresent } from './battle-c12c.js?v=bd2ce6914a77';
+// 第4部 第1章 第4幕: ポケットロボ・ガブリュウ（battle-c12d.js。C12D_SCREEN_ANIMS・C12D_ALLY_FX・C12D_SFX は client/battle-ch4・battle.js）
+import { c12dSprite, c12dDraw, c12dPresent } from './battle-c12d.js?v=bd2ce6914a77';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c9a.js の C9A_OWN_TELE に まぜる）
 export const C9B_OWN_TELE = [C9B_DEDEDON];
@@ -137,6 +139,9 @@ export function c9bSprite(c, frame) {
   // 第4部 第1章 第1幕: 名のりの ポーズ・目を 回す 大ダコ（battle-c12a.js）
   // 第4部 第1章 第2幕: おこった うつぼ・大きく なった ウズーラ（battle-c12b.js）
   // 第4部 第1章 第3幕: あわの 中の 人・止まった バブルボーイ・ワイダムマシンの 色・カプセル（battle-c12c.js）
+  // 第4部 第1章 第4幕: 湖に 口を 近づけた・ねむった ガブリュウ（battle-c12d.js）
+  const d12d = c12dSprite(c, frame);
+  if (d12d) return d12d;
   const d12c = c12cSprite(c, frame);
   if (d12c) return d12c;
   const d12b = c12bSprite(c, frame);
@@ -210,6 +215,8 @@ export function c9bDraw(scene, x, m, c, px, py, w, h, base) {
   c12bDraw(scene, x, m, c, px, py, w, h, base);
   // 第4部 第1章 第3幕: あわの 前ぶれ・あわの 中の 人・ボディの 色の しるし（battle-c12c.js）
   c12cDraw(scene, x, m, c, px, py, w, h, base);
+  // 第4部 第1章 第4幕: ロボの しるし・水を 飲む 前ぶれと 止める ゲージ（battle-c12d.js）
+  c12dDraw(scene, x, m, c, px, py, w, h, base);
   // 大王
   if (c?.species === C9B_DEDEDON) {
     darkLayer(scene, c.alive && c.kDark, c.alive && c.kLit);
@@ -313,6 +320,8 @@ export function c9bPresent(scene, ev) {
   c12bPresent(scene, ev);
   // 第4部 第1章 第3幕（battle-c12c.js）
   c12cPresent(scene, ev);
+  // 第4部 第1章 第4幕（battle-c12d.js）
+  c12dPresent(scene, ev);
 }
 
 // ───────────── コマンド（client/battle-c9a.js の c9aCmdItems・c9aCmdPick）─────────────

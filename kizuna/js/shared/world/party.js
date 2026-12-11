@@ -5,16 +5,16 @@
 //   c.partyKeys  … いま いっしょに ぼうけんしている なかま（じゅんばん）。'fam:ID' は 家族の キャラ
 //   c.guests     … ものがたりで いっしょに いる ゲスト（ルカ など）
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
-import { offList } from '../cmd-off.js?v=4c2bd1337371';
-import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=4c2bd1337371';
-import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=4c2bd1337371';
-import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=4c2bd1337371';
-import { MONSTERS } from '../data/monsters.js?v=4c2bd1337371';
-import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=4c2bd1337371';
-import { SLOTS, ITEMS } from '../data/items.js?v=4c2bd1337371';
-import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=4c2bd1337371';
-import { wagonState, wagonTavernInfo } from './wagon.js?v=4c2bd1337371';
-import { difficultyOf } from '../data/difficulty.js?v=4c2bd1337371';
+import { offList } from '../cmd-off.js?v=bd2ce6914a77';
+import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=bd2ce6914a77';
+import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=bd2ce6914a77';
+import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=bd2ce6914a77';
+import { MONSTERS } from '../data/monsters.js?v=bd2ce6914a77';
+import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=bd2ce6914a77';
+import { SLOTS, ITEMS } from '../data/items.js?v=bd2ce6914a77';
+import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=bd2ce6914a77';
+import { wagonState, wagonTavernInfo } from './wagon.js?v=bd2ce6914a77';
+import { difficultyOf } from '../data/difficulty.js?v=bd2ce6914a77';
 
 // パーティーに 入れる 人（家族の プレイヤー）は 5人まで。いっしょに フィールドを 歩いて、いっしょに 戦う
 export const PARTY_MAX = 5;
