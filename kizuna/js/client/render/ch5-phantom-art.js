@@ -5,7 +5,7 @@
 //   色を 1つの 色あいに そろえ（tint。ストルム＝あおみどり・イグニア＝むらさき・モルガナ＝あい色）、下の ほうを すきとおらせる（fade）。
 //   たたかいでは client/battle-phantom.js が ゆらぐ ざんぞうを かさねる
 // まぼろしの 手下（嵐の兵の まぼろし・かげ火の まぼろし）は もとの 魔物の え の 色がえ（monsters-phantom.js の art・tint）
-import { fit, spark } from './ch3-draw.js?v=b5f13ce0e4e4';
+import { fit, spark } from './ch3-draw.js?v=c86fe67c2333';
 
 // ───── あらしガラス ─────
 const CROW = {

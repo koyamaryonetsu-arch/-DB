@@ -11,10 +11,10 @@
 // 44. 船のコックの、うでだめし（料理人の 流れ）… 何日も もつ 料理・あらしの 日の 料理・みんなが 元気に なる ひみつ
 // 45. 工房の、古いポンプ（設備屋の 流れ）… 入り口の あみ・よび水・パッキン（直すと 船が 1日 早く できる …と いう 小さな 話）
 // 46. 港の子どもと、うずのなぞなぞ（先生の 流れ）… なぞなぞ 3問で「うずの ひみつ」を 教える
-import { S, N, proOf, need } from './fq-common.js?v=b5f13ce0e4e4';
-import { rewardSteps } from './sidequests-work2.js?v=b5f13ce0e4e4';
-import { quiz } from './sidequests-work9.js?v=b5f13ce0e4e4';
-import { WQ11, WQ11_OPEN } from '../maps/work-quests11.js?v=b5f13ce0e4e4';
+import { S, N, proOf, need } from './fq-common.js?v=c86fe67c2333';
+import { rewardSteps } from './sidequests-work2.js?v=c86fe67c2333';
+import { quiz } from './sidequests-work9.js?v=c86fe67c2333';
+import { WQ11, WQ11_OPEN } from '../maps/work-quests11.js?v=c86fe67c2333';
 
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
 // 話を 聞く（フラグなし）。受ける 前は ふだんの ことば・受けて いる 間は ヒント・すんだら お礼

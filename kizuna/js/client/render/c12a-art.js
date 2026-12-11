@@ -10,7 +10,7 @@
 //   大ダコ … 赤い 大きな 頭・おこった 目・足の ねもと。頭の 上に 小さな ポケット団（3人）。コマ 2・3 … 目を 回す（ポケット団は いない）
 //   大ダコの足 … 海から 出た 太い 足（すいばん）。コマ 2・3 … ぐったり
 //   もとの 作品の しるし（R の 文字）・ふく・顔は 使わない
-import { fit, spark, bez } from './ch3-draw.js?v=b5f13ce0e4e4';
+import { fit, spark, bez } from './ch3-draw.js?v=c86fe67c2333';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

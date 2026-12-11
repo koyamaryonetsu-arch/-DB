@@ -10,10 +10,10 @@
 //   - 酒場が いっぱい（ROSTER_MAX）なら 入れない（今の しくみと 同じ。その 人に「いっぱいだった」と 知らせる）
 // ・知らせ: 遊んでいる 人には その 場で（戦いの けっかを とじてから）。今 いない 人は c.tavernNews に のこし、
 //   つぎに 入った ときに 出す（world.js の takeTavernNews）
-import { MONSTERS } from '../data/monsters.js?v=b5f13ce0e4e4';
-import { addMonsterEntry } from './party.js?v=b5f13ce0e4e4';
+import { MONSTERS } from '../data/monsters.js?v=c86fe67c2333';
+import { addMonsterEntry } from './party.js?v=c86fe67c2333';
 // 第50回 N6: 家族から もらった 道具の 知らせも 同じ 所に のこす（world/gift.js）
-import { giftNewsText } from './gift.js?v=b5f13ce0e4e4';
+import { giftNewsText } from './gift.js?v=c86fe67c2333';
 
 export const TAVERN_NEWS_MAX = 10;
 

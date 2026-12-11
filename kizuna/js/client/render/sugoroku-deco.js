@@ -1,6 +1,6 @@
 // 第50回 D2: すごろくの 盤の かざり（マスの タイル・しるし・盤の まわりの 草花や サボテン・背景・地下の 道）
 //   render/sugoroku.js の SgBoardView が つかう
-import { starPath, chestArt } from './sugoroku-fx.js?v=b5f13ce0e4e4';
+import { starPath, chestArt } from './sugoroku-fx.js?v=c86fe67c2333';
 
 const FONT = "'KizunaDot', 'DotGothic16', monospace";
 

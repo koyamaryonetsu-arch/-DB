@@ -2,8 +2,8 @@
 // ※ 本体（maps・data・world・client）は この ファイルを 読まない
 // ・森の 長老 c12a_elder … かりは ゴールドン 1体 / 中ボス c12a_pocket … かりは ゴールドン 3体（ポケット団の かわり）/
 //   ボス c12a_octo … かりは ゴールドン 2体（大ダコの かわり）
-import { FIXED_ENCOUNTERS } from './encounters.js?v=b5f13ce0e4e4';
-import { C12A_BATTLE } from '../maps/c12a-names.js?v=b5f13ce0e4e4';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=c86fe67c2333';
+import { C12A_BATTLE } from '../maps/c12a-names.js?v=c86fe67c2333';
 
 const boss = (sp, n = 1, bg = 'forest') => ({ group: [[sp, n, n]], bg, bgm: 'boss', canFlee: false, boss: true });
 export function installC12aStub() {

@@ -8,10 +8,10 @@
 // → 砂の海の まん中の「クジラの ねどこ」で 砂クジラ（すなかぜ号の かんぱんで ボス戦。砂に もぐる。battle-ch4.js）
 // → 正気に もどった 砂クジラ「砂の底の神殿の 入口は、わたしが ねむっていた 所の 下だ」（c4_whale）
 // → ドゥナの さんばしへ もどり、サラは パーティーから はなれて さんばしで 待つ → 第4章の 続きは アップデートで！
-import { DUNA_POS, CASTLE_PLATES, CASTLE_GATE_FLAG, SANDSEA_POS } from '../maps/duna.js?v=b5f13ce0e4e4';
-import { GUESTS } from './shops.js?v=b5f13ce0e4e4';
-import { CH4_GUESTS } from './items-ch4.js?v=b5f13ce0e4e4';
-import { innSteps } from './inn.js?v=b5f13ce0e4e4';
+import { DUNA_POS, CASTLE_PLATES, CASTLE_GATE_FLAG, SANDSEA_POS } from '../maps/duna.js?v=c86fe67c2333';
+import { GUESTS } from './shops.js?v=c86fe67c2333';
+import { CH4_GUESTS } from './items-ch4.js?v=c86fe67c2333';
+import { innSteps } from './inn.js?v=c86fe67c2333';
 
 // サラ（ゲスト。items-ch4.js）を ゲストの 一覧に まぜる（world/party.js・world/scripts.js の GUESTS）
 Object.assign(GUESTS, CH4_GUESTS);

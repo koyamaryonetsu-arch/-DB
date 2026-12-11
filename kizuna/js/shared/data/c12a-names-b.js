@@ -1,7 +1,7 @@
 // 第4部 第1章 第1幕「流れついた手紙」の 戦いの 名前の 約束（B班の かりの 置き場。docs/plan-part4.md の 6-3・6-4）
 // A班の maps/c12a-flags.js が できたら、そちらの 名前に かえて この ファイルは 消して よい（値は 同じに する）
 // 読むのは maps/c12a-flags.js（Z班の 下じき。ほかの ファイルを 読まない）だけ（data・battle・client・tools の どこからでも 読める）
-import { C12A_TRACKS } from '../maps/c12a-flags.js?v=b5f13ce0e4e4';
+import { C12A_TRACKS } from '../maps/c12a-flags.js?v=c86fe67c2333';
 
 // 決まった 戦い（台本は ['battle', id]）
 //   elder … 森の 長老（ミドリナの 森の おく。力くらべ。中ボスでは ない 軽い 戦い。Lv128。たおさない）
