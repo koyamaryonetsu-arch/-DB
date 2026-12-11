@@ -1,25 +1,26 @@
 // 第4部 第1章 第1幕「流れついた手紙」（第120回 A班: 世界と 物語）の マップを まとめる（maps/index.js の buildMaps で まぜる）
 // ※ ネタバレ注意（docs/plan-part4.md の 6）
-// ・新しい マップ: オルカじいさんの 工房 c12a_house・ミドリナの 森の おく c12a_forest・砂に うもれた 大昔の 船 c12a_wreck1〜4・月の わたの 島 c12a_isle
+// ・新しい マップ: オルカじいさんの 工房 c12a_house・ミドリナの 森の おく c12a_forest・砂に うもれた 大昔の 船 c12a_ship_b1〜b4・月の わたの 島 c12a_isle
 // ・今の マップに 足す 物は、フラグで 出る 物だけ（フラグの ない 人には 何も かわらない。今の マップの 形は こわさない）:
 //   星見の丘 … 場面 0 の マス（c11_act4 から。幕が 閉じて いる 間は 台本が から）/
 //   カモメ港（風の海）… 港の 東の 工房の さん橋・工房・船台の 船（c12a_letter から。材料の 数で 骨組み → 船体 → 帆）/
 //   ささやきの森の 北の はし … 森の おくへの 道（c12a_orca）/ コガネ地方の 砂ばく … うもれた 船の へさき・下への 口（c12a_orca）/
 //   月の都（おもて）… 機織りの 2人（c12a_orca）・西の かべの そばの 小舟（c12a_weave。かべは こわさない）
 // ・新しい なぞの しくみは 入れない（宝箱・はしご・おもい たるを おす くらい。たるは フラグで 動く 門 … gates）
-import { T } from '../tiles.js?v=c86fe67c2333';
-import { npc } from './npc.js?v=c86fe67c2333';
-import { parseRows16 } from './past.js?v=c86fe67c2333';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=c86fe67c2333';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=c86fe67c2333';
-import { swapMedalId } from '../data/chest-swap.js?v=c86fe67c2333';
-import { attachWorkQuests11 } from './work-quests11.js?v=c86fe67c2333';
-import { C12A, C12A_PARTS, C12A_ACT0, C12A_TRACKS } from './c12a-flags.js?v=c86fe67c2333';
-import { C12A_MAP, C12A_MAP_IDS, C12A_MARK, C12A_TABLE, C12A_SEA, C12A_HILL, C12A_DESERT, C12A_CITY, C12A_ORCA_NAME, C12A_ELDER_NAME } from './c12a-names.js?v=c86fe67c2333';
+import { T } from '../tiles.js?v=4f40758a90d0';
+import { npc } from './npc.js?v=4f40758a90d0';
+import { parseRows16 } from './past.js?v=4f40758a90d0';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=4f40758a90d0';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=4f40758a90d0';
+import { swapMedalId } from '../data/chest-swap.js?v=4f40758a90d0';
+import { attachWorkQuests11 } from './work-quests11.js?v=4f40758a90d0';
+import { PORT } from './sea.js?v=4f40758a90d0';
+import { C12A, C12A_PARTS, C12A_ACT0, C12A_TRACKS } from './c12a-flags.js?v=4f40758a90d0';
+import { C12A_MAP, C12A_MAP_IDS, C12A_MARK, C12A_TABLE, C12A_SEA, C12A_HILL, C12A_DESERT, C12A_CITY, C12A_ORCA_NAME, C12A_ELDER_NAME } from './c12a-names.js?v=4f40758a90d0';
 import {
   HOUSE_ROWS, HOUSE_POS, PIER12A, SEA_POS12A, FOREST_ROWS, FOREST_POS, WRECK_ROWS, WRECK_POS, DESERT_POS12A, ISLE_ROWS, ISLE_POS,
   CITY_POS12A, HILL_POS12A, WOODS_POS12A,
-} from './c12a-rows.js?v=c86fe67c2333';
+} from './c12a-rows.js?v=4f40758a90d0';
 
 export const CH12A_MAPS = [...C12A_MAP_IDS];
 const { wood: WOOD, anchor: ANCHOR, sail: SAIL } = C12A_PARTS;
@@ -221,7 +222,14 @@ function attachSea(maps) {
   const zone0 = sea.zoneAt, area0 = sea.areaName, bgm0 = sea.bgmAt;
   sea.zoneAt = (x, y, ...r) => (inPier12a(x, y) ? 'safe:c12a' : zone0(x, y, ...r));
   sea.areaName = (x, y, ...r) => (inPier12a(Math.floor(x), Math.floor(y)) ? 'カモメ港' : area0(x, y, ...r));
-  if (bgm0) sea.bgmAt = (x, y, ...r) => (inPier12a(Math.floor(x), Math.floor(y)) ? 'town' : bgm0(x, y, ...r));
+  // 曲: 第4部の 間（c12a_start 〜 c12_act1 の 前）は 港の 中と さん橋が F班の「船大工の港町」。ほかは 今の まま（c9a-field.js と 同じ やり方）
+  const inPort = (x, y) => x >= PORT.x && y >= PORT.y && x < PORT.x + PORT.w && y < PORT.y + PORT.h;
+  sea.bgmAt = (x, y, night, has, ...r) => {
+    const tx = Math.floor(x), ty = Math.floor(y);
+    if ((inPort(tx, ty) || inPier12a(tx, ty)) && has?.(C12A.start) && !has?.(C12A.act1)) return C12A_TRACKS.letter;
+    if (inPier12a(tx, ty)) return 'town';
+    return bgm0 ? bgm0(x, y, night, has, ...r) : undefined;
+  };
   sea.gateAt = new Map(sea.gates.map((g) => [g.y * sea.w + g.x, g]));
 }
 // コガネ地方の 砂ばく: 砂から 出た 船の へさき・下への 口（c12a_orca）

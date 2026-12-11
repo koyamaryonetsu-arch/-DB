@@ -10,16 +10,18 @@
 //   ・カイは 出さない。第1部・第2部の ひみつに ふれない・その 名前を 出さない
 //   ・もとの 作品の 名前（ロケット団・ムサシ・コジロウ・ニャース など）を 使わない。名のりは もじり（同じ 文を 写さない）
 //   ・新しい なぞの しくみは 入れない（船は 第2幕から）。せりふは 1行 32字・2行 まで
-import { C12A, C12A_PARTS, C12A_POCKET, C12A_ACT0, C12A_TRACKS } from '../maps/c12a-flags.js?v=c86fe67c2333';
+import { C12A, C12A_PARTS, C12A_POCKET, C12A_ACT0, C12A_TRACKS, C12A_SHOP_OPEN } from '../maps/c12a-flags.js?v=4f40758a90d0';
 import {
   C12A_MAP, C12A_MARK, C12A_COTTON, C12A_BATTLE, C12A_BOSS_MON, C12A_GANG, C12A_GANG_NAMES, C12A_ORCA_NAME, C12A_GAMON_NAME, C12A_ELDER_NAME,
   C12A_SEA, C12A_HILL, C12A_CITY, SHIP_NAME_DEFAULT, SHIP_NAME_MAX, SHIP_NAME_KEY,
-} from '../maps/c12a-names.js?v=c86fe67c2333';
-import { HOUSE_POS, SEA_POS12A, FOREST_POS, WRECK_POS, ISLE_POS, CITY_POS12A, HILL_POS12A, WOODS_POS12A, DESERT_POS12A } from '../maps/c12a-rows.js?v=c86fe67c2333';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=c86fe67c2333';
-import { C11D_QUEEN_TITLE } from '../maps/c11d-flags.js?v=c86fe67c2333';
-import { MONSTERS } from './monsters.js?v=c86fe67c2333';
-import { mergeBossHints } from './boss-hints.js?v=c86fe67c2333';
+} from '../maps/c12a-names.js?v=4f40758a90d0';
+import { HOUSE_POS, SEA_POS12A, FOREST_POS, WRECK_POS, ISLE_POS, CITY_POS12A, HILL_POS12A, WOODS_POS12A, DESERT_POS12A } from '../maps/c12a-rows.js?v=4f40758a90d0';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=4f40758a90d0';
+import { C11D_QUEEN_TITLE } from '../maps/c11d-flags.js?v=4f40758a90d0';
+import { MONSTERS } from './monsters.js?v=4f40758a90d0';
+import { mergeBossHints } from './boss-hints.js?v=4f40758a90d0';
+import { SHOPS } from './shops.js?v=4f40758a90d0';
+import { C12A_KAMOME_ADD, C12A_CRATER_ADD } from './items-c12a.js?v=4f40758a90d0';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -411,7 +413,7 @@ function launchScene(first) {
       ...S(OR, 'ただし、一度つけたら、\nもう、変えられねえぞ。'),
       nameStep(),
       withShip((nm) => S(OR, `「${nm}」か。\n…いい名だ。`)),
-      ['bgm', C12A_TRACKS.launch],
+      ['bgm', C12A_TRACKS.letter],
       ['actor', 'gamon_l', { sprite: 'harbor_master', x: P.stand.x - 2 + 0.5, y: P.stand.y + 0.5, dir: 'down' }],
       ...N('港の人たちが、集まってきた。\n進水式の、始まりだ！'),
       ...S(GA, 'いよいよじゃな！'),
@@ -591,12 +593,23 @@ export const CH12A_PROGRESS = [
 
 // ───── story-c12.js の applyCh12 から: だいほんを まぜる ─────
 //   title … 題の 画面の だいほん / open … 幕が 開いて いるか（PART4_C12A_OPEN）
+// ───── 店の ランク 17（B班の 品。第4部が 始まると〈c12a_start〉カモメ港の 武具屋と ながれ星のくぼ地の 武具屋に ふえる）─────
+//   くぼ地の 武具屋は 今 c10d_crater（第3部 第2章 第4幕の 店。story-c10d.js）。どちらも 店の more に 足す（2回 まぜても 1回だけ）
+export const C12A_SHOP_ADDS = { port_arms: C12A_KAMOME_ADD, c10d_crater: C12A_CRATER_ADD };
+function addShops12a() {
+  for (const [id, items] of Object.entries(C12A_SHOP_ADDS)) {
+    const shop = SHOPS[id];
+    if (!shop || (shop.more || []).some((m) => m.show?.all?.[0] === C12A_SHOP_OPEN)) continue;
+    shop.more = [...(shop.more || []), { show: { all: [C12A_SHOP_OPEN] }, items: [...items], hello: 'いらっしゃい！\n海の向こうへ行くなら、潮風の品は、どうだい？' }];
+  }
+}
 const WRAPPED = ['harbor_master'];
 const OLD = new WeakMap();
 export function applyCh12a(SCRIPTS, STORY_SCRIPTS, { title = () => [], open = false } = {}) {
   // 前の 台本を つつむ（2回 まぜても、もとの 台本を 1回だけ つつむ）
   if (!OLD.has(SCRIPTS)) OLD.set(SCRIPTS, Object.fromEntries(WRAPPED.map((k) => [k, SCRIPTS[k]])));
   Object.assign(SCRIPTS, c12aScripts(title, open, OLD.get(SCRIPTS)));
+  addShops12a();
   for (const id of CH12A_STORY_SCRIPTS) STORY_SCRIPTS.add(id);
 }
 

@@ -5,10 +5,10 @@
 //   t12a_ship2  … 砂に うもれた 大昔の 船 下の 2階（船倉の 前まで。Lv128）
 //   t12a_isle   … 月の わたの 島（月の都の 外。Lv129）
 // ふつうの 戦いの 長さ: 超級職 4人で 1回 30〜50秒（tools/sim-ch9-field.mjs の SUPER=1）
-import { C12A_ELDER, C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG } from './monsters-c12a.js?v=c86fe67c2333';
-import { C12A_BATTLE_B as C12A_BATTLE, C12A_TRACKS_B as C12A_TRACKS, C12A_BG_B as C12A_BG } from './c12a-names-b.js?v=c86fe67c2333';
+import { C12A_ELDER, C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG } from './monsters-c12a.js?v=4f40758a90d0';
+import { C12A_BATTLE_B as C12A_BATTLE, C12A_TRACKS_B as C12A_TRACKS, C12A_BG_B as C12A_BG } from '../maps/c12a-flags.js?v=4f40758a90d0';
 // 負けた 時の ヒントの 文（boss-hints-c12a.js が mergeBossHints を よぶ）
-import './boss-hints-c12a.js?v=c86fe67c2333';
+import './boss-hints-c12a.js?v=4f40758a90d0';
 
 export const ENCOUNTERS_C12A = {
   t12a_forest: [

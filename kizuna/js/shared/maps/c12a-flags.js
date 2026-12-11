@@ -9,7 +9,7 @@
 //   false … 今の まま（第3部 クリアの 目標は「第3部　クリア！…」。しおり・店・曲も かわらない）
 //   true  … 第3部 クリア（c11_act4）の 目標が「カモメ港へ行こう（流れついた手紙が届いた）」に かわる（data/story-c12.js）。
 //           前の 文は 表から ぬく ので、ログインの 時に progress.js の repairObjective が なおす
-export const PART4_C12A_OPEN = false;
+export const PART4_C12A_OPEN = true;
 
 // ───── 始まる 条件（6-0）: 第3部 クリア だけ ─────
 export const C12A_ACT0 = 'c11_act4';
@@ -51,16 +51,24 @@ export const C12A_MON_PREFIX = 'c12a_';
 export const C12A_SHOP_OPEN = C12A.start;
 export const C12A_SHOP_RANK = 17;
 
-// ───── 曲の id（F班が 作る。今は まだ ない。client/audio-scene.js の 第4部の わく が c12 で 始まる 曲を 第4部の 曲と 見る）─────
+// ───── 曲の id（第120回 A班が F班の id に そろえた。client/audio-c12a.js。森・島は 今 ある 曲）─────
 //   F班が 名前を かえる 時は ここも かえる。第4部の ふつうの 戦いの 曲は battle4（client/audio-scene.js の PART4_BATTLE）
 export const C12A_TRACKS = {
-  open: 'c12a_open', // 雲が ひらく・まだ見ぬ大陸（場面 0。第4部の はじまり）
-  letter: 'c12a_letter', // びんの 手紙・港（場面 1・2・5）
-  forest: 'c12a_forest', // ミドリナの 森の おく（3a）
-  wreck: 'c12a_wreck', // 砂に うもれた 大昔の 船（3b の ダンジョン）
-  cotton: 'c12a_cotton', // 月の わたの 島（3c）
-  pocket: 'c12a_pocket', // ポケット団（中ボス。第4部で なんども 出る ライバル）
-  octo: 'c12a_octo', // 大ダコ（ボス）
-  launch: 'c12a_launch', // 船出の 日・進水式（場面 4）
+  open: 'c12_title', // 雲が ひらく・題の 画面（場面 0。F班「雲が開く日」）
+  letter: 'c12_port', // カモメ港（第4部の 間）・工房（場面 1・2・4 の 前。F班「船大工の港町」）
+  forest: 'forest', // ミドリナの 森の おく（3a。今 ある ささやきの森の 曲）
+  wreck: 'c12_ship_dungeon', // 砂に うもれた 大昔の 船（3b。深さで 楽器が ふえる）
+  cotton: 'c11b_back', // 月の わたの 島（3c。今 ある 月の都の うら通りの 曲）
+  pocket: 'c12_pocket', // ポケット団（中ボス・名のり。第4部で なんども 出る）
+  octo: 'c12_boss', // 大ダコ（ボス）
+  launch: 'c12_launch', // 船出の 日・海の 向こうへ（場面 5）
 };
 export const C12A_TRACK_IDS = Object.values(C12A_TRACKS);
+
+// ───── B班の かりの 置き場（data/c12a-names-b.js。第120回 A班が まとめた 時に 消した）に あった 名前（同じ 物。B の ファイルが as で 読む）─────
+// 決まった 戦い: elder … 森の 長老（力比べ。HP 1 で みとめて 勝ち）/ pocket … 中ボス ポケット団 / octopus … ボス ポケット団と 大ダコ
+export const C12A_BATTLE_B = { elder: 'c12a_elder', pocket: 'c12a_pocket', octopus: 'c12a_octopus' };
+// 戦いの 曲（森の 長老は ふつうの ボスの 曲）
+export const C12A_TRACKS_B = { elder: undefined, pocket: C12A_TRACKS.pocket, octopus: C12A_TRACKS.octo };
+// 戦いの 背景（client/render/c12a-bg.js）
+export const C12A_BG_B = { forest: 'c12a_forest', ship: 'c12a_ship', isle: 'c12a_isle', port: 'c12a_port' };
