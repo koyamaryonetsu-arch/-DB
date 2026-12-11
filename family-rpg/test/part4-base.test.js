@@ -15,6 +15,7 @@ import {
 } from '../public/js/shared/maps/c12a-flags.js';
 import { C12B_LINE } from '../public/js/shared/maps/c12b-flags.js';
 import { C12C_LINE } from '../public/js/shared/maps/c12c-flags.js';
+import { C12D_LINE } from '../public/js/shared/maps/c12d-flags.js';
 import {
   CH12_STEPS, C12_TITLE, c12aTitleSteps, PART3_END_OBJ, C12_OBJ, part3ClearObjective, isPart3EndOld, C12_START_TALK, C12_START_TARGETS,
   ch12Tables, CH12_PROGRESS, CH12_OBJECTIVE_TARGETS, CH12_OBJECTIVE_TALK, applyCh12,
@@ -55,9 +56,10 @@ test('名前の 約束: 幕は 開いた（第120回 A班）・一本の 線は 
   assert.deepEqual(C12A_LINE, ['c12a_start', 'c12a_letter', 'c12a_orca', 'c12a_parts', 'c12a_octo', 'c12_act1']);
   // 第121回 A班: 第2幕の 線（maps/c12b-flags.js の C12B_LINE）が 第1幕の うしろに
   // 第122回 A班: 第3幕の 線（maps/c12c-flags.js の C12C_LINE）が 第2幕の うしろに
-  assert.deepEqual(CH12_STEPS, [...C12A_LINE, ...C12B_LINE, ...C12C_LINE]);
+  // 第123回 A班: 第4幕の 線（maps/c12d-flags.js の C12D_LINE）が 第3幕の うしろに
+  assert.deepEqual(CH12_STEPS, [...C12A_LINE, ...C12B_LINE, ...C12C_LINE, ...C12D_LINE]);
   const i = STORY_STEPS.indexOf(C12A_ACT0);
-  assert.deepEqual(STORY_STEPS.slice(i + 1), [...C12A_LINE, ...C12B_LINE, ...C12C_LINE], 'c11_act4 の すぐ 後ろが 第4部で、それで 終わり');
+  assert.deepEqual(STORY_STEPS.slice(i + 1), [...C12A_LINE, ...C12B_LINE, ...C12C_LINE, ...C12D_LINE], 'c11_act4 の すぐ 後ろが 第4部で、それで 終わり');
   assert.equal(new Set(STORY_STEPS).size, STORY_STEPS.length);
   // 材料・中ボスは 線に 入れない
   for (const f of [...Object.values(C12A_PARTS), C12A_POCKET]) assert.ok(!STORY_STEPS.includes(f) && f.startsWith('c12a_'), f);
@@ -108,7 +110,9 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     // 第121回 A班: 第2幕の マップ
     'c12b_light', 'c12b_reef', 'c12b_sea', 'c12b_shell_b1', 'c12b_shell_b2', 'c12b_shell_b3', 'c12b_shell_b4', 'c12b_shell_b5', 'c12b_town',
     // 第122回 A班: 第3幕の マップ
-    'c12c_capital', 'c12c_dam_b1', 'c12c_dam_b2', 'c12c_dam_b3', 'c12c_dam_b4', 'c12c_dam_b5', 'c12c_field', 'c12c_village'].sort());
+    'c12c_capital', 'c12c_dam_b1', 'c12c_dam_b2', 'c12c_dam_b3', 'c12c_dam_b4', 'c12c_dam_b5', 'c12c_field', 'c12c_village',
+    // 第123回 A班: 第4幕の マップ
+    'c12d_lake', 'c12d_mt_1', 'c12d_mt_2', 'c12d_mt_3', 'c12d_mt_4', 'c12d_oldroom'].sort());
   assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura', 'c12c_bubble', 'c12c_waidam']);
   assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C)]);
   // 第3部の 間の 人は かわらない
@@ -158,7 +162,9 @@ test('しおり: 第4部は「第4部 第1章」（中の 番号は 12〜14）�
   assert.deepEqual(ch12.acts, [{ n: 1, start: 'c12a_start', title: '流れついた手紙', seen: 'c12a_start', clear: 'c12_act1' },
     { n: 2, start: 'c12b_start', title: '大うずの帯', seen: 'c12b_start', clear: 'c12_act2' },
     // 第122回 A班: 第3幕
-    { n: 3, start: 'c12c_start', title: '水をためる国', seen: 'c12c_start', clear: 'c12_act3' }]);
+    { n: 3, start: 'c12c_start', title: '水をためる国', seen: 'c12c_start', clear: 'c12_act3' },
+    // 第123回 A班: 第4幕（第1章の さいごの 幕。クリアで「第4部 第1章」の クリア）
+    { n: 4, start: 'c12d_start', title: 'みなもとの約束', seen: 'c12d_start', clear: 'c12_act4', chapterClear: true }]);
   assert.equal(storyPlace({ flags: flagsOf(...UPTO('c12b_start')) }).label, '第4部 第1章 第2幕');
   assert.equal(storyPlace({ flags: flagsOf(...UPTO('c12c_start')) }).label, '第4部 第1章 第3幕');
   assert.equal(storyPlace({ flags: flagsOf(...UPTO('c12_act3')) }).cleared, true);

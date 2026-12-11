@@ -163,6 +163,9 @@ export const T = {
   C12C_DAM_FLOOR: 801, C12C_DAM_WALL: 802, C12C_SHUTTER: 803, C12C_PIPE: 804, C12C_PUMP: 805, C12C_PANEL: 806, C12C_FLOODGATE: 807,
   C12C_DAM_FACE: 808, C12C_DAM_DOOR: 809, C12C_DAM_DOOR_OPEN: 810, C12C_SPILLWAY: 811, C12C_WELL_DRY: 812, C12C_WELL_FULL: 813,
   C12C_THRONE: 814, C12C_LEVER: 815, C12C_LEVER_ON: 816,
+  // 第4部 第1章 第4幕「みなもとの約束」（第123回 A班。831〜860。maps/c12d*.js・render/tiles-c12d.js）
+  C12D_ROCK_FLOOR: 831, C12D_ROCK_WALL: 832, C12D_FALL: 833, C12D_FALL_BACK: 834, C12D_HANDLE: 835, C12D_HANDLE_ON: 836, C12D_STEP_STONE: 837,
+  C12D_CAVE_MOUTH: 838, C12D_LAKE_LOW: 839, C12D_MURAL: 840, C12D_PROMISE: 841,
 };
 
 export const TILE_INFO = {};
@@ -943,6 +946,18 @@ def(T.C12C_WELL_FULL, 'c12c_well_full', { solid: true, talkThrough: true, anim: 
 def(T.C12C_THRONE, 'c12c_throne', { solid: true, talkThrough: true, mapColor: '#3a8ac8' }); // 水の 国の 玉座（青い 貝と 水の かざり）
 def(T.C12C_LEVER, 'c12c_lever', { solid: true, talkThrough: true, mapColor: '#c84a3a' }); // シャッターの レバー（上がって いる）
 def(T.C12C_LEVER_ON, 'c12c_lever_on', { solid: true, talkThrough: true, light: true, mapColor: '#4ac84a' }); // 引いた レバー（ランプが みどり）
+// 第4部 第1章 第4幕（第123回 A班）: みなもとの 山の 洞窟・山の 入口・みなもと湖・城の 古い 部屋・都の 広場の 約束の 石
+def(T.C12D_ROCK_FLOOR, 'c12d_rock_floor', { mapColor: '#6a7a88' }); // 山の 洞窟の ゆか（しめった 青い 岩）
+def(T.C12D_ROCK_WALL, 'c12d_rock_wall', { solid: true, mapColor: '#3a4652' }); // 山の 洞窟の かべ
+def(T.C12D_FALL, 'c12d_fall', { solid: true, anim: true, mapColor: '#a8dcf4' }); // 大きな 滝（通れない）
+def(T.C12D_FALL_BACK, 'c12d_fall_back', { anim: true, mapColor: '#7a96aa' }); // 滝の 裏の 道（しぶきが かかる。歩ける）
+def(T.C12D_HANDLE, 'c12d_handle', { solid: true, talkThrough: true, mapColor: '#b8782a' }); // 古い 水門の ハンドル（回すと 流れが 止まる）
+def(T.C12D_HANDLE_ON, 'c12d_handle_on', { solid: true, talkThrough: true, light: true, mapColor: '#4ac8a8' }); // 回した ハンドル
+def(T.C12D_STEP_STONE, 'c12d_step_stone', { mapColor: '#8aa0ae' }); // 流れが 止まって 出た 石の 道（歩ける）
+def(T.C12D_CAVE_MOUTH, 'c12d_cave_mouth', { mapColor: '#2a2420' }); // みなもとの 山の 入口（フィールド。歩ける）
+def(T.C12D_LAKE_LOW, 'c12d_lake_low', { mapColor: '#9a8a6a' }); // 水が へって 出た 湖の そこ（歩ける。水が もどると 湖）
+def(T.C12D_MURAL, 'c12d_mural', { solid: true, talkThrough: true, mapColor: '#5a7aa8' }); // 古い かべ絵（湖と 竜）
+def(T.C12D_PROMISE, 'c12d_promise', { solid: true, talkThrough: true, light: true, mapColor: '#6ac8e8' }); // 約束の 石（水の しずくの 石。場面 5 の あと）
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;
