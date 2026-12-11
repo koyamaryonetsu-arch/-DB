@@ -57,6 +57,8 @@ import { ITEMS_C11C, C11C_ITEM_KANA } from './items-c11c.js';
 import { ITEMS_C11D, C11D_ITEM_KANA } from './items-c11d.js';
 // 第4部 第1章 第1幕（B班。items-c12a.js）
 import { ITEMS_C12A, C12A_ITEM_KANA } from './items-c12a.js';
+// 第4部 第1章 第2幕（B班。items-c12b.js）
+import { ITEMS_C12B, C12B_ITEM_KANA } from './items-c12b.js';
 import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js';
 // 第37回 A: サファラ闘技場の ごほうび
 import { ITEMS_ARENA, ARENA_ITEM_KANA } from './items-arena.js';
@@ -337,10 +339,12 @@ Object.assign(ITEMS, ITEMS_C11C);
 Object.assign(ITEMS, ITEMS_C11D);
 // 第4部 第1章 第1幕: 店の ランク 17（カモメ港・くぼ地の 武具屋）・大ダコのすみ（items-c12a.js）
 Object.assign(ITEMS, ITEMS_C12A);
+// 第4部 第1章 第2幕: ウズーラの貝がら（items-c12b.js。店は ランク 17 の まま）
+Object.assign(ITEMS, ITEMS_C12B);
 // 第3部の 2幕めから あとの 品（くぼ地の 武具屋〈ランク10・k 2.06〜〉・宝箱・ボスの 品）。前の 章の「店の いちばん よい 品」・
 //   職業の はかりの もとに まぜない ため（tools/sim-jobs.mjs・test/craft-trial-r65・test/ch5-castle-battle）。幕を 足す ときは ここに 足す
 //   第4部の 品（items-c12a.js 〜）も ここに 入れる（名前は 前の まま）
-export const PART3_LATE_ITEMS = new Set([...Object.keys(ITEMS_C9B), ...Object.keys(ITEMS_C9C), ...Object.keys(ITEMS_C9D), ...Object.keys(ITEMS_C10A), ...Object.keys(ITEMS_C10B), ...Object.keys(ITEMS_C10C), ...Object.keys(ITEMS_C10D), ...Object.keys(ITEMS_C11A), ...Object.keys(ITEMS_C11B), ...Object.keys(ITEMS_C11C), ...Object.keys(ITEMS_C11D), ...Object.keys(ITEMS_C12A)]);
+export const PART3_LATE_ITEMS = new Set([...Object.keys(ITEMS_C9B), ...Object.keys(ITEMS_C9C), ...Object.keys(ITEMS_C9D), ...Object.keys(ITEMS_C10A), ...Object.keys(ITEMS_C10B), ...Object.keys(ITEMS_C10C), ...Object.keys(ITEMS_C10D), ...Object.keys(ITEMS_C11A), ...Object.keys(ITEMS_C11B), ...Object.keys(ITEMS_C11C), ...Object.keys(ITEMS_C11D), ...Object.keys(ITEMS_C12A), ...Object.keys(ITEMS_C12B)]);
 Object.assign(ITEMS, ITEMS_ARENA);
 // なかまの粉（friend-powder.js）
 Object.assign(ITEMS, POWDER_ITEMS);
@@ -498,6 +502,7 @@ Object.assign(ITEM_KANA, C11B_ITEM_KANA);
 Object.assign(ITEM_KANA, C11C_ITEM_KANA);
 Object.assign(ITEM_KANA, C11D_ITEM_KANA);
 Object.assign(ITEM_KANA, C12A_ITEM_KANA);
+Object.assign(ITEM_KANA, C12B_ITEM_KANA);
 Object.assign(ITEM_KANA, ARENA_ITEM_KANA);
 Object.assign(ITEM_KANA, FIELD27_KANA);
 Object.assign(ITEM_KANA, R31_ITEM_KANA);

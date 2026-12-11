@@ -4,7 +4,7 @@
 //   物さし … 超級職 4人・職業Lv10・系統マスター・その 幕 までの 店の いちばん よい 品（店の ランク 17 の c12as_ も 入る。tools/sim-ch9.mjs の ACTS9）・
 //     2秒・人が えらぶ 間は 待つ。はかり方は tools/sim-r110.mjs と おなじ（win … 勝ちやすさ・dmg … 技ごとの ダメージ）
 //   つかいかた:
-//     node tools/sim-ch12.mjs win [回数] [elder,pocket,octo] [やり方,…]   … 勝ちやすさの 表（PAR=4 … 同時に 回す 数）
+//     node tools/sim-ch12.mjs win [回数] [elder,pocket,octo,eels,uzura] [やり方,…]   … 勝ちやすさの 表（PAR=4 … 同時に 回す 数）
 //       やり方 … p4:know・p4:plain・p4:easy・p4:auto・p4:blind・k1fam:know・k1npc:know・k2npc:know・p2:know・p3:know・p5:know・solo:know（ない 時は RUNS12）
 //     node tools/sim-ch12.mjs dmg [回数] [elder,pocket,octo]   … ボスの 技ごとの ダメージ（物さしの 4人・知って いる 人）
 //     LOG=1 BOSS=octo MODE=know SEED=1 PARTY=p4 node tools/sim-ch12.mjs … 1回だけ ようすを 出す
@@ -27,12 +27,18 @@ const { C11B_B } = await import('../public/js/shared/maps/c11b-flags.js');
 const { C11C_B } = await import('../public/js/shared/maps/c11c-flags.js');
 const { C12A_BATTLE_B: C12A_BATTLE } = await import('../public/js/shared/maps/c12a-flags.js');
 const { c12aState, knowTarget, trioOf, legsUp, bodyOf } = await import('../public/js/shared/battle-c12a.js');
+// 第4部 第1章 第2幕 B班: ヌルリと ニュルリ・海の魔女ウズーラ（かりの 名前の 置き場 data/c12b-names-b.js。A班が maps/c12b-flags.js に うつしたら そちらを 読む）
+const { C12B_BATTLE_B: C12B_BATTLE } = await import('../public/js/shared/data/c12b-names-b.js');
+const { c12bState, knowTarget: knowTarget12b, eelsOf, voicesOf, neckOf, uzuraOf } = await import('../public/js/shared/battle-c12b.js');
 
 // 決まった 戦いの id
 //   elder … 森の長老（ミドリナの 森の おく。Lv128。力比べ）・pocket … 中ボス「ポケット団」（砂に うもれた 船の 船倉。Lv128）・
 //   octo … ボス「ポケット団と 大ダコ」（カモメ港の 進水式。Lv129）
-export const CH12_IDS = { elder: C12A_BATTLE.elder, pocket: C12A_BATTLE.pocket, octo: C12A_BATTLE.octopus };
+//   第2幕 B班: eels … 中ボス「ヌルリと ニュルリ」（うず巻き貝の 館の とちゅう。Lv130）・uzura … ボス「海の魔女ウズーラ」（魔女の 広間。Lv131）
+export const CH12_IDS = { elder: C12A_BATTLE.elder, pocket: C12A_BATTLE.pocket, octo: C12A_BATTLE.octopus, eels: C12B_BATTLE.eels, uzura: C12B_BATTLE.uzura };
 export const CH12A_LV = { elder: 128, pocket: 128, octo: 129 };
+export const CH12B_LV = { eels: 130, uzura: 131 };
+export const CH12_LV = { ...CH12A_LV, ...CH12B_LV };
 // その ころの ★装備（[武器, よろい, たて, 頭, アクセ]。null は 店の いちばん よい 品）… KIT=star の 時だけ
 //   第3部の さいごの ころ（女王の ころの ★5 ＋ 女王・中ボスの 品）。第1幕は 物語の 宝箱に 装備が なく、ボスも 装備を 落とさない（6-0）。
 //   よろい・たての ない 所は 店の ランク 17（潮風の 品）が 入る
@@ -46,6 +52,9 @@ export const CH12_KIT = {
 };
 CH12_KIT.octo = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, k]) => [job, [...k]]));
 CH12_KIT.elder = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, k]) => [job, [...k]]));
+// 第2幕も 物語の 宝箱・ボスに 装備は ない（7-0）。KIT=star の 時は 第1幕と 同じ ★装備
+CH12_KIT.eels = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, k]) => [job, [...k]]));
+CH12_KIT.uzura = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, k]) => [job, [...k]]));
 // リーダーが 持って いる フラグ（第3部の ごほうび ぜんぶ ＋ 第3部 クリア）
 export const CH12_FLAGS = [...CH10_NOTES, C11B_B.act1, C11C_B.act2, C11D_ACT0, C11D.act4];
 // B班の 前の 名前（テスト）
@@ -58,7 +67,7 @@ export function registerCh12() {
   for (const [boss, id] of Object.entries(CH12_IDS)) {
     if (!id) continue;
     CH9_IDS[boss] = id;
-    LV9[boss] = CH12A_LV[boss];
+    LV9[boss] = CH12_LV[boss];
     CH9_KIT[boss] = CH12_KIT[boss];
   }
 }
@@ -71,10 +80,10 @@ for (const k of Object.keys(CH12_IDS)) ORDERS_OF[k] = ['c12a'];
 const KIT12 = STAR12 ? true : 'shop';
 export function ch12Run(boss, lv, mode, seed, opts = {}) {
   registerCh12();
-  return ch9Run(boss, lv ?? CH12A_LV[boss], mode, seed, { flags: CH12_FLAGS, kit: KIT12, react: 2000, ...opts });
+  return ch9Run(boss, lv ?? CH12_LV[boss], mode, seed, { flags: CH12_FLAGS, kit: KIT12, react: 2000, ...opts });
 }
 // N回
-export function ch12Batch(boss, mode, N, { party = 'p4', react, lv = CH12A_LV[boss], tactics } = {}) {
+export function ch12Batch(boss, mode, N, { party = 'p4', react, lv = CH12_LV[boss], tactics } = {}) {
   const res = [...Array(N).keys()].map((i) => ch12Run(boss, lv, mode, 9090 + i * 7919, { party, ...(react !== undefined ? { react } : {}), ...(tactics ? { tactics } : {}) }));
   return { res, ...summary9(res) };
 }
@@ -82,6 +91,13 @@ export function ch12Batch(boss, mode, N, { party = 'p4', react, lv = CH12A_LV[bo
 // 知って いる 人の 合体技: この 幕の ねらい（ポケット団 … 名乗りの 間は ニャンジ・ほかは HP の 少ない 人 ／ 大ダコ … 足から）
 const knowAct12 = MODES9.know.act;
 MODES9.know.act = (b, a, boss) => {
+  // 第2幕: うつぼ … HP の わりあいが 多い 方（おこった 方が いれば そちら）／ ウズーラ … 声が 入って いる・前ぶれの 間は 首かざり、ほかは 本体
+  const st2 = c12bState(b);
+  if (st2 && !st2.won) {
+    if (NEED9_HOOKS.some((f) => f(b, a, () => true))) return false;
+    const t = knowTarget12b(b);
+    return t ? dualPlan(b, a, t.species, null) : false;
+  }
   const st = c12aState(b);
   if (st && !st.won) {
     if (NEED9_HOOKS.some((f) => f(b, a, () => true))) return false;
@@ -90,6 +106,17 @@ MODES9.know.act = (b, a, boss) => {
   }
   return knowAct12(b, a, boss);
 };
+// 第2幕: うつぼ（おこった 方の 番・2ひきの HP の ちがいの いちばん 大きい 時・前ぶれ）／ ウズーラ（前ぶれ・うばう・こわす・また つける・大きく なった・声の ない 人の 番）
+STATS9_HOOKS.push((b) => {
+  const st = c12bState(b);
+  if (!st) return {};
+  if (st.kind === 'eels') {
+    const es = eelsOf(b);
+    return { eMad: st.mad ? 1 : 0, eMadActs: st.madActs, eGap: st.gapMax, eWarn: st.warned ? 1 : 0, eHp: es.reduce((t, e) => t + Math.max(0, e.hp), 0) / Math.max(1, es.reduce((t, e) => t + e.maxHp, 0)) };
+  }
+  const body = uzuraOf(b);
+  return { uWarn: st.warns, uSteal: st.steals, uBreak: st.breaks, uRegrow: st.regrows, uBig: st.big ? 1 : 0, uMute: st.mute, uNeck: st.neckHits, uVoice: voicesOf(b).length, uNeckUp: neckOf(b)?.alive ? 1 : 0, uHp: body ? Math.max(0, body.hp) / body.maxHp : 0 };
+});
 STATS9_HOOKS.push((b) => {
   const st = c12aState(b);
   if (!st || st.kind === 'elder') return {};
@@ -103,6 +130,8 @@ STATS9_HOOKS.push((b) => {
 export function c12aText(res) {
   const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length;
   if (res.some((r) => r.pWarn !== undefined)) return `  前ぶれ${avg('pWarn').toFixed(1)} 名乗り${avg('pNano').toFixed(1)}(固い${avg('pGuard').toFixed(1)}) ねこ${avg('pCat').toFixed(0)} 2人${avg('pDuo').toFixed(0)} 下がる${avg('pOut').toFixed(1)}(ねこ先${avg('pCat1').toFixed(2)}) のこり${(avg('pHp') * 100).toFixed(0)}%`;
+  if (res.some((r) => r.eMad !== undefined)) return `  おこる${avg('eMad').toFixed(2)}(番${avg('eMadActs').toFixed(1)}) ちがい${(avg('eGap') * 100).toFixed(0)}% 前ぶれ${avg('eWarn').toFixed(2)} のこり${(avg('eHp') * 100).toFixed(0)}%`;
+  if (res.some((r) => r.uSteal !== undefined)) return `  前ぶれ${avg('uWarn').toFixed(1)} うばう${avg('uSteal').toFixed(1)} こわす${avg('uBreak').toFixed(1)}(首かざりへ${avg('uNeck').toFixed(0)}) また${avg('uRegrow').toFixed(1)} 大きく${avg('uBig').toFixed(2)} 声なしの番${avg('uMute').toFixed(1)} のこり${(avg('uHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.oLeg !== undefined)) return `  足${avg('oLeg').toFixed(1)}本 本体へ(足が いる 間${avg('oBefore').toFixed(0)}・あと${avg('oAfter').toFixed(0)}) のこり${(avg('oHp') * 100).toFixed(0)}%`;
   return '';
 }
@@ -117,7 +146,7 @@ const bossName = (boss) => MONSTERS[FIXED_ENCOUNTERS[CH9_IDS[boss]].group[0][0]]
 if (process.argv[1]?.endsWith('sim-ch12.mjs')) {
   const cmd = process.argv[2] || 'win';
   const N = Number(process.argv[3] || 20);
-  const bosses = (!process.argv[4] || process.argv[4] === 'all' ? ['elder', 'pocket', 'octo'] : process.argv[4].split(',')).map((x) => (x === 'octopus' ? 'octo' : x));
+  const bosses = (!process.argv[4] || process.argv[4] === 'all' ? ['elder', 'pocket', 'octo', 'eels', 'uzura'] : process.argv[4].split(',')).map((x) => (x === 'octopus' ? 'octo' : x));
   if (process.env.LOG) {
     const boss = process.env.BOSS === 'octopus' ? 'octo' : process.env.BOSS || 'octo';
     console.log(ch12Run(boss, Number(process.env.LV || LV9[boss]), process.env.MODE || 'know', Number(process.env.SEED || 1), { log: true, party: process.env.PARTY || 'p4' }));

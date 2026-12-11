@@ -47,6 +47,8 @@ import { ENCOUNTERS_C11C, FIXED_C11C, ZONE_BG_C11C } from './encounters-c11c.js'
 import { ENCOUNTERS_C11D, FIXED_C11D, ZONE_BG_C11D } from './encounters-c11d.js';
 // 第4部 第1章 第1幕（B班。encounters-c12a.js）
 import { ENCOUNTERS_C12A, FIXED_C12A, ZONE_BG_C12A } from './encounters-c12a.js';
+// 第4部 第1章 第2幕（B班。encounters-c12b.js）
+import { ENCOUNTERS_C12B, FIXED_C12B, ZONE_BG_C12B } from './encounters-c12b.js';
 // 第37回 A: サファラ闘技場の ランク戦（3連戦）
 import { FIXED_ARENA } from './encounters-arena.js';
 // 第38回 B: 職業の試練（師しょうのまぼろし）
@@ -272,6 +274,10 @@ Object.assign(ZONE_BG, ZONE_BG_C11D);
 Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C12A);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C12A);
 Object.assign(ZONE_BG, ZONE_BG_C12A);
+// 第4部 第1章 第2幕「大うずの帯」の 魔物・ヌルリと ニュルリ・海の魔女ウズーラ（encounters-c12b.js）
+Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C12B);
+Object.assign(FIXED_ENCOUNTERS, FIXED_C12B);
+Object.assign(ZONE_BG, ZONE_BG_C12B);
 
 // 第67回 B: モンスター闘技場の 王者（色ちがい）を とうろく（画面でも 名前と 絵が 引けるように。data/monarena.js）
 import './monarena.js';

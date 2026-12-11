@@ -64,6 +64,8 @@ import { MONSTERS_C11C } from './monsters-c11c.js';
 import { MONSTERS_C11D } from './monsters-c11d.js';
 // 第4部 第1章 第1幕「流れついた手紙」（B班。monsters-c12a.js）
 import { MONSTERS_C12A } from './monsters-c12a.js';
+// 第4部 第1章 第2幕「大うずの帯」（B班。monsters-c12b.js）
+import { MONSTERS_C12B } from './monsters-c12b.js';
 import { MONSTERS_BOSS } from './monsters-boss.js';
 // 第44回（ポケモン P1）: ポケモンの 魔物（配合と 進化で 生まれる。monsters-pokemon.js）
 import { MONSTERS_POKEMON } from './monsters-pokemon.js';
@@ -360,6 +362,8 @@ Object.assign(MONSTERS, MONSTERS_C11C);
 Object.assign(MONSTERS, MONSTERS_C11D);
 // 第4部 第1章 第1幕「流れついた手紙」の 魔物・ポケット団・大ダコ（monsters-c12a.js）
 Object.assign(MONSTERS, MONSTERS_C12A);
+// 第4部 第1章 第2幕「大うずの帯」の 魔物・ヌルリと ニュルリ・海の魔女ウズーラ（monsters-c12b.js）
+Object.assign(MONSTERS, MONSTERS_C12B);
 addC8aHidden(MONSTERS);
 addArenaHidden(MONSTERS);
 addTrialHidden(MONSTERS);

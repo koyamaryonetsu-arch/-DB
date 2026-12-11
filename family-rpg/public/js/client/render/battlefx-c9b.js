@@ -24,6 +24,8 @@ import { playC11cFx } from './battlefx-c11c.js';
 import { playC11dFx } from './battlefx-c11d.js';
 // 第4部 第1章 第1幕（battlefx-c12a.js）
 import { playC12aFx } from './battlefx-c12a.js';
+// 第4部 第1章 第2幕（battlefx-c12b.js）
+import { playC12bFx } from './battlefx-c12b.js';
 
 const CRYSTAL = ['#c8f4ff', '#7ad8f0', '#ffffff'];
 const MOSS = ['#8aff9a', '#c8ffb0', '#4a9a4a'];
@@ -142,6 +144,6 @@ export function playC9bFx(fx, anim, targets, element, opts = {}, W = 256, H = 14
     default:
       void CRYSTAL;
       // 第3部 第1章 第3幕（battlefx-c9c.js）
-      return playC9cFx(fx, anim, targets, element, opts, W, H) || playC9dFx(fx, anim, targets, element, opts, W, H) || playC10aFx(fx, anim, targets, element, opts, W, H) || playC10bFx(fx, anim, targets, element, opts, W, H) || playC10cFx(fx, anim, targets, element, opts, W, H) || playC10dFx(fx, anim, targets, element, opts, W, H) || playC11aFx(fx, anim, targets, element, opts, W, H) || playC11bFx(fx, anim, targets, element, opts, W, H) || playC11cFx(fx, anim, targets, element, opts, W, H) || playC11dFx(fx, anim, targets, element, opts, W, H) || playC12aFx(fx, anim, targets, element, opts, W, H);
+      return playC9cFx(fx, anim, targets, element, opts, W, H) || playC9dFx(fx, anim, targets, element, opts, W, H) || playC10aFx(fx, anim, targets, element, opts, W, H) || playC10bFx(fx, anim, targets, element, opts, W, H) || playC10cFx(fx, anim, targets, element, opts, W, H) || playC10dFx(fx, anim, targets, element, opts, W, H) || playC11aFx(fx, anim, targets, element, opts, W, H) || playC11bFx(fx, anim, targets, element, opts, W, H) || playC11cFx(fx, anim, targets, element, opts, W, H) || playC11dFx(fx, anim, targets, element, opts, W, H) || playC12aFx(fx, anim, targets, element, opts, W, H) || playC12bFx(fx, anim, targets, element, opts, W, H);
   }
 }

@@ -31,6 +31,8 @@ import { addC11cArt } from './c11c-art.js';
 import { addC11dArt } from './c11d-art.js';
 // 第4部 第1章 第1幕（c12a-art.js）
 import { addC12aArt } from './c12a-art.js';
+// 第4部 第1章 第2幕（c12b-art.js）
+import { addC12bArt } from './c12b-art.js';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];
@@ -359,4 +361,6 @@ export function addC9bArt(ART) {
   addC11dArt(ART);
   // 第4部 第1章 第1幕（c12a-art.js。今 ある 絵の 色ちがいが ある ので いちばん あと）
   addC12aArt(ART);
+  // 第4部 第1章 第2幕（c12b-art.js。今 ある 絵の 色がえが ある ので いちばん あと）
+  addC12bArt(ART);
 }
