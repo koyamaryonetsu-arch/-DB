@@ -229,18 +229,24 @@
     if (el.readOnly || el.disabled) return;
     if (!ADJ_BOX) {
       ADJ_BOX = document.createElement('div'); ADJ_BOX.className = 'di-adj-pop';
-      ADJ_BOX.innerHTML = '<button type="button" class="di-adj">🕓 調整中</button>';
       ADJ_BOX.addEventListener('pointerdown', (e) => e.preventDefault());   // 欄から離れない
       ADJ_BOX.addEventListener('mousedown', (e) => e.preventDefault());
       ADJ_BOX.addEventListener('click', (e) => {
         e.preventDefault(); e.stopPropagation();
+        const b = e.target.closest('button'); if (!b) return;
         const t = ADJ_EL; if (!t || !t.isConnected) { hideAdj(); return; }
-        VALUE.set.call(t, ADJ); t.classList.remove('invalid'); fire(t, 'input'); fire(t, 'change');
         hideAdj();
+        if (b.dataset.redo) {   // 再調査・再提出・再作業（2026-12-11）: アプリに知らせる（前の回の日付を残して、新しく入れられるようにする）
+          t.dispatchEvent(new CustomEvent('di-redo', { bubbles: true, detail: { label: b.dataset.redo } }));
+          return;
+        }
+        VALUE.set.call(t, ADJ); t.classList.remove('invalid'); fire(t, 'input'); fire(t, 'change');
         if (t.classList.contains('inline-edit')) t.blur(); else t.focus();
       });
       document.body.appendChild(ADJ_BOX);
     }
+    ADJ_BOX.innerHTML = (el.dataset.adj ? '<button type="button" class="di-adj">🕓 調整中</button>' : '') +
+      (el.dataset.redo ? `<button type="button" class="di-adj di-redo" data-redo="${el.dataset.redo}">🔁 ${el.dataset.redo}</button>` : '');
     ADJ_EL = el; ADJ_BOX.style.display = 'block';
     placeAdj();
     // 欄が消えた（一覧の中で直し終わって描き直した など）・ほかへ移ったら、すぐ消す（残ると隣の行の欄に重なる）
@@ -253,7 +259,7 @@
     ADJ_BOX.style.left = Math.max(4, Math.min(r.left, window.innerWidth - 120)) + 'px';
     ADJ_BOX.style.top = (r.bottom + 2) + 'px';
   }
-  document.addEventListener('focusin', (e) => { const t = e.target; if (t && t.matches && t.matches('input[data-adj]')) showAdj(t); else hideAdj(); });
+  document.addEventListener('focusin', (e) => { const t = e.target; if (t && t.matches && t.matches('input[data-adj], input[data-redo]')) showAdj(t); else hideAdj(); });
   document.addEventListener('focusout', (e) => { if (e.target === ADJ_EL) setTimeout(() => { if (document.activeElement !== ADJ_EL) hideAdj(); }, 0); });
   window.addEventListener('scroll', placeAdj, true);   // 画面が動いたら、欄の下に付いていく
   window.addEventListener('resize', placeAdj);

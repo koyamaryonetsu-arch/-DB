@@ -75,6 +75,7 @@
     'customer_memo', 'last_update_source', 'created_at', 'updated_at', 'title',   // title=案件名（客先にも見せる）
     'survey_adjusting',   // 調査日調整中（客先にも「調整中」と出す）
     'hold_flag', 'case_no',   // 保留の印（社内メモから DB が決める）・通し番号（2026-12-09）
+    'date_history',   // 前の回の調査日・見積り・作業日（再調査・再提出・再作業。2026-12-11）
     'origin', 'initial_report_at', 'due_exempt',   // 行の色（黄＝初動報告前・赤＝見積り遅れ。期日免除なら赤にしない）を客先の画面でも同じにする。免除の理由は渡さない
     'urgent', 'other_vendor', 'other_amount', 'other_rate'   // 🚩 緊急・他社案件（保守会社名・金額・利率）は TOHO にも見せる（2026-11-19）
   ].join(',');
@@ -414,7 +415,8 @@
   let tasksSupported = false;
   // cases.schedule_adjusting 列がDBに存在するか（日程調整中フラグ・同上）
   let scheduleAdjustSupported = false;
-  let initialReportSupported = false;   // 初動報告・期日免除・調査日調整中の列（SETUP_INITIAL_REPORT.sql）
+  let initialReportSupported = false;
+  let dateHistorySupported = false;   // 前の回の日付の列（SETUP_DATE_ROUNDS.sql。2026-12-11）   // 初動報告・期日免除・調査日調整中の列（SETUP_INITIAL_REPORT.sql）
   function scheduleAdjustAvailable() { return store.mode === 'local' || scheduleAdjustSupported; }
   // cases.payment_confirmed 列がDBに存在するか（入金 予定/確認・同上）
   let paymentConfirmedSupported = false;
@@ -461,6 +463,7 @@
     if (statusOverrideSupported) row.status_override = c.statusOverride ? c.statusOverride : null;
     if (tasksSupported) row.tasks = Array.isArray(c.tasks) ? c.tasks : [];
     if (scheduleAdjustSupported) row.schedule_adjusting = !!c.scheduleAdjusting;
+    if (dateHistorySupported) row.date_history = (c.dateHistory && typeof c.dateHistory === 'object') ? c.dateHistory : {};
     if (initialReportSupported && isPrivileged(currentUser)) {
       // origin は DB が登録の時に決める（ここでは送らない）
       row.initial_report_at = c.initialReportAt || null;
@@ -532,6 +535,7 @@
       c.tasks = [];
     }
     c.caseNo = r.case_no || '';   // 通し番号（会社ごと・受付日の順。DB が登録の時に付ける。2026-12-09）
+    if (Object.prototype.hasOwnProperty.call(r, 'date_history')) { dateHistorySupported = true; c.dateHistory = (r.date_history && typeof r.date_history === 'object') ? r.date_history : {}; }
     // 初動報告・期日免除・調査日調整中（SETUP_INITIAL_REPORT.sql）
     if (Object.prototype.hasOwnProperty.call(r, 'initial_report_at')) {
       initialReportSupported = true;
@@ -1758,7 +1762,7 @@
   const MEETING_FIELDS = new Set(['receivedDate', 'tcPerson', 'rPerson', 'category', 'title', 'content', 'customerMemo', 'surveyDate', 'certNumber', 'estimateName', 'estimateAmount', 'quoteDate', 'workStartDate', 'workEndDate', 'invoiceDate', 'paymentDate']);
   const MEETING_FORM_IDS = new Set([...MEETING_FIELDS, 'caseTitle', 'surveyTime', 'workStartTime', 'workEndTime', 'statusOverrideSel', 'paymentConfirmed']);
   const MEETING_COLS = ['received_date', 'tc_person', 'r_person', 'category', 'title', 'content', 'customer_memo', 'survey_date', 'survey_time', 'cert_number', 'estimate_name', 'estimate_amount', 'quote_date',
-    'work_start_date', 'work_start_time', 'work_end_date', 'work_end_time', 'invoice_date', 'payment_date', 'payment_confirmed', 'status_override', 'schedule_adjusting'];
+    'work_start_date', 'work_start_time', 'work_end_date', 'work_end_time', 'invoice_date', 'payment_date', 'payment_confirmed', 'status_override', 'schedule_adjusting', 'date_history'];
   function meetingContentOk(field) { return meetingActive(currentUser) && MEETING_FIELDS.has(field); }
   // 打合せモードでは、選んだ会社の案件だけを残し、社内情報は消しておく（念のため。保存では送らない）
   function meetingScrub(list) {
@@ -1872,22 +1876,40 @@
     // メモまたは内容に「保留」と記入されていたら最優先で 保留
     // 客先の画面には社内メモが無いので、DB が社内メモから決めた印（hold_flag）も見る（2026-12-09 菱熱は保留・客先は受付、とずれていた）
     const today = todayStr();
-    if (c.paymentDate && c.paymentConfirmed !== false) return '入金済'; // 確認済のみ入金済（予定は請求済のまま）
-    if (c.invoiceDate)  return '請求済';
+    const e = effDates(c);
+    // 作業完了日の月の翌月末を過ぎたら「完了」（請求・入金に関係なく。2026-12-11 小山さん）
+    if (e.workEndDate && today > endOfNextMonth(e.workEndDate)) return '完了';
+    if (e.paymentDate && c.paymentConfirmed !== false) return '入金済'; // 確認済のみ入金済（予定は請求済のまま）
+    if (e.invoiceDate)  return '請求済';
     // 見積り0円（無償対応）で作業開始日・終了日が入っていれば「完了」
-    if (isZeroAmount(c) && c.workStartDate && c.workEndDate) return '完了';
-    if (c.workEndDate)  return '対応済み';
-    if (c.workStartDate && c.workStartDate <= today) return '作業中';
+    if (isZeroAmount(c) && e.workStartDate && e.workEndDate) return '完了';
+    if (e.workEndDate)  return '対応済み';
+    if (e.workStartDate && e.workStartDate <= today) return '作業中';
     // 「保留」と書いてあっても、作業・請求・入金まで進んだら、そちらを出す（2026-12-11 先の工程の日付が入ったら自動の判定に戻る）
     if (hasHoldKeyword(c.memo) || hasHoldKeyword(c.content) || (!isPrivileged(currentUser) && c.holdFlag)) return '保留';
     if (c.scheduleAdjusting) return '日程調整中'; // 作業開始日に0（自動）
     // 見積り提出済は、見積り提出日と見積り金額の両方が入ってから（2026-12-09 金額が空で提出済になっていた）
-    if (c.quoteDate && c.quoteDate <= today && hasEstimateAmount(c)) return '見積り提出済';
+    if (e.quoteDate && e.quoteDate <= today && hasEstimateAmount(c)) return '見積り提出済';
     // 仕様検討中（見積りを出す前）: 内容に「仕様検討中」と書いてある時（2026-12-09）。見積りの期日は数えない
     if (/仕様検討中/.test(String(c.content || ''))) return '仕様検討中';
     if (c.surveyDate && c.surveyDate <= today)       return '見積り中';
     if (c.surveyAdjusting && !c.surveyDate)          return '調査日調整中';   // 初動報告で C工事（調査日を調整中）
     return '受付';
+  }
+  // ===== 2回目・3回目（再調査・再提出・再作業。2026-12-11） =====
+  //  c.dateHistory = { survey: [{d, t, at}], quote: [{d, amt, name, at}], work: [{s, st, e, et, at}] }（at＝押した日）
+  const CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+  const circ = (n) => (n >= 1 && n <= 20) ? CIRC[n - 1] : `(${n})`;
+  function roundHist(c, k) { const h = c && c.dateHistory && c.dateHistory[k]; return Array.isArray(h) ? h : []; }
+  function roundOf(c, k) { return roundHist(c, k).length + 1; }
+  function roundAt(c, k) { const h = roundHist(c, k); return h.length ? String(h[h.length - 1].at || '') : ''; }
+  // ステータスに使う日付: 再調査・再作業を押した日より前の、先の工程の日付は「前の回」なので使わない
+  function effDates(c) {
+    const sAt = roundAt(c, 'survey'), wAt = roundAt(c, 'work');
+    const after = (d, at) => (d && (!at || d >= at)) ? d : '';
+    const wCut = sAt > wAt ? sAt : wAt;
+    return { quoteDate: after(c.quoteDate, sAt), workStartDate: after(c.workStartDate, sAt), workEndDate: after(c.workEndDate, sAt),
+      invoiceDate: after(c.invoiceDate, wCut), paymentDate: after(c.paymentDate, wCut) };
   }
   function hasEstimateAmount(c) { return c.estimateAmount !== '' && c.estimateAmount != null && !isNaN(Number(c.estimateAmount)); }
   // 見積り金額が明示的に0円か（空欄は除外）
@@ -1903,6 +1925,116 @@
     const month = m === 12 ? 1 : m + 1; // 1-12
     const lastDay = new Date(year, month, 0).getDate(); // 1-indexed month の末日
     return `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+  }
+  let modalRoundPending = { survey: [], quote: [], work: [] };
+  const REDO_STAGE = { '再調査': 'survey', '再提出': 'quote', '再作業': 'work' };
+  // 前の回として残すもの（日付が無い時は null）
+  function redoEntry(v, stage) {
+    const at = todayStr();
+    if (stage === 'survey') return v.surveyDate ? { d: v.surveyDate, t: v.surveyTime || '', at } : null;
+    if (stage === 'quote') return (v.quoteDate || hasEstimateAmount(v)) ? { d: v.quoteDate || '', amt: hasEstimateAmount(v) ? Number(v.estimateAmount) : '', name: v.estimateName || '', at } : null;
+    return (v.workStartDate || v.workEndDate) ? { s: v.workStartDate || '', st: v.workStartTime || '', e: v.workEndDate || '', et: v.workEndTime || '', at } : null;
+  }
+  function clearStage(c, stage) {
+    if (stage === 'survey') { c.surveyDate = ''; c.surveyTime = ''; if (initialReportSupported) c.surveyAdjusting = true; }
+    else if (stage === 'quote') { c.quoteDate = ''; }   // 金額・見積り名は残す（新しい見積りで書き直す）
+    else { c.workStartDate = ''; c.workStartTime = ''; c.workEndDate = ''; c.workEndTime = ''; if (scheduleAdjustAvailable()) c.scheduleAdjusting = true; }
+  }
+  const STAGE_NAME = { survey: '調査', quote: '見積り', work: '作業' };
+  document.addEventListener('di-redo', (e) => {
+    const K = window.KARTE, label = e.detail && e.detail.label, stage = REDO_STAGE[label]; if (!stage) return;
+    if (!dateHistorySupported) { K.say('「' + label + '」を使うには、データベースの更新（SETUP_DATE_ROUNDS.sql）が必要です'); return; }
+    const el = e.target;
+    if (el.closest('#caseForm')) {
+      // 編集画面: 前の回は保存の時に残す。欄を空けて新しい日付を入れられるようにする
+      const c = cases.find((x) => String(x.id) === String($('caseId').value)) || {};
+      const rd = (id) => { const v = ($(id).value || '').trim(); return v === '調整中' || v === '0' ? '' : (parseSmartDate(v) || ''); };
+      const v = { surveyDate: rd('surveyDate'), surveyTime: $('surveyTime').value, quoteDate: rd('quoteDate'), estimateAmount: $('estimateAmount').value.replace(/[^\d]/g, ''), estimateName: $('estimateName').value,
+        workStartDate: rd('workStartDate'), workStartTime: $('workStartTime').value, workEndDate: rd('workEndDate'), workEndTime: $('workEndTime').value };
+      if (v.estimateAmount === '') delete v.estimateAmount;
+      const ent = redoEntry(v, stage);
+      if (!ent) { K.say('まだ' + STAGE_NAME[stage] + 'の日付が入っていないので、前の回として残すものがありません'); return; }
+      modalRoundPending[stage].push(ent);
+      // 再調査の時は、出していた見積り（提出日・金額）も前の回として残す（見積りも出し直しになるため）
+      if (stage === 'survey' && v.quoteDate) { modalRoundPending.quote.push(redoEntry(v, 'quote')); $('quoteDate').value = ''; }
+      if (stage === 'survey') { $('surveyDate').value = '調整中'; $('surveyTime').value = ''; }
+      else if (stage === 'quote') { $('quoteDate').value = ''; }
+      else { $('workStartDate').value = '調整中'; $('workEndDate').value = ''; $('workStartTime').value = ''; $('workEndTime').value = ''; }
+      renderRoundHist(c);
+      const n = roundOf(c, stage) + modalRoundPending[stage].length;
+      showToastLite(`${label}: 前の回を残します（保存した時）。${circ(n)}回目の日付を入れてください`);
+      return;
+    }
+    // 一覧の中: すぐ残して保存する
+    const td = el.closest('td[data-case-id]'); if (!td) return;
+    const c = cases.find((x) => String(x.id) === String(td.dataset.caseId)); if (!c) return;
+    el.dataset.redone = '1';
+    const ent = redoEntry(c, stage);
+    if (!ent) { K.say('まだ' + STAGE_NAME[stage] + 'の日付が入っていないので、前の回として残すものがありません'); render(); return; }
+    const before = Object.assign({}, c);
+    c.dateHistory = JSON.parse(JSON.stringify(c.dateHistory || {}));
+    c.dateHistory[stage] = roundHist(c, stage).concat([ent]);
+    if (stage === 'survey' && c.quoteDate) { c.dateHistory.quote = roundHist(c, 'quote').concat([redoEntry(c, 'quote')]); clearStage(c, 'quote'); }   // 再調査の時は、出していた見積りも前の回に
+    clearStage(c, stage);
+    autoClearOverride(c, before);
+    if (stage === 'quote' && c.statusOverride && c.statusOverride !== '取り下げ' && c.statusOverride !== '失注') c.statusOverride = '';
+    c.updatedAt = new Date().toISOString();
+    persistCase(c); render();
+    showToastLite(`${label}: 前の回（${circ(roundHist(c, stage).length)}）を残しました。${circ(roundOf(c, stage))}回目の日付を入れてください`);
+  });
+  // 編集画面: 欄の下に前の回（保存前に残すものも）
+  function renderRoundHist(c) {
+    const pend = modalRoundPending || {};
+    const all = (k) => roundHist(c, k).concat(pend[k] || []);
+    const line = (k, id, pick) => {
+      const el = $(id); if (!el) return;
+      const row = el.closest('.form-row') || el.parentNode;
+      let box = row.querySelector(`.rd-hist[data-for="${id}"]`);
+      const h = all(k);
+      if (!h.length) { if (box) box.remove(); return; }
+      if (!box) { box = document.createElement('div'); box.className = 'rd-hist'; box.dataset.for = id; row.appendChild(box); }
+      box.innerHTML = `今は ${circ(h.length + 1)}回目／前の回: ` + h.map((x, i) => `${circ(i + 1)}${escapeHtml(pick(x))}`).join('　');
+    };
+    line('survey', 'surveyDate', (x) => x.d ? fmtDateShort(x.d) : '—');
+    line('quote', 'quoteDate', (x) => (x.d ? fmtDateShort(x.d) : '—') + (x.amt !== '' && x.amt != null ? ' ' + formatThousands(x.amt) + '円' : ''));
+    line('quote', 'estimateAmount', (x) => (x.amt !== '' && x.amt != null ? formatThousands(x.amt) + '円' : '—') + (x.name ? '（' + x.name + '）' : ''));
+    line('work', 'workStartDate', (x) => x.s ? fmtDateShort(x.s) : '—');
+    line('work', 'workEndDate', (x) => x.e ? fmtDateShort(x.e) : '—');
+  }
+  // 一覧の②を押した時: 前の回を全部見せる
+  function openRoundHistory(c) {
+    const out = [`${shortTheaterName(c.theater) || ''}　${c.title || ''}`];
+    const sec = (k, title, fmt, cur) => {
+      const h = roundHist(c, k); if (!h.length) return;
+      out.push('', `■ ${title}`);
+      h.forEach((x, i) => out.push(`${circ(i + 1)} ${fmt(x)}`));
+      out.push(`${circ(h.length + 1)} ${cur}（今）`);
+    };
+    sec('survey', '調査日', (x) => x.d ? fmtDateShort(x.d) : '—', c.surveyDate ? fmtDateShort(c.surveyDate) : (c.surveyAdjusting ? '調整中' : '—'));
+    sec('quote', '見積り', (x) => `${x.d ? fmtDateShort(x.d) : '—'}　${x.amt !== '' && x.amt != null ? formatThousands(x.amt) + '円' : '—'}${x.name ? '　' + x.name : ''}`,
+      `${c.quoteDate ? fmtDateShort(c.quoteDate) : '—'}　${hasEstimateAmount(c) ? formatThousands(c.estimateAmount) + '円' : '—'}`);
+    sec('work', '作業日', (x) => `${x.s ? fmtDateShort(x.s) : '—'}〜${x.e ? fmtDateShort(x.e) : '—'}`, `${c.workStartDate ? fmtDateShort(c.workStartDate) : (c.scheduleAdjusting ? '調整中' : '—')}〜${c.workEndDate ? fmtDateShort(c.workEndDate) : '—'}`);
+    window.KARTE.say(out.join('\n'));
+  }
+  // 調査日の期日を数え始める日: 初動報告の日（無ければ受付日）。再調査を押した時は、その日から（2026-12-11）
+  function surveyDueBase(c) {
+    const b = (c.initialReportAt ? String(c.initialReportAt).slice(0, 10) : '') || c.receivedDate || '';
+    const r = roundAt(c, 'survey');
+    return r && r > b ? r : b;
+  }
+  // 一覧の日付の欄: 2回目からは日付の横に②、下に前の回の日付（①11/5 など）（2026-12-11）
+  function roundCell(c, k, html, which) {
+    const h = roundHist(c, k); if (!h.length) return html;
+    const pick = (x) => k === 'work' ? (which === 'e' ? x.e : x.s) : x.d;
+    const past = h.map((x, i) => `${circ(i + 1)}${pick(x) ? escapeHtml(fmtDateShort(pick(x))) : '—'}`).join(' ');
+    return `${html}${html ? ' ' : ''}<span class="rd-n">${circ(h.length + 1)}</span><span class="rd-past">${past}</span>`;
+  }
+  // ステータスの表示に回数を付ける（2回目から。調査日調整中②・見積り提出済②・日程調整中② など）
+  const ROUND_STAGE = { '調査日調整中': 'survey', '見積り中': 'survey', '見積り提出済': 'quote', '日程調整中': 'work', '作業中': 'work', '対応済み': 'work' };
+  function statusLabelOf(c, st) {
+    st = st || statusOf(c);
+    const k = ROUND_STAGE[st], n = k ? roundOf(c, k) : 1;
+    return statusDisplayLabel(st) + (n >= 2 ? circ(n) : '');
   }
   function statusDisplayLabel(code) {
     const map = isPrivileged(currentUser) ? ROLE_STATUS.ryo : ROLE_STATUS.toho;
@@ -2202,7 +2334,7 @@
     if (!c.surveyDate) {
       // オレンジは「受付」「調査日調整中」の案件だけ。見積り中など先に進んだ案件で調査日が空なら、色は付けず「調査日が空」と出す
       if (st !== '受付' && st !== '調査日調整中') return '';
-      const base = (c.initialReportAt ? String(c.initialReportAt).slice(0, 10) : '') || c.receivedDate;
+      const base = surveyDueBase(c);
       if (base && businessDaysBetween(base, today) > DUE_DAYS) return 'row-orange';
       return '';
     }
@@ -3915,16 +4047,17 @@
     if (!cls && !c.surveyDate && DELAY_CATEGORIES.has(c.category) && ['見積り中', '見積り提出済', '作業中', '日程調整中'].indexOf(st) !== -1 && !/繰越/.test([c.theater, c.title, c.content, c.estimateName].join(' ')))
       return '<span class="late-days ex" title="ステータスは先に進んでいますが、調査日が入っていません。調査日を入れると、見積りの期日（赤）も分かります">調査日が空</span>';
     if (cls === 'row-orange') {
-      const base = c.initialReportAt ? String(c.initialReportAt).slice(0, 10) : c.receivedDate;
+      const base = surveyDueBase(c);
       const n = businessDaysBetween(base, today);
-      return `<span class="late-days o" title="${c.initialReportAt ? '初動報告' : '受付'}の翌日から平日${n}日たっても調査日が決まっていません">${c.initialReportAt ? '報告' : '受付'}から${n}日</span>`;
+      const lb = roundAt(c, 'survey') && base === roundAt(c, 'survey') ? '再調査' : (c.initialReportAt ? '初動報告' : '受付');
+      return `<span class="late-days o" title="${lb}の翌日から平日${n}日たっても調査日が決まっていません">${lb === '初動報告' ? '報告' : lb}から${n}日</span>`;
     }
     return '';
   }
   function buildStatusCell(c) {
     const statusCode = statusOf(c);
     const manualStatus = isStatusManual(c) && isPrivileged(currentUser);   // 白い字（手で選んだ印）は菱熱の画面だけ（2026-12-09）
-    const statusHtml = `<span class="status-badge status-${escapeHtml(statusCode)}${manualStatus ? ' manual' : ''}">${escapeHtml(statusDisplayLabel(statusCode))}</span>` + lateDaysHtml(c);
+    const statusHtml = `<span class="status-badge status-${escapeHtml(statusCode)}${manualStatus ? ' manual' : ''}">${escapeHtml(statusLabelOf(c, statusCode))}</span>` + lateDaysHtml(c);
     return (isPrivileged(currentUser) || meetingActive(currentUser))
       ? `<td class="col-status status-cell" data-colkey="status" data-case-id="${escapeHtml(c.id)}" data-label="ステータス"><span class="status-pick" data-action="status-edit" data-id="${escapeHtml(c.id)}" title="クリックでステータスを変更（先頭の「自動」で自動判定に戻ります）">${statusHtml}</span></td>`
       : `<td class="col-status status-cell" data-colkey="status" data-label="ステータス">${statusHtml}</td>`;
@@ -4049,16 +4182,16 @@
         ${editableTd(c, 'title', escapeHtml(c.title || ''), 'col-title' + (isPrivileged(currentUser) && statusOf(c) === '見積り中' ? ' quote-blink' : ''))}
         ${editableTd(c, 'content', dupBadgeHtml(c) + escapeHtml(c.content), 'content-cell')}
         ${editableTd(c, 'customerMemo', escapeHtml(c.customerMemo), 'col-customer-memo')}
-        ${editableTd(c, 'surveyDate', c.surveyDate ? escapeHtml(fmtDateTime(c.surveyDate, c.surveyTime)) : (c.surveyAdjusting ? '<span class="adj">調整中</span>' : ''))}
+        ${editableTd(c, 'surveyDate', roundCell(c, 'survey', c.surveyDate ? escapeHtml(fmtDateTime(c.surveyDate, c.surveyTime)) : (c.surveyAdjusting ? '<span class="adj">調整中</span>' : '')))}
         ${certHtml}
         ${editableTd(c, 'estimateName', escapeHtml(c.estimateName))}
-        ${editableTd(c, 'estimateAmount', fmtAmount(c.estimateAmount))}
+        ${editableTd(c, 'estimateAmount', (roundOf(c, 'quote') >= 2 ? `<button type="button" class="rd-btn" data-rdhist="${escapeHtml(c.id)}" title="前の回の見積り（金額）を見る">${circ(roundOf(c, 'quote'))}</button>` : '') + fmtAmount(c.estimateAmount))}
         <td class="col-tax" data-colkey="tax" data-label="見積り金額(税込)">${fmtAmount(taxIncludedAmount(c.estimateAmount))}</td>
         ${otherTds(c)}
-        ${editableTd(c, 'quoteDate', fmtDateShort(c.quoteDate))}
-        ${editableTd(c, 'workStartDate', c.workStartDate ? escapeHtml(fmtDateTime(c.workStartDate, c.workStartTime)) : ((c.surveyAdjusting || c.scheduleAdjusting) ? '<span class="adj">調整中</span>' : ''))}
+        ${editableTd(c, 'quoteDate', roundCell(c, 'quote', fmtDateShort(c.quoteDate)))}
+        ${editableTd(c, 'workStartDate', roundCell(c, 'work', c.workStartDate ? escapeHtml(fmtDateTime(c.workStartDate, c.workStartTime)) : ((c.surveyAdjusting || c.scheduleAdjusting) ? '<span class="adj">調整中</span>' : ''), 's'))}
         ${workappTd(c)}
-        ${editableTd(c, 'workEndDate', c.workEndDate ? escapeHtml(fmtDateTime(c.workEndDate, c.workEndTime)) : ((c.surveyAdjusting || c.scheduleAdjusting) ? '<span class="adj">調整中</span>' : ''))}
+        ${editableTd(c, 'workEndDate', roundCell(c, 'work', c.workEndDate ? escapeHtml(fmtDateTime(c.workEndDate, c.workEndTime)) : ((c.surveyAdjusting || c.scheduleAdjusting) ? '<span class="adj">調整中</span>' : ''), 'e'))}
         ${editableTd(c, 'invoiceDate', fmtDateShort(c.invoiceDate))}
         ${payCell}
         ${editableTd(c, 'memo', escapeHtml(c.memo), 'col-memo')}
@@ -4311,6 +4444,7 @@
     }
     el.className = 'inline-edit' + (cfg.type === 'date' ? ' smart-date' : '');
     if (['surveyDate', 'workStartDate', 'workEndDate'].indexOf(field) !== -1) el.dataset.adj = '1';   // 欄の下に「調整中」（2026-12-11）
+    if (realPrivileged(currentUser)) { const rl = { surveyDate: '再調査', quoteDate: '再提出', workStartDate: '再作業', workEndDate: '再作業' }[field]; if (rl) el.dataset.redo = rl; }   // 欄の下に「再調査」など
     // 日付セルは編集中は「2026/1/9（金）」で表示
     el.value = cfg.type === 'date' ? fmtDateIn(oldVal)
       : (cfg.type === 'number' ? formatThousands(oldVal) : oldVal);
@@ -4325,6 +4459,7 @@
     let advance = false;   // Enterで右の項目へ移動
     const commit = () => {
       if (done || reEditing) return;
+      if (el.dataset.redone) { done = true; return; }   // 再調査・再提出・再作業で直した（2026-12-11）
       let newVal = el.value;
       if (typeof newVal === 'string') newVal = newVal.trim();
       if (field === 'rPerson') {
@@ -4598,6 +4733,7 @@
     $('modal').classList.remove('hidden');
     // ⑦ 右から出るパネル: 見出しの下に状態・劇場名、一覧では編集中の行に色を付ける
     renderModalSub(caseObj, isCalEdit);
+    modalRoundPending = { survey: [], quote: [], work: [] }; renderRoundHist(caseObj);
     markEditingRow(caseObj ? caseObj.id : null);
     document.body.classList.add('drawer-open');
     modalSnapshot = caseFormSnapshot();
@@ -4946,7 +5082,7 @@
     const st = statusOf(caseObj);
     const parts = [
       caseObj.caseNo ? `<span class="case-no" title="案件の通し番号（会社ごと・受付日の順）">No. ${escapeHtml(caseNoLabel(caseObj))}</span>` : '',
-      `<span class="status-badge status-${escapeHtml(st)}">${escapeHtml(statusDisplayLabel(st))}</span>`,
+      `<span class="status-badge status-${escapeHtml(st)}">${escapeHtml(statusLabelOf(caseObj, st))}</span>`,
       lateDaysHtml(caseObj),
       `<span>${escapeHtml(shortTheaterName(caseObj.theater) || '')}</span>`
     ];
@@ -6479,7 +6615,7 @@
           <div class="m-l3"><span>${nextPlanHtml(c)}</span>${amt}${nTask ? `<span>タスク <b>${nTask}</b></span>` : ''}</div>`;
       }
       return `<div class="m-card ${cls}" role="button" tabindex="0" data-mcase="${escapeHtml(c.id)}">
-        <span class="m-l1">${c.urgent ? '<span class="urgent-flag" title="コードレッド">🚩</span>' : ''}${coTag}<span class="m-th">${escapeHtml(shortTheaterName(c.theater) || '（劇場名なし）')}</span><span class="status-badge status-${escapeHtml(st)}">${escapeHtml(statusDisplayLabel(st))}</span><span class="m-rp">${escapeHtml(c.rPerson || '')}</span></span>
+        <span class="m-l1">${c.urgent ? '<span class="urgent-flag" title="コードレッド">🚩</span>' : ''}${coTag}<span class="m-th">${escapeHtml(shortTheaterName(c.theater) || '（劇場名なし）')}</span><span class="status-badge status-${escapeHtml(st)}">${escapeHtml(statusLabelOf(c, st))}</span><span class="m-rp">${escapeHtml(c.rPerson || '')}</span></span>
         ${taskMode ? '' : ''}${body.replace('<div class="m-l3">', `<div class="m-l3">${needsApprovalNo(c) ? `<span class="cat-approval" title="見積り金額（税抜）が3万円以上：決裁番号が必要">${escapeHtml(c.category || '要決裁番号')}</span>` : ''}${lateDaysHtml(c)}${dup}`)}
       </div>`;
     }).join('');
@@ -8945,6 +9081,15 @@
       data.paymentConfirmed = true;
     }
     // 既存の statusOverride / tasks / 配分 などフォーム外の項目は保持（マージ）
+    // 再調査・再提出・再作業で残した前の回（2026-12-11）
+    const pend = modalRoundPending || {};
+    if (dateHistorySupported && ['survey', 'quote', 'work'].some((k) => (pend[k] || []).length)) {
+      const h = JSON.parse(JSON.stringify((prev && prev.dateHistory) || {}));
+      ['survey', 'quote', 'work'].forEach((k) => { if ((pend[k] || []).length) h[k] = (Array.isArray(h[k]) ? h[k] : []).concat(pend[k]); });
+      data.dateHistory = h;
+      if ((pend.quote || []).length && prev && prev.statusOverride && prev.statusOverride !== '取り下げ' && prev.statusOverride !== '失注' && (data.statusOverride === undefined || data.statusOverride === prev.statusOverride)) data.statusOverride = '';
+    }
+    modalRoundPending = { survey: [], quote: [], work: [] };
     const saved = Object.assign({}, prev || {}, data);
     autoClearOverride(saved, prev);
     waAfterDates(saved, prev);
@@ -8958,6 +9103,9 @@
   });
 
   $('casesBody').addEventListener('click', (e) => {
+    // 前の回の見積り・日付（②など）を見る（2026-12-11）
+    const rh = e.target.closest('[data-rdhist]');
+    if (rh) { e.stopPropagation(); const c = cases.find((x) => String(x.id) === String(rh.dataset.rdhist)); if (c) openRoundHistory(c); return; }
     // 客先のベル（通知メールの ON/OFF）
     const bell = e.target.closest('[data-bell]');
     if (bell) { e.stopPropagation(); toggleBell(bell.dataset.bell); return; }
