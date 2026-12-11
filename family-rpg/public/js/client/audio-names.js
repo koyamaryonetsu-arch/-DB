@@ -200,6 +200,11 @@ export const TRACK_NAMES = {
   c12_waidam: '赤青黄の大マシン',
   c12_flow: '流れだした水',
   c12_bubble: 'ぷくぷくあわロボ',
+  // 第4部 F班: 第4部 第1章 第4幕（audio-c12d.js。ボスの 名前・この あとの 話は 出さない）
+  c12_mt: 'みなもとの山',
+  c12_gabryu: '湖のぬしの目覚め',
+  c12_promise: '分け合う水',
+  c12_ch1_end: '旅は続く',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）
