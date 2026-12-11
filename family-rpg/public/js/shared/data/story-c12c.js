@@ -304,7 +304,8 @@ function flowScene() {
 }
 
 // ───── 5 かれ川の 村の 井戸が あふれる・王は おこって いる ─────
-function endScene() {
+//   act3Obj … さいごの 目標（第4幕が 開くと「続きは…」の ない 文。data/story-c12.js）
+function endScene(act3Obj = C12C_OBJ.act3) {
   const V = VILLAGE_POS12C, Q = { x: V.well.x, y: V.well.y + 3 };
   return [
     ['bgm', null],
@@ -332,24 +333,24 @@ function endScene() {
     ['remove', 'sui_e'], ['remove', 'mio_e'],
     ['flag', C12C.act3], ['sync'],
     ['look'],
-    ['objective', C12C_OBJ.act3],
+    ['objective', act3Obj],
     ['bgm', 'resume'],
   ];
 }
 
 // ───── 人・しらべる 物 ─────
-function grannyTalk(x) {
+const grannyTalk = (act3Obj) => (x) => {
   if (x.flag(C12C.act3)) return S(SUI, '井戸の水で、お茶を、いれたよ。\n…ミオと、のむお茶は、おいしいのう。');
-  if (x.flag(C12C.flow)) return endScene();
+  if (x.flag(C12C.flow)) return endScene(act3Obj);
   if (x.flag(C12C.mio)) return S(SUI, 'ミオに、会えたかい。\n…そうかい、そうかい。');
   if (x.flag(C12C.village)) return S(SUI, 'ミオに、会ったら、\nばあちゃんは、元気じゃと、伝えておくれ。');
   return S(SUI, 'まあまあ、旅の人かい。');
-}
-function wellTalk(x) {
+};
+const wellTalk = (act3Obj) => (x) => {
   if (x.flag(C12C.act3)) return N('井戸から、すんだ水が、\nこんこんと、湧き出ている。');
-  if (x.flag(C12C.flow)) return endScene();
+  if (x.flag(C12C.flow)) return endScene(act3Obj);
   return N('空っぽの、井戸だ。\nのぞきこんでも、底は、からから。');
-}
+};
 function mioTalk(x) {
   if (x.flag(C12C.act3)) return S(MI, 'しばらく、おばあちゃんの家に、いるの。\n…王様と、ちゃんと、話してね。');
   if (x.flag(C12C.flow)) return S(MI, 'おばあちゃんの村…\n水、もどったかな。');
@@ -395,7 +396,8 @@ const AFOLK = [
 
 // ───── だいほん ─────
 //   open … 幕が 開いて いるか（maps/c12c-flags.js の PART4_C12C_OPEN）。false の 間は 港の 東の さくも 今の まま
-export function c12cScripts(title, open, SCRIPTS0 = {}) {
+//   act3Obj … 第3幕の さいごの 目標の 文（第4幕が 開くと かわる。data/story-c12.js）
+export function c12cScripts(title, open, SCRIPTS0 = {}, act3Obj = C12C_OBJ.act3) {
   const old = (id) => SCRIPTS0[id];
   const going = (x) => open && x.flag(C12C_ACT0);
   const out = {
@@ -408,8 +410,8 @@ export function c12cScripts(title, open, SCRIPTS0 = {}) {
       return N('この先、かれ川の道。\n水の国の都へ、続いている。');
     },
     c12c_village_event: (x) => (open && x.flag(C12C.start) && !x.flag(C12C.village) ? villageScene() : []),
-    c12c_well: wellTalk,
-    c12c_granny: grannyTalk,
+    c12c_well: wellTalk(act3Obj),
+    c12c_granny: grannyTalk(act3Obj),
     c12c_chief: (x) => S('村長のカワベ', x.flag(C12C.flow) ? '井戸に、水が、もどった…！\n村の、みんなを代表して、お礼を言う。' : '都に、何度も、水をたのみに、行った。\n…でも、門前ばらいじゃ。'),
     c12c_inn: (x) => innSteps('宿屋のおじさん', 600, x),
     ...Object.fromEntries(VFOLK.map(([who, fn], i) => [`c12c_vfolk${i + 1}`, (x) => S(who, fn(x))])),
@@ -433,7 +435,7 @@ export function c12cScripts(title, open, SCRIPTS0 = {}) {
     c12c_waidam_event: (x) => (x.flag(C12C.king) && !x.flag(C12C.waidam) ? waidamScene(!seenTalk(x, 'waidam')) : []),
     c12c_panel: panelTalk,
     c12c_panel_small: () => N('ランプが、ちかちかと、光っている。'),
-    c12c_end_event: (x) => (x.flag(C12C.flow) && !x.flag(C12C.act3) ? endScene() : []),
+    c12c_end_event: (x) => (x.flag(C12C.flow) && !x.flag(C12C.act3) ? endScene(act3Obj) : []),
   };
   // 中ボス・ボスは 2回めから 話を 短く（キャラに 見えない しるし。セーブしない）
   for (const k of ['c12c_bubble_event', 'c12c_waidam_event']) {
@@ -492,12 +494,13 @@ export const CH12C_PROGRESS = [[C12C_ACT0, C12C_OBJ.go], ...['start', 'village',
 
 // ───── story-c12.js の applyCh12 から: だいほんを まぜる ─────
 //   title … 題の 画面の だいほん / open … 幕が 開いて いるか（PART4_C12C_OPEN）
+//   act3Obj … 第3幕の さいごの 目標の 文（第4幕が 開くと かわる。data/story-c12.js）
 const WRAPPED = ['c12b_gate_sign'];
 const OLD = new WeakMap();
-export function applyCh12c(SCRIPTS, STORY_SCRIPTS, { title = c12cTitleSteps, open = false } = {}) {
+export function applyCh12c(SCRIPTS, STORY_SCRIPTS, { title = c12cTitleSteps, open = false, act3Obj = C12C_OBJ.act3 } = {}) {
   // 前の 台本を つつむ（2回 まぜても、もとの 台本を 1回だけ つつむ）
   if (!OLD.has(SCRIPTS)) OLD.set(SCRIPTS, Object.fromEntries(WRAPPED.map((k) => [k, SCRIPTS[k]])));
-  Object.assign(SCRIPTS, c12cScripts(title, open, OLD.get(SCRIPTS)));
+  Object.assign(SCRIPTS, c12cScripts(title, open, OLD.get(SCRIPTS), act3Obj));
   for (const id of CH12C_STORY_SCRIPTS) STORY_SCRIPTS.add(id);
   // 港の 東の かんばんは、幕が 開いた あとだけ 場面 0 に なる（閉じて いる 間は 今の まま）
   if (open) STORY_SCRIPTS.add('c12b_gate_sign');

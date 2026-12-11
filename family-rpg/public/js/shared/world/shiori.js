@@ -41,6 +41,8 @@ import { C12A, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js';
 import { C12B, C12B_ACT_TITLE } from '../maps/c12b-flags.js';
 // 第122回 A班: 第4部 第1章 第3幕（maps/c12c-flags.js）
 import { C12C, C12C_ACT_TITLE } from '../maps/c12c-flags.js';
+// 第123回 A班: 第4部 第1章 第4幕（maps/c12d-flags.js）
+import { C12D, C12D_ACT_TITLE } from '../maps/c12d-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -132,6 +134,8 @@ export const CHAPTERS = [
       { n: 2, start: C12B.start, title: C12B_ACT_TITLE, seen: C12B.start, clear: C12B.act2 },
       // 第122回 A班: 第3幕（しおさいの 港の 東の さくで 題の 画面を 見た あと。maps/c12c-flags.js）
       { n: 3, start: C12C.start, title: C12C_ACT_TITLE, seen: C12C.start, clear: C12C.act3 },
+      // 第123回 A班: 第4幕（水の 都の 城で 王の 話を 聞いて 題の 画面を 見た あと。maps/c12d-flags.js）。第1章の さいごの 幕（クリアで「第4部 第1章」の クリア）
+      { n: 4, start: C12D.start, title: C12D_ACT_TITLE, seen: C12D.start, clear: C12D.act4, chapterClear: true },
     ],
   },
 ];
@@ -166,8 +170,10 @@ export function storyPlace(c) {
   const actTitle = act?.title && f(act.seen) ? act.title : '';
   const parts = [ch.n === 0 ? '' : PART_NAMES[ch.part], chName, act ? `第${act.n}幕` : ''].filter(Boolean);
   // 第104回 A班: 部の さいごの 幕を クリアした 後は「第3部」の クリア
-  const label = act?.partClear && cleared ? PART_NAMES[ch.part] : parts.join(' ');
-  return { part: ch.n === 0 ? 0 : ch.part, chapter: ch.n, act: act?.n || 0, label, title, actTitle, cleared, ...(act?.partClear && cleared ? { partClear: true } : {}) };
+  // 第123回 A班: 章の さいごの 幕（chapterClear）を クリアした 後は「第4部 第1章」の クリア（幕の 番号を 出さない）
+  const chClear = !!act?.chapterClear && cleared;
+  const label = act?.partClear && cleared ? PART_NAMES[ch.part] : chClear ? parts.slice(0, -1).join(' ') : parts.join(' ');
+  return { part: ch.n === 0 ? 0 : ch.part, chapter: ch.n, act: act?.n || 0, label, title, actTitle, cleared, ...(act?.partClear && cleared ? { partClear: true } : {}), ...(chClear ? { chapterClear: true } : {}) };
 }
 
 // 物語の つぎ（目標の 文・仲間の ひとこと・場所）

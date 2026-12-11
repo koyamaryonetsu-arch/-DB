@@ -801,6 +801,10 @@ export function gameFiles() {
     'public/js/shared/maps/c12c-flags.js', 'public/js/shared/maps/c12c-names.js', 'public/js/shared/data/story-c12c.js', 'public/js/shared/maps/c12c.js',
     'public/js/shared/maps/c12c-rows.js', 'public/js/client/render/c12c-npc-art.js', 'public/js/client/render/tiles-c12c.js',
     'public/js/shared/data/sidequests-work13.js', 'public/js/shared/maps/work-quests13.js',
+    // 第123回 A班: 第4部 第1章 第4幕「みなもとの約束」（世界と 物語）・お仕事いらい 53〜55（かりの 戦い c12d-stub.js は テストと 道具だけ）
+    'public/js/shared/maps/c12d-flags.js', 'public/js/shared/maps/c12d-names.js', 'public/js/shared/data/story-c12d.js', 'public/js/shared/maps/c12d.js',
+    'public/js/shared/maps/c12d-rows.js', 'public/js/client/render/c12d-npc-art.js', 'public/js/client/render/tiles-c12d.js', 'public/js/shared/data/items-c12d-key.js',
+    'public/js/shared/data/c12d-stub.js', 'public/js/shared/data/sidequests-work14.js', 'public/js/shared/maps/work-quests14.js',
     // 第101回 F班: 第3部 第3章 第1幕の 曲
     'public/js/client/audio-c11a.js',
     // 第102回 F班: 第3部 第3章 第2幕の 曲

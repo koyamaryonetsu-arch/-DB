@@ -64,6 +64,8 @@ import { attachC12a } from './c12a.js';
 import { attachC12b } from './c12b.js';
 // 第122回 A班: 第4部 第1章 第3幕「水をためる国」（maps/c12c.js）
 import { attachC12c } from './c12c.js';
+// 第123回 A班: 第4部 第1章 第4幕「みなもとの約束」（maps/c12d.js）
+import { attachC12d } from './c12d.js';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -402,6 +404,8 @@ function buildMaps() {
   attachC12b(maps);
   // 第4部 第1章 第3幕: かれ川の 道・かれ川の 村・水の 都・大ダム・制御室・しおさいの 港の 東の さくと 川（maps/c12c.js。第2幕の あと）
   attachC12c(maps);
+  // 第4部 第1章 第4幕: 城の 古い 部屋・みなもとの 山・みなもと湖・都の 階段と 約束の 石・かれ川の 道の 山の 入口（maps/c12d.js。第3幕の あと）
+  attachC12d(maps);
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);
   // 第92回 D班: 第2幕の あとの より道と お仕事いらい 39〜41（大地の下が できた あと。maps/c9bd-side.js）

@@ -61,7 +61,7 @@ async function rewarded(c, qd, talk) {
 // ───── しくみ ─────
 test('しくみ: 3つの 新しい たのまれごと（第66回の 伝説の 職業に つながる 系統・18〜26 と 重ならない）・今の 時代の まだ いらいの ない 場所・c8_abyss の あとだけ', () => {
   assert.equal(WORK5_QUESTS.length, 3);
-  assert.equal(FAMILY_QUESTS.length, 52); // 第75回: 30〜32・第80回: 33〜35・第90回: 36〜38・第92回: 39〜41・第94回: 42・43・第120回: 44〜46・第121回: 47〜49・第122回: 50〜52 が うしろに ふえた
+  assert.equal(FAMILY_QUESTS.length, 55); // 第75回: 30〜32・第80回: 33〜35・第90回: 36〜38・第92回: 39〜41・第94回: 42・43・第120回: 44〜46・第121回: 47〜49・第122回: 50〜52・第123回: 53〜55 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(26, 29), WORK5_QUESTS);
   assert.deepEqual(FAMILY_QUESTS.slice(23, 26), WORK4_QUESTS);
   assert.deepEqual(WORK5_QUESTS.map((x) => x.roots), [['sword_master', 'magic_swordsman'], ['black_org'], ['shachiku']]);
@@ -265,7 +265,7 @@ test('お仕事いらい板: c8_abyss の 前は 26まい（5ページ）・あ�
   assert.equal(boardPages(before), 5);
   assert.equal(boardList(after).length, 29);
   assert.equal(boardPages(after), 5);
-  assert.equal(boardPages(), 9); // 第75回: ぜんぶ（32まい）は 6ページ・第80回: 35まいでも 6ページ・第90回: 38まいで 7ページ・第94回: 43まいで 8ページ・第121回: 49まいで 9ページ・第122回: 52まいでも 9ページ
+  assert.equal(boardPages(), 10); // 第75回: ぜんぶ（32まい）は 6ページ・第80回: 35まいでも 6ページ・第90回: 38まいで 7ページ・第94回: 43まいで 8ページ・第121回: 49まいで 9ページ・第122回: 52まいでも 9ページ・第123回: 55まいで 10ページ
   const { bot, c } = await setup(744, { flags: OPEN });
   const qd = W.ice;
   const map = npcAnywhere(qd.npc).map;
