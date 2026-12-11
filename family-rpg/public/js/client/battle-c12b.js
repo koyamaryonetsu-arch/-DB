@@ -8,7 +8,6 @@ import { monsterCanvas } from './render/monsters.js';
 
 // 大きく なった ウズーラの え（render/c12b-art.js。2倍の こまかさ で かいて ある）
 export const UZURA_BIG_ART = 'c12b_uzura_big';
-export const UZURA_BIG_FINE = 2;
 // 全体の 技は がめんの まん中に 大きく（client/battle-ch4.js の SCREEN_ANIMS）
 export const C12B_SCREEN_ANIMS = ['c12b_spin', 'c12b_wave', 'c12b_flash', 'c12b_song', 'c12w_glare', 'c12u_dark', 'c12u_wave', 'c12u_whirl'];
 // 味方が 受ける 時の えんしゅつ（client/battle-ch4.js の ALLY_FX）
@@ -40,13 +39,8 @@ export function c12bSprite(c, frame) {
     return monsterCanvas(C12B_UZURA, 4 + f);
   }
   if (c.big12b) {
-    const img = monsterCanvas(UZURA_BIG_ART, (c.neck12b ? 0 : 2) + f);
-    // 2倍の こまかさで かいた え（見た目は 半分の 大きさ。monsters.js の artScale と おなじ）
-    if (!img.fine12b) {
-      img.res = (img.res || 1) * UZURA_BIG_FINE;
-      img.fine12b = true;
-    }
-    return img;
+    // 2倍の こまかさで かいた え（見た目は 半分の 大きさ。数えない 形の 魔物 c12b_uzura_big の artScale 0.5 … monsters-c12b.js）
+    return monsterCanvas(UZURA_BIG_ART, (c.neck12b ? 0 : 2) + f);
   }
   if (c.neck12b === 0) return monsterCanvas(C12B_UZURA, 2 + f);
   return null;

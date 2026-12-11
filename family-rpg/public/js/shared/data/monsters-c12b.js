@@ -179,6 +179,14 @@ export const MONSTERS_C12B = {
   },
 };
 
+// 大きく なった ウズーラの え（client/render/c12b-art.js の c12b_uzura_big）の 細かさだけを 持つ、数えない 形の 魔物
+//   （図鑑・魔物の 数・配合に 出ない … Object.keys に 出ない。monsters.js が addC12bHidden を よぶ。render/monsters.js の artScale を 使う ため）
+export const C12B_UZURA_BIG = 'c12b_uzura_big';
+export function addC12bHidden(table) {
+  if (Object.prototype.hasOwnProperty.call(table, C12B_UZURA_BIG)) return;
+  Object.defineProperty(table, C12B_UZURA_BIG, { value: { name: UZURA_NAME, lv: 131, artScale: 0.5, noBefriend: true, hidden: true }, enumerable: false, configurable: true, writable: true });
+}
+
 // 素材の ドロップ（loot.js の MAT_DROPS に まぜる。今の 素材だけ）
 export const C12B_MAT_DROPS = {
   c12b_jelly: ['ice_crystal', 3],
