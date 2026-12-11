@@ -193,6 +193,13 @@ export const TRACK_NAMES = {
   c12_eels: 'にょろにょろ二重奏',
   c12_shiosai: 'しおさいの港',
   c12_mermaid: 'もどってきた歌声',
+  // 第4部 F班: 第4部 第1章 第3幕（audio-c12c.js。わる者・ボスの 名前・この あとの 話は 出さない）
+  c12_dryriver: 'かれ川の道',
+  c12_aqua: '水の都',
+  c12_dam: '大ダムの歯車',
+  c12_waidam: '赤青黄の大マシン',
+  c12_flow: '流れだした水',
+  c12_bubble: 'ぷくぷくあわロボ',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

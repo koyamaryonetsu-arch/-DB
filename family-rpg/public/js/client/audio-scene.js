@@ -327,6 +327,10 @@ export function towerIntensity(stage) {
   return Math.round((n / (TOWER_STAGES - 1)) * 1000) / 1000;
 }
 
+// 第4部 第1章 第3幕 F班: はかせの マシンの ボディの 色 waidamForm（B班の 戦いの pub。1 赤・2 青・3 黄）→ だん 0〜2。
+//   曲 c12_waidam は 色が かわる たびに 1だん 上がる（docs/plan-part4.md の「実装メモ（第3幕 F班 … 曲）」）
+addFormKey('waidamForm');
+
 // 形態の しるしが ない 魔物は null
 function formStage(c) {
   let n = null;
