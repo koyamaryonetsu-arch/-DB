@@ -3156,3 +3156,9 @@ html body #caseForm .form-sec.sec-closed { padding-bottom: 0; }
 .di-adj-pop { position: fixed; z-index: 3000; display: none; }
 .di-adj { font-size: 12px; padding: 3px 10px; border: 1px solid #c4b5fd; border-radius: 12px; background: #f5f3ff; color: #5b21b6; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .di-adj:hover { background: #ede9fe; }
+/* 2回目・3回目（再調査・再提出・再作業。2026-12-11） */
+.rd-n { color: #7c3aed; font-weight: 700; margin-left: 1px; }
+.rd-past { display: block; font-size: 10px; color: #94a3b8; white-space: nowrap; }
+.rd-btn { border: 1px solid #c4b5fd; background: #f5f3ff; color: #6d28d9; border-radius: 9px; padding: 0 5px; margin-right: 3px; font-size: 12px; cursor: pointer; }
+.rd-hist { font-size: 11px; color: #6d28d9; margin-top: 2px; }
+.di-redo { margin-left: 4px; border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
