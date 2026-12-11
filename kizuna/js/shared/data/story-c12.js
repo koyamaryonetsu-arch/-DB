@@ -13,10 +13,10 @@
 //   → 前の 文「第3部　クリア！　おめでとう！…」は story-c11.js が 表から ぬく（progress.js の repairObjective が すすみぐあいから なおす）
 //   → 仲間の ひとこと（C12_START_TALK）・行き先（C12_START_TARGETS … 港長ガモン）も 新しい 文の 物に なる
 // story-c11.js から 読まれるので、story.js・story-c9*.js・story-c10*.js・story-c11.js を import しない こと（maps の フラグと story-c11d.js の 文だけ）
-import { PART4_C12A_OPEN, C12A_ACT0, C12A_LINE, C12A_GAMON, PART4_TITLE, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=b2ddfebb8808';
-import { C11D_OBJ } from './story-c11d.js?v=b2ddfebb8808';
+import { PART4_C12A_OPEN, C12A_ACT0, C12A_LINE, C12A_GAMON, PART4_TITLE, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=101ae38dcea4';
+import { C11D_OBJ } from './story-c11d.js?v=101ae38dcea4';
 // 第120回 A班: 第1幕「流れついた手紙」（story-c12a.js）
-import { applyCh12a, CH12A_PROGRESS, CH12A_OBJECTIVE_TARGETS, CH12A_OBJECTIVE_TALK } from './story-c12a.js?v=b2ddfebb8808';
+import { applyCh12a, CH12A_PROGRESS, CH12A_OBJECTIVE_TARGETS, CH12A_OBJECTIVE_TALK } from './story-c12a.js?v=101ae38dcea4';
 
 // ───── 第4部 第1章の 一本の 線（STORY_STEPS の c11_act4 の うしろ）─────
 // 材料 3つ（すきな じゅん）と 中ボスは 線に 入れない。第2幕からは うしろに 足す（CH12_STEPS.push(...)）

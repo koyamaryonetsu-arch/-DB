@@ -12,7 +12,7 @@
 //   新しい 素材 1つ: 大ダコのすみ（c12a_tako_ink。鍛冶屋の 効果の わく … 武器 闇の力 ／ 防具 みかわし。1こ で 入れられる・値 +1）
 // ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる（名前は 前の まま）
 // id の 先頭: c12as_（店）・c12a_（素材）
-import { C7_SHOP_TOOLS } from './items-c7.js?v=b2ddfebb8808';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=101ae38dcea4';
 
 // 強さの めやす（items-c9b.js・items-c11d.js と おなじ。ランク 0〜10）
 const SWORD = [0, 6, 12, 20, 30, 40, 50, 61, 72, 85, 100];

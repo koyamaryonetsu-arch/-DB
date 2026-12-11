@@ -1,11 +1,11 @@
 // 第117回 G2班: 職業ごとの ★5 の 武器（data/items-r117-job5.js）の せつめいの 文
 //   生まれつきの 効果（fx）は 作品の 品と 同じ しくみ（shared/gear-r88.js の innateFx）なので、
 //   作品の 品の 文（gear-r88-view.js の r88Short・r88DetailLines・r88Parts）が 作品の 品で ない 時に ここを よぶ
-import { ITEMS, baseItemId } from './data/items.js?v=b2ddfebb8808';
-import { TIER_NAMES } from './data/jobs.js?v=b2ddfebb8808';
-import { fxText, fxShort } from './data/gear-fx.js?v=b2ddfebb8808';
-import { innateFx } from './gear-r88.js?v=b2ddfebb8808';
-import { jobLabel } from './job-label.js?v=b2ddfebb8808';
+import { ITEMS, baseItemId } from './data/items.js?v=101ae38dcea4';
+import { TIER_NAMES } from './data/jobs.js?v=101ae38dcea4';
+import { fxText, fxShort } from './data/gear-fx.js?v=101ae38dcea4';
+import { innateFx } from './gear-r88.js?v=101ae38dcea4';
+import { jobLabel } from './job-label.js?v=101ae38dcea4';
 
 const job5It = (id) => {
   const it = ITEMS[baseItemId(id)];

@@ -1,42 +1,42 @@
 // ゲーム ぜんたいの しんこう
-import { applyHand } from './ui/hand.js?v=b2ddfebb8808';
-import { bindLayout } from './ui/layout.js?v=b2ddfebb8808';
-import { Input } from './input.js?v=b2ddfebb8808';
-import { GameAudio, _TRACKS } from './audio.js?v=b2ddfebb8808';
+import { applyHand } from './ui/hand.js?v=101ae38dcea4';
+import { bindLayout } from './ui/layout.js?v=101ae38dcea4';
+import { Input } from './input.js?v=101ae38dcea4';
+import { GameAudio, _TRACKS } from './audio.js?v=101ae38dcea4';
 // 第77回 C: 場面で かわる 音楽（戦いの 曲・ピンチ・だん・ダンジョンの 深さ・昼夜・まわりの音）
-import { SceneAudio } from './audio-scene.js?v=b2ddfebb8808';
-import { MONSTERS } from '../shared/data/monsters.js?v=b2ddfebb8808';
-import { Field } from './field.js?v=b2ddfebb8808';
-import { Hud, STAMPS } from './ui/hud.js?v=b2ddfebb8808';
-import { FieldMenu, openWorldMap } from './ui/menu.js?v=b2ddfebb8808';
-import { ScriptPlayer, wait } from './ui/script.js?v=b2ddfebb8808';
-import { BattleScene } from './battle.js?v=b2ddfebb8808';
-import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } from './ui/title.js?v=b2ddfebb8808';
-import { showServerDown } from './ui/syncui.js?v=b2ddfebb8808';
-import { toast, confirmBox, el } from './ui/dom.js?v=b2ddfebb8808';
-import { MAPS } from '../shared/maps/index.js?v=b2ddfebb8808';
-import { applyBattlePrefs, applyUiFont } from './prefs.js?v=b2ddfebb8808';
-import { SkyClient } from './sky.js?v=b2ddfebb8808';
+import { SceneAudio } from './audio-scene.js?v=101ae38dcea4';
+import { MONSTERS } from '../shared/data/monsters.js?v=101ae38dcea4';
+import { Field } from './field.js?v=101ae38dcea4';
+import { Hud, STAMPS } from './ui/hud.js?v=101ae38dcea4';
+import { FieldMenu, openWorldMap } from './ui/menu.js?v=101ae38dcea4';
+import { ScriptPlayer, wait } from './ui/script.js?v=101ae38dcea4';
+import { BattleScene } from './battle.js?v=101ae38dcea4';
+import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } from './ui/title.js?v=101ae38dcea4';
+import { showServerDown } from './ui/syncui.js?v=101ae38dcea4';
+import { toast, confirmBox, el } from './ui/dom.js?v=101ae38dcea4';
+import { MAPS } from '../shared/maps/index.js?v=101ae38dcea4';
+import { applyBattlePrefs, applyUiFont } from './prefs.js?v=101ae38dcea4';
+import { SkyClient } from './sky.js?v=101ae38dcea4';
 // 第50回 N3: 大事な物の すぐ使う ボタン
-import { QuickButton } from './ui/quick-item.js?v=b2ddfebb8808';
+import { QuickButton } from './ui/quick-item.js?v=101ae38dcea4';
 // 第58回: マルチプレイの 自動追跡（リーダーに ついていく）の ボタン
-import { FollowButton } from './ui/follow-btn.js?v=b2ddfebb8808';
+import { FollowButton } from './ui/follow-btn.js?v=101ae38dcea4';
 // 第93回 A班: ふたごの道の「スピカをよぶ」ボタン（client/c9d-view.js）
-import { C9dCallButton } from './c9d-view.js?v=b2ddfebb8808';
+import { C9dCallButton } from './c9d-view.js?v=101ae38dcea4';
 // 第94回 A班: 溶岩に 追われる 時の「ようがんまで、あと○だん」（client/c10a-view.js）
-import { C10aLavaHud } from './c10a-view.js?v=b2ddfebb8808';
+import { C10aLavaHud } from './c10a-view.js?v=101ae38dcea4';
 // 第95回 A班: 水鏡の うらの「水：下／中／上」・氷の 下の「もの音」（client/c10b-view.js）
-import { C10bHud } from './c10b-view.js?v=b2ddfebb8808';
-import { C10cHud } from './c10c-view.js?v=b2ddfebb8808';
-import { HuntButton } from './ui/sources.js?v=b2ddfebb8808';
-import { reportError } from './errlog.js?v=b2ddfebb8808';
+import { C10bHud } from './c10b-view.js?v=101ae38dcea4';
+import { C10cHud } from './c10c-view.js?v=101ae38dcea4';
+import { HuntButton } from './ui/sources.js?v=101ae38dcea4';
+import { reportError } from './errlog.js?v=101ae38dcea4';
 // 第51回 B: 家族のけいじ板（ui/family-board.js）
-import { onBoardMsg, boardOnEnter } from './ui/family-board.js?v=b2ddfebb8808';
+import { onBoardMsg, boardOnEnter } from './ui/family-board.js?v=101ae38dcea4';
 // 第67回 C班: モンスター闘技場の その場の 対戦（申しこみの まど・受付の 選びしにも 足す）
-import { onMonLive } from './ui/monarena-live.js?v=b2ddfebb8808';
+import { onMonLive } from './ui/monarena-live.js?v=101ae38dcea4';
 // 第117回 T班: 第75回・第89回の 宝の地図が いっぱいの ときに どれを 捨てるか 聞く まど（'tmAsk'）は なくした（持てる 地図は 99まい）
 // 第89回: 家族の ボス・物語の 戦いに「戦いに入る」ボタン
-import { JoinButton } from './ui/join-btn.js?v=b2ddfebb8808';
+import { JoinButton } from './ui/join-btn.js?v=101ae38dcea4';
 
 export class Game {
   constructor(net) {
@@ -817,7 +817,7 @@ export class Game {
     if (this.net.mode === 'offline' && !this.saveWarned) {
       this.saveWarned = true;
       const cloud = this.net.local?.cloud;
-      import('./offline.js?v=b2ddfebb8808').then(({ offlineStorage }) => {
+      import('./offline.js?v=101ae38dcea4').then(({ offlineStorage }) => {
         offlineStorage.load();
         if (cloud?.state === 'on') return;
         if (!offlineStorage.ok) toast('このブラウザではセーブができないかもしれません', 5000);
