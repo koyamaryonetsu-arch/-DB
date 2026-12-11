@@ -191,14 +191,14 @@ export function itemSlotTabs(rows) {
   return tabs.length > 1 ? tabs : [];
 }
 
-// 第121回 R12: メニューの 上の まどの HP・MP の バーの 長さ（0〜100%。MP が ない 人は 0%）
-export function barPct(v, max) {
-  return `${Math.round(Math.max(0, Math.min(1, (Number(v) || 0) / Math.max(1, Number(max) || 0))) * 100)}%`;
-}
-
 // 敵の 強さの 名前（「ハード（1.2倍）」。ふつうは「ふつう」だけ）
 function foeName(r) {
   return r > 1 && ENEMY_RATE_NAMES[r] ? `${ENEMY_RATE_NAMES[r]}（${r}倍）` : ENEMY_RATE_NAMES[1];
+}
+
+// 第121回 R12: メニューの 上の まどの HP・MP の バーの 長さ（0〜100%。MP が ない 人は 0%）
+export function barPct(v, max) {
+  return `${Math.round(Math.max(0, Math.min(1, (Number(v) || 0) / Math.max(1, Number(max) || 0))) * 100)}%`;
 }
 
 // ずかんの ならび（shared/data/companions.js の bestiaryOrder）

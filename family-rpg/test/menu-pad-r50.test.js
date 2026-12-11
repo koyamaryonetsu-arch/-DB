@@ -145,12 +145,13 @@ test('C: 配合の 流れ（受け継ぐ 技 → 名前 → 確かめ）は List
   assert.match(src('js/client/ui/dom.js'), /if \(a === 'a'\) done\(field\.value\.trim\(\)\); else if \(a === 'b'\) done\(null\);/);
 });
 
-test('A: 4人以上の 旅は メニューの 上を 小さく（.fm-head.many・HP の バー・スマホの たてだけ）', () => {
+test('A: 4人以上の 旅は メニューの 上を 小さく（.fm-head.many・スマホの たてだけ。HP・MP の バーは 第121回 R12 から いつも）', () => {
   const s = src('js/client/ui/menu.js');
   const up = s.slice(s.indexOf('  updateHead() {'), s.indexOf('  close() {'));
   assert.match(up, /classList\.toggle\('many', rows\.length >= 4\)/);
   assert.match(up, /setProperty\('--n'/);
   assert.match(up, /class: `hpb \$\{m\.hpCls\}`/);
+  assert.match(up, /class: 'mpb'/);
   const css = src('css/style.css');
   const i = css.indexOf('第50回 A');
   assert.ok(i > 0);
@@ -158,8 +159,9 @@ test('A: 4人以上の 旅は メニューの 上を 小さく（.fm-head.many�
   assert.match(block, /@media \(max-width: 700px\) and \(orientation: portrait\)/);
   assert.match(block, /\.fm-head\.many \{[^}]*grid-template-areas: "gold close" "party party"/);
   assert.match(block, /\.fm-head\.many \.fm-party \{[^}]*repeat\(var\(--n, 5\)/);
-  assert.match(block, /\.fm-head\.many \.fm-mem \.hpb \{ display: block; \}/);
-  assert.match(css, /\.fm-mem \.hpb \{ display: none;/, 'ふだんは バーを 出さない');
+  // 第121回 R12: HP・MP の バーは 人数・画面に かかわらず いつも 出す（test/menu-mpbar-r121.test.js）
+  assert.match(css, /\.fm-mem \.hpb, \.fm-mem \.mpb \{ display: block;/, 'ふだんも バーを 出す');
+  assert.doesNotMatch(css, /\.fm-mem \.hpb \{ display: none;/);
   // コマンドの 一覧は つぶさない（せつめいの まどを ちぢめる）
   assert.match(block, /\.fmenu-panel:not\(\.sub-open\) \.fmenu \.side \{ flex: none;/);
   assert.match(block, /\.fmenu-panel:not\(\.sub-open\) \.fmenu \.main \{ flex: 0 1 calc\(54vh - var\(--pad-h\)\);/);
