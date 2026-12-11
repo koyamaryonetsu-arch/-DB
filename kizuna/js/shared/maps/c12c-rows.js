@@ -18,12 +18,13 @@ const rnd = (seed) => { let s = seed >>> 0; return () => { s = (s * 1103515245 +
 // M 山 / . 草 / , 花 / " 高い 草 / h 丘 / T 木 / R 岩 / = 土の 道 / r かれた 川（水が もどると 川）/ - 橋 / c 宝箱
 // Z 大ダムの かべ / d ダムの 点検の 戸 / q 都へ 水を 送る 水路 / # 都の かべ / Q ふん水 / W 村の かべ（家）/ : 石だたみ（村・都の 入口）
 export const FIELD12C = { w: 64, h: 44 };
-export const NECK12C = { x0: 24, x1: 29 }; // かれ川の 村（谷の くびれ。西の 入口 x 25・東の 入口 x 28）
+export const NECK12C = { x0: 24, x1: 29 }; // かれ川の 村（谷の くびれ。道の 北に 村の 入口。道と 川は 村の 前を 通る）
 export const FIELD_POS12C = {
   arrive: { x: 2, y: 19 }, // しおさいの 港から 来て 着く 所
   west: [{ x: 0, y: 19 }, { x: 0, y: 20 }], // 西の はし（ふむと しおさいの 港へ）
-  villageW: [{ x: 25, y: 19 }, { x: 25, y: 20 }], // かれ川の 村の 西の 入口（ふむと 村へ）
-  villageE: [{ x: 28, y: 19 }, { x: 28, y: 20 }], // 村の 東の 入口
+  villageW: [{ x: 26, y: 18 }], // かれ川の 村の 入口の 西の マス（ふむと 村の 西の はしへ）
+  villageE: [{ x: 27, y: 18 }], // 入口の 東の マス（ふむと 村の 東の はしへ）
+  front: { x: 26, y: 19 }, // 村の 入口の 前（道の 上）
   backW: { x: 23, y: 19 }, // 村の 西から 出て 着く 所
   backE: { x: 30, y: 19 }, // 村の 東から 出て 着く 所
   capital: [{ x: 50, y: 19 }, { x: 50, y: 20 }], // 水の 都の 門（ふむと 都へ）
@@ -36,7 +37,7 @@ export const RIVER12C = { x: 40, top: 7, y: 24 }; // 川（ダムの 下 x 40〜
 export const AQUEDUCT12C = { x: 54, y0: 7, y1: 11 }; // 都へ 水を 送る 水路（x 54〜55）
 export const SPILL12C = { x: 40, y0: 3, y1: 6 }; // ダムの かべの、川の 上（水門を 開けると 水が 流れ落ちる）
 const isRiver = (x, y) => (x >= RIVER12C.x && x <= RIVER12C.x + 1 && y >= RIVER12C.top && y <= RIVER12C.y + 1)
-  || (y >= RIVER12C.y && y <= RIVER12C.y + 1 && x <= RIVER12C.x + 1 && (x < NECK12C.x0 + 1 || x > NECK12C.x1 - 1));
+  || (y >= RIVER12C.y && y <= RIVER12C.y + 1 && x <= RIVER12C.x + 1);
 export const FIELD_ROWS12C = (() => {
   const { w: W, h: H } = FIELD12C;
   const g = grid(W, H, '.');
@@ -54,7 +55,7 @@ export const FIELD_ROWS12C = (() => {
   for (const p of FIELD_POS12C.door) g[p.y][p.x] = 'd';
   // かれ川の 村（谷の くびれ）
   fill(g, NECK12C.x0, 14, NECK12C.x1, 27, 'T');
-  fill(g, NECK12C.x0 + 1, 14, NECK12C.x1 - 1, 27, 'W');
+  fill(g, NECK12C.x0 + 1, 14, NECK12C.x1 - 1, 18, 'W');
   // 水の 都（東。かべの 中に ふん水と 水路）
   fill(g, 50, 12, W - 3, 27, '#');
   fill(g, 52, 14, W - 5, 25, 'q');
@@ -82,8 +83,7 @@ export const FIELD_ROWS12C = (() => {
     if (k < 0.55) g[y][x] = 'T'; else if (k < 0.7) g[y][x] = 'R'; else if (k < 0.85) g[y][x] = '"'; else g[y][x] = ',';
   }
   // 道（2マス はば）: 西の はし → 村 → 都の 門。都の 前から 北へ ダムの 戸まで
-  fill(g, 0, 19, NECK12C.x0, 20, '=');
-  fill(g, NECK12C.x1, 19, 49, 20, '=');
+  fill(g, 0, 19, 49, 20, '=');
   fill(g, 46, 7, 47, 18, '=');
   for (const p of [...FIELD_POS12C.villageW, ...FIELD_POS12C.villageE, ...FIELD_POS12C.capital]) g[p.y][p.x] = ':';
   // かれた 川（ダムの 下から 南へ・村の 下を 通って 西の はしへ）・橋

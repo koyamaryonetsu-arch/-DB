@@ -6,11 +6,11 @@
 // ・くらやみ虫（darkOnly の 魔物）: 暗い 所では 目だけが 光って 見える
 // 2D も 2.5D も 同じ 計算（shared/maps/c9a-light.js）。光の ようすは サーバーの snap の c9a（パーティーで 同じ）
 // ・ながれ星のくぼ地（明るい マップ）: まん中が しずんだ かげ・光る かけら・星の子の まわりの 光（map.c9aCrater）
-import { T } from '../shared/tiles.js?v=45bac24e29ed';
-import { MONSTERS } from '../shared/data/monsters.js?v=45bac24e29ed';
-import { LIGHT_ME, lightCenters, litCells, unpackLit } from '../shared/maps/c9a-light.js?v=45bac24e29ed';
-import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=45bac24e29ed';
-import { ctxOf } from './render/pixel.js?v=45bac24e29ed';
+import { T } from '../shared/tiles.js?v=e633d6df49b5';
+import { MONSTERS } from '../shared/data/monsters.js?v=e633d6df49b5';
+import { LIGHT_ME, lightCenters, litCells, unpackLit } from '../shared/maps/c9a-light.js?v=e633d6df49b5';
+import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=e633d6df49b5';
+import { ctxOf } from './render/pixel.js?v=e633d6df49b5';
 
 const DARK = 'rgba(2, 2, 8, 0.97)';
 

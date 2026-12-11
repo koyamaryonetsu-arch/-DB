@@ -24,18 +24,18 @@
 //     got  … 大きな ごほうびを もらった 休み所の 階 [5, 10, …] / tries … ちょうせんした 回数
 //     run  … 今の ちょうせん { f: 今の 階, mid: とちゅうから 来た（さそわれて 来た など。記録に ならない）, took: ごほうびを 開けた 階,
 //              seed: この ちょうせんの 階の 形の もと（入口から 入る たびに 新しく。いっしょに 入った 家族は おなじ）}
-import { MONSTERS } from './monsters.js?v=45bac24e29ed';
-import { registerVariant, variantFits, variantId } from './variants.js?v=45bac24e29ed';
-import { ITEMS, SLOTS } from './items.js?v=45bac24e29ed';
-import { ENCOUNTER_TABLES, ZONE_BG, FIXED_ENCOUNTERS } from './encounters.js?v=45bac24e29ed';
-import { makeRng } from '../rng.js?v=45bac24e29ed';
-import { rewardGold } from './difficulty.js?v=45bac24e29ed';
-import { pickSdGear, SD_GEAR_FROM } from './rare-loot.js?v=45bac24e29ed';
-import { sdGuardStrength } from './secret-guard.js?v=45bac24e29ed';
+import { MONSTERS } from './monsters.js?v=e633d6df49b5';
+import { registerVariant, variantFits, variantId } from './variants.js?v=e633d6df49b5';
+import { ITEMS, SLOTS } from './items.js?v=e633d6df49b5';
+import { ENCOUNTER_TABLES, ZONE_BG, FIXED_ENCOUNTERS } from './encounters.js?v=e633d6df49b5';
+import { makeRng } from '../rng.js?v=e633d6df49b5';
+import { rewardGold } from './difficulty.js?v=e633d6df49b5';
+import { pickSdGear, SD_GEAR_FROM } from './rare-loot.js?v=e633d6df49b5';
+import { sdGuardStrength } from './secret-guard.js?v=e633d6df49b5';
 // 第45回: 四季のこよみを もらえるか（companions-dqm.js）
-import { dqKeyDue } from './companions-dqm.js?v=45bac24e29ed';
+import { dqKeyDue } from './companions-dqm.js?v=e633d6df49b5';
 // 第79回: 階の テーマ（ちょうせんの seed に「行った ことの ある ダンジョン」の しるしを 入れる）
-import { newPackedSeed } from './secret-themes.js?v=45bac24e29ed';
+import { newPackedSeed } from './secret-themes.js?v=e633d6df49b5';
 
 export const SD_GATE = 'sd_gate';
 export const SD_NAME = '秘密のダンジョン';

@@ -3,7 +3,7 @@
 // 人（C12A_NPC_LOOKS）: オルカじいさん・ポケット団の ムーサと コージ・港の シェフ・港の 子ども
 // とくべつな え: しゃべる ねこ ニャンジ・森の 長老（白い しか）・横たわる 大木と その あと・工房・船台と 船（骨組み → 船体 → 帆 → うかんだ 船）・
 //   砂から 出た 船の へさき・大きな いかり・くぎの 箱・大ダコ・月の わた・星の 機織り機・古い ポンプ・海の 向こうの 大陸
-import { Painter } from './pixel.js?v=45bac24e29ed';
+import { Painter } from './pixel.js?v=e633d6df49b5';
 
 export const C12A_NPC_LOOKS = {
   c12a_orca: { hair: 5, hairStyle: 'bald', skin: 1, outfit: 'apron', cloth: '#7a5a3a', beard: true, hat: 'bandana', hatColor: '#3a6aa8' },

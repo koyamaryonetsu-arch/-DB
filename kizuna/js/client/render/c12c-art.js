@@ -11,7 +11,7 @@
 // ・カプセル（c12c_capsule。96×96・artScale: 0.5）… プロペラの ついた たまごの 形の のりもの。まどから ワイダムの 顔
 // ・ワイダム（c12c_doctor。96×128・artScale: 0.5）… 白衣・黄色い ヘルメット・ゴーグル・白い まき ひげ（台本の showMon でも 使える）
 //   もとの 作品の 顔・すがた・しるしは そのまま 使わない（ワイダムは ヘルメットと まき ひげ・ダムの しるし〈水の しずくと 歯車〉）
-import { fit, spark, bez } from './ch3-draw.js?v=45bac24e29ed';
+import { fit, spark, bez } from './ch3-draw.js?v=e633d6df49b5';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

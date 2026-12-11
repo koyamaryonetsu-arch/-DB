@@ -5,9 +5,9 @@
 //   出す 条件・倍は 相手を えらぶ 時と 同じ（client/battle.js の weakMark。shared/skill-identity.js）
 //   置き場所: 敵の 足もと（絵の すぐ 下）。バフ・デバフの 札（battle-buffs.js の drawEnemyMarks）は その 下に 1行。
 //   スマホの たてで え の 下の はしに 出る 札（星の子の光 など）と かさなる 時は その 上（stageBlocks・wkTagTop）
-import { ABILITIES } from '../shared/data/abilities.js?v=45bac24e29ed';
-import { MONSTERS } from '../shared/data/monsters.js?v=45bac24e29ed';
-import { ATK_KEY, MARK_NAMES, skillMark, attackMark, wkSet, wkKnown } from '../shared/skill-identity.js?v=45bac24e29ed';
+import { ABILITIES } from '../shared/data/abilities.js?v=e633d6df49b5';
+import { MONSTERS } from '../shared/data/monsters.js?v=e633d6df49b5';
+import { ATK_KEY, MARK_NAMES, skillMark, attackMark, wkSet, wkKnown } from '../shared/skill-identity.js?v=e633d6df49b5';
 
 // 敵に 当たる 技の 相手
 const FOE_TARGETS = new Set(['enemy', 'group', 'enemies']);
