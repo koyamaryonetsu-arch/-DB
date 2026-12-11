@@ -19,6 +19,8 @@ import { C12A_FX_MATS } from './items-c12a.js';
 import { C12B_FX_MATS } from './items-c12b.js';
 // 第4部 第1章 第3幕 B班: ボスの 素材「ワイダムの歯車」（items-c12c.js。1こ で 入れられて 値 +1）
 import { C12C_FX_MATS } from './items-c12c.js';
+// 第4部 第1章 第4幕 B班: ボスの 素材「みなもとのしずく」（items-c12d.js。1こ で 入れられて 値 +1）
+import { C12D_FX_MATS } from './items-c12d.js';
 
 // わくが 開く 鍛えた 回数（+3 で 1つめ・+5 で 2つめ）
 export const FX_SLOT_PLUS = [3, 5];
@@ -89,6 +91,8 @@ addFxMaterials(C12A_FX_MATS);
 addFxMaterials(C12B_FX_MATS);
 // 第4部 第1章 第3幕 B班: ワイダムの歯車（武器 追撃 ／ 防具 守備力アップ）
 addFxMaterials(C12C_FX_MATS);
+// 第4部 第1章 第4幕 B班: みなもとのしずく（武器 HP吸収 ／ 防具 いやし）
+addFxMaterials(C12D_FX_MATS);
 
 // 部位 → 'weapon' | 'armor'（わくが ない 部位は null）
 export const fxPart = (id) => {

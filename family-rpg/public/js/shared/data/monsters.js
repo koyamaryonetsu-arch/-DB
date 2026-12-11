@@ -68,6 +68,8 @@ import { MONSTERS_C12A } from './monsters-c12a.js';
 import { MONSTERS_C12B, addC12bHidden } from './monsters-c12b.js';
 // 第4部 第1章 第3幕「水をためる国」（B班。monsters-c12c.js）
 import { MONSTERS_C12C, addC12cHidden } from './monsters-c12c.js';
+// 第4部 第1章 第4幕「みなもとの約束」（B班。monsters-c12d.js）
+import { MONSTERS_C12D, addC12dHidden } from './monsters-c12d.js';
 import { MONSTERS_BOSS } from './monsters-boss.js';
 // 第44回（ポケモン P1）: ポケモンの 魔物（配合と 進化で 生まれる。monsters-pokemon.js）
 import { MONSTERS_POKEMON } from './monsters-pokemon.js';
@@ -370,6 +372,9 @@ addC12bHidden(MONSTERS);
 // 第4部 第1章 第3幕「水をためる国」の 魔物・バブルボーイ・ワイダムマシン（monsters-c12c.js）
 Object.assign(MONSTERS, MONSTERS_C12C);
 addC12cHidden(MONSTERS);
+// 第4部 第1章 第4幕「みなもとの約束」の 魔物・ポケットロボ（と 出て くる 3人）・水のみ竜 ガブリュウ（monsters-c12d.js）
+Object.assign(MONSTERS, MONSTERS_C12D);
+addC12dHidden(MONSTERS);
 addC8aHidden(MONSTERS);
 addArenaHidden(MONSTERS);
 addTrialHidden(MONSTERS);

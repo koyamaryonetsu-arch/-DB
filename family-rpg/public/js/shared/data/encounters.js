@@ -51,6 +51,8 @@ import { ENCOUNTERS_C12A, FIXED_C12A, ZONE_BG_C12A } from './encounters-c12a.js'
 import { ENCOUNTERS_C12B, FIXED_C12B, ZONE_BG_C12B } from './encounters-c12b.js';
 // 第4部 第1章 第3幕（B班。encounters-c12c.js）
 import { ENCOUNTERS_C12C, FIXED_C12C, ZONE_BG_C12C } from './encounters-c12c.js';
+// 第4部 第1章 第4幕（B班。encounters-c12d.js）
+import { ENCOUNTERS_C12D, FIXED_C12D, ZONE_BG_C12D } from './encounters-c12d.js';
 // 第37回 A: サファラ闘技場の ランク戦（3連戦）
 import { FIXED_ARENA } from './encounters-arena.js';
 // 第38回 B: 職業の試練（師しょうのまぼろし）
@@ -284,6 +286,10 @@ Object.assign(ZONE_BG, ZONE_BG_C12B);
 Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C12C);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C12C);
 Object.assign(ZONE_BG, ZONE_BG_C12C);
+// 第4部 第1章 第4幕「みなもとの約束」の 魔物・ポケット団 ふたたび・水のみ竜 ガブリュウ（encounters-c12d.js）
+Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C12D);
+Object.assign(FIXED_ENCOUNTERS, FIXED_C12D);
+Object.assign(ZONE_BG, ZONE_BG_C12D);
 
 // 第67回 B: モンスター闘技場の 王者（色ちがい）を とうろく（画面でも 名前と 絵が 引けるように。data/monarena.js）
 import './monarena.js';

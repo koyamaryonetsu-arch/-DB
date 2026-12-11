@@ -4,7 +4,7 @@
 //   物さし … 超級職 4人・職業Lv10・系統マスター・その 幕 までの 店の いちばん よい 品（店の ランク 17 の c12as_ も 入る。tools/sim-ch9.mjs の ACTS9）・
 //     2秒・人が えらぶ 間は 待つ。はかり方は tools/sim-r110.mjs と おなじ（win … 勝ちやすさ・dmg … 技ごとの ダメージ）
 //   つかいかた:
-//     node tools/sim-ch12.mjs win [回数] [elder,pocket,octo,eels,uzura,bubble,waidam] [やり方,…]   … 勝ちやすさの 表（PAR=4 … 同時に 回す 数）
+//     node tools/sim-ch12.mjs win [回数] [elder,pocket,octo,eels,uzura,bubble,waidam,robo,gabryu] [やり方,…]   … 勝ちやすさの 表（PAR=4 … 同時に 回す 数）
 //       やり方 … p4:know・p4:plain・p4:easy・p4:auto・p4:blind・k1fam:know・k1npc:know・k2npc:know・p2:know・p3:know・p5:know・solo:know（ない 時は RUNS12）
 //     node tools/sim-ch12.mjs dmg [回数] [elder,pocket,octo]   … ボスの 技ごとの ダメージ（物さしの 4人・知って いる 人）
 //     LOG=1 BOSS=octo MODE=know SEED=1 PARTY=p4 node tools/sim-ch12.mjs … 1回だけ ようすを 出す
@@ -33,17 +33,22 @@ const { c12bState, knowTarget: knowTarget12b, eelsOf, voicesOf, neckOf, uzuraOf 
 // 第4部 第1章 第3幕 B班: バブルボーイ・ワイダムマシン（名前は A班の maps/c12c-flags.js）
 const { C12C_BATTLE_B: C12C_BATTLE } = await import('../public/js/shared/maps/c12c-flags.js');
 const { c12cState, knowTarget: knowTarget12c, bubbleOf, waidamOf, heldOf } = await import('../public/js/shared/battle-c12c.js');
+// 第4部 第1章 第4幕 B班: ポケット団 ふたたび（ロボ）・水のみ竜 ガブリュウ（かりの 名前の 置き場 data/c12d-names-b.js。A班が maps/c12d-flags.js に うつしたら そちらを 読む）
+const { C12D_BATTLE_B: C12D_BATTLE } = await import('../public/js/shared/data/c12d-names-b.js');
+const { c12dState, knowTarget: knowTarget12d, roboOf, trioOf: trioOf12d, gabryuOf } = await import('../public/js/shared/battle-c12d.js');
 
 // 決まった 戦いの id
 //   elder … 森の長老（ミドリナの 森の おく。Lv128。力比べ）・pocket … 中ボス「ポケット団」（砂に うもれた 船の 船倉。Lv128）・
 //   octo … ボス「ポケット団と 大ダコ」（カモメ港の 進水式。Lv129）
 //   第2幕 B班: eels … 中ボス「ヌルリと ニュルリ」（うず巻き貝の 館の とちゅう。Lv130）・uzura … ボス「海の魔女ウズーラ」（魔女の 広間。Lv131）
 //   第3幕 B班: bubble … 中ボス「バブルボーイ」（大ダムの とちゅう。Lv132）・waidam … ボス「ドクター・ワイダムと ワイダムマシン」（ダムの 制御室。Lv133）
-export const CH12_IDS = { elder: C12A_BATTLE.elder, pocket: C12A_BATTLE.pocket, octo: C12A_BATTLE.octopus, eels: C12B_BATTLE.eels, uzura: C12B_BATTLE.uzura, bubble: C12C_BATTLE.bubble, waidam: C12C_BATTLE.waidam };
+//   第4幕 B班: robo … 中ボス「ポケット団」ふたたび（ロボ。みなもとの 山の とちゅう。Lv134）・gabryu … ボス「水のみ竜 ガブリュウ」（みなもと湖。Lv135）
+export const CH12_IDS = { elder: C12A_BATTLE.elder, pocket: C12A_BATTLE.pocket, octo: C12A_BATTLE.octopus, eels: C12B_BATTLE.eels, uzura: C12B_BATTLE.uzura, bubble: C12C_BATTLE.bubble, waidam: C12C_BATTLE.waidam, robo: C12D_BATTLE.pocket, gabryu: C12D_BATTLE.gabryu };
 export const CH12A_LV = { elder: 128, pocket: 128, octo: 129 };
 export const CH12B_LV = { eels: 130, uzura: 131 };
 export const CH12C_LV = { bubble: 132, waidam: 133 };
-export const CH12_LV = { ...CH12A_LV, ...CH12B_LV, ...CH12C_LV };
+export const CH12D_LV = { robo: 134, gabryu: 135 };
+export const CH12_LV = { ...CH12A_LV, ...CH12B_LV, ...CH12C_LV, ...CH12D_LV };
 // その ころの ★装備（[武器, よろい, たて, 頭, アクセ]。null は 店の いちばん よい 品）… KIT=star の 時だけ
 //   第3部の さいごの ころ（女王の ころの ★5 ＋ 女王・中ボスの 品）。第1幕は 物語の 宝箱に 装備が なく、ボスも 装備を 落とさない（6-0）。
 //   よろい・たての ない 所は 店の ランク 17（潮風の 品）が 入る
@@ -63,6 +68,9 @@ CH12_KIT.uzura = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, k
 // 第3幕も 物語の 宝箱・ボスに 装備は ない（8-0）。KIT=star の 時は 第1幕と 同じ ★装備
 CH12_KIT.bubble = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, k]) => [job, [...k]]));
 CH12_KIT.waidam = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, k]) => [job, [...k]]));
+// 第4幕も 物語の 宝箱・ボスに 装備は ない（第1章の 大事な 装備〈みなもとの首飾り〉は ボスの あとに 王が わたす）。KIT=star の 時は 第1幕と 同じ ★装備
+CH12_KIT.robo = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, k]) => [job, [...k]]));
+CH12_KIT.gabryu = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, k]) => [job, [...k]]));
 // リーダーが 持って いる フラグ（第3部の ごほうび ぜんぶ ＋ 第3部 クリア）
 export const CH12_FLAGS = [...CH10_NOTES, C11B_B.act1, C11C_B.act2, C11D_ACT0, C11D.act4];
 // B班の 前の 名前（テスト）
@@ -99,6 +107,13 @@ export function ch12Batch(boss, mode, N, { party = 'p4', react, lv = CH12_LV[bos
 // 知って いる 人の 合体技: この 幕の ねらい（ポケット団 … 名乗りの 間は ニャンジ・ほかは HP の 少ない 人 ／ 大ダコ … 足から）
 const knowAct12 = MODES9.know.act;
 MODES9.know.act = (b, a, boss) => {
+  // 第4幕: ポケット団 … ロボ → 3人の HP の 少ない 人 ／ ガブリュウ … 本体（1体）
+  const st4 = c12dState(b);
+  if (st4 && !st4.won) {
+    if (NEED9_HOOKS.some((f) => f(b, a, () => true))) return false;
+    const t = knowTarget12d(b);
+    return t ? dualPlan(b, a, t.species, null) : false;
+  }
   // 第3幕: バブルボーイ … あわに 人が いる 間は あわ・ほかは 本体 ／ ワイダム … 本体（1体）
   const st3 = c12cState(b);
   if (st3 && !st3.won) {
@@ -121,6 +136,18 @@ MODES9.know.act = (b, a, boss) => {
   }
   return knowAct12(b, a, boss);
 };
+// 第4幕: ポケット団（ロボが こわれた 時・3人が 下がった 数）／ ガブリュウ（前ぶれ・飲んだ・止めた・回復した 量・前ぶれの 間に 攻撃に かえた 数）
+STATS9_HOOKS.push((b) => {
+  const st = c12dState(b);
+  if (!st) return {};
+  if (st.kind === 'pocket') {
+    const tr = trioOf12d(b);
+    const robo = roboOf(b);
+    return { rBroke: st.broke ? 1 : 0, rAt: st.broke ? st.brokeAt / 1000 : 0, rOut: st.outs.length, rRobo: robo ? Math.max(0, robo.hp) / robo.maxHp : 0, rHp: tr.length ? tr.reduce((t, e) => t + Math.max(0, e.hp), 0) / tr.reduce((t, e) => t + e.maxHp, 0) : 1 };
+  }
+  const body = gabryuOf(b);
+  return { gWarn: st.warns, gDrink: st.drinks, gStop: st.stops, gHeal: body ? st.healed / body.maxHp : 0, gFocus: st.autoFocus, gHp: body ? Math.max(0, body.hp) / body.maxHp : 0 };
+});
 // 第3幕: バブルボーイ（前ぶれ・つつむ・あわを こわす・自分で はじける・つつまれた 人の 番）／ ワイダム（色・弱点を ついた 回数）
 STATS9_HOOKS.push((b) => {
   const st = c12cState(b);
@@ -156,6 +183,8 @@ STATS9_HOOKS.push((b) => {
 export function c12aText(res) {
   const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length;
   if (res.some((r) => r.pWarn !== undefined)) return `  前ぶれ${avg('pWarn').toFixed(1)} 名乗り${avg('pNano').toFixed(1)}(固い${avg('pGuard').toFixed(1)}) ねこ${avg('pCat').toFixed(0)} 2人${avg('pDuo').toFixed(0)} 下がる${avg('pOut').toFixed(1)}(ねこ先${avg('pCat1').toFixed(2)}) のこり${(avg('pHp') * 100).toFixed(0)}%`;
+  if (res.some((r) => r.rBroke !== undefined)) return `  ロボ${avg('rBroke').toFixed(2)}(${avg('rAt').toFixed(0)}秒・のこり${(avg('rRobo') * 100).toFixed(0)}%) 下がる${avg('rOut').toFixed(1)} 3人のこり${(avg('rHp') * 100).toFixed(0)}%`;
+  if (res.some((r) => r.gWarn !== undefined)) return `  前ぶれ${avg('gWarn').toFixed(1)} 飲む${avg('gDrink').toFixed(1)} 止める${avg('gStop').toFixed(1)} 回復${(avg('gHeal') * 100).toFixed(0)}% 集める${avg('gFocus').toFixed(0)} のこり${(avg('gHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.qTrap !== undefined)) return `  前ぶれ${avg('qWarn').toFixed(1)} つつむ${avg('qTrap').toFixed(1)} こわす${avg('qPop').toFixed(1)}(あわへ${avg('qBall').toFixed(0)}) 自分で${avg('qSelf').toFixed(1)} 動けない番${avg('qHeld').toFixed(1)} のこり${(avg('qHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.yColor !== undefined)) return `  色${avg('yColor').toFixed(2)} 弱点${avg('yWeak').toFixed(0)}/${avg('yHits').toFixed(0)}回(ダメージの${(avg('yWeakDmg') * 100).toFixed(0)}%) のこり${(avg('yHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.eMad !== undefined)) return `  おこる${avg('eMad').toFixed(2)}(番${avg('eMadActs').toFixed(1)}) ちがい${(avg('eGap') * 100).toFixed(0)}% 前ぶれ${avg('eWarn').toFixed(2)} のこり${(avg('eHp') * 100).toFixed(0)}%`;
@@ -174,7 +203,7 @@ const bossName = (boss) => MONSTERS[FIXED_ENCOUNTERS[CH9_IDS[boss]].group[0][0]]
 if (process.argv[1]?.endsWith('sim-ch12.mjs')) {
   const cmd = process.argv[2] || 'win';
   const N = Number(process.argv[3] || 20);
-  const bosses = (!process.argv[4] || process.argv[4] === 'all' ? ['elder', 'pocket', 'octo', 'eels', 'uzura', 'bubble', 'waidam'] : process.argv[4].split(',')).map((x) => (x === 'octopus' ? 'octo' : x));
+  const bosses = (!process.argv[4] || process.argv[4] === 'all' ? ['elder', 'pocket', 'octo', 'eels', 'uzura', 'bubble', 'waidam', 'robo', 'gabryu'] : process.argv[4].split(',')).map((x) => (x === 'octopus' ? 'octo' : x));
   if (process.env.LOG) {
     const boss = process.env.BOSS === 'octopus' ? 'octo' : process.env.BOSS || 'octo';
     console.log(ch12Run(boss, Number(process.env.LV || LV9[boss]), process.env.MODE || 'know', Number(process.env.SEED || 1), { log: true, party: process.env.PARTY || 'p4' }));
