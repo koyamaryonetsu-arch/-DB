@@ -211,6 +211,8 @@ const BOSS_CHANGED = {
   ar_genie: 1.2, ar_fire_drake: 1.25, ar_ice_drake: 0.75, ar_sun: 1.2, ar_moon: 0.75, ar_sharkking: 1.25,
   // 第2部 第7章 第1幕: 水門の ウツボきょうだい・うずの魔女オクタリア（水の 魔物）
   c7_gate: 0.5, c7_gate_b: 0.5, c7_temple: 0.5,
+  // 第4部 第1章 第3幕 B班: あわの ロボ バブルボーイ（水の 体。水の 技は 効きにくい）
+  c12c_bubbleboy: 0.5,
   // 第68回 C: 闘技場 ランク11（氷の 王者と おとも）
   ar_boreas: 0.75, ar_snowman: 0.75, ar_snow_kid: 0.75,
   // 第74回 C: 闘技場 ランク12（深海の 竜・カニ・クラゲ）

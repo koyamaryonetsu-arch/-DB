@@ -62,7 +62,7 @@ const BUBBLE = (o) => ({
 });
 const BUBBLE_DMGK = { k: 0.345, few: [0.95, 1, 1, 1, 1.1], bare: [0.55, 0.75], solo: 0.75 };
 const BUBBLE_SPDK = { solo: 0.5 };
-const BUBBLE_RES = { ...BOSS_STATUS, fire: 1.0, ice: 0.8, water: 0.5, wind: 1.0, blast: 1.0, bolt: 1.25, light: 1.0, dark: 1.0 };
+const BUBBLE_RES = { ...BOSS_STATUS, fire: 1.0, ice: 0.8, wind: 1.0, blast: 1.0, bolt: 1.25, light: 1.0, dark: 1.0 };
 const BALL_RES = { ...NO_STATUS, fire: 1.0, ice: 1.0, water: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0 };
 
 // ワイダムマシンの しかけ（battle-c12c.js の waidam）
@@ -99,7 +99,7 @@ export const MONSTERS_C12C = {
   c12c_frog: {
     name: 'ひでりガエル', lv: 131, hp: 4520, mp: 200, str: 660, def: 460, agi: 260, mag: 420, exp: 11340, gold: 3860,
     race: 'beast', size: 'm', hit: 'bite', region: 7,
-    resist: { fire: 0.8, ice: 1.0, water: 1.35, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_hp', 160] },
+    resist: { fire: 0.8, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_hp', 160] },
     actions: [{ w: 3, id: 'm12c_fr_tongue' }, { w: 2, id: 'm12c_fr_dust', cond: 'notRecent:m12c_fr_dust' }, { w: 1, id: 'attack' }],
     desc: '水のなくなった川で、ひからびかけているカエル。水がよく効く。',
   },
@@ -107,7 +107,7 @@ export const MONSTERS_C12C = {
   c12c_vulture: {
     name: 'かれ谷ハゲタカ', lv: 131, hp: 4440, mp: 160, str: 690, def: 440, agi: 300, mag: 360, exp: 11320, gold: 3850,
     race: 'beast', size: 'm', hit: 'slash', region: 7,
-    resist: { fire: 1.0, ice: 1.0, water: 1.35, wind: 0.7, bolt: 1.1, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
+    resist: { fire: 1.0, ice: 1.0, wind: 0.7, bolt: 1.1, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm12c_vu_claw' }, { w: 2, id: 'm12c_vu_wind', cond: 'notRecent:m12c_vu_wind' }, { w: 1, id: 'attack' }],
     desc: 'かれた谷の空を、ぐるぐる回って、えものを探すハゲタカ。水がよく効く。',
   },
@@ -115,7 +115,7 @@ export const MONSTERS_C12C = {
   c12c_bonefish: {
     name: 'ひからびウオ', lv: 132, hp: 4600, mp: 180, str: 680, def: 480, agi: 240, mag: 440, exp: 11420, gold: 3880,
     race: 'undead', size: 'm', hit: 'bite', region: 7,
-    resist: { fire: 1.0, ice: 1.0, water: 1.35, wind: 1.0, bolt: 1.0, light: 1.3, dark: 0.6, poison: 0, sleep: 0.4, confuse: 0.5 }, drops: { common: ['holy_water', 10], rare: ['seed_def', 160] },
+    resist: { fire: 1.0, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.3, dark: 0.6, poison: 0, sleep: 0.4, confuse: 0.5 }, drops: { common: ['holy_water', 10], rare: ['seed_def', 160] },
     actions: [{ w: 3, id: 'm12c_bf_bite' }, { w: 2, id: 'm12c_bf_curse', cond: 'notRecent:m12c_bf_curse' }, { w: 1, id: 'attack' }],
     desc: '川がかれて、骨だけになっても、まだ泳いでいるつもりの魚。水と光がよく効く。',
   },
@@ -125,7 +125,7 @@ export const MONSTERS_C12C = {
   c12c_guard: {
     name: 'ダムの番兵ロボ', lv: 132, hp: 4680, mp: 120, str: 700, def: 530, agi: 220, mag: 300, exp: 11460, gold: 3890,
     race: 'material', size: 'm', hit: 'slash', region: 7,
-    resist: { fire: 1.0, ice: 0.9, water: 1.0, wind: 1.0, bolt: 1.35, light: 1.0, dark: 1.0, poison: 0, sleep: 0, confuse: 0.3, blind: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_str', 160] },
+    resist: { fire: 1.0, ice: 0.9, wind: 1.0, bolt: 1.35, light: 1.0, dark: 1.0, poison: 0, sleep: 0, confuse: 0.3, blind: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_str', 160] },
     actions: [{ w: 3, id: 'm12c_gd_slash' }, { w: 1, id: 'm12c_gd_guard', cond: 'notRecent:m12c_gd_guard' }, { w: 2, id: 'attack' }],
     desc: 'ワイダムが作った、ダムの見張りのロボット。雷がよく効く。',
   },
@@ -133,7 +133,7 @@ export const MONSTERS_C12C = {
   c12c_beetle: {
     name: 'ポンプカブト', lv: 133, hp: 4620, mp: 160, str: 720, def: 510, agi: 230, mag: 380, exp: 11560, gold: 3920,
     race: 'beast', size: 'm', hit: 'smash', region: 7,
-    resist: { fire: 0.9, ice: 0.9, water: 1.0, wind: 1.0, bolt: 1.35, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.5, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['seed_def', 160] },
+    resist: { fire: 0.9, ice: 0.9, wind: 1.0, bolt: 1.35, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.5, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['seed_def', 160] },
     actions: [{ w: 3, id: 'm12c_bt_horn' }, { w: 2, id: 'm12c_bt_jet', cond: 'notRecent:m12c_bt_jet' }, { w: 1, id: 'attack' }],
     desc: 'ダムの水をくみ上げる、ポンプの虫。つのから、水を勢いよく吹き出す。雷がよく効く。',
   },
@@ -141,7 +141,7 @@ export const MONSTERS_C12C = {
   c12c_spider: {
     name: 'バルブグモ', lv: 133, hp: 4480, mp: 240, str: 650, def: 470, agi: 290, mag: 500, exp: 11540, gold: 3910,
     race: 'beast', size: 'm', hit: 'bite', region: 7,
-    resist: { fire: 1.2, ice: 0.9, water: 1.0, wind: 1.0, bolt: 1.35, light: 1.0, dark: 1.0, poison: 0, sleep: 0.5, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
+    resist: { fire: 1.2, ice: 0.9, wind: 1.0, bolt: 1.35, light: 1.0, dark: 1.0, poison: 0, sleep: 0.5, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
     actions: [{ w: 3, id: 'm12c_sp_bite' }, { w: 1, id: 'm12c_sp_steam', cond: 'notRecent:m12c_sp_steam' }, { w: 2, id: 'attack' }],
     desc: 'ダムのパイプにすむ、バルブの体のクモ。熱い蒸気を吹き出す。雷と炎がよく効く。',
   },
