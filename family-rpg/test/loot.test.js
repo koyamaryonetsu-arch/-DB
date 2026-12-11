@@ -9,6 +9,8 @@ import { MONSTERS_C12A } from '../public/js/shared/data/monsters-c12a.js';
 import { MONSTERS_C12B } from '../public/js/shared/data/monsters-c12b.js';
 // 第4部 第1章 第3幕 B班（ボスは 装備を 落とさない）
 import { MONSTERS_C12C } from '../public/js/shared/data/monsters-c12c.js';
+// 第4部 第1章 第4幕 B班（ボスは 装備を 落とさない。第1章の 大事な 装備は 物語で 王が わたす）
+import { MONSTERS_C12D } from '../public/js/shared/data/monsters-c12d.js';
 import { SHOPS, STAR_TRADES, shopItems } from '../public/js/shared/data/shops.js';
 import { monsterDrops, rollDrops, stealPick, DROP_N, RARE_DROP_DIV } from '../public/js/shared/data/loot.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -87,7 +89,7 @@ test('落とす物: 普通の 魔物は「よく」と「レア」、ボスは �
       continue;
     }
     // 第4部 第1章 第1幕 B班: 第4部の ボスは 装備を 落とさない（第117回の きまり。ごほうびは お金・素材・小さな メダル）
-    if (m.boss && (MONSTERS_C12A[sp] || MONSTERS_C12B[sp] || MONSTERS_C12C[sp])) {
+    if (m.boss && (MONSTERS_C12A[sp] || MONSTERS_C12B[sp] || MONSTERS_C12C[sp] || MONSTERS_C12D[sp])) {
       assert.ok(list.every((d) => !SLOTS.includes(ITEMS[d.item].type)), `${sp}: 装備は 落とさない`);
       assert.ok(list.filter((d) => d.kind === 'bonus').every((d) => ITEMS[d.item].type === 'mat'), `${sp}: 素材`);
       continue;

@@ -95,7 +95,7 @@ export const C12D_ABILITIES = {
   // ── 幕の ボス: 水のみ竜 ガブリュウ ──
   m12g_bite: {
     name: 'かみつく', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 1.15 }, cast: '{a}が、大きな口を開けて、{t}にがぶりとかみついた！', anim: 'c12g_bite',
+    effect: { type: 'phys', mult: 1.08 }, cast: '{a}が、大きな口を開けて、{t}にがぶりとかみついた！', anim: 'c12g_bite',
     desc: '大きな口でかみついて、1人にダメージ。',
   },
   m12g_tail: {

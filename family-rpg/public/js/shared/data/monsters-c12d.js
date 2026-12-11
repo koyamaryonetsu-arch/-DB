@@ -62,8 +62,8 @@ const POCKET = (o) => ({
   monK: { hp: 0.06, atk: 0.04 },
   ...o,
 });
-const ROBO_DMGK = { k: 0.352, few: [0.95, 1, 1, 1, 1.1], bare: [0.55, 0.75], solo: 0.75 };
-const TRIO_DMGK = { k: 0.4, few: [0.95, 1, 1, 1, 1.05], bare: [0.5, 0.75], solo: 0.7 };
+const ROBO_DMGK = { k: 0.354, few: [0.95, 1, 1, 1, 1.1], bare: [0.55, 0.75], solo: 0.75 };
+const TRIO_DMGK = { k: 0.36, few: [0.95, 1, 1, 1, 1.05], bare: [0.5, 0.75], solo: 0.7 };
 const POCKET_SPDK = { solo: 0.5 };
 const ROBO_RES = { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.25, light: 1.0, dark: 1.0 };
 const TRIO_RES = { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.1, light: 1.0, dark: 1.0 };
@@ -73,8 +73,8 @@ const TRIO_RES = { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, b
 //     stop … 前ぶれの 間に この わりあい（さいだいHP の）の ダメージを 当てると 止まる
 //     heal … 飲んだ 時に 回復する HP（さいだいHP の わりあい）・atkUp … 飲む たびに 与える ダメージが ふえる わりあい（max 回まで）
 const GABRYU = (o) => ({
-  kind: 'gabryu', drink: { first: 2, every: 4, wait: 150, stop: 0.08, heal: 0.12, atkUp: 0.15, max: 3 },
-  few: { hp: [0.8, 0.8, 0.9, 1, 1.3], atk: [1, 0.9, 0.95, 1, 1] },
+  kind: 'gabryu', drink: { first: 2, every: 4, wait: 150, stop: 0.07, heal: 0.12, atkUp: 0.2, max: 3 },
+  few: { hp: [0.8, 0.8, 0.9, 1, 1.15], atk: [1, 0.9, 0.95, 1, 1] },
   bare: { hp: [0.5, 0.72], atk: [1, 1] },
   solo: { hp: 0.42, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
@@ -152,8 +152,8 @@ export const MONSTERS_C12D = {
   // ── 幕の ボス: 水のみ竜 ガブリュウ（みなもと湖。Lv135）──
   // かみつく（1人）・しっぽで はらう（1人）・みずの いき（みんな）・おおなみ（みんな）／ とくべつ … 湖の 水を 飲む（前ぶれの つぎの 番）
   [C12D_GABRYU]: {
-    name: GABRYU_NAME, short: GABRYU_NAME, lv: 135, hp: 19000, mp: 9999, str: 2350, def: 470, agi: 260, mag: 1350, exp: 160000, gold: 50000,
-    race: 'dragon', size: 'xl', boss: true, turns: 1, speed: 4.55, hit: 'bite', artScale: 0.5,
+    name: GABRYU_NAME, short: GABRYU_NAME, lv: 135, hp: 23500, mp: 9999, str: 2350, def: 470, agi: 260, mag: 1350, exp: 160000, gold: 50000,
+    race: 'dragon', size: 'xl', boss: true, turns: 1, speed: 4.4, hit: 'bite', artScale: 0.5,
     dmgK: GABRYU_DMGK, spdK: GABRYU_SPDK,
     drops: { bonus: ['c12d_spring_drop', 'star_iron'], medal: C12D_MEDAL[C12D_GABRYU] }, resist: GABRYU_RES,
     c12d: GABRYU({ role: 'body' }),

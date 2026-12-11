@@ -26,17 +26,22 @@ const isGab = (c) => c?.species === C12D_GABRYU;
 const portrait = () => typeof window !== 'undefined' && window.innerHeight > window.innerWidth;
 
 // ───────────── え（client/battle-c9b.js の c9bSprite から）─────────────
-export function c12dSprite(c, frame) {
+//   c12dArtOf … どの え の どの コマか（{ sp, frame } か null。ふだんの え は null）
+export function c12dArtOf(c, frame) {
   if (!isGab(c)) return null;
   const f = frame ? 1 : 0;
   if (c.sleep12d) {
     // ねむった（消えない）
     c.dead = -1;
-    return monsterCanvas(SLEEP_ART, f);
+    return { sp: SLEEP_ART, frame: f };
   }
   // 湖に 口を 近づけて いる 間（前ぶれ）
-  if (c.warn12d) return monsterCanvas(C12D_GABRYU, 2 + f);
+  if (c.warn12d) return { sp: C12D_GABRYU, frame: 2 + f };
   return null;
+}
+export function c12dSprite(c, frame) {
+  const a = c12dArtOf(c, frame);
+  return a ? monsterCanvas(a.sp, a.frame) : null;
 }
 
 function tag(x, tx, ty, text, base, bg, fg, wd = 30) {

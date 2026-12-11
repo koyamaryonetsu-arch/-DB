@@ -378,7 +378,7 @@ export function c12dPlan(b, c, decide, bestHit) {
     if (!drinkWarn(b)) return null;
     const body = gabryuOf(b);
     const cmd = base(b, c, decide);
-    const out = focusPlan(b, c, cmd, body, bestHit, know);
+    const out = focusPlan(b, c, cmd, body, bestHit);
     if (out !== cmd) st.autoFocus++;
     return out;
   }
@@ -391,16 +391,15 @@ const CARE_NOW = new Set(['heal', 'revive', 'reviveAll']);
 const FOES = new Set(['enemy', 'group', 'enemies']);
 // 攻撃の 行動か（戦う・敵に ダメージの 技）
 const hurts = (cmd) => cmd?.type === 'attack' || cmd?.type === 'dual' || (cmd?.type === 'ability' && FOES.has(ABILITIES[cmd.id]?.target) && ['phys', 'magic'].includes(prim(ABILITIES[cmd.id]).type));
-// HP の へった 仲間（いちばん 少ない 人が さいだいHP の low いか）か、たおれた 仲間が いる
-//   low … ふつうの オートは 4わり・知って いる 人は 2わり5分（止める 方を 先に する）
-const needCare = (b, low) => b.allies.some((a) => !a.alive && !a.fled) || b.allies.some((a) => a.alive && a.hp / a.maxHp <= low);
+// HP の へった 仲間（いちばん 少ない 人が さいだいHP の 2わり5分 いか）か、たおれた 仲間が いる（止める 方を 先に する）
+const CARE_LOW = 0.25;
+const needCare = (b) => b.allies.some((a) => !a.alive && !a.fled) || b.allies.some((a) => a.alive && a.hp / a.maxHp <= CARE_LOW);
 // 前ぶれの 間: 攻撃で ない 行動を ダメージの 大きい 技に かえる
-function focusPlan(b, c, cmd, body, bestHit, know) {
+function focusPlan(b, c, cmd, body, bestHit) {
   if (!body?.alive || hurts(cmd)) return cmd;
   const a = cmd?.type === 'ability' ? ABILITIES[cmd.id] : null;
-  const low = know ? 0.25 : 0.4;
-  if (a && CARE_NOW.has(prim(a).type) && needCare(b, low)) return cmd;
-  if (cmd?.type === 'item' && needCare(b, low)) return cmd;
+  if (a && CARE_NOW.has(prim(a).type) && needCare(b)) return cmd;
+  if (cmd?.type === 'item' && needCare(b)) return cmd;
   return (bestHit && bestHit(b, c, body)) || { type: 'attack', target: body.id };
 }
 // 知って いる 人の ねらい
