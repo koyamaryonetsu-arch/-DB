@@ -31,11 +31,11 @@ export const CH12C_MAPS = [...C12C_MAP_IDS];
 // 置き場: かれ川の 道 2・かれ川の 村 1・大ダム 1〜4階 8。メダルは 1つ（ダム 4階）
 export const C12C_CHESTS = {
   c12c_f1: { gold: 9000 }, // かれ川の 道 西の 谷
-  c12c_f2: { item: 'seed_def', n: 2 }, // かれ川の 道 南の 野原
+  c12c_f2: { item: 'star_sand', n: 5 }, // かれ川の 道 南の 野原
   c12c_v1: { item: 'land_shard', n: 6 }, // かれ川の 村 南の 畑
   c12c_d1: { item: 'silver_shard', n: 10 }, // ダム 1階 北東
   c12c_d2: { gold: 9500 }, // 1階 南西
-  c12c_d3: { item: 'seed_agi', n: 2 }, // 2階 部屋の 中
+  c12c_d3: { item: 'land_shard', n: 5 }, // 2階 部屋の 中（たねは 物語の 地図で ふやさない … test/seeds-r50）
   c12c_d4: { item: 'star_shard', n: 5 }, // 2階 南西
   c12c_d5: { gold: 10000 }, // 3階 北東
   c12c_d6: { item: 'star_sand', n: 6 }, // 3階 南西
@@ -153,7 +153,6 @@ function buildVillage() {
   trig(m, 'c12c_village_event', P.sceneW, { all: [C12C.start], not: [C12C.village] });
   trig(m, 'c12c_end_event', P.sceneE, { all: [C12C.flow], not: [C12C.act3] });
   trig(m, 'c12c_end_event', P.sceneW, { all: [C12C.flow], not: [C12C.act3] });
-  m.bgmAt = (x, y, night, has) => (has?.(C12C.flow) ? C12C_TRACKS.capital : C12C_TRACKS.village);
   return m;
 }
 
