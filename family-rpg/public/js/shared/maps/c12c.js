@@ -153,7 +153,6 @@ function buildVillage() {
   trig(m, 'c12c_village_event', P.sceneW, { all: [C12C.start], not: [C12C.village] });
   trig(m, 'c12c_end_event', P.sceneE, { all: [C12C.flow], not: [C12C.act3] });
   trig(m, 'c12c_end_event', P.sceneW, { all: [C12C.flow], not: [C12C.act3] });
-  m.bgmAt = (x, y, night, has) => (has?.(C12C.flow) ? C12C_TRACKS.capital : C12C_TRACKS.village);
   return m;
 }
 
