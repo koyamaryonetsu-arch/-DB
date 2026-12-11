@@ -88,7 +88,8 @@ export function c12bDraw(scene, x, m, c, px, py, w, h, base) {
       const who = String(c.voiceNames12b || '');
       const text = who && who.length <= 8 ? `${who}の声` : '声が入っている';
       tag(x, px + w / 2, ty, text, base, '#0a2a3a', '#b0f0ff', Math.max(46, text.length * 7 + 6));
-      tag(x, px + w / 2, ty + 11, '今だ、こわせ！', base, '#0a2a1a', '#b0ffd8', 54);
+      // スマホの たては 首飾りが かくれない ように 1つだけ
+      if (!portrait()) tag(x, px + w / 2, ty + 11, '今だ、こわせ！', base, '#0a2a1a', '#b0ffd8', 54);
     } else if (c.steal12b) tag(x, px + w / 2, ty, '今だ、こわせ！', base, '#0a2a1a', '#b0ffd8', 54);
   } else if (isUzura(c) && c.steal12b) {
     tag(x, px + w / 2, ty, '声をうばう！', base, '#3a1a00', '#ffd060', 50);
