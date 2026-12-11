@@ -22,7 +22,7 @@ import { REGION_NAMES, isShopItem, rareWhereText, starsOf, traitText } from '../
 import { itemSources, sourceText } from '../public/js/shared/item-sources.js';
 import { mechBoss } from '../public/js/shared/ai.js';
 import { C12D_BATTLE, C12D_TABLE, C12D_NECKLACE as NECK_FLAG } from '../public/js/shared/maps/c12d-flags.js';
-import { C12D_BATTLE_B, C12D_TABLE_B, C12D_BG_B, C12D_TRACKS_B } from '../public/js/shared/data/c12d-names-b.js';
+import { C12D_BATTLE_B, C12D_TABLE_B, C12D_BG_B, C12D_TRACKS_B } from '../public/js/shared/maps/c12d-flags.js';
 import {
   C12D_MINIONS, C12D_RECOLOR_BASE, C12D_RECOLOR_SCALE, C12D_ROBO, C12D_TRIO, C12D_GABRYU, C12D_GABRYU_SLEEP, C12D_MEDAL, C12D_MAT_DROPS, MONSTERS_C12D,
 } from '../public/js/shared/data/monsters-c12d.js';
@@ -523,7 +523,7 @@ test('pub: ロボ・3人・ガブリュウの しるし（がめんへ）', () =
 
 // ───────────── 文字 ─────────────
 test('文字: この 幕の B班の ファイルは まぜ書き・むずかしすぎる 漢字・スペース・ひらがなのまま が 0', () => {
-  const files = ['public/js/shared/data/c12d-names-b.js', 'public/js/shared/data/monsters-c12d.js', 'public/js/shared/data/abilities-c12d.js', 'public/js/shared/data/encounters-c12d.js', 'public/js/shared/data/companions-c12d.js', 'public/js/shared/data/items-c12d.js', 'public/js/shared/data/boss-hints-c12d.js', 'public/js/shared/battle-c12d.js', 'public/js/client/battle-c12d.js'];
+  const files = ['public/js/shared/data/monsters-c12d.js', 'public/js/shared/data/abilities-c12d.js', 'public/js/shared/data/encounters-c12d.js', 'public/js/shared/data/companions-c12d.js', 'public/js/shared/data/items-c12d.js', 'public/js/shared/data/boss-hints-c12d.js', 'public/js/shared/battle-c12d.js', 'public/js/client/battle-c12d.js'];
   for (const f of files) {
     const res = checkFile(new URL(`../${f}`, import.meta.url).pathname);
     assert.deepEqual(res, [], `${f}: ${JSON.stringify(res.slice(0, 3))}`);

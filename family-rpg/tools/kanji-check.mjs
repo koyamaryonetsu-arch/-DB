@@ -801,10 +801,10 @@ export function gameFiles() {
     'public/js/shared/maps/c12c-flags.js', 'public/js/shared/maps/c12c-names.js', 'public/js/shared/data/story-c12c.js', 'public/js/shared/maps/c12c.js',
     'public/js/shared/maps/c12c-rows.js', 'public/js/client/render/c12c-npc-art.js', 'public/js/client/render/tiles-c12c.js',
     'public/js/shared/data/sidequests-work13.js', 'public/js/shared/maps/work-quests13.js',
-    // 第123回 A班: 第4部 第1章 第4幕「みなもとの約束」（世界と 物語）・お仕事いらい 53〜55（かりの 戦い c12d-stub.js は テストと 道具だけ）
+    // 第123回 A班: 第4部 第1章 第4幕「みなもとの約束」（世界と 物語）・お仕事いらい 53〜55
     'public/js/shared/maps/c12d-flags.js', 'public/js/shared/maps/c12d-names.js', 'public/js/shared/data/story-c12d.js', 'public/js/shared/maps/c12d.js',
     'public/js/shared/maps/c12d-rows.js', 'public/js/client/render/c12d-npc-art.js', 'public/js/client/render/tiles-c12d.js', 'public/js/shared/data/items-c12d-key.js',
-    'public/js/shared/data/c12d-stub.js', 'public/js/shared/data/sidequests-work14.js', 'public/js/shared/maps/work-quests14.js',
+    'public/js/shared/data/sidequests-work14.js', 'public/js/shared/maps/work-quests14.js',
     // 第101回 F班: 第3部 第3章 第1幕の 曲
     'public/js/client/audio-c11a.js',
     // 第102回 F班: 第3部 第3章 第2幕の 曲
@@ -849,8 +849,8 @@ export function gameFiles() {
     'public/js/shared/data/monsters-c12c.js', 'public/js/shared/data/abilities-c12c.js',
     'public/js/shared/data/encounters-c12c.js', 'public/js/shared/data/companions-c12c.js', 'public/js/shared/data/items-c12c.js', 'public/js/shared/data/boss-hints-c12c.js',
     'public/js/shared/battle-c12c.js', 'public/js/client/battle-c12c.js', 'public/js/client/render/c12c-art.js', 'public/js/client/render/c12c-bg.js', 'public/js/client/render/battlefx-c12c.js',
-    // 第4部 第1章 第4幕 B班（魔物・ポケット団 ふたたび・ガブリュウ・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c12d-names-b.js は A班の c12d-flags.js が できたら 消す）
-    'public/js/shared/data/c12d-names-b.js', 'public/js/shared/data/monsters-c12d.js', 'public/js/shared/data/abilities-c12d.js',
+    // 第4部 第1章 第4幕 B班（魔物・ポケット団 ふたたび・ガブリュウ・品・ヒント・絵・背景・えんしゅつ）
+    'public/js/shared/data/monsters-c12d.js', 'public/js/shared/data/abilities-c12d.js',
     'public/js/shared/data/encounters-c12d.js', 'public/js/shared/data/companions-c12d.js', 'public/js/shared/data/items-c12d.js', 'public/js/shared/data/boss-hints-c12d.js',
     'public/js/shared/battle-c12d.js', 'public/js/client/battle-c12d.js', 'public/js/client/render/c12d-art.js', 'public/js/client/render/c12d-bg.js', 'public/js/client/render/battlefx-c12d.js',
     // 第118回 R3 の メニューの CSS（client/ui/r118-css.js）・神殿の 段（shared/job-tier-view.js）は 第119回 R5・R6 で なくした

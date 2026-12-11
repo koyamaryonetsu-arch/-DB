@@ -33,8 +33,8 @@ const { c12bState, knowTarget: knowTarget12b, eelsOf, voicesOf, neckOf, uzuraOf 
 // 第4部 第1章 第3幕 B班: バブルボーイ・ワイダムマシン（名前は A班の maps/c12c-flags.js）
 const { C12C_BATTLE_B: C12C_BATTLE } = await import('../public/js/shared/maps/c12c-flags.js');
 const { c12cState, knowTarget: knowTarget12c, bubbleOf, waidamOf, heldOf } = await import('../public/js/shared/battle-c12c.js');
-// 第4部 第1章 第4幕 B班: ポケット団 ふたたび（ロボ）・水のみ竜 ガブリュウ（かりの 名前の 置き場 data/c12d-names-b.js。A班が maps/c12d-flags.js に うつしたら そちらを 読む）
-const { C12D_BATTLE_B: C12D_BATTLE } = await import('../public/js/shared/data/c12d-names-b.js');
+// 第4部 第1章 第4幕 B班: ポケット団 ふたたび（ロボ）・水のみ竜 ガブリュウ（名前は maps/c12d-flags.js。第123回 A班が かりの 置き場から うつした）
+const { C12D_BATTLE_B: C12D_BATTLE } = await import('../public/js/shared/maps/c12d-flags.js');
 const { c12dState, knowTarget: knowTarget12d, roboOf, trioOf: trioOf12d, gabryuOf } = await import('../public/js/shared/battle-c12d.js');
 
 // 決まった 戦いの id

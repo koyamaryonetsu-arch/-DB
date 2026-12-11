@@ -13,6 +13,7 @@ import { PORT_SCENE12C } from '../public/js/shared/maps/c12c.js';
 import { SHIP_NAME_KEY } from '../public/js/shared/maps/c12a-names.js';
 import { C12B_OBJ } from '../public/js/shared/data/story-c12b.js';
 import { C12C_OBJ } from '../public/js/shared/data/story-c12c.js';
+import { c12cAct3Objective } from '../public/js/shared/data/story-c12.js';
 import { BOSS_HINTS } from '../public/js/shared/data/boss-hints.js';
 import { companionJoin } from '../public/js/shared/world/party.js';
 import { storyPlace } from '../public/js/shared/world/shiori.js';
@@ -218,7 +219,8 @@ async function ending(bot, o) {
   assert.equal(bot.s.map, C12C_MAP.village);
   await step(bot, VILLAGE_POS12C.arriveE.x - 1, VILLAGE_POS12C.arriveE.y, o);
   assert.ok(c.flags[C12C.act3] && said(bot, 'おこっておられる'), '場面 5 の 村');
-  assert.equal(c.objective, C12C_OBJ.act3);
+  // 第123回 A班: 第4幕が 開いた ので、さいごの 目標は「続きは…」の ない 文（data/story-c12.js の c12cAct3Objective）
+  assert.equal(c.objective, c12cAct3Objective());
   assert.equal(storyPlace(c).cleared, true);
   for (const id of [C12C_MAP.village, C12C_MAP.capital]) assert.ok(ruraPlaceIds(c.visited, c.flags).includes(id), `ルーラ ${id}`);
 }

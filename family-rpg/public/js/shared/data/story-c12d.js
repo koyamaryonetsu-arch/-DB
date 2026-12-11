@@ -152,14 +152,8 @@ const streamTalk = () => N('水が、勢いよく、流れている。\nどこ�
 const fallTalk = () => N('ごうごうと、落ちる、大きな滝。\n裏に、通れる道が、ありそうだ。');
 
 // ───── 2 中ボス（ポケット団の ロボ）─────
-const gangIn = (pre, P, dir = 'up') => [
-  ['actor', `${pre}m`, { sprite: 'c12a_musa', x: P.x - 1 + 0.5, y: P.y + 0.5, dir }],
-  ['actor', `${pre}k`, { sprite: 'c12a_koji', x: P.x + 1 + 0.5, y: P.y + 0.5, dir }],
-  ['actor', `${pre}n`, { sprite: 'c12a_nyanji', x: P.x + 0.5, y: P.y + 1, dir }],
-];
-const gangOut = (pre) => [['remove', `${pre}m`], ['remove', `${pre}k`], ['remove', `${pre}n`]];
 function pocketScene(first) {
-  const B = MT_POS12D[2].pocket, G = { x: B.x, y: B.y + 1 };
+  const B = MT_POS12D[2].pocket;
   return [
     ['bgm', null],
     ['look', B.x + 0.5, B.y],
@@ -188,14 +182,11 @@ function pocketScene(first) {
     ['showMon', null],
     ['bgm', null],
     ['sfx', 'rumble'], ['shake'],
-    ...N('ポケットロボから、ぷしゅー、と、\nけむりが、上がった。'),
-    ...gangIn('h_', G, 'down'),
+    ...N('こわれたロボから、ぷしゅー、と、\nけむりが、上がっている。'),
+    ...N('山の坂道の下から、\n声が、ひびいてきた…。'),
     ...S(KO, 'ロボが、こわれたー！\n博士に、おこられるー！'),
     ...S(MU, 'お、おぼえてなさーい！'),
     ...S(NY, '王冠は、あきらめないニャー！'),
-    ['sfx', 'run'],
-    ['move', 'h_m', [[G.x, G.y + 4]]],
-    ...gangOut('h_'),
     ['flag', C12D.pocket], ['sync'],
     ...S(NO, '…王冠、ねえ。\n上への、階段だ。先を、急ごう。'),
     objStep(),
@@ -226,7 +217,7 @@ function gabryuScene(first) {
     ['battle', C12D_BATTLE.gabryu],
     ['showMon', null],
     ['bgm', null],
-    ...N('ガブリュウは、はあはあと、\n大きな息を、ついている。'),
+    ...N('ガブリュウは、目を、閉じたまま…\nむにゃむにゃと、つぶやいている。'),
     ['flag', C12D.gabryu], ['sync'],
     ...shareSteps(),
   ];
@@ -237,8 +228,9 @@ function shareSteps() {
   const P = LAKE_POS12D.stand;
   return [
     ['bgm', null],
-    ...S(DR, '…まだ…のどが…\nかわいて…。'),
-    ...S(NO, 'もう、暴れる力は、ないみたいだ。\nでも、湖の水を、のみほされたら…。'),
+    ...S(DR, '…のど…かわいた…\nもう、少し…だけ…。'),
+    ...S(NO, 'ねむりかけてるのに、まだ、\nのどが、かわいてるんだ。'),
+    ...S(SP, 'このままだと、ねむったまま、\n湖を、のみほしちゃうかも…。'),
     ['sfx', 'run'],
     ...N('「おーい！」'),
     ['actor', 'v_chief', { sprite: 'mayor', x: P.x - 2 + 0.5, y: P.y + 1 + 0.5, dir: 'up' }],
@@ -259,8 +251,8 @@ function shareSteps() {
     ...S(DR, '長い、ねむりで…のどが、\nかわいていた…だけ、なのだ…。'),
     ...S(DR, '少し、分けてもらえれば…\nまた、ねむれる…。ありがとう…。'),
     ['sfx', 'sparkle'],
-    ...N('ガブリュウは、大きな、あくびを、\n一つ、すると…'),
-    ...N('湖の、真ん中で、\nすやすやと、ねむりはじめた。'),
+    ...N('ガブリュウは、満足そうに、\nにっこりと、ほほえむと…'),
+    ...N('湖の、真ん中で、\nぐっすりと、ねむりはじめた。'),
     ['sfx', 'run'],
     ['actor', 'k_l', { sprite: 'c12c_king', x: P.x + 0.5, y: P.y + 3 + 0.5, dir: 'up' }],
     ['actor', 's_l', { sprite: 'palace_guard', x: P.x + 1 + 0.5, y: P.y + 4 + 0.5, dir: 'up' }],

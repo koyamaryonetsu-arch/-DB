@@ -210,7 +210,8 @@ test('目標: すすみぐあいから なおせる・前の 文（続きはア�
   assert.equal(C12C_OBJ.act3, '水の国の王に会いに行こう（続きはアップデートで！）');
   for (const f of C12C_LINE) assert.equal(o(...UPTO(f)), C12C_OBJ[Object.keys(C12C).find((k) => C12C[k] === f)], f);
   // 進みぐあいの 表（うしろの 方が かつ）と 同じ
-  const T0 = ch12Tables(true, true, true);
+  // 第123回 A班: 第4幕が 開いた ので、第3幕の 表は 第4幕を 閉じた 形で ためす（開くと さいごの 文は 第4幕の 文に かわる … test/c12d-a）
+  const T0 = ch12Tables(true, true, true, false);
   const prog = (flags) => { const c = { flags: flagsOf(...flags) }; for (let i = T0.progress.length - 1; i >= 0; i--) { const [k, t] = T0.progress[i]; if (typeof k === 'function' ? k(c) : c.flags[k]) return t; } return null; };
   for (const f of [C12C_ACT0, ...C12C_LINE]) assert.equal(prog(UPTO(f)), objective12c(hasOf(UPTO(f))), f);
   // 開くと 前の 文は 表に ない（ログインで repairObjective が なおす）・閉じて いる 間は ある
@@ -218,7 +219,7 @@ test('目標: すすみぐあいから なおせる・前の 文（続きはア�
     const list = tb === 'progress' ? T0.progress.map((p) => p[1]) : Object.keys(T0[tb]);
     assert.ok(!list.includes(C12B_OBJ.act2), `${tb}: 前の 文は ぬく`);
     assert.ok(list.includes(C12C_OBJ.go), `${tb}: 新しい 文`);
-    const T1 = ch12Tables(true, true, false);
+    const T1 = ch12Tables(true, true, false, false);
     const l1 = tb === 'progress' ? T1.progress.map((p) => p[1]) : Object.keys(T1[tb]);
     assert.ok(l1.includes(C12B_OBJ.act2) && !l1.includes(C12C_OBJ.go), `${tb}: 閉じて いる 間は 今の まま`);
   }

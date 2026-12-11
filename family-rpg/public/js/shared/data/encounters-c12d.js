@@ -4,7 +4,7 @@
 //   t12d_lake … みなもと湖の まわり（山の 上の 湖。Lv134〜135）
 // ふつうの 戦いの 長さ: 超級職 4人で 1回 30〜50秒（tools/sim-ch9-field.mjs の SUPER=1）
 import { C12D_ROBO, C12D_GABRYU } from './monsters-c12d.js';
-import { C12D_BATTLE_B as C12D_BATTLE, C12D_TABLE_B as C12D_TABLE, C12D_TRACKS_B as C12D_TRACKS, C12D_BG_B as C12D_BG } from './c12d-names-b.js';
+import { C12D_BATTLE_B as C12D_BATTLE, C12D_TABLE_B as C12D_TABLE, C12D_TRACKS_B as C12D_TRACKS, C12D_BG_B as C12D_BG } from '../maps/c12d-flags.js';
 // 負けた 時の ヒントの 文（boss-hints-c12d.js が mergeBossHints を よぶ）
 import './boss-hints-c12d.js';
 

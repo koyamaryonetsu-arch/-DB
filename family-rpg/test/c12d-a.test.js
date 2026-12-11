@@ -29,7 +29,6 @@ import { MEDAL_SPOT_BY_ID } from '../public/js/shared/maps/casino.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { ruraPlaceIds, ruraCastOk } from '../public/js/shared/data/rura-places.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
-import { installC12dStub } from '../public/js/shared/data/c12d-stub.js';
 import { companionJoin } from '../public/js/shared/world/party.js';
 import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-art.js';
 import { C12D_PAINTERS } from '../public/js/client/render/tiles-c12d.js';
@@ -52,7 +51,6 @@ let opened = false;
 function openAct() {
   if (opened) return;
   opened = true;
-  installC12dStub();
   applyCh12d(SCRIPTS, STORY_SCRIPTS, { title: c12dTitleSteps, open: true });
 }
 async function act0Player(world, name, upto = C12D_ACT0, job) {
@@ -483,8 +481,8 @@ test('負けて やり直し: 中ボスと ボスは もう一度 いどめる�
 
 // ───── 9 ─────
 test('家族 2人＋家族の 仲間: 城の 場面で 2人とも 題の 画面・広場で みなもとの首飾りを 1人 1つずつ（家族の 仲間にも）', async () => {
-  // B班の 品が 入る 前は かりの 品で しくみだけ ためす（入った あとは 本物）
-  if (!ITEMS[C12D_NECKLACE]) ITEMS[C12D_NECKLACE] = { name: 'みなもとの首飾り', type: 'acc', price: 0 };
+  // B班の 品（第1章の 大事な 装備。1人 1つ）
+  assert.equal(ITEMS[C12D_NECKLACE]?.name, 'みなもとの首飾り');
   const world = fixedWorld(12303);
   const famBot = new Bot(world, 'ハナ');
   await famBot.login();
