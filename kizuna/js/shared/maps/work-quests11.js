@@ -9,9 +9,9 @@
 // ・どれも オルカじいさんに 材料を たのまれた あと（c12a_orca）から。はり紙も その時から（open）
 //
 // フラグは いらい 1つに 2こだけ（受けた・すんだ。引っこしコードを のばさない）
-import { npc } from './npc.js?v=8f034712866a';
-import { C12A } from './c12a-flags.js?v=8f034712866a';
-import { C12A_MAP, C12A_SEA } from './c12a-names.js?v=8f034712866a';
+import { npc } from './npc.js?v=a3984d5a74f6';
+import { C12A } from './c12a-flags.js?v=a3984d5a74f6';
+import { C12A_MAP, C12A_SEA } from './c12a-names.js?v=a3984d5a74f6';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const WQ11_OPEN = C12A.orca;
