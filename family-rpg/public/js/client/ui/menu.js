@@ -196,6 +196,11 @@ function foeName(r) {
   return r > 1 && ENEMY_RATE_NAMES[r] ? `${ENEMY_RATE_NAMES[r]}（${r}倍）` : ENEMY_RATE_NAMES[1];
 }
 
+// 第121回 R12: メニューの 上の まどの HP・MP の バーの 長さ（0〜100%。MP が ない 人は 0%）
+export function barPct(v, max) {
+  return `${Math.round(Math.max(0, Math.min(1, (Number(v) || 0) / Math.max(1, Number(max) || 0))) * 100)}%`;
+}
+
 // ずかんの ならび（shared/data/companions.js の bestiaryOrder）
 const zukanOrder = () => bestiaryOrder(MONSTERS);
 
@@ -279,9 +284,10 @@ export class FieldMenu {
       this.headParty.append(el('div', { class: `fm-mem ${m.hp <= 0 ? 'dead' : ''}` },
         el('div', { class: `n ${m.hpCls}`, text: m.name }),
         el('div', { class: `v ${m.hpCls}` }, el('span', { class: 'k', text: 'H' }), `${Math.max(0, m.hp)}`),
-        // HP の バー（小さい 表示の ときだけ 見える）
-        el('div', { class: `hpb ${m.hpCls}` }, el('i', { style: { width: `${Math.round(Math.max(0, Math.min(1, m.hp / Math.max(1, m.maxHp))) * 100)}%` } })),
+        // HP・MP の バー（第121回 R12: いつも 両方 出す。メニューの 間は 上の HUD〈HP・MP の バー〉が かくれる ため）
+        el('div', { class: `hpb ${m.hpCls}` }, el('i', { style: { width: barPct(m.hp, m.maxHp) } })),
         el('div', { class: 'v' }, el('span', { class: 'k', text: 'M' }), `${m.mp}`),
+        el('div', { class: 'mpb' }, el('i', { style: { width: barPct(m.mp, m.maxMp) } })),
         el('div', { class: 'v lv' }, el('span', { class: 'k', text: 'Lv' }), `${m.level}`),
         // 第35回: 短い 職業名（モンスターは なし。スマホの たてでは せまいので 出さない。ui/r35-css.js）
         m.jb ? el('div', { class: 'jb', text: m.jb }) : null));
