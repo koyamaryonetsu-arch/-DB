@@ -1,80 +1,80 @@
 // お店・やどや・きょうかい・転職・酒場・でんごんばん・メニュー操作
-import { markNewsRead } from '../data/news.js?v=a2b077040956';
+import { markNewsRead } from '../data/news.js?v=b2ddfebb8808';
 // 第50回 N4: 困っている人を 知らせた・見た 印
-import { markAsks } from '../data/subquest-hints.js?v=a2b077040956';
-import { setStamps } from '../data/stamps.js?v=a2b077040956';
-import { SHOPS, revivePrice, CURE_PRICE, shopItems, shopHello } from '../data/shops.js?v=a2b077040956';
-import { normDifficulty } from '../data/difficulty.js?v=a2b077040956';
-import { ITEMS, sellPrice, SLOTS, SLOT_NAMES } from '../data/items.js?v=a2b077040956';
-import { JOBS, ALL_JOBS, jobReqText, BODY_NAMES } from '../data/jobs.js?v=a2b077040956';
-import { ABILITIES } from '../data/abilities.js?v=a2b077040956';
-import { abilityFor, abilityLabel, isMasc } from '../ability-label.js?v=a2b077040956';
-import { jobLabel } from '../job-label.js?v=a2b077040956';
-import { addItem, removeItem, itemCount, canEquipChar, changeJob, computeStats, learnedAbilities, mpCost, jobPower, fullHeal } from '../stats.js?v=a2b077040956';
+import { markAsks } from '../data/subquest-hints.js?v=b2ddfebb8808';
+import { setStamps } from '../data/stamps.js?v=b2ddfebb8808';
+import { SHOPS, revivePrice, CURE_PRICE, shopItems, shopHello } from '../data/shops.js?v=b2ddfebb8808';
+import { normDifficulty } from '../data/difficulty.js?v=b2ddfebb8808';
+import { ITEMS, sellPrice, SLOTS, SLOT_NAMES } from '../data/items.js?v=b2ddfebb8808';
+import { JOBS, ALL_JOBS, jobReqText, BODY_NAMES } from '../data/jobs.js?v=b2ddfebb8808';
+import { ABILITIES } from '../data/abilities.js?v=b2ddfebb8808';
+import { abilityFor, abilityLabel, isMasc } from '../ability-label.js?v=b2ddfebb8808';
+import { jobLabel } from '../job-label.js?v=b2ddfebb8808';
+import { addItem, removeItem, itemCount, canEquipChar, changeJob, computeStats, learnedAbilities, mpCost, jobPower, fullHeal } from '../stats.js?v=b2ddfebb8808';
 // 第50回 D4: 上の 職業の 技ほど 回復が 多い（フィールドでも おなじ。skill-tier.js）
-import { skillMods } from '../skill-tier.js?v=a2b077040956';
+import { skillMods } from '../skill-tier.js?v=b2ddfebb8808';
 // 第87回 A班: 回復の 魔力の 伸び（戦いの 中の 味方と おなじ。頭打ちの あとも 3分の 1 で のびる。pow-scale.js）
-import { powScaleOf } from '../pow-scale.js?v=a2b077040956';
-import { TACTICS, isTactic } from '../ai.js?v=a2b077040956';
-import { offList, setOffList, toggleOffList } from '../cmd-off.js?v=a2b077040956';
-import { FAV_MAX, favApply, favCount, favFullText } from '../favorites.js?v=a2b077040956';
-import { setMenuView } from '../menu-view.js?v=a2b077040956';
-import { tavernInfo, recruitNpc, companionJoin, companionWait, companionRelease, companionRename, companionOf, ensureCompanions, partyOf, setPartyOrder } from './party.js?v=a2b077040956';
-import { salonInfo, salonAction } from './salon.js?v=a2b077040956';
-import { breedMonsters, breedPreview, breedFinder } from './breed.js?v=a2b077040956';
-import { farewellText } from './farewell.js?v=a2b077040956';
+import { powScaleOf } from '../pow-scale.js?v=b2ddfebb8808';
+import { TACTICS, isTactic } from '../ai.js?v=b2ddfebb8808';
+import { offList, setOffList, toggleOffList } from '../cmd-off.js?v=b2ddfebb8808';
+import { FAV_MAX, favApply, favCount, favFullText } from '../favorites.js?v=b2ddfebb8808';
+import { setMenuView } from '../menu-view.js?v=b2ddfebb8808';
+import { tavernInfo, recruitNpc, companionJoin, companionWait, companionRelease, companionRename, companionOf, ensureCompanions, partyOf, setPartyOrder } from './party.js?v=b2ddfebb8808';
+import { salonInfo, salonAction } from './salon.js?v=b2ddfebb8808';
+import { breedMonsters, breedPreview, breedFinder } from './breed.js?v=b2ddfebb8808';
+import { farewellText } from './farewell.js?v=b2ddfebb8808';
 // 第43回 C: 魔物あずかり所（world/storage.js）
-import { storageInfo, storageAction, depositMonster, storeText } from './storage.js?v=a2b077040956';
-import { MONSTERS } from '../data/monsters.js?v=a2b077040956';
-import { BATTLE_SPEEDS, TEXT_SPEEDS, normBattleSettings, spellSealed, waitOn } from '../battle.js?v=a2b077040956';
-import { PLACES } from '../maps/overworld.js?v=a2b077040956';
-import { POS, SEA_PLACES, MAPS } from '../maps/index.js?v=a2b077040956';
-import { ruraCastOk } from '../data/rura-places.js?v=a2b077040956';
-import { castRura, warpParty, useTimeBell, warpPlaces, warpOwner, PAST_WARP_TEXT, PRAY_PLACE, isPastMap, pastLanding } from './travel.js?v=a2b077040956';
-import { PAST_PLACES } from '../data/past-places.js?v=a2b077040956';
+import { storageInfo, storageAction, depositMonster, storeText } from './storage.js?v=b2ddfebb8808';
+import { MONSTERS } from '../data/monsters.js?v=b2ddfebb8808';
+import { BATTLE_SPEEDS, TEXT_SPEEDS, normBattleSettings, spellSealed, waitOn } from '../battle.js?v=b2ddfebb8808';
+import { PLACES } from '../maps/overworld.js?v=b2ddfebb8808';
+import { POS, SEA_PLACES, MAPS } from '../maps/index.js?v=b2ddfebb8808';
+import { ruraCastOk } from '../data/rura-places.js?v=b2ddfebb8808';
+import { castRura, warpParty, useTimeBell, warpPlaces, warpOwner, PAST_WARP_TEXT, PRAY_PLACE, isPastMap, pastLanding } from './travel.js?v=b2ddfebb8808';
+import { PAST_PLACES } from '../data/past-places.js?v=b2ddfebb8808';
 // 第6章: 時の砂時計（world/time-glass-use.js）
-import { useTimeGlass } from './time-glass-use.js?v=a2b077040956';
+import { useTimeGlass } from './time-glass-use.js?v=b2ddfebb8808';
 // 第6章 Step 3・4: ミナモの 星読み（world/star-sight.js）
-import { useStarSight } from './star-sight.js?v=a2b077040956';
+import { useStarSight } from './star-sight.js?v=b2ddfebb8808';
 // 第6章 Step 5: 星読みの しおり（world/tokei-use.js）
-import { useBookmark } from './tokei-use.js?v=a2b077040956';
-import { bankInfo, bankAction } from './bank.js?v=a2b077040956';
-import { forgeInfo, forgeAction } from './forge.js?v=a2b077040956';
-import { alchemyAction } from './alchemy.js?v=a2b077040956';
-import { FIELD27_EFFECTS, castField27, useAuraItem } from './field27.js?v=a2b077040956';
-import { wagonChurch, wagonRefChar, wagonTavernAction, wagonMenuAction, wagonHere, wagonHealEntries, ownWagonEntries } from './wagon.js?v=a2b077040956';
-import { casinoOpen, casinoAction } from './casino.js?v=a2b077040956';
-import { useEscapeItem, noEscapeText } from './escape.js?v=a2b077040956';
-import { usePowder } from './powder.js?v=a2b077040956';
-import { bestEquipPlan, bestTeamOrder } from '../equip-plan.js?v=a2b077040956';
+import { useBookmark } from './tokei-use.js?v=b2ddfebb8808';
+import { bankInfo, bankAction } from './bank.js?v=b2ddfebb8808';
+import { forgeInfo, forgeAction } from './forge.js?v=b2ddfebb8808';
+import { alchemyAction } from './alchemy.js?v=b2ddfebb8808';
+import { FIELD27_EFFECTS, castField27, useAuraItem } from './field27.js?v=b2ddfebb8808';
+import { wagonChurch, wagonRefChar, wagonTavernAction, wagonMenuAction, wagonHere, wagonHealEntries, ownWagonEntries } from './wagon.js?v=b2ddfebb8808';
+import { casinoOpen, casinoAction } from './casino.js?v=b2ddfebb8808';
+import { useEscapeItem, noEscapeText } from './escape.js?v=b2ddfebb8808';
+import { usePowder } from './powder.js?v=b2ddfebb8808';
+import { bestEquipPlan, bestTeamOrder } from '../equip-plan.js?v=b2ddfebb8808';
 // 第88回 G2班: 形を かえる 武器（鋼金暗器）
-import { shiftShape } from '../gear-r88.js?v=a2b077040956';
-import { setLookEquip } from '../look-equip.js?v=a2b077040956';
-import { jobDoneText } from '../data/job-talk.js?v=a2b077040956';
-import { vehicleShopInfo, vehicleShopAction, vehicleMenuAction } from './vehicles.js?v=a2b077040956';
+import { shiftShape } from '../gear-r88.js?v=b2ddfebb8808';
+import { setLookEquip } from '../look-equip.js?v=b2ddfebb8808';
+import { jobDoneText } from '../data/job-talk.js?v=b2ddfebb8808';
+import { vehicleShopInfo, vehicleShopAction, vehicleMenuAction } from './vehicles.js?v=b2ddfebb8808';
 // 第44回（ポケモン P1）: 進化の 石（world/evolve.js）
-import { useEvoStone } from './evolve.js?v=a2b077040956';
+import { useEvoStone } from './evolve.js?v=b2ddfebb8808';
 // 第50回 N6: 家族に 道具を あげる（world/gift.js）
-import { giftTargets, giveItem } from './gift.js?v=a2b077040956';
+import { giftTargets, giveItem } from './gift.js?v=b2ddfebb8808';
 // 第50回 N3: 大事な物の すぐ使う ボタン
-import { quickItemOf, quickUseOf, setQuickItem, setQuickPad } from '../data/quick-item.js?v=a2b077040956';
+import { quickItemOf, quickUseOf, setQuickItem, setQuickPad } from '../data/quick-item.js?v=b2ddfebb8808';
 // 第50回 D3: 景品（星のかけらの こうかん・乗り物券・よびぶえ・修行の書・経験の書。world/prizes-r50.js）
-import { starTradeInfo, starTradeAction, usePrizeItem, PRIZE_USE } from './prizes-r50.js?v=a2b077040956';
+import { starTradeInfo, starTradeAction, usePrizeItem, PRIZE_USE } from './prizes-r50.js?v=b2ddfebb8808';
 // 第51回 B: 家族のけいじ板（はじめて なった 職業を のせる）
-import { boardJobChange } from './family-board.js?v=a2b077040956';
+import { boardJobChange } from './family-board.js?v=b2ddfebb8808';
 // 第51回 F: 幻の職業（なる 条件の 文・はじめて なった 時の 掲示板）
-import { PHANTOM_JOBS } from '../data/phantom.js?v=a2b077040956';
-import { phantomGot, phantomPeople } from './phantom.js?v=a2b077040956';
+import { PHANTOM_JOBS } from '../data/phantom.js?v=b2ddfebb8808';
+import { phantomGot, phantomPeople } from './phantom.js?v=b2ddfebb8808';
 // 第67回 B: モンスター闘技場（world/monarena.js）
-import { monArenaAction } from './monarena.js?v=a2b077040956';
+import { monArenaAction } from './monarena.js?v=b2ddfebb8808';
 // 第67回 C: その場の 対戦（world/monarena-live.js）
-import { monLiveAction } from './monarena-live.js?v=a2b077040956';
+import { monLiveAction } from './monarena-live.js?v=b2ddfebb8808';
 // 第88回 G4班: 作品の ガチャガチャ（world/gacha-r88.js）
-import { gachaAction } from './gacha-r88.js?v=a2b077040956';
+import { gachaAction } from './gacha-r88.js?v=b2ddfebb8808';
 // 第93回 A班: ふたごの道で スピカを よぶ（world/c9d-steps.js）
-import { c9dCallMenu } from './c9d-steps.js?v=a2b077040956';
+import { c9dCallMenu } from './c9d-steps.js?v=b2ddfebb8808';
 // 第94回 A班: 溶岩から にげて いる 間は ルーラも 使えない（world/c10a-steps.js）
-import { runningHere10a } from './c10a-steps.js?v=a2b077040956';
+import { runningHere10a } from './c10a-steps.js?v=b2ddfebb8808';
 
 export function openService(world, s, kind, arg) {
   switch (kind) {

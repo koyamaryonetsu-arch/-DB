@@ -3,7 +3,7 @@
 // ・中みは その ちいきに あわせる（w … 出やすさ）。第50回から 種（強さを 上げる 道具）は 入れない
 // ・第117回 G1班: 装備は 入れない（家族が 決めた。前に 装備だった 所は その ちいきの 素材・星のかけら に した。data/chest-swap.js と 同じ 考え）
 // ・地図に はじめから おいてある フィールドの 宝箱も、開けたら きえる（洞窟・塔・町の 宝箱は のこる）
-import { rewardGold } from './difficulty.js?v=a2b077040956';
+import { rewardGold } from './difficulty.js?v=b2ddfebb8808';
 
 // マップごとに 同時に 出ている 数
 export const FIELD_CHEST_COUNT = { overworld: 7, sea: 5, north: 6, south: 6 };

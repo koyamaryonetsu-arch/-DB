@@ -19,18 +19,18 @@
 // ・知っている 人（シミュレーター tools/sim-ch7.mjs。b.knowsCh6）: いっせいほうげきの 前に 身を 守る（b.c6NoGuard … しない）／
 //   のり上げて いる 間は いちばん ダメージの 大きい 攻撃（b.c7sNoFocus … しない）／板の 上の 人を 回復より 先に 助ける（b.c7sNoReach … ふつうと おなじ）／
 //   合体技は 板わたりの号令の すぐ 前と、板の 上に 人が いる 間は しない（シミュレーターの dual7）
-import { MONSTERS } from './data/monsters.js?v=a2b077040956';
-import { ABILITIES } from './data/abilities.js?v=a2b077040956';
-import { C7_REEF, C7_LIGHT } from './data/monsters-c7s.js?v=a2b077040956';
+import { MONSTERS } from './data/monsters.js?v=b2ddfebb8808';
+import { ABILITIES } from './data/abilities.js?v=b2ddfebb8808';
+import { C7_REEF, C7_LIGHT } from './data/monsters-c7s.js?v=b2ddfebb8808';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=a2b077040956';
-import { canUse } from './ai.js?v=a2b077040956';
-import { AUTO_GUARD } from './battle-ch6.js?v=a2b077040956';
-import { TRAP_KINDS, REACH } from './battle-earth.js?v=a2b077040956';
+import { atbRate } from './battle.js?v=b2ddfebb8808';
+import { canUse } from './ai.js?v=b2ddfebb8808';
+import { AUTO_GUARD } from './battle-ch6.js?v=b2ddfebb8808';
+import { TRAP_KINDS, REACH } from './battle-earth.js?v=b2ddfebb8808';
 // 合体技の よやくの 組（ノクトの 地われと おなじ。板わたりは 組の 人を ねらって、手を ひきはなす）
-import { bondTeams, breakTeam } from './battle-nocto.js?v=a2b077040956';
+import { bondTeams, breakTeam } from './battle-nocto.js?v=b2ddfebb8808';
 // 第2部 第7章 第3幕: いばらの魔女マレフィナ（いばらのかべ・黒い 竜）・カイの影（かげブーメラン）。battle-c7i.js
-import { setupC7i, c7iTurnStart, c7iEffect, c7iPlan, c7iPub, c7iDamage, c7iKill } from './battle-c7i.js?v=a2b077040956';
+import { setupC7i, c7iTurnStart, c7iEffect, c7iPlan, c7iPub, c7iDamage, c7iKill } from './battle-c7i.js?v=b2ddfebb8808';
 
 export { C7_REEF, C7_LIGHT };
 export const BROADSIDE = 'm7r_broadside';

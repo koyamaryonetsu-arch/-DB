@@ -17,12 +17,12 @@
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数で 合わせる（few・bare・solo・monK）は 第2章 第1幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。
 //   ダメージの 倍率（dmgK）・速さ（spdK）は 魔物の 表に（battle.js の addEnemies）
-import { MONSTERS } from './data/monsters.js?v=a2b077040956';
-import { ABILITIES } from './data/abilities.js?v=a2b077040956';
-import { C12A_ELDER, ELDER_NAME, C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG, MUSA_NAME, KOJI_NAME, NYANJI_NAME, TAKO_NAME, POCKET_NAME } from './data/monsters-c12a.js?v=a2b077040956';
-import { NANORI, REST } from './data/abilities-c12a.js?v=a2b077040956';
-import { pickPeople } from './battle-c9a.js?v=a2b077040956';
-import { peopleOf10 } from './battle-c10a.js?v=a2b077040956';
+import { MONSTERS } from './data/monsters.js?v=b2ddfebb8808';
+import { ABILITIES } from './data/abilities.js?v=b2ddfebb8808';
+import { C12A_ELDER, ELDER_NAME, C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG, MUSA_NAME, KOJI_NAME, NYANJI_NAME, TAKO_NAME, POCKET_NAME } from './data/monsters-c12a.js?v=b2ddfebb8808';
+import { NANORI, REST } from './data/abilities-c12a.js?v=b2ddfebb8808';
+import { pickPeople } from './battle-c9a.js?v=b2ddfebb8808';
+import { peopleOf10 } from './battle-c10a.js?v=b2ddfebb8808';
 
 export { NANORI, REST };
 // 名乗りの 文（ムーサ・コージ べつべつ。自分の 番が 来るたびに 1つずつ）… もとの 決めぜりふは 使わない（もじり）

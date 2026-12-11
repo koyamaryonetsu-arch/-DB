@@ -3,8 +3,8 @@
 //   → 歯車の ゆかが 北へ 流れる（maps/tokei-high.js の とびら。流される うごきは client/field.js・maps/flow.js）
 // ・だれも 立っていなければ HOLD8 は 消える（ハンドルから おりた・ほかの 階へ 行った・ぬけた）
 // ・おもり（WEIGHT8）・止める レバー（LOCK8）は だいほん（data/story-ch6d.js）
-import { MAPS } from '../maps/index.js?v=a2b077040956';
-import { HOLD8 } from '../maps/tokei-high.js?v=a2b077040956';
+import { MAPS } from '../maps/index.js?v=b2ddfebb8808';
+import { HOLD8 } from '../maps/tokei-high.js?v=b2ddfebb8808';
 
 const GEAR_MAP = 'tokei_8f';
 

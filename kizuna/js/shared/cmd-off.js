@@ -7,7 +7,7 @@
 //   データの キー（autoOff・cmdOff）は のこし、いつも 同じ 中み に する（setOffList）。
 //   前の セーブは、どちらかで オフ だった 技を オフに する（offList ＝ 2つを あわせた もの。ロードの 時に migrateCmdOff で そろえる）。
 //   docs/plan-r118-trim.md
-import { ABILITIES } from './data/abilities.js?v=a2b077040956';
+import { ABILITIES } from './data/abilities.js?v=b2ddfebb8808';
 
 const ids = (x) => (Array.isArray(x) ? x.filter((id) => typeof id === 'string') : []);
 
