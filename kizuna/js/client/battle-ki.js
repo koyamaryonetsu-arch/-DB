@@ -2,7 +2,7 @@
 //   ・kiMarks … 仲間の まどの 小さな 札「気●●○」（ためた 数／上限。1つも ない 時は 出さない）・「ため2倍」（気を高める など。次の 攻撃が 強い）
 //     battle-buffs.js の unitMarks（バフの 札と 同じ 所。スマホでも 同じ まどに 出る）
 // css/style.css は ほかの 人も かえるので、CSS は ここで 入れる（battle-buffs.js と おなじ やりかた）
-import { KI_MAX } from '../shared/data/ki-r119.js?v=9882236ef485';
+import { KI_MAX } from '../shared/data/ki-r119.js?v=45bac24e29ed';
 
 const CSS = `
 .b-mem .sts .bm.ki { color: #ffd23a; background: rgba(120, 80, 0, 0.35); font-weight: bold; letter-spacing: -0.05em; }

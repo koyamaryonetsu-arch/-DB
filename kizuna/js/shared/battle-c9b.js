@@ -13,38 +13,40 @@
 //   はこ（c9_box1〜3）1つに つき、はじめの 皿が 1つ へる（late 回 動くと 持って くる）
 //   たおれない: HPが 1 に なると、おなかを 鳴らして すわりこむ（勝ち。b.killed に 入れて 経験値・落とし物は ふつう）
 // ・自動の 仲間（酒場の 人）は、見えて いる 皿を 3回に 1回 ねらう（AUTO_DISH_EVERY。家族の キャラの「オート」と 魔物の 仲間は ねらわない）
-import { MONSTERS } from './data/monsters.js?v=9882236ef485';
-import { ABILITIES } from './data/abilities.js?v=9882236ef485';
-import { TERU } from './data/abilities-c9b.js?v=9882236ef485';
-import { C9B_DEDEDON, C9B_DISH_IDS, DISH_NAME } from './data/monsters-c9b.js?v=9882236ef485';
-import { C9B_ACT1, C9B_BOXES } from './maps/c9b-flags.js?v=9882236ef485';
-import { canUse } from './ai.js?v=9882236ef485';
+import { MONSTERS } from './data/monsters.js?v=45bac24e29ed';
+import { ABILITIES } from './data/abilities.js?v=45bac24e29ed';
+import { TERU } from './data/abilities-c9b.js?v=45bac24e29ed';
+import { C9B_DEDEDON, C9B_DISH_IDS, DISH_NAME } from './data/monsters-c9b.js?v=45bac24e29ed';
+import { C9B_ACT1, C9B_BOXES } from './maps/c9b-flags.js?v=45bac24e29ed';
+import { canUse } from './ai.js?v=45bac24e29ed';
 // 第101回 R1班: 人数で 合わせる 数の えらび方（solo → bare → few）は 第1章 みんなで 同じ
-import { pickPeople } from './battle-c9a.js?v=9882236ef485';
+import { pickPeople } from './battle-c9a.js?v=45bac24e29ed';
 // 第3部 第1章 第3幕: ナゾカケ・ヒックリカエール2号（battle-c9c.js）
-import { setupC9c, c9cTurnStart, c9cEffect, c9cDamage, c9cKill, c9cPlan, c9cPub, c9cBusy, c9cTell } from './battle-c9c.js?v=9882236ef485';
+import { setupC9c, c9cTurnStart, c9cEffect, c9cDamage, c9cKill, c9cPlan, c9cPub, c9cBusy, c9cTell } from './battle-c9c.js?v=45bac24e29ed';
 // 第3部 第1章 第4幕: あそびたい魔人 ムウ・スピカの 星のうた（battle-c9d.js）
-import { c9dTele, setupC9d, addSong, songPub, c9dGlow, c9dTurnStart, c9dEffect, c9dDamage, c9dKill, c9dPlan, c9dPub, c9dBusy } from './battle-c9d.js?v=9882236ef485';
+import { c9dTele, setupC9d, addSong, songPub, c9dGlow, c9dTurnStart, c9dEffect, c9dDamage, c9dKill, c9dPlan, c9dPub, c9dBusy } from './battle-c9d.js?v=45bac24e29ed';
 // 第3部 第2章 第1幕: スピカの ごほうび・ドクター・タマゴン・カビだんしゃく モルド（battle-c10a.js）
-import { setupC10a, c10TeruMax, c10aTurnStart, c10aEffect, c10aDamage, c10aPlan, c10aPub, c10aBusy, c10aTell, someoneChooses } from './battle-c10a.js?v=9882236ef485';
+import { setupC10a, c10TeruMax, c10aTurnStart, c10aEffect, c10aDamage, c10aPlan, c10aPub, c10aBusy, c10aTell, someoneChooses } from './battle-c10a.js?v=45bac24e29ed';
 // 第3部 第2章 第2幕: スピカの ごほうび・サー・ゲッコー・かいとう シロフクロウ（battle-c10b.js）
-import { setupC10b, c10TeruFull, c10bTurnStart, c10bEffect, c10bDamage, c10bKill, c10bPlan, c10bPub, c10bBusy, c10bTell } from './battle-c10b.js?v=9882236ef485';
+import { setupC10b, c10TeruFull, c10bTurnStart, c10bEffect, c10bDamage, c10bKill, c10bPlan, c10bPub, c10bBusy, c10bTell } from './battle-c10b.js?v=45bac24e29ed';
 // 第3部 第2章 第3幕: スピカの ごほうび・たいさムスカリ・アルゴル（battle-c10c.js）
-import { setupC10c, c10TeruLit, c10cTurnStart, c10cEffect, c10cDamage, c10cPlan, c10cPub, c10cBusy, c10cTell } from './battle-c10c.js?v=9882236ef485';
+import { setupC10c, c10TeruLit, c10cTurnStart, c10cEffect, c10cDamage, c10cPlan, c10cPub, c10cBusy, c10cTell } from './battle-c10c.js?v=45bac24e29ed';
 // 第3部 第2章 第4幕: スピカの ごほうび・ちからの 水・音を鳴らす・門の 番人・ミラーレ（battle-c10d.js）
-import { setupC10d, c10dTurnStart, c10dEffect, c10dDamage, c10dPlan, c10dPub, c10dBusy, c10dTell } from './battle-c10d.js?v=9882236ef485';
+import { setupC10d, c10dTurnStart, c10dEffect, c10dDamage, c10dPlan, c10dPub, c10dBusy, c10dTell } from './battle-c10d.js?v=45bac24e29ed';
 // 第3部 第3章 第1幕: スピカの ごほうび（ながれ星）・星座のけもの・いかり船長・時計を投げる（battle-c11a.js）
-import { setupC11a, setStarDamage, c11aTurnStart, c11aEffect, c11aDamage, c11aPlan, c11aPub, c11aBusy, c11aTell } from './battle-c11a.js?v=9882236ef485';
+import { setupC11a, setStarDamage, c11aTurnStart, c11aEffect, c11aDamage, c11aPlan, c11aPub, c11aBusy, c11aTell } from './battle-c11a.js?v=45bac24e29ed';
 // 第3部 第3章 第2幕: スピカの ごほうび（名前をよぶ声）・ランプの番人・月のむかえ オボロ・よびかける（battle-c11b.js）
-import { setupC11b, c11bTurnStart, c11bEffect, c11bDamage, c11bPlan, c11bPub, c11bBusy, c11bTell } from './battle-c11b.js?v=9882236ef485';
+import { setupC11b, c11bTurnStart, c11bEffect, c11bDamage, c11bPlan, c11bPub, c11bBusy, c11bTell } from './battle-c11b.js?v=45bac24e29ed';
 // 第3部 第3章 第3幕: スピカの ごほうび（ふたりの光）・バラバラン3号・近衛の隊長エース・アルゴルにたのむ（battle-c11c.js）
-import { setupC11c, c11cTurnStart, c11cEffect, c11cDamage, c11cPlan, c11cPub, c11cBusy, c11cTell } from './battle-c11c.js?v=9882236ef485';
+import { setupC11c, c11cTurnStart, c11cEffect, c11cDamage, c11cPlan, c11cPub, c11cBusy, c11cTell } from './battle-c11c.js?v=45bac24e29ed';
 // 第3部 第3章 第4幕: スピカの さいごの ごほうび（八つの音のうた）・鏡と月の使い・かがやきの女王ポラリス・手をつなぐ・八つの音（battle-c11d.js）
-import { setupC11d, c11dTurnStart, c11dEffect, c11dDamage, c11dPlan, c11dPub, c11dBusy, c11dTell } from './battle-c11d.js?v=9882236ef485';
+import { setupC11d, c11dTurnStart, c11dEffect, c11dDamage, c11dPlan, c11dPub, c11dBusy, c11dTell } from './battle-c11d.js?v=45bac24e29ed';
 // 第4部 第1章 第1幕: ポケット団（名のり）・ポケット団と 大ダコ（足を たおすと 本体が 弱る）（battle-c12a.js）
-import { setupC12a, c12aTurnStart, c12aEffect, c12aDamage, c12aPlan, c12aPub, c12aBusy, c12aTell } from './battle-c12a.js?v=9882236ef485';
+import { setupC12a, c12aTurnStart, c12aEffect, c12aDamage, c12aPlan, c12aPub, c12aBusy, c12aTell } from './battle-c12a.js?v=45bac24e29ed';
 // 第4部 第1章 第2幕: ヌルリと ニュルリ（1ぴき だけ たおすと おこる）・海の魔女ウズーラ（声を うばう・貝の首かざり・大きく なる）（battle-c12b.js）
-import { setupC12b, c12bTurnStart, c12bEffect, c12bDamage, c12bPlan, c12bPub, c12bBusy, c12bTell } from './battle-c12b.js?v=9882236ef485';
+import { setupC12b, c12bTurnStart, c12bEffect, c12bDamage, c12bPlan, c12bPub, c12bBusy, c12bTell } from './battle-c12b.js?v=45bac24e29ed';
+// 第4部 第1章 第3幕: バブルボーイ（あわで つつむ・あわを こわすと 出られる）・ワイダムマシン（ボディの 色で 弱点が かわる）（battle-c12c.js）
+import { setupC12c, c12cTurnStart, c12cEffect, c12cDamage, c12cPlan, c12cPub, c12cBusy, c12cTell } from './battle-c12c.js?v=45bac24e29ed';
 
 export { TERU };
 export const WATCH = 'm9k_watch';
@@ -141,6 +143,8 @@ export function setupC9b(b, lines) {
   if (setupC12a(b, lines)) teru = true;
   // 第4部 第1章 第2幕: ヌルリと ニュルリ・海の魔女ウズーラ（スピカは かならず 出る。battle-c12b.js）
   if (setupC12b(b, lines)) teru = true;
+  // 第4部 第1章 第3幕: バブルボーイ・ワイダムマシン（スピカは かならず 出る。battle-c12c.js）
+  if (setupC12c(b, lines)) teru = true;
   b.c9teruOn = teru;
   return teru;
 }
@@ -246,6 +250,8 @@ export function c9bTurnStart(b, c, ev, stuck) {
     c12aTurnStart(b, c, ev, stuck);
     // 第4部 第1章 第2幕（battle-c12b.js）
     c12bTurnStart(b, c, ev, stuck);
+    // 第4部 第1章 第3幕（battle-c12c.js）
+    c12cTurnStart(b, c, ev, stuck);
     // 第3部 第1章 第4幕（battle-c9d.js）
     c9dTurnStart(b, c, ev, stuck);
     return c9cTurnStart(b, c, ev, stuck);
@@ -333,7 +339,8 @@ export function c9bEffect(b, c, a, eff, ev) {
     // 第3部 第3章 第4幕（battle-c11d.js。中ボスの 戦いでは「音を鳴らす」「よびかける」も 先に 受ける）
     // 第4部 第1章 第1幕（battle-c12a.js。名のり・目を 回して いる）
     // 第4部 第1章 第2幕（battle-c12b.js。声を うばう・首かざりが 光る）
-    default: return c12bEffect(b, c, a, eff, ev) || c12aEffect(b, c, a, eff, ev) || c11dEffect(b, c, a, eff, ev) || c11cEffect(b, c, a, eff, ev) || c11bEffect(b, c, a, eff, ev) || c11aEffect(b, c, a, eff, ev) || c10dEffect(b, c, a, eff, ev) || c10cEffect(b, c, a, eff, ev) || c10bEffect(b, c, a, eff, ev) || c10aEffect(b, c, a, eff, ev) || c9dEffect(b, c, a, eff, ev) || c9cEffect(b, c, a, eff, ev);
+    // 第4部 第1章 第3幕（battle-c12c.js。あわで つつむ・あわの 番）
+    default: return c12cEffect(b, c, a, eff, ev) || c12bEffect(b, c, a, eff, ev) || c12aEffect(b, c, a, eff, ev) || c11dEffect(b, c, a, eff, ev) || c11cEffect(b, c, a, eff, ev) || c11bEffect(b, c, a, eff, ev) || c11aEffect(b, c, a, eff, ev) || c10dEffect(b, c, a, eff, ev) || c10cEffect(b, c, a, eff, ev) || c10bEffect(b, c, a, eff, ev) || c10aEffect(b, c, a, eff, ev) || c9dEffect(b, c, a, eff, ev) || c9cEffect(b, c, a, eff, ev);
   }
 }
 
@@ -498,7 +505,8 @@ export function c9bDamage(b, c, t, dmg, info, ev) {
   // 第3部 第3章 第4幕: 中ボスの うしろ・まく・衣・女王の 八つめの 音・HP 1 で 引く（battle-c11d.js）
   // 第4部 第1章 第1幕: 名のりの 間の 2人は 固い・ポケット団は HP 1 で 下がる・大ダコは HP 1 で 海へ（battle-c12a.js。いちばん 外）
   // 第4部 第1章 第2幕: ウズーラは HP 1 で しぼむ・首かざりを たたいた 数（battle-c12b.js。いちばん 外）
-  if (!t?.c9k) return c12bDamage(b, c, t, c12aDamage(b, c, t, c11dDamage(b, c, t, c11cDamage(b, c, t, c11bDamage(b, c, t, c11aDamage(b, c, t, c10dDamage(b, c, t, c10cDamage(b, c, t, c10bDamage(b, c, t, c10aDamage(b, c, t, c9cDamage(b, c, t, c9dDamage(b, c, t, dmg, info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev);
+  // 第4部 第1章 第3幕: バブルボーイ・ワイダムマシンは HP 1 で 止まる・赤の 間は 色を 2つ とばさない・あわを たたいた 数（battle-c12c.js。いちばん 外）
+  if (!t?.c9k) return c12cDamage(b, c, t, c12bDamage(b, c, t, c12aDamage(b, c, t, c11dDamage(b, c, t, c11cDamage(b, c, t, c11bDamage(b, c, t, c11aDamage(b, c, t, c10dDamage(b, c, t, c10cDamage(b, c, t, c10bDamage(b, c, t, c10aDamage(b, c, t, c9cDamage(b, c, t, c9dDamage(b, c, t, dmg, info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev);
   const k = t.c9k;
   if (k.down) return 0;
   if (dmg >= t.hp) {
@@ -579,6 +587,9 @@ export function c9bPlan(b, c, decide, bestHit) {
   // 第3部 第3章 第4幕: 鏡と月の使い・かがやきの女王ポラリス（battle-c11d.js）
   // 第4部 第1章 第1幕: ポケット団・大ダコ（battle-c12a.js）
   // 第4部 第1章 第2幕: ヌルリと ニュルリ・海の魔女ウズーラ（battle-c12b.js）
+  // 第4部 第1章 第3幕: バブルボーイ・ワイダムマシン（battle-c12c.js）
+  const p12c = c12cPlan(b, c, decide, bestHit);
+  if (p12c !== undefined) return p12c;
   const p12b = c12bPlan(b, c, decide, bestHit);
   if (p12b !== undefined) return p12b;
   const p12a = c12aPlan(b, c, decide, bestHit);
@@ -654,7 +665,7 @@ function autoDish(b, c, watched, bestHit) {
 // しくみの 用が ある 間（シミュレーターの 知って いる 人は 合体技を しない）
 export function c9bBusy(b) {
   // 第3部 第1章 第3幕（battle-c9c.js）
-  if (c9cBusy(b) || c9dBusy(b) || c10aBusy(b) || c10bBusy(b) || c10cBusy(b) || c10dBusy(b) || c11aBusy(b) || c11bBusy(b) || c11cBusy(b) || c11dBusy(b) || c12aBusy(b) || c12bBusy(b)) return true;
+  if (c9cBusy(b) || c9dBusy(b) || c10aBusy(b) || c10bBusy(b) || c10cBusy(b) || c10dBusy(b) || c11aBusy(b) || c11bBusy(b) || c11cBusy(b) || c11dBusy(b) || c12aBusy(b) || c12bBusy(b) || c12cBusy(b)) return true;
   const k = kingOf(b)?.c9k;
   if (!k || k.down) return false;
   if (k.jumpReady) return true;
@@ -683,7 +694,8 @@ export function c9bTell(b) {
   // 第3部 第3章 第4幕: 入れかわる（swap）・わすれの衣（robe）・八つめの 音（eight）・光の はかり（measure）・かがやき（shine）… battle-c11d.js の c11dTell
   // 第4部 第1章 第1幕: 名のり（nanori）… battle-c12a.js の c12aTell
   // 第4部 第1章 第2幕: 声を うばう 前ぶれ（steal）・声が 入って いる（voice）… battle-c12b.js の c12bTell
-  return c12bTell(b) || c12aTell(b) || c11dTell(b) || c11cTell(b) || c11bTell(b) || c11aTell(b) || c10dTell(b) || c10cTell(b) || c10bTell(b) || c10aTell(b) || c9dTele(b) || c9cTell(b);
+  // 第4部 第1章 第3幕: あわの 前ぶれ（trap）・あわに 人が いる（held）・ワイダム（waidam）… battle-c12c.js の c12cTell
+  return c12cTell(b) || c12bTell(b) || c12aTell(b) || c11dTell(b) || c11cTell(b) || c11bTell(b) || c11aTell(b) || c10dTell(b) || c10cTell(b) || c10bTell(b) || c10aTell(b) || c9dTele(b) || c9cTell(b);
 }
 
 // ───────────── がめんへ（battle-c9a.js の c9aPub から。敵だけ）─────────────
@@ -724,7 +736,7 @@ export function c9bPub(c, b = c?._b9) {
   // 第3部 第2章 第1幕: タマゴン・モルド（battle-c10a.js）
   // 第3部 第2章 第2幕: ゲッコー・シロフクロウ（battle-c10b.js）
   // 第3部 第2章 第3幕: たいさ・アルゴル（battle-c10c.js）
-  return Object.assign(o, c9cPub(c, b), c9dPub(c, b), c10aPub(c), c10bPub(c), c10cPub(c), c10dPub(c), c11aPub(c), c11bPub(c), c11cPub(c), c11dPub(c), c12aPub(c), c12bPub(c));
+  return Object.assign(o, c9cPub(c, b), c9dPub(c, b), c10aPub(c), c10bPub(c), c10cPub(c), c10dPub(c), c11aPub(c), c11bPub(c), c11cPub(c), c11dPub(c), c12aPub(c), c12bPub(c), c12cPub(c));
 }
 
 // 第3部 第3章 第1幕: スピカの「ながれ星」も しかけの ダメージを 通す（battle-c11a.js）

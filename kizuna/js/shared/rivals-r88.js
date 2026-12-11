@@ -1,12 +1,12 @@
 // 第88回 G3班: まぼろしの回ろうの きまり（持ち物で とびらが 開くか・とびらの まどの 中み・冒険のしおり）
 //   データは data/rivals-r88.js。サーバー（world/rivals-r88.js）・冒険のしおり（world/shiori.js）・画面（client/ui/rivals-r88.js）が 使う
 //   持ち物の 数え方は G1 の そろいの own と おなじ（shared/gear-r88.js の ownedIds: ふくろ・預かり所・装備。同じ 品は 1つ）
-import { ITEMS } from './data/items.js?v=9882236ef485';
-import { ownedIds } from './gear-r88.js?v=9882236ef485';
-import { workName } from './data/works.js?v=9882236ef485';
-import { RIVAL_DOORS, DOOR_NEED, rivalsOf, rivalWon, rivalOpen, rivalMembers, doorOf, doorFlag, doorWorks } from './data/rivals-r88.js?v=9882236ef485';
-import { rivalToday, dailyRivalOf, weekdayOf, WEEKDAY_NAMES } from './data/rivals-r88.js?v=9882236ef485'; // G16班: 曜日で かわる ジムリーダー
-import { GEAR_SETS } from './data/gear-sets.js?v=9882236ef485'; // G15班: 竜王のひ孫の じょうけん（ロトの装備 5つ）
+import { ITEMS } from './data/items.js?v=45bac24e29ed';
+import { ownedIds } from './gear-r88.js?v=45bac24e29ed';
+import { workName } from './data/works.js?v=45bac24e29ed';
+import { RIVAL_DOORS, DOOR_NEED, rivalsOf, rivalWon, rivalOpen, rivalMembers, doorOf, doorFlag, doorWorks } from './data/rivals-r88.js?v=45bac24e29ed';
+import { rivalToday, dailyRivalOf, weekdayOf, WEEKDAY_NAMES } from './data/rivals-r88.js?v=45bac24e29ed'; // G16班: 曜日で かわる ジムリーダー
+import { GEAR_SETS } from './data/gear-sets.js?v=45bac24e29ed'; // G15班: 竜王のひ孫の じょうけん（ロトの装備 5つ）
 
 export const HALL_NAME = 'まぼろしの回廊';
 

@@ -5,7 +5,7 @@
 import {
   COL, src, above, prop, reticle, arrows, zzz, strike, swing, figure, dust, poof, text, pick,
   hitBurst, blast, glitter, rich, per, line, g3prop,
-} from './axfx-o1-kit.js?v=9882236ef485';
+} from './axfx-o1-kit.js?v=45bac24e29ed';
 
 const TAU = Math.PI * 2;
 // 赤い ✕（会心・急所）

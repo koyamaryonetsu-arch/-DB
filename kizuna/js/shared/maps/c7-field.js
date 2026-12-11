@@ -8,16 +8,16 @@
 // ・時の砂時計（world/time-glass.js）: south ⇔ c7_field（timePair）。第6章クリアの あと、トキネの 話を 聞くと 使える（c7_start。map.timeSpot）
 // ・時をこえる手紙（data/sidequests-c7.js）: 千年前で うめる 所と、今の おなじ 座標で 見つける 所（王国の 市場・湖の ほとり・お城の 庭）
 // だいほんは data/story-c7.js
-import { T, TILE_INFO } from '../tiles.js?v=9882236ef485';
-import { fbm, hash2 } from '../rng.js?v=9882236ef485';
-import { npc } from './npc.js?v=9882236ef485';
-import { parseRows16, wideTiles } from './past.js?v=9882236ef485';
-import { SOUTH_PLACES, OASIS_CAMP, SOUTH_ARRIVE, PYRAMID, PYRAMID_PLAZA } from './south.js?v=9882236ef485';
-import { KINGDOM_ROWS } from './c7-kingdom-rows.js?v=9882236ef485';
+import { T, TILE_INFO } from '../tiles.js?v=45bac24e29ed';
+import { fbm, hash2 } from '../rng.js?v=45bac24e29ed';
+import { npc } from './npc.js?v=45bac24e29ed';
+import { parseRows16, wideTiles } from './past.js?v=45bac24e29ed';
+import { SOUTH_PLACES, OASIS_CAMP, SOUTH_ARRIVE, PYRAMID, PYRAMID_PLAZA } from './south.js?v=45bac24e29ed';
+import { KINGDOM_ROWS } from './c7-kingdom-rows.js?v=45bac24e29ed';
 import {
   C7, ARRIVE7, C7_FIELD, PRESENT_FIELD, KINGDOM, TEMPLE_WALL, TEMPLE_DOOR, TEMPLE_YARD, GATE_BOSS, LETTER, LETTER_SIDE, c7tMapId,
-} from './c7-flags.js?v=9882236ef485';
-import { c7tArrive } from './c7-temple.js?v=9882236ef485';
+} from './c7-flags.js?v=45bac24e29ed';
+import { c7tArrive } from './c7-temple.js?v=45bac24e29ed';
 
 export const C7_FIELD_NAME = '千年前のコガネ地方';
 const HAM = SOUTH_PLACES.hamil;

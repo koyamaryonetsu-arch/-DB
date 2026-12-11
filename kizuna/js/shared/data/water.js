@@ -29,6 +29,8 @@ export const WATER_OVERRIDE = {
   c8_hades: 1,
   // 第2部 第8章 第3幕: 初代大魔王クッパードは 橋の オノの しかけで 調整ずみなので ふつう
   c8_bowser: 1,
+  // 第4部 第1章 第3幕 B班: あわの ロボ バブルボーイは 水の 体（水の 技は 効きにくい）
+  c12c_bubbleboy: 0.5,
 };
 
 // 2. 水の 魔物（海・川・ぬま・雨・魚・カニ・カメ・くらげ・イカ・水の 竜）→ 0.5
@@ -59,6 +61,8 @@ export const WATER_SAND = [
   'sand_worm', 'sand_shark', 'ar_shark', 'ar_sharkking', 'sand_whale',
   // 第3部 第2章 第2幕（monsters-c10b.js）: 水が ぬけた 所に できる 砂の 山
   'c10b_sand',
+  // 第4部 第1章 第3幕 B班（monsters-c12c.js）: 川が かれた 谷の 魔物（かわいて いる ので 水が よく 効く）
+  'c12c_frog', 'c12c_vulture', 'c12c_bonefish',
 ];
 
 // 5. 岩・石の 体（かたいので 少しだけ。いちばんの 弱点は 今までの 爆発など）→ 1.25
@@ -75,6 +79,8 @@ export const WATER_MACHINE = [
   'killer', 'killer_karakuri', 'castle_armor', 'ss_sky_giant',
   // 第2部 第8章 第3幕（monsters-c8c.js）: ブリキの おもちゃ・大ほうの 黒い たま
   'buriki_koopa', 'dodeka_killer',
+  // 第4部 第1章 第3幕 B班（monsters-c12c.js）: ワイダムの ダムの 機械
+  'c12c_guard', 'c12c_beetle', 'c12c_spider',
 ];
 
 const ELEMS7 = ['fire', 'ice', 'wind', 'blast', 'bolt', 'light', 'dark'];

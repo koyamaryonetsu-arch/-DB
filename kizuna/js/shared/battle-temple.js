@@ -14,14 +14,14 @@
 //   覚えている 技は うつした 人と おなじ。強さは MIRROR_RATE ばい）。技は 仲間の オートの AI（ai.js の decideAlly）で えらぶ
 // ・シミュレーター（tools/sim.js）: b.knowsTemple … しかけを 知っている 人（大波の 前に 身を 守る・おなじ 呪文を つづけない・
 //   水の衣に 雷の 技・水のろうを こわす）。b.templeNaive … 知らない 人（光っていても 呪文・大波でも 身を 守らない）
-import { MONSTERS } from './data/monsters.js?v=9882236ef485';
-import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=9882236ef485';
+import { MONSTERS } from './data/monsters.js?v=45bac24e29ed';
+import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=45bac24e29ed';
 // わらべ歌の フラグ（物語の データ。読むだけ）
-import { SONG_FLAGS } from './maps/ch4.js?v=9882236ef485';
-import { decideAlly } from './ai.js?v=9882236ef485';
+import { SONG_FLAGS } from './maps/ch4.js?v=45bac24e29ed';
+import { decideAlly } from './ai.js?v=45bac24e29ed';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=9882236ef485';
-import { mirageSync } from './battle-ch4.js?v=9882236ef485';
+import { atbRate, pub } from './battle.js?v=45bac24e29ed';
+import { mirageSync } from './battle-ch4.js?v=45bac24e29ed';
 
 export const UTSUSHIMI = 'utsushimi';
 export const PRISON = 'water_prison';
@@ -389,19 +389,21 @@ function vanishPrison(b, p, ev) {
 }
 
 // とじこめられた 人の 番（battle.js の doIncapacitated）
+//   第4部 第1章 第3幕: バブルボーイの あわ（s.bubble。battle-c12c.js）も 同じ しくみ。ことばだけ かえる
 export function prisonTurn(b, c, ev) {
   const s = c.status.prison;
-  ev.name = '水のろう';
+  const bub = !!s.bubble;
+  ev.name = bub ? 'あわ' : '水のろう';
   ev.fx = { type: 'prisonTurn', actor: c.id };
   s.turns--;
   if (s.turns > 0) {
-    ev.lines.push(`${c.name}は、水のろうの中で、もがいている…！`);
+    ev.lines.push(bub ? `${c.name}は、あわの中で、じたばたしている…！` : `${c.name}は、水のろうの中で、もがいている…！`);
     return;
   }
   delete c.status.prison;
   const p = b.get(s.by);
   if (p?.alive) vanishPrison(b, p, ev);
-  ev.lines.push(`水のろうがはじけて、${c.name}は外に出られた！`);
+  ev.lines.push(bub ? `あわがはじけて、${c.name}は外に出られた！` : `水のろうがはじけて、${c.name}は外に出られた！`);
   ev.atbAfter = 60;
   ev.upd.push(c);
 }
