@@ -62,6 +62,8 @@ import { attachC11d } from './c11d.js';
 import { attachC12a } from './c12a.js';
 // 第121回 A班: 第4部 第1章 第2幕「大うずの帯」（maps/c12b.js）
 import { attachC12b } from './c12b.js';
+// 第122回 A班: 第4部 第1章 第3幕「水をためる国」（maps/c12c.js）
+import { attachC12c } from './c12c.js';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -398,6 +400,8 @@ function buildMaps() {
   attachC12a(maps);
   // 第4部 第1章 第2幕: 大うずの 海・灯台の 小島・人魚の 岩場・うず巻き貝の 館・しおさいの 港・カモメ港の さん橋の 場面 0（maps/c12b.js。第1幕の あと）
   attachC12b(maps);
+  // 第4部 第1章 第3幕: かれ川の 道・かれ川の 村・水の 都・大ダム・制御室・しおさいの 港の 東の さくと 川（maps/c12c.js。第2幕の あと）
+  attachC12c(maps);
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);
   // 第92回 D班: 第2幕の あとの より道と お仕事いらい 39〜41（大地の下が できた あと。maps/c9bd-side.js）

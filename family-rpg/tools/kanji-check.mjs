@@ -797,6 +797,10 @@ export function gameFiles() {
     'public/js/shared/maps/c12b-flags.js', 'public/js/shared/maps/c12b-names.js', 'public/js/shared/data/story-c12b.js', 'public/js/shared/maps/c12b.js',
     'public/js/shared/maps/c12b-rows.js', 'public/js/client/render/c12b-npc-art.js', 'public/js/client/render/tiles-c12b.js', 'public/js/shared/data/items-c12b-key.js',
     'public/js/shared/data/sidequests-work12.js', 'public/js/shared/maps/work-quests12.js',
+    // 第122回 A班: 第4部 第1章 第3幕「水をためる国」（世界と 物語）・お仕事いらい 50〜52（かりの 戦い c12c-stub.js は テストと 道具だけ）
+    'public/js/shared/maps/c12c-flags.js', 'public/js/shared/maps/c12c-names.js', 'public/js/shared/data/story-c12c.js', 'public/js/shared/maps/c12c.js',
+    'public/js/shared/maps/c12c-rows.js', 'public/js/client/render/c12c-npc-art.js', 'public/js/client/render/tiles-c12c.js',
+    'public/js/shared/data/c12c-stub.js', 'public/js/shared/data/sidequests-work13.js', 'public/js/shared/maps/work-quests13.js',
     // 第101回 F班: 第3部 第3章 第1幕の 曲
     'public/js/client/audio-c11a.js',
     // 第102回 F班: 第3部 第3章 第2幕の 曲

@@ -12,6 +12,7 @@ import {
   C12A_PORT, C12A_GAMON, C12A_REGION, C12A_MON_PREFIX, C12A_SHOP_OPEN, C12A_SHOP_RANK, C12A_TRACKS, C12A_TRACK_IDS,
 } from '../public/js/shared/maps/c12a-flags.js';
 import { C12B_LINE } from '../public/js/shared/maps/c12b-flags.js';
+import { C12C_LINE } from '../public/js/shared/maps/c12c-flags.js';
 import {
   CH12_STEPS, C12_TITLE, c12aTitleSteps, PART3_END_OBJ, C12_OBJ, part3ClearObjective, isPart3EndOld, C12_START_TALK, C12_START_TARGETS,
   ch12Tables, CH12_PROGRESS, CH12_OBJECTIVE_TARGETS, CH12_OBJECTIVE_TALK, applyCh12,
@@ -51,9 +52,10 @@ test('名前の 約束: 幕は 開いた（第120回 A班）・一本の 線は 
   assert.equal(C12A_ACT0, 'c11_act4');
   assert.deepEqual(C12A_LINE, ['c12a_start', 'c12a_letter', 'c12a_orca', 'c12a_parts', 'c12a_octo', 'c12_act1']);
   // 第121回 A班: 第2幕の 線（maps/c12b-flags.js の C12B_LINE）が 第1幕の うしろに
-  assert.deepEqual(CH12_STEPS, [...C12A_LINE, ...C12B_LINE]);
+  // 第122回 A班: 第3幕の 線（maps/c12c-flags.js の C12C_LINE）が 第2幕の うしろに
+  assert.deepEqual(CH12_STEPS, [...C12A_LINE, ...C12B_LINE, ...C12C_LINE]);
   const i = STORY_STEPS.indexOf(C12A_ACT0);
-  assert.deepEqual(STORY_STEPS.slice(i + 1), [...C12A_LINE, ...C12B_LINE], 'c11_act4 の すぐ 後ろが 第4部で、それで 終わり');
+  assert.deepEqual(STORY_STEPS.slice(i + 1), [...C12A_LINE, ...C12B_LINE, ...C12C_LINE], 'c11_act4 の すぐ 後ろが 第4部で、それで 終わり');
   assert.equal(new Set(STORY_STEPS).size, STORY_STEPS.length);
   // 材料・中ボスは 線に 入れない
   for (const f of [...Object.values(C12A_PARTS), C12A_POCKET]) assert.ok(!STORY_STEPS.includes(f) && f.startsWith('c12a_'), f);
@@ -102,7 +104,9 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
   assert.ok(JSON.stringify(SCRIPTS.harbor_master(x4)).includes('"c12a_letter"'), '港長ガモンの 場面');
   assert.deepEqual(Object.keys(MAPS).filter((k) => isPart4Map(k)).sort(), ['c12a_forest', 'c12a_house', 'c12a_isle', 'c12a_ship_b1', 'c12a_ship_b2', 'c12a_ship_b3', 'c12a_ship_b4',
     // 第121回 A班: 第2幕の マップ
-    'c12b_light', 'c12b_reef', 'c12b_sea', 'c12b_shell_b1', 'c12b_shell_b2', 'c12b_shell_b3', 'c12b_shell_b4', 'c12b_shell_b5', 'c12b_town'].sort());
+    'c12b_light', 'c12b_reef', 'c12b_sea', 'c12b_shell_b1', 'c12b_shell_b2', 'c12b_shell_b3', 'c12b_shell_b4', 'c12b_shell_b5', 'c12b_town',
+    // 第122回 A班: 第3幕の マップ
+    'c12c_capital', 'c12c_dam_b1', 'c12c_dam_b2', 'c12c_dam_b3', 'c12c_dam_b4', 'c12c_dam_b5', 'c12c_field', 'c12c_village'].sort());
   assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura']);
   assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B)]);
   // 第3部の 間の 人は かわらない
