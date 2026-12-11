@@ -1195,8 +1195,8 @@
 - `c12a-b.test.js`: `CH12_IDS` に `robo`・`gabryu`
 - `loot.test.js`: 第4部の ボスは 装備を 落とさない（第4幕も）
 - `water-r47.test.js`: かわった ボスの 一覧に ガブリュウ（0.5）
+- `c12d-a.test.js`（A班）の 8こめ「負けて やり直し」: B班の ヒントが 入ると「ノクトの ヒント → もう一度いどむ → 湖の 南の 岸」まで 動くが、`walkTo` の さいごの マスが 台本の マスなので 岸から もう一度 歩かないと 2回めに ならない。「はじめは 1回 負けた」を たしかめて から、岸から もう一度 マスまで 歩く 形に した（ゆるめて いない。第3幕の B班と 同じ 形）
 
 **A班へ（取りこむ 時）**
 1. 背景（`C12D_BG_B`）を flags に うつしたら `data/c12d-names-b.js` は 消して よい（読む 所: `encounters-c12d.js`・`boss-hints-c12d.js`・`tools/sim-ch12.mjs`・`test/c12d-b.test.js`・`tools/kanji-check.mjs`）。`data/c12d-stub.js` は 消して よい（本物が 先に 入る ので `||=` は 何も しない）
-2. `test/c12d-a.test.js` の 8こめ「負けて やり直し」: B班の ヒントが 入ると「ノクトの ヒント → もう一度いどむ → 湖の 南の 岸へ」まで 動くが、テストの `walkTo` の さいごの マスが 台本の マスなので、岸へ もどった あと もう一度 マスを ふまず 1回しか 戦わない（`fought` が 1）。第3幕と 同じく、ヒントの あとに もう一度 マスを ふむ 形に なおして ほしい（ゲームの 動きは 正しい。B班は A班の テストを さわって いない）
-3. 台本 `['battle', 'c12d_pocket']`・`['battle', 'c12d_gabryu']`（今の まま）・showMon `c12d_robo`・`c12d_gabryu`
+2. 台本 `['battle', 'c12d_pocket']`・`['battle', 'c12d_gabryu']`（今の まま）・showMon `c12d_robo`・`c12d_gabryu`

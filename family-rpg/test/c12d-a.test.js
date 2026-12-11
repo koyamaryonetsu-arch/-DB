@@ -456,7 +456,11 @@ test('負けて やり直し: 中ボスと ボスは もう一度 いどめる�
   await walkTo(bot, LAKE_POS12D.scene.x + 13, LAKE_POS12D.scene.y + 1, o);
   let m0;
   if (BOSS_HINTS[C12D_BATTLE.gabryu]) {
-    // B班の ヒントが ある: 負けると ノクトの ヒント →「もう一度いどむ」で 岸へ もどり、同じ walkTo の 中で 2回め
+    // B班の ヒントが ある: 負けると ノクトの ヒント →「もう一度いどむ」で 岸へ もどる。
+    //   walkTo の さいごの マスが 台本の マスなので、岸から もう一度 マスまで 歩いて 2回め（第4幕 B班が 足した。第3幕と 同じ 形）
+    assert.equal(fought.filter((id) => id === C12D_BATTLE.gabryu).length, 1, 'はじめは 負けた');
+    assert.ok(!c.flags[C12D.gabryu]);
+    await walkTo(bot, LAKE_POS12D.scene.x + 13, LAKE_POS12D.scene.y + 1, o);
     assert.equal(fought.filter((id) => id === C12D_BATTLE.gabryu).length, 2, 'はじめは 負けた → もう一度');
     m0 = bot.msgs.findIndex((m) => m.t === 'script' && JSON.stringify(m.steps).includes('もう一度いどむ'));
     assert.ok(m0 > 0, 'ノクトの ヒントと もう一度いどむ');
