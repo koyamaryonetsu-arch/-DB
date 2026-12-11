@@ -14,7 +14,7 @@ import { MEDAL_SPOT_BY_ID } from './casino.js';
 import { swapMedalId } from '../data/chest-swap.js';
 import { SEA_PLACES } from './ch2.js';
 import { SHOPS } from '../data/shops.js';
-import { C12A_SHOP_TOOLS, C12A_KAMOME_ADD } from '../data/items-c12a.js';
+import { C12B_PORT_ARMS, C12B_PORT_TOOLS } from '../data/items-c12b.js';
 import { attachWorkQuests12 } from './work-quests12.js';
 import { WQ12 } from './work-quests12.js';
 import { C12B, C12B_ACT0, C12B_TRACKS, C12B_TABLE, C12B_SHOP } from './c12b-flags.js';
@@ -242,12 +242,12 @@ function monstersShell(m, walk, quiet) {
 
 // ───── しおさいの 港（大陸の 西の はし。店・宿屋。川が かれて いる）─────
 const TOWN_LEGEND = { j: T.PIER, r: T.C12B_DRY_RIVER, c: T.GRASS };
-// 店（品ぞろえは B班。今は 第1幕の ランク 17 の 品と 第7章からの 道具屋 … B班の 品が 入ったら かえる）
+// 店（品ぞろえは B班の data/items-c12b.js。ランク 17 の まま）
 if (!SHOPS[C12B_SHOP.arms]) {
-  SHOPS[C12B_SHOP.arms] = { name: 'しおさいの港の武器と防具の店', kind: 'arms', keeper: '店のおかみ', hello: 'いらっしゃい。\n帯の向こうの人なんて、めずらしいねえ。', items: [...C12A_KAMOME_ADD] };
+  SHOPS[C12B_SHOP.arms] = { name: 'しおさいの港の武器と防具の店', kind: 'arms', keeper: '店のおかみ', hello: 'いらっしゃい。\n帯の向こうの人なんて、めずらしいねえ。', items: [...C12B_PORT_ARMS] };
 }
 if (!SHOPS[C12B_SHOP.tools]) {
-  SHOPS[C12B_SHOP.tools] = { name: 'しおさいの港の道具屋', kind: 'item', keeper: '道具屋の主人', hello: 'いらっしゃい。\n水だけは、売れないんだ。ごめんよ。', items: [...C12A_SHOP_TOOLS] };
+  SHOPS[C12B_SHOP.tools] = { name: 'しおさいの港の道具屋', kind: 'item', keeper: '道具屋の主人', hello: 'いらっしゃい。\n水だけは、売れないんだ。ごめんよ。', items: [...C12B_PORT_TOOLS] };
 }
 function buildTown() {
   const rows = TOWN_ROWS12B;

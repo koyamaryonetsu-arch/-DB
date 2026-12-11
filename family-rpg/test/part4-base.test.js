@@ -148,7 +148,11 @@ test('しおり: 第4部は「第4部 第1章」（中の 番号は 12〜14）�
   assert.deepEqual([8, 9, 11, 12, 13, 14].map(partOfChapter), [2, 3, 3, 4, 4, 4]);
   const ch12 = CHAPTERS.find((C) => C.n === 12);
   assert.deepEqual({ part: ch12.part, start: ch12.start, title: ch12.title }, { part: 4, start: 'c12a_start', title: '海の向こうへ' });
-  assert.deepEqual(ch12.acts, [{ n: 1, start: 'c12a_start', title: '流れついた手紙', seen: 'c12a_start', clear: 'c12_act1' }]);
+  // 第121回 A班: 第2幕「大うずの帯」（カモメ港の さん橋で 船出して 題の 画面を 見た あと）
+  assert.deepEqual(ch12.acts, [{ n: 1, start: 'c12a_start', title: '流れついた手紙', seen: 'c12a_start', clear: 'c12_act1' },
+    { n: 2, start: 'c12b_start', title: '大うずの帯', seen: 'c12b_start', clear: 'c12_act2' }]);
+  assert.equal(storyPlace({ flags: flagsOf(...UPTO('c12b_start')) }).label, '第4部 第1章 第2幕');
+  assert.equal(storyPlace({ flags: flagsOf(...UPTO('c12_act2')) }).cleared, true);
   const c = { flags: flagsOf(...UPTO('c12a_start')), objective: NEW_OBJ };
   assert.deepEqual(storyPlace(c), { part: 4, chapter: 12, act: 1, label: '第4部 第1章 第1幕', title: '海の向こうへ', actTitle: '流れついた手紙', cleared: false });
   const done = storyPlace({ flags: flagsOf(...UPTO('c12_act1')) });

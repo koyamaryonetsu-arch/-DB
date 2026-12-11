@@ -27,8 +27,8 @@ const { C11B_B } = await import('../public/js/shared/maps/c11b-flags.js');
 const { C11C_B } = await import('../public/js/shared/maps/c11c-flags.js');
 const { C12A_BATTLE_B: C12A_BATTLE } = await import('../public/js/shared/maps/c12a-flags.js');
 const { c12aState, knowTarget, trioOf, legsUp, bodyOf } = await import('../public/js/shared/battle-c12a.js');
-// 第4部 第1章 第2幕 B班: ヌルリと ニュルリ・海の魔女ウズーラ（かりの 名前の 置き場 data/c12b-names-b.js。A班が maps/c12b-flags.js に うつしたら そちらを 読む）
-const { C12B_BATTLE_B: C12B_BATTLE } = await import('../public/js/shared/data/c12b-names-b.js');
+// 第4部 第1章 第2幕 B班: ヌルリと ニュルリ・海の魔女ウズーラ（名前は maps/c12b-flags.js）
+const { C12B_BATTLE_B: C12B_BATTLE } = await import('../public/js/shared/maps/c12b-flags.js');
 const { c12bState, knowTarget: knowTarget12b, eelsOf, voicesOf, neckOf, uzuraOf } = await import('../public/js/shared/battle-c12b.js');
 
 // 決まった 戦いの id

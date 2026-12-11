@@ -37,6 +37,8 @@ import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wis
 import { rivalTrack, rivalRec } from '../rivals-r88.js';
 // 第120回 Z班: 第4部 第1章の 名前の 約束（maps/c12a-flags.js）
 import { C12A, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js';
+// 第121回 A班: 第4部 第1章 第2幕（maps/c12b-flags.js）
+import { C12B, C12B_ACT_TITLE } from '../maps/c12b-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -124,6 +126,8 @@ export const CHAPTERS = [
     n: 12, part: 4, start: C12A.start, clear: null, title: C12_CHAPTER_TITLE,
     acts: [
       { n: 1, start: C12A.start, title: C12A_ACT_TITLE, seen: C12A.start, clear: C12A.act1 },
+      // 第121回 A班: 第2幕（カモメ港の さん橋で 家族の 船に 乗って 題の 画面を 見た あと。maps/c12b-flags.js）
+      { n: 2, start: C12B.start, title: C12B_ACT_TITLE, seen: C12B.start, clear: C12B.act2 },
     ],
   },
 ];

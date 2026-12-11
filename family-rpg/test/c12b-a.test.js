@@ -21,7 +21,6 @@ import {
   C12B_OBJ, C12B_OBJ_ALL, CH12B_PROGRESS, CH12B_OBJECTIVE_TARGETS, CH12B_OBJECTIVE_TALK, CH12B_STORY_SCRIPTS, c12bScripts, applyCh12b, objective12b,
   c12bTitleSteps, fillShip,
 } from '../public/js/shared/data/story-c12b.js';
-import { installC12bStub } from '../public/js/shared/data/c12b-stub.js';
 import { WORK12_QUESTS } from '../public/js/shared/data/sidequests-work12.js';
 import { WQ12, WQ12_OPEN, WORK12_NPC_IDS } from '../public/js/shared/maps/work-quests12.js';
 import { FAMILY_QUESTS } from '../public/js/shared/data/sidequests-family.js';
@@ -48,7 +47,6 @@ let opened = false;
 function openAct() {
   if (opened) return;
   opened = true;
-  installC12bStub();
   applyCh12b(SCRIPTS, STORY_SCRIPTS, { title: c12bTitleSteps, open: true });
 }
 async function act0Player(world, name, upto = C12B_ACT0, job) {

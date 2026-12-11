@@ -19,7 +19,7 @@ import { FX_BY_MAT } from '../public/js/shared/data/forge-fx.js';
 import { isPart3 } from '../public/js/shared/data/era-r110.js';
 import { REGION_NAMES, isShopItem } from '../public/js/shared/data/rare-loot.js';
 import { mechBoss, canUse } from '../public/js/shared/ai.js';
-import { C12B_BATTLE_B as C12B_BATTLE, C12B_TABLE_B, C12B_BG_B } from '../public/js/shared/data/c12b-names-b.js';
+import { C12B_BATTLE_B as C12B_BATTLE, C12B_TABLE_B, C12B_BG_B } from '../public/js/shared/maps/c12b-flags.js';
 import {
   C12B_MINIONS, C12B_RECOLOR_BASE, C12B_RECOLOR_SCALE, C12B_NURURI, C12B_NYURURI, C12B_EELS, C12B_UZURA, C12B_NECK, C12B_MEDAL, C12B_MAT_DROPS, UZURA_BIG_ACTIONS,
 } from '../public/js/shared/data/monsters-c12b.js';
@@ -500,7 +500,7 @@ test('pub: うつぼ・ウズーラ・首飾りの しるし（がめんへ）',
 
 // ───────────── 文字 ─────────────
 test('文字: この 幕の B班の ファイルは まぜ書き・むずかしすぎる 漢字・スペース・ひらがなのまま が 0', () => {
-  const files = ['public/js/shared/data/c12b-names-b.js', 'public/js/shared/data/monsters-c12b.js', 'public/js/shared/data/abilities-c12b.js', 'public/js/shared/data/encounters-c12b.js', 'public/js/shared/data/companions-c12b.js', 'public/js/shared/data/items-c12b.js', 'public/js/shared/data/boss-hints-c12b.js', 'public/js/shared/battle-c12b.js', 'public/js/client/battle-c12b.js'];
+  const files = ['public/js/shared/data/monsters-c12b.js', 'public/js/shared/data/abilities-c12b.js', 'public/js/shared/data/encounters-c12b.js', 'public/js/shared/data/companions-c12b.js', 'public/js/shared/data/items-c12b.js', 'public/js/shared/data/boss-hints-c12b.js', 'public/js/shared/battle-c12b.js', 'public/js/client/battle-c12b.js'];
   for (const f of files) {
     const res = checkFile(new URL(`../${f}`, import.meta.url).pathname);
     assert.deepEqual(res, [], `${f}: ${JSON.stringify(res.slice(0, 3))}`);

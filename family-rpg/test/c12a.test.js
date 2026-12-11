@@ -10,7 +10,7 @@ import { PART4_C12A_OPEN, C12A, C12A_PARTS, C12A_ACT0 } from '../public/js/share
 import { C12A_MAP, C12A_WRECK_MAPS, C12A_MARK, C12A_BATTLE, SHIP_NAME_KEY } from '../public/js/shared/maps/c12a-names.js';
 import { SEA_POS12A, FOREST_POS, WRECK_POS, DESERT_POS12A, CITY_POS12A, WOODS_POS12A } from '../public/js/shared/maps/c12a-rows.js';
 import { C12A_OBJ } from '../public/js/shared/data/story-c12a.js';
-import { C12_OBJ } from '../public/js/shared/data/story-c12.js';
+import { C12_OBJ, c12aAct1Objective } from '../public/js/shared/data/story-c12.js';
 import { C11D_OBJ } from '../public/js/shared/data/story-c11d.js';
 import { BOSS_HINTS } from '../public/js/shared/data/boss-hints.js';
 import { companionJoin } from '../public/js/shared/world/party.js';
@@ -269,7 +269,9 @@ test('通し（家族の 仲間 3人）: 第3部の クリアから → 星見�
   assert.equal(c[SHIP_NAME_KEY], 'ひかり丸');
   for (const f of [C12A.octo, C12A.act1]) assert.ok(c.flags[f], f);
   assert.ok(said(bot, 'だれかが、まわしてやがる') && said(bot, '「ひかり丸」は、ぷかりと'));
-  assert.equal(c.objective, C12A_OBJ.act1);
+  // 第121回 A班: 第2幕が 開いたので、さいごの 目標は「続きは…」の ない 文（data/story-c12.js の c12aAct1Objective）
+  assert.equal(c.objective, c12aAct1Objective());
+  assert.ok(c.objective.startsWith('船で、大うずの帯へ向かおう'));
   assert.ok(storyPlace(c).cleared || storyPlace(c).label.startsWith('第4部'), JSON.stringify(storyPlace(c)));
   // ボスの 小さな メダル（B班）
   assert.ok(itemCount(c, 'small_medal') >= 0);
