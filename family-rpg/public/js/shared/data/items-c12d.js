@@ -35,7 +35,7 @@ const NECK = {
 // ───── 素材（ボスの ごほうび。forge-fx.js の 効果の わくに つなぐ … addFxMaterials）─────
 export const SPRING_DROP = 'c12d_spring_drop';
 const MATS = {
-  [SPRING_DROP]: { name: 'みなもとのしずく', type: 'mat', price: 0, sell: 360, desc: 'ガブリュウが飲みのこした、みなもと湖の水のしずく。いつまでも、つめたくすんでいる。鍛冶屋で、鍛えた装備のわくに入れられる。' },
+  [SPRING_DROP]: { name: 'みなもとのしずく', type: 'mat', price: 0, sell: 360, desc: 'ガブリュウが飲みのこした、みなもと湖の水のしずく。いつまでも、冷たくすんでいる。鍛冶屋で、鍛えた装備のわくに入れられる。' },
 };
 // 鍛冶屋の 効果（武器 … HP吸収・防具 … いやし）。めずらしい ので 1こ で 入れられて 値が 1 上がる
 export const C12D_FX_MATS = { [SPRING_DROP]: { weapon: 'drain', armor: 'regen', plus: 1, n: 1 } };

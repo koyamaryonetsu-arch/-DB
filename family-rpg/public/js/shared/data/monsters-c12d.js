@@ -43,7 +43,7 @@ export const ROBO_NAME = 'ポケットロボ';
 export const C12D_GABRYU = 'c12d_gabryu';
 export const C12D_GABRYU_SLEEP = 'c12d_gabryu_sleep';
 export const GABRYU_NAME = 'ガブリュウ';
-export const GABRYU_FULL = '水のみ竜 ガブリュウ';
+export const GABRYU_FULL = '水のみ竜ガブリュウ';
 export const C12D_BOSSES = [C12D_ROBO, C12D_GABRYU];
 
 // ボスの 小さな メダル（world/battles.js … たおした 人が まだ もらって いなければ 1まい。c.medalSpots の id）
@@ -56,7 +56,7 @@ export const C12D_MEDAL = { [C12D_ROBO]: 'boss_c12d_pocket', [C12D_GABRYU]: 'bos
 //   dmgK … ボスの ダメージの 倍率（battle.js の damage。人数の 表 few・bare・solo）・spdK … 人数で かわる 速さ
 const POCKET = (o) => ({
   kind: 'pocket',
-  few: { hp: [0.8, 0.8, 0.9, 1, 1.35], atk: [1, 0.9, 0.95, 1, 1.1] },
+  few: { hp: [0.8, 0.8, 0.9, 1, 1.3], atk: [1, 0.9, 0.95, 1, 1] },
   bare: { hp: [0.5, 0.72], atk: [1, 1] },
   solo: { hp: 0.4, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
@@ -92,7 +92,7 @@ export const MONSTERS_C12D = {
     race: 'beast', size: 'm', hit: 'bite', region: 7,
     resist: { fire: 1.0, ice: 0.8, wind: 1.2, bolt: 1.0, light: 1.1, dark: 0.8, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm12d_bt_fang' }, { w: 2, id: 'm12d_bt_echo', cond: 'notRecent:m12d_bt_echo' }, { w: 1, id: 'attack' }],
-    desc: '滝のうらの、つめたい洞窟にすむコウモリ。水しぶきの音にまぎれて、とびかかる。風がよく効く。',
+    desc: '滝のうらの、冷たい洞窟にすむコウモリ。水しぶきの音にまぎれて、飛びかかる。風がよく効く。',
   },
   // こけむしゴーレム: ストーンゴーレムの 色がえ（こけの みどり）
   c12d_golem: {
@@ -100,7 +100,7 @@ export const MONSTERS_C12D = {
     race: 'material', size: 'm', hit: 'smash', region: 7,
     resist: { fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.3, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0, sleep: 0, confuse: 0.3, blind: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 160] },
     actions: [{ w: 3, id: 'm12d_gl_punch' }, { w: 1, id: 'm12d_gl_moss', cond: 'notRecent:m12d_gl_moss' }, { w: 2, id: 'attack' }],
-    desc: '長いあいだ、わき水をあびて、こけだらけになった石の人形。爆発がよく効く。',
+    desc: '長いあいだ、湧き水を浴びて、こけだらけになった石の人形。爆発がよく効く。',
   },
   // いわしみずモグラ: 岩もぐらの 色がえ（しめった 茶色）
   c12d_mole: {
@@ -108,7 +108,7 @@ export const MONSTERS_C12D = {
     race: 'beast', size: 'm', hit: 'smash', region: 7,
     resist: { fire: 1.0, ice: 1.2, wind: 1.0, bolt: 0.9, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.5, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_str', 160] },
     actions: [{ w: 3, id: 'm12d_ml_claw' }, { w: 2, id: 'm12d_ml_spout', cond: 'notRecent:m12d_ml_spout' }, { w: 1, id: 'attack' }],
-    desc: '岩のすきまから、わき水をほり当てるモグラ。氷がよく効く。',
+    desc: '岩のすきまから、湧き水をほり当てるモグラ。氷がよく効く。',
   },
 
   // ── みなもと湖の まわり（Lv134〜135）──
@@ -126,7 +126,7 @@ export const MONSTERS_C12D = {
     race: 'beast', size: 'm', hit: 'slash', region: 7,
     resist: { fire: 1.0, ice: 0.9, wind: 1.0, bolt: 1.3, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.5, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_hp', 160] },
     actions: [{ w: 3, id: 'm12d_cr_pinch' }, { w: 1, id: 'm12d_cr_shell', cond: 'notRecent:m12d_cr_shell' }, { w: 2, id: 'attack' }],
-    desc: 'みなもと湖のほとりで、大きなハサミをふり上げるカニ。こうらがかたい。雷がよく効く。',
+    desc: 'みなもと湖のほとりで、大きなハサミを振り上げるカニ。こうらがかたい。雷がよく効く。',
   },
   // あおぬしウオ: しずくウオの 色がえ（こい あい色）
   c12d_fish: {
@@ -146,7 +146,7 @@ export const MONSTERS_C12D = {
     drops: { bonus: ['p6_old_gear'], medal: C12D_MEDAL[C12D_ROBO] }, resist: ROBO_RES,
     c12d: POCKET({ role: 'robo' }),
     actions: [{ w: 3, id: 'm12r_punch' }, { w: 2, id: 'm12r_spin', cond: 'notRecent:m12r_spin' }, { w: 2, id: 'm12r_bomb', cond: 'notRecent:m12r_bomb' }],
-    desc: 'ポケット団が、ワイダムから借りた、古いロボット。中に3人が乗っていて、こわすまで3人に攻撃がとどかない。',
+    desc: 'ポケット団が、ワイダムから借りた、古いロボット。中に3人が乗っていて、こわすまで3人に攻撃が届かない。',
   },
 
   // ── 幕の ボス: 水のみ竜 ガブリュウ（みなもと湖。Lv135）──
@@ -176,19 +176,19 @@ export const C12D_HIDDEN = {
     name: MUSA_NAME, short: MUSA_NAME, hp: 700, str: 2100, agi: 270, speed: 1.4, exp: 8000, gold: 2600,
     drops: { bonus: ['star_iron'] }, c12d: POCKET({ role: 'musa' }),
     actions: [{ w: 3, id: 'm12m_whip' }, { w: 1, id: 'm12m_kiss', cond: 'notRecent:m12m_kiss' }, { w: 2, id: 'attack' }],
-    desc: 'ポケット団の、気の強いリーダー。ロボがこわれて、とび出してきた。',
+    desc: 'ポケット団の、気の強いリーダー。ロボがこわれて、飛び出してきた。',
   }),
   [C12D_KOJI]: TRIO({
     name: KOJI_NAME, short: KOJI_NAME, hp: 700, str: 2050, agi: 260, speed: 1.35, hit: 'smash', exp: 8000, gold: 2600,
     drops: { bonus: ['cloud_cotton'] }, c12d: POCKET({ role: 'koji' }),
     actions: [{ w: 2, id: 'm12k_petal', cond: 'notRecent:m12k_petal' }, { w: 3, id: 'm12k_kick' }, { w: 1, id: 'attack' }],
-    desc: 'ポケット団の、かっこつけの相棒。ロボがこわれて、とび出してきた。',
+    desc: 'ポケット団の、かっこつけの相棒。ロボがこわれて、飛び出してきた。',
   }),
   [C12D_NYANJI]: TRIO({
     name: NYANJI_NAME, short: NYANJI_NAME, hp: 600, str: 2000, agi: 320, speed: 1.45, race: 'beast', size: 'm', exp: 7000, gold: 2200,
     drops: { bonus: ['magic_powder'] }, c12d: POCKET({ role: 'nyanji' }),
     actions: [{ w: 2, id: 'm12n_bomb', cond: 'notRecent:m12n_bomb' }, { w: 2, id: 'm12n_net', cond: 'notRecent:m12n_net' }, { w: 2, id: 'm12n_peel', cond: 'notRecent:m12n_peel' }, { w: 2, id: 'm12n_scratch' }],
-    desc: 'ポケット団の、しゃべるねこ。ロボがこわれて、とび出してきた。',
+    desc: 'ポケット団の、しゃべるねこ。ロボがこわれて、飛び出してきた。',
   }),
   [C12D_GABRYU_SLEEP]: { name: GABRYU_NAME, lv: 135, artScale: 0.5, noBefriend: true, hidden: true },
 };

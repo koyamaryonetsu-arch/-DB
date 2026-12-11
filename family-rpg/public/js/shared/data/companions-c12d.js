@@ -27,7 +27,7 @@ export const FRIENDS_C12D = {
     growth: { hp: 1.25, mp: 0.45, str: 1.25, def: 1.2, agi: 0.85, mag: 0.45, heal: 0.45 },
     learn: [[1, 'm_bite'], [4, 'm12d_ml_claw'], [9, 'sukara'], [14, 'baikiruto'], [20, 'm12d_ml_spout']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'いわしみずモグラ。仲間になると、のどがかわいた時に、わき水をほり当ててくれる。',
+    note: 'いわしみずモグラ。仲間になると、のどがかわいた時に、湧き水をほり当ててくれる。',
   },
   c12d_slime: {
     rate: 1 / 14, mix: ['slime'], names: ['ミナモ', 'プルン', 'スイスイ', 'シズク'],
@@ -41,7 +41,7 @@ export const FRIENDS_C12D = {
     growth: { hp: 1.25, mp: 0.45, str: 1.3, def: 1.35, agi: 0.65, mag: 0.45, heal: 0.45 },
     learn: [[1, 'm_bite'], [4, 'm12d_cr_pinch'], [9, 'sukara'], [14, 'baikiruto'], [20, 'm12d_cr_shell']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
-    note: 'みずうみガニ。仲間になると、湖の小石を、ハサミできれいにならべてくれる。',
+    note: 'みずうみガニ。仲間になると、湖の小石を、ハサミできれいに並べてくれる。',
   },
   c12d_fish: {
     rate: 1 / 16, mix: ['spirit'], names: ['アオヌシ', 'ギョロ', 'ヒレマル', 'ミズオ'],

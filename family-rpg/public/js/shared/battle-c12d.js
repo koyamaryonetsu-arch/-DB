@@ -93,7 +93,7 @@ function setupPocket(b, robo, lines) {
     `${MUSA_NAME}「ちょっと、ちょっと！また、あんたたちなの！？」`,
     `${KOJI_NAME}「みなもとの王冠は、おれたちが先に、いただくのさ！」`,
     `${NYANJI_NAME}「今日は、ロボで来たニャ！ワイダムのおっさんから、借りたニャ！」`,
-    `（${ROBO_NAME}の中の3人には、攻撃がとどかない！まずは、ロボをこわそう！）`,
+    `（${ROBO_NAME}の中の3人には、攻撃が届かない！まずは、ロボをこわそう！）`,
   );
 }
 
@@ -160,7 +160,7 @@ function breakRobo(b, robo, ev) {
     `${MUSA_NAME}「きゃーっ！ロボが、こわれちゃった〜っ！」`,
     `${KOJI_NAME}「こうなったら、自分たちの力で、勝負だ！」`,
     `${NYANJI_NAME}「ニャ、ニャンと〜！出番だニャ！」`,
-    `（ロボの中から、${POCKET_NAME}の3人が、とび出してきた！今なら、攻撃がとどく！）`,
+    `（ロボの中から、${POCKET_NAME}の3人が、飛び出してきた！今なら、攻撃が届く！）`,
   );
   ev.c12dBreak = { id: robo.id, trio: trio.map((e) => e.id) };
   ev.warn = true;
@@ -212,7 +212,7 @@ function gabryuDown(b, body, ev) {
     post(ev).push(
       `${GABRYU_NAME}「ふう…。たくさん動いたら…なんだか、のどのかわきが、おさまった…」`,
       `${GABRYU_NAME}は、ふあぁ〜っと、大きなあくびをした。`,
-      `${GABRYU_NAME}は、湖のほとりで、まるくなって…すやすやと、ねむってしまった…！`,
+      `${GABRYU_NAME}は、湖のほとりで、丸くなって…すやすやと、ねむってしまった…！`,
     );
     ev.c12dDown = { kind: 'gabryu', id: body.id };
     ev.upd.push(body);
@@ -356,7 +356,7 @@ function stopDrink(b, t, ev) {
   if (!ev) return;
   if (!ev.c12dStop) {
     post(ev).push(
-      `${GABRYU_NAME}は、びっくりして、水をのみこみそこねた！`,
+      `${GABRYU_NAME}は、びっくりして、水を飲み込みそこねた！`,
       `${GABRYU_NAME}「ゲホッ、ゲホゲホッ！」（飲むのを止めた！）`,
     );
   }

@@ -35,6 +35,8 @@ import { addC12aArt } from './c12a-art.js';
 import { addC12bArt } from './c12b-art.js';
 // 第4部 第1章 第3幕（c12c-art.js）
 import { addC12cArt } from './c12c-art.js';
+// 第4部 第1章 第4幕（c12d-art.js）
+import { addC12dArt } from './c12d-art.js';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];
@@ -367,4 +369,6 @@ export function addC9bArt(ART) {
   addC12bArt(ART);
   // 第4部 第1章 第3幕（c12c-art.js。今 ある 絵の 色がえが ある ので いちばん あと）
   addC12cArt(ART);
+  // 第4部 第1章 第4幕（c12d-art.js。今 ある 絵の 色がえと 第1幕の ポケット団の え を 使う ので いちばん あと）
+  addC12dArt(ART);
 }

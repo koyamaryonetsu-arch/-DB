@@ -37,9 +37,9 @@ export const C12D_ABILITIES = {
     desc: '岩をほるツメで、1人に大きなダメージ。',
   },
   m12d_ml_spout: {
-    name: 'わき水ふき出し', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', base: [250, 276], thr: 99, element: 'water' }, cast: '{a}が、地面をほると、{t}の足元から、水がふき出した！', anim: 'c12d_spout',
-    desc: 'ふき出すわき水で、1人に水のダメージ。',
+    name: '湧き水吹き出し', kind: 'monster', mp: 3, target: 'enemy',
+    effect: { type: 'magic', base: [250, 276], thr: 99, element: 'water' }, cast: '{a}が、地面をほると、{t}の足元から、水が吹き出した！', anim: 'c12d_spout',
+    desc: '吹き出す湧き水で、1人に水のダメージ。',
   },
   // ── みなもとぷるりん ──
   m12d_sl_bounce: {
@@ -49,7 +49,7 @@ export const C12D_ABILITIES = {
   },
   m12d_sl_mist: {
     name: 'みずけむり', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'multi', parts: [{ type: 'magic', base: [118, 132], thr: 99, element: 'water' }, { type: 'status', status: 'blind', chance: 0.12, turns: [2, 2] }] }, cast: '{a}が、つめたい水のけむりを、ぶわっとはき出した！', anim: 'c12d_mist',
+    effect: { type: 'multi', parts: [{ type: 'magic', base: [118, 132], thr: 99, element: 'water' }, { type: 'status', status: 'blind', chance: 0.12, turns: [2, 2] }] }, cast: '{a}が、冷たい水のけむりを、ぶわっと吐き出した！', anim: 'c12d_mist',
     desc: '水のけむりで、敵みんなに水のダメージ。目をくらませることがある。',
   },
   // ── みずうみガニ ──
@@ -66,8 +66,8 @@ export const C12D_ABILITIES = {
   // ── あおぬしウオ ──
   m12d_fs_bite: {
     name: 'ぬしのキバ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、水からとび上がって、{t}にかみついた！', anim: 'c12d_bite',
-    desc: '水からとび上がってかみつき、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.38 }, cast: '{a}が、水から飛び上がって、{t}にかみついた！', anim: 'c12d_bite',
+    desc: '水から飛び上がってかみつき、1人に大きなダメージ。',
   },
   m12d_fs_splash: {
     name: 'みずはね', kind: 'monster', mp: 4, target: 'enemies',
@@ -78,24 +78,24 @@ export const C12D_ABILITIES = {
   // ── 中ボス: ポケットロボ ──
   m12r_punch: {
     name: 'ロボパンチ', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3 }, cast: 'ムーサ「いけーっ！」ロボの大きなうでが、ギギギッとのびて、{t}をなぐった！', anim: 'c12r_punch',
-    desc: '大きなうでで、1人にダメージ。',
+    effect: { type: 'phys', mult: 1.3 }, cast: 'ムーサ「いけーっ！」ロボの大きな腕が、ギギギッと伸びて、{t}をなぐった！', anim: 'c12r_punch',
+    desc: '大きな腕で、1人にダメージ。',
   },
   m12r_spin: {
     name: 'ぐるぐるアーム', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [720, 780], thr: 99, element: 'wind' }, cast: 'コージ「回れ、回れ～っ！」ロボのうでが、ぐるぐる回って、風を起こした！', anim: 'c12r_spin',
-    desc: 'うでを回して、敵みんなに風のダメージ。',
+    effect: { type: 'magic', base: [720, 780], thr: 99, element: 'wind' }, cast: 'コージ「回れ、回れ～っ！」ロボの腕が、ぐるぐる回って、風を起こした！', anim: 'c12r_spin',
+    desc: '腕を回して、敵みんなに風のダメージ。',
   },
   m12r_bomb: {
-    name: 'まどからばくだん', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [700, 760], thr: 99, element: 'blast' }, cast: 'ニャンジ「おまけだニャ！」ロボのまどから、ばくだんが、ぽいぽい飛んできた！', anim: 'c12r_bomb',
+    name: 'まどから爆弾', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'magic', base: [700, 760], thr: 99, element: 'blast' }, cast: 'ニャンジ「おまけだニャ！」ロボのまどから、爆弾が、ぽいぽい飛んできた！', anim: 'c12r_bomb',
     desc: 'ロボのまどから爆弾を投げて、敵みんなにダメージ。',
   },
 
   // ── 幕の ボス: 水のみ竜 ガブリュウ ──
   m12g_bite: {
     name: 'かみつく', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 1.15 }, cast: '{a}が、大きな口をあけて、{t}にがぶりとかみついた！', anim: 'c12g_bite',
+    effect: { type: 'phys', mult: 1.15 }, cast: '{a}が、大きな口を開けて、{t}にがぶりとかみついた！', anim: 'c12g_bite',
     desc: '大きな口でかみついて、1人にダメージ。',
   },
   m12g_tail: {
@@ -105,8 +105,8 @@ export const C12D_ABILITIES = {
   },
   m12g_breath: {
     name: 'みずのいき', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [650, 700], thr: 99, element: 'water' }, cast: '{a}が、口から、いきおいよく水をはき出した！', anim: 'c12g_breath',
-    desc: '口から水をはき出して、敵みんなに水のダメージ。',
+    effect: { type: 'magic', base: [650, 700], thr: 99, element: 'water' }, cast: '{a}が、口から、勢いよく水を吐き出した！', anim: 'c12g_breath',
+    desc: '口から水を吐き出して、敵みんなに水のダメージ。',
   },
   m12g_wave: {
     name: 'おおなみ', kind: 'monster', mp: 0, target: 'enemies',
