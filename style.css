@@ -3152,3 +3152,7 @@ html body #caseForm .form-sec.sec-closed { padding-bottom: 0; }
 /* 案件の通し番号（2026-12-09） */
 .case-no { display: block; font-size: 10px; color: #64748b; font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 2px; }
 .modal-sub .case-no { display: inline; font-size: 12px; margin: 0; }
+/* 日付の欄の下の「調整中」（2026-12-11） */
+.di-adj-pop { position: fixed; z-index: 3000; display: none; }
+.di-adj { font-size: 12px; padding: 3px 10px; border: 1px solid #c4b5fd; border-radius: 12px; background: #f5f3ff; color: #5b21b6; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.di-adj:hover { background: #ede9fe; }
