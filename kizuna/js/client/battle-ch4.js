@@ -3,72 +3,72 @@
 // ・まぼろしの 分身: 本物の 足もとの 小さな 影・分身が 消える ときの えんしゅつ・まぼろしが もどる 前ぶれ
 // ・ボスの 大技（砂嵐・砂の大うず・砂しぶき・大ジャンプ）は、がめんの まん中に 大きく（render/battlefx-ch4.js）
 // ・砂に もぐる（Step 6 の 砂クジラ）: もぐった 敵は 砂の 山に なって ねらえない。砂が もり上がると 山が ゆれて 前ぶれ
-import { ABILITIES } from '../shared/data/abilities.js?v=dcb34be5ca93';
-import { ITEMS } from '../shared/data/items.js?v=dcb34be5ca93';
-import { BW, BH } from './render/battlefx.js?v=dcb34be5ca93';
+import { ABILITIES } from '../shared/data/abilities.js?v=8f5a51317fe5';
+import { ITEMS } from '../shared/data/items.js?v=8f5a51317fe5';
+import { BW, BH } from './render/battlefx.js?v=8f5a51317fe5';
 // 第4章 Step 7 の 砂の底の神殿と モルガナ（battle-temple.js）
-import { TEMPLE_SCREEN_ANIMS, TEMPLE_ALLY_FX, templePresent } from './battle-temple.js?v=dcb34be5ca93';
+import { TEMPLE_SCREEN_ANIMS, TEMPLE_ALLY_FX, templePresent } from './battle-temple.js?v=8f5a51317fe5';
 // 第5章 Step 2 の 星の塔と 星の番人アルゴス（見通しの目。battle-ch5.js）
-import { TOWER_SCREEN_ANIMS, TOWER_ALLY_FX, towerPresent } from './battle-ch5.js?v=dcb34be5ca93';
+import { TOWER_SCREEN_ANIMS, TOWER_ALLY_FX, towerPresent } from './battle-ch5.js?v=8f5a51317fe5';
 // 第5章 Step 3・4 の クモイ地方・古い神殿の 魔物と ガイアイーター（battle-gaia.js）
-import { GAIA_SCREEN_ANIMS, GAIA_ALLY_FX } from './battle-gaia.js?v=dcb34be5ca93';
+import { GAIA_SCREEN_ANIMS, GAIA_ALLY_FX } from './battle-gaia.js?v=8f5a51317fe5';
 // 第5章 Step 5 の 星読みの里・思い出の迷宮の 魔物と ノクトの影（battle-nocto.js）
-import { NOCTO_SCREEN_ANIMS, NOCTO_ALLY_FX } from './battle-nocto.js?v=dcb34be5ca93';
+import { NOCTO_SCREEN_ANIMS, NOCTO_ALLY_FX } from './battle-nocto.js?v=8f5a51317fe5';
 // 第5章 Step 6・7 の 根の島・大地の神殿の 魔物と ノクト（1回目。battle-earth.js）
-import { EARTH_SCREEN_ANIMS, EARTH_ALLY_FX } from './battle-earth.js?v=dcb34be5ca93';
+import { EARTH_SCREEN_ANIMS, EARTH_ALLY_FX } from './battle-earth.js?v=8f5a51317fe5';
 // 第5章 Step 9 の ノクト（本気）・魔王ソリトゥス（battle-final.js）
-import { FINAL_SCREEN_ANIMS, FINAL_ALLY_FX } from './battle-final.js?v=dcb34be5ca93';
+import { FINAL_SCREEN_ANIMS, FINAL_ALLY_FX } from './battle-final.js?v=8f5a51317fe5';
 // 第5章 Step 8 の 影の城の 魔物と 3人の まぼろし（battle-phantom.js）
-import { PHANTOM_SCREEN_ANIMS, PHANTOM_ALLY_FX } from './battle-phantom.js?v=dcb34be5ca93';
+import { PHANTOM_SCREEN_ANIMS, PHANTOM_ALLY_FX } from './battle-phantom.js?v=8f5a51317fe5';
 // 第2部 第6章 Step 1・2 の 魔物と サンドクロック・ギアドン（battle-ch6.js）
-import { CH6_SCREEN_ANIMS, CH6_ALLY_FX } from './battle-ch6.js?v=dcb34be5ca93';
+import { CH6_SCREEN_ANIMS, CH6_ALLY_FX } from './battle-ch6.js?v=8f5a51317fe5';
 // 第2部 第6章 Step 3・4 の 魔物と 星くいのよる鳥・ペンデュラ（battle-road.js）
-import { ROAD_SCREEN_ANIMS, ROAD_ALLY_FX } from './battle-road.js?v=dcb34be5ca93';
+import { ROAD_SCREEN_ANIMS, ROAD_ALLY_FX } from './battle-road.js?v=8f5a51317fe5';
 // 第2部 第6章 Step 5 の 時計塔の 魔物と カリヨン（battle-tokei.js）
-import { TOKEI_SCREEN_ANIMS, TOKEI_ALLY_FX } from './battle-tokei.js?v=dcb34be5ca93';
-import { TOKEI6_SCREEN_ANIMS, TOKEI6_ALLY_FX } from './battle-tokei6.js?v=dcb34be5ca93';
+import { TOKEI_SCREEN_ANIMS, TOKEI_ALLY_FX } from './battle-tokei.js?v=8f5a51317fe5';
+import { TOKEI6_SCREEN_ANIMS, TOKEI6_ALLY_FX } from './battle-tokei6.js?v=8f5a51317fe5';
 // 第2部 第7章 第1幕 の 魔物・ウツボきょうだい・オクタリア（battle-c7.js）
-import { C7_SCREEN_ANIMS, C7_ALLY_FX } from './battle-c7.js?v=dcb34be5ca93';
+import { C7_SCREEN_ANIMS, C7_ALLY_FX } from './battle-c7.js?v=8f5a51317fe5';
 // 第2部 第7章 第2幕 の 魔物・ジョリーホック号・ホック船長（battle-c7s.js）
-import { C7S_SCREEN_ANIMS, C7S_ALLY_FX } from './battle-c7s.js?v=dcb34be5ca93';
+import { C7S_SCREEN_ANIMS, C7S_ALLY_FX } from './battle-c7s.js?v=8f5a51317fe5';
 // 第2部 第7章 第3幕 の 魔物・マレフィナ（黒い 竜）・カイの影（battle-c7i.js）
-import { C7I_SCREEN_ANIMS, C7I_ALLY_FX } from './battle-c7i.js?v=dcb34be5ca93';
+import { C7I_SCREEN_ANIMS, C7I_ALLY_FX } from './battle-c7i.js?v=8f5a51317fe5';
 // 第2部 第8章 第1幕 の 魔物・オウムのイアゴン・大臣ジャハール（battle-c8a.js）
-import { C8A_SCREEN_ANIMS, C8A_ALLY_FX } from './battle-c8a.js?v=dcb34be5ca93';
+import { C8A_SCREEN_ANIMS, C8A_ALLY_FX } from './battle-c8a.js?v=8f5a51317fe5';
 // 第2部 第8章 第2幕 の 魔物・ペイニックと パニクル・よみの王ハデロス（battle-c8b.js）
-import { C8B_SCREEN_ANIMS, C8B_ALLY_FX } from './battle-c8b.js?v=dcb34be5ca93';
+import { C8B_SCREEN_ANIMS, C8B_ALLY_FX } from './battle-c8b.js?v=8f5a51317fe5';
 // 第2部 第8章 第3幕 の 魔物・マジカメック・初代大魔王クッパード（battle-c8c.js）
-import { C8C_SCREEN_ANIMS, C8C_ALLY_FX } from './battle-c8c.js?v=dcb34be5ca93';
+import { C8C_SCREEN_ANIMS, C8C_ALLY_FX } from './battle-c8c.js?v=8f5a51317fe5';
 // 第2部 第8章 第4幕 の 魔物・時の門番フリーゾン・心の ためし・ソリトゥス（battle-c8r.js）
-import { C8R_SCREEN_ANIMS, C8R_ALLY_FX } from './battle-c8r.js?v=dcb34be5ca93';
+import { C8R_SCREEN_ANIMS, C8R_ALLY_FX } from './battle-c8r.js?v=8f5a51317fe5';
 // 第3部 第1章 第1幕 の 魔物・スイトール1号・ホシモリ（battle-c9a.js）
-import { C9A_SCREEN_ANIMS, C9A_ALLY_FX } from './battle-c9a.js?v=dcb34be5ca93';
+import { C9A_SCREEN_ANIMS, C9A_ALLY_FX } from './battle-c9a.js?v=8f5a51317fe5';
 // 第3部 第1章 第2幕 の 魔物・デデドン大王・てらす（battle-c9b.js）
-import { C9B_SCREEN_ANIMS, C9B_ALLY_FX } from './battle-c9b.js?v=dcb34be5ca93';
+import { C9B_SCREEN_ANIMS, C9B_ALLY_FX } from './battle-c9b.js?v=8f5a51317fe5';
 // 第3部 第1章 第3幕 の 魔物・ナゾカケ・ヒックリカエール2号（battle-c9c.js）
-import { C9C_SCREEN_ANIMS, C9C_ALLY_FX } from './battle-c9c.js?v=dcb34be5ca93';
+import { C9C_SCREEN_ANIMS, C9C_ALLY_FX } from './battle-c9c.js?v=8f5a51317fe5';
 // 第3部 第1章 第4幕 の 魔物・あそびたい魔人 ムウ・星のうた（battle-c9d.js）
-import { C9D_SCREEN_ANIMS, C9D_ALLY_FX } from './battle-c9d.js?v=dcb34be5ca93';
+import { C9D_SCREEN_ANIMS, C9D_ALLY_FX } from './battle-c9d.js?v=8f5a51317fe5';
 // 第3部 第2章 第1幕 の 魔物・タマゴン・モルド（battle-c10a.js）
-import { C10A_SCREEN_ANIMS, C10A_ALLY_FX } from './battle-c10a.js?v=dcb34be5ca93';
+import { C10A_SCREEN_ANIMS, C10A_ALLY_FX } from './battle-c10a.js?v=8f5a51317fe5';
 // 第3部 第2章 第2幕 の 魔物・ゲッコー・シロフクロウ（battle-c10b.js）
-import { C10B_SCREEN_ANIMS, C10B_ALLY_FX } from './battle-c10b.js?v=dcb34be5ca93';
+import { C10B_SCREEN_ANIMS, C10B_ALLY_FX } from './battle-c10b.js?v=8f5a51317fe5';
 // 第3部 第2章 第3幕 の 魔物・たいさ・アルゴル（battle-c10c.js）
-import { C10C_SCREEN_ANIMS, C10C_ALLY_FX } from './battle-c10c.js?v=dcb34be5ca93';
+import { C10C_SCREEN_ANIMS, C10C_ALLY_FX } from './battle-c10c.js?v=8f5a51317fe5';
 // 第3部 第2章 第4幕 の 門の 番人・ミラーレ（battle-c10d.js）
-import { C10D_SCREEN_ANIMS, C10D_ALLY_FX } from './battle-c10d.js?v=dcb34be5ca93';
+import { C10D_SCREEN_ANIMS, C10D_ALLY_FX } from './battle-c10d.js?v=8f5a51317fe5';
 // 第3部 第3章 第1幕 の 星座のけもの・いかり船長（battle-c11a.js）
-import { C11A_SCREEN_ANIMS, C11A_ALLY_FX } from './battle-c11a.js?v=dcb34be5ca93';
+import { C11A_SCREEN_ANIMS, C11A_ALLY_FX } from './battle-c11a.js?v=8f5a51317fe5';
 // 第3部 第3章 第2幕 の ランプの番人・月のむかえ オボロ（battle-c11b.js）
-import { C11B_SCREEN_ANIMS, C11B_ALLY_FX } from './battle-c11b.js?v=dcb34be5ca93';
+import { C11B_SCREEN_ANIMS, C11B_ALLY_FX } from './battle-c11b.js?v=8f5a51317fe5';
 // 第3部 第3章 第3幕 の バラバラン3号・近衛の隊長エース（battle-c11c.js）
-import { C11C_SCREEN_ANIMS, C11C_ALLY_FX } from './battle-c11c.js?v=dcb34be5ca93';
+import { C11C_SCREEN_ANIMS, C11C_ALLY_FX } from './battle-c11c.js?v=8f5a51317fe5';
 // 第3部 第3章 第4幕 の 塔の 魔物・かがやきの女王ポラリス（battle-c11d.js）
-import { C11D_SCREEN_ANIMS, C11D_ALLY_FX } from './battle-c11d.js?v=dcb34be5ca93';
+import { C11D_SCREEN_ANIMS, C11D_ALLY_FX } from './battle-c11d.js?v=8f5a51317fe5';
 // 第4部 第1章 第1幕 の 魔物・ポケット団・大ダコ（battle-c12a.js）
-import { C12A_SCREEN_ANIMS, C12A_ALLY_FX } from './battle-c12a.js?v=dcb34be5ca93';
+import { C12A_SCREEN_ANIMS, C12A_ALLY_FX } from './battle-c12a.js?v=8f5a51317fe5';
 // 第4部 第1章 第2幕 の 魔物・ヌルリと ニュルリ・海の魔女ウズーラ（battle-c12b.js）
-import { C12B_SCREEN_ANIMS, C12B_ALLY_FX } from './battle-c12b.js?v=dcb34be5ca93';
+import { C12B_SCREEN_ANIMS, C12B_ALLY_FX } from './battle-c12b.js?v=8f5a51317fe5';
 
 export const MIRROR_ID = 'moon_mirror';
 const MIRROR_INFO = '月の光で、まぼろしの分身を全て消す。本物は、まぶしくて1回動けなくなる。\n使うと、光がもどるまで少し時間がかかる。';

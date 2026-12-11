@@ -9,21 +9,21 @@
 // より道「時をこえる手紙」（海の 地方）は data/sidequests-c7s.js。魔物・きまった 戦い・品・カイの 強さは B（plan-ch7.md の 4-3）
 import {
   C7S, ARRIVE7S, LF7, EBB3, OPEN6S, WAIT6S, WIN7S, LETTER7S, LETTER7S_LIGHT, KEEPER_LETTER, C7S_SEA, PRESENT_SEA, LIGHT_DOOR, c7slMapId,
-} from '../maps/c7s-flags.js?v=dcb34be5ca93';
-import { C7 } from '../maps/c7-flags.js?v=dcb34be5ca93';
-import { C7S_POS } from '../maps/c7s-sea.js?v=dcb34be5ca93';
-import { C7SL_POS } from '../maps/c7s-light.js?v=dcb34be5ca93';
-import { MAPS } from '../maps/index.js?v=dcb34be5ca93';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=dcb34be5ca93';
-import { MONSTERS } from './monsters.js?v=dcb34be5ca93';
-import { SHOPS, NPC_SUPPORTS } from './shops.js?v=dcb34be5ca93';
-import { SHOPS_C7S } from './shops-c7s.js?v=dcb34be5ca93';
-import { GLASS_TEXT } from '../world/time-glass.js?v=dcb34be5ca93';
-import { partyOf } from '../world/party.js?v=dcb34be5ca93';
-import { applyC7sSide } from './sidequests-c7s.js?v=dcb34be5ca93';
-import { innSteps } from './inn.js?v=dcb34be5ca93';
+} from '../maps/c7s-flags.js?v=8f5a51317fe5';
+import { C7 } from '../maps/c7-flags.js?v=8f5a51317fe5';
+import { C7S_POS } from '../maps/c7s-sea.js?v=8f5a51317fe5';
+import { C7SL_POS } from '../maps/c7s-light.js?v=8f5a51317fe5';
+import { MAPS } from '../maps/index.js?v=8f5a51317fe5';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=8f5a51317fe5';
+import { MONSTERS } from './monsters.js?v=8f5a51317fe5';
+import { SHOPS, NPC_SUPPORTS } from './shops.js?v=8f5a51317fe5';
+import { SHOPS_C7S } from './shops-c7s.js?v=8f5a51317fe5';
+import { GLASS_TEXT } from '../world/time-glass.js?v=8f5a51317fe5';
+import { partyOf } from '../world/party.js?v=8f5a51317fe5';
+import { applyC7sSide } from './sidequests-c7s.js?v=8f5a51317fe5';
+import { innSteps } from './inn.js?v=8f5a51317fe5';
 // 酒場の カイ（B の 酒場の カイ。まとめる 時に B の ファイル〈companions-c7s.js など〉から）
-import { KAI_SUPPORT } from './companions-c7s.js?v=dcb34be5ca93';
+import { KAI_SUPPORT } from './companions-c7s.js?v=8f5a51317fe5';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

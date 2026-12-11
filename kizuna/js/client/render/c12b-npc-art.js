@@ -4,7 +4,7 @@
 // とくべつな え: 人魚の 長 マリーネ・人魚（3色）・人魚の 子ども（2人）・2ひきの うつぼ（館の 中ボスの すがた）・
 //   海の 魔女（貝の いすの 大きな すがた・岩の 上の 小さな すがた）・ポケット団の いかだ
 // paintFamilyShip … 大うずの 海で 乗って いる 時の 家族の 船（client/field.js の shipSprite。第1幕の 船と 同じ 色: 茶色の 船体・金の すじ・星の 帆・赤い 旗）
-import { Painter } from './pixel.js?v=dcb34be5ca93';
+import { Painter } from './pixel.js?v=8f5a51317fe5';
 
 export const C12B_NPC_LOOKS = {
   c12b_toma: { hair: 5, hairStyle: 'short', skin: 1, outfit: 'robe', robeMain: '#2a4a6a', robeTrim: '#e8e0c0', beard: true, hat: 'cap', hatColor: '#2a3a5a', cane: true },

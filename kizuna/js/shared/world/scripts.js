@@ -1,25 +1,25 @@
 // だいほん（イベント）を すすめる しくみ
-import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=dcb34be5ca93';
-import { ITEMS } from '../data/items.js?v=dcb34be5ca93';
-import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=dcb34be5ca93';
-import { startFixedBattle } from './battles.js?v=dcb34be5ca93';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=dcb34be5ca93';
-import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=dcb34be5ca93';
-import { sayFarewell } from './farewell.js?v=dcb34be5ca93';
+import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=8f5a51317fe5';
+import { ITEMS } from '../data/items.js?v=8f5a51317fe5';
+import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=8f5a51317fe5';
+import { startFixedBattle } from './battles.js?v=8f5a51317fe5';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=8f5a51317fe5';
+import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=8f5a51317fe5';
+import { sayFarewell } from './farewell.js?v=8f5a51317fe5';
 // 第43回 C: 仲間が いっぱいの 時の えらぶ文・配合して あける・あずかり所へ 送る（world/farewell.js・world/storage.js）
-import { befriendFullSteps, rosterIsFull } from './farewell.js?v=dcb34be5ca93';
-import { depositMonster, storeText } from './storage.js?v=dcb34be5ca93';
-import { tavernInfo, ensureStorage } from './party.js?v=dcb34be5ca93';
-import { MONSTERS } from '../data/monsters.js?v=dcb34be5ca93';
-import { shareBefriend } from './recruit-share.js?v=dcb34be5ca93';
-import { openService } from './services.js?v=dcb34be5ca93';
-import { isNightFor, advanceClock, fracFor } from './clock.js?v=dcb34be5ca93';
-import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=dcb34be5ca93';
-import { GUESTS } from '../data/shops.js?v=dcb34be5ca93';
-import { unstickAll } from './hazards.js?v=dcb34be5ca93';
-import { MAPS, isBlocked } from '../maps/index.js?v=dcb34be5ca93';
+import { befriendFullSteps, rosterIsFull } from './farewell.js?v=8f5a51317fe5';
+import { depositMonster, storeText } from './storage.js?v=8f5a51317fe5';
+import { tavernInfo, ensureStorage } from './party.js?v=8f5a51317fe5';
+import { MONSTERS } from '../data/monsters.js?v=8f5a51317fe5';
+import { shareBefriend } from './recruit-share.js?v=8f5a51317fe5';
+import { openService } from './services.js?v=8f5a51317fe5';
+import { isNightFor, advanceClock, fracFor } from './clock.js?v=8f5a51317fe5';
+import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=8f5a51317fe5';
+import { GUESTS } from '../data/shops.js?v=8f5a51317fe5';
+import { unstickAll } from './hazards.js?v=8f5a51317fe5';
+import { MAPS, isBlocked } from '../maps/index.js?v=8f5a51317fe5';
 // 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
-import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=dcb34be5ca93';
+import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=8f5a51317fe5';
 
 let runSeq = 1;
 

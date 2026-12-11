@@ -4,10 +4,10 @@
 // ・立ち止まって いれば 当たらない。ふるえが おさまった あとの 1歩めで「よけられた」と 出る
 // ・safe … ふるえない ところ（[x0, y0, x1, y1] の ならび。はじめの へや・かいだんの まわり）
 // じょうたいは セッションに だけ もつ（セーブには のこさない）
-import { MAPS } from '../maps/index.js?v=dcb34be5ca93';
-import { computeStats } from '../stats.js?v=dcb34be5ca93';
-import { partyOf } from './party.js?v=dcb34be5ca93';
-import { wagonChars } from './wagon.js?v=dcb34be5ca93';
+import { MAPS } from '../maps/index.js?v=8f5a51317fe5';
+import { computeStats } from '../stats.js?v=8f5a51317fe5';
+import { partyOf } from './party.js?v=8f5a51317fe5';
+import { wagonChars } from './wagon.js?v=8f5a51317fe5';
 
 // 落石の ダメージ（さいだいHPの わりあい。すくなくても 5。1は のこる）
 export function rockDamage(maxHp, rate) {

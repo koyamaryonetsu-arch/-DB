@@ -30,9 +30,9 @@
 //   ・れい丸が 0 に なったら、強い 敵なら れい力をためる（とう気をねる）・ほかは こぶしの 技
 //   ・たおれた 仲間が いれば 仲間のために
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=dcb34be5ca93';
-import { ABILITIES } from './data/abilities.js?v=dcb34be5ca93';
-import { mpCost } from './stats.js?v=dcb34be5ca93';
+import { JOBS } from './data/jobs.js?v=8f5a51317fe5';
+import { ABILITIES } from './data/abilities.js?v=8f5a51317fe5';
+import { mpCost } from './stats.js?v=8f5a51317fe5';
 
 export const R84A_LINE = ['furyo', 'reikai_tantei', 'yusuke', 'makai_prince'];
 // 段ごとの れい丸の 数（[基本職, 上級職, 超級職, 伝説]）・ほかの 職業に 転職した あと

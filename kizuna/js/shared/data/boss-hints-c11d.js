@@ -3,8 +3,8 @@
 //   中ボス（鏡と月の使い）は 2だん・さいごの ボス（かがやきの女王ポラリス）は 3だん（女王の 文は 設計 20-5 の まま）
 //   子どもに わかる 言葉・しかけの 話だけ
 //   ここで mergeBossHints を よぶ（encounters-c11d.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=dcb34be5ca93';
-import { C11D_BATTLE_B as C11D_BATTLE } from '../maps/c11d-flags.js?v=dcb34be5ca93';
+import { mergeBossHints } from './boss-hints.js?v=8f5a51317fe5';
+import { C11D_BATTLE_B as C11D_BATTLE } from '../maps/c11d-flags.js?v=8f5a51317fe5';
 
 export const C11D_HINT_WHO = 'ノクト';
 export const C11D_BOSS_HINTS = {
