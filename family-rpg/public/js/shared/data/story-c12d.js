@@ -327,6 +327,7 @@ function promiseSteps() {
     ['remove', 'k_p'], ['remove', 'mio_p'], ['remove', 'sui_p'], ['remove', 'cap_p'],
     ['flag', C12D.act4], ['sync'],
     ['look'],
+    ['bgm', C12D_TRACKS.end],
     ['chapter', C12D_TITLE.end, 'おめでとう！'],
     ...N('大陸には、まだ、三つの王国が、ある。\n旅は、続く…。'),
     ['objective', C12D_OBJ.act4],

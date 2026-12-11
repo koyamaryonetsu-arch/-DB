@@ -41,16 +41,17 @@ export const C12D_TABLE = { mt: 't12d_mt', lake: 't12d_lake' };
 // ───── 第1章の 大事な 装備（9-3。品は B班。場面 5 で 王から 1人 1つ）─────
 export const C12D_NECKLACE = 'c12d_necklace';
 
-// ───── 曲の id（F班の id に そろえる。client/audio-c12d.js。都と 城は 今 ある 曲。中ボスは ポケット団の 曲）─────
+// ───── 曲の id（第123回 A班が F班の id に そろえた。client/audio-c12d.js。都と 城は 今 ある 曲。中ボスは ポケット団の 曲）─────
 //   第4部の ふつうの 戦いの 曲は battle4（client/audio-scene.js の PART4_BATTLE）
 export const C12D_TRACKS = {
   open: 'c12_aqua', // 題の 画面（都の 城の 中。今 ある 曲）
   capital: 'c12_aqua', // 水の 都・城・古い 部屋
-  mt: 'c12_minamoto', // みなもとの 山（洞窟。c12d_mt_1〜4）
-  lake: 'c12_minamoto', // みなもと湖（山の 上）
+  mt: 'c12_mt', // みなもとの 山（洞窟。c12d_mt_1〜4 で 深さ … 上の 階ほど 明るく 広がる。F班）
+  lake: 'c12_mt', // みなもと湖（山の 上。階の 名前で ない ので 強さ 1 … F班）
   pocket: 'c12_pocket', // 中ボス（ポケット団。今 ある 曲）
-  gabryu: 'c12_gabryu', // ボス
-  promise: 'c12_promise', // 約束の 場面（場面 4 の おわり・場面 5。第1章の しめくくり）
+  gabryu: 'c12_gabryu', // ボス（竜が 目を さます 所から）
+  promise: 'c12_promise', // 分け合う 場面（場面 4・5。くり返さない）
+  end: 'c12_ch1_end', // 題「第1章　海の向こうへ　完」（くり返さない）
 };
 export const C12D_TRACK_IDS = [...new Set(Object.values(C12D_TRACKS))];
 

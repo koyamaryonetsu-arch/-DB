@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, isBlocked, effectiveTile, condOk, canStand } from '../public/js/shared/maps/index.js';
 import { T, TILE_INFO } from '../public/js/shared/tiles.js';
-import { C12D, C12D_LINE, C12D_ACT0, C12D_BATTLE, C12D_TABLE, C12D_TRACKS, C12D_NECKLACE, PART4_C12D_OPEN, C12_END_TITLE } from '../public/js/shared/maps/c12d-flags.js';
+import { C12D, C12D_LINE, C12D_ACT0, C12D_BATTLE, C12D_TABLE, C12D_TRACKS, C12D_TRACK_IDS, C12D_NECKLACE, PART4_C12D_OPEN, C12_END_TITLE } from '../public/js/shared/maps/c12d-flags.js';
 import { C12D_MAP, C12D_MAP_IDS, C12D_MT_MAPS, C12D_MARK, C12D_CHEST_IDS, C12D_CAPITAL, C12D_FIELD, C12D_VILLAGE, C12D_CONTROL, C12D_PROMISE_ITEM } from '../public/js/shared/maps/c12d-names.js';
 import { C12D_CHESTS, lakeLowCells12d } from '../public/js/shared/maps/c12d.js';
 import {
@@ -33,6 +33,9 @@ import { installC12dStub } from '../public/js/shared/data/c12d-stub.js';
 import { companionJoin } from '../public/js/shared/world/party.js';
 import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-art.js';
 import { C12D_PAINTERS } from '../public/js/client/render/tiles-c12d.js';
+import { C12D_TRACKS as AUDIO_C12D } from '../public/js/client/audio-c12d.js';
+import { C12C_TRACKS as AUDIO_C12C } from '../public/js/client/audio-c12c.js';
+import { C12A_TRACKS as AUDIO_C12A } from '../public/js/client/audio-c12a.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 import { Bot, tickN } from './helpers.js';
 import { UPTO, flagsOf, said, addPlayer, play, place, stepOn, talkTo, walkTo, touch, fixedWorld } from './c9a-play.js';
@@ -99,6 +102,8 @@ test('名前の 約束: 一本の 線・マップ 6まい・宝箱は お金・�
   for (const id of C12D_MAP_IDS) assert.ok(MAPS[id]?.noExplore, `${id}: ある・行った 所は 取らない（セーブを 小さく）`);
   for (const [k, id] of C12D_MT_MAPS.entries()) assert.ok(MAPS[id].kind === 'dungeon' && id.endsWith(`_${k + 1}`) && MAPS[id].bgm === C12D_TRACKS.mt, id);
   assert.equal(MAPS[C12D_MAP.lake].bgm, C12D_TRACKS.lake);
+  // 曲は F班の 曲（都と 城は 第3幕の 水の 都の 曲・中ボスは 第1幕の ポケット団の 曲）
+  for (const id of C12D_TRACK_IDS) assert.ok(AUDIO_C12D[id] || AUDIO_C12C[id] || AUDIO_C12A[id], `曲: ${id}`);
   // 宝箱（物語の 宝箱に 装備・たねは 入れない）
   const chests = C12D_MAP_IDS.flatMap((id) => MAPS[id].chests.map((c) => ({ ...c, map: id })));
   assert.deepEqual(chests.map((c) => c.id).sort(), [...C12D_CHEST_IDS].sort());
