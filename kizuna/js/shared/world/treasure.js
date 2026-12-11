@@ -1,22 +1,22 @@
 // 宝の地図（せかいの しくみ）: 手に入れる・ほる・洞窟に 入る／出る・洞窟の 主・ごほうび
 // データと 洞窟の 形は data/treasure.js と maps/treasure-cave.js
-import { MAPS, isBlocked, tileAt, POS, PLACES } from '../maps/index.js?v=a3984d5a74f6';
-import { SEA_POS } from '../maps/sea.js?v=a3984d5a74f6';
-import { T, TILE_INFO } from '../tiles.js?v=a3984d5a74f6';
-import { makeRng } from '../rng.js?v=a3984d5a74f6';
-import { MONSTERS } from '../data/monsters.js?v=a3984d5a74f6';
-import { TM_HOOKS } from '../data/story-tm.js?v=a3984d5a74f6';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=a3984d5a74f6';
-import { ScriptRun } from './scripts.js?v=a3984d5a74f6';
-import { partyOf } from './party.js?v=a3984d5a74f6';
+import { MAPS, isBlocked, tileAt, POS, PLACES } from '../maps/index.js?v=dcb34be5ca93';
+import { SEA_POS } from '../maps/sea.js?v=dcb34be5ca93';
+import { T, TILE_INFO } from '../tiles.js?v=dcb34be5ca93';
+import { makeRng } from '../rng.js?v=dcb34be5ca93';
+import { MONSTERS } from '../data/monsters.js?v=dcb34be5ca93';
+import { TM_HOOKS } from '../data/story-tm.js?v=dcb34be5ca93';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=dcb34be5ca93';
+import { ScriptRun } from './scripts.js?v=dcb34be5ca93';
+import { partyOf } from './party.js?v=dcb34be5ca93';
 import {
   TM_MAX, TM_THEMES, caveInfo, tmTitle, floorMapId, parseFloorId, isTreasureMapId, clearedFlag, foundFlag, seed36, bossLvOf, tmBossPowOf,
   mapDropRate, dropMapLevel, nextMapLevel, repairTreasureMaps, tmLvCap, tmFlagsOf, tmBossNextRate,
-} from '../data/treasure.js?v=a3984d5a74f6';
+} from '../data/treasure.js?v=dcb34be5ca93';
 // 第117回 T班: 新しい 主の せりふ（data/monsters-tm2.js）
-import { TM2_BOSS_LINES } from '../data/monsters-tm2.js?v=a3984d5a74f6';
+import { TM2_BOSS_LINES } from '../data/monsters-tm2.js?v=dcb34be5ca93';
 
-import { ensureTmClears, addTmClear } from '../data/casino-tier.js?v=a3984d5a74f6';
+import { ensureTmClears, addTmClear } from '../data/casino-tier.js?v=dcb34be5ca93';
 
 const HUNTER = '宝探しのダイゴ';
 // 第117回 T班: 持てる 地図は 99まい（TM_MAX）。いっぱいの 時は もう 持てない（第75回の あずかり・第89回の その場で えらぶ まどは なくした）

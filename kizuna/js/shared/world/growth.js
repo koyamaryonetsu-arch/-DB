@@ -6,13 +6,13 @@
 // 第112回 B班: 職業Lv が 上がって ふえた ボーナスを 出す（shared/job-bonus.js。docs/plan-r112-passive.md）
 //     「ボーナス：力+1%・会心の出やすさ+0.5%（戦士の時）」
 //     マスターした 時は ★の 知らせに「これからは、どの職業でも 力+5%・…」
-import { JOB_MAX_LEVEL } from '../data/jobs.js?v=a3984d5a74f6';
-import { grantSum, masterBonus, fmtBonusList } from '../job-bonus.js?v=a3984d5a74f6';
+import { JOB_MAX_LEVEL } from '../data/jobs.js?v=dcb34be5ca93';
+import { grantSum, masterBonus, fmtBonusList } from '../job-bonus.js?v=dcb34be5ca93';
 // 第38回 B: Lv15・Lv20（第65回: Lv25 も）の しょうごう・上限に なった ときの 試練の 知らせ（data/job-trials.js）
-import { titleFor, jobTopCap, jobLevelCap, TITLE_LEVELS } from '../data/job-trials.js?v=a3984d5a74f6';
-import { ABILITIES } from '../data/abilities.js?v=a3984d5a74f6';
-import { abilityFor } from '../ability-label.js?v=a3984d5a74f6';
-import { jobLabel } from '../job-label.js?v=a3984d5a74f6';
+import { titleFor, jobTopCap, jobLevelCap, TITLE_LEVELS } from '../data/job-trials.js?v=dcb34be5ca93';
+import { ABILITIES } from '../data/abilities.js?v=dcb34be5ca93';
+import { abilityFor } from '../ability-label.js?v=dcb34be5ca93';
+import { jobLabel } from '../job-label.js?v=dcb34be5ca93';
 
 export const GROW_STATS = ['maxHp', 'maxMp', 'str', 'def', 'agi', 'mag', 'heal'];
 const SHORT = { maxHp: 'HP', maxMp: 'MP', str: '力', def: '守り', agi: '素早さ', mag: '魔力', heal: '回復' };

@@ -4,8 +4,8 @@
 //   サンゴ（785）/ 海の 底の 砂（786）/ ゆれる 海草（787。2コマ）/ 海の 上へ もどる あわの わ（788。2コマ）/ 魔女の 貝の いす（790）
 // ・しおさいの 港: かれた 川の そこ（789。ひびわれた 土）
 // どれも テーマで 色を かえない
-import { T } from '../../shared/tiles.js?v=a3984d5a74f6';
-import { prand } from './pixel.js?v=a3984d5a74f6';
+import { T } from '../../shared/tiles.js?v=dcb34be5ca93';
+import { prand } from './pixel.js?v=dcb34be5ca93';
 
 const PEARL = { d: '#c89aa0', b: '#f0c8c0', l: '#fbe4dc', hl: '#fff6f0' };
 function shellFloor(p, v) {

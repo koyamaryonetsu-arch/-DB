@@ -1,9 +1,9 @@
 // 第2章の 海（風の海）
 // 島を うかべて、港町・灯台・洞窟・嵐の塔を はめこむ。
 // 海の マップでは 水の上も 船で すすめる（maps/index.js の sailable）。
-import { T, parseRows } from '../tiles.js?v=a3984d5a74f6';
-import { fbm, hash2 } from '../rng.js?v=a3984d5a74f6';
-import { PORT_ROWS } from './ch2-rows.js?v=a3984d5a74f6';
+import { T, parseRows } from '../tiles.js?v=dcb34be5ca93';
+import { fbm, hash2 } from '../rng.js?v=dcb34be5ca93';
+import { PORT_ROWS } from './ch2-rows.js?v=dcb34be5ca93';
 
 export const SEA_W = 96;
 export const SEA_H = 72;

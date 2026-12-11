@@ -9,7 +9,7 @@
 //   false … 今の まま（第1幕 クリアの 目標は「船で、大うずの帯へ向かおう（続きはアップデートで！）」。港の 船も 今の まま）
 //   true  … 第1幕 クリア（c12_act1）の 目標が「船で、大うずの帯へ向かおう」に かわる（data/story-c12.js）。
 //           前の 文は 表から ぬく ので、ログインの 時に progress.js の repairObjective が なおす
-export const PART4_C12B_OPEN = false;
+export const PART4_C12B_OPEN = true;
 
 // ───── 始まる 条件（7-0）: 第1幕 クリア だけ ─────
 export const C12B_ACT0 = 'c12_act1';
@@ -59,6 +59,14 @@ export const C12B_TRACKS = {
   town: 'c12_shiosai', // しおさいの 港（F班「しおさいの港」）
 };
 export const C12B_TRACK_IDS = [...new Set(Object.values(C12B_TRACKS))];
+
+// ───── B班の かりの 置き場（data/c12b-names-b.js。第121回 A班が まとめた 時に 消した）に あった 名前（同じ 物。B の ファイルが as で 読む）─────
+export const C12B_BATTLE_B = { eels: C12B_BATTLE.eels, uzura: C12B_BATTLE.uzura };
+export const C12B_TABLE_B = { sea: C12B_TABLE.sea, shell: C12B_TABLE.shell };
+// 戦いの 曲（c12_uzura は 大きく なると 大きい 形〈uzuraForm〉・c12_eels は おこると キーが 上がる〈eelForm〉）
+export const C12B_TRACKS_B = { eels: C12B_TRACKS.eels, uzura: C12B_TRACKS.uzura };
+// 戦いの 背景（client/render/c12b-bg.js）… 海の 上・まき貝の 中・魔女の 広間
+export const C12B_BG_B = { sea: 'c12b_ocean', shell: 'c12b_conch', hall: 'c12b_hall' };
 
 // ───── すすめ Lv（7-0）─────
 export const C12B_LV = { field: 129, eels: 130, uzura: 131 };

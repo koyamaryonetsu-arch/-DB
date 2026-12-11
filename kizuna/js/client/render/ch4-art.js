@@ -4,13 +4,13 @@
 // field … フィールドの シンボル（ちいさい え）の 大きさ（ないときは 20）
 // fade … すきとおる ところ（[[y, こさ], …]。y は え の たかさの わりあい。monsters.js の monsterCanvas が あとで うすく する）
 //        2.5D では こさ 0.5 より うすい ところが きえるので、いちばん うすくても 0.55 より こく
-import { fit, flipX, spark, bez, taper } from './ch3-draw.js?v=a3984d5a74f6';
-import { addCh4BossArt } from './ch4-boss-art.js?v=a3984d5a74f6';
-import { addPyramidArt } from './ch4-pyramid-art.js?v=a3984d5a74f6';
-import { addSouthArt } from './ch4-south-art.js?v=a3984d5a74f6';
-import { addSeaArt } from './ch4-sea-art.js?v=a3984d5a74f6';
-import { addTempleArt } from './ch4-temple-art.js?v=a3984d5a74f6';
-import { addLabArt } from './lab-art.js?v=a3984d5a74f6';
+import { fit, flipX, spark, bez, taper } from './ch3-draw.js?v=dcb34be5ca93';
+import { addCh4BossArt } from './ch4-boss-art.js?v=dcb34be5ca93';
+import { addPyramidArt } from './ch4-pyramid-art.js?v=dcb34be5ca93';
+import { addSouthArt } from './ch4-south-art.js?v=dcb34be5ca93';
+import { addSeaArt } from './ch4-sea-art.js?v=dcb34be5ca93';
+import { addTempleArt } from './ch4-temple-art.js?v=dcb34be5ca93';
+import { addLabArt } from './lab-art.js?v=dcb34be5ca93';
 
 // だえんの ふちの てん（a0 → a1 の むき。0 は みぎ、PI/2 は した）
 function ellArc(cx, cy, rx, ry, a0, a1, n = 10) {

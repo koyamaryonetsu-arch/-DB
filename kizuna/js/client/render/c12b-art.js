@@ -11,7 +11,7 @@
 //   うでを 大きく 広げる・光る 黄色い 目・大きな しょく手・足もとの 大うず。コマ 0・1 … 首かざり あり ／ 2・3 … なし
 // ・貝の首かざり（64×64・artScale: 0.5）… 金の まき貝と ひも。コマで 光が ゆれる
 //   もとの 作品の 顔・ドレス・色は そのまま 使わない（ウズーラは うずの かみ・まき貝が しるし）
-import { fit, spark, bez } from './ch3-draw.js?v=a3984d5a74f6';
+import { fit, spark, bez } from './ch3-draw.js?v=dcb34be5ca93';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

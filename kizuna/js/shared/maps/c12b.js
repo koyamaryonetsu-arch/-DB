@@ -6,27 +6,27 @@
 // ・大うずの 帯: うずの マス（船でも 通れない）。手前の マスを ふむと おし もどされる（台本）。人魚の 声が もどると（c12b_voice）深い 海に なる（gates）
 // ・館の しかけは「あわの 出る 穴を ふさぐ 岩を おす」だけ（しらべて おすと フラグで 動く 門 … gates。新しい しくみでは ない）
 // ・今の マップに 足す 物は ない（カモメ港の さん橋の 船の 台本と、場面 0 の マスだけ。どれも c12_act1 から）
-import { T } from '../tiles.js?v=a3984d5a74f6';
-import { npc } from './npc.js?v=a3984d5a74f6';
-import { parseRows16 } from './past.js?v=a3984d5a74f6';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=a3984d5a74f6';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=a3984d5a74f6';
-import { swapMedalId } from '../data/chest-swap.js?v=a3984d5a74f6';
-import { SEA_PLACES } from './ch2.js?v=a3984d5a74f6';
-import { SHOPS } from '../data/shops.js?v=a3984d5a74f6';
-import { C12A_SHOP_TOOLS, C12A_KAMOME_ADD } from '../data/items-c12a.js?v=a3984d5a74f6';
-import { attachWorkQuests12 } from './work-quests12.js?v=a3984d5a74f6';
-import { WQ12 } from './work-quests12.js?v=a3984d5a74f6';
-import { C12B, C12B_ACT0, C12B_TRACKS, C12B_TABLE, C12B_SHOP } from './c12b-flags.js?v=a3984d5a74f6';
+import { T } from '../tiles.js?v=dcb34be5ca93';
+import { npc } from './npc.js?v=dcb34be5ca93';
+import { parseRows16 } from './past.js?v=dcb34be5ca93';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=dcb34be5ca93';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=dcb34be5ca93';
+import { swapMedalId } from '../data/chest-swap.js?v=dcb34be5ca93';
+import { SEA_PLACES } from './ch2.js?v=dcb34be5ca93';
+import { SHOPS } from '../data/shops.js?v=dcb34be5ca93';
+import { C12B_PORT_ARMS, C12B_PORT_TOOLS } from '../data/items-c12b.js?v=dcb34be5ca93';
+import { attachWorkQuests12 } from './work-quests12.js?v=dcb34be5ca93';
+import { WQ12 } from './work-quests12.js?v=dcb34be5ca93';
+import { C12B, C12B_ACT0, C12B_TRACKS, C12B_TABLE, C12B_SHOP } from './c12b-flags.js?v=dcb34be5ca93';
 import {
   C12B_MAP, C12B_MAP_IDS, C12B_MARK, C12B_PORT, C12B_KEEPER, C12B_MERMAID_CHIEF, C12B_TOWN_NAME, C12B_SHELL_NAME, C12B_SEA_NAME, C12B_BAND_NAME,
   C12B_PIRATE_CHEST, FAMILY_SHIP_SPRITE,
-} from './c12b-names.js?v=a3984d5a74f6';
+} from './c12b-names.js?v=dcb34be5ca93';
 import {
   SEA_ROWS12B, ISLES12B, BAND12B, PUSH12B, SEA_POS12B, LIGHT_ROWS12B, LIGHT_POS12B, REEF_ROWS12B, REEF_POS12B, SHELL_ROWS12B, SHELL_POS12B,
   TOWN_ROWS12B, TOWN_POS12B,
-} from './c12b-rows.js?v=a3984d5a74f6';
-import { SEA_POS12A } from './c12a-rows.js?v=a3984d5a74f6';
+} from './c12b-rows.js?v=dcb34be5ca93';
+import { SEA_POS12A } from './c12a-rows.js?v=dcb34be5ca93';
 
 export const CH12B_MAPS = [...C12B_MAP_IDS];
 
@@ -242,12 +242,12 @@ function monstersShell(m, walk, quiet) {
 
 // ───── しおさいの 港（大陸の 西の はし。店・宿屋。川が かれて いる）─────
 const TOWN_LEGEND = { j: T.PIER, r: T.C12B_DRY_RIVER, c: T.GRASS };
-// 店（品ぞろえは B班。今は 第1幕の ランク 17 の 品と 第7章からの 道具屋 … B班の 品が 入ったら かえる）
+// 店（品ぞろえは B班の data/items-c12b.js。ランク 17 の まま）
 if (!SHOPS[C12B_SHOP.arms]) {
-  SHOPS[C12B_SHOP.arms] = { name: 'しおさいの港の武器と防具の店', kind: 'arms', keeper: '店のおかみ', hello: 'いらっしゃい。\n帯の向こうの人なんて、めずらしいねえ。', items: [...C12A_KAMOME_ADD] };
+  SHOPS[C12B_SHOP.arms] = { name: 'しおさいの港の武器と防具の店', kind: 'arms', keeper: '店のおかみ', hello: 'いらっしゃい。\n帯の向こうの人なんて、めずらしいねえ。', items: [...C12B_PORT_ARMS] };
 }
 if (!SHOPS[C12B_SHOP.tools]) {
-  SHOPS[C12B_SHOP.tools] = { name: 'しおさいの港の道具屋', kind: 'item', keeper: '道具屋の主人', hello: 'いらっしゃい。\n水だけは、売れないんだ。ごめんよ。', items: [...C12A_SHOP_TOOLS] };
+  SHOPS[C12B_SHOP.tools] = { name: 'しおさいの港の道具屋', kind: 'item', keeper: '道具屋の主人', hello: 'いらっしゃい。\n水だけは、売れないんだ。ごめんよ。', items: [...C12B_PORT_TOOLS] };
 }
 function buildTown() {
   const rows = TOWN_ROWS12B;
