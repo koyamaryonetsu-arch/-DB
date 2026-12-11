@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, isBlocked, effectiveTile, condOk, canStand } from '../public/js/shared/maps/index.js';
 import { T, TILE_INFO } from '../public/js/shared/tiles.js';
-import { C12C, C12C_LINE, C12C_ACT0, C12C_BATTLE, C12C_TABLE, C12C_SHOP, C12C_TRACKS, PART4_C12C_OPEN } from '../public/js/shared/maps/c12c-flags.js';
+import { C12C, C12C_LINE, C12C_ACT0, C12C_BATTLE, C12C_TABLE, C12C_SHOP, C12C_TRACKS, C12C_TRACK_IDS, PART4_C12C_OPEN } from '../public/js/shared/maps/c12c-flags.js';
 import { C12C_MAP, C12C_MAP_IDS, C12C_DAM_MAPS, C12C_MARK, C12C_CHEST_IDS, C12C_PORT } from '../public/js/shared/maps/c12c-names.js';
 import { C12C_CHESTS, PORT_SCENE12C, PORT_GATE12C, riverCells12c } from '../public/js/shared/maps/c12c.js';
 import { FIELD_POS12C, VILLAGE_POS12C, CAPITAL_POS12C, DAM_POS12C, SPILL12C } from '../public/js/shared/maps/c12c-rows.js';
@@ -30,6 +30,8 @@ import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { installC12cStub } from '../public/js/shared/data/c12c-stub.js';
 import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-art.js';
 import { C12C_PAINTERS } from '../public/js/client/render/tiles-c12c.js';
+import { C12C_TRACKS as AUDIO_C12C } from '../public/js/client/audio-c12c.js';
+import { C12B_TRACKS as AUDIO_C12B } from '../public/js/client/audio-c12b.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 import { tickN } from './helpers.js';
 import { UPTO, flagsOf, said, addPlayer, play, place, stepOn, talkTo, walkTo, touch, fixedWorld } from './c9a-play.js';
@@ -95,6 +97,8 @@ test('名前の 約束: 一本の 線・マップ 8まい・宝箱は お金・�
   // ダムは ダンジョン（名前の さいごが 階の 数 … 曲の 深さ）
   for (const [k, id] of C12C_DAM_MAPS.entries()) assert.ok(MAPS[id].kind === 'dungeon' && id.endsWith(`b${k + 1}`) && MAPS[id].bgm === C12C_TRACKS.dam, id);
   assert.equal(MAPS[C12C_MAP.field].kind, 'field');
+  // 曲は F班の 曲（村は 第2幕の しおさいの 港の 曲）
+  for (const id of C12C_TRACK_IDS) assert.ok(AUDIO_C12C[id] || AUDIO_C12B[id], `曲: ${id}`);
   assert.deepEqual([MAPS[C12C_MAP.field].bgm, MAPS[C12C_MAP.village].bgm, MAPS[C12C_MAP.capital].bgm], [C12C_TRACKS.field, C12C_TRACKS.village, C12C_TRACKS.capital]);
   // 宝箱（物語の 宝箱に 装備は 入れない）
   const chests = C12C_MAP_IDS.flatMap((id) => MAPS[id].chests.map((c) => ({ ...c, map: id })));
