@@ -43,15 +43,15 @@ export const C12C_TABLE = { field: 't12c_field', dam: 't12c_dam' };
 export const C12C_SHOP_OPEN = C12C.mio;
 export const C12C_SHOP = { arms: 'c12c_city_arms', tools: 'c12c_city_tools' };
 
-// ───── 曲の id（F班。client/audio-c12c.js。まだ ない 間は 鳴らない だけ。F班が 名前を かえる 時は ここも かえる）─────
+// ───── 曲の id（第122回 A班が F班の id に そろえた。client/audio-c12c.js。村は 今 ある しおさいの 港の 曲。F班が 名前を かえる 時は ここも かえる）─────
 //   第4部の ふつうの 戦いの 曲は battle4（client/audio-scene.js の PART4_BATTLE）
 export const C12C_TRACKS = {
   open: 'c12_dryriver', // 題の 画面・かれ川の 道（フィールド）
   field: 'c12_dryriver', // かれ川の 道
-  village: 'c12_dryriver', // かれ川の 村（水が もどる 前）
+  village: 'c12_shiosai', // かれ川の 村（水が もどる 前も あとも。同じ 地方の 町は 同じ 曲 … F班）
   capital: 'c12_aqua', // 水の 都 アクアリア（店・宿・城の 中も）
-  dam: 'c12_dam', // 大ダム（機械の 通路）
-  bubble: 'c12_boss', // 中ボス（第4部の ボスの 曲 … 8-5）
+  dam: 'c12_dam', // 大ダム（機械の 通路。c12c_dam_b1〜b5 で 深さの しくみ … F班）
+  bubble: 'c12_bubble', // 中ボス（F班「ぷくぷくあわロボ」）
   waidam: 'c12_waidam', // ボス
   flow: 'c12_flow', // 水が 流れる 場面（場面 5）
 };
