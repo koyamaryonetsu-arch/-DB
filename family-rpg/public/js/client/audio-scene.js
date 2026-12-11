@@ -331,6 +331,10 @@ export function towerIntensity(stage) {
 //   曲 c12_waidam は 色が かわる たびに 1だん 上がる（docs/plan-part4.md の「実装メモ（第3幕 F班 … 曲）」）
 addFormKey('waidamForm');
 
+// 第4部 第1章 第4幕 F班: 水のみ竜が 水を 飲んだ 回数 drinkStage（B班の 戦いの pub。0 まだ・1 1回・2 2回 より 上）→ だん 0〜2。
+//   曲 c12_gabryu は 水を 飲む たびに 1だん 強く なる（docs/plan-part4.md の「実装メモ（第4幕 F班 … 曲）」）。0 から 数える しるし
+addFormKey0('drinkStage');
+
 // 形態の しるしが ない 魔物は null
 function formStage(c) {
   let n = null;
