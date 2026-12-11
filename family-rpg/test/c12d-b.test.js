@@ -411,7 +411,7 @@ test('第1章の 大事な 装備「みなもとの首飾り」: アクセサリ
   const it = ITEMS[C12D_NECKLACE];
   assert.ok(it && it === ITEMS_C12D[C12D_NECKLACE]);
   assert.equal(it.name, 'みなもとの首飾り');
-  assert.ok(it.type === 'acc' && it.rank === 10 && it.rarity === 4 && it.unique && it.src === 'c12d' && it.price === 0 && it.sell > 0);
+  assert.ok(it.type === 'acc' && it.rank === 10 && it.rarity === 3 && it.unique && it.src === 'c12d' && it.price === 0 && it.sell > 0);
   assert.equal(starsOf(C12D_NECKLACE), 5);
   assert.ok(!isShopItem(C12D_NECKLACE) && PART3_LATE_ITEMS.has(C12D_NECKLACE) && ITEM_KANA[C12D_NECKLACE]);
   // 強さ: よい 力の 合計
