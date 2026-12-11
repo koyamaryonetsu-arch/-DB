@@ -211,7 +211,7 @@ test('目標: すすみぐあいから なおせる・前の 文（続きはア�
   assert.equal(C12B_OBJ.act2, '水の国の都へ行こう（続きはアップデートで！）');
   for (const f of C12B_LINE) assert.equal(o(...UPTO(f)), C12B_OBJ[Object.keys(C12B).find((k) => C12B[k] === f)], f);
   // 進みぐあいの 表（うしろの 方が かつ）と 同じ
-  const T0 = ch12Tables(true, true);
+  const T0 = ch12Tables(true, true, false); // 第2幕の 表（第3幕が 開くと 第2幕の さいごの 文は 第3幕の 表へ … test/c12c-a.test.js）
   const prog = (flags) => { const c = { flags: flagsOf(...flags) }; for (let i = T0.progress.length - 1; i >= 0; i--) { const [k, t] = T0.progress[i]; if (typeof k === 'function' ? k(c) : c.flags[k]) return t; } return null; };
   for (const f of [C12B_ACT0, ...C12B_LINE]) assert.equal(prog(UPTO(f)), objective12b(hasOf(UPTO(f))), f);
   // 開くと 前の 文は 表に ない（ログインで repairObjective が なおす）・閉じて いる 間は ある

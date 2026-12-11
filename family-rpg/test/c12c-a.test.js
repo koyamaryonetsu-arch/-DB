@@ -27,7 +27,6 @@ import { ITEMS } from '../public/js/shared/data/items.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
 import { ruraPlaceIds, ruraCastOk } from '../public/js/shared/data/rura-places.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
-import { installC12cStub } from '../public/js/shared/data/c12c-stub.js';
 import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-art.js';
 import { C12C_PAINTERS } from '../public/js/client/render/tiles-c12c.js';
 import { C12C_TRACKS as AUDIO_C12C } from '../public/js/client/audio-c12c.js';
@@ -48,7 +47,6 @@ let opened = false;
 function openAct() {
   if (opened) return;
   opened = true;
-  installC12cStub();
   applyCh12c(SCRIPTS, STORY_SCRIPTS, { title: c12cTitleSteps, open: true });
 }
 async function act0Player(world, name, upto = C12C_ACT0, job) {
@@ -301,9 +299,9 @@ test('どの 階も とける（レバーで シャッターを 開けると 先
     for (const p of [...FIELD_POS12C.villageE, ...FIELD_POS12C.capital, ...FIELD_POS12C.door, FIELD_POS12C.look]) assert.ok(seenAt(r2, f, p), `${nm} 東: ${p.x},${p.y}`);
     for (const c of f.chests) assert.ok(nextTo(r, f, c) || nextTo(r2, f, c), `${nm}: ${c.id}`);
   }
-  // 村は 谷の くびれ（村の 中を 通らないと 東へ 行けない）
+  // 村は 谷の くびれの 道の 北（道は 西の はしから 都まで ひとつながり … 地図の 矢印が どこからでも たどれる）
   const rW = reach(f, FIELD_POS12C.arrive, king);
-  assert.ok(!seenAt(rW, f, FIELD_POS12C.backE), '村を 通らずに 東へ 行けない');
+  for (const p of [FIELD_POS12C.backE, ...FIELD_POS12C.capital, ...FIELD_POS12C.villageE]) assert.ok(seenAt(rW, f, p), `西から ${p.x},${p.y}`);
   // 川: 水が もどる 前は かれた 川・あとは 川（通れない）。ダムから 流れ落ちる 水
   for (const p of riverCells12c()) {
     assert.equal(effectiveTile(f, p.x, p.y, king), T.C12B_DRY_RIVER);
@@ -314,6 +312,7 @@ test('どの 階も とける（レバーで シャッターを 開けると 先
   // 魔物: 入口の まわりは 出ない
   assert.ok(f.zoneAt(FIELD_POS12C.arrive.x, FIELD_POS12C.arrive.y).startsWith('safe'));
   assert.ok(f.zoneAt(FIELD_POS12C.capital[0].x - 1, FIELD_POS12C.capital[0].y).startsWith('safe'));
+  for (const p of riverCells12c()) assert.ok(f.zoneAt(p.x, p.y).startsWith('safe'), `川に 魔物は 出ない ${p.x},${p.y}`);
 });
 
 // ───── 6 ─────
@@ -332,7 +331,7 @@ async function scene0(bot, o) {
   await stepOn(bot, PORT_SCENE12C.x, PORT_SCENE12C.y + 1, o);
 }
 async function toVillage(bot, o) {
-  await place(bot, C12C_MAP.field, FIELD_POS12C.backW.x, FIELD_POS12C.backW.y, 'right', o);
+  await place(bot, C12C_MAP.field, FIELD_POS12C.front.x, FIELD_POS12C.front.y, 'up', o);
   await stepOn(bot, FIELD_POS12C.villageW[0].x, FIELD_POS12C.villageW[0].y, o);
   assert.equal(bot.s.map, C12C_MAP.village);
   await stepOn(bot, VILLAGE_POS12C.arriveW.x + 1, VILLAGE_POS12C.arriveW.y, o);

@@ -30,8 +30,8 @@ const { c12aState, knowTarget, trioOf, legsUp, bodyOf } = await import('../publi
 // 第4部 第1章 第2幕 B班: ヌルリと ニュルリ・海の魔女ウズーラ（名前は maps/c12b-flags.js）
 const { C12B_BATTLE_B: C12B_BATTLE } = await import('../public/js/shared/maps/c12b-flags.js');
 const { c12bState, knowTarget: knowTarget12b, eelsOf, voicesOf, neckOf, uzuraOf } = await import('../public/js/shared/battle-c12b.js');
-// 第4部 第1章 第3幕 B班: バブルボーイ・ワイダムマシン（かりの 名前の 置き場 data/c12c-names-b.js。A班が maps/c12c-flags.js に うつしたら そちらを 読む）
-const { C12C_BATTLE_B: C12C_BATTLE } = await import('../public/js/shared/data/c12c-names-b.js');
+// 第4部 第1章 第3幕 B班: バブルボーイ・ワイダムマシン（名前は A班の maps/c12c-flags.js）
+const { C12C_BATTLE_B: C12C_BATTLE } = await import('../public/js/shared/maps/c12c-flags.js');
 const { c12cState, knowTarget: knowTarget12c, bubbleOf, waidamOf, heldOf } = await import('../public/js/shared/battle-c12c.js');
 
 // 決まった 戦いの id

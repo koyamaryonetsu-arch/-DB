@@ -4,7 +4,7 @@
 //   t12c_dam   … 大ダム（ダムの 中の 機械の 通路。Lv132〜133）
 // ふつうの 戦いの 長さ: 超級職 4人で 1回 30〜50秒（tools/sim-ch9-field.mjs の SUPER=1）
 import { C12C_BUBBLEBOY, C12C_WAIDAM } from './monsters-c12c.js';
-import { C12C_BATTLE_B as C12C_BATTLE, C12C_TABLE_B as C12C_TABLE, C12C_TRACKS_B as C12C_TRACKS, C12C_BG_B as C12C_BG } from './c12c-names-b.js';
+import { C12C_BATTLE_B as C12C_BATTLE, C12C_TABLE_B as C12C_TABLE, C12C_TRACKS_B as C12C_TRACKS, C12C_BG_B as C12C_BG } from '../maps/c12c-flags.js';
 // 負けた 時の ヒントの 文（boss-hints-c12c.js が mergeBossHints を よぶ）
 import './boss-hints-c12c.js';
 

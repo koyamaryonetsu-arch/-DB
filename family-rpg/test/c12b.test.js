@@ -13,6 +13,7 @@ import { KAMOME_SCENE12B } from '../public/js/shared/maps/c12b.js';
 import { SHIP_NAME_KEY } from '../public/js/shared/maps/c12a-names.js';
 import { C12A_OBJ } from '../public/js/shared/data/story-c12a.js';
 import { C12B_OBJ } from '../public/js/shared/data/story-c12b.js';
+import { c12bAct2Objective } from '../public/js/shared/data/story-c12.js';
 import { BOSS_HINTS } from '../public/js/shared/data/boss-hints.js';
 import { companionJoin } from '../public/js/shared/world/party.js';
 import { storyPlace } from '../public/js/shared/world/shiori.js';
@@ -234,7 +235,7 @@ async function ending(bot, o) {
   assert.equal(bot.s.map, C12B_MAP.town);
   await step(bot, TOWN_POS12B.arrive.x + 1, TOWN_POS12B.arrive.y, o);
   assert.ok(c.flags[C12B.act2] && said(bot, 'からからに、かれていた'), '場面 7');
-  assert.equal(c.objective, C12B_OBJ.act2);
+  assert.equal(c.objective, c12bAct2Objective(), '第3幕が 開くと「続き」の ない 文（第122回 A班）');
   assert.ok(ruraPlaceIds(c.visited, c.flags).includes(C12B_MAP.town));
 }
 

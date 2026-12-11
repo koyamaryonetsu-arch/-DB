@@ -39,6 +39,8 @@ import { rivalTrack, rivalRec } from '../rivals-r88.js';
 import { C12A, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js';
 // 第121回 A班: 第4部 第1章 第2幕（maps/c12b-flags.js）
 import { C12B, C12B_ACT_TITLE } from '../maps/c12b-flags.js';
+// 第122回 A班: 第4部 第1章 第3幕（maps/c12c-flags.js）
+import { C12C, C12C_ACT_TITLE } from '../maps/c12c-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -128,6 +130,8 @@ export const CHAPTERS = [
       { n: 1, start: C12A.start, title: C12A_ACT_TITLE, seen: C12A.start, clear: C12A.act1 },
       // 第121回 A班: 第2幕（カモメ港の さん橋で 家族の 船に 乗って 題の 画面を 見た あと。maps/c12b-flags.js）
       { n: 2, start: C12B.start, title: C12B_ACT_TITLE, seen: C12B.start, clear: C12B.act2 },
+      // 第122回 A班: 第3幕（しおさいの 港の 東の さくで 題の 画面を 見た あと。maps/c12c-flags.js）
+      { n: 3, start: C12C.start, title: C12C_ACT_TITLE, seen: C12C.start, clear: C12C.act3 },
     ],
   },
 ];

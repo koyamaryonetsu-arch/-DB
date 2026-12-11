@@ -46,7 +46,7 @@ export const C12C_FIELD_NAME = 'かれ川の道';
 export const C12C_DAM_NAME = '大ダム';
 
 // 台本の showMon で 出す 魔物の id（B班の 物が ある 時だけ 出す）
-export const C12C_BOSS_MON = { bubble: 'c12c_bubbleboy', waidam: 'c12c_machine' };
+export const C12C_BOSS_MON = { bubble: 'c12c_bubbleboy', waidam: 'c12c_waidam' };
 
 // ───── 宝箱の id（中みは お金・素材・たね・小さな メダル だけ。maps/c12c.js の C12C_CHESTS）─────
 export const C12C_CHEST_IDS = [

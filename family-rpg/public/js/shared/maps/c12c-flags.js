@@ -9,7 +9,7 @@
 //   false … 今の まま（第2幕 クリアの 目標は「水の国の都へ行こう（続きはアップデートで！）」。港の 東の さくも 今の まま）
 //   true  … 第2幕 クリア（c12_act2）の 目標が「水の国の都へ行こう」に かわる（data/story-c12.js）。
 //           前の 文は 表から ぬく ので、ログインの 時に progress.js の repairObjective が なおす
-export const PART4_C12C_OPEN = false;
+export const PART4_C12C_OPEN = true;
 
 // ───── 始まる 条件（8-0）: 第2幕 クリア だけ ─────
 export const C12C_ACT0 = 'c12_act2';
@@ -56,6 +56,14 @@ export const C12C_TRACKS = {
   flow: 'c12_flow', // 水が 流れる 場面（場面 5）
 };
 export const C12C_TRACK_IDS = [...new Set(Object.values(C12C_TRACKS))];
+
+// ───── B班の かりの 置き場（data/c12c-names-b.js。第122回 A班が まとめた 時に 消した）に あった 名前（同じ 物。B の ファイルが as で 読む）─────
+export const C12C_BATTLE_B = { bubble: C12C_BATTLE.bubble, waidam: C12C_BATTLE.waidam };
+export const C12C_TABLE_B = { field: C12C_TABLE.field, dam: C12C_TABLE.dam };
+// 戦いの 曲（c12_waidam は ボディの 色〈waidamForm 1 赤・2 青・3 黄〉で だんが 上がる）
+export const C12C_TRACKS_B = { bubble: C12C_TRACKS.bubble, waidam: C12C_TRACKS.waidam };
+// 戦いの 背景（client/render/c12c-bg.js）… かれ川の 谷・ダムの 中・制御室
+export const C12C_BG_B = { field: 'c12c_valley', dam: 'c12c_dam', control: 'c12c_control' };
 
 // ───── すすめ Lv（8-0）─────
 export const C12C_LV = { field: 131, bubble: 132, waidam: 133 };

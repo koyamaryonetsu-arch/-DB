@@ -13,7 +13,7 @@ import { MEDAL_SPOT_BY_ID } from './casino.js';
 import { swapMedalId } from '../data/chest-swap.js';
 import { SEA_PLACES } from './ch2.js';
 import { SHOPS } from '../data/shops.js';
-import { C12B_PORT_ARMS, C12B_PORT_TOOLS } from '../data/items-c12b.js';
+import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from '../data/items-c12c.js';
 import { attachWorkQuests13 } from './work-quests13.js';
 import { C12C, C12C_ACT0, C12C_TRACKS, C12C_TABLE, C12C_SHOP } from './c12c-flags.js';
 import {
@@ -88,7 +88,8 @@ const FIELD_LEGEND = {
   M: T.MOUNTAIN, '.': T.GRASS, ',': T.FLOWERS, '"': T.TALLGRASS, h: T.HILL, T: T.TREE, R: T.ROCK, '=': T.DIRT, r: T.C12B_DRY_RIVER, '-': T.BRIDGE_H,
   c: T.GRASS, Z: T.C12C_DAM_FACE, d: T.C12C_DAM_DOOR, q: T.CANAL_WATER, '#': T.WALL_STONE, Q: T.FOUNTAIN, W: T.WALL_WOOD, ':': T.STONE_PATH,
 };
-const FIELD_WALK = new Set(['.', ',', '"', 'h', '=', 'r', '-', 'c', ':']);
+// 魔物が 出る マス（川の そこは 入れない … 水が もどると 川に なる ので）
+const FIELD_WALK = new Set(['.', ',', '"', 'h', '=', '-', 'c', ':']);
 function buildField() {
   const rows = FIELD_ROWS12C;
   const t = parseRows16(rows, FIELD_LEGEND);
@@ -109,7 +110,7 @@ function buildField() {
   }
   putChests(m, rows);
   m.labels = [
-    { name: C12C_VILLAGE_NAME, x: 23, y: 14, w: 8, h: 14 },
+    { name: C12C_VILLAGE_NAME, x: 23, y: 12, w: 8, h: 7 },
     { name: C12C_CAPITAL_NAME, x: 50, y: 12, w: 12, h: 16 },
     { name: C12C_DAM_NAME, x: 30, y: 3, w: 32, h: 4 },
   ];
@@ -117,7 +118,7 @@ function buildField() {
     const tx = Math.floor(x), ty = Math.floor(y);
     if (ty <= 8 && tx >= 30) return C12C_DAM_NAME;
     if (tx >= 49 && ty >= 11 && ty <= 28) return C12C_CAPITAL_NAME;
-    if (tx >= 23 && tx <= 30 && ty >= 13 && ty <= 28) return C12C_VILLAGE_NAME;
+    if (tx >= 23 && tx <= 30 && ty >= 13 && ty <= 18) return C12C_VILLAGE_NAME;
     return C12C_FIELD_NAME;
   };
   // 魔物: 歩ける 所（入口・戸・はしの まわりは 出ない）
@@ -158,12 +159,12 @@ function buildVillage() {
 
 // ───── 水の 都 アクアリア ─────
 const CAPITAL_LEGEND = { q: T.CANAL_WATER, Z: T.C12C_THRONE, p: T.PILLAR, k: T.BOOKSHELF };
-// 店（品ぞろえは B班。今は しおさいの 港と 同じ ランク 17 の 品）
+// 店（品ぞろえは B班の data/items-c12c.js。ランク 17 の まま）
 if (!SHOPS[C12C_SHOP.arms]) {
-  SHOPS[C12C_SHOP.arms] = { name: 'アクアリアの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n水の都の、自慢の品だよ。', items: [...C12B_PORT_ARMS] };
+  SHOPS[C12C_SHOP.arms] = { name: 'アクアリアの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n水の都の、自慢の品だよ。', items: [...C12C_CAPITAL_ARMS] };
 }
 if (!SHOPS[C12C_SHOP.tools]) {
-  SHOPS[C12C_SHOP.tools] = { name: 'アクアリアの道具屋', kind: 'item', keeper: '道具屋のむすめ', hello: 'いらっしゃいませ。\n旅の道具なら、おまかせください。', items: [...C12B_PORT_TOOLS] };
+  SHOPS[C12C_SHOP.tools] = { name: 'アクアリアの道具屋', kind: 'item', keeper: '道具屋のむすめ', hello: 'いらっしゃいませ。\n旅の道具なら、おまかせください。', items: [...C12C_CAPITAL_TOOLS] };
 }
 function buildCapital() {
   const rows = CAPITAL_ROWS12C;

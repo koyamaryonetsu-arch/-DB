@@ -20,7 +20,7 @@ import { isPart3 } from '../public/js/shared/data/era-r110.js';
 import { REGION_NAMES, isShopItem } from '../public/js/shared/data/rare-loot.js';
 import { mechBoss } from '../public/js/shared/ai.js';
 import { C12C_BATTLE, C12C_TABLE } from '../public/js/shared/maps/c12c-flags.js';
-import { C12C_BATTLE_B, C12C_TABLE_B, C12C_BG_B, C12C_TRACKS_B } from '../public/js/shared/data/c12c-names-b.js';
+import { C12C_BATTLE_B, C12C_TABLE_B, C12C_BG_B, C12C_TRACKS_B } from '../public/js/shared/maps/c12c-flags.js';
 import {
   C12C_MINIONS, C12C_RECOLOR_BASE, C12C_RECOLOR_SCALE, C12C_BUBBLEBOY, C12C_BALL, C12C_WAIDAM, C12C_MEDAL, C12C_MAT_DROPS, WAIDAM_COLORS, WAIDAM_ACTIONS, MONSTERS_C12C,
 } from '../public/js/shared/data/monsters-c12c.js';
